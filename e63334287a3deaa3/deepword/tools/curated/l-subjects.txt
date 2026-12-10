@@ -1,0 +1,486 @@
+list: subjects
+# Curated answers for the list "subjects" (bank file l-subjects.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   307 | Name a school subject
+# Then: node tools/curate.js check subjects
+
+[said]
+# What a class says, most said first: the timetable everyone has, then the high-school courses and electives.
+math
+science
+english
+--- 3
+history
+art
+music
+pe
+social studies
+spanish
+reading
+--- 10
+geography
+biology
+chemistry
+physics
+algebra
+writing
+french
+geometry
+health
+computer science
+language arts
+band
+drama
+spelling
+choir
+calculus
+economics
+government
+literature
+psychology
+--- 30
+# Past here an answer scores 70: real classes everyone has heard of, but few say first.
+german
+chinese
+world history
+us history
+earth science
+orchestra
+culinary arts
+dance
+statistics
+trigonometry
+precalculus
+engineering
+robotics
+business
+photography
+journalism
+creative writing
+philosophy
+sociology
+astronomy
+anatomy
+environmental science
+japanese
+italian
+american sign language
+religion
+it
+technology
+grammar
+library
+keyboarding
+personal finance
+accounting
+ceramics
+graphic design
+debate
+speech
+law
+drawing
+yearbook
+marketing
+finance
+nutrition
+european history
+foreign language
+handwriting
+physical science
+life science
+political science
+poetry
+design and technology
+stem
+sports
+vocabulary
+theater arts
+arithmetic
+politics
+public speaking
+geology
+ecology
+film studies
+art history
+performing arts
+fine arts
+humanities
+phonics
+auto shop
+sewing
+painting
+pre algebra
+citizenship
+media studies
+religious studies
+anthropology
+ethics
+forensics
+criminology
+ap seminar
+
+[lure]
+# The joke answers and the "old school" classes lots of people reach for.
+recess
+lunch
+study hall
+homeroom
+latin
+home economics
+woodshop
+drivers ed
+
+[gem]
+# Real classes with some charm: joined-up handwriting, the old art of persuasion, the ocean elective, gods
+# and heroes, the workshop next door to woodshop, Greece and Rome, the plant science and the farm class.
+cursive
+rhetoric
+marine biology
+mythology
+metal shop
+classics
+botany
+agriculture
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+math|mathmatics|mathamatics|maths class|math class|numeracy|general math|general maths|core maths
+english|english class|english language|ela|english lang|inglish|english language arts
+science|science class|general science|combined science|integrated science|double science|triple science|sience|scince
+history|history class|histroy|hist|historie
+art|art class|visual arts|visual art|art and design|arts|art and craft|arts and crafts
+music|music class|general music|musik
+pe|p e|gym class|phys ed|physical ed|pysical education|games|phys ed class|pdhpe|physical training|pt
+spanish|spanish class|espanol|spanish language|ap spanish|spainish
+french|french class|francais|french language|ap french
+geography|geography class|geografy|geo|human geography|ap human geography|physical geography|world geography|ap human
+biology|bio|ap biology|ap bio|biology class|honors biology|biologie
+chemistry|chem|ap chemistry|ap chem|chemestry|general chemistry|honors chemistry
+physics|ap physics|phisics|physic|honors physics
+algebra|algebra 1|algebra 2|algebra i|algebra ii|algebra one|algebra two|college algebra|algerbra
+geometry|geometery|honors geometry
+computer science|comp sci|compsci|cs|ap computer science|computing|computer programming|ap csa|ap computer science principles
+health|health class|health education|health ed|health and wellness|wellness|health studies
+reading|reading class|guided reading|reading comprehension|comprehension|silent reading|independent reading
+writing|writing class|writing workshop|essay writing|writers workshop
+social studies|social study|socials|social studies class|ss|social
+calculus|calc|ap calculus|ap calc|calculus ab|calculus bc|ap calc ab|ap calc bc|calculas
+spelling|spelling test|spelling and grammar|spellings
+economics|econ|ap economics|macroeconomics|microeconomics|ap macro|ap micro|ap macroeconomics|ap microeconomics
+psychology|psych|ap psychology|ap psych|pyschology|psycology
+government|ap government|ap gov|gov|us government|american government|government and politics|ap us government|comparative government|civics and government|civic education
+drama|theatre|drama class|acting|theatre arts|theater class|acting class|drama club
+band|marching band|concert band|jazz band|band class|symphonic band|wind ensemble|pep band
+choir|chorus|choral|chior|show choir|glee club|glee|vocal music|singing|vocal ensemble|concert choir
+latin|latin class|ap latin
+german|german class|deutsch|ap german|german language
+chinese|chinese class|mandarin chinese|ap chinese|putonghua
+world history|ap world history|ap world|global history|world civilizations|world cultures|whap
+us history|ap us history|apush|united states history|u s history|american studies|us hist
+earth science|earth and space science|earth sciences|earth space science
+literature|lit|english literature|english lit|ap literature|ap lit|american literature|world literature|american lit|literary studies|ap english literature
+orchestra|strings|string orchestra|orchestra class|symphony orchestra
+japanese|japanese class|ap japanese|nihongo
+italian|italian class|ap italian
+american sign language|sign language|sign|american sign|signing
+statistics|stats|ap statistics|ap stats|statistic|probability and statistics|stat
+trigonometry|trig|trigonometery
+precalculus|pre calculus|precalc|pre calc|pre cal|ap precalculus
+european history|ap european history|ap euro|euro
+environmental science|ap environmental science|apes|environmental studies|evs|enviromental science
+astronomy|astronomy class|space science
+anatomy|anatomy and physiology|human anatomy|a and p|anatomy physiology
+engineering|intro to engineering|principles of engineering|engineering design|pltw
+robotics|robotics class|robotics club
+home economics|home ec class|family and consumer science|family and consumer sciences|facs|fcs|domestic science|home economic|homemaking|consumer science
+culinary arts|cookery|cooking class|culinary|foods|foods class|foods and nutrition|baking|catering|food technology|food tech|food studies|food|food preparation and nutrition|cooking and nutrition
+photography|photo|digital photography|photography class
+journalism|newspaper|school newspaper|student newspaper
+debate|debate class|speech and debate|debating
+speech|speech class|oral communication|oracy
+creative writing|creative writing class|fiction writing
+philosophy|philosophy and ethics|philosphy
+sociology|sociolgy
+anthropology|cultural anthropology|anthro
+business|business class|business studies|intro to business|business education|business management|commerce
+accounting|accountancy|bookkeeping|accounts
+marketing|marketing class|advertising
+finance|financial math|business finance
+law|legal studies|business law|law studies|street law|mock trial
+religion|religion class|bible|bible class|bible study|theology|scripture|divinity|catechism|faith formation
+ethics|morals|moral education|moral science|values education|value education
+study hall|study period|free period|free|study|spare|prep
+homeroom|home room|advisory|form time|tutor time|registration|form period|tutor group
+recess|break|playtime|break time|morning break
+lunch|lunchtime|lunch break|lunch time|lunch period
+library|library class|library time|library skills|media center
+keyboarding|typing class|touch typing|keyboard skills|keyboarding class
+graphic design|graphics|graphic arts|graphic communication|graphic products
+ceramics|pottery|clay|ceramics class|sculpture and ceramics
+dance|dance class|ballet|modern dance
+yearbook|yearbook class|year book
+ap seminar|ap capstone|ap research|seminar
+forensics|forensic science|forensic|forensics science
+criminology|criminal justice|law enforcement|criminal law|crim
+nutrition|nutrition and wellness|food and nutrition|food science|dietetics
+drivers ed|drivers education|driver education|driver ed|driving|driving class|driving lessons
+personal finance|financial literacy|money management|financial education|consumer math|consumer economics
+woodshop|woodworking|woodwork|shop class|wood work|wood tech|wood technology|carpentry|joinery|industrial arts|manual arts|tech ed
+# ---- more spellings for answers that came from the data
+it|ict|information technology|computers|computer|computer class|computer studies|computer literacy|information and communication technology|digital literacy|computer applications|computer skills|info tech|computer lab
+language|foreign language|foreign languages|world language|world languages|modern languages|mfl|modern foreign languages|languages|second language|lote
+drawing|sketching|drawing class|life drawing|drawing and painting
+communication|communications|communication studies|communication skills
+grammar|grammer|english grammar|grammar and punctuation|punctuation
+logic|critical thinking|reasoning|logic and reasoning
+arithmetic|mental math|mental maths|times tables|multiplication|number|sums|number work
+composition|english composition|comp|freshman composition|ap language|ap lang|ap english language|rhetoric and composition
+public speaking|oral presentation|presentation skills
+greek|ancient greek|classical greek|modern greek
+fine arts|fine art
+geology|geological science|rocks and minerals
+poetry|poetry class|verse
+phonics|fonics|letters and sounds
+language arts|literacy|english language arts class|lang arts
+ecology|field ecology
+automotive|auto shop|auto mechanics|automotive technology|auto tech|car mechanics|motor mechanics|auto|autos
+social science|social sciences
+art history|ap art history|history of art
+natural science|natural sciences|nature study|nature studies
+performing arts|performing art
+political science|poli sci|polisci
+life science|life sciences|living environment
+humanities|humanity
+physical science|physical sciences|ipc|integrated physics and chemistry
+western civilization|western civ|western civilisation
+music appreciation|music history|history of music
+film studies|film|film class|cinema studies|film and media|film making|filmmaking|movie making|video production|film production|cinema
+british literature|brit lit
+religious studies|religious education|re|r e|rs|rme|religious ed|world religions|comparative religion|rmps
+# ---- reading, writing and speaking
+Handwriting|penmanship|hand writing|printing|letter formation
+Cursive|cursive writing|cursive handwriting|joined up writing|script|calligraphy
+Vocabulary|vocab|word study|word work|vocabulary building
+Rhetoric|persuasion|argumentation
+Linguistics|language study|etymology
+Shakespeare|shakespeare studies
+Mythology|greek mythology|myths|myths and legends|world mythology|classical mythology
+Classics|classical studies|classical civilisation|classical civilization|classical civ|classical languages
+Media literacy|information literacy|news literacy
+ESL|english as a second language|esol|ell|eal|english language learning|english as an additional language|efl
+Technical writing|business writing|business english|professional writing
+Screenwriting|scriptwriting|playwriting
+Broadcasting|broadcast journalism|radio|tv production|television production|school news|morning announcements
+Research|research skills|research methods|research project|extended project|epq|senior project|capstone
+Study skills|avid|learning skills|learning strategies|organisation skills
+Theory of knowledge|tok
+# ---- math
+Pre-algebra|pre algebra|prealgebra|pre alg
+Discrete math|discrete mathematics|discrete
+Linear algebra|matrices|matrix algebra
+Differential equations|diff eq|diffeq
+Multivariable calculus|multivariable|calculus 3|calc 3|vector calculus
+Further maths|further mathematics|additional maths|additional mathematics|add maths
+Integrated math|integrated math 1|integrated math 2|integrated math 3|math 1|math 2|math 3
+Business math|business mathematics|commercial maths
+Number theory
+Probability|chance|data handling|data and probability
+Finite math|finite mathematics
+Mechanics|applied maths|applied mathematics|applied math
+Math analysis|analysis|real analysis|mathematical analysis
+Quantitative reasoning|math reasoning|problem solving
+# ---- science
+Marine biology|marine science|oceanography|ocean science|oceanology
+Botany|plant science|plant biology
+Zoology|animal biology|animal science|animal studies
+Microbiology|micro biology
+Genetics|genetic science|heredity
+Biochemistry|biochem|bio chem
+Organic chemistry|orgo|o chem|ochem|organic chem
+Physiology|human physiology|human biology|human bio
+Meteorology|weather|weather science|atmospheric science
+Astrophysics|cosmology|space physics
+Neuroscience|brain science|neurobiology
+Kinesiology|sports science|exercise science|sport science|sports medicine|athletic training|sport and exercise science
+Health science|health sciences|health occupations|medical science|biomedical science|medical terminology|health careers
+Medicine|pre med|premed|medical studies
+Nursing|nurse training|cna|nursing assistant
+Pharmacology|pharmacy
+Veterinary science|vet science|veterinary|vet tech|small animal care
+Biotechnology|biotech
+Paleontology|palaeontology|dinosaurs|fossils
+Science lab|lab|laboratory|lab science|chemistry lab
+Electronics|electronic|electricity and electronics|circuits|digital electronics
+Materials science|material science
+Sustainability|green studies|climate science|climate change|conservation
+Archaeology|archeology
+# ---- technology and computing
+Technology|tech|technology class|technology education|tech class|design tech
+Design and technology|d and t|dt|d t|design technology|product design|resistant materials|design
+Web design|web development|website design|html|web programming
+Game design|video game design|game development
+Animation|digital animation|3d animation|computer animation
+Digital media|multimedia|digital arts|digital art|digital design|media arts|media production
+Cybersecurity|cyber security|information security|network security|networking
+Data science|data analysis|data analytics|big data
+Artificial intelligence|ai|machine learning
+CAD|computer aided design|drafting|technical drawing|mechanical drawing|draughting|engineering drawing|tech drawing|engineering graphics|technical graphics
+STEM|steam|stem class|stem lab|makerspace|maker space
+Media studies|media|mass media|mass communication
+Audio engineering|music technology|music tech|music production|sound engineering|recording arts
+Aerospace|aviation|aeronautics|aerospace engineering|flight school|rocketry
+Architecture|architectural design|architectural drawing
+# ---- history, society and ideas
+Ancient history|ancient civilizations|ancient civilisations|ancient world|antiquity
+Medieval history|middle ages|medieval studies
+Modern history|modern world history|twentieth century history|contemporary history
+State history|texas history|california history|local history|new york history|state studies
+African American history|black history|african american studies|black studies|ap african american studies
+Ethnic studies|multicultural studies|chicano studies|latino studies|asian american studies|native american studies|indigenous studies|aboriginal studies
+Women's studies|womens studies|gender studies|women studies
+Current events|current affairs|news|world affairs|contemporary issues
+Global studies|international studies|global perspectives|world studies|international relations|global politics|global issues
+Politics|government politics|uk politics|political studies|ap comparative government
+Citizenship|citizenship studies|civic studies|civics class
+PSHE|pshe education|life skills|personal development|pse|pshce|sphe|life orientation|personal and social education|lifeskills
+Social emotional learning|sel|character education|guidance|counseling|mindfulness|wellbeing|well being
+Career education|careers|career studies|career and technical education|cte|career planning|work experience|work studies|career exploration|vocational education|vocational studies|vocational training
+Leadership|student leadership|leadership class
+General knowledge|gk|general studies
+Cultural studies|culture|culture studies|world culture
+Human rights|peace studies|social justice
+Military science|jrotc|rotc|junior rotc|cadets|ccf
+Education|teaching|pedagogy|early childhood education|child development|childcare|child care|parenting|child studies
+Hospitality|hospitality and tourism|tourism|travel and tourism|hotel management|leisure and tourism
+Entrepreneurship|enterprise|business enterprise|young enterprise
+Library science|librarianship
+Area studies|asian studies|african studies|latin american studies|american civilization|middle eastern studies
+# ---- languages
+Russian|russian language|russian class
+Arabic|arabic language|arabic class
+Hebrew|hebrew language|ivrit|modern hebrew|biblical hebrew
+Portuguese|portuguese language|portugese
+Korean|korean language|hangul
+Hindi|hindi language
+Urdu
+Bengali|bangla
+Punjabi|panjabi
+Tamil
+Telugu
+Marathi
+Gujarati
+Sanskrit
+Turkish
+Polish
+Dutch
+Swedish
+Norwegian
+Danish
+Finnish
+Irish|gaeilge|irish language|gaelic|irish gaelic
+Welsh|cymraeg|welsh language
+Scottish Gaelic|gaidhlig|scots gaelic
+Maori|te reo|te reo maori|maori language
+Hawaiian|hawaiian language|olelo hawaii
+Navajo|navajo language|dine bizaad
+Cantonese
+Vietnamese
+Tagalog|filipino|pilipino
+Indonesian|bahasa indonesia|bahasa
+Malay|bahasa melayu|bahasa malaysia
+Thai
+Swahili|kiswahili
+Afrikaans
+Zulu|isizulu
+Xhosa|isixhosa
+Persian|farsi
+Ukrainian
+Czech
+Hungarian
+Romanian
+Catalan
+Yiddish
+Esperanto
+British Sign Language|bsl|auslan|nzsl
+Braille
+# ---- art, music and stage
+Painting|watercolor|watercolour|oil painting|acrylic painting|painting class
+Sculpture|sculpting|3d art|three dimensional art
+Printmaking|screen printing|print making|lino printing
+Textiles|textile|textiles technology|fabric|fibre arts|fiber arts|weaving|knitting
+Sewing|needlework|needlecraft|sewing class|stitching|embroidery
+Fashion design|fashion|fashion and textiles|fashion design and merchandising|fashion merchandising
+Interior design|interior decorating|housing and interior design
+Crafts|craft|handicrafts|handicraft|art and crafts class|craft class
+Studio art|ap art|ap studio art|ap art and design|art studio|ap 2d art
+Jewelry making|jewellery making|metals|metalsmithing|jewelry
+Music theory|ap music theory|theory of music|music composition|composing|songwriting
+Guitar|guitar class|ukulele
+Piano|piano class|piano lessons|keyboard|keyboard class
+Recorder|recorder class
+Percussion|drumline|drums|drum line
+Musical theatre|musical theater|musicals|school musical
+Stagecraft|technical theatre|technical theater|tech theater|stage design|set design|stage crew
+Theater arts|theatre studies|theater studies|drama and theatre
+Improv|improvisation|comedy
+# ---- body, sport and outdoors
+Sports|sport|athletics|team sports|sports class
+Swimming|swim|swimming lessons|swim class|aquatics
+Weightlifting|weight training|weights|strength training|strength and conditioning|weight lifting|conditioning
+Yoga|pilates
+Gymnastics|tumbling
+Fitness|aerobics|personal fitness|lifetime fitness|physical fitness|cardio
+Outdoor education|outdoor ed|outdoor pursuits|forest school|outdoor learning|adventure education|camping
+First aid|cpr|lifesaving
+Martial arts|karate|judo|self defense|self defence
+Family life education|family life|human growth and development|puberty|relationships education
+Hygiene|personal hygiene
+# ---- workshops and trades
+Metal shop|metalwork|metalworking|metal work|metals shop|metal tech|metal technology|machine shop
+Welding|welding class|welding technology
+Construction|construction technology|building trades|building construction|building|bricklaying|masonry
+Electrical|electrical technology|electrician|electrical trades|electricity|electrical installation
+Plumbing|plumbing class|hvac|heating and air
+Cosmetology|hairdressing|beauty|hair and beauty|barbering|beauty therapy|hair
+Agriculture|ag|agricultural science|agriscience|ag science|farming|ffa|vo ag|ag class|agricultural education
+Horticulture|gardening|garden|landscaping|floriculture|floral design|school garden
+Small engines|small engine repair|engine repair|power mechanics|diesel mechanics
+Office skills|office technology|business technology|office administration|secretarial studies|shorthand|word processing|microsoft office
+Retail|retail studies|sales|customer service
+Health and social care|health and social|social care|care
+Public services|fire science|emergency services|ems|emt
+Maritime studies|seamanship|navigation|nautical science
+# ---- college-sized subjects
+Astronautics|space studies
+Urban studies|urban planning|town planning
+Public health|epidemiology
+Social work
+Econometrics
+Dentistry|dental science
+Forestry|wildlife management|natural resources|wildlife science
+Actuarial science
+Cartography|map skills|map reading|mapping|gis
+Cryptography|codes and ciphers
+Chess|chess class|chess club
+
+[drop]
+# Not subjects: the name for all the required courses together, a whole kind of degree, and a vague data row.
+gen ed
+general education
+liberal arts
+national history
+# Data rows that are the same class as another answer: dropped so their names (spellings under [add]) score
+# with the class they belong to instead of each paying 90.
+general chemistry
+health education
+financial literacy
+woodworking
+shop class
+computers
+computer literacy
+english composition
+auto shop
+vocational training
+driver education

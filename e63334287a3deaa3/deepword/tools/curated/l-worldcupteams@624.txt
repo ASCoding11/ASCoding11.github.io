@@ -1,0 +1,35 @@
+prompt: 624 | Name a country that has finished in the top four of a men's World Cup
+# Semi-finalists and better, 1930 to 2026 (2026: Spain, Argentina, England, France - no new country).
+
+[said]
+# Most said first: the winners, then the recent semi-finalists.
+brazil
+germany
+argentina
+--- 3
+france
+italy
+spain
+england
+netherlands
+croatia
+portugal
+--- 10
+uruguay
+belgium
+morocco
+sweden
+south korea
+russia
+turkey
+poland
+
+[lure]
+
+[deep]
+
+[gem]
+# United States third in 1930, Chile third at home in 1962, Bulgaria fourth in 1994.
+united states
+chile
+bulgaria

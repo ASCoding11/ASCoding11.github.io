@@ -1,0 +1,299 @@
+list: snakes
+# Curated answers for the list "snakes" (bank file l-snakes.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   440 | Name a kind of python, boa, viper, cobra or rattlesnake   [filter python|boa|viper|cobra|anaconda|adder|mamba|rattle|diamondback]
+# Then: node tools/curate.js check snakes
+#
+# Only the filtered prompt uses this list today, and it has its own file (l-snakes@440.txt). The ranking here is
+# for snakes in general, ready for any prompt that asks for "a snake". The adds are the names the data missed,
+# mostly the pythons, boas, vipers, cobras and rattlesnakes prompt 440 needs.
+# Not snakes, and left out on purpose (people do say them): slow worm, glass lizard, legless lizard, eel.
+
+[said]
+# What a class of 100 says for "a kind of snake", most said first.
+python
+cobra
+rattlesnake
+--- 3
+anaconda
+boa constrictor
+viper
+king cobra
+black mamba
+garter snake
+copperhead
+--- 10
+corn snake
+coral snake
+ball python
+king snake
+sea snake
+adder
+rat snake
+milk snake
+grass snake
+taipan
+bull snake
+gopher snake
+hognose
+burmese python
+reticulated python
+green anaconda
+diamondback
+water snake
+krait
+timber rattlesnake
+--- 30
+# Past here an answer scores 70: snakes a nature show or a pet shop teaches you, and the everyday snake with
+# "common", a compass point or a colour in front of it.
+racer
+brown snake
+black snake
+green snake
+tiger snake
+indigo snake
+green mamba
+pit viper
+indian cobra
+egyptian cobra
+fer de lance
+bushmaster
+flying snake
+sea krait
+rock python
+carpet python
+green tree python
+rainbow boa
+vine snake
+red bellied black snake
+russells viper
+saw scaled viper
+eyelash viper
+horned viper
+ribbon snake
+ringneck snake
+blind snake
+tree boa
+sand boa
+whip snake
+pine snake
+fox snake
+queen snake
+mud snake
+worm snake
+earth snake
+ground snake
+night snake
+california kingsnake
+scarlet kingsnake
+brown tree snake
+coachwhip
+eastern diamondback rattlesnake
+western diamondback rattlesnake
+western rattlesnake
+prairie rattlesnake
+common garter snake
+common krait
+common death adder
+common kingsnake
+eastern hognose snake
+western hognose snake
+eastern coral snake
+texas coral snake
+moccasins
+banded water snake
+chicken snake
+sand snake
+rainbow snake
+western ribbon snake
+oriental rat snake
+japanese rat snake
+green rat snake
+green whip snake
+common cat snake
+indian wolf snake
+chinese cobra
+desert cobra
+blood python
+spotted python
+cuban boa
+jamaican boa
+
+[lure]
+# The "clever" picks lots of people reach for. The first seven count in prompt 440 too, which is why they are
+# lures here and not ranked above.
+titanoboa
+gaboon viper
+death adder
+sidewinder
+water moccasin
+puff adder
+spitting cobra
+boomslang
+
+[gem]
+# Real, findable, and a joy to think of: the viper with a fake spider on its tail, the fishing snake with two
+# whiskers, the one with dragon-scale ridges, the snake small enough to curl on a coin, the one that swallows
+# eggs whole, the one that shines like oil on water, the baggy-skinned river snake, and the cobra cousin that
+# spits and plays dead.
+spider-tailed horned viper
+tentacled snake
+dragon snake
+barbados threadsnake
+egg eating snake
+sunbeam snake
+elephant trunk snake
+rinkhals
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+python|pythons|python snake
+cobra|cobras|cobra snake|naja
+rattlesnake|rattlers|rattlesnakes|rattle snakes
+anaconda|anacondas|water boa
+boa constrictor|red tail boa|red tailed boa|red-tailed boa|redtail boa|common boa|colombian boa|boas|hog island boa|colombian red tail boa
+viper|vipers|viper snake
+king cobra|king cobras|ophiophagus
+black mamba|black mambas|mambas
+copperhead|copperhead snake|copper head|copperheads|highland moccasin
+water moccasin|cotton mouth|cottonmouths|water moccasins|cottonmouth snake|cottonmouth moccasin
+ball python|ball pythons
+adder|european adder|adders|northern viper|common adders
+sidewinder|sidewinders|side winder|sidewinder snake
+burmese python|burmese pythons|burmese rock python
+reticulated python|retic|retics|reticulated pythons|regal python
+green anaconda|giant green anaconda
+diamondback|diamond back|diamondbacks|diamond back rattlesnake|diamondback rattler|diamondback snake
+timber rattlesnake|canebrake|timber rattler|canebrake rattler|banded rattlesnake
+pygmy rattlesnake|pygmy rattler|pigmy rattlesnake|pigmy rattler|ground rattler|dusky pygmy rattlesnake
+mojave rattlesnake|mojave green|mojave green rattlesnake|mohave green
+massasauga|massasauga rattlesnake|massasauga rattler|western massasauga|swamp rattler
+puff adder|puff adders
+gaboon viper|gaboon vipers|gabon adder|bitis gabonica
+rhinoceros viper|rhino viper|river jack|butterfly viper
+russells viper|russell's viper|russel's viper|russels viper|chain viper|daboia
+saw scaled viper|saw-scaled viper|carpet viper|sawscale viper|sawscaled viper|indian saw scaled viper
+pit viper|pit vipers|pitviper|pitvipers
+eyelash viper|eyelash pit viper|eyelash palm pit viper|eyelash palm pitviper|eyelash palm viper
+horned viper|cerastes
+green mamba|green mambas|east african green mamba
+spitting cobra|spitting cobras
+indian cobra|common cobra|asian cobra|naja naja
+egyptian cobra|egyptian asp|cleopatra's asp|cleopatras asp
+monocled cobra|thai cobra|monocellate cobra|monocle cobra
+cape cobra|yellow cobra
+forest cobra|black and white cobra|black and white lipped cobra
+rinkhals|ring-necked spitting cobra|ringneck spitting cobra
+rock python|rock pythons|african python
+carpet python|jungle carpet python|coastal carpet python|carpet snake|jungle python
+green tree python|chondro|chondro python|green tree pythons
+emerald tree boa|emerald boa|green tree boa|emerald tree boas
+rainbow boa|rainbow boas
+rosy boa|rosy boas
+rubber boa|rubber snake|rubber boas
+sand boa|sand boas
+tree boa|tree boas
+woma|womas
+bushmaster|bush master|south american bushmaster|surucucu
+fer de lance|terciopelo|fer-de-lance|ferdelance|barba amarilla|fer de lance viper
+lancehead|lanceheads|golden lancehead viper|golden lancehead pit viper|lancehead viper|lancehead pit viper
+habu|okinawa habu|okinawan habu|habu snake|habu viper
+mamushi|japanese mamushi|japanese pit viper|japanese moccasin
+titanoboa|titan boa|titanaboa|titano boa
+death adder|death adders
+amazon tree boa|garden tree boa|macabrel
+dumeril's boa|dumeril boa|dumerils ground boa
+blood python|short tailed python|blood pythons
+pygmy python|anthill python|ant hill python
+bismarck ringed python|ringed python
+wagler's pit viper|temple viper|temple pit viper|temple pitviper
+bamboo pit viper|bamboo viper|indian green pit viper
+chinese moccasin|hundred pacer|hundred pace viper|hundred pace pit viper|hundred-pace snake|five pacer|sharp nosed viper|sharp-nosed pit viper
+mang mountain pit viper|mangshan viper
+spider-tailed horned viper|spider tailed viper|spider-tailed viper|spider tail viper|spider tailed horned viper
+jumping pit viper|jumping viper|jumping pitviper
+hognose pit vipers|hognose viper|hognosed viper|hog nosed viper|hognose pitviper
+lowland swamp viper|lowland viper|swamp viper|swamp adder
+sri lankan pit viper|sri lankan green pit viper|ceylon pit viper
+lataste's viper|snub-nosed viper|snub nosed viper|snub-nosed adder
+caucasian viper|caucasus viper|kaznakov's viper|kaznakovs viper
+mole viper|burrowing asp|burrowing viper
+many-banded snake|burrowing cobra
+mozambique spitting cobra|mfezi
+black-necked spitting cobra|black necked cobra
+chinese cobra|taiwan cobra
+cape coral snake|cape coral cobra|coral cobra
+shield-nosed cobra|shield cobra
+goldie's tree cobra|tree cobra
+cascabel rattlesnake|cascavel|cascabel
+santa catalina island rattlesnake|rattleless rattlesnake|isla santa catalina rattlesnake
+prairie rattlesnake|prairie rattler
+new mexican ridge-nosed rattlesnake|ridge nosed rattlesnake|ridge-nosed rattlesnake|willard's rattlesnake|willards rattlesnake
+rock rattlesnake|banded rock rattlesnake
+western rattlesnake|pacific rattlesnake
+brahminy blind snake|flowerpot snake|flower pot snake
+racer|blue racer
+ringneck snake|ringneck
+# ---- pythons and boas the data has no row for
+Kenyan sand boa|east african sand boa|egyptian sand boa|kenyan sand boas
+Viper boa|new guinea ground boa|papuan ground boa
+Annulated tree boa|ringed tree boa
+Hispaniolan boa|haitian boa
+Bahamian boa|bahama boa
+Solomon Island ground boa
+Pacific ground boa|pacific keel-scaled boa
+Argentine boa|argentine boa constrictor
+Argentine rainbow boa
+Centralian python|bredl's python|bredls python|centralian carpet python
+Oenpelli python|oenpelli rock python
+Macklot's python|macklots python|freckled python
+Papuan python|papuan olive python
+# ---- vipers
+Spiny bush viper|hairy bush viper|rough scaled bush viper|rough-scaled bush viper|atheris hispida
+Variable bush viper|leaf viper
+White-lipped pit viper|white lipped pit viper|white lipped viper|white lipped tree viper|green pit viper|green tree viper|white-lipped green pit viper
+Pope's pit viper|popes pit viper|pope's tree viper|popes tree viper
+Blunt-nosed viper|blunt nosed viper|levant viper|levantine viper|lebetine viper
+Night adder|common night adder|rhombic night adder
+Palm pit viper|palm viper|palm pitviper
+Himalayan pit viper
+Siberian pit viper|halys pit viper|halys viper
+Ussuri mamushi|ussuri pit viper
+Steppe viper|eastern steppe viper|renard's viper
+Jararaca|yarara
+Urutu|urutu lancehead|crossed pit viper
+# ---- cobras
+Water cobra|banded water cobra|ringed water cobra
+Zebra spitting cobra|zebra cobra|western barred spitting cobra
+Ashe's spitting cobra|ashes spitting cobra|giant spitting cobra|large brown spitting cobra
+False water cobra|brazilian smooth snake
+# ---- rattlesnakes
+Southern Pacific rattlesnake
+Great Basin rattlesnake
+Arizona black rattlesnake
+Grand Canyon rattlesnake
+Hopi rattlesnake
+Baja California rattlesnake
+Panamint rattlesnake
+Long-tailed rattlesnake|long tailed rattlesnake
+Mexican lance-headed rattlesnake|mexican lance headed rattlesnake|mexican lancehead rattlesnake
+Mexican west coast rattlesnake|basilisk rattlesnake|mexican green rattler
+Uracoan rattlesnake
+# ---- other snakes people name
+Cat-eyed snake|cat eyed snake
+Parrot snake
+
+[drop]
+# Not names of a kind of snake: a word for most of the snake family tree, and a science word for a group the
+# list already has as "blind snake".
+Advanced Snakes
+leptotyphlopid
+# Second copies: the hand-written "titanoboa" (the name comes back as a spelling) and "Fea's Viper".
+titan boa
+Fea Viper
+
+[show]
+sanzinia|Madagascar tree boa
+chinese moccasin|Hundred pacer

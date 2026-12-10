@@ -1,0 +1,201 @@
+prompt: 297 | Name a famous basketball player
+# List "athletes", filter: a hand-written list of 33 names. It misses most famous players (Charles Barkley, Kyrie
+# Irving, Shai Gilgeous-Alexander, the WNBA stars beyond Caitlin Clark ...), so the real ones are let in under [add],
+# each checked as a basketball player. Up to date to December 2026.
+
+[said]
+# Most said first: the GOAT debate, then today's stars, then the legends.
+michael jordan
+lebron james
+stephen curry
+--- 3
+kobe bryant
+shaquille oneal
+caitlin clark
+victor wembanyama
+luka doncic
+kevin durant
+magic johnson
+--- 10
+larry bird
+giannis antetokounmpo
+nikola jokic
+kareem abdul jabbar
+wilt chamberlain
+shai gilgeous-alexander
+anthony edwards
+ja morant
+jayson tatum
+kyrie irving
+bronny james
+cooper flagg
+zion williamson
+derrick rose
+allen iverson
+dennis rodman
+scottie pippen
+yao ming
+dwyane wade
+james harden
+--- 30
+# Past here an answer scores 70.
+russell westbrook
+chris paul
+anthony davis
+tim duncan
+bill russell
+hakeem olajuwon
+dirk nowitzki
+charles barkley
+klay thompson
+draymond green
+joel embiid
+damian lillard
+jimmy butler
+kawhi leonard
+paul george
+devin booker
+trae young
+lamelo ball
+lonzo ball
+jalen brunson
+tyrese haliburton
+angel reese
+a'ja wilson
+paige bueckers
+sue bird
+diana taurasi
+candace parker
+lisa leslie
+carmelo anthony
+vince carter
+tracy mcgrady
+kevin garnett
+paul pierce
+ray allen
+reggie miller
+steve nash
+jason kidd
+dwight howard
+blake griffin
+jeremy lin
+julius erving
+karl malone
+john stockton
+isiah thomas
+patrick ewing
+david robinson
+oscar robertson
+jerry west
+pete maravich
+manu ginobili
+
+[lure]
+
+[deep]
+
+[gem]
+# Real players a few will know: the 7-foot-7 Sudanese centre, the 5-foot-3 point guard, the Croatian shooting star,
+# the 5-foot-7 dunk champion, the first great big man, the Lithuanian giant, and the Celtics' dribbling wizard of
+# the 1950s.
+manute bol
+muggsy bogues
+drazen petrovic
+spud webb
+george mikan
+arvydas sabonis
+bob cousy
+
+[add]
+# Famous basketball players the hand-written filter misses.
+shai gilgeous-alexander
+anthony edwards
+kyrie irving
+bronny james
+cooper flagg
+charles barkley
+klay thompson
+draymond green
+joel embiid
+damian lillard
+jimmy butler
+kawhi leonard
+paul george
+devin booker
+trae young
+lamelo ball
+lonzo ball
+jalen brunson
+tyrese haliburton
+angel reese
+a'ja wilson
+paige bueckers
+sue bird
+diana taurasi
+candace parker
+lisa leslie
+carmelo anthony
+vince carter
+tracy mcgrady
+kevin garnett
+paul pierce
+ray allen
+reggie miller
+steve nash
+jason kidd
+dwight howard
+blake griffin
+jeremy lin
+julius erving
+karl malone
+john stockton
+isiah thomas
+patrick ewing
+david robinson
+oscar robertson
+jerry west
+pete maravich
+manute bol
+muggsy bogues
+drazen petrovic
+spud webb
+george mikan
+arvydas sabonis
+bob cousy
+elgin baylor
+bill walton
+moses malone
+dikembe mutombo
+ben wallace
+chris webber
+grant hill
+penny hardaway
+gilbert arenas
+kemba walker
+demar derozan
+pau gasol
+marc gasol
+tony parker
+rudy gobert
+domantas sabonis
+toni kukoc
+james worthy
+kevin mchale
+robert parish
+john havlicek
+tim hardaway
+lamar odom
+jason williams
+kevin love
+karl-anthony towns
+donovan mitchell
+de'aaron fox
+jamal murray
+jaylen brown
+paolo banchero
+chet holmgren
+tyrese maxey
+breanna stewart
+maya moore
+sabrina ionescu
+cheryl miller

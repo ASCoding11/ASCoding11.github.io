@@ -1,0 +1,63 @@
+prompt: 465 | Name a part of the body with exactly four letters
+# Four letters as typed. Plain plurals count where people would type them (legs, arms, eyes, ears, toes, hips,
+# ribs, jaws), since the hand-written list already takes lips, gums and feet.
+
+[said]
+# Most said first: the big four-letter parts, then the plurals, then the lower leg and the hand.
+hand
+head
+nose
+--- 3
+foot
+knee
+neck
+face
+back
+hair
+chin
+--- 10
+legs
+arms
+eyes
+ears
+toes
+lips
+skin
+heel
+shin
+palm
+calf
+butt
+nail
+bone
+hips
+lung
+ribs
+gums
+vein
+brow
+--- 30
+sole
+limb
+arch
+iris
+mole
+lash
+jaws
+guts
+pecs
+bust
+
+[lure]
+
+[gem]
+# The back of the neck, the soft end of the ear, the forearm bone on the little-finger side.
+nape
+lobe
+ulna
+jowl
+pore
+lens
+
+[deep]
+# Nothing to name: womb, pate, side, loin, lats, disc, core and quad are on no said line, so they score 90.

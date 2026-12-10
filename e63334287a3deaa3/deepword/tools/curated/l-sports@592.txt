@@ -1,0 +1,135 @@
+prompt: 592 | Name a team sport
+# The filter names 75 team sports, all correct (bobsled, rowing and curling have crews; relay and tug of war are
+# team events). Many more team games are let in under [add].
+
+[said]
+soccer
+basketball
+baseball
+--- 3
+american football
+volleyball
+hockey
+softball
+lacrosse
+rugby
+cricket
+--- 10
+water polo
+field hockey
+dodgeball
+kickball
+ultimate frisbee
+handball
+netball
+cheerleading
+flag football
+rowing
+relay
+curling
+futsal
+beach volleyball
+polo
+rugby league
+australian rules football
+gaelic football
+tug of war
+esports
+--- 30
+rounders
+tee ball
+wiffle ball
+paintball
+laser tag
+roller derby
+bobsled
+synchronized swimming
+dragon boat racing
+rugby union
+rugby sevens
+touch football
+wheelchair basketball
+beach soccer
+spikeball
+sand volleyball
+quidditch
+roller hockey
+street hockey
+sled hockey
+ringette
+broomball
+box lacrosse
+walking football
+canadian football
+arena football
+
+[lure]
+sepak takraw
+kabaddi
+underwater hockey
+bossaball
+
+[deep]
+
+[gem]
+korfball
+kho kho
+bandy
+tchoukball
+pesapallo
+kin ball
+fistball
+canoe polo
+
+[add]
+# Team roping, mounted games and flyball are team events with animals. Ekiden is a relay road race.
+canadian football
+arena football
+kin ball
+fistball
+throwball
+newcomb ball
+wallyball
+pushball
+cycle ball
+horseball
+motoball
+gateball
+chinlone
+underwater rugby
+streetball
+3x3 basketball
+tag rugby
+powerchair football
+amputee football
+calcio storico
+bicycle polo
+elephant polo
+lapta
+oina
+kilikiti
+vigoro
+punchball
+ball badminton
+torball
+beep baseball
+wheelchair curling
+team roping
+mounted games
+flyball
+outrigger canoeing
+ekiden
+adventure racing
+airsoft
+guts
+wiffle ball
+beach ultimate
+synchronized skating
+cheer
+beach rugby
+snow volleyball
+footvolley
+kho kho
+gaelic handball
+
+[drop]

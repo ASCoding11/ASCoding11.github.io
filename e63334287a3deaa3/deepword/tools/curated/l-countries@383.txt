@@ -1,0 +1,86 @@
+prompt: 383 | Name a country with a really long name
+# List "countries", filter ^.{11}: eleven characters or more, and the space counts. So "South Korea" and "Saint
+# Lucia" (ten letters and a space) pass while "Kazakhstan" and "Madagascar" (ten letters) were refused, which no
+# player could guess. The fourteen one-word names of ten letters are let in under [add], so the line is the same
+# for everybody: ten letters or more. A formal name typed in full counts as well, and here it is the natural
+# answer ("United States of America", "Democratic Republic of the Congo").
+
+[said]
+# What a class says for "a really long name": the names with "of" and "and" in them, then the long single words.
+united states
+democratic republic of the congo
+united kingdom
+--- 3
+papua new guinea
+united arab emirates
+dominican republic
+czech republic
+kazakhstan
+afghanistan
+switzerland
+--- 10
+philippines
+bosnia and herzegovina
+trinidad and tobago
+madagascar
+central african republic
+netherlands
+new zealand
+south africa
+saudi arabia
+uzbekistan
+azerbaijan
+bangladesh
+mozambique
+luxembourg
+north korea
+south korea
+el salvador
+northern ireland
+sierra leone
+vatican city
+--- 30
+south sudan
+ivory coast
+north macedonia
+montenegro
+seychelles
+solomon islands
+marshall islands
+
+[lure]
+# Liechtenstein, Kyrgyzstan and Burkina Faso are the list's own lures: the "long name" everybody reaches for
+# pays 30 here.
+
+[deep]
+# Nothing to write: Tajikistan, Mauritania, Micronesia, the Republic of the Congo, Saint Lucia, the Cook Islands,
+# Sint Maarten, Somaliland and Northern Cyprus are deep because no said line names them.
+
+[gem]
+# The longest everyday names of all, and the longest -stan: real depth for this question.
+saint vincent and the grenadines
+sao tome and principe
+saint kitts and nevis
+antigua and barbuda
+equatorial guinea
+guinea bissau
+turkmenistan
+
+[add]
+# The one-word names of exactly ten letters (see the note at the top).
+azerbaijan
+bangladesh
+kazakhstan
+kyrgyzstan
+luxembourg
+madagascar
+mauritania
+micronesia
+montenegro
+mozambique
+seychelles
+tajikistan
+uzbekistan
+somaliland
+
+[drop]

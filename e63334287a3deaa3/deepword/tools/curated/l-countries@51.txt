@@ -1,0 +1,56 @@
+prompt: 51 | Name a country that starts with S
+# List "countries", filter ^s. All 26 countries whose English name starts with S are here, checked one by one,
+# with Scotland, and Somaliland and Sint Maarten from the data. A line must pass the filter as it is written.
+
+[said]
+# The three everybody has, then the "South" and "Saudi" names, then down to the ones a class reaches late.
+spain
+sweden
+switzerland
+--- 3
+south africa
+south korea
+saudi arabia
+scotland
+singapore
+syria
+serbia
+--- 10
+sri lanka
+somalia
+sudan
+slovakia
+slovenia
+south sudan
+senegal
+samoa
+sierra leone
+seychelles
+# The old name of Eswatini (until 2018) is still the one people know. It is an old name, so it is kept out of the
+# Abyss: placed here it pays 50.
+swaziland
+
+[lure]
+
+[deep]
+# Nothing to write: Somaliland and Sint Maarten are deep because no said line names them.
+
+[gem]
+# Seven real S countries almost nobody gets to: two islands on the equator off Africa, the smallest country in
+# South America, the republic inside Italy, and four island states.
+sao tome and principe
+suriname
+san marino
+saint kitts and nevis
+saint lucia
+solomon islands
+saint vincent and the grenadines
+
+[add]
+
+[drop]
+# Let through by a spelling that is not a name starting with S: "the States", the slang "Straya", and "Salvador"
+# without its El.
+united states
+australia
+el salvador

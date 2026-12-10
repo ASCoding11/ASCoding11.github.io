@@ -1,0 +1,69 @@
+prompt: 684 | Name a car brand with five letters or fewer
+# Two to five letters as typed. Short nicknames count under the brand they name (chevy, benz, vw, lambo).
+# This prompt's own lines come before the list's.
+
+[said]
+ford
+honda
+bmw
+--- 3
+tesla
+audi
+jeep
+kia
+dodge
+chevy
+mazda
+--- 10
+lexus
+vw
+gmc
+volvo
+ram
+benz
+mini
+fiat
+lambo
+buick
+acura
+lucid
+byd
+lotus
+smart
+scion
+isuzu
+opel
+skoda
+saab
+--- 30
+mg
+seat
+rover
+geely
+nio
+cupra
+dacia
+lada
+tata
+scout
+amc
+alfa
+chery
+haval
+ds
+ineos
+
+[lure]
+yugo
+rimac
+ssc
+tvr
+
+[gem]
+Tatra
+Horch
+Cord
+Stutz
+Praga
+Elva
+Zenvo

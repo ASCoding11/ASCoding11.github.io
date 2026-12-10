@@ -1,0 +1,285 @@
+list: rhgo
+# Curated answers for the list "rhgo" (bank file l-rhgo.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   196 | Name a word that rhymes with GO
+# Then: node tools/curate.js check rhgo
+
+[said]
+# What people actually say, most said first: no, so and the -ow words, then the other short ones, then the
+# everyday words that end in -o and -ow.
+no
+so
+show
+--- 3
+snow
+know
+low
+slow
+grow
+blow
+toe
+--- 10
+row
+bow
+throw
+flow
+glow
+crow
+hello
+oh
+though
+dough
+mow
+tow
+hoe
+yo
+whoa
+pro
+bro
+sew
+owe
+ago
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+below
+doe
+foe
+joe
+woe
+although
+yellow
+window
+rainbow
+pillow
+elbow
+shadow
+arrow
+tomorrow
+zero
+hero
+echo
+radio
+video
+piano
+mango
+yo yo
+stow
+ho
+quo
+bingo
+hippo
+rhino
+taco
+photo
+logo
+solo
+also
+follow
+hollow
+swallow
+narrow
+tiptoe
+burrow
+borrow
+sorrow
+meadow
+studio
+banjo
+cargo
+tango
+lego
+jello
+info
+typo
+memo
+ego
+disco
+limbo
+potato
+tomato
+sow
+doh
+beau
+
+[lure]
+# The long ones people reach for to look clever.
+tornado
+volcano
+domino
+buffalo
+mosquito
+flamingo
+avocado
+burrito
+
+[gem]
+# Real, findable, and fun to land on.
+mistletoe
+armadillo
+incognito
+pistachio
+archipelago
+gazebo
+portmanteau
+escargot
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+ticktacktoe|tic tac toe|tick tack toe|tictactoe
+tallyho|tally ho
+# ---- one-syllable rhymes the list missed
+ho|ho ho ho
+faux
+throe
+mho
+# ---- everyday words in -o
+Jello|jell o
+Lego|legos
+dino
+kimono
+tobacco
+dojo
+afro
+pogo|pogo stick
+pesto
+bongo|bongos
+ammo
+camo
+psycho
+neato
+lotto
+ludo
+rondo
+kendo
+aikido
+bushido
+taekwondo|tae kwon do
+portobello
+Othello
+# ---- food
+churro
+habanero
+pimento
+macchiato
+alfredo
+miso
+queso
+orzo
+chorizo
+garbanzo
+radicchio
+carpaccio
+pomelo
+pekoe
+sweet potato
+hot potato
+couch potato
+cookie dough
+playdough|play dough|play doh|playdoh
+sloppy joe
+# ---- music and art
+arpeggio
+capriccio
+scherzo
+fortissimo
+pianissimo
+graffito
+terrazzo
+art deco
+pierrot
+# ---- from French, with a silent last letter
+haricot
+argot
+sabot
+jabot
+bon mot
+# ---- phrases that dictionaries list
+status quo
+quid pro quo
+gung ho
+so so
+no no
+uh oh
+heave ho
+to and fro
+al fresco|alfresco
+mumbo jumbo
+slo mo|slomo|slow mo
+game show
+talk show
+no show
+slideshow|slide show
+cash flow|cashflow
+# ---- people
+tyro
+mafioso
+paparazzo
+semipro|semi pro
+# ---- other
+biro
+giro
+verso
+shako
+magneto
+imago
+farrago
+geronimo
+# ---- well-known names (the list already has Oreo, Romeo, Morocco and Colorado)
+Mexico
+Tokyo
+Ohio
+Idaho
+Chicago
+Toronto
+Ontario
+Monaco
+Cairo
+Oslo
+Kyoto
+Puerto Rico
+San Francisco
+San Diego
+Sacramento
+Orlando
+El Paso
+Kilimanjaro
+Pluto
+Plato
+Galileo
+Michelangelo
+Leonardo
+Picasso
+Pinocchio
+Mario
+Nintendo
+Nemo
+Elmo
+Zorro
+Frodo
+Dumbo
+Navajo
+El Dorado|eldorado
+Virgo
+Scorpio
+Leo
+
+[drop]
+# Data answers that do not end in the sound of "go": these four rhyme with "cow".
+plough
+sough
+kowtow
+ow
+# not for a school game
+fellatio
+sambo
+abo
+# added on resume: not long-"o" words, or not words at all
+turbot
+lowe
+foh
+poh
+wo
+
+[show]

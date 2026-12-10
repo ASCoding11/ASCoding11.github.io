@@ -1,0 +1,89 @@
+prompt: 456 | Name a man-made (synthetic) chemical element
+# List "elements". The filter is a hand-written list of 28 names: technetium, promethium and everything from
+# neptunium (93) to oganesson (118). Checked (December 2026): all 28 were first found by making them, and 118 is
+# still the last element anyone has made. Nothing on it is wrong.
+# One miss, let in under [add]: astatine. Like technetium, promethium, neptunium and plutonium it was first made
+# in a machine (Berkeley, 1940) and only afterwards found, in tiny traces, in nature (1943). Francium stays out:
+# it was discovered in a natural mineral (1939).
+# The filter also knows first names only, so every answer is let in again under all its spellings.
+
+[said]
+# The bomb metal, then the three with a famous name in them.
+plutonium
+einsteinium
+californium
+--- 3
+americium
+oganesson
+technetium
+neptunium
+tennessine
+curium
+nobelium
+--- 10
+# The newest names, which made the news in 2016, and the ones named after people a class has heard of.
+nihonium
+moscovium
+fermium
+copernicium
+rutherfordium
+mendelevium
+berkelium
+livermorium
+flerovium
+promethium
+
+[lure]
+# Einsteinium, californium, americium, oganesson and tennessine are the list's lures, but here they are simply the
+# answers people give first, so they are ranked above.
+
+
+[deep]
+# Nothing to write: dubnium, bohrium and hassium are deep because no said line names them.
+
+
+[gem]
+# Named after Glenn Seaborg (while he was alive), Ernest Lawrence, Lise Meitner and Wilhelm Roentgen, after the
+# German city where it was made, and the one that was made three years before anyone found it in nature.
+seaborgium
+lawrencium
+meitnerium
+roentgenium
+darmstadtium
+astatine
+
+[add]
+# Every answer under all its spellings (the filter passed the first name only). Astatine is the one the filter
+# does not have: see the note at the top.
+technetium
+promethium
+astatine
+neptunium
+plutonium
+americium
+curium
+berkelium
+californium
+einsteinium
+fermium
+mendelevium
+nobelium
+lawrencium
+rutherfordium
+dubnium
+seaborgium
+bohrium
+hassium
+meitnerium
+darmstadtium
+roentgenium
+copernicium
+nihonium
+flerovium
+moscovium
+livermorium
+tennessine
+oganesson
+
+[drop]
+# Nothing: every name on the filter's list was first made in a laboratory.

@@ -1,0 +1,875 @@
+list: space
+# Curated answers for the list "space" (bank file l-space.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   258 | Name something you could find in space
+# Wide open: anything that is really out there counts. The data brought astronomers' object types; added here are
+# the things a class actually says (astronaut, spaceship, alien, space junk, nothing), the worlds, moons, stars,
+# constellations, galaxies and nebulae people know by name, spacecraft and telescopes, what people have left up
+# there, what space is made of (gas, dust, light, radiation) and the sights on other worlds.
+# Then: node tools/curate.js check space
+
+[said]
+# Most said first: the three things everyone pictures, then the sun, people and their machines, the scary one.
+star
+planet
+moon
+--- 3
+sun
+astronaut
+asteroid
+rocket
+black hole
+satellite
+earth
+--- 10
+comet
+galaxy
+mars
+meteor
+spaceship
+jupiter
+saturn
+space station
+milky way
+nebula
+venus
+supernova
+pluto
+shooting star
+mercury
+neptune
+uranus
+cosmic dust
+space shuttle
+universe
+--- 30
+# Past here an answer scores 70: things most people know are up there, but few say first.
+meteorite
+telescope
+constellation
+solar system
+dwarf planet
+rocks
+gas
+ice
+radiation
+light
+zero gravity
+asteroid belt
+exoplanet
+red giant
+white dwarf
+neutron star
+quasar
+pulsar
+rover
+hubble
+james webb
+halleys comet
+andromeda
+the big dipper
+orion
+north star
+eclipse
+aurora
+meteor shower
+big bang
+titan
+europa
+gas giant
+sputnik
+apollo
+voyager
+kuiper belt
+oort cloud
+space suit
+space probe
+starlink
+cosmos
+solar flare
+sunspot
+dark energy
+red dwarf
+hydrogen
+helium
+saturns rings
+crater
+gravity
+space capsule
+moon rock
+flag
+solar wind
+ceres
+io
+ganymede
+phobos
+sirius
+betelgeuse
+alpha centauri
+event horizon
+supermassive black hole
+
+[lure]
+# The "clever" picks lots of people reach for.
+alien
+ufo
+nothing
+space junk
+wormhole
+dark matter
+darkness
+vacuum
+
+[gem]
+# Real, findable, and a small joy to think of: the sports car launched as a test load, the record of Earth's
+# sounds on the Voyagers, the golf balls hit on the Moon, the tool bag an astronaut let go of, the famous towers
+# of gas, the first visitor from another star, the tallest volcano known and the storm bigger than Earth.
+tesla roadster
+golden record
+golf ball
+tool bag
+pillars of creation
+oumuamua
+olympus mons
+great red spot
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+star|stars in the sky|twinkling star
+sun|our sun|sol|the sun star
+moon|luna|earths moon|our moon|moons
+earth|our planet|planet earth|home planet|blue marble|world
+mars|red planet
+jupiter|jove
+saturn|ringed planet
+pluto|pluton
+black hole|black holes|dark hole|blak hole
+galaxy|galaxies|galaxys
+milky way|our galaxy|milky way spiral
+nebula|nebulas|nebular|gas nebula
+supernova|exploding star|star explosion|supanova|stellar explosion
+satellite|satellites|artificial satellite|man made satellite|sattelites|satelites
+comet|comets|commet|comit
+asteroid|asteroids|space rock|asteroide|astroids|asteroyd
+meteor|meteors|meteoroid|meteoroids|metior|meator|fireball|bolide
+meteorite|meteorites|meteorit
+asteroid belt|asteroid field|the belt|main belt
+kuiper belt|kuiper|kieper belt|kyper belt|edgeworth kuiper belt
+oort cloud|ort cloud|oort|oorts cloud
+halleys comet|haley comet|halley|halley s comet|hailey comet|haileys comet
+andromeda|andromeda galaxy|m31|messier 31|andromida|andromeda nebula
+quasar|quasars|quazar
+pulsar|pulsars
+neutron star|neutron stars|nutron star
+white dwarf|white dwarfs|white dwarf star|white dwarves
+red giant|red giants|red giant star
+red dwarf|red dwarfs|red dwarf star|m dwarf
+brown dwarf|brown dwarfs
+wormhole|worm hole|wormholes|einstein rosen bridge|worm holes
+dark matter|darkmatter|black matter
+dark energy|darkenergy
+exoplanet|exoplanets|exo planet|alien planet|alien world|planets around other stars
+dwarf planet|dwarf planets|minor world
+constellation|constellations|star sign|zodiac|zodiac constellation|star pattern|star signs
+the big dipper|big dipper|ursa major|great bear|plough|big bear
+orion|orions belt|orion the hunter|orion constellation
+north star|northern star|lodestar
+sirius|sirius a|sirius star
+alpha centauri|alpha centari|rigil kentaurus|toliman|alpha cen
+proxima centauri|proxima|proxima centari
+titan|saturns moon titan
+space station|space stations|orbital station|space lab|i s s|the iss
+hubble|hubble space|hst|hubble telescop
+james webb|webb|james web|james webb scope|webb space telescope|j w s t
+voyager|voyager 1|voyager 2|voyager probe|voyager one|voyager two|voyager spacecraft|voyagers
+rocket|rockets|rocket ship|rocketship|space rocket|missile
+space shuttle|shuttle|the shuttle|space shuttles|shuttles|orbiter
+rover|rovers|mars rover|space rover|moon rover|robot rover
+cosmic rays|cosmic ray|cosmic radiation rays
+solar wind|solar winds|stellar wind
+solar flare|solar flares|sun flare|coronal mass ejection|cme|solar storm|solar storms
+sunspot|sunspots|sun spot|sun spots
+eclipse|solar eclipse|lunar eclipse|eclipses|total eclipse
+aurora|auroras|southern lights|aurora borealis|aurora australis|polar lights
+meteor shower|meteor showers|meteor storm|perseids|leonids|geminids
+shooting star|shooting stars|falling star|falling stars
+big bang|the big bang|big bang leftovers
+universe|the universe|multiverse|observable universe
+star cluster|cluster of stars|star clusters
+magnetar|magnetars
+gamma ray burst|gamma ray bursts|grb
+event horizon|event horizons
+singularity|singularities|gravitational singularity
+lunar module|lunar lander|moon lander|lem|eagle lander|lunar landers|eagle
+sputnik|sputnik 1|sputnick|sputnik one|sputnic
+apollo|apollo 11|apollo spacecraft|apollo capsule|apollo 13|apollo mission
+moon base|lunar base|moon colony|lunar outpost
+planet|planets|other planets|other worlds
+gas giant|gas giants|ice giant|ice giants
+supermassive black hole|super massive black hole|giant black hole
+impact crater|crater|craters|moon crater|moon craters|lunar crater
+cosmic dust|dust|dust cloud|stardust|dust particles|space dust cloud|dust clouds
+interstellar cloud|gas clouds|cloud of gas|clouds of gas
+rogue planet|rogue planets|free floating planet
+binary star|binary stars|twin stars
+planetary ring|rings|ring|planet rings|planetary rings|saturns rings|rings of saturn|saturn rings|ring of saturn
+nova|novas|novae
+protostar|new star|newborn star|star being born
+molecular cloud|star nursery|star forming region|stellar nurseries
+celestial body|celestial bodies|heavenly body|heavenly bodies|celestial object|space object|astronomical object
+terrestrial planet|rocky planets|rocky world
+ocean world|ocean worlds
+spiral galaxy|spiral galaxies
+dwarf galaxy|dwarf galaxies|satellite galaxy
+galaxy cluster|galaxy clusters
+white hole|white holes
+hot jupiter|hot jupiters
+super-earth|super earth|super earths|superearth
+exomoon|exomoons
+planetary nebula|planetary nebulas
+supernova remnant|supernova remnants|remains of a supernova
+accretion disk|accretion disks
+fast radio burst|fast radio bursts|radio burst
+hypernova|hyper nova
+kilonova|neutron star collision|neutron star merger
+variable star|variable stars
+supergiant|super giant|supergiants|super giant star
+red supergiant|red supergiants|red super giant
+blue giant|blue giants|blue star|blue stars
+hypervelocity star|runaway star|runaway stars
+subsatellite|moon of a moon
+stellar black hole|small black hole
+intermediate-mass black hole|intermediate mass black hole|middleweight black hole
+minor-planet moon|asteroid moons|moon of an asteroid
+temporary satellite|mini moon|minimoon|mini moons
+trans-neptunian object|kuiper belt object|kbo|kuiper belt objects
+sungrazing comet|sun grazer|kreutz sungrazer
+great comet|bright comet
+periodic comet|returning comet
+interstellar medium|interstellar space|space between the stars
+gravitational lens|einstein ring|einstein cross
+dark nebula|dark cloud
+emission nebula|glowing nebula
+g-type main-sequence star|sun like star|sunlike star
+solar analog|solar twin
+strange star|quark star
+dark star|dark stars
+black dwarf|black dwarfs
+moonlet|moonlets
+shepherd moon|shepherd moons
+icy moon|icy moons|ice moon
+lava planet|lava world|lava planets
+eyeball planet|eyeball planets
+zombie star|zombie stars
+void|voids|cosmic void|cosmic voids|bootes void|great void|empty space|emptiness
+# ---- people and other living things
+Astronaut|astronauts|astronot|astronaught|astranaut|astronut|space man|spaceman|spacemen|space explorer|space traveler|space traveller|spacewoman|people|humans|human|person|man|crew|space crew
+Cosmonaut|cosmonauts|russian astronaut|kosmonaut
+Taikonaut|taikonauts|chinese astronaut
+Space tourist|space tourists|tourist|tourists|space passenger
+Spacewalker|spacewalk|space walk|space walker|eva|astronaut on a spacewalk
+Alien|aliens|extraterrestrial|extraterrestrials|alien life|et|e t|martian|martians|little green men|alien lifeform|extra terrestrial|space alien|space aliens|aleins|alians|aliens maybe|life|alien life forms|life forms|extraterrestrial life
+UFO|ufos|u f o|flying saucer|flying saucers|unidentified flying object|alien spaceship|alien ship|alien spacecraft|uap|alien craft
+Space dog|laika|dog|dogs in space|soviet space dog|belka and strelka
+Space monkey|monkey|chimp|chimpanzee|ham the chimp|space chimp|ham the astrochimp
+Tardigrade|tardigrades|water bear|water bears|moss piglet
+Bacteria|microbes|germs|microbe|microorganisms|space germs
+Animals|animal|space animals|creatures|pets
+Mice|mouse|rats|rodents|space mice
+Fruit flies|fruit fly|flies|insects|bugs
+Spiders|spider|space spiders|arabella and anita
+Tortoises|tortoise|turtles|turtle|zond tortoises
+Space cat|cat|felicette|félicette|cats
+Fish|jellyfish|frogs|frog|newts|zebrafish|tadpoles
+Worms|worm|nematodes|roundworms
+# ---- machines people have put up there, by kind
+Spaceship|space ship|spaceships|space ships|spacecraft|space craft|space vehicle|spacecrafts|star ship|ship|ships|space vessel|crewed spacecraft
+Space probe|probe|probes|space probes|unmanned probe|robotic probe|deep space probe|unmanned spacecraft|robot probe
+Telescope|telescopes|space telescope|space telescopes|orbiting telescope|space observatory
+Space junk|space debris|space trash|space garbage|orbital debris|junk|debris|trash|garbage|space rubbish|rubbish|space litter|litter|space waste|dead satellite|dead satellites|broken satellite|old satellites|defunct satellite|scrap metal|satellite debris|spacejunk|paint flecks|paint chips|flecks of paint|nuts and bolts|bolts|screws|lost bolts|debris field|debris cloud
+Space capsule|capsule|crew capsule|space pod|pod|escape pod|capsules|command module|crew module
+Lander|landers|moon landers|mars lander|landing craft|robot lander
+Orbiter spacecraft|mars orbiter|lunar orbiter
+Rocket booster|booster|boosters|rocket boosters|spent booster|rocket stage|rocket stages|upper stage|spent rocket stage|used rocket|rocket parts|rocket part|rocket body|rocket debris
+Fuel tank|external tank|fuel tanks|rocket fuel|fuel|propellant tank
+Rocket engine|engine|engines|thruster|thrusters|rocket engines|ion engine|ion thruster
+Solar panel|solar panels|solar array|solar arrays|solar cells|solar wings
+Solar sail|light sail|solar sails|lightsail
+Antenna|antennas|satellite dish|dish|radio antenna|antennae|high gain antenna
+Camera|cameras|space camera|hasselblad
+Robotic arm|robot arm|canadarm|canadarm2|robotic arms|space arm
+Airlock|air lock|hatch|airlocks
+Docking port|docking station|docking ring|docking adapter
+Space suit|spacesuit|space suits|spacesuits|astronaut suit|pressure suit|emu|space helmet|helmet|astronaut helmet|space gloves
+Jetpack|jet pack|manned maneuvering unit|mmu|safer
+Oxygen tank|oxygen tanks|air tank|air supply|life support|oxygen supply|oxygen
+Tether|safety tether|tethers|space tether|umbilical
+Space toilet|toilet|zero gravity toilet
+Space pen|pen|pens|pencil|pencils|zero gravity pen
+Duct tape|tape|gaffer tape
+Guitar|space guitar|chris hadfields guitar|musical instrument|keyboard|saxophone
+Coffee machine|espresso machine|isspresso|coffee
+3D printer|3d printers|printer
+Landing site|apollo landing site|moon landing site|landing sites|descent stage|landing stage
+Hypergiant|hypergiants|hypergiant star
+Main sequence star|main sequence|main sequence stars|ordinary star
+Space food|astronaut food|freeze dried food|astronaut ice cream|food|freeze dried ice cream|tang
+Sleeping bag|sleeping bags|sleep station|astronaut sleeping bag
+Treadmill|exercise bike|space treadmill|exercise machine
+Laptop|laptops|computer|computers|flight computer
+Skylab|sky lab|skylab station|skylab space station
+Plants|plant|space plants|space garden|lettuce|space lettuce|greenhouse|flowers|zinnias|seeds
+Spy satellite|spy satellites|reconnaissance satellite|military satellite
+Weather satellite|weather satellites|goes|goes satellite|meteosat
+GPS satellite|gps|gps satellites|navigation satellite|navstar|galileo satellite|glonass
+Communications satellite|communication satellite|comsat|tv satellite|telecom satellite|communications satellites|telstar|intelsat
+Starlink|starlink satellite|starlink satellites|star link|starlink train
+Cubesat|cube sat|cubesats|microsatellite|nanosatellite|small satellite
+Space mirror|mirror|mirrors|telescope mirror
+Atomic clock|clock|clocks
+Nuclear reactor|rtg|plutonium|nuclear battery|radioisotope generator
+Heat shield|heat shields|heat tiles|thermal tiles
+Parachute|parachutes
+Moon buggy|lunar rover|lunar roving vehicle|moon car|lunar buggy|moon rover buggy|lrv
+Space plane|spaceplane|x 37b|x37b|x 37|spaceshiptwo|spaceshipone|buran
+Cargo spacecraft|cargo ship|cargo spacecraft|supply ship|resupply ship|progress|cygnus cargo ship|htv|atv
+# ---- crewed spacecraft and stations by name
+International Space Station|zarya|unity module|destiny module|cupola|kibo|columbus module|zvezda
+Mir|mir space station|mir station
+Tiangong|tiangong space station|chinese space station|tiangong 1|tiangong 2|tianhe|china space station
+Salyut|salyut 1|salyut 7|salyut station
+Soyuz|soyuz capsule|soyuz spacecraft|soyuz rocket
+Vostok|vostok 1|vostok capsule
+Voskhod
+Mercury capsule|friendship 7|freedom 7|project mercury|mercury spacecraft
+Gemini|gemini capsule|gemini spacecraft|project gemini|gemini constellation
+Crew Dragon|dragon|dragon capsule|spacex dragon|dragon spacecraft|cargo dragon|dragon 2|spacex capsule
+Starliner|boeing starliner|cst 100
+Orion capsule|orion spacecraft|artemis|artemis capsule|artemis 1|artemis 2|orion crew capsule|integrity
+Shenzhou|shenzhou capsule|shenzhou spacecraft
+Starship|spacex starship|super heavy|starship rocket
+Falcon 9|falcon|falcon heavy|falcon rocket|spacex rocket|falcon nine
+Saturn V|saturn 5|saturn v rocket|saturn five|saturn rocket
+Space Launch System|sls|sls rocket|artemis rocket
+New Shepard|blue origin|new glenn|blue origin rocket
+Columbia|space shuttle columbia|columbia shuttle
+Challenger|space shuttle challenger|challenger shuttle
+Discovery|space shuttle discovery|discovery shuttle
+Atlantis|space shuttle atlantis|atlantis shuttle
+Endeavour|endeavor|space shuttle endeavour|space shuttle endeavor
+# ---- telescopes and satellites by name
+Kepler telescope|kepler|kepler space telescope|kepler spacecraft
+Chandra|chandra x ray observatory|chandra telescope
+Spitzer|spitzer space telescope|spitzer telescope
+TESS|transiting exoplanet survey satellite|tess telescope
+Gaia|gaia telescope|gaia spacecraft|gaia satellite
+Euclid|euclid telescope|euclid space telescope
+Planck|planck satellite|planck telescope
+Herschel telescope|herschel space observatory|herschel
+Fermi telescope|fermi|fermi gamma ray telescope
+WMAP|wilkinson microwave anisotropy probe
+COBE|cosmic background explorer
+SOHO|solar and heliospheric observatory|soho spacecraft
+Solar Dynamics Observatory|sdo
+Explorer 1|explorer one|explorer satellite
+Vanguard 1|vanguard|vanguard satellite
+Landsat|landsat satellite|earth observation satellite|earth observing satellite
+Envisat
+Nancy Grace Roman telescope|roman telescope|roman space telescope
+SPHEREx|spherex telescope
+# ---- robot explorers by name
+Pioneer|pioneer 10|pioneer 11|pioneer probe|pioneer spacecraft
+New Horizons|new horizons probe|new horizon
+Cassini|cassini huygens|cassini probe|cassini spacecraft
+Huygens|huygens probe|huygens lander
+Juno|juno probe|juno spacecraft|juno orbiter
+Galileo probe|galileo|galileo spacecraft|galileo orbiter
+Parker Solar Probe|parker probe|parker|solar probe
+Curiosity|curiosity rover|mars curiosity|msl
+Perseverance|perseverance rover|percy|percy rover
+Opportunity|opportunity rover|oppy
+Spirit|spirit rover
+Sojourner|sojourner rover
+Mars Pathfinder|pathfinder
+Ingenuity|ingenuity helicopter|mars helicopter|ginny
+Zhurong|zhurong rover
+Tianwen-1|tianwen 1|tianwen|tianwen 2
+Viking|viking 1|viking 2|viking lander|viking landers
+Mariner|mariner 4|mariner 9|mariner 10|mariner 2|mariner probe
+Venera|venera 7|venera 13|venera probe|venera lander
+Magellan|magellan probe|magellan spacecraft
+MESSENGER|messenger probe
+BepiColombo|bepi colombo
+Luna probe|luna 2|luna 9|luna 3|luna 16|luna 25|lunik
+Lunokhod|lunokhod 1|lunokhod 2
+Surveyor|surveyor 3|surveyor lander|surveyor 1
+Ranger|ranger 7|ranger probe
+Chang'e|change|chang e|change 4|change 5|change 6|change 3
+Yutu|yutu rover|jade rabbit|jade rabbit rover|yutu 2
+Chandrayaan|chandrayaan 3|chandrayaan 1|chandrayaan 2|vikram|vikram lander
+Pragyan|pragyan rover
+Mangalyaan|mars orbiter mission
+Lunar Reconnaissance Orbiter|lro
+Odysseus lander|odysseus|odie|im 1|nova c
+Blue Ghost|blue ghost lander
+SLIM|slim lander|moon sniper
+Beresheet|beresheet lander
+Phoenix lander|phoenix|phoenix mars lander
+InSight|insight lander|mars insight
+Mars Reconnaissance Orbiter|mro
+MAVEN|maven orbiter
+Mars Odyssey|2001 mars odyssey
+Mars Express
+Mars Global Surveyor|mgs
+Hope probe|emirates mars mission|al amal
+Rosetta|rosetta probe|rosetta spacecraft
+Philae|philae lander
+Giotto|giotto probe
+Deep Impact|deep impact probe
+Stardust probe|stardust spacecraft
+Hayabusa|hayabusa2|hayabusa 2
+OSIRIS-REx|osiris rex|osirisrex|osiris apex
+DART|dart spacecraft|double asteroid redirection test
+Lucy|lucy spacecraft|lucy probe
+Psyche spacecraft|psyche probe
+Dawn|dawn spacecraft|dawn probe
+NEAR Shoemaker|near shoemaker probe|near probe
+Europa Clipper|clipper|europa clipper probe
+JUICE|jupiter icy moons explorer|juice probe
+Ulysses|ulysses probe
+Solar Orbiter|solo
+Akatsuki
+Hera|hera spacecraft
+MMX|martian moons exploration|idefix rover
+SMILE|smile satellite
+Pandora telescope|pandora smallsat
+# ---- what people have left up there
+Tesla Roadster|tesla|starman|elon musks car|tesla car|car|a car|sports car|roadster|elons tesla|elon musks tesla|red tesla|spacex tesla|cars
+Golden Record|voyager golden record|golden records|voyager record|gold record|golden disc|pioneer plaque|plaque|plaques
+Golf ball|golf balls|golfball|alan shepards golf ball|golf club
+Tool bag|toolbag|lost tool bag|tool kit|toolbox|tools|tool|wrench|spanner|lost wrench|spatula|lost glove|glove|lost tools|screwdriver|hammer
+Flag|flags|american flag|us flag|flag on the moon|flags on the moon|moon flag|american flags
+Footprints|footprint|boot prints|bootprints|footprints on the moon|astronaut footprints|bootprint|tire tracks|rover tracks
+Moon rock|moon rocks|lunar rock|lunar rocks|moonrock|lunar samples|moon samples
+Moon dust|lunar dust|regolith|lunar regolith|lunar soil|moondust|moon soil
+Retroreflector|retroreflectors|laser reflector|lunar reflector|laser reflectors|reflector
+Family photo|photo|photograph|picture|charles dukes family photo|photos
+Feather|falcon feather|hammer and feather
+Time capsule|time capsules|message in a bottle|message to aliens|message
+Urn|ashes|human ashes|cremated remains|space burial
+Wreckage|crash site|crashed probe|crashed spacecraft|crashed lander|wreck
+Lego figures|lego|lego minifigures|lego astronauts
+Bible|lunar bible
+Statue|fallen astronaut|fallen astronaut statue|sculpture
+# ---- what space is made of
+Nothing|nothingness|not much|nothing at all|empty|blank|none
+Vacuum|vaccum|vacum|vacuum of space|the vacuum|a vacuum|vaccuum
+Darkness|dark|the dark|blackness|black|pitch black|pitch dark
+Silence|quiet|no sound
+Cold|coldness|freezing cold|the cold|extreme cold|absolute zero|freezing temperatures
+Heat|extreme heat|extreme temperatures|high temperatures
+Light|starlight|sunlight|star light|light rays|sun light|photons|photon|moonlight|sunshine|sun rays|sunbeams|rays|sun ray
+Radiation|solar radiation|space radiation|cosmic radiation|uv rays|ultraviolet|uv light|ultraviolet light|radioactivity|uv radiation|ultraviolet radiation
+Gravity|gravitational pull|gravitational force|gravitation|gravitational field|gravity wells|gravity well
+Zero gravity|zero g|microgravity|weightlessness|no gravity|micro gravity|zero gravity conditions|antigravity|anti gravity|0 gravity|low gravity
+Gas|gases|gasses|space gas|interstellar hydrogen
+Hydrogen|hydrogen gas|hydrogen atoms|h2
+Helium|helium gas
+Plasma|plasmas|ionized gas|ionised gas
+Rocks|rock|boulders|boulder|stones|stone|pebbles|rubble|rubble pile
+Ice|space ice|ice chunks|frozen water|water ice|ice crystals|ice particles
+Water|water vapor|water vapour|liquid water|h2o
+Metal|metals|iron|nickel|gold|platinum|heavy metals|ore
+Diamonds|diamond|diamond rain|space diamonds
+Carbon|carbon dioxide|co2|dry ice|graphite
+Methane|methane ice|methane lakes|methane seas|ammonia
+Atoms|atom|particles|particle|molecules|molecule|matter|subatomic particles|elements|chemicals
+Neutrinos|neutrino
+Antimatter|anti matter|positrons
+Electrons|protons|electron|proton|ions|charged particles
+Organic molecules|amino acids|building blocks of life|organics|buckyballs
+Energy|kinetic energy|solar energy
+Magnetic field|magnetic fields|magnetism|magnetosphere|magnetospheres
+Gravitational waves|gravity waves|gravitational wave|ripples in spacetime
+Radio waves|radio signals|radio signal|radio wave|signals|signal|wow signal|radio transmissions|radio
+X-rays|x rays|xrays|x ray
+Gamma rays|gamma radiation|gamma ray
+Infrared|infrared light|microwaves|microwave radiation
+Cosmic microwave background|cmb|cosmic background radiation|background radiation|afterglow of the big bang|cmbr
+Spacetime|space time|fabric of space|fabric of spacetime
+Van Allen belts|van allen belt|radiation belt|radiation belts|van allen radiation belt
+Heliosphere|heliopause|termination shock
+Lagrange point|lagrange points|l2|l1|lagrangian point
+Zodiacal light|false dawn|gegenschein
+Comet tail|tail of a comet|comets tail|coma|comet dust|ion tail
+Micrometeoroid|micrometeorite|micrometeoroids|micrometeorites|space pebbles
+Solar corona|corona|suns corona|solar prominence|prominence
+Atmosphere|atmospheres|exosphere|thin atmosphere
+Clouds|cloud|storm clouds|cloud bands
+Storm|storms|dust storm|dust storms|hurricane|lightning|cyclone|space storm
+Solar system|our solar system|the solar system|solar systems|other solar systems
+# ---- sights on other worlds
+Great Red Spot|red spot|jupiters red spot|jupiters storm|jupiters great red spot|the great red spot
+Olympus Mons|mount olympus|olympus mons volcano
+Valles Marineris|mariner valley|mars canyon|canyon|canyons|grand canyon of mars
+Volcano|volcanoes|volcanos|ice volcano|cryovolcano|cryovolcanoes|ice volcanoes|lava
+Mountain|mountains|mountain range|mount sharp|peaks
+Ocean|oceans|sea|seas|subsurface ocean|underground ocean|hidden ocean
+Lake|lakes|methane lake|kraken mare|ligeia mare|hydrocarbon lakes
+Geyser|geysers|plumes|water plumes|ice geysers|plume
+Polar ice cap|ice caps|ice cap|polar caps|polar ice|polar ice caps|martian ice caps
+Sand dunes|dunes|sand|desert|deserts|dune
+Cave|caves|lava tube|lava tubes|moon caves
+Sea of Tranquility|mare tranquillitatis|tranquility base|sea of tranquillity|lunar maria|lunar mare|maria|mare
+Tycho crater|tycho|copernicus crater|clavius|shackleton crater
+Dark side of the moon|far side of the moon|dark side|far side|lunar far side
+Hexagon|saturns hexagon|hexagon storm|saturn hexagon
+Cassini Division|cassini gap|ring gap
+Tiger stripes|enceladus tiger stripes
+Heart of Pluto|plutos heart|tombaugh regio|sputnik planitia
+Jezero crater|jezero|gale crater|gale
+Caloris Basin|caloris
+Maxwell Montes|ishtar terra
+# ---- more worlds of the solar system
+Quaoar
+Orcus
+Gonggong
+Vesta|4 vesta
+Pallas|2 pallas
+Hygiea|10 hygiea
+Juno asteroid|3 juno
+Bennu|101955 bennu
+Ryugu|162173 ryugu
+Apophis|99942 apophis
+Eros|433 eros
+Itokawa|25143 itokawa
+Psyche|16 psyche|psyche asteroid|metal asteroid
+Ida|243 ida
+Dactyl|idas moon
+Gaspra|951 gaspra
+Didymos|didymos asteroid
+Dimorphos|dimorphus
+Arrokoth|ultima thule|486958 arrokoth
+Chiron|2060 chiron
+Oumuamua|ʻoumuamua|omuamua|oumoumoua|oumuamoa|1i oumuamua|interstellar asteroid|interstellar object|interstellar visitor|oumumua
+Borisov|2i borisov|comet borisov|interstellar comet
+3I/ATLAS|3i atlas|comet atlas|c 2025 n1
+Hale-Bopp|hale bopp|comet hale bopp|hale bop
+Comet NEOWISE|neowise
+Shoemaker-Levy 9|shoemaker levy 9|shoemaker levy|comet shoemaker levy
+Comet 67P|67p|churyumov gerasimenko|67p churyumov gerasimenko|rubber duck comet
+Comet Hyakutake|hyakutake
+Comet Encke|encke|enckes comet
+Tempel 1|comet tempel 1|tempel
+Comet Wild 2|wild 2
+Swift-Tuttle|swift tuttle|comet swift tuttle
+Tsuchinshan-ATLAS|tsuchinshan atlas|comet tsuchinshan atlas
+Comet McNaught|mcnaught
+Comet Lovejoy|lovejoy
+Trojan asteroids|trojans|trojan asteroid|jupiter trojans|trojan
+Near-Earth asteroid|near earth asteroid|near earth object|neo|near earth objects|killer asteroid|potentially hazardous asteroid
+Planet Nine|planet x|planet 9|ninth planet
+Scattered disc|scattered disk|scattered disc object
+Mimas|death star moon
+Rhea
+Iapetus
+Dione
+Tethys
+Hyperion
+Phoebe
+Miranda
+Ariel
+Umbriel
+Titania
+Oberon
+Nereid
+Proteus
+Amalthea
+Himalia
+Pandora|pandora moon
+Prometheus|prometheus moon
+Janus
+Epimetheus
+Pan
+Atlas|atlas moon|atlas rocket|atlas v
+Puck
+Nix
+Hydra|hydra constellation|hydra moon
+Kerberos
+Styx
+Dysnomia
+Hiiaka|hi iaka
+Namaka
+Hippocamp
+# ---- stars people know by name
+Vega
+Rigel
+Antares
+Arcturus
+Aldebaran
+Altair
+Canopus
+Deneb
+Capella
+Spica
+Pollux
+Castor
+Procyon
+Regulus
+Fomalhaut
+Bellatrix
+Barnard's Star|barnard star|bernards star
+Algol|demon star
+Mizar|mizar and alcor|alcor
+Eta Carinae|eta carina
+Achernar
+Tau Ceti
+UY Scuti|uy scutti
+Stephenson 2-18|stephenson 2 18|stephenson 218
+VY Canis Majoris|vy cma|vy canis major
+TRAPPIST-1|trappist 1|trappist|trappist system|trappist one
+Sirius B|the pup
+Tabby's Star|kic 8462852|boyajians star
+Wolf 359
+Thuban
+Methuselah star|hd 140283|methuselah
+Earendel
+Zubenelgenubi
+Epsilon Eridani
+R136a1
+Kepler-22|kepler 22
+Kepler-452|kepler 452
+Kepler-186|kepler 186
+Kepler-16|kepler 16
+51 Pegasi|51 peg
+Crab Pulsar
+Vela Pulsar
+Summer Triangle
+Pleiades|seven sisters|m45|pleides|pliades|subaru|the pleiades|pleiades cluster
+Hyades|hyades cluster
+Omega Centauri|omega cen
+Beehive Cluster|praesepe|m44|beehive
+Hercules Cluster|m13|great globular cluster
+47 Tucanae|47 tuc
+Double Cluster|h and chi persei
+Jewel Box|jewel box cluster
+Wild Duck Cluster|m11
+Butterfly Cluster|m6
+Ptolemy Cluster|m7
+# ---- the constellations
+Ursa Minor|little dipper|little bear|small dipper
+Cassiopeia|cassiopia
+Leo|leo constellation
+Scorpius|scorpio
+Taurus|taurus constellation
+Cancer constellation|cancer
+Aquarius
+Virgo
+Libra
+Pisces
+Aries
+Sagittarius|sagitarius|saggitarius
+Capricornus|capricorn
+Pegasus
+Hercules
+Draco
+Crux|southern cross
+Canis Major|great dog
+Canis Minor|little dog constellation
+Perseus
+Cygnus|northern cross
+Centaurus
+Lyra
+Aquila
+Cepheus
+Bootes|boötes
+Corona Borealis|northern crown
+Corona Australis|southern crown
+Auriga
+Cetus
+Delphinus
+Eridanus
+Lepus
+Serpens
+Lupus
+Carina
+Vela
+Puppis
+Pyxis
+Triangulum|triangulum constellation
+Triangulum Australe|southern triangle
+Corvus
+Columba
+Leo Minor
+Grus
+Pavo
+Ophiuchus|ophiucus
+Monoceros
+Camelopardalis
+Phoenix constellation
+Lynx
+Vulpecula
+Fornax
+Tucana
+Chamaeleon
+Telescopium
+Microscopium
+Sextans
+Coma Berenices|berenices hair
+Canes Venatici|hunting dogs
+Sagitta
+Lacerta
+Crater constellation
+Antlia
+Caelum
+Sculptor
+Hydrus
+Dorado
+Pictor
+Volans
+Musca
+Apus
+Indus
+Octans
+Mensa
+Reticulum
+Horologium
+Norma
+Circinus
+Ara
+Piscis Austrinus|southern fish
+Equuleus
+Scutum
+# ---- galaxies and what holds them
+Triangulum Galaxy|m33|messier 33|pinwheel in triangulum
+Large Magellanic Cloud|lmc|magellanic clouds|magellanic cloud|large magellanic
+Small Magellanic Cloud|smc|small magellanic
+Whirlpool Galaxy|m51|whirlpool
+Sombrero Galaxy|m104|sombrero
+Pinwheel Galaxy|m101|pinwheel
+Cartwheel Galaxy|cartwheel
+Cigar Galaxy|m82|cigar
+Bode's Galaxy|m81|bode galaxy
+Messier 87|m87|virgo a|m87 black hole|powehi|m87 galaxy
+Centaurus A|ngc 5128|cen a
+Antennae Galaxies|antennae galaxy|ngc 4038
+Sunflower Galaxy|m63
+Black Eye Galaxy|m64|evil eye galaxy
+Southern Pinwheel|m83
+Tadpole Galaxy|tadpole
+Hoag's Object|hoag object
+Stephan's Quintet|stephan quintet
+IC 1101
+GN-z11|gn z11
+JADES-GS-z14-0|jades gs z14 0
+MoM-z14|mom z14
+Sagittarius Dwarf|sagittarius dwarf galaxy
+Elliptical galaxy|elliptical galaxies|elliptical
+Irregular galaxy|irregular galaxies
+Lenticular galaxy|lenticular
+Ring galaxy|ring galaxies
+Local Group|the local group
+Virgo Cluster|virgo supercluster|virgo galaxy cluster
+Coma Cluster|coma galaxy cluster
+Bullet Cluster
+Laniakea|laniakea supercluster
+Great Attractor|the great attractor
+Sloan Great Wall|sloan wall
+Cosmic web|the cosmic web
+Sagittarius A*|sagittarius a|sgr a|sagittarius a star|sgr a star|milky ways black hole|galactic center|galactic centre|centre of the galaxy|center of the galaxy
+Cygnus X-1|cygnus x 1|cyg x 1
+TON 618|ton618
+Phoenix A|phoenix a black hole
+Galactic halo|dark matter halo|halo
+Spiral arm|spiral arms|orion arm|perseus arm|galactic arm
+Local Bubble|the local bubble
+Fermi bubbles
+# ---- nebulae by name
+Orion Nebula|m42|great orion nebula|orions nebula
+Crab Nebula|m1|crab
+Eagle Nebula|m16
+Pillars of Creation|pillars of creation nebula|the pillars of creation|pillars
+Horsehead Nebula|horsehead|horse head nebula|barnard 33
+Helix Nebula|eye of god|helix
+Ring Nebula|m57
+Carina Nebula|cosmic cliffs|eta carinae nebula
+Cat's Eye Nebula|cat eye nebula|cats eye
+Lagoon Nebula|m8|lagoon
+Trifid Nebula|m20|trifid
+Tarantula Nebula|30 doradus|tarantula
+Butterfly Nebula|ngc 6302|bug nebula
+Veil Nebula|cygnus loop|veil
+Rosette Nebula|rosette
+Dumbbell Nebula|m27|dumbbell
+Omega Nebula|swan nebula|m17
+North America Nebula|ngc 7000
+Flame Nebula
+Boomerang Nebula|boomerang|coldest place in the universe
+Hourglass Nebula|engraved hourglass nebula
+Cone Nebula|christmas tree cluster
+Bubble Nebula|ngc 7635
+Coalsack|coalsack nebula|coal sack
+Southern Ring Nebula|ngc 3132
+Heart Nebula|heart and soul nebulae
+California Nebula
+Pelican Nebula
+Witch Head Nebula|witchhead nebula
+Red Rectangle|red rectangle nebula
+Ant Nebula
+Eskimo Nebula|clown face nebula
+Owl Nebula|m97
+Rho Ophiuchi cloud|rho ophiuchi
+Cassiopeia A|cas a
+Tycho's Supernova|sn 1572
+Kepler's Supernova|sn 1604
+Supernova 1987A|sn 1987a|1987a
+# ---- planets around other stars
+Proxima b|proxima centauri b
+Kepler-452b|kepler 452b|earths cousin
+Kepler-22b|kepler 22b
+Kepler-186f|kepler 186f
+Kepler-16b|kepler 16b|tatooine planet
+Kepler-442b|kepler 442b
+Kepler-62f|kepler 62f
+Kepler-10b|kepler 10b
+TRAPPIST-1e|trappist 1e|trappist 1d|trappist 1f|trappist 1b|trappist 1 planets
+51 Pegasi b|51 peg b|dimidium|bellerophon
+55 Cancri e|janssen|diamond planet|55 cnc e
+HD 189733 b|hd 189733b|glass rain planet
+HD 209458 b|osiris planet|osiris|hd 209458b
+K2-18b|k2 18b|k2 18 b
+WASP-12b|wasp 12b
+WASP-39b|wasp 39b|bocaprins
+WASP-76b|wasp 76b|iron rain planet
+WASP-96b|wasp 96b
+TrES-2b|tres 2b|darkest planet
+Gliese 581c|gliese 581 c
+Gliese 667 Cc|gliese 667cc
+LHS 1140 b|lhs 1140b
+TOI-700 d|toi 700 d|toi 700d
+GJ 1214 b|gj 1214b|enaiposha
+Beta Pictoris b|beta pic b
+Ross 128 b|ross 128b
+Teegarden's Star b|teegarden b
+Barnard's Star b|barnard b
+Epsilon Eridani b|aegir planet
+Kepler-90|kepler 90 system
+Poltergeist|draugr|phobetor|psr b1257+12 c|psr b1257+12 b
+
+[drop]
+# A list page, a pair of words and a process rather than things you could find.
+moons of haumea
+galaxy groups and clusters
+stellar pulsation
+inferior and superior planets
+# Spellings from the data that are slips or would let in ordinary words.
+nova|bovae
+cepheid variable|cepheid inc
+t tauri star|int
+variable star|var
+primary body|primary
+stellar association|association
+
+[show]

@@ -1,0 +1,60 @@
+prompt: 606 | Name a sport with exactly six letters
+# The six-letter sports people find first. Every name or spelling on the list with exactly six letters counts.
+
+[said]
+soccer
+tennis
+hockey
+--- 3
+boxing
+skiing
+karate
+rowing
+diving
+squash
+hiking
+--- 10
+biking
+ballet
+futsal
+nascar
+discus
+trials
+riding
+tubing
+caving
+moguls
+slalom
+pelota
+hammer
+sprint
+gaming
+boccia
+motogp
+enduro
+hurdle
+tenpin
+--- 30
+rugger
+luging
+inline
+bungee
+sevens
+
+[lure]
+
+[deep]
+
+[gem]
+shinty
+savate
+keirin
+quoits
+molkky
+shinny
+roping
+aikido
+
+[add]
+
+[drop]

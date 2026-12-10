@@ -1,0 +1,167 @@
+prompt: 256 | Name a chemical element that ends in -ium
+# List "elements", filter ium$. 78 of the 118 elements end in -ium, counted one by one, and all 78 are let in under
+# [add] so that each counts under every spelling (the filter alone refused "sodiam" and "helum", which do not end
+# in -ium as typed). The 79th answer is aluminium: the British and international spelling ends in -ium, the
+# American "aluminum" does not, so it comes in through the filter and is shown as Aluminium.
+
+[said]
+# The -iums of everyday life: the balloon, the salt, the bones.
+helium
+sodium
+calcium
+--- 3
+lithium
+potassium
+uranium
+magnesium
+titanium
+plutonium
+radium
+--- 10
+# School chemistry, then the famous names with -ium on the end.
+chromium
+beryllium
+barium
+einsteinium
+californium
+cesium
+francium
+strontium
+palladium
+selenium
+gallium
+polonium
+germanium
+americium
+thorium
+vanadium
+scandium
+rubidium
+cadmium
+zirconium
+--- 30
+# Known names that few people get to (70).
+iridium
+osmium
+neodymium
+curium
+neptunium
+europium
+nobelium
+rhodium
+yttrium
+
+[lure]
+# The clever answer every class finds: the other spelling of aluminum. (Ytterbium is the list's own lure.)
+aluminium
+
+[deep]
+# Nothing to write: the -iums that no said line names are deep already (the lanthanides from cerium to lutetium,
+# the far actinides, elements 104 to 116, and quiet metals such as niobium, indium, hafnium, rhenium and thallium).
+
+
+[gem]
+# Three of the great names of science, two rare earths that are a pleasure to get right, the parent of actinium,
+# the X-ray man and the physicist who explained fission.
+mendelevium
+rutherfordium
+copernicium
+praseodymium
+dysprosium
+protactinium
+roentgenium
+meitnerium
+
+[add]
+# Every element whose name ends in -ium, so that each one counts under all its spellings.
+helium
+lithium
+beryllium
+sodium
+magnesium
+potassium
+calcium
+scandium
+titanium
+vanadium
+chromium
+gallium
+germanium
+selenium
+rubidium
+strontium
+yttrium
+zirconium
+niobium
+technetium
+ruthenium
+rhodium
+palladium
+cadmium
+indium
+tellurium
+cesium
+barium
+cerium
+praseodymium
+neodymium
+promethium
+samarium
+europium
+gadolinium
+terbium
+dysprosium
+holmium
+erbium
+thulium
+ytterbium
+lutetium
+hafnium
+rhenium
+osmium
+iridium
+thallium
+polonium
+francium
+radium
+actinium
+thorium
+protactinium
+uranium
+neptunium
+plutonium
+americium
+curium
+berkelium
+californium
+einsteinium
+fermium
+mendelevium
+nobelium
+lawrencium
+rutherfordium
+dubnium
+seaborgium
+bohrium
+hassium
+meitnerium
+darmstadtium
+roentgenium
+copernicium
+nihonium
+flerovium
+moscovium
+livermorium
+
+[drop]
+# Let through only by a spelling that ends in -ium and is not the element's name today: the slips "platinium",
+# "molybdenium", "lanthanium" and "tantalium", Davy's first name for boron ("boracium"), the Latin "stibium", and
+# the stand-in names "ununseptium" and "ununoctium" that elements 117 and 118 gave up in 2016.
+platinum
+boron
+molybdenum
+lanthanum
+tantalum
+antimony
+tennessine
+oganesson

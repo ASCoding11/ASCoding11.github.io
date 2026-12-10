@@ -1,0 +1,106 @@
+prompt: 108 | Name a sea creature that starts with S
+# List "sea", filter ^s. The "sea ..." names make this a big letter: the order is what a class says first.
+
+[said]
+# The big three under S, then the aquarium and the fish counter.
+shark
+starfish
+squid
+--- 3
+seahorse
+seal
+stingray
+shrimp
+sea lion
+sea turtle
+swordfish
+--- 10
+salmon
+sea urchin
+sea otter
+sardine
+sponge
+sea snake
+sea anemone
+sperm whale
+sea cucumber
+scallop
+snapper
+sailfish
+sea slug
+sole
+seagull
+sawfish
+skate
+sunfish
+sand dollar
+spider crab
+--- 30
+sea bass
+sea bream
+sturgeon
+surgeonfish
+sea snail
+snow crab
+stone crab
+spiny lobster
+saltwater crocodile
+sea eagle
+shearwater
+sand tiger shark
+salmon shark
+sei whale
+southern right whale
+scampi
+sprat
+shad
+smelt
+skipjack
+scorpionfish
+stonefish
+sea trout
+spotted dolphin
+striped dolphin
+sea nettle
+sea hare
+sea fan
+sea pen
+sea squirt
+spanish mackerel
+shore crab
+slipper lobster
+squat lobster
+staghorn coral
+sea lily
+steller sea lion
+southern elephant seal
+sheepshead
+snook
+sculpin
+squirrelfish
+stargazer
+spinner dolphin
+sixgill shark
+silky shark
+sandbar shark
+
+[lure]
+
+[deep]
+
+[gem]
+# The pink walker of the abyss, the swimming snail with wings, the slug that looks like a rabbit, the starfish
+# with twenty-odd arms, the red slug that swims like a skirt in a dance, the giant sea cow hunted out in 27 years,
+# the colony that drifts as one animal, and the small fish with the huge quarrelsome mouth.
+sea pig
+sea angel
+sea bunny
+sunflower sea star
+spanish dancer
+stellers sea cow
+siphonophore
+sarcastic fringehead
+
+[add]
+
+[drop]

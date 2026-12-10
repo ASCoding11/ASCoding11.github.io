@@ -1,0 +1,1347 @@
+list: inventions
+# Curated answers for the list "inventions" (bank file l-inventions.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   266 | Name an invention
+# What counts: any made thing or devised process that somebody had to think up - machines, tools, materials, gadgets,
+# medicines, toys and the famous invented foods. Natural things and pure discoveries (gravity, oxygen) do not count.
+# Electricity and fire are kept because a class always says them (harnessing them is the invention).
+# Then: node tools/curate.js check inventions
+
+[said]
+# What a class says first: the textbook "greatest inventions", then the gadgets in their pockets and homes.
+light bulb
+telephone
+wheel
+--- 3
+internet
+computer
+airplane
+car
+television
+electricity
+printing press
+--- 10
+smartphone
+radio
+fire
+steam engine
+camera
+refrigerator
+microwave
+clock
+vaccine
+gunpowder
+bicycle
+train
+paper
+penicillin
+compass
+telescope
+gun
+battery
+rocket
+microscope
+--- 30
+# Past here an answer scores 70: everyday inventions most people know, but few say first.
+washing machine
+air conditioning
+x ray
+calculator
+toilet
+pencil
+pen
+glasses
+satellite
+wifi
+laptop
+robot
+video game
+artificial intelligence
+mobile phone
+engine
+boat
+money
+writing
+typewriter
+telegraph
+world wide web
+gps
+vacuum cleaner
+dishwasher
+helicopter
+submarine
+3d printer
+electric car
+plastic
+cotton gin
+assembly line
+phonograph
+watch
+plumbing
+sewing machine
+morse code
+email
+drone
+nuclear power
+solar panel
+laser
+thermometer
+dynamite
+traffic light
+elevator
+movie camera
+motorcycle
+remote control
+headphones
+keyboard
+mouse
+printer
+tablet
+toaster
+oven
+lighter
+matches
+soap
+glass
+concrete
+mirror
+steel
+knife
+hammer
+nail
+plow
+windmill
+bluetooth
+usb
+touchscreen
+microphone
+cd
+dvd
+credit card
+lego
+band aid
+sandwich
+pizza
+shoes
+clothes
+book
+alphabet
+calendar
+atomic bomb
+tank
+cannon
+bow and arrow
+sword
+scissors
+fork
+spoon
+chair
+umbrella
+toothbrush
+hair dryer
+stove
+fan
+lamp
+flashlight
+candle
+map
+bridge
+ship
+bus
+truck
+tractor
+space shuttle
+jet engine
+hot air balloon
+parachute
+skateboard
+social media
+medicine
+speaker
+electric motor
+light switch
+heater
+blender
+coffee maker
+ice cream
+soda
+chocolate
+door
+bed
+table
+house
+road
+key
+lock
+bottle
+cup
+shower
+freezer
+piano
+guitar
+ball
+bread
+rope
+bomb
+jeans
+tire
+tape
+
+[lure]
+# The "clever" picks lots of people reach for.
+sliced bread
+velcro
+zipper
+post it note
+duct tape
+toilet paper
+paper clip
+safety pin
+
+[gem]
+# Real, findable, and a small joy to think of: two machines from the Industrial Revolution chapter, three ancient
+# devices, the rider's foothold that changed warfare, the reflecting road stud, and the packing material people pop.
+spinning jenny
+seed drill
+astrolabe
+archimedes screw
+stirrup
+cats eye
+bubble wrap
+sundial
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+light bulb|lightbulbs|light bulbs|electric lightbulb|electric light bulb|incandescent light bulb|incandescent bulb|bulb|the light bulb|the lightbulb
+telephone|the telephone|the phone|landline|land line|telephones|phones|rotary phone
+wheel|the wheel|wheels
+internet|the internet|the net|web internet
+computer|computers|pc|personal computer|the computer|desktop computer|desktop|mainframe
+airplane|plane|planes|airplanes|aircraft|the airplane|the plane|aeroplanes|flying machine|wright flyer
+car|cars|the car|the automobile|automobiles|motor car|motorcar|motor vehicle
+printing press|the printing press|printing|gutenberg press|press|movable type|moveable type
+television|the television|the tv|tvs|televisions|colour tv|color tv|color television
+radio|the radio|radios|wireless|wireless radio
+electricity|electric power|electrical power|electric current
+steam engine|the steam engine|steam power|steam engines
+camera|cameras|the camera|photography|photograph|photo camera
+microwave|microwave oven|microwaves|the microwave
+refrigerator|refrigeration|the fridge|fridges|icebox|ice box|refrigerators
+smartphone|smart phone|smartphones|the iphone|android phone|android
+gunpowder|gun powder|black powder
+compass|magnetic compass|the compass
+paper|papermaking|paper making
+telescope|telescopes|the telescope|refracting telescope|reflecting telescope
+microscope|microscopes|the microscope
+vaccine|vaccines|vaccination|vaccinations|immunization|smallpox vaccine|polio vaccine|inoculation|mrna vaccine|covid vaccine|flu shot
+penicillin|penicilin|penicillan|antibiotic
+gun|guns|firearms|handgun|pistol
+x ray|x ray imaging|radiography
+bicycle|bicycles|the bicycle|bikes|push bike|pedal bike
+train|trains|steam train|steam locomotive|the train|railway locomotive|locomotives
+rocket|rockets|rocket ship|rocketship|space rocket|rocket engine
+satellite|satellites|artificial satellite|sputnik
+battery|batteries|the battery|electric battery|voltaic pile
+calculator|calculators|pocket calculator|adding machine|mechanical calculator
+clock|clocks|the clock|mechanical clock
+glasses|spectacles|eye glasses|reading glasses|specs
+air conditioning|air conditioner|ac|aircon|air con|a c|air conditioners
+washing machine|washer|washing machines|clothes washer
+vacuum cleaner|vacuums|vacuum cleaners|hoovers
+toilet|the toilet|toilets|flushing toilet|water closet|wc|loo
+pen|pens|biro|ball point pen|ballpoint|ink pen
+typewriter|typewriters|type writer
+telegraph|the telegraph|electric telegraph|telegram
+phonograph|gramophone|turntable|phonograph record|records player
+world wide web|www|the web|website|websites|web page
+gps|global positioning system|satellite navigation
+laser|lasers
+3d printer|3 d printer|3d printers|three d printer
+solar panel|solar panels|solar cell|solar cells|solar power|photovoltaic cell
+helicopter|helicopters|the helicopter
+submarine|submarines|sub
+parachute|parachutes
+zipper|zip|zippers|zip fastener
+thermometer|thermometers
+dynamite|tnt
+traffic light|traffic lights|stoplight|stop light|traffic signal|stoplights
+wifi|wireless network
+watch|wristwatch|wrist watch|watches|pocket watch
+dishwasher|dishwashers|dish washer
+plumbing|indoor plumbing|pipes|water pipes
+pencil|pencils|the pencil
+sewing machine|sewing machines
+morse code|morse
+movie camera|motion picture camera|movies|motion pictures|movie|cinema|moving pictures|cinematograph|kinetoscope
+video game|video games|videogame|videogames|pc game
+email|e mail|electronic mail
+transistor|transistors
+microchip|computer chip|silicon chip|microprocessor|chip|processor|cpu
+robot|robots
+drone|drones|quadcopter
+nuclear power|nuclear energy|nuclear reactor|nuclear power plant|atomic energy|nuclear fission
+wind turbine|wind turbines|wind power
+electric car|electric cars|electric vehicle|ev|tesla
+hot air balloon|balloon flight|hot air balloons
+elevator|lift|elevators|the elevator
+escalator|escalators|moving staircase
+paper clip|paperclip|paper clips|paperclips
+post it note|post it|post its|post it notes|sticky notes|postit
+band aid|bandaid|band aids|plaster|sticking plaster|adhesive bandage
+pacemaker|pace maker|artificial pacemaker
+anesthesia|anaesthesia|anesthetic|anaesthetic
+windmill|windmills
+water wheel|waterwheel|watermill|water mill
+aqueduct|aqueducts
+concrete|cement|portland cement
+glass|glassmaking
+mirror|mirrors
+matches|match|matchstick|matchsticks|safety match|safety matches
+lighter|lighters|cigarette lighter
+candle|candles
+assembly line|the assembly line|production line|mass production
+tin can|can|cans|canned food|tinned food|tin cans|aluminum can
+pasteurization|pasteurisation
+plastic|plastics
+rubber|vulcanized rubber|vulcanised rubber
+seatbelt|seat belt|seatbelts|seat belts|safety belt
+airbag|air bag|airbags
+atm|cash machine|cashpoint|atm machine
+credit card|credit cards|debit card|bank card
+barcode|bar code|barcodes
+usb|usb port|usb cable
+touchscreen|touch screen|touchscreens
+mouse|computer mouse
+keyboard|computer keyboard|qwerty keyboard|qwerty
+laptop|laptops|laptop computer|notebook computer
+tablet|ipad|tablets|tablet computer
+smartwatch|smart watch|apple watch|fitbit
+headphones|headphone|headset
+earbuds|earphones|airpods|ear buds|ear phones
+speaker|speakers|loudspeaker|loud speaker
+microphone|mic|microphones
+fax machine|fax|facsimile
+photocopier|copier|copy machine|xerox|xerox machine|photocopy machine|photocopying
+printer|printers|inkjet printer|laser printer
+cd|compact disc|cds|cd rom|compact disk
+dvd|dvds|blu ray|bluray
+cassette tape|cassette|tape|audio cassette|cassettes
+floppy disk|floppy|floppy disc|diskette
+video tape|videotape|vcr|video recorder|video cassette|video cassette recorder
+remote control|remote|tv remote|the remote|clicker|remote controller
+skateboard|skateboards
+frisbee|flying disc
+rubiks cube|rubix cube|rubik cube|rubics cube
+lego|legos|lego bricks
+crayons|crayon|wax crayons
+chewing gum|gum|bubble gum|bubblegum
+potato chips|chips|crisps|potato crisps
+popsicle|ice lolly|ice pop|popsicles
+ice cream cone|waffle cone
+doughnut|donut|donuts|doughnuts
+coca cola|coke|cola|coca cola drink
+safety pin|safety pins
+velcro|hook and loop
+stethoscope|stethescope
+soap|bar soap
+insulin|insulin injection|insulin pump
+# ---- the oldest inventions
+Fire|fire making|fire starting|controlled fire|campfire|making fire
+Writing|written language|cuneiform|hieroglyphics|hieroglyphs|handwriting
+Alphabet|the alphabet|letters
+Numbers|numerals|counting|number system|arabic numerals
+Zero|the number zero
+Money|currency|coins|coin|cash|paper money|banknote|banknotes|coinage
+Calendar|calendars|the calendar
+Map|maps|the map
+Boat|boats|the boat|rowboat|rowing boat
+Ship|ships|sailing ship
+Sail|sails|sailboat|sailing boat
+Canoe|dugout canoe
+Raft|rafts
+Oar|oars|paddle
+Rope|ropes|cord|string
+Basket|baskets|basket weaving
+Pottery|ceramics|clay pot|pots|clay pots|potters wheel
+Brick|bricks
+Arch|the arch
+Bridge|bridges
+Road|roads|paved road|paved roads
+Dam|dams
+Canal|canals
+Well|water well
+Irrigation|irrigation system
+Lever|levers
+Pulley|pulleys|pulley system
+Wedge
+Ramp|inclined plane
+Screw|screws|the screw
+Axle
+Gear|gears|cog|cogs|cogwheel
+Wheelbarrow|wheel barrow
+Cart|wagon|carts|wagons
+Chariot|chariots
+Carriage|horse and carriage|horse drawn carriage|stagecoach|coach
+Saddle|saddles
+Stirrup|stirrups
+Horseshoe|horseshoes|horse shoe
+Yoke|harness|horse collar
+Sundial|sun dial
+Hourglass|hour glass|sand timer|egg timer
+Water clock|clepsydra
+Lock|locks|lock and key|door lock
+Key|keys
+Padlock|combination lock
+Door|doors
+Hinge|hinges
+Nail|nails
+Hammer|hammers
+Axe|ax|hatchet|hand axe|stone axe
+Saw|saws|handsaw|hand saw
+Chisel
+Drill|drills|power drill|electric drill|hand drill
+Knife|knives|blade
+Spear|spears|javelin
+Bow and arrow|bow|arrow|arrows|bow and arrows|archery
+Arrowhead|stone tools|stone tool|flint tools
+Sword|swords
+Shield|shields
+Armor|armour|suit of armor|chainmail|chain mail
+Catapult|catapults
+Trebuchet
+Crossbow|cross bow
+Cannon|cannons|canon
+Battering ram
+Needle|needles|sewing needle
+Thread|yarn
+Loom|weaving|weaving loom|the loom
+Spinning wheel
+Cloth|fabric|textiles|textile
+Clothes|clothing
+Shoes|shoe|footwear|boots
+Sandals|sandal
+Button|buttons
+Ink
+Quill|quill pen|feather pen
+Papyrus
+Parchment|vellum
+Book|books|the book|codex
+Scroll|scrolls
+Lamp|oil lamp|lamps|electric lamp
+Lantern|lanterns
+Torch
+Bellows
+Kiln
+Furnace|blast furnace
+Forge|blacksmithing|metalworking|smelting
+Bronze
+Steel|steelmaking|bessemer process
+Iron smelting|ironworking|cast iron|wrought iron
+Sewer|sewers|sewage system|sewer system|sewage
+Chimney|chimneys
+Fishing net|fishing nets
+Fishing rod|fishing pole|fish hook|fishhook|fishing hook
+Sickle|scythe
+Hoe
+Shovel|spade|shovels
+Rake
+Pitchfork
+Millstone|grindstone|quern
+Mortar and pestle|pestle and mortar
+Bread|leavened bread
+Cheese|cheesemaking
+Noodles|pasta
+Chopsticks|chop sticks
+Fork|forks
+Spoon|spoons
+Plate|plates|bowl|bowls|dishes
+Cup|cups|mug|mugs
+Bottle|bottles|glass bottle
+Jar|jars|mason jar
+Barrel|barrels|cask
+Bucket|pail
+Ladder|ladders
+Stairs|staircase|steps
+Tent|tents
+House|houses|shelter
+Window|windows|glass window
+Bed|beds
+Mattress|spring mattress
+Chair|chairs
+Table|tables
+Pillow|pillows
+Blanket|blankets
+Umbrella|umbrellas|parasol|brolly
+Kite|kites
+Scale|scales|balance|weighing scale|balance scale
+Ruler|rulers
+Astrolabe
+Sextant
+Archimedes screw|archimedean screw|screw pump|archimedes s screw
+Woodblock printing|block printing|woodblock
+Fireworks|firework|firecracker|firecrackers
+Silk|silk weaving
+Porcelain|china
+Comb|combs
+Scissors|scissor|shears
+Tweezers
+Toothbrush|toothbrushes|tooth brush
+Toothpaste|tooth paste
+Razor|razors|safety razor|razor blade
+Perfume
+Makeup|make up|cosmetics|lipstick
+Wig|wigs
+Fan|electric fan|fans|ceiling fan|hand fan
+Glue|adhesive
+Paint|paints
+Dye|dyes|synthetic dye
+Lighthouse|lighthouses
+Anchor|anchors
+Rudder
+# ---- the Industrial Revolution and the 1800s
+Spinning jenny|the spinning jenny
+Power loom
+Jacquard loom
+Flying shuttle
+Water frame|spinning frame
+Spinning mule
+Steamboat|steam boat|steamship|steam ship|paddle steamer
+Railroad|railway|railroads|railways|train tracks|railway tracks|rails
+Seed drill|the seed drill
+Threshing machine|thresher
+Reaper|mechanical reaper
+Combine harvester|combine|harvester
+Tractor|tractors
+Lightning rod|lightning conductor
+Bifocals|bifocal glasses|bifocal lenses
+Franklin stove
+Electric motor|motor|electric motors
+Generator|dynamo|electric generator
+Transformer|transformers
+Electromagnet|electromagnets
+Alternating current|ac power|ac current
+Tesla coil
+Daguerreotype|daguerrotype
+Film|photographic film|camera film|roll film
+Revolver|six shooter
+Rifle|rifles|musket
+Machine gun|gatling gun|maxim gun
+Bullet|bullets|cartridge
+Pneumatic tire|tire|tires|tyre|tyres|rubber tire|inflatable tire
+Raincoat|mackintosh|waterproof coat|rain coat
+Can opener|tin opener
+Syringe|hypodermic needle|hypodermic syringe|injection
+Antiseptic|antiseptics|disinfectant
+Aspirin|asprin
+Braille
+Sign language
+Shorthand
+Skyscraper|skyscrapers
+Reinforced concrete
+Engine|internal combustion engine|combustion engine|petrol engine|gas engine|car engine|motor engine
+Diesel engine|diesel
+Motorcycle|motorbike|motorcycles|motor bike
+Airship|zeppelin|blimp|dirigible
+Movie projector|film projector|projector
+Cash register|till
+Barbed wire|barbwire|barb wire
+Jeans|blue jeans|denim jeans|levis
+Toaster|toasters|pop up toaster
+Kettle|electric kettle|tea kettle
+Clothes iron|iron|electric iron|steam iron|flat iron|ironing
+Fountain pen
+Eraser|rubber eraser|pencil eraser
+Pencil sharpener
+Stapler|staples|staple
+Rubber band|elastic band|rubber bands
+Chalk
+Blackboard|chalkboard|chalk board
+Postage stamp|stamp|stamps|postage stamps
+Envelope|envelopes
+Postcard|postcards
+Mailbox|postbox|post box|letterbox
+Lawn mower|lawnmower|mower
+Roller coaster|rollercoaster
+Ferris wheel
+Carousel|merry go round
+Basketball
+Penny farthing
+Tricycle|trike
+Unicycle
+Dental floss|floss
+# ---- flight, space and war
+Jet engine|jet|jet plane|jet aircraft|turbojet|jet engines
+Glider|gliders|hang glider
+Seaplane|flying boat
+Jetpack|jet pack
+Space shuttle|spaceship|spacecraft|space ship|space craft|shuttle
+Space station|international space station|iss
+Spacesuit|space suit
+Space probe|probe|voyager
+Rover|mars rover|lunar rover|moon buggy
+Space telescope|hubble|hubble telescope|hubble space telescope|james webb telescope
+Radar
+Sonar
+Black box|flight recorder
+Autopilot|auto pilot
+Ejection seat|ejector seat
+Propeller|propellers
+Tank|tanks|the tank
+Atomic bomb|nuclear bomb|atom bomb|nuclear weapon|nuclear weapons|nuke|nukes|a bomb|the atomic bomb|hydrogen bomb
+Bomb|bombs
+Grenade|hand grenade
+Missile|missiles|guided missile
+Torpedo|torpedoes
+Landmine|land mine|mine
+Gas mask
+Night vision goggles|night vision
+Bulletproof vest|bullet proof vest|body armor|kevlar vest
+Taser|stun gun
+Handcuffs
+Lie detector|polygraph
+Breathalyzer|breathalyser
+Fingerprinting|fingerprint|fingerprints
+Aircraft carrier
+# ---- getting around
+Bus|buses|omnibus|school bus
+Truck|lorry|trucks|lorries|pickup truck
+Van
+Taxi|cab|taxicab
+Tram|streetcar|trolley|trams
+Subway|metro|underground|the tube|underground railway
+Monorail
+Bullet train|high speed train|high speed rail|shinkansen
+Maglev|maglev train
+Cable car|gondola
+Ski lift|chairlift|chair lift
+Scooter|kick scooter|electric scooter|e scooter
+Segway
+Hoverboard
+Snowmobile|ski doo
+Jet ski|jetski
+Motorboat|speedboat|motor boat|speed boat|outboard motor
+Hovercraft
+Hydrofoil
+Lifeboat|life boat
+Kayak
+Surfboard|surf board
+Snowboard
+Skis|ski|skiing
+Ice skates|ice skate|skates
+Roller skates|rollerskates|roller skate|rollerblades|inline skates
+Sled|sledge|sleigh|toboggan
+Ambulance
+Fire engine|fire truck|firetruck
+Bulldozer
+Excavator|digger|backhoe
+Crane|cranes
+Forklift|fork lift
+Conveyor belt
+Pipeline
+Tunnel|tunnels
+Suspension bridge
+Drawbridge
+Traffic cone|cone
+Roundabout|traffic circle
+Crosswalk|zebra crossing|pedestrian crossing
+Stop sign|road sign|road signs
+Speed camera
+Parking meter
+Cats eye|cats eyes|cat s eye road stud|road stud|road studs|road reflectors|reflective road studs
+Asphalt|tarmac|tarmacadam|macadam
+Highway|motorway|freeway
+Windshield wiper|windscreen wiper|windshield wipers|wipers|windscreen wipers
+Turn signal|indicator|blinker|indicators
+Speedometer
+Cruise control
+Spark plug
+Catalytic converter
+Self driving car|driverless car|autonomous car|autonomous vehicle
+Hybrid car|hybrid
+Brakes|brake|disc brakes|anti lock brakes
+Steering wheel
+Car seat|child car seat|booster seat
+Crash helmet|helmet|bike helmet|helmets
+Wheelchair|wheel chair
+Stroller|pram|pushchair|baby carriage|buggy
+Suitcase|wheeled suitcase|luggage|rolling suitcase
+Backpack|rucksack|knapsack
+Life jacket|life vest|lifejacket
+Wetsuit|wet suit
+Scuba gear|aqualung|scuba|scuba tank|diving suit
+Snorkel
+Diving bell
+Periscope
+# ---- electricity, light and power
+Hydroelectric dam|hydroelectric power|hydropower|hydroelectricity
+Power station|power plant|power grid|electric grid
+Lithium ion battery|rechargeable battery|lithium battery
+Fuel cell
+Electrical outlet|outlet|plug|socket|plug socket|electric plug
+Light switch|switch
+Fuse|circuit breaker
+Extension cord|extension lead|power strip
+Wire|wires|electrical wire|cable|cables
+Circuit|electric circuit|circuit board
+Fluorescent lamp|fluorescent light|fluorescent tube|strip light
+Neon light|neon sign|neon lights|neon lamp
+Led|led light|led bulb|light emitting diode|leds
+Lcd|lcd screen|flat screen|flat screen tv|plasma tv
+Flashlight|torch light|flash light|electric torch
+Lava lamp
+Gas lamp|gas lighting|kerosene lamp|street light|streetlight|street lamp
+Bunsen burner
+Fiber optics|fibre optics|optical fiber|fiber optic cable|fibre optic cable
+Vacuum tube|valve|cathode ray tube
+Capacitor|leyden jar
+Heater|electric heater|space heater|central heating|radiator
+Thermostat
+Boiler|water heater
+Smoke detector|smoke alarm|fire alarm
+Fire extinguisher
+Sprinkler|sprinkler system|fire sprinkler
+Fire hydrant
+Doorbell|door bell
+Burglar alarm|alarm|security alarm
+Security camera|cctv|surveillance camera
+Safe|vault
+# ---- computers and the phone age
+Mobile phone|cell phone|cellphone|mobile|cell|cellular phone|flip phone
+Pager|beeper
+Walkie talkie|two way radio
+Answering machine|voicemail
+Text message|texting|sms|text messaging|texts
+Video call|video chat|zoom|skype|facetime|video calling
+Social media|social network|facebook|instagram|tiktok|twitter
+Search engine|google
+Web browser|browser
+App|apps|mobile app
+Software|computer program|programs
+Programming language|coding|code
+Operating system|microsoft windows|os
+Spreadsheet|excel
+Word processor
+Artificial intelligence|ai|a i|chatgpt|chatbot|machine learning
+Virtual assistant|siri|alexa|voice assistant|smart speaker
+Emoji|emojis|emoticon
+Password|passwords
+Cloud storage|the cloud|cloud computing
+Blockchain
+Cryptocurrency|bitcoin|crypto
+Streaming|netflix|youtube|video streaming
+Podcast|podcasts
+E reader|kindle|ebook|e book
+Hard drive|hard disk|hard disk drive
+Modem
+Router
+Ethernet
+Monitor|computer monitor|screen|computer screen
+Webcam|web cam
+Digital camera
+Polaroid camera|polaroid|instant camera
+Camcorder|video camera
+Mp3 player|ipod|mp3|walkman
+Boombox|stereo|hi fi|boom box
+Vinyl record|record|records|lp
+Jukebox|juke box
+Karaoke machine|karaoke
+Game console|games console|console|playstation|xbox|nintendo|game boy|gameboy|nintendo switch
+Joystick|game controller|controller
+Arcade machine|arcade game|arcade
+Pinball machine|pinball
+Virtual reality headset|vr headset|vr|virtual reality
+Hologram|holograms|holography
+Barcode scanner|barcode reader|scanner gun
+Digital watch|quartz watch
+Atomic clock
+Pendulum clock|grandfather clock
+Alarm clock
+Stopwatch|stop watch|timer
+Cuckoo clock
+Metronome
+Television camera|tv camera
+Satellite dish
+Antenna|aerial
+Telephone exchange|switchboard
+Payphone|pay phone|phone booth|telephone box
+Intercom
+Megaphone|loudhailer|bullhorn
+Hearing aid|hearing aids
+Supercomputer
+Quantum computer
+Punch card|punched card
+Difference engine|analytical engine
+Slide rule
+Enigma machine|cipher machine
+# ---- around the house
+Toilet paper|loo roll|tp|toilet tissue|bog roll
+Shower|showers
+Bathtub|bath|bath tub
+Faucet|tap|taps
+Sink|kitchen sink
+Oven|ovens|electric oven|gas oven
+Stove|gas stove|electric stove|cooker|stovetop|hob|cooktop|range
+Freezer|deep freeze|freezers
+Hair dryer|hairdryer|blow dryer|hair drier
+Electric razor|electric shaver|shaver
+Electric toothbrush
+Curling iron|hair straightener|straightener
+Clothes dryer|tumble dryer|dryer|tumble drier
+Ironing board
+Clothespin|clothes peg|peg|clothes pin|clothesline
+Coat hanger|hanger|clothes hanger|hangers
+Mop
+Broom|brush
+Dustpan
+Sponge
+Detergent|laundry detergent|washing powder|dish soap|washing up liquid
+Bleach
+Trash can|bin|garbage can|dustbin|wheelie bin
+Garbage disposal|waste disposal
+Garden hose|hose|hosepipe
+Chainsaw|chain saw
+Screwdriver|screwdrivers
+Wrench|spanner|monkey wrench
+Pliers
+Tape measure|measuring tape
+Spirit level|level
+Sandpaper
+Nut and bolt|bolt|bolts|nuts and bolts
+Ball bearing|ball bearings|bearings
+Spring|springs|coil spring
+Zip tie|cable tie|zip ties
+Duct tape|duck tape|gaffer tape
+Sticky tape|scotch tape|sellotape|adhesive tape|masking tape|cellotape
+Superglue|super glue|krazy glue
+Couch|sofa|settee
+Desk|desks
+Shelf|shelves|bookshelf|bookcase
+Drawer|drawers|chest of drawers|dresser
+Wardrobe|closet|cupboard|cabinet
+Rocking chair
+Recliner|reclining chair|la z boy
+Bunk bed|bunk beds
+Hammock
+Sleeping bag
+Carpet|rug|rugs|carpets
+Curtains|curtain|blinds|window blinds
+Wallpaper
+Tile|tiles
+Carpet sweeper
+Roomba|robot vacuum|robot vacuum cleaner
+Swimming pool|pool
+Hot tub|jacuzzi
+Sauna
+Greenhouse|glasshouse
+Fence|fences
+Gate
+Scarecrow
+Mousetrap|mouse trap
+Flyswatter|fly swatter
+Bug spray|insect repellent|insecticide|pesticide
+Fertilizer|fertiliser
+Flower pot|flowerpot|plant pot
+Watering can
+Lawn sprinkler
+Swing|swings|swing set
+Slide|playground slide
+Seesaw|see saw|teeter totter
+# ---- in the kitchen
+Corkscrew|bottle opener
+Bottle cap|crown cap|screw cap
+Drinking straw|straw|straws|bendy straw
+Thermos|vacuum flask|thermos flask|flask
+Lunchbox|lunch box
+Paper cup|paper cups|plastic cup
+Paper bag|paper bags
+Plastic bag|plastic bags|carrier bag|shopping bag
+Paper towel|paper towels|kitchen roll|kitchen towel
+Napkin|napkins|serviette
+Tissue|tissues|kleenex
+Whisk
+Peeler|potato peeler|vegetable peeler
+Grater|cheese grater
+Colander|strainer|sieve
+Frying pan|pan|skillet|pans
+Pot|saucepan|cooking pot|cauldron
+Wok
+Teapot|tea pot
+Pressure cooker
+Slow cooker|crock pot|crockpot
+Rice cooker
+Air fryer|airfryer
+Blender|food processor|smoothie maker|liquidizer
+Mixer|stand mixer|electric mixer|food mixer
+Coffee maker|coffee machine|espresso machine|coffee pot|percolator|cafetiere|french press
+Juicer
+Waffle iron|waffle maker
+Toaster oven
+Barbecue|grill|bbq|barbeque
+Ice cube tray|ice tray
+Ice maker|ice machine
+Egg carton|egg box
+Milk carton|carton
+Tupperware|plastic container|food container
+Nonstick pan|non stick pan|teflon|teflon pan
+Aluminum foil|tin foil|tinfoil|aluminium foil|foil
+Plastic wrap|cling film|saran wrap|cling wrap|clingfilm
+Plastic bottle|water bottle
+Tea bag|teabag|tea bags
+Coffee filter
+Rolling pin
+Cutting board|chopping board
+Measuring cup|measuring spoon
+Oven mitt|oven glove
+Apron
+Baby bottle
+High chair|highchair
+Vending machine
+Shopping cart|shopping trolley
+Microwave popcorn
+Soda fountain
+Water filter|water purifier
+Water cooler|drinking fountain|water fountain
+# ---- invented foods and drinks
+Sliced bread|bread slicer|bread slicing machine
+Ice cream|icecream
+Chocolate|chocolate bar|milk chocolate|candy bar
+Soda|fizzy drink|soft drink|carbonated water|soda water|pop|soda pop|fizzy water|sparkling water
+Chocolate chip cookie|chocolate chip cookies|cookie|cookies
+Cotton candy|candy floss|candyfloss
+Corn flakes|cornflakes|breakfast cereal|cereal
+Instant noodles|ramen noodles|cup noodles|pot noodle
+Instant coffee
+Ketchup|tomato ketchup
+Mayonnaise|mayo
+Peanut butter
+Margarine
+Hot dog|hotdog|hot dogs
+Hamburger|burger|cheeseburger|hamburgers
+French fries|fries
+Lollipop|lolly
+Nachos
+Bubble tea|boba|boba tea
+Tv dinner|frozen food|frozen dinner|ready meal|frozen meals
+Baby formula|infant formula|formula milk
+Sports drink|gatorade|energy drink
+Milkshake
+Jelly|jello|gelatin dessert
+Fortune cookie
+Chicken nuggets|nuggets
+Fish fingers|fish sticks
+Condensed milk|powdered milk|evaporated milk
+Artificial sweetener|saccharin
+Ice cream sundae|sundae
+# ---- medicine
+Medicine|medicines|pills|pill|pharmaceuticals
+Mri|mri scanner|mri machine|mri scan
+Ct scan|cat scan|ct scanner
+Ultrasound|ultrasound scan|sonogram
+Defibrillator|aed|defib
+Artificial heart
+Dialysis machine|dialysis|kidney dialysis
+Iron lung
+Ventilator|respirator
+Cochlear implant
+Contact lenses|contact lens|contacts
+Sunglasses|shades
+Laser eye surgery|lasik
+Prosthetic limb|prosthetics|prosthetic|artificial limb|prosthetic leg|prosthetic arm|bionic arm
+Crutches|crutch
+Walking stick|cane
+Braces|dental braces
+Dentures|false teeth
+Dental drill|dentist drill
+Blood pressure monitor|blood pressure cuff
+Incubator|neonatal incubator|baby incubator
+Dna fingerprinting|dna testing|dna test|dna sequencing|dna profiling
+Cloning
+Gene editing|crispr|genetic engineering|gmo|gmos
+Chemotherapy|chemo
+Radiotherapy|radiation therapy
+Organ transplant|heart transplant|transplant|kidney transplant
+Blood transfusion|blood bank
+Surgical mask|face mask|mask|n95
+Stitches|sutures
+Plaster cast|cast
+Epipen|epi pen
+Inhaler|asthma inhaler
+Painkiller|painkillers|ibuprofen|paracetamol|tylenol
+Sunscreen|sunblock|sun cream
+Hand sanitizer|hand sanitiser|sanitizer
+Deodorant
+Shampoo
+Scalpel
+Forceps
+Endoscope
+Pregnancy test
+Heart lung machine
+Laparoscopy|keyhole surgery
+Surgical robot|robotic surgery|robot surgeon
+Oxygen mask|oxygen tank
+Thermal scanner|thermal camera|infrared camera
+# ---- science and measuring
+Electron microscope
+Radio telescope
+Binoculars|field glasses
+Magnifying glass|magnifier|lens|lenses
+Spectroscope|spectrometer
+Geiger counter
+Particle accelerator|large hadron collider|cyclotron|hadron collider|atom smasher
+Centrifuge
+Test tube|test tubes
+Petri dish
+Pendulum
+Gyroscope
+Oscilloscope
+Voltmeter|multimeter|ammeter
+Protractor
+Drawing compass|pair of compasses
+Set square
+Weather vane|weathervane|wind vane
+Weather balloon
+Anemometer
+Rain gauge
+Hygrometer
+Orrery
+Planetarium
+Globe
+Atlas
+Metric system
+Vacuum pump|air pump
+Bicycle pump|pump|water pump
+Steam turbine|turbine
+Hydraulic press|hydraulics
+Ticker tape|teleprinter|teletype|ticker tape machine
+Mechanical computer|antikythera mechanism
+Carbon dating|radiocarbon dating
+Seismometer
+Altimeter
+Chronometer|marine chronometer
+Theodolite
+Spyglass
+Camera obscura|pinhole camera
+Magic lantern
+Zoetrope
+Stereoscope
+Kaleidoscope
+Prism
+# ---- materials
+Stainless steel
+Aluminum|aluminium
+Brass
+Plywood
+Cardboard|cardboard box|corrugated cardboard
+Plexiglass|perspex|acrylic glass
+Safety glass|laminated glass|bulletproof glass
+Fiberglass|fibreglass
+Carbon fiber|carbon fibre
+Kevlar
+Gore tex|goretex
+Polyester
+Rayon
+Spandex|lycra|elastane
+Styrofoam|polystyrene
+Pvc|vinyl
+Polythene|polyethylene
+Bakelite
+Celluloid
+Cellophane
+Linoleum|lino
+Memory foam
+Silicone
+Neoprene
+Graphene
+Aerogel
+Nitroglycerin|nitroglycerine
+Gasoline|petrol
+Kerosene|paraffin
+Antifreeze
+Elastic
+Foam rubber|foam
+Bubble wrap|bubblewrap|bubble wrapping
+Packing peanuts
+Wax paper|parchment paper|greaseproof paper
+Carbon paper
+Drywall|plasterboard
+Insulation
+Double glazing
+Scaffolding
+Corrugated iron
+Chain|chains
+Wire rope|steel cable
+Chain link fence
+Chicken wire|wire mesh|wire netting
+Solder|soldering iron
+Welding|welder|blowtorch
+Lathe
+Anvil
+Vise|vice
+Jackhammer|pneumatic drill
+Nail gun
+Staple gun
+Paint roller|paintbrush|paint brush
+Spray paint|spray can|aerosol|aerosol can
+# ---- school and office
+Marker|marker pen|sharpie|felt tip|felt tip pen|felt pen
+Highlighter|highlighter pen
+Whiteboard|dry erase board|white board
+Correction fluid|white out|tippex|wite out|liquid paper
+Glue stick|pritt stick
+Hole punch|hole puncher
+Binder|ring binder|folder
+Notebook|notepad
+Filing cabinet
+Paper shredder|shredder
+Laminator
+Mechanical pencil|propelling pencil
+Colored pencils|coloured pencils|colouring pencils
+Pencil case
+Briefcase
+Label maker|labels|sticker|stickers
+Overhead projector|smartboard|smart board|interactive whiteboard
+Newspaper|newspapers|magazine
+Laser pointer
+# ---- clothes and things you carry
+T shirt|tshirt|tee shirt
+Sneakers|trainers|running shoes|tennis shoes
+High heels|heels
+Shoelaces|shoe laces|laces
+Socks|sock
+Belt|belts
+Pocket|pockets
+Hat|hats|cap|baseball cap
+Gloves|glove|mittens
+Tie|necktie|bow tie
+Pants|trousers
+Bikini|swimsuit|swimming costume
+Pajamas|pyjamas
+Wellington boots|wellies|rain boots|rubber boots
+Flip flops
+Crocs
+Earmuffs|ear muffs
+Goggles|swimming goggles|safety goggles
+Wallet|purse|handbag
+Diaper|nappy|disposable diaper|diapers|nappies
+Pacifier|dummy
+Crib|cot|cradle
+Hair tie|scrunchie|hairband
+Hairbrush|hair brush
+Hairspray|hair spray|hair gel
+Nail clippers|nail clipper
+Nail polish|nail varnish
+Cotton swab|q tip|cotton bud|q tips
+Lip balm|chapstick
+Jewelry|jewellery|necklace|ring
+Earplugs|ear plugs
+Snowshoes|snow shoes
+# ---- toys, games and fun
+Slinky
+Yo yo|yoyo
+Hula hoop|hula hoops
+Play doh|playdough|play dough|playdoh|plasticine|modelling clay
+Silly putty|slime
+Etch a sketch
+Teddy bear|teddy
+Doll|dolls|barbie|barbie doll|action figure
+Jigsaw puzzle|jigsaw|puzzle
+Crossword|crossword puzzle
+Board game|board games|monopoly
+Playing cards|cards|deck of cards
+Dice|die
+Chess|chess set
+Pogo stick
+Water gun|super soaker|water pistol|squirt gun
+Fidget spinner
+Nerf gun|nerf
+Snow globe
+Balloon|balloons|rubber balloon
+Ball|balls|football|soccer ball
+Bouncy castle|bounce house
+Bouncy ball|super ball|superball
+Marbles
+Spinning top|top
+Toy car|hot wheels|matchbox car
+Model train|train set|toy train
+Remote control car|rc car
+Tamagotchi
+Furby
+View master
+Glow stick|glow sticks
+Sparkler|sparklers
+Pinata
+Paper airplane|paper aeroplane|paper plane
+Origami
+Boomerang
+Zip line|zipline
+Water slide
+Bumper cars|dodgems
+Go kart|go cart
+Paintball|laser tag
+Comic book|comics
+Cartoon|animation|cartoons
+Photo booth
+3d glasses|3d movies|imax
+Drive in theater|drive in
+Popcorn machine
+# ---- music and sound
+Piano|pianoforte|grand piano
+Guitar|acoustic guitar
+Electric guitar
+Violin|fiddle
+Drum|drums|drum kit|drum set
+Flute|recorder
+Trumpet|bugle
+Saxophone|sax
+Harp|lyre
+Organ|pipe organ
+Accordion
+Harmonica|mouth organ
+Banjo
+Synthesizer|synthesiser|synth|moog|electronic keyboard
+Theremin
+Kazoo
+Bagpipes
+Xylophone
+Bell|bells|church bell
+Whistle|whistles
+Tuning fork
+Sheet music|musical notation|music notation
+Amplifier|amp|guitar amp
+Tape recorder|dictaphone|voice recorder
+Music box
+Player piano|pianola
+Autotune|auto tune
+Noise cancelling headphones
+Ukulele
+Trombone|tuba
+Clarinet|oboe
+Steel drum|steelpan|steel pan
+# ---- more machines, big and small
+Metal detector
+Selfie stick
+Tripod
+Camera flash|flash|flashbulb
+Action camera|gopro|dashcam|dash cam
+Baby monitor
+Carbon monoxide detector
+Radar gun|speed gun
+Airport scanner|body scanner|baggage scanner
+Turnstile
+Revolving door
+Automatic door|automatic doors|sliding door
+Moving walkway|travelator|moving sidewalk
+Stairlift|stair lift
+Mobility scooter
+Electric bike|e bike|ebike
+Mountain bike
+Training wheels|stabilisers|stabilizers
+Bike lock|bicycle lock
+Zamboni|ice resurfacer
+Snowplow|snow plow|snow plough|snowplough
+Snowblower|snow blower
+Leaf blower
+Hedge trimmer|strimmer|string trimmer
+Pressure washer|power washer
+Golf cart
+Camper van|rv|caravan|motorhome|camper
+Trailer
+Tow truck
+Cement mixer|concrete mixer
+Steamroller|road roller
+Dump truck|dumper truck
+Rickshaw
+Garbage truck|bin lorry
+Limousine|limo
+Race car|formula one car
+Ice cream truck|ice cream van
+Food truck
+Car wash
+Car alarm
+Car radio
+Car key|key fob
+Jump leads|jumper cables
+Jack|car jack
+Gas pump|petrol pump
+Electric blanket
+Hot water bottle
+Humidifier|dehumidifier
+Air purifier
+Treadmill|exercise bike|running machine
+Massage chair
+Tanning bed
+Milking machine
+Beehive|bee hive
+Silo
+Hydroponics
+Farming|agriculture
+Crop rotation
+Oil rig|oil well|oil drilling|oil drill
+Gas turbine
+Tidal power|wave power
+Geothermal power|geothermal energy
+Fusion reactor|nuclear fusion reactor|tokamak
+Windpump|wind pump
+Robotic arm|robot arm|industrial robot
+Exoskeleton
+Humanoid robot|android robot
+Self checkout|self service checkout
+Contactless payment|apple pay|contactless card
+Online shopping|e commerce|amazon
+Mail|postal service|post|the post|postal system
+Zip code|postcode|post code
+Time zones|time zone|standard time
+Daylight saving time|daylight savings|daylight savings time
+Esperanto
+Semaphore|flag semaphore
+Smoke signals|smoke signal
+Signal flare|flare
+Foghorn|fog horn
+Siren|sirens
+Car horn|horn
+Lunar module|moon lander|lunar lander
+Space capsule
+Toothpick|toothpicks
+Petroleum jelly|vaseline
+Ecg|ekg|electrocardiogram|heart monitor
+Pulse oximeter
+Ivf|in vitro fertilisation|in vitro fertilization|test tube baby
+Bionic eye
+White cane
+Slingshot|sling
+Sewing thimble|thimble
+Knitting needles|knitting|crochet
+Knitting machine
+Dry cleaning
+Zip lock bag|ziploc|ziplock bag|sandwich bag
+Rubber gloves
+Plunger
+Ballcock|float valve
+Septic tank
+Water tower
+Water treatment|water purification|chlorination
+Desalination
+Refrigerated truck
+Shipping container|container ship
+Pallet
+Dumbwaiter
+Fireplace|hearth
+Wood stove|wood burner
+Igloo
+Log cabin
+Yurt|tipi|teepee
+Elevated railway
+Funicular
+Steam hammer
+Rivet|rivets
+Allen key|hex key|allen wrench
+Swiss army knife|pocket knife|penknife|multitool
+Crowbar
+Pickaxe|pick
+Leash|dog lead|dog leash
+Cat flap|pet door
+Cat litter|kitty litter
+Fish tank|aquarium
+Bird feeder

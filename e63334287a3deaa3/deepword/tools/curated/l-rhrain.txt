@@ -1,0 +1,211 @@
+list: rhrain
+# Curated answers for the list "rhrain" (bank file l-rhrain.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   199 | Name a word that rhymes with RAIN
+# Then: node tools/curate.js check rhrain
+
+[said]
+# What people actually say, most said first: the short -ain and -ane words, then the homophones, then the
+# everyday verbs in -ain.
+train
+plane
+pain
+--- 3
+brain
+chain
+main
+lane
+cane
+gain
+drain
+--- 10
+stain
+grain
+mane
+again
+vein
+vain
+crane
+sprain
+strain
+sane
+pane
+plain
+explain
+complain
+remain
+contain
+spain
+jane
+reign
+rein
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+insane
+maine
+dane
+wane
+vane
+bane
+slain
+lain
+obtain
+maintain
+sustain
+campaign
+terrain
+domain
+refrain
+restrain
+detain
+retain
+regain
+attain
+abstain
+disdain
+humane
+mundane
+arcane
+ordain
+feign
+deign
+propane
+membrane
+methane
+sugarcane
+candy cane
+twain
+swain
+ukraine
+wayne
+shane
+zane
+lorraine
+elaine
+profane
+urbane
+germane
+inane
+cain
+kane
+constrain
+ascertain
+pertain
+octane
+butane
+keychain
+unchain
+seaplane
+aeroplane
+
+[lure]
+# The long ones people reach for to look clever.
+hurricane
+airplane
+entertain
+champagne
+cellophane
+novocaine
+windowpane
+migraine
+
+[gem]
+# Real, findable, and fun to land on.
+weathervane
+scatterbrain
+legerdemain
+chow mein
+skein
+romaine
+wolfsbane
+charlemagne
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+thane|thegn
+aeroplane|aero plane
+airplane|air plane|paper airplane|paper plane|jet plane
+weathervane|weather vane|wind vane|windvane
+# ---- gases, like the propane and butane the list has
+methane
+# ---- brain, train, chain, grain, drain, lane
+harebrain|hare brain
+peabrain|pea brain
+freight train
+bullet train
+steam train
+wagon train
+powertrain|power train
+cross train|crosstrain
+potty train|toilet train
+keychain|key chain
+food chain|foodchain
+daisy chain
+ball and chain
+whole grain|wholegrain
+brain drain
+storm drain
+memory lane
+fast lane
+bike lane
+candy cane|candycane
+plain jane
+spaceplane|space plane
+appertain
+# ---- food
+chow mein|chowmein
+lo mein|lomein
+# ---- well-known names (the list already has Spain, Maine, Jane, Dane and Cain)
+Ukraine
+Bahrain
+Lorraine
+Elaine
+Wayne
+Shane
+Zane
+Dwayne|duane
+Blaine
+Great Dane
+Mark Twain
+Charlemagne
+Champlain|lake champlain
+Aquitaine
+# ---- added on resume
+gravy train
+toy train
+passenger train
+supply chain
+snow chain
+free rein
+whooping crane
+sandhill crane
+grass stain
+bus lane
+slow lane
+inclined plane
+paper chain
+
+[drop]
+# Data answers that do not end in the sound of "rain": both end in a weak "sun".
+boatswain
+coxswain
+# a drug
+ibogaine
+# not real words
+ain
+ane
+gane
+kain
+hogmane
+immane
+stane
+sain
+
+[show]
+spain|Spain
+maine|Maine
+jane|Jane
+dane|Dane
+cain|Cain

@@ -1,0 +1,106 @@
+prompt: 671 | Name a job that ends in -or or -ist
+# List "jobs", filter or$|ist$. Every line passes the filter as written ("author" is the writer, "realtor" the
+# real estate agent, "supervisor" the manager).
+
+[said]
+doctor
+dentist
+actor
+--- 3
+artist
+scientist
+author
+professor
+psychologist
+pharmacist
+janitor
+--- 10
+journalist
+counselor
+translator
+director
+receptionist
+florist
+mayor
+senator
+sailor
+tailor
+editor
+chiropractor
+physical therapist
+chemist
+realtor
+sculptor
+biologist
+archaeologist
+psychiatrist
+instructor
+--- 30
+inspector
+supervisor
+tutor
+governor
+ambassador
+conductor
+animator
+economist
+geologist
+optometrist
+radiologist
+dermatologist
+cardiologist
+neurologist
+orthodontist
+private investigator
+contractor
+operator
+administrator
+auditor
+curator
+coordinator
+data scientist
+novelist
+guitarist
+pianist
+violinist
+cellist
+tattoo artist
+make up artist
+hairstylist
+stylist
+nutritionist
+exterminator
+machinist
+meteorologist
+zoologist
+paleontologist
+physicist
+marine biologist
+anesthesiologist
+massage therapist
+yoga instructor
+driving instructor
+film director
+funeral director
+mime artist
+ski instructor
+swim instructor
+surf instructor
+investor
+
+[lure]
+taxidermist
+apiculturist
+
+[gem]
+# Real -or and -ist jobs a few players will know: the volcano scientist, the puppet talker, the snake and lizard
+# scientist, the person who takes blood, the bird and insect scientists, the earthquake scientist and the
+# foot doctor.
+volcanologist
+ventriloquist
+herpetologist
+phlebotomist
+ornithologist
+entomologist
+seismologist
+podiatrist

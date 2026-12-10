@@ -1,0 +1,276 @@
+prompt: 554 | Name a talking animal from a Disney film
+# List "disneychars", filter: a hand-written list of 99 names. It leaves out a lot of animals that plainly talk,
+# so [add] lets in the ones the list already has: the rest of the Lion King, Lady and the Tramp, Robin Hood,
+# Aristocats, Jungle Book, Zootopia and Finding Nemo casts, the dinosaurs of Dinosaur, the bugs of A Bug's Life and
+# a few one-offs. Left out on purpose: animals that never speak (Dumbo, Pluto, Abu, Sven, Pascal, Maximus, Pua,
+# Hei Hei, Meeko, Rajah).
+
+[said]
+# The mouse, the lion and the duck, then the best-known talkers film by film.
+mickey mouse
+simba
+donald duck
+--- 3
+minnie mouse
+goofy
+nemo
+dory
+winnie the pooh
+timon
+pumbaa
+--- 10
+mufasa
+scar
+nala
+stitch
+judy hopps
+nick wilde
+bambi
+thumper
+baloo
+tigger
+sebastian
+flounder
+mushu
+eeyore
+piglet
+daisy duck
+zazu
+rafiki
+remy
+bagheera
+--- 30
+chip
+dale
+iago
+cheshire cat
+jiminy cricket
+king louie
+shere khan
+kaa
+lady
+tramp
+robin hood
+flash
+scrooge mcduck
+white rabbit
+marie
+pongo
+perdita
+bolt
+marlin
+crush
+rabbit
+owl
+kanga
+roo
+little john
+duchess
+scuttle
+gus
+jaq
+louis
+ray
+terk
+tantor
+koda
+oliver
+dodger
+chicken little
+flower
+kiara
+kovu
+shenzi
+sarabi
+clawhauser
+chief bogo
+mr big
+gazelle
+bellwether
+darkwing duck
+bruce
+squirt
+huey
+dewey
+louie
+sisu
+tod
+copper
+roger rabbit
+
+[lure]
+# None of its own. Kuzco (a talking llama for most of his film) and Dug (his collar does the talking) are let in
+# below and score 70 from the list's said lines. Pete, Max Goof and Launchpad are the list's lures and pay 30.
+
+[deep]
+# Nothing to write: the filter's lesser names (Sir Hiss, Berlioz, Toulouse, Faline) are deep already.
+
+[gem]
+# The glittering crab who sings about himself, Merlin's grumpy owl, the Aristocats' house mouse, the elephant who
+# drills the dawn patrol, the alley cat with the trumpet, the rooster who narrates Robin Hood, Prince John's
+# snake, and the owl who explains "twitterpated".
+tamatoa
+archimedes
+roquefort
+colonel hathi
+scat cat
+alan-a-dale
+sir hiss
+friend owl
+
+[add]
+# The Lion King films and series
+banzai
+zira
+vitani
+nuka
+kion
+bunga
+sarafina
+# Dogs, cats and foxes
+jock
+trusty
+peg
+si
+am
+scamp
+angel
+lucky
+patch
+rolly
+the colonel
+sergeant tibbs
+tod
+copper
+vixey
+big mama
+roquefort
+scat cat
+napoleon
+lafayette
+frou-frou
+abigail gabble
+amelia gabble
+uncle waldo
+tito
+rita
+einstein
+francis
+georgette
+roscoe
+desoto
+shadow
+chance
+sassy
+# Forest, jungle and farm
+friend owl
+ronno
+honest john
+colonel hathi
+akela
+raksha
+gopher
+maggie
+mrs calloway
+grace
+buck
+lucky jack
+rutt
+tuke
+kenai
+# Robin Hood, The Rescuers and The Great Mouse Detective
+sheriff of nottingham
+alan-a-dale
+lady kluck
+skippy
+trigger
+nutsy
+king richard
+orville
+wilbur
+rufus
+dr dawson
+olivia flaversham
+hiram flaversham
+fidget
+# Zootopia and Chicken Little
+finnick
+yax
+mayor lionheart
+duke weaselton
+gideon grey
+bonnie hopps
+stu hopps
+mrs otterton
+mr otterton
+fru fru
+gary desnake
+nibbles maplestick
+pawbert lynxley
+abby mallard
+runt of the litter
+foxy loxy
+buck cluck
+# Dinosaur
+aladar
+plio
+yar
+zini
+suri
+kron
+neera
+bruton
+baylene
+eema
+# Pixar
+marlin
+crush
+squirt
+bruce
+gill
+peach
+gurgle
+bubbles
+deb
+jacques
+nigel
+mr ray
+hank
+destiny
+bailey
+pearl
+coral
+emile
+django
+flik
+princess atta
+dot
+hopper
+heimlich
+slim
+rosie
+dim
+molt
+dug
+arlo
+king george
+# The ducks and the rest
+huey
+dewey
+louie
+launchpad mcquack
+webby
+jose carioca
+panchito pistoles
+pj
+tamatoa
+sisu
+valentino
+kuzco
+roger rabbit
+pip
+dodo
+the walrus
+bill the lizard
+
+[drop]

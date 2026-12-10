@@ -1,0 +1,106 @@
+prompt: 24 | Name a river in Europe
+# List "rivers". The data tags its European rivers, so about 4,000 are taken.
+
+[said]
+thames
+danube
+seine
+--- 3
+rhine
+volga
+tiber
+loire
+rhone
+po
+elbe
+--- 10
+shannon
+liffey
+oder
+vistula
+dnieper
+don
+tagus
+ebro
+douro
+arno
+severn
+trent
+mersey
+tyne
+clyde
+avon
+main
+moselle
+garonne
+dordogne
+--- 30
+neva
+moskva
+meuse
+scheldt
+ruhr
+spree
+isar
+weser
+neckar
+dniester
+guadalquivir
+cam
+ouse
+dee
+tay
+tweed
+marne
+inn
+sava
+tisza
+mosel
+
+[lure]
+# It marks the line between Europe and Asia, the clever pick.
+ural
+
+[gem]
+# The stream Caesar crossed, the river of Prague, the river Amsterdam is named after, the river past Chernobyl, the
+# river of the First World War battle, the river of the old bridge in Bosnia, and the Greek river of the underworld.
+rubicon
+vltava
+amstel
+pripyat
+somme
+drina
+acheron
+
+[add]
+# European rivers the data already tags as European but the prompt's short filter does not name.
+mersey
+tyne
+clyde
+avon
+moselle
+spree
+isar
+weser
+neckar
+dniester
+cam
+ouse
+dee
+tay
+tweed
+marne
+inn
+sava
+tisza
+rubicon
+vltava
+amstel
+pripyat
+somme
+drina
+acheron
+
+[drop]
+# The data feed lets in the Rio Grande, which players mean as the US-Mexico river.
+rio grande

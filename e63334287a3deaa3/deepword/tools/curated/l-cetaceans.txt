@@ -1,0 +1,163 @@
+list: cetaceans
+# Curated answers for the list "cetaceans" (bank file l-cetaceans.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   493 | Name a whale, dolphin or porpoise
+# Every living species was checked against the list (about 94 of them: all are in, under their own name or as a
+# spelling of the hand-written answer that covers them). This file ranks what people say, adds old and local names,
+# and adds the well-known fossil whales as deep answers.
+# Then: node tools/curate.js check cetaceans
+
+[said]
+# Most said first.
+blue whale
+dolphin
+orca
+--- 3
+humpback whale
+sperm whale
+beluga
+narwhal
+porpoise
+whale
+gray whale
+--- 10
+right whale
+minke whale
+fin whale
+spinner dolphin
+common dolphin
+spotted dolphin
+baleen whale
+toothed whale
+sei whale
+beaked whale
+southern right whale
+pygmy sperm whale
+striped dolphin
+dusky dolphin
+brydes whale
+white sided dolphin
+rissos dolphin
+pygmy killer whale
+melon headed whale
+irrawaddy dolphin
+--- 30
+# Past here an answer scores 70.
+hectors dolphin
+dwarf sperm whale
+rorqual
+pacific white sided dolphin
+ganges river dolphin
+humpback dolphin
+finless porpoise
+dalls porpoise
+north pacific right whale
+pygmy right whale
+bottlenose whale
+white beaked dolphin
+rough toothed dolphin
+indo pacific bottlenose dolphin
+long beaked common dolphin
+antarctic minke whale
+pygmy blue whale
+maui dolphin
+right whale dolphin
+snubfin dolphin
+
+[lure]
+# The "clever" picks lots of people reach for.
+vaquita
+river dolphin
+bowhead whale
+false killer whale
+pilot whale
+
+[gem]
+# Real and findable: the Yangtze dolphin lost in our lifetime, two fossil giants, the black-and-white "panda
+# dolphin", the Antarctic one marked like an hourglass, the small grey dolphin of the Amazon, the whale-dolphin
+# hybrid, and the whale almost nobody has ever seen alive.
+baiji
+basilosaurus
+livyatan
+commersons dolphin
+hourglass dolphin
+tucuxi
+wholphin
+spade toothed whale
+
+[deep]
+
+[add]
+# ---- old, local and whalers' names for answers the list already has
+narwhal|sea unicorn|unicorn of the sea
+wholphin|wolphin|whalphin
+rissos dolphin|grampus
+porpoise|common porpoise|puffing pig
+pilot whale|pothead
+common dolphin|saddleback dolphin|saddle backed dolphin
+long beaked common dolphin|cape dolphin
+dusky dolphin|fitzroys dolphin
+guiana dolphin|costero
+ginkgo toothed beaked whale|japanese beaked whale
+grays beaked whale|scamperdown whale
+andrews beaked whale|splay toothed whale
+blainvilles beaked whale|dense beaked whale
+gervaiss beaked whale|antillean beaked whale
+trues beaked whale|wonderful beaked whale
+spade toothed whale|bahamondes beaked whale
+satos beaked whale|black bairds beaked whale
+pacific white sided dolphin|hookfin porpoise|lag
+humpback dolphin|hong kong pink dolphin
+la plata dolphin|toninha
+baiji|chinese river dolphin
+ganges river dolphin|ganges dolphin|indus dolphin
+livyatan|leviathan whale|livyatan melvillei
+basilosaurus|zeuglodon
+llanos whale|llanocetus
+spinner dolphin|spinner
+commersons dolphin|skunk dolphin|jacobita
+sei whale|sei|sardine whale
+gray whale|scrag whale
+minke whale|pike whale|piked whale|little finner
+melon headed whale|melon headed dolphin|melon head
+right whale|biscayan right whale
+bowhead whale|greenland whale
+blue whale|sulphur bottom|great blue whale
+dolphin|bottlenose porpoise
+orca|biggs killer whale|transient orca|resident orca|southern resident orca|killer whales
+# ---- a hybrid found in the wild, then the well-known fossil whales
+Narluga
+Pakicetus
+Ambulocetus|walking whale
+Rodhocetus
+Maiacetus
+Kutchicetus
+Remingtonocetus
+Protocetus
+Georgiacetus
+Dorudon
+Zygorhiza
+Cynthiacetus
+Perucetus
+Tutcetus
+Janjucetus
+Mammalodon
+Aetiocetus
+Cetotherium
+Squalodon|shark toothed dolphin
+Kentriodon
+Odobenocetops|walrus whale
+Acrophyseter
+Zygophyseter
+Brygmophyseter
+Albicetus
+
+[drop]
+# Doubles of hand-written answers (porpoise, baiji, Ganges river dolphin), and a word-for-word translation of
+# Basilosaurus that nobody would call a whale.
+common porpoises
+chinese river dolphin
+ganges dolphin
+king lizard
+
+[show]

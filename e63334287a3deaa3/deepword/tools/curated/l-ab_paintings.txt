@@ -1,0 +1,316 @@
+list: ab_paintings
+# Curated answers for the list "ab_paintings" (bank file l-ab_paintings.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   845 | Name a famous painting
+# Paintings only: famous drawings (Vitruvian Man), sculptures (David, The Thinker) and buildings stay out on purpose.
+# The adds widen it with well-known works by the big names, grouped by period. Nudes that are not school-safe are
+# dropped from the data.
+# Then: node tools/curate.js check ab_paintings
+
+[said]
+# The handful everyone knows, then the poster and textbook favourites, then the ones art-class students name.
+mona lisa
+the starry night
+the scream
+--- 3
+the last supper
+girl with a pearl earring
+the persistence of memory
+the creation of adam
+the birth of venus
+sunflowers
+american gothic
+--- 10
+water lilies
+the kiss
+guernica
+the great wave off kanagawa
+nighthawks
+campbell's soup cans
+washington crossing the delaware
+the son of man
+whistler's mother
+the night watch
+marilyn diptych
+cafe terrace at night
+the school of athens
+liberty leading the people
+impression sunrise
+starry night over the rhone
+self-portrait with bandaged ear
+wanderer above the sea of fog
+the two fridas
+christina's world
+--- 30
+# Past here an answer scores 70.
+napoleon crossing the alps
+a sunday afternoon on the island of la grande jatte
+the third of may 1808
+les demoiselles d'avignon
+the old guitarist
+blue boy
+irises
+bedroom in arles
+the raft of the medusa
+lady with an ermine
+salvator mundi
+the hay wain
+ophelia
+weeping woman
+whaam!
+drowning girl
+composition with red, blue and yellow
+black square
+no. 5, 1948
+luncheon of the boating party
+olympia
+le dejeuner sur l'herbe
+the death of marat
+the tower of babel
+primavera
+golconda
+dance
+wheatfield with crows
+the potato eaters
+freedom from want
+the problem we all live with
+girl with balloon
+rosie the riveter
+the lady of shalott
+the card players
+the swing
+the night cafe
+the milkmaid
+american progress
+self-portrait with thorn necklace and hummingbird
+portrait of adele bloch-bauer i
+the lovers
+the empire of light
+portrait of dr gachet
+almond blossoms
+the japanese footbridge
+the sistine chapel ceiling
+the last judgment
+
+[lure]
+# The "clever" picks lots of people reach for.
+dogs playing poker
+saturn devouring his son
+the arnolfini portrait
+las meninas
+the garden of earthly delights
+the treachery of images
+
+[gem]
+# Real, famous-to-some paintings few would think of first.
+the hunters in the snow
+the fighting temeraire
+the ambassadors
+isle of the dead
+flaming june
+landscape with the fall of icarus
+watson and the shark
+the gross clinic
+
+[deep]
+# Hand-written answers only art lovers know: real depth.
+grande odalisque
+netherlandish proverbs
+sistine madonna
+judith slaying holofernes
+the calling of saint matthew
+bacchus
+venus of urbino
+danae
+the anatomy lesson of dr. nicolaes tulp
+view of delft
+broadway boogie woogie
+autumn rhythm
+portrait of an artist (pool with two figures)
+number 1 (lavender mist)
+the snail
+boy with a pipe
+gassed
+ivan the terrible and his son ivan
+barge haulers on the volga
+the ninth wave
+composition viii
+yellow-red-blue
+boulevard montmartre
+the floor scrapers
+paris street  rainy day
+the daughters of edward darley boit
+breezing up
+the gulf stream
+the peaceable kingdom
+max schmitt in a single scull
+the oath of the horatii
+
+[add]
+# ---- spellings for the big ones
+mona lisa|la gioconda|la joconde|monalisa|mona liza|mona lisa leonardo da vinci|the mona lisa painting
+the starry night|stary night|starry nights|starrynight|the stary night
+the scream|scream munch|the scream edvard munch|skrik|the screamer
+the last supper|last super|il cenacolo|ultima cena|the last supper leonardo da vinci
+girl with a pearl earring|girl with the pearl earring|girl with pearl earring|pearl earring|girl with a pearl earing
+sunflowers|vase with fifteen sunflowers|vase with twelve sunflowers|van gogh sunflowers|sun flowers
+water lilies|nympheas|les nympheas|waterlilies|water lillies
+guernica|guernica picasso|guernika
+nighthawks|night hawks|nighthawks edward hopper
+campbell's soup cans|campbells soup|soup cans|campbell soup cans|campbells soup cans
+the creation of adam|creation of man
+# ---- Renaissance and older
+The Sistine Chapel Ceiling|sistine chapel ceiling|sistine chapel|sistine chapel painting
+The Last Judgment|last judgement|the last judgement
+The Transfiguration|transfiguration raphael
+The Holy Trinity|holy trinity masaccio
+Venus and Mars|venus and mars botticelli
+Madonna of the Meadow|madonna del prato
+Saint George and the Dragon|st george and the dragon
+Landscape with the Fall of Icarus|fall of icarus|landscape with fall of icarus
+The Peasant Wedding|peasant wedding
+The Harvesters|harvesters bruegel
+Children's Games|childrens games
+Self-Portrait at Twenty-Eight|durer self portrait|self portrait at 28
+Young Hare|durer hare|the young hare
+The Burial of the Count of Orgaz|burial of count orgaz
+View of Toledo|view of toledo el greco
+Judith Beheading Holofernes|judith beheading holofernes caravaggio
+Medusa|medusa caravaggio|head of medusa
+Boy Bitten by a Lizard|boy bitten by lizard
+Basket of Fruit|basket of fruit caravaggio
+David with the Head of Goliath|david and goliath caravaggio
+Narcissus|narcissus caravaggio
+The Elevation of the Cross|elevation of the cross rubens
+The Descent from the Cross|descent from the cross rubens
+The Massacre of the Innocents|massacre of the innocents rubens
+Portrait of Innocent X|pope innocent x
+# ---- Dutch Golden Age
+Belshazzar's Feast|belshazzars feast
+Self-Portrait with Two Circles|rembrandt self portrait with two circles
+Girl Reading a Letter at an Open Window|girl reading a letter
+The Music Lesson|music lesson vermeer
+The Concert|the concert vermeer
+Woman Holding a Balance|woman holding a balance vermeer
+# ---- 1700s to 1800s
+The Death of General Wolfe|death of general wolfe
+Declaration of Independence|trumbull declaration of independence
+The Lansdowne Portrait|lansdowne portrait
+The Spirit of '76|spirit of 76|yankee doodle painting
+Snow Storm: Hannibal and His Army Crossing the Alps|hannibal crossing the alps
+The Slave Ship|slave ship turner
+The Burning of the Houses of Lords and Commons|burning of the houses of parliament
+The Sea of Ice|sea of ice|the wreck of hope
+The Monk by the Sea|monk by the sea
+Chalk Cliffs on Rugen|chalk cliffs on rugen
+Two Men Contemplating the Moon|two men contemplating the moon
+The Stone Breakers|stone breakers
+The Desperate Man|desperate man courbet
+The Fifer|the fifer manet
+The Railway|the railway manet|gare saint lazare manet
+The Course of Empire|course of empire
+Snap the Whip|snap the whip homer
+The Fog Warning|fog warning
+Carnation, Lily, Lily, Rose|carnation lily lily rose
+El Jaleo|el jaleo sargent
+Nocturne in Black and Gold|the falling rocket|nocturne in black and gold the falling rocket
+Midnight Ride of Paul Revere|the midnight ride of paul revere
+# ---- Impressionists and after
+The Japanese Footbridge|japanese bridge|bridge over a pond of water lilies|the water lily pond
+Houses of Parliament|houses of parliament monet
+Gare Saint-Lazare|gare st lazare|saint lazare station
+Women in the Garden|women in the garden monet
+La Grenouillere|la grenouillere monet
+The Magpie|the magpie monet
+Two Sisters|two sisters on the terrace|two sisters renoir
+A Girl with a Watering Can|girl with a watering can
+The Umbrellas|les parapluies|umbrellas renoir
+Dance at Bougival|dance at bougival
+Blue Dancers|blue dancers degas
+The Star|the star degas|l etoile
+Bathers at Asnieres|bathers at asnieres|une baignade
+The Circus|the circus seurat
+At the Moulin Rouge|at the moulin rouge
+The Boating Party|boating party cassatt
+In the Loge|in the loge cassatt
+Almond Blossoms|almond blossom|almond blossoms van gogh
+Portrait of Dr Gachet|portrait of doctor gachet|dr gachet
+The Sower|the sower van gogh
+Wheat Field with Cypresses|wheatfield with cypresses|wheat field with cypress
+At Eternity's Gate|sorrowing old man|at eternitys gate
+The Mulberry Tree|mulberry tree van gogh
+Olive Trees|olive trees van gogh
+A Pair of Shoes|shoes van gogh|pair of boots
+Beethoven Frieze|the beethoven frieze
+Water Serpents|water serpents klimt
+Self-Portrait with Physalis|self portrait with physalis
+# ---- 1900s
+Girl Before a Mirror|girl before a mirror
+Three Musicians|three musicians picasso
+Family of Saltimbanques|family of saltimbanques
+La Vie|la vie picasso
+Massacre in Korea|massacre in korea
+Dora Maar au Chat|dora maar with cat
+Portrait of Dora Maar|portrait of dora maar
+The Blue Room|blue room picasso
+The Joy of Life|le bonheur de vivre|bonheur de vivre
+Woman with a Hat|woman with a hat matisse
+The Red Studio|red studio
+Harmony in Red|the dessert harmony in red|red room matisse
+Icarus|icarus matisse
+Composition VII|composition 7
+Several Circles|several circles kandinsky
+Victory Boogie Woogie|victory boogie woogie
+The Empire of Light|empire of light|empire of lights
+Not to Be Reproduced|not to be reproduced magritte
+The Human Condition|the human condition magritte
+The Burning Giraffe|burning giraffe
+Soft Construction with Boiled Beans|soft construction with boiled beans
+The Temptation of Saint Anthony|temptation of st anthony
+Galatea of the Spheres|galatea of the spheres
+The Sacrament of the Last Supper|sacrament of the last supper
+Frieda and Diego Rivera|frida and diego rivera
+The Broken Column|broken column
+Self-Portrait on the Borderline|self portrait on the borderline
+Diego and I|diego and i frida
+Detroit Industry Murals|detroit industry|detroit industry murals rivera
+Man at the Crossroads|man controller of the universe
+The Flower Carrier|flower carrier|the flower vendor
+Black Iris|black iris o keeffe
+Cow's Skull: Red, White, and Blue|cows skull red white and blue
+Ram's Head White Hollyhock|rams head white hollyhock and little hills
+Freedom of Speech|freedom of speech rockwell
+Rosie the Riveter|rosie the riveter rockwell
+Triple Self-Portrait|triple self portrait rockwell
+The Runaway|the runaway rockwell
+Saying Grace|saying grace rockwell
+Blue Poles|number 11 1952
+Convergence|convergence pollock
+Mural|mural pollock
+Orange, Red, Yellow|orange red yellow rothko
+No. 61 (Rust and Blue)|rust and blue
+Woman I|woman 1 de kooning
+Flag|flag jasper johns
+Three Flags|three flags johns
+Eight Elvises|eight elvises warhol
+Gold Marilyn Monroe|gold marilyn
+Crying Girl|crying girl lichtenstein
+In the Car|in the car lichtenstein
+Look Mickey|look mickey lichtenstein
+Mr and Mrs Clark and Percy|mr and mrs clark and percy
+Peter Getting Out of Nick's Pool|peter getting out of nicks pool
+Garrowby Hill|garrowby hill hockney
+Hollywood Africans|hollywood africans basquiat
+Untitled (Skull)|untitled skull|basquiat skull
+Girl with Balloon|girl with a balloon|banksy balloon girl|love is in the bin
+Red Fuji|fine wind clear morning|south wind clear sky
+Sudden Shower over Shin-Ohashi|sudden shower over shin ohashi bridge
+Along the River During the Qingming Festival|qingming scroll|along the river during qingming festival
+Bogatyrs|three bogatyrs|the bogatyrs
+The Rooks Have Come Back|rooks have come back
+
+[drop]
+# Not school-safe.
+l'origine du monde
+le sommeil
+la maja desnuda

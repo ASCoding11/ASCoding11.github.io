@@ -1,0 +1,92 @@
+prompt: 146 | Name a drink that starts with C
+# List "drinks", filter ^c. Every line here starts with C as written. The list already holds the C drinks of
+# many countries, so this file ranks the ordinary ones and picks the deep finds. Nothing alcoholic.
+
+[said]
+coke
+coffee
+chocolate milk
+--- 3
+capri sun
+cappuccino
+cherry coke
+coke zero
+cranberry juice
+coconut water
+cream soda
+--- 10
+crush
+canada dry
+cider
+chai
+cold brew
+celsius
+club soda
+chocolate milkshake
+cocoa
+caffe latte
+crystal light
+country time
+cherry 7up
+cheerwine
+code red
+carrot juice
+coconut milk
+caramel frappuccino
+cafe mocha
+caramel macchiato
+--- 30
+chamomile tea
+coke float
+cool blue gatorade
+cows milk
+cuppa
+cool aid
+coke light
+cherry icee
+chocolate malt
+cloudy lemonade
+cloudy apple juice
+caffe americano
+calpis
+concord grape juice
+cherry dr pepper
+cherry pepsi
+cran apple
+celery juice
+cherry juice
+cranberry sprite
+coca cola vanilla
+carbonated water
+cafe au lait
+c4
+clamato
+chatime
+cucumber water
+cold pressed juice
+cherryade
+coca-cola starlight
+
+[lure]
+# The "clever" C picks plenty of people reach for.
+crystal pepsi
+cuban coffee
+cherry limeade
+cortado
+club-mate
+
+[gem]
+# New York's celery soda, Italy's bitter orange soda, the cactus-and-pineapple soda of southern California,
+# Rhode Island's coffee milk, Mexico's thick hot chocolate drink, Peru's purple corn drink, and the old soda
+# fountain cherry phosphate.
+cel-ray
+chinotto
+cactus cooler
+coffee milk
+champurrado
+chicha morada
+cherry phosphate
+
+[add]
+
+[drop]

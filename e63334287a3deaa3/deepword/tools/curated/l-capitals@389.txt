@@ -1,0 +1,40 @@
+prompt: 389 | Name a capital city that ends in I or U
+# List "capitals", filter i$|u$. All 26 capitals on the list whose English name ends in I or U are here, checked
+# one by one. Bucharest passes under its own name, Bucuresti, and pays 70.
+
+[said]
+new delhi
+helsinki
+abu dhabi
+--- 3
+hanoi
+nairobi
+taipei
+tripoli
+baku
+nassau
+mogadishu
+--- 10
+tbilisi
+kigali
+
+[lure]
+# Kathmandu, Ouagadougou and Djibouti are the list's own lures: the three "clever" endings pay 30 here.
+
+[deep]
+# Nothing to write: Bangui, Cotonou and Alofi are deep because no said line names them, like the gems.
+
+[gem]
+# Bhutan, Moldova, Guinea-Bissau, Lesotho, the Comoros, Tuvalu, Dominica and East Timor.
+thimphu
+chisinau
+bissau
+maseru
+moroni
+funafuti
+roseau
+dili
+
+[add]
+
+[drop]

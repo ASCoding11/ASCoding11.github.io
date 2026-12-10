@@ -1,0 +1,81 @@
+prompt: 90 | Name an animal that starts with D
+# List "allanimals", filter ^d. A line must pass the filter as it is written ("doe", "duckling", "dalmatian"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
+
+[said]
+# Dog first, by a long way, then duck, dolphin, deer and donkey. Children say dinosaur and dragonfly, dog
+# lovers say the breeds.
+dog
+duck
+dolphin
+--- 3
+deer
+donkey
+dinosaur
+dragonfly
+dove
+dingo
+dalmatian
+--- 10
+dachshund
+doberman
+dodo
+dung beetle
+dormouse
+damselfly
+drake
+dory
+dromedary
+daddy long legs
+diamondback
+dogfish
+desert tortoise
+dairy cow
+dall sheep
+death adder
+diplodocus
+dilophosaurus
+dunnock
+dipper
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+dace
+damselfish
+dorado
+dusky dolphin
+dwarf hamster
+draft horse
+degu
+day gecko
+dart frog
+deer tick
+devil ray
+dab
+dire wolf
+deer mouse
+desert fox
+domestic cat
+dunlin
+diamond python
+dobsonfly
+darter
+dwarf crocodile
+dusky shark
+dungeness crab
+
+[lure]
+# Dik-dik is on the list file's said list (70). The other clever D pick is the sea cow.
+dugong
+
+[gem]
+# The whistling wild dog of Asia, the octopus with ear-like fins, the small forest antelope, the mouse-sized
+# marsupial hunter, the fork-tailed mimic bird, the colourful langur of Vietnam, the spider that lives in an air
+# bubble under water, and the mole with a snorkel nose.
+dhole
+dumbo octopus
+duiker
+dunnart
+drongo
+douc langur
+diving bell spider
+desman

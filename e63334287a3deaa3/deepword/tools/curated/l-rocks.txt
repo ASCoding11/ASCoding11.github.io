@@ -1,0 +1,402 @@
+list: rocks
+# Curated answers for the list "rocks" (bank file l-rocks.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   267 | Name a rock or mineral
+# The data already has thousands of mineral species and rock names, so this file ranks what a class really says,
+# adds the everyday names and well-known varieties the data missed, and drops the concretes, stone tools and
+# textbook terms that came in with the rock data.
+# Then: node tools/curate.js check rocks
+
+[said]
+# What people actually say, most said first: kitchen-counter rocks, the famous gems, the three rock types from class.
+granite
+marble
+quartz
+--- 3
+diamond
+limestone
+obsidian
+gold
+sandstone
+coal
+slate
+--- 10
+basalt
+igneous
+sedimentary
+metamorphic
+pumice
+ruby
+emerald
+salt
+silver
+chalk
+iron
+copper
+amethyst
+shale
+crystal
+sapphire
+jade
+flint
+lava rock
+opal
+--- 30
+# Past here an answer scores 70: rocks and minerals most people have met, but few say first.
+mica
+feldspar
+graphite
+talc
+gypsum
+calcite
+gneiss
+schist
+quartzite
+topaz
+garnet
+turquoise
+onyx
+agate
+pebble
+boulder
+gravel
+sand
+clay
+fossil
+diorite
+andesite
+cobblestone
+lapis lazuli
+soapstone
+conglomerate
+hematite
+magnetite
+fluorite
+dolomite
+rose quartz
+moonstone
+jasper
+amber
+pearl
+malachite
+sulfur
+asbestos
+stalagmite
+tuff
+rhyolite
+gabbro
+iron ore
+tiger eye
+galena
+corundum
+olivine
+tourmaline
+beryl
+aquamarine
+citrine
+zircon
+serpentine
+borax
+bauxite
+lead
+uranium
+platinum
+tin
+zinc
+nickel
+aluminum
+mercury
+chert
+breccia
+mudstone
+siltstone
+travertine
+coral
+ore
+titanium
+volcanic rock
+smoky quartz
+bismuth
+sunstone
+bloodstone
+alabaster
+kaolin
+
+[lure]
+# The "clever" picks lots of people reach for.
+fools gold
+geode
+meteorite
+moon rock
+lodestone
+petrified wood
+stalactite
+bedrock
+
+[gem]
+# Real, findable, and a small joy to think of: frozen water is a mineral, lightning makes glass tubes in sand, a
+# clear calcite doubles whatever you read through it, a pebbly conglomerate named after a dessert, sand-grown
+# gypsum petals, green glass from a meteorite strike, the rock diamonds ride up in, and the stones of Stonehenge.
+ice
+fulgurite
+iceland spar
+puddingstone
+desert rose
+moldavite
+kimberlite
+sarsen
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+lava rock|lava|lava stone|lavastone|volcanic stone|red lava rock
+halite|table salt|sea salt|himalayan salt|pink salt|pink himalayan salt
+native gold|gold nugget|placer gold|nugget|gold nuggets
+sulfur|brimstone
+mercury|quicksilver|native mercury
+native aluminium|aluminum|native aluminum
+rock crystal|crystal|crystals|quartz crystal|crystal quartz
+quartz|silica|silicon dioxide|white quartz
+citrine|citrine quartz|yellow quartz
+thunderegg|thunder egg|thundereggs
+opal|white opal|common opal|precious opal|opals
+sapphire|blue sapphire|pink sapphire|yellow sapphire|white sapphire|sapphires
+diamond|diamonds|pink diamond|blue diamond|yellow diamond|rough diamond
+topaz|blue topaz|imperial topaz
+tourmaline|watermelon tourmaline|indicolite
+prasiolite|green amethyst
+amethyst|chevron amethyst|purple quartz
+hematite|specularite|kidney ore|iron rose|specular hematite
+bornite|peacock ore
+scoria|cinder|cinders|volcanic cinder
+tuff|welded tuff
+basalt|columnar basalt|basalt columns
+gypsum|satin spar|rock gypsum
+travertine|onyx marble|cave onyx|mexican onyx
+anyolite|ruby zoisite|ruby in zoisite
+bismuth|native bismuth
+chlorargyrite|horn silver
+yorkstone|york stone
+uranium ore|uranium
+phosphorite|phosphate rock|phosphate|rock phosphate
+nephrite|pounamu|new zealand greenstone
+iceland spar|optical calcite|iceland crystal
+calcite|blue calcite|honey calcite|dogtooth spar|dog tooth spar
+anhydrite|angelite
+larvikite|blue pearl granite
+staurolite|fairy stone|fairy cross
+marble|white marble|black marble|green marble|red marble
+granite|pink granite|red granite|grey granite|gray granite
+sandstone|red sandstone|old red sandstone|new red sandstone
+greywacke|graywacke
+shale|black shale
+limestone|oolitic limestone
+pyrite|fool s gold|fools gold pyrite|iron pyrites|pyrites
+coal|steam coal|house coal
+ruby|rubies|star ruby
+emerald|emeralds
+pebble|pebbles|shingle
+boulder|boulders
+fossil|fossils
+sand|quartz sand|silica sand
+clay|red clay|blue clay|pottery clay|brick clay|ball clay|pipe clay
+moldavite|moldavite tektite
+fulgurite|fossilized lightning|petrified lightning|lightning glass
+stalactite|stalactites
+stalagmite|stalagmites
+geode|geodes
+tiger eye|tigerseye
+# ---- everyday rocks and stones the data missed
+Ice|water ice|glacier ice|frozen water
+Cobblestone|cobble|cobbles|cobblestones
+Bedrock|bed rock
+Petrified wood|fossil wood|fossilized wood|fossilised wood|petrified tree
+Coprolite|fossil dung|fossilized dung|fossil poop|dinosaur dung
+Lodestone|loadstone|lode stone
+Flagstone|flagstones
+Fieldstone|field stone
+Silt
+Grit
+Till|glacial till|boulder clay
+Glacial erratic|erratic|erratic boulder
+Scree|talus
+Xenolith
+Loess
+Black sand|ironsand|iron sand|magnetite sand
+Tar sand|oil sand|oil sands|tar sands
+Potash
+Evaporite|evaporites
+Ochre|ocher|red ochre|yellow ochre
+Umber|raw umber
+Sienna|raw sienna
+Fire clay|fireclay
+Bitumen|natural asphalt|pitch
+Arsenic|native arsenic
+Hag stone|hagstone|adder stone|holey stone|witch stone
+# ---- caves and odd shapes
+Dripstone|speleothem|speleothems|cave formation
+Flowstone
+Cave pearl|cave pearls
+Helictite|helictites
+Moonmilk|moon milk
+Concretion|concretions|nodule|nodules
+Septarian nodule|septarian|dragon stone|septarian concretion
+Moqui marbles|moqui balls|moqui marble|shaman stones
+Desert rose|gypsum rose|sand rose|rose rock|selenite rose|barite rose
+Druzy|drusy|druse
+# ---- volcanoes and impacts
+Volcanic bomb|lava bomb
+Lapilli
+Pele s tears|peles tears
+Trinitite|atomsite|trinity glass
+Shocked quartz
+Shatter cone|shatter cones
+Lunar basalt|mare basalt
+# ---- mineral groups and species the data missed
+Plagioclase|plagioclase feldspar
+Potassium feldspar|k feldspar|k spar|alkali feldspar|potash feldspar
+Amphibole|amphiboles
+Zeolite|zeolites
+Heulandite
+Chabazite
+Lepidolite
+Arsenopyrite
+Hypersthene
+Glauconite
+Serpentinite
+Turbidite
+Lamprophyre
+Micrite
+Calcrete
+Ferricrete
+Jaspilite
+# ---- quartz, agate, jasper and opal varieties
+Milky quartz|snow quartz
+Blue quartz
+Strawberry quartz
+Phantom quartz
+Tourmalinated quartz|tourmaline quartz
+Herkimer diamond|herkimer
+Moss agate
+Blue lace agate
+Banded agate
+Crazy lace agate
+Dendritic agate
+Lake Superior agate
+Botswana agate
+Montana agate
+Turritella agate
+Red jasper
+Picture jasper
+Ocean jasper
+Leopard skin jasper|leopard jasper
+Kambaba jasper
+Bumblebee jasper
+Mookaite|mookaite jasper
+Dalmatian stone|dalmatian jasper
+Zebra stone|zebra rock
+Tiger iron
+Fire opal
+Black opal
+Boulder opal
+Hyalite|hyalite opal
+Snowflake obsidian
+Mahogany obsidian
+Rainbow obsidian
+Star sapphire
+Cats eye|cat s eye|cymophane|cats eye chrysoberyl
+Hessonite|cinnamon stone
+Rhodolite|rhodolite garnet
+Carbonado
+Rainbow moonstone
+Blue John|blue john stone|derbyshire spar|derbyshire blue john
+Petoskey stone
+# ---- named building stones
+Cotswold stone
+Ketton stone
+Kentish ragstone|kentish rag|ragstone
+Clunch
+Carstone
+Tennessee marble
+Vermont marble
+Georgia marble
+
+[drop]
+# Not rocks or minerals: kinds of concrete and other made materials that came in with the rock data.
+concrete
+roman concrete
+grout
+tabby concrete
+shotcrete
+béton brut
+ready-mix concrete
+polished concrete
+fiber-reinforced concrete
+admixture
+artificial stone
+papercrete
+foam concrete
+self-consolidating concrete
+coade stone
+translucent concrete
+roller-compacted concrete
+superplasticizer
+litracon
+salt-concrete
+steel fibre-reinforced shotcrete
+stamped concrete
+sulfur concrete
+textile-reinforced concrete
+heavy concrete
+hypertufa
+exposed aggregate concrete
+cement accelerator
+self-healing concrete
+grass pavement
+high-strength concrete
+ultra high performance concrete
+formstone
+decorative concrete
+photocatalytic concrete
+self-leveling concrete
+pumice concrete
+bamboo reinforced concrete
+calcium silicate brick
+engineered cementitious composite
+sarooj
+# Stone tools, carved objects and stone-collecting hobbies.
+lithic flake
+lithic blade
+denticulate tool
+pig dragon
+suiseki
+live rock
+# Textbook terms that are not a rock: magma series, textures, deposits, leftovers of drilling and refining.
+ore concentrate
+intermediate composition
+alkaline magma series
+tholeiitic magma series
+porphyritic
+granoblastic
+siliciclastic
+autochthon
+drill cuttings
+lithological assemblage
+sedimentary facies
+epithermal vein deposit
+sedimentary exhalative deposits
+carbonate hardgrounds
+meteorite find
+silt marsh
+agronomic ores
+# A chemical symbol that came in as a name.
+bi
+
+[show]
+# The data calls the native metals by their mineral names. Show the word people type.
+native gold|Gold
+native silver|Silver
+native copper|Copper
+telluric iron|Iron
+native aluminium|Aluminium

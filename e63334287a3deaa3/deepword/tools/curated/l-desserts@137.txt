@@ -1,0 +1,132 @@
+prompt: 137 | Name a kind of cake
+# List "desserts". The filter takes every answer ending in "cake" plus a dozen named cakes. It lets in pancakes
+# and Asian rice cakes, which are not cakes ([drop]), and misses cakes whose names do not end in "cake":
+# Sachertorte, Dobos torte, the Swiss roll, the yule log, Baumkuchen and others ([add]).
+
+[said]
+# The bakery and birthday-party cakes first, then the coffee-shop slices, then the rest.
+chocolate cake
+cheesecake
+birthday cake
+--- 3
+carrot cake
+red velvet cake
+vanilla cake
+cupcake
+ice cream cake
+wedding cake
+strawberry cake
+--- 10
+pound cake
+sponge cake
+angel food cake
+coffee cake
+lemon cake
+black forest cake
+funnel cake
+lava cake
+fruitcake
+bundt cake
+marble cake
+german chocolate cake
+coconut cake
+pineapple upside down cake
+brownie
+tiramisu
+chocolate fudge cake
+white cake
+yellow cake
+mug cake
+--- 30
+dirt cake
+layer cake
+butter cake
+spice cake
+devils food cake
+banana cake
+rainbow cake
+funfetti cake
+mousse cake
+crepe cake
+icebox cake
+texas sheet cake
+upside down cake
+gooey butter cake
+crumb cake
+orange cake
+almond cake
+cherry cake
+caramel cake
+peanut butter cake
+gingerbread cake
+mocha cake
+hummingbird cake
+poke cake
+dump cake
+flourless cake
+drip cake
+smash cake
+graduation cake
+anniversary cake
+japanese cheesecake
+basque cheesecake
+matcha cake
+mooncake
+castella
+victoria sponge
+battenberg
+lamington
+jaffa cake
+coffee and walnut cake
+cornflake cake
+simnel cake
+swiss roll
+yule log
+shortcake
+king cake
+welsh cake
+eccles cake
+tiered cake
+chiffon cake
+rock cake
+panettone
+honey cake
+cake
+
+[lure]
+tres leches cake
+pavlova
+
+[gem]
+# Real cakes a few players will know: Vienna's chocolate cake with apricot jam, the Hungarian layer cake with a
+# caramel top, the green Swedish princess cake, the French coffee-and-almond opera cake, the German bee sting
+# cake, the Norwegian tower of almond rings, New Orleans' many-layered doberge cake, and the German tree cake
+# baked in rings on a spit.
+sachertorte
+dobos torte
+princess cake
+opera cake
+bee sting cake
+kransekake
+doberge cake
+baumkuchen
+
+[add]
+# Cakes whose names do not end in "cake".
+sachertorte
+dobos torte
+kransekake
+kladdkaka
+baumkuchen
+swiss roll
+yule log
+tres leches
+medovik
+bienenstich
+linzer torte
+
+[drop]
+# Not cakes: pancakes are made in a pan from batter, and Asian rice cakes are rice dumplings or puffed rice.
+pancake
+souffle pancake
+rice cake

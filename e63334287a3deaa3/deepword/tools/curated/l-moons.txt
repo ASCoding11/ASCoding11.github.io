@@ -1,0 +1,257 @@
+list: moons
+# Curated answers for the list "moons" (bank file l-moons.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   442 | Name a moon in our solar system
+# Every named moon of a planet or dwarf planet is here (checked December 2026 against the naming lists: the last
+# planetary names approved were ten for Saturn in 2022; the moons found since, including the 2025 and 2026 batches
+# for Saturn and Jupiter and Uranus's newest, have numbers only). Added: Methone, which the data missed, and the
+# named moons of dwarf planets, asteroids and far-out worlds (Dimorphos, Xiangliu, Linus and the rest).
+# Then: node tools/curate.js check moons
+
+[said]
+# Most said first: our own, then the two a class has heard have seas, then Jupiter's big four and Mars's pair.
+moon
+titan
+europa
+--- 3
+io
+ganymede
+callisto
+phobos
+deimos
+enceladus
+triton
+--- 10
+charon
+mimas
+miranda
+titania
+oberon
+rhea
+iapetus
+ariel
+dione
+tethys
+umbriel
+hyperion
+phoebe
+nereid
+amalthea
+proteus
+prometheus
+atlas
+janus
+himalia
+--- 30
+# Past here an answer scores 70: names a keen reader has met, many of them easy to guess from myths or Shakespeare.
+calypso
+pan
+epimetheus
+thebe
+metis
+elara
+larissa
+juliet
+ophelia
+desdemona
+cordelia
+helene
+portia
+cupid
+galatea
+despina
+bianca
+rosalind
+ferdinand
+prospero
+
+[lure]
+# The "clever" picks lots of people reach for: Pluto's four small moons from the flyby pictures, the one with the
+# play's name, the box nobody should open and the moon of the planet that demoted Pluto.
+nix
+hydra
+styx
+kerberos
+puck
+pandora
+dysnomia
+
+[gem]
+# The moon a spacecraft was crashed into on purpose, the first asteroid moon ever seen, Neptune's sea-horse, the
+# wave-maker in Saturn's rings, Jupiter's wrong-way oddball, Haumea's big moon, and two from The Tempest.
+dimorphos
+dactyl
+hippocamp
+daphnis
+valetudo
+hiiaka
+sycorax
+caliban
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+moon|our moon|earth moon|moon of earth|selene|earths natural satellite|la luna
+titan|titon|saturns moon titan
+europa|europa moon|jupiter 2
+io|jupiter 1|io moon
+ganymede|ganymead|ganymeed|ganeymede|ganamede|ganymade|ganymedes|ganymeda|gannymede
+callisto|kallisto|calysto|callysto|calisto moon|callista
+phobos|fobos|phobus|phobis|mars i
+deimos|demos|diemos|deimus|deimous|daimos|mars ii
+enceladus|enceladous|enceladis|encelidus|enceladas|enselados|enceladeus|encledus
+triton|tritan|tryton
+charon|karon|charron|kharon|pluto i
+mimas|mimus|mimas death star
+miranda|maranda
+titania|titiana|titanya
+oberon|oberan|auberon|oberron
+rhea|rea|rheia
+iapetus|iapatus|lapetus|iapetos|yapetus|saturn viii
+ariel|arial|aerial
+dione|dion|dionne|dioni
+tethys|tethis|tethus|tethy
+umbriel|umbrial|umbrielle|umbreil
+hyperion|hyperian|hiperion
+phoebe|phebe|pheobe
+nereid|neried|nereide
+amalthea|amalthia|amaltheia|almathea
+proteus|protius
+prometheus|promethius|promethus
+pandora|pandoras box
+epimetheus|epimethius|epimethus
+janus|janis
+himalia|himalaia
+kerberos|cerberus|cerberos|kerberus|pluto iv
+styx|stix|pluto v
+nix|nyx|pluto ii
+hydra|pluto iii
+dysnomia|disnomia|dysnomea|eris i
+hiiaka|hi iaka|hiaka|haumea i|hiiʻaka
+namaka|haumea ii|namake
+weywot|weywat|quaoar i
+vanth|orcus i
+dactyl|dactil|ida i|idas moon
+hippocamp|hippocampus|hippocamp moon|neptune xiv
+daphnis|dafnis
+valetudo|jupiter lxii|valetudo moon
+puck|puk
+sycorax|sycorex|sicorax
+caliban|calliban|kaliban
+desdemona|desdamona
+juliet|juliette
+cordelia|cordellia
+ophelia|ofelia
+cressida|cresida
+rosalind|rosalinde
+perdita|perdida
+setebos|setabos
+trinculo|trinkulo
+stephano|stefano
+francisco|uranus xxii
+margaret|margret
+larissa|larisa
+galatea|galatia
+despina|despoina
+thalassa|thalasa
+laomedeia|laomedia
+psamathe|psamathi
+halimede|halimeda
+pasiphae|pasiphaë|pasifae
+callirrhoe|calliroe|callirhoe|kallirrhoe
+themisto|themistoe
+adrastea|adrasteia|adrastia
+lysithea|lysithia
+ananke|anake
+telesto|telestoe
+calypso|kalypso|callypso
+helene|helen|helena
+aegaeon|aegeon|saturn liii
+polydeuces|polydeukes
+pallene|palene
+kiviuq|kiviuk
+ymir|ymer
+siarnaq|siarnak
+albiorix|albiorex
+paaliaq|paaliak
+ijiraq|ijirak
+tarvos|tarvus
+narvi|narfi
+aegir|aeger
+fenrir|fenris
+skoll|skol
+surtur|surt
+bergelmir|bergelmer
+suttungr|suttung
+mundilfari|mundilfare
+hyrrokkin|hyrokkin
+jarnsaxa|jarnsaksa
+farbauti|farbaute
+fornjot|fornjotr
+bebhionn|bebhinn|befind
+tarqeq|tarqiq
+greip|greipr
+carpo|karpo
+kallichore|callichore
+praxidike|praxidice
+euporie|euporia
+philophrosyne|philophrosine
+megaclite|megaclyte
+iocaste|jocasta
+harpalyke|harpalyce
+kalyke|calyce
+taygete|taygeta
+eurydome|eurydomi
+pasithee|pasithea
+eukelade|euchelade
+aoede|aoide
+hermippe|hermippa
+chaldene|chaldena
+hegemone|hegemonia
+erinome|erinoma
+euanthe|evanthe
+helike|helice
+orthosie|orthosia
+mneme|mnema
+thyone|thione
+herse|hersa
+cyllene|kyllene
+pandia|pandeia
+ersa|erse
+arche|arkhe
+# ---- a named moon of Saturn the data missed (the tiny egg-shaped one between Mimas and Enceladus)
+Methone|saturn xxxii|methoni
+# ---- moons of dwarf planets and other far-out worlds
+Xiangliu|xiang liu|gonggong i|gonggongs moon|xianglu
+MK2|mk 2|makemakes moon|makemake i|makemake moon
+Actaea|actea|salacias moon|aktaia
+Ilmare|ilmarë|vardas moon
+Hiisi|lempos moon
+Paha|paha moon
+Thorondor|manwes moon
+Zoe|logos moon
+Echidna|typhons moon
+Phorcys|cetos moon|phorkys
+Sawiskera|teharonhiawakos moon
+Tinia|unis moon
+# ---- moons of asteroids
+Dimorphos|dimorphus|didymoon|dimorphos moon|didymos b|didymos moon|dart moon|dimorfos
+Linus|kalliopes moon|linus moon
+Romulus|sylvia i|romulus moon
+Remus|sylvia ii|remus moon
+Petit Prince|petit-prince|little prince|le petit prince|eugenias moon
+Menoetius|menoitios|patroclus moon
+Skamandrios|scamandrius|hektors moon
+Queta|eurybates moon
+Selam|dinkineshs moon|dinkinesh moon|selam moon
+Squannit|moshups moon
+Alexhelios|alex helios|kleopatra i
+Cleoselene|cleo selene|kleopatra ii
+
+[drop]
+# Not a moon: an old Chinese word for the Moon itself that the data listed as if it were a separate satellite.
+taiyin
+
+[show]
+hiiaka|Hi'iaka

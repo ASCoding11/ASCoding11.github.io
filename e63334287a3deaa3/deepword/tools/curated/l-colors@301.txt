@@ -1,0 +1,256 @@
+prompt: 301 | Name a shade of blue or green
+# List "colors". The filter is a short hand-written list of exact names (37), so every other blue and green the
+# list knows is let in by [add] below: the light and dark versions, the paint-chart and crayon names, the web
+# colours, team and brand blues, and the pigments.
+
+[said]
+# Most said first. "Blue" and "green" themselves are accepted (the filter has them) and a few people do just
+# type them, so they sit in the middle rather than scoring as deep finds.
+navy
+turquoise
+teal
+--- 3
+sky blue
+light blue
+lime
+baby blue
+royal blue
+aqua
+dark blue
+--- 10
+cyan
+forest green
+mint
+dark green
+light green
+olive
+emerald
+neon green
+blue
+green
+indigo
+sea green
+seafoam
+sage
+cobalt
+sapphire
+aquamarine
+periwinkle
+jade
+midnight blue
+--- 30
+azure
+hunter green
+kelly green
+pine
+moss
+powder blue
+denim
+electric blue
+steel blue
+slate
+blue green
+army green
+ice blue
+ocean blue
+bottle green
+grass green
+apple green
+pea green
+avocado
+shamrock
+pistachio green
+spring green
+pine green
+dark teal
+prussian blue
+bright green
+bright blue
+yellow green
+slime green
+blueberry
+peacock blue
+evergreen
+fern green
+leaf green
+
+[lure]
+# The list's lures that are blue or green (chartreuse, cerulean, ultramarine) pay 30 here too.
+
+[deep]
+
+[gem]
+# The painter's cold green, the glaze green, the jeweller's box, the old racing cars, a meadow flower, a bird's
+# egg, the crust on old copper, and the sky blue of a famous college team.
+viridian
+celadon
+tiffany blue
+british racing green
+cornflower blue
+robin egg blue
+verdigris
+carolina blue
+
+[add]
+# Every blue and green on the list that the filter's short list of names leaves out.
+Light blue
+Light green
+Dark green
+dark blue
+Bright green
+Bright blue
+Yellow-green
+blue green
+electric blue
+aquamarine
+egyptian blue
+spring green
+pistachio green
+cornflower blue
+alice blue
+british racing green
+maya blue
+persian blue
+international klein blue
+tiffany blue
+glaucous
+bleu de france
+yinmn blue
+robin egg blue
+green earth
+air force blue
+jungle green
+erin
+celadon
+persian green
+majorelle blue
+savoy blue
+columbia blue
+viridian
+pine green
+spring bud
+qing
+blue gray
+pear
+Kermit green
+John deere green
+Seafoam
+Avocado
+Pea green
+Apple green
+Fern green
+Grass green
+Lawn green
+Leaf green
+Shamrock
+Bottle green
+Army green
+Dark olive green
+Camouflage green
+Malachite
+Verdigris
+Eucalyptus
+Juniper
+Basil
+Spearmint
+Honeydew
+Kiwi
+Asparagus
+Artichoke
+Celery
+Wasabi
+Matcha
+Paris green
+Sap green
+Phthalo green
+Chrome green
+Cadmium green
+Bright lime
+Inchworm
+Screamin green
+Mountain meadow
+Dark sea green
+Medium sea green
+Light sea green
+Medium spring green
+Medium aquamarine
+Pale turquoise
+Dark turquoise
+Medium turquoise
+Dark cyan
+Light cyan
+Mantis
+Myrtle green
+Laurel green
+Ivy green
+Cactus green
+Evergreen
+Spruce
+Frog green
+Lizard green
+Parrot green
+Peacock green
+Dartmouth green
+Harlequin
+Bud green
+Tea green
+Eau de nil
+Duck egg
+Petrol
+Greenery
+Slime green
+Cadet blue
+Dodger blue
+Carolina blue
+Oxford blue
+Cambridge blue
+Yale blue
+Duke blue
+French blue
+Federal blue
+Ink blue
+Peacock blue
+Ocean blue
+Lapis lazuli
+Ice blue
+Blueberry
+Pacific blue
+Wild blue yonder
+Blizzard blue
+Blue bell
+Slate blue
+Dark slate blue
+Medium slate blue
+Light steel blue
+Light sky blue
+Deep sky blue
+Medium blue
+Phthalo blue
+Manganese blue
+Delft blue
+Wedgwood blue
+China blue
+Persian indigo
+Zaffre
+Smalt
+Cobalt teal
+Baby blue eyes
+Bondi blue
+Capri blue
+Caribbean blue
+Mediterranean blue
+Aegean blue
+Classic blue
+Serenity
+Liberty blue
+Space cadet
+Sonic blue
+Celeste
+Stonewash
+Uranian blue
+Picton blue
+Blue sapphire
+Dark teal
+Light teal
+
+[drop]

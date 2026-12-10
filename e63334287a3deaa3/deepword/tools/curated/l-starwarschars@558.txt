@@ -1,0 +1,74 @@
+prompt: 558 | Name a Star Wars character whose name has a B in it
+# List "starwarschars", filter b (anywhere in the name). About 190 names pass. A line here must have its B as
+# written: "baby yoda" and "ben solo" are spellings the list accepts for Grogu and Kylo Ren.
+
+[said]
+# Obi-Wan, Boba and Chewbacca, then the rest of the film B's, then the series.
+obi-wan kenobi
+boba fett
+chewbacca
+--- 3
+bb-8
+jabba the hutt
+baby yoda
+jar jar binks
+ben solo
+bo-katan kryze
+admiral ackbar
+--- 10
+cad bane
+ezra bridger
+sabine wren
+bail organa
+bib fortuna
+battle droid
+bd-1
+bantha
+beru
+boss nass
+sebulba
+lobot
+tobias beckett
+baze malbus
+bodhi rook
+zeb
+zorii bliss
+darth bane
+biggs darklighter
+bix caleen
+--- 30
+baylan skoll
+barriss offee
+bastila shan
+black krrsantan
+cobb vanth
+ponda baba
+super battle droid
+probe droid
+biker scout
+jabbas rancor
+commander bly
+brasso
+cantina band
+
+[lure]
+# None of its own: Bossk, Nien Nunb, Max Rebo, Babu Frik and Salacious Crumb are the list's lures and pay 30.
+
+[deep]
+# Nothing to write: the B names nobody ranked are deep already.
+
+[gem]
+# Leia's bounty-hunter disguise at Jabba's palace, the podracer whose engines fly off at the start line, the
+# mind-reading creature Saw Gerrera keeps, the giant on Atollon who sits "in the middle", the skiff guard half of
+# a famous film in-joke, the governor of Naboo with the pointed beard, and Kanan's Jedi master.
+boushh
+ben quadinaros
+bor gullet
+bendu
+barada
+sio bibble
+depa billaba
+
+[add]
+
+[drop]

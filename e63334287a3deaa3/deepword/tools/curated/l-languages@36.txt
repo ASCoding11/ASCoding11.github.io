@@ -1,0 +1,98 @@
+prompt: 36 | Name a language spoken in Asia
+# List "languages". The data tags languages by where they are spoken, so about 1,500 are taken. Lines the prompt's
+# short filter does not name are under [add] so they can be ranked.
+
+[said]
+chinese
+japanese
+korean
+--- 3
+hindi
+arabic
+vietnamese
+thai
+tagalog
+cantonese
+hebrew
+--- 10
+farsi
+turkish
+urdu
+bengali
+punjabi
+indonesian
+malay
+tamil
+russian
+telugu
+mongolian
+nepali
+tibetan
+khmer
+burmese
+lao
+gujarati
+marathi
+sinhala
+kannada
+--- 30
+malayalam
+kazakh
+uzbek
+georgian
+armenian
+azerbaijani
+hokkien
+hmong
+pashto
+kurdish
+javanese
+uyghur
+kyrgyz
+tajik
+turkmen
+aramaic
+sanskrit
+
+[lure]
+
+[gem]
+# Real Asian languages a few players will know: the language of Japan's first people, the national language of
+# Bhutan, the language of East Timor, the language of the old Qing emperors, the language of the Hunza valley that
+# is related to no other, the last Yeniseian language of Siberia, the language of the Maldives, and Okinawa's own.
+ainu
+dzongkha
+tetum
+manchu
+burushaski
+ket
+dhivehi
+okinawan
+
+[add]
+sanskrit
+russian
+hokkien
+hmong
+pashto
+kurdish
+javanese
+uyghur
+kyrgyz
+tajik
+turkmen
+aramaic
+ainu
+dzongkha
+tetum
+manchu
+burushaski
+ket
+dhivehi
+okinawan
+
+[drop]
+# Feed answers that are not Asian languages. Portuguese (East Timor, Macau) and Greek (Cyprus) stay.
+french
+spanish
+ukrainian

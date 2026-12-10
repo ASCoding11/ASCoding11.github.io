@@ -1,0 +1,295 @@
+list: starwarsplaces
+# Curated answers for the list "starwarsplaces" (bank file l-starwarsplaces.js), in our own words. How this file
+# works is at the top of tools/curate.js. Prompts that use the list:
+#   559 | Name a planet or place in Star Wars
+# The data is 700 planets, most from the old books and games. What it lacked was the "place" half of the
+# question: cities, bases, buildings, canyons and space stations from the films and series, the regions of the
+# galaxy, and the newest worlds (Shakari from The Mandalorian and Grogu and Janix from Maul: Shadow Lord, both
+# 2026, checked December 2026). Ships are not places and stay out.
+# Then: node tools/curate.js check starwarsplaces
+
+[said]
+# What a class says first: the desert planet, the battle station and the ice planet, then the other film worlds,
+# then the series. Past the 30th line everything scores 70.
+tatooine
+death star
+hoth
+--- 3
+endor
+naboo
+coruscant
+dagobah
+alderaan
+mustafar
+kashyyyk
+--- 10
+jakku
+bespin
+mandalore
+kamino
+geonosis
+yavin 4
+exegol
+starkiller base
+mos eisley
+scarif
+jedi temple
+jabbas palace
+crait
+ahch-to
+corellia
+utapau
+lothal
+dathomir
+felucia
+jedha
+--- 30
+ryloth
+mon calamari
+nevarro
+canto bight
+takodana
+mortis
+umbara
+batuu
+kijimi
+pasaana
+ajan kloss
+dqar
+hosnian prime
+malachor
+onderon
+sullust
+ferrix
+aldhani
+ghorman
+kef bir
+lah mu
+eadu
+savareen
+vandor
+bracca
+bogano
+zeffo
+tython
+sorgan
+arvala-7
+rishi
+christophsis
+concordia
+raxus
+cato neimoidia
+saleucami
+mygeeto
+korriban
+nar shaddaa
+nal hutta
+theed
+echo base
+death star ii
+galactic senate
+great pit of carkoon
+otoh gunga
+lars homestead
+mazs castle
+niima outpost
+trask
+corvus
+peridea
+narkina 5
+chandrila
+koboh
+taris
+at attin
+outer rim
+
+[lure]
+# The "clever" picks lots of people make: where Luke wanted to pick up power converters, where Leia said the
+# rebel base was, where the twins were born, the diner Obi-Wan visits, Anakin's home town, the crystal planet,
+# and the spice mines.
+tosche station
+dantooine
+polis massa
+dex's diner
+mos espa
+ilum
+kessel
+
+[gem]
+# Obi-Wan's home planet (named in a joke on a talk show), the battle that made Lando a general, the canyon where
+# Luke bullseyed womp rats, the town nearest the Lars farm, the moons with the angels Anakin talks about, the
+# Ewoks' village in the trees, the hangar the Falcon blasts out of, and the planet where Han ran into a bounty
+# hunter.
+stewjon
+taanab
+beggar's canyon
+anchorhead
+iego
+bright tree village
+docking bay 94
+ord mantell
+
+[deep]
+# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
+
+[add]
+# ---- more spellings for answers the list already has
+tatooine|tatoine|tattooine|tatooin|tatooine desert|tatuine
+death star|the death star|deathstar|first death star
+hoth|ice planet hoth
+endor|forest moon of endor|forest moon|endor moon|moon of endor|ewok planet
+naboo|nabu|nabboo
+coruscant|coruscent|courasant|corusant|imperial center
+dagobah|degobah|dagoba|yodas planet|dagobah swamp
+alderaan|alderan|aldaraan
+mustafar|mustafa|lava planet
+jakku|jaku
+bespin|cloud city|cloud city bespin
+mandalore|mandalor
+kashyyyk|kashyyk|kashyk|kashyyk|wookiee planet|kasheek
+kamino|camino
+geonosis|genosis
+yavin 4|yavin|yavin iv|yavin four|fourth moon of yavin
+exegol|exogol
+starkiller base|starkiller
+kessel|spice mines of kessel|kessel mines
+mos eisley|mos eisley cantina|mos eisley spaceport|mos isley|mos eisly
+jedha|jedha moon
+ahch-to|ahch to|ach to|luke skywalkers island
+dqar|d qar
+canto bight|cantonica|canto bight casino
+malachor|malachor v|malachor 5
+jedi temple|coruscant jedi temple|the jedi temple
+jabbas palace|jabba the hutts palace|jabbas throne room
+tosche station|toshi station
+neimoidia|neimodia|pure neimoidia
+rakata prime|lehon
+nal hutta|hutta
+theed|theed city
+wayland|weyland
+# ---- Tatooine, Hoth, Dagobah, Endor and Yavin
+Mos Pelgo|freetown
+Lars Homestead|lars moisture farm|luke skywalkers house|owen lars farm
+Jundland Wastes
+Dune Sea|the dune sea
+Beggar's Canyon|beggars canyon
+Great Pit of Carkoon|sarlacc pit|pit of carkoon|the sarlacc pit
+Docking Bay 94
+Mos Espa Grand Arena|boonta eve classic arena|podrace arena
+Obi-Wan's Hut|ben kenobis hut|obi wans house
+Echo Base|hoth base
+Cave of Evil|dark side cave|dagobah cave
+Yoda's Hut|yodas house
+Death Star II|second death star|death star 2
+Bright Tree Village|ewok village
+Massassi Temple|great temple|yavin base|massassi outpost|rebel base
+# ---- Naboo, Coruscant and the prequel worlds
+Theed Palace|theed royal palace|naboo palace
+Otoh Gunga|gungan city|gunga city
+Varykino|lake country|lake retreat
+Galactic Senate|senate chamber|senate building|the senate|senate
+Jedi Archives|jedi library|jedi temple archives
+Jedi Council Chamber|council chamber|high council chamber
+Dex's Diner|dexs diner|dexters diner
+Level 1313|1313|coruscant underworld
+Outlander Club
+500 Republica
+Galaxies Opera House|coruscant opera house|the opera
+Tipoca City
+Petranaki Arena|geonosis arena|geonosian arena
+Pau City
+Kachirho
+Fortress Vader|vaders castle|darth vaders castle
+The Maw|maw|maw cluster
+Akkadese Maelstrom
+Kessel Run|the kessel run
+# ---- Rogue One, Solo and Andor
+Jedha City|ni jedha|holy city
+Temple of the Kyber|kyber temple
+Citadel Tower|scarif citadel|the citadel tower
+Ring of Kafrene|kafrene
+Coronet City
+Fort Ypso
+Palmo
+Mina-Rau|mina rau
+Hanna City
+ISB Headquarters|isb
+# ---- The Clone Wars, Rebels and The Bad Batch
+Pantora
+Bardotta
+Stygeon Prime
+Rugosa
+Teth
+Vanqor
+Ringo Vinda
+Skako Minor
+Kiros
+Iziz
+Lessu
+The Citadel|citadel
+Rishi Moon|rishi station
+Sundari
+Capital City|lothal city|lothal capital city
+Lothal Jedi Temple
+World Between Worlds|the world between worlds
+Chopper Base
+Colossus|colossus platform|the colossus
+Kaller
+Daro
+Pabu
+Tantiss|mount tantiss
+Barton IV|barton 4
+Desix
+Cid's Parlor|cids parlor
+Kuat Drive Yards
+# ---- The Mandalorian, Ahsoka, The Acolyte, Skeleton Crew and the 2026 releases
+Glavis|glavis ringworld
+Calodan
+Living Waters|mines of mandalore|the living waters
+Arcana
+Ueda
+Port Borgo
+Fortress Inquisitorius|inquisitorius fortress
+Shakari
+Janix
+# ---- the sequels and Galaxy's Edge
+Tuanul
+Niima Outpost
+Maz's Castle|maz kanatas castle|mazs castle
+First Jedi Temple|ahch to temple
+Sith Citadel|sith temple on exegol
+Black Spire Outpost|galaxys edge
+Oga's Cantina|ogas cantina
+# ---- the games and the old books
+Tanalorr
+Shattered Moon
+Nova Garon
+Rambler's Reach|ramblers reach outpost|ramblers reach
+Pyloon's Saloon|pyloons saloon
+Toshara
+Mirogana
+Star Forge|the star forge
+Voss
+Odessen
+Oricon
+Bastion
+Selonia
+Drall
+Centerpoint Station
+Cathar
+# ---- regions of the galaxy
+Outer Rim|outer rim territories|the outer rim
+Core Worlds|the core|the core worlds
+Mid Rim|the mid rim
+Unknown Regions|the unknown regions
+Wild Space
+Hutt Space
+
+[drop]
+# The same place twice: the second name is now a spelling of the first (see [add]).
+malachor v
+neimodia
+# A bounty hunter, not a place.
+montross
+
+[show]

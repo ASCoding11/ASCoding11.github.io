@@ -5,8 +5,11 @@ list: states
 #   404 | Name a US state that ends in A   (filter a$)
 #   405 | Name a US state with an O in its name   (filter o)
 #   406 | Name a US state with an I in its name   (filter i)
-# A closed set: all fifty are on the said list, so nothing here is an Abyss answer and there are no gems. The
-# deepest a state can be is Deep water (70), places 31 to 50.
+# A closed set of fifty, so the depth has to come from which states a class really leaves out. Asked for one
+# state, people give the big ones, the holiday ones, their neighbours and the "clever" small ones. The states that
+# almost nobody offers are in the middle of the map or are the second half of a pair: those nine are left off
+# [said] on purpose, so they are the Abyss answers (90), and five of them are the gem pool.
+# Each filtered prompt has its own file with its own order, gems and deep answers.
 # Then: node tools/curate.js check states
 
 [said]
@@ -35,38 +38,43 @@ utah
 massachusetts
 north carolina
 mississippi
-# A closed set has no lures, so the "clever" small states go where they really fall: players hunting for a rare
-# state reach for Rhode Island, Wyoming, Delaware, Maine and Vermont, and they are said more than the middle of the map.
-rhode island
 montana
 tennessee
-wyoming
-delaware
 maine
 louisiana
 vermont
---- 30
-# The twenty that are truly forgotten: the middle of the country and the second half of a pair.
 kansas
 kentucky
 minnesota
+--- 30
+# Known, but far down the list of what comes to mind.
 idaho
 alabama
 oklahoma
 wisconsin
 new mexico
-indiana
-maryland
 south carolina
-iowa
-missouri
-connecticut
-north dakota
-south dakota
-arkansas
+maryland
+indiana
+
+[lure]
+# The "clever" picks: the smallest state, the first state and the emptiest one are what a player hunting for a
+# rare state reaches for, so they pay 30.
+rhode island
+delaware
+wyoming
+
+[gem]
+# Five states that surveys of "name the states" show are left out most. All real, all easy to kick yourself over.
 nebraska
+arkansas
 west virginia
 new hampshire
+south dakota
+
+[deep]
+# Nothing to write: Iowa, Missouri, Connecticut and North Dakota are the other four that hardly anyone offers,
+# and they are deep (90) simply because no said line names them.
 
 [add]
 # The two-letter postal codes, as one more spelling each (the probes typed CA, TX, FL, NC, NY, RI).

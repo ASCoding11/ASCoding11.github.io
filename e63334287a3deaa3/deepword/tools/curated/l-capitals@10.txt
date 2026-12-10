@@ -1,0 +1,140 @@
+prompt: 10 | Name a capital city in Africa
+# List "capitals", filter: a hand-written list of 30 names, plus the 27 the data feed lets in. Checked against
+# the map (December 2026): all 54 African countries have a capital here, with South Africa's three (Pretoria,
+# Cape Town, Bloemfontein) and Eswatini's two (Mbabane, Lobamba). Fixed under [add]:
+#   - the filter only knows each capital's first name, so "Addis", "Tananarive" or "Ndjamena" misspelt were
+#     refused. Every one of the 30 is let in again under all its spellings.
+#   - Bujumbura (Burundi's economic capital, beside Gitega), Abidjan (Ivory Coast's working capital, beside
+#     Yamoussoukro), Cotonou (the seat of Benin's government, beside Porto-Novo) and Hargeisa (Somaliland).
+#   - Malabo: Equatorial Guinea moved its capital to Ciudad de la Paz by decree in January 2026. Malabo is what
+#     most people still know, so it is taken, but it sits on the said list (70) and is never a gem.
+# Lagos is not let in: Nigeria's capital has been Abuja since 1991.
+
+[said]
+# The pyramids, safaris and the World Cup first, then the capitals of the news.
+cairo
+nairobi
+cape town
+--- 3
+pretoria
+abuja
+addis ababa
+accra
+tripoli
+tunis
+algiers
+--- 10
+rabat
+dakar
+kinshasa
+mogadishu
+khartoum
+kampala
+harare
+luanda
+kigali
+lusaka
+maputo
+windhoek
+dodoma
+bamako
+freetown
+monrovia
+juba
+yaounde
+gaborone
+abidjan
+--- 30
+# Known to a keen player, said by almost nobody (70).
+brazzaville
+asmara
+niamey
+ndjamena
+malabo
+
+[lure]
+# Ouagadougou, Antananarivo and Djibouti are the list's own lures: the three "clever" African capitals pay 30.
+
+[deep]
+# Nothing to write: the 24 capitals no line names are deep. Besides the gems: Praia, Conakry, Bissau, Lome,
+# Porto-Novo, Cotonou, Bangui, Mbabane, Lobamba, Sao Tome, Victoria, Banjul, Ciudad de la Paz, Gitega, Bujumbura
+# and Hargeisa.
+
+[gem]
+# Mauritania, Malawi, Lesotho, Mauritius, the Comoros, Gabon, Ivory Coast's official capital and South Africa's
+# third one.
+nouakchott
+lilongwe
+maseru
+port louis
+moroni
+libreville
+yamoussoukro
+bloemfontein
+
+[add]
+# Missing from the filter.
+bujumbura
+abidjan
+cotonou
+hargeisa
+malabo
+# Every answer that has other spellings, under all of them (the filter passed the first name only).
+cairo
+nairobi
+addis ababa
+accra
+pretoria
+rabat
+tripoli
+khartoum
+dakar
+bamako
+niamey
+ndjamena
+kinshasa
+luanda
+maputo
+windhoek
+gaborone
+kigali
+kampala
+dodoma
+antananarivo
+harare
+lusaka
+yaounde
+algiers
+mogadishu
+asmara
+djibouti
+# The ones the data feed lets in, named here so that the lines above can place them.
+monrovia
+praia
+conakry
+bissau
+yamoussoukro
+ouagadougou
+freetown
+lome
+porto novo
+libreville
+bangui
+brazzaville
+lilongwe
+moroni
+mbabane
+maseru
+juba
+port louis
+sao tome
+victoria
+cape town
+lobamba
+banjul
+nouakchott
+ciudad de la paz
+gitega
+bloemfontein
+
+[drop]

@@ -1,0 +1,189 @@
+list: rhgreen
+# Curated answers for the list "rhgreen" (bank file l-rhgreen.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   212 | Name a word that rhymes with GREEN
+# Then: node tools/curate.js check rhgreen
+# A big family: the short -een words, the teen numbers, the long -ine words said "een" (machine, magazine,
+# trampoline), and the compounds of screen, bean, queen and machine. The data also brings hundreds of chemistry
+# words (benzene, xylene); they rhyme and are left in, and nobody will rank them.
+
+[said]
+# Most said first.
+seen
+clean
+bean
+--- 3
+queen
+screen
+mean
+between
+machine
+scene
+teen
+--- 10
+lean
+halloween
+keen
+sixteen
+thirteen
+fifteen
+fourteen
+eighteen
+nineteen
+seventeen
+routine
+magazine
+trampoline
+submarine
+gene
+jean
+tangerine
+vaccine
+protein
+sunscreen
+--- 30
+# Past here an answer scores 70.
+caffeine
+canteen
+sardine
+marine
+ravine
+sheen
+spleen
+wean
+glean
+preen
+careen
+serene
+obscene
+evergreen
+nectarine
+gasoline
+cuisine
+unseen
+hygiene
+pristine
+chlorine
+dean
+tween
+preteen
+convene
+intervene
+foreseen
+unclean
+demean
+kerosene
+figurine
+jelly bean
+string bean
+green bean
+smokescreen
+windscreen
+touchscreen
+widescreen
+has been
+in between
+umpteen
+soybean
+dry clean
+coffee bean
+drama queen
+prom queen
+time machine
+slot machine
+vending machine
+washing machine
+latrine
+saline
+saltine
+dopamine
+
+[lure]
+# The long or clever ones people reach for.
+aquamarine
+wolverine
+tambourine
+limousine
+guillotine
+quarantine
+unforeseen
+mezzanine
+
+[gem]
+# Real, findable, and fun.
+velveteen
+tourmaline
+mangosteen
+baleen
+wintergreen
+shagreen
+brigantine
+
+[deep]
+
+[add]
+# ---- bean
+coffee bean
+kidney bean
+baked bean
+black bean
+lima bean
+pinto bean
+mung bean
+cocoa bean
+vanilla bean
+navy bean
+butter bean
+# ---- queen
+drama queen
+prom queen
+beauty queen
+homecoming queen
+# ---- screen and scene
+split screen
+big screen
+flat screen|flatscreen
+silver screen
+lock screen
+home screen
+crime scene
+# ---- machine
+time machine
+slot machine
+vending machine
+washing machine
+sewing machine
+pinball machine
+gumball machine
+fax machine
+# ---- clean
+spring clean
+squeaky clean
+# ---- -ine words said "een"
+saltine
+dopamine
+florentine
+go between|go-between
+
+[drop]
+# Not said with "een", proper names, or not words.
+caesarean
+labyrinthine
+elephantine
+aniline
+murine
+sabine
+amin
+bien
+haen
+outpreen
+outseen
+nongreen
+nonobscene
+nonprotein
+nonsaline
+reseen
+regreen
+mujahadeen
+benzodiazepine
+scopolamine

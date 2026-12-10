@@ -1,0 +1,50 @@
+prompt: 380 | Name a country that ends in the letter N
+# List "countries", filter n$. All 25 countries whose English name ends in N are here, checked one by one, with
+# Sint Maarten from the data, and the everyday names that end so: Britain (Great Britain) and the Vatican.
+
+[said]
+# Japan and Spain at once; then people find the row of -stan countries and the Arab names in -n.
+japan
+spain
+sweden
+--- 3
+iran
+pakistan
+afghanistan
+taiwan
+britain
+sudan
+jordan
+--- 10
+kazakhstan
+lebanon
+yemen
+uzbekistan
+oman
+south sudan
+azerbaijan
+cameroon
+bahrain
+vatican
+
+[lure]
+# Kyrgyzstan, Bhutan and Liechtenstein are the list's own lures: the three "clever" N endings pay 30 here.
+
+[deep]
+# Nothing to write: Sint Maarten is deep because no said line names it.
+
+[gem]
+# The two -stans a class forgets, and two countries on the Gulf of Guinea.
+tajikistan
+turkmenistan
+gabon
+benin
+
+[add]
+
+[drop]
+# Let through only by a misspelling or a short form that happens to end in N: "ukrain", "sierra leon",
+# "dominican".
+ukraine
+sierra leone
+dominican republic

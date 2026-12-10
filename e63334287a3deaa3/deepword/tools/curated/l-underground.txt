@@ -1,0 +1,438 @@
+list: underground
+# Curated answers for the list "underground" (bank file l-underground.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   659 | Name an animal that lives underground or in a burrow
+# Every add is an animal that digs or uses a burrow, den, tunnel nest or sand/mud burrow for living, sleeping,
+# breeding or sitting out winter or drought, or that lives in soil or caves. Sub-groups worked through: moles and
+# mole rats, rodents, rabbits, small meat-eaters, dogs and cats, marsupials, burrow-nesting birds, tortoises,
+# lizards and snakes, frogs and salamanders, fish, worms, insects, spiders, crabs and shrimps, shells and other
+# sand-dwellers of the sea bed.
+# Then: node tools/curate.js check underground
+
+[said]
+# Most said first.
+mole
+rabbit
+worm
+--- 3
+ant
+fox
+badger
+groundhog
+gopher
+prairie dog
+mouse
+--- 10
+snake
+rat
+meerkat
+chipmunk
+armadillo
+hedgehog
+hamster
+bear
+bat
+ground squirrel
+woodchuck
+weasel
+skunk
+wolf
+coyote
+lizard
+beetle
+tarantula
+gerbil
+ferret
+--- 30
+# Past here an answer scores 70.
+vole
+shrew
+termite
+crab
+frog
+toad
+tortoise
+scorpion
+marmot
+stoat
+mongoose
+warthog
+arctic fox
+hyena
+polar bear
+otter
+bandicoot
+tasmanian devil
+kingfisher
+penguin
+skink
+salamander
+wolf spider
+centipede
+millipede
+cicada
+cricket
+bumblebee
+wasp
+bee
+grub
+larva
+woodlouse
+slug
+snail
+crayfish
+lobster
+shrimp
+clam
+eel
+porcupine
+dingo
+wild dog
+jackal
+honey badger
+european rabbit
+hare
+field mouse
+deer mouse
+dormouse
+cave bear
+cave fish
+glow worm
+dragon
+echidna
+kiwi
+lemming
+pangolin
+chinchilla
+bank swallow
+funnel web spider
+goby
+kangaroo rat
+pocket gopher
+beaver
+muskrat
+rattlesnake
+alligator
+opossum
+cottontail
+yellowjacket
+octopus
+
+[lure]
+# The "clever" picks lots of people reach for.
+aardvark
+burrowing owl
+mole rat
+platypus
+puffin
+wombat
+fennec fox
+trapdoor spider
+
+[gem]
+# Real, findable and a small joy: the mole with a star on its nose, the hopping desert mouse, the blind cave
+# "baby dragon", the legless amphibian nobody sees, New Zealand's living fossil, Australia's Easter bunny, the
+# pink armadillo that swims through sand, and the clam with a neck a metre long.
+star nosed mole
+jerboa
+olm
+caecilian
+tuatara
+bilby
+pink fairy armadillo
+geoduck
+
+[deep]
+# Hand-written answers that few people would find.
+viscacha
+degu
+tuco tuco
+springhare
+cane rat
+pocket mouse
+lugworm
+jawfish
+numbat
+sand martin
+bee eater
+shearwater
+petrel
+gila monster
+mole salamander
+golden mole
+marsupial mole
+aardwolf
+bat eared fox
+kit fox
+swift fox
+pika
+lungfish
+mudskipper
+ant lion
+
+[add]
+# a real East African rodent (now allowed in check-safe.js)
+Naked mole rat|naked mole rats
+# ---- more spellings for answers the list already has
+mole|european mole|eastern mole|moles|garden mole
+mole rat|blind mole rat|damaraland mole rat|african mole rat|sand puppy
+rabbit|rabbits|wild rabbit|bunny rabbit
+worm|nightcrawler|night crawler|earthworms|giant gippsland earthworm|garden worm
+ant|leafcutter ant|harvester ant|fire ant|honeypot ant|bull ant|ant colony
+fox|red fox|foxes|cape fox|corsac fox|sand fox|pale fox
+badger|european badger|american badger|badgers
+groundhog|ground hog|whistle pig
+gopher|gophers
+prairie dog|black tailed prairie dog
+mouse|house mouse|wood mouse|mice
+rat|brown rat|norway rat|sewer rat
+snake|snakes
+armadillo|nine banded armadillo|giant armadillo
+hamster|syrian hamster|golden hamster|european hamster|dwarf hamster|roborovski hamster
+bear|black bear|brown bear|grizzly bear|grizzly
+ground squirrel|thirteen lined ground squirrel|california ground squirrel|arctic ground squirrel|richardsons ground squirrel|flickertail|cape ground squirrel|suslik|souslik|rock squirrel|squirrel
+marmot|alpine marmot|yellow bellied marmot|hoary marmot|rockchuck
+vole|meadow vole|water vole|bank vole|field vole|pine vole
+gerbil|mongolian gerbil|jird|sand rat
+skunk|striped skunk|spotted skunk|hog nosed skunk
+mongoose|yellow mongoose|banded mongoose|dwarf mongoose
+hyena|spotted hyena|striped hyena|brown hyena
+otter|river otter
+wombat|common wombat|hairy nosed wombat
+bandicoot|bandicoots
+tasmanian devil|tassie devil
+puffin|atlantic puffin|tufted puffin|horned puffin
+kingfisher|belted kingfisher|common kingfisher
+sand martin|riparia
+bee eater|european bee eater|rainbow bee eater|carmine bee eater
+penguin|african penguin|humboldt penguin|galapagos penguin|fairy penguin|little blue penguin
+shearwater|manx shearwater|sooty shearwater|muttonbird|mutton bird
+petrel|storm petrel|diving petrel|prion|fairy prion|cahow|bermuda petrel
+tortoise|sulcata|sulcata tortoise|african spurred tortoise|russian tortoise|horsfields tortoise|bolson tortoise|turtle|box turtle
+lizard|lizards
+skink|sandfish|blue tongued skink|shingleback
+toad|natterjack toad|natterjack|midwife toad|narrow mouthed toad|mexican burrowing toad|spadefoot
+frog|rain frog|desert rain frog|shovel nosed frog|african bullfrog|pixie frog|tomato frog|horned frog|pacman frog|ornate burrowing frog
+salamander|tiger salamander|spotted salamander
+tarantula|goliath birdeater|spider|baboon spider|bird eating spider
+scorpion|emperor scorpion|scorpions
+beetle|scarab|scarab beetle|ground beetle|darkling beetle|tiger beetle
+cicada|periodical cicada|cicada nymph|seventeen year cicada
+cricket|field cricket
+bee|digger bee|sweat bee|alkali bee|ground bee|miner bee
+wasp|digger wasp|sand wasp
+grub|white grub|chafer grub|beetle grub|june bug grub
+woodlouse|pill bug|pillbug|roly poly|sow bug|isopod
+crab|soldier crab|mud crab|red crab|blue land crab|christmas island red crab
+crayfish|crawfish|crawdad|mudbug|burrowing crayfish|yabby
+shrimp|pistol shrimp|snapping shrimp|ghost shrimp|mud shrimp
+clam|quahog|soft shell clam|steamer clam|coquina|surf clam
+eel|conger eel|swamp eel|snake eel|worm eel
+goby|shrimp goby|blind goby
+cave fish|blind cave fish|blind cave tetra|mexican tetra|cave tetra
+bat|bats|cave bat
+termite|termite colony|white ant
+ant lion|doodlebug|antlion larva
+dragon|dragons
+kangaroo rat|kangaroo mouse
+lugworm|sandworm|lug worm
+platypus|duck billed platypus
+echidna|spiny anteater
+pangolin|ground pangolin|scaly anteater
+kiwi|kiwi bird
+aardvark|antbear
+trapdoor spider|trapdoor
+porcupine|crested porcupine
+caecilian|caecilians
+olm|proteus|cave salamander|blind cave salamander
+# ---- moles, mole rats and other rodents
+Zokor
+Bamboo rat
+Mole vole
+Mountain beaver|aplodontia|sewellel
+Beaver|bank beaver
+Muskrat
+Nutria|coypu
+Paca|lowland paca
+Mara|patagonian mara|patagonian cavy
+Coruro
+Gambian pouched rat|giant pouched rat|pouched rat
+Bandicoot rat
+Jumping mouse
+Birch mouse
+Hopping mouse|spinifex hopping mouse
+Grasshopper mouse
+Oldfield mouse|beach mouse
+Antelope squirrel
+Shrew mole
+# ---- rabbits and other small mammals
+Cottontail|cottontail rabbit|desert cottontail|eastern cottontail
+Pygmy rabbit
+Volcano rabbit
+Riverine rabbit
+Amami rabbit
+Tenrec|common tenrec
+Solenodon
+Pink fairy armadillo|fairy armadillo|pichiciego
+Screaming hairy armadillo|hairy armadillo
+Six banded armadillo
+# ---- meat-eaters that den underground
+Polecat|european polecat
+Mink|american mink
+Zorilla|striped polecat
+Hog badger
+Ferret badger
+Raccoon dog|tanuki
+Bush dog
+Dhole
+Gray fox|grey fox
+Tibetan fox|tibetan sand fox
+Ruppells fox
+African wild dog|painted dog|painted wolf
+Sand cat
+Black footed cat
+Pallass cat|manul|pallas cat
+# ---- marsupials
+Opossum|possum|virginia opossum
+Water opossum|yapok
+Burrowing bettong|boodie
+Kowari
+Mulgara
+Dunnart
+Quoll
+Planigale
+# ---- birds that nest in burrows
+Shelduck|common shelduck|ruddy shelduck
+Burrowing parrot|patagonian conure
+Kakapo
+Motmot
+Tody
+Jacamar
+Puffbird
+Ground woodpecker
+Miner bird|miner|common miner
+Rhinoceros auklet
+Cassins auklet
+Ancient murrelet
+Crab plover
+Rough winged swallow
+bank swallow|swallow
+Pardalote
+Wheatear
+# ---- tortoises, lizards, snakes and crocodiles
+Monitor lizard|goanna|sand goanna|savannah monitor
+Komodo dragon
+Bearded dragon
+Leopard gecko|gecko
+Desert iguana
+Horned lizard|horned toad|horny toad
+Uromastyx|spiny tailed lizard|mastigure
+Tegu
+Sand lizard
+Worm lizard|amphisbaenian|amphisbaena
+Slow worm|slowworm
+Great desert skink|tjakura
+Pygmy bluetongue|pygmy blue tongue lizard
+Gopher snake|bullsnake|bull snake
+Indigo snake
+Rattlesnake|rattler|diamondback
+Blind snake|thread snake|worm snake
+Sand boa|kenyan sand boa
+Rubber boa
+Burrowing asp|mole viper|stiletto snake
+Shovel nosed snake
+Hognose snake|hog nosed snake
+Pine snake
+Ball python|royal python|python
+Woma python|woma
+Coral snake
+Sunbeam snake
+Shieldtail snake
+Garter snake
+Cobra
+Black mamba
+Sidewinder
+Alligator|american alligator|chinese alligator|gator
+Dwarf crocodile|crocodile|nile crocodile
+# ---- frogs and salamanders
+Purple frog|pig nosed frog
+Turtle frog
+Water holding frog
+Crawfish frog
+Gopher frog
+Siren
+Amphiuma|congo eel
+Newt|eft|red eft
+Texas blind salamander
+Grotto salamander
+# ---- fish
+Tilefish|sand tilefish
+Sand eel|sand lance|sandeel
+Hagfish
+Lamprey larva|ammocoete
+Loach|weather loach|kuhli loach
+Spiny eel
+Engineer goby|convict blenny
+Pleco|armored catfish|suckermouth catfish|plecostomus|catfish
+Salamanderfish
+# ---- worms
+Ragworm
+Bobbit worm
+Bloodworm
+Spoon worm|innkeeper worm|fat innkeeper worm
+Acorn worm
+Nematode|roundworm
+Wireworm
+Cutworm
+# ---- insects
+Burying beetle|sexton beetle
+Cave beetle
+Jerusalem cricket|potato bug
+Camel cricket|cave cricket
+Weta|ground weta|cave weta|giant weta
+Cicada killer
+Yellowjacket|yellow jacket
+Beewolf
+Earwig
+Giant burrowing cockroach|rhinoceros cockroach|burrowing cockroach
+Springtail
+Leatherjacket|crane fly larva
+Burrowing mayfly
+# ---- spiders and their kin
+Mouse spider
+Purseweb spider
+Camel spider|sun spider
+Whip scorpion|vinegaroon
+Six eyed sand spider
+Wheel spider|dancing white lady spider
+Cave spider
+Soil mite|mite
+Symphylan|garden centipede
+# ---- crabs, shrimps and shells
+Coconut crab|robber crab
+Mole crab|sand crab
+Sand bubbler crab
+Norway lobster|langoustine|scampi
+Sand hopper|beach hopper|sand flea|amphipod
+Geoduck
+Cockle
+Piddock|angelwing
+Moon snail
+Octopus
+# ---- other dwellers of sand and mud on the sea bed
+Heart urchin|sea potato
+Sand dollar
+Sea urchin|rock boring urchin
+Sea cucumber
+Tube anemone|burrowing anemone
+Lancelet|amphioxus
+Lingula|lamp shell
+# ---- burrowers known from fossils
+Oryctodromeus
+Palaeocastor
+Thrinaxodon
+Lystrosaurus
+
+[drop]
+
+[show]

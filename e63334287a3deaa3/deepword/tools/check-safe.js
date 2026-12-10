@@ -20,16 +20,16 @@ const ALLOW = new Set([
   // animals
   'blue tit', 'great tit', 'coal tit', 'marsh tit', 'willow tit', 'crested tit', 'long tailed tit', 'penduline tit', 'tit', 'titmouse',
   'booby', 'blue footed booby', 'red footed booby', 'brown booby', 'masked booby', 'sperm whale', 'pygmy sperm whale', 'dwarf sperm whale', 'sperm',
-  'horny toad', 'maine coon', 'cockatoo', 'cock of the rock', 'woodcock', 'cockatiel', 'cockatiels',
+  'horny toad', 'maine coon', 'maine coon cat', 'coon cat', 'naked mole rat', 'naked mole rats', 'moby dick', 'cockatoo', 'cock of the rock', 'woodcock', 'cockatiel', 'cockatiels',
   // food
   'pasta fagioli', 'pasta e fagioli', 'fagioli', 'fagottini', 'fagottini pasta', 'cock a leekie', 'hoe cake', 'dicks drive in',
-  'shitake', 'shitake mushroom', 'shitake mushrooms',
+  'tonno e fagioli', 'fagioli e tonno', 'insalata di fagiolini', 'shitake', 'shitake mushroom', 'shitake mushrooms',
   // places
   'rio negro', 'fagradalsfjall', 'mount fagradalsfjall', 'fagradalsfjall a reykjanesi', 'wankhede', 'wankhede stadium', 'scunthorpe',
   'negro river', 'rio negro province', 'negros', 'negros island', 'bras d or lake', 'bras d or', 'bras dor lake', 'lake bras d or',
   'lake faguibine', 'faguibine', 'lake fagnano', 'fagnano', 'erta ale', 'penistone',
   // people
-  'emily dickinson', 'dickinson', 'angie dickinson', 'bruce dickinson',
+  'dick dastardly', 'dick whittington', 'dicks sporting goods', 'emily dickinson', 'dickinson', 'angie dickinson', 'bruce dickinson',
   // everyday words and names
   'hoe', 'hoes', 'tinder', 'weed', 'butt', 'buttocks', 'butt kicks', 'rectum', 'bra', 'joint pain', 'wire stripper', 'trivia crack',
   'crack the whip', 'honky tonk', 'bing bong', 'isis', 'holocaust', 'analgesic', 'analgesics'

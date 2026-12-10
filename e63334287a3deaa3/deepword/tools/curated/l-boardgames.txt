@@ -1,0 +1,605 @@
+list: boardgames
+# Curated answers for the list "boardgames" (bank file l-boardgames.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   234 | Name a board game
+#   253 | Name a board game that starts with C
+# The list already takes boxed card and party games (Uno, Exploding Kittens, Cards Against Humanity), so the adds
+# keep to that: anything sold in a box for the table, from toddler games to hobby games.
+# Then: node tools/curate.js check boardgames
+
+[said]
+# What people actually say, most said first: the family-shelf classics, then the party and hobby games.
+monopoly
+chess
+checkers
+--- 3
+clue
+sorry
+the game of life
+scrabble
+candy land
+connect four
+battleship
+--- 10
+risk
+trouble
+chutes and ladders
+operation
+catan
+guess who
+uno
+jenga
+twister
+mouse trap
+hungry hungry hippos
+yahtzee
+backgammon
+chinese checkers
+ticket to ride
+pictionary
+trivial pursuit
+tic tac toe
+dominoes
+bingo
+--- 30
+# Past here an answer scores 70: games most people know, but few say first.
+parcheesi
+boggle
+cranium
+taboo
+scattergories
+apples to apples
+codenames
+pandemic
+exploding kittens
+cards against humanity
+sequence
+rummikub
+blokus
+kerplunk
+don't break the ice
+perfection
+hedbanz
+headbanz
+mastermind
+othello
+bananagrams
+carcassonne
+stratego
+dixit
+azul
+splendor
+wingspan
+7 wonders
+betrayal at house on the hill
+gloomhaven
+terraforming mars
+king of tokyo
+sushi go
+qwirkle
+pay day
+mall madness
+dream phone
+labyrinth
+cribbage
+axis and allies
+mafia
+one night ultimate werewolf
+catch phrase
+5 second rule
+telestrations
+balderdash
+dominion
+scotland yard
+the floor is lava
+magic 8 ball
+memory
+pop the pig
+cootie
+hi ho cherry-o
+crocodile dentist
+don't wake daddy
+ants in the pants
+let's go fishin
+spot it
+phase 10
+skip-bo
+monopoly deal
+what do you meme
+aggravation
+pretty pretty princess
+shogi
+upwords
+outburst
+articulate
+mille bornes
+the oregon trail game
+girl talk
+masterpiece
+sorry sliders
+love letter
+coup
+avalon
+the resistance
+kingdomino
+root
+scythe
+everdell
+cascadia
+patchwork
+spirit island
+arkham horror
+mysterium
+agricola
+heroquest
+diplomacy
+
+[lure]
+# The "clever" picks lots of people reach for: the film one, the spooky one, the two-letter one.
+jumanji
+ouija
+go
+dungeons and dragons
+mancala
+mahjong
+tiddlywinks
+
+[gem]
+# Real, findable, and a small joy to think of: the game Monopoly was copied from, two boards from the ancient world,
+# the Canadian flicking game, the marble-and-volcano game, the Viking king's table, the trap-filled mansion and the
+# pub box of numbered flaps.
+the landlord's game
+royal game of ur
+senet
+crokinole
+fireball island
+hnefatafl
+13 dead end drive
+shut the box
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+monopoly|monopoly junior|monopoly jr|monopoly board game
+chess|chess board
+checkers|checker|chequers|checkers board
+scrabble|scrabble junior|scrable
+clue|clue junior|clue jr
+candy land|candy lane
+sorry|sorry!|sorry board game
+the game of life|game of life|the game of life board game
+trouble|frustration|pop o matic trouble
+connect four|four in a row|connect 4 game|conect four|connect 4 shots|connect four shots
+battleship|battleships|battle ship|electronic battleship|battleship shots
+risk|risk board game
+operation|operation board game
+guess who|guesswho|guess who extra
+jenga|giant jenga
+chutes and ladders|shoots and ladders|chutes n ladders|snakes n ladders|snake and ladder
+mouse trap|mouse trap game
+hungry hungry hippos|hungry hippos|hungry hippo|hungry hungry hippo
+yahtzee|yatzee|yahtzy|yatzy
+boggle|bogle
+trivial pursuit|trivia pursuit|trivial pursuits
+catan|setlers of catan|the settlers of catan|settlers|catan junior|catan jr|catan seafarers|catan cities and knights|catan starfarers|starfarers of catan|seafarers of catan
+ticket to ride|ticket to ride europe|ticket to ride legacy|ticket to ride first journey
+pandemic|pandemic legacy
+backgammon|back gammon|backgamon
+mancala|mancala board
+othello|othelo
+dominoes|domino|dominos
+parcheesi|parchesi|parchisi|parcheesie
+mastermind|master mind game
+taboo|tabu
+cranium|cranium cadoo|cadoo
+apples to apples|apples 2 apples
+codenames|code names|codenames duet|codenames pictures
+dixit|dixit odyssey
+7 wonders|7 wonders duel
+terraforming mars|terraforming mars ares expedition
+gloomhaven|frosthaven|gloomhaven jaws of the lion|jaws of the lion
+king of tokyo|king of new york
+sushi go|sushi go party
+exploding kittens|exploding kitten
+cards against humanity|cah|cards against humanity family edition
+uno|uno cards|uno flip|uno attack
+blokus|blockus
+qwirkle|quirkle
+sequence|sequence for kids
+scattergories|scattergories categories|scategories
+balderdash|beyond balderdash
+pictionary|pictionary air|pictionary junior
+carcassonne|my first carcassonne|carcasonne|carcassone
+mall madness|electronic mall madness
+wingspan|wingspan asia|wing span
+azul|azul summer pavilion
+splendor|splendor duel|splendour
+Nemesis|nemesis lockdown
+Clank! A Deck-Building Adventure|clank
+kerplunk|ker plunk
+perfection|perfection game
+hedbanz|head bands|headbands|head bandz
+chinese checkers|chinese checker
+tic tac toe|tic-tac-toe|tictactoe|tick tack toe|ticktacktoe|xs and os
+mahjong|mah jong|majong
+dungeons and dragons|d&d|dungeons & dragons|dungeons n dragons
+heroquest|hero quest board game
+catch phrase|catchphrase
+pay day|pay day board game
+ouija|ouija board|weegee board|ouiji board|ouji board
+magic 8 ball|magic eight ball|8 ball
+labyrinth|the amazing labyrinth|amazeing labyrinth|a mazing labyrinth
+one night ultimate werewolf|one night werewolf|werewolves|ultimate werewolf
+mafia|mafia game
+betrayal at house on the hill|betrayal|betrayal at the house on the hill|house on the hill|betrayal legacy
+the mind|mind game
+root|root board game
+nine men's morris|nine mens morris|9 mens morris|morris
+cribbage|cribbage board|crib
+the oregon trail game|oregon trail|the oregon trail
+shogi|japanese chess
+rummikub|rummicub|rummy cube|rummikube|rummy q
+Dobble|spot it|spotit
+Crocodile Dentist|croc dentist|crocodile dentist game
+Triominoes|tri ominos|triominos|tri-ominoes
+Royal Game of Ur|game of ur|ur
+Hnefatafl|viking chess|kings table
+13 Dead End Drive|1313 dead end drive
+Fireball Island|fireball island the curse of vul kar
+Shut the box|shut the box game
+Pachisi|parchis board
+Gomoku|five in a row
+Sherlock Holmes Consulting Detective|sherlock holmes game
+The Quacks of Quedlinburg|quacks of quedlinburg|quacks
+Brass Birmingham|brass
+Lord of the Rings|lord of the rings board game|lotr
+Carrom|carom|carrom board|karrom
+Crokinole|crokinole board
+Mexican Train|mexican train dominoes
+Jumanji|jumanji board game
+Forbidden Island|forbidden island game
+Tiddlywinks|tiddly winks|tiddledywinks
+Peg solitaire|peg game|hi q
+# ---- little-kid and family shelf games
+Bingo|bingo game|bingo cards
+Memory|memory game|matching game|the memory game|concentration
+Pop the Pig
+Cootie|the game of cootie|cooties
+Hi Ho! Cherry-O|hi ho cherry o|hi ho cherrio|hi ho cherry oh|hi-ho cherry-o
+Don't Wake Daddy|dont wake daddy|don't wake dad
+Ants in the Pants|ants in pants
+Let's Go Fishin'|lets go fishin|lets go fishing|fishing game|let's go fishing
+Elefun
+Barrel of Monkeys|barrel of monkey
+Pop-Up Pirate|pop up pirate|pop the pirate
+Buckaroo
+Shark Bite
+Gooey Louie
+Don't Spill the Beans|dont spill the beans
+Lucky Ducks
+Zingo
+Rush Hour|rush hour game
+Stay Alive
+Aggravation|agravation
+Wahoo
+Headache
+Pretty Pretty Princess
+Mystery Date
+Don't Tip the Waiter
+Mr Mouth|mr. mouth
+Tip-It|tip it
+Topple
+Jumpin' Monkeys|jumping monkeys|jumpin monkeys
+Screwball Scramble
+Thin Ice
+Splat
+Forbidden Bridge
+Grape Escape|the grape escape
+Bed Bugs
+Whac-A-Mole|whack a mole|whac a mole game
+Yeti in My Spaghetti|yeti in my spagetti
+Don't Step In It
+Pie Face|pie face game
+Toilet Trouble
+Watch Ya' Mouth|watch ya mouth|watch your mouth
+Speak Out|speak out game
+Greedy Granny
+Shark Chase
+Soggy Doggy
+Gas Out
+Spy Alley
+Outfoxed
+Hoot Owl Hoot
+Sneaky Snacky Squirrel|the sneaky snacky squirrel game
+Race to the Treasure
+Rhino Hero
+Animal Upon Animal
+Zombie Kidz Evolution|zombie kidz
+Richard Scarry's Busytown|busytown|busytown eye found it
+Eye Found It|disney eye found it
+Count Your Chickens
+Trouble|trouble game
+Sorry Sliders|sorry slider
+Stratego|stratego original
+Easy Money
+Go for Broke
+Game of the States
+Stadium Checkers
+Go to the Head of the Class
+Which Witch|which witch?|ghost castle
+Mystery Mansion
+Stop Thief
+Dark Tower|return to dark tower
+Atmosfear|nightmare
+Scene It|scene it?|scene it dvd game
+Bunco|bunko
+Farkle|farkel
+Tenzi
+Left Center Right|lcr|left right center
+Qwixx
+Rack-O|racko
+Chickenfoot|chicken foot
+# ---- party, word and trivia games
+Tapple
+Blurt
+Mad Gab
+Guesstures
+Password
+Jeopardy|jeopardy board game
+Wheel of Fortune|wheel of fortune game
+Family Feud|family feud game
+Are You Smarter Than a 5th Grader|are you smarter than a fifth grader
+Who Wants to Be a Millionaire
+Deal or No Deal
+Wits and Wagers|wits & wagers
+Say Anything
+Loaded Questions
+Things|the game of things
+Would You Rather
+Timeline
+Time's Up|times up
+Monikers
+Win Lose or Draw
+Word on the Street
+Letter Jam
+Paperback
+So Clover
+Cross Clues
+Trapwords
+Medium
+Herd Mentality
+Hues and Cues
+Blank Slate
+The Chameleon|chameleon
+Insider
+Spyfall
+A Fake Artist Goes to New York|fake artist
+Pictomania
+Unspeakable Words
+Malarky
+Anomia
+Happy Salmon
+Pit
+Set|set game
+Blink
+Dutch Blitz
+Phase 10|phase ten
+Skip-Bo|skipbo
+Monopoly Deal
+Five Crowns
+Quiddler
+Wizard
+Skyjo
+Flip 7|flip seven
+Scout
+Sea Salt and Paper|sea salt & paper
+Cabo
+Play Nine
+Sleeping Queens
+Slamwich
+Rat-a-Tat Cat|rat a tat cat
+Taco Cat Goat Cheese Pizza|taco cat
+Unstable Unicorns
+Throw Throw Burrito
+Poetry for Neanderthals
+Bears vs Babies
+Here to Slay
+Zombie Kittens
+Hand to Hand Wombat
+Trial by Trolley
+Joking Hazard
+What Do You Meme|what do you meme?
+Superfight
+Red Flags
+Snake Oil
+Incohearent
+Kids Against Maturity
+Not Parent Approved
+New Phone Who Dis
+Cover Your Assets
+Munchkin
+Fluxx
+Bohnanza
+6 Nimmt|take 5|6 nimmt!
+Citadels
+Bang|bang!
+Saboteur
+Guillotine
+Gloom
+Killer Bunnies|killer bunnies and the quest for the magic carrot
+Skull|skull and roses
+Sheriff of Nottingham
+Cockroach Poker
+Deception Murder in Hong Kong|deception
+Blood on the Clocktower
+Two Rooms and a Boom
+Exit The Game|exit
+Unlock|unlock!
+Escape Room The Game|escape room in a box
+Chronicles of Crime
+MicroMacro Crime City|micromacro
+Detective A Modern Crime Board Game|detective
+5-Minute Dungeon|five minute dungeon|5 minute dungeon
+Escape The Curse of the Temple
+# ---- strategy and hobby games
+Photosynthesis
+Parks
+Calico
+Century Spice Road|century
+Lanterns
+Forbidden Desert
+Forbidden Sky
+Risk Legacy
+Risk 2210
+Flash Point Fire Rescue|flash point
+Horrified
+Castle Panic
+Ghost Stories
+Burgle Bros
+Elder Sign
+Stuffed Fables
+Too Many Bones
+Kingdom Death Monster|kingdom death
+Sleeping Gods
+The 7th Continent|7th continent
+Aeon's End
+This War of Mine
+Race for the Galaxy
+Roll for the Galaxy
+Res Arcana
+Innovation
+Glory to Rome
+Star Realms
+Ascension
+Legendary|marvel legendary
+Marvel Champions
+Marvel United
+Marvel Crisis Protocol
+Star Wars Imperial Assault|imperial assault
+Star Wars Outer Rim|outer rim
+Rising Sun
+Kemet
+Cyclades
+Inis
+Cthulhu Wars
+Chaos in the Old World
+A Feast for Odin|feast for odin
+Tzolk'in|tzolkin
+Above and Below
+Charterstone
+Tapestry
+Barrage
+Underwater Cities
+Anachrony
+On Mars
+Lisboa
+Kanban
+The Gallerist|gallerist
+Teotihuacan
+Trajan
+Troyes
+Keyflower
+High Society
+Battle Line|schotten totten
+Space Base
+Cubitos
+Dice Throne
+Roll Player
+That's Pretty Clever|ganz schon clever|thats pretty clever
+Welcome To|welcome to your perfect home
+Railroad Ink
+Gobblet|gobblet gobblers
+Quixo
+The Duke
+Shobu
+Battle Cry
+Fortress America
+Samurai Swords
+Broadsides and Boarding Parties
+Hero Realms
+My City
+Mosaic
+Flamme Rouge
+Downforce
+Camel Up|camel cup
+Long Shot The Dice Game|long shot
+Thunder Road Vendetta|thunder road
+Wyrmspan|wyrm span
+Finspan
+Sky Team|skyteam
+Trio
+Faraway
+The Vale of Eternity|vale of eternity
+Slay the Spire The Board Game|slay the spire
+Earthborne Rangers
+Oath
+Pax Pamir
+John Company
+Hegemony
+Voidfall
+Darwin's Journey
+Revive
+Carnegie
+Beyond the Sun
+Praga Caput Regni
+Lorenzo il Magnifico
+Grand Austria Hotel
+Nucleum
+Wonderland's War
+The White Castle|white castle
+Planet Unknown
+Cat in the Box
+Marrakech|marrakesh
+Santorini|santorini board game
+Sagrada|sagrada board game
+Unmatched
+Summoner Wars
+Tiny Epic Galaxies
+Tiny Epic Kingdoms
+Tiny Towns
+Point Salad
+Isle of Cats|the isle of cats
+Meadow
+Canvas
+Ark Nova|arknova
+Evolution
+Dominant Species
+Cryptid
+The Search for Planet X|search for planet x
+Turing Machine
+The Initiative
+Decrypto|decrypto game
+Bloodborne The Board Game
+Dark Souls The Board Game
+Skyrim The Adventure Game
+Fallout|fallout board game
+The Witcher Old World|witcher old world
+Dune War for Arrakis
+Cat Crimes
+Chicken Cha Cha Cha
+Coconuts
+Cheating Moth
+Cash 'n Guns|cash n guns|cash and guns
+Celestia
+Curses
+Cortex Challenge|cortex
+Camelot
+Crossfire
+Champions of Midgard
+Castles of Mad King Ludwig|the castles of mad king ludwig
+Clans of Caledonia
+Cthulhu Death May Die
+Creature Comforts
+Coimbra
+Clash of Cultures
+
+[drop]
+# Not board games: a spoken word game, a folk dance game, a track event and a squeeze toy.
+Word chain
+Egg dance
+High jump
+Push Puppet
+
+[show]
+Dobble|Spot It!

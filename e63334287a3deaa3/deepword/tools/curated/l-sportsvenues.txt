@@ -1,0 +1,608 @@
+list: sportsvenues
+# Curated answers for the list "sportsvenues" (bank file l-sportsvenues.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   612 | Name a place where a sport is played
+# An open-ended list. The hand-written answers are kinds of place (stadium, rink, dojo) and parts of one (end zone,
+# bullpen). This adds many more of both, the outdoors (crag, surf break, frozen lake), the everyday (garage, pub,
+# parking lot), and the famous named venues a player may well type instead: Wembley is a place where a sport is
+# played. Named venues go by their lasting name, with sponsor and old names as spellings, and only venues still
+# standing and in use are listed (plus a few ancient ones that still stage events).
+# Then: node tools/curate.js check sportsvenues
+
+[said]
+# What people actually say, most said first.
+stadium
+field
+court
+--- 3
+gym
+pool
+arena
+rink
+track
+pitch
+park
+--- 10
+diamond
+ring
+course
+alley
+beach
+playground
+backyard
+street
+racetrack
+slope
+skatepark
+mountain
+ocean
+lake
+dojo
+school
+ice
+table
+mat
+river
+--- 30
+# Past here an answer scores 70: places everybody knows, but few say first.
+grass
+turf
+snow
+water
+trail
+leisure centre
+oval
+climbing wall
+dome
+driving range
+green
+lane
+fairway
+bleachers
+dugout
+locker room
+end zone
+infield
+outfield
+batting cage
+bullpen
+baseball field
+soccer field
+football stadium
+olympic stadium
+squash court
+volleyball court
+badminton court
+pickleball court
+netball court
+handball court
+racquetball court
+cricket pitch
+rugby pitch
+hockey pitch
+lacrosse field
+clay
+hard court
+sand
+forest
+desert
+studio
+weight room
+fitness center
+trampoline park
+archery range
+karting track
+bmx track
+motocross track
+diving board
+aquatic center
+sandpit
+amphitheater
+pavilion
+clubhouse
+sideline
+tee box
+bunker
+wicket
+paddock
+stable
+school hall
+polo field
+rodeo arena
+harbor
+marina
+canal
+pier
+boardwalk
+cliff
+canyon
+cave
+rapids
+reservoir
+drag strip
+airfield
+hill
+pond
+garage
+basement
+parking lot
+sidewalk
+lawn
+sky
+roller rink
+mini golf course
+shooting range
+frozen lake
+tennis club
+country club
+training ground
+sports complex
+field house
+pub
+pool hall
+sandlot
+blacktop
+obstacle course
+boxing gym
+home plate
+pitchers mound
+penalty box
+the paint
+finish line
+trampoline
+balance beam
+gymnastics floor
+softball field
+beach volleyball court
+gymnastics gym
+stream
+plaza
+rooftop
+wall
+# ---- the named venues most people know
+wembley
+madison square garden
+wimbledon
+yankee stadium
+fenway park
+old trafford
+camp nou
+lambeau field
+wrigley field
+bernabeu
+maracana
+anfield
+augusta national
+rose bowl
+superdome
+at&t stadium
+sofi stadium
+metlife stadium
+crypto.com arena
+dodger stadium
+daytona
+indianapolis motor speedway
+churchill downs
+st andrews
+roland garros
+
+[lure]
+# The "clever" picks lots of people reach for.
+octagon
+velodrome
+halfpipe
+chess board
+coliseum
+sumo ring
+hippodrome
+
+[gem]
+# Real places with a story: the darts line, the jai alai court, the jousting yard, the Maya court, snooker's
+# theatre, Harlem's streetball court, the marble stadium of 1896, the ice run at St Moritz.
+oche
+fronton
+tiltyard
+mesoamerican ball court
+crucible theatre
+rucker park
+panathenaic stadium
+cresta run
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+stadium|stadiums|sports stadium|stadia|ground|sports ground|grounds
+court|courts|ball court floor|hardwood
+field|fields|ball field|athletic field|grass field|gridiron|american football field
+pitch|football ground
+rink|ice arena|ice hockey rink|hockey arena|ice palace
+pool|swimming pools|olympic pool|lap pool|swimming baths|baths
+track|oval track|track and field stadium
+gym|school gym|gymnasiums|high school gym|gyms
+arena|arenas|sports arena|indoor arena
+ring|wrestling ring|the ring
+course|golf links|links|golf club|pitch and putt|par 3 course
+diamond|baseball park|baseball stadium|ball diamond
+alley|bowling center|bowling centre
+dojo|karate dojo|martial arts studio|dojang
+racetrack|race circuit|motor speedway|raceway|autodrome|road course|superspeedway|street circuit
+slope|ski resort|ski hill|ski run|bunny hill|ski area|ski slopes
+skatepark|skate bowl|skate plaza
+velodrome|cycling track|velodromes
+mountain|mountains|mountainside|summit|peak
+beach|the beach|seaside|shore
+ocean|surf|the sea|open water|the ocean
+halfpipe|superpipe|vert ramp|quarter pipe|mini ramp
+climbing wall|rock wall|bouldering gym|rock climbing gym|climbing centre|climbing center
+mat|mats|tatami|judo mat
+octagon|ufc cage|mma cage|the octagon
+park|public park|the park|local park
+playground|schoolyard|school yard|school playground|recess yard
+backyard|yard|front yard|back yard
+street|streets|cul de sac
+leisure centre|leisure center|sports center|community center|community centre|ymca|the y|rec centre
+trail|hiking trail|mountain bike trail|singletrack|path|bike path
+table|ping pong table|pool table|table tennis table|billiards table|foosball table|snooker table|air hockey table
+lane|swim lane|bowling lane|swimming lane
+amphitheater|amphitheatre
+sandpit|sand pit|jumping pit|pit
+end zone|endzone
+outfield|center field|centre field|left field|right field
+rapids|whitewater|white water|whitewater course
+bobsled track|luge track|sliding center|skeleton track|bobsleigh track|sliding centre
+diving board|diving platform|high dive|platform|springboard
+studio|yoga studio|pilates studio
+school hall|village hall|church hall|town hall
+rugby pitch|rugby field|rugby ground
+hockey pitch|hockey field|field hockey pitch|field hockey field
+football stadium|soccer stadium
+airfield|runway|airstrip|airport
+pier|dock|jetty|wharf
+karting track|kart track|go karting track|kart circuit
+curling sheet|curling rink|curling club
+aquatic center|aquatics center|swim center|swimming centre
+# ---- more kinds of place
+School|high school|college|university|campus
+Hill|hills|hillside
+Pond|fish pond|fishing pond|duck pond
+Frozen lake|frozen pond|frozen river
+Stream|creek|brook|trout stream
+Garage
+Basement|rec room|game room|games room
+Parking lot|car park|parking garage
+Sidewalk|pavement
+Lawn|croquet lawn|front lawn
+Bowling green|lawn bowls green|crown green
+Blacktop|asphalt|tarmac|hardtop
+Plaza|town square|square|piazza
+Rooftop|roof
+Wall|handball wall|wallball court
+Stair set|stairs|staircase|handrail
+Sky|air|the sky|airspace
+Drop zone|dropzone
+Wind tunnel|indoor skydiving
+Underwater|seabed|sea floor
+Quarry
+Crag|rock face|rock
+Boulder|boulders|boulder field
+Via ferrata
+Dunes|sand dunes|dune
+Glacier|glaciers
+Backcountry|off piste|sidecountry
+Terrain park|snowpark
+Moguls|mogul course|mogul field
+Ski trail|nordic centre|cross country ski trail|loipe
+Sledding hill|sled hill|toboggan run
+Speed skating oval|ice oval|skating oval
+Big air ramp|mega ramp|kicker|big air jump
+Pump track
+Dirt track|dirt oval|dirt jumps
+Rally stage|special stage|rally course
+Salt flats|bonneville salt flats|bonneville
+Starting grid|grid
+Pit lane|pit road|pitlane
+Finish line|starting line|start line
+Cross country course|countryside|xc course
+Marathon course|marathon route
+Wave pool|surf park|surf pool
+Surf break|reef break|point break|reef
+Lagoon
+Regatta course|rowing lake|rowing course
+Boathouse|boat house|rowing club|boat club
+Yacht club|sailing club
+Lido|outdoor pool|open air pool
+Roller rink|roller skating rink|roller derby track
+Shooting range|rifle range|gun range|firing range|biathlon range
+Riding arena|dressage arena|show jumping arena|equestrian centre|manege|riding school
+Greyhound track|greyhound stadium
+Pub|bar|tavern
+Pool hall|billiard hall|snooker hall|snooker club|billiards room
+Bocce court|boules court|petanque court|boulodrome
+Horseshoe pit|cornhole court
+Shuffleboard court
+Mini golf course|putt putt|crazy golf|miniature golf course|adventure golf|mini golf
+Disc golf course|frisbee golf course
+Paintball field|paintball arena|paintball park|airsoft field
+Obstacle course|ninja gym|ninja course|assault course|ninja warrior course
+Parkour park|parkour gym
+Gymnastics gym|gymnastics club|cheer gym|tumbling gym|gymnastics center
+Boxing gym|boxing club|fight gym|mma gym
+Wrestling room|wrestling gym
+Salle|fencing club|fencing hall|salle d'armes
+Akhara|wrestling pit|akhada
+Zurkhaneh|zoorkhaneh|house of strength
+Palaestra|palestra
+Mesoamerican ball court|maya ball court|great ball court|tlachtli|aztec ball court|mayan ball court
+Tiltyard|lists|jousting field|jousting arena|tilt yard
+Fronton|jai alai court|pelota court|trinquet
+Oche|dartboard|darts board|the oche
+Esports arena|gaming arena|lan centre
+Tennis club|tennis center|tennis centre|racquet club|lawn tennis club
+Country club
+Grass court|lawn tennis court|grass courts
+Centre court|center court
+Padel court|paddle court|platform tennis court|paddle tennis court
+Five a side pitch|5 a side pitch|futsal court|muga|astro pitch
+Dodgeball court
+Four square court|foursquare court
+Tetherball court|tetherball pole
+Gaga pit|gaga ball pit|gaga court
+Beach volleyball court|sand volleyball court|sand court
+Softball field|softball diamond
+Sandlot|sand lot|vacant lot|empty lot
+Cricket nets|nets|batting nets|practice nets
+Ultimate field|frisbee field
+Gaa pitch|hurling pitch|gaelic pitch|gaelic ground
+Training ground|practice field|training pitch|training facility|practice facility
+Sports complex|sportsplex|athletic complex
+Field house|fieldhouse
+Throwing circle|shot put circle|discus circle|discus cage|hammer cage
+# ---- parts of a venue
+Penalty box|sin bin|penalty area|18 yard box
+Crease|goal crease|batting crease
+The paint|the key|paint|key
+Home plate|batters box|the plate
+Pitcher's mound|pitchers mound|mound|the mound
+Base paths|basepaths|bases
+Warning track
+Midfield|centre circle|center circle|halfway line
+Baseline
+Neutral zone
+Rough|the rough
+Hole|golf hole|the hole
+Water hazard
+Trampoline|trampolines
+Balance beam|beam
+Gymnastics floor|floor|spring floor|sprung floor
+# ---- once only
+The Moon|moon
+# ---- famous grounds: football (soccer)
+Wembley|wembley stadium
+Old Trafford|theatre of dreams
+Anfield
+Camp Nou|nou camp|spotify camp nou
+Bernabeu|santiago bernabeu|estadio santiago bernabeu|bernabéu|santiago bernabéu
+Maracana|maracanã|estadio do maracana
+Emirates Stadium|the emirates|emirates
+Stamford Bridge
+Etihad Stadium|the etihad|etihad
+Tottenham Hotspur Stadium|spurs stadium
+St James' Park|st james park
+Villa Park
+Elland Road
+Craven Cottage
+Selhurst Park
+London Stadium
+Hill Dickinson Stadium|everton stadium|bramley moore dock
+Celtic Park|parkhead
+Ibrox
+Hampden Park|hampden
+Allianz Arena
+Signal Iduna Park|westfalenstadion
+San Siro|giuseppe meazza|stadio giuseppe meazza
+Stadio Olimpico
+Metropolitano|wanda metropolitano
+Mestalla
+San Mames|san mamés
+Parc des Princes
+Stade de France
+Velodrome Marseille|stade velodrome|orange velodrome
+Johan Cruyff Arena|amsterdam arena
+De Kuip
+Estadio da Luz|stadium of light lisbon
+Estadio Azteca|azteca|aztec stadium
+La Bombonera|bombonera
+El Monumental|estadio monumental|monumental
+Estadio Centenario|centenario
+Soccer City|fnb stadium
+Lusail Stadium|lusail
+Azadi Stadium
+Salt Lake Stadium
+# ---- famous grounds: american football
+Lambeau Field|lambeau
+Soldier Field
+Arrowhead Stadium|arrowhead
+Superdome|caesars superdome|louisiana superdome|mercedes benz superdome
+AT&T Stadium|att stadium|cowboys stadium|jerry world
+SoFi Stadium|sofi
+MetLife Stadium|metlife
+Gillette Stadium
+Lincoln Financial Field|the linc
+Lumen Field|centurylink field
+Allegiant Stadium
+Mercedes Benz Stadium
+Hard Rock Stadium
+Levi's Stadium|levis stadium
+Acrisure Stadium|heinz field
+Mile High Stadium|empower field|mile high
+Michigan Stadium|the big house
+Ohio Stadium|the horseshoe
+Beaver Stadium
+Neyland Stadium
+Tiger Stadium|death valley
+Bryant Denny Stadium
+Notre Dame Stadium
+La Memorial Coliseum|los angeles memorial coliseum|la coliseum
+Cotton Bowl
+Rose Bowl|the rose bowl
+Yale Bowl
+# ---- famous grounds: baseball
+Yankee Stadium
+Fenway Park|fenway
+Wrigley Field|wrigley
+Dodger Stadium
+Oracle Park
+Camden Yards|oriole park
+PNC Park
+Busch Stadium
+Coors Field
+Citi Field
+Petco Park
+Kauffman Stadium
+Rogers Centre|skydome
+Astrodome|houston astrodome
+Koshien|koshien stadium
+Tokyo Dome
+Field of Dreams
+# ---- famous grounds: basketball, hockey, boxing
+Madison Square Garden|msg
+TD Garden|boston garden
+United Center
+Crypto.com Arena|staples center|crypto com arena|cryptocom arena
+Chase Center
+Barclays Center
+Scotiabank Arena
+Bell Centre|bell center
+Intuit Dome
+Rupp Arena
+Cameron Indoor Stadium|cameron indoor
+Allen Fieldhouse
+Pauley Pavilion
+Hinkle Fieldhouse
+Dean Dome|dean smith center
+Rucker Park|the rucker
+Venice Beach Courts|venice beach
+Caesars Palace
+MGM Grand|mgm grand garden arena
+York Hall
+Korakuen Hall
+Budokan|nippon budokan
+Kodokan
+Ryogoku Kokugikan|kokugikan
+Lumpinee|lumpinee stadium|lumpini
+# ---- famous grounds: tennis and golf
+Wimbledon|all england club|all england lawn tennis club|sw19
+Roland Garros|stade roland garros|court philippe chatrier
+Flushing Meadows|arthur ashe stadium|arthur ashe|billie jean king national tennis center
+Melbourne Park|rod laver arena
+Indian Wells
+Queen's Club|queens club
+Augusta National|augusta|augusta national golf club
+St Andrews|old course|the old course|st andrews links
+Pebble Beach|pebble beach golf links
+Pinehurst
+TPC Sawgrass|sawgrass
+Carnoustie
+Muirfield
+Royal Birkdale
+Oakmont
+Bethpage Black|bethpage
+Torrey Pines
+Whistling Straits
+# ---- famous grounds: cricket, rugby, gaelic games, aussie rules
+Lord's|lords|lords cricket ground|home of cricket
+The Oval London|kennington oval|kia oval
+Melbourne Cricket Ground|mcg|the g
+Sydney Cricket Ground|scg
+Eden Gardens
+Wankhede Stadium|wankhede
+Narendra Modi Stadium|motera
+Headingley
+Edgbaston
+Trent Bridge
+The Gabba|gabba
+Adelaide Oval
+Newlands
+Kensington Oval
+Twickenham|twickers|allianz stadium twickenham
+Murrayfield
+Principality Stadium|millennium stadium
+Aviva Stadium|lansdowne road
+Eden Park
+Ellis Park
+Stadium Australia|accor stadium
+Croke Park|croker
+Optus Stadium|perth stadium
+# ---- famous grounds: racing of every kind
+Indianapolis Motor Speedway|indy|indianapolis|the brickyard|brickyard
+Daytona|daytona international speedway|daytona speedway
+Talladega|talladega superspeedway
+Bristol Motor Speedway|bristol
+Circuit de Monaco|monaco|monte carlo
+Silverstone
+Monza
+Spa Francorchamps|spa
+Suzuka
+Le Mans|circuit de la sarthe
+Nurburgring|nürburgring|nordschleife
+Interlagos
+Circuit of the Americas|cota
+Brands Hatch
+Laguna Seca
+Mount Panorama|bathurst
+Imola
+Isle of Man|snaefell mountain course|tt course
+Churchill Downs
+Ascot|royal ascot
+Aintree
+Epsom Downs|epsom
+Cheltenham|cheltenham racecourse
+Belmont Park
+Pimlico
+Saratoga|saratoga race course
+Santa Anita|santa anita park
+Flemington
+Longchamp
+Meydan
+# ---- famous places: the Olympics and track
+Bird's Nest|birds nest|beijing national stadium
+Panathenaic Stadium|kallimarmaro
+Olympia|ancient olympia
+Circus Maximus
+Olympiastadion|olympiastadion berlin|berlin olympic stadium
+Hayward Field
+Franklin Field
+Iffley Road
+Holmenkollen
+Lake Placid
+# ---- famous places: surf, snow, rock, road, water
+Pipeline|banzai pipeline
+Mavericks
+Teahupo'o|teahupoo
+Jaws|peahi
+Bells Beach
+Nazare|nazaré
+Waimea Bay|waimea
+Huntington Beach|surf city
+Jeffreys Bay|j bay
+Kitzbuhel|kitzbühel|the streif|streif
+Cresta Run|st moritz
+Aspen
+Whistler|whistler blackcomb
+Chamonix
+Vail
+Zermatt
+El Capitan|el cap
+Yosemite
+Mount Everest|everest
+Alpe d Huez|alpe d'huez
+Mont Ventoux|ventoux
+Champs Elysees|champs élysées
+Roubaix Velodrome|roubaix
+Henley|henley on thames
+Cowes
+# ---- famous rooms
+Crucible Theatre|the crucible|crucible
+Alexandra Palace|ally pally
+The Palestra Philadelphia|the cathedral of college basketball

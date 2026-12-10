@@ -1,0 +1,139 @@
+prompt: 598 | Name a sport where you would wear a helmet
+# The filter names 56 helmet sports, all correct (batters in cricket and baseball, riders, climbers, paddlers).
+# Under [add]: the other racing and cycling events, field hockey and bandy (keepers and players), the
+# gridiron codes, taekwondo, short track skating, jousting and more.
+
+[said]
+american football
+hockey
+baseball
+--- 3
+cycling
+skateboarding
+snowboarding
+skiing
+lacrosse
+softball
+bmx
+--- 10
+motocross
+nascar
+formula 1
+cricket
+horse racing
+rock climbing
+bobsled
+mountain biking
+equestrian
+karting
+skeleton
+luge
+roller derby
+rodeo
+polo
+hurling
+skydiving
+longboarding
+inline skating
+scootering
+--- 30
+show jumping
+kayaking
+rafting
+drag racing
+indycar
+motogp
+rallying
+speedway
+snowmobiling
+roller hockey
+sled hockey
+taekwondo
+canadian football
+arena football
+field hockey
+ski jumping
+mountaineering
+caving
+zip lining
+
+[lure]
+
+[deep]
+
+[gem]
+camogie
+bandy
+ringette
+horseball
+jousting
+kendo
+ice cross downhill
+canoe slalom
+
+[add]
+# Boxing: young and amateur boxers wear headguards. Fencing: the mask is a helmet in all but name.
+boxing
+fencing
+short track speed skating
+field hockey
+street hockey
+canadian football
+arena football
+bandy
+taekwondo
+jousting
+road cycling
+track cycling
+cyclocross
+bmx racing
+bmx freestyle
+gravel racing
+keirin
+handcycling
+wheelchair racing
+mountainboarding
+roller skiing
+ski mountaineering
+ski cross
+snowboard cross
+speed skiing
+ice cross downhill
+ice speedway
+supercross
+freestyle motocross
+superbike racing
+sidecar racing
+rallycross
+autocross
+hill climbing
+endurance racing
+touring car racing
+formula e
+truck racing
+off road racing
+dirt track racing
+sprint car racing
+demolition derby
+soapbox racing
+lawn mower racing
+monster trucks
+powerboat racing
+canoe slalom
+whitewater kayaking
+canyoning
+coasteering
+abseiling
+paramotoring
+wingsuit flying
+base jumping
+indoor skydiving
+bull riding
+endurance riding
+mounted games
+horseball
+polo cross
+cave diving
+enduro
+
+[drop]

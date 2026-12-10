@@ -1,0 +1,74 @@
+prompt: 94 | Name an animal that starts with L
+# List "allanimals", filter ^l. A line must pass the filter as it is written ("lioness", "labrador", "loris"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
+
+[said]
+# Lion, leopard and lizard. Llama and lemur are among the first six things a class says under L, so they are
+# ranked here. Then the lobster, the lamb and the ladybug.
+lion
+leopard
+lizard
+--- 3
+llama
+lobster
+lamb
+ladybug
+lemur
+lynx
+labrador
+--- 10
+leech
+lark
+locust
+lemming
+lionfish
+loon
+lovebird
+leopard seal
+leopard gecko
+louse
+lorikeet
+lamprey
+leatherback
+loggerhead
+lemon shark
+luna moth
+longhorn
+langur
+lacewing
+liger
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+lyrebird
+loris
+lapwing
+linnet
+leafcutter ant
+leaf insect
+labradoodle
+lhasa apso
+limpet
+lugworm
+leopard shark
+little penguin
+leopard frog
+lory
+lesser flamingo
+leopard tortoise
+lace monitor
+long eared owl
+leghorn
+lake trout
+
+[gem]
+# The seahorse cousin dressed as seaweed, the bone-dropping vulture, the marsh antelope, the eight-coloured
+# roller, the tiny hopper with enormous ears, the round fish with a sucker, the slender spotted tree hunter and
+# the fish that breathes air.
+leafy seadragon
+lammergeier
+lechwe
+lilac breasted roller
+long eared jerboa
+lumpsucker
+linsang
+lungfish

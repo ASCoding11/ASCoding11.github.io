@@ -1,0 +1,252 @@
+list: oceans
+# Curated answers for the list "oceans" (bank file l-oceans.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   28 | Name an ocean or a sea
+#   29 | Name a sea (not an ocean)   (filter sea$|gulf|bay|channel)
+# The list already holds almost every named sea, gulf, bay and strait in the data (about 780), so this file ranks
+# what people say, adds the handful of real seas that were missing, and takes out fresh-water and made-up ones.
+# Then: node tools/curate.js check oceans
+
+[said]
+# What a class says, most said first: the oceans, then the seas everybody has heard of.
+pacific
+atlantic
+indian
+--- 3
+arctic
+mediterranean
+caribbean
+dead sea
+red sea
+southern
+black sea
+--- 10
+north sea
+caspian sea
+baltic sea
+south china sea
+gulf of mexico
+arabian sea
+bering sea
+sea of japan
+aegean sea
+english channel
+adriatic sea
+persian gulf
+yellow sea
+coral sea
+tasman sea
+irish sea
+east china sea
+hudson bay
+bay of bengal
+philippine sea
+--- 30
+# Past here an answer scores 70: seas from the atlas and famous bays and straits, known but not said first.
+norwegian sea
+barents sea
+ionian sea
+gulf of alaska
+tyrrhenian sea
+labrador sea
+beaufort sea
+bay of biscay
+celtic sea
+sea of azov
+andaman sea
+java sea
+timor sea
+gulf of thailand
+gulf of aden
+gulf of oman
+ross sea
+greenland sea
+white sea
+baffin bay
+gulf of st lawrence
+bay of fundy
+gulf of guinea
+north atlantic ocean
+south pacific ocean
+north pacific ocean
+south atlantic ocean
+strait of gibraltar
+bering strait
+san francisco bay
+chesapeake bay
+puget sound
+strait of hormuz
+strait of magellan
+drake passage
+bosporus
+dardanelles
+tampa bay
+tokyo bay
+bay of pigs
+guantanamo bay
+long island sound
+monterey bay
+botany bay
+new york harbor
+sydney harbour
+ha long bay
+strait of malacca
+gulf of tonkin
+strait of dover
+gulf of finland
+gulf of suez
+gulf of aqaba
+great australian bight
+bass strait
+cook strait
+torres strait
+taiwan strait
+gulf of bothnia
+gulf of carpentaria
+gulf of maine
+james bay
+salish sea
+prince william sound
+
+[lure]
+# The "nobody will say this" seas that lots of people say: the sea with no shore, the lakes called seas, the
+# long Russian one, the one beside Istanbul.
+sargasso sea
+aral sea
+sea of galilee
+sea of okhotsk
+sea of cortez
+salton sea
+sea of marmara
+
+[gem]
+# Real seas from the atlas that few name: Shackleton's ice, the Siberian shelf, the Dutch and German mudflats,
+# the pirate sea between Borneo and the Philippines, the Italian Riviera's sea, a 1943 battle, an Antarctic sea
+# named for space travellers, and Japan's island-dotted inner sea.
+weddell sea
+laptev sea
+wadden sea
+sulu sea
+ligurian sea
+bismarck sea
+cosmonauts sea
+seto inland sea
+
+[deep]
+
+[add]
+# ---- real seas and oceans the list was missing
+# Lakes that are called seas, like the Dead Sea and the Caspian the list already has.
+Aral Sea|aral|aral lake
+Sea of Galilee|galilee sea|sea of tiberias|galilee|sea of kinneret
+Salton Sea|salton
+# The halves of the two big oceans: the list had three of the four.
+North Pacific Ocean|north pacific|northern pacific|northern pacific ocean
+Bight of Benin|bay of benin
+Palk Bay
+The Minch|minch|north minch|little minch
+Cilician Sea
+# Oceans and seas of the deep past, beside the Pannonian, Champlain and Eromanga seas the data already has.
+Tethys Ocean|tethys|tethys sea|neotethys|paleo tethys
+Panthalassa|panthalassic ocean|panthalassa ocean|panthalassan ocean
+Iapetus Ocean|iapetus
+Rheic Ocean|rheic
+Paratethys|paratethys sea
+Western Interior Seaway|western interior sea|cretaceous seaway|niobrara sea|north american inland sea
+Zechstein Sea|zechstein
+# ---- more spellings for answers the list already has
+mediterranean|the med|med|medi|mediterranean ocean|mediterannean|mediterranian|meditteranean sea|mediterranian sea
+caribbean|carribean ocean|caribean sea|carribean
+arctic|arctic sea|artic|artic sea
+southern|antarctic|antartic|southern antarctic ocean|austral ocean
+pacific|pasific|pacific ocan
+atlantic|atlantic ocan|atlanic
+dead sea|the dead sea|ded sea
+caspian sea|caspian|caspain sea
+bering sea|bering|behring sea
+sea of japan|japan sea|sea of japan east sea
+sea of marmara|marmara sea|marmara|marmora sea
+sea of azov|azov sea|azov
+sea of okhotsk|okhotsk
+sea of cortez|cortez sea|sea of cortés
+sargasso sea|sargasso
+tasman sea|tasman|the ditch
+arafura sea|arafura
+celebes sea|celebes
+sulu sea|sulu
+banda sea|banda
+weddell sea|weddell
+ionian sea|ionian
+tyrrhenian sea|tyrrhenian|tyrrenian sea|tyrhennian sea
+ligurian sea|ligurian
+andaman sea|andaman
+barents sea|barents|barentz sea
+laptev sea|laptev
+chukchi sea|chukchi|chukchee sea
+beaufort sea|beaufort
+labrador sea|sea of labrador
+bay of biscay|biscay|gulf of gascony|gulf of biscay
+bay of bengal|bengal bay|gulf of bengal
+hudson bay|hudson sea
+english channel|la manche|the english channel
+strait of dover|straits of dover|dover strait
+strait of gibraltar|straits of gibraltar|gibraltar strait
+strait of hormuz|straits of hormuz|hormuz strait
+strait of malacca|straits of malacca|malacca straits
+bosporus|bosphorus strait
+bismarck sea|bismark sea
+cosmonauts sea|cosmonaut sea|sea of cosmonauts
+cooperation sea|sea of cooperation
+seram sea|ceram sea
+molucca sea|maluku sea
+savu sea|sawu sea
+laccadive sea|lakshadweep sea
+levantine sea|levant sea
+sea of sardinia|sardinian sea
+balearic sea|catalan sea
+sea of the hebrides|hebridean sea|hebrides sea
+wadden sea|waddenzee|wattenmeer
+zuiderzee|zuider sea|southern sea of holland
+gulf of tonkin|beibu gulf|gulf of tonking
+persian gulf|gulf of persia|arabian gulf
+great australian bight|australian bight
+san francisco bay|sf bay|bay of san francisco
+sydney harbour|sydney harbor
+new york harbor|new york harbour|ny harbor
+ha long bay|halong bay
+south atlantic ocean|south atlantic
+east siberian sea|siberian sea
+gulf of st lawrence|gulf of saint laurence
+philippine sea|phillipine sea|philipine sea
+norwegian sea|norway sea
+gulf of thailand|thai gulf
+gulf of mexico|mexico gulf
+
+[drop]
+# Fresh water, not sea: bays and straits of the Great Lakes, Lake Titicaca and Lake Baikal.
+georgian bay
+straits of mackinac
+green bay
+strait of tiquina
+maloe more
+# A strait on old maps that never existed.
+strait of anian
+# Spellings that are a bare common word or a different place.
+port phillip|bay
+oresund|sound
+golden bay|golden
+van diemen gulf|northern territory australia
+biscayne bay|santa marta
+wilkins sound|wilkins
+gulf of tehuantepec|tehuantepec
+golfo nuevo|san matias
+golfo nuevo|san matias bay
+golfo nuevo|st matthew bay
+kvarken|quark
+# "Arabian Gulf" is what the Gulf states call the Persian Gulf; the list had it as an old name of the Red Sea.
+red sea|arabian gulf
+
+[show]
+golden bay|Golden Bay
+doubtful sound|Doubtful Sound
+gulf of dulce|Golfo Dulce

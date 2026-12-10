@@ -1,0 +1,444 @@
+list: ~534
+# Curated answers for the list "~534" (bank file p534.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   534 | Name a food that is named after a place
+# Open-ended: a food or drink whose name really comes from a town, region, country, island, mountain or building.
+# Only names whose place origin is well attested are added. Left out on purpose: alcoholic drinks (champagne,
+# port, tequila), and traps named after people (German chocolate cake is named after a Mr German, beef
+# Wellington and eggs Benedict after people, Caesar salad after a chef).
+# Then: node tools/curate.js check ~534
+
+[said]
+# What people say first: the hamburger and the French things, then the cheeses and the pizzas.
+hamburger
+french fries
+brussels sprouts
+--- 3
+cheddar
+french toast
+frankfurter
+bolognese
+hawaiian pizza
+buffalo wings
+swiss cheese
+--- 10
+parmesan
+turkish delight
+philly cheesesteak
+belgian waffle
+new york cheesecake
+danish
+greek salad
+english muffin
+kentucky fried chicken
+peking duck
+chicken kiev
+yorkshire pudding
+cornish pasty
+brie
+gouda
+black forest gateau
+key lime pie
+boston cream pie
+swedish meatballs
+baked alaska
+--- 30
+chicago pizza
+california roll
+dijon mustard
+camembert
+edam
+scotch egg
+irish stew
+worcestershire sauce
+welsh rarebit
+neapolitan ice cream
+singapore noodles
+mongolian beef
+texas toast
+tabasco
+french bread
+brazil nut
+wiener
+stilton
+gorgonzola
+bakewell tart
+mississippi mud pie
+nashville hot chicken
+cuban sandwich
+canadian bacon
+spanish omelette
+italian dressing
+thousand island
+kobe beef
+hollandaise
+florentine
+milanese
+quiche lorraine
+new england clam chowder
+denver omelet
+jamaican patty
+szechuan chicken
+madras
+bombay mix
+darjeeling
+nicoise salad
+hawaiian punch
+mexican rice
+german sausage
+dutch baby
+polish sausage
+hungarian goulash
+russian dressing
+portuguese tart
+seville orange
+jerusalem artichoke
+lima beans
+cayenne pepper
+monterey jack
+manhattan clam chowder
+maryland crab cakes
+cincinnati chili
+kansas city bbq
+detroit pizza
+st louis ribs
+memphis ribs
+carolina bbq
+idaho potato
+georgia peach
+florida orange
+parma ham
+cumberland sausage
+eccles cake
+chelsea bun
+dundee cake
+madeira cake
+battenberg
+jersey royals
+dover sole
+aberdeen angus
+gruyere
+emmental
+roquefort
+wensleydale
+red leicester
+double gloucester
+manchego
+munster
+colby
+english breakfast tea
+assam
+ceylon tea
+java
+kona coffee
+colombian coffee
+arabica
+berliner
+linzer torte
+bavarian cream
+genoa salami
+sicilian pizza
+roman pizza
+amatriciana
+bearnaise
+chantilly cream
+paris brest
+basque cheesecake
+valencian paella
+coney island hot dog
+philly pretzel
+hatch chile
+vidalia onion
+yukon gold
+fuji apple
+concord grape
+rainier cherries
+nanaimo bar
+montreal bagel
+hainanese chicken rice
+hong kong waffle
+penang laksa
+hyderabadi biryani
+kashmiri chai
+waldorf salad
+san francisco sourdough
+romaine lettuce
+alaskan king crab
+liege waffle
+kalamata olives
+san marzano tomatoes
+cornish hen
+spanish onion
+bermuda onion
+american cheese
+danish blue
+japanese cheesecake
+korean fried chicken
+vietnamese coffee
+thai iced tea
+israeli couscous
+peshawari naan
+chilean sea bass
+dungeness crab
+yangzhou fried rice
+crema catalana
+padron peppers
+boeuf bourguignon
+gratin dauphinois
+chicken marengo
+mont blanc
+charlotte russe
+macau egg tart
+
+[lure]
+turkey
+tangerine
+sardine
+cantaloupe
+jalapeno
+habanero
+
+[gem]
+mayonnaise
+mocha
+seltzer
+fig newtons
+damson
+currant
+shallot
+guinea fowl
+
+[deep]
+
+[add]
+# ---- answers split out of a hand-written answer that lumped them together (the old spelling is dropped below)
+# ---- more spellings for answers the list already has
+hamburger|hamburgers|burgers|cheeseburger|hamburg steak|hamburger steak
+french fries|french fry|fries|freedom fries
+brussels sprouts|brussel sprout|brussels sprout|sprouts
+frankfurter|frankfurters|frankfurter sausage
+swiss cheese|swiss
+new york cheesecake|new york bagel|new york hot dog|new york style cheesecake|ny cheesecake|ny pizza
+peking duck|pekin duck|peking roast duck
+chicken kiev|chicken kyiv|kyiv|chicken kievs
+turkish delight|lokum|turkish delights
+cheddar|cheddars|mature cheddar|aged cheddar|sharp cheddar|vintage cheddar
+brie|brie cheese|brie de meaux|brie de meaux cheese
+camembert|camembert cheese
+gouda|gouda cheese|smoked gouda
+edam|edam cheese
+stilton|stilton cheese|blue stilton
+gorgonzola|gorgonzola cheese
+parmesan|parmesan cheese|parmigiano reggiano cheese
+key lime pie|key limes|key lime pie slice
+baked alaska|bombe alaska
+california roll|california rolls
+singapore noodles|singapore chilli crab|singapore chili crab|singapore sling noodles
+jalapeno|jalapenos|jalapeno pepper|jalapeno poppers
+habanero|habaneros|habanero pepper
+cantaloupe|cantaloupe melon|cantaloup|rockmelon
+tangerine|tangerines
+sardine|sardinas|sardinia sardines
+damson|damsons|damson plum|damson jam
+currant|corinthian raisins|zante currants|corinth raisins
+kobe beef|kobe steak
+texas toast|texas sheet cake|texas chili con carne
+mississippi mud pie|mississippi mud cake
+nashville hot chicken|nashville chicken|nashville hot
+# ---- cheese named after its town or valley
+Comte|comte|comte cheese
+Neufchatel|neufchatel|neufchatel cheese
+Taleggio|taleggio
+Grana padano|grana padano
+Jarlsberg|jarlsberg
+Tilsit|tilsit|tilsiter
+Appenzeller|appenzeller|appenzell cheese
+Leerdammer|leerdammer
+Pont l eveque|pont l eveque|pont leveque
+Livarot|livarot
+Cantal|cantal|cantal cheese
+Beaufort cheese|beaufort|beaufort cheese
+Derby cheese|derby cheese|sage derby
+Shropshire blue|shropshire blue
+Dunlop cheese|dunlop cheese
+Danish blue|danish blue|danablu
+American cheese|american cheese
+Port salut|port salut
+# ---- meat, sausages and poultry
+Bayonne ham|bayonne ham|jambon de bayonne
+Iberico ham|iberico ham|iberico|jamon iberico
+Matsusaka beef|matsusaka beef|matsusaka
+Omi beef|omi beef
+Bresse chicken|bresse chicken|poulet de bresse
+Debrecener|debrecener|debreziner
+Toulouse sausage|toulouse sausage|saucisse de toulouse
+Glamorgan sausage|glamorgan sausage|glamorgan sausages
+Cornish hen|cornish hen|cornish game hen|rock cornish hen
+Aylesbury duck|aylesbury duck
+Rouen duck|rouen duck
+Guinea fowl|guinea fowl|guineafowl|guinea hen
+Hereford beef|hereford beef|hereford steak
+Guernsey milk|guernsey milk
+Konigsberger klopse|konigsberger klopse|koenigsberger klopse|konigsberg meatballs
+Zurcher geschnetzeltes|zurcher geschnetzeltes|zurich geschnetzeltes|zurich style veal
+Bundnerfleisch|bundnerfleisch|graubunden beef
+Santa maria tri tip|santa maria tri tip|santa maria barbecue
+Sonoran hot dog|sonoran hot dog|sonoran dog
+Mississippi pot roast|mississippi roast
+Alabama white sauce|alabama white sauce|alabama white bbq sauce
+# ---- fish and seafood
+Dungeness crab|dungeness crab
+Alaskan king crab|alaskan king crab|alaska king crab|alaskan crab|alaska pollock|alaskan pollock
+Chilean sea bass|chilean sea bass
+Blue point oysters|blue point oysters|bluepoint oysters
+Whitstable oysters|whitstable oysters
+Colchester oysters|colchester oysters
+Sydney rock oysters|sydney rock oysters
+Bluff oysters|bluff oysters
+Moreton bay bugs|moreton bay bugs|moreton bay bug
+Morecambe bay shrimps|morecambe bay shrimps|morecambe bay potted shrimps
+Norway lobster|norway lobster|norwegian lobster
+Finnan haddie|finnan haddie|finnan haddock
+Cullen skink|cullen skink
+Copper river salmon|copper river salmon
+Galician octopus|galician octopus|pulpo a la gallega|pulpo gallego
+Busan fish cakes|busan fish cakes|busan eomuk
+# ---- vegetables, fruit, nuts and herbs
+Romaine lettuce|romaine lettuce|romaine|romaine salad
+Cos lettuce|cos lettuce|cos
+Belgian endive|belgian endive
+Florence fennel|florence fennel
+Shallot|shallot|shallots|ascalon onion
+Scallion|scallion|scallions
+Calabrese broccoli|calabrese|calabrese broccoli
+Spanish onion|spanish onion|spanish onions
+Bermuda onion|bermuda onion|bermuda onions
+Maui onion|maui onion|maui onions
+Walla walla onion|walla walla onion|walla walla sweets
+Tropea onion|tropea onion|red onion of tropea
+Roscoff onion|roscoff onion|roscoff onions
+Charentais melon|charentais melon|charentais
+Cavaillon melon|cavaillon melon
+Persian cucumber|persian cucumber|persian cucumbers
+English cucumber|english cucumber
+San marzano tomatoes|san marzano tomatoes|san marzano|san marzanos
+Roma tomatoes|roma tomatoes|roma tomato|plum tomatoes roma
+Black krim tomato|black krim|black krim tomato
+Kalamata olives|kalamata olives|kalamata|calamata olives
+Padron peppers|padron peppers|pimientos de padron|padrons
+Espelette pepper|espelette pepper|piment d espelette|espelette
+Kampot pepper|kampot pepper
+Tellicherry pepper|tellicherry pepper|tellicherry peppercorns
+Trinidad scorpion pepper|trinidad scorpion|trinidad scorpion pepper|trinidad moruga scorpion
+Agen prunes|agen prunes|pruneaux d agen
+Manila mango|manila mango|manila mangoes|ataulfo
+Queensland nut|queensland nut|queensland nuts
+Chinese cabbage|chinese cabbage|chinese leaves|chinese leaf
+# ---- bread, pastry and cakes
+Liege waffle|liege waffle|liege waffles|gaufre de liege
+Brussels waffle|brussels waffle|brussels waffles
+Manchester tart|manchester tart
+Yorkshire curd tart|yorkshire curd tart
+Ecclefechan tart|ecclefechan tart
+Grasmere gingerbread|grasmere gingerbread
+Grantham gingerbread|grantham gingerbread
+Shrewsbury biscuits|shrewsbury biscuits|shrewsbury biscuit|shrewsbury cake
+Chorley cake|chorley cake|chorley cakes
+Coventry godcakes|coventry godcakes|coventry godcake
+Selkirk bannock|selkirk bannock
+Forfar bridie|forfar bridie|bridie
+Aberdeen butteries|aberdeen butteries|butteries|rowies|aberdeen rowie
+Devon cream tea|devon cream tea|devonshire tea|devonshire cream tea|cornish cream tea
+Cornish clotted cream|cornish clotted cream|devon clotted cream|devonshire cream
+Boston brown bread|boston brown bread
+Parker house rolls|parker house rolls|parker house roll
+San francisco sourdough|san francisco sourdough|sf sourdough
+Brooklyn blackout cake|brooklyn blackout cake|blackout cake
+Lady baltimore cake|lady baltimore cake
+Fig newtons|fig newtons|fig newton|newtons
+Saratoga chips|saratoga chips|saratoga potatoes
+Waldorf salad|waldorf salad
+New haven pizza|new haven pizza|new haven apizza|apizza
+Dresden stollen|dresden stollen|dresdner stollen
+Aachener printen|aachener printen|aachen printen
+Lubeck marzipan|lubeck marzipan|lubecker marzipan
+Nuremberg gingerbread|nuremberg gingerbread|nurnberger lebkuchen|nuremberg lebkuchen
+Frankfurter kranz|frankfurter kranz|frankfurt crown cake
+Basler lackerli|basler lackerli|basel lackerli
+Gateau basque|gateau basque
+Normandy apple tart|normandy apple tart|tarte normande
+Tarte tropezienne|tarte tropezienne|tropezienne
+Calisson d aix|calisson|calissons|calisson d aix
+Montelimar nougat|montelimar nougat|nougat de montelimar
+Mont blanc|mont blanc|mont blanc dessert|monte bianco
+Charlotte russe|charlotte russe
+Kunafa nabulsi|kunafa nabulsi|knafeh nabulsi|nabulsi cheese|nablus knafeh
+Persian love cake|persian love cake
+Macau egg tart|macau egg tart|macanese egg tart
+Nagasaki castella|nagasaki castella|castella
+Pastel de belem|pastel de belem|pasteis de belem
+Amaretti di saronno|amaretti di saronno|saronno amaretti
+Agra petha|agra petha|petha
+Mathura peda|mathura peda|mathura pedha
+Dharwad pedha|dharwad pedha|dharwad peda
+Bikaneri bhujia|bikaneri bhujia|bikaner bhujia
+Karachi halwa|karachi halwa|bombay halwa
+Japanese cheesecake|japanese cheesecake|japanese cotton cheesecake
+English toffee|english toffee
+Danish butter cookies|danish butter cookies|danish cookies
+# ---- dishes
+Boeuf bourguignon|boeuf bourguignon|beef bourguignon|beef burgundy|bourguignon
+Gratin dauphinois|gratin dauphinois|dauphinoise potatoes|dauphinoise|potatoes dauphinoise
+Bordelaise sauce|bordelaise|bordelaise sauce
+Nantua sauce|nantua sauce|sauce nantua
+Cumberland sauce|cumberland sauce
+Chicken marengo|chicken marengo|veal marengo
+Cumberland pie|cumberland pie
+Crema catalana|crema catalana|catalan cream
+Cocido madrileno|cocido madrileno|madrid stew
+Huachinango a la veracruzana|huachinango a la veracruzana|veracruz style fish|fish veracruz
+Carne a la tampiquena|carne a la tampiquena|tampiquena
+Yangzhou fried rice|yangzhou fried rice|yeung chow fried rice|yangchow fried rice
+Lanzhou beef noodles|lanzhou beef noodles|lanzhou noodles|lanzhou lamian
+Chongqing chicken|chongqing chicken|chongqing hot pot|chongqing noodles
+Xinjiang lamb skewers|xinjiang lamb skewers|xinjiang kebabs
+Fujian fried rice|fujian fried rice|fukien fried rice
+Andong jjimdak|andong jjimdak|andong chicken
+Suwon galbi|suwon galbi
+Pyongyang naengmyeon|pyongyang naengmyeon|pyongyang cold noodles
+Nasi padang|nasi padang|padang food
+Sarawak laksa|sarawak laksa
+Cebu lechon|cebu lechon
+Bicol express|bicol express
+Pancit malabon|pancit malabon
+Kolhapuri chicken|kolhapuri chicken|kolhapuri
+Lahori chargha|lahori chargha|lahori chicken
+Sindhi biryani|sindhi biryani
+Izmir kofte|izmir kofte|izmir meatballs
+Tokat kebab|tokat kebab
+Leipziger allerlei|leipziger allerlei|leipzig vegetables
+Gentse waterzooi|gentse waterzooi|ghent waterzooi
+Israeli couscous|israeli couscous
+Korean fried chicken|korean fried chicken
+Italian wedding soup|italian wedding soup
+Chinese five spice|chinese five spice
+Moroccan mint tea|moroccan mint tea
+# ---- drinks, tea and coffee
+# Mayonnaise: the usual story is that it is named after Mahon, the port of Menorca.
+Mayonnaise|mayonnaise|mayo|mayonaise|sauce mahonnaise
+Mocha|mocha|mocha coffee|mochaccino|cafe mocha|mocca
+Seltzer|seltzer|seltzer water
+Blue mountain coffee|blue mountain coffee|jamaica blue mountain
+Sumatra coffee|sumatra coffee|sumatran coffee
+Kenyan coffee|kenyan coffee|kenya aa
+Harar coffee|harar coffee|harrar coffee
+Vietnamese coffee|vietnamese coffee|vietnamese iced coffee
+Thai iced tea|thai iced tea|thai tea
+Nilgiri tea|nilgiri tea|nilgiri
+Keemun tea|keemun tea|keemun
+Pu erh tea|pu erh tea|pu erh|puer tea
+Uji matcha|uji matcha
+Bandung drink|bandung|bandung drink|rose milk bandung
+
+[drop]
+# ---- spellings moved to their own answer above

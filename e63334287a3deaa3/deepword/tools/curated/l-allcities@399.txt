@@ -1,0 +1,114 @@
+prompt: 399 | Name a city whose name starts with a vowel
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Amsterdam, Athens and Atlanta,
+# then Edinburgh and the O cities: Oslo, Osaka, Ottawa, Orlando.
+# Dropped: Delhi ("Old Delhi"), Mount Isa ("Isa"), Mbabane ("Embabane"), Gaza City ("Azzah") and Ayers Rock (not a
+# city).
+
+[said]
+amsterdam
+athens
+atlanta
+--- 3
+edinburgh
+oslo
+osaka
+ottawa
+orlando
+austin
+istanbul
+--- 10
+adelaide
+auckland
+abu dhabi
+oxford
+exeter
+oklahoma city
+indianapolis
+islamabad
+anchorage
+albuquerque
+amman
+ankara
+algiers
+accra
+abuja
+addis ababa
+aberdeen
+inverness
+ipswich
+omaha
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+oakland
+albany
+el paso
+okinawa
+agra
+eton
+incheon
+innsbruck
+aspen
+asuncion
+ahmedabad
+annapolis
+antwerp
+almaty
+astana
+aleppo
+alexandria
+utrecht
+uppsala
+umea
+ulm
+urumqi
+ufa
+odessa
+orleans
+oporto
+essen
+eindhoven
+erfurt
+edmonton
+eugene
+evansville
+erie
+ely
+ithaca
+irvine
+izmir
+iquitos
+ibiza
+edo
+erevan
+ekaterinoslav
+allahabad
+amoy
+antep
+arbil
+abertawe
+al quds
+alice springs
+antananarivo
+
+[lure]
+
+[deep]
+
+[gem]
+isfahan
+armagh
+aberystwyth
+ushuaia
+iqaluit
+oaxaca
+ayutthaya
+essaouira
+
+[add]
+
+[drop]
+delhi
+mount isa
+mbabane
+gaza city
+ayers rock

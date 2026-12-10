@@ -1,0 +1,801 @@
+list: toys
+# Curated answers for the list "toys" (bank file l-toys.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   248 | Name a toy
+#   254 | Name a toy that starts with S
+# The hand-written list already takes ride-ons, consoles, toy instruments and the action games sold in the toy
+# aisle, so this file does too. Sub-groups worked through: old-fashioned toys, building sets, dolls and figures,
+# soft toys, the crazes of each decade, fidgets and goo, craft kits, pretend play, baby toys, wheels and outdoor
+# toys, water and beach toys, electronic toys and consoles, toy-aisle games and puzzles, science and spy kits,
+# joke-shop novelties and the toy lines of TV shows and films.
+# Then: node tools/curate.js check toys
+
+[said]
+# Most said first: think of a class asked to name a toy.
+lego
+barbie
+teddy bear
+--- 3
+hot wheels
+doll
+stuffed animal
+nerf
+ball
+action figure
+rubiks cube
+--- 10
+yo-yo
+slinky
+play-doh
+toy car
+puzzle
+squishmallow
+fidget spinner
+blocks
+slime
+pop it
+train set
+rc car
+jump rope
+kite
+frisbee
+hula hoop
+bouncy ball
+water gun
+mr potato head
+marbles
+--- 30
+# Past here an answer scores 70: toys everybody has had that few say first.
+board games
+pokemon cards
+funko pop
+transformers
+bike
+scooter
+skateboard
+bubbles
+sidewalk chalk
+baby doll
+dollhouse
+toy soldiers
+toy robot
+dinosaur
+toy truck
+drone
+nintendo switch
+xbox
+playstation
+gameboy
+nintendo ds
+my little pony
+polly pocket
+bratz
+lol surprise
+american girl doll
+monster high
+beanie babies
+build a bear
+rocking horse
+tricycle
+wagon
+spinning top
+spinning tops
+kinetic sand
+silly putty
+magna-tiles
+lincoln logs
+knex
+jigsaw puzzle
+gi joe
+tonka truck
+matchbox cars
+cabbage patch kids
+walkie talkie
+pogo stick
+trolls
+bop it
+fingerboard
+rainbow loom
+pinwheel
+kaleidoscope
+rubber duck
+stickers
+coloring books
+dice
+magnets
+squishy
+fidget toy
+water balloon
+roller skates
+trampoline
+swing sets
+slides
+jenga
+connect 4
+twister
+operation
+mouse trap
+uno
+playing cards
+paper airplane
+balloon
+toy kitchen
+tea set
+hatchimals
+shopkins
+littlest pet shop
+power rangers
+bakugan
+yugioh cards
+webkinz
+sled
+hoverboard
+buzz lightyear
+woody
+elmo
+paw patrol toys
+bluey toys
+thomas the tank engine
+labubu
+mini brands
+needoh
+orbeez
+playmobil
+duplo
+lightsabers
+toy sword
+puppet
+tablet
+stress ball
+glow sticks
+toy boat
+toy plane
+dominoes
+drum
+xylophone
+toy guitar
+toy phone
+toy trains
+race track
+bath toys
+beach ball
+bucket and spade
+sandbox
+soccer ball
+football
+basketball
+hand puppets
+nesting dolls
+robot dog
+remote control helicopter
+monster truck
+fire truck
+doctor kit
+dress up clothes
+magic kit
+whoopee cushion
+tinkertoy
+simon
+jacks
+gumby
+sock monkey
+rag doll
+raggedy ann
+he-man
+
+[lure]
+# The "bet nobody says this" picks that lots of people say.
+furby
+tamagotchi
+etch a sketch
+beyblade
+tickle me elmo
+magic 8 ball
+jack in the box
+easy bake oven
+
+[gem]
+# Real, remembered with a grin, and findable.
+view-master
+lite-brite
+spirograph
+stretch armstrong
+sea monkeys
+shrinky dinks
+kendama
+weebles
+
+[deep]
+
+[add]
+# ---- more spellings for toys the list already has
+lego|lego bricks|lego set|lego sets|leggo|lego blocks|lego brick|lego city|lego star wars|lego ninjago|ninjago|lego friends
+barbie|barbies|barbie doll|barbie dolls|barby|barbie dreamhouse|barbie car
+teddy bear|teddy|teddy bears|teddybear|bear|teddie bear
+yo-yo|yoyos|yo yos
+slinky|slinkey|slinkie|slinkys|slinky dog
+rubiks cube|rubix cube|rubik cube|rubics cube|rubicks cube|rubix|rubiks|magic cube|speed cube
+hot wheels|hotwheels|hot wheel|hot wheels cars|hot wheels track
+nerf|nerf guns|nerf blaster|nerf blasters|nerf darts|nerf bullets|nurf gun|nerf rival
+play-doh|play do|playdo|play doe|playdoe
+doll|dolls|dolly|dollie|poppet doll
+stuffed animal|stuffed animals|stuffy|stuffie|stuffies|plushies|plush toy|plush toys|soft toy|soft toys|stuffed toy|stuffed toys|cuddly toy|plushy|stuffed bear|stuffed dog
+jump rope|jumprope|jumping rope|skip rope|skipping rope|jump ropes
+kite|kites|stunt kite
+frisbee|frisbees|flying disc|frisby|flying disk
+hula hoop|hulahoop|hula hoops|hoola hoop|hula
+action figure|action figures|figurine|figurines|figure
+puzzle|puzzles
+blocks|block|wooden blocks|toy blocks|toy block|alphabet blocks|abc blocks|building block|bricks
+train set|toy train set|trainset|model railway|model train set|electric train set
+rc car|rc cars|remote controlled car|remote car|remote control cars|radio controlled car|r c car
+bouncy ball|bouncy balls|super ball|superball|bouncey ball|hi bounce ball
+marbles|marble
+etch a sketch|etch-a-sketch|etch and sketch|etch n sketch|etcha sketch
+mr potato head|mister potato head|mr potatohead|mrs potato head
+furby|furbies|furbie|furbys
+fidget spinner|fidget spinners|spinner|fidgit spinner
+pop it|pop its|popit|pop it fidget|poppet fidget|push pop bubble
+squishmallow|squish mallow|squishmellow|squishmallo|squishmellows
+water gun|water pistol|water guns|water blaster|soaker|squirt guns|watergun
+slime|slimes|goo|gak|flubber
+jack in the box|jack-in-the-box|jackinthebox
+magna-tiles|magnatiles|magnetic tiles|magnet tiles|picasso tiles|magformers
+lincoln logs|lincoln log|lincon logs
+knex|k nex|kinex
+tamagotchi|tamagotchis|tamagochi|tomagotchi|tamogotchi|digital pet|virtual pet|giga pet|giga pets
+beanie babies|beanie baby|beanie boos|beanie boo|ty beanie babies|beanies
+pokemon cards|pokémon cards|pokemon card|pokemon trading cards|pokemon tcg
+bey blade|beyblades|bey blades|bayblade|beyblade burst
+spinning top|spin top|dreidel|tops
+rocking horse|rocking horses|rocker horse
+tricycle|trike|tricycles
+scooter|scooters|razor scooter|kick scooter|push scooter
+skateboard|skateboards|skate board|penny board
+bubbles|bubble wands|bubble blower|blowing bubbles|bubble mix|bubble machine|bubble gun
+sidewalk chalk|chalks|pavement chalk|side walk chalk
+kaleidoscope|kaleidoscopes|kalidoscope|kaleidescope
+easy bake oven|easy-bake oven|easybake oven|easy bake
+my little pony|mlp|my little ponies|my little pony toys
+polly pocket|polly pockets|pollypocket
+cabbage patch kids|cabbage patch doll|cabbage patch dolls|cabbage patch kid
+american girl doll|american girl dolls|american girls
+bratz|bratz dolls|bratz doll|brats dolls
+lol surprise|lol doll|lol surprise dolls|l o l surprise|lol surprise doll|lol omg
+transformers|transformer|transformers toy|optimus prime toy
+gi joe|g i joes|gi joes|g.i. joe
+tonka truck|tonka trucks|tonka toys
+matchbox cars|matchbox car|match box cars
+toy soldiers|toy soldier|army guys|plastic army men|army man
+dollhouse|dollhouses|dolls house|doll houses
+magic 8 ball|magic eight ball|8 ball|magic 8-ball|magic 8ball
+silly putty|sillyputty|putty|thinking putty
+kinetic sand|kinetic sand kit|magic sand kinetic
+bop it|bop-it|bopit
+tickle me elmo|tickle-me elmo|tickle me elmo doll
+pogo stick|pogostick|pogo
+wagon|red wagon|little red wagon|radio flyer wagon|pull wagon
+walkie talkie|walky talky|walkie-talkie|walkie talkies toy
+trolls|troll dolls|trolls dolls|treasure trolls
+baby doll|baby dolls|babydoll|baby alive|baby born|baby annabell
+jigsaw puzzle|jigsaw|jigsaws|jigsaw puzzles|jig saw puzzle
+funko pop|funko pops|funko|funkos|pop vinyl|funko pop vinyl
+fingerboard|tech decks|finger board|finger skateboard|fingerboards
+rainbow loom|loom bands|loom band|rainbow looms
+pinwheel|pinwheels|windmill toy
+tinkertoy|tinkertoys|tinker toy
+view-master|view master|viewmasters
+lite-brite|lite brite|light bright|lite bright|lightbrite|light brite
+spirograph|spirograph set|spiralgraph|spyrograph
+hatchimals|hatchimal|hatchamals
+he-man|he man|heman|masters of the universe|he-man figures
+power rangers|power ranger toys|power rangers toys|power ranger|megazord
+tea set|toy tea set|tea party set|play tea set
+toy kitchen|kitchen set|play kitchen set|kitchen playset|pretend kitchen|kids kitchen
+stretch armstrong|stretch arm strong|stretch armstrong doll
+operation|operation the game
+mouse trap|mousetrap|mouse trap game|mousetrap game
+speak and spell|speak & spell|speak n spell
+simon|simon says game|simon game|simon electronic game
+raggedy ann|raggedy ann doll|raggedy anne|raggedy ann and andy|raggedy andy
+rag doll|ragdoll|rag dolls|cloth doll|cloth dolls
+sock monkey|sock monkeys|sock monkey doll
+jacks|jacks game|jackstones|knucklebones|jacks and ball
+sled|sledge|sleigh|toboggan|sleds|snow sled
+bike|bicycle|bikes|bmx|bmx bike|balance bike|push bike
+hoverboard|hover board|hoverboards
+drone|drones|toy drone|quadcopter
+gameboy|game boy|gameboy color|gameboy advance|game boy advance|nintendo gameboy
+nintendo ds|ds|3ds|nintendo 3ds|dsi|ds lite
+webkinz|webkins|webkinz plush
+shopkins|shopkin|shopkinz
+littlest pet shop|littlest pet shops|little pet shop|littlest petshop
+zhu zhu pets|zhuzhu pets|zhu zhu pet|zhu zhu hamsters
+bakugan|bakugans|bakugan battle brawlers
+yugioh cards|yu gi oh cards|yu-gi-oh cards|yugioh|yu gi oh
+gumby|gumby and pokey|gumby figure
+koosh ball|koosh|koosh balls|kush ball
+wooden train|wooden train set|wooden trains|brio train|wooden railway|brio trains
+stacking rings|stacking ring|ring stacker|rock a stack|stacking toy|ring stack
+shape sorter|shape sorting cube|shape sorters|sorting cube
+rattle|rattles|baby rattle
+lego technic|technic|technic lego
+duplo|lego duplo|duplos|duplo blocks
+playmobil|playmobile|play mobil|playmobil figures
+sylvanian families|sylvanians|sylvanian family|calico critter
+yo kai watch|yokai watch|yo-kai watch
+paddle ball|paddleball|bolo bat|paddle and ball
+cup and ball|ball and cup|cup-and-ball
+whirligig|whirlygig|buzzer toy|button spinner
+kazoo|kazoos
+harmonica|mouth organ|toy harmonica
+xylophone|toy xylophone|glockenspiel|xylaphone
+toy drum|toy drums|drums toy
+tambourine|toy tambourine|tamborine
+# ---- more spellings for data answers
+ball|balls|rubber playground ball|playground ball|toy ball
+car|cars|toy cars|toy car|model cars|diecast car|diecast cars|die cast car|race car|racecar|racing car|toy automobile
+drum|drums|drum kit toy
+dice|die|dices
+dinosaur|dinosaurs|toy dinosaurs|dino|dinos|dinosaur toy|dinosaur toys|dinosaur figure
+slides|slide|playground slide|slide toy
+stickers|sticker|sticker book|sticker books|sticker album
+magnets|magnet|magnet set|fridge magnets
+boomerang|boomerangs
+roller skates|rollerskates|roller skate|skates|rollerblades|roller blades|inline skates
+hoop|hoop and stick|hoop rolling|rolling hoop
+pet rock|pet rocks
+rubber duck|rubber ducky|rubber duckie|rubber ducks|bath duck|rubber duckies
+board games|board game|boardgame|boardgames
+dominoes|domino|dominos|domino set
+squishy|squishies|squishys|squishy toy|mochi squishy|mochi squishies
+toy truck|truck|trucks|toy trucks|dump truck|toy dump truck|digger|toy digger|toy lorry
+rolling ball sculpture|marble runs|marble maze|marble track|marble race
+toy boat|toy boats|boat|toy ship|toy sailboat|sailboat
+stilts|stilt|bucket stilts
+teether|teething toy|teethers|chew toys
+basketball hoop|mini basketball hoop|toy basketball hoop|little tikes basketball hoop|mini hoop
+pedal car|pedal cars|pedal go kart
+skip-it|skip it|skipit
+twister|twister game
+toy trains|toy train|train|trains|choo choo train|electric train|electric trains|model train|model trains|train toy
+slingshots|slingshot|sling shot|catapult
+toy animals|toy animal|animal figures|plastic animals|animal figurines|schleich|schleich animals|farm animals toy
+swing sets|swing set|swingset|swing|swings
+roly-poly toy|roly poly|roly poly toy|wobble toy|weeble wobble toy
+nutcrackers|nutcracker|nutcracker doll|toy nutcracker
+hand puppets|hand puppet|glove puppet|sock puppet|sock puppets
+paper dolls|paper doll
+pool noodle|pool noodles|noodle
+porcelain dolls|porcelain doll|china doll|china dolls
+playdough|play dough|modeling dough|modelling dough
+race track|racetrack|car track|race car track|toy race track|racing track|slot cars|slot car|slot car track
+mobiles|mobile|baby mobile|crib mobile|cot mobile
+finger puppet|finger puppets
+teething ring|teething rings
+rubber chicken|rubber chickens
+drum set|toy drum set|drum kit
+chess sets|chess set|chess|chess board|chessboard
+voice changer|voice changers|megaphone voice changer
+water balloon|water balloons|water bomb|water bombs|bunch o balloons
+kendama|kendamas
+modeling clay|modelling clay|clay|plasticine|plasticene|model magic|polymer clay
+playset|play set|playsets
+fidget toy|fidget|fidgets|fidget toys|fidget pack
+model kits|model kit|airfix|plastic model|plastic model kit|scale model|gundam|gunpla
+nesting dolls|nesting doll|russian dolls|russian doll|matryoshka|matryoshka doll|babushka dolls|russian nesting dolls|stacking dolls
+science kits|science kit|science set|science experiment kit
+wind-up toys|wind up toy|wind up toys|windup toy|clockwork toy|wind-up toy
+bath toys|bath toy|bathtub toys|tub toys|squirt toys
+toy robot|robot|robots|toy robots|robot toys
+playhouses|playhouse|play house|wendy house playhouse|cubby house
+chemistry set|chemistry sets|chemistry kit
+hobby horses|hobby horse|stick horse|hobbyhorse|stick pony
+tin soldiers|tin soldier|lead soldiers
+lightsabers|lightsaber|light saber|light sabers|toy lightsaber|lightsabre|light sabre
+tin-can telephone|tin can telephone|tin can phone|string telephone|cup phone|string phone|can phone
+toy piano|toy keyboard|keyboard toy|baby piano|piano mat
+tool sets|tool set|toy tools|toy tool set|tool bench|toy workbench|tool kit toy
+model airplanes|model airplane|model plane|model planes|model aeroplane
+fisher-price|fisher price|fisherprice|fisher price toys
+fidget cube|fidget cubes
+milk caps|pog|pogs and slammers|slammers
+magna doodle|magnadoodle|magnetic drawing board|doodle pro|megasketcher
+squirmles|worms on a string|squirmle|wormy on a string
+slip n slide|slip and slide|slip n slide water slide|slip 'n slide
+rock em sock em robots|rock em sock em|rock 'em sock 'em robots|rockem sockem robots|rock em sock em robot
+barrel of monkeys|barrel o monkeys|monkeys in a barrel|barrel of monkies
+chutes and ladders|snakes and ladders|chutes & ladders
+jacobs ladder|jacob s ladder|jacobs ladder toy
+coloring books|coloring book|colouring book|colouring books
+sophie the giraffe|sophie la girafe|sophie giraffe
+capsule toy|capsule toys|gacha|gacha toy
+blind box|blind boxes|blind bag|blind bags|mystery box toy
+sand shapes|sandcastle moulds|beach toys|sand castle molds
+construction set|erector set|meccano|erector sets|mecano
+scalextric|scalectrix|scalextrix
+she-ra|she ra figure
+infinity cube|infinity cubes
+simple dimple|simple dimples
+toy phones|toy phone|play phone|toy telephone|toy cell phone|chatter telephone|chatter phone
+toy camera|toy cameras|kids camera
+toy instruments|toy instrument|musical toys|musical toy
+toy jewelry|toy jewellery|play jewelry|dress up jewelry
+wooden swords|wooden sword
+foam swords|foam sword
+play tent|play tents|kids tent|pop up tent|teepee|tipi tent
+ride-on toys|ride on toy|ride on toys|ride on|ride on car|ride-on|power wheels|ride on cars|cozy coupe
+balsa glider|foam glider|toy glider|glider
+magic slate|magic slates
+bubble pipe|bubble pipes
+toy trumpet|toy horn
+dolls pram|doll pram|doll stroller|toy stroller|doll buggy|toy pram|dolls pushchair
+minifigures|minifigure|lego minifigures|lego minifigure|lego man|lego people|lego men|minifig
+craft kit|craft kits|craft set|arts and crafts kit
+art set|art sets|art kit
+push toy|push toys|push along toy|corn popper|baby walker
+pull toy|pull toys|pull along toy|pull along
+building set|building sets|building kit|building toys
+sphero|sphero bolt|sphero mini
+# ---- old-fashioned toys the data missed
+Puppet|puppets|marionette|marionettes|string puppet|ventriloquist dummy
+Diabolo|diablo yoyo|chinese yoyo diabolo|diabolos
+Hacky sack|hackysack|footbag|hacky sacks
+Pick-up sticks|pick up sticks|pickup sticks|mikado sticks|spillikins
+Tiddlywinks|tiddly winks|tiddledywinks
+Music box|musical box|music boxes|jewelry music box
+Snow globe|snowglobe|snow globes
+Paper airplane|paper plane|paper aeroplane|paper airplanes|paper planes
+Balloon|balloons|punch balloon|balloon animal|balloon animals
+Toy plane|toy airplane|toy aeroplane|toy airplanes|toy planes|toy jet
+Toy helicopter|helicopter toy|toy chopper
+Pop gun|popgun|cork gun
+Cap gun|cap guns|cap pistol|toy gun|toy pistol|cowboy gun
+Bow and arrow|toy bow and arrow|bow & arrow|toy bow|suction cup arrows
+Toy sword|plastic sword|toy swords|sword|sword and shield|toy shield
+Bobblehead|bobble head|bobbleheads|bobble heads|nodder
+Kewpie doll|kewpie|kewpie dolls|cupie doll
+Gyroscope|toy gyroscope|gyro
+Newton's cradle|newtons cradle|newton balls|clacking balls desk toy
+Drinking bird|dipping bird|dippy bird
+Ant farm|ant farms|uncle milton ant farm
+Sea-Monkeys|sea monkeys|seamonkeys|sea monkey|brine shrimp kit
+Magic kit|magic set|magic tricks|magic trick set|magician kit|magic trick kit
+Whoopee cushion|whoopie cushion|whoopy cushion|woopie cushion|whoopee cushions
+Chattering teeth|wind up teeth|chatter teeth|yakity yak teeth
+Finger trap|chinese finger trap|finger traps
+Sticky hand|sticky hands|sticky hand toy
+Parachute man|toy parachute|parachute men|army parachute man|toy paratrooper
+Jumping beans|mexican jumping beans|jumping bean
+Glow sticks|glow stick|glowsticks|glowstick|light stick
+Slap bracelet|slap bracelets|snap bracelet|snap bracelets|slap band|slap bands
+Silly Bandz|silly bands|sillybandz|sillybands|silly band
+Trading cards|trading card|baseball cards|football cards|collector cards|sports cards
+Playing cards|deck of cards|cards|pack of cards|card deck
+Spud gun|potato gun|spud guns
+Peashooter|pea shooter|peashooters
+Wooly Willy|woolly willy|wooly willie
+Colorforms|color forms
+Fuzzy-Felt|fuzzy felt|felt board
+Weebles|weeble|weebles wobble|weeble wobble
+Glo Worm|gloworm|glow worm|glo worm toy
+See 'n Say|see n say|see and say|see n say farmer says
+Sit 'n Spin|sit n spin|sit and spin
+Big Wheel|big wheels|big wheel trike
+Lawn mower toy|toy lawn mower|bubble mower|toy lawnmower
+Toy vacuum|toy hoover|toy vacuum cleaner
+Toy cash register|cash register|toy till|toy shop till
+Shopping cart|toy shopping cart|toy shopping trolley|toy trolley
+Play food|toy food|pretend food|plastic food|wooden food|play food set
+Doctor kit|doctor set|doctors kit|toy doctor kit|doctor playset|toy stethoscope|doctors set
+Dress-up clothes|dress up clothes|dress up|dressing up clothes|costume|costumes|dressing up box|dress up box|princess dress|superhero cape
+Play makeup|toy makeup|pretend makeup|kids makeup kit
+Toy wand|magic wand|fairy wand|wand
+Tiara|toy tiara|toy crown|princess crown
+# ---- building sets
+Mega Bloks|mega blocks|megabloks|mega bloks blocks
+Bristle Blocks|bristle block|stickle bricks|sticklebricks
+Zoob|zoob builderz
+Plus-Plus|plus plus|plus plus blocks
+Nanoblock|nano blocks|nanoblocks
+Bionicle|bionicles|lego bionicle
+Lego Mindstorms|mindstorms|lego robotics|lego boost
+Snap Circuits|snap circuit|snapcircuits
+Geomag|geo mag
+Buckyballs|bucky balls|magnet balls|magnetic balls|neocube
+Marble run set|marble run toy|gravitrax|gravi trax
+Domino run|domino rally|domino train
+Gears! Gears! Gears!|gears gears gears|gear toy
+Model rocket|model rockets|estes rocket|toy rocket|rocket
+Stomp Rocket|stomp rockets|stomp rocket launcher
+Wooden puzzle|peg puzzle|wooden puzzles|knob puzzle|chunky puzzle
+Tangram|tangrams|tangram puzzle
+Perplexus|perplexus ball|perplexus maze
+Rush Hour|rush hour game|rush hour puzzle
+Pyraminx|pyramid cube
+Megaminx
+Snake cube|rubiks snake|rubik snake|snake puzzle
+Puzzle box|japanese puzzle box|trick box
+# ---- dolls and figures
+Ken|ken doll|ken dolls
+Monster High|monster high dolls|monster high doll
+Ever After High|ever after high dolls
+Rainbow High|rainbow high dolls|rainbow high doll
+Strawberry Shortcake|strawberry shortcake doll|strawberry shortcake dolls
+Care Bears|care bear|carebears|carebear
+Rainbow Brite|rainbow bright|rainbow brite doll
+Pound Puppies|pound puppy
+Popples|popple
+Teddy Ruxpin|teddy ruxpin bear
+Build-A-Bear|build a bear|buildabear|build a bear workshop|build a bear bear
+Jellycat|jelly cat|jellycats|jellycat bunny
+Disney princess dolls|princess doll|princess dolls|elsa doll|disney dolls|disney princess doll
+Action Man|actionman
+Teenage Mutant Ninja Turtles figures|ninja turtles toys|tmnt figures|ninja turtle toys|tmnt toys|ninja turtles action figures
+Star Wars figures|star wars toys|star wars action figures|star wars figure
+Marvel Legends|marvel action figures|marvel figures|superhero figures|spider man toy|spiderman toy|spider man action figure|batman toy
+Hot Toys|hot toys figures
+Nendoroid|nendoroids
+Amiibo|amiibos
+Skylanders|skylander|skylanders figures
+Disney Infinity|disney infinity figures
+Digimon|digivice|digimon virtual pet
+Nano Pets|nano pet|nano baby
+Paddington Bear|paddington|paddington bear toy
+Winnie the Pooh plush|pooh bear|winnie the pooh bear|pooh plush|winnie the pooh toy
+Elmo|elmo doll|elmo toy|elmo plush
+Barney|barney plush|barney doll
+Buzz Lightyear|buzz lightyear toy|buzz|buzz lightyear action figure
+Woody|woody doll|sheriff woody doll|woody toy
+Thomas the Tank Engine|thomas and friends|thomas the train|thomas & friends|thomas train|thomas the tank engine toys
+Bob the Builder toys|bob the builder
+Paw Patrol toys|paw patrol|paw patrol toy|paw patrol tower|paw patrol vehicles
+Bluey toys|bluey|bluey plush|bluey toy|bluey house
+Peppa Pig toys|peppa pig|peppa pig toy|peppa pig house
+Cocomelon toys|cocomelon|jj doll|cocomelon doll
+PJ Masks toys|pj masks
+Minecraft toys|minecraft figures|minecraft lego|minecraft toy|minecraft plush
+Roblox toys|roblox figures|roblox toy
+Fortnite figures|fortnite toys
+Mario toys|mario figures|mario plush|super mario toys|mario kart toys
+Sonic toys|sonic plush|sonic figures|sonic the hedgehog toys
+Pikachu plush|pokemon plush|pokemon plushie|pikachu|pokemon toys|pokemon figures|pokeball|poke ball|pokemon plushies
+Minions toys|minion toy|minions|minion plush
+Grogu plush|baby yoda|baby yoda plush|grogu|baby yoda toy|the child plush
+Stitch plush|stitch|stitch toy|stitch plushie
+Hello Kitty|hello kitty plush|hello kitty toys|sanrio|sanrio plush|kuromi plush|cinnamoroll plush
+Pusheen|pusheen plush
+Rilakkuma|rilakkuma plush
+Smurfs|smurf figures|smurf|smurf toys
+My Pet Monster
+Madballs|mad balls
+Mighty Max toys
+Gogo's Crazy Bones|crazy bones|gogos|gogos crazy bones|go gos
+Kinder Surprise toy|kinder egg toy|kinder surprise|kinder egg|kinder joy toy
+Happy Meal toy|happy meal toys|mcdonalds toy|mcdonalds toys|happy meal
+Labubu|labubus|la bubu|labubu doll|pop mart labubu|the monsters labubu
+Sonny Angel|sonny angels
+Smiski|smiskis
+Mini Brands|5 surprise mini brands|zuru mini brands|minibrands|mini brand
+Fingerlings|fingerling|fingerlings monkey
+Zoomer|zoomer dog|zoomer robot dog
+Robot dog|robotic dog|robot puppy|aibo|poo-chi|poochi|tekno the robotic puppy|tekno
+Robosapien|robo sapien
+i-Dog|idog|i dog
+FurReal Friends|furreal|fur real friends|furreal pets|fur real
+Little People|fisher price little people
+Polly Pocket Compact|polly pocket compacts
+Micro Machines|micromachines|micro machine
+Monster truck|monster trucks|monster jam|monster jam trucks|toy monster truck
+Fire truck|toy fire truck|fire engine|toy fire engine|firetruck
+Toy tractor|tractor|toy tractors|john deere toy tractor
+Toy garage|car garage|toy car garage|parking garage toy
+Toy bus|toy school bus|school bus toy
+Toy motorcycle|toy motorbike
+Remote control helicopter|rc helicopter|remote controlled helicopter
+RC plane|remote control plane|rc airplane|remote control airplane
+RC boat|remote control boat
+Lionel trains|lionel train|lionel
+Hornby|hornby trains|hornby train set
+Tomica|tomica cars
+Disney Cars toys|lightning mcqueen toy|lightning mcqueen|cars toys|mcqueen car
+# ---- fidgets, goo and craft kits
+Stress ball|stress balls|squeeze ball|squishy ball
+NeeDoh|nee doh|needoh|nee-doh|needoh cube|nice cube|nee doh nice cube
+Tangle|tangle fidget|tangle toy|tangle jr
+Orbeez|orbees|water beads|orbeeze|orbies
+Floam|flome
+Moon Sand|moonsand
+Shrinky Dinks|shrinky dink|shrinkie dinks|shrinkydinks
+Perler beads|hama beads|fuse beads|perler bead|melty beads|iron beads|fusion beads
+Aquabeads|aqua beads|beados|water fuse beads
+Friendship bracelet kit|friendship bracelets|friendship bracelet|bracelet kit|bracelet making kit|bead kit|beads|jewelry making kit
+Aquadoodle|aqua doodle|aquadoodle mat|water doodle mat
+Crayons|crayon|crayola|crayola crayons
+Stamp set|stamps|stamp kit|stamper set
+Sticker by numbers|paint by numbers|paint by number
+Scratch art|scratch paper art
+Snow cone maker|snoopy sno cone machine|sno cone machine|snow cone machine
+Pottery wheel|toy pottery wheel|kids pottery wheel
+Spin Art|spin art machine|spin art kit
+Loom|weaving loom|potholder loom|knitting loom
+Lanyard|gimp|boondoggle|scoubidou|scoubidous
+Origami|origami paper|origami kit
+Bath bombs kit|slime kit toy
+# ---- baby and toddler toys
+Activity gym|play gym|baby gym|play mat|activity mat|playmat|baby play mat
+Jumperoo|baby bouncer|jolly jumper|baby jumper|exersaucer
+Busy board|activity board|busy boards
+Activity cube|activity centre|activity center|bead maze|wire bead maze
+Soft book|cloth book|crinkle book|baby book|bath book
+Stacking cups|nesting cups|stacking cup|stack cups
+Pop-up toy|pop up toy|pop up pals
+Squeaky toy|squeak toy|squeaky toys|squeaker
+Lovey|comforter toy|comfort toy|snuggle toy|security blanket toy
+Sensory ball|sensory balls|oball|o ball
+Baby Einstein toys|baby einstein
+Playskool|playskool toys
+Little Tikes|little tykes|little tikes toys
+Melissa and Doug|melissa & doug|melissa and doug toys
+LeapFrog|leap frog|leappad|leap pad|leapster
+VTech|v tech|vtech toys|vtech laptop|kidizoom
+Toniebox|tonie box|tonies|tonie
+Yoto|yoto player|yoto mini
+Water table|sand and water table|water play table
+Ball pit|ball pool|ballpit|ball pit balls
+Play tunnel|crawl tunnel|tunnel
+Rocking toy|rocker|baby rocker toy
+# ---- wheels, outdoor and water toys
+Trampoline|trampolines|mini trampoline
+Sandbox|sandpit|sand pit|sand box
+Bucket and spade|bucket and shovel|sand bucket|pail and shovel|beach bucket|sand pail|bucket & spade
+Beach ball|beachball|beach balls
+Pool float|pool floatie|floaties|inflatable|pool floats|rubber ring|inner tube
+Super Soaker|super soakers|supersoaker
+Sprinkler|sprinkler toy|splash pad
+Soccer ball|soccerball|football soccer
+Football|american football|nerf football|toy football
+Basketball|basket ball|mini basketball
+Baseball bat and ball|wiffle ball|whiffle ball|wiffle bat|t ball set|tee ball set|baseball|baseball and bat
+Tennis ball|tennis balls
+Ping pong|table tennis|ping pong set|ping pong paddles
+Tetherball|tether ball|swingball|swing ball
+Velcro catch|velcro ball game|scatch|catch game velcro
+Aerobie|aerobie ring|flying ring
+Vortex football|nerf vortex|vortex howler|howler football
+Foam ball|foam balls|sponge ball
+Space hopper|hoppity hop|hopper ball|bouncy hopper|hippity hop|kangaroo ball
+Pogo Ball|lolo ball toy
+Moon Shoes|moonshoes
+Heelys|heely|heelies|wheelie shoes|roller shoes
+RipStik|rip stick|ripstick|waveboard|caster board
+Go-kart|go kart|gokart|go cart|go-cart
+Balance board|wobble board
+Chinese jump rope|elastics|french skipping|chinese skipping
+Snow tube|snow tubes|inner tube sled
+Bug catcher|bug catching kit|butterfly net|bug net|bug box|bug jar
+Spy kit|spy set|spy gear|spy toys|invisible ink pen
+Metal detector|toy metal detector|kids metal detector
+Magnifying glass|magnifier
+Periscope|toy periscope
+Rock tumbler|rock polisher
+Crystal growing kit|crystal kit|grow your own crystals
+Volcano kit|volcano science kit
+Dig kit|fossil dig kit|dinosaur dig kit|excavation kit|gem dig kit
+Planetarium projector|star projector|night sky projector
+Globe|toy globe|light up globe
+# ---- electronic toys and consoles
+Nintendo Switch|switch|nintendo switch 2|switch 2|nintendo switch lite
+PlayStation|ps5|ps4|playstation 5|play station|ps2|playstation 4
+Xbox|xbox one|xbox 360|xbox series x|x box
+Wii|nintendo wii|wii u
+Game console|video game console|games console|console|video games|video game|videogames
+Tablet|ipad|kids tablet|amazon fire tablet|kindle fire|fire tablet
+VR headset|virtual reality headset|oculus|meta quest|vr
+Laser tag|lazer tag|laser tag guns|laser tag set
+Karaoke machine|karaoke|toy microphone|karaoke microphone|microphone
+Toy guitar|guitar toy|kids guitar|ukulele|toy ukulele
+Recorder|toy recorder|tin whistle|penny whistle|whistle|slide whistle
+Maracas|maraca|shakers|egg shakers
+Talkboy|talk boy|talkgirl
+HitClips|hit clips
+Tiger Electronics handheld|tiger handheld|tiger electronic games|handheld game
+Atari|atari 2600
+Sega Genesis|sega|sega mega drive|mega drive
+Nintendo 64|n64|super nintendo|snes|nes|nintendo entertainment system|gamecube|nintendo
+PSP|playstation portable|ps vita
+Pixel Chix|pixel chicks
+Bop It Extreme|bop it xt
+Hot Wheels AI|anki overdrive|anki drive
+Osmo|osmo kit
+Cubetto|code a pillar|code-a-pillar|coding robot|botley|bee bot|beebot
+Night light projector toy|glow in the dark stars|glow stars
+# ---- toy-aisle games
+Jenga|jenga blocks|jenga tower|jinga
+Connect 4|connect four|connect4
+Hungry Hungry Hippos|hungry hippos|hungry hungry hippo|hungry hippo
+KerPlunk|ker plunk|kerplunk game
+Buckaroo|buckaroo game|bucking bronco game
+Perfection|perfection game
+Don't Break the Ice|dont break the ice
+Crocodile Dentist|croc dentist|crocodile dentist game
+Pop the Pig|pop the pig game
+Elefun|elefun game|elephun
+Let's Go Fishin'|lets go fishin|lets go fishing|fishing game|magnetic fishing game
+Battleship|battleships|battle ship
+Guess Who?|guess who|guess who game
+Trouble|trouble game|pop o matic trouble|frustration
+Uno|uno cards|uno card game
+Monopoly|monopoly game|monopoly junior
+Candy Land|candyland
+Checkers|draughts|checkers set|checker board
+Tic-tac-toe set|tic tac toe|noughts and crosses|tic tac toe game
+Foosball|foosball table|table football|fussball table
+Air hockey|air hockey table|mini air hockey
+Pinball|toy pinball|pinball machine|mini pinball
+Lite Sprites
+Hedbanz|headbanz|head bands game
+Pie Face|pie face game
+Bean bag toss|cornhole|bean bags|beanbag toss
+Ring toss|ring toss game|quoits|hoopla
+Bowling set|toy bowling set|skittles|toy bowling|bowling pins
+Dart board|magnetic darts|velcro darts|magnetic dart board
+Mr. Mouth|mr mouth game
+Toss Across|toss across game
+Lite Brite Mini
+
+[drop]
+# ---- a puppet is not a doll: it comes back above as its own answer
+doll|puppet
+# ---- wrong spellings on data answers
+roly-poly toy|kelly
+roly-poly toy|tumbler
+tazos|caps
+# ---- the same toy twice: these come back above as spellings of the answer the list already has
+toy block
+stuffed toy
+plush toys
+soft toys
+wooden blocks
+barbie dolls
+skipping rope
+model car
+race cars
+lego set
+robot toy
+toy dinosaur
+electric train
+model trains
+china doll
+cloth dolls
+jackstones
+nutcracker doll
+playground slide
+toy tractors
+# ---- umbrella words and things that are not toys
+plastic toys
+playthings
+novelty item
+educational toy
+electronic toys
+mechanical toys
+smart toy
+connected toys
+entertainment robot
+optical toys
+paper toys
+toy weapons
+practical joke device
+goodie bag
+toy vehicles
+wooden toy
+love tester
+rom the space knight
+labyrinth
+wendy house
+
+[show]
+rolling ball sculpture|Marble run
+milk caps|Pogs
+hydrophobic sand|Magic sand
+tin-can telephone|Tin can telephone

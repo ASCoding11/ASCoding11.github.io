@@ -1,0 +1,326 @@
+list: medics
+# Curated answers for the list "medics" (bank file l-medics.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   449 | Name a kind of doctor or other medical job
+# What counts: any job in looking after health: doctors by specialty, surgeons, dentistry, eyes and ears, nursing,
+# ambulance and emergency, therapy and rehab, mental health, the lab and scanning rooms, the pharmacy, the
+# people who keep a ward running, animal medicine, and a few real jobs from history. The hand-written list takes
+# chiropractors, osteopaths and acupuncturists, so the other alternative practitioners people name are in too.
+# Then: node tools/curate.js check medics
+
+[said]
+# Most said first: who you see when you are ill, then the famous specialties, then the rest of the hospital.
+doctor
+nurse
+surgeon
+--- 3
+dentist
+pediatrician
+paramedic
+vet
+pharmacist
+dermatologist
+cardiologist
+--- 10
+psychiatrist
+optician
+psychologist
+therapist
+neurologist
+orthodontist
+neurosurgeon
+physiotherapist
+radiologist
+oncologist
+gynecologist
+midwife
+plastic surgeon
+heart surgeon
+orthopedic surgeon
+ent
+emergency doctor
+ophthalmologist
+dietitian
+dental hygienist
+--- 30
+# Past here an answer scores 70: jobs most people have met or heard of, but few name first.
+speech therapist
+urologist
+allergist
+endocrinologist
+gastroenterologist
+pulmonologist
+pathologist
+nurse practitioner
+school nurse
+carer
+medic
+lab technician
+radiographer
+occupational therapist
+physician assistant
+first aider
+nephrologist
+rheumatologist
+hematologist
+audiologist
+sports doctor
+trauma surgeon
+oral surgeon
+psychotherapist
+resident
+nursing assistant
+medical assistant
+medical receptionist
+ambulance driver
+social worker
+massage therapist
+sonographer
+osteopath
+dental assistant
+vet nurse
+general surgeon
+medical researcher
+pharmacy technician
+orderly
+geriatrician
+virologist
+hospital administrator
+infectious disease doctor
+
+[lure]
+# The job titles people enjoy knowing.
+anesthesiologist
+phlebotomist
+coroner
+epidemiologist
+podiatrist
+chiropractor
+acupuncturist
+
+[gem]
+# A perfusionist runs the heart-lung machine during open-heart surgery. A flight surgeon is the doctor for pilots
+# and astronauts and does no flying surgery at all. Plague doctors (the beaked mask) and barber surgeons were
+# real paid jobs for centuries. A prosthetist makes and fits artificial limbs.
+perfusionist
+flight surgeon
+plague doctor
+barber surgeon
+prosthetist
+toxicologist
+neonatologist
+scrub nurse
+
+[deep]
+
+[add]
+# ---- more spellings for jobs the list already has
+doctor|doc|medical doctor|md|primary care physician|primary care doctor|personal physician|family practitioner|general doctor|dr|medical practitioner|primary care provider|pcp
+dentist|dental surgeon|tooth doctor|dental practitioner|teeth doctor|general dentist
+surgeon|surgical doctor|surgeons
+nurse|registered nurse|rn|staff nurse|nurses|ward nurse|hospital nurse
+pediatrician|baby doctor|child doctor|pediatric doctor|pediatritian|pediatrition|pediatrics doctor
+optician|dispensing optician|eye test person|optomitrist
+cardiologist|cardiology doctor|heart specialist|cardiolgist
+dermatologist|skin specialist|dermatoligist|dermotologist
+vet|vetinarian|vetrinarian|veterinarians|pet doctor|vetenarian
+pharmacist|druggist|apothecary|dispensing chemist|pharmasist|hospital pharmacist
+paramedic|emergency medical technician|ambulance crew|ambulance worker|paramedics|ambulance medic|emts|ambulance paramedic
+psychiatrist|psychiatric doctor|child psychiatrist|pyschiatrist
+psychologist|clinical psychologist|child psychologist|pyschologist|school psychologist
+orthodontist|braces doctor|braces dentist|orthodontic dentist
+neurologist|brain doctor|nerve doctor|neuroligist
+midwife|nurse midwife|midwives|certified nurse midwife
+physiotherapist|physical therapy|pt|physiotherapy|rehab therapist|physiotherepist
+chiropractor|chiro|back cracker|chiropracter
+radiologist|xray doctor|x ray doctor
+anesthesiologist|anesthesiology|anaesthesiologist|anesthesia doctor|gas man|anastesiologist|anesteciologist
+oncologist|cancer specialist|oncology doctor
+orthopedic surgeon|orthopedic doctor|orthopaedic doctor|orthopedic|orthopedics|joint surgeon|bone surgeon|bone specialist
+ophthalmologist|eye surgeon|eye specialist|opthalmologist|opthamologist|ophthamologist
+ent|ear doctor|nose doctor|throat doctor|ent surgeon|ent specialist|ear nose throat doctor|ear nose and throat
+gynecologist|obstetrician gynecologist|ob|baby delivery doctor|delivery doctor|gynocologist|gynacologist|ob gyn doctor
+neurosurgeon|neurological surgeon|brain and spine surgeon
+heart surgeon|open heart surgeon|cardiac surgery
+plastic surgeon|cosmetic surgeon|reconstructive surgeon|plastics
+podiatrist|foot specialist|podiatry
+therapist|counsellors|counselors|mental health counselor|talk therapist|mental health therapist
+dietitian|dietition|registered dietitian|nutrition specialist
+dental hygienist|dental hygenist|tooth cleaner|teeth cleaner
+speech therapist|speech language pathologist|slp|speech and language pathologist|speech pathology
+urologist|urology doctor
+allergist|allergy doctor|allergy specialist
+endocrinologist|hormone doctor|hormone specialist|gland doctor|endocronologist
+gastroenterologist|stomach doctor|gut doctor|digestive doctor|gastroentrologist|gastrointerologist
+pulmonologist|lung specialist|chest doctor|pulmonoligist
+nephrologist|kidney specialist|renal doctor|renal physician
+rheumatologist|arthritis doctor|joint doctor|rhuematologist
+hematologist|blood specialist
+pathologist|histopathologist|clinical pathologist
+coroner|medical examiners|county coroner
+geriatrician|elderly care doctor|old age doctor|doctor for the elderly|geriatric doctor|geriatrics
+audiologist|hearing doctor|hearing specialist|hearing test person
+occupational therapist|ot
+oral surgeon|oral and maxillofacial surgeon|maxillofacial surgeon|jaw surgeon
+epidemiologist|disease detective|epidemologist
+virologist|virus scientist
+radiographer|xray technician|x ray tech|radiologic technologist|rad tech|radiology technician|xray tech|radiologic technician
+sonographer|ultrasound tech|ultrasonographer|ultrasound technologist|ultrasound person
+phlebotomist|blood taker|blood drawer|phlebotomy technician|flebotomist|blood draw nurse
+lab technician|lab tech|medical laboratory scientist|medical lab technician|laboratory technician|medical technologist|lab scientist|medical laboratory technician
+emergency doctor|a and e doctor|casualty doctor|emergency room doctor|er doc|ed doctor|emergency medicine
+sports doctor|team doctor|team physician|sports physician|sports medicine physician
+osteopath|osteopathic doctor|doctor of osteopathy|osteopathic physician
+acupuncturist|acupuncture practitioner
+trauma surgeon|traumatologist surgeon|trauma doctor
+nurse practitioner|np|advanced nurse practitioner|advanced practice nurse
+school nurse|school nurses|nurse at school
+carer|home health aide|home carer|care worker|carers|personal care aide|home care aide|support worker|care home worker|caretaker
+first aider|first aid officer|first aid responder
+medic|field medic|corpsman|navy corpsman|hospital corpsman|battlefield medic
+neonatologist|newborn doctor|nicu doctor|neonatal doctor
+endodontist|root canal specialist|root canal dentist
+periodontist|gum specialist|gum dentist|gum doctor
+intensivist|icu doctor|intensive care doctor|critical care doctor|critical care physician
+hospitalist|hospital doctor|hospital physician
+internist|internal medicine doctor|internal medicine physician
+vascular surgeon|vein surgeon|vein doctor
+transplant surgeon|organ transplant surgeon
+physician assistant|pa|physician associate|physicians assistant
+health visitor|health visitors
+toxicologist|poison specialist|poison expert
+geneticist|clinical geneticist|medical geneticist|genetics doctor
+infectious disease doctor|infectious disease physician|infectious disease specialist|infectious diseases doctor|id doctor
+hepatologist|liver doctor|liver specialist
+psychotherapist|psychoanalyst|analyst
+orthoptist|eye movement specialist
+prosthetist|prosthetics maker|prosthetic technician|artificial limb maker|prosthetist orthotist|limb fitter
+perfusionist|heart lung machine operator|cardiac perfusionist|bypass machine operator
+physiatrist|rehabilitation doctor|rehab doctor|physical medicine doctor
+radiation oncologist|radiotherapy doctor|clinical oncologist
+forensic pathologist|autopsy doctor|forensic pathologists
+barber surgeon|barber surgeons
+# ---- doctors and specialists
+Resident|junior doctor|medical resident|intern|house officer|foundation doctor|resident doctor|medical intern|trainee doctor|registrar|house doctor
+Consultant|attending|attending physician|attending doctor|consultant doctor|senior doctor|specialist|medical specialist|medical consultant
+Medical director|chief medical officer|chief of medicine|chief of staff|head doctor|chief physician|chief doctor
+Surgeon general
+Locum|locum doctor|locum tenens|stand in doctor
+Sleep doctor|sleep specialist|somnologist|sleep medicine doctor
+Pain specialist|pain management doctor|pain doctor|pain medicine doctor
+Palliative care doctor|hospice doctor|palliative doctor|end of life doctor
+Fertility doctor|fertility specialist|reproductive endocrinologist|ivf doctor
+Perinatologist|maternal fetal medicine doctor|high risk pregnancy doctor
+Proctologist
+Diabetologist|diabetes doctor|diabetes specialist
+Nuclear medicine physician|nuclear medicine doctor
+Interventional radiologist
+Cardiac electrophysiologist|electrophysiologist|heart rhythm doctor
+Tropical medicine doctor|tropical disease specialist|tropical medicine specialist
+Medical microbiologist|microbiologist|bacteriologist
+Ship's doctor|ship doctor|ships surgeon|cruise ship doctor|ships doctor
+aviation medical examiner|aviation doctor|astronaut doctor|flight doctor|pilots doctor
+Ringside doctor|ringside physician|fight doctor
+Prison doctor|jail doctor
+Country doctor|rural doctor|village doctor|bush doctor
+Plague doctor|plague doctors
+# ---- surgeons
+General surgeon|general surgery
+Thoracic surgeon|chest surgeon|lung surgeon
+Colorectal surgeon|bowel surgeon
+Bariatric surgeon|weight loss surgeon
+Hand surgeon
+Spine surgeon|spinal surgeon|back surgeon
+Surgical oncologist|cancer surgeon
+Eye laser surgeon|lasik surgeon|laser eye surgeon
+# ---- dentistry
+Dental assistant|dental nurse|dentists assistant|dental nurses
+Dental technician|dental lab technician|denture maker|denturist|dental technologist
+Prosthodontist|crown and denture dentist
+Pediatric dentist|kids dentist|childrens dentist|pedodontist|paediatric dentist
+Forensic dentist|forensic odontologist
+# ---- nursing
+Scrub nurse|theatre nurse|surgical nurse|operating room nurse|or nurse|theater nurse
+Triage nurse|er nurse|emergency nurse|emergency room nurse|a and e nurse
+ICU nurse|critical care nurse|intensive care nurse
+Nurse anesthetist|crna|nurse anaesthetist
+Pediatric nurse|childrens nurse|paediatric nurse|kids nurse
+Neonatal nurse|nicu nurse|baby nurse|nursery nurse
+District nurse|community nurse|visiting nurse|home health nurse|home nurse
+Head nurse|matron|charge nurse|nurse manager|ward sister|sister|chief nurse|director of nursing
+Nursing assistant|cna|nurse aide|healthcare assistant|nursing aide|certified nursing assistant|nurses aide|health care assistant|hca|nursing auxiliary
+Licensed practical nurse|lpn|practical nurse|enrolled nurse|vocational nurse|lvn
+Mental health nurse|psychiatric nurse|psych nurse
+Travel nurse|agency nurse
+Flight nurse|air ambulance nurse
+Labor and delivery nurse|maternity nurse|delivery nurse|labour ward nurse
+Hospice nurse|palliative care nurse
+Practice nurse|clinic nurse|office nurse
+Public health nurse
+Diabetes educator|diabetes nurse
+Lactation consultant|breastfeeding consultant
+# ---- ambulance and emergency
+Ambulance driver|ambulance man|ambulance technician|ambulance person
+First responder|community first responder
+Emergency dispatcher|911 dispatcher|ambulance dispatcher|emergency call handler|911 operator|999 operator|emergency operator
+Flight paramedic|air ambulance paramedic|helicopter medic|air ambulance crew|flight medic
+# ---- therapy and rehab
+Respiratory therapist|breathing therapist|rt
+Massage therapist|masseuse|masseur|sports massage therapist
+Art therapist
+Music therapist
+Play therapist
+Behavioral therapist|behavior therapist|aba therapist|cognitive behavioral therapist|cbt therapist
+Family therapist|marriage counselor|couples therapist|marriage and family therapist
+School counselor|guidance counselor|school counsellor
+Social worker|medical social worker|hospital social worker
+Athletic trainer|sports therapist|sports trainer
+Exercise physiologist|kinesiologist
+Genetic counselor|genetic counsellor
+Orthotist|brace maker
+Hearing aid specialist|hearing aid dispenser|hearing aid audiologist
+Child life specialist|hospital play specialist
+Hypnotherapist
+Homeopath|homeopathic doctor
+Naturopath|naturopathic doctor
+# ---- lab, scans and machines
+Medical researcher|medical scientist|clinical researcher|research doctor|research scientist|clinical scientist
+Biomedical scientist|biomedical researcher
+Biomedical engineer|clinical engineer|medical device engineer|medical equipment technician
+Pharmacologist
+Medical physicist|radiation physicist
+Dosimetrist
+Cytologist|cytotechnologist
+MRI technician|mri technologist|mri tech|ct technician|ct technologist|scan technician
+EKG technician|ecg technician|cardiac technician|ekg tech|cardiographer|cardiac physiologist
+Dialysis technician|dialysis nurse|dialysis tech
+Surgical technologist|scrub tech|surgical tech|surgical technician|operating department practitioner|operating room technician
+Anesthesia technician|anaesthetic technician|anesthesia tech
+Cast technician|plaster technician|orthopedic technician|cast tech
+Radiation therapist|therapeutic radiographer|radiotherapist
+Autopsy technician|mortuary technician|morgue technician|mortuary assistant
+Transplant coordinator|organ donation coordinator
+# ---- pharmacy and the front desk
+Pharmacy technician|pharmacy assistant|pharmacy tech|dispenser|pharmacy dispenser
+Medical assistant|clinical assistant|doctors assistant
+Medical receptionist|doctors receptionist|medical secretary|ward clerk|receptionist|hospital receptionist|unit clerk
+Medical coder|medical biller|medical records clerk|health records clerk
+Medical scribe|medical transcriptionist
+Hospital administrator|hospital manager|hospital director|practice manager|healthcare administrator
+Orderly|hospital porter|porter|hospital orderly|patient transporter
+# ---- animals
+Vet nurse|veterinary nurse|vet tech|veterinary technician|vet assistant|veterinary assistant|vet technician
+
+[drop]
+# The same job the hand-written list already has (now a spelling, see [add]).
+clinical psychologist
+primary care physician
+personal physician
+infectious disease physician
+# Kept off a school site.
+venereologist
+
+[show]
+# The data files this under its civil title, the examiner who signs off a pilot's medical.
+aviation medical examiner|Flight surgeon
+ent|ENT doctor

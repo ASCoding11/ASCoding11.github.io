@@ -1,0 +1,425 @@
+list: proglangs
+# Curated answers for the list "proglangs" (bank file l-proglangs.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   274 | Name a programming language
+# The data already had 600 or so languages. This file ranks the ones people actually name, adds the well-known
+# ones the data missed (shells, query and shader languages, teaching and game languages, the joke languages),
+# and drops entries that are a framework, an app or an idea rather than a language. Markup and data formats
+# (HTML, CSS, JSON) were let in by the hand-written list, so their close relatives are let in too.
+# Then: node tools/curate.js check proglangs
+
+[said]
+# Most said first: what schools teach, then what job adverts ask for, then the famous old ones.
+python
+java
+javascript
+--- 3
+c plus plus
+html
+c
+c sharp
+scratch
+css
+sql
+--- 10
+swift
+ruby
+rust
+php
+typescript
+go
+kotlin
+lua
+r
+basic
+assembly
+matlab
+perl
+visual basic
+pascal
+bash
+dart
+scala
+objective c
+powershell
+--- 30
+# Past here an answer scores 70: languages plenty of people have heard of, but few say first.
+julia
+elixir
+erlang
+clojure
+f sharp
+ocaml
+prolog
+groovy
+zig
+delphi
+logo
+ada
+arduino
+xml
+json
+yaml
+markdown
+latex
+vba
+gdscript
+luau
+d
+scheme
+smalltalk
+solidity
+coffeescript
+nim
+crystal
+algol
+verilog
+machine code
+blockly
+processing
+mathematica
+actionscript
+applescript
+webassembly
+graphql
+batch
+qbasic
+microsoft small basic
+snap!
+labview
+racket
+elm
+forth
+apl
+sas
+carbon
+mojo
+vhdl
+abap
+tcl
+awk
+simula
+gnu octave
+turbo pascal
+common lisp
+game maker language
+unrealscript
+hack
+raku
+b
+tex
+makecode
+app inventor
+excel formulas
+zsh
+vbscript
+
+[lure]
+# The "bet nobody says this" picks: the joke languages everyone has read about, and the famous old-timers.
+lolcode
+whitespace
+malbolge
+haskell
+lisp
+cobol
+fortran
+
+[gem]
+# Real, and a small joy to remember: programs that are paintings, recipes, plays or film quotes, the grid you steer
+# around, the deliberately awful one, Konrad Zuse's 1940s design, and the language inside HyperCard.
+piet
+chef
+intercal
+befunge
+plankalkul
+shakespeare
+arnoldc
+hypertalk
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+python|python 3|python3|python 2|py|phyton|pyton
+javascript|java-script|javascipt|javscript|ecmascript|es6|vanilla js|vanilla javascript
+java|jave
+c plus plus|cplusplus|c plus plus language|see plus plus|c plusplus
+c sharp|c-sharp|see sharp|c hash
+c|ansi c|c99|c89
+html|html5|hypertext markup language|hyper text markup language|htlm
+css|css3|style sheets
+sql|structured query language|sequel|mysql|postgresql|sqlite|postgres
+swift|swiftui
+ruby|ruby on rails
+php|php 8
+go|go lang|google go
+rust|rustlang|rust lang
+typescript|typscript
+scratch|mit scratch|scratch 3|scratch blocks|scrach
+kotlin|kotlin language|kotlinlang|kotlen
+r|rstats|r stats
+matlab|mat lab
+perl|perl 5|perl script
+lua|lua script|luajit
+basic|basic language
+visual basic|vb|visual basic 6|vb6|vb net|visualbasic
+pascal|pascal language
+assembly|assembler|x86 assembly|arm assembly|mips assembly|x86|mips|assembly lang|6502 assembly|z80 assembly
+objective c|objective-c|obj c|objectivec
+julia|julia lang
+ocaml|objective caml|o caml
+prolog|swi prolog
+bash|shell script|shell scripting|bash script|sh|unix shell|bash scripting|shellscript
+powershell|power shell|pwsh
+groovy|apache groovy
+cobol|cobal
+fortran|fortan|fortran 77|fortran 90|formula translation
+lisp|lisp language
+haskell|haskel
+scala|scala 3
+dart|dart lang|flutter dart
+delphi|delphi language
+logo|logo language|turtle graphics|turtle logo
+ada|ada 95
+arduino|arduino language|arduino c|arduino code
+xml|extensible markup language
+json|javascript object notation
+yaml|yml
+markdown|md
+latex|la tex
+vba|excel vba|excel macros|macros
+gdscript|godot script|gd script|godot
+luau|roblox lua|roblox luau|roblox scripting
+solidity|solidity language
+verilog|verilog hdl
+algol|algol language
+smalltalk|small talk
+scheme|scheme language
+coffeescript|coffee script
+nim|nim lang
+zig|zig lang
+whitespace|white space
+lolcode|lol code
+sas|sas language
+labview|lab view|g language
+abap|sap abap
+d|d lang
+mathematica|wolfram alpha language
+processing|p5 js|p5js|p5
+game maker language|gml|gamemaker language|gamemaker|game maker
+gnu octave|octave language
+tex|plain tex
+raku|rakudo
+b|b language
+coq|rocq|rocq prover
+mumps|m language
+microsoft small basic|microsoft smallbasic
+qbasic|q basic|qb
+actionscript|action script|flash actionscript|as3
+unrealscript|unreal script
+ibm rpg|rpg iv|rpgle
+coldfusion markup language|coldfusion|cold fusion
+active server pages|asp net
+standard ml|sml nj language
+hack|hacklang|hack language
+blockly|blockly blocks
+# ---- everyday languages the data missed
+SCSS|sassy css
+Machine code|machine language|binary|binary code|ones and zeros|machine instructions
+AppleScript|apple script
+VBScript|vb script|visual basic script
+Batch|batch file|bat|cmd|batch script|windows batch|dos batch
+Zsh|z shell
+Fish|fish shell
+KornShell|ksh|korn shell
+Nushell|nu shell
+Less|less css
+GraphQL|graph ql
+WebAssembly|wasm|web assembly|wat
+AssemblyScript
+Excel formulas|excel formula|excel|spreadsheet formulas|excel functions|google sheets formulas
+TOML
+XHTML
+SVG|scalable vector graphics
+SGML
+PostScript|post script
+BBCode|bb code
+JSX|tsx
+J language|j programming language|j lang|jsoftware j
+Q|kdb q|q language|kdb
+C minus minus|cmm language
+C omega|comega|cw
+F star|fstar|f star language
+Caml|caml light
+ClojureScript|clojure script|cljs
+Jython
+JRuby
+IronPython
+MicroPython|circuitpython|micro python|circuit python
+# ---- newer languages
+Jai|jai language
+Hare|harelang
+Roc|roc lang
+Unison
+Bend
+Move|move language
+Vyper
+Cairo|cairo language
+Wren
+Janet
+Fennel
+MoonScript|moon script
+AngelScript|angel script
+MoonBit|moon bit
+ArkTS|ark ts
+C3|c3 language
+Starlark|skylark
+Pkl|pickle language
+CUE|cuelang
+Nix|nix language|nix expression language
+Dhall
+HCL|terraform|hashicorp configuration language|terraform language
+CMake|cmakelists
+Vale
+Grain
+Koka
+BQN
+Uiua
+Verse|verse language|fortnite verse|uefn verse
+Typst
+# ---- teaching and visual languages
+ScratchJr|scratch jr|scratch junior
+MakeCode|microsoft makecode|make code|microbit blocks|makecode blocks
+App Inventor|mit app inventor|appinventor
+Kodu|kodu game lab
+Hopscotch
+NXT-G|lego mindstorms|ev3 blocks|mindstorms|ev3
+Sonic Pi
+Blueprints|unreal blueprints|blueprint|blueprint visual scripting|unreal engine blueprints
+Max|max msp|maxmsp
+Pure Data|puredata|pd
+# ---- game and scripting languages
+Papyrus|skyrim papyrus
+QuakeC|quake c
+ZZT-OOP|zzt oop
+LSL|linden scripting language|second life script
+Ren'Py|renpy|ren py
+SourcePawn|source pawn
+SCUMM
+ZIL|zork implementation language
+VEX|houdini vex
+HolyC|holy c|templeos c
+AutoHotkey|ahk|auto hotkey|autohotkey script
+AutoIt|auto it
+HyperTalk|hyper talk|hypercard
+PeopleCode|people code
+PowerBuilder|powerscript|power builder
+dBase|dbase language|dbase iii
+Pick BASIC|pick|databasic
+Monkey C|monkeyc|garmin monkey c
+MOO|moo code|lambdamoo
+jq|jq language
+# ---- old and historic
+A-0|a-0 system|a0|a 0 system
+NELIAC
+GW-BASIC|gw basic|gwbasic
+QB64|qb 64
+Sinclair BASIC|zx spectrum basic|zx basic|spectrum basic
+OPS5
+Easytrieve
+METAFONT|meta font
+Troff|groff|nroff
+Newspeak
+LFE|lisp flavored erlang|lisp flavoured erlang
+Curry
+Datalog
+Isabelle|isabelle hol
+ACL2
+# ---- maths, science and hardware
+SPSS|spss syntax
+Maxima|macsyma
+Sage|sagemath|sage math
+Magma
+MiniZinc
+AMPL
+GAMS
+Promela
+Alloy
+PDDL
+CUDA
+HLSL|high level shader language|high level shading language
+WGSL|webgpu shading language
+OpenQASM|qasm
+Chisel
+SystemC
+OpenSCAD|open scad
+Csound
+Faust
+TidalCycles|tidal cycles|tidal
+DOT|graphviz|dot language|graphviz dot
+# ---- query and server languages
+SPARQL
+Cypher|neo4j cypher
+XQuery
+KQL|kusto|kusto query language
+DAX|data analysis expressions
+JSP|jakarta server pages|java server pages|javaserver pages
+# ---- joke and puzzle languages
+Shakespeare|shakespeare programming language|spl
+Ook!|ook|ook ook
+COW|cow language|moo language
+ArnoldC|arnold c|arnold schwarzenegger language
+Rockstar|rockstar language
+Emojicode|emoji code
+GolfScript|golf script
+FRACTRAN
+Pyth
+Jelly
+HQ9+|hq9 plus|hq9
+
+[drop]
+brainf
+# Not languages: a CERN analysis framework, a graphics API, a web framework, a spreadsheet, a grammar notation, a
+# database, two IDEs, a coding style, an agent toolkit, an app builder, a number-crunching library, an operating
+# system, a transaction monitor, and three entries that are only a general idea.
+root
+webgl
+svelte
+visicalc
+extended backus–naur form
+intersystems caché
+turbo c++
+project builder
+unobtrusive javascript
+java agent development framework
+windows app studio
+global arrays
+singularity
+cics
+algebraic semantics
+advice taker
+dialect
+pl
+paradox
+# Doubles of answers the list has under their usual name (the usual name keeps the spelling, see [add]).
+assembler
+apache groovy
+# Wrong spellings the data glued on: J is its own language, so are C-- and C omega, F* is not F sharp, Sass is
+# not SAS (but the game reads "sass" as "sas", so that one stays), ABC is not JSON, and a few stray names.
+javascript|j programming language
+c|c minus minus
+c|comega
+c sharp|microsoft java
+f sharp|fstar
+f sharp|f star
+json|abc
+json|abc programming language
+apl|address programming language
+beta|chhattisgarhi
+applesoft basic|badgear nt point break
+euphoria|robert craig
+logtalk|stackportal labs
+bsaspec|co owner
+
+[show]
+plankalkül|Plankalkül

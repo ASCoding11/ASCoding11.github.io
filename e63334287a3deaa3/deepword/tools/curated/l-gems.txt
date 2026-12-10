@@ -1,0 +1,479 @@
+list: gems
+# Curated answers for the list "gems" (bank file l-gems.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   268 | Name a gemstone
+# What counts: any stone or organic material cut or polished for jewellery - the gem species, their named
+# varieties and trade names, the organic gems (pearl, amber, coral, jet), the well-known look-alikes people wear
+# (cubic zirconia, moissanite, rhinestone), and a handful of the most famous single stones.
+# Then: node tools/curate.js check gems
+
+[said]
+# What people actually say, most said first: the big four, then the birthstones and the jewellery-shop names.
+diamond
+ruby
+emerald
+--- 3
+sapphire
+pearl
+amethyst
+opal
+topaz
+jade
+garnet
+--- 10
+turquoise
+aquamarine
+quartz
+crystal
+amber
+onyx
+moonstone
+lapis lazuli
+peridot
+citrine
+tanzanite
+obsidian
+tourmaline
+jasper
+agate
+zircon
+tigers eye
+coral
+cubic zirconia
+rhinestone
+--- 30
+# Past here an answer scores 70: stones most people have heard of, but few say first.
+spinel
+malachite
+sunstone
+jet
+hematite
+carnelian
+beryl
+kunzite
+labradorite
+fluorite
+fire opal
+chalcedony
+sardonyx
+pink diamond
+blue diamond
+black diamond
+black pearl
+mother of pearl
+smoky quartz
+pyrite
+iolite
+rhodonite
+amazonite
+aventurine
+sodalite
+jadeite
+star ruby
+pink sapphire
+yellow diamond
+white sapphire
+freshwater pearl
+moldavite
+serpentine
+hope diamond
+
+[lure]
+# The "clever" picks lots of people reach for.
+alexandrite
+moissanite
+painite
+black opal
+star sapphire
+bloodstone
+morganite
+cats eye
+
+[gem]
+# Real, findable, and a small joy to think of: the pink-orange sapphire, California's blue state gem, the
+# iridescent fossil shell from Alberta, the sea-blue stone of the Dominican Republic, the green garnet from East
+# Africa, the neon tourmaline from Brazil, apple-green chalcedony, and the gem first found already cut.
+padparadscha
+benitoite
+ammolite
+larimar
+tsavorite
+paraiba
+chrysoprase
+taaffeite
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+diamond|diamonds|white diamond|rough diamond|brilliant
+ruby|rubies|pigeon blood ruby|burmese ruby|rubie
+emerald|emeralds|green emerald|zambian emerald
+sapphire|sapphires|blue sapphire|ceylon sapphire|kashmir sapphire
+pearl|pearls|akoya pearl|south sea pearl|natural pearl|seed pearl
+amethyst|amethysts|purple amethyst
+opal|opals|white opal|precious opal|common opal|crystal opal|australian opal|ethiopian opal|welo opal
+topaz|blue topaz|london blue topaz|swiss blue topaz|sky blue topaz|white topaz|pink topaz|yellow topaz|golden topaz|mystic topaz
+jade|green jade|imperial jade|lavender jade
+garnet|garnets|red garnet|star garnet
+turquoise|sleeping beauty turquoise|persian turquoise|turquoise stone
+aquamarine|aquamarines
+amber|baltic amber|ambre
+onyx|black onyx
+peridot|peridots|olivine
+citrine|citrine quartz|yellow quartz
+tourmaline|pink tourmaline|green tourmaline|verdelite|chrome tourmaline
+moonstone|moon stone|peach moonstone|white moonstone|adularia
+crystal|rock crystal|clear quartz|crystals|quartz crystal|swarovski crystal|swarovski
+tigers eye|tiger s eye|tigerseye|golden tigers eye
+coral|red coral|black coral|precious coral|pink coral
+jet|whitby jet|black jet
+obsidian|black obsidian
+agate|agates
+jasper|jaspers
+zircon|blue zircon|white zircon|zircons
+cubic zirconia|cz|cubic zirconium|zirconia|cubic zircon
+rhinestone|rhinestones|diamante|paste
+spinel|red spinel|blue spinel|black spinel|balas ruby|cobalt spinel
+beryl|green beryl
+bloodstone|blood stone|heliotrope
+carnelian|carnelian agate
+sunstone|sun stone|oregon sunstone
+black opal|lightning ridge opal
+fire opal|mexican fire opal
+star sapphire|black star sapphire|star of india
+padparadscha|padparadsha|padparadscha saphire
+paraiba|paraiba tourmaline
+red beryl|bixbite|red emerald
+alexandrite|alexanderite
+tanzanite|tanzinite
+lapis lazuli|lapis lazuly|lapiz
+malachite|malakite
+hematite|haematite
+labradorite|spectrolite
+iolite|cordierite|water sapphire
+kunzite|pink kunzite
+cat's eye|cats eye|cat eye
+heliodor|golden beryl|yellow beryl
+carbonado|black diamond|black diamonds
+brown diamond|chocolate diamond|champagne diamond|cognac diamond
+colored diamond|coloured diamond|fancy diamond|fancy coloured diamond|fancy colored diamond
+tahitian pearl|black pearl|black pearls
+freshwater pearl|freshwater pearls
+cultured pearl|cultured pearls
+nephrite|nephrite jade|pounamu|greenstone
+moissanite|moisanite
+fluorite|fluorspar|rainbow fluorite
+apatite|blue apatite
+kyanite|blue kyanite
+zircon|jargoon
+blue john|blue john stone|derbyshire spar
+# ---- diamonds and the famous single stones
+Yellow diamond|canary diamond|yellow diamonds
+Green diamond
+Lab grown diamond|synthetic diamond|lab diamond|lab created diamond|man made diamond
+Salt and pepper diamond
+Hope Diamond|the hope diamond
+Koh-i-Noor|kohinoor|koh i noor|koh i noor diamond|kohinoor diamond
+Cullinan Diamond|cullinan|star of africa|great star of africa
+Black Prince's Ruby|black princes ruby|black prince ruby
+# ---- corundum and beryl
+Star ruby
+Pink sapphire
+Yellow sapphire
+White sapphire
+Green sapphire
+Purple sapphire
+Colour change sapphire|color change sapphire
+Montana sapphire
+Corundum
+Goshenite|white beryl|colourless beryl
+Maxixe|maxixe beryl
+# ---- quartz
+# Rose quartz is already a spelling of quartz in prompts.js, so it scores as quartz.
+quartz|pink quartz
+Smoky quartz|smokey quartz|smoky topaz|cairngorm|morion
+Ametrine|trystine|bolivianite
+Prasiolite|green amethyst|green quartz
+Rutilated quartz|rutile quartz|venus hair stone|golden rutilated quartz
+Tourmalinated quartz|tourmaline quartz
+Milky quartz|snow quartz|white quartz
+Strawberry quartz
+Lemon quartz
+Blue quartz
+Phantom quartz
+Aventurine|green aventurine|adventurine
+Herkimer diamond|herkimer
+Druzy|drusy|druse
+Hawks eye|hawk s eye|blue tigers eye|falcons eye
+Pietersite
+# ---- chalcedony, agate and jasper
+Chrysoprase|chrysophrase
+Sard
+Prase
+Blue chalcedony
+Fire agate
+Dendritic agate
+Botswana agate
+Crazy lace agate
+Banded agate
+Turritella agate
+Montana agate
+Petrified wood|fossil wood|agatized wood
+Fossil coral|agatized coral|petoskey stone
+Gem silica|chrysocolla chalcedony
+Red jasper
+Picture jasper
+Ocean jasper
+Mookaite|mookaite jasper
+Leopard skin jasper|leopard jasper
+Dalmatian jasper|dalmatian stone
+Bumblebee jasper
+Kambaba jasper
+Poppy jasper
+Zebra jasper|zebra stone
+Brecciated jasper
+# ---- opal
+Boulder opal
+Matrix opal
+Hyalite|hyalite opal
+Pink opal
+Blue opal|peruvian opal
+# ---- garnet
+Almandine|almandine garnet|almandite
+Pyrope|pyrope garnet
+Spessartine|spessartite|mandarin garnet|spessartine garnet
+Grossular|grossular garnet|grossularite
+Hessonite|cinnamon stone|hessonite garnet
+Andradite|andradite garnet
+Uvarovite
+Malaya garnet|malaia garnet
+Mali garnet
+Colour change garnet|color change garnet
+Melanite
+# ---- tourmaline, feldspar, spodumene and zoisite
+Rubellite|red tourmaline
+Indicolite|blue tourmaline|indigolite
+Watermelon tourmaline
+Schorl|black tourmaline
+Dravite|brown tourmaline
+Elbaite
+Amazonite|amazon stone
+Rainbow moonstone
+Orthoclase
+Andesine
+Hiddenite
+Spodumene
+Thulite
+Anyolite|ruby zoisite|ruby in zoisite
+Zoisite
+Imperial topaz|precious topaz
+Jacinth|hyacinth
+Jadeite|jadeite jade
+Bowenite
+# ---- opaque and ornamental stones
+Larimar|larimar stone|dolphin stone
+Sodalite
+Azurite
+Azurmalachite|azurite malachite
+Chrysocolla
+Howlite|white howlite
+Variscite
+Rhodochrosite|inca rose
+Rhodonite
+Sugilite
+Charoite
+Seraphinite
+Lepidolite
+Unakite
+Serpentine
+Pyrite|fools gold|marcasite
+Snowflake obsidian
+Mahogany obsidian
+Rainbow obsidian
+Apache tears|apache tear
+Moldavite
+Tektite
+Libyan desert glass
+Shungite
+Nuummite
+Turquenite
+Lazulite
+Dumortierite
+Eudialyte
+Tugtupite
+Hackmanite
+Hauyne|hauynite
+Vesuvianite|idocrase
+Epidote
+Staurolite|fairy stone|fairy cross
+Chiastolite|cross stone
+Sillimanite|fibrolite
+Verdite
+Soapstone
+Alabaster
+Marble
+Connemara marble
+Thunderegg|thunder egg
+Geode
+# ---- collectors' stones
+Sphene|titanite
+Diopside|chrome diopside|star diopside|russian diopside
+Enstatite
+Kornerupine
+Sinhalite
+Scapolite
+Danburite
+Phenakite|phenacite
+Euclase
+Axinite
+Musgravite
+Grandidierite
+Jeremejevite
+Serendibite
+Poudretteite
+Pezzottaite
+Zultanite|diaspore|csarite
+Prehnite
+Smithsonite
+Hemimorphite
+Dioptase
+Cuprite
+Sphalerite
+Rutile
+Cassiterite
+Scheelite
+Calcite
+Aragonite
+Celestite|celestine
+Amblygonite
+Brazilianite
+Petalite
+Pollucite
+Clinohumite
+Chondrodite
+Tremolite
+Datolite
+Ekanite
+Kyawthuite
+Cavansite
+Crocoite
+Vanadinite
+Wulfenite
+Rhodizite
+Triphylite
+Montebrasite
+# ---- organic gems
+Mother of pearl|nacre
+Abalone|abalone shell|paua|paua shell
+Conch pearl
+Keshi pearl
+Copal
+# ---- look-alikes people wear
+Goldstone|aventurine glass
+Synthetic ruby|lab ruby|lab created ruby
+Synthetic sapphire|lab sapphire|lab created sapphire
+Strontium titanate|fabulite
+# ---- more varieties and trade names
+Parti sapphire|teal sapphire|bicolour sapphire|bi colour sapphire
+Trapiche ruby|trapiche sapphire
+Mutton fat jade|white jade|hetian jade
+Olmec blue jade|blue jade|guatemalan jade
+Chloromelanite|black jade
+Hydrogrossular|transvaal jade|hydrogrossular garnet
+Williamsite
+Harlequin opal
+Yowah nut|yowah opal
+Opalized wood|opalised wood|opalized fossil|wood opal
+Peanut wood
+Dinosaur bone|gembone|agatized dinosaur bone|fossilized dinosaur bone|dino bone
+Ammonite|ammonite fossil
+Meteorite|gibeon meteorite|pallasite
+Melo pearl
+Abalone pearl
+Biwa pearl
+Golden pearl|golden south sea pearl|gold pearl
+Blue amber|dominican amber
+Burmite|burmese amber
+Bog oak
+Tagua nut|vegetable ivory
+Blue coral
+Operculum|shiva eye|cats eye shell
+Sheen obsidian|gold sheen obsidian|silver sheen obsidian
+Fire obsidian
+Mint garnet|merelani mint garnet
+Topazolite
+Rainbow garnet|iridescent andradite
+Liddicoatite
+Achroite|colourless tourmaline|colorless tourmaline
+Canary tourmaline
+Ceylonite|pleonaste
+Girasol|girasol quartz
+Lodolite|garden quartz
+Spirit quartz|cactus quartz
+Hematoid quartz|fire quartz|harlequin quartz
+Iris quartz|rainbow quartz
+Lemurian quartz|lemurian seed crystal
+Aura quartz|aqua aura|angel aura quartz
+Laguna agate
+Plume agate
+Iris agate
+Eye agate
+Tree agate
+Snakeskin agate
+Bruneau jasper
+Morrisonite
+Imperial jasper
+Polychrome jasper
+Yellow jasper
+Dragon blood jasper|dragon s blood jasper|dragon stone
+Fancy jasper
+Kiwi jasper|sesame jasper
+Picasso jasper|picasso marble
+Rainforest jasper|rainforest rhyolite|rhyolite
+Tiger iron
+Ellensburg Blue|ellensburg blue agate
+Sonora sunrise|sonora sunset
+White buffalo|white buffalo turquoise|white buffalo stone
+K2 stone|k2 jasper|k2 granite
+Septarian|septarian nodule
+Tiffany stone|bertrandite|opal fluorite
+Ruby in fuchsite
+Fuchsite
+Mariposite
+Astrophyllite
+Arfvedsonite
+Larvikite|blue pearl granite
+Bronzite
+Hypersthene
+Violane
+Pyroxmangite
+Cancrinite
+Cerussite
+Cobaltocalcite|cobalto calcite|pink cobalt calcite
+Gahnite
+Gaspeite
+Hambergite
+Magnesite|lemon chrysoprase|citron chrysoprase
+Oligoclase
+Bytownite
+Peristerite
+Sanidine
+Microcline
+Phosphophyllite
+Purpurite
+Sapphirine
+Shattuckite
+Stichtite
+Thomsonite
+Ulexite|tv stone|television stone
+Willemite
+Zincite
+Ajoite
+Chrome chalcedony|mtorolite
+
+[drop]
+# A way of cutting a stone, not a stone.
+rose cut
+
+[show]

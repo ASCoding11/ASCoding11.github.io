@@ -1,5 +1,154 @@
 list: languages
+# Curated answers for the list "languages" (bank file l-languages.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   34 | Name a language   (no filter)
+#   35 | Name a language spoken in Europe   (a hand-written list of names, its own file)
+#   36 | Name a language spoken in Asia   (a hand-written list of names, its own file)
+#   408 | Name a language that ends in AN   (filter an$, its own file)
+#
+# The data already holds about 4,700 languages, living, dead and made-up, so nothing is bulk-added: only the ones
+# a player might type that it missed. [said] is what a class of 100 would bring up, most said first: the school
+# languages, then the big world languages, then the ones a class reaches late. Every language nobody ranks is deep.
+
+[said]
+spanish
+english
+french
+--- 3
+chinese
+german
+japanese
+italian
+russian
+arabic
+korean
+--- 10
+portuguese
+hindi
+latin
+greek
+sign language
+dutch
+hebrew
+swedish
+polish
+vietnamese
+tagalog
+cantonese
+turkish
+thai
+irish
+swahili
+norwegian
+danish
+finnish
+urdu
+--- 30
+bengali
+punjabi
+farsi
+ukrainian
+welsh
+icelandic
+hungarian
+czech
+romanian
+indonesian
+tamil
+gujarati
+zulu
+afrikaans
+hawaiian
+navajo
+cherokee
+scottish gaelic
+sanskrit
+ancient greek
+aramaic
+egyptian
+old english
+yiddish
+haitian creole
+jamaican patois
+malay
+croatian
+serbian
+bosnian
+bulgarian
+albanian
+slovak
+slovenian
+lithuanian
+latvian
+estonian
+georgian
+armenian
+telugu
+marathi
+nepali
+burmese
+khmer
+lao
+mongolian
+tibetan
+catalan
+basque
+maori
+samoan
+amharic
+somali
+yoruba
+igbo
+hausa
+xhosa
+quechua
+hmong
+pashto
+kurdish
+
+[lure]
+# The made-up languages of films and games, the playground code, and the language invented to unite the world:
+# the clever picks lots of people reach for.
+klingon
+elvish
+dothraki
+pig latin
+simlish
+esperanto
+# A code and a writing system, not languages, but written into the game's own list: the clever wrong picks.
+morse code
+braille
+
+[gem]
+# Real languages a few players will know: the language of Japan's first people, the Amazon language with no number
+# words, the click language of Namibia, the tiny made-up language with about 120 words, the Celtic languages
+# brought back in Cornwall and on the Isle of Man, the Caucasus language with more than 80 consonants (its last
+# speaker died in 1992), and the whistled Spanish of La Gomera.
+ainu
+piraha
+khoekhoe
+toki pona
+cornish
+manx
+ubykh
+Silbo Gomero
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Classical Arabic
+# Real languages and varieties the data missed, and spellings players type for ones it has.
+Flemish
+Ulster Scots
+Singlish
+valyrian|high valyrian
+Silbo Gomero|silbo
+haitian creole|creole
+old norse|norse
+louisiana french|cajun french|cajun
+
+[drop]
+# A set of picture symbols, not a language.
+blissymbols
+# Afrikaans is one language of Africa, not "African": these spellings also let it through "ends in AN".
+afrikaans|african
+afrikaans|african language

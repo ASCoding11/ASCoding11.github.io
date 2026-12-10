@@ -1,0 +1,134 @@
+list: marsupials
+# Curated answers for the list "marsupials" (bank file l-marsupials.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   488 | Name a marsupial
+# The data already has the species, so this file ranks what people say, adds everyday and local names the data
+# missed (joey, glider, native cat, giant wombat ...) and leaves the long tail of species as the deep answers.
+# Then: node tools/curate.js check marsupials
+
+[said]
+# Most said first: the two everybody knows, the American one, then the rest of the Australian postcard.
+kangaroo
+koala
+opossum
+--- 3
+wombat
+wallaby
+tasmanian devil
+possum
+sugar glider
+quokka
+joey
+--- 10
+red kangaroo
+grey kangaroo
+ringtail possum
+glider
+rock wallaby
+common wombat
+hairy nosed wombat
+pygmy possum
+western grey kangaroo
+red necked wallaby
+swamp wallaby
+rat kangaroo
+marsupial mole
+marsupial mouse
+common opossum
+greater glider
+squirrel glider
+short tailed opossum
+macropod
+feathertail glider
+--- 30
+# Past here an answer scores 70.
+water opossum
+mouse opossum
+woolly opossum
+tiger quoll
+eastern quoll
+greater bilby
+long nosed bandicoot
+antilopine kangaroo
+agile wallaby
+common ringtail possum
+four eyed opossum
+hare wallaby
+striped possum
+
+[lure]
+# The "clever" picks lots of people reach for.
+thylacine
+numbat
+bilby
+quoll
+tree kangaroo
+bandicoot
+wallaroo
+
+[gem]
+# Real and findable: small hopping relatives of the kangaroo, the slow tree-climber of New Guinea, the tiny nectar
+# drinker, the one living South American "little mountain monkey", and two famous ice-age giants.
+pademelon
+potoroo
+bettong
+cuscus
+honey possum
+monito del monte
+diprotodon
+thylacoleo
+
+[deep]
+
+[add]
+# ---- everyday and local names for answers the list already has
+kangaroo|boomer|kanga|old man kangaroo
+red kangaroo|big red|red roo
+grey kangaroo|eastern grey
+western grey kangaroo|kangaroo island kangaroo
+tree kangaroo|tree roo
+opossum|american opossum|north american possum
+tasmanian devil|devil|tassie devil
+thylacine|marsupial wolf|tasmanian wolf tiger
+quoll|native cat|marsupial cat|dasyure
+bilby|easter bilby|rabbit bandicoot
+numbat|walpurti|marsupial anteater
+quokka|rottnest island quokka|rottnest quokka
+flying phalangers|glider|gliders|gliding possum|flying possum
+sugar glider|sugar bear|honey glider
+feathertail glider|pygmy glider|flying mouse
+cuscus|phalanger
+striped possum|triok
+honey possum|noolbenger
+western ringtail possum|ngwayir
+phascogale|wambenger
+swamp wallaby|black wallaby|black tailed wallaby
+toolache wallaby|toolache
+tasmanian pademelon|rufous wallaby|red bellied pademelon|rufous bellied pademelon
+bridled nail tail wallaby|flashjack
+banded hare wallaby|munning|mernine
+mountain brushtail possum|bobuck
+lemuroid ringtail possum|lemuroid possum
+shrew opossum|rat opossum|caenolestid
+monito del monte|colocolo|little mountain monkey|little monkey of the mountain
+short faced kangaroo|procoptodon|giant short faced kangaroo|giant kangaroo
+diprotodon|giant wombat
+# ---- answers the data missed
+Joey|joeys|baby kangaroo
+flier|flyer
+Marsupial mouse|marsupial mice
+Macropod|macropods
+Dasyurid|dasyurids
+Dorcopsis|forest wallaby
+Ningaui
+Slender opossum
+Gracile opossum
+Krefft's glider|kreffts glider
+Savanna glider|savannah glider
+Zygomaturus
+Palorchestes|marsupial tapir
+
+[drop]
+
+[show]
+flying phalangers|Glider

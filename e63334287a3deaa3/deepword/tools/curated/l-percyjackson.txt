@@ -1,0 +1,458 @@
+list: percyjackson
+# Curated answers for the list "percyjackson" (bank file l-percyjackson.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   567 | Name a character from the Percy Jackson books
+# The list had 79 names. It now covers the five original books, the Heroes of Olympus and Trials of Apollo series,
+# the short-story collections, the three later Percy and Nico books (The Chalice of the Gods, Wrath of the Triple
+# Goddess, The Sun and the Star, The Court of the Dead), the first Camp Half-Blood book (The Wild Zone, September
+# 2026), and the main people from the Magnus Chase and Kane Chronicles books, whose heroes the list already had
+# because they meet Percy and Annabeth in the crossover stories.
+# Then: node tools/curate.js check percyjackson
+
+[said]
+# Most said first: the trio, then the gods' big three, the camp and the first book's monsters.
+percy jackson
+annabeth chase
+grover underwood
+--- 3
+luke castellan
+poseidon
+zeus
+chiron
+nico di angelo
+hades
+thalia grace
+--- 10
+tyson
+clarisse la rue
+athena
+medusa
+kronos
+ares
+leo valdez
+jason grace
+piper mclean
+mr d
+sally jackson
+hermes
+the minotaur
+hazel levesque
+frank zhang
+apollo
+artemis
+rachel elizabeth dare
+bianca di angelo
+mrs dodds
+--- 30
+# Past here an answer scores 70: characters a reader knows, but few say first.
+aphrodite
+hephaestus
+hera
+demeter
+persephone
+calypso
+reyna
+coach hedge
+gabe ugliano
+charles beckendorf
+silena beauregard
+travis stoll
+connor stoll
+octavian
+will solace
+paul blofis
+gaea
+polyphemus
+circe
+daedalus
+pan
+atlas
+typhon
+the oracle
+auntie em
+meg mccaffrey
+nero
+magnus chase
+sadie kane
+carter kane
+cerberus
+charon
+juniper
+ethan nakamura
+echidna
+procrustes
+argus
+the furies
+the fates
+chimera
+
+[lure]
+# The picks that feel clever but that every fan makes: the pegasus, the hellhound, the bronze dragon, the friendly
+# Titan and his kitten, the goddess at the hearth, the Hunter who became stars and the bully from the field trip.
+blackjack
+mrs oleary
+festus
+bob the titan
+small bob
+hestia
+zoe nightshade
+nancy bobofit
+
+[gem]
+# Deep but gettable: the sea cow whose fate decides Olympus, the dragon on guard at the pine tree, the giant with
+# a hundred hands, the camp director who can never reach his food, the peach spirit in a nappy, the cabin leader
+# feuding with the Stolls, Leo's walking table and the hippocampus Tyson rides.
+bessie
+peleus
+briares
+tantalus
+peaches
+katie gardner
+buford
+rainbow
+
+[deep]
+
+[add]
+# ---- short names and spellings for answers the list has
+percy jackson|percy jacson|persy jackson|seaweed brain|perseus|peter johnson|percy jakson|kelp head|water boy
+annabeth chase|annabeth|anabeth|annabeth chase jackson|wise girl|annabeth chace|annabelle
+grover underwood|grover the satyr|g man|grover underwod
+luke castellan|luke castelan|luke castellen
+thalia grace|thalia daughter of zeus|pinecone face
+nico di angelo|nico de angelo|nico diangelo|ghost king|neeks|death breath
+clarisse la rue|clarisse larue|clarice|clarisse la roux
+tyson|tyson the cyclops
+chiron|mr brunner|kiron|chiron the centaur
+mr d|mr dionysus|dionysis|bacchus
+sally jackson|sally blofis|sally jackson blofis|percys mom
+gabe ugliano|gabriel ugliano
+rachel elizabeth dare|rachel dare|red|rachel elizabeth
+bianca di angelo|bianca de angelo
+zoe nightshade|zoe nightshade the hunter
+charles beckendorf|charlie beckendorf
+silena beauregard|selena beauregard|silena
+travis stoll|travis|the stolls|stoll brothers|the stoll brothers|travis and connor stoll
+connor stoll|connor|conner stoll
+ethan nakamura|ethan
+kronos|cronus|cronos|chronos|saturn|the titan lord
+jason grace|jason grace son of jupiter|sparky|superman
+piper mclean|piper mcclean|beauty queen
+leo valdez|leo valdes|repair boy|bad boy supreme|commander tool belt|supreme commander of the argo ii
+hazel levesque|hazel levesque daughter of pluto
+frank zhang|frank zang
+reyna|reyna ramirez arellano|praetor reyna|rara
+coach hedge|coach gleeson hedge|hedge|coach
+calypso|calipso
+festus|happy the dragon|festus the dragon
+mrs oleary|mrs o leary
+medusa|aunty m|madusa
+the minotaur|minotaur|pasiphaes son|asterion
+poseidon|posiedon|neptune|percys dad
+zeus|jupiter|lord zeus
+hades|pluto|lord hades
+athena|minerva|athena parthenos
+ares|mars|mars ultor
+hermes|mercury
+apollo|lester papadopoulos|lester|apolo|phoebus apollo
+artemis|diana|lady artemis
+hephaestus|vulcan|hephestus|hephaestos
+aphrodite|venus|afrodite
+hera|juno|queen hera|tia callida|june
+demeter|ceres
+persephone|proserpina
+mrs dodds|mrs dods|alecto the fury|mrs dodd
+will solace|will|will solice
+juniper|juniper the dryad
+argus|argus the security guard
+ella|ella the harpy
+paul blofis|paul|mr blofis|paul blowfish|blowfish
+gaea|gaia mother earth|mother earth|terra|dirt face|gea
+auntie em|aunty ems garden gnome emporium
+the oracle|oracle of delphi|the oracle of delphi|the mummy|delphi
+polyphemus|polyphemus the cyclops
+circe|c c|cc
+daedalus|deadalus|dedalus
+pan|pan god of the wild|the great god pan
+atlas|the general
+bob the titan|bob the janitor
+meg mccaffrey|meg mcaffrey|margaret mccaffrey
+nero|emperor nero|the beast
+magnus chase|magnus
+sadie kane|sadie
+carter kane|carter
+blitzen|blitz
+samirah al-abbas|sam al abbas|samirah|samira al abbas
+zia rashid|zia
+walt stone|walt
+octavian|octavius
+lupa|lupa the wolf
+hylla|queen hylla|hylla twice kill
+echidna|mother of monsters
+typhon|typhoon
+# ---- Percy Jackson and the Olympians
+Blackjack|black jack|blackjack the pegasus
+Hestia|vesta|lady hestia
+Nancy Bobofit|nancy
+Estelle Blofis|estelle|percys sister|percys baby sister
+Cerberus|cerebus|cerberous
+Charon|charon the ferryman|the ferryman
+The Furies|furies|the kindly ones|the three furies|kindly ones
+The Fates|fates|the three fates|three old ladies
+Chimera|the chimera|chimaera
+Maria di Angelo
+May Castellan|lukes mom
+Frederick Chase|dr chase|annabeths dad|professor chase
+Mrs Chase|annabeths stepmom|annabeths stepmother
+Bobby and Matthew Chase|bobby chase|matthew chase
+Tantalus|mr tantalus
+Blackbeard|edward teach|blackbeard the pirate
+The Gray Sisters|gray sisters|grey sisters|the grey sisters|tempest anger and wasp|the taxi sisters
+Scylla
+Charybdis
+The Sirens|sirens
+Matt Sloan|sloan
+Rainbow|rainbow the hippocampus
+Bessie|bessie the ophiotaurus|ophiotaurus|the ophiotaurus
+Dr Thorn|doctor thorn|the manticore|manticore|thorn
+Ladon|ladon the dragon
+The Hesperides|hesperides
+Phoebe|phoebe the hunter
+Talos
+The Nemean Lion|nemean lion
+Erymanthian Boar|the erymanthian boar
+Nereus|old man of the sea
+Briares|briareus|the hundred handed one|hundred handed one
+Kampe|kampê|campe
+Icarus
+Perdix
+King Minos|minos
+Pasiphae
+Ariadne
+Janus
+Geryon
+Eurytion
+Orthus|orthrus
+Antaeus
+Kelli|kelli the empousa
+Tammi
+The Sphinx|sphinx
+Leneus
+Silenus
+Maron
+Lee Fletcher
+Michael Yew
+Castor
+Pollux
+Katie Gardner
+Miranda Gardiner|miranda gardner
+Jake Mason
+Nyssa|nyssa barrera
+Harley
+Malcolm Pace|malcolm
+Drew Tanaka|drew
+Mitchell
+Lacy
+Butch|butch walker
+Clovis
+Lou Ellen|lou ellen blackstone
+Austin Lake|austin
+Kayla Knowles|kayla
+Sherman Yang|sherman
+Chris Rodriguez|chris
+Peleus|peleus the dragon
+Hyperion
+Krios|crius
+Oceanus
+Prometheus
+Morpheus
+Hecate
+Nemesis
+Iris|iris the rainbow goddess
+Hypnos|somnus
+Nike|victoria
+Hebe
+Tyche
+Rhea|queen rhea
+Amphitrite
+Triton
+George and Martha|george|martha
+Pegasus
+Thanatos|letus
+Uncle Ferdinand|ferdinand
+Lycaon
+Mr Nicoll
+Eddie|eddie the super
+Beryl Grace|thalias mom
+The Lotus Eaters|lotus eaters
+Hippocampi|hippocampus
+Agrius and Oreius|agrius|oreius|the bear twins
+Joe Bob|babycakes
+Marrow Sucker
+Skull Eater
+The Laistrygonians|laistrygonian giants|laistrygonians
+Colchis Bulls|bronze bulls|the colchis bulls
+The Party Ponies|party ponies
+Stymphalian Birds|the stymphalian birds
+Clazmonian Sow|the clazmonian sow|flying pig
+Telekhines|telkhines|the telekhines
+Hunters of Artemis|the hunters|hunters|the hunters of artemis
+Porkpie
+Guido
+Tisiphone
+Megaera
+Phobos
+Deimos
+Cacus
+Alabaster Torrington|alabaster
+Lamia
+Dr Claymore|howard claymore
+Halcyon Green|hal green|hal
+# ---- The Heroes of Olympus
+Mellie|mellie hedge
+Chuck Hedge|chuck|baby chuck
+Tristan McLean|pipers dad
+Esperanza Valdez|leos mom|esperanza
+Aeolus
+Boreas
+Khione|chione
+Zethes
+Calais|cal
+Medea
+King Midas|midas
+Lityerses|lit
+Enceladus
+Porphyrion
+Alcyoneus
+Ephialtes and Otis|ephialtes|otis
+Clytius
+Mimas
+Hippolytus
+Thoon
+Periboia
+Damasen
+Arachne
+Akhlys
+Nyx
+Tartarus
+Phineas
+Stheno
+Euryale
+Terminus
+Vitellius
+Dakota
+Gwen|gwendolyn
+Hannibal|hannibal the elephant
+Aurum and Argentum|aurum|argentum
+Scipio|skippy
+Arion|arion the horse
+Marie Levesque|queen marie|hazels mom
+Sammy Valdez|sammy
+Emily Zhang|franks mom
+Grandmother Zhang|franks grandmother|grandma zhang
+Bellona
+Otrera
+Kinzie
+Ma Gasket
+Narcissus
+Echo
+Chrysaor
+Hercules|heracles
+Achelous
+Tiberinus
+Rhea Silvia
+Aphros
+Bythos
+Kymopoleia|kym
+Keto
+Phorcys
+Sciron
+Cupid|eros
+Favonius|zephyros|zephyr
+Notus|auster
+Asclepius
+Orion
+Michael Kahale|mike kahale
+Leila
+Bryce Lawrence
+Kekrops
+Buford|buford the table
+Tempest|tempest the storm horse
+Fleecy
+Gale|gale the polecat
+Hecuba
+Don the Faun|don
+# ---- The Trials of Apollo and the Nico books
+Peaches|peaches the karpos
+Commodus|emperor commodus
+Caligula|emperor caligula
+Python
+Emmie|hemithea
+Josephine|jo
+Georgina
+Britomartis
+Agamethus
+Trophonius
+Crest
+Incitatus
+Helios
+Herophile|the erythraean sibyl|sibyl
+Aloe Vera
+Joshua
+Lavinia Asimov|lavinia
+Tarquin|tarquinius superbus
+Harpocrates
+Luguselwa|lu
+Paolo Montes|paolo
+Chiara Benvenuti|chiara
+Damien White|damien
+Billie Ng
+Cecil Markowitz|cecil
+Olujime|jamie
+Valentina Diaz
+Hunter Kowalski
+Screech-Bling|screech bling
+The Arrow of Dodona|arrow of dodona
+Styx|the river styx goddess
+Hyacinthus
+Daphne
+Epiales
+Gorgyra
+Menoetes
+Amphithemis
+Pirithous
+Quinoa
+Johan
+# ---- The Chalice of the Gods, Wrath of the Triple Goddess, The Wild Zone
+Ganymede
+Geras
+Elisson
+Eudora
+Nope|nope the hellhound
+Katie Kim
+# ---- Magnus Chase and the Kane Chronicles (the crossover families)
+Hearthstone|hearth
+Alex Fierro|alex
+Jack the Sword|jack|sumarbrander|sword of summer
+Halfborn Gunderson|halfborn
+Mallory Keen|mallory
+T.J.|thomas jefferson jr|tj
+Randolph Chase|uncle randolph|randolph
+Loki
+Thor
+Odin
+Amos Kane|uncle amos|amos
+Julius Kane
+Bast
+Anubis
+Horus
+Isis
+Set
+Setne
+Khufu|khufu the baboon
+Apophis
+
+[drop]
+
+[show]
+mr d|Mr. D (Dionysus)

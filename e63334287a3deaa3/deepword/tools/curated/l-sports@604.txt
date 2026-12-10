@@ -1,0 +1,67 @@
+prompt: 604 | Name a sport that starts with B
+# The big B sports first. Every sport on the list that starts with B counts without a line.
+
+[said]
+baseball
+basketball
+bowling
+--- 3
+boxing
+badminton
+biking
+bmx
+beach volleyball
+billiards
+bobsled
+--- 10
+bodybuilding
+ballet
+breakdancing
+bungee jumping
+bouldering
+biathlon
+bocce
+bodyboarding
+base jumping
+barrel racing
+bull riding
+broomball
+boccia
+baton twirling
+ballroom dancing
+bmx racing
+bowls
+beach soccer
+box lacrosse
+beach tennis
+--- 30
+bmx freestyle
+blind football
+beach handball
+beach rugby
+boules
+bronc riding
+bowhunting
+big air
+bodysurfing
+
+[lure]
+bossaball
+bog snorkelling
+basque pelota
+
+[deep]
+
+[gem]
+bandy
+buzkashi
+ball badminton
+beep baseball
+boomerang throwing
+bicycle polo
+big wave surfing
+barefoot water skiing
+
+[add]
+
+[drop]

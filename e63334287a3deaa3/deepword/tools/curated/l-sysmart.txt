@@ -1,0 +1,231 @@
+list: sysmart
+# Curated answers for the list "sysmart" (bank file l-sysmart.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   222 | Name a word that means SMART
+# SMART is mostly "clever", but it also means well dressed or posh (a smart suit, a smart hotel), brisk (a smart
+# pace), cheeky (don't get smart with me) and, as a verb, to sting (my eyes smart). Those senses come after the first.
+# The hand-written list accepts the word "smart" itself; it is ranked last on the said list so it never scores 90.
+# Then: node tools/curate.js check sysmart
+
+[said]
+# What a class writes first: clever, intelligent, bright, then the brain words, then the school words.
+clever
+intelligent
+bright
+--- 3
+brilliant
+wise
+genius
+brainy
+sharp
+gifted
+knowledgeable
+--- 10
+educated
+talented
+quick
+witty
+intellectual
+nerdy
+studious
+savvy
+cunning
+logical
+capable
+crafty
+sensible
+quick witted
+skilled
+creative
+resourceful
+bookish
+stylish
+well dressed
+--- 30
+# Past here an answer scores 70: familiar, written first by few.
+scholarly
+learned
+inventive
+sharp witted
+book smart
+sly
+able
+competent
+alert
+keen
+rational
+informed
+well read
+academic
+geeky
+brainiac
+big brain
+high iq
+streetwise
+neat
+tidy
+elegant
+fancy
+posh
+classy
+cheeky
+sassy
+quick thinking
+whip smart
+wily
+smart
+
+[lure]
+# The grown-up words that feel like a find and are on half the sheets.
+astute
+shrewd
+erudite
+sagacious
+perceptive
+ingenious
+insightful
+cerebral
+
+[gem]
+# Real, a pleasure to land on, and within reach.
+perspicacious
+sharp as a tack
+on the ball
+quick on the uptake
+sapient
+canny
+dapper
+nimble witted
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+knowledgeable|knowledgable|knowlegeable
+intelligent|inteligent|highly intelligent
+genius|genius level
+whip smart|smart as a whip
+informed|well informed
+educated|well educated|highly educated
+quick witted|quickwitted
+sharp witted|keen witted|sharp minded
+# ---- clever
+Sensible
+Skilled|skillful|skilful
+Brainiac
+Big brain|big brained|big brains
+High IQ|high i q
+Razor sharp
+Sharp as a tack|sharp as a whip|sharp as a razor|tack sharp
+Bright as a button
+Quick thinking|quick minded
+Quick on the uptake|quick off the mark
+Nimble witted|nimble minded
+On the ball
+Switched on
+Clued up|clued in|clueful
+Heads up
+Streetwise
+Book smart|booksmart|book smarts
+Worldly wise|worldly
+Wise as an owl|as wise as an owl
+Nobody's fool|no fool|no dummy
+Knowing
+Acute
+Penetrating
+Incisive
+Percipient
+Perspicacious
+Intuitive
+Enlightened
+Sapient
+Judicious
+Prudent
+Far sighted|farsighted|far seeing
+Long headed
+Clear headed|clear sighted|clear thinking
+Analytical
+Strategic
+Politic
+Apt
+Adept
+Precocious
+Literate
+Lettered
+Academic
+Highbrow
+Eggheaded
+Geeky
+Creative
+Innovative
+Enterprising
+Sly
+Foxy
+Artful
+Slick
+Calculating
+Cute
+Pawky
+Fly
+Argute
+# ---- smart as in well dressed or posh
+Stylish
+Well dressed|smartly dressed|sharp dressed
+Elegant
+Chic
+Dapper
+Natty
+Spruce
+Trim
+Neat
+Tidy
+Well groomed
+Well turned out
+Presentable
+Polished
+Fashionable
+Modish
+Snazzy
+Spiffy
+Snappy
+Dashing
+Debonair
+Classy
+Posh
+Swanky|swank
+Swish
+Ritzy
+Fancy
+Upmarket
+Upscale
+Formal
+Clean cut
+Spick and span
+Suited and booted
+Dressed to the nines|dressed to kill|dressed up
+# ---- a smart pace
+Brisk
+Lively
+Vigorous
+Fast
+# ---- don't get smart with me
+Cheeky
+Sassy
+Impertinent
+Impudent
+Insolent
+Fresh
+Lippy
+Saucy
+Flippant
+Pert
+Mouthy
+Wisecracking
+# ---- to smart: to sting
+Sting|stings|stinging|stung
+Hurt|hurts|hurting
+Burn|burns|burning
+Throb|throbs|throbbing
+Ache|aches|aching
+Tingle|tingles|tingling
+Prickle|prickles|prickling

@@ -1,0 +1,121 @@
+prompt: 460 | Name an element with six letters or fewer in its name
+# List "elements", filter: a name of three to six characters. 28 elements have a name that short, counted one by
+# one: tin - gold, iron, lead, neon, zinc - argon, boron, radon, xenon - and eighteen of six letters (barium,
+# carbon, cerium, cesium, cobalt, copper, curium, erbium, helium, indium, iodine, nickel, osmium, oxygen, radium,
+# silver, sodium, sulfur). Sulfur and cesium count by their American and international spellings (sulphur and
+# caesium have seven letters).
+# All 28 are let in under [add], so each counts under every spelling.
+
+[said]
+# The three- and four-letter metals come first to everyone.
+gold
+iron
+tin
+--- 3
+zinc
+lead
+neon
+oxygen
+carbon
+silver
+helium
+--- 10
+# Then people count letters through the elements they know.
+copper
+sodium
+nickel
+argon
+boron
+radon
+xenon
+iodine
+cobalt
+sulfur
+radium
+
+[lure]
+
+
+[deep]
+# Both are on the list's said list, and here they are rare and correct finds: hardly anyone counts their letters.
+# (`check` warns that these lines do nothing because the two have weight 1: they are needed all the same, or the
+# list's said list would rank them here.)
+barium
+cesium
+
+[gem]
+# The five short names that a class does not reach: the densest metal of all, one of the four elements named after
+# the Swedish village of Ytterby, the spark in a lighter flint, the Curies' element and the metal in every touch
+# screen.
+osmium
+erbium
+cerium
+curium
+indium
+
+[add]
+# Every element with a name of six letters or fewer, so that each one counts under all its spellings.
+helium
+boron
+carbon
+oxygen
+neon
+sodium
+sulfur
+argon
+iron
+cobalt
+nickel
+copper
+zinc
+silver
+indium
+tin
+iodine
+xenon
+cesium
+barium
+cerium
+erbium
+osmium
+gold
+lead
+radon
+radium
+curium
+
+[drop]
+# Let through only by a short spelling that is not the element's name: slips of the pen that lose a letter ("calcum",
+# "lithum", "rodium", "hafnum"), the short everyday and old names "chrome", "kalium" and "catium", and the
+# number-and-symbol codes the data brought ("80hg", "99es"). Every one of these names has seven letters or more.
+calcium
+uranium
+potassium
+mercury
+lithium
+silicon
+chromium
+bismuth
+arsenic
+bromine
+cadmium
+gallium
+yttrium
+niobium
+rhodium
+antimony
+terbium
+holmium
+thulium
+hafnium
+rhenium
+iridium
+francium
+actinium
+thorium
+berkelium
+einsteinium
+fermium
+dubnium
+bohrium
+hassium

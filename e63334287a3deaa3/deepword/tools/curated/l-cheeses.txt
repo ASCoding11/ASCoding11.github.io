@@ -1,0 +1,414 @@
+list: cheeses
+# Curated answers for the list "cheeses" (bank file l-cheeses.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   114 | Name a cheese
+#   690 | Name a cheese that starts with a letter from A to G   (its own file, l-cheeses@690.txt)
+# The data already brings several hundred regional cheeses, so this file does not bulk-add: it ranks what people
+# say, gives the everyday cheeses their spellings and brand names, adds the well-known ones the data missed, and
+# drops data lines that are a dish, a company, a whole category or a second copy of a hand-written answer.
+# Then: node tools/curate.js check cheeses
+
+[said]
+# What a class says, most said first: the sandwich and pizza cheeses, then the rest of the dairy case.
+cheddar
+mozzarella
+swiss
+--- 3
+american
+parmesan
+pepper jack
+provolone
+blue cheese
+feta
+gouda
+--- 10
+brie
+cream cheese
+goat cheese
+colby
+string cheese
+cottage cheese
+ricotta
+muenster
+nacho cheese
+havarti
+mascarpone
+asiago
+pecorino
+velveeta
+queso fresco
+cheese curds
+paneer
+kraft singles
+fontina
+babybel
+--- 30
+# Past here an answer scores 70: well known, but few people say it first.
+emmental
+edam
+stilton
+laughing cow
+cotija
+oaxaca
+jarlsberg
+cheez whiz
+spray cheese
+marble cheese
+smoked cheese
+vegan cheese
+neufchatel
+boursin
+raclette
+comte
+taleggio
+wensleydale
+red leicester
+double gloucester
+grana padano
+chevre
+farmer cheese
+brick cheese
+pimento cheese
+cheese spread
+smoked cheddar
+munster
+fromage frais
+quark
+port salut
+bocconcini
+danish blue
+queso blanco
+buffalo mozzarella
+cheshire
+lancashire
+caerphilly
+scamorza
+queso chihuahua
+queso panela
+provola
+labneh
+dubliner
+leerdammer
+appenzeller
+tilsit
+government cheese
+pizza cheese
+sheep milk cheese
+
+[lure]
+# The cheeses people name to sound like they know cheese, and the famous stinker.
+limburger
+roquefort
+gruyere
+camembert
+gorgonzola
+manchego
+halloumi
+burrata
+
+[gem]
+# Real cheeses with a story: the one from Wallace and Gromit's favourite counter that is washed in pear cider,
+# Sardinia's cheese with live larvae, Norway's caramel-brown whey cheese, the California goat cheese with a line
+# of ash, the orange French ball aged by mites, the Swiss one shaved into rosettes, the Serbian donkey-milk
+# cheese that is the most expensive in the world, and the Burgundy one too smelly for the train.
+stinking bishop
+casu martzu
+brunost
+humboldt fog
+mimolette
+tete de moine
+pule cheese
+epoisses
+
+[deep]
+
+[add]
+# ---- more spellings for the everyday cheeses
+cheddar|extra sharp cheddar|vintage cheddar|orange cheddar|yellow cheddar|aged cheddar|cathedral city|tillamook|cabot|chedar|ceddar|vermont cheddar|english cheddar|farmhouse cheddar|tasty cheese|tasty|cracker barrel|medium cheddar|horseradish cheddar|jalapeno cheddar|bacon cheddar|chader|cheder|clothbound cheddar|somerset cheddar|west country cheddar|irish cheddar|wisconsin cheddar|new york cheddar|extra mature cheddar|cheddar chesse
+mozzarella|fresh mozzarella|motzarella|mozerella|mozzarella balls|shredded mozzarella|low moisture mozzarella|mozzarella pearls|mozzerela|mozarela|mozzarrella|mutzarella|part skim mozzarella|pizza mozzarella|muzzarella|mozzarell
+parmesan|parmezan|parmeson|grated parmesan|parmigano|reggiano|parmigiano regiano|parmesian|shaved parmesan|parmesen|parmisan|parmesan reggiano|parmasean
+swiss|baby swiss|lacy swiss|swis|holey cheese|swiss chese|amish swiss|aged swiss|lorraine swiss
+brie|double cream brie|triple cream brie|baked brie|french brie|bri|brei|somerset brie|cornish brie
+feta|greek feta|sheep feta|bulgarian feta|crumbled feta|feta crumbles|feta chese|feeta
+gouda|aged gouda|goat gouda|dutch gouda|baby gouda|guda|gowda|young gouda|old gouda|gouda holland|goda|double cream gouda
+blue cheese|blue vein|bleu|blue cheese crumbles|blu cheese|blue chesse|blue vein cheese|blue cheeze|blue mould cheese|blue mold cheese
+goat cheese|goat|goat milk cheese|fresh goat cheese|goat log|goats milk cheese|goat chese|soft goat cheese
+provolone|provolone dolce|provolone piccante|sharp provolone|smoked provolone|provelone|provolon|provaloney|provolne|aged provolone
+american|american slices|yellow american|white american|deli american|land o lakes|americn|american cheeze|sliced american|american singles
+cream cheese|creamcheese|whipped cream cheese|cream chese|schmear|full fat soft cheese|cream cheeze|philadelphia cream cheese
+monterey jack|montery jack|monteray jack|montrey jack|pepperjack cheese|habanero jack|jalapeno jack|sonoma jack|hot pepper cheese|peper jack|monterey|montery
+ricotta|whole milk ricotta|recotta|ricottta|fresh ricotta|ricotta fresca|rigot
+camembert|camenbert|camambear|cammenbert|camembare|camember|camenbear
+gorgonzola|gorgonzola dolce|gorgonzola piccante|gorgonzolla|gorganzolla|gorgonzola blue|gorgonzala
+gruyere|le gruyere|swiss gruyere|gruyeres|greyere|groyer|gruyiere|gruyere aop|cave aged gruyere|gruyare
+havarti|dill havarti|creamy havarti|havarty|harvati|cream havarti|havartie|danish havarti
+muenster|meunster|american muenster|muenster chese|munster american
+colby|co jack|colby monterey jack|coby|kolby|cheddar jack
+cottage cheese|cottage chese|small curd cottage cheese|large curd cottage cheese|cotage cheese|curds and whey|cottage cheeze
+mascarpone|mascarponi|mascarpon|mascarpone italiano
+halloumi|hellim|grilling cheese|halloumy|halloomi|haloomi
+paneer|panir|panneer|indian cottage cheese|ponir|paner
+burrata|burata|buratta|burratta|burrata pugliese
+cheese curds|cheese curd|curd cheese|fresh curds|poutine cheese|fried cheese curds|curd
+nacho cheese|nacho cheese sauce|cheese sauce|cheese dip|queso dip|liquid cheese|nacho chese|stadium cheese
+manchego|queso manchego|manchago|aged manchego|manchego curado
+asiago|asagio|asiago fresco|aged asiago|asiagio
+pecorino|percorino|peccorino|locatelli|pecarino
+fontina|fontina val d aosta|fontina valle d aosta|fontena|danish fontina
+emmental|emmenthaler|emental|emmental swiss|swiss emmental|emmentale|emmentaller
+edam|edammer|edam ball|eidam|edamer
+roquefort|rockfort|roquefort blue|rocquefort|rokfor
+stilton|stilton blue|stiltin|colston bassett
+limburger|limburg|limberger|limburgse kaas
+raclette|raclet|racklette
+comte|compte|comte gruyere|gruyere de comte
+taleggio|talegio|tallegio
+boursin|garlic and herb cheese|bousin|boursin garlic and herb
+queso fresco|queso fresca|fresco|mexican fresh cheese|queso fresko
+cotija|queso cotija|cojita|cotija anejo|cotilla
+oaxaca|quesillo oaxaca|oaxaca string cheese|oaxacan cheese|oxaca
+jarlsberg|jarlsburg|yarlsberg|jarlsberg lite
+wensleydale|wensleydale blue|yorkshire wensleydale|wenslydale|wensleydale with apricots
+red leicester|leicester red|red lester|red leister
+double gloucester|double glouster|double gloster
+cheshire|red cheshire|white cheshire|chesire
+caerphilly|carphilly|caerphily|caerffili
+lancashire|creamy lancashire|crumbly lancashire|tasty lancashire
+stinking bishop|stinky bishop|stinking bishops
+epoisses|epoisse|epoises
+reblochon|reblechon|reblochon de savoie
+neufchatel|neufchatel cream cheese|coeur de neufchatel
+port salut|port du salut|port salute
+saint agur|st agur
+cambozola|cambazola|blue brie
+appenzeller|appenzell|appenzeler
+tilsit|tilsiter|tilset
+leerdammer|leerdamer|leerdam
+maasdam|maasdammer
+mimolette|mimolet
+grana padano|grano padano|padano|grana padana
+scamorza|smoked scamorza|scamorza affumicata|scarmoza
+caciocavallo|cacio cavallo|caciocavalo
+stracciatella|straciatella
+labneh|labne|labaneh|lebneh|labna|yogurt cheese|labni
+quark|kvarg|kwark|topfen|turo|twarog
+brunost|ski queen|norwegian brown cheese|brown goat cheese|mesost|caramel cheese
+akawi|ackawi|akawie
+string cheese|polly o|cheese stick|cheese sticks|string chese|stringy cheese|mozzarella string cheese|stringers
+velveeta|velveta|velvetta|velveeta slices|velveeta block
+cheez whiz|cheese wiz|cheez wiz|cheeze whiz|whiz
+babybel|babybell|baby bell|bonbel|mini bonbel|babybel light
+laughing cow|laughing cow wedges|vache qui rit|laffing cow
+kraft singles|singles|plastic cheese|burger cheese|sliced cheese|kraft slices|cheese single|kraft american|easy singles
+dubliner|kerrygold dubliner
+tete de moine|monks head|girolle cheese
+bergkase|mountain cheese|alpine cheese
+butterkase|butter cheese|butterkaese|amish butter cheese
+handkase|handkaese|hand cheese|handkas
+leipajuusto|finnish squeaky cheese|juusto
+leyden|leiden|komijnekaas|cumin cheese|cumin gouda|leidse
+cabrales|cabrales blue
+idiazabal|idiazabel
+mahon|mahon menorca|queso mahon
+bel paese|belpaese
+bocconcini|boconcini|bocconcino|ciliegine
+smoked cheese|smoky cheese|smoked cheeses
+kashkaval|cascaval|kackavalj|kashkawal|cashcaval|kachkaval
+sirene|sirenje|bulgarian white cheese|bulgarian cheese
+beyaz peynir|beyaz|turkish feta
+chhena|chena|chhana|chenna
+queso blanco|blanco|queso blanco fresco
+queso panela|queso canasta
+queso chihuahua|queso menonita|mennonite cheese|menonita
+asadero|queso asadero
+minas cheese|queijo minas frescal|minas frescal|minas padrao
+marble cheese|marbled cheese|marble jack|marbled cheddar|marble
+brick cheese|wisconsin brick
+farmer cheese|pot cheese|dry curd cottage cheese|farm cheese|bakers cheese
+pimento cheese|pimiento cheese|pimento spread|palmetto cheese|pimento cheese spread
+spray cheese|cheese in a can|canned cheese|spray can cheese|aerosol cheese|squeeze cheese|squeezy cheese
+maytag blue|maytag
+vegan cheese|plant based cheese|non dairy cheese|cashew cheese|vegan cheeze|nut cheese|daiya|violife|soy cheese|vegan mozzarella
+cheese spread|spreadable cheese|cheese paste|alouette|rondele|cheesespread|processed cheese spread
+chevre|chevre log|fresh chevre|chevre frais
+# ---- spellings for answers that came from the data
+casu martzu|casu marzu|maggot cheese|casu modde|casu frazigu
+buffalo mozzarella|mozzarella di bufala|bufala|mozzarella di bufala campana|buffalo mozz|bufala mozzarella|water buffalo mozzarella
+oscypek|oszczypek|oscypki
+bryndza|brynza|brindza
+sulguni|suluguni
+pule cheese|pule|donkey cheese|donkey milk cheese
+caravane cheese|camel cheese|camel milk cheese|caravane
+queso de murcia al vino pdo|drunken goat|drunken goat cheese|murcia al vino|queso de murcia al vino|queso al vino
+schabziger|sapsago|sap sago|swiss green cheese
+circassian cheese|adyghe|adygei|adyghe cheese
+y fenni cheese|red dragon|y fenni
+friesian clove|nagelkaas|clove cheese|frisian clove cheese
+milbenkase|mite cheese|milbenkaese
+sheep milk cheese|sheep cheese|sheeps cheese|ewes milk cheese|sheeps milk cheese|ewe cheese
+yak's milk cheese|yak cheese|yak milk cheese
+provel cheese|provel|st louis cheese
+powdered cheese|cheese powder|cheese dust|mac and cheese powder
+triple cream|triple creme|triple cream cheese
+fior di latte|fiordilatte
+kaşar|kasar peyniri|kashar
+valdeón cheese|valdeon|queso de valdeon
+sainte-maure de touraine|sainte maure|st maure
+government cheese|commodity cheese
+
+# ---- well-known cheeses the data missed: North America
+Longhorn|longhorn cheese|longhorn cheddar|longhorn colby
+Hoop cheese|red rind cheese
+Dry Jack|dry monterey jack|vella dry jack
+BellaVitano|bella vitano|merlot bellavitano|sartori bellavitano
+Port wine cheese|port wine cheddar|port wine spread|port wine cheese ball
+Beer cheese|kentucky beer cheese|beer cheese spread
+Cold pack cheese|pub cheese|club cheese|crock cheese|cold pack
+Cup cheese|pennsylvania dutch cup cheese
+Point Reyes Blue|point reyes original blue|original blue|point reyes
+Bayley Hazen Blue|bayley hazen
+Pleasant Ridge Reserve|pleasant ridge
+Midnight Moon
+Mt Tam|mount tam
+Winnimere
+Beecher's Flagship|beechers|beechers flagship|flagship
+Queso quesadilla|quesadilla cheese
+Queso añejo|anejo|anejo cheese|queso anejado
+Queso de freir|frying cheese|queso para freir|queso frito
+Queso seco|queso duro|queso duro blando
+Queso llanero
+Queso costeño|costeno
+Cuajada
+Mantecoso|queso mantecoso
+
+# ---- Britain and Ireland
+Cotswold|double gloucester with chives|cotswold cheese
+Cornish Blue
+Black Bomber|snowdonia black bomber|snowdonia cheddar
+Tunworth
+Baron Bigod
+Berkswell
+Ogleshield
+Wigmore
+Oxford Blue
+Blacksticks Blue|blacksticks
+Perl Las
+Hereford Hop
+Lymeswold
+Coolea
+Milleens
+Crozier Blue
+
+# ---- the rest of Europe and beyond
+Montrachet|montrachet goat cheese
+La Tur
+Vieux Lille|gris de lille|puant de lille
+Prima Donna|prima donna gouda
+Liptauer|liptauer spread|liptovsky syr
+Kochkäse|kochkaese|cooked cheese
+Rygeost|danish smoked cheese
+Lappi
+Turunmaa
+Montagnolo|montagnolo affine
+Ibérico cheese|queso iberico|iberico
+Monte Enebro
+Imeruli|imeretian cheese|imeretinsky|imeruli kveli
+Dil peyniri|turkish string cheese
+Touloumotyri
+Jben|jben cheese|moroccan fresh cheese
+Ayib|ayibe|ethiopian cheese
+Moose cheese|moose milk cheese|algost
+
+[drop]
+# Dishes and other dairy that are not a cheese.
+khoa
+smažený sýr
+moretum
+matar paneer
+paneer makhani
+kadai paneer
+frico
+grated cheese
+# A company, a region's language, encyclopaedia page titles and a blank.
+j&l grubb
+ilchester cheese company
+arpitan
+void
+cheese in kenya
+manufacture of cheddar cheese
+cheeses of mexico
+serbian cheeses
+# Whole categories, not a cheese you can name.
+french cheese
+british cheese
+canadian cheese
+portuguese cheese
+argentine cheese
+georgian cheese
+tibetan cheese
+egyptian cheese
+abkhazian cheese
+asturian cheese
+wisconsin cheese
+swiss-type cheeses
+pasta filata
+washed-rind cheese
+acid-set cheese
+whey cheese
+raw-milk cheese
+artisan cheese
+farmstead cheese
+granular cheese
+fresh cheese
+brined cheese
+semi-hard cheese
+pressed uncooked cheese
+pressed cooked cheese
+white mold-rind cheese
+mould cheese
+homogenized cheese
+abbey cheese
+cow's-milk cheese
+# Second copies of answers the list already has under a plainer name.
+philadelphia cream cheese
+tilsit cheese
+västerbotten cheese
+herve cheese
+dunlop cheese
+rumi cheese
+tulum cheese
+saint agur blue
+samsø cheese
+ragusano cheese
+queijo de azeitão
+queijo de minas
+vacherin mont d'or
+derby cheese
+leyden cheese
+beemster cheese
+chimay cheese
+são jorge cheese
+oka cheese
+dubliner cheese
+lincolnshire poacher cheese
+gubbeen farmhouse cheese
+coulommiers cheese
+applewood cheese
+dorset blue vinney
+queijo coalho
+fiore sardo pdo
+bitto pdo
+sainte-maure
+chabichou du poitou
+squacquerone di romagna pdo
+hutsul sheep bryndzya
+emmentaler switzerland
+mimolette vieille
+raclette suisse
+burrata di andria
+burrata di bufala
+formaggio di fossa di sogliano
+cacioricotta pugliese
+
+[show]
+queso de murcia al vino pdo|Murcia al Vino (Drunken Goat)

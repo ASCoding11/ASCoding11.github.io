@@ -1,0 +1,649 @@
+list: tools
+# Curated answers for the list "tools" (bank file l-tools.js), in our own words. How this file works is at the top
+# of tools/curate.js. Prompts that use the list:
+#   305 | Name a tool
+# Then: node tools/curate.js check tools
+
+[said]
+# What people actually say, most said first: the toolbox, then the shed, then the power tools.
+hammer
+screwdriver
+wrench
+--- 3
+saw
+drill
+pliers
+tape measure
+nail
+shovel
+axe
+--- 10
+screw
+level
+ladder
+rake
+chainsaw
+scissors
+knife
+crowbar
+chisel
+sandpaper
+ruler
+nail gun
+lawn mower
+sledgehammer
+mallet
+hoe
+flashlight
+tool box
+duct tape
+clamp
+--- 30
+# Past here an answer scores 70: tools everyone knows, but few say first.
+pickaxe
+hacksaw
+utility knife
+allen key
+socket wrench
+glue gun
+wheelbarrow
+paintbrush
+paint roller
+plunger
+trowel
+spade
+file
+vise
+jigsaw
+circular saw
+sander
+staple gun
+bucket
+rope
+tape
+hose
+leaf blower
+hedge trimmer
+pruning shears
+workbench
+grinder
+table saw
+jack
+bolt
+nut
+tool belt
+pocket knife
+swiss army knife
+hatchet
+broom
+wire cutters
+drill bit
+welder
+tongs
+tweezers
+stapler
+plane
+funnel
+zip ties
+pry bar
+needle nose pliers
+multitool
+machete
+scraper
+shears
+string trimmer
+pressure washer
+glue
+tire iron
+jumper cables
+shop vac
+air compressor
+adjustable wrench
+pipe wrench
+wire stripper
+square
+bolt cutters
+sprinkler
+mop
+tin snips
+punch
+socket
+locking pliers
+miter saw
+impact driver
+router
+planer
+belt sander
+caulk gun
+putty knife
+electrical tape
+safety glasses
+work gloves
+
+[lure]
+# The "I know a real tool" picks that lots of people reach for.
+stud finder
+soldering iron
+lathe
+anvil
+jackhammer
+blowtorch
+multimeter
+pitchfork
+
+[gem]
+# Real tools with good names: the weight on a string that finds straight down, the chair-leg shaver, the
+# sideways axe, the grim reaper's mower, the two-handled blade you pull, the jaws that measure, the snapped
+# blue line, and the spike that starts a hole.
+plumb bob
+spokeshave
+adze
+scythe
+drawknife
+calipers
+chalk line
+awl
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+hammer|hammers|claw hammer|hamer|hammar|carpenters hammer|framing hammer
+screwdriver|screw driver|screwdrivers|flathead|flat head|flathead screwdriver|flat head screwdriver|phillips|phillips screwdriver|phillips head|phillips head screwdriver|philips screwdriver|screwdriver set|slotted screwdriver|cross head screwdriver|skrewdriver
+wrench|wrenches|rench|open end wrench|combination wrench|box wrench|ring spanner|box end wrench|spanners
+saw|hand saw|handsaw|saws|wood saw|crosscut saw|rip saw|panel saw
+drill|power drill|cordless drill|electric drill|drills|battery drill|drill driver
+pliers|plier|pliars|pair of pliers|combination pliers|slip joint pliers|linesman pliers|linemans pliers
+tape measure|measuring tape|tape measurer|measure tape|tapemeasure|retractable tape measure
+nail|nails
+screw|screws|wood screw
+level|spirit level|bubble level|leveler|leveller|carpenters level|torpedo level
+ladder|step ladder|stepladder|ladders|extension ladder
+shovel|shovels|snow shovel|digging shovel
+rake|rakes|leaf rake|garden rake
+axe|axes|felling axe|wood axe|splitting axe
+chisel|chisels|wood chisel|cold chisel
+sandpaper|sand paper|sanding block|emery paper|emery cloth|sanding sponge
+clamp|clamps|c clamp|c clamps|g clamp|bar clamp|pipe clamp|spring clamp|f clamp
+crowbar|crow bar|wrecking bar|jimmy
+mallet|rubber mallet|wooden mallet|dead blow hammer|dead blow mallet
+hacksaw|hack saw
+chainsaw|chain saw
+nail gun|nailgun|nailer|framing nailer
+glue gun|hot melt glue gun
+utility knife|stanley knife|boxcutter|box knife|razor knife|craft knife|exacto knife|xacto knife|x acto knife|retractable knife
+scissors|scissor|sissors|pair of scissors|scisors
+allen key|allen keys|hex wrench|hex keys|alan key|allan key|alan wrench|allen wrenches
+socket wrench|ratchet wrench|ratchet and socket|socket spanner|ratchets
+flashlight|flash light|torchlight|work light|headlamp|head torch
+tool box|tool chest|tool bag|tool kit|toolkit|tool case
+sledgehammer|sledge hammer|sledge
+pickaxe|pick axe|pickax|mattock|pick mattock
+trowel|garden trowel|hand trowel|brick trowel|masonry trowel|pointing trowel|bricklayers trowel
+lawn mower|mower|lawnmowers|push mower|riding mower|ride on mower
+wheelbarrow|wheel barrow|wheelbarrel|wheel barrel|barrow
+paintbrush|brush|paint brushes|paintbrushes
+paint roller|roller brush|paint rollers
+plunger|toilet plunger|sink plunger
+duct tape|duck tape|gaffer tape|gaffa tape|duct tap
+file|metal file|hand file|files|needle file
+vise|bench vise|bench vice|vises|workbench vise
+jigsaw|jig saw|sabre saw|saber saw
+circular saw|skill saw|skilsaw|skil saw|circ saw|buzz saw
+sander|orbital sander|electric sander|palm sander|random orbital sander|sanding machine|disc sander
+staple gun|stapler gun|staplegun|tacker
+soldering iron|solder iron|soldering gun|solder|soldering station
+pipe wrench|stillson wrench|stillsons|plumbers wrench
+adjustable wrench|crescent wrench|adjustable spanner|monkey wrench|shifter|shifting spanner
+wire cutters|wire cutter|side cutters|diagonal cutters|diagonal pliers|dikes|wire snips|cutting pliers|nippers
+wire stripper|wire strippers
+multimeter|multi meter
+workbench|work table
+pruning shears|secateurs|garden shears|hand pruners|garden clippers|pruning scissors|clippers|garden scissors
+hedge trimmer|hedge trimmers|hedge clippers|hedge cutter|hedge shears
+leaf blower|leafblower|blower
+pitchfork|pitch fork|hay fork|garden fork|digging fork|fork
+spade|garden spade
+hose|garden hose|hosepipe|hose pipe|water hose
+sprinkler|lawn sprinkler
+pry bar|prybar|flat bar|wonder bar|cats paw|cat's paw
+stud finder|studfinder|stud detector|stud sensor
+square|set square|try square|framing square|carpenters square|combination square|t square|carpenter square
+chalk line|chalkline|chalk reel|chalk box|snap line
+plumb bob|plumb line|plumb|plummet
+caulk gun|caulking gun|sealant gun|silicone gun|mastic gun
+putty knife|filling knife|spackle knife|taping knife|drywall knife|joint knife
+pipe cutter|tube cutter|tubing cutter
+tile cutter|tile saw|wet saw|tile nippers
+grinder|grinding wheel|disc grinder
+router|wood router|plunge router|router table
+planer|electric planer|thickness planer|thicknesser
+lathe|wood lathe|metal lathe
+belt sander|belt sanders
+impact driver|impact wrench|impact gun|rattle gun
+jackhammer|jack hammer|pneumatic drill|breaker|road drill
+welder|welding machine|arc welder|mig welder|tig welder|welding gun
+blowtorch|blow torch|propane torch|torch lighter|blowlamp|butane torch
+anvil|blacksmiths anvil
+tongs|blacksmith tongs
+bolt cutters|bolt cutter|bolt croppers
+tin snips|snips|tinsnips|aviation snips|metal snips|metal shears
+awl|scratch awl|bradawl|brad awl|stitching awl
+punch|center punch|centre punch|hole punch tool|nail punch
+drill bit|drill bits|bit|bits|auger bit|spade bit|forstner bit
+tape|masking tape|painters tape|scotch tape|sellotape|packing tape
+zip ties|zip tie|cable ties|cable tie|tie wraps
+bungee cord|bungee|bungee cords|ratchet strap|tie down strap|ratchet straps
+rope|string|twine|cord
+bucket|pail|buckets
+shop vac|shopvac|wet dry vac|wet vac|shop vacuum|wet dry vacuum
+air compressor|compressor
+jack|hydraulic jack|floor jack|bottle jack|scissor jack|trolley jack|jack stand|jack stands|axle stands
+tire iron|lug wrench|tyre iron|wheel brace|wheel wrench|tire lever|tyre lever
+jumper cables|jump leads|jumper leads|booster cables|jump starter
+funnel|funnels
+# ---- more spellings for answers that came from the data
+plane|hand plane|wood plane|block plane|jack plane|smoothing plane
+die|tap and die|tap and die set|dies
+press|drill press|pillar drill|hydraulic press|arbor press|bench drill
+ruler|rule|straight edge|straightedge|yardstick|meter stick|metre stick|folding rule|steel rule|rulers|yard stick
+mill|milling machine|bridgeport
+socket|sockets|socket set
+knife|knives|blade
+bandsaw|bandsaws
+hatchet|hand axe|tomahawk|camp axe
+pulley|pulleys|block and tackle
+pocket knife|pocketknife|penknife|pen knife|jackknife|jack knife|folding knife
+protractor|angle finder|bevel gauge|sliding bevel
+hoist|chain hoist|engine hoist|chain block
+cement mixer|concrete mixer
+shears|sheep shears
+scraper|paint scraper|razor scraper|wallpaper scraper|ice scraper
+hole punch|hole puncher|paper punch
+table saw|tablesaw|bench saw
+wire brush|wire wheel
+electrical tape|insulating tape|electric tape|insulation tape
+tool belt|toolbelt|tool pouch|tool apron
+hand truck|dolly|sack truck|hand cart|sack barrow|furniture dolly
+rasp|wood rasp|surform
+swiss army knife|swiss knife|army knife
+pressure gauge|tire gauge|tyre gauge|tire pressure gauge
+hand drill|brace and bit|brace|eggbeater drill|bit brace
+oil can|oiler|grease gun
+needle nose pliers|needlenose pliers|long nose pliers|needle nosed pliers|needlenose|needle nose
+winch|come along|hand winch
+torque wrench|torque spanner
+miter saw|mitre saw|chop saw|mitre box|miter box|compound miter saw
+paint sprayer|spray gun|paint gun|airbrush|spray paint gun
+calipers|caliper|calliper|callipers|vernier caliper|vernier calipers|micrometer|vernier
+multitool|leatherman|multi purpose tool|gerber
+locking pliers|vise grips|vice grips|vise grip|vice grip|mole grips|mole grip|mole wrench
+hammer drill|rotary hammer|sds drill
+scroll saw|fret saw|fretsaw|coping saw
+voltmeter|volt meter|ammeter|ohmmeter
+precision screwdriver|jewelers screwdriver|jewellers screwdriver|mini screwdriver|eyeglass screwdriver
+nail puller|nail remover|tack puller|tack lifter
+ball peen hammer|ball pein hammer|ball peen|engineers hammer|peen hammer
+pruning saw|bow saw|bowsaw|tree saw|pole saw
+voltage tester|circuit tester|test light|voltage pen|tester screwdriver|test lamp
+auger|post hole digger|earth auger|hand auger|post digger|posthole digger
+laser level|laser line|laser measure|laser tape measure|laser distance measurer
+crimper|crimping tool|crimpers|crimping pliers
+rotary tool|dremel|dremel tool|die grinder
+cable cutter|cable cutters
+nail set|nail setter
+bench grinder|bench grinding wheel
+brad nailer|finish nailer|pin nailer|brad gun
+channel locks|channellocks|tongue and groove pliers|water pump pliers|groove joint pliers|channel lock pliers|slip joint wrench
+nut driver|nut drivers|nut spinner
+cnc machine|cnc|cnc router|cnc mill
+spokeshave|spoke shave
+wedge|splitting wedge|wedges
+lever|levers
+jig|jigs|pocket hole jig|kreg jig
+sandblaster|sand blaster
+# ---- fasteners and the small stuff in the box
+Bolt|bolts
+Nut|nuts|hex nut|wing nut|wingnut
+Washer|washers
+Rivet|rivets|rivet gun|pop rivet gun|riveter|pop riveter
+Staples|staple|tacks|thumbtacks|brad nails
+Glue|wood glue|super glue|superglue|epoxy|adhesive|gorilla glue|pva glue|elmers glue
+Wall anchor|drywall anchor|wall plug|rawl plug|rawlplug|anchors
+Pencil|carpenters pencil|carpenter pencil|marking pencil
+Marker|sharpie|paint marker|marking pen
+Chalk|carpenters chalk
+WD-40|wd40|lubricant|penetrating oil|three in one oil|oil|grease
+Extension cord|extension lead|extension cable|power strip|drop cord
+Magnet|magnets|magnetic pickup tool|magnetic tray|telescoping magnet
+# ---- saws
+Keyhole saw|drywall saw|jab saw|compass saw|pad saw
+Tenon saw|back saw|backsaw|dovetail saw
+Japanese saw|pull saw|ryoba|dozuki
+Reciprocating saw|sawzall|recip saw
+Two man saw|two person saw|whipsaw|pit saw|misery whip
+Hole saw|hole cutter|hole saw bit
+Concrete saw|cut off saw|demolition saw|masonry saw|road saw
+Track saw|plunge saw
+Oscillating tool|oscillating multi tool|oscillating saw|multi cutter
+Wire saw|survival saw|pocket chainsaw
+Bone saw
+Radial arm saw
+Pole pruner|loppers|lopper|lopping shears|tree lopper|branch cutter
+# ---- hammers and hitting
+Rubber hammer|soft face hammer
+Tack hammer|upholstery hammer|pin hammer
+Club hammer|lump hammer|mash hammer|drilling hammer
+Rock hammer|geologists hammer|geology hammer|rock pick
+Roofing hammer|shingle hammer|roofing hatchet
+Brick hammer|masons hammer|bricklayers hammer
+Maul|splitting maul|block splitter|splitting hammer
+Gavel
+Tamper|hand tamper|tamping tool|plate compactor|wacker plate|rammer
+Post driver|fence post driver|post pounder|post knocker
+Pile driver
+Battering ram
+# ---- wrenches, sockets and turning
+Breaker bar|cheater bar|power bar
+Ratchet extension|socket extension|extension bar
+Spark plug wrench|spark plug socket|plug spanner
+Oil filter wrench|filter wrench|strap wrench
+Basin wrench|tap wrench|sink wrench|basin spanner
+Torx key|torx driver|torx screwdriver|star key|star screwdriver|torx|torx bit
+Screw extractor|easy out|bolt extractor
+Tap|tap handle|thread tap|taps
+Pipe threader|thread cutter|threading die
+Spanner wrench|pin spanner|hook spanner|c spanner
+Bicycle spanner|bike tool|bike multitool|cone wrench|chain tool|chain breaker
+Flare nut wrench|line wrench|brake line wrench
+Speed handle|speed brace
+Ratcheting screwdriver|ratchet screwdriver|yankee screwdriver|push screwdriver
+Electric screwdriver|power screwdriver|cordless screwdriver|screw gun|drywall screw gun
+Offset screwdriver|stubby screwdriver|stubby
+Bit driver|bit holder|bit set|screwdriver bits
+# ---- measuring and marking
+Folding ruler|carpenters rule|zigzag rule
+Measuring wheel|surveyors wheel|trundle wheel
+Compass|pair of compasses|drawing compass|dividers|scribe compass
+Marking gauge|mortise gauge|scribing gauge
+Scribe|scriber|marking knife
+Feeler gauge|feeler gauges|thickness gauge
+Dial indicator|dial gauge|depth gauge
+Thermometer|infrared thermometer|temperature gun
+Moisture meter|damp meter
+Tachometer|timing light
+Scale|weighing scale|scales|spring scale|balance
+Theodolite|transit|surveyors level|dumpy level|total station
+Water level|line level|string line|masons line|builders line
+Center finder|centre finder
+Contour gauge|profile gauge
+Stencil|template
+Magnifying glass|loupe|magnifier|jewelers loupe
+Borescope|inspection camera|endoscope camera
+Metal detector|pipe detector|cable detector
+Thermal camera|thermal imager
+# ---- woodworking
+Adze|adz
+Drawknife|draw knife|drawing knife
+Froe|frow
+Gouge|wood gouge|carving gouge|carving chisel|carving knife|whittling knife|carving tools
+Mortise chisel|mortising chisel|mortiser|morticer
+Biscuit joiner|plate joiner|biscuit jointer|domino joiner
+Jointer|jointer planer|surface planer
+Dowel jig|doweling jig|dowel maker
+Sawhorse|saw horse|sawhorses|trestle
+Bench hook|shooting board
+Bench dog|holdfast|hold fast
+Wood burner|pyrography pen|wood burning tool
+Lathe chisel|turning tools|turning gouge
+Shaving horse
+Cabinet scraper|card scraper
+Router plane
+Countersink|countersink bit|counterbore
+Veneer saw|veneer hammer
+Sharpening stone|whetstone|whet stone|oilstone|honing stone|grindstone|knife sharpener|sharpener|strop|honing steel
+# ---- metalwork, masonry and building
+Forge|blacksmiths forge|furnace
+Bellows
+Crucible
+Swage block|swage
+Hardy tool|hardy
+Metal brake|sheet metal brake|bending brake|pipe bender|tube bender|conduit bender
+English wheel
+Plasma cutter|oxy acetylene torch|cutting torch|oxy torch|acetylene torch
+Welding mask|welding helmet|welders mask
+Deburring tool|reamer|deburrer
+Heat gun|hot air gun
+Brick jointer|pointing tool|jointing tool|brick bolster|bolster|bolster chisel
+Hawk|plasterers hawk|mortar board|hod|brick hod
+Float|plastering float|concrete float|bull float|plastering trowel|finishing trowel|plaster trowel
+Screed|screed board|concrete screed
+Notched trowel|tile trowel|adhesive spreader|grout float
+Tile spacers|tile leveling clips
+Mixing paddle|mixer drill|plaster mixer
+Rebar cutter|rebar bender|rebar tier
+Scaffolding|scaffold
+Demolition hammer|breaker hammer|kango
+Core drill|diamond core drill
+Nibbler|sheet metal nibbler
+Drywall lift|panel lift|drywall hoist
+Drywall sander|pole sander
+Insulation knife|carpet knife|lino knife|hook knife|flooring knife
+Carpet stretcher|knee kicker|carpet kicker
+Floor scraper
+Grout rake|grout saw|grout remover
+# ---- plumbing and electrical
+Drain snake|plumbing snake|plumbers snake|drain auger|toilet auger|drain rod|drain rods|closet auger
+Pipe vise|pipe stand
+Flaring tool|pipe flaring tool|swaging tool
+PEX crimper|pex tool|press tool|pipe press
+Blow bag|drain bladder
+Teflon tape|plumbers tape|ptfe tape|thread seal tape|thread tape
+Fish tape|electricians fish tape|draw wire|draw tape|cable puller|wire puller
+Electrician's knife|electricians knife|cable knife
+Insulated screwdriver|vde screwdriver|electricians screwdriver
+Clamp meter|current clamp|amp clamp
+Oscilloscope
+Desoldering pump|solder sucker|desoldering braid|solder wick
+Helping hands|third hand|soldering stand
+Heat shrink gun|heat shrink
+Label maker|labeller|labeler
+Cable tester|network tester|punch down tool|krone tool
+# ---- garden, farm and forest
+Scythe|sythe
+Sickle|reaping hook|billhook|bill hook|brush hook
+Machete|cane knife|bolo knife|panga|cutlass
+String trimmer|strimmer|grass trimmer|line trimmer|brush cutter|whipper snipper|lawn trimmer|trimmer|edge trimmer
+Edger|lawn edger|edging tool|half moon edger|edging iron
+Grass shears|edging shears|lawn shears
+Watering can|watering pot
+Hand fork|hand cultivator|cultivator|garden claw|hand rake|three prong cultivator
+Rotavator|rototiller|tiller|garden tiller|rotary tiller|rotovator
+Dibber|dibble|dibbler|bulb planter|seed dibber
+Weeder|weeding tool|dandelion puller|daisy grubber|hori hori|weeding fork
+Wood chipper|chipper|garden shredder|chipper shredder|mulcher
+Lawn roller|garden roller
+Lawn aerator|aerator|spike aerator
+Seed spreader|fertilizer spreader|broadcast spreader
+Garden sprayer|sprayer|backpack sprayer|pump sprayer|spray bottle
+Cant hook|peavey|log tongs|timber jack
+Plow|plough
+Harrow
+Seed drill
+Flail|threshing flail
+Winnowing basket|winnowing fan|sieve|riddle|garden sieve|soil sieve
+Grafting knife|budding knife|pruning knife
+Post hole borer|fencing pliers|fence pliers|fence stretcher|wire strainer
+Hay hook|bale hook|baling hook
+Branding iron
+Cattle prod
+Shepherd's crook|shepherds crook|crook
+Snow blower|snowblower|snow thrower
+Ice pick|ice axe|ice chipper|ice chisel
+Pressure washer|power washer|jet wash|jet washer|karcher
+Compost fork|manure fork|muck fork
+# ---- cleaning
+Broom|push broom|brush and pan|sweeping brush|yard broom|besom
+Mop|mop and bucket
+Dustpan|dust pan|dustpan and brush
+Squeegee|window squeegee
+Scrub brush|scrubbing brush|scrubber
+Vacuum|vacuum cleaner|hoover
+Feather duster|duster
+Sponge|scouring pad|steel wool|wire wool
+Rag|rags|shop rag|shop towel|cloth
+# ---- safety gear
+Safety glasses|goggles|safety goggles|eye protection|safety specs
+Work gloves|gloves|safety gloves|gardening gloves|leather gloves
+Hard hat|hardhat|safety helmet
+Ear protection|ear defenders|ear muffs|earplugs|ear plugs|hearing protection
+Dust mask|respirator|face mask|mask
+Steel toe boots|work boots|safety boots|steel toed boots|steel toe caps
+Safety harness|harness
+High visibility vest|hi vis vest|safety vest|hi vis
+# ---- car and bike
+Car ramp|car ramps|ramps|car lift|vehicle lift
+Creeper|mechanics creeper
+Oil drain pan|drip pan|drain pan
+OBD scanner|code reader|obd2 scanner|diagnostic scanner|scan tool
+Battery charger|trickle charger|battery tester
+Tire pump|bike pump|air pump|foot pump|tyre pump|bicycle pump|tire inflator|pump
+Tire patch kit|puncture repair kit|tire plug kit
+Wheel chock|wheel chocks|chocks
+Tow rope|tow strap|tow bar|tow chain
+Spring compressor|coil spring compressor
+Ball joint separator|pickle fork|ball joint splitter
+Pry tool|trim removal tool|trim tool|spudger
+Suction cup|dent puller|glass lifter|suction lifter
+# ---- lifting, holding and moving
+Pallet jack|pallet truck|pump truck
+Trolley|cart|tool cart|tool trolley
+Engine stand
+Tripod|tripod stand
+Grappling hook|grapnel
+Carabiner|karabiner
+Shackle|d ring
+Turnbuckle
+Tarp|tarpaulin|drop cloth|dust sheet
+# ---- painting and decorating
+Paint tray|roller tray|paint kettle|paint can|paint tin
+Paint can opener|paint key|paint stirrer|stir stick|paint mixer
+Wallpaper steamer|wallpaper brush|seam roller|pasting table|paste brush
+Extension pole|roller pole|painters pole
+Stripping knife|wallpaper knife
+Spray paint|spray can|aerosol
+Sash brush|cutting in brush|angled brush
+Edger pad|paint edger|paint pad
+# ---- sewing, craft and office
+Needle|sewing needle|needles|needle and thread
+Thimble
+Seam ripper|stitch ripper|unpicker
+Pinking shears|fabric scissors|dressmakers shears|tailors scissors
+Rotary cutter|fabric cutter
+Crochet hook|knitting needles|knitting needle
+Loom
+Spindle|spinning wheel|drop spindle
+Bodkin
+Pin|pins|safety pin|straight pin
+Stapler|staplers|stapel|office stapler
+Staple remover
+Paper cutter|guillotine|paper trimmer
+Pencil sharpener
+Tweezers|tweezer|forceps
+Round nose pliers|jewelry pliers|jewellery pliers
+Hot knife|foam cutter|hot wire cutter
+Bone folder
+Brayer|ink roller
+Palette knife|pallet knife
+Easel
+Potter's wheel|potters wheel|pottery wheel
+Glass cutter|glazing knife
+Leather punch|rotary punch|eyelet pliers|grommet tool
+Last|shoe last|cobblers last
+Shoehorn|shoe horn
+# ---- kitchen tools
+Spatula|turner|fish slice|flipper
+Whisk|egg beater|balloon whisk
+Ladle
+Can opener|tin opener
+Bottle opener|corkscrew|cork screw
+Peeler|potato peeler|vegetable peeler|veggie peeler
+Grater|cheese grater|zester|microplane
+Rolling pin
+Colander|strainer
+Meat tenderizer|meat mallet|meat hammer
+Cleaver|meat cleaver|butchers knife
+Mortar and pestle|pestle and mortar|pestle|mortar
+Nutcracker|nut cracker
+Garlic press|garlic crusher
+Pizza cutter|pizza wheel
+Measuring cup|measuring cups|measuring spoons|measuring jug
+Kitchen scissors|kitchen shears|poultry shears
+Wooden spoon|spoon|mixing spoon
+Skewer|skewers
+Cutting board|chopping board
+# ---- medical, dental and science
+Scalpel|surgical knife|lancet
+Stethoscope
+Syringe
+Hemostat|haemostat|surgical clamp
+Reflex hammer|tendon hammer
+Dental mirror|dental pick|dentist drill|dental drill|dental probe
+Retractor
+Pipette|dropper|eyedropper
+Bunsen burner
+Test tube tongs|crucible tongs|beaker tongs
+# ---- old and ancient tools
+Stone axe|handaxe|stone hand axe
+Flint knife|flint|flint blade|stone knife|obsidian blade
+Hammerstone|hammer stone
+Bow drill|fire drill|fire bow
+Digging stick
+Quern|quern stone|millstone|grindstone mill|mano and metate|metate
+Bone needle
+Atlatl|spear thrower
+Abacus
+Astrolabe
+Sextant
+Shadoof
+Archimedes screw|screw pump
+Windlass|capstan
+Treadle|treadle lathe|pole lathe
+Inclined plane|ramp
+# ---- outdoors, camping and rescue
+Entrenching tool|e tool|folding shovel|trench shovel|camp shovel
+Bush knife|survival knife|hunting knife|bowie knife|fixed blade knife
+Halligan bar|halligan|hooligan tool
+Fire axe|firemans axe|pulaski
+Jaws of life|hydraulic rescue tool|spreader cutter
+Pike pole|fire hook|boat hook|gaff
+Ice saw|snow saw|snow probe|avalanche probe
+Climbing axe|piton|pitons|ice screw
+Lantern|oil lamp|camping lantern
+Sawmill|saw mill
+Log splitter|hydraulic log splitter|wood splitter machine
+Three hole punch|three ring punch
+Carving fork|meat fork
+Hand bellows|fireplace bellows
+Lighter|matches|fire starter|flint and steel|ferro rod
+Wheel and axle
+Angle gauge|inclinometer|digital angle finder
+
+[drop]
+# Data rows that are the same tool as another answer: dropped so that their names (spellings under [add])
+# score with the tool they belong to instead of each paying 90.
+claw hammer
+flathead
+screwdriver set
+power drill
+cordless drill
+c clamps
+snips
+compressor
+hydraulic jack
+milling machine
+socket set
+paint scraper
+vise grips
+vice grips
+circuit tester

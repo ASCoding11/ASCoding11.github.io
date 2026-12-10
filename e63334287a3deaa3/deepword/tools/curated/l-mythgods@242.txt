@@ -1,0 +1,120 @@
+prompt: 242 | Name a Greek god or goddess
+# List "mythgods", filter: a hand-written list of 39 names. It misses many real Greek gods (Titans, primordial gods,
+# the winds, the sea gods, the children of Ares, Hebe, Asclepius and more), so they are let in under [add] below.
+# Heracles is in: he was made a god on Olympus. Roman names (Jupiter, Venus) stay out.
+
+[said]
+# Most said first: the twelve Olympians and Hades, then the famous others.
+zeus
+poseidon
+athena
+--- 3
+hades
+apollo
+aphrodite
+ares
+hermes
+artemis
+hera
+--- 10
+dionysus
+persephone
+hephaestus
+demeter
+eros
+cronus
+hestia
+nike
+gaia
+atlas
+prometheus
+pan
+hercules
+nyx
+helios
+hecate
+uranus
+chaos
+nemesis
+thanatos
+--- 30
+# Past here an answer scores 70.
+hypnos
+morpheus
+selene
+rhea
+iris
+eos
+the muses
+tyche
+hebe
+eris
+asclepius
+
+[lure]
+
+[deep]
+
+[gem]
+# Real gods a few players will know: the gentle west wind, the shape-changing old man of the sea, Ares's son
+# Fear, the mother of Apollo and Artemis, the goddess of harmony, the queen of the sea, and the Titaness of justice.
+zephyrus
+proteus
+phobos
+leto
+harmonia
+amphitrite
+themis
+
+[add]
+# Greek gods the hand-written filter misses.
+hercules
+nyx
+chaos
+hebe
+eris
+asclepius
+amphitrite
+tethys
+harmonia
+deimos
+phobos
+psyche
+aeolus
+boreas
+zephyrus
+notus
+proteus
+nereus
+triton
+leto
+metis
+dione
+enyo
+eileithyia
+erebus
+pontus
+theia
+coeus
+crius
+iapetus
+phoebe
+epimetheus
+hymen
+hygieia
+plutus
+aristaeus
+astraea
+kratos
+bia
+zelus
+momus
+atropos
+clotho
+lachesis
+moirai
+charites
+horae
+erinyes
+zagreus
+hesperus

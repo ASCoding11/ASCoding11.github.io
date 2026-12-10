@@ -1,0 +1,102 @@
+prompt: 462 | Name a unit for measuring length or distance
+# List "units", filter: a hand-written list of 22 lengths. It misses most of the real ones the list has (old units
+# such as the ell, span and verst, the astronomers' light-seconds and kiloparsecs, the metric decimetre and
+# picometre, the soldier's klick), so they are let in under [add].
+
+[said]
+# Most said first: the ruler and the road sign, then the sea, the sky and the Bible.
+meter
+inch
+foot
+--- 3
+mile
+centimeter
+kilometer
+yard
+millimeter
+light year
+nanometer
+--- 10
+nautical mile
+furlong
+micron
+parsec
+fathom
+league
+astronomical unit
+angstrom
+hand
+cubit
+
+[lure]
+
+[deep]
+
+[gem]
+# Real lengths a few players will know: the MIT student, the grain of barley, the army's kilometre, the cloth
+# merchant's ell, the hand's span, the smallest length physics allows, and the old Russian verst.
+smoot
+barleycorn
+klick
+ell
+span
+planck length
+verst
+
+[add]
+# Lengths the hand-written filter misses, each a real unit of length.
+smoot
+barleycorn
+klick
+ell
+span
+planck length
+verst
+link
+finger
+perch
+pole
+nail
+horse length
+rope
+stadion
+digit
+shaku
+ken
+li
+mil
+parasang
+pica
+line
+decimetre
+decametre
+hectometre
+picometre
+femtometre
+megametre
+gigametre
+lunar distance
+solar radius
+bohr radius
+light-second
+light-minute
+light-hour
+light-day
+light-week
+light-month
+kiloparsec
+megaparsec
+gigaparsec
+roman mile
+scandinavian mile
+geographical mile
+arpent
+sazhen
+arshin
+vershok
+toise
+yojana
+megalithic yard
+rack unit
+x unit
+attoparsec

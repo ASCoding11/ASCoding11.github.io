@@ -1,0 +1,881 @@
+list: sportsbrands
+# Curated answers for the list "sportsbrands" (bank file l-sportsbrands.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   635 | Name a sports brand
+# An open-ended list, read the way the hand-written answers already read it: shoes and clothes, the makers of the
+# gear for each sport, sports drinks and food, gym machines, watches and trackers, sports shops, trading cards,
+# sports video games and sports TV. No leagues, clubs or car makers: those are not what "a sports brand" asks for.
+# One well-known American shop chain (the one with "Sporting Goods" after a man's short name) is missing on purpose:
+# the school-safe check refuses its name. Its house brands DSG and Calia are in.
+# Then: node tools/curate.js check sportsbrands
+
+[said]
+# What people actually say, most said first.
+nike
+adidas
+under armour
+--- 3
+puma
+jordan
+new balance
+reebok
+gatorade
+lululemon
+champion
+--- 10
+converse
+vans
+asics
+fila
+wilson
+spalding
+the north face
+gymshark
+skechers
+hoka
+columbia
+speedo
+umbro
+new era
+powerade
+brooks
+patagonia
+foot locker
+on
+jd sports
+--- 30
+# Past here an answer scores 70: brands most people know, but few say first.
+decathlon
+sports direct
+rawlings
+mizuno
+louisville slugger
+callaway
+titleist
+taylormade
+oakley
+bauer
+ccm
+riddell
+everlast
+burton
+salomon
+quiksilver
+billabong
+rip curl
+saucony
+kappa
+lacoste
+babolat
+yonex
+dunlop
+garmin
+head
+easton
+ping
+fitbit
+bodyarmor
+lucozade
+slazenger
+mitre
+molten
+mikasa
+canterbury
+gilbert
+castore
+hurley
+volcom
+dc shoes
+trek
+specialized
+fanatics
+sky sports
+topps
+athleta
+alo
+fabletics
+vuori
+camelbak
+arcteryx
+razor
+schwinn
+huffy
+mongoose
+champs
+finish line
+roxy
+oneill
+k-swiss
+russell athletic
+merrell
+diadora
+ellesse
+fred perry
+le coq sportif
+hummel
+joma
+macron
+nordictrack
+bowflex
+whoop
+tyr
+ea sports
+yeti
+gopro
+monster energy
+academy
+franklin
+starter
+and1
+giant
+celsius
+clif bar
+strava
+2k
+marucci
+demarini
+nerf
+frisbee
+spikeball
+hydro flask
+coleman
+rei
+bass pro shops
+cabelas
+cobra
+footjoy
+arena
+altra
+youngla
+alphalete
+fox sports
+sports illustrated
+timex
+casio g-shock
+lids
+big 5
+eastbay
+dsg
+all in motion
+athletic works
+mitchell and ness
+upper deck
+trx
+theragun
+propel
+muscle milk
+lifetime
+schutt
+shock doctor
+penn
+prince
+srixon
+bridgestone
+bell
+thule
+smith
+element
+tony hawk
+penny
+
+[lure]
+# The "clever" picks lots of people reach for.
+prime
+red bull
+peloton
+heelys
+espn
+panini
+
+[gem]
+# Brands with a story: the Frisbee makers, cricket's ball, the shoe that became Asics, a bat maker since 1885, the
+# Aussie rules ball, the zebra trousers, the skate that named a sport, and the Bones Brigade.
+wham-o
+kookaburra
+onitsuka tiger
+gunn and moore
+sherrin
+zubaz
+rollerblade
+powell peralta
+
+[deep]
+
+[add]
+# US sports shop chain (now allowed in check-safe.js)
+Dick's Sporting Goods|dicks sporting goods
+# ---- more spellings for answers the list already has
+nike|nike air|nikes|swoosh|nike inc|nike sb|nike acg
+adidas|adidas originals|adiddas|adidas ag|three stripes|addias
+puma|puma se
+under armour|ua|underarmour|under armor ua|underarmor
+reebok|rebok|reebock
+new balance|nb|newbalance
+jordan|jordan brand|air jordans|jumpman
+champion|champion sportswear|c9
+asics|asics tiger|ascis
+converse|chuck taylor|chuck taylors|all star|converse all star|chucks
+vans|vans off the wall
+lululemon|lulu|lulu lemon|lululemon athletica
+gymshark|gym shark
+the north face|north face|tnf|northface
+speedo|speedos
+wilson|wilson sporting goods|wilson staff
+spalding|spaulding
+gatorade|gatoraid|gatorade g
+red bull|redbull
+columbia|columbia sportswear
+patagonia|patagucci
+rawlings|rawlings sporting goods
+louisville slugger|slugger|hillerich and bradsby
+callaway|callaway golf
+taylormade|taylor made
+titleist|titlelist
+dunlop|dunlop sport|dunlop volley
+lacoste|la coste
+oakley|oakleys
+powerade|power ade
+prime|prime hydration
+garmin|garmin watch
+peloton|peloton bike
+riddell|ridell
+burton|burton snowboards
+quiksilver|quicksilver
+decathlon|kipsta|quechua|domyos|kalenji|btwin|b'twin|artengo|van rysel
+foot locker|footlocker|kids foot locker
+jd sports|jd sport
+new era|new era cap|59fifty
+hoka|hoka one one|hokas
+brooks|brooks running
+saucony|sauconey
+skechers|skecher
+heelys|heelies|heeleys
+head|head tennis
+ping|ping golf
+mitre|mitre balls
+gilbert|gilbert rugby
+le coq sportif|le coq|coq sportif
+bodyarmor|body armour
+fitbit|fit bit
+roxy|roxy quiksilver
+oneill|o'neill|o neill
+dc shoes|dc shoe co
+santa cruz|santa cruz skateboards|santa cruz bikes
+sports direct|sportsdirect|sports direct com
+fanatics|fanatics com
+k-swiss|k swiss|kswiss
+gray-nicolls|gray nicolls|gray nicholls
+gunn and moore|gm|gunn & moore
+li-ning|li ning|lining
+wham-o|wham o|whamo
+rogue fitness|rogue barbell
+concept2|concept 2
+espn|espn plus|sportscenter
+sky sports|sky sport
+alo|alo yoga wear
+2xu|two times you
+arcteryx|arc'teryx|arc teryx
+helly hansen|hh|helly
+fox racing|fox head
+k2|k2 skis|k2 skates
+lib tech|libtech
+powell peralta|powell|bones brigade
+razor|razor scooter|razor scooters
+rollerblade|rollerblades
+champs|champs sport
+upper deck|upperdeck
+# ---- shoes and clothes
+On|on running|on cloud|on clouds|oncloud
+Starter
+And1|and 1
+Altra|altra running
+Topo Athletic|topo
+Newton Running|newton
+Karhu
+Onitsuka Tiger|onitsuka
+Lotto
+Admiral
+Patrick
+Pony
+La Gear|l a gear
+Peak
+361 degrees|361
+Xtep
+Warrior|warrior sports
+Jako
+Erima
+Givova
+Legea
+Kukri
+Bukta
+Gola
+Hi Tec|hi-tec
+Donnay
+Pro Keds
+Pf Flyers
+Etonic
+Avia
+Ryka
+Tretorn
+Zubaz
+No Fear
+Karrimor
+USA Pro
+Sergio Tacchini|tacchini
+Bjorn Borg|björn borg
+Airness
+Munich
+Penalty
+Topper
+Olympikus
+Charly
+Meyba
+Prospecs
+HRX
+Shiv Naresh
+Nivia
+Cosco
+Stance
+Soffe
+Augusta Sportswear|augusta
+Badger Sport|badger
+BSN Sports|bsn
+47 brand|47|forty seven brand
+Majestic|majestic athletic
+Big Baller Brand|bbb
+Curry Brand
+Rigorer
+K1X
+Tracksmith
+Ciele
+CEP|cep compression
+Feetures
+Balega
+Skins
+Lorna Jane
+Beyond Yoga
+Outdoor Voices
+Rhone
+NOBULL|no bull
+Born Primitive
+YoungLA|young la
+Alphalete
+NVGTN
+DFYNE
+AYBL
+Oner Active
+Darc Sport
+Gymreapers
+SBD
+Rehband
+Tek Gear
+Xersion
+DSG
+Calia
+BCG
+Magellan|magellan outdoors
+All in Motion
+Athletic Works
+Travis Mathew|travismathew
+G Fore|g/fore
+Varsity|varsity spirit
+Nfinity
+GK Elite|gk
+Dryrobe|dry robe
+# ---- football, basketball, baseball, hockey and the other team sports
+Select|select sport
+Derbystar
+Voit
+Baden
+Tachikara
+Franklin|franklin sports
+Marucci
+DeMarini
+Victus
+EvoShield
+Lizard Skins
+Big League Chew
+Ssk
+Zett
+Xenith
+Cutters
+Shock Doctor
+McDavid
+True|true hockey|true temper
+Sherwood|sher wood
+STX
+Brine
+Maverik
+Cascade
+Grays|grays hockey
+Rhino|rhino rugby
+BLK
+Kooga
+Webb Ellis
+Sherrin
+Steeden
+Reusch
+Sells
+Storelli
+G Form|g-form
+Kwik Goal
+Samba|samba goals
+Pugg
+Sklz
+Lifetime|lifetime hoops
+Goalrilla
+Unihoc
+Salming
+SG|sanspareils greenlands
+SS|sareen sports|ss ton
+MRF
+CEAT
+DSC
+Masuri
+Dukes|dukes ball
+# ---- golf, tennis and the other bat-and-ball games
+Cobra|cobra golf
+Srixon
+Cleveland|cleveland golf
+Bridgestone|bridgestone golf
+PXG
+Odyssey
+Scotty Cameron
+FootJoy|foot joy|fj
+Bushnell
+Top Flite|top-flite
+Maxfli
+Honma
+Trackman
+Prince
+Tecnifibre
+Solinco
+Luxilon
+Penn
+Butterfly
+Killerspin
+DHS|double happiness
+Cornilleau
+Nittaku
+Victor
+Carlton
+Harrow
+Karakal
+Selkirk
+Paddletek
+Onix
+Brunswick
+Storm|storm bowling
+Ebonite
+Hammer|hammer bowling
+Dexter
+AMF
+Unicorn|unicorn darts
+Winmau
+Target|target darts
+Harrows
+Red Dragon|red dragon darts
+Nodor
+Riley
+Predator|predator cues
+Aramith
+Tornado|tornado foosball
+Jaques|jaques of london
+# ---- fighting sports
+Title Boxing|title
+Cleto Reyes
+Venum
+Hayabusa
+Rival|rival boxing
+Winning
+Lonsdale
+Ringside
+Tapout
+Fairtex
+Twins Special|twins
+Cliff Keen
+Leon Paul
+# ---- water
+Arena
+Finis
+Dolfin
+Aqua Sphere|aquasphere
+Zoot
+Orca
+Roka
+Channel Islands|channel islands surfboards|ci surfboards
+Lost|lost surfboards
+Firewire
+FCS
+Sticky Bumps
+Reef
+Body Glove
+Xcel
+Vissla
+RVCA
+Hang Ten
+Ocean Pacific|op
+Town and Country|town & country surf|t&c surf
+Morey|morey boogie
+Hyperlite
+Liquid Force
+Ronix
+O'Brien|o'brien
+HO Sports
+Jobe
+Mastercraft
+SEA Doo|sea-doo|seadoo
+Perception|perception kayaks
+Old Town|old town canoe
+Hobie|hobie cat
+Pelican
+NRS
+Gill|gill marine
+Henri Lloyd
+North Sails
+Harken
+Laser|laser sailboat
+Scubapro
+Mares
+Cressi
+Aqualung|aqua lung
+Daiwa
+Abu Garcia
+Rapala
+Berkley
+Ugly Stik
+Orvis
+Simms
+Zebco
+Costa|costa del mar
+# ---- snow, rock and the outdoors
+Fischer
+Nordica
+Blizzard
+Dynastar
+Elan
+Line|line skis
+Armada
+Faction
+Black Crows
+Tecnica
+Lange
+Dalbello
+Marker
+Smith|smith optics
+Giro
+Anon
+Spy|spy optic
+Dragon|dragon alliance
+Scott|scott sports
+Uvex
+Bolle|bollé
+Spyder
+Descente
+Obermeyer
+Peak Performance
+Norrona|norrøna
+Swix
+Ride|ride snowboards
+GNU
+Jones|jones snowboards
+Nitro
+Capita
+Never Summer
+Arbor
+Rab
+Berghaus
+Regatta
+Craghoppers
+Trespass
+Peter Storm
+Jack Wolfskin
+Vaude
+Marmot
+Mountain Hardwear
+Outdoor Research
+REI|rei co op
+LL Bean|l l bean
+Eddie Bauer
+Fjallraven|fjällräven
+Haglofs|haglöfs
+Kathmandu
+Icebreaker
+Smartwool
+Darn Tough
+Odlo
+Kari Traa
+Craft|craft sportswear
+Millet
+Lafuma
+Colmar
+Montbell
+Snow Peak
+MEC|mountain equipment co op
+Coleman
+MSR
+Osprey
+Deuter
+Nalgene
+Hydro Flask|hydroflask
+Yeti|yeti coolers|yeti cycles
+BlenderBottle|blender bottle
+Edelrid
+DMM
+Metolius
+Five Ten|5 10
+Evolv
+Prana
+Keen
+Teva
+Chaco
+Inov 8|inov-8|inov8
+Walsh
+Ronhill
+Julbo
+Hoyt
+Mathews
+Bear Archery|bear
+Pse
+Ariat
+# ---- skate, scooter, bike
+Element
+Baker
+Girl|girl skateboards
+Zero|zero skateboards
+Plan B
+Toy Machine
+Independent|independent trucks|indy trucks
+Bones|bones wheels|bones bearings
+Globe
+Etnies
+Emerica
+Dvs
+Osiris
+Lakai
+Fallen
+Huf
+Tony Hawk|birdhouse|birdhouse skateboards
+Enjoi
+Almost
+Chocolate|chocolate skateboards
+Primitive
+Penny|penny board|penny skateboards
+Sector 9
+Micro|micro scooters
+Riedell
+Moxi
+Impala
+Jackson|jackson ultima
+Edea
+Giant|giant bicycles
+Canyon
+Merida
+Cube
+Ridley
+Look
+Felt
+Fuji
+Kona
+GT|gt bicycles
+Diamondback
+Redline
+SE Bikes
+Norco
+Rocky Mountain
+Marin
+Salsa
+Surly
+Ibis
+Pivot
+Intense
+Commencal
+Boardman
+Ribble
+Carrera
+De Rosa
+Wilier
+Campagnolo|campy
+SRAM
+RockShox|rock shox
+Zipp
+Mavic
+Enve
+Continental
+Maxxis
+Schwalbe
+Vittoria
+Rapha
+Castelli
+Assos
+Pearl Izumi
+Endura
+Santini
+Le Col
+Sugoi
+Louis Garneau|garneau
+Bell|bell helmets
+Kask
+Met
+Lazer
+Abus
+Thule
+Yakima
+Kryptonite
+Tacx
+Wahoo|wahoo fitness
+Park Tool
+Muc Off|muc-off
+Wattbike
+Zwift
+# ---- motor racing gear
+Sparco
+OMP
+Arai
+Shoei
+AGV
+HJC
+Dainese
+Simpson
+Recaro
+Momo
+Thor|thor mx
+Troy Lee Designs|tld
+O'Neal|o'neal
+Leatt
+100 percent|100%
+# ---- drinks and food
+Monster Energy|monster
+Celsius
+Propel
+Nuun
+Liquid Iv|liquid i v
+Electrolit
+Muscle Milk
+Clif Bar|clif|cliff bar
+PowerBar|power bar
+GU|gu energy
+Maurten
+Science in Sport|sis
+Optimum Nutrition|gold standard whey
+MyProtein|my protein
+C4
+Skratch Labs|skratch
+BioSteel
+Pocari Sweat
+Aquarius
+Isostar
+Grenade
+Maximuscle
+# ---- gyms, machines, recovery
+Tonal
+Hydrow
+ProForm
+Life Fitness
+Precor
+Cybex
+Hammer Strength
+Eleiko
+York Barbell|york
+Nautilus
+WaterRower
+TRX
+Bosu
+Theragun|therabody
+Hyperice
+KT Tape
+Mueller
+Cramer
+DonJoy
+Sisu
+Opro
+Versa Gripps
+Harbinger
+Kettler
+Manduka
+Gaiam
+# ---- watches, trackers, cameras, apps
+Polar
+Suunto
+Coros
+Casio G-Shock|g shock|g-shock|gshock
+Timex|timex ironman
+Tag Heuer
+GoPro|go pro
+Strava
+MyFitnessPal|my fitness pal
+Hudl
+Catapult
+Shokz|aftershokz
+Jaybird
+Pit Viper|pit vipers
+Rudy Project
+Tifosi
+Goodr
+Nathan
+Body Glide
+# ---- shops
+Academy|academy sports|academy sports and outdoors
+Big 5|big 5 sporting goods|big five
+Modell's|modells
+Sports Authority
+Hibbett|hibbett sports
+Scheels
+Bass Pro Shops|bass pro
+Cabela's|cabelas
+Eastbay
+Lids
+Dunham's|dunhams
+Play It Again Sports
+Sport Chek
+Rebel|rebel sport
+Cotswold Outdoor
+Blacks
+Evans Cycles
+Wiggle
+Pro Direct|pro direct soccer|prodirect
+Soccer Com|soccer.com
+Golf Galaxy
+PGA Tour Superstore
+American Golf
+Tennis Warehouse
+Fleet Feet
+Pure Hockey
+Lillywhites
+JJB Sports|jjb
+DW Sports
+Field and Stream|field & stream
+# ---- cards, games, toys, TV
+Fleer
+Donruss
+Bowman
+SkyBox
+Match Attax
+EA Sports|ea|electronic arts
+2k|2k sports|nba 2k
+Nerf|nerf sports
+Frisbee
+Discraft
+Innova
+Dynamic Discs
+Aerobie
+Wiffle|wiffle ball inc
+Spikeball
+Kan Jam|kanjam
+Fox Sports
+TNT Sports|bt sport
+NBC Sports
+CBS Sports
+DAZN
+beIN Sports
+Eurosport
+Sports Illustrated
+Bleacher Report
+The Athletic
+TSN
+Sportsnet
+Overtime
+House of Highlights
+Star Sports
+SuperSport
+talkSPORT

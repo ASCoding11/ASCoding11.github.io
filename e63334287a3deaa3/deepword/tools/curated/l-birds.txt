@@ -1,0 +1,243 @@
+list: birds
+# Curated answers for the list "birds" (bank file l-birds.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   65 | Name a bird
+#   104 | Name a bird that starts with P   (filter ^p)
+#   105 | Name a bird that starts with S   (filter ^s)
+#   496 | Name a bird with a colour in its name   (filter: a colour word anywhere in the name)
+# The data already holds nearly 12,000 birds, so this file is mostly the ranking: what a class says, in order,
+# then the handful of everyday names the data missed and the group names that are not birds.
+# Then: node tools/curate.js check birds
+
+[said]
+# What people actually say, most said first: the birds of picture books and of the street outside.
+eagle
+owl
+parrot
+--- 3
+pigeon
+penguin
+robin
+crow
+hawk
+sparrow
+blue jay
+--- 10
+cardinal
+flamingo
+duck
+chicken
+seagull
+hummingbird
+ostrich
+peacock
+swan
+bald eagle
+goose
+turkey
+woodpecker
+raven
+falcon
+dove
+toucan
+pelican
+vulture
+canary
+--- 30
+# Past here an answer scores 70: birds everybody knows, but not the first twenty out of a class.
+parakeet
+finch
+stork
+heron
+magpie
+crane
+blackbird
+macaw
+cockatoo
+puffin
+swallow
+starling
+albatross
+kingfisher
+mockingbird
+bluebird
+chickadee
+cockatiel
+wren
+quail
+pheasant
+roadrunner
+condor
+osprey
+nightingale
+cuckoo
+goldfinch
+oriole
+lark
+jay
+thrush
+mallard
+snowy owl
+barn owl
+golden eagle
+peregrine falcon
+emperor penguin
+red tailed hawk
+canada goose
+great horned owl
+lovebird
+partridge
+blue tit
+buzzard
+kestrel
+kite
+egret
+ibis
+loon
+tern
+grouse
+warbler
+cormorant
+sandpiper
+king penguin
+mourning dove
+american robin
+house sparrow
+northern cardinal
+great blue heron
+african grey
+mynah
+turkey vulture
+swift
+tit
+jackdaw
+rook
+wood pigeon
+mute swan
+barn swallow
+hornbill
+bird of paradise
+harpy eagle
+rhea
+gannet
+peahen
+wild turkey
+rock dove
+grackle
+red winged blackbird
+meadowlark
+junco
+nuthatch
+house finch
+chaffinch
+great tit
+european robin
+spoonbill
+plover
+screech owl
+sparrowhawk
+guineafowl
+turtle dove
+black swan
+scarlet macaw
+baltimore oriole
+black capped chickadee
+song thrush
+homing pigeon
+
+[lure]
+# The "nobody else will say this" birds that half the room says.
+emu
+kiwi
+dodo
+shoebill
+cassowary
+kookaburra
+blue footed booby
+secretary bird
+
+[gem]
+# Real birds with a story: the chick with claws on its wings, the parrot that cannot fly, the bird that looks like a
+# broken branch, the mimic, the crowned digger, the sacred one, the wide-mouthed night bird, the rider on rhinos.
+hoatzin
+kakapo
+potoo
+lyrebird
+hoopoe
+quetzal
+tawny frogmouth
+oxpecker
+
+[deep]
+
+[add]
+# ---- everyday names the data missed
+Blue tit|bluetit
+Parrotlet
+Tragopan
+Hawk-eagle|hawk eagle
+Munia
+Gallinule
+Yellowlegs
+Owlet
+Black-and-white warbler|black and white warbler
+Dickcissel
+# ---- more spellings for birds the list has
+chicken|rooster|hen|cockerel|chick|chook|bantam|silkie|rhode island red|leghorn
+goose|geese|gosling|domestic goose|embden goose|toulouse goose
+duck|duckling|domestic duck|indian runner duck|runner duck|aylesbury duck|call duck|rouen duck|khaki campbell
+swan|cygnet
+eagle|eagel
+sparrow|sparow
+seagull|seagul
+peacock|peacok|pecock
+ostrich|ostrich bird
+australian brushturkey|brush turkey|bush turkey|brushturkey|scrub turkey
+european shag|shag|common shag
+african fish eagle|fish eagle
+ring necked parakeet|indian ringneck|indian ringneck parakeet
+white cockatoo|umbrella cockatoo
+tanimbar corella|goffin cockatoo|goffin|goffins
+lapwing|peewit|pewit
+harpy eagle|harpy
+griffon vulture|griffon
+rock dove|feral pigeon|city pigeon
+barred owl|hoot owl
+canada jay|whiskey jack|whisky jack
+peregrine falcon|duck hawk
+dark eyed junco|snowbird
+eider|eider duck
+american woodcock|timberdoodle
+common gull|mew gull
+northern parula|parula
+blue jay|jaybird
+european robin|red robin
+
+[drop]
+# Group and family names, not birds. Then one stray spelling ("shell" for a Galapagos finch).
+modern birds
+true eagles
+anserinae
+typical pigeons
+zenaida doves
+strisores
+core landbirds
+calcariid buntings
+phaethoquornithes
+phaethontimorphae
+african odontophorids
+icterid
+mimid
+passerine
+corvid
+bird of prey
+songbird
+wader
+fowl
+ratite
+phaeochroans
+typical guans
+typical warblers
+large tree finch|shell
+
+[show]

@@ -1,0 +1,295 @@
+list: pasta
+# Curated answers for the list "pasta" (bank file l-pasta.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   113 | Name a pasta shape
+# Open-ended but finite: the Italian shapes (long, short, soup, filled, dumpling-like), their English nicknames,
+# and the noodles the list already counted (ramen, udon, egg noodles). The hand-written list also holds a few
+# answers that are a kind of pasta rather than a shape (gluten free, wholewheat, spinach): they are ranked on the
+# said list so they score 70, not 90.
+# Then: node tools/curate.js check pasta
+
+[said]
+# What a class says, most said first: the supermarket shelf, then the rest of the box aisle.
+spaghetti
+penne
+macaroni
+--- 3
+bow tie
+fettuccine
+rigatoni
+linguine
+shells
+ravioli
+lasagna
+--- 10
+fusilli
+rotini
+angel hair
+tortellini
+ziti
+tagliatelle
+manicotti
+cannelloni
+vermicelli
+ditalini
+stars
+alphabet pasta
+egg noodles
+ramen
+gemelli
+campanelle
+capellini
+tortelloni
+mostaccioli
+hoops
+--- 30
+# Past here an answer scores 70: known, but few people say it first. The not-really-a-shape answers sit here too.
+instant noodles
+spaghettini
+udon
+rice noodles
+couscous
+cavatelli
+spaetzle
+lo mein noodles
+soba
+dinosaur pasta
+wholewheat spaghetti
+gluten free pasta
+tricolore
+squid ink pasta
+spinach pasta
+glass noodles
+rice vermicelli
+pierogi
+casarecce
+agnolotti
+tubetti
+acini di pepe
+conchigliette
+anelli
+pennette
+tortiglioni
+fideo
+penne lisce
+mezze penne
+pipe rigate
+
+[lure]
+# The shapes people name to show they know more than spaghetti.
+gnocchi
+orzo
+orecchiette
+bucatini
+pappardelle
+cavatappi
+radiatori
+wagon wheels
+
+[gem]
+# Real shapes with a story: the "priest stranglers", the Ligurian twists made for pesto, the ruffled ribbon named
+# for a princess, the giant Neapolitan tubes, the ridged quills rolled on a comb, the rooster's crest, the
+# waterfall shape a podcast host invented in 2021, and Sardinia's "threads of God".
+strozzapreti
+trofie
+mafaldine
+paccheri
+garganelli
+creste di gallo
+cascatelli
+su filindeu
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+spaghetti|spagetty|sphagetti|spaghetty|spageti|pasghetti|pisghetti|spaghetti strands|spaghetto|spaghettis|sgetti|spaggetti
+penne|penna|penne noodles|quills|penne ziti|pennes|penny pasta|plumas
+macaroni|maccheroni|macarroni|macroni|macaronie|mac|elbow noodles|macarrones|coditos|coquillettes|elbow|macoroni|mac noodles|maccaronni
+fettuccine|fettuchini|fetuchini|fetticini|fettuccine noodles|fettuccini noodles|fettuccine ribbons|fettucinni
+linguine|linguinni|lingini|linguni|lingueni|linguine fini
+lasagna|lasagna noodles|lasagna noodle|lasagne sheets|pasta sheets|lasagnia|lasagne ricce|lasagna sheet|lazanya
+ravioli|ravoli|raviolo|ravioles|raviloi
+rigatoni|rigatonni|riggatoni|rigotoni|rigattoni
+farfalle|farfale|farfelle|farfalla|butterflies|bow tie noodles|bowtie pasta|bow pasta|bows|corbatas|butterfly
+fusilli|fussilli|fusilly|fuselli|spiral pasta|spiral|twisty pasta|fusilloni|giant fusilli|tornillos|spirelli|twirls|curly pasta|fusillo
+tortellini|tortolini|tortalini|tortelleni|tortilini|tortellino
+angel hair|angelhair|angle hair|capelli dangelo|angel hair noodles|angels hair|capelli d'angelo
+gnocchi|gnochhi|noki|nyokki|potato gnocchi|noquis|gnocchis|nhoque|gnocchetti di patate
+orzo|kritharaki|manestra|risi|puntalette|orso|rice shaped pasta|rosmarino
+rotini|rotinis|spiral noodles|rotinni pasta|corkscrew rotini
+ziti|zite|baked ziti|ziti noodles|cut ziti|ziti tagliati
+tagliatelle|tagliatella|tagiatelle|taglietelle|tallarines|tagliatelle nests|bandnudeln
+pappardelle|parpadelle|pappardella|papadelle|parpardelle
+cannelloni|canelloni|caneloni|cannaloni|canelones|canneloni
+bucatini|buccatini|bucattini|bucatinni
+conchiglie|large shells|medium shells|stuffed shells|shell|seashells|seashell pasta|conchigle|conchilie|conchas|shell noodles|seashell
+instant noodles|cup noodle|cup of noodles|maggi|maggi noodles|2 minute noodles|instant ramen|pot noodles|indomie|super noodles|two minute noodles
+hoops|spaghetti os|o s|pasta hoops|spaghetti rings|spaghettio|spaghetti o s
+manicotti|manicoti|mannicotti|manacotti|manicotti shells|manicotti tubes
+orecchiette|orrechiette|orichette|oreccheite|orecchiete|ears|ear pasta|recchietelle|orecchietti|oricchiette
+cavatappi|cavatapi|cavatappy|cavatopi|scoobi doo|scooby doo pasta|double elbows|amori|cavattapi
+ditalini|thimbles|ditalinni|small tubes|salad macaroni|ditaloni
+vermicelli|vermacelli|vermecelli|vermicilli|seviyan|semiya|vermicelli noodles
+capellini|capelini|capellinni|fine spaghetti
+gemelli|twins|gemeli|gemmelli
+campanelle|campanele|bellflowers|little bells|campanella|trumpets|trumpet pasta
+radiatori|radiator|radiatores
+rotelle|wheels|cartwheels|cart wheels|wagonwheels|pasta wheels|ruote di carro|rotelli|wheel pasta
+tortelloni|tortellone
+agnolotti|agnolotti del plin|plin|agnoloti|agnolotto
+mezzelune|mezzaluna|half moons|half moon|mezze lune
+pierogi|perogies|pierogies|pirogi|perogi|pierogis
+udon|udon noodle|oudon
+ramen|ramen noodle|raman|rahmen
+soba|buckwheat noodles
+rice noodles|pad thai noodles|pho noodles|rice sticks|banh pho
+egg noodles|noodles|noodle|wide egg noodles|medium egg noodles|extra wide noodles|broad noodles
+couscous|cous cous|kuskus|cuscus
+fregola|fregola sarda|sardinian couscous|fregula sarda
+acini di pepe|acini|peppercorns|acine di pepe
+stelline|stellette|little stars|tiny stars|stellini|estrellas|star|stelle
+alphabet pasta|letters|alphabet letters|abc pasta|letter pasta|alphabet soup|abcs|alphabets|sopa de letras|letter noodles
+anelli|rings|pasta rings|anelli siciliani|aneletti|anelletti siciliani|ring pasta
+casarecce|caserecce|casareccia|cesarecce|casereccia
+strozzapreti|priest stranglers|priest chokers|strozapreti|strozzaprete|priest strangler
+trofie|trofia|troffie
+pici|pinci|picci
+bigoli|bigoi
+garganelli|garganeli|garganello
+paccheri|pacheri|pacchieri|schiaffoni|paccari|mezzi paccheri|pacchero
+calamarata|calamari|calamarate|calamaretti
+mafaldine|riccia|ricciarelle|mafaldina
+lumache|snails|snail pasta|lumaca|lumachine|snail shells
+cavatelli|cavatelle|cavateli|gavadeel|cavadeel|cicatelli|cavatieddi
+gigli|lilies|giglio
+spaghettini|thin spaghetti|spaghetti sottili
+spaetzle|spaetzel|spatzel|spetzle|nokedli|galuska|spaezle
+mostaccioli|mostacholi|mostacolli|mostacioli|mustaccioli|muskacholi
+tagliolini|taglierini|tagliarini|tagliolino
+tubetti|tubetini|tubettoni
+conchigliette|small shells|mini shells|baby shells|tiny shells
+cappelletti|capelletti|little hats|cappeletti
+caramelle|candy pasta|caramella
+casoncelli|casonsei|casoncei
+culurgiones|culurgionis|culurzones|sardinian ravioli
+pansotti|pansoti
+pizzoccheri|pizzocheri|pizzocherri|buckwheat pasta
+busiate|busiata
+corzetti|curzetti|stamped pasta|coin pasta
+candele|candles|candele lunghe
+sedani|celery pasta|sedani rigati
+gnudi|nudi|malfatti
+lokshen|lokshen noodles|luckshen
+kluski|kluski noodles|kluski slaskie
+chifferi|gomiti|chifferi rigati|chiferi
+lumaconi|giant snails|big snails
+trottole|spinning tops|tops
+vesuvio|vesuvius pasta|vesuvi
+glass noodles|dangmyeon|sweet potato noodles|mung bean noodles|harusame|fensi|crystal noodles|transparent noodles
+lo mein noodles|lo mein|chow mein|yakisoba|yakisoba noodles|chinese egg noodles|wonton noodles|hokkien noodles
+somen|somen noodles|somyeon
+shirataki|shirataki noodles|miracle noodles|konjac|konnyaku noodles
+rice vermicelli|bun|mai fun|mei fun|mi fen|bee hoon|bihon|rice vermicelli noodles|maifun
+dinosaur pasta|dinosaurs|dino pasta|animal pasta|animal shapes|character pasta
+wholewheat spaghetti|whole wheat spaghetti|wholemeal pasta|wholewheat pasta|brown pasta|whole grain pasta
+gluten free pasta|gluten free|chickpea pasta|lentil pasta|rice pasta|corn pasta
+tricolore|tri color pasta|tricolor rotini|rainbow pasta|tri colour pasta|tricolore pasta
+squid ink pasta|nero di seppia|squid ink spaghetti|black spaghetti|squid ink linguine
+spinach pasta|spinach fettuccine|pasta verde|green tagliatelle|paglia e fieno|straw and hay
+quadretti|quadrucci
+sagne|sagne ncannulate|sagne torte
+lagane|laganelle
+creste di gallo|rooster crest|cockscomb pasta|galletti|creste
+# ---- the same for answers that came from the data
+fideo|fideos|fideo noodles
+pipe rigate|pipe|pipette|pipette rigate
+spaghettoni|thick spaghetti
+cappellacci|cappellacci di zucca
+strangozzi|strengozzi
+farfel|farfl|egg farfel
+bavette|bavettine
+crozets de savoie|crozets|crozet
+şehriye|arpa sehriye|tel sehriye
+sorrentinos|sorrentino
+cascatelli|cascatelle|waterfall pasta
+fusi|fuzi|istrian fuzi
+mandilli di seta|silk handkerchiefs|mandilli
+
+# ---- long shapes
+Spaghetti alla chitarra|chitarra|tonnarelli|maccheroni alla chitarra|tonnarello|guitar pasta|guitar string pasta
+Mezzani|mezzanelli
+
+# ---- short shapes
+Mezze penne|mezzi penne|half penne|mezze penne rigate
+Mezzi rigatoni|half rigatoni|mezzo rigatone
+Millerighe
+Eliche|elica|eliche giganti
+Marille
+Castellane
+Cortecce
+Bombolotti
+Racchette|tennis rackets|racquet pasta|racket pasta
+Quattrotini
+Canestrini|canestri|little baskets
+
+# ---- tiny soup shapes
+Filini|fili|filini pasta
+Tempestine|tempesta|tempestina
+Grattini|grattoni|pasta grattata
+Semi di melone|melon seeds|seme di melone
+Corallini|corallina|coralli
+Ptitim|israeli couscous|pearl couscous|giant couscous|pearled couscous|moghrabieh|maftoul
+Hilopites|chilopites|hylopites
+
+# ---- filled shapes
+Tortelli|tortello|tortelli di zucca|pumpkin tortelli
+Marubini
+Casunziei|casunzei
+Cjarsons|cjalsons|cjalzons
+Schlutzkrapfen|schlutzer|mezzelune tirolesi
+Maultaschen|maultasche|swabian ravioli
+Francobolli|postage stamp ravioli|stamp ravioli
+Balanzoni
+Triangoli|triangle ravioli|triangles
+Girasoli|sunflower ravioli
+Fazzoletti|handkerchief pasta|handkerchiefs
+
+# ---- dumpling-like and from north of the Alps
+Pisarei
+Schupfnudeln|schupfnudel|fingernudeln|finger noodles
+Halusky|haluski
+Csipetke|pinched noodles
+
+# ---- Asian noodle shapes, next to the udon and ramen the list already had
+Ho fun|chow fun|hor fun|flat rice noodles|kway teow|kuey teow|sen yai|shahe fen|he fen|wide rice noodles
+Biang biang noodles|biangbiang noodles|biang biang|belt noodles
+Knife-cut noodles|knife cut noodles|dao xiao mian|knife shaved noodles|shaved noodles|daoxiaomian
+Hand-pulled noodles|hand pulled noodles|lamian|la mian|pulled noodles|lanzhou noodles
+Cat's ear noodles|cat ear noodles|mao er duo
+
+[drop]
+# Dishes, brands, labels and whole categories that came in with the data, not shapes.
+egg pasta
+filled pasta
+pasta mollicata
+toasted ravioli
+chicken riggies
+campanian pasta
+pasta all'ortolana
+pasta di gragnano pgi
+pasta al zozzona
+dalle terre liberate dalla mafia
+maxim pasta
+banana pasta
+# Greek biscuits and French custard pastries.
+koulouria
+niflettes
+# Second copies of answers the list already has.
+sorrentinos argentinos
+crouzets
+lasagne sheet
+cappellacci di zucca ferraresi pgi
+filindeu
+
+[show]

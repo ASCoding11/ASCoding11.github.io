@@ -1,0 +1,188 @@
+list: clouds
+# Curated answers for the list "clouds" (bank file l-clouds.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   451 | Name a type of cloud
+# What counts: the ten cloud genera, their Latin species, varieties and extra features from the cloud atlas, the
+# everyday names (rain cloud, fog bank, mackerel sky), clouds made by fires, volcanoes, aircraft and waterfalls, the
+# high polar clouds, and the clouds of space science (a nebula is a cloud of gas and dust).
+# Then: node tools/curate.js check clouds
+
+[said]
+# What people actually say, most said first: the three from primary school, then the rest of the ten.
+cumulus
+stratus
+cirrus
+--- 3
+cumulonimbus
+nimbus
+nimbostratus
+stratocumulus
+altocumulus
+altostratus
+cirrostratus
+--- 10
+cirrocumulus
+haze
+wall cloud
+shelf cloud
+fair weather cumulus
+towering cumulus
+roll cloud
+ash cloud
+dust cloud
+scud
+steam
+low cloud
+high cloud
+mares tails
+
+[lure]
+# The "clever" picks lots of people reach for.
+fog
+mushroom cloud
+funnel cloud
+contrail
+smog
+lenticular
+mammatus
+anvil cloud
+
+[gem]
+# Real, findable, and a small joy to think of: the rippled "rough sea" cloud named in 2017, Australia's long roll
+# cloud, the breaking-wave cloud, the night-shining and mother-of-pearl polar clouds, the fish-scale sky, rain that
+# never reaches the ground, and the round hole punched in a cloud sheet.
+asperitas
+morning glory cloud
+kelvin helmholtz
+noctilucent
+nacreous
+mackerel sky
+virga
+cavum
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+cumulus|cumulus clouds|fluffy cloud|fluffy clouds|puffy cloud|puffy clouds|cotton wool cloud|cotton ball cloud|heap cloud|cumuliform|cumuliform cloud|white fluffy cloud
+stratus|stratus clouds|layer cloud|sheet cloud|flat cloud|low stratus
+cirrus|cirrus clouds|wispy cloud|wispy clouds|feathery cloud|cirriform|cirriform cloud
+cumulonimbus|cumulonimbus clouds|cumulonimbis|cumulo nimbus cloud|thunderclouds|storm clouds|thunder clouds|thunderstorm cloud|cb|cumulonimbus calvus cloud
+nimbostratus|nimbo stratus|rain clouds|rainclouds|nimbostratus clouds|snow cloud|snow clouds
+nimbus|nimbus clouds|nimbo
+stratocumulus|strato cumulus|stratocumulus clouds
+altocumulus|alto cumulus|altocumulus clouds
+altostratus|alto stratus|altostratus clouds
+cirrostratus|cirro stratus|cirrostratus clouds
+cirrocumulus|cirro cumulus|cirrocumulus clouds
+fog|foggy|fog bank|ground fog|radiation fog|advection fog|valley fog|ground level cloud|low lying cloud
+contrail|contrails|jet trail|plane trail|airplane trail|aircraft trail|chemtrail|chemtrails|vapor trails|vapour trails|jet contrail|cirrus homogenitus|plane contrail
+lenticular|lenticular clouds|lens cloud|lenticularis|lee wave cloud|mountain wave cloud|flying saucer cloud|altocumulus lenticular
+mammatus|mammatus clouds|mamma|mammatus cloud formation|pouch clouds
+funnel cloud|funnel clouds|tornado cloud
+mushroom cloud|mushroom clouds|atomic cloud|nuclear cloud|nuclear mushroom cloud
+anvil cloud|anvil head|anvil top|anvil clouds|thunderstorm anvil
+noctilucent|noctilucent clouds|polar mesospheric cloud|polar mesospheric clouds|night shining cloud|nlc
+nacreous|nacreous clouds|mother of pearl clouds|polar stratospheric clouds|rainbow clouds polar
+wall cloud|wall clouds
+shelf cloud|shelf clouds
+roll cloud|roll clouds|volutus cloud
+towering cumulus|tcu|cumulus congestus clouds
+fair weather cumulus|fair weather clouds
+pyrocumulus|pyro cumulus|fire clouds|wildfire cloud|pyrocumulus clouds|smoke cloud
+kelvin helmholtz|kelvin helmholtz clouds|kelvin helmholtz waves|kelvin helmholtz instability|billow clouds|billow cloud|wave shaped cloud|kh clouds
+cap cloud|cap clouds|scarf cloud|hat cloud
+mackerel sky|buttermilk sky|fish scale cloud|fish scale sky
+mares tails|mare s tails|mares tail|horse tails
+scud|scud clouds|ragged cloud
+smog|smog cloud
+haze|haze layer
+asperitas|asperitas clouds|undulatus asperatus cloud
+virga|fallstreaks|fall streaks|jellyfish cloud|jellyfish clouds
+orographic cloud|orographic clouds|mountain cloud|mountain clouds
+morning glory cloud|morning glory clouds|the morning glory
+banner cloud|banner clouds|flag cloud
+castellanus|turret cloud|castle cloud
+cavum|fallstreak hole|fall streak hole|hole punch cloud|punch hole cloud|skypunch|sky punch|hole in the cloud
+horizontal convective rolls|cloud streets|cloud street
+homogenitus|man made cloud|artificial cloud|cooling tower cloud
+cataractagenitus|waterfall cloud|waterfall mist
+silvagenitus|forest cloud
+praecipitatio|precipitation
+cauda|tail cloud
+pannus|pannus clouds
+velum|veil cloud
+sea of clouds|cloud sea|unkai|cloud inversion
+sea smoke|steam fog|arctic sea smoke|frost smoke
+haar|sea fret|sea fog|fret
+condensation cloud|wilson cloud|vapor cone|vapour cone|shock collar
+marine stratocumulus|marine layer|june gloom
+overshooting top|overshooting tops
+hot tower|hot towers
+föhn cloud|foehn wall|foehn cloud|fohn cloud|fohn wall
+convective cloud|convective clouds|convection cloud
+# ---- everyday and scientific kinds the list is missing
+Ash cloud|volcanic ash cloud|volcanic cloud|eruption cloud|eruption column|volcanic plume|ash plume
+Dust cloud|dust clouds|cloud of dust
+Steam|steam cloud|steam plume|vapour|vapor|water vapor cloud|vapour cloud|vapor cloud
+Low cloud|low clouds|low level cloud|low level clouds
+Mid level cloud|middle cloud|medium cloud|mid level clouds|middle clouds|alto clouds
+High cloud|high clouds|high level cloud|high level clouds
+Stratiform cloud|layered cloud|stratiform clouds
+Ice cloud|ice crystal cloud|ice clouds
+Pyrocumulonimbus|pyrocb|pyro cumulonimbus|fire thunderstorm cloud|cumulonimbus flammagenitus cloud
+Flumen|beaver tail|beavers tail|inflow band
+Homomutatus|cirrus homomutatus|spreading contrail|persistent contrail
+Distrail|dissipation trail
+Ship tracks|ship track
+Actinoform cloud|actinoform
+Rotor cloud
+Collar cloud
+Rope cloud
+Debris cloud
+Tablecloth cloud|table cloth cloud|table mountain tablecloth|the tablecloth
+Chinook arch
+Nor'west arch|norwest arch|canterbury arch
+Iridescent cloud|cloud iridescence|rainbow cloud|irisation
+Stratus opacus
+Stratus translucidus
+Stratus undulatus
+Stratocumulus undulatus
+Stratocumulus opacus
+Stratocumulus perlucidus
+Stratocumulus cumulogenitus
+Altocumulus perlucidus
+Altocumulus translucidus
+Altocumulus opacus
+Altocumulus duplicatus
+Altocumulus radiatus
+Altocumulus lacunosus
+Altocumulus volutus
+Altostratus opacus
+Altostratus translucidus
+Altostratus radiatus
+Altostratus duplicatus
+Cirrostratus undulatus
+Cirrostratus duplicatus
+Cirrocumulus lacunosus cloud
+Cirrus vertebratus cloud
+Cumulus radiatus|cumulus cloud streets
+Molecular cloud|nebula|interstellar cloud|gas cloud|giant molecular cloud|nebulae|space cloud
+Oort cloud|the oort cloud|comet cloud
+
+[drop]
+# Not clouds: a ring of gas around a planet, the speck a droplet forms on, a volcanic avalanche, waves in the air,
+# a wind, snow lifted off the ground, a loss of visibility, and a cloud "sign" of earthquakes nobody has shown.
+gas torus
+ice nucleus
+block and ash flow
+lee waves
+helm wind
+blowing snow
+whiteout
+earthquake cloud
+
+[show]
+# The atlas name is Latin: show the name people use.
+cavum|Fallstreak hole
+horizontal convective rolls|Cloud streets

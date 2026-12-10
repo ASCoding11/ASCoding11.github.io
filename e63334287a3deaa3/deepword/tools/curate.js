@@ -259,7 +259,7 @@ function compile(g, C, key) {
   // back in the same file, and a spelling a drop takes off one answer can be added to another
   if (own) for (const x of answers(own.sec.drop)) dropLine(own, x, false);
   for (const f of inherited) for (const x of answers(f.sec.drop)) dropLine(f, x, true);
-  if (dropTok.length) { g.setRank(key, { d: dropTok.join(';') }); mapA = spellMap(g.all(key)); }
+  if (dropTok.length) { g.setRank(key, { d: dropTok.join(';') }); mapA = spellMap(g.all(key)); pall.ent = null; } // pall's answers were worked out before the drops
   if (own) for (const x of answers(own.sec.add)) addLine(own, x, false);
   for (const f of inherited) for (const x of answers(f.sec.add)) addLine(f, x, true);
   g.setRank(key, { a: addTok.join(';'), d: dropTok.join(';') });
@@ -335,6 +335,7 @@ function compile(g, C, key) {
   // prompt's own answers. R.force: prompt index -> { through, a, d, added, spell, dropped } (see printPrompt).
   if (!words && psorted.some(([idx, f]) => forceIn.get(idx).size || answers(f.sec.drop).length)) {
     const byFirst = new Map(), P0 = {}; for (const e of g.all(key)) byFirst.set(e.n, e);
+    const fed = (g.bankRank && g.bankRank[key] && g.bankRank[key].p) || {}, feedHas = (idx, n) => !!(fed[idx] && fed[idx].fa && String(fed[idx].fa).split(';').indexOf(n) >= 0);
     for (const [idx, f] of psorted) {
       const into = forceIn.get(idx), drops = answers(f.sec.drop);
       if (!into.size && !drops.length) continue;
@@ -353,7 +354,9 @@ function compile(g, C, key) {
         if (!e) { W(f, x.ln, '[drop] "' + x.text + '" is not an answer of this list, so there is nothing to drop (delete the line unless it is a typing mistake)' + near(map1, w || x.text, false)); continue; }
         if (into.has(e.n)) { E(f, x.ln, e.raw + ' is under [add] and [drop]: it cannot be both'); continue; }
         if (fo.d.indexOf(e.n) >= 0) { E(f, x.ln, '[drop] two lines landing on one answer: ' + e.raw); continue; }
-        if (!mine.has(e.n)) { W(f, x.ln, '[drop] ' + e.raw + (f.p.f ? ' does not pass this prompt\'s filter' : ' is not an answer of this prompt') + ': the line does nothing'); continue; }
+        // an answer a data feed adds to this prompt (the last build's fa) can be dropped here too: the fa written
+        // below, and a full build's, leave out what this prompt's [drop] names
+        if (!mine.has(e.n) && !feedHas(idx, e.n)) { W(f, x.ln, '[drop] ' + e.raw + (f.p.f ? ' does not pass this prompt\'s filter' : ' is not an answer of this prompt') + ': the line does nothing'); continue; }
         fo.d.push(e.n); fo.dropped.push(e.raw);
       }
       if (fo.a.length || fo.d.length) { P0[idx] = {}; if (fo.a.length) P0[idx].a = fo.a.join(';'); if (fo.d.length) P0[idx].d = fo.d.join(';'); }
@@ -405,7 +408,9 @@ function compile(g, C, key) {
     for (const [nm, arr] of [['said', s], ['lure', l], ['gem', gm], ['deep', dp]]) for (const x of arr) {
       if (where.has(x.e.n)) E(f, x.ln, x.e.raw + ' is under [' + where.get(x.e.n) + '] and [' + nm + ']: an answer goes in one of said, lure, gem, deep'); else where.set(x.e.n, nm);
     }
-    for (const x of dp) if (!(x.e.core && x.e.w >= 3)) W(f, x.ln, '[deep] ' + x.e.raw + ' is not a hand-written answer of weight 3 to 5: it is deep already when no said line names it, so the line does nothing');
+    // in a prompt file a [deep] line also keeps an answer the list file's [said] names off this prompt's said list
+    const listSaid = f.p && R.said ? new Set(R.said.map(e => e.n)) : null;
+    for (const x of dp) if (!(x.e.core && x.e.w >= 3) && !(listSaid && listSaid.has(x.e.n))) W(f, x.ln, '[deep] ' + x.e.raw + ' is not a hand-written answer of weight 3 to 5: it is deep already when no said line names it, so the line does nothing');
     if (l.length > MAX_LURES) E(f, f.sec.lure[0].ln, '[lure] has ' + l.length + ' answers: at most ' + MAX_LURES);
     if (gm.length && (gm.length < MIN_GEMS || gm.length > MAX_GEMS)) E(f, f.sec.gem[0].ln, '[gem] has ' + gm.length + ' answer' + (gm.length > 1 ? 's' : '') + ': ' + MIN_GEMS + ' to ' + MAX_GEMS);
     return { s, l, g: gm, x: dp };
@@ -453,7 +458,9 @@ function compile(g, C, key) {
   const was = (g.bankRank && g.bankRank[key]) || {};
   for (const idx in was.p || {}) {
     if (!was.p[idx] || !was.p[idx].fa || !g.P.some(x => x.L === key && x.b === +idx)) continue;
-    const drop = new Set(String((P[idx] && P[idx].d) || '').split(';')), fa = String(was.p[idx].fa).split(';').filter(n => n && !drop.has(n));
+    // also minus what is no longer an answer of the list (a [drop] in the list file took it out)
+    if (!R.alive) R.alive = new Set(g.all(key).map(e => e.n));
+    const drop = new Set(String((P[idx] && P[idx].d) || '').split(';')), fa = String(was.p[idx].fa).split(';').filter(n => n && !drop.has(n) && R.alive.has(n));
     if (fa.length) (P[idx] || (P[idx] = {})).fa = fa.join(';');
   }
   // ---- the payload

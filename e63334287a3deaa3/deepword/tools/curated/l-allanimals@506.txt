@@ -1,0 +1,83 @@
+prompt: 506 | Name an animal whose name ends in O
+# List "allanimals", filter o$. A line must pass the filter as it is written: "buffalo" (bison), "komodo"
+# (komodo dragon), "galago" (bush baby), "dorado" (mahi mahi), "merino" (sheep) and "nemo"
+# (clownfish) are names the list keeps for other answers. This prompt's own lines come before the list's.
+
+[said]
+# Kangaroo, hippo and rhino are what almost everyone finds; then the flamingo and the armadillo, then the gecko.
+kangaroo
+hippo
+rhino
+--- 3
+flamingo
+armadillo
+buffalo
+gecko
+dingo
+mosquito
+cockatoo
+--- 10
+dodo
+komodo
+cuckoo
+bonobo
+leopard gecko
+water buffalo
+tree kangaroo
+wallaroo
+gentoo
+bongo
+nemo
+red kangaroo
+merino
+palomino
+pinto
+bronco
+mako
+calico
+pygmy hippo
+white rhino
+--- 30
+black rhino
+grey kangaroo
+galago
+dorado
+wahoo
+crested gecko
+tokay gecko
+day gecko
+junco
+vireo
+guanaco
+morpho
+blue morpho
+greater flamingo
+pink cockatoo
+sulphur crested cockatoo
+bonito
+pompano
+cisco
+coho
+lhasa apso
+cane corso
+cockapoo
+rat kangaroo
+indian rhino
+javan rhino
+house gecko
+apollo
+turaco
+
+[gem]
+# Two New Zealand birds (the purple swamphen with a red bill, and the blue-wattled crow with an organ-pipe song),
+# the bushy-tailed rat-kangaroo, the slow "softly-softly" primate of the African canopy, the olingo's little
+# cousin named in 2013, the gliding "flying lemur", the black-and-white tree kangaroo that lives on the ground,
+# and the little burrowing rodent of South America that says its own name.
+pukeko
+kokako
+potoroo
+potto
+olinguito
+colugo
+dingiso
+tuco tuco

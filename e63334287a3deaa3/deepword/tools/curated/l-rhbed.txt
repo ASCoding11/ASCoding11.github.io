@@ -1,0 +1,186 @@
+list: rhbed
+# Curated answers for the list "rhbed" (bank file l-rhbed.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   204 | Name a word that rhymes with BED
+# Then: node tools/curate.js check rhbed
+
+[said]
+# What people actually say, most said first: the short -ed and -ead words, then the short names, then the
+# everyday compounds of head, bread and bed.
+red
+head
+said
+--- 3
+bread
+dead
+fed
+led
+shed
+sled
+read
+--- 10
+spread
+thread
+fled
+wed
+tread
+dread
+shred
+sped
+ahead
+instead
+bled
+bred
+lead
+med
+ted
+ned
+fred
+zed
+ed
+pled
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+forehead
+redhead
+unsaid
+misled
+overhead
+embed
+inbred
+purebred
+cornbread
+shortbread
+flatbread
+banana bread
+garlic bread
+white bread
+bunk bed
+flowerbed
+waterbed
+bobsled
+misread
+unread
+widespread
+bedspread
+homestead
+spearhead
+airhead
+egghead
+bedhead
+behead
+undead
+coed
+moped
+biped
+stead
+cred
+jed
+watershed
+bloodshed
+hothead
+hammerhead
+blockhead
+bonehead
+deathbed
+riverbed
+seabed
+letterhead
+bighead
+
+[lure]
+# The long ones people reach for to look clever.
+gingerbread
+thoroughbred
+quadruped
+figurehead
+infrared
+sleepyhead
+arrowhead
+newlywed
+
+[gem]
+# Real, findable, and fun to land on.
+slugabed
+fiddlehead
+copperhead
+loggerhead
+thunderhead
+hogshead
+bobblehead
+samoyed
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+coed|co ed
+beebread|bee bread
+well bred|wellbred
+sourdough bread|sourdough loaf of bread
+# ---- bed
+bunk bed|bunkbed
+sofa bed|sofabed
+air bed|airbed
+sunbed|sun bed|tanning bed
+truck bed|truckbed
+testbed|test bed
+twin bed
+trundle bed
+camp bed
+# ---- read, said, fed, dead, med
+proofread|proof read
+reread|re read
+well read|wellread
+spoonfed|spoon fed
+well fed
+bottle fed
+force fed
+grass fed
+hand fed|handfed
+brain dead|braindead
+drop dead
+premed|pre med
+op ed|oped
+ill bred|illbred
+# ---- head
+warhead
+bobblehead|bobble head
+dunderhead
+gearhead|gear head
+petrolhead|petrol head
+roundhead
+mophead|mop head
+talking head
+# ---- bread
+banana bread
+garlic bread
+white bread|whitebread
+brown bread
+rye bread
+pita bread|pitta bread
+naan bread
+soda bread
+french bread
+sliced bread
+fry bread|frybread
+monkey bread
+wheat bread
+spoonbread|spoon bread
+# ---- shed
+bike shed|bikeshed
+garden shed
+# ---- animals and names (the list already has Ted, Ned and Fred)
+pinniped
+Samoyed
+Jed
+Ahmed
+Mohammed
+
+[drop]
+
+[show]
+ted|Ted
+ned|Ned
+fred|Fred
+ed|Ed

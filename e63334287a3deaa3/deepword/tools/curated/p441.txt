@@ -1,0 +1,128 @@
+list: ~441
+# Curated answers for the list "~441" (bank file p441.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   441 | Name a layer of the Earth or of its atmosphere
+# A fairly small set, but wider than the school diagram: the rock layers and the boundaries between them, the
+# layers of soil, the layers of air and the pauses between them, the charged layers that bounce radio waves, and
+# the "spheres" (water, ice, life) that earth science counts as layers of the planet.
+# Then: node tools/curate.js check ~441
+
+[said]
+# Most said first: the three from the cut-open-Earth diagram, then the two cores and the layers of air.
+crust
+mantle
+core
+--- 3
+inner core
+outer core
+atmosphere
+troposphere
+stratosphere
+ozone layer
+mesosphere
+--- 10
+thermosphere
+exosphere
+lithosphere
+ionosphere
+tectonic plates
+upper mantle
+lower mantle
+bedrock
+topsoil
+oceanic crust
+continental crust
+subsoil
+
+[lure]
+# The "clever" picks lots of people reach for: the soft layer the plates ride on and three of the "spheres".
+asthenosphere
+magnetosphere
+biosphere
+hydrosphere
+
+[gem]
+# The boundary named after a Croatian earthquake scientist, the lid on the weather, the frozen part of the
+# planet, the radio-bouncing layer a musical sends its cats to, the loose rubble over the bedrock and the dark
+# rotted layer at the top of the soil.
+moho
+tropopause
+cryosphere
+heaviside layer
+regolith
+humus
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+crust|earths crust|the crust|outer crust|krust|crust layer|surface|earths surface
+mantle|earths mantle|mantel|the mantle|mantle layer|mantal
+core|earths core|centre|center|the core|barysphere|nife|centrosphere|centre of the earth|center of the earth
+inner core|solid inner core|solid core|innercore|iron core
+outer core|liquid outer core|liquid core|molten core|outercore|molten outer core
+atmosphere|earths atmosphere|atmosfere|atmosphear|air layer
+troposphere|troposfere|tropospere|tropossphere|tropasphere|lower atmosphere|weather layer
+stratosphere|stratosfere|stratospere|statosphere|stratasphere
+mesosphere|mesosfere|mezosphere|mesospere|middle atmosphere
+thermosphere|thermosfere|thermospere|thermasphere
+exosphere|exosfere|exospere|outer atmosphere|exosphear
+ionosphere|ionosfere|ionisphere|ionospere
+ozone layer|ozonosphere|ozone shield|o zone|ozone layer of the atmosphere|ozon layer
+lithosphere|lithosfere|lithospere|lithosphear
+asthenosphere|aesthenosphere|asthenosfere|astenosphere|athenosphere|asthenospere
+magnetosphere|magnetosfere|magnetic field|earths magnetic field
+hydrosphere|hydrosfere|water layer|ocean|oceans|ocean layer
+biosphere|biosfere|life layer|ecosphere
+cryosphere|cryosfere|ice layer|ice sheets
+geosphere|geosfere
+tectonic plates|tectonic plate|lithospheric plates|continental plates|plate tectonics|crustal plates
+upper mantle|outer mantle|uppermost mantle
+lower mantle|inner mantle|deep mantle
+oceanic crust|ocean crust|sima|sea floor crust|ocean floor
+continental crust|sial|land crust
+bedrock|bed rock|solid rock|r horizon
+topsoil|top soil|soil|a horizon|surface soil|dirt|soil layer
+subsoil|sub soil|b horizon
+moho|mohorovicic|moho discontinuity|mohorovičić discontinuity|moho boundary|mohorovicic boundary|crust mantle boundary
+mesopause|meso pause
+tropopause|tropo pause
+stratopause|strato pause
+# ---- deeper rock layers and boundaries
+Transition zone|mantle transition zone|mid mantle
+D double prime layer|d double prime|d layer of the mantle|d prime prime|core mantle boundary layer
+Gutenberg discontinuity|core mantle boundary|gutenberg boundary|cmb
+Lehmann discontinuity|lehmann boundary|inner core boundary
+Conrad discontinuity|conrad boundary
+Innermost inner core|inner inner core|innermost core
+Low-velocity zone|low velocity zone|lvz
+Mesospheric mantle|mesosphere of the mantle
+Strata|stratum|rock strata|rock layers|sedimentary layers|sediment|sedimentary rock|sedimentary layer|layers of rock
+Aquifer|aquifers|groundwater layer|water bearing rock
+Permafrost|permafrost layer|frozen ground|active layer
+# ---- the layers of soil
+Humus|o horizon|organic layer|leaf litter|organic horizon|humus layer|organic matter
+Regolith|loose rock|rock rubble
+Parent material|c horizon|parent rock|weathered rock|saprolite|weathered bedrock
+E horizon|eluviated layer|eluviation layer|leached layer
+Pedosphere|soil sphere|pedosfere
+# ---- more layers of air and their edges
+Thermopause|thermo pause
+Exobase|exopause|critical level
+Turbopause|homopause
+Homosphere|homosfere
+Heterosphere|heterosfere
+Planetary boundary layer|boundary layer|atmospheric boundary layer|pbl|surface layer|friction layer
+Heaviside layer|kennelly heaviside layer|e layer|e region|kennelly heaviside|heavyside layer
+Appleton layer|f layer|f region|f2 layer|appleton barnett layer
+D layer|d region|d layer of the ionosphere
+Plasmasphere|plasmasfere
+Sodium layer|mesospheric sodium layer
+Geocorona|geo corona
+Chemosphere|chemosfere
+Neutrosphere
+
+[drop]
+
+[show]
+moho|Moho

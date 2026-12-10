@@ -1,0 +1,54 @@
+prompt: 679 | Name a musical instrument that starts with a vowel or B
+# A, E, I, O, U or B as the first letter. This prompt's own lines come before the list's.
+
+[said]
+bass
+ukulele
+banjo
+--- 3
+accordion
+electric guitar
+oboe
+organ
+bassoon
+bongos
+acoustic guitar
+--- 10
+bass drum
+bells
+bugle
+euphonium
+upright bass
+alto saxophone
+english horn
+bass clarinet
+erhu
+balalaika
+bouzouki
+bodhran
+oud
+electric piano
+autoharp
+boomwhackers
+baritone
+electric violin
+banjolele
+bass ukulele
+--- 30
+irish harp
+bandoneon
+bansuri
+
+[lure]
+bagpipes
+ocarina
+
+[gem]
+Alphorn
+Otamatone
+Aeolian harp
+Berimbau
+Ophicleide
+Ondes Martenot
+Bullroarer
+Uilleann pipes

@@ -1,0 +1,141 @@
+list: rhmoon
+# Curated answers for the list "rhmoon" (bank file l-rhmoon.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   201 | Name a word that rhymes with MOON
+# Then: node tools/curate.js check rhmoon
+
+[said]
+# What people actually say, most said first: the short -oon and -une words, then the two-syllable -oon words.
+spoon
+soon
+june
+--- 3
+noon
+tune
+balloon
+cartoon
+raccoon
+dune
+prune
+--- 10
+loon
+maroon
+goon
+boon
+swoon
+croon
+rune
+teaspoon
+toon
+immune
+platoon
+saloon
+tablespoon
+macaroon
+neptune
+fortune
+tycoon
+bassoon
+buffoon
+pontoon
+--- 30
+# Past here an answer scores 70: words most people know, but few say first.
+commune
+dragoon
+hewn
+strewn
+opportune
+tribune
+lampoon
+festoon
+full moon
+new moon
+half moon
+blue moon
+sand dune
+hot air balloon
+water balloon
+cameroon
+cancun
+autotune
+attune
+forenoon
+high noon
+wooden spoon
+
+[lure]
+# The ones people reach for to look clever.
+afternoon
+honeymoon
+typhoon
+monsoon
+lagoon
+baboon
+cocoon
+harpoon
+
+[gem]
+# Real, findable, and fun to land on.
+doubloon
+spittoon
+pantaloon
+picayune
+tutankhamun
+impugn
+saskatoon
+contrabassoon
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+buffoon|bafoon
+balloon|baloon
+pantaloon|pantaloons
+# ---- moon
+full moon
+new moon
+half moon|halfmoon
+blue moon
+harvest moon
+crescent moon
+blood moon
+supermoon|super moon
+# ---- spoon, noon, tune, dune, balloon, coon
+wooden spoon
+silver spoon
+greasy spoon
+high noon
+autotune|auto tune
+show tune|showtune
+importune
+sand dune
+hot air balloon
+water balloon
+maine coon
+# ---- well-known names (the list already has June, Neptune and Saskatoon)
+Cameroon
+Cancun
+Kowloon
+Brigadoon
+Tutankhamun|tutankhamon
+Crab rangoon|rangoon
+# ---- added on resume (misfortune taken out: its last syllable is a weak "chun", not "moon")
+serving spoon
+theme tune
+too soon
+quarter moon
+man in the moon
+over the moon
+weather balloon
+party balloon
+spittoon|spitoon
+doubloon|dubloon
+bassoon|basoon
+
+[drop]
+
+[show]
+june|June
+neptune|Neptune
+saskatoon|Saskatoon

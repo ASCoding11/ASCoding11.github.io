@@ -1,0 +1,213 @@
+list: w_toprow
+# Curated answers for the list "w_toprow" (bank file l-w_toprow.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   707 | Name a word you can type using only the top row of a keyboard
+# The list is worked out from the word list by rule (only the letters Q W E R T Y U I O P), so it is complete: this
+# file ranks it (the short everyday words are all ranked, so only real finds are deep), names the lures and gems,
+# and adds a few well-known names and the record holder. Every line was checked against the ten letters.
+# Then: node tools/curate.js check w_toprow
+
+[said]
+# What people actually say, most said first: TYPEWRITER is the famous one, then the short everyday words.
+typewriter
+you
+pretty
+--- 3
+quiet
+write
+puppy
+tree
+your
+power
+we
+--- 10
+to
+it
+up
+out
+two
+too
+top
+toy
+try
+pie
+pet
+pot
+put
+eye
+type
+true
+pepper
+quit
+queue
+rope
+--- 30
+# Past here an answer scores 70: the everyday short words, then the longer ordinary ones.
+were
+our
+yet
+wet
+row
+tie
+toe
+tip
+pit
+pop
+rip
+rot
+per
+owe
+wow
+or
+wire
+poor
+tire
+tour
+trip
+pipe
+pure
+root
+port
+poet
+pour
+peer
+weep
+wipe
+riot
+tore
+wore
+ripe
+pier
+prey
+pity
+quite
+quote
+tower
+route
+query
+equip
+tutor
+troop
+trout
+otter
+worry
+witty
+petty
+poetry
+pottery
+potter
+terror
+error
+report
+reporter
+writer
+wrote
+upper
+outer
+prior
+proper
+property
+require
+retire
+twitter
+tweet
+typo
+yeti
+tutu
+peep
+poop
+puppet
+turret
+tiptoe
+rewrite
+priority
+territory
+output
+equity
+purity
+porter
+pew
+pup
+pep
+pip
+tot
+toot
+pro
+yep
+yup
+yo
+euro
+trio
+tyre
+poppy
+eerie
+erupt
+retro
+putty
+terrier
+router
+wetter
+wiper
+tepee
+potty
+puree
+peppy
+oreo
+europe
+peru
+yoyo
+wii
+
+[lure]
+# The "clever" picks lots of people reach for: the keyboard itself and the other ten-letter record holders.
+qwerty
+proprietor
+perpetuity
+repertoire
+prototype
+
+[gem]
+# Real, findable, and a small joy to think of.
+pirouette
+puppeteer
+potpourri
+tripwire
+toupee
+pewter
+treetop
+eeyore
+
+[deep]
+
+[add]
+# ---- two-word and hyphenated spellings of words the list has
+tiptoe|tip toe
+tiptop|tip top|tip-top
+potpie|pot pie
+wipeout|wipe out
+# ---- the eleven-letter record holders and a toy
+Rupturewort|rupturewort
+Teeter-totter|teetertotter|teeter totter
+Yo-yo|yoyo|yo yo
+# ---- well-known names
+Europe|europe
+Peru|peru
+Quito|quito
+Porto|porto
+Rio|rio
+Erie|erie
+Oreo|oreo
+Wii|wii
+Eeyore|eeyore
+Tweety|tweety
+Poirot|poirot
+Pierre|pierre
+Pippi|pippi
+# ---- forms the bank left out: build.js folded each into its plural or singular twin, which a word prompt (exact
+# spelling only) then never accepts. Worked out with the game's own rule code. Each is a spelling of its twin.
+
+# ---- end of the folded forms
+
+[drop]
+
+[show]

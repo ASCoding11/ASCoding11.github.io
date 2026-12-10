@@ -1,0 +1,91 @@
+prompt: 409 | Name a UK town or city ending in ton, ter, ham or ford
+# List "ukcities", filter ton$|ter$|ham$|ford$. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+#
+# About 800 places pass. The endings point straight at the big names (Manchester, Birmingham, Oxford), then at
+# the "-hampton" and "-chester" cities and the football towns. After this file's lines the list's own said
+# lines that pass the filter follow in their order (Hamilton, Kidderminster, Dartford and so on), all at 70.
+# A place that passes only by a short name people really use (Stratford for Stratford-upon-Avon, Kingston,
+# Stockton, Leamington) is taken under that short name.
+
+[said]
+manchester
+birmingham
+oxford
+--- 3
+nottingham
+brighton
+southampton
+leicester
+chester
+bradford
+exeter
+--- 10
+wolverhampton
+winchester
+gloucester
+worcester
+lancaster
+preston
+luton
+durham
+tottenham
+fulham
+west ham
+watford
+bolton
+northampton
+colchester
+doncaster
+hereford
+chichester
+stratford
+eton
+--- 30
+rotherham
+oldham
+brentford
+westminster
+salford
+chelmsford
+cheltenham
+stafford
+telford
+bedford
+guildford
+taunton
+warrington
+darlington
+
+[lure]
+# The trick picks: names everyone knows from another country that are real British towns too. Washington is
+# in Tyne and Wear, Boston in Lincolnshire, Wellington in Somerset, Houston in Renfrewshire, and Kingston is
+# Kingston upon Thames. (Wrexham is a lure from the list file.)
+washington
+boston
+wellington
+houston
+kingston
+
+[deep]
+# Hand-written answers that are deep in this prompt (see the list file). None: the hand-written ones that pass
+# are all well known.
+
+[gem]
+# A real village in Nottinghamshire that Batman's city borrowed its name from, four towns whose spelling hides
+# how they are said (Towcester, Leominster, Cirencester, Uttoxeter), the carpet town, the abbey town by
+# Hadrian's Wall, and the Cheshire town of Mrs Gaskell's Cranford.
+gotham
+towcester
+leominster
+cirencester
+uttoxeter
+axminster
+hexham
+knutsford
+
+[add]
+# Nothing: no real answer is kept out by the filter.
+
+[drop]
+# Nothing: the wrong spellings that reached this filter are dropped in the list file.

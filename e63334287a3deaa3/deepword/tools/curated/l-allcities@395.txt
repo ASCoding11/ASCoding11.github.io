@@ -1,0 +1,88 @@
+prompt: 395 | Name a city that starts with T
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Tokyo leads, then Toronto and
+# Tampa; Timbuktu is the answer people think nobody else will give.
+
+[said]
+tokyo
+toronto
+tampa
+--- 3
+taipei
+tehran
+tel aviv
+tucson
+tulsa
+turin
+tallahassee
+--- 10
+townsville
+toowoomba
+tijuana
+tianjin
+tallinn
+tashkent
+tripoli
+tunis
+toulouse
+thessaloniki
+toledo
+topeka
+trenton
+tbilisi
+tirana
+tacoma
+tamworth
+taunton
+torquay
+trieste
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+tangier
+tempe
+tuscaloosa
+texarkana
+telford
+truro
+trondheim
+tampere
+turku
+taichung
+tainan
+toyota
+tabriz
+taif
+tarawa
+torshavn
+traralgon
+tweed heads
+trier
+toulon
+tours
+troyes
+taos
+trujillo
+tucuman
+temuco
+tananarive
+titograd
+tshwane
+taegu
+tsingtao
+thira
+
+[lure]
+timbuktu
+tegucigalpa
+
+[deep]
+
+[gem]
+thimphu
+tombstone
+truth or consequences
+tromso
+timisoara
+
+[add]
+
+[drop]

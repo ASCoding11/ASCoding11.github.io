@@ -1,0 +1,137 @@
+list: dreamworks
+# Curated answers for the list "dreamworks" (bank file l-dreamworks.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   539 | Name a DreamWorks animated movie
+# A closed set: every DreamWorks Animation feature from Antz (1998) to Forgotten Island (September 2026), the three
+# Aardman co-productions, Joseph: King of Dreams, and the two feature-length films made for streaming (Megamind vs.
+# the Doom Syndicate, Trollhunters: Rise of the Titans). Checked December 2026: Shrek 5 is not out until 2027.
+# The bank ran The Bad Guys into Wallace and Gromit as a spelling: it is pulled out and added below.
+# Then: node tools/curate.js check dreamworks
+
+[said]
+# Most said first: the ogre, the panda and the dragon.
+shrek
+kung fu panda
+how to train your dragon
+--- 3
+madagascar
+shrek 2
+the boss baby
+trolls
+puss in boots
+the bad guys
+bee movie
+--- 10
+megamind
+the wild robot
+puss in boots the last wish
+kung fu panda 2
+how to train your dragon 2
+shrek the third
+shrek forever after
+madagascar 3
+madagascar escape 2 africa
+the croods
+shark tale
+home
+kung fu panda 3
+kung fu panda 4
+trolls world tour
+trolls band together
+the bad guys 2
+dog man
+captain underpants
+penguins of madagascar
+--- 30
+# Past here an answer scores 70.
+the hidden world
+monsters vs aliens
+over the hedge
+rise of the guardians
+turbo
+spirit
+abominable
+the boss baby family business
+the croods a new age
+
+[lure]
+# The "bet nobody says this" picks that plenty of people say.
+antz
+the prince of egypt
+the road to el dorado
+chicken run
+
+[gem]
+# The ones people forget are DreamWorks: a sailor voiced by Brad Pitt, the Prince of Egypt's follow-up, two Aardman
+# co-productions, a boy afraid of the dark, and the horse film's sequel.
+sinbad
+joseph king of dreams
+wallace and gromit
+flushed away
+orion and the dark
+spirit untamed
+
+[deep]
+# Weight-1 films and the adds below are deep without a line.
+
+[add]
+# ---- the film the bank lost
+The Bad Guys|bad guys movie|the bad guys movie
+# ---- feature-length films made for streaming
+Megamind vs. the Doom Syndicate|megamind 2|megamind vs the doom syndicate|megamind versus the doom syndicate|megamind vs doom syndicate
+Trollhunters: Rise of the Titans|trollhunters rise of the titans|rise of the titans|trollhunters
+# ---- more spellings
+shrek|shrek 1|shrek the movie
+shrek 2|shrek two
+shrek the third|shrek three|shrek the 3rd
+shrek forever after|shrek the final chapter|shrek forever|shrek four
+kung fu panda|kung fu panda 1|kfp
+kung fu panda 2|kfp 2|kung fu panda two
+kung fu panda 3|kfp 3|kung fu panda three
+kung fu panda 4|kfp 4|kung fu panda four
+how to train your dragon|how to train a dragon|how to train your dragon 1
+how to train your dragon 2|httyd 2|how to train your dragon two
+the hidden world|httyd 3|how to train your dragon three|hidden world|httyd the hidden world
+madagascar|madagascar 1
+madagascar escape 2 africa|madagascar escape to africa|escape 2 africa|madagascar two|escape to africa
+madagascar 3|europes most wanted|madagascar three
+penguins of madagascar|penguins|madagascar penguins|the penguins of madagascar movie
+the boss baby|boss baby 1
+the boss baby family business|boss baby family business|family business|the boss baby 2
+trolls|trolls 1|trolls movie
+trolls world tour|trolls 2|trolls two|world tour
+trolls band together|trolls 3|trolls three|band together
+puss in boots|puss n boots|puss in boots 1
+puss in boots the last wish|puss in boots 2|puss in boots last wish|the last wish
+megamind|megamind 1
+shark tale|shark tail
+monsters vs aliens|monsters v aliens|monsters and aliens|monster vs aliens
+the croods|croods 1
+the croods a new age|the croods 2|croods a new age|a new age
+home|dreamworks home
+rise of the guardians|rise of guardians|the guardians
+the prince of egypt|prince of egypt movie
+the road to el dorado|road to eldorado
+spirit stallion of the cimarron|spirit the stallion of the cimarron|spirit stallion
+spirit untamed|spirit 2
+chicken run|chicken run 1
+antz|ants
+wallace and gromit|wallace and grommit|were rabbit|the curse of the were rabbit|wallace and gromit the curse of the were rabbit|curse of the were rabbit|wallace and gromit curse of the were rabbit
+the bad guys 2|bad guys 2|bad guys two
+the wild robot|wild robot movie
+captain underpants the first epic movie|captain underpants movie|captain underpants the movie
+dog man|dog man movie|dog man the movie
+mr peabody and sherman|peabody and sherman|mr peabody
+sinbad legend of the seven seas|sinbad legend of the 7 seas
+joseph king of dreams|joseph
+ruby gillman teenage kraken|teenage kraken
+orion and the dark|orion
+gabbys dollhouse the movie|gabbys dollhouse movie
+
+[drop]
+# The bank file glued "the bad guys" onto Wallace and Gromit as two extra spellings (a lost separator).
+wallace and gromit|the bad guys
+wallace and gromit|bad guys
+wallace and gromit|curse of the were rabbthe bad guys
+
+[show]

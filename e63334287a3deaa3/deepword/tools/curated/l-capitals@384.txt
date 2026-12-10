@@ -1,0 +1,70 @@
+prompt: 384 | Name a capital city that ends in A
+# List "capitals", filter a$. All 56 capitals on the list whose English name ends in A are here, checked one by
+# one. Eight more pass under a real name that ends in A and pay 70: Roma (placed below, because a class does say
+# it), Moskva, Athina, Lisboa, Warszawa, Praha, and Panama and Guatemala (Ciudad de Panama, Ciudad de Guatemala:
+# both capitals carry their country's name).
+
+[said]
+# Canada's and Australia's come first for an English-speaking class, then Vienna.
+ottawa
+canberra
+vienna
+--- 3
+havana
+lima
+manila
+jakarta
+brasilia
+bogota
+ankara
+--- 10
+sofia
+doha
+addis ababa
+pretoria
+accra
+abuja
+managua
+riga
+dhaka
+kinshasa
+kampala
+bratislava
+luanda
+astana
+roma
+valletta
+nicosia
+tirana
+lusaka
+suva
+--- 30
+# Known to a keen player, said by almost nobody (70).
+dodoma
+monrovia
+juba
+sanaa
+
+[lure]
+# Ljubljana and Tegucigalpa are the list's own lures: the two "clever" -a capitals pay 30 here.
+
+[deep]
+# Nothing to write: N'Djamena, Bujumbura, Victoria, Tarawa, Port Vila, Pristina, Gitega, Lobamba, Putrajaya,
+# Hargeisa, Avarua, Noumea and Hagatna are deep because no said line names them, like the gems.
+
+[gem]
+# Tonga, the Solomon Islands, Samoa, Cape Verde, Eritrea, Montenegro, the capital in the Pyrenees and Bahrain.
+nukualofa
+honiara
+apia
+praia
+asmara
+podgorica
+andorra la vella
+manama
+
+[add]
+
+[drop]
+# Let through only by "Ouaga", the short name people in Burkina Faso use for Ouagadougou.
+ouagadougou

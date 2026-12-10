@@ -1,0 +1,87 @@
+prompt: 280 | Name a sport that starts with S
+# The big S sports first, then the Olympic ones, then backyard and beach games. Every sport on the list that
+# starts with S counts here without a line.
+
+[said]
+soccer
+swimming
+softball
+--- 3
+skiing
+skateboarding
+surfing
+snowboarding
+squash
+sailing
+sprinting
+--- 10
+shot put
+scuba diving
+skydiving
+speed skating
+ski jumping
+sumo
+skeleton
+synchronized swimming
+show jumping
+sledding
+snooker
+skipping
+steeplechase
+strongman
+spikeball
+snorkeling
+shooting
+shuffleboard
+sand volleyball
+street hockey
+--- 30
+snowshoeing
+snowmobiling
+surf lifesaving
+sled hockey
+slalom
+speedway
+sambo
+super g
+stock car racing
+skimboarding
+sandboarding
+stoolball
+soft tennis
+snow tubing
+sport climbing
+stickball
+scootering
+slacklining
+skittles
+sitting volleyball
+snow volleyball
+ski racing
+snowkiting
+springboard diving
+snowboard cross
+slopestyle
+sea kayaking
+
+[lure]
+sepak takraw
+speedcubing
+sport stacking
+shin kicking
+
+[deep]
+
+[gem]
+shinty
+savate
+skijoring
+schwingen
+swimrun
+ski mountaineering
+speed climbing
+sipa
+
+[add]
+
+[drop]

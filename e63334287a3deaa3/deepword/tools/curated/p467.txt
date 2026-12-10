@@ -1,0 +1,91 @@
+list: ~467
+# Curated answers for the list "~467" (bank file p467.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   467 | Name a state of matter or a change of state
+# Nearly a closed set: the four everyday states, the changes between them, and the exotic states physicists name
+# (superfluid, supersolid, quark-gluon plasma, time crystal). The list had 25; this adds the exotic states and the
+# changes it missed, and the words people actually type (vapour, defrosting, desublimation). Examples of a state
+# (ice, steam) are not states and are left out. Gel and colloid are hand-written and stay, but they are mixtures
+# rather than states, so they are ranked low instead of scoring as deep.
+# Then: node tools/curate.js check ~467
+
+[said]
+# Most said first: the three states, then the changes from the water-cycle diagram.
+solid
+liquid
+gas
+--- 3
+plasma
+melting
+freezing
+evaporation
+condensation
+boiling
+sublimation
+--- 10
+deposition
+vaporization
+solidification
+thawing
+gel
+colloid
+
+[lure]
+# The "fifth state" that everyone who knows one exotic state names.
+bose einstein condensate
+
+[gem]
+# Real states few people think of: what a phone screen is made of, the liquid that climbs out of its cup, the fluid
+# that is neither liquid nor gas, the soup the universe began as, the solid that flows, and the crystal that
+# repeats in time.
+liquid crystal
+superfluid
+supercritical fluid
+quark gluon plasma
+supersolid
+time crystal
+
+[deep]
+
+[add]
+# ---- spellings for answers the list has
+solid|solids|solid state
+liquid|liquids|liquid state|fluid
+gas|gases|gaseous|gas state|vapor|vapour|gaseous state
+plasma|plasma state|ionized gas|ionised gas
+melting|melts|melted
+freezing|freezes|frozen
+evaporation|evaporates|evaporated|evaporization
+condensation|condenses|condensed|condensating|condensate
+boiling|boils|boiled
+sublimation|sublimate|sublimating|subliming|sublimates
+deposition|desublimation|deposit|depositing|reverse sublimation|resublimation
+vaporization|vaporizing|vaporising|vaporise|vaporized|vapourisation|vapourization
+solidification|solidifies|solidified|hardening|setting
+thawing|thaws|defrosting|defrost|thawed
+bose einstein condensate|bec|bose einstein|bose condensate|einstein bose condensate
+ionization|ionizing|ionising|ionize|ionise
+recombination|deionization|deionisation|plasma recombination
+liquefaction|liquefying|liquefy|liquification|liquifying
+crystallization|crystallizing|crystallising|crystallize|crystallise|crystalization
+superfluid|superfluidity|super fluid
+supercritical fluid|supercritical|super critical fluid
+liquid crystal|liquid crystals
+# ---- states the list was missing
+Supersolid|super solid
+Quark gluon plasma|quark plasma|qgp|quark soup
+Time crystal|time crystals
+Fermionic condensate|fermi condensate|fermion condensate
+Degenerate matter|neutron degenerate matter|electron degenerate matter|neutronium|neutron matter
+Quark matter|strange matter
+Rydberg matter
+Superconductor|superconducting state|superconductivity
+Amorphous solid|glass|glassy state|non crystalline solid
+Crystalline solid|crystal|crystalline
+# ---- changes the list was missing
+Vitrification|glass transition|vitrify
+Regelation
+
+[drop]
+
+[show]

@@ -1,0 +1,354 @@
+list: ab_sushi
+# Curated answers for the list "ab_sushi" (bank file l-ab_sushi.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   839 | Name a kind of sushi or sushi roll
+# The game already takes "x roll" and "x sushi" for any answer x, so the spellings below leave those words off.
+# Then: node tools/curate.js check ab_sushi
+
+[said]
+# The takeaway menu first (California, salmon, tuna), then the house rolls, then what is on the conveyor belt.
+california
+salmon
+tuna
+--- 3
+spicy tuna
+philadelphia
+dragon
+nigiri
+shrimp tempura
+rainbow
+eel
+--- 10
+sashimi
+maki
+avocado
+cucumber
+hand roll
+yellowtail
+spider
+crunchy
+volcano
+caterpillar
+boston
+alaska
+kani
+ebi
+spicy salmon
+tako
+vegetable
+salmon avocado
+tiger roll
+sweet potato
+--- 30
+# Past here an answer scores 70: on most menus, but few say them first.
+ika
+hotate
+saba
+masago
+las vegas roll
+godzilla roll
+uramaki
+hosomaki
+maguro
+sake
+otoro
+tuna avocado
+eel avocado
+spicy crab
+dynamite
+chicken teriyaki
+salmon skin
+spicy yellowtail
+smoked salmon
+chicken katsu
+kanikama
+makizushi
+temakizushi
+inarizushi
+aburi
+sushi burrito
+lobster
+deep fried roll
+shrimp avocado
+wagyu
+
+[lure]
+# The "clever" picks lots of people reach for: the Japanese names every sushi fan knows.
+uni
+tamago
+inari
+toro
+ikura
+tobiko
+futomaki
+chirashi
+
+[gem]
+# Real, findable, and a small joy to think of.
+gunkan
+temari
+oshizushi
+negitoro
+kanpyo
+ehomaki
+funazushi
+anago
+
+[deep]
+# Hand-written answers that are true but that few people would say.
+chutoro
+hokkigai
+natto
+oshinko
+sunset roll
+firecracker roll
+amaebi
+
+[add]
+# ---- more spellings for answers the list already has: the rolls
+california|cali|california maki|crab avocado|crab and avocado|kani avocado
+spicy tuna|spicy tuna maki|spicy maguro
+salmon|salmon nigiri|salmon maki|shake|salmon sashimi
+tuna|tuna nigiri|tekka|tekka maki|tekkamaki|tuna maki
+philadelphia|bagel|jb|japanese bagel|salmon and cream cheese|salmon cream cheese|cream cheese
+dragon|dragon maki
+rainbow|rainbow maki
+shrimp tempura|fried shrimp|ebi tempura|ebi ten|tempura shrimp|prawn tempura|tempura prawn|ebi fry
+eel|freshwater eel|bbq eel|unagi nigiri|unagi maki
+nigiri|nigirizushi|hand pressed
+maki|makimono|norimaki|rolled sushi|cut roll
+hand roll|cone|handroll|temaki sushi
+yellowtail|hamachi nigiri|japanese yellowtail
+avocado|avo|avocado maki|avocado nigiri
+cucumber|kappamaki|cucumber maki|kyuri
+spider|soft shell crab|softshell crab
+crunchy|crunch|crunchy shrimp|tempura crunch|crispy
+volcano|lava
+alaska|alaskan
+futomaki|fat roll|thick roll|futo maki|big roll
+inari|tofu pocket|tofu skin|fried tofu|bean curd|inari pocket|aburaage|tofu
+tiger roll|tiger
+las vegas roll|vegas|las vegas
+sunset roll|sunset
+godzilla roll|godzilla
+firecracker roll|firecracker
+# ---- more spellings: styles
+uramaki|inside out|iso|inside out maki
+hosomaki|thin roll|hoso maki|hoso
+gunkan|gunkanmaki|battleship|gunkan maki|warship
+chirashi|chirashizushi|scattered sushi|chirashi bowl|sushi bowl
+oshizushi|pressed sushi|box sushi|hakozushi|oshi
+temari|temarizushi|ball sushi
+narezushi|fermented sushi
+kakinoha|kakinohazushi|persimmon leaf sushi
+edomae|edo style
+sabazushi|mackerel pressed sushi
+# ---- more spellings: toppings by their English names
+uni|bafun uni|murasaki uni|urchin
+tobiko|flying fish roe
+masago|capelin roe|smelt roe
+toro|tuna belly
+chutoro|medium fatty tuna
+maguro|bluefin|bluefin tuna|hon maguro|akami|lean tuna
+ebi|shrimp|prawn|cooked shrimp|shrimp nigiri
+amaebi|ama ebi|spot prawn
+ika|cuttlefish
+saba|shime saba|cured mackerel
+tamago|egg|sweet egg|egg omelette|egg nigiri|japanese omelette|gyoku
+hotate|hotategai
+hokkigai|surf clam|hokki
+kani|crab meat|real crab
+natto|nattomaki|fermented soybean
+oshinko|pickled radish|takuan|daikon|pickled daikon|shinko maki
+kanpyo|kampyo|gourd|dried gourd|kanpyo maki
+aji|horse mackerel|jack mackerel
+iwashi|sardine
+sanma|pacific saury|saury
+kohada|gizzard shad
+tai|sea bream|snapper|red snapper
+madai|red sea bream
+hirame|flounder|fluke|halibut
+karei|flatfish
+suzuki|sea bass|japanese sea bass
+kanpachi|amberjack|greater amberjack
+shima aji|striped jack
+engawa|flounder fin|fluke fin
+anago|sea eel|conger eel|saltwater eel
+akagai|ark shell|red clam|blood clam
+torigai|cockle
+mirugai|geoduck|giant clam
+aoyagi|round clam
+tairagai|pen shell
+awabi|abalone
+shako|mantis shrimp
+botan ebi|botan shrimp
+kazunoko|herring roe
+mentaiko|pollock roe|spicy cod roe|tarako
+shirako|milt|cod milt
+ankimo|monkfish liver
+katsuo|bonito|skipjack|skipjack tuna
+buri|adult yellowtail
+nodoguro|blackthroat seaperch|akamutsu
+kinmedai|golden eye snapper|splendid alfonsino
+kisu|whiting|japanese whiting
+sayori|halfbeak|needlefish
+hamo|pike conger|pike eel
+hatahata|sandfish
+shirauo|icefish
+hotaru ika|firefly squid
+kawahagi|filefish
+isaki|grunt|chicken grunt
+mebaru|rockfish
+kasago|scorpionfish
+okoze|stonefish
+hokke|atka mackerel
+sawara|spanish mackerel
+tachiuo|cutlassfish|beltfish|hairtail
+hata|grouper
+kue|longtooth grouper
+ainame|greenling
+shiroebi|white shrimp|shiro ebi|glass shrimp
+sakura ebi|sakura shrimp|cherry shrimp
+kuruma ebi|tiger prawn|japanese tiger prawn
+kegani|horsehair crab|hairy crab
+zuwaigani|snow crab
+tarabagani|king crab
+mategai|razor clam
+hamaguri|hard clam|clam
+shijimi|freshwater clam
+# ---- rolls from Western menus
+Spicy salmon|spicy sake
+Salmon avocado|salmon and avocado|sake avocado
+Tuna avocado|tuna and avocado
+Eel avocado|unagi avocado|eel and avocado
+Eel cucumber|unakyu|eel and cucumber|unagi cucumber
+Shrimp avocado|shrimp and avocado|prawn avocado|ebi avocado
+Yellowtail scallion|negihama|yellowtail and scallion|hamachi scallion
+Spicy yellowtail|spicy hamachi
+Spicy crab|spicy kani|spicy california
+Spicy scallop
+Spicy shrimp|spicy prawn
+Salmon skin|crispy salmon skin
+Sweet potato|sweet potato tempura|yam|yam tempura
+Vegetable|veggie|vegetarian|vegetable maki|garden|yasai
+Avocado cucumber|avocado and cucumber|asparagus avocado cucumber|aac
+Asparagus
+Mushroom|shiitake
+Pumpkin|kabocha|pumpkin tempura
+Vegetable tempura|veggie tempura|tempura vegetable
+Jalapeno|jalapeno popper
+Mango|shrimp mango
+Dynamite
+Red dragon
+Black dragon
+Green dragon
+Phoenix
+Lion king
+Crazy
+Rock and roll|rock n roll
+Shaggy dog
+Yum yum
+Pink lady
+Sweetheart|heart|valentine
+Cherry blossom|sakura
+Surf and turf
+Hawaiian
+Mexican
+New York
+Texas
+Seattle
+Manhattan
+Baked salmon
+Lobster|lobster tempura|ise ebi|spiny lobster
+Crawfish|crayfish|spicy crawfish
+Smoked salmon|smoked salmon maki
+Aburi|aburi salmon|seared salmon|torched salmon|flame seared
+Salmon belly|salmon toro|toro salmon|harasu
+Seared tuna|tuna tataki|tataki|pepper tuna|peppered tuna
+Tuna mayo|tuna salad|tuna corn|tuna mayonnaise|tsunamayo
+Chicken teriyaki|teriyaki chicken|chicken
+Chicken katsu|katsu
+Chicken tempura|crispy chicken
+Prawn katsu|ebi katsu
+Duck|crispy duck|duck hoisin|kamo
+Wagyu|wagyu nigiri|beef|beef nigiri|wagyu beef|seared beef
+Kanikama|crab stick|imitation crab|surimi|crab salad|kani salad|crab mayo
+Corn|corn mayo|corn gunkan|sweetcorn
+Wakame|seaweed salad|seaweed
+Deep fried roll|fried roll|crispy roll|tempura fried roll
+Naruto|cucumber wrapped|riceless
+Soy paper|soy wrap|mamenori
+Fruit|dessert|frushi
+# ---- new shapes
+Sushi burrito|sushirrito|sushi wrap|burrito
+Sushi sandwich|onigirazu
+Sushi cake|sushi tower|sushi stack
+Sushi pizza
+Sushi donut|sushi doughnut
+Sushi bake
+Sushi taco
+# ---- regional styles from Japan
+Ehomaki|eho maki|lucky direction roll
+Battera
+Sasazushi|bamboo leaf sushi
+Masuzushi|masu no sushi
+Mehari|meharizushi
+Chakin|chakinzushi
+Tekone|tekonezushi
+Gomoku|gomokuzushi|mixed sushi
+Mushizushi|steamed sushi|nuku zushi
+Bozushi|bo sushi|stick sushi|rod sushi
+Sugatazushi|whole fish sushi
+Kazari maki|kazarimaki|decorative roll|flower roll
+Toro taku|torotaku
+Ume shiso|umeboshi|ume|plum|umekyu|plum and shiso
+# ---- more toppings
+Albacore|white tuna|bincho|binnaga|shiro maguro|bintoro
+Escolar|super white tuna|butterfish
+Yellowfin|ahi|ahi tuna|kihada
+Hiramasa|yellowtail amberjack|kingfish
+Shiromi|white fish|whitefish
+Shirasu|whitebait|baby sardines
+Masu|trout|ocean trout|cherry salmon|sakura masu|salmon trout
+Ayu|sweetfish
+Kamasu|barracuda
+Ishidai|striped beakfish|knifejaw
+Managatsuo|pomfret
+Hobo|gurnard
+Amadai|tilefish
+Kochi|flathead
+Kinki|kichiji|thornyhead
+Kajiki|swordfish|marlin|mekajiki
+Fugu|pufferfish|blowfish
+Sumi ika|sumiika|ink squid
+Aori ika|bigfin reef squid
+Tsubugai|whelk
+Sazae|turban shell
+Kobashira|baby scallops
+Kaki|oyster|fried oyster
+Sujiko|salmon roe sac
+Kani miso|crab miso
+Ebiko|shrimp roe
+Uzura|quail egg|quail egg gunkan
+Gobo|burdock|yamagobo|pickled burdock
+Kaiware|daikon sprouts|radish sprouts
+Nasu|eggplant|eggplant nigiri|aubergine
+Yamaimo|mountain yam|nagaimo|tororo
+# ---- more classics from Japanese counters and conveyor belts
+tako|mizudako|boiled octopus
+otoro|kama toro|fattiest tuna
+Tuna cucumber|tekkyu|tuna and cucumber
+Salmon cucumber|salmon and cucumber
+Yellowtail jalapeno|hamachi jalapeno
+Peanut avocado|peanut and avocado
+Salad maki|sarada maki|salad
+Himokyu
+Anakyu|anago cucumber
+Zuke|zuke maguro|marinated tuna
+Kobujime|kombu cured fish
+Nishin|herring
+Aka ebi|red shrimp|argentine red shrimp
+Geso|squid tentacles|squid legs
+Yari ika|spear squid
+Komochi konbu|herring roe on kelp|kazunoko kombu
+Tobiuo|flying fish

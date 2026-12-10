@@ -1,0 +1,118 @@
+prompt: 23 | Name a river in the United States
+# List "rivers". The data tags its American rivers, so about 640 are taken. Order: the three of every school map,
+# then the big western and eastern rivers, then city and regional rivers a class reaches late.
+
+[said]
+mississippi
+missouri
+colorado
+--- 3
+hudson
+rio grande
+ohio
+columbia
+snake
+potomac
+tennessee
+--- 10
+delaware
+arkansas
+red river
+yukon
+charles
+chicago
+st lawrence
+sacramento
+susquehanna
+platte
+yellowstone
+savannah
+james
+niagara
+salmon
+alabama
+kentucky river
+illinois
+san joaquin
+connecticut
+--- 30
+gila
+pecos
+brazos
+willamette
+cumberland
+wabash
+allegheny
+schuylkill
+st johns
+trinity
+rogue
+klamath
+kennebec
+penobscot
+merrimack
+mohawk river
+detroit river
+kansas
+east river
+los angeles river
+# Real American rivers that share a name with a more famous one: someone who means the English or Middle Eastern
+# river still gets credit, but not the Abyss.
+thames
+jordan
+severn
+# Small Yellow Rivers run in Wisconsin and Georgia, but a player who types it means the one in China.
+yellow river
+
+[lure]
+
+[gem]
+# The Georgia river of the song, the river of the old Virginia song, the Pittsburgh river, the Louisiana swamp river,
+# the Virginia river of the Civil War, the Montana river of the famous battle, the Florida river of the old song,
+# and the Ohio river that caught fire.
+chattahoochee
+shenandoah
+monongahela
+atchafalaya
+rappahannock
+little bighorn
+suwannee
+cuyahoga
+
+[add]
+# American rivers the data already tags as American but the prompt's short filter does not name, so the lines
+# above can use them.
+yellowstone
+savannah
+niagara
+alabama
+kentucky river
+illinois
+san joaquin
+connecticut
+cumberland
+wabash
+allegheny
+schuylkill
+st johns
+trinity
+rogue
+penobscot
+merrimack
+mohawk river
+detroit river
+kansas
+thames
+jordan
+severn
+yellow river
+st lawrence
+east river
+los angeles river
+chattahoochee
+shenandoah
+monongahela
+atchafalaya
+rappahannock
+little bighorn
+suwannee

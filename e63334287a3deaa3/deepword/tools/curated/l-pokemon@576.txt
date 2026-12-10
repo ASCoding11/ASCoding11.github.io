@@ -1,0 +1,113 @@
+prompt: 576 | Name a Pokémon whose name ends in a vowel
+# List "pokemon", filter [aeiou]$ (the last letter is A, E, I, O or U; a final Y does not count, so Togepi is in
+# and Pidgey is out). Japanese names that end in a vowel (Fushigidane for Bulbasaur) are real names, left alone.
+
+[said]
+# Pikachu's U is the answer most people land on without noticing it fits. Then the names said out loud most.
+pikachu
+eevee
+mewtwo
+--- 3
+squirtle
+lucario
+greninja
+ditto
+dragonite
+rayquaza
+raichu
+--- 10
+blastoise
+mimikyu
+togepi
+lugia
+pichu
+arcanine
+growlithe
+geodude
+slowpoke
+cubone
+articuno
+wartortle
+caterpie
+butterfree
+rattata
+abra
+ponyta
+dratini
+treecko
+chikorita
+--- 30
+# Past here an answer scores 70. The list's own order carries on after these lines.
+totodile
+froakie
+popplio
+sobble
+sprigatito
+fuecoco
+sceptile
+infernape
+torterra
+giratina
+dialga
+palkia
+kyogre
+celebi
+suicune
+entei
+raikou
+darkrai
+jirachi
+zygarde
+lunala
+solgaleo
+natu
+xatu
+uxie
+roselia
+roserade
+corsola
+raticate
+nidorina
+nidorino
+tangela
+seadra
+machoke
+gabite
+zebstrika
+cinccino
+tapu lele
+luxio
+floragato
+linoone
+piloswine
+monferno
+grotle
+grovyle
+quilava
+servine
+pignite
+
+[lure]
+
+[deep]
+
+[gem]
+# The dizzy panda and the haunted anchor from the list, then the sea cucumber that punches with its insides, the
+# pink sunfish whose name reads the same both ways, the moon rock, the hanging flytrap, the firefly and the sumo.
+spinda
+dhelmise
+pyukumuku
+alomomola
+lunatone
+carnivine
+illumise
+hariyama
+
+[add]
+
+[drop]
+# Three of the list's lures that end in a consonant and are in here only under a Japanese name (Kamonegi,
+# Sonansu, Bippa): a 30-point lure nobody could reach for.
+farfetch'd
+wobbuffet
+bidoof

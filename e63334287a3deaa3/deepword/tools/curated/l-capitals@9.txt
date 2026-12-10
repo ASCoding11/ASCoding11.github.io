@@ -1,0 +1,124 @@
+prompt: 9 | Name a capital city in Asia
+# List "capitals", filter: a hand-written list of 40 names, plus the ten the data feed lets in (Taipei, Bandar
+# Seri Begawan, Dili, Bishkek, Dushanbe, Pyongyang, Ashgabat, Aden, Ramallah, East Jerusalem). Checked against
+# the map (December 2026): every Asian country's capital is there. Jakarta is still Indonesia's capital (no decree
+# has moved it to Nusantara). Fixed under [add]:
+#   - the filter only knows each capital's first name, so "Delhi", "Peking", "Ulan Bator" or "Kuwait" were
+#     refused. Every one of the 40 is let in again under all its spellings.
+#   - Putrajaya, Malaysia's administrative capital, and Nicosia: Cyprus is an island of western Asia on the map
+#     (the Europe prompt takes it too, as it takes Tbilisi and Yerevan).
+
+[said]
+# The big three of East Asia, then the news and the map.
+tokyo
+beijing
+seoul
+--- 3
+new delhi
+bangkok
+jerusalem
+baghdad
+manila
+singapore
+hanoi
+--- 10
+tehran
+kabul
+jakarta
+pyongyang
+taipei
+islamabad
+riyadh
+abu dhabi
+doha
+kuala lumpur
+damascus
+beirut
+ankara
+amman
+dhaka
+kuwait city
+colombo
+phnom penh
+tashkent
+baku
+--- 30
+# Known to most, said by few (70).
+tbilisi
+yerevan
+astana
+muscat
+sanaa
+nicosia
+
+[lure]
+# Ulaanbaatar and Kathmandu are the list's own lures: the two "clever" Asian capitals pay 30 here.
+
+[deep]
+# Nothing to write: Male, Manama, Aden, Ramallah, East Jerusalem and Putrajaya are deep because no said line
+# names them, like the eight gems.
+
+[gem]
+# Bhutan, Brunei, three of the -stans' capitals, Laos, Myanmar's built-from-nothing capital and East Timor.
+thimphu
+bandar seri begawan
+bishkek
+dushanbe
+ashgabat
+vientiane
+naypyidaw
+dili
+
+[add]
+# Missing from the filter.
+putrajaya
+nicosia
+# Every answer that has other spellings, under all of them (the filter passed the first name only).
+tokyo
+beijing
+seoul
+bangkok
+new delhi
+jakarta
+manila
+hanoi
+kuala lumpur
+islamabad
+tehran
+baghdad
+riyadh
+ankara
+jerusalem
+kathmandu
+dhaka
+colombo
+naypyidaw
+phnom penh
+vientiane
+thimphu
+abu dhabi
+kuwait city
+muscat
+sanaa
+amman
+beirut
+damascus
+manama
+astana
+tashkent
+ulaanbaatar
+tbilisi
+yerevan
+# The ones the data feed lets in, named here so that the lines above can place them.
+taipei
+bandar seri begawan
+dili
+bishkek
+dushanbe
+pyongyang
+ashgabat
+aden
+ramallah
+east jerusalem
+
+[drop]

@@ -1,4 +1,264 @@
 list: cartoons
+# Curated answers for the list "cartoons" (bank file l-cartoons.js), in our own words. How this file works is at the
+# top of tools/curate.js. One prompt uses the list:
+#   231 | Name a cartoon character   (no filter)
+#
+# WHAT COUNTS. Any character from a cartoon: TV cartoons, animated films, anime, comic strips that became
+# cartoons, and game characters with their own animated shows or films (Mario, Sonic, Pikachu). The data brought
+# about 6,500 names, so this file does not pile more on: it ranks what a class really says, puts back the famous
+# characters the data missed (checked one by one, 2025 and 2026 films and shows included: KPop Demon Hunters,
+# Zootopia 2, Elio, Hoppers, The Amazing Digital Circus), and takes out a few data answers that are not cartoon
+# characters.
+#
+# HOW THE SCORES WORK HERE. [said] is what 100 students would call out, most said first. Everything no line names
+# is deep (90).
+
+[said]
+mickey mouse
+spongebob
+bugs bunny
+--- 3
+scooby doo
+homer simpson
+bart simpson
+tom
+jerry
+patrick star
+donald duck
+--- 10
+# The rest of the first minute: Saturday-morning and after-school names.
+pikachu
+peppa pig
+bluey
+goofy
+daffy duck
+garfield
+snoopy
+charlie brown
+minnie mouse
+squidward
+peter griffin
+stewie
+shrek
+winnie the pooh
+dora
+tweety
+phineas
+ferb
+perry the platypus
+gumball
+--- 30
+# Known to everyone, said by few: these score 70.
+shaggy
+rick
+morty
+finn
+jake the dog
+lisa simpson
+marge simpson
+mr krabs
+plankton
+sandy cheeks
+gary the snail
+bingo
+bandit
+mario
+luigi
+sonic
+olaf
+elsa
+anna
+stitch
+lilo
+woody
+buzz lightyear
+lightning mcqueen
+mater
+donkey
+puss in boots
+minions
+gru
+po
+simba
+timon
+pumbaa
+nemo
+dory
+moana
+maui
+rapunzel
+ariel
+mulan
+aladdin
+genie
+cinderella
+snow white
+pluto
+daisy duck
+tigger
+piglet
+eeyore
+sylvester
+road runner
+wile e coyote
+porky pig
+elmer fudd
+yosemite sam
+taz
+marvin the martian
+foghorn leghorn
+speedy gonzales
+pepe le pew
+lola bunny
+fred flintstone
+barney rubble
+wilma flintstone
+george jetson
+yogi bear
+boo-boo bear
+popeye
+pink panther
+woody woodpecker
+betty boop
+felix the cat
+velma
+daphne
+fred jones
+dexter
+blossom
+bubbles
+buttercup
+ed edd n eddy
+timmy turner
+cosmo
+wanda
+jimmy neutron
+danny phantom
+kim possible
+tommy pickles
+chuckie finster
+angelica pickles
+arnold
+doug
+arthur
+clifford
+curious george
+caillou
+bob the builder
+thomas the tank engine
+paw patrol
+chase
+marshall
+skye
+daniel tiger
+aang
+katara
+zuko
+sokka
+toph
+korra
+darwin
+mordecai
+rigby
+steven universe
+dipper
+mabel
+grunkle stan
+bill cipher
+candace
+dr doofenshmirtz
+cartman
+kenny
+stan
+kyle
+brian griffin
+bojack
+bender
+fry
+bob belcher
+tina belcher
+louise belcher
+ash ketchum
+charizard
+goku
+vegeta
+naruto
+sasuke
+luffy
+zoro
+tanjiro
+nezuko
+doraemon
+totoro
+hello kitty
+sailor moon
+astro boy
+optimus prime
+bumblebee
+he-man
+inspector gadget
+speed racer
+casper
+richie rich
+the grinch
+kermit the frog
+miss piggy
+scrat
+sid the sloth
+alex the lion
+king julien
+toothless
+hiccup
+wall-e
+remy
+mike wazowski
+sulley
+boo
+joy
+anxiety
+mirabel
+bruno
+judy hopps
+nick wilde
+baymax
+wreck-it ralph
+vanellope
+miles morales
+batman
+superman
+spider-man
+rumi
+pomni
+maggie simpson
+ned flanders
+mr burns
+krusty the clown
+milhouse
+
+[lure]
+# The "nobody else will say this" answers that half the room says: 30 points.
+courage the cowardly dog
+johnny bravo
+invader zim
+catdog
+samurai jack
+ren
+stimpy
+rocko
+
+[gem]
+# Old favourites that take a real cartoon memory: the slow-talking basset hound, the pink mountain lion who
+# exits stage left, the cold little penguin from the Woody Woodpecker shorts, the big red monster in sneakers
+# from Looney Tunes, the genius dog with a time machine, the alley cat boss, the blue hound who sings
+# Clementine, and the round white troll from the Finnish stories.
+droopy
+snagglepuss
+chilly willy
+gossamer
+mr peabody
+top cat
+huckleberry hound
+moomintroll
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
@@ -7,11 +267,314 @@ Getafix
 Cacofonix
 Buster Brown
 Kermit the Frog|Kermit
+piggy|Miss Piggy
 Iron Man|Ironman
 Groot
 Akela
+# Spellings people type.
+spongebob|sponge bob|spongebob square pants|sponge bob square pants
+mickey mouse|micky mouse
+scooby doo|scooby dooby doo
+wile e coyote|wiley coyote|wile coyote
+road runner|roadrunner
+winnie the pooh|winnie pooh
+peppa pig|pepa pig
+stewie|stewie griffin
+naruto|naruto uzumaki
+finn|finn the human
+perry the platypus|perry platypus
+gumball|gumball watterson
+darwin|darwin watterson
+ed edd n eddy|ed edd and eddy
+paw patrol|pawpatrol
+bojack|bojack horseman
+mabel|mabel pines
+stan|stan marsh
+kyle|kyle broflovski
+marvin the martian|marvin martian
+thomas the tank engine|thomas the train
+minions|bob the minion|kevin the minion|stuart the minion
+lightning mcqueen|lightning mc queen|mcqueen
+buzz lightyear|buzz light year
+powerpuff girls|power puff girls
+velma|velma dinkley
+aang|ang
+# Famous characters the data missed, by studio and show.
+Mr. Krabs|Mister Krabs
+Sandy Cheeks|Sandy
+Gary the Snail|Gary
+Bandit Heeler|Bandit
+muffin heeler|Muffin
+Pumbaa|Pumba
+Heihei|Hei Hei
+Pua
+Pascal
+Meeko
+Shere Khan
+Tarzan
+Quasimodo
+Dewey
+Louie
+Chip and Dale|Chip 'n' Dale|Chip n Dale
+Launchpad McQuack|Launchpad
+WALL-E|Walle
+Sulley|Sully
+Anger
+Disgust
+Fear
+Bing Bong
+Miguel Rivera
+mirabel madrigal|Mirabel
+Luisa|Luisa Madrigal
+Flash the Sloth|Flash Slothmore
+Gary De'Snake|Gary the Snake
+vanellope von schweetz|Vanellope
+Luca Paguro|Luca
+Mei Lee|Meilin Lee
+Elio
+Glordon
+Edna Mode|Edna
+Princess Fiona|Fiona
+Po|Kung Fu Panda
+Gloria the Hippo
+King Julien|King Julian
+Megamind
+Boss Baby|The Boss Baby
+Branch
+Poppy|Queen Poppy
+Roz|Rozzum
+Mr. Wolf|Mr Wolf
+Agnes
+Margo
+Edith
+Manny the Mammoth
+The Lorax|Lorax
+The Grinch|Grinch
+Horton
+Princess Peach
+Bowser
+Yoshi
+Donkey Kong
+Rosalina
+Miles Morales
+Spider-Man|Spiderman
+Jinu
+Ne Zha|Nezha
+Wilma Flintstone|Wilma
+pebbles flintstone|Pebbles
+Bamm-Bamm|Bamm Bamm|Bam Bam
+Elroy Jetson|Elroy
+Rosie the Robot
+Wally Gator
+Atom Ant
+Secret Squirrel
+Hong Kong Phooey
+Jabberjaw
+Dastardly
+Scrappy-Doo|Scrappy
+Jonny Quest
+Droopy
+Chilly Willy
+Sherman
+Underdog
+Heckle and Jeckle
+Mr. Magoo|Mister Magoo
+brutus|Bluto
+Wimpy
+Wakko
+Dot Warner
+Pinky
+Penny Proud
+candace flynn|Candace
+Dr. Doofenshmirtz|Doof
+Buford
+Soos
+Wendy Corduroy
+Marco Diaz
+Amity Blight|Amity
+Eda Clawthorne|Eda
+Sprig
+Clyde McBride
+Mr. Crocker|Crocker
+Poof
+Sheen
+Cindy Vortex
+Goddard
+Tucker Foley
+Angelica Pickles|Angelica
+Phil and Lil
+Susie Carmichael
+Arnold|Hey Arnold
+Helga Pataki|Helga
+Patti Mayonnaise
+Porkchop
+ren hoek|Ren
+CatDog
+Invader Zim|Zim
+GIR
+Dib
+Donnie Thornberry
+Nigel Thornberry
+Otto Rocket
+Reggie Rocket
+Splinter|Master Splinter
+Blue|Blue's Clues
+Kai-Lan
+Wubbzy
+Franklin the Turtle|Franklin
+Little Bear
+Pablo
+Tyrone
+Uniqua
+Ryder
+Rubble
+Skye
+Zuma
+Everest
+Blaze
+Catboy
+Owlette
+Gekko
+Sofia the First|Sofia
+Doc McStuffins
+Handy Manny
+Daniel Tiger
+dw read|D.W.|DW
+Francine
+Muffy
+Emily Elizabeth
+The Man with the Yellow Hat|Man in the Yellow Hat
+Percy
+Suzy Sheep
+Postman Pat
+Fireman Sam
+Pocoyo
+Shaun the Sheep
+Paddington
+Angelina Ballerina
+Kipper
+Miffy
+Babar
+Madeline
+Tintin
+Snowy
+Captain Haddock
+Asterix
+Obelix
+Dogmatix
+Lucky Luke
+Papa Smurf
+Smurfette
+Brainy Smurf
+Ladybug|Miraculous Ladybug
+Cat Noir|Chat Noir
+Oggy
+Pororo
+Shin-chan|Crayon Shin-chan
+Shizuka
+Chihiro
+Jiji
+Ponyo
+Howl
+Calcifer
+Charizard
+Bulbasaur
+Squirtle
+Charmander
+Eevee
+Jigglypuff
+Mewtwo
+Snorlax
+Psyduck
+Kakashi
+tanjiro kamado|Tanjiro
+Nezuko
+Zenitsu
+Inosuke
+Bakugo
+Todoroki
+Eren Yeager|Eren
+satoru gojo|Gojo
+Kimba
+Kuromi
+Cinnamoroll
+Pompompurin
+Keroppi
+Gudetama
+yugi mutou|Yugi
+Conan Edogawa|Detective Conan
+Ms. Frizzle|Miss Frizzle|The Frizz
+Nermal
+Woodstock
+Lucy van Pelt
+Linus
+Peppermint Patty
+Pigpen
+Schroeder
+Sally Brown
+Dennis the Menace
+Marmaduke
+Calvin
+Hobbes
+Butters
+Lois Griffin|Lois
+Cleveland Brown|Cleveland
+milhouse van houten|Milhouse
+Apu
+Santa's Little Helper
+Tina Belcher|Tina
+Louise Belcher|Louise
+Mr. Meeseeks|Mr Meeseeks|Meeseeks
+Benson
+Skips
+Pops
+Anais
+Peridot
+Uncle Grandpa
+Clarence
+Grizzly|Grizz
+Ice Bear
+Aku
+Cow and Chicken
+Numbuh 1|Numbuh One
+Bloo|Blooregard
+Flapjack
+Chowder
+Hey Duggee|Duggee
+Captain Barnacles
+Kwazii
+JJ
+Baby Shark
+Pandy Paws
+Pokey
+Rudolph|Rudolph the Red-Nosed Reindeer
+Frosty the Snowman|Frosty
+Oogie Boogie
+Coraline
+Emmet
+
+[show]
+# The data files the cartoon Spider-Man under one of his clones.
+ben reilly|Spider-Man
 
 [drop]
+# The data has these under their full names as well as the short names the hand-written list uses: the full
+# name is taken out here and given back above as a spelling, so "Stewie Griffin" scores what "Stewie" scores.
+Stewie Griffin
+Finn the Human
+Gumball Watterson
+BoJack Horseman
+Mabel Pines
+Stan Marsh
+Kyle Broflovski
+Velma Dinkley
+Naruto Uzumaki
+# "Fiona" is the ogre princess of Shrek to nearly everyone, not Fionna of Adventure Time.
+Fionna Campbell|Fiona
+# Short names the data gave to minor characters: they go to the famous one instead (see [add]).
+Bandit
+Scrappy
+Angelica
 # The South Park and Family Guy casts count (Eric Cartman, Kenny, Stewie Griffin), but not these: not for a school
 # game, or not cartoon characters at all (God, Jesus, Satan and Saddam Hussein as South Park draws them)
 Mr. Slave
@@ -20,3 +583,7 @@ God
 Jesus
 Satan
 Saddam Hussein
+# People from live-action films and legends that came with the data.
+Judah Ben-Hur
+Imhotep
+James T. Kirk

@@ -1,0 +1,118 @@
+prompt: 495 | Name a fish whose name ends in "fish"
+# List "fish", filter fish$. A line must pass the filter as it is written: "dolphinfish"
+# (mahi mahi), "moonfish" (opah) and "jackfish" (trevally) are names the list keeps for other answers. Jellyfish,
+# starfish, cuttlefish, crayfish and shellfish are not fish and are not on the list at all. [drop] takes out the
+# answers that pass only because "fish" was tacked on to their name (koi fish, tunny fish, betta fish ...).
+
+[said]
+# Goldfish, clownfish and catfish first; then the reef and the aquarium.
+goldfish
+clownfish
+catfish
+--- 3
+swordfish
+pufferfish
+angelfish
+lionfish
+sunfish
+anglerfish
+flying fish
+--- 10
+sailfish
+monkfish
+zebrafish
+parrotfish
+triggerfish
+butterflyfish
+stonefish
+surgeonfish
+dogfish
+boxfish
+damselfish
+whitefish
+kingfish
+sawfish
+bonefish
+archerfish
+cowfish
+needlefish
+dolphinfish
+filefish
+--- 30
+toadfish
+pipefish
+rockfish
+bluefish
+redfish
+wolffish
+goatfish
+squirrelfish
+lizardfish
+cardinalfish
+scorpionfish
+porcupinefish
+trumpetfish
+ribbonfish
+moonfish
+lanternfish
+hatchetfish
+dragonfish
+rabbitfish
+tilefish
+milkfish
+garfish
+jackfish
+unicornfish
+spadefish
+lumpfish
+tigerfish
+knifefish
+sandfish
+glassfish
+icefish
+pigfish
+coalfish
+oilfish
+
+[lure]
+# The clever picks: the blob, the air-breathing "living fossil", the slime eel, the giant ribbon, the deep-sea
+# fang monster, the reef fish that fishes with a lure, and the one that is really an insect's name.
+blobfish
+lungfish
+hagfish
+oarfish
+viperfish
+frogfish
+silverfish
+
+[gem]
+# The fish that sees above and below the water at once, the frogfish in psychedelic swirls found in 2008, the
+# Tasmanian fish that walks on its fins like hands, the red-lipped fish that walks the sea floor, the fish that
+# swims head-down in a line like a razor, the bright little reef fish in mandarin silks, the fish whose cheek
+# lights blink like torches, and the fish that sticks to rocks with a sucker on its belly.
+four eyed fish
+psychedelic frogfish
+handfish
+red lipped batfish
+shrimpfish
+mandarinfish
+flashlight fish
+clingfish
+
+[drop]
+# Pass only because "fish" was tacked on to the name of a fish that does not end in it.
+tunny fish
+koi fish
+herring fish
+betta fish
+wahoo fish
+albacore fish
+weever fish
+hilsha fish
+permit fish
+loitte fish
+gaspereau fish
+clown featherback fish
+peacock fish
+# "Bony fish" is the name of a whole class of fishes, not of one.
+bony fish

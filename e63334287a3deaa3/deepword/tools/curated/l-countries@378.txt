@@ -1,0 +1,60 @@
+prompt: 378 | Name a country whose name starts with a vowel
+# List "countries", filter ^[aeiou]. All 37 countries whose English name starts with A, E, I, O or U are here,
+# checked one by one (Oman is the only O), with Aruba. "England" and "America" are read as the United Kingdom and
+# the United States, which start with a vowel anyway.
+
+[said]
+# The U names are the surprise: "United States" is the first vowel name a class says once somebody sees it.
+united states
+india
+italy
+--- 3
+australia
+united kingdom
+ireland
+egypt
+argentina
+ukraine
+israel
+--- 10
+iran
+iraq
+iceland
+indonesia
+afghanistan
+austria
+ecuador
+ethiopia
+uruguay
+united arab emirates
+el salvador
+uganda
+algeria
+albania
+armenia
+angola
+estonia
+uzbekistan
+azerbaijan
+oman
+--- 30
+ivory coast
+
+[lure]
+
+[deep]
+# Nothing to write: Aruba is deep because no said line names it.
+
+[gem]
+# Four E countries nobody starts with (one on the Red Sea, one on the Gulf of Guinea, Swaziland's new name, the
+# eastern half of Timor), a two-island state and the country in the Pyrenees.
+eritrea
+eswatini
+equatorial guinea
+east timor
+antigua and barbuda
+andorra
+
+[add]
+
+[drop]

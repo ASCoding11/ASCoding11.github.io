@@ -1,0 +1,100 @@
+prompt: 379 | Name a country that ends in the letter A
+# List "countries", filter a$. All 73 countries whose English name ends in A are here, checked one by one, with
+# Aruba, and the everyday names that end so: America and USA, Czechia, Burma.
+
+[said]
+# The giants, then "America" (what a class says for the United States), then the -a names of the news and the map.
+china
+india
+russia
+--- 3
+canada
+australia
+america
+argentina
+south africa
+south korea
+cuba
+--- 10
+jamaica
+north korea
+colombia
+nigeria
+kenya
+indonesia
+saudi arabia
+venezuela
+austria
+ghana
+ethiopia
+panama
+costa rica
+guatemala
+bolivia
+nicaragua
+syria
+croatia
+romania
+malaysia
+--- 30
+# Past here an answer pays 70: there are so many -a countries that these are known to all and said by few.
+somalia
+uganda
+libya
+algeria
+mongolia
+cambodia
+sri lanka
+tanzania
+georgia
+serbia
+bulgaria
+albania
+armenia
+rwanda
+zambia
+angola
+tunisia
+estonia
+latvia
+lithuania
+slovakia
+slovenia
+malta
+namibia
+botswana
+bosnia and herzegovina
+moldova
+north macedonia
+papua new guinea
+samoa
+czechia
+burma
+
+[lure]
+
+[deep]
+# Nothing to write: Guinea, Liberia, Equatorial Guinea, Saint Lucia, Antigua and Barbuda, Micronesia and Aruba are
+# deep because no said line names them.
+
+[gem]
+# The spice island of the Caribbean and its neighbour that is not the Dominican Republic, the one English-speaking
+# country in South America, three African countries on three different coasts, the country in the Pyrenees and a
+# Pacific kingdom.
+grenada
+dominica
+guyana
+eritrea
+mauritania
+gambia
+andorra
+tonga
+
+[add]
+
+[drop]
+# Let through only by a spelling that is not a name ending in A: "central africa" (a region), "bahama" without
+# its s, and the misspelling "curacoa".
+central african republic
+bahamas
+curacao

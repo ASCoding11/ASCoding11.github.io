@@ -2,29 +2,523 @@ list: stores
 # Curated answers for the list "stores" (bank file l-stores.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   321 | Name a kind of shop or store
-# One answer per line, in any spelling the list accepts (node tools/curate.js show stores prints them).
+# The question asks for a KIND of shop, so the brand names the data brought in are dropped, and the data's second
+# name for a shop the list already has (pet shop beside pet store) is made a spelling of it.
 # Then: node tools/curate.js check stores
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: where the family shops every week, then the rest of the high street.
+grocery store
+clothing store
+toy store
+--- 3
+pharmacy
+bakery
+bookstore
+pet store
+shoe store
+candy store
+convenience store
+--- 10
+hardware store
+gas station
+coffee shop
+department store
+mall
+flower shop
+thrift store
+butcher
+ice cream shop
+jewelry store
+electronics store
+furniture store
+video game store
+dollar store
+sporting goods store
+barber shop
+gift shop
+music store
+hair salon
+corner shop
+--- 30
+# 70 from here: shops everybody knows, but few say first.
+deli
+farmers market
+record store
+comic book store
+antique shop
+craft store
+nail salon
+laundromat
+dry cleaner
+flea market
+car dealership
+boutique
+pizza place
+bank
+post office
+phone store
+garden center
+bike shop
+outlet
+online store
+souvenir shop
+donut shop
+party store
+fish market
+greengrocer
+newsagent
+chip shop
+general store
+optician
+stationery store
+art supply store
+computer store
+warehouse store
+superstore
+health food store
+tea shop
+chocolate shop
+kitchen store
+mattress store
+appliance store
+auto parts store
+costume shop
+fabric store
+garage sale
+toy shop
+bike store
+sandwich shop
+discount store
+market
+car boot sale
+takeaway
+cake shop
+beauty salon
+travel agency
+vintage shop
+card shop
+hobby shop
+home goods store
+office supply store
+camera store
+bagel shop
+juice bar
+cupcake shop
+tire shop
+kiosk
+newsstand
+wine shop
+video store
+auto shop
+print shop
+dress shop
+hat shop
+bubble tea shop
+frozen yogurt shop
+car wash
+estate agent
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+pawn shop
+magic shop
+bodega
+duty free
+haberdashery
+cobbler
+apothecary
+tattoo shop
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of.
+tuck shop
+trading post
+army surplus store
+saddlery
+curiosity shop
+joke shop
+chandlery
+locksmith
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
-[add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Brand names: a chain is a store, not a kind of store.
+Nike
+Costco
+Apple Store
+Trader Joe's
+Sephora
+Urban Outfitters
+Disney Store
+REI
+GameStop
+# Not a kind of shop at all, just the word for one.
+store
+shop
+storefront
+retail store
+mart
+# Not for a school game.
+smoke shop
+# The data's second name for a shop the list already has. Each is a spelling of that shop now (see [add]).
+record shop
+pet shop
+pizza shop
+ice cream parlor
+bookshop
+chemist
+corner store
+candy shop
+thrift shop
+jeweller
+grocer
+megastore
+hypermarket
+sporting goods
+cell phone store
+outlet store
+factory outlet
+antique store
+shoe shop
+music shop
+home improvement store
+delicatessen
+specialty shop
+bridal salon
+consignment store
+warehouse club
+furniture shop
+vintage store
+watchmaker
+stationery shop
+camera shops
+electronics shops
+game store
+optical shop
+eyewear store
+curio shop
+clothing boutique
+comic shops
+bait shops
+model shops
+local shop
+leather goods
+five and dime
+mercantile
+fishmonger
+chocolatier
+confectionery
+
+[add]
+# ---- more spellings for shops the list already has (the first block takes in the names dropped above)
+record store|record shop|vinyl shop|vinyl store|cd store|cd shop|music record store
+pet store|pet shop|pet supply store|pet supplies store|pet food store|pet supplies
+pizza place|pizza shop|pizza parlor|pizza parlour|pizza restaurant|pizza joint|pizza takeaway
+ice cream shop|ice cream parlor|ice cream parlour|gelato shop|gelateria|ice cream store|ice cream stand|ice cream stall
+bookstore|bookshop|book shop|book store|bookseller|booksellers|childrens bookshop
+pharmacy|chemist|chemists|the chemist|dispensing chemist|chemist shop
+corner shop|corner store|local shop|dairy|milk bar|spaza shop|spaza|sari sari store|sari-sari store|depanneur|neighbourhood shop|neighborhood store
+candy store|candy shop|confectionery|confectioner|confectionery shop|sweetshop|sweet store|sweets shop|pick and mix shop|lolly shop
+thrift store|thrift shop|second hand shop|secondhand shop|secondhand store|second hand store|op shop|opportunity shop|resale shop|used goods store|hospice shop
+jewelry store|jeweller|jewellers|jeweler|jewelers|jewellery shop|jewellery store|jewelry shop|goldsmith|silversmith
+grocery store|grocer|grocers|grocery|grocery shop|food store|food shop|food market|super market
+superstore|megastore|hypermarket|big box store|box store|supercenter|supercentre
+sporting goods store|sporting goods|sports shop|sports store|sport shop|sportswear shop|sports equipment store
+phone store|cell phone store|mobile phone shop|phone shop|cellphone store|mobile shop|cellular store|mobile phone store
+outlet|outlet store|factory outlet|outlet mall|factory shop|factory store|outlet village
+antique shop|antique store|antiques shop|antiques store|antique dealer|antiques dealer
+shoe store|shoe shop|sneaker store|sneaker shop|trainer shop|footwear store|shoe stores
+music store|music shop|instrument shop|musical instrument store|instrument store|musical instrument shop
+hardware store|home improvement store|diy store|diy shop|ironmonger|ironmongers|ironmongery|home center|home improvement center|hardware shop
+deli|delicatessen|italian deli|deli counter
+specialty store|specialty shop|speciality shop|specialist shop
+bridal shop|bridal salon|bridal store|wedding dress shop|wedding shop|bridal boutique
+consignment shop|consignment store
+warehouse store|warehouse club|wholesale club|bulk store|membership warehouse
+furniture store|furniture shop|furniture showroom|sofa shop|sofa store
+vintage shop|vintage store|vintage clothing store|vintage clothes shop|retro shop
+watch shop|watchmaker|watch store|watch repair shop|watch repairer
+stationery store|stationery shop|stationer|stationers|stationary store|stationary shop|pen shop
+camera store|camera shops|camera shop|photography shop|photography store
+electronics store|electronics shops|electronics shop|electrical shop|electrical store|tech store|tech shop|gadget shop
+video game store|game store|video game shop|gaming store|gaming shop|games store
+optician|optical shop|eyewear store|opticians|glasses shop|glasses store|optometrist|spectacle shop|eye doctor
+curiosity shop|curio shop|cabinet of curiosities|oddities shop|curiosities shop
+boutique|clothing boutique|fashion boutique
+comic book store|comic shops|comic shop|comic store|comic book shop|comics shop
+tackle shop|bait shops|bait shop|bait and tackle|bait and tackle shop|fishing shop|fishing store|angling shop|fishing tackle shop
+hobby shops|model shops|hobby shop|hobby store|model shop|model railway shop|model train store|train shop
+leather shop|leather goods|leather goods shop|leather store
+variety store|five and dime|dime store|five and ten|bazaar store
+general store|mercantile|village shop|village store|country store
+fish market|fishmonger|fishmongers|fish shop|seafood market|fish monger|seafood shop
+chocolate shop|chocolatier|chocolate store|chocolaterie|chocolate boutique
+# ---- more spellings, no drop needed
+toy store|toystore|toy stores
+clothing store|clothes shop|clothes store|clothing shop|fashion store|apparel store|clothes stores|fashion shop
+bakery|bakers|bakers shop|bake shop|bakehouse|boulangerie|panaderia|bread shop
+gas station|petrol station|filling station|service station|gas bar|fuel station|servo|petrol garage
+convenience store|minimart|mini mart|mini market|konbini|c store|convenience shop|quick stop|quickie mart
+department store|departmental store
+flower shop|flower store|florists|flower stall|flower stand|flower market
+coffee shop|coffeehouse|coffee house|coffee bar|espresso bar|coffee roaster|roastery
+mall|shopping mall|shopping centre|shopping center|the mall
+butcher|butchers|butchery|meat market|meat shop|carniceria|halal butcher|butchers shop|the butchers
+barber shop|barber|barbers|the barbers
+hair salon|hairdresser|hairdressers|hair stylist|beauty shop salon|hairdressing salon
+nail salon|nail bar|nail shop|manicurist|nail parlor
+laundromat|launderette|laundrette|coin laundry|laundry|washateria|laundry mat
+dry cleaner|dry cleaners|cleaners|drycleaner
+farmers market|farmer's market|farmers' market|produce market|growers market
+flea market|swap meet|fleamarket|trash and treasure market
+car dealership|car dealer|car showroom|used car lot|used car dealership|car lot|auto dealer|auto dealership|car sales
+dollar store|pound shop|99 cent store|dollar shop|bargain store|euro shop|100 yen shop|pound store
+craft store|craft shop|crafts store|arts and crafts store|hobby and craft store
+gift shop|gift store|museum shop|museum gift shop|card and gift shop|present shop
+tattoo shop|tattoo studio|tattoo parlour|tattooist|tattoo and piercing shop
+bank|building society|credit union
+garden center|garden centre|plant nursery|garden shop|garden store|gardening store
+bike shop|bicycle shop|cycle shop|bicycle store|cycle store|bike repair shop
+auto parts store|car parts store|car parts shop|motor factors|auto parts shop|car accessories shop
+tire shop|tyre shop|tyre fitter|tire store|tyre centre|tire center
+pawn shop|pawnshop|pawnbroker|pawn brokers|pawnbrokers|hock shop
+tailor|tailors|alterations shop|dressmaker|seamstress|tailor shop|alteration shop
+cobbler|shoe repair shop|shoe repair|shoe mender|cobblers|shoemaker|key cutting and shoe repair
+office supply store|office supplies store|office supply shop
+art supply store|art shop|art store|art supplies store|art supplies shop|artist supply store
+party store|party shop|party supply store|party supplies store|balloon shop
+costume shop|fancy dress shop|costume store|halloween store|halloween shop|costume hire shop|fancy dress hire
+health food store|health food shop|organic shop|natural food store|whole food shop|wholefood shop|organic store
+asian market|asian grocery|asian supermarket|chinese supermarket|asian grocery store|oriental supermarket|asian store
+newsstand|news stand|magazine stand|newspaper stand|paper stand
+kiosk|mall kiosk|booth|stand
+souvenir shop|tourist shop|souvenir store|tourist trap|souvenir stand
+duty free|duty free shop|airport shop|duty free store
+online store|online shop|web shop|webshop|e commerce store|webstore|internet shop|etsy shop
+cheese shop|cheesemonger|fromagerie|cheese store|cheesemongers
+donut shop|doughnut shop|donut store
+tea shop|tea room|tearoom|tea house|teahouse|tea store
+juice bar|smoothie shop|smoothie bar|juice shop|juicery
+kitchen store|cookware shop|kitchenware store|kitchen shop|cook shop|kitchenware shop
+mattress store|bed shop|bed store|mattress shop|bedding store
+lighting store|lamp shop|lighting shop|light shop|lamp store
+paint store|paint shop|decorating shop|decorators merchant|wallpaper shop|decorating store
+lumber yard|timber yard|timber merchant|builders merchant|builders yard|building supply store|lumberyard|building supplies
+appliance store|white goods store|appliance shop|appliance showroom
+computer store|computer shop|pc shop|pc store
+surf shop|surfboard shop|surf store
+ski shop|ski rental|snowboard shop|ski hire|ski rental shop
+golf shop|golf store|golf pro shop
+feed store|farm supply store|feed and seed|farm store|agricultural supply store|farm supplies|agricultural merchant
+garage sale|tag sale|moving sale
+magic shop|magic store|magic trick shop
+bodega|tienda|mercado|colmado|latin market
+wine shop|wine store|wine merchant|vintner|wine merchants
+fabric store|fabric shop|draper|drapers|textile shop|cloth shop|material shop
+sandwich shop|sub shop|sandwich bar|sandwich place|hoagie shop
+discount store|off price store|discount shop|closeout store|bargain shop
+dress shop|dress store|prom dress shop|gown shop
+print shop|copy shop|printers|printing shop|print and copy shop|copy center
+beauty shop|beauty supply store|beauty store|cosmetics store|makeup store|cosmetics shop|make up shop|beauty supply
+auto shop|car repair shop|auto repair shop|body shop|mechanic|mechanics|car garage|repair garage|auto body shop
+video store|video rental store|video rental shop|movie rental store|dvd rental shop|video shop|movie rental
+home goods store|homeware shop|homewares store|housewares store|home decor store|home store|homeware store|home furnishings store
+hat shop|milliner|millinery|hatter|hat store|hatters
+guitar shop|guitar store
+tobacconist|tobacconists|tobacco shop|cigar shop
+candle shop|candle store|chandler shop
+frame shop|framing shop|picture framer|framers|picture framing shop|frame store
+farm shop|farm store shop|farm market
+outdoor store|camping store|camping shop|outdoors shop|outfitter|outfitters|outdoor shop|hunting and fishing store|hiking shop|climbing shop
+chip shop|fish and chip shop|chippy|fish and chips shop|chippie|fish bar
+kebab shop|kebab house|doner shop
+maternity store|maternity shop
+newsagent|newsagents|paper shop|news agent|newsagency
+skate shop|skateboard shop|skate store
+haberdashery|haberdasher|sewing shop|notions shop|sewing store|haberdashers
+yarn shop|wool shop|knitting shop|yarn store
+card shops|card shop|card store|greeting card shop|greetings card shop
+herb shop|herbalist|chinese medicine shop|herbal shop|herbalists
+perfumery|perfume shop|fragrance store|perfume store
+pottery shop|ceramics shop|pottery studio|paint your own pottery
+quilt shop|quilting shop|quilt store
+dive shops|dive shop|scuba shop|dive center
+liquidation store|salvage store|closing down sale
+saddlery|tack shop|saddler|equestrian shop|tack store|horse shop
+off-licence|off licence|off license|liquor store|bottle shop|package store|beer store|offy|offie
+antique mall|antiques centre|antique center|antiques market
+emporium|grand emporium
+flagship stores|flagship store|flagship
+chain store|chain|high street chain
+apothecary|apothecary shop
+pop up shop|pop up|pop up store|pop-up shop
+# ---- shops the list was missing: food and drink
+Patisserie|pastry shop|french bakery|viennoiserie
+Cake shop|cake store|cakery|cake bakery
+Greengrocer|greengrocers|fruit and veg shop|fruit shop|vegetable shop|produce store|fruit and vegetable shop|fruiterer
+Fruit stand|fruit stall|farm stand|roadside stand|produce stand|vegetable stand|fruit cart
+Takeaway|takeout|chinese takeaway|takeout place|take away|takeaway shop|indian takeaway
+Bubble tea shop|boba shop|boba tea shop|bubble tea store|boba place|milk tea shop
+Frozen yogurt shop|froyo shop|frozen yoghurt shop|froyo place
+Dessert shop|dessert parlour|dessert parlor|dessert bar
+Creperie|crepe shop|crepe stand|waffle shop
+Milkshake shop|milkshake bar|shake shop
+Cookie shop|cookie store
+Pretzel shop|pretzel stand
+Popcorn shop|popcorn store
+Pie shop|pie and mash shop
+Taffy shop|salt water taffy shop|saltwater taffy shop
+Tortilleria|tortilla shop
+Pasta shop|fresh pasta shop|pastificio
+Charcuterie|salumeria|pork butcher|sausage shop
+Poulterer|poultry shop|poultry market
+Creamery|dairy shop
+Wet market
+Nut shop|nut store
+Olive oil shop
+Kosher market|kosher deli|kosher grocery
+Halal market|halal grocery|halal shop
+International market|world foods store|ethnic grocery|international grocery store
+Indian grocery store|indian market|indian grocery|desi store
+Co-op|food co-op|cooperative|food coop
+Zero waste shop|refill shop|bulk food store|refillery|refill store|bulk foods store
+Vitamin shop|supplement store|nutrition store|vitamin store
+Tuck shop|school shop|school tuck shop|canteen shop
+Concession stand|concessions|refreshment stand|snack bar|snack stand
+Lemonade stand
+Pumpkin patch
+Christmas tree lot|christmas tree farm|tree lot
+Pick-your-own farm|pick your own farm|u pick farm|pyo farm|u-pick
+Honesty box|honesty shop|honesty stall
+# ---- markets and sales
+Market|street market|open air market|outdoor market|marketplace|market hall|covered market|indoor market
+Market stall|stall|street stall|market stand
+Bazaar|souk|souq
+Night market
+Christmas market|holiday market
+Car boot sale|boot sale|car boot|boot fair
+Jumble sale|rummage sale|bring and buy sale|church sale|white elephant sale
+Estate sale
+Auction house|auction|auction room|auctioneers
+Cash and carry|wholesaler|wholesale store|wholesale market
+Street vendor|street cart|pushcart|hawker|vendor cart|hawker stall
+Trading post
+Commissary|px|post exchange|base exchange|company store|naafi
+Strip mall|shopping plaza|retail park|plaza|shopping parade|shopping strip
+Shopping arcade|galleria|covered arcade
+Mom and pop shop|mom and pop store|family shop|independent shop|independent store|indie shop
+Concept store|lifestyle store
+Showroom|kitchen showroom|bathroom showroom
+Catalogue shop|catalog showroom|catalogue store
+Truck stop|travel center|motorway services|service area|travel plaza
+# ---- clothes and things to wear
+Suit shop|menswear shop|tuxedo shop|tuxedo rental|formalwear shop|mens clothing store|gentlemens outfitter|menswear store
+Womenswear shop|ladies clothing store|womens clothing store|ladieswear shop
+Baby store|baby shop|baby boutique|childrens store|kids store|childrens clothing store|kids clothing store|childrenswear shop
+Uniform shop|school uniform shop|uniform store|workwear store|workwear shop
+Dancewear shop|dance shop|ballet shop|dancewear store|dance store
+Western wear store|western store|boot store|cowboy boot store|boot shop
+Swimwear shop|swim shop|swimsuit store|bikini shop
+T-shirt shop|tee shirt shop|t shirt shop|custom t shirt shop|screen printing shop
+Sock shop|sock store
+Sunglasses shop|sunglass store|sunglasses stand|sunglasses store
+Luggage store|luggage shop|bag shop|handbag shop|purse store|travel goods store
+Accessories shop|accessory store|accessories store
+Wig shop|wig store
+Umbrella shop
+Team store|club shop|fan shop|fan store|merch store|merchandise stand|merch stand|stadium shop|merch table
+Army surplus store|army navy store|military surplus store|army and navy store|surplus store|army surplus|military surplus
+Running store|running shop|running shoe store
+# ---- services with a shop front
+Locksmith|key cutter|key shop|key cutting shop|locksmiths
+Phone repair shop|cell phone repair|screen repair shop|phone repair
+Repair shop|electronics repair shop|fix it shop|tv repair shop|computer repair shop|repair cafe
+Sewing machine shop|vacuum store|vacuum repair shop|sew and vac
+Photo lab|photo shop|photo studio|film lab|photo printing shop|one hour photo|portrait studio
+Beauty salon|beauty parlor|beauty parlour|beautician|spa|day spa|beauticians
+Tanning salon
+Brow bar|threading salon|eyebrow threading
+Dog groomer|pet groomer|grooming salon|dog grooming parlour|pet salon|dog groomers|pet grooming
+Travel agency|travel agent|travel agents|travel shop
+Estate agent|estate agents|real estate office|real estate agency|realtor|letting agent
+Currency exchange|bureau de change|money exchange|cambio|foreign exchange
+Shipping store|pack and ship store|parcel shop|mailing store|postal store|courier shop
+Internet cafe|cyber cafe|pc bang|gaming cafe|cybercafe
+Ticket office|box office|ticket booth|ticket shop
+Car wash|carwash|hand car wash
+Car rental|car hire|rental car agency|van hire|car rental agency
+Rental store|hire shop|tool hire shop|equipment rental|tool rental|rent to own store
+Trophy shop|trophy store|engraving shop|engravers|awards shop
+Sign shop|sign maker|signwriter
+Hearing aid shop|hearing centre|hearing aid store|hearing center
+Medical supply store|mobility shop|mobility aids store|medical supplies|surgical supply store
+Blacksmith|smithy|blacksmith shop|forge
+Shoe shine stand|shoeshine stand|shoe shine
+# ---- hobbies, toys and collecting
+Board game store|games shop|game shop|tabletop game store|board game shop
+Joke shop|novelty shop|prank shop|gag shop|novelty store
+Doll shop|doll store|dollhouse shop|teddy bear shop|dolls house shop
+Kite shop|kite store
+Puzzle shop|puzzle store|jigsaw shop
+Trading card shop|sports card shop|baseball card shop|pokemon card shop|collectibles store|collectibles shop|memorabilia shop|sports memorabilia store
+Coin shop|coin dealer|stamp shop|stamp and coin shop|stamp dealer
+Rock shop|crystal shop|gem shop|mineral shop|fossil shop|rock and gem shop
+Anime shop|anime store|manga shop|manga store
+K-pop store|kpop store|kpop shop|k pop shop
+Sticker shop|sticker store
+Bead shop|bead store
+Scrapbook store|scrapbooking shop
+Used bookstore|secondhand bookshop|second hand bookstore|antiquarian bookshop|rare book shop|used book store|second hand bookshop
+Art gallery|gallery|commercial gallery
+Poster shop|print gallery|poster store
+Piano store|piano shop|piano showroom
+Violin shop|luthier|string instrument shop
+Drum shop|drum store
+Map shop|map store|travel bookshop
+School supply store|teacher supply store|educational supply store|teacher store
+Religious goods store|christian bookstore|judaica shop|church shop|cathedral shop|religious bookstore
+Christmas shop|christmas store|year round christmas shop|ornament shop
+Fireworks stand|fireworks store|fireworks shop|firework shop
+Junk shop|bric a brac shop|bric-a-brac shop
+Architectural salvage|salvage yard shop|reclamation yard|reclaim yard
+Beach shop|seaside shop|bucket and spade shop|beach store|boardwalk shop
+Soap shop|bath and body shop|soap store|bath shop
+Glass shop|glassblowing studio|glassware shop|glass blower
+Knife shop|cutlery shop|cutler
+Clock shop|clockmaker|clock store|clock repair shop
+# ---- sport
+Football shop|soccer shop|soccer store|football kit shop
+Hockey shop|hockey store
+Tennis shop|racket shop|racquet shop
+Martial arts shop|martial arts supply store|martial arts store
+Fitness equipment store|gym equipment store|exercise equipment store
+Pro shop|bowling pro shop
+Kayak shop|canoe shop|paddle shop|kayak rental
+Chandlery|ship chandler|chandler|boat chandlery|marine supply store|ship chandlery|yacht chandler
+Boat dealership|boat dealer|boat showroom|boat shop
+# ---- home, garden and cars
+Carpet shop|carpet store|flooring store|flooring shop|rug store|rug shop
+Tile shop|tile store|tile showroom
+Linen shop|linens store|bedding shop|curtain shop|blind shop|blinds store|drapery shop|soft furnishings shop
+Plumbing supply store|plumbers merchant|plumbing store|plumbing supplies
+Pool store|pool supply store|hot tub store|pool shop
+Fireplace store|stove shop|fireplace shop|hearth store
+Plant shop|plant store|houseplant shop
+Aquarium shop|fish store|aquatics shop|tropical fish shop|aquarium store|aquatic centre
+Reptile shop|reptile store|exotic pet shop|exotic pet store
+Bird shop|bird store
+Landscape supply yard|landscaping supply|stone yard|garden supply store
+Scrapyard|junkyard|salvage yard|breakers yard|scrap yard|auto salvage
+Motorcycle dealership|motorbike shop|motorcycle shop|motorcycle dealer|motorbike dealer
+RV dealership|caravan dealer|motorhome dealer|camper dealer|rv dealer
+Electronics components shop|radio shop|electronic parts store
+Ink shop|ink refill shop|cartridge shop|printer ink shop
+Hi-fi shop|audio store|stereo shop|hifi shop|home cinema store|hi fi shop
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+hobby shops|Hobby shop
+card shops|Card shop
+dive shops|Dive shop
+flagship stores|Flagship store

@@ -1,0 +1,103 @@
+prompt: 392 | Name a city that starts with C
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Chicago and Cairo first, then
+# Canberra and Cape Town; Constantinople is the clever pick.
+# Dropped: Los Angeles ("City of Angels"), Dili ("City of Dili"), Kalgoorlie ("Calgoorlie") and Katherine
+# ("Catherine"), which came in only through those. The City of London really is a city of its own, so it stays.
+
+[said]
+chicago
+cairo
+canberra
+--- 3
+cape town
+copenhagen
+cardiff
+cambridge
+calgary
+cancun
+charlotte
+--- 10
+cleveland
+columbus
+cincinnati
+caracas
+casablanca
+chengdu
+chongqing
+colombo
+cork
+coventry
+canterbury
+chester
+cologne
+cannes
+cairns
+christchurch
+charleston
+colorado springs
+chattanooga
+calcutta
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+cartagena
+cusco
+cali
+cordoba
+curitiba
+cebu
+chiang mai
+conakry
+chisinau
+cagliari
+catania
+coimbra
+cadiz
+carlisle
+colchester
+cheltenham
+chichester
+coffs harbour
+central coast
+concord
+carson city
+cheyenne
+corpus christi
+columbia
+cuenca
+chihuahua
+ciudad juarez
+calais
+caen
+chamonix
+capri
+corfu
+castries
+canton
+cracow
+cochin
+calicut
+ciudad de mexico
+city of london
+citta del vaticano
+
+[lure]
+constantinople
+
+[deep]
+
+[gem]
+carcassonne
+coober pedy
+chefchaouen
+cochabamba
+cesky krumlov
+cockburn town
+chiang rai
+
+[add]
+
+[drop]
+los angeles
+dili
+kalgoorlie
+katherine

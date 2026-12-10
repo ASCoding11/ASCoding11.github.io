@@ -1,0 +1,371 @@
+list: butterflies_moths
+# Curated answers for the list "butterflies_moths" (bank file l-butterflies_moths.js), in our own words. How this
+# file works is at the top of tools/curate.js. Prompts that use the list:
+#   436 | Name a butterfly or moth
+# Then: node tools/curate.js check butterflies_moths
+#
+# The data has about 5,400 names, nearly all deep, so nothing is added in bulk. This file ranks what people say,
+# gives the famous kinds their short names (luna, cecropia, gypsy moth, tomato hornworm), adds well-known kinds
+# and group names the data has no row for, and drops rows that are headings or science-speak, not names.
+# Many British moths have plain-word names (the Shark, the Herald, the Uncertain): those are real and stay.
+# The plain colour and group words that match a row ("white", "blue", "copper", "emperor") are ranked, so they
+# do not pay 90.
+
+[said]
+# What a class of 100 says, most said first.
+monarch butterfly
+swallowtail
+luna moth
+--- 3
+painted lady
+cabbage white
+red admiral
+blue morpho
+hawk moth
+tiger moth
+silk moth
+--- 10
+peacock butterfly
+tiger swallowtail
+spongy moth
+emperor moth
+black swallowtail
+zebra swallowtail
+mourning cloak
+small tortoiseshell
+brimstone
+buckeye
+common blue
+skipper
+fritillary
+birdwing
+sulphur
+comma
+orange tip
+cecropia moth
+polyphemus moth
+woolly bear
+--- 30
+# Past here an answer scores 70: kinds that garden-watchers and butterfly-house visitors know, pests everyone
+# has heard of, and the group words.
+io moth
+elephant hawk moth
+cinnabar moth
+garden tiger moth
+codling moth
+pantry moth
+holly blue
+small copper
+purple emperor
+white admiral
+speckled wood
+meadow brown
+gatekeeper
+ringlet
+marbled white
+clouded yellow
+postman butterfly
+zebra longwing
+apollo
+hairstreak
+giant swallowtail
+pipevine swallowtail
+spicebush swallowtail
+queen butterfly
+american lady
+red spotted purple
+imperial moth
+regal moth
+promethea moth
+privet hawk moth
+winter moth
+bagworm moth
+wax moth
+diamondback moth
+bogong moth
+clearwing
+ghost moth
+leopard moth
+plume moth
+burnet moth
+karner blue
+julia butterfly
+ulysses butterfly
+white
+blues
+coppers
+emperors
+tortoiseshells
+armyworms
+geometer moth
+tent caterpillar
+fall webworm
+corn earworm
+question mark
+western tiger swallowtail
+giant leopard moth
+white-lined sphinx
+carolina sphinx
+five-spotted hawk moth
+large yellow underwing
+cotton bollworm
+cabbage looper
+european corn borer
+brown-tail moth
+magpie
+flannel moth
+nymphalids
+metalmarks
+grass moth
+ermine moth
+crescents
+admiral
+longwing
+tussock moth
+cutworm
+clouded sulphur
+green-veined white
+large tortoiseshell
+asian swallowtail
+citrus swallowtail
+australian painted lady
+giant silk moth
+moon moth
+leaf miner
+footman
+checkerspots
+azures
+snouts
+satyr
+browns
+fall armyworm
+looper moths
+birdwing butterfly
+apollo butterfly
+orangetips
+yellow underwings
+owlet moth
+saturniid
+forester
+processionary moth
+lacewing butterfly
+greater wax moth
+eastern tent caterpillar
+
+[lure]
+# The "clever" picks lots of people reach for.
+deaths head hawkmoth
+atlas moth
+peppered moth
+hummingbird hawk moth
+clothes moth
+silkworm
+owl butterfly
+viceroy
+
+[gem]
+# Real, findable, and a small joy to think of: see-through wings, a tail longer than its body, a wing that is a
+# dead leaf, a wing with a number on it, the pink-and-yellow fluffball, the biggest moth in Australia, the
+# bat-sized moth of Mexican legend, and the day-flying moth that outshines the butterflies.
+glasswing
+comet moth
+dead leaf butterfly
+88 butterfly
+rosy maple moth
+hercules moth
+black witch
+sunset moth
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+monarch butterfly|monarchs|monarch butterflies|monark|monarc butterfly|monach butterfly
+swallowtail|swallow tail|swallowtail butterflies|swallow tail butterfly|swallowtale
+luna moth|luna|lunar moth|american moon moth|luna moths|luna moth butterfly
+painted lady|painted lady butterfly|painted ladys|cosmopolitan butterfly|thistle butterfly
+cabbage white|cabbage butterflies|white cabbage butterfly|cabbage whites|imported cabbageworm|cabbage worm
+red admiral|red admiral butterfly|red admirable|red admirals
+blue morpho|blue morpho butterfly|morpho butterfly|blue morphos|morpho menelaus|blue morfo
+hawk moth|hawk moths|sphinx moths|sphingidae|sphinx|sphingid
+tiger moth|arctiid|tigermoth
+silk moth|silk moths|bombyx mori|mulberry silk moth
+peacock butterfly|peacock butterflies|european peacock
+tiger swallowtail|tiger swallowtail butterfly|yellow swallowtail|yellow tiger swallowtail|tiger swallowtails
+spongy moth|lymantria dispar|ldd moth|spongy moths
+emperor moth|emperor moths
+black swallowtail|eastern black swallowtail|american swallowtail|parsley worm|black swallowtails|parsnip swallowtail
+zebra swallowtail|zebra swallowtails
+mourning cloak|mourning cloaks|morning cloak
+small tortoiseshell|small tortoise shell|tortoise shell butterfly
+brimstone|brimstone butterfly|brimstones
+buckeye|buckeye butterfly|buckeyes
+common blue|common blue butterfly
+skipper|skippers|skipper butterfly
+fritillary|fritillary butterfly|frittilary|fritilary
+birdwing|birdwings|queen alexandra birdwing|alexandra's birdwing
+sulphur|sulphurs|sulphur butterfly|sulfur butterfly
+comma|comma butterfly
+orange tip|orange-tip|orange tip butterfly
+cecropia moth|cecropia|cecropia silkmoth|robin moth|cercropia moth
+polyphemus moth|polyphemus|polyphemus silkmoth
+woolly bear|woolly bear caterpillar|wooly bear|banded woolly bear|woolly worm|wooly worm|woollybear|woolly bear moth
+io moth|io
+elephant hawk moth|elephant hawk-moth|elephant hawkmoth|elephant moth
+cinnabar moth|cinnabar moths
+garden tiger moth|great tiger moth
+codling moth|codlin moth|apple moth|apple worm
+pantry moth|pantry moths|food moth|kitchen moth|grain moth
+clothes moth|clothes moths|tineola|wardrobe moth|wool moth
+deaths head hawkmoth|deaths head|death's head|death head hawk moth|death's-head hawkmoth|skull moth|deathshead moth
+hummingbird hawk moth|humming bird moth|hummingbird moths|hummingbird sphinx
+atlas moth|atlas|atlas moths|giant atlas moth
+peppered moth|pepper moth|peppered moths
+viceroy|viceroys
+owl butterfly|owl butterflies|giant owl butterfly|owl eye butterfly
+glasswing|glass wing butterfly|glass winged butterfly|glasswinged butterfly|glass butterfly|greta oto
+postman butterfly|red postman|common postman
+zebra longwing|zebra butterfly|zebra heliconian|zebra longwing butterfly
+hairstreak|hairstreaks
+rosy maple moth|rosy maple|rosey maple moth|pink and yellow moth
+comet moth|comet|madagascar moon moth|madagascan comet moth
+hercules moth|hercules
+sunset moth|madagascar sunset moth|urania moth|madagascan sunset
+imperial moth|imperial
+regal moth|hickory horned devil|royal walnut
+promethea moth|promethea|promethea silkmoth
+privet hawk moth|privet hawk-moth|privet hawkmoth
+lime hawk moth|lime hawk-moth|lime hawkmoth
+bagworm moth|bagworm|bagworms|bag worm|evergreen bagworm
+wax moth|waxworm|wax worm|waxworms
+bogong moth|bogong|bogongs
+clearwing|clearwings|glasswing moth
+plume moth|plume moths|white plume moth
+burnet moth|burnet|burnets|six-spot burnet
+julia butterfly|julia|flambeau
+ulysses butterfly|ulysses|blue emperor butterfly|mountain blue butterfly
+queen butterfly|queen butterflies
+red spotted purple|red-spotted purple|red spotted admiral
+giant swallowtail|giant swallowtails|orange dog
+pipevine swallowtail|blue swallowtail|pipevine
+spicebush swallowtail|spicebush
+paper kite|paper kite butterfly|rice paper butterfly|rice paper|large tree nymph|tree nymph|idea leuconoe
+dead leaf butterfly|orange oakleaf|oakleaf|indian oakleaf|dead leaf|indian leaf butterfly
+black witch|black witch moths|mariposa de la muerte
+88 butterfly|eighty eight|eighty-eight butterfly|anna's eighty-eight|eighty eight butterfly|89 butterfly
+silkworm|silk worms|silkworms
+geometer moth|inchworm|inch worm|geometrid|geometrid moth|looper|measuring worm|cankerworm|inchworm moth
+five-spotted hawk moth|tomato hornworm|tomato horn worm|hornworm|tomato worm|five spotted hawkmoth|hornworm moth
+carolina sphinx|tobacco hornworm|tobacco hawk moth|tobacco worm
+white-lined sphinx|white lined hawk moth|hyles lineata
+cotton bollworm|bollworm|boll worm
+corn earworm|earworm|corn ear worm
+fall webworm|webworm|web worm
+tent caterpillar|tent caterpillars|tent caterpillar moth|tent worm
+armyworms|army worm|army worms
+graphium sarpedon|blue triangle|blue triangle butterfly|bluebottle butterfly
+orchard swallowtail butterfly|orchard swallowtail|orchard butterfly
+ludlow's bhutan swallowtail|bhutan glory|bhutan swallowtail
+danaid eggfly|mimic butterfly
+ailanthus silkmoth|cynthia moth|ailanthus moth
+chinese tasar oak moth|tussar moth|tasar silkmoth|tussah silkmoth
+southern flannel moth|asp caterpillar|asp
+gaint peacock moth|giant peacock
+pale cloudedyyellow|pale clouded yellow
+question mark|question mark butterfly
+map|european map
+brown-tail moth|browntail|browntail moth|brown tail moth
+european corn borer|corn borer
+clifden nonpareil|clifton nonpareil
+xerces blue|xerces
+kaiser-i-hind|kaiser i hind butterfly|emperor of india
+raja brooke's birdwing|rajah brooke|rajah brookes birdwing butterfly
+# ---- group names people give as an answer
+Admiral|admirals|admiral butterfly
+Longwing|longwings|heliconian|heliconius|passion vine butterfly|longwing butterfly
+Tussock moth|tussock moths|tussock
+Cutworm|cutworms|cutworm moth|dart moth
+Moon moth|moon moths
+Leaf miner|leafminer|leaf miner moth|leaf miners
+Footman|footman moth|footmen
+Satyr|satyrs|satyr butterfly
+Browns|brown butterfly
+owlet moth|owlet|owlets|noctuid|noctuid moth
+Saturniid|saturniidae|giant silkworm moth|wild silk moth
+Forester|forester moth
+Processionary moth|processionary caterpillar|processionary
+Lacewing butterfly|red lacewing|leopard lacewing
+# ---- well-known kinds the data has no row for
+Emperor gum moth|gum emperor moth
+White witch|white witch moth|great owlet moth
+Venezuelan poodle moth|poodle moth
+Oriental fruit moth|peach moth
+Eyed hawk-moth|eyed hawk moth|eyed hawkmoth
+Heart and dart
+Mother Shipton|mother shipton moth
+Vapourer|vapourer moth|rusty tussock moth
+Pale tussock
+Oak processionary|oak processionary moth
+Pine processionary|pine processionary moth
+Box tree moth|box moth|box-tree moth
+Lappet
+Great Mormon
+Scarlet Mormon
+Common rose|common rose butterfly
+Crimson rose
+Blue tiger|blue tiger butterfly
+Common crow|common crow butterfly|oleander butterfly
+Great eggfly|blue moon butterfly|common eggfly
+Lemon pansy
+Cleopatra|cleopatra butterfly
+foxy emperor|two-tailed pasha|two tailed pasha
+Southern festoon
+Common grass blue|grass blue
+Richmond birdwing
+Case-bearing clothes moth|case bearing clothes moth|casemaking clothes moth
+Clipper|clipper butterfly
+African moon moth
+Muga silkmoth|muga|muga silkworm
+Glover's silkmoth|glovers silkmoth
+Oakworm|oakworm moth|orange-striped oakworm
+Golden Y|golden y moth
+Twin-spotted quaker
+Dun-bar|dunbar|dun bar
+Common rustic
+Mullein|the mullein
+Sycamore moth
+Light emerald
+Treble-bar|treble bar
+Small magpie
+Gold triangle
+Bee moth
+Nettle-tap|nettle tap
+
+[drop]
+# Rows that are a heading for several groups at once, or a science word for a branch of the family tree, not a
+# name anyone would give a butterfly or moth.
+Milkweed Butterflies & Glasswings
+Crescents, Checkerspots, Anglewings, etc.
+Admirals & Viceroy
+Cutworm or Dart Moths
+Admirals, Sisters
+Commas, Question Mark
+Mosaics or Beauties
+Daggerwings, Map Butterflies
+Patches, Checkerspots
+Pearly-eyes, Tree Browns, etc.
+Apollos or Parnassians
+Longwings or Heliconians
+Kite Swallowtails, Swordtails, Jays
+Harvesters, Apeflies
+glossatan
+ditrysian
+heteroneuran
+myoglossatan
+pronophilinans
+
+[show]
+gaint peacock moth|Giant peacock moth
+pale cloudedyyellow|Pale clouded yellow
+graphium sarpedon|Blue triangle
+orchard swallowtail butterfly|Orchard swallowtail

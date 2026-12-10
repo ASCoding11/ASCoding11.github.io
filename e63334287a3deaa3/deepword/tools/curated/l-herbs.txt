@@ -1,0 +1,260 @@
+list: herbs
+# Curated answers for the list "herbs" (bank file l-herbs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   515 | Name a fresh herb
+# The list takes kitchen herbs, tea and garden herbs, and the leafy plants cooks around the world use as herbs. It
+# also keeps a few hand-written answers that are not really fresh herbs (garlic, ginger, saffron, the dried
+# blends): they stay, ranked as said so none of them pays 90.
+# Then: node tools/curate.js check herbs
+
+[said]
+# Most said first: the supermarket herb pots, then the rest of the kitchen, then the garden and the tea shelf.
+basil
+mint
+parsley
+--- 3
+cilantro
+rosemary
+thyme
+oregano
+dill
+chives
+sage
+--- 10
+bay leaf
+tarragon
+garlic
+ginger
+thai basil
+chamomile
+watercress
+curry leaves
+stevia
+spring onion
+sweet basil
+curly parsley
+rocket
+aloe vera
+wild garlic
+dandelion
+nettle
+horseradish
+wasabi
+rose
+--- 30
+# 70 from here: herbs people know by name but seldom say first.
+savory
+garlic chives
+herbes de provence
+celery leaves
+jasmine
+hibiscus
+elderflower
+ginseng
+echinacea
+saffron
+lemon thyme
+purple basil
+chocolate mint
+mexican oregano
+za'atar
+bouquet garni
+fines herbes
+kaffir lime leaves
+fenugreek leaves
+anise
+caraway
+turmeric
+eucalyptus
+st johns wort
+valerian
+nasturtium
+
+[lure]
+# The herbs people pick to be clever.
+chervil
+marjoram
+lemongrass
+lavender
+fennel
+lemon balm
+catnip
+sorrel
+
+[gem]
+# Real herbs a keen cook or gardener could name that hardly anyone would say.
+lovage
+borage
+shiso
+epazote
+lemon verbena
+culantro
+pineapple sage
+sweet cicely
+
+[deep]
+
+[add]
+# ---- more spellings for herbs the list already has
+basil|lemon basil|cinnamon basil|greek basil|bush basil|fresh basil|basil leaves|reyhan|persian basil|basel|bazil
+mint|garden mint|moroccan mint|pineapple mint|ginger mint|orange mint|water mint|wild mint|field mint|fresh mint|mint leaves|pudina|pepermint|spearment
+parsley|fresh parsley|garden parsley|parsly|parsely leaves
+cilantro|chinese parsley|fresh coriander|cilantro leaves|coriander root|cilantro root|dhania|hara dhania|kothimbir|cilanto|celantro|coriandar
+rosemary|fresh rosemary|rosemary sprig|rosemarry|rosemery
+thyme|common thyme|english thyme|french thyme|garden thyme|wild thyme|creeping thyme|fresh thyme|thime
+oregano|greek oregano|italian oregano|wild marjoram|fresh oregano|oragano|origano
+dill|fresh dill|dill fronds|dil|suva|shepu
+chives|onion chives|fresh chives|chive blossoms
+sage|garden sage|common sage|purple sage|golden sage|fresh sage|sage leaves
+bay leaf|bay laurel|sweet bay|bayleaf|bay leafs|laurel leaf|laurel leaves
+tarragon|french tarragon|russian tarragon|estragon|terragon
+lemongrass|lemmon grass|serai|sereh
+marjoram|sweet marjoram|pot marjoram|marjorum|majoram
+lavender|english lavender|french lavender|lavendar|lavander
+chamomile|german chamomile|roman chamomile|chamomille|camomille
+fennel|bronze fennel|wild fennel|fennel leaves|fennal
+curry leaves|kadi patta|karivepaku|sweet neem|kari patta
+lemon balm|melissa|balm
+thai basil|bai horapa|horapa|kaprao|krapow
+catnip|cat nip|catnep|cat mint
+chervil|french parsley|garden chervil
+sorrel|french sorrel|garden sorrel|sheep sorrel
+lovage|love parsley|maggi herb|lovage leaves
+borage|starflower
+hyssop|herb hyssop
+shiso|sesame leaf|beefsteak plant|kkaennip|perilla leaves
+epazote|wormseed|mexican tea|paico
+culantro|sawtooth coriander|sawtooth herb|ngo gai|long coriander|mexican coriander|shado beni|chadon beni|bandhania|thai parsley
+kaffir lime leaves|makrut lime leaf|kaffir lime leaf|bai makrut
+fenugreek leaves|fenugreek|fresh fenugreek
+wild garlic|bear garlic|bears garlic|wild garlic leaves
+nettle|nettles|stinging nettles
+dandelion|dandelion leaves|dandelion greens
+lemon verbena|cedron|verveine
+bergamot|wild bergamot|monarda|oswego tea
+rue|herb of grace
+yarrow|milfoil
+echinacea|coneflower|purple coneflower
+aloe vera|aloe vera gel
+st johns wort|saint johns wort|st john's wort|hypericum
+mugwort|yomogi|ssuk|chinese mugwort
+wormwood|absinthe wormwood|artemisia
+salad burnet|burnet
+woodruff|waldmeister
+spring onion|scallions|green onions
+pandan|screwpine leaves|pandanus leaf|pandan leaf
+vietnamese mint|laksa leaf|hot mint|laksa leaves
+mitsuba|japanese parsley|japanese wild parsley
+purple basil|opal basil|dark opal basil|red basil
+za'atar|zaatar|syrian oregano|bible hyssop
+celery leaves|celery|cutting celery|leaf celery|smallage
+nasturtium|nasturtium leaves
+elderflower|elder flower|elderflowers
+rose|rose petal
+hibiscus|roselle|hibiscus flower
+jasmine|jasmine flowers
+ginger|fresh ginger|ginger root
+garlic|fresh garlic|garlic clove
+horseradish|horse radish
+anise|aniseed|anise leaves
+caraway|caraway leaves
+# ---- herbs the list was missing
+# kitchen and garden herbs
+Cuban oregano|mexican mint|indian borage|broadleaf thyme|spanish thyme|ajwain leaves|doddapatre|karpooravalli
+Anise hyssop|agastache|licorice mint
+Mexican tarragon|mexican mint marigold|winter tarragon|sweet mace|pericon
+Calamint|nepitella|lesser calamint
+Yerba buena|hierba buena|mojito mint
+Pennyroyal
+Clary sage|clary
+White sage
+Curry plant|helichrysum|immortelle
+Costmary|alecost|bible leaf
+Lemon myrtle
+Aniseed myrtle|anise myrtle
+Myrtle|common myrtle|myrtle leaves
+Indian bay leaf|tej patta|tejpat|malabathrum
+Scented geranium|rose geranium|lemon geranium
+Citronella|citronella grass
+Vervain|verbena officinalis|blue vervain
+Purslane
+Chickweed
+Garlic mustard|jack by the hedge
+Ramps|wild leek|wild leeks
+Wood sorrel|oxalis
+Sweet violet|violet|violet leaves
+Calendula|pot marigold|marigold
+Dittany of Crete|dittany|cretan dittany
+Greek mountain tea|sideritis|ironwort|mountain tea
+Galangal|thai ginger|blue ginger|galanga
+Turmeric|fresh turmeric|turmeric root|haldi
+Turmeric leaves|turmeric leaf|haldi leaves
+# herbs of Asian kitchens
+Vietnamese balm|kinh gioi|vietnamese lemon balm
+Rice paddy herb|ngo om|rau om
+Fish mint|houttuynia|diep ca|chameleon plant|fish herb
+La lot|wild betel leaf|piper lolot|lolot
+Water celery|minari|water dropwort
+Kinome|sansho leaves
+Gotu kola|pennywort|asiatic pennywort|centella
+Brahmi|bacopa|water hyssop
+# herbs of Latin American kitchens
+Papalo|papaloquelite|bolivian coriander|quirquina|quilquina
+Pipicha|pepicha|chepiche
+Hoja santa|mexican pepperleaf|acuyo|root beer plant
+Huacatay|peruvian black mint|black mint
+Guascas|galinsoga
+Boldo|boldo leaves
+Avocado leaf|avocado leaves
+# African, Australian and North American
+Scent leaf|efirin|nchanwu|african basil|clove basil
+Uziza|uziza leaf
+Saltbush|old man saltbush
+Mountain pepper leaf|pepperleaf|tasmanian pepperleaf
+Sassafras|sassafras leaves|file powder|gumbo file
+Wintergreen
+Eucalyptus|eucalyptus leaves|gum leaves
+Sweetgrass|sweet grass
+# tea, garden and healing herbs
+Passionflower|passion flower
+Red clover
+Raspberry leaf|raspberry leaves
+Linden|lime flower|linden flower|lime blossom
+Marshmallow|marsh mallow|althaea
+Mullein
+Meadowsweet
+Lady's mantle|ladys mantle|alchemilla
+Hops|hop flowers
+Skullcap
+Betony|wood betony
+Agrimony
+Coltsfoot
+Horsetail
+Milk thistle
+Ginkgo|ginkgo biloba|ginkgo leaf
+Ashwagandha
+Goldenseal
+Evening primrose
+Eyebright
+Shepherd's purse|shepherds purse
+Cleavers|goosegrass|sticky willy
+Self-heal|heal all|prunella|selfheal
+Ground ivy|creeping charlie
+Plantain leaf|ribwort|ribwort plantain|broadleaf plantain
+
+[drop]
+# The data has these beside the herb itself ("fresh mint" beside mint, "bay laurel" beside bay leaf). Each is a
+# spelling of its herb now (see [add]). The dried ones are not fresh herbs at all.
+fresh mint
+dried oregano
+dried thyme
+dried mint
+dried lavender
+English lavender
+French lavender
+wild thyme
+bay laurel
+purple sage
+
+[show]
+# A better name to show for an answer: answer|Shown Name

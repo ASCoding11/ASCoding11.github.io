@@ -1,0 +1,84 @@
+prompt: 552 | Name a Disney character whose name starts with M
+# List "disneychars", filter ^m. About 240 names pass, a good many of them a Mr or a Mrs. The order is what a class
+# reaches for under M; the list's other ranked names follow these lines.
+
+[said]
+# The two mice and Moana, then the film leads, then the M names from Pixar and the sidekicks.
+mickey mouse
+minnie mouse
+moana
+--- 3
+mulan
+maui
+mufasa
+maleficent
+mushu
+merida
+mirabel
+--- 10
+mike wazowski
+mowgli
+mad hatter
+mary poppins
+mater
+mr incredible
+marlin
+mcqueen
+megara
+mr potato head
+mrs potts
+mother gothel
+maximus
+marie
+miguel
+mabel pines
+meeko
+mrs potato head
+mei
+magic carpet
+--- 30
+mr smee
+merlin
+milo thatch
+maid marian
+madam mim
+mittens
+maurice
+march hare
+mr big
+miss bianca
+merryweather
+monstro
+magnifico
+marshmallow
+mabel
+miley stewart
+mrs incredible
+magic mirror
+mack
+mama coco
+magica de spell
+mal
+mayor lionheart
+mr ray
+
+[lure]
+# Max Goof is the list's own lure and pays 30 here too.
+
+[deep]
+# Nothing to write: the M names nobody ranked above are data answers or light hand-written ones, deep already.
+
+[gem]
+# The pink blob from Treasure Planet, the blind swamp priestess, the diamond-hungry pawnshop owner of The
+# Rescuers, the cheese-mad mouse of the Rescue Rangers, Hiro's cat, the great golden eagle, and Mickey's rival.
+morph
+mama odie
+madame medusa
+monterey jack
+mochi
+marahute
+mortimer mouse
+
+[add]
+
+[drop]

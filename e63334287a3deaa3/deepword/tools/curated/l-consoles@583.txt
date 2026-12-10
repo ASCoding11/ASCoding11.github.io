@@ -1,0 +1,75 @@
+prompt: 583 | Name a games console with a number in its name
+# List "consoles", filter [0-9] (a digit somewhere in the name). A line must pass the filter as it is written.
+# The filter misses the consoles whose number is spelled out: the Xbox One family is let in below. It also lets a
+# few in by a spelling that is not a name with a number (a code name, "16 bit", "Switch 1"): dropped below.
+# The first PlayStation counts as the PS1, which is what everybody calls it.
+
+[said]
+# The numbered PlayStations and the 360 come out first.
+playstation 5
+playstation 4
+xbox 360
+--- 3
+nintendo 64
+playstation 2
+nintendo switch 2
+playstation 3
+xbox one
+nintendo 3ds
+ps1
+--- 10
+atari 2600
+2ds
+commodore 64
+ps5 pro
+ps4 pro
+new nintendo 3ds
+nintendo 3ds xl
+xbox one x
+xbox one s
+3do
+quest 2
+atari 5200
+atari 7800
+turbografx-16
+playstation vr2
+new nintendo 2ds xl
+amiga 500
+psp 3000
+sega master system 2
+legion go 2
+--- 30
+
+[lure]
+
+[deep]
+
+[gem]
+# Sega's mushroom-shaped add-on for the Genesis, the disk drive Nintendo sold only in Japan, Commodore's CD
+# console, the Odyssey with a keyboard, Sega's very first console, the 2025 remake of the N64 that plays the
+# real cartridges, and the tiny Commodore.
+32x
+nintendo 64dd
+amiga cd32
+odyssey 2
+sega sg-1000
+analogue 3d
+c64 mini
+
+[add]
+# "One" is a number: the Xbox One and its two later models.
+xbox one
+xbox one x
+xbox one s
+
+[drop]
+# In only by a spelling that is not a name with a number: "Switch 1", "16 bit", "8 bit", a code name ("Saturn 2",
+# "VR 32"), the "Jaguar 64" of the adverts, "PS 1 Classic", and a stray "4" in the data.
+nintendo switch
+super nintendo
+nes
+sega dreamcast
+virtual boy
+atari jaguar
+playstation classic
+pandora

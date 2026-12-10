@@ -1,0 +1,97 @@
+prompt: 603 | Name a sport that ends in "ing"
+# The everyday -ing sports first. Every sport on the list whose name ends in -ing counts without a line.
+
+[said]
+swimming
+running
+bowling
+--- 3
+skiing
+skateboarding
+surfing
+boxing
+wrestling
+cycling
+snowboarding
+--- 10
+diving
+rowing
+sailing
+fishing
+cheerleading
+weightlifting
+ice skating
+figure skating
+rock climbing
+fencing
+curling
+kayaking
+hiking
+horse racing
+hunting
+skydiving
+sprinting
+bodybuilding
+powerlifting
+canoeing
+--- 30
+cross country skiing
+scuba diving
+snorkeling
+paddleboarding
+wakeboarding
+water skiing
+roller skating
+speed skating
+ski jumping
+bungee jumping
+mountain biking
+breakdancing
+show jumping
+jet skiing
+sledding
+skipping
+tumbling
+karting
+drifting
+rallying
+bouldering
+mountaineering
+dog sledding
+ice fishing
+fly fishing
+windsurfing
+kitesurfing
+bodyboarding
+longboarding
+scootering
+ballroom dancing
+power walking
+drag racing
+trail running
+ice climbing
+rafting
+
+[lure]
+cheese rolling
+wife carrying
+shin kicking
+speedcubing
+toe wrestling
+axe throwing
+
+[deep]
+
+[gem]
+skijoring
+jousting
+tent pegging
+coasteering
+rogaining
+tractor pulling
+finswimming
+bog snorkelling
+
+[add]
+
+[drop]

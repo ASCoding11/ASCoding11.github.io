@@ -1,0 +1,429 @@
+list: metals
+# Curated answers for the list "metals" (bank file l-metals.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   473 | Name a metal or an alloy
+#
+# WHAT COUNTS. The question says "a metal or an alloy", so:
+#   - every metal of the periodic table: the same 92 elements that prompt 257 ("a metal on the periodic table")
+#     takes. The list had 66 of them; the other 26 are added, so no metal is refused here and accepted there.
+#     Antimony and germanium came with the data and are dropped: they are metalloids, and prompt 458 says so.
+#   - every alloy with a name: steels and irons, brasses and bronzes, the alloys of aluminium, gold, silver, tin,
+#     lead, nickel, cobalt and titanium, the named trade alloys, and natural alloys found in meteorites.
+#   - the families ("alkali metal", "precious metal"), as the data already took "superalloy" and "ferroalloy".
+#   - NOT compounds. A carbide, a hydride, a sulfide or a semiconductor crystal is not a metal or an alloy, so
+#     tungsten carbide, niello, the gallium arsenides and their like are dropped, with the entries that are not a
+#     material at all (a steelworks, a process, a pipe, armour plate, the grain structures of steel).
+#   - NOT the metals of stories (adamantium, mithril): orichalcum stays because the ancient world really cast it.
+# "Stainless steel" is a spelling of steel and "wrought iron" of cast iron in prompts.js, and stay so. Billet and
+# bullion are hand-written and stay, though they are forms of metal rather than metals.
+#
+# HOW THE SCORES WORK HERE. [said] is what a class of 100 says, in order: 63 answers. Everything else is deep
+# (90): the quiet elements, and some 300 named alloys. A hand-written answer of weight 3 or more that no line
+# named would join the said list by itself: all of them are ranked below.
+# Then: node tools/curate.js check metals
+
+[said]
+# Treasure and the ironworks.
+gold
+iron
+silver
+--- 3
+# The metals a house, a toolbox and a medal are made of. Steel is the alloy everybody knows.
+steel
+copper
+aluminum
+bronze
+brass
+lead
+tin
+--- 10
+# The rest of the workshop and the jewellery box, then the soft metals school chemistry insists on.
+titanium
+nickel
+zinc
+platinum
+mercury
+tungsten
+chromium
+magnesium
+cobalt
+sodium
+lithium
+calcium
+potassium
+uranium
+pewter
+cast iron
+sterling silver
+white gold
+rose gold
+plutonium
+--- 30
+# Past here an answer scores 70: a name most people know, said by few.
+manganese
+palladium
+solder
+carbon steel
+galvanized steel
+beryllium
+cadmium
+radium
+barium
+cesium
+vanadium
+zirconium
+iridium
+rhodium
+neodymium
+strontium
+thorium
+rubidium
+scandium
+polonium
+amalgam
+gunmetal
+pig iron
+mild steel
+tool steel
+aluminium alloy
+alloy steel
+yellow gold
+precious metal
+alkali metal
+# The show-off elements, which are metals too: said by a few in every class.
+einsteinium
+californium
+americium
+
+[lure]
+# The "clever" metals lots of people reach for: the gold-and-silver alloy of old coins and of games, the sword
+# steel, the one that is fun to say, the "most reactive metal" of the videos, the rainbow crystal, the metal that
+# melts in your hand, the densest one, and the pun.
+electrum
+damascus steel
+molybdenum
+francium
+bismuth
+gallium
+osmium
+heavy metal
+
+[gem]
+# Real alloys with a story a keen player knows: the wire that remembers its shape, the metal of silver-coloured
+# coins, the alloy that made airships and airliners possible, the rocket-engine alloy, the magnet alloy named
+# after its three metals, the liquid in a modern thermometer, the gold-coloured metal of euro cents, and the
+# spark-maker in a lighter.
+nitinol
+cupronickel
+duralumin
+inconel
+alnico
+galinstan
+nordic gold
+ferrocerium
+
+[deep]
+# Nothing to write: every hand-written answer of weight 3 or more is ranked under [said].
+
+[add]
+# ---- more spellings for answers the list already has: the elements first (the same spellings the elements list
+# ---- takes), then the alloys
+lithium|lithiam|litium|lithim
+beryllium|glucineum|glucinium|beryllum|berilium|beryllim
+sodium|natrium|sodim|sodeum
+magnesium|magnesum|magneseum|magnisum
+aluminum|aluminuim|alumnium|aluminim|alumminum
+potassium|kalium|potassim
+calcium|callcium|kalcium|calicum
+scandium|scandum|skandium|scanduim
+titanium|titanuim|tytanium
+vanadium|vanadum|vandium|venadium|vanaduim
+chromium|chromuim|chromeum|chromum
+manganese|manganes|mangenese|manganeze|mangnese
+iron|ferrum|iorn
+cobalt|kobalt|cobault
+nickel|nickal|nickell
+copper|cuprum|cooper|coppar
+zinc|zinck|zync
+gallium|galliam|gallum|galluim
+rubidium|rubidiam|rubidim|rubiduim
+strontium|strontum|strontuim|stronsium
+yttrium|yttrum|yitrium|ittrium|yttriam
+zirconium|zirconum|zirconuim|zerconium|zirkonium
+niobium|niobum|niobiam|neobium|niobuim
+molybdenum|molybdenem|molybdenun|molydenum|molybdeum
+technetium|technecium|technitium|panormium|masurium|technetum|tecnetium|technetiam|technicium
+ruthenium|vestium|rutheniam|ruthinium|ruthenuim
+rhodium|rodium|rhodiam|rhodum|rhoduim
+palladium|palladum|pallidium|palladuim
+silver|argentum|silvar|sivler
+cadmium|cadmum|cadnium|kadmium
+indium|indiam|indum|induim
+tin|stannum
+cesium|cesiam|caesiam|caesuim|ceseum
+barium|barum|baruim|berium
+lanthanum|lanthanam|lanthenum|lanthinum|lantanum
+cerium|ceriam|cerum|ceruim|serium
+neodymium|neodymum|neodymiam|neodyium
+europium|europiam|europum|europeum|europuim
+gadolinium|gadolininum|gadoliniam|gadolinuim|gadollinium
+terbium|terbiam|terbum|terbuim|turbium
+erbium|erbiam|erbum|erbuim
+ytterbium|yterbium|ytterbuim|yttebium|ytterbum|ytterbiam|iterbium|yttirbium
+lutetium|lutecium|cassiopium|cassiopeium|lutetum|lutetiam|lutitium|lutesium
+hafnium|celtium|hafniam|hafnuim|halfnium
+tantalum|tantalam|tantulum|tantelum
+tungsten|tungstun|tungstin|tungesten
+rhenium|nipponium|rheniam|rhenum|renium|rhenuim
+osmium|osmiam|osmum|osmuim|ozmium
+iridium|iridiam|iriduim
+platinum|platinun|plattinum|platinim
+gold|aurum
+mercury|hydrargyrum|quick silver|mercery|murcury|mercurie|mecury
+thallium|thalliam|thallum|thalluim
+lead|plumbum
+bismuth|bismouth|bismath|bismut|bismuthe
+polonium|polonum|polonuim|pollonium
+francium|catium|franciam|francum|francuim|fransium
+radium|radum|raduim|raidium
+actinium|emanium|actiniam|actinum|actinuim|actineum
+thorium|thoriam|thorum|thoruim|thoreum
+uranium|uranum|urainium
+neptunium|neptuniam|neptunum|neptunuim|neptuneum
+plutonium|plutonum|plutoneum
+curium|curiam|curum|curuim|cureum
+berkelium|berkelum|berkeleyum|berkeliam|berkeluim|berkellium|berklium
+californium|californeum|californiam|californum|californuim|califonium
+gold|24k gold|24 karat gold|18k gold|14k gold|pure gold|fine gold
+silver|fine silver|pure silver|999 silver
+steel|steel alloy|stainless steal
+bronze|tin bronze|bronz
+brass|yellow brass
+pewter|fine pewter|lead free pewter|pewtar
+cast iron|cast iron alloy
+sterling silver|sterling|925 silver|stirling silver|925 sterling silver
+rose gold|pink gold|red gold|russian gold
+electrum|green gold
+solder|soft solder|tin lead solder|lead free solder|plumbers solder|sodder
+carbon steel|plain carbon steel
+mild steel|low carbon steel|soft steel
+galvanized steel|galvanized iron|galvanised iron|galvanized metal
+tinplate|tin plate|tinned steel
+damascus steel|damascus|damascene steel|damascus metal
+gunmetal|gun metal
+amalgam|mercury amalgam|silver amalgam
+cupronickel|cupro nickel
+nichrome|ni chrome
+nitinol|niti|nitinol wire
+inconel|inconel 718|inconel 625|inconnel
+monel|monel 400
+invar|invar 36|feni36
+zamak|zamac|mazak
+babbitt metal|babbit metal|babbit
+britannia metal|britannium
+woods metal|woods alloy|wood metal
+german silver|alpaca silver|alpacca
+mu metal|mumetal
+duralumin|duralumin alloy
+type metal|linotype metal|printers metal|type alloy
+white metal|whitemetal
+muntz metal|yellow metal|muntz
+hartblei|hard lead|antimonial lead
+mangalloy|manganese steel
+electrical steel|silicon steel|transformer steel
+weathering steel|corten|cor ten
+high speed steel|high speed tool steel
+41xx steel|4130 steel|4140 steel|4130|4140
+chromium vanadium steel|chrome vanadium|chrome vanadium steel
+sae 304 stainless steel|304 stainless steel|304 stainless|304 steel
+marine grade stainless|316 stainless steel|316 stainless|marine grade stainless steel|marine grade steel
+ti 6al 4v|grade 5 titanium|ti 6 4|ti64
+6061 aluminium alloy|6061 aluminum|6061 aluminium|aluminum 6061|6061
+7075 aluminium alloy|7075 aluminum|7075 aluminium|aluminum 7075|7075
+2024 aluminium alloy|2024 aluminum|2024 aluminium|aluminum 2024
+aluminium alloy|aluminum alloys|aluminium alloys
+magnesium alloy|magnesium alloys
+titanium alloys|titanium alloy
+zirconium alloys|zirconium alloy
+shape memory alloy|memory wire
+ferrocerium|ferro rod|lighter flint|auermetall
+# ---- the metals of the periodic table that the list was missing
+Praseodymium|praseodynium|praesodymium|praseodimium|praseodymum|praseodymiam|prasodymium|praseodium
+Promethium|promethum|promethiam|promithium|prometheum|prometium
+Samarium|samariam|samarum|samaruim|sumarium
+Dysprosium|disprosium|dysprosiam|dysprosum|dysprosuim|dysprossium|dysporsium
+Holmium|holmiam|holmum|holmuim|holmeum
+Thulium|thuliam|thulum|thuluim|thullium|tulium
+Protactinium|protactinum|protoactinium|brevium|protactiniam|protactinuim|protactineum
+Americium|americum|americiam|americuim|amerisium|americanium
+Einsteinium|einstenium|einstienium|einsteinum|einsteiniam|einstinium|einsteinuim|einsteineum
+Fermium|fermiam|fermum|fermuim|firmium
+Mendelevium|mendeleevium|mendelevum|mendeleviam|mendelivium|mendelevuim
+Nobelium|nobelum|nobeliam|nobeluim|nobellium
+Lawrencium|lawrencum|lawrenciam|lawrencuim|laurencium|lawrensium
+Rutherfordium|rutherfordum|rutherfordiam|kurchatovium|ruthefordium|rutherforduim|rutherfordeum
+Dubnium|hahnium|dubniam|dubnum|dubnuim
+Seaborgium|seaborgum|seaborgiam|seaborguim|seaborgeum|seborgium
+Bohrium|bohriam|bohrum|bohruim|borium
+Hassium|hassiam|hassum|hassuim|hasium
+Meitnerium|meitnerum|mietnerium|meitneriam|meitneruim|meitnirium|mitnerium
+Darmstadtium|darmstadium|darmstatium|ununnilium|darmstadtiam|darmstadtum|darmstadtuim
+Roentgenium|rontgenium|roentgenum|unununium|roentgeniam|roentgenuim|rentgenium
+Copernicium|copernicum|copernecium|ununbium|coperniciam|copernicuim|kopernicium|copernisium
+Nihonium|nihonum|ununtrium|nihoniam|nihonuim|nihoneum
+Flerovium|flerovum|ununquadium|fleroviam|flerovuim|fleruvium|florovium
+Moscovium|muscovium|moscovum|ununpentium|moscoviam|moscovuim|moskovium
+Livermorium|livermorum|livermoreium|ununhexium|livermoriam|livermoruim|livermoreum
+# ---- steels and irons
+Sponge iron|direct reduced iron
+Cast steel
+Blister steel
+Shear steel
+Nickel steel
+Boron steel
+Toledo steel
+Eglin steel
+D2 steel|d2 tool steel
+440C|440c stainless steel|440 stainless steel|440 steel
+AUS-8|aus8|aus 8 steel
+1095 steel|1095 carbon steel|1095
+52100 steel|bearing steel|chrome bearing steel
+M2 steel|m2 high speed steel|m2 tool steel
+4340 steel|4340
+O1 tool steel|o1 steel
+H13 tool steel|h13 steel|h13
+17-4 PH stainless steel|17 4 ph|17 4 stainless steel|17 4 stainless
+# ---- brasses, bronzes and other copper alloys
+Naval brass
+Admiralty brass|admiralty metal
+Cartridge brass
+Aluminium brass|aluminum brass
+Manganese bronze
+Silicon bronze
+Bismuth bronze
+Nickel aluminium bronze|nickel aluminum bronze
+Statuary bronze
+Commercial bronze
+Architectural bronze
+Aich's alloy|aichs metal|aich metal
+Delta metal
+Latten
+Calamine brass
+Oroide
+Mannheim gold
+Tellurium copper
+# ---- aluminium alloys
+Hiduminium
+Y alloy
+Birmabright
+Hydronalium
+Titanal
+Scalmalloy
+AlBeMet|aluminium beryllium|aluminum beryllium|beryllium aluminum|beryllium aluminium
+5052 aluminium alloy|5052 aluminum|5052 aluminium|aluminum 5052|5052
+5083 aluminium alloy|5083 aluminum|5083 aluminium|aluminum 5083
+6063 aluminium alloy|6063 aluminum|6063 aluminium|aluminum 6063|6063
+# ---- gold and silver alloys
+Yellow gold
+Crown gold
+Purple gold|amethyst gold|violet gold
+Goloid
+Coin silver
+Argentium silver|argentium
+Silver solder|hard solder|silver brazing alloy
+# ---- tin, lead, zinc and the alloys that melt in hot water
+Terne|terne metal|terne plate|terneplate
+Pot metal|monkey metal
+Spelter
+Cerrosafe
+EGaIn|eutectic gallium indium|gallium indium eutectic|gallium indium alloy
+# ---- nickel, cobalt, titanium and the heavy alloys
+Incoloy
+Elgiloy
+MP35N
+Raney nickel|raney alloy
+Cobalt chrome|cobalt chromium|cobalt chrome alloy|chrome cobalt|cocr
+Samarium cobalt|samarium cobalt alloy|smco
+Neodymium iron boron|ndfeb|neodymium alloy
+Titanium aluminide|gamma titanium aluminide
+Nickel aluminide
+Staballoy
+Tungsten heavy alloy|heavy alloy|tungsten alloy
+TZM|tzm alloy|tzm molybdenum
+# ---- alloys made to be melted into steel
+Ferroniobium
+Ferrophosphorus
+Silicomanganese
+Ferroaluminum|ferroaluminium|ferro aluminum
+# ---- the families of metals: a class of metals is an answer here, as "superalloy" and "ferroalloy" already are
+Alkali metal|alkali metals
+Alkaline earth metal|alkaline earth metals|alkaline earth
+Transition metal|transition metals
+Rare earth metal|rare earth metals|rare earth|rare earths|rare earth element|lanthanide|lanthanides
+Precious metal|precious metals
+Noble metal|noble metals
+Heavy metal|heavy metals
+Base metal|base metals
+Refractory metal|refractory metals
+Platinum group metal|platinum group metals|platinum group|pgm
+Coinage metal|coinage metals
+Ferrous metal|ferrous metals
+Non-ferrous metal|nonferrous metal|non ferrous metals|nonferrous metals
+
+[drop]
+# ---- not a material at all: a process, a factory, a set of coins, a shape, a product made of metal
+Segregation
+Solid solution
+Interstitial compound
+Cementation process
+Ajaokuta Steel Mill
+Coins of Aragon
+Zinc alloy electroplating
+Hollow structural section
+Resistance wire
+Corrugated galvanised iron
+Strip steel
+high-quality steel
+Harvey armor
+Rolled homogeneous armour
+Mokume-gane
+# ---- the grain structures seen in steel under a microscope: parts of a steel, not alloys
+Martensite
+Pearlite
+Bainite
+Ledeburite
+Beta ferrite
+Acicular ferrite
+# ---- compounds, ceramics and semiconductors: the question asks for a metal or an alloy
+Tungsten carbide
+Titanium carbide
+Titanium hydride
+Cemented carbide
+Widia
+Pobedit
+khamrabaevite
+Aluminium gallium arsenide
+Mercury cadmium telluride
+Indium gallium arsenide
+Gallium arsenide phosphide
+Cadmium zinc telluride
+Aluminium indium arsenide
+GeSbTe
+Silicon–germanium
+Silicon-tin
+Niello
+Mosaic gold
+Speiss
+Nikasil
+Nigusil
+# ---- metalloids, which the game's own periodic-table prompts do not count as metals
+antimony
+germanium
+# ---- single wrong spellings
+Magnox|mag
+Amorphous metal|shiny metal
+Liquid metal|s v metal
+copper-based alloy|cupro allor|coproally|copro allor
+
+[show]
+shakudo|Shakudo

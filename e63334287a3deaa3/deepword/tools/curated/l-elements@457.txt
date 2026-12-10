@@ -1,0 +1,110 @@
+prompt: 457 | Name a radioactive chemical element
+# List "elements". The filter is a hand-written list of 37 names: technetium, promethium and everything from
+# polonium (84) to oganesson (118), which are exactly the elements with no stable form at all. Checked one by one:
+# nothing on it is wrong, and nothing between 84 and 118 is missing.
+# One addition under [add]: bismuth. Its only natural form was caught decaying in 2003, with a half-life about a
+# billion times the age of the universe, so it is radioactive in the strict sense and a player who knows that is
+# right. It is let in as a deep answer and kept out of the gems, because it reads like a trick.
+# Elements that are only radioactive in one famous form (carbon-14, potassium-40, cobalt-60, cesium-137,
+# iodine-131, strontium-90) stay out: the element itself is stable.
+# The filter also knows first names only, so every answer is let in again under all its spellings.
+
+[said]
+# The reactor, the bomb and Marie Curie.
+uranium
+plutonium
+radium
+--- 3
+radon
+polonium
+thorium
+francium
+einsteinium
+americium
+californium
+--- 10
+# Then down the bottom row of the table, best-known names first.
+neptunium
+curium
+technetium
+oganesson
+astatine
+actinium
+tennessine
+nobelium
+fermium
+nihonium
+moscovium
+berkelium
+copernicium
+rutherfordium
+mendelevium
+livermorium
+flerovium
+
+[lure]
+# Francium, einsteinium, americium, californium, oganesson and tennessine are the list's lures, but here they are
+# ordinary answers and are ranked above.
+
+
+[deep]
+# Bismuth is on the list's said list, and here it is a rare and correct find (see the note at the top). `check`
+# warns that this line does nothing because bismuth has weight 1: it is needed all the same, or the list's said
+# list would rank bismuth here. Dubnium, bohrium and hassium are deep with no line: no said line names them.
+bismuth
+
+[gem]
+# The quiet neighbour of uranium and thorium, the only rare earth with no stable form, and five of the heavy
+# elements named after a person or a city.
+protactinium
+promethium
+seaborgium
+meitnerium
+lawrencium
+roentgenium
+darmstadtium
+
+[add]
+# Every answer under all its spellings (the filter passed the first name only). Bismuth is the one the filter does
+# not have: see the note at the top.
+technetium
+promethium
+bismuth
+polonium
+astatine
+radon
+francium
+radium
+actinium
+thorium
+protactinium
+uranium
+neptunium
+plutonium
+americium
+curium
+berkelium
+californium
+einsteinium
+fermium
+mendelevium
+nobelium
+lawrencium
+rutherfordium
+dubnium
+seaborgium
+bohrium
+hassium
+meitnerium
+darmstadtium
+roentgenium
+copernicium
+nihonium
+flerovium
+moscovium
+livermorium
+tennessine
+oganesson
+
+[drop]
+# Nothing: every name on the filter's list is radioactive in every form.

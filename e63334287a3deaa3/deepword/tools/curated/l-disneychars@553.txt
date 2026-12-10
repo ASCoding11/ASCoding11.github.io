@@ -1,0 +1,106 @@
+prompt: 553 | Name a Disney character with a five-letter name
+# List "disneychars", filter ^.{5}$ (a space counts as a letter, so "te ka" passes). About 230 names pass. A line
+# here must be five letters as written: "pumba", "flynn", "sully" and "walle" are spellings the list accepts.
+
+[said]
+# The five-letter stars first, then the leads people count out on their fingers.
+simba
+goofy
+moana
+--- 3
+belle
+ariel
+mulan
+pluto
+genie
+woody
+beast
+--- 10
+tiana
+dumbo
+bambi
+timon
+mushu
+alice
+jafar
+hades
+dopey
+bruno
+baloo
+daisy
+pumba
+flynn
+ralph
+sully
+mater
+kuzco
+happy
+wendy
+--- 30
+tramp
+pongo
+marie
+luisa
+flash
+meeko
+lotso
+forky
+anger
+crush
+perry
+sally
+walle
+angel
+dewey
+louie
+shang
+miley
+mabel
+bruce
+sarge
+luigi
+guido
+ember
+shego
+jumba
+lefou
+kiara
+kanga
+rajah
+flora
+fauna
+felix
+oogie
+rhino
+louis
+scamp
+patch
+lucky
+penny
+darla
+webby
+peach
+pearl
+ducky
+bunny
+
+[lure]
+# Kronk is the list's own lure and pays 30 here too.
+
+[deep]
+# Nothing to write: Taran, Kenai, Gantu, Basil and the like are light hand-written answers, deep already.
+
+[gem]
+# The trading-post owner with the sauna in Frozen, Esmeralda's goat, the pink shape-shifter from Treasure Planet,
+# the fire salamander of Frozen 2, the kind llama herder of The Emperor's New Groove, and the furry, apple-loving
+# creature of The Black Cauldron.
+oaken
+djali
+morph
+bruni
+pacha
+gurgi
+
+[add]
+
+[drop]

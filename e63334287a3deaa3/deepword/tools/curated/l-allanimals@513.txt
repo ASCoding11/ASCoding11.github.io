@@ -1,0 +1,208 @@
+prompt: 513 | Name an animal with "king" or "queen" in its name
+# List "allanimals", filter king|queen (anywhere in a name). A line must pass the filter as it is written: "queen
+# bee", "queen ant", "king salmon" (chinook), "king brown snake" (mulga snake) and "king parachute spider" are names
+# the list keeps for other answers. The filter also catches any word that merely holds the letters: walKING,
+# barKING, basKING, mocKING, sucKING, croaKING, worKING, PeKINGese, and the place Queensland. [drop] takes all of
+# those out (the mockingbird and the basking shark included: their names have no king in them).
+
+[said]
+# King cobra and queen bee come first; then the penguin, the kingfisher and the crab.
+king cobra
+queen bee
+king penguin
+--- 3
+kingfisher
+king crab
+kingsnake
+king cheetah
+queen ant
+king prawn
+king snake
+--- 10
+king salmon
+kingfish
+king vulture
+queen angelfish
+cavalier king charles spaniel
+queen conch
+queen triggerfish
+king eider
+kinglet
+kingbird
+queen snake
+king brown snake
+australian king parrot
+queen butterfly
+queen scallop
+king rail
+king quail
+queenfish
+queen crab
+common kingfisher
+--- 30
+belted kingfisher
+pied kingfisher
+sacred kingfisher
+azure kingfisher
+malachite kingfisher
+kanadi kingfish
+scarlet kingsnake
+california kingsnake
+common kingsnake
+eastern kingbird
+golden crowned kinglet
+ruby crowned kinglet
+king toad
+king parrotfish
+king mullet
+king gull
+
+[gem]
+# The bird of paradise with two enamelled flags on its head, the biggest butterfly on earth, the old sailors' name
+# for the giant oarfish, the dwarf emu of King Island lost two hundred years ago, the black-and-white colobus
+# monkey with no thumbs, and a gazelle of Arabia known only from a few museum skins.
+king of saxony bird of paradise
+queen alexandras birdwing
+king of the herrings
+king island emu
+king colobus
+queen of shebas gazelle
+
+[drop]
+# King or queen only by accident (a word that holds the letters, a person or a place), or only through a nickname.
+king of the jungle
+working dog
+working ox
+barking gecko
+queensland heeler
+mexican walking fish
+slender sucking fish
+mockingbird
+northern mockingbird
+talking myna
+basking shark
+walking stick
+walking flower mantis
+fog basking beetle
+walkingsticks
+peking man
+walking catfish
+barking deer
+barking owl
+sucking louse
+macqueens bustard
+sucking loach
+feas barking deer
+dwarf croaking guaramy
+tropical mockingbird
+chalk browed mockingbird
+roosevelts barking deer
+bloodsucking conenoses
+blue mockingbird
+floreana mockingbird
+galapagos mockingbird
+barking tree frog
+tent making bat
+socorro mockingbird
+chilean mockingbird
+black capped mocking thrush
+long tailed mockingbird
+sinking galliwasp
+espanola mockingbird
+bahama mockingbird
+mocking cliff chat
+patagonian mockingbird
+brown backed mockingbird
+white banded mockingbird
+croaking ground dove
+slender walking catfish
+barking imperial pigeon
+san cristobal mockingbird
+clicking shieldbill
+ticking doradito
+savanna squeaking frog
+clicking shrike babbler
+knocking sand frog
+croaking gourami
+quacking frog
+striped walkingsticks
+southern two striped walkingstick
+clicking froglet
+slave making ant
+pygmy hog sucking louse
+mesopotamian sucking catfish
+talking catfish
+ukinga puddle frog
+clicking rainforest frog
+barking marsh frog
+basking malachite
+stinking grasshopper
+hockings water frog
+barking frog
+ukinga girdled lizard
+blinking broad blazed slider
+common walkingstick
+mekong croacking guaramy
+peking myotis
+brown tent making bat
+croaking cisticola
+giant walkingstick
+night stalking tiger beetles
+greater night stalking tiger beetle
+peking gecko
+ukinga hornless chameleon
+krokosua squeaking frog
+interdune barking gecko
+northern two striped walkingstick
+eastern blood sucking conenose
+gall making maple borer
+hacking river forest snail
+fish hooking leech
+audouins night stalking tiger beetle
+arizona walkingstick
+prairie walkingstick
+western short horn walkingstick
+california night stalking tiger beetle
+striking cuttlefish
+cracking pearlymussel
+cochrans croaking gecko
+walking anemone
+carolina walkingstick
+blatchley walkingstick
+short horn walkingsticks
+colorado short horn walkingstick
+caziers night stalking tiger beetle
+lustrous night stalking tiger beetle
+creosote bush walkingstick
+masking crab
+tamaulipan walkingstick
+slender bodied walkingstick
+striking short wing grasshopper
+catalina walkingstick
+clicking frogs
+mayers walkingstick
+mexican walkingstick
+bonking grass moth
+clicking ambertail
+smooth night stalking tiger beetle
+eastern barking frog
+pekingese
+queensland groper
+queensland lungfish
+kingsleys ctenopoma
+queensland ringtail
+kingston
+queensland tube nosed bat
+queensland pebble mound mouse
+queensland sawfish
+queensland school mackerel
+queensland yellowtail angelfish
+three kings skink
+queensland barred frog
+queensland snake lizard
+queensland swiftwing
+queensland deepwater skate
+queensland blenny
+queensland seahorse
+queensland pin
+three kings click beetle

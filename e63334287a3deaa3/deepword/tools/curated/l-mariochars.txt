@@ -1,0 +1,493 @@
+list: mariochars
+# Curated answers for the list "mariochars" (bank file l-mariochars.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   577 | Name a character from the Mario games
+# The data brought in the role-playing games' casts and many enemies, and with them four power-up items and two
+# labels that are not characters (dropped). Added: bosses and helpers from 64, Sunshine, Galaxy, Odyssey, 3D World
+# and Wonder, the Super Mario Bros. 2 and Super Mario RPG casts, more Paper Mario and Mario & Luigi names, the Kong
+# and WarioWare families that race and play sports with Mario, and the newest racers (Mario Kart World, 2025).
+# Then: node tools/curate.js check mariochars
+
+[said]
+# Most said first: the brothers and the princess, then the villain and the kart-racing regulars.
+mario
+luigi
+princess peach
+--- 3
+bowser
+yoshi
+toad
+wario
+donkey kong
+waluigi
+princess daisy
+--- 10
+goomba
+koopa troopa
+toadette
+rosalina
+bowser jr
+diddy kong
+boo
+shy guy
+king boo
+birdo
+piranha plant
+chain chomp
+bob-omb
+bullet bill
+kamek
+lakitu
+dry bones
+baby mario
+pauline
+captain toad
+--- 30
+# Past here an answer scores 70: characters a player knows, but few say first.
+baby luigi
+thwomp
+hammer bro
+blooper
+cheep cheep
+wiggler
+luma
+dixie kong
+funky kong
+the koopalings
+talking flower
+dry bowser
+monty mole
+pokey
+buzzy beetle
+spiny
+whomp
+banzai bill
+king bob-omb
+baby peach
+baby daisy
+baby rosalina
+cranky kong
+king k rool
+larry koopa
+morton koopa
+wendy koopa
+iggy koopa
+roy koopa
+lemmy koopa
+ludwig von koopa
+metal mario
+dr mario
+paper mario
+koopa paratroopa
+boom boom
+shadow mario
+blue toad
+yellow toad
+baby bowser
+mecha-koopa
+paragoomba
+cow
+gooigi
+tanooki mario
+cat peach
+donkey kong jr
+fire mario
+lava bubble
+
+[lure]
+# The "bet nobody says this" picks that plenty of players say.
+nabbit
+toadsworth
+petey piranha
+professor e gadd
+cappy
+polterpup
+pink gold peach
+fludd
+
+[gem]
+# Deep but gettable: the frog king of Super Mario Bros. 2, the spaceman who kidnaps Daisy, the castle's yellow
+# rabbit, the turtle you race up the mountain, the star-spirit doll, the villain with fury and chortles, the
+# friendly sea dinosaur and the exterminator from Donkey Kong 3.
+wart
+tatanga
+mips
+koopa the quick
+geno
+fawful
+dorrie
+stanley the bugman
+
+[deep]
+
+[add]
+# ---- spellings and other names for answers the list has
+mario|mario the plumber|super mario bros|mareo|marrio|it's a me mario|red mario
+luigi|luigi the plumber|green mario|luiji|lugi|weegee
+princess peach|peaches|princes peach|princess peach of the mushroom kingdom|princess peaches
+bowser|bowzer|browser|king of the koopas|bowser the king koopa|boswer
+yoshi|yoshie|yoshy|red yoshi|blue yoshi|pink yoshi|yellow yoshi|black yoshi|white yoshi|light blue yoshi|orange yoshi|yoshis
+toad|toads|red toad|green toad|purple toad|toad the mushroom|mushroom guy|the mushroom
+wario|warrio
+waluigi|walugi|walluigi|wah
+donkey kong|donkeykong|donky kong|d k
+princess daisy|daisey|princess daisy of sarasaland
+goomba|goombas|gumba|goombah|big goomba|mega goomba
+diddy kong|diddykong|didy kong
+rosalina|rosalena|rosalina the space princess|rosaline
+toadette|toadet|toad girl
+bowser jr|bowser jr the son|baby bowser jr|junior
+koopa troopa|koopa trooper|koopas|turtle|green koopa|red koopa|koopa troopas|green koopa troopa|red koopa troopa
+shy guy|shyguy|shy guys
+boo|boos|ghost|boo the ghost
+bob-omb|bob omb buddy|bomb|bob ombs
+piranha plant|pirhana plant|piranha plants|venus fire trap|fire piranha plant|pirana plant
+bullet bill|bullet bills
+chain chomp|chain chomps|chomp|chainchomp
+birdo|birdo the dinosaur
+king boo|king boo the ghost
+kamek|kamek the magikoopa
+lakitu|lakitus|cloud guy|lakitu bro|fishin lakitu
+thwomp|thwomps|twomp
+dry bones|drybones|skeleton koopa
+hammer bro|hammer brothers|sledge bro
+blooper|bloober|bloopers|squid
+cheep cheep|cheep cheeps|cheepcheep
+wiggler|wigglers|flutter wiggler
+petey piranha|petey|petey pirahna
+baby mario|baby mario and baby luigi
+pauline|lady|new donk city mayor
+cappy|cappy the hat
+luma|baby luma|hungry luma|star child
+captain toad|captain toad treasure tracker
+dixie kong|dixie
+funky kong|funky
+the koopalings|koopalings|bowsers kids|koopaling
+talking flower|talking flowers|the talking flower|wonder flower guy
+dry bowser|bone bowser
+monty mole|monty moles|mole
+pokey|pokeys
+buzzy beetle|buzzy beetles|spike top
+spiny|spinies|spiny shell guy
+whomp|whomps
+banzai bill|bonzai bill
+king bob-omb|big bob omb|king bobomb
+toadsworth|toads worth
+nabbit|nabbit the rabbit
+professor e gadd|professor egad|egad|prof e gadd|professor gadd
+polterpup|polter pup
+cranky kong|cranky
+king k rool|king k rool the crocodile|kaptain k rool
+larry koopa|larry koopa jr
+morton koopa|morton koopa jr|big mouth koopa
+ludwig von koopa|ludwig koopa
+metal mario|metal luigi
+pink gold peach|pink gold princess peach|rose gold peach
+paper mario|paper luigi|paper peach
+fawful|fawfull
+wart|king wart
+foreman spike|spike the foreman
+koopa paratroopa|para troopa|flying koopa|winged koopa
+fludd|f l u d d
+poochy|poochy the dog
+boom boom|boomboom
+chargin chuck|charging chuck|football koopa
+swoop|swooper|swoopers|bat
+prince florian|florian
+pianta|pianta people
+plessie|plessie the dinosaur
+honey queen|queen bee of honeyhive
+shadow mario|bowser jr in disguise
+mips|mips the rabbit
+goomboss|goomba king|king goomba|goomboss the king
+dorrie|dorrie the dinosaur
+unagi|maw ray|unagi the eel
+mecha-koopa|mecha koopas
+mini bowser|koopa kid party
+baby bowser|baby bowser from yoshis island
+paragoomba|paragoombas
+blue toad|bucken berry
+yellow toad|ala gold
+smithy|smithy the king
+mr l|mister l
+ninji|ninjis
+snifit|snifits|snufit
+reznor|reznors
+ukiki|ukiki the monkey
+rocky wrench|rocky wrenches
+goombrat|goombrats
+# ---- more of the main cast: forms, racers and relatives
+Cow|moo moo cow|the cow|moo moo meadows cow
+Gooigi|goo luigi
+Peachette
+Tanooki Mario|tanuki mario|raccoon mario
+Cat Peach
+Cat Mario|cat luigi
+Fire Mario|fire luigi
+Gold Mario|golden mario
+Dr Luigi|doctor luigi
+Mini Mario|mini marios
+Elephant Mario
+Donkey Kong Jr|donkey kong junior|dk jr|dk junior
+Stanley the Bugman|stanley
+Giga Bowser
+Fury Bowser|bowsers fury
+Meowser|cat bowser
+Mecha-Bowser|mecha bowser
+Dark Bowser
+Bowletta
+The Toad Brigade|toad brigade
+Mii
+R.O.B.|rob the robot
+King Toadstool|mushroom king|the mushroom king
+Giuseppe
+Penguin King|king penguin
+General Toad
+# ---- enemies everyone has stomped
+Lava Bubble|podoboo|lava bubbles|fireball
+Angry Sun|the angry sun
+Rex
+Bandit
+Nipper Plant|nipper
+Muncher|munchers
+Torpedo Ted
+Boss Bass|big bertha|big cheep cheep
+Bone Goomba
+Chuckya
+Mr Blizzard|mr blizzards
+Heave-Ho|heave ho
+Scuttlebug|scuttlebugs
+Moneybag|moneybags
+Bubba
+Klepto|klepto the condor
+Big Bully
+Sidestepper|sidesteppers
+Biddybud|biddybuds
+Skipsqueak
+Eerie
+Stretch
+Hothead
+Lil Sparky
+Dino Rhino|dino torch
+Mega Mole
+Volcano Lotus
+Rip Van Fish
+Cobrat
+Pidgit
+Beezo
+Hoopster
+Porcupo
+Tweeter
+Trouter
+Autobomb
+Albatoss
+Ostro
+Panser
+Flurry
+Tox Box
+Grindel
+Skeeter
+Spindrift
+Fwoosh
+Jelectro
+Hot Foot
+Buster Beetle
+Boo Diddly
+Maw-Maw|maw maw
+Hoppycat
+Bulrush
+Skedaddler
+# ---- bosses and helpers of the platform games
+Koopa the Quick
+Eyerok
+Tuxie|baby penguin|the baby penguin
+Hoot|hoot the owl
+Il Piantissimo
+Gooper Blooper
+Eely-Mouth|eely mouth
+Phantamanta
+Dino Piranha
+King Kaliente
+Major Burrows
+Bouldergeist
+Megaleg
+Kamella
+Bugaboom
+Kingfin
+Tarantox
+Baron Brrr
+Gobblegut
+Peewee Piranha
+Squizzard
+Giga Lakitu
+Penguru
+The Chimp|chimp
+Topmaniac
+Tiara
+The Broodals|broodals
+Topper
+Hariet
+Spewart
+Rango
+Madame Broode
+Chain Chompikins|chompikins
+Jaxi
+Glydon
+Sphynx
+Cookatiel
+Knucklotec
+Torkdrift
+Mechawiggler
+Mollusque-Lanceur|mollusque lanceur
+Ruined Dragon|lord of lightning
+Sherm
+T-Rex|tyrannosaurus rex|t rex
+Uproot
+Motley Bossblob
+Hisstocrat
+Boss Brolder
+Prince Bully
+King Ka-Thunk|king ka thunk
+Sprixie|sprixies
+Wingo
+Draggadon
+Poplin|poplins
+Tryclyde
+Fryguy
+Clawgrip
+Burt the Bashful
+Salvo the Slime
+Huffin Puffin
+Yarn Yoshi
+Hellen Gravely
+Chauncey
+Bogmire
+Boolossus
+# ---- Super Mario RPG, Paper Mario, Mario & Luigi
+Croco
+Booster
+Bowyer
+Mack
+Yaridovich
+Axem Rangers|the axem rangers
+Johnny|jonathan jones
+Frogfucius
+Valentina
+Dodo
+Punchinello
+Belome
+Jinx
+King Nimbus
+Chef Torte
+Bombette
+Parakarry
+Watt
+Tubba Blubba
+Jr Troopa|junior troopa
+General Guy
+Koopa Bros|the koopa bros
+Tutankoopa
+Lava Piranha
+Huff N Puff
+Crystal King
+Merlon
+Tayce T
+Whacka
+Lord Crump
+Shadow Queen|the shadow queen
+Hooktail
+Cortez
+Gloomtail
+Bonetail
+Yoshi Kid|mini yoshi
+Pennington
+Flavio
+Zess T
+Nastasia
+Mimi
+O'Chunks|o chunks
+Francis
+Fracktail
+Bonechill
+Squirps
+Kersti
+Huey
+Olivia
+King Olly|olly
+Professor Toad
+Cackletta
+Prince Peasley
+Queen Bean
+Popple
+Stuffwell
+Starlow
+Midbus
+Broque Monsieur
+Dreambert|prince dreambert
+Antasma
+Kylie Koopa
+Toadbert
+Connie
+Snoutlet
+Zokket
+# ---- Mario Party, sports and Rabbids
+Brighton and Twila|brighton|twila
+Tumble
+Millennium Star
+Imposter Bowser
+Rabbid Peach
+Rabbid Kong
+# ---- the Kong family and Wario's crew
+Candy Kong
+Chunky Kong
+Lanky Kong
+Tiny Kong
+Kiddy Kong
+Wrinkly Kong
+Swanky Kong
+Rambi|rambi the rhino
+Squawks|squawks the parrot
+Kritter|kritters
+Klump
+Krusha
+Void Kong
+Captain Syrup
+Mona
+Jimmy T
+9-Volt|9 volt|nine volt
+18-Volt|18 volt
+Ashley
+Dr Crygor|doctor crygor
+Kat and Ana|kat|ana
+Dribble and Spitz|dribble|spitz
+Orbulon
+Penny|penny crygor
+Young Cricket
+# ---- a few more
+whomp king|king whomp
+baby dk|baby donkey kong
+Klaptrap|klaptraps
+Zinger|zingers
+The Kremlings|kremlings|kremling
+Ellie|ellie the elephant
+Lord Fredrik
+Tiki Tong
+Grumpy Kong
+Poppy Kong
+Cat Goomba
+Ant Trooper
+Hawkmouth
+
+[drop]
+# Power-ups and labels, not characters.
+fire flower
+super leaf
+1-up mushroom
+ice flower
+mario franchise enemy
+homo nintendonus
+# Doubles of hand-written answers (their names are kept as spellings above).
+morton koopa, jr.
+swooper
+
+[show]

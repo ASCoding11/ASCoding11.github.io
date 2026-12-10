@@ -1,0 +1,236 @@
+prompt: 330 | Name a musical instrument with strings
+# Instruments whose sound comes from strings: plucked, bowed, struck or hammered (the piano counts). This prompt's
+# own lines come before the list's. The hand-written filter names only 31, so [add] lets in the rest.
+
+[said]
+guitar
+violin
+piano
+--- 3
+cello
+harp
+bass
+ukulele
+electric guitar
+banjo
+viola
+--- 10
+double bass
+acoustic guitar
+mandolin
+sitar
+fiddle
+lute
+harpsichord
+lyre
+zither
+dulcimer
+koto
+balalaika
+steel guitar
+bouzouki
+shamisen
+erhu
+oud
+guzheng
+pipa
+autoharp
+--- 30
+electric violin
+charango
+clavichord
+Electric upright bass
+cavaquinho
+resonator guitar
+baritone guitar
+bass ukulele
+washtub bass
+psaltery
+santoor
+veena
+tanpura
+sarangi
+cuatro
+cimbalom
+banjolele
+electric cello
+cigar box guitar
+player piano
+harp guitar
+mandola
+rebec
+kantele
+guitarron
+vihuela
+gusli
+bandura
+saz
+domra
+
+[lure]
+hurdy gurdy
+
+[gem]
+Nyckelharpa
+Theorbo
+Viola da gamba
+Kora
+Hardanger fiddle
+Tromba marina
+Morin khuur
+Aeolian harp
+
+[add]
+# Answers with strings that the filter does not name.
+cimbalom
+nyckelharpa
+cuatro
+sarangi
+veena
+tanpura
+tromba marina
+theorbo
+viola da gamba
+charango
+santoor
+rebab
+fortepiano
+clavichord
+clavinet
+autoharp
+virginals
+kora
+violone
+ravanahatha
+lautenwerck
+cumbus
+ghijak
+kankles
+stroh violin
+viola organista
+bulbul tarang
+musical bow
+kacapi
+kobyz
+pandura
+sasando
+utogardon
+tanbura
+electric upright bass
+valiha
+kobza
+jetigen
+kokle
+krachappi
+mandobass
+huapanguera
+guitarra latina
+rawap
+romantic guitar
+tarawangsa
+kemane
+vielle organisee
+lutar
+moraharpa
+onavillu
+resonator guitar
+bass ukulele
+banjolele
+guitalele
+baritone guitar
+harp guitar
+chapman stick
+guitarron
+vihuela
+requinto
+tres
+tiple
+bandurria
+cavaquinho
+portuguese guitar
+bajo sexto
+cigar box guitar
+diddley bow
+electric sitar
+mandola
+mandocello
+octave mandolin
+cittern
+gittern
+bandura
+domra
+gusli
+tamburica
+saz
+setar
+dutar
+dombra
+komuz
+tanbur
+buzuq
+rubab
+sarod
+surbahar
+dilruba
+ektara
+dotara
+tumbi
+ngoni
+akonting
+krar
+begena
+masenqo
+nyatiti
+adungu
+oud bass
+ruan
+liuqin
+sanxian
+yueqin
+biwa
+dan bau
+dan tranh
+dan nguyet
+khim
+yangqin
+guqin
+gayageum
+geomungo
+qanun
+kantele
+langeleik
+psaltery
+monochord
+aeolian harp
+washtub bass
+berimbau
+kinnor
+electric cello
+electric violin
+baritone violin
+hardanger fiddle
+rebec
+vielle
+crwth
+jouhikko
+gusle
+gadulka
+cretan lyra
+kamancheh
+morin khuur
+igil
+haegeum
+kokyu
+gaohu
+baryton
+viola d'amore
+pochette
+player piano
+prepared piano
+tack piano
+electric harp
+synthesizer guitar
+
+[drop]
+# A keytar is a keyboard worn like a guitar: it has no strings.
+keytar

@@ -1,0 +1,104 @@
+prompt: 89 | Name an animal that starts with C
+# List "allanimals", filter ^c. A line must pass the filter as it is written ("cattle", "cub", "corgi"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
+
+[said]
+# Cat and cow, then the chicken, the camel and the big C names of the zoo. Capybara is the list's lure, but
+# under C it is one of the first things a class shouts, so it is ranked here.
+cat
+cow
+chicken
+--- 3
+camel
+cheetah
+crocodile
+crab
+chimpanzee
+caterpillar
+chameleon
+--- 10
+cougar
+crow
+coyote
+chipmunk
+cobra
+capybara
+clownfish
+calf
+cockroach
+cricket
+chihuahua
+catfish
+cockatoo
+cardinal
+canary
+clam
+centipede
+caribou
+crane
+chinchilla
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+carp
+cod
+corgi
+collie
+cocker spaniel
+chick
+colt
+cockatiel
+crayfish
+coral
+cuttlefish
+condor
+cuckoo
+cormorant
+chickadee
+copperhead
+corn snake
+caiman
+capuchin
+cicada
+clydesdale
+chow chow
+cane toad
+cottonmouth
+coral snake
+crested gecko
+chinstrap penguin
+conch
+camel spider
+crane fly
+carpenter ant
+carpenter bee
+california sea lion
+cottontail
+chamois
+colobus monkey
+coonhound
+cane corso
+curlew
+coot
+chaffinch
+civet
+canada goose
+cave bear
+common dolphin
+cabbage white
+coypu
+
+[lure]
+# Caracal, cassowary and clouded leopard are on the list file's said list (70). One more clever C pick: the
+# long-nosed raccoon cousin.
+coati
+
+[gem]
+# The "living fossil" fish, the gliding mammal, the mouse-deer, the legless amphibian, the giant forest grouse,
+# the slow tree marsupial, the desert lizard that puffs itself into a crack, and the shark that takes round bites.
+coelacanth
+colugo
+chevrotain
+capercaillie
+cuscus
+chuckwalla
+cookiecutter shark

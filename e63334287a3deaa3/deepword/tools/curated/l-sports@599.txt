@@ -1,0 +1,77 @@
+prompt: 599 | Name a sport that is all about jumping or flipping
+# The filter names 34 jumping and flipping sports, all fair. Under [add]: the diving events, the other snow
+# jumps, the flips of freestyle motocross, breaking and capoeira, gymnastics on a pole and on a horse, dogs
+# leaping off a dock, and the Dutch sport of vaulting across canals on a pole.
+
+[said]
+gymnastics
+diving
+trampoline
+--- 3
+high jump
+long jump
+cheerleading
+pole vault
+skateboarding
+figure skating
+parkour
+--- 10
+hurdles
+snowboarding
+ski jumping
+jump rope
+tumbling
+triple jump
+bmx
+skydiving
+bungee jumping
+cliff diving
+freestyle skiing
+breakdancing
+show jumping
+double dutch
+skipping
+cheer
+high diving
+base jumping
+springboard diving
+platform diving
+--- 30
+rhythmic gymnastics
+steeplechase
+halfpipe
+bmx freestyle
+moguls
+
+[lure]
+
+[deep]
+
+[gem]
+fierljeppen
+mallakhamb
+equestrian vaulting
+dock diving
+capoeira
+big air
+acrobatic gymnastics
+freestyle motocross
+
+[add]
+big air
+platform diving
+springboard diving
+freestyle motocross
+breakdancing
+capoeira
+aerobic gymnastics
+mallakhamb
+equestrian vaulting
+dock diving
+fierljeppen
+ski ballet
+cheer
+kitesurfing
+wakeboarding
+
+[drop]

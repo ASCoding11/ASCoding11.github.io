@@ -1,6 +1,8 @@
 prompt: 404 | Name a US state that ends in A
-# List "states", filter a$. All 21 states that pass are listed, in the order they come to mind with the ending
-# in your head (the big ones, then the ones whose last syllable you can hear: Alabama, Montana, Indiana).
+# List "states", filter a$. All 21 states that pass were checked one by one. With the ending in your head the big
+# ones come first, then the ones whose last syllable you can hear (Alabama, Montana, Indiana). The five that
+# are left for the deep are the ones people do not think of at all: the Dakotas and West Virginia hide behind
+# their first word, and Iowa and Nebraska are simply forgotten.
 
 [said]
 california
@@ -21,8 +23,12 @@ oklahoma
 minnesota
 north carolina
 south carolina
-iowa
+
+[gem]
 nebraska
-north dakota
-south dakota
+iowa
 west virginia
+south dakota
+
+[deep]
+# Nothing to write: North Dakota is deep here because no said line names it.

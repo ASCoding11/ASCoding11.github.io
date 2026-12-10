@@ -1,0 +1,92 @@
+prompt: 393 | Name a city that starts with L
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. London, Los Angeles and Las
+# Vegas, then Liverpool, Lisbon and Lima.
+# Mecca came in only through "La Meca": dropped.
+
+[said]
+london
+los angeles
+las vegas
+--- 3
+liverpool
+lisbon
+leeds
+lima
+lagos
+lyon
+leicester
+--- 10
+la paz
+lahore
+lincoln
+louisville
+lancaster
+long beach
+luxembourg
+lucerne
+leipzig
+little rock
+lexington
+lille
+luanda
+lviv
+lusaka
+lhasa
+lansing
+laredo
+lubbock
+launceston
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+liege
+limerick
+lisburn
+llandudno
+lowestoft
+luton
+lausanne
+linz
+lucca
+las palmas
+la plata
+leon
+lanzhou
+luoyang
+lucknow
+lilongwe
+lome
+libreville
+los alamos
+lake placid
+lafayette
+lakeland
+lismore
+logan
+laramie
+lahaina
+la habana
+leningrad
+londonderry
+lodz
+lefkosia
+leopoldville
+
+[lure]
+ljubljana
+llanfairpwllgwyngyll
+
+[deep]
+
+[gem]
+luang prabang
+lichfield
+lerwick
+longreach
+lalibela
+lightning ridge
+leiden
+
+[add]
+
+[drop]
+mecca

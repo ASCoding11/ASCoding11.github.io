@@ -1,0 +1,193 @@
+prompt: 390 | Name a city with a double letter in its name
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Seattle, Dallas and Liverpool
+# come to mind first; then the -ville cities and the Australian doubles.
+# Dropped: capitals and cities whose real name has no double letter and that came in only through a misspelling some
+# list adds ("Buddapest", "Harrare", "Kigalli", "Bellgrade", "Vatican Citty"). Kept: real other names with a double
+# (Calcutta, Dacca, Brugge, Pressburg, Den Haag, Rangoon, Poona, Hannover, Allahabad, Saragossa, Stettin).
+
+[said]
+seattle
+dallas
+liverpool
+--- 3
+nashville
+minneapolis
+cincinnati
+brussels
+vienna
+ottawa
+canberra
+--- 10
+wellington
+sheffield
+cardiff
+hollywood
+nottingham
+aberdeen
+leeds
+pittsburgh
+marseille
+seville
+louisville
+jacksonville
+tallahassee
+savannah
+buffalo
+rotterdam
+mecca
+jeddah
+wagga wagga
+townsville
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+wollongong
+toowoomba
+dubbo
+broome
+ballarat
+noosa
+coffs harbour
+parramatta
+greenwich
+dundee
+inverness
+hull
+middlesbrough
+blackpool
+lille
+cannes
+innsbruck
+tallinn
+valletta
+sapporo
+accra
+addis ababa
+essen
+stuttgart
+thessaloniki
+monterrey
+puerto vallarta
+barranquilla
+medellin
+nassau
+odessa
+lausanne
+aarhus
+scottsdale
+knoxville
+asheville
+greenville
+annapolis
+ann arbor
+mississauga
+winnipeg
+saskatoon
+missoula
+marrakech
+sorrento
+brazzaville
+uppsala
+haarlem
+maastricht
+ravenna
+aleppo
+assisi
+messina
+calcutta
+dacca
+brugge
+pressburg
+den haag
+rangoon
+poona
+hannover
+allahabad
+saragossa
+stettin
+ulaanbaatar
+
+[lure]
+
+[deep]
+
+[gem]
+hallstatt
+carcassonne
+darjeeling
+essaouira
+nouakchott
+deadwood
+coober pedy
+bukittinggi
+
+[add]
+
+[drop]
+budapest
+lisbon
+edinburgh
+copenhagen
+helsinki
+karachi
+manila
+tehran
+bogota
+havana
+brisbane
+lexington
+zagreb
+belgrade
+vilnius
+nicosia
+belfast
+lahore
+islamabad
+vientiane
+abu dhabi
+muscat
+damascus
+ankara
+astana
+sunshine coast
+tripoli
+khartoum
+brasilia
+caracas
+tirana
+manama
+niamey
+maputo
+windhoek
+kigali
+kampala
+dodoma
+antananarivo
+harare
+asmara
+djibouti
+asuncion
+banjul
+belmopan
+bujumbura
+conakry
+malabo
+moroni
+lilongwe
+ashgabat
+dushanbe
+palikir
+tarawa
+funafuti
+yaren
+honiara
+port vila
+nukualofa
+port moresby
+castries
+roseau
+vaduz
+vatican city
+gaza city
+bloemfontein
+brno
+douglas

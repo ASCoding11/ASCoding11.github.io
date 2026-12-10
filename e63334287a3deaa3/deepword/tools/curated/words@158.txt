@@ -1,0 +1,14 @@
+prompt: 158 | Name a five-letter word that starts with M
+# List "@words", filter ^m....$. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+myrrh
+mogul
+moray
+morel
+molar
+mezzo
+moped
+muggy

@@ -1,0 +1,447 @@
+list: labgear
+# Curated answers for the list "labgear" (bank file l-labgear.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   472 | Name a piece of equipment in a science lab
+# Open-ended: glassware, heating, measuring, the physics cupboard (circuits, light, sound, forces), the biology
+# bench and fieldwork kit, the chemistry shelf, safety gear, the room itself, and the big machines of a research lab.
+# Then: node tools/curate.js check labgear
+
+[said]
+# What people actually say, most said first: the picture of a school lab, then what is in the drawers.
+microscope
+test tube
+beaker
+--- 3
+bunsen burner
+safety goggles
+flask
+petri dish
+pipette
+thermometer
+lab coat
+--- 10
+gloves
+measuring cylinder
+scale
+funnel
+tongs
+magnifying glass
+test tube rack
+tweezers
+scalpel
+syringe
+stirring rod
+tripod
+clamp
+slide
+ruler
+stopwatch
+magnet
+calculator
+computer
+periodic table
+--- 30
+# Past here an answer scores 70: things most people have used, but few say first.
+sink
+hot plate
+test tube holder
+gauze
+spatula
+burette
+filter paper
+litmus paper
+evaporating dish
+heatproof mat
+telescope
+skeleton
+prism
+stethoscope
+battery
+wires
+bulb
+fire extinguisher
+first aid kit
+apron
+notebook
+eyewash station
+incubator
+weights
+lens
+mirror
+compass
+voltmeter
+ammeter
+scissors
+reagent bottle
+specimen jar
+fridge
+bench
+stool
+gas tap
+mask
+matches
+cover slip
+watch glass
+condenser
+round bottom flask
+volumetric flask
+wash bottle
+bung
+laser
+model
+thermos
+bin
+fire blanket
+safety shower
+water bath
+ph meter
+dissection kit
+agar
+rubber tubing
+spring
+pulley
+pendulum
+
+[lure]
+# The pieces lots of people name to sound like a scientist.
+centrifuge
+mortar and pestle
+fume hood
+geiger counter
+van de graaff generator
+autoclave
+oscilloscope
+crucible
+
+[gem]
+# Real kit few people think of: the little shelf that holds a gas jar under water, the tube for sucking up insects,
+# the square frame for counting plants, the tank for watching waves, the long-handled spoon for burning things in
+# a gas jar, the box where particle tracks appear, the jar that keeps things dry, and the two halves air pressure
+# holds shut.
+beehive shelf
+pooter
+quadrat
+ripple tank
+deflagrating spoon
+cloud chamber
+desiccator
+magdeburg hemispheres
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+microscope|microscopes|light microscope|optical microscope|compound microscope|mircoscope
+test tube|test tub|tube|tubes|testube
+beaker|beakers|beeker|glass beaker
+bunsen burner|bunson burner|bunsen burners|burner|gas burner|bunsen flame|bunsun burner
+safety goggles|googles|lab goggles|safety specs|protective goggles|goggle|eye goggles|safety googles
+flask|flasks|glass flask
+petri dish|petri dishes|petrie dish|petri plate|pitri dish
+pipette|pipettes|droppers|pasteur pipette|teat pipette|medicine dropper|pippet|pipete
+thermometer|thermometers|digital thermometer|temperature probe
+measuring cylinder|graduated cylinders|measuring cylinders|cylinder|measuring tube
+lab coat|lab coats|white coat|laboratory coat
+funnel|funnels|filter funnel|glass funnel
+tongs|beaker tongs|tong
+scale|weighing scales|top pan balance|mass balance|digital balance|weighing machine|beam balance
+magnifying glass|magnifying lens|magnifing glass
+gloves|glove|nitrile gloves|disposable gloves|safety gloves|lab gloves|protective gloves|medical glove|medical gloves
+test tube rack|test tube stand|rack|tube rack|test tube racks
+test tube holder|test tube holders|tube holder
+tripod|tripod stand|tripods
+gauze|gauze mat|wire mesh
+clamp|clamps|stand|boss and clamp|clamp and stand|retort clamp|boss|boss head|bosshead
+crucible|crucibles|crucible and lid
+evaporating dish|evaporation dish|evaporating bowl
+spatula|spatulas|lab spoon|scoop
+stirring rod|stirring stick|glass stirring rod|stirrers
+burette|burettes|burette clamp
+filter paper|filter papers|filters|filter
+litmus paper|ph strips|ph strip|indicator|ph indicator
+mortar and pestle|pestle and mortar set
+centrifuge|centrifuges|microcentrifuge
+stopwatch|stop watch|stopclock|stop clock|timers
+ruler|rulers|metre ruler|meter rule|meter ruler|yardstick
+tweezers|tweezer
+scalpel|scalpels|dissecting knife|knife|blade
+hot plate|hot plates|electric hot plate
+heatproof mat|heat proof mat|heat resistant mat|bench mat|heatproof tile
+slide|slides|microscope slides
+fume hood|fumehood|fume cabinet
+magnet|magnets|horseshoe magnet
+prism|prisms|glass prism
+syringe|syringes|gas syringe
+periodic table|periodic table poster|periodic table of elements
+skeleton|skeleton model
+calculator|calculators
+volumetric flask|vol flask
+watch glass|watchglass|clock glass
+cover slip|cover slips|cover glass
+wash bottle|squeeze bottle|distilled water bottle|squirt bottle
+condenser|condensers|reflux condenser
+incubator|incubators
+spectrometer|spectroscope
+Mass spectrometer|mass spec|mass spectrometry machine
+ph meter|ph metre
+voltmeter|volt meter
+ammeter|amp meter
+power pack|power packs|psu
+battery|batteries|cells
+wires|leads|connecting wires|cables|cable|electrical wires
+bulb|light bulb|lightbulb|lamp|lamps
+lens|lenses|convex lens|concave lens
+mirror|mirrors|plane mirror
+newton meter|newtonmeter|force gauge
+specimen jar|specimen jars|jar|jars
+gas jar|gas jars
+delivery tube|delivery tubes
+bung|bungs|rubber bung|rubber bungs
+rubber tubing|rubber tube|rubber hose|hose|tube tubing
+splint|splints|wood splint
+fire extinguisher|extinguisher
+eyewash station|eye wash station|eyewash|eye wash bottle
+first aid kit|first aid|first aid box
+apron|lab apron
+weights|weight|slotted masses|slotted weights|mass hanger
+agar|agar jelly|nutrient agar
+sink|sinks|tap|taps|faucet
+notebook|notepad|lab journal
+computer|computers|laptop|pc
+trolley|cart|lab cart
+ramp|inclined plane|slope
+micropipette|micropipettes|pipettor|pipetman|micro pipette
+gel electrophoresis|gel tank|electrophoresis tank|gel box|electrophoresis
+magnetic stirrer|stir bar|stirring bar|magnetic flea|flea
+reagent bottle|reagent bottles|chemical bottle|bottle|bottles
+test tube brush|bottle brush|cleaning brush
+striker|flint striker|spark lighter|flint lighter
+dissecting tray|dissection tray|dissecting board|dissection board
+Still|distillation apparatus|distillation kit|distiller|water still
+Vial|vials
+Shaker|orbital shaker
+Eppendorf tube|eppendorf|microcentrifuge tube|microfuge tube
+Laboratory oven|oven|drying oven
+Laboratory glassware|glassware
+Microplate|96 well plate
+Spot plate|dimple tile|white tile
+Rubber bulb|pipette filler|pipette bulb|pipette pump
+Bioreactor|fermenter|fermentor
+Cryogenic storage dewar|dewar|liquid nitrogen tank
+Laminar flow cabinet|biosafety cabinet|laminar flow hood
+Iron ring|ring clamp
+# ---- glassware and containers
+Boiling tube|boiling tubes
+Ignition tube
+Thistle funnel
+Dropping funnel
+Retort
+Fractionating column
+Distillation flask
+Glass tubing|glass tube|glass tubes
+Capillary tube|capillary tubes
+U tube|u tubes
+Stopcock
+Crystallising dish|crystallizing dish
+Weighing bottle
+Measuring jug|measuring cup|jug
+Carboy
+Ampoule|ampule
+Centrifuge tube|falcon tube|conical tube
+Culture flask|tissue culture flask
+Universal bottle|bijou bottle|mccartney bottle
+Thermos|thermos flask|insulated flask
+Bucket
+Plastic cup|cup|cups|polystyrene cup
+Tray|trays
+# ---- heating
+Spirit burner|alcohol lamp|alcohol burner|spirit lamp
+Furnace|muffle furnace|kiln
+Microwave
+Kettle
+Immersion heater
+Heat lamp
+Gas tap|gas taps|gas valve|gas outlet
+Matches|match|matchbox
+Lighter
+Deflagrating spoon|combustion spoon
+Candle|tea light
+Blowtorch|blow torch
+Heat gun
+# ---- measuring
+Tape measure|measuring tape
+Calipers|caliper|vernier calipers|vernier caliper|callipers
+Micrometer|micrometer screw gauge|screw gauge
+Protractor
+Conductivity meter
+Light meter|lux meter
+Sound level meter|decibel meter
+Light gate|light gates
+Motion sensor
+Manometer
+Hygrometer
+Anemometer
+Spirometer
+Blood pressure monitor|sphygmomanometer|blood pressure cuff
+Seismometer|seismograph
+Polarimeter
+Joulemeter
+Galvanometer
+Ohmmeter
+Ticker timer|ticker tape timer|ticker tape
+Spring|springs
+Rain gauge
+Sensor|sensors|probe|probes
+# ---- electricity, light, sound and forces
+Switch|switches
+Resistor|resistors
+Variable resistor|rheostat
+Capacitor
+Diode|led
+Thermistor
+Buzzer
+Motor|electric motor
+Generator|dynamo
+Transformer
+Solenoid|coil
+Electromagnet
+Iron filings
+Breadboard|circuit board
+Circuit|circuit kit
+Laser|laser pointer
+Glass block|perspex block
+Optical bench
+Diffraction grating
+Colour filter|color filter|colour filters
+Signal generator
+Loudspeaker|speaker
+Microphone
+Slinky
+Ripple tank
+Lever
+Air track
+Toy car
+Ball bearing|ball bearings|marbles|marble
+G clamp|g clamps
+Newton's cradle
+Gyroscope
+Electroscope|gold leaf electroscope
+Wimshurst machine
+Plasma ball|plasma globe
+Tesla coil
+Cathode ray tube
+Radiometer|crookes radiometer
+Magdeburg hemispheres
+Cloud chamber
+Leslie cube
+Stroboscope|strobe light|strobe
+Binoculars
+Globe
+Orrery
+Solar panel|solar cell
+Balloon|balloons
+Rubber band|elastic band|rubber bands
+# ---- biology
+Electron microscope
+Stereo microscope|dissecting microscope
+Spreader
+Dissecting scissors|scissors
+Dissecting needle|mounted needle|needle|seeker
+Dissecting pins|pins|pin
+Model|models|torso model|anatomical model|dna model|model of the heart
+Quadrat|quadrats
+Pooter|pooters
+Sweep net|net|butterfly net
+Pitfall trap
+Potometer
+Respirometer
+Choice chamber
+Visking tubing|dialysis tubing
+Terrarium
+Aquarium|fish tank|tank
+Cage|animal cage
+Plant pot|flowerpot|plant pots|seed tray
+Hemocytometer|haemocytometer|counting chamber
+Colony counter
+Microtome
+Pipette tips|pipette tip|tips|tip box
+Sonicator
+Homogenizer|blender
+Freezer|minus 80 freezer
+Fridge|refrigerator
+UV lamp|uv light|ultraviolet lamp|transilluminator
+Flow cytometer
+Plate reader
+# ---- chemistry
+Molecular model kit|molymod|molecular models|ball and stick model
+Chromatography paper
+Chromatography column|chromatography tank|chromatograph|hplc|gas chromatograph
+Electrodes|electrode|carbon electrodes
+Electrolysis cell|hofmann voltameter|electrolysis kit
+Glass wool
+Cotton wool|cotton balls
+Parafilm
+Labels|label|sticky labels
+Marker pen|marker|sharpie
+Tape|sticky tape|masking tape
+Drying rack|draining rack
+Glove box|glovebox
+Freeze dryer|lyophilizer
+Water purifier|deionizer|deioniser|water distiller
+Ice machine|ice bucket|ice bath
+Nmr machine|nmr spectrometer|nmr
+# ---- safety
+Face shield|visor|face visor
+Mask|face mask|respirator|dust mask
+Safety screen|blast shield
+Hazard sign|hazard signs|warning sign|warning signs|safety sign|safety poster|hazard symbols|hazard labels
+Ear defenders|ear protection|ear plugs
+Heat resistant gloves|oven gloves|oven mitts|heatproof gloves
+Spill kit
+Sharps bin|sharps container
+Bin|waste bin|trash can|broken glass bin|glass bin
+Sand bucket|fire bucket
+Fire alarm|smoke detector|smoke alarm
+Emergency stop button|gas shut off
+# ---- the room
+Bench|lab bench|workbench|work bench|table|lab table|desk|counter
+Stool|stools|lab stool|chair
+Whiteboard|blackboard|board
+Cupboard|chemical cabinet|storage cabinet|cabinet|chemical cupboard|cupboards
+Clipboard
+Paper towels|paper towel
+Dustpan and brush|dustpan|brush
+Camera
+3D printer|printer
+# ---- big machines
+X ray machine|x ray|xray machine
+Particle accelerator|cyclotron|collider
+Wind tunnel
+Robot|robot arm|pipetting robot
+Scanning electron microscope|sem
+Atomic force microscope
+Confocal microscope
+Interferometer
+Bubble chamber
+
+# ---- a few more the list was missing, and the spellings people type
+Hazmat suit|hazmat suits|protective suit|chemical suit
+Eudiometer
+Swab|swabs|cotton swab|sterile swab
+Clock|wall clock|lab clock
+calorimeter|bomb calorimeter
+petri dish|culture dish
+inoculating loop|wire loop
+safety goggles|lab glasses
+fume hood|chemical hood
+scale|kitchen scale
+cover slip|slide cover
+magnifying glass|loupe
+computer|tablet|ipad
+[drop]
+# Reflux is a method and growth medium is what the bugs grow on, not equipment; "burner" and "medical glove" were
+# the same things as bunsen burner and gloves (now spellings of them).
+reflux
+growth medium
+medical glove
+burner

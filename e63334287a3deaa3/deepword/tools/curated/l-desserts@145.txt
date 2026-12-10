@@ -1,0 +1,100 @@
+prompt: 145 | Name a dessert that starts with C
+# List "desserts", filter ^c. Every line passes the filter as written ("chocolate mousse" is the mousse,
+# "creme caramel" the flan, "custard slice" the mille-feuille).
+
+[said]
+cake
+cookie
+cheesecake
+--- 3
+chocolate
+cupcake
+chocolate cake
+cotton candy
+churro
+creme brulee
+cookies
+--- 10
+crepe
+cobbler
+cannoli
+carrot cake
+chocolate chip cookie
+custard
+crumble
+cinnamon roll
+cookie dough
+candy apple
+cherry pie
+caramel
+cream puff
+coffee cake
+cake pop
+chocolate mousse
+chocolate bar
+christmas pudding
+croissant
+coconut cake
+--- 30
+chocolate covered strawberries
+cornflake cake
+creme caramel
+chocolate pudding
+chocolate fondue
+chocolate fountain
+chocolate truffles
+chocolate milkshake
+chocolate chip muffin
+chocolate eclair
+chocolate fudge cake
+chocolate cream pie
+coconut cream pie
+cream pie
+caramel corn
+cronut
+cruller
+cherry bakewell
+choc ice
+caramel cake
+cherry cake
+crumb cake
+christmas cookie
+chips ahoy
+cheesecake bites
+chocolate bark
+chocolate layer cake
+crepes suzette
+custard pie
+cranberry pie
+cinnamon cookies
+candy cane cookies
+coffee and walnut cake
+chocolate souffle
+cake ball
+creamed rice
+custard cream
+cream horn
+cream slice
+chocolate covered pretzels
+chess pie
+cutout cookies
+chia pudding
+crostata
+compote
+candy
+
+[lure]
+churros with chocolate
+
+[gem]
+# Real C desserts a few players will know: the French cherry batter pudding, Scotland's raspberry and oat cream,
+# the Sicilian ricotta cake, Catalonia's burnt cream, Southeast Asia's green-jelly iced drink, Uruguay's peach
+# meringue cake, the Brazilian coconut sweet, and the little caramel-crusted Bordeaux cake.
+clafoutis
+cranachan
+cassata
+crema catalana
+cendol
+chaja
+cocada
+canele

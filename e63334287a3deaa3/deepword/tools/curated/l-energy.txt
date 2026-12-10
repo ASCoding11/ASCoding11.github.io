@@ -1,0 +1,255 @@
+list: energy
+# Curated answers for the list "energy" (bank file l-energy.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   481 | Name a form or source of energy
+# What counts: a form energy takes (kinetic, thermal, chemical, and the named energies of physics and chemistry
+# courses) or something we get energy from (renewables, fuels of every kind, nuclear fuels, food for the body,
+# stores such as batteries and flywheels). Things that only use energy (engines, lamps), and coffee and sleep,
+# which give people "energy" only in the everyday sense, are left out.
+# Then: node tools/curate.js check energy
+
+[said]
+# Most said first: the power-station answers, then the forms from a science lesson, then the fuels.
+solar
+wind
+electricity
+--- 3
+nuclear
+kinetic
+heat
+light
+potential
+hydroelectric
+coal
+--- 10
+oil
+gas
+sound
+chemical
+geothermal
+gravitational
+mechanical
+elastic
+tidal
+fossil fuels
+wave power
+biomass
+battery
+food
+petrol
+steam
+diesel
+magnetic
+renewable
+fire
+--- 30
+# Past here an answer scores 70: forms and sources most people know, but few say first.
+electromagnetic
+ethanol
+biogas
+propane
+kerosene
+static electricity
+charcoal
+microwaves
+muscle power
+sugar
+generator
+mains electricity
+infrared
+ultraviolet
+x-rays
+gamma rays
+radio waves
+carbohydrates
+fat
+biodiesel
+candle
+butane
+fuel
+power station
+internal energy
+rotational energy
+non-renewable
+protein
+plutonium
+methanol
+rocket fuel
+explosives
+radioactivity
+animal power
+waste
+compressed air
+rest energy
+activation energy
+vibrational energy
+stars
+
+[lure]
+# The answers that feel clever: big physics words and the fuel of the future, which is why lots of people say them.
+dark energy
+fusion
+fission
+antimatter
+lightning
+atp
+uranium
+hydrogen
+
+[gem]
+# Real, and each a small discovery: bog turf that Ireland burned for centuries, the oil that lit lamps before
+# kerosene, crystals that make a spark when squeezed, the other nuclear fuel, power from where a river meets the
+# sea, dried dung on a cooking fire, the energy left at absolute zero, and the heat hidden in melting ice.
+peat
+whale oil
+piezoelectric
+thorium
+osmotic power
+dung
+zero-point energy
+latent heat
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+solar|solar panels|solar panel|the sun|photovoltaic|solar cells|solar pv|solar thermal|sunshine|solar radiation|pv|sun energy|sun power|solar cell|solar battery|solar charger
+wind|wind turbine|wind turbines|windmill|windmills|wind farm|offshore wind|wind farms
+nuclear|nuclear reactor|nuclear power plant|atomic power|atomic|nuclear fuel|nuclear plant|nucular
+electricity|electrical power|electric energy|electric power|electricty|current|electric current|electrisity
+coal|black coal|coal power|coal fired
+oil|crude|oil power|black gold
+gas|lng|methane gas|gas power|fossil gas|liquefied natural gas
+hydroelectric|hydro electric|hydroelectric power|hydro power|dam|dams|hydro-electric|waterfall|river|rivers|flowing water|hydro electricity|hydroelectric dam|run of river
+kinetic|kinetic engery|movement|motion energy|moving
+heat|heat thermal|thermal power|warmth|thermal heat
+light|luminous energy|photons|light radiation|visible light|luminous
+sound|acoustic energy|sonic energy|acoustic|noise
+potential|stored energy|potential engery
+geothermal|geo thermal|geothermal power|hot springs|geothermal heat|geyser|geysers|magma|volcano|volcanic|earths heat|hot rocks|ground heat
+chemical|chemical potential energy|chemical bonds|chemical reaction|chemical reactions|bond energy|chemical potential
+gravitational|gravitational energy|gpe|gravity potential|gravitational force
+elastic|spring|springs|elastic potential|strain energy|spring energy|rubber band|stretched spring|elastic band
+mechanical|mechanical power|mechanical work
+tidal|tides|tide|tidal barrage|tidal stream|tide power
+wave power|ocean waves|ocean wave energy|wave|sea waves|wave energy converter
+biomass|biofuels|bioenergy|firewood|wood pellets|wood chips|logs|bio fuel|biomass energy|plants|crops|wood burning|bio energy|timber|straw
+fossil fuels|fossil energy|fossils|fosil fuels
+petrol|gasolene|unleaded|petrol fuel|gas for cars
+diesel|diesel fuel|derv
+battery|battery power|lithium battery|lithium ion battery|lithium ion|aa batteries|cell|cells|rechargeable battery|lithium
+food|calorie|food energy|eating|nutrition|kilocalories|meals|nutrients
+steam|steam engine|steam turbine|boiling water
+hydrogen|green hydrogen|hydrogen gas|hydrogen power|h2|hydrogen cells|hydrogen energy
+magnetic|magnets|magnet|magnetic field|magnetic potential energy
+fusion|fusion power|fusion energy|fusion reactor|tokamak
+fission|fission power|splitting the atom|atom splitting|splitting atoms
+ethanol|alcohol|bio ethanol|corn ethanol|grain alcohol|ethyl alcohol|e85
+biogas|bio gas|landfill gas|sewage gas|biomethane|marsh gas|swamp gas|anaerobic digestion
+propane|liquefied petroleum gas|bottled gas|calor gas|autogas
+kerosene|kerosine|lamp oil|aviation fuel|avgas|paraffin oil|heating oil|fuel oil|bunker fuel
+peat|turf|peat moss|peat bog
+uranium|uranium 235|enriched uranium|yellowcake|u235
+dark energy|dark matter energy|cosmological constant
+renewable|renewables|green energy|clean energy|renewable sources|sustainable energy|alternative energy|green power
+muscle power|manpower|human energy|muscles|muscle|pedal power|elbow grease|hand crank|muscle energy|hand power
+electromagnetic|em radiation|electromagnetic radiation|electromagnetic waves|em waves|em energy|electro magnetic
+lightning|lightning bolt|lightning strike|thunderbolt|thunder and lightning
+static electricity|static charge|electrostatic|electrostatic energy|static electric|triboelectric
+charcoal|char coal|lump charcoal|briquettes
+microwaves|microwave|microwave radiation|microwave energy
+# ---- forms of energy from physics and chemistry
+Internal energy|thermal internal energy|molecular energy
+Rotational energy|rotational kinetic energy|rotational|angular kinetic energy|spin energy
+Vibrational energy|vibration|vibrations|vibrational|vibration energy
+Translational energy|translational kinetic energy|translational
+Rest energy|mass energy|rest mass energy|mass|e equals mc squared|emc2|mass energy equivalence|matter
+Latent heat|latent energy|latent heat of fusion|latent heat of vaporization|latent heat of vaporisation
+Binding energy|nuclear binding energy
+Ionization energy|ionisation energy
+Activation energy
+Lattice energy|lattice enthalpy
+Enthalpy
+Free energy|gibbs free energy|gibbs energy|helmholtz free energy|helmholtz energy
+Zero-point energy|zero point energy|vacuum energy|zero point|ground state energy
+Surface energy|surface tension|surface tension energy
+Electric potential energy|electrical potential energy|electrostatic potential energy|electric potential|voltage
+Pressure energy|pressure|flow energy
+Fermi energy
+Radioactivity|radioactive decay|nuclear decay|radioactive|decay heat|nuclear radiation
+Seismic energy|earthquake|earthquakes|seismic
+Infrared|infrared radiation|infra red|ir radiation|infrared light
+Ultraviolet|uv|uv light|ultra violet|uv radiation|ultraviolet light
+X-rays|x rays|x ray|xrays|x radiation
+Gamma rays|gamma radiation|gamma ray|gamma
+Radio waves|radio wave|radio|radio frequency
+Ultrasound|ultrasonic energy|ultrasonic
+Ionizing radiation|ionising radiation|alpha radiation|beta radiation|alpha particles|beta particles
+# ---- fuels dug up or pumped
+Lignite|brown coal
+Anthracite|hard coal
+Coke|coking coal|metallurgical coke
+Coal gas|town gas|syngas|producer gas|water gas|synthesis gas
+Shale gas|fracking|fracked gas|coal seam gas|coalbed methane
+Shale oil|oil shale|tight oil
+Tar sands|oil sands|bitumen|tar
+Butane|lighter fluid|lighter gas|camping gas
+Methanol|wood alcohol|methyl alcohol
+Acetylene
+Ammonia|green ammonia
+Rocket fuel|hydrazine|liquid hydrogen|rocket propellant|liquid oxygen
+Explosives|gunpowder|tnt|dynamite|black powder
+Fuel|fuels|burning fuel
+Non-renewable|non renewable|nonrenewable|non renewable energy|finite resources
+Methane hydrate|methane clathrate|fire ice|gas hydrates
+# ---- nuclear and beyond
+Plutonium|plutonium 239|mox fuel
+Thorium|thorium reactor
+Deuterium|tritium|heavy hydrogen|heavy water
+Helium-3|helium 3|he3
+Antimatter|anti matter|matter antimatter annihilation|positrons
+Radioisotope generator|rtg|radioisotope thermoelectric generator|nuclear battery|atomic battery
+Stars|starlight|stellar fusion|a star
+# ---- renewables people forget
+Osmotic power|blue energy|salinity gradient power|salinity gradient|salt water power
+Ocean thermal energy|otec|ocean thermal|ocean thermal energy conversion
+Ocean current|marine current power|ocean currents|gulf stream|tidal current
+Piezoelectric|piezoelectricity|piezo|piezoelectric energy|footstep power|kinetic floor tiles
+Thermoelectric|thermoelectricity|seebeck effect|thermoelectric generator|peltier
+Algae|algae fuel|algal biofuel|algae biofuel
+Waste|waste to energy|rubbish|trash|garbage|incineration|incinerator|energy from waste|burning rubbish
+Biodiesel|bio diesel|vegetable oil|cooking oil|used cooking oil|chip fat
+Pumped storage|pumped hydro|pumped hydroelectric
+Space-based solar power|space solar|space based solar|orbital solar|solar power satellite
+Body heat|human body heat|body warmth
+Animal power|horse power|horses|oxen|draft animals|horsepower|working animals|donkey|mule
+# ---- fuels from the farm and the past
+Dung|cow dung|dried dung|manure|cow pats|buffalo chips|dung cakes
+Whale oil|train oil|blubber|whale blubber
+Tallow|animal fat|lard
+Candle|candles|wax|candle wax|beeswax|paraffin wax
+Fire|combustion|burning|flame|flames|campfire|bonfire
+# ---- the body's fuel
+Sugar|glucose|sugars|glycogen|fructose|sucrose
+Carbohydrates|carbs|carbohydrate|starch
+Fat|fats|lipids|body fat|fatty acids
+Protein|proteins
+ATP|adenosine triphosphate|atp molecules
+Ketones|ketone bodies
+Creatine phosphate|phosphocreatine
+# ---- stores and supplies
+Generator|alternator|dynamo|turbine|turbines|generators|diesel generator|backup generator
+Mains electricity|the grid|power grid|mains|wall socket|outlet|power outlet|electrical outlet|plug socket|national grid|power lines
+Power station|power plant|power stations|power plants
+Flywheel|flywheels|flywheel storage
+Compressed air|pneumatic|pneumatic power|air pressure|compressed gas
+Hydraulic power|hydraulics|hydraulic|hydraulic pressure
+Capacitor|supercapacitor|capacitors|ultracapacitor
+Clockwork|wind up|mainspring|wind-up spring|clockwork spring
+Molten salt|thermal storage|heat storage|hot water tank
+Ambient heat|heat pump|heat pumps|ground source heat|air source heat pump|ground source heat pump
+biomass|bagasse|sugarcane waste|wood waste|sawdust
+
+[drop]
+
+[show]

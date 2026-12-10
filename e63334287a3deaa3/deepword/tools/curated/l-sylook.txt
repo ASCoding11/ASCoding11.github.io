@@ -1,0 +1,255 @@
+list: sylook
+# Curated answers for the list "sylook" (bank file l-sylook.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   226 | Name a word that means LOOK
+# Then: node tools/curate.js check sylook
+# The question takes the base word, so verbs are listed in that form, with looks / looking / looked style forms as
+# spellings of the same answer. Every sense counts: to look at something, to look like (seem), to look for
+# (search), a look (a glance, or someone's appearance and style), and a house that looks onto the sea (face).
+# Frown, blink, wink and recognize are hand-written but are not looking: l-sylook@226.txt drops them.
+
+[said]
+# What a class writes first: see, watch, stare, then the quick looks, then the careful ones.
+see
+watch
+stare
+--- 3
+glance
+peek
+gaze
+view
+observe
+notice
+spot
+--- 10
+glimpse
+peer
+examine
+check
+search
+study
+scan
+inspect
+glare
+peep
+eye
+seem
+appear
+spy
+squint
+witness
+survey
+check out
+seek
+gawk
+--- 30
+# Past here an answer scores 70: words everyone knows but few write first.
+appearance
+take a look
+browse
+skim
+regard
+gape
+sight
+monitor
+glower
+leer
+face
+expression
+style
+hunt
+focus
+perceive
+detect
+discern
+sneak a peek
+look over
+investigate
+lay eyes on
+catch sight of
+keep an eye on
+watch over
+make out
+
+[lure]
+# The long or cheeky ones that feel like a find and are on half the sheets.
+scrutinize
+peruse
+behold
+contemplate
+rubberneck
+ogle
+get a load of
+eyeball
+
+[gem]
+# Real, fun to remember, and within reach of a few.
+gander
+butcher's
+dekko
+shufti
+squiz
+espy
+once over
+
+[add]
+# ---- more spellings for answers the list already has (the forms of each verb)
+see|sees|seeing|saw|seen
+watch|watches|watching|watched
+stare|stares|staring|stared|stare at|staring at|stared at|stare down
+glance|glances|glancing|glanced|glance at|take a glance|a glance
+peek|peeks|peeking|peeked|take a peek|have a peek|a peek|peak|peaking|peaked
+gaze|gazes|gazing|gazed|gaze at|gaze upon
+view|views|viewing|viewed
+observe|observes|observing|observed
+peer|peers|peering|peered|peer at
+glimpse|glimpses|glimpsing|glimpsed|glimpse at|catch a glimpse|catch a glimpse of|get a glimpse|a glimpse
+spot|spots|spotting|spotted
+notice|notices|noticing|noticed
+examine|examines|examining|examined
+inspect|inspects|inspecting|inspected
+scan|scans|scanning|scanned|scan over
+check|checks|checking|checked|check on
+study|studies|studying|studied
+survey|surveys|surveying|surveyed
+eye|eyes|eyeing|eyed|eye up|eyeing|eye over|eyeing up
+gawk|gawks|gawking|gawked|gawk at|gawp at|gawp|gawping|gawped|gawps
+squint|squints|squinting|squinted|squint at|a squint
+spy|spies|spying|spied|spying|spied|spy on|spying on|spied on
+peep|peeps|peeping|peeped|peep at|have a peep|take a peep
+glare|glares|glaring|glared|glare at|dirty look|a dirty look|evil eye|the evil eye|death stare|stink eye
+ogle|ogles|ogling|ogled
+gape|gapes|gaping|gaped
+goggle|goggles|goggling|goggled
+skim|skims|skimming|skimmed
+browse|browses|browsing|browsed
+regard|regards|regarding|regarded|regard for
+behold|beholds|beholding|beheld
+witness|witnesses|witnessing|witnessed
+scrutinize|scrutinizes|scrutinizing|scrutinized|scrutinise|scrutinises|scrutinising|scrutinised|scrutinize closely
+contemplate|contemplates|contemplating|contemplated
+eyeball|eyeballs|eyeballing|eyeballed
+check out|checks out|checking out|checked out|check it out|check that out|checking it out|check over
+take a look|takes a look|taking a look|took a look|taken a look|have a look|had a look|having a look|give a look|a look|take a look at|have a look at
+get a load of|gets a load of|getting a load of|got a load of|gotten a load of
+rubberneck|rubbernecks|rubbernecking|rubbernecked
+leer|leers|leering|leered|leer at
+glower|glowers|glowering|glowered|glower at
+sight|sights|sighting|sighted
+discern|discerns|discerning|discerned
+perceive|perceives|perceiving|perceived
+detect|detects|detecting|detected
+# ---- to look at
+Look over|looks over|looking over|looked over
+Lay eyes on|lays eyes on|laying eyes on|laid eyes on|set eyes on|clap eyes on|clapped eyes on|set eyes upon
+Catch sight of|catches sight of|catching sight of|caught sight of|catch a sight of
+Keep an eye on|keeps an eye on|keeping an eye on|kept an eye on|keep watch|keep watch over|keep tabs on|keep an eye out
+Watch over|watches over|watching over|watched over
+Make out|makes out|making out|made out
+Pick out|picks out|picking out|picked out
+Distinguish|distinguishes|distinguishing|distinguished
+Take in|takes in|taking in|took in|taken in
+Spectate|spectates|spectating|spectated
+Sightsee|sightsees|sightseeing|sightsaw
+Peruse|peruses|perusing|perused
+Pore over|pores over|poring over|pored over|poring over|pored over|pore
+Scour|scours|scouring|scoured
+Flick through|flicks through|flicking through|flicked through|flicking through|flicked through|flip through|flipping through
+Leaf through|leafs through|leafing through|leafed through|leafing through|leafed through
+Thumb through|thumbs through|thumbing through|thumbed through|thumbing through|thumbed through
+Review|reviews|reviewing|reviewed
+Go over|goes over|going over|went over|gone over|go through
+Vet|vets|vetting|vetted
+Audit|audits|auditing|audited
+Monitor|monitors|monitoring|monitored
+Note|notes|noting|noted
+Pay attention|pays attention|paying attention|payed attention|pay attention to|paid attention
+Focus|focuses|focusing|focused|focus on|focusing|focussing|focused|focussed
+Fix your eyes on|fixes your eyes on|fixing your eyes on|fixed your eyes on|fix one's eyes on|fix your gaze on|fixed my eyes on|rivet your eyes on
+Drink in|drinks in|drinking in|drank in|drunk in
+Feast your eyes on|feasts your eyes on|feasting your eyes on|feasted your eyes on|feast one's eyes on|feast your eyes|feast my eyes on|feasted my eyes on
+Size up|sizes up|sizing up|sized up|sizing up|sized up
+Scope out|scopes out|scoping out|scoped out|scope|scoping|scoped
+Suss out|susses out|sussing out|sussed out|suss|sussing|sussed
+Clock|clocks|clocking|clocked|clock it
+Case|cases|casing|cased|case the joint
+Stake out|stakes out|staking out|staked out|staking out|staked out
+Snoop|snoops|snooping|snooped
+Pry|pries|prying|pried|prying
+Nose around|noses around|nosing around|nosed around|nose about|nosing around|nosed around|have a nose|nosy
+Sneak a peek|sneaks a peek|sneaking a peek|snuck a peek|sneaked a peek|steal a glance|sneak a look|steal a look|stole a glance
+Scowl|scowls|scowling|scowled
+Recce|recces|reccing|recced|reccy|reconnoitre|reconnoiter|recon
+Espy|espies|espying|espied|espied|espies|espying
+Descry|descries|descrying|descried|descried|descries|descrying
+Zoom in|zooms in|zooming in|zoomed in|zoom in on
+Lock eyes|locks eyes|locking eyes|locked eyes|lock eyes with|make eye contact|meet someone's eye
+Turn your eyes|turns your eyes|turning your eyes|turned your eyes|turn one's eyes|turn your gaze|cast your eyes|cast an eye over|cast a glance|run your eyes over|run an eye over
+# ---- to look like: to seem
+Seem|seems|seeming|seemed|seem like|seems like|seemed like|look like|looks like|looked like
+Appear|appears|appearing|appeared|appear to be|appears to be
+Come across|comes across|coming across|came across|come across as|came across as
+Strike you as|strikes you as|striking you as|struck you as|strikes me as|struck me as
+Resemble|resembles|resembling|resembled
+Give the impression|gives the impression|giving the impression|gave the impression|given the impression|give the impression of|gives the impression|gave the impression
+# ---- to look for: to search
+Search|searches|searching|searched|search for
+Seek|seeks|seeking|sought|seek out
+Hunt|hunts|hunting|hunted|hunt for|hunt around
+Explore|explores|exploring|explored
+Forage|forages|foraging|foraged
+Rummage|rummages|rummaging|rummaged|rummage around|rummage through
+Root around|roots around|rooting around|rooted around|root about|root through|root
+Ferret|ferrets|ferreting|ferreted|ferret out|ferret around
+Comb|combs|combing|combed|comb through
+Scout|scouts|scouting|scouted|scout around|scout out
+Probe|probes|probing|probed
+Investigate|investigates|investigating|investigated
+Delve|delves|delving|delved|delve into
+Dig|digs|digging|dug|dig around|dig through
+# ---- a look, the noun: a quick one
+Gander|take a gander|have a gander|a gander
+Butcher's|a butcher's|have a butcher's|butchers|butcher's hook|butchers hook|have a butchers
+Dekko|a dekko|have a dekko|dekkos|deck
+Shufti|shufty|a shufti|have a shufti
+Squiz|a squiz|have a squiz|take a squiz|squizz
+Captain Cook|a captain cook|have a captain cook|captain cooks|have a captains
+Looksee|look see|a looksee|have a looksee
+Once over|the once over|give it the once over|give someone the once over|onceover
+Eyeful|an eyeful|get an eyeful
+Side eye|sideeye|sideways glance|sidelong glance|side glance
+Double take|did a double take|doing a double take
+Observation
+Inspection|an inspection
+Examination|an examination
+Check up|checkup|a check
+Perusal
+Scrutiny
+# ---- a look, the noun: how someone or something seems
+Appearance|appearances
+Expression|facial expression
+Face|faces|facing|faced
+Countenance
+Visage
+Mien
+Demeanor|demeanour
+Air
+Aspect
+Semblance
+Guise
+Image
+Style
+Outfit|outfits|fit|fits|getup|get up|clothes|clothing|attire|garb
+Vibe|vibes
+Ensemble
+Trend|trends
+Aesthetic|aesthetics|esthetic
+# ---- the house looks onto the sea
+Overlook|overlooks|overlooking|overlooked|overlooking
+Front|fronts|fronting|fronted|front onto|fronts onto
+Command a view of|commands a view of|commanding a view of|commanded a view of|commands a view of
+Give onto|gives onto|giving onto|gave onto|given onto|gives onto|give on to
+Open onto|opens onto|opening onto|opened onto|opens onto
+# ---- look out: watch out
+Watch out|watches out|watching out|watched out|watch it|watch out for|look out|lookout|look out for
+Beware

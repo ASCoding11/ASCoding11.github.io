@@ -1,0 +1,107 @@
+prompt: 505 | Name an animal with exactly six letters
+# List "allanimals", filter ^......$ (a name of exactly six letters). A line must pass the filter as it is
+# written: "kitten" (cat), "cattle" (cow), "possum" (opossum), "puffer" and "mantis" are names the list keeps for
+# other answers. This prompt's own lines come before the list's.
+
+[said]
+# Monkey and rabbit come first for most people, then the pond, the farm and the zoo.
+monkey
+rabbit
+turtle
+--- 3
+parrot
+donkey
+jaguar
+spider
+lizard
+kitten
+beaver
+--- 10
+badger
+toucan
+turkey
+pigeon
+walrus
+beetle
+iguana
+falcon
+wombat
+salmon
+shrimp
+cougar
+bobcat
+alpaca
+impala
+ferret
+gerbil
+python
+possum
+coyote
+--- 30
+cattle
+jackal
+weasel
+marmot
+magpie
+puffin
+oyster
+osprey
+canary
+beluga
+condor
+cuckoo
+thrush
+oriole
+budgie
+numbat
+quokka
+ocelot
+serval
+caiman
+hornet
+mantis
+urchin
+mussel
+limpet
+sponge
+marlin
+minnow
+turbot
+plaice
+mullet
+gopher
+nutria
+jerboa
+dugong
+okapie
+narwal
+gentoo
+heifer
+piglet
+poodle
+beagle
+collie
+bichon
+saluki
+grouse
+petrel
+gannet
+curlew
+plover
+taipan
+setter
+calico
+goanna
+
+[gem]
+# The fat flightless parrot of New Zealand, the crested bird whose call is its name, the gliding "flying lemur",
+# the long-nosed water mole of the Pyrenees, the rarest antelope (Somalia and Kenya), the bleeding-heart baboon
+# of Ethiopia, the bald red-faced monkey of the Amazon, and the blue-green swamphen that was thought extinct.
+kakapo
+hoopoe
+colugo
+desman
+hirola
+gelada
+uakari
+takahe

@@ -1,0 +1,233 @@
+list: syfast
+# Curated answers for the list "syfast" (bank file l-syfast.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   217 | Name a word that means FAST
+# FAST is an adjective and an adverb, so both kinds count (quick, quickly, flat out). It also means held firmly
+# (stuck fast, fast friends, fast asleep, a fast colour) and going without food: those senses are let in near the end.
+# Then: node tools/curate.js check syfast
+
+[said]
+# What a class writes first: quick, speedy, rapid, then swift and the -ly words, then the car and running words.
+quick
+speedy
+rapid
+--- 3
+swift
+quickly
+lightning
+hasty
+zippy
+speeding
+brisk
+--- 10
+racing
+rushing
+turbo
+instant
+flying
+hurried
+nimble
+agile
+snappy
+rapidly
+swiftly
+speedily
+zooming
+rushed
+high speed
+express
+prompt
+immediate
+blazing
+sudden
+--- 30
+# Past here an answer scores 70: words everybody knows, written first by few.
+fast paced
+accelerated
+nippy
+lively
+light speed
+in a flash
+instantly
+immediately
+pronto
+full speed
+flat out
+hurriedly
+hastily
+sporty
+firm
+tight
+secure
+stuck
+like the wind
+on the double
+spry
+sprightly
+
+[lure]
+# The speed words that feel like a find and turn up on half the sheets.
+breakneck
+supersonic
+expeditious
+meteoric
+blistering
+fleet
+hypersonic
+whirlwind
+
+[gem]
+# Real, fun to land on, and findable.
+allegro
+lickety split
+posthaste
+quicksilver
+apace
+like the clappers
+at a rate of knots
+presto
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+lightning|lightning quick|like lightning|quick as lightning|like greased lightning|greased lightning|quick as a flash
+fleet footed|fleet of foot|swift footed
+high speed|high velocity
+turbo|turbocharged|turbo charged
+accelerated|sped up|speeded up
+instant|instantaneous|instantaneously
+precipitate|precipitately
+headlong|headfirst
+# ---- going fast
+Speeding
+Racing
+Rushing
+Zooming
+Whizzing
+Hurtling
+Darting
+Galloping
+Rushed
+Quickened
+Sudden
+Abrupt
+Precipitous
+Split second
+Rapid fire
+Quick fire|quickfire
+Whistle stop
+Blistering
+Scorching
+Rattling
+Cracking
+Smart
+Nifty
+Winged
+Quicksilver
+Sporty
+Supercharged
+Jet propelled|jet powered|rocket powered
+Hypersonic
+Light speed|lightspeed|at the speed of light|at light speed
+Warp speed|at warp speed
+Alacritous
+# ---- the adverbs
+Hastily|in haste|with haste
+Hurriedly|in a hurry|in a rush
+Briskly
+Promptly
+Expeditiously
+Immediately
+Instantly
+Apace
+Posthaste|post haste
+Hotfoot|hot foot
+Pronto
+PDQ|pretty darn quick
+Chop chop
+Pell mell
+Helter skelter
+With alacrity
+With dispatch|with despatch
+Without delay
+In short order
+# ---- at full stretch
+Flat out|flat chat|flat stick
+Full speed|at full speed|full speed ahead|at top speed|top speed
+Full tilt|at full tilt
+Full throttle|at full throttle
+Full pelt|at full pelt
+Full bore
+Full steam ahead|full steam|at full steam
+Hell for leather
+At speed
+At a clip|at a good clip|at a fast clip
+At a gallop
+At a lick|at a fair lick|at a great lick
+At a rate of knots
+Double quick|in double quick time|double quick time
+Double time|in double time
+On the double|at the double
+By leaps and bounds|in leaps and bounds
+A mile a minute
+Nineteen to the dozen
+# ---- like a...
+Like a shot
+Like a flash|in a flash
+Like the wind
+Like a rocket
+Like wildfire
+Like a bat out of hell
+Like the clappers
+Like billy o|like billyo
+Like blazes|like the blazes
+# ---- in next to no time
+In a jiffy|in a jiff
+In no time|in no time at all|in next to no time
+In a trice
+In the blink of an eye|in the twinkling of an eye|in a blink
+In a heartbeat
+In two shakes|in two shakes of a lamb's tail|two shakes of a lamb's tail
+Before you can say Jack Robinson|before you can say knife
+Quick as a wink|quick as a bunny
+Quick off the mark
+Quick on the draw
+# ---- regional: British, Australian, American
+Sharpish
+Quick sticks|quicksticks
+Quick smart
+Lickety split|lickity split
+Toot sweet|tout de suite
+# ---- music
+Allegro
+Presto|prestissimo
+Vivace
+Up tempo|uptempo
+# ---- old and literary
+Tantivy
+Amain
+# ---- fast as in held firm: stuck fast, fast friends, fast asleep, a fast colour
+Firm
+Firmly
+Secure
+Securely
+Tight
+Tightly
+Fixed
+Fastened
+Stuck
+Immovable
+Loyal
+Steadfast
+Staunch
+Devoted
+Faithful
+Close
+Sound|soundly
+Indelible
+Permanent
+# ---- fast as in going without food
+Abstain|abstain from food|go without food
+Go hungry
+Starve

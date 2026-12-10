@@ -1,0 +1,452 @@
+prompt: 39 | Name a landmark in Europe
+# List "landmarks". The answers for this prompt are the hand-written filter (44 names) plus every data landmark
+# whose coordinates are in Europe, Moscow and Istanbul included. The famous sights the data missed are added at the
+# bottom. (Five feed answers that are not in Europe cannot be dropped from here: see [drop].)
+
+[said]
+# Most said first: Paris, London, Rome, then the rest of the grand tour.
+eiffel tower
+big ben
+colosseum
+--- 3
+leaning tower of pisa
+stonehenge
+buckingham palace
+london eye
+louvre
+tower of london
+arc de triomphe
+--- 10
+notre dame
+sagrada familia
+la sagrada familia
+acropolis
+parthenon
+vatican
+tower bridge
+london bridge
+berlin wall
+brandenburg gate
+kremlin
+red square
+trevi fountain
+sistine chapel
+versailles
+pantheon
+pompeii
+westminster abbey
+windsor castle
+saint basils cathedral
+--- 30
+# Past here an answer scores 70. After these lines the list's own said lines carry on (those that are in Europe).
+edinburgh castle
+matterhorn
+alhambra
+mont saint michel
+moulin rouge
+disneyland paris
+st pauls cathedral
+palace of westminster
+loch ness
+cliffs of moher
+giants causeway
+mount vesuvius
+mount etna
+grand canal
+florence cathedral
+spanish steps
+blue mosque
+charles bridge
+auschwitz concentration camp
+anne frank house
+santorini
+blue lagoon
+guggenheim
+wembley stadium
+camp nou
+park guell
+cinque terre
+amalfi coast
+lake como
+mont blanc
+black forest
+checkpoint charlie
+prague castle
+schonbrunn palace
+hermitage museum
+topkapi palace
+chernobyl
+
+[lure]
+# The "clever" European picks lots of people reach for: the small statues, Dracula's castle, the kissing stone.
+neuschwanstein
+hagia sophia
+little mermaid
+manneken pis
+bran castle
+blarney castle
+atomium
+platform 9 3/4
+
+[deep]
+
+[gem]
+# Monasteries on rock pillars in Greece, Croatia's stepped turquoise lakes, the monks' island off Kerry, the chapel
+# decorated with bones, Norway's Pulpit Rock, the salt mine with a cathedral carved in it, Reykjavik's rocket-like
+# church, and the viaduct the Hogwarts Express crosses.
+meteora
+plitvice lakes national park
+skellig michael
+sedlec ossuary
+preikestolen
+wieliczka salt mine
+hallgrimskirkja
+glenfinnan viaduct
+
+[add]
+# ======== real European landmarks the list was missing (each joins the whole list)
+# ---- United Kingdom
+Piccadilly Circus|picadilly circus
+Hyde Park|speakers corner
+Covent Garden Market|covent garden piazza
+Tate Modern
+Wembley Stadium|wembley
+The O2|o2 arena|millennium dome|the dome
+Madame Tussauds
+Harrods
+Platform 9 3/4|platform nine and three quarters|platform 9 and 3/4
+Roman Baths|roman baths bath|bath roman baths
+University of Oxford|oxford university|oxford|radcliffe camera
+University of Cambridge|cambridge university|cambridge|kings college chapel
+White Cliffs of Dover|cliffs of dover|white cliffs
+Angel of the North
+Old Trafford
+Anfield
+Eden Project
+Land's End
+St Michael's Mount
+Tintagel Castle|tintagel
+Cheddar Gorge
+Glastonbury Tor|glastonbury
+Brighton Palace Pier|brighton pier
+Leeds Castle
+Shakespeare's Birthplace|shakespeares house|stratford upon avon
+Chatsworth House|chatsworth
+Whitby Abbey
+Alnwick Castle
+Lindisfarne|holy island
+Snowdon|yr wyddfa|mount snowdon|snowdonia
+Cardiff Castle
+Principality Stadium|millennium stadium
+Royal Mile
+Arthur's Seat
+Scott Monument
+Loch Lomond
+Glencoe|glen coe
+Eilean Donan Castle|eilean donan
+Old Man of Storr|isle of skye|the storr
+Glenfinnan Viaduct|harry potter bridge|hogwarts express bridge
+Wallace Monument|national wallace monument
+The Kelpies
+Falkirk Wheel
+Fingal's Cave
+Titanic Belfast|titanic museum
+Carrick-a-Rede Rope Bridge|carrick a rede
+The Dark Hedges
+# ---- Ireland
+Blarney Castle|blarney stone
+Guinness Storehouse|guinness factory|guinness brewery|st james's gate
+Trinity College Dublin|trinity college|book of kells|long room
+Temple Bar
+Ha'penny Bridge|halfpenny bridge
+Spire of Dublin|dublin spire|monument of light
+Kilmainham Gaol|kilmainham jail
+Ring of Kerry
+Skellig Michael|skellig islands
+Kylemore Abbey
+Croagh Patrick
+Glendalough
+# ---- France and Monaco
+Montmartre
+Centre Pompidou|pompidou centre|pompidou center|pompidou|beaubourg
+Catacombs of Paris|paris catacombs|the catacombs
+Disneyland Paris|euro disney|eurodisney
+La Défense
+Lourdes|sanctuary of our lady of lourdes|lourdes grotto
+Aiguille du Midi|chamonix
+Promenade des Anglais
+Palais des Festivals|cannes film festival palace
+Monte Carlo Casino|casino de monte carlo|monaco casino|casino of monte carlo
+Prince's Palace of Monaco|princes palace|monaco palace
+Normandy landing beaches|d day beaches|normandy beaches|omaha beach|utah beach|juno beach
+Cliffs of Étretat|etretat|etretat cliffs
+Dune of Pilat|dune du pilat|dune of pyla
+Verdon Gorge|gorges du verdon
+Monet's Garden|giverny
+Calanques|calanques national park
+Stade de France
+Roland Garros|stade roland garros
+Shakespeare and Company
+Galeries Lafayette
+# ---- Italy, Vatican, San Marino, Malta
+Spanish Steps|piazza di spagna
+Piazza Navona
+Mouth of Truth|bocca della verita
+Catacombs of Rome|roman catacombs
+Michelangelo's David|statue of david|david statue|the david
+Piazzale Michelangelo
+Cinque Terre
+Capri|faraglioni
+Juliet's Balcony|casa di giulietta|juliet's house
+Dolomites|tre cime di lavaredo
+Sassi di Matera|matera|sassi of matera
+Trulli of Alberobello|alberobello|trulli
+Stromboli
+Piazza del Campo|siena
+Siena Cathedral|duomo di siena
+San Gimignano|towers of san gimignano
+Scala dei Turchi
+Ancient Theatre of Taormina|taormina|teatro greco taormina
+Guaita|san marino towers|three towers of san marino|mount titano
+# ---- Spain, Portugal, Andorra, Gibraltar
+La Rambla|las ramblas|ramblas
+Camp Nou|nou camp|spotify camp nou
+Montserrat|montserrat monastery|santa maria de montserrat
+Puerta del Sol
+Retiro Park|el retiro|parque del retiro|buen retiro park
+Santiago Bernabéu Stadium|bernabeu|santiago bernabeu|estadio santiago bernabeu
+Alcázar of Toledo|toledo alcazar
+Valley of the Fallen|valle de los caidos|valley of cuelgamuros
+Giralda|la giralda
+Plaza de España|plaza de espana seville
+Metropol Parasol|las setas|setas de sevilla
+Puente Nuevo|ronda bridge|ronda
+Caminito del Rey|el caminito del rey
+Rock of Gibraltar|gibraltar
+City of Arts and Sciences|ciudad de las artes y las ciencias
+Picos de Europa
+Montjuïc|magic fountain of montjuic
+Tibidabo
+Windmills of Consuegra|la mancha windmills|consuegra windmills|windmills of la mancha
+Las Ventas|las ventas bullring|plaza de toros de las ventas
+Dalí Theatre-Museum|dali museum|dali theatre and museum
+Guggenheim Museum Bilbao|guggenheim bilbao|bilbao guggenheim
+Padrão dos Descobrimentos|monument to the discoveries|monument of the discoveries
+25 de Abril Bridge|ponte 25 de abril|25th of april bridge
+Sanctuary of Christ the King|cristo rei|christ the king lisbon|cristo rei lisbon
+Santa Justa Lift|elevador de santa justa|santa justa elevator
+São Jorge Castle|castelo de sao jorge|saint george castle lisbon|lisbon castle
+Livraria Lello|lello bookstore
+Dom Luís I Bridge|dom luis bridge|ponte luis i|luis i bridge
+Benagil Cave|benagil|algar de benagil
+Cabo da Roca
+Sanctuary of Fátima|fatima|our lady of fatima
+University of Coimbra|coimbra university
+Praça do Comércio|commerce square
+# ---- Germany
+Berlin Wall|east side gallery
+Checkpoint Charlie
+Memorial to the Murdered Jews of Europe|field of stelae|berlin memorial to the murdered jews of europe
+Alexanderplatz
+Berlin Cathedral|berliner dom
+Black Forest|schwarzwald
+Marienplatz|new town hall munich|glockenspiel
+Hofbräuhaus|hofbrauhaus munich
+Frauenkirche|frauenkirche dresden|dresden frauenkirche|church of our lady dresden
+Allianz Arena
+Olympiapark|olympic park munich|olympiastadion munich
+BMW Welt|bmw museum
+Englischer Garten|english garden
+Eagle's Nest|kehlsteinhaus
+Königssee
+Dachau concentration camp|dachau
+Nuremberg Castle|kaiserburg
+Rothenburg ob der Tauber|rothenburg
+Lorelei|loreley|lorelei rock
+Rhine Gorge|upper middle rhine valley|rhine valley
+Elbphilharmonie|elbe philharmonic hall
+Miniatur Wunderland
+Speicherstadt
+Holstentor|holsten gate
+Town Musicians of Bremen|bremen town musicians statue|bremen town musicians
+Bastei|bastei bridge
+Rakotzbrücke|devil's bridge kromlau
+Europa-Park
+Nürburgring
+# ---- Benelux
+Rijksmuseum
+Van Gogh Museum
+Canals of Amsterdam|amsterdam canals|grachtengordel
+Dam Square|the dam
+Keukenhof|keukenhof gardens|tulip fields
+Kinderdijk|kinderdijk windmills|windmills of kinderdijk
+Zaanse Schans
+Erasmus Bridge|erasmusbrug
+Cube Houses|kubuswoningen|cube houses rotterdam
+Peace Palace|vredespaleis
+Binnenhof
+Delta Works|deltawerken
+Afsluitdijk
+Belfry of Bruges|bruges belfry|belfort
+Lion's Mound|waterloo battlefield|waterloo|butte du lion
+Gravensteen|castle of the counts
+Menin Gate|menin gate memorial
+Antwerp Central Station|antwerpen centraal
+Vianden Castle
+# ---- Switzerland, Austria, Liechtenstein
+Jungfraujoch|jungfrau|top of europe
+Eiger|eiger north face
+Chapel Bridge|kapellbrucke
+Lion Monument|lion of lucerne
+CERN|large hadron collider
+Lake Lucerne
+Pilatus|mount pilatus
+Aletsch Glacier
+Spanish Riding School
+Hundertwasserhaus|hundertwasser house
+Mirabell Palace|mirabell gardens
+Mozart's Birthplace|mozarts geburtshaus|mozart house
+Hallstatt
+Melk Abbey|stift melk
+Grossglockner|großglockner
+Golden Roof|goldenes dachl
+Swarovski Crystal Worlds|swarovski kristallwelten
+Eisriesenwelt|eisriesenwelt ice cave
+# ---- Nordic countries
+Tivoli Gardens|tivoli
+Nyhavn
+Legoland Billund|legoland|legoland denmark
+Vasa Museum|vasa|vasa ship
+Gamla stan|gamla stan stockholm|stockholm old town
+Stockholm City Hall|stadshuset
+Icehotel|ice hotel
+Avicii Arena|globen|ericsson globe|stockholm globe arena
+Vigeland Park|frogner park|vigeland sculpture park|vigelandsparken
+Holmenkollen|holmenkollbakken|holmenkollen ski jump
+Preikestolen|pulpit rock
+Trolltunga|trolls tongue
+Sognefjord|sognefjorden
+North Cape|nordkapp
+Lofoten|lofoten islands
+Atlantic Ocean Road|atlantic road|atlanterhavsveien
+Trollstigen|trolls ladder
+Kjeragbolten|kjerag
+Svalbard Global Seed Vault|svalbard seed vault|doomsday vault|global seed vault
+Temppeliaukio Church|rock church|temppeliaukio
+Santa Claus Village|rovaniemi|santa's village
+Sibelius Monument
+Uspenski Cathedral
+Olavinlinna|olavinlinna castle
+Hallgrímskirkja
+Jökulsárlón|glacier lagoon|diamond beach
+Reynisfjara|black sand beach|reynisfjara beach
+Kirkjufell
+Eyjafjallajökull
+Harpa|harpa concert hall
+Sun Voyager|solfar
+Golden Circle
+# ---- Central and Eastern Europe, the Balkans, Greece
+Prague Astronomical Clock|astronomical clock|prague orloj|orloj
+Old Town Square|prague old town square
+Wenceslas Square
+Dancing House|fred and ginger
+Český Krumlov Castle|cesky krumlov
+Sedlec Ossuary|bone church|kutna hora bone church
+Wawel Castle|wawel
+Kraków Cloth Hall|cloth hall|sukiennice|krakow main square|rynek glowny
+St. Mary's Basilica, Kraków|st marys basilica|mariacki church
+Morskie Oko
+Fisherman's Bastion|halaszbastya
+Széchenyi Thermal Bath|szechenyi baths|szechenyi bath|szechenyi thermal baths
+Heroes' Square|hosok tere
+St. Stephen's Basilica|szent istvan bazilika
+Gellért Hill|citadella
+Transfăgărășan|transfagarasan highway
+Merry Cemetery|sapanta merry cemetery
+Walls of Dubrovnik|dubrovnik|dubrovnik walls|dubrovnik old town|dubrovnik city walls
+Predjama Castle
+Dragon Bridge|zmajski most|ljubljana dragon bridge
+Bay of Kotor|kotor
+Sveti Stefan
+Belgrade Fortress|kalemegdan
+Church of Saint Sava|temple of saint sava|saint sava temple
+Skanderbeg Square
+Lake Ohrid|ohrid
+Delphi|temple of apollo delphi|oracle of delphi
+Santorini|oia|santorini caldera
+Mykonos windmills|windmills of mykonos|mykonos
+Palace of the Grand Master|rhodes old town|palace of the grand master of the knights of rhodes
+Corinth Canal
+Temple of Poseidon|sounion|cape sounion
+Temple of Olympian Zeus|olympieion
+Syntagma Square
+Navagio Beach|shipwreck beach|navagio
+White Tower of Thessaloniki|white tower
+# ---- Russia, Ukraine, the Baltics
+Bolshoi Theatre|bolshoi|bolshoi theater
+Cathedral of Christ the Saviour|christ the saviour cathedral
+Moscow State University|msu main building
+Gorky Park
+Moscow Metro
+Nevsky Prospekt|nevsky prospect
+Maidan Nezalezhnosti|independence square kyiv|maidan
+Chernobyl|chernobyl nuclear power plant|pripyat|chernobyl exclusion zone
+Golden Gate of Kyiv|golden gate kyiv|zoloti vorota
+Potemkin Stairs|potemkin steps|odessa steps
+Tunnel of Love|klevan tunnel of love
+House of the Blackheads|house of blackheads
+Gediminas' Tower|gediminas castle
+Hill of Crosses
+Tallinn Old Town|old town of tallinn
+# ---- Istanbul
+Grand Bazaar|grand bazaar istanbul|kapali carsi
+Spice Bazaar|egyptian bazaar
+Hippodrome of Constantinople|hippodrome|sultanahmet square
+Golden Gate of Vladimir|vladimir golden gate|golden gates of vladimir
+# ======== answers the list has that are in Europe but were not marked for this prompt
+mount elbrus
+lake ladoga
+lake onega
+bosphorus bridge
+galata bridge
+rumelihisar
+palace of whitehall
+virgin komi forests
+
+# ======== data answers named in the sections above (a line here lets a said, lure or gem line name them)
+london bridge
+saint basils cathedral
+st pauls cathedral
+palace of westminster
+loch ness
+mount vesuvius
+mount etna
+grand canal
+florence cathedral
+auschwitz concentration camp
+anne frank house
+park guell
+amalfi coast
+lake como
+mont blanc
+prague castle
+schonbrunn palace
+hermitage museum
+topkapi palace
+bran castle
+meteora
+plitvice lakes national park
+wieliczka salt mine
+
+[drop]
+# Nothing can be dropped here yet. The data feed for this prompt lets in five answers that are not in Europe: the
+# White House (the data knows a Russian government building by that name), the Crozet Islands and Ile Amsterdam
+# (French islands in the southern Indian Ocean), Mount Pelee (Martinique) and Ilulissat Icefjord (Greenland). A
+# [drop] line in a prompt file only reaches answers the written filter lets through, so these need the feed itself
+# fixed (landmarks_europe in tools/sources-geo.js).
+# Feed answers outside Europe: the White House, Martinique, Greenland, the French southern islands.
+white house
+mount pelee
+ilulissat icefjord
+crozet islands
+ile amsterdam

@@ -1,0 +1,37 @@
+prompt: 628 | Name a city that has hosted the Winter Olympics
+# The 21 Winter host cities from Chamonix 1924 to Beijing 2022, plus Milan and Cortina d'Ampezzo, which shared the
+# 2026 Games in February. Salt Lake City (2002) is also picked for 2034. The French Alps (2030) have not hosted
+# yet and Denver never did, so neither counts here.
+
+[said]
+# Most said first: the recent ones, then the famous older ones.
+beijing
+salt lake city
+vancouver
+--- 3
+milan
+sochi
+pyeongchang
+calgary
+turin
+cortina dampezzo
+lake placid
+--- 10
+nagano
+lillehammer
+innsbruck
+sarajevo
+oslo
+sapporo
+albertville
+
+[lure]
+
+[deep]
+
+[gem]
+# The first Winter Games (1924), the only town to host twice before the war, 1936, and the 1960 Games by Lake Tahoe.
+chamonix
+st moritz
+garmisch partenkirchen
+palisades tahoe

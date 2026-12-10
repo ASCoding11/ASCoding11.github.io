@@ -1,0 +1,113 @@
+prompt: 144 | Name a fruit or vegetable that starts with C
+# List "produce", filter ^c. A line must pass the filter as it is written ("cantaloupe", which the list calls
+# melon, "courgette" for zucchini, "cilantro" for coriander, "cumquat" for kumquat).
+
+[said]
+# Most said first.
+carrot
+cucumber
+corn
+--- 3
+cherry
+celery
+cabbage
+cauliflower
+coconut
+cranberry
+cantaloupe
+--- 10
+clementine
+chili pepper
+cherry tomato
+chickpeas
+courgette
+capsicum
+chives
+cilantro
+collard greens
+currant
+chard
+cassava
+crab apple
+cress
+cactus
+cos lettuce
+cannellini beans
+concord grape
+capers
+chicory
+--- 30
+# 70 from here.
+chinese cabbage
+chestnut mushroom
+cox apple
+cornichon
+chanterelle
+cavendish banana
+cara cara orange
+calabrese
+curly kale
+cooking onion
+cayenne pepper
+cactus pear
+cape gooseberry
+coffee berry
+cacao
+carob
+carolina reaper
+chokecherry
+chokeberry
+crookneck squash
+cowpeas
+cranberry beans
+champignon
+cocktail onion
+cherry plum
+cherry pepper
+chinese broccoli
+choy sum
+callaloo
+crowberry
+cooking banana
+clove of garlic
+crisphead lettuce
+curly endive
+chinese eggplant
+chinese radish
+chinese gooseberry
+camote
+campari tomato
+chinese white cabbage
+
+[lure]
+# The C answers people pick to be clever.
+cumquat
+carambola
+custard apple
+chayote
+cavolo nero
+celeriac
+
+[deep]
+
+
+[gem]
+# Real, deep, and a pleasure to remember.
+cloudberry
+cardoon
+calamansi
+cucamelon
+citron
+camu camu
+celtuce
+canistel
+
+[add]
+
+
+[drop]
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+cotoneaster berry
+chinaberry
+coralberry

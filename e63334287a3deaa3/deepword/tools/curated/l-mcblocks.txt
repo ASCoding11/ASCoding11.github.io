@@ -1,0 +1,466 @@
+list: mcblocks
+# Curated answers for the list "mcblocks" (bank file l-mcblocks.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   579 | Name a block or item in Minecraft
+#   580 | Name a Minecraft block or item that starts with S   (filter ^s)
+# The data is the game's own item list and is current to Wilderness Bound (26.3, September 2026: poplar wood, wool
+# and concrete stairs, cushions). Checked December 2026: what it lacked was the Deep Freeze drop (26.4, 8 December
+# 2026), the swords, the blocks that are never an item in your hand (fire, air, powder snow, the end
+# gateway), and the plain words players use for a whole family (sword, dye, spawn egg, stained glass). All added.
+# Then: node tools/curate.js check mcblocks
+
+[said]
+# What players name first: what you punch, dig and craft in the first ten minutes, then what you mine for.
+dirt
+diamond
+stone
+--- 3
+grass block
+wood
+cobblestone
+pickaxe
+sword
+crafting table
+tnt
+--- 10
+obsidian
+furnace
+planks
+iron
+gold
+redstone
+coal
+chest
+torch
+bedrock
+sand
+netherite
+bed
+lava
+water
+glass
+emerald
+wool
+axe
+gravel
+--- 30
+# Past here an answer scores 70: things every player has held, but few name first.
+shovel
+bucket
+armor
+netherrack
+glowstone
+elytra
+nether portal
+beacon
+piston
+lapis lazuli
+enchanting table
+ender pearl
+golden apple
+stick
+totem of undying
+minecart
+bow
+arrow
+door
+ladder
+ice
+snow
+clay
+sandstone
+leaves
+bookshelf
+anvil
+brewing stand
+hopper
+sticky piston
+rail
+boat
+hoe
+fishing rod
+shears
+flint and steel
+compass
+map
+shield
+eye of ender
+blaze rod
+nether star
+end portal
+soul sand
+end stone
+cactus
+sugar cane
+pumpkin
+melon
+wheat
+bread
+cake
+slime block
+campfire
+shulker box
+ender chest
+saddle
+amethyst
+copper
+deepslate
+sculk
+bamboo
+concrete
+quartz
+brick
+crying obsidian
+repeater
+potion
+trident
+crossbow
+steak
+porkchop
+apple
+carrot
+potato
+bone
+string
+gunpowder
+feather
+leather
+paper
+book
+enchanted book
+helmet
+chestplate
+leggings
+boots
+sapling
+flower
+seeds
+egg
+milk
+firework
+lantern
+barrel
+bell
+note block
+jukebox
+music disc
+dispenser
+dropper
+observer
+lever
+button
+pressure plate
+redstone torch
+comparator
+redstone lamp
+fence
+trapdoor
+sign
+banner
+stairs
+slab
+carpet
+painting
+item frame
+armor stand
+terracotta
+stone bricks
+mossy cobblestone
+andesite
+diorite
+granite
+iron block
+gold block
+diamond block
+emerald block
+hay bale
+mushroom
+magma block
+honey block
+mud
+moss
+glass pane
+iron bars
+kelp
+vine
+lily pad
+name tag
+lead
+spyglass
+scaffolding
+snowball
+rotten flesh
+bone meal
+charcoal
+flint
+cookie
+golden carrot
+jack o lantern
+sea lantern
+prismarine
+purpur
+smoker
+blast furnace
+cauldron
+clock
+experience
+birch wood
+spruce wood
+dark oak
+jungle wood
+acacia wood
+cherry wood
+mangrove wood
+mace
+spear
+dye
+spawn egg
+stained glass
+bundle
+candle
+dripstone
+coral
+packed ice
+basalt
+blackstone
+tuff
+calcite
+nether wart
+sweet berries
+glow berries
+sugar
+beetroot
+cocoa beans
+
+[lure]
+# The "nobody will say this" picks that half the server says.
+command block
+barrier
+dragon egg
+enchanted golden apple
+poisonous potato
+sponge
+spawner
+cobweb
+
+[gem]
+# The villager workstation that still does nothing, the stick that edits block states, the slab left over from
+# before the wood types were split, the book that hands out recipes, the frame of the ancient city portal that no
+# tool can break, the block mapmakers use for "leave this gap alone", the bottled breath of the dragon and the
+# one amethyst block that grows crystals and cannot be picked up.
+fletching table
+debug stick
+petrified oak slab
+knowledge book
+reinforced deepslate
+structure void
+dragon's breath
+budding amethyst
+
+[deep]
+
+[add]
+# ---- Deep Freeze (26.4, December 2026): the ice caves
+Brittle Ice
+Icicle|icicles
+Ice Crystal|ice crystals
+Packed Ice Bricks|packed ice brick
+Packed Ice Brick Stairs
+Packed Ice Brick Slab
+Packed Ice Brick Wall
+Chiseled Packed Ice
+Snow Bricks|snow brick
+Snow Brick Slab
+Snow Brick Stairs
+Snow Brick Wall
+Calcite Pillar
+Calcite Slab
+Calcite Stairs
+Calcite Wall
+Polished Calcite
+Polished Calcite Slab
+Polished Calcite Stairs
+Polished Calcite Wall
+Polished Calcite Bricks|polished calcite brick
+Polished Calcite Brick Slab
+Polished Calcite Brick Stairs
+Polished Calcite Brick Wall
+Chiseled Soulshale
+Ice Ball|ice balls
+Frostbite Spawn Egg
+# ---- Wilderness Bound (26.3): the one block the data lacked
+Big Shelf Mushroom
+# ---- swords (the data had only stone, copper and netherite)
+Sword|swords|diamond sword
+Iron Sword
+Golden Sword|gold sword
+Wooden Sword|wood sword
+# ---- blocks that are never an item in your hand
+Air|cave air|void air
+Fire|flames
+Soul Fire|blue fire
+Powder Snow|powdered snow
+End Gateway|end gateway portal
+Bubble Column|bubble columns
+Frosted Ice
+# ---- more the item list lacked
+Bamboo Planks
+Copper Bars|exposed copper bars|weathered copper bars|oxidized copper bars|waxed copper bars
+Ominous Banner|illager banner|raid banner|pillager banner
+# ---- the plain word for a whole family (the data has each colour or kind on its own)
+Stained Glass|coloured glass|colored glass
+Stained Glass Pane
+Glazed Terracotta
+Concrete Powder
+Harness|happy ghast harness
+Cushion|cushions
+Dye|dyes
+Spawn Egg|spawn eggs|mob egg
+Pottery Sherd|sherd|sherds|pottery shard
+Coral Block
+Coral Fan
+Froglight|frog light|froglights
+Horse Armor|horse armour
+Nautilus Armor
+Spear|spears
+Hanging Sign
+Shelf|shelves
+Boat with Chest|chest boat
+Tulip|tulips
+# ---- Bedrock and Education Edition blocks and items, and two that were removed
+Nether Reactor Core|nether reactor
+Glowing Obsidian
+Invisible Bedrock
+Balloon|balloons
+Glow Stick|glowstick
+Sparkler|sparklers
+Lab Table
+Element Constructor
+Compound Creator
+Material Reducer
+Underwater Torch
+Underwater TNT
+Ice Bomb
+Super Fertilizer
+# ---- more ways to say things the list has
+diamond block|block of diamond
+iron block|block of iron
+gold block|block of gold
+emerald block|block of emerald
+block of redstone|redstone block
+block of coal|coal block
+block of lapis lazuli|lapis block
+block of netherite|netherite block
+block of quartz|quartz block
+block of amethyst|amethyst block
+block of raw iron|raw iron block
+block of raw gold|raw gold block
+block of raw copper|raw copper block
+block of bamboo|bamboo block
+block of resin|resin block
+golden pickaxe|gold pickaxe
+golden axe|gold axe
+golden shovel|gold shovel
+golden helmet|gold helmet
+golden chestplate|gold chestplate
+golden leggings|gold leggings
+golden boots|gold boots
+golden apple|gold apple|gapple
+enchanted golden apple|enchanted apple|god apple
+music disc|disc|discs|record|records|pigstep|otherside|lava chicken|flurry|relic|precipice
+potion|potion of healing|healing potion|potion of strength|strength potion|potion of swiftness|speed potion|potion of invisibility|invisibility potion|potion of fire resistance|fire resistance potion|potion of night vision|night vision potion|potion of water breathing|water breathing potion|potion of regeneration|regeneration potion|potion of poison|poison potion|potion of weakness|weakness potion|potion of slowness|potion of harming|potion of leaping|potion of slow falling|slow falling potion|potion of the turtle master|potion of freezing|freezing potion|water bottle|awkward potion
+splash potion|splash potion of freezing
+lingering potion|lingering potion of freezing
+tipped arrow|arrow of poison|arrow of freezing|arrow of harming|arrow of slowness
+bottle o' enchanting|xp bottle|experience bottle|bottle of enchanting
+eye of ender|ender eye
+end portal|portal frame
+player head|mob head|skull|skulls|heads
+wither skeleton skull|wither skull
+redstone|redstone wire
+minecart with tnt|tnt minecart
+minecart with chest|chest minecart
+minecart with hopper|hopper minecart
+minecart with furnace|furnace minecart
+bamboo raft|raft
+armor|iron armor|gold armor|golden armor|netherite armor|leather armor|chainmail|chainmail armor|chain armor|copper armor
+leather cap|leather helmet
+leather tunic|leather chestplate
+leather pants|leather leggings
+turtle shell|turtle helmet
+turtle scute|scute
+smithing template|armor trim|armour trim|netherite upgrade|upgrade template|sentry armor trim|dune armor trim|coast armor trim|wild armor trim|ward armor trim|eye armor trim|vex armor trim|tide armor trim|snout armor trim|rib armor trim|spire armor trim|wayfinder armor trim|shaper armor trim|silence armor trim|raiser armor trim|host armor trim|flow armor trim|bolt armor trim
+banner pattern|creeper charge banner pattern|skull charge banner pattern|flower charge banner pattern|thing banner pattern|snout banner pattern|flow banner pattern|guster banner pattern
+raw beef|beef
+porkchop|pork|pork chop
+raw chicken|chicken
+raw mutton|mutton
+raw cod|cod|fish
+raw salmon|salmon
+mushroom stew|soup|stew
+honey bottle|honey
+sweet berries|sweet berry|sweet berry bush
+glow berries|glow berry|cave vines
+flower|rose
+brown mushroom block|mushroom block
+crimson nylium|nylium
+nether quartz ore|quartz ore
+nether bricks|nether brick
+resin bricks|resin brick
+dragon's breath|dragon breath
+slimeball|slime ball
+dead brain coral|dead coral
+waxed block of copper|waxed copper
+resin clump|resin
+sulfur|sulphur
+open eyeblossom|eyeblossom|eye blossom
+pale oak log|pale oak
+pale moss block|pale moss
+poplar log|poplar
+cobblestone wall|wall|walls|stone wall
+cauldron|water cauldron|lava cauldron|powder snow cauldron
+cake|cake with candle|candle cake
+flower pot|potted plant|potted flower|plant pot
+seagrass|tall seagrass|sea grass
+bamboo|bamboo shoot
+cocoa beans|cocoa
+light|light block
+jigsaw block|jigsaw
+dirt path|grass path|path block
+cobweb|spider web|web
+lily pad|lilypad|waterlily
+sugar cane|sugarcane
+bookshelf|book shelf
+crafting table|crafting bench
+tnt|dynamite
+chest|double chest|large chest
+jukebox|record player
+note block|noteblock
+campfire|camp fire
+scaffolding|scaffold
+beehive|bee hive|hive
+bee nest|bees nest
+compass|lodestone compass
+lead|leash
+name tag|nametag
+bucket of axolotl|axolotl bucket
+bucket of tadpole|tadpole bucket
+oak door|wooden door
+jack o lantern|lit pumpkin
+totem of undying|totem of the undying
+enchanting table|enchant table
+ender pearl|enderpearl|pearl
+nether star|netherstar
+elytra|elytras|wings
+
+[drop]
+# "Sulphur" was an old name for gunpowder. Since Chaos Cubed (June 2026) sulfur is a block of its own, so the
+# British spelling now goes to that (see [add]).
+gunpowder|sulphur
+# The same block twice: the hand-written "diamond block" and the data's "Block of Diamond" (and iron, gold, emerald).
+Block of Diamond
+Block of Iron
+Block of Gold
+Block of Emerald
+
+[show]

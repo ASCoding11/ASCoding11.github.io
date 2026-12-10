@@ -1,0 +1,339 @@
+prompt: 40 | Name a landmark in the United States
+# List "landmarks". The answers for this prompt are the hand-written filter (22 names) plus the data's landmarks in
+# the United States (national parks, historic landmarks, skyscrapers, museum ships). The famous sights the data
+# missed are added at the bottom.
+
+[said]
+# Most said first.
+statue of liberty
+golden gate bridge
+mount rushmore
+--- 3
+grand canyon
+white house
+empire state building
+hollywood sign
+niagara falls
+times square
+washington monument
+--- 10
+lincoln memorial
+space needle
+gateway arch
+central park
+yellowstone
+brooklyn bridge
+hoover dam
+alcatraz
+liberty bell
+old faithful
+walt disney world
+disneyland
+las vegas strip
+pearl harbor
+united states capitol
+one world trade center
+willis tower
+yosemite national park
+world trade center
+pentagon
+--- 30
+# Past here an answer scores 70. After these lines the list's own said lines carry on (those in the United States).
+independence hall
+alamo mission
+mount st helens
+kennedy space center
+smithsonian institution
+national mall
+ellis island
+rockefeller center
+chrysler building
+hollywood walk of fame
+navy pier
+french quarter
+bourbon street
+santa monica pier
+lombard street
+fishermans wharf
+pike place market
+lake tahoe
+crater lake
+mount hood
+redwood national park
+sequoia national park
+grand teton national park
+glacier national park
+arches national park
+bryce canyon national park
+great smoky mountains national park
+badlands national park
+crazy horse memorial
+universal studios
+epcot
+cinderella castle
+fountains of bellagio
+sphere
+stone mountain
+churchill downs
+indianapolis motor speedway
+superdome
+diamond head
+waikiki beach
+mackinac bridge
+high line
+coney island
+charging bull
+united nations headquarters
+harvard university
+gettysburg
+plymouth rock
+graceland
+
+[lure]
+# The "clever" American picks lots of people reach for.
+area 51
+cloud gate
+mall of america
+route 66
+four corners monument
+half dome
+world's largest ball of twine
+
+[deep]
+
+[gem]
+# The rock tower of Close Encounters, Arizona's light-beam slot canyon, ten Cadillacs nose-down in a Texas field,
+# Stonehenge rebuilt from old cars in Nebraska, the house whose owner never stopped building, the house over a
+# waterfall, the mile-wide hole a meteorite left, and a six-storey elephant on the Jersey shore.
+devils tower
+antelope canyon
+cadillac ranch
+carhenge
+winchester mystery house
+fallingwater
+meteor crater
+lucy the elephant
+
+[add]
+# ======== real American landmarks the list was missing (each joins the whole list)
+# United States
+Disneyland|disneyland park|disneyland california|disney land
+Walt Disney World|disney world|disneyworld|magic kingdom|walt disney world resort|disney
+Cinderella Castle|cinderellas castle|disney castle
+Epcot|spaceship earth|epcot ball|epcot center
+Universal Studios|universal studios hollywood|universal studios florida|universal orlando
+Kennedy Space Center|cape kennedy|nasa kennedy space center|ksc
+Ellis Island
+World Trade Center|twin towers|original world trade center
+Madison Square Garden|msg
+Yankee Stadium
+Fenway Park|fenway|green monster
+Navy Pier
+Cloud Gate|the bean|chicago bean
+Millennium Park
+Lombard Street|crookedest street
+Fisherman's Wharf|pier 39
+Painted Ladies|full house houses
+Santa Monica Pier
+Griffith Observatory|griffith park observatory
+Hollywood Bowl
+Venice Beach|venice boardwalk
+Rodeo Drive
+TCL Chinese Theatre|chinese theatre|graumans chinese theatre|chinese theater|grauman's chinese theater
+Bourbon Street
+Mount Hood|mt hood
+Crater Lake|crater lake national park
+Lake Tahoe|tahoe
+Monument Valley
+Antelope Canyon
+Horseshoe Bend
+Devils Tower|devils tower national monument
+Badlands National Park|badlands
+Crazy Horse Memorial|crazy horse|crazy horse monument
+Mall of America
+Pike Place Market|pike place|pikes place market
+Plymouth Rock
+Freedom Trail
+USS Arizona Memorial|arizona memorial|pearl harbor memorial
+Diamond Head|leahi
+Waikiki Beach|waikiki
+Haleakala|haleakala national park|haleakala crater
+Sequoia National Park|sequoia|general sherman tree|general sherman
+Redwood National Park|redwoods|redwood forest|redwood national and state parks
+Joshua Tree National Park|joshua tree
+Big Sur|bixby bridge|bixby creek bridge
+Route 66|historic route 66|us route 66
+Four Corners Monument|four corners
+Meteor Crater|barringer crater
+Petrified Forest National Park|petrified forest
+White Sands National Park|white sands
+Great Salt Lake
+Bonneville Salt Flats|bonneville
+Mount Whitney|mt whitney
+Mackinac Bridge|mighty mac
+World War II Memorial|national world war ii memorial|wwii memorial|ww2 memorial
+Martin Luther King Jr. Memorial|mlk memorial|martin luther king memorial
+Library of Congress
+National Air and Space Museum|air and space museum|smithsonian air and space museum
+Ford's Theatre|fords theater|ford theatre
+Marine Corps War Memorial|iwo jima memorial|iwo jima statue
+Tomb of the Unknown Soldier|tomb of the unknowns
+Rocky Steps|rocky statue|philadelphia museum of art
+Gettysburg|gettysburg battlefield|gettysburg national military park
+Fort McHenry
+Fort Sumter
+Stone Mountain|stone mountain park
+Beale Street
+Churchill Downs
+Superdome|caesars superdome|louisiana superdome|mercedes benz superdome
+San Antonio River Walk|river walk|riverwalk|san antonio riverwalk
+Johnson Space Center|space center houston|nasa houston|mission control
+Daytona International Speedway|daytona speedway
+South Beach|miami beach|ocean drive
+Seven Mile Bridge|overseas highway
+High Line
+Coney Island|coney island boardwalk
+Charging Bull|wall street bull|bull of wall street
+Museum of Modern Art|moma
+United Nations Headquarters|united nations building|un headquarters|un building|united nations
+Vessel|hudson yards
+Apollo Theater|apollo theatre
+Harvard University|harvard|harvard yard
+Acadia National Park|acadia|cadillac mountain
+Mount Washington|mt washington
+Rock and Roll Hall of Fame|rock hall|rock n roll hall of fame
+Buckingham Fountain
+Field Museum|field museum of natural history
+Art Institute of Chicago|art institute
+Grand Prismatic Spring|grand prismatic
+Delicate Arch
+Lake Powell|glen canyon|glen canyon dam
+Lake Mead
+Fountains of Bellagio|bellagio fountains|bellagio|bellagio fountain
+Welcome to Fabulous Las Vegas sign|las vegas sign|welcome to las vegas sign|vegas sign
+Sphere|las vegas sphere|msg sphere|sphere las vegas
+Fremont Street|fremont street experience
+Area 51
+Half Dome
+El Capitan
+Mount Shasta|mt shasta
+Red Rocks Amphitheatre|red rocks|red rocks amphitheater
+Garden of the Gods
+Rocky Mountain National Park|rocky mountains|the rockies
+Carhenge
+Corn Palace|mitchell corn palace
+Chimney Rock
+Blue Ridge Parkway
+Shenandoah National Park|shenandoah|skyline drive
+Luray Caverns
+Jamestown|jamestown settlement|historic jamestowne
+Wright Brothers National Memorial|wright brothers memorial|kitty hawk
+Outer Banks
+Fort Knox
+Lookout Mountain|rock city
+Dollywood
+Okefenokee Swamp|okefenokee
+Georgia Aquarium
+World of Coca-Cola|world of coke
+Castillo de San Marcos
+Edmund Pettus Bridge
+Jackson Square|st louis cathedral
+Oklahoma City National Memorial|oklahoma city memorial
+Cadillac Ranch
+Big Bend National Park|big bend
+San Jacinto Monument
+Astrodome|houston astrodome
+Cathedral Rock|sedona|red rocks of sedona
+Havasu Falls|havasupai falls
+The Wave|wave arizona|coyote buttes
+Canyon de Chelly|canyon de chelly national monument|spider rock
+Saguaro National Park|saguaro
+Canyonlands National Park|canyonlands
+Capitol Reef National Park|capitol reef
+Golden Spike National Historical Park|golden spike|promontory summit
+Craters of the Moon|craters of the moon national monument
+Shoshone Falls
+Little Bighorn Battlefield|little bighorn|little big horn
+Jackson Hole
+Theodore Roosevelt National Park
+Wind Cave National Park|wind cave
+Split Rock Lighthouse
+Lambeau Field
+Pictured Rocks|pictured rocks national lakeshore
+Sleeping Bear Dunes|sleeping bear dunes national lakeshore
+Soldier Field
+Cedar Point
+Valley Forge
+LOVE Park|love statue|love sculpture
+Atlantic City Boardwalk|atlantic city
+Lucy the Elephant
+West Point|united states military academy
+Montauk Point Lighthouse|montauk lighthouse|montauk point
+Mystic Seaport
+Old Man of the Mountain
+Portland Head Light|portland head lighthouse
+Mendenhall Glacier
+Kenai Fjords National Park|kenai fjords
+Na Pali Coast|napali coast
+Waimea Canyon
+Road to Hana|hana highway
+Dole Plantation
+Gum Wall|seattle gum wall
+Museum of Pop Culture|mopop|experience music project
+Grand Coulee Dam
+Snoqualmie Falls
+Haystack Rock|cannon beach
+Columbia River Gorge
+Muir Woods|muir woods national monument
+Kings Canyon National Park|kings canyon
+Badwater Basin
+Getty Center|the getty|getty museum
+La Brea Tar Pits|la brea|tar pits
+Dodger Stadium
+San Diego Zoo
+Winchester Mystery House|winchester house
+Stanford University|stanford
+Apple Park|apple headquarters
+Red Rock Canyon
+Valley of Fire|valley of fire state park
+Franklin Delano Roosevelt Memorial|fdr memorial
+Korean War Veterans Memorial|korean war memorial
+Lincoln Memorial Reflecting Pool|reflecting pool
+National Museum of Natural History|smithsonian natural history museum
+National Gallery of Art
+Kennedy Center|john f kennedy center for the performing arts
+Watergate|watergate complex|watergate hotel
+Union Station|washington union station
+National Zoo|smithsonian national zoo
+World's Largest Ball of Twine|largest ball of twine|biggest ball of twine|ball of twine
+# ======== answers the list has that are in the United States but were not marked for this prompt
+uss arizona
+uss texas
+uss north carolina
+uss utah
+
+# ======== data answers named in the sections above (a line here lets a said, lure or gem line name them)
+united states capitol
+one world trade center
+willis tower
+yosemite national park
+pentagon
+independence hall
+alamo mission
+mount st helens
+smithsonian institution
+national mall
+rockefeller center
+chrysler building
+hollywood walk of fame
+french quarter
+grand teton national park
+glacier national park
+arches national park
+bryce canyon national park
+great smoky mountains national park
+indianapolis motor speedway
+graceland
+fallingwater
+
+[drop]

@@ -1,5 +1,284 @@
 list: mythgods
+# Curated answers for the list "mythgods" (bank file l-mythgods.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   241 | Name a god or goddess from mythology
+#   242 | Name a Greek god or goddess (its own file, l-mythgods@242.txt)
+# The data is strong on Greek, Roman and Norse gods and on obscure ones, but missed many famous gods of Egypt,
+# Mesopotamia, India, China, Japan, Mesoamerica, the Andes, West Africa, the Celts and the Slavs: those are added
+# below, one sub-group at a time. Data lines that are not gods of a mythology (the God of the living religions,
+# category names such as "Solar deity", and scraps like "Rubber duck") are dropped.
+# Then: node tools/curate.js check mythgods
+
+[said]
+# Most said first: the Olympians and the Marvel Norse gods, then the Roman names and the famous Egyptians.
+zeus
+poseidon
+athena
+--- 3
+hades
+thor
+apollo
+aphrodite
+odin
+loki
+ares
+--- 10
+hermes
+artemis
+hera
+anubis
+ra
+dionysus
+persephone
+hephaestus
+demeter
+eros
+kronos
+jupiter
+mars
+venus
+neptune
+mercury
+osiris
+isis
+horus
+gaia
+--- 30
+# Past here an answer scores 70: gods most people know, but few say first.
+hestia
+pluto
+nike
+pan
+atlas
+prometheus
+freya
+set
+bastet
+thoth
+shiva
+vishnu
+ganesha
+brahma
+heimdall
+hel
+quetzalcoatl
+maui
+minerva
+diana
+juno
+vulcan
+bacchus
+hercules
+hecate
+nyx
+chaos
+helios
+selene
+uranus
+rhea
+nemesis
+hypnos
+thanatos
+morpheus
+iris
+tyr
+frigg
+baldur
+krishna
+kali
+lakshmi
+hanuman
+amaterasu
+janus
+saturn
+ceres
+the muses
+eos
+tyche
+pele
+anansi
+sekhmet
+hathor
+amun
+sobek
+
+[lure]
+# The "clever" corners of mythology that lots of people reach for.
+susanoo
+raijin
+huitzilopochtli
+tlaloc
+morrigan
+coyote
+
+[gem]
+# Real gods a few players will know: the Slavic thunder god, the Chinese Monkey King, the Mesopotamian dragon-slayer
+# king of the gods, the Egyptian goddess of truth with her feather, the Aztec smoking-mirror god, the Yoruba thunder
+# god, the horned Celtic lord of animals, and the Inca creator.
+perun
+sun wukong
+marduk
+maat
+tezcatlipoca
+shango
+cernunnos
+viracocha
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Æsir|Aesir
+# Egypt.
+Maat|ma'at|maet
+Nephthys
+Khonsu
+Aten|aton
+Atum
+Apep|apophis
+Khnum
+Hapi
+Taweret
+Bes
+Neith
+Nekhbet
+Montu
+# Mesopotamia and the Levant.
+Marduk
+Enlil
+Enki|ea
+Shamash|utu
+Sin the moon god|nanna the moon god
+Dagon
+Moloch|molech
+# Norse.
+Sif
+Aegir
+Mani the moon god|mani
+Norns
+Fenrir
+# Slavic, Baltic and Finnish.
+Perun
+Veles|volos
+Svarog
+Dazhbog|dazbog
+Mokosh
+Ukko
+Perkunas
+# India.
+Durga
+Parvati
+Saraswati
+Rama|lord rama
+Surya
+Agni
+Vayu
+Varuna
+Yama
+Kartikeya|murugan|skanda
+Ganga
+Hanuman|lord hanuman
+# China.
+Sun Wukong|monkey king|the monkey king
+Jade Emperor
+Guan Yu|guan gong|guandi
+Nuwa|nu wa
+Fuxi|fu xi
+Pangu|pan gu
+Chang'e|chang e|change the moon goddess
+# Japan.
+Inari
+Hachiman
+Tsukuyomi|tsukiyomi
+Izanami
+Fujin|fujin the wind god
+Ebisu
+Benzaiten
+# Mesoamerica and the Andes.
+Tezcatlipoca
+Xipe Totec
+Mictlantecuhtli
+Xolotl
+Kukulkan
+Itzamna
+Chaac|chac
+Viracocha
+Inti
+Mama Quilla
+# West Africa and the Caribbean.
+Olorun
+Ogun|ogoun
+Shango|sango|chango
+Oshun|osun
+Yemoja|yemaya
+Eshu|elegua
+Papa Legba|legba
+# Polynesia.
+Tangaroa|tagaloa
+Kanaloa
+Rangi|ranginui
+Papatuanuku
+Tane
+Hina
+# Celtic and Iranian.
+Brigid|brigit|brighid
+Danu
+Cernunnos
+Epona
+Aengus
+Manannan
+Nuada
+Rhiannon
+Cerridwen
+Mithra|mithras
+Anahita
+
+[drop]
+# The God of living faiths is not a god "from mythology", and category names are not gods.
+God
+God the Father
+God in Judaism
+God in Islam
+God in the Baháʼí Faith
+God in Abrahamic religions
+Yahweh
+Jehovah
+Elohim
+El Shaddai
+Yeshu
+Holy Spirit in Christianity
+Holy Spirit in Judaism
+Salvator Mundi
+Unknown God
+Lucifer
+Beelzebub
+Belphegor
+Adrammelech
+Our Lady of Charity
+Mother goddess
+Goddess
+Creator deity
+Solar deity
+Lunar deity
+War deity
+Triple deity
+Hindu deities
+Ancient Egyptian deities
+Greek primordial deities
+Greek water deities
+Celtic deities
+Chthonic deities
+Dying-and-rising god
+Maya death gods
+King of the gods
+National god
+Deities and fairies of fate in Slavic mythology
+Jyotirlinga
+Mahamrityunjaya Mantra
+Bodhisattva
+Nymph
+Giants
+Africa
+Rubber duck
+Heidi
+Lady Justice

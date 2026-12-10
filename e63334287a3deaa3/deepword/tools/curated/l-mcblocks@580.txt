@@ -1,0 +1,107 @@
+prompt: 580 | Name a Minecraft block or item that starts with S
+# List "mcblocks", filter ^s. A line must pass the filter as it is written. The data's old names that start with S
+# ("Spawn Zombie" for the zombie spawn egg, "Scute", "Silver Shulker Box") are real names the game once used, left
+# alone.
+
+[said]
+# What you dig and what you swing, then the first tools and the desert.
+stone
+sand
+sword
+--- 3
+stick
+shovel
+snow
+sandstone
+shield
+saddle
+sticky piston
+--- 10
+soul sand
+slime block
+shulker box
+sugar cane
+shears
+sculk
+stairs
+sign
+sugar
+steak
+seeds
+string
+slab
+sapling
+smoker
+sea lantern
+stone bricks
+snowball
+spear
+scaffolding
+--- 30
+# Past here an answer scores 70.
+spyglass
+sweet berries
+spruce wood
+smithing table
+stonecutter
+soul torch
+spawn egg
+stained glass
+spider eye
+slimeball
+stone sword
+stone pickaxe
+stone axe
+stone shovel
+snow block
+smooth stone
+splash potion
+soul lantern
+soul campfire
+soul soil
+soul fire
+sunflower
+seagrass
+spruce planks
+spruce sapling
+spruce leaves
+spruce door
+stone slab
+stone stairs
+stone button
+stone pressure plate
+sandstone stairs
+sandstone slab
+skeleton skull
+shulker shell
+spectral arrow
+suspicious stew
+structure block
+sulfur
+straw bed
+short grass
+shelf
+stripped oak log
+
+[lure]
+
+[deep]
+
+[gem]
+# The mapmaker's "leave this gap alone" block, the pink flower that hangs from lush cave ceilings, the glowing
+# pickle on the sea floor, the egg dug out of warm ocean ruins, the sand you brush for treasure, the lamp of the
+# Nether's giant fungi, the block that spreads sculk where a mob dies, and the smooth dark stone around a geode.
+structure void
+spore blossom
+sea pickle
+sniffer egg
+suspicious sand
+shroomlight
+sculk catalyst
+smooth basalt
+
+[add]
+
+[drop]
+# One of the list's lures, in here only as "spider web", which is not what the game calls a cobweb.
+cobweb

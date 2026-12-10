@@ -1,0 +1,200 @@
+prompt: 331 | Name an instrument you blow into
+# Wind instruments you blow into with your mouth (or nose, for the nose flute). This prompt's own lines come before
+# the list's. The filter names only 31 and lets in three bellows instruments, so [add] and [drop] fix it.
+
+[said]
+flute
+trumpet
+saxophone
+--- 3
+clarinet
+trombone
+tuba
+recorder
+harmonica
+french horn
+oboe
+--- 10
+bassoon
+piccolo
+whistle
+pan flute
+bugle
+cornet
+euphonium
+sousaphone
+tin whistle
+melodica
+flugelhorn
+slide whistle
+english horn
+bass clarinet
+mellophone
+fife
+shakuhachi
+baritone
+conch
+contrabassoon
+--- 30
+alto horn
+bass saxophone
+bansuri
+dizi
+irish flute
+native american flute
+quena
+hunting horn
+
+[lure]
+bagpipes
+kazoo
+ocarina
+didgeridoo
+vuvuzela
+
+[gem]
+Alphorn
+Shofar
+Serpent
+Sackbut
+Crumhorn
+Duduk
+Ophicleide
+Sheng
+
+[add]
+# Instruments played by blowing that the filter does not name.
+english horn
+serpent
+sheng
+duduk
+bansuri
+shehnai
+crumhorn
+sackbut
+shawm
+contrabassoon
+bass clarinet
+pommer
+fife
+conch
+mellophone
+zurna
+heckelphone
+cornu
+natural trumpet
+sorna
+natural horn
+arghul
+balaban
+sybyzgy
+sopila
+three hole pipe
+eunuch flute
+aztec death whistle
+gralla
+bukkehorn
+trembita
+kuzhal
+erkencho
+koncovka
+pibgorn
+keyed bugle
+wind controller
+bombardon
+pututu
+quray
+karnay
+tulum
+parkapzuk
+tlapitzalli
+rhaita
+zukra
+end blown flute
+flumpet
+saxotromba
+vessel flute
+supelka
+sringa
+gaita
+shvi
+baritone
+alto horn
+wagner tuba
+cimbasso
+ophicleide
+post horn
+hunting horn
+alphorn
+shofar
+lur
+carnyx
+kudu horn
+dung chen
+didjeribone
+superbone
+soprano trombone
+jazzophone
+bass saxophone
+sopranino saxophone
+contrabass saxophone
+contrabass flute
+contrabass clarinet
+basset horn
+chalumeau
+oboe d'amore
+bass oboe
+sarrusophone
+tarogato
+dulcian
+rackett
+cornamuse
+bombarde
+suona
+hichiriki
+piri
+nadaswaram
+mizmar
+pungi
+hulusi
+khaen
+sho
+dizi
+xiao
+ryuteki
+daegeum
+ney
+kaval
+quena
+native american flute
+irish flute
+fujara
+tonette
+flageolet
+nose flute
+jug
+bird whistle
+samba whistle
+zampogna
+gaida
+dudelsack
+launeddas
+aulos
+sopilka
+txistu
+alboka
+dulzaina
+tenora
+galoubet
+mijwiz
+saxhorn
+sudrophone
+kuhlohorn
+comb and paper
+musical leaf
+
+[drop]
+# You squeeze bellows on an accordion or concertina, and an organ is fed by bellows or a fan: nobody blows into them.
+accordion
+concertina
+organ

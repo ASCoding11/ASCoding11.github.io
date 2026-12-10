@@ -2,29 +2,140 @@ list: spiders
 # Curated answers for the list "spiders" (bank file l-spiders.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   435 | Name a spider, scorpion or other eight-legged creature
-# One answer per line, in any spelling the list accepts (node tools/curate.js show spiders prints them).
+# Spiders, scorpions, ticks, mites and their kin, all with eight legs. The question says "other eight-legged
+# creature", so the octopus (eight arms, often called legs), the tardigrade (four pairs of stubby legs) and the
+# sea spider (eight long legs, not a true spider) are let in too.
 # Then: node tools/curate.js check spiders
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Tarantula, black widow and scorpion are almost everyone's first three; then the house and garden spiders and the
+# tick.
+tarantula
+black widow
+scorpion
+--- 3
+daddy longlegs
+tick
+wolf spider
+jumping spider
+brown recluse
+house spider
+garden spider
+--- 10
+spider
+mite
+huntsman
+funnel web spider
+redback
+trapdoor spider
+orb weaver
+banana spider
+crab spider
+cellar spider
+giant house spider
+fishing spider
+hobo spider
+wandering spider
+emperor scorpion
+dust mite
+deer tick
+brown widow
+false widow
+zebra spider
+--- 30
+chigger
+bark scorpion
+spider mite
+money spider
+cross spider
+wasp spider
+lynx spider
+nursery web spider
+sac spider
+spitting spider
+dog tick
+lone star tick
+american dog tick
+red knee tarantula
+chilean rose tarantula
+pink toe tarantula
+cobalt blue tarantula
+mouse spider
+white tailed spider
+black house spider
+katipo
+st andrews cross spider
+ear mite
+red velvet mite
+clover mite
+whip spider
+woodlouse spider
+grass spiders
+cobweb spider
+varroa mite
+scabies mite
+fat tailed scorpion
+red widow
+brown dog tick
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The clever picks a class reaches for: the octopus, the spider that dances in colour, the biggest spider, the
+# camel spider of soldiers' tales, the scorpion that smells of vinegar, the deadliest scorpion, the tiny
+# tail-less scorpion in old books, and the spider that lives under water in a bubble.
+octopus
+peacock spider
+goliath birdeater
+camel spider
+vinegaroon
+deathstalker
+pseudoscorpion
+diving bell spider
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The microscopic "water bear" on eight stubby legs, the sea spider with its gut in its legs, the spider that
+# fishes for moths with a sticky ball on a line, the spider that throws a net held in its front legs, the spider
+# with the toughest silk known, the spider whose back is a smiley face, the spider that looks like a bird
+# dropping, and the pirate spider that hunts other spiders.
+tardigrade
+sea spider
+bolas spider
+net casting spider
+darwins bark spider
+happy face spider
+bird dropping spider
+pirate spider
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Eight-legged creatures and plain names the list was missing.
+Octopus|octopuses|octopi
+Tardigrade|tardigrades|water bear|water bears|moss piglet
+Sea spider|sea spiders|pycnogonid
+Varroa mite|varroa
+Scabies mite|itch mite
+Mirror spider|sequined spider
+Happy face spider|happyface spider
+Bird dropping spider|bird dung spider
+Assassin spider|pelican spider
+Brown dog tick
+tangle web spider|cobweb spider|cobweb weaver|comb footed spider
+Portia spider|portia
+Vegetarian jumping spider|bagheera kiplingi
+fattail scorpion|fat tailed scorpion
+camel spider|solifuge|solifugid
+whip spider|amblypygid
+grass spiders|grass spider
+Ant mimic spider|ant mimicking spider
+Castor bean tick|sheep tick
+Bird mite|chicken mite|red poultry mite
+chigger|red bug
+Water mite
+Gall mite
+Tasmanian cave spider
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Not a creature name.
+salepurgu
 
 [show]
-# A better name to show for an answer: answer|Shown Name

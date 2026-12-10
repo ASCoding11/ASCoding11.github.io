@@ -1,6 +1,235 @@
 list: fish
+# Curated answers for the list "fish" (bank file l-fish.js), in our own words. How this file works is at the top of
+# tools/curate.js. Prompts that use the list:
+#   494 | Name a fish
+#   495 | Name a fish whose name ends in "fish"   (its own file, l-fish@495.txt)
+# The data already has over ten thousand species, so this file ranks what people say, adds the plain names it
+# missed, and takes many local market names off the wrong fish (prompts.js hung weakfish on the salmon, needlefish
+# on the swordfish, John Dory's cousins on the surgeonfish, croakers on the catfish and so on). Sharks, rays,
+# eels, seahorses, lampreys and hagfish are fish; whales, jellyfish, starfish and shellfish are not.
+# Then: node tools/curate.js check fish
+
+[said]
+# Shark, salmon and tuna come first; then the pet-shop fish, the dinner plate, and the coral reef from the films.
+shark
+salmon
+tuna
+--- 3
+goldfish
+clownfish
+trout
+catfish
+swordfish
+bass
+cod
+--- 10
+piranha
+stingray
+eel
+pufferfish
+seahorse
+carp
+koi
+great white shark
+herring
+sardine
+anchovy
+mackerel
+guppy
+betta
+tilapia
+halibut
+perch
+pike
+haddock
+angelfish
+--- 30
+barracuda
+flounder
+marlin
+snapper
+hammerhead shark
+whale shark
+blue tang
+mahi mahi
+minnow
+rainbow trout
+sailfish
+grouper
+sunfish
+anglerfish
+flying fish
+sturgeon
+bluegill
+lionfish
+tiger shark
+sole
+plaice
+pollock
+sea bass
+walleye
+crappie
+largemouth bass
+striped bass
+mullet
+monkfish
+manta ray
+electric eel
+moray eel
+neon tetra
+molly
+platy
+swordtail
+zebrafish
+gourami
+cichlid
+oscar
+discus
+pleco
+goby
+wrasse
+parrotfish
+triggerfish
+butterflyfish
+damselfish
+stonefish
+boxfish
+remora
+wahoo
+tarpon
+bonefish
+arowana
+char
+grayling
+whitefish
+smelt
+shad
+skate
+dogfish
+bull shark
+mako shark
+nurse shark
+blue shark
+basking shark
+lemon shark
+john dory
+hake
+whiting
+turbot
+dover sole
+yellowfin tuna
+bluefin tuna
+albacore
+skipjack
+kingfish
+bream
+roach
+tench
+gar
+sawfish
+pacu
+snakehead
+lamprey
+muskie
+northern pike
+yellow perch
+sockeye salmon
+coho salmon
+chinook salmon
+pink salmon
+lake trout
+brook trout
+sprat
+pilchard
+whitebait
+mudskipper
+archerfish
+
+[lure]
+# The clever picks a class reaches for: the blob of the deep, the "living fossil", the sea serpent ribbon, the
+# fish that walks on land, the fish that breathes air, the slime eel, the see-through-headed deep fish, and the
+# toothy deep-sea monster.
+blobfish
+coelacanth
+oarfish
+lungfish
+hagfish
+barreleye
+fangtooth
+viperfish
+
+[gem]
+# The little fish with a mouth that opens like a flower to fight, the reef fish with bright red lips that walks on
+# its fins, the Tasmanian fish that walks with hands, the fish that sees above and below the water at once, the
+# vampire fish of Venezuela with two long fangs, the fish with human-looking teeth, the fish that buries itself
+# and looks straight up, and the frogfish in swirls of colour found in 2008.
+sarcastic fringehead
+red lipped batfish
+handfish
+four eyed fish
+payara
+sheepshead
+stargazer
+psychedelic frogfish
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Blue rock whiting
 Ground mullet
+# The names the drops below took off the wrong fish, given to the right one (or a new answer for it).
+needlefish|northern needlefish|atlantic needlefish|agujon|green gar|harvest pike
+horse mackerel|atlantic horse mackerel|european horse mackerel|japanese horse mackerel|common scad
+weakfish|southern weakfish|green weakfish|jamaica weakfish|jamaican weakfish
+Rainbow runner
+wrasse|bluehead wrasse|two tone wrasse|bluntheaded wrasse
+porgy|black porgy|dark finned black porgy
+chimaera|chimera|ghost shark|ghostshark|australian ghostshark|australian ghost shark|plough nose chimaera
+Flying gurnard
+beluga sturgeon|great sturgeon|giant sturgeon|european sturgeon
+Pink snapper
+Atlantic spadefish|spadefish
+
+[drop]
+# Spellings prompts.js hung on the wrong fish (each let a different fish in under an everyday name).
+salmon|rainbow runner|striped fish|tabio|jamaica weakfish|jamaican weakfish|mongolar drummer|southern weakfish|bangamarymother|green weakfish|rockhead bashaw|barbel drum|petota
+swordfish|agujon|green gar|harvest pike|northern needlefish|atlantic needlefish
+eel|congo
+herring|protestant|split|herron|melker|mattie
+sardine|atlantic anchoveta|bocon|tarpon fry|toothless anchovy|whalebone anchovy
+catfish|brown large eyed croaker|reef croaker|barbu threadfin|sevenfingered threadfin|chinese nose
+moray eel|double tooth soldierfish
+surgeonfish|cape dory|new zealand dory|american john dory|buckler dory|john dorgy|sailfin dory|silver john dory|silvery john dory|cape john dory
+turbot|sargassum triggerfish|sargussum triggerfish
+pollock|atlantic horse mackerel|common scad|european horse mackerel|western horse mackerel|japanese horse mackerel
+whiting|sand tilefish|law croaker
+grouper|gorean snapper|pink snapper
+snapper|silk|godbless
+bream|satin
+flounder|butt
+parrotfish|two tone wrasse|bluehead wrasse|bluntheaded wrasse|island hogfish
+perch|black porgy|dark finned black porgy|goldsilk bream|goldsilk seabream|grey fin sea bream|pickey bream
+blue catfish|northern wolffish|arctic wolffish|blue sea cat|jelly cat|jelly wolffish|rock turbot
+whitefish|australian ghostshark|ghost shark|elephant shark|reperepe|australian ghost shark|plough nose chimaera|zebra tilefish
+bluefish|elf|bass seachub|brassy chub|brassy drummer|brassy rudderfish|golden chub|large tailed drummer|long finned drummer
+pompano|estuary catfish|south australian catfish
+cowfish|shellfish
+batfish|flying gurnard
+bass|white salmon
+# The spadefish is a reef fish of its own, not the paddlefish.
+paddlefish|spadefish
+beluga|european sturgeon|giant sturgeon|great sturgeon
+# Plain words the data took as fish names that a player would only type as a joke.
+smilers
+twister
+three spined stickleback|doctor
+yellowtail snapper|cola
+african arowana|no name
+puddingwife wrasse|lawyer
+brown moray eel|greek
+tomtate|seize
+tomtate|caesar
+black triggerfish|niger head
+
+[show]

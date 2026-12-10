@@ -2,31 +2,132 @@ list: amphibians
 # Curated answers for the list "amphibians" (bank file l-amphibians.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   72 | Name an amphibian
-# One answer per line, in any spelling the list accepts (node tools/curate.js show amphibians prints them).
+# The data already has nearly four thousand species, so this file ranks what people really say, adds the plain
+# words and nicknames it missed, and takes off a few spellings hung on the wrong animal.
 # Then: node tools/curate.js check amphibians
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Frog and toad are nearly everyone's answer; then the salamander, the newt and the axolotl, then the pet-shop
+# and nature-film frogs.
+frog
+toad
+salamander
+--- 3
+newt
+axolotl
+tree frog
+bullfrog
+poison dart frog
+red eyed tree frog
+tadpole
+--- 10
+cane toad
+tiger salamander
+fire salamander
+spotted salamander
+leopard frog
+african clawed frog
+green tree frog
+common frog
+horned frog
+fire bellied toad
+great crested newt
+golden poison frog
+pixie frog
+wood frog
+spring peeper
+american toad
+common toad
+eastern newt
+red eft
+giant salamander
+--- 30
+japanese giant salamander
+mudpuppy
+siren
+spadefoot toad
+natterjack toad
+coqui
+whites tree frog
+gray tree frog
+cuban tree frog
+african dwarf frog
+tomato frog
+flying frog
+blue poison dart frog
+strawberry poison frog
+marsh frog
+edible frog
+green frog
+smooth newt
+california newt
+rough skinned newt
+marbled salamander
+mole salamander
+cave salamander
+waterdog
+amphiuma
+surinam toad
+midwife toad
+golden toad
+colorado river toad
+froglet
+toadlet
+chorus frog
+pickerel frog
+american green tree frog
+european tree frog
+pacific tree frog
+corroboree frog
+mossy frog
+waxy monkey frog
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The clever picks: the worm-like legless ones, the snot otter, the cave olm, the see-through frog, the biggest
+# frog, the squeaking desert blob, and the Pac-Man.
+caecilian
+hellbender
+olm
+glass frog
+goliath frog
+desert rain frog
+pacman frog
+purple frog
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
-
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# The frog that breaks its own toe bones to make claws, the Australian frog that raised its young in its stomach,
+# the Chilean frog whose father carries the tadpoles in his throat, the round burrowing frog that digs head
+# first, the little frog whose mating call has a "chuck", the Bolivian frog that waited ten years alone for a
+# mate, the crocodile-skinned newt of Asia, and the long-nosed frog of New Guinea found in 2008.
+hairy frog
+gastric brooding frog
+darwins frog
+turtle frog
+tungara frog
+sehuencas water frog
+crocodile newt
+pinocchio frog
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Scott Bar salamander|Scottbar salamander
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Plain words and nicknames the list was missing.
+mudpuppy|mud puppy|mud puppies
+red eft|eft
+tadpole|polliwog|pollywog|tadpoles
+amphiuma|congo eel
+Budgett's frog|budgetts frog|budgett frog|budgets frog
+Mantella|mantellas
+Paradoxical frog|shrinking frog
+Pebble toad
+Lake Titicaca frog|titicaca water frog|lake titicaca water frog|titicaca frog
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Spellings hung on the wrong animal: the golden bell frog is not the green frog, the Japanese salamanders are not
+# the spotted salamander, the Titicaca frog is its own species, and a "horned toad" is a lizard.
+green frog|golden bell frog|green bell frog
+spotted salamander|japanese salamander|sagami salamander
+crawfords water frog|titicaca water frog
+long nosed horned frog|horned toad
 
 [show]
-# A better name to show for an answer: answer|Shown Name

@@ -1,0 +1,51 @@
+prompt: 253 | Name a board game that starts with C
+# List "boardgames", filter ^c. Around 120 games pass, from the family shelf to hobby boxes. The ranking is this
+# prompt's own: with only C names left, Cranium and Codenames move up.
+
+[said]
+# Most said first: the three everyone has, then the kids' classics, then party and hobby games.
+chess
+checkers
+clue
+--- 3
+candy land
+connect four
+chutes and ladders
+catan
+chinese checkers
+cranium
+cards against humanity
+--- 10
+codenames
+carcassonne
+cribbage
+catch phrase
+cootie
+crocodile dentist
+concentration
+coup
+cascadia
+camel up
+careers
+chinese chess
+
+[lure]
+
+[deep]
+# Nothing to write: Cash Flow, Crossbows and Catapults and the rest are deep because no said line names them.
+
+[gem]
+# The Canadian flicking board, the South Asian one, the dice game of pushing your luck, the train robbery, the
+# submarine team game, the alien powers classic, the map-drawing game and the French vineyard dice game.
+crokinole
+carrom
+can't stop
+colt express
+captain sonar
+cosmic encounter
+cartographers
+castles of burgundy
+
+[add]
+
+[drop]

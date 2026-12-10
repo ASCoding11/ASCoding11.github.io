@@ -1,0 +1,170 @@
+prompt: 574 | Name a Pokémon that starts with M
+# List "pokemon", filter ^m. Every species whose English name starts with M is here (80 of them, counted against
+# the full Pokedex). A line must pass the filter as it is written.
+# The list takes "mega charizard" as a way of saying Charizard, so the filter would let every Pokemon with a Mega
+# form in under M. A Mega is a form, not a Pokemon that starts with M: all of those are dropped below. Japanese
+# names that start with M (Metamon for Ditto) are real names, left alone, and they pay 70.
+
+[said]
+# The two most famous legends and Team Rocket's cat, then the fish, the ghost in the Pikachu costume and Kanto.
+mewtwo
+mew
+meowth
+--- 3
+magikarp
+mimikyu
+mudkip
+machamp
+moltres
+metapod
+munchlax
+--- 10
+mr mime
+magnemite
+marowak
+mareep
+marill
+magmar
+muk
+mankey
+machop
+metagross
+meganium
+miraidon
+meowscarada
+milotic
+mawile
+miltank
+mamoswine
+magnezone
+magmortar
+manaphy
+--- 30
+# Past here an answer scores 70.
+minun
+morpeko
+misdreavus
+murkrow
+minccino
+meloetta
+marshadow
+meltan
+melmetal
+magearna
+maushold
+machoke
+magneton
+marshtomp
+mime jr
+monferno
+mismagius
+manectric
+medicham
+mightyena
+magby
+makuhita
+munna
+mantine
+mesprit
+mudsdale
+mudbray
+metang
+
+[lure]
+
+[deep]
+
+[gem]
+# The squid that fights upside down, the meteor that cracks open, the vulture in a bone skirt, the snail the Pokedex
+# says is hotter than the sun, the dancing cactus, the tap-dancing ice clown, the glowing mushroom and the dream eater.
+malamar
+minior
+mandibuzz
+magcargo
+maractus
+mr rime
+morelull
+musharna
+
+[add]
+
+[drop]
+# In only as "mega ...": a form of a Pokemon whose name does not start with M.
+charizard
+gengar
+gyarados
+dragonite
+lucario
+greninja
+rayquaza
+venusaur
+blastoise
+beedrill
+pidgeot
+raichu
+alakazam
+victreebel
+slowbro
+kangaskhan
+starmie
+pinsir
+aerodactyl
+feraligatr
+ampharos
+scizor
+heracross
+steelix
+houndoom
+tyranitar
+sceptile
+blaziken
+swampert
+gardevoir
+gallade
+absol
+salamence
+latias
+latios
+aggron
+sableye
+altaria
+garchomp
+darkrai
+lopunny
+emboar
+chandelure
+delphox
+zygarde
+falinks
+staraptor
+heatran
+chimecho
+abomasnow
+diancie
+skarmory
+froslass
+sharpedo
+camerupt
+glalie
+yanmega
+banette
+zeraora
+audino
+scrafty
+pyroar
+hawlucha
+excadrill
+scolipede
+eelektross
+golurk
+dragalge
+golisopod
+drampa
+tatsugiri
+chesnaught
+crabominable
+barbaracle
+floette
+scovillain
+glimmora
+baxcalibur

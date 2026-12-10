@@ -1,0 +1,485 @@
+list: ab_theorems
+# Curated answers for the list "ab_theorems" (bank file l-ab_theorems.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   853 | Name a theorem in maths
+# The list already had 690 names. This file ranks the ones people actually give (school geometry and calculus
+# first, then the famous university ones), marks the hand-written specialist theorems as deep so they do not sink to
+# 70, adds well-known theorems, lemmas and named rules the data missed, merges doubles (the same theorem under two
+# names) and drops entries that are a method, an empirical law, an open problem or a rule of logic, not a theorem.
+# The hand-written list let in proven theorems from physics, computing and economics, so those stay and grow too.
+# Unproven conjectures (Goldbach, Riemann, Collatz) are not theorems and stay out.
+# Then: node tools/curate.js check ab_theorems
+
+[said]
+# Most said first: the one everybody knows, then the famous-name ones, then what a calculus course drills.
+pythagorean
+fermat's last theorem
+fundamental theorem of calculus
+--- 3
+binomial
+bayes
+fundamental theorem of algebra
+mean value
+central limit
+l'hopital's rule
+intermediate value
+--- 10
+fundamental theorem of arithmetic
+squeeze
+rolle's
+taylor's
+euler's
+green's
+stokes'
+divergence
+chinese remainder
+fermat's little
+prime number
+pigeonhole
+thales's
+de moivre's
+law of large numbers
+euclid's
+factor theorem
+polynomial remainder theorem
+law of sines
+law of cosines
+--- 30
+# Past here an answer scores 70: theorems a maths student has met, but few people say first.
+triangle inequality
+chain rule
+sum of angles of a triangle
+exterior angle theorem
+midpoint theorem
+angle bisector
+inscribed angle
+heron's formula
+pick's
+ptolemy's
+cauchy-schwarz
+bell's
+lagrange's
+cauchy's
+bezout's
+ramsey's
+brouwer fixed point
+jordan curve
+cayley-hamilton
+rank-nullity
+spectral
+bolzano-weierstrass
+heine-borel
+extreme value theorem
+rational root theorem
+de morgan's laws
+euler's formula
+euler's identity
+pons asinorum
+intersecting chords theorem
+cramer's rule
+residue
+liouville's
+fubini's
+arrow's impossibility
+nyquist
+shannon's
+no-cloning
+sylow
+implicit function theorem
+inverse function theorem
+master theorem
+cantor's theorem
+cantor's diagonal argument
+multinomial theorem
+parallel axis theorem
+minimax theorem
+euler's polyhedron formula
+side-angle-side
+side-side-side
+product rule
+quotient rule
+alternate segment theorem
+vertical angles theorem
+cyclic quadrilateral theorem
+zorn's lemma
+halting problem theorem
+pumping lemma
+inclusion-exclusion principle
+thevenin's theorem
+work-energy theorem
+vieta's formulas
+pythagorean trigonometric identity
+hinge theorem
+geometric mean theorem
+tangent-secant theorem
+gradient theorem
+abel-ruffini theorem
+cauchy's integral
+classification of finite simple groups
+max-flow min-cut theorem
+five color theorem
+kepler conjecture
+stirling's approximation
+chebyshev's inequality
+law of total probability
+isoperimetric inequality
+mean value theorem for integrals
+angle-side-angle
+alternate interior angles theorem
+perpendicular bisector theorem
+
+[lure]
+# The ones with a story or a funny name, which is exactly why lots of people reach for them.
+godel's incompleteness
+four color
+hairy ball
+banach-tarski
+infinite monkey theorem
+ham sandwich
+poincare conjecture
+noether's
+
+[gem]
+# Real theorems with names you do not forget: fair slices of an off-centre pizza, the flag-shaped fact about a
+# point and a rectangle, the theorem that led to a wedding, the butterfly in a circle, Napoleon's triangles, why a
+# flipped racket twists, two opposite points on Earth with the same weather, and the hockey stick in Pascal's
+# triangle.
+pizza theorem
+british flag theorem
+happy ending
+butterfly
+napoleon's
+tennis racket theorem
+borsuk-ulam
+hockey-stick identity
+
+[deep]
+# Hand-written with a middling weight, but only someone who has taken the course would say them.
+ceva's
+menelaus's
+stewart's
+apollonius's
+power of a point
+wilson's
+dirichlet's
+banach fixed point
+kirchhoff's
+coase
+modigliani-miller
+morley's
+van aubel's
+desargues's
+pascal's
+brianchon's
+feuerbach's
+erdos-mordell
+riesz representation
+hahn-banach
+baire category
+open mapping
+closed graph
+radon-nikodym
+monotone convergence
+dominated convergence
+picard's
+riemann mapping
+gauss-bonnet
+poincare-hopf
+
+[add]
+# ---- more spellings for answers the list already has
+pythagorean|pythagoras' theorem|pythagorean theorum|pythagoras theorum|pythagorean rule|a squared plus b squared|a2 b2 c2|pythag|converse of pythagoras
+fermat's last theorem|flt|fermats last|wiles theorem|fermat wiles theorem|fermat last theorem
+godel's incompleteness|godel|goedel|incompleteness theorem|incompleteness theorems|godels theorem|godel incompleteness|first incompleteness theorem|second incompleteness theorem|goedels incompleteness theorem
+four color|four colour theorem|four color map|four colour map theorem|4 color theorem|4 colour theorem|map coloring theorem
+taylor's|taylor series|taylor series theorem|taylor expansion theorem|maclaurin theorem
+binomial|binomial expansion|newtons binomial theorem
+bayes|bayes formula|bayesian theorem
+central limit|central limit theorum|lindeberg levy theorem
+squeeze|two policemen theorem|squeeze principle|two policemen and a drunk
+l'hopital's rule|l'hospital's rule|lhospitals rule|l hospital|hopitals rule|lhopitals theorem
+intermediate value|bolzanos theorem|bolzano theorem
+mean value|lagrange mean value theorem
+divergence|gauss divergence theorem|gauss ostrogradsky theorem|ostrogradsky gauss theorem
+fundamental theorem of arithmetic|unique factorization
+pigeonhole|pigeonhole principle|pigeon hole principle|pigeon hole theorem|dirichlets box principle|box principle|drawer principle|dirichlets drawer principle
+cauchy-schwarz|cauchy schwarz inequality|cauchy schwartz inequality|cauchy bunyakovsky schwarz inequality|cauchy schwartz|schwarz inequality|cbs inequality
+banach-tarski|banach tarski paradox|banach and tarski|banach tarski
+nyquist|nyquist shannon sampling theorem|sampling theorem|nyquist shannon|shannon sampling theorem|whittaker shannon theorem|nyquist sampling theorem
+atiyah-singer|atiyah singer index theorem|index theorem
+fermat's two squares|fermats theorem on sums of two squares|two squares theorem|sum of two squares theorem|fermats christmas theorem|girards theorem on two squares
+dirichlet's|dirichlets theorem on arithmetic progressions|dirichlet prime number theorem
+morley's|morleys trisector theorem|morley trisector theorem|morleys miracle|morley triangle theorem
+erdos-mordell|erdos mordell inequality
+mittag-leffler|mittag lefflers theorem
+picard's|picard theorem|picards little theorem|picards great theorem|little picard theorem|great picard theorem
+poncelet's porism|poncelets closure theorem|poncelet closure theorem|poncelets theorem
+stokes'|generalized stokes theorem|generalised stokes theorem|stokes cartan theorem
+brouwer fixed point|fixed point theorem|fixed-point theorem
+minimax theorem|minimax|von neumanns minimax theorem|min max theorem
+parseval's theorem|parsevals identity|parseval identity|parsevals relation
+thales's|angle in a semicircle|angle in a semicircle theorem|triangle proportionality theorem
+inscribed angle|angle at the centre theorem|central angle theorem|angle at the center theorem|angles in the same segment
+angle bisector|bisector theorem
+heron's formula|heros formula|hero's formula|heron formula
+sum of angles of a triangle|triangle sum theorem|triangle angle sum theorem|angle sum theorem|triangle sum|angles in a triangle|triangle angle sum|180 degrees in a triangle
+pons asinorum|base angles theorem|isosceles triangle theorem|isosceles base angles theorem
+midpoint theorem|triangle midsegment theorem|midsegment theorem|mid point theorem|midline theorem
+geometric mean theorem|altitude theorem|right triangle altitude theorem
+polynomial remainder theorem|remainder theorem|little bezout theorem|bezouts little theorem
+law of sines|sine law|sine formula|law of sine
+law of cosines|cosine law|cosine formula|al kashis theorem|law of cosine
+pythagorean trigonometric identity|pythagorean identity|sin squared plus cos squared|trig identity
+euler's polyhedron formula|eulers polyhedron theorem|polyhedron formula|v minus e plus f|euler characteristic theorem|eulers polyhedral formula
+euler's|euler theorem|totient theorem
+euler's formula|euler formula
+euler's identity|euler identity|e to the i pi
+poincare conjecture|poincare theorem|perelmans theorem|poincare perelman theorem
+infinite monkey theorem|monkey theorem|infinite monkeys theorem|monkeys and typewriters|monkey typewriter theorem
+modularity theorem|taniyama shimura theorem|taniyama shimura weil theorem|taniyama shimura conjecture|taniyama shimura
+schröder–bernstein theorem|cantor bernstein theorem|cantor schroeder bernstein theorem|cantor bernstein schroder theorem|schroeder bernstein theorem
+uniform boundedness principle|banach steinhaus theorem|banach steinhaus
+picard–lindelöf theorem|existence and uniqueness theorem|cauchy lipschitz theorem|picards existence theorem
+gradient theorem|fundamental theorem of line integrals|fundamental theorem for gradients
+feit–thompson theorem|odd order theorem|feit thompson
+classification of finite simple groups|enormous theorem|classification theorem
+robertson–seymour theorem|graph minor theorem|graph minors theorem
+structured program theorem|bohm jacopini theorem|bohm jacopini
+primary decomposition|lasker noether theorem
+tennis racket theorem|intermediate axis theorem|dzhanibekov effect|tennis racquet theorem
+shell theorem|newtons shell theorem
+squared triangular number|nicomachus theorem|nicomachuss theorem
+euclidean division|division algorithm|division theorem
+cantor's diagonal argument|diagonal argument|cantors diagonal|cantors diagonalization|diagonalization argument|cantor diagonal argument
+de morgan's laws|de morgans theorem|de morgans law|demorgans laws|de morgan
+kepler conjecture|hales theorem|kepler theorem
+happy ending|happy ending problem
+hockey-stick identity|hockey stick theorem|christmas stocking theorem|hockey stick identity
+british flag theorem|british flag
+pizza theorem|pizza slice theorem
+ham sandwich|ham sandwich cut|stone tukey theorem
+hairy ball|hairy ball theorum|you cant comb a hairy ball|hairy sphere theorem|coconut theorem
+jordan curve|jordan curve theorum
+noether's|emmy noethers theorem|noether theorem
+arrow's impossibility|arrow impossibility theorem
+no-cloning|no clone theorem|quantum no cloning theorem
+kirchhoff's|kirchhoff theorem
+law of large numbers|weak law of large numbers|strong law of large numbers|bernoullis theorem|law of averages
+chain rule|chain rule theorem
+max-flow min-cut theorem|max flow min cut|maxflow mincut
+abel–ruffini theorem|abel ruffini|abels impossibility theorem|unsolvability of the quintic|insolvability of the quintic
+# ---- school geometry
+Side-angle-side|sas|sas congruence|sas theorem|sas postulate|side angle side theorem|sas similarity
+Side-side-side|sss|sss congruence|sss theorem|sss postulate|side side side theorem|sss similarity
+Angle-side-angle|asa|asa congruence|asa theorem|asa postulate
+Angle-angle-side|aas|aas congruence|aas theorem|saa
+Hypotenuse-leg|hl theorem|hypotenuse leg theorem|rhs congruence|hl congruence|rhs
+AA similarity|angle angle similarity|aa theorem|aa similarity theorem|aaa similarity|angle angle
+Alternate segment theorem|tangent chord theorem|alternate segment|tangent chord angle theorem
+Vertical angles theorem|vertically opposite angles theorem|vertical angle theorem|opposite angles theorem|vertically opposite angles
+Alternate interior angles theorem|alternate angles theorem|alternate interior angle theorem|z angles|alternate exterior angles theorem
+Corresponding angles theorem|corresponding angles postulate|f angles|corresponding angle theorem
+Cyclic quadrilateral theorem|opposite angles of a cyclic quadrilateral|cyclic quadrilateral opposite angles theorem|inscribed quadrilateral theorem
+Perpendicular bisector theorem|perpendicular bisector
+Two tangent theorem|two tangents theorem|hat theorem|equal tangents theorem|tangent segments theorem|ice cream cone theorem
+Tangent radius theorem|tangent perpendicular to radius|radius tangent theorem
+Centroid theorem|median concurrence theorem|two thirds theorem
+Leg theorem|cathetus theorem|euclids theorem on right triangles
+Euler line theorem|euler line
+Nine-point circle theorem|nine point circle|nine point circle theorem|feuerbach circle theorem
+Cavalieri's principle|cavalieris theorem|cavalieri principle|method of indivisibles
+Archimedes' hat-box theorem|hat box theorem|hatbox theorem|archimedes hat box theorem
+Broken chord theorem|archimedes broken chord theorem|theorem of the broken chord
+Girard's theorem|spherical excess theorem|girards formula
+Honeycomb theorem|honeycomb conjecture
+Double bubble theorem|double bubble conjecture
+Circle packing theorem|koebe andreev thurston theorem
+Triangle exterior angle inequality|exterior angle inequality theorem
+Parallelogram diagonals theorem|diagonals of a parallelogram bisect each other
+Equal chords theorem|congruent chords theorem
+Third angle theorem|third angles theorem|no choice theorem
+Same side interior angles theorem|consecutive interior angles theorem|co interior angles theorem|c angles
+Converse of the isosceles triangle theorem|converse base angles theorem
+# ---- algebra and calculus rules with a name
+Vieta's formulas|vietas formulas|vietas theorem|viete theorem|vieta formulas|vietas relations|vieta
+Product rule|leibniz product rule|product rule for derivatives|leibniz rule for products
+Quotient rule|quotient rule for derivatives
+Power rule|power rule for derivatives
+Ratio test|dalemberts ratio test|dalembert criterion
+Root test|cauchys root test|cauchy root test
+Comparison test|direct comparison test
+Fundamental theorem of linear algebra|fundamental theorem of linear maps
+Invertible matrix theorem|inverse matrix theorem
+Fundamental theorem of symmetric polynomials|symmetric polynomial theorem
+Jordan normal form theorem|jordan canonical form|jordan normal form|jordan canonical form theorem
+Eckart-Young theorem|eckart young|eckart young mirsky theorem
+Weierstrass approximation theorem|weierstrass approximation
+Uniform limit theorem
+Fatou's lemma|fatous lemma|fatou lemma
+Tonelli's theorem|tonellis theorem|tonelli theorem
+Vitali convergence theorem|vitalis theorem
+Schwarz lemma|schwarzs lemma|schwarz pick lemma
+Carleson's theorem|carlesons theorem|carleson hunt theorem
+Wiener's tauberian theorem|wiener tauberian theorem|tauberian theorem
+Sobolev embedding theorem|sobolev inequality|sobolev embedding
+Hille-Yosida theorem|hille yosida
+Floquet's theorem|floquet theorem
+Stable manifold theorem|hadamard perron theorem
+Takens' theorem|takens embedding theorem|takens theorem
+Li-Yorke theorem|period three implies chaos|li yorke
+# ---- number theory
+Euclid's lemma|euclids lemma|euclid lemma|euclids first theorem
+Gauss's lemma|gauss lemma|gausss lemma
+Zhang's theorem|bounded gaps between primes|zhangs theorem|bounded gaps theorem
+Weak Goldbach theorem|ternary goldbach theorem|helfgotts theorem|odd goldbach theorem|weak goldbach conjecture|ternary goldbach
+Mertens' theorems|mertens theorem|mertens theorems
+Mazur's torsion theorem|mazurs theorem|mazur torsion theorem
+Hasse's theorem|hasse bound|hasse weil bound|hasses theorem on elliptic curves
+Kronecker's theorem|kroneckers theorem|kronecker approximation theorem
+Apery's theorem|aperys theorem|apery theorem|irrationality of zeta 3
+Six exponentials theorem|six exponentials
+Chebotarev's density theorem|chebotarev density theorem|chebotarev theorem
+Artin reciprocity|artin reciprocity law|artins reciprocity theorem
+Lifting the exponent lemma|lte|lte lemma|lifting the exponent
+Chicken McNugget theorem|chicken nugget theorem|mcnugget theorem|frobenius coin theorem|sylvesters coin theorem|postage stamp theorem|coin problem theorem
+Irrationality of the square root of 2|root 2 is irrational|square root of 2 is irrational|irrationality of root two|sqrt 2 is irrational
+# ---- counting, graphs and games
+Inclusion-exclusion principle|inclusion exclusion|principle of inclusion and exclusion|inclusion exclusion principle|pie|sieve formula
+Stars and bars|stars and bars theorem|balls and urns
+Eulerian path theorem|eulers theorem on graphs|seven bridges of konigsberg|konigsberg bridge theorem|euler circuit theorem|eulerian circuit theorem|bridges of konigsberg
+Dirac's theorem|diracs theorem|dirac theorem
+Wagner's theorem|wagners theorem
+Perfect graph theorem|weak perfect graph theorem
+Strong perfect graph theorem
+Nash's existence theorem|nash equilibrium theorem|nashs theorem|nash existence theorem|existence of nash equilibrium
+Folk theorem|folk theorems
+Aumann's agreement theorem|agreement theorem|aumann agreement|agreeing to disagree
+May's theorem|mays theorem
+Revenue equivalence theorem|revenue equivalence
+Fundamental theorem of asset pricing|asset pricing theorem
+Sonnenschein-Mantel-Debreu theorem|smd theorem|anything goes theorem|sonnenschein mantel debreu
+# ---- algebra and beyond
+Isomorphism theorems|second isomorphism theorem|third isomorphism theorem|noether isomorphism theorems|isomorphism theorem
+Orbit-stabilizer theorem|orbit stabilizer|orbit stabiliser theorem|orbit stabilizer theorem
+Fundamental theorem of finitely generated abelian groups|fundamental theorem of finite abelian groups|fundamental theorem of abelian groups|structure theorem for abelian groups
+Structure theorem for modules over a PID|structure theorem for finitely generated modules|structure theorem
+Schur's lemma|schurs lemma|schur lemma
+Schur-Zassenhaus theorem|schur zassenhaus
+Zorn's lemma|zorns lemma|zorn lemma|kuratowski zorn lemma
+Snake lemma|zig zag lemma|serpent lemma
+Five lemma|short five lemma
+Going up theorem|going up and going down|going down theorem|cohen seidenberg theorems
+Lie's theorem|lies theorem|lie kolchin theorem
+Adjoint functor theorem|freyds adjoint functor theorem|general adjoint functor theorem
+Jordan-Schoenflies theorem|schoenflies theorem|schonflies theorem
+Classification of surfaces|classification theorem for surfaces|classification of closed surfaces|surface classification theorem
+Lusternik-Schnirelmann theorem|lusternik schnirelmann|ljusternik schnirelmann theorem
+Sphere theorem|quarter pinched sphere theorem|differentiable sphere theorem
+Soul theorem|soul conjecture
+Mostow rigidity theorem|mostow rigidity|strong rigidity theorem
+H-cobordism theorem|h cobordism
+De Rham's theorem|de rham theorem|de rhams theorem
+Hodge theorem|hodge decomposition|hodge decomposition theorem
+# ---- logic and computing
+Halting problem theorem|halting problem|undecidability of the halting problem|turings theorem|halting theorem|church turing theorem|turings halting theorem
+Pumping lemma|pumping lemma for regular languages|pumping theorem|pumping lemma for context free languages
+Kleene's theorem|kleenes theorem|kleene theorem
+Time hierarchy theorem|time hierarchy|hierarchy theorem
+Space hierarchy theorem|space hierarchy
+PCP theorem|probabilistically checkable proofs theorem
+Ladner's theorem|ladners theorem
+Toda's theorem|todas theorem
+Shamir's theorem|ip equals pspace|ip pspace
+Universal approximation theorem|universal approximation|cybenkos theorem|cybenko theorem
+Kolmogorov-Arnold representation theorem|kolmogorov arnold theorem|kolmogorov superposition theorem|kolmogorov arnold representation
+# ---- probability and statistics
+Law of the unconscious statistician|lotus|unconscious statistician
+Lehmann-Scheffe theorem|lehmann scheffe
+Continuous mapping theorem|mann wald theorem
+Donsker's theorem|donskers theorem|functional central limit theorem|donsker invariance principle
+Martingale convergence theorem|doobs martingale convergence theorem|doobs convergence theorem
+Martingale representation theorem
+Kolmogorov extension theorem|kolmogorov existence theorem|kolmogorov consistency theorem|daniell kolmogorov theorem
+Cramer's theorem|cramers theorem|cramer theorem
+Prokhorov's theorem|prokhorovs theorem|prohorov theorem
+Portmanteau theorem|portmanteau lemma|alexandrov theorem
+Fisher-Tippett-Gnedenko theorem|fisher tippett theorem|extremal types theorem|fisher tippett gnedenko
+Frisch-Waugh-Lovell theorem|fwl theorem|frisch waugh theorem|frisch waugh lovell
+Basu's theorem|basus theorem|basu theorem
+Wilks' theorem|wilks theorem|wilkss theorem
+Bernstein-von Mises theorem|bernstein von mises
+Feynman-Kac formula|feynman kac theorem|feynman kac
+Fisher-Neyman factorization theorem|factorization theorem|sufficiency factorization theorem|fisher neyman theorem
+# ---- physics and circuits
+Work-energy theorem|work energy theorem|work energy principle|work kinetic energy theorem
+Impulse-momentum theorem|impulse momentum theorem
+Thevenin's theorem|thevenin theorem|thevenins theorem|thevenin equivalent
+Norton's theorem|norton theorem|nortons theorem|norton equivalent
+Reciprocity theorem|lorentz reciprocity theorem|reciprocity theorem for circuits
+Uniqueness theorem|uniqueness theorem for poissons equation|electrostatic uniqueness theorem
+Chasles' theorem|chasles theorem|mozzi chasles theorem
+No-communication theorem|no signaling theorem|no communication theorem|no signalling theorem
+Kochen-Specker theorem|kochen specker|bell kochen specker theorem
+Gleason's theorem|gleasons theorem|gleason theorem
+Stone-von Neumann theorem|stone von neumann
+Goldstone's theorem|goldstone theorem|goldstones theorem
+Coleman-Mandula theorem|coleman mandula
+Haag's theorem|haags theorem|haag theorem
+Hawking's area theorem|area theorem|black hole area theorem|hawking area theorem
+Positive energy theorem|positive mass theorem
+
+[drop]
+# A numerical method, an empirical law from linguistics and three from astronomy and crystallography, a rule of
+# thumb, an integral, a physical law, a circuit trick, an engineering method, a mechanism, a sound
+# change, two unsolved-style "problems", a definition, a kind of convergence, a stability condition, and
+# "existence theorem", which names a kind of theorem and not one.
+runge–kutta methods
+zipf's law
+68–95–99.7 rule
+gaussian integral
+torricelli's law
+y-δ transform
+castigliano's method
+tusi couple
+ruki sound law
+scherrer equation
+kennicutt–schmidt law
+faber–jackson relation
+raychaudhuri equation
+coupon collector's problem
+waring's problem
+erdős–graham problem
+dynkin system
+gromov–hausdorff convergence
+courant–friedrichs–lewy condition
+existence theorem
+# Rules of inference and laws of thought, not theorems anyone proves.
+converse
+resolution
+modus tollens
+modus ponendo tollens
+conjunction elimination
+disjunction introduction
+law of noncontradiction
+law of identity
+monotonicity of entailment
+# Doubles of a theorem the list has under another name: the hand-written name keeps the answer and takes the
+# spelling (see [add]).
+pigeonhole principle
+cauchy–schwarz inequality
+banach–tarski paradox
+nyquist–shannon sampling theorem
+atiyah–singer index theorem
+fermat's theorem on sums of two squares
+dirichlet's theorem on arithmetic progressions
+morley's trisector theorem
+erdős–mordell inequality
+mittag-leffler's theorem
+picard theorem
+poncelet's closure theorem
+generalized stokes theorem
+fixed-point theorem
+minimax
+parseval's identity
+
+[show]

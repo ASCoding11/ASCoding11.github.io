@@ -112,6 +112,8 @@ mountain beaver
 [deep]
 
 [add]
+# a real East African rodent (now allowed in check-safe.js)
+Naked mole rat|naked mole rats
 # Naked mole-rat|naked mole rat|naked molerat|sand puppy   (waiting for the school-safe ALLOW list, see [lure])
 mouse|mice|white mouse|lab mouse|laboratory mouse|pet mouse
 rat|lab rat|laboratory rat|white rat|pet rat

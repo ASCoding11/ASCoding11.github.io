@@ -1,5 +1,678 @@
 list: movies
+# Curated answers for the list "movies" (bank file l-movies.js), in our own words. How this file works is at the top
+# of tools/curate.js. Prompts that use the list:
+#   543 | Name a famous movie
+#   544 | Name a famous movie with a one-word title (l-movies@544.txt)
+#   545 | Name a famous movie that starts with S (l-movies@545.txt)
+#   546 | Name a famous movie that starts with B (l-movies@546.txt)
+#   547 | Name a famous movie with a number in its title (l-movies@547.txt)
+# The list had only about 1,100 films and was missing whole corners of film: The Godfather, Pulp Fiction, Top Gun,
+# most Pixar sequels, most horror, most Best Picture winners, and the films of 2025 and 2026. Those are added below by
+# group. Up to date to December 2026 (2025 and 2026 releases checked against the year's box-office charts online);
+# films announced but not yet out (Avengers: Doomsday, Dune: Part Three) are left out.
+# Then: node tools/curate.js check movies
+
+[said]
+# Most said first: the films every class has seen, then the big franchises, then this year's hits.
+frozen
+star wars
+titanic
+--- 3
+harry potter and the sorcerers stone
+avatar
+the lion king
+toy story
+shrek
+jurassic park
+home alone
+--- 10
+barbie
+avengers endgame
+spider-man
+finding nemo
+the avengers
+the hunger games
+back to the future
+e.t.
+wicked
+the wizard of oz
+elf
+a minecraft movie
+black panther
+iron man
+the dark knight
+the lord of the rings
+pirates of the caribbean
+the super mario bros movie
+moana
+cars
+--- 30
+# Past here an answer scores 70: famous films most people can name, but few say first.
+up
+twilight
+spider-man no way home
+spider-man brand new day
+the super mario galaxy movie
+the incredibles
+inside out
+encanto
+coco
+despicable me
+minions
+kung fu panda
+how to train your dragon
+zootopia
+lilo and stitch
+kpop demon hunters
+oppenheimer
+jaws
+the matrix
+inception
+interstellar
+dune
+forrest gump
+the godfather
+top gun
+top gun maverick
+rocky
+the karate kid
+ghostbusters
+jumanji
+the grinch
+charlie and the chocolate factory
+willy wonka and the chocolate factory
+wonka
+mean girls
+the princess diaries
+high school musical
+the greatest showman
+the sandlot
+space jam
+school of rock
+mrs doubtfire
+beetlejuice
+hocus pocus
+men in black
+jurassic world
+transformers
+guardians of the galaxy
+wonder woman
+superman
+batman
+the lego movie
+sonic the hedgehog
+five nights at freddys
+deadpool
+joker
+gladiator
+indiana jones
+mission impossible
+fast and furious
+the polar express
+night at the museum
+paddington
+matilda
+the parent trap
+freaky friday
+grease
+the sound of music
+mary poppins
+the goonies
+the princess bride
+it
+scream
+the conjuring
+a quiet place
+avatar the way of water
+avengers infinity war
+spider-man into the spider-verse
+star wars the empire strikes back
+return of the jedi
+the hobbit
+monsters inc
+ratatouille
+wall-e
+tangled
+aladdin
+mulan
+beauty and the beast
+cinderella
+the little mermaid
+the jungle book
+the nightmare before christmas
+coraline
+spirited away
+madagascar
+ice age
+wreck-it ralph
+big hero 6
+shrek 2
+toy story 2
+toy story 3
+toy story 4
+toy story 5
+frozen ii
+inside out 2
+moana 2
+zootopia 2
+the wild robot
+wicked for good
+avatar fire and ash
+jurassic world rebirth
+f1
+the devil wears prada 2
+michael
+project hail mary
+the odyssey
+sinners
+pulp fiction
+the shawshank redemption
+the terminator
+die hard
+la la land
+mamma mia
+the truman show
+cast away
+the notebook
+legally blonde
+clueless
+remember the titans
+cool runnings
+the blind side
+holes
+the martian
+hidden figures
+the hunger games sunrise on the reaping
+happy gilmore
+snow white and the seven dwarfs
+snow white
+pinocchio
+bambi
+101 dalmatians
+hercules
+tarzan
+pocahontas
+lady and the tramp
+sleeping beauty
+the princess and the frog
+brave
+soul
+luca
+turning red
+incredibles 2
+finding dory
+monsters university
+cars 2
+shrek the third
+despicable me 2
+despicable me 4
+the boss baby
+trolls
+sing
+hotel transylvania
+the bad guys
+puss in boots the last wish
+spider-man across the spider-verse
+deadpool and wolverine
+the shining
+halloween
+get out
+the exorcist
+a nightmare on elm street
+john wick
+mad max fury road
+alien
+the black phone
+smile
+m3gan
+
+[lure]
+# The "film-class" picks lots of people reach for.
+citizen kane
+casablanca
+2001 a space odyssey
+gone with the wind
+schindlers list
+psycho
+parasite
+the godfather part ii
+
+[gem]
+# Real films a few players will know: Kurosawa's band of hired swordsmen, Fritz Lang's robot city, Buster Keaton's
+# train chase, Chaplin in the factory, the Paris cafe waitress who fixes lives, the village cinema in Sicily, Miyazaki's
+# giant forest spirit, and the Indian wrestling father and daughters.
+seven samurai
+metropolis
+the general
+modern times
+amelie
+cinema paradiso
+my neighbor totoro
+dangal
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Open Season
+# Spellings for answers the list has.
+star wars the empire strikes back|the empire strikes back|empire strikes back
+the lord of the rings|the fellowship of the ring|fellowship of the ring|lord of the rings the fellowship of the ring
+order of the phoenix|harry potter and the order of the phoenix
+indiana jones|raiders of the lost ark|indiana jones and the raiders of the lost ark
+the grinch|how the grinch stole christmas
+the lion the witch and the wardrobe|the chronicles of narnia|chronicles of narnia
+sonic the hedgehog 3|sonic 3
+percy jackson and the lightning thief|percy jackson
+# Disney, Pixar and other animation.
+Snow White and the Seven Dwarfs
+Pinocchio
+Fantasia
+Bambi
+Lady and the Tramp
+Sleeping Beauty
+101 Dalmatians|one hundred and one dalmatians
+The Sword in the Stone
+The Aristocats
+The Rescuers
+The Fox and the Hound
+Oliver and Company
+Pocahontas
+The Hunchback of Notre Dame
+Hercules
+Tarzan
+Lilo and Stitch|lilo & stitch
+The Emperor's New Groove|emperors new groove
+Atlantis The Lost Empire
+Treasure Planet
+Brother Bear
+Home on the Range
+Chicken Little
+Meet the Robinsons
+Bolt
+The Princess and the Frog
+Frozen II|frozen 2
+Ralph Breaks the Internet
+Raya and the Last Dragon
+Strange World
+Wish
+Moana 2
+Zootopia 2
+Mufasa|mufasa the lion king
+A Bug's Life|a bugs life
+Toy Story 2
+Toy Story 3
+Toy Story 4
+Toy Story 5
+Monsters University
+Finding Dory
+Cars 2
+Cars 3
+Brave
+Incredibles 2|the incredibles 2
+Onward
+Soul
+Luca
+Turning Red
+Lightyear
+Elemental
+Inside Out 2
+Elio
+Hoppers
+Shrek 2
+Shrek the Third
+Shrek Forever After
+Shark Tale
+Madagascar Escape 2 Africa|madagascar 2
+Over the Hedge
+Bee Movie
+Flushed Away
+Kung Fu Panda 2
+Kung Fu Panda 4
+Monsters vs Aliens
+Megamind
+How to Train Your Dragon 2
+How to Train Your Dragon The Hidden World|how to train your dragon 3
+The Croods
+Trolls
+The Boss Baby|boss baby
+Abominable
+Puss in Boots The Last Wish|puss in boots
+The Bad Guys
+The Bad Guys 2
+The Wild Robot
+Dog Man
+Captain Underpants
+Despicable Me 2
+Despicable Me 3
+Despicable Me 4
+Minions The Rise of Gru|minions 2
+Minions and Monsters|minions 3
+The Super Mario Galaxy Movie|super mario galaxy movie|mario galaxy movie
+Sing
+Sing 2
+Hotel Transylvania
+Cloudy with a Chance of Meatballs
+Rio
+Smallfoot
+Storks
+Spider-Man Across the Spider-Verse|across the spider verse
+The Prince of Egypt
+Anastasia
+Quest for Camelot
+Spirit Stallion of the Cimarron|spirit
+The Land Before Time
+An American Tail
+All Dogs Go to Heaven
+Rango
+Corpse Bride
+Fantastic Mr. Fox|fantastic mr fox
+Isle of Dogs
+Kubo and the Two Strings
+Chicken Run
+Wallace and Gromit
+Shaun the Sheep Movie|shaun the sheep
+Arthur Christmas
+Klaus
+Leo
+Nimona
+The Sea Beast
+Vivo
+Migration
+Teenage Mutant Ninja Turtles Mutant Mayhem|tmnt mutant mayhem
+Transformers One
+The Garfield Movie
+The SpongeBob SquarePants Movie|spongebob movie
+The SpongeBob Movie Search for SquarePants
+Paw Patrol The Dino Movie
+GOAT
+My Neighbor Totoro|totoro
+Kiki's Delivery Service|kikis delivery service
+Princess Mononoke
+Howl's Moving Castle|howls moving castle
+Ponyo
+Castle in the Sky
+The Boy and the Heron
+Your Name
+Akira
+Demon Slayer Infinity Castle|demon slayer
+Chainsaw Man Reze Arc
+Ne Zha
+Ne Zha 2
+# Superheroes.
+Deadpool
+Deadpool and Wolverine|deadpool 3
+Logan
+Joker
+Joker Folie a Deux|joker 2
+Batman v Superman|batman vs superman|batman v superman dawn of justice
+Suicide Squad
+Birds of Prey
+Blue Beetle
+Madame Web
+Kraven the Hunter
+Watchmen
+Blade
+The Fantastic Four First Steps|fantastic four first steps
+Supergirl
+# Action, thriller and science fiction.
+Top Gun
+Top Gun Maverick
+Die Hard
+Lethal Weapon
+Speed
+Point Break
+Con Air
+Face/Off|face off
+The Rock
+Bad Boys
+Bad Boys for Life
+Heat
+John Wick
+John Wick Chapter 4
+Ballerina
+Mad Max
+Mad Max Fury Road
+Furiosa
+The Terminator|terminator
+Terminator 2 Judgment Day|terminator 2
+RoboCop
+Predator
+Predator Badlands
+Rambo|first blood
+Alien|aliens
+Blade Runner
+Blade Runner 2049
+District 9
+Ex Machina
+Kingdom of the Planet of the Apes
+Mickey 17
+Tron Ares
+Casino Royale
+Gladiator
+Gladiator II|gladiator 2
+The Matrix Reloaded
+Memento
+Bullet Train
+The Fall Guy
+Den of Thieves
+Now You See Me Now You Don't|now you see me 3
+Geostorm
+Deep Blue Sea
+Meg 2 The Trench|meg 2
+The Mandalorian and Grogu
+The Odyssey
+Street Fighter
+Mortal Kombat II|mortal kombat 2
+Masters of the Universe
+Godzilla Minus One
+Godzilla x Kong|godzilla x kong the new empire
+F1 The Movie|f1 movie
+Avatar Fire and Ash|avatar 3
+Disclosure Day
+# Horror.
+The Shining
+Halloween
+A Nightmare on Elm Street|nightmare on elm street
+The Exorcist
+It
+It Chapter Two|it 2
+Get Out
+Us
+Nope
+The Conjuring
+The Conjuring Last Rites
+The Nun
+Smile
+M3GAN|megan
+The Grudge
+Scream
+Scream VI|scream 6
+Scream 7
+Hereditary
+Midsommar
+Bird Box
+The Babadook
+Child's Play|childs play|chucky
+Poltergeist
+Final Destination
+Final Destination Bloodlines
+Weapons
+Sinners
+The Black Phone
+Black Phone 2
+Five Nights at Freddy's 2|five nights at freddys 2|fnaf 2
+Talk to Me
+Evil Dead Rise
+28 Days Later
+28 Years Later
+Train to Busan
+The Substance
+# Comedies and family films.
+Anchorman
+Step Brothers
+Talladega Nights
+Dodgeball
+Zoolander
+Grown Ups
+Big Daddy
+Click
+Billy Madison
+The Waterboy
+Happy Gilmore
+Happy Gilmore 2
+Paul Blart Mall Cop
+Hot Rod
+Diary of a Wimpy Kid
+Freakier Friday|freaky friday 2
+Karate Kid Legends
+13 Going on 30|thirteen going on thirty
+Bring It On
+She's All That|shes all that
+Aquamarine
+Pitch Perfect
+To All the Boys I've Loved Before|to all the boys ive loved before
+The Kissing Booth
+Hocus Pocus 2
+Halloweentown
+Hannah Montana The Movie
+Teen Beach Movie
+Zombies
+National Lampoon's Christmas Vacation|christmas vacation
+A Christmas Carol
+James and the Giant Peach
+Old Yeller
+Where the Red Fern Grows
+The Black Stallion
+Seabiscuit
+Secretariat
+Miracle
+Friday Night Lights
+The Devil Wears Prada 2
+The Cat in the Hat
+Paddington in Peru|paddington 3
+Wuthering Heights
+Annie
+Cats
+Dreamgirls
+In the Heights
+The Phantom of the Opera
+Rocketman
+A Star Is Born
+Taylor Swift The Eras Tour|eras tour movie
+Wicked For Good|wicked part two|wicked 2
+The Hunger Games Sunrise on the Reaping|sunrise on the reaping
+Percy Jackson and the Olympians|percy jackson sea of monsters
+A Wrinkle in Time
+New Moon|twilight new moon
+Breaking Dawn|twilight breaking dawn
+The Lost World Jurassic Park|the lost world
+Ghostbusters Afterlife
+Ghostbusters Frozen Empire
+Indiana Jones and the Kingdom of the Crystal Skull
+Beetlejuice Beetlejuice|beetlejuice 2
+Super 8
+Death on the Nile
+Murder on the Orient Express
+Wake Up Dead Man
+# Classics and award winners.
+The Godfather
+The Godfather Part II|the godfather 2
+Pulp Fiction
+The Shawshank Redemption|shawshank redemption
+The Silence of the Lambs
+Se7en|seven
+Fight Club
+Goodfellas
+Saving Private Ryan
+Scarface
+Taxi Driver
+Raging Bull
+Good Will Hunting
+The Departed
+The Wolf of Wall Street
+Inglourious Basterds
+Django Unchained
+Once Upon a Time in Hollywood
+No Country for Old Men
+There Will Be Blood
+Fargo
+Unforgiven
+Platoon
+Apocalypse Now
+The Deer Hunter
+A Clockwork Orange
+One Flew Over the Cuckoo's Nest|one flew over the cuckoos nest
+Midnight Cowboy
+Bonnie and Clyde
+The French Connection
+Network
+Amadeus
+American Beauty
+Gangs of New York
+Mystic River
+Master and Commander
+Lost in Translation
+Brokeback Mountain
+Ray
+Black Swan
+Whiplash
+Birdman
+Boyhood
+The Grand Budapest Hotel
+Asteroid City
+The Revenant
+Spotlight
+Room
+Moonlight
+Manchester by the Sea
+Hacksaw Ridge
+Lady Bird
+The Shape of Water
+Three Billboards Outside Ebbing Missouri|three billboards
+The Favourite
+Roma
+Parasite
+Marriage Story
+Everything Everywhere All at Once
+The Banshees of Inisherin
+Killers of the Flower Moon
+Poor Things
+Past Lives
+The Holdovers
+The Zone of Interest
+Maestro
+Napoleon
+Air
+Creed
+Creed III|creed 3
+Challengers
+Anora
+The Brutalist
+A Complete Unknown
+Saltburn
+One Battle After Another
+Marty Supreme
+Hamnet
+Bugonia
+The Running Man
+The Life of Chuck
+The Housemaid
+The Pianist
+Ordinary People
+Cinema Paradiso
+Amelie|amélie
+Pan's Labyrinth|pans labyrinth
+Oldboy
+Baahubali|bahubali
+Dangal
+The Wandering Earth
+Steve Jobs
+Don't Look Up|dont look up
+The Big Lebowski|big lebowski
+The Blues Brothers|blues brothers
+21 Jump Street
+22 Jump Street
+300
+Deadpool 2
+Crash

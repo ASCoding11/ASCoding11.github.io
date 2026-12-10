@@ -1,0 +1,82 @@
+prompt: 142 | Name a fruit or vegetable that starts with M
+# List "produce", filter ^m. A line must pass the filter as it is written ("maize", which the list calls corn,
+# "mangetout" for snow peas, "mooli" for daikon, "muskmelon" for melon is its own answer).
+
+[said]
+# Most said first.
+mango
+melon
+mushroom
+--- 3
+mandarin
+mint
+mulberry
+marrow
+maize
+mustard greens
+mung beans
+--- 10
+muskmelon
+maraschino cherry
+mcintosh
+medjool date
+morel
+marionberry
+microgreens
+mini cucumber
+mini sweet peppers
+maris piper
+minneola
+manioc
+morello cherry
+mission fig
+meyer lemon
+muscat grapes
+malabar spinach
+mizuna
+moringa
+monk fruit
+--- 30
+# 70 from here.
+mamey
+maracuja
+mexican lime
+mung bean sprouts
+marrowfat peas
+mixed greens
+mountain cranberry
+mustard cress
+mache
+matoke
+maui onion
+morning glory
+mutsu
+mexican turnip
+
+[lure]
+# The M answers people pick to be clever.
+mangosteen
+mangetout
+mooli
+
+[deep]
+
+
+[gem]
+# Real, deep, and a pleasure to remember.
+medlar
+miracle fruit
+mangelwurzel
+mirabelle
+muscadine
+maitake
+mayhaw
+malanga
+
+[add]
+
+
+[drop]
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+mistletoe berry

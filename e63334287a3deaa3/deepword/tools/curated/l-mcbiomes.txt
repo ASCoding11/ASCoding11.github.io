@@ -1,0 +1,176 @@
+list: mcbiomes
+# Curated answers for the list "mcbiomes" (bank file l-mcbiomes.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   581 | Name a biome, dimension or structure in Minecraft
+# A closed set, checked December 2026 against the game after the Deep Freeze drop (26.4): the three dimensions,
+# every biome in them, and every generated structure. The hand-written list stopped at the pale garden. Added:
+# the three biomes of 2026 (sulfur caves from Chaos Cubed, dappled forest from Wilderness Bound, ice caves from
+# Deep Freeze), the abandoned camp, the biomes it had skipped (the deep oceans, the End's outer biomes, the void)
+# and the structures it had skipped (swamp hut, ocean ruins, trail ruins, dungeon, desert well and more).
+# Old names (mesa, extreme hills, jungle edge) are spellings of what the biome is called now.
+# Then: node tools/curate.js check mcbiomes
+
+[said]
+# The two other dimensions and the biome on every seed's first screenshot, then the everyday overworld.
+the nether
+desert
+the end
+--- 3
+plains
+forest
+jungle
+village
+ocean
+swamp
+overworld
+--- 10
+taiga
+savanna
+mountains
+snowy plains
+cherry grove
+deep dark
+lush caves
+stronghold
+nether fortress
+end city
+ocean monument
+desert temple
+mineshaft
+bastion
+dark forest
+birch forest
+caves
+river
+beach
+flower forest
+--- 30
+# Past here an answer scores 70: places every player has been, but few name first.
+mangrove swamp
+meadow
+dripstone caves
+crimson forest
+warped forest
+soul sand valley
+basalt deltas
+bamboo jungle
+jungle temple
+trial chambers
+igloo
+shipwreck
+pillager outpost
+ruined portal
+snowy taiga
+frozen ocean
+warm ocean
+deep ocean
+grove
+jagged peaks
+snowy slopes
+old growth taiga
+sunflower plains
+swamp hut
+dungeon
+ocean ruins
+amethyst geode
+buried treasure
+
+[lure]
+# The "rare" places everybody has heard are rare.
+mushroom fields
+ice spikes
+woodland mansion
+badlands
+ancient city
+pale garden
+
+[gem]
+# A well in the sand with nothing in it, a giant skeleton of bone blocks underground, the buried ruins you brush
+# for pottery sherds, the empty biome of a void world, the badlands of thin stone spires, the gaps between the
+# outer End islands, and the rarest of the windy hill biomes.
+desert well
+fossil
+trail ruins
+the void
+eroded badlands
+small end islands
+windswept gravelly hills
+
+[deep]
+
+[add]
+# ---- the biomes added in 2026
+Sulfur Caves|sulphur caves|sulfur cave
+Dappled Forest|poplar forest
+Ice Caves|ice cave
+# ---- biomes the list had skipped
+Windswept Savanna|shattered savanna
+Windswept Gravelly Hills|gravelly mountains|gravelly hills
+Old Growth Birch Forest|tall birch forest
+Deep Lukewarm Ocean
+Deep Cold Ocean
+Deep Frozen Ocean
+The Void|void
+Small End Islands
+End Midlands
+End Highlands
+End Barrens
+# ---- structures and generated features the list had skipped
+Swamp Hut|witch hut|witchs hut|witch house|swamp house
+Ocean Ruins|ocean ruin|underwater ruins|underwater ruin|sunken ruins|warm ocean ruins|cold ocean ruins
+Buried Treasure|treasure chest|buried chest
+Trail Ruins|trail ruin
+Abandoned Camp|camp
+Dungeon|monster room|spawner room|dungeons
+Desert Well|well
+Fossil|fossils|nether fossil
+Amethyst Geode|geode|geodes
+Iceberg|icebergs
+Ravine|canyon|ravines
+Coral Reef|coral reefs
+End Ship|end city ship
+End Portal Room|end portal|portal room
+Obsidian Pillars|end spikes|obsidian towers|end pillars
+# ---- more ways to say places the list has
+the nether|nether|hell
+the end|end|sky dimension
+village|zombie village|abandoned village|desert village|plains village|villages
+mountains|windswept hill|mountain
+old growth taiga|old growth pine taiga|old growth spruce taiga|giant spruce taiga|mega taiga|redwood taiga
+snowy plains|ice plains|snow plains|snowy biome
+ice spikes|ice plains spikes|ice spike
+snowy taiga|cold taiga
+snowy beach|cold beach
+sparse jungle|jungle edge
+stony shore|stone shore|stone beach
+windswept forest|wooded mountains
+mushroom fields|mooshroom island|mushroom biome|mushroom field
+badlands|mesa biome
+dark forest|dark oak forest
+cherry grove|cherry blossom|cherry blossom biome|cherry forest
+pale garden|pale forest|pale oak forest
+mangrove swamp|mangrove|mangroves
+desert temple|pyramid|sand temple|desert pyramids
+jungle temple|jungle pyramid
+ocean monument|sea temple|water temple|guardian temple|monument
+woodland mansion|mansion
+pillager outpost|outpost
+nether fortress|fortress
+bastion|piglin bastion|bastions
+mineshaft|abandoned mineshaft|mine shaft|mine
+shipwreck|ship wreck|sunken ship
+ruined portal|ruined nether portal|broken portal
+trial chambers|trial chamber
+stronghold|strong hold
+overworld|the overworld|over world
+caves|cavern
+soul sand valley|soulsand valley
+basalt deltas|basalt delta
+lush caves|lush cave
+dripstone caves|dripstone cave
+savanna|savana
+taiga|tiaga
+
+[drop]
+
+[show]

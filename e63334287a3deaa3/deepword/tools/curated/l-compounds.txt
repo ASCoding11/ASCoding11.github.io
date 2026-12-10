@@ -1,0 +1,680 @@
+list: compounds
+# Curated answers for the list "compounds" (bank file l-compounds.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   475 | Name a chemical or chemical compound
+# The question says "chemical", and the hand-written answers already hold elements (oxygen, chlorine, mercury),
+# mixtures (petrol, brine) and kinds of chemical (acid, enzyme, polymer), so this file adds all 118 elements, the
+# formulas people type (ch4, nh3, naoh), the kitchen, body, medicine, plastics and lab-shelf names the data missed.
+# Then: node tools/curate.js check compounds
+
+[said]
+# What people actually say, most said first: water and the kitchen, then the gases and the school-lab acids.
+water
+salt
+sugar
+--- 3
+carbon dioxide
+oxygen
+bleach
+ammonia
+hydrogen peroxide
+hydrochloric acid
+baking soda
+--- 10
+sulfuric acid
+acid
+vinegar
+methane
+chlorine
+hydrogen
+carbon monoxide
+nitrogen
+alcohol
+glucose
+sodium
+helium
+caffeine
+acetone
+petrol
+rust
+carbon
+sodium hydroxide
+ozone
+nitric acid
+--- 30
+# Past here an answer scores 70: chemicals most people have heard of, but few say first.
+alkali
+citric acid
+mercury
+lead
+iron
+potassium
+calcium
+iodine
+fluoride
+ethanol
+propane
+butane
+oil
+soap
+plastic
+protein
+chlorophyll
+starch
+fat
+detergent
+nylon
+calcium carbonate
+aspirin
+penicillin
+insulin
+adrenaline
+antifreeze
+paracetamol
+gold
+silver
+copper
+sulfur
+magnesium
+zinc
+uranium
+neon
+lithium
+aluminium
+fluorine
+phosphorus
+silicon
+ammonium nitrate
+potassium permanganate
+copper sulfate
+magnesium oxide
+silicon dioxide
+nitrous oxide
+sulfur dioxide
+lactic acid
+benzene
+methanol
+hydrogen sulfide
+kerosene
+rubber
+wax
+cholesterol
+hemoglobin
+fructose
+lactose
+cellulose
+amino acid
+enzyme
+carbohydrate
+lipid
+hydrocarbon
+polymer
+ascorbic acid
+vitamin
+hormone
+ibuprofen
+dopamine
+serotonin
+testosterone
+estrogen
+melatonin
+pvc
+polystyrene
+msg
+isopropanol
+fertilizer
+pesticide
+diamond
+graphite
+rna
+atp
+
+[lure]
+# The "clever" chemicals lots of people reach for.
+dry ice
+cyanide
+arsenic
+formaldehyde
+tnt
+nitroglycerin
+chloroform
+dna
+
+[gem]
+# Real, findable, and a small joy to think of: the acid mix that dissolves gold, the football-shaped carbon molecule,
+# the crime-scene glow, the smell of rain, the heat in a chilli, the taste of vanilla, the indicator that turns
+# pink, and the purple of emperors.
+aqua regia
+buckminsterfullerene
+luminol
+geosmin
+capsaicin
+vanillin
+phenolphthalein
+tyrian purple
+
+[deep]
+
+[add]
+# ---- formulas and everyday names for answers the list has
+water|h20|hoh|dhmo|ice|steam|water vapor|water vapour
+salt|rock salt|halite|sea salt|salt nacl
+carbon dioxide|c02|carbon dioxide gas|carbonic gas
+sugar|table sugar|cane sugar|white sugar|c12h22o11
+oxygen|o2|oxygen gas|dioxygen
+baking soda|nahco3|sodium bicarb|bi carb soda
+vinegar|ch3cooh|acetate acid|white vinegar
+bleach|naclo|clorox|chlorine bleach|household bleach
+ammonia|nh3|ammonia gas
+hydrochloric acid|muriatic acid|hydrochloric|hydrocloric acid
+sulfuric acid|sulfuric|sulphuric|sulfiric acid
+hydrogen peroxide|h2o2|hydrogen peroxyde
+methane|ch4|natural gas|marsh gas|methane gas
+rust|fe2o3|hematite|haematite|iron rust|iron iii oxide
+chlorine|cl2|chlorine gas
+acid|acids
+alkali|alkalis|alkaline|bases
+carbon monoxide|co
+nitric acid|hno3|aqua fortis
+citric acid|citrate
+caffeine|caffine|caffiene
+sodium hydroxide|naoh|drain cleaner|drano
+calcium carbonate|caco3|marble|tums|limescale
+ethanol|ethyl alcohol|c2h5oh|grain alcohol|ethanol alcohol
+ozone|o3
+nitrogen|n2|nitrogen gas|liquid nitrogen|dinitrogen
+hydrogen|h2|hydrogen gas|dihydrogen
+helium|helium gas
+iodine|i2|iodine solution|tincture of iodine
+chlorophyll|chlorophyl|clorophyll|chlorophyll a
+dna|deoxyribonucleic acid|deoxyribose nucleic acid
+protein|proteins
+starch|amylose|amylopectin|corn starch|cornstarch
+fat|fats|triglyceride|triglycerides
+soap|soaps|sodium stearate
+detergent|detergents|surfactant|surfactants
+petrol|gasolene|unleaded
+oil|crude oil|mineral oil|petroleum
+plastic|plastics|polyethene|pe plastic
+nylon|polyamide
+ammonium nitrate|nh4no3
+potassium permanganate|kmno4|condys crystals
+copper sulfate|cuso4|blue vitriol|bluestone|copper ii sulfate
+magnesium oxide|mgo|magnesia
+silicon dioxide|sio2
+aspirin|acetylsalicylic acid|asprin|asa
+paracetamol|tylenol|panadol
+penicillin|penicilin|penicillin g
+adrenaline|adrenalin
+fluoride|flouride
+antifreeze|ethylene glycol|anti freeze|glycol
+acetone|ch3coch3
+propane|c3h8|lpg|propane gas
+butane|c4h10|lighter fluid|butane gas
+lactic acid|lactate
+carbonic acid|h2co3
+phosphoric acid|h3po4
+formic acid|methanoic acid
+ascorbic acid|vitamin c ascorbic acid
+stomach acid|gastric acid
+sodium carbonate|na2co3
+calcium oxide|cao
+calcium hydroxide|ca oh 2|lime water
+magnesium sulfate|mgso4
+calcium chloride|cacl2
+potassium chloride|kcl|potash salt
+potassium nitrate|kno3
+silver nitrate|agno3|lunar caustic
+sodium nitrate|nano3
+zinc oxide|zno
+titanium dioxide|tio2|titanium white|titania
+aluminium oxide|al2o3|corundum
+sulfur dioxide|so2
+nitrogen dioxide|no2
+nitrous oxide|n2o|nitrous
+hydrogen sulfide|h2s|rotten egg gas
+fructose|fruit sugar
+lactose|milk sugar
+cellulose|cellulose fiber
+hemoglobin|hemoglobine
+cholesterol|cholestrol
+urea|carbamide
+benzene|c6h6
+toluene|methylbenzene|toluol
+methanol|ch3oh|methyl alcohol|wood alcohol
+formaldehyde|formalin|methanal|formaldahyde
+chloroform|trichloromethane|chcl3
+ether|diethyl ether|ethers
+kerosene|kerosine|jet fuel
+wax|waxes|beeswax
+teflon|polytetrafluoroethylene
+pvc|vinyl
+polystyrene|polystyrene foam
+rubber|natural rubber|polyisoprene
+kevlar|aramid
+borax|sodium borate|sodium tetraborate
+gypsum|drywall
+quartz|quartz crystal
+ibuprofen|advil|nurofen|ibuprofin
+msg|ajinomoto
+saccharin|sweet n low
+aspartame|nutrasweet
+estrogen|oestradiol|estradiol
+atp|adenosine triphosphate
+rna|ribonucleic acid|mrna
+carbohydrate|saccharide
+hydrocarbon|hydro carbon
+polymer|polymers
+alloy|alloys
+ammonium chloride|sal ammoniac|nh4cl
+hydrogen chloride|hydrogen chloride gas
+arsenic|arsenic trioxide|white arsenic
+mercury|quicksilver|hg|liquid mercury
+lead|pb
+dry ice|solid carbon dioxide|solid co2|frozen carbon dioxide
+heavy water|d2o
+Octane|c8h18
+Acetylene|c2h2
+Ethylene|c2h4
+Ethane|c2h6
+Hexane|c6h14
+Pentane|c5h12
+Naphthalene|moth balls|napthalene
+Sodium cyanide|nacn
+Hydrogen fluoride|hydrofluoric acid|hf|hf acid
+Sucralose|splenda
+Glyphosate|roundup
+Oxalic acid|oxalate
+Buckminsterfullerene|buckyballs|fullerene|c60|buckminster fullerene
+Vanillin|vanilla flavor|vanilla flavour
+Phosphine|ph3
+Sulfur trioxide|so3
+Calcium carbide|carbide
+Potassium chlorate|kclo3
+Hydrazine|rocket fuel
+Carbon tetrachloride|ccl4|carbon tet
+Tyrian purple|royal purple
+Barium sulfate|barium meal
+Manganese dioxide|mno2
+Silver chloride|agcl
+Potassium alum|alum|aluminium sulfate|aluminum sulfate
+Calcium hypochlorite|pool chlorine|bleaching powder
+Tannic acid|tannin|tannins
+Methyl salicylate|wintergreen oil
+Calcium fluoride|fluorspar
+sodium sulfate|glaubers salt
+Iron sulfate|ferrous sulfate|green vitriol|feso4
+Iron sulfide|pyrite|fools gold|iron pyrite
+Lead sulfide|galena
+Mercury sulfide|cinnabar|vermilion
+Zinc sulfide|sphalerite
+Tin oxide|cassiterite
+Copper carbonate|malachite|verdigris
+Iron chloride|fecl3
+Copper chloride|cucl2
+sodium thiosulfate|hypo|thiosulfate of soda
+potassium iodide|ki
+Hydrogen bromide|hydrobromic acid
+Benzaldehyde|almond essence
+Bisphenol A|bpa
+Polylactic acid|pla
+Tetrahydrofuran|thf
+Carbon disulfide|cs2
+Hydronium|h3o
+Dinitrogen tetroxide|n2o4
+Phosphorus pentoxide|p2o5
+# ---- the elements (a chemical element is a chemical)
+Carbon|carbon atom
+Sodium|na|natrium
+Potassium|kalium
+Calcium
+Iron|fe|ferrum
+Copper|cu
+Zinc
+Gold|au
+Silver|ag
+Aluminium|aluminum
+Magnesium|mg
+Sulfur|sulphur|s8|brimstone
+Phosphorus|phosphorous|red phosphorus
+Silicon
+Fluorine|f2|fluorine gas
+Neon|neon gas
+Argon|argon gas
+Krypton
+Xenon
+Radon|radon gas
+Lithium
+Beryllium
+Boron
+Bromine|br2
+Uranium|u 235|uranium 235
+Plutonium
+Titanium
+Platinum
+Nickel
+Tin|sn|stannum
+Tungsten|wolfram
+Cobalt
+Chromium|chrome
+Manganese
+Barium
+Strontium
+Radium
+Cesium|caesium
+Rubidium
+Francium
+Scandium
+Vanadium
+Gallium
+Germanium
+Selenium
+Yttrium
+Zirconium
+Niobium
+Molybdenum
+Technetium
+Ruthenium
+Rhodium
+Palladium
+Cadmium
+Indium
+Antimony|stibium
+Tellurium
+Lanthanum
+Cerium
+Praseodymium
+Neodymium
+Promethium
+Samarium
+Europium
+Gadolinium
+Terbium
+Dysprosium
+Holmium
+Erbium
+Thulium
+Ytterbium
+Lutetium
+Hafnium
+Tantalum
+Rhenium
+Osmium
+Iridium
+Thallium
+Bismuth
+Polonium
+Astatine
+Actinium
+Thorium
+Protactinium
+Neptunium
+Americium
+Curium
+Berkelium
+Californium
+Einsteinium
+Fermium
+Mendelevium
+Nobelium
+Lawrencium
+Rutherfordium
+Dubnium
+Seaborgium
+Bohrium
+Hassium
+Meitnerium
+Darmstadtium
+Roentgenium
+Copernicium
+Nihonium
+Flerovium
+Moscovium
+Livermorium
+Tennessine
+Oganesson
+Deuterium|heavy hydrogen
+Tritium
+# ---- sugars, food and kitchen chemistry
+Glucose|dextrose|c6h12o6|blood sugar|grape sugar|glucose sugar
+Galactose
+Maltose|malt sugar
+Glycogen
+Sorbitol
+Xylitol
+Stevia|steviol|stevioside
+Corn syrup|high fructose corn syrup|hfcs|glucose syrup
+Gelatin|gelatine
+Pectin
+Agar|agar agar
+Gluten
+Casein
+Albumin|albumen
+Lecithin
+Sodium benzoate
+Sodium nitrite|nano2
+Carrageenan
+Xanthan gum
+Baking powder
+Cream of tartar|potassium bitartrate|potassium hydrogen tartrate
+Malic acid
+Tartaric acid
+Benzoic acid
+Folic acid|folate|vitamin b9
+Niacin|vitamin b3|nicotinic acid
+Flavin mononucleotide|Riboflavin
+Thiamine|thiamin|vitamin b1
+Retinol|vitamin a
+Vitamin D|cholecalciferol|calciferol
+Vitamin E|tocopherol
+Vitamin K|phylloquinone
+Vitamin B12|cobalamin|b12
+Biotin|vitamin b7
+Beta carotene|carotene|carotenoid|carotenoids
+Omega 3|omega 3 fatty acid|omega 3s
+Linoleic acid|omega 6
+Citral
+Limonene
+Menthone
+Eugenol|clove oil
+Theobromine
+Anthocyanin|anthocyanins
+Sodium acetate|hot ice
+Ethyl butyrate
+Isoamyl acetate|banana oil
+# ---- the body
+Glycine
+Alanine
+Valine
+Leucine
+Isoleucine
+Proline
+Serine
+Threonine
+Cysteine
+Methionine
+Aspartic acid|aspartate
+Glutamic acid|glutamate
+Asparagine
+Glutamine
+Lysine
+Arginine
+Histidine
+Phenylalanine
+Tyrosine
+Tryptophan
+Adenine
+Glucagon
+Noradrenaline|norepinephrine
+Thyroxine|thyroid hormone
+Progesterone
+Endorphin|endorphins
+Histamine
+Acetylcholine
+GABA|gamma aminobutyric acid
+Growth hormone|hgh|somatotropin
+Myoglobin
+Elastin
+Actin
+Myosin
+Fibrin|fibrinogen
+Amylase
+Lipase
+Protease
+Pepsin
+Trypsin
+Lactase
+Catalase
+Creatine
+Pyruvate|pyruvic acid
+NADH|nad
+Peptide|peptides|polypeptide
+Nucleic acid|nucleic acids
+Nucleotide|nucleotides
+Phospholipid|phospholipids
+Steroid|steroids
+Hormone|hormones
+Vitamin|vitamins
+Antibody|antibodies
+Ketone|ketones
+Rhodopsin
+Hydroxyapatite
+Electrolyte|electrolytes
+# ---- medicines
+Amoxicillin
+Quinine
+Naproxen|aleve
+Antibiotic|antibiotics
+Antihistamine|antihistamines
+Lidocaine|novocaine|novocain
+Botulinum toxin|botox
+Milk of magnesia|magnesium hydroxide
+Salicylic acid
+Benzoyl peroxide
+Iodoform
+Cortisone|hydrocortisone
+# ---- acids, bases, salts and gases the list was missing
+Boric acid
+Prussic acid|hydrogen cyanide|hcn|hydrocyanic acid
+Cyanide
+Aqua regia|royal water
+Sulfurous acid
+Ammonium hydroxide|ammonia solution|ammonia water|household ammonia
+Aluminium hydroxide|aluminum hydroxide
+Magnesium chloride|mgcl2
+Magnesium carbonate|gym chalk
+Zinc chloride
+Zinc sulfate
+Aluminium chloride|aluminum chloride
+Ammonium phosphate
+Sodium phosphate|trisodium phosphate|tsp
+Sodium silicate|water glass|liquid glass
+Lithium carbonate
+Potassium bromide
+Lead chromate|chrome yellow
+Strontium chloride
+Calcium nitrate
+Nitric oxide|nitrogen monoxide
+Xylene|xylol
+Phenol|carbolic acid
+Aniline
+Propanol|propyl alcohol
+Isopropanol|isopropyl alcohol|rubbing alcohol|isopropyl|ipa
+Butanol|butyl alcohol
+Cfc|cfcs|chlorofluorocarbon|chlorofluorocarbons|freon
+DDT
+PCB|pcbs|polychlorinated biphenyl
+Dioxin|dioxins
+TNT|trinitrotoluene
+Nitroglycerin|nitroglycerine|nitro
+Turpentine|turps
+Petroleum jelly|vaseline|petrolatum
+Diesel|diesel fuel
+Tar|coal tar
+Asphalt|bitumen
+Creosote
+Camphor
+Citronella
+# ---- plastics, fibres and materials
+Polypropylene|pp
+PET|polyethylene terephthalate|pete
+Polyester
+Acrylic|plexiglass|plexiglas|perspex|pmma|acrylic glass
+Polycarbonate|lexan
+Polyurethane
+Epoxy|epoxy resin
+Bakelite
+Cellophane
+Rayon|viscose
+Spandex|lycra|elastane
+Neoprene
+Resin
+Celluloid
+Carbon nanotube|carbon nanotubes|nanotube
+Diamond
+Graphite
+Charcoal|activated carbon|activated charcoal
+Cyanoacrylate|superglue|super glue|krazy glue
+Shellac
+# ---- minerals and rocks that are one compound
+Magnetite|lodestone
+Bauxite
+Talc|talcum
+Mica
+Feldspar
+Kaolin|kaolinite|china clay
+Asbestos
+Dolomite
+Apatite
+Zeolite
+Cryolite
+# ---- the lab shelf
+Litmus|litmus paper
+Phenolphthalein|phenolphthalien
+Universal indicator
+Benedict's solution|benedicts reagent
+Fehling's solution
+Reagent|reagents
+Catalyst|catalysts
+Solvent|solvents
+# ---- farm and garden
+Fertilizer|fertiliser|npk
+Pesticide|pesticides
+Herbicide|herbicides
+Insecticide|insecticides
+Superphosphate
+# ---- kinds of chemical
+Alkane|alkanes
+Alcohol|alcohols
+Acetaldehyde|aldehydes
+Ester|esters
+Amine|amines
+Amide|amides
+Alkene|alkenes
+Alkyne|alkynes
+Alkaloid|alkaloids
+Terpene|terpenes
+Antioxidant|antioxidants
+Pigment|pigments
+Dye|dyes
+Toxin|toxins
+Poison|poisons
+Halogen|halogens
+Noble gas|noble gases|inert gas
+Greenhouse gas|greenhouse gases
+
+# ---- two more the list was missing
+Chitin
+Fluorescein
+[drop]
+# Spellings that pointed at the wrong chemical: glucose is not table sugar, sulfurous acid is not sulfuric acid,
+# calcium nitrate is not potassium nitrate, an amine is not benzene, and "particle" is not helium.
+sugar|glucose
+sulfuric acid|sulfurous acid
+sulfuric acid|sulphurous acid
+sulfuric acid|h2so3
+potassium nitrate|calcium nitrate
+benzene|amine
+helium|particle
+# the formula BaS made "bases" a barium compound
+barium sulfide|bas

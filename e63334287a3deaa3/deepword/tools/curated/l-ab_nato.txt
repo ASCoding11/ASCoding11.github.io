@@ -1,0 +1,61 @@
+list: ab_nato
+# Curated answers for the list "ab_nato" (bank file l-ab_nato.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   842 | Name a word from the NATO phonetic alphabet (Alfa, Bravo...)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_nato prints them).
+# A closed set of 26 code words, all in the list with their common spellings (alfa, juliet, whisky, xray). Too small
+# for real depth: only the two words almost nobody remembers (QUEBEC, UNIFORM) are left to score 90, as the gems.
+# Then: node tools/curate.js check ab_nato
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+Alpha
+Bravo
+Charlie
+--- 3
+Delta
+Zulu
+Echo
+Foxtrot
+Tango
+Romeo
+Oscar
+--- 10
+Hotel
+Victor
+Sierra
+Golf
+X-ray
+Whiskey
+Kilo
+Mike
+Lima
+Yankee
+India
+Juliett
+Papa
+November
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Quebec
+Uniform
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

@@ -1,0 +1,391 @@
+list: avatarchars
+# Curated answers for the list "avatarchars" (bank file l-avatarchars.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   571 | Name a character from Avatar: The Last Airbender or Korra
+# The list had 97 names. It now covers both series in full, with the people from the comics and the Kyoshi,
+# Yangchen and Roku novels a fan would name, and the two new faces from the 2026 animated film about grown-up Aang.
+# Then: node tools/curate.js check avatarchars
+
+[said]
+# Most said first: the Avatar, the prince and the waterbender, then the rest of the two teams.
+aang
+zuko
+katara
+--- 3
+sokka
+toph
+iroh
+azula
+appa
+korra
+momo
+--- 10
+fire lord ozai
+suki
+ty lee
+mai
+king bumi
+mako
+bolin
+asami
+tenzin
+admiral zhao
+jet
+avatar roku
+avatar kyoshi
+princess yue
+lin beifong
+jinora
+amon
+naga
+monk gyatso
+zaheer
+--- 30
+# Past here an answer scores 70: characters a viewer knows, but few say first.
+kuvira
+pabu
+varrick
+hakoda
+gran gran
+master pakku
+long feng
+hama
+jeong jeong
+piandao
+ursa
+haru
+teo
+june
+the earth king
+unalaq
+tarrlok
+meelo
+ikki
+pema
+opal
+suyin beifong
+kai
+raava
+vaatu
+avatar wan
+sozin
+azulon
+kyoshi warriors
+the blue spirit
+the painted lady
+tonraq
+eska
+desna
+commander bumi
+hiroshi sato
+zhu li
+lu ten
+smellerbee
+longshot
+the duke
+pipsqueak
+avatar yangchen
+kuruk
+kya
+flopsie
+hei bai
+bato
+the lion turtle
+
+[lure]
+# The running jokes and scene-stealers every fan reaches for.
+cabbage merchant
+the boulder
+foaming mouth guy
+koh
+joo dee
+wan shi tong
+combustion man
+bosco
+
+[gem]
+# Deep but gettable: Sokka's messenger hawk, the Boulder's huge wrestling rival, the fortune teller who reads the
+# clouds, Azula's twin tutors, the nomad who sings about the secret tunnel, the scholar who stays in the library,
+# Mai's baby brother and the swamp's man in a leaf loincloth.
+hawky
+the hippo
+aunt wu
+lo and li
+chong
+professor zei
+tom-tom
+huu
+
+[deep]
+
+[add]
+# ---- nicknames and spellings for answers the list has
+aang|twinkle toes|ang|aangy|the last airbender|kuzon the fire nation student|bonzu pippinpaddleopsicopolis
+katara|sugar queen|katarra|kitara|sapphire fire|master katara
+sokka|snoozles|wang fire|soka|sokka the boomerang guy|captain boomerang
+toph|toph bei fong|the blind bandit|blind bandit|melon lord|the melon lord|chief beifong|tof
+zuko|zucco|zukko|lee|junior
+iroh|uncle|mushi|dragon of the west|the dragon of the west|iro|uncle iro
+azula|azulla|princess azula of the fire nation
+appa|apa|appa the sky bison|sky bison
+momo|momo the lemur
+fire lord ozai|phoenix king|phoenix king ozai|the fire lord|firelord ozai|loser lord|the phoenix king
+suki|sukki
+ty lee|tylee|tai lee
+korra|kora|avatar kora
+mako|mako the firebender
+asami|asami sato the engineer
+cabbage merchant|the cabbage man|cabbage guy|the cabbage guy|cabbage corp guy|lau gan lan
+king bumi|king of omashu|bumi the mad king
+jet|jet the freedom fighter
+admiral zhao|zhao the conqueror|zhao the moon slayer
+avatar roku|roku the avatar
+avatar kyoshi|kyoshi the avatar
+jinora|jinora the airbender
+lin beifong|chief lin beifong|lin bei fong
+amon|amon the equalist
+zaheer|zahir
+kuvira|the great uniter|great uniter
+naga|naga the polar bear dog
+pabu|pabu the fire ferret
+varrick|varick|verrick
+monk gyatso|giatso
+hakoda|chief hakoda
+gran gran|grangran|gran-gran
+master pakku|paku
+princess yue|the moon spirit|moon spirit|princess yue the moon
+long feng|longfeng
+combustion man|sparky sparky boom man|sparky sparky boom|sparky boom boom man
+jeong jeong|jeong jeong the deserter|the deserter
+ursa|zukos mom|zukos mother
+the duke|the duke of the freedom fighters
+smellerbee|smeller bee
+joo dee|judy
+wan shi tong|he who knows ten thousand things|the owl|the knowledge spirit|wan shi tong the owl
+koh|the face stealer|face stealer
+hei bai|heibai|the panda spirit
+june|june the bounty hunter
+the earth king|earth king kuei|kuei|king kuei
+bosco|bosco the bear
+unalaq|unalak|chief unalaq
+suyin beifong|su beifong|su
+raava|rava
+vaatu|vatu
+avatar wan|the first avatar|first avatar
+sozin|sozen
+azulon|fire lord azulon
+kyoshi warriors|the kyoshi warriors|kyoshi warrior
+the blue spirit|blue spirit mask
+foo foo cuddlypoops|foofoo cuddlypoops
+flopsie|flopsy
+nyla|nyla the shirshu
+opal|opal beifong
+avatar yangchen|yangchen the avatar
+pathik|the guru
+kuruk|kuruk the avatar
+baatar jr|baatar junior|bataar jr
+baatar|bataar
+izumi|zukos daughter
+kya|kya ii|katara and sokkas mother
+tonraq|tonrak
+arnook|chief arnook
+kuzon|kuzon the friend
+# ---- Avatar: The Last Airbender
+Foaming Mouth Guy|the foaming mouth guy|foamy mouth guy|foaming at the mouth guy|foam guy
+Hawky|hawky the messenger hawk
+The Hippo|hippo|the big bad hippo|big bad hippo
+Aunt Wu|auntie wu
+Lo and Li|li and lo|lo|li
+Chong|chong the nomad|secret tunnel guy|the secret tunnel guy
+Professor Zei|zei
+Tom-Tom|tom tom|tomtom
+Huu
+Bato|bato of the water tribe
+Hahn
+Master Yu
+Xin Fu
+Lao Beifong|tophs dad|tophs father
+Poppy Beifong|tophs mom|tophs mother
+Tyro
+Lieutenant Jee|jee
+Colonel Shinu|shinu
+Colonel Mongke|mongke
+The Rough Rhinos|rough rhinos
+Yon Rha
+War Minister Qin|qin
+General Fong|fong
+General How
+General Sung
+The Dai Li|dai li|dai li agents
+Song
+Jin
+Pao
+Quon
+Ying
+Than
+Hope|baby hope
+Gansu
+Sela
+Lee the Earth Kingdom Boy|lee of the earth kingdom
+Gow
+Ghashiun
+Sha-Mo|sha mo
+Tho
+Due
+Slim|slim the catgator
+Fang|fang the dragon|rokus dragon
+Ran and Shaw|the dragon masters|ran|shaw|the masters
+Sun Warrior Chief|the sun warrior chief
+Ham Ghao
+Tui and La|tui|la|the moon and ocean spirits|the koi fish|ocean spirit|the ocean spirit
+The Lion Turtle|lion turtle|the lion turtles
+Meng
+Lily
+Moku
+Chey
+Chan
+Ruon-Jian|ruon jian
+On Ji
+Hide
+Shoji
+Kwan|music teacher kwan
+Oma and Shu|oma|shu
+Fire Sage Shyu|shyu
+Ummi
+Chin the Conqueror|chin the great|chin
+Mayor Tong|tong
+Oyaji
+Koko
+Ukano
+Michi
+Warden Poon|poon
+The Warden|warden of the boiling rock
+Ming
+Yagoda
+Sangok
+Bujing|general bujing
+Vachir
+Kahchi
+Ogodei
+Yeh-Lu
+Fat|fat the butler
+Pu-on Tim|puon tim
+The Ember Island Players|ember island players
+Miyuki
+The Unagi|unagi
+The Serpent|serpent of the serpents pass
+The Knowledge Seekers|knowledge seekers
+Dock|xu|bushi|dock xu and bushi
+The Herbalist|herbalist
+Ty Lee's Sisters|ty lin|ty woo
+# ---- the comics and novels
+Noren|ikem
+Mother of Faces|the mother of faces
+Rafa
+Misu
+Loban
+Satoru
+General Old Iron|old iron
+Lady Tienhai|tienhai
+Gilak
+Malina
+Maliq
+Thod
+Kelsang
+Jianzhu
+Rangi
+Yun
+Hei-Ran|hei ran
+Kirima
+Wong
+Lek
+Lao Ge|tieguai
+Father Glowworm
+Xu Ping An
+Zoryu|fire lord zoryu
+Kavik
+Jetsun
+Szeto|avatar szeto
+Sister Disha|disha
+Ta Min
+# ---- The Legend of Korra
+Commander Bumi|bumi ii|bumi jr|aangs son bumi|bumi the son
+Hiroshi Sato|hiroshi|asamis dad|asamis father
+Zhu Li|zhu li moon|zhuli
+P'Li|pli
+Ghazan
+Ming-Hua|ming hua
+Yakone
+The Lieutenant|lieutenant|amons lieutenant
+Tahno
+Toza
+Skoochy
+Hasook
+Shiro Shinobi|the announcer
+Chief Saikhan|saikhan
+President Raiko|raiko
+Buttercup Raiko
+Prince Wu|wu|king wu
+Earth Queen Hou-Ting|the earth queen|earth queen|hou ting
+Gun
+Tu
+Grandma Yin|yin
+Chow
+San
+Shady Shin|shin
+Lightning Bolt Zolt|zolt
+Two Toed Ping|two toed ping
+Viper
+Ginger
+Nuktuk|nuktuk hero of the south
+Juji
+Oogi
+Pepper
+Lefty
+Bum-Ju|bum ju
+Druk|druk the dragon|zukos dragon
+General Iroh|iroh ii|general iroh of the united forces
+Daw
+Otaku
+Ryu
+Yung
+Aiwei
+Hong Li
+Judge Hotah|hotah
+Mula
+Jaya
+Yao
+The Aye-Aye Spirit|aye aye spirit|aye aye
+Xai Bau
+Gommu
+Lu and Gang|lu|gang
+Shaozu
+The Dark Avatar|dark avatar|unavaatu|unavatu
+The Equalists|equalists|equalist
+The Red Lotus|red lotus
+The White Lotus|white lotus|order of the white lotus
+Tokuga
+Wonyong Keum|keum
+Commander Guan|guan
+Jargala
+# ---- Avatar Aang: The Last Airbender (2026 film)
+Tagah
+Yuddah
+# ---- groups the shows treat as one, and family words people type
+The Badgermoles|badgermoles|badger moles|badgermole
+The Freedom Fighters|freedom fighters
+Yu Yan Archers|the yu yan archers|yuyan archers
+Team Avatar|the gaang|gaang|the boomeraang squad
+bosco|basco
+fire lord ozai|zukos dad|zukos father
+azula|zukos sister
+hakoda|kataras dad|sokkas dad
+kya|kataras mom|sokkas mom
+tonraq|korras dad|korras father
+senna|korras mom|korras mother
+
+[drop]
+# The same person twice: "opal" is hand-written, so the data's second copy goes and its name becomes a spelling.
+opal beifong
+
+[show]

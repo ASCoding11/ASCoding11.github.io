@@ -1,0 +1,189 @@
+list: ab_emperors
+# Curated answers for the list "ab_emperors" (bank file l-ab_emperors.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   846 | Name a Roman emperor
+# A closed set, from Augustus (27 BC) to the fall of Constantinople (1453): the western emperors, the rivals who
+# really ruled for a while, and the eastern (Byzantine) emperors, who called themselves Roman emperors to the end.
+# Julius Caesar was never emperor, so he is left out on purpose. The adds fill in eastern emperors the list was
+# missing, plus usual spellings (Latin and Greek forms, numbers, nicknames).
+# Then: node tools/curate.js check ab_emperors
+
+[said]
+# The ones from school and films first, then the Julio-Claudians and the good emperors, then the later big names.
+nero
+augustus
+caligula
+--- 3
+marcus aurelius
+constantine
+commodus
+claudius
+hadrian
+tiberius
+trajan
+--- 10
+octavian
+justinian
+diocletian
+vespasian
+titus
+domitian
+caracalla
+theodosius
+septimius severus
+galba
+otho
+vitellius
+antoninus pius
+nerva
+julian
+aurelian
+valerian
+lucius verus
+geta
+valentinian
+--- 30
+# Past here an answer scores 70: names keen history readers know.
+valens
+maxentius
+licinius
+gallienus
+decius
+severus alexander
+maximinus thrax
+philip the arab
+galerius
+maximian
+honorius
+arcadius
+constantius
+constantius chlorus
+gordian
+gordian iii
+heraclius
+alexios komnenos
+
+[lure]
+# The "weird emperor" picks people love to bring up.
+elagabalus
+romulus augustulus
+pertinax
+
+[gem]
+# Real emperors a few players will know: the man who bought the throne at auction, the three-week Gordian, the
+# general of the year of six emperors, the "Bulgar-slayer", and the last emperor of Constantinople.
+didius julianus
+gordian i
+pupienus
+basil ii
+constantine xi
+jovian
+
+[deep]
+macrinus
+probus
+carus
+constans
+constantius ii
+constantine ii
+gratian
+majorian
+anthemius
+justin
+theodosius ii
+valentinian iii
+claudius gothicus
+leo iii
+
+[add]
+# ---- spellings
+augustus|caesar augustus|augustus caesar|emperor augustus|gaius octavius|augustas
+nero|emperor nero|nero claudius caesar|nero caesar
+caligula|gaius caligula|emperor caligula|caligola|gaius caesar germanicus
+marcus aurelius|marcus aurelious|marcus aurelias|aurelius|marcus aurilius|emperor marcus aurelius
+constantine|constantine the great|constantine i|constantin|emperor constantine|konstantin|constantine 1
+commodus|comodus|commudus
+claudius|claudius i|tiberius claudius|claudious
+hadrian|hadrianus|hadrien|publius aelius hadrianus
+tiberius|tiberius caesar|tiberious
+trajan|trajanus|traian|marcus ulpius trajanus
+justinian|justinian the great|justinian i|justinianus
+diocletian|diocletianus|dioclecian|diocletion
+vespasian|vespasianus|vespasion
+titus|titus flavius vespasianus|emperor titus
+domitian|domitianus
+caracalla|caracala|carracalla
+theodosius|theodosius i|theodosius the great
+septimius severus|septimus severus|severus|septimius
+antoninus pius|antonius pius|antoninus
+lucius verus|verus
+julian|julian ii|flavius julianus
+valentinian|valentinian i|valentinian the great
+heraclius|herakleios|heraklios
+alexios komnenos|alexius comnenus|alexios i komnenos|alexios i|alexius i
+basil ii|basil the bulgar slayer|basil bulgaroktonos|basil 2
+constantine xi|constantine xi palaiologos|constantine palaiologos|constantine palaeologus|constantine 11|last byzantine emperor
+romulus augustulus|romulus augustus|augustulus
+maximinus thrax|maximinus i|maximinus
+philip the arab|philip i|philippus arabs|marcus julius philippus
+claudius gothicus|claudius ii
+didius julianus|didius|julianus
+gordian i|gordian 1|gordianus i
+gordian iii|gordian 3
+constantius chlorus|constantius i
+constantius ii|constantius 2
+leo iii|leo the isaurian|leo 3
+pupienus|pupienus maximus
+# ---- eastern (Byzantine) emperors the list was missing
+Valentinian II|valentinian 2
+Leo II|leo 2
+Constantine III|constantine 3
+Heraklonas|heraclonas
+Constans II|constans 2
+Constantine IV|constantine 4|constantine pogonatos
+Leontios|leontius
+Tiberius III|tiberius 3|apsimar
+Philippikos|philippicus|philippikos bardanes
+Anastasios II|anastasius ii
+Theodosius III|theodosius 3
+Constantine V|constantine 5|constantine copronymus|constantine kopronymos
+Constantine VI|constantine 6
+Leo V|leo the armenian|leo 5
+Michael I|michael rangabe|michael 1
+Michael II|michael the amorian|michael 2
+Theophilos|theophilus
+Constantine VII|constantine porphyrogennetos|constantine porphyrogenitus|constantine 7
+Romanos I Lekapenos|romanos lekapenos|romanus lecapenus|romanos i
+Romanos II|romanus ii|romanos 2
+Nikephoros II Phokas|nikephoros phokas|nicephorus phocas|nikephoros ii
+Constantine VIII|constantine 8
+Zoe|empress zoe|zoe porphyrogenita
+Theodora|empress theodora
+Michael IV|michael 4|michael the paphlagonian
+Michael V|michael 5|michael kalaphates
+Constantine IX Monomachos|constantine monomachos|constantine ix|constantine monomachus
+Isaac I Komnenos|isaac komnenos|isaac comnenus|isaac i
+Romanos IV Diogenes|romanos diogenes|romanus diogenes|romanos iv
+Michael VII Doukas|michael doukas|michael ducas|michael vii
+John II Komnenos|john komnenos|john comnenus|john ii komnenos
+Andronikos I Komnenos|andronikos komnenos|andronicus comnenus|andronikos i
+Alexios III Angelos|alexios iii|alexius iii
+Alexios IV Angelos|alexios iv|alexius iv
+Alexios V Doukas|alexios v|murtzouphlos
+Theodore I Laskaris|theodore laskaris|theodore lascaris
+John III Vatatzes|john vatatzes|john iii doukas vatatzes
+Michael VIII Palaiologos|michael palaiologos|michael palaeologus|michael viii
+Andronikos II Palaiologos|andronikos ii|andronicus ii
+Andronikos III Palaiologos|andronikos iii|andronicus iii
+John V Palaiologos|john v|john v palaeologus
+John VI Kantakouzenos|john kantakouzenos|john cantacuzenus|john vi
+Manuel II Palaiologos|manuel ii|manuel palaiologos|manuel palaeologus
+John VIII Palaiologos|john viii|john viii palaeologus
+# ---- western and third-century rulers the list was missing
+Victorinus|marcus piavonius victorinus
+Marius|marcus aurelius marius
+Quietus
+Macrianus
+Laelianus
+Saloninus
+Constantine the usurper|constantine iii the usurper

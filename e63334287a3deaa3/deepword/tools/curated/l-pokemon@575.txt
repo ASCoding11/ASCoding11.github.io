@@ -1,0 +1,123 @@
+prompt: 575 | Name a Pokémon with exactly seven letters
+# List "pokemon", filter ^.{7}$ (exactly seven characters, and a space counts as one). That is right for a
+# one-word name and wrong for the few names with a space or hyphen, so those are set straight by hand below.
+# Japanese seven-letter names (Koiking for Magikarp) are real names, left alone, and they pay 70.
+
+[said]
+# People count on their fingers through the famous ones first.
+pikachu
+snorlax
+psyduck
+--- 3
+lucario
+umbreon
+sylveon
+mimikyu
+jolteon
+flareon
+machamp
+--- 10
+geodude
+scyther
+moltres
+ivysaur
+rattata
+haunter
+chansey
+koffing
+diglett
+dratini
+pidgeot
+metapod
+torchic
+treecko
+turtwig
+froakie
+popplio
+grookey
+fuecoco
+leafeon
+--- 30
+# Past here an answer scores 70. The list's own order carries on after these lines.
+glaceon
+chespin
+groudon
+darkrai
+suicune
+jirachi
+zoroark
+wailord
+steelix
+slowbro
+marowak
+starmie
+weezing
+porygon
+nidoran
+kadabra
+dugtrio
+spearow
+goldeen
+dewgong
+tangela
+omastar
+venonat
+machoke
+seaking
+wingull
+corsola
+roselia
+grovyle
+bayleef
+quilava
+braixen
+dartrix
+servine
+pignite
+noctowl
+happiny
+cubchoo
+bibarel
+taillow
+linoone
+
+[lure]
+
+[deep]
+
+[gem]
+# The heart-shaped fish and the invisible chameleon from the list, then the dinosaur that grows bananas under its
+# chin, the deep-sea fish with a lamp, the pig that dances with pearls, the anteater made of fire, the fish with
+# the psychic lump on its head and the paper-thin origami swordsman.
+luvdisc
+kecleon
+tropius
+lanturn
+grumpig
+heatmor
+bruxish
+kartana
+
+[add]
+# Seven letters with a hyphen in the middle, which the filter counts as an eighth character.
+jangmo-o
+hakamo-o
+wo-chien
+
+[drop]
+# Six letters and a space or hyphen: Mr. Mime, Mime Jr., Mr. Rime, Ting-Lu, Kommo-o.
+mr mime
+mime jr
+mr rime
+ting-lu
+kommo-o
+# Let through only by a seven-character misspelling or a spaced spelling ("mew two", "meowith", "gyrados",
+# "arcanin", "ghastly", "unknown"): the real names are not seven letters long.
+mewtwo
+meowth
+gyarados
+arcanine
+gastly
+unown
+# One of the list's lures, in here only under its Japanese name (Sonansu).
+wobbuffet

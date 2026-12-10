@@ -1,0 +1,111 @@
+list: olympichosts
+# Curated answers for the list "olympichosts" (bank file l-olympichosts.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   627 | Name a city that has hosted, or been picked to host, the Olympics
+#   628 | Name a city that has hosted the Winter Olympics
+# A closed set, checked December 2026: every Summer host from Athens 1896 to Paris 2024, every Winter host from
+# Chamonix 1924 to Milan and Cortina 2026, and the ones already picked: Los Angeles 2028, the French Alps 2030,
+# Brisbane 2032, Salt Lake City 2034. (2036 will not be chosen before 2029, and 2038 is still only being talked
+# over with Switzerland.) "Picked to host" also lets in the two cities that won a Games and never held it: Chicago
+# was given 1904 before it moved to St Louis, and Denver was given the 1976 Winter Games and handed them back after
+# Colorado voted against paying. The 2030 host is a region, not a city, but it is the name the IOC picked, so it is
+# accepted.
+# Then: node tools/curate.js check olympichosts
+
+[said]
+# Most said first: the last three Summer hosts and the next one, then the other recent Games.
+paris
+los angeles
+tokyo
+--- 3
+london
+beijing
+athens
+rio de janeiro
+sydney
+barcelona
+atlanta
+--- 10
+salt lake city
+vancouver
+milan
+berlin
+rome
+moscow
+seoul
+munich
+montreal
+mexico city
+sochi
+brisbane
+calgary
+pyeongchang
+cortina dampezzo
+turin
+melbourne
+stockholm
+amsterdam
+helsinki
+--- 30
+# Past here an answer scores 70: Winter hosts people know when reminded.
+oslo
+innsbruck
+sapporo
+
+[lure]
+# The "nobody will say this" Winter picks that lots of people say.
+sarajevo
+lillehammer
+lake placid
+nagano
+
+[gem]
+# 1920, 1904, the first Winter Games, the 1936 double-barrelled one, the 1960 Games by Lake Tahoe (the resort has
+# since been renamed Palisades Tahoe, and its old name is not accepted: the school-safe check refuses it), and
+# the city that said no.
+antwerp
+st louis
+chamonix
+garmisch-partenkirchen
+palisades tahoe
+denver
+
+[deep]
+
+[add]
+# ---- picked to host
+Denver|denver colorado
+Chicago|chicago illinois
+French Alps|alpes francaises|french alps 2030|the french alps|alps
+# ---- spellings
+athens|athina|athens greece
+paris|paris france
+london|london england
+los angeles|l a|los angeles california|city of angels
+tokyo|tokio|tokyo japan
+beijing|bei jing|beijing china
+rio de janeiro|rio de janiero|rio brazil
+sydney|sidney|sydney australia
+atlanta|atl|atlanta georgia
+seoul|seoul south korea
+moscow|moskva
+munich|münchen|munchen|muenchen
+mexico city|ciudad de mexico|cdmx|mexico df|mexico
+rome|roma
+salt lake city|slc|salt lake|salt lake city utah
+vancouver|vancouver bc
+sochi|sotchi
+milan|milano cortina|milano-cortina|milan italy
+helsinki|helsingfors
+brisbane|brissie|brisbane queensland
+cortina dampezzo|cortina d ampezzo|cortina d'ampezzo
+innsbruck|insbruck
+lillehammer|lilehammer|lillehamer
+turin|turin italy
+pyeongchang|pyongchang|peyongchang
+antwerp|antwerpen|anvers
+st louis|st louis missouri
+chamonix|chamonix mont blanc
+st moritz|sankt moritz
+garmisch-partenkirchen|partenkirchen
+palisades tahoe|olympic valley|lake tahoe|tahoe

@@ -1,0 +1,31 @@
+prompt: 626 | Name a World Cup country (men's finals) that starts with S or C
+
+[said]
+spain
+croatia
+switzerland
+--- 3
+south korea
+senegal
+canada
+colombia
+sweden
+saudi arabia
+cameroon
+--- 10
+scotland
+south africa
+serbia
+chile
+costa rica
+czech republic
+china
+
+[lure]
+
+[deep]
+
+[gem]
+cuba
+cape verde
+curacao

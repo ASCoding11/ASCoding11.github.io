@@ -1,0 +1,124 @@
+prompt: 299 | Name a sport you do in or on the water
+# The filter names 21 water sports, all correct. Many more happen in a pool, a river or the sea; they are let in
+# under [add].
+
+[said]
+swimming
+surfing
+water polo
+--- 3
+diving
+rowing
+sailing
+kayaking
+canoeing
+fishing
+water skiing
+--- 10
+scuba diving
+snorkeling
+paddleboarding
+wakeboarding
+synchronized swimming
+rafting
+jet skiing
+windsurfing
+kitesurfing
+bodyboarding
+triathlon
+cliff diving
+white water rafting
+dragon boat racing
+open water swimming
+water aerobics
+free diving
+lifesaving
+skimboarding
+high diving
+--- 30
+spearfishing
+wake surfing
+surf lifesaving
+powerboat racing
+kneeboarding
+fly fishing
+springboard diving
+platform diving
+wild swimming
+bodysurfing
+big wave surfing
+sea kayaking
+whitewater kayaking
+canoe slalom
+canoe sprint
+dinghy sailing
+coastal rowing
+ironman
+aquathlon
+cave diving
+canyoning
+wing foiling
+
+[lure]
+underwater hockey
+flyboarding
+
+[deep]
+
+[gem]
+underwater rugby
+finswimming
+canoe polo
+outrigger canoeing
+coasteering
+bog snorkelling
+swimrun
+barefoot water skiing
+
+[add]
+jet skiing
+bodyboarding
+skimboarding
+wake surfing
+kneeboarding
+dragon boat racing
+canoe polo
+underwater hockey
+underwater rugby
+open water swimming
+wild swimming
+surf lifesaving
+lifesaving
+powerboat racing
+high diving
+platform diving
+springboard diving
+white water rafting
+coastal rowing
+dinghy sailing
+fly fishing
+spearfishing
+finswimming
+cave diving
+water aerobics
+aquathlon
+swimrun
+ironman
+canoe slalom
+canoe sprint
+sea kayaking
+whitewater kayaking
+outrigger canoeing
+bodysurfing
+big wave surfing
+wing foiling
+foil surfing
+barefoot water skiing
+coasteering
+ice swimming
+flyboarding
+bog snorkelling
+surf ski
+canyoning
+
+[drop]

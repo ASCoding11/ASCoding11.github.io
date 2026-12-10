@@ -1,0 +1,698 @@
+list: flowers
+# Curated answers for the list "flowers" (bank file l-flowers.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   277 | Name a flower
+#   464 | Name a flower that is also used as a girl's name   (a hand-written filter: see l-flowers@464.txt)
+#   700 | Name a flower that is also used as a first name    (a hand-written filter: see l-flowers@700.txt)
+# The list already had 4,700 species from the data (mostly orchids, roses, irises and lilies by species), so this
+# file ranks the flowers people say, adds the garden, wild and florist names the data missed, and drops a few
+# entries that are not flowers.
+# Then: node tools/curate.js check flowers
+
+[said]
+# What people actually say, most said first: the bouquet flowers, then the garden and the meadow.
+rose
+sunflower
+tulip
+--- 3
+daisy
+lily
+daffodil
+orchid
+dandelion
+lavender
+carnation
+--- 10
+poppy
+violet
+lotus
+cherry blossom
+hibiscus
+marigold
+iris
+peony
+hydrangea
+lilac
+chrysanthemum
+jasmine
+pansy
+petunia
+buttercup
+bluebell
+magnolia
+geranium
+water lily
+honeysuckle
+--- 30
+# Past here an answer scores 70: flowers most people know, but few say first.
+morning glory
+poinsettia
+azalea
+begonia
+dahlia
+gardenia
+camellia
+crocus
+hyacinth
+zinnia
+lily of the valley
+calla lily
+tiger lily
+clover
+snowdrop
+primrose
+black eyed susan
+wisteria
+amaryllis
+cactus flower
+aster
+cosmos
+gladiolus
+hollyhock
+impatiens
+sweet pea
+plumeria
+bougainvillea
+rhododendron
+heather
+thistle
+goldenrod
+queen annes lace
+gerbera
+freesia
+anemone
+columbine
+lupine
+larkspur
+nasturtium
+periwinkle
+phlox
+ranunculus
+verbena
+oleander
+passionflower
+protea
+coneflower
+cornflower
+clematis
+dogwood
+chamomile
+delphinium
+easter lily
+apple blossom
+orange blossom
+daylily
+stargazer
+baby's breath
+
+[lure]
+# The "unusual" flowers lots of people reach for.
+corpse flower
+edelweiss
+bird of paradise
+forget me not
+snapdragon
+bleeding heart
+foxglove
+lady's slipper orchids
+
+[gem]
+# Real, findable, and a small joy to think of: the leafless orchid of the swamps, the biggest single flower on
+# Earth, Australia's furry paws, a cosmos that smells of chocolate, the hooded woodland preacher, and three whose
+# names say what they look like.
+ghost orchid
+rafflesia
+kangaroo paw
+chocolate cosmos
+jack in the pulpit
+red hot poker
+love lies bleeding
+bat flower
+
+[deep]
+
+[add]
+# ---- "rose flower", "lily flower": the plain names with "flower" after them
+rose|rose flower
+tulip|tulip flower
+daisy|daisy flower
+lily|lily flower
+daffodil|daffodil flower
+orchid|orchid flower
+dandelion|dandelion flower
+lavender|lavender flower
+carnation|carnation flower
+poppy|poppy flower
+violet|violet flower
+hibiscus|hibiscus flower
+marigold|marigold flower
+iris|iris flower
+peony|peony flower
+hydrangea|hydrangea flower
+lilac|lilac flower
+chrysanthemum|chrysanthemum flower
+jasmine|jasmine flower
+pansy|pansy flower
+petunia|petunia flower
+buttercup|buttercup flower
+bluebell|bluebell flower
+magnolia|magnolia flower
+geranium|geranium flower
+water lily|water lily flower
+honeysuckle|honeysuckle flower
+morning glory|morning glory flower
+poinsettia|poinsettia flower
+azalea|azalea flower
+begonia|begonia flower
+dahlia|dahlia flower
+gardenia|gardenia flower
+camellia|camellia flower
+crocus|crocus flower
+hyacinth|hyacinth flower
+zinnia|zinnia flower
+lily of the valley|lily of the valley flower
+calla lily|calla lily flower
+Tiger lily|tiger lily flower
+clover|clover flower
+snowdrop|snowdrop flower
+primrose|primrose flower
+black eyed susan|black eyed susan flower
+wisteria|wisteria flower
+amaryllis|amaryllis flower
+aster|aster flower
+cosmos|cosmos flower
+gladiolus|gladiolus flower
+hollyhock|hollyhock flower
+impatiens|impatiens flower
+sweet pea|sweet pea flower
+plumeria|plumeria flower
+bougainvillea|bougainvillea flower
+rhododendron|rhododendron flower
+heather|heather flower
+thistle|thistle flower
+goldenrod|goldenrod flower
+queen annes lace|queen annes lace flower
+gerbera|gerbera flower
+freesia|freesia flower
+anemone|anemone flower
+columbine|columbine flower
+lupine|lupine flower
+larkspur|larkspur flower
+nasturtium|nasturtium flower
+periwinkle|periwinkle flower
+phlox|phlox flower
+ranunculus|ranunculus flower
+verbena|verbena flower
+oleander|oleander flower
+protea|protea flower
+clematis|clematis flower
+dogwood|dogwood flower
+Easter lily|easter lily flower
+daylily|daylily flower
+stargazer|stargazer flower
+baby's breath|baby's breath flower
+edelweiss|edelweiss flower
+bird of paradise|bird of paradise flower
+forget me not|forget me not flower
+snapdragon|snapdragon flower
+bleeding heart|bleeding heart flower
+foxglove|foxglove flower
+# ---- the everyday names, with the spellings people type
+rose|roses|red rose|rosa|rosebud|rose bud|pink rose|garden rose|blue rose|black rose|hybrid tea rose|hybrid tea|floribunda|floribunda rose|grandiflora rose|miniature rose|knock out rose|english rose|rambling rose|long stemmed rose
+tulip|tulips|parrot tulip|double tulip|black tulip|red tulip
+daisy|daisies|common daisy|english daisy|bellis
+sunflower|sunflowers|sunflour|helianthus
+lily|lilies|lilium|lilys|lillies|asiatic lily|oriental lily|trumpet lily|casa blanca lily
+daffodil|daffodils|dafodill|daffodile|daffodills|king alfred daffodil|double daffodil
+orchid|orchids|orchidaceae
+dandelion|dandelions|dandilions|taraxacum
+carnation|carnations
+lavender|lavenders|lavandula
+poppy|poppies|red poppy|common poppy|corn poppy|field poppy|flanders poppy
+violet|violets
+lilac|lilacs|syringa
+marigold|marigolds|tagetes|merigold
+hibiscus|hibiscuses
+peony|peonies|paeonia|pioney
+hydrangea|hydrangeas|hortensia|hydrengea
+iris|irises
+chrysanthemum|chrysanthemums|mums|crysanthamum|chrisanthemum|chrysanthemem|spider mum
+cherry blossom|cherry blossoms|sakura|cherry flower
+lotus|lotuses|lotus blossom|water lotus
+jasmine|jasmines|yasmin
+magnolia|magnolias
+azalea|azaleas
+begonia|begonias
+petunia|petunias
+geranium|geraniums|pelargonium|pelargoniums
+pansy|pansies
+zinnia|zinnias|zinnea
+dahlia|dahlias|pompom dahlia|dinner plate dahlia|black dahlia
+gardenia|gardenias
+camellia|camellias|cammelia
+snapdragon|snapdragons|antirrhinum
+forget me not|forget me nots|myosotis|forget me knot|forgetmenots
+bluebell|bluebells
+buttercup|buttercups
+crocus|crocuses|croci
+hyacinth|hyacinths
+morning glory|morning glories|ipomoea
+honeysuckle|honeysuckles
+poinsettia|poinsettias|christmas flower|christmas star
+gerbera|gerbera daisy|gerbera daisies|gerberas|barberton daisy|transvaal daisy|gerber daisy
+aster|asters
+foxglove|foxgloves|digitalis
+freesia|freesias
+gladiolus|gladioluses|glads|sword lily
+hollyhock|hollyhocks
+larkspur|larkspurs
+lupine|lupines|lupin|lupins
+nasturtium|nasturtiums
+periwinkle|periwinkles
+phlox|phloxes|garden phlox
+primrose|primroses
+ranunculus|ranunculuses|persian buttercup
+sweet pea|sweet peas|sweetpea
+verbena|verbenas
+wisteria|wisterias
+anemone|anemones|anenome
+amaryllis|amaryllises|hippeastrum
+bird of paradise|birds of paradise|strelitzia
+bleeding heart|bleeding hearts|dicentra
+calla lily|calla lilies|calla|cala lily
+clematis|clematises
+columbine|columbines|aquilegia|grannys bonnet
+cornflower|cornflowers|bachelor button|bachelors buttons|bluebottle
+daylily|daylilies|day lily|day lilies|hemerocallis
+goldenrod|golden rod|solidago
+heather|heathers|calluna
+impatiens|busy lizzie|busy lizzy|impatients
+lily of the valley|convallaria|lilly of the valley
+oleander|oleanders
+passionflower|passion flowers|passiflora
+plumeria|plumerias
+protea|proteas|sugarbush
+queen annes lace|wild carrot
+snowdrop|snowdrops|galanthus
+stargazer|stargazer lily|star gazer lily
+thistle|thistles|scotch thistle|scottish thistle
+trillium|trilliums
+water lily|water lilies|waterlily|waterlilies|lily pad flower|nymphaea
+yarrow|achillea|milfoil
+black eyed susan|black eyed susans|rudbeckia
+bougainvillea|bouganvillia
+coneflower|coneflowers
+lisianthus|eustoma|prairie gentian
+statice|sea lavender|limonium
+baby's breath|gypsophila|baby breath|babies breath
+clover|clovers|red clover|white clover|shamrock|four leaf clover
+cactus flower|cactus blossom|cactus
+corpse flower|titan arum|corpse plant|amorphophallus
+dianthus|dianthus flower
+salvia|sage|ornamental sage|scarlet sage
+celosia|cockscomb
+cyclamen|cyclamens
+portulaca|moss rose|purslane flower
+fuchsia|fuchsias
+allium|ornamental onion|alliums
+bellflower|bellflowers|campanula
+edelweiss|edelweis
+rhododendron|rhododendrons|rhodies|rhodedendron|rododendron
+Tiger lily|tiger lilies
+Easter lily|easter lilies
+California poppy|california poppies|golden poppy
+Evening primrose|evening primroses
+rose of Sharon|althea|rose of sharon hibiscus
+mountain laurel|laurel|kalmia
+sweet-briar|briar|briar rose|eglantine
+devil in the bush|nigella|love in a mist
+viola|violas
+narcissus|narcissi
+wallflower|wallflowers
+cowslip|cowslips
+Harebell|harebells
+Moth orchid|phalaenopsis
+Flamingo Flower|laceleaf|tailflower
+Lady's Slipper Orchids|lady slipper|ladys slipper|lady slipper orchid|ladys slipper orchid
+rhododendron|rosebay
+Butterfly-bush|buddleia|buddleja
+Four o'Clock flower|four o clock|four oclocks
+pot marigold|calendula
+ox-eye daisy|oxeye|moon daisy
+fritillary|fritillaria|snakeshead fritillary
+montbretia|crocosmia
+African-lily|agapanthus|lily of the nile
+Blanket Flower|gaillardia
+forsythia|forsythias
+gentian|gentians
+Indian shot|canna|cannas
+dogwood|dogwood blossom
+orange blossom|orange blossoms
+Texas bluebonnet|bluebonnet|bluebonnets|blue bonnet
+grape hyacinth|muscari
+# ---- garden flowers the list was missing
+delphiniums|Delphinium
+Lobelia|lobelias
+hellebore|hellebores|helleborus
+Chamomile|camomile|chamomile flower|german chamomile
+alyssum|sweet alyssum|alysum
+tenweeks stock|stocks|stock flower|gillyflower|matthiola
+Candytuft|iberis
+Ageratum|floss flower|flossflower
+heliotrope|cherry pie plant
+Calibrachoa|million bells
+African daisy|osteospermum|cape daisy
+Cineraria
+Scabious|scabiosa|pincushion flower
+Hosta|plantain lily|hostas
+Coral bells|heuchera
+Sedum|stonecrop
+Red hot poker|kniphofia|torch lily|red hot pokers
+Nerine|guernsey lily
+Clivia|natal lily
+summer snowflake|Snowflake|leucojum
+Squill|scilla
+Crown imperial
+glory-of-the-snow|chionodoxa
+Anemone hepatica|liverleaf
+Bloodroot
+fawnlily|trout lily|adders tongue|erythronium|fawn lily
+Jack in the pulpit|jack in the pulpits
+Mayapple|may apple
+Indian paintbrush|paintbrush|prairie fire flower
+Fireweed|rosebay willowherb|willowherb
+Shooting star
+Camas|camas lily|quamash|camassia
+Mariposa lily
+Bitterroot
+Ironweed
+Milkweed|butterfly milkweed|asclepias
+Bee balm|monarda|bergamot flower|oswego tea
+Blazing Star|liatris|gayfeather
+Boneset
+Turtlehead
+Obedient plant
+Penstemon|beardtongue|beard tongue
+Gaura
+common mallow|mallows
+Vetch
+Sweet clover
+Broom|scotch broom
+Gorse|furze
+Daphne
+Viburnum|snowball bush|snowball
+Weigela
+Mock orange|philadelphus
+Deutzia
+Spirea|spiraea|bridal wreath
+Hawthorn blossom|may blossom|hawthorn flower
+Apple blossom|apple blossoms
+Peach blossom|peach blossoms
+Plum blossom|plum blossoms
+Almond blossom
+Jacaranda|jacaranda blossom
+Ixora|jungle geranium
+Allamanda|golden trumpet
+Mandevilla|dipladenia
+lobsterclaw|heliconia
+Ginger lily|torch ginger|red ginger|ginger flower
+Peace lily|spathiphyllum
+Banksia
+Waratah
+Kangaroo paw|kangaroo paws
+Wattle|golden wattle|wattle flower|mimosa
+Grevillea|spider flower grevillea
+Sturt's desert pea|desert pea
+Flannel flower
+Kowhai
+Pohutukawa
+Water hyacinth
+Pickerelweed
+Rafflesia|stinking corpse lily|corpse lily
+Bat flower|black bat flower|tacca
+Moonflower|moon flower
+Queen of the night|night blooming cereus|night blooming cactus
+Angel's trumpet|brugmansia
+Monkshood|aconite|wolfsbane|wolfs bane
+Lungwort|pulmonaria
+Comfrey
+Borage|starflower
+Chicory|chicory flower
+Knapweed
+Teasel
+Tansy
+Feverfew
+Shasta daisy
+Coltsfoot
+Ragwort
+Hawkweed
+Celandine|lesser celandine|greater celandine
+Corydalis
+Aubrieta|aubretia|rock cress
+Cuckoo flower|ladys smock
+Johnny-jump-up|Heartsease|johnny jump ups
+St John's wort|hypericum
+Rock rose|rockrose|cistus
+Wood sorrel|oxalis|shamrock flower
+Flax|flax flower|blue flax
+Scarlet pimpernel|pimpernel
+Loosestrife|purple loosestrife
+Bindweed
+Jacob's ladder|polemonium
+Veronica|speedwell|veronica flower
+Toadflax|butter and eggs|linaria
+Mullein
+Self heal|selfheal|heal all
+Bugle|bugleweed|ajuga
+Catmint|catnip|nepeta
+Elderflower|elder flower|elderflowers
+Valerian|red valerian|garden valerian
+Star of Bethlehem
+paperwhite narcissus|paperwhite|paperwhites
+Saffron|saffron crocus|saffron flower
+Vanilla orchid|vanilla
+Arum|lords and ladies|cuckoo pint
+Strawflower|everlasting|everlasting flower|paper daisy|everlasting daisy
+Globe amaranth|gomphrena
+amaranth|Love-lies-bleeding|amaranthus|tassel flower
+Cleome|spider flower
+Polyanthus|primula
+Calceolaria|slipper flower|slipperwort|pocketbook plant
+Gloxinia
+African violet|african violets|saintpaulia
+Cape primrose|streptocarpus
+Kalanchoe|flaming katy
+Christmas cactus|thanksgiving cactus
+Cattleya|corsage orchid
+Dendrobium
+Cymbidium
+Oncidium
+Vanda
+Coreopsis|tickseed
+Nemesia
+Diascia|twinspur
+Bacopa
+Torenia|wishbone flower
+Browallia
+Clarkia|godetia
+Mimulus|monkey flower|monkeyflower|sticky monkey flower
+Schizanthus|butterfly flower|poor mans orchid
+Tithonia|mexican sunflower
+Arctotis
+Ice plant|livingstone daisy|mesembryanthemum
+Lewisia
+Saxifrage
+Rock jasmine
+Globeflower|globe flower|trollius
+Meadowsweet
+Meadow rue|thalictrum
+Baneberry
+Goat's beard|goatsbeard|aruncus
+Lady's mantle|alchemilla
+Geum|avens
+Cinquefoil|potentilla
+Russian sage|perovskia
+Hyssop|anise hyssop|agastache
+Catchfly|silene|campion|red campion|bladder campion
+Ragged robin
+Soapwort|bouncing bet
+Corn cockle
+Rose campion|lychnis|maltese cross
+Sea holly|eryngium
+Globe thistle|echinops
+Cardoon|artichoke flower
+Safflower
+Leopard's bane|doronicum
+Ligularia
+Elecampane
+Arnica
+Marguerite|marguerite daisy|paris daisy|argyranthemum
+Pyrethrum|painted daisy
+Bergenia|elephant ears
+Brunnera|siberian bugloss
+Viper's bugloss|echium
+Hound's tongue
+Linnea|twinflower|linnaea
+Bryony|white bryony
+Jessamine|carolina jessamine|yellow jessamine|carolina jasmine
+Erica|ericas|cape heath
+Angelica|wild angelica|garden angelica
+Myrtle|common myrtle|true myrtle|myrtle flower
+Bluebeard|caryopteris
+Chinese lantern|chinese lantern plant|physalis
+Balloon flower|platycodon
+Toad lily|tricyrtis
+Foxtail lily|eremurus|desert candle
+Pineapple lily|eucomis
+Spider lily|lycoris|red spider lily|hurricane lily
+Rain lily|zephyr lily|zephyranthes
+Blood lily|haemanthus
+Gloriosa lily|flame lily|glory lily|gloriosa
+Swamp lily|Crinum|crinum lily
+Ixia|african corn lily
+Sparaxis|harlequin flower
+Watsonia
+Babiana
+Tigridia|tiger flower
+Dierama|angels fishing rod
+Puschkinia
+Chincherinchee|ornithogalum
+Bluestar|amsonia
+Baptisia|false indigo|wild indigo
+Prairie smoke
+Pussytoes
+Spring beauty|claytonia
+Virginia bluebell|virginia bluebells|mertensia
+Solomon's seal
+Bellwort
+Foamflower|tiarella
+Bunchberry
+Twinleaf
+Swamp milkweed
+Fringed gentian
+turk's-cap lily|turks cap
+japanese rose|beach rose
+Prickly pear flower|prickly pear blossom
+Yucca flower|yucca
+Saguaro blossom|saguaro flower
+Brittlebush
+Globemallow|globe mallow
+Sand verbena
+Tidy tips
+Owl's clover
+Mission bells
+Matilija poppy
+prairie coneflower|Mexican hat
+firewheel|indian blanket|indian blanket flower
+Winecup|wine cup|poppy mallow
+Spiderwort|tradescantia
+Fire pink
+Atamasco lily
+Trailing arbutus|mayflower|epigaea
+Rose pogonia
+Arctic poppy
+Iceland poppy
+Oriental poppy
+Himalayan blue poppy|blue poppy|meconopsis
+Welsh poppy
+Shirley poppy
+Dutch iris
+Yellow Iris|Flag iris
+Victoria water lily
+Lady's bedstraw
+Agrimony
+Eyebright
+Betony
+Yellow rattle
+Bird's foot trefoil|trefoil
+Sainfoin
+Devil's bit scabious
+Field scabious
+Red dead nettle|dead nettle|deadnettle
+Ground ivy
+Stitchwort|greater stitchwort
+Wood avens|herb bennet
+Sweet woodruff|woodruff
+Ramsons|wild garlic|wild garlic flower
+Sea campion
+Sea aster
+Jade vine
+Flame vine
+Trumpet vine|trumpet creeper|campsis
+Coral vine
+Bleeding heart glory bower|glory bower|clerodendrum
+Black eyed susan vine|thunbergia
+Cup and saucer vine
+Brackenridge's rosemallow|yellow hibiscus
+Tiare|tahitian gardenia
+Ylang ylang
+Champaca
+Crown flower
+Shrimp plant
+Firecracker plant
+Pentas|egyptian starcluster
+Plumbago|leadwort
+Angelonia
+Duranta
+desert rose|adenium
+Crown of thorns
+Bromeliad
+Hoya|wax plant|wax flower
+Stephanotis|madagascar jasmine
+Waxflower|geraldton wax
+Leucadendron
+Pincushion protea|leucospermum
+Blushing bride protea|serruria
+Guzmania
+Medinilla
+Osmanthus|sweet olive|tea olive
+Wintersweet
+Witch hazel|witch hazel blossom
+Edgeworthia|paperbush
+Pieris|lily of the valley bush|andromeda
+Enkianthus
+Flowering currant
+Abelia
+Hebe
+Escallonia
+Ceanothus|california lilac
+Choisya|mexican orange blossom
+Fremontia|flannel bush
+tree mallow|lavatera
+Abutilon|flowering maple|chinese lantern flower
+Hardy hibiscus
+Ilima
+Naupaka
+Ohia lehua|lehua
+Blue daisy|felicia
+Swan river daisy|brachyscome
+Billy buttons|craspedia
+Pink heath|common heath|epacris
+Royal bluebell
+Christmas bells
+Christmas bush
+Chatham Island forget me not
+Peruvian daffodil|hymenocallis
+baby blue eyes|nemophila
+Arabian jasmine|pikake|sampaguita
+Standing cypress
+
+[drop]
+# Two teas, a rose variety with a baseball name, and the fruit tree (flowering quince stays).
+the king of tea
+tieguanyin
+home run
+quince
+# "blossom" alone is not the ox-eye daisy, and love-in-a-mist is nigella, not a passionflower
+ox-eye daisy|blossom
+passionflower|love in a mist
+
+[show]
+delphiniums|Delphinium
+lady's slipper orchids|Lady's slipper orchid
+devil in the bush|Nigella
+tenweeks stock|Stock
+amaranth|Love-lies-bleeding
+cowflock|Marsh marigold
+lobsterclaw|Heliconia
+fawnlily|Trout lily

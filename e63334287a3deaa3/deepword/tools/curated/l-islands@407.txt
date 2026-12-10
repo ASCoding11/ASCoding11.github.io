@@ -1,0 +1,87 @@
+prompt: 407 | Name an island with two or more words in its name
+# List "islands", filter [a-z] [a-z]. Every island passes through a spelling such as "Cuba island", which scores
+# 70 at most (the game's own rule for "only through another spelling"), so the depth here is real two-word names.
+
+[said]
+new zealand
+sri lanka
+puerto rico
+--- 3
+long island
+great britain
+easter island
+staten island
+hong kong
+isle of man
+key west
+--- 10
+marthas vineyard
+ellis island
+isle of wight
+cayman islands
+virgin islands
+canary islands
+galapagos islands
+faroe islands
+falkland islands
+bora bora
+new guinea
+vancouver island
+prince edward island
+saint lucia
+st thomas
+big island
+hilton head
+outer banks
+turks and caicos
+south island
+--- 30
+north island
+baffin island
+victoria island
+liberty island
+isle of skye
+tierra del fuego
+new caledonia
+solomon islands
+marshall islands
+cook islands
+aleutian islands
+channel islands
+british isles
+isle of capri
+padre island
+st barts
+st croix
+grand cayman
+kangaroo island
+fraser island
+christmas island
+cape breton
+mackinac island
+phi phi
+koh samui
+robinson crusoe island
+
+[lure]
+rhode island
+coney island
+treasure island
+
+[gem]
+# Real two-word islands a few players will know: the island that turns every visitor away, the most remote
+# inhabited island, the Star Wars monastery rock, the tidal abbey in France, the Australian island with its own
+# tall volcanic peaks, the wolf-and-moose island in Lake Superior, the wild-horse island off Nova Scotia, and the
+# Russian Arctic island of the big bomb test.
+north sentinel island
+tristan da cunha
+skellig michael
+mont saint michel
+lord howe island
+isle royale
+sable island
+novaya zemlya
+
+[add]
+
+[drop]

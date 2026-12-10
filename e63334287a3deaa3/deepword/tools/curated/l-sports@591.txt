@@ -1,0 +1,142 @@
+prompt: 591 | Name a sport you could still play in the rain
+# The filter reads the question two ways and both are fair: sports that carry on outdoors in the rain (the
+# football codes, running, water sports, golf) and indoor sports you can play on a rainy day. Tennis, cricket,
+# baseball and NASCAR on ovals stop for rain, so they stay out. Missing ones go under [add]: the muddy endurance
+# races, more water sports, and racing that runs on wet tyres (Formula 1, rallying, motocross).
+
+[said]
+soccer
+swimming
+american football
+--- 3
+rugby
+running
+basketball
+golf
+volleyball
+surfing
+hockey
+--- 10
+bowling
+cross country
+lacrosse
+field hockey
+flag football
+kayaking
+rowing
+fishing
+ultimate frisbee
+water polo
+table tennis
+badminton
+boxing
+wrestling
+gymnastics
+cycling
+diving
+sailing
+marathon
+triathlon
+--- 30
+hiking
+canoeing
+mountain biking
+trail running
+dodgeball
+darts
+chess
+esports
+yoga
+dance
+weightlifting
+karate
+judo
+taekwondo
+squash
+racquetball
+pickleball
+billiards
+cheerleading
+figure skating
+curling
+rock climbing
+scuba diving
+snorkeling
+paddleboarding
+windsurfing
+kitesurfing
+wakeboarding
+water skiing
+rafting
+handball
+netball
+futsal
+trampoline
+fencing
+rugby league
+rugby union
+touch football
+
+[lure]
+underwater hockey
+obstacle course racing
+white water rafting
+
+[deep]
+
+[gem]
+fistball
+cyclocross
+fell running
+orienteering
+canicross
+shinty
+coasteering
+bog snorkelling
+
+[add]
+# Fistball famously plays on through rain. Cyclocross, fell running and canicross are at their muddiest in it.
+formula 1
+rallying
+motocross
+enduro
+karting
+cyclocross
+canicross
+rogaining
+adventure racing
+skyrunning
+ultramarathon
+ironman
+duathlon
+aquathlon
+swimrun
+canyoning
+coasteering
+wild swimming
+surf lifesaving
+lifesaving
+underwater hockey
+underwater rugby
+water aerobics
+canoe polo
+jet skiing
+skimboarding
+bodysurfing
+big wave surfing
+sea kayaking
+whitewater kayaking
+canoe slalom
+outrigger canoeing
+spearfishing
+fly fishing
+road cycling
+gravel racing
+tag rugby
+fistball
+bog snorkelling
+beach soccer
+ice swimming
+dragon boat racing
+
+[drop]

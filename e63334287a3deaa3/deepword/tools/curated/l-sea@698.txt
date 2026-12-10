@@ -1,0 +1,302 @@
+prompt: 698 | Name a sea creature with a land animal or object in its name
+# List "sea". The filter is a hand-written list of about 80 words looked for anywhere in a name. It takes animals,
+# things, foods and people's jobs (king, nurse, pilot, clown), so the adds below follow the same idea. Two faults
+# patched here:
+#   - it misses most such names (bull shark, coconut crab, sand dollar, pistol shrimp ...): [add] lets them in;
+#   - a word can match inside another word (harp in sharpnose, king in basking, bat in albatross, bell in
+#     whitebelly, cat in delicate): [drop] takes those out.
+
+[said]
+# The two everyone has at once, then the sharks and reef fish named after land animals.
+starfish
+seahorse
+swordfish
+--- 3
+sea lion
+hammerhead shark
+tiger shark
+clownfish
+lionfish
+elephant seal
+bull shark
+--- 10
+leopard seal
+angelfish
+sawfish
+dogfish
+parrotfish
+sea snake
+spider crab
+king crab
+nurse shark
+hermit crab
+sea otter
+sunfish
+butterflyfish
+moon jellyfish
+box jellyfish
+catshark
+zebra shark
+leopard shark
+sea spider
+sea slug
+--- 30
+surgeonfish
+triggerfish
+pilot whale
+lemon shark
+harp seal
+monk seal
+pipefish
+sailfish
+sand dollar
+sea snail
+cow shark
+eagle ray
+bat ray
+guitarfish
+lanternfish
+comb jelly
+lions mane jellyfish
+razor clam
+sea eagle
+brittle star
+sponge
+wolffish
+goatfish
+frogfish
+toadfish
+batfish
+rabbit fish
+squirrelfish
+hawkfish
+boxfish
+needlefish
+trumpetfish
+stonefish
+rockfish
+scorpionfish
+porcupinefish
+viperfish
+oarfish
+coconut crab
+pistol shrimp
+cone snail
+stone crab
+emperor penguin
+saltwater crocodile
+marine iguana
+damselfish
+sawshark
+hawksbill turtle
+feather star
+sea fan
+sea pen
+sea hare
+sea mouse
+pilot fish
+basket star
+sea apple
+goose barnacle
+elephant fish
+slipper lobster
+
+[lure]
+# The four "clever" ones that half the room thinks of.
+sea cucumber
+horseshoe crab
+mantis shrimp
+anglerfish
+
+[deep]
+
+[gem]
+# A pig, a Christmas tree, a biscuit cutter, a rabbit, a breakfast, a flamingo, a duck that is a fish and a shark
+# in striped nightwear.
+sea pig
+christmas tree worm
+cookiecutter shark
+sea bunny
+fried egg jellyfish
+flamingo tongue
+bombay duck
+pyjama shark
+
+[add]
+# Land animals the filter does not know: bull, otter, mantis, goose, stag, elk, sable, hound, mouse, hare, sheep ...
+bull shark
+bullhead shark
+bull ray
+crocodile shark
+crow shark
+houndshark
+smoothhound
+spotted ratfish
+sea otter
+marine iguana
+saltwater crocodile
+mantis shrimp
+goose barnacle
+staghorn coral
+elkhorn coral
+sablefish
+lizardfish
+scorpionfish
+porcupinefish
+viperfish
+snailfish
+sheepshead
+sea hare
+sea mouse
+sea bunny
+leaf sheep
+sea snail
+sea slug
+sea krait
+sea scorpion
+sea louse
+mole crab
+flamingo tongue
+cockatoo squid
+firefly squid
+bombay duck
+violet sea snail
+lettuce sea slug
+# Things: tools, weapons, clothes, coins, toys, kitchen and furniture.
+oarfish
+sailfish
+stonefish
+rockfish
+tilefish
+filefish
+bannerfish
+spadefish
+cornetfish
+spearfish
+lancetfish
+tripod fish
+flashlight fish
+pinecone fish
+barreleye
+horn shark
+pyjama shark
+epaulette shark
+bonnethead
+kitefin shark
+shovelnose ray
+bottlenose whale
+strap toothed whale
+spade toothed whale
+spectacled porpoise
+hooded seal
+ringed seal
+frigatebird
+sand dollar
+sea pen
+sea whip
+pistol shrimp
+skeleton shrimp
+acorn barnacle
+stone crab
+rock crab
+porcelain crab
+arrow crab
+pom pom crab
+cone snail
+top shell
+turban snail
+keyhole limpet
+oyster drill
+pen shell
+bubble snail
+spanish shawl
+shipworm
+blanket octopus
+cannonball jellyfish
+crown jellyfish
+compass jellyfish
+barrel jellyfish
+crystal jelly
+thimble jellyfish
+portuguese man o war
+mushroom coral
+table coral
+tube worm
+arrow worm
+spoon worm
+paddle worm
+christmas tree worm
+# Food.
+coconut crab
+coconut octopus
+pea crab
+olive snail
+butterfish
+milkfish
+milk shark
+melon headed whale
+strawberry squid
+flapjack octopus
+fried egg jellyfish
+sea biscuit
+sea potato
+sea gooseberry
+sea pickle
+sea egg
+peanut worm
+acorn worm
+lettuce coral
+cauliflower corals
+# People, as the filter's own king, nurse and pilot.
+hermit crab
+fiddler crab
+decorator crab
+anglerfish
+thresher shark
+grenadier
+fusilier
+mandarinfish
+harlequin shrimp
+cleaner shrimp
+cleaner wrasse
+emperor penguin
+by the wind sailor
+
+[drop]
+# A filter word only inside another word, or (dolphin, sea squirt, oceanic whitetip) only inside a stray spelling.
+dolphin
+sea squirt
+oceanic whitetip
+albatross
+basking shark
+cowrie
+fangtooth
+striking cuttlefish
+walking anemone
+sharpnose shark
+sharpfin houndshark
+sharpsnout stingray
+sharptooth houndshark
+sharpnose stingray
+sharptooth smooth hound
+australian sharpnose shark
+brazilian sharpnose shark
+caribbean sharpnose shark
+grey sharpnose shark
+pacific sharpnose shark
+sharpspine skate
+longnosed skate
+frasers dolphin
+chilean dolphin
+ladoga ringed seal
+blackbelly skate
+groovebelly stingray
+purplebelly skate
+roughbelly skate
+dapplebellied softnose skate
+dark belly skate
+yucatan skate
+whitedappled skate
+mustard hill coral
+delicate ivory bush coral
+barabattoia coral

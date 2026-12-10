@@ -1,0 +1,156 @@
+prompt: 400 | Name a city with two or more words in its name
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. New York, Los Angeles and Hong
+# Kong, then the Las, San and Rio cities.
+# Dropped: cities that are one word and came in only through a nickname or a split-up spelling (Windy City, Motor
+# City, Music City, Metro Manila, Taipei City, Heian-kyo, Shen Zhen, Guang Zhou, Chong Ching, La Meca, Denpasar
+# Bali, City of Dili, Albury-Wodonga, Brasilia DF, Kingston SE, Tian Jin, Tainan City, Dun Eideann), and two other
+# towns filed under Victoria and Galle. Kept: real full names (Washington DC, New Delhi, Newcastle upon Tyne,
+# Kingston upon Hull, Frankfurt am Main, Den Haag, La Habana, Krung Thep, Ulan Bator, Port Elizabeth).
+
+[said]
+new york
+los angeles
+hong kong
+--- 3
+las vegas
+san francisco
+mexico city
+rio de janeiro
+buenos aires
+new orleans
+kuala lumpur
+--- 10
+gold coast
+san diego
+sao paulo
+cape town
+abu dhabi
+salt lake city
+kansas city
+san antonio
+st louis
+st petersburg
+tel aviv
+ho chi minh city
+washington dc
+new delhi
+panama city
+oklahoma city
+el paso
+santa fe
+fort worth
+phnom penh
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+sunshine coast
+byron bay
+wagga wagga
+coffs harbour
+port macquarie
+surfers paradise
+alice springs
+milton keynes
+stratford upon avon
+newcastle upon tyne
+stoke on trent
+st albans
+st andrews
+st davids
+palm springs
+long beach
+san jose
+santa monica
+beverly hills
+colorado springs
+baton rouge
+little rock
+des moines
+sioux falls
+green bay
+ann arbor
+grand rapids
+virginia beach
+atlantic city
+jersey city
+key west
+fort lauderdale
+daytona beach
+myrtle beach
+quebec city
+niagara falls
+thunder bay
+la paz
+san juan
+santo domingo
+port au prince
+guatemala city
+san salvador
+kuwait city
+addis ababa
+dar es salaam
+port moresby
+port louis
+port of spain
+belo horizonte
+porto alegre
+santiago de cuba
+monte carlo
+san marino
+vatican city
+andorra la vella
+le havre
+frankfurt am main
+chiang mai
+siem reap
+kota kinabalu
+krung thep
+ulan bator
+alma ata
+nur sultan
+den haag
+la habana
+city of london
+kingston upon hull
+port elizabeth
+sri jayawardenepura kotte
+baile atha cliath
+al quds
+
+[lure]
+
+[deep]
+
+[gem]
+truth or consequences
+luang prabang
+bandar seri begawan
+coober pedy
+broken hill
+berwick upon tweed
+lightning ridge
+st asaph
+
+[add]
+
+[drop]
+chicago
+detroit
+nashville
+manila
+taipei
+kyoto
+lexington
+shenzhen
+guangzhou
+chongqing
+mecca
+bali
+dili
+albury
+brasilia
+kingston
+victoria
+galle
+tianjin
+tainan
+edinburgh

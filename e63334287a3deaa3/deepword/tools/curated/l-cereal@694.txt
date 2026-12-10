@@ -1,0 +1,171 @@
+prompt: 694 | Name a breakfast cereal with an animal, a colour or a shape in its name
+# The filter is a loose net of words: it catches mascots that are not in the name (Trix, Lucky Charms, Cap'n
+# Crunch, Count Chocula), every "honey", "coco", "krispies" and "bran", and the "red" hidden inside "shredded".
+# This file holds the prompt to its own question. [drop] takes out the boxes with no animal, colour or shape in
+# the name. [add] lets in the ones the filter does not know: critters, turtles, bunnies, a bat and a donkey,
+# green and brown, cones, hearts and O's. Shapes are read kindly: flakes, puffs, loops, hoops, rings, stars,
+# squares and the O in Cheerios all count.
+
+[said]
+# The loops and flakes everybody knows first, then golden and the puffs, then the animals.
+frosted flakes
+froot loops
+cheerios
+--- 3
+honey nut cheerios
+corn flakes
+cocoa puffs
+reeses puffs
+golden grahams
+honeycomb
+bran flakes
+--- 10
+special k red berries
+golden crisp
+oatmeal squares
+chocolate cheerios
+multigrain cheerios
+apple cinnamon cheerios
+frosted cheerios
+blueberry cheerios
+oreo puffs
+golden nuggets
+sugar puffs
+weetos
+honey stars
+multigrain hoops
+chocolate frosted flakes
+crunchy nut cornflakes
+grape nuts flakes
+panda puffs
+golden puffs
+blueberry toast crunch
+--- 30
+gorilla munch
+koala crisp
+lion cereal
+dyno bites
+fruity cheerios
+berry burst cheerios
+pumpkin spice cheerios
+honey nut frosted flakes
+cinnamon frosted flakes
+marshmallow froot loops
+blueberry chex
+cinnamon squares
+heritage flakes
+honey hoops
+choco hoops
+purely os
+very berry cheerios
+unicorn cereal
+baby shark cereal
+
+[lure]
+
+[gem]
+# An animal, a colour and a shape in three words. Then a donkey, a cow, a red baron, a seabird, the Muppets'
+# stars, a bat and four turtles.
+pink panther flakes
+donkey kong
+crazy cow
+baron von redberry
+puffins
+cröonchy stars
+batman
+teenage mutant ninja turtles
+
+[add]
+# ---- an animal in the name
+crispy critters
+teenage mutant ninja turtles
+donkey kong
+batman
+crazy cow
+puffins
+cinnabunnies
+cocoa bunnies
+dyno bites
+caticorn cereal
+spider-man cereal
+# ---- a colour in the name
+chex green onion
+green slime cereal
+tom brown
+erewhon crispy brown rice
+# ---- a shape in the name
+ice cream cones
+heart to heart
+estrelitas
+otees
+ohs
+spongebob squarepants cereal
+
+[drop]
+# A mascot or a title, but no animal, colour or shape in the name.
+lucky charms
+chocolate lucky charms
+fruity lucky charms
+cap n crunch
+crunch berries
+trix
+count chocula
+franken berry
+boo berry
+smurf berry crunch
+kix
+c 3pos
+# Caught by "krispies", "bran", "honey", "coco" or "pops".
+rice krispies
+rice krispies treats cereal
+strawberry krispies
+frosted krispies
+cocoa krispies
+raisin bran
+cracklin oat bran
+all bran
+crunchy bran
+oat bran
+bran buds
+corn bran
+bran chex
+raisin nut bran
+wheat bran
+honey bunches of oats
+honey nut chex
+honey smacks
+honey nut clusters
+wheat honeys
+rice honeys
+honey buzzers
+honey bun cereal
+coco pops
+coco rocks
+coco shreddies
+coco wheats
+coco roos
+cocoa pebbles
+choco rice
+choco pillows
+corn pops
+pops
+puffed rice
+# Caught by letters inside another word: "red" in shredded, powdered and inspired, "berry" in strawberry and
+# cranberry, "count" in country, "bee" in Calbee, "o s" and a final "os".
+shredded wheat
+frosted mini wheats
+shreddies
+frosted shreddies
+barbara's shredded wheat
+powdered donutz
+cinnabon cereal
+strawberry shortcake cereal
+cranberry almond crunch
+colossal crunch
+country crisp
+country store
+frugra
+oat so simple
+cinnamon toast crunch churros
+waffelos
+millenios

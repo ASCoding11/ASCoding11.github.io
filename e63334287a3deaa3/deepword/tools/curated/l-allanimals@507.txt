@@ -1,0 +1,94 @@
+prompt: 507 | Name an animal whose name ends in A
+# List "allanimals", filter a$. A line must pass the filter as it is written: "puma" (cougar), "anaconda"
+# (snake), "manta" (stingray), "gila" (gila monster) and "javelina" (peccary) are names the list keeps for other
+# answers. This prompt's own lines come before the list's. Capybara and quokka are list lures, but here they are
+# simply on the said list.
+
+[said]
+# Zebra, panda and koala come first for nearly everyone; then the zoo's big names that end in A.
+zebra
+panda
+koala
+--- 3
+gorilla
+llama
+hyena
+orca
+cobra
+iguana
+alpaca
+--- 10
+puma
+anaconda
+impala
+piranha
+tarantula
+beluga
+tuna
+chinchilla
+capybara
+kookaburra
+red panda
+barracuda
+echidna
+king cobra
+black mamba
+quokka
+cicada
+flea
+manta
+tilapia
+--- 30
+chihuahua
+boa
+gila
+javelina
+pika
+rhea
+myna
+tetra
+betta
+remora
+mola
+tuatara
+goanna
+agama
+marine iguana
+green iguana
+spitting cobra
+fossa
+nutria
+jerboa
+sika
+vicuna
+quagga
+silverback gorilla
+mountain gorilla
+plains zebra
+bluefin tuna
+yellowfin tuna
+rosella
+cotinga
+pitta
+arapaima
+paca
+nyala
+mara
+weta
+sulcata
+titanoboa
+rainbow boa
+
+[gem]
+# The tree anteater in a waistcoat, the smallest porpoise in the world, the pig with tusks that grow through its
+# snout, the turtle that looks like a pile of leaves, the swamp antelope with splayed hooves, the little spotted
+# wildcat of the Andes forests, Hawaii's state fish with the long name, and the fat desert lizard that wedges
+# itself into rocks.
+tamandua
+vaquita
+babirusa
+mata mata
+sitatunga
+oncilla
+humuhumunukunukuapuaa
+chuckwalla

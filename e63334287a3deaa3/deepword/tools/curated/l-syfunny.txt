@@ -1,0 +1,224 @@
+list: syfunny
+# Curated answers for the list "syfunny" (bank file l-syfunny.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   223 | Name a word that means FUNNY
+# FUNNY is mostly "makes you laugh", but it also means strange (a funny smell, funny business) and slightly unwell
+# (feeling funny). Those senses come after the first.
+# Then: node tools/curate.js check syfunny
+
+[said]
+# What a class writes first: hilarious and silly, then the comedy words, then the odd-and-weird sense.
+hilarious
+silly
+humorous
+--- 3
+comical
+amusing
+goofy
+hysterical
+witty
+laughable
+entertaining
+--- 10
+ridiculous
+weird
+wacky
+strange
+odd
+zany
+comedic
+absurd
+corny
+playful
+sarcastic
+cheeky
+lol
+punny
+jokey
+giggly
+joking
+fun
+crazy
+peculiar
+--- 30
+# Past here an answer scores 70: familiar, written first by few.
+bizarre
+quirky
+clownish
+daft
+nutty
+loony
+kooky
+mischievous
+comic
+unusual
+dry
+deadpan
+tongue in cheek
+slapstick
+priceless
+a hoot
+a scream
+laugh out loud
+a riot
+cheesy
+lighthearted
+ironic
+teasing
+a laugh
+camp
+sidesplitting
+side splitting
+fishy
+suspicious
+sick
+ill
+
+[lure]
+# The reviewer's words that feel like a find and are on half the sheets.
+droll
+uproarious
+farcical
+whimsical
+riotous
+ludicrous
+facetious
+jocular
+
+[gem]
+# Real, a pleasure to land on, and within reach.
+waggish
+rib tickling
+risible
+screwball
+knee slapping
+a barrel of laughs
+a laugh a minute
+off the wall
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+hilarious|hillarious|hilarius
+humorous|humourous|humerous
+hysterical|hysterically funny|hysteric
+a scream|scream|screaming|screamingly funny
+a hoot|hoot|a hoot and a half
+wacky|whacky
+loony|looney
+jokey|joky
+camp|campy
+clownish|clownlike|clowning
+side splitting|side splittingly funny
+lol|lolz
+# ---- makes you laugh
+Comic
+Comedic
+Fun
+Joking
+Jesting
+Jocular
+Jocose
+Facetious
+Waggish
+Wry
+Diverting
+Lighthearted|light hearted
+Mirthful
+Chucklesome
+Antic
+Killing
+Rollicking
+Madcap
+Screwball
+Preposterous
+Nonsensical
+Risible
+Knockabout
+Buffoonish
+Wisecracking
+Quippy
+Cheesy
+Satirical
+Ironic
+Sardonic
+Arch
+Teasing
+Impish
+Puckish
+Roguish
+Prankish
+Crazy
+Rich
+Classic
+Gelastic
+Pythonesque
+# ---- sayings
+Laugh out loud|laugh out loud funny
+Rib tickling|rib tickler
+Knee slapping|thigh slapping|knee slapper
+Gut busting
+A laugh a minute|laugh a minute
+A barrel of laughs|barrel of laughs|a bundle of laughs|a barrel of monkeys|more fun than a barrel of monkeys
+A riot|riot|a laugh riot|laugh riot
+A laugh|a good laugh|good for a laugh
+A gas|gas
+A card
+A crack up|crack up|a crackup
+Comedy gold|pure gold|gold
+Jokes
+# ---- funny as in strange
+Unusual
+Curious
+Uncanny
+Freaky
+Mysterious
+Puzzling
+Perplexing
+Eccentric
+Offbeat
+Oddball
+Off the wall
+Outlandish
+Surreal
+Abnormal
+Singular
+Rum
+Wonky
+Out of the ordinary
+Off
+Fishy
+Suspicious
+Suspect
+Dodgy
+Shady
+Dubious
+Questionable
+Iffy
+# ---- feeling funny
+Queasy
+Unwell
+Ill
+Sick
+Poorly
+Nauseous
+Woozy
+Peaky
+Off colour|off color
+Under the weather
+Out of sorts
+# ---- a second pass
+daft|daft as a brush
+Bonkers
+Loopy
+Burlesque
+Cartoonish
+Snarky
+ROFL|rolling on the floor laughing|roflol
+Out there
+Left field|out of left field
+Off kilter
+Amiss
+Not quite right|not right
+Lightheaded|light headed

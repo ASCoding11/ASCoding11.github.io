@@ -1,0 +1,509 @@
+list: ontoast
+# Curated answers for the list "ontoast" (bank file l-ontoast.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   661 | Name something you would put on toast
+# Then: node tools/curate.js check ontoast
+
+[said]
+# Breakfast first (butter, jam, peanut butter), then the cafe toasts, then the cupboard jars.
+butter
+jam
+peanut butter
+--- 3
+avocado
+jelly
+egg
+honey
+nutella
+cheese
+cinnamon
+--- 10
+beans
+cream cheese
+marmalade
+banana
+margarine
+marmite
+scrambled egg
+bacon
+fried egg
+tomato
+strawberry jam
+sugar
+golden syrup
+poached egg
+chocolate spread
+garlic
+salt
+strawberries
+strawberry
+vegemite
+--- 30
+ham
+# Past here an answer scores 70: things plenty of people do put on toast, but few say first.
+salmon
+mushrooms
+tuna
+hummus
+sausage
+cheddar
+mozzarella
+pepper
+olive oil
+raspberry jam
+grape jelly
+almond butter
+biscoff
+lemon juice
+apricot jam
+blueberries
+raspberries
+cheese and tomato
+mayonnaise
+ketchup
+hot sauce
+chilli flakes
+pesto
+guacamole
+ricotta
+goat cheese
+feta
+cottage cheese
+spinach
+tuna mayo
+egg mayo
+apple
+cream
+blackcurrant jam
+everything bagel seasoning
+peanut butter and jelly
+bruschetta topping
+cookie butter
+turkey
+parmesan
+fruit
+olives
+chia seeds
+walnuts
+
+[lure]
+# The "clever" picks lots of people reach for.
+sprinkles
+chocolate
+ice cream
+caviar
+welsh rarebit
+spaghetti
+marshmallow fluff
+sardines
+
+[gem]
+# Real, findable, and a small joy to think of.
+kaya
+dripping
+lemon curd
+kippers
+hagelslag
+dulce de leche
+apple butter
+bone marrow
+
+[deep]
+# Hand-written answers that are true but that few people would say.
+lard
+gravy
+chilli
+curry
+mince
+pulled pork
+coleslaw
+kale
+rocket
+radish
+peppers
+sweetcorn
+pickle
+chutney
+pear
+peach
+figs
+raisins
+coconut
+custard
+anchovies
+mackerel
+prawns
+crab
+truffle
+icing sugar
+pate
+mustard
+yoghurt
+caramel
+brie
+onion
+cucumber
+chicken
+salsa
+tomato sauce
+brown sauce
+
+[add]
+# ---- more spellings for answers the list already has
+butter|salted butter|unsalted butter|real butter|lurpak|kerrygold|vegan butter|spread|buttery spread
+jam|preserves|fruit preserves|conserve|fruit spread|jams
+peanut butter|pb|crunchy peanut butter|smooth peanut butter|skippy|jif|peanutbutter
+honey|manuka honey|runny honey|set honey|raw honey
+cheese|melted cheese|grated cheese|sliced cheese|cheese on toast|cheese slices
+egg|boiled egg|soft boiled egg|hard boiled egg|sliced egg|dippy egg
+beans|heinz beans|tinned beans|beans on toast
+avocado|avo|smashed avocado|avocado smash|mashed avocado|sliced avocado|avacado
+jelly|jello
+marmalade|orange marmalade|seville marmalade|thick cut marmalade
+nutella|hazelnut spread|chocolate hazelnut spread
+marmite|yeast extract
+cinnamon|cinnamon and sugar|cinnamon toast
+banana|sliced banana|mashed banana|banana slices
+cream cheese|philadelphia|philly|soft cheese|schmear
+tomato|sliced tomato|grilled tomato|cherry tomatoes|tinned tomatoes|fried tomato|roasted tomatoes|grated tomato|pan con tomate|tomatos
+bacon|crispy bacon|streaky bacon|bacon bits|rashers
+margarine|marg|flora|olive spread|bertolli|i cant believe its not butter|stork|country crock|vegetable spread
+fried egg|sunny side up egg|over easy egg|runny egg|fried eggs
+poached egg|poached eggs
+chocolate spread|choc spread
+golden syrup|pancake syrup
+sugar|brown sugar|white sugar|granulated sugar|caster sugar|demerara
+sprinkles|hundreds and thousands|rainbow sprinkles|jimmies
+grape jelly|concord grape jelly|grape jam
+biscoff|lotus spread|speculoos|biscoff spread
+marshmallow fluff|marshmallow creme|marshmallow spread
+mushrooms|creamed mushrooms|garlic mushrooms|fried mushrooms|sauteed mushrooms|mushroom
+spaghetti|tinned spaghetti|alphabetti|canned spaghetti
+sardines|sardine|pilchards|tinned sardines
+tuna|tuna fish|canned tuna|tinned tuna
+salmon|lox|gravlax|nova
+ham|sliced ham|deli ham
+sausage|sausages|sliced sausage
+cheddar|cheddar cheese|sharp cheddar|mature cheddar
+mozzarella|fresh mozzarella|buffalo mozzarella|mozzerella
+goat cheese|chevre|whipped goat cheese
+ricotta|whipped ricotta|ricotta cheese
+feta|whipped feta|feta cheese
+hummus|humus|hommus|hummous
+pesto|basil pesto|green pesto|red pesto
+garlic|roasted garlic|rubbed garlic|raw garlic|garlic clove|garlic spread
+olive oil|oil|extra virgin olive oil|evoo|drizzle of olive oil
+tomato sauce|marinara|pizza sauce|passata
+brown sauce|hp sauce|hp
+hot sauce|tabasco|cholula|franks red hot
+salt|sea salt|flaky salt|maldon|pinch of salt
+pepper|black pepper|cracked pepper|ground pepper|cracked black pepper
+chilli flakes|red pepper flakes|crushed red pepper|aleppo pepper
+mayonnaise|kewpie|hellmanns
+pate|liver pate|chicken liver pate|mushroom pate|parfait
+dripping|beef dripping|bread and dripping
+gravy|sausage gravy|white gravy
+chilli|chili con carne|chilli con carne
+welsh rarebit|welsh rabbit
+mince|minced beef|ground beef|savoury mince|sloppy joe
+tuna mayo|tuna salad|tuna mayonnaise
+egg mayo|egg salad|egg mayonnaise
+spinach|creamed spinach|wilted spinach|baby spinach
+onion|red onion|raw onion
+sweetcorn|corn|creamed corn|sweet corn
+salsa|pico de gallo|tomato salsa
+guacamole|guac
+coconut|coconut flakes|shredded coconut|desiccated coconut|toasted coconut
+raisins|sultanas|currants
+cream|clotted cream|double cream|squirty cream
+yoghurt|greek yogurt|greek yoghurt|skyr
+kaya|coconut jam|kaya jam|srikaya
+prawns|shrimp|prawn|prawn cocktail|skagenrora
+crab|crab meat|dressed crab|crab salad
+truffle|truffle oil|truffles|truffle butter
+dulce de leche|cajeta|doce de leite|manjar
+chocolate|chocolate chips|dark chocolate|milk chocolate|grated chocolate|chocolate bar
+figs|fig|fresh figs
+ketchup|catsup|tomato ketchup
+# ---- jams, jellies and curds
+Blackberry jam|bramble jelly|bramble jam|blackberry jelly
+Blueberry jam|blueberry preserves
+Cherry jam|cherry preserves|black cherry jam
+Plum jam|damson jam
+Peach jam|peach preserves
+Fig jam|fig spread|fig preserves
+Rhubarb jam|rhubarb and ginger jam
+Gooseberry jam
+Lime marmalade
+Ginger preserve|ginger jam|ginger marmalade
+Redcurrant jelly
+Quince jelly|quince paste|membrillo
+Guava jelly|guava paste|goiabada|guava jam
+Lingonberry jam|lingonberries
+Cloudberry jam
+Pineapple jam
+Mango jam
+Chilli jam|chili jam|pepper jelly|red pepper jelly
+Bacon jam
+Onion jam|onion marmalade|red onion chutney
+Apple jelly|crab apple jelly
+Elderberry jelly
+Boysenberry jam
+Mixed fruit jam|mixed berry jam
+Lime curd
+Passion fruit curd
+Compote|fruit compote|berry compote|stewed fruit
+Pumpkin butter
+Cranberry sauce|cranberry|cranberry jelly
+# ---- nut butters and sweet spreads
+Cashew butter
+Hazelnut butter
+Pistachio butter|pistachio cream|pistachio spread
+Sunflower butter|sunbutter|sunflower seed butter
+Tahini
+Walnut butter
+Pecan butter
+Coconut butter
+Nut butter|nut butters|mixed nut butter
+White chocolate spread
+Milo
+Condensed milk|sweetened condensed milk
+Hagelslag|chocolate sprinkles|chocolate hail|chocolate vermicelli|vlokken
+Red bean paste|anko|ogura|sweet red bean|adzuki paste
+Honeycomb|comb honey
+Hot honey
+Agave|agave syrup|agave nectar
+Date syrup|silan
+Treacle|black treacle|molasses
+Honey butter
+Cinnamon butter
+Maple butter|maple cream
+Marshmallows|marshmallow|toasted marshmallows
+Nutmeg
+Granola
+Milk|warm milk|hot milk
+# ---- fats
+Coconut oil
+Ghee
+Schmaltz
+Bacon grease|bacon fat|bacon drippings
+Herb butter|compound butter
+# ---- fruit
+Blackberries|blackberry
+Cherries|cherry
+Mango|sliced mango
+Pineapple
+Kiwi
+Grapes|roasted grapes
+Pomegranate|pomegranate seeds
+Nectarine|nectarines
+Plum|plums|roasted plums
+Apricots|apricot
+Dates|medjool dates
+Persimmon
+Cranberries|dried cranberries
+Fruit|fresh fruit|sliced fruit|berries|mixed berries
+Rhubarb|stewed rhubarb
+Lemon juice|lemon|lemon zest|squeeze of lemon
+# ---- nuts and seeds
+Walnuts|walnut
+Almonds|sliced almonds|flaked almonds
+Pecans|pecan
+Pistachios|pistachio
+Hazelnuts|hazelnut
+Peanuts|crushed peanuts
+Pine nuts
+Chia seeds|chia
+Sesame seeds
+Pumpkin seeds|pepitas
+Sunflower seeds
+Hemp seeds|hemp hearts
+Flax seeds|flaxseed|linseed
+Poppy seeds
+Seeds|mixed seeds
+# ---- seasoning and herbs
+Everything bagel seasoning|everything seasoning|everything but the bagel
+Furikake
+Dukkah|dukka
+Zaatar|za'atar
+Sumac
+Paprika|smoked paprika
+Garlic powder|garlic salt
+Nutritional yeast|nooch
+Basil|fresh basil
+Chives
+Dill
+Parsley
+Cilantro|coriander
+Mint|fresh mint
+Thyme
+Rosemary
+Oregano
+Herbs|fresh herbs|mixed herbs
+# ---- cheese
+Parmesan|parmigiano|parmesan cheese
+Halloumi|haloumi|grilled halloumi
+Blue cheese|bleu cheese|gorgonzola
+Stilton
+Camembert
+Swiss cheese|swiss
+Gruyere
+Gouda
+Emmental|emmenthal
+American cheese|cheese slice|kraft single|processed cheese
+Cheese spread|dairylea|laughing cow|primula|cheese triangle
+Red Leicester
+Burrata
+Mascarpone
+Manchego
+Boursin
+Pimento cheese|pimiento cheese
+Provolone
+Pepper jack
+Brunost|brown cheese|gjetost
+Quark
+Taleggio
+Raclette
+Vegan cheese
+Labneh|labne
+Creme fraiche
+Sour cream
+Mac and cheese|macaroni cheese|macaroni and cheese
+# ---- eggs
+Omelette|omelet
+Egg whites|egg white
+Scotch woodcock
+Scrambled tofu|tofu scramble|tofu
+# ---- meat
+Turkey|sliced turkey
+Prosciutto|parma ham
+Jamon|serrano ham|jamon serrano|iberico ham
+Salami
+Pepperoni
+Chorizo
+Sobrasada|sobrassada
+Nduja
+Black pudding|blood sausage
+Steak|sliced steak
+Roast beef|beef
+Corned beef|corned beef hash
+Chipped beef|creamed chipped beef|dried beef
+Spam
+Kidneys|devilled kidneys|deviled kidneys
+Liver|chicken livers|chicken liver
+Bone marrow|roasted bone marrow|marrow
+Foie gras
+Rillettes|pork rillettes
+Lardo|salo
+Bolognese|bolognese sauce|ragu|meat sauce
+Creamed chicken|chicken a la king
+Bovril
+Meat paste|potted meat|potted beef|beef paste
+# ---- fish
+Smoked trout|trout
+Herring|pickled herring|rollmops
+Sprats|smoked sprats
+Smoked haddock|haddock|finnan haddie
+Smoked eel|eel
+Lobster
+Sea urchin|uni
+Taramasalata|tarama|cod roe|smoked cod roe
+Mentaiko|pollock roe|mentai
+Fish roe|salmon roe|ikura|roe|tobiko|red caviar
+Gentleman's Relish|patum peperium|anchovy paste|anchovy butter
+Fish paste|salmon paste|crab paste|bloater paste
+Potted shrimp|potted shrimps
+# ---- vegetables
+Asparagus
+Peas|smashed peas|crushed peas|pea mash|mushy peas
+Broad beans|fava beans|smashed broad beans
+Edamame|smashed edamame
+Beetroot|beets|roasted beets|beet
+Sweet potato|mashed sweet potato
+Butternut squash|squash|roasted squash|pumpkin
+Courgette|zucchini
+Aubergine|eggplant
+Artichoke|artichokes|artichoke hearts
+Roasted red peppers|roasted peppers
+Sun dried tomatoes|sundried tomatoes|sun dried tomato
+Olives|olive
+Tapenade|olive tapenade|olive paste
+Capers|caper
+Pickled onions|pickled red onion|pickled onion
+Caramelized onions|caramelised onions|fried onions
+Spring onion|scallions|green onion|scallion|spring onions
+Shallots|shallot
+Leeks|creamed leeks|buttered leeks|leek
+Sauerkraut
+Kimchi
+Lettuce|salad|salad leaves
+Watercress
+Cress|mustard cress
+Microgreens|pea shoots|sprouts|alfalfa sprouts
+Broccoli|broccolini|tenderstem
+Jalapenos|jalapeno|pickled jalapenos
+Fresh chillies|chopped chilli|red chilli|green chilli|chile peppers
+Bruschetta topping|bruschetta|tomato and basil
+Caponata
+Refried beans|frijoles|black beans
+White beans|cannellini beans|butter beans|white bean mash
+Chickpeas|smashed chickpeas
+Natto
+# ---- sauces and savoury spreads
+Baba ganoush|baba ghanoush|babaganoush
+Tzatziki|tzaziki
+Muhammara
+Balsamic vinegar|balsamic|balsamic glaze
+Sriracha
+Chili crisp|chilli oil|chili oil|chilli crisp
+Harissa
+Worcestershire sauce|worcester sauce|lea and perrins
+Salad cream
+Hollandaise|hollandaise sauce
+Tomato puree|tomato paste
+# ---- pairs people name as one topping
+Peanut butter and jelly|pbj|pb and j|peanut butter and jam
+Peanut butter and banana|pb and banana
+Cheese and beans|beans and cheese
+Avocado and egg|egg and avocado
+Bacon and eggs|egg and bacon|bacon and egg
+Ham and cheese|cheese and ham
+# ---- more pairs people name as one topping
+Butter and jam|jam and butter|butter and jelly
+Peanut butter and honey|honey and peanut butter
+Nutella and banana|banana and nutella
+Cream cheese and jam|cream cheese and jelly
+Salmon and cream cheese|smoked salmon and cream cheese|lox and cream cheese
+Egg and cheese|cheesy eggs
+Cheese and marmite|marmite and cheese
+Vegemite and cheese|cheese and vegemite
+Pizza toppings|pizza toast|pizza sauce and cheese
+Tuna melt|tuna and cheese
+Chicken salad|chicken mayo
+Roasted vegetables|grilled vegetables|veggies|vegetables
+# ---- more spreads from around the world
+Cheez Whiz|cheese whiz|easy cheese
+Branston pickle|branston
+Piccalilli
+Horseradish
+Miso butter|miso
+Halva|halva spread|halwa
+Pekmez|grape molasses|carob molasses|tahini and molasses
+Kaymak|kajmak|bal kaymak
+Ajvar
+Lutenitsa|lyutenitsa
+Zacusca
+Eggplant caviar|aubergine caviar|vegetable caviar
+Ratatouille
+Liverwurst|liver sausage|braunschweiger|leberwurst|teewurst
+Cod liver
+Tinned fish|canned fish|conservas
+Lemon marmalade|grapefruit marmalade|three fruit marmalade
+Sorghum|sorghum syrup|cane syrup
+# ---- more old-fashioned things on toast
+Creamed tuna|tuna in white sauce|tuna mornay
+Creamed eggs|eggs goldenrod|eggs a la goldenrod
+Smoked oysters|oysters|angels on horseback
+Soft roes|herring roe|soft roe
+Steak tartare|beef tartare|tartare|tuna tartare
+Terrine|ham hock terrine

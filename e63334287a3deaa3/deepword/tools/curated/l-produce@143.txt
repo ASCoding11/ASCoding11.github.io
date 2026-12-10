@@ -1,0 +1,101 @@
+prompt: 143 | Name a fruit or vegetable that starts with B
+# List "produce", filter ^b. A line must pass the filter as it is written ("beans", which the list reads as green
+# beans, "brinjal" for eggplant, "bramley" for the green apple).
+
+[said]
+# Most said first.
+banana
+broccoli
+blueberry
+--- 3
+blackberry
+beans
+beet
+brussels sprouts
+bell pepper
+butternut squash
+basil
+--- 10
+blood orange
+boysenberry
+black beans
+baby corn
+bean sprouts
+broad beans
+baby carrots
+black grapes
+blackcurrant
+butter beans
+bamboo shoots
+black olive
+black eyed peas
+baby spinach
+button mushroom
+broccolini
+butter lettuce
+banana pepper
+baking potato
+berry
+--- 30
+# 70 from here.
+bing cherry
+bosc pear
+bartlett pear
+braeburn
+bramley
+brown onion
+bilberry
+borlotti beans
+baby potato
+beefsteak tomato
+black raspberry
+black truffle
+baby kale
+baby bella
+bird's eye chili
+belgian endive
+broccoli rabe
+bottle gourd
+barberry
+beet greens
+baby leeks
+baby marrow
+boniato
+bhindi
+brown lentils
+black kale
+bearberry
+banana squash
+bitter orange
+barbados cherry
+
+[lure]
+# The B answers people pick to be clever.
+bok choy
+breadfruit
+brinjal
+bitter melon
+
+[deep]
+
+
+[gem]
+# Real, deep, and a pleasure to remember.
+buddhas hand
+bergamot
+burdock
+black sapote
+banana blossom
+broccoflower
+black garlic
+buttercup squash
+
+[add]
+
+
+[drop]
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+nightshade berry
+buckthorn berry
+baneberry

@@ -1,0 +1,233 @@
+list: babies
+# Curated answers for the list "babies" (bank file l-babies.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   82 | Name a word for a baby animal
+# Then: node tools/curate.js check babies
+#
+# What counts: a word English really uses for a young animal: the everyday ones (puppy, calf), the farm and
+# hunting words for a young beast of a certain age or sex (colt and filly were already here, so heifer, pullet,
+# shoat and hogget count too), the bird-keeper's and fisherman's words (squeaker, parr), and the proper names of
+# larvae (hellgrammite, zoea). Each word is its own answer here, because the question asks for a word. Left out:
+# words for a group of young (litter, brood, clutch), the egg and the cocoon, and made-up cute words that no
+# dictionary or keeper uses.
+
+[said]
+# A class of students.
+puppy
+kitten
+cub
+--- 3
+calf
+chick
+lamb
+foal
+piglet
+duckling
+kid
+--- 10
+bunny
+fawn
+tadpole
+pup
+baby
+kit
+caterpillar
+hatchling
+colt
+larva
+fledgling
+fry
+filly
+infant
+maggot
+Newborn
+nestling
+grub
+nymph
+Juvenile
+--- 30
+# Plain words that are still easy to reach.
+Offspring
+Yearling
+Runt
+Pupa
+Chrysalis
+Heifer
+polliwog
+Silkworm
+Inchworm
+Mealworm
+Suckling
+Youngling
+# Six older hand-written answers that only repeat a word above with its animal attached. They cannot be dropped
+# from here, so they sit on the said list instead of scoring like a deep find.
+calf whale
+shark pup
+chick penguin
+joey kangaroo
+kitten rabbit
+foal zebra
+
+[lure]
+# The answers people give when they want to look clever.
+joey
+cygnet
+gosling
+owlet
+eaglet
+leveret
+cria
+puggle
+
+[gem]
+# Real, charming, and a few players will know them: a baby puffin, porcupine, hedgehog, peafowl, guinea fowl,
+# falcon, eel and spider.
+Puffling
+porcupette
+hoglet
+Peachick
+Keet
+eyas
+elver
+spiderling
+
+[deep]
+
+[add]
+# More spellings for the words already here.
+puppy|puppie|pupper|puppy dog
+kitten|kitty|kittie|kitty cat|kiten
+calf|bull calf|heifer calf|bobby calf|elephant calf|baby cow|calfs|calve
+cub|bear cub|lion cub|tiger cub|wolf cub|fox cub|panda cub
+lamb|lambkin|lambie|baby lamb
+chick|baby chick|chicky|chickling
+foal|fole|zebra foal|baby horse
+piglet|pigling|baby pig|piglett
+duckling|duckie|baby duck|duckeling
+kid|goat kid|baby goat|kid goat
+joey|kangaroo joey|koala joey|baby kangaroo
+fawn|baby deer|fawne
+tadpole|tad pole|taddie|tadpol|tadpoll
+gosling|goslin|baby goose|goseling
+bunny|bunnie|baby bunny|baby rabbit|bunny rabbit
+pup|seal pup|wolf pup|bat pup|pups
+kit|fox kit|beaver kit|ferret kit|rabbit kit|skunk kit|kitt
+larva|larvae|larvas|larve
+fry|small fry|fish fry|sac fry
+hatchling|hatchlin|hatchling turtle
+owlet|baby owl|owllet
+eaglet|baby eagle|eaglette
+cygnet|signet|cignet|cygnette|baby swan
+poult|turkey poult|poulte
+leveret|leverett|baby hare
+elver|glass eel|baby eel
+spiderling|baby spider|spiderlings
+nymph|nymphs|nimph
+maggot|magot|maggott
+squab|baby pigeon|squabb
+cria|crias|baby llama|baby alpaca
+eyas|eyass|eyess|nyas
+fledgling|fledgeling|fledgling bird|fledglin
+nestling|nestlin
+infant|infante
+polliwog|pollywog|polywog|pollywogg|polliwig|pollywiggle
+efts|red eft|newt eft
+puggle|baby echidna|baby platypus
+porcupette|porcupet|porcupett|baby porcupine
+pinkie|pinky|pinkie mouse|pinky mouse
+hoglet|baby hedgehog|hoglette
+baby|babies|babe
+
+# Plain words for any young animal.
+Newborn|new born|neonate
+Juvenile|juvie
+Offspring|young|progeny|young one
+Youngling|youngster
+Yearling
+Weanling|weaner
+Suckling|suckling pig|suckler
+Runt|runt of the litter
+
+# Farm, stable and hunting words for a young animal.
+Whelp|whelps|welp
+Heifer|heffer|hefer
+Pullet
+Cockerel|cockrel
+Shoat|shote
+Gilt
+Hogget|hogg
+Shearling
+Stirk
+Dogie|dogy|dogey
+Maverick
+Poddy|poddy calf
+Cosset|cosset lamb
+Cade lamb|cade
+Yeanling
+Goatling
+Pricket
+Lionet
+
+# Bird-keepers' words.
+Puffling|baby puffin
+Peachick|pea chick|baby peacock
+Keet|guinea keet
+Squeaker
+Cheeper
+Flapper
+Brancher
+
+# Anglers' and fish-farmers' words.
+Parr|salmon parr
+Fingerling
+Whitebait
+Codling
+Pickerel
+Spat
+Leptocephalus
+Ammocoete|ammocete
+
+# Young frogs, toads and snakes.
+Froglet
+Toadlet
+Snakelet
+
+# Insect young that have a name of their own.
+Pupa|pupae
+Chrysalis|chrysalid|crysalis|chrysalys
+Naiad
+Hopper|locust hopper
+Wriggler|wiggler
+Silkworm|silk worm
+Mealworm|meal worm
+Inchworm|inch worm|looper|measuring worm
+Woolly bear|wooly bear|woolly worm|woolly bear caterpillar
+Glowworm|glow worm
+Wireworm|wire worm
+Cutworm|cut worm
+Hornworm|horn worm|tomato hornworm
+Bloodworm|blood worm
+Waxworm|wax worm
+Woodworm|wood worm
+Leatherjacket|leather jacket
+Doodlebug|doodle bug
+Hellgrammite|hellgramite|helgrammite
+Scorpling
+
+# The named larvae of sea animals.
+Nauplius|nauplii
+Zoea
+Megalopa
+Phyllosoma
+Veliger
+Trochophore
+Glochidium|glochidia
+Planula
+Ephyra
+Pluteus
+Bipinnaria
+
+[drop]
+
+[show]
+efts|Eft

@@ -1,0 +1,92 @@
+prompt: 101 | Name an animal that starts with W
+# List "allanimals", filter ^w. A line must pass the filter as it is written ("wild boar", "water buffalo").
+# This prompt's own lines come before the list's.
+
+[said]
+# Wolf and whale are nearly everyone's W, then the zoo's walrus and wombat and the garden's worm and wasp.
+wolf
+whale
+walrus
+--- 3
+worm
+wombat
+woodpecker
+wasp
+warthog
+weasel
+wallaby
+--- 10
+wildebeest
+wolverine
+whale shark
+wild boar
+white tiger
+water buffalo
+woodchuck
+wren
+wolf spider
+white rhino
+woodlouse
+whippet
+weimaraner
+walleye
+white shark
+wild turkey
+wildcat
+woolly mammoth
+white lion
+wood duck
+--- 30
+west highland terrier
+water moccasin
+weevil
+wallaroo
+wapiti
+water snake
+wood frog
+woodcock
+wood pigeon
+wagtail
+warbler
+weaver
+white stork
+whooping crane
+wels catfish
+wolffish
+whiting
+wahoo
+wrasse
+water strider
+walking stick
+whitefish
+white tailed deer
+western lowland gorilla
+whooper swan
+wood mouse
+water vole
+water monitor
+wedge tailed eagle
+wobbegong
+wolf eel
+waterbuck
+whelk
+weta
+waxwing
+whippoorwill
+water bear
+wild dog
+wild horse
+witchetty grub
+
+[gem]
+# The little deer with fangs instead of antlers, the woodpecker that twists its head round like a snake, Europe's
+# own bison, the cliff bird that flashes crimson wings, the brush-tailed rat-kangaroo, the desert python of
+# Australia, the finch with a tail three times its body, and the honeyeater with fleshy wattles.
+water deer
+wryneck
+wisent
+wallcreeper
+woylie
+woma
+whydah
+wattlebird

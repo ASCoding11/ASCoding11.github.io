@@ -1,0 +1,519 @@
+list: loudnoise
+# Curated answers for the list "loudnoise" (bank file l-loudnoise.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   645 | Name something that makes a loud noise
+# Then: node tools/curate.js check loudnoise
+
+[said]
+# What a class would say first: the sky, the bang and the alarm, then engines, animals and instruments.
+thunder
+fireworks
+alarm
+--- 3
+siren
+drum
+plane
+dog
+car
+explosion
+baby
+--- 10
+train
+lion
+horn
+motorbike
+gun
+scream
+music
+speaker
+bell
+trumpet
+jet
+rocket
+helicopter
+truck
+concert
+elephant
+whistle
+lawnmower
+vacuum
+drill
+--- 30
+# Past here an answer scores 70: loud and ordinary, but few say it first.
+volcano
+guitar
+shout
+crowd
+teacher
+kids
+children
+tv
+phone
+radio
+ambulance
+police car
+fire engine
+thunderstorm
+lightning
+chainsaw
+jackhammer
+hammer
+construction
+blender
+hair dryer
+washing machine
+door
+balloon
+cracker
+band
+microphone
+cymbals
+tuba
+piano
+saxophone
+trombone
+violin
+recorder
+organ
+roar
+bark
+bang
+boom
+earthquake
+tornado
+hurricane
+wind
+waterfall
+waves
+avalanche
+eruption
+rooster
+donkey
+wolf
+monkey
+parrot
+cat
+cow
+pig
+bee
+crow
+seagull
+goose
+horse
+duck
+frog
+sheep
+bus
+tractor
+ship
+engine
+saw
+leaf blower
+smoke detector
+clock
+toy
+popcorn
+glass breaking
+laugh
+clap
+sneeze
+cough
+snoring
+burp
+yell
+cheering
+applause
+stadium
+singing
+choir
+playground
+classroom
+party
+brother
+crying
+voice
+people
+cannon
+tank
+traffic
+football match
+disco
+stomping
+tiger
+bear
+dinosaur
+gorilla
+chicken
+birds
+pots and pans
+headphones
+video game
+factory
+kettle
+microwave
+dishwasher
+steam train
+loudspeaker
+amp
+subwoofer
+bass
+karaoke
+crash
+smash
+pop
+knock
+buzzer
+ocean
+digger
+bulldozer
+building site
+roadworks
+flute
+party popper
+mum
+students
+tantrum
+rain
+hail
+owl
+fart
+toilet
+airport
+rollercoaster
+cinema
+power tools
+racing
+garbage truck
+basketball
+
+[lure]
+# The "clever" picks lots of people reach for.
+vuvuzela
+bagpipes
+sonic boom
+whale
+cicada
+gong
+nails on a chalkboard
+megaphone
+
+[gem]
+# Real and findable. Krakatoa's 1883 eruption was heard thousands of kilometres away. A pistol shrimp snaps a
+# bubble louder than a gunshot, and a sperm whale's click is the loudest sound any animal makes. The crack of a
+# whip is its tip breaking the sound barrier.
+krakatoa
+pistol shrimp
+sperm whale
+whip
+concorde
+bubble wrap
+town crier
+dragster
+
+[deep]
+# Hand-written answers that are real depth.
+kettle whistle
+starter horn
+boat horn
+thunderclap
+
+[add]
+# ---- more spellings for answers the list already has
+thunder|thunder and lightning|rumble of thunder|thunderbolt|clap of thunder
+thunderstorm|thunder storm|thunderstorms|storms|electrical storm
+lightning|lightning strike|lightning bolt|lightening|bolt of lightning
+drum|bass drum|snare drum|snare|kick drum|bongos|bongo drums|drumming|drummer|drum set|steel drums|timpani|kettle drum|taiko drums|djembe
+fireworks|fireworks display|firework display|bonfire night|firework show|roman candle|pyrotechnics|fire works
+siren|air raid siren|tornado siren|police siren|ambulance siren|fire siren|klaxon|warning siren|emergency siren
+alarm|burglar alarm|house alarm|security alarm|intruder alarm|fire drill|fire bell|car alarms|alarms|alarm bell|alarm clocks
+plane|planes|airplanes|jumbo jet|aircraft|airliner|plane taking off|plane engine|propeller plane|boeing 747|airbus
+jet|jets|jet plane|fighter jets|fighter plane|jet fighter|harrier|f16|military jet|red arrows|blue angels
+horn|horns|hooter|honk|honking|beep|truck horn|train horn|bike horn|clown horn|party horn|beeping horn|car horns|fog horn
+motorbike|motorcycles|motorbikes|harley|harley davidson|dirt bike|moped|scooter|quad bike|quad
+train|trains|freight train|train whistle|locomotive|express train|bullet train|tube|subway|underground|subway train|tube train|level crossing
+lion|lions|lion roar|lions roar|roaring lion
+dog|dogs|puppy|hound|beagle|husky|chihuahua|yappy dog
+baby|babies|baby crying|screaming baby|newborn|crying babies
+whistle|whistling|referee whistle|referees whistle|whistles|wolf whistle|tin whistle|ref whistle
+bell|hand bell|handbell|cowbell|cow bell|bicycle bell|bike bell|dinner bell|liberty bell|ringing bell|sleigh bells|jingle bells|church bells|ringing bells|wedding bells|bell tower|cathedral bells
+trumpet|trumpets|bugle|cornet
+lawnmower|lawnmowers|mower|ride on mower|lawn mowers|grass cutter
+vacuum|vacuums|dyson|henry hoover|hoovering|vacuuming
+drill|drills|electric drill|power drill|hammer drill|dentist drill|drilling|road drill
+helicopter|helicopters|chopper|helicopter blades|copter|chinook|rotor blades
+rocket|rockets|space shuttle|shuttle launch|saturn v|rocket engine|spaceship|space launch|space rocket|rocket taking off
+volcano|volcanoes|volcanic eruption|erupting volcano|volcanos
+explosion|explosions|bomb|bombs|dynamite|tnt|blast|explosive|explosives|blowing up|kaboom|detonation|nuclear bomb|atomic bomb|grenade
+concert|concerts|gig|rock show|live music|music concert|pop concert|live concert
+jackhammer|jack hammer|jackhammers
+band|bands|rock band|brass band|marching band|orchestra|school band|pipe band|live band|symphony
+music|loud music|rock music|heavy metal|metal|rock and roll|rock|punk|dubstep|techno|rap|songs|song
+speaker|bluetooth speaker|sound system|stereo|boombox|boom box|hi fi|soundbar|surround sound|sound bar|jukebox
+cymbals|crash cymbal|clash of cymbals|symbols
+bagpipes|bagpipe|bag pipes|pipes|scottish bagpipes
+tuba|sousaphone|euphonium|tubas
+organ|church organ|pipe organ|organs
+vuvuzela|vuvuzelas|vuvuzuela|stadium horn|football horn
+megaphone|megaphones|bullhorn|loudhailer|loud hailer|bull horn|megafone
+crowd|crowds|football crowd|audience|mob|cheering crowd
+scream|screams|screech|shriek|shrieking|screeching|squeal|squealing
+teacher|teachers|angry teacher|shouting teacher|pe teacher|my teacher|headteacher|principal
+sneeze|sneezing|sneezes|achoo|loud sneeze
+clap|claps|handclap|hand clap|clapping hands|hands|high five
+laugh|laughing|cackle|giggle|giggling|laughs|guffaw
+balloon|balloons|popped balloon|popping balloon|bursting balloon|balloon pop|balloon bursting
+party popper|party poppers|confetti cannon|confetti popper
+cracker|firecrackers|christmas cracker|crackers|fire cracker|chinese firecrackers
+wind|gale|howling wind|strong wind|high winds|gust|blizzard
+waterfall|waterfalls|niagara falls|victoria falls|niagara|angel falls
+waves|wave|crashing waves|surf|sea|breaking waves|waves crashing|tide
+earthquake|earthquakes|quake|tremor
+avalanche|avalanches|snow slide
+elephant|elephants|trumpeting elephant|elephant trumpet
+rooster|roosters|crowing rooster
+donkey|donkeys|mule|braying donkey|hee haw
+wolf|wolves|wolf howl|howling wolf|wolf pack
+parrot|parrots|macaw|cockatoo|squawking parrot|parakeet|budgie|cockatiel
+monkey|monkeys|howler monkeys|howler|screaming monkey
+whale|whales|whale song|humpback whale|humpback|whale call
+cicada|cicadas|locust|locusts
+cat|cats|cat fight|yowling cat|meow|tomcat|caterwauling|kitten
+truck|lorries|trucks|big rig|semi|semi truck|18 wheeler|dump truck|juggernaut|hgv|articulated lorry
+ambulance|ambulances|paramedics
+boat horn|ship horn|ships horn|cruise ship horn|ferry horn
+chainsaw|chain saw|chainsaws
+hammer|hammers|hammer and nails|banging hammer
+blender|blenders|smoothie maker|nutribullet|liquidiser|liquidizer|juicer|smoothie blender|mixer|food mixer|electric whisk|hand mixer
+hair dryer|hairdryers|hair drier|blow dryer|blowdryer
+washing machine|washer|washing machines|spin cycle
+door|doors|door slamming|slammed door|banging door|creaky door|squeaky door|garage door|creaking door|door bell
+phone|phones|telephone|mobile phone|cell phone|phone ringing|mobile|landline
+tv|tvs|telly|loud tv|adverts|commercials
+construction|construction site|construction work|building work|builders|construction workers|building works
+leaf blower|leafblower|leaf blowers|blower|snow blower|snowblower
+smoke detector|smoke detectors|carbon monoxide alarm|carbon monoxide detector|fire detector
+kettle whistle|whistling kettle|pressure cooker|tea kettle|kettle whistling
+popcorn|popcorn popping|popcorn machine|popping popcorn|popcorn maker
+glass breaking|breaking glass|smashing glass|glass smashing|shattering glass|broken glass|glass shattering|window breaking|smashed window|glass
+sonic boom|sonic booms|supersonic jet|breaking the sound barrier|sound barrier
+steam train|steam engine|steam locomotive|choo choo
+clock|clocks|ticking clock|chiming clock|clock chimes|clock tower|town clock|church clock|striking clock
+toy|toys|noisy toy|dog toy|squeaker|toy drum|baby toy|electronic toy|musical toy
+bass|bass guitar|double bass|bass drop|bassline|deep bass
+karaoke|karaoke machine|karaoke night
+playground|break time|recess|playtime|school playground
+swimming pool|pool|swimming baths|swimming lesson|leisure centre|indoor pool
+loudspeaker|tannoy|pa system|public address system|intercom|announcements|announcement|loud speaker
+microphone|mic|mike|mic feedback|microphone feedback|feedback
+stadium|stadiums|football stadium|arena|wembley|sports stadium|football ground
+cheering|cheer|cheers|cheerleaders|chants
+shout|shouts|shouted|bellow|bellowing|holler|hollering
+yell|yelling|yells
+cough|coughing|coughs
+snoring|snorer|dad snoring|snoring dad
+burp|burps|burping|belch|belching
+applause|round of applause|standing ovation|ovation
+banger|bangers|cherry bomb
+hurricane|hurricanes|cyclone|typhoon
+tornado|tornadoes|twister|tornados
+ocean|oceans|stormy sea
+seagull|gull|gulls|seagulls|sea gull
+crow|crows|raven|rook|magpie|jackdaw
+goose|geese|canada goose|honking geese
+peacock|peacocks|peafowl|peahen
+cricket|crickets|grasshopper|katydid
+wasp|wasps|hornet|hornets
+bee|bumblebee|beehive|swarm of bees|bumble bee
+cow|cows|moo|cattle|mooing cow
+pig|pigs|hog|hogs|squealing pig|piglet|oink
+sheep|lamb|lambs|baa
+horse|horses|neigh|galloping horse|hooves|galloping horses
+duck|ducks|quack|quacking duck
+frog|frogs|bullfrog|tree frog|coqui|toad|toads|croaking frog
+bus|buses|school bus|double decker
+car|cars|racing car|race cars|sports car|ferrari|lamborghini|supercar|muscle car|hot rod|rally car
+engine|engines|revving engine|engine revving|car engine|motor|diesel engine|v8
+tractor|tractors|combine harvester|combine|harvester
+fire engine|fire engines|fire trucks|firetruck
+police car|police cars|cop car|police
+ship|ships|cruise ship|ocean liner|tanker
+saw|saws|sawing|handsaw
+microwave|microwaves|microwave beep|microwave ping
+knock|knocking|door knock|knock on the door|knocking on the door|door knocker|knocker
+ringtone|ring tone|notification|text alert|phone alarm|notifications
+radio|radios|car radio|loud radio
+building site|building sites
+roadworks|road works|road work|roadwork
+digger|diggers|excavator|jcb|backhoe
+strimmer|weedwacker|string trimmer|whipper snipper|strimmers|grass trimmer
+crash|car crash|crashes|collision|crashing
+plates|plate|dishes|smashing plates|dropped plates|crockery|broken plates|plates smashing
+big ben|bigben|elizabeth tower
+rattle|baby rattle|rattles|football rattle
+singing|singer|singers|sing|soprano
+kids|kid|noisy kids|screaming kids|little kids
+children|child|screaming children|school children|noisy children|schoolchildren
+classroom|class|my class|noisy class|school|lesson
+canteen|cafeteria|lunchroom|lunch hall|dinner hall|school canteen|lunch room
+# ---- bangs
+Gun|gunshot|gunfire|pistol|rifle|shotgun|guns|gun shot|shooting|machine gun|gunshots
+Cannon|cannons|cannon fire|cannon shot|artillery|howitzer|21 gun salute
+Tank|tanks
+Starting pistol|starter pistol|starting gun|starter gun
+Cap gun|toy gun|pop gun|cap guns|caps
+Bang snaps|snap its|fun snaps|throwdowns|pop its|snappers|snaps
+Whip|whip crack|bullwhip|cracking whip|crack of a whip|bull whip
+Bubble wrap|bubblewrap|popping bubble wrap
+Paper bag|popping a paper bag|popped paper bag|paper bag popping
+Cork|popping cork|cork popping|bottle cork
+Thundersticks|thunder sticks|bam bams|cheer sticks|clackers|clapper
+Party blower|party blowers|noisemaker|noise maker|blowout|party whistle
+Gavel|judges gavel|auction hammer
+# ---- weather and the earth
+Krakatoa|krakatau
+Tunguska|tunguska event|tunguska explosion
+Hail|hailstorm|hailstones|hail storm
+Rain|heavy rain|downpour|rain on a tin roof|rainstorm|monsoon
+Landslide|rockslide|rock fall|rockfall|mudslide
+Geyser|old faithful|geysers
+Meteor|meteorite|asteroid|asteroid impact|meteor strike|meteor explosion
+Tsunami|tidal wave
+Glacier|calving glacier|iceberg|ice cracking|iceberg breaking|glacier calving
+Falling tree|tree falling|tree crashing down|timber
+Rapids|river|white water|rushing river
+Fire|wildfire|forest fire|bonfire|crackling fire
+# ---- animals
+Sperm whale|cachalot
+Pistol shrimp|snapping shrimp|tiger pistol shrimp|mantis shrimp
+Water boatman|lesser water boatman
+Kakapo|kakapos
+Bittern|booming bittern|great bittern
+Lyrebird|lyre bird|superb lyrebird
+Kookaburra|laughing kookaburra|kookaburras
+Bellbird|white bellbird|bell bird
+Screaming piha|piha
+Owl|screech owl|barn owl|owls|hooting owl
+Woodpecker|woodpeckers
+Cuckoo|cuckoos
+Hyena|laughing hyena|hyenas
+Tiger|tigers|tiger roar
+Bear|grizzly bear|grizzly|polar bear|bears
+Gorilla|ape|silverback|gorillas
+Chimpanzee|chimp|chimps
+Gibbon|siamang|gibbons
+Sea lion|seal|seals|sea lions|elephant seal|walrus
+Bull|bulls|ox|bison|buffalo
+Elk|stag|moose|deer|red deer|bugling elk|roaring stag
+Coyote|jackal|coyotes
+Fox|foxes|screaming fox|vixen
+Hippo|hippopotamus|hippos
+Alligator|crocodile|gator|bellowing alligator
+Rattlesnake|rattle snake|rattler
+Chicken|hen|chickens|hens
+Turkey|turkeys|gobbling turkey
+Eagle|hawk|bald eagle|falcon
+Guinea fowl|guineafowl
+Loon|loons
+Birds|bird|birdsong|dawn chorus|songbird|blackbird|nightingale|mockingbird|robin
+Goat|goats|screaming goat
+Dolphin|dolphins|orca|killer whale|porpoise
+Dinosaur|t rex|tyrannosaurus rex|tyrannosaurus|dinosaurs
+Dragon|dragons|monster|godzilla
+Stampede|stampeding herd|herd of elephants
+# ---- people
+Tantrum|toddler|toddlers|temper tantrum|screaming toddler
+Brother|little brother|my brother|sister|little sister|my sister|siblings|baby brother|baby sister
+Mum|mom|my mum|my mom|mother|dad|my dad|father|parents
+Drill sergeant|sergeant|drill instructor|coach|sergeant major
+Fart|farts|farting
+Whoopee cushion|whoopie cushion|whoopy cushion
+Hiccup|hiccups
+Rumbling stomach|stomach|tummy rumble|stomach growl|tummy rumbling|rumbling tummy
+Stomping|stomp|stamping|stamping feet|footsteps|heavy footsteps
+Tap shoes|tap dancing|tap dancer|high heels|heels|clogs
+Argument|arguing|shouting match|row|quarrel|fight
+Protest|demonstration|rally|march|riot|chanting|chant
+Town crier|auctioneer|announcer|commentator
+Crying|cry|wailing|wail|bawling|sobbing|tears
+Voice|loud voice|my voice|voices|mouth|vocal cords
+People|person|humans|human|loud people|me|noisy people
+Students|pupils|schoolkids|teenagers|teens|boys|girls|year 7
+Yodel|yodelling|yodeling|yodeler
+# ---- places and events
+Football match|football game|soccer match|match|sports game|basketball game|game|sporting event
+Party|birthday party|house party|parties|sleepover
+Disco|nightclub|club|rave|dance floor|dj
+Parade|carnival|festival|music festival|street party|mardi gras
+Rollercoaster|roller coaster|theme park|amusement park|funfair|fair|fairground
+Arcade|arcade machines|pinball|pinball machine
+Cinema|movie theater|movie theatre|movies|imax|film|action film|movie
+Bowling alley|bowling|bowling ball|bowling pins|strike|ten pin bowling
+Soft play|nursery|daycare|play centre|kindergarten|ball pit
+Traffic|rush hour|traffic jam|motorway|highway|busy road|road|city|street|freeway
+Airport|runway|airports
+Factory|factories|machinery|machines|machine|mill|sawmill|workshop|printing press|steelworks
+Quarry|mine|blasting|mining
+# ---- music
+Tambourine|tambourines
+Maracas|shakers|castanets
+Piccolo|piccolos
+Clarinet|oboe|bassoon|woodwind
+Didgeridoo|didjeridu|didgeridu
+Alphorn|alpine horn|alpenhorn
+Conch shell|conch|shofar|war horn|hunting horn|rams horn
+Accordion|accordian|melodica
+Wind chimes|chimes|wind chime
+Headphones|earphones|earbuds|airpods
+# ---- engines and wheels
+Concorde|concord
+Dragster|drag racer|drag race|top fuel dragster|drag racing|drag car
+Racing|formula 1|formula one|f1|nascar|grand prix|motor racing|car race|indy 500
+Monster truck|monster trucks
+Exhaust|car exhaust|exhaust pipe|backfire|car backfiring|muffler|loud exhaust
+Brakes|screeching brakes|squealing brakes|screeching tyres|tyres screeching|skid|skidding|tire screech|screeching tires
+Speedboat|motorboat|powerboat|jet ski|motor boat|speed boat|outboard motor
+Hovercraft|airboat
+Go kart|go karts|kart
+Garbage truck|bin lorry|dustbin lorry|rubbish truck|bin truck|trash truck|recycling truck|dustcart
+Ice cream van|ice cream truck
+Skateboard|skateboards|roller skates|rollerblades|skate park
+Wheelie bin|wheelie bins|bin|bins|dustbin|trash can|garbage can|bin lid|trash cans|dustbin lid
+# ---- tools and building work
+Power tools|power tool|sander|electric sander|belt sander|router|planer|impact driver|impact wrench
+Angle grinder|grinder|grinding|disc cutter
+Circular saw|power saw|table saw|buzz saw|chop saw|mitre saw|concrete saw
+Nail gun|staple gun|rivet gun|nailgun
+Compressor|air compressor
+Generator|generators|diesel generator|backup generator
+Pressure washer|power washer|jet wash|jet washer|power hose
+Wood chipper|chipper|woodchipper|stump grinder|shredder
+Pile driver|piledriver|pile driving
+Wrecking ball|demolition|building demolition|demolition site|building collapse|implosion
+Steamroller|road roller|steam roller
+Sledgehammer|sledge hammer
+Anvil|blacksmith|forge|hammer and anvil
+# ---- around the house
+Tumble dryer|dryer|clothes dryer|spin dryer
+Coffee grinder|coffee machine|espresso machine|coffee maker
+Hand dryer|hand drier|dyson airblade|jet hand dryer|electric hand dryer
+Extractor fan|ceiling fan|air conditioner|air conditioning|air con|ac unit|cooker hood
+Toilet|toilet flush|flushing toilet|flush|airplane toilet|plane toilet
+Garbage disposal|waste disposal|sink disposal
+Timer|oven timer|kitchen timer|egg timer
+Video game|video games|xbox|playstation|games console|gaming|computer game|fortnite
+Printer|photocopier|dot matrix printer|copier
+Typewriter|keyboard|typing|mechanical keyboard
+Dial up modem|modem|dial up|fax machine
+Pots and pans|pans|saucepans|pan|pots|saucepan|pan lids|banging pots|pots n pans
+Chair scraping|scraping chair|chairs|chair|dragging furniture|chair legs|squeaky chair
+Nails on a chalkboard|fingernails on a blackboard|chalkboard|blackboard|chalk|nails on chalkboard|squeaky chalk|nails on a blackboard
+Crisp packet|crisp packets|bag of crisps|crisps|chip bag|bag of chips|crisp bag|wrapper|wrappers|sweet wrappers|rustling packet
+Velcro
+Sewing machine|sewing machines
+Dropped book|book dropping|slammed book|falling books|dropping a book
+Locker|lockers|locker door|slamming locker
+Basketball|bouncing basketball|bouncing ball|ball|dribbling basketball|squeaky trainers|squeaking sneakers
+
+[drop]
+
+[show]

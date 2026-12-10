@@ -1188,7 +1188,8 @@ const dailyPool=cat=>P.filter(p=>p.cat===cat&&coreCount(p)>=15);
 //  (curated lines are a strict order; where fame does the ordering, equal fame shares the best place).
 //  Rarity R: said position 1-3 -> 10, 4-10 -> 30, 11-30 -> 50, 31 and later -> 70; an answer on the list's said
 //  list that only passes the filter through another spelling -> 70; any other accepted answer -> 90; and one
-//  hand-picked gem per prompt and dive, the Seafloor find -> 100. A lure (the fake-rare pick everyone reaches for)
+//  hand-picked gem per prompt and dive, the Seafloor find -> 100. (A prompt file's own [gem] and [deep] lines are
+//  never on that prompt's said list, whatever the list's file says.) A lure (the fake-rare pick everyone reaches for)
 //  that isn't in said(p) scores 30. Without curation there are no lures or gems and a hand-written answer is also
 //  capped by its weight (5 -> 30, 4 -> 50, 3 -> 70). '@words' letter prompts go by the word instead (see baseR).
 //  Points = pointsFor(R). Change the feel here and nowhere else; rankInfo() is the one place that works R out.
@@ -1222,8 +1223,11 @@ function rankOf(p){
     }
   }else if(d&&(d.s.length||(ps&&ps.s.length))){
     k.cur=true;
+    // a prompt's own gem and deep lines win over the list's said list: in a small closed set ("has hosted a World
+    // Cup") every answer is on the list's said list, and the prompt's rarest ones are still its deep answers
+    const own=new Set();if(ps)for(const n of ps.g.concat(ps.x)){const e=find(n);if(e)own.add(e.n)}
     if(ps)for(const f of ps.s)put(find(f[0]));
-    for(const n of d.s){const e=find(n);if(!e)continue;k.on.add(e.n);if(first(e))put(e)}
+    for(const n of d.s){const e=find(n);if(!e||own.has(e.n))continue;k.on.add(e.n);if(first(e))put(e)}
     for(const n of d.l){const e=find(n);if(e)k.lure.add(e.n)}
     if(ps)for(const n of ps.l){const e=find(n);if(e)k.lure.add(e.n)}
     // then every hand-written answer of weight 3, 4 or 5 that no curated line names (said, lure, gem or deep), by

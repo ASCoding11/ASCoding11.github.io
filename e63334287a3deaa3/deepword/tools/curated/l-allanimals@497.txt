@@ -1,0 +1,81 @@
+prompt: 497 | Name an animal that starts with E
+# List "allanimals", filter ^e. A line must pass the filter as it is written ("ewe", which the list keeps as a
+# spelling of sheep). This prompt's own lines come before the list's.
+
+[said]
+# Elephant first by a mile, then the eagle and the emu, then the eel and the elk.
+elephant
+eagle
+emu
+--- 3
+eel
+elk
+echidna
+earthworm
+emperor penguin
+electric eel
+egret
+--- 10
+ewe
+elephant seal
+earwig
+eland
+eagle owl
+ermine
+elephant shrew
+eider
+english bulldog
+emerald tree boa
+egyptian cobra
+emperor moth
+elephant beetle
+emperor scorpion
+egyptian goose
+eastern brown snake
+eurasian lynx
+eyelash viper
+european robin
+eastern grey kangaroo
+--- 30
+egyptian mau
+european badger
+eastern bluebird
+eastern box turtle
+eastern diamondback
+european starling
+emperor angelfish
+emperor dragonfly
+earless seal
+eastern chipmunk
+eastern cottontail
+eurasian otter
+european hedgehog
+european hare
+european rabbit
+eurasian beaver
+european bison
+eastern gorilla
+edible crab
+egg yolk jellyfish
+eagle ray
+edible frog
+eastern newt
+european eel
+european perch
+escargot
+eastern quoll
+elephant hawk moth
+english setter
+
+[gem]
+# Africa's rarest wild canid, the sparrow-sized owl that nests in a cactus, the African fish with a trunk-like chin,
+# the little reef shark that walks on its fins, the parrot whose males and females look like two species, the
+# monkey with a long white moustache, the snake that swallows eggs whole, and Madagascar's giant extinct bird.
+ethiopian wolf
+elf owl
+elephantnose fish
+epaulette shark
+eclectus
+emperor tamarin
+egg eating snake
+elephant bird

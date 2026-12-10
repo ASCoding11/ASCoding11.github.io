@@ -1,0 +1,189 @@
+list: ab_beatles
+# Curated answers for the list "ab_beatles" (bank file l-ab_beatles.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   851 | Name a Beatles song
+# Song titles only. The band's released recordings: the albums, the singles and B-sides, the Anthology tracks, the
+# 1990s reunion songs and Now and Then (2023). Solo songs (Imagine, Jealous Guy, My Sweet Lord) are left out on
+# purpose. A closed set, almost complete already: the adds are a few early recordings and spellings.
+# Then: node tools/curate.js check ab_beatles
+
+[said]
+# The anthems first, then the big early singles and the Sgt. Pepper era, then the songs most fans know.
+here comes the sun
+hey jude
+let it be
+--- 3
+yesterday
+come together
+yellow submarine
+help!
+i want to hold your hand
+all you need is love
+twist and shout
+--- 10
+strawberry fields forever
+penny lane
+eleanor rigby
+lucy in the sky with diamonds
+blackbird
+she loves you
+love me do
+a hard day's night
+can't buy me love
+ob-la-di, ob-la-da
+something
+hello, goodbye
+in my life
+get back
+octopus's garden
+with a little help from my friends
+sgt. pepper's lonely hearts club band
+ticket to ride
+eight days a week
+across the universe
+--- 30
+while my guitar gently weeps
+day tripper
+# Past here an answer scores 70.
+paperback writer
+revolution
+michelle
+norwegian wood
+a day in the life
+the long and winding road
+i am the walrus
+drive my car
+helter skelter
+back in the u.s.s.r.
+i saw her standing there
+all my loving
+please please me
+from me to you
+nowhere man
+we can work it out
+here, there and everywhere
+don't let me down
+now and then
+got to get you into my life
+golden slumbers
+carry that weight
+the end
+free as a bird
+real love
+when i'm sixty-four
+taxman
+lady madonna
+dear prudence
+magical mystery tour
+the fool on the hill
+good day sunshine
+rocky raccoon
+maxwell's silver hammer
+oh! darling
+i want you (she's so heavy)
+because
+two of us
+i feel fine
+birthday
+julia
+rain
+tomorrow never knows
+glass onion
+getting better
+i will
+you've got to hide your love away
+the ballad of john and yoko
+being for the benefit of mr. kite!
+lovely rita
+martha my dear
+
+[lure]
+# The weird ones people love to bring up.
+her majesty
+revolution 9
+piggies
+why don't we do it in the road
+wild honey pie
+hey bulldog
+
+[gem]
+# Real songs a few fans will know: B-sides, George's quieter tracks and the fan-club Christmas single.
+old brown shoe
+you know my name (look up the number)
+the inner light
+it's all too much
+cry baby cry
+savoy truffle
+long, long, long
+christmas time (is here again)
+
+[deep]
+love you to
+and your bird can sing
+for no one
+doctor robert
+i want to tell you
+she said she said
+fixing a hole
+she's leaving home
+within you without you
+good morning good morning
+blue jay way
+your mother should know
+the continuing story of bungalow bill
+happiness is a warm gun
+i'm so tired
+don't pass me by
+yer blues
+mother nature's son
+everybody's got something to hide except me and my monkey
+revolution 1
+honey pie
+good night
+you never give me your money
+sun king
+mean mr. mustard
+polythene pam
+she came in through the bathroom window
+dig a pony
+i me mine
+i've got a feeling
+i'm only sleeping
+
+[add]
+# ---- spellings
+here comes the sun|here come the sun|here comes da sun
+hey jude|hey jude beatles|hey judy
+lucy in the sky with diamonds|lucy in the sky|lucy in the sky w diamonds
+strawberry fields forever|strawberry fields|strawberry field forever
+ob-la-di, ob-la-da|ob la di ob la da|obladi|ob la di
+octopus's garden|octopuses garden|octopus garden
+with a little help from my friends|a little help from my friends|little help from my friends
+sgt. pepper's lonely hearts club band|lonely hearts club band|sergeant pepper|sergeant peppers lonely hearts club band
+while my guitar gently weeps|while my guitar|my guitar gently weeps
+back in the u.s.s.r.|back in the ussr|back in the soviet union
+when i'm sixty-four|when im sixty four|when im 64 years old
+eleanor rigby|elenor rigby|eleanor rigbey|elanor rigby
+i want to hold your hand|i wanna hold your hand|komm gib mir deine hand
+she loves you|she loves you yeah|sie liebt dich
+being for the benefit of mr. kite!|for the benefit of mr kite
+everybody's got something to hide except me and my monkey|everybodys got something to hide
+you know my name (look up the number)|look up the number
+all you need is love|all you need is luv
+a hard day's night|hard days night|a hard days nite
+yellow submarine|yellow submarine song|yellow sub
+anna (go to him)|anna|go to him
+# ---- early recordings the list was missing
+My Bonnie|my bonnie lies over the ocean
+Ain't She Sweet|aint she sweet
+Cry for a Shadow|cry for a shadow
+In Spite of All the Danger|in spite of all the danger
+That Means a Lot|that means a lot
+If You've Got Trouble|if youve got trouble
+Not Guilty|not guilty beatles
+
+[drop]
+# Data copies of hand-written songs: their names are spellings above.
+you know my name
+christmas time
+anna

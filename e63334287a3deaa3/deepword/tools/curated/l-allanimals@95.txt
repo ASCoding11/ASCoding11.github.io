@@ -1,0 +1,94 @@
+prompt: 95 | Name an animal that starts with M
+# List "allanimals", filter ^m. A line must pass the filter as it is written ("mare", "mountain lion", "mantis"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
+
+[said]
+# Monkey and mouse, then the moose and the mosquito. Meerkat and manatee are the zoo and aquarium favourites.
+monkey
+mouse
+moose
+--- 3
+mosquito
+moth
+mole
+meerkat
+mule
+manatee
+macaw
+--- 10
+mongoose
+magpie
+mallard
+mammoth
+manta ray
+mountain lion
+marlin
+mackerel
+mink
+mantis
+millipede
+mussel
+muskrat
+monarch butterfly
+mockingbird
+maggot
+mare
+minnow
+marmot
+moray eel
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+mountain goat
+musk ox
+marmoset
+macaque
+mandrill
+mako shark
+mahi mahi
+minke whale
+mudskipper
+mastiff
+maltese
+maine coon
+mayfly
+midge
+mite
+mealworm
+mantis shrimp
+megalodon
+monitor lizard
+mamba
+milk snake
+marine iguana
+merlin
+moorhen
+mynah
+mute swan
+muntjac
+mustang
+mole rat
+monkfish
+mullet
+moon jellyfish
+man o war
+mastodon
+mosasaurus
+mountain gorilla
+malayan tiger
+mammal
+mourning dove
+macaroni penguin
+mud turtle
+
+[gem]
+# The goat with corkscrew horns, the long-legged red "fox on stilts", the turtle that looks like dead leaves,
+# the small tree cat, the wild sheep, the bird with the racket tail, the long-legged rodent of Patagonia and the
+# river salamander that keeps its gills.
+markhor
+maned wolf
+mata mata
+margay
+mouflon
+motmot
+mara
+mudpuppy

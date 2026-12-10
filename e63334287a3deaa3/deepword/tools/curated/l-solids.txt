@@ -1,0 +1,245 @@
+list: solids
+# Curated answers for the list "solids" (bank file l-solids.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   483 | Name a 3D shape
+# The data already had nearly 300 named polyhedra. This file ranks what a class would say, adds the everyday
+# words for the common solids as spellings, adds the round and curved shapes the data missed (caps, shells,
+# surfaces, solids of constant width, 3D fractals), and drops data entries that are not a 3D shape. Four-
+# dimensional shapes (the tesseract) are not 3D and stay out.
+# Then: node tools/curate.js check solids
+
+[said]
+# Most said first: the classroom set of solids, then the prisms and pyramids, then the Platonic names.
+cube
+sphere
+cylinder
+--- 3
+cone
+pyramid
+cuboid
+prism
+hemisphere
+tetrahedron
+ellipsoid
+--- 10
+hexagonal prism
+pentagonal prism
+dice
+tube
+helix
+brick
+rectangular pyramid
+disc
+octagonal prism
+pentagonal pyramid
+hexagonal pyramid
+polyhedron
+wedge
+capsule
+frustum
+bowl
+spheroid
+teardrop
+barrel
+hourglass
+--- 30
+# Past here an answer scores 70: shapes most people can picture, but few say first.
+parallelepiped
+trapezoidal prism
+lens
+platonic solid
+geodesic dome
+hexahedron
+prolate spheroid
+truncated pyramid
+decagonal prism
+heptagonal prism
+bicone
+half cylinder
+spherical cap
+obelisk
+solid of revolution
+decahedron
+pentahedron
+bipyramid
+paraboloid
+hollow sphere
+knot
+saddle
+star prism
+octagonal pyramid
+rhombohedron
+antiprism
+triangular bipyramid
+archimedean solid
+heptahedron
+oblique prism
+rounded cube
+step pyramid
+
+[lure]
+# The long Greek names and the one-sided curiosities: lots of people reach for them to look clever.
+dodecahedron
+icosahedron
+octahedron
+torus
+mobius strip
+klein bottle
+truncated icosahedron
+rhombicosidodecahedron
+
+[gem]
+# Real shapes with a story: the cell shape named in 2018, the stone that always rights itself, the wobbling
+# shape made from two circles, the Johnson solid with the best name, the horn you can fill but never paint, the
+# cube that fits through itself, where two pipes cross, and the curve of a cooling tower.
+scutoid
+gomboc
+oloid
+gyrobifastigium
+gabriel's horn
+prince rupert's cube
+steinmetz solid
+hyperboloid
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+cube|cubes|ice cube|rubiks cube|rubik's cube|square box|3d square|block|unit cube|cube shape|d6
+sphere|spheres|round ball|marble|bubble|3d circle|spere|spheer|round|football shape round
+cylinder|cylinders|can|tin can|drum|rod|circular prism|cylinger|right circular cylinder|soup can|circular cylinder
+cone|cones|ice cream cone|traffic cone|party hat|right circular cone|circular cone|funnel shape
+pyramid|pyramids|egyptian pyramid|square base pyramid|square-based pyramid|3d triangle|pyramind
+cuboid|cuboids|rectangular box|shoebox|shoe box|cereal box|3d rectangle|rectangular block|slab|square prism|rectangle prism|oblong box|rectangular solid
+prism|prisms|triangle prism|triangular based prism|toblerone|tent shape
+hemisphere|half sphere|half a sphere|half ball|hemi sphere|semisphere|half globe
+tetrahedron|tetrahedren|triangle pyramid|triangle based pyramid|triangular based pyramid|d4|four sided die|triangle-based pyramid
+octahedron|octohedron|octahedran|octahedren|regular octahedron|d8|square bipyramid|diamond|diamond shape|3d diamond
+dodecahedron|dodecohedron|dodecahedren|regular dodecahedron|d12|pentagonal dodecahedron
+icosahedron|icosahedren|d20|twenty sided die
+torus|toroid|bagel|tyre|tire|inner tube|hoop|life ring|ring torus|doughnut ring|solid torus|polo mint
+hexagonal prism|hexagon prism|honeycomb cell|pencil shape|hexagonal based prism
+pentagonal prism|pentagon prism|pentagonal based prism
+ellipsoid|elipsoid|egg shape|oval 3d|3d oval|oval|egg shaped
+helix|helical|corkscrew|slinky|double helix|spiral shape|helix shape
+dice|d6 dice|dice shape
+brick|bricks|brick shape
+tube|hollow cylinder|cylindrical shell|straw|tubes|hollow tube
+octagonal prism|octagon prism
+pentagonal pyramid|pentagon pyramid|pentagon based pyramid|pentagonal based pyramid
+hexagonal pyramid|hexagon based pyramid|hexagonal based pyramid
+spheroid|oblate|squashed sphere|flattened sphere|earth shape|oblate ellipsoid
+frustum|frustrum|truncated cone shape|lampshade shape|bucket shape|cone with the top cut off
+capsule|pill|pill shape|spherocylinder|stadium solid|sausage shape|pill capsule
+polyhedron|polyhedra|polyhedrons
+parallelepiped|parallelopiped|parallelogram prism|parallelipiped
+truncated icosahedron|soccer ball shape|football shape|bucky ball|buckminsterfullerene
+mobius strip|moebius strip|mobius band|mobius loop|mobius
+klein bottle|kline bottle
+wedge|wedge shape|cheese wedge|doorstop|ramp|triangular wedge
+disc|coin|puck|frisbee|discs|circular disc|coin shape
+platonic solid|platonic solids|regular solid
+geodesic dome|geodesic sphere|geodesic|epcot ball|buckminster fuller dome
+trapezoidal prism|trapezium prism|trapezoid prism
+teardrop|tear drop|raindrop|drop|droplet|teardrop shape
+lens|biconvex lens|lens shape|lentil shape|convex lens
+barrel|keg|cask|barrel shape
+bowl|bowl shape|basin
+rhombohedron|rhombohedral|squashed cube
+cuboctahedron|cube octahedron
+bipyramid|double pyramid
+paraboloid|parabolic dish|satellite dish shape|parabolic bowl
+hyperboloid|cooling tower|cooling tower shape|hyperboloid of one sheet|hyperboloid of two sheets
+rhombicosidodecahedron|rhombicosadodecahedron|small rhombicosidodecahedron
+truncated pyramid|pyramidal frustum|frustum of a pyramid|square frustum
+stellated octahedron|stella octangula|star tetrahedron|merkaba
+pentagonal trapezohedron|d10|ten sided die
+disdyakis triacontahedron|d120
+rhombic triacontahedron|d30
+truncated octahedron|kelvin cell|bitruncated cube
+elongated square gyrobicupola|pseudo rhombicuboctahedron|pseudorhombicuboctahedron
+scutoid|scutoids
+hexahedron|six faced polyhedron
+# ---- pyramids and prisms
+Rectangular pyramid|rectangle based pyramid|rectangular based pyramid|rectangle pyramid
+Octagonal pyramid|octagon pyramid|octagon based pyramid
+Heptagonal pyramid|heptagon pyramid|septagonal pyramid
+Step pyramid|ziggurat|stepped pyramid
+Obelisk|obelisk shape
+Star prism|star shaped prism|3d star|pentagram prism
+Rhombic prism|rhombus prism
+Oblique prism|slanted prism
+Oblique cylinder|slanted cylinder
+Oblique cone|slanted cone
+Elliptic cylinder|elliptical cylinder|oval cylinder
+Half cylinder|semicylinder|semi cylinder|half pipe shape|semicircular prism
+Prismoid
+Bicone|double cone|dicone|spinning top shape|two cones
+Hourglass|hour glass|hourglass shape
+Ogive|bullet shape|nose cone|bullet
+Cross prism|3d cross|plus prism
+L-shaped prism|l block|l prism
+# ---- round and curved
+Prolate spheroid|rugby ball|american football|rugby ball shape|lemon shape|prolate ellipsoid
+Spherical cap|spherical dome|cap of a sphere
+Spherical segment|spherical frustum|spherical zone
+Spherical sector|spherical cone|ice cream cone shape
+Spherical wedge|ungula|orange segment|orange slice
+Hollow sphere|spherical shell|shell
+Solid of revolution|solid of rotation|surface of revolution
+Saddle|hyperbolic paraboloid|saddle shape|pringle|pringle shape
+Catenoid
+Helicoid|spiral ramp|screw surface
+Conoid
+Superegg|super egg|superellipsoid
+Rounded cube|sphube|cube with rounded corners|squircle cube
+Horn torus
+Spindle torus|apple shape|lemon torus
+Double torus|pretzel shape|two holed torus|genus two surface
+Knot|trefoil knot|trefoil|overhand knot
+Gabriel's horn|gabriels horn|torricelli's trumpet|torricellis trumpet
+Pseudosphere|tractricoid
+Dupin cyclide|cyclide
+Roman surface|steiner surface
+Boy's surface|boys surface
+Cross-cap|cross cap|crosscap
+Gyroid
+Triaxial ellipsoid|scalene ellipsoid
+# ---- shapes with a party trick
+Gomboc|gömböc|gomboc shape
+Oloid
+Sphericon
+Steinmetz solid|bicylinder|mouhefanggai|tricylinder|steinmetz bicylinder
+Reuleaux tetrahedron
+Meissner body|meissner tetrahedron|meissner solid
+# ---- fractals in three dimensions
+Menger sponge
+Sierpinski tetrahedron|tetrix|sierpinski pyramid
+Mandelbulb
+Jerusalem cube
+
+[drop]
+# Not 3D shapes: a map grid system, 3D-modelling terms, an idea about pairs of polyhedra, a colouring scheme, a
+# square tile, a way of filling space, a family of four-dimensional shapes, and a sphere drawn round another shape.
+polygon mesh
+triangle mesh
+low poly
+universal transverse mercator coordinate system
+cell
+dual polyhedron
+regular grid
+uniform coloring
+wang tile
+rhombic dodecahedral honeycomb
+schläfli–hess polychoron
+circumscribed sphere
+# Doubles of hand-written answers (the usual name keeps the answer and takes the spelling, see [add]).
+regular dodecahedron
+regular octahedron
+unit cube
+# Polygon names the data glued onto two polyhedra: a 10-gon is a decagon, an 11-gon a hendecagon.
+decahedron|10-gon
+hendecahedron|11-gon
+
+[show]
+gomboc|Gömböc

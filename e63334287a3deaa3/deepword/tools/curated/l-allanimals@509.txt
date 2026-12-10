@@ -1,0 +1,82 @@
+prompt: 509 | Name an animal with a Z in its name
+# List "allanimals", filter z. A line must pass the filter as it is written: "mozzie" (mosquito), "pizzly"
+# (grolar bear) and "zebra danio" (zebrafish) are names the list keeps for other answers. This prompt's own lines
+# come before the list's.
+
+[said]
+# Zebra first for nearly everyone; then the lizard, the chimpanzee and the gazelle, then the grizzly bear.
+zebra
+lizard
+chimpanzee
+--- 3
+gazelle
+grizzly bear
+buzzard
+zebrafish
+shih tzu
+quetzal
+zebra finch
+--- 10
+schnauzer
+monitor lizard
+frilled lizard
+horned lizard
+zebra shark
+zebra mussel
+zorse
+zonkey
+zebu
+zander
+razorbill
+amazon parrot
+mozzie
+blue tongue lizard
+thomsons gazelle
+grants gazelle
+plains zebra
+mountain zebra
+grevys zebra
+zebra spider
+--- 30
+wall lizard
+fence lizard
+glass lizard
+legless lizard
+sand lizard
+common lizard
+green lizard
+alligator lizard
+collared lizard
+zebra swallowtail
+zebra longwing
+zebra moray
+lizardfish
+gizzard shad
+hazel dormouse
+hazel grouse
+pizzly
+przewalskis horse
+lazuli bunting
+razor clam
+zebra duiker
+brazilian wandering spider
+amazon river dolphin
+dorcas gazelle
+dama gazelle
+dzo
+
+[gem]
+# The striped skunk of Africa, the stinking leaf-eating bird of the Amazon whose chicks have wing claws, the
+# blind mole-rat of the steppe, the lizard that bites its own tail to roll into an armoured ball, the long-necked
+# gazelle that stands on its hind legs to browse, and the little red-brown monkey named after an Italian explorer.
+zorilla
+hoatzin
+zokor
+armadillo lizard
+clarkes gazelle
+de brazzas monkey
+
+[drop]
+# Misspellings that only pass because the Z was put in by mistake (Tasmanian devil, weasel).
+tazmanian devil
+weazel

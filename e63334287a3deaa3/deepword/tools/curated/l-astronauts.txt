@@ -1,6 +1,151 @@
 list: astronauts
+# Curated answers for the list "astronauts" (bank file l-astronauts.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompt that uses the list:
+#   446 | Name an astronaut
+# Up to date to December 2026: the Artemis II crew (Wiseman, Glover, Koch, Hansen) flew round the Moon in April 2026
+# (checked online), Suni Williams and Butch Wilmore came home in March 2025 after their long Starliner stay, and the
+# 2025 flights added the Ax-4 crew (Shukla, Uznanski, Kapu), Fram2, Crews 10 to 12 and the all-woman New Shepard
+# flight with Katy Perry. Space tourists who flew past the edge of space (Bezos, Branson, Shatner) count: they are
+# what a class says.
+# Then: node tools/curate.js check astronauts
+
+[said]
+# Most said first: the Moon landing and the firsts, then this year's Moon crew and the news-makers.
+neil armstrong
+buzz aldrin
+yuri gagarin
+--- 3
+sally ride
+sunita williams
+john glenn
+michael collins
+chris hadfield
+valentina tereshkova
+mae jemison
+--- 10
+jim lovell
+christina koch
+alan shepard
+reid wiseman
+victor glover
+jeremy hansen
+butch wilmore
+tim peake
+kalpana chawla
+christa mcauliffe
+scott kelly
+mark kelly
+gus grissom
+peggy whitson
+eugene cernan
+ed white
+alexei leonov
+john young
+rakesh sharma
+shubhanshu shukla
+--- 30
+# Past here an answer scores 70: astronauts people know, but few say first.
+jeff bezos
+richard branson
+jared isaacman
+michael strahan
+harrison schmitt
+fred haise
+jack swigert
+frank borman
+bill anders
+alan bean
+pete conrad
+wally schirra
+guion bluford
+eileen collins
+jessica meir
+helen sharman
+roger chaffee
+gordon cooper
+scott carpenter
+deke slayton
+doug hurley
+bob behnken
+chris cassidy
+judith resnik
+ellen ochoa
+ronald mcnair
+ilan ramon
+rick husband
+samantha cristoforetti
+thomas pesquet
+yang liwei
+wang yaping
+liu yang
+sultan al neyadi
+marc garneau
+roberta bondar
+julie payette
+don pettit
+mike massimino
+josé m. hernández
+nick hague
+frank rubio
+nicole mann
+jonny kim
+anne mcclain
+kate rubins
+sophie adenot
+nichole ayers
+zena cardman
+sergei krikalev
+gherman titov
+edgar mitchell
+charles duke
+david scott
+jim irwin
+ken mattingly
+koichi wakata
+soichi noguchi
+luca parmitano
+alexander gerst
+chiaki mukai
+francis scobee
+gregory jarvis
+laurel clark
+william mccool
+gayle king
+lauren sanchez
+
+[lure]
+# The famous-for-something-else flyers lots of people reach for.
+william shatner
+katy perry
+wally funk
+
+[gem]
+# Real firsts a few players will know: the man who flew on all five space shuttles, the doctor who spent 437 days on
+# Mir, the first woman to walk in space, the first Latin American and first person of African descent in orbit, the
+# first Asian in space, and the TV reporter who was Japan's first space traveller.
+story musgrave
+valeri polyakov
+svetlana savitskaya
+arnaldo tamayo méndez
+phạm tuân
+toyohiro akiyama
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Nichole Ayers
 Sophie Adenot
+# People who flew in 2021 to 2025 that the data missed (checked December 2026).
+Jeff Bezos
+Richard Branson
+Katy Perry
+Gayle King
+Lauren Sanchez|lauren sánchez
+Aisha Bowe
+Amanda Nguyen
+Kerianne Flynn
+Rabea Rogge
+Eric Philips
+Slawosz Uznanski|sławosz uznański|slawosz uznanski-wisniewski
+sunita williams|suni williams|suni

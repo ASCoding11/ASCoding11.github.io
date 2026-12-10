@@ -2,29 +2,284 @@ list: saint_places
 # Curated answers for the list "saint_places" (bank file l-saint_places.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   416 | Name a place that is named after a saint
-# One answer per line, in any spelling the list accepts (node tools/curate.js show saint_places prints them).
+#
+# WHAT COUNTS. A real place that carries a saint's name: Saint, St, San, Santa, Santo, Sao, Sant, Sankt, Sint,
+# Sveti, Szent and Agios all mean "saint". Cities, towns, islands, rivers, passes, mountains, city districts and
+# famous buildings count (St Pancras, San Siro, St Basil's Cathedral). So do places where the saint is hidden:
+# Santiago is St James, Santander St Emeterius, Santorini St Irene, Ventura is San Buenaventura, Santa Claus in
+# Indiana is St Nicholas, Peterborough grew around St Peter's abbey, Kilkenny is "church of Canice".
+# Checked and left out: Sainte-Chapelle and Hagia Sophia ("holy chapel", "holy wisdom": no saint), St Johnsbury
+# and St Tammany (named after people who were not saints). Santa Fe ("holy faith") and Santa Cruz ("holy cross")
+# are in the hand-written list and are what many players say, so they stay, on the said list.
+#
+# HOW THE SCORES WORK HERE. [said] is what a class of 100 brings up: the American Sans and Santas first, then
+# the saint islands of the Caribbean, then Europe. The hidden-saint names people who like trivia reach for are
+# lures (30). Small European saints' towns and everything in [add] that no said line names are deep (90).
 # Then: node tools/curate.js check saint_places
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The three everybody says.
+san francisco
+san diego
+st louis
+--- 3
+san antonio
+san jose
+st petersburg
+sao paulo
+san juan
+st paul
+santa barbara
+--- 10
+santa monica
+santa fe
+santa cruz
+st lucia
+st kitts
+san salvador
+santo domingo
+st augustine
+santa clara
+santa rosa
+santa ana
+san bernardino
+san luis obispo
+san mateo
+san rafael
+st helena
+st andrews
+st tropez
+st moritz
+st lawrence river
+--- 30
+# Known to many, said by few.
+st johns
+mont saint-michel
+san marino
+st vincent
+st martin
+st thomas
+st croix
+st john
+st barts
+st george
+st georges
+st helens
+st albans
+st ives
+st cloud
+st charles
+st joseph
+san sebastian
+san pedro
+san marcos
+san clemente
+san fernando
+san miguel de allende
+san cristobal
+santa clarita
+santa maria
+santa catalina
+san angelo
+san leandro
+san gabriel
+san carlos
+san bruno
+san jacinto
+san remo
+st petersburg florida
+st pierre
+st denis
+st etienne
+st malo
+st catharines
+san luis potosi
+sao luis
+san jose del cabo
+santa marta
+san andres
+san ignacio
+san pablo
+santa paula
+st simons island
+st michaels
+santa cruz de tenerife
+# Added answers, and answers from the data, that are common enough to be said.
+st peter's basilica
+st paul's cathedral
+st mark's square
+st patrick's cathedral
+san andreas
+san joaquin
+santiago de compostela
+port st lucie
+san juan capistrano
+saint-quentin
+san lorenzo
+san dimas
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks: a saint hiding inside one word, or a whole country. Lots of trivia players reach for these.
+santiago
+santorini
+santander
+dominican republic
+sao tome
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Santa Claus is a town in Indiana (St Nicholas). San Siro is the Milan stadium district, St Pancras the London
+# station, Bury St Edmunds a Suffolk town, St Basil's the onion-domed cathedral on Red Square. Sault Ste Marie
+# is on the US-Canada border, Cabo San Lucas at the tip of Baja California, and the Great St Bernard Pass gave
+# the dog its name.
+santa claus
+san siro
+st pancras
+bury st edmunds
+st basil's cathedral
+sault ste marie
+cabo san lucas
+saint-bernard pass
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers that few players reach (90): small British, French, Swiss and Austrian saints.
+sao jose dos campos
+st davids
+st asaph
+st kilda
+st peter port
+san gimignano
+st polten
+st wolfgang
+st gotthard pass
+st gallen
+st nazaire
+st neots
+st helier
+st austell
+st anton
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Landmarks named after a saint.
+St Peter's Basilica|st peters|saint peters basilica|st peters square|saint peters square
+St Paul's Cathedral|saint pauls cathedral|st pauls london
+St Mark's Square|saint marks square|piazza san marco|st marks basilica
+St Basil's Cathedral|st basils|saint basils cathedral
+St Patrick's Cathedral|st patricks|saint patricks cathedral
+St James's Park|st jamess park|st james park|saint james park
+St Stephen's Cathedral|st stephens|stephansdom|saint stephens cathedral
+Santa Maria Novella
+San Siro
+Saint-Quentin|saint quentin|st quentin|san quentin
+St Catherine's Monastery|saint catherines monastery|saint catherine|st catherine
+# Canada.
+St Boniface|saint boniface
+Sainte-Anne-de-Beaupre|sainte anne de beaupre|ste anne de beaupre
+Lac Saint-Jean|lac saint jean|lac st jean
+Mont-Saint-Hilaire|mont saint hilaire
+Sainte-Foy|sainte foy
+# United States.
+San Simeon
+San Ysidro
+San Anselmo
+San Andreas|san andreas fault
+San Joaquin|san joaquin valley|san joaquin river
+San Juan Islands
+Santa Ynez|santa ynez valley
+Santa Claus|santa claus indiana
+St Marys|saint marys|st marys river
+St Clair|lake st clair|lake saint clair|saint clair
+St Ignace|saint ignace
+St Peter
+St James|saint james
+St Francisville|saint francisville
+St Martinville|saint martinville
+St Bernard Parish|saint bernard parish
+Port St Lucie|port saint lucie|st lucie
+St Pete Beach|saint pete beach
+Mount St Elias|mount saint elias|st elias|saint elias|wrangell st elias
+St Matthews|saint matthews
+St Regis|saint regis
+St Marks|saint marks
+St Francis River|saint francis river
+# Caribbean, Atlantic, Africa.
+Sint Eustatius|st eustatius|saint eustatius|statia
+Sao Miguel|sao miguel island
+Santo Antao
+Sao Nicolau
+Sao Jorge
+Port St Johns|port saint johns
+St Francis Bay|saint francis bay|cape st francis
+# Britain and Ireland.
+Bury St Edmunds|bury saint edmunds
+St John's Wood|st johns wood|saint johns wood
+St Leonards|saint leonards|st leonards on sea
+St Annes|lytham st annes|saint annes
+St Mawes|saint mawes
+St Agnes|saint agnes
+St Just|saint just
+St Bees|saint bees
+St Giles|saint giles
+St Brelade|saint brelade
+St Abbs|saint abbs
+St Monans|saint monans
+St Clears|saint clears
+St Dogmaels|saint dogmaels
+Chalfont St Giles|chalfont saint giles
+Downpatrick
+Croagh Patrick
+Kilkenny
+Llandudno
+Peterborough
+Boston
+Padstow
+Kirkcudbright
+# France.
+Saint-Emilion|saint emilion|st emilion
+Saint-Jean-de-Luz|saint jean de luz|st jean de luz
+Saint-Omer|saint omer|st omer
+Saint-Paul-de-Vence|saint paul de vence|st paul de vence
+Saint-Jean-Pied-de-Port|saint jean pied de port|st jean pied de port
+Saint-Jean-Cap-Ferrat|saint jean cap ferrat|cap ferrat
+Sainte-Maxime|sainte maxime|ste maxime
+Saintes-Maries-de-la-Mer|saintes maries de la mer
+Saint-Gervais|saint gervais|st gervais
+Saint-Bernard Pass|great st bernard pass|st bernard pass|great saint bernard pass|saint bernard pass
+Ile Saint-Louis|ile saint louis|ile st louis
+# Spain, Portugal, Italy.
+Santiago de Compostela|compostela
+San Lorenzo de El Escorial|el escorial
+Sant Antoni|sant antoni de portmany|san antonio ibiza
+Sao Vicente Cape|cape st vincent|cape saint vincent|cabo de sao vicente
+San Pellegrino|san pellegrino terme
+Santa Margherita Ligure|santa margherita
+Sant'Agata|sant agata|santagata
+San Vito Lo Capo|san vito
+# Switzerland, Austria, Germany, the Low Countries, the east.
+St Johann|st johann in tirol|sankt johann|saint johann
+St Pauli|sankt pauli|saint pauli
+St Gilgen|sankt gilgen
+St Veit|sankt veit
+Sankt Goar|st goar
+San Bernardino Pass
+Sveti Stefan
+Szentendre
+Agios Nikolaos|aghios nikolaos|ayios nikolaos
+# Latin America and the Philippines.
+San Juan del Sur
+San Pedro de Atacama
+Cabo San Lucas|cabo
+San Telmo
+San Blas|san blas islands
+San Martino di Castrozza|san martino
+Fort St Elmo|st elmo|saint elmo|fort saint elmo
+# More spellings for answers the list has. San Joaquin had come in as a spelling of Santa Ana, which it is not.
+san buenaventura|ventura
+san carlos de bariloche|bariloche
+saint germain en laye|saint germain|st germain|saint germain des pres
+san miguel de tucuman|tucuman
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+santa ana|san joaquin
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+san buenaventura|Ventura

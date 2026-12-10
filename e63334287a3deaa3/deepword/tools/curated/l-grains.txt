@@ -1,0 +1,190 @@
+list: grains
+# Curated answers for the list "grains" (bank file l-grains.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   516 | Name a grain
+# The list takes the cereal grains and their named kinds, the grain-like seeds (quinoa, buckwheat, amaranth), and
+# the hand-written everyday answers made from grain (bread, flour, pasta, cereal), which stay and are ranked as
+# said so none of them pays 90.
+# Then: node tools/curate.js check grains
+
+[said]
+# Most said first: the big three, then the rest of the cupboard, then what is made from them.
+rice
+wheat
+oats
+--- 3
+corn
+barley
+quinoa
+rye
+brown rice
+white rice
+couscous
+--- 10
+bread
+cereal
+flour
+pasta
+basmati
+wild rice
+jasmine rice
+popcorn
+whole wheat
+semolina
+polenta
+bran
+granola
+sushi rice
+rolled oats
+pearl barley
+long grain rice
+arborio
+chia
+flax
+--- 30
+# 70 from here: answers people give, a few at a time.
+sesame
+hemp
+sunflower seeds
+lentils
+soybean
+tapioca
+corn flour
+rice flour
+puffed rice
+mixed grain
+orzo
+wheat germ
+barley malt
+black rice
+red rice
+short grain rice
+hominy
+masa
+cracked wheat
+rice bran
+durum
+wheat berries
+blue corn
+oat groats
+
+[lure]
+# The health-shop grains: the ones people reach for to be clever.
+farro
+amaranth
+teff
+buckwheat
+millet
+sorghum
+spelt
+bulgur
+
+[gem]
+# Real grains that hardly anyone would say.
+freekeh
+kamut
+einkorn
+emmer
+triticale
+fonio
+job's tears
+kasha
+
+[deep]
+
+[add]
+# ---- more spellings for grains the list already has
+rice|paddy|paddy rice|chawal|rice grain|grain of rice
+wheat|common wheat|bread wheat|hard red wheat|soft white wheat|spring wheat|wheat grain|weat
+oats|porridge|oat grain|whole oats|oates
+corn|field corn|dent corn|flint corn|sweet corn|corn kernels
+barley|barley grain|hulled barley|barly
+quinoa|red quinoa|white quinoa|black quinoa|tricolor quinoa|quinua|kwinoa|qinoa
+rye|rye berries|rye grain|rye flour
+couscous|cuscus|kuskus|couscus
+brown rice|wholegrain rice|whole grain rice
+basmati|brown basmati|basmati rise
+millet|millett|millet grain
+buckwheat|buck wheat|kuttu|buckweat
+sorghum|milo|great millet|durra|kaoliang|guinea corn|sorgum
+spelt|dinkel|dinkel wheat
+bulgur|bulghur|bulgar wheat
+jasmine rice|thai jasmine rice|thai fragrant rice
+sushi rice|sweet rice|mochi rice|mochigome|japanese rice|koshihikari|nishiki
+semolina|sooji|suji|rava|semolina flour
+polenta|corn grits|hominy grits
+flour|atta|maida|all purpose flour|bread flour|self raising flour|wholemeal flour|white flour
+rolled oats|quick oats|instant oats|jumbo oats|pinhead oats|irish oats|scottish oats|old fashioned oats|steel cut oatmeal
+cereal|breakfast cereal|cornflakes|corn flakes
+whole wheat|whole wheat flour|wholewheat
+black rice|purple rice|venere rice
+red rice|camargue red rice|bhutanese red rice
+amaranth|kiwicha|rajgira|ramdana|amaranth grain
+teff|tef|teff grain
+farro|faro
+freekeh|frikeh|farik|green wheat|freekah
+einkorn|farro piccolo|einkorn wheat
+emmer|emmer wheat|farro medio
+durum|macaroni wheat|pasta wheat
+wheat berries|wheat kernels
+cracked wheat|dalia
+fonio|acha|hungry rice
+job's tears|adlay|hato mugi|chinese pearl barley|jobs tears
+kasha|buckwheat groats|roasted buckwheat
+hominy|nixtamal|mote|pozole|posole
+barley malt|malted barley
+short grain rice|short grain|pudding rice
+proso millet|broomcorn millet|common millet|hog millet|broomcorn
+foxtail millet|italian millet|kangni|thinai
+pearl millet|bulrush millet|kambu
+finger millet|nachni|kezhvaragu
+puffed rice|murmura|muri
+wild rice|manoomin|zizania
+long grain rice|american long grain
+# ---- grains the list was missing
+# rice by kind
+Carnaroli|carnaroli rice
+Bomba rice|paella rice|calasparra rice|bomba
+Calrose|calrose rice
+Medium grain rice|medium grain
+Parboiled rice|converted rice|easy cook rice
+Sona masoori|sona masuri|sona masoori rice
+Matta rice|kerala red rice|rosematta
+Carolina gold rice|carolina gold
+African rice
+Golden rice
+Broken rice
+Vialone nano
+Japonica rice|japonica
+Indica rice|indica
+Instant rice|minute rice|quick rice
+Flattened rice|poha|beaten rice|chiura
+# millets
+Barnyard millet|sanwa|japanese millet
+Kodo millet|kodo|varagu
+Little millet|samai|kutki
+Browntop millet
+# wheat, maize, barley and oats by kind
+Farina|cream of wheat
+Pearl couscous|israeli couscous|ptitim|giant couscous
+Fregola|fregula
+Samp
+Maize meal|mealie meal|mielie meal
+Pot barley|scotch barley
+# other cereals and grain-like seeds
+Kaniwa|canihua|baby quinoa
+Kernza|intermediate wheatgrass
+Tartary buckwheat|bitter buckwheat
+Purple corn|maiz morado
+
+[drop]
+# These are kinds of grain, not a grain ("ancient grain", "feed grain"), and "short grain" was a second copy of
+# short grain rice (it is a spelling of it now, see [add]).
+cereal grain
+ancient grain
+sprouted grains
+feed grain
+short grain
+
+[show]
+# A better name to show for an answer: answer|Shown Name

@@ -1,4 +1,494 @@
 list: holidays
+# Curated answers for the list "holidays" (bank file l-holidays.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   312 | Name a holiday
+#   685 | Name a holiday or festival that is not in December   (a hand-written filter: see l-holidays@685.txt)
+# The data brings hundreds of observances, so this file ranks what people say, adds the well-known holidays the
+# data missed, and drops what is not a holiday or festival. Then: node tools/curate.js check holidays
+
+[said]
+# What people actually say, most said first. "st valentines day" is a second hand-written entry for Valentine's
+# Day, so it sits right beside it and scores the same.
+christmas
+halloween
+easter
+--- 3
+thanksgiving
+new years
+valentines day
+st valentines day
+fourth of july
+hanukkah
+st patricks day
+--- 10
+mothers day
+fathers day
+lunar new year
+memorial day
+labor day
+martin luther king day
+diwali
+ramadan
+eid
+kwanzaa
+passover
+april fools day
+mardi gras
+cinco de mayo
+day of the dead
+earth day
+groundhog day
+christmas eve
+good friday
+veterans day
+--- 30
+# 70 from here: holidays everybody knows, but few say first.
+presidents day
+juneteenth
+columbus day
+boxing day
+rosh hashanah
+yom kippur
+holi
+birthday
+black friday
+guy fawkes night
+lent
+ash wednesday
+palm sunday
+canada day
+australia day
+bastille day
+oktoberfest
+carnival
+purim
+sukkot
+pentecost
+advent
+epiphany
+all saints day
+st georges day
+st andrews day
+st davids day
+anzac day
+remembrance day
+may day
+national pancake day
+cyber monday
+election day
+tax day
+arbor day
+flag day
+anniversary
+winter solstice
+summer solstice
+midsummer
+eid al adha
+vesak
+nowruz
+mid autumn festival
+dragon boat festival
+lantern festival
+songkran
+obon
+tet
+navratri
+raksha bandhan
+three kings day
+hogmanay
+burns night
+easter monday
+international womens day
+childrens day
+school holiday
+bank holiday
+pride parade
+world book day
+red nose day
+harvest festival
+grandparents day
+teacher appreciation day
+patriots day
+victory in europe day
+chuseok
+onam
+pongal
+ganesh chaturthi
+golden week
+siblings day
+mawlid
+seollal
+las posadas
+vaisakhi
+all souls day
+maundy thursday
+holy week
+victoria day
+waitangi day
+republic day
+vijayadashami
+janmashtami
+durga puja
+buddhas birthday
+islamic new year
+ashura
+saint nicholas day
+world environment day
+singles day
+friendship day
+armed forces day
+kings official birthday
+
+[lure]
+# The "clever" picks lots of people reach for: the joke holidays.
+festivus
+pi day
+star wars day
+talk like a pirate day
+leap day
+friendsgiving
+national donut day
+super bowl sunday
+
+[gem]
+# Real, findable, and a small joy to think of.
+saturnalia
+walpurgis night
+krampusnacht
+twelfth night
+candlemas
+towel day
+st lucia day
+galentines day
+
+[deep]
+
+[add]
+# ---- more spellings for holidays the list already has
+christmas|christmas day|chrimbo|noel|crimbo|25th december|december 25|orthodox christmas|xmas day
+christmas eve|nochebuena|noche buena|night before christmas|december 24
+halloween|all hallows eve|hallowe'en|trick or treat|october 31|halloween night
+easter|easter sunday|easter day|pascha|orthodox easter|resurrection sunday|easter weekend
+thanksgiving|canadian thanksgiving|thanks giving
+new years|new year|new year's|nye|hogmanay eve|happy new year|new years eve party|january first|jan 1
+mothers day|mothering sunday|mother's day|mom's day
+fathers day|father's day
+lunar new year|chinese lunar new year|lunar new years|year of the dragon
+mardi gras|shrove tuesday|pancake tuesday
+national pancake day|pancake tuesday day
+eid|hari raya|hari raya puasa|hari raya aidilfitri|eid mubarak|eid ul fitr celebration|lebaran
+eid al adha|hari raya haji|eid ul adha|bakrid|bakra eid|big eid|eid al-adha
+columbus day|dia de la raza
+pentecost|whitsun|whit sunday|whitsunday
+remembrance day|remembrance sunday|poppy appeal day
+veterans day|veteran's day
+pride parade|pride|pride month|gay pride|lgbt pride|pride day
+childrens day|children's day|dia del nino|childrens day japan
+world teachers day|teachers day|teacher's day
+international womens day|womens day|women's day|iwd
+international mens day|mens day
+saint nicholas day|st nicholas day|sinterklaas|st nicholas|sinterklaasavond
+st lucia day|santa lucia|st lucy's day|lucia day|sankta lucia
+three kings day|dia de reyes|dia de los reyes|kings day spain|little christmas|reyes magos
+school holiday|spring break|summer vacation|summer break|summer holidays|half term|winter break|christmas break|christmas holidays|easter holidays|summer holiday|half term holiday|fall break|february break|mid winter break|school holidays|easter break|midterm break
+may day|beltane day|may 1st|first of may day
+guy fawkes night|5th of november|fifth of november|remember remember the fifth of november|november 5th
+day of the dead|dia de muertos|day of the dead mexico
+all saints day|all hallows|all saints|all hallows day|hallowmas|undas
+fourth of july|4th of july|july 4|july fourth|american independence day|the fourth|fourth of july fireworks
+martin luther king day|martin luther king jr day|mlk jr day|martin luther king|dr king day
+presidents day|president's day|presidents' day
+earth day|april 22
+april fools day|april fool's day|all fools day|april 1st|april first
+st patricks day|st paddys day|paddys day|st pattys day|st patrick's day|saint paddys day|st paddy's day
+valentines day|valentine's day|valentine day|feb 14|february 14
+hanukkah|festival of lights hanukkah|chanuka|hanuka|channukah
+kwanzaa|kwanza
+ramadan|ramadan kareem|month of fasting
+passover|seder night
+rosh hashanah|rosh hashana|rosh hashonah
+purim|purim festival
+sukkot|sukkos|succot|sukkoth|feast of booths
+diwali|festival of lights|diwali festival|deepavali festival
+holi|festival of colors|festival of colours|holi festival|festival of color
+navratri|navratri festival|garba
+raksha bandhan|rakhi|rakshabandhan|rakhi festival
+pongal|lohri pongal harvest
+vesak|vesak day|buddha day
+mid autumn festival|mid-autumn festival|moon cake festival|harvest moon festival
+dragon boat festival|dragon boat|dragon boat day
+tet|vietnamese new year|tet holiday|tet nguyen dan
+seollal|korean new year|korean lunar new year
+chuseok|korean thanksgiving|hangawi
+songkran|thai new year|songkran festival|thai water festival
+obon|bon festival|o-bon|bon
+golden week|golden week japan
+oktoberfest|octoberfest|wiesn
+carnival|carnaval|rio carnival|venice carnival|carnivale|carnevale|rio carnaval|fasching|karneval
+bastille day|french national day|14 juillet|le quatorze juillet
+canada day|july 1st|canada's birthday
+australia day|january 26
+anzac day|anzac
+cinco de mayo|5 de mayo|fifth of may
+juneteenth|june 19|emancipation day juneteenth|freedom day juneteenth
+memorial day|memorial day weekend
+labor day|labour day weekend|labor day weekend
+groundhog day|february 2nd groundhog
+black friday|black friday sales
+cyber monday|cybermonday
+super bowl sunday|super bowl|superbowl|superbowl sunday|the super bowl
+election day|voting day|polling day
+tax day|april 15|tax deadline day
+arbor day|tree planting day
+pi day|march 14|3.14
+star wars day|may 4th|may the 4th
+winter solstice|shortest day|midwinter
+summer solstice|longest day|june solstice
+midsummer|midsummer's eve|midsummers day|midsommar|juhannus|midsummer day|midsummer eve|st johns day
+walpurgis night|walpurgisnacht|valborg|witches night|vappu|hexennacht
+burns night|burns day
+hogmanay|scottish new year
+epiphany|feast of the epiphany|theophany|january 6
+lent|lenten season
+ash wednesday|ash wednesday day
+good friday|great friday
+palm sunday|passion sunday
+advent|advent season|advent sunday
+boxing day|december 26|st stephens day boxing
+birthday|birthdays|my birthday|bday|birthday party
+anniversary|wedding anniversary
+friendsgiving|friends giving
+festivus|festivus for the rest of us
+candlemas|dia de la candelaria|candelaria|presentation of jesus|candlemas day
+twelfth night|twelfth day
+saturnalia|roman saturnalia
+victory in europe day|ve day|v e day|victory day europe
+victory over japan day|vj day|v j day
+singles day|11 11|double eleven|double 11
+buddhas birthday|hanamatsuri|buddha's birthday
+islamic new year|hijri new year|muharram|al hijra
+mawlid|prophets birthday|milad un nabi|eid milad|mawlid al nabi|milad
+vijayadashami|dasara festival
+qingming festival|tomb sweeping day|qingming|ching ming|ching ming festival|tomb-sweeping day
+qixi festival|chinese valentines day|star festival
+ghost festival|hungry ghost festival|zhongyuan festival
+double ninth festival|chongyang festival|chung yeung
+dongzhi festival|dongzhi|winter solstice festival
+lantern festival|yuanxiao festival|chinese lantern festival
+hinamatsuri|girls day|doll festival|dolls day
+feast of the ascension|ascension
+feast of corpus christi|corpus christi
+feast of the immaculate conception|immaculate conception
+saint stephens day|wren day|feast of st stephen
+saint josephs day|st josephs day|feast of st joseph|st joseph's day
+saint davids day|st david's day|dydd gwyl dewi
+st georges day|st george's day
+st andrews day|st andrew's day
+koningsdag|king's day
+kings official birthday|king's birthday|queen's birthday|trooping the colour
+international coffee day|national coffee day|coffee day
+world book day|book day
+earth hour|lights out hour
+yalda night|shab e yalda|yalda|chelleh
+tsagaan sar|mongolian new year|mongolian lunar new year
+losar|tibetan new year
+nyepi|balinese new year|day of silence bali
+thingyan|burmese new year
+lao new year|pi mai|pi mai lao
+pohela boishakh|bengali new year|poila boishakh
+puthandu|tamil new year
+ugadi|telugu new year|yugadi
+gudi padwa|marathi new year
+bihu|assamese new year|rongali bihu|bohag bihu
+tihar|nepali diwali
+dashain|dasain
+chhath|chhath puja
+karva chauth|karwa chauth
+maha shivaratri|shivaratri|mahashivratri|shivratri
+rama navami|ram navami
+hanuman jayanti|hanuman janmotsav
+ratha yatra|rath yatra|chariot festival
+thaipusam|thai poosam
+inti raymi|festival of the sun
+naadam|naadam festival
+fallas|las fallas|falles
+seville fair|feria de abril|feria de sevilla
+matariki|maori new year
+old new year|orthodox new year|julian new year
+record store day|rsd
+bloomsday|june 16
+towel day|may 25
+yuris night|cosmonautics night
+patriot day|september 11|9 11 remembrance day|nine eleven
+constitution day|citizenship day
+leif erikson day|leif eriksson day
+alaska day|october 18 alaska
+republic day|26 january india
+gandhi jayanti|gandhi's birthday|october 2
+national day of the peoples republic of china|china national day|chinese national day|prc national day
+german unity day|day of german unity|tag der deutschen einheit
+ohi day|oxi day
+saint-jean-baptiste day|st jean baptiste day|fete nationale du quebec|saint jean baptiste day|st jean
+the twelfth|twelfth of july|orangemens day july
+michaelmas|feast of st michael|michaelmas day
+st martins day|martinmas|saint martin's day|st martin's day|martinstag|lantern walk
+imbolc|st brigids day|saint brigid's day|imbolg|st brigid's day
+world aids day|aids day
+human rights day|december 10
+international day of peace|world peace day|peace day
+international day of yoga|yoga day|international yoga day
+international day of happiness|happiness day
+world kindness day|kindness day
+world mental health day|mental health day
+world oceans day|oceans day
+world animal day|animal day
+international cat day|world cat day
+national cat day|cat day
+world emoji day|emoji day
+world chocolate day|chocolate day
+international kissing day|kiss day
+international lefthanders day|left handers day|left handed day
+programmers day|day of the programmer
+buy nothing day|no shopping day
+car-free days|car free day|world car free day
+parents day|national parents day
+labor thanksgiving day|kinro kansha no hi
+respect for the aged day|keiro no hi
+marine day|umi no hi|sea day
+mountain day|yama no hi
+greenery day|midori no hi
+culture day|bunka no hi
+showa day|showa no hi
+# ---- well-known holidays and festivals the data missed: school and bank holidays, and days off
+Bank holiday|august bank holiday|may bank holiday|spring bank holiday|summer bank holiday|bank holiday monday|public holiday
+Leap day|february 29|leap year day|feb 29
+Name day|nameday|saints day|feast day
+Graduation day|graduation|commencement
+Civic Holiday|august civic holiday|simcoe day
+National Day for Truth and Reconciliation|orange shirt day|truth and reconciliation day
+Emancipation Day|emancipation day caribbean|august monday
+Armed Forces Day
+Pearl Harbor Day|pearl harbor remembrance day|december 7
+Cesar Chavez Day|chavez day
+Rosa Parks Day
+Lincoln's Birthday|lincolns birthday|lincoln day
+Pioneer Day|utah pioneer day
+Casimir Pulaski Day|pulaski day
+Kamehameha Day|king kamehameha day
+Lei Day
+Texas Independence Day
+Dyngus Day|smigus dyngus|wet monday
+Mischief Night|devils night|cabbage night|goosey night|devil's night
+Yorkshire Day
+St Piran's Day|st pirans day|saint pirans day
+Red Nose Day|comic relief|comic relief day
+Children in Need|children in need day|pudsey day
+Christmas Jumper Day|ugly sweater day|ugly christmas sweater day|national ugly sweater day
+Harvest festival|harvest|harvest home|harvest thanksgiving|harvest sunday
+Notting Hill Carnival
+Up Helly Aa|up helly-aa
+# ---- Christian
+All Souls' Day|all souls day|all souls|feast of all souls
+Maundy Thursday|great thursday|thursday of holy week|last supper thursday
+Holy Week|semana santa|easter week|passion week
+Trinity Sunday|feast of the holy trinity
+Assumption of Mary|assumption|feast of the assumption|assumption day|ferragosto|dormition
+Our Lady of Guadalupe|dia de la virgen de guadalupe|feast of our lady of guadalupe|guadalupe day|virgin of guadalupe day
+Krampusnacht|krampus night|krampus day|krampuslauf
+Timkat|timket|ethiopian epiphany
+Genna|ethiopian christmas|ganna
+Enkutatash|ethiopian new year
+Shrovetide|butter week|maslenitsa|pancake week|cheesefare week
+# ---- Jewish
+Simchat Torah|simchas torah|simhat torah
+Tu BiShvat|tu bishvat|tu b'shvat|new year of the trees|tu bshevat
+Lag BaOmer|lag b'omer|lag baomer
+Tisha B'Av|tisha bav|ninth of av|tisha b av
+Yom Ha'atzmaut|yom haatzmaut|israel independence day|israeli independence day
+Shavuot festival|shavuos|feast of weeks
+# ---- Muslim
+Ashura|day of ashura|yom ashura
+Laylat al-Qadr|laylat al qadr|night of power|night of decree|lailat al qadr
+Isra and Mi'raj|lailat al miraj|isra and miraj|night journey|shab e miraj|miraj
+Mid-Sha'ban|shab e barat|laylat al baraat|bara'at night|mid shaban
+# ---- Hindu, Sikh, Jain and Buddhist
+Janmashtami|krishna janmashtami|gokulashtami|krishna jayanti|krishnashtami
+Durga Puja|durga pooja|durgotsava|pujo
+Lohri|lohri festival
+Vaisakhi|baisakhi|vaisakhi festival|sikh new year|khalsa day
+Guru Nanak Jayanti|gurpurab|guru nanak gurpurab|guru nanaks birthday|prakash utsav
+Bandi Chhor Divas|bandi chhor|bandi chor divas
+Hola Mohalla|hola mahalla
+Mahavir Jayanti|mahavir janma kalyanak
+Paryushana|paryushan|das lakshana
+Bodhi Day|rohatsu
+Asalha Puja|dharma day|asanha bucha
+Loy Krathong|loi krathong|yi peng|festival of floating lanterns thailand
+Poson|poson poya
+Esala Perahera|kandy perahera|kandy esala perahera
+Galungan
+# ---- East Asia
+Setsubun|bean throwing festival|bean throwing day
+Shichi-Go-San|shichi go san|seven five three
+Coming of Age Day|seijin no hi|seijin shiki
+Japanese New Year|shogatsu|oshogatsu|ganjitsu
+Hanami|cherry blossom festival|cherry blossom viewing|sakura festival|cherry blossom season
+Gion Matsuri|gion festival
+Pepero Day
+Black Day|black day korea
+Laba Festival|laba|laba congee festival
+Sinulog|sinulog festival
+# ---- pagan and seasonal
+Samhain|celtic new year
+Beltane|beltaine
+Yule|yuletide|yule festival
+Lughnasadh|lammas|lughnasa|lammas day
+Ostara|ostara festival
+Spring equinox|vernal equinox|march equinox|first day of spring|equinox
+Autumn equinox|autumnal equinox|september equinox|fall equinox|first day of fall|mabon
+# ---- the Americas, Africa and the rest of Europe
+Fiestas Patrias|dieciocho|chile independence celebrations
+Festa Junina|festas juninas|sao joao festival
+Junkanoo|jonkonnu
+Crop Over|crop over festival
+San Fermin|running of the bulls|sanfermines|san fermin festival|pamplona bull run
+La Tomatina|tomatina|tomato festival|tomato fight
+Sant Jordi|diada de sant jordi|st george's day catalonia|day of books and roses
+Syttende Mai|norwegian constitution day|norway constitution day|17 mai|17th of may norway
+Sham el-Nessim|sham el nessim|sham ennessim
+Day of Reconciliation|reconciliation day south africa
+Jamhuri Day|kenya independence day jamhuri
+Day of the African Child memorial|soweto day
+# ---- small and playful days
+Galentine's Day|galentines day|galentines
+Mole Day|october 23 mole day
+Opposite Day
+Sweetest Day
+Sadie Hawkins Day
+Take Your Child to Work Day|take your kids to work day|bring your child to work day|take our daughters and sons to work day|bring your kid to work day
+Administrative Professionals Day|secretaries day|admin day|administrative professionals' day
+Boss's Day|bosses day|national boss day|boss day
+Small Business Saturday
+Giving Tuesday|givingtuesday
+Free Comic Book Day
+National Pizza Day|pizza day
+National Ice Cream Day|ice cream day
+International Dog Day|national dog day
+National Pet Day|pet day
+National Puppy Day|puppy day
+National Best Friends Day|best friends day|best friend day
+National Taco Day|taco day
+National Cookie Day|cookie day
+National Hot Dog Day|hot dog day
+National Cheeseburger Day|cheeseburger day|national burger day|burger day
+World Nutella Day|nutella day
+Ice Cream for Breakfast Day
+Hobbit Day|september 22 hobbit day
+Back to the Future Day
+International Dot Day|dot day
+100th day of school|hundredth day of school|100 days of school
+Read Across America Day|dr seuss day|dr seuss's birthday
+World Smile Day celebration|smile day
 
 [drop]
 # The data's "recurring event" class brings in things that come round every year but are not holidays or festivals:
@@ -121,3 +611,11 @@ Wikipedia Asian Month
 Wikipedia Wiki Loves Monuments
 Wiki Loves Earth
 Wikipedia Feminism and Folklore
+# Not holidays or festivals: a table laid for Nowruz, two encyclopedia articles about Christmas customs, a tale.
+Haft-sin
+Christmas in Ukraine
+Christmas in Poland
+Vessantara Jātaka
+# Wrong spellings the data gave "school holiday".
+school holiday|academic year
+school holiday|recess

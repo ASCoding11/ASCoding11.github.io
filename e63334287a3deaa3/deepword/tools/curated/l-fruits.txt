@@ -155,7 +155,6 @@ Cempedak|chempedak
 Cashew apple|cashew fruit
 Cacao|cocoa pod|cacao pod|cacao fruit|cocoa fruit
 Date-plum
-Desert lime
 Blood lime
 Guarana
 Hackberry
@@ -178,7 +177,7 @@ American pawpaw|asimina
 Peach palm|pejibaye
 Pineberry
 Pitanga|surinam cherry|brazilian cherry
-Quandong|desert peach
+Quandong
 Riberry|lilly pilly
 Rollinia|biriba
 Safou
@@ -234,15 +233,6 @@ Vanilla bean|vanilla pod
 Coffee cherry|coffee berry
 
 [drop]
-# The data lists these plurals as answers of their own, so typing "apples" scored 90 beside apple at 10.
-# Dropped, the plural is read as the fruit itself.
-apples
-oranges
-pears
-plums
-nectarines
-# the data has "berries" beside "berry": one answer now (see [add])
-berries
 
 [show]
 # A better name to show for an answer: answer|Shown Name

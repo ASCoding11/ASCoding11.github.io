@@ -1,0 +1,361 @@
+list: animalsounds
+# Curated answers for the list "animalsounds" (bank file l-animalsounds.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   655 | Name a sound an animal makes
+# The list had only the storybook noises. This file ranks them, adds the "-ing" forms and other-language spellings
+# people type (barking, guau, miau), and adds the real words for animal noises: calls, body noises, wing and hoof
+# noises, and a few bird calls that are written out as words.
+# Then: node tools/curate.js check animalsounds
+
+[said]
+# Most said first: the farmyard book.
+moo
+woof
+meow
+--- 3
+quack
+oink
+roar
+bark
+baa
+neigh
+hiss
+--- 10
+tweet
+chirp
+growl
+howl
+buzz
+squeak
+cluck
+squawk
+honk
+croak
+squeal
+snort
+bleat
+whinny
+grunt
+screech
+cheep
+coo
+yelp
+whine
+--- 30
+# Past here an answer scores 70. The doubled and stretched storybook spellings the list keeps as separate answers
+# (bah, baaa, moo moo ...) are ranked here so that a second way of typing "baa" is never worth 90.
+bah
+baaa
+baa baa
+maa
+moo moo
+quack quack
+oink oink
+bark bark
+tweet tweet
+cheep cheep
+chirp chirp
+buzz buzz
+nay
+grr
+grrr
+ruff
+arf
+bow wow
+ssss
+zzz
+hoo
+yap
+whimper
+snarl
+bellow
+chatter
+click
+sing
+song
+trill
+whistle
+peep
+cuckoo
+tu whit tu whoo
+hum
+cackle
+laugh
+scream
+shriek
+wail
+call
+cry
+rattle
+twitter
+crow
+yip
+rawr
+ooh ooh aah aah
+oo oo ah ah
+ee ee
+eek
+bawk
+talk
+aroo
+chomp
+pant
+sniff
+snore
+sneeze
+cough
+burp
+sigh
+lick
+munch
+crunch
+slurp
+flap
+scratch
+gallop
+splash
+thump
+stomp
+rumble
+boom
+drum
+gurgle
+bubble
+blow
+
+[lure]
+# The "clever" picks lots of people reach for.
+ribbit
+purr
+hoot
+cockadoodledoo
+gobble
+trumpet
+bray
+caw
+
+[gem]
+# Real words for real noises: the elk in autumn, cats on the roof at night, a horse greeting you softly, a tiger's
+# friendly puff, a guinea pig begging for food, a cricket rubbing its wings, a fox squabble, and cattle calling.
+bugle
+caterwaul
+nicker
+chuff
+wheek
+stridulation
+gekker
+low
+
+[deep]
+# Hand-written answers that few people would find.
+chirrup
+snuffle
+yowl
+mewl
+whoop
+bay
+warble
+drone
+scuttle
+patter
+flutter
+clip clop
+stampede
+
+[add]
+# ---- "-ing" forms, stretched spellings and other languages, for answers the list already has
+moo|mooing|mooo|moooo|muu|mu
+woof|woofing|wuff|boof|bork|borf|guau|guau guau|wan wan|ouaf|wau wau|woof woof woof
+meow|meowing|meows|meow meow|miau|miaou|nyan|nya|mrow|mrrow|mraow|meeow|meeeow
+quack|quacking|cuac|cua cua|coin coin
+oink|oinking|oink oink oink
+roar|roaring|roars
+bark|barking|barks
+baa|baaing|baaaa|mee|beee
+neigh|neighing|neighs|neigh neigh
+hiss|hissing|hisses|hiss hiss
+tweet|tweeting|pio|pio pio|cui cui
+chirp|chirping|chirps
+growl|growling|growls
+howl|howling|howls
+buzz|buzzing|bzz|bzzz|bzzzz
+squeak|squeaking|squeaks|squeak squeak
+cluck|clucking|cluck cluck
+squawk|squawking|squawk squawk
+honk|honking|honk honk
+croak|croaking|croac|croak croak
+squeal|squealing
+snort|snorting
+bleat|bleating
+whinny|whinnying|whinnies
+grunt|grunting
+screech|screeching
+cheep|cheeping
+coo|cooing|coo coo|roo coo
+yelp|yelping
+whine|whining
+whimper|whimpering
+snarl|snarling
+bellow|bellowing
+chatter|chattering
+click|clicking|clicks
+sing|singing
+song|birdsong|bird song|whale song|songs
+trill|trilling|mrrp|brrp|prrp
+whistle|whistling
+peep|peeping|peep peep
+hum|humming
+cackle|cackling
+laugh|laughing|laughter|haha|ha ha|hee hee
+scream|screaming
+shriek|shrieking
+wail|wailing
+call|calling|bird call
+cry|crying|cries
+rattle|rattling
+ribbit|ribbit ribbit|ribbiting|kero kero
+purr|purring|prr|prrr|purrr
+hoot|hooting|hoot hoot|hoo hoo hoo
+hoo|hoo hoo|who|who who|whoo|whoo whoo
+cockadoodledoo|kikiriki|quiquiriqui|cocorico|kikeriki
+gobble|gobbling|gobble gobble
+trumpet|trumpeting|toot
+bray|braying|eeyore|hee hawing
+caw|cawing|caw caw|kaw|kaw kaw
+grrr|grrrr|grrrrr
+ee ee|eee eee|ee ee ee|eh eh eh
+ooh ooh aah aah|ooh ooh ah ah|oo oo aa aa|ooh aah
+maa|meh|mehh|maaa
+yap|yapping|yap yap
+pant|panting
+sniff|sniffing|sniffling
+snore|snoring
+drum|drumming
+thump|thumping|thump thump
+stomp|stomping|stamp|stamping
+flap|flapping|wing flap|wingbeat|wing beat
+flutter|fluttering
+splash|splashing
+rumble|rumbling
+gallop|galloping
+clip clop|clop|clippity clop|clip clop clip clop
+nicker|whicker|nickering
+low|lowing
+bugle|bugling
+caterwaul|caterwauling
+bay|baying
+yowl|yowling
+warble|warbling
+drone|droning
+whoop|whooping
+twitter|twittering
+munch|munching
+crunch|crunching
+slurp|slurping
+scratch|scratching
+gurgle|gurgling
+# ---- more calls
+Crow|crowing|crows
+Yip|yip yip|yipping
+Aroo|awoo|arooo|awooo|ahwoo
+Rawr|rar|rawrr
+Glub|glub glub|blub|blub blub|blub blub blub
+ruff|ruff ruff
+arf|arf arf
+Eek|eek eek
+Bawk|bok|bok bok|bawk bawk|buk buk|bock|buck buck|brawk
+Wee wee wee|wee wee
+Chuff|chuffing|prusten
+Wheek|wheeking|wheek wheek
+Gekker|gekkering
+Orgle|orgling
+Stridulation|stridulate|stridulating
+Yodel|yodeling|yodelling
+Tremolo
+Chitter|chittering|chitter chatter
+Chirr|churr|chirring|churring
+Giggle|giggling
+Gabble|gabbling
+Jabber|jabbering|gibber
+Pipe|piping
+Bawl|bawling
+Blat|blatting
+Moan|moaning
+Groan|groaning
+Huff|huffing
+Wheeze|wheezing|wheeze honk
+Spit|spitting
+Bell|belling
+Ululate|ululation|ululating
+Pant hoot|pant hooting
+Scree|skree|screee|kree|keee
+Cronk|kronk|kraa
+Chip|chip chip|tsip|chip note
+Jug o rum|jug a rum
+Talk|talking|speech|mimicry|mimic|words
+Chorus|dawn chorus|frog chorus
+Duet|duetting
+Alarm call|warning call|alarm cry
+Mating call|love call|courtship call
+Echolocation|sonar|echolocation clicks
+Infrasound|infrasonic rumble
+Ultrasound|ultrasonic squeak
+Sawing|saw|sawing call
+Peent
+Chuck|chuck chuck|chack|kuk
+Scold|scolding
+Jeer|jay jay|jeering
+Wahoo|wa hoo
+Winnow|winnowing
+Tick|ticking|tick tick
+Crackle|crackling
+Bonk|plonk|pobblebonk
+# ---- bird (and one insect) calls that are written out as words
+Whip poor will
+Bob white|bobwhite
+Chick a dee dee|chickadee dee dee|chick a dee dee dee
+Katydid|katy did
+Kiskadee
+Pee wee|pewee
+Fee bee|phoebe
+Kill deer|killdeer
+Chiff chaff|chiffchaff
+Kittiwake|kitti wake
+Pee wit|peewit
+Hoop hoop|hoo poo poo
+Coqui|co qui|ko kee
+Tokay|to kay|geck o
+Cur lee|curlee|coor lee
+Who cooks for you
+Drink your tea
+Teakettle teakettle|tea kettle tea kettle
+# ---- beaks, jaws and bodies
+Snap|snapping|jaw snap|jaw pop|jaw popping|bill snap
+Clack|clacking|bill clack
+Clatter|bill clattering|clattering
+Tap|tapping|knock|knocking|rat a tat|rat a tat tat|rat tat tat
+Peck|pecking
+Chomp|chomping
+Gnaw|gnawing
+Nibble|nibbling
+Chew|chewing
+Lap|lapping
+Gulp|gulping
+Tail slap|slap|tail smack
+Lip smack|lip smacking
+Teeth chattering|tooth chatter|teeth chatter
+Clash|antler clash|clashing antlers|clashing
+Clap|wing clap|clapping|wing clapping
+Chest beat|chest beating|chest thump|chest pound|chest drumming
+# ---- wings, feet and movement
+Whir|whirr|whirring
+Whoosh|swoosh
+Swish|swishing
+Rustle|rustling
+Plop
+Thud
+Hoofbeats|hoof beats|hooves|pounding hooves
+
+[drop]
+
+[show]

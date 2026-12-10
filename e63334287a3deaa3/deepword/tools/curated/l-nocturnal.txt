@@ -1,0 +1,364 @@
+list: nocturnal
+# Curated answers for the list "nocturnal" (bank file l-nocturnal.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   79 | Name a nocturnal animal
+# An open-ended list with no data behind it. The adds are animals that do most of their moving and feeding in the
+# dark: night mammals group by group, night birds, the snakes, geckos and crocodiles that hunt after sunset, frogs
+# and salamanders, night fish and sea animals, and the insects and other small things that come out at night.
+# Dawn-and-dusk animals that mostly sleep at night (rabbits, deer) and daytime animals are left out on purpose.
+# Then: node tools/curate.js check nocturnal
+
+[said]
+# What a class says: the two everyone thinks of, then the one in the bins.
+owl
+bat
+raccoon
+--- 3
+fox
+possum
+hedgehog
+moth
+wolf
+cat
+mouse
+--- 10
+rat
+skunk
+badger
+coyote
+firefly
+hamster
+cricket
+lion
+tiger
+leopard
+hyena
+cockroach
+mosquito
+spider
+scorpion
+tarantula
+frog
+koala
+sloth
+kiwi
+--- 30
+# Past here an answer scores 70: night animals most people know, a little further down the list.
+gecko
+toad
+sugar glider
+flying squirrel
+armadillo
+porcupine
+beaver
+otter
+wombat
+tasmanian devil
+red panda
+jaguar
+bobcat
+cougar
+hippo
+rhino
+ferret
+weasel
+chinchilla
+gerbil
+python
+boa
+rattlesnake
+crocodile
+alligator
+catfish
+eel
+earthworm
+slug
+snail
+bedbug
+barn owl
+lemur
+ocelot
+snow leopard
+jackal
+kangaroo
+wallaby
+lynx
+octopus
+lobster
+tree frog
+salamander
+axolotl
+platypus
+vampire bat
+flying fox
+great horned owl
+nightjar
+centipede
+millipede
+luna moth
+leopard gecko
+quokka
+tapir
+wild boar
+honey badger
+bullfrog
+glow worm
+stick insect
+june bug
+earwig
+dormouse
+crayfish
+black widow
+wolf spider
+hermit crab
+copperhead
+caracal
+serval
+mink
+
+[lure]
+# The night animals from every wildlife programme: they feel like a clever pick and half the room has the same idea.
+aye aye
+tarsier
+slow loris
+bush baby
+kinkajou
+aardvark
+pangolin
+fennec fox
+
+[gem]
+# The parrot that cannot fly and booms at night, the bird that looks like a broken branch, the one mistaken for an
+# owl with a frog's mouth, the hyena that eats termites, the only monkey that works the night shift, the last of
+# its reptile order with a third eye on top, the cave bird that finds its way by clicks, and the fish with its own
+# headlights.
+kakapo
+potoo
+tawny frogmouth
+aardwolf
+night monkey
+tuatara
+oilbird
+flashlight fish
+
+[deep]
+
+[add]
+# ---- more spellings for animals the list has
+owl|owls|hoot owl
+bat|bats|fruit bat|pipistrelle|brown bat|little brown bat
+fox|red fox|gray fox|grey fox
+wolf|gray wolf|grey wolf
+cat|house cat|feral cat|kitty
+mouse|mice|house mouse|deer mouse|field mouse|wood mouse
+rat|rats|brown rat|black rat
+possum|brushtail possum|ringtail possum|virginia opossum
+hedgehog|hedgehogs
+moth|moths
+skunk|striped skunk|spotted skunk
+hyena|spotted hyena|striped hyena|brown hyena
+leopard|panther|black panther
+gecko|tokay gecko|house gecko|crested gecko
+python|ball python|burmese python|reticulated python
+porcupine|crested porcupine
+eel|conger eel|conger
+scorpion|emperor scorpion|bark scorpion
+snail|garden snail
+slug|leopard slug
+rhino|black rhino
+hamster|syrian hamster|golden hamster
+firefly|fireflies
+cockroach|roach
+kiwi|brown kiwi
+barn owl|common barn owl
+# ---- night mammals: hunters
+Aardwolf
+Bat-eared fox|bat eared fox
+Kit fox
+Maned wolf
+Tanuki
+Ringtail|ringtail cat|cacomistle|ring tailed cat
+Olingo
+Olinguito
+Honey badger|ratel
+Polecat
+Black-footed ferret|black footed ferret
+Marten|pine marten
+Fisher|fisher cat
+Linsang
+Lynx|canada lynx|eurasian lynx
+Caracal
+Sand cat
+Black-footed cat|black footed cat
+Margay
+Fishing cat
+Clouded leopard
+Wildcat|wild cat|african wildcat
+Sloth bear
+# ---- night mammals: primates
+Night monkey|owl monkey|douroucouli
+Potto
+Angwantibo
+Mouse lemur
+Dwarf lemur|fat tailed dwarf lemur
+Sportive lemur
+Slender loris
+# ---- night mammals: gnawers and diggers
+Jerboa
+Springhare|spring hare
+Dormouse|hazel dormouse
+Paca
+Woodrat|packrat|pack rat
+Pocket mouse
+Muskrat
+Nutria|coypu
+Giant pouched rat|pouched rat
+Viscacha
+Tenrec
+Solenodon
+Moonrat
+# ---- night mammals: pouches and Australia
+Koala|koala bear
+Kangaroo|red kangaroo|grey kangaroo|roo
+Wallaby
+Quoll
+Quokka
+Cuscus
+Greater glider
+Feathertail glider
+Squirrel glider
+Potoroo
+Bettong
+Antechinus
+Dunnart
+Phascogale
+Pygmy possum
+Thylacine|tasmanian tiger|tasmanian wolf
+Platypus|duck billed platypus
+# ---- night mammals: the rest
+Sloth|two toed sloth|two-toed sloth
+Vampire bat
+Flying fox|megabat
+Colugo|flying lemur
+Tapir
+Wild boar|boar|wild pig
+Pygmy hippo
+Mouse deer|chevrotain
+# ---- night birds
+Great horned owl
+Screech owl|eastern screech owl
+Tawny owl
+Eagle owl|eurasian eagle owl
+Barred owl
+Long-eared owl|long eared owl
+Elf owl
+Boobook|morepork|ruru
+Chuck-will's-widow|chuck wills widow
+Poorwill|common poorwill
+Pauraque
+Potoo
+Frogmouth|tawny frogmouth
+Oilbird|guacharo
+Owlet-nightjar|owlet nightjar
+Kakapo|owl parrot
+Night parrot
+Night heron|black crowned night heron
+Boat-billed heron|boat billed heron
+Woodcock
+Stone-curlew|stone curlew|thick-knee|thick knee|bush stone curlew
+Swallow-tailed gull|swallow tailed gull
+# ---- snakes, lizards, crocodiles and turtles
+Copperhead
+Krait
+Pit viper
+Coral snake
+Cat snake|cat eyed snake
+Night snake
+Sidewinder
+Bushmaster
+Fer-de-lance|fer de lance
+Gaboon viper
+Corn snake
+Milk snake
+Brown tree snake
+Emerald tree boa
+Green tree python
+Crocodile|croc
+Alligator|gator
+Caiman
+Tuatara
+Gila monster
+Night lizard
+Snapping turtle|alligator snapping turtle
+# ---- frogs and their kin
+Frog|frogs
+Tree frog|red eyed tree frog|green tree frog
+Toad|cane toad
+Bullfrog
+Spring peeper|peeper
+Glass frog
+Spadefoot toad|spadefoot
+Coqui|coqui frog
+Salamander|tiger salamander
+Fire salamander
+Axolotl
+Hellbender
+Mudpuppy
+# ---- night fish and sea animals
+Moray eel|moray
+Electric eel
+Nurse shark
+Squirrelfish
+Soldierfish
+Cardinalfish
+Flashlight fish
+Loach|kuhli loach
+Pleco|plecostomus
+Knifefish|ghost knifefish
+Walleye
+Lionfish
+Octopus
+Bobtail squid
+Nautilus
+Lobster|spiny lobster
+Coconut crab|robber crab
+Hermit crab
+Ghost crab
+Crayfish|crawfish|crawdad
+Sea urchin|urchin
+# ---- insects, spiders and other small things
+Spider
+Wolf spider
+Huntsman spider|huntsman
+Black widow|black widow spider
+Brown recluse
+Orb weaver
+Trapdoor spider
+Camel spider|sun spider
+Whip scorpion|vinegaroon
+Centipede|house centipede
+Millipede
+Earwig
+Silverfish
+Katydid|bush cricket
+Stick insect|walking stick
+June bug|june beetle|may bug|cockchafer
+Stag beetle
+Rhinoceros beetle
+Ground beetle
+Glow worm|glowworm
+Lacewing
+Carpenter ant
+Weta|giant weta
+Mole cricket
+Kissing bug|assassin bug
+Hawk moth|sphinx moth|hawkmoth
+Atlas moth
+Death's-head hawkmoth|deaths head hawkmoth|deaths head moth
+Tiger moth
+Velvet worm
+Woodlouse|pill bug|roly poly|pillbug
+
+[drop]
+
+[show]

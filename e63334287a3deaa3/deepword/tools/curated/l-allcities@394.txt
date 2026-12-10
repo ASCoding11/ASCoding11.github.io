@@ -1,0 +1,100 @@
+prompt: 394 | Name a city that starts with P
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Paris first by a mile, then
+# Prague and Perth, and the American P cities.
+# Budapest came in only through "Pest", its eastern half: dropped.
+
+[said]
+paris
+prague
+perth
+--- 3
+philadelphia
+phoenix
+portland
+pittsburgh
+pyongyang
+plymouth
+portsmouth
+--- 10
+phnom penh
+pisa
+porto
+phuket
+palermo
+pune
+providence
+pasadena
+palm springs
+port au prince
+port moresby
+pretoria
+puebla
+peking
+petra
+preston
+peterborough
+poznan
+pamplona
+palma
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+parramatta
+port macquarie
+penrith
+port douglas
+port hedland
+palmerston
+port lincoln
+port augusta
+penzance
+poole
+paisley
+pensacola
+pierre
+port of spain
+port louis
+porto alegre
+porto novo
+pristina
+podgorica
+pokhara
+pondicherry
+patna
+peshawar
+perm
+pompeii
+positano
+padua
+parma
+perugia
+potsdam
+port said
+punta arenas
+puerto vallarta
+princeton
+plano
+provo
+pueblo
+petrograd
+pusan
+port elizabeth
+pressburg
+
+[lure]
+punxsutawney
+
+[deep]
+
+[gem]
+plovdiv
+paramaribo
+palikir
+pago pago
+port vila
+puno
+pskov
+
+[add]
+
+[drop]
+budapest

@@ -1,0 +1,112 @@
+prompt: 562 | Name a Hogwarts teacher or member of staff
+# List "hpchars", filter: a hand-written list of 23 names. It stops at the famous ones, so [add] lets in the
+# rest of the staff the list has: the librarian, the less-seen teachers, earlier heads, caretakers and
+# gamekeepers, the Carrows (who taught in the last book), Barty Crouch (the list's one answer for father and son:
+# the son taught a whole year as Moody), the house-elves who work in the kitchens, and the staff of Hogwarts
+# Legacy and Hogwarts Mystery.
+
+[said]
+# The headmaster and the two heads of house everyone knows, then the teachers by how much page time they get.
+albus dumbledore
+severus snape
+minerva mcgonagall
+--- 3
+rubeus hagrid
+remus lupin
+dolores umbridge
+gilderoy lockhart
+filius flitwick
+alastor moody
+pomona sprout
+--- 10
+sybill trelawney
+quirinus quirrell
+horace slughorn
+argus filch
+madam pomfrey
+madam hooch
+neville longbottom
+professor binns
+firenze
+madam pince
+godric gryffindor
+salazar slytherin
+rowena ravenclaw
+helga hufflepuff
+dobby
+professor grubbly plank
+professor sinistra
+professor vector
+charity burbage
+barty crouch
+--- 30
+amycus carrow
+alecto carrow
+winky
+kreacher
+phineas nigellus black
+professor fig
+
+[lure]
+
+[deep]
+# Nothing to write: everything not ranked above is deep already.
+
+[gem]
+# The Care of Magical Creatures teacher who retired with few limbs left, the gamekeeper before Hagrid, the
+# caretaker who caught Arthur Weasley out of bed, the Defence teacher of Tom Riddle's day, the Ancient Runes
+# teacher, and the headmaster who believed Riddle over Hagrid.
+silvanus kettleburn
+ogg
+apollyon pringle
+galatea merrythought
+bathsheda babbling
+armando dippet
+
+[add]
+# Teachers and staff of the books and films
+madam pince
+professor sinistra
+professor vector
+professor grubbly plank
+silvanus kettleburn
+charity burbage
+bathsheda babbling
+galatea merrythought
+herbert beery
+amycus carrow
+alecto carrow
+barty crouch
+ogg
+apollyon pringle
+# Earlier heads of the school
+armando dippet
+phineas nigellus black
+dilys derwent
+everard
+dexter fortescue
+eupraxia mole
+vindictus viridian
+phyllida spore
+# The kitchen elves
+dobby
+winky
+kreacher
+# Hogwarts Legacy and Hogwarts Mystery
+professor fig
+matilda weasley
+mirabel garlick
+aesop sharp
+dinah hecat
+abraham ronen
+mudiwa onai
+chiyo kogawa
+satyavati shah
+bai howin
+agnes scribner
+gladwin moon
+noreen blainey
+deek
+patricia rakepick
+
+[drop]

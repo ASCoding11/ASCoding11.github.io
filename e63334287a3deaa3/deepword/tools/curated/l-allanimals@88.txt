@@ -1,0 +1,118 @@
+prompt: 88 | Name an animal that starts with B
+# List "allanimals", filter ^b. A line must pass the filter as it is written ("bunny", "buffalo", "bulldog"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
+
+[said]
+# Bear, bird and bat come at once, then the bee, the butterfly and the bunny. Farm and pet words follow (bull,
+# bulldog, beagle) and the big B names of zoo and sea.
+bear
+bird
+bat
+--- 3
+bee
+butterfly
+bunny
+bull
+beaver
+baboon
+bison
+--- 10
+bald eagle
+bobcat
+blue whale
+badger
+beetle
+black bear
+blue jay
+boar
+bulldog
+brown bear
+bumblebee
+beagle
+barracuda
+bullfrog
+boa constrictor
+bluebird
+black widow
+budgie
+bearded dragon
+bengal tiger
+--- 30
+# Past here an answer scores 70: animals most people could name for this letter, but few say first.
+black panther
+beluga
+bonobo
+bass
+buzzard
+blackbird
+bedbug
+barn owl
+bighorn sheep
+bandicoot
+blue ringed octopus
+box jellyfish
+box turtle
+black mamba
+ball python
+basset hound
+border collie
+boxer
+bloodhound
+bernese mountain dog
+brontosaurus
+brachiosaurus
+barnacle
+blowfish
+betta
+bream
+bluegill
+black swan
+burmese python
+bull shark
+basking shark
+bottlenose dolphin
+bowhead whale
+blue shark
+blue crab
+bactrian camel
+bushbuck
+barn swallow
+bullfinch
+bittern
+bee eater
+bowerbird
+bird of paradise
+bantam
+billy goat
+brumby
+bullock
+blue tongued skink
+black rhino
+brown recluse
+bull ant
+blowfly
+bluebottle
+blue tit
+brown trout
+bichon frise
+british shorthair
+brown snake
+booby
+banded mongoose
+bush pig
+blue heeler
+
+[lure]
+# Blobfish, bush baby, bilby, basilisk and the blue-footed booby are on the list file's said list (70).
+
+[gem]
+# The bearcat that smells of popcorn, the pig with tusks through its snout, the striped forest antelope, the tiny
+# blue sea slug, the ant with the worst sting, the fish with a see-through head, the smallest bird there is and
+# the rat-kangaroo.
+binturong
+babirusa
+bongo
+blue dragon
+barreleye
+bee hummingbird
+bettong

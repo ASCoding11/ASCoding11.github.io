@@ -1,0 +1,269 @@
+list: rhbee
+# Curated answers for the list "rhbee" (bank file l-rhbee.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   195 | Name a word that rhymes with BEE
+# Then: node tools/curate.js check rhbee
+# A rhyme here ends in a stressed "ee" sound, or is spelled with a final -ee (coffee, frisbee). Words that only
+# end in a weak -y (happy, money) are not on the list.
+
+[said]
+# What people actually say, most said first: the tiny everyday words, then the other one-syllable ones, then
+# the common longer words.
+tree
+see
+me
+--- 3
+free
+three
+knee
+he
+she
+we
+key
+--- 10
+tea
+sea
+be
+flea
+pea
+fee
+ski
+flee
+glee
+agree
+degree
+pee
+tee
+wee
+plea
+coffee
+bumblebee
+honeybee
+spree
+lee
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+gee
+thee
+ye
+disagree
+toffee
+oversee
+decree
+teevee
+carefree
+committee
+family tree
+christmas tree
+palm tree
+foresee
+zee
+dee
+vee
+cee
+trainee
+trustee
+nominee
+yippee
+whee
+teepee
+emcee
+frisbee
+chickpea
+sightsee
+debris
+brie
+twenty three
+dvd
+cd
+id
+queen bee
+spelling bee
+iced tea
+absentee
+retiree
+attendee
+whoopee
+levee
+undersea
+
+[lure]
+# The long ones people reach for to look clever.
+chimpanzee
+referee
+guarantee
+refugee
+employee
+jamboree
+manatee
+jubilee
+
+[gem]
+# Real, findable, and fun to land on.
+potpourri
+squeegee
+banshee
+goatee
+chickadee
+filigree
+ennui
+repartee
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+teevee|tv|t v
+emcee|mc
+teepee|tepee|tipi
+wannabee|wannabe
+veepee|vp
+jayvee|jv
+freebee|freebie
+# ---- one-syllable rhymes the list missed
+whee|wheee
+twee
+qi|chi
+prix|grand prix
+# ---- letters said aloud that dictionaries list as words
+dvd
+cd
+pc
+id
+vip
+mvp
+abc
+rsvp
+# ---- numbers that end in three, as one answer
+twenty three|thirty three|forty three|fifty three|sixty three|seventy three|eighty three|ninety three|twentythree|23
+# ---- bee, tree, tea, pea, key, sea, ski, free
+queen bee
+spelling bee
+busy bee
+worker bee
+christmas tree|xmas tree
+apple tree
+pine tree
+oak tree
+iced tea|ice tea
+green tea
+sweet tea
+chickpea|chick pea
+sweet pea
+snow pea
+split pea
+cowpea
+master key
+skeleton key
+car key
+hotkey|hot key
+deep sea
+jet ski
+water ski
+sugar free|sugarfree
+gluten free
+fat free
+toll free
+tax free
+hands free|handsfree
+scot free
+# ---- longer words that end in a stressed "ee" or are spelled -ee
+frisbee
+chickadee
+lychee|litchi
+kedgeree
+corroboree
+tennessee
+cherokee
+yankee
+sadducee
+tweedledee|tweedle dee
+tee hee|teehee
+sirree|siree|no sirree
+ennui
+bonhomie
+precis
+vis a vis
+maitre d
+mentee
+standee
+examinee
+mortgagee
+assignee
+consignee
+# ---- added on resume
+black eyed pea|blackeyed pea|black eyed peas
+bbq
+atv
+3d
+iou
+Waikiki
+Tallahassee
+cherry tree
+olive tree
+maple tree
+money tree
+piano key
+house key
+Red Sea
+Dead Sea
+Black Sea
+black tea
+herbal tea
+bubble tea
+high tea
+home free
+dairy free
+third degree
+late fee
+golf tee
+
+[drop]
+# Data answers that do not end in the sound of "bee".
+# said "ness-ul" (the data took it from the brand)
+nestle
+# end in "ay"
+fiancee
+nee
+ne
+allee
+donnee
+pattee
+# said "fye"
+fie
+# said "kee-uh" or "kay-uh"
+kea
+olea
+# end in a weak -y or -i, like "happy", which this list does not take
+gutsy
+artsy
+tootsie
+louie
+tiki
+curie
+indri
+# not words
+ag
+de
+# not real words
+gobonee
+doolee
+jee
+agee
+bendee
+jaygee
+departee
+listee
+communicatee
+undee
+raggee
+pree
+ree
+skee
+beebee
+gree
+beflea
+deflea
+
+[show]
+teevee|TV

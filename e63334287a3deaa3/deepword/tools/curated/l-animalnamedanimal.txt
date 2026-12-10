@@ -1,0 +1,852 @@
+list: animalnamedanimal
+# Curated answers for the list "animalnamedanimal" (bank file l-animalnamedanimal.js), in our own words. How this
+# file works is at the top of tools/curate.js. Prompts that use the list:
+#   654 | Name an animal named after another animal
+# The rule used for every add: the everyday name holds the name of a different kind of animal (a seahorse is not a
+# horse, a tiger shark is not a tiger, a jellyfish is not a fish), or the name openly means one (porcupine is
+# "spiny pig", aardvark is "earth pig", walrus is "whale horse"). A plain "sea eagle" (an eagle) is not added.
+# Then: node tools/curate.js check animalnamedanimal
+
+[said]
+# Most said first: the three that come to everyone's mind, then the other famous pairs.
+catfish
+sea horse
+sea lion
+--- 3
+tiger shark
+bullfrog
+spider monkey
+dogfish
+jellyfish
+starfish
+horsefly
+--- 10
+guinea pig
+prairie dog
+hedgehog
+bulldog
+mountain lion
+elephant seal
+leopard seal
+butterfly
+dragonfly
+whale shark
+bull shark
+zebra fish
+lionfish
+sea cow
+groundhog
+wolf spider
+leopard shark
+cat bird
+koala bear
+parrotfish
+--- 30
+# Past here an answer scores 70: well known, seldom the first thought.
+sea snake
+sea otter
+sea dragon
+flying fox
+turkey vulture
+leopard gecko
+zebra shark
+anteater
+mole rat
+crab spider
+spider crab
+sea urchin
+cow bird
+ladybug
+firefly
+kingfisher
+hawk moth
+tiger moth
+tiger salamander
+zebra finch
+zebra mussel
+leopard frog
+cat shark
+bat ray
+eagle ray
+sheepdog
+greyhound
+bull terrier
+wolfhound
+foxhound
+shepherd dog
+dachshund
+raccoon dog
+squirrel monkey
+mouse deer
+deer mouse
+deer tick
+elephant shrew
+sea slug
+sea hare
+sea spider
+wolf eel
+scorpionfish
+butterfly fish
+frogfish
+toadfish
+goatfish
+rabbitfish
+squirrelfish
+hogfish
+cowfish
+porcupinefish
+snakehead
+tiger snake
+rat snake
+hog nosed snake
+bee eater
+sparrowhawk
+eagle owl
+fish eagle
+ox pecker
+cattle egret
+caterpillar
+damselfly
+glow worm
+slow worm
+wildcat
+polecat
+meerkat
+civet cat
+fishing cat
+leopard cat
+tiger cat
+snow leopard
+electric eel
+crayfish
+cuttlefish
+silverfish
+mayfly
+stag beetle
+pit bull
+bullfinch
+oystercatcher
+flycatcher
+porcupine
+liger
+tiger beetle
+camel spider
+bird eating spider
+bee hummingbird
+fox terrier
+bullmastiff
+crabeater seal
+goblin shark
+sea elephant
+bat fish
+lizardfish
+hawkfish
+wolf fish
+sea robin
+
+[lure]
+# The "clever" picks lots of people reach for.
+hippo
+duck billed platypus
+ant lion
+peacock mantis shrimp
+bearcat
+horseshoe crab
+rhinoceros beetle
+kangaroo rat
+
+[gem]
+# Real, findable and a small joy: a wasp named after a spider and a bird, a frog called a chicken, a fish called a
+# duck, a turtle with a hawk's beak, the eight-legged "bear" in a drop of water, a bird with a frog's mouth, the
+# "earth wolf" that eats termites, and a bird named after two other birds that is neither.
+tarantula hawk
+mountain chicken
+bombay duck
+hawksbill turtle
+water bear
+frogmouth
+aardwolf
+magpie goose
+
+[deep]
+# Hand-written answers that few people would find.
+river horse
+binturong
+tiger prawn
+mole snake
+mole cricket
+cricket frog
+sea mouse
+sea wolf
+sea cat
+scorpion fly
+elephant fish
+elephant bird
+hawk owl
+owl monkey
+owl butterfly
+fish owl
+snake eagle
+bird wing butterfly
+peacock spider
+peacock bass
+peacock butterfly
+swan goose
+crow pheasant
+cuckoo bee
+bee fly
+wasp spider
+ant bear
+ant bird
+fox squirrel
+bush pig
+hog deer
+pig nosed turtle
+bear cuscus
+panda ant
+lion tamarin
+lion tailed macaque
+monkey frog
+rat kangaroo
+rabbit bandicoot
+hare wallaby
+horse mackerel
+pony fish
+goat moth
+deerhound
+otterhound
+chicken snake
+chicken turtle
+turkey fish
+goose barnacle
+duck hawk
+pigeon hawk
+snail kite
+dog whelk
+worm lizard
+lobster moth
+shrimp goby
+crab plover
+mouse lemur
+
+[add]
+# a real East African rodent (now allowed in check-safe.js)
+Naked mole rat|naked mole rats
+# ---- more spellings for answers the list already has (only names that still hold the other animal: a typed
+# "manatee" or "cougar" is not an animal named after another animal, so those are not spellings here)
+zebra fish|zebra danio
+tiger prawn|tiger shrimp|giant tiger prawn
+bird eating spider|goliath birdeater|bird eater|goliath bird eating spider|birdeater
+shepherd dog|german shepherd|australian shepherd
+sheepdog|old english sheepdog|shetland sheepdog
+bulldog|french bulldog|english bulldog|american bulldog
+bull terrier|staffordshire bull terrier
+wolfhound|irish wolfhound|russian wolfhound
+duck billed platypus|duckbill
+sea cow|stellers sea cow
+anteater|giant anteater|ant eater
+sea horse|pygmy seahorse
+elephant fish|elephantnose fish|elephant nose fish
+porcupinefish|porcupine puffer
+hog nosed snake|hognose
+hawk moth|hawkmoth
+# ---- the sea: "sea" plus a land animal
+Sea urchin
+Sea leopard
+Sea bear
+Sea raven
+Sea swallow
+Sea butterfly
+Sea bunny|sea rabbit
+Leaf sheep|sea sheep|leaf sheep slug
+Sea pig
+Sea toad
+Sea monkey|sea monkeys
+Sea wasp
+Sea flea
+Sea louse|sea lice|salmon louse
+Sea moth
+Sea scorpion
+Sea parrot
+Sea pigeon
+Sea mink
+Sea calf
+Sea bat|bat star
+Sea canary
+Sea hawk|seahawk
+# ---- things called fish that are not fish, and their kin
+Jellyfish|jelly fish|lions mane jellyfish
+Starfish|star fish
+Cuttlefish
+Crayfish|crawfish|crawdad
+Silverfish
+Shellfish
+Shipworm
+Woodlouse|wood louse
+Pill bug|pillbug
+Sow bug|sowbug
+Water flea
+Sand flea|beach flea
+Snow flea
+Fish louse
+Whale louse
+Book louse|booklouse
+Whale barnacle
+Tadpole shrimp
+Clam shrimp
+Opossum shrimp
+Mole crab|sand crab
+Frog crab
+Sponge crab
+Sheep crab
+Oyster crab
+Tuna crab
+Orangutan crab
+Porcupine crab
+Bumblebee shrimp
+Skunk cleaner shrimp|skunk shrimp
+Camel shrimp
+Anemone shrimp
+Bee shrimp
+Squat lobster
+Mud puppy|mudpuppy
+Water dog|waterdog
+Water scorpion
+Water tiger
+Water bear|moss piglet
+# ---- fish named after land animals and birds
+Tigerfish|tiger fish|goliath tigerfish
+Tiger barb
+Tiger trout
+Tiger muskie|tiger musky
+Tiger oscar
+Tiger grouper
+Tiger shovelnose catfish
+Leopard moray|leopard eel
+Leopard grouper|leopard coral grouper
+Leopard wrasse
+Leopard flounder
+Leopard danio
+Leopard bush fish|leopard bushfish
+Leopard catshark
+Leopard whipray|leopard ray
+Leopard toby
+Zebra moray
+Zebra pleco
+Zebra loach
+Zebra cichlid
+Zebra sole
+Zebra turkeyfish
+Panther grouper
+Jaguar cichlid
+Jaguar catfish
+Wolf cichlid
+Wolf herring
+Foxface|foxface rabbitfish
+Fox shark
+Bull trout
+Bullhead|bullhead catfish
+Bullhead shark
+Buffalo fish|buffalofish|bigmouth buffalo
+Sheepshead|sheepshead fish|sheephead|california sheephead
+Hog sucker|hogsucker
+Hogchoker
+Pigfish
+Boarfish
+Horse eye jack
+Horseface loach
+Pipehorse
+Ratfish
+Rattail|rat tail fish
+Mousefish
+Monkeyface eel|monkeyface prickleback
+Squirrel hake
+Dolphinfish|dolphin fish
+Whalefish
+Whale catfish
+Giraffe catfish
+Bumblebee catfish
+Bumblebee goby
+Panda cory|panda catfish
+Skunk loach
+Skunk clownfish
+Raccoon butterflyfish
+Dog snapper
+Dogtooth tuna
+Dog faced puffer|dogface puffer
+Guineafowl puffer
+Dog salmon
+Houndfish
+Pupfish
+Mosquitofish|mosquito fish
+Roosterfish
+Bird wrasse
+Cuckoo wrasse
+Parrot cichlid|blood parrot cichlid
+Butterfly koi
+Butterfly ray
+Peacock flounder
+Peacock cichlid
+Peacock gudgeon
+Peacock grouper
+Penguin tetra
+Pelican eel
+Snipe eel
+Snipefish
+Goosefish
+Viperfish
+Crocodilefish|crocodile fish
+Crocodile needlefish
+Crocodile icefish
+Crocodile shark
+Alligator gar
+Snake eel
+Snake mackerel
+Snake blenny
+Snake pipefish
+Worm eel
+Wormfish
+Pike eel
+Pike cichlid
+Pike characin
+Pikeperch|pike perch
+Pikeminnow
+Trout perch
+Coral trout
+Murray cod
+Eel catfish
+Eelpout
+Cusk eel
+Spiny eel
+Sand eel
+Congo eel
+Slime eel
+Shark catfish|iridescent shark
+Bala shark
+Rainbow shark
+Red tailed black shark|redtail shark
+Sharksucker|shark sucker
+Shark ray
+Cow shark
+Elephant shark
+Salmon shark
+Mackerel shark
+Weasel shark
+Houndshark|hound shark
+Smooth hound|smoothhound
+Spurdog
+Nursehound
+Sand tiger shark|sand tiger
+Pigeye shark
+Viper dogfish
+Porcupine ray
+Cownose ray
+Hedgehog skate
+Shrimpfish
+Snailfish
+Snail darter
+Sandfish
+Electric eel
+Bombay duck
+Anemonefish|anemone fish
+Oyster toadfish
+Waspfish
+Lionhead goldfish|lionhead
+Lionhead cichlid
+Dolphin cichlid|blue dolphin cichlid
+Camel cricket|cave cricket|spider cricket
+# ---- mammals
+Groundhog|ground hog
+Porcupine
+Aardvark
+Wolverine
+Aardwolf
+Fisher cat|fisher
+Kangaroo mouse
+Hedgehog tenrec
+Walrus
+Porpoise
+Leopard
+Snow leopard
+Clouded leopard
+Maned wolf
+Tasmanian tiger|tasmanian wolf
+Marsupial lion
+Marsupial mole
+Marsupial mouse
+Jaguarundi|otter cat
+Jackrabbit|jack rabbit
+Antelope jackrabbit
+Antelope squirrel|antelope ground squirrel
+Springhare|spring hare
+Mouse hare
+Rock rabbit
+Muskrat|musk rat
+Moonrat
+Bandicoot rat
+Bandicoot
+Dormouse
+Grasshopper mouse
+Zebra mouse
+Shrew mouse
+Shrew mole
+Shrew opossum
+Shrew rat
+Tree shrew|treeshrew
+Otter shrew
+Otter civet
+Golden mole
+Mouse opossum
+Mouse bandicoot
+Mouse eared bat
+Bumblebee bat|kittis hog nosed bat
+Bulldog bat|fishing bat
+Hog nosed bat
+Dog faced bat
+Bat eared fox
+Crab eating fox
+Crab eating raccoon
+Crab eating macaque
+Pig tailed macaque
+Pig footed bandicoot
+Hog badger
+Hog nosed skunk
+Skunk bear
+Honey bear
+Sloth bear
+Cat bear
+Bear dog
+Flying lemur
+Weasel lemur
+Mongoose lemur
+Sloth lemur
+Koala lemur
+Baboon lemur
+Squirrel glider
+Tiger quoll
+Spiny anteater
+Scaly anteater
+Banded anteater
+Mule deer
+Hartebeest
+Eland
+Goat antelope
+Giraffe gazelle
+Zebra duiker
+Ringtail cat|ring tailed cat|miners cat
+Killer whale
+False killer whale
+Right whale dolphin
+Goose beaked whale
+Zorse
+Zonkey
+Liger
+Tigon
+Leopon
+Wholphin
+Geep
+# ---- dog and cat breeds named after animals
+Pit bull|pitbull|american pit bull terrier
+Coonhound|black and tan coonhound|redbone coonhound
+Elkhound|norwegian elkhound
+Boarhound
+Staghound
+Buckhound
+Harrier
+Rat terrier
+Cattle dog|australian cattle dog
+Bird dog
+Duck tolling retriever|duck toller|nova scotia duck tolling retriever
+Lion dog|little lion dog
+Catahoula leopard dog|leopard dog
+Wolfdog|wolf dog|czechoslovakian wolfdog
+Karelian bear dog
+Affenpinscher|monkey dog|monkey terrier
+Papillon|butterfly dog
+Kangaroo dog
+Bull arab
+Ocicat
+Toyger
+Tortoiseshell cat|tortie
+Lionhead rabbit
+# ---- birds
+Oystercatcher|oyster catcher
+Flycatcher|fly catcher
+Gnatcatcher
+Bullfinch
+Mousebird
+Nighthawk
+Goatsucker
+Frogmouth|tawny frogmouth
+Snakebird|water turkey
+Hawk eagle
+Serpent eagle
+Monkey eating eagle
+Crane hawk
+Hen harrier
+Bat hawk
+Bat falcon
+Owl parrot
+Owlet nightjar
+Cuckoo shrike|cuckooshrike
+Cuckoo dove
+Cuckoo roller
+Hawk cuckoo
+Lizard cuckoo
+Squirrel cuckoo
+Pheasant cuckoo
+Pheasant pigeon
+Pheasant tailed jacana
+Antshrike
+Antpitta
+Antwren
+Antthrush
+Shrike thrush
+Shrike vireo
+Wren babbler
+Quail thrush
+Quail dove
+Quail plover
+Sparrow lark
+Finch lark
+Parrotbill
+Parrotfinch
+Parrot crossbill
+Brush turkey|bush turkey
+Prairie chicken
+Vulturine guineafowl
+Magpie goose
+Magpie lark
+Magpie robin
+Swallow tailed kite
+Swallow tailed gull
+Dolphin gull
+Herring gull
+Gull billed tern
+Fish crow
+Fish hawk
+Chicken hawk
+Lizard buzzard
+Grasshopper buzzard
+Turkey buzzard
+Tiger heron
+Stork billed kingfisher
+Toucan barbet
+Woodpecker finch
+Emu wren|emu wren bird
+Rhinoceros hornbill
+Rhinoceros auklet
+Parakeet auklet
+Pigeon guillemot
+Barnacle goose
+Buffalo weaver
+Fox sparrow
+Zebra dove
+Hawk headed parrot
+Worm eating warbler
+# ---- reptiles and amphibians
+Hawksbill turtle|hawksbill|hawksbill sea turtle
+Snake necked turtle
+Alligator snapping turtle
+Leopard tortoise
+Spider tortoise
+Alligator lizard
+Crocodile lizard|chinese crocodile lizard
+Crocodile skink
+Crocodile newt
+Monkey tailed skink
+Armadillo lizard|armadillo girdled lizard
+Horned toad|horny toad
+Butterfly lizard
+Leopard lizard
+Zebra tailed lizard
+Frog eyed gecko
+Cat gecko
+Panther chameleon
+Rhinoceros iguana
+Rhinoceros viper
+Chameleon
+Alligator
+Glass snake
+Bull snake|bullsnake
+Fox snake
+Wolf snake
+Cat snake|cat eyed snake
+Gopher snake
+Parrot snake
+Worm snake
+Snail eating snake
+Elephant trunk snake
+Tiger rattlesnake
+Coral snake
+Leopard snake
+Mole salamander
+Mole skink
+Mole viper
+Pig frog
+Sheep frog
+Pickerel frog
+Turtle frog
+Mink frog
+Crawfish frog
+Gopher frog
+Gopher tortoise
+Squirrel tree frog|squirrel treefrog
+Bumblebee toad
+Crab eating frog
+Mountain chicken|mountain chicken frog
+Dinosaur
+Ichthyosaur
+Gallimimus
+Struthiomimus
+Ornithomimus
+Duck billed dinosaur|duckbill dinosaur
+# ---- insects called flies, bugs and worms that are something else
+Butterfly
+Firefly|lightning bug
+Mayfly
+Caddisfly
+Stonefly
+Sawfly
+Snakefly
+Owlfly
+Fishfly
+Dobsonfly
+Alderfly
+Mantisfly|mantidfly
+Whitefly
+Greenfly
+Lanternfly|spotted lanternfly
+Ladybug|ladybird|lady bug|lady beetle
+June bug|junebug
+Silkworm
+Inchworm
+Mealworm
+Woodworm
+Bookworm
+Hornworm|tomato hornworm
+Armyworm
+Bagworm
+Bloodworm
+Mopane worm
+Waxworm
+Woolly bear|woolly bear caterpillar
+Puss caterpillar
+Velvet worm
+White ant
+Velvet ant|cow killer
+# ---- insects named after bigger animals
+Stag beetle
+Elephant beetle
+Ox beetle
+Giraffe weevil
+Tortoise beetle
+Bee beetle
+Wasp beetle
+Spider beetle
+Flea beetle
+Ant beetle
+Crane fly|cranefly|mosquito hawk
+Deer fly|deerfly
+Moose fly
+Bat fly
+Louse fly
+Moth fly
+Elephant hawk moth
+Hummingbird hawk moth|hummingbird moth
+Bee hawk moth|bumblebee moth
+Leopard moth
+Puss moth
+Kitten moth
+Fox moth
+Sheep moth
+Ermine moth
+Mouse moth
+Owl moth
+Wasp moth
+Hornet moth
+Peacock moth
+Swallowtail|swallowtail butterfly
+Tiger swallowtail
+Zebra swallowtail
+Zebra longwing|zebra butterfly
+Tortoiseshell butterfly|small tortoiseshell
+Dogface butterfly|california dogface
+Leopard lacewing
+Tiger mosquito|asian tiger mosquito
+Elephant mosquito
+Buffalo treehopper
+Buffalo gnat
+Froghopper
+Bull ant
+Bulldog ant
+Turtle ant
+Dinosaur ant
+Cuckoo wasp
+Spider wasp
+Tarantula hawk|tarantula hawk wasp
+Cicada killer
+Beewolf|bee wolf
+Vulture bee
+Horse guard wasp
+Sheep ked
+Cat flea
+Dog flea
+Dog tick
+Sheep tick
+Cattle tick
+Bat bug
+Toad bug
+# ---- spiders and their kin
+Zebra spider
+Lynx spider
+Mouse spider
+Ant spider|ant mimic spider
+Baboon spider|baboon tarantula
+Ladybird spider
+Scorpion spider
+Pelican spider
+Zebra tarantula
+Peacock tarantula
+Tiger wandering spider
+Fishing spider
+Spider mite
+Whip scorpion
+Pseudoscorpion|false scorpion|book scorpion
+Whip spider
+Wind scorpion|sun spider
+Woodlouse spider
+# ---- shells, slugs and other soft things
+Quagga mussel
+Horse mussel
+Swan mussel
+Duck mussel
+Horse conch
+Spider conch
+Tiger cowrie
+Lions paw scallop|lions paw
+Pelicans foot
+Turkey wing
+Wolf snail|rosy wolfsnail
+Rabbit snail
+Rams horn snail|ramshorn snail
+Rams horn squid
+Piglet squid
+Worm snail|worm shell
+Leopard slug|tiger slug
+Owl limpet
+Elephant snail
+Horse leech
+Tiger leech
+Tiger flatworm
+Tiger worm
+Peacock worm
+Horsehair worm
+Leopard sea cucumber
+Elkhorn coral
+Staghorn coral
+Elephant ear sponge
+
+[drop]
+
+[show]

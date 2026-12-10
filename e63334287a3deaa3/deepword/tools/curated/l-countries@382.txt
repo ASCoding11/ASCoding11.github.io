@@ -1,0 +1,52 @@
+prompt: 382 | Name a country with a J, Q, X or Z in its name
+# List "countries", filter j|q|x|z. All 26 countries whose English name has one of the four letters are here,
+# checked one by one. Only Mexico and Luxembourg have an X; only Iraq, Qatar, Mozambique and Equatorial Guinea
+# have a Q.
+
+[said]
+# The names that start with the letter come first, then the ones where it is easy to hear.
+japan
+mexico
+brazil
+--- 3
+new zealand
+jamaica
+iraq
+qatar
+zimbabwe
+jordan
+switzerland
+--- 10
+zambia
+kazakhstan
+venezuela
+czech republic
+mozambique
+uzbekistan
+azerbaijan
+fiji
+tanzania
+# The old name of Eswatini (until 2018) has a Z and is still the name people know. It is an old name, so it is
+# kept out of the Abyss: placed here it pays 50.
+swaziland
+
+[lure]
+# Djibouti and Kyrgyzstan are the list's own lures: the "clever" J and Z pay 30 here.
+
+[deep]
+
+[gem]
+# Five names where the letter hides: the Q in Equatorial, the Z in Herzegovina, the only X besides Mexico's, the J
+# in the least-known -stan and the Z in the small English-speaking country of Central America.
+equatorial guinea
+bosnia and herzegovina
+luxembourg
+tajikistan
+belize
+
+[add]
+
+[drop]
+# Let through only by the slang "Naija" and the misspelling "Equador".
+nigeria
+ecuador

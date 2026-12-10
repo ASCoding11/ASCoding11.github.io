@@ -1,6 +1,176 @@
 list: islands
+# Curated answers for the list "islands" (bank file l-islands.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   30 | Name an island   (no filter)
+#   31 | Name an island in the Caribbean   (a hand-written list of names, its own file)
+#   407 | Name an island with two or more words in its name   (filter [a-z] [a-z], its own file)
+#
+# The data already holds about 8,500 islands and island groups, so nothing is bulk-added: only the ones a player
+# might type that it missed. [said] is what a class of 100 would bring up, most said first. Island countries and
+# island groups count (the data takes Japan, the Bahamas and the Galapagos), so the small island states it missed
+# are added too.
+
+[said]
+hawaii
+jamaica
+greenland
+--- 3
+iceland
+cuba
+madagascar
+puerto rico
+bahamas
+long island
+ireland
+--- 10
+great britain
+japan
+maui
+new zealand
+bali
+fiji
+sicily
+bermuda
+tahiti
+maldives
+manhattan
+easter island
+galapagos
+alcatraz
+oahu
+sri lanka
+staten island
+taiwan
+crete
+sardinia
+--- 30
+cyprus
+malta
+borneo
+tasmania
+barbados
+aruba
+key west
+nantucket
+marthas vineyard
+ellis island
+corsica
+majorca
+ibiza
+santorini
+canary islands
+isle of wight
+isle of man
+singapore
+hong kong
+phuket
+okinawa
+java
+sumatra
+new guinea
+bora bora
+cayman islands
+virgin islands
+st thomas
+trinidad
+saint lucia
+hispaniola
+catalina
+vancouver island
+newfoundland
+prince edward island
+kauai
+big island
+capri
+mykonos
+tenerife
+jersey
+guernsey
+skye
+hokkaido
+honshu
+zanzibar
+mauritius
+seychelles
+falkland islands
+faroe islands
+svalbard
+philippines
+indonesia
+mackinac
+outer banks
+hilton head
+guam
+samoa
+tonga
+
+[lure]
+# The island continent, the state that is not an island (the name comes from one), the island that is now a
+# beach, and the pirate-story island (a real one sits in San Francisco Bay): the clever picks lots of people try.
+australia
+rhode island
+coney island
+treasure island
+
+[gem]
+# Real islands a few players will know: the dragon's-blood-tree island off Yemen, the island whose people turn away
+# every visitor, the most remote inhabited island, the island born from a volcano in 1963, Japan's rabbit island,
+# Japan's abandoned "battleship" island, the monastery rock from Star Wars, and the abbey on a tidal island.
+socotra
+north sentinel island
+tristan da cunha
+surtsey
+okunoshima
+hashima
+skellig michael
+mont saint michel
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Paracel Islands
 Zhenbao Island
+# Real islands and island groups the data missed.
+Formentera
+Lewis and Harris|isle of lewis|isle of harris|lewis|harris
+Canvey Island
+Majuli
+Bonaire
+Isla Margarita|margarita island
+Farallon Islands|farallones|farallon
+Bainbridge Island
+Mercer Island
+St Simons Island|saint simons island|st simons
+Tybee Island|tybee
+Kiawah Island|kiawah
+Grand Isle
+Dauphin Island
+Texel
+Ameland
+Aland Islands|aland|ahvenanmaa
+venice lido|lido
+Marco Island
+Lakshadweep
+# Island countries and island groups the data missed.
+Nauru
+Tuvalu
+Kiribati
+Marshall Islands
+French Polynesia
+Cape Verde|cape verde islands|cabo verde
+American Samoa
+Philippines|philippine islands
+# The Canary Islands came in as a spelling of Tenerife: the group gets its own answer.
+Canary Islands|canary islands|canaries
+padre island|south padre|south padre island
+# Spellings players type for answers the data has.
+saint martin|sint maarten|st maarten
+galapagos|galapagos islands
+virgin islands|us virgin islands
+# "St Thomas" came in as a spelling of Sao Tome (its name in Portuguese means the same), but a player who types it
+# means the island in the Virgin Islands.
+saint thomas|st thomas
+Cook Islands
+
+[drop]
+tenerife|canary islands
+sao tome|st thomas

@@ -1,0 +1,76 @@
+prompt: 596 | Name a sport that involves an animal
+# The filter names 21 animal sports, all correct. Under [add]: the rodeo events, the dog sports, horse sports
+# from around the world (Argentina, Afghanistan, India) and the buffalo race of southern India.
+
+[said]
+horse racing
+equestrian
+fishing
+--- 3
+rodeo
+polo
+hunting
+dog sledding
+show jumping
+bull riding
+barrel racing
+--- 10
+dressage
+greyhound racing
+dog agility
+harness racing
+falconry
+camel racing
+fly fishing
+ice fishing
+sheepdog trials
+eventing
+jousting
+team roping
+bronc riding
+steer wrestling
+polo cross
+endurance riding
+
+[lure]
+elephant polo
+pigeon racing
+
+[deep]
+
+[gem]
+buzkashi
+pato
+skijoring
+flyball
+tent pegging
+kambala
+horseball
+equestrian vaulting
+
+[add]
+flyball
+dock diving
+canicross
+disc dog
+skijoring
+endurance riding
+equestrian vaulting
+reining
+bull riding
+bronc riding
+team roping
+steer wrestling
+mounted games
+tent pegging
+pato
+buzkashi
+horseball
+mounted archery
+carriage driving
+kambala
+elephant polo
+jousting
+spearfishing
+
+[drop]

@@ -1,0 +1,5 @@
+prompt: 121 | Name a soft drink or any drink
+# Only drops: sangria is a wine punch, and nothing alcoholic counts on a site used at school.
+
+[drop]
+sangria

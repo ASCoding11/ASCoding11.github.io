@@ -1,0 +1,96 @@
+prompt: 391 | Name a city that starts with A
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Amsterdam, Athens and Atlanta,
+# then Adelaide and Auckland for a class down under.
+# Ayers Rock (Uluru) is a rock, not a city: dropped. Allahabad, Antep, Arbil, Amoy and Abertawe are real names of
+# Prayagraj, Gaziantep, Erbil, Xiamen and Swansea.
+
+[said]
+amsterdam
+athens
+atlanta
+--- 3
+adelaide
+austin
+auckland
+abu dhabi
+anchorage
+albuquerque
+alexandria
+--- 10
+ankara
+algiers
+accra
+abuja
+addis ababa
+aberdeen
+albany
+alice springs
+acapulco
+agra
+ahmedabad
+antwerp
+annapolis
+ann arbor
+aspen
+anaheim
+amarillo
+arlington
+akron
+augusta
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+asuncion
+almaty
+astana
+amman
+aleppo
+aden
+asmara
+antalya
+aarhus
+aachen
+avignon
+amalfi
+assisi
+alicante
+ajaccio
+armidale
+albury
+airlie beach
+ayr
+aylesbury
+andorra la vella
+apia
+abidjan
+antigua guatemala
+arequipa
+asheville
+allentown
+amritsar
+al ain
+ajman
+allahabad
+antep
+arbil
+amoy
+abertawe
+al quds
+
+[lure]
+antananarivo
+ashgabat
+
+[deep]
+
+[gem]
+aberystwyth
+armagh
+ayutthaya
+astrakhan
+agadez
+aswan
+
+[add]
+
+[drop]
+ayers rock

@@ -1,0 +1,59 @@
+prompt: 102 | Name an animal with three letters in its name
+# List "allanimals", filter ^...$ (a name of exactly three letters). A line must pass the filter as it is written:
+# "ram" and "ewe" (one answer), "doe" (deer), "roo" (kangaroo), "gnu" (wildebeest), "hog" (pig) and "bug" (insect)
+# are short names the list keeps for longer answers. This prompt's own lines come before the list's.
+# A small closed set (about sixty names, most of them obscure fish): the everyday ones are all ranked.
+
+[said]
+dog
+cat
+cow
+--- 3
+pig
+rat
+fox
+bat
+bee
+owl
+ant
+--- 10
+emu
+eel
+hen
+fly
+yak
+elk
+ape
+cod
+ram
+bug
+gnu
+roo
+jay
+doe
+pug
+boa
+koi
+ray
+lab
+kid
+--- 30
+man
+tit
+asp
+gar
+dab
+ide
+
+[gem]
+# New Zealand's mountain parrot that pulls cars apart, the blind white cave salamander of the Balkans, the
+# white-throated songbird of New Zealand, the giant extinct bird of the same islands, the black-and-white seabird
+# of the north, the African antelope of the floodplains, the yak-and-cow cross of the Himalayas, and the
+# smooth-billed cuckoo of the Americas.
+kea
+tui
+moa
+auk
+kob
+dzo
+ani

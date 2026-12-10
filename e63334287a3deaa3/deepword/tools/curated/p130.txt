@@ -1,0 +1,197 @@
+list: ~130
+# Red fruits and vegetables. One prompt uses the list:
+#   130 | Name a red fruit or vegetable
+# Everything here is red on the outside when ripe, or is sold and known for its red flesh (watermelon, blood
+# orange, ruby grapefruit). Varieties are spellings of the fruit they belong to, not separate answers.
+
+[said]
+# What a class would shout out, most said first. "red apple" and "cranberries" are separate hand-written answers
+# in prompts.js, so each sits beside its twin to score about the same.
+apple
+strawberry
+tomato
+--- 3
+cherry
+raspberry
+watermelon
+red pepper
+red apple
+cranberry
+cranberries
+--- 10
+pomegranate
+radish
+beet
+red onion
+chili pepper
+grape
+rhubarb
+plum
+red cabbage
+red potato
+dragon fruit
+blood orange
+red grapefruit
+kidney bean
+peach
+red currant
+jalapeno
+nectarine
+lychee
+red pear
+--- 30
+cayenne
+red lettuce
+pimento
+red lentil
+radicchio
+goji berry
+red bean
+lingonberry
+
+[lure]
+# None: the clever picks here (dragon fruit, blood orange, radicchio) are said often enough to be on the list above.
+
+[gem]
+# Real and findable: the hairy cousin of the lychee, the short sweet banana with the maroon skin, the egg-shaped
+# tree tomato, the cactus fruit, the fruit a rose leaves behind, the vitamin C cherry, the radish that is plain
+# outside and bright inside, and Jamaica's national fruit in its red pod.
+rambutan
+red banana
+tamarillo
+prickly pear
+rose hip
+acerola
+watermelon radish
+ackee
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+apple|apples|red delicious|red delicious apple|gala|gala apple|fuji|fuji apple|honeycrisp|honeycrisp apple|pink lady|pink lady apple|mcintosh|mcintosh apple|macintosh apple|rome apple|empire apple|jonathan apple|braeburn|braeburn apple|cortland|cortland apple|jazz apple|envy apple|cosmic crisp|winesap|candy apple|aple|appel
+strawberry|strawberries|strawbery|strawberrys|stawberry|wild strawberry|woodland strawberry|alpine strawberry|fraise|fresa|fresas|strawberrie
+tomato|tomatoes|tomatoe|tomatos|cherry tomato|cherry tomatoes|grape tomato|grape tomatoes|roma tomato|roma|plum tomato|beefsteak tomato|heirloom tomato|vine tomato|san marzano|campari tomato|sun dried tomato|red tomato|tomate|jitomate|tamato
+cherry|cherries|bing cherry|bing cherries|maraschino cherry|maraschino|sour cherry|tart cherry|morello cherry|morello|red cherry|sweet cherry|montmorency cherry|rainier cherry|cherrys|chery|cereza
+raspberry|raspberries|red raspberry|red raspberries|rasberry|rasberries|razzberry|raspberrys|frambuesa
+watermelon|watermelons|water melon|watermellon|red watermelon|sandia|seedless watermelon
+red pepper|red bell pepper|red bell peppers|red peppers|bell peppers|red capsicum|capsicum|sweet red pepper|sweet pepper|red sweet pepper|paprika|red paprika|pepper|peppers|red bell|pimiento morron|roasted red pepper
+cranberry|cranberrys|craisin|craisins|cranbery|dried cranberry|bog cranberry
+pomegranate|pomegranates|pomagranate|pomegranite|pomegrante|pomegranet|pomegranate seeds|pom|granada|anar
+radish|radishes|red radish|red radishes|raddish|raddishes|cherry belle radish|french breakfast radish|radis|rabano
+beet|beets|red beet|red beets|beet root|beetroots|red beetroot|table beet|remolacha|betabel
+red onion|red onions|purple onion|purple onions|tropea onion|red onion bulb|cebolla morada
+rhubarb|rubarb|rhubard|rhubarb stalk|rhubarb stalks|pie plant|rhubarbs|rubharb
+chili pepper|chilli|chile|chillies|chilies|chiles|chilli pepper|chile pepper|red chili|red chilli|red chile|red chili pepper|red chilli pepper|red hot chili pepper|hot pepper|hot peppers|red hot pepper|chili peppers|korean red pepper|gochu|lal mirch|red finger chili|aji|chilly
+plum|plums|red plum|red plums|santa rosa plum|cherry plum|ciruela roja
+grape|grapes|red grapes|red seedless grapes|flame grapes|flame seedless|red globe grapes|crimson seedless|crimson grapes|uva roja
+red cabbage|red cabbages|purple cabbage|red kraut|rotkohl|blaukraut|col lombarda|red cabage
+blood orange|blood oranges|red orange|sanguinello|moro orange|tarocco|tarocco orange|sanguine orange|moro blood orange
+red currant|redcurrant|redcurrants|red currants|red currant berry|currants|grosella roja|johannisbeere
+lingonberry|lingonberries|lingon|lingon berry|cowberry|partridgeberry|partridge berry|mountain cranberry|foxberry|lingonberrys
+goji berry|goji berries|goji|wolfberry|wolfberries|gojiberry|gou qi|gouqi|goji berrys
+dragon fruit|dragonfruit|dragon fruits|pitaya|pitahaya|red dragon fruit|red pitaya|pitaya roja|strawberry pear
+red potato|red potatoes|red skin potato|red skinned potato|red skin potatoes|red bliss potato|red bliss|red new potato|red pontiac|norland potato|red potatos
+red lettuce|red leaf lettuce|red leaf|lollo rosso|lollo rossa|red oak leaf lettuce|red oak lettuce|red romaine|red butter lettuce|red leaf lettuces
+radicchio|radichio|raddichio|red chicory|treviso|radicchio di treviso|chioggia radicchio|red endive|italian chicory|radicchio rosso
+kidney bean|kidney beans|red kidney bean|red kidney beans|rajma|red peas|dark red kidney beans
+red lentil|red lentils|masoor dal|masoor|red split lentils|red dal|masur dal
+pimento|pimiento|pimentos|pimientos|pimento pepper|pimiento pepper|cherry pepper|cherry peppers|red cherry pepper
+cayenne|cayenne pepper|cayenne peppers|cayenne chili|red cayenne|cayanne|cayenne chilli
+jalapeno|jalapeño|red jalapeño|jalapenos|ripe jalapeno|red jalapenos|jalepeno|jalapeno pepper
+hibiscus|roselle|rosella|sorrel|jamaica flower|flor de jamaica|hibiscus flower|hibiscus calyx|red sorrel|jamaican sorrel|karkade
+rose apple|rose apples|pomarrosa|jambos
+lychee|lychees|litchi|lichee|lichi|leechee|lychee fruit|litchis
+rambutan|rambutans|rambuttan|ramboutan|chom chom|mamon chino
+red banana|red bananas|red dacca|red dacca banana|cuban red banana|morado banana
+red pear|red pears|red anjou|red anjou pear|red bartlett|red bartlett pear|starkrimson pear|red d anjou
+nectarine|nectarines|nectarin|red nectarine
+peach|peaches|red peach|blood peach
+# ---- fruit the list is missing
+Red grapefruit|ruby red grapefruit|ruby red|ruby grapefruit|pink grapefruit|grapefruit|grapefruits|red grapefruits|rio red grapefruit|star ruby grapefruit|texas red grapefruit|toronja roja
+Tamarillo|tamarillos|tree tomato|tomate de arbol|tomate de árbol|red tamarillo
+Prickly pear|prickly pears|cactus pear|cactus fruit|tuna roja|red prickly pear|nopal fruit|indian fig|barbary fig|cactus pears|sabra fruit
+Rose hip|rose hips|rosehip|rosehips|rose haw|rose hep|dog rose hip|rose fruit
+Acerola|acerola cherry|barbados cherry|west indian cherry|acerolas|acerola berry
+Ackee|akee|ackee fruit|achee|ackees
+Red bean|red beans|adzuki bean|adzuki beans|adzuki|azuki|azuki bean|aduki bean|small red bean|small red beans
+Crabapple|crab apple|crabapples|crab apples|wild apple
+Cara cara orange|cara cara|red navel orange|pink navel orange|cara cara navel
+Blood lime|australian blood lime|red finger lime|blood limes
+Wax apple|java apple|wax jambu|water apple|bell fruit|bellfruit|love apple|lianwu|makopa|macopa|tambis|chomphu|jambu air|jambu merah|wax apples
+Malay apple|mountain apple|otaheite apple|malay rose apple|jamaican apple|ohia ai|pommerac|pomerac|malay apples
+Surinam cherry|pitanga|brazilian cherry|cayenne cherry|surinam cherries|pitangas
+Cornelian cherry|cornelian cherries|cornel cherry|cornel|cornus mas|kizilcik|kızılcık
+Nanking cherry|nanking cherries|manchu cherry|downy cherry
+Jamaican cherry|panama berry|muntingia|kerson fruit|aratiles|sarisa|strawberry tree muntingia|singapore cherry
+Strawberry guava|cattley guava|red guava|red strawberry guava|waiawi|cherry guava
+Strawberry tree fruit|arbutus berry|arbutus fruit|madrone berry|medronho|madrono|strawberry tree berry|arbutus unedo
+Wineberry|wineberries|japanese wineberry|wine raspberry|wine berry
+Loganberry|loganberries|logan berry|logan berries
+Tayberry|tayberries|tay berry
+Thimbleberry|thimbleberries|thimble berry
+Red gooseberry|red gooseberries|hinnonmaki red|red goose berry
+Red huckleberry|red huckleberries|red bilberry
+Highbush cranberry|high bush cranberry|highbush cranberries|american cranberrybush|guelder rose berry|kalyna|viburnum berry
+Wintergreen berry|teaberry|teaberries|wintergreen|checkerberry|wintergreen berries|boxberry
+Buffaloberry|buffalo berry|buffaloberries|soapberry|silver buffaloberry
+Barberry|barberries|zereshk|berberis|barberry fruit
+Hawthorn berry|hawthorn|haw|haws|hawthorn berries|chinese hawthorn|shanzha|hawberry|haw berry|haw fruit|mayhaw
+Rowan berry|rowanberry|rowan berries|rowan|mountain ash berry|rowanberries
+Schisandra|schisandra berry|schizandra|five flavor berry|magnolia berry|omija|wu wei zi
+Miracle fruit|miracle berry|miracle berries|miracle fruits|synsepalum
+Jujube|jujubes|red date|red dates|chinese date|chinese dates|chinese jujube|ber fruit|hong zao|jujube fruit
+Lilly pilly|lilly pillies|riberry|riberries|lillypilly|lilli pilli|lilly pilly berry
+Quandong|desert quandong|native peach|quandongs
+Jocote|jocotes|red mombin|purple mombin|spanish plum|ciruela|siniguelas|sineguelas|hog plum|jocote rojo
+Pulasan|pulasans|pulasan fruit
+Camu camu|camu camu berry|camucamu|camu berry
+Guarana|guaraná|guarana fruit|guarana berry|guarana berries
+Natal plum|natal plums|carissa|num num|big num num|amatungulu
+Kokum|kokam|kokum fruit|garcinia indica
+Peanut butter fruit|bunchosia|peanut butter tree fruit
+Ohelo berry|ohelo|ohelo berries|ohelo ai
+Sumac|sumac berry|sumac berries|staghorn sumac|sumach|sumac fruit
+Coffee cherry|coffee cherries|coffee berry|coffee berries|coffee fruit|cascara
+Palm fruit|red palm fruit|oil palm fruit|palm nut fruit|dende fruit
+Cashew apple|cashew fruit|cashew apples|maranon|marañon|caju|cashew apple fruit
+# ---- vegetables the list is missing
+Watermelon radish|watermelon radishes|red meat radish|roseheart radish|shinrimei|beauty heart radish|red heart radish
+Red chard|ruby chard|rhubarb chard|red swiss chard|ruby red chard|red stemmed chard
+Red amaranth|red spinach|bayam merah|laal saag|lal saag|red amaranth leaves|chinese red spinach|lal math
+Red kale|redbor kale|red russian kale|redbor|red curly kale|scarlet kale
+Red mustard greens|red mustard|red giant mustard|japanese red mustard|red mustard leaf
+Red orach|orach|red orache|mountain spinach|orache|purple orach
+Red carrot|red carrots|delhi carrot|desi gajar|kyoto red carrot|atomic red carrot|kintoki carrot
+Red turnip|scarlet turnip|scarlet queen turnip|red turnips|hinona kabu
+Red shallot|red shallots|asian shallot|thai shallot|thai red shallot|asian red shallot
+Red spring onion|red scallion|red scallions|red spring onions|red green onion|red welsh onion
+Red yam|garnet yam|red garnet yam|red sweet potato|garnet sweet potato|red garnet|jewel yam|red yams
+Red corn|red sweetcorn|red sweet corn|red maize|ruby queen corn|bloody butcher corn
+Red okra|red burgundy okra|burgundy okra|red ladyfinger|red lady finger
+Red noodle bean|red yardlong bean|chinese red noodle bean|red long bean|red asparagus bean
+Scarlet eggplant|ethiopian eggplant|gilo|jilo|garden egg red|pumpkin on a stick|turkish orange eggplant|red eggplant|mock tomato
+Red kuri squash|red kuri|hokkaido squash|uchiki kuri|potimarron|red hubbard squash|hokkaido pumpkin|orange hokkaido
+Red pumpkin|lal kaddu|rouge vif d etampes|cinderella pumpkin|red warty thing|lal bhopla
+Red brussels sprouts|red brussel sprouts|rubine brussels sprouts|red brussels sprout|purple brussels sprouts
+# ---- red peppers with their own names
+Fresno pepper|fresno chili|fresno chile|fresno|red fresno|fresno peppers
+Piquillo pepper|piquillo|pimiento del piquillo|piquillo peppers|pimientos del piquillo
+Peppadew|peppadews|peppadew pepper|sweet piquante pepper|piquante pepper|juanita pepper
+Romano pepper|sweet pointed pepper|ramiro pepper|pointed red pepper|ramiro|sweet romano pepper|pointed pepper|long sweet pepper
+Jimmy Nardello|jimmy nardello pepper|nardello pepper|jimmy nardellos
+Thai chili|thai chile|birds eye chili|bird s eye chili|bird eye chili|thai pepper|thai chilli|prik kee noo|birds eye chilli|thai red chili|cili padi
+Ghost pepper|ghost chili|bhut jolokia|ghost peppers|naga jolokia|bhoot jolokia
+Carolina reaper|carolina reaper pepper|reaper pepper|carolina reapers|reaper
+Trinidad scorpion|trinidad scorpion pepper|scorpion pepper|moruga scorpion|trinidad moruga scorpion
+Tabasco pepper|tabasco|tabasco chili|tabasco peppers
+Piri piri|peri peri|piri piri pepper|african birds eye chili|pili pili|peri peri pepper
+Chiltepin|chile tepin|tepin|pequin|chile pequin|piquin|chiltepin pepper|bird pepper|chile piquin
+Chile de arbol|chile de árbol|arbol chile|arbol chili|arbol pepper|de arbol|tree chili
+Guajillo|guajillo chile|guajillo chili|mirasol chile|mirasol pepper|guajillo pepper
+Espelette pepper|piment d espelette|espelette|ezpeletako biperra|espelette chili
+Aleppo pepper|aleppo chili|halaby pepper|pul biber|aleppo|maras pepper
+Calabrian chili|calabrian chile|calabrian pepper|peperoncino calabrese|calabrian chilies|peperoncino
+Kashmiri chili|kashmiri chilli|kashmiri mirch|kashmiri red chili|kashmiri pepper|kashmiri lal mirch
+Rocoto|rocoto pepper|locoto|manzano pepper|rocotos|chile manzano
+Nora pepper|ñora|nora|choricero pepper|pimiento choricero|ñora pepper

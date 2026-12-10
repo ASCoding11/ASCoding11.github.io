@@ -1,0 +1,14 @@
+prompt: 752 | Name a word that ends in -ology
+# List "@words", filter ology$. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+tautology
+seismology
+cryptozoology
+herpetology
+volcanology
+speleology
+vexillology
+horology

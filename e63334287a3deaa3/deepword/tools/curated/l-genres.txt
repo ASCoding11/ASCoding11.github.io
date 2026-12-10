@@ -1,0 +1,542 @@
+list: genres
+# Curated answers for the list "genres" (bank file l-genres.js), in our own words. How this file works is at the top
+# of tools/curate.js. Prompts that use the list:
+#   236 | Name a music genre
+# The data already holds hundreds of styles, so this file ranks what a class says, folds the doubled data entries
+# ("classical music", "dance music") into the answer they mean, and adds the everyday names the data missed.
+# Then: node tools/curate.js check genres
+
+[said]
+# What people actually say, most said first: the radio formats, then the big styles inside them.
+pop
+rock
+rap
+--- 3
+hip hop
+country
+jazz
+classical
+r and b
+metal
+k-pop
+--- 10
+edm
+indie
+punk
+blues
+reggae
+alternative
+latin
+techno
+folk
+soul
+gospel
+disco
+funk
+opera
+lofi
+house
+emo
+grunge
+reggaeton
+rock and roll
+--- 30
+# Past here an answer scores 70: styles most people have heard of, but few say first.
+dubstep
+trap
+drill
+classic rock
+hard rock
+indie rock
+pop rock
+soft rock
+pop punk
+death metal
+salsa
+bachata
+j-pop
+afrobeats
+phonk
+hyperpop
+swing
+motown
+musical theatre
+show tunes
+soundtrack
+christian music
+contemporary worship music
+instrumental
+acoustic music
+video game music
+christmas music
+world music
+new age
+ambient
+drum and bass
+trance
+psychedelic
+progressive rock
+new wave
+synthwave
+goth
+hardcore
+screamo
+black metal
+thrash metal
+nu metal
+industrial
+dancehall
+calypso
+cumbia
+merengue
+samba
+bossa nova
+tango
+flamenco
+celtic
+bollywood
+barbershop
+big band
+bebop
+doo wop
+rockabilly
+surf rock
+glam rock
+chiptune
+vaporwave
+orchestral
+baroque
+romantic
+choral
+chamber music
+americana
+britpop
+indie pop
+dream pop
+bedroom pop
+garage rock
+emo rap
+gangsta rap
+boom bap
+neo soul
+smooth jazz
+ragtime
+shoegaze
+post punk
+bluegrass
+tejano
+oldies
+film score
+children's music
+anime music
+metalcore
+folk rock
+country rock
+southern rock
+country pop
+latin pop
+dance-pop
+electropop
+teen pop
+boy band
+trip hop
+easy listening
+singer-songwriter
+jazz fusion
+soca
+bhangra
+grime
+banda
+corrido
+regional mexican
+amapiano
+j-rock
+c-pop
+lullaby
+nursery rhyme
+hymn
+christmas carol
+symphony
+waltz
+march
+
+[lure]
+# The "clever" picks lots of people reach for.
+polka
+sea shanty
+ska
+a cappella
+elevator music
+yodeling
+mariachi
+gregorian chant
+
+[gem]
+# Real, findable, and a small joy to think of: Louisiana's accordion dance music, the clarinet-led wedding music of
+# eastern Europe, the washboard craze that started the Beatles, the smooth sailing soft rock of the late 1970s,
+# swing with a dance beat under it, Japan's glossy 1980s pop, metal sung about pirates and the washtub-bass band.
+zydeco
+klezmer
+skiffle
+yacht rock
+electro swing
+city pop
+pirate metal
+jug band
+
+[deep]
+
+[add]
+# ---- doubled data entries folded into the answer they mean (each is dropped below, then given back as a spelling)
+classical|classical music|western classical music|classical musc
+edm|electronic music|dance music|electro music|electronic dance|dance electronic
+indie|indie music|independent music|indy
+celtic|celtic music|irish music|irish|irish folk
+surf rock|surf music|surf
+barbershop|barbershop music|barbershop quartet|barber shop|barbershop quartets
+dixieland|dixieland jazz|dixie
+psychedelic|psychedelic music|psychedelia
+romantic|romantic music|romantic era|romantic period
+folk|traditional folk music|traditional folk|traditional music|folk songs
+# ---- more spellings for answers the list already has
+pop|pop songs|popular|top 40|top forty
+rock|rock music genre|rock band
+hip hop|hiphop|hip hop music|hip-hop music
+rap|rapp|rap genre
+country|country western|cowboy music|country songs
+jazz|jazz genre
+r and b|r n b|r'n'b|rhythm & blues|r b
+metal|heavy metel|mettal
+punk|punk music
+k-pop|k pop|kpop music|korean music
+reggae|regge|reggea|raggae
+alternative|alt|alternative music
+latin|latina|spanish music|spanish
+techno|tecno|techno pop
+gospel|gospel choir|black gospel
+disco|discotheque
+opera|operatic|opera music
+lofi|lofi hip hop|lo-fi hip hop|lofi beats|chillhop|lofi chill
+house|house edm
+emo|emo music
+grunge|grunge rock
+reggaeton|reggeaton|regeton|reggaetone|raggaeton
+dubstep|dub step|brostep
+trap|trap beats
+drill|uk drill|brooklyn drill|chicago drill|ny drill
+afrobeats|afro beats|afropop|afro pop|afro
+phonk|drift phonk|brazilian phonk
+swing|swing dance music
+show tunes|showtunes|broadway|broadway music|show tune
+soundtrack|soundtracks|ost|movie soundtrack|movie soundtracks|original soundtrack
+video game music|video game soundtrack|video game|gaming music|video game ost
+world music|world|global music
+new age|new-age|newage
+drum and bass|drum & bass|drum n bass music|jungle dnb
+progressive rock|progressive
+synthwave|synth|outrun|synth wave
+goth|gothic|goth music
+hardcore|hard core
+death metal|deathmetal
+thrash metal|thrash metal music
+nu metal|nu-metal|numetal
+dancehall|dance hall
+bossa nova|bossanova|bossa
+bollywood|bollywood music|filmi|hindi film music
+a cappella|acapella|a capella|acappela|accapella
+big band|big band jazz|big band swing
+doo wop|doo-wop|do wop
+chiptune|8 bit|8-bit|chiptunes|bitpop
+vaporwave|vapor wave
+choral|choir|choir music|choral music|chorus
+chamber music|chamber
+americana|roots music|american roots
+garage rock|garage band
+mariachi|mariachi music
+sea shanty|sea shanties|shanties|sea chanty|sea chanteys
+polka|polka music
+ska|ska rock
+flamenco|flamenco music
+samba|samba music
+bluegrass|blue grass
+motown|motown sound
+funk|p funk|p-funk
+soul|soul genre|classic soul
+ragtime|rag time|rag
+conscious rap|conscious hip hop
+gangsta rap|gangsta
+tejano|tex mex|tex-mex
+new wave|newwave
+glam rock|glam
+hard rock|hardrock
+screamo|screamo music
+zydeco|zydeco music
+klezmer|klezmer band
+Rock and roll|rock n roll|rock & roll|rock'n'roll|rocknroll|rock and roll music|50s rock
+Musical theatre|musicals|musical theatre music|theater|theatre
+Christmas music|christmas|holiday music|holiday|christmas songs|xmas music
+Children's music|kids music|childrens songs|kid songs|kids songs|kidz bop
+Nursery rhyme|nursery rhymes
+Film score|score|film scores|movie scores|cinematic|cinematic music
+Glam metal|hair metal|hair bands|hair band
+Acoustic music|acoustic|acoustic guitar music
+Instrumental|instrumentals|no lyrics
+Theme music|theme songs|tv themes|tv theme songs
+Contemporary Christian music|christian pop|christian contemporary|contemporary christian
+Christian music|christian|christian songs|church music songs
+Contemporary worship music|worship music|praise|praise and worship music
+Gregorian chant|chant|plainchant|plainsong|gregorian|monk chant|gregorian chants
+Hymn|hymns|hymnal
+Lullaby|lullabies|lullabys
+Christmas carol|carols|christmas carols|caroling|carol
+Waltz|waltzes|waltz music
+March|marches|marching band|marching band music|military march|marching music
+Spirituals|spiritual
+Symphony|symphonies
+Cuban rumba|rhumba
+Japanese rock|j rock|japanese rock music
+Elevator music|elevator
+Lounge music|lounge jazz|cocktail music
+Easy listening|easy listening music|beautiful music
+Adult contemporary music|adult contemporary|soft ac
+Indie rock|indierock
+Soft rock|softrock|light rock
+Psychedelic rock|psych rock|psych|acid rock music
+Southern rock|southern rock music
+Latin pop|latin pop music|spanish pop
+Dance-pop|dance pop music
+Teen pop|tween pop
+Trip hop|triphop
+Metalcore|metal core
+Deathcore|death core
+Dub music|dub reggae
+Electronica|electronica music
+Eurodance|euro dance|eurodance music
+Deep house|deephouse
+Future bass|futurebass
+Hardstyle|hard style
+Nightcore|night core
+City pop|citypop|japanese city pop
+Mandopop|mando pop|mandarin pop
+Cantopop|canto pop|cantonese pop
+C-pop|chinese pop|cpop
+Trot|korean trot
+Enka|enka music
+Amapiano|ama piano
+Corrido|corridos|corridos tumbados|narcocorrido
+Ranchera|rancheras|ranchero
+Vallenato|vallenatos
+Mumble rap|mumble
+Old-school hip-hop|old school rap|old school|old school hip hop
+East Coast hip-hop|east coast rap|east coast
+West Coast hip-hop|west coast rap|west coast
+Christian rock|christian rock music
+Medieval music|medieval|middle ages music
+Renaissance music|renaissance
+Contemporary classical music|modern classical|contemporary classical
+Avant-garde music|avant garde|avant-garde
+Protest song|protest songs|protest music
+Drinking song|drinking songs
+Football chant|football chants|soccer chants
+Work song|work songs
+Tuvan throat singing|mongolian throat singing|khoomei
+Beat music|merseybeat|mersey beat
+Bubblegum music|bubblegum pop music
+Traditional pop|great american songbook|crooners|crooner
+Sentimental ballad|ballads|power ballad|power ballads
+Anthem|national anthem|national anthems|anthems
+Skiffle|skiffle music
+# ---- rock and metal the data missed
+Classic rock|classic rock music
+Yacht rock|yachtrock
+Jam band|jam bands|jam rock
+Midwest emo|midwestern emo
+Slowcore
+Pirate metal
+Rock en espanol|rock en español|spanish rock|latin alternative
+# ---- pop
+Boy band|boy bands|boyband|boybands
+Girl group|girl groups|girl band|girl bands
+Singer-songwriter|singer songwriter|singer songwriters
+Sunshine pop
+Chamber pop
+Oldies|oldies music|golden oldies|50s music|60s music
+V-pop|vpop|vietnamese pop
+P-pop|ppop|pinoy pop
+OPM|original pilipino music|pinoy music|filipino music
+T-pop|thai pop|tpop
+Anime music|anime|anisong|anime songs|anime openings|anime opening|anime soundtrack
+Vocaloid|vocaloid music
+Novelty song|novelty|novelty songs|novelty music
+Comedy music|comedy|parody|parody songs|comedy songs|musical comedy
+Cabaret|cabaret music
+Vaudeville
+Spoken word|spoken word poetry|slam poetry
+# ---- country, folk and roots
+Classic country|old country|traditional country|classic country music
+Bro-country|bro country
+Country rap|hick hop
+Red dirt|red dirt country
+Texas country
+Bakersfield sound|bakersfield
+Southern gospel|country gospel
+Old-time music|old time|old timey|appalachian music|mountain music|hillbilly music|old time music
+Western|western music|cowboy songs|cowboy western
+Swamp pop
+Jug band|jug band music|jug music
+Campfire songs|campfire song|camp songs
+Patriotic music|patriotic|patriotic songs
+Hawaiian music|hawaiian|slack key guitar|hawaiian songs|ukulele music
+Native American music|native american|powwow music|pow wow music
+Yodeling|yodel|yodelling|yodeling music
+Oompah|oom pah|oompah music|oompah band|volksmusik
+Nordic folk|scandinavian folk|viking music
+Balkan brass|balkan music|balkan
+Jazz manouche|manouche|django jazz
+Musette|bal musette
+Pipe band|bagpipe music|bagpipes music
+Brass band|brass bands|brass band music
+Concert band|wind band|wind ensemble|symphonic band|band music
+String quartet|string quartets
+symphonic music|orchestral|orchestra|symphony orchestra|symphonic
+Operetta|light opera
+Zarzuela
+Ballet music|ballet
+Piano music|solo piano|piano solo|classical piano
+Epic music|trailer music|epic orchestral
+Meditation music|meditation|relaxation music|spa music|yoga music|relaxing music
+Exotica
+Space age pop
+# ---- Latin America and the Caribbean
+Regional Mexican|regional mexican music|mexican music|mexican|musica mexicana
+Banda|banda music|banda sinaloense
+Norteno|norteño|nortena|norteña|norteno music
+Duranguense
+Grupera|grupero
+Dembow|dominican dembow
+Latin trap|trap latino
+Mambo|mambo music
+Cha-cha-cha|cha cha|cha cha cha|chachacha
+Timba
+Champeta
+Plena
+Bomba
+Steelpan|steel pan|steel drum|steel drum music|steelband|steel band|steel drums
+Afro-Cuban jazz|afro cuban|afro-cuban
+Urbano|musica urbana|latin urban
+# ---- Africa, the Middle East and Asia
+Fuji|fuji music
+Afro house|afrohouse
+Gqom
+Isicathamiya
+Bongo flava
+Chaabi
+Khaleeji|khaliji
+Hindi pop|indian pop|indipop|desi pop
+Punjabi music|punjabi|punjabi pop
+Desi hip hop|indian hip hop|desi rap
+# ---- hip-hop and R&B
+Jersey club|jersey club music
+Baltimore club
+Rage rap|rage|rage music
+Pluggnb|plugg|plugnb
+Trap metal
+SoundCloud rap|soundcloud rappers
+Christian hip hop|christian rap|gospel rap
+Snap music|snap rap
+Hyphy
+Bounce|bounce music|new orleans bounce
+Chopped and screwed|chopped & screwed|screwed and chopped
+Go-go|go go music|gogo
+Miami bass
+Latin freestyle|freestyle music
+Instrumental hip hop|type beats|instrumental rap|hip hop beats
+Vocal jazz|jazz vocals|jazz standards vocal
+Contemporary R&B|modern r and b|contemporary rnb
+# ---- electronic
+Riddim
+2-step|2 step|two step garage
+Melodic techno
+Hard techno
+Slap house
+Bass house
+Footwork|juke|chicago footwork
+Digicore
+Glitchcore
+Future funk
+Chillstep
+Trapstep|edm trap|trap edm
+Complextro
+Psybient|psychill
+
+[drop]
+# Country-by-country overviews that came in with the data: places, not genres.
+Music of the United States
+Music of Japan
+Music of Germany
+Music of China
+Music of India
+Music of Africa
+Music of the United Kingdom
+Music of Latin America
+Music of Ireland
+Music of Brazil
+Music of Cuba
+Music of Italy
+Music of ancient Greece
+Music of Egypt
+Music of ancient Rome
+Music of Greece
+Music of Turkey
+Music of Afghanistan
+Rock music in Russia
+Music of Albania
+Music of Poland
+Music of Armenia
+Music of Azerbaijan
+Music of Iran
+Music of Ukraine
+Music of Bulgaria
+Music of Norway
+Music of Indonesia
+Music of Hungary
+Music of Tibet
+Music of Russia
+Music of Greenland
+Music of Austria
+Music of Kazakhstan
+Korean music
+African-American music
+# Doubles of a hand-written answer (their names come back above as spellings of it), and the catch-all "popular music".
+Classical music
+Electronic music
+Dance music
+Indie music
+Celtic music
+Surf music
+Barbershop music
+Dixieland jazz
+Psychedelic music
+Romantic music
+Traditional folk music
+Popular music
+# Not genres: a call to prayer, an instrument, a composing school, performers, a technique or two, one scene's history,
+# a Japanese word for foreign music, and two entries that do not belong on a school site.
+Adhan
+Morin khuur
+Franco-Flemish School
+Ashiqs of Azerbaijan
+Twelve-tone technique
+Musical improvisation
+Early Norwegian black metal scene
+Western music
+Personal anthem
+Rock Against Communism
+Dirty rap
+
+[show]
+r and b|R&B
+lofi|Lo-fi
+Cuban rumba|Rumba
+Japanese rock|J-rock
+symphonic music|Orchestral

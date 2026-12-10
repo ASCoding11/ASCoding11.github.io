@@ -1,0 +1,96 @@
+prompt: 401 | Name a city with burg or ville in it, or ending in ton
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Washington, Boston and Houston
+# first; then Edinburgh, Nashville and Pittsburgh.
+# Cluj-Napoca came in only through Klausenburg, its old German name: dropped. Strasbourg and Luxembourg end in
+# -bourg, not -burg, and do not count (Luxemburg, the German spelling, does).
+
+[said]
+washington
+boston
+houston
+--- 3
+edinburgh
+nashville
+pittsburgh
+johannesburg
+hamburg
+st petersburg
+wellington
+--- 10
+brighton
+southampton
+townsville
+louisville
+jacksonville
+charleston
+kingston
+salzburg
+launceston
+rockhampton
+northampton
+wolverhampton
+preston
+luton
+eton
+lexington
+trenton
+gothenburg
+scranton
+galveston
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+knoxville
+asheville
+greenville
+harrisburg
+williamsburg
+gettysburg
+evansville
+huntsville
+fayetteville
+brazzaville
+libreville
+seville
+freiburg
+augsburg
+magdeburg
+wurzburg
+duisburg
+regensburg
+hamilton
+edmonton
+princeton
+arlington
+burlington
+bloomington
+wilmington
+dayton
+taunton
+bolton
+darlington
+warrington
+frankston
+geraldton
+shepparton
+busselton
+palmerston
+canton
+pressburg
+luxemburg
+leopoldville
+
+[lure]
+
+[deep]
+
+[gem]
+birdsville
+pietermaritzburg
+yekaterinburg
+gatlinburg
+charlottesville
+
+[add]
+
+[drop]
+cluj napoca

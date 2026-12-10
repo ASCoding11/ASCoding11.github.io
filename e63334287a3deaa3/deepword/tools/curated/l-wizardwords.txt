@@ -1,0 +1,988 @@
+list: wizardwords
+# Curated answers for the list "wizardwords" (bank file l-wizardwords.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   564 | Name something from the wizarding world of Harry Potter
+#   565 | Name a wizarding-world word with a double letter   (filter (aa|bb|cc|dd|ee|ff|gg|ll|mm|nn|oo|pp|rr|ss|tt|zz))
+# The data brought in most of the characters but not Harry himself, and very few spells, sweets, joke-shop goods,
+# plants and beasts. They are added below, with the first names and the misspellings people type.
+# Then: node tools/curate.js check wizardwords
+
+[said]
+# "Something from the wizarding world": the first things a class shouts are the wand, the school and the sport,
+# then the hero, the houses and the villain.
+wand
+hogwarts
+quidditch
+--- 3
+harry potter
+gryffindor
+broomstick
+voldemort
+muggle
+slytherin
+dumbledore
+--- 10
+golden snitch
+sorting hat
+hermione
+hufflepuff
+ravenclaw
+invisibility cloak
+dementor
+spell
+wizard
+butterbeer
+horcrux
+diagon alley
+platform 9 3/4
+hagrid
+owl
+snape
+ron weasley
+dobby
+potion
+patronus
+--- 30
+# Past here an answer scores 70: things every reader knows, but few say first.
+house elf
+hedwig
+draco malfoy
+witch
+magic
+cauldron
+hogwarts express
+elder wand
+deathly hallows
+polyjuice potion
+azkaban
+death eater
+hippogriff
+basilisk
+phoenix
+dragon
+time turner
+marauders map
+philosophers stone
+chamber of secrets
+forbidden forest
+hogsmeade
+gringotts
+ministry of magic
+room of requirement
+nimbus 2000
+chocolate frog
+every flavour beans
+potions
+defence against the dark arts
+expelliarmus
+avada kedavra
+wingardium leviosa
+lumos
+accio
+alohomora
+sirius black
+mcgonagall
+neville longbottom
+luna lovegood
+ginny weasley
+bellatrix lestrange
+fred and george weasley
+remus lupin
+goblin
+werewolf
+centaur
+troll
+unicorn
+giants
+ghost
+fluffy
+buckbeak
+fawkes
+nagini
+scabbers
+quaffle
+bludger
+firebolt
+seeker
+the burrow
+privet drive
+triwizard tournament
+goblet of fire
+mirror of erised
+whomping willow
+floo powder
+portkey
+howler
+daily prophet
+robes
+flying car
+lightning scar
+mudblood
+squib
+the great hall
+the leaky cauldron
+the three broomsticks
+honeydukes
+ollivanders
+shrieking shack
+order of the phoenix
+dumbledores army
+sword of gryffindor
+transfiguration
+herbology
+charms
+divination
+mandrake
+boggart
+galleon
+wizard chess
+spellbook
+auror
+apparition
+dark mark
+house cup
+resurrection stone
+tom riddles diary
+crucio
+stupefy
+riddikulus
+cedric diggory
+mad eye moody
+dolores umbridge
+moaning myrtle
+nearly headless nick
+peeves
+crookshanks
+aragog
+durmstrang
+beauxbatons
+care of magical creatures
+common room
+hogwarts letter
+yule ball
+prefect
+kings cross
+wizard hat
+curse
+weasleys wizard wheezes
+
+[lure]
+# The "nobody will think of this" picks that half the fans reach for.
+thestral
+niffler
+pensieve
+remembrall
+parseltongue
+felix felicis
+animagus
+knight bus
+
+[gem]
+# Small things a reader remembers with a grin: the stone from a goat's stomach, the weed that grows you gills, the
+# World Cup binoculars, the pocket dark-detector, Hagrid's worst class project, Luna's favourite animal that may not
+# exist, the sweet that gets you out of lessons and Neville's birthday cactus.
+bezoar
+gillyweed
+omnioculars
+sneakoscope
+blast-ended skrewt
+crumple-horned snorkack
+puking pastilles
+mimbulus mimbletonia
+
+[deep]
+
+[add]
+# ---- the hero, missing from the data
+Harry Potter|harry|potter|harry james potter|the boy who lived|boy who lived|the chosen one|chosen one|harry poter|hary potter|harry pottor
+# ---- first names, surnames and misspellings of people the list has
+hermione granger|hermoine|hermoine granger|hermione grainger|hermine|hermione weasley
+ron weasley|ron|ronald|won won
+albus dumbledore|professor dumbledore|dumbledor|dumbeldore|dumbledoor|albus|headmaster dumbledore
+voldemort|voldermort|voldemorte|voldamort|he who shall not be named|tom marvolo riddle jr|lord voldermort
+hagrid|hagred|rubeus|professor hagrid
+severus snape|severus|snap|severus snap
+draco malfoy|draco|drako|draco malfoi
+sirius black|sirius|serius black
+neville longbottom|neville|nevil|neville longbotom
+luna lovegood|luna|loony lovegood
+ginny weasley|ginny|ginevra|ginny wesley
+bellatrix lestrange|bellatrix|belatrix|bellatrix lestrang|belatrix lestrange
+remus lupin|lupin|professor lupin|remus
+fred weasley|fred
+george weasley|george
+fred and george weasley|fred and george|the weasley twins|the twins
+cedric diggory|cedric
+cho chang|cho
+alastor moody|moody|mad eye|madeye moody|professor moody
+dolores umbridge|umbridge|professor umbridge|umbrige|delores umbridge
+gilderoy lockhart|lockhart|gilderoy
+quirinus quirrell|quirrell|professor quirrell|quirell|professor quirell|quirrel
+minerva mcgonagall|mcgonagal|mcgonnagall|minerva|mcgonagle|professor mcgonagal
+filius flitwick|flitwick|professor flitwick
+pomona sprout|sprout|professor sprout
+sybill trelawney|trelawney|sybil trelawney|trelawny
+poppy pomfrey|madam pomfrey|pomfrey
+irma pince|madam pince
+argus filch|filch
+mrs norris|mrs norris the cat
+cuthbert binns|binns|professor binns
+rolanda hooch|hooch
+horace slughorn|horace
+lucius malfoy|lucius
+narcissa malfoy|narcissa
+molly weasley|molly
+arthur weasley|arthur
+bill weasley|bill
+charlie weasley|charlie
+percy weasley|percy
+james potter|james
+lily potter|lily
+peter pettigrew|pettigrew|peter
+nymphadora tonks|nymphadora
+vincent crabbe|crabbe
+gregory goyle|goyle
+dudley dursley|dudley|big d
+vernon dursley|vernon
+petunia dursley|petunia
+marge dursley|marge
+viktor krum|krum|victor krum
+fleur delacour|fleur
+oliver wood|wood
+seamus finnigan|seamus|seamus finnegan
+dean thomas|dean
+lavender brown|lavender
+pansy parkinson|pansy
+cornelius fudge|fudge
+rita skeeter|skeeter
+kingsley shacklebolt|kingsley|shacklebolt
+gellert grindelwald|grindlewald|gellert
+newt scamander|scamander
+nearly headless nick|sir nicholas|headless nick|nick
+moaning myrtle|myrtle
+the fat lady|fat lady portrait
+peeves|peves
+nicolas flamel|flamel|nicholas flamel
+igor karkaroff|karkaroff
+fenrir greyback|greyback|fenrir
+barty crouch junior|crouch jr
+aberforth dumbledore|aberforth
+griphook|griphook the goblin
+madam rosmerta|rosmerta
+stan shunpike|stan
+teddy lupin|teddy
+buckbeak|buckbeak the hippogriff|buck beak
+fawkes|fawkes the phoenix|fawks
+hedwig|hedwig the owl|headwig
+nagini|nagini the snake
+norbert|norbert the dragon|norbert the norwegian ridgeback
+aragog|aragog the spider
+fluffy|fluffy the three headed dog
+crookshanks|crookshanks the cat
+pigwidgeon|pig
+errol|errol the owl
+fang|fang the dog
+dobby|dobby the house elf|doby
+kreacher|kreacher the house elf|creature
+winky|winky the house elf
+grawp|grawpy
+firenze|firenze the centaur
+scabbers|scabbers the rat
+# ---- people the data missed
+Magorian
+Trolley Witch|the trolley witch|trolley lady|honeydukes express witch
+Sebastian Sallow
+Ominis Gaunt
+Professor Fig|eleazar fig
+Ranrok
+Poppy Sweeting
+Natsai Onai|natty onai
+Hogwarts Founders|the four founders|founders of hogwarts|the founders
+Peverell Brothers|the three brothers|three brothers|the peverells
+# ---- spellings for things the list has
+hogwarts|hogwarts school of magic|hogwarts castle grounds|hogwards|hogwartz
+quidditch|quidditch match|quiddich|quidittch|quidditch game
+golden snitch|the snitch|golden snich
+gryffindor|house gryffindor|gryffindor house|griffendor|gryffendor
+slytherin|slytherin house|slitheren|slytheren
+hufflepuff|hufflepuff house|huffle puff
+ravenclaw|ravenclaw house|raven claw
+muggle|mugle|non magic people
+sorting hat|the sorting hat ceremony hat
+invisibility cloak|invisible cloak|invisibility cape|harrys cloak
+horcrux|horcrox|horocrux|hocrux
+dementor|dementer|dementors of azkaban
+diagon alley|diagonal alley|diagonally
+platform 9 3/4|platform nine and three fourths|platform 9 and three quarters|platform nine three quarters|9 3/4
+hogwarts express|the hogwarts train|hogwarts train
+azkaban|azkaban prison|askaban
+forbidden forest|the dark forest|dark forest
+ministry of magic|the ministry|ministry
+gringotts|gringots|gringotts vault
+room of requirement|the room of requirement|room of requirements|room of hidden things
+nimbus 2000|nimbus two thousand
+marauders map|the marauders map|mauraders map|marauder map
+time turner|time turner necklace
+elder wand|the elder wand|deathstick|wand of destiny
+deathly hallows|the deathly hallows|hallows
+philosophers stone|the philosophers stone|the sorcerers stone|sorcerer stone
+polyjuice potion|polyjuice|polyjuce potion
+butterbeer|butter beer
+chocolate frog|chocolate frog card|chocolate frog cards
+every flavour beans|bertie botts every flavor beans|every flavored beans|every flavour bean|jelly beans
+defence against the dark arts|defense against dark arts|dark arts class
+house elf|elf|house elfs|elves
+hippogriff|hippogrif|hipogriff|hippogryph
+basilisk|the basilisk|basalisk
+death eater|deatheater
+quaffle|quaffel
+bludger|bludger ball
+the burrow|weasley house|the weasley house|the weasleys house
+privet drive|number 4 privet drive|number four privet drive|privet
+godrics hollow|godricks hollow
+the leaky cauldron|leaky cauldron pub
+the three broomsticks|3 broomsticks
+honeydukes|honeyduke|honey dukes
+ollivanders|ollivanders wand shop|olivanders|ollivander wand shop
+the great hall|great hall of hogwarts|dining hall
+shrieking shack|the shrieking shack|screaming shack
+whomping willow|womping willow|whomping willow tree
+the black lake|the great lake|great lake
+st mungos|st mungos hospital|saint mungos|st mungos hospital for magical maladies and injuries
+durmstrang|durmstrang school
+beauxbatons|beauxbatons academy|beauxbaton|bobatons
+firebolt|firebolt broom
+pensieve|pensive|the pensieve
+triwizard tournament|tri wizard tournament|the triwizard tournament|triwizard
+remembrall|rememberall|remembral
+portkey|port key
+floo powder|flu powder|floo|floo travel
+felix felicis|felix
+veritaserum|truth serum|truth potion|veritiserum
+transfiguration|transfiguration class
+herbology|herbology class
+charms|charms class
+divination|divination class
+care of magical creatures|magical creatures class
+arithmancy|arithmency
+flying lessons|flying class|broom flying lessons
+prefect|prefects
+house points|points
+thestral|thestrel
+boggart|bogart
+mandrake|mandrake root|mandragora
+niffler|nifler|niffler from fantastic beasts
+goblin|gringotts goblin
+troll|trolls|troll in the dungeon
+werewolf|werewolves
+three-headed dog|three headed dog fluffy|cerberus
+acromantula|giant spiders|acromantulas
+dragon|norwegian ridgeback|horntail
+unicorn|unicorns
+merpeople|mermaid|mermaids|merman|mermen
+grindylow|grindylows
+cornish pixies|cornish pixie|pixie
+blast-ended skrewt|skrewt|blast ended skrewts|skrewts
+bowtruckle|bowtruckles
+pygmy puff|pygmy puffs
+owl|snowy owl|post owl
+auror|auror office
+order of the phoenix|the order
+dumbledores army|the da|da
+animagus|animagi form
+parseltongue|snake language|parsletongue
+squib|squibs
+apparition|apparating|apparation|disapparating
+daily prophet|the prophet
+the quibbler|quibbler magazine
+galleon|gold galleons|galleons sickles and knuts|wizard money
+wizard chess|wizarding chess|wizards chess set
+cauldron|cauldrons|pewter cauldron
+spellbook|spell books|book of spells
+robes|wizard robes|hogwarts robes|dress robes|school robes
+wizard hat|pointy hat
+sneakoscope|pocket sneakoscope
+deluminator|the deluminator|putouter
+vanishing cabinet|vanishing cabinets
+ravenclaws diadem|diadem of ravenclaw|lost diadem|ravenclaw diadem|the lost diadem of ravenclaw
+slytherins locket|slytherin locket|locket of slytherin|the locket
+hufflepuffs cup|hufflepuff cup|cup of hufflepuff
+tom riddles diary|the diary|tom riddle diary
+weasleys wizard wheezes|weasley wizard wheezes|weasley joke shop|the weasley joke shop|fred and georges joke shop
+flying car|the flying car|weasleys flying car|flying ford anglia
+knight bus|the knight bus|night bus
+wizard|wizzard
+spell|magic spell|magic spells
+potion|magic potion
+common room|gryffindor common room|slytherin common room|common rooms
+dormitory|dormitories|dorm
+hogwarts letter|hogwarts acceptance letter|letter from hogwarts
+lightning scar|lightning bolt scar|harrys scar|the scar
+portrait|talking portraits|moving pictures|moving paintings|talking paintings
+moving staircase|the moving stairs|moving stairs|changing staircases|grand staircase
+lemon drop|lemon drops|sherbet lemons
+giants|giant|half giant
+ghoul|the ghoul in the attic
+godric gryffindors sword|gryffindors sword|the sword of gryffindor|gryffindor sword
+number 12 grimmauld place|grimmauld place|grimauld place|12 grimauld place
+summoning charm|accio spell
+expelliarmus|expeliarmus|expelliamus|expeliamus
+avada kedavra|avada kadavra|avada cadavra|abra kadabra|the killing curse|avadakedavra
+wingardium leviosa|wingardium leviosar|leviosa|wingardium|windgardium leviosa
+lumos|lumos maxima|lumos solem
+alohomora|alohamora|alohomara
+cruciatus curse|cruciatus|the cruciatus curse|torture curse
+imperius curse|imperius|the imperius curse
+stunning spell|stupify
+petrificus totalus|petrificus
+riddikulus|ridikulus|riddiculus|ridiculous spell
+obliviate|oblivate
+sectumsempra|sectum sempra
+protego|protego maxima|protego totalum
+reducto|reducto spell
+episkey|episky
+unforgivable curses|the unforgivable curses|unforgivable curse|the three unforgivable curses
+amortentia|love potions
+wolfsbane potion|wolfsbane|wolfbane potion
+skele-gro|skelegrow|skele grow
+dr filibuster|filibuster fireworks|dr filibusters fireworks|filibusters fireworks
+madam malkins robes for all occasions|madam malkins|madame malkins
+flourish and blotts|flourish and blots
+eeylops owl emporium|eeylops|owl emporium
+borgin and burkes|borgin and burke|borgin burkes
+the hogs head|hogs head|hogs head pub
+madam puddifoots|madam puddifoots tea shop|puddifoots
+florean fortescues ice cream parlour|fortescues ice cream
+magical congress of the united states of america|american ministry of magic
+newt|newts|newt exams|nastily exhausting wizarding tests
+the tales of beedle the bard|tales of beedle the bard|beedle the bard stories
+quidditch through the ages|quidditch through the ages book
+devils snare|devil snare
+inferius|inferi|inferius zombie
+kneazle|kneazles
+veela|veelas
+hinkypunk|hinkypunks
+thunderbird|frank the thunderbird
+wrackspurt|wrackspurts
+snatcher|snatchers
+duelling club|dueling club
+metamorphmagus|metamorphmagi
+secret keeper|secret keepers
+little whinging|little whinging surrey
+golden snidget|snidget
+# ---- magic in general
+Magic|wizardry|witchcraft|witchcraft and wizardry|sorcery
+Curse|curses|dark curse
+Hex|hexes
+Jinx|jinxes
+Dark Magic|black magic|the darkest magic
+Wizarding World|the wizarding world|wizard world|magical world
+Wandlore|wand lore
+Wandmaker|wand maker|wandmakers
+Wand Core|wand cores|core of a wand
+Phoenix Feather|phoenix feather core|phoenix tail feather
+Unicorn Hair|unicorn tail hair|unicorn hair core
+Dragon Heartstring|dragon heart string|dragon heartstrings
+Nonverbal Spell|non verbal spells|nonverbal magic|silent spells
+Wandless Magic|wandless spells
+Underage Magic|underage sorcery|underage wizardry
+The Trace|trace
+Accidental Magic
+Splinching|splinch|splinched
+Side-Along Apparition|side along apparating
+Prophecy|the prophecy|prophecies|prophecy orb|prophecy ball
+Blood Traitor|blood traitors
+Sorting Ceremony|the sorting|sorting
+Wizard Duel|duel|duelling|dueling|wizards duel
+Counter-Curse|counter curse|counter jinx|counterspell
+# ---- spells and charms
+Protego Diabolica
+Bat-Bogey Hex|bat bogey hex|bat bogey
+Jelly-Legs Jinx|jelly legs|jelly legs curse
+Leg-Locker Curse|locomotor mortis|leg locker
+Langlock|tongue tying curse
+Oppugno
+Avis|bird conjuring charm
+Orchideous
+Aparecium|revealing charm
+Ascendio
+Bombarda|bombarda maxima
+Confringo|blasting curse
+Expulso
+Depulso|banishing charm
+Descendo
+Evanesco|vanishing spell
+Ferula
+Flagrate
+Furnunculus|pimple jinx
+Geminio|doubling charm|gemino
+Glisseo
+Impervius|impervius charm
+Incarcerous
+Locomotor|locomotor trunk
+Mobilicorpus
+Mobiliarbus
+Oculus Reparo
+Piertotum Locomotor
+Point Me|four point spell
+Quietus
+Relashio|revulsion jinx
+Rennervate|ennervate
+Salvio Hexia
+Specialis Revelio
+Revelio
+Tergeo
+Waddiwasi
+Vulnera Sanentur
+Arresto Momentum|aresto momentum
+Periculum|red sparks
+Vera Verto
+Anapneo
+Cave Inimicum
+Colloportus|locking spell
+Defodio|gouging spell
+Flipendo|knockback jinx
+Immobulus|freezing charm|immobilus
+Brackium Emendo
+Peskipiksi Pesternomi
+Slug-Vomiting Charm|eat slugs|slugulus eructo|slug vomiting curse
+Meteolojinx Recanto
+Obscuro
+Repello Muggletum|muggle repelling charm
+Erecto
+Duro
+Deletrius
+Densaugeo
+Deprimo
+patronus|patronus spell|harrys patronus|stag patronus
+Bubble-Head Charm|bubble head charm|bubblehead charm
+Cheering Charm|cheering charms
+Disillusionment Charm|disillusionment
+Undetectable Extension Charm|extension charm|capacious extremis
+Hover Charm|hovering charm
+Imperturbable Charm
+Permanent Sticking Charm|sticking charm
+Protean Charm
+Reducio|shrinking charm
+confundo|confundus|confunded
+Homorphus Charm
+Lacarnum Inflamarae|bluebell flames
+Alarte Ascendare
+Everte Statum
+Ventus|ventus jinx
+Glacius
+Carpe Retractum
+Baubillious
+Melofors
+Nebulus
+Finestra
+Stinging Jinx|stinging hex
+Trip Jinx
+Knee-Reversal Hex
+Hair-Loss Curse
+Babbling Curse
+Conjunctivitis Curse
+Entrail-Expelling Curse
+Thief's Downfall|the thiefs downfall
+Taboo|the taboo
+Gubraithian Fire|everlasting fire
+# ---- potions and what goes in them
+Bezoar|bezor|bezoar stone
+Draught of Living Death|draught of the living death|living death potion
+Pepperup Potion|pepper up potion|pepperup
+Essence of Dittany|dittany
+Elixir of Life|the elixir of life
+Ageing Potion|aging potion
+Shrinking Solution|shrinking potion
+Swelling Solution
+Sleeping Draught|sleeping potion
+Mandrake Restorative Draught|mandrake draught|mandrake potion
+Calming Draught
+Strengthening Solution
+Blood-Replenishing Potion|blood replenishing potion
+Wit-Sharpening Potion|wit sharpening potion
+Forgetfulness Potion
+Hiccoughing Solution
+Babbling Beverage
+Befuddlement Draught
+Dreamless Sleep Potion|draught of dreamless sleep
+Antidote|antidotes|antidote to common poisons
+Boomslang Skin
+Bicorn Horn|powdered bicorn horn
+Unicorn Blood
+Dragon Blood|twelve uses of dragons blood
+Phoenix Tears|phoenix tear
+Basilisk Venom
+Basilisk Fang|basilisk fangs
+Bubotuber Pus|bubotuber|bubotubers
+Aconite|monkshood
+Asphodel|powdered root of asphodel
+Wormwood|infusion of wormwood
+Gurdyroot|gurdyroots|gurdyroot infusion
+Fluxweed
+Knotgrass
+Beetle Eyes
+Armadillo Bile
+Rat Spleen
+Sopophorous Bean|sopophorous beans
+Valerian Root|valerian roots
+Moonstone|powdered moonstone
+Hellebore|syrup of hellebore
+Doxycide|doxy killer
+Mrs Skower's Magical Mess Remover|mrs skowers
+Sleekeazy's Hair Potion|sleekeazys
+Potions Kit|potion ingredients|potions ingredients|potion kit
+Phial|phials|crystal phial|vial
+# ---- plants
+Gillyweed|gillyweeds
+Mimbulus Mimbletonia|mimbulus
+Puffapod|puffapods
+Snargaluff|snargaluff pod|snargaluff pods
+Screechsnap
+Fanged Geranium
+Flutterby Bush
+Abyssinian Shrivelfig|shrivelfig
+Bouncing Bulb|bouncing bulbs
+Chinese Chomping Cabbage|chomping cabbage
+Wiggentree
+Dirigible Plum|dirigible plums
+Leaping Toadstool|leaping toadstools
+Flitterbloom
+Mallowsweet
+Greenhouse|greenhouses|hogwarts greenhouses|greenhouse three
+# ---- creatures
+Flobberworm|flobberworms|flobber worm
+Giant Squid|the giant squid|squid in the lake
+Vampire|vampires
+Banshee|banshees
+Ghost|ghosts|hogwarts ghosts|house ghosts
+Poltergeist|poltergeists
+Leprechaun|leprechauns
+Red Cap|red caps|redcap
+Kappa|kappas
+Doxy|doxies
+Gnome|garden gnome|garden gnomes|gnomes
+Fairy|fairies
+Imp|imps
+Puffskein|puffskeins
+Crup|crups
+Knarl|knarls
+Occamy|occamies|occamy egg
+Demiguise|dougal the demiguise
+Erumpent|erumpent horn
+Graphorn|graphorns
+Swooping Evil
+Zouwu
+Nundu
+Runespoor
+Chimaera|chimera
+Manticore|manticores
+Fwooper|fwoopers
+Augurey|irish phoenix
+Diricawl|diricawls
+Jobberknoll
+Hippocampus
+Sea Serpent
+Lethifold
+Quintaped
+Ashwinder|ashwinder eggs
+Salamander|salamanders|fire salamander
+Fire Crab|fire crabs
+Mooncalf|mooncalves|mooncalfs
+Billywig|billywigs
+Matagot
+Kelpie|kelpies
+Leucrotta
+Qilin
+Firedrake
+Abraxan|abraxan horses|winged horses|winged horse|flying horses
+Erkling
+Jarvey
+Porlock
+Pogrebin
+Nogtail
+Bundimun
+Chizpurfle
+Streeler
+Glumbumble
+Dugbog
+Clabbert
+Horklump
+Mackled Malaclaw
+Lobalug
+Plimpy|plimpies
+Shrake
+Ramora
+Tebo
+Re'em
+Snallygaster
+Hodag
+Yeti|abominable snowman
+Hidebehind
+Obscurus|obscurial
+Maledictus
+Crumple-Horned Snorkack|snorkack|crumple horned snorkacks
+Nargle|nargles
+Blibbering Humdinger
+Heliopath|heliopaths
+Swedish Short-Snout|swedish short snout
+Common Welsh Green|welsh green
+Hebridean Black
+Romanian Longhorn
+Peruvian Vipertooth
+Antipodean Opaleye
+Dragon Egg|dragon eggs|norberts egg
+Gringotts Dragon|the gringotts dragon
+Toad|toads|pet toad
+Cat|cats|pet cat
+Flesh-Eating Slug|flesh eating slugs|slugs
+Magical Creature|magical creatures|fantastic beasts|magical beasts|beasts
+# ---- broomsticks and the game
+Nimbus 2001|nimbus two thousand and one
+Cleansweep|cleansweep seven|cleansweep eleven|cleansweep 7
+Comet 260|comet two sixty|comet
+Shooting Star
+Silver Arrow
+Bluebottle
+Quidditch Pitch|quidditch field|quidditch stadium|the pitch
+Goal Hoops|hoops|quidditch hoops|goalposts|quidditch goals
+Beater's Bat|beaters bat|beater bat
+Quidditch Robes|quidditch uniform
+Wronski Feint
+Chudley Cannons|the chudley cannons|chudley canons
+Puddlemere United
+Appleby Arrows
+Ballycastle Bats
+Caerphilly Catapults
+Falmouth Falcons
+Kenmare Kestrels
+Montrose Magpies
+Pride of Portree
+Tutshill Tornados|tutshill tornadoes
+Wigtown Wanderers
+Wimbourne Wasps
+Vratsa Vultures
+Ireland National Quidditch Team|irish quidditch team|irish national quidditch team
+Broom Servicing Kit|broomstick servicing kit
+# ---- things people own and use
+Omnioculars|omnioculors|omniocular
+Spellotape|spello tape
+Quick-Quotes Quill|quick quotes quill
+Hand of Glory
+Foe-Glass|foe glass
+Secrecy Sensor|secrecy sensors
+Probity Probe
+Weasley Clock|the weasley clock|weasley family clock
+Weasley Sweater|weasley jumper|weasley sweaters|christmas jumper
+Golden Egg|the golden egg|dragons egg clue
+Triwizard Maze|the maze|third task maze|maze
+Mokeskin Pouch|mokeskin bag
+Beaded Bag|hermiones beaded bag|hermiones bag
+DA Coin|enchanted galleon|fake galleon|da galleon
+The Veil|veil|the archway
+Wizard Tent|tent|magical tent|wizarding tent
+Lunascope
+Revealer
+Opal Necklace|cursed necklace|the cursed necklace
+Quill|quills|feather quill|eagle feather quill
+Parchment|roll of parchment|scroll
+Crystal Ball|crystal balls
+Tea Leaves|tea leaf reading|tessomancy
+Dragon-Hide Gloves|dragon hide gloves|dragonhide gloves
+School Trunk|trunk|hogwarts trunk
+Wand Holster
+Glasses|harrys glasses|round glasses
+House Scarf|gryffindor scarf|hogwarts scarf|scarf
+House Tie|gryffindor tie|hogwarts tie
+Hogwarts Uniform|school uniform
+Sock|dobbys sock|socks
+howler|red envelope|howlers
+Prefect Badge|prefects badge|head boy badge
+Blood Quill|black quill|umbridges quill
+Educational Decree|educational decrees
+Wizarding Wireless|wizarding wireless network|the wireless|potterwatch
+Wizard Photograph|moving photographs|moving photos|wizard photos
+Enchanted Ceiling|the enchanted ceiling|great hall ceiling
+Floating Candles|floating candle|candles
+Suit of Armour|suits of armour|suit of armor|suits of armor
+Gargoyle|stone gargoyle|the gargoyle
+House Hourglasses|house point hourglasses|hourglasses
+Flying Motorbike|flying motorcycle|sirius motorbike|hagrids motorbike|enchanted motorcycle
+Thestral Carriage|horseless carriages|carriages|thestral drawn carriages
+Beauxbatons Carriage
+Durmstrang Ship
+Hogwarts Boats|the boats|first year boats
+Flying Carpet|flying carpets
+Newt's Suitcase|newts case|newt scamanders suitcase|the suitcase
+Portable Swamp
+Goblin Silver|goblin made silver|goblin made armour
+Goblin-Made Tiara|muriels tiara|aunt muriels tiara
+marvolo gaunts ring|gaunt ring|the gaunt ring|the ring|peverell ring
+two-way mirror|sirius mirror|mirror shard|two way mirrors
+# ---- joke-shop goods
+Skiving Snackbox|skiving snackboxes
+Nosebleed Nougat
+Fainting Fancies|fainting fancy
+Fever Fudge
+Canary Cream|canary creams
+Ton-Tongue Toffee|ton tongue toffees
+Headless Hat|headless hats
+Shield Hat|shield hats|shield cloak
+Daydream Charm|patented daydream charm
+Trick Wand|trick wands|fake wand
+Weasleys' Wildfire Whiz-Bangs|wildfire whiz bangs|whiz bangs|weasley fireworks
+Peruvian Instant Darkness Powder|instant darkness powder|darkness powder
+Decoy Detonator|decoy detonators
+Dungbomb|dungbombs|dung bomb
+Stink Pellets
+Fanged Frisbee|fanged frisbees
+Ever-Bashing Boomerang
+Screaming Yo-Yo
+Nose-Biting Teacup
+Hiccough Sweets
+Frog Spawn Soap
+Belch Powder
+U-No-Poo
+# ---- sweets, food and drink
+Cockroach Cluster|cockroach clusters
+Drooble's Best Blowing Gum|droobles|droobles gum
+Pepper Imps|pepper imp
+Jelly Slugs|jelly slug
+Liquorice Wand|licorice wand|licorice wands|liquorice wands
+Ice Mice
+Toothflossing Stringmints
+Fudge Flies
+Peppermint Toad|peppermint toads
+Blood-Flavoured Lollipop|blood lollipops|blood flavoured lollipops
+Exploding Bonbons
+Chocoballs
+Chocolate Cauldrons|chocolate cauldron
+Treacle Tart
+Treacle Fudge
+Rock Cakes|hagrids rock cakes|rock cake
+Gillywater
+Pumpkin Fizz
+Knickerbocker Glory
+Hogwarts Feast|the feast|start of term feast|welcome feast|feast
+Christmas Feast|christmas dinner at hogwarts
+# ---- lessons, books and school life
+O.W.L.|owls exams|o w l s|ordinary wizarding levels|ordinary wizarding level|owl exams
+Detention|detentions
+Hogwarts: A History|hogwarts a history
+Fantastic Beasts and Where to Find Them|fantastic beasts book
+The Standard Book of Spells|standard book of spells
+Advanced Potion-Making|advanced potion making|the half blood princes book
+Magical Drafts and Potions
+Unfogging the Future
+The Tale of the Three Brothers|tale of the three brothers
+A History of Magic|history of magic book
+Apparition Lessons|apparition test|apparition licence
+Headmaster|headmistress|hogwarts headmaster|head of hogwarts
+Professor|professors|teacher|hogwarts professor
+Head of House|heads of houses
+Caretaker|hogwarts caretaker
+Gamekeeper|keeper of keys|keeper of keys and grounds|groundskeeper
+Matron|school nurse|hogwarts nurse
+First Year|first years|firsties
+Hogwarts House|hogwarts houses|houses|the four houses|house
+Hogwarts Motto|draco dormiens nunquam titillandus|never tickle a sleeping dragon
+Deathday Party|death day party
+First Task|the first task
+Second Task|the second task
+Third Task|the third task
+Battle of Hogwarts|the battle of hogwarts
+Hogsmeade Weekend|hogsmeade visit|hogsmeade trip|permission slip
+Quidditch Tryouts|tryouts
+# ---- rooms and places at Hogwarts
+Dungeons|the dungeons|hogwarts dungeons|potions dungeon
+Hospital Wing|the hospital wing|infirmary
+Hagrid's Hut|hagrids hut|hagrids cabin|hagrids house
+Hogwarts Library|library|the library
+Hogwarts Kitchens|the kitchens|kitchens
+Dumbledore's Office|dumbledores office|headmasters office|the headmasters office
+Portrait Hole|the portrait hole
+Ravenclaw Tower
+Hufflepuff Basement|hufflepuff common room
+Slytherin Dungeon
+Trophy Room|the trophy room
+Prefects' Bathroom|prefects bathroom
+Moaning Myrtle's Bathroom|myrtles bathroom|girls bathroom|second floor bathroom|the girls bathroom
+Third-Floor Corridor|third floor corridor|forbidden corridor
+Trapdoor|the trapdoor|trap door
+Clock Tower|hogwarts clock tower
+Wooden Bridge|covered bridge|viaduct|the wooden bridge
+Boathouse|the boathouse
+Divination Classroom|divination tower|north tower
+One-Eyed Witch Passage|one eyed witch statue|humpbacked witch|secret passage|secret passages
+Courtyard|the courtyard|transfiguration courtyard
+Dumbledore's Tomb|white tomb|the white tomb
+# ---- places beyond the school
+King's Cross Station|kings cross|kings cross station|london kings cross
+Vault 713|vault seven hundred and thirteen
+Lestrange Vault|bellatrixs vault|the lestrange vault
+Apothecary|slug and jiggers apothecary|slug and jiggers
+Potage's Cauldron Shop|cauldron shop
+Wiseacre's Wizarding Equipment|wiseacres
+Ministry Atrium|atrium|the atrium
+Fountain of Magical Brethren
+Courtroom Ten|courtroom 10
+Hall of Prophecy|hall of prophecies
+Ministry Telephone Box|telephone box|red telephone box|visitors entrance
+Riddle House|the riddle house|riddle manor
+Little Hangleton Graveyard|the graveyard|graveyard
+Horcrux Cave|the cave|crystal cave|seaside cave
+Wool's Orphanage|the orphanage|orphanage|wools orphanage
+Cupboard Under the Stairs|the cupboard under the stairs|cupboard under stairs|closet under the stairs
+Hut-on-the-Rock|hut on the rock
+Forest of Dean
+Hogsmeade Post Office|owl post office
+zonkos|hogsmeade joke shop
+Romanian Dragon Reserve|dragon reserve|dragon sanctuary
+Place Cachée
+Woolworth Building
+Stoatshead Hill
+# ---- the Ministry and the wider world
+Unspeakable|unspeakables
+Hit Wizard|hit wizards
+Obliviator|obliviators
+Healer|healers
+Floo Network Authority
+Interdepartmental Memo|paper aeroplane memos|flying memos|paper airplane memos
+Wizarding War|the wizarding war
+Dragot|dragots
+Decree for the Reasonable Restriction of Underage Sorcery|restriction of underage sorcery
+Death Eater Mask|death eater masks
+# ---- more names and plurals people type
+credence barebone|credence
+queenie goldstein|queenie
+jacob kowalski|jacob
+tina goldstein|tina
+albus severus potter|albus severus
+scorpius malfoy|scorpius
+delphini|delphi
+xenophilius lovegood|xenophilius|mr lovegood
+mudblood|mudbloods
+pure-blood|purebloods|pure bloods
+half-blood|half bloods|halfblood|halfbloods
+broomstick|broomsticks|brooms
+portkey|portkeys
+seers|seer
+lightning scar|lightning bolt|lightning bolt scar on his forehead
+chocolate frog|wizard cards
+Merlin|merlins beard|order of merlin first class wizard
+Spectrespecs|spectre specs
+Ancient Magic
+The Weasleys|weasleys|weasley family|the weasley family|weasley
+The Dursleys|dursleys|dursley family
+Honeydukes Express Trolley|trolley|the trolley|sweet trolley|food trolley|trolley cart
+
+[drop]
+# Not from the books, films or games: a Star Wars phrase, two fan-fiction inventions, and two team names that are
+# not the Chudley Cannons or any other club in the stories.
+dark side
+malfoid
+harry james potter-evans-verres
+pullover united
+cambridge cannons
+
+[show]

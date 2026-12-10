@@ -1,0 +1,68 @@
+list: ~470
+# Curated answers for the list "~470" (bank file p470.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   470 | Name a power of two (2, 4, 8 ... up to about a million)
+# A closed set: 2^0 to 2^20, which is 1 to 1,048,576 (21 numbers, worked out again by doubling). Nothing to add but
+# spellings: the numbers with a thousands comma or space, in words, and written as a power ("2^10" reads as
+# "2 10", so that spelling makes 2^10, 2**10 and "2 to the 10" all count as 1024).
+# Then: node tools/curate.js check ~470
+
+[said]
+# Most said first: the doubling everyone can do in their head, then the numbers on memory cards and the 2048 game.
+2
+4
+8
+--- 3
+16
+32
+64
+128
+256
+1024
+512
+--- 10
+2048
+4096
+
+[lure]
+# The "clever" pick: two to the power of zero.
+1
+
+[gem]
+# Real depth: 32,768 and 65,536 are the 16-bit numbers programmers know by heart, 131,072 is the first past a
+# hundred thousand, and 1,048,576 is the "about a million" the question ends on.
+32768
+65536
+131072
+1048576
+
+[deep]
+# Not named above, so they score 90: 8192, 16384, 262144, 524288 (weight 1 or 2, deep without a line).
+
+[add]
+# ---- spellings only
+1|one|2 0|2 to the 0|2 to the power of 0|2 to the power 0|two to the power of 0|two to the zeroth|2 to the zeroth
+2|two|2 1|2 to the 1|2 to the power of 1|2 to the power 1|two to the power of 1|two to the first|2 to the first
+4|four|2 2|2 to the 2|2 to the power of 2|2 to the power 2|two to the power of 2|two to the second|2 to the second|2 squared|two squared
+8|eight|2 3|2 to the 3|2 to the power of 3|2 to the power 3|two to the power of 3|two to the third|2 to the third|2 cubed|two cubed
+16|sixteen|2 4|2 to the 4|2 to the power of 4|2 to the power 4|two to the power of 4|two to the fourth|2 to the fourth
+32|thirty two|2 5|2 to the 5|2 to the power of 5|2 to the power 5|two to the power of 5|two to the fifth|2 to the fifth
+64|sixty four|2 6|2 to the 6|2 to the power of 6|2 to the power 6|two to the power of 6|two to the sixth|2 to the sixth
+128|one hundred twenty eight|one hundred and twenty eight|2 7|2 to the 7|2 to the power of 7|2 to the power 7|two to the power of 7|two to the seventh|2 to the seventh
+256|two hundred fifty six|two hundred and fifty six|2 8|2 to the 8|2 to the power of 8|2 to the power 8|two to the power of 8|two to the eighth|2 to the eighth
+512|five hundred twelve|five hundred and twelve|2 9|2 to the 9|2 to the power of 9|2 to the power 9|two to the power of 9|two to the ninth|2 to the ninth
+1024|1 024|one thousand twenty four|one thousand and twenty four|2 10|2 to the 10|2 to the power of 10|2 to the power 10|two to the power of 10|two to the tenth|2 to the tenth|1k|kilobyte
+2048|2 048|two thousand forty eight|two thousand and forty eight|2 11|2 to the 11|2 to the power of 11|2 to the power 11|two to the power of 11|two to the eleventh|2 to the eleventh
+4096|4 096|four thousand ninety six|four thousand and ninety six|2 12|2 to the 12|2 to the power of 12|2 to the power 12|two to the power of 12|two to the twelfth|2 to the twelfth
+8192|8 192|eight thousand one hundred ninety two|eight thousand one hundred and ninety two|2 13|2 to the 13|2 to the power of 13|2 to the power 13|two to the power of 13|two to the thirteenth|2 to the thirteenth
+16384|16 384|sixteen thousand three hundred eighty four|sixteen thousand three hundred and eighty four|2 14|2 to the 14|2 to the power of 14|2 to the power 14|two to the power of 14|two to the fourteenth|2 to the fourteenth
+32768|32 768|thirty two thousand seven hundred sixty eight|thirty two thousand seven hundred and sixty eight|2 15|2 to the 15|2 to the power of 15|2 to the power 15|two to the power of 15|two to the fifteenth|2 to the fifteenth
+65536|65 536|sixty five thousand five hundred thirty six|sixty five thousand five hundred and thirty six|2 16|2 to the 16|2 to the power of 16|2 to the power 16|two to the power of 16|two to the sixteenth|2 to the sixteenth
+131072|131 072|one hundred thirty one thousand seventy two|one hundred and thirty one thousand and seventy two|2 17|2 to the 17|2 to the power of 17|2 to the power 17|two to the power of 17|two to the seventeenth|2 to the seventeenth
+262144|262 144|two hundred sixty two thousand one hundred forty four|two hundred and sixty two thousand one hundred and forty four|2 18|2 to the 18|2 to the power of 18|2 to the power 18|two to the power of 18|two to the eighteenth|2 to the eighteenth
+524288|524 288|five hundred twenty four thousand two hundred eighty eight|five hundred and twenty four thousand two hundred and eighty eight|2 19|2 to the 19|2 to the power of 19|2 to the power 19|two to the power of 19|two to the nineteenth|2 to the nineteenth
+1048576|1 048 576|one million forty eight thousand five hundred seventy six|one million and forty eight thousand five hundred and seventy six|2 20|2 to the 20|2 to the power of 20|2 to the power 20|two to the power of 20|two to the twentieth|2 to the twentieth
+
+[drop]
+
+[show]

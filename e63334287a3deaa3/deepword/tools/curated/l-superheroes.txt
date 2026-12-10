@@ -1,10 +1,509 @@
 list: superheroes
+# Curated answers for the list "superheroes" (bank file l-superheroes.js), in our own words. How this file works is
+# at the top of tools/curate.js. One prompt uses the list:
+#   229 | Name a superhero   (no filter)
+#
+# WHAT COUNTS. A hero with powers, a costume or a secret identity, from comics, films, TV, cartoons, anime and
+# games: Marvel and DC first, then the cartoon and anime heroes a class really names (Mr Incredible, Ladybug, All
+# Might, the Ninja Turtles), then the comic-book deep cuts. Antiheroes who lead their own stories stay (Venom,
+# Harley Quinn, Loki, Deadpool). Plain villains and people who are not superheroes at all came with the data and
+# are dropped at the bottom.
+#
+# HOW THE SCORES WORK HERE. [said] is what 100 students would call out, most said first. Anything no line names
+# is deep (90): about 1,900 comic-book names from the data plus the adds below.
+# Checked December 2026: the heroes of the 2025 and 2026 films and shows are in (Superman, The Fantastic Four:
+# First Steps, Thunderbolts*, Supergirl, Spider-Man: Brand New Day, Avengers: Doomsday, Wonder Man, Invincible).
+
+[said]
+spider-man
+batman
+superman
+--- 3
+iron man
+wonder woman
+hulk
+captain america
+thor
+flash
+wolverine
+--- 10
+# The rest of the film line-ups.
+black panther
+deadpool
+aquaman
+black widow
+doctor strange
+captain marvel
+green lantern
+ant-man
+hawkeye
+robin
+scarlet witch
+supergirl
+miles morales
+storm
+daredevil
+invincible
+mr incredible
+star-lord
+groot
+shazam
+--- 30
+# Known to everyone, said by few: these score 70.
+cyclops
+rocket
+vision
+falcon
+winter soldier
+human torch
+the thing
+invisible woman
+mister fantastic
+silver surfer
+batgirl
+catwoman
+nightwing
+green arrow
+cyborg
+jean grey
+rogue
+professor x
+punisher
+she-hulk
+gamora
+elastigirl
+frozone
+moon knight
+ms marvel
+spider-gwen
+war machine
+wasp
+nick fury
+shang-chi
+gambit
+beast
+nightcrawler
+iceman
+beast boy
+raven
+starfire
+martian manhunter
+hawkgirl
+blade
+ghost rider
+luke cage
+jessica jones
+venom
+harley quinn
+clark kent
+bruce banner
+natasha romanoff
+quicksilver
+loki
+drax
+mantis
+nebula
+all might
+goku
+one punch man
+omni-man
+homelander
+power rangers
+sailor moon
+captain planet
+hellboy
+black adam
+blue beetle
+batwoman
+superboy
+fantastic four
+colossus
+cable
+iron fist
+static shock
+black canary
+zatanna
+ladybug
+cat noir
+ben 10
+deku
+baymax
+leonardo
+michelangelo
+raphael
+donatello
+dash
+violet
+jack-jack
+blossom
+bubbles
+buttercup
+he-man
+yelena belova
+kate bishop
+shuri
+okoye
+valkyrie
+america chavez
+wong
+kitty pryde
+jubilee
+x-23
+spider-woman
+red hulk
+sentry
+red guardian
+peacemaker
+atom eve
+mermaid man
+krypto
+danny phantom
+spawn
+zorro
+underdog
+mighty mouse
+
+[lure]
+# The answers that feel clever and that half the room thinks of: 30 points.
+captain underpants
+squirrel girl
+darkwing duck
+howard the duck
+the mask
+hancock
+megamind
+spider-ham
+
+[gem]
+# Real heroes with real fans that only a few players will reach: the time-travelling show-off of the DC
+# universe, the horse-faced alien who lifted Thor's hammer, the nine-year-old genius with a pet dinosaur, the
+# clumsy red-suited hero of Mexican TV, India's first TV superhero, the scientist who was a hero in secret in the
+# 1960s, the man made of every element, and the frog who carries a chip of Thor's hammer.
+booster gold
+beta ray bill
+moon girl
+el chapulin colorado
+shaktimaan
+blue marvel
+metamorpho
+throg
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
-Spider-Man 2099|Spiderman 2099
+Spider-Man 2099|Spiderman 2099|Miguel O'Hara|Miguel OHara
 Hope van Dyne|Hope Pym
-Peacemaker
-She-Ra|Shera
-Mandrake the Magician
-Venom
+Peacemaker|Peace Maker|Christopher Smith
+She-Ra|Shera|She Ra
+Mandrake the Magician|Mandrake
+eddie brock|Venom
+# Spellings people type.
+spider-man|spidey|spiderman peter parker|tom holland spider-man
+superman|super man
+wolverine|logan wolverine
+doctor strange|doctor stephen strange
+captain america|cap|captain america steve rogers
+mr incredible|mister incredible|bob parr
+elastigirl|elastagirl
+rocket|rocket racoon
+groot|baby groot|i am groot
+professor x|professor x xavier
+punisher|frank castle
+she-hulk|shehulk
+ms marvel|miss marvel
+spider-gwen|gwen stacy spider-woman
+one punch man|onepunch man|saitama one punch man
+all might|allmight
+power rangers|power ranger|mighty morphin power rangers
+fantastic four|fantastic 4
+black widow|natasha
+miles morales|miles|spider-man miles morales
+moon knight|moonknight
+deadpool|dead pool|wade wilson
+beast boy|beastboy
+captain marvel|carol danvers captain marvel
+aquaman|aqua man
+wonder woman|wonderwoman
+robin|tim drake robin|damian wayne robin
+goku|son goku
+# Film, TV and cartoon heroes the data missed.
+marinette dupain cheng|Ladybug|Lady Bug|Marinette
+Cat Noir|Chat Noir|Catnoir
+Ben 10|Ben Ten|Ben10
+Deku|Midoriya
+Baymax|Bay Max
+Hiro Hamada|Hiro
+Leonardo|Leo
+Michelangelo|Mikey|Michaelangelo
+Donatello|Donnie
+Teenage Mutant Ninja Turtles|Ninja Turtles|TMNT|Teenage Mutant Hero Turtles
+Dash|Dash Parr|Dashiell Parr
+Violet|Violet Parr
+Jack-Jack|Jack Jack|Jack-Jack Parr|Jackjack
+The Incredibles|Incredibles
+Buttercup
+Powerpuff Girls|The Powerpuff Girls|Power Puff Girls
+He-Man|Heman
+Yelena Belova|Yelena
+America Chavez|Miss America Chavez
+Wong
+Kitty Pryde|Kitty Pride
+X-23|X23
+Spider-Woman|Spiderwoman
+Sentry|Bob Reynolds
+Red Guardian|Alexei Shostakov
+Atom Eve|Eve Wilkins
+Mermaid Man|Mermaidman
+Barnacle Boy|Barnacleboy
+Megamind|Mega Mind
+Metro Man|Metroman
+Zorro
+Underdog
+Squirrel Girl|Doreen Green
+Spider-Ham|Spider Ham|Peter Porker
+Moon Girl|Lunella Lafayette|Moon Girl and Devil Dinosaur
+El Chapulin Colorado|Chapulin|The Red Grasshopper
+Shaktimaan|Shaktiman
+Harley Quinn|Harley
+Quicksilver|Pietro
+Doctor Fate|Dr Fate|Dr. Fate
+Stargirl|Star Girl
+john constantine|Constantine
+Mister Miracle|Mr Miracle
+annie january|Starlight
+Queen Maeve|Maeve
+Kimiko
+Robot|Rudy Conners
+Allen the Alien
+Namor|Submariner
+Spider-Man Noir|Spiderman Noir
+Peni Parker|SP//dr
+Spider-Punk|Spider Punk|Hobie Brown
+Ironheart|Iron Heart
+Angel|Warren Worthington
+Ka-Zar|Kazar
+daisy johnson|Quake
+Phastos
+sif|Lady Sif
+Jane Foster|Mighty Thor|Lady Thor
+Patriot|Eli Bradley
+Stature|Stinger
+Ghost|Ava Starr
+Monica Rambeau|Spectrum
+Lady Deadpool
+Captain Canuck
+Captain Carter|Peggy Carter
+pepper potts|Rescue
+Mar-Vell
+Cosmo|Cosmo the Spacedog
+Rom|Rom Spaceknight
+Doorman
+Throg|Frog Thor
+Jeff the Land Shark|Jeff the Shark|Jeff
+Ace the Bat-Hound|Ace the Bathound
+Streaky the Supercat|Streaky
+Comet the Super-Horse
+Beppo the Super-Monkey|Beppo
+Super Goof|Super Pippo
+Atom Ant
+Hong Kong Phooey
+Dynomutt|Dynomutt Dog Wonder
+Birdman
+Earthworm Jim
+Powdered Toast Man
+Cleft the Boy Chin Wonder
+Quailman
+El Tigre|Manny Rivera
+White Pantera
+American Dragon|Jake Long
+WordGirl|Word Girl
+Super Why
+Catboy|Cat Boy
+Owlette
+Gekko
+PJ Masks
+Captain Man
+Kid Danger|Henry Danger|Henry Hart
+Sharkboy|Shark Boy
+Lavagirl|Lava Girl
+Guppy
+The Commander
+Jetstream
+Will Stronghold
+Layla Williams
+Warren Peace
+Mr. Furious|Mr Furious
+The Shoveler|Shoveler
+The Blue Raja|Blue Raja
+The Bowler|Bowler
+Invisible Boy
+The Spleen|Spleen
+Captain Amazing
+The Greatest American Hero|Greatest American Hero|Ralph Hinkley
+The Rocketeer|Rocketeer
+The Six Million Dollar Man|Six Million Dollar Man|Steve Austin
+The Bionic Woman|Bionic Woman|Jaime Sommers
+Wonder Twins|Zan and Jayna|Zan|Jayna
+Speedy|Arsenal
+Mas y Menos
+Artemis Crock|Tigress
+Dawnstar
+etrigan the demon|Etrigan
+Hawk and Dove|Hawk|Dove
+Doctor Mid-Nite|Dr. Midnight|Doctor Midnight
+Judomaster
+garth|Tempest
+batgirl|Spoiler
+batgirl|Orphan
+Black Orchid
+Captain Marvel Jr|Captain Marvel Junior
+Bulletman
+Spy Smasher
+Human Bomb
+Blackhawk
+Firehawk
+Astro Boy|Astroboy|Mighty Atom
+Ultraman
+Kamen Rider|Masked Rider
+Gatchaman|Science Ninja Team Gatchaman
+Cyborg 009
+Kikaider
+Sailor Mercury
+Sailor Mars
+Sailor Jupiter
+Sailor Venus
+Tuxedo Mask
+Sailor Chibi Moon|Chibiusa
+Sailor Saturn
+Sailor Uranus
+Sailor Neptune
+Sailor Pluto
+Katsuki Bakugo|Bakugo|Bakugou
+Shoto Todoroki|Todoroki
+Tenya Iida|Iida|Ingenium
+Tsuyu Asui|Froppy|Tsuyu
+Eijiro Kirishima|Kirishima|Red Riot
+Momo Yaoyorozu|Momo
+Denki Kaminari|Kaminari|Chargebolt
+Fumikage Tokoyami|Tokoyami|Tsukuyomi
+enji todoroki|Endeavor
+keigo takami|Hawks
+Eraser Head|Aizawa
+Mirio Togata|Lemillion|Mirio
+Mt. Lady|Mount Lady|Mt Lady
+Star and Stripe
+Tatsumaki|Tornado of Terror|Terrible Tornado
+King
+Mumen Rider|License-less Rider
+Bang|Silver Fang
+Fubuki|Blizzard of Hell
+Great Saiyaman|Saiyaman
+Krrish
+G.One|G One
+Nagraj
+Super Commando Dhruva|Dhruva
+Doga
+Minnal Murali
+Darna
+Captain Barbell
+Lastikman
+Gundala
+Super Inframan|Inframan
+BoBoiBoy
+Cicak Man|Cicakman
+Kalimán|Kaliman
+Superlópez|Superlopez
+Bananaman
+SuperTed|Super Ted
+Marvelman|Miracleman
+Super Grover
+Viewtiful Joe
+Turbo Man|Turbo-Man
+Shalla-Bal|Shalla Bal
+Claire Bennet
+Witchblade
+Madman
+The Maxx|Maxx
+X-O Manowar|XO Manowar
+Faith|Zephyr
+Flaming Carrot
+Abe Sapien
+Liz Sherman
+Luther Hargreeves|Luther
+Diego Hargreeves|Diego
+Allison Hargreeves|Allison
+Number Five|Five
+Viktor Hargreeves|Vanya Hargreeves|Viktor|Vanya
+The Toxic Avenger|Toxic Avenger|Toxie
+Captain Planet|Captain Planet and the Planeteers
+Frankenstein Jr.|Frankenstein Jr
+The Impossibles|Impossibles
+Batfink
+Courageous Cat
+Roger Ramjet
+Super Chicken
+The Mighty Heroes|Mighty Heroes
+Justice League
+X-Men|The X-Men|Xmen
+Guardians of the Galaxy
+Teen Titans
+Big Hero 6
+Go Go Tomago|Gogo
+Carapace|Nino
+Viperion|Luka
+Ryuko|Kagami
+Generator Rex|Rex Salazar
+Gear
+XJ9|Jenny Wakeman|XJ-9
+Meltman
+Captain Qwark
+Gazerbeam
+Voyd
+Thunderhead
+Stratogale
+Dynaguy
+Splashdown
+Krushauer
+Screech
+Brick
+He-Lectrix|Helectrix
+Ultra Lord|Ultralord
+Dog Man|Dogman
+Super Diaper Baby
+Captain Awesome
+Max Steel
+Paperinik|Phantom Duck
+Kwezi
+Bantul the Great
+Nelvana of the Northern Lights|Nelvana
+
+Burka Avenger|Jiya
+
+# Checked again December 2026: a Thunderbolts* member, Disney's teen hero and Ms Marvel's own name.
+Taskmaster
+Kim Possible
+ms marvel|kamala khan
+
+[show]
+# The data files these heroes under their everyday names.
+marinette dupain cheng|Ladybug
+eddie brock|Venom
+annie january|Starlight
+enji todoroki|Endeavor
+keigo takami|Hawks
+daisy johnson|Quake
+stanley ipkiss|The Mask
+john hancock|Hancock
+chapulin colorado|El Chapulin Colorado
+
+[drop]
+# Villains and people who are not superheroes, which came with the data.
+Lex Luthor
+Juggernaut
+Sabretooth
+Baron Zemo
+Aragorn
+Robin Hood
+Gru
+Merlin
+Fin Fang Foom
+Quagmire

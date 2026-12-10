@@ -1,0 +1,84 @@
+prompt: 537 | Name an animated movie that starts with T
+# List "animatedfilms", filter ^t (a leading "The" does not count). The filter also lets a film through on a
+# subtitle or nickname that starts with T, so the ones whose real title starts with another letter are dropped below.
+# Kept on purpose: Totoro (Tonari no Totoro), Tintin, and the two films whose full titles begin "Tim Burton's".
+
+[said]
+# Most said first: Pixar's toys, Rapunzel and the trolls.
+toy story
+tangled
+trolls
+--- 3
+toy story 2
+toy story 3
+toy story 4
+turning red
+tarzan
+toy story 5
+totoro
+--- 10
+trolls world tour
+trolls band together
+turbo
+teen titans go to the movies
+the tigger movie
+transformers one
+tinker bell
+teenage mutant ninja turtles mutant mayhem
+tom and jerry the movie
+thumbelina
+the tale of despereaux
+tim burtons the nightmare before christmas
+tintin
+tmnt
+the transformers the movie
+the twits
+tarzan 2
+that christmas
+thelma the unicorn
+the three musketeers
+--- 30
+tim burtons corpse bride
+the tigers apprentice
+tinker bell and the lost treasure
+tinker bell and the great fairy rescue
+teachers pet
+totally spies the movie
+tom and jerry forbidden compass
+the tiger who came to tea
+tad the lost explorer
+
+[lure]
+# The two box-office flops every film fan remembers fondly.
+treasure planet
+titan ae
+
+[deep]
+
+[gem]
+# A French cycling caper, three strangers and a baby in Tokyo, a film thirty years in the making, a moon princess,
+# Ghibli's dragons, Tokyo street kids, Don Bluth's gentle troll and Donald Duck's trip to Latin America.
+the triplets of belleville
+tokyo godfathers
+the thief and the cobbler
+the tale of the princess kaguya
+tales from earthsea
+tekkonkinkreet
+troll in central park
+the three caballeros
+
+[add]
+
+[drop]
+# Through the filter only on a subtitle or nickname: the film's own title starts with another letter.
+# The Princess and the Frog, DuckTales the Movie, Mickey's Twice Upon a Christmas, Hotel Transylvania: Transformania
+the princess and the frog
+ducktales the movie
+mickeys twice upon a christmas
+hotel transylvania transformania
+# An American Tail 3, The Land Before Time III, Evangelion 3.0+1.0, My Hero Academia: Two Heroes, The Secret of NIMH 2
+an american tail the treasure of manhattan island
+land before time 3
+evangelion 3.0+1.0
+my hero academia two heroes
+secret of nimh 2

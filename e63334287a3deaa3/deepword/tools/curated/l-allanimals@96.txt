@@ -1,0 +1,50 @@
+prompt: 96 | Name an animal that starts with O
+# List "allanimals", filter ^o. A line must pass the filter as it is written ("orca", "oxen"). This prompt's own lines come
+# before the list's, and the list file (l-allanimals.txt) explains the lures.
+
+[said]
+# Owl and octopus, then the ostrich and the otter. Okapi is the list's lure, but under O it is one of the
+# first clever picks, so it is ranked here in the 30-point places.
+owl
+octopus
+ostrich
+--- 3
+otter
+orangutan
+orca
+ox
+opossum
+oyster
+okapi
+--- 10
+ocelot
+osprey
+oriole
+oryx
+orb weaver
+oystercatcher
+old english sheepdog
+olive baboon
+ocean sunfish
+orange roughy
+ovenbird
+oscar
+olive ridley
+ornate box turtle
+oriental fire bellied toad
+orchid mantis
+oyster toadfish
+olive python
+oriental rat snake
+
+[gem]
+# The blind white cave salamander, the bird that rides on buffalo, the cave bird that finds its way by echo,
+# the ribbon-like "sea serpent" fish, the wild ass of Asia, the round moonfish, the small African antelope and
+# the raccoon cousin nobody had named until 2013.
+oxpecker
+oilbird
+oarfish
+onager
+opah
+oribi
+olinguito

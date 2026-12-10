@@ -1,0 +1,36 @@
+prompt: 66 | Name a bird that can't fly
+# List "flightless", no filter. The strict wording: a bird here must not be able to fly at all.
+
+[said]
+
+[lure]
+
+[deep]
+
+[gem]
+
+[add]
+
+[drop]
+# The weak fliers that l-flightless@697.txt lets in for "barely ever does": each of them can fly.
+roadrunner
+peacock
+pheasant
+tinamou
+kokako
+lyrebird
+seriema
+mesite
+malleefowl
+brush turkey
+trumpeter
+noisy scrubbird
+tapaculo
+kori bustard
+pukeko
+hoatzin
+saddleback
+new zealand rock wren
+reunion ibis
+# Guineafowl roost in trees and fly up to them every night: fine for 697, wrong here.
+guinea fowl

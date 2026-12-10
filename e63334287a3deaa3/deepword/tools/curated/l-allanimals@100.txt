@@ -1,0 +1,82 @@
+prompt: 100 | Name an animal that starts with T
+# List "allanimals", filter ^t. A line must pass the filter as it is written ("tomcat", which the list keeps as a
+# spelling of cat). This prompt's own lines come before the list's.
+
+[said]
+# Tiger is almost everyone's T. Then the turtle and the turkey, and the rest of the zoo and the pond.
+tiger
+turtle
+turkey
+--- 3
+toucan
+tortoise
+tarantula
+toad
+tuna
+tapir
+tasmanian devil
+--- 10
+trout
+tadpole
+termite
+t rex
+tick
+tree frog
+tiger shark
+triceratops
+tern
+thrush
+tamarin
+tarsier
+tilapia
+tuatara
+tomcat
+tree kangaroo
+thoroughbred
+terrier
+thorny devil
+tsetse fly
+--- 30
+thylacine
+titanoboa
+tigon
+taipan
+tiger snake
+tegu
+tokay gecko
+tawny owl
+tawny frogmouth
+turkey vulture
+three toed sloth
+two toed sloth
+tiger beetle
+tiger moth
+trapdoor spider
+timber wolf
+thomsons gazelle
+tortoiseshell butterfly
+tit
+turtle dove
+turbot
+terrapin
+triggerfish
+tang
+tench
+tropicbird
+tree snake
+tree sparrow
+tufted puffin
+tufted duck
+
+[gem]
+# The tree anteater with a dark vest, the shaggy goat-antelope of the eastern Himalayas, the wild mountain goat
+# of the same hills, the spotted cat-sized marsupial hunter, the shy South American ground bird with glossy eggs,
+# the New Zealand bird that came back from "extinct", the tiny eight-legged water bear, and the African forest
+# bird with crimson wings.
+tamandua
+takin
+tahr
+tiger quoll
+tinamou
+takahe
+turaco

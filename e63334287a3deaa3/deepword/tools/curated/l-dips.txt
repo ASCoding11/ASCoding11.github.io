@@ -1,0 +1,377 @@
+list: dips
+# Curated answers for the list "dips" (bank file l-dips.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   523 | Name a dip or spread
+# Then: node tools/curate.js check dips
+
+[said]
+# Party dips and the breakfast table first.
+hummus
+salsa
+guacamole
+--- 3
+peanut butter
+ranch
+queso
+butter
+nutella
+cream cheese
+french onion dip
+--- 10
+sour cream
+spinach dip
+jam
+ketchup
+mayonnaise
+honey
+bean dip
+tzatziki
+buffalo chicken dip
+seven layer dip
+bbq sauce
+honey mustard
+marmite
+pico de gallo
+margarine
+nacho dip
+cheese sauce
+almond butter
+marshmallow fluff
+caramel dip
+--- 30
+# Past here an answer scores 70: dips and spreads people know, just not the first ones named.
+crab dip
+taco dip
+fruit dip
+blue cheese dip
+chocolate sauce
+marmalade
+sweet chili sauce
+sweet and sour sauce
+soy sauce
+hot sauce
+avocado dip
+cheese ball
+pimento cheese
+garlic butter
+marinara
+gravy
+tartar sauce
+chili con queso
+jalapeno popper dip
+smoked salmon dip
+shrimp dip
+clam dip
+dill dip
+crudite dip
+pizza dip
+elote dip
+million dollar dip
+cheese spread
+peanut sauce
+lemon curd
+apple butter
+clotted cream
+fig jam
+mango chutney
+curry sauce
+mint sauce
+cranberry sauce
+apple sauce
+horseradish
+salad cream
+sriracha mayo
+remoulade
+tuna dip
+egg mayo
+white bean dip
+olive oil
+ricotta
+boursin
+brie
+labneh
+toum
+sambal
+hoisin
+wasabi
+date syrup
+piccalilli
+doritos dip
+brown sauce
+condensed milk
+dulce de leche spread
+cookie dough dip
+pumpkin butter
+beetroot dip
+edamame dip
+eggplant dip
+carrot dip
+lentil dip
+pimento dip
+reuben dip
+pub cheese
+fish paste
+sandwich spread
+ghee
+coconut oil
+mascarpone
+goat cheese spread
+dripping
+
+[lure]
+# The "clever" picks lots of people reach for.
+baba ganoush
+tapenade
+taramasalata
+pesto
+biscoff spread
+fondue
+tahini
+pate
+
+[gem]
+# Real, findable, and fun to think of.
+Gentleman's relish
+Benedictine spread
+muhammara
+Guasacaca
+obatzda
+kaya
+ajvar
+Huancaina sauce
+
+[add]
+# ---- more spellings for answers the list already has
+hummus|sabra|hommus|humous|chickpea dip|garlic hummus|roasted red pepper hummus|red pepper hummus|lemon hummus|plain hummus|houmus
+guacamole|guacomole|guacamolé|guacamol|guac dip
+salsa|salsa dip|tomato salsa|chunky salsa|medium salsa|mild salsa|hot salsa|tostitos chunky salsa|picante sauce|pace picante|restaurant salsa|salsa fresca
+peanut butter|pb|skippy|jif|crunchy peanut butter|smooth peanut butter|creamy peanut butter|peanutbutter|peanut paste
+ranch|ranch dressing|hidden valley|hidden valley ranch|buttermilk ranch|ranch dipping sauce
+queso|rotel dip|rotel|velveeta dip|velveeta|queso blanco|white queso|queso dip velveeta|cheese dip queso
+butter|salted butter|unsalted butter|lurpak|kerrygold|whipped butter|irish butter|cultured butter|beurre
+nutella|chocolate hazelnut spread|nutella spread|hazelnut chocolate spread
+cream cheese|philly|cream cheese spread|chive cream cheese|veggie cream cheese
+french onion dip|caramelized onion dip|heluva good|deans dip|dean's french onion dip|lipton onion dip|onion soup dip|french onion
+sour cream|soured cream|creme fraiche|crème fraîche
+spinach dip|knorr spinach dip|hot spinach dip|spinach artichoke|creamy spinach dip
+jam|jelly spread|smuckers|smucker's|preserves|fruit preserves|jam spread|conserve
+ketchup|catsup|heinz ketchup|heinz
+mayonnaise|mayonaise|hellmanns|hellmann's|dukes|duke's|kewpie|kewpie mayo|miracle whip
+honey|creamed honey|whipped honey|raw honey|hot honey|honeycomb
+bean dip|frijoles|frito bean dip|pinto bean dip|refried beans
+buffalo chicken dip|frank's dip|wing dip|chicken wing dip
+seven layer dip|five layer dip|mexican layer dip|taco layer dip
+bbq sauce|honey bbq|bbq|sweet baby rays|kc masterpiece|smoky bbq
+honey mustard|yellow mustard|dijon|dijon mustard|english mustard|wholegrain mustard|hot mustard|chinese hot mustard|spicy brown mustard
+pico de gallo|pico|salsa cruda
+cheese sauce|nacho cheese sauce|cheez whiz|cheese whiz|easy cheese|spray cheese
+almond butter|peanut free butter|pecan butter|walnut butter|macadamia butter|hazelnut butter
+caramel dip|apple dip|caramel apple dip|salted caramel
+marshmallow fluff|fluffernutter|marshmallow dip|marshmallow cream
+taco dip|layered taco dip|cold taco dip
+fruit dip|cream cheese fruit dip|marshmallow fruit dip|cheesecake dip|yogurt fruit dip
+blue cheese dip|bleu cheese|bleu cheese dip|blue cheese dressing
+chocolate sauce|hot fudge|chocolate ganache|chocolate syrup
+sweet and sour sauce|polynesian sauce|sweet and sour dip
+hot sauce|franks red hot|frank's red hot|cholula|valentina|louisiana hot sauce|wing sauce|mild sauce
+avocado dip|avocado crema|avocado salsa
+cheese ball|cheese log|pineapple cheese ball
+pimento cheese|pimiento spread|pimento cheese spread|palmetto cheese
+garlic butter|compound butter|parsley butter|cowboy butter|garlic parmesan
+marinara|marinara dip|dipping marinara|arrabbiata
+tartar sauce|tartare|tartar
+chili con queso|queso fundido|choriqueso|chili cheese dip|chili dip
+remoulade|fry sauce|zax sauce|raising canes sauce|cane's sauce|big mac sauce|boom boom sauce|mumbo sauce|comeback dip
+cranberry sauce|cranberry relish|cranberry jelly
+apple sauce|apple puree|mott's
+horseradish|horseradish dip|horsey sauce|arby's horsey sauce
+mint sauce|mint chutney dip|cucumber raita|raitha
+sriracha mayo|eel sauce|unagi sauce|kewpie sriracha|yum yum
+toum|allioli|ali oli|garlic aioli|lebanese garlic sauce
+sambal|lao gan ma|chili crunch|chilli crisp|sambal terasi
+hoisin|hoisin dip|peking duck sauce
+soy sauce|tamari|soya sauce|teriyaki|teriyaki sauce|kecap manis|sweet soy sauce|soy dipping sauce
+peanut sauce|satay dip|thai peanut sauce
+lemon curd|passion fruit curd|lime curd|orange curd
+mango chutney|chutney dip|pineapple chutney
+apple butter|apple spread
+biscoff spread|lotus spread|lotus biscoff spread|speculoos|biscoff cookie butter
+pesto|basil pesto|pesto dip|red pesto|sun dried tomato pesto|pesto rosso|pesto genovese
+tapenade|olive spread|black olive tapenade|green olive tapenade|olivada
+baba ganoush|baba ghanouj|baba ghannouj|eggplant hummus|smoky eggplant dip
+taramasalata|taramosalata|cod roe dip|fish roe dip|tarama dip
+pate|pâté|duck pate|pate de campagne|mushroom pate|terrine
+fondue|swiss fondue|chocolate fondue dip
+crab dip|crab rangoon dip|crab cheese dip|maryland crab dip
+smoked salmon dip|smoked trout dip|smoked fish spread|lox spread|salmon spread
+marmite|bovril|promite|vegemite spread|marmite spread
+piccalilli|branston|pickle relish|hot dog relish|sweet relish|dill relish
+olive oil|bread dipping oil|herb dipping oil|balsamic and oil
+tahini|sesame tahini|tahini dip
+mascarpone|mascarpone cream
+ricotta|whipped ricotta dip|ricotta spread
+labneh|labneh dip|labni|lebneh
+clotted cream|devon cream|devonshire cream|cornish clotted cream
+gravy|gravy dip|chip shop gravy
+curry sauce|katsu sauce|katsu curry sauce
+sweet chili sauce|thai sweet chili|mae ploy
+salad cream|heinz salad cream
+fish paste|anchovy paste|shrimp paste|crab paste
+dulce de leche spread|dulce de leche dip|cajeta dip
+muhammara|walnut pepper dip|red pepper walnut dip|muhammara spread
+tirokafteri|spicy feta dip|feta pepper dip
+peanut sauce|bumbu kacang|satay peanut dip
+kaya|serikaya|srikaya
+marmalade|lime marmalade|lemon marmalade|grapefruit marmalade
+Ajika|adjika|ajika dip
+Tentsuyu|tempura dipping sauce
+pizza dip|pizza sauce dip|pizza dipping sauce
+# ---- dips and spreads the list was missing
+Cottage cheese|cottage cheese dip|whipped cottage cheese|cottage cheese spread
+Greek yogurt dip|yogurt dill dip|greek yoghurt dip|lemon yogurt dip
+Green goddess dip|green goddess
+Avocado ranch|avocado ranch dip
+Chipotle dip|chipotle ranch|chipotle sauce|creamy chipotle dip
+Cheeseburger dip|bacon cheeseburger dip
+Bacon dip|bacon ranch dip|blt dip|bacon cheddar dip
+Hot corn dip|mexican corn dip|fiesta corn dip|corn and cheese dip
+Sausage dip|sausage cheese dip|sausage queso|rotel sausage dip
+Lobster dip|lobster spread
+Ham salad|ham spread|deviled ham|underwood deviled ham|ham salad spread
+Chicken salad spread|chicken spread|chicken salad dip
+Pineapple cream cheese|pineapple cheese spread
+Vidalia onion dip|sweet onion dip|hot onion dip|swiss onion dip
+Pepperoni pizza dip|pizza fondue
+Cannoli dip|cannoli cream dip
+S'mores dip|smores dip|smore dip
+Brownie batter dip|brownie dip
+Funfetti dip|cake batter dip|birthday cake dip
+Oreo dip|cookies and cream dip
+Key lime pie dip|key lime dip
+Strawberry cream cheese|strawberry cream cheese spread|strawberry dip
+Peanut butter fruit dip|peanut butter yogurt dip
+Cocktail sauce|shrimp cocktail sauce|seafood cocktail sauce
+Thousand island dip|thousand island
+Honey butter|cinnamon butter|cinnamon honey butter|texas roadhouse butter
+Maple butter|maple cream|maple spread
+Pistachio cream|pistachio spread|crema di pistacchio|pistachio butter
+White chocolate spread|white chocolate hazelnut spread
+Ovomaltine spread|ovomaltine crunchy cream|ovaltine spread
+Chocolate peanut butter|chocolate peanut butter spread|peanut butter and co dark chocolate dreams
+Goober grape spread|goober grape|pb and j spread
+Coconut chutney|thengai chutney|nariyal chutney
+Onion chutney dip|onion relish
+Chamoy|chamoy sauce|chamoy dip
+Salsa macha|salsa de chile de arbol macha
+Mojo|mojo sauce|mojo de ajo|garlic mojo
+Mojo picon|mojo rojo|mojo verde|canarian mojo
+Chimichurri|chimichurri sauce|chimi
+Pebre|pebre sauce|chilean pebre
+Aji sauce|aji verde|green peruvian sauce|aji amarillo sauce|peruvian green sauce
+Ocopa|ocopa sauce
+Hogao|hogao sauce|colombian hogao
+Romesco|romesco sauce|romesco dip
+Rouille|rouille sauce
+Anchoiade|anchovy dip|anchovy spread
+Brandade|brandade de morue|salt cod spread
+Potted shrimp|potted shrimps|morecambe bay potted shrimps
+Potted meat|potted beef|beef paste
+Chopped liver|chopped chicken liver
+Teewurst|mettwurst spread|tea sausage spread
+Urnebes|urnebes salata|serbian cheese spread
+Pindjur|pinjur|pindzur
+Kashk e bademjan|kashke bademjan|persian eggplant dip
+Borani|borani esfenaj|spinach yogurt dip|borani banjan
+Zaalouk|zaalouk dip|moroccan eggplant dip
+Jaew|lao chili dip|jeow|jeow som|jaew mak len
+Nam prik ong|nam phrik ong|northern thai pork dip
+Nam jim jaew|jim jaew|thai tamarind dip
+Tonkatsu sauce|katsu dipping sauce|bulldog sauce
+Goma dare|sesame dipping sauce|japanese sesame sauce
+Ponzu|ponzu dipping sauce|yuzu ponzu
+XO sauce|xo dipping sauce
+Chinese chili oil dip|hong you|red oil dip
+Black vinegar dip|chinkiang dipping sauce|dumpling vinegar
+Sweet bean sauce|tianmianjiang|plum dipping sauce
+Doenjang dip|ssamjang dip|korean bean paste dip
+Kecap dip|sambal kecap
+Sambal matah|balinese sambal
+Nuoc mam gung|ginger fish sauce
+Mam nem|vietnamese anchovy dip
+Hoisin peanut sauce|vietnamese peanut sauce|nuoc leo
+Tamarind dip|imli chutney|saunth chutney|sweet tamarind chutney
+Coriander yogurt dip|dahi chutney
+Dhaniya chutney|cilantro chutney
+Garlic chutney|lehsun chutney|garlic chili chutney
+Chutney spread|sandwich chutney
+Lyutika|bulgarian lyutika
+Kyopolou|kyopoolu|bulgarian eggplant spread
+Snezhanka|bulgarian cucumber yogurt dip|milk salad
+Ikra|eggplant caviar|baklazhannaya ikra|squash caviar|kabachkovaya ikra
+Forshmak|herring spread|jewish herring spread
+Egg and onion|egg and onion spread|eier mit zwiebel
+Hummus bil lahme|meat hummus|hummus with meat
+Whipped tahini|tahini whip
+Garlic confit|confit garlic spread
+Herbed goat cheese|herb chevre|goat cheese dip
+Cheddar spread|port wine cheese|port wine cheese spread|wine cheese spread
+Beer cheese spread|beer cheese|beer cheese dip|kentucky beer cheese|snappy cheese|beer dip
+Olive cream cheese|olive nut spread
+Chicken liver mousse|duck liver mousse|foie gras mousse
+Smoked mackerel pate|mackerel pate|kipper pate
+Sardine spread|sardine pate|sardine dip
+Tuna pate|tuna rillettes
+Mushroom spread|mushroom dip|duxelles spread
+Roasted garlic dip|roasted garlic spread
+Sun dried tomato spread|sun dried tomato dip
+Artichoke spread|artichoke tapenade
+Black bean hummus|black bean spread
+Alfredo dip|alfredo sauce|garlic alfredo dip
+Queso flameado|queso flambeado
+Frijoles charros dip|charro bean dip
+Mango salsa dip|fruit salsa|peach salsa|pineapple salsa
+Salsa verde dip|tomatillo salsa|green salsa
+Habanero salsa|habanero dip
+Roasted tomato salsa|fire roasted salsa
+Black bean salsa|black bean and corn salsa
+Hot crab rangoon dip|rangoon dip
+Spicy tuna dip|tuna tartare dip
+Hot pepper jelly|pepper jelly cream cheese
+Bacon jam spread|bacon onion jam
+Tomato chutney spread|tomato relish spread
+Caramelized onion jam|onion confit
+Lemon butter|lemon herb butter
+Truffle butter|truffle spread|truffle mayo
+Miso butter|miso spread
+Kimchi dip|kimchi cream cheese dip
+Fig and goat cheese spread|fig spread
+Quince jelly|quince jam
+Rose petal jam|gulkand
+Chestnut cream|creme de marrons|crème de marrons
+Lingonberry jam|lingonberry sauce
+Cloudberry jam|cloudberry spread
+Elderflower jelly|elderberry jam
+Rhubarb jam|rhubarb compote
+Hazelnut praline spread|praline paste
+Almond paste|marzipan spread
+Cashew spread|cashew cream
+Sunflower seed spread|sunflower seed butter spread
+Pumpkin seed butter|pepita butter
+Sesame halva spread|halawa spread
+Apricot spread|apricot butter
+Pear butter|pear spread
+Coconut butter spread|coconut manna
+Vegan butter|plant butter|oat spread
+Nut cheese|cashew cheese|vegan cheese spread
+Vegan queso|cashew queso
+Tofu dip|silken tofu dip|tofu spread
+Pea guacamole|pea and mint dip
+Zucchini dip|courgette dip
+Gentleman's relish|patum peperium|gentlemans relish|anchovy relish
+Benedictine spread|benedictine|benedictine dip|cucumber cream cheese spread|kentucky cucumber spread
+Guasacaca|guasacaca sauce|venezuelan avocado sauce
+Huancaina sauce|papa a la huancaina sauce|huancaina|salsa huancaina
+
+[drop]
+# Not a dip or spread by itself.
+Paste

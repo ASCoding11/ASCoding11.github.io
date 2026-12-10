@@ -1,0 +1,844 @@
+list: stripes
+# Curated answers for the list "stripes" (bank file l-stripes.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   60 | Name an animal with stripes
+# Then: node tools/curate.js check stripes
+#
+# What counts: an animal with clear stripes, bands or bars somewhere on it (body, tail, legs, face or wings), or
+# whose young are striped (tapir calf, boar piglet, emu chick). A ringed tail counts, as it does for the raccoon.
+# Left out on purpose: spotted and blotched animals (leopard, giraffe, spotted hyena by that name, leopard frog),
+# belted ones with one broad band (panda, belted cow, saddleback pig), and armoured "bands" (armadillo).
+# Kinds of one animal are spellings of it (Bengal tiger, Grevy's zebra), not answers of their own.
+
+[said]
+# A class of students with 30 seconds: the two everyone says, then the bee.
+tiger
+zebra
+bee
+--- 3
+skunk
+raccoon
+clownfish
+chipmunk
+wasp
+tabby cat
+lemur
+--- 10
+# The second wave: stinging insects, the snakes, the fish people know from tanks and films.
+badger
+hornet
+yellow jacket
+caterpillar
+coral snake
+angelfish
+tiger shark
+garter snake
+striped hyena
+zebrafish
+lionfish
+red panda
+striped bass
+king snake
+monarch caterpillar
+kudu
+zebra shark
+sea krait
+liger
+milk snake
+--- 30
+# Past here an answer scores 70: real striped animals plenty of people know, but few say first.
+striped skunk
+banded sea krait
+perch
+mackerel
+pike
+wildebeest
+malayan tapir baby
+wild boar piglet
+butterflyfish
+zebra finch
+tiger salamander
+zebra mussel
+hoverfly
+tiger mosquito
+monarch butterfly
+tiger swallowtail
+poison dart frog
+five lined skink
+potato beetle
+cucumber beetle
+banded mongoose
+civet
+genet
+coati
+ringtail
+tiger barb
+neon tetra
+moorish idol
+pilot fish
+sergeant major fish
+bumblebee goby
+zebra spider
+striped dolphin
+tenrec
+tiger beetle
+barred owl
+blue jay
+downy woodpecker
+timber rattlesnake
+copperhead
+painted turtle
+red eared slider
+nyala
+eland
+thomsons gazelle
+donkey
+grove snail
+golden ringed dragonfly
+tiger moth
+tiger snake
+tigon
+wildcat
+brindle dog
+zebra swallowtail
+zebra longwing
+convict cichlid
+tiger prawn
+budgerigar
+# Everyday animals whose stripes people forget: common enough that they are not deep.
+wild turkey
+rock pigeon
+cockroach
+grasshopper
+house fly
+iguana
+chameleon
+seahorse
+barracuda
+swallowtail
+rainbow trout
+marlin
+cuttlefish
+locust
+horse fly
+millipede
+wolf spider
+sugar glider
+wolverine
+anteater
+springbok
+oryx
+kestrel
+cuckoo
+snowy owl
+loon
+peregrine falcon
+largemouth bass
+bluegill
+
+[lure]
+# The "nobody will think of this" picks that lots of players reach for: the forest giraffe with zebra legs, the
+# lost striped animals, the zebra crosses and the two striped antelopes from every zoo.
+okapi
+thylacine
+quagga
+zorse
+zonkey
+numbat
+bongo
+bongo antelope
+
+[gem]
+# Real, findable, and a small joy to think of.
+# A small striped hyena that eats termites.
+aardwolf
+# Its shell has tiger stripes.
+nautilus
+# A rare cheetah whose spots run together into stripes down its back.
+king cheetah
+# A small forest antelope with a dozen zebra bars across its back.
+zebra duiker
+# A South African catshark in striped pyjamas.
+pyjama shark
+mimic octopus
+# The black-brown-black banded caterpillar said to forecast the winter.
+woolly bear caterpillar
+# An Arctic seal, dark with four pale ribbons.
+ribbon seal
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+tiger|bengal tiger|siberian tiger|amur tiger|sumatran tiger|white tiger|malayan tiger|indochinese tiger|south china tiger|royal bengal tiger|tigress|tiger cub|golden tiger|indian tiger
+zebra|plains zebra|grevys zebra|mountain zebra|burchells zebra|grants zebra|common zebra|imperial zebra|cape mountain zebra|hartmanns zebra|chapmans zebra|zebra foal|baby zebra
+bee|honeybee|honey bee|bumble bee|worker bee|queen bee|killer bee|africanized bee|western honey bee|buff tailed bumblebee
+skunk|hog nosed skunk|hooded skunk|skunk kit
+raccoon|common raccoon|northern raccoon|crab eating raccoon
+clownfish|nemo|clown anemonefish|ocellaris clownfish|percula clownfish|false clownfish|orange clownfish|maroon clownfish|clarks anemonefish|clarkii clownfish|saddleback clownfish|pink skunk clownfish|skunk clownfish|sebae clownfish|anemone fish
+chipmunk|eastern chipmunk|siberian chipmunk|least chipmunk|western chipmunk|yellow pine chipmunk|chipmonk squirrel
+wasp|paper wasp|common wasp|european wasp|german wasp|european paper wasp
+tabby cat|cat|striped cat|tabby kitten|mackerel tabby|tiger cat|house cat|domestic cat|orange tabby|orange cat|ginger cat|grey tabby|gray tabby|toyger|classic tabby|kitty
+lemur|ringtail lemur|ring tail lemur|ringtailed lemur|ring tailed lemurs
+badger|european badger|american badger|eurasian badger|badger cub
+hornet|european hornet|asian giant hornet|murder hornet|giant hornet|bald faced hornet|oriental hornet|japanese hornet|asian hornet|yellow legged hornet
+yellow jacket|yellowjacket|yellow jacket wasp|yellowjacket wasp|eastern yellowjacket|german yellowjacket
+coral snake|eastern coral snake|coralsnake|texas coral snake|harlequin coral snake|arizona coral snake
+garter snake|gartersnake|garter|ribbon snake|common garter snake|eastern garter snake|eastern ribbon snake|san francisco garter snake|ribbonsnake
+king snake|kingsnake|california kingsnake|california king snake|scarlet kingsnake|scarlet king snake|banded kingsnake|mountain kingsnake|california mountain kingsnake
+zebrafish|zebra fish|zebra danio|striped danio
+striped bass|striper|striped sea bass|atlantic striped bass
+striped hyena|hyena|hyaena|striped hyaena
+lionfish|lion fish|red lionfish|zebra lionfish|turkeyfish|zebra turkeyfish|dwarf lionfish|volitans lionfish|common lionfish
+angelfish|angel fish|emperor angelfish|freshwater angelfish|regal angelfish|royal angelfish|french angelfish|six banded angelfish|blue ring angelfish|zebra angelfish|altum angelfish|imperial angelfish|koran angelfish
+butterflyfish|butterfly fish|copperband butterflyfish|banded butterflyfish|threadfin butterflyfish|copperband|vagabond butterflyfish|lined butterflyfish|pyramid butterflyfish|striped butterflyfish
+sergeant major fish|sergeant major damselfish|scissortail sergeant|indo pacific sergeant|sergeant fish|sergeant|five banded damselfish
+tiger shark|tigershark|tiger sharks
+zebra shark|zebra shark pup
+kudu|greater kudu|lesser kudu|koodoo
+okapi|forest giraffe|zebra giraffe
+numbat|banded anteater|walpurti
+zorse|zebroid|hebra|zebra mule|zebrule|zebra horse|golden zebra
+thylacine|tasmanian wolf|tassie tiger|tasmanian tiger wolf
+civet|african civet|civet cat|banded palm civet|banded civet|malayan civet|large indian civet
+genet|common genet|genet cat|small spotted genet|cape genet
+banded mongoose|striped mongoose|zebra mongoose
+monarch caterpillar|monarch butterfly caterpillar|monarch larva|milkweed caterpillar|queen caterpillar
+cucumber beetle|striped cucumber beetle|western striped cucumber beetle
+potato beetle|colorado potato beetle|colorado beetle|potato bug|ten lined potato beetle|three lined potato beetle|false potato beetle|ten striped spearman
+striped dolphin|blue white dolphin|euphrosyne dolphin
+banded sea krait|yellow lipped sea krait|banded sea snake|colubrine sea krait|ringed sea snake
+sea krait|sea snake|blue banded sea snake|blue lipped sea krait|black banded sea krait|annulated sea snake
+bumblebee goby|bumble bee goby|golden banded goby
+zebra spider|zebra jumping spider|zebra jumper|zebra back spider
+cinnamon bittern|chestnut bittern
+wildebeest|blue wildebeest|brindled gnu|brindled wildebeest
+bongo antelope|mountain bongo|eastern bongo|lowland bongo|western bongo
+tenrec|streaked tenrec|lowland streaked tenrec|striped tenrec|highland streaked tenrec
+malayan tapir baby|baby tapir|tapir calf|tapir baby|baby malayan tapir|malayan tapir|malayan tapir calf|brazilian tapir calf
+wild boar piglet|boar piglet|baby boar|wild piglet|baby wild boar|wild boar|wild pig|boarlet|wild hog piglet
+mackerel|atlantic mackerel|common mackerel|chub mackerel|pacific mackerel|atka mackerel|frigate mackerel
+perch|yellow perch|european perch|river perch|redfin perch
+pike|northern pike|jackfish
+tiger beetle|six spotted tiger beetle
+zebra finch|zebra finches|chestnut eared finch
+striped skunk|common skunk
+
+# ---- mammals: cats, hybrids and the horse family
+Zonkey|zedonk|zebra donkey|zeedonk|zebrass|zebonkey|zebadonk
+Liger|lion tiger hybrid|lion tiger
+Tigon|tiglon|tigron
+King cheetah
+Wildcat|european wildcat|african wildcat|scottish wildcat|wild cat|highland tiger
+Donkey|burro
+African wild donkey|somali wild donkey|wild donkey
+Przewalski's horse|mongolian wild horse|takhi|przewalski horse
+Fjord horse|norwegian fjord horse|fjord pony|fjord
+Dun horse|zebra dun|grulla|grullo|kiger mustang|sorraia|konik|red dun|brindle horse
+# ---- mammals: the hyena, weasel, civet and raccoon families
+Aardwolf|ardwolf|aard wolf|maanhaar jackal
+Red panda|lesser panda|red cat bear|fire fox
+Coati|coatimundi|coati mundi|ring tailed coati|white nosed coati|south american coati
+Ringtail|ringtail cat|ring tailed cat|cacomistle|miners cat
+Hog badger|greater hog badger
+Wolverine|skunk bear|glutton|carcajou
+Striped polecat|zorilla|zorille|african polecat|zoril|cape polecat
+African striped weasel|striped weasel
+Grison|greater grison|lesser grison
+Banded linsang|linsang|spotted linsang
+Narrow-striped mongoose|bokiboky|malagasy narrow striped mongoose|narrow striped boky
+Broad-striped mongoose|broad striped malagasy mongoose|broad striped vontsira
+Ring-tailed vontsira|ring tailed mongoose|ringtailed mongoose
+Stripe-necked mongoose|striped necked mongoose
+Ribbon seal|banded seal
+# ---- mammals: antelopes and other hoofed animals
+Zebra duiker|banded duiker|striped back duiker|zebra antelope
+Nyala|lowland nyala|mountain nyala
+Sitatunga|marshbuck
+Bushbuck|harnessed bushbuck|cape bushbuck|harnessed antelope
+Eland|common eland|giant eland|lord derby eland|derby eland
+Thomson's gazelle|tommie|thompsons gazelle|gazelle|tommy
+Springbok|springbuck
+Gemsbok|oryx|gemsbuck|beisa oryx|south african oryx
+Water chevrotain|chevrotain|mouse deer|fanged deer
+Red river hog|bush pig|red river pig|red river hog piglet
+Brindle cattle|brindle cow|brindled cow|brindle bull|tiger striped cow
+Toggenburg goat|toggenburg|british alpine goat|grisons striped goat|striped goat|swiss striped goat
+Badger Face sheep|badger face welsh mountain sheep|torddu|torwen|badger faced sheep|badgerface sheep
+# ---- mammals: rodents, rabbits and other small ones
+Thirteen-lined ground squirrel|13 lined ground squirrel|striped gopher|striped ground squirrel|thirteen striped ground squirrel|leopard ground squirrel|squinney
+Golden-mantled ground squirrel|copperhead squirrel
+Palm squirrel|indian palm squirrel|three striped palm squirrel|five striped palm squirrel|striped squirrel|northern palm squirrel
+Antelope squirrel|white tailed antelope squirrel|harris antelope squirrel|antelope ground squirrel
+Himalayan striped squirrel|asiatic striped squirrel|swinhoes striped squirrel|maritime striped squirrel|burmese striped squirrel
+Striped grass mouse|four striped grass mouse|zebra mouse|striped mouse|barbary striped grass mouse
+Striped field mouse
+Chinese striped hamster|striped hamster|chinese hamster|striped dwarf hamster
+Winter white dwarf hamster|djungarian hamster|russian dwarf hamster|campbells dwarf hamster|dwarf hamster|siberian hamster
+Sumatran striped rabbit|striped rabbit|annamite striped rabbit
+Harlequin rabbit|japanese rabbit|magpie rabbit
+Giant anteater|ant bear|anteater
+Pied bat|badger bat|panda bat
+Night monkey|owl monkey|three striped night monkey|douroucouli
+# ---- mammals: marsupials
+Sugar glider|sugarglider|squirrel glider
+Striped possum|common striped possum
+Eastern barred bandicoot|barred bandicoot|western barred bandicoot|striped bandicoot
+Banded hare-wallaby|munning
+Bridled nail-tail wallaby|bridled nailtail wallaby|bridled wallaby|flashjack
+Yellow-footed rock-wallaby|ring tailed rock wallaby
+Stripe-faced dunnart|striped faced dunnart
+# ---- pets with a striped coat
+Brindle dog|brindle|brindled dog|brindle boxer|brindle greyhound|brindle great dane|brindle pit bull|brindle bulldog|tiger striped dog
+# ---- extinct
+Sinosauropteryx
+
+# ---- birds
+Zebra dove|barred ground dove|peaceful dove
+Barred owl|northern barred owl|hoot owl
+Striped owl
+Budgerigar|budgie|parakeet|shell parakeet|budgerygah|zebra parakeet
+Barred parakeet|lineolated parakeet|linnie|catherine parakeet
+Tiger parrot|brehms tiger parrot|painted tiger parrot
+Barred Rock chicken|barred rock|plymouth rock|barred plymouth rock|plymouth rock chicken|dominique|dominique chicken|dominicker|cuckoo marans|barred chicken|striped chicken
+Hoopoe|eurasian hoopoe|hoopoo
+Black-and-white warbler
+Killdeer|kildeer|killdeer plover
+Blue jay|bluejay
+Downy woodpecker|hairy woodpecker|woodpecker
+Red-bellied woodpecker|zebra woodpecker|zebra backed woodpecker
+Ladder-backed woodpecker|gila woodpecker|golden fronted woodpecker
+Northern flicker|flicker|yellow shafted flicker
+Chukar|chukar partridge|red legged partridge
+Emu chick|baby emu|emu baby
+Cassowary chick|baby cassowary
+Grebe chick|great crested grebe chick|baby grebe|grebeling
+Chinstrap penguin|chinstrap|chin strap penguin
+African penguin|jackass penguin|magellanic penguin|humboldt penguin|galapagos penguin|banded penguin|black footed penguin
+Bar-headed goose
+Tiger heron|bare throated tiger heron|rufescent tiger heron|tiger bittern
+Bittern|american bittern|eurasian bittern|great bittern|least bittern
+Sparrowhawk|eurasian sparrowhawk|sparrow hawk
+Cooper's hawk|sharp shinned hawk
+Goshawk|northern goshawk
+Peregrine falcon|peregrine
+Kestrel|american kestrel|common kestrel
+Cuckoo|common cuckoo
+Snowy owl|snow owl
+White-crowned sparrow|white throated sparrow|golden crowned sparrow
+Song sparrow
+Goldcrest|golden crowned kinglet|firecrest
+Zebra waxbill|orange breasted waxbill|gold breasted waxbill
+Double-barred finch|owl finch|bicheno finch
+Barred antshrike
+Wild turkey|turkey|tom turkey
+Lady Amherst's pheasant|lady amherst pheasant
+Golden pheasant|chinese pheasant
+Vulturine guineafowl|vulturine guinea fowl
+Banded kingfisher|striped kingfisher
+Snipe|common snipe|wilsons snipe
+Woodcock|american woodcock|timberdoodle|eurasian woodcock
+Loon|common loon|arctic loon|black throated diver|pacific loon|great northern diver
+Rock pigeon|pigeon|rock dove|blue bar pigeon|feral pigeon|city pigeon|homing pigeon
+
+# ---- snakes
+Tiger snake|mainland tiger snake|eastern tiger snake
+Milk snake|milksnake|eastern milk snake|honduran milk snake|pueblan milk snake|sinaloan milk snake|red milk snake
+Banded krait|krait|many banded krait|common krait|malayan krait
+Bandy-bandy|hoop snake
+Striped whipsnake|striped racer|california whipsnake|desert striped whipsnake
+Yellow rat snake|yellow ratsnake|chicken snake
+Four-lined snake|four lined rat snake
+Banded water snake|southern water snake|water snake|northern water snake|common watersnake
+Copperhead|copper head|eastern copperhead|northern copperhead
+Timber rattlesnake|canebrake rattlesnake|banded rattlesnake|tiger rattlesnake|rattlesnake|banded rock rattlesnake|rattler|western diamondback
+Scarlet snake|false coral snake
+Zebra spitting cobra|zebra cobra|western barred spitting cobra|zebra snake
+King cobra|hamadryad
+Rinkhals|ringhals|ring necked spitting cobra
+Rosy boa|desert rosy boa
+Ringed python|bismarck ringed python
+Woma python|woma|black headed python
+Carpet python|jungle carpet python|diamond python
+Long-nosed snake|longnose snake
+Shovel-nosed snake|western shovelnose snake|shovelnose snake
+Patch-nosed snake|patchnose snake|western patch nosed snake
+Lined snake
+Queen snake|queensnake
+Striped keelback|buff striped keelback
+Tiger keelback|yamakagashi
+Mangrove snake|gold ringed cat snake|mangrove cat snake
+# ---- lizards, turtles and their kin
+Five-lined skink|skink|blue tailed skink|striped skink|common five lined skink|broadhead skink|western skink|many lined skink
+Blue-tongued skink|blue tongue skink|blue tongue lizard|bluey|blue tongued lizard
+Sandfish|sandfish skink
+Racerunner|six lined racerunner|whiptail|whiptail lizard|striped whiptail|desert grassland whiptail|plateau striped whiptail|tiger whiptail
+Zebra-tailed lizard|zebratail lizard
+Banded gecko|western banded gecko|texas banded gecko
+Lined gecko|skunk gecko|white lined gecko|sago gecko
+Fat-tailed gecko|african fat tailed gecko
+Lined day gecko|striped day gecko
+Fiji banded iguana|banded iguana|fiji iguana|lau banded iguana
+Iguana|green iguana|common iguana
+Collared lizard|common collared lizard|eastern collared lizard|mountain boomer
+Veiled chameleon|yemen chameleon|chameleon|panther chameleon|carpet chameleon
+Gila monster|banded gila monster
+Lace monitor|lace goanna|goanna|tree goanna
+Tegu|argentine tegu|black and white tegu|argentine black and white tegu
+Water dragon|australian water dragon|eastern water dragon|chinese water dragon
+Striped basilisk|brown basilisk|basilisk|jesus lizard|jesus christ lizard|common basilisk
+Glass lizard|slender glass lizard|eastern glass lizard|glass snake
+Long-tailed grass lizard|asian grass lizard|six striped long tailed lizard
+Painted turtle|eastern painted turtle|western painted turtle|midland painted turtle
+Red-eared slider|slider|pond slider|yellow bellied slider|red eared terrapin|slider turtle
+Map turtle|sawback|mississippi map turtle|false map turtle|northern map turtle
+Striped mud turtle
+River cooter|cooter|florida red bellied cooter|peninsula cooter
+Ornate box turtle|desert box turtle
+Radiated tortoise
+Star tortoise|indian star tortoise|burmese star tortoise
+Musk turtle|stinkpot|common musk turtle|stripe necked musk turtle|eastern musk turtle
+Chinese stripe-necked turtle|golden thread turtle|chinese striped neck turtle
+Chicken turtle
+Baby alligator|alligator hatchling|juvenile alligator|baby gator|young alligator
+
+# ---- amphibians
+Tiger salamander|eastern tiger salamander|barred tiger salamander|western tiger salamander
+Red-backed salamander|redback salamander|eastern red backed salamander|western redback salamander
+Two-lined salamander|northern two lined salamander|three lined salamander|southern two lined salamander
+Marbled salamander
+Ringed salamander
+Fire salamander|barred fire salamander
+Striped newt
+Marbled newt
+Banded newt|southern banded newt|northern banded newt
+Dwarf siren|striped dwarf siren|narrow striped dwarf siren
+Ringed caecilian|caecilian|banded caecilian
+Poison dart frog|poison arrow frog|dart frog|bumblebee poison dart frog|yellow banded poison dart frog|phantasmal poison frog|striped poison dart frog|golfodulcean poison frog|poison frog|bumblebee dart frog|three striped poison frog|lovely poison frog|dyeing dart frog
+Chorus frog|striped chorus frog|western chorus frog|boreal chorus frog|upland chorus frog
+Striped marsh frog|brown striped frog|striped burrowing frog
+Striped rocket frog|rocket frog
+Tiger-legged monkey frog|tiger leg monkey frog|tiger striped leaf frog|barred leaf frog|tiger legged tree frog|tiger striped monkey frog
+Red-eyed tree frog|red eye tree frog|red eyed leaf frog
+Reed frog|painted reed frog|common reed frog|striped reed frog
+Banded bullfrog|chubby frog|asian painted frog|banded bull frog|bubble frog
+American green tree frog|green tree frog|american green treefrog
+Pine Barrens tree frog|pine barrens treefrog
+Natterjack toad|natterjack|running toad
+
+# ---- fish: the reef
+Convict tang|convict surgeonfish|manini|convict surgeon
+Lined surgeonfish|clown tang|striped surgeonfish|clown surgeonfish|blue banded surgeonfish|pyjama tang|pajama tang|zebra surgeonfish
+Sailfin tang|pacific sailfin tang|desjardini tang|red sea sailfin tang|zebra tang
+Sohal tang|sohal surgeonfish|red sea surgeonfish
+Moorish idol|moorish idol fish
+Bannerfish|pennant coralfish|longfin bannerfish|schooling bannerfish|heniochus|wimplefish
+Humbug damselfish|humbug dascyllus|three stripe damselfish|three striped damsel|humbug damsel|four stripe damselfish|blacktail humbug|zebra humbug|striped damselfish|white tailed damselfish
+Bluestreak cleaner wrasse|cleaner wrasse|cleaner fish|bluestreak wrasse
+Six-line wrasse|sixline wrasse|six lined wrasse|six stripe wrasse|pajama wrasse|eight lined wrasse|four line wrasse|pinstripe wrasse
+Harlequin tuskfish|harlequin tusk
+Cuckoo wrasse
+Rainbow wrasse|mediterranean rainbow wrasse|ornate wrasse
+Peppermint hogfish|candy cane hogfish|candy hogfish|striped hogfish
+Banggai cardinalfish|banggai cardinal|kauderns cardinalfish|cardinalfish|longfin cardinalfish
+Striped cardinalfish|yellowstriped cardinalfish|five lined cardinalfish|orange lined cardinalfish|tiger cardinalfish|ochre striped cardinalfish|blackstripe cardinalfish
+Squirrelfish|squirrel fish|soldierfish|longspine squirrelfish|crown squirrelfish|sabre squirrelfish|blackbar soldierfish
+Bluestripe snapper|blue striped snapper|bluelined snapper|taape|common bluestripe snapper|blue lined snapper
+Lane snapper
+Emperor red snapper|emperor snapper|government bream|red emperor
+Yellowtail snapper
+Sweetlips|oriental sweetlips|ribbon sweetlips|striped sweetlips|lined sweetlips|yellow ribbon sweetlips|diagonal banded sweetlips
+Grunt|french grunt|bluestriped grunt|blue striped grunt|white grunt|striped grunt|smallmouth grunt|caesar grunt
+Porkfish
+Atlantic spadefish|spadefish|pacific spadefish
+Batfish|longfin batfish|teira batfish|orbicular batfish|tallfin batfish
+Jackknife fish|jack knifefish|high hat|highhat|cubbyu|spotted drum
+Foxface rabbitfish|foxface|foxface lo|fox face|rabbitfish|barred rabbitfish|double barred rabbitfish|virgate rabbitfish|barred spinefoot
+Mandarinfish|mandarin fish|mandarin dragonet|mandarin goby|psychedelic fish
+Picasso triggerfish|humuhumunukunukuapuaa|humuhumu|lagoon triggerfish|reef triggerfish|picasso trigger|rectangular triggerfish|wedgetail triggerfish|blackbar triggerfish
+Orange-lined triggerfish|orange striped triggerfish|undulate triggerfish|undulated triggerfish
+Striped burrfish|burrfish|spiny boxfish
+Sharpnose puffer|toby|valentini puffer|saddled toby|black saddled toby|blacksaddle toby
+Striped cowfish|shaws cowfish|ornate cowfish|ornate boxfish|striped boxfish
+Striated frogfish|hairy frogfish|striped frogfish|striped anglerfish|zebra frogfish
+Banded pipefish|ringed pipefish|multibanded pipefish|bluestripe pipefish|blue striped pipefish|yellow banded pipefish|pipefish
+Zebra seahorse|tiger tail seahorse|tigertail seahorse|lined seahorse|zebra snout seahorse|striped seahorse|seahorse|sea horse
+Weedy seadragon|weedy sea dragon|common seadragon|sea dragon|seadragon|leafy seadragon
+Razorfish|shrimpfish|coral shrimpfish|striped shrimpfish
+Zebra garden eel|splendid garden eel|orange barred garden eel|striped garden eel
+Zebra moray|zebra moray eel|zebra eel
+Banded moray|banded moray eel|barred moray|ringed moray|girdled moray
+Banded snake eel|harlequin snake eel|ringed snake eel|snake eel|convict snake eel|saddled snake eel
+Fang blenny|striped fang blenny|bluestriped fangblenny|false cleanerfish|striped poison fang blenny|sabretooth blenny|saber toothed blenny|mimic blenny
+Convict blenny|engineer goby|convict goby|engineer blenny|convict worm blenny
+Zebra goby
+Zebra dartfish|zebra barred dartfish
+Bluebanded goby|blue banded goby|catalina goby
+Neon goby|sharknose goby|cleaner goby|cleaning goby
+Tiger goby|greenbanded goby|green banded goby
+Yasha goby|white ray shrimp goby
+Swissguard basslet|swiss guard basslet|peppermint basslet|candy basslet|candy bass
+Striped anthias|redstripe anthias|red striped anthias|tiger queen anthias|redbar anthias|red belted anthias
+Sixline soapfish|six lined soapfish|goldribbon soapfish|six stripe soapfish|golden striped grouper
+Nassau grouper
+Tiger grouper
+Goliath grouper|atlantic goliath grouper|giant grouper
+Banded grouper|convict grouper|eightbar grouper|eight banded grouper|sevenband grouper|convict cod|red banded grouper|blacktip grouper
+Harlequin bass
+Barred hamlet|hamlet|indigo hamlet
+Striped parrotfish|princess parrotfish
+Fusilier|striped fusilier|bluestreak fusilier|yellowback fusilier|blue and gold fusilier|neon fusilier
+Monocle bream|two lined monocle bream|bridled monocle bream|striped monocle bream|yellowstripe monocle bream
+Goatfish|yellowstripe goatfish|yellow goatfish|striped red mullet|surmullet|red mullet|manybar goatfish|banded goatfish
+Stripey|footballer fish|footballer|australian stripey|stripey fish
+Old wife|oldwife|old wife fish
+Banded morwong|magpie perch|magpie morwong|red moki|morwong|crested morwong
+Striped boarfish|whiskered boarfish|giant boarfish|longsnout boarfish|japanese boarfish|boarfish
+Striped beakfish|barred knifejaw|striped knifejaw|ishidai|striped beak perch|beakfish|knifejaw
+Crescent grunter|tiger bass|crescent bass|target fish|crescent banded grunter|striped grunter|fourlined terapon|jarbua terapon
+# ---- fish: sharks and rays
+Pyjama shark|pajama shark|striped catshark|pyjama catshark|pajama catshark|striped cat shark
+Zebra bullhead shark|zebra horn shark|zebra port jackson shark|striped bullhead shark|barred bullhead shark|japanese bullhead shark
+Port Jackson shark|port jackson|oyster crusher
+Bamboo shark|brownbanded bamboo shark|brown banded bamboo shark|banded bamboo shark|whitespotted bamboo shark|banded cat shark|grey bamboo shark|banded carpet shark
+Banded houndshark|banded hound shark
+Banded catshark|banded sand catshark|tiger catshark
+Banded wobbegong|gulf wobbegong|ornate wobbegong
+Whale shark|whaleshark
+Banded guitarfish
+Fiddler ray|banjo shark|banjo ray|southern fiddler ray|eastern fiddler ray|magpie fiddler ray
+Banded stingaree|crossback stingaree|striped stingaree
+# ---- fish: the open sea and the coast
+Pilot fish|pilotfish
+Striped marlin|marlin|blue marlin|white marlin
+Sailfish|atlantic sailfish|pacific sailfish|indo pacific sailfish
+Wahoo|ono
+Skipjack tuna|skipjack|striped tuna|aku|katsuo|oceanic bonito
+Bonito|atlantic bonito|pacific bonito|striped bonito|oriental bonito
+Little tunny|false albacore|bonita|albie|little tuna|mackerel tuna|kawakawa
+Cobia|lemonfish|black kingfish
+Remora|sharksucker|shark sucker|suckerfish|live sharksucker
+Amberjack|greater amberjack|yellowtail amberjack|yellowtail kingfish|banded rudderfish
+Golden trevally|golden kingfish|banded trevally|golden jack
+Yellowstripe scad|yellow stripe scad|yellowstripe trevally|smoothtail trevally
+Bar jack|blue striped cavalla|reef runner
+Rainbow runner
+Barracuda|great barracuda|cuda|chevron barracuda|blackfin barracuda|pickhandle barracuda
+Roosterfish|rooster fish
+Snook|common snook|robalo|linesider
+Striped mullet|mullet|flathead grey mullet|grey mullet|gray mullet|black mullet|sea mullet
+Salema|salema porgy|dreamfish|salpa|saupe|goldline
+Striped seabream|striped sea bream|sand steenbras
+Sargo|white seabream|zebra seabream|zebra sea bream|two banded seabream|banded bream
+Sheepshead|sheepshead fish|convict fish
+California sheephead|sheephead|california sheepshead
+Pinfish|pin fish
+Black drum|puppy drum
+Banded drum|banded croaker
+Northern kingfish|king whiting|northern kingcroaker|kingcroaker
+Barred sand bass|barred sandbass
+Treefish|tree fish|convict rockfish
+Tiger rockfish|flag rockfish|redbanded rockfish|banded rockfish|china rockfish
+Painted greenling
+Striped surfperch|striped seaperch|barred surfperch|rainbow surfperch|rainbow seaperch|surfperch|surf perch|redtail surfperch|calico surfperch
+Zebra perch|zebraperch
+Striped mojarra|mojarra|yellowfin mojarra|flagfin mojarra
+Striped sea robin|striped searobin|sea robin|searobin
+Weever|greater weever|weeverfish|weever fish|lesser weever
+Painted comber|comber|lettered perch
+Zebra sole|zebra lined sole|striped sole|banded sole|lined sole|convict zebra sole|hogchoker
+Striped pufferfish|narrow lined puffer|striped puffer|striped toadfish|banded toadfish|reticulated puffer|map puffer
+Striped anchovy|broad striped anchovy|bay anchovy|anchovy
+Silverside|atlantic silverside|brook silverside|inland silverside|glass minnow
+Striped trumpeter|tasmanian trumpeter|stripey trumpeter
+Luderick|parore
+Striped eel catfish|eeltail catfish|coral catfish|striped eel cat
+# ---- fish: rivers and lakes
+White bass|sand bass|silver bass|yellow bass|wiper|hybrid striped bass|sunshine bass|palmetto bass|whiterock bass
+Largemouth bass|largemouth|black bass|bigmouth bass
+Smallmouth bass|smallmouth|smallie
+Bluegill|bluegill sunfish|blue gill
+Pumpkinseed|pumpkinseed sunfish
+Banded sunfish|blackbanded sunfish|black banded sunfish
+Muskellunge|muskie|musky|tiger muskie|tiger musky|tiger muskellunge|maskinonge
+Grass pickerel|redfin pickerel|pickerel
+Zander|pikeperch|pike perch
+Logperch|log perch|common logperch
+Darter|banded darter|rainbow darter|candy darter|orangethroat darter
+Rainbow trout|steelhead|redband trout|steelhead trout
+Tiger trout
+Chum salmon|dog salmon|keta salmon|calico salmon|chum
+Salmon parr|parr|trout parr|juvenile salmon
+Blacknose dace|blacknose|black nose dace|redside dace
+Redbelly dace|southern redbelly dace|northern redbelly dace
+Blackstripe topminnow|black striped topminnow|topminnow
+Banded killifish|striped killifish|mummichog|killifish
+Tigerfish|african tigerfish|goliath tigerfish|tiger fish
+Banded kokopu|kokopu|striped galaxias|barred galaxias
+Striped snakehead|chevron snakehead|snakehead murrel|common snakehead|snakehead|giant snakehead|toman
+Barred flagtail|five bar flagtail|fiveband flagtail|flagtail
+Striped gudgeon|purple striped gudgeon|striped sleeper goby
+# ---- fish: the aquarium
+Tiger barb|sumatra barb|partbelt barb
+Striped barb|zebra barb|lined barb
+Five-banded barb|pentazona barb|six banded barb
+Black ruby barb|purple headed barb
+Cherry barb
+Denison barb|roseline shark|red line torpedo barb|denisons barb|red lined torpedo barb
+Convict cichlid|zebra cichlid
+Frontosa|frontosa cichlid|humphead cichlid
+Zebra mbuna|zebra malawi cichlid|red zebra cichlid|kenyi cichlid|cobalt zebra
+Demasoni|demasoni cichlid
+Bumblebee cichlid|hornet cichlid
+Auratus cichlid|golden mbuna|auratus|malawi golden cichlid
+Julie cichlid|julidochromis|masked julie|convict julie|striped julie
+Discus|discus fish|blue discus|heckel discus
+Severum|banded cichlid|green severum|hero cichlid
+Zebra tilapia|hornet tilapia|buttikoferi
+Kribensis|krib|purple cichlid|rainbow krib
+Peacock bass|butterfly peacock bass|speckled peacock bass|tucunare
+Siamese tigerfish|datnoid|tiger datnoid|siamese tiger fish|indonesian tigerfish|tiger perch
+Archerfish|banded archerfish|archer fish
+Clown loach|tiger botia|clown botia
+Kuhli loach|coolie loach|khuli loach|kuhli
+Zebra loach|zebra botia|candy stripe loach|tiger loach|striped loach|bengal loach|queen loach
+Neon tetra|neon|cardinal tetra|green neon tetra
+Black neon tetra|black neon
+Glowlight tetra
+Penguin tetra|hockey stick tetra|blackline penguinfish
+Rummy-nose tetra|rummynose tetra|rummy nose
+Black skirt tetra|black widow tetra|black tetra
+Emperor tetra
+Flag tetra|belgian flag tetra
+Striped headstander|striped anostomus|headstander
+Banded leporinus|black banded leporinus|leporinus|striped leporinus|many banded leporinus
+Pencilfish|golden pencilfish|three lined pencilfish|dwarf pencilfish|one lined pencilfish|beckfords pencilfish
+Flagtail prochilodus|flagtail characin|silver prochilodus
+Six-banded distichodus|six barred distichodus|sixbar distichodus
+Scissortail rasbora|scissor tail rasbora|three lined rasbora
+Giant danio
+White cloud mountain minnow|white cloud|white cloud minnow
+Siamese algae eater|siamese flying fox|flying fox fish
+Otocinclus|oto|otto cat|dwarf sucker|zebra oto
+Striped Raphael catfish|striped raphael|talking catfish|striped talking catfish|chocolate doradid|humbug catfish
+Tiger shovelnose catfish|tiger shovelnose|tiger catfish|barred sorubim|tiger sorubim
+Zebra shovelnose catfish|zebra catfish|tigrinus catfish
+Zebra pleco|zebra plecostomus|imperial pleco
+Clown pleco|tiger pleco|candy stripe pleco|king tiger pleco
+Bumblebee catfish|south american bumblebee catfish|asian bumblebee catfish
+Iridescent shark|iridescent shark catfish|pangasius|striped catfish|swai|sutchi catfish
+Skunk cory|skunk corydoras|arched cory|bandit cory|bandit corydoras|three stripe corydoras|three line cory
+Dwarf gourami|neon blue dwarf gourami
+Banded gourami|striped gourami|rainbow gourami|indian gourami
+Chocolate gourami
+Paradise fish|paradise gourami
+Banded rainbowfish|three striped rainbowfish|jewel rainbowfish|goyder river rainbowfish
+Clown killifish|banded panchax|rocket killifish|clown killi
+American flagfish|flagfish|florida flagfish
+Scarlet badis|badis|blue badis|chameleon fish
+Amazon puffer|south american puffer|bee puffer|bumblebee puffer
+Fahaka puffer|nile puffer|lined puffer|band puffer|striped nile puffer
+Fire eel|firestripe eel
+Peacock eel|striped peacock eel|siamese spiny eel
+Zebra spiny eel|banded spiny eel
+Barred bichir|banded bichir|armoured bichir|delhezi bichir|saddled bichir|bichir
+Banded knifefish|zebra knifefish|tiger knifefish
+Black ghost knifefish|black ghost
+
+# ---- insects: bees, wasps and their mimics
+Blue-banded bee
+Sweat bee|green sweat bee|striped sweat bee|halictid bee|furrow bee
+Nomad bee|cuckoo bee
+Wool carder bee|carder bee|european wool carder bee
+Leafcutter bee|leaf cutter bee|leafcutting bee
+Ivy bee|plasterer bee|cellophane bee
+Cicada killer|cicada killer wasp|cicada hawk|eastern cicada killer|sand hornet
+Potter wasp|mason wasp
+Beewolf|bee wolf|european beewolf|bee killer wasp
+Sand wasp|bembix|digger wasp
+Mammoth wasp|scoliid wasp|hairy flower wasp|blue winged wasp
+Velvet ant|cow killer|cow killer ant|red velvet ant|eastern velvet ant
+Giant horntail|horntail|wood wasp|giant wood wasp|pigeon horntail|pigeon tremex
+Ichneumon wasp|ichneumon|giant ichneumon
+Hoverfly|hover fly|flower fly|syrphid fly|drone fly|marmalade hoverfly|marmalade fly
+Hornet moth|hornet clearwing|clearwing moth|lunar hornet moth|six belted clearwing|currant clearwing
+Wasp beetle
+Locust borer|locust borer beetle|hickory borer|painted hickory borer
+# ---- insects: beetles and bugs
+Banded alder borer|california laurel borer|zebra longhorn beetle|rosalia longicorn|alpine longhorn beetle|asian longhorned beetle|longhorn beetle
+Ten-lined June beetle|tenlined june beetle|watermelon beetle|ten lined june bug|striped june bug
+Striped blister beetle|blister beetle|three striped blister beetle
+Striped flea beetle|flea beetle|striped cabbage flea beetle|turnip flea beetle
+Elm leaf beetle
+Burying beetle|sexton beetle|american burying beetle|carrion beetle
+Goliath beetle|african goliath beetle
+Striped shield bug|minstrel bug|italian striped bug|striped stink bug|striped bug|continental striped shield bug
+Boxelder bug|box elder bug
+Milkweed bug|large milkweed bug
+Four-lined plant bug|fourlined plant bug
+Kissing bug|conenose bug|triatomine|vinchuca
+Candy-striped leafhopper|candystriped leafhopper|red banded leafhopper|red and blue leafhopper|scarlet and green leafhopper|leafhopper
+Two-lined spittlebug|spittlebug|froghopper|red and black froghopper
+# ---- insects: flies
+Tiger mosquito|asian tiger mosquito|aedes mosquito|yellow fever mosquito|striped mosquito|mosquito|aedes|dengue mosquito
+Horse fly|horsefly|deer fly|deerfly|greenhead fly|cleg
+Flesh fly|fleshfly|grey flesh fly
+House fly|housefly|common housefly
+Fruit fly|drosophila|vinegar fly
+Tiger crane fly|tiger cranefly
+Medfly|mediterranean fruit fly|apple maggot fly|walnut husk fly
+# ---- insects: butterflies, moths and their caterpillars
+Zebra swallowtail|zebra swallowtail butterfly|kite swallowtail|pawpaw butterfly
+Zebra longwing|zebra heliconian|zebra butterfly|zebra longwing butterfly
+Tiger swallowtail|eastern tiger swallowtail|western tiger swallowtail|tiger swallowtail butterfly|canadian tiger swallowtail|two tailed swallowtail|pale swallowtail
+Swallowtail|black swallowtail|old world swallowtail|scarce swallowtail|giant swallowtail|anise swallowtail|swallowtail butterfly|common yellow swallowtail
+Monarch butterfly|monarch
+Common tiger butterfly|striped tiger|plain tiger|blue tiger butterfly|glassy tiger|tiger butterfly
+Viceroy|viceroy butterfly
+Red admiral
+White admiral|white admiral butterfly|banded purple
+Striped hairstreak|banded hairstreak
+Tiger longwing|isabellas longwing|tiger heliconian|tiger striped longwing|ismenius tiger|tiger mimic
+Banded orange|banded orange heliconian|orange tiger
+Fivebar swordtail|five bar swordtail|swordtail butterfly|fourbar swordtail
+Tiger moth|garden tiger moth|isabella tiger moth|scarlet tiger moth|jersey tiger moth|jersey tiger|virgin tiger moth|harnessed tiger moth|banded tiger moth|wood tiger
+Woolly bear caterpillar|woolly bear|wooly bear|woolly worm|wooly worm|banded woolly bear|woollybear|wooly bear caterpillar
+Cinnabar moth|cinnabar moth caterpillar|cinnabar caterpillar|cinnabar|ragwort caterpillar
+Hornworm|tomato hornworm|tobacco hornworm|tomato worm|goliath worm
+Hawk moth|hawkmoth|sphinx moth|white lined sphinx|white lined sphinx moth|striped hawk moth|privet hawk moth|convolvulus hawk moth|bedstraw hawk moth|silver striped hawk moth|vine hawk moth|pink spotted hawk moth|hummingbird moth
+Death's-head hawkmoth|deaths head moth|death head moth|deaths head hawk moth
+Rosy maple moth|great rosy maple moth
+Cecropia moth|cecropia|robin moth|cecropia silkmoth
+Underwing moth|red underwing|underwing|catocala|crimson underwing|clifden nonpareil|blue underwing
+Painted lichen moth|scarlet winged lichen moth|black and yellow lichen moth|lichen moth
+Zebra caterpillar|striped garden caterpillar
+Swallowtail caterpillar|black swallowtail caterpillar|parsley worm|parsleyworm|parsley caterpillar|celery worm
+Tent caterpillar|eastern tent caterpillar|forest tent caterpillar|western tent caterpillar|lackey moth caterpillar|tent worm
+Armyworm|army worm|fall armyworm|yellow striped armyworm|striped armyworm|southern armyworm|beet armyworm
+Corn earworm|tomato fruitworm|cotton bollworm|bollworm
+Azalea caterpillar|yellownecked caterpillar|yellow necked caterpillar|redhumped caterpillar|red humped caterpillar
+Orange-striped oakworm|orangestriped oakworm|pink striped oakworm|oakworm|green striped mapleworm
+Catalpa worm|catalpa sphinx caterpillar|catawba worm|catalpa caterpillar
+Cross-striped cabbageworm|cross striped cabbage worm|striped cabbage worm
+# ---- insects: the rest
+Golden-ringed dragonfly|spiketail|tiger spiketail|pacific spiketail|tigertail dragonfly|tigertail|clubtail|clubtail dragonfly|dragonhunter|dragonfly
+Banded demoiselle|banded jewelwing|demoiselle|river jewelwing
+Damselfly|bluet|common blue damselfly|azure damselfly|familiar bluet|northern bluet
+Two-striped grasshopper|striped grasshopper|green striped grasshopper|yellow striped grasshopper|grasshopper
+Rainbow grasshopper|painted grasshopper|barber pole grasshopper|pictured grasshopper
+Lubber grasshopper|eastern lubber|eastern lubber grasshopper|horse lubber|lubber
+Locust|desert locust|migratory locust|locust hopper
+Jerusalem cricket|child of the earth|sand cricket|stone cricket
+Camel cricket|cave cricket|spider cricket|camelback cricket
+Tree weta|weta|wellington tree weta|auckland tree weta
+Zebra mantis|striped mantis|tiger striped mantis|banded flower mantis|indian flower mantis
+Two-striped walkingstick|striped walkingstick|devils riding horse|devil rider|musk mare|florida walking stick|palmetto walkingstick
+Cockroach|roach|german cockroach|brown banded cockroach|banded cockroach|zebra cockroach|harlequin cockroach|australian cockroach|striped cockroach
+Striped earwig|shore earwig|riparian earwig|tawny earwig|ringlegged earwig|ring legged earwig
+Four-lined silverfish|firebrat|striped silverfish
+Scorpionfly|scorpion fly|common scorpionfly
+
+# ---- spiders, scorpions and many-legged things
+Wasp spider|tiger spider
+Banded garden spider|banded argiope|banded orb weaver|banded orb weaving spider
+Yellow garden spider|black and yellow garden spider|writing spider|zipper spider|golden garden spider|corn spider|zigzag spider|argiope|garden spider|st andrews cross spider
+Joro spider|joro|golden orb weaver|golden silk orb weaver|golden silk spider|banana spider|giant wood spider
+Zebra tarantula|costa rican zebra tarantula|striped knee tarantula|stripe knee tarantula|costa rican stripe knee|skeleton tarantula|zebra knee tarantula
+Tiger rump tarantula|tiger rump|costa rican tiger rump|tigerrump tarantula|red tiger rump
+Indian ornamental tarantula|indian ornamental|ornamental tarantula|poecilotheria|tiger tarantula
+Mexican red-knee tarantula|mexican redknee tarantula|red knee tarantula|mexican red knee|redknee tarantula|mexican red kneed tarantula
+Wolf spider|rabid wolf spider|striped wolf spider|tiger wolf spider
+Fishing spider|dock spider|raft spider|six spotted fishing spider|striped fishing spider|dark fishing spider|great raft spider
+Striped lynx spider|lynx spider
+Peacock spider|peacock jumping spider
+Orchard spider|orchard orbweaver|orchard orb weaver
+Grass spider|funnel weaver|american grass spider
+Banded huntsman spider|banded huntsman|huntsman spider|huntsman|giant crab spider
+Brown widow|brown widow spider|grey widow|brown button spider
+Redback spider|red back spider|australian redback|redback|katipo
+Tiger wandering spider|tiger bromeliad spider|bromeliad spider|wandering spider
+Zebra tick|bont tick|bont legged tick|yellow back tick|tropical bont tick
+Striped bark scorpion|bark scorpion|striped scorpion|arizona bark scorpion|common striped scorpion|stripe tailed scorpion|striped tail scorpion|texas bark scorpion
+Tiger centipede|common desert centipede|banded desert centipede|tiger striped centipede
+House centipede|hundred legger
+Bumblebee millipede|yellow banded millipede|banded millipede|striped millipede|american giant millipede|millipede|rusty millipede
+
+# ---- crabs, shrimps and lobsters
+Banded coral shrimp|coral banded shrimp|banded cleaner shrimp|boxer shrimp|barber pole shrimp|banded boxer shrimp
+Peppermint shrimp|candy cane shrimp|candy stripe shrimp|veined shrimp
+Cleaner shrimp|skunk cleaner shrimp|scarlet cleaner shrimp|pacific cleaner shrimp|scarlet skunk cleaner shrimp|red skunk cleaner shrimp
+Tiger prawn|tiger shrimp|giant tiger prawn|black tiger shrimp|black tiger prawn|kuruma prawn|kuruma shrimp|japanese tiger prawn|banded prawn|brown tiger prawn|asian tiger shrimp
+Bee shrimp|crystal red shrimp|crystal black shrimp|bumblebee shrimp|striped bumblebee shrimp|red bee shrimp|black bee shrimp|tiger bee shrimp|super tiger shrimp|red tiger shrimp
+Zebra mantis shrimp|striped mantis shrimp|tiger mantis shrimp|banded mantis shrimp
+Tiger pistol shrimp|pistol shrimp|tiger snapping shrimp|candy cane pistol shrimp|randalls pistol shrimp|candy stripe pistol shrimp|red banded snapping shrimp|snapping shrimp
+Common prawn|rockpool prawn|rock pool prawn|shore prawn|glass prawn
+Striped hermit crab|zebra hermit crab|halloween hermit crab|orange striped hermit crab|thinstripe hermit crab|thin striped hermit crab|blueband hermit crab|blue banded hermit crab|candy striped hermit crab|candy cane hermit crab
+Striped shore crab|lined shore crab|green lined shore crab
+Arrow crab|yellowline arrow crab|arrowhead crab
+Zebra crab|urchin crab|zebra urchin crab
+Painted spiny lobster|painted rock lobster|blue spiny lobster|painted crayfish|ornate spiny lobster|ornate rock lobster|tropical rock lobster|banded spiny lobster|spiny lobster|rock lobster|caribbean spiny lobster
+Striped squat lobster|squat lobster|elegant squat lobster|crinoid squat lobster|blue striped squat lobster|feather star squat lobster
+Zebra crayfish|tiger crayfish|striped crayfish|zebra crawfish
+Striped barnacle|striped acorn barnacle|purple striped barnacle|purple acorn barnacle
+Zebra isopod|zebra pill bug|zebra pillbug|zebra woodlouse|zebra roly poly|striped woodlouse|common striped woodlouse|striped isopod
+
+# ---- octopuses, snails, shells and slugs
+Nautilus|chambered nautilus|pearly nautilus|emperor nautilus
+Mimic octopus
+Wunderpus|wonderpus|wunderpus octopus|wonderpus octopus
+Striped octopus|zebra octopus|lesser pacific striped octopus|larger pacific striped octopus|harlequin octopus|pacific striped octopus
+Blue-lined octopus
+Striped pyjama squid|pyjama squid|pajama squid|striped pajama squid|striped dumpling squid
+Cuttlefish|common cuttlefish|european cuttlefish|giant cuttlefish|pharaoh cuttlefish|giant australian cuttlefish|broadclub cuttlefish|cuttle fish
+Grove snail|banded snail|brown lipped snail|white lipped snail|banded grove snail|lemon snail|humbug snail|garden banded snail|striped snail|snail|garden snail
+Zebra nerite|zebra nerite snail|tiger nerite|tiger nerite snail|zebra snail|nerite snail|nerite|zigzag nerite
+Zebra periwinkle|lined periwinkle|zebra winkle|zigzag periwinkle
+Candy cane snail|candy stripe snail|candy striped snail
+Tree snail|florida tree snail|liguus tree snail|cuban painted snail|painted snail|polymita|hawaiian tree snail|oahu tree snail|kahuli
+Giant African land snail|giant african snail|african giant snail|giant land snail|tiger snail|giant tiger land snail|east african land snail
+Bumblebee snail|bumble bee snail|striped engina
+Top shell|painted top shell|lined top shell|grey top shell|purple top shell|toothed top shell|banded trochus|trochus snail|zebra top snail|zebra turbo snail|topshell
+Banded tulip|tulip snail|true tulip|tulip shell|banded tulip snail
+Whelk|lightning whelk|dog whelk|dogwhelk|banded whelk|lined whelk|knobbed whelk
+Cone snail|cone shell|striated cone|hebrew cone|general cone|captain cone|soldier cone|imperial cone|geography cone
+Volute|zebra volute|music volute|lightning volute|zigzag volute|bat volute|flag volute|volute shell
+Bubble snail|lined bubble snail|red lined bubble snail|striped paper bubble|zoned paper bubble|rose petal bubble shell|bubble shell
+Blue-rayed limpet|rayed limpet|striped limpet|rayed mediterranean limpet
+Lined chiton|lined red chiton|blue lined chiton|striped chiton
+Zebra mussel|zebra mussels
+Quagga mussel
+Zebra ark|turkey wing|turkey wing ark|zebra ark shell|atlantic turkey wing
+Sunray venus|sunray venus clam|sunray clam|striped venus|striped venus clam|banded venus|rayed venus|venus clam
+Coquina|coquina clam|bean clam|donax|wedge clam|banded wedge shell
+Sunrise tellin|rayed tellin|tellin
+Nudibranch|sea slug|striped nudibranch|striped sea slug|pyjama slug|pyjama nudibranch|pajama nudibranch|striped pyjama nudibranch|annas chromodoris|lochs chromodoris|chromodoris|lined chromodoris|zebra nudibranch|tiger nudibranch|striped armina|four lined nudibranch|three lined nudibranch|lined nembrotha|regal sea goddess
+Blue glaucus|blue dragon|blue sea dragon|glaucus atlanticus|sea swallow|blue dragon sea slug
+Lined sea hare|striated sea hare|striped sea hare
+Leopard slug|great grey slug|tiger slug|great gray slug|spotted garden slug|tiger garden slug
+Banded slug|three band garden slug|three banded garden slug|striped garden slug|dusky slug|dusky arion|striped slug|garden slug|striped greenhouse slug|striped field slug
+
+# ---- worms, stars and jellies
+Tiger worm|red wiggler|brandling worm|red wriggler|manure worm|compost worm|redworm|brandling|striped worm
+Hammerhead worm|hammerhead flatworm|land planarian|shovel headed garden worm|bipalium|broadhead planarian|arrowhead flatworm|land flatworm|hammerhead slug
+Tiger flatworm|zebra flatworm|striped flatworm|candy striped flatworm|candy stripe flatworm|racing stripe flatworm|divided flatworm|three stripe flatworm|bedfords flatworm|persian carpet flatworm|flatworm|polyclad flatworm|marine flatworm
+Ribbon worm|nemertean|football jersey worm|candy stripe worm|candy striped worm|striped ribbon worm|six lined ribbon worm|lined ribbon worm|proboscis worm|peppermint worm|banded ribbon worm
+Feather duster worm|banded feather duster|peacock worm|fan worm|peacock fan worm|magnificent feather duster|banded fanworm|giant feather duster worm|feather duster
+Leech|medicinal leech|european medicinal leech|tiger leech|striped leech|buffalo leech|asian medicinal leech
+Banded brittle star|banded serpent star|harlequin brittle star|harlequin serpent star|ringed brittle star|superb brittle star|tiger striped serpent star|red banded brittle star|brittle star|brittlestar|serpent star
+Banded sea star|candy cane sea star|candy cane starfish|peppermint sea star|banded starfish|striped sea star|lined sea star|striped starfish|sand sifting sea star|sand sifting starfish|comb sea star
+Feather star|banded feather star|striped feather star|crinoid
+Banded sea urchin|banded urchin|double spined urchin|hatpin urchin|striped urchin|tuxedo urchin|blue tuxedo urchin|globe urchin|radiant sea urchin
+Tiger tail sea cucumber|tigertail sea cucumber|tiger tail cucumber|candy cane sea cucumber|red lined sea cucumber|striped sea cucumber|sea apple|australian sea apple
+Purple-striped jellyfish|purple striped jelly|purple stripe jelly
+Compass jellyfish|compass jelly|japanese sea nettle|northern sea nettle|sea nettle|striped jellyfish|atlantic sea nettle|bay nettle
+Flower hat jellyfish|flower hat jelly
+Striped anemone|orange striped anemone|orange striped green anemone|lined anemone|green striped anemone|tiger anemone|tiger striped anemone|painted anemone|christmas anemone|dahlia anemone|rock flower anemone|banded tube anemone|sandalled anemone
+Candy cane coral|candycane coral|trumpet coral|caulastrea
+Striped mushroom coral|striped mushroom|striped disc mushroom|green striped mushroom|blue striped mushroom|pinstripe mushroom
+Gold-mouth sea squirt|ox heart ascidian|ink spot sea squirt|golden sea squirt|lined sea squirt|striped sea squirt
+
+[drop]
+
+[show]
+malayan tapir baby|Tapir calf
+sergeant major fish|Sergeant major

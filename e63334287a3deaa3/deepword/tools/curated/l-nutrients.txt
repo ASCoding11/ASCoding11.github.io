@@ -1,0 +1,226 @@
+list: nutrients
+# Curated answers for the list "nutrients" (bank file l-nutrients.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   477 | Name a vitamin, mineral or nutrient your body needs
+# What counts: the thirteen vitamins under their letter and chemical names, the minerals and trace elements,
+# the big nutrients (protein, carbohydrate, fat, fibre, water) and their kinds, the twenty amino acids proteins
+# are built from, the essential fats, and the handful of other food compounds the hand-written list already
+# treats as nutrients (choline, lutein, lycopene, probiotics). Not foods (spinach), not hormones (melatonin)
+# and not made-up "vitamins" (B17).
+# Then: node tools/curate.js check nutrients
+
+[said]
+# Most said first: the cereal-box vitamins and minerals, then the food-label words.
+vitamin c
+calcium
+iron
+--- 3
+protein
+vitamin d
+vitamin a
+carbohydrates
+zinc
+potassium
+magnesium
+--- 10
+fat
+fibre
+vitamin b12
+vitamin e
+vitamin k
+vitamin b
+salt
+sugar
+vitamin b6
+iodine
+phosphorus
+copper
+calories
+amino acids
+vitamins
+minerals
+starch
+fluoride
+selenium
+glucose
+--- 30
+# Past here an answer scores 70: on the back of the multivitamin bottle, but few say them first.
+vitamin b1
+vitamin b2
+vitamin b3
+cholesterol
+saturated fat
+unsaturated fat
+vitamin d3
+manganese
+chromium
+caffeine
+creatine
+sulfur
+omega 6
+fructose
+lactose
+beta carotene
+trans fat
+chloride
+iron supplement
+nitrogen
+prebiotics
+vitamin k2
+macronutrients
+micronutrients
+essential fatty acids
+sucrose
+
+[lure]
+# The "healthy" words from adverts and sports drinks that lots of people reach for.
+water
+omega 3
+electrolytes
+antioxidants
+folic acid
+probiotics
+biotin
+collagen
+
+[gem]
+# Molybdenum is the trace metal nobody can spell. Cobalt sits at the centre of vitamin B12. Tryptophan is the
+# amino acid blamed for the nap after a roast dinner, lycopene is what makes tomatoes red, lutein what makes
+# yolks yellow. Choline was only ruled essential in 1998.
+molybdenum
+choline
+tryptophan
+lycopene
+pantothenic acid
+cobalt
+lysine
+lutein
+
+[deep]
+
+[add]
+# ---- more spellings for nutrients the list already has
+vitamin c|vit c|vitamin c ascorbate|vitamine c|l ascorbic acid|ascorbate
+vitamin d|vit d|sunshine vitamin|vitamine d|calcitriol|calcifediol
+vitamin a|vit a|retinal|retinoids|vitamine a
+vitamin e|vit e|tocopherol|alpha tocopherol|tocopherols|beta tocopherol|tocotrienol|vitamine e
+vitamin k|vit k|menadione|vitamin k3|vitamine k
+vitamin k2|menatetrenone|mk 4|mk 7|vitamin k 2
+vitamin b12|vit b12|methylcobalamin|b 12
+vitamin b|vit b|b complex|vitamin bs|b vitamin
+vitamin b6|pyridoxine|vit b6|vitamin b 6|pyridoxal
+vitamin b1|vitamin b 1|aneurin
+vitamin b2|vitamin b 2|vitamin g|riboflavine
+vitamin b3|vitamin b 3|niacinamide|nicotinic acid|nicotinamide|vitamin pp
+folic acid|vitamin b 9|folates|folacin|folinic acid
+biotin|vitamin b 7|biotine
+pantothenic acid|vitamin b 5|pantothenate|panthothenic acid
+vitamin d3|vitamin d 3
+protein|whey protein|whey|casein|proteen|protien|complete protein|plant protein|animal protein
+carbohydrates|carbos|carbohidrates|saccharides|carbohydrats
+fat|lipids|lipid|dietary fat|oils|dietary fats
+fibre|soluble fibre|insoluble fibre|soluble fiber|insoluble fiber|dietary fiber|fibres|fibers|cellulose
+sugar|simple sugars|simple carbs|simple carbohydrates
+water|h2o|fluids|hydration
+salt|sodium chloride|table salt|nacl
+calcium|calcium carbonate|calcium citrate
+iron|heme iron|haem iron|ferrous iron
+iodine|iodide
+fluoride|fluorine|flouride|floride
+phosphorus|phosphate|phosphates
+molybdenum|molybdenem|molybdinem
+chloride|chlorine|chlorid
+sulfur|sulphate|sulfate
+vitamins|multivitamin|multivitamins|vitamin supplements
+minerals|trace elements|trace minerals|trace element|dietary minerals
+calories|kilojoules|kcal|calorie|kilocalories
+amino acids|essential amino acids|bcaas|branched chain amino acids|bcaa|aminos
+antioxidants|anti oxidants
+electrolytes|electrolites
+omega 3|omega 3s|omega three|dha|epa|alpha linolenic acid|omega 3 fats|omega 3 oil
+omega 6|omega 6 fatty acids|linoleic acid|omega six|omega 6s
+saturated fat|saturated fats|saturates|sat fat
+unsaturated fat|unsaturated fats|monounsaturated fat|polyunsaturated fat|monounsaturated fats|polyunsaturated fats|healthy fats|good fats
+trans fat|trans fats|trans fatty acids
+cholesterol|hdl|good cholesterol
+glucose|dextrose|blood sugar
+fructose|fruit sugar
+lactose|milk sugar
+starch|starches|complex carbohydrates|complex carbs|resistant starch
+beta carotene|betacarotene|beta carotine|provitamin a
+lycopene|lycopine
+lutein|lutine
+collagen|collagen peptides
+probiotics|good bacteria|live cultures|friendly bacteria
+prebiotics|prebiotic|prebiotic fibre|inulin
+caffeine|caffiene|caffine
+choline|cholin
+creatine|creatine monohydrate|creatin
+iron supplement|iron tablets|iron pills|ferrous sulfate|ferrous sulphate
+boron|borate
+silicon|silica
+# The data files this pigment under a Greek letter nobody can type.
+β-cryptoxanthin|beta cryptoxanthin|cryptoxanthin
+# ---- vitamins and the big groups
+Vitamin D2|ergocalciferol|vitamin d 2|d2
+Macronutrients|macros|macronutrient|macro nutrients
+Micronutrients|micronutrient|micro nutrients
+Essential fatty acids|fatty acids|efas|vitamin f|essential fats
+Omega 9|omega 9 fatty acids|oleic acid|omega nine
+# ---- more sugars
+Sucrose|table sugar
+Galactose
+Maltose|malt sugar
+# ---- the nine amino acids food has to supply
+Tryptophan|l tryptophan|triptophan
+Lysine|l lysine
+Leucine|l leucine
+Isoleucine|l isoleucine
+Valine|l valine
+Methionine|l methionine
+Phenylalanine|l phenylalanine
+Threonine|l threonine
+Histidine|l histidine
+# ---- the other amino acids the body builds protein from
+Arginine|l arginine
+Glutamine|l glutamine
+Glycine
+Cysteine|l cysteine|cystine
+Tyrosine|l tyrosine
+Proline
+Serine
+Alanine
+Asparagine
+Aspartic acid|aspartate
+Glutamic acid|glutamate
+Taurine
+# ---- other compounds counted as nutrients
+Carnitine|l carnitine
+Inositol|vitamin b8|myo inositol
+Coenzyme Q10|coq10|co q10|ubiquinone|q10|ubiquinol
+Zeaxanthin
+Carotenoids|carotenoid
+Flavonoids|flavonoid|bioflavonoids|vitamin p
+Polyphenols|polyphenol|phytonutrients|phytochemicals|phytonutrient
+Anthocyanins|anthocyanin
+
+[drop]
+# Forms of a vitamin the list already has (now spellings of it, see [add]).
+β-tocopherol
+calcitriol
+retinal
+calcifediol
+menadione
+menatetrenone
+# Lab chemicals and plant or fungus sterols that are not something a body needs from food.
+ergosterol
+22-dihydroergocalciferol
+vitamin d5
+7-dehydrositosterol
+4-amino-3-methyl-1-naphthol
+7-dehydrocholesterol
+dihydrofolic acid
+
+[show]
+β-cryptoxanthin|Beta-cryptoxanthin
+salt|Salt (sodium)

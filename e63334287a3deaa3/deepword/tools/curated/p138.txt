@@ -1,5 +1,243 @@
 list: ~138
+# Curated answers for the list "~138" (bank file p138.js), in our own words. How this file works is at the top of
+# tools/curate.js. Prompts that use the list:
+#   138 | Name a condiment or sauce
+# Then: node tools/curate.js check ~138
+# The data already has hundreds of sauces from every cuisine. This file ranks what people really say, puts the
+# common data answers (chocolate sauce, tabasco) on the said list so they do not pay 90, adds the table toppings
+# it missed, and folds duplicates into one answer.
+
+[said]
+# The burger-and-fries bottles first, then dipping sauces, then pasta and the rest of the cupboard.
+ketchup
+mayo
+mustard
+--- 3
+ranch
+bbq sauce
+hot sauce
+soy sauce
+sriracha
+salsa
+relish
+--- 10
+honey mustard
+buffalo sauce
+tartar sauce
+teriyaki
+sweet and sour
+guacamole
+hummus
+gravy
+alfredo
+marinara
+tomato sauce
+pesto
+worcestershire
+a1 sauce
+vinegar
+olive oil
+thousand island
+cheese sauce
+nacho cheese
+blue cheese dressing
+--- 30
+# 70 from here: everyday condiments and sauces fewer people say first.
+hoisin
+sour cream
+honey
+peanut butter
+jam
+butter
+maple syrup
+salt and pepper
+italian dressing
+caesar dressing
+vinaigrette
+balsamic
+horseradish
+dijon
+yellow mustard
+cranberry sauce
+apple sauce
+hp sauce
+mint sauce
+salad cream
+duck sauce
+plum sauce
+sweet chili
+fish sauce
+oyster sauce
+peanut sauce
+tabasco
+franks redhot
+cholula hot sauce
+chick fil a sauce
+canes sauce
+big mac sauce
+fry sauce
+yum yum
+eel
+chipotle mayo
+spicy mayo
+garlic sauce
+curry sauce
+pico de gallo
+chile con queso
+bechamel
+hollandaise
+bearnaise
+chocolate
+caramel
+pickle
+jelly
+nutella
+miso
+tahini
+kimchi
+sauerkraut
+chutney
+mango chutney
+raita
+mole
+salsa verde
+enchilada
+vodka
+bolognese
+carbonara
+malt vinegar
+lemon juice
+lime juice
+yogurt
+dipping sauce
+white sauce
+mushroom sauce
+peppercorn sauce
+burger sauce
+wing sauce
+miracle whip
+salad dressing
+french onion dip
+spinach dip
+bean dip
+marmite
+whipped cream
+hot fudge
+chocolate syrup
+strawberry sauce
+cheez whiz
+alabama white
+piri piri
+red pepper flakes
+parmesan
+sesame oil
+ketchup and mayo
+
+[lure]
+# The "clever" sauces people reach for.
+wasabi
+chimichurri
+tzatziki
+gochujang
+harissa
+chamoy
+chili crisp
+aioli
+
+[gem]
+# Real sauces a few players will know: the Filipino ketchup made from bananas, Lebanon's whipped garlic sauce,
+# Haiti's pickled pepper slaw, the Iraqi mango pickle sauce, Yemen's green chili paste, the Balkan red pepper
+# relish, Mexico's crunchy chili oil, and Washington DC's carry-out wing sauce.
+banana ketchup
+toum
+pikliz
+amba
+zhug
+ajvar
+salsa macha
+mumbo sauce
 
 [add]
-# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
-caper|capers
+# Table toppings and sauces the list was missing.
+Marmite
+Vegemite
+Branston pickle|branston
+Spicy mayo|sriracha mayo|spicy mayonnaise
+Kewpie|kewpie mayo|japanese mayo
+Mayo ketchup|mayoketchup
+Polynesian sauce|polynesian
+Hot honey|mikes hot honey
+Tapatio|tapatio hot sauce
+El Yucateco
+Chili garlic sauce|chilli garlic sauce
+Sesame oil
+Rice vinegar|rice wine vinegar
+Apple cider vinegar|cider vinegar
+Red wine vinegar
+Red pepper flakes|chili flakes|chilli flakes|crushed red pepper
+Furikake
+Shichimi togarashi|togarashi|shichimi
+Tajin|tajín
+Old Bay
+Parmesan|parmesan cheese|grated parmesan
+Whipped cream|cool whip|squirty cream
+Hot fudge|hot fudge sauce|fudge sauce
+Chocolate syrup|hersheys syrup
+Butterscotch|butterscotch sauce
+Golden syrup
+Ketchup and mayo|fry dip
+Cocktail sauce|seafood sauce
+Honey barbecue|honey bbq
+Garlic butter
+Gravy|brown gravy
+# Spellings people type
+thousand island|thousand island dressing
+a1 sauce|a1
+aioli|garlic aioli|garlic mayo
+jus|au jus
+llajua|llajwa
+adjika|ajika
+green goddess|green goddess dressing
+raita|cucumber raita
+salt and pepper|salt|table salt|black pepper|pepper
+ketchup|heinz|heinz ketchup
+bbq sauce|sweet baby rays|sweet baby ray's
+
+[drop]
+# Spices, herbs and cooking steps, not condiments or sauces.
+Mace
+Cardamom
+Bouquet garni
+Roux
+Salt substitute
+mash
+Master stock
+French mother sauces
+Emulsion sauce
+Dessert sauce
+# Dishes, not sauces.
+Okro soup
+Matapa
+tripas
+negresco pasta
+# The same sauce twice: the other name is a spelling of it now.
+Thousand Island dressing
+A1
+garlic aioli
+Au jus
+Llajwa
+ajika
+green goddess dressing
+cucumber raita
+neapolitan ragu
+sauce gribiche
+sauce robert
+sauce lyonnaise
+sauce mousseline
+sauce poivrade
+sauce perigueux
+sauce ravigote
+sauce charcutiere
+sauce paloise
+albert sauce
+Heinz Tomato Ketchup

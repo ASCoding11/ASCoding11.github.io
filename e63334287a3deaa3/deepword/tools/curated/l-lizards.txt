@@ -1,0 +1,357 @@
+list: lizards
+# Curated answers for the list "lizards" (bank file l-lizards.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   433 | Name a kind of lizard
+# Then: node tools/curate.js check lizards
+#
+# The data has about 2,700 species, nearly all of them deep. This file ranks what people say, adds the pet-shop
+# names, short names and group names the data has no row for (tree monitor, mourning gecko, leopard lizard), and
+# drops a few snakes that came in with the lizards.
+# Not lizards, and left out on purpose (people do say them): salamander, newt, axolotl, tuatara, crocodile,
+# alligator, snake, dinosaur. The data's "Mosasaur" is kept (mosasaurs are sea-going relatives of monitors) but
+# ranked, so it does not pay 90.
+
+[said]
+# What a class of 100 says, most said first: the pets, the zoo, then the back garden.
+gecko
+iguana
+chameleon
+--- 3
+komodo dragon
+bearded dragon
+monitor lizard
+gila monster
+skink
+anole
+horned lizard
+--- 10
+leopard gecko
+green iguana
+blue tongued skink
+crested gecko
+tegu
+water dragon
+house gecko
+tokay gecko
+veiled chameleon
+legless lizard
+common lizard
+wall lizard
+water monitor
+nile monitor
+savannah monitor
+panther chameleon
+day gecko
+goanna
+agama
+uromastyx
+--- 30
+# Past here an answer scores 70: lizards most people who know lizards know, and the plain lizard with a place
+# or colour in front of it.
+jacksons chameleon
+flying gecko
+leaf tailed gecko
+gargoyle gecko
+fat tailed gecko
+lace monitor
+chuckwalla
+desert iguana
+rhinoceros iguana
+fence lizard
+collared lizard
+whiptail
+sand lizard
+beaded lizard
+shingleback
+spiny lizard
+alligator lizard
+green lizard
+five lined skink
+brown anole
+land iguana
+rock iguana
+spiny tailed iguana
+common house gecko
+mediterranean house gecko
+tropical house gecko
+central bearded dragon
+texas horned lizard
+desert horned lizard
+common wall lizard
+italian wall lizard
+common chameleon
+western fence lizard
+black iguana
+blue iguana
+plumed basilisk
+brown basilisk
+bengal monitor
+common agama
+sand goanna
+oriental garden lizard
+mosasaur
+worm lizard
+night lizard
+racerunner
+side blotched lizard
+red tegu
+gold tegu
+crocodile monitor
+ackie
+eastern glass lizard
+common garden skink
+tree monitor
+emerald tree monitor
+knight anole
+fire skink
+crocodile skink
+curly tailed lizard
+lava lizard
+zebra tailed lizard
+earless lizard
+western whiptail
+six-lined racerunner
+giant madagascar day gecko
+gold dust day gecko
+megalania
+mourning gecko
+blotched blue-tongued skink
+earless dragon
+forest dragon
+rock agama
+leopard lizard
+pygmy chameleon
+parsons chameleon
+common wall gecko
+indo-pacific gecko
+western skink
+broad-headed skink
+ground skinks
+ocellated lizard
+plated lizard
+girdled lizard
+
+[lure]
+# The "clever" picks lots of people reach for.
+thorny devil
+basilisk
+frilled lizard
+marine iguana
+slow worm
+glass lizard
+flying dragon
+armadillo lizard
+
+[gem]
+# Real, findable, and a small joy to think of: the gecko that looks like a dead leaf, the pink two-legged
+# burrower, the skink that swims through sand, the legless lizard with the Russian name, the "Spider-Man" agama,
+# the monitor with no ear openings, the snail-cracking swamp lizard, and Australia's biggest lizard.
+satanic leaf-tailed gecko
+mexican mole lizard
+sandfish
+sheltopusik
+mwanza flat-headed rock agama
+earless monitor lizard
+caiman lizard
+perentie
+
+[deep]
+
+[add]
+# ---- more spellings for the answers people say most
+gecko|geckos|gecko lizard|geko lizard|getko|geckoe|ghecko
+iguana|iguanas|iguano|eguana|iquana
+chameleon|chameleons|camelion|chamelon|chamillion|chamilion|kameleon|camilion|chamellion|chamaeleon
+komodo dragon|komodo dragons|kamodo dragon|komoto dragon|commodo dragon|comodo|komodo lizard|kommodo dragon|komodo dragan
+bearded dragon|beardie|beardy|bearded dragons|pogona|beardies|berded dragon|bearded dragin
+monitor lizard|varanus|varanid|moniter lizard|monitor lizards
+gila monster|gila monsters|heloderma|hila monster|gilla monster|gila lizard|heela monster
+skink|skinks|skink lizard|scink|skinc
+anole|anoles|anolis|anole lizard|american chameleon|anol|annole
+horned lizard|horned lizards|horned frog|horn lizard|horned lizzard
+leopard gecko|leopard geckos|leo|leopard geko|lepard gecko|leopard gecco
+crested gecko|crestie|crested geckos|crested geko|cresty|new caledonian crested gecko
+blue tongued skink|blue tongue|bluey|bluetongue|blue-tongued skink|blue tounge skink|blue tounge lizard|tiliqua|blue tongued skinks|blue-tongue lizard|blue tongue skinks
+frilled lizard|frilly|frill neck|frill neck lizard|frillneck|frilled neck dragon|frilled-neck lizard|frill-necked lizard|frilled lizards|frill necked dragon|frilly lizard
+thorny devil|moloch|thorny devil lizard|thorny devils
+basilisk|basilisks|basalisk|bassilisk
+marine iguana|marine iguanas|galapagos marine iguana|galapagos iguana
+green iguana|common iguana|green iguanas|american iguana
+tegu|tegus|tegu lizard|argentine tegu|black and white tegu|argentine black and white tegu|argentine giant tegu|giant tegu|tegue
+slow worm|slowworm|blindworm|blind worm|slow-worm|slow worms
+glass lizard|glass lizards|jointed snake
+water dragon|water dragons|eastern water dragon|asian water dragon|green water dragon|gippsland water dragon
+house gecko|house geckos|dtella
+tokay gecko|tokay|tokay geckos|tokay geko
+veiled chameleon|veiled chameleons|yemen veiled chameleon
+panther chameleon|panther chameleons
+jacksons chameleon|jackson chameleon|three horned chameleon|three-horned chameleon|jacksons three horned chameleon
+day gecko|day geckos|phelsuma
+flying gecko|kuhl's flying gecko|kuhls flying gecko|parachute gecko|flying geckos
+leaf tailed gecko|leaf-tailed gecko|leaf tail gecko|uroplatus|leaftail gecko|leaf geckos
+gargoyle gecko|gargoyle geckos|garg
+fat tailed gecko|fat-tailed gecko|aft gecko
+water monitor|salvator|water monitors
+savannah monitor|savanna monitor|bosc monitor|sav monitor|exanthematicus
+lace monitor|lacie|tree goanna
+goanna|goannas|gohanna
+perentie|perenty|perentie monitor
+flying dragon|draco|draco volans|gliding lizard|flying dragon lizard|flying lizards|flying dragons
+agama|agamas|agama lizard|red headed agama|red-headed rock agama|red headed rock agama|rainbow lizard|agama agama
+uromastyx|uromastix|uro|mastigure|dabb lizard|dab lizard|dhub|spiny-tailed lizard|uromastyxes
+chuckwalla|chuckwallas|chuckawalla|chuckwala
+rhinoceros iguana|rhino iguana
+fence lizard|fence lizards|fence swift
+collared lizard|collared lizards|mountain boomer
+whiptail|whiptails
+beaded lizard|beaded lizards
+armadillo lizard|armadillo lizards
+shingleback|sleepy lizard|bobtail|stumpy tail|stumpy|pinecone lizard|pine cone lizard|bog-eye|boggi|two-headed skink
+spiny lizard|spiny lizards|swift lizard
+five lined skink|blue tailed skink|blue-tailed skink|bluetail skink|five-lined skink|american five lined skink
+worm lizard|worm lizards|amphisbaenian|amphisbaena
+legless lizard|legless lizards
+common lizard|common lizards
+wall lizard|wall lizards
+sand lizard|sand lizards
+green lizard|green lizards|lacerta
+ocellated lizard|jeweled lizard|jewelled lizard|jewelled lacerta|jeweled lacerta|eyed lizard
+rock iguana|rock iguanas
+spiny tailed iguana|spinytail iguana|ctenosaur|spiny-tailed iguana
+land iguana|land iguanas
+ackie|ackies|ridge tailed monitor|ridge-tailed monitor|ackie dwarf monitor
+crocodile monitor|tree crocodile|croc monitor
+crocodile skink|crocodile skinks
+sandfish|sand fish|sandfish lizard
+caiman lizard|caiman lizards
+curly tailed lizard|curly tail|curlytail lizard|curly-tailed lizard
+girdled lizard|girdled lizards
+night lizard|night lizards
+alligator lizard|alligator lizards
+knight anole|knight anoles
+brown anole|brown anoles|bahaman anole
+pygmy chameleon|pygmy chameleons|pigmy chameleon
+mosasaur|mosasaurs|mosasaurus
+megalania|giant ripper lizard|varanus priscus
+sheltopusik|scheltopusik|european legless lizard|pallas glass lizard|pallas's glass lizard|european glass lizard
+mexican mole lizard|ajolote|mole lizard|bipes|baja worm lizard
+satanic leaf-tailed gecko|satanic leaf tail gecko|satanic gecko|satanic leaf gecko|phantastic leaf-tailed gecko
+earless monitor lizard|earless monitor|borneo earless monitor|bornean earless monitor
+mwanza flat-headed rock agama|spiderman agama|spider-man agama|spiderman lizard|spider-man lizard|mwanza agama
+chinese crocodile lizard|crocodile lizard
+giant girdled lizard|sungazer|sungazer lizard|sun gazer
+solomon islands skink|monkey tailed skink|monkey-tailed skink|monkey skink|prehensile-tailed skink
+emerald tree monitor|green tree monitor
+rock monitor|black throated monitor|black-throated monitor|white-throated monitor
+sand goanna|gould's monitor|goulds monitor|sand monitor|gould's goanna
+mertens' water monitor|mertens monitor|mertens' monitor
+new caledonia giant gecko|leachie|leachianus|leachie gecko
+mossy prehensile-tailed gecko|chahoua|chahoua gecko|mossy gecko
+turquoise dwarf gecko|electric blue gecko|electric blue day gecko
+common wall gecko|moorish wall gecko|tarentola|crocodile gecko
+mediterranean house gecko|mediterranean gecko
+gold dust day gecko|gold dust gecko
+malagasy giant chameleon|giant chameleon|oustalets chameleon
+western fence lizard|blue belly|blue belly lizard|bluebelly|blue-belly lizard
+oriental garden lizard|garden lizard|bloodsucker lizard|calotes|eastern garden lizard|crested tree lizard
+philippine sailfin lizard|sailfin dragon|hydrosaurus|philippine sailfin dragon
+common butterfly lizard|butterfly agama
+egyptian mastigure|egyptian uromastyx
+ornate mastigure|ornate uromastyx
+six-striped long-tailed lizard|long tailed lizard|long-tailed grass lizard|long tailed grass lizard|asian grass lizard
+texas horned lizard|texas horned toad
+common garden skink|garden skink|pale-flecked garden sunskink
+central netted dragon|netted dragon
+proboscis anole|pinocchio lizard|pinocchio anole
+central bearded dragon|inland beardie
+galápagos pink land iguana|pink land iguana|galapagos pink iguana
+plumed basilisk|green basilisk lizard|green crested basilisk
+spinifex snake-eyed snake|spinifex snake-eyed skink
+# ---- short names, pet-shop names and group names the data has no row for
+Tree monitor|tree monitors
+Blue tree monitor|blue-spotted tree monitor|macrae's tree monitor
+Timor monitor|spotted tree monitor
+Pygmy monitor|dwarf monitor|pygmy monitors
+gray's monitor|butaan
+Mourning gecko|mourning geckos
+Web-footed gecko|web footed gecko|namib sand gecko|palmato gecko|namib gecko|namib web-footed gecko
+Cave gecko|chinese cave gecko
+White-lined gecko|white lined gecko|skunk gecko
+Viper gecko
+Velvet gecko|velvet geckos
+Barking gecko|thick-tailed gecko|thick tailed gecko|common barking gecko|underwoodisaurus
+Bent-toed gecko|bent toed gecko|bow-fingered gecko
+ocelot gecko|madagascar ground gecko|pictus gecko
+Stump-toed gecko|stump toed gecko|four-clawed gecko
+Raukawa gecko|new zealand common gecko
+Jaragua dwarf gecko|jaragua sphaero|jaragua gecko
+Nano-chameleon|nano chameleon|brookesia nana
+Leopard lizard|leopard lizards
+Galliwasp|galliwasps
+Ameiva|jungle runner|jungle runners|ameivas
+green spiny lizard|emerald swift|malachite spiny lizard
+Mountain horned lizard
+Tree skink|tree skinks
+Emerald tree skink|emerald skink
+Water skink|eastern water skink
+Sand skink|sand skinks
+Sun skink|common sun skink|many-lined sun skink|mabuya
+Rainbow mabuya|five-lined mabuya|rainbow mabuya skink
+African striped skink
+Gidgee skink|gidgee spiny-tailed skink
+Shore skink
+blotched blue-tongued skink|blotched blue-tongue|blotched blue tongue|blotchy
+Northern blue-tongue|northern blue tongue skink|northern blue-tongued skink
+Eastern blue-tongue|eastern blue tongue lizard|eastern blue-tongued lizard|common blue-tongue
+centralian blue-tongued skink|centralian blue-tongue|centralian blue tongue
+western blue-tongued lizard|western blue-tongue|western blue tongue|western blue-tongued skink
+Rock agama|rock agamas
+Tree agama|tree agamas
+Steppe agama
+roughtail rock agama|hardun|stellion|star lizard|stellagama
+Forest dragon|forest dragons|anglehead lizard|angle-headed dragon|angle headed dragon|rainforest dragon
+Southern angle-headed dragon|southern forest dragon
+Mountain horned dragon|pricklenape|horned agama
+Military dragon
+Painted dragon
+Tawny dragon
+Earless dragon|earless dragons
+Pebble dragon|pebble-mimic dragon
+Nobbi dragon|nobbi
+Tommy roundhead
+Canegrass dragon
+gilbert's dragon|ta-ta lizard|ta ta lizard|tata lizard
+Western bearded dragon
+hump nosed lizard|lyre-headed lizard|lyre headed lizard
+Kangaroo lizard
+Monkey lizard|monkey lizards
+Tree iguana|tree iguanas|liolaemus
+Thornytail iguana|thorny tailed lizard|thorny-tailed iguana
+Weapontail|hoplocercus
+Wood lizard|woodlizard|wood lizards|enyalioides
+Tree runner|collared tree runner|collared treerunner
+Club-tailed iguana|clubtail iguana
+Madagascar iguana|malagasy iguana|oplurus
+Striped basilisk
+Casque-headed lizard|casquehead iguana|casque headed iguana
+False chameleon|cuban false chameleon|cuban false anole
+Crested anole
+Bark anole
+Cuban green anole
+Checkered whiptail
+desert night lizard|yucca night lizard
+Canary Island lizard|gallotia|canary lizard
+italian wall lizard|ruin lizard
+
+[drop]
+# Snakes that came in with the lizards, two second copies (their names are spellings above), and one old name for the bearded dragon that reads as a slur.
+Leonard's Pipe Snake
+Galapagos Marine Iguana
+Scheltopusik
+Sumatran Giant Blind Snake
+Kinabalu Giant Blind Snake
+Günther's Writhing Snake
+bearded dragon|jew lizard
+
+[show]
+spinifex snake-eyed snake|Spinifex snake-eyed skink

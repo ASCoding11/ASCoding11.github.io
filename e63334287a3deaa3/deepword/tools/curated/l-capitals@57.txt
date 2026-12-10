@@ -1,0 +1,48 @@
+prompt: 57 | Name a capital city that starts with B
+# List "capitals", filter ^b. All 28 capitals on the list whose English name starts with B are here, checked one
+# by one (the list file's [drop] took out the nicknames and old names that let London, Sarajevo, Podgorica and
+# Tashkent in). Dublin passes under its Irish name, Baile Atha Cliath, and pays 70.
+
+[said]
+# The three everybody has, then Europe's and South America's B capitals.
+berlin
+beijing
+buenos aires
+--- 3
+bangkok
+brussels
+budapest
+baghdad
+brasilia
+bogota
+bern
+--- 10
+beirut
+belfast
+bucharest
+belgrade
+baku
+bratislava
+bamako
+brazzaville
+bridgetown
+
+[lure]
+
+[deep]
+# Nothing to write: Bangui and Basseterre are deep because no said line names them, like the gems.
+
+[gem]
+# Brunei's long one, Kyrgyzstan, Belize, Burundi's old capital on the lake, The Gambia, Guinea-Bissau and South
+# Africa's judicial capital.
+bandar seri begawan
+bishkek
+belmopan
+bujumbura
+banjul
+bissau
+bloemfontein
+
+[add]
+
+[drop]

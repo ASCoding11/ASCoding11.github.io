@@ -1,0 +1,358 @@
+list: horns
+# Curated answers for the list "horns" (bank file l-horns.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   80 | Name an animal with horns or antlers
+# Then: node tools/curate.js check horns
+#
+# What counts: true horns (cattle, sheep, goats, antelope), antlers (deer), rhino horns, the giraffe family's
+# ossicones, and the horned reptiles, birds, beetles, dinosaurs and legends prompts.js already takes.
+# Left out on purpose: tusks (elephant, walrus, warthog, babirusa), the antler-less deer (water deer, musk deer),
+# and things that are only spiky (thorny devil, hornworm).
+
+[said]
+# What a class of 100 says, most said first: the deer family and the farm, then the safari.
+deer
+moose
+goat
+--- 3
+cow
+rhino
+ram
+elk
+reindeer
+buffalo
+antelope
+--- 10
+gazelle
+ox
+yak
+water buffalo
+mountain goat
+wildebeest
+ibex
+impala
+musk ox
+white tailed deer
+longhorn
+highland cow
+red deer
+kudu
+oryx
+springbok
+devil
+minotaur
+pronghorn
+mule deer
+--- 30
+# Past here an answer scores 70: animals most people know, and the everyday animal with a place or colour in
+# front of it (so "black rhino" or "Alaska moose" does not pay 90).
+eland
+black rhinoceros
+white rhinoceros
+roe deer
+fallow deer
+sika deer
+chamois
+dik dik
+jackson chameleon
+horned lizard
+horned toad
+zebu
+wild goat
+african buffalo
+indian rhinoceros
+woolly rhinoceros
+javan rhinoceros
+sumatran rhinoceros
+northern white rhinoceros
+southern white rhinoceros
+european bison
+plains bison
+wood bison
+aurochs
+greater kudu
+common eland
+blue wildebeest
+black wildebeest
+thomson's gazelle
+arabian oryx
+sable antelope
+gemsbok
+waterbuck
+mouflon
+dall sheep
+mountain sheep
+black-tailed deer
+barren-ground caribou
+boreal woodland caribou
+peary caribou
+roosevelt elk
+rocky mountain elk
+tule elk
+alaska moose
+desert bighorn sheep
+rocky mountain bighorn sheep
+rocky mountains mule deer
+scottish red deer
+billy goat
+brahman
+horned dinosaur
+
+[lure]
+# The "clever" picks lots of people reach for.
+narwhal
+unicorn
+giraffe
+triceratops
+rhinoceros beetle
+stag beetle
+jackalope
+horned owl
+
+[gem]
+# Real, findable, and a small joy to think of: corkscrew horns, a balloon nose, the biggest antlers ever, the
+# giraffe's forest cousin, a sheep with four horns, the "Asian unicorn", a beetle and an antelope with four.
+markhor
+saiga
+irish elk
+okapi
+jacob sheep
+saola
+hercules beetle
+four-horned antelope
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+deer|buck|stag deer|antlered deer|male deer|dear
+cow|cattle|domestic cattle|domestic cow|steer|bullock|bulls|cows|dairy cow|bos taurus|toro
+ox|oxen|oxes|draft ox
+goat|goats|he goat|nanny goat|farm goat
+ram|bighorn|big horn sheep|big horn|bighorn ram|rams|domestic sheep|male sheep|horned sheep|sheeps
+rhino|rino|rhyno|rhinos
+moose|mooses|bull moose
+elk|bull elk|elks
+reindeer|rudolph|reindeers|cariboo|carabou
+buffalo|buffalos|buffaloes|buffallo|bufalo|bisons
+antelope|antelopes
+water buffalo|swamp buffalo|swamp-type water buffalo
+african buffalo|cape buffalo|cape buffalos|african cape buffalo
+musk ox|musk-ox|muskoxen
+mountain goat|mountain goats|rocky mountain goats
+wildebeest|wildebeests|wildebeast|wildabeast|gnus
+white tailed deer|white-tailed deer|whitetailed deer|white tailed buck|key deer|coues deer
+black-tailed deer|blacktail|blacktail deer|black tail deer|sitka blacktail|sitka black-tailed deer
+red deer|red stag|hart|hind deer
+roe deer|roebuck|roe buck|roe
+mule deer|muley|mulie
+longhorn|long horn|longhorn cattle|longhorn cow|longhorn bull|texas long horn|english longhorn
+highland cow|highland cattle|scottish highland cow|highland coo|heilan coo|hairy coo|highlander cow
+zebu|brahma|humped cattle|cebu
+yak|domestic yak|yaks
+gazelle|gazelles|gazel
+ibex|ibexes|steinbock|capra ibex|wild ibex
+oryx|oryxes
+kudu|koodoo|kudus
+eland|elands
+sable antelope|sable
+roan antelope|roan
+gemsbok|gemsbuck
+bongo|mountain bongo|bongo antelope
+okapi|forest giraffe|zebra giraffe
+giraffe|giraffes|girafe
+narwhal|narwhals|unicorn of the sea|sea unicorn
+unicorn|unicorns|unicorn horse
+devil|demon|satan|the devil|lucifer
+triceratops|triceratop|three horned dinosaur
+rhinoceros beetle|rhino beetle|unicorn beetle|horned beetle
+stag beetle|stag beetles|pinching bug
+horned lizard|horned lizards|texas horned lizard
+horned owl|horned owls|great horned owls
+jackson chameleon|jackson's chameleon|jacksons chameleon|three horned chameleon|three-horned chameleon|horned chameleon
+pronghorn|pronghorns|prong horn
+woolly rhinoceros|woolly rhino|wooly rhino|wooly rhinoceros|woolly rhinos
+indian rhinoceros|one horned rhinoceros|one-horned rhinoceros
+irish elk|megaloceros|giant irish deer|irish giant deer|giant elk
+aurochs|auroch|urus|wild ox
+european bison|zubr|european buffalo
+gaur|seladang|indian gaur
+gayal|mithun|mithan
+banteng|bali cattle
+saola|asian unicorn|sao la
+kouprey|forest ox
+tamaraw|mindoro buffalo
+southern pudu|pudu|pudu deer
+père david's deer|milu|pere david deer
+chital|cheetal|chital deer|spotted axis deer
+sambar deer|sambhar|sambar stag
+southern red muntjac|kakar
+brocket deer|brocket|brockets
+brown brocket|gray brocket
+bharal|blue sheep|himalayan blue sheep|naur
+barbary sheep|arui|audad
+argali|mountain argali|argali sheep
+mouflon|moufflon|muflon
+dall sheep|dall's sheep|dall ram
+snow sheep|siberian bighorn sheep
+markhor|screw horn goat|screw-horned goat|markhoor
+saiga|saiga tatarica
+cretan goat|kri kri|kri-kri|agrimi
+wild goat|feral goat|bezoar goat
+alpine ibex|bouquetin
+chamois|gams|shammy
+visayan spotted deer|phillipine spotted deer
+giant eland|derby eland
+tibetan antelope|tibetan chiru|chiru antelope
+springbok|springboks|spring bok
+thomson's gazelle|tommy|tommie|thompsons gazelle|thompson's gazelle|thompson gazelle
+grant's gazelle|grants gazelle|grant gazelle
+gerenuk|giraffe gazelle|giraffe antelope|waller's gazelle
+klipspringer|klip springer
+four-horned antelope|four horned antelope|4 horned antelope|chausingha
+nilgai|blue bull|bluebull|nilgau|blue cow
+blackbuck|black buck
+cape grysbok|grysbok
+common tsessebe|sassaby
+hartebeest|hartebeests|hartebeast
+impala|common impala|impalas
+waterbuck|common waterbuck|water buck
+giant bison|bison latifrons|longhorn bison
+reedbuck|reed buck
+# ---- farm and breed names people use as the word
+Billy goat|billygoat|billy goats|billy
+Brahman|brahman bull|brahman cattle|brahma bull|brahman cow
+Ankole-Watusi|watusi|ankole|ankole cattle|watusi cattle|ankole watusi|ankole longhorn|watusi bull
+Spanish fighting bull|fighting bull|toro bravo|toro de lidia|bullfighting bull
+Jacob sheep|jacob|jacob ram|four horned sheep|four-horned sheep
+Merino|merino sheep|merino ram
+Dorset Horn|dorset sheep|dorset horn sheep
+Scottish Blackface|blackface sheep|scottish blackface sheep|blackie
+Manx Loaghtan|loaghtan|manx sheep
+Racka|racka sheep|hungarian racka
+Hebridean sheep|hebridean
+Soay sheep|soay
+Icelandic sheep
+Navajo-Churro|churro sheep|navajo churro
+Hungarian Grey|hungarian grey cattle|hungarian gray cattle|hungarian steppe cattle
+Angora goat|angora
+Cashmere goat|kashmir goat|pashmina goat|changthangi
+Boer goat|boer
+Pygmy goat|pigmy goat|african pygmy goat
+Girgentana|girgentana goat
+Chillingham cattle|chillingham wild cattle|white park cattle|white park
+Sanga cattle|sanga|nguni|nguni cattle
+# ---- deer, antelope and wild cattle the data missed
+Anoa|anoas
+Horned dinosaur|ceratopsian|ceratopsid|horned dinosaurs
+Eucladoceros|bush-antlered deer|bush antlered deer
+Elasmotherium|siberian unicorn|thin plate beast|thin-plate beast
+Chinkara|indian gazelle
+Megacerops|brontotherium|brontothere|titanothere|thunder beast
+Arsinoitherium
+Uintatherium
+Sivatherium
+Synthetoceras
+Horned gopher|ceratogaulus
+Pelorovis|giant african buffalo
+Meiolania|horned turtle
+# ---- horned dinosaurs
+Styracosaurus|styracosaur
+Pentaceratops
+Torosaurus
+Carnotaurus|carnotaur|carnotorus
+Ceratosaurus
+Centrosaurus
+Chasmosaurus
+Diabloceratops
+Kosmoceratops
+Einiosaurus
+Nasutoceratops
+Sinoceratops
+Regaliceratops
+Medusaceratops
+Albertaceratops
+Zuniceratops
+Wendiceratops
+Utahceratops
+Coahuilaceratops
+Agujaceratops
+Anchiceratops
+Arrhinoceratops
+Eotriceratops
+Nedoceratops
+Titanoceratops
+Vagaceratops
+Spinops
+Xenoceratops
+Lokiceratops
+Machairoceratops
+Monoclonius
+Coronosaurus
+Rubeosaurus
+Majungasaurus
+Rajasaurus
+Dracorex
+Stygimoloch
+# ---- reptiles, amphibians, birds and fish with horns
+Horned viper|desert horned viper|saharan horned viper|horned desert viper|cerastes
+Sidewinder|horned rattlesnake|sidewinder rattlesnake
+Rhinoceros viper|river jack|rhino viper
+Horned adder
+Nose-horned viper|nose horned viper|sand viper|long-nosed viper
+Horned frog|pacman frog|pac man frog|argentine horned frog|south american horned frog|ornate horned frog
+Long-nosed horned frog|malayan horned frog|leaf frog
+Rhinoceros chameleon
+Owen's chameleon|owens chameleon
+Johnston's chameleon|johnstons chameleon|ruwenzori three-horned chameleon
+Horned anole
+Mountain horned dragon|horned agama|mountain horned lizard
+Horned screamer
+Horned lark|shore lark
+Horned grebe|slavonian grebe
+Horned guan
+Horned coot
+Rhinoceros hornbill|rhino hornbill
+Rhinoceros auklet|rhino auklet
+Unicornfish|unicorn fish|naso tang|bluespine unicornfish
+Longhorn cowfish|cowfish|cow fish|long horned cowfish|horned boxfish
+# ---- beetles and other small animals with real horns
+Hercules beetle|hercules beetles
+Atlas beetle
+Elephant beetle
+Goliath beetle
+Dung beetle|horned dung beetle|dung beetles|bull headed dung beetle
+Ox beetle
+Japanese rhinoceros beetle|kabuto|kabutomushi|japanese horned beetle
+Five-horned rhinoceros beetle|five horned beetle
+Caucasus beetle
+Triceratops beetle
+Antler fly|antlered fly|moose fly
+# ---- legends (prompts.js already takes unicorn, devil and minotaur)
+Jackalope|jackelope|jackalopes|antlered rabbit|horned rabbit|horned hare|wolpertinger
+Satyr|faun|satyrs|fauns|pan
+Qilin|kirin|kylin
+Krampus
+
+[drop]
+# Not a kind of animal (a freemartin is a calf born twin to a bull), or a second copy of an answer above (its
+# names are added back as spellings under [add]).
+Freemartin
+Cattle
+Domestic Cattle
+Domestic Sheep
+woolly rhino
+swamp-type water buffalo
+Common Impala
+Common Waterbuck
+Derby Eland
+Blue Sheep
+Gray brocket
+Phillipine Spotted Deer
+Elaphurus
+thin-plate beast
+bush-antlered deer
+
+[show]
+goa|Tibetan gazelle
+giant bison|Giant bison

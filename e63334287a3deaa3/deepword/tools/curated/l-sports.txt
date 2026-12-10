@@ -1,0 +1,457 @@
+list: sports
+# Curated answers for the list "sports" (bank file l-sports.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   278 | Name a sport
+#   279 | Name a sport played with a ball              (l-sports@279.txt)
+#   280 | Name a sport that starts with S              (l-sports@280.txt)
+#   298 | Name a sport you can play on ice or snow     (l-sports@298.txt)
+#   299 | Name a sport you do in or on the water       (l-sports@299.txt)
+#   589 | Name a sport that is played with a net       (l-sports@589.txt)
+#   590 | Name a sport that uses a racket, bat, stick or club   (l-sports@590.txt)
+#   591 | Name a sport you could still play in the rain (l-sports@591.txt)
+#   592 | Name a team sport                            (l-sports@592.txt)
+#   593 | Name a sport you can do completely on your own (l-sports@593.txt)
+#   594 | Name a sport that has a goalkeeper or goalie (l-sports@594.txt)
+#   595 | Name a sport done on wheels                  (l-sports@595.txt)
+#   596 | Name a sport that involves an animal         (l-sports@596.txt)
+#   597 | Name a sport where you aim at a target       (l-sports@597.txt)
+#   598 | Name a sport where you would wear a helmet   (l-sports@598.txt)
+#   599 | Name a sport that is all about jumping or flipping (l-sports@599.txt)
+#   600 | Name a sport played on a court               (l-sports@600.txt)
+#   601 | Name a sport that uses a board               (l-sports@601.txt)
+#   602 | Name a sport with a ball smaller than your fist (l-sports@602.txt)
+#   603 | Name a sport that ends in "ing"              (l-sports@603.txt)
+#   604 | Name a sport that starts with B              (l-sports@604.txt)
+#   605 | Name a sport that starts with T              (l-sports@605.txt)
+#   606 | Name a sport with exactly six letters        (l-sports@606.txt)
+# Then: node tools/curate.js check sports
+
+[said]
+# What 100 students say, most said first: the big school and TV sports, then gym class and the Olympics on TV,
+# then the rest of what most people have heard of.
+soccer
+basketball
+american football
+--- 3
+baseball
+tennis
+volleyball
+hockey
+golf
+swimming
+softball
+--- 10
+track
+lacrosse
+wrestling
+gymnastics
+boxing
+bowling
+cricket
+rugby
+badminton
+table tennis
+running
+skateboarding
+skiing
+pickleball
+cheerleading
+snowboarding
+surfing
+field hockey
+cycling
+cross country
+--- 30
+dodgeball
+water polo
+figure skating
+diving
+fencing
+archery
+karate
+mma
+ultimate frisbee
+kickball
+# Past here an answer scores 70: things nearly everyone knows, but few say first.
+rowing
+handball
+squash
+curling
+ice skating
+racquetball
+netball
+dance
+flag football
+nascar
+formula 1
+horse racing
+equestrian
+rock climbing
+weightlifting
+judo
+taekwondo
+sailing
+triathlon
+marathon
+darts
+billiards
+chess
+esports
+fishing
+yoga
+kayaking
+wwe
+kickboxing
+sprinting
+hurdles
+high jump
+long jump
+pole vault
+shot put
+javelin
+relay
+mini golf
+paintball
+beach volleyball
+speed skating
+bobsled
+ski jumping
+hiking
+hunting
+mountain biking
+bmx
+motocross
+karting
+rodeo
+polo
+roller skating
+jump rope
+trampoline
+futsal
+jiu jitsu
+muay thai
+kung fu
+sumo
+bodybuilding
+powerlifting
+crossfit
+laser tag
+disc golf
+cornhole
+tetherball
+four square
+wiffle ball
+tee ball
+shooting
+skydiving
+scuba diving
+water skiing
+paddleboarding
+wakeboarding
+ballet
+breakdancing
+canoeing
+luge
+skeleton
+decathlon
+discus
+show jumping
+rugby league
+australian rules football
+gaelic football
+synchronized swimming
+cheer
+skipping
+
+[lure]
+# The "weird sport" answers lots of people reach for on purpose.
+quidditch
+sepak takraw
+chess boxing
+cheese rolling
+underwater hockey
+kabaddi
+jai alai
+bossaball
+
+[gem]
+# Real sports with real leagues that a few players will know: Ireland's stick game, the Dutch mixed team game,
+# Russia's winter ball game, India's tag game, skiing behind a horse, the Swiss rebound game, the German volley
+# game, and Afghanistan's horseback game.
+hurling
+korfball
+bandy
+kho kho
+skijoring
+tchoukball
+fistball
+buzkashi
+
+[deep]
+
+[add]
+# "skating" on its own means ice skating to most players (it was a spelling of skateboarding, so the ice prompt refused it)
+ice skating|skating
+# Spellings for answers the list already has.
+rugby|rugby football|rugby union football
+hockey|pond hockey|nhl
+american football|us football|tackle football
+lawn bowls|lawn bowling|bowling on the green|crown green bowling|indoor bowls|carpet bowls
+cycling|cycle racing|bike race
+running|long distance running
+hurdles|hurdle
+sprinting|dash|100 metres|100 meter dash
+kitesurfing|kite boarding
+jiu jitsu|brazilian jiu jitsu|ju jitsu|jujutsu
+kung fu|wushu|gung fu
+tai chi|taichi|tai chi chuan
+kho kho|khokho
+wiffle ball|wiffle|whiffle ball
+rounders|rounder
+taekwondo|tkd
+fishing|bass fishing|carp fishing|deep sea fishing|game fishing
+billiards|eight ball|nine ball|carom billiards
+ice yachting|ice sailing|iceboating
+rowing|sculling|rowing race
+open water swimming|marathon swimming|channel swimming
+weightlifting|olympic lifting
+breakdancing|break dancing|bboying
+synchronized skating|synchro skating
+gaga ball|gagaball
+ballroom dancing|dancesport|dance sport
+equestrian|horseback|equestrianism
+water skiing|water ski
+skeleton|skeleton sled
+hiking|backpacking
+hunting|bowhunting|bow hunting
+sled hockey|sledge hockey|para ice hockey
+floorball|unihockey
+street hockey|ball hockey
+race walking|racewalking|speed walking
+harness racing|trotting
+
+wheelchair rugby|murderball
+windsurfing|sailboarding
+powerboat racing|hydroplane racing
+trials|bike trials|motorcycle trials
+Surf ski|surfski|surf ski racing
+# Ball, bat and goal games the list was missing.
+Canadian football|canadian rules football
+Arena football
+Fistball|faustball
+Kin ball|kinball|kin-ball
+Pushball
+Wallyball
+Throwball
+Newcomb ball|newcomb
+Cycle ball|cycleball|radball
+Horseball
+Motoball
+Gateball
+Chinlone
+Jianzi|shuttlecock kicking|chinese hacky sack
+Sipa
+Peteca
+Frescobol
+Underwater rugby
+Streetball
+3x3 basketball|three on three basketball|3 on 3 basketball
+Tag rugby
+Powerchair football|power soccer
+Amputee football
+Freestyle football
+Calcio storico
+Footbag net
+Bicycle polo|bike polo
+Elephant polo
+Lapta
+Oina
+Kilikiti
+Vigoro
+Punchball
+Ball badminton
+Shinny
+American handball|wall handball|one wall handball
+Beach ultimate
+Guts|guts frisbee
+Disc dog
+Hornussen
+Road bowling|long bullets
+Pitch and putt
+Lagori|seven stones
+Gilli danda
+Torball
+Showdown
+Beep baseball
+Wheelchair curling
+Wheelchair fencing
+Wheelchair racing
+Handcycling|hand cycling
+# Rackets and paddles.
+Frontenis
+Racketlon
+Paddleball
+Pop tennis
+# Aiming and throwing.
+Shooting|sport shooting|target shooting|rifle shooting|pistol shooting|marksmanship
+Clay pigeon shooting|skeet shooting|skeet|trap shooting|sporting clays|clay shooting
+Axe throwing|ax throwing|hatchet throwing
+Knife throwing
+Boomerang throwing|boomeranging
+Kyudo
+Mounted archery|horseback archery|yabusame
+Candlepin bowling|candlepin
+Duckpin bowling|duckpin
+Nine pin bowling|ninepin bowling|kegel
+Washers|washer toss
+Table shuffleboard
+Carrom
+Crokinole
+Tejo
+Ice stock sport|eisstock|ice stock
+hammer throw|hammer
+highland games|tossing the caber
+# Fighting sports.
+Freestyle wrestling
+Greco roman wrestling|greco-roman wrestling
+Folkstyle wrestling|collegiate wrestling|scholastic wrestling
+Sambo
+Savate|french boxing
+Sanda|sanshou|chinese kickboxing
+Hapkido
+Kenpo|kempo
+Pencak silat|silat
+Lethwei|burmese boxing
+Kalaripayattu
+Eskrima|arnis|kali
+Glima
+Schwingen|swiss wrestling
+Oil wrestling
+Mongolian wrestling|bokh
+Kushti|pehlwani
+Jeet kune do
+Tang soo do
+Iaido
+Naginata
+Historical fencing|hema|historical european martial arts
+Jousting|joust
+Gatka
+Shin kicking
+Toe wrestling
+# Running, jumping, throwing and multisport.
+Indoor rowing|rowing machine racing
+Tower running|stair climbing|stair racing
+Skyrunning|mountain running
+Rogaining
+Adventure racing
+Swimrun
+Ekiden
+Nordic combined
+# Gymnastics, cheer and strength.
+Aerobic gymnastics
+Rope climbing
+Mallakhamb|mallakhamba
+Calisthenics|street workout
+Kettlebell sport|girevoy sport|kettlebell lifting
+arm wrestling|armwrestling
+# Water.
+Canoe slalom|whitewater slalom|kayak slalom
+Canoe sprint|sprint canoe|flatwater canoeing
+Sea kayaking|ocean kayaking
+Whitewater kayaking|white water kayaking
+Outrigger canoeing|outrigger|va'a|waka ama
+Bodysurfing|body surfing
+Big wave surfing
+Wing foiling|wing foil|wingsurfing
+Foil surfing|hydrofoil surfing|foiling
+Barefoot water skiing|barefooting
+Spearfishing|spear fishing
+Finswimming|fin swimming
+Cave diving
+Coasteering
+Ice swimming|winter swimming
+Flyboarding|flyboard
+Bog snorkelling|bog snorkeling
+# Snow and ice.
+Ski mountaineering|skimo
+Ski touring|backcountry skiing
+Ski cross|skicross
+Big air
+Slalom|slalom skiing
+Giant slalom
+Super g|super giant slalom
+Speed skiing
+Short track speed skating|short track
+Ice cross downhill|crashed ice
+Ice speedway
+Ice canoeing
+Roller skiing|rollerskiing
+# Wheels and engines.
+Supercross
+Freestyle motocross|fmx
+Superbike racing|superbikes
+Sidecar racing
+Rallycross
+Autocross
+Hill climbing|hillclimb|hill climb racing
+Endurance racing|sports car racing|le mans
+Touring car racing|touring cars
+Formula e
+Truck racing
+Off road racing
+Dirt track racing
+Sprint car racing|sprint cars
+Demolition derby
+Tractor pulling|truck and tractor pulling|tractor pull
+Lawn mower racing|lawnmower racing
+Soapbox racing|soap box derby|soapbox derby|gravity racing
+Keirin
+Gravel racing|gravel cycling
+Artistic cycling
+Artistic roller skating
+Land sailing|land yachting|blokarting
+# Air.
+Air racing
+Indoor skydiving|bodyflight
+Paramotoring|paramotor
+Aeromodelling|model aircraft flying
+# Animals.
+Endurance riding
+Equestrian vaulting|horse vaulting
+Reining
+Bull riding
+Bronc riding|saddle bronc|bareback riding
+Team roping|roping|calf roping|tie down roping
+Steer wrestling|bulldogging
+Mounted games
+Tent pegging
+Pato
+Flyball
+Dock diving
+Canicross
+Carriage driving|combined driving
+Kambala
+Skijoring|ski joring
+Buzkashi|kokpar
+# Odd but real competitions.
+Chess boxing|chessboxing
+Cheese rolling
+Wife carrying
+Airsoft
+Fierljeppen|canal jumping
+Sport kiting|stunt kiting|power kiting
+Speed climbing
+
+[drop]
+skateboarding|skating
+# Not a sport but a tournament, and a family of sports rather than one.
+FIFA World Cup
+water sports
+
+[show]
+mma|MMA
+wwe|Pro wrestling
+nascar|NASCAR
+bmx|BMX
+motogp|MotoGP
+formula 1|Formula 1

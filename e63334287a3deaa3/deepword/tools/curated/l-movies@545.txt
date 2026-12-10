@@ -1,0 +1,89 @@
+prompt: 545 | Name a famous movie that starts with S
+# List "movies", filter ^s (a leading "The" is not counted). Some 180 films pass now that the list file adds the
+# S films it was missing.
+
+[said]
+# Most said first: the big franchises, then the school-favourite comedies and the Disney films.
+star wars
+shrek
+spider-man
+--- 3
+superman
+sonic the hedgehog
+space jam
+school of rock
+the sandlot
+the super mario bros movie
+the sound of music
+--- 10
+spider-man no way home
+spider-man brand new day
+the super mario galaxy movie
+scream
+snow white
+sleeping beauty
+shrek 2
+spirited away
+spy kids
+sing
+soul
+smile
+the shining
+the shawshank redemption
+sinners
+spider-man into the spider-verse
+spider-man across the spider-verse
+star wars the empire strikes back
+snow white and the seven dwarfs
+stuart little
+--- 30
+# Past here an answer scores 70.
+shrek the third
+the santa clause
+star trek
+skyfall
+scooby-doo
+sherlock holmes
+the sixth sense
+the social network
+shes the man
+sky high
+stand by me
+saving private ryan
+scarface
+se7en
+step brothers
+suicide squad
+speed
+supergirl
+street fighter
+the smurfs
+shark tale
+sing 2
+the silence of the lambs
+slumdog millionaire
+sonic the hedgehog 2
+sonic the hedgehog 3
+solo
+san andreas
+sixteen candles
+
+[lure]
+# The film-class S picks.
+schindlers list
+singin in the rain
+spartacus
+
+[deep]
+
+[gem]
+# Real S films a few players will know: Kurosawa's hired swordsmen, Tarkovsky's journey into the Zone, the 1930s con
+# men with the ragtime score, the comedy with two musicians in dresses, the faded silent-film star's mansion, the
+# small racehorse of the Depression, and Aardman's flock in the city.
+seven samurai
+stalker
+the sting
+some like it hot
+sunset boulevard
+seabiscuit
+shaun the sheep movie

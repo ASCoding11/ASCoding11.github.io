@@ -1,0 +1,82 @@
+prompt: 561 | Name a Harry Potter character whose name ends in Y
+# List "hpchars", filter y$. About 110 names pass: every Weasley, Malfoy, Dursley and Diggory, plus the first
+# names and nicknames that end in Y. A line here must end in Y as written, so it is "harry", "lily", "moony" and
+# "mad eye moody", all spellings the list accepts.
+
+[said]
+# Harry himself, then the families whose surnames do the work, then first names and nicknames.
+harry
+ron weasley
+draco malfoy
+--- 3
+dobby
+ginny weasley
+fred weasley
+george weasley
+mad eye moody
+cedric diggory
+lily
+--- 10
+molly weasley
+arthur weasley
+lucius malfoy
+percy weasley
+bill weasley
+charlie weasley
+narcissa malfoy
+dudley dursley
+vernon dursley
+petunia dursley
+fluffy
+winky
+professor trelawney
+madam pomfrey
+the fat lady
+moony
+gilderoy
+kingsley
+pansy
+teddy
+--- 30
+the grey lady
+colin creevey
+dennis creevey
+justin finch-fletchley
+amos diggory
+scorpius malfoy
+rose weasley
+hugo weasley
+marge dursley
+barty
+fleur weasley
+yaxley
+victoire weasley
+trolley lady
+astoria malfoy
+delphi diggory
+
+[lure]
+
+[deep]
+# Nothing to write: the Y names nobody ranked above are deep already.
+
+[gem]
+# The old house-elf framed for poisoning her mistress, the Death Eater who talked his way out of Azkaban, the
+# ancient examiner who asks Harry for a Patronus, the washerwoman who turns into a rabbit in Beedle's tales, the
+# wizard on the tapestry teaching trolls ballet, Lavender's pet rabbit, and Queenie's boss at the wand permit
+# office.
+hokey
+avery
+tofty
+babbitty rabbitty
+barnabas the barmy
+binky
+abernathy
+
+[add]
+# Three pets the list did not have: Lavender Brown's rabbit and two of Mrs Figg's cats.
+Binky|binky the rabbit
+Snowy
+Tufty
+
+[drop]

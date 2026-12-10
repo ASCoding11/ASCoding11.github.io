@@ -1,0 +1,88 @@
+prompt: 141 | Name a fruit or vegetable that starts with P
+# List "produce", filter ^p. A line must pass the filter as it is written ("pak choi", which the list calls bok
+# choy, "pitaya" for dragon fruit, "pickle" for gherkin).
+
+[said]
+# Most said first: the fruit bowl and the dinner plate, then the supermarket shelf.
+potato
+pineapple
+peach
+--- 3
+pear
+pumpkin
+peas
+plum
+pepper
+papaya
+pomegranate
+--- 10
+parsnip
+passion fruit
+prune
+parsley
+pickle
+pinto beans
+portobello
+pink lady
+pink grapefruit
+purple grapes
+plum tomato
+poblano
+pearl onion
+purple cabbage
+purple potato
+peppermint
+pimento
+purple carrot
+pepperoncini
+palm hearts
+--- 30
+# 70 from here: answers people do give, a few at a time.
+porcini
+pea shoots
+pole beans
+persian cucumber
+purple cauliflower
+purple kale
+purple sweet potato
+purple asparagus
+purple yam
+pink guava
+persian lime
+pie cherry
+puy lentils
+paprika pepper
+pigeon peas
+puffball
+purple sprouting broccoli
+pointed cabbage
+pie plant
+
+[lure]
+# The P answers people pick to be clever. (Persimmon, pomelo, plantain and prickly pear are that kind of answer
+# too, but l-fruits.txt has them on its said list, so here they score 70 and need no line.)
+pak choi
+pitaya
+
+[deep]
+
+[gem]
+# Real, findable in a good greengrocer's, and hardly ever said.
+pluot
+physalis
+purslane
+pattypan squash
+pineberry
+padron pepper
+pepino
+plumcot
+
+[add]
+
+[drop]
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+privet berry
+pyracantha berry
+porcelain berry
+pokeberry

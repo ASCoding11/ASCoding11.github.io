@@ -1,0 +1,272 @@
+list: hungergames
+# Curated answers for the list "hungergames" (bank file l-hungergames.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   568 | Name a character from The Hunger Games
+# The list had 80 names. It now covers the trilogy, The Ballad of Songbirds and Snakes and Sunrise on the Reaping
+# (book 2025, film November 2026), with the names only the films give.
+# Then: node tools/curate.js check hungergames
+
+[said]
+# Most said first: the two tributes from District 12 and the president, then their circle.
+katniss everdeen
+peeta mellark
+president snow
+--- 3
+gale hawthorne
+haymitch abernathy
+primrose everdeen
+effie trinket
+rue
+finnick odair
+cinna
+--- 10
+johanna mason
+lucy gray baird
+caesar flickerman
+president coin
+cato
+plutarch heavensbee
+beetee
+clove
+foxface
+mags
+thresh
+glimmer
+sejanus plinth
+tigris
+annie cresta
+seneca crane
+marvel
+wiress
+mrs everdeen
+boggs
+--- 30
+# Past here an answer scores 70: names a reader knows, but few say first.
+cressida
+enobaria
+brutus
+gloss
+cashmere
+dr gaul
+lenore dove
+casca highbottom
+castor
+pollux
+messalla
+portia
+octavia
+flavius
+venia
+darius
+reaper
+coral
+wyatt callow
+paylor
+mr everdeen
+lucky flickerman
+lieutenant jackson
+clemensia dovecote
+
+[lure]
+# The side characters fans pick to be different: the cat, the goat, the soup seller, the mayor's daughter, the
+# red-haired Avox, the arena announcer, Peeta's childhood friend and the girl who first wore the mockingjay pin.
+buttercup
+lady
+greasy sae
+madge undersee
+lavinia
+claudius templesmith
+delly cartwright
+maysilee donner
+
+[gem]
+# Deep but gettable: Haymitch's one-handed friend from District 11, the new Head Peacekeeper with the whip, the
+# youngest of the Covey, Snow's rose-growing grandmother, Gale's little sister, Katniss's head doctor, the woman
+# who runs the training hall and the girl at the reaping whose place a double takes.
+chaff
+romulus thread
+maude ivory
+grandmaam
+posy hawthorne
+dr aurelius
+atala
+louella mccoy
+
+[deep]
+
+[add]
+# ---- short names and spellings for answers the list has
+katniss everdeen|katniss everdeen mellark|catnip|the mockingjay|the girl on fire|katnis|katniss everdean|catniss
+peeta mellark|peeta malark|peeta mellarck|pita|the boy with the bread|boy with the bread
+gale hawthorne|gale hawthorn
+primrose everdeen|primrose|prim everdeen|prim rose
+haymitch abernathy|haymich|haymitch abernathey|haymitch abernethy
+effie trinket|effie trinkett|effy
+president snow|coriolanus|coryo|corio snow|president coriolanus snow|coriolanus snow the president
+rue|little rue
+cinna|cina
+finnick odair|finnick o dair|finick|finnik
+lucy gray baird|lucy grey|lucy grey baird|lucy
+johanna mason|joanna mason|johana mason
+beetee|volts|beetee latier the inventor
+mags|old mags
+plutarch heavensbee|plutarch heavensby
+president coin|alma|president alma coin
+caesar flickerman|ceasar flickerman|caesar flickermann|ceasar
+foxface|fox face|finch
+sejanus plinth|sejanus plynth
+wiress|nuts
+marvel|marvel sanford
+seneca crane|seneca the gamemaker
+annie cresta|annie odair
+boggs|commander boggs
+madge undersee|madge undersea
+greasy sae|sae
+buttercup|buttercup the cat
+claudius templesmith|claudius
+lyme|commander lyme
+dr gaul|doctor gaul|gaul|head gamemaker gaul
+mrs everdeen|katniss mom|katniss mother|asterid|katnisss mom|katnisss mother
+lady|lady the goat|prims goat
+lavinia|the avox girl|avox girl|the avox
+casca highbottom|highbottom|dean casca highbottom
+maysilee donner|maysilee
+wyatt callow|wyatt
+lenore dove|lenore dove baird|lenore
+coral|coral of district 4
+reaper|reaper ash
+lucretius flickerman|lucky flickerman|lucky
+mr everdeen|burdock everdeen|burdock|katniss dad|katniss father|katnisss dad|katnisss father
+clemensia dovecote|clemensia|clemmie
+arachne crane|arachne
+festus creed|festus
+lysistrata vickers|lysistrata
+livia cardew|livia
+hilarius heavensbee|hilarius
+persephone price|persephone
+treech|treech of district 7
+mizzen|mizzen of district 4
+dill|dill of district 11
+homes|holmes
+# ---- the trilogy: District 12
+Mr Mellark|otho mellark|the baker|peetas dad|peetas father
+Mrs Mellark|peetas mom|peetas mother
+Hazelle Hawthorne|hazelle|mrs hawthorne
+Rory Hawthorne|rory
+Vick Hawthorne|vick
+Posy Hawthorne|posy
+Mayor Undersee|the mayor
+Mrs Undersee
+Delly Cartwright|delly
+Leevy
+Thom
+Bristel
+Ripper
+Cray|old cray|head peacekeeper cray
+Romulus Thread|thread|commander thread
+Purnia
+Rooba|rooba the butcher
+Goat Man|the goat man
+# ---- the trilogy: tributes, victors and rebels
+Chaff
+Blight
+The Morphlings|morphlings|the female morphling|female morphling|the morphling
+Titus
+Twill
+Bonnie
+Leeg 1|leeg one
+Leeg 2|leeg two
+Mitchell
+Dalton
+Fulvia Cardew|fulvia
+Dr Aurelius|doctor aurelius|aurelius
+Atala
+Eddy
+Snow's Granddaughter|president snows granddaughter
+Egeria
+Antonius
+# ---- The Ballad of Songbirds and Snakes
+Grandma'am|grandmaam|the grandmaam|lady grandmaam|grandma am
+Crassus Snow|crassus xanthos snow
+Strabo Plinth|mr plinth|strabo
+Ma Plinth|mrs plinth
+Maude Ivory|maude ivory baird
+Barb Azure|barb azure baird
+Tam Amber
+Clerk Carmine
+Billy Taupe|billy taupe clade
+Mayfair Lipp|mayfair
+Mayor Lipp
+Spruce
+Lil
+Jessup|jessup diggs
+Lamina
+Marcus
+Sabyn
+Brandy
+Bobbin
+Wovey
+Tanner
+Teslee
+Circ
+Facet
+Velvereen
+Hy
+Sol
+Otto
+Ginnee
+Panlo
+Sheaf
+Pup Harrington|pliny harrington|pup
+Androcles Anderson|andy anderson
+Florus Friend
+Io Jasper
+Juno Phipps
+Urban Canville
+Gaius Breen
+Diana Ring
+Iphigenia Moss
+Apollo Ring
+Dennis Fling
+Satyria Click|professor click|professor satyria click
+Professor Demigloss|demigloss
+Pluribus Bell|pluribus
+Remus Dolittle
+Commander Hoff|hoff
+Smiley
+Bug
+Beanpole
+Cookie
+# ---- Sunrise on the Reaping
+Louella McCoy|louella
+Lou Lou|loulou
+Woodbine Chance|woodbine
+Sid Abernathy|sid|haymitchs brother
+Willamae Abernathy|willamae|haymitchs mother|haymitchs ma
+Merrilee Donner|merrilee
+Blair
+Hattie Meeney|hattie
+Drusilla Sickle|drusilla
+Magno Stift|magno
+Proserpina Trinket|proserpina
+Vitus
+Hersilia
+Tibby
+Ampert Latier|ampert
+Silka Sharp|silka
+Panache Barker|panache|panache baker
+Maritte
+Wellie
+Ringina
+Kerna
+Clayton
+Buck
+Hull
+Mr McCoy
+
+[drop]
+# The same tribute twice: "reaper" is hand-written, so the data's second copy goes and its name becomes a spelling.
+reaper ash
+
+[show]
+grandmaam|Grandma'am

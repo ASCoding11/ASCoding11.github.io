@@ -1,0 +1,268 @@
+list: mcmobs
+# Curated answers for the list "mcmobs" (bank file l-mcmobs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   578 | Name a mob (creature) in Minecraft
+# Checked December 2026 against the game as it stands after the Deep Freeze drop (26.4, 8 December 2026): every
+# mob in the game is here, the newest being Frostbite (Deep Freeze), the sulfur cube (Chaos Cubed, June 2026) and
+# the Mounts of Mayhem mobs (nautilus, zombie nautilus, camel husk, parched). The data also brings mobs from the
+# spin-off games (Dungeons, Legends, Earth) and the April Fools versions: real, and deep.
+# Then: node tools/curate.js check mcmobs
+
+[said]
+# What players name first: the green one that explodes, then the other night-time monsters and the farm animals.
+creeper
+zombie
+enderman
+--- 3
+skeleton
+pig
+cow
+ender dragon
+spider
+sheep
+chicken
+--- 10
+villager
+wither
+warden
+iron golem
+wolf
+axolotl
+horse
+cat
+bee
+slime
+blaze
+ghast
+piglin
+witch
+phantom
+pillager
+fox
+wither skeleton
+zombified piglin
+panda
+--- 30
+# Past here an answer scores 70: mobs every player has met, but few name first.
+dolphin
+turtle
+squid
+bat
+rabbit
+parrot
+llama
+goat
+frog
+snow golem
+drowned
+husk
+stray
+cave spider
+magma cube
+guardian
+elder guardian
+hoglin
+vindicator
+evoker
+ravager
+vex
+allay
+sniffer
+camel
+armadillo
+breeze
+creaking
+happy ghast
+copper golem
+glow squid
+polar bear
+ocelot
+donkey
+mule
+zombie villager
+cod
+salmon
+pufferfish
+tropical fish
+tadpole
+bogged
+nautilus
+piglin brute
+
+[lure]
+# The "bet nobody says this" picks that plenty of players say.
+chicken jockey
+mooshroom
+wandering trader
+silverfish
+shulker
+strider
+
+[gem]
+# In the code but never spawning on their own (the illusioner, the giant), spawned only by a command (the killer
+# bunny), or just rarely met: the purple pest from a thrown ender pearl, the undead hoglin, the trader's own
+# llama, and the two horses nobody breeds.
+illusioner
+giant
+killer bunny
+zombie horse
+endermite
+zoglin
+trader llama
+skeleton horse
+
+[deep]
+
+[add]
+# ---- new in Deep Freeze (December 2026): the frozen zombie of the ice caves that throws ice balls
+Frostbite|frostbite zombie|frost bite
+# ---- a rabbit that only a command can spawn, and it attacks
+Killer Bunny|the killer bunny|killer rabbit|rabbit of caerbannog
+# ---- mobs from the spin-off games that their players know by name
+# Minecraft Dungeons
+Key Golem
+Endersent
+Blastling
+Snareling
+Watchling
+Squall Golem
+Leapleaf
+Whisperer
+Icy Creeper
+Windcaller
+Ancient Guardian
+Wavewhisperer
+# Minecraft Earth
+Furnace Golem
+Melon Golem
+Viler Witch
+# Minecraft Legends
+Cobblestone Golem
+Plank Golem
+Mossy Golem
+Grindstone Golem
+First of Stone
+First of Oak
+First of Diorite
+First of Brick
+Regal Tiger
+Brilliant Beetle
+Big Beak
+Pigmadillo
+Lava Launcher
+Portal Guard
+Great Hog
+Warboar
+# ---- more ways to say mobs the list has
+creeper|charged creeper|creepers
+zombie|baby zombie|zombies
+skeleton|skeletons|skelly
+enderman|ender man|ender men
+ender dragon|dragon
+wither|wither boss
+iron golem|golem|iron golems
+snow golem|snow man|snowmen
+wolf|wolves|tamed wolf
+cat|kitten|kitty
+zombified piglin|pigman|zombie pigmen|pig man|pigmen
+piglin|piglins
+piglin brute|brute
+magma cube|magma slime|lava slime
+mooshroom|brown mooshroom|red mooshroom|mushroom cow|mushroom cows
+happy ghast|ghastling
+ghast|ghasts
+pufferfish|puffer fish|blowfish
+turtle|baby turtle|turtles
+goat|baby goat|screaming goat
+fox|arctic fox|snow fox
+panda|brown panda
+pillager|pillager captain|raid captain|illager captain|patrol leader
+ravager|illager beast
+evoker|evocation illager|evoker illager
+vindicator|vindication illager
+illusioner|illusion illager
+villager|farmer|butcher|librarian|shepherd|fisherman|nitwit|mason|cleric|cartographer|armorer|toolsmith|leatherworker|weaponsmith|fletcher|baby villager|villagers
+zombie villager|zombified villager
+wandering trader|trader
+shulker|shulkers
+axolotl|axolotle|axalotl|axelotl
+tropical fish|clownfish|tropical fishes|red snapper|anemone|blue tang|parrotfish|black tang|cotton candy betta|dottyback|emperor red snapper|goatfish|moorish idol|ornate butterflyfish|queen angelfish|red cichlid|red lipped blenny|threadfin|tomato clownfish|yellowtail parrotfish|yellow tang|triggerfish|cichlid
+cod|codfish
+skeleton horse|skeleton trap|skeleton trap horse
+polar bear|polarbear
+bee|bees
+spider|spiders
+cave spider|poison spider
+copper golem|copper golems
+sulfur cube|sulphur cube|sulfur slime
+nautilus|nautiluses
+camel husk|husk camel
+glow squid|glowsquid|glowing squid
+sniffer|sniffers|snifflet
+allay|alay
+silverfish|silver fish
+endermite|ender mite
+squid|squids
+
+[drop]
+# Folded into the mob they are a kind of (see [add]): villager jobs, tropical fish patterns, babies.
+Farmer
+Butcher
+Librarian
+Shepherd
+Fisherman
+Nitwit
+Mason
+Cleric
+Cartographer
+Armorer
+Toolsmith
+Leatherworker
+Weaponsmith
+Fletcher
+Clownfish
+Red Snapper
+Anemone
+Blue Tang
+Parrotfish
+Black Tang
+Cotton Candy Betta
+Dottyback
+Emperor Red Snapper
+Goatfish
+Moorish Idol
+Ornate Butterflyfish
+Queen Angelfish
+Red Cichlid
+Red Lipped Blenny
+Threadfin
+Tomato Clownfish
+Yellowtail Parrotfish
+Yellow Tang
+Triggerfish
+Cichlid
+Baby Goat
+Baby Turtle
+Baby Zombie
+# Not a mob: a word for a rider, a group name, a dyed pet.
+Jockey
+Illager
+Dyed Cat
+# From fan-made mods, or a name no Minecraft game uses.
+Witherzilla
+Umvuthi the Sunbird
+Raccoon
+Mage
+Prime Enchanter
+End Illager
+# "Tough" copies of mobs the list already has.
+Tough Pillager
+Tough Vindicator
+Tough Husk
+Tough Mountaineer
+Tough Skeleton
+Tough Zombie
+Tough Zombified Piglin
+Tough Zombified Piglin Hunter
+
+[show]

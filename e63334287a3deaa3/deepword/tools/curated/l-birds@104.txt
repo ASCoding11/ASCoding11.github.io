@@ -1,0 +1,54 @@
+prompt: 104 | Name a bird that starts with P
+# List "birds", filter ^p. About 850 birds pass. The order is what a class reaches for under P; past the common
+# ones every real P bird is deep.
+
+[said]
+# The three everyone has, then zoo and garden birds, then the birdwatcher's P's.
+parrot
+pigeon
+penguin
+--- 3
+peacock
+pelican
+puffin
+parakeet
+pheasant
+partridge
+peregrine falcon
+--- 10
+peahen
+plover
+ptarmigan
+petrel
+purple martin
+pintail
+passenger pigeon
+pileated woodpecker
+pipit
+prairie chicken
+pied wagtail
+pekin duck
+phoebe
+painted bunting
+pochard
+pine siskin
+purple finch
+pygmy owl
+
+[lure]
+
+[deep]
+
+[gem]
+# The bird that poses as a dead branch, New Zealand's blue swamp hen, the wader that spins on the water, the jewel
+# of the forest floor, the black cockatoo that drums with a stick, and the eagle that hunts monkeys.
+potoo
+pukeko
+phalarope
+pitta
+palm cockatoo
+philippine eagle
+
+[add]
+
+[drop]

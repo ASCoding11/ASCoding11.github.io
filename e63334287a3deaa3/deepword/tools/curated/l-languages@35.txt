@@ -1,0 +1,99 @@
+prompt: 35 | Name a language spoken in Europe
+# List "languages". The data tags languages by where they are spoken, so about 280 are taken. Lines the prompt's
+# short filter does not name are under [add] so they can be ranked.
+
+[said]
+french
+spanish
+german
+--- 3
+italian
+english
+russian
+portuguese
+greek
+dutch
+polish
+--- 10
+swedish
+irish
+norwegian
+danish
+latin
+finnish
+ukrainian
+welsh
+turkish
+icelandic
+hungarian
+czech
+romanian
+scots gaelic
+croatian
+serbian
+bulgarian
+albanian
+catalan
+basque
+--- 30
+slovak
+slovenian
+bosnian
+macedonian
+lithuanian
+latvian
+estonian
+galician
+breton
+yiddish
+maltese
+belarusian
+luxembourgish
+flemish
+frisian
+sicilian
+corsican
+sardinian
+occitan
+sami
+romani
+scots
+
+[lure]
+
+[gem]
+# Real European languages a few players will know: the fourth language of Switzerland, the language of the Faroe
+# Islands, the Slavic language of eastern Germany, the language of the Baltic coast near Gdansk, the Latin-born
+# language of the Balkan shepherds, the Baltic Finnic language whose last native speaker died in 2013, and the two
+# Celtic languages brought back in the Isle of Man and Cornwall.
+romansh
+faroese
+sorbian
+kashubian
+aromanian
+livonian
+manx
+cornish
+
+[add]
+belarusian
+luxembourgish
+flemish
+frisian
+sicilian
+corsican
+sardinian
+occitan
+sami
+romani
+scots
+romansh
+faroese
+sorbian
+kashubian
+aromanian
+livonian
+manx
+cornish
+
+[drop]

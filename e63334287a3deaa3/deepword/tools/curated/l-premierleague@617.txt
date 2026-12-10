@@ -1,0 +1,46 @@
+prompt: 617 | Name a Premier League club (past or present) with a two-word name
+# The filter is the 30 clubs whose usual full name is two words. (AFC Bournemouth is two words on paper, but the
+# list calls the club Bournemouth, so it stays out: letting it in would accept the one-word name.)
+
+[said]
+# Most said first: the Manchester pair and Spurs, then this season's clubs, then the rest.
+manchester united
+manchester city
+tottenham hotspur
+--- 3
+newcastle united
+aston villa
+crystal palace
+leeds united
+leicester city
+nottingham forest
+wolverhampton wanderers
+--- 10
+hull city
+coventry city
+ipswich town
+norwich city
+sheffield united
+luton town
+stoke city
+swansea city
+cardiff city
+blackburn rovers
+derby county
+birmingham city
+bolton wanderers
+sheffield wednesday
+huddersfield town
+
+[lure]
+
+[deep]
+# Gone since 2007 and 2013.
+charlton athletic
+wigan athletic
+
+[gem]
+# One or two Premier League seasons each, a long time ago.
+swindon town
+oldham athletic
+bradford city

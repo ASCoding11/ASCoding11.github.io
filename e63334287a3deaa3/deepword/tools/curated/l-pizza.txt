@@ -1,0 +1,557 @@
+list: pizza
+# Curated answers for the list "pizza" (bank file l-pizza.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   112 | Name a pizza topping
+#   693 | Name a pizza topping that is a vegetable or a fruit   (its own file, l-pizza@693.txt)
+# Open-ended: anything people really put on a pizza counts, from the chain-menu toppings to what other countries
+# do (banana and curry in Sweden, catupiry and hearts of palm in Brazil, corn and mayo in Japan) and the dessert
+# pizzas. Sauces, cheeses and finishing drizzles count as toppings, as the list already had them.
+# Then: node tools/curate.js check pizza
+
+[said]
+# What a class says, most said first: the order-form toppings, then the rest of a chain menu.
+pepperoni
+cheese
+sausage
+--- 3
+mushroom
+pineapple
+bacon
+olives
+peppers
+onion
+ham
+--- 10
+extra cheese
+chicken
+jalapeno
+tomato
+spinach
+ground beef
+mozzarella
+basil
+garlic
+meatballs
+tomato sauce
+banana peppers
+buffalo chicken
+salami
+parmesan
+red onion
+feta
+barbecue sauce
+ranch
+stuffed crust
+--- 30
+# Past here an answer scores 70: on most menus, but few people say it first.
+artichoke
+corn
+broccoli
+pesto
+prosciutto
+steak
+garlic butter
+chili flakes
+oregano
+sun dried tomato
+arugula
+eggplant
+zucchini
+shrimp
+goat cheese
+ricotta
+white sauce
+cheddar
+tuna
+chorizo
+pulled pork
+caramelized onion
+roasted peppers
+pepperoncini
+potato
+avocado
+hot sauce
+olive oil
+turkey
+hot dog
+cheeseburger
+provolone
+blue cheese
+tofu
+vegan cheese
+chocolate
+marshmallows
+honey
+balsamic glaze
+taco meat
+cilantro
+scallions
+capers
+apple
+banana
+strawberries
+mayo
+sriracha
+fried chicken
+lettuce
+sour cream
+salsa
+cream cheese
+gorgonzola
+parsley
+ketchup
+tortilla chips
+american cheese
+
+[lure]
+# The "weird topping" answers that half the room reaches for.
+anchovies
+pickles
+mac and cheese
+nutella
+hot honey
+egg
+french fries
+truffle
+
+[gem]
+# Real pizzeria toppings a few people will think of: the New Haven clam pie, the spreadable Calabrian sausage,
+# the cream-filled cheese torn on after baking, figs with cured ham, pistachio with mortadella, the Roman
+# zucchini-flower pizza, sausage with bitter greens, and Chicago's pickled-vegetable relish.
+clams
+nduja
+burrata
+figs
+pistachio
+squash blossoms
+broccoli rabe
+giardiniera
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+pepperoni|pepperonis|roni|pepperoni cups|roni cups|cup and char pepperoni|pepperoni slices|pepperonie|peperonni
+cheese|plain cheese|just cheese|regular cheese|shredded cheese|cheese blend|four cheese|quattro formaggi|three cheese|grated cheese|melted cheese
+mushroom|button mushrooms|sliced mushrooms|cremini|cremini mushrooms|baby bella|baby bella mushrooms|champignons|funghi|white mushrooms|mushroms|mushrrom
+wild mushrooms|porcini|porcini mushrooms|shiitake|shiitake mushrooms|oyster mushrooms|chanterelles|chanterelle|morels|maitake|king oyster mushrooms|mixed mushrooms|portabella|portabello|enoki
+sausage|salsiccia|pork sausage|sausage meat|crumbled sausage|breakfast sausage|sweet sausage|hot sausage|spicy sausage|hot italian sausage|sweet italian sausage|sausge|sasage
+pineapple|pineapple chunks|pineapples|ananas|pineapple pieces|pineaple|pinneapple
+onion|white onion|yellow onion|sweet onion|sliced onion|raw onion|diced onion|white onions|sliced onions|cipolla
+red onion|red onions|purple onion|purple onions
+olives|castelvetrano olives|sliced olives|olive slices|black olive|sliced black olives|green olive|kalamata|olivs
+peppers|yellow peppers|orange peppers|sweet peppers|green bell pepper|red bell pepper|green bell peppers|red bell peppers|mixed peppers|bell peper|capsicums|sliced peppers
+bacon|crispy bacon|streaky bacon|bacon pieces|bacon crumbles|turkey bacon|smoked bacon|bacon strips|lardons|bacon lardons|beef bacon|bacon rashers|bakon
+ham|peameal bacon|back bacon|cooked ham|prosciutto cotto|cotto|smoked ham|deli ham|diced ham|gammon|sliced ham|black forest ham
+tomato|diced tomatoes|roma tomatoes|san marzano tomatoes|san marzano|heirloom tomatoes|grape tomatoes|tomato slices|sliced tomatoes|cherry tomato|diced tomato|plum tomatoes|tomatos|tomatto
+chicken|chicken breast|shredded chicken|roast chicken|diced chicken|chicken strips|grilled chicken breast|pollo|chicken pieces|rotisserie chicken|chicken chunks|chiken|chickin
+jalapeno|pickled jalapenos|jalepenos|jalapeno pepper|fresh jalapeno|halapeno|jalapino|jalapenoes|jalapeno slices|jalapeños slices
+spinach|baby spinach|fresh spinach|spinnach|spinich|sauteed spinach
+basil|basil leaves|sweet basil|basel|fresh basil leaves|torn basil|bazil
+anchovies|anchovy fillets|white anchovies|boquerones|acciughe|alici|anchovys|anchovies fillets|anchoives
+mozzarella|bocconcini|fior di latte|mozzarella di bufala|low moisture mozzarella|mozz|motzarella|shredded mozzarella|mozzarela cheese|mozzarella slices|mozerella|mozarela
+extra cheese|double cheese|more cheese|xtra cheese|extra mozzarella|triple cheese
+ground beef|beef mince|hamburger meat|beef crumbles|seasoned beef|burger meat|ground meat|minced meat|crumbled beef
+garlic|minced garlic|garlic cloves|fresh garlic|garlic confit|chopped garlic|black garlic|garlic slices|sliced garlic|garlick
+feta|crumbled feta|feta crumbles|fetta
+artichoke|marinated artichokes|carciofi|artichoke heart|grilled artichokes|artichok|artichoke quarters
+sun dried tomato|sun dried tomatos|dried tomatoes
+arugula|rucola|roquette|wild rocket|baby arugula|arugala|aragula|rocket leaves|rugula
+prosciutto|prosciutto crudo|prosciutto di parma|san daniele|crudo|proscuito|prosciuto di parma|cured ham|proshuto
+salami|genoa salami|hard salami|salami milano|milano salami|salame milano|slami|sliced salami|salami slices
+ricotta|whipped ricotta|ricota|ricotta dollops|fresh ricotta
+parmesan|parmigiano reggiano|parm|grated parmesan|shaved parmesan|parmesean|parmasean|parmezan|parmesan shavings|reggiano
+goat cheese|chevre|goats cheese|goat cheese crumbles|crumbled goat cheese
+blue cheese|bleu cheese|roquefort|stilton|blue cheese crumbles|danish blue
+cheddar|sharp cheddar|white cheddar|shredded cheddar|chedder|mature cheddar
+gorgonzola|gorgonzola dolce|gorganzola|gorgonzola piccante
+pesto|pesto sauce|green pesto|pesto genovese|pesto drizzle|red pesto|pesto base
+barbecue sauce|bbq|barbecue|bbq drizzle|bbq base|barbaque sauce|bar b q sauce|bbq sauce drizzle|barbecue base
+buffalo chicken|buffalo chicken strips|spicy chicken|hot chicken|buffalo style chicken
+ranch|ranch dressing|ranch sauce|ranch drizzle|ranch base
+hot honey|mikes hot honey|spicy honey|hot honey drizzle
+chili flakes|crushed red pepper|red chili flakes|crushed red pepper flakes|pepper flakes|crushed chili|chile flakes|dried chili|dried chilli flakes
+oregano|dried oregano|fresh oregano|origano|oregeno|oragano
+eggplant|grilled eggplant|melanzane|fried eggplant|brinjal|egg plant|grilled aubergine|aubergines|roasted eggplant
+zucchini|courgettes|zucchinis|zuchini|zuchinni|grilled zucchini|zucchine|zucinni
+broccoli|brocoli|brocolli|broccoli florets|brocholi|roasted broccoli
+corn|maize|corn kernels|roasted corn|grilled corn|canned corn|elote|street corn|mexican street corn|korn
+potato|potatoes|sliced potato|potato slices|roast potatoes|roasted potatoes|patate|new potatoes|thinly sliced potato|potatos|sliced potatoes
+egg|eggs|fried egg|cracked egg|sunny side up egg|soft egg|poached egg|hard boiled egg|boiled egg|scrambled egg|scrambled eggs|quail egg|quail eggs|runny egg|baked egg|uovo|egg yolk|hard boiled eggs
+shrimp|shrimps|grilled shrimp|scampi|gamberi|tiger prawns|shrimp scampi|gamberetti|jumbo shrimp|baby shrimp|shirmp
+tuna|tuna fish|canned tuna|tinned tuna|tonno|tunafish|ahi tuna|tuna chunks
+capers|caper|caperberries|caper berries
+caramelized onion|caramelised onions|onion jam|onion marmalade|caramelized red onion|caramelised red onion|carmelized onions|carmelized onion
+roasted peppers|roasted bell peppers|fire roasted peppers|grilled peppers|piquillo peppers|morrones|roasted capsicum|fire roasted red peppers
+banana peppers|banana pepper|yellow banana peppers|hungarian wax peppers|mild banana peppers
+pepperoncini|pepperoncinis|peperoncini|pepperoncini peppers|greek peppers|golden greek peppers|pepperocini
+chorizo|chourico|spanish chorizo|mexican chorizo|chorizo sausage|choriso|soy chorizo|soyrizo|chouriço
+meatballs|sliced meatballs|polpette|meat balls|mini meatballs|meat ball
+pulled pork|bbq pulled pork|bbq pork|barbecue pork|shredded pork|pulled pork bbq
+steak|steak strips|sirloin|ribeye|shaved steak|beef strips|filet mignon|beef tenderloin|wagyu|wagyu beef|grilled steak|steak tips|shaved ribeye|sliced steak|steak pieces
+truffle|truffles|truffle oil|black truffle|white truffle|shaved truffle|truffle shavings|truffle cream|truffle paste|tartufo|truffle sauce|black truffles
+figs|fig|fresh figs|fig jam|fig preserves|dried figs|black mission figs|mission figs
+pear|pears|sliced pear|pear slices|poached pear
+honey|honey drizzle|drizzle of honey|wildflower honey|acacia honey
+burrata|burata|buratta|burratta|fresh burrata
+provolone|provolone piccante|smoked provolone|provalone|aged provolone|sharp provolone
+vegan cheese|dairy free cheese|vegan mozzarella|plant based cheese|cashew cheese|non dairy cheese|daiya|vegan mozz|dairy free mozzarella
+tofu|smoked tofu|crispy tofu|tofu crumbles|marinated tofu|bean curd
+kale|crispy kale|tuscan kale|cavolo nero|lacinato kale|baby kale|kale chips|black kale
+asparagus|asparagus spears|asparagus tips|grilled asparagus|spargel|shaved asparagus|white asparagus|asparagas
+leeks|leek|sauteed leeks|braised leeks
+scallions|scallion|spring onions|green onions|salad onions|sliced scallions
+cilantro|fresh cilantro|fresh coriander|coriander leaves|cilantro leaves|silantro|chopped cilantro
+sriracha|sriracha sauce|sriracha drizzle|siracha|sriracha mayo|sriracha swirl
+kimchi|kimchee|kim chi|kimchi cabbage
+mac and cheese|macaroni and cheese|macaroni cheese|mac n cheese|macaroni|mac|mac and cheeze
+french fries|fries|patatine|patatine fritte|frites|curly fries|waffle fries|french fry|shoestring fries|pommes frites|chips and cheese
+hot dog|hot dogs|hotdog|hotdogs|frankfurter|frankfurters|wurstel|wieners|weiner|wiener|frankfurt|hot dog slices|sliced hot dogs|vienna sausage|weenies|cocktail sausages
+cheeseburger|burger|burger patty|hamburger patty|cheeseburger meat|cheese burger
+tomato sauce|tomato base|sauce|passata|tomato puree|tomato paste|pomodoro|sugo|crushed tomatoes|tomato passata|san marzano sauce|marinara sauce|napoli sauce|neapolitan sauce|arrabbiata|arrabiata|pizza base sauce|red base
+white sauce|bechamel|alfredo sauce|garlic parmesan sauce|garlic parm sauce|white base|cream sauce|garlic cream sauce|garlic white sauce|besciamella|bechamel sauce|white garlic sauce
+nduja|nduja sausage|induja|enduja|spicy spreadable salami|n duja|spreadable salami
+clams|clam|littleneck clams|vongole|chopped clams|white clam|baby clams|fresh clams
+smoked salmon|lox|salmon lox|nova lox|gravlax|nova|smoked salmon slices
+avocado|avocados|sliced avocado|avacado|avocado slices|avocato
+jackfruit|pulled jackfruit|bbq jackfruit|jack fruit
+ground lamb|lamb mince|minced lamb|spiced lamb mince|lamb crumbles
+gyro meat|gyro|gyros|gyros meat|yeeros|gyro slices
+taco meat|taco beef|seasoned taco meat|taco mince|taco seasoned beef
+refried beans|refried bean|frijoles|frijoles refritos|bean spread
+nacho cheese|cheese whiz|cheez whiz|queso|queso dip|cheese sauce|nacho cheese sauce|liquid cheese|velveeta|queso sauce
+baby corn|babycorn|baby sweetcorn
+green chili|green chile|green chiles|hatch chile|hatch chiles|hatch green chile|hatch green chili|green chilli|green chillies|fresh chillies|fresh chili|red chili|red chilli|fresh chilli|chiles|sliced chili|birds eye chili|thai chili|serrano pepper|serrano peppers|serrano chili|hot peppers|chili peppers|chilli peppers|chile peppers|fresh chilies|red chillies
+paneer|paneer tikka|panir|paneer cubes|tandoori paneer
+tandoori chicken|tandoori|tikka chicken|chicken tandoori
+doner meat|donner|donner meat|kebab|kebap|doner kebap|donair|donair meat|donner kebab|kebab slices|shaved doner
+hot sauce|franks red hot|tabasco|louisiana hot sauce|cholula|valentina|hot sauce drizzle|wing sauce
+crispy onions|crispy fried onions|french fried onions|fried shallots|crispy shallots|onion straws|tobacco onions
+pickles|pickle|pickle slices|dill pickle|gherkins|gherkin|cornichons|pickle chips|sliced pickles|pickled cucumber|bread and butter pickles|pickels|pickled gherkins
+sauerkraut|kraut|sour kraut|saurkraut
+brussels sprouts|brussel sprouts|shaved brussels sprouts|brussels|brussel sprout|shredded brussels sprouts
+butternut squash|squash|roasted squash|winter squash|butternut|kabocha|acorn squash|delicata squash|roasted butternut squash
+pumpkin|roasted pumpkin|pumpkin puree|pumkin
+sweet potato|sweet potatoes|yam|yams|sweet potato mousse|kumara|sweet potato puree
+cauliflower|roasted cauliflower|cauliflower florets|romanesco|califlower|cauliflour
+walnuts|walnut|candied walnuts|toasted walnuts
+pine nuts|pinenuts|pignoli|pine kernels|pignolia|toasted pine nuts|pine nut
+pistachio|crushed pistachios|pistachio cream|pistachio crumbs|pistacchio|pistachio nuts|chopped pistachios|pistachio crema
+balsamic glaze|balsamic vinegar|balsamic reduction|balsamic drizzle|balsamic vinaigrette|aceto balsamico|balsamic syrup
+olive oil|extra virgin olive oil|evoo|oil|olive oil drizzle|basil oil
+chili oil|hot oil|spicy oil|chili crisp|chilli crisp|calabrian chili oil|olio piccante|chile oil
+parsley|fresh parsley|flat leaf parsley|italian parsley|chopped parsley|parsely
+rosemary|fresh rosemary|rosemarry
+thyme|fresh thyme|lemon thyme
+mortadella|mortadela|bologna|baloney|mortadella with pistachio
+speck|smoked prosciutto|speck alto adige
+pancetta|panchetta|pancetta cubes|diced pancetta|crispy pancetta
+guanciale|guanchale|pork cheek|guanciali|cured pork cheek
+soppressata|sopressata|soppresata|supersata|hot soppressata|sweet soppressata|sopresatta|sopressatta
+capicola|capocolla|capicolla|cappicola|capacola
+fennel sausage|fennel pork sausage|sausage with fennel
+turkey|roast turkey|turkey breast|ground turkey|turkey sausage|sliced turkey
+duck|duck confit|confit duck|roast duck|duck breast|duck sausage|smoked duck|shredded duck|magret
+lamb|roast lamb|pulled lamb|lamb shoulder|slow cooked lamb|shredded lamb
+crab|crab meat|crabmeat|lump crab|crab sticks|imitation crab|crabstick|surimi|kani|crab stick
+lobster|lobster meat|lobster tail|langostino|langoustine|lobster chunks
+mussels|mussel|cozze|smoked mussels
+squid|squid rings|calamari rings|baby squid|fried calamari|calamares|totani
+octopus|baby octopus|grilled octopus|polpo|pulpo
+sardines|sardine|pilchards|fresh sardines
+scallops|scallop|bay scallops|sea scallops
+stracciatella|straciatella|stracciatella di bufala|stracciatela
+smoked mozzarella|provola|smoked provola|scamorza affumicata|smoked scamorza|provola affumicata
+pecorino|pecorino romano|romano|pecorino sardo|grated pecorino
+asiago|shaved asiago
+halloumi|haloumi|hallumi|grilled halloumi|halumi|haloumi cheese
+cream cheese|philadelphia|philly cream cheese|soft cheese|cream cheese dollops
+vegan sausage|beyond sausage|meatless sausage|vegetarian sausage|soy sausage
+sun blush tomatoes|sunblush tomatoes|semi dried tomato|slow roasted tomatoes|oven dried tomatoes|roasted tomatoes|confit tomatoes|blistered tomatoes|roasted cherry tomatoes|sunblushed tomatoes
+sweet chili sauce|sweet chilli sauce|thai sweet chili|sweet chili
+curry sauce|curry|curry powder|katsu curry|curry paste|curry base
+seaweed|kizami nori|shredded nori|wakame|aonori|laver|seaweed flakes
+mayo|kewpie|kewpie mayo|mayo drizzle|garlic mayo|aioli|garlic aioli|maionese|spicy mayo|mayo swirl
+teriyaki chicken|chicken teriyaki|teriyaki|teriyaki sauce
+bulgogi|bulgogi beef|korean bbq beef|korean beef|korean bbq|bulgoki
+peking duck|crispy duck|hoisin sauce|hoisin|crispy aromatic duck|beijing duck
+apple|apples|apple slices|sliced apple|green apple|granny smith|apple pie filling|cinnamon apples|baked apple
+grapes|grape|red grapes|roasted grapes|black grapes
+banana|bananas|sliced banana|banana slices|banan
+nutella|chocolate hazelnut spread|hazelnut spread|chocolate spread|nutela|nutela spread
+marshmallows|marshmallow|mini marshmallows|marshmallow fluff|smores|s mores|fluff
+chocolate|chocolate sauce|chocolate drizzle|melted chocolate|chocolate chips|choc chips|white chocolate|milk chocolate|dark chocolate|chocolate shavings|chocolate syrup|choclate
+strawberries|strawberry|sliced strawberries|fresh strawberries|strawberrys
+peach|peaches|grilled peaches|grilled peach|peach slices|nectarine|nectarines
+mango|mangoes|mangos|mango chunks|mango salsa|diced mango
+coconut|shredded coconut|coconut flakes|desiccated coconut|toasted coconut
+raisins|raisin|sultanas|golden raisins|currants
+almonds|almond|sliced almonds|flaked almonds|toasted almonds|slivered almonds
+cashews|cashew|cashew nuts
+peanuts|peanut|crushed peanuts|roasted peanuts|chopped peanuts
+black beans|black bean
+guacamole|guac|guacamole dollops
+salsa|pico de gallo|pico|salsa roja|salsa fresca|tomato salsa|salsa verde|green salsa|tomatillo salsa
+sour cream|crema|creme fraiche|soured cream|sour cream drizzle|smetana|mexican crema|creme fraiche base
+tortilla chips|nacho chips|nachos|crushed doritos|tortilla strips|corn chips|fritos|crushed tortilla chips|dorito|crushed nachos
+lettuce|shredded lettuce|iceberg lettuce|iceberg|romaine|romaine lettuce|salad|mixed greens|salad greens|mesclun|greens|shredded iceberg|caesar salad|salad leaves
+cucumber|cucumbers|cucumber slices|sliced cucumber
+beetroot|beets|roasted beets|beet root|roasted beetroot|golden beets|pickled beetroot
+peas|green peas|pea|garden peas|sweet peas|petits pois
+green beans|green bean|string beans|french beans|haricots verts
+carrot|carrots|shredded carrot|shredded carrots|grated carrot|roasted carrots|carrot ribbons
+fennel|shaved fennel|fennel bulb|roasted fennel|fennel seeds|fennel pollen|finocchio
+radicchio|treviso|radichio|radicchio di treviso|grilled radicchio
+chard|swiss chard|rainbow chard|silverbeet
+# ---- the same for answers that came from the data
+calabrese|calabrese salami|calabresa|salame calabrese|calabrian salami|linguica calabresa
+spam|spam slices|luncheon meat|fried spam
+alligator|gator|alligator sausage|alligator meat
+kangaroo|roo|kangaroo meat
+venison|deer|deer meat|deer sausage|venison sausage
+escargot|snails|snail|escargots
+eel|unagi|bbq eel|grilled eel|anago
+mentaiko|pollock roe|cod roe|tarako|spicy cod roe
+lap cheong|chinese sausage|lap chong|lap xuong|lop cheung
+hearts of palm|palmito|palmitos|palm hearts|heart of palm
+microgreens|micro greens|micro herbs|pea shoots
+chives|chive|fresh chives|snipped chives
+shallots|shallot|roasted shallots|pickled shallots
+vodka sauce|vodka|pink sauce|rose sauce|alla vodka|vodka cream sauce
+philly cheesesteak|cheesesteak|philly|cheesesteak meat
+kielbasa|polish sausage|kielbassa|kabanos|kielbasi
+bratwurst|brats|brat|bratwurst slices
+andouille|andouille sausage
+black pudding|blood sausage|morcilla|boudin noir|blood pudding
+tikka masala|chicken tikka masala|masala|masala sauce|tikka sauce
+rendang|beef rendang
+squid ink|nero di seppia|black squid ink
+corn and mayo|mayo corn|corn mayo|corn mayonnaise
+lardo|lardo di colonnata
+durian|durian fruit
+carne asada|asada|grilled carne asada
+al pastor|pastor|pork al pastor|tacos al pastor meat
+coppa|coppa di parma
+bresaola|air dried beef
+doner kebab|doner kebab meat
+
+# ---- cheeses
+American cheese|american|american cheese slices|kraft singles|processed cheese|cheese slices|yellow american
+Monterey Jack|jack cheese|jack|colby jack|colby|monterrey jack|cheddar jack
+Pepper jack|pepperjack|pepper jack cheese
+Swiss cheese|swiss|emmental|emmentaler|emmenthal|baby swiss
+Gouda|smoked gouda|gouda cheese|aged gouda
+Mascarpone|marscapone|mascarpone cheese|mascapone
+Provel|provel cheese|st louis cheese
+Brick cheese|wisconsin brick cheese|brick|detroit brick cheese
+Cheese curds|curds|squeaky cheese|cheese curd|fried cheese curds
+Cotija|cotija cheese|queso cotija
+Queso fresco|queso blanco|fresh mexican cheese
+Oaxaca cheese|queso oaxaca|quesillo|oaxaca
+Manchego|manchego cheese
+Havarti|havarti cheese
+Muenster|munster|muenster cheese
+Raclette|raclette cheese
+Reblochon
+Camembert|baked camembert
+Grana Padano|grana|grana padana
+Caciocavallo|cacio cavallo
+Stracchino|crescenza
+Robiola
+Ricotta salata|salted ricotta
+Edam|edam cheese|edamer
+Jarlsberg
+Kashkaval|kaskaval|kashkaval cheese|kasseri
+Catupiry|requeijao|brazilian cream cheese|catupiri
+Labneh|labne|labaneh|strained yogurt cheese
+Nutritional yeast|nooch
+Mozzarella sticks|mozzarella stick|mozz sticks|cheese sticks|fried mozzarella
+
+# ---- chicken, done some particular way
+Fried chicken|crispy chicken|chicken tenders|chicken fingers|breaded chicken|chicken cutlet|chicken parm|chicken parmesan|chicken nuggets|chicken katsu|schnitzel|chicken schnitzel|chicken tender|nuggets|crispy chicken strips|chicken parmigiana|southern fried chicken
+Butter chicken|murgh makhani|chicken makhani
+Chicken fajita|fajita chicken|fajita|fajitas|fajita steak|chicken fajitas
+General Tso's chicken|general tso chicken|general tsos|general tso|general tsao chicken
+Thai chicken|satay chicken|chicken satay|satay|thai peanut chicken
+Jerk chicken|jamaican jerk chicken|jerk|jerk pork
+Peri peri chicken|piri piri chicken|nandos chicken|peri peri|piri piri|peri peri sauce
+Chicken tinga|tinga|tinga de pollo
+Chicken sausage|chicken apple sausage
+Shawarma|chicken shawarma|shoarma|shwarma|shawerma|beef shawarma|shawarma meat|shawurma
+Souvlaki|chicken souvlaki|pork souvlaki
+
+# ---- beef, pork, lamb and game
+Brisket|beef brisket|smoked brisket|burnt ends|bbq brisket|texas brisket
+Corned beef|salt beef|corn beef
+Roast beef|sliced roast beef|shaved beef|italian beef|italian roast beef|chicago italian beef|rare roast beef
+Short rib|short ribs|braised short rib|beef short rib|rib meat|bbq ribs|ribs|boneless ribs
+Bolognese|meat sauce|ragu|bolognese sauce|beef ragu|bolognaise|ragu alla bolognese
+Chili con carne|chilli con carne|beef chili|texas chili|chili with beans
+Beef stroganoff|stroganoff|strogonoff|estrogonofe
+Carne seca|carne de sol|jerked beef|charque|dried beef
+Carnitas|pork carnitas
+Barbacoa|beef barbacoa
+Birria|birria beef|birria de res|quesabirria
+Kalua pork|kalua pig|kalua
+Pernil|roast pork|lechon|roast pork shoulder|roasted pork
+Char siu|chinese bbq pork|char sui|chasiu|cha siu|chinese barbecue pork
+Pork belly|crispy pork belly|braised pork belly
+Porchetta|porketta
+Pork roll|taylor ham|taylor pork roll
+Montreal smoked meat|smoked meat|montreal smoked beef
+Serrano ham|jamon serrano|jamon|jamon iberico|iberico ham|spanish ham
+Spicy salami|salame piccante|salamino piccante|spianata|spianata piccante|hot salami|ventricina|diavola|salame napoli piccante
+Finocchiona|fennel salami
+Linguica|portuguese sausage|linguisa|linguiça sausage
+Merguez|merguez sausage|lamb sausage
+Sujuk|sucuk|soujouk|sudjuk|turkish sausage
+Boerewors|boerie|south african sausage
+Biltong|beef biltong
+Kofta|kofte|kafta|kofta kebab|seekh kebab|seekh|lamb kofta
+Keema|kheema|qeema|minced mutton|mutton keema|keema mince
+Wild boar|boar|cinghiale|wild boar sausage
+Reindeer|smoked reindeer|reindeer meat
+Crocodile|croc|crocodile meat
+Emu|emu meat
+Foie gras
+Bone marrow|roasted bone marrow
+Turkey pepperoni
+Vegan pepperoni|plant based pepperoni|veggie pepperoni|vegetarian pepperoni|meatless pepperoni
+Plant-based meat|beyond meat|impossible meat|impossible burger|vegan beef|vegan mince|meatless crumbles|veggie crumbles|plant based beef|soy mince|vegan meat|meat substitute|beyond beef|veggie mince
+Vegan chicken|plant based chicken|quorn|vegan chick n|meatless chicken|quorn pieces
+Tempeh|tempeh bacon
+Seitan
+Falafel|felafel|falafel balls
+
+# ---- from the sea
+Caviar|red caviar|salmon roe|ikura|roe|tobiko|fish roe|fish eggs
+Crawfish|crayfish|crawfish tails|crawdads
+Oysters|oyster|smoked oysters
+Seafood mix|frutti di mare|mixed seafood|seafood|seafood medley|marinara mix|seafood cocktail
+Bonito flakes|katsuobushi|bonito
+Salt cod|baccala|bacalhau|bacalao|cod|salted cod
+
+# ---- vegetables and greens the list missed
+Broccoli rabe|rapini|friarielli|cime di rapa|broccoli raab|rabe|broccoli di rapa|rapini greens
+Broccolini|tenderstem broccoli|tenderstem|baby broccoli
+Squash blossoms|zucchini flowers|zucchini blossoms|courgette flowers|fiori di zucca|squash flowers|pumpkin flowers|zucchini flower
+Escarole|scarola
+Cabbage|red cabbage|shredded cabbage|coleslaw|slaw|napa cabbage|purple cabbage
+Celery|diced celery|celery leaves
+Radish|radishes|sliced radish
+Watercress|cress
+Bean sprouts|beansprouts|mung bean sprouts
+Alfalfa sprouts|alfalfa|sprouted alfalfa
+Ramps|wild garlic|wild leeks|ramsons|garlic scapes
+Nettles|stinging nettles|nettle
+Nopales|cactus|nopal|prickly pear cactus|cactus paddles|nopalitos
+Yellow squash|summer squash|pattypan|crookneck squash|pattypan squash
+Cherry peppers|hot cherry peppers|pickled cherry peppers|peppadew|peppadews|peppadew peppers|sweet piquante peppers|sweet cherry peppers
+Calabrian chili|calabrian chilies|calabrian chiles|calabrian peppers|calabrian chilli|peperoncino|calabrian chillies
+Habanero|habaneros|habanero peppers|scotch bonnet|ghost pepper|ghost peppers|carolina reaper|habanero pepper
+Poblano|poblano peppers|roasted poblano|rajas|poblanos|anaheim peppers
+Chipotle|chipotle peppers|chipotle sauce|chipotles in adobo|chipotles
+Giardiniera|hot giardiniera|chicago giardiniera|pickled vegetables|giardinera|mild giardiniera
+Pickled onions|pickled red onions|pickled red onion|pickled onion|pink onions|pink pickled onions
+Olive tapenade|tapenade|olive paste
+Mashed potatoes|mashed potato|mash|creamy mashed potatoes
+Tater tots|tots|tater tot|hash brown bites
+Hash browns|hashbrowns|hash brown|rosti
+Chickpeas|chick peas|garbanzo beans|garbanzos|roasted chickpeas|chickpea
+White beans|cannellini beans|cannellini|butter beans|navy beans
+Baked beans|heinz beans|tinned beans|beans on pizza
+
+# ---- herbs, seeds and seasonings
+Mint|fresh mint|mint leaves
+Dill|fresh dill
+Sage|crispy sage|fried sage|sage leaves|fresh sage
+Italian seasoning|mixed herbs|herbs|italian herbs|dried herbs|herbes de provence|pizza seasoning|fresh herbs
+Black pepper|cracked black pepper|cracked pepper|ground pepper|ground black pepper|fresh cracked pepper|peppercorns
+Sea salt|salt|flaky salt|maldon|flaky sea salt
+Sesame seeds|sesame|toasted sesame seeds|sesame seed
+Everything bagel seasoning|everything seasoning|everything bagel|everything spice
+Za'atar|zaatar|zatar|za atar|zahtar
+Paprika|smoked paprika|pimenton
+Garlic powder|garlic salt|granulated garlic
+Breadcrumbs|bread crumbs|toasted breadcrumbs|mollica|pangrattato|panko
+Pecans|pecan|candied pecans
+Hazelnuts|hazelnut|toasted hazelnuts|filberts
+Pumpkin seeds|pepitas|pumpkin seed
+Macadamia nuts|macadamia|macadamias
+
+# ---- sauces and drizzles
+Caesar dressing|caesar|caesar sauce
+Blue cheese dressing|bleu cheese dressing|blue cheese sauce|blue cheese drizzle
+Burger sauce|big mac sauce|thousand island|thousand island dressing|special sauce|secret sauce|fry sauce|mac sauce|salsa golf
+Ketchup|catsup|tomato ketchup|ketsup|catchup
+Mustard|yellow mustard|dijon|dijon mustard|honey mustard|mustard drizzle
+Bearnaise|bearnaise sauce|bernaise|bernaise sauce
+Hollandaise|hollandaise sauce|hollondaise
+Tzatziki|tzatziki sauce|tzaziki|tsatsiki|cucumber yogurt sauce|gyro sauce
+Kebab sauce|kebabsas|garlic yogurt|yogurt sauce|yoghurt sauce|yogurt|yoghurt|raita|mint yogurt|white kebab sauce
+Donair sauce|sweet garlic sauce|donair sweet sauce
+Chimichurri|chimichuri|chimi churri|chimichurri sauce
+Peanut sauce|satay sauce|thai peanut sauce
+Peanut butter|pb|peanut butter drizzle
+Gravy|sausage gravy|country gravy|brown gravy|white gravy|turkey gravy|beef gravy
+Hummus|hummous|houmous|humus
+Tahini|tahini sauce|tahina
+Harissa|harissa paste
+Gochujang|gochujang sauce|korean pepper paste
+Cream|heavy cream|panna|double cream|cooking cream|single cream
+Vegemite|marmite|veggiemite
+
+# ---- on top of other food altogether
+Spaghetti|canned spaghetti|tinned spaghetti|spaghetti hoops|pasta|noodles
+Baked ziti|ziti|penne|penne alla vodka|penne vodka|rigatoni
+Ravioli|fried ravioli|toasted ravioli
+Gnocchi
+Ramen|ramen noodles|instant noodles
+Faina|farinata
+Croutons|crouton
+Mochi|rice cake|rice cakes|tteok|mochi rice cake
+Potato chips|crisps|crushed potato chips|kettle chips|crushed crisps
+Onion rings|onion ring|fried onion rings
+Hot Cheetos|flamin hot cheetos|cheetos|flaming hot cheetos|crushed cheetos
+Gold leaf|edible gold|gold flakes|24k gold|gold
+Edible flowers|flowers|nasturtiums
+
+# ---- fruit
+Lemon|lemon slices|lemon zest|lemon juice|sliced lemon|preserved lemon|meyer lemon|squeeze of lemon
+Lime|lime juice|lime wedge|lime zest
+Blueberries|blueberry|fresh blueberries|blueberry compote
+Raspberries|raspberry|fresh raspberries
+Cherries|cherry|maraschino cherries|cherry pie filling|sour cherries|amarena cherries
+Blackberries|blackberry
+Dates|date|medjool dates|chopped dates
+Kiwi|kiwi fruit|kiwifruit|kiwis|sliced kiwi
+Plantain|plantains|sweet plantain|maduros|fried plantain|platano|amarillos|tostones
+Pomegranate|pomegranate seeds|pomegranate arils|pomegranate molasses
+Apricot|apricots|dried apricots
+Plum|plums|prunes
+Melon|cantaloupe|canteloupe|honeydew|rockmelon
+Orange|oranges|blood orange|mandarin|mandarin oranges|orange zest|orange slices
+Cranberry sauce|cranberries|cranberry|dried cranberries|craisins|cranberry jelly
+Guava paste|guava|goiabada|guava jam|guayaba
+
+# ---- dessert pizza
+Caramel|caramel sauce|caramel drizzle|salted caramel|toffee sauce|butterscotch
+Dulce de leche|doce de leite|cajeta|arequipe|manjar
+Brigadeiro
+Jam|jelly|strawberry jam|raspberry jam|grape jelly|fruit jam|apricot jam|preserves
+Maple syrup|maple|syrup|maple drizzle
+Icing|frosting|vanilla icing|cream cheese frosting|cream cheese icing|white icing|icing drizzle
+Cinnamon sugar|cinnamon|cinnamon and sugar|cinnamon streusel|streusel|canela
+Powdered sugar|icing sugar|confectioners sugar|sugar|brown sugar
+Sprinkles|rainbow sprinkles|hundreds and thousands|jimmies|chocolate sprinkles
+Oreos|oreo|crushed oreos|oreo crumbs|oreo cookies|cookie crumbs|cookies|cookie pieces
+M&Ms|mms|m n ms|smarties|candy|m and m
+Cookie dough|chocolate chip cookie dough
+Whipped cream|whip cream|chantilly|squirty cream
+Ice cream|vanilla ice cream|gelato|scoop of ice cream
+
+[drop]
+# "Pizza fries" is fries dressed like a pizza, not something that goes on one.
+pizza fries
+
+[show]

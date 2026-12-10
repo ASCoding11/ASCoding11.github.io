@@ -1,0 +1,179 @@
+list: rhstar
+# Curated answers for the list "rhstar" (bank file l-rhstar.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   203 | Name a word that rhymes with STAR
+# Then: node tools/curate.js check rhstar
+
+[said]
+# What people actually say, most said first: the short -ar words, then the compounds of star, car, bar and jar.
+car
+far
+jar
+--- 3
+bar
+tar
+scar
+are
+par
+mar
+char
+--- 10
+spar
+czar
+rockstar
+afar
+ajar
+sonar
+crowbar
+candy bar
+movie star
+shooting star
+cookie jar
+racecar
+bazaar
+memoir
+seminar
+reservoir
+sidebar
+handlebar
+popstar
+all star
+--- 30
+# Past here an answer scores 70: words most people know, but few say first.
+minibar
+sandbar
+snack bar
+north star
+costar
+tzar
+streetcar
+boxcar
+sidecar
+sports car
+police car
+chocolate bar
+granola bar
+spacebar
+toolbar
+crossbar
+subpar
+our
+gar
+barre
+parr
+ar
+noir
+sitar
+quasar
+lumbar
+vcr
+cpr
+so far
+mason jar
+megastar
+motorcar
+
+[lure]
+# The ones people reach for to look clever.
+guitar
+cigar
+superstar
+bizarre
+jaguar
+caviar
+radar
+avatar
+
+[gem]
+# Real, findable, and fun to land on.
+repertoire
+armoire
+lodestar
+budgerigar
+nightjar
+au revoir
+grimoire
+cinnabar
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+lodestar|lode star
+caviar|caviare
+feldspar|felspar
+# ---- one-syllable rhymes the list missed
+noir|film noir
+arr|arrr|arrgh
+# ---- letters said aloud that dictionaries list as words
+vcr
+cpr
+dvr
+pr
+# ---- star
+popstar|pop star
+all star|allstar
+film star
+guest star
+morning star
+falling star
+neutron star
+death star
+gold star
+five star
+lone star
+# ---- car
+racecar|race car|racing car
+sports car|sportscar
+police car|cop car
+cable car
+bumper car
+toy car
+# ---- bar
+chocolate bar|choc bar
+granola bar
+energy bar
+protein bar
+salad bar
+juice bar
+gold bar
+spacebar|space bar
+taskbar|task bar
+scrollbar|scroll bar
+search bar
+menu bar
+towbar|tow bar
+isobar
+# ---- jar, far, tar
+mason jar
+jam jar
+bell jar
+tip jar
+nightjar
+so far
+shofar
+air guitar
+bass guitar
+electric guitar
+catarrh
+# ---- science and sound
+pulsar
+magnetar
+lidar
+webinar
+# ---- from French, said with "wahr"
+au revoir
+bete noire
+peignoir
+terroir
+moire
+grimoire
+conservatoire
+# ---- other
+budgerigar
+samovar
+hussar
+
+[drop]
+
+[show]

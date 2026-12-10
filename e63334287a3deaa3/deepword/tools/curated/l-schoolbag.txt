@@ -1,0 +1,530 @@
+list: schoolbag
+# Curated answers for the list "schoolbag" (bank file l-schoolbag.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   650 | Name something you'd find in a school bag
+# Then: node tools/curate.js check schoolbag
+
+[said]
+# What a class would say first: books and things to write with, lunch, homework, then the rest of the pencil case.
+book
+pencil
+pen
+--- 3
+pencil case
+lunch
+homework
+notebook
+water bottle
+laptop
+ruler
+--- 10
+rubber
+calculator
+folder
+phone
+paper
+snack
+binder
+planner
+scissors
+glue
+crayons
+sharpener
+highlighter
+markers
+pe kit
+keys
+headphones
+charger
+money
+coloured pencils
+--- 30
+# Past here an answer scores 70: ordinary bag contents that few people say first.
+tablet
+ipad
+chromebook
+computer
+drink
+sandwich
+apple
+fruit
+banana
+crisps
+chocolate
+sweets
+gum
+juice
+felt tips
+diary
+file
+tissues
+umbrella
+jumper
+hoodie
+coat
+jacket
+letter
+worksheet
+protractor
+compass
+dictionary
+sketchbook
+glasses
+wallet
+purse
+bus pass
+id card
+hand sanitizer
+lip balm
+sticky notes
+stapler
+flash drive
+toy
+football
+trainers
+hat
+gloves
+scarf
+note
+test
+index cards
+flashcards
+tape
+hairbrush
+deodorant
+towel
+swimsuit
+lock
+cards
+stickers
+biscuit
+cookie
+cereal bar
+yoghurt
+paints
+paintbrush
+recorder
+instrument
+music
+timetable
+report card
+inhaler
+medicine
+plasters
+coins
+lanyard
+mirror
+comb
+hair tie
+geometry set
+agenda
+schedule
+thermos
+flask
+cheese
+grapes
+orange
+crackers
+raisins
+bookmark
+badge
+tie
+mouthguard
+shin pads
+boots
+goggles
+swimming kit
+sun cream
+sunscreen
+chapstick
+power bank
+ticket
+form
+handout
+art book
+sketch pad
+book bag
+name tag
+id
+bus fare
+socks
+spare clothes
+t shirt
+shorts
+food
+cake
+teddy
+lego
+makeup
+watch
+mints
+wet wipes
+spoon
+plastic bag
+keyring
+pasta
+pizza
+popcorn
+batteries
+drawing
+perfume
+pocket
+torch
+helmet
+carton
+flute
+certificate
+label
+fountain pen
+revision guide
+comic
+project
+
+[lure]
+# The "clever" picks lots of people reach for: the things at the bottom of the bag.
+old banana
+mouldy sandwich
+crumbs
+wrappers
+permission slip
+fidget
+rubbish
+slime
+
+[gem]
+# Real, findable and a small joy to remember.
+pencil shavings
+detention slip
+retainer
+library book
+set square
+reading record
+conkers
+
+[deep]
+# Hand-written answers that are real depth.
+yo yo
+magnifying glass
+ink
+correction fluid
+atlas
+reading glasses
+
+[add]
+# ---- more spellings for answers the list already has
+pen|biro|ballpoint|ballpoint pen|ball pen|gel pen|gel pens|black pen|blue pen|red pen|green pen|purple pen|leaky pen|biros|rollerball|ink pen|broken pen|fineliner|fineliners|handwriting pen|erasable pen|frixion pen
+pencil|hb pencil|mechanical pencil|pencil stub|broken pencil|propelling pencil|lead pencil|blunt pencil|2b pencil|number 2 pencil
+rubber|erasers|rubbers|novelty eraser|eraser cap|smelly rubber|scented eraser|putty rubber
+sharpener|sharpeners|pencil sharpner|sharpner
+highlighter|highlighter pen|yellow highlighter|hi lighter
+markers|marker|marker pen|marker pens|sharpie|sharpies|permanent marker|whiteboard marker|whiteboard pen|dry erase marker|whiteboard pens|board marker|expo marker
+felt tips|felt tip|felt pens|felts|colouring pens|coloring pens|coloured pens|colored pens|felt tipped pens
+coloured pencils|colouring pencils|coloring pencils|pencil crayons|coloured pencil|colour pencils|crayola pencils
+crayons|crayon|wax crayons|crayolas|oil pastels|pastels
+fountain pen|fountain pens|cartridge pen
+ink|ink bottle|pen ink|spare ink|ink eraser|ink eradicator
+paper|lined paper|sheets of paper|scrap paper|graph paper|squared paper|paper sheets|blank paper|piece of paper|notebook paper|scrunched up paper|crumpled paper|plain paper|a4 paper|file paper|refill pad|pad of paper|scraps of paper
+notebook|notebooks|note book|spiral notebook|composition book|composition notebook|exercise books|copybook|copy book|maths book|english book|rough book|workbooks
+book|novel|story book|storybook|paperback|chapter book|school books|reading books|class reader|set text
+test|tests|test paper|quiz|exam|spelling test|graded test|marked test|old test
+homework|home work|hw|homework sheet|homework book|homework folder|assignment|assignments|coursework|school work|schoolwork|classwork|prep|unfinished homework|essay|missing homework|late homework|old homework|last years homework
+planner|planners|school planner|homework planner|student planner|day planner|organiser|organizer|academic planner|contact book|link book|homework journal
+timetable|time table|class timetable|lesson timetable|school timetable
+letter|letters home|letter home|school letter|newsletter|newsletters|letter from school|letter to parents|parent letter|crumpled letter|unread letter|school newsletter
+permission slip|permission slips|consent form|permission form|trip letter|trip form|field trip form|signed form|consent forms|trip slip
+form|forms|order form|photo form|school photo form
+note|note from mum|note from mom|sick note|absence note|doctors note|parent note|secret note|passed note|love note|note from home|note from teacher
+report card|school report|reports|grades|report cards|progress report|end of year report
+certificate|certificates|award|awards|merit certificate|star of the week|medal|rosette
+stickers|sticker|sticker sheet|sticker book|well done sticker|reward stickers|sticker album|panini stickers
+dictionary|dictionaries|thesaurus|pocket dictionary|french dictionary|spanish dictionary|bilingual dictionary
+worksheet|work sheet|printout|printouts|photocopies|photocopy|activity sheet|booklet|booklets|work booklet
+handout|handouts|hand outs|leaflet|leaflets|flyer|flyers|pamphlet
+ticket|tickets|bus ticket|train ticket|raffle ticket|dinner ticket|lunch ticket|meal ticket|cinema ticket
+money|dinner money|cash|pocket money|change|loose change|pound coin|dollar|dollars|a fiver|trip money|bus money|tuck money
+bus pass|bus card|travel pass|travel card|oyster card|zip card|train pass|metro card|railcard|season ticket|metrocard
+purse|coin purse|change purse|money pouch
+id|identification|school id|student id|id badge
+lanyard|lanyards|id lanyard
+badge|badges|prefect badge|school badge|pin badge|button badge
+name tag|name badge|nametag|luggage tag|bag tag
+keys|house keys|front door key|door key|bike key|car keys|keys to the house
+lock|combination lock|locker padlock|padlocks|locks
+folder|folders|plastic folder|document wallet|plastic wallet|poly pocket|poly pockets|punched pocket|plastic pocket|plastic sleeve|sheet protector|zip wallet|zip folder|popper wallet|envelope folder|pocket folder|document folder|expanding file|accordion folder|concertina file|display book|clear file
+binder|binders|three ring binder|3 ring binder|trapper keeper|lever arch file|lever arch|arch file|ringbinder|zip binder
+file|files|box file
+index cards|cue cards|revision cards|flash card|note cards|notecards|index card|study cards
+sticky notes|post it|sticky note|post it note|stickies|page flags|page markers|sticky tabs
+bookmark|bookmarks|book mark
+ruler|rulers|30cm ruler|15cm ruler|shatterproof ruler|bendy ruler|broken ruler|snapped ruler|wooden ruler|plastic ruler|12 inch ruler|straightedge|folding ruler
+protractor|protractors|angle measurer|protracter
+compass|pair of compasses|drawing compass|maths compass|math compass
+set square|set squares|setsquare|triangle ruler|triangle
+geometry set|math set|geometry kit|maths kit|math kit|geometry box|oxford maths set|helix set|compass set
+calculator|calculators|scientific calculator|graphing calculator|casio|casio calculator|ti 84|calc|graphic calculator
+scissors|scissor|safety scissors|pair of scissors|kids scissors
+glue|gluestick|pva|pva glue|uhu|glue sticks|elmers|elmers glue|glue pen|prit stick
+tape|scotch tape|sticky tape|tape dispenser|cellotape|masking tape|washi tape|duct tape
+stapler|staplers|mini stapler|staples|staple remover
+hole punch|hole puncher|holepunch|hole punches|single hole punch
+paper clips|paperclip|paperclips|paper clip|bulldog clip|bulldog clips|binder clip|binder clips
+correction fluid|liquid paper|correction pen|correction roller|correction mouse
+label|labels|sticky labels|name labels
+laptop|laptops|macbook|school laptop|notebook computer|netbook
+phone|smartphone|iphone|cellphone|mobile phone|my phone|android|samsung|phones|old phone
+charger|chargers|phone charger|laptop charger|charging cable|charger cable|usb cable|cable|cables|lightning cable|charging cord|usb c cable|cord|wires|plug|adapter|adaptor|charging lead
+power bank|powerbank|portable charger|battery pack|power banks
+headphones|headphone|ear phones|ear buds|air pods|beats|headset|wired headphones|earpods|earphone|tangled earphones|tangled headphones
+flash drive|pen drive|thumb drive|usb drive|usb flash drive|memory card|sd card|flashdrive|usb key|data stick
+lunch|lunch bag|lunchbag|sack lunch|bento|bento box|lunch pail|school lunch|lunchboxes|my lunch|lunch kit
+sandwich|sandwiches|sarnie|butty|ham sandwich|cheese sandwich|jam sandwich|pb and j|peanut butter sandwich|peanut butter and jelly|squashed sandwich|half eaten sandwich|wrap|wraps|bread roll|bagel|pitta|soggy sandwich|tuna sandwich|uneaten sandwich
+pe kit|p e kit|pe bag|gym bag|sports kit|games kit|pe uniform|gym uniform|sports clothes|pe shorts|pe top|pe shirt|gym shorts|kit bag|sports bag|football kit
+swimming kit|swim kit|swimming bag|swimming stuff|swimming things|swim bag|swimming gear
+swimsuit|swimming costume|swim suit|trunks|swimming trunks|swim shorts|bathing suit|cossie|swimmers
+towel|towels|swimming towel|gym towel|pe towel|wet towel|damp towel
+snack|snack bar|snack pack|break time snack|snack box|playtime snack|morning snack|nibbles
+crisps|packet of crisps|bag of crisps|potato chips|bag of chips|doritos|pringles|walkers|hot cheetos|takis|cheetos|quavers|wotsits
+wrappers|sweet wrappers|candy wrappers|empty wrappers|crisp packets|empty crisp packet|chocolate wrapper|sweet wrapper|food wrappers|empty packet|empty packets|gum wrapper|crisp packet
+chocolate|chocolate bar|choc bar|melted chocolate|kitkat|kit kat|snickers|mars bar|twix|dairy milk|chocolate bars|choccy|freddo|kinder
+sweets|sweet|sweeties|candies|lollipop|lollies|lolly|haribo|skittles|starburst|jelly beans|gummy bears|gummies|sour patch kids|m and ms|smarties|chewits|hard candy|boiled sweets|lollipops|sherbet|candy bar
+gum|chewing gum|bubble gum|bubblegum|pack of gum|chewed gum|gum packet
+biscuit|biscuit bar|penguin bar|club bar|digestive|digestives|custard cream|jammie dodger|chocolate biscuit
+cookie|oreo|oreos|chocolate chip cookie
+cereal bar|cereal bars|granola bars|nutri grain|nutrigrain|breakfast bar|flapjack|protein bar|energy bar|nature valley|fruit bar|oat bar|muesli bar
+fruit|piece of fruit|fruit pot|fruit salad|fruit cup|pear|peach|plum|strawberries|blueberries|berries|melon|kiwi|nectarine|bruised fruit|fruits|pears
+apple|apples|apple slices|bruised apple|half eaten apple|green apple|red apple
+orange|oranges|satsuma|clementine|tangerine|mandarin|easy peeler
+banana|bananas|squashed banana|bruised banana|brown banana
+old banana|rotten banana|black banana|mouldy banana|squished banana|mushy banana|forgotten banana|moldy banana
+grapes|grape|pot of grapes|box of grapes
+raisins|box of raisins|raisin|sultanas|dried fruit|raisin box|yoghurt raisins
+carrot sticks|carrots|carrot|baby carrots|celery|celery sticks|cucumber|cucumber sticks|veg sticks|vegetable sticks|veggie sticks|vegetables|veggies|cherry tomatoes|pepper sticks|veg
+cheese|cheese string|cheese strings|string cheese|babybel|cheestrings|cheese stick|cheese cubes|cheese triangle|dairylea|cheese slice|mini babybel|cheesestring
+crackers|cracker|cheese and crackers|ritz|rice cakes|rice cake|breadsticks|bread sticks|pretzels|goldfish|goldfish crackers|lunchables|dairylea dunkers|crispbread|oatcakes
+yoghurt|yoghurts|yogurts|yogurt pot|yoghurt pot|yogurt tube|frube|frubes|go gurt|gogurt|petit filous|yoghurt tube|squeezy yoghurt|yoghurt drink|actimel|yakult
+tissues|pack of tissues|kleenex|tissue packet|packet of tissues|used tissue|used tissues|hankie|handkerchief|hanky|snotty tissue|tissue pack|pocket tissues
+juice|juice carton|apple juice|orange juice|fruit juice|capri sun|caprisun|ribena|fruit shoot|robinsons|squash|juice pouch|juice bottle|juice boxes|smoothie|innocent smoothie
+carton|cartons|milk carton|drink carton|milk
+drink|drinks|fizzy drink|soda|pop|coke|can of coke|lucozade|energy drink|sports drink|gatorade|prime|can|can of pop|soft drink|lemonade|drink bottle|drinks bottle|iced tea|fanta|sprite|pepsi
+water bottle|water bottles|waterbottle|bottle of water|drinking bottle|reusable bottle|stanley|stanley cup|hydro flask|hydroflask|chillys bottle|sports bottle|metal bottle|leaky water bottle|empty water bottle|bottled water|plastic bottle|empty bottle
+flask|soup flask|food flask|hot food flask|tea flask
+thermos|thermos flask|thermoses|soup thermos|food jar|thermos of soup|hot chocolate
+mouldy sandwich|moldy sandwich|old sandwich|mouldy food|moldy food|rotten sandwich|forgotten sandwich|stale sandwich|rotten food|week old sandwich|old lunch|forgotten lunch
+crumbs|crumb|biscuit crumbs|cracker crumbs|bread crumbs|breadcrumbs|crisp crumbs|cookie crumbs
+rubbish|trash|garbage|junk|old rubbish|bits of rubbish|bits|bits and bobs|random stuff|stuff|scraps|old stuff|clutter|mess
+jumper|jumpers|school jumper|sweatshirt|pullover|cardigan|fleece|spare jumper|school sweatshirt|sweaters
+hoodie|hoodies|hoody|zip up hoodie
+coat|coats|rain coat|waterproof|waterproof jacket|kagoul|cagoule|anorak|pac a mac|rain jacket|winter coat|poncho
+jacket|jackets|blazer|school blazer|puffer jacket|windbreaker
+hat|hats|beanie|woolly hat|wooly hat|bobble hat|baseball cap|cap|sun hat|sunhat|school cap|winter hat
+gloves|glove|mittens|mitten|single glove|odd glove|lost glove|winter gloves|goalkeeper gloves|goalie gloves
+scarf|scarves|school scarf|snood
+tie|ties|school tie|clip on tie|necktie
+trainers|trainer|gym shoes|pe shoes|plimsolls|pumps|running shoes|tennis shoes|sports shoes|spare shoes|shoes|indoor shoes|daps|school shoes
+boots|soccer cleats|cleats|studs|football cleats|rugby boots|soccer boots|muddy boots|wellies|wellington boots
+shin pads|shinpads|shin guards|shinguards|shin pad
+mouthguard|mouth guard|sports mouthguard
+gum shield|gumshield
+football|soccer ball|mini football|netball|basketball|rugby ball|bouncy ball|balls|squash ball|ping pong ball|cricket ball|stress ball
+skipping rope|jump rope|skipping ropes|jumprope
+hair tie|hair ties|hair band|hair bands|bobble|bobbles|scrunchie|scrunchies|hair elastic|hairband
+hairbrush|hair brush|brush|tangle teezer|hairbrushes
+comb|combs|afro comb
+mirror|pocket mirror|compact mirror|hand mirror|small mirror|compact
+deodorant|deoderant|spray deodorant|roll on|antiperspirant|lynx|axe|body spray|impulse|deo|lynx africa
+lip balm|lipbalm|lip salve|vaseline|carmex|lip butter
+chapstick|chap stick
+hand sanitizer|hand sanitiser|sanitiser|hand gel|antibacterial gel|purell|anti bac
+plasters|plaster|band aid|band aids|bandaid|bandaids|bandage|sticking plaster|blister plasters
+medicine|medication|pills|paracetamol|painkillers|calpol|hayfever tablets|allergy tablets|antihistamine|antihistamines|ibuprofen|tylenol|cough sweets|cough drops|throat sweets|lozenges|strepsils|travel sickness tablets|meds|vitamins
+inhaler|inhalers|asthma pump|puffer|asthma inhaler|blue inhaler|spacer
+epipen|epi pen|adrenaline pen|auto injector|epipens|allergy pen
+glasses|spectacles|specs|eyeglasses|spare glasses
+sun cream|suncream|sun lotion|sunblock|spf
+umbrella|umbrellas|brolly|fold up umbrella|folding umbrella|compact umbrella|broken umbrella
+bike lights|bike light|bicycle lights|cycle lights|d lock|cycle lock
+helmet|bike helmet|cycle helmet|cycling helmet|scooter helmet|helmets
+torch|flashlight|torches|mini torch|keyring torch
+toy|small toy|action figure|doll|barbie|figurine|beyblade|bakugan|pop toy
+fidget|fidgets|fidget cube|pop it|popit|pop its|fidget popper|tangle|fidget ring|simple dimple|infinity cube|spinner
+slime|putty|silly putty|thinking putty|play doh|playdough|plasticine|kinetic sand
+cards|card game|uno|playing cards|deck of cards|top trumps|match attax|pokemon|yugioh cards|yu gi oh cards|magic cards|baseball cards|pack of cards|collector cards|pokemon card|trading card|panini cards|match attax cards|swaps
+marbles|marble|bag of marbles
+conkers|conker|horse chestnut|horse chestnuts|conker on a string
+yo yo|yoyo|yo yos|yoyos
+diary|diaries|journal|secret diary|personal diary
+instrument|musical instrument|clarinet|violin|trumpet|ukulele|instruments|tin whistle|kazoo
+recorder|recorders|descant recorder|school recorder
+flute|flutes|piccolo|fife
+music|music book|music folder|song sheet|song sheets|music sheets|music theory book|lyrics|hymn sheet
+book bag|bookbag|reading bag|book bags|reading folder
+pencil case|pencilcase|pencil cases|pencil box|pencil pouch|pencil tin|pencil bag|pen case
+goggles|swimming goggles|swim goggles|safety goggles|lab goggles|safety glasses
+# ---- in the pencil case
+Pencil shavings|shavings|sharpenings|pencil sharpenings
+Pen lid|pen lids|pen cap|pen caps|chewed pen lid|pen top
+Pencil lead|leads|pencil leads|spare leads|lead refills|mechanical pencil lead
+Pencil grip|pencil grips|pen grip
+Pencil topper|pencil toppers|eraser topper
+Chalk|piece of chalk
+Charcoal|charcoal pencils|art pencils|drawing pencils|sketching pencils
+Stencil|stencils|letter stencil
+Stamps|stamp|rubber stamp|ink pad
+Stylus|apple pencil|tablet pen|ipad pencil
+Mini whiteboard|whiteboard|small whiteboard|dry erase board
+Treasury tags|treasury tag|split pins|paper fasteners|brass fasteners
+Drawing pins|thumbtacks|thumb tacks|push pins|pushpins
+Rubber bands|elastic bands|rubber band|elastic band|loom bands
+Blu tack|blutack|blue tack|white tack|sticky tack|poster putty
+Dividers|subject dividers|file dividers|tab dividers|tabs
+Clipboard|clip board
+Envelope|envelopes|brown envelope
+Magnet|magnets
+Dice|die|dices
+Counters|counting cubes|multilink cubes|cubes|numicon|counting blocks|maths cubes|unifix cubes
+Number line|hundred square|times table square|number square
+# ---- books and paperwork
+Library book|library books|overdue library book
+Revision guide|study guide|revision book|cgp book|revision guides|revision notes
+Past paper|past papers|exam paper|exam papers|practice paper|mock paper
+Reading record|reading log|reading diary|reading journal|home reading record|reading record book
+Spellings|spelling list|spelling words|spelling book|vocabulary list|vocab list
+Times tables|times table sheet|multiplication table|multiplication chart|times table chart
+Project|school project|science project|poster|group project
+Detention slip|detention|detention letter|detention form|behaviour slip|pink slip|referral|behaviour report|detention note
+Hall pass|late slip|late pass|tardy slip|toilet pass|corridor pass|lunch pass
+Merit card|merits|merit|house points|reward card|stamp card|reward chart|sticker chart
+School photo|school photos|class photo|photo|photos|photograph
+Drawing|drawings|artwork|picture|pictures|painting|art work|doodle|doodles
+Party invitation|birthday invitation|invitation|invite|invitations|party invite
+Birthday card|greeting card|christmas card|valentines card|thank you card|valentine
+Comic|comics|comic book|manga|magazine|magazines|graphic novel
+Yearbook|year book|leavers book|autograph book|school magazine
+Bible|hymn book|prayer book|quran|religious book
+Map|maps|school map
+Periodic table|formula sheet|data sheet|knowledge organiser|knowledge organizer|cheat sheet|crib sheet
+Receipt|receipts|old receipt
+Lunch card|dinner card|canteen card|meal card|lunch token
+Debit card|bank card|credit card|contactless card|gift card|prepaid card
+Keyring|key ring|keychain|key chain|bag charm|charm|keyrings|bag charms|keychains
+Emergency contact card|contact card|emergency card|medical card|allergy card|emergency contacts
+Sponsor form|sponsorship form|sponsor sheet|sponsored walk form
+Book token|world book day token|book voucher|voucher|vouchers|coupon|coupons|gift voucher
+Script|play script|drama script|lines|school play script
+Marking|books to mark|lesson plan|lesson plans|mark book|register|grade book
+Paper aeroplane|paper airplane|paper plane|paper planes|origami|paper fortune teller|chatterbox|cootie catcher
+Puzzle book|word search|wordsearch|sudoku|crossword|activity book|colouring book|coloring book|joke book|quiz book
+# ---- gadgets
+Kindle|e reader|ereader|e book reader
+Phone case|phone cover|pop socket|popsocket
+Batteries|battery|spare batteries|aa batteries
+Speaker|bluetooth speaker|mini speaker
+Mouse|computer mouse|wireless mouse|mouse mat|mousepad|mouse pad
+Laptop case|laptop sleeve|laptop bag|tablet case|ipad case|chromebook case
+Camera|digital camera|gopro
+Nintendo Switch|switch|nintendo ds|ds|3ds|gameboy|game boy|psp|games console|handheld console|nintendo|video game|video games
+Tamagotchi|tamagotchis|digital pet|virtual pet
+MP3 player|ipod|walkman|mp3|music player|cd player|discman
+AirTag|air tag|tracker|gps tracker
+Watch|wristwatch|smartwatch|smart watch|apple watch|fitbit|stopwatch|digital watch
+Fan|mini fan|handheld fan|hand fan|portable fan
+# ---- food and the lunchbox
+Apple core|apple cores|banana peel|banana skin|fruit peel|peel|banana skins|orange peel
+Mints|mint|polos|tic tacs|breath mints|tic tac
+Fruit snacks|fruit winder|fruit winders|fruit roll up|fruit roll ups|fruit leather|fruit gummies|bear yoyos|fruit flakes
+Popcorn|bag of popcorn
+Nuts|peanuts|trail mix|almonds|seeds|sunflower seeds
+Spoon|plastic spoon|fork|spork|cutlery|plastic fork|teaspoon|plastic cutlery|chopsticks
+Straw|straws|drinking straw|juice box straw
+Napkin|napkins|serviette|paper towel|kitchen roll
+Wet wipes|wipes|baby wipes|hand wipes|antibacterial wipes|wet wipe
+Ice pack|ice packs|freezer block|cool pack|ice block|cooler pack|freezer pack
+Sandwich bag|ziploc|ziploc bag|ziplock bag|zip lock bag|food bag|baggie
+Tin foil|foil|aluminium foil|aluminum foil|cling film|clingfilm|plastic wrap
+Plastic bag|carrier bag|bag for life|shopping bag|paper bag|brown paper bag|tote bag|spare bag
+Tupperware|container|plastic tub|food container|pot|plastic container|tupperware box
+Milkshake|chocolate milk|yazoo|strawberry milk|flavoured milk
+Pasta|pasta salad|pasta pot|leftover pasta|noodles|pot noodle|rice
+Salad|salad pot|salad box
+Pizza|slice of pizza|cold pizza|leftover pizza|pizza slice
+Sausage roll|pasty|pork pie|pie|scotch egg|samosa|sausage rolls
+Boiled egg|hard boiled egg|egg
+Sushi|onigiri|rice ball|rice balls
+Cake|cupcake|cake bar|muffin|brownie|slice of cake|mini roll|swiss roll|cupcakes|fairy cake
+Doughnut|donut|croissant|pastry|pain au chocolat|danish
+Pudding|pudding pot|jelly|jelly pot|custard|mousse|rice pudding|dessert|jello|chocolate mousse
+Hummus|houmous|dip|dips
+Sauce sachet|ketchup|ketchup packet|sauce packet|salt packet|sachets|ketchup sachet
+Toast|slice of toast|breakfast|piece of toast
+Tin of food|tinned food|tin of beans|harvest festival tin|food donation|canned food|can of beans
+Ingredients|cooking ingredients|food tech ingredients|baking ingredients|cookery ingredients
+Food|leftover food|half eaten food|uneaten lunch|leftovers|foods
+# ---- clothes and kit
+Socks|spare socks|odd sock|sock|pe socks|football socks|smelly socks|dirty socks|gym socks|single sock|long socks
+Spare clothes|change of clothes|spare uniform|clothes|extra clothes|spare underwear|spare pants|spare trousers|uniform|school uniform
+T shirt|tshirt|shirt|school shirt|polo shirt|top|spare shirt|house shirt
+Shorts|leggings|tracksuit|tracksuit bottoms|joggers|skort|cycling shorts
+Tights|spare tights|pair of tights
+Apron|art apron|art smock|smock|cooking apron|lab coat|painting shirt|overall
+Swimming cap|swim cap|swim hat|swimming hat
+Racket|tennis racket|badminton racket|table tennis bat|ping pong bat|squash racket|racquet
+Frisbee|frisbees
+Whistle|whistles|referee whistle
+Dance kit|ballet shoes|dance shoes|leotard|tap shoes|gymnastics kit|karate kit|judo kit|karate belt
+Costume|fancy dress|dress up clothes|world book day costume|dressing up clothes|nativity costume
+Hi vis vest|hi vis|high vis|high vis vest|reflective vest|reflector|reflective band|slap band|snap band
+Bike pump|bicycle pump|puncture repair kit|puncture kit|ball pump|football pump
+Hand warmer|hand warmers|heat pack
+# ---- looking after yourself
+Hair clips|hair clip|bobby pins|hair grips|hair slides|clips|claw clip|hair bow|headband|alice band|kirby grips
+Perfume|body mist|cologne|aftershave|fragrance
+Makeup|make up|mascara|concealer|foundation|makeup bag|make up bag|cosmetics|eyeliner
+Lip gloss|lipgloss|lipstick|tinted lip balm
+Hand cream|lotion|moisturiser|moisturizer|hand lotion
+Nail file|nail clippers|emery board|nail polish|nail varnish|tweezers
+Retainer|retainer case|retainers|brace case|orthodontic wax|braces wax|brace wax|retainer box
+Toothbrush|toothpaste|travel toothbrush|floss|dental floss
+Period products|pads|sanitary pads|tampons|sanitary towels|pad|period pads|period kit|sanitary products|panty liners
+First aid kit|first aid|mini first aid kit
+Insulin|insulin pen|diabetes kit|glucose tablets|glucose monitor|blood sugar monitor|dextrose tablets|diabetic kit
+Glasses cloth|lens cloth|cleaning cloth|lens wipe|glasses wipe
+Contact lenses|contacts|contact lens case|contact lens solution|eye drops
+# ---- toys and treasures
+Teddy|teddy bear|soft toy|plushie|squishmallow|cuddly toy|stuffed animal|stuffed toy|plush|beanie baby
+Lego|lego figure|lego minifigure|minifigure|lego man|legos|lego bricks
+Toy car|toy cars|hot wheels|matchbox car|diecast car
+Rubiks cube|rubik cube|rubix cube|speed cube|cube|puzzle cube
+Squishy|squishies|stress toy|squishy toy|mochi squishy
+Friendship bracelet|bracelet|bracelets|loom band bracelet|wristband|wristbands|jewellery|jewelry|necklace|earrings
+Chess set|travel chess|mini chess|chess board|travel game|board game|dominoes
+Whoopee cushion|whoopie cushion|fake spider|prank toy|joke toy
+Water pistol|water gun|water balloons|water balloon|squirt gun
+Lucky charm|good luck charm|lucky mascot|lucky pencil|lucky coin
+Lost tooth|baby tooth|tooth|tooth in an envelope|milk tooth
+Show and tell item|show and tell|show and tell object|show and tell toy
+Drumsticks|drum sticks
+Guitar pick|plectrum|guitar picks|pick
+Reeds|reed|clarinet reed|saxophone reed|box of reeds
+Rosin|violin rosin
+Harmonica|mouth organ
+Sewing kit|needle and thread|fabric|textiles project|knitting|sewing project
+Poppy|remembrance poppy|red nose|charity badge|charity wristband|pudsey ears
+Present|gift|present for the teacher|teacher gift|teachers present|birthday present|secret santa gift
+Lost property|someone elses jumper|borrowed pen|borrowed book|someone elses stuff|friends stuff
+# ---- the bag itself and what collects in it
+Pocket|pockets|side pocket|secret pocket|front pocket|compartment|compartments|zip pocket
+Zip|zipper|zips|zippers|broken zip
+Hole|holes|hole in the bottom|rip|tear
+Pouch|pouches|small bag|zip pouch|toiletry bag|wash bag|drawstring bag|gym sack|string bag
+Fluff|lint|dust|dirt|sand|grit|mud
+Stones|stone|pebble|pebbles|rock|rocks|cool rock
+Leaves|leaf|stick|sticks|twig|acorn|acorns|pine cone|feather|shells
+Bug|bugs|spider|ants|insect|worm|snail|ladybird
+Smell|bad smell|funny smell|stink|pong|whiff|stench
+Mould|mold|mildew|fuzz
+Spilled drink|spilt drink|spilt juice|spilled juice|leak|puddle|sticky mess|something sticky|goo|gunk|leaked water
+Ink stain|ink stains|stain|stains|pen marks|leaked ink
+
+[drop]
+
+[show]

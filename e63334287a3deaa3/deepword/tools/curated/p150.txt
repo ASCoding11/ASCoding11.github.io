@@ -1,0 +1,860 @@
+list: ~150
+# Curated answers for the list "~150" (bank file p150.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   150 | Name a snack food
+# Then: node tools/curate.js check ~150
+
+[said]
+# What comes out of a lunch box or a vending machine, most said first.
+chips
+popcorn
+pretzels
+--- 3
+cookies
+crackers
+candy
+fruit snacks
+goldfish
+granola bar
+nuts
+--- 10
+doritos
+cheetos
+fruit
+trail mix
+oreos
+cheese
+chocolate
+takis
+yogurt
+cheez its
+beef jerky
+apple slices
+lays
+pringles
+pop tarts
+string cheese
+banana
+ice cream
+hot cheetos
+grapes
+--- 30
+# Past here an answer scores 70: a snack everybody knows, just not the first one named.
+hummus
+chex mix
+veggies and dip
+carrots and ranch
+apple sauce
+raisins
+peanut butter
+almonds
+sunflower seeds
+cereal
+cheerios
+rice cakes
+graham crackers
+animal crackers
+ritz
+rice krispie treats
+protein bar
+gummies
+m&ms
+skittles
+sour patch kids
+fritos
+ruffles
+tostitos
+sun chips
+funyuns
+tortilla chips
+nachos
+salsa
+guacamole
+pita chips
+veggie straws
+cheese and crackers
+pizza rolls
+hot pockets
+chicken nuggets
+french fries
+ramen
+cup noodles
+mozzarella sticks
+soft pretzel
+donut holes
+cupcakes
+brownies
+muffin
+donut
+toast
+pickles
+hard boiled egg
+cashews
+pistachios
+mixed nuts
+dried fruit
+fruit cup
+fruit roll ups
+pudding cups
+jello
+slim jim
+pepperoni
+crisps
+cheese puffs
+snickers
+kit kat
+reeses
+twizzlers
+marshmallows
+smores
+popsicle
+sandwich
+peanut butter and jelly
+strawberries
+orange
+cucumber
+olives
+cottage cheese
+bagel bites
+lunchables
+uncrustables
+gushers
+little debbie
+twinkies
+teddy grahams
+nilla wafers
+chips ahoy
+fig newtons
+nutri grain bar
+clif bar
+kind bar
+wheat thins
+triscuits
+smartfood
+skinny pop
+kettle corn
+pirates booty
+tater tots
+onion rings
+dark chocolate
+granola
+yogurt tubes
+candy bar
+cake
+pizza
+walnuts
+peanut butter crackers
+dry cereal
+biscuits
+digestives
+shortbread
+jaffa cakes
+walkers
+quavers
+wotsits
+monster munch
+hula hoops
+sausage roll
+tim tams
+lollipops
+mints
+fudge
+smoothie
+bagel
+dumplings
+samosa
+spring roll
+kettle chips
+corn chips
+caramel corn
+watermelon
+blueberries
+celery
+tuna
+mini muffins
+cake pops
+licorice
+jelly beans
+hersheys
+starburst
+twix
+nerds
+jolly ranchers
+airheads
+swedish fish
+nutella
+honey buns
+oatmeal creme pie
+milky way
+
+[lure]
+# The "clever" picks lots of people reach for.
+seaweed snacks
+edamame
+celery and peanut butter
+kale chips
+pocky
+mochi
+wasabi peas
+pork rinds
+
+[gem]
+# Real, findable, and a small joy to think of.
+dunkaroos
+biltong
+boiled peanuts
+puppy chow
+bugles
+cracker jack
+bamba
+fairy bread
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+chips|bag of chips|potato crisps|plain chips|chip|tater chips|chips and dip|bbq chips|barbecue chips|sour cream and onion chips|salt and vinegar chips|salt and vinegar
+popcorn|butter popcorn|buttered popcorn|movie popcorn|pop corn|microwave popcorn|popped corn|bag of popcorn|orville redenbacher|act ii popcorn
+pretzels|pretzel|pretzel sticks|pretzel twists|pretzel rods|hard pretzels|pretzel thins|snyders pretzels|rold gold|pretzel crisps|mini pretzels
+cookies|cookie|chocolate chip cookies|chocolate chip cookie|sugar cookies|oatmeal cookies|oatmeal raisin cookies|peanut butter cookies|milk and cookies|cookies and milk
+crackers|cracker|saltines|saltine crackers|soda crackers|club crackers|town house crackers|cream crackers|water crackers|saltine
+candy|sweets|candies|lollies|sweeties|hard candy|pick and mix|penny sweets|boiled sweets|hard candies
+fruit snacks|fruit snack|welchs fruit snacks|welch's|motts fruit snacks|fruit gummies|scooby snacks fruit|annies fruit snacks
+goldfish|goldfish crackers|gold fish|goldfish cracker|pepperidge farm goldfish|rainbow goldfish
+granola bar|granola bars|nature valley|nature valley bar|quaker chewy|chewy bar|cereal bar|cereal bars|oat bar|breakfast bar|muesli bar|chewy granola bar|tracker bar|alpen bar|oats and honey bar
+nuts|nut|roasted nuts|salted nuts|bar nuts|bag of nuts
+peanuts|salted peanuts|roasted peanuts|honey roasted peanuts|dry roasted peanuts|planters peanuts|ballpark peanuts|monkey nuts|peanut
+doritos|nacho cheese doritos|cool ranch doritos|dorito|cool ranch|nacho doritos
+cheetos|cheeto|crunchy cheetos|cheetos puffs|puffy cheetos
+hot cheetos|flaming hot cheetos|hot cheeto|xxtra flamin hot cheetos|flamin hots
+Hot fries|chesters hot fries|andy capps hot fries|andy capps|andy capp's
+fruit|fresh fruit|piece of fruit|fruit salad|cut fruit|fruit kebab
+trail mix|gorp|scroggin|trailmix|trail mix with m&ms|student mix|nut and raisin mix|fruit and nut mix
+oreos|oreo|oreo cookies|double stuf oreos|golden oreos|mini oreos|oreo thins
+cheese|cheese slice|cheese slices|cheddar cheese|cheese block|slice of cheese|cheese chunk
+chocolate|chocolate bar|milk chocolate|bar of chocolate|choc|chocolates|white chocolate
+takis|taki|takis fuego|blue takis|fuego takis
+yogurt|yoghurt|greek yogurt|yogurt cup|yoplait|chobani|fruit yogurt|yoghurt pot|yogurt parfait|parfait|danimals|activia
+cheez its|cheez it|cheezits|cheezit|cheese its|cheese nips|cheez its crackers
+beef jerky|jack links|turkey jerky|jerkey|beef jerkey|teriyaki jerky|jack link's
+apple slices|apple|apples|sliced apple|apple wedges|apple and peanut butter|apples and peanut butter|apple with peanut butter|apples and caramel
+lays|lay's|lays chips|lays potato chips|lays classic|barbecue lays|lays magic masala|magic masala
+pringles|pringle|pringles chips
+pop tarts|pop tart|poptarts|poptart|toaster pastry|toaster strudel|toaster pastries
+string cheese|cheese string|cheestrings|cheese strings|cheestring|mozzarella string cheese|cheese stick|cheese sticks
+banana|bananas|banana and peanut butter|frozen banana
+ice cream|ice cream cone|ice cream cup|scoop of ice cream|gelato|soft serve|frozen yogurt|froyo|sundae
+grapes|grape|frozen grapes|red grapes|green grapes
+hummus|hummus and pita|hummus and carrots|houmous|humus|hummus and chips|hummus and crackers|hummus cup|sabra
+chex mix|chex|chex party mix|party mix|snack mix|bits and bites|nuts and bolts|munchies mix
+veggies and dip|veggies|vegetable sticks|veggie sticks|veggies and ranch|veggie tray|crudites|raw veggies|veggies and hummus|vegetable tray|raw vegetables
+carrots and ranch|carrot sticks|baby carrots|carrot|carrots and hummus|carrot and hummus|carrots and dip|raw carrots
+apple sauce|applesauce pouches|applesauce pouch|apple sauce cup|gogo squeez|applesauce cup|motts applesauce|apple sauce pouch|fruit pouch|squeeze pouch
+raisins|raisin|box of raisins|sun maid raisins|sultanas|yogurt covered raisins|yogurt raisins|chocolate covered raisins|raisinets
+peanut butter|pb|peanut butter on a spoon|spoonful of peanut butter|peanut butter toast|peanut butter on toast
+almonds|almond|roasted almonds|salted almonds|smoked almonds|blue diamond almonds
+sunflower seeds|sunflower seed|seeds|david sunflower seeds|spitz
+pumpkin seeds|pepitas|roasted pumpkin seeds
+cereal|bowl of cereal|breakfast cereal|cereal and milk|lucky charms|froot loops|frosted flakes|cinnamon toast crunch|cereal with milk
+dry cereal|handful of cereal|cereal out of the box
+cheerios|cheerio|honey nut cheerios
+rice cakes|rice cake|puffed rice cakes|quaker rice cakes|caramel rice cakes|mini rice cakes|rice cake with peanut butter
+graham crackers|graham cracker|grahams|honey grahams|honey maid
+animal crackers|animal cracker|animal cookies|barnums animal crackers|frosted animal cookies|circus animal cookies|animal biscuits
+ritz|ritz crackers|ritz cracker|ritz bits|ritz sandwiches|ritz cheese sandwiches
+rice krispie treats|rice krispies treats|rice krispie treat|rice crispy treats|rice crispy treat|rice krispy treat|rice krispy treats|rice krispies squares|marshmallow squares|rice crispies treats|rice krispie squares|lcms|lcm bars|rice bubble bars|marshmallow treat
+protein bar|protein bars|quest bar|power bar|powerbar|energy bar|rxbar|rx bar|larabar|luna bar|one bar|think thin|built bar|perfect bar
+gummies|gummy candy|gummi bears|haribo|haribo gummy bears|gummy worms|gummi worms|gummy worm|sour gummy worms|gummy|gummy candies|gummy sharks|gummy rings|peach rings|haribo goldbears|trolli|sour worms
+m&ms|m&m|m and ms|mnms|peanut m&ms|m and m|mms
+skittles|skittle|sour skittles
+sour patch kids|sour patch|sour patch kid|sour patches|sour patch watermelon
+fritos|frito|fritos corn chips|chili cheese fritos|frito pie|walking taco
+ruffles|ruffle|ruffles chips|wavy chips|ridged chips|cheddar and sour cream ruffles|crinkle cut chips
+tostitos|tostito|tostitos scoops|scoops
+sun chips|sunchips|sun chip|harvest cheddar sun chips
+funyuns|funyun|onion ring chips
+tortilla chips|chips and salsa|tortilla chip|nacho chips|corn tortilla chips|totopos|chips and guac|chips and guacamole|chips and queso|chips and dip mexican
+nachos|nacho|nachos and cheese|nachos with cheese|loaded nachos|stadium nachos|cheese nachos
+salsa|pico de gallo|salsa and chips|queso|queso dip|cheese dip|nacho cheese|bean dip
+guacamole|guac|avocado dip|guacamole and chips
+Avocado|avocado toast|smashed avocado|avocado on toast|half an avocado
+pita chips|stacys pita chips|pita chip|stacy's|pita crisps
+pita bread|pita|pitta|pita and hummus|pitta bread
+veggie straws|veggie straw|vegetable straws|garden veggie straws
+veggie chips|vegetable chips|terra chips|veggie crisps|vegetable crisps
+cheese and crackers|crackers and cheese|cheese crackers plate|cheese on crackers|cheese & crackers|crackers with cheese|cheese plate|charcuterie|cheese board|handi snacks|handisnacks
+peanut butter crackers|peanut butter cracker|lance crackers|cheese crackers with peanut butter|nabs|toast chee|peanut butter sandwich crackers|crackers and peanut butter|pb crackers
+pizza rolls|pizza roll|totinos|totinos pizza rolls|pizza bites
+bagel bites|bagel bite|mini pizzas|mini pizza|pizza bagel|pizza bagels|english muffin pizza
+hot pockets|hot pocket|hotpocket|hotpockets|lean pockets
+chicken nuggets|nuggets|chicken nugget|dino nuggets|mcnuggets|chicken tenders|chicken strips|chicken fingers|chicken bites
+popcorn chicken|chicken poppers|boneless wings|chicken wings|wings|buffalo wings|hot wings
+french fries|chips and gravy|french fry|curly fries|waffle fries|cheese fries|potato wedges|sweet potato fries|loaded fries|mcdonalds fries
+ramen|ramen noodles|instant ramen|top ramen|maruchan|instant noodles|noodles|indomie|mi goreng|pot noodle|super noodles|2 minute noodles|maggi|maggi noodles|shin ramyun|buldak
+cup noodles|cup of noodles|cup noodle|cup o noodles|cup ramen|noodle cup|nissin cup noodles
+mozzarella sticks|mozzarella stick|mozz sticks|fried cheese|mozzarella bites
+soft pretzel|soft pretzels|pretzel with cheese|auntie annes|auntie anne's|auntie annes pretzel|bavarian pretzel|hot pretzel|big pretzel|mall pretzel|superpretzel|pretzel and cheese
+pretzel bites|pretzel nuggets|pretzel bite|pretzel nuggs
+donut holes|donut hole|munchkins|timbits|doughnut holes|munchkin|timbit
+mini donuts|donettes|powdered donuts|mini doughnuts|powdered donettes
+cupcakes|cupcake|hostess cupcake|hostess cupcakes|fairy cakes|fairy cake|mini cupcakes
+brownies|brownie|cosmic brownies|cosmic brownie|blondies|blondie|little bites brownies
+brownie bites|two bite brownies
+mini muffins|little bites|muffin bites|mini muffin|entenmanns little bites
+toast|buttered toast|toast and butter|toast and jam|cinnamon toast|jam on toast|beans on toast|cheese on toast|toast with butter
+bread and butter|bread|slice of bread|bread with butter|bread and jam|bread roll
+pickles|pickle|dill pickle|gherkin|gherkins|dill pickles|pickle spear|kosher dill|pickled gherkin|pickled onions|pickled eggs
+olives|olive|green olives|black olives|stuffed olives|kalamata olives
+hard boiled egg|hard boiled eggs|egg|eggs|hardboiled egg|boiled eggs
+deviled eggs|devilled eggs|deviled egg
+cashews|cashew|cashew nuts|roasted cashews|salted cashews
+pistachios|pistachio|pistachio nuts|wonderful pistachios
+walnuts|walnut
+pecans|pecan|candied pecans|praline pecans
+mixed nuts|nut mix|can of mixed nuts|deluxe mixed nuts|planters|planters mixed nuts|fruit and nut
+dried fruit|dried fruits|dried cranberries|dried pineapple|dried cherries|dried apples|dried apple rings|freeze dried fruit|freeze dried strawberries|dried blueberries|dried peaches|dried figs
+dried mango|dry mango|dried mangoes|philippine dried mango|chili mango|mango slices dried
+craisins|craisin|ocean spray craisins
+dates|date|medjool dates|stuffed dates|date and nut
+prunes|prune|dried plums
+fruit cup|fruit cups|dole fruit cup|fruit cocktail|mandarin orange cup|peach cup|diced peaches|canned fruit|tinned fruit|fruit bowl|fruit pot
+fruit leather|fruit strip|fruit strips|fruit bar|stretch island|thats it bar|bear yoyo|yoyo bear|fruit winder|fruit winders|school bar
+pudding cups|pudding|pudding cup|snack pack|chocolate pudding|snack pack pudding|vanilla pudding|custard pot|rice pudding|ambrosia custard|tapioca pudding
+slim jim|slim jims|slimjim|snap into a slim jim
+meat sticks|meat stick|beef stick|beef sticks|pepperami|peperami|snack stick|snack sticks|jerky stick|bifi|landjaeger|kabanos|pepperoni stick|pepperoni sticks
+pepperoni|pepperoni slices|turkey pepperoni|pepperoni and cheese
+salami|salami slices|salami and cheese|cured meat|prosciutto
+crisps|packet of crisps|ready salted crisps|salt and vinegar crisps|cheese and onion crisps|bag of crisps|prawn cocktail crisps|mccoys|tyrrells|sensations|pombears|pom bears|pom bear|squares crisps|space raiders|nik naks|discos|wheat crunchies|french fries crisps|chipsticks|bacon fries|scampi fries|roysters
+walkers|walkers crisps
+quavers|quaver
+wotsits|wotsit|cheesy wotsits
+monster munch|pickled onion monster munch
+hula hoops|hula hoop
+cheese puffs|cheese puff|cheesy puffs|cheese curls|cheez doodles|cheese doodles|cheezies|twisties|cheezels|cheetos puffs style|utz cheese balls
+cheese balls|cheeseballs|cheese ball snacks
+twizzlers|twizzler|red vines|pull n peel|pull and peel twizzlers
+licorice|liquorice|black licorice|red licorice|liquorice allsorts|licorice allsorts|allsorts
+marshmallows|marshmallow|mini marshmallows|jet puffed|peeps
+smores|s'mores|smore|s'more|s mores
+celery and peanut butter|celery with peanut butter|celery and pb|celery peanut butter raisins
+cucumber|cucumber slices|cucumbers|cucumber sticks|sliced cucumber|cucumber and hummus
+cottage cheese|cottage cheese and fruit|cottage cheese and pineapple
+teddy grahams|teddy graham|tiny teddies|tiny teddy
+nilla wafers|nilla wafer|vanilla wafers|vanilla wafer
+chips ahoy|chips ahoy cookies|chewy chips ahoy|chip ahoy
+fig newtons|fig newton|newtons|fig bar|fig bars|fig rolls|fig roll|natures bakery fig bar
+nutri grain bar|nutrigrain|nutri grain|nutrigrain bar|nutri grain bars
+clif bar|cliff bar|clif|clif bars|z bar|clif kid z bar|zbar
+kind bar|kind bars|kind
+wheat thins|wheat thin|wheatthins
+triscuits|triscuit
+smartfood|smart food|smartfood popcorn|white cheddar popcorn|cheddar popcorn
+skinny pop|skinnypop|skinny pop popcorn
+boom chicka pop|boomchickapop|angies boomchickapop
+kettle corn|kettlecorn|sweet and salty popcorn|sweet popcorn|toffee popcorn|butterkist
+pop corners|popcorners|pop corner
+pirates booty|pirate's booty|pirate booty|white cheddar puffs
+tater tots|tater tot|tots|potato gems|hash brown bites|potato tots|hash browns
+onion rings|onion ring
+dark chocolate|dark chocolate bar|dark chocolate square|cacao nibs|dark chocolate almonds
+granola|granola bites|granola clusters|muesli|yogurt and granola|granola and yogurt|oat clusters
+yogurt tubes|go gurt|gogurt|go gurts|gogurts|yogurt tube|frubes|squeezy yogurt|yogurt pouch|yogurt stick|petits filous
+cake pops|cake pop
+biscuits|biscuit|tea biscuits|biccies|bikkies|rich tea|rich tea biscuits|malted milk|ginger nuts|ginger nut|party rings|jammie dodgers|jammy dodgers|jammie dodger|nice biscuits|pink wafers|tea and biscuits
+digestives|digestive|digestive biscuits|chocolate digestives|chocolate digestive|mcvities
+hobnobs|hobnob|chocolate hobnobs
+jaffa cakes|jaffa cake|jaffas
+custard creams|custard cream
+bourbons|bourbon biscuit|bourbon biscuits|bourbon creams
+shortbread|shortbread cookies|shortbread biscuits|walkers shortbread|shortbread fingers|lorna doone
+sausage roll|sausage rolls|greggs sausage roll|cocktail sausages|mini sausage rolls|cocktail sausage|mini sausages
+pork pie|pork pies|mini pork pie|melton mowbray
+scotch egg|scotch eggs|mini scotch eggs|picnic eggs
+tim tams|tim tam|timtam|timtams
+lollipops|lollipop|sucker|suckers|dum dums|dum dum|tootsie pop|tootsie pops|blow pop|blow pops|chupa chups|ring pop|ring pops|push pop|push pops
+mints|mint|peppermints|tic tacs|tic tac|altoids|polos|polo mints|mentos|breath mints|life savers|lifesavers|peppermint|york peppermint patty|junior mints|andes mints
+fudge|chocolate fudge|vanilla fudge
+dumplings|dumpling|potstickers|potsticker|gyoza|pot stickers|momo|momos|bao|bao buns|steamed buns|pork buns|dim sum|siu mai|wontons|fried wontons|crab rangoon
+samosa|samosas|samoosa|sambusa|veggie samosa
+pakora|pakoras|pakoda|onion pakora|bhajia|bhajiya
+bhaji|onion bhaji|onion bhajis|bhajis
+spring roll|spring rolls|egg roll|egg rolls|eggroll|lumpia|summer rolls|vegetable spring rolls
+kettle chips|kettle cooked chips|cape cod chips|kettle brand|cape cod|miss vickies|miss vickie's|kettle crisps|kettle cooked
+corn chips|corn chip|corn snacks
+caramel corn|caramel popcorn|crunch n munch|fiddle faddle|poppycock|toffee corn|garretts popcorn
+celery|celery sticks|celery and ranch|celery stick|celery and cream cheese|celery and hummus
+tuna|tuna and crackers|tuna salad|tuna pouch|tuna kit|can of tuna|tuna on crackers
+sardines|tinned fish|canned sardines|sardines on toast|kippers|smoked oysters|tinned sardines
+jelly beans|jelly bean|jelly belly|jelly bellies|jellybeans|jelly bellys
+snickers|snickers bar|snicker|snickers bars|fun size snickers
+Mars|mars bar|mars bars
+starburst|starbursts|opal fruits
+honey buns|honey bun|honeybun|honeybuns
+juice boxes|juice box|capri sun|capri suns|juice pouch|juice|apple juice box
+breadsticks|bread sticks|grissini|breadstick|bread stick|cheesy breadsticks|taralli
+cheese straws|cheese straw|cheese twists|cheese twist
+cheese curds|squeaky cheese
+roasted chickpeas|crunchy chickpeas|chickpea snacks|chickpeas|roasted chana|chana|bombay chickpeas
+wasabi peas|wasabi pea|wasabi nuts|green peas snack|harvest snaps|snap pea crisps|pea crisps
+seaweed snacks|seaweed snack|roasted seaweed|nori|seaweed sheets|nori snacks|gim|seaweed chips|dried seaweed|seaweed crisps
+edamame|edamame beans|soybeans|steamed edamame
+kale chips|kale chip|kale crisps
+pocky|pocky sticks|chocolate pocky|strawberry pocky|pretz|mikado|pepero
+mochi|mochi ice cream|daifuku|mochi balls|my mochi
+pork rinds|pork rind|pork scratchings|pork crackling|pork skins|cracklins|cracklings|chicharron|chicharon|pork crackles|pork scratching|pork crunch|fried pork skins
+puppy chow|muddy buddy|reindeer chow|monkey munch|muddy munch
+cracker jack|cracker jacks|crackerjack|crackerjacks
+gardettos|gardetto's|gardetto|rye chips
+combos|combo|pizzeria combos|combos pretzels|cheddar cheese combos
+bugles|bugle
+corn nuts|corn nut|cornnuts|cornick|toasted corn|cancha|inka corn|boy bawang
+plantain chips|plantain chip|platanitos|mariquitas|chifles|tostones|plantains
+banana chips|banana chip|dried banana|dried bananas
+apple chips|apple chip|apple crisps|dried apple chips
+rice crackers|rice cracker|japanese rice crackers|arare|want want|rice crisps|rice snacks|thai rice crackers|sakata|kaki no tane|kakipi
+senbei|sembei
+shrimp chips|shrimp chip|shrimp crackers|calbee shrimp chips|saewookkang|shrimp flavored chips
+prawn crackers|prawn cracker|krupuk|kropek|keropok|prawn chips
+hi chew|hi chews|hichew|hi-chew
+onigiri|rice ball|rice balls|musubi|spam musubi|kimbap|gimbap|sushi|sushi roll|california roll
+takoyaki|octopus balls
+tempura|tempura vegetables|shrimp tempura
+white rabbit|white rabbit candy|white rabbit creamy candy
+haw flakes|hawthorn flakes|haw candy
+yan yan|yanyan
+hello panda|hello pandas
+koala march|koalas march|koala cookies|koala yummies
+ramune|ramune candy
+botan rice candy|botan|rice candy
+vegemite toast|vegemite on toast|vegemite|marmite on toast|marmite toast|marmite|vegemite sandwich
+twiglets|twiglet
+mini cheddars|mini cheddar|cheddars|baby cheddars
+skips|prawn cocktail skips
+frazzles|frazzle|bacon frazzles
+naan|naan bread|garlic naan
+crumpet|crumpets|buttered crumpet|english muffin|english muffins
+scone|scones|scone with jam|cream tea|cheese scone
+biscotti|cantucci|cantuccini
+madeleines|madeleine|bonne maman madeleines
+ginger snaps|gingersnaps|gingersnap|ginger snap|ginger biscuits|gingerbread|gingerbread man|gingerbread men
+wafers|wafer|wafer cookies|sugar wafers|wafer biscuits|vanilla wafer cookies|loacker|manner|manner wafers|quadratini|voortman wafers|pink wafer
+Oatmeal|porridge|instant oatmeal|overnight oats|oats
+energy balls|energy ball|bliss balls|protein bites|bliss ball|date balls|power balls|oat balls|energy bites|energy bite|protein balls|protein ball
+# ---- chips, crisps and puffs
+Dinamita|doritos dinamita|rolled tortilla chips
+Sweet potato chips|sweet potato crisps
+Ketchup chips|ketchup crisps|ketchup lays
+All dressed chips|all dressed|all dressed ruffles
+Utz|utz chips|utz potato chips
+Wise chips|wise
+Herr's|herrs
+Zapp's|zapps|voodoo chips
+Old dutch|old dutch chips
+Golden flake
+Better made
+Popchips|pop chips|popped chips
+Munchos
+Baked lays|baked chips
+Lays stax|stax
+Potato sticks|shoestring potatoes|hickory sticks|pik nik|piknik|potato stix|chip sticks
+Hot chips|spicy chips|flamin hot doritos|hot doritos|flamin hot funyuns|chili chips|spicy nacho doritos
+Paqui|paqui chips
+Chicharrones de harina|duros|duritos|wheel chips|pinwheel chips|mexican wagon wheels|chicharrones de rueda
+Sabritas|rancheritos|churrumais|sabritones|ruffles queso|crujitos
+Tostilocos|dorilocos|takis locos|chips locos
+Parmesan crisps|whisps|moon cheese|baked cheese crisps|cheese crunchies
+Lentil chips|lentil crisps|bean chips|beanitos|hippeas|chickpea puffs|chickpea chips|off the eaten path
+Cassava chips|yuca chips|tapioca chips|cassava crisps|yucca chips
+Beet chips|root vegetable chips|parsnip crisps|beetroot crisps
+Mushroom chips|mushroom jerky|shiitake chips
+Jalapeno chips|jalapeno kettle chips
+Simba chips|simba|ghost pops
+Smiths chips|smith's chips|red rock deli|thins chips
+Burger rings|burger ring|toobs
+CCs|cc's corn chips
+Kurkure|kurkure masala munch
+Mad angles|bingo mad angles
+Uncle chips
+Honey butter chips|honey butter chip|turtle chips|kkobuk chips|banana kick
+Calbee|jagariko|jagabee|calbee chips|pizza potato|kappa ebisen
+Umaibo|umaibou
+Piattos|nova chips|chippy|oishi|jack n jill|clover chips|v cut
+Bamba|bamba peanut puffs|peanut puffs|erdnussflips|peanut flips|flips
+Bissli
+Paprika chips|paprika crisps|paprika pringles
+Puffcorn|butter puffcorn|chesters puffcorn|puff corn|old dutch puffcorn
+Chicken in a biskit|chicken in a biscuit
+Cheddar bunnies|annies cheddar bunnies|annie's bunnies|bunny crackers|annies bunnies|cheddar bunny
+Oyster crackers
+Ryvita|crispbread|ryvita and cheese|wasa|crisp bread|knackebrod
+Oatcakes|oatcake|oat cakes|nairns
+Jacobs crackers|jacob's|jacobs cream crackers
+Tuc|tuc crackers|tuc biscuits
+Matzo|matzah|matzoh|matzo crackers
+Melba toast
+Rusks|rusk|ouma rusks
+Croutons|crouton
+Papadum|poppadom|poppadoms|papad|papadums|mini poppadoms
+Bombay mix|chevda|chivda|chanachur|punjabi mix|namkeen|mixture|indian snack mix|gathiya|farsan|hot mix
+Sev|bhujia|aloo bhujia|haldirams|nylon sev|haldiram's
+Murukku|chakli|chakri|muruku
+Mathri|namak para|nimki
+Khakhra
+Shakarpara|shankarpali
+Makhana|fox nuts|lotus seeds|roasted makhana|puffed lotus seeds|phool makhana
+Masala peanuts|peanut chaat
+Japanese peanuts|cacahuates japoneses|cracker nuts|nagaraya|coated peanuts|crunchy coated peanuts
+Chin chin|chinchin
+Kuli kuli
+Kilishi
+Puff puff|puff puffs|bofrot
+Mandazi
+Biltong|droewors|dry wors|biltong sticks
+Chaat|papdi chaat|aloo chaat|chaat papri|sev puri|dahi puri
+Bhel puri|bhel
+Pani puri|golgappa|puchka
+Vada pav|wada pav|dabeli
+Kachori
+Aloo tikki
+Dhokla|khaman
+Idli|medu vada
+# ---- cookies, cakes and bars
+Nutter butter|nutter butters|nutterbutter
+Keebler cookies|fudge stripes|fudge stripe cookies|el fudge|e l fudge|keebler|keebler elves cookies
+Famous amos|famous amos cookies
+Milano cookies|milanos|milano|pepperidge farm cookies|pepperidge farm milano
+Girl scout cookies|thin mints|thin mint|samoas|tagalongs|trefoils|do si dos|caramel delites
+Grandmas cookies|grandma's cookies|vending machine cookies
+Mrs fields|mrs fields cookies|otis spunkmeyer|otis spunkmeyer cookies|subway cookie
+Belvita|belvita biscuits|breakfast biscuits|belvita breakfast biscuits
+Biscoff|lotus biscoff|speculoos|biscoff cookies|lotus biscuits|speculaas
+Stroopwafel|stroopwafels|syrup waffle|caramel waffle|honey stinger waffle
+Macarons|macaron|french macarons|macaroons|coconut macaroons
+Fortune cookie|fortune cookies
+Sandwich cookies|creme cookies|vienna fingers|duplex cookies|hydrox
+Wafer rolls|pirouline|pirouette cookies|pirouettes|rolled wafers|cream wafer rolls|love letters|egg roll cookies
+Dunkaroos|dunkaroo|dunk a roos
+Little debbie|little debbie snacks|little debbies|snack cakes|snack cake|debbie cakes
+Oatmeal creme pie|oatmeal cream pie|oatmeal creme pies|oatmeal cream pies
+Swiss rolls|swiss roll|swiss cake rolls|ho hos|hohos|ho ho|mini rolls|cadbury mini rolls|yodels|mini roll
+Zebra cakes|zebra cake|christmas tree cakes|fancy cakes|french fancies
+Nutty buddy|nutty bars|nutty buddies|nutty bar
+Star crunch|star crunches
+Pecan swirls|pecan spinwheels|pecan twirls
+Twinkies|twinkie|hostess twinkies
+Ding dongs|ding dong|ring dings|ring ding|king dons
+Sno balls|snoballs|hostess sno balls
+Zingers|zinger
+Drake's cakes|devil dogs|funny bones|yankee doodles|drakes cakes|drakes
+Tastykake|tastykakes|krimpets|butterscotch krimpets|kandy kakes
+Moon pie|moonpie|choco pie|chocopie
+Wagon wheels|wagon wheel
+Whoopie pie|whoopie pies|gob
+Gansito|gansitos|pinguinos|bimbo|bimbo snacks|mantecadas|marinela
+Mr kipling|cherry bakewell|bakewell tart|battenberg|angel slices|mr kipling cakes
+Flapjack|oat flapjack
+Malt loaf|soreen|soreen malt loaf
+Hot cross bun|hot cross buns|teacake|toasted teacake|currant bun|iced bun
+Lamington|lamingtons
+Fairy bread|sprinkle bread|hundreds and thousands bread
+Anzac biscuits|anzac biscuit|anzacs
+Arnotts shapes|shapes|arnott's shapes|barbecue shapes|pizza shapes
+Nanaimo bar
+Butter tart
+Beaver tail|beavertail|beavertails|elephant ear|elephant ears|fried dough
+Special k bar
+Fiber one bar|fiber one|fibre one|fiber one brownie
+Quaker dipps|dipps|chocolate covered granola bar
+Kudos bar|kudos
+Nakd bar|nakd
+Muffin|muffins|blueberry muffin|chocolate chip muffin|chocolate muffin|banana muffin|bran muffin
+Donut|donuts|doughnut|doughnuts|glazed donut|krispy kreme|dunkin donuts|jam doughnut|jelly donut
+Cake|slice of cake|pound cake|coffee cake|cake slice|sponge cake|carrot cake|angel food cake|loaf cake|lemon loaf|banana cake
+Cinnamon roll|cinnamon rolls|cinnamon bun|cinnabon|sticky bun|cinnamon swirl
+Croissant|croissants|pain au chocolat|chocolate croissant|danish|danish pastry|pastry|pastries
+Churros|churro|churro bites
+Funnel cake|funnel cakes|funnel cake fries|beignets|beignet
+Cheesecake|cheesecake bites|mini cheesecake
+Pie|slice of pie|hand pie|fried pie|hostess fruit pie|apple pie|mcdonalds apple pie|mini pies|pie slice
+Empanadas|empanada|pastelitos
+Jamaican patty|beef patty|jamaican beef patty|patties
+Pasty|cornish pasty|pasties
+Egg tart|egg tarts|pastel de nata|custard tart|custard tarts|dan tat
+Pineapple cake|pineapple tarts|pineapple tart|pineapple cakes
+Mooncake|moon cake
+Pineapple bun|bolo bao
+Melon pan|melonpan|anpan|red bean bun
+Taiyaki|bungeoppang|fish shaped waffle
+Dorayaki
+Dango|mitarashi dango
+Baklava|baklawa
+Halva|halvah|halwa|helva
+Turkish delight|lokum
+Alfajores|alfajor
+Brigadeiro|brigadeiros
+Pão de queijo|pao de queijo|brazilian cheese bread|cheese bread
+Coxinha
+Concha|conchas|pan dulce|sweet bread|mexican sweet bread
+Polvoron|polvorones
+Mazapan|de la rosa mazapan|de la rosa|marzipan
+Turon|banana cue|bananacue|banana lumpia|fried banana|pisang goreng|banana fritters
+Mithai|indian sweets|jalebi|ladoo|laddu|gulab jamun|barfi|burfi
+Parle g|parle-g|glucose biscuits
+Marie biscuits|marie biscuit|maria cookies|galletas maria
+Koeksisters|koeksister|koesister
+# ---- chocolate bars and candy
+Kit kat|kitkat|kit kat bar|matcha kit kat
+Reeses|reese's|reeses cups|reese's peanut butter cups|peanut butter cups|reeses pieces|reese's pieces|reeses peanut butter cups|peanut butter cup
+Hersheys|hershey bar|hershey's|hersheys bar|hershey kisses|hersheys kisses|hershey's kisses|kisses
+Twix|twix bar|twix bars
+Milky way|milky way bar|milkyway
+Three musketeers|3 musketeers
+Butterfinger|butterfingers
+Baby ruth|babyruth
+Payday|pay day
+Crunch bar|nestle crunch|crunch|krackel
+Mr goodbar
+Almond joy|mounds
+Bounty|bounty bar
+Candy bar|fun size candy|king size candy bar|mini candy bars|fun size
+Cadbury|dairy milk|cadbury dairy milk|cadburys|cadbury bar|galaxy|galaxy bar|dairy milk bar
+Aero|aero bar
+Wispa
+Twirl|cadbury twirl
+Flake|cadbury flake|99 flake
+Crunchie|crunchie bar
+Double decker
+Boost bar|boost
+Yorkie|yorkie bar
+Lion bar
+Picnic bar
+Toffee crisp
+Curly wurly
+Freddo|freddo frog
+Chomp|chomp bar
+Maltesers|malteser|whoppers|malted milk balls|malt balls
+Kinder|kinder bueno|kinder joy|kinder surprise|kinder egg|kinder chocolate|bueno|kinder bar|kinder eggs
+Ferrero rocher|ferrero|raffaello
+Toblerone|toblerones
+Lindt|lindor|lindt truffles|lindor truffles|chocolate truffles|truffles
+Milka|milka bar
+Ritter sport|rittersport
+Toffifee|toffifay
+Knoppers
+Hanuta
+Penguin bar|penguin|penguin biscuit
+Club bar|club biscuit|club orange
+Blue riband
+Breakaway
+Rocky bar|rocky
+Trio
+Gold bar
+Viscount
+Tunnocks|tunnocks caramel wafer|caramel wafer|tunnocks teacake|tunnock's|tunnocks tea cakes
+Coffee crisp
+Crispy crunch
+Caramilk|caramello
+Oh henry
+Mr big
+Wunderbar
+Smarties|smartie|rockets candy|smarties candy
+Sweetarts|sweet tarts|sweetart
+Nerds|nerds rope|nerds gummy clusters|nerd clusters|nerds candy|nerds clusters
+Jolly ranchers|jolly rancher
+Werther's|werthers|werther's originals|butterscotch|butterscotch candy
+Airheads|airhead|air heads|airheads xtremes|xtremes|sour belts|sour strips|rainbow belts
+Laffy taffy|taffy|salt water taffy|saltwater taffy|now and later|now and laters
+Tootsie rolls|tootsie roll|tootsies
+Swedish fish|swedish fishes
+Mike and ike|mike and ikes
+Hot tamales
+Good and plenty|good & plenty
+Dots|dots candy
+Milk duds|milk dud|sugar babies
+Fun dip|lik m aid
+Pixy stix|pixie sticks|pixy sticks
+Sherbet fountain|dip dab|sherbet dip|sherbet
+Baby bottle pop
+Pop rocks|popping candy|poprocks
+Warheads|warhead|toxic waste candy|sour candy|sour candies
+Candy corn|candy pumpkins
+Cotton candy|candy floss|fairy floss|candyfloss
+Caramels|caramel|caramel candy|riesen|caramel squares
+Rolo|rolos
+Toffee|toffees|english toffee|heath bar|skor
+Chewits|fruit chews|chews
+Mamba|fruittella|fruit tella|maoam
+Refreshers
+Drumstick lolly|drumstick lollies
+Black jacks|fruit salad chews
+Fruit pastilles|fruit pastille|wine gums|wine gum|jelly babies|jelly baby|fruit gums|jelly tots
+Percy pigs|percy pig|colin the caterpillar sweets
+Haribo starmix|starmix|tangfastics|haribo tangfastics
+Cola bottles|fizzy cola bottles|gummy cola bottles
+Love hearts
+Parma violets
+Flying saucers
+Sherbet lemons|sherbet lemon
+Pear drops
+Rhubarb and custard
+Cola cubes|kola kubes
+Chocolate covered peanuts|chocolate peanuts|chocolate nuts|goobers
+chocolate covered pretzels|flipz|chocolate pretzels|yogurt pretzels|yogurt covered pretzels
+Chocolate covered strawberries|chocolate strawberries|chocolate dipped strawberries
+Chocolate covered espresso beans|espresso beans|chocolate coffee beans
+Chocolate chips|chocolate chip|handful of chocolate chips|chocolate buttons|buttons|cadbury buttons|chocolate drops
+Chocolate coins|gelt|chocolate gold coins
+Chocolate orange|terrys chocolate orange|terry's chocolate orange
+After eights|after eight|mint thins|andes
+Easter egg|chocolate egg|creme egg|cadbury creme egg|mini eggs|cadbury mini eggs|chocolate bunny|chocolate santa
+Pulparindo|tamarind candy|pelon pelo rico
+Lucas|lucas candy|chamoy candy
+Vero mango|rebanaditas|chili lollipop|mexican lollipop
+Duvalin
+Mexican candy|dulces mexicanos|pica fresa
+Tajin fruit|fruit with tajin|mango with chili|mangonada|fruit with chamoy|chili lime fruit|mango with tajin|fruta con chile
+Toppo|choco sticks
+Kinoko no yama|chocolate mushrooms|takenoko no sato|meiji chocolate|apollo chocolate
+Kopiko|coffee candy
+Milkita|milk candy
+Tamarind balls|tamarind|sweet tamarind
+Li hing mui|crack seed|salted plum|preserved plum|dried plum candy
+# ---- lunch box classics
+Lunchables|lunchable|pizza lunchables|lunchables nachos|lunchly
+Uncrustables|uncrustable|smuckers uncrustables|crustless sandwich
+Gushers|fruit gushers|gusher
+Fruit roll ups|fruit roll up|fruit rollup|fruit rollups|roll ups|fruit by the foot|fruit by the foot roll
+Jello|jell o|jello cup|jello cups|jelly cup|gelatin|jelly pot|jello jigglers|jelly
+Sandwich|half a sandwich|ham sandwich|turkey sandwich|ham and cheese sandwich|finger sandwiches|tea sandwiches|cheese sandwich|sandwiches|sub|wrap|turkey roll ups|turkey and cheese roll ups|pinwheels|tortilla roll ups
+Peanut butter and jelly|pbj|pb&j|pb and j|peanut butter sandwich|peanut butter and jelly sandwich|peanut butter and jam|peanut butter jelly sandwich|peanut butter and banana sandwich|fluffernutter
+Grilled cheese|grilled cheese sandwich|cheese toastie|toastie|quesadilla|cheese quesadilla|quesadillas
+Bagel|bagels|bagel and cream cheese|bagel with cream cheese|mini bagel|mini bagels|bagel thins
+babybel|mini babybel|babybel cheese|baby bel
+Laughing cow|laughing cow cheese|cheese triangles|cheese wedges|dairylea|dairylea triangles|dairylea dunkers
+Easy cheese|cheez whiz|spray cheese|cheese spread|squeeze cheese|pimento cheese|cheese log
+Cream cheese|cream cheese and crackers|crackers and cream cheese
+Kraft singles|american cheese slice|cheese single|cheese singles
+Mac and cheese|easy mac|mac and cheese cup|macaroni and cheese|kraft mac and cheese|mac n cheese|mac and cheese bites
+Pizza|slice of pizza|pizza slice|cold pizza|leftover pizza|french bread pizza
+Hot dog|hotdog|mini hot dogs
+Pigs in a blanket|pigs in blankets|lil smokies|little smokies|cocktail weenies|franks in a blanket
+Corn dog|corn dogs|mini corn dogs|corndog|corn dog bites|corndogs
+Taquitos|taquito|flautas|rolled tacos|mini tacos
+Burrito|bean burrito|mini burritos|taco|tacos
+Jalapeno poppers|jalapeno popper|poppers|stuffed jalapenos|cream cheese poppers
+Sliders|slider|mini burgers|white castle sliders|burger|cheeseburger
+Fish sticks|fish fingers
+Popcorn shrimp|fried shrimp|calamari
+Potato skins|loaded potato skins
+Fried pickles|fried pickle|pickle chips
+Hush puppies|hushpuppies
+Fried okra
+Soup|cup of soup|cup a soup|cup o soup|chicken noodle soup|tomato soup|instant soup|miso soup|broth
+Leftovers|leftover|cold chicken
+# ---- fruit and vegetables
+Strawberries|strawberry|berries|mixed berries|raspberries|blackberries|berry mix
+Blueberries|blueberry
+Orange|oranges|clementine|clementines|mandarin|mandarins|cuties|halos|tangerine|tangerines|satsuma|satsumas|orange slices|orange wedges|easy peeler|mandarin orange
+Watermelon|melon|cantaloupe|honeydew|watermelon slices|watermelon slice|melon slices|melon balls
+Pineapple|pineapple chunks|pineapple slices|pineapple rings|pineapple spears
+Mango|mango slices|fresh mango|mango on a stick
+Peach|peaches|nectarine
+Plum|plums|apricot|apricots
+Pear|pears
+Kiwi|kiwis|kiwi fruit
+Cherries|cherry
+Pomegranate|pomegranate seeds
+Cherry tomatoes|grape tomatoes|tomatoes|baby tomatoes|cherry tomato|tomato
+Bell peppers|pepper strips|bell pepper strips|sliced peppers|mini peppers|sweet peppers|bell pepper|mini sweet peppers|pepper sticks
+Snap peas|sugar snap peas|snow peas|sugar snaps|mange tout|pea pods|peas in the pod
+Broccoli|broccoli and ranch|raw broccoli|broccoli florets|cauliflower|broccoli and dip
+Jicama|jicama sticks
+Radishes|radish
+Corn on the cob|elote|esquites|corn in a cup|mexican street corn|street corn|corn cup|sweetcorn
+Coconut|coconut chunks|fresh coconut|coconut meat|coconut slices
+Frozen fruit|frozen berries|frozen mango|frozen blueberries|frozen banana bites
+Caramel apple|candy apple|toffee apple|candied apple|caramel apples
+Fruit and yogurt dip|fruit dip|fruit and dip
+Salad|side salad|lettuce wraps|caprese skewers
+Zucchini fries|zucchini chips|carrot fries|veggie tots|veggie fries
+Kimchi|pickled vegetables|pickled radish|sauerkraut|pickled daikon
+Lupini beans|lupin beans|lupini|tremoços
+Boiled peanuts|boiled peanut|cajun boiled peanuts|hot boiled peanuts
+Roasted chestnuts|chestnuts|roast chestnuts
+Sweet potato|baked sweet potato|roasted sweet potato|goguma|japanese sweet potato
+Tempura seaweed|tao kae noi|seaweed tempura|crispy seaweed
+# ---- nuts and seeds
+Macadamia nuts|macadamias|macadamia
+Brazil nuts|brazil nut
+Hazelnuts|hazelnut
+Honey roasted nuts|candied nuts|sugared almonds|cinnamon almonds|glazed nuts|candied almonds|roasted cinnamon nuts|praline nuts|beer nuts|sugared nuts
+chocolate covered almonds|cocoa almonds|cocoa dusted almonds|chocolate almonds
+Nut butter|almond butter|cashew butter|sunbutter|sunflower butter|nut butter packet|justins almond butter
+Nutella|nutella and go|nutella & go|nutella toast|nutella on toast|chocolate spread|hazelnut spread|nutella b ready
+Coconut flakes|shredded coconut
+Chia pudding|chia seeds|chia seed pudding
+seed mix|mixed seeds|seed blend
+Flavored nuts|wasabi almonds|chili nuts|spicy nuts|chili lime cashews|bbq peanuts|spicy peanuts
+Peanut brittle|brittle|chikki|sesame snaps|sesame brittle|sesame bar|sesame candy|nut brittle|pasteli
+# ---- frozen treats
+Popsicle|popsicles|ice pop|ice pops|ice lolly|ice lollies|freezie|freezies|otter pops|otter pop|freeze pop|freeze pops|ice pole|icy pole|icy poles|paleta|paletas|outshine bar|bomb pop|rocket pop|ice block
+Ice cream sandwich|ice cream sandwiches|chipwich|it's it
+Ice cream bar|ice cream bars|klondike bar|klondike|choc ice|magnum|magnum bar|dove bar|haagen dazs bar
+Drumstick cone|drumstick|cornetto|choco taco
+Fudgsicle|fudge pop|creamsicle|push up pop
+Snow cone|sno cone|shaved ice|shave ice|raspa|raspado|piragua|bingsu
+Slushie|slushy|slurpee|icee
+Italian ice|water ice|ritas
+Halo halo
+Dippin dots|dippin' dots|ice cream dots
+Frozen yogurt bar|yasso|frozen greek yogurt bar|yogurt bark|frozen yogurt bark
+Milkshake|shake
+Acai bowl|acai|smoothie bowl
+Smoothie|smoothies|fruit smoothie|protein shake|protein smoothie|green smoothie
+# ---- more savoury bites
+Fruit and cheese|cheese and grapes|cheese and fruit|apple and cheese
+Meat and cheese|meat and cheese tray|snack tray|snack plate|snack board|charcuterie board|adult lunchable|deli meat|lunch meat|ham|ham slices|turkey slices|ham roll ups
+Summer sausage|summer sausage and cheese|sausage and cheese|hickory farms|sausage|cheese and sausage
+Vienna sausages|vienna sausage|potted meat
+Spam
+Crab sticks|crab stick|imitation crab|surimi
+Fish balls|fish ball|fish cake|fish cakes|kamaboko
+Dried squid|shredded squid|dried cuttlefish|squid jerky|dried fish|dried anchovies
+Tteokbokki|topokki|ddukbokki
+Hotteok
+Falafel
+Dolma|stuffed grape leaves|dolmades
+Manakish|zaatar bread|manoushe
+Bruschetta|crostini|pan con tomate
+Garlic bread|cheesy bread|garlic knots|cheesy garlic bread
+Arepa
+Pupusa
+Tamales|tamale
+Tostada|sope|sopes
+Poutine|loaded tots|totchos|chili cheese fries
+Dip|spinach dip|spinach artichoke dip|french onion dip|onion dip|ranch dip|ranch|seven layer dip|chip dip|buffalo chicken dip
+Flavored popcorn|caramel cheddar popcorn|chicago mix|garrett mix
+Scotcheroos|scotcheroo
+Cookie dough|edible cookie dough|cookie dough bites
+Waffles|waffle|eggo|eggo waffles|frozen waffles|toaster waffles
+Pancakes|mini pancakes|pancake bites|scotch pancakes|pikelets|crepes|french toast sticks
+Cracker sandwiches|cheese sandwich crackers|ritz cheese crackers|austin crackers|keebler sandwich crackers|cheese cracker sandwiches
+
+[drop]
+# Data answers that only repeat a hand-written one (their spellings are given to it above), and one company name.
+goldfish crackers
+microwave popcorn
+roasted nuts
+gorp
+cheese sticks
+carrot sticks
+baby carrots
+applesauce pouches
+nut mix
+energy bites
+protein balls
+orange slices
+Nabisco
+
+[show]
+Mars|Mars bar

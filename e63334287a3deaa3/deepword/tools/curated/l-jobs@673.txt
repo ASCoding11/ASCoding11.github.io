@@ -1,0 +1,86 @@
+prompt: 673 | Name a job that starts with C or D
+# List "jobs", filter ^[cd]. Every line passes the filter as written ("custodian" is the janitor, "cab driver"
+# the taxi driver, "developer" the programmer).
+
+[said]
+doctor
+dentist
+chef
+--- 3
+cashier
+carpenter
+coach
+construction worker
+detective
+dancer
+designer
+--- 10
+ceo
+clown
+comedian
+counselor
+courier
+chemist
+delivery driver
+dog walker
+dj
+director
+data scientist
+chiropractor
+captain
+custodian
+cab driver
+developer
+dishwasher
+dental hygienist
+dermatologist
+cardiologist
+--- 30
+cheerleader
+coroner
+caterer
+crossing guard
+cleaner
+clerk
+conductor
+consultant
+contractor
+composer
+chauffeur
+cybersecurity analyst
+civil engineer
+dietitian
+diplomat
+dispatcher
+driving instructor
+drummer
+dog groomer
+dental assistant
+deckhand
+data analyst
+computer scientist
+concierge
+caregiver
+congressman
+cinematographer
+choreographer
+curator
+critic
+correctional officer
+crane operator
+customs officer
+cosmetologist
+
+[lure]
+chimney sweep
+
+[gem]
+# Real C and D jobs a few players will know: the barrel maker, the Mumbai lunchbox carrier, the chocolate maker,
+# the map maker, the casino card dealer, the shoe mender, the cello player and the deckhand on a ship.
+cooper
+dabbawala
+chocolatier
+cartographer
+croupier
+cobbler
+cellist

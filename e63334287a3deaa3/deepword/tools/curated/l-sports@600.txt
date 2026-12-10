@@ -1,0 +1,87 @@
+prompt: 600 | Name a sport played on a court
+# The filter names 39 court sports, all fair. Under [add]: the street and three-a-side basketball, the other
+# net and wall games, the court tag games of India, croquet and its Japanese cousin gateball.
+
+[said]
+basketball
+tennis
+volleyball
+--- 3
+pickleball
+badminton
+racquetball
+squash
+dodgeball
+handball
+netball
+--- 10
+beach volleyball
+futsal
+wheelchair basketball
+four square
+padel
+paddle tennis
+shuffleboard
+bocce
+sand volleyball
+platform tennis
+wallball
+streetball
+3x3 basketball
+wheelchair tennis
+croquet
+beach tennis
+sitting volleyball
+goalball
+box lacrosse
+walking netball
+--- 30
+american handball
+wheelchair rugby
+petanque
+
+[lure]
+sepak takraw
+kabaddi
+jai alai
+
+[deep]
+
+[gem]
+korfball
+kho kho
+tchoukball
+fives
+real tennis
+wallyball
+fistball
+gateball
+
+[add]
+# Croquet, gateball and petanque are all played on courts of their own (a petanque court is a gravel strip).
+3x3 basketball
+streetball
+wallyball
+throwball
+newcomb ball
+ball badminton
+frontenis
+racketlon
+paddleball
+pop tennis
+peteca
+sipa
+fistball
+beach handball
+beach tennis
+snow volleyball
+footvolley
+bossaball
+american handball
+gaelic handball
+kho kho
+croquet
+gateball
+petanque
+
+[drop]

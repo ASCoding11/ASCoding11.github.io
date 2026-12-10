@@ -1,0 +1,114 @@
+prompt: 4 | Name a country that borders the Pacific
+# List "countries", filter: a hand-written list of 42 names. Checked against the map (December 2026): those are
+# the 41 UN members and Taiwan with a coast on the Pacific or one of its seas (the Sea of Japan, the Yellow Sea,
+# the South China Sea with the Gulf of Thailand, the seas between the Indonesian islands). Nothing on it is wrong.
+# Two things it misses, both fixed under [add]:
+#   - the filter only knows each country's first name, so "USA", "America", "PNG" or "Timor-Leste" were refused.
+#     Every one of the 42 is let in again under all its spellings.
+#   - the Cook Islands and Niue, which the list counts as countries, sit in the middle of the Pacific.
+# Bolivia (no coast since 1884), Laos and Mongolia (landlocked) and Myanmar (Indian Ocean) stay out.
+
+[said]
+# The rim everyone can picture: the two sides of the ocean, then down each coast.
+united states
+japan
+china
+--- 3
+australia
+canada
+mexico
+russia
+philippines
+new zealand
+chile
+--- 10
+peru
+indonesia
+south korea
+vietnam
+fiji
+taiwan
+north korea
+colombia
+ecuador
+papua new guinea
+samoa
+panama
+costa rica
+guatemala
+el salvador
+nicaragua
+tonga
+
+[lure]
+# Tuvalu is the list's own lure and pays 30 here too.
+
+[deep]
+# Three famous countries hardly anyone thinks of for this ocean: their coast is on the South China Sea or the Gulf
+# of Thailand, which are seas of the Pacific. (Brunei, East Timor, Nauru, the Cook Islands and Niue are deep
+# already: no said line names them.)
+thailand
+malaysia
+singapore
+
+[gem]
+# Honduras has a short Pacific shore on the Gulf of Fonseca; Cambodia faces the Gulf of Thailand. The other six are island countries that are nothing but Pacific.
+honduras
+cambodia
+palau
+kiribati
+vanuatu
+micronesia
+marshall islands
+solomon islands
+
+[add]
+# Every answer under all its spellings (the filter passed the first name only).
+united states
+canada
+mexico
+china
+japan
+australia
+russia
+south korea
+new zealand
+thailand
+vietnam
+indonesia
+philippines
+chile
+colombia
+peru
+singapore
+malaysia
+north korea
+taiwan
+cambodia
+ecuador
+panama
+costa rica
+nicaragua
+honduras
+el salvador
+guatemala
+fiji
+papua new guinea
+samoa
+tonga
+vanuatu
+solomon islands
+kiribati
+tuvalu
+nauru
+palau
+micronesia
+marshall islands
+east timor
+brunei
+# Two the filter does not have at all.
+cook islands
+niue
+
+[drop]
+# Nothing: every name on the filter's list really has a Pacific coast.

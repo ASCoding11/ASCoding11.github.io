@@ -1,0 +1,110 @@
+prompt: 31 | Name an island in the Caribbean
+# List "islands". The data tags its Caribbean islands, so about 300 are taken. The lines below that the prompt's
+# short filter does not name are under [add] so they can be ranked.
+
+[said]
+jamaica
+cuba
+puerto rico
+--- 3
+bahamas
+aruba
+barbados
+cayman islands
+virgin islands
+st thomas
+trinidad
+--- 10
+hispaniola
+saint lucia
+turks and caicos
+st barts
+antigua
+curacao
+grenada
+dominica
+martinique
+guadeloupe
+st croix
+saint martin
+grand cayman
+tobago
+st kitts
+cozumel
+saint john
+bonaire
+nevis
+montserrat
+--- 30
+st vincent
+anguilla
+tortola
+virgin gorda
+barbuda
+roatan
+isla mujeres
+vieques
+culebra
+isla margarita
+british virgin islands
+
+[lure]
+# The pirate island of the films: lots of people reach for it.
+tortuga
+
+[gem]
+# Real Caribbean islands a few players will know: the uninhabited rock the United States claims, the Dutch island
+# that is one big volcano, the tiny island that is part of Antigua, Cuba's second island, the island of the rich
+# and famous in the Grenadines, the old Dutch trading island, the whaling island of the Grenadines, and Puerto
+# Rico's "Galapagos".
+navassa
+saba
+redonda
+isla de la juventud
+mustique
+sint eustatius
+bequia
+isla de mona
+
+[add]
+st thomas
+st croix
+saint martin
+grand cayman
+tobago
+st kitts
+cozumel
+saint john
+bonaire
+nevis
+montserrat
+st vincent
+anguilla
+tortola
+virgin gorda
+barbuda
+roatan
+isla mujeres
+vieques
+culebra
+isla margarita
+british virgin islands
+navassa
+saba
+redonda
+isla de la juventud
+mustique
+sint eustatius
+bequia
+isla de mona
+
+[drop]
+# Bermuda is out in the Atlantic, about 1,500 km north of the Caribbean.
+bermuda
+# The data's region tags also let in the Isle of Man, New Caledonia, Peter I Island and "Caribbean" (the sea).
+# They come in through the data feed for this prompt; the lines at the end drop them.
+# (curate.js can now drop names a data feed adds to this prompt)
+isle of man
+new caledonia
+peter i island
+caribbean

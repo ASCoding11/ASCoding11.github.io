@@ -1,0 +1,106 @@
+prompt: 103 | Name an animal with four letters in its name
+# List "allanimals", filter ^....$ (a name of exactly four letters). A line must pass the filter as it is
+# written: "puma" (cougar), "joey" (kangaroo), "croc" (crocodile), "mare" (horse), "mice" and "gull"
+# are short names the list keeps for longer answers. This prompt's own lines come before the list's.
+
+[said]
+# The animals every child can spell first, then the farm's young ones, the garden and the pond.
+lion
+bear
+frog
+--- 3
+fish
+wolf
+duck
+goat
+deer
+bird
+seal
+--- 10
+crab
+swan
+crow
+moth
+toad
+worm
+lamb
+calf
+bull
+mule
+kiwi
+dodo
+orca
+lynx
+puma
+hawk
+slug
+pony
+foal
+dove
+--- 30
+mare
+newt
+hare
+mole
+mice
+joey
+croc
+gull
+tuna
+wren
+wasp
+flea
+tick
+gnat
+mink
+vole
+lark
+boar
+carp
+pike
+bass
+clam
+ibex
+oryx
+kudu
+myna
+rhea
+ibis
+kite
+tern
+loon
+coot
+rook
+teal
+sole
+hake
+goby
+mako
+lice
+mite
+cavy
+degu
+zebu
+lama
+oxen
+tegu
+trex
+manx
+
+[gem]
+# The smallest deer in the world (Chile), the dwarf buffalo of Sulawesi, New Zealand's bold flightless rail, the
+# grey crested bird of New Caledonia that barks, the wild ox of India that is the biggest cattle on earth, the
+# monkey painted like a costume (Vietnam), the little duck in black and white lace, and the tiny emerald bird of
+# the Caribbean.
+pudu
+anoa
+weka
+kagu
+gaur
+douc
+smew
+tody
+
+[drop]
+# Not a real animal: the yeti is a legend (the yeti crab is real, but it has more letters).
+yeti

@@ -1,0 +1,210 @@
+prompt: 131 | Name a green vegetable
+# List "vegetables". The filter is a hand-written set of 51 names, and it misses a lot of green vegetables that
+# the list has (kohlrabi, tomatillo, marrow, the Asian greens, the green gourds and pods, the leafy herbs the list
+# counts as vegetables). [add] lets those in. Nothing the filter lets through is wrong, so there is no [drop].
+# A line must be a name the filter spells out or one under [add] ("green onion", which the list calls scallion).
+
+[said]
+# Most said first: the green things on a dinner plate, then the salad drawer, then the rest.
+broccoli
+spinach
+lettuce
+--- 3
+cucumber
+peas
+green beans
+celery
+kale
+asparagus
+zucchini
+--- 10
+cabbage
+brussels sprouts
+pepper
+avocado
+green onion
+okra
+artichoke
+edamame
+arugula
+collard greens
+romaine
+snap peas
+snow peas
+chard
+jalapeno
+iceberg lettuce
+lima beans
+chives
+parsley
+watercress
+--- 30
+# 70 from here: everyday green vegetables that few people say first.
+seaweed
+broccolini
+fennel
+endive
+bean sprouts
+mustard greens
+napa cabbage
+savoy cabbage
+nori
+cilantro
+basil
+mint
+dill
+marrow
+gherkin
+broad beans
+butter lettuce
+tomatillo
+dandelion greens
+salad greens
+poblano
+gourd
+cress
+serrano
+spring greens
+little gem
+green leaf lettuce
+microgreens
+pea shoots
+cactus
+
+[lure]
+# The green vegetables people pick to be clever.
+bok choy
+leek
+kohlrabi
+chayote
+bitter melon
+
+[deep]
+
+[gem]
+# Green, real, and hardly ever said.
+romanesco
+fiddleheads
+samphire
+nettles
+ramps
+sorrel
+purslane
+cavolo nero
+
+[add]
+# Green vegetables the filter's 51 names leave out. All are on the list already (or added in l-vegetables.txt).
+kohlrabi
+tomatillo
+marrow
+gherkin
+broad beans
+parsley
+cilantro
+basil
+mint
+dill
+salad greens
+butter lettuce
+little gem
+oak leaf lettuce
+green leaf lettuce
+batavia lettuce
+lambs lettuce
+escarole
+cress
+land cress
+microgreens
+pea shoots
+spring greens
+pointed cabbage
+sprout tops
+cavolo nero
+kale sprouts
+tronchuda
+gai lan
+choy sum
+tatsoi
+mizuna
+mibuna
+komatsuna
+garland chrysanthemum
+water spinach
+malabar spinach
+warrigal greens
+miner's lettuce
+callaloo
+molokhia
+moringa
+pumpkin leaves
+taro leaves
+cassava leaves
+sweet potato leaves
+beet greens
+turnip greens
+radish greens
+carrot tops
+fenugreek leaves
+perilla leaves
+water celery
+chaya
+bitter leaf
+waterleaf
+aibika
+good king henry
+orache
+lamb's quarters
+mallow
+alexanders
+sea beet
+sea purslane
+sea kale
+sea lettuce
+ice plant
+fava leaves
+chickweed
+samphire
+agretti
+celtuce
+puntarelle
+garlic scapes
+wild garlic
+green garlic
+garlic chives
+poblano
+serrano
+shishito
+anaheim pepper
+padron pepper
+cubanelle
+pepperoncini
+green tomato
+gourd
+luffa
+tindora
+ivy gourd
+pointed gourd
+snake gourd
+fuzzy melon
+long melon
+tinda
+spiny gourd
+caigua
+cucamelon
+armenian cucumber
+cousa squash
+broccoflower
+cluster beans
+yardlong bean
+romano beans
+winged bean
+hyacinth bean
+drumstick
+cactus
+green papaya
+green banana
+hop shoots
+broccoli sprouts
+wheatgrass
+
+[drop]

@@ -1,0 +1,5 @@
+prompt: 666 | Name something made of wood
+# A baseball is cork, rubber, yarn and leather: only the bat is wood.
+
+[drop]
+baseball

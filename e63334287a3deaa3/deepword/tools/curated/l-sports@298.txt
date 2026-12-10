@@ -1,0 +1,99 @@
+prompt: 298 | Name a sport you can play on ice or snow
+# The filter names 20 winter sports, all correct. It leaves out sledding, skating and skiing events, the stick
+# games of the rink and the odder races on ice, so they are let in under [add].
+
+[said]
+hockey
+skiing
+snowboarding
+--- 3
+ice skating
+figure skating
+curling
+sledding
+speed skating
+bobsled
+luge
+--- 10
+ski jumping
+skeleton
+cross country skiing
+biathlon
+snowmobiling
+ice fishing
+dog sledding
+snow tubing
+broomball
+ringette
+ice dance
+freestyle skiing
+short track speed skating
+snowshoeing
+ice climbing
+moguls
+slalom
+halfpipe
+sled hockey
+giant slalom
+--- 30
+snowboard cross
+aerials
+slopestyle
+big air
+ski racing
+synchronized skating
+ski cross
+super g
+
+[lure]
+
+[deep]
+
+[gem]
+bandy
+skijoring
+nordic combined
+ski mountaineering
+ice stock sport
+ice cross downhill
+ice canoeing
+ice speedway
+
+[add]
+# Sledding, the other skating and skiing events, the rink stick games and the races on ice.
+tobogganing
+snow tubing
+snowmobiling
+ice dance
+synchronized skating
+short track speed skating
+ringette
+broomball
+ski mountaineering
+ski touring
+ski cross
+big air
+slalom
+giant slalom
+super g
+speed skiing
+moguls
+aerials
+halfpipe
+slopestyle
+snowboard cross
+telemark skiing
+ski ballet
+ski racing
+nordic combined
+skijoring
+ice cross downhill
+ice speedway
+ice canoeing
+ice stock sport
+snow volleyball
+snowkiting
+ice yachting
+wheelchair curling
+
+[drop]

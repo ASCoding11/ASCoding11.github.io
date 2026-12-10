@@ -1,0 +1,232 @@
+list: cats
+# Curated answers for the list "cats" (bank file l-cats.js), in our own words. How this file works is at the top
+# of tools/curate.js. Prompts that use the list:
+#   64 | Name a cat breed
+# Then: node tools/curate.js check cats
+#
+# A nearly closed set: the breeds the big cat registries recognise or have on trial, the newer and lost breeds
+# people name, and (as the list always has) the coat names people give as if they were breeds: tabby, calico,
+# tortoiseshell, tuxedo, ginger. Left out on purpose: plain colours (black cat, white cat), wild cats (lynx,
+# bobcat, ocelot: those belong to the big-cat prompt), and words like kitten, tomcat, stray.
+
+[said]
+# A class of students: Siamese and Persian are the two breed names everyone has, then "tabby".
+siamese
+persian
+tabby
+--- 3
+maine coon
+sphynx
+bengal
+calico
+ragdoll
+british shorthair
+russian blue
+--- 10
+scottish fold
+munchkin
+tuxedo
+ginger
+domestic shorthair
+siberian
+norwegian forest cat
+american shorthair
+himalayan
+burmese
+abyssinian
+manx
+savannah
+tortoiseshell
+bombay
+birman
+turkish angora
+exotic shorthair
+devon rex
+egyptian mau
+--- 30
+# Past here an answer scores 70: breeds a cat person could list, but few say first.
+cornish rex
+oriental shorthair
+turkish van
+chartreux
+balinese
+tonkinese
+somali
+american curl
+american bobtail
+japanese bobtail
+ragamuffin
+snowshoe
+selkirk rex
+british longhair
+laperm
+javanese
+burmilla
+european shorthair
+scottish straight
+exotic longhair
+colorpoint shorthair
+donskoy
+minuet
+bambino
+chinchilla persian
+american polydactyl
+thai
+highland fold
+traditional persian
+american wirehair
+
+[lure]
+# The "clever" picks lots of cat fans reach for: the werewolf cat, the toy tiger, the bobcat look-alike, the
+# spotted one that is not an ocelot, the grey "mist creature", the Russian hairless and the jungle-cat cross.
+lykoi
+toyger
+pixie bob
+ocicat
+nebelung
+peterbald
+chausie
+
+[gem]
+# Real, findable, and a small joy to think of.
+# Thailand's white cat with jewel eyes, often one blue and one gold.
+khao manee
+# A rare breed from a forest on the Kenyan coast.
+sokoke
+# A short-tailed cat from the islands between Russia and Japan.
+kurilian bobtail
+# China's own tabby.
+dragon li
+# The smallest breed, from the streets of Singapore.
+singapura
+# The silver-blue good-luck cat of Thailand.
+korat
+# The long-haired Manx.
+cymric
+# The all-brown cat with green eyes.
+havana brown
+
+[deep]
+
+[add]
+# spellings the school-safe filter used to refuse (now allowed in check-safe.js)
+maine coon|maine coon cat|coon cat
+# ---- more spellings for answers the list already has
+siamese|seal point siamese|blue point siamese|flame point siamese|lynx point siamese|chocolate point siamese|modern siamese|siamese kitten|meezer
+persian|persian longhair|teacup persian|flat faced persian|peke faced persian
+tabby|gray tabby|grey tabby|silver tabby|mackerel tabby|classic tabby|brown tabby|tabby kitten|striped cat
+maine coon|maine cat|maine shag
+sphynx|sphinx|sphinx cat|hairless cat|hairless sphynx
+bengal|snow bengal|bengal kitten|silver bengal
+calico|dilute calico|calico kitty|tricolor cat|tricolour cat
+ragdoll|rag doll|rag doll cat
+british shorthair|british blue|british short hair|british shorthaired
+russian blue|blue russian|archangel cat|archangel blue
+scottish fold|fold|scottish fold kitten|lop eared cat
+munchkin|munchkin kitten|short legged cat
+tuxedo|tux|tuxie|black and white cat|felix cat
+ginger|ginger cat|orange cat|marmalade cat|orange|ginger tabby|red tabby|marmalade
+domestic shorthair|domestic shorthair cat|mixed breed cat|mixed breed|mutt cat|domestic long haired cat|domestic medium hair|standard issue cat
+siberian|sibirskaya koshka
+norwegian forest cat|skogkatt|norsk skogkatt|norwegian forest kitty|weegie
+american shorthair|american short hair
+himalayan|himmy|himalayan persian|colourpoint persian|colorpoint persian|himmie
+burmese|american burmese|sable burmese
+abyssinian|aby|abyssinian kitten
+manx|rumpy|stubbin|manx kitten|tailless cat
+savannah|f1 savannah|savannah kitten
+tortoiseshell|torbie|tortoise shell|tortoise shell cat|tortoiseshell kitty
+bombay|mini panther|parlor panther
+turkish angora|angora|angora cat|ankara cat|ankara kedisi
+turkish van|van cat|van kedisi|turkish van kedisi
+exotic shorthair|exotic|exotic cat|shorthaired persian|lazy mans persian
+devon rex|devon|pixie cat
+cornish rex|cornish
+oriental shorthair|oriental cat|osh
+chartreux|chartreuse cat|carthusian cat
+balinese|long haired siamese|longhaired siamese
+tonkinese|tonk
+somali|fox cat|long haired abyssinian
+american curl|curl cat
+japanese bobtail|maneki neko|japanese bobtail kitty
+ragamuffin|rag muffin
+selkirk rex|sheep cat|poodle cat
+laperm|la perm
+egyptian mau|mau
+pixie bob|pixiebob
+nebelung|long haired russian blue
+lykoi|wolf kitty
+havana brown|havana|chocolate delight
+korat|si sawat
+peterbald|petersburg sphynx
+# ---- data answers: plain names, other names, and the same breed listed twice
+british longhair|british semi longhair|britannica cat
+minuet|napoleon|napoleon cat|minuet cat
+aphrodite|cyprus cat|cyprus|cypriot cat
+tiffanie|asian semi longhair|asian semi longhair cat
+kohana|kohona|hawaiian hairless
+chantilly tiffany|tiffany|tiffany cat
+deutsche langhaarkatze|german longhair|german longhair cat|deutsch langhaar
+aegean cat|aegean
+safari|safari cat
+american wirehair|american wirehair cat|wirehair
+minskin|minskin cat
+seychellois|seychellois cat
+karelian bobtail|karelian bobtail cat
+anatoli|anatoli cat|anatolian cat|turkish shorthair
+ceylon|ceylon cat
+bohemian rex|bohemian rex cat|czech curly cat
+american ringtail|american ringtail cat|ringtail sing a ling
+foreign white|foreign white cat
+russian white black and tabby|russian white|russian black|russian tabby
+mekong bobtail|thai bobtail
+donskoy|donskoy sphynx
+european shorthair|celtic shorthair|european cat
+highlander|highland lynx|highlander shorthair
+ocicat|oci
+bambino|bambino kitty
+california spangled|spangled cat
+traditional persian|doll face persian|dollface persian
+chinchilla persian|chinchilla cat|chinchilla longhair
+genetta|genetta cat
+ashera|ashera cat
+serengeti|serengeti kitty
+scottish straight|scottish shorthair
+# ---- breeds the list is missing
+Highland Fold|scottish fold longhair|coupari|longhair fold|highland fold cat
+American Polydactyl|polydactyl|polydactyl cat|hemingway cat|mitten cat|six toed cat|american polydactyl cat
+Desert Lynx|desert lynx cat
+Alpine Lynx|alpine lynx cat
+Mohave Bob|mohave bob cat
+American Keuda|keuda
+Caracat
+Jungle Curl|jungle curl cat
+Scottish Kilt|kilt|kilt cat|scottish kilt cat
+Serrade Petit|serrade petit cat
+Tasman Manx|tasman manx cat
+Isle of Man Longhair|isle of man longhair cat
+Classicat|ocicat classic|classic ocicat
+Pantherette|pantherette cat
+Bristol|bristol cat
+Mexican Hairless cat|aztec cat|new mexican hairless|mexican hairless
+Sumxu|chinese lop eared cat|droop eared cat|chinese lop
+
+[drop]
+# Not breeds.
+Squitten
+Rex mutation
+golden cat
+# The same breed as another answer (its names are added to that answer above).
+mixed breed cat
+Himalayan Persian
+Modern Siamese
+American burmese
+Domestic long-haired cat
+Asian Semi-longhair
+British Semi-longhair
+Kohona
+Napoleon
+Cyprus
+
+[show]
+deutsche langhaarkatze|German Longhair

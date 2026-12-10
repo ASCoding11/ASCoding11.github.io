@@ -1,0 +1,864 @@
+list: ukcities
+# Curated answers for the list "ukcities" (bank file l-ukcities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   16 | Name a city in the United Kingdom
+#   409 | Name a UK town or city ending in ton, ter, ham or ford   (filter ton$|ter$|ham$|ford$)
+#
+# What the list is. About 3,650 answers: 69 written by hand (the famous cities, in lower case) and the rest from
+# place data, which reaches down to villages. The question says "city" but the list has always taken towns, and
+# the second prompt says "town or city", so a real town or large village of England, Scotland, Wales or Northern
+# Ireland counts. Checked December 2026: the United Kingdom has 76 official cities (55 in England, 8 in Scotland,
+# 7 in Wales, 6 in Northern Ireland, the newest from the 2022 honours: Bangor in County Down, Colchester,
+# Doncaster, Dunfermline, Milton Keynes and Wrexham) and every one of them is an answer here.
+#
+# What does not count, and is dropped below where the data had it: places outside the United Kingdom (Gibraltar,
+# the Caribbean territory capitals, the Isle of Man and Channel Islands are not part of the UK), whole islands,
+# council districts and valleys that are not a settlement, and the village called Wales, which a player would
+# only ever type meaning the country.
+#
+# Scoring. The data answers are all deep (90) unless a line here names them, so the said list below is long on
+# purpose: it holds every place a class of students or a well-travelled adult would come up with, and leaves the
+# thousands of small towns and villages as the rare finds. Places 1 to 3 score 10, 4 to 10 score 30, 11 to 30
+# score 50 and everything after that 70.
+#
+# Spellings. The data came with many spellings that are not English names of the place: transliterations from
+# other alphabets, Latin and Old English forms, Gaelic and Welsh names of English cities, nicknames, and "X,
+# England" forms. They are dropped for the places people actually type (the hand-written ones and the said
+# list), most of all where they let a wrong answer through the "ends in ton, ter, ham or ford" filter. Welsh
+# names of Welsh towns, and misspellings a player could really make, are kept.
+
+[said]
+# The cities everyone names first.
+london
+manchester
+liverpool
+--- 3
+edinburgh
+birmingham
+glasgow
+oxford
+cambridge
+cardiff
+belfast
+--- 10
+leeds
+newcastle
+bristol
+york
+brighton
+bath
+nottingham
+sheffield
+aberdeen
+southampton
+portsmouth
+leicester
+dover
+plymouth
+canterbury
+coventry
+norwich
+swansea
+inverness
+windsor
+--- 30
+# Famous for one thing: Shakespeare, tennis, the stadium, the clock.
+stratford upon avon
+wimbledon
+wembley
+greenwich
+# The rest of the big cities and the cathedral cities.
+derby
+hull
+sunderland
+wolverhampton
+stoke
+blackpool
+bournemouth
+reading
+dundee
+stirling
+exeter
+chester
+durham
+lincoln
+derry
+salisbury
+winchester
+worcester
+gloucester
+lancaster
+carlisle
+bradford
+middlesbrough
+preston
+luton
+ipswich
+peterborough
+hereford
+chichester
+st albans
+eton
+northampton
+st andrews
+perth
+newport
+bangor
+westminster
+# Known from football.
+tottenham
+fulham
+west ham
+crystal palace
+watford
+brentford
+burnley
+bolton
+wigan
+blackburn
+huddersfield
+swindon
+doncaster
+rotherham
+barnsley
+stockport
+oldham
+salford
+warrington
+crewe
+# Big towns and the seaside.
+slough
+croydon
+colchester
+chelmsford
+southend-on-sea
+cheltenham
+harrogate
+scarborough
+whitby
+hastings
+eastbourne
+torquay
+penzance
+newquay
+margate
+wakefield
+halifax
+grimsby
+scunthorpe
+shrewsbury
+stafford
+telford
+rugby
+warwick
+guildford
+maidstone
+crawley
+woking
+basingstoke
+poole
+weymouth
+taunton
+bedford
+# Scotland and Northern Ireland beyond the cities.
+kilmarnock
+paisley
+falkirk
+ayr
+dumfries
+fort william
+motherwell
+hamilton
+livingston
+east kilbride
+st helens
+lisburn
+newry
+enniskillen
+ballymena
+stornoway
+# More large towns, roughly by how well known they are.
+city of london
+kingston upon thames
+richmond
+gateshead
+birkenhead
+darlington
+hartlepool
+windermere
+glastonbury
+llandudno
+caernarfon
+merthyr tydfil
+pontypridd
+carmarthen
+royal tunbridge wells
+royal leamington spa
+great yarmouth
+lowestoft
+king's lynn
+bury st edmunds
+weston-super-mare
+burton upon trent
+stockton-on-tees
+barrow in furness
+newcastle under lyme
+sutton coldfield
+solihull
+walsall
+dudley
+west bromwich
+kidderminster
+mansfield
+chesterfield
+loughborough
+kettering
+corby
+stevenage
+hemel hempstead
+high wycombe
+aylesbury
+banbury
+newbury
+bracknell
+maidenhead
+aldershot
+farnborough
+gosport
+worthing
+bognor regis
+dartford
+gravesend
+chatham
+gillingham
+rochester
+ashford
+harlow
+basildon
+romford
+ilford
+harrow
+enfield
+hove
+whitstable
+ramsgate
+skegness
+grantham
+southport
+macclesfield
+buxton
+bury
+accrington
+morecambe
+south shields
+greenock
+kirkcaldy
+elgin
+barry
+caerphilly
+bridgend
+llanelli
+rhyl
+holyhead
+coleraine
+portrush
+omagh
+antrim
+
+[lure]
+# The answers people reach for to be clever: the tiny cathedral cities from the "smallest city" quiz question,
+# the two famous new cities, and the village with the very long name.
+st davids
+wells
+ely
+ripon
+truro
+wrexham
+milton keynes
+llanfairpwllgwyngyll
+
+[gem]
+# Real places that reward knowing the country: Britain's second-smallest city, the church capital of Ireland,
+# the three-spired cathedral city, Scotland's newest city, the most northerly town, the border town that
+# changed hands over and over, the Welsh university town by the sea, and the town a lunch is named after.
+st asaph
+armagh
+lichfield
+dunfermline
+lerwick
+berwick upon tweed
+aberystwyth
+sandwich
+
+[deep]
+# Nothing here: every hand-written answer is on the said list or a lure, and the data answers that no line
+# names are deep already. Three towns of said-list size are left unnamed on purpose. Boston is a lure in the
+# "ends in ton" prompt and would lose that by being said. Rochdale and Folkestone each have a data spelling
+# that passes that prompt's filter wrongly: it is dropped below, but a named answer from the tail files is
+# carried in the rank line with every spelling it came with until the next full build, which would bring the
+# spelling straight back.
+
+[add]
+# Real towns and well-known villages the data missed. England first.
+Port Talbot
+Clitheroe
+Cockermouth
+Crosby
+Wymondham
+Portchester
+Potters Bar
+Heywood
+Worsley
+Wythenshawe
+Sedgley
+Coseley
+Burslem
+Hanley
+Normanton
+Beeston
+Carlton
+Hawes
+Grasmere
+Bowness-on-Windermere|bowness
+Castleton
+Bamburgh
+Wroxham
+Wells-next-the-Sea|wells next the sea|wells on sea
+Grantchester
+Ribchester
+Silchester
+Wroxeter
+Lynmouth
+Woolacombe
+Croyde
+Newlyn
+Port Isaac
+Mousehole
+# Three towns whose plain name the data had given to a village (see [drop]).
+Sutton
+Radcliffe
+Kirkby
+# Parts of London that were towns in their own right, or that a player will type because the list already has
+# Tottenham, Fulham, Wembley and Wimbledon.
+Chelsea
+Kensington
+Hammersmith
+Hackney
+Lewisham
+Twickenham
+Ealing
+Bromley
+Woolwich
+Bexleyheath
+Hornchurch
+Hendon
+East Ham
+Southwark
+Lambeth
+Wandsworth
+Battersea
+Putney
+Hampstead
+Chiswick
+Peckham
+Deptford
+Leytonstone
+Crayford
+# Scotland: the Highlands and islands were thin in the data.
+Leith
+Portobello
+Blairgowrie
+Braemar
+Gairloch
+Kyle of Lochalsh|kyle
+Broadford
+Fort Augustus
+Glencoe
+Ballachulish
+Kinlochleven
+Wigtown
+Methil
+Brodick
+Bowmore
+Port Ellen
+Tobermory
+Lochmaddy
+Castlebay
+John o' Groats|john o groats|john of groats
+Gretna Green
+Durness
+Tongue
+Lairg
+Helmsdale
+Plockton
+Applecross
+Mallaig
+Arisaig
+Tomintoul
+Killin
+Tyndrum
+Crianlarich
+Arrochar
+Luss
+Inveraray|inverary
+# Wales.
+Hay-on-Wye|hay on wye
+Montgomery
+Portmeirion
+Ystradgynlais
+Connah's Quay
+Mumbles|the mumbles
+Porth
+# Northern Ireland.
+Lurgan
+Bessbrook
+Ballygawley
+Cushendun
+Glenarm
+Strangford
+
+# More spellings for answers the list has. Double names first: the data split three cities in two, so the
+# second answer is dropped below and its name comes back here as a spelling.
+brighton|brighton and hove
+st andrews|saint andrews
+st davids|saint davids
+newcastle|newcastle on tyne
+derry|derry londonderry
+burton upon trent|burton
+barrow in furness|barrow
+wigston magna|wigston
+henley-on-thames|henley
+droitwich|droitwich spa
+hillsborough|royal hillsborough
+bury st edmunds|bury saint edmunds
+newcastle under lyme|newcastle under lyne
+llanfairpwllgwyngyll|llanfair pg|llanfairpg|llanfairpwll|llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch
+saint agnes|st agnes
+saint osyth|st osyth
+saint boswells|st boswells
+saint monans|st monans
+saint cyrus|st cyrus
+saint dennis|st dennis
+saint stephen|st stephen
+saint peters|st peters
+saint clears|st clears
+saint columb major|st columb major
+# Misspellings of the gems (said answers are matched loosely by the game already, deep ones are not).
+st asaph|st asaf|st asaphs
+armagh|armargh|ardmagh
+lichfield|litchfield|lichfeild
+dunfermline|dunfermlin|dumfermline|dunfirmline
+lerwick|lerwik|lerwich
+aberystwyth|aberystwith|aberystwth|aberyswyth
+berwick upon tweed|berwick upon tweeds
+uttoxeter|utoxeter|uttoxetter
+leominster|leomister
+cirencester|cirincester|cirenester|sirencester
+towcester|towcestor
+knutsford|nutsford|knutford
+hexham|hexam
+axminster|axeminster
+
+[drop]
+# Not in the United Kingdom.
+Gibraltar
+Road Town
+Cockburn Town
+# Not a settlement: whole islands, council districts, a valley, and the village a player would mean as a country.
+Isle of Lewis
+Isle of Bute
+Isle of Arran
+Isle of Islay
+Isle Of Mull
+Isles of Scilly
+Isle of South Uist
+Isle of Cumbrae
+Isle of North Uist
+High Peak
+Vale of Leven
+Rossendale
+Fylde
+Hope Valley
+Wales
+# The same place twice: the name comes back as a spelling under [add].
+Brighton and Hove
+Saint Andrews
+Saint Davids
+Basford, Stoke-on-Trent
+# A plain name the data gave to a small village when players mean the town.
+Sutton on Trent|sutton|london borough of sutton|satton|sutton keruelet
+Burton upon Stather|burton
+Barrow upon Soar|barrow
+Radcliffe on Trent|radcliffe
+Kirkby in Ashfield|kirkby|kerbi
+Welwyn Garden City|garden city
+# Spellings that let a wrong place through "ends in ton, ter, ham or ford".
+sale|sale i stor manchester
+crook|crook i county durham
+leigh|leigh i stor manchester
+humberstone|humberston
+princetown|princeton
+johnstone|dzhonston
+pembroke dock|pater
+neyland|new milford
+anstruther|anster
+horam|horeham
+ravenstone|ravenstone with snibston
+# Spellings that are not an English name of the place, for the places people type (see the top of the file).
+london|ilondon|lakana|landan|big smoke|lundenwic|lundenburh
+manchester|mameceaster|manceinion|mancesteris
+liverpool|learpholl|lerphoyll|lerpwl|city of liverpool|liverpool uk|liverpool merseyside
+birmingham|birmingxam|birmingamas|birmingham west midlands|birmingham uk|birmingham england
+edinburgh|caeredin|dinedin|edinburgh scotland|athens of the north|city of edinburgh
+glasgow|glascho|glaschu|glasgovo|glasgow uk|glasgow scotland
+cardiff|cairdiff|cardiffa|cardiff wales|cardiff united kingdom|cardiff uk
+belfast|beal feirste|beeal feirshtey|belfast city|belfast northern ireland
+oxford|ath nan damh|oexnafurda|oksfard|oxford england
+cambridge|caergrawnt|cantabrigia|grantanbrycg
+leeds|ledesia|lids|lidsa
+bristol|bricgsto|briosto|bristol uk|bristol gloucestershire|bristol england
+newcastle|an caisteal nuadh|njukasl|njukasl apan tajn|an caislean nua|njukasul
+sheffield|seffild|sefild|sefilda|sheffield south yorkshire|sheffield england
+nottingham|notinghamo|nottingem|nottingham england|nottingham east midlands|nottingham nottinghamshire
+york|aebura|eabhrac|eabhraig|eburacum
+bath|aquae sulis|badanceaster|bata
+brighton|braiton|braitona
+leicester|caerlyr|lecestro|leicestria|leicester england
+coventry|coventria|koventri|koventrija|coventry west midlands|coventry england united kingdom|coventry england uk
+southampton|hantonia|hantonne|saouthampton|southampton uk|soton|southampton hampshire
+portsmouth|porchemue|portsmut|portsmuta|portsmouth england|portsmouth hampshire
+plymouth|aberplymm|pliemue|plimmuta|plymouth england|plymouth devon england
+exeter|caerwysg|ehkseter|ekseter|exeter england|exeter devon
+norwich|nordovicum|norgouits|norwich norfolk|norwich england
+canterbury|caergaint|cantorbery|cantuaria
+dover|dofras|douvres|dovero|dover england|dover kent
+aberdeen|a pak ten|aberdin|aberdina|obar dheathain|aiberdein|aiberdeen
+dundee|dandi|dandy|dun de|juteopolis|dun deagh
+inverness|inbhear nis|inbhir nis|innerness
+stirling|sruighle|sruighlea
+swansea|souonsi|suonsi|swansea wales
+derry|deri|derae|derry northern ireland|derry city
+durham|daram|daramas|darehm|durham england|durham city
+lincoln|lincoln i england|lindum|linkaln|lincoln england
+chester|caer|cesteris|cestria|chester england|chester cheshire
+lancaster|caerhirfryn|lankastehr|lancaster lancashire|lancaster england
+carlisle|caerliwelydd|carliolum|cathair luail
+hull|hulo|kingston apon khall|hull yorkshire|hull england
+bradford|bradanford|bradfordas|brantfornt
+wolverhampton|goulverchampton|heantun|ulvurkhamptun|wolverhampton west midlands|wolverhampton united kingdom|wolverhampton staffordshire
+stoke|stok on trehnt|stok on trent|stok on trento|potteries
+derby|darbi|dehrbi|deoraby|derby united kingdom|derby east midlands|derby derbyshire
+sunderland|sanderland|sanderlandas|sanderlend
+middlesbrough|midlsbra|middlesbrough north yorkshire|middlesbrough england
+blackpool|blakpul|blakpulas|blehkpul
+preston|prehstan|prestonas|prestun|preston lancashire
+bournemouth|bornmut|bornmutas|bornmuto
+reading|redingo
+milton keynes|middeltun ra de cahaignes|milton keinsas|milton kins|milton keynes buckinghamshire
+luton|lutonas|lutono|lutun|luton bedfordshire|luton urban
+ipswich|gippevicum|ipsuich|ipsvicas
+peterborough|petroburgum
+winchester|caerwynt|ouinchetre|uinchestr|winchester hampshire|unparished part of winchester|wintanceaster
+salisbury|caersallog|new sarum|sarisberia|salisbury england|salisbury wiltshire
+gloucester|caerloyw|glevum|glostehr
+worcester|caerwrangon|city of worcester|ustur|worcester england
+hereford|gereford|henffordd|herefordas|hereford herefordshire|city of hereford
+chichester|chichestur|cicesteris|cicestria|chichester west sussex
+st albans|fanum sancti albani|sant albans
+truro|trouro|truru|truro cornwall|truro cp
+wells|wells next the sea|wells on sea|owels|uehls|velsas|wells somerset
+ely|elig|ilis|ely cambridgeshire
+ripon|hrypum|ripona|ripon north yorkshire
+stratford upon avon|stratfard on ehjvan|stratford na ejvn
+windsor|new windsor|uindzor|vindzor|windsor berkshire|windsor england
+eton|eton i berkshire|etona|iton
+wimbledon|wimbledon london
+wembley|uembli|vembli
+northampton|norsempton|nortamptonas|nortgempton
+perth|pairth|peairt|pert|perth scotland|perth perth and kinross
+newport|newport on tay|njuport|njupart|newport pa isle of wight|newport wales|newport south wales|newport monmouthshire
+wrexham|reksamas|reksem|reksum|wrexham wales
+bangor|bangor i nord irland|bangoras|beannchar|bannkor|bangoro|bangor gwynedd
+city of westminster|vestminster|city of westminster london england
+tottenham|totenamas|tottenem|tottenhem
+fulham|fulem|fulhem
+crystal palace|kristal palas
+watford|uotford|votford|votfordas
+burnley|bernlei|bernli
+bolton|boltonas|boltonium|boltun|bolton lancashire
+wigan|uigan|uigun|vigan
+blackburn|blakbernas|blakboern|blakborn
+huddersfield|chantersfilnt|gaddersfild|haddersfild
+swindon|suindon|suindun|svindon|swindon england
+doncaster|dankastehr|denocestria|donkaster
+rotherham|roderamas|rodurum|roteram
+barnsley|barnsli|barnzli
+stockport|stokpart|stokport|stokportas|stockport england|stockport cheshire
+oldham|oldamas|oldem
+salford|salfordas|solfard|solford|salford greater manchester
+warrington|uorrington|varingtono|vorington|warrington cheshire
+crewe|krju|kruo|monks coppenhall|crewe cheshire
+slough|slau|slough berkshire
+croydon|croydon grants|croydon london|krojdon
+colchester|camulodunum|colneceaster|kolcestera
+chelmsford|celmsfordas|celmsfuords
+southend on sea|sautend on si
+cheltenham|celtnamas|celtnamo|chehltnehm
+harrogate|kharrogejt
+scarborough|skarboro|skarburou|scarborough north yorkshire
+whitby|streoneshalh|uitbi|vitbis
+hastings|gastings|heistingsas|khejstings|hastings east sussex
+eastbourne|istborn|istbornas|eastbourne sussex
+torquay|torcaium|torki|torkvej
+penzance|pen sans|pennsans|penzans|penzance cornwall
+newquay|njuki|njukij|tewyn plustry
+margate|margejt|margit|margate kent
+wakefield|uehjkfild|uejkfijld|veikfildas
+halifax|galifaks|halifax i england|khalifaks|halifax west yorkshire|halifax yorkshire|halifax united kingdom
+grimsby|grimsbi
+scunthorpe|skantorp|skantorpas|skantorpe
+shrewsbury|amwythig|shrjusburi|shrusberi
+stafford|staefford|stafordo
+telford|tehlfard|telfordas
+rugby|ragbi|rugby i warwickshire|rugby warwickshire
+warwick|uorik|vorik|vorikas
+guildford|gildfordas|gilfordia
+maidstone|meintstooun|mejdston|mejdstoun
+crawley|krolis|krouli|crawley west sussex
+woking|uoking|uokinge|vokingas|woking surrey
+basingstoke|behjsingstok|beizinnkstoouk|beizingstokas|basingstoke hampshire|basingstoke england
+poole|pulas|puul|pool in wharfedale|poole england|poole dorset
+weymouth|uehjmut|uejmut|vejmut|weymouth dorset
+taunton|tantonia|tonton|tountun
+bedford|bedfordia
+kilmarnock|cill mhearnag|cill mhearnaig
+paisley|paislig|peislis|pejsli|paisley renfrewshire|paisley renfrew
+falkirk|an eaglais bhreac|fawkirk|folkerk
+ayr|ayr inbhir air|eras|inbhir air|port of ayr|inverayr
+dumfries|damfris|damfrisas|damfrys
+fort william|an gearasdan|fort viljam|fort viljamas|fort william scotland
+motherwell|madervelis|mazervell|mitherwall
+hamilton|gamilton|hamaltan|hamilton south lanarkshire|cadzow|hamiltoun
+livingston|baile dhun leibhe|baile dhunleibhe|livingston west lothian|leivinstoun
+east kilbride|cille bhrighde an ear
+lisburn|districtul lisburn|lios na gcearrbhach|lisbern|lisburn northern ireland
+newry|an tiur|iubhar cinn tragha
+armagh|ard maghey|ard mhacha|arma
+enniskillen|ehnniskillen|eniskilen|eniskilun
+ballymena|an baile meanach|balimena|balimina
+lichfield|caerlwytgoed|liccidfeld|licfild|lichfield staffordshire|leitocaiton
+st davids|mynyw
+dunfermline|danfermlin|danfermlinas|danfrmlin
+kirkwall|bagh na h eaglaise|baile na h eaglaise
+lerwick|lamwic|leirvik|lergouik
+berwick upon tweed|bervik apon tvid|berwick upon tweed northumberland
+aberystwyth|aberistuit|aberistvit|aberistvitas
+llanfairpwllgwyngyll|llanvajr pullgvingill
+stornoway|steornabhagh|steornavaie
+city of london|bandaraya london|cathair londan|ceety o lunnon
+kingston upon thames|kingston apon tems|kingston na temzi
+richmond|richmond i north yorkshire
+gateshead|gateshead on tyne|geitshedas|gejtskhed
+birkenhead|berkenged|berkenhedas|berkenkhed
+darlington|darlingtonas|ntarlinnkton|darlington england|darlington county durham
+hartlepool|harlepolis|hartlepulas|khartlpul
+windermere|byen windermere
+keswick|kesvik|keswick i cumbria|koswick
+glastonbury|glastonberi|glastonia|nklastonmperi|glastonbury somerset
+stonehaven|cala na creige|stanehyve|stongejven
+oban|an t oban|oubn
+llandudno|landidnas|landidno|llandadno
+tenby|dinbych y pysgod|tenbi
+caernarfon|karnarvon|karnarvun
+conwy|aberconway|konui
+merthyr tydfil|merter tidvilis|mertir tidvil
+pontypridd|pontepridas|pontiprit|pontiprite
+carmarthen|karmardenas
+folkestone|fokston|folkston|folkestone kent
+royal tunbridge wells|rojal tanbridz vels
+great yarmouth|grehjt jarmut|grejt jarmut
+lowestoft|loustoft
+kings lynn|kings lin|kings linas|kingslinn
+bury st edmunds|beri sent edmends|beri sent ehdmends|burgus sancti edmundi
+weston super mare|uehston sjuper mehr|uestn sjupr mer|uestun sjupur meur
+burton upon trent|berton apon trent|bertonas prie trento
+stockton on tees|stokton na tizu|stokton on tis
+newcastle under lyme|njukasl ander lajm
+sutton coldfield|royal sutton coldfield|saton koldfild|saton koldfildas
+solihull|solihalas|solikhal|solikhall
+walsall|owolsol|uolsol|uolsoll
+dudley|dadli|dudli
+west bromwich|bromwich thiar|gouest bromits|owest bromij
+kidderminster|kiderminsteris
+mansfield|mansfijld|mansfildas|mansfildo
+chesterfield|cesterfildas|chesturfijld
+loughborough|lafboro|lufburou
+kettering|keturing
+corby|corby shahri|korbi
+stevenage|stiden ac|stivehnidzh|stivenedz
+hemel hempstead|chimel chempstent|gemel gempsted
+high wycombe|chai ouikam|chepping|khaj uikumb
+aylesbury|aegelesburg|aelesburia|ehjlsberi
+banbury|banberi|banburi
+newbury|njuberi|neubiria|newbury i berkshire
+maidenhead|mejdenkhed
+aldershot|oldershot|oldersotas
+farnborough|farnboro|farnborough i hampshire|farnborough hampshire
+worthing|vorting|vortingo
+bognor regis|bognor ridzis|bognor ridzisas
+dartford|dartfordas|dartforde
+gravesend|grejvsend|grejvzend
+chatham|catamas|chatem
+gillingham|dzhillingem|dzilingam|dzilingamas|gillingem|gillingham i dorset
+rochester|durobrivae|rochehstehr|rochester i kent|rochester kent
+ashford|ashford i surrey|asfordas|ashford i kent|ehshford
+harlow|garlov|harlou|harlov
+basildon|bazildan|bazildon|bazildonas
+harrow on the hill|harrow keruelet|harrow kerulet|harrow i london|kharrou
+enfield town|ehnfild
+hounslow|hounslow keruelet|hounslow kerulet|london borough of hounslow
+hove|hove i england|khouv|khov
+lewes|ljuis|luis
+rye|rye i east sussex
+whitstable|uitstabl|vitstabl
+ramsgate|ramsgato|ramsgejt|ramsgit|ramsgate kent
+sandwich|sandwic|sandwich i kent|sehndvich
+boston|boston i england|bostonas
+grantham|grantem|grantum
+southport|sautport
+st helens|sent khelens|st helens merseyside
+widnes|vidnes
+runcorn|rankorn
+macclesfield|maklesfildo|maklsfild|maklsfildas
+buxton|aquae arnemetiae|bukstono
+rochdale|recedham|rocdeilis|rochdejl
+bury|beri|bury greater manchester
+accrington|akkrington|akringtonas
+morecambe|morkam|morkamas|morkem
+keighley|kejli|kitli
+dewsbury|djusberi|diusberis|djusburi
+pontefract|pontefrakt|pontifrakt
+south shields|saut shijlds|saut shilds
+alnwick|alnik|alnwic
+hexham|hagastaldunum|kheksem
+greenock|grianaig|grijnok|grinok|greenock renfrewshire
+dumbarton|dambartan|dambarton|dambartonas
+cumbernauld|comar nan allt|cummernaud|kambernold
+kirkcaldy|cair chaladain|kerkoldi|lang toun
+glenrothes|gleann rathais|glenrotes|glenrotesas
+elgin|ehlgin|eilginn|elqin|elgin moray
+aviemore|an aghaidh mhor
+thurso|inbhir theorsa|terso
+wick|inbhir uige|vikas
+arbroath|aiberbrothock|arbrot|arbrotas
+montrose|monadh rois|montrose i angus|montrouz
+peterhead|ceann phadraig|peterheid
+lockerbie|logarbaidh|lokerbi|lokurbi
+barry|bari|barri
+caerphilly|kerfili
+bridgend|bridgend county borough|bridzendas|bridzhend
+neath|nijt|nitas
+cwmbran|kioumpran|kumbran
+rhyl|rilis
+holyhead|goliged|holihedas
+coleraine|cuil raithin|districtul coleraine|kolrehjn
+portrush|port rois|portrash
+omagh|an oghmagh|an omaigh|omey
+antrim|antrimas|aontroim|districtul antrim
+larne|larnas|latharna
+craigavon|creag abhann|districtul craigavon|krejgavon
+newtownabbey|baile na mainistreach|njutaunabbi|njutonehbbej
+carrickfergus|carraig fhearghais|districtul carrickfergus|karikfergusas
+
+[show]
+# The hand-written answers are in lower case in prompts.js: their proper names.
+london|London
+manchester|Manchester
+liverpool|Liverpool
+birmingham|Birmingham
+edinburgh|Edinburgh
+glasgow|Glasgow
+cardiff|Cardiff
+belfast|Belfast
+oxford|Oxford
+cambridge|Cambridge
+leeds|Leeds
+bristol|Bristol
+newcastle|Newcastle upon Tyne
+sheffield|Sheffield
+nottingham|Nottingham
+york|York
+bath|Bath
+brighton|Brighton
+leicester|Leicester
+coventry|Coventry
+southampton|Southampton
+portsmouth|Portsmouth
+plymouth|Plymouth
+exeter|Exeter
+norwich|Norwich
+canterbury|Canterbury
+dover|Dover
+aberdeen|Aberdeen
+dundee|Dundee
+inverness|Inverness
+stirling|Stirling
+swansea|Swansea
+derry|Derry
+durham|Durham
+lincoln|Lincoln
+chester|Chester
+lancaster|Lancaster
+carlisle|Carlisle
+hull|Hull
+bradford|Bradford
+wolverhampton|Wolverhampton
+stoke|Stoke-on-Trent
+derby|Derby
+sunderland|Sunderland
+middlesbrough|Middlesbrough
+blackpool|Blackpool
+preston|Preston
+bournemouth|Bournemouth
+reading|Reading
+milton keynes|Milton Keynes
+luton|Luton
+ipswich|Ipswich
+peterborough|Peterborough
+winchester|Winchester
+salisbury|Salisbury
+gloucester|Gloucester
+worcester|Worcester
+hereford|Hereford
+chichester|Chichester
+st albans|St Albans
+truro|Truro
+wells|Wells
+ely|Ely
+ripon|Ripon
+stratford upon avon|Stratford-upon-Avon
+windsor|Windsor
+eton|Eton
+wimbledon|Wimbledon
+greenwich|Greenwich
+# Data names that read oddly.
+city of westminster|Westminster
+harrow on the hill|Harrow
+enfield town|Enfield
+ellesmere port town|Ellesmere Port
+berwick-upon-tweed|Berwick-upon-Tweed
+saint neots|St Neots
+saint leonards-on-sea|St Leonards-on-Sea
+saint blazey|St Blazey
+saint columb major|St Columb Major
+saint agnes|St Agnes
+saint osyth|St Osyth
+saint bees|St Bees
+saint clears|St Clears
+saint boswells|St Boswells
+saint monans|St Monans
+saint cyrus|St Cyrus
+saint dennis|St Dennis
+saint stephen|St Stephen
+saint peters|St Peters
+charlestown of aberlour|Aberlour

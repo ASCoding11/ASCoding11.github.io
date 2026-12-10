@@ -1,0 +1,79 @@
+prompt: 602 | Name a sport with a ball smaller than your fist
+# The filter names 36 sports with a small ball, all fair (a baseball or a cricket ball is about fist size).
+# Softball, bocce and croquet balls are bigger, so they stay out. Under [add]: pickleball, the other racket
+# and hand-ball court games, bat-and-ball games from abroad, and Irish road bowling with its iron ball.
+
+[said]
+golf
+table tennis
+tennis
+--- 3
+baseball
+cricket
+squash
+racquetball
+lacrosse
+mini golf
+billiards
+--- 10
+field hockey
+pickleball
+padel
+tee ball
+wiffle ball
+polo
+platform tennis
+paddle tennis
+rounders
+stickball
+street hockey
+roller hockey
+beach tennis
+pitch and putt
+top golf
+kwik cricket
+indoor cricket
+soft tennis
+
+[lure]
+foosball
+hacky sack
+
+[deep]
+
+[gem]
+hurling
+shinty
+camogie
+pesapallo
+fives
+real tennis
+road bowling
+ball badminton
+
+[add]
+pickleball
+pitch and putt
+top golf
+road bowling
+pesapallo
+lapta
+oina
+vigoro
+punchball
+fives
+frontenis
+racketlon
+paddleball
+pop tennis
+ball badminton
+gaelic handball
+american handball
+basque pelota
+indoor cricket
+kwik cricket
+gateball
+bicycle polo
+elephant polo
+
+[drop]

@@ -1,0 +1,89 @@
+prompt: 56 | Name a city that starts with M
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Miami, Madrid and Moscow, then
+# Melbourne and Manchester for an Australian or British class.
+# Detroit and Nashville came in only through "Motor City", "Motown" and "Music City" (nicknames written in
+# prompts.js), so they are dropped here.
+
+[said]
+miami
+madrid
+moscow
+--- 3
+melbourne
+manchester
+mexico city
+mumbai
+milan
+munich
+montreal
+--- 10
+manila
+minneapolis
+memphis
+marseille
+monaco
+mecca
+milwaukee
+madison
+malaga
+medina
+montevideo
+minsk
+mombasa
+macau
+muscat
+manama
+mogadishu
+marrakech
+monterrey
+madras
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+mackay
+mildura
+mandurah
+maitland
+margaret river
+mount gambier
+middlesbrough
+milton keynes
+mesa
+montgomery
+mobile
+myrtle beach
+malibu
+monte carlo
+mykonos
+mainz
+mannheim
+mosul
+mashhad
+medellin
+merida
+managua
+maputo
+maseru
+monrovia
+malabo
+male
+moroni
+mbabane
+mukden
+
+[lure]
+
+[deep]
+
+[gem]
+mostar
+matera
+mandalay
+mount isa
+mdina
+majuro
+
+[add]
+
+[drop]
+detroit
+nashville

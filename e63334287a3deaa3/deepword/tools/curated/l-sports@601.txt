@@ -1,0 +1,61 @@
+prompt: 601 | Name a sport that uses a board
+# The filter names 23 board sports, all fair (a diving board, a dartboard, a chessboard, a cornhole board).
+# Under [add]: the other surf and snow events, the foil boards, the lifesaver's rescue board, the flicking
+# board games and chess boxing.
+
+[said]
+skateboarding
+surfing
+snowboarding
+--- 3
+paddleboarding
+bodyboarding
+wakeboarding
+longboarding
+diving
+windsurfing
+kitesurfing
+--- 10
+skimboarding
+cornhole
+shuffleboard
+springboard diving
+sandboarding
+wake surfing
+kneeboarding
+snowboard cross
+platform diving
+big wave surfing
+halfpipe
+slopestyle
+big air
+surf lifesaving
+
+[lure]
+
+[deep]
+
+[gem]
+carrom
+crokinole
+mountainboarding
+foil surfing
+wing foiling
+flyboarding
+table shuffleboard
+snowkiting
+
+[add]
+big wave surfing
+foil surfing
+wing foiling
+flyboarding
+carrom
+crokinole
+table shuffleboard
+halfpipe
+slopestyle
+big air
+surf lifesaving
+
+[drop]

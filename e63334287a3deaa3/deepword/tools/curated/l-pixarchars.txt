@@ -1,0 +1,498 @@
+list: pixarchars
+# Curated answers for the list "pixarchars" (bank file l-pixarchars.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   555 | Name a Pixar character
+#   556 | Name a character from the Toy Story films   (a hand-written list of names)
+# Every Pixar feature up to December 2026 is covered film by film (Elio, Hoppers and Toy Story 5 included), with
+# the series (Monsters at Work, Win or Lose, Dream Productions) and the best-known short films.
+# Then: node tools/curate.js check pixarchars
+
+[said]
+# What a class says first: the two toys and the fish, then the leads of each film, then the casts around them.
+# Past the 30th line everything scores 70.
+woody
+buzz lightyear
+nemo
+--- 3
+lightning mcqueen
+dory
+mike wazowski
+sulley
+mater
+wall-e
+joy
+--- 10
+remy
+mr incredible
+sadness
+jessie
+anger
+boo
+marlin
+elastigirl
+dash
+violet
+rex
+mr potato head
+anxiety
+luca
+miguel
+merida
+russell
+dug
+carl
+forky
+--- 30
+disgust
+fear
+jack-jack
+frozone
+edna mode
+syndrome
+bing bong
+eve
+crush
+squirt
+bruce
+hamm
+slinky dog
+bo peep
+bullseye
+zurg
+aliens
+lotso
+andy
+sid
+sally
+doc hudson
+luigi
+guido
+randall
+linguini
+ellie
+riley
+hector
+ernesto de la cruz
+dante
+mama coco
+alberto
+mei
+ember
+wade
+joe gardner
+22
+embarrassment
+envy
+ennui
+flik
+hopper
+heimlich
+arlo
+spot
+sox
+gill
+hank
+celia
+anton ego
+mrs potato head
+ken
+barbie
+duke caboom
+gabby gabby
+ducky
+bunny
+cruz ramirez
+jackson storm
+chick hicks
+the king
+mack
+ramone
+fillmore
+sarge
+ian lightfoot
+barley lightfoot
+elio
+glordon
+bonnie
+bloat
+nigel
+destiny
+bailey
+squishy
+dean hardscrabble
+mr waternoose
+colette
+chef skinner
+auto
+charles muntz
+queen elinor
+king fergus
+mordu
+atta
+dot
+giulia
+ercole
+ming
+mama imelda
+stinky pete
+wheezy
+trixie
+buttercup
+mr pricklepants
+mirage
+finn mcmissile
+peach
+pearl
+mabel
+
+[lure]
+# The "clever" picks that lots of people make: the lamp in the logo, the truck hidden in every film, and the
+# small scene-stealers.
+luxo jr
+pizza planet truck
+roz
+kevin
+darla
+m-o
+
+[gem]
+# The old man who plays chess against himself (and later mends Woody), the mime with the explosives, Randall's
+# nervous assistant, the giant birthday clown in Riley's subconscious, the welding robot locked outside the
+# Axiom, the pill-bug acrobats, the toy phone that knows how to escape Sunnyside, and the sign-spinning mystic
+# of Soul.
+geri
+bomb voyage
+fungus
+jangles the clown
+burn-e
+tuck and roll
+chatter telephone
+moonwind
+
+[deep]
+# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
+
+[add]
+# ---- more spellings and short names for answers the list already has
+woody|sheriff woody|woody pride|woodie|woody the cowboy
+buzz lightyear|buzz|buzz light year|buzz lightyear of star command|buz lightyear
+jessie|jessie the cowgirl|jesse|jessie the yodeling cowgirl
+mr potato head|potato head|mr potatohead|mister potato head
+mrs potato head|mrs potatohead
+slinky dog|slinky|slink|slinky the dog
+rex|rex the dinosaur
+hamm|ham|hamm the pig|evil dr porkchop
+bo peep|little bo peep|bo
+aliens|little green men|squeeze toy aliens|the aliens|alien|three eyed aliens|lgm|the claw aliens|pizza planet aliens
+zurg|emperor zurg|evil emperor zurg
+lotso|lots o huggin bear|lotso bear|lotso huggin bear
+stinky pete|the prospector|prospector|stinky pete the prospector
+andy|andy davis
+bonnie|bonnie anderson
+duke caboom|duke|caboom
+mr pricklepants|mr prickle pants|pricklepants
+lightning mcqueen|mcqueen|lightening mcqueen|lightning mc queen|lightning|stickers
+mater|tow mater|sir tow mater|mator
+doc hudson|doc|fabulous hudson hornet|hudson hornet
+jackson storm|storm
+finn mcmissile|finn
+holley shiftwell|holley
+francesco bernoulli|francesco
+mike wazowski|mike|mike wasowski|mike wazowsky|michael wazowski
+sulley|sully|james p sullivan|sullivan|sully sullivan|james sullivan
+randall|randall boggs|randy
+dean hardscrabble|hardscrabble|abigail hardscrabble
+celia|celia mae
+squishy|scott squibbles
+yeti|abominable snowman|the abominable snowman
+nemo|nimo
+dory|dori
+crush|crush the turtle
+mr incredible|bob parr|mister incredible|bob
+elastigirl|helen parr|mrs incredible|elasti girl|helen
+jack-jack|jack jack parr|jack jack|jackjack
+frozone|lucius best|frozon
+syndrome|buddy pine|incrediboy|buddy
+screenslaver|evelyn deavor|screen slaver
+remy|remy the rat|ratatouille
+colette|colette tatou
+gusteau|auguste gusteau|chef gusteau
+anton ego|ego
+carl|carl fredricksen|mr fredricksen|carl fredrickson
+dug|dug the dog|doug
+kevin|kevin the bird
+joy|joy from inside out
+riley|riley andersen|riley anderson
+bing bong|bingbong
+valentina|val ortiz|val
+hector|hector rivera
+ernesto de la cruz|ernesto|de la cruz
+abuelita|elena rivera
+22|twenty two|soul 22|number 22
+giulia|giulia marcovaldo
+ercole|ercole visconti
+mei|mei lee|meilin lee|mei mei
+miriam|miriam mendelsohn
+priya|priya mangal
+abby|abby park
+tyler nguyen-baker|tyler
+elio|elio solis
+lord grigon|grigon
+izzy|izzy hawthorne
+sox|sox the cat
+luxo jr|luxo|the pixar lamp|pixar lamp|the lamp
+flik|flick
+the queen|queen of the ants|ant queen
+arlo|arlo the dinosaur
+geri|geri the cleaner|the cleaner
+andy's mom|mrs davis|andys mum
+al mcwhiggin|al|al the toy collector|the chicken man
+mabel|mabel tanaka
+# ---- Toy Story (1 to 5, the shorts and the specials)
+RC|rc car|remote control car
+Buster|buster the dog
+Lenny|lenny the binoculars
+Etch|etch a sketch
+Mr. Spell|mr spell|speak and spell
+Rocky Gibraltar|rocky
+Mr. Shark|mr shark
+Troll Doll|troll|trolls
+Bo Peep's Sheep|billy goat and gruff|bo peeps sheep|sheep
+Babyface|baby face|spider baby
+Hand-in-the-Box|hand in the box
+Rollerbob
+Janie
+Mr. Mike|mr mike
+Barrel of Monkeys|monkeys|barrel o monkeys
+Bucket O Soldiers|green army men|army men|bucket of soldiers|toy soldiers|soldiers
+Tour Guide Barbie
+Utility Belt Buzz
+Rock 'Em Sock 'Em Robots|rock em sock em robots
+Big Baby
+Chunk
+Twitch
+Sparks
+Chatter Telephone|chatter phone|the chatter telephone
+Cymbal Monkey|the monkey|cymbal banging monkey
+Peas-in-a-Pod|peas in a pod|peatey peatrice and peanelope
+Dragon the Cat|dragon
+Bonnie's Mom|bonnies mom|mrs anderson
+Bonnie's Dad|bonnies dad|mr anderson
+Benson|the dummies|bensons
+Harmony
+Margaret|margaret the store owner
+Karen Beverly
+giggle mcdimples|officer giggle mcdimples|giggle
+Angel Kitty
+Reptillus Maximus|reptillus
+Old Timer
+Melephant Brooks
+Chairol Burnett
+Carl Reineroceros
+Bitey White
+Pizza Planet Truck|the pizza planet truck
+Smarty Pants
+Atlas
+Snappy
+Dr. Nutcase|dr nutcase
+Blaze
+# ---- A Bug's Life
+Tuck and Roll|tuck|roll
+Thumper
+Aphie
+Thorny
+Cornelius
+# ---- Monsters, Inc., Monsters University and Monsters at Work
+Fungus|jeff fungus
+Needleman
+Smitty
+George Sanderson|george
+Ted Pauley
+Phlegm Bile|bile|thaddeus bile
+Ms. Flint|ms flint
+CDA|child detection agency|cda agents
+Terri and Terry|terri and terry perry|terri
+Claire Wheeler
+Brock Pearson
+Archie the Scare Pig|archie
+Javier Rios
+Tylor Tuskmon|tylor
+Val Little
+Fritz
+Cutter
+# ---- Finding Nemo and Finding Dory
+Chum
+Sheldon
+Tad
+Seagulls|the seagulls|mine mine mine seagulls
+Anglerfish|the anglerfish
+Moonfish|school of moonfish|the moonfish
+Otters|the otters|sea otters
+# ---- The Incredibles
+Kari|kari mckeen|the babysitter
+Bomb Voyage
+Tony Rydinger|tony
+Omnidroid|the omnidroid
+Winston Deavor
+Brick
+Screech
+# ---- Cars
+Red|red the fire truck
+Tex Dinoco|tex
+Harv
+Mia and Tia|mia|tia
+Bessie
+Frank|frank the combine
+Tractors|the tractors|tractor
+Rusty and Dusty|rusty rust eze|dusty rust eze
+Bob Cutlass
+Van and Minny|van|minny
+Boost
+DJ
+Wingo
+Snot Rod
+Stanley
+Miles Axlerod|sir miles axlerod
+Grem
+Acer
+Siddeley
+Rod Redline|rod torque redline
+Uncle Topolino
+Mama Topolino
+Tomber
+Smokey
+Natalie Certain
+Miss Fritter
+Louise Nash
+River Scott
+Junior Moon
+Bobby Swift
+Ivy
+# ---- Ratatouille, WALL-E, Up and Brave
+Hal|hal the cockroach
+GO-4|go 4|gopher
+BURN-E|burn e|burne
+Beta
+Gamma
+Harris, Hubert and Hamish|the triplets|triplets|harris|hubert|hamish
+The Witch|witch
+Angus
+Lord MacGuffin|macguffin
+Lord Macintosh|macintosh
+Lord Dingwall|dingwall
+Young MacGuffin
+Wee Dingwall
+Maudie
+# ---- Inside Out
+Riley's Mom|rileys mom|jill andersen|mrs andersen
+Riley's Dad|rileys dad|bill andersen|mr andersen
+Jangles the Clown|jangles
+Rainbow Unicorn
+Forgetters|the forgetters
+Bloofy
+Pouchy
+Lance Slashblade
+Coach Roberts
+Deep Dark Secret
+Paula Persimmon
+# ---- The Good Dinosaur, Coco, Onward and Soul
+Poppa|poppa henry
+Momma|momma ida
+Buck
+Libby
+Butch
+Ramsey
+Nash
+Thunderclap
+Forrest Woodbush|pet collector|the pet collector
+Tio Oscar|oscar
+Tio Felipe|felipe
+Tia Rosita|rosita
+Tia Victoria|victoria
+Papa Julio|julio
+Chicharron
+Papa Enrique|enrique
+Mama Luisa
+Laurel Lightfoot|laurel
+Wilden Lightfoot|wilden|dad from onward
+The Manticore|manticore|corey
+Colt Bronco|officer colt bronco
+Blazey
+Guinevere
+Dewdrop
+Officer Specter|specter
+Dorothea Williams|dorothea
+Moonwind
+Terry
+Jerry
+Libba Gardner|libba
+Mr. Mittens|mr mittens
+# ---- Luca, Turning Red, Lightyear, Elemental, Elio and Hoppers
+Massimo|massimo marcovaldo
+Machiavelli
+Daniela Paguro|daniela
+Lorenzo Paguro|lorenzo
+Grandma Paguro
+Uncle Ugo|ugo
+Ciccio
+Grandma Wu|wu
+Mr. Gao|mr gao
+4*Town|4 town|four town|4town
+Robaire
+Tae Young
+Aaron T
+Aaron Z
+Alisha Hawthorne|alisha
+Mo Morrison|mo morrison
+Darby Steel|darby
+Commander Burnside|burnside
+I.V.A.N.|ivan
+Zyclops
+King George
+Mayor Jerry|jerry generazzo|mayor jerry generazzo
+Dr. Sam|dr sam
+Loaf
+Insect Queen
+Ellen|ellen bear
+# ---- the series and the short films
+Coach Dan
+Laurie
+Rochelle
+Sweaty
+Tinny
+Knick
+Wally B.|wally b
+Andre
+Bao
+Piper
+Uku
+Lele
+Presto|presto digiotagione
+Alec Azam
+Jackalope|the jackalope
+Lou
+Purl
+Kitbull
+Luxo Sr.|luxo sr
+
+[drop]
+# The same character twice under a longer name: the longer name is now a spelling of the short one (see [add]).
+andy davis
+bonnie anderson
+celia mae
+scott squibbles
+colette tatou
+miriam mendelsohn
+priya mangal
+abby park
+elio solis
+# Not Pixar characters: crowd labels, a real racing driver who voices himself, and the lead of Planes (a
+# Disneytoon film, not a Pixar one).
+abusive boyfriend
+abusive girlfriend
+husband fish
+husband crab
+lewis hamilton
+dusty crophopper
+
+[show]

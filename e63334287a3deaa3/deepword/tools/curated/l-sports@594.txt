@@ -1,0 +1,52 @@
+prompt: 594 | Name a sport that has a goalkeeper or goalie
+# The filter names 26 sports with a keeper, all correct (netball has a goal keeper position, quadball a keeper).
+# Under [add]: cycle ball (one of the two riders keeps goal), motoball (the keeper is on foot), amputee football,
+# the old Florentine game with its four keepers, and table football, which has a goalie rod.
+# Underwater hockey, korfball and rugby have no keeper, so they stay out.
+
+[said]
+soccer
+hockey
+lacrosse
+--- 3
+field hockey
+water polo
+handball
+futsal
+netball
+street hockey
+roller hockey
+--- 10
+beach soccer
+ringette
+floorball
+sled hockey
+broomball
+gaelic football
+hurling
+box lacrosse
+walking football
+
+[lure]
+quidditch
+table football
+
+[deep]
+
+[gem]
+bandy
+shinty
+camogie
+canoe polo
+cycle ball
+motoball
+
+[add]
+cycle ball
+motoball
+amputee football
+calcio storico
+table football
+powerchair football
+
+[drop]

@@ -1,0 +1,71 @@
+prompt: 499 | Name an animal that starts with I
+# List "allanimals", filter ^i. A line must pass the filter as it is written. This prompt's own lines come
+# before the list's.
+
+[said]
+# I is a hard letter: iguana and impala are what most people find, then the ibis and the ibex, and many fall
+# back on "insect". The Indian and Iberian animals and the Irish dogs follow.
+iguana
+impala
+ibis
+--- 3
+ibex
+insect
+inchworm
+indian elephant
+iberian lynx
+irish setter
+irish wolfhound
+--- 10
+inland taipan
+indian cobra
+irukandji
+indian rhino
+isopod
+indigo bunting
+indian python
+indian tiger
+italian greyhound
+invertebrate
+indian runner duck
+island fox
+imperial eagle
+indian leopard
+indian peafowl
+indian star tortoise
+indigo snake
+indian bullfrog
+ichneumon wasp
+irish terrier
+--- 30
+indochinese tiger
+indian wolf
+indian bison
+indian flying fox
+indian ringneck
+indian myna
+indian gharial
+irish hare
+icelandic horse
+icelandic sheep
+iberian wolf
+iguanodon
+inca tern
+imperial moth
+imperial angelfish
+indian grey mongoose
+indus river dolphin
+
+[gem]
+# The lemur that sings like a whale, the jellyfish that can turn itself young again, the fish with clear,
+# antifreeze blood, the moth with two big eyes on its hindwings, the round-headed river dolphin of the Mekong and
+# Irrawaddy, the woodpecker birders still hunt for, the purple-and-maroon squirrel the size of a cat, and the
+# scarlet Hawaiian honeycreeper with a sickle bill.
+indri
+immortal jellyfish
+icefish
+io moth
+irrawaddy dolphin
+ivory billed woodpecker
+indian giant squirrel
+iiwi

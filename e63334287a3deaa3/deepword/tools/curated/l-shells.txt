@@ -1,0 +1,420 @@
+list: shells
+# Curated answers for the list "shells" (bank file l-shells.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   83 | Name an animal with a shell
+# Then: node tools/curate.js check shells
+#
+# The data brought turtles, tortoises, armadillos and two-shelled molluscs (clams, mussels, oysters) by the
+# hundred, and almost no sea snails, land snails, crabs or lobsters: those are added here by hand.
+# Left out on purpose: nuts and seeds beyond the two prompts.js already has, and animals with only a tough skin
+# (crocodile, rhino). Single-celled shell-builders (forams, diatoms) are not animals.
+
+[said]
+# What a class of 100 says, most said first.
+turtle
+snail
+crab
+--- 3
+tortoise
+hermit crab
+clam
+lobster
+oyster
+armadillo
+shrimp
+--- 10
+mussel
+scallop
+sea turtle
+conch
+crayfish
+snapping turtle
+box turtle
+barnacle
+prawn
+beetle
+terrapin
+giant tortoise
+galapagos tortoise
+krill
+king crab
+blue crab
+garden snail
+sea snail
+giant clam
+cockle
+--- 30
+# Past here an answer scores 70: animals most people know, and the plain animal with a common word in front.
+whelk
+limpet
+periwinkle
+abalone
+cuttlefish
+cicada
+woodlouse
+pistachio
+isopod
+razor clam
+quahog
+cockroach
+squid
+slug
+green sea turtle
+leatherback sea turtle
+loggerhead sea turtle
+hawksbill sea turtle
+painted turtle
+red-eared slider
+pond slider
+alligator snapping turtle
+common snapping turtle
+desert tortoise
+softshell turtle
+nine-banded armadillo
+giant armadillo
+zebra mussel
+snow crab
+dungeness crab
+fiddler crab
+spider crab
+coconut crab
+stone crab
+ghost crab
+land snail
+cone snail
+spiny lobster
+langoustine
+ankylosaurus
+cowrie
+scarab
+stag beetle
+pearl oyster
+bay scallop
+soft-shell clam
+hard clam
+pacific oyster
+eastern oyster
+common cockle
+mud turtle
+musk turtle
+map turtles
+eastern box turtle
+african spurred tortoise
+aldabra giant tortoise
+flatback sea turtle
+olive ridley sea turtle
+kemp's ridley sea turtle
+shellfish
+weevil
+june bug
+
+[lure]
+# The "clever" picks lots of people reach for.
+egg
+coconut
+nautilus
+horseshoe crab
+sea urchin
+pangolin
+ladybug
+ammonite
+
+[gem]
+# Real, findable, and a small joy to think of: the giant clam with the silly name, the armadillo that fits in a
+# hand, the car-sized Ice Age armadillo, the eight-plated rock clinger, the leaf-faced turtle, the octopus that
+# makes its own paper shell, the flat urchin, and the tortoise that hides in cracks.
+geoduck
+pink fairy armadillo
+glyptodon
+chiton
+mata mata turtle
+argonaut
+sand dollar
+pancake tortoise
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+turtle|turtles|turtel|turtule|pet turtle|freshwater turtle|land turtle|water turtle|pond turtle|baby turtle
+tortoise|tortoises|tortus|tortuse|land tortoise|pet tortoise
+snail|snails|snale|common snail
+crab|crabs|true crab|krab
+hermit crab|hermit|hermet crab|land hermit crab|hermits
+clam|clams|clamm
+oyster|oysters|oister
+lobster|lobsters|lobstar|american lobster|maine lobster|european lobster
+armadillo|armadillos|armadilla
+mussel|mussels|mussle|musel
+scallop|scallops|scalop|scollop
+conch|conch snail|conk|conch shell|konk
+nautilus|nautiluses|nautalus
+shrimp|shrimps|shimp
+barnacle|barnacles|barnicle|rock barnacle
+sea urchin|sea urchins|urchins
+cockle|cockle shell
+whelk|whelks|common whelk|buccinum
+abalone|paua|ormer|sea ear|abalones|abolone|perlemoen
+limpet|common limpet|true limpet
+periwinkle|winkle|winkles|common periwinkle
+chiton|chitons|coat of mail shell|sea cradle
+crayfish|crawdad|crawdads|crawdaddy|yabby|yabbie|mudbug|mud bug|marron|crayfishes|freshwater lobster|freshwater crayfish
+horseshoe crab|horseshoe crabs|limulus
+beetle|beetles
+ladybug|ladybird|lady bug|ladybugs|lady beetle|ladybird beetle
+cicada|cicadas
+pangolin|pangolins
+egg|bird egg|chicken egg|birds egg
+coconut|coconuts
+terrapin|terrapins|terapin
+box turtle|box turtles|box tortoise
+sea turtle|sea turtles
+cuttlefish|cuttle fish|cuttlefishes
+cowrie|cowry|cowries|cowrie snail|tiger cowrie|money cowrie
+sand dollar|sand dollars|sea cookie|sea biscuit
+razor clam|razor clams|jackknife clam|razorfish|razor fish
+geoduck|gooey duck|gooeyduck|goeduck|geoducks
+quahog|quahaug|littleneck|littleneck clam|cherrystone|cherrystone clam|chowder clam
+ammonite|ammonites|amonite
+trilobite|trilobites|trilobyte
+woodlouse|woodlice|roly-poly|rolie polie|potato bug|doodlebug|sow bug|sowbug|armadillo bug|pill woodlouse
+isopod|isopods|giant isopod
+cockroach|roach|cockroaches
+ankylosaurus|ankylosaurs
+glyptodon|glyptodont|glyptodonts|glyptadon
+leatherback sea turtle|leatherback sea turtles|leather back turtle|leatherback tortoise
+green sea turtle|green sea turtles
+loggerhead sea turtle|loggerhead|logger head turtle|loggerheads
+hawksbill sea turtle|hawksbill|hawksbill turtle|hawks bill turtle
+green sea turtle|green turtle
+flatback sea turtle|flatback turtle
+olive ridley sea turtle|ridley|ridley turtle
+snapping turtles|snapper turtle|snapping turtle|snappers
+alligator snapping turtle|alligator snapper|alligator turtle|gator snapper
+red-eared slider|red ear slider|red eared turtle|red-eared terrapin|red eared sliders
+painted turtle|painted turtles|eastern painted turtle|western painted turtle|midland painted turtle
+galápagos tortoise|galapagos giant tortoise|galapagos turtle|galapagos tortise
+aldabra giant tortoise|aldabra tortoise|seychelles tortoise
+african spurred tortoise|sulcata|sulcata tortoise|spurred tortoise|african spur thigh tortoise
+central asian tortoise|horsfield tortoise|horsefield tortoise
+indian star tortoise|star tortoise
+hermann's tortoise|hermanns tortoise|hermann tortoise
+leopard tortoise|leopard tortoises
+red-footed tortoise|red foot tortoise|redfoot tortoise|red footed tortoise|redfoot
+gopher tortoise|gopher turtle
+pig-nosed turtle|pig nosed turtle|pignose turtle
+mata mata turtle|mata mata|matamata|matamata turtle
+map turtles|map turtle|sawback turtle
+cooter turtles|cooter|cooters
+chinese softshell turtle|chinese soft shell turtle
+florida softshell turtle|florida softshell
+spiny softshell turtle|spiny softshell
+yangtze giant softshell turtle|yangtze softshell turtle|yangtze turtle|red river giant softshell turtle
+nine-banded armadillo|nine banded armadillo|9 banded armadillo|texas armadillo
+brazilian three-banded armadillo|three banded armadillo|three-banded armadillo|3 banded armadillo|tatu bola
+pink fairy armadillo|fairy armadillo
+screaming hairy armadillo|hairy armadillo
+giant clam|giant clams|tridacna
+zebra mussel|zebra mussels
+soft-shell clam|steamer|steamers|piss clam|sand gaper
+hard clam|hard shell clam|hardshell clam|northern quahog
+atlantic surf clam|surf clam|bar clam|hen clam
+pacific razor clam|pacific razor
+common cockle|edible cockle
+pacific oyster|pacific oysters|miyagi oyster
+eastern oyster|american oyster|atlantic oyster|virginia oyster
+native oyster|belon oyster|european flat oyster|colchester native
+olympia oyster|oly oyster
+queen scallop|queenie|queenies
+fan mussel|pen shell|noble pen shell|pinna
+freshwater pearl mussel|pearl mussel|freshwater mussel
+mediterranean mussel|bouchot mussel
+windowpane oyster|capiz|capiz shell|window pane oyster
+shipworm|ship worm|teredo|teredo worm|shipworms
+toheroa|toheroa clam
+southern tuatua|tuatua
+chambered nautilus|chambered nautiluses|emperor nautilus
+rudists|rudist
+twist-necked turtle|twist-neck turtle
+wattle-necked softshell turtle|wattle-necked soft-shelled turtle
+brahminy river turtle|brahiminy river turtle
+madagascan big-headed turtle|madagascan big-headed side-necked turtle
+Rock pocketbook|black pocketbook|rockshell
+# ---- turtles and tortoises people say by a shorter name
+Giant tortoise|giant tortoises|giant turtle|giant land tortoise
+Softshell turtle|soft shell turtle|soft shelled turtle|softshell|soft-shell turtle|softshelled turtle|softshell turtles
+Mud turtle|mud turtles
+Musk turtle|musk turtles
+Snake-necked turtle|snake necked turtle|long necked turtle|long-necked turtle
+Side-necked turtle|sideneck turtle|side necked turtle|sideneck
+Archelon
+Stupendemys
+Proganochelys
+Meiolania|horned turtle
+Odontochelys
+Doedicurus
+Henodus
+Shellfish|shell fish|bivalve|bivalves|mollusc|mollusk|molluscs|mollusks
+# ---- snails of the sea
+Sea snail|sea snails|marine snail|saltwater snail
+Cone snail|cone shell|cone snails|geography cone|textile cone
+Murex|murex snail|rock snail|venus comb|venus comb murex|dye murex
+Moon snail|moon shell|necklace shell|shark eye
+Queen conch|pink conch
+Spider conch
+Horse conch|florida horse conch
+Fighting conch|florida fighting conch
+Crown conch
+Lightning whelk
+Knobbed whelk
+Channeled whelk
+Triton|triton's trumpet|tritons trumpet|giant triton|trumpet shell
+Helmet shell|helmet snail|king helmet|queen helmet|bonnet shell
+Scotch bonnet
+Junonia
+Tun shell|tun snail
+Harp shell|harp snail
+Olive shell|olive snail|lettered olive
+Auger shell|auger|auger snail
+Wentletrap|precious wentletrap|staircase shell
+Turban shell|turban snail|turbo snail
+Top shell|top snail|trochus|topshell
+Nerite|nerite snail|bleeding tooth
+Volute|volute snail|baler shell|bailer shell|melon shell
+Tulip snail|tulip shell|banded tulip
+Marginella|margin shell
+Nassa|nassa mud snail|mud snail|nassarius snail
+Oyster drill|drill snail
+Turritella|tower shell|turret shell|screw shell
+Worm snail|worm shell
+Violet snail|janthina|violet sea snail|purple sea snail
+Sea butterfly|pteropod|sea butterflies
+Slipper limpet|slipper shell|slipper snail|boat shell
+Keyhole limpet
+Sundial shell|sundial snail
+Bubble shell|bubble snail
+Carrier shell|carrier snail|xenophora
+Tusk shell|tooth shell|scaphopod|elephant tusk shell
+Flamingo tongue|flamingo tongue snail
+Scaly-foot snail|scaly foot snail|iron snail|volcano snail|scaly-foot gastropod
+# ---- snails of land, pond and fish tank
+Garden snail|common garden snail|brown garden snail|garden snails
+Land snail|land snails
+Roman snail|escargot|burgundy snail|edible snail|vineyard snail
+Giant African land snail|giant african snail|african land snail|giant land snail|giant snail|giant african land snails
+Grove snail|banded snail|brown-lipped snail|white-lipped snail
+Apple snail|golden apple snail
+Mystery snail
+Pond snail|great pond snail|water snail|freshwater snail
+Ramshorn snail|ram's horn snail|rams horn snail|ramshorn
+Trumpet snail|malaysian trumpet snail
+Assassin snail
+Rabbit snail
+Bladder snail
+Tree snail|florida tree snail|painted snail|cuban painted snail
+Amber snail
+# ---- crabs
+Blue crab|blue crabs|atlantic blue crab|blue swimmer crab|soft shell crab|softshell crab|soft-shell crab
+King crab|alaskan king crab|red king crab|alaska king crab|king crabs
+Snow crab|opilio|queen crab|tanner crab
+Dungeness crab|dungeness
+Stone crab|florida stone crab
+Fiddler crab|fiddler crabs
+Ghost crab|ghost crabs
+Spider crab|japanese spider crab|giant spider crab
+Coconut crab|robber crab
+Rock crab|jonah crab|red rock crab
+Mud crab|mangrove crab|mud crabs
+Shore crab|green crab|european green crab|common shore crab
+Brown crab|edible crab|cromer crab
+Velvet crab|velvet swimming crab
+Red crab|christmas island red crab|christmas island crab
+Sally Lightfoot crab|sally lightfoot
+Decorator crab
+Pea crab
+Box crab|shame-faced crab|calico crab
+Porcelain crab
+Land crab|blue land crab|halloween crab
+Mitten crab|chinese mitten crab|hairy crab
+Yeti crab
+Arrow crab
+Boxer crab|pom pom crab|pom-pom crab
+Mole crab|sand crab|pacific sand crab
+Flower crab
+Vampire crab
+Swimming crab
+Sponge crab
+# ---- lobsters, shrimps and the rest of the crustaceans
+Prawn|prawns|tiger prawn|king prawn|tiger shrimp|prawn shrimp
+Spiny lobster|rock lobster|spiny lobsters|caribbean spiny lobster|langouste
+Slipper lobster|moreton bay bug|bay bug|balmain bug
+Squat lobster
+Langoustine|norway lobster|dublin bay prawn|scampi|langostino
+Mantis shrimp|peacock mantis shrimp
+Pistol shrimp|snapping shrimp
+Cleaner shrimp
+Ghost shrimp|glass shrimp
+Goose barnacle|gooseneck barnacle|goose neck barnacle|percebes
+Acorn barnacle|acorn barnacles
+Whale barnacle
+Ostracod|seed shrimp|ostracods
+Tadpole shrimp|triops
+Clam shrimp
+Crustacean|crustaceans
+# ---- two-shelled molluscs the data missed
+Pearl oyster|akoya oyster|pearl oysters|black-lip pearl oyster
+Bay scallop|bay scallops
+King scallop|great scallop|sea scallop|atlantic sea scallop|coquille st jacques
+Calico scallop
+Lion's paw scallop|lions paw
+Manila clam|japanese littleneck
+Butter clam
+Pismo clam
+Coquina|coquina clam|bean clam|donax
+Piddock|angel wing|angelwing clam
+Jingle shell|saddle oyster
+Thorny oyster|spondylus|spiny oyster
+Horse mussel
+Date mussel
+Ribbed mussel
+Green-lipped mussel|green lipped mussel|new zealand mussel|greenshell mussel|green mussel
+Pipi
+Bluff oyster|dredge oyster
+Sydney rock oyster
+electric flame scallop|disco clam|electric clam|disco scallop
+Heart cockle
+File clam|flame scallop|rough file clam
+Tellin|sunrise tellin
+# ---- other shelled animals
+Argonaut|paper nautilus|argonaut octopus|paper nautiluses
+Lamp shell|brachiopod|lampshell|brachiopods|lingula
+Heart urchin|sea potato
+Spirula|ram's horn squid|rams horn squid
+Belemnite|belemnites
+Tortoise beetle|golden tortoise beetle
+Scarab|scarab beetle
+Stag beetle
+Rhinoceros beetle|rhino beetle
+Dung beetle
+June bug|june beetle|junebug
+Weevil|weevils
+Orthocone|orthoceras|nautiloid
+
+[drop]
+# Group headings and second copies of answers above (their names are added back as spellings under [add]), and
+# one mussel whose only data name is a word nobody means that way.
+Typical sea turtles
+Typical Tortoises
+Mata Mata
+Glyptodont
+Hawksbill Turtle
+Green Turtle
+Flatback Turtle
+Floreana giant tortoise|galapagos giant tortoise
+Twist-neck Turtle
+Wattle-necked Soft-shelled Turtle
+Brahiminy River Turtle
+Madagascan Big-headed Side-necked Turtle
+Queen
+
+[show]

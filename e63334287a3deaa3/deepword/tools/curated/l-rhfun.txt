@@ -1,0 +1,183 @@
+list: rhfun
+# Curated answers for the list "rhfun" (bank file l-rhfun.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   202 | Name a word that rhymes with FUN
+# Then: node tools/curate.js check rhfun
+# True rhymes for FUN are few: about twenty-five short words and the compounds of one, done, run, son, gun, bun
+# and ton. The hand list also takes six words with a weak last syllable (skeleton, cinnamon): they are ranked
+# here so they never score as deep finds, and no more of that kind are added.
+
+[said]
+# What people actually say, most said first: the short -un words and their -on and -one twins, then the
+# compounds.
+sun
+run
+one
+--- 3
+bun
+done
+gun
+won
+son
+ton
+none
+--- 10
+nun
+pun
+spun
+stun
+shun
+hon
+hun
+dun
+undone
+outrun
+rerun
+tonne
+outdone
+redone
+overdone
+stepson
+handgun
+honeybun
+overrun
+well done
+--- 30
+# Past here an answer scores 70.
+hot cross bun
+squirt gun
+water gun
+number one
+twenty one
+cinnamon bun
+hot dog bun
+hamburger bun
+skeleton
+cinnamon
+unison
+comparison
+tun
+bunn
+popgun
+underdone
+godson
+mastodon
+galleon
+machine gun
+nerf gun
+
+[lure]
+# The ones people reach for to look clever.
+everyone
+someone
+anyone
+no one
+homerun
+begun
+shotgun
+grandson
+
+[gem]
+# Real, findable, and fun to land on.
+megaton
+homespun
+hole in one
+midnight sun
+smoking gun
+outgun
+hit and run
+kiloton
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+no one|noone|no-one
+honeybun|honey bun
+hot cross bun|hotcross bun|hot cross buns
+# ---- one, done, won
+number one|no 1|number 1
+# numbers that end in one, as one answer
+twenty one|thirty one|forty one|fifty one|sixty one|seventy one|eighty one|ninety one|twentyone|21
+hole in one
+one by one
+well done|welldone
+hard won
+# ---- run
+dry run
+test run
+end run|endrun
+ski run
+hit and run
+# ---- sun, son
+midnight sun
+godson|god son
+# ---- gun
+water gun
+nerf gun
+bb gun
+glue gun
+nail gun
+staple gun
+spray gun
+stun gun
+ray gun|raygun
+cap gun
+top gun
+machine gun
+airgun|air gun
+blowgun|blow gun
+speargun|spear gun
+smoking gun
+son of a gun
+outgun
+# ---- bun
+cinnamon bun
+hamburger bun|burger bun
+hot dog bun|hotdog bun
+sticky bun
+man bun
+# ---- ton
+gigaton
+metric ton|metric tonne
+# ---- more one, run, gun, bun, sun, ton and done (added on resume)
+each one
+loved one
+little one
+all in one
+square one
+day one
+two in one
+fun run
+trial run
+chicken run
+milk run
+long run
+print run
+bull run
+on the run
+flare gun
+starting gun
+tommy gun
+pellet gun
+laser gun
+toy gun
+paintball gun
+hot glue gun
+big gun
+six gun|sixgun
+shogun
+chelsea bun
+currant bun
+bao bun
+setting sun
+rising sun
+short ton
+long ton
+half done
+all done
+handspun|hand spun
+
+[drop]
+
+[show]

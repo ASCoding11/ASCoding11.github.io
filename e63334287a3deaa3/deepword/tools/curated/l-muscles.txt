@@ -1,0 +1,389 @@
+list: muscles
+# Curated answers for the list "muscles" (bank file l-muscles.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   447 | Name a muscle in the human body
+# The data names most muscles "X muscle" and took only that spelling, so "palmaris longus" was refused and
+# "sartorius muscle" was a second answer beside the hand-written "sartorius". Fixed here: the repeats are dropped
+# and folded into the hand-written answer, and every other data muscle also takes its bare name. No bulk adds:
+# the data already has the anatomy atlas. Tendons (the Achilles) are not muscles and stay out.
+# Then: node tools/curate.js check muscles
+
+[said]
+# Most said first: the gym names, then the leg and back, then what a PE or biology class teaches.
+biceps
+triceps
+abs
+--- 3
+quads
+hamstrings
+calf
+glutes
+pecs
+heart
+deltoid
+--- 10
+lats
+traps
+obliques
+core
+forearm muscles
+back muscles
+hip flexors
+rotator cuff
+adductors
+rhomboids
+soleus
+gluteus medius
+pelvic floor
+eye muscles
+facial muscles
+erector spinae
+brachialis
+smooth muscle
+skeletal muscle
+abductors
+--- 30
+# Past here an answer scores 70: known to anyone who lifts or has had a physio appointment.
+gluteus minimus
+brachioradialis
+serratus anterior
+tibialis anterior
+intercostals
+rectus femoris
+vastus lateralis
+vastus medialis
+transverse abdominis
+pectoralis minor
+teres major
+teres minor
+infraspinatus
+supraspinatus
+subscapularis
+biceps femoris
+piriformis
+tensor fasciae latae
+levator scapulae
+quadratus lumborum
+semitendinosus
+semimembranosus
+psoas major
+gracilis
+peroneus
+
+[lure]
+# The trivia muscles: "strongest", "longest", "smallest", "the heart is one too", and the long neck one.
+tongue
+diaphragm
+sartorius
+jaw muscle
+stapedius
+sphincter
+neck muscle
+
+[gem]
+# Palmaris longus is the wrist muscle about one person in seven does not have. Arrector pili are the tiny muscles
+# that raise goosebumps. Buccinator is the cheek muscle of trumpet players, risorius pulls a grin, corrugator
+# supercilii knits the brows, the ciliary muscle focuses the eye, platysma is the sheet under the neck skin.
+palmaris longus
+arrector pili
+buccinator
+risorius
+ciliary muscle
+platysma
+zygomaticus
+corrugator supercilii
+
+[deep]
+
+[add]
+# ---- everyday names and the data's repeats, as spellings of the hand-written muscle
+calf|gastrocnemius muscle|calf muscles|gastroc|lower leg muscle|gastrocnemeus
+neck muscle|sternocleidomastoid muscle|sternomastoid|sternocleidomastoideus|neck muscles|scm|neck|sternocleidomastoid muscles|sternocleidomastoids
+sartorius|sartorius muscle|tailors muscle|tailor muscle|sartorious
+piriformis|piriformis muscle|pyriformis|piriformus|periformis
+soleus|soleus muscle|soleus calf muscle|solius
+serratus anterior|serratus anterior muscle|boxers muscle|serratus muscle|serratus anterior muscles
+erector spinae|erector spinae muscles|erectors|spinal erector|erector spinae muscle|erector muscles|erector spinea
+tibialis anterior|tibialis anterior muscle|shin muscles|tibialis|anterior tibialis
+jaw muscle|masseter muscle|jaw muscles|chewing muscle|jaw|masseters|massater
+infraspinatus|infraspinatus muscle|infraspinatous
+levator scapulae|levator scapulae muscle|levator scapula|shoulder blade lifter
+biceps femoris|biceps femoris muscle
+gracilis|gracilis muscle|gracillis
+subscapularis|subscapularis muscle
+coracobrachialis|coracobrachialis muscle
+plantaris|plantaris muscle
+digastric|digastric muscle|digastricus
+temporalis|temporalis muscle|temporal muscle|temple muscle
+platysma|platysma muscle|neck skin muscle|platisma
+popliteus|popliteus muscle
+scalenes|scalene muscles|scalene|anterior scalene muscle|scalenus anterior|middle scalene|scalenus medius|scalenus medius muscle|posterior scalene|scalenus posterior|posterior scalene muscle|musculus scalenus minimus|anterior scalene|scalenus
+pectineus|pectineus muscle
+orbicularis oculi|orbicularis oculi muscle|blinking muscle|eyelid closing muscle|winking muscle
+semimembranosus|semimembranosus muscle|semimembranosis
+iliacus|iliacus muscle|illiacus
+stapedius|stapedius muscle|smallest muscle|stapedius ear muscle
+flexor carpi radialis|flexor carpi radialis muscle
+zygomaticus|zygomaticus major muscle|zygomatic muscle|zygomaticus muscle|smiling muscle|zygomatic major
+supinator|supinator muscle|supinator of the forearm
+pronator teres|pronator teres muscle
+semitendinosus|semitendinosus muscle|semitendinosis
+orbicularis oris|orbicularis oris muscle|kissing muscle|lip muscle|lip muscles|mouth muscle
+extensor digitorum|extensor digitorum muscle|extensor digitorum muscle of hand|extensor digitorum communis|finger extensors|finger extensor
+splenius capitis|splenius capitis muscle
+multifidus|multifidus muscle|multifidi|multifidus muscles
+tongue|tongue muscle|muscles of tongue|muscle of tongue|tongue muscles|tounge
+biceps|biceps brachii|biceps muscle|bicep muscle|biceps brachii muscle|bisep|bicepts
+triceps|tricep muscle|triceps muscle|tricepts
+heart|myocardium|cardiac striated muscle|cardiac muscle tissue|heart muscle|the heart
+abs|stomach muscles|ab muscles|abdominal|lower abs|upper abs|stomach muscle|abdominis|tummy muscles
+quads|quadricep|thigh muscle|thigh muscles|quadraceps|quadriceps femoris|front of the thigh
+hamstrings|hamstring muscle|hamstring muscles|hammies|hamstrang
+glutes|gluteal muscles|gluteals|glute muscles|gluteal|buttocks|butt|bum|gluts|glutious maximus|gluteous maximus
+pecs|pectoral muscles|pectoralis|chest|chest muscle|pec major|pectoral muscle|pecks
+deltoid|shoulder muscles|shoulders|shoulder|anterior deltoid|rear delts|delt|posterior deltoid|lateral deltoid|deltiod
+diaphragm|diaphragme|breathing muscle|diaphgram
+lats|latissimus|lattisimus dorsi|latisimus dorsi|lat muscle|lat muscles|wing muscles
+traps|trapezoid|trapezoids|trapezius muscles|trapezious|trap muscle
+obliques|side abs|external oblique|internal oblique|external oblique muscle|internal oblique muscle|abdominal external oblique muscle|external abdominal oblique muscle|abdominal internal oblique muscle|internal abdominal oblique muscle|oblique muscles|abdominal obliques|obliques muscles
+rotator cuff|rotator cuff muscles|rotator cuffs|rotary cuff|rotator cup
+hip flexors|hip flexor muscles|iliopsoas muscle|psoas muscle|hip muscles
+forearm muscles|wrist flexors|forearm flexors|forearm extensors|wrist extensors|forearm muscle
+core|core muscle|the core
+back muscles|back|lower back muscles|upper back|back muscle|upper back muscles
+adductors|groin muscle|groin muscles|inner thigh muscles|hip adductors|adductor muscles|thigh adductors
+abductors|hip abductors|outer thigh|abductor muscles|abductor muscle
+intercostals|external intercostal muscles|internal intercostal muscles|set of internal intercostal muscles|innermost intercostal muscle|external intercostals|internal intercostals|rib muscles|intercostal|muscles between the ribs|intercostal muscle
+smooth muscle|smooth muscles|involuntary muscle|involuntary muscles|visceral muscle
+skeletal muscle|striated muscle tissue|striated muscle|voluntary muscle|skeletal muscles|voluntary muscles
+pelvic floor|pelvic floor muscles|pelvic muscles|pelvic floor muscle
+sphincter|sphincters|sphincter muscles|sphinkter
+eye muscles|extraocular muscles|oculomotor muscles|extrinsic muscle of eye|extra ocular muscle|extraocular|extraocular muscle|muscles of the eye
+facial muscles|face muscle|muscles of the face|facial muscle|muscles of facial expression
+rhomboids|rhomboid muscles|rhomboid muscle|rhomboideus
+gluteus medius|glute medius|glute med
+gluteus minimus|glute minimus|glute min
+brachialis|brachialus
+brachioradialis|brachioradialus|brachio radialis
+transverse abdominis|transverse abdominal muscle|transversus abdominis muscle|transversalis muscle|transverse abdominal|tva|transverse abs|transverse abdominus
+peroneus|peroneals|peroneal muscles|fibularis muscles|peroneal|fibularis longus and brevis
+pterygoid|pterygoids|pterygoid muscle|pterygoid muscles
+frontalis|forehead muscle|frontalis muscle|frontal belly
+occipitalis|occipitalis muscle|occipital belly
+buccinator|cheek muscle|trumpeter muscle|trumpeters muscle|buccinater
+risorius|laughing muscle|grinning muscle
+mentalis|chin muscle|pouting muscle
+tensor fasciae latae|tensor fascia latae|tensor fasciae lata
+quadratus lumborum|ql|quadratus lumborum ql
+supraspinatus|supraspinatous
+rectus femoris|rectus femoris muscle
+vastus lateralis|vastus lateralis muscle|outer quad
+vastus medialis|vastus medialis muscle|vmo|teardrop muscle|vastus medialis oblique
+pectoralis minor|pec minor
+teres major|teres
+flexor digitorum|finger flexors|finger flexor
+# ---- everyday names for data muscles
+Palmaris longus muscle|palmaris longus|palmaris|palmaris longus tendon muscle
+Corrugator supercilii muscle|corrugator supercilii|corrugator|frown muscle|frowning muscle
+Ciliary muscle|ciliary|ciliary body muscle|eye focusing muscle
+Levator palpebrae superioris muscle|levator palpebrae superioris|eyelid muscle|levator palpebrae|eyelid lifter
+Nasalis muscle|nasalis|nasal muscle|nose muscle
+Psoas major muscle|psoas major
+Muscles of mastication|mastication muscles|masticatory muscle
+Lumbricals of the hand|lumbricals|lumbrical|lumbrical muscles
+Dorsal interossei of the hand|dorsal interossei|interossei|interosseous muscles
+Musculus uvulae|uvula muscle|muscle of the uvula
+Auricular muscles|ear muscles|ear wiggling muscles|ear muscle
+Vocal muscle|vocalis|vocalis muscle
+Occipitofrontalis muscle|scalp muscle|epicranius
+Levator labii superioris alaeque nasi muscle|snarl muscle|elvis muscle
+Procerus muscle|nose wrinkling muscle
+Iris sphincter muscle|pupil muscle|pupillary sphincter
+Tensor tympani muscle|eardrum muscle
+Levator ani|levator ani muscles
+lower esophageal sphincter|esophageal sphincter
+# ---- the data's own "X muscle" answers under their bare names
+Tibialis posterior muscle|tibialis posterior
+Flexor hallucis longus muscle|flexor hallucis longus
+Lateral pterygoid muscle|lateral pterygoid
+Rhomboid major muscle|rhomboid major
+Medial pterygoid muscle|medial pterygoid
+Omohyoid muscle|omohyoid
+Extensor hallucis longus muscle|extensor hallucis longus
+Flexor digitorum profundus muscle|flexor digitorum profundus
+Adductor longus muscle|adductor longus
+Extensor digitorum longus muscle|extensor digitorum longus
+Subclavius muscle|subclavius
+Serratus posterior inferior muscle|serratus posterior inferior
+Quadratus femoris muscle|quadratus femoris
+Internal obturator muscle|internal obturator
+Extensor carpi ulnaris muscle|extensor carpi ulnaris
+Flexor carpi ulnaris muscle|flexor carpi ulnaris
+Mylohyoid muscle|mylohyoid
+Flexor digitorum superficialis muscle|flexor digitorum superficialis
+Adductor pollicis muscle|adductor pollicis
+Occipitofrontalis muscle|occipitofrontalis
+Abductor pollicis brevis muscle|abductor pollicis brevis
+Abductor pollicis longus muscle|abductor pollicis longus
+Pyramidalis muscle|pyramidalis
+Extensor pollicis longus muscle|extensor pollicis longus
+Flexor digitorum longus muscle|flexor digitorum longus
+Flexor pollicis longus muscle|flexor pollicis longus
+Cricothyroid muscle|cricothyroid
+Superior oblique muscle|superior oblique
+Opponens pollicis muscle|opponens pollicis
+Iris sphincter muscle|iris sphincter
+Abductor hallucis muscle|abductor hallucis
+Extensor carpi radialis longus muscle|extensor carpi radialis longus
+Tensor veli palatini muscle|tensor veli palatini
+External obturator muscle|external obturator
+Levator labii superioris alaeque nasi muscle|levator labii superioris alaeque nasi
+Sternohyoid muscle|sternohyoid
+Stylohyoid muscle|stylohyoid
+Adductor brevis muscle|adductor brevis
+Iris dilator muscle|iris dilator
+Pronator quadratus muscle|pronator quadratus
+Procerus muscle|procerus
+Geniohyoid muscle|geniohyoid
+Longus colli muscle|longus colli
+Extensor digiti minimi muscle|extensor digiti minimi
+Inferior gemellus muscle|inferior gemellus
+Psoas minor muscle|psoas minor
+Serratus posterior superior muscle|serratus posterior superior
+Inferior oblique muscle|inferior oblique
+Depressor supercilii muscle|depressor supercilii
+Quadratus plantae muscle|quadratus plantae
+Superior gemellus muscle|superior gemellus
+Rectus capitis posterior major muscle|rectus capitis posterior major
+Lateral rectus muscle|lateral rectus
+Depressor anguli oris muscle|depressor anguli oris
+Coccygeus muscle|coccygeus
+Extensor pollicis brevis muscle|extensor pollicis brevis
+Thyrohyoid muscle|thyrohyoid
+Extensor indicis muscle|extensor indicis
+Splenius cervicis muscle|splenius cervicis
+Levatores costarum muscles|levatores costarum
+Thyroarytenoid muscle|thyroarytenoid
+Obliquus capitis inferior muscle|obliquus capitis inferior
+Superior pharyngeal constrictor muscle|superior pharyngeal constrictor
+Lateral cricoarytenoid muscle|lateral cricoarytenoid
+Rectus capitis anterior muscle|rectus capitis anterior
+Posterior cricoarytenoid muscle|posterior cricoarytenoid
+Salpingopharyngeus muscle|salpingopharyngeus
+Adductor hallucis muscle|adductor hallucis
+Rotatores muscles|rotatores
+Obliquus capitis superior muscle|obliquus capitis superior
+Flexor hallucis brevis muscle|flexor hallucis brevis
+Rectus capitis posterior minor muscle|rectus capitis posterior minor
+Zygomaticus minor muscle|zygomaticus minor
+Extensor digitorum brevis muscle|extensor digitorum brevis
+Depressor septi nasi muscle|depressor septi nasi
+Plantar interossei muscles|plantar interossei
+Palmar interossei muscles|palmar interossei
+Extensor hallucis brevis muscle|extensor hallucis brevis
+Subcostalis muscle|subcostalis
+Posterior auricular muscle|posterior auricular
+Stylopharyngeus muscle|stylopharyngeus
+Interspinales muscles|interspinales
+Sternothyroid muscle|sternothyroid
+Superior auricular muscle|superior auricular
+Anterior auricular muscle|anterior auricular
+Semispinalis muscles|semispinalis
+Articularis genus muscle|articularis genus
+Medial rectus muscle|medial rectus
+Palmaris brevis muscle|palmaris brevis
+Longus capitis muscle|longus capitis
+Articularis cubiti muscle|articularis cubiti
+Adductor minimus muscle|adductor minimus
+Superior rectus muscle|superior rectus
+Transversus thoracis muscle|transversus thoracis
+Flexor digitorum brevis muscle|flexor digitorum brevis
+Inferior rectus muscle|inferior rectus
+Depressor labii inferioris muscle|depressor labii inferioris
+Orbitalis muscle|orbitalis
+spinalis capitis muscle|spinalis capitis
+iliocostalis lumborum muscle|iliocostalis lumborum
+Rectus capitis lateralis muscle|rectus capitis lateralis
+# ---- muscles the list was missing
+# The tiny smooth muscle at the root of each hair: it pulls the hair upright and makes goosebumps.
+Arrector pili|arrector pili muscle|arrector pili muscles|goosebump muscles|goosebump muscle|goosebumps muscle|hair muscles|arrectores pilorum|erector pili|hair erector muscles
+# The muscle wall of the bladder.
+Detrusor|detrusor muscle|bladder muscle
+# The pad of muscle at the base of the thumb.
+Thenar muscles|thenar|thenar eminence|thumb muscle|thumb muscles|thumb pad muscles
+
+[drop]
+# The same muscle the hand-written list already has, under its "X muscle" name (now a spelling, see [add]).
+gastrocnemius muscle
+sternocleidomastoid muscle
+sartorius muscle
+piriformis muscle
+soleus muscle
+serratus anterior muscle
+erector spinae muscles
+tibialis anterior muscle
+masseter muscle
+infraspinatus muscle
+levator scapulae muscle
+biceps femoris muscle
+gracilis muscle
+subscapularis muscle
+coracobrachialis muscle
+plantaris muscle
+digastric muscle
+temporalis muscle
+platysma muscle
+popliteus muscle
+scalene muscles
+pectineus muscle
+orbicularis oculi muscle
+semimembranosus muscle
+iliacus muscle
+stapedius muscle
+flexor carpi radialis muscle
+zygomaticus major muscle
+supinator muscle
+pronator teres muscle
+semitendinosus muscle
+orbicularis oris muscle
+extensor digitorum muscle
+splenius capitis muscle
+multifidus muscle
+tongue muscle
+abdominal external oblique muscle
+abdominal internal oblique muscle
+transverse abdominal muscle
+extraocular muscles
+myocardium
+striated muscle tissue
+nasal muscle
+external intercostal muscles
+internal intercostal muscles
+innermost intercostal muscle
+anterior scalene muscle
+middle scalene
+posterior scalene
+musculus scalenus minimus
+# The heart's wiring, a tendon join at the knee, a skin muscle other mammals have: none is a muscle of ours.
+sinoatrial node
+cardiac conduction system
+purkinje fibers
+bundle of his
+atrioventricular node
+pes anserinus
+panniculus carnosus
+# Too loose to be an answer.
+lower limb muscles
+# Kept off a school site.
+ischiocavernosus muscle
+bulbospongiosus muscle
+external sphincter muscle of female urethra
+external sphincter muscle of male urethra
+deep transverse perineal muscle
+superficial transverse perineal muscle
+sphincter ani internus muscle
+
+[show]
+calf|Calf (gastrocnemius)
+jaw muscle|Jaw muscle (masseter)
+neck muscle|Neck muscle (sternocleidomastoid)

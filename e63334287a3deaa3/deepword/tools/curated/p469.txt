@@ -1,0 +1,70 @@
+list: ~469
+# Curated answers for the list "~469" (bank file p469.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   469 | Name a number in the Fibonacci sequence (below a million)
+# A closed set: the 30 different Fibonacci numbers below a million, 0 to 832,040 (worked out again by adding; the
+# next one is 1,346,269). Nothing to add but spellings: the numbers written with a thousands comma or a space
+# ("1,597" reads as "1 597"), and in words.
+# Then: node tools/curate.js check ~469
+
+[said]
+# Most said first: the start of the sequence, in roughly the order people recite it.
+1
+2
+3
+--- 3
+5
+8
+13
+21
+34
+55
+89
+--- 10
+233
+377
+610
+987
+
+[lure]
+# The two "clever" picks: the zero the sequence starts from, and 144, the twelfth one that is also 12 x 12.
+0
+144
+
+[gem]
+# Real depth: you have to keep adding to reach these. 1,597 is the first with four digits, 6,765 is the twentieth,
+# 28,657 and 514,229 are both prime, and 832,040 is the last one below a million.
+1597
+6765
+28657
+514229
+832040
+
+[deep]
+# Not named above, so they score 90: 2584, 4181, 10946, 17711, 46368, 75025, 121393, 196418, 317811 (weight 1 or 2).
+
+[add]
+# ---- spellings only
+144|one hundred forty four|one hundred and forty four
+233|two hundred thirty three|two hundred and thirty three
+377|three hundred seventy seven|three hundred and seventy seven
+610|six hundred ten|six hundred and ten
+987|nine hundred eighty seven|nine hundred and eighty seven
+1597|1 597|one thousand five hundred ninety seven|one thousand five hundred and ninety seven
+2584|2 584|two thousand five hundred eighty four|two thousand five hundred and eighty four
+4181|4 181|four thousand one hundred eighty one|four thousand one hundred and eighty one
+6765|6 765|six thousand seven hundred sixty five|six thousand seven hundred and sixty five
+10946|10 946|ten thousand nine hundred forty six|ten thousand nine hundred and forty six
+17711|17 711|seventeen thousand seven hundred eleven|seventeen thousand seven hundred and eleven
+28657|28 657|twenty eight thousand six hundred fifty seven|twenty eight thousand six hundred and fifty seven
+46368|46 368|forty six thousand three hundred sixty eight|forty six thousand three hundred and sixty eight
+75025|75 025|seventy five thousand twenty five|seventy five thousand and twenty five
+121393|121 393|one hundred twenty one thousand three hundred ninety three|one hundred and twenty one thousand three hundred and ninety three
+196418|196 418|one hundred ninety six thousand four hundred eighteen|one hundred and ninety six thousand four hundred and eighteen
+317811|317 811|three hundred seventeen thousand eight hundred eleven|three hundred and seventeen thousand eight hundred and eleven
+514229|514 229|five hundred fourteen thousand two hundred twenty nine|five hundred and fourteen thousand two hundred and twenty nine
+832040|832 040|eight hundred thirty two thousand forty|eight hundred and thirty two thousand and forty
+
+[drop]
+
+[show]

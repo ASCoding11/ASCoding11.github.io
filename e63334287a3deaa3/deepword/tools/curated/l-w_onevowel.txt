@@ -1,0 +1,75 @@
+list: w_onevowel
+# Curated answers for the list "w_onevowel" (bank file l-w_onevowel.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   713 | Name a word of seven letters or more with only one vowel
+# One answer per line, in any spelling the list accepts (node tools/curate.js show w_onevowel prints them).
+# The list is worked out by rule from the word list (seven letters or more, one vowel, no Y), so it is complete:
+# this file ranks it and names lures and gems.
+# Then: node tools/curate.js check w_onevowel
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+strength
+stretch
+scratch
+--- 3
+strengths
+twelfth
+lengths
+knights
+flights
+strings
+springs
+--- 10
+scripts
+strands
+sprints
+splints
+shrimps
+shrinks
+thrills
+scrolls
+thrusts
+prompts
+growths
+plights
+blights
+frights
+strolls
+sprawls
+scrawls
+thwarts
+thirsts
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+schmaltz
+borscht
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+sculpts
+scrunch
+splotch
+plinths
+warmths
+throngs
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# ---- a common word the list missed (seven letters or more, one vowel)
+schnaps|schnapps
+# the plural the word list left out
+twelfth|twelfths
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

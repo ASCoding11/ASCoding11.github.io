@@ -1,0 +1,273 @@
+list: consoles
+# Curated answers for the list "consoles" (bank file l-consoles.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   582 | Name a video game console or handheld
+#   583 | Name a games console with a number in its name   (filter [0-9])
+# Checked December 2026. Nothing newer than these is on sale: the Switch 2 (June 2025), the ROG Xbox Ally (October
+# 2025), Valve's Steam Machine (June 2026) and its Steam Frame headset (September 2026). There is no PlayStation 6
+# and no new Xbox yet (both are talked about for 2027 or later), so neither is an answer.
+# The data brought hundreds of obscure machines, and with them page titles that are not a machine at all ("Game
+# Boy family", "Handheld game console") and second copies of consoles the list already had: dropped or folded below.
+# Then: node tools/curate.js check consoles
+
+[said]
+# What people say first is the brand: a bare "Xbox" or "PlayStation" lands on the first console of that name.
+nintendo switch
+playstation 5
+xbox
+--- 3
+playstation
+wii
+playstation 4
+xbox series x
+nintendo switch 2
+xbox one
+xbox 360
+--- 10
+nintendo ds
+game boy
+nintendo 64
+gamecube
+playstation 2
+playstation 3
+nintendo 3ds
+wii u
+psp
+steam deck
+super nintendo
+nes
+game boy advance
+xbox series s
+sega genesis
+atari 2600
+gaming pc
+meta quest
+ps vita
+switch lite
+--- 30
+# Past here an answer scores 70: machines most players know, but few name first.
+sega dreamcast
+game boy color
+dsi
+sega saturn
+switch oled
+arcade machine
+game gear
+2ds
+sega master system
+playstation vr
+ps5 pro
+ps4 pro
+xbox one x
+xbox one s
+new nintendo 3ds
+nintendo 3ds xl
+nintendo ds lite
+game boy advance sp
+playstation portal
+rog ally
+famicom
+commodore 64
+neo geo
+steam machine
+game boy pocket
+super famicom
+sega cd
+atari 5200
+atari 7800
+legion go
+
+[lure]
+# The trivia answers everybody has ready: Nintendo's red headache machine, the first console ever, Pong, the
+# famous flops and the phone that wanted to be a Game Boy.
+virtual boy
+magnavox odyssey
+pong console
+google stadia
+ouya
+n-gage
+atari jaguar
+game and watch
+
+[gem]
+# The Philips machine with the Zelda games Nintendo would rather forget, Apple's one games console, the first
+# console to take cartridges, the one with its own vector screen, the handheld whose makers ended up in court,
+# Tiger's touch-screen handheld from 1997, Bandai's answer to the Game Boy and the smallest cartridge console
+# Nintendo ever sold.
+philips cd-i
+apple pippin
+fairchild channel f
+vectrex
+gizmondo
+tiger game.com
+wonderswan
+pokemon mini
+
+[deep]
+
+[add]
+# ---- 2025 and 2026 hardware the list lacked
+Steam Machine|valve steam machine|steam box|steambox|gabecube
+Steam Frame|valve steam frame
+ROG Xbox Ally|xbox ally|xbox ally x|rog xbox ally x|asus rog xbox ally|xbox handheld
+PlayStation VR2|psvr2|ps vr2|psvr 2|playstation vr 2
+# ---- other real machines the list lacked
+Valve Index|index vr
+HTC Vive|vive
+Miyoo Mini|miyoo mini plus|miyoo
+ModRetro Chromatic|chromatic
+Analogue Duo
+Atari 400 Mini|the400 mini
+GP32|gamepark 32|game park 32
+GP2X|gp2x wiz|gp2x f100
+OnLive|onlive game system
+# ---- second copies of consoles the list has, folded in (each is dropped below)
+ps5 pro|playstation 5 pro|sony ps5 pro|sony playstation 5 pro|ps 5 pro
+ps4 pro|playstation 4 pro|sony ps4 pro|sony playstation 4 pro|ps 4 pro
+leapster|leapfrog leapster|leapster explorer
+sega master system|sega master system ii
+apple pippin|pippin|apple bandai pippin|bandai pippin
+sega sg-1000|sg 1000|sg1000|sg 1000 ii
+xbox 360|xbox 360 s|360|x360|xbox360|xbox 360 slim|xbox 360 e|xbox 360 elite|x box 360
+playstation 4|playstation 4 slim|ps4 slim|playstation four
+playstation 3|playstation 3 slim|playstation 3 super slim|ps3 slim|ps3 super slim|ps 3|playstation three
+playstation 2|playstation 2 slim|ps2 slim|ps 2|playstation two
+playstation 5|playstation 5 digital edition|ps5 digital|ps5 slim|playstation 5 slim|playstation five
+psp|psp 3000|psp 2000|psp 1000|psp street|playstation portable e1000
+nes|new style nes|nes top loader|original nintendo|regular nintendo|nintendo nes
+super nintendo|new style super nes|snes jr|super nintendo entertainment
+wii|wii mini
+odyssey 2|videopac|magnavox odyssey 2|philips videopac|odyssey2|philips odyssey 2
+n-gage|n gage qd|nokia n gage|nokia ngage
+wonderswan|wonderswan color|swancrystal|wonder swan|bandai wonderswan
+new nintendo 3ds|new nintendo 3ds xl|new 3ds xl
+super game boy|super game boy 2
+evercade|evercade vs|evercade exp
+gpd win|gpd win 2|gpd win max|gpd win 4
+onexplayer|onexplayer 2
+dingoo|dingoo a330
+pong console|home pong|atari pong|atari home pong|sears tele games
+# ---- the short names people really type
+nintendo switch|ns|nsw|og switch|original switch|switch 1|nintendo switch 1
+nintendo switch 2|ns2|nsw2|switch two|nintendo switch two
+switch oled|oled switch|nintendo switch oled model
+xbox|og xbox|xbox original|xbox classic|first xbox
+xbox one|xbox 1|xb1|xbo|xbox one original
+playstation|playstation one|ps x|play station|playstation original
+ps vita|ps vita slim|playstation vita slim|vita slim
+gamecube|gc|nintendo game cube
+nintendo 64|nintendo sixty four
+game boy|original game boy|dmg|gb|game boy original
+game boy color|color game boy|gameboy colour
+game boy advance|game boy advanced|gameboy advanced
+game boy advance sp|gameboy advance sp|gameboy sp|game boy sp
+game boy micro|gameboy micro
+nintendo ds|nds|ds phat|original ds
+nintendo ds lite|dsl|nintendo dslite
+dsi|dsi xl|nintendo dsi xl
+nintendo 3ds|3 ds|nintendo 3 ds|old 3ds
+nintendo 3ds xl|3dsxl
+2ds|2 ds
+new nintendo 2ds xl|2ds xl|new 2dsxl
+sega genesis|sega
+sega dreamcast|dc|dream cast
+32x|32 x
+atari 2600|2600|atari 2600 plus
+atari 5200|5200
+atari 7800|7800|atari 7800 plus
+atari jaguar|jaguar cd|atari jaguar cd
+neo geo|neogeo|snk neo geo
+neo geo pocket|ngp|ngpc|neogeo pocket
+turbografx-16|tg16|tg 16|turbo grafx 16|turbo grafx
+colecovision|coleco|coleco vision
+intellivision|intelivision|mattel intellivision
+commodore 64|commodore|c 64
+amiga|commodore amiga|amiga 500
+zx spectrum|speccy|sinclair zx spectrum|sinclair spectrum
+steam deck|steamdeck|steam deck oled|valve steam deck|deck
+meta quest|meta quest 2|meta quest 3|quest|oculus quest 2|quest 3s|meta quest 3s|meta quest pro
+gaming pc|desktop|gaming computer|gaming laptop|desktop pc
+rog ally|rog ally x|asus rog ally x|asus ally
+legion go|lenovo legion go|legion go s|legion go 2
+msi claw a1m|msi claw|claw|msi claw 8 ai
+ayn odin|odin|odin 2|ayn odin 2
+retroid pocket 2|retroid pocket|retroid|retroid pocket 5
+anbernic rg351|anbernic|rg351|rg35xx|anbernic rg35xx
+nvidia shield|shield tv|nvidia shield tv
+luna|amazon luna
+playstation tv|vita tv
+playstation classic|ps1 mini|playstation mini
+philips cd-i|philips cdi
+3do|3do console|panasonic 3do
+arcade machine|arcade game|arcade machines
+atari flashback 2|atari flashback|flashback
+atari video pinball|video pinball console
+
+[drop]
+# Page titles that are a kind of machine or a whole family, not a machine.
+Handheld game console
+home video game console
+Game Boy family
+Handheld electronic game
+Dedicated console
+Microconsole
+Nintendo DS family
+Fantasy video game console
+Home video game console generations
+Nintendo 3DS family
+Game Boy Advance family
+PlayStation 2 models
+Hybrid video game console
+Odyssey series
+Coleco Telstar series
+Famiclone
+# A tape recorder for the Famicom, not a console.
+Famicom Data Recorder
+# Spellings that would let a bare description in.
+TV Tennis Electrotennis|video game console
+TV Tennis Electrotennis|first japanese video game console
+# The Odyssey 2 is a different console from the first Magnavox Odyssey, and "Xbox 1" is what people call the
+# Xbox One (both moved under [add]).
+magnavox odyssey|magnavox odyssey 2
+magnavox odyssey|philips odyssey 2
+magnavox odyssey|odyssey videopac
+xbox|xbox 1
+# Second copies, folded into the console they are (see [add]).
+PlayStation 5 Pro
+PlayStation 4 Pro
+LeapFrog Leapster
+Leapster Explorer
+Sega Master System II
+Pippin
+Apple Bandai Pippin
+SG-1000
+SG-1000 II
+Xbox 360 s
+PlayStation 4 Slim
+PlayStation 3 Slim
+PlayStation 3 Super Slim
+PlayStation 2 Slim
+PlayStation 5 Digital Edition
+PSP 3000
+PlayStation Portable E1000
+New-Style NES
+New-Style Super NES
+Wii Mini
+Videopac
+N-Gage QD
+WonderSwan Color
+SwanCrystal
+New Nintendo 3DS XL
+Super Game Boy 2
+Evercade VS
+Evercade EXP
+GPD Win 2
+GPD Win Max
+GPD Win 4
+OneXPlayer 2
+Dingoo A330
+Atari Home Pong series
+
+[show]
+video pinball series|Atari Video Pinball
+apf tv fun series|APF TV Fun

@@ -1,0 +1,105 @@
+list: ab_presidents
+# Curated answers for the list "ab_presidents" (bank file l-ab_presidents.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   844 | Name a US president
+# A closed set, checked December 2026: 45 people have been president (Cleveland and Trump each served two separate
+# terms, so the count of presidencies is 47; Trump is the sitting president). The list keeps one answer per surname,
+# so the two Adamses, Harrisons, Johnsons, Roosevelts and Bushes share an answer: 40 answers cover all 45 men.
+# Nothing to add but spellings: full names, initials, nicknames and the usual misspellings.
+# Then: node tools/curate.js check ab_presidents
+
+[said]
+# Most said first: the sitting president and the two on everyone's money, then the modern ones, then the founders.
+trump
+washington
+lincoln
+--- 3
+obama
+biden
+roosevelt
+kennedy
+jefferson
+bush
+clinton
+--- 10
+reagan
+nixon
+adams
+jackson
+carter
+eisenhower
+madison
+grant
+truman
+johnson
+monroe
+wilson
+ford
+hoover
+taft
+cleveland
+polk
+mckinley
+van buren
+harrison
+--- 30
+# Past here an answer scores 70: names most people have heard but few say.
+garfield
+coolidge
+
+[lure]
+
+[gem]
+# The forgotten run before and after the Civil War: real presidents almost nobody can name.
+fillmore
+pierce
+arthur
+
+[deep]
+
+[add]
+# ---- every common way of naming each president, oldest first
+washington|g washington|president washington|general washington|george washinton|washinton|president george washington|george washingtion|washingtion|geo washington
+adams|president adams|president john adams|john adams sr|jq adams|jqa|quincy adams|john quincy|president john quincy adams|john q adams jr|adams john|john addams|j q a|john adams jr
+jefferson|tom jefferson|president thomas jefferson|thomas jeffersen|jeffersen|jefferson thomas|thomas jeferson|jeferson|th jefferson
+madison|j madison|madison james|james maddison|maddison|jemmy madison
+monroe|president james monroe|monroe james|james munroe|munroe|james monro
+jackson|president jackson|president andrew jackson|andy jackson|jackson andrew|andrew jakson|general jackson
+van buren|vanburen|van beuren|martin vanburen|van burren|martin van burren|van buran|martin van buran|martin buren|m v buren
+harrison|william harrison|ben harrison|tippecanoe|president william henry harrison|president benjamin harrison|w harrison|benjamin harison|william henry harison|harison|bill harrison|wh harrison|whh|general harrison
+tyler|president john tyler|tyler john|john tiler
+polk|president james k polk|james k polk jr|polk james|young hickory|james pollk|j knox polk
+taylor|zach taylor|zachary tailor|general taylor|taylor zachary|zackary taylor|zachery taylor|zack taylor
+fillmore|filmore|millard filmore|president millard fillmore|fillmore millard|milard fillmore|millard fillmoore|fillmoore|millard philmore
+pierce|president franklin pierce|pierce franklin|frank pierce|franklin peirce|peirce|franklin pearce
+buchanan|buchannan|james buchannan|president james buchanan|buchanan james|buchanon|james buchanon|buchanen
+lincoln|abe lincoln|honest abe|abe|abraham lincon|lincon|abraham linkin|president abraham lincoln|abraham lincolin|lincolin|lincoln abraham|abe lincon|great emancipator|rail splitter|a lincoln|abraham lincoln jr|abraham lincol|lincol|linclon|abraham linclon
+johnson|a johnson|l johnson|lyndon b johnson jr|johnson lyndon|johnson andrew|lyndon johnston|andrew johnston|johnston|lbj johnson|lyndon b|l b j|lyndon
+grant|president ulysses s grant|ulysses s grant jr|grant ulysses|ulyses grant|ulyses s grant|ullyses grant|ulysses|u grant|unconditional surrender grant|ulysess grant|ulysses s
+hayes|president rutherford b hayes|hayes rutherford|rutherford hays|hays|rutherford b hays|rutherford|r hayes
+garfield|james garfield|james abram garfield|president james garfield|president james a garfield|garfield james|james garfeild|garfeild|jim garfield
+arthur|president chester a arthur|chester alan arthur|chet arthur|arthur chester|chester author|chester a author|chester|chester allan arthur
+cleveland|president grover cleveland|cleveland grover|grover|grover cleavland|cleavland|grover clevland|clevland|g cleveland
+mckinley|mc kinley|william mc kinley|mckinnley|william mckinnley|mckinly|william mckinly|bill mckinley|mckinley william|mackinley|william mackinley
+roosevelt|franklin roosevelt|teddy|theodore|tr|ted roosevelt|rosevelt|teddy rosevelt|franklin rosevelt|theodore rosevelt|roosevelt theodore|roosevelt franklin|president theodore roosevelt|president franklin roosevelt|president franklin d roosevelt|franklin d|rosavelt|roosavelt|teddy roosavelt|roosevelt jr|f roosevelt|fd roosevelt|franklin delano|rough rider|theodore teddy roosevelt|theodor roosevelt|rooselvelt|roosvelt|teddy roosvelt|franklin roosvelt|f d roosevelt|fdr roosevelt|teddy r
+taft|president william howard taft|william howard|taft william|bill taft|will taft|william tafft|tafft|willam taft
+wilson|w wilson|president woodrow wilson|wilson woodrow|woodrow|woodrow willson|willson|woodrow wilsen
+harding|president warren g harding|harding warren|warren|waren harding|warren g|warren hardin|hardin
+coolidge|cal coolidge|coolige|calvin coolige|president calvin coolidge|coolidge calvin|calvin|collidge|calvin collidge|cooledge|calvin cooledge
+hoover|president herbert hoover|hoover herbert|herbert|herb hoover|herbert hover|hover|herbert hoovar
+truman|harry|truman harry|president harry truman|president harry s truman|harry trueman|trueman|give em hell harry|hst|harry s|truman harry s
+eisenhower|dwight eisenhower|general eisenhower|dwight david eisenhower|eisenhour|dwight eisenhour|eisenhauer|dwight eisenhauer|eisenhowr|president dwight eisenhower|president dwight d eisenhower|eisenhower dwight|dwight|dde|eisnhower|eisenhowser|isenhower|dwight isenhower|eisenhowever|dwight d
+kennedy|john kennedy|jack kennedy|john fitzgerald kennedy|kenedy|john kenedy|john f kenedy|president john f kennedy|president jfk|kennedy john|j f k|kennedy jfk|jfk kennedy|kennady|john f kennady|kennidy|john f|john fitzgerald
+nixon|nixon richard|nixen|richard nixen|richard m|richard nickson|nickson|rmn
+ford|jerry ford|ford gerald|gerald r|president gerald ford|gerald rudolph ford|gerald rudolph ford jr|gerry ford|gerald fords|jerald ford|gerald|leslie lynch king jr|leslie king jr
+carter|james carter|james earl carter|james earl carter jr|president carter|president jimmy carter|carter jimmy|jimmy|jimmy carter jr|jimmie carter|jimmy cater|jim carter
+reagan|president reagan|president ronald reagan|ronald wilson reagan|ron reagan|regan|ronald regan|raegan|ronald raegan|reagan ronald|ronald|gipper|ronnie reagan|ronald w reagan|reagen|ronald reagen|great communicator|ronald reagon|reagon
+bush|george bush|george w|w bush|george walker bush|george herbert walker bush|bush junior|bush jr|h w bush|george hw bush|george h bush|dubya|george bush jr|george bush junior|bush 2|bush ii|bush the younger|bush the elder|george bush i|george bush ii|president george bush|president george w bush|president george h w bush|g w bush|gw bush|gwb|george dubya bush|george herbert bush|george h w|hw bush|george w bush jr|george bush 1|george bush 2|bush 1|george w busch|busch|george busch|bush george|george h w bush sr
+clinton|president clinton|president bill clinton|william jefferson clinton|clinton bill|billy clinton|william j clinton jr|bill clington|clington|bill clinten|clinten|william clinton jr|w j clinton|bill j clinton
+obama|barack h obama|barrack obama|barak obama|president obama|obama barack|barack hussein obama|barack hussein obama ii|president barack obama|barack|barrack|barak|barack obama ii|barack obama jr|obamma|barack obamma|obma|barac obama|barck obama|b obama|barry obama|barack h obama ii|barrak obama|barrack hussein obama|brack obama|barock obama
+trump|donald j trump|donald john trump|president trump|president donald trump|the donald|donald|trump donald|donald trump sr|donald j trump sr|d trump|don trump|donald trumph|trumph|donald tromp|tromp|djt|d j trump|donald j|donal trump|donlad trump|donold trump|potus 47|potus 45|45th president|47th president|donald trunp|trunp
+biden|joseph biden|joseph r biden|joe biden jr|president biden|president joe biden|joseph r biden jr|biden joe|joe|joseph robinette biden|joe bidan|bidan|jo biden|joe byden|byden|joey biden|j biden|joseph biden jr|jrb|joe r biden|potus 46|46th president|joe bidden|bidden|joe bieden|bieden
+
+[drop]
+# "jerry nixon" is not a name anyone uses for Gerald Ford.
+ford|jerry nixon

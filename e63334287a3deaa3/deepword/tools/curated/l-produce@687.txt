@@ -1,0 +1,81 @@
+prompt: 687 | Name a fruit or vegetable with exactly five letters
+# List "produce", filter ^.{5}$ (five letters). A line must pass the filter as it is written ("beans", which the
+# list reads as green beans, "dates", "maize" for corn, "swede" for rutabaga, "nashi" for the Asian pear).
+
+[said]
+# Most said first.
+apple
+grape
+lemon
+--- 3
+mango
+peach
+onion
+melon
+beans
+olive
+guava
+--- 10
+berry
+prune
+dates
+beets
+leeks
+basil
+chili
+maize
+chard
+cress
+gourd
+swede
+salad
+spuds
+caper
+cacao
+yucca
+savoy
+cauli
+gumbo
+--- 30
+# 70 from here.
+mooli
+kaddu
+rowan
+assai
+lichi
+galia
+anjou
+mutsu
+laver
+mache
+luffa
+choko
+ancho
+
+[lure]
+
+
+[deep]
+
+
+[gem]
+# Five letters, real, and hardly ever said.
+salak
+pluot
+enoki
+morel
+ackee
+ramps
+nashi
+mamey
+
+[add]
+
+
+[drop]
+# These only pass the filter through a misspelling the list forgives ("carot", "chery"): a carrot has six letters.
+carrot
+cherry
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+holly berry

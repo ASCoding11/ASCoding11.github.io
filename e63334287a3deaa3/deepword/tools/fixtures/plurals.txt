@@ -85,3 +85,89 @@ new_places | newfield | newfields | Newfield / Newfields
 new_places | newland | newlands | Newland / Newlands
 collegeteams | ut | utes | Texas (UT) / Utah (Utes)
 ab_carmodels | mercedes sl | mercedes sls | Mercedes-Benz SL-Class / Mercedes-Benz SLS AMG
+# From the curated answer lists (tools/curated/): each form is written out as its own spelling, so the game
+# matches both exactly and never folds one onto the other.
+allcities | merced | mercedes | Merced / Mercedes
+allcities | edmond | edmonds | Edmond / Edmonds
+allcities | lar | lares | Lār / Lares
+allcities | saint david | saint davids | saint david / St Davids
+allcities | woodland | woodlands | Woodland / The Woodlands
+allcities | salina | salinas | Salina / Salinas
+allcities | troy | troyes | Troy / Troyes
+allcities | saint stephen | saint stephens | St Stephen / saint stephens
+allcities | st stephen | st stephens | St Stephen / saint stephens
+~133 | pepper | peppers | Pepper / bell pepper
+~150 | pink wafer | pink wafers | wafers / biscuits
+superheroes | hawk | hawks | Hawk and Dove / Hawks
+space | moon lander | moon landers | lunar module / Lander
+space | methane lake | methane lakes | Lake / Methane
+space | tadpole | tadpoles | Tadpole Galaxy / Fish
+diseases | hiv | hives | hiv / Hives
+inventions | chip | chips | microchip / potato chips
+inventions | cloth | clothes | Cloth / Clothes
+inventions | pot | pots | Pot / Pottery
+mathterms | odd | odds | odd number / Odds
+compparts | socket | sockets | CPU socket / ports
+compparts | fn key | fn keys | Fn key / Function keys
+kitchen | plastic bag | plastic bags | Shopping bags / Sandwich bags
+tools | ramp | ramps | Inclined plane / Car ramp
+subjects | world culture | world cultures | Cultural studies / world history
+classroom | name plate | name plates | Room number / Name tag
+classroom | clicker | clickers | Remote / Student clickers
+instruments | clav | claves | Clavinet / Claves
+instruments | tambourin | tambourines | Tambourin / tambourine
+instruments | stick | sticks | Chapman stick / Rhythm sticks
+instruments | drum pad | drum pads | Sampler / Electronic drums
+emotions | chill | chills | Chill / Goosebumps
+footwear | walking boot | walking boots | Walking boot / hiking boots
+camping | pepper | peppers | Salt and pepper / Vegetables
+camping | bin | bins | Trash can / binoculars
+camping | tablet | tablets | Tablet / Medicine
+beach | cafe | caves | Restaurant / Cave
+beach | slide | slides | Playground / flip flops
+beach | windsurfer | windsurfers | Windsurfer / Surfers
+chores | making lunch | making lunches | Making lunch / packing lunch
+saint_places | st peter | st peters | St Peter / St Peter's Basilica
+colour_places | blue hill | blue hills | Blue Hill / Blue Hills
+gases | h2 | h2s | hydrogen / hydrogen sulfide
+compounds | h2 | h2s | hydrogen / hydrogen sulfide
+plantparts | ray | rays | Ray floret / Medullary ray
+biscuits | pepito | pepitos | Pepito / Pepitos
+biscuits | croquant | croquants | Croquant / Fekkas
+~529 | bor | bors | Ber / Ciorba
+~532 | chilli | chillies | Chili / Chillies
+~532 | chicken carcass | chicken carcasses | Bones / Whole chicken
+~533 | chilli | chillies | Stew / Chillies
+movietheater | lolly | lollies | Lollipop / candy
+pixarchars | monkey | monkeys | Cymbal Monkey / Barrel of Monkeys
+consoles | nd | nds | nD / nintendo ds
+gamegenres | war game | war games | Wargame / War
+gameitems | phoenix feather | phoenix feathers | revive potion / Gorgon Eye
+gameitems | cloth | clothes | Leather / Clothes
+gameitems | green orb | green orbs | Health Globe / Orb
+gameitems | red orb | red orbs | Health Globe / Orb
+gameitems | mana orb | mana orbs | Secret Coin / Orb
+quickgames | wink | winks | Wink Murder / Tiddlywinks
+quickgames | count master | count masters | Mob Control / Crowd City
+trophies | game | games | The Game / olympics
+sportsbrands | harrow | harrows | Harrow / Harrows
+wizardpack | sickle | sickles | Sickle / money
+wizardpack | silver coin | silver coins | Magic coin / money
+wizardpack | copper coin | copper coins | Magic coin / money
+wizardpack | cloth | clothes | Cloth / Spare clothes
+pirate | cloth | clothes | Rags / Clothes
+loudnoise | chant | chants | Protest / cheering
+schoolbag | cube | cubes | Rubiks cube / Counters
+insandwich | cranberry | cranberries | cranberry sauce / Cranberries
+insandwich | chili | chilies | Chili / Chili peppers
+insandwich | sweet pickle | sweet pickles | Branston pickle / pickle
+ontoast | cranberry | cranberries | Cranberry sauce / Cranberries
+ontoast | cheese slice | cheese slices | American cheese / cheese
+superpowers | spin | spines | Spinning / Spikes
+superpowers | charm | charms | Love Powers / spells
+superpowers | enchantment | enchantments | Love Powers / spells
+superpowers | reflection | reflections | Kinetic Energy / Mirror Powers
+superpowers | jinx | jinxes | Bad Luck / spells
+incastle | gold plate | gold plates | Silverware / Plates
+madeofwood | spindle | spindles | Spinning wheel / banister
+ab_ships | olympia | olympias | Olympia / Olympias

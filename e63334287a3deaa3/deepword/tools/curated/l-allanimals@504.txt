@@ -1,0 +1,110 @@
+prompt: 504 | Name an animal with exactly five letters
+# List "allanimals", filter ^.....$ (a name of exactly five letters). A line must pass the filter as it is
+# written: "puppy" (dog), "kitty" (cat), "bunny" (rabbit), "chimp" (chimpanzee) and "gator" (alligator) are short
+# names the list keeps for longer answers. This prompt's own lines come before the list's.
+
+[said]
+# The five-letter zoo is big: tiger, horse and zebra first, then the sea and the farm.
+tiger
+horse
+zebra
+--- 3
+snake
+shark
+whale
+mouse
+sheep
+panda
+eagle
+--- 10
+koala
+llama
+camel
+hippo
+rhino
+sloth
+moose
+otter
+skunk
+goose
+bison
+hyena
+squid
+robin
+raven
+lemur
+gecko
+snail
+trout
+puppy
+--- 30
+bunny
+kitty
+chimp
+gator
+cobra
+viper
+stork
+heron
+crane
+quail
+finch
+macaw
+tapir
+dingo
+stoat
+shrew
+perch
+prawn
+krill
+louse
+aphid
+husky
+corgi
+boxer
+tabby
+chick
+eland
+liger
+tigon
+bilby
+quoll
+okapi
+egret
+booby
+swift
+mamba
+adder
+skink
+anole
+leech
+midge
+guppy
+betta
+tetra
+bream
+skate
+conch
+whelk
+coral
+manta
+genet
+civet
+coati
+sable
+human
+bongo
+nyala
+
+[gem]
+# India's whistling wild dog, the night bird that looks like a broken branch, the steppe antelope with the
+# bulbous nose, the golden goat-antelope of Bhutan, the biggest living lemur, the "Asian unicorn" found only in
+# 1992, the wild ass of the Tibetan plateau, and the rarer cross of a horse and a donkey.
+dhole
+potoo
+saiga
+takin
+indri
+saola
+kiang
+hinny

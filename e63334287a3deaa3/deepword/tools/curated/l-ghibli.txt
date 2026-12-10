@@ -1,0 +1,88 @@
+list: ghibli
+# Curated answers for the list "ghibli" (bank file l-ghibli.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   540 | Name a Studio Ghibli film
+# A closed set, checked December 2026: the studio's 24 features from Castle in the Sky (1986) to The Boy and the
+# Heron (2023), plus Nausicaa (made by the same team the year before the studio was founded and always sold as a
+# Ghibli film). No new feature has come out since The Boy and the Heron. The adds are the studio's short films,
+# most of them made for the Ghibli Museum, for the fan who knows them.
+# Then: node tools/curate.js check ghibli
+
+[said]
+# Most said first: the Oscar winner, the mascot and the castle.
+spirited away
+my neighbor totoro
+howls moving castle
+--- 3
+princess mononoke
+kikis delivery service
+ponyo
+castle in the sky
+the boy and the heron
+grave of the fireflies
+the wind rises
+--- 10
+the secret world of arrietty
+the tale of the princess kaguya
+when marnie was there
+
+[lure]
+# The fan's "deep cut" that every fan reaches for.
+porco rosso
+nausicaa of the valley of the wind
+whisper of the heart
+the cat returns
+
+[gem]
+# Raccoon dogs fighting the bulldozers, a quiet look back at childhood, a made-for-television romance, a comic-strip
+# family, a wordless island fable and a hillside boarding house in 1963 Yokohama.
+pom poko
+only yesterday
+ocean waves
+my neighbors the yamadas
+the red turtle
+from up on poppy hill
+
+[deep]
+
+[add]
+# ---- more spellings: short names and the Japanese titles
+spirited away|sen to chihiro no kamikakushi|sen to chihiro|spirited
+my neighbor totoro|tonari no totoro|my neighbor totorro|my neighbor tottoro
+howls moving castle|howl|hauru no ugoku shiro|howl moving castle|howls castle
+princess mononoke|mononoke hime|princess mononokai
+kikis delivery service|kiki delivery service|majo no takkyubin|kikis delivery
+ponyo|ponyo on the cliff|gake no ue no ponyo
+castle in the sky|tenku no shiro rapyuta|laputa the castle in the sky|the castle in the sky movie
+nausicaa of the valley of the wind|kaze no tani no naushika|nausicaa valley of the wind|nausica|nausicca
+grave of the fireflies|hotaru no haka|grave of fireflies|grave of the firefly
+the boy and the heron|how do you live|kimitachi wa do ikiru ka|boy and heron
+the wind rises|kaze tachinu|wind rises movie
+the secret world of arrietty|the borrower arrietty|arriety|karigurashi no arietti|secret world of arriety|the borrowers
+whisper of the heart|mimi wo sumaseba|whispers of the heart
+porco rosso|kurenai no buta|crimson pig
+the cat returns|neko no ongaeshi|cat returns movie
+the tale of the princess kaguya|kaguya hime no monogatari|tale of the princess kaguya movie|kaguya
+when marnie was there|marnie|omoide no marnie
+from up on poppy hill|up on poppy hill|kokuriko zaka kara|poppy hill
+pom poko|pompoko|heisei tanuki gassen ponpoko
+only yesterday|omoide poroporo
+my neighbors the yamadas|the yamadas|hohokekyo tonari no yamada kun|yamadas
+tales from earthsea|tales of earthsea|gedo senki|earthsea
+ocean waves|i can hear the sea|umi ga kikoeru
+earwig and the witch|earwig|aya and the witch|aya to majo
+the red turtle|la tortue rouge|red turtle movie
+# ---- the studio's short films
+On Your Mark
+Mei and the Kittenbus|mei and the kitten bus|mei to konekobasu|mei and the baby cat bus
+Boro the Caterpillar|kemushi no boro
+Mr. Dough and the Egg Princess|mr dough and the egg princess|pandane to tamago hime
+The Whale Hunt|kujiratori
+Koro's Big Day Out|koros big day out|koro no daisanpo
+Water Spider Monmon|mizugumo monmon
+Ghiblies: Episode 2|ghiblies episode 2|ghiblies
+Zen - Grogu and Dust Bunnies|zen grogu and dust bunnies|grogu and dust bunnies
+
+[drop]
+
+[show]

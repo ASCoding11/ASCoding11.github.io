@@ -1,0 +1,626 @@
+list: ab_bodyparts
+# Curated answers for the list "ab_bodyparts" (bank file l-ab_bodyparts.js), in our own words. How this file
+# works is at the top of tools/curate.js. Prompts that use the list:
+#   855 | Name an organ, bone or muscle in the human body
+# The data here is the bone atlas and the muscle atlas together, with the same two faults as on the lists
+# "bones" and "muscles": a bone or muscle the hand-written list has turns up a second time as "X bone" or
+# "X muscle" (folded into the hand-written answer below), and every other "X muscle" only took that full name
+# (each now takes its bare name too). No bulk adds. Added by hand: the plain answers the list had no line for
+# (teeth, jaw as a spelling of mandible, phalanges, veins, bone marrow) and the everyday names.
+# The hand-written list goes well past organs, bones and muscles (nerves, vessels, skull landmarks): left as is.
+# Then: node tools/curate.js check ab_bodyparts
+
+[said]
+# Most said first: the organs everyone names, then the famous bones and gym muscles, then the school diagrams.
+heart
+brain
+lungs
+--- 3
+liver
+stomach
+kidney
+skin
+skull
+femur
+biceps
+--- 10
+ribs
+spine
+intestines
+triceps
+bladder
+pancreas
+abs
+quadriceps
+hamstring
+calf
+tibia
+humerus
+pelvis
+clavicle
+eye
+glutes
+pecs
+small intestine
+large intestine
+gallbladder
+--- 30
+# Past here an answer scores 70: well known, but not what most people say first.
+esophagus
+thyroid
+tonsils
+deltoid
+ear
+nose
+diaphragm
+uterus
+ovary
+prostate
+fibula
+radius
+ulna
+scapula
+sternum
+patella
+mandible
+trapezius
+latissimus dorsi
+obliques
+trachea
+larynx
+spinal cord
+cerebellum
+vertebra
+phalanges
+rectum
+hip flexors
+rotator cuff
+aorta
+achilles tendon
+teeth
+bone marrow
+pharynx
+lymph nodes
+pituitary gland
+adrenal gland
+cerebrum
+brainstem
+retina
+cornea
+duodenum
+acl
+meniscus
+jugular vein
+carotid artery
+optic nerve
+sciatic nerve
+hippocampus
+amygdala
+hypothalamus
+veins
+arteries
+nerves
+metacarpal bones
+metatarsal bones
+carpal bones
+tarsus
+gastrocnemius
+soleus
+sacrum
+maxilla
+zygomatic
+hair
+nails
+mouth
+blood vessels
+salivary glands
+forearm muscles
+core
+back muscles
+sphincter
+pelvic floor
+gluteus medius
+thymus
+epiglottis
+cochlea
+cervical vertebrae
+lumbar vertebrae
+
+[lure]
+# The trivia answers: smallest bone, longest muscle, strongest muscle, the bone that touches no other.
+stapes
+sartorius
+masseter
+hyoid
+coccyx
+tongue
+appendix
+spleen
+
+[gem]
+# The mesentery was only reclassified as an organ in 2016. Atlas is the bone that holds up the head, the vomer
+# the blade inside the nose, the pisiform the pea in the wrist. Palmaris longus is the muscle one person in
+# seven lacks, the buccinator the trumpeter's cheek. The islets of Langerhans make insulin.
+mesentery
+atlas
+vomer
+pisiform
+palmaris longus
+buccinator
+islets of langerhans
+pineal gland
+
+[deep]
+# Hand-written with weight 3, but few players would reach them.
+jejunum
+ileum
+cecum
+corpus callosum
+femoral artery
+vagus nerve
+vena cava
+thalamus
+medulla
+
+[add]
+# ---- everyday names and the data's repeats, as spellings of the hand-written answer
+Zygomatic|zygomatic bone|zygoma|malar bone|cheekbone|cheek bone|cheekbones
+Hyoid|hyoid bone|lingual bone
+Gastrocnemius|gastrocnemius muscle|gastroc
+Sternocleidomastoid|sternocleidomastoid muscle|sternomastoid|sternocleidomastoideus|scm|neck muscle|neck muscles
+Sartorius|sartorius muscle|tailors muscle
+Occipital|occipital bone|ossification of occipital bone
+Sphenoid|sphenoid bone
+Palmaris longus|palmaris longus muscle|palmaris
+Piriformis|piriformis muscle
+Soleus|soleus muscle
+Frontal|frontal bone|os frontis|forehead bone
+Serratus anterior|serratus anterior muscle|boxers muscle
+Erector spinae|erector spinae muscles|spinal erectors|erectors
+Tibialis anterior|tibialis anterior muscle
+Temporal|temporal bone|os temporale
+Parietal|parietal bone|os parietale
+Ethmoid|ethmoid bone
+Masseter|masseter muscle|jaw muscle|chewing muscle|jaw muscles
+Infraspinatus|infraspinatus muscle
+Gracilis|gracilis muscle
+Subscapularis|subscapularis muscle
+Plantaris|plantaris muscle
+Lacrimal|lacrimal bone
+Platysma|platysma muscle
+Navicular|navicular bone
+Hamate|hamate bone
+Popliteus|popliteus muscle
+Scalenes|scalene muscles|scalene|anterior scalene muscle|scalenus anterior|anterior scalene|middle scalene|scalenus medius|scalenus medius muscle|posterior scalene|scalenus posterior|posterior scalene muscle|musculus scalenus minimus
+Pectineus|pectineus muscle
+Iliacus|iliacus muscle
+Orbicularis oculi|orbicularis oculi muscle|blinking muscle
+Stapedius|stapedius muscle
+Flexor digitorum profundus|flexor digitorum profundus muscle
+Adductor longus|adductor longus muscle
+Pronator teres|pronator teres muscle
+Quadratus femoris|quadratus femoris muscle
+Lunate|lunate bone
+Orbicularis oris|orbicularis oris muscle|kissing muscle
+Cuboid|cuboid bone
+Corrugator supercilii|corrugator supercilii muscle|frown muscle|corrugator
+Cuneiform|cuneiform bones|cuneiforms|medial cuneiform|intermediate cuneiform|lateral cuneiform|lateral cuneiform bone|medial cuneiform bone|intermediate cuneiform bone|third cuneiform
+Abductor pollicis brevis|abductor pollicis brevis muscle
+Pyramidalis|pyramidalis muscle
+Capitate|capitate bone
+Opponens pollicis|opponens pollicis muscle
+Trapezoid|trapezoid bone|lesser multangular bone
+Procerus|procerus muscle
+Multifidus|multifidus muscle
+Depressor anguli oris|depressor anguli oris muscle
+Extensor indicis|extensor indicis muscle
+Tongue|tongue muscle|muscles of tongue|muscle of tongue
+Heart|myocardium|cardiac muscle|heart muscle|cardiac muscle tissue|cardiac muscles|cardiac striated muscle|the heart
+Brain|brains|the brain
+Lungs|left lung|right lung
+Stomach|tummy|belly
+Kidney|kidnies
+Skin|epidermis|dermis
+Intestines|bowel|bowels|gut|guts
+Small intestine|small bowel|small intestines
+Large intestine|large bowel|large intestines|sigmoid colon
+Pancreas|pancrease|pancrias
+Gallbladder|gall bladder
+Bladder|urinary bladder
+Appendix|vermiform appendix|apendix
+Esophagus|food pipe|gullet|esophogus
+Thyroid|thyroid gland
+Tonsils|tonsil
+Eye|eyeball|eyeballs
+Ear|inner ear|outer ear|middle ear
+Diaphragm|diaphram
+Uterus|womb
+Ovary|ovaries
+Prostate|prostate gland
+Trachea|windpipe|wind pipe
+Larynx|voice box|voicebox
+Pharynx|throat
+Adrenal gland|adrenal glands|suprarenal gland
+Pituitary gland|master gland
+Pineal gland|pineal|pineal body
+Thymus|thymus gland
+Lymph nodes|lymph node|lymph glands
+Medulla|medulla oblongata
+Brainstem|brain stem
+Spinal cord|spinal chord
+Cecum|caecum
+Cerebrum|cerebral cortex|cortex
+Alveoli|alveolus|air sacs
+Bronchi|bronchus|bronchial tubes
+Bronchioles|bronchiole
+Ventricle|ventricles|left ventricle|right ventricle
+Atrium|atria|left atrium|right atrium
+Fallopian tube|fallopian tubes|oviduct
+Ureter|ureters
+Parotid gland|parotid
+Vena cava|superior vena cava|inferior vena cava
+Carotid artery|carotid|carotid arteries
+Jugular vein|jugular|jugular veins
+Optic nerve|optic nerves
+Sciatic nerve|sciatic
+Vagus nerve|vagus
+Achilles tendon|achilles|achilles heel
+ACL|anterior cruciate ligament
+Meniscus|menisci|knee cartilage
+Islets of Langerhans|islets|pancreatic islets
+Femur|thighbone|femer
+Skull|cranium|calvaria|vault of skull|skull cap|calvarium|skullcap|scull|braincase
+Spine|backbone|back bone|spinal column|vertebral column
+Ribs|rib cage|ribcage|floating rib|floating ribs|false rib|true rib|eleventh rib|rib 11|11th rib|cervical rib
+Humerus|funny bone|upper arm bone|humerous
+Clavicle|collar bone|clavical
+Scapula|shoulderblade|scapulae
+Sternum|breast bone|chest bone
+Pelvis|hip bone|hip|hipbone|hip bones|pelvic bone|pelvic bones|skeletal system of pelvis|pelvic skeleton|innominate bone|coxal bone|bony pelvis|pelvic girdle
+Patella|patela
+Mandible|jaw|jawbone|jaw bone|lower jaw|lower jaws|human mandible
+Coccyx|tail bone|coccygeal vertebra|caudal vertebra|cocyx|coxyx
+Stapes|stirrup|stirrup bone
+Malleus|hammer bone
+Incus|anvil bone
+Atlas|c1|atlas vertebra
+Axis|c2
+Ischium|sit bones|sit bone
+Calcaneus|heel|heelbone
+Xiphoid process|xiphoid|xyphoid
+Maxilla|upper jaw bone
+Biceps|bicep|biceps brachii|bicep muscle
+Triceps|tricep
+Quadriceps|quad|quadricep|thigh muscle|thigh muscles
+Hamstring|hamstring muscle|hamstring muscles|hammies
+Abs|ab|six pack|stomach muscles|abdominal
+Calf|triceps surae muscle|triceps surae|calves muscles|calf muscle|calf muscles
+Glutes|glute|gluteus|gluteal muscles|gluteals|buttocks
+Pecs|pec|pectorals|pectoral|pectoral muscles|chest muscles
+Deltoid|delt|shoulder muscle|shoulder muscles
+Latissimus dorsi|lat|latissimus
+Obliques|oblique|external obliques|internal obliques|external oblique|internal oblique|abdominal external oblique muscle|external abdominal oblique muscle|abdominal internal oblique muscle|internal abdominal oblique muscle|side abs|oblique muscles
+Hip flexors|hip flexor|iliopsoas
+Rotator cuff|rotator cuff muscles
+Rhomboids|rhomboid
+Psoas|psoas major|psoas major muscle|psoas muscle
+Transversus abdominis|transverse abdominis|transverse abdominal muscle|transversus abdominis muscle|transversalis muscle|transverse abdominal
+Peroneus longus|peroneus|peroneals
+Buccinator|cheek muscle|trumpeter muscle
+Risorius|laughing muscle
+Mentalis|chin muscle
+Lumbricals|lumbricals of the hand|lumbricals muscles of the hand|lumbricals muscles|lumbrical muscles of hand|lumbricals of the foot|musculus lumbricalis pedis|lumbricals of foot|lumbrical
+Obturator internus|internal obturator muscle|obturator internus muscle|internal obturator
+Obturator externus|external obturator muscle|obturator externus muscle|external obturator
+# ---- everyday names for data answers
+Vertebra|vertebrae|vertebras|vertabrae|spinal bones
+Carpal bones|carpals|carpal|wrist bones|wrist bone|carpus
+Metacarpal bones|metacarpals|hand bones|metacarpus|first metacarpal bone|second metacarpal bone|third metacarpal bone|fourth metacarpal bone|fifth metacarpal bone|first metacarpal|second metacarpal|third metacarpal|fourth metacarpal|fifth metacarpal
+Metatarsal bones|metatarsals|foot bones|metatarsus|first metatarsal bone|second metatarsal bone|third metatarsal bone|fourth metatarsal bone|fifth metatarsal bone|first metatarsal|second metatarsal|third metatarsal|fourth metatarsal|fifth metatarsal
+Tarsus|tarsal|tarsal bone
+Nasal bone|nasal|nose bone|nasal bones
+Palatine bone|palatine|palate bone
+Sesamoid bone|sesamoid|sesamoid bones|sesamoids
+Wormian bones|wormian|sutural bones|wormian bone
+Ossicles|ear bones|auditory ossicles|ear ossicles|middle ear bones|ossicle
+Inferior nasal concha|nasal concha|turbinate|inferior turbinate|turbinates|concha
+Cervical vertebrae|neck bones|cervical spine|c3|c4|c5|c6|c7|c3 vertebra|c7 vertebra|vertebra prominens|third cervical vertebra|seventh cervical vertebra
+Thoracic vertebrae|thoracic spine|thoracic
+Lumbar vertebrae|lumbar spine|lumbar
+Pelvic floor|pelvic floor muscles
+Sphincter|sphincters|sphincter muscle
+Gluteus medius|glute medius
+Gluteus minimus|glute minimus|gluteus minimus muscle
+Tensor fasciae latae muscle|tfl
+Intercostal muscles|intercostals|intercostal|external intercostal muscles|internal intercostal muscles|set of internal intercostal muscles|innermost intercostal muscle|external intercostals|internal intercostals|rib muscles
+Facial muscles|face muscles|facial muscle
+Extraocular muscles|eye muscles|eye muscle|extraocular
+adductor muscle|adductors|groin muscles|groin muscle|adductor muscles|inner thigh muscles
+Striated muscle tissue|skeletal muscle|skeletal muscles|voluntary muscle
+Levator palpebrae superioris muscle|levator palpebrae superioris|eyelid muscle|levator palpebrae
+Ciliary muscle|ciliary|eye focusing muscle
+Nasalis muscle|nasalis|nasal muscle|nose muscle
+Zygomaticus major muscle|zygomaticus major|zygomaticus|smile muscle|smiling muscle
+Pectoralis minor|pec minor
+Musculus uvulae|uvula muscle
+Auricular muscles|ear muscles|ear muscle
+Vocal muscle|vocalis|vocalis muscle
+Muscles of mastication|mastication muscles
+Dorsal interossei of the hand|dorsal interossei
+lower esophageal sphincter|esophageal sphincter
+# ---- the data's own "X muscle" answers under their bare names
+Levator scapulae muscle|levator scapulae
+Biceps femoris muscle|biceps femoris
+Tibialis posterior muscle|tibialis posterior
+Coracobrachialis muscle|coracobrachialis
+Digastric muscle|digastric
+Temporalis muscle|temporalis
+Semimembranosus muscle|semimembranosus
+Flexor hallucis longus muscle|flexor hallucis longus
+Lateral pterygoid muscle|lateral pterygoid
+Rhomboid major muscle|rhomboid major
+Medial pterygoid muscle|medial pterygoid
+Omohyoid muscle|omohyoid
+Extensor hallucis longus muscle|extensor hallucis longus
+Flexor carpi radialis muscle|flexor carpi radialis
+Supinator muscle|supinator
+Extensor digitorum longus muscle|extensor digitorum longus
+Semitendinosus muscle|semitendinosus
+Subclavius muscle|subclavius
+Serratus posterior inferior muscle|serratus posterior inferior
+Extensor digitorum muscle|extensor digitorum
+Extensor carpi ulnaris muscle|extensor carpi ulnaris
+Splenius capitis muscle|splenius capitis
+Adductor pollicis muscle|adductor pollicis
+Mylohyoid muscle|mylohyoid
+Flexor carpi ulnaris muscle|flexor carpi ulnaris
+Flexor digitorum superficialis muscle|flexor digitorum superficialis
+Occipitofrontalis muscle|occipitofrontalis
+Abductor pollicis longus muscle|abductor pollicis longus
+Flexor digitorum longus muscle|flexor digitorum longus
+Extensor pollicis longus muscle|extensor pollicis longus
+Cricothyroid muscle|cricothyroid
+Flexor pollicis longus muscle|flexor pollicis longus
+Superior oblique muscle|superior oblique
+Iris sphincter muscle|iris sphincter
+Abductor hallucis muscle|abductor hallucis
+Extensor carpi radialis longus muscle|extensor carpi radialis longus
+Tensor veli palatini muscle|tensor veli palatini
+Levator labii superioris alaeque nasi muscle|levator labii superioris alaeque nasi
+Sternohyoid muscle|sternohyoid
+Stylohyoid muscle|stylohyoid
+Adductor brevis muscle|adductor brevis
+Iris dilator muscle|iris dilator
+Pronator quadratus muscle|pronator quadratus
+Depressor supercilii muscle|depressor supercilii
+Quadratus plantae muscle|quadratus plantae
+Rectus capitis posterior major muscle|rectus capitis posterior major
+Geniohyoid muscle|geniohyoid
+Longus colli muscle|longus colli
+Splenius cervicis muscle|splenius cervicis
+Levatores costarum muscles|levatores costarum
+Thyroarytenoid muscle|thyroarytenoid
+Obliquus capitis inferior muscle|obliquus capitis inferior
+Superior pharyngeal constrictor muscle|superior pharyngeal constrictor
+Lateral cricoarytenoid muscle|lateral cricoarytenoid
+Extensor digiti minimi muscle|extensor digiti minimi
+Rectus capitis anterior muscle|rectus capitis anterior
+Posterior cricoarytenoid muscle|posterior cricoarytenoid
+Salpingopharyngeus muscle|salpingopharyngeus
+Adductor hallucis muscle|adductor hallucis
+Rotatores muscles|rotatores
+Obliquus capitis superior muscle|obliquus capitis superior
+Flexor hallucis brevis muscle|flexor hallucis brevis
+Rectus capitis posterior minor muscle|rectus capitis posterior minor
+Psoas minor muscle|psoas minor
+Serratus posterior superior muscle|serratus posterior superior
+Inferior oblique muscle|inferior oblique
+Plantar interossei muscles|plantar interossei
+Palmar interossei muscles|palmar interossei
+Extensor hallucis brevis muscle|extensor hallucis brevis
+Subcostalis muscle|subcostalis
+Posterior auricular muscle|posterior auricular
+Stylopharyngeus muscle|stylopharyngeus
+Interspinales muscles|interspinales
+Lateral rectus muscle|lateral rectus
+Coccygeus muscle|coccygeus
+Superior auricular muscle|superior auricular
+Anterior auricular muscle|anterior auricular
+Extensor pollicis brevis muscle|extensor pollicis brevis
+Thyrohyoid muscle|thyrohyoid
+Semispinalis muscles|semispinalis
+Articularis genus muscle|articularis genus
+Zygomaticus minor muscle|zygomaticus minor
+Depressor septi nasi muscle|depressor septi nasi
+Extensor digitorum brevis muscle|extensor digitorum brevis
+Articularis cubiti muscle|articularis cubiti
+Adductor minimus muscle|adductor minimus
+Sternothyroid muscle|sternothyroid
+Medial rectus muscle|medial rectus
+Palmaris brevis muscle|palmaris brevis
+Longus capitis muscle|longus capitis
+Superior rectus muscle|superior rectus
+Transversus thoracis muscle|transversus thoracis
+Orbitalis muscle|orbitalis
+Flexor digitorum brevis muscle|flexor digitorum brevis
+Inferior rectus muscle|inferior rectus
+Depressor labii inferioris muscle|depressor labii inferioris
+spinalis capitis muscle|spinalis capitis
+iliocostalis lumborum muscle|iliocostalis lumborum
+Rectus capitis lateralis muscle|rectus capitis lateralis
+# ---- plain answers the list had no line for
+Phalanges|phalanx|phalange|finger bones|finger bone|toe bones|toe bone|phalanxes|intermediate phalanges|middle phalanx|middle phalanges|intermediate phalanx|distal phalanges|distal phalanx|proximal phalanx|proximal phalanges|phalanx of finger|phalanx of the hand|phalanx of hand|finger phalanx|phalanx of foot|toe phalanx|phalanx of toe|phalanges of the foot|middle phalanx of foot|distal phalanx of finger|falanges
+Teeth|tooth|molars|molar|wisdom teeth|incisors|canines
+Hair|hairs|hair follicles
+Nails|fingernails|toenails|fingernail|toenail|nail
+Mouth|oral cavity
+Bone marrow|marrow|red marrow
+Salivary glands|salivary gland|saliva glands|spit glands
+Blood vessels|blood vessel|vessels
+Arteries|artery
+Veins|vein
+Capillaries|capillary
+Nerves|nerve
+Parathyroid glands|parathyroid|parathyroid gland|parathyroids
+Placenta|afterbirth
+Adenoids|adenoid
+Bile duct|bile ducts|common bile duct
+Vocal cords|vocal chords|vocal folds|vocal cord
+Taste buds|taste bud|tastebuds
+Iris
+Lens|eye lens|lens of the eye
+Eardrum|ear drum|tympanic membrane
+Semicircular canals|semicircular canal
+Cervix
+Mammary glands|mammary gland
+Sweat glands|sweat gland
+Sebaceous glands|sebaceous gland|oil glands
+Tear glands|tear gland|lacrimal gland|lacrimal glands
+Lymphatic vessels|lymph vessels
+Forearm muscles|forearm|forearms|forearm muscle
+Core|core muscles
+Back muscles|back|lower back muscles|back muscle
+Abductors|abductor|hip abductors|abductor muscles
+Smooth muscle|smooth muscles|involuntary muscle
+# The tiny muscles that pull hairs upright and make goosebumps.
+Arrector pili|arrector pili muscle|goosebump muscles|goosebump muscle|arrectores pilorum
+
+[drop]
+# The same bone or muscle the hand-written list already has (now a spelling, see [add]).
+zygomatic bone
+hyoid bone
+gastrocnemius muscle
+sternocleidomastoid muscle
+sartorius muscle
+occipital bone
+sphenoid bone
+palmaris longus muscle
+piriformis muscle
+soleus muscle
+frontal bone
+serratus anterior muscle
+erector spinae muscles
+tibialis anterior muscle
+temporal bone
+parietal bone
+ethmoid bone
+masseter muscle
+infraspinatus muscle
+gracilis muscle
+subscapularis muscle
+plantaris muscle
+lacrimal bone
+platysma muscle
+navicular bone
+hamate bone
+popliteus muscle
+scalene muscles
+pectineus muscle
+iliacus muscle
+orbicularis oculi muscle
+stapedius muscle
+flexor digitorum profundus muscle
+adductor longus muscle
+pronator teres muscle
+quadratus femoris muscle
+lunate bone
+orbicularis oris muscle
+cuboid bone
+corrugator supercilii muscle
+cuneiform bones
+abductor pollicis brevis muscle
+pyramidalis muscle
+capitate bone
+opponens pollicis muscle
+trapezoid bone
+procerus muscle
+multifidus muscle
+depressor anguli oris muscle
+extensor indicis muscle
+tongue muscle
+calvaria
+hip bone
+human mandible
+myocardium
+triceps surae muscle
+psoas major muscle
+abdominal external oblique muscle
+abdominal internal oblique muscle
+transverse abdominal muscle
+internal obturator muscle
+external obturator muscle
+lumbricals of the hand
+lumbricals of the foot
+nasal muscle
+external intercostal muscles
+internal intercostal muscles
+innermost intercostal muscle
+anterior scalene muscle
+middle scalene
+posterior scalene
+musculus scalenus minimus
+coccygeal vertebra
+c3 vertebra
+c7 vertebra
+# One bone of a set that is now one answer (ribs, phalanges, metacarpals, metatarsals, cuneiform).
+floating rib
+false rib
+true rib
+eleventh rib
+cervical rib
+intermediate phalanges
+distal phalanges
+phalanx of finger
+proximal phalanx
+phalanx of foot
+middle phalanx of foot
+distal phalanx of finger
+first metacarpal bone
+second metacarpal bone
+third metacarpal bone
+fourth metacarpal bone
+fifth metacarpal bone
+first metatarsal bone
+second metatarsal bone
+third metatarsal bone
+fourth metatarsal bone
+fifth metatarsal bone
+lateral cuneiform bone
+medial cuneiform bone
+intermediate cuneiform bone
+# Kinds of bone and a loose group, not an answer.
+long bone
+flat bone
+short bone
+irregular bone
+pneumatized bone
+lower limb muscles
+# Hollows between bones, and parts no adult human has (the premaxilla and interparietal fuse before birth, the
+# os centrale and the skin muscle panniculus carnosus belong to other mammals).
+pterygopalatine fossa
+sinus tarsi
+premaxilla
+interparietal bone
+os centrale
+panniculus carnosus
+# Kept off a school site.
+ischiocavernosus muscle
+bulbospongiosus muscle
+external sphincter muscle of female urethra
+external sphincter muscle of male urethra
+deep transverse perineal muscle
+superficial transverse perineal muscle
+sphincter ani internus muscle
+# Wrong spellings the hand-written list carries.
+humerus|bone bone
+sacrum|sakral vertebra huecos
+navicular|scaphoid bone
+
+[show]
+carpal bones|Carpals
+metacarpal bones|Metacarpals
+metatarsal bones|Metatarsals
+tarsus|Tarsals
+adductor muscle|Adductors
+striated muscle tissue|Skeletal muscle
+extraocular muscles|Eye muscles

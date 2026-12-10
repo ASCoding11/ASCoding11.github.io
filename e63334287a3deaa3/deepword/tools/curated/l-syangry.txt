@@ -1,0 +1,242 @@
+list: syangry
+# Curated answers for the list "syangry" (bank file l-syangry.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   221 | Name a word that means ANGRY
+# Then: node tools/curate.js check syangry
+
+[said]
+# What a class writes first: mad, furious, annoyed, then the rest of the temper words, then the grumpy family.
+mad
+furious
+annoyed
+--- 3
+upset
+irritated
+enraged
+frustrated
+livid
+grumpy
+raging
+--- 10
+cross
+fuming
+outraged
+cranky
+infuriated
+heated
+aggravated
+ticked off
+grouchy
+bitter
+hostile
+steaming
+boiling
+peeved
+agitated
+triggered
+salty
+fed up
+bothered
+moody
+--- 30
+# Past here an answer scores 70: common enough, written first by few.
+miffed
+sore
+huffy
+irked
+riled
+resentful
+snappy
+testy
+touchy
+hopping mad
+seeing red
+worked up
+bad tempered
+short tempered
+hot tempered
+hot headed
+in a bad mood
+offended
+irritable
+fired up
+angered
+crabby
+sulky
+tilted
+pressed
+displeased
+teed off
+tetchy
+in a rage
+berserk
+
+[lure]
+# The big temper words that feel like a find and are on half the sheets.
+incensed
+indignant
+apoplectic
+wrathful
+exasperated
+seething
+irate
+vexed
+
+[gem]
+# Real, a pleasure to remember, and within reach.
+choleric
+incandescent
+irascible
+in high dudgeon
+spitting feathers
+ropeable
+wroth
+fit to be tied
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+mad|big mad|good and mad|maddened
+hopping mad|hopping|fighting mad|boiling mad|raving mad
+teed off|t'd off
+boiling|boiling over|at boiling point
+steaming|steamed|steamed up
+riled|riled up|roiled
+vexed|vex|vex up
+hot under the collar|hot and bothered
+raging|rageful|full of rage
+apoplectic|apoplectic with rage
+fit to be tied|fit to burst
+# ---- made angry
+Angered
+Aggravated
+Provoked
+Inflamed
+Antagonized|antagonised
+Rankled
+Nettled
+Piqued
+Galled
+Bothered
+Bugged
+Put out
+Displeased
+Disgruntled
+Embittered
+Aggrieved
+Affronted
+Offended
+Exercised
+Bristling
+# ---- in a temper
+In a rage|in a fury
+In a temper|in a bad temper
+In a huff
+In a strop
+In a paddy
+In a lather
+In a snit
+In a bad mood|in a foul mood|in a mood|bad mood|in a filthy mood
+In high dudgeon|in a dudgeon|high dudgeon
+Throwing a fit|having a fit|pitching a fit|throwing a tantrum|having a tantrum|having a hissy fit|throwing a wobbly
+Seeing red
+Beside oneself|beside myself|beside himself|beside herself|beside oneself with rage
+Up the wall
+At the end of my tether|at the end of my rope|at the end of one's tether|at the end of one's rope|at my wits end
+Fed up|sick and tired
+Worked up|all worked up|wound up
+Fired up
+Het up
+Bent out of shape
+Loaded for bear
+Foaming at the mouth|frothing at the mouth
+Spitting mad|spitting|spitting nails
+Spitting feathers|spitting tacks|spitting chips
+Mad as a hornet|mad as a wet hen|madder than a wet hen|mad as hell
+Like a bear with a sore head|bear with a sore head
+Cross as two sticks|as cross as two sticks
+Going spare|gone spare
+Gone ape|going ape
+Ballistic|gone ballistic|going ballistic
+Berserk
+# ---- heat and storms
+Smoldering|smouldering
+Simmering
+Burning|burning up|burned up|burnt up
+Blazing
+Flaming
+Fiery
+Incandescent|incandescent with rage
+White hot
+Stormy
+Storming
+Thunderous
+Glowering
+Scowling
+Snarling
+Raving
+Rabid
+Frenzied
+Wild
+# ---- quick to anger
+Irritable
+Irascible
+Bad tempered|ill tempered|foul tempered|ill humored|ill humoured
+Short tempered|quick tempered|short fused
+Hot tempered
+Hot headed|hotheaded
+Moody
+Crabby
+Crabbed
+Crotchety
+Cantankerous
+Curmudgeonly
+Surly
+Sullen
+Sulky
+Sour
+Peevish
+Petulant
+Pettish
+Fractious
+Splenetic
+Bilious
+Dyspeptic
+Prickly
+Snappish
+Snippy
+Short
+Waspish
+Peppery
+Ornery
+Belligerent
+Antagonistic
+# ---- British and Irish
+Cheesed off|cheesed
+Browned off
+Hacked off
+Brassed off
+Narked|narky
+Shirty
+Stroppy
+Ratty
+Mardy
+Liverish
+Aerated
+# ---- Scottish
+Radge
+Beelin|beeling
+Crabbit
+# ---- Australian
+Ropeable|ropable
+Spewing|spewin
+Filthy
+# ---- slang
+Triggered
+Salty
+Pressed
+Tilted
+Tight
+# ---- old and literary
+Wroth

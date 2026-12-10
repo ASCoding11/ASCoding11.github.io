@@ -1,0 +1,193 @@
+list: rhring
+# Curated answers for the list "rhring" (bank file l-rhring.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   197 | Name a word that rhymes with RING
+# Then: node tools/curate.js check rhring
+# True rhymes for RING are few: about twenty short words and their compounds. The hand list also takes some nouns
+# with a weak -ing (morning, wedding, duckling): they are ranked here so they never score as deep finds, and no
+# more of that kind are added (verb forms such as "running" are not rhymes).
+
+[said]
+# What people actually say, most said first: the short -ing words, then the weak -ing nouns the list takes, then
+# the common compounds.
+sing
+king
+thing
+--- 3
+wing
+bring
+swing
+spring
+sting
+string
+ding
+--- 10
+fling
+cling
+sling
+ping
+bling
+zing
+wring
+ting
+ling
+bing
+ceiling
+bowling
+building
+pudding
+clothing
+icing
+darling
+dumpling
+duckling
+sibling
+--- 30
+# Past here an answer scores 70.
+viking
+starling
+sapling
+seedling
+offspring
+shoestring
+plaything
+upswing
+key ring
+wedding ring
+nose ring
+onion ring
+diamond ring
+chicken wing
+left wing
+right wing
+hot spring
+bee sting
+
+[lure]
+# The long ones people reach for to look clever.
+everything
+anything
+something
+nothing
+earring
+morning
+evening
+wedding
+
+[gem]
+# Real, findable, and fun to land on.
+lapwing
+waxwing
+wellspring
+wingding
+heartstring
+bullring
+mainspring
+Beijing
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+everything|every thing
+something|some thing
+anything|any thing
+nothing|no thing
+earring|ear ring|earing
+shoestring|shoe string
+offspring|off spring
+plaything|play thing
+bling|bling bling
+heartstring|heartstrings|heart string
+drawstring|draw string
+hamstring|ham string
+handspring|hand spring
+# ---- one-syllable rhymes the list missed
+bing
+ka ching|kaching|cha ching|chaching|ching|ker ching
+# ---- ring
+key ring|keyring
+wedding ring
+engagement ring
+diamond ring
+signet ring
+onion ring
+o ring
+toe ring
+mood ring
+class ring
+napkin ring
+teething ring
+boxing ring
+fairy ring
+tree ring
+smoke ring
+# ---- wing, swing, spring, string, sting, sing
+right wing|rightwing
+chicken wing
+hindwing|hind wing
+bluewing
+wingding|wing ding
+ting a ling|tingaling
+tire swing|tyre swing
+porch swing
+mood swing
+hot spring
+box spring|boxspring
+dayspring
+first string
+bee sting|beesting
+outsing
+# ---- added on resume: places and names that end on a stressed -ing
+Beijing
+Peking
+Nanjing
+Chongqing
+Ming
+bada bing
+ding a ling|ding-a-ling
+# ---- more ring, wing, spring, string, swing, sting, thing, king, sling
+promise ring
+championship ring
+pinky ring
+belly ring
+tongue ring
+brass ring
+gold ring
+piston ring
+growth ring
+life ring
+three ring|three ring circus
+west wing
+east wing
+buffalo wing
+hot wing
+angel wing
+butterfly wing
+bird wing
+coil spring
+early spring
+purse string|pursestring|purse strings
+apron string|apron strings
+kite string
+guitar string
+yo yo string
+golf swing
+rope swing
+full swing
+backswing|back swing
+wasp sting
+jellyfish sting
+sure thing
+real thing
+little thing
+same thing
+sea king
+lion king
+Burger King
+gin sling
+Singapore sling
+
+[drop]
+
+[show]

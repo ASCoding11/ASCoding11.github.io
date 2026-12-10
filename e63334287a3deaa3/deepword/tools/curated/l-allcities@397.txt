@@ -1,0 +1,113 @@
+prompt: 397 | Name a city with exactly four letters
+# List "allcities"; see l-allcities.txt for why so many data spellings are dropped. Rome, York and Lima are the
+# first a class finds; Oslo, Bath and Nice follow.
+# Dropped: cities that came in only through a nickname, code or misspelling (Soul, Jozi, Pest, Daka, MPLS, Indy,
+# Brum, Newy, Gong, Freo, Dubo, Acra, Qito; Ndar for St Louis is a Senegalese town). Wien, Koln, Gent, Fira, Cluj,
+# Lodz and Amoy are real names.
+
+[said]
+rome
+york
+lima
+--- 3
+oslo
+bath
+nice
+kyiv
+riga
+doha
+baku
+--- 10
+bern
+pisa
+hull
+lyon
+reno
+kobe
+cork
+agra
+nara
+bonn
+pune
+cebu
+suva
+juba
+waco
+mesa
+erie
+yuma
+faro
+como
+--- 30
+# Past here an answer scores 70: well known, but few say it first.
+graz
+linz
+brno
+napa
+gary
+hove
+bury
+rhyl
+lviv
+perm
+oran
+gaza
+male
+dili
+lome
+kano
+giza
+hilo
+naha
+aden
+homs
+kars
+kiel
+metz
+lens
+caen
+sion
+tula
+orel
+leon
+vigo
+lugo
+gifu
+wien
+koln
+gent
+fira
+cluj
+lodz
+amoy
+
+[lure]
+
+[deep]
+
+[gem]
+nuuk
+apia
+oulu
+yazd
+ipoh
+cobh
+omsk
+
+[add]
+
+[drop]
+seoul
+johannesburg
+budapest
+dhaka
+minneapolis
+st louis
+indianapolis
+birmingham
+newcastle
+wollongong
+fremantle
+dubbo
+accra
+quito

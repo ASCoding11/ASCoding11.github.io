@@ -1,0 +1,1556 @@
+list: villains
+# Curated answers for the list "villains" (bank file l-villains.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   230 | Name a villain from a movie, cartoon or game
+# The data is nearly all comic-book villains, so the adds below are the film, cartoon, anime and game villains a class
+# would actually name, group by group.
+# Then: node tools/curate.js check villains
+
+[said]
+# What people actually say, most said first: the three everyone knows, then Disney, superhero films and games.
+joker
+darth vader
+thanos
+--- 3
+voldemort
+bowser
+scar
+loki
+ursula
+maleficent
+green goblin
+--- 10
+cruella
+jafar
+captain hook
+lex luthor
+venom
+plankton
+dr doofenshmirtz
+the grinch
+emperor palpatine
+evil queen
+gaston
+hades
+pennywise
+harley quinn
+sauron
+penguin
+riddler
+bane
+doctor octopus
+kylo ren
+--- 30
+# Past here an answer scores 70: villains most people know, but few say first.
+ultron
+killmonger
+magneto
+hela
+mother gothel
+hans
+syndrome
+lord farquaad
+gru
+dr eggman
+ganon
+megamind
+shredder
+megatron
+wicked witch of the west
+freddy krueger
+jason voorhees
+michael myers
+chucky
+dracula
+mysterio
+vulture
+electro
+sandman
+catwoman
+two-face
+scarecrow
+poison ivy
+mr freeze
+darth maul
+jabba the hutt
+count dooku
+boba fett
+grievous
+shere khan
+lady tremaine
+yzma
+dr facilier
+team rocket
+gollum
+saruman
+agent smith
+mojo jojo
+wario
+waluigi
+king k rool
+lotso
+zurg
+randall boggs
+vector
+tai lung
+bowser jr
+king boo
+draco malfoy
+bellatrix lestrange
+dolores umbridge
+red skull
+kang
+carnage
+doctor doom
+zod
+darkseid
+deathstroke
+kingpin
+lizard
+mr burns
+sideshow bob
+swiper
+gargamel
+skeletor
+ghostface
+terminator
+frieza
+fire lord ozai
+azula
+bill cipher
+shego
+sephiroth
+freddy fazbear
+springtrap
+ender dragon
+herobrine
+impostor
+vecna
+demogorgon
+donkey kong
+mewtwo
+giovanni
+dementors
+stormtroopers
+davy jones
+queen of hearts
+big bad wolf
+him
+godzilla
+king kong
+frankenstein
+hannibal lecter
+ra's al ghul
+galactus
+mystique
+apocalypse
+homelander
+sukuna
+muzan
+orochimaru
+madara
+cell
+majin buu
+lord shen
+te ka
+ernesto de la cruz
+bellwether
+captain barbossa
+white witch
+snoke
+jango fett
+
+[lure]
+# The "clever" picks lots of people reach for.
+regina george
+hans gruber
+hal 9000
+dr evil
+biff tannen
+sid phillips
+count olaf
+wile e coyote
+
+[gem]
+# Real, findable, and a small joy to think of: the Nightmare Before Christmas bogeyman, the judge from Roger Rabbit,
+# the rat from The Great Mouse Detective, the skeleton lord of The Black Cauldron, Metroid's boss, Cuphead's casino manager, the witch
+# from The Sword in the Stone and the Bald Mountain demon from Fantasia.
+oogie boogie
+judge doom
+professor ratigan
+horned king
+mother brain
+king dice
+madam mim
+chernabog
+
+[deep]
+
+[add]
+# Wacky Races villain (now allowed in check-safe.js)
+Dick Dastardly
+# ---- more spellings for answers the list already has
+darth vader|lord vader|anakin skywalker|anakin|darth vadar|dark vader
+voldemort|he who must not be named|you know who|tom riddle|tom marvolo riddle|the dark lord|voldermort|voldemorte
+thanos|the mad titan|mad titan
+bowser|king koopa|king bowser|bowzer
+emperor palpatine|the emperor|emperor|sidious|darth sideous|emperor sheev palpatine
+lex luthor|lex|luthor|lex luther
+doctor octopus|doctor octavius|dr octopus|dr ock|doc oc|dr otto octavius
+harley quinn|harley|harley quin|harleen quinzel
+two-face|twoface
+mr freeze|mister freeze|dr freeze|doctor freeze|victor fries|dr victor fries
+killmonger|erik killmonger|eric killmonger|kill monger|n'jadaka
+hela|hela goddess of death
+doctor doom|doom|doctor victor von doom
+deathstroke|slade
+reverse flash|zoom
+ursula|ursula the sea witch|the sea witch|sea witch
+jafar|jaffar|jafaar
+maleficent|malificent|maleficient|malificient
+cruella|cruella deville|cruella de ville|cruela|cruela de vil|cruella de vill
+captain hook|hook|capt hook|james hook|captain hook peter pan
+mother gothel|gothel|mother gothal
+shere khan|sher khan|shere kahn|sheer khan|shir khan
+evil queen|wicked queen|queen grimhilde|grimhilde|snow whites stepmother|regina mills
+lady tremaine|evil stepmother|cinderellas stepmother|the stepmother
+hans|prince hans|hans westergaard|prince hans of the southern isles
+yzma|izma|ezma
+dr facilier|doctor facilier|facilier|shadow man|the shadow man|dr facillier
+ganon|calamity ganon|gannon|gannondorf
+dr eggman|doctor eggman|dr robotnik|doctor robotnik|ivo robotnik|dr ivo robotnik|egg man
+king k rool|k rool|king krool|kaptain k rool
+sauron|eye of sauron|lord sauron|the dark lord sauron
+saruman|saruman the white|sarumon
+gollum|smeagol|golum|gollum smeagol
+kylo ren|kylo|ben solo
+boba fett|bobba fett|boba fet
+jabba the hutt|jabba the hut|jaba the hutt|jaba the hut|jaba
+count dooku|dooku|darth tyranus|count duku
+darth maul|maul
+hannibal lecter|hannibal|hannibal lector|dr lecter|dr hannibal lecter|hannibal the cannibal
+freddy krueger|freddy kruger|freddie krueger|krueger|fred krueger|freddy kreuger
+jason voorhees|jason|jason vorhees|jason vorhes
+michael myers|micheal myers|michael meyers
+pennywise|pennywise the clown|pennywise the dancing clown|penny wise|it
+chucky|chuckie|charles lee ray|chucky doll
+dracula|count dracula
+frankenstein|frankensteins monster|frankenstein monster
+king kong|kong
+plankton|sheldon plankton|sheldon j plankton
+dr doofenshmirtz|doctor doofenshmirtz|heinz doofenshmirtz|dr heinz doofenshmirtz|doof|dr doof|doofensmirtz|doofenschmirtz|dr doofensmirtz
+team rocket|jessie and james|jessie james and meowth
+mr burns|montgomery burns|c montgomery burns|charles montgomery burns|mister burns|monty burns
+the wicked witch|wicked witch|elphaba|wicked witch of the east
+sheriff of nottingham|the sheriff|sheriff
+moriarty|professor moriarty|james moriarty|jim moriarty
+catwoman|cat woman
+poison ivy|ivy
+darkseid|darkside
+mystique|raven darkholme
+sabretooth|sabertooth|victor creed
+juggernaut|cain marko
+sandman|flint marko
+Lizard|dr connors|curt connors|dr curt connors
+Kingpin|king pin
+Buddy Pine|syndrome
+Lotso|lotso huggin bear|lots o huggin bear|lotso bear
+Claude Frollo|judge frollo|judge claude frollo|frolo
+White Witch|jadis the white witch|queen jadis
+Helmut Zemo|zemo
+Grigori Rasputin|rasputin
+Edgar Balthazar|edgar|edgar the butler
+Gabriel Agreste|hawkmoth|shadow moth
+Master Garmadon|garmadon
+Professor Ratigan|ratigan|padraic ratigan
+Madam Medusa|madame medusa
+Bill Sykes|sykes|bill sikes
+Governor Ratcliffe|ratcliffe
+King Candy|turbo
+Gellert Grindelwald|grindelwald|grindlewald
+Frieza|freeza|freiza|lord frieza
+Light Yagami|kira|light
+Dr. Drakken|drakken|doctor drakken
+Rita Repulsa|rita
+Lord Zedd|zedd|lord zed
+Ice King|simon petrikov
+Krang|kraang
+Marvin the Martian|marvin martian|marvin
+Big Bad Wolf|wolf
+Smaug|smaug the dragon
+Ocean Master|orm|king orm
+Robbie Rotten|robby rotten
+Chantel DuBois|captain dubois|dubois
+Ming the Merciless|ming|emperor ming
+Honest John|foulfellow
+Madam Mim|mad madam mim|madame mim
+Vladimir Harkonnen|baron harkonnen|baron vladimir harkonnen
+Feyd-Rautha|feyd
+Arnim Zola|zola
+William Stryker|stryker|colonel stryker
+Iron Monger|obadiah stane|stane|obadiah
+Mandarin|wenwu|xu wenwu
+Klaw|klaue
+Mac Gargan|scorpion
+Mick Rory|heatwave
+Jigsaw|john kramer|billy the puppet|jigsaw killer
+Mister Hyde|hyde|jekyll and hyde|dr jekyll and mr hyde|dr jekyll
+Mister X|mr x
+Creeper|creepers|minecraft creeper
+Kangaroo|sour kangaroo
+Brain|pinky and the brain
+Wizard|wizard of oz
+Reaper|reapers
+# ---- Disney and Pixar
+Zurg|emperor zurg|evil emperor zurg
+Sid Phillips|sid|sid from toy story
+Stinky Pete|the prospector|prospector|stinky pete the prospector
+Al McWhiggin|al from toy story|the chicken man
+Gabby Gabby
+Randall Boggs|randall|randal
+Mr Waternoose|waternoose|henry waternoose|henry j waternoose
+Chick Hicks
+Professor Z|professor zundapp
+Jackson Storm
+Charles Muntz|muntz
+Chef Skinner|skinner
+AUTO|autopilot|auto from wall e
+Mor'du
+Ernesto de la Cruz|ernesto|de la cruz
+Screenslaver|evelyn deavor
+Bomb Voyage
+Omnidroid|the omnidroid
+Darla|darla sherman
+Bellwether|dawn bellwether|assistant mayor bellwether|mayor bellwether
+Te Ka|teka
+Tamatoa
+Duke of Weselton|weselton|duke of weaselton|the duke
+Yokai|robert callaghan|professor callaghan|callaghan
+King Magnifico|magnifico
+Namaari
+The Druun|druun
+Iago
+The Hyenas|hyenas|shenzi banzai and ed|shenzi|banzai
+Zira
+Kiros
+Pain and Panic|panic
+Mr Smee|smee|mister smee
+Flotsam and Jetsam|flotsam|jetsam
+Morgana
+Lucifer|lucifer the cat|lucifer morningstar
+Anastasia and Drizella|the stepsisters|ugly stepsisters|wicked stepsisters|evil stepsisters|drizella|anastasia tremaine
+Kaa
+King Louie
+Horned King
+Captain Gantu|gantu
+Dr Hamsterviel|hamsterviel|doctor hamsterviel
+Jumba|dr jumba|jumba jookiba
+Commander Rourke|rourke|lyle rourke
+Scroop
+Long John Silver|john silver
+Alameda Slim
+Bowler Hat Guy|goob|doris
+LeFou|le fou
+Monstro|monstro the whale
+Jasper and Horace|horace and jasper|horace
+Kronk
+Sabor
+Si and Am|the siamese cats|siamese cats
+Sir Hiss
+Dr Calico|calico
+Stabbington Brothers|the stabbington brothers|stabbingtons
+Wreck-It Ralph|ralph
+Anton Ego
+Anxiety
+Ercole Visconti|ercole
+Lord Grigon|grigon
+Oogie Boogie|oogie boogie man|oogy boogy|oogie
+The Boogeyman|boogeyman|bogeyman|boogie man
+Judge Doom
+Winifred Sanderson|sanderson sisters|the sanderson sisters|winnie sanderson|winifred
+Davy Jones
+Captain Barbossa|barbossa|hector barbossa
+Cutler Beckett|lord beckett|lord cutler beckett|beckett
+The Kraken|kraken
+Blackbeard|marshall d teach|edward teach
+Miraz|king miraz
+Queen Narissa|narissa
+Uma
+Sharpay Evans|sharpay
+Master Control Program|mcp|master control
+CLU|clu 2
+Pete|peg leg pete|pegleg pete|black pete
+Phantom Blot|the phantom blot
+Mortimer Mouse
+Magica De Spell|magica
+Flintheart Glomgold|glomgold
+The Beagle Boys|beagle boys
+Don Karnage
+Negaduck
+Megavolt
+Quackerjack
+Fat Cat
+Professor Nimnul|nimnul|norton nimnul
+Mozenrath
+Duke Igthorn|igthorn
+Janja
+Gross Sisters|the gross sisters
+Chuckles the Silly Piggy|dark lord chuckles the silly piggy|dark lord chuckles
+# ---- DreamWorks, Illumination and other animated films
+Lord Farquaad|farquaad|farquad|lord farquad|lord farquard
+Fairy Godmother|the fairy godmother
+Prince Charming|charming
+Rumpelstiltskin|rumplestiltskin|rumpel
+Jack Horner|big jack horner|little jack horner
+Death|death the wolf
+Tai Lung|tailung
+Lord Shen|shen
+Kai|general kai|kai the collector
+Drago Bludvist|drago
+Grimmel|grimmel the grisly
+Red Death|the red death
+Gru|felonius gru
+Megamind
+El Macho
+Balthazar Bratt|bratt
+Minions|minion|the minions
+Dave the Octopus|dr octavius brine
+The Fossa|fossa|foosa
+Nigel|nigel the cockatoo
+The Bergens|bergens|bergen
+Queen Barb|barb
+Velvet and Veneer
+Snowball|snowball the bunny
+Aloysius O'Hare|ohare|mr ohare
+The Once-ler|once ler|onceler
+Pitch Black|pitch
+Mrs Tweedy|mrs tweedy|the tweedys|melisha tweedy
+Chester V
+Rattlesnake Jake
+Chakal
+Mr McGregor|mcgregor|farmer mcgregor
+Millicent Clyde|millicent
+Phoenix Buchanan
+Rothbart|von rothbart
+Hexxus
+Darla Dimple
+Kent Mansley
+Ruber
+Carface|carface carruthers
+Jenner
+Cat R Waul
+Sharptooth
+Mr Electric|mister electric
+The Monstars|monstars
+Gwi-Ma|gwima
+Saja Boys|the saja boys|saja boy
+Jinu
+Shen Gongbao
+Yubaba
+Witch of the Waste|the witch of the waste
+Colonel Muska|muska
+Lady Eboshi|eboshi
+No-Face|noface|kaonashi
+# ---- TV cartoons
+Sideshow Bob|side show bob|bob terwilliger|robert terwilliger
+Kang and Kodos|kodos
+Fat Tony
+Nelson Muntz|nelson
+Snake Jailbird|snake
+Hank Scorpio
+Russ Cargill|cargill
+Giant Chicken|ernie the giant chicken|the giant chicken
+ManBearPig|man bear pig
+Professor Chaos
+Evil Morty
+Rick Prime
+Scary Terry
+Bill Cipher|bill cypher
+Gideon Gleeful|gideon|lil gideon|little gideon
+Toffee
+Ludo Avarius|ludo
+Emperor Belos|belos|philip wittebane
+King Andrias|andrias
+Lord Dominator|dominator
+Lord Hater|hater
+Duff Killigan|killigan
+Father|father from kids next door
+Delightful Children From Down the Lane|delightful children|the delightful children
+The Toiletnator|toiletnator
+Stickybeard
+Mandark
+Fuzzy Lumpkins|fuzzy lumpkin
+Princess Morbucks|morbucks
+Gangreen Gang|the gangreen gang
+Rowdyruff Boys|the rowdyruff boys
+Vlad Plasmius|vlad masters|plasmius
+Skulker
+Ember McLain|ember
+Dan Phantom|dark danny
+Box Ghost|the box ghost
+Technus
+Denzel Crocker|mr crocker|crocker
+Vicky|icky vicky|vicky the babysitter
+Dark Laser
+Anti-Cosmo
+Norm the Genie
+Foop
+Professor Calamitous|calamitous
+King Goobot|goobot
+Flying Dutchman|the flying dutchman
+DoodleBob
+Burger Beard
+Swiper|swiper the fox
+Angelica Pickles|angelica
+Invader Zim|zim
+Fire Lord Ozai|ozai|firelord ozai|fire lord|phoenix king ozai
+Azula|princess azula
+Admiral Zhao|zhao|commander zhao
+Long Feng
+Zuko|prince zuko
+Amon
+Kuvira
+Zaheer
+Unalaq
+Vaatu
+Combustion Man
+Control Freak
+Mumbo|mumbo jumbo
+Cinderblock
+Kevin 11|kevin levin|kevin eleven
+Dr Animo|doctor animo|animo
+Hex
+Albedo
+Malware
+Dastardly|dastardly and muttley
+Muttley
+Snidely Whiplash
+Boris Badenov|boris and natasha|boris
+Natasha Fatale|natasha
+Elmer Fudd
+Wile E Coyote|wiley coyote|the coyote|coyote|wile coyote|wile e
+Yosemite Sam
+Sylvester|sylvester the cat
+Tasmanian Devil|taz
+Witch Hazel
+Rocky and Mugsy
+Gossamer
+Bluto|brutus
+Sea Hag|the sea hag
+Buzz Buzzard
+Azrael|azrael the cat
+Evil-Lyn
+Trap Jaw
+Hordak
+Horde Prime
+Catra
+Shadow Weaver
+Mumm-Ra|mumra
+Cobra Commander
+Destro
+The Baroness|baroness
+Storm Shadow
+Zartan
+Starscream
+Soundwave
+Unicron
+The Fallen|megatronus
+Sentinel Prime
+Lockdown
+Scorponok
+Barricade
+Devastator
+Decepticons|decepticon|the decepticons
+Bebop and Rocksteady|bebop|rocksteady
+Baxter Stockman
+Foot Clan|the foot clan|foot soldiers|the foot
+Rat King|the rat king
+Superfly
+The Overlord|overlord
+Pythor
+Rex Dangervest
+Carmen Sandiego|carmen san diego
+The Hooded Claw|hooded claw
+Space Kook
+Captain Cutler|ghost of captain cutler
+Miner Forty-Niner|miner 49er
+Ghost Clown|the ghost clown
+Scrappy-Doo|scrappy
+Lemongrab|earl of lemongrab
+Hunson Abadeer
+Magic Man
+White Diamond
+Yellow Diamond
+Jasper
+Spinel
+Lila Rossi|lila
+Mayor Humdinger|humdinger
+Romeo
+Luna Girl
+Night Ninja
+Diesel 10
+Devious Diesel|diesel
+Zach Varmitech|varmitech
+The Hacker|hacker
+Katz
+Le Quack
+Eustace Bagge|eustace
+King Ramses|ramses
+Freaky Fred
+Scaramouche
+Kanker Sisters|the kanker sisters|the kankers|kankers
+Bendy|ink bendy|ink demon|the ink demon
+Roger Klotz
+Vexus|queen vexus
+Lord Boxman|boxman
+Black Hat
+Eris
+General Skarr|skarr
+Hector Con Carne|con carne
+The Trix|trix|icy|darcy|stormy
+Valtor
+XANA
+Nightmare Moon
+Discord
+Queen Chrysalis|chrysalis
+King Sombra
+Lord Tirek|tirek
+Cozy Glow
+Storm King|the storm king
+No Heart
+Purple Pie Man|the peculiar purple pieman|pieman|purple pieman
+Zarkon|king zarkon|emperor zarkon
+Haggar
+Lotor|prince lotor
+Venger
+Zorak
+Simon Bar Sinister
+Dr Zin|doctor zin
+Rastapopoulos|roberto rastapopoulos
+The Daltons|daltons|dalton brothers|the dalton brothers
+The Groke|groke
+Baron Greenback|greenback
+The Mysterons|mysterons
+Gian|takeshi goda
+Baikinman
+John the Don
+Skibidi Toilet|skibidi toilets|skibidi
+Silco
+Ambessa|ambessa medarda
+Carmilla
+# ---- anime
+Giovanni
+Jessie
+James
+Meowth
+Mewtwo
+Team Galactic
+Team Plasma
+Team Magma
+Team Aqua
+Team Skull
+Team Flare
+Cyrus
+Ghetsis
+Lysandre
+Guzma
+Lusamine
+Necrozma
+Eternatus
+Myotismon
+Devimon
+Piedmon
+Maximillion Pegasus|pegasus
+Seto Kaiba|kaiba
+Marik|marik ishtar
+Yami Bakura|bakura
+Queen Beryl|beryl
+Majin Buu|buu|kid buu|super buu|fat buu
+Vegeta|prince vegeta
+Raditz
+Nappa
+Captain Ginyu|ginyu|ginyu force|the ginyu force
+Broly
+Cooler
+Zamasu|goku black|black goku
+Beerus|lord beerus
+Jiren
+Dr Gero|doctor gero
+Android 17
+Android 18
+King Piccolo|piccolo|demon king piccolo
+Emperor Pilaf|pilaf
+Red Ribbon Army|the red ribbon army
+Garlic Jr|garlic junior
+Janemba
+Orochimaru
+Madara Uchiha|madara
+Pain|pein|nagato
+Itachi Uchiha|itachi
+Obito Uchiha|obito|tobi
+Akatsuki|the akatsuki
+Kaguya Otsutsuki|kaguya
+Zabuza|zabuza momochi
+Gaara
+Kabuto|kabuto yakushi
+Deidara
+Sasori
+Hidan
+Kakuzu
+Kisame
+Danzo
+Sasuke Uchiha|sasuke
+Doflamingo|donquixote doflamingo
+Kaido
+Big Mom|charlotte linlin
+Buggy|buggy the clown
+Arlong
+Enel|eneru
+Rob Lucci|lucci
+Gecko Moria|moria
+Don Krieg
+Spandam
+Magellan
+Caesar Clown
+Sosuke Aizen|aizen
+Yhwach
+Grimmjow
+Ulquiorra
+Gin Ichimaru|gin
+Muzan Kibutsuji|muzan|kibutsuji muzan
+Akaza
+Doma|douma
+Kokushibo
+Rui
+Daki
+Gyutaro
+Enmu
+Gyokko
+Hantengu
+Sukuna|ryomen sukuna
+Mahito
+Suguru Geto|geto
+Kenjaku
+Jogo
+Toji Fushiguro|toji
+Hanami
+Choso
+Tomura Shigaraki|shigaraki|tomura
+Himiko Toga|toga
+Stain|hero killer stain|hero killer
+Overhaul|kai chisaki
+League of Villains|the league of villains
+Muscular
+Twice
+Kurogiri
+Nomu
+Gentle Criminal
+Zeke Yeager|zeke|beast titan|the beast titan|zeke jaeger
+Reiner Braun|reiner|armored titan|the armored titan
+Bertholdt Hoover|bertholdt|colossal titan|the colossal titan|bertolt
+Annie Leonhart|annie|female titan|the female titan
+Eren Yeager|eren|eren jaeger
+Hisoka
+Meruem
+Chrollo Lucilfer|chrollo
+Phantom Troupe|the phantom troupe
+Envy
+Gluttony
+Greed
+Pride
+King Bradley|fuhrer bradley|bradley
+Shou Tucker|tucker
+Kimblee
+Dio Brando|dio
+Yoshikage Kira|kira yoshikage
+Diavolo
+Enrico Pucci|pucci|father pucci
+Kars
+Funny Valentine
+Boros|lord boros
+Garou
+Vaccine Man
+Deep Sea King|the deep sea king
+Griffith
+Johan Liebert|johan
+Vicious
+Millions Knives|knives
+Naraku
+Kayaba Akihiko|kayaba|heathcliff|akihiko kayaba
+Zeref
+Acnologia
+Makima
+Gun Devil|the gun devil
+Katana Man
+Toguro|younger toguro
+Sensui
+Askeladd
+Tetsuo Shima|tetsuo
+Char Aznable|char
+# ---- Star Wars, Harry Potter, Middle-earth
+Snoke|supreme leader snoke
+Captain Phasma|phasma
+General Hux|hux|armitage hux
+Grand Moff Tarkin|tarkin|governor tarkin|moff tarkin
+Jango Fett
+Grand Admiral Thrawn|thrawn|admiral thrawn
+Moff Gideon
+Asajj Ventress|ventress
+Cad Bane
+Darth Revan|revan
+Darth Malak|malak
+Darth Nihilus|nihilus
+Darth Plagueis|plagueis|darth plagueis the wise
+Greedo
+Bossk
+Stormtroopers|stormtrooper|storm troopers|storm trooper|imperial stormtroopers
+The Empire|galactic empire|the galactic empire|empire
+The Sith|sith|sith lord|sith lords
+The First Order|first order
+Orson Krennic|krennic|director krennic
+Grand Inquisitor|the grand inquisitor|inquisitor
+Savage Opress
+Sebulba
+Nute Gunray|gunray
+Rancor|the rancor
+Sarlacc|sarlacc pit
+Tusken Raiders|tusken raider|sand people
+Bellatrix Lestrange|bellatrix|bellatrix lestrang
+Draco Malfoy|draco|malfoy
+Lucius Malfoy|lucius
+Dolores Umbridge|umbridge|professor umbridge|delores umbridge
+Severus Snape|snape|professor snape
+Peter Pettigrew|wormtail|pettigrew|scabbers
+Dementors|dementor|the dementors
+Death Eaters|death eater|the death eaters
+Professor Quirrell|quirrell|quirinus quirrell|quirrel
+Barty Crouch Jr|barty crouch junior|barty crouch
+Fenrir Greyback|greyback
+Nagini
+Dudley Dursley|dudley
+Vernon Dursley|uncle vernon|the dursleys|dursleys
+Gilderoy Lockhart|lockhart
+Crabbe and Goyle|crabbe|goyle
+Witch-king of Angmar|witch king|the witch king|witch king of angmar
+Nazgul|the nazgul|ringwraiths|ring wraiths|ringwraith|black riders
+Balrog|the balrog|durins bane
+Azog|azog the defiler
+Shelob
+Grima Wormtongue|wormtongue|grima
+Orcs|orc|the orcs|uruk hai
+Lurtz
+Morgoth|melkor
+# ---- films: superheroes
+Ra's al Ghul|ra s al ghul|rhas al ghul
+Killer Croc|waylon jones|croc
+Man-Bat
+Court of Owls|the court of owls
+Amanda Waller|waller
+Condiment King
+Polka-Dot Man
+Killer Moth
+Mister Mind
+Pied Piper
+Black Hand
+Nekron
+Legion of Doom|the legion of doom
+Suicide Squad|the suicide squad|task force x
+Sinister Six|the sinister six
+Brotherhood of Mutants|the brotherhood|brotherhood of evil mutants
+Masters of Evil
+Evil Superman|injustice superman|regime superman
+Ego the Living Planet|ego
+Yellowjacket|darren cross|yellow jacket
+Whiplash|ivan vanko
+Aldrich Killian|killian
+Winter Soldier|the winter soldier|bucky barnes|bucky
+Kaecilius
+Gorr the God Butcher|gorr
+Namor
+Scarlet Witch|wanda maximoff|wanda
+Agatha Harkness|agatha
+Proxima Midnight
+Corvus Glaive
+Cull Obsidian
+Black Order|the black order
+Chitauri|the chitauri
+Surtur
+Grandmaster|the grandmaster
+Alexander Pierce
+Hydra|the hydra|lernaean hydra
+Prowler|the prowler|aaron davis
+Sentinels|sentinel|the sentinels
+Dark Phoenix|phoenix
+Ajax|francis
+Omega Red
+Skrulls|skrull|the skrulls
+The Void|void
+Red Hulk|thunderbolt ross|general ross|thaddeus ross
+Rabban|beast rabban|glossu rabban
+Homelander
+# ---- films: classics, adventure, family
+The Terminator|terminator|t 800|t800
+T-1000|t1000
+Skynet
+HAL 9000|hal|hal9000
+Xenomorph|the xenomorph|xenomorphs|alien|aliens
+Alien Queen|the alien queen|xenomorph queen
+Predator|the predator|yautja
+Hans Gruber
+Harry and Marv|the wet bandits|wet bandits|sticky bandits|marv|marv and harry
+Biff Tannen|biff|buford tannen
+Johnny Lawrence
+John Kreese|kreese|sensei kreese
+Cobra Kai
+Terry Silver
+Ivan Drago
+Clubber Lang
+Shooter McGavin
+Regina George|regina
+Prince Humperdinck|humperdinck
+Vizzini
+Count Rugen|the six fingered man|six fingered man
+Jareth|jareth the goblin king
+Gmork
+Skeksis|the skeksis
+Flying Monkeys|the flying monkeys|winged monkeys
+Miss Gulch|almira gulch
+Mombi
+Madame Morrible|morrible
+Count Olaf
+Child Catcher|the child catcher
+Miss Hannigan
+Miss Trunchbull|trunchbull|agatha trunchbull
+Grand High Witch|the grand high witch
+Slugworth|arthur slugworth
+Other Mother|the other mother|beldam|the beldam
+Goldfinger|auric goldfinger
+Dr No|doctor no|dr julius no
+Jaws|the shark from jaws|jaws the shark|shark from jaws
+Oddjob|odd job
+Scaramanga|francisco scaramanga|the man with the golden gun
+Le Chiffre
+Raoul Silva|silva
+Safin|lyutsifer safin
+Alec Trevelyan|trevelyan|006
+Rosa Klebb
+Hugo Drax
+Max Zorin|zorin
+Emilio Largo|largo
+Xenia Onatopp|onatopp
+Nick Nack
+Baron Samedi
+SPECTRE
+Dante Reyes|dante
+Cipher
+Deckard Shaw
+Owen Shaw
+Solomon Lane
+Rene Belloq|belloq
+Mola Ram
+Major Toht|toht|arnold toht
+Walter Donovan
+T. rex|tyrannosaurus rex|tyrannosaurus|rexy|trex
+Velociraptors|velociraptor|raptors|raptor|the raptors
+Indominus Rex|indominus
+Indoraptor
+Dennis Nedry|nedry
+Spinosaurus
+Mechagodzilla
+King Ghidorah|ghidorah|monster zero
+Gigan
+Destoroyah
+Skar King|the skar king
+Cloverfield Monster|cloverfield|clover
+The Thing
+Gremlins|gremlin|the gremlins|stripe
+Graboids|graboid
+Audrey II|audrey 2|audrey two|the plant from little shop of horrors
+Stay Puft Marshmallow Man|stay puft|marshmallow man|staypuft
+Gozer|gozer the gozerian
+Zuul
+Vigo the Carpathian|vigo
+Slimer
+Beetlejuice|betelgeuse|beetle juice
+The Mummy|mummy|imhotep
+Wolf Man|the wolf man|wolfman|werewolf|the werewolf
+Invisible Man|the invisible man
+Phantom of the Opera|the phantom of the opera|the phantom|phantom
+Count Orlok|nosferatu|orlok
+Creature from the Black Lagoon|the creature from the black lagoon|gill man|the gill man
+Victor Frankenstein|dr frankenstein|doctor frankenstein
+Igor
+Krampus
+Ghostface|ghost face|the ghostface killer|scream killer
+Billy Loomis|stu macher|billy and stu
+Leatherface|leather face
+Pinhead
+Candyman|candy man
+Samara|samara morgan|sadako|the girl from the ring
+Kayako|the grudge|grudge ghost
+Jack Torrance
+Annie Wilkes
+Norman Bates|norman
+Annabelle|annabelle doll
+Valak|the nun
+The Babadook|babadook
+M3GAN|megan
+Art the Clown
+Slender Man|slenderman|slender
+Carrie|carrie white
+Damien|damien thorn
+Pazuzu
+Cujo
+Christine
+Killer Klowns|killer klowns from outer space|killer clowns
+Esther
+The Grabber|grabber
+Mrs Voorhees|pamela voorhees
+Nurse Ratched|ratched
+Mr Potter|henry f potter|old man potter
+Hans Landa|colonel landa|landa
+Anton Chigurh|chigurh
+Keyser Soze|verbal kint
+Tyler Durden
+Gordon Gekko|gekko
+Commodus|emperor commodus
+Bill the Butcher|bill cutting
+Roy Batty|batty
+The Kurgan|kurgan
+Thulsa Doom
+Lord Humungus|humungus
+Immortan Joe
+Dementus
+ED-209
+Castor Troy
+Mini-Me
+Goldmember
+Dark Helmet|lord dark helmet
+President Skroob|skroob
+Zorg|jean baptiste emanuel zorg
+Colonel Quaritch|quaritch|miles quaritch|colonel miles quaritch
+Varang
+Cal Hockley|caledon hockley
+President Snow|coriolanus snow|snow
+President Coin|alma coin
+Cato
+Jeanine Matthews|jeanine
+Galbatorix
+Luke Castellan
+Mrs Coulter|marisa coulter
+The Volturi|volturi
+Fegan Floop|floop
+The Toymaker|toymaker
+Royal Pain|gwen grayson
+Van Pelt|hunter van pelt
+Kahmunrah
+The Fratellis|fratellis|mama fratelli
+Scut Farkus
+Burgermeister Meisterburger|burgermeister
+Heat Miser|snow miser
+Abominable Snowman|the abominable snowman|bumble|the bumble|abominable snow monster
+Jack Frost
+Javert|inspector javert
+Thenardier|the thenardiers|thenardiers
+Guy of Gisbourne|gisbourne
+Cardinal Richelieu|richelieu
+Milady de Winter|milady
+Big Brother
+Napoleon|napoleon the pig
+Jabberwock|the jabberwock|jabberwocky|the jabberwocky
+Mogambo
+Gabbar Singh|gabbar
+Bhallaladeva
+Malgosha
+# ---- TV
+Vecna|henry creel
+Demogorgon|the demogorgon|demagorgon
+Mind Flayer|the mind flayer|illithid
+Dr Brenner|brenner|martin brenner|doctor brenner
+Front Man|the front man
+Young-hee|red light green light doll|squid game doll
+Joffrey Baratheon|joffrey|king joffrey
+Cersei Lannister|cersei
+Ramsay Bolton|ramsay|ramsay snow
+Littlefinger|petyr baelish
+The Mountain|mountain|gregor clegane
+The Borg|borg|borg queen|the borg queen
+Klingons|klingon
+Daleks|dalek|the daleks
+Cybermen|cyberman|the cybermen
+The Master|master|missy
+Davros
+Weeping Angels|weeping angel|the weeping angels
+Cylons|cylon
+Cigarette Smoking Man|the cigarette smoking man|smoking man|cancer man
+The Governor|governor
+Negan
+Ivan Ooze
+Astronema
+# ---- games: Nintendo
+Bowser Jr|bowser junior|baby bowser
+King Boo
+Boo|boos
+Kamek|magikoopa
+Koopalings|the koopalings|koopa kids|ludwig von koopa|larry koopa|lemmy koopa|roy koopa|iggy koopa|wendy o koopa|morton koopa
+Goomba|goombas
+Koopa Troopa|koopa|koopas|koopa troopas
+Piranha Plant|piranha plants|pirahna plant
+Petey Piranha
+Chain Chomp|chain chomps
+Bullet Bill
+Shy Guy|shy guys
+Thwomp
+Dry Bones
+Hammer Bro|hammer bros|hammer brothers
+Lakitu
+Bob-omb|bobomb|king bob omb|king bobomb
+Wart
+Tatanga
+Donkey Kong|dk
+Waluigi
+Cackletta
+Dimentio
+Count Bleck
+Smithy
+King Olly
+The Broodals|broodals
+Kremlings|kremling|the kremlings
+Void Kong
+Zant
+Ghirahim
+Skull Kid|majora|majoras mask
+Vaati
+Demise
+Agahnim
+Dark Link|shadow link
+Yuga
+Master Kohga|kohga|yiga clan|the yiga clan
+Bokoblin|bokoblins|moblin|moblins
+Metal Sonic
+Shadow the Hedgehog|shadow
+Chaos|perfect chaos
+Infinite
+Zavok|deadly six|the deadly six
+Mephiles|mephiles the dark
+Black Doom
+Dr Wily|doctor wily|wily|dr albert wily
+Sigma
+Ridley
+Mother Brain
+Dark Samus
+Kraid
+Metroids|metroid
+SA-X
+Raven Beak
+Space Pirates|the space pirates
+King Dedede|dedede|king de de de
+Meta Knight|metaknight
+Marx
+Dark Matter
+Nightmare
+Magolor
+Whispy Woods|wispy woods
+Kracko
+Wolf O'Donnell|wolf odonnell|star wolf
+Giygas|gigyas
+Porky Minch|porky|pokey
+Master Hand
+Crazy Hand
+Tabuu
+Galeem
+Dharkon
+DJ Octavio|octavio
+Mr Grizz|grizz
+Bulborb|bulborbs|red bulborb
+King Hippo
+# ---- games: the rest
+Sephiroth
+Kefka|kefka palazzo
+Ultimecia
+Kuja
+Ardyn|ardyn izunia
+Jenova
+Seymour|seymour guado
+Golbez
+Exdeath
+Garland
+Shinra|rufus shinra|president shinra
+Professor Hojo|hojo
+Emet-Selch
+Xehanort|master xehanort
+Ansem|ansem seeker of darkness
+Xemnas
+Organization XIII|organization 13
+The Heartless|heartless
+Vanitas
+Lavos
+Magus
+Dragonlord|the dragonlord
+M. Bison|bison|dictator
+Akuma|gouki
+Vega
+Sagat
+Juri|juri han
+Shao Kahn|shao khan
+Shang Tsung
+Quan Chi
+Goro|prince goro
+Shinnok
+Kano
+Sindel
+Kronika
+Baraka
+Mileena
+Reptile
+Noob Saibot
+Sektor
+Heihachi Mishima|heihachi
+Kazuya Mishima|kazuya
+Devil Jin
+Rugal Bernstein|rugal
+Geese Howard|geese
+GLaDOS
+Wheatley
+G-Man|gman|the g man
+Dr Breen|wallace breen|breen
+The Combine|combine
+Headcrab|headcrabs
+Andrew Ryan
+Frank Fontaine|fontaine
+Big Daddy
+Comstock|zachary comstock|father comstock
+Handsome Jack
+Calypso Twins|the calypso twins|tyreen calypso
+Albert Wesker|wesker
+Nemesis
+Lady Dimitrescu|dimitrescu|alcina dimitrescu
+Mother Miranda
+Heisenberg|karl heisenberg
+Jack Baker
+Eveline
+William Birkin|birkin
+Umbrella Corporation|umbrella|umbrella corp
+Osmund Saddler|saddler
+Ramon Salazar|salazar
+Krauser
+Pyramid Head
+Necromorphs|necromorph
+Mr Scratch|mister scratch|the dark presence
+Wendigo|wendigos
+The Thin Man|thin man
+Liquid Snake|liquid
+Revolver Ocelot|ocelot
+Psycho Mantis
+Big Boss
+Solidus Snake|solidus
+Skull Face
+Vamp
+Senator Armstrong|armstrong
+Colonel Volgin|volgin
+The Lich King|lich king|arthas|arthas menethil
+Illidan|illidan stormrage
+Deathwing|neltharion
+Sylvanas|sylvanas windrunner
+Gul'dan
+Kil'jaeden
+Archimonde
+Sargeras
+Ragnaros
+Onyxia
+Kel'Thuzad
+C'Thun
+Garrosh|garrosh hellscream
+The Jailer|jailer|zovaal
+N'Zoth
+Xal'atath
+Burning Legion|the burning legion
+The Scourge|scourge
+Lilith
+Baal
+The Butcher|butcher
+Malthael
+Kerrigan|sarah kerrigan|queen of blades
+Arcturus Mengsk|mengsk
+The Zerg|zerg
+Doomfist
+Moira
+Ramattra
+Talon
+Sombra
+Viego|the ruined king|ruined king
+Mordekaiser
+Veigar
+Fiddlesticks
+Aatrox
+Revenant
+Doctor Slone|slone|dr slone
+Geno
+Cube Queen|the cube queen
+Arch-Illager
+Ender Dragon|the ender dragon|enderdragon
+The Wither|wither|wither boss
+Herobrine
+Enderman|endermen
+Zombies|zombie|the zombies
+The Warden|warden
+Piglins|piglin|piglin brute
+Pillagers|pillager|illagers|illager|evoker|vindicator
+Ghast|ghasts
+Impostor|imposter|the impostor|the imposter|among us impostor
+Freddy Fazbear|freddy|fazbear|freddie fazbear
+Bonnie|bonnie the bunny
+Chica|chica the chicken
+Foxy|foxy the pirate
+Springtrap|spring trap
+William Afton|afton|purple guy|the purple guy
+Golden Freddy
+The Marionette|marionette|the puppet|puppet
+Mangle
+Balloon Boy
+Circus Baby
+Ennard
+Vanny
+Glitchtrap
+Roxanne Wolf|roxy
+Montgomery Gator|monty
+Moondrop|daycare attendant|the daycare attendant
+The Mimic|mimic
+Huggy Wuggy|huggy
+Mommy Long Legs
+CatNap|cat nap
+The Prototype|prototype
+The Neighbor|neighbor|hello neighbor|mr peterson
+Granny
+Baldi
+Piggy
+Seek
+Figure
+Jumbo Josh
+Siren Head|sirenhead
+1x1x1x1
+John Doe
+Flowey|flowey the flower|omega flowey|photoshop flowey
+Asriel Dreemurr|asriel
+Chara
+Spamton|spamton g spamton
+Jevil
+King Dice
+The Radiance|radiance
+Grand Mother Silk
+Eye of Cthulhu
+Moon Lord
+Wall of Flesh
+Skeletron
+Plantera
+Lunatic Cultist
+Cthulhu
+Malenia|malenia blade of miquella
+Radahn|starscourge radahn|general radahn
+Godrick|godrick the grafted
+Radagon
+Elden Beast
+Rykard
+Morgott|margit|margit the fell omen
+Mohg
+Maliketh
+Messmer|messmer the impaler
+Gwyn|lord gwyn
+Ornstein and Smough|ornstein|smough
+Artorias
+Nameless King|the nameless king
+Pontiff Sulyvahn
+Father Gascoigne|gascoigne
+Gehrman
+Isshin|isshin the sword saint|isshin ashina
+Genichiro|genichiro ashina
+Guardian Ape
+Zeus
+Baldur
+Odin
+Heimdall
+The Covenant|covenant
+Prophet of Truth|high prophet of truth
+Gravemind
+The Flood|flood
+The Didact|didact
+Atriox
+Cortana
+Tartarus
+Guilty Spark|343 guilty spark
+The Banished|banished
+Oryx|oryx the taken king
+The Witness|witness
+Savathun
+Crota
+Ghaul|dominus ghaul
+Calus|emperor calus
+Saren|saren arterius
+Sovereign
+Harbinger
+The Illusive Man|illusive man
+Kai Leng
+Corypheus
+Solas|fen harel|the dread wolf
+The Archdemon|archdemon
+Loghain
+Alduin|alduin the world eater
+Dagoth Ur
+Mehrunes Dagon
+Molag Bal
+Miraak
+Harkon|lord harkon
+Mannimarco
+The Thalmor|thalmor
+Hermaeus Mora
+The Enclave|enclave
+Caesar|julius caesar|caesars legion
+Legate Lanius|lanius
+Benny
+The Institute|institute
+Frank Horrigan
+Super Mutants|super mutant
+Deathclaw|deathclaws
+Eredin|the wild hunt|wild hunt
+Gaunter O'Dimm|master mirror
+Dettlaff
+Adam Smasher
+Arasaka|yorinobu arasaka|saburo arasaka
+Templars|the templars|templar order|abstergo
+Rodrigo Borgia
+Cesare Borgia
+Haytham Kenway|haytham
+Al Mualim
+Vaas|vaas montenegro
+Pagan Min
+Joseph Seed
+Micah Bell|micah
+Dutch van der Linde|dutch
+Edgar Ross|agent ross
+Officer Tenpenny|tenpenny|frank tenpenny
+Big Smoke
+Dimitri Rascalov|dimitri
+Zoran Lazarevic|lazarevic
+Rafe Adler|rafe
+Abby|abby anderson
+Clickers|clicker
+Natla|jacqueline natla
+Ted Faro
+Khotun Khan
+Lord Saito|saito|the yotei six|yotei six
+Clockwerk
+Le Paradox
+Dr Nefarious|doctor nefarious|nefarious
+Chairman Drek|drek
+Emperor Tachyon|tachyon
+Baron Praxis|praxis
+Dr Neo Cortex|cortex|neo cortex|doctor neo cortex|dr cortex|doctor cortex
+Uka Uka
+N. Gin
+Tiny Tiger
+Dingodile
+N. Tropy|nefarious tropy
+N. Brio
+Ripper Roo
+Nitros Oxide|oxide
+Gnasty Gnorc
+Ripto
+The Sorceress|sorceress
+Malefor
+Mr Dark|mister dark
+Razorbeard|admiral razorbeard
+Rabbids|the rabbids|raving rabbids|rabbid
+Gruntilda|grunty
+Coach Oleander|oleander
+Specter
+Pac-Man Ghosts|pacman ghosts|blinky|pinky|inky|clyde|blinky pinky inky and clyde|ghosts|ghost
+Space Invaders|the space invaders|invaders
+Coily
+Red Falcon
+Psy-Crow
+LeChuck|le chuck|ghost pirate lechuck
+Purple Tentacle
+Cyberdemon
+Icon of Sin
+Khan Maykr
+Spider Mastermind
+Makarov|vladimir makarov
+General Shepherd|shepherd
+Raul Menendez|menendez
+Zakhaev|imran zakhaev
+Richtofen|edward richtofen
+General RAAM|raam
+Queen Myrrah|myrrah
+The Locust|locust|locust horde
+Vergil
+Mundus
+Kamoshida
+Masayoshi Shido|shido
+Goro Akechi|akechi
+Yaldabaoth
+Manfred von Karma|von karma
+Damon Gant
+Dahlia Hawthorne
+Don Paolo
+Jean Descole|descole
+Monokuma
+Junko Enoshima|junko
+Monika|just monika
+Joja Corporation|joja|jojamart|joja corp|joja mart
+Dr Zomboss|zomboss|doctor zomboss
+Bad Piggies|the bad piggies|green pigs|the pigs from angry birds|angry birds pigs
+King Pig|king mudbeard|king leonard
+The Inspector|inspector
+Demon Monkeys|demon monkey|evil demon monkeys
+Herbert P Bear|herbert
+Dr Hare|doctor hare
+Malistaire|malistaire drake
+Dottore|il dottore
+Tartaglia|childe
+La Signora|signora
+The Fatui|fatui|fatui harbingers
+Ketheric Thorm|ketheric
+Orin the Red|orin
+Gortash|enver gortash
+Cazador
+Strahd|strahd von zarovich
+Tiamat
+Beholder|beholders
+Lolth
+Acererak
+Horus|horus lupercal
+Abaddon|abaddon the despoiler
+Nicol Bolas
+Emrakul
+
+[drop]
+# Heroes and bare first names that came in with the comic data.
+Hercules
+Hawkman
+Captain Atom
+Captain Comet
+Jack
+Jane
+Albert
+Law
+Post
+Alison DiLaurentis
+Nintendo Spokesman
+# Spellings that point a hero's or another villain's name at the wrong answer.
+deathstroke|terminator
+catwoman|cat
+Ultraman|clark kent
+Ultraman|kal el
+Malcolm Merlyn|ra's al ghul
+Veranke|spider-woman
+Veranke|jessica drew
+
+[show]
+Buddy Pine|Syndrome
+Mac Gargan|Scorpion
+Elijah Price|Mr. Glass
+Gabriel Agreste|Hawk Moth
+Master Garmadon|Lord Garmadon
+Helmut Zemo|Baron Zemo
+Mister Hyde|Mr. Hyde
+Mick Rory|Heat Wave

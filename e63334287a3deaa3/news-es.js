@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Favorites: star the games you love": "Favoritos: marca con una estrella tus juegos preferidos",
+    "Star your favorites": "Marca tus favoritos",
+    "Favorites": "Favoritos",
+    "Every game now has a star in its corner: tap it to make the game a favorite.": "Cada juego ahora tiene una estrella en la esquina: tócala para hacerlo favorito.",
+    "Your favorites get their own tab, Favorites, first in the row of game types, and the page opens on it whenever you have some.": "Tus favoritos tienen su propia pestaña, Favoritos, la primera de los tipos de juego, y la página se abre en ella cuando tienes alguno.",
+    "Favorites are yours alone: they're kept in your browser, and if you sign in with Google they follow you to your other devices.": "Los favoritos son solo tuyos: se guardan en tu navegador y, si inicias sesión con Google, te siguen a tus otros dispositivos.",
+    "Works on the phone page too.": "También funciona en la versión para celular.",
+    "When the tabs don't all fit, swipe or scroll the row of tabs sideways to see the rest.": "Cuando no entran todas las pestañas, desliza la fila de pestañas hacia los lados para ver el resto.",
+    "Deepword: way more answers on every question": "Deepword: muchas más respuestas en cada pregunta",
+    "Way more answers": "Muchas más respuestas",
+    "Deepword": "Deepword",
+    "Every question now takes far more right answers: hundreds on most, thousands on the big ones.": "Cada pregunta acepta muchas más respuestas correctas: cientos en la mayoría y miles en las grandes.",
+    "Every question has real deep answers to find, including a Seafloor find worth 100.": "Cada pregunta tiene respuestas profundas de verdad, incluido un hallazgo del fondo marino que vale 100.",
+    "Lots of wrong answers that used to sneak in no longer count.": "Muchas respuestas incorrectas que antes se colaban ya no cuentan.",
+    "New 2026 films, songs, games and roller coasters count too.": "También cuentan películas, canciones, juegos y montañas rusas nuevos de 2026.",
     "New game: Stringwatch": "Juego nuevo: Stringwatch",
     "Stringwatch": "Stringwatch",
     "Horror": "Terror",

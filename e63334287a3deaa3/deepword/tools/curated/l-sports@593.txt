@@ -1,0 +1,171 @@
+prompt: 593 | Name a sport you can do completely on your own
+# The filter names 83 sports you can do alone, all fair. Missing ones go under [add]. Water skiing and
+# wakeboarding stay out: someone has to drive the boat.
+
+[said]
+running
+swimming
+golf
+--- 3
+cycling
+skateboarding
+surfing
+skiing
+gymnastics
+bowling
+hiking
+--- 10
+yoga
+weightlifting
+snowboarding
+archery
+track
+rock climbing
+figure skating
+ice skating
+diving
+kayaking
+fishing
+marathon
+jump rope
+dance
+darts
+trampoline
+skydiving
+bouldering
+roller skating
+mountain biking
+--- 30
+high jump
+long jump
+pole vault
+shot put
+javelin
+discus
+sprinting
+hurdles
+triathlon
+canoeing
+paddleboarding
+scuba diving
+snorkeling
+rowing
+sailing
+bodybuilding
+powerlifting
+crossfit
+pilates
+tai chi
+parkour
+bmx
+longboarding
+horse riding
+hunting
+skipping
+mini golf
+disc golf
+cross country
+trail running
+aerobics
+inline skating
+walking
+snowshoeing
+cross country skiing
+bungee jumping
+windsurfing
+kitesurfing
+
+[lure]
+speedcubing
+sport stacking
+
+[deep]
+
+[gem]
+slacklining
+unicycling
+boomerang throwing
+orienteering
+mallakhamb
+kyudo
+fell running
+ultramarathon
+
+[add]
+# Solo events from athletics, gymnastics, climbing, cycling, flying, board sports and target sports.
+hunting
+ultramarathon
+ironman
+duathlon
+aquathlon
+swimrun
+wild swimming
+fell running
+skyrunning
+tower running
+indoor rowing
+race walking
+nordic walking
+hammer throw
+triple jump
+decathlon
+heptathlon
+steeplechase
+rope climbing
+calisthenics
+kettlebell sport
+strongman
+rhythmic gymnastics
+aerobic gymnastics
+tumbling
+mallakhamb
+speed climbing
+abseiling
+roller skiing
+ski touring
+freestyle skiing
+sandboarding
+mountainboarding
+skimboarding
+bodyboarding
+bodysurfing
+wing foiling
+foil surfing
+sea kayaking
+canoe slalom
+surf ski
+fly fishing
+ice fishing
+shooting
+axe throwing
+boomerang throwing
+kyudo
+track cycling
+cyclocross
+gravel racing
+artistic cycling
+handcycling
+wheelchair racing
+paramotoring
+gliding
+base jumping
+wingsuit flying
+indoor skydiving
+aerobatics
+sport kiting
+speedcubing
+sport stacking
+ballet
+breakdancing
+ice dance
+snowboard cross
+big air
+halfpipe
+slopestyle
+moguls
+bmx freestyle
+downhill mountain biking
+road cycling
+open water swimming
+
+[drop]

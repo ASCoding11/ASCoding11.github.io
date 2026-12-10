@@ -53,3 +53,7 @@ uromastyx
 xenops
 quahog
 uakari
+
+[drop]
+# Not a real animal: the yeti is a legend (the yeti crab, ranked above, is real).
+yeti

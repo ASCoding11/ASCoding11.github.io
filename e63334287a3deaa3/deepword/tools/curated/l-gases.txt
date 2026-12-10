@@ -1,0 +1,295 @@
+list: gases
+# Curated answers for the list "gases" (bank file l-gases.js), in our own words. How this file works is at the top
+# of tools/curate.js. Prompts that use the list:
+#   474 | Name a gas
+#
+# WHAT COUNTS. The question is simply "a gas", so compounds count as much as elements:
+#   - the eleven elements that are gases, and heavy hydrogen's two forms
+#   - any compound that is a gas at room temperature (it boils below about 25 degrees C), from carbon dioxide to
+#     the fluorides of the chip factories
+#   - named mixtures: air, natural gas, the fuel gases, the "damps" of coal mines, divers' and welders' mixes
+#   - kinds of gas ("greenhouse gas" and "noble gas" were there already, so "poison gas" and "ideal gas" join them)
+#   - the loose everyday answers prompts.js already takes (smoke, fumes, smog, wind, breath, plasma): they are
+#     hand-written and stay, and the two gases the body makes join them, because every class says them
+#   - NOT liquids that only smell like gas: petrol ("gas" in America), ether, chloroform, bromine by itself.
+# The data listed several gases twice ("oxygen gas" and "O2" beside oxygen, "CS gas" beside tear gas). The
+# duplicates are dropped and their names kept as spellings, so nothing a player typed before is refused now.
+# Formulas of three characters or more are taken as spellings (co2, ch4, nh3, h2s, so2, n2o, sf6). The data's
+# "o2" and "n2" are kept and "h2" joins them: without it the game read a typed "h2" as a short "h2s". No other
+# two-character spelling is added.
+# 77 answers was thin for a question this open: there are 180 now.
+#
+# HOW THE SCORES WORK HERE. [said] is what a class of 100 says, in order: 45 answers. The hand-written answers of
+# weight 3 or more are all ranked there. Everything else is deep (90).
+# Then: node tools/curate.js check gases
+
+[said]
+# What we breathe in, what we breathe out, and the one from the "pop" test.
+oxygen
+carbon dioxide
+hydrogen
+--- 3
+# Balloons, the air itself, the cooker, the alarm on the ceiling, the sign in the window.
+helium
+nitrogen
+methane
+carbon monoxide
+neon
+air
+propane
+--- 10
+# The rest of school science and of everyday life.
+argon
+chlorine
+steam
+ozone
+nitrous oxide
+butane
+krypton
+xenon
+radon
+ammonia
+fluorine
+smoke
+exhaust
+greenhouse gas
+tear gas
+sulfur dioxide
+hydrogen sulfide
+noble gas
+fumes
+vapor
+--- 30
+# Past here an answer scores 70: a gas most people have heard of, said by few.
+smog
+nitrogen dioxide
+acetylene
+cfcs
+lpg
+biogas
+nitrogen oxide
+nitric oxide
+hydrogen chloride
+ethane
+breath
+wind
+coal gas
+nerve gas
+poison gas
+
+[lure]
+# The "funny" and the "clever" answers that every class reaches for: the two gases the body makes, the gas of the
+# First World War, the gas of ghost stories, and the fourth state of matter (which prompts.js accepts).
+fart
+burp
+mustard gas
+swamp gas
+plasma
+
+[gem]
+# Real gases with a story: the heavy gas that makes a voice go deep, the gas that ripens bananas, the two heavy
+# kinds of hydrogen, the miners' name for the methane that explodes underground, the helium mix that deep divers
+# breathe, the biology-lab preservative that is really a gas, and the gas astronomers reported on Venus.
+sulfur hexafluoride
+ethylene
+tritium
+deuterium
+firedamp
+heliox
+formaldehyde
+phosphine
+
+[deep]
+# Nothing to write: every hand-written answer of weight 3 or more is ranked under [said].
+
+[add]
+# ---- more spellings for answers the list already has
+oxygen|oxygen gas|o2|dioxygen|oxygene|oxagen|oxogen
+nitrogen|nitrogen gas|n2|dinitrogen|nitrogan|nitogen
+chlorine|chlorine gas|cholrine
+ammonia|ammonia gas|nh3|amonia|ammonia vapor
+hydrogen|hydrogen gas|h2|dihydrogen|hydrogan|hyrdogen
+helium|helium gas|balloon gas|hellium|helim
+carbon dioxide|c02|carbonic acid gas|carbon dioxyde|carbon dixoide|carbondioxide
+carbon monoxide|carbon monoxyde|carbon monooxide|carbonmonoxide
+methane|methane gas|ch4|compressed natural gas|cng|methan
+air|compressed air|the air
+steam|water vapors
+neon|neon gas
+argon|argon gas|argone
+radon|radon gas|raddon|thoron
+krypton|krypton gas|kryptan
+xenon|xenon gas|xenan
+fluorine|fluorine gas|flurine
+ozone|trioxygen|ozone gas|ozon
+propane|propane gas|lp gas
+butane|butane gas|lighter gas
+nitrous oxide|n2o|nitrous|dinitrogen monoxide|happy gas
+exhaust|exhaust gas|exhaust gases|car fumes|tailpipe exhaust|diesel exhaust|diesel fumes
+greenhouse gas|ghg|greenhouse gasses
+sulfur dioxide|so2|sulfer dioxide
+hydrogen sulfide|h2s|hydrogen sulfid
+nitrogen dioxide|no2
+nitric oxide|nitrogen monoxide
+acetylene|oxyacetylene|acetelyne|acetaline
+ethylene|ethylene gas
+lpg|liquefied petroleum gas|liquid petroleum gas|autogas|bottled gas|calor gas
+biogas|bio gas|biomethane
+cfcs|chlorofluorocarbon
+hydrogen chloride|hcl gas|hcl
+noble gas|rare gas|noble gasses|inert gases
+vapor|vapors|vapours
+bromine vapour|bromine vapor|bromine gas
+deuterium|heavy hydrogen
+sulfur hexafluoride|sf6|sulfur hexaflouride
+carbonyl sulfide|carbonyl sulphide
+formaldehyde|methanal|formaldehyde gas
+dimethyl ether|methoxymethane|dme
+isobutane|methylpropane|r 600a
+phosphine|ph3|phosphine gas
+silane|sih4
+tear gas|cs gas|teargas|riot gas
+nerve gas|nerve agent|sarin gas|sarin|vx gas
+mustard gas|sulfur mustard|sulphur mustard|yperite
+coal gas|town gas|illuminating gas
+hydrogen cyanide|cyanide gas|hcn|prussic acid gas
+sulfuryl fluoride|vikane
+# ---- gases of the laboratory: small molecules that boil below room temperature
+Hydrogen fluoride
+Hydrogen bromide
+Hydrogen iodide
+Hydrogen selenide
+Hydrogen telluride
+Stibine
+Disilane
+Chlorine dioxide
+Chlorine trifluoride
+Nitrogen trifluoride
+Boron trifluoride
+Boron trichloride
+Silicon tetrafluoride
+Sulfur tetrafluoride
+Tungsten hexafluoride
+Oxygen difluoride
+Carbon tetrafluoride|tetrafluoromethane|cf4
+Dinitrogen tetroxide|nitrogen tetroxide
+Chloramine|chloramine gas|monochloramine
+Phosgene|carbonyl chloride
+Cyanogen
+Cyanogen chloride
+Nitrosyl chloride
+Dichlorine monoxide|chlorine monoxide
+Chlorine monofluoride
+Chlorine pentafluoride
+Carbonyl fluoride
+Phosphorus trifluoride
+Phosphorus pentafluoride
+Arsenic pentafluoride
+Selenium hexafluoride
+Tellurium hexafluoride
+Germanium tetrafluoride
+Dichlorosilane
+Helium-3|helium 3
+# ---- carbon compounds that are gases
+Neopentane
+Butene|butylene|1 butene
+Isobutylene|isobutene
+Butadiene|1 3 butadiene
+Propyne|methylacetylene
+Propadiene|allene
+Butyne|1 butyne|ethylacetylene
+Cyclopropane
+Cyclobutane
+Chloromethane|methyl chloride
+Bromomethane|methyl bromide
+Fluoromethane|methyl fluoride
+Chloroethane|ethyl chloride
+Fluoroethane|ethyl fluoride
+Vinyl fluoride
+Vinyl chloride|chloroethene
+Ethylene oxide|oxirane
+Tetrafluoroethylene
+Methylamine
+Dimethylamine
+Trimethylamine
+Ethylamine
+Methanethiol|methyl mercaptan|mercaptan
+# ---- the gases in fridges, air conditioners and fire extinguishers
+Dichlorodifluoromethane|r 12|freon 12|cfc 12
+Chlorodifluoromethane|r 22|freon 22|hcfc 22
+Tetrafluoroethane|r 134a|hfc 134a
+Difluoromethane|r 32
+Fluoroform|trifluoromethane|r 23
+Difluoroethane|r 152a
+Pentafluoroethane|r 125
+Tetrafluoropropene|r 1234yf|hfo 1234yf
+R-410A|r410a|puron
+Hexafluoroethane
+Octafluoropropane
+Fluorinated gas|fluorinated gases|f gases|f gas
+HFCs|hfc|hydrofluorocarbons|hydrofluorocarbon
+HCFCs|hcfc|hydrochlorofluorocarbons|hydrochlorofluorocarbon
+Halon|halons|halon 1301|halon 1211|bromotrifluoromethane|bromochlorodifluoromethane
+Perfluorocarbons|perfluorocarbon|pfcs
+# ---- fuel gases and the gases of mines, pipes and chimneys
+Syngas|synthesis gas|syn gas
+Water gas
+Producer gas
+Wood gas
+Landfill gas
+Sewer gas
+Sour gas
+Shale gas
+Coalbed methane|coal seam gas|coal bed methane
+Blast furnace gas
+Coke oven gas
+Flue gas|stack gas
+Volcanic gas|volcanic gases
+Firedamp|fire damp
+Blackdamp|black damp|chokedamp|choke damp
+Whitedamp|white damp
+Afterdamp|after damp
+MAPP gas|mapp
+Oxyhydrogen|knallgas|hho gas|browns gas
+Fuel gas
+# ---- breathing and welding mixes
+Heliox
+Nitrox
+Trimix
+Carbogen
+Hydrox
+Hydreliox
+Breathing gas
+Entonox|gas and air
+Forming gas
+Shielding gas
+# ---- kinds of gas, and the two the body makes
+Poison gas|poisonous gas|toxic gas
+Anaesthetic gas|anesthetic gas|sleeping gas|knockout gas
+Trace gas|trace gases
+VOCs|voc|volatile organic compounds|volatile organic compound
+# ---- vapours, as prompts.js already takes "bromine vapour": the glow of street lamps and the purple fumes of iodine
+Mercury vapor|mercury vapour
+Sodium vapor|sodium vapour
+Iodine vapor|iodine vapour
+Ideal gas|perfect gas
+Fart|flatulence|flatus|passing gas|intestinal gas
+Burp|belch
+
+[drop]
+# The same gas twice: each of these is now a spelling of the answer it belongs to (see [add]): oxygen, nitrogen,
+# chlorine and ammonia, hydrogen cyanide, tear gas, and nerve gas for its two best-known kinds.
+nitrogen gas
+chlorine gas
+ammonia gas
+oxygen gas
+O2
+N2
+cyanide gas
+CS gas
+sarin gas
+VX gas
+# A brand of pesticide pellets, not a gas, and no answer for a school game.
+Zyklon B
+
+[show]

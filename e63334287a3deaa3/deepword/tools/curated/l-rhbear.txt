@@ -1,0 +1,211 @@
+list: rhbear
+# Curated answers for the list "rhbear" (bank file l-rhbear.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   200 | Name a word that rhymes with BEAR
+# Then: node tools/curate.js check rhbear
+
+[said]
+# What people actually say, most said first: the short -air and -are words, then where, there and their, then
+# the everyday longer words.
+hair
+chair
+care
+--- 3
+air
+share
+stare
+fair
+pair
+where
+there
+--- 10
+wear
+pear
+square
+their
+tear
+dare
+bare
+rare
+scare
+spare
+stair
+swear
+hare
+mare
+glare
+flare
+prayer
+aware
+beware
+repair
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+fare
+lair
+heir
+flair
+snare
+blare
+compare
+prepare
+declare
+despair
+affair
+unfair
+somewhere
+anywhere
+nowhere
+elsewhere
+polar bear
+wheelchair
+armchair
+software
+hardware
+silverware
+welfare
+warfare
+airfare
+daycare
+healthcare
+they're
+ware
+pare
+impair
+unaware
+footwear
+grizzly bear
+panda bear
+gummy bear
+highchair
+mohair
+fanfare
+eclair
+ere
+err
+threadbare
+midair
+malware
+medicare
+swimwear
+childcare
+skincare
+
+[lure]
+# The long ones people reach for to look clever.
+millionaire
+billionaire
+questionnaire
+solitaire
+nightmare
+underwear
+everywhere
+teddy bear
+
+[gem]
+# Real, findable, and fun to land on.
+debonair
+extraordinaire
+camembert
+thoroughfare
+corsair
+bugbear
+tupperware
+legionnaire
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+laissez faire|laissez-faire|laisser faire
+selfcare|self care
+funfair|fun fair
+underwear|under wear
+# ---- one-syllable rhymes the list missed
+they're|theyre|they are
+tare
+# ---- bear
+polar bear
+grizzly bear|grizzly
+panda bear
+black bear
+brown bear
+koala bear
+gummy bear|gummi bear
+sun bear
+water bear
+# ---- chair, care, wear, ware, share, pair, tear, dare, rare, flare, fair
+rocking chair
+lawn chair
+eldercare|elder care
+take care
+menswear|mens wear
+womenswear|womens wear
+streetwear|street wear
+tupperware
+ransomware
+middleware
+adware
+houseware|housewares
+self aware|selfaware
+timeshare|time share
+rideshare|ride share
+au pair
+prickly pear
+wear and tear
+truth or dare
+medium rare
+solar flare
+science fair
+fair and square
+# ---- from French
+camembert
+gruyere
+trillionaire
+savoir faire
+au contraire
+pied a terre
+parterre
+nom de guerre
+mal de mer
+plein air|en plein air
+compere
+# ---- other
+hectare
+# ---- added on resume
+hot air
+fresh air
+thin air
+county fair
+state fair
+book fair
+job fair
+town square
+office chair
+folding chair
+beanbag chair|bean bag chair
+honey bear
+cave bear
+sloth bear
+moon bear
+kodiak bear|kodiak
+spectacled bear
+march hare
+snowshoe hare
+lens flare
+double dare
+intensive care
+Delaware
+
+[drop]
+# not real words
+unbear
+deair
+antiair
+antiwear
+outsware
+uptear
+mair
+retear
+
+[show]

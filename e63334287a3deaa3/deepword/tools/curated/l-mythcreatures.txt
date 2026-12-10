@@ -1,0 +1,886 @@
+list: mythcreatures
+# Curated answers for the list "mythcreatures" (bank file l-mythcreatures.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   245 | Name a mythical creature
+#   701 | Name a mythical creature with exactly six letters or fewer
+# The list has about a thousand data answers, so this file ranks what people say, adds the well-known creatures the
+# data missed (ghoul, rusalka, pooka, the North American and Latin American ones), and drops data answers that
+# are not creatures: plain animals from the Chinese zodiac, gods, titans and heroes, named angels and the figures
+# of living religions, grimoire demons, film monsters and characters from modern fiction, places and first names.
+# Then: node tools/curate.js check mythcreatures
+
+[said]
+# Most said first: think of a class asked to name one.
+dragon
+unicorn
+mermaid
+--- 3
+phoenix
+pegasus
+centaur
+bigfoot
+griffin
+minotaur
+fairy
+--- 10
+vampire
+werewolf
+loch ness monster
+yeti
+cyclops
+kraken
+medusa
+troll
+elf
+goblin
+hydra
+leprechaun
+ogre
+giant
+cerberus
+sphinx
+zombie
+gnome
+siren
+ghost
+--- 30
+# Past here an answer scores 70: creatures everybody knows but few say first.
+chupacabra
+el chupacabra
+dwarf
+genie
+satyr
+harpy
+nymph
+pixie
+gorgon
+demon
+mummy
+golem
+banshee
+orc
+mothman
+thunderbird
+gargoyle
+angel
+leviathan
+titans
+grim reaper
+monster
+devil
+sea monster
+sea serpent
+hellhound
+frankenstein
+boogeyman
+tooth fairy
+santa claus
+easter bunny
+krampus
+cupid
+valkyrie
+fenrir
+imp
+sprite
+hobbit
+ent
+wraith
+poltergeist
+skinwalker
+jersey devil
+la llorona
+merman
+gremlin
+shapeshifter
+ghoul
+skeleton
+wyvern
+kelpie
+naga
+oni
+changeling
+doppelganger
+brownie
+dryad
+behemoth
+will o the wisp
+hobgoblin
+headless horseman
+slender man
+sandman
+jack frost
+lich
+yokai
+kobold
+slime
+mimic
+garuda
+baba yaga
+quetzalcoatl
+nine tailed fox
+jormungandr
+scylla
+charybdis
+frost giants
+demigod
+witch
+bloody mary
+archangel
+reptilian
+
+[lure]
+# The "nobody will say this" picks that lots of people say.
+basilisk
+chimera
+hippogriff
+manticore
+wendigo
+kitsune
+cockatrice
+jackalope
+
+[gem]
+# Real, findable, and a small joy to think of.
+selkie
+kappa
+bunyip
+hippocampus
+squonk
+roc
+pooka
+amphisbaena
+
+[deep]
+
+[add]
+# ---- more spellings for creatures the list already has
+dragon|dragons|wyrm|fire breathing dragon|fire dragon|ice dragon|draco
+unicorn|unicorns|unicorne
+mermaid|mermaids|merfolk|merpeople|mer people|sea maiden
+phoenix|pheonix|phoenixes|fire bird phoenix|phonix
+pegasus|pegasi|winged horse|flying horse|pegasis|pegasas
+centaur|centaurs|centuar
+griffin|griffins|griffen|gryphons
+minotaur|minotaurs|minotor|minataur|the minotaur
+fairy|fairies|fairys|faeries|fay|fey
+vampire|vampires|nosferatu|dracula
+werewolf|werewolves|wolfman|wolf man|were wolf|loup garou|lycan|warewolf|werwolf
+loch ness monster|lochness monster|loch ness|lock ness monster|the loch ness monster|loch nes monster
+yeti|yetti|the abominable snowman|abominable snow man|snowman yeti
+bigfoot|big foot|sasquach|sasquatches|bigfeet
+cyclops|cyclopses|one eyed giant
+kraken|the kraken|krakken|cracken
+medusa|madusa|medussa
+troll|trolls|bridge troll|cave troll
+elf|elves|elfs
+goblin|goblins|gobblin
+hydra|hydras|the hydra
+leprechaun|leprechauns|leprecaun|lepricon|leprecon|leprachaun|leprichaun
+ogre|ogres|oger
+giant|giants|gigant
+cerberus|cerberous|cerebrus|three headed dog|3 headed dog|kerberos|cerburus
+sphinx|sphynx|the sphinx|sphinxes
+zombie|zombies|zombi|undead|walking dead
+gnome|gnomes|garden gnome
+siren|sirens|seiren
+ghost|ghosts|phantom|specter|spectre|spook|apparition
+chupacabra|chupacabras|chupa cabra|chupacabre|goat sucker|chupacabara
+dwarf|dwarves|dwarfs|dwarve
+genie|genies|jinns|djinns|geni|jeanie
+satyr|satyrs|fauns|sater
+harpy|harpies|harpie
+nymph|nymphs|water nymph|wood nymph|nimph
+pixie|pixies
+gorgon|gorgons
+demon|demons
+mummy|mummies|the mummy
+golem|golems
+banshee|banshees|bean sidhe|banshie|bean si
+basilisk|basilisks|basalisk|basilisc
+chimera|chimeras|chimaira
+manticore|manticores|manticor|mantacore
+cockatrice|cockatrices|cockatrise
+wyvern|wyverns|wyveren
+hippogriff|hippogriffs|hippogrif|hipogriff
+kelpie|kelpies|kelpy
+selkie|selkies|silkie|selky|seal folk|selchie
+wendigo|wendigos|windego
+thunderbird|thunder bird|thunderbirds
+mothman|moth man|the mothman
+jersey devil|the jersey devil|nj devil
+kitsune|kitsunes|fox spirit kitsune
+orc|orcs|orks
+gargoyle|gargoyles|gargoil|gargouille
+boogeyman|boogie man|boogyman|bogey man|boogey man|the boogeyman|bogie man|monster under the bed|bugbear
+tooth fairy|the tooth fairy|toothfairy
+krampus|the krampus|krampas
+jackalope|jackelope|jack a lope|jackalopes
+leviathan|the leviathan|levithan
+behemoth|the behemoth|behemot
+valkyrie|valkyries|valkyrja
+fenrir|fenris|fenris wolf|fenrir wolf|fenrisulfr wolf
+jormungandr|jormungander|jormangandr|jormungandur|the world serpent
+sleipnir|sleipner|odins horse|eight legged horse
+nidhogg|nidhoggr|nidhug
+imp|imps
+angel|angels
+cherub|cherubs
+lich|liches|lych
+wraith|wraiths
+poltergeist|poltergeists|poltergiest
+doppelganger|doppleganger|doppelgangers|doppelgaenger|double walker
+changeling|changelings|changling
+easter bunny|the easter bunny|easter hare
+santa claus|santa|father christmas|saint nick|st nick|kris kringle|santa clause|saint nicholas|st nicholas
+skinwalker|skinwalkers|yee naaldlooshii
+la llorona|llorona|the weeping woman|weeping woman|la lorona|la yorona
+el cuco|cuco|el coco|coco|cucuy|el cucuy|cuca|el cucui|cucui
+dryad|dryads|tree nymph|driad
+mandrake|mandragora
+ent|ents|treant|treants|tree ent|treefolk|tree people
+hobbit|hobbits|halfling|halflings
+kobold|kobolds
+slime|slimes
+beholder|beholders
+owlbear|owl bear|owlbears
+bunyip|bunyips|bunnyip
+taniwha|taniwhas
+qilin|quilin|kylin|kirin dragon
+yokai|yokais
+tanuki|tanukis|raccoon dog spirit
+pontianak|pontianaks
+aswang|aswangs
+tikbalang|tikbalangs
+manananggal|mananangal|manananggals
+duende|duendes|duwende|dwende
+nahual|nagual|nahuales|nawal
+kappa|kappas
+tengu|tengus
+oni|onis|oni demon
+naga|nagas|nagini
+garuda|garudas
+roc|rocs|rukhkh|the roc|roc bird
+sprite|sprites|water sprite
+brownie|brownies
+pegasus|pegasus horse
+troll|trolls under the bridge
+# ---- more spellings for data answers
+devil|the devil|satan|lucifer|devils|beelzebub
+personifications of death|the grim reaper|grimm reaper|angel of death|the reaper|grim
+frankensteins monster|frankenstein monster|frankenstien|the monster of frankenstein
+titans|titan|the titans
+will o the wisp|will o wisp|will o the wisps|willowisp|will of the wisp|jack o lantern|wisp|will o the whisp
+hellhound|hell hound|hellhounds|hell hounds|hound of hell
+sea serpent|sea serpents|sea snake monster
+sea monster|sea monsters
+gremlin|gremlins
+shapeshifter|shape shifter|shapeshifters|skin changer|shape changer
+merman|mermen|mer man
+baba yaga|babayaga|baba jaga
+quetzalcoatl|quetzacoatl|quetzalcoatal|ketzalcoatl
+nine tailed fox|ninetailed fox|nine tail fox|ninetails|nine tails
+hrimthurs|frost giant|ice giant|rime giant
+hippocampus|hippocampuses|hippocamps|sea horse of poseidon
+ouroboros|oroboros|ouroborus
+scylla|skylla|scilla
+charybdis|charibdis
+hobgoblin|hobgoblins
+nephilim|nephalim
+archangel|archangels
+seraph|seraphs
+cupid|cupids|cherub cupid
+monster|monsters
+svartalfar|dark elf|dark elves|drow
+titania|queen of the fairies
+moon rabbit|moon bunny|rabbit in the moon
+sun wukong|monkey king|the monkey king|wukong
+komainu|foo dog|fu dog|foo dogs|guardian lion|shisa|guardian lions
+firebird|fire bird|zhar ptitsa
+dullahan|headless rider
+nixie|nokk|nokken|nix|nack|nacken
+puck|pwca
+yule cat|jolakotturinn cat
+gryla|gryla the ogress
+hungry ghost|hungry ghosts
+wight|wights|barrow wight
+hag|hags|crone|sea hag
+homunculus|homonculus|homunculi
+lindworm|lindorm|lambton worm
+warg|wargs|worg
+sylph|sylphs
+undine|undines
+naiad|naiads
+nereids|nereid
+dhampir|dhampyr|dampir
+mongolian death worm|death worm|olgoi khorkhoi
+ifrit|ifrits
+yuki onna|yukionna|snow woman yuki onna
+feathered serpent|plumed serpent
+headless men|blemmye|headless man
+rainbow serpent|rainbow snake
+skunk ape|skunkape
+ogopogo|ogo pogo
+champ|champ the lake monster|lake champlain monster
+# ---- undead and night things the data missed
+Ghoul|ghouls|ghul|goul
+Skeleton|skeletons|living skeleton|skeleton warrior
+Revenant|revenants
+Draugr|draugar|draug|draugur
+Jiangshi|jiang shi|hopping vampire|chinese vampire|chinese hopping vampire|geung si
+Strigoi|strigoii|strigoi vampire
+Moroi|moroii
+Headless Horseman|the headless horseman|headless horse man|horseman of sleepy hollow
+Dybbuk|dibbuk|dybuk
+Bloody Mary|bloody marry
+Slender Man|slenderman|slender|the slender man
+Witch|witches|wicked witch|sea witch
+Sandman|the sandman|sand man
+Jack Frost|old man winter
+Yule Lads|yule lad|yuletide lads|jolasveinar
+La Befana|befana
+Perchta|frau perchta|berchta
+Belsnickel|belsnickle|belznickel
+Flying reindeer|santas reindeer|rudolph|rudolph the red nosed reindeer|flying reindeers
+# ---- Britain and Ireland
+Pooka|puca|phooka|pouka|pwca the pooka|puka
+Merrow|merrows
+Cu Sith|cu sidhe|cusith|fairy hound
+Black Shuck|old shuck|shuck
+Gytrash|guytrash
+Church Grim|kirk grim|churchyard grim|kyrkogrim
+Knocker|knockers|tommyknocker|tommyknockers|tommy knocker
+Bogle|bogill|boggle
+Finfolk|fin folk|finman|finmen
+Stoor Worm|mester stoor worm|stoorworm
+Spring-heeled Jack|spring heeled jack|springheel jack|spring heel jack|springheeled jack
+Green Man|the green man
+Leanan Sidhe|leannan sith
+# ---- northern and central Europe
+Rusalka|rusalki|rusalkas|russalka
+Koschei|koschei the deathless|kashchei|koshchei|kashchey
+Psoglav|psoglavac
+Erlking|erl king|erlkonig|alder king|elf king
+Lorelei|loreley|lorelai
+Fossegrim|fossegrimen|grim of the waterfall
+Hafgufa|haf gufa
+Mare|mara|nightmare|night mare|mart
+Troll cat|trollcat|milk hare
+Beast of Gevaudan|gevaudan beast|the beast of gevaudan|bete du gevaudan
+Cuelebre|culebre
+Ettin|ettins|two headed giant
+Alicorn|winged unicorn|alicorns|flying unicorn|unicorn pegasus|pegacorn
+# ---- Greece, Egypt and the Near East
+Furies|fury|erinyes|eumenides|the furies|erinys
+Graeae|graiai|grey sisters|gray sisters|the graeae|graea
+Geryon|geryones|geryon the giant
+Telchines|telchine
+Sciapod|sciapods|monopod|monopods|skiapod|shadow foot|monocoli
+Lamassu|lamassus|shedu|winged bull|lammasu
+Scorpion man|scorpion men|girtablilu|aqrabuamelu|scorpion people
+Ammit|ammut|ammit the devourer|devourer of the dead|ahemait
+Bennu|bennu bird|benu
+Peri|peris|pari
+sea goat|capricorn|goat fish|seagoat
+Karkinos|giant crab|carcinus|lernaean crab|crab of lerna
+# ---- Asia and the Pacific
+Kuchisake-onna|kuchisake onna|slit mouthed woman|slit mouth woman
+Bakunawa|bakonawa|moon eater
+Kapre|kapres
+Tiyanak|tianak
+Sigbin|sigben
+Sarimanok|sari manok
+Diwata|diwatas
+Apsara|apsaras
+Gandharva|gandharvas
+Toyol|tuyul
+Pocong|pochong|pocongs
+Krasue|kasu|ahp
+Dragon turtle|dragon tortoise|longgui
+Menehune|menehunes
+Mo'o|moo|mo o
+Nightmarchers|night marchers|huakai po
+Patupaiarehe|patupaiarehe fairies|turehu
+Adaro|adaros
+Yowie|yowies|yowie man
+Drop bear|drop bears|dropbear
+Yara-ma-yha-who|yara ma yha who|yaramayhawho
+Almas|almasty|almasti
+Orang Pendek|orang pendak|orangpendek
+# ---- Africa
+Impundulu|lightning bird|thekwane
+Mokele-mbembe|mokele mbembe|mokele mbembe dinosaur|mokelembembe
+Kongamato|konga mato
+Ninki Nanka|ninkinanka
+Popobawa|popo bawa
+Nandi bear|chemosit|kerit
+Werehyena|were hyena|bouda|buda|hyena man
+# ---- the Americas
+Rougarou|roux ga roux|rugaru|rugarou
+Piasa Bird|piasa|the piasa
+Uktena|ukten
+Horned Serpent|horned snake|great horned serpent
+Underwater panther|mishipeshu|mishibijiw|water panther|mishepishu|great lynx
+Pukwudgie|pukwudgies|puckwudgie|pukwudgee
+Hodag|hodags|the hodag
+Wampus cat|wampus|wampas cat
+Snallygaster|snallygaster dragon|snollygoster
+Flatwoods Monster|flatwoods|braxton county monster|the flatwoods monster|braxxie
+Dover Demon|the dover demon
+Fresno Nightcrawler|fresno nightcrawlers|fresno night crawler|nightcrawler
+Hopkinsville Goblin|hopkinsville goblins|kelly green men|kelly goblins
+Hidebehind|hide behind|hidebehinds
+Fur-bearing trout|fur bearing trout|furry trout|beaver trout
+Sidehill gouger|side hill gouger|sidehill dodger|gouger|wampahoofus
+Hoop snake|hoopsnake|hoop snakes
+Tessie|tahoe tessie|lake tahoe monster
+Altamaha-ha|altamaha ha|altie
+Kushtaka|kooshdakhaa|kushtakaa|land otter man
+Qalupalik|qallupilluit|qallupilluk|qalupaliks
+Adlet|adlets|erqigdlet
+Akhlut|akhluts
+Tupilaq|tupilak|tupilaqs
+Mapinguari|mapinguary
+Saci|saci perere|sacy
+Encantado|boto encantado|boto|pink dolphin shapeshifter|encantados
+Iara|yara|uiara|mae das aguas
+Caipora|caapora
+Headless Mule|mula sem cabeca|headless mule of brazil
+Pombero|pomberito|el pombero
+Luison|luisón|lobison|luiso
+Yacumama|yaku mama
+El Silbon|silbon|the whistler|el silbón the whistler
+La Lechuza|lechuza|witch owl|owl witch
+Alux|aluxes|aluxob|aluxe
+Caleuche|el caleuche|ghost ship caleuche
+Peuchen|piuchen|pihuchen
+Cherufe|cheruve
+Ciguapa|ciguapas|la ciguapa
+Soucouyant|soucriant|soucouyan|ole higue|old hag soucouyant
+Duppy|duppies|duppie
+Douen|douens|dwen
+Chickcharney|chickcharnie|chickcharnies
+
+[drop]
+# ---- wrong spellings: plain words that happened to sit on a real answer
+dragon|long
+dragon|lung
+devil|deuce
+frankensteins monster|creature
+frankensteins monster|human experiment
+reptilian conspiracy theory|lizards
+aos si|side
+aos si|sid
+nixie|neck
+sha wujing|sandy
+div|dew
+hippocampus|sea horse
+sea monk|monkfish
+sea monk|monk fish
+harpy|betty ross
+harpy|red she hulk
+harpy|elizabeth ross banner
+harpy|betty banner
+angel|angels in neon genesis evangelion
+jersey devil|new jersey devils
+# ---- the same creature twice: these come back above as spellings of the hand-written answer
+satan
+lucifer
+coco
+nagual
+vampires in slavic folklore
+# ---- plain animals (the data took in the Chinese zodiac) and umbrella articles
+goat
+horse
+rat
+pig
+rabbit
+monkey
+tiger
+rooster
+dog
+snake
+ox
+coyote
+cattle in religion and mythology
+wolves in folklore religion and mythology
+sacred bull
+she wolf
+humanzee
+serpents in the bible
+dragons in greek mythology
+fiery serpents in slavic folklore
+devil in christianity
+household deity
+chthonic deities
+greek water deities
+river gods
+psychic vampire
+pig faced women
+trickster
+vahana
+merkabah mysticism
+# ---- not school-safe
+succubus
+incubus
+houri
+# ---- film monsters and characters from modern fiction
+godzilla
+king kong
+mothra
+rodan
+gamera
+mechagodzilla
+king ghidorah
+anguirus
+biollante
+gigan
+xenomorph
+blade
+hagrid
+olympe maxime
+gandalf
+white witch
+marceline the vampire queen
+kaworu nagisa
+gawr gura
+alucard
+ocean master
+king shark
+garth
+rarity
+blahaj
+ariel
+morlock
+caissa
+gambrinus
+akabeko
+# ---- people, gods, titans and nymphs who are not creatures, and place names
+atlas
+heracles
+poseidon
+prometheus
+calypso
+nemesis
+perseus
+neptune
+loki
+anubis
+cronus
+guinevere
+morgan le fay
+hestia
+rhea
+phoebe
+coeus
+hyperion
+leto
+themis
+metis
+mnemosyne
+theia
+oceanus
+tethys
+iapetus
+crius
+epimetheus
+pallas
+astraeus
+asteria
+dione
+tyche
+pluto
+pontus
+thalassa
+amphitrite
+nereus
+daphne
+callisto
+io
+eurydice
+echo
+styx
+lethe
+phlegethon
+meander
+scamander
+nilus
+pleiades
+hyades
+electra
+maia
+merope
+alcyone
+taygete
+celaeno
+sterope
+pleione
+thalia
+agave
+doris
+aura
+asia
+sparta
+salamis
+aegina
+corcyra
+larissa
+sinope
+athos
+rhodos
+aetna
+ida
+minthe
+nephele
+chloris
+helle
+larunda
+ino
+mera
+melia
+ersa
+caca
+aba
+apu
+nana
+elli
+rhesus
+tiburtine sibyl
+enki
+abzu
+nammu
+ran
+Njörðr
+Skaði
+Ægir
+veles
+svarog
+maui
+tangaroa
+tawhirimatea
+vainamoinen
+lir
+llyr
+manannan mac lir
+fand
+suri
+sobek
+nephthys
+neith
+khnum
+wadjet
+tefnut
+hapi
+nekhbet
+satis
+naunet
+nun
+nemty
+hatmehit
+buchis
+tlaloc
+chalchiuhtlicue
+ixchel
+chaac
+pomona
+syrinx
+peitho
+thoosa
+clytie
+oenone
+egeria
+cebren
+carme
+metope
+admete
+melite
+cyane
+lotis
+pitys
+leuce
+macris
+stilbe
+pirene
+canens
+idaea
+thyia
+maera
+lelex
+dryope
+brizo
+marica
+orseis
+idyia
+daeira
+zeuxo
+# ---- named angels, scripture and the figures of living religions (not ours to call mythical)
+jesus in islam
+michael
+gabriel
+raphael
+uriel
+jibril
+azrael
+metatron
+samael
+raziel
+zadkiel
+jophiel
+barachiel
+selaphiel
+jegudiel
+sariel
+sandalphon
+haniel
+camael
+raguel
+jerahmeel
+sachiel
+cassiel
+israfil
+mikhail
+maalik
+ridwan
+munkar and nakir
+kiraman katibin
+harut and marut
+zabaniyah
+angel moroni
+angels in islam
+angels in christianity
+angels in judaism
+angel of the lord
+heavenly host
+throne
+powers
+virtues
+dominion
+principalities
+watcher
+samyaza
+goliath
+wormwood
+the beast
+scapegoat
+nehushtan
+shayatin
+qareen
+buraq
+tawusi melek
+burz yazad
+fravashi
+yakub
+santa muerte
+hanuman
+saraswati
+indra
+arjuna
+karna
+varuna
+ganga
+yamuna in hinduism
+purusha
+ulupi
+iravan
+trijata
+vibhishana
+ravana
+kumbhakarna
+indrajit
+ghatotkacha
+jatayu
+kurma
+mara
+kanthaka
+manimekhala
+benzaiten
+mazu
+ebisu
+longnu
+erlang shen
+hebo
+xuanwu
+oshun
+yemoja
+olokun
+mami wata
+damballa
+ayida wedo
+agwe
+mawu lisa
+nyai roro kidul
+# ---- demons out of the old grimoires: names, not creatures, and several are everyday words
+aim
+amy
+al
+ao
+gaap
+valac
+bael
+belial
+asmodeus
+astaroth
+belphegor
+murmur
+legion
+aamon
+agares
+ipos
+buer
+eligos
+beleth
+paimon
+barbatos
+alloces
+ronove
+orobas
+gemory
+malphas
+furfur
+glasya labolas
+caim
+forneus
+naberius
+pruflas
+morax
+valefar
+bune
+haagenti
+bifrons
+marchosias
+ose
+andras
+stolas
+furcas
+botis
+vassago
+purson
+gamigin
+phenex
+dantalion
+orias
+vual
+halphas
+foras
+vapula
+vepar
+amdusias
+balam
+baal berith
+adrammelech
+abaddon
+mephistopheles
+baphomet
+azazel
+abyzou
+lilin
+
+[show]
+personifications of death|Grim Reaper
+reptilian conspiracy theory|Reptilian
+salamanders in folklore|Salamander
+calydonian boar hunt|Calydonian Boar
+cynocephaly|Cynocephalus
+headless men|Blemmyes
+hrimthurs|Frost giant
+hati hrodvitnisson|Hati
+frankensteins monster|Frankenstein's monster

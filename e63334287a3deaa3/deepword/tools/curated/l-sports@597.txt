@@ -1,0 +1,78 @@
+prompt: 597 | Name a sport where you aim at a target
+# The filter names 28 target sports, all fair (the hole in golf and the pins in bowling are targets). Missing
+# ones go under [add]: shooting, the throwing sports, the other kinds of bowling and the flicking board games.
+
+[said]
+archery
+darts
+golf
+--- 3
+bowling
+cornhole
+mini golf
+billiards
+shooting
+curling
+paintball
+--- 10
+disc golf
+horseshoes
+bocce
+laser tag
+biathlon
+lawn bowls
+shuffleboard
+croquet
+ring toss
+petanque
+skittles
+boccia
+ladder golf
+clay pigeon shooting
+axe throwing
+top golf
+quoits
+washers
+knife throwing
+archery tag
+--- 30
+
+[lure]
+tiddlywinks
+kubb
+
+[deep]
+
+[gem]
+kyudo
+tejo
+crokinole
+carrom
+ice stock sport
+molkky
+mounted archery
+candlepin bowling
+
+[add]
+# Tent pegging is spearing a small peg in the ground from a galloping horse.
+shooting
+clay pigeon shooting
+axe throwing
+knife throwing
+kyudo
+mounted archery
+candlepin bowling
+duckpin bowling
+nine pin bowling
+washers
+table shuffleboard
+carrom
+crokinole
+tejo
+ice stock sport
+pitch and putt
+top golf
+gateball
+tent pegging
+
+[drop]

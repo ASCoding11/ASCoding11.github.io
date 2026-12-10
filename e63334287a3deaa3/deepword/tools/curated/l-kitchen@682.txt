@@ -1,22 +1,102 @@
 prompt: 682 | Name something in a kitchen that starts with S or P
-# List "kitchen", filter ^[sp]. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "kitchen", filter ^[sp]. A line must pass the filter as it is written: "strainer" and "soap" are spellings
+# the list keeps under colander and dish soap. This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: what is on the table and the cooker, then the two shakers, then the cupboards.
+spoon
+plate
+pan
+--- 3
+pot
+sink
+stove
+spatula
+salt
+pepper
+sponge
+--- 10
+saucepan
+sugar
+soap
+paper towels
+pantry
+salt shaker
+pasta
+spices
+scissors
+strainer
+pitcher
+peeler
+pizza cutter
+plastic wrap
+pressure cooker
+slow cooker
+snacks
+soda
+shelf
+stool
+--- 30
+# 70 from here.
+steak knife
+saucer
+sieve
+spice rack
+placemat
+pepper grinder
+potholder
+scale
+stand mixer
+soup
+potatoes
+popcorn
+peanut butter
+pickles
+syrup
+sauce
+soy sauce
+sprinkles
+plant
+pet food
+platter
+skewer
+sharpener
+soup spoon
+parchment paper
+straws
+sandwich bags
+smoke detector
+shopping list
+salad bowl
+serving spoon
+sugar bowl
+slotted spoon
+pepper shaker
+pie plate
+plug socket
+serviette
+silverware
 
 [lure]
+# The S and P gadgets people reach for to be clever.
+salad spinner
+potato masher
+pizza stone
+popcorn maker
+piping bag
+pestle
+stockpot
+spiralizer
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Real, in plenty of kitchens, and hardly ever said.
+spoon rest
+splatter screen
+springform pan
+pastry brush
+salt cellar
+pizza peel
+paring knife
+sippy cup

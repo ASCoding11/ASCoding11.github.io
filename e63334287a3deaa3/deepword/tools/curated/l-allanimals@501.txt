@@ -1,0 +1,67 @@
+prompt: 501 | Name an animal that starts with N
+# List "allanimals", filter ^n. A line must pass the filter as it is written ("nanny goat", "nemo"). This
+# prompt's own lines come before the list's. Narwhal is one of the list's lures, but under N it is simply what
+# a class says second, so it is ranked here.
+
+[said]
+newt
+narwhal
+nightingale
+--- 3
+numbat
+nurse shark
+nautilus
+nuthatch
+nile crocodile
+nanny goat
+nemo
+--- 10
+northern cardinal
+neon tetra
+nudibranch
+nightjar
+nutria
+nyala
+norway rat
+newfoundland
+northern fur seal
+night heron
+nile monitor
+northern pike
+nightcrawler
+nubian goat
+nile perch
+needlefish
+nighthawk
+natterjack toad
+nilgai
+napoleon wrasse
+--- 30
+nandu
+north american beaver
+northern gannet
+northern flicker
+northern harrier
+nine banded armadillo
+noctule
+nutcracker
+norway lobster
+northern leopard frog
+northern water snake
+nursery web spider
+north american porcupine
+northern elephant seal
+northern white rhinoceros
+neanderthal
+nematode
+
+[gem]
+# The only truly night-living monkey, the jewel-green pigeon with a cape of long plumes, the desert beetle that
+# drinks the fog on its back, New Guinea's wild dog that yodels, Hawaii's own goose, and one of the rarest
+# mammals on earth, a burrowing wombat of central Queensland.
+night monkey
+nicobar pigeon
+namib desert beetle
+new guinea singing dog
+nene
+northern hairy nosed wombat

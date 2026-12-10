@@ -1,0 +1,144 @@
+prompt: 556 | Name a character from the Toy Story films
+# List "pixarchars", filter: a hand-written list of 29 names. It stops at the main cast, so [add] lets in the rest:
+# Andy's other toys, Sid's mutant toys, Al's Toy Barn, Sunnyside, Bonnie's room, the antique shop and carnival of
+# Toy Story 4, the newcomers of Toy Story 5 (June 2026), the people and pets, and a few from the TV specials.
+
+[said]
+# The cowboy, the space ranger and the cowgirl, then Andy's room, then the later films.
+woody
+buzz lightyear
+jessie
+--- 3
+rex
+mr potato head
+slinky dog
+hamm
+bo peep
+forky
+andy
+--- 10
+aliens
+bullseye
+lotso
+zurg
+sid
+mrs potato head
+ken
+barbie
+bonnie
+duke caboom
+gabby gabby
+ducky
+bunny
+stinky pete
+sarge
+green army men
+wheezy
+trixie
+buttercup
+mr pricklepants
+--- 30
+molly
+big baby
+rc
+dolly
+andys mom
+al mcwhiggin
+scud
+hannah
+lilypad
+giggle mcdimples
+combat carl
+buster
+etch
+lenny
+mr spell
+bo peeps sheep
+barrel of monkeys
+peas in a pod
+smarty pants
+
+[lure]
+# None of its own: the Pizza Planet truck is the list's lure and pays 30 here too.
+
+[deep]
+# Nothing to write: everything not ranked above is deep already.
+
+[gem]
+# The old toy repairer with the drawers of spare parts, the pull-along phone who knows the way out of Sunnyside,
+# the doll's head on metal spider legs from Sid's room, the wrestler figure in Andy's room, the broken-hearted
+# clown, and the insect warrior in Lotso's gang.
+geri
+chatter telephone
+babyface
+rocky gibraltar
+chuckles
+twitch
+
+[add]
+# Andy's room and Sid's room
+rc
+buster
+lenny
+etch
+mr spell
+rocky gibraltar
+mr shark
+troll doll
+bo peeps sheep
+barrel of monkeys
+green army men
+mr mike
+babyface
+hand in the box
+rollerbob
+janie
+# The people and the pets
+molly
+andys mom
+hannah
+scud
+al mcwhiggin
+geri
+bonnies mom
+bonnies dad
+dragon the cat
+harmony
+margaret
+blaze
+# Toy Story 2 and 3
+tour guide barbie
+utility belt buzz
+rock em sock em robots
+big baby
+chunk
+twitch
+sparks
+stretch
+bookworm
+chatter telephone
+cymbal monkey
+chuckles
+dolly
+peas in a pod
+# Toy Story 4 and 5
+giggle mcdimples
+combat carl
+benson
+karen beverly
+old timer
+melephant brooks
+chairol burnett
+carl reineroceros
+bitey white
+lilypad
+smarty pants
+atlas
+snappy
+dr nutcase
+# The specials, and the truck that is in every film
+angel kitty
+reptillus maximus
+pizza planet truck
+
+[drop]

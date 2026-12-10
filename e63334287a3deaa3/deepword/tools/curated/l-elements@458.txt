@@ -1,0 +1,90 @@
+prompt: 458 | Name an element that is a non-metal or a metalloid
+# List "elements". The filter is a hand-written list of 24 names: the seventeen non-metals (hydrogen, carbon,
+# nitrogen, oxygen, phosphorus, sulfur, selenium, the four stable halogens and the six noble gases), the six
+# metalloids every table agrees on (boron, silicon, germanium, arsenic, antimony, tellurium) and astatine. Checked
+# one by one: nothing on it is wrong.
+# Three more are let in under [add], because the tables players learn from put them here:
+#   - polonium, which many school tables colour as a metalloid (others as a metal: it also counts for prompt 257)
+#   - tennessine and oganesson, which sit in the halogen column and the noble-gas column. Only a few atoms of each
+#     have ever existed and nobody has measured what they are like, so they are accepted here, where the table
+#     puts them, and kept out of the gems.
+# The filter also knows first names only ("sulphur" was refused), so every answer is let in under all its
+# spellings.
+# With 27 answers this is a small set: 19 are ranked and 6 pay 90.
+
+[said]
+# The air, the water and the pencil.
+oxygen
+hydrogen
+carbon
+--- 3
+nitrogen
+helium
+sulfur
+chlorine
+neon
+silicon
+phosphorus
+--- 10
+# The other gases of the table's right-hand side, and the famous poison.
+fluorine
+iodine
+argon
+boron
+arsenic
+krypton
+xenon
+bromine
+radon
+
+[lure]
+# Tennessine and oganesson are the list's own lures: they pay 30 here.
+
+
+[deep]
+# Polonium is on the list's said list, and here it is a rare and correct find. (`check` warns that this line does
+# nothing because polonium has weight 1: it is needed all the same, or the list's said list would rank it here.)
+polonium
+
+[gem]
+# The five that a class leaves out: four from the staircase between the metals and the non-metals (germanium for
+# early transistors, antimony, tellurium, selenium) and the halogen that is the rarest natural element in the
+# Earth's crust.
+tellurium
+antimony
+germanium
+selenium
+astatine
+
+[add]
+# Every answer under all its spellings, and the three the filter does not have (see the note at the top).
+hydrogen
+helium
+boron
+carbon
+nitrogen
+oxygen
+fluorine
+neon
+silicon
+phosphorus
+sulfur
+chlorine
+argon
+germanium
+arsenic
+selenium
+bromine
+krypton
+antimony
+tellurium
+iodine
+xenon
+astatine
+radon
+tennessine
+oganesson
+polonium
+
+[drop]
+# Nothing: every name on the filter's list is a non-metal or a metalloid.

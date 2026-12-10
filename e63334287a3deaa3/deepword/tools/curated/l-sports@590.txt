@@ -1,0 +1,94 @@
+prompt: 590 | Name a sport that uses a racket, bat, stick or club
+# The filter names 47 sports, all correct (a paddle counts as a racket, a mallet or a cue as a stick). Missing ones
+# are let in under [add]: more racket games, bat-and-ball games from around the world, mallet games, shuffleboard
+# (pushed with a cue), the Filipino stick-fighting sport and the Swiss game hit with a long whippy stick.
+
+[said]
+tennis
+baseball
+golf
+--- 3
+hockey
+cricket
+softball
+table tennis
+badminton
+lacrosse
+field hockey
+--- 10
+pickleball
+squash
+racquetball
+billiards
+mini golf
+polo
+croquet
+tee ball
+wiffle ball
+padel
+rounders
+street hockey
+roller hockey
+ringette
+broomball
+platform tennis
+paddle tennis
+stickball
+sled hockey
+hurling
+--- 30
+floorball
+camogie
+beach tennis
+kwik cricket
+indoor cricket
+box lacrosse
+shuffleboard
+wheelchair tennis
+real tennis
+soft tennis
+pitch and putt
+top golf
+polo cross
+rackets
+
+[lure]
+underwater hockey
+
+[deep]
+
+[gem]
+shinty
+bandy
+pesapallo
+stoolball
+crossminton
+gateball
+racketlon
+bicycle polo
+
+[add]
+# Basque pelota is played with bare hands, a wooden bat or a racket, depending on the kind.
+frontenis
+racketlon
+paddleball
+pop tennis
+ball badminton
+lapta
+oina
+kilikiti
+vigoro
+bicycle polo
+elephant polo
+gateball
+hornussen
+shinny
+eskrima
+pitch and putt
+top golf
+shuffleboard
+table shuffleboard
+beep baseball
+basque pelota
+
+[drop]

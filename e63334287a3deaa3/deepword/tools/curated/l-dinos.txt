@@ -1,0 +1,399 @@
+list: dinos
+# Curated answers for the list "dinos" (bank file l-dinos.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   86 | Name a dinosaur
+# Then: node tools/curate.js check dinos
+#
+# The data has about 1,500 genera, so almost nothing is added in bulk: this file ranks what people say, gives the
+# famous names their misspellings, adds the well-known genera the data missed, and drops fossil eggs and
+# footprints that came in as if they were animals.
+# prompts.js also takes the famous "not really a dinosaur" answers (pterodactyl, mosasaurus, plesiosaurus,
+# megalodon, dimetrodon, mammoth, sabertooth, dodo). They stay, ranked or as lures, so none of them pays 90.
+# No more of that kind are added. "Bird" is added on purpose: birds are living dinosaurs, and it is the classic
+# clever answer, so it is a lure.
+
+[said]
+# What a class of 100 says, most said first.
+t rex
+triceratops
+velociraptor
+--- 3
+stegosaurus
+brachiosaurus
+pterodactyl
+brontosaurus
+spinosaurus
+ankylosaurus
+diplodocus
+--- 10
+allosaurus
+apatosaurus
+parasaurolophus
+dilophosaurus
+iguanodon
+mosasaurus
+giganotosaurus
+pachycephalosaurus
+carnotaurus
+gallimimus
+compsognathus
+therizinosaurus
+baryonyx
+argentinosaurus
+plesiosaurus
+utahraptor
+oviraptor
+deinonychus
+styracosaurus
+sauropod
+--- 30
+# Past here an answer scores 70: names from films, museum halls and every dinosaur book.
+quetzalcoatlus
+ichthyosaurus
+troodon
+microraptor
+coelophysis
+protoceratops
+kentrosaurus
+suchomimus
+edmontosaurus
+maiasaura
+corythosaurus
+lambeosaurus
+hadrosaurus
+albertosaurus
+megalosaurus
+ceratosaurus
+mamenchisaurus
+camarasaurus
+titanosaurus
+titanosaur
+dreadnoughtus
+tarbosaurus
+plateosaurus
+euoplocephalus
+nodosaurus
+carcharodontosaurus
+pachyrhinosaurus
+acrocanthosaurus
+pentaceratops
+ornithomimus
+struthiomimus
+sinoceratops
+nasutoceratops
+pyroraptor
+atrociraptor
+stygimoloch
+dimorphodon
+gorgosaurus
+daspletosaurus
+nanotyrannus
+torosaurus
+chasmosaurus
+centrosaurus
+saltasaurus
+patagotitan
+supersaurus
+seismosaurus
+giraffatitan
+minmi
+majungasaurus
+monolophosaurus
+sinosauropteryx
+dromaeosaurus
+herrerasaurus
+eoraptor
+ouranosaurus
+muttaburrasaurus
+hypsilophodon
+segnosaurus
+indoraptor
+theropod
+ceratopsian
+ornithopod
+ornithomimid
+tyrannosaurid
+prosauropod
+rhamphorhynchus
+anatotitan
+ultrasaurus
+saurolophus
+
+[lure]
+# The "clever" picks lots of people reach for, and the famous not-quite-dinosaurs.
+archaeopteryx
+megalodon
+dimetrodon
+mammoth
+sabertooth
+dodo
+indominus rex
+bird
+
+[gem]
+# Real, findable, and a small joy to think of: the giant arms, the double row of neck spines, the crest like a
+# rock-and-roll quiff, the one named for an annoyed scientist, the "dragon king of Hogwarts", the one named after
+# a film monster, the feathered tyrant, and the parrot lizard.
+deinocheirus
+amargasaurus
+cryolophosaurus
+irritator
+dracorex
+zuul
+yutyrannus
+psittacosaurus
+
+[deep]
+
+[add]
+# ---- more spellings for the answers people say most
+t rex|rex|t rexes|tyrannosaurus rexes|tyranasaurus rex|tyranasaurus|tyrannasaurus|tyrannosaurous|tyrannosaurs rex|tyranosaurous rex|tyrannosaurus rex dinosaur|t rex dinosaur|trex dinosaur|t-rex dinosaur|tyrannosaur rex|tyrant lizard|rexy
+triceratops|triceratop|trike|three horn|three-horn|threehorn|tricerotop|tricerratops|triceretops|trycerotops|triceratopse|tryceratops
+velociraptor|velociraptors|velocoraptor|veloceraptor|velosiraptor|velocaraptor|velociraptor mongoliensis|raptor dinosaur|velicoraptor
+stegosaurus|stego|steggy|stegasaurous|stegasorus|stegosauras|stegosuarus|stegosaurs|spike tail|spiketail
+brachiosaurus|brachiosaurs|brachiosaurus altithorax|brachiasaurous|brachiosauras|brachiosuarus|brachiosorus|brachosaurus|bracheosaurus
+pterodactyl|pterosaur|pterosaurs|pterodactyls|pteradactly|pterodactal|pterodactil|teradactal|pteridactyl|pterodactle|flying dinosaur|pteranadon|pteranodons
+brontosaurus|bronto|brontosauras|brontosorus|brontosuarus|brontosaurs|thunder lizard
+spinosaurus|spino|spinosauras|spinosorus|spinosuarus|spinosaurus aegyptiacus|spineosaurus
+ankylosaurus|anky|ankylosauras|ankylosorus|ankleosaurus|ankylasaurous|ankilosaurus|anklosaurus|club tail|ankylosaurs
+diplodocus|diplodocuses|diplodicous|diplodacus|diploducus|dipladocus|dippy
+allosaurus|allosauras|alasaurus|allosaurous|allosorus|big al
+apatosaurus|apatosauras|apatosaurous|apatasaurous|appatosaurus
+parasaurolophus|para|parasaurolophus dinosaur|parasauralophus|parasaurolophis|parasaurolopus|parasaurophus|parasorolophus
+dilophosaurus|dilophosauras|dilophosaurous|dilophosorus|dilofosaurus|spitter|spitting dinosaur
+iguanodon|iguanodons|iguanadont|iguanodont|igwanodon
+mosasaurus|mosasaurs|mosasauras|mosasuarus|mosa
+giganotosaurus|giga|giganto|giganotosauras|giganatosaurus|gigantasaurus|giganotosaurous|gigantosaur|giganotosaurus carolinii
+pachycephalosaurus|pachy|pachycephalosauras|pachycephalasaurous|pachycephelosaurus|pachysephalosaurus|packycephalosaurus|bone head|bonehead dinosaur|dome head|domehead
+carnotaurus|carnotorus|carnotauros|carnitaurus|carnotaurous|toro
+gallimimus|gallimimus dinosaur|galamimus|gallamimus|galimimous
+compsognathus|compies|compsognathous|compsognathis|comsognathus
+therizinosaurus|therizinosauras|therazinosaur|therizinosaurous|therizino|scythe lizard
+baryonyx|baryonix|barionyx|baryonyx walkeri
+argentinosaurus|argentinosauras|argentinasaurus|argentinosaurous
+plesiosaurus|plesiosaurs|pleisiosaurus|plesiosauras
+utahraptor|utah raptor|utaraptor|utahraptors
+oviraptor|oviraptors|ovaraptor|oviraptor philoceratops|egg thief
+deinonychus|deinonicus|dinonychus|deinonychous|deinonycus
+styracosaurus|styracosauras|styracosaurous|styricosaurus
+archaeopteryx|archeoptrix|archaeopterx|archiopteryx|archeopterix|archaeopteryxes
+megalodon|megalodons|megaladone|megalodon shark|meg
+dimetrodon|dimetrodons|dimetridon|dimetradon
+quetzalcoatlus|quetzalcoatlus northropi|quetzacoatlus|quetzalcoatl|quetzal
+ichthyosaurus|ichthyosaurs|icthyosaurus|ichtyosaurus|ichthiosaurus
+troodon|troödon|trodon|troodons
+microraptor|micro raptor|microraptors
+coelophysis|coelophysis bauri|celophysis|coelophisis
+protoceratops|protoceratop|protocerotops
+kentrosaurus|kentrosauras|kentrosaurous|kentrasaurus
+suchomimus|suchomimous|sucomimus
+edmontosaurus|edmontosauras|edmontasaurus|edmontosaurous
+maiasaura|maiasaur|maiasaurus|miasaura|good mother lizard
+corythosaurus|corythosauras|corythasaurus|corythosaurous
+lambeosaurus|lambeosauras|lambiosaurus
+hadrosaurus|duck billed dinosaur|duck-billed dinosaur|duckbill|duckbilled dinosaur|duck bill dinosaur|duckbill dinosaur|hadrosaurs|hadrosaurid
+albertosaurus|albertosauras|albertasaurus|albertosaurous
+megalosaurus|megalosauras|megalasaurus|megalosaurous
+ceratosaurus|ceratosauras|ceratasaurus|ceratosaurous
+mamenchisaurus|mamenchisauras|mamenchasaurus|mamenchisaurous
+camarasaurus|camarasauras|camerasaurus|camarasaurous
+dreadnoughtus|dreadnaughtus|dreadnotus|dreadnoughtus schrani
+tarbosaurus|tarbosauras|tarbosaurous|speckles
+plateosaurus|plateosauras|platiosaurus|plateosaurous
+euoplocephalus|euoplocephalous|euplocephalus
+indominus rex|indominus|indominous rex|indominous|i rex|indominus rex dinosaur
+mammoth|mammoths|woolly mammoths|wooly mamoth
+sabertooth|sabre tooth|saber tooth cat|sabretooth tiger|sabre toothed cat|sabertooth cat
+sauropoda|sauropods|long neck|longneck|long neck dinosaur|long necked dinosaur|long-neck|long necks|longnecks
+titanosaur|titanosaurs
+carcharodontosaurus|carcharodontosaur|carcharadontosaurus|carcharodontosaurous|carcharodontasaurus|shark tooth lizard|carchar
+pachyrhinosaurus|pachyrhinosaur|pachyrinosaurus|pachyrhinosaurous|pachyrhino
+acrocanthosaurus|acrocanthosaur|acro|acrocanthasaurus
+psittacosaurus|psittacosaur|psitacosaurus|parrot lizard|psittacosaurous
+yutyrannus|yutyrannus huali|yutiranus|yutyranus|feathered tyrant
+deinocheirus|deinocherus|deinocheirus mirificus|dinocheirus|terrible hand
+amargasaurus|amargasaur|amargasauras
+cryolophosaurus|cryolophosaur|elvisaurus|cryolofosaurus|frozen crested lizard
+irritator|irritator challengeri
+dracorex|dracorex hogwartsia|draco rex
+zuul|zuul crurivastator
+stygimoloch|stiggy|stygi|stigimoloch|stygimolock
+dimorphodon|dimorphodons
+gorgosaurus|gorgosaur|gorgasaurus
+daspletosaurus|daspletosaur|daspleto
+nanotyrannus|nanotyrannus lancensis|nano tyrannus
+torosaurus|torosaur
+pentaceratops|penta ceratops|five horned face
+ornithomimus|ornithomimous|bird mimic
+struthiomimus|ostrich mimic|struthiomimous
+saltasaurus|saltasaur
+patagotitan|patagotitan mayorum
+supersaurus|super saurus
+seismosaurus|seismosaur|earthquake lizard
+giraffatitan|giraffa titan|giraffe titan
+minmi|minmi paravertebra
+majungasaurus|majungatholus|majungasaur
+sinosauropteryx|sinosauropterix
+dromaeosaurus|dromaeosaur|dromeosaurus|dromaeosaurs|dromaeosaurid
+herrerasaurus|herrerasaur|herrarasaurus
+ouranosaurus|ouranosaur
+muttaburrasaurus|muttaburrasaur|mutaburrasaurus
+segnosaurus|segnosaur
+saurolophus|saurolophous
+therizinosaurus|therizinosaurs
+borealopelta|borealopelta markmitchelli
+nigersaurus|nigersaur|niger lizard
+concavenator|concavenator corcovatus
+gigantoraptor|giganto raptor|giant oviraptor
+mononykus|mononychus
+bambiraptor|bambi raptor
+yi qi|yi|yi-qi|yiqi
+zanabazar junior|zanabazar
+egypt's lizard|aegyptosaurus|egypts lizard
+leaellynasaura|leaellynasaur|leaellynosaura
+sinornithosaurus|sinornithosaur
+caudipteryx|caudipterix
+citipati|citipati osmolska
+guanlong|guan long|guanlong wucaii
+dilong|di long|dilong paradoxus
+rajasaurus|rajasaur
+rugops|rugops primus
+eoraptor|eo raptor|dawn thief
+scelidosaurus|scelidosaur
+gastonia|gastonia burgei
+sauropelta|sauropelta edwardsi
+alamosaurus|alamosaur|alamo saurus
+shantungosaurus|shantungosaur|shandong lizard
+austroraptor|austro raptor
+dakotaraptor|dakota raptor
+megaraptor|mega raptor
+tenontosaurus|tenontosaur
+camptosaurus|camptosaur
+hesperornis|hesperornis regalis
+# ---- group words people give as an answer
+Theropod|theropods|theropoda|meat eating dinosaur|meat eater
+Ceratopsian|ceratopsians|ceratopsid|horned dinosaur|horned dinosaurs|ceratopsia
+Ornithopod|ornithopods|ornithopoda
+Ornithomimid|ornithomimids|ostrich dinosaur|ornithomimosaur|bird mimic dinosaur
+Tyrannosaurid|tyrannosaurids|tyrannosauroid
+Bird|birds|chicken|modern bird|avian dinosaur|living dinosaur|pigeon|sparrow|chickens
+# ---- from the films (prompts.js already takes Indominus rex)
+Indoraptor|indo raptor|indoraptors
+# ---- well-known genera the data missed
+Metriacanthosaurus|metriacanthosaur
+Elaphrosaurus
+Skorpiovenator
+Lourinhanosaurus
+Sigilmassasaurus
+Maraapunisaurus
+Ledumahadi
+Kunbarrasaurus
+Dyoplosaurus
+Antarctopelta
+Gasparinisaura
+Talenkauen
+Thanos|thanos simonattoi
+Moros|moros intrepidus
+Sinotyrannus
+Juratyrant
+Thanatotheristes|reaper of death
+Dynamoterror
+Kuru|kuru kulla
+Vayuraptor
+Yurgovuchia
+Zhongjianosaurus
+Eodromaeus
+Saturnalia|saturnalia tupiniquim
+Koreanosaurus
+Convolosaurus
+Fostoria
+Barilium
+Jinzhousaurus
+Protohadros
+Lophorhothon
+Ajnabia
+Minqaria
+Bonapartesaurus
+Kamuysaurus|mukawaryu
+Naashoibitosaurus
+Tyrannotitan
+Meraxes|meraxes gigas
+Talarurus
+Isisaurus
+Rapetosaurus
+Yinlong
+Coelurus
+Anzu|anzu wyliei|chicken from hell
+Corythoraptor
+Tianyuraptor
+Mei|mei long
+Serikornis
+Ambopteryx
+Ichthyornis
+Jeholornis
+Sapeornis
+Atlasaurus
+Zby
+Spiclypeus
+Judiceratops
+Kakuru
+Brighstoneus
+Comptonatus
+Spicomellus
+Abrictosaurus
+Coronosaurus
+Spinops
+Gryphoceratops
+Unescoceratops
+Suzhousaurus
+Jianchangosaurus
+Lingyuanosaurus
+Yixianosaurus
+Pneumatoraptor
+Jianianhualong
+Xiyunykus
+Tugulusaurus
+Xixianykus
+Nemegtonykus
+Nqwebasaurus
+Rativates
+Aniksosaurus
+Xinjiangovenator
+Tratayenia
+Aoniraptor
+Datanglong
+Asfaltovenator
+Niebla
+Nanningosaurus
+Isasicursor
+Planicoxa
+Lapampasaurus
+
+[drop]
+# Fossil eggshell and footprint names (not animals), one Miocene vulture, and names that are plainly broken.
+Megaloolithus
+Spheroolithus
+Dendroolithus
+Cairanoolithus
+Youngoolithus
+Guegoolithus
+Nipponoolithus
+Dispersituberoolithus
+Ageroolithus
+Montanoolithus
+Polyclonoolithus
+Paraspheroolithus
+Arriagadoolithus
+Triprismatoolithus
+Tristraguloolithus
+Boutakioutichnium
+Moyenisauropus
+Mioneophron
+Phobetor Bakhurina, 1986
+Mussaurdes
+
+[show]
+sauropoda|Sauropod
+titanosaur|Titanosaur
+egypt's lizard|Aegyptosaurus
+zanabazar junior|Zanabazar

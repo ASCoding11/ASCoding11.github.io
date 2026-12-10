@@ -86,13 +86,13 @@
   function items() {
     var out = [];
     if (phone) {
-      document.querySelectorAll('.grid .tile').forEach(function (t) {
+      document.querySelectorAll('.grid:not(.favs) .tile').forEach(function (t) {   // not the copies in Favorites
         var grid = t.closest('.grid'), row = grid && grid.previousElementSibling;
         var txt = t.textContent + ' ' + (row && row.tagName === 'H3' ? row.textContent : '') + ' ' + folderOf(t) + ' ' + modeOf(grid);
         out.push({ el: t, txt: norm(txt) });
       });
     } else {
-      document.querySelectorAll('.br-games article.gc, .br-games article.pz').forEach(function (c) {
+      document.querySelectorAll('.br-games section.gs:not(.gs-favs) article.gc, .br-games article.pz').forEach(function (c) {   // not the copies in Favorites (favorites.js)
         var s = c.closest('section.gs'), h = s && s.querySelector('h2');
         var txt = c.textContent + ' ' + (h ? h.textContent : '') + ' ' + folderOf(c);
         out.push({ el: c, txt: norm(txt) });

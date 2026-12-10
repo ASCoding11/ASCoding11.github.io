@@ -1,0 +1,181 @@
+prompt: 279 | Name a sport played with a ball
+# The filter is a hand-written list of 43 ball games, all correct. It leaves out a great many more ball games
+# (school games, the rugby and football codes, bat-and-ball games from around the world), so they are let in under [add].
+# Ice hockey (a puck), badminton (a shuttle), ultimate (a disc) and cornhole (bags) stay out.
+
+[said]
+soccer
+basketball
+baseball
+--- 3
+tennis
+volleyball
+american football
+golf
+softball
+bowling
+table tennis
+--- 10
+cricket
+rugby
+dodgeball
+kickball
+lacrosse
+pickleball
+handball
+water polo
+field hockey
+racquetball
+squash
+billiards
+beach volleyball
+netball
+tetherball
+four square
+wiffle ball
+tee ball
+flag football
+croquet
+--- 30
+rounders
+futsal
+bocce
+mini golf
+polo
+australian rules football
+gaelic football
+rugby league
+padel
+paddle tennis
+platform tennis
+rugby union
+rugby sevens
+touch football
+beach soccer
+gaga ball
+wallball
+stickball
+
+[lure]
+sepak takraw
+jai alai
+hurling
+quidditch
+spikeball
+teqball
+bossaball
+goalball
+
+[deep]
+
+[gem]
+korfball
+fistball
+pesapallo
+kin ball
+tchoukball
+cycle ball
+horseball
+bandy
+
+[add]
+tetherball
+four square
+wiffle ball
+tee ball
+rounders
+futsal
+flag football
+mini golf
+beach soccer
+footvolley
+bossaball
+kin ball
+fistball
+throwball
+newcomb ball
+wallyball
+pushball
+cycle ball
+horseball
+motoball
+gateball
+chinlone
+sipa
+frescobol
+underwater rugby
+streetball
+3x3 basketball
+tag rugby
+touch football
+rugby sevens
+rugby union
+powerchair football
+amputee football
+blind football
+walking football
+freestyle football
+calcio storico
+bicycle polo
+elephant polo
+canoe polo
+polo cross
+lapta
+oina
+kilikiti
+vigoro
+punchball
+stickball
+stoolball
+pesapallo
+shinty
+camogie
+bandy
+wallball
+gaelic handball
+american handball
+fives
+rackets
+real tennis
+soft tennis
+beach tennis
+wheelchair basketball
+wheelchair tennis
+wheelchair rugby
+sitting volleyball
+snow volleyball
+beach handball
+beach rugby
+indoor cricket
+kwik cricket
+lawn bowls
+petanque
+skittles
+candlepin bowling
+duckpin bowling
+nine pin bowling
+road bowling
+pitch and putt
+footgolf
+frontenis
+racketlon
+paddleball
+pop tennis
+ball badminton
+gaga ball
+nine square
+beep baseball
+torball
+showdown
+canadian football
+arena football
+basque pelota
+quidditch
+walking netball
+box lacrosse
+roller hockey
+street hockey
+table football
+tchoukball
+
+[drop]

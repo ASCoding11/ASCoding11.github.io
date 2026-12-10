@@ -1,0 +1,74 @@
+prompt: 697 | Name a bird that cannot fly or barely ever does
+# List "flightless", no filter. This question also takes the birds that can fly but almost never do, which the
+# stricter "can't fly" prompt (66) must not. They come in through [add] here and l-flightless@66.txt drops them
+# again, because an answer a prompt file adds joins the whole list.
+
+[said]
+# The list's order, with the two famous runners that belong to this wording slotted in.
+penguin
+ostrich
+emu
+--- 3
+kiwi
+chicken
+dodo
+cassowary
+emperor penguin
+roadrunner
+turkey
+--- 10
+rhea
+peacock
+king penguin
+little penguin
+rockhopper penguin
+adelie penguin
+african penguin
+galapagos penguin
+macaroni penguin
+gentoo penguin
+chinstrap penguin
+guinea fowl
+pheasant
+humboldt penguin
+magellanic penguin
+yellow eyed penguin
+southern cassowary
+brown kiwi
+greater rhea
+royal penguin
+--- 30
+northern rockhopper penguin
+elephant bird
+fiordland penguin
+
+[lure]
+
+[deep]
+
+[gem]
+
+[add]
+# Fliers in name only: they run, walk or climb, and take to the air for a few seconds when they must.
+Roadrunner|greater roadrunner|road runner
+Peacock|peafowl|peahen
+Pheasant
+Tinamou
+Kokako
+Lyrebird|superb lyrebird
+Seriema
+Mesite
+Malleefowl|mallee fowl
+Brush turkey|australian brushturkey|bush turkey
+Trumpeter|grey winged trumpeter
+Noisy scrubbird|noisy scrub bird|scrub bird
+Tapaculo
+Kori bustard|bustard
+Pukeko
+Hoatzin
+Saddleback|tieke
+New Zealand rock wren|rock wren
+# Lost from Reunion around 1700: travellers wrote that it flew only when chased, and badly.
+Reunion ibis|reunion solitaire
+
+[drop]

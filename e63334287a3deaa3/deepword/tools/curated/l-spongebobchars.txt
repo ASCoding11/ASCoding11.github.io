@@ -1,0 +1,280 @@
+list: spongebobchars
+# Curated answers for the list "spongebobchars" (bank file l-spongebobchars.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   570 | Name a character from SpongeBob SquarePants
+# The data was mostly family trees. Added: the background fish with names, the pets, the monsters and villains, the
+# one-joke legends, and the films and spin-offs up to The SpongeBob Movie: Search for SquarePants (December 2025).
+# Then: node tools/curate.js check spongebobchars
+
+[said]
+# Most said first: the sponge, the star and the squid, then the rest of the main cast.
+spongebob squarepants
+patrick star
+squidward tentacles
+--- 3
+mr krabs
+sandy cheeks
+plankton
+gary
+mrs puff
+pearl
+karen
+--- 10
+larry the lobster
+mermaid man
+barnacle boy
+the flying dutchman
+squilliam fancyson
+bubble bass
+king neptune
+patchy the pirate
+doodlebob
+man ray
+the dirty bubble
+old man jenkins
+potty the parrot
+fred
+french narrator
+painty the pirate
+mama krabs
+grandma squarepants
+perch perkins
+flatts the flounder
+--- 30
+# Past here an answer scores 70: characters a viewer knows, but few say first.
+king jellyfish
+dennis
+princess mindy
+scooter
+spot
+snellie
+mystery
+tom
+nat
+harold squarepants
+margaret squarepants
+squidina star
+sandals
+frank
+king poseidon
+burger beard
+mrs tentacles
+stanley s squarepants
+
+[lure]
+# The deep-cut jokes that the whole internet quotes.
+the hash-slinging slasher
+alaskan bull worm
+nosferatu
+dirty dan
+pinhead larry
+kevin c cucumber
+bubble buddy
+wormy
+
+[gem]
+# Deep but gettable: the man who was number one, the criminal SpongeBob hires as his own bodyguard, the beast you
+# keep away with a circle in the sand, the surf guru, Squidward's smooth-jazz hero, SpongeBob's super-speed hero
+# name, the boss Plankton builds out of metal and the diver who takes the heroes to Shell City.
+smitty werbenjagermanjensen
+tattletale strangler
+sea bear
+jack kahuna laguna
+kelpy g
+the quickster
+robot krabs
+the cyclops
+
+[deep]
+
+[add]
+# ---- spellings and nicknames for the main cast
+spongebob squarepants|sponge bob square pants|spongebob square pants|spongbob|spongebob squarepant|bob|spongeboy|sponge bob squarepants|sponge|cheesehead brownpants
+patrick star|patrick the star|patrick starfish|pat|patric|patrik
+squidward tentacles|squidword|squid|squidward tenticles|handsome squidward|squiddy|squidward the squid
+mr krabs|mister krabs|krabs|mr krab|mr crab|eugene|mister crabs|mr kraps
+sandy cheeks|sandy the squirrel|sandy cheek|sandra cheeks
+plankton|plankton the villain|sheldon|planktin|plancton
+gary|garry|gary the snail pet|gare bear|gerald
+mrs puff|mrs puffs|miss puff|ms puff|puff
+pearl|pearl the whale|pearl crabs
+karen|karen the computer|computer wife|karen the computer wife|planktons wife
+larry the lobster|larry lobster
+mermaid man|mermaidman|mermaid man and barnacle boy|mermaidman and barnacle boy
+barnacle boy|barnacleboy|barnacle man
+the flying dutchman|flying dutchmen|the dutchman|dutchman
+squilliam fancyson|squilliam fancy son|squiliam
+bubble bass|bubblebass
+doodlebob|doodle bob|doodle|me hoy minoy
+patchy the pirate|patchy pirate
+potty the parrot|potty parrot
+king neptune|neptune the king|king neptune xiv
+man ray|manray
+the dirty bubble|dirty bubble guy
+old man jenkins|jenkins
+fred|fred the fish|my leg guy|my leg|fred rechid|the my leg guy
+kevin c cucumber|kevin the sea cucumber|kevin cucumber
+the hash-slinging slasher|hash slinging slasher|slash bringing hasher|hash singing slasher|hash slinging hasher
+french narrator|the narrator|the french narrator|the french guy
+painty the pirate|painty|the pirate painting|pirate painting
+perch perkins|perch
+mama krabs|mrs krabs sr|mr krabs mom|mr krabs mother
+grandma squarepants|spongebobs grandma|grandma sponge
+bubble buddy|bubblebuddy
+flatts the flounder|flats the bully
+king jellyfish|king jelly fish
+alaskan bull worm|the alaskan bull worm|alaskan bullworm|bull worm
+dennis|dennis the hitman
+princess mindy|mindy the princess
+scooter|scooter the surfer
+spot|spot the amoeba|planktons pet spot
+snellie|snellie the snail
+wormy|wormy the butterfly|the butterfly
+mystery|mystery the sea horse
+tom|tom smith|chocolate guy|the chocolate guy|chocolate man
+nat|nat peterson|nathaniel peterson
+# ---- names for answers the data has
+harold squarepants|spongebobs dad|mr squarepants
+margaret squarepants|spongebobs mom|mrs squarepants
+stanley s squarepants|cousin stanley|stanley
+squidina star|squidina
+mrs tentacles|squidwards mom|squidwards mother
+rosie cheeks|rosy cheeks
+sandals|sandals the lifeguard
+herb star|patricks dad
+margie star|patricks mom
+shiny|shiny the bubble
+captain blue squarepants|cousin blue
+don the whale|don
+lady upturn|lady upturn of high society
+monty p moneybags|monty moneybags
+# ---- background fish with names
+Harold|harold reginald|harold the fish
+Nancy Suzy Fish|nancy
+Sadie Rechid|sadie
+Martha Smith|martha
+Evelyn
+Mable
+Shubie
+Nazz-Mimi|nazz
+Debbie Rechid|debbie
+Monroe Timmy Rechid|monroe timmy|monroe
+Susie Rechid|susie
+Dale
+Lou
+Lenny
+Thaddeus
+Dave
+Johnny Elaine|realistic fish head|the realistic fish head|fish head|johnny the news fish
+Officer Nancy|nancy omalley|officer nancy omalley
+Officer John|officer john slugfish
+Officer Rob
+Craig Mammalton|the tan guy
+Frankie Billy
+Billy Fishkins
+Purple Doctorfish|the doctor|dr forrest|doctor fish
+Dr Gill Gilliam|gill gilliam
+Colonel Carper
+Howard Blandy
+Nicholas Withers
+Gene Scallop
+Madame Hagfish|the hag fish
+Sergeant Roderick|sergeant sam roderick
+Jim|jim the fry cook
+The Health Inspector|health inspector
+The Mailman|mailfish|the mailfish
+Rock Bottom Bus Driver|bus driver
+Hans|hans the hand
+# ---- pets, sea creatures and monsters
+Sea Bear|the sea bear|sea bears
+Sea Rhinoceros|the sea rhinoceros
+Nosferatu|count orlok
+Clamu|clamu the giant clam|giant clam|the giant oyster
+Mr Doodles|mr doodles the worm
+Jerry|jerry the snail
+Mary|mary the snail
+Rocky|rocky the rock|patricks rock
+No Name|the blue jellyfish|blue jellyfish
+Queen Jellyfish
+The Gorilla|gorilla
+Abominable Snow Mollusk|the abominable snow mollusk
+Yeti Krab|the yeti krab
+The Moth|moth
+Jellien|jelliens
+The Frogfish|frogfish|fish monster
+Anchovies|the anchovies|meep
+Jumbo Shrimp
+Atomic Flounder|the atomic flounder
+Sinister Slug|the sinister slug
+# ---- one-off legends
+Smitty Werbenjagermanjensen|smitty werbenjägermanjensen|smitty werben man jensen|smitty|he was number one|smitty werbenjagermanjenson
+Tattletale Strangler|the tattletale strangler|the strangler|strangler
+Dirty Dan|the real dirty dan
+Pinhead Larry
+Jack Kahuna Laguna|jkl|j k l|jack kahuna laguna the surfer
+Twitchy
+Kelpy G
+The Quickster|quickster
+Captain Magma|krakatoa
+The Elastic Waistband|elastic waistband
+Miss Appear
+Robot Krabs|imitation krabs|robot mr krabs|robo krabs
+Lord Royal Highness|l r h|lrh
+Triton|prince triton
+Queen Amphitrite|amphitrite
+Squidly
+Princess Pearl
+Patar
+Mini Squidward
+Abrasive SpongeBob|abrasive side
+Normal SpongeBob|normalbob
+BlackJack SquarePants|blackjack|cousin blackjack
+Lonnie, Donnie and Ronnie|the sharks|lonnie|donnie|ronnie
+Sharkface
+Goofy Goober|goofy goober the peanut
+# ---- the films
+The Cyclops|cyclops|the diver|shell city cyclops
+Victor
+Phil
+Burger Beard|burger beard the pirate|burgerbeard
+Bubbles|bubbles the dolphin
+King Poseidon|poseidon
+Otto|otto the robot
+Sage
+El Diablo
+Sue Nahmee
+Barb
+Invincibubble|the invincibubble
+Mr Superawesomeness|mr superawesome
+Sour Note
+Sir Pinch-a-Lot|sir pinch a lot
+The Rodent|rodent
+Kyle|kyle the seagull
+# ---- Kamp Koral and The Patrick Star Show
+Nobby
+Narlene
+Kidferatu
+Cecil Star|cecil
+Bunny Star|bunny
+GrandPat|grandpat star|grandpa star
+Ouchie
+Tinkle
+Pat-Tron|pat tron|patron
+# ---- more short names, and two more names from the show
+sam star|sam|patricks sister
+todd squarepants|todd
+chip plankton ii|chip
+clem plankton|clem
+norma rechid|norma
+ma cheeks|sandys mom
+pa cheeks|sandys dad
+randy cheeks|sandys brother|randy
+Cashina
+Judy
+
+[drop]
+# Doubles: the same fish under a second name (the name is kept as a spelling above).
+nat peterson
+rosy cheeks
+
+[show]

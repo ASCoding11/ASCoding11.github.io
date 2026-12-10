@@ -1,0 +1,487 @@
+list: ab_coasters
+# Curated answers for the list "ab_coasters" (bank file l-ab_coasters.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   863 | Name a roller coaster
+# Then: node tools/curate.js check ab_coasters
+#
+# Checked December 2026: Kingda Ka was pulled down in 2025 and Top Thrill Dragster (Top Thrill 2) has closed, but
+# a coaster that is gone is still a roller coaster people name. New since 2024: Stardust Racers, Hiccup's Wing
+# Gliders and Mine-Cart Madness (Epic Universe, 2025), Falcons Flight (Six Flags Qiddiya City, end of 2025),
+# Siren's Curse (Cedar Point, 2026), Tormenta Rampaging Run (Six Flags Over Texas, July 2026), Fast & Furious:
+# Hollywood Drift (Universal Studios Hollywood, 2026) and Quantum Accelerator (Six Flags New England, 2026).
+# Generic names many parks reuse (Superman, Batman, Goliath, Joker, Viper, Boomerang) are one answer each.
+
+[said]
+# What a mostly American class types: the Disney mountain, the record-breakers, the Universal and Florida coasters,
+# the Six Flags names on every park map, then the coasters a region knows.
+Space Mountain
+Kingda Ka
+Millennium Force
+--- 3
+Top Thrill Dragster
+Big Thunder Mountain
+The Incredible Hulk
+Steel Vengeance
+Fury 325
+VelociCoaster
+Rock 'n' Roller Coaster
+--- 10
+Expedition Everest
+Seven Dwarfs Mine Train
+Revenge of the Mummy
+Hagrid's Magical Creatures Motorbike Adventure
+Tron Lightcycle Power Run
+Guardians of the Galaxy: Cosmic Rewind
+Cyclone
+Goliath
+Superman
+Batman The Ride
+Slinky Dog Dash
+The Beast
+Maverick
+Magnum XL-200
+Intimidator 305
+Diamondback
+El Toro
+Nitro
+Twisted Colossus
+X2
+--- 30
+# Said, but by few (70)
+Matterhorn Bobsleds
+Incredicoaster
+Stardust Racers
+Leviathan
+Behemoth
+Full Throttle
+Montu
+Kumba
+SheiKra
+Mako
+Iron Gwazi
+Pantheon
+Banshee
+Orion
+GateKeeper
+Raptor
+Valravn
+Gemini
+Blue Streak
+Corkscrew
+Mr. Freeze
+Riddler's Revenge
+Titan
+Medusa
+Kraken
+Manta
+Tatsu
+Ghost Rider
+Xcelerator
+Silver Bullet
+Wicked Cyclone
+Twisted Timbers
+Outlaw Run
+Lightning Rod
+Thunderhead
+Mystery Mine
+Big Bear Mountain
+Hiccup's Wing Gliders
+Mine-Cart Madness
+Siren's Curse
+Tormenta Rampaging Run
+Nemesis
+Raging Bull
+American Eagle
+Viper
+Joker
+Flight of Fear
+Racer
+Mystic Timbers
+Copperhead Strike
+Afterburn
+Candymonium
+Skyrush
+Storm Runner
+Fahrenheit
+Great Bear
+Sooperdooperlooper
+Comet
+Jack Rabbit
+Thunderbolt
+Phantom's Revenge
+Wildcat's Revenge
+Lightning Racer
+Cheetah Hunt
+Apollo's Chariot
+Alpengeist
+Griffon
+Mindbender
+New Texas Giant
+Iron Rattler
+Wonder Woman Golden Lasso Coaster
+Jersey Devil Coaster
+Giant Dipper
+The Voyage
+Yukon Striker
+Rougarou
+Wild Eagle
+Cedar Creek Mine Ride
+Pipeline
+Ice Breaker
+Fast & Furious: Hollywood Drift
+Flying Dinosaur
+Gold Striker
+Maxx Force
+X-Flight
+Tennessee Tornado
+Mean Streak
+Grizzly
+Wildcat
+
+[lure]
+# The record holders people look up: the fastest, the "most loops", the Japanese launch and the Spanish launch.
+Formula Rossa
+The Smiler
+Dodonpa
+Red Force
+
+[gem]
+# Real coasters a few players know: the oldest one still running (1902), Elvis's favourite from Memphis, the
+# longest and the steepest in Japan, the 4D coaster, the closed wooden giant with a loop, the first coaster in America, and the new record holder in
+# Saudi Arabia.
+Leap-the-Dips
+Zippin Pippin
+Steel Dragon 2000
+Takabisha
+Eejanaika
+Son of Beast
+Falcons Flight
+Switchback Railway
+
+[deep]
+# Hand-written weight-3 coasters that only coaster fans name.
+Taron
+Silver Star
+Blue Fire
+Wodan
+Shambhala
+Dragon Khan
+Oblivion
+Stealth
+The Big One
+Icon
+Fujiyama
+Hyperion
+Zadra
+Boulder Dash
+Phoenix
+
+[drop]
+# An art project that was never built, and the Coney Island Cyclone twice.
+Euthanasia Coaster
+Cyclone roller coaster
+
+[add]
+# ---- spellings
+Cyclone|cyclone roller coaster|the cyclone
+Top Thrill Dragster|dragster|top thrill
+Rock 'n' Roller Coaster|rock n roller coaster|rockin roller coaster|rock and roller coaster|rock n roller coaster starring aerosmith|rock n roller coaster starring the muppets
+Seven Dwarfs Mine Train|seven dwarves mine train|7 dwarfs mine train
+Hagrid's Magical Creatures Motorbike Adventure|hagrids motorbike adventure|hagrids coaster
+VelociCoaster|velocicoaster|velocity coaster
+Space Mountain|hyperspace mountain
+Expedition Everest|everest
+Big Thunder Mountain|big thunder mountain railroad
+The Incredible Hulk|incredible hulk coaster|hulk coaster
+Revenge of the Mummy|the mummy|mummy
+Intimidator 305|intimidator305
+Tron Lightcycle Power Run|tron|tron lightcycle run
+Superman|superman the ride|superman ride of steel|superman ultimate flight|superman escape|superman krypton coaster|superman el ultimo escape
+Batman The Ride|batman the dark knight|the dark knight coaster
+Goliath|goliath coaster
+Twisted Colossus|twisted colossus coaster
+# ---- Disney
+Guardians of the Galaxy: Cosmic Rewind|cosmic rewind|guardians of the galaxy
+Slinky Dog Dash|slinky dog
+Matterhorn Bobsleds|matterhorn
+Incredicoaster|california screamin
+Barnstormer|the barnstormer
+Gadget's Go Coaster|gadgets go coaster
+Primeval Whirl
+Big Grizzly Mountain Runaway Mine Cars|big grizzly mountain
+Crush's Coaster|crushs coaster
+Indiana Jones et le Temple du Péril|indiana jones coaster
+Avengers Assemble: Flight Force|flight force
+RC Racer
+Raging Spirits
+Goofy's Sky School|goofys sky school
+Miss Adventure Falls
+# ---- Universal
+Stardust Racers
+Hiccup's Wing Gliders|hiccups wing gliders
+Mine-Cart Madness|mine cart madness|donkey kong mine cart madness
+Fast & Furious: Hollywood Drift|hollywood drift
+Flight of the Hippogriff
+Woody Woodpecker's Nuthouse Coaster|nuthouse coaster
+Dueling Dragons|dragon challenge
+Flying Dinosaur|the flying dinosaur
+Battlestar Galactica: Human vs Cylon|battlestar galactica coaster
+# ---- Cedar Point
+Iron Dragon
+Wicked Twister
+Cedar Creek Mine Ride
+Mean Streak
+Woodstock Express
+Siren's Curse|sirens curse
+Disaster Transport
+Pipe Scream
+# ---- Kings Island
+Mystic Timbers
+Invertigo
+Flight of Fear
+Adventure Express
+Backlot Stunt Coaster
+Son of Beast
+Vortex
+Firehawk
+The Bat
+King Cobra
+# ---- Six Flags parks
+Bizarro
+Joker
+Jersey Devil Coaster
+Skull Mountain
+Green Lantern
+Runaway Mine Train
+Apocalypse
+West Coast Racers
+Viper
+Scream
+Ninja
+Revolution|the revolution
+Gold Rusher
+Raging Bull
+American Eagle
+Iron Wolf
+Whizzer
+Demon
+Little Dipper
+Wrath of Rakshasa
+New Texas Giant|texas giant
+Titan
+Judge Roy Scream
+Shock Wave
+Pandemonium
+Aquaman: Power Wave|aquaman power wave
+Tormenta Rampaging Run|tormenta
+Iron Rattler|rattler
+Wonder Woman Golden Lasso Coaster|wonder woman coaster
+Poltergeist
+Boomerang
+Road Runner Express
+Dr. Diabolical's Cliffhanger|dr diabolicals cliffhanger
+Georgia Scorcher
+Great American Scream Machine
+Dahlonega Mine Train
+Twisted Cyclone
+Blue Hawk
+American Thunder
+The Boss|boss
+Screamin' Eagle|screamin eagle
+Mr. Freeze Reverse Blast
+Ride of Steel
+Wild One
+Joker's Jinx|jokers jinx
+Roar
+Quantum Accelerator
+Flashback
+Kong
+Falcons Flight|falcons flight|falcon flight
+Speedway Stunt Coaster
+# ---- Cedar Fair's other parks
+Dominator
+Volcano The Blast Coaster|volcano
+Racer 75
+Anaconda
+Rebel Yell
+Tennessee Tornado
+Tumbili
+Thunder Road
+Carolina Cyclone
+Hurler
+Nighthawk
+Carolina Goldrusher
+Yukon Striker
+Mighty Canadian Minebuster|minebuster
+Flight Deck
+Thunder Run
+Time Warp
+Wilde Beast
+Dragon Fyre
+Ghoster Coaster
+AlpenFury
+HangTime|hang time
+Jaguar!|jaguar
+Pony Express
+Sierra Sidewinder
+Coast Rider
+RailBlazer
+Patriot
+Steel Force
+Talon
+Hydra the Revenge|hydra
+Iron Menace
+Wild Thing
+High Roller
+Excalibur
+Steel Venom
+Mamba
+Prowler
+Timber Wolf
+Spinning Dragons
+Zambezi Zinger
+Shivering Timbers
+# ---- SeaWorld and Busch Gardens
+Cheetah Hunt
+Tigris
+Phoenix Rising
+Cobra's Curse|cobras curse
+Sand Serpent
+Gwazi
+Apollo's Chariot|apollos chariot
+Alpengeist
+Griffon
+Verbolten
+Tempesto
+InvadR
+Loch Ness Monster
+DarKoaster
+Big Bad Wolf
+Ice Breaker
+Pipeline|pipeline the surf coaster
+Penguin Trek
+Electric Eel
+Emperor
+Arctic Rescue
+Wave Breaker
+Steel Eel
+Great White
+# ---- Hersheypark, Kennywood, Dollywood and the other family-owned parks
+Fahrenheit
+Great Bear
+Sooperdooperlooper
+Wildcat's Revenge|wildcats revenge
+Laff Trakk
+Trailblazer
+Phantom's Revenge|phantoms revenge
+Steel Curtain
+Exterminator
+Wild Eagle
+FireChaser Express|firechaser express
+Dragonflier
+Big Bear Mountain
+NightFlight Expedition
+Thunderation
+Powder Keg
+Fire in the Hole
+Thunderbird
+The Legend|legend
+The Raven|raven
+Twister II
+Mind Eraser
+Black Diamond
+Wicked
+Colossus the Fire Dragon
+BomBora
+Timber Terror
+Aftershock
+Tremors
+Ravine Flyer II
+Hoosier Hurricane
+Cornball Express
+Lost Coaster of Superstition Mountain
+White Lightning
+Mine Blower
+Dragon Coaster
+Big Dipper
+Switchback Railway|lamarcus thompson switchback railway
+Mauch Chunk Switchback Railway|mauch chunk
+Scenic Railway
+# ---- Europe
+Voltron Nevera
+Euro-Mir|euro mir
+Eurosat
+Arthur
+Matterhorn Blitz
+F.L.Y.|fly
+Colorado Adventure
+Raik
+Desert Race
+Krake
+Big Loop
+Limit
+Star Trek: Operation Enterprise|operation enterprise
+Kärnan|karnan|schwur des karnan
+Sky Scream
+Baron 1898
+Python
+Joris en de Draak
+De Vliegende Hollander|vliegende hollander
+Lost Gravity
+Condor
+Troy
+Booster Bike
+Kondaa
+Vampire
+Psyké Underground|psyke underground
+Loup-Garou|loup garou
+Anubis
+Valkyria
+Monster
+Dæmonen|daemonen
+Rutschebanen
+SpeedMonster|speed monster
+Ukko
+Junker
+Abyssus
+OzIris|osiris
+Goudurix
+Tonnerre de Zeus
+Trace du Hourra
+Furius Baco
+Stampida
+Tomahawk
+Diablo
+Superman la Atracción de Acero|superman la atraccion de acero
+Batman la Fuga
+Blue Tornado
+Magic Mountain
+Sequoia Adventure
+iSpeed|i speed
+Katun
+Divertical
+Wicker Man
+Galactica
+Rita
+Spinball Whizzer
+Saw – The Ride|saw the ride
+Swarm|the swarm
+Hyperia
+Avalanche
+Grand National
+Shockwave
+Megafobia
+Infusion
+Mumbo Jumbo
+# ---- Asia, the Middle East and Australia
+Bandit
+T Express
+Jungle Trailblazer
+Flying Aces
+Turbo Track
+Mission Ferrari
+DC Rivals HyperCoaster|dc rivals
+Steel Taipan
+Buzzsaw
+Tower of Terror II
+Gravity Max

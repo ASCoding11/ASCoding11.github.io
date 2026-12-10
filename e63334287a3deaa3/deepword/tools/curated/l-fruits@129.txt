@@ -1,9 +1,12 @@
 prompt: 129 | Name a tropical fruit
-# List "fruits". The filter is a closed set of 21 names, so this file lists all 21 and there is nothing deeper:
-# no gems, and the list's lures (dragon fruit, durian, starfruit, lychee, jackfruit) are plain said answers here.
-# A line must be one of the names the filter spells out ("dragon fruit", not "pitaya").
+# List "fruits". The filter is a hand-written set of 21 names and leaves out most of the fruits that really grow
+# in the tropics, which the list already has (salak, sapodilla, ackee, jabuticaba, the Asian and Amazon fruits).
+# [add] lets those in. Kiwi stays: it is not really tropical (it grows in cool places like New Zealand), but a
+# class says it so often that refusing it would feel wrong. Nothing else the filter takes is wrong.
+# Lines are names the filter spells out, or answers under [add].
 
 [said]
+# The supermarket tropical fruits first, then the "exotic" ones people have seen in a fruit bowl or on TV.
 pineapple
 mango
 banana
@@ -16,14 +19,106 @@ guava
 dragon fruit
 lychee
 --- 10
+avocado
 plantain
 starfruit
 jackfruit
 durian
 acai
+lime
 breadfruit
+tamarind
+pomelo
+cherimoya
+longan
+key lime
+
+[lure]
+# The "clever" tropical fruits food videos have made famous.
 rambutan
 mangosteen
 soursop
-cherimoya
-longan
+
+[gem]
+# Real tropical fruits a few players will know: Indonesia's snake fruit, Brazil's tree-trunk grape, the
+# Jamaican national fruit, the chikoo of India and Mexico, the Amazon's chocolate cousin, and the jackfruit's
+# smaller, sweeter relative.
+salak
+jabuticaba
+ackee
+sapodilla
+cupuacu
+cempedak
+wax apple
+miracle fruit
+
+[add]
+# Fruits from the list that grow in the tropics and that the filter's 21 names miss.
+avocado
+lime
+key lime
+tamarind
+pomelo
+calamansi
+sapodilla
+mamey
+sapote
+ackee
+salak
+jabuticaba
+cupuacu
+camu camu
+lulo
+tamarillo
+langsat
+duku
+pulasan
+santol
+nance
+star apple
+rose apple
+wax apple
+sugar apple
+atemoya
+ilama
+rollinia
+cempedak
+breadnut
+marang
+bilimbi
+ambarella
+hog plum
+acerola
+pitanga
+grumichama
+cashew apple
+cacao
+coffee cherry
+guarana
+peach palm
+canistel
+abiu
+lucuma
+bacuri
+pequi
+buriti
+strawberry guava
+banana passionfruit
+miracle fruit
+jamun
+amla
+bael
+noni
+monstera
+hala fruit
+gac
+bignay
+velvet apple
+velvet tamarind
+safou
+baobab fruit
+coco de mer
+barbados gooseberry
+# Two tropical fruits the list did not have.
+Ice cream bean|inga|ice cream beans
+Mamoncillo|spanish lime|genip|quenepa

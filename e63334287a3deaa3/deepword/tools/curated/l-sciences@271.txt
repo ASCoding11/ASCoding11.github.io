@@ -1,0 +1,121 @@
+prompt: 271 | Name a science that ends in -ology
+# List "sciences", filter ology$. Every field of study in the list whose name ends in -ology counts, including the
+# two-word ones (marine biology, evolutionary biology). Pseudosciences and belief systems (astrology, numerology,
+# phrenology, scientology) and look-alike words (technology, mythology, theology) are not in the list, on purpose.
+
+[said]
+# Most said first: the school subjects, then the doctors' door-plates.
+biology
+psychology
+geology
+--- 3
+zoology
+ecology
+sociology
+meteorology
+archaeology
+anthropology
+microbiology
+--- 10
+marine biology
+paleontology
+cardiology
+dermatology
+neurology
+radiology
+physiology
+cosmology
+entomology
+pathology
+pharmacology
+oncology
+criminology
+immunology
+virology
+ornithology
+epidemiology
+toxicology
+seismology
+volcanology
+--- 30
+# Past here an answer scores 70: -ologies people know, but few say first.
+herpetology
+climatology
+biotechnology
+nanotechnology
+hydrology
+kinesiology
+evolutionary biology
+astrobiology
+molecular biology
+cell biology
+mycology
+ichthyology
+embryology
+endocrinology
+gynecology
+ophthalmology
+urology
+hematology
+bacteriology
+primatology
+ethology
+glaciology
+petrology
+histology
+audiology
+gastroenterology
+anesthesiology
+neurobiology
+musicology
+gerontology
+rheumatology
+nephrology
+neonatology
+parasitology
+cytology
+plant biology
+human biology
+pulmonology
+planetology
+oceanology
+neuropsychology
+chronology
+morphology
+phonology
+topology
+cryptology
+exobiology
+
+[lure]
+# The -ologies people reach for to sound clever: word origins (often mixed up with insects), mummies, flags,
+# clocks, wine, gems, whales and death.
+etymology
+egyptology
+vexillology
+horology
+oenology
+gemology
+cetology
+thanatology
+
+[deep]
+
+[gem]
+# The study of tree rings, ants, friction, caves, lakes, dreams, clouds and laughter.
+dendrochronology
+myrmecology
+tribology
+speleology
+limnology
+oneirology
+nephology
+gelotology
+
+[add]
+
+[drop]
+# The real word is mineralogy, which does not end in -ology: only the misspelling "minerology" passes the filter.
+minerology
+# The same for mammalogy: only the misspelling "mammology" passes.
+mammology

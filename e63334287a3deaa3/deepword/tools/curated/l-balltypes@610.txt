@@ -1,0 +1,107 @@
+prompt: 610 | Name a ball used in a real sport
+# The filter is a hand-written list of 41 names. It misses the balls of a good many real sports, so they are let in
+# under [add] (all of them are in the list file). Hacky sack is the ball of footbag, and the quaffle is the ball of
+# quadball, the real sport that grew out of the books.
+
+[said]
+# Most said first: the school sports, then the rest of the world.
+soccer ball
+basketball
+baseball
+--- 3
+tennis ball
+american football
+golf ball
+volleyball
+softball
+bowling ball
+ping pong ball
+--- 10
+rugby ball
+cricket ball
+dodgeball
+hockey ball
+lacrosse ball
+pickleball
+billiard ball
+kickball
+water polo ball
+racquetball
+handball
+squash ball
+tee ball
+wiffle ball
+netball
+beach volleyball
+tetherball
+polo ball
+medicine ball
+futsal ball
+--- 30
+four square ball
+bocce ball
+croquet ball
+snooker ball
+gaelic football
+aussie rules ball
+spikeball
+gaga ball
+lawn bowl
+
+[gem]
+# Real sports, real balls, rarely named.
+sliotar
+goalball
+pelota
+sepak takraw ball
+jack
+kin ball
+rhythmic gymnastics ball
+quaffle
+
+[deep]
+
+[add]
+hacky sack
+quaffle
+bandy ball
+rounders ball
+korfball
+fistball
+sepak takraw ball
+pelota
+floorball
+broomball
+duckpin ball
+lawn bowl
+petanque ball
+jack
+shinty ball
+padel ball
+platform tennis ball
+spaldeen
+kin ball
+pushball
+tchoukball
+ulama ball
+tape ball
+stoolball
+gateball
+wallyball
+gaga ball
+spikeball
+beep baseball
+rhythmic gymnastics ball
+skittles ball
+horseball
+cycle ball
+underwater rugby ball
+real tennis ball
+fives ball
+pesapallo ball
+motoball
+throwball
+chinlone
+shrovetide ball
+paddle ball
+corkball

@@ -1,0 +1,615 @@
+list: ~134
+# Soups. One prompt uses the list:
+#   134 | Name a kind of soup
+# The data already brought in hundreds of regional soups, so this file does four things: ranks what people say,
+# folds the data's "X soup" doubles into the hand-written answer, drops the entries that are not soups, and adds
+# the everyday and well-known soups the data missed. Stews and hot pots count, as they already did.
+
+[said]
+# What a class would say, most said first. "lentil soup" and "egg flower soup" are separate hand-written answers
+# in prompts.js, so each sits beside its twin.
+chicken noodle
+tomato
+vegetable
+--- 3
+clam chowder
+minestrone
+french onion
+chicken soup
+broccoli cheddar
+potato
+ramen
+--- 10
+miso
+pho
+beef stew
+chili
+wonton
+egg drop
+egg flower soup
+lentil
+lentil soup
+split pea
+tortilla soup
+mushroom
+gumbo
+butternut squash
+hot and sour
+chicken tortilla
+italian wedding
+bisque
+matzo ball
+chowder
+--- 30
+cream of chicken
+pumpkin
+chicken and rice
+bean soup
+beef barley soup
+vegetable beef
+chicken and dumplings
+alphabet soup
+pozole
+menudo
+tom yum
+udon
+cabbage soup
+taco soup
+noodle soup
+ham and bean
+turkey soup
+cheese soup
+leek and potato
+pasta e fagioli
+cream of broccoli soup
+white chicken chili
+albondigas
+goulash
+sopa de fideo
+caldo de res
+hot pot
+birria
+zuppa toscana
+cup noodles
+instant noodles
+campbells
+broth
+bone broth
+navy bean
+oxtail
+carrot soup
+cauliflower soup
+corn soup
+manhattan clam chowder
+tomato bisque
+chicken and stars
+congee
+dal
+laksa
+tom kha
+fish soup
+turkey chili
+sancocho
+caldo de pollo
+sweet potato soup
+consomme
+bouillon
+wild rice soup
+tortellini soup
+seafood chowder
+meatball soup
+irish stew
+chicken stew
+kimchi jjigae
+
+[lure]
+# The answers people reach for to sound worldly or funny: the cold Spanish one, the beet one, the Marseille fish
+# stew, the cold leek one, the one from the sitcom, the folk tale, and the two luxury Chinese banquet soups.
+gazpacho
+borscht
+bouillabaisse
+vichyssoise
+mulligatawny
+stone soup
+bird's nest soup
+shark fin soup
+
+[gem]
+# Real and findable: Greece's egg and lemon soup, Scotland's smoked haddock soup, Portugal's kale and potato
+# soup, Charleston's crab soup, Morocco's Ramadan soup, Bogota's three-potato chicken soup, Myanmar's fish
+# noodle breakfast and the bean soup served every day in the United States Senate.
+avgolemono
+cullen skink
+caldo verde
+she crab soup
+harira
+ajiaco
+mohinga
+senate bean soup
+
+[deep]
+
+[add]
+# ---- the data's doubles folded into the hand-written answer, and more spellings for hand-written answers
+chicken noodle|chicken noodles|chicken noddle|chicken and noodle|chicken and noodles|homemade chicken noodle|chicken noodel|chicken nodle|chicken noodle soup with vegetables|chicken noodle campbells
+tomato|cream of tomato|tomato basil|creamy tomato|tomato basil soup|roasted tomato|tomato and basil|tomatoe|tomato cream|creamy tomato basil|tomato soup and grilled cheese|zupa pomidorowa|pomidorowa|tomate
+vegetable|vegetable soup|veggie|veggie soup|veg soup|garden vegetable|mixed vegetable|vegtable|vegetable medley soup|vegetables|sopa de verduras|sopa de legumes|vegetarian vegetable
+chicken soup|chicken vegetable|chicken and vegetable|jewish penicillin|homemade chicken soup|sopa de pollo|chicken soup with rice and vegetables|kotosoupa|chikin soup
+minestrone|minestroni|ministrone|minnestrone|menestron|minestrone genovese|minestrone soup with pasta
+clam chowder|new england clam chowder|clam chowda|new england chowder|boston clam chowder|white clam chowder|clam chowder soup|new england clam chowda|creamy clam chowder
+french onion|french onion soup|onion soup|onion|soupe a l oignon|french onoin|french onion gratinee|soupe à l oignon|onion soup gratinee
+miso|miso soup|misoshiru|miso shiru|miso soup with tofu|tofu miso soup|white miso soup|red miso soup
+ramen|ramen noodles|ramen noodle soup|raman|ramen noodle|japanese ramen|ramen bowl
+pho|pho soup|vietnamese pho|phở|pho noodle soup|pho noodles|vietnamese noodle soup|pho tai
+broccoli cheddar|broccoli cheese|broccoli and cheese|broccoli and cheddar|cheddar broccoli|broccoli cheddar soup|brocoli cheddar|broccoli cheese soup|panera broccoli cheddar|broccoli and cheddar soup|broccoli n cheese
+potato|loaded potato|loaded baked potato|baked potato soup|baked potato|cream of potato|creamy potato|potatoe|potato and bacon|potato bacon|loaded potato soup|ham and potato|ham and potato soup|kartoffelsuppe|potato and ham
+lentil|lentils|red lentil|lentil and vegetable|green lentil soup
+lentil soup|red lentil soup|shorbat adas|adas soup|lentil stew|turkish lentil soup|linsensuppe|fakes|fakes soupa|greek lentil soup|lentil and bacon|lentejas|sopa de lentejas
+split pea|pea soup|pea|split pea soup|split pea and ham|pea and ham|green pea soup|erwtensoep|snert|yellow pea soup|artsoppa|ärtsoppa|pea and mint|potage saint germain|london particular|erbsensuppe|grochowka|hernekeitto|split pea with ham|ham and pea
+chili|chili con carne|chilli|chilli con carne|beef chili|chili soup|texas chili|chile con carne|chili beans|cincinnati chili|chili with beans|chilli soup
+beef stew|beef and vegetable stew|stew beef|beef stoo|stews|hearty beef stew|old fashioned beef stew|beef and potato stew
+gumbo|chicken and sausage gumbo|seafood gumbo|gumbo soup|shrimp gumbo|chicken gumbo|gumbo ya ya|gumbo z herbes|gumbo zherbes|okra gumbo|file gumbo|cajun gumbo
+tortilla soup|sopa de tortilla|sopa azteca|tortilla|mexican tortilla soup|aztec soup|sopa tortilla
+wonton|wonton soup|wanton|won ton|wantan|sopa wantan|wonton noodle soup|won ton soup|wor wonton|war wonton|wantan soup|wonton noodles|wontons
+egg drop|egg drop soup|eggdrop|eggdrop soup|egg drop soop|chinese egg drop soup|egg soup
+egg flower soup|egg flower|dan hua tang|eggflower soup
+hot and sour|hot and sour soup|hot n sour|hot sour soup|suan la tang|hot and sour soop|hot n sour soup
+butternut squash|butternut|squash soup|squash|butternut squash soup|butternut squash bisque|roasted butternut squash|acorn squash soup|butternut soup|winter squash soup
+mushroom|mushroom soup|cream of mushroom soup|creamy mushroom|wild mushroom soup|wild mushroom|zupa grzybowa|grzybowa|mushroom bisque|hungarian mushroom soup|creme of mushroom
+pumpkin|pumpkin soup|pumkin soup|creamy pumpkin soup|roasted pumpkin soup|kurbissuppe|pumpkin bisque|curried pumpkin soup
+cream of chicken|creamy chicken|cream of chicken and mushroom|creme of chicken
+matzo ball|matzoh ball|matza ball|matzah ball soup|matzo|kneidlach|kneidlach soup|matzoh ball soup|matza ball soup|motzah ball|matzo ball soop
+gazpacho|gazpacho andaluz|gazpatcho|cold tomato soup|gazpacho soup|gaspatcho|andalusian gazpacho
+bisque|seafood bisque|lobster bisk|bisk|crawfish bisque|lobster soup|lobster|bisque soup
+chowder|chowda|potato chowder|chicken corn chowder|corn and potato chowder|bacon corn chowder|chowders|corn chowda|potato corn chowder
+cabbage soup|cabbage|cabbage roll soup|stuffed cabbage soup|soupe aux choux|cabbage and potato soup|cabage soup
+bean soup|black bean soup|bean|beans|mixed bean soup|cuban black bean soup|bohnensuppe|bableves
+tom yum|tom yum kung|tom yum goong|tom yum soup|tom yum gai|tom yum kai|tom yum gung|tomyum|tom yam soup|thai hot and sour soup|tom yum nam khon
+tom kha|tom kha kai|tom kha gai|coconut chicken soup|thai coconut soup|tom kha soup|tom ka|tom ka gai|tom kha gai soup|thai coconut chicken soup|tom khaa
+laksa|curry laksa|laksa lemak|laksa soup|curry mee|nyonya laksa|singapore laksa
+bouillabaisse|bouillabaise|bouillabase|boulliabaisse|marseille fish stew|bouilabaisse|bouillabaisse marseillaise|boulabaisse
+cioppino|ciopino|chioppino|san francisco fish stew|cioppino stew|chopino
+avgolemono|greek lemon soup|greek lemon chicken soup|avgolemeno|egg lemon soup|avgolemono soup|kotosoupa avgolemono|greek egg lemon soup|augolemono
+caldo verde|portuguese kale soup|portuguese green soup|caldo verde soup|green broth
+goulash|gulyásleves|gulyasleves|goulash soup|gulyas|gulaschsuppe|gulash|goulasch|gulyás
+borscht|cold borscht|cold beet soup|beetroot soup|beet soup|borscht with uszka|red borscht|barszcz|svekolnik|holodnik|borsch|borshch|ukrainian borscht|barszcz czerwony|beet borscht
+ajiaco|ajiaco colombiano|ajiaco cubano|ajiaco soup|colombian chicken and potato soup
+sancocho|sancocho de gallina|sancocho dominicano|sancocho de pollo|sancocho trifasico|sancocho de res|sancocho soup
+pozole|posole|pozole rojo|pozole verde|pozole blanco|posole soup|hominy soup|pozolli|red pozole|green pozole|pork pozole
+menudo|menudo rojo|pancita|menudo blanco|menudo soup mexican|mexican tripe soup
+birria|birria consome|birria ramen|consome de birria|birria soup|birria de res|birria broth|birria consomme
+caldo de res|caldo de rez|cocido de res|mexican beef soup|beef caldo|sopa de res|caldo res|mexican beef and vegetable soup
+sopa de fideo|fideo|fideo soup|sopita|sopita de fideo|sopa de fideos|mexican noodle soup|sopa de conchas|sopa de conchitas|sopa de letras|sopa de estrellas|sopa de coditos|sopa aguada|fideos
+albondigas|albondiga soup|sopa de albondigas|caldo de albondigas|mexican meatball soup|albóndigas|albondigas soup|albondiga
+italian wedding|italian wedding soup|wedding soup|wedding|minestra maritata|italian meatball soup|italian wedding soop
+pasta e fagioli|pasta and bean soup|pasta e fasule|pasta and beans|pasta fazul
+zuppa toscana|tuscan soup|zuppa tuscana|olive garden soup|zupa toscana|toscana soup|sausage and kale soup|sausage potato kale soup|zuppa toscano
+stracciatella|stracciatella alla romana|roman egg drop soup|italian egg drop soup|stracciatella soup
+ribollita|ribolita|tuscan bread soup|tuscan bean soup|ribollita toscana
+pappa al pomodoro|pappa pomodoro|pappa al pomidoro
+chicken and dumplings|chicken n dumplings|chicken dumpling|chicken dumpling soup|chicken and dumpling|chicken and dumplins|chicken n dumplins|chicken and dumpling soup
+chicken and rice|chicken rice|chicken rice soup|chicken with rice|chicken and rice soup|chicken n rice|chicken with rice soup|arroz con pollo soup
+turkey soup|turkey noodle|turkey noodle soup|turkey vegetable|turkey and rice|leftover turkey soup|turkey carcass soup|turkey rice soup|turkey vegetable soup|turkey
+ham and bean|ham and beans|ham bean|ham n bean|bean and ham|ham and navy bean|ham bone soup|ham hock and bean|ham and bean soup|ham and white bean|ham soup|ham
+navy bean|navy bean soup|white navy bean|navy beans|navy bean and ham
+oxtail|oxtail soup|ox tail soup|ox tail|sop buntut|hawaiian oxtail soup|oxtail stew|rabo de toro
+bone broth|beef bone broth|chicken bone broth|bonebroth
+consomme|consommé|beef consomme|consume|consomé|chicken consomme|consomme soup|consome|clear consomme
+broth|vegetable stock|stock|vegetable broth|chicken broth|chicken stock|beef broth|beef stock|clear broth|dashi|dashi broth|caldo|brodo|brühe
+bouillon|boullion|bullion|bouillon soup|beef bouillon|chicken bouillon|bouyon|bouillion|buillon
+udon|udon noodle soup|udon noodles|kitsune udon|tempura udon|beef udon|niku udon|oudon|udon noodle|kake udon
+soba|soba noodle soup|soba noodles|hot soba|toshikoshi soba|soba noodle|tempura soba
+shoyu ramen|soy sauce ramen|shoyu|soy ramen
+pho ga|chicken pho|pho gà|phở gà|pho with chicken
+pho bo|beef pho|phở bò|pho beef|pho with beef|rare beef pho
+bun bo hue|bún bò huế|bun bo|bbh|spicy beef noodle soup|hue beef noodle soup|bun bo hue soup
+samgyetang|ginseng chicken soup|korean ginseng chicken soup|samgyetang soup|sam gye tang|korean chicken ginseng soup
+seolleongtang|sullungtang|seolleong tang|ox bone soup|seollongtang|sul lung tang|sulungtang|seolleongtang soup
+kimchi jjigae|kimchi stew|kimchi soup|kimchi chigae|kimchijjigae|kimchi jigae|kimchi jjigae stew|kimchi chige|kimchee stew|kimchi jjigae soup
+sundubu|sundubu jjigae|soondubu|soft tofu stew|sundubu-jjigae|soondubu jjigae|soon tofu|soft tofu soup|tofu stew|sundubu chigae|soontofu
+doenjang jjigae|soybean paste stew|doenjang chigae|doenjang stew|dwenjang jjigae|korean soybean paste soup|doenjang soup|dwenjang chigae
+hot pot|hotpot|chinese hot pot|sichuan hot pot|mongolian hot pot|haidilao|lau|lẩu|hot pot soup|szechuan hot pot|chinese fondue
+congee|jook|juk|okayu|rice porridge|zhou|arroz caldo|lugaw|goto|chao|cháo|chao ga|kanji|ganji|rice congee|congee soup|century egg congee|bubur ayam|khao tom mud
+mulligatawny|mulligatawney|muligatawny|mulligatawny stew|mulligatawny curry soup|mulligatawni
+rasam|rasam soup|tomato rasam|pepper rasam|saaru|chaaru|rassam
+sambar|sambhar|sambar soup|sambaar|sambhar soup
+dal|dal curry|dhal|daal|dal soup|dal tadka|dahl|dal fry|dhal soup|daal soup|toor dal
+harira|moroccan harira|hareera|harira soup|moroccan lentil soup|hrira|moroccan chickpea soup
+shorba|shurpa|shurbah|shorpo|sorpa|shurbat|shorwa|chorba soup|shorba soup|shurva|shorva|sherba
+ash reshteh|persian noodle soup|ash e reshte|ash reshte|aash reshteh|persian bean and noodle soup
+solyanka|soljanka|solianka|solyanka soup|meat solyanka
+shchi|schi|russian cabbage soup|shchee|sauerkraut shchi|shchi soup|schtschi
+ukha|uha|russian fish soup|ukha soup|ooha
+okroshka|okroschka|kvass soup|okroshka soup|cold kvass soup
+zurek|żurek|zurek soup|white borscht|barszcz bialy|zalewajka|polish sour rye soup|white barszcz
+rosol|rosół|polish chicken soup|rosol soup|polish chicken noodle soup
+cullen skink|cullin skink|smoked haddock chowder|skink|cullen skink soup|smoked haddock soup
+cock a leekie|chicken and leek soup|scottish chicken and leek soup
+scotch broth|scots broth|scottish broth|barley broth|scotch broth soup
+leek and potato|potato leek|potato and leek|leek potato|potato leek soup|leek and potato soup|leek and tattie|potage parmentier|potato and leek soup|leek n potato
+vichyssoise|vichysoisse|vichysoise|vichyssoise soup|cold potato leek soup|vishyswa|vichyssoisse|cold leek and potato soup|vichisoise
+mulligan stew|hobo stew|mulligan|hobo soup|mulligan soup
+brunswick stew|brunswick|brunswick soup|georgia brunswick stew|virginia brunswick stew
+burgoo|kentucky burgoo|burgoo stew|burgoo soup
+she crab soup|she-crab|shecrab soup|charleston she crab soup|she crab|she crab bisque|shecrab
+turtle soup|turtle|green turtle soup|snapping turtle soup|turtle soup au sherry|new orleans turtle soup
+snapper soup|snapper|philadelphia snapper soup|snapper turtle soup
+peanut soup|peanut stew|african peanut soup|african peanut stew|maafe|mafe|domoda|virginia peanut soup|nkatenkwan|sopa de mani|sopa de maní|west african peanut soup|peanut|peanut butter soup|nkate nkwan
+cheese soup|beer cheese soup|cheddar cheese soup|cheddar soup|wisconsin cheese soup|cheddar ale soup|cheese and beer soup|kasesuppe|canadian cheese soup|cheddar
+taco soup|taco|taco chili|taco soup chili|tex mex soup
+chicken tortilla|chicken tortilla soop|chicken taco soup|chicken tortila soup|chicken tortilla soup mexican
+white chicken chili|white chili|white bean chicken chili|chicken chili|white chilli|white bean chili|chicken white chili
+turkey chili|turkey chilli|turkey bean chili|ground turkey chili
+vegan chili|vegetarian chili|veggie chili|bean chili|three bean chili|meatless chili|3 bean chili|veg chili|vegetable chili
+alphabet soup|abc soup|alphabet|alphabets|abc|alphabet pasta soup|alphabet noodle soup|letter soup|abc s soup|alphabet soop
+campbells|campbell s|campbells soup|campbell soup|canned soup|progresso|soup in a can|chunky soup|campbells chunky|can of soup|tinned soup|heinz soup
+cup noodles|cup noodle|cup o noodles|cup ramen|noodle cup|cup of noodle|pot noodle|cup noodle soup|nissin cup noodles|cup a noodles
+instant noodles|instant ramen|top ramen|maruchan|indomie|instant noodle|packet noodles|2 minute noodles|maggi|maggi noodles|instant noodle soup|ramen packet|mr noodles|sapporo ichiban
+stone soup|nail soup|axe soup|button soup|sopa da pedra|sopa de pedra|rock soup
+# ---- more spellings for answers that came from the data (most were reachable only with the word "soup")
+Carrot soup|carrot|carrot ginger|carrot and ginger|carrot and coriander|cream of carrot|carrot coriander|carrot ginger soup|carrot and coriander soup
+Spinach soup|spinach|cream of spinach|palak soup|cream of spinach soup
+Garlic soup|garlic|sopa de ajo|sopa castellana|aigo boulido|roasted garlic soup|castilian garlic soup
+Corn soup|corn|sweet corn soup|sweetcorn soup|cream of corn|sopa de elote|crema de elote|corn potage|sweet corn|cream of corn soup|sweetcorn
+Fish soup|fish|sopa de pescado|caldo de pescado|soupe de poisson|zuppa di pesce|caldo de peixe|sopa de peixe
+Meatball soup|meatball|meatballs
+Cucumber soup|cucumber|cold cucumber soup|chilled cucumber soup
+Sweet potato soup|sweet potato|sweet potato and coconut soup|yam soup|sweet potato ginger soup
+cauliflower soup|cauliflower|cream of cauliflower|creme dubarry|creme du barry|cauliflower cheese soup|roasted cauliflower soup|cream of cauliflower soup
+celery soup|celery
+Leek soup|leek|leeks
+Watercress soup|watercress|cream of watercress
+Lettuce soup|lettuce
+Avocado soup|avocado|cold avocado soup|sopa de aguacate
+Nettle soup|nettle|stinging nettle soup|nettles
+Sorrel soup|sorrel|green borscht|szczawiowa|schav|zupa szczawiowa|green shchi|zeleny borshch
+Cream of asparagus soup|asparagus|cream of asparagus|asparagus soop|spargelsuppe
+Cream of broccoli soup|cream of broccoli|broccoli|broccoli soup|creamy broccoli soup|brocoli soup
+beef barley soup|beef barley|beef and barley|beef n barley|beef barley vegetable|beef and barley soup|barley beef
+barley soup|barley|gerstensuppe|bundner gerstensuppe|graubunden barley soup|pearl barley soup
+Beef noodle soup|beef noodle|beef noodles|beef and noodle soup|beef noodle soop
+Noodle soup|noodle|noodles|noodle soop|soup noodles
+rice soup|rice|khao tom|thai rice soup|sopa de arroz
+dumpling soup|dumpling|dumplings|pelmeni soup|dumplings in broth
+Shark fin soup|shark fin|sharks fin soup|shark s fin soup|sharkfin soup
+Bird's nest soup|bird nest soup|birds nest soup|birds nest|bird s nest|swallow nest soup|edible bird nest soup
+Snake soup|snake
+Tripe soup|tripe chorba|tripe|shkembe chorba|iskembe corbasi|işkembe çorbası|iskembe|drstkova|drštková
+Okra soup|okro soup|okra|okro
+Ogbono soup|ofe ogbono|ogbono|ofé ọgbọnọ|draw soup ogbono
+Peppersoup|pepper soup|nigerian pepper soup|pepper|catfish pepper soup|chicken pepper soup
+Coconut soup|coconut
+Clam soup|clam|clams
+Fruit soup|fruit
+Milk soup|milk
+duck soup|duck
+mutton soup|mutton|lamb soup|goat soup|lamb|sopa de cordero
+Tomato and egg soup|tomato egg soup|tomato egg drop soup|egg and tomato soup|tomato egg|tomato and egg drop soup
+wintermelon soup|winter melon soup|winter melon|wintermelon|dong gua tang
+chestnut soup|chestnut
+celeriac soup|celeriac|celery root soup|celery root
+sauerkraut soup|sauerkraut|sauerkrautsuppe
+curry soup|coconut curry soup|thai curry soup|chicken curry soup|curried soup|curry chicken soup
+mustard soup|mustard|mosterdsoep|groninger mosterdsoep
+Walnut soup|walnut
+Plantain soup|plantain|mtori|supu ya ndizi|sopa de platano
+Pickle soup|pickle|dill pickle soup|polish pickle soup
+Bacon soup|bacon
+Prawn soup|prawn|shrimp soup|shrimp
+Conch soup|conch|sopa de caracol
+Macaroni soup|macaroni|sopas|chicken macaroni soup|filipino sopas|chicken sopas|macaroni soup hong kong
+white bean soup|white bean|cannellini bean soup|tuscan white bean soup|white bean and kale|white bean and kale soup|cannellini soup
+Broad bean soup|broad bean|fava bean soup|fava soup
+Red peas soup|red pea soup|jamaican red peas soup|red peas
+Instant soup|instant|soup mix|packet soup|dry soup mix|powdered soup|lipton soup|lipton
+Cream soup|cream|creamy soup|cream of
+Cold Soup|cold|chilled soup
+Tarator|cold cucumber yogurt soup|bulgarian tarator
+Miyeok-guk|seaweed soup|miyeokguk|korean seaweed soup|birthday soup|miyeok guk|miyuk guk
+Tteokguk|rice cake soup|tteok guk|dduk guk|ddukguk|tteok mandu guk|korean rice cake soup|tteokguk soup
+Budae-jjigae|army stew|army base stew|budae jjigae|budae chigae|budaejjigae|korean army stew|budae jigae
+Haejang-guk|hangover soup|haejangguk|hangover stew|haejang guk
+Gamja-tang|gamjatang|pork bone soup|pork neck bone soup|gamja tang|pork bone stew
+Galbi-tang|galbitang|short rib soup|kalbi tang|kalbitang|galbi tang|korean short rib soup
+Yukgaejang|spicy beef soup|yukgaejang soup|yookgaejang|yukgyejang|yuk gae jang
+Sujebi|hand pulled dough soup|hand torn noodle soup|sujebi soup
+Jjamppong|jjambbong|jjampong|champong korean|spicy seafood noodle soup|jjamppong soup|jjambong
+Gomguk|gomtang|beef bone soup|gom tang|gomguk soup
+Mandu-guk|manduguk|mandu soup|korean dumpling soup|mandu guk
+Sinigang|sinigang na baboy|sinigang na hipon|tamarind soup|sinigang soup|pork sinigang|sinigang na bangus
+Tinola|tinolang manok|chicken tinola|tinola soup
+Nilaga|nilagang baka|nilagang baboy|nilaga soup
+Batchoy|la paz batchoy|batchoy soup
+Thukpa|tibetan noodle soup|thupka|thukpa soup
+Mohinga|mohinga soup|burmese fish noodle soup|mont hin gar|mohingar
+Khao soi|khao soy|kao soi|chiang mai noodles|khao soi soup
+Soto|soto soup|indonesian soto|sroto
+Soto ayam|indonesian chicken soup|soto ayam soup
+Rawon|black beef soup|rawon soup
+Sayur asem|sayur asam|sayur asem soup
+Pot-au-feu|pot au feu|pot o feu|potaufeu
+Salmorejo|salmorejo cordobes
+Ajoblanco|ajo blanco|white gazpacho
+Fabada asturiana|fabada|fabada stew
+Cocido madrileño|cocido|cocido madrileno|cocido soup
+Caldo galego|caldo gallego|galician broth|galician soup
+Açorda|acorda|acorda alentejana
+Canja de galinha|canja|canja soup|portuguese chicken soup|brazilian chicken soup
+Kharcho|harcho|kharcho soup|georgian beef soup
+Rassolnik|rasolnik|russian pickle soup
+Lohikeitto|salmon soup|finnish salmon soup|laxsoppa|lohi keitto|creamy salmon soup
+Fisherman's soup|halaszle|halászlé|hungarian fish soup|fishermans soup|riblja corba|riblja čorba|fis paprikas
+Sour cherry soup|meggyleves|cold cherry soup|cherry soup|hideg meggyleves|hungarian cherry soup
+Rose hip soup|nyponsoppa|rosehip soup
+Soup joumou|joumou|haitian pumpkin soup|haitian independence soup|soup journou|soupe joumou
+Sopa de lima|lime soup|yucatan lime soup|sopa de lima yucateca
+Caldo de pollo|caldo de gallina|mexican chicken soup|caldito de pollo|caldo pollo
+Caldo de siete mares|siete mares|seven seas soup|sopa de mariscos|caldo de mariscos|sopa marinera|7 mares|mariscada
+Sopa de mondongo|mondongo|mondongo soup
+Pepper pot soup|philadelphia pepper pot|pepper pot|guyanese pepperpot|philly pepper pot
+Egusi soup|egusi|egusi stew|melon seed soup
+Palm nut soup|abenkwan|palmnut soup|palm nut stew
+Ofe onugbu|bitterleaf soup|bitter leaf soup|onugbu soup
+Ofe Oha|oha soup|ora soup|oha
+Chorba frik|freekeh soup|shorbat freekeh|frik soup|chorba frik algerienne
+Pomegranate soup|ash e anar|ash anar|ash-e anar
+Kuyteav|hu tieu|hu tieu nam vang|phnom penh noodle soup|kuy teav|hủ tiếu|kway teow soup
+Crossing-the-bridge noodles|crossing the bridge noodles|guoqiao mixian|guo qiao mi xian|yunnan rice noodles|over the bridge noodles
+Buddha Jumps Over the Wall|buddha jumps over the wall soup|fo tiao qiang|buddha s temptation|buddha jumps over the wall
+Lanzhou beef noodles|lanzhou lamian|lanzhou beef noodle soup|lanzhou noodles|lamian|lanzhou la mian
+Taiwanese beef noodle soup|taiwan beef noodle soup|niu rou mian|taiwanese beef noodles|niu rou mien
+Malatang|mala tang|spicy hot pot soup|ma la tang
+Saimin|hawaiian saimin|saimin noodles
+Yaka mein|yakamein|old sober|yock|yat gaw mein|yaka meat
+Senate bean soup|senate bean|us senate bean soup|senate navy bean soup
+Maryland crab soup|maryland crab|md crab soup|maryland vegetable crab soup
+Windsor soup|brown windsor soup|brown windsor
+suimono|osuimono|clear soup|japanese clear soup|hibachi soup|japanese onion soup|sumashijiru|japanese steakhouse soup
+Tonjiru|butajiru|pork miso soup|ton jiru
+Zōni|ozoni|o zoni|new year mochi soup|mochi soup
+Flädle|fladlesuppe|flädlesuppe|frittatensuppe|pancake soup|fladle soup
+ölsupa|beer soup|biersuppe|olsupa
+Manchow soup|manchow|veg manchow soup|chicken manchow soup|manchow
+hae mee|prawn mee|hokkien prawn mee|prawn noodle soup|har mee
+Oden|japanese oden|oden soup|oden stew
+Shabu-shabu|shabu shabu|shabu|shabushabu
+Chankonabe|chanko nabe|chanko|sumo stew|sumo soup
+Nabemono|nabe|japanese hot pot
+Aush|ash|afghan aush|aush soup|aash
+Mock turtle soup|mock turtle
+Sukiyaki|sukiyaki hot pot|sukiyaki soup
+Minestra|minestra soup
+Tonkotsu|tonkotsu ramen|tonkatsu ramen|pork bone ramen|tonkotsu soup
+# ---- everyday soups the data missed
+Vegetable beef|beef vegetable|beef and vegetable|vegetable beef soup|beef veggie|beef vegetable soup|veggie beef|beef and vegetable soup
+Manhattan clam chowder|manhattan chowder|red clam chowder|manhattan clam chowda|tomato clam chowder
+Rhode Island clam chowder|rhode island chowder|clear clam chowder|clear broth clam chowder
+Chicken and stars|chicken stars|chicken n stars|stars|chicken and stars soup|star soup|chicken star soup
+Wild rice soup|chicken wild rice|chicken and wild rice|creamy chicken and wild rice|minnesota wild rice soup|cream of wild rice|wild rice|chicken wild rice soup
+Tortellini soup|tortellini|tortellini in brodo|cheese tortellini soup|sausage tortellini soup|tortellini en brodo|chicken tortellini soup|capeletti soup|sopa de capeletti
+Seafood chowder|seafood soup|seafood stew|fish stew|seafood chowda|irish seafood chowder
+Irish stew|lamb stew|guinness stew|irish lamb stew|mutton stew|beef and guinness stew|irish beef stew
+Chicken stew|chicken and vegetable stew|stewed chicken|chicken and potato stew
+Beef soup|beef|beef and potato soup|beef and cabbage soup|rindsuppe
+Hamburger soup|hamburger|ground beef soup|hamburger vegetable soup|hamburger stew
+Cheeseburger soup|cheeseburger|bacon cheeseburger soup|cheese burger soup
+Lasagna soup|lasagna|lasagne soup|lazy lasagna soup
+Stuffed pepper soup|stuffed pepper|stuffed bell pepper soup|unstuffed pepper soup
+Chicken gnocchi|chicken and gnocchi|chicken gnocchi soup|gnocchi soup|olive garden chicken gnocchi|gnocchi|chicken and gnocchi soup
+Chicken pot pie soup|chicken pot pie|pot pie soup|bot boi|slippery pot pie|chicken potpie soup
+Chicken enchilada soup|enchilada soup|chicken enchilada|enchilada|chilis chicken enchilada soup
+Buffalo chicken soup|buffalo chicken|buffalo chicken chili|buffalo chicken chowder
+Chicken orzo|lemon chicken orzo|lemon orzo soup|chicken orzo soup|lemon chicken orzo soup|orzo soup|chicken and orzo|orzo
+Chicken corn soup|chicken and corn soup|chicken sweetcorn soup|chicken and sweetcorn|chicken and sweetcorn soup|chicken and corn|pennsylvania dutch chicken corn soup
+Tomato rice|tomato and rice|tomato rice soup|tomato with rice|tomato and rice soup
+Bean with bacon|bean and bacon|bean n bacon|bean with bacon soup|bean and bacon soup|bacon and bean
+Mushroom barley|mushroom and barley|beef mushroom barley|mushroom barley soup|mushroom and barley soup
+Sausage soup|sausage and potato soup|italian sausage soup|sausage and bean soup|smoked sausage soup|kielbasa soup|sausage|sausage and lentil soup
+Steak soup|steak and potato soup|kansas city steak soup|steak
+Kale soup|kale|kale and white bean soup|kale and sausage soup|kale and potato soup
+Zucchini soup|zucchini|courgette soup|cream of zucchini|crema de calabacin|sopa de calabacin|courgette
+Parsnip soup|parsnip|curried parsnip soup|spiced parsnip soup|parsnip and apple soup
+Roasted red pepper soup|red pepper soup|roasted red pepper|red pepper and tomato soup|roasted red pepper and tomato|red pepper
+Artichoke soup|cream of artichoke|artichoke|cream of artichoke soup
+Stilton and broccoli|broccoli and stilton|broccoli and stilton soup|stilton and broccoli soup|stilton soup
+Chickpea soup|garbanzo soup|chickpea|potaje de garbanzos|revithia|revithosoupa|garbanzo bean soup|chick pea soup
+Quinoa soup|sopa de quinua|sopa de quinoa|quinoa|quinua soup
+Oyster stew|oyster soup|oyster|oysters stew|oyster chowder
+Cream of crab|cream of crab soup|maryland cream of crab|crab chowder
+Kreplach|kreplach soup|kreplachs|chicken soup with kreplach
+Pastina|pastina soup|pastina in brodo|italian penicillin|stelline soup|pastina with egg|stelline
+# ---- more from the United States
+Booyah|chicken booyah|booya|wisconsin booyah|booyah stew
+Knoephla|knoephla soup|knephla|knefla soup|knoephla dumpling soup|knepfla
+Rivel soup|rivels|rivel|rivvel soup|milk rivel soup
+Chicken mull|mull|chicken jallop|georgia chicken mull
+Pine bark stew|pine bark|pinebark stew
+Green chile stew|green chili stew|new mexico green chile stew|green chile soup|hatch green chile stew|green chile chicken stew
+Chile verde|chili verde|pork chile verde|pork chili verde|green chili pork stew
+Portuguese bean soup|hawaiian portuguese bean soup|portuguese sausage bean soup
+Chicken long rice|hawaiian chicken long rice|long rice
+Frijoles charros|charro bean soup|charro beans|cowboy beans|sopa de frijol|frijoles borrachos|borracho beans|pinto bean soup|sopa de frijoles
+# ---- Mexico, the Caribbean and South America
+Caldo de camaron|caldo de camarón|caldo de camarones|mexican shrimp soup|sopa de camaron
+Sopa tarasca|tarascan soup|sopa tarasca michoacana|tarascan bean soup
+Squash blossom soup|sopa de flor de calabaza|flor de calabaza soup|crema de flor de calabaza
+Poblano soup|crema de chile poblano|crema poblana|cream of poblano|roasted poblano soup|sopa poblana
+Caldo de queso|caldo de queso sonorense|sonoran cheese soup
+Caguamanta|cahuamanta|caguamanta soup
+Chilpachole|chilpachole de jaiba|crab chilpachole
+Asopao|asopao de pollo|asopao de camarones|asopao de gandules|puerto rican asopao|asopao soup
+Callaloo|callaloo soup|calaloo|kallaloo|trinidad callaloo|callalou
+Mannish water|goat head soup|manish water|mannish water soup|goat belly soup
+Chicken foot soup|chicken feet soup|jamaican chicken foot soup|chicken foot
+Cow heel soup|cow foot soup|cowheel soup|cow heel|cow foot
+Locro|locro de papa|locro argentino|locro criollo|locro soup|locro de zapallo
+Sopa criolla|sopa a la criolla|peruvian sopa criolla
+Sopa a la minuta|sopa minuta|minuta soup
+Carbonada|carbonada criolla|carbonada chilena|carbonada argentina
+Paila marina|paila marina chilena|chilean seafood soup
+Puchero|puchero argentino|puchero andaluz|puchero canario|puchero soup
+Caldinho de feijao|caldo de feijão|caldo de feijao|caldinho de feijão|brazilian bean soup
+Moqueca|moqueca baiana|moqueca capixaba|brazilian fish stew|moqueca de peixe
+Feijoada|feijoada brasileira|brazilian black bean stew|feijoada completa
+Mocoto|mocotó|caldo de mocoto|sopa de mocoto|caldo de mocotó
+# ---- Europe
+Poule au pot|chicken in the pot|chicken in a pot|poule au pot soup
+Passatelli|passatelli in brodo|passatelli soup
+Farro soup|zuppa di farro|farro and bean soup|minestra di farro
+Cacciucco|cacciucco livornese|caciucco|cacciucco alla livornese
+Brodetto|brodetto di pesce|adriatic fish stew|brodetto marchigiano
+Canederli|canederli in brodo|knodelsuppe|speckknodelsuppe|bread dumpling soup|knödelsuppe|speckknödelsuppe
+Jota|jota triestina|jota soup|istrian jota
+Sopa de picadillo|picadillo soup|sopa de picadillo andaluza
+Marmitako|marmitako de bonito|basque tuna stew|marmita
+Porrusalda|purrusalda|porrusalda soup|basque leek soup
+Caldeirada|caldeirada de peixe|portuguese fish stew|caldeirada portuguesa
+Leberknodelsuppe|leberknödelsuppe|liver dumpling soup|leberknodel soup|leberknödel suppe
+Eintopf|german stew|one pot stew|german eintopf|linseneintopf|erbseneintopf
+Pichelsteiner|pichelsteiner eintopf|pichelsteiner stew
+Mehlsuppe|basler mehlsuppe|flour soup|basel flour soup|basler mehlsuppe soup
+Bruine bonensoep|brown bean soup|bruinebonensoep|dutch brown bean soup
+Fiskesuppe|norwegian fish soup|bergen fish soup|fiskesuppe soup|fiskisupa
+Kjotsupa|kjötsúpa|icelandic lamb soup|icelandic meat soup|kjotsupa soup|kjøttsuppe
+Scouse|lobscouse|lapskaus|labskaus|lob scouse|liverpool scouse|lobscouse stew
+Cawl|welsh cawl|cawl cymreig|welsh lamb broth|cawl cennin
+Coddle|dublin coddle|irish coddle|coddle stew
+Kapusniak|kapuśniak|kapusnyak|polish sauerkraut soup|kapusniak soup
+Bigos|hunters stew|hunter s stew|polish hunters stew|bigos stew
+Bramboracka|bramboračka|czech potato soup|bramborova polevka
+Zelnacka|zelňačka|czech cabbage soup|zelna polevka
+Begova corba|begova čorba|bey s soup|beys soup|bosnian bey soup
+Bograc|bograč|bograc stew|slovenian goulash
+Youvarlakia|giouvarlakia|yuvarlakia|greek meatball soup|youvarlakia avgolemono
+Tyurya|tyuria|turya|russian bread soup
+Kulesh|kulish|cossack millet soup|kulesh soup
+# ---- the Middle East, Africa and Central Asia
+Abgoosht|dizi|abgusht|ab goosht|persian lamb stew|abgousht|dizi sangi
+Khash|kalleh pacheh|kale pache|pacha|khashi|pache|kelle paca|paca corbasi|kelle paça|kaleh pacheh
+Lagman|laghman|lagman soup|uyghur laghman|lagmon|uzbek lagman
+Mastava|mastava soup|uzbek rice soup|mastoba
+Yakhni|yakhni soup|mutton yakhni|chicken yakhni|yakhni shorba
+Molokhia|mulukhiyah|molokhiya|jute leaf soup|mlukhiyeh|molokheya|mulukhiya|mloukhia|egyptian molokhia
+Kubbeh soup|kubbeh hamusta|kube soup|marak kubbeh|kubba hamuth|kibbeh soup|kubbeh|kubba soup|red kubbeh soup
+Yemenite soup|marak temani|yemenite beef soup|yemenite chicken soup|yemeni soup|marak teimani
+Cholent|chulent|hamin|chamin|tsholnt|dafina|shabbat stew|sabbath stew|cholent stew
+Tharid|thareed|tharida|trid stew|tharid stew
+Lablabi|leblebi|lablebi|tunisian chickpea soup|lablabi soup
+Edikang ikong|edikaikong|edikang ikong soup|edikaikong soup
+Ewedu|ewedu soup|ewedu elegusi
+Efo riro|efo|efo riro soup|nigerian spinach stew
+Ofe nsala|nsala soup|nsala|nigerian white soup|ofe nsala soup
+Light soup|ghanaian light soup|nkrakra|fufu and light soup|goat light soup|chicken light soup
+Cachupa|katxupa|cachupa rica|cape verdean cachupa
+# ---- East, South and South-East Asia
+Bak kut teh|bakuteh|bak kut teh soup|pork rib tea|bah kut teh|pork rib soup|bak kuh teh
+Bakso|baso|bakso soup|indonesian meatball soup|mie bakso|bakso sapi
+Bulalo|bulalo soup|beef bulalo|bulalo batangas|beef shank soup
+Lomi|lomi batangas|pancit lomi|lomi soup
+Molo soup|pancit molo|molo|filipino wonton soup
+Bun thang|bún thang|hanoi chicken noodle soup
+Mien ga|miến gà|chicken glass noodle soup|vietnamese glass noodle soup
+Boat noodles|kuay teow reua|kuai tiao ruea|thai boat noodles|boat noodle soup|kuay tiew reua
+Gaeng jued|kaeng chuet|gaeng jeud|thai clear soup|thai glass noodle soup|kaeng jued|tom jued
+Tom saap|tom zap|tom saep|tom sab|isaan hot and sour soup
+Kalguksu|kal guksu|knife cut noodle soup|korean knife noodle soup|kalgooksoo|dak kalguksu
+Naengmyeon|mul naengmyeon|naeng myun|mul naengmyun|korean cold noodle soup|naengmyun|cold noodle soup
+Eomuk-tang|eomuk tang|odeng soup|fish cake soup|eomukguk|odeng tang|korean fish cake soup|eomuk guk
+Patjuk|red bean porridge|pat juk|dongji patjuk|korean red bean porridge
+Champon|nagasaki champon|chanpon|champon noodles
+Tantanmen|tan tan ramen|tantan ramen|dan dan noodle soup|tan tan men|tantanmen ramen|dandan noodle soup
+Tsukemen|dipping ramen|dipping noodles|tsuke men
+Luosifen|luo si fen|snail noodles|river snail rice noodles|snail rice noodles|liuzhou luosifen
+Suan la fen|hot and sour noodles|hot and sour glass noodles|suanlafen|hot and sour noodle soup
+Paomo|yangrou paomo|pao mo|lamb paomo|xian paomo|mutton paomo
+Yan du xian|yanduxian|shanghai bamboo and pork soup|yan du xian soup
+West Lake beef soup|west lake soup|xi hu niu rou geng|west lake beef
+Sizzling rice soup|sizzling rice|crispy rice soup
+Lotus root soup|lotus root and pork rib soup|lian ou tang|lotus root pork soup|lotus root
+Fish ball soup|fishball soup|fish ball noodle soup|fish balls soup|fishball noodle soup
+Fish maw soup|fish maw|fish maw and crab soup
+Herbal chicken soup|chinese herbal soup|herbal soup|black chicken soup|silkie chicken soup|chinese herbal chicken soup
+Red bean soup|hong dou tang|red bean sweet soup|hong dou sha|sweet red bean soup|adzuki bean soup
+Mung bean soup|lu dou tang|green bean soup|ginisang munggo|munggo|monggo soup|moong dal soup|mung bean
+Lemon coriander soup|lemon and coriander soup|lemon cilantro soup|veg lemon coriander soup
+Gundruk soup|gundruk|gundruk ko jhol|gundruk jhol
+
+[drop]
+# Not soups: the bare word, stock cubes and powders, list and category pages, product names, and Japanese
+# simmered or soupless dishes that the data filed under soup.
+soup
+Bouillon cube
+Model
+Meat floss
+pork floss
+chicken stock powder
+Yellow spice
+sausage soup broth
+Soups in East Asian culture
+Oden cans
+Ramen and rice
+ramen in Okayama Prefecture
+ramen in Niigata Prefecture
+YGF Malatang
+Viet Cong Ramen
+Okhotsk Hoshikaibashira Shio Ramen
+Tsukudani
+Inago no tsukudani
+Kakuni
+Nimono
+Nikujaga
+Chikuzenni
+yamatoni
+shigureni
+nizakana
+kanroni
+kobumaki
+buri daikon
+doteyaki
+funa miso
+nibitashi
+Hiyashi chūka
+hiyashi ramen
+Taiwan mazesoba
+yaki ramen
+Piperade
+Pisto
+Stoemp
+Ragout fin
+Harput meatballs
+# The same soup as a hand-written answer or as another data answer: the name moves there as a spelling.
+French onion soup
+Onion soup
+Miso soup
+mushroom soup
+Cream of mushroom soup
+Hot and sour soup
+Egg drop soup
+Pumpkin soup
+wonton soup
+Sopa wantan
+Vegetable soup
+Italian wedding soup
+black bean soup
+Oxtail soup
+Tonkotsu ramen
+tonkatsu ramen
+Sundubu-jjigae
+Rosół
+Tom yum kung
+Tom kha kai
+Gulyásleves
+cold borscht
+Cold beet soup
+beetroot soup
+borscht with uszka
+Pea soup
+Ginseng chicken soup
+Dal curry
+vegetable stock
+bird nest soup
+Ofé Ọgbọnọ
+okro soup
+tripe chorba
+sopa de ajo
+broccoli soup

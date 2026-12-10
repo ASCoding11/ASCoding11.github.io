@@ -1,0 +1,620 @@
+list: furniture
+# Curated answers for the list "furniture" (bank file l-furniture.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   303 | Name a piece of furniture
+# Then: node tools/curate.js check furniture
+
+[said]
+# What people actually say, most said first: the living room and bedroom basics, then the rest of the house.
+couch
+chair
+table
+--- 3
+bed
+desk
+dresser
+bookshelf
+lamp
+coffee table
+nightstand
+--- 10
+cabinet
+stool
+armchair
+recliner
+tv stand
+wardrobe
+bench
+ottoman
+dining table
+closet
+bunk bed
+shelf
+loveseat
+rocking chair
+futon
+bean bag
+mirror
+rug
+mattress
+chest of drawers
+--- 30
+# Past here an answer scores 70: furniture everyone knows, but few say first.
+crib
+chest
+end table
+bar stool
+office chair
+kitchen table
+sectional
+vanity
+entertainment center
+headboard
+high chair
+filing cabinet
+china cabinet
+daybed
+shoe rack
+hat rack
+folding chair
+gaming chair
+cradle
+picnic table
+curtains
+blinds
+locker
+side table
+dining chair
+computer desk
+bed frame
+floor lamp
+sofa bed
+swivel chair
+patio chair
+deck chair
+console table
+changing table
+sideboard
+bureau
+trunk
+counter
+bassinet
+playpen
+canopy bed
+trundle bed
+card table
+folding table
+kitchen chair
+cupboard
+pantry
+kitchen island
+lawn chair
+porch swing
+toy box
+piano bench
+standing desk
+loft bed
+pew
+cubby
+four poster bed
+sun lounger
+pouf
+lectern
+bookend
+step stool
+booster seat
+medicine cabinet
+display case
+
+[lure]
+# The "fancy" furniture words lots of people reach for.
+chaise lounge
+credenza
+hutch
+murphy bed
+throne
+hammock
+water bed
+divan
+
+[gem]
+# Real pieces with good names: the slatted porch chair, the bowl chair on a cane base, the one-armed couch of
+# old novels, Miss Muffet's seat, the tall chest on legs, the hallway bench with hooks and a mirror, the
+# half-wardrobe half-dresser, and the desk with a sliding shutter.
+adirondack chair
+papasan chair
+fainting couch
+tuffet
+highboy
+hall tree
+chifforobe
+roll top desk
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+chair|chairs|a chair|wooden chair|plastic chair|seat chair
+table|tables|wooden table|oak table|wood table|a table
+bed|beds|a bed|single bed|double bed|twin bed|queen bed|king bed|king size bed|queen size bed|full bed
+couch|couches|coach|sofas|sofa couch|chesterfield|chesterfield sofa|three seater|lounge suite|davenport sofa
+desk|desks|study desk|school desk|study table|work desk
+dresser|dressers|dreser|dressing chest
+bookshelf|bookshelves|book shelf|book case|book shelves|bookcases|bookshelve|billy bookcase
+lamp|lamps|table lamp|desk lamp|bedside lamp|reading lamp
+stool|stools|wooden stool
+nightstand|night stand|night table|bedside cabinet|bedside stand|bedside locker|nightstands
+coffee table|coffeetable|cocktail table|coffee tables
+armchair|arm chair|easy chair|armchairs|comfy chair
+recliner|reclining chair|lazy boy|la z boy|lazyboy|recliner chair|recliners
+cabinet|cabinets|kitchen cabinet|kitchen cabinets|storage cabinet
+wardrobe|wardrobes|wardrobe closet|clothes cupboard|wardrob
+bunk bed|bunkbed|bunk beds|bunks|bunk|bunkbeds
+ottoman|foot stool|foot rest|footrest|ottomans|hassock
+futon|futon couch|futon bed
+crib|cot|baby crib|baby bed|baby cot|cot bed
+rocking chair|rocker|rocking chairs|glider|glider chair|nursery glider|boston rocker|porch rocker
+loveseat|love seat|two seater|two seat sofa|loveseats
+chest|storage chest|wooden chest|treasure chest
+chest of drawers|drawers|drawer|chest of draws|set of drawers|drawer chest|drawer unit|draws
+mirror|standing mirror|full length mirror|floor mirror|wall mirror|cheval mirror|dressing mirror
+rug|carpet|area rug|throw rug|rugs
+shelf|shelving|wall shelf|shelving unit|shelf unit|rack with shelves|floating shelf|floating shelves|floating shelving|wall shelves
+tv stand|television stand|tv unit|tv table|tv cabinet|tv console|media console|media stand|telly stand
+dining table|dining room table|dinner table|dinning table|dining tables
+mattress|matress|mattres|box spring|boxspring
+bean bag|bean bag chair|beanbag chair|bean bags|beanbags
+high chair|baby high chair|feeding chair
+sectional|sectional sofa|sectional couch|corner sofa|l shaped couch|l shaped sofa|modular sofa|corner couch
+entertainment center|entertainment centre|entertainment unit|media center|media centre|wall unit
+kitchen table|breakfast table|kitchen tables
+sideboard|side board|buffet table|server
+china cabinet|china hutch|china cupboard|welsh dresser
+vanity|vanity table|dressing table|makeup table|make up table|makeup vanity|vanity desk
+headboard|head board|bed head
+hammock|hammock chair|hammocks
+daybed|day beds
+chaise lounge|chaise longue|chaise lounge chair|lounge chair|chaise chair|chase lounge|shay lounge
+filing cabinet|file cabinet|filing cabinets|file drawer|filing drawers
+shoe rack|shoe shelf|shoe cabinet|shoe stand|shoe cubby|shoe storage
+bar stool|bar stools|counter stool|bar chair|pub stool
+folding chair|fold up chair|folding chairs|foldable chair|fold out chair
+office chair|desk chair|computer chair|rolling chair|swivel office chair|task chair|executive chair
+gaming chair|gamer chair
+swivel chair|spinny chair|spinning chair|revolving chair
+end table|end tables|lamp table
+console table|sofa table|hall table|hallway table|entryway table|entry table|foyer table
+card table|poker table|folding card table
+picnic table|picnic bench
+patio chair|outdoor chair|garden chair|patio chairs
+deck chair|deckchair|beach chair
+sun lounger|sunbed|sun bed|pool lounger|pool chair|sunlounger|lounger
+cradle|baby cradle|rocking cradle
+changing table|baby changing table|diaper table|changing station
+murphy bed|wall bed|fold down bed|pull down bed|fold away bed|foldaway bed
+trundle bed|trundle|pull out bed
+canopy bed|canopy
+water bed|waterbed
+four poster bed|four poster|poster bed|four post bed
+sofa bed|sleeper sofa|convertible sofa|pull out couch|sofabed|sleeper couch|pull out sofa|hide a bed|sofa sleeper|couch bed
+pouf|pouffe|floor pouf
+hope chest|cedar chest|blanket chest|blanket box|dowry chest|glory box
+credenza|credenzas
+bureau|bureaus
+secretary desk|secretaire|escritoire|secretary bureau
+roll top desk|rolltop desk|rolltop|roll top
+lectern|podium|pulpit|speaking stand
+pew|church pew|pews|church bench
+throne|royal throne|kings chair
+bassinet|bassinette|moses basket|bassinett
+playpen|play pen|pack and play|pack n play|play yard
+cubby|cubbies|cubby hole|cubbyhole|cubby shelf|cube storage|cube shelf|storage cube|cube organizer
+locker|lockers|school locker|gym locker
+bookend|bookends|book end
+curtains|curtain|drapes|drapery|draperies
+blinds|window blinds|shades|window shades|venetian blinds|roller blinds
+closet|closets|walk in closet|clothes closet
+hutch|kitchen hutch|desk hutch
+bench|benches|garden bench|park bench|park benches|street bench|bus stop bench
+trunk|steamer trunk|storage trunk|footlocker|foot locker
+side tables|side table|accent table|occasional table|sidetable
+curio cabinet|curio|curio case
+stacking chair|stackable chairs|stackable chair|stack chair|stacking chairs
+display case|glass case|display cabinets
+room divider|partition|room screen|privacy screen|dividing screen
+folding screen|dressing screen|changing screen
+loft bed|high sleeper|loft beds|cabin bed|mid sleeper
+platform bed|low bed
+storage bed|captains bed|captain bed|divan bed with drawers
+bed frame|bedframe|bedstead|bed base
+standing desk|stand up desk|sit stand desk|standing desks
+computer desk|pc desk|gaming desk|computer table
+writing desk|writing table|writing bureau
+drafting table|drawing table|drawing desk|drafting desk|draughting table
+step stool|stepstool|kitchen stool|kick stool
+booster seat|booster chair|booster
+medicine cabinet|bathroom mirror cabinet
+bathroom cabinet|bathroom vanity|vanity unit|sink cabinet
+umbrella stand|brolly stand
+music stand|sheet music stand
+magazine rack|magazine holder|newspaper rack
+plant stand|plant shelf|flower stand|plant table|jardiniere|planter stand
+tea cart|tea trolley|serving cart|bar cart|drinks trolley|serving trolley|drinks cart
+washstand|wash table
+dining chair|dining chairs|dining room chair|dinner chair
+counter|bar counter|breakfast bar|kitchen counter
+window seat|window bench|bay window seat
+piano bench|piano stool|piano seat
+banquette|booth|booth seat|booth seating|diner booth|restaurant booth
+breakfast nook|dining nook|nook
+pedestal table|tulip table
+trestle table|sawhorse table
+drop leaf table|gateleg table|gate leg table|drop leaf|folding leaf table
+round table|circular table
+farm table|farmhouse table|harvest table|refectory table
+pantry cabinet|larder cupboard|larder|pantry cupboard
+linen cabinet|linen cupboard|linen press|linen closet|airing cupboard
+lift chair|riser recliner|rise and recline chair
+accent chair|occasional chair|side chair
+rattan chair|wicker chair|cane chair
+peacock chair|fan back chair
+shoji screen|shoji
+tatami mat|tatami
+divan|divan bed
+pie safe|pie cupboard|pie chest
+hall tree|hall stand|hallstand
+clothes valet|valet stand|suit stand|mens valet|valet chair
+commode|commode chest
+footboard|foot board
+dining sets|dining set|dinette set|dinette|table and chairs|dining suite
+storage bench|entryway bench|shoe bench|mudroom bench|hall bench|bench with storage
+storage ottoman|ottoman with storage
+fold down desk|wall desk|drop front desk|fall front desk|fold out desk
+record cabinet|record stand|vinyl cabinet|record storage
+stereo cabinet|hi fi cabinet|stereo console|hi fi unit
+radiogram|radio cabinet|console radio
+convertible crib|toddler crib|crib bed
+mesh chair|ergonomic chair|ergonomic office chair
+glass cabinet|glass fronted cabinet
+corner shelf|corner shelves|corner bookshelf|corner bookcase
+corner unit|corner cabinet|corner cupboard
+pedestal|plinth|display pedestal|column stand
+# ---- chairs and seats
+Adirondack chair|adirondack|adirondack chairs|muskoka chair|adirondak chair
+Papasan chair|papasan|bowl chair|moon chair|saucer chair|papazan chair
+Wingback chair|wing chair|wing back chair|wingback|winged chair
+Club chair|leather club chair|tub chair|barrel chair
+Windsor chair|windsor|spindle back chair
+Ladder back chair|ladderback chair|ladder back|ladderback|shaker chair
+Director's chair|directors chair|director chair
+Butterfly chair|bkf chair|sling chair
+Egg chair|pod chair|hanging egg chair
+Hanging chair|swing chair|hanging basket chair|basket chair
+Bentwood chair|thonet chair|bistro chair|cafe chair
+Slipper chair
+Bergere|bergere chair
+Morris chair
+Chair and a half|cuddle chair|snuggle chair|snuggler|cuddler
+Massage chair
+Camping chair|camp chair|folding camp chair|bag chair|quad chair
+Lawn chair|lawn chairs|garden lounger|yard chair
+Kitchen chair|kitchen chairs|wooden kitchen chair
+Kneeling chair
+Saddle stool|saddle chair
+Drafting chair|drafting stool
+Floor chair|floor seat|legless chair|zaisu|tatami chair
+Floor cushion|floor pillow|zabuton|meditation cushion|zafu
+Theater seat|theatre seat|cinema seat|movie theater seat|home theater seating
+Curule chair|curule seat
+Savonarola chair|dante chair
+Klismos|klismos chair
+Milking stool|three legged stool
+Tuffet|tuffett|tuffet stool
+Vanity stool|dressing table stool|vanity bench|vanity chair
+Bedroom bench|end of bed bench|bed bench|bed end bench
+Garden swing|swing seat|patio swing|swing bench
+Porch swing|porch glider|porch swings
+Garden stool|ceramic stool|drum stool
+Kneeler|prayer kneeler|prie dieu|kneeling bench
+Bench seat|settle|settle bench|high back bench|monks bench
+Chair bed|sleeper chair|chairbed|fold out chair bed
+Tete a tete|conversation chair|courting bench|gossip chair|kissing bench
+# ---- sofas
+Fainting couch|fainting sofa|recamier|swooning couch|fainting chair
+Davenport|davenport desk
+Camelback sofa|camel back sofa
+Tuxedo sofa
+Lawson sofa
+Canape|canape sofa
+Reclining sofa|reclining couch|power recliner sofa|recliner sofa
+Conversation pit|sunken living room|sunken sofa
+Pit sectional|pit couch|cloud couch|modular pit
+Cushion|cushions|sofa cushion|couch cushion|seat cushion|throw pillow|scatter cushion|throw pillows|pillow|pillows
+Slipcover|sofa cover|couch cover|loose cover
+Air mattress|air bed|airbed|blow up mattress|inflatable mattress|blow up bed|inflatable bed
+Inflatable chair|inflatable sofa|blow up chair|inflatable couch
+Sleeping mat|floor mattress|sleeping pad|roll up mattress|shikibuton
+Charpai|charpoy|manji|rope bed
+# ---- tables
+Nesting tables|nest of tables|nested tables|nesting table
+Kitchen island|island|kitchen island cart|butcher block island
+Butcher block|butchers block|chopping block
+Bistro table|cafe table|pub table|bar table|high top table|high table|bistro set
+Conference table|boardroom table|meeting table|board table
+Folding table|fold up table|foldable table|trestle folding table|fold out table
+Patio table|outdoor table|garden table|patio set
+Pool table|billiard table|billiards table|snooker table
+Ping pong table|table tennis table
+Foosball table|football table|table football
+Air hockey table
+Craft table|sewing table|cutting table|work table|hobby table
+Potting bench|potting table
+Lap desk|lap tray|bed tray|breakfast tray|bed table
+Overbed table|hospital table|over bed table
+Kotatsu|heated table
+Chabudai|low table|floor table|japanese low table
+Tea table|tea stand
+Pembroke table
+Demilune table|demilune|half moon table|crescent table
+Tilt top table|pie crust table
+Butler's tray table|butlers table|butler tray
+Drum table
+Library table|reading table
+Telephone table|phone table|gossip bench|telephone bench|phone stand
+Altar|altar table|communion table
+Operating table|examination table|exam table|massage table
+Lab table|science table|laboratory bench
+Cash desk|reception desk|front desk|checkout counter
+Light table|lightbox table
+Water table|sand table|sand and water table|activity table|train table|lego table|play table
+Kids table|childrens table|kiddie table|toddler table|kids table and chairs
+# ---- desks
+Corner desk|l shaped desk|l desk
+Executive desk|partners desk|pedestal desk|kneehole desk
+Teacher's desk|teachers desk
+Campaign desk|campaign furniture|campaign chest
+Carrel|study carrel|library carrel
+Cubicle|office cubicle|office pod
+Floating desk|wall mounted desk
+Ladder desk|leaning desk
+Treadmill desk|walking desk
+Reading stand|book stand|bookstand|bible stand
+Easel|art easel|painting easel
+Drawing board|draughting board
+# ---- beds
+Hospital bed|adjustable bed|electric bed
+Sleigh bed
+Divan base|ottoman bed|lift up bed
+Toddler bed|kids bed|childrens bed|junior bed|race car bed|car bed
+Bed in a box|foam mattress|memory foam mattress|mattress topper|mattress pad
+Round bed|circular bed
+Hanging bed|swing bed|porch bed
+Box bed|cupboard bed|closet bed|bed nook|alcove bed
+Rollaway bed|roll away bed|fold up bed|folding bed|guest bed|zed bed|z bed
+Pallet bed|pallet
+Cat tree|cat tower|scratching post|cat condo|cat scratcher|kitty condo
+Bedside crib|co sleeper|side sleeper crib|cosleeper
+# ---- storage: chests, dressers, cabinets
+Highboy|tallboy|high boy|tall boy|tall chest|chest on chest|chest on stand
+Lowboy|low boy|low chest
+Chifforobe|chifferobe|chiffarobe|chiffrobe
+Chiffonier|chiffonnier|semainier
+Computer armoire|armoire desk
+Cupboard|cupboards|kitchen cupboard|cuboard|press
+Pantry|pantry unit|kitchen pantry
+Apothecary cabinet|apothecary chest|apothecary drawers
+Card catalog|card catalogue|library card catalog|card catalog cabinet
+Map chest|plan chest|flat file|flat file cabinet|map drawers
+Tool chest|tool cabinet|tool box cabinet|rolling tool chest
+Wine rack|wine cabinet|bottle rack|wine shelf
+Spice rack|spice shelf
+Plate rack|dish rack|dish cabinet|plate shelf
+Bakers rack|bakers shelf|kitchen rack
+Kitchen dresser|hoosier cabinet|hoosier|kitchen cart|kitchen trolley|utility cart|rolling cart
+Jelly cupboard|jam cupboard
+Sewing cabinet|sewing desk|sewing machine table|sewing machine cabinet
+Jewelry armoire|jewelry box|jewellery box|jewelry cabinet|jewelry chest|jewellery armoire
+Toy box|toy chest box|toybox|toy bin|toy storage|toy trunk|toy organizer
+Laundry hamper|hamper|clothes hamper|laundry basket|linen basket|washing basket
+Clothes rack|clothing rack|garment rack|clothes rail|hanging rail|clothes rail on wheels|rolling rack
+Drying rack|clothes horse|clothes airer|airer
+Towel rack|towel rail|towel stand|towel ladder|blanket ladder|quilt rack
+Tie rack|belt rack
+Bookcase with doors|barrister bookcase|lawyers bookcase|glass front bookcase
+Ladder shelf|leaning shelf|ladder bookcase|leaning bookcase
+Pigeonholes|pigeon holes|pigeonhole|mail sorter|mail slots
+Tansu|tansu chest|step chest|kaidan tansu
+Wedding chest|cassone|marriage chest|dower chest
+Sea chest|sailors chest|seamans chest
+Coffer|strong chest
+Ottoman chest|blanket ottoman
+Night commode|bedside commode|chamber pot cabinet|pot cupboard
+Coat closet|hall closet|broom closet|broom cupboard
+# ---- lights, clocks, mirrors and things that stand on the floor
+Floor lamp|standing lamp|standard lamp|floor lamps|torchiere|arc lamp|tall lamp
+Grandfather clock|longcase clock|grandmother clock|tall case clock|long case clock|clock
+Fireplace screen|fire screen|fireguard|fire guard
+Globe bar|bar globe|globe stand|floor globe
+Radiator cover|radiator cabinet
+# ---- outdoor
+Patio umbrella|parasol|garden umbrella|sun umbrella|garden parasol|umbrella table
+Outdoor sofa|patio sofa|garden sofa|patio couch|outdoor couch|outdoor sectional
+Glider bench|garden glider|patio glider
+Hammock stand|hammock frame
+Fire pit table|fire table|firepit table
+Steamer chair|steamer deck chair|teak steamer
+Zero gravity chair|anti gravity chair|gravity chair
+Beach lounger|beach bed|cabana|cabana bed|sun bed cabana
+Bar set|outdoor bar|tiki bar|patio bar
+# ---- school, church, shop and office
+School chair|student chair|classroom chair
+Cafeteria table|lunch table|canteen table
+Auditorium seat|lecture hall seat|tablet arm chair|tablet chair
+Confessional|confession box|confessional booth
+Choir stall|choir stalls|misericord|stall
+Baptismal font|font
+Barber chair|barbers chair|salon chair|dentist chair|dental chair
+Waiting room chair|waiting room seat|beam seating|airport seating
+Reception sofa|lobby sofa|lobby chair
+# ---- baby and kids
+Nursing chair|nursery chair|feeding glider|nursing glider
+Kids chair|childrens chair|kiddie chair|toddler chair|child chair
+Kids easel|art desk|activity desk
+Bean bag sofa|foam chair|kids couch|play couch|nugget couch|nugget
+Reading nook|book nook|reading corner|book sling|kids bookshelf
+# ---- bathroom and laundry
+Bathroom shelf|over toilet shelf|bathroom rack|bathroom etagere
+Shower bench|shower seat|bath stool|shower stool|shower chair
+Laundry sorter|laundry cart|laundry station
+# ---- designer and period chairs
+Barcelona chair
+Wassily chair
+Tulip chair|pedestal chair
+Womb chair
+Ball chair|globe chair
+Panton chair|s chair
+Wishbone chair|y chair
+Tolix chair|metal cafe chair
+Ghost chair|louis ghost chair|acrylic chair
+Chiavari chair|wedding chair|banquet chair
+Parsons chair
+Parsons table
+Hitchcock chair
+Queen anne chair
+Chippendale chair
+Captain's chair|captains chair
+Banker's chair|bankers chair
+Glastonbury chair
+Wainscot chair
+Fauteuil
+Tabouret
+Faldstool|folding stool of state
+Mission chair|stickley chair|craftsman chair
+Poang chair|cantilever chair
+Library steps|library ladder|rolling ladder
+Deacon's bench|deacons bench
+Tree bench|tree seat
+Arbor bench|arbour seat
+Guest chair|visitor chair|reception chair
+Lab stool|shop stool|work stool
+# ---- more tables and stands
+Gueridon
+Candle stand|candlestand|tripod table
+Teapoy
+Tavern table|sawbuck table
+Hunt table|hunt board
+Live edge table|slab table
+Shuffleboard table
+Mahjong table
+Credence table|credence
+Dumbwaiter|dumb waiter|tiered stand
+Canterbury
+Printer stand|printer table|printer cart
+Monitor stand|monitor riser
+Desk pedestal|mobile pedestal|pedestal drawers|under desk drawers
+Lateral file|lateral filing cabinet
+# ---- more beds and old house pieces
+Jenny lind bed|spindle bed|spool bed
+Brass bed|iron bed|metal bed
+Tester bed|half tester bed
+Floor bed|montessori bed|house bed
+Triple bunk|triple bunk bed
+Dry sink
+Dough box|dough trough|dough bin
+Breakfront|breakfront cabinet|breakfront bookcase
+Revolving bookcase|rotating bookcase
+Bachelor's chest|bachelors chest
+Court cupboard
+Aumbry|ambry
+Kas|kast|schrank|dutch cupboard
+Vargueno|bargueno
+Bonheur du jour
+Meridienne
+Duchesse|duchesse brisee
+Triclinium
+Kline|greek couch|lectus
+Mudroom locker|mudroom cubby|entryway locker
+Toy shelf|toy shelves|montessori shelf
+# ---- furniture from around the world
+Byobu|japanese folding screen
+Moroccan pouf|leather pouf|moroccan pouffe
+Diwan|diwan sofa|indian daybed
+Tray table|tv tray|tv tray table|tv dinner table|folding tray table
+Eames lounge chair|eames chair|eames lounger
+Camp bed|camping cot|folding cot|army cot|camp cot
+Whatnot|what not|whatnot shelf|whatnot stand
+Trophy cabinet|trophy shelf
+Student desk|school desk and chair|pupil desk|classroom desk
+Dining bench|kitchen bench
+Horseshoe chair|horseshoe armchair|ming chair|quanyi
+Bandaji|korean blanket chest
+Jhula|indian swing|oonjal
+Kang|kang bed|kang bed stove
+Majlis|floor sofa|floor couch|arabic floor seating
+Aquarium stand|fish tank stand|aquarium cabinet
+Drinks cabinet|bar cabinet|home bar
+Coat tree|standing coat rack
+Cheval glass|pier glass|pier mirror
+Speaker stand|speaker stands
+Television cabinet|tv armoire|tv lift cabinet
+Deck box|garden storage box|patio storage box|outdoor storage box
+Learning tower|kitchen helper|toddler tower
+
+[drop]
+# Not furniture at all, or a kind of furniture rather than a piece of it.
+kitchen sink
+coffin
+human furniture
+litter box
+boss
+garden furniture
+antique furniture
+ready to assemble furniture
+modular furniture
+bamboo furniture
+street furniture
+stoop
+icebox
+pegboard
+organ case
+choir screen
+storage unit
+storage bin
+stackable bins
+closet organizer
+closet system
+open shelving
+under bed storage
+countertop
+# Data rows that are the same piece as a hand-written answer: dropped here so that the words score with the
+# answer they belong to (their names are spellings of it under [add]).
+chaise longue
+wooden table
+oak table
+rocker
+file cabinet
+sectional sofa
+church pew
+sleeper sofa
+convertible sofa
+wall bed
+media center
+media console
+curio
+stackable chairs
+cedar chest
+blanket chest
+storage cube
+rack with shelves
+wall shelf
+shelving unit
+floating shelves
+wall unit
+buffet table
+modular sofa
+pantry shelves
+# One wrong spelling each: a commode is a chest, not a drawer. a radiogram is not any console. a counter is not
+# a booth table.
+commode|drawer
+radiogram|console
+counter|booth table

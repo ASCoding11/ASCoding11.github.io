@@ -1,0 +1,209 @@
+prompt: 496 | Name a bird with a colour in its name
+# List "birds". The filter looks for a colour word anywhere in a name, which has two faults this file patches:
+#   - it only knows 18 colours, so [add] lets in well-known birds named for the others (lilac, rose, crimson,
+#     orange, violet, vermilion, turquoise, ivory, cerulean, cinnamon, tawny, rufous, emerald ...);
+#   - "red" also sits inside eared, barred, collared, sacred, whiskered, coloured, so [drop] takes out the
+#     better-known birds that pass only that way.
+
+[said]
+# Garden and field-guide birds first; the colour is the first word people think of.
+blue jay
+blackbird
+bluebird
+--- 3
+red cardinal
+robin redbreast
+goldfinch
+snowy owl
+golden eagle
+black swan
+blue tit
+--- 10
+red tailed hawk
+great blue heron
+scarlet macaw
+red winged blackbird
+african grey
+greenfinch
+red kite
+snow goose
+ruby throated hummingbird
+grey heron
+purple martin
+yellowhammer
+black vulture
+white stork
+green woodpecker
+black capped chickadee
+black headed gull
+goldcrest
+american goldfinch
+eastern bluebird
+--- 30
+redstart
+brown pelican
+white tailed eagle
+blue and yellow macaw
+great black backed gull
+red headed woodpecker
+red bellied woodpecker
+snow bunting
+snowy egret
+scarlet tanager
+yellow warbler
+greylag goose
+black grouse
+red grouse
+golden oriole
+golden plover
+blackcap
+whitethroat
+redshank
+greenshank
+redpoll
+redwing
+purple finch
+purple heron
+white pelican
+mountain bluebird
+yellow wagtail
+grey wagtail
+black kite
+black stork
+white cockatoo
+bobwhite
+grey partridge
+red legged partridge
+pink footed goose
+silver pheasant
+goldeneye
+white throated sparrow
+red shouldered hawk
+yellow headed blackbird
+green heron
+little blue heron
+red crossbill
+red breasted nuthatch
+white breasted nuthatch
+yellow bellied sapsucker
+great grey owl
+black billed magpie
+grey plover
+red footed booby
+ruby crowned kinglet
+golden crowned kinglet
+yellow rumped warbler
+white crowned sparrow
+brown thrasher
+gray catbird
+
+[lure]
+# The one colour-named bird everybody is pleased to remember.
+blue footed booby
+
+[deep]
+
+[gem]
+# Colours as the point of the bird: the roller in eight shades, the pink wader with a spoon for a bill, the
+# flycatcher like a hot coal, the all-blue bunting, the tiny blue fisher, the gold-crested pheasant, the marsh
+# bird that walks on lily pads, and the ibis that turns red from its food.
+lilac breasted roller
+roseate spoonbill
+vermilion flycatcher
+indigo bunting
+azure kingfisher
+golden pheasant
+purple gallinule
+scarlet ibis
+
+[add]
+# Named for a colour the filter does not know.
+lilac breasted roller
+roseate spoonbill
+vermilion flycatcher
+crimson rosella
+orange bellied parrot
+violet backed starling
+rufous hummingbird
+ivory billed woodpecker
+ivory gull
+cerulean warbler
+turquoise browed motmot
+turquoise parrot
+cinnamon teal
+rose breasted grosbeak
+rose ringed parakeet
+tawny eagle
+tawny frogmouth
+rosy starling
+roseate tern
+rufous hornero
+rufous treepie
+emerald dove
+emerald toucanet
+orange crowned warbler
+crimson sunbird
+crimson chat
+violet sabrewing
+violet turaco
+lavender waxbill
+maroon oriole
+copper pheasant
+amethyst sunbird
+olive warbler
+
+[drop]
+# No colour in the name: "red" is only the tail of eared, barred, collared, sacred, whiskered, wired, mitred or
+# coloured (and "ibis" passes only through its spelling "african sacred ibis").
+ibis
+sacred ibis
+long eared owl
+short eared owl
+barred owl
+collared dove
+reunion ibis
+great eared nightjar
+sacred kingfisher
+tricolored heron
+barred parakeet
+eared dove
+african collared dove
+whiskered tern
+twelve wired bird of paradise
+double barred finch
+collared aracari
+collared pratincole
+barred eagle owl
+eared quetzal
+barred buttonquail
+collared crow
+mourning collared dove
+long whiskered owlet
+asian barred owlet
+collared sparrowhawk
+mitred parakeet
+collared lory
+barred warbler
+collared falconet
+collared flycatcher
+whiskered auklet
+collared owlet
+collared scops owl
+malagasy sacred ibis
+bicolored hawk
+whiskered screech owl
+unicolored jay
+african barred owlet
+lettered aracari
+whiskered treeswift
+barred cuckoo dove
+collared trogon
+barred antshrike
+barred rail
+collared plover
+collared treepie
+collared sunbird
+whiskered pitta
+barred dove
+eared pheasant
+collared myna

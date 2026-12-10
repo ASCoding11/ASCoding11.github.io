@@ -1,0 +1,64 @@
+prompt: 381 | Name a country with two or more words in its name
+# List "countries", filter: a space inside the name. The 36 countries whose everyday English name has two or more
+# words are all here, checked one by one (the big Congo comes in under its full name), with Northern Ireland and, from the data, the Cook Islands, Sint Maarten
+# and Northern Cyprus. A country's formal name counts too when it is typed in full ("Republic of Ireland",
+# "People's Republic of China", "Russian Federation"): that is a name of the country with more than one word.
+
+[said]
+united states
+united kingdom
+new zealand
+--- 3
+south africa
+south korea
+north korea
+saudi arabia
+costa rica
+sri lanka
+el salvador
+--- 10
+dominican republic
+czech republic
+united arab emirates
+papua new guinea
+northern ireland
+trinidad and tobago
+vatican city
+south sudan
+sierra leone
+ivory coast
+bosnia and herzegovina
+north macedonia
+# Formal names a class does say: the big Congo is the one everybody reaches for here.
+democratic republic of the congo
+republic of ireland
+central african republic
+peoples republic of china
+russian federation
+san marino
+solomon islands
+marshall islands
+--- 30
+
+[lure]
+# Burkina Faso is the list's own lure: the two-word name that is fun to say pays 30 here.
+
+[deep]
+# Nothing to write: the Republic of the Congo, Saint Lucia, the Cook Islands, Sint Maarten and Northern Cyprus are
+# deep because no said line names them.
+
+[gem]
+# Eight two-word (and longer) countries almost nobody gets to: five in and off Africa, two "and" islands in the
+# Caribbean, and the eastern half of Timor.
+sao tome and principe
+guinea bissau
+equatorial guinea
+cape verde
+saint kitts and nevis
+antigua and barbuda
+saint vincent and the grenadines
+east timor
+
+[add]
+
+[drop]

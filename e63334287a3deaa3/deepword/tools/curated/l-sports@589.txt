@@ -1,0 +1,95 @@
+prompt: 589 | Name a sport that is played with a net
+# The filter names 51 sports with a net over the court or in the goal. Fishing passes too: anglers land fish
+# with a net, so it stays. Missing net games are let in under [add]. No net in crossminton, korfball or quadball.
+
+[said]
+volleyball
+tennis
+basketball
+--- 3
+badminton
+soccer
+table tennis
+pickleball
+hockey
+beach volleyball
+lacrosse
+--- 10
+netball
+water polo
+field hockey
+handball
+spikeball
+futsal
+fishing
+padel
+sand volleyball
+paddle tennis
+platform tennis
+beach soccer
+wheelchair basketball
+wheelchair tennis
+beach tennis
+street hockey
+roller hockey
+ringette
+broomball
+sled hockey
+--- 30
+gaelic football
+hurling
+sitting volleyball
+box lacrosse
+walking football
+snow volleyball
+real tennis
+soft tennis
+walking netball
+blind football
+beach handball
+goalball
+3x3 basketball
+streetball
+
+[lure]
+sepak takraw
+bossaball
+teqball
+
+[deep]
+
+[gem]
+fistball
+footvolley
+tchoukball
+ball badminton
+wallyball
+throwball
+arena football
+canoe polo
+
+[add]
+# Arena football is the indoor game with rebound nets beside the goal posts. Horseball scores through a
+# netted hoop; cycle ball and motoball into netted goals.
+fistball
+wallyball
+throwball
+newcomb ball
+footbag net
+jianzi
+sipa
+peteca
+ball badminton
+pop tennis
+racketlon
+teqball
+3x3 basketball
+streetball
+powerchair football
+amputee football
+arena football
+cycle ball
+horseball
+motoball
+
+[drop]

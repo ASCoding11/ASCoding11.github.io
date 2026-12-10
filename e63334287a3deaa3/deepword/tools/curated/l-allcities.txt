@@ -1,0 +1,1368 @@
+list: allcities
+inherit: cities uscities eucities asiacities ukcities aussie capitals
+# Curated answers for the list "allcities" (bank file l-allcities.js), in our own words. How this file works is at
+# the top of tools/curate.js. prompts.js builds the list out of the seven lists on the "inherit:" line (their curated
+# files are not edited from here). Every prompt on it has a filter, and each one has its own prompt file:
+#   54 | Name a city that starts with S   (filter ^s)
+#   55 | Name a city that starts with B   (filter ^b)
+#   56 | Name a city that starts with M   (filter ^m)
+#   390 | Name a city with a double letter in its name   (filter aa|bb|cc|...|zz)
+#   391 | Name a city that starts with A   (filter ^a)
+#   392 | Name a city that starts with C   (filter ^c)
+#   393 | Name a city that starts with L   (filter ^l)
+#   394 | Name a city that starts with P   (filter ^p)
+#   395 | Name a city that starts with T   (filter ^t)
+#   396 | Name a city that ends in O   (filter o$)
+#   397 | Name a city with exactly four letters   (filter ^[a-z][a-z][a-z][a-z]$)
+#   398 | Name a city with exactly five letters   (filter ^[a-z][a-z][a-z][a-z][a-z]$)
+#   399 | Name a city whose name starts with a vowel   (filter ^[aeiou])
+#   400 | Name a city with two or more words in its name   (filter [a-z] [a-z])
+#   401 | Name a city with burg or ville in it, or ending in ton   (filter burg|ville|ton$)
+#
+# WHAT THIS FILE DOES
+#   1. [said] is an honest worldwide order for a class of 100 asked to "name a city": the famous world cities
+#      first, then the big capitals and the cities a mixed Australian, British and American class knows. After
+#      them come the answers the seven component lists call lures (Lagos, Boise, Wells ...): one list's clever pick
+#      is not clever everywhere, and on this list they would be 30 points under every letter. Ranked here they sit
+#      past place 30 (70) wherever a prompt file does not rank them higher. Three stay lures (Antananarivo,
+#      Ljubljana, Tegucigalpa): they are the clever pick under their own letter.
+#   2. [lure] holds this list's own eight "clever" picks. [gem] is a pool for the list as a whole; every prompt
+#      uses its own gems from its own file.
+#   3. [add] brings in real cities the list's data does not have (the component lists have some of them, but
+#      this list's data was built on its own), and cities the data had filed under the name of another city.
+#   4. [drop] removes the data spellings that let a city through a question it does not belong to (see below).
+#
+# WHY SO MANY SPELLINGS ARE DROPPED. Every filter is tried on every spelling, and the data came with thousands:
+# the town with its state or country after it ("Toronto Ontario" made Toronto a two-word city, "Seattle
+# Washington" let it end in TON), "City of" in front of it (which put hundreds of cities under C), nicknames (Sin
+# City, Big Apple, Motor City), codes (CDMX, HCMC, NOLA, MPLS), names in third languages and old transcriptions
+# (Baile Shidni, Bech, Lungsod ng Madrid), misspellings that change the first or last letter or the length, and
+# whole other cities filed under one name (Tacoma and Kent under Columbus, Santa Ana under Porto, Cali under
+# Derbent, Halle under Galle, Recife under Arrecife, Bari under Barrie, Montpellier under Montpelier). They are
+# dropped for every well-known answer (every hand-written one and every data answer with real fame); the long
+# tail of small data towns keeps its spellings, which nobody types. What is kept is a real name of the city: its
+# usual English spellings, its well-known name in its own language (Wien, Praha, Milano, Torino, Koln, Den Haag,
+# La Habana, Krung Thep), and a former name people still know (Bombay, Saigon, Peking, Constantinople, Byzantium,
+# Leningrad, Calcutta, Madras, Batavia, Rangoon, Stalingrad, Port Elizabeth, Allahabad). The cities filed under
+# another name are added back as answers of their own.
+#
+# Territory capitals: Gibraltar, Road Town and Cockburn Town are dropped by ukcities (they are not UK cities) but
+# capitals adds them, and an add comes after the drops, so they still count here. Equatorial Guinea's capital is
+# Ciudad de la Paz since January 2026 (capitals has it); Malabo is still a city and stays.
+# Then: node tools/curate.js check allcities
+
+[said]
+# The first thirty: the cities nearly every class says first, the world's most famous anywhere.
+new york
+london
+paris
+--- 3
+tokyo
+los angeles
+sydney
+rome
+chicago
+dubai
+melbourne
+--- 10
+toronto
+berlin
+barcelona
+madrid
+hong kong
+beijing
+moscow
+las vegas
+san francisco
+miami
+singapore
+mexico city
+rio de janeiro
+venice
+amsterdam
+seoul
+shanghai
+istanbul
+cairo
+brisbane
+--- 30
+bangkok
+mumbai
+seattle
+boston
+washington
+perth
+athens
+vienna
+dublin
+prague
+lisbon
+florence
+milan
+munich
+vancouver
+montreal
+auckland
+adelaide
+manchester
+liverpool
+edinburgh
+buenos aires
+sao paulo
+houston
+dallas
+atlanta
+new orleans
+orlando
+san diego
+philadelphia
+detroit
+denver
+nashville
+austin
+phoenix
+delhi
+kyoto
+osaka
+jerusalem
+budapest
+stockholm
+copenhagen
+oslo
+helsinki
+warsaw
+brussels
+zurich
+geneva
+cape town
+nairobi
+johannesburg
+ottawa
+canberra
+wellington
+glasgow
+birmingham
+belfast
+cardiff
+hobart
+darwin
+gold coast
+honolulu
+lima
+bogota
+santiago
+havana
+manila
+jakarta
+kuala lumpur
+hanoi
+ho chi minh city
+taipei
+karachi
+tehran
+baghdad
+riyadh
+mecca
+doha
+abu dhabi
+naples
+marseille
+nice
+lyon
+hamburg
+frankfurt
+st petersburg
+kyiv
+bristol
+oxford
+cambridge
+york
+lagos
+albuquerque
+anchorage
+boise
+des moines
+vatican city
+dubrovnik
+bratislava
+alice springs
+milton keynes
+wells
+ely
+ripon
+truro
+wrexham
+st davids
+djibouti
+
+[lure]
+# The far-away or famously long names people reach for to sound clever.
+ouagadougou
+timbuktu
+reykjavik
+ulaanbaatar
+kathmandu
+llanfairpwllgwyngyll
+kalamazoo
+walla walla
+
+[gem]
+# Real, a few players will know them: the Silk Road city, the Lao temple town, the walled French city, Europe's
+# oldest living city, the Australian opal town that lives underground, the capitals of Suriname and Bhutan, and
+# the New Mexico town that renamed itself after a radio quiz show.
+samarkand
+luang prabang
+carcassonne
+plovdiv
+coober pedy
+paramaribo
+thimphu
+truth or consequences
+
+[deep]
+
+[add]
+# Well-known cities this list's data lacks (several are in the component lists' own data).
+Alexandria|al iskandariyah
+Edmonton
+Recife
+Bari
+Montpellier
+Tromso|tromsoe
+Parnu
+Lillehammer
+Lalibela
+Park City
+Campbelltown
+Joondalup
+Lightning Ridge
+Rockingham
+Astoria
+Destin
+Gatlinburg
+Gettysburg
+Hershey
+Key Largo
+Kitty Hawk
+Lahaina
+Lake Placid
+Lihue
+Los Alamos
+Montauk
+Mystic
+Nantucket
+Panama City Beach
+Pigeon Forge
+Punxsutawney
+Santa Claus
+Sintra
+Sleepy Hollow
+Sturgis
+Taos
+The Woodlands|woodlands
+Yorktown
+Antigua Guatemala|antigua
+# Cities the data had filed under another city's name (their spellings are dropped from that city below).
+Cali
+Santa Ana
+Tacoma
+Kent
+Halle|halle an der saale|halle saale
+Kabwe
+Ogden
+Oshkosh
+Sandusky
+Carmel
+Evanston
+Parkersburg
+Elizabeth
+Elizabeth City
+Upland
+Norwalk
+Buena Park
+West Lafayette
+Commerce City
+Patterson
+Connersville
+Limbe
+Las Tunas
+Labuan
+Vitoria-Gasteiz|vitoria gasteiz|gasteiz
+Vitoria|vitoria espirito santo
+Tongaat
+Suleja
+Bilimora
+Mbanza Kongo|mbanza congo
+Durbanville
+Bata
+
+[drop]
+# Cities filed under another city's name, which are not a spelling of it.
+arrecife|recife
+barrie|bari
+montpelier|montpellier
+athens|oshkosh|algoma
+chichester|norwalk|naramake|noruolk|norvalk|norvok|norvolk|naruolk|norgouok|kovalis
+bethlehem|karmel
+phra nakhon si ayutthaya|ajuthaja|ajuttkhaja|amphoe krung kao|phra nakhon si ayutthaya city municipality
+# Every spelling below let a well-known answer into a letter, length or word-count question it does not belong
+# to: state and country tails, "City of", nicknames, codes, third-language names, misspellings that change the
+# first or last letter or the length, and other towns filed under its name. One line per answer.
+new york|bandar raya new york|big apple
+tokyo|city of tokyo|eastern tokyo|tokyo proper
+paris|baariis|bahliz|paris texas|paris tx
+chicago|second city|city of chicago
+london|city of london|londono|london ontario|london on
+toronto|toronto ontario|toronto on|toronto canada
+amsterdam|aemstelredamme|amestelledamme|vedders mills|veddersburg|veedersburgh|amsterdam new york|amsterdam ny
+sydney|baile shidni|sidni|sanctus dionysius|sek na|sydney nsw australia|sydney nsw|sydney n s w|sydney nova scotia|sydney ns
+rome|erroma|head of coosa|lynchville|an roimh|chihara|rome georgia|rome ga|rome new york|rome ny
+san francisco|city by the bay
+mexico city|cdmx|cidade de mexico|cidade do mexico
+hong kong|chonnk konnk
+berlin|marchant|berleno|belin|north canton|bac canton
+madrid|serrezuela|la villa y corte de madrid|los madriles|lungsod ng madrid
+moscow|moscow idaho|hog heaven|moscow id
+dubai|dubai uae|dubai emirate of dubai|dubai city
+beijing|bac kinh|baek ging
+washington|makom|uoshingtun|d c|washington new town|washington i tyne and wear
+portland|sandusky|sandaski|sandusky ohio|sandusky oh|casco|city of roses|elbow|portland oregon|rip city
+istanbul|bizanc|byuzandion|byzance|tzargrad|tsarigrad|tsargorod
+miami|city of miami|miami fl|miami florida
+gold coast|gold coast queensland|city of gold coast
+singapore|little red dot
+seattle|seatlo|seatl|seattle washington
+cairo|cairo illinois|al qahirah|cairo il
+shanghai|gaa ding|sannkae|ka ting|shang hai shi
+bangkok|bannkok|amphoe phra nakhon
+seoul|seol
+las vegas|sin city|campi|city of las vegas|las vegas new mexico|vegas|entertainment capital of the world
+cape town|altepetl in cabo|ar chab
+rio de janeiro|ciutat de rio de janeiro|city of rio de janeiro
+houston|chiouston|ushou|h town
+dallas|dalas|dallas tx
+lima|limae|limaq
+barcelona|barcellona|barcellonn a|city of barcelona|barcelono|barcelona catalonia|barcelona city
+vienna|bech|becs|ayr hill
+florence|fflorens|connersville|crossroads|florence tuscany|florence municipality|florence italy|florence alabama|florence al|florence south carolina|florence sc|florence arizona|florence az
+atlanta|atlanto
+lyon|commune affranchie|city of lyon|lijon|leon do roine
+rabat|rabbat|ir rabat|victoria malta
+delhi|dellium novum|dilli|nju deli
+montreal|ville de montreal|lungsod ng montreal|tiohtia ke montreal|montreal tiohtia ke
+athens|classic city|city of oshkosh|afina|afini|afiny|atens|athens georgia|athens alabama|athens al|oshkosh wisconsin|oshkosh wi
+ouagadougou|ouaga
+vancouver|bankouber|columbia barracks|alashikash|camp vancouver|city of vancouver|vancouver washington|vancouver wa|vancouver british columbia|vancouver bc
+melbourne|narrm|melbs|greater melbourne|melbourne victoria australia|melbourne florida|melbourne fl
+dublin|amador|ciuda de dublin|dublin ohio|doughertys station|dublin oh
+tashkent|lithopolis
+nice|nicc|nice french riviera|nice cote dazur
+ulaanbaatar|ulan bataar|da hueryee|da huryee|da khure|niislel huree
+sao paulo|city of sao paulo|sampa
+cologne|colonia claudia ara agrippinensium in laitn|kreisfreie stadt koln|cologne germany
+raleigh|bekli|rali|ralei|raleigh north carolina
+astana|ak mola
+san diego|birthplace of california
+genoa|cenova|zena|genova italy|genoa italy
+harbin|cap nhi tan|charbin|charbinas|har bin
+almaty|almaato|gurban almatu
+munich|lungsod ng muenchen|lungsod ng munchen|minca|munich germany
+rotterdam|rdam|roffa
+ahmedabad|manchester of the east
+kansas city|kansas city missouri|city of kansas|kcmo|kansas city mo
+busan|pusan metropolitan city|busan si|busan metropolitan city
+pune|queen of the deccan|poonah|poune|pune india
+ottawa|atava|otavo|otawa|otava|ottawa illinois|ottawa il
+mumbai|bombai|bombaim|asumumbay
+prague|praag|prag|praga
+phoenix|fenikso|vacoas phoenix|phoenix arizona
+stockholm|estocolmo|estocolm|estocolme
+kampala|kaempaala|campala|ikampala
+lucknow|shiraz i hind|lakkhnau shaary
+harare|arare|charare|hararensis urbs
+orlando|orlando florida|orlando fla
+sanaa|sano|sana|sano chhi|sano tochigi
+minneapolis|city of minneapolis|minneapolis minnesota
+columbus|franklin mills|columbus mississippi|pjualup|tacoma|tiptonia|tacoma washington|columbus ohio|kent|columbus georgia|columbus nebraska|columbus indiana|kent washington|kent wa
+milan|lungsod ng milano|milano italy|milan lombardy|milan italy
+memphis|memphis tennessee
+venice|serenissima|benatky|benetia|benetke|venis|venice italy
+nashville|nashville tennessee|nashville tenn
+austin|montopolis|austin minnesota|city of austin|austino|ostin|austin texas|austin tx|austin mn
+san jose|pandurucan|pueblo de alvarado|pueblo de san jose de guadalupe|san jose de mayo|iosephopolis
+new orleans|bagong orleans|big easy|mint of nola|cene orlean|crescent city|nola
+san antonio|military city usa|alamo city|city of san antonio|soyo
+pittsburgh|black diamond|allegheny
+palermo|palermo italy
+fukuoka|fukuoka shi|fukuoka city
+denver|mile high city|denvr
+milwaukee|milwaukee wisconsin
+cleveland|cleveland ohio
+sacramento|sacramento california
+st petersburg|betuyrbukh|agia petroupole|cankt peterburg
+st louis|st louis missouri|city of saint louis|st louis mo|ndar
+buffalo|buffalo new york|queen city|nickel city
+indianapolis|indy
+skopje|scupi
+casablanca|bedawa|ad dar al bayda|anafi|anfa|dar el beida
+havana|a habana|abana
+ljubljana|aemona
+thessaloniki|saloniki|i protevoussa ton prosfigon
+kigali|kigalo
+bologna|bologna italy
+vientiane|bientian|nakhon viangchan
+tampa|tampo|tampa florida|tampa fl
+birmingham|birmingham alabama
+isfahan|spahan|aspadana|dakbayan sa esfahan
+hague|a haia|an haig|chage|la haye
+manila|lungsod ng maynila|dakbayan sa manila
+bamako|bamaco bamako
+jerusalem|al kuds
+charlotte|charlotte north carolina|charlottesburg
+warsaw|barsobia|paris of the north
+cincinnati|cincinnati ohio
+kochi|british cochin|cochim|kochi kochi|kochi shi|kochi city|kochi india
+salt lake city|aliamanu|cathair salt lake|civitas lacus salsi
+cork|corke|cork city
+panama city|ciudad de panama|ciutat de panama
+johannesburg|egoli|igoli|zajnb|jo burg|johannesburg gauteng south africa|johannesburg gauteng
+asmara|asmaro|asmar
+honolulu|anorourou|chonoloulou
+conakry|konakrio
+nairobi|nai lok pi
+tegucigalpa|tegucigalpo
+ho chi minh city|cathair ho chi minh|cidade de ho chi minh|ciudad ho chi minh|thanh pho ho chi minh|hcmc
+maputo|can pfumo
+brussels|an bhruiseil
+guatemala city|citta del guatemala|cidade da guatemala|ciudad guatemala
+naples|naples florida|naples fl
+aberdeen|aberdeen harbour|aberdeen south dakota|aberdeen sd|aberdeen washington|aberdeen wa|aberdeen maryland|aberdeen md
+adelaide|adelaide sa|adelaide s aust|adelaide australia
+yaounde|jande
+mobile|mobile alabama|mobile al
+victoria|syudad han victorias|tongaat|itongaat|tongaat village|limbe cameroon|limbe|las tunas|labuan|las tunasas|tunas|vitoria de santo antao|vitoria espirito santo|namin|vitoria gasteiz|vitorija de santu antan|viktoria vretanikis kolomvias|victoria city|victoria town|dakbayan sa victorias|victorias city|guadalupe victoria|victoria british columbia|victoria canada|victoria british columbia canada|victoria de las tunas|victoria texas|victoria tx|vitoria gasteiz spain
+edinburgh|edinburg texas|edinburg tx
+hue|choue|thua thien hue province|huje|khjue
+omaha|omaha nebraska|omaha ne
+albuquerque|albuquerque new mexico|duke city
+split|spalato|spalatro|split croatia
+ndjamena|indschamina|ingamina
+kyoto|meacum|meako|kyoto city
+caracas|carracas
+nantes|naunnt|nanti
+santa fe|la villa|ciudad de santa fe|santa fe new mexico
+helsinki|elsinki|elzinki
+perth|boorloo western australia|perth wa|perth aus
+hiroshima|chirosima|city of hiroshima|kitahiroshima hokkaido|hiroshima shi|hiroshima city|hiroshima machi
+dodoma|dodomao|dodom
+bangui|mpannkoui|bangi
+oklahoma city|aklakhoma sici|cathair oklahoma
+male|maale
+hanoi|anoi|anoy|ha noi
+darwin|daarwin|darwin northern territory|garramilla|darwin northern territory australia
+valencia|balenzia|city of valencia|pa lun si a|valencio|valencia venezuela|nueva valencia del rey|valencia spain
+baghdad|bagda
+algiers|al jazair|al jezair
+tucson|lucson|tucson arizona|tucson ariz
+lincoln|cushman|lincoln nebraska
+kathmandu|catmandu|catmandum
+yokohama|iokogama|yokohama city
+kuwait city|al kuwayt|ciudad de kuwait
+podgorica|birziminium
+kolkata|city of processions|calcuta|city of palaces
+santiago|ciles santjagas|ciudadsantiago|santiago cuba
+taipei|pan kiao|tapei|gjai bac|kota taipei
+oakland|oakland california
+niamey|niame
+la paz|a paz|chukiyawu|lapaz
+jakarta|big durian|batavija|bateivia|batejvija|botovijoo|cakarta
+newcastle|avstralyn njukasl|new castle|nju kasl|newcastle new south wales|newcastle new south wales australia|new castle indiana|new castle in|new castle delaware|new castle de
+madison|city of madison|madison wisconsin|madison alabama
+tel aviv|tel aviv jaffa|lungsod ng tel aviv yafo|tel aviv yafo
+hamburg|free and hanseatic city of hamburg|amborg|ambourgo|amburgo|hamburg germany|hamburg freie und hansestadt
+kabul|caboul
+manama|al manama
+louisville|louisville kentucky
+tulsa|tlsa|tulsa oklahoma|tulsa ok
+aarhus|arhuzo|arhus
+bujumbura|bujumburo|buja|usumbura
+lagos|lagos shaary|lagos city
+anchorage|anchorage alaska
+fort worth|arx vorthensis|camp worth
+long beach|longa strando
+glasgow|pampa texas|pampa tx
+lome|lomee|lomeo|lameh
+wilmington|christinahamn|uilmington|wilmington delaware|wilmington north carolina
+wichita|wichita kansas
+tampere|tammerfors|tammerforsia
+derby|sand ford|commerce city|commerce town|commerce city colorado|commerce city co|komers siti
+frankfurt|francfort do meno|francfort frankfurt am main|kreisfreie stadt frankfurt am main|frankfurt germany|frankfurt am main germany
+osaka|osaacke|osaca da ban shi|osaka city
+richmond|coxborough|richmond virginia|richmond california|richmond indiana|richmond kentucky
+colorado springs|colorado springs colorado|colorado springs co|olympic city usa
+basel|bala|basel bs
+kobe|kobeh|kobe chhi|kobe shi|koube shi|kobe city
+nagasaki|nagasaki shi
+seville|lungsod ng sevilla|ixbiliya|ishbiliya|seville spain
+damascus|black ankle|al sham|an damaisc
+wuhan|bu han chhi|owhan|wuhan hubei province|wu han
+tripoli|trablussam|tripoli greece|tarabulus al gharb|tripoli lebanon
+lilongwe|lilonnkoue|lilonguee
+chongqing|cchung cching|chung ching|chung ching shih|chongqing municipality
+budapest|buda pest
+topeka|topeka kansas|topeka ks
+jackson|jackson mississippi|jackson tennessee|city of jackson|jackson michigan|jackson wyoming
+salem|salem massachusetts|chemeketa|salem tamil nadu|salem ma
+bangalore|silicon valley of india|bannkalor|bendakaaluru
+sofia|sofi
+lille|lila|lile|insula
+york|yarrick
+plymouth|plymouth montserrat|plymouth minnesota|plymouth massachusetts|city of plymouth|plymouth mn|plymouth ma
+georgetown|leesburgh|george town|dzordz taun|george town cayman islands|georgetown texas|georgetown tx|georgetown kentucky|georgetown ky
+manchester|patterson|patterson california|patterson ca|manchester center|new manchester|dzidzetsoh yazhi|manchester new hampshire
+marrakech|marakeso
+mesa|mejsa|mesa arizona|mesa az
+hollywood|hollywood florida
+guangzhou|dorchester village|cantao|canton ohio|canton oh|punkapoag|punyu|pun yu|etowah|kanton
+providence|providence rhode island
+lansing|lansing michigan
+boulder|adaven|boulder colorado
+albany|ocean view|albany new york|albany ny|albany georgia|albany ga|albany western australia|albany western australia australia|albany wa
+macau|aomen|aomin|au mun|macau special administrative region|macau sar china|macau sar
+addis ababa|addis
+auckland|auklando|auckland new zealand
+malabo|ciudad de malabo|port clarence
+virginia beach|city of virginia beach virginia|city of virginia beach|litus virginiae
+oxford|lick skillet|lickskillet|oxford mississippi|oxford lafayette county|oksfordo|oxford ms
+bogota|bogoto|bogot
+little rock|anilco|arkopolis
+surabaya|kota surabaya|kutha surabaya
+reno|rehno|reno nevada|reno nv
+dili|city of dili|dilhi
+newark|city of newark|newark ohio|newark on trent|newark upon trent|newark new jersey|newark nj|newark oh|newark delaware|newark de
+bath|santiago apostol|batao|bata equatorial guinea
+sale|sallee|salee|city of pirates
+geneva|cenevre|cinewra|genf|geneva ge
+innsbruck|landeshauptstadt innsbruck|innsbruck stadt
+kingston|west lafayette|kinnkston|lafayette occidentalis|west lafayette indiana|west lafayette in|cataraqui|chauncey|kingstono|kingston ontario|esopus|kingston lisle|kingston on|kingston norfolk island|kingston new york|kingston ny
+toledo|ciudad ti toledo|dakbayan sa talisay|dakbayan sa toledo|toledo ohio|toledo oh|toledo parana|toledo spain|toledo castile la mancha|toledo municipality
+bristol|sapling grove|sappling grove|mixville brook|goodson|dzhorkvill|bristol connecticut|bristo|indehpendehns|indehpendens|bristol city|bristol ct
+key west|bone island|alentaun|alentaunas|alentauno|caio os
+annapolis|annapolis maryland
+knoxville|knoxville tennessee
+wellington|ouellinnkton|ouellinkton
+helena|cove|chelena|crabtown|chilsmporo|helena montana|helena mt
+wollongong|city of greater wollongong|uulongong|wollongong new south wales australia|wollongong new south wales
+montgomery|montgomery alabama
+pokhara|lekhnath|pokhara lekhnath metropolitan city
+cambridge|cambridge massachusetts|cambridge mass|cambridge ontario|city of cambridge|cambridge on
+pyongyang|binh nhuong|heijo|heijo fu
+savannah|savannah georgia
+fresno|fresno california|fresno ca
+orange|greens bluff|aurenja|arausium|city of orange|huntley grove|orange california|orange ca|orange new south wales|orange new south wales australia|orange texas|orange tx|orange vaucluse
+quito|kito
+springfield|springfield missouri|springfield illinois|springfield massachusetts|agawome|campifons
+turin|augusta taurinorum|lungsod ng turino|julia augusta taurinorum|turin italy
+pasadena|dena|pasadena california|pasadena texas
+krakow|carcovia|cracau|cracovia|royal city of krakow|royal capital city of krakow
+granada|boca de monte|granado|grana
+cebu|cebo|cebu sehri
+tallahassee|un locode usntn|newton city|tallahassee florida|newton massachusetts|newtown massachusetts|newton iowa|newton ia|njuton
+malacca|bandaraya melaka|malacca city|malacca town|melaka city
+port louis|bort lois
+karachi|karaaji|kurrachee|carachi|lighting city
+brisbane|meaanjin|maganjin|magandjin|brisbano|brisbane city
+maseru|maseruo
+dhaka|daaka|daca
+boise|city of trees|boise idaho|boise city|boise id
+charleston|charleston illinois|carlstono|charleston south carolina|charleston west virginia|charleston wva
+bordeaux|commune franklin|bardo
+hyderabad|bhaganagar|chainterampant|hyderabad pakistan|nerun kot|hyderabad india
+porto|santana|santa ana|santaana|santanna|santa ana california|santa ana ca|santa ana el salvador|santa ana district|santana amapa|cihuatehuahcan|porto de santana|porto municipality|district of santa ana
+hartford|hartford connecticut|chartfornt|hartford usa
+geelong|geelong victoria|geelong australia
+thimphu|tempu
+ann arbor|city of ann arbor
+lexington|lexington fayette|pompeytown|lexington kentucky|lexington north carolina
+dresden|kreisfreie stadt dresden
+pretoria|e pitoli|ipitoli
+ipoh|ipoha|ipokh
+bissau|bisao|bisau|bisau bissau
+porto novo|borto novo
+lisbon|felicitas julia olissipo|felicitas julia
+da nang|tourane|danan
+san salvador|mbanza kongo|mbanza congo|san salvado|sao salvador do congo
+sapporo|sat poro pet
+santo domingo|ciudad trujillo
+chattanooga|atlanuwa|atalanuwa|chattanooga tennessee
+siem reap|khett siem reab|ciudad de siem riep
+gaborone|gaberones village
+colombo|new capital territory|colombo parana
+dakar|dakaa
+townsville|townsville queensland|townsville australia
+nassau|nasauo|nasau
+fargo|fargo north dakota|fargo nd
+rochester|rochester minnesota|city of rochester|gaskosago|rochester new york|rochester new hampshire
+port arthur|thunder bay on|thunder bay ontario|haveno arturo
+luxembourg|bandar luxembourg|ciudad de luxemburgo|ciutat de luxemburg
+praia|braia|municipio da praia|cidade da praia
+norwich|chelsea massachusetts|norwich connecticut|chelsea|chehlsi|chelsi|chelsea ma|romney marsh|norwich ct
+sunshine coast|poberezhe solnechnogo berega
+spokane|lilac city|spokane washington
+kinshasa|kinchassa
+nagoya|nagojo|nagoya shi|nagoya city
+durham|darem|durham north carolina|durham nc
+bratislava|an bhrataslaiv
+toulouse|toulouse occitania|lapangan terbang blagnac|tolosa okzitania|toulouse france
+buenos aires|bonaero
+strasbourg|strossburig|schdroosburi|argentoratum|estrasborg|estrasbou
+sarajevo|bosna sarai|saarayego
+cannes|canas|canes|canua
+scottsdale|skotsdejlo|scottsdale arizona
+liege|lezh|leck|luuk|luik
+windsor|poor mans flat|windsor connecticut|city of windsor|windsor ontario|uindzur|uinsor|new liberty|windsor on|windsor ct
+montevideo|ciudad de montevideo
+akron|city of akron|akron ohio|akron oh
+riga|reiga|rigae
+nanjing|nam kinh|nam kin su|nan king|kiang ning
+portsmouth|pocasset|logtown|portsmouth new hampshire|portsmouth nh
+new haven|new haven connecticut|city of new haven
+gothenburg|gothenburg sweden
+syracuse|syracuse sicily
+yangon|giannkon|rangoon city|dagon|yangon region|yangon city
+jaipur|caypur|pink city
+green bay|city of green bay
+montpelier|montpellier|montpelier vermont
+gdansk|dancigo
+agra|agrah|agra agara|agra india
+medina|al madinah|al madina|al madinakh|al madinah al munawwarah|luminous city|medina court house|radiant city
+accra|acra
+vilnius|ivilnyusi
+shenzhen|baoan|chhum chun su|pao an|sham chun
+kyiv|chijv|chiovia
+lahore|lahor
+suva|souba|souva
+berkeley|burk|bkly|berkeley california
+khartoum|al khartum|al khurtum
+chengdu|sindafu|ccheng tu|tchingtou|tchengtou|cendu
+broken hill|kabwe|kabue|kabve
+bali|dempassar
+mogadishu|magadiscio
+swansea|swansey village
+st johns|baile naoimh eoin|baile sheain|agios ioannis neas gis
+philadelphia|philly|alasehir|alashehr|filadelfia paraguay
+xian|chang an|chang an hsien|xi an|hsi gnan fu|xian china|xian city
+abuja|suleja|sulaija
+tbilisi|tbilissi|tbilisi osh
+zagreb|agram|andautonia|lungsod ng zagreb
+mbabane|embabane
+amman|aman
+chiang mai|amphoe muang chiang mai
+salzburg|lungsod ng salzburg|estado de salzburgo|ijolati zaltsburg
+malaga|malago
+tarawa|southtarawa|tarawa island|knox island
+worcester|worcester massachusetts|ouorster|worcester i western cape
+jeddah|chidda|cidda|ciddae|jidda
+oslo|asloa|christiania
+los angeles|villa los angeles|angeles|angelopolis|ciudad de los anjeles|ciudad de los angelos|cuidad de los angelos
+alice springs|bandana|mparntwe|tyuretye|alis|alice
+hobart|chompart|hobart town|hobart tas|hobart tasmania
+bangor|bangor maine|bangor me
+yerevan|ayrivan|ehrivan
+cairns|cairns queensland|kens|cuirn|cairns australia
+chester|magnolia villa|apland|aplend|cestro|upland|oplandt|upland california|upland ca|chester town
+pisa|pisae
+lancaster|new lancaster|lancaster california|lancaster ca
+monrovia|monrovia california|monrovia ca
+concord|concord california|concord north carolina|city of concord|concord new hampshire
+tallinn|castrum danorum
+bilbao|bilbaa|bilbo
+cheyenne|cheyenne wyoming
+ballarat|greater ballarat|ballarat victoria australia|ballarat victoria
+logan|citta di logan|logan city|logan utah|logan ut
+hangzhou|channktsoou|chang cou|yuch|hang cheng
+samarkand|summarkund
+reading|south reading|redding|lynn village|reddin|latona|elizabeth city|ilizabet siti|elizabeth city north carolina|elizabeth city nc|hampton city|gempton
+dayton|cabintown|dajtono|dayton ohio|dayton oh
+okinawa|lungsod ng okinawa|okinawa chhi
+flagstaff|flagstaff arizona
+varanasi|banares|benaras|kashi
+shreveport|shreveport louisiana
+zurich|cirihe|cirikh
+toowoomba|toowoomba queensland australia|toowoomba queensland
+winchester|uinchester|old town
+burlington|libertivil|burlington ontario|burlington on|burlington iowa|burlington vermont
+honiara|honiaro|oniara
+brazzaville|braza
+bern|bann|beirn|bern osh
+laredo|laredo texas|laredo tx
+bergen|berge|bergn|berga
+djibouti|byen djibouti|cibuti|dinas jibwti
+bendigo|bendigo victoria australia|bendigo victoria
+bismarck|bismarck north dakota
+galway|galway gaillimh|gallway town|gallway t|galway city
+lausanne|city of lausanne|lauzano|olympic capital|lausanne vd
+duluth|duluth minnesota|city of duluth|dalut|dulut|duluth mn|duluth usa
+moroni|moronio
+palm springs|big palm spring
+nicosia|an leafcois|lefkosa|lefkosha|nicosia sicily
+sao tome|saint anna de chaves
+riyadh|al riad|al riyad|riyad
+chennai|cenajo|cenaj
+daytona beach|city of daytona beach
+derry|derry village|derri viladzh
+peterborough|piterboro|peterborough ontario|peterborough on
+jacksonville|ceksonvill|jacksonville arkansas|jacksonville illinois
+stirling|loudoun|guilford station|gilford senter|guilford center
+pensacola|pensacola florida|pensacola fla
+asheville|biltmore|asheville north carolina
+lhasa|lla ssa|lhassa|lasao|lasa|la sa shih|lhasa tibet
+nara|nara shi
+olympia|marshville|alimpija|olympia washington
+dover|beamans|cochecho|cocheco|dover delaware|dover de|dover new hampshire|dover nh
+maitland|lake maitland
+malibu|city of malibu|malibu california|malibu ca
+galveston|galveston texas
+gloucester|gloucester massachusetts|gloucester harbor|gloucester ma
+chichester|norwalk connecticut|norwalk ohio|norwalk california|norwalk ca|norwalk ct|norwalk oh
+carlisle|luguvalium
+bridgetown|leesville|bridgeton|bridzhton
+aspen|aspen colorado|aspen co
+avignon|avennio
+hereford|hereford texas|hereford tx
+northam|buena park|buehna park|buenapark
+augusta|augusto|augusta maine|augusta sicily
+salisbury|carrs landing|handys landing|salisbury north carolina|salisbury nc|salisbury maryland|salisbury md
+basseterre|baste|basse terre
+mackay|mackay queensland|mackay queensland australia|makaj|makay|makej
+doha|ad dawha|ad dawhah|ad doha
+launceston|lonnie|launceston tasmania|launceston tas
+biloxi|biloxi mississippi|city of biloxi|biloxi ms
+stratford upon avon|cupheag|city of stratford|stratford ontario
+rockhampton|rockhampton city
+bunbury|goomburrup|bunbury western australia|bunbury western australia australia
+pierre|pierre south dakota|pierre sd
+phuket|bhuket|amphoe muang phuket|changwat phuket|phuket city municipality|phuket town
+sedona|sedona arizona|sedona az
+frankfort|frankfort kentucky
+brighton|le petit cambridge|brighton colorado|brighton co|kleines cambridge
+carson city|altepetl carson
+ely|ely nevada|ely nv
+coffs harbour|coffs
+charleville|charleville mezieres|caroli villa
+tamworth|tamworth new south wales|tamworth new south wales australia
+bundaberg|bundaburg
+incheon|incchon|chemulpo
+utrecht|magaalada utrecht
+san marino|city of san marino
+kalgoorlie|kalgoorlie wa|kalgoorlie boulder western australia|kalgoorlie western australia
+bathurst|bathurst new south wales|bathurst new south wales australia
+myrtle beach|long bay
+yaren|moqua|makwa|yaren district
+atlantic city|atlanticcity
+mount isa|mount isa queensland australia|mount isa queensland
+trenton|sibley
+scranton|capouse
+geraldton|geraldton western australia
+dubbo|dubbo new south wales australia|dubbo new south wales
+ipswich|ipswich queensland
+hervey bay|hervey bay queensland
+ripon|stanislaus|ripon california|ripon ca
+shepparton|shepparton victoria australia|shepparton victoria
+goulburn|goulburn new south wales australia|goulburn new south wales
+mildura|mildura victoria australia|mildura victoria
+warrnambool|warrnambool victoria australia|warrnambool victoria
+armidale|armidale new south wales australia|armidale new south wales
+gladstone|gladstone queensland|evanston|ehvanstan|ehvanston|evanstona|evanston wyoming|evanston wy|gladstone qld|gladston
+lismore|lismore new south wales|lismore new south wales australia
+horsham|horsham victoria|horsham victoria australia
+albury|albury new south wales australia|albury new south wales
+harrisburg|charrismpernk
+juneau|cuno|juneu
+devonport|torquay tasmania|devonport tasmania|formby tasmania
+traralgon|traralgon victoria australia|traralgon victoria
+maryborough|maryborough queensland|maryborough queensland australia
+whyalla|whyalla south australia australia|whyalla south australia|greater whyalla
+griffith|griffith new south wales|griffith new south wales australia
+wodonga|wodonga victoria australia|wodonga victoria
+ithaca|itak|itaka
+busselton|busselton western australia australia|busselton western australia|busselton wa
+penrith|penrith i england
+cessnock|cessnock new south wales|cessnock new south wales australia
+changsha|lin hsiang|tan chou|changsha jiedao|cansa|chang sha chen
+gaza city|azza|ghazzah|gazzah
+barrie|bario|barrie ontario|bari|barri|barrie on
+diyarbak r|mint of amid|amed|amida
+hamilton|savage|savazh|city of savage|city of hamilton|hamilton i ontario|hamilton ontario|hamilton ohio|fort hamilton|hamilton on|hamilton new zealand|fountain city|hamilton bermuda|hamilton oh
+hanover|mcallister|annobero|gannovehr|gannover|hanoversville|hanoverville|hannover germany|hannober|four corners|hickory town|hanover four corners|for korners|four corners cdp|hanover germany
+tyre|surru|es sur|tyre lebanon
+alessandria|mediterraneans bride|lissandria|lisondria|lisandria|pearl of the mediterranean|al iskandariyah|alexandria louisiana
+douala|doula|duala|douala city
+henderson|basic townsite|lonesome valley|chenterson|henderson nevada|henderson nv
+perm|molotov|molotow|perm russia|perem
+calgary|kalgario|calgary canada|calgary alberta|calgary ab
+al ain|springtaun
+groningen|chroninnken
+van|thospia|urartu|van i tyrkia|van turkey
+winston salem|uinston sejlem|uinstun sejlum|winston
+cagliari|mint of caralis|caller|casteddu de calaris
+tijuana|tijuana mexico|tia juana|tijuana baja california
+riverside|city of riverside|riverside california
+saint paul|saint paul minnesota|city of saint paul|imnizha ska
+san juan|caparra|ciudad de san juan|ciudad de puerto rico|city of san juan|lalawigan ng san juan|portorico|san juan puerto rico|san juan municipio
+tangier|tanca|tanja
+acapulco|acapulco de juarez|acapolco juarez|acapulco acapulco de juarez
+winnipeg|city of winnipeg|uinipeg|uinnipeg|winnipeg mb|winnipeg manitoba
+brownsville|lynne|ogden|ogden utah|ogden ut|fort buenaventura|brownsville texas|brownsville tx
+santa rosa|ciudad de santa rosa
+homs|choms|emesa
+amiens|amen|amian
+como|novum comum
+monterrey|mons regis
+nazareth|naatsaret|an nasira|lungsod ng nazaret|en nasira
+fez|fez morocco|fes morocco
+quebec city|ville de quebec|city of quebec
+cuenca|santa ana de los rios de cuenca|kuehnka shaary|conca|cuenca i spania|cuenca ecuador|cuenca spain
+mora|bilimora|bilimor
+giza|al jizah|jizah|gizah|el gizeh|el giza
+volgograd|caricin|caricyn|tsaritsyn|estalingrado
+nuremberg|kreisfreie stadt nurnberg
+galle|point de galle|gale|halle an der saale|halle sul saale|halle saale|halle saxony anhalt
+columbia|soda city|columbia missouri|columbia maryland|columbia south carolina|city of columbia
+bethlehem|vifleem|carmel|carmel indiana|carmel in|beit lahm
+aurora|aurora illinois|aurora colorado|aurora co|arora|orora|aurora center|aurora centre|aurora depot|aurora il|aurora usa
+angers|gaie vallee|peu de fonds|angero|fruits sucres
+salinas|salinas california|salinas ca|salina kansas|salina ks
+guadalajara|atemaxac|gvadalaharo|guadalajara i jalisco|guadalajara mexico|guadalajara jalisco mexico|guadalajara jalisco|guadalajara spain
+anaheim|anaheim california
+west palm beach|okcidenta palm beach|uehst palm bich
+santa cruz de la sierra|angat|ciudad santa cruz|pulong santa cruz|pulong santa kruz|pulong santa rosa
+bakersfield|bakersfield california
+batman|eleh|batman i tyrkia|batman turkey|batman city
+eugene|eugene oregon|eugene or
+dijon|digono
+tours|augusta turonum|la reunion du nord|tours indre et loire|tours france|tours centre
+independence|independence missouri|pueblo colorado|pueblo co|independence mo
+glendale|glendale california|glendale arizona
+qods|karaj|qaleh hasan
+sari|sariyo|sari i iran|sari iran|shari sari|shahr i sari
+worms|borbetomagus|worms germany
+chihuahua city|san francisco de cuellar|byen chihuahua|altepetl chihuahuah
+norfolk|norfolk virginia|norfolk nebraska
+toyota|tojoota khot|koromo|toyota aichi|toyota shi|toyota city
+lutsk|luzk
+medellin|city of eternal spring|town of our lady of candelaria of medellin|municipality of medellin
+limerick|san ramon|san raman|limmerick|limerick city
+concepcion|ciudad de concepcion|ciudad ti concepcion|concepcion chile|concepcion paraguay
+salvador|bahia|baia|salvador da bahia|salvador bahia|sao salvador da bahia de todos os santos
+kars|cars|kars city
+midland|midland texas|midland tx|midland michigan|midland mi
+nancy|nancio|nancy france
+garland|duck creek|embree|garland i texas|garland texas|garland tx
+arlington|menotomy|city of arlington|arlington texas|arlington washington
+grand rapids|ah dah wa gam
+derbent|santiago de cali|cali|calium|chjali|cali columbia|kalio
+namur|name
+christchurch|christchurch i dorset|christchurch new zealand
+kalemyo|kalay
+timbuktu|timbuktoo|timbocto
+bridgeport|bridgeport connecticut|bridgeport ct
+huntsville|huntsville alabama|huntsville texas
+stockton|stockton on tees|stoktono|stockton california
+kalamazoo|kalamazoo michigan
+flint|y fflint|flint michigan|flint mi
+newport|carolina hospital|parkersburg|parkersburg west virginia|parkersburg wv|neals landing|neals station|newport rhode island|newport ri
+stuttgart|estugarda
+joliet|joliet illinois|joliet il
+northampton|nalwottoge|nolwottoge|northampton massachusetts|northampton ma
+corona|circle city|corona california|corona ca
+santa clara|santa klaro
+tarsus|mint of tarsus|antiochia ad cydnum|tarsus mersin
+floridablanca|la florida
+cartagena|nova carthago|caratagena de indias|cartagena das indias|cartagena de indias|cartagena i spania|cartagena colombia|cartagena of the indies|cartagena spain
+kawasaki|cita de kawasaki|kawasaki kanagawa|kawasaki city
+quincy|quincy massachusetts|quincy illinois|city presidents|gem city|quincy ma|quincy il
+durango|kin lani|kin ani|durango city|durango colorado|durango co
+santa barbara|barbaropolis
+aleppo|alep|alepo|aleppo syria|aleppo mount simeon|aleppo aleppo
+fort wayne|arx vainensis
+le mans|sainte croix|saint georges du plain|ar mans|cenomanum
+luxor|al uqsur|el aqsur|el kusur
+gary|gehri|gehry|gary indiana|gary in
+kielce|kelce|kelcy|kiltz|kilts|keltz
+hastings|city of hastings|daerah hastings|hastings pa new zealand|hastings new zealand|hastings nebraska|hastings ne
+norman|norman oklahoma|norman ok
+erode|periyar
+durban|durbanville|durbano|durban south africa|durban kwazulu natal|durban ethekwini
+rapid city|rapid
+amarillo|amarillo texas
+acre|st jean dacre|accho|acco|acre israel
+bonn|bonna|federal city of bonn|bonn west germany|bonn germany
+leon guanajuato|ciuda de llion|lleo|ciudad de leon|leono
+plaridel|pandi
+hub|khub
+tianjin|tien chin|tien ching|tien ching shih|tien tsin|tianjin municipality
+pecs|cinquechiese
+chesapeake|chesapeake virginia|city of chesapeake|chesapeake va
+cordoba|municipality of cordova|huilonco|ciudad de cordoba|cordoba i argentina|cordoba i spania|cordoba veracruz|cordoba spain|cordova municipality
+greensboro|greensboro north carolina
+kazan|kaasan|casanum|caza
+irving|irvinnk|irving i texas|irving texas|irving tx
+bremen|city municipality of bremen|brema|hansestadt bremen
+kaliningrad|kalininnkrant|caliningrado|calininopolis|twoyngst|twongst|twankste
+pamplona|iruna|iruinea|irunea
+mosul|al mawsil|al mosul|al musil
+compton|compton california|city of compton
+victorville|mormon crossing|victorville california|victorville ca
+haifa|caiffa|aifa|chaifa|hefa
+oral|orala|oural|oral kazakhstan
+sunrise|sunrise florida|sunrise fl
+urumqi|dihua|wulumuqi shi|wu lu mu chi shih
+chandigarh|city beautiful
+vladimir|blantimir|vladimir russia|uladzimir|ulatimer|vladimir upon klyazma
+prayagraj|alla abba habab|allahabd|alaabade|alahabadas|ilahabas
+cusco|imperial city of the cuzco|ciudad del cuzco|rome of the americas|rome of america
+antalya|attalia
+orleans|arlean|aurelianum
+fairfield|city of lakeville|fairfield connecticut|fairfield california|fairfield ca|fairfield ct
+shenyang|moukden|muk den|feng tien|sheng jing|shen yang
+kandahar|candahar|kandaharo
+aden|adehn
+petra|mint of petra|petra jordan
+bush|naser|nasir bush
+mary|mary turkmenistan
+dunkirk|dune libre
+zanzibar city|sansibar|poli tis zanzivaris|ilu zanzibar
+sparks|harriman|sparks nevada|sparks nv
+kirksville|kirksville mo|elizabeth|ehlizabettaun|elizabettaun|elizabeth hagers town|ehlizabeht|ehlizabet|elizabet|kirksville missouri|hagerstown maryland|hagerstown md|hopkinsville kentucky|hopkinsville ky
+niagara falls|cataratas del niagara|chutes niagara|niagara falls ontario
+belo horizonte|bello horizonte|bel horizonto
+bellevue|city of bellevue|bellevue washington|bellevue nebraska
+manaus|paris of the tropics|manauso|mother of gods
+odessa|adehsa|ades|juzhnaja stolica|odessa texas|odessa tx
+zaragoza|caesaraugusta|caesarea augusta|caragoca|zaragoza municipality
+basra|bassorah|al basrah|al basra
+bursa|brossa|broussa
+palo alto|university park|universitata parko
+donetsk|stalino
+waco|uehjko|uejkou|waco texas|waco tx
+kunming|con minh|kun ming hsien|kunming city
+jingling|czinlin|tien men|tien men hsien
+mombasa|mombaaso
+dalian|dalian city
+thiruvananthapuram|city of lord anantha
+irvine|irbhinn|city of irvine|irvin|irvine california|irvine ca
+ganja|abbasabad|abbasapat|elisavetpol|elisabethpol|ganja azerbaijan
+mandalay|mandalajo
+gqeberha|port elisabeth|port elizabet|ibhayi
+qingdao|cching tao|ching tao|ching tao shih|cingtao|tsing tao
+curitiba|curitiba brazil|curityba do parana
+escondido|apeks|escondido california|escondido ca
+constantine|cirta|constantine algeria
+poznan|posen|po tsu nam
+tuscaloosa|louiseville|druid city|tuscaloosa alabama
+zhengzhou|cencou|ceng cou|cengcou|cheng chow
+lviv|ilyvo|ilbav|ilvov
+odz|litzmannstadt|lo tsu|odzi
+san fernando|city of san fernando|lungsod ng san fernando
+guayaquil|santiago de guayaquil
+trabzon|atrabazandah
+visakhapatnam|vaisakhapattanam|city of destiny|raspari palao|visak
+nagpur|nagpoor|ajni
+merida|santiago de los caballeros de merida|ciudad de merida|merido|meria|emerita augusta|emerita|merida i yucatan|merida yucatan|merida merida|merida venezuela|merida spain
+metro|kota metro
+tyler|tyler texas|rose capital of the world|rose capital
+rostov on don|rostoff
+ciudad juarez|altepetl juarez|el paso del norte
+sevastopol|akhiar|akhtyar|akujar|aqyar
+kanpur|cawnpoor|cawnpore|cawnporne|leather city of india
+north las vegas|bac las vegas|norda lasvegaso
+rawalpindi|pindi|rawal pindi
+parma|parma ohio|parma chaits|parma khajts
+la plata|la plata shaary|eva peron
+auburn|city of auburn|obern|oburn|auburn centre|hardenberghs corners|auburn alabama|auburn al|auburn washington|auburn wa|auburn california|auburn ca|auburn maine|auburn me
+bhopal|bhoopal
+daegu|daegu kong hek chhi|daegu si|daegu metropolitan city
+barranquilla|colombias golden gate|barranquilla colombia
+meridian|sowashee station|meridian mississippi|meridian idaho|ragsdale city|meridian ms|meridian id
+brno|statutory city of brno|bruenn|berno|brno osh
+surat|surato|western presidency|navi surat
+arrecife|mauricea|lanzarote arrecife
+erbil|arbeel|arbela
+vadodara|sayaji nagari
+indore|indor
+luoyang|boluo|jingluo|honan|lojan|luoyi|lac duong|lo yang|fu cheng|fu cheng chen
+suzhou|soochow|soutsoou|su hsien|so chiu chhi|suzhou city jiangsu province|suzhou city|suzhou jiangsu|suzhou anhui
+krasnodar|ekaterinodar
+ray|al rayy|ray iran
+porto alegre|porto alegro
+aachen|oche|aaxen|achen
+xiamen|siamen|a muong|e mng chhi|xia men
+patna|batana|pataliputta|patnao|new patna|patna new city
+mississauga|misisogo|mississauga ontario|mississauga on
+wanning|maning|manyun
+dnipro|caterinoslavia|catherinoslav|dnepr
+srinagar|summer capital of kashmir|caspira|sri nagar
+aurangabad|aurangabado|aurangabad aurangabada
+puri|sri jagannath dham|jagannath|jagannathpur|jaggannatha|puri district
+makhachkala|makhachkala russia|anzhi|gijanzhi kuala|makhachkala dagestan
+ruse|rousse|roese|rouse|ruse bulgaria
+versailles|berceau de la liberte|bersallies|versailles yvelines
+veracruz|veracruz llave|chalchiuhcuehcan|heroica veracruz|veracruz city
+sharjah|al sharjah|ash mariqah|ash shariqa
+beverly hills|city of beverly hills
+fuzhou|bu chiu chhi|foochow|foutsoou|fu chou|fu chou shih|fu zhou shi
+trento|trent|trento italy
+yangzhou|chiang tu|chiang tu hsien|yang|duong chau|yang xian|yang chou
+greenville|greenville texas|greenville mississippi|greenville north carolina|greenville south carolina
+szczecin|estettin|estetino
+hail|hajel|hayil
+warren|salt lick town|saltlick town|warren ohio|oworen|uarren|uorren|warren township|varren taunship|warren michigan|warren mi|warren oh
+essen|asnithi|assindia|essen north rhine westphalia
+dehradun|dehra|dera dun|dehra dun
+arkhangelsk|arcangelo
+bhubaneswar|bbsr
+puerto vallarta|las penas
+trier|augusta treverorum|trev
+guwahati|gowhatty|pragjyotisha
+new taipei city|taipei county|ntpc
+roswell|roswell new mexico|roswell georgia
+lawrence|lawrence massachusetts|lawrence ma|lawrence kansas|lawrence ks
+alicante|a li kham thit|akra leuke
+pondicherry|pondicero
+trieste|trst|terst
+ningbo|mingzhou|chiang pei an|leng pho chhi|nen po su|yin hsien
+fortaleza|ceara
+graz|bayrisch gratz|graca|gratz
+kashgar|ka shih|ko shih|kashi shi|kashgar city
+konya|mint of iconium|conia
+burbank|burbank california
+zaporizhzhia|alessandrovia|alexandrovsk|oleksandrivsk
+plantation|plantation florida|plantation fl
+dongguan|deng uang|dongguan city|dongwen shehiri
+bukhara|alt buchara|buxoro
+waterloo|uoterlu|uatehrlu|waterloo ontario|waterloo on|waterloo iowa|waterloo ia
+oran|san ramon de la nueva oran|san ramon de la nueva oranas|san ramon de la nuehva oran|aran|orana
+cluj napoca|muang kuan|muang kone|clausemburgo
+santander|santander de quilichao|quilichao|santander spain
+faisalabad|lyallpur|faisalabado
+natal|natalo|natal rio grande do norte
+gwangju|gwangju gyeonggi|gwangju si|kong chu su|gwangju kong hek chhi|gwangju city
+heidelberg|chaidelvergi|edelberga|heidelburg
+herat|alexandria ariana
+gainesville|gainesville florida|gainesville texas|gainesville georgia
+kaunas|caunas|couna|kowno|kovno|kovne
+florianopolis|desterro|destero|florianopolis santa catarina|florianopolis brazil
+jamshedpur|cemsidpur|tatanagar
+augsburg|mixed imperial city of augsburg|augusta vindelicorum|kreisfreie stadt augsburg
+kozhikode|calecute|calicutium
+jinan|ca nang|che lam chhi|chi nam su|tsinan|tsi nan|tse nan fu
+murcia|ciutat de murcia|murcio
+gaziantep|aintab|ayintap|ain tab
+karlsruhe|kallsruh|carlsruhe|carolsruha
+valparaiso|balparaiso|portersville|ciudad de valparaiso|dakbayan sa valparaiso|valparaiso chile|valparaiso indiana|valparaiso in
+valladolid|lungsod ng valladolid|pincia|pucela
+katowice|kattowitz|catowice
+jodhpur|blue city|codpur
+agadir|agadir akadyr|agadir ighir
+benin city|benim|benin
+sivas|samassia|sivas city
+chandler|chandler arizona|chandler az
+vijayawada|bejawada|bezawada|bezwada
+lanzhou|kao lan hsien|lan chau|lan chow fu
+faridabad|faridabado
+hefei|che fej|chefei|hak bui
+douglas|doolish|douglas isle of man|douglas arizona|douglas az
+ranchi|ranci
+belem|belemo|belem do para
+adana|mint of adana|adano|adana city
+guilin|garadskaja akruga gujlin|guilin shi
+erie|erie pennsylvania|city of erie
+lubbock|labok|lubuk|lubbock texas
+multan|mooltan|multano
+regina|regina saskatchewan|regina sk
+novi sad|ujvidek
+mangaluru|kudla|mangaluru karnataka|mangaluru india
+divo|boudougou|divas
+brampton|city of brampton|bramptono|brampton ontario|brampton on
+meerut|meerut city
+choma|coma
+wiesbaden|aquae mattiacae|aquae mattiacorum|aquae matticae
+udaipur|oodeypore|udaipur city
+kiel|kielo
+karlovy vary|carlsbad|carlsbad california|carlsbad ca|carlsbad new mexico|carlsbad nm
+magdeburg|maagdenburg
+tainan|taetan up|taetan eup|dai nang|gjai nam|kota tainan|thoi nam|tainan taiwan
+south bend|big saint joseph station
+vinh|vinis
+bender|tighina|bender moldova
+clearwater|clearwater florida|city of clearwater
+foshan|fak san
+quetta|ketta|kueta
+ibadan|ibadan shaary
+urfa|sanl urfa|orrhoe|antiocheia|antiochia
+
+[show]
+# Hand-written answers are lower case in prompts.js: a city named on a said, lure or gem line here is shown
+# the way an atlas prints it.
+new york|New York
+los angeles|Los Angeles
+sydney|Sydney
+chicago|Chicago
+dubai|Dubai
+melbourne|Melbourne
+toronto|Toronto
+barcelona|Barcelona
+las vegas|Las Vegas
+san francisco|San Francisco
+miami|Miami
+rio de janeiro|Rio de Janeiro
+venice|Venice
+shanghai|Shanghai
+istanbul|Istanbul
+brisbane|Brisbane
+mumbai|Mumbai
+seattle|Seattle
+boston|Boston
+perth|Perth
+florence|Florence
+milan|Milan
+munich|Munich
+vancouver|Vancouver
+montreal|Montreal
+auckland|Auckland
+adelaide|Adelaide
+sao paulo|Sao Paulo
+houston|Houston
+dallas|Dallas
+atlanta|Atlanta
+new orleans|New Orleans
+orlando|Orlando
+san diego|San Diego
+philadelphia|Philadelphia
+detroit|Detroit
+denver|Denver
+nashville|Nashville
+austin|Austin
+phoenix|Phoenix
+kyoto|Kyoto
+osaka|Osaka
+zurich|Zurich
+geneva|Geneva
+cape town|Cape Town
+johannesburg|Johannesburg
+hobart|Hobart
+darwin|Darwin
+gold coast|Gold Coast
+honolulu|Honolulu
+ho chi minh city|Ho Chi Minh City
+karachi|Karachi
+mecca|Mecca
+naples|Naples
+marseille|Marseille
+nice|Nice
+lyon|Lyon
+hamburg|Hamburg
+frankfurt|Frankfurt
+st petersburg|St Petersburg
+albuquerque|Albuquerque
+anchorage|Anchorage
+boise|Boise
+des moines|Des Moines
+dubrovnik|Dubrovnik
+alice springs|Alice Springs
+llanfairpwllgwyngyll|Llanfairpwllgwyngyll
+samarkand|Samarkand
+minneapolis|Minneapolis
+cincinnati|Cincinnati
+hollywood|Hollywood
+pittsburgh|Pittsburgh
+seville|Seville
+louisville|Louisville
+jacksonville|Jacksonville
+tallahassee|Tallahassee
+savannah|Savannah
+buffalo|Buffalo
+rotterdam|Rotterdam
+jeddah|Jeddah
+wagga wagga|Wagga Wagga
+townsville|Townsville
+wollongong|Wollongong
+toowoomba|Toowoomba
+dubbo|Dubbo
+broome|Broome
+ballarat|Ballarat
+coffs harbour|Coffs Harbour
+lille|Lille
+cannes|Cannes
+innsbruck|Innsbruck
+sapporo|Sapporo
+thessaloniki|Thessaloniki
+lausanne|Lausanne
+aarhus|Aarhus
+scottsdale|Scottsdale
+knoxville|Knoxville
+asheville|Asheville
+annapolis|Annapolis
+ann arbor|Ann Arbor
+marrakech|Marrakech
+kolkata|Kolkata
+bruges|Bruges
+hague|The Hague
+yangon|Yangon
+pune|Pune
+albany|Albany
+agra|Agra
+ahmedabad|Ahmedabad
+antwerp|Antwerp
+aspen|Aspen
+akron|Akron
+augusta|Augusta
+almaty|Almaty
+avignon|Avignon
+albury|Albury
+amritsar|Amritsar
+charlotte|Charlotte
+cleveland|Cleveland
+columbus|Columbus
+casablanca|Casablanca
+chengdu|Chengdu
+chongqing|Chongqing
+cork|Cork
+cologne|Cologne
+cairns|Cairns
+charleston|Charleston
+colorado springs|Colorado Springs
+chattanooga|Chattanooga
+cebu|Cebu
+chiang mai|Chiang Mai
+concord|Concord
+carson city|Carson City
+cheyenne|Cheyenne
+guangzhou|Guangzhou
+krakow|Krakow
+kochi|Kochi
+lahore|Lahore
+long beach|Long Beach
+lucerne|Lucerne
+little rock|Little Rock
+lexington|Lexington
+lhasa|Lhasa
+lansing|Lansing
+laredo|Laredo
+launceston|Launceston
+liege|Liege
+lucknow|Lucknow
+odz|Łódź
+portland|Portland
+pisa|Pisa
+porto|Porto
+phuket|Phuket
+palermo|Palermo
+providence|Providence
+pasadena|Pasadena
+palm springs|Palm Springs
+port douglas|Port Douglas
+pensacola|Pensacola
+pierre|Pierre
+pokhara|Pokhara
+peshawar|Peshawar
+busan|Busan
+tampa|Tampa
+tel aviv|Tel Aviv
+tucson|Tucson
+tulsa|Tulsa
+turin|Turin
+toulouse|Toulouse
+toledo|Toledo
+topeka|Topeka
+trenton|Trenton
+tamworth|Tamworth
+tampere|Tampere
+santorini|Santorini
+san antonio|San Antonio
+sacramento|Sacramento
+el paso|El Paso
+reno|Reno
+fresno|Fresno
+bilbao|Bilbao
+fargo|Fargo
+malmo|Malmo
+macau|Macau
+kobe|Kobe
+nara|Nara
+mesa|Mesa
+ghent|Ghent
+ipoh|Ipoh
+wuhan|Wuhan
+omaha|Omaha
+split|Split
+basel|Basel
+salem|Salem
+reims|Reims
+oklahoma city|Oklahoma City
+indianapolis|Indianapolis
+oakland|Oakland
+okinawa|Okinawa
+incheon|Incheon
+utrecht|Utrecht
+ithaca|Ithaca
+isfahan|Isfahan
+salt lake city|Salt Lake City
+kansas city|Kansas City
+st louis|St Louis
+santa fe|Santa Fe
+fort worth|Fort Worth
+sunshine coast|Sunshine Coast
+byron bay|Byron Bay
+santa monica|Santa Monica
+baton rouge|Baton Rouge
+green bay|Green Bay
+virginia beach|Virginia Beach
+atlantic city|Atlantic City
+jersey city|Jersey City
+key west|Key West
+fort lauderdale|Fort Lauderdale
+daytona beach|Daytona Beach
+myrtle beach|Myrtle Beach
+siem reap|Siem Reap
+salzburg|Salzburg
+rockhampton|Rockhampton
+gothenburg|Gothenburg
+scranton|Scranton
+galveston|Galveston
+harrisburg|Harrisburg
+burlington|Burlington
+wilmington|Wilmington
+dayton|Dayton
+shenzhen|Shenzhen
+strasbourg|Strasbourg
+spokane|Spokane
+springfield|Springfield
+syracuse|Syracuse
+shreveport|Shreveport
+st augustine|St Augustine
+sedona|Sedona
+surabaya|Surabaya
+baltimore|Baltimore
+bordeaux|Bordeaux
+bangalore|Bangalore
+berkeley|Berkeley
+bologna|Bologna
+bergen|Bergen
+boulder|Boulder
+bendigo|Bendigo
+bundaberg|Bundaberg
+bangor|Bangor
+biloxi|Biloxi
+memphis|Memphis
+milwaukee|Milwaukee
+madison|Madison
+malaga|Malaga
+medina|Medina
+chennai|Chennai
+mackay|Mackay
+mildura|Mildura
+montgomery|Montgomery
+mobile|Mobile
+malibu|Malibu

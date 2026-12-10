@@ -1,0 +1,69 @@
+prompt: 243 | Name a Disney animated movie
+# The question says animated, and the hand-written list was once wider: these are live-action Disney films (or,
+# for two of them, entries that ran together in prompts.js), so they are not answers here. Films that mix actors
+# with a real share of animation (Mary Poppins, Bedknobs and Broomsticks, Pete's Dragon, Enchanted) stay in, and so
+# do the all-computer Lion King of 2019 and Mufasa.
+
+[drop]
+high school musical
+descendants
+the parent trap
+pirates of the caribbean
+tron
+honey i shrunk the kids
+the santa clause
+hocus pocus
+cool runnings
+the mighty ducks
+remember the titans
+freaky friday
+cheaper by the dozen
+holes
+the princess diaries
+national treasure
+the chronicles of narnia
+the muppets
+maleficent
+cruella
+the jungle book 2016
+the black hole
+the lizzie mcguire movie
+sky high
+the haunted mansion
+jungle cruise
+the rocketeer
+flubber
+the love bug
+old yeller
+swiss family robinson
+homeward bound
+george of the jungle
+inspector gadget
+the pacifier
+bridge to terabithia
+camp rock
+zombies
+teen beach movie
+the cheetah girls
+halloweentown
+lemonade mouth
+aladdin 201the little mermaid 2023
+beauty and the beast 2017
+mulan 2020
+dumbo 201christopher robin
+tomorrowland
+john carter
+a wrinkle in time
+the bfg
+queen of katwe
+million dollar arm
+mcfarland usa
+miracle
+the rookie
+invincible
+glory road
+secretariat
+eight below
+snow dogs
+air bud
+lilo and stitch 2025

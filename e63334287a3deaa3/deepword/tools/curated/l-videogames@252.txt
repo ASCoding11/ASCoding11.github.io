@@ -1,0 +1,103 @@
+prompt: 252 | Name a video game that starts with S
+# List "videogames", filter ^s (tried on every spelling). About 230 games pass. The order below is this
+# question's own: with "S" in mind a class goes to Super Smash Bros, Sonic and the Super Mario games first, and
+# "The Sims" counts under its everyday name "Sims".
+
+[said]
+super smash bros
+sonic
+super mario bros
+--- 3
+sims
+subway surfers
+spider-man
+splatoon
+stardew valley
+skyrim
+street fighter
+--- 10
+super mario odyssey
+super mario 64
+super mario galaxy
+super mario world
+super mario sunshine
+super mario maker
+super mario party
+space invaders
+subnautica
+sea of thieves
+stumble guys
+steal a brainrot
+spyro
+slither io
+solitaire
+snake
+sonic adventure
+silent hill
+star wars battlefront
+splatoon 3
+--- 30
+# Known to most, said by few: 70.
+super smash bros ultimate
+super mario bros wonder
+super mario kart
+super mario 3d world
+super mario bros 3
+sonic the hedgehog 2
+sonic frontiers
+sonic mania
+sims 4
+sekiro
+simcity
+starcraft
+street fighter 2
+stray
+starfield
+sly cooper
+stanley parable
+silksong
+slime rancher
+spore
+satisfactory
+split fiction
+skate
+star fox
+shadow of the colossus
+super meat boy
+slay the spire
+shovel knight
+superhot
+star wars jedi survivor
+star wars jedi fallen order
+saints row
+sid meiers civilization
+siege
+squad busters
+smash karts
+shell shockers
+slope
+sonic racing crossworlds
+switch sports
+
+[gem]
+# Deep but gettable S games: the crate-pushing puzzle that named a genre, Sega's side-scrolling street brawler,
+# the 1993 action RPG with a ring menu, the Dreamcast story of Ryo in Yokosuka, the cartoon fox spy of
+# 1990s school computers, the ant colony from the makers of SimCity, Sega's 1985 flying shooter, and the
+# snowboarding series with the huge tricks.
+sokoban
+streets of rage
+secret of mana
+shenmue
+spy fox
+simant
+space harrier
+ssx
+
+[drop]
+# Let through only by a spelling that is not the game's name here: "Space Mafia" (a working title of Among Us),
+# "Sequel of the Legend of Zelda Breath of the Wild" (Tears of the Kingdom before it had a name), "Super Donkey
+# Kong" (the Japanese title of Donkey Kong Country) and "Super Mario RPG 2" (an early name for Paper Mario).
+among us
+tears of the kingdom
+donkey kong country
+paper mario

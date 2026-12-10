@@ -1,0 +1,51 @@
+prompt: 377 | Name a country that starts with M or N
+# List "countries", filter ^[mn]. All 29 countries whose English name starts with M or N are here, checked one by
+# one, with Northern Ireland, and Niue and Northern Cyprus from the data. Nauru (Naoero since 2026) starts with N
+# under both names.
+
+[said]
+mexico
+netherlands
+norway
+--- 3
+new zealand
+nigeria
+north korea
+morocco
+madagascar
+malaysia
+nepal
+--- 10
+mongolia
+monaco
+nicaragua
+malta
+northern ireland
+mali
+maldives
+mozambique
+myanmar
+namibia
+niger
+moldova
+montenegro
+north macedonia
+mauritius
+
+[lure]
+
+[deep]
+# Nothing to write: Nauru, Niue and Northern Cyprus are deep because no said line names them.
+
+[gem]
+# Two African countries (the Sahara's Atlantic end, the long lake) and two Pacific island states.
+mauritania
+malawi
+micronesia
+marshall islands
+
+[add]
+
+[drop]
+# Let through only by the joke spellings "Merica" and "Murica".
+united states
