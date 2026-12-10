@@ -81,7 +81,7 @@ upper mantle|outer mantle|uppermost mantle
 lower mantle|inner mantle|deep mantle
 oceanic crust|ocean crust|sima|sea floor crust|ocean floor
 continental crust|sial|land crust
-bedrock|bed rock|solid rock|r horizon|rock layer
+bedrock|bed rock|solid rock|r horizon
 topsoil|top soil|soil|a horizon|surface soil|dirt|soil layer
 subsoil|sub soil|b horizon
 moho|mohorovicic|moho discontinuity|mohorovičić discontinuity|moho boundary|mohorovicic boundary|crust mantle boundary

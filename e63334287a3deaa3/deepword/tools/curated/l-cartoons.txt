@@ -329,7 +329,7 @@ Luisa|Luisa Madrigal
 Flash the Sloth|Flash Slothmore
 Gary De'Snake|Gary the Snake
 vanellope von schweetz|Vanellope
-Luca
+Luca Paguro|Luca
 Mei Lee|Meilin Lee
 Elio
 Glordon
@@ -351,7 +351,7 @@ Manny the Mammoth
 The Lorax|Lorax
 The Grinch|Grinch
 Horton
-Princess Peach|Peach
+Princess Peach
 Bowser
 Yoshi
 Donkey Kong
@@ -370,7 +370,7 @@ Atom Ant
 Secret Squirrel
 Hong Kong Phooey
 Jabberjaw
-Dick Dastardly
+Dastardly
 Scrappy-Doo|Scrappy
 Jonny Quest
 Droopy
@@ -409,7 +409,7 @@ Helga Pataki|Helga
 Patti Mayonnaise
 Porkchop
 ren hoek|Ren
-CatDog|Cat Dog
+CatDog
 Invader Zim|Zim
 GIR
 Dib

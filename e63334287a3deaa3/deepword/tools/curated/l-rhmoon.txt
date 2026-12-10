@@ -2,29 +2,131 @@ list: rhmoon
 # Curated answers for the list "rhmoon" (bank file l-rhmoon.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   201 | Name a word that rhymes with MOON
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhmoon prints them).
 # Then: node tools/curate.js check rhmoon
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the short -oon and -une words, then the two-syllable -oon words.
+spoon
+soon
+june
+--- 3
+noon
+tune
+balloon
+cartoon
+raccoon
+dune
+prune
+--- 10
+loon
+maroon
+goon
+boon
+swoon
+croon
+rune
+teaspoon
+toon
+immune
+platoon
+saloon
+tablespoon
+macaroon
+neptune
+fortune
+tycoon
+bassoon
+buffoon
+pontoon
+--- 30
+# Past here an answer scores 70: words most people know, but few say first.
+commune
+dragoon
+hewn
+strewn
+opportune
+tribune
+lampoon
+festoon
+full moon
+new moon
+half moon
+blue moon
+sand dune
+hot air balloon
+water balloon
+cameroon
+cancun
+autotune
+attune
+forenoon
+high noon
+wooden spoon
+misfortune
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The ones people reach for to look clever.
+afternoon
+honeymoon
+typhoon
+monsoon
+lagoon
+baboon
+cocoon
+harpoon
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on.
+doubloon
+spittoon
+pantaloon
+picayune
+tutankhamun
+impugn
+saskatoon
+contrabassoon
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+buffoon|bafoon
+balloon|baloon
+pantaloon|pantaloons
+finetune|fine-tune
+# ---- moon
+full moon
+new moon
+half moon|halfmoon
+blue moon
+harvest moon
+crescent moon
+blood moon
+supermoon|super moon
+# ---- spoon, noon, tune, dune, balloon, coon
+wooden spoon
+silver spoon
+greasy spoon
+high noon
+autotune|auto tune
+show tune|showtune
+importune
+misfortune
+sand dune
+hot air balloon
+water balloon
+maine coon
+# ---- well-known names (the list already has June, Neptune and Saskatoon)
+Cameroon
+Cancun
+Kowloon
+Brigadoon
+Tutankhamun|tutankhamon|king tut ankh amun
+Crab rangoon|rangoon
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+june|June
+neptune|Neptune
+saskatoon|Saskatoon
