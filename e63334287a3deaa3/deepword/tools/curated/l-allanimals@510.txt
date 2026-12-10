@@ -1,22 +1,86 @@
 prompt: 510 | Name an animal with a double O in its name
-# List "allanimals", filter oo. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter oo. A line must pass the filter as it is written: "woodchuck" (groundhog), "moonfish"
+# (opah) and "chook" (chicken) are names the list keeps for other answers. This prompt's own lines come before the
+# list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Kangaroo, raccoon and moose come first; then the goose and the baboon, then the dogs and the birds.
+kangaroo
+raccoon
+moose
+--- 3
+goose
+baboon
+kookaburra
+woodpecker
+cockatoo
+rooster
+poodle
+--- 10
+mongoose
+cuckoo
+loon
+rook
+coot
+booby
+blue footed booby
+woodchuck
+labradoodle
+bloodhound
+maine coon
+canada goose
+snow goose
+tree kangaroo
+wallaroo
+moon jellyfish
+spoonbill
+moorhen
+wood duck
+woodlouse
+--- 30
+woolly mammoth
+woolly monkey
+bandicoot
+gentoo penguin
+red kangaroo
+grey kangaroo
+kangaroo rat
+raccoon dog
+moon bear
+baboon spider
+hoopoe
+whooping crane
+whooper swan
+woodcock
+wood pigeon
+wood frog
+wood ant
+wood stork
+whippoorwill
+goldendoodle
+cockapoo
+coonhound
+chinook salmon
+brook trout
+snook
+roseate spoonbill
+sulphur crested cockatoo
+hooded seal
+hooded crow
+cookiecutter shark
+gaboon viper
+boomslang
+bamboo shark
+moorish idol
+chook
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The bird that looks like a dead branch, the bushy-tailed rat-kangaroo, the crab-eating "raccoon" of the
+# mangroves, the sweet "cat" that is not a cat, the little owl named for its call (boobook), the mouse lemur
+# relative... no: the hoofed "mouse deer" of Asia, the blind snake-like amphibian? no. See the list below.
+potoo
+potoroo
+black footed cat
+boobook
+moonrat
+goosander
