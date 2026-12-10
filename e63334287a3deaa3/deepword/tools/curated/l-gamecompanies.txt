@@ -298,6 +298,10 @@ Cygames
 DeNA
 GungHo|gungho online entertainment
 Mixi
+Pocketpair|pocket pair
+Kairosoft
+Psikyo
+Sega AM2|am2
 Colopl
 Bokeh Game Studio|bokeh
 Game Arts
@@ -314,7 +318,6 @@ Q-Games|q games
 Mistwalker
 Yostar
 NEC|nec home electronics
-Bandai Namco Studios
 # ---- South Korea and China
 NCSoft|nc soft
 Smilegate
@@ -404,7 +407,6 @@ Stunlock Studios|stunlock
 Keen Software House
 Owlcat Games|owlcat
 ZA/UM|zaum
-Paradox Development Studio
 Metacore
 Voodoo
 Wooga
@@ -412,12 +414,22 @@ InnoGames
 Moon Active
 Dream Games
 Peak Games
-Quantic Foundry
 505 Games
 Kepler Interactive|kepler
 Raw Fury
 Curve Games|curve digital|curve
 Chucklefish
+Hello Games
+Gameloft
+Bizarre Creations
+ustwo games|ustwo
+Fingersoft
+Nekki
+Kwalee
+Ndemic Creations|ndemic
+Outright Games
+Toca Boca|toca
+4J Studios|4j
 # ---- North America: big and mid-sized studios
 Hi-Rez Studios|hi rez|hirez
 Turtle Rock Studios|turtle rock
@@ -456,7 +468,6 @@ Pocket Gems
 Majesco|majesco entertainment
 Annapurna Interactive|annapurna
 Humble Games|humble bundle|humble
-Private Division
 tinyBuild|tiny build
 Nicalis
 Finji
@@ -528,6 +539,9 @@ Beat Games
 Owlchemy Labs|owlchemy
 Schell Games
 Another Axiom
+Hypixel Studios|hypixel
+New Blood Interactive|new blood
+Chair Entertainment|chair
 Against Gravity|rec room inc|rec room
 # ---- phone game makers
 Halfbrick|halfbrick studios
@@ -536,6 +550,14 @@ SYBO|sybo games
 Kiloo
 Hipster Whale
 PikPok
+RobTop Games|robtop|rob top
+Ninja Kiwi|ninjakiwi
+Lima Sky
+Snowman
+Noodlecake|noodlecake studios
+Budge Studios|budge
+Crazy Labs|crazylabs|tabtale
+SayGames|say games
 # ---- Roblox studios
 Big Games|big games studio
 Uplift Games|uplift
@@ -629,7 +651,7 @@ rockstar|rockstar north|dma design|rockstar san diego|r star|rockstar studios
 capcom|capcom co
 konami|konami digital entertainment
 square enix|square|squaresoft|enix|square soft|squeenix|sqex
-bandai namco|bandai|namco bandai|bandai namco entertainment
+bandai namco|bandai|namco bandai|bandai namco entertainment|bandai namco studios
 bethesda|bethesda softworks|bethesda game studios|bgs
 riot games|riot games inc
 game freak|gamefreak
@@ -695,7 +717,7 @@ mediatonic|media tonic
 atlus|atlus usa
 larian studios|larian games
 devolver digital|devolver games
-paradox|paradox games
+paradox|paradox games|paradox development studio
 scopely|scopely inc
 miniclip|mini clip
 newgrounds|new grounds

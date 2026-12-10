@@ -1,0 +1,934 @@
+list: drinks
+# Curated answers for the list "drinks" (bank file l-drinks.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   121 | Name a soft drink or any drink
+#   146 | Name a drink that starts with C          (its own file, l-drinks@146.txt)
+#   692 | Name a drink that is usually served hot  (its own file, l-drinks@692.txt)
+# As open as a list gets: sodas, juices, waters, milks, teas, coffees and the street and kitchen drinks of every
+# country. The list had the American and British fridge; the adds are the plain kinds it lacked (fruit punch,
+# green tea, iced coffee, ginger beer), the brands of the last few years, the coffee-bar and tea-house menus and
+# the rest of the world. No alcoholic drinks: the bank is built without them and it stays that way.
+# Then: node tools/curate.js check drinks
+
+[said]
+# What a class says, most said first.
+coke
+sprite
+pepsi
+--- 3
+water
+dr pepper
+mountain dew
+fanta
+lemonade
+root beer
+orange juice
+--- 10
+milk
+coffee
+tea
+apple juice
+gatorade
+7up
+ginger ale
+iced tea
+hot chocolate
+monster
+red bull
+milkshake
+smoothie
+boba
+diet coke
+chocolate milk
+kool aid
+capri sun
+sweet tea
+prime
+--- 30
+# Past here an answer scores 70: everyone knows it, few say it first.
+powerade
+coke zero
+cherry coke
+sunny d
+hi c
+crush
+sunkist
+mello yello
+a&w root beer
+mug root beer
+barqs
+canada dry
+cream soda
+grape soda
+orange soda
+pibb
+sierra mist
+celsius
+bang
+rockstar
+body armor
+vitamin water
+seltzer
+bubly
+slushie
+icee
+float
+frappuccino
+latte
+cappuccino
+espresso
+mocha
+cold brew
+matcha
+chai
+agua fresca
+jarritos
+arnold palmer
+mango lassi
+almond milk
+oat milk
+soy milk
+strawberry milk
+coconut water
+cranberry juice
+grape juice
+pineapple juice
+tomato juice
+v8
+limeade
+apple cider
+nesquik
+yoo hoo
+ovaltine
+milo
+tang
+squirt
+fresca
+schweppes
+tonic water
+club soda
+pepsi max
+vanilla coke
+irn bru
+lucozade
+ribena
+vimto
+tango
+san pellegrino
+perrier
+topo chico
+5 hour energy
+nos
+faygo
+big red
+cheerwine
+calpis
+yakult
+fruit punch
+hawaiian punch
+snapple
+arizona
+soda
+juice
+energy drink
+green tea
+iced coffee
+protein shake
+minute maid
+tropicana
+lipton
+brisk
+code red
+rc cola
+pumpkin spice latte
+pink drink
+refresher
+ginger beer
+olipop
+poppi
+sports drink
+americano
+macchiato
+lassi
+malt
+snow cone
+hot cider
+strawberry soda
+propel
+surge
+stewarts
+ibc
+jones soda
+shasta
+mate
+grapefruit juice
+carrot juice
+prune juice
+coconut milk
+simply
+ocean spray
+juicy juice
+
+[lure]
+# The "nobody will think of this" picks that a good part of the room thinks of.
+kombucha
+horchata
+ramune
+liquid death
+baja blast
+shirley temple
+eggnog
+la croix
+
+[gem]
+# Drinks with a story: Brooklyn's soda with neither egg nor cream, the green Ghostbusters juice box, the Dominican
+# orange-and-milk drink named "to die dreaming", Malaysia's tea poured from a height, Rhode Island's state
+# drink, the salty tea of the Himalayas, Singapore's iced Milo buried in more Milo, and Brazil's pink guarana.
+egg cream
+ecto cooler
+morir soñando
+teh tarik
+coffee milk
+butter tea
+milo dinosaur
+guaraná jesus
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+coke|coca-cola classic|coke classic|original coke|regular coke|coke original|cocacola classic|koka kola|coka cola|coca cola original|coke can|a coke
+pepsi|pepsi original|regular pepsi|pepsi can|pepsie|pepsi soda
+sprite|sprite zero|sprite zero sugar|diet sprite|sprite soda|sprit soda|lemon lime sprite
+fanta|fanta soda|fanta zero|fanta lemon
+dr pepper|dr pepper zero|diet dr pepper|dr pepper soda|doctor peper|dr pepper original
+mountain dew|diet mountain dew|mtn dew original|mountain dew zero|mountain dew original|diet dew|mountian dew
+7up|cherry 7up|diet 7up|7up zero|un cola
+root beer|rootbeer|root beer soda|diet root beer|draft root beer|ruit beer
+ginger ale|dry ginger ale|golden ginger ale|ginger ail|ginger soda|seagrams ginger ale
+lemonade|strawberry lemonade|cloudy lemonade|homemade lemonade|fresh squeezed lemonade|frozen lemonade|raspberry lemonade|lemonaide|citron presse|country time lemonade
+orange juice|fresh orange juice|fresh squeezed orange juice|orange juice with pulp|orange juice no pulp|pulp free orange juice|jugo de naranja|zumo de naranja|orangensaft|orang juice
+apple juice|motts apple juice|motts|cloudy apple juice|apfelsaft|jugo de manzana|aple juice
+water|agua|filtered water|drinking water|spring water|purified water|distilled water|aquafina|dasani|fiji water|fiji|evian|smartwater|poland spring|voss|essentia|nestle pure life|deer park|alkaline water|glass of water|wasser|watter
+milk|2% milk|two percent milk|1% milk|glass of milk|regular milk|white milk|dairy milk|leche|bagged milk|lactaid|lactose free milk|milch
+coffee|black coffee|drip coffee|brewed coffee|hot coffee|regular coffee|cup of joe|java|coffee with cream|coffee with milk|pour over|french press coffee|kaffee|cofffee
+tea|hot tea with milk|tea with milk|builders tea|milk tea british|english tea|cha|a cup of tea
+iced tea|iced black tea|unsweetened iced tea|unsweet tea|es teh|teh ais|tra da|iced t
+hot chocolate|hot chocolate with marshmallows|swiss miss|drinking chocolate|cioccolata calda|chocolat chaud|chocolate caliente|mexican hot chocolate|abuelita|warme chocolademelk|kakao|hot cocoa mix
+milkshake|chocolate milkshake|vanilla milkshake|strawberry milkshake|chocolate shake|vanilla shake|strawberry shake|oreo milkshake|oreo shake|banana milkshake|milk shakes|freakshake|mcdonalds milkshake
+smoothie|strawberry banana smoothie|green smoothie|protein smoothie|acai smoothie|mango smoothie|berry smoothie|jamba juice|smoothie king|smothie
+red bull|sugar free red bull|red bull sugarfree|red bul|redbull energy drink
+monster|monster ultra|white monster|monster zero ultra|green monster|monster energy drink|java monster
+gatorade|gatorade zero|blue gatorade|cool blue gatorade|red gatorade|lemon lime gatorade|glacier freeze|g2|gatorlyte|gatoraide
+capri sun|capri sun pouch|capri suns|capri sun juice|caprisun pouch
+kool aid|kool aid man drink|red kool aid|cherry kool aid|grape kool aid|kool-aid jammers
+diet coke|diet cola|dc|diet coke can
+boba|taro milk tea|brown sugar boba|brown sugar milk tea|tiger milk tea|boba milk tea|tapioca tea|popping boba|bobba|gong cha|kung fu tea|chatime
+sweet tea|southern sweet tea|milos sweet tea|sweet iced tea|sweetened iced tea
+powerade|blue powerade|powerade zero|mountain berry blast
+sunny d|sunny d orange|sunnyd tangy original
+hi c|hi-c orange|hi c orange|orange lavaburst|hi c fruit punch|hi-c juice box
+crush|grape crush|strawberry crush|crush soda|crush orange
+sunkist|sunkist orange|sunkist soda|sunkist orange soda
+mello yello|mellow yellow|mello yellow
+a&w root beer|a and w root beer|a&w|a and w|aw root beer
+barqs|barqs root beer|barq's
+canada dry|canada dry ginger ale
+schweppes|schweppes ginger ale|schweppes lemonade
+coke zero|coca cola zero sugar|coke no sugar|coca cola no sugar
+pepsi max|pepsi zero sugar|pepsi max cherry
+cherry coke|cherry coke zero|cherry coca cola
+vanilla coke|coca cola vanilla|coke vanilla|vanilla coca cola
+cream soda|a&w cream soda|vanilla cream soda|red cream soda|cream sodas
+grape soda|grape fanta|fanta grape|welchs grape soda|purple soda|grape pop
+orange soda|orange pop|fanta naranja|orange fizzy
+strawberry soda|strawberry fanta|fanta strawberry|red soda|strawberry pop
+jarritos|jarritos mandarin|jarritos tamarind|jarritos lime|jarritos pineapple|jaritos|jarittos
+la croix|pamplemousse|la croix pamplemousse|lacroix sparkling water
+seltzer|sparkling mineral water|bubbly water|agua con gas|agua mineral|still water sparkling
+tonic water|tonic|schweppes tonic
+kombucha|gts kombucha|health ade|synergy kombucha|booch|kombucha drink
+yakult|yakult drink|yacult|probiotic drink
+matcha|matcha latte|iced matcha|iced matcha latte|matcha green tea|maccha
+chai|chai tea|masala chai|chai latte|iced chai|chai tea latte|dirty chai|karak chai|kadak chai|cutting chai|iced chai latte
+latte|iced latte|vanilla latte|caramel latte|oat milk latte|oat latte|lattee|latté
+cappuccino|iced cappuccino|cappuchino|capuchino
+espresso|shot of espresso|double espresso|doppio|ristretto|lungo|espresso shot|expreso|bica
+americano|caffe americano|cafe americano|long black|iced americano
+mocha|cafe mocha|caffe mocha|mocha latte|white mocha|white chocolate mocha|peppermint mocha|iced mocha|mochaccino
+frappuccino|caramel frappuccino|mocha frappuccino|vanilla bean frappuccino|java chip frappuccino|frapp|caramel frappe|mcdonalds frappe|greek frappe
+cold brew|cold brew coffee|nitro cold brew|nitro coffee|vanilla sweet cream cold brew
+horchata|agua de horchata|horchata de arroz|rice horchata|horchata water
+agua fresca|aguas frescas|agua de fruta|agua de melon|agua de pina|agua de fresa|fruit water mexican
+lassi|sweet lassi|salted lassi|punjabi lassi|rose lassi|lassy
+ayran|doogh|dugh|laban ayran|tan ayran|laban drink
+chocolate milk|chocolate milk carton|choco milk|chocomilk|leche con chocolate|schokomilch|chocolate moo|trumoo
+strawberry milk|pink milk strawberry|strawberry nesquik|fresa milk
+oat milk|oatly|oat milk barista
+almond milk|almond breeze|silk almond milk
+soy milk|soya bean milk|soybean milk|doujiang|sweet soy milk|vitasoy|silk soy milk|soya drink|vitamilk
+coconut water|vita coco|zico|coconut juice|agua de coco|buko juice|nariyal pani|tender coconut water|coco frio|fresh coconut
+grape juice|welchs grape juice|welchs|white grape juice|concord grape juice|mosto
+cranberry juice|ocean spray cranberry|cranberry cocktail|cranberry juice cocktail
+pineapple juice|dole pineapple juice|jugo de pina
+tomato juice|tomato juice on a plane
+carrot juice|carrot punch|gajar juice
+limeade|limonada|brazilian lemonade|limonada suiza|lime juice drink
+arnold palmer|half iced tea half lemonade|tea and lemonade|lemonade iced tea|half tea half lemonade
+shirley temple|kiddie cocktail|shirley temples
+float|coke floats|brown cow|black cow|purple cow
+malt|malted milkshake|chocolate malt|malted milk|malted|malt shake
+slushie|granizado|frozen coke|frozen fanta|slurpees|slush drink|sonic slush
+snow cone|shaved ice|shave ice|raspado|sno cone|snowcone
+nesquik|nesquik milk|nesquik chocolate milk|nesquik powder
+ovaltine|ovomaltine|ovaltine drink
+milo|milo drink|iced milo|milo ais|hot milo
+eggnog|egg nog|eggnogg|ponche crema nog
+apple cider|fresh apple cider|cold apple cider|sweet cider
+hot cider|hot apple cider|warm apple cider|spiced cider|spiced apple cider
+vitamin water|vitamin water xxx|glaceau vitaminwater|vitamin water zero
+body armor|body armour|bodyarmor lyte
+celsius|celsius energy|celcius
+prime|prime drink|logan paul drink|ksi drink|prime bottle
+liquid death|liquid death water|liquid death sparkling
+rockstar|rockstar energy|rock star energy
+bang|bang energy|bang energy drink
+5 hour energy|5-hour energy shot|energy shot
+sierra mist|sierra mist soda
+pibb|mister pibb|mr pibb xtra
+faygo|faygo redpop|redpop|faygo cotton candy|faygo grape
+big red|big red soda
+sun drop|sun drop soda
+vernors|vernors ginger ale|vernor's
+dads root beer|dads|dad's
+stewarts|stewarts root beer|stewarts orange cream|stewarts cream soda
+ibc|ibc root beer|ibc cream soda
+boylan|boylans|boylan bottling
+jones soda|jones|jones green apple soda
+reeds|reeds ginger beer|reed's
+fever tree|fever tree tonic|fever-tree ginger beer
+bundaberg|bundaberg ginger beer|bundaberg root beer
+ramune|marble soda|ramune soda|japanese marble soda|ramuné
+calpis|calpis water|calpis soda|karupisu
+pocari sweat|pocari
+chilsung cider|chilsung|korean cider soda
+thums up|thumbs up cola|thums up cola
+rooh afza|roohafza|rooh afza sharbat|rose sharbat
+sharbat|sherbet drink|sharbat e sandal|serbet
+tamarind juice|agua de tamarindo|tamarindo|tamarind drink|tamarind agua fresca|tamr hindi
+sugarcane juice|ganne ka ras|ganna juice|nuoc mia|cane juice|caldo de cana|guarapo|garapa|air tebu
+guarana|guarana soda|guarana drink
+mate|chimarrao|mate cocido|mate tea|yerba|guayaki|yerba mate tea
+chicha morada|purple corn drink
+inca kola|inka cola|inca cola
+irn bru|irn-bru|irn bru xtra
+lucozade|lucozade energy|lucozade original|lucozade orange
+ribena|ribena blackcurrant|blackcurrant juice
+san pellegrino|san pellegrino sparkling water|s pellegrino
+perrier|perrier water|perier
+topo chico|topo chico mineral water|topochico
+sangria|sangria senorial|sangría señorial|sangria soda
+kefir|kefir drink|lifeway kefir
+v8|v8 juice|vegetable juice|v8 splash
+prune juice|plum juice
+grapefruit juice|pink grapefruit juice|ruby red grapefruit juice
+yoo hoo|yoo-hoo chocolate drink|yoohoo chocolate
+tang|tang orange|tang powder|orange tang
+squirt|squirt grapefruit soda
+fresca|fresca soda|fresca grapefruit
+jolt|jolt cola
+moxie|moxie soda
+cheerwine|cheer wine|cheerwine soda
+icee|icee slush|blue raspberry icee|cherry icee|icy
+bubly|bubly sparkling water|bubbly sparkling water
+spindrift|spindrift sparkling water
+propel|propel water|propel fitness water
+tab|tab cola|tab soda
+surge|surge soda
+# ---- spellings for answers that came from the data
+energy drink|energy drinks|energy|energy can
+diet soft drink|sugar free soda|zero sugar soda|diet pop
+sarsaparilla|sarsi|sassparilla|sasparilla|sars|saspirilla
+malta|malta india|malta goya|malta hatuey|malt soda|maltin polar|pony malta|vitamalt|supermalt|malta guinness|maltina|karamalz
+melon soda|melon cream soda|melon fanta|fanta melon|japanese melon soda
+bandung|rose milk|rose syrup milk
+dandelion and burdock|d and b|dandelion burdock
+julmust|paskmust|must
+cherryade|cherry soda|cherry pop
+cucumber soda|cucumber pop
+crystal pepsi|clear pepsi
+morir soñando|morir sonando
+guaraná jesus|guarana jesus|pink guarana
+ice peak|bingfeng|bing feng
+tarkhuna|tarragon soda|tarhun soda
+spezi|paulaner spezi|cola mix
+mezzo mix|mezzomix
+kickapoo joy juice|kickapoo
+lime cordial|roses lime cordial|lime squash
+teh talua|egg tea
+banta|goli soda bottle|codd bottle soda|paneer soda
+slice|slice soda|mango slice
+
+# ---- plain kinds the list lacked
+Soda|pop|soda pop|soft drink|fizzy drink|fizzy pop|fountain drink|fountain soda|sodapop|soda can|refresco|gaseosa
+Juice|fruit juice|juice box|jugo|juicebox|juice boxes|zumo|suco|fresh juice
+Sports drink|electrolyte drink|isotonic drink|sports drinks
+Fruit punch|punch|tropical punch|party punch|red punch|fruit punch juice|ponche de frutas
+Green tea|sencha|iced green tea|hot green tea|japanese green tea|ryokucha|te verde
+Black tea|english breakfast tea|english breakfast|ceylon tea|assam tea|darjeeling|breakfast tea|irish breakfast tea
+Herbal tea|tisane|herb tea|herbal infusion|infusion
+Iced coffee|ice coffee|iced coffee with milk|dunkin iced coffee|mcdonalds iced coffee|cafe frio
+Ginger beer|jamaican ginger beer|old jamaica ginger beer|spicy ginger beer
+Lemon water|water with lemon|hot lemon water|lemon infused water
+Hot water|warm water|boiled water|bai kai shui|kai shui
+Flavored water|flavoured water|infused water|fruit infused water
+Cucumber water|spa water
+Protein shake|protein drink|muscle milk|premier protein|core power|whey protein shake
+Buttermilk|chaas|chhaas|mattha|moru|karnemelk|maslanka|piima|neer mor
+Squash|cordial|fruit squash|orange squash|diluting juice|dilute juice|robinsons|robinsons squash|miwadi|saft|sirop a l'eau|juice concentrate|lemon squash
+Mocktail|mocktails|fruit mocktail
+Decaf|decaf coffee|decaffeinated coffee
+Instant coffee|nescafe|nescafé|folgers|maxwell house|3 in 1 coffee|coffee mix|maxim coffee mix
+Canned coffee|boss coffee|suntory boss|georgia coffee|ucc coffee|kan kohi
+Broth|bone broth|chicken broth|beef broth|beef tea|cup of broth|sipping broth
+
+# ---- juices
+Mango juice|mango nectar|aam ras drink|jugo de mango
+Guava juice|guava nectar|jugo de guayaba
+Peach juice|peach nectar
+Pear juice|pear nectar
+Apricot nectar|apricot juice
+Cherry juice|tart cherry juice
+Sour cherry juice|vyssinada|visne suyu|morello cherry juice|albaloo sharbat
+Pomegranate juice|anar juice|pom wonderful|pom juice
+Watermelon juice|agua de sandia|watermelon agua fresca|tarbooz juice
+Passion fruit juice|passionfruit juice|maracuya juice|jugo de maracuya|parcha juice|lilikoi juice|jugo de chinola
+Lychee juice|lychee drink|litchi juice
+Papaya juice|jugo de papaya
+Soursop juice|guanabana juice|jugo de guanabana|champola
+Lulo juice|jugo de lulo|naranjilla juice
+Lemon juice|fresh lemon juice
+Tangerine juice|mandarin juice|clementine juice
+Beet juice|beetroot juice
+Celery juice
+Green juice|aojiru|kale juice|pressed juice|cold pressed juice
+Wheatgrass|wheatgrass juice|wheat grass
+Ginger shot|ginger juice shot|wellness shot
+Aloe vera drink|aloe juice|aloe drink|aloe vera juice|okf aloe|alo drink
+Noni juice
+Açaí juice|acai juice
+Birch water|birch sap|birch juice
+Maple water|maple sap
+Calamansi juice|kalamansi juice|calamansi
+Mosambi juice|sweet lime juice|mousambi juice
+Bael juice|bael sharbat|bel juice|wood apple juice|matoom
+Baobab juice|bouye|jus de bouye
+Ginger juice|gnamakoudji|jus de gingembre|tangawizi juice
+Pennywort juice|rau ma|nuoc rau ma
+Longan drink|longan juice|nam lamyai|air mata kucing
+Lingonberry juice|lingon drink|lingondricka
+Apfelschorle|apple spritzer|apple schorle|schorle
+POG|passion orange guava|pog juice
+Clamato|clamato juice
+Cashew juice|suco de caju|cashew apple juice
+Licuado|batido|vitamina|batido de fruta|jugo con leche
+Avocado shake|avocado smoothie|sinh to bo|jus alpukat|avocado juice|avocado milkshake
+Papaya milk|papaya milkshake|batida de lechosa
+Mamey shake|batido de mamey
+Banana milk|binggrae banana milk|banana flavored milk|korean banana milk|banana uyu|leche con platano
+
+# ---- juice and water brands
+Minute Maid|minute maid lemonade|minute maid orange juice|minute maid juice box
+Tropicana|tropicana orange juice|tropicana oj
+Simply|simply lemonade|simply orange|simply juice
+Ocean Spray|cran apple|cran grape|cranapple
+Juicy Juice|juicy juice box
+Hawaiian Punch|hawaiian punch fruit juicy red
+Snapple|snapple peach tea|snapple apple|snaple
+AriZona|arizona iced tea|arizona green tea|arizona tea|arizona|arizona watermelon|arizona mucho mango
+Lipton|lipton tea|lipton iced tea|lipton ice tea|lipton green tea
+Brisk|brisk iced tea|lipton brisk
+Nestea|nestea iced tea
+Pure Leaf|pure leaf tea
+Gold Peak|gold peak tea
+Fuze|fuze tea|fuze iced tea
+Peace Tea
+Honest Tea|honest kids
+Little Hug|hugs|little hug fruit barrels|barrel juice|little hugs
+Kool-Aid Bursts|kool aid bursts
+Mondo|mondo fruit squeezers
+Squeezit|squeeze it
+Ecto Cooler|hi c ecto cooler
+Izze|izze sparkling juice
+Martinelli's|martinellis apple juice|sparkling cider|sparkling apple juice|martinellis sparkling cider
+Odwalla
+Bolthouse Farms|bolthouse
+Jumex|jumex nectar|jumex mango
+Kern's|kerns nectar
+Del Valle|jugos del valle
+Sparkling Ice
+Polar Seltzer|polar seltzer water
+Waterloo|waterloo sparkling water
+AHA|aha sparkling water
+Hint|hint water
+MiO|mio water enhancer
+Cirkul
+Crystal Light|crystal light lemonade
+Country Time
+Liquid I.V.|liquid iv
+Pedialyte
+Electrolit
+BioSteel
+Nuun
+Gerolsteiner
+Borjomi
+
+# ---- sodas: newer cans and the big names the list lacked
+Olipop|olipop soda
+Poppi|poppi soda
+Zevia
+Mexican Coke|mexicoke|glass bottle coke|mexican coca cola
+New Coke|coke ii
+Caffeine-Free Coke|caffeine free coca cola|caffeine free diet coke
+Coca-Cola Starlight|coke starlight
+Coca-Cola Spiced|coke spiced
+Coca-Cola with Coffee|coke with coffee
+Cherry Vanilla Coke|cherry vanilla coca cola
+Cherry Pepsi|pepsi wild cherry|wild cherry pepsi
+Pepsi Blue
+Baja Blast|mountain dew baja blast|mtn dew baja blast|taco bell baja blast
+Code Red|mountain dew code red|mtn dew code red
+Mountain Dew Voltage|voltage
+Pitch Black|mountain dew pitch black
+LiveWire|mountain dew livewire|live wire
+Kickstart|mountain dew kickstart
+Game Fuel|mtn dew game fuel|mountain dew game fuel
+Sprite Cranberry|cranberry sprite|winter spiced cranberry sprite
+Sprite Remix
+Cherry Dr Pepper|dr pepper cherry
+Dr Pepper Cream Soda|dr pepper and cream soda
+Dirty soda|dirty dr pepper
+Dr. Thunder|dr thunder
+RC Cola|royal crown cola|rc
+Mirinda|mirinda orange
+Pineapple soda|pineapple fanta|fanta pineapple
+Black cherry soda|black cherry
+Birch beer|white birch beer
+Cherry limeade|sonic cherry limeade
+Ocean Water|sonic ocean water
+Italian soda|italian cream soda|french soda
+Lime rickey|raspberry lime rickey|cherry lime rickey
+Phosphate|cherry phosphate
+Orange Julius
+Shamrock Shake|mcdonalds shamrock shake
+Grimace Shake
+Del's|dels lemonade|dels frozen lemonade
+Coffee milk|autocrat coffee milk
+Dr. Brown's|dr browns|dr browns cream soda|dr browns black cherry
+Cel-Ray|cel ray|celery soda|dr browns cel ray
+Manhattan Special|espresso soda
+Green River|green river soda
+Bubble Up
+Double Cola
+Grapico
+NuGrape
+Frostie|frostie root beer
+Virgil's|virgils root beer
+Sprecher|sprecher root beer
+Blenheim|blenheim ginger ale
+Canfield's|canfields
+Clearly Canadian
+Josta
+Teem
+
+# ---- energy drinks
+Reign|reign energy
+Ghost|ghost energy
+Alani Nu|alani|alani energy
+C4|c4 energy
+ZOA|zoa energy
+Full Throttle
+Amp|amp energy
+Burn|burn energy
+Relentless
+G Fuel|gfuel
+Starbucks Doubleshot|doubleshot|starbucks double shot|tripleshot
+Krating Daeng|kratingdaeng|thai red bull
+M-150|m150
+Carabao|carabao energy
+Sting|sting energy
+Lipovitan|lipovitan d
+Oronamin C|oronamin
+Vita 500
+V|v energy
+Mother|mother energy
+
+# ---- the coffee bar
+Flat white
+Macchiato|caramel macchiato|latte macchiato|espresso macchiato|iced caramel macchiato|caffe macchiato
+Cortado|cortado coffee|gibraltar coffee
+Café au lait|cafe au lait|milchkaffee|cafe creme
+Café con leche|cafe con leche|cafe com leite|pingado
+Cuban coffee|cafe cubano|cafecito|cortadito
+Turkish coffee|turk kahvesi|greek coffee|bosnian coffee|armenian coffee
+Arabic coffee|qahwa|gahwa|saudi coffee|cardamom coffee
+Café de olla|cafe de olla
+Vietnamese iced coffee|ca phe sua da|vietnamese coffee|ca phe
+Egg coffee|ca phe trung|vietnamese egg coffee
+Salt coffee|ca phe muoi
+Coconut coffee|ca phe cot dua
+Filter coffee|south indian filter coffee|kaapi|madras coffee
+Kopi|kopi o|kopi c|nanyang coffee
+Kopi luwak|civet coffee
+Dalgona coffee|whipped coffee|tiktok coffee
+Bulletproof coffee|butter coffee
+Affogato
+Red eye|red eye coffee|shot in the dark
+Pumpkin spice latte|psl|pumpkin latte|pumpkin spice
+Pink drink|starbucks pink drink
+Refresher|starbucks refresher|strawberry acai refresher|mango dragonfruit refresher|dragon drink|dunkin refresher
+Double-double|double double|tim hortons coffee|tims coffee
+Iced Capp|ice capp|tim hortons iced capp
+London Fog|earl grey latte|london fog latte
+Freddo espresso|freddo cappuccino
+Caffè shakerato|shakerato
+Marocchino
+Bicerin
+Galão|galao
+Cafezinho
+Tinto|tinto colombiano
+Oliang|thai iced coffee|olieng
+Yuenyeung|yuanyang|coffee with tea|kopi cham
+Chicory coffee|new orleans coffee
+Caffè d'orzo|barley coffee|orzo coffee|inka|grain coffee
+Postum
+Cascara|coffee cherry tea|qishr
+Babyccino|steamer|steamed milk
+
+# ---- the tea house
+Earl Grey|earl grey tea|earl gray
+Chamomile tea|camomile tea|chamomile|te de manzanilla
+Peppermint tea|mint tea|fresh mint tea
+Moroccan mint tea|maghrebi mint tea|atay|touareg tea
+Oolong|oolong tea|wulong|tieguanyin|iron goddess tea
+Jasmine tea|jasmine green tea
+White tea
+Pu-erh|puer tea|pu erh
+Longjing|dragon well|dragon well tea
+Rooibos|red bush tea|rooibos tea|redbush
+Hibiscus tea|agua de jamaica|jamaica|bissap|sorrel|zobo|karkade|flor de jamaica|sobolo
+Ginger tea|lemon ginger tea|salabat|saenggang cha|adrak chai
+Lemon tea|iced lemon tea|ice lemon tea|vita lemon tea|tra chanh|cha manao
+Peach tea|peach iced tea|iced peach tea
+Yuja tea|yuzu tea|yuja cha|citron tea|korean citron tea|honey citron tea
+Barley tea|mugicha|boricha|roasted barley tea
+Genmaicha|brown rice tea
+Hojicha|houjicha|roasted green tea
+Sobacha|soba tea|buckwheat tea
+Corn tea|oksusu cha|corn silk tea
+Chrysanthemum tea|chrysanthemum drink|ju hua cha
+Winter melon tea|wintermelon tea|dong gua cha
+Butterfly pea tea|blue tea|anchan tea|butterfly pea flower tea|blue pea tea
+Lemongrass tea|lemongrass drink|fever grass tea
+Pandan drink|pandan juice|pandan tea
+Thai iced tea|thai tea|cha yen|thai milk tea
+Teh tarik|pulled tea
+Teh botol|teh botol sosro
+Hong Kong milk tea|hk milk tea|silk stocking tea
+Royal milk tea|gogo no kocha
+Cheese tea|cheese foam tea|milk cap tea
+Kashmiri chai|noon chai|pink tea|sheer chai
+Kahwa|kashmiri kahwa|kehwa
+Sulaimani|sulaimani chai
+Irani chai
+Turkish tea|çay|cay|rize tea
+Apple tea|elma cayi|turkish apple tea
+Butter tea|po cha|tibetan butter tea|yak butter tea|suutei tsai
+Oi Ocha|itoen green tea|ito en|bottled green tea
+Wang Lao Ji|wanglaoji|liang cha|chinese herbal tea
+Estathé|estathe
+Mate Leão|mate leao|iced mate
+Club-Mate|club mate
+Ginseng tea|insam cha
+Jujube tea|daechu cha
+Omija tea|omija cha|five flavor berry tea
+Sungnyung|scorched rice tea|nurungji tea
+Cerasee tea|bush tea|cerasee
+Emoliente
+
+# ---- hot and milky
+Horlicks
+Complan
+Cola Cao|colacao
+Cacaolat
+Chocomel|cecemel
+Cocio
+Toddy|toddynho
+Nescau
+Cindor|chocolatada
+Chuckie
+Champurrado
+Atole|atol|atole de elote|atol de elote
+Tsokolate|tablea hot chocolate|sikwate
+Submarino
+Chocolate santafereño|chocolate con queso|hot chocolate with cheese
+Api morado|api
+Colada morada
+Morocho
+Salep|sahlep|sahlab
+Golden milk|haldi doodh|turmeric milk|turmeric latte|golden latte
+Badam milk|badam doodh|kesar badam milk
+Anijsmelk|anise milk
+Kinderpunsch
+Bajigur
+Bandrek
+Wedang jahe
+Jamu|kunyit asam|jamu kunyit asam
+Leche merengada
+Ryazhenka
+Amasi|maas
+Fairlife|fairlife milk|fairlife chocolate milk
+Ensure|ensure shake
+Boost|boost shake|boost energy
+PediaSure
+Carnation Breakfast Essentials|carnation instant breakfast
+Up&Go|up and go
+Oak|oak milk|oak chocolate milk
+Big M
+Dare|dare iced coffee
+Farmers Union Iced Coffee|farmers union|fuic
+Steri Stumpie
+Tropika
+Fristi
+Nom yen|thai pink milk|sala milk
+Misugaru|misutgaru|roasted grain drink
+Cashew milk
+Tiger nut milk|horchata de chufa|kunun aya|kunu aya|chufa
+
+# ---- the Americas
+Manzanita Sol
+Peñafiel|penafiel
+Boing!|boing
+Chaparritas
+Yoli
+Joya
+Barrilitos
+Delaware Punch
+Tejate
+Pozol
+Pinolillo|pinol
+Tiste
+Chilate
+Agua de cebada|cebada
+Agua de sapo
+Chicheme
+Chicha de arroz|chicha venezolana|chicha criolla
+Tizana
+Champús|champus
+Lulada
+Coconut lemonade|limonada de coco
+Aguapanela|agua de panela|agua dulce|papelon con limon
+Avena|avena colombiana|oatmeal drink
+Postobón|manzana postobon|postobon
+Colombiana
+Kola Román|kola roman
+Frescolita
+Chinotto|brio chinotto
+Kolashampan
+Fioravanti
+Kola Inglesa
+Kola Escocesa
+Tubaína|tubaina|itubaina
+Dolly|dolly guarana
+H2OH!|h2oh
+Ades
+Cunnington
+Manaos
+Bilz|bilz y pap|pap soda
+Kem|kem pina
+Mote con huesillo
+Mocochinchi
+Horchata lojana
+Mauby|mabi|mavi
+Sea moss|irish moss drink
+Peanut punch
+Kola Champagne|cola champagne|champagne cola|champagne kola
+Coco Rico
+Cola Couronne|couronne
+Country Club|country club merengue
+Tropicola
+Ironbeer
+Materva
+Jupiña|jupina
+Akasan
+Bag juice
+Goombay Punch
+Peardrax
+Chubby|chubby soda
+Pop Shoppe
+Cplus|c plus
+Tahiti Treat
+Spruce beer
+Beep
+
+# ---- Europe
+Fritz-Kola|fritz kola
+Bionade
+Almdudler
+Rivella
+Sinalco
+Vita Cola
+Kofola
+Cockta
+Cedevita
+Traubi|traubisoda
+Kvass|kvas|bread kvass
+Kompot|kompót|uzvar|compote drink
+Mors|cranberry mors
+Buratino
+Oranżada|oranzada
+Kubuś|kubus
+Tymbark
+Frugo
+Gazoz|uludag gazoz
+Şalgam|salgam|turnip juice
+Limonata|san pellegrino limonata
+Aranciata|aranciata rossa|san pellegrino aranciata
+Cedrata|cedrata tassoni
+Trina|trinaranjus
+La Casera|casera
+Sumol
+Compal
+Brisa|brisa maracuja
+Diabolo menthe|diabolo|diabolo grenadine
+Menthe à l'eau|menthe a l'eau|mint syrup water
+Champomy
+Lorina|lorina lemonade
+Breizh Cola
+Cassis soda|hero cassis
+Festis
+Jolly Cola
+Bilberry soup|blabarssoppa|blueberry soup
+Barley water|robinsons barley water|lemon barley water
+Elderflower cordial|elderflower presse|elderflower drink
+Bitter lemon
+Shloer
+J2O
+Appletiser|appletizer|grapetiser
+Fruit Shoot|robinsons fruit shoot
+Um Bongo
+Rubicon|rubicon mango
+Panda Pops
+Kia-Ora|kia ora
+Five Alive
+Innocent|innocent smoothie
+R. White's|r whites lemonade|r whites
+Fentimans|fentimans rose lemonade|fentimans curiosity cola
+Club Orange
+
+# ---- Africa and the Middle East
+Chapman
+Kunu|kunun zaki|kunu zaki
+Fura da nono|fura
+Asaana
+Brukina|burkina drink
+Alvaro
+Stoney|stoney tangawizi
+Krest|krest bitter lemon
+Mazoe|mazoe orange crush
+Maheu|mahewu|mageu|amahewu
+Oros
+Ceres|ceres juice
+Liqui Fruit
+Qamar al-din|amar al din|qamar al deen
+Sobia|sobya
+Erk sous|licorice drink|irqsus
+Carob juice|kharroub|carob drink
+Limonana|mint lemonade|limon nana
+Sekanjabin
+Rani|rani float
+Sun Top|suntop
+Sunquick
+Shani
+Kinza
+Zam Zam Cola|zamzam cola
+
+# ---- South Asia
+Nimbu pani|shikanji|nimbu paani|shikanjvi|limbu sharbat
+Fresh lime soda|sweet lime soda|lime soda|salted lime soda|nimbu soda
+Jaljeera|jal jeera
+Aam panna|aam ka panna|kairi panha
+Thandai
+Falooda|faluda
+Sol kadhi|solkadhi
+Kokum sharbat|kokum juice
+Sattu|sattu sharbat|sattu drink
+Kanji|carrot kanji
+Nannari sarbath|nannari
+Jigarthanda
+Doodh soda
+Jam-e-Shirin|jam e shirin
+Rasna
+Glucon-D|glucon d
+Appy Fizz|appy
+Campa Cola
+Citra
+Bovonto
+
+# ---- East and Southeast Asia, Australia and New Zealand
+Mitsuya Cider|mitsuya
+Kirin Lemon
+Qoo
+Natchan
+Apple Sidra
+Hey Song Sarsaparilla|heysong|hey song
+Mr. Brown Coffee|mr brown coffee
+Jianlibao
+Wahaha AD calcium milk|ad calcium milk|wahaha
+Arctic Ocean|beibingyang
+Genki Forest|yuanqi forest|chi forest
+Nongfu Spring|nongfu
+Suanmeitang|sour plum drink|sour plum juice
+Grass jelly drink|chin chow|cincau
+Sikhye|shikhye|sweet rice drink
+Sujeonggwa|cinnamon punch|korean cinnamon punch
+Bong Bong|bon bon grape juice|haitai bong bong
+Sac Sac|ssac ssac
+Let's Be|lets be coffee
+McCol
+Demisoda
+Coco Palm
+Mogu Mogu
+100 Plus|100plus
+F&N|f and n
+Yeo's|yeos
+Milo Dinosaur|milo dino|milo godzilla
+Cendol|chendol|es cendol|dawet|lot chong
+Sago't gulaman|sago at gulaman|samalamig|gulaman
+Zesto|zest-o
+Royal Tru-Orange|royal tru orange
+Kapeng barako|barako coffee
+Egg soda|soda sua hot ga
+Est Cola|est
+Cottee's|cottees cordial
+Golden Circle
+Lemon lime and bitters|llb
+Just Juice
+Fresh Up
+Raro
+
+[drop]
+# Not a drink: a company, and a description from a dictionary.
+hydrox corporation
+fermented milk product
+# Sprite Zero was filed under Sierra Mist: it goes back to Sprite above.
+sierra mist|sprite zero
+sierra mist|sprite zero sugar
+
+[show]
+smart|Smart (Chinese soda)
+oasis|Oasis (fruit drink)
+duchess|Duchess (pear soda)
+urge|Urge (Norwegian soda)
+jaffa|Jaffa (Finnish orange soda)
+oro|Oro (Peruvian soda)

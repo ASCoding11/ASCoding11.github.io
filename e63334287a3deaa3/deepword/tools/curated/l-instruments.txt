@@ -1,0 +1,676 @@
+list: instruments
+# Curated answers for the list "instruments" (bank file l-instruments.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   311 | Name a musical instrument
+#   330 | Name a musical instrument with strings   (own file: l-instruments@330.txt)
+#   331 | Name an instrument you blow into   (own file: l-instruments@331.txt)
+#   679 | Name a musical instrument that starts with a vowel or B   (own file: l-instruments@679.txt)
+# Then: node tools/curate.js check instruments
+
+[said]
+# What a class says, most said first: the band and orchestra everyone knows, then the music-room box, then the
+# instruments from further afield.
+piano
+guitar
+drums
+--- 3
+violin
+flute
+trumpet
+saxophone
+clarinet
+trombone
+cello
+--- 10
+tuba
+harp
+bass
+ukulele
+recorder
+xylophone
+keyboard
+viola
+electric guitar
+harmonica
+banjo
+accordion
+oboe
+tambourine
+triangle
+french horn
+organ
+maracas
+cymbals
+bassoon
+--- 30
+# Past here an answer scores 70: instruments most people have heard of, but few say first.
+piccolo
+double bass
+mandolin
+bongos
+synthesizer
+sitar
+acoustic guitar
+snare drum
+bass drum
+glockenspiel
+marimba
+bells
+steel drum
+fiddle
+lute
+lyre
+pan flute
+harpsichord
+congas
+gong
+cornet
+bugle
+euphonium
+sousaphone
+timpani
+vibraphone
+castanets
+djembe
+tabla
+kalimba
+chimes
+whistle
+tin whistle
+turntables
+spoons
+washboard
+zither
+dulcimer
+koto
+erhu
+flugelhorn
+melodica
+keytar
+drum machine
+baritone
+english horn
+mellophone
+bass clarinet
+hi hat
+tom tom
+cajon
+slide whistle
+jaw harp
+steel guitar
+concertina
+celesta
+bodhran
+balalaika
+bouzouki
+oud
+shamisen
+pipa
+guzheng
+shakuhachi
+fife
+electric piano
+shaker
+rattle
+tubular bells
+harmonium
+autoharp
+wood block
+sleigh bells
+rainstick
+claves
+guiro
+timbales
+taiko
+boomwhackers
+electric violin
+toy piano
+
+[lure]
+# The "bet nobody says this" instruments that lots of people do say.
+theremin
+didgeridoo
+kazoo
+cowbell
+bagpipes
+ocarina
+vuvuzela
+voice
+
+[gem]
+# Real instruments with a story: the carpenter's tool played with a bow, the spinning glass bowls, the fiddle you
+# crank, the mountain horn as long as a bus, the squealing noodle with a face, the steel flying saucer, the twang
+# you hold in your teeth, and the bowl that sings when you circle its rim.
+musical saw
+glass harmonica
+hurdy gurdy
+alphorn
+otamatone
+handpan
+jaw harp
+singing bowl
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+piano|pianos|grand piano|upright piano|baby grand|baby grand piano|pianoforte piano|acoustic piano|steinway|the piano|paino
+guitar|guitars|six string|gutar|guitare|gitar|the guitar|classical guitar|spanish guitar|nylon string guitar|flamenco guitar|twelve string guitar|12 string guitar|guiter
+drums|drum|drumset|drumkit|the drums|drumms|percussion kit
+violin|violins|violen|voilin|stradivarius|vilion|the violin|violine
+flute|flutes|concert flute|transverse flute|western flute|alto flute|bass flute|flut|the flute
+trumpet|trumpets|trumpit|trumpett|b flat trumpet|the trumpet|piccolo trumpet|pocket trumpet|bass trumpet
+saxophone|saxaphone|saxophones|alto saxophone|alto sax|tenor saxophone|tenor sax|soprano saxophone|soprano sax|baritone saxophone|baritone sax|bari sax|saxafone|saxophon|c melody saxophone
+clarinet|clarinets|clarinette|clarnet|b flat clarinet|e flat clarinet|clarient|alto clarinet
+cello|cellos|violoncello|chello|celo|the cello
+harp|harps|concert harp|pedal harp|celtic harp|lever harp|irish harp|clarsach|folk harp
+bass|electric bass|bass guitars|base guitar|bas guitar|four string bass|fretless bass|five string bass
+ukulele|ukelele|uke|ukalele|ukuleles|ukelale|ukulale|ukelaly|soprano ukulele|tenor ukulele|concert ukulele|baritone ukulele|ukalaylee
+keyboard|keyboards|electronic keyboard|electric keyboard|digital piano|digital keyboard|midi keyboard|casio|casio keyboard|midi controller|workstation keyboard|stage piano
+xylophone|xylaphone|zylophone|xylophones|xilophone|zilophone
+tuba|tubas|bass tuba|contrabass tuba|helicon
+trombone|trombones|tenor trombone|bass trombone|slide trombone|valve trombone|trombon|alto trombone
+harmonica|mouth organ|harmonicas|blues harp|mouth harp|harmonika|french harp|chromatic harmonica
+accordion|accordian|squeezebox|squeeze box|piano accordion|button accordion|accordions|acordion|melodeon|diatonic accordion|button box|bayan|garmon
+banjo|banjos|five string banjo|tenor banjo|bango|bluegrass banjo
+recorder|recorders|descant recorder|soprano recorder|alto recorder|treble recorder|tenor recorder|bass recorder|recoder|block flute|blockflute
+tambourine|tamborine|tambourines|tamborin|tamberine|tambourene|timbrel
+triangle|triangles|the triangle
+oboe|oboes|obo|hautbois|hautboy
+bassoon|bassoons|basoon|basson|fagotto
+french horn|french horns|horn in f|double horn|orchestral horn
+viola|violas|the viola
+double bass|string bass|stand up bass|standup bass|bass fiddle|bass violin|doghouse bass|acoustic bass|bull fiddle|contrabasso
+organ|pipe organ|church organ|organs|the organ|theatre organ|wurlitzer organ|chamber organ|positive organ|portative organ
+synthesizer|synthesiser|synths|moog|moog synthesizer|analog synth|modular synth|modular synthesizer|minimoog|synthesizers
+electric guitar|electric guitars|stratocaster|telecaster|les paul|lead guitar|rhythm guitar|e guitar|fender stratocaster|seven string guitar|double neck guitar
+bagpipes|bagpipe|pipes|highland pipes|great highland bagpipe|scottish bagpipes|bag pipes|bag pipe|scottish pipes|highland bagpipes
+mandolin|mandoline|mandolins|bluegrass mandolin
+sitar|sitars|sitaar
+bongos|bongo|bongo drums|bongo drum|bongoes
+maracas|maraca|rumba shakers|shak shak
+cymbals|cymbal|crash cymbals|clash cymbals|hand cymbals|orchestral cymbals|symbols|symbals|cimbals
+kazoo|kazoos|gazoo
+piccolo|piccolos|piccolo flute|picolo|piccalo
+acoustic guitar|accoustic guitar|steel string guitar|folk guitar|acoustic guitars|dreadnought|acustic guitar
+congas|conga|conga drums|tumba
+snare drum|snare drums|side drum|marching snare|field drum
+bass drum|kick drum|bass drums|kick|marching bass drum|concert bass drum
+timpani|timpany|kettle drums|kettle drum|tympani|kettledrums|timpanis
+glockenspiel|glock|glockenspeil|orchestra bells|concert bells|bell kit
+marimba|marimbas|bass marimba
+vibraphone|vibraphones
+ocarina|ocarinas|okarina|sweet potato
+cornet|cornets
+flugelhorn|flugel horn|flugel|fluegelhorn
+euphonium|euphoniums|euphonium horn|tenor tuba
+sousaphone|sousaphones|marching tuba
+bugle|bugles|bugle horn|military bugle
+harpsichord|harpsicord|harpsichords|harpsicorde
+celesta|celestas|bell piano
+lute|lutes|renaissance lute|baroque lute
+lyre|lyres|lyra|kithara|cithara
+zither|zithers|concert zither|alpine zither
+dulcimer|hammered dulcimer|mountain dulcimer|appalachian dulcimer|hammer dulcimer|lap dulcimer|dulcimers
+koto|kotos
+shamisen|samisen|sanshin
+erhu|er hu
+pipa|chinese lute
+guzheng|gu zheng|zheng|chinese zither
+tabla|tablas|tabla drums
+djembe|djembes|jembe|djembe drum
+didgeridoo|didjeridu|didgeridu|digeridoo|didgeredoo|yidaki|didge|digereedoo
+pan flute|pan pipes|pan pipe|zampona|siku|syrinx|nai|pan pipes flute
+steel drum|steel drums|steel pan|steel pans|pans|steeldrum
+cajon|cajon drum|box drum
+castanets|castanet|castinets
+cowbell|cow bell|cowbells|more cowbell
+washboard|wash board|rubboard|frottoir|scrub board
+jaw harp|mouth harp jaw|jew harp|trump|morsing|guimbarde|dan moi|vargan
+theremin|theramin|thereminvox|etherphone
+melodica|melodicas|blow organ|pianica|melodion|key flute
+spoons|musical spoons|spoon
+gong|gongs|tam tam|chau gong|wind gong|tamtam
+bells|bell|hand bells|hand bell|jingle bell|church bells|church bell|desk bells
+chimes|wind chimes|wind chime|bar chimes|mark tree|chime tree|chime
+fiddle|fiddles|country fiddle|folk fiddle
+keytar|key tar
+turntables|turntable|decks|record decks|dj decks|dj turntables|cdjs
+drum machine|drum machines|beat machine|808|tr 808|rhythm machine
+bodhran|irish drum
+shakuhachi|japanese bamboo flute
+balalaika|balalaikas
+bouzouki|irish bouzouki|greek bouzouki|bouzoukis
+oud|ud|arabic lute
+kalimba|kalimbas|finger piano|thumb harp|sansa|karimba
+tin whistle|pennywhistle|irish whistle|feadog|irish tin whistle|low whistle
+concertina|concertinas|english concertina|anglo concertina
+hurdy gurdy|hurdygurdy|wheel fiddle|vielle a roue|hurdy gurdies|zanfona
+steel guitar|lap steel|lap steel guitar|hawaiian guitar|lap slide guitar
+slide whistle|swanee whistle|piston flute|jazz flute
+whistle|whistles|tin flute
+vuvuzela|vuvuzelas|stadium horn
+# ---- more spellings for answers that came from the data
+english horn|english horns|cor anglais horn
+handpan|hang|hand pan|pantam|hang pan
+glass harmonica|glass armonica|armonica|bowl organ
+harmonium|pump organ|reed organ|indian harmonium|peti|baja
+tubular bells|tubular bell|orchestra chimes
+guiro|guira|scraper|fish scraper
+claves|clave|clave sticks
+rainstick|rain stick|rain maker|rainmaker
+shaker|shakers|egg shaker|egg shakers|shaker egg
+rattle|rattles|baby rattle
+toy piano|toy pianos
+autoharp|auto harp|chord zither
+mellophone|mellophones|marching french horn|marching horn
+bass clarinet|bass clarinets
+contrabassoon|contra bassoon
+fife|fifes
+conch|conch shell|conch horn|shell horn|pu|shankha
+carillon|bell tower|carillon bells|chime bells tower
+clavichord|clavichords
+fortepiano|forte piano
+virginals|virginal
+calliope|steam calliope
+crash cymbal|crash|splash cymbal|china cymbal
+ride cymbal|ride
+floor tom|floor tom tom
+suspended cymbal|suspended cymbals
+goblet drum|doumbek|dumbek|tombak|tonbak|darabukka|derbake|tabla drum arabic|zarb
+frame drum|hand drum|tar drum
+slit drum|log drum|tongue drum wood|teponaztli
+mbira|mbira dzavadzimu|likembe
+duduk|armenian duduk
+viola da gamba|bass viol|viols|treble viol
+theorbo|chitarrone|archlute
+sackbut|sackbutt|sagbut
+crumhorn|krummhorn|krumhorn
+shawm|shawms|schalmei
+kora|kora harp
+angklung|anklung
+cimbalom|cymbalum|tsymbaly|tsimbl
+santoor|santour|hammered santoor
+ondes martenot|ondes|martenot
+stylophone|stylophones
+electronic organ|electric organ|hammond organ|hammond|hammond b3|farfisa|b3 organ|tonewheel organ
+clavinet|clav
+wind controller|ewi|electronic wind instrument controller|midi wind controller
+agogo|agogo bells|a go go bells
+tabor|pipe and tabor
+whip|slap stick|whip crack
+clapper|clappers
+bansuri|bamboo flute|indian flute|bansri
+veena|vina|saraswati veena|rudra veena
+sheng|chinese mouth organ
+nyckelharpa|keyed fiddle|nyckelharpe
+serpent|serpent horn
+charango|charangos
+cuatro|venezuelan cuatro|puerto rican cuatro
+squeezebox answer|harmonia
+# ---- strings: guitars and their cousins
+Resonator guitar|dobro|resophonic guitar|resonator|national guitar|steel bodied guitar
+Bass ukulele|u bass|ubass
+Banjolele|banjo ukulele|banjo uke|banjulele
+Guitalele|guitarlele|kiku
+Baritone guitar
+Harp guitar
+Chapman stick|stick bass|the stick
+Guitarron|guitarron mexicano|mexican bass guitar
+Vihuela|vihuela mexicana
+Requinto|requinto guitar|requinto jarocho
+Tres|tres cubano|cuban tres
+Tiple|tiple colombiano
+Bandurria|bandurrias
+Cavaquinho|cavaco|cavaquino
+Portuguese guitar|guitarra portuguesa|fado guitar
+Bajo sexto|bajo quinto
+Cigar box guitar
+Diddley bow|one string guitar
+Electric sitar|coral sitar
+Mandola|tenor mandola
+Mandocello|mando cello
+Octave mandolin|octave mandola
+Cittern|english guitar
+Gittern
+Bandura|ukrainian bandura
+Domra
+Gusli
+Tamburica|tamburitza|tambura balkan
+Saz|baglama|bağlama|turkish saz|baglama saz
+Tar|persian tar|azerbaijani tar
+Setar|persian setar
+Dutar|dotar|dutor
+Dombra|dombyra|kazakh dombra
+Komuz
+Tanbur|tambur|turkish tanbur
+Buzuq|bozoq
+Rubab|robab|afghan rubab|kabuli rebab
+Sarod|sarode
+Surbahar|bass sitar
+Dilruba|esraj|israj
+Ektara|iktara|gopichand|ektar
+Dotara|dotar bengali
+Tumbi|toombi
+Ngoni|n goni|kamale ngoni|donso ngoni
+Akonting|ekonting
+Krar|kirar
+Begena|begenna
+Masenqo|masinko
+Nyatiti
+Adungu|ennanga
+Oud bass|bass oud
+Ruan|zhongruan|daruan
+Liuqin|liu qin
+Sanxian|san xian
+Yueqin|moon guitar|moon lute
+Biwa|japanese lute
+Dan bau|dan doc huyen|monochord vietnamese
+Dan tranh|dan thap luc
+Dan nguyet|vietnamese moon lute
+Khim|thai dulcimer
+Yangqin|yang qin|chinese dulcimer|chinese hammered dulcimer
+Guqin|gu qin|qin|seven string zither
+Gayageum|kayagum|kayageum
+Geomungo|komungo|hyeongeum
+Qanun|kanun|kanoon|qanoon|ganoun
+Kantele|kannel|finnish zither
+Langeleik|langspil
+Psaltery|bowed psaltery|plucked psaltery|psalterion
+Monochord|sonometer
+Aeolian harp|wind harp
+Washtub bass|gutbucket|tea chest bass|bush bass|tub bass
+Berimbau|berimbao|berimbau de barriga
+Kinnor|davids harp|biblical lyre
+# ---- strings: played with a bow
+Electric cello
+Electric violin|e violin|electric fiddle|silent violin
+Baritone violin|tenor violin|octobass|octobasse
+Hardanger fiddle|hardingfele|hardanger
+Rebec|rebeck
+Vielle|medieval fiddle
+Crwth|crowd|welsh lyre
+Jouhikko|bowed lyre|talharpa
+Gusle|gusla
+Gadulka|gudulka
+Lyra|cretan lyra|pontic lyra|byzantine lyra|kemenche
+Kamancheh|kamancha|kamanche|spike fiddle
+Morin khuur|horsehead fiddle|horse head fiddle|morin huur|matouqin
+Igil|tuvan fiddle
+Haegeum|korean fiddle
+Kokyu|japanese fiddle
+Gaohu|zhonghu|banhu|jinghu
+Baryton|viola di bordone
+Viola d'amore|viola d amore|viola damore
+Pochette|kit violin|pocket fiddle|dancing master's fiddle
+Musical saw|singing saw|saw|bowed saw
+Daxophone
+# ---- strings: with a keyboard
+Electric piano|rhodes|fender rhodes|rhodes piano|wurlitzer|wurlitzer electric piano|electric grand
+Player piano|pianola|self playing piano|reproducing piano
+Spinet|spinet piano
+Prepared piano
+Honky tonk piano|tack piano|saloon piano
+Dulcitone
+# ---- wind: woodwinds
+Baritone|baritone horn|baritone bugle
+Alto horn|tenor horn|e flat horn|althorn|peck horn
+Wagner tuba|wagner horn
+Cimbasso
+Ophicleide|ophecleide
+Post horn|posthorn|coach horn
+Hunting horn|fox horn|french hunting horn|trompe de chasse|hunters horn
+Alphorn|alpine horn|alpenhorn|alp horn|swiss horn
+Shofar|rams horn|ram's horn
+Lur|bronze lur
+Carnyx|celtic war horn
+Kudu horn|animal horn|cow horn|oliphant|horn trumpet
+Dung chen|tibetan horn|dungchen|tibetan long horn
+Didjeribone|slide didgeridoo
+Superbone|valide trombone
+Soprano trombone|slide trumpet
+Jazzophone
+Bass saxophone|contrabass saxophone|sopranino saxophone|sopranino sax
+Contrabass clarinet|contra alto clarinet|contrabass clarinets
+Basset horn|basset clarinet
+Chalumeau
+Oboe d'amore|oboe d amore|oboe damore
+Bass oboe|baritone oboe
+Sarrusophone
+Tarogato|taragot
+Dulcian|curtal
+Rackett|racket|sausage bassoon
+Cornamuse
+Bombarde|breton bombard|talabard
+Suona|chinese oboe|laba
+Hichiriki
+Piri|korean oboe
+Nadaswaram|nagaswaram|nadhaswaram
+Mizmar|mizmar baladi
+Pungi|been|snake charmer flute|snake charmers pipe|bin
+Hulusi|gourd flute|cucurbit flute
+Khaen|khene|kaen|lao mouth organ
+Sho|japanese mouth organ
+Dizi|chinese flute|di zi|chinese bamboo flute
+Xiao|dongxiao|chinese vertical flute
+Ryuteki|dragon flute|nohkan|shinobue|japanese flute
+Daegeum|taegum|korean flute
+Ney|nay|persian ney|turkish ney|reed flute
+Kaval|caval
+Quena|kena|andean flute
+Native American flute|native flute|cedar flute|love flute|indian courting flute
+Irish flute|wooden irish flute|simple system flute
+Fujara|slovak fujara
+Tonette|song flute|flutophone
+Flageolet|french flageolet
+Nose flute|nose whistle|humanatone
+Jug|jug bass|blown jug
+Bottle|blown bottle|bottles|beer bottle flute
+Bullroarer|bull roarer|rhombus|turndun
+Hosaphone|hose trumpet|garden hose trumpet
+Straw oboe|drinking straw oboe
+Party horn|party blower|noisemaker horn
+Air horn|stadium air horn
+Siren whistle|acme siren|siren
+Train whistle|wooden train whistle
+Bird whistle|water whistle|bird call whistle|nightingale whistle
+Duck call|goose call|duck whistle
+Samba whistle|apito
+Boatswain's whistle|bosun whistle|bosuns pipe|boatswain's pipe
+Uilleann pipes|irish pipes|union pipes|uillean pipes|irish bagpipes
+Northumbrian smallpipes|smallpipes|small pipes|border pipes|scottish smallpipes
+Musette|musette de cour|cornemuse|french bagpipe
+Zampogna|italian bagpipe|ciaramella
+Gaida|gajda|balkan bagpipe|bulgarian bagpipe
+Dudelsack|bock|german bagpipe|duda bagpipe|dudy
+Launeddas|sardinian triple pipe
+Aulos|double aulos|greek double pipe|tibia roman
+Hydraulis|water organ|hydraulus
+Sopilka|ukrainian flute
+Txistu|basque flute
+Alboka|basque hornpipe
+Dulzaina|dolcaina
+Tenora|tible
+Galoubet|flabiol
+Mijwiz|mizwiz
+Saxhorn|saxhorns
+Sudrophone
+Vuvuzela horn plastic|kuduzela|lepatata
+Kuhlohorn|flumpet horn
+Melodihorn
+# ---- squeezed and pumped
+Bandoneon|bandoneón|tango accordion
+Chemnitzer concertina|chemnitzer
+Schwyzerorgeli|schwyzerorgeli accordion|swiss accordion|steirische harmonika|styrian accordion
+Trikitixa|basque accordion
+Shruti box drone|electronic tanpura
+Regal|regal organ|bible regal
+Barrel organ|street organ|organ grinder|crank organ|fairground organ|dutch street organ
+Music box|musical box|jewelry box music|music boxes|carillon a musique
+Mellotron|melotron|chamberlin tape keyboard
+Omnichord|suzuki omnichord|q chord
+Otamatone|otomatone
+Kaossilator|kaoss pad
+Sampler|mpc|akai mpc|sample pad|launchpad|drum pad|pad controller
+Vocoder|talk box|talkbox
+Electronic drums|electric drums|electronic drum kit|e drums|electric drum kit|v drums|roland v drums|drum pads
+Laser harp
+Synthesizer guitar|guitar synth|synthaxe
+Seaboard|roli seaboard|continuum fingerboard|haken continuum
+Trautonium|mixtur trautonium
+Electric harp|electro harp
+Tenori on|tenori-on
+Loop station|looper|loop pedal
+# ---- percussion: drums
+Hi-hat|hi hat|hihat|high hat|hi hats|hihats|high hats|sock cymbal
+Tom-tom|tom tom|tom|toms|tomtom|rack tom|tom toms|tenor drum|tenor drums|quads|quad toms|tenors
+Timbales|timbale|pailas
+Taiko|taiko drum|taiko drums|japanese drum|odaiko|wadaiko
+Talking drum|dondo|tama|kalangu|gangan
+Dundun|dun dun|dunun|djun djun|sangban|kenkeni
+Ashiko
+Batá drum|bata drum|bata|bata drums
+Surdo|surdo drum
+Repinique|repique
+Tamborim
+Cuica|cuíca|laughing drum|lion's roar|lions roar
+Caixa|samba snare
+Atabaque
+Bombo|bombo leguero|bombo criollo
+Tambora|tambora dominicana
+Tupan drum|lambeg drum
+Dhol|dhol drum|punjabi dhol
+Dholak|dholki|dholaki
+Mridangam|mridanga|mrudangam
+Kanjira|khanjira|ganjira
+Thavil|tavil
+Damaru|damru|monkey drum|den den daiko
+Nagara drums|nagada drums
+Janggu|janggo|changgo|hourglass drum korean
+Buk|korean barrel drum
+Tsuzumi|kotsuzumi|otsuzumi
+Kendang|kendhang|gendang
+Tifa
+Pahu|hawaiian drum
+Ipu|ipu heke|gourd drum
+Lali|pate|polynesian log drum|toere
+Bodhran drum irish|tipper drum
+Tambourin provencal|tambourin drum
+Riq tambourine|pandereta|pandeireta|buben
+Ocean drum|wave drum|sea drum
+Thunder drum|spring drum|thunder tube
+Steel tongue drum|tongue drum|tank drum|hank drum|hapi drum
+Kettle drum pair|naker drums
+Rototoms|roto toms|rototom
+Octoban|octobans|tube toms
+Marching drum|parade drum|drum corps snare
+Bucket drum|bucket drums|bucket drumming|trash can drums|junk percussion
+Tabla tarang
+Djun bell|kenken bell|gankogui|gankoqui|double bell
+Practice pad|drum practice pad
+# ---- percussion: tuned bars, bells and gongs
+Balafon|bala|balaphone|african xylophone
+Gyil|ghanaian xylophone
+Amadinda|akadinda|embaire
+Timbila|chopi xylophone
+Ranat ek|ranat|thai xylophone
+Gender|gendèr|gender wayang
+Bonang|kenong|kempul|kethuk
+Gong ageng|gong gede|great gong
+Gamelan|gamelan gongs|javanese gamelan|balinese gamelan
+Kulintang|kolintang|kulintangan
+Khong wong|khong wong yai|gong circle
+Lithophone|stone chimes|bianqing|rock gong|stone xylophone
+Crotales|antique cymbals
+Finger cymbals|zills|zils|sagat|manjira|tingsha|tingshas
+Handbells set|hand chimes|handchimes|tone chimes|choir chimes
+Boomwhackers|boomwhacker|boom whackers|tuned percussion tubes
+Orff xylophone|classroom xylophone|orff instruments|bass xylophone|alto xylophone
+Xylorimba|xylomarimba
+Marimbaphone|steel marimba
+Aluphone
+Singing bowl|tibetan singing bowl|himalayan bowl|singing bowls|crystal bowl|crystal singing bowl|standing bell|tibetan bowl|rin gong
+Temple bell small|prayer bell|ghanta|dril bu|tibetan bell
+Sleigh bells|jingle bells|sleighbells|jingles|jingle stick|ankle bells
+Bell tree|pagoda bell tree
+Cowbell tree|almglocken|alpine bells|tuned cowbells
+Church bell peal|change ringing bells|tower bells
+Tuned gongs|nipple gongs|thai gongs
+Wind gong tam|feng gong
+Bianqing stone|qing chime
+Glass harp|musical glasses|wine glasses|singing glasses|water glasses|glass xylophone
+Verrophone
+Cristal baschet|crystal baschet
+Waterphone drum|aquaphone
+Jal tarang bowls|water bowls
+Kalimba box|array mbira
+Marimbula|marímbula|rumba box|bass kalimba
+Music stand bell|desk bell|service bell|call bell
+Triangle beater|chime bar|chime bars|resonator bells|tone bar|tone bars|resonator bars
+Metallophone alto|orff metallophone|bass metallophone|soprano glockenspiel
+Tuning fork|tuning forks
+Anvil|orchestral anvil
+Brake drum|brake drums
+Thunder sheet|thundersheet
+Steel pan bass|tenor pan|double seconds|cello pan
+# ---- percussion: shaken, scraped and struck
+Wood block|woodblock|wood blocks|woodblocks|chinese block|tone block
+Temple blocks|temple block|dragon mouths|muyu|wooden fish|mokugyo
+Jam block|jamblock|plastic block
+Vibraslap|vibra slap|jawbone|quijada
+Flexatone|flex a tone
+Ratchet|rachet|cog rattle|football rattle|gragger|grogger|noisemaker
+Cabasa|afuche|afuche cabasa|cabaca
+Shekere|sekere|axatse|chekere|gourd shaker|beaded gourd
+Caxixi|basket rattle
+Ganza|chocalho|rocar|samba shaker
+Egg maracas|chikitas|rumba eggs
+Rhythm sticks|lummi sticks|clap sticks|clapsticks|bilma|music sticks|sticks
+Sand blocks|sandpaper blocks|sand block
+Finger castanets|krakebs castanets|chácaras|chacaras
+Bones|rhythm bones|rib bones
+Sistrum|sistra|sistrums
+Mark tree chimes|bar chimes tree
+Shell chimes|bamboo chimes|bamboo wind chimes|kokiriko
+Seed pod rattle|seed rattle|juju beans|pod shaker|kenari shaker|ankle rattle|leg rattles|chajchas|goat toes|goat hoof rattle
+Gourd rattle|hosho|calabash rattle|ʻuliʻuli|uliuli
+Turtle shell rattle|deer hoof rattle|native american rattle
+Ghungroo bells answer|salangai
+Cajon snare|bongo cajon|cajon bongos
+Udu drum pot|clay pot drum
+Güiro frog|frog guiro|wooden frog|frog rasp|percussion frog
+Reco reco|reco-reco|raspador
+Washboard tie|zydeco tie
+Spoons wooden|cucharas
+Stomp box|stompbox|foot drum|foot tambourine|stomp board|porch board
+Body percussion|clapping|hand claps|handclaps|hand clap|finger snaps|snapping|hambone|juba|claps
+Tap shoes|taps|clogs
+Beatbox loop|vocal percussion
+Triangle set|triangles set
+Slapstick paddle|clapboard
+Castanet machine|paddle castanets|handle castanets
+Typewriter|orchestral typewriter
+Car horn|taxi horn|bulb horn|bicycle horn|clown horn|klaxon
+Cannon|orchestral cannon
+Wind machine|aeoliphone
+Thunder machine
+Lion roar drum|string drum roar
+Whip crack slapstick|orchestral whip
+Pop gun|popgun|cork gun
+Bird call|cuckoo call|cuckoo whistle|quail call
+Sleigh bell strap
+Glass chimes|glass wind chimes|shell wind chimes|key chimes|pin chimes
+Trash can lid|dustbin lid|pots and pans|pot and pan|saucepan lids|kitchen percussion
+Stones|river stones|stone clappers|ʻiliʻili|iliili
+Shells|coconut shells|coconuts|coconut halves|horse hooves coconuts
+Cup|cups|plastic cup|cup song cup
+Comb and paper|comb kazoo|paper and comb|comb
+Blade of grass|grass whistle|grass blade
+Leaf whistle|gum leaf|leaf
+Rubber band|rubber band guitar|elastic band|rubber bands
+Ruler|twanged ruler
+Balloon|balloon bassoon
+Paper|paper tearing
+Chains|chain rattle
+Hammer|mahler hammer|orchestral hammer
+Voice|vocals|human voice|singing voice|vocal|vocal cords|vocal chords|singing|the voice

@@ -2,29 +2,309 @@ list: ~531
 # Curated answers for the list "~531" (bank file p531.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   531 | Name a food that comes in a can or tin
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~531 prints them).
+# Open-ended: anything really sold in a can, tin or tin-plate drum somewhere in the world, drinks included
+# (the hand-written list already counts soda). No alcohol.
 # Then: node tools/curate.js check ~531
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people say first: the cupboard staples, then fish, fruit, meat and drinks.
+beans
+soup
+tuna
+--- 3
+tomatoes
+corn
+soda
+peaches
+spam
+sardines
+pineapple
+--- 10
+peas
+spaghetti hoops
+fruit salad
+chickpeas
+kidney beans
+corned beef
+coconut milk
+condensed milk
+carrots
+tomato paste
+salmon
+mackerel
+hot dogs
+chili
+meatballs
+ham
+broth
+custard
+energy drink
+cat food
+--- 30
+oil
+enchilada sauce
+chestnut puree
+berries
+apples
+plums
+cream
+black eyed peas
+roast beef
+spaghetti bolognese
+lasagne
+cooking spray
+frosting
+biscuit dough
+baking powder
+popcorn
+toffee
+spices
+jam
+rhubarb
+soy milk
+shortening
+butter
+rice
+kimchi
+tamales
+chow mein
+potato salad
+oats
+curry paste
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+surstromming
+escargot
+bread
+pringles
+whipped cream
+jackfruit
+dolmades
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of.
+cinnamon rolls
+all day breakfast
+abalone
+rasgulla
+mock duck
+oden
+huitlacoche
+tushonka
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+beans|heinz beans|beanz|heinz baked beans|bushs baked beans|bushs beans|tinned beans|canned beans|tin of beans|can of beans|baked bean|bean|branston beans|boston baked beans|barbecue beans|bbq beans|beans in tomato sauce|haricot beans in tomato sauce|curried beans|vegetarian beans|koo baked beans
+soup|canned soup|tinned soup|tin of soup|can of soup|campbells|heinz tomato soup|cream of tomato|campbells tomato soup|chicken noodle|condensed tomato soup|alphabet soup|soups|big soup|cup a soup tin
+tuna|tuna fish|tinned tuna|canned tuna|tin of tuna|can of tuna|tuna in oil|tuna in brine|tuna in water|tuna chunks|tuna steak|tuna flakes|albacore|skipjack|yellowfin|bonito|bonito del norte|ventresca|john west|starkist|bumble bee|chicken of the sea|century tuna|sea chicken|chamchi|dongwon tuna|tuna salad|tuna mayo|tuna and sweetcorn|atun|thon|tonno
+tomatoes|tomato|peeled tomatoes|whole tomatoes|whole peeled tomatoes|crushed tomatoes|san marzano tomatoes|san marzano|stewed tomatoes|fire roasted tomatoes|rotel|pelati|tin of tomatoes|can of tomatoes|cherry tomatoes|polpa|tomato and onion mix|tinned tomato
+corn|creamed corn|cream style corn|cream corn|corn kernels|canned corn|tinned sweetcorn|tinned corn|can of corn|green giant|niblets|whole kernel corn|maize|mexicorn
+soda|coca cola|coke zero|diet coke|pepsi max|diet pepsi|dr pepper|mountain dew|7up|seven up|irn bru|root beer|ginger beer|cream soda|lilt|tango|vimto|rubicon|fizzy pop|fizzy drinks|soft drinks|can of coke|can of pop|can of soda|sodas|drinks|drink|canned drink|soda pop|orange soda|grape soda|lemon lime soda|mirinda|thums up|limca|inca kola|guarana|guarana antarctica|calpis|calpico|milkis|kickapoo|sarsi|sarsaparilla|schweppes|bitter lemon|dandelion and burdock|tizer|olipop|poppi|kombucha|mug root beer|a and w|a and w root beer|barqs|sunkist|crush|fresca|sierra mist|starry|squirt|big red|cheerwine|faygo|rc cola|shasta|tab|mello yello|canada dry|vernors|san pellegrino|limonata|hawaiian punch|fruit punch
+peaches|peach|peach halves|peach slices|sliced peaches|yellow peaches|cling peaches|peaches in syrup|peaches in juice|del monte peaches|melocoton en almibar|hwangdo
+spam|can of spam|tin of spam|spam lite|hormel spam|spiced ham
+sardines|sardine|tinned sardines|canned sardines|sardines in tomato sauce|sardines in oil|sardines in olive oil|sild|brisling|brisling sardines|king oscar|vintage sardines|sardinillas|sardinhas|tinned fish|canned fish|tin fish|fish|conservas|ligo sardines|titus sardines|titus|mega sardines
+pineapple|tinned pineapple|canned pineapple|pineapple slices|crushed pineapple|pineapple tidbits|pineapple in juice|pineapple in syrup|dole pineapple|ananas
+peas|pea|tinned peas|canned peas|petits pois|marrowfat peas|sweet peas|green peas|peas and carrots|le sueur peas|batchelors peas
+spaghetti hoops|hoops|spaghetti rings|heinz hoops|heinz spaghetti|spaghetti in tomato sauce|pasta shapes|alphabet spaghetti|alphabetti|canned spaghetti|spaghetti loops
+fruit salad|fruit cocktail|tinned pears|canned pears|pear halves|pear|mandarin|mandarin segments|tinned mandarins|tinned oranges|oranges|orange segments|satsumas|mikan|cherry|black cherries|apricot|apricot halves|tinned apricots|grapefruit segments|mango slices|mango|canned mango|mango puree|alphonso mango pulp|kesar mango pulp|papaya|tropical fruit|tropical fruit salad|fruit in syrup|fruit in juice|del monte fruit cocktail
+chickpeas|chick peas|chickpea|garbanzos|garbanzo|canned chickpeas|tinned chickpeas|chana|kala chana|chana masala
+kidney beans|red kidney beans|black bean|pinto bean|butter bean|cannellini|white beans|navy beans|haricot beans|great northern beans|lima beans|borlotti beans|flageolet beans|flageolets|adzuki beans|red beans|pink beans|habichuelas|frijoles|frijoles negros|ranch style beans|three bean salad|bean salad|four bean mix|beans in chilli sauce|refried bean|frijoles refritos|mung beans
+corned beef|bully beef|tinned corned beef|canned corned beef|corn beef|tin of corned beef|libbys corned beef|palm corned beef|pisupo|hereford corned beef|princes corned beef|simmenthal|carne in scatola|argentina corned beef
+coconut milk|coconut|cream of coconut|coco lopez|canned coconut milk|tin of coconut milk|lite coconut milk|santan|gata|chaokoh|aroy d
+condensed milk|evap|evap milk|tinned milk|canned milk|milk|carnation|sweet condensed milk|condensed|eagle brand|milkmaid|sgushchenka|leite condensado|leche condensada|leche evaporada|ideal milk|rainbow milk|peak milk|filled milk|lechera|la lechera|tin milk|evaporated goat milk
+tomato paste|tomato concentrate|puree|pizza sauce|marinara|marinara sauce|spaghetti sauce|tomato passata|sugo|double concentrate|tin tomato|tomato frito|tomate frito
+salmon|canned salmon|tinned salmon|sockeye|sockeye salmon|wild salmon|tin of salmon
+mackerel|mackerel fillets|mackerel in tomato sauce|makrell i tomat|anchovy|kipper|kipper snacks|kipper fillets|herrings|herring in tomato sauce|brathering|crabmeat|prawns|baby shrimp|baby clams|minced clams|clam|oyster|mussel|smoked mussels|calamari|squid in ink|pulpo|saba|jack mackerel|pilchard|lucky star pilchards|glenryck|cods liver|smoked sprats|riga sprats|shellfish|seafood|tinned seafood|chipirones|mejillones|geisha mackerel
+hot dogs|hotdogs|tinned hot dogs|canned hot dogs|wieners|canned sausages|tinned sausages|cocktail sausages|bockwurst|wurstchen|sausage|vienna sausage|viennas|knakworst|beanee weenee|beanie weenies|franks and beans|beans and franks|salsichas
+meatballs|meatball|mac and cheese|macaroni|spaghetti and meatballs|meatballs in gravy|meatballs in tomato sauce|mini ravioli|beef ravioli|raviolis|canned ravioli|cannelloni|tortellini|canned pasta|tinned pasta|pasta|albondigas|pulpety|konigsberger klopse|klopse
+chili|chilli con carne|canned chili|tinned chilli|hormel chili|wolf brand chili|stagg chili|dinty moore|beef curry|lamb curry|stewing steak|minced beef|minced beef and onion|steak pie|fray bentos|steak and kidney pudding|meat pie|tinned pie|pie|meat pudding|hotpot|lancashire hotpot|casserole|beef casserole|chicken casserole|chicken stew|lamb stew|chunky steak|braised steak|braised steak and onions|stovies|mince and tatties|lapskaus|labskaus|puritan stew
+ham|canned ham|tinned ham|tinned chicken|chicken breast|chunk chicken|whole chicken|chicken in a can|chicken in white sauce|turkey|canned turkey|pork luncheon meat|ma ling|maling|tulip|pek|treet|klik|kam|chopped ham|ham and pork|pork shoulder|canned meat|tinned meat|meat|camp pie|mortadella|schmalzfleisch|konserwa turystyczna|flakes of ham|flaked ham|flakes of chicken|flaked chicken|leverpostei|leverpastej|la piara|liver pate
+carrots|carrot|tinned carrots|canned carrots|sliced carrots|baby carrots|tinned potatoes|canned potatoes|potato|mushroom|sliced mushrooms|button mushrooms|canned mushrooms|champignons|beets|pickled beets|sliced beetroot|tinned beetroot|sweet potatoes|candied yams|canned yams|sweet potato|canned pumpkin|libbys pumpkin|black olives|olive|green olives|stuffed olives|aceitunas|jalapeno|pickled jalapenos|rajas|green chilies|chipotles|chipotles in adobo|chipotle|pimientos|pimiento|white asparagus|asparagus spears|asparagus tips|artichoke|canned spinach|veg|tinned vegetables|canned vegetables|tinned veg|veggies|mixed veg|macedoine|green lentils|collards|cut green beans|french style green beans|haricots verts|string beans|wax beans|bean sprout|palm hearts|palmito|palmitos|kraut|braised bamboo shoots|zucchini
+custard|tinned custard|canned custard|ambrosia|tin of custard|devon custard|tinned rice pudding|canned rice pudding|ambrosia creamed rice|tapioca|tapioca pudding|macaroni pudding|sago pudding|sago|chocolate pudding|canned pudding|pudding|sticky toffee pudding|chocolate sponge|tinned sponge|steamed pudding|jam sponge|pumpkin pie filling|lemon pie filling|blueberry pie filling|fruit pie filling|canned cranberry sauce|jellied cranberry sauce|cranberry jelly|cranberry|ocean spray|lyles golden syrup|lyles|black treacle|carnation caramel|tinned caramel|manjar|arequipe|cajeta|leche flan|flan|creme caramel|mont blanc|creme dessert|custard powder|birds custard|birds custard powder
+whipped cream|reddi wip|reddi whip|aerosol cream|canned whipped cream|whip cream|cream in a can|spray cheese|cheese in a can
+pringles|pringle|can of pringles|tube of pringles|stax|lays stax|crisps|chips|potato chips|almonds|macadamia nuts|macadamias|pistachios|planters|planters peanuts|can of nuts|salted peanuts|honey roasted peanuts|cashew nuts|loose leaf tea|tea leaves|tea bags|tea tin|tea caddy|earl grey|twinings|ground coffee|coffee beans|illy|cafe bustelo|nescafe|folgers|maxwell house|coffee grounds|espresso|cocoa powder|cocoa tin|hot cocoa|droste cocoa|van houten|bournville cocoa|bournvita|nesquik|chocolate|tin of chocolates|scho ka kola|schokakola|quality street|roses|cadbury roses|danish butter cookies|butter cookies|royal dansk|biscuit tin|tin of biscuits|shortbread tin|walkers shortbread|cookie tin|amaretti|altoids|peppermints|breath mints|pastilles|anis de flavigny|candy|hard candy|boiled sweets|fruit drops|simpkins|baby formula|infant formula|baby milk|powdered milk|nido|klim
+energy drink|energy drinks|redbull|monster energy|rockstar|relentless|celsius|prime energy|lucozade|arizona|arizona iced tea|arizona green tea|lipton ice tea|ice tea|brisk|nestea|peace tea|canned coffee|coffee in a can|cold brew|nitro cold brew|starbucks doubleshot|doubleshot|boss coffee|georgia coffee|ucc coffee|mr brown coffee|apple juice|orange juice|pineapple juice|grapefruit juice|cranberry juice|v8|vegetable juice|clamato|nectar|mango nectar|jumex|fruit juice|seltzer|club soda|la croix|lacroix|perrier|fizzy water|soda water|sparkling lemonade|tonic|coconut juice|basil seed drink|grass jelly drink|birds nest drink|milk tea|royal milk tea|oolong tea|green tea|barley tea|pocari sweat|100 plus|sports drink|isotonic drink|hi c|country time|minute maid
+broth|chicken stock|beef stock|vegetable stock|vegetable broth|bone broth|consomme|beef consomme|canned gravy|poutine gravy|cream of chicken soup|cream of celery|cream soup|condensed soup|new england clam chowder|chowder|corn chowder|lobster bisque|tomato bisque|split pea|chicken and vegetable soup|vegetable beef soup|beef barley|beef barley soup|italian wedding soup|cock a leekie|leek and potato soup|carrot and coriander|broccoli cheddar soup|baxters|progresso|cullen skink|royal game soup|oxtail|artsoppa|erwtensoep|snert|habitant pea soup|habitant|bouillon|bouillon powder|marigold bouillon|stock powder|bisto|gumbo
+enchilada sauce|enchilada|canned salsa|salsa verde|herdez|el pato|nacho cheese sauce|queso|queso dip|chili con queso|bean dip|hot dog chili|coney sauce|tikka masala sauce|korma sauce|sweet and sour sauce|cook in sauce|homepride|simmer sauce|sloppy joe|sloppy joes|adobo sauce
+cat food|tinned cat food|canned cat food|wet cat food|whiskas|felix|fancy feast|friskies|sheba|tinned dog food|canned dog food|pedigree|pedigree chum|chappie|butchers|animal food|pet foods
+jackfruit|young jackfruit|green jackfruit|jackfruit in brine|jackfruit in syrup|tinned ackee|canned ackee|lychees in syrup|canned lychees|tinned lychees|lychees|rambutans|longans|canned longan|sweet red bean|anko|adzuki paste|azuki|quail egg|straw mushroom|fried dace with salted black beans|dace with black beans|guava halves|guava shells|cascos de guayaba|suan cai|chin chow|cincau
+dolmades|dolma|dolmas|dolmadakia|stuffed vine leaf|vine leaves|grape leaves|yaprak sarma|houmous|hommus|baba ghanoush|baba ghanouj|moutabal|ful|foul medames|foul mudammas|broad beans|tahina
+escargot|escargots|snail|truffles|tinned truffles|black truffles|truffle|duck confit|confit de canard|confit|rillettes|pate de foie gras|foie|canned haggis|tinned haggis|tin of caviar|beluga|sturgeon caviar|osetra|red caviar|salmon roe|ikura|gizzards|gesiers
+bread|canned bread|bread in a can|boston brown bread|b and m brown bread|pan no kan|dosenbrot|canned cake|tinned cake|tinned fruit cake|christmas cake|plum pudding|panettone|pandoro|canned cheeseburger|cheeseburger in a can|hamburgers|burgers|tinned burgers|burger in a can|goblin burgers|candwich|sandwich in a can|sandwich|tinned cheese|canned cheese|kraft cheddar|kraft cheese|processed cheese|bega cheese|amul cheese|camembert
+surstromming|fermented herring|swedish fermented herring|stinky fish|surstroming|swedish stinky fish|rotten fish|fermented fish
+chestnut puree|creme de marrons|chestnut cream|chestnut spread|sweetened chestnut puree|canned chestnuts|whole chestnuts|marrons glaces|chestnut|still water|canned water|liquid death|water in a can|emergency water
+oil|vegetable oil|cooking oil|olive oil tin|extra virgin olive oil|sunflower oil|sesame oil|duck fat|goose fat|beef dripping|tallow|vanaspati|dalda|canned ghee|butter ghee|cane syrup|maple syrup can
+# ---- fish and seafood
+Abalone|canned abalone|braised abalone|bao yu|tinned abalone
+Cockles|berberechos|tinned cockles|canned cockles
+Razor clams|navajas|canned razor clams
+Whelks|golbaengi|bai top shell|sea snails|moon snails|canned whelk|whelk
+Eel|eels|smoked eel|unagi|canned eel|jellied eels|baby eels|angulas|gulas|elvers|roasted eel|kabayaki|enguias
+Saury|sanma|kkongchi|pacific saury|mackerel pike|canned saury
+Trout|smoked trout|tinned trout|canned trout
+Cod|canned cod|bacalhau|salt cod|bacalao|cod in olive oil
+Cod roe|pressed cod roe|soft cod roes|herring roe|soft roes|fish roe|tinned cod roe
+Lobster|canned lobster|lobster meat|tinned lobster
+Scallops|zamburinas|canned scallops|hotate|scallop
+Sea urchin|sea urchin roe|erizo|caviar de erizo|canned uni
+Cuttlefish|sepia|canned cuttlefish|cuttlefish in ink
+Milkfish|bangus|canned bangus|spanish style bangus
+Fish balls|fiskeboller|fiskbullar|canned fish balls|fish dumplings|fishballs
+Gefilte fish|canned gefilte fish
+Laverbread|laver bread|tinned laverbread|bara lawr|laver
+Seaweed salad|sea cabbage|morskaya kapusta|canned seaweed|kelp salad
+Paprykarz szczecinski|paprykarz|polish fish spread|fish and rice spread
+Quenelles|quenelles de brochet|pike quenelles|canned quenelles
+# ---- meat and ready meals
+Tushonka|tushenka|russian stewed meat|canned stewed meat|stewed beef
+Stewed pork|stewed pork slices|braised pork|spiced pork cubes|pork cubes|pork mince with bean paste|chinese canned pork|red braised pork
+Corned mutton|tinned mutton|canned mutton|mutton
+Ox tongue|tongue|lunch tongue|canned tongue|pressed tongue|lambs tongues|beef tongue
+Tripe|menudo|callos|canned tripe|pancita|tripes|mondongo|flaki|flaczki|trippa
+Pozole|posole|canned pozole
+Tamales|canned tamales|tamale|tinned tamales
+Roast beef|roast beef in gravy|canned beef|beef in gravy|canned roast beef|beef chunks|roast beef hash|sliced beef in gravy
+Pulled pork|canned pulled pork|barbecue pork|bbq pork|pork barbecue
+Bacon|canned bacon|tinned bacon|bacon grill
+Liver spread|reno liver spread|liver sausage|leberwurst|liverwurst|dosenwurst|meat spread|sandwich spread|chicken spread
+Meat loaf|meatloaf|beef loaf|argentina beef loaf|canned meat loaf
+Sisig|canned sisig|pork sisig
+Adobo|canned adobo|pork adobo|chicken adobo
+Caldereta|kaldereta|mechado|afritada|canned caldereta
+Jangjorim|canned jangjorim|soy braised beef
+Goulash|canned goulash|gulasch|gulaschsuppe|gulyas
+Beef bourguignon|boeuf bourguignon|blanquette de veau|coq au vin|william saurin
+Choucroute|choucroute garnie|canned choucroute
+Lentils and sausage|petit sale|saucisses aux lentilles|lentilles saucisses|lentejas con chorizo|lentejas
+Eintopf|linseneintopf|erbseneintopf|german stew
+Bigos|hunters stew|canned bigos
+Fasolka po bretonsku|breton beans|fasolka
+Fabada|fabada asturiana|canned fabada|fabada litoral
+Feijoada|canned feijoada
+Pilaki|kuru fasulye|barbunya pilaki|turkish beans
+Giant beans|gigantes|gigandes|gigantes plaki|greek giant beans
+Stuffed cabbage|golabki|cabbage rolls|stuffed cabbage rolls|stuffed peppers|stuffed eggplant|imam bayildi
+Brunswick stew|canned brunswick stew|burgoo
+Chicken and dumplings|chicken n dumplings|chicken dumplings
+Chow mein|la choy|chop suey|canned chow mein|chow mein noodles
+All day breakfast|breakfast in a tin|breakfast in a can|full english in a tin|full english|hunger breaks|tinned breakfast
+Spaghetti bolognese|tinned bolognese|bolognese|spag bol
+Lasagne|lasagna|canned lasagna|tinned lasagne
+Dal|daal|dhal|dal makhani|tarka dal|dal tadka|canned dal|rajma|rajma masala
+Sarson ka saag|saag|sarson da saag|palak paneer|canned saag
+Rendang|beef rendang|canned rendang|chicken rendang
+Sambal|sambal ikan bilis|sambal tumis|canned sambal
+Laing|canned laing|taro leaves in coconut milk
+Palusami|canned palusami|taro leaves in coconut cream
+Yakitori|canned yakitori|hotei yakitori|yakitori can
+Oden|canned oden|oden can|oden kan|vending machine oden
+Corn potage|corn pottage|canned corn potage
+Eight treasure congee|ba bao zhou|eight treasure porridge|mixed congee|canned congee|congee|sweet congee|eight treasures|mixed grain porridge
+Mock turtle soup|turtle soup|canned turtle soup
+Chakalaka|koo chakalaka|canned chakalaka
+Samp and beans|samp|umngqusho
+Palm nut cream|palm nut soup|palm cream|palmnut cream|banga|palm nut concentrate|moambe
+Spanish rice|canned rice|mexican rice|canned spanish rice|tinned rice|rice
+Potato salad|german potato salad|canned potato salad
+Pease pudding|pease porridge|tinned pease pudding
+Reindeer|canned reindeer|reindeer meat|reindeer meatballs|joika|joikakaker|elk meat|moose meat
+Rattlesnake|canned rattlesnake|rattlesnake meat
+Crickets|canned crickets|insects|bugs|grasshoppers|canned insects|bamboo worms|canned bugs
+Beondegi|silkworm pupae|canned silkworm|silkworm
+Rations|ration pack|army rations|field rations|c rations|c ration|k rations|compo rations|military rations|canned rations|emergency rations|survival food|emergency food|freeze dried food|mountain house|number 10 can
+Powdered eggs|dried egg|egg powder|powdered egg|dried eggs
+Hardtack|ships biscuit|pilot bread|sailor boy pilot bread|survival biscuits|emergency biscuits|kanpan
+Nut meat|nutmeat|nuttolene|loma linda|big franks|fri chik|vegetarian sausages|veggie sausages|canned veggie meat|worthington|sanitarium nutmeat
+# ---- vegetables, pulses and pickles
+Black eyed peas|black eyed beans|blackeyed peas|hoppin john
+Pigeon peas|gandules|gungo peas|gandules verdes
+Tomatillos|canned tomatillos|tomatillo
+Nopales|nopalitos|cactus|canned cactus
+Huitlacoche|cuitlacoche|corn smut|corn truffle|mexican truffle
+Squash blossoms|flor de calabaza|canned squash blossoms|zucchini flowers
+Salsify|salsifis|schwarzwurzeln
+Succotash|canned succotash
+Turnip greens|mustard greens|canned greens|greens|kale|mixed greens
+Red cabbage|rotkohl|blaukraut|canned red cabbage
+Roasted red peppers|roasted peppers|piquillo peppers|piquillos|fire roasted peppers|pimientos del piquillo
+Ratatouille|canned ratatouille|pisto|caponata
+Squash caviar|kabachkovaya ikra|eggplant caviar|vegetable caviar
+Lotus root|canned lotus root|lotus rootlets
+Lotus seeds|lotus nuts|canned lotus seeds
+Ginkgo nuts|gingko nuts|ginkgo|ginnan
+Mock duck|wheat gluten|vegetarian duck|mock abalone|fried gluten|canned gluten|seitan|braised gluten|mock meat|mock chicken|vegetarian mock duck
+Preserved vegetables|pickled lettuce|zha cai|zhacai|sichuan preserved vegetable|pickled cucumber in soy|taiwanese pickles
+Kimchi|canned kimchi|kimchee
+Perilla leaves|kkaennip|canned perilla|sesame leaves|pickled perilla
+Boiled peanuts|canned boiled peanuts|braised peanuts|cajun boiled peanuts|peanuts in brine
+French fried onions|crispy fried onions|frenchs onions|fried onions|crispy onions
+Potato sticks|pik nik|shoestring potatoes|piknik|canned potato sticks
+# ---- fruit and sweet things
+Berries|strawberries|tinned strawberries|raspberries|tinned raspberries|blackberries|blueberries|canned blueberries|blackcurrants|tinned blackcurrants|summer fruits|loganberries|fruits of the forest|boysenberries
+Apples|apple slices|sliced apples|tinned apple|bramley apple|apple|canned apples|applesauce|apple puree|appelmoes
+Plums|tinned plums|canned plums|plum|victoria plums|red plums|purple plums
+Rhubarb|tinned rhubarb|canned rhubarb
+Gooseberries|tinned gooseberries|gooseberry
+Figs|canned figs|kadota figs|figs in syrup|fig
+Passion fruit|passion fruit pulp|passionfruit|passionfruit pulp|maracuya
+Loquats|loquat|canned loquats
+Hawthorn|canned hawthorn|shanzha|hawthorn in syrup
+Yangmei|bayberries|canned yangmei|waxberries
+Mangosteen|canned mangosteen
+Toddy palm|palm seeds|palm fruit|sugar palm|kaong|attap seeds|attap chee|toddy palm seeds|sea coconut|honey sea coconut
+Nata de coco|coconut gel|coconut jelly
+Aiyu jelly|aiyu|canned aiyu
+Almond jelly|almond tofu|annin tofu|canned almond jelly
+Mitsumame|anmitsu|canned mitsumame
+Oshiruko|shiruko|zenzai|canned oshiruko
+Guava paste|goiabada|pasta de guayaba|goiabada cascao|guayabate
+Quince paste|marmelada|membrillo|dulce de membrillo
+Dulce de batata|sweet potato paste|dulce de camote|doce de batata
+Jam|tinned jam|canned jam|apricot jam|marmalade|strawberry jam|ixl jam|koo jam|mixed fruit jam|tin of jam
+Kaya|kaya jam|coconut jam|srikaya|canned kaya
+Rasgulla|rasgullas|rosogolla|roshogolla|rasagola|tin of rasgulla
+Gulab jamun|gulab jamuns|tinned gulab jamun
+Ras malai|rasmalai|tinned rasmalai
+Halva|halwa|halvah|tahini halva|helva|halawa|tin of halva
+Baklava|tin of baklava|baklava tin|turkish baklava
+Toffee|toffees|tin of toffees|toffee tin|walkers toffee|fudge|caramels
+Sakuma drops|sakuma|sakuma shiki drops|japanese fruit drops
+Liquorice|licorice|amarelli|liquorice pastilles|tin of liquorice
+Popcorn|popcorn tin|tin of popcorn|christmas popcorn|caramel corn|three flavor popcorn
+Chocolate syrup|hersheys syrup|hersheys chocolate syrup
+# ---- dairy, baking and the pantry
+Cream|tinned cream|canned cream|sterilised cream|nestle cream|table cream|thick cream|media crema|puck cream|qishta|ashta|reduced cream
+Butter|tinned butter|canned butter|red feather butter|golden churn
+Feta|feta in brine|tinned feta|white cheese|beyaz peynir|akkawi|brined cheese|domiati|nabulsi cheese
+Cinnamon rolls|pillsbury cinnamon rolls|canned cinnamon rolls|cinnamon buns|cinnamon roll
+Biscuit dough|canned biscuits|pillsbury biscuits|grands biscuits|crescent rolls|crescent dough|pillsbury crescents|croissant dough|pizza dough|canned dough|pillsbury dough|refrigerated dough
+Frosting|canned frosting|icing|betty crocker frosting|can of frosting|tub of frosting
+Shortening|crisco|vegetable shortening
+Cooking spray|pam|oil spray|nonstick spray|spray oil|baking spray
+Baking powder|baking powder tin|royal baking powder|calumet|clabber girl
+Yeast|dried yeast|dry yeast|yeast tin|bakers yeast
+Oats|oatmeal|porridge oats|steel cut oats|mccanns oatmeal|irish oatmeal|quaker oats
+Mustard powder|colmans mustard|mustard|dry mustard|english mustard powder|colmans
+Paprika|pimenton|smoked paprika|la chinata|hungarian paprika
+Curry powder|madras curry powder|bolsts|s and b curry|curry powder tin
+Curry paste|thai curry paste|maesri|red curry paste|green curry paste|massaman paste
+Harissa|harissa paste|canned harissa
+Spices|spice|spice tin|saffron|tin of saffron|old bay|old bay seasoning|seasoning|five spice|allspice|cinnamon|nutmeg|ground ginger|cumin|turmeric|chili powder|chilli powder|cayenne|garam masala|masala|ras el hanout|zaatar|wasabi powder|shichimi|togarashi
+Matcha|matcha powder|matcha tin|green tea powder
+# ---- more drinks
+Soy milk|soya milk|canned soy milk|yeos soy milk|soybean drink
+Nut milk|almond milk|walnut milk|peanut milk|lulu almond milk|six walnuts|canned almond milk
+Herbal tea|wanglaoji|wong lo kat|jia duo bao|liang cha|chrysanthemum tea|winter melon tea|canned herbal tea
+Sikhye|shikhye|rice punch|sujeonggwa|korean rice drink
+Malt drink|malta|malta goya|supermalt|vitamalt|malt beverage|maltina|malta india
+Nurishment|nutrament|canned milkshake|milkshake|meal replacement shake|slimfast|protein shake
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+carrots|Tinned vegetables
+pringles|Pringles (or a tin of nuts, biscuits, tea, coffee)
+bread|Canned bread

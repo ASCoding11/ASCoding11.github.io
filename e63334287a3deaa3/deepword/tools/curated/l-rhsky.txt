@@ -2,29 +2,253 @@ list: rhsky
 # Curated answers for the list "rhsky" (bank file l-rhsky.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   206 | Name a word that rhymes with SKY
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhsky prints them).
 # Then: node tools/curate.js check rhsky
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the short -y, -ie and -igh words, then the common verbs in -y and
+# -ify and the everyday compounds.
+fly
+high
+why
+--- 3
+my
+try
+cry
+pie
+eye
+tie
+buy
+--- 10
+dry
+bye
+by
+fry
+shy
+spy
+lie
+guy
+die
+hi
+i
+sly
+sigh
+thigh
+dye
+rye
+goodbye
+july
+reply
+deny
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+apply
+supply
+rely
+pry
+ply
+nigh
+sty
+wry
+thy
+aye
+lye
+vie
+spry
+pi
+thai
+chai
+nearby
+satisfy
+identify
+magnify
+bowtie
+necktie
+french fry
+apple pie
+defy
+comply
+imply
+standby
+untie
+ally
+wifi
+sci fi
+bye bye
+bullseye
+bad guy
+magpie
+verify
+justify
+notify
+qualify
+classify
+simplify
+occupy
+horrify
+pumpkin pie
+stir fry
+outcry
+hereby
+rabbi
+cacti
+fungi
+jedi
+tie dye
+firefly
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+butterfly
+dragonfly
+lullaby
+multiply
+samurai
+alibi
+terrify
+electrify
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on.
+awry
+bonsai
+passerby
+versailles
+prophesy
+transmogrify
+hippopotami
+damselfly
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+lullaby|lullabye
+july|fourth of july|4th of july
+passerby|passer by
+birdseye|birds eye|bird s eye
+goodbye|good-bye|goodby
+# ---- short rhymes the list missed
+i
+fie
+hie
+stye
+xi
+espy
+# ---- letters said aloud that dictionaries list as words
+diy
+fbi
+gi
+# ---- fi, high, bye, by
+sci fi|scifi
+hi fi|hifi
+lo fi|lofi
+sky high|skyhigh
+junior high
+bye bye|byebye
+drive by|driveby
+layby|lay by
+rockabye|rock a bye
+i spy|ispy
+oh my
+# ---- fly
+horsefly|horse fly
+fruit fly|fruitfly
+mayfly
+greenfly
+blowfly
+tsetse fly|tsetse
+deerfly|deer fly
+hoverfly
+stonefly
+whitefly
+sandfly
+pop fly
+on the fly
+# ---- pie
+apple pie
+pumpkin pie
+cherry pie
+blueberry pie
+pecan pie
+key lime pie
+mud pie
+mince pie
+meat pie
+pork pie
+shepherds pie|shepherd s pie
+cottage pie
+custard pie
+pizza pie
+humble pie
+cutie pie
+sweetie pie
+pie in the sky
+# ---- eye, tie, dye, fry, cry, dry, guy, lie, die
+black eye
+evil eye
+private eye
+eagle eye
+naked eye
+lazy eye
+eye to eye
+black tie
+zip tie|ziptie|cable tie
+twist tie
+hogtie|hog tie
+retie
+tie dye|tiedye
+hair dye
+french fry
+stir fry|stirfry
+small fry
+deep fry
+pan fry
+fish fry
+battle cry
+far cry
+blow dry|blowdry
+drip dry
+air dry
+bone dry
+tumble dry
+freeze dry
+wise guy
+fall guy
+bad guy
+good guy
+tough guy
+white lie
+do or die
+# ---- verbs and plurals
+prophesy
+stupefy
+putrefy
+quasi
+radii
+foci
+syllabi
+hippopotami
+banzai
+# ---- well-known names (the list already has July, Thai and Shanghai)
+Jedi
+Popeye
+Hawkeye
+Gemini
+Dubai
+Mumbai
+Uruguay
+Paraguay
+Sinai
+Versailles
+Eli
+Levi
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers that do not end in the sound of "sky": both Scots words end in "ay".
+gae
+tae
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+july|July
+thai|Thai
+shanghai|Shanghai
