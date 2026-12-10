@@ -232,6 +232,7 @@
     'From behind, the rifle butt kills without a sound.': 'Por la espalda, la culata mata sin hacer ruido.',
     // ---- the story: the Story screen, and the film that opens each mission (story.js, cine.js)
     'Story': 'Historia',
+    'Reset the story': 'Reiniciar la historia', 'Press again to erase all progress': 'Pulsa otra vez para borrar todo el progreso',
     'The story so far': 'La historia hasta ahora',
     'Play this mission from its opening': 'Jugar esta misión desde su apertura',
     'Before': 'Antes',

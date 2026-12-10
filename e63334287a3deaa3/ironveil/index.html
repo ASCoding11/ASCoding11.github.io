@@ -283,8 +283,9 @@ body.touch .t-keys{display:none}
 #c-skip:hover,#c-skip.arm{color:var(--brass-hot)}#c-skip kbd{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}body.touch #c-skip kbd{display:none}
 @media (max-height:460px){#cine{--cb:9vh}#c-cap{padding:5px 12px 6px}#c-cap span{font-size:15px}}
 /* the Story screen: a chapter a mission */
+#b-yreset{margin-left:auto;color:var(--dim)}#b-yreset.arm{color:#fff;background:#8f2f26}#story .t-btns{flex-wrap:wrap}
 #y-list{max-height:min(58vh,520px);overflow-y:auto;margin:10px 0 4px;padding-right:8px;-webkit-overflow-scrolling:touch}
-@media (max-height:460px){#y-list{max-height:calc(100vh - 190px)}}
+@media (max-height:460px){#y-list{max-height:calc(100vh - 190px)}#story .t-btns .btn{padding:0 13px;font-size:13px;letter-spacing:.14em}}
 .ch{border-left:3px solid var(--line);padding:2px 0 4px 14px;margin:0 0 16px}.ch.cur{border-left-color:var(--brass)}.ch.lock{opacity:.45}
 .ch h3{margin:0 0 4px;font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.ch h3 b{color:var(--brass);font-weight:600;margin-right:10px}
 .ch p{margin:0;font-family:var(--f-text);font-weight:500;font-size:17px;line-height:1.45;color:rgba(232,227,214,.82)}
@@ -398,7 +399,7 @@ body.touch .t-keys{display:none}
   <div class="screen card-wrap" id="story"><div class="card wide">
     <h2>The story so far</h2>
     <div id="y-list" data-noi18n></div>
-    <div class="t-btns"><button class="btn go" id="b-ywatch">Play this mission from its opening</button><button class="btn" id="b-yclose">Back</button></div>
+    <div class="t-btns"><button class="btn go" id="b-ywatch">Play this mission from its opening</button><button class="btn" id="b-yclose">Back</button><button class="btn" id="b-yreset">Reset the story</button></div>
   </div></div>
 
   <div class="screen" id="note">
