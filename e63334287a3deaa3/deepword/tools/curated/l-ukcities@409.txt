@@ -88,9 +88,4 @@ knutsford
 # Nothing: no real answer is kept out by the filter.
 
 [drop]
-# Two towns that do not end in any of the four endings but come through on a data spelling (an Old English
-# name ending in "ham", a misspelling ending in "ton"). The list file drops those spellings, but both towns
-# ride in the rank line from the tail files with their spellings until the next full build, so they are
-# dropped here as well.
-rochdale
-folkestone
+# Nothing: the wrong spellings that reached this filter are dropped in the list file.

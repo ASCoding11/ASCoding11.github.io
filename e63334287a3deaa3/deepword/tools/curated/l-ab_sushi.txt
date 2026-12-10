@@ -344,7 +344,6 @@ Peanut avocado|peanut and avocado
 Salad maki|sarada maki|salad
 Himokyu
 Anakyu|anago cucumber
-Cheese salmon|salmon cheese|aburi cheese salmon
 Zuke|zuke maguro|marinated tuna
 Kobujime|kombu cured fish
 Nishin|herring

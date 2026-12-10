@@ -314,13 +314,14 @@ Cassins auklet
 Ancient murrelet
 Crab plover
 Rough winged swallow
+bank swallow|swallow
 Pardalote
 Wheatear
 # ---- tortoises, lizards, snakes and crocodiles
 Monitor lizard|goanna|sand goanna|savannah monitor
 Komodo dragon
 Bearded dragon
-Leopard gecko
+Leopard gecko|gecko
 Desert iguana
 Horned lizard|horned toad|horny toad
 Uromastyx|spiny tailed lizard|mastigure
@@ -340,7 +341,7 @@ Burrowing asp|mole viper|stiletto snake
 Shovel nosed snake
 Hognose snake|hog nosed snake
 Pine snake
-Ball python|royal python
+Ball python|royal python|python
 Woma python|woma
 Coral snake
 Sunbeam snake
@@ -350,7 +351,7 @@ Cobra
 Black mamba
 Sidewinder
 Alligator|american alligator|chinese alligator|gator
-Dwarf crocodile
+Dwarf crocodile|crocodile|nile crocodile
 # ---- frogs and salamanders
 Purple frog|pig nosed frog
 Turtle frog
@@ -359,6 +360,7 @@ Crawfish frog
 Gopher frog
 Siren
 Amphiuma|congo eel
+Newt|eft|red eft
 Texas blind salamander
 Grotto salamander
 # ---- fish
@@ -369,7 +371,7 @@ Lamprey larva|ammocoete
 Loach|weather loach|kuhli loach
 Spiny eel
 Engineer goby|convict blenny
-Pleco|armored catfish|suckermouth catfish|plecostomus
+Pleco|armored catfish|suckermouth catfish|plecostomus|catfish
 Salamanderfish
 # ---- worms
 Ragworm

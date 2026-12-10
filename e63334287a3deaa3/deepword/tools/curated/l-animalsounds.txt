@@ -91,7 +91,6 @@ twitter
 crow
 yip
 rawr
-squeak squeak
 ooh ooh aah aah
 oo oo ah ah
 ee ee
@@ -167,24 +166,24 @@ stampede
 # ---- "-ing" forms, stretched spellings and other languages, for answers the list already has
 moo|mooing|mooo|moooo|muu|mu
 woof|woofing|wuff|boof|bork|borf|guau|guau guau|wan wan|ouaf|wau wau|woof woof woof
-meow|meowing|meows|miau|miaou|nyan|nya|mrow|mrrow|mraow|meeow|meeeow
+meow|meowing|meows|meow meow|miau|miaou|nyan|nya|mrow|mrrow|mraow|meeow|meeeow
 quack|quacking|cuac|cua cua|coin coin
 oink|oinking|oink oink oink
 roar|roaring|roars
 bark|barking|barks
 baa|baaing|baaaa|mee|beee
-neigh|neighing|neighs
-hiss|hissing|hisses
+neigh|neighing|neighs|neigh neigh
+hiss|hissing|hisses|hiss hiss
 tweet|tweeting|pio|pio pio|cui cui
 chirp|chirping|chirps
 growl|growling|growls
 howl|howling|howls
 buzz|buzzing|bzz|bzzz|bzzzz
-squeak|squeaking|squeaks
+squeak|squeaking|squeaks|squeak squeak
 cluck|clucking|cluck cluck
-squawk|squawking
+squawk|squawking|squawk squawk
 honk|honking|honk honk
-croak|croaking|croac
+croak|croaking|croac|croak croak
 squeal|squealing
 snort|snorting
 bleat|bleating
@@ -207,7 +206,7 @@ whistle|whistling
 peep|peeping|peep peep
 hum|humming
 cackle|cackling
-laugh|laughing|laughter|haha|ha ha
+laugh|laughing|laughter|haha|ha ha|hee hee
 scream|screaming
 shriek|shrieking
 wail|wailing
@@ -216,7 +215,7 @@ cry|crying|cries
 rattle|rattling
 ribbit|ribbit ribbit|ribbiting|kero kero
 purr|purring|prr|prrr|purrr
-hoot|hooting|hoot hoot
+hoot|hooting|hoot hoot|hoo hoo hoo
 hoo|hoo hoo|who|who who|whoo|whoo whoo
 cockadoodledoo|kikiriki|quiquiriqui|cocorico|kikeriki
 gobble|gobbling|gobble gobble
@@ -260,10 +259,12 @@ Crow|crowing|crows
 Yip|yip yip|yipping
 Aroo|awoo|arooo|awooo|ahwoo
 Rawr|rar|rawrr
+Glub|glub glub|blub|blub blub|blub blub blub
+ruff|ruff ruff
+arf|arf arf
 Eek|eek eek
 Bawk|bok|bok bok|bawk bawk|buk buk|bock|buck buck|brawk
 Wee wee wee|wee wee
-Squeak squeak
 Chuff|chuffing|prusten
 Wheek|wheeking|wheek wheek
 Gekker|gekkering

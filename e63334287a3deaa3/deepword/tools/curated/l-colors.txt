@@ -1,0 +1,32 @@
+list: colors
+# Curated answers for the list "colors" (bank file l-colors.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   300 | Name a color
+#   301 | Name a shade of blue or green   (filter ^(blue|green|teal|turquoise|navy|cyan|lime|olive|mint|aqua|emerald|jade|sapphire|chartreuse|cerulean|azure|cobalt|royal blue|sky blue|baby blue|neon green|forest green|sea green|steel blue|powder blue|ultramarine|prussian blue|midnight blue|sage|moss|pine|hunter green|kelly green|denim|periwinkle|indigo|slate)$)
+#   681 | Name a colour with a food, flower or gem in its name   (filter lemon|lime|peach|cherry|rose|olive|mint|plum|salmon|coral|gold|silver|ruby|emerald|sapphire|chocolate|coffee|cream|lavender|lilac|violet|orange|apricot|mustard|wine|berry|jade|amber|pearl|ivory|copper|bronze|honey|caramel|cinnamon|melon|mango|banana|apple|pea|sky|sea|forest|sand|snow|rust|brick|smoke|charcoal|slate|steel)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show colors prints them).
+# Then: node tools/curate.js check colors
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

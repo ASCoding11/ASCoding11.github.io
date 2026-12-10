@@ -2,29 +2,116 @@ list: mcufilms
 # Curated answers for the list "mcufilms" (bank file l-mcufilms.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   541 | Name a Marvel Cinematic Universe film
-# One answer per line, in any spelling the list accepts (node tools/curate.js show mcufilms prints them).
+# A closed set, checked December 2026: the 38 Marvel Studios features from Iron Man (2008) to Spider-Man: Brand New
+# Day (July 2026), plus Avengers: Doomsday, which opens on 18 December 2026 (a few days after this was written, so it
+# is let in now). Sony's own Spider-Man spin-offs and the Disney+ specials are not MCU films and are not here.
+# The five Marvel One-Shots are the studio's short films, for the fan who knows them.
 # Then: node tools/curate.js check mcufilms
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the two-part finale and the film that started it.
+avengers endgame
+iron man
+the avengers
+--- 3
+avengers infinity war
+black panther
+spider-man no way home
+guardians of the galaxy
+thor ragnarok
+captain america civil war
+spider-man homecoming
+--- 10
+deadpool and wolverine
+doctor strange
+captain america the first avenger
+thor
+captain america the winter soldier
+spider-man far from home
+avengers age of ultron
+iron man 3
+iron man 2
+ant-man
+captain marvel
+avengers doomsday
+spider-man brand new day
+black panther wakanda forever
+multiverse of madness
+guardians of the galaxy vol 2
+guardians of the galaxy vol 3
+shang-chi
+black widow
+the fantastic four first steps
+--- 30
+# Past here an answer scores 70.
+thor love and thunder
+thunderbolts
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The two "nobody remembers this one" films that everybody remembers.
+the incredible hulk
+thor the dark world
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The quiet ones: the small film between Infinity War and Endgame, the immortals who sat out every earlier battle,
+# the three-hero team-up, Sam Wilson's first film with the shield and the trip to the Quantum Realm.
+ant-man and the wasp
+eternals
+the marvels
+captain america brave new world
+ant-man and the wasp quantumania
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- the newest film
+Avengers: Doomsday|avengers doomsday|doomsday|avengers 5|the avengers doomsday
+# ---- Marvel One-Shots (short films)
+The Consultant|marvel one shot the consultant
+A Funny Thing Happened on the Way to Thor's Hammer|a funny thing happened on the way to thors hammer|funny thing happened on the way to thors hammer
+Item 47|marvel one shot item 47
+Agent Carter|marvel one shot agent carter|agent carter one shot
+All Hail the King|marvel one shot all hail the king
+# ---- more spellings
+iron man|iron man 1|ironman
+iron man 2|ironman 2|iron man two
+iron man 3|ironman 3|iron man three
+the incredible hulk|incredible hulk 2008|hulk
+thor|thor 1
+thor the dark world|thor 2|thor dark world
+thor ragnarok|thor 3|thor ragnorok|ragnorok
+thor love and thunder|thor 4|thor love & thunder
+captain america the first avenger|captain america 1|captain america first avenger
+captain america the winter soldier|captain america 2|captain america winter soldier|winter soldier movie
+captain america civil war|captain america 3|cap civil war
+captain america brave new world|captain america 4|captain america brave new world movie
+the avengers|avengers|avengers 1|marvels the avengers|marvel avengers assemble|avengers 2012
+avengers age of ultron|avengers 2|ultron|avengers ultron|the avengers age of ultron
+avengers infinity war|avengers 3|the avengers infinity war|infinity wars|avengers infinity wars
+avengers endgame|avengers 4|end game|the avengers endgame|avengers end game
+guardians of the galaxy|guardians|gotg|guardians of the galaxy vol 1|guardians of the galaxy 1|guardians 1
+guardians of the galaxy vol 2|gotg 2|guardians of the galaxy volume 2|guardians vol 2|gotg vol 2
+guardians of the galaxy vol 3|gotg 3|guardians of the galaxy volume 3|guardians vol 3|gotg vol 3
+ant-man|ant man 1
+ant-man and the wasp|ant man 2|antman 2|ant man and wasp
+ant-man and the wasp quantumania|ant man 3|antman 3|ant man quantumania|antman quantumania|ant man and the wasp quantumania movie
+doctor strange|doctor strange 1|dr strange 1
+multiverse of madness|dr strange 2|dr strange in the multiverse of madness|dr strange multiverse of madness|doctor strange multiverse of madness
+spider-man homecoming|spiderman homecoming|spider man 1 mcu|spider man home coming
+spider-man far from home|spiderman far from home|spider man far from home movie
+spider-man no way home|spiderman no way home|spider man no way home movie|nwh
+spider-man brand new day|spiderman brand new day|spider man 4|spider man brand new day movie
+black panther|black panther 1
+black panther wakanda forever|black panther 2|wakanda forever movie|black panther wakanda forever movie
+captain marvel|captain marvel 1
+the marvels|marvels|captain marvel 2
+black widow|black widow movie
+shang-chi|shang chi|shang chi and the legend of the 10 rings|shang chi legend of the ten rings|shangchi|legend of the ten rings
+eternals|the eternals
+deadpool and wolverine|deadpool 3|deadpool wolverine|deadpool vs wolverine
+thunderbolts|thunderbolts*|the new avengers|new avengers|thunderbolts the new avengers
+the fantastic four first steps|fantastic four first steps|first steps|fantastic 4|fantastic 4 first steps|the fantastic 4 first steps|fantastic four 2025
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

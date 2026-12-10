@@ -1,22 +1,110 @@
 prompt: 573 | Name a Pokémon that starts with S
-# List "pokemon", filter ^s. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "pokemon", filter ^s. Every species whose English name starts with S is here (135 of them, counted against
+# the full Pokedex), Squawkabilly included. A line must pass the filter as it is written.
+# The data also lets a Pokemon in under its Japanese name when that starts with S (Sirnight for Gardevoir, Sihorn
+# for Rhyhorn): those are real names, left alone, and they pay 70.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# The turtle, the sleeper and the ribbon Eevee, then the starters and the ones from the first games.
+squirtle
+snorlax
+sylveon
+--- 3
+slowpoke
+scyther
+sobble
+scorbunny
+sprigatito
+snivy
+suicune
+--- 10
+sandshrew
+staryu
+starmie
+salamence
+scizor
+swampert
+sceptile
+seel
+slowbro
+shinx
+shaymin
+solgaleo
+steelix
+sableye
+sudowoodo
+slowking
+sandslash
+shellder
+serperior
+samurott
+--- 30
+# Past here an answer scores 70: known to fans, seldom the first S anyone says.
+skeledirge
+snom
+spheal
+skitty
+sharpedo
+swablu
+seviper
+shedinja
+slaking
+staraptor
+starly
+smeargle
+sentret
+skarmory
+sneasel
+scraggy
+salazzle
+silvally
+sirfetch'd
+smoliv
+spearow
+seadra
+seaking
+snubbull
+spoink
+swinub
+snorunt
+shuppet
+shroomish
+seedot
+slakoth
+snover
+stufful
+sandile
+swirlix
+spritzee
+sinistea
+sunflora
+shiftry
+swellow
+stunky
+skuntank
+servine
 
 [lure]
+# The one everybody knows as "the Pokemon nobody knows".
+shuckle
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# The dizzy panda, the flat fish that grins, the flying totem from the desert, the 108 spirits in a stone, the
+# walking Stonehenge, the haunted heap of sand, the tower of living bricks and the purple blob that is all stomach.
+spinda
+stunfisk
+sigilyph
+spiritomb
+stonjourner
+sandygast
+stakataka
+swalot
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Wobbuffet is one of the list's lures, and here it would only come in under its Japanese name (Sonansu): a
+# 30-point lure nobody could reach for. Out of this prompt.
+wobbuffet

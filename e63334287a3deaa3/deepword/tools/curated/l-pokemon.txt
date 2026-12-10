@@ -482,8 +482,9 @@ sigilyph
 
 [add]
 # ---- the one species the data only had as its four colour forms
-# ---- forms folded into their species (each form answer is dropped below)
-Squawkabilly|squawkabilly green plumage|squawkabilly blue plumage|squawkabilly yellow plumage|squawkabilly white plumage
+Squawkabilly|squakabilly
+# ---- forms folded into their species: Mega, regional and Primal forms and the named forms people really say
+# (each form answer is dropped below. The long 'Forme', 'Mask' and 'Plumage' names are dropped without a spelling)
 ampharos|mega ampharos
 charizard|mega charizard y|mega charizard|mega charizard x
 sneasel|hisuian sneasel
@@ -596,9 +597,9 @@ tyranitar|mega tyranitar
 rayquaza|mega rayquaza
 tauros|paldean tauros
 eternatus|eternamax eternatus
-rotom|heat rotom|fan rotom|mow rotom|frost rotom|wash rotom
+rotom|heat rotom|fan rotom|frost rotom|wash rotom
 kyurem|black kyurem|white kyurem
-zygarde|mega zygarde|zygarde complete forme|zygarde 10 forme|zygarde 50 forme
+zygarde|mega zygarde
 zeraora|mega zeraora
 staraptor|mega staraptor
 heatran|mega heatran
@@ -611,30 +612,19 @@ magearna|mega magearna
 scovillain|mega scovillain
 tatsugiri|mega tatsugiri
 glimmora|mega glimmora
-gimmighoul|gimmighoul chest form|gimmighoul roaming form
-ogerpon|ogerpon hearthflame mask|ogerpon cornerstone mask|ogerpon teal mask|ogerpon wellspring mask
-terapagos|terapagos stellar form|terapagos normal form|terapagos terastal form
 hoopa|hoopa unbound|hoopa confined
-shaymin|shaymin sky forme|shaymin land forme
-darmanitan|darmanitan zen mode|galarian darmanitan zen mode
 necrozma|ultra necrozma|dusk mane necrozma|dawn wings necrozma
-giratina|giratina altered forme|giratina origin forme
-deoxys|deoxys attack forme|deoxys defense forme|deoxys speed forme
-calyrex|ice rider calyrex|shadow rider calyrex
+calyrex|ice rider calyrex
 zamazenta|crowned shield zamazenta
 zacian|crowned sword zacian
 ursaluna|bloodmoon ursaluna
-basculin|basculin red striped form|basculin blue striped form|basculin white striped form
-lycanroc|lycanroc midday form|lycanroc midnight form|lycanroc dusk form
-toxtricity|toxtricity low key form|toxtricity amped form
 # ---- other ways people write the awkward names
 farfetch'd|farfetched|far fetched|farfetch d
 sirfetch'd|sirfetched|sir fetched|sirfetch d
-porygon2|porygon 2|porygon two
+porygon2|porygon 2
 porygon-z|porygonz
 mime jr|mime junior
 type null|typenull
-nidoran|nidoran male|nidoran female
 jangmo-o|jangmoo
 hakamo-o|hakamoo
 kommo-o|kommoo

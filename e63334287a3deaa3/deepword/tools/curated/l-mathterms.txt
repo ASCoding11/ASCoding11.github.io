@@ -1,0 +1,917 @@
+list: mathterms
+# Curated answers for the list "mathterms" (bank file l-mathterms.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   273 | Name a math word
+# "A math word" is any word or term that belongs to mathematics: operations, kinds of number, school algebra and
+# geometry, measuring, statistics, then the university subjects. The hand-written list stopped at 115, so the adds
+# below go through maths one area at a time. Units (metres, grams) and bare number names are left out on purpose.
+# Then: node tools/curate.js check mathterms
+
+[said]
+# Most said first: the four operations, then what is on a primary-school wall, then secondary school.
+addition
+multiplication
+subtraction
+--- 3
+division
+fraction
+algebra
+equation
+geometry
+decimal
+percent
+--- 10
+calculus
+number
+pi
+square root
+exponent
+sum
+angle
+equals
+variable
+graph
+area
+average
+integer
+prime number
+perimeter
+volume
+numerator
+denominator
+probability
+function
+--- 30
+# Past here an answer scores 70: words everyone met in class, but few say first.
+product
+quotient
+difference
+remainder
+median
+mode
+range
+statistics
+ratio
+proportion
+radius
+diameter
+circumference
+sine
+cosine
+tangent
+slope
+polynomial
+quadratic
+factor
+multiple
+infinity
+parallel
+perpendicular
+symmetry
+matrix
+vector
+limit
+triangle
+circle
+square
+rectangle
+shape
+formula
+digit
+negative number
+even number
+odd number
+whole number
+zero
+coefficient
+inequality
+absolute value
+axis
+coordinate
+theorem
+proof
+times tables
+long division
+place value
+rounding
+estimate
+order of operations
+x axis
+y axis
+constant
+factorial
+expression
+term
+solve
+solution
+calculation
+mathematics
+arithmetic
+measurement
+number line
+greater than
+less than
+line
+point
+degree
+right angle
+data
+length
+width
+height
+half
+double
+count
+pattern
+problem
+mixed number
+improper fraction
+simplify
+equivalent
+square number
+cube root
+vertex
+diagonal
+surface area
+rotation
+reflection
+translation
+scientific notation
+binary
+sequence
+calculator
+chart
+cube
+sphere
+cylinder
+cone
+pentagon
+hexagon
+polygon
+bar graph
+pie chart
+venn diagram
+real number
+imaginary number
+rational number
+irrational number
+quadratic formula
+positive number
+unit
+fibonacci sequence
+standard deviation
+set
+greatest common factor
+least common multiple
+word problem
+linear equation
+intercept
+origin
+series
+complex number
+natural number
+variance
+scale
+grid
+operation
+distance
+congruent
+similar
+
+[lure]
+# The long school words people reach for when they want to sound clever.
+hypotenuse
+pythagorean theorem
+logarithm
+asymptote
+parabola
+trigonometry
+derivative
+integral
+
+[gem]
+# Real words with a small thrill to them: the two halves of a subtraction, the bar in a fraction, what sits
+# under a root sign, the x-coordinate's proper name, a one with a hundred zeros, and two from further up.
+minuend
+subtrahend
+vinculum
+radicand
+abscissa
+googol
+eigenvalue
+lemma
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+addition|plus|adding|add up|adding up|additon
+subtraction|minus|subtracting|take away|takeaway|subtration|substraction
+multiplication|times|multiplying|timesing|multiplcation|multiplacation|multiplied by
+division|dividing|divided by|divison|devision|share equally
+fraction|fractions|fracton
+decimal|decimals|decimal number|decmal
+percent|per cent|percents|percentages|precent
+equation|equations|equasion
+algebra|algebraic
+geometry|geometric|geometrical
+calculus|calculous|calculis
+angle|angles
+integer|integers|interger
+prime number|primes|prime numbers
+exponent|exponents|index|indices|powers|to the power of|exponentiation
+square root|squareroot|square roots|sqrt|root 2
+variable|variables|varible|unknown
+function|functions
+graph|graphs|graphing
+sum|total|sum total
+numerator|top number
+denominator|bottom number
+average|arithmetic mean|averages
+probability|chance|likelihood|probabilities
+area|areas
+volume|volumes
+pi|3.14|pie
+slope|gradient|rise over run|steepness
+product|products
+difference|differences
+remainder|remainders|remander
+statistics|stats|statistic
+ratio|ratios
+proportion|proportions|proportional|proportionality
+radius|radii|raduis
+hypotenuse|hypotenuse side
+pythagorean theorem|pythagoras theorem|pythagoras' theorem|pythagoras|pythagorus theorem|pythagorean theorum|pythagorean|pythagoras's theorem
+sine|sin
+cosine|cos
+tangent|tan|tangent line
+logarithm|logarithms|logs|logarithmic
+derivative|derivatives|differentiation|differentiate|derive
+integral|integrals|integration|integrate|antiderivative|anti derivative
+limit|limits
+matrix|matrices|matrixes
+vector|vectors
+polynomial|polynomials|polynominal
+quadratic|quadratic equation|quadratics|quadratic function
+factor|factors
+multiple|multiples
+infinity|infinite|infinty
+parallel|parallel lines
+perpendicular|perpendicular lines
+symmetry|symmetrical|symmetric|line of symmetry|lines of symmetry|mirror line|reflection symmetry
+coefficient|coefficients
+constant|constants
+inequality|inequalities|inequation
+absolute value|absolute values
+factorial|factorials
+sequence|sequences|number sequence
+series|infinite series
+zero|nought|naught|nil|0
+negative number|negative|negative numbers|negatives
+real number|real numbers|reals
+imaginary number|imaginary numbers|imaginary|i
+complex number|complex numbers
+rational number|rational numbers|rational
+irrational number|irrational numbers|irrational
+whole number|whole numbers
+natural number|natural numbers|counting number|counting numbers
+even number|even|even numbers|evens
+odd number|odd|odd numbers|odds and evens
+congruent|congruence|congruency|congruent triangles
+similar|similarity|similar triangles|similar shapes
+axis|axes
+coordinate|coordinates|co-ordinates|co ordinates|coordinate pair
+x axis|x-axis|horizontal axis
+y axis|y-axis|vertical axis
+intercept|y intercept|x intercept|y-intercept|x-intercept|intercepts
+theorem|theorems|theorum
+proof|proofs|prove|proving
+axiom|axioms|postulate|postulates
+set|sets|set theory
+subset|subsets|proper subset
+intersection|intersect|intersecting|intersecting lines|point of intersection
+venn diagram|venn diagrams|ven diagram
+bar graph|bar chart|bar graphs|bar charts
+pie chart|pie graph|pie charts|circle graph
+scatter plot|scatter graph|scatterplot|scatter diagram|scattergram|scatter chart
+standard deviation|standard deviations|sigma
+times tables|times table|multiplication table|multiplication tables|timestables|multiplication facts
+long division|bus stop method|short division
+place value|place values
+rounding|round|round up|round down|rounding off|round off
+estimate|estimation|estimating|estimates
+greatest common factor|greatest common divisor|gcd|highest common factor|hcf
+least common multiple|lowest common multiple
+order of operations|bodmas|bidmas|bedmas|bomdas|please excuse my dear aunt sally
+distributive property|distributive|distributive law|distribution property|distributivity
+commutative|commutative property|commutative law|commutativity
+associative|associative property|associative law|associativity
+exponential|exponential function|exponential growth|exponential decay
+modulus|modulus function
+trigonometry|trigonomitry|trigonometric
+# ---- arithmetic and counting
+Number|numbers|numeric|numerical
+Digit|digits
+Numeral|numerals
+Equals|equal|equal sign|equals sign|equal to|equality|equals to
+Count|counting|count up|count on
+Calculation|calculate|calculating|compute|computation|working out
+Mathematics|math|maths|mathematical
+Arithmetic|arithmatic|arithmetics
+Calculator|calculators
+Operation|operations|operator|operators
+Operand|operands
+Addend|addends|summand
+Minuend
+Subtrahend
+Multiplicand
+Multiplier
+Dividend
+Divisor|divisors
+Regrouping|carrying|carry|borrowing|carry the one|renaming
+Number line|numberline|number lines
+Tally|tally marks|tallies|tally chart|tallying
+Skip counting|counting in twos|count by twos
+Double|doubling|doubles|twice
+Half|halving|halves|one half|halve
+Quarter|quarters|one quarter|a fourth
+Third|thirds|one third
+Triple|treble|tripling|thrice
+Whole|the whole
+Dozen|dozens
+Pair|pairs
+Hundred|hundreds
+Thousand|thousands
+Million|millions
+Billion|billions
+Trillion|trillions
+Googol
+Googolplex
+Ones|ones place|units place|units column
+Tens|tens place|tens column
+Positive number|positive|positive numbers|positives
+Number bond|number bonds
+Fact family|fact families
+Mental math|mental maths|mental arithmetic
+Column addition|column method|column subtraction
+Long multiplication|grid method|lattice multiplication|lattice method
+Partitioning|partition
+Array|arrays
+Repeated addition
+Square number|perfect square|squared|square numbers|perfect squares|squaring
+Cube number|perfect cube|cubed|cube numbers|cubing
+Cube root|cube roots|cuberoot
+Root|roots|nth root|radical|radical sign|radicals
+Radicand
+Surd|surds
+Triangular number|triangle number|triangular numbers|triangle numbers
+Composite number|composite|composite numbers
+Prime factorization|prime factorisation|prime factors|factor tree|prime factor|prime decomposition
+Divisible|divisibility|divisibility rule|divisibility rules
+Reciprocal|multiplicative inverse|reciprocals
+Additive inverse|opposite number
+Greater than|more than|bigger than|greater|greater than sign
+Less than|fewer than|smaller than|less than sign
+Approximation|approximate|approximately|approx
+Significant figures|sig figs|significant digits|sig fig|significant figure
+Decimal point|decimal points
+Decimal place|decimal places
+Scientific notation|standard index form|standard form
+Expanded form|expanded notation
+Roman numerals|roman numeral|roman numbers
+Binary|base 2|binary number|binary numbers|base two
+Hexadecimal|hex|base 16
+Octal|base 8
+Base|base ten|base 10|number base
+Ordinal number|ordinal|ordinal numbers|ordinals
+Cardinal number|cardinal|cardinal numbers|cardinality
+Consecutive|consecutive numbers|consecutive integers
+Ascending|ascending order
+Descending|descending order
+Pattern|patterns|number pattern
+Rule|rules
+Unit|units
+Number sentence|number sentences
+Word problem|story problem|word problems|worded problem
+Problem|problem solving|problems|maths problem|math problem
+Solution|answer|solutions
+Solve|solving|solve for x
+Simplify|simplifying|simplest form|simplification|reduce|lowest terms|simplified
+Equivalent|equivalent fractions|equivalence|equivalent fraction
+Mixed number|mixed fraction|mixed numbers|mixed numeral
+Improper fraction|top heavy fraction|improper fractions
+Proper fraction|proper fractions
+Unit fraction|unit fractions
+Common denominator|lowest common denominator|lcd|least common denominator|common denominators
+Vinculum|fraction bar|fraction line
+Recurring decimal|repeating decimal|recurring|repeating decimals
+Terminating decimal
+Percent change|percentage change|percent increase|percent decrease|percentage increase|percentage decrease
+Interest|simple interest|interest rate
+Compound interest
+Discount|discounts
+Profit|profit and loss
+Rate|unit rate|rates
+Scale|scale factor|scale drawing|scaling
+Direct proportion|direct variation|directly proportional
+Inverse proportion|inverse variation|indirect proportion|inversely proportional
+Cross multiplication|cross multiply|cross multiplying
+Numeracy
+Abacus
+Magic square|magic squares
+Parity
+Palindrome|palindromic number|palindromic numbers
+# ---- algebra
+Expression|algebraic expression|expressions
+Term|terms
+Like terms|collecting like terms|combine like terms|combining like terms
+Formula|formulae|formulas
+Substitution|substitute|substituting
+Expand|expanding|expanding brackets|expansion|foil|foil method
+Factoring|factorise|factorize|factorising|factorization|factorisation|factorizing
+Brackets|parentheses|parenthesis|bracket
+Linear equation|linear|linear equations|linear function
+Quadratic formula|quadratic formular
+Completing the square|complete the square
+Discriminant
+Cubic|cubic equation|cubic function|cubics
+Quartic|quartic equation
+Quintic|quintic equation
+Monomial|monomials
+Binomial|binomials
+Trinomial|trinomials
+Degree|degrees
+Leading coefficient
+Simultaneous equations|system of equations|systems of equations|simultaneous equation
+Elimination|elimination method
+Domain
+Codomain
+Input
+Output
+Mapping|map|mapping diagram
+Inverse|inverse function|inverses
+Inverse operation|inverse operations
+Composite function|composition|function composition
+Rationalise|rationalize|rationalizing the denominator|rationalising the denominator
+Arithmetic sequence|arithmetic progression|arithmetic series
+Geometric sequence|geometric progression|geometric series
+Common difference
+Common ratio
+Fibonacci sequence|fibonacci|fibonacci numbers|fibonacci series|fibonnaci
+Recursion|recursive|recurrence relation
+Summation|sigma notation|summation notation
+Binomial theorem|binomial expansion
+Pascal's triangle|pascals triangle|pascal triangle
+Combination|combinations
+Permutation|permutations
+Natural logarithm|ln|natural log
+Euler's number|e|eulers number
+Asymptote|asymptotes|asymtote
+Parabola|parabolas|parabolic
+Hyperbola|hyperbolas
+Ellipse|ellipses
+Conic section|conics|conic sections
+Vertex|vertices|vertexes|corner|corners
+Axis of symmetry
+Turning point|turning points
+Maximum|max|maxima|local maximum
+Minimum|min|minima|local minimum
+Piecewise function|piecewise
+Step function
+Floor function|floor
+Ceiling function|ceiling
+Identity|identities|identity element|identity property
+Interval|interval notation|intervals
+Set notation|set builder notation
+Constant of proportionality
+Independent variable
+Dependent variable
+Parameter|parameters
+Subscript
+Superscript
+Notation
+Symbol|symbols
+Closure|closure property
+Rearrange|rearranging|change the subject|changing the subject
+Evaluate|evaluating
+Synthetic division
+Remainder theorem
+Factor theorem
+Rational root theorem
+Partial fractions|partial fraction
+Conjugate|complex conjugate|conjugates
+Real part
+Imaginary part
+Argand diagram|complex plane|argand plane
+De Moivre's theorem|de moivres theorem|de moivre
+Euler's formula|eulers formula
+Euler's identity|eulers identity
+Fundamental theorem of algebra
+Index laws|laws of indices|exponent rules|laws of exponents|index law
+Difference of two squares|difference of squares
+Proportional reasoning
+# ---- shapes and space
+Shape|shapes|2d shape|3d shape
+Line|lines|straight line
+Point|points
+Line segment|line segments
+Ray|rays
+Plane|planes
+Edge|edges
+Face|faces
+Side|sides
+Triangle|triangles
+Square|squares
+Rectangle|rectangles|oblong
+Circle|circles
+Polygon|polygons
+Quadrilateral|quadrilaterals
+Pentagon|pentagons
+Hexagon|hexagons
+Heptagon|septagon
+Octagon|octagons
+Nonagon
+Decagon
+Dodecagon
+Parallelogram|parallelograms
+Rhombus|rhombi
+Trapezoid|trapezium|trapezoids
+Kite
+Cube|cubes
+Cuboid|rectangular prism|cuboids
+Sphere|spheres
+Cylinder|cylinders
+Cone|cones
+Pyramid|pyramids
+Prism|prisms
+Tetrahedron
+Dodecahedron
+Icosahedron
+Octahedron
+Polyhedron|polyhedra|polyhedrons
+Torus
+Hemisphere
+Oval
+Isosceles triangle|isosceles|isoceles
+Equilateral triangle|equilateral
+Scalene triangle|scalene
+Right triangle|right angled triangle|right angle triangle
+Right angle|right angles
+Acute angle|acute|acute angles
+Obtuse angle|obtuse|obtuse angles
+Reflex angle|reflex
+Straight angle
+Complementary angles|complementary|complementary angle
+Supplementary angles|supplementary|supplementary angle
+Vertical angles|vertically opposite angles|opposite angles
+Adjacent|adjacent angles|adjacent side
+Alternate angles|alternate interior angles|alternate exterior angles
+Corresponding angles|corresponding
+Co-interior angles|same side interior angles|consecutive interior angles|cointerior angles
+Interior angle|interior angles
+Exterior angle|exterior angles
+Transversal
+Bisector|bisect|bisection|angle bisector
+Perpendicular bisector
+Midpoint|mid point|midpoints
+Altitude
+Length|lengths
+Width|breadth
+Height
+Depth
+Centroid
+Orthocenter|orthocentre
+Circumcenter|circumcentre
+Incenter|incentre
+Circumcircle|circumscribed circle
+Incircle|inscribed circle
+Chord|chords
+Arc|arcs|arc length
+Sector|sectors
+Segment|segments
+Secant|sec
+Semicircle|semi circle|half circle
+Quadrant|quadrants
+Concentric|concentric circles
+Diagonal|diagonals
+Apothem
+Tessellation|tiling|tessellate|tesselation|tessellations
+Transformation|transformations
+Translation|translate|translating
+Rotation|rotate|rotating|rotations
+Reflection|reflect|reflecting|reflections
+Dilation|enlargement|enlarge|dilate
+Rotational symmetry|order of rotational symmetry
+Net|nets
+Cross section|cross-section|cross sections
+Surface area|surface areas
+Slant height
+Pythagorean triple|pythagorean triples
+Distance|distance formula
+Locus|loci
+Construction|constructions|compass and straightedge
+Compass|compasses|pair of compasses
+Protractor|protractors
+Ruler|rulers|straightedge
+Set square
+Bearing|bearings
+Angle of elevation|elevation
+Angle of depression
+Dimension|dimensions|2d|3d
+Euclidean geometry|euclidean
+Non-Euclidean geometry|non euclidean geometry|non euclidean
+Collinear|colinear
+Coplanar
+Skew lines
+Horizontal
+Vertical
+Oblique
+Convex
+Concave
+Regular polygon|regular
+Irregular|irregular polygon
+Golden ratio|phi|golden mean|golden section
+Fractal|fractals
+Solid|solid figure|solids
+Unit circle
+Radian|radians
+Tau
+Thales' theorem|thales theorem
+Triangle inequality
+Law of sines|sine rule
+Law of cosines|cosine rule
+SOHCAHTOA|soh cah toa
+Cosecant|csc|cosec
+Cotangent|cot
+Arcsine|inverse sine|arcsin
+Arccosine|arccos|inverse cosine
+Arctangent|arctan|inverse tangent
+Opposite|opposite side
+Amplitude
+Period|periodic|periodic function
+Phase shift
+Hyperbolic function|sinh|cosh|tanh|hyperbolic functions
+Polar coordinates|polar|polar coordinate
+Cartesian plane|cartesian coordinates|coordinate plane|coordinate grid|cartesian|cartesian coordinate system
+Ordered pair|ordered pairs
+Abscissa
+Ordinate
+Grid|grids|square grid
+Plot|plotting
+Line graph|line graphs|line chart
+Line of best fit|trend line|regression line|best fit line
+Normal line|normal
+Euler characteristic
+Angle sum|angle sum of a triangle|angles in a triangle
+Hyperbolic geometry
+Spherical geometry
+Analytic geometry|coordinate geometry
+Projective geometry
+Differential geometry
+# ---- measuring
+Measurement|measure|measuring|measurements|measures
+Capacity
+Metric system|metric|metric units
+Conversion|convert|unit conversion|converting units
+Precision|accuracy
+Error|margin of error|percent error|percentage error
+Upper bound|lower bound|bounds|upper and lower bounds
+Square unit|square units|unit squared
+# ---- data and chance
+Data|data set|dataset|data handling
+Outlier|outliers
+Quartile|quartiles|upper quartile|lower quartile
+Interquartile range|iqr
+Percentile|percentiles
+Box plot|box and whisker plot|boxplot|box and whisker|box and whiskers
+Stem and leaf plot|stem and leaf diagram|stem-and-leaf|stem and leaf
+Frequency|frequency table|frequencies|frequency chart
+Pictogram|pictograph|picture graph
+Dot plot|line plot
+Chart|charts
+Diagram|diagrams
+Correlation|positive correlation|negative correlation
+Regression|linear regression
+Sample|sampling|samples|random sample
+Population
+Survey|surveys|questionnaire
+Census
+Bias|biased
+Random|randomness|random number
+Random variable
+Distribution|probability distribution
+Normal distribution|bell curve|gaussian distribution|gaussian
+Binomial distribution
+Poisson distribution|poisson
+Uniform distribution
+Skewness|skewed|skew
+Kurtosis
+Z score|z-score|standard score
+T test|t-test|students t test
+P value|p-value
+Null hypothesis
+Hypothesis|hypothesis test|hypothesis testing
+Confidence interval|confidence intervals
+Statistical significance|significance|significant
+Chi-squared|chi square|chi-squared test|chi squared
+Expected value|expectation
+Weighted average|weighted mean
+Geometric mean
+Harmonic mean
+Cumulative frequency
+Relative frequency
+Two-way table|contingency table|two way table
+Tree diagram|tree diagrams|probability tree
+Sample space
+Outcome|outcomes
+Event|events
+Independent events|independent|independence
+Dependent events
+Mutually exclusive|mutually exclusive events
+Conditional probability
+Bayes' theorem|bayes theorem|bayes rule|bayes
+Odds
+Experiment|trial|trials
+Law of large numbers
+Central limit theorem
+Monte Carlo method|monte carlo|monte carlo simulation
+Markov chain|markov chains
+Combinatorics
+Pigeonhole principle
+Discrete|discrete data|discrete mathematics|discrete math
+Continuous|continuity|continuous data|continuous function
+Qualitative data|qualitative|categorical data|categorical
+Quantitative data|quantitative|numerical data
+Mean absolute deviation
+Class interval|class width|bin|bins|class intervals
+Mid-range|midrange
+Stochastic|stochastic process
+# ---- calculus and analysis
+Differential|differentials
+Differential equation|differential equations|ode|ordinary differential equation
+Partial derivative|partial derivatives
+Partial differential equation|pde|partial differential equations
+Chain rule
+Product rule
+Quotient rule
+Power rule
+L'Hopital's rule|lhopitals rule|l'hospital's rule|l hopital|lhopital
+Fundamental theorem of calculus
+Mean value theorem
+Intermediate value theorem
+Taylor series|taylor expansion|maclaurin series|taylor polynomial
+Fourier series
+Fourier transform
+Laplace transform
+Convergence|converge|convergent|converges
+Divergence|diverge|divergent
+Riemann sum|riemann sums
+Inflection point|point of inflection|inflexion point
+Critical point|stationary point|critical points
+Concavity|concave up|concave down
+Rate of change|rates of change
+Optimization|optimisation
+Curl
+Jacobian
+Hessian
+Line integral
+Double integral|multiple integral|triple integral
+Infinitesimal|infinitesimals
+Epsilon delta|epsilon-delta
+Monotonic|monotone
+Bounded
+Supremum|least upper bound
+Infimum|greatest lower bound
+Cauchy sequence
+Measure theory
+Real analysis
+Complex analysis
+Analysis|mathematical analysis
+Implicit differentiation
+Integration by parts
+Area under the curve|area under a curve
+Second derivative
+Vector calculus|multivariable calculus
+# ---- matrices and vectors
+Scalar|scalars
+Determinant|determinants
+Eigenvalue|eigenvalues
+Eigenvector|eigenvectors
+Transpose
+Identity matrix
+Inverse matrix|matrix inverse
+Dot product|scalar product|inner product
+Cross product|vector product
+Linear algebra
+Linear transformation|linear map
+Basis
+Span
+Rank
+Null space|kernel
+Vector space|vector spaces
+Orthogonal|orthogonality
+Orthonormal
+Magnitude
+Norm
+Unit vector|unit vectors
+Tensor|tensors
+Row|rows
+Column|columns
+Gaussian elimination|row reduction
+Trace
+Singular matrix|singular
+Linear combination
+Linear independence|linearly independent
+Projection
+# ---- number theory
+Number theory
+Coprime|relatively prime|co-prime
+Modular arithmetic|mod|modulo|clock arithmetic
+Perfect number|perfect numbers
+Twin prime|twin primes
+Mersenne prime|mersenne primes
+Sieve of Eratosthenes|sieve
+Fermat's last theorem|fermats last theorem
+Fermat's little theorem|fermats little theorem
+Goldbach conjecture|goldbach's conjecture|goldbachs conjecture
+Riemann hypothesis
+Collatz conjecture|3n+1|collatz
+Diophantine equation|diophantine equations
+Euclidean algorithm|euclid's algorithm|euclids algorithm
+Fundamental theorem of arithmetic
+Amicable numbers|amicable number
+Transcendental number|transcendental|transcendental numbers
+Algebraic number
+Quaternion|quaternions
+Continued fraction|continued fractions
+Totient|euler's totient function|phi function|totient function
+Prime number theorem
+Conjecture|conjectures
+Number system|number systems
+# ---- sets and logic
+Element|member|elements
+Empty set|null set
+Universal set
+Complement
+Power set
+Cartesian product
+Disjoint|disjoint sets
+Countable|countably infinite
+Uncountable|uncountably infinite
+Aleph null|aleph-null|aleph zero|aleph naught|aleph
+Bijection|bijective|one to one correspondence
+Injection|injective|one to one
+Surjection|surjective|onto
+Relation|relations
+Equivalence relation
+Logic|mathematical logic
+Proposition|statement
+Negation
+Conjunction
+Disjunction
+Implication|implies|if then
+Converse
+Contrapositive
+Biconditional|if and only if|iff
+Truth table|truth tables
+Quantifier|quantifiers
+Boolean algebra|boolean
+Lemma|lemmas
+Corollary|corollaries
+Counterexample|counter example
+Contradiction|proof by contradiction
+Induction|mathematical induction|proof by induction
+Deduction|deductive reasoning
+QED|q.e.d.|quod erat demonstrandum
+Tautology
+Predicate
+# ---- further up
+Graph theory
+Node|nodes
+Tree|trees
+Network|networks
+Algorithm|algorithms
+Topology|topological
+Manifold|manifolds
+Knot theory|knot|knots
+Homeomorphism
+Group|group theory|groups
+Ring|ring theory|rings
+Field|fields
+Abelian group|abelian
+Isomorphism|isomorphic
+Homomorphism
+Symmetry group
+Lattice
+Category theory
+Game theory
+Chaos theory|chaos
+Linear programming
+Hilbert space
+Abstract algebra|modern algebra
+Applied mathematics|applied math|applied maths
+Pure mathematics|pure math|pure maths
+
+[drop]
+
+[show]

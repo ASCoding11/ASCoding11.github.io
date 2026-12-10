@@ -2,39 +2,615 @@ list: trees
 # Curated answers for the list "trees" (bank file l-trees.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   276 | Name a kind of tree
-#   463 | Name a tree that grows fruit or nuts you can eat   (filter ^(apple|cherry|lemon|orange|peach|pear|plum|mango|avocado|coconut palm|date palm|olive|fig|walnut|chestnut|hickory|almond|pecan|hazel|persimmon|pomegranate|quince|crabapple|mulberry|breadfruit|tamarind|cacao|oak|beech)$)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show trees prints them).
+#   463 | Name a tree that grows fruit or nuts you can eat   (a hand-written filter: see l-trees@463.txt)
+# The list already had 2,300 species from the data, so this file ranks the everyday trees, adds the common names
+# the data missed (citrus, tropical fruit and nut trees, timber names, "pine tree" style spellings) and drops junk.
 # Then: node tools/curate.js check trees
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the three everyone knows, then the yard and street trees, then the
+# conifers and the fruit trees.
+oak
+pine
+maple
+--- 3
+palm
+birch
+willow
+apple
+cherry
+redwood
+elm
+--- 10
+cedar
+spruce
+fir
+christmas tree
+evergreen
+weeping willow
+sequoia
+ash
+coconut palm
+cherry blossom
+orange
+aspen
+sycamore
+lemon
+peach
+magnolia
+pear
+walnut
+dogwood
+cypress
+--- 30
+# Past here an answer scores 70: trees most people know, but few say first.
+olive
+eucalyptus
+mango
+fig
+hickory
+chestnut
+beech
+poplar
+cottonwood
+hemlock
+juniper
+plum
+avocado
+mahogany
+acacia
+sugar maple
+giant sequoia
+douglas fir
+mulberry
+pecan
+almond
+red maple
+japanese maple
+date palm
+rubber tree
+teak
+yew
+larch
+holly
+crabapple
+pomegranate
+key lime
+apricot
+grapefruit
+cacao
+hazel
+locust
+linden
+alder
+hawthorn
+buckeye
+horse chestnut
+tulip tree
+sweetgum
+rosewood
+ebony
+balsa
+sandalwood
+persimmon
+red oak
+white oak
+live oak
+blue spruce
+silver birch
+black walnut
+cork oak
+conifer
+fruit tree
+deciduous
+cinnamon
+jacaranda
+tangerine
+papaya
+cashew
+nectarine
+coast redwood
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "nobody will say this" trees that lots of people say.
+baobab
+ginkgo
+bonsai
+joshua tree
+banyan
+bamboo
+mangrove
 
 [gem]
+# Real, findable, and a small joy to think of: the oldest trees, a living fossil, a tree with striped bark, one that
+# bleeds red, one that hangs sausages, the grove that is a single tree, the hedge apple, the tree monkeys cannot climb.
+bristlecone pine
 wollemi pine
 rainbow eucalyptus
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+dragon blood tree
+sausage tree
+quaking aspen
+osage orange
+monkey puzzle
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-apple|apple tree
-European fan palm|mediterranean fan palm|kiko rivera palm
-Lime|lime fruit
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- the everyday names, with the spellings people type
+oak|oaks|oak trees
+pine|pines|pinetree|pine trees|pine tree
+maple|maples|maple trees|maple tree
+palm|palms|palm trees|palmtree|palm tree
+birch|birches
+willow|willows|willow trees|willow tree
+apple|apple trees|appletree|apple tree
+cherry|cherry trees|cherry tree
+elm|elms|elm trees|elm tree
+redwood|redwoods|red wood|redwood tree
+sequoia|sequoias|sequoia trees|sequoia tree
+spruce|spruces|spruce tree
+fir|firs|fir trees|fir tree
+cedar|cedars|cedarwood|ceder|cedar tree
+ash|ashes
+christmas tree|xmas tree|christmas trees
+evergreen|evergreens|ever green|evergreen tree
+weeping willow|weeping willows|weeping willow tree
+aspen|aspens
+cottonwood|cottonwoods|cotton wood|cottonwood tree
+sycamore|sycamores|sycamore tree
+dogwood|dogwoods|dog wood|flowering dogwood|dogwood tree
+magnolia|magnolias|magnolia tree
+poplar|poplars|popular tree|poplar tree
+hickory|hickories
+walnut|walnuts|walnut tree
+chestnut|chestnuts|chestnut tree
+beech|beeches|beach tree|beech tree
+hemlock|hemlocks|hemlock tree
+cypress|cypresses|cyprus tree|cypress tree
+juniper|junipers|juniper tree
+yew|yews|yew tree
+larch|larches|larch tree
+baobab|baobabs|upside down tree|monkey bread tree|baobab tree
+banyan|banyans
+bamboo|bamboos|bamboo tree
+eucalyptus|eucalypt|eucalypts|eucalyptus trees
+acacia|acacias|thorn tree|acacia thorn|acacia tree
+olive|olives
+fig|figs|fig tree
+lemon|lemons|lemon tree
+orange|oranges|sweet orange|orange tree
+peach|peaches
+pear|pears|pear tree
+plum|plums
+mango|mangoes|mangos
+avocado|avocados|avacado|avocado trees|avocado tree
+coconut palm|coconuts|cocoanut|coco palm
+date palm|date|dates|date tree|date palm tree
+joshua tree|joshua trees|yucca palm
+bonsai|bonzai|bonsai trees|bonsai tree
+cherry blossom|cherry blossoms|sakura tree|cherry blossom tree|flowering cherry
+mahogany|mahogany trees|mahogany tree
+teak|teakwood
+ebony|ebony wood|ebony tree
+balsa|balsa wood|balsawood|balsa tree
+cork oak|cork tree|cork|cork oak tree
+sugar maple|rock maple|hard maple|sugar maple tree
+japanese maple|acer palmatum|japanese acer|japanese maple tree
+silver birch|white birch tree|silver birch tree
+douglas fir|douglas firs|doug fir|douglasfir|douglas fir tree
+giant sequoia|giant sequoias|wellingtonia|giant sequoia tree
+bristlecone pine|bristlecone pines|bristle cone pine|bristlecone pine tree
+monkey puzzle|monkey puzzle tree|monkeypuzzle|araucaria
+mulberry|mulberries|mulberry bush|mulberry tree
+linden|lindens|linden tree|tilia
+hawthorn|hawthorne|hawthorns|may tree|thornapple tree|hawthorn tree
+holly|hollies|holly bush|holly tree
+rowan|rowans|rowan tree
+alder|alders|alder tree
+hornbeam|hornbeams|hornbeam tree
+tulip tree|tulip trees
+sweetgum|sweetgum tree|liquidambar|redgum tree
+tupelo|tupelos|tupelo tree
+sassafras|sassafrass|sassafras tree
+catalpa|catalpas|catawba tree|catalpa tree
+locust|locusts
+mesquite|mesquites|honey mesquite|velvet mesquite|mesquite tree
+jacaranda|jacarandas|blue jacaranda|jacaranda tree
+mangrove|mangroves|red mangrove|black mangrove|white mangrove|mangrove tree
+dragon blood tree|dragons blood tree|dragonblood tree|socotra dragon tree|dragon blood
+rubber tree|rubber trees|rubberwood|hevea
+cacao|cocoa|cocoa tree|chocolate tree|cacao tree|cocoa bean tree
+cinnamon|cinnamon tree
+neem|nim|margosa
+tamarind|tamarinds|tamarind tree
+breadfruit|bread fruit|ulu|breadfruit tree
+kapok|ceiba tree
+sandalwood|sandal wood|sandalwood tree
+almond|almonds
+pecan|pecans|pecan trees|pecan tree
+hazel|hazels|hazel tree|hazelnut|hazelnut tree|filbert|hazelnuts|american hazelnut|american hazel|giant filbert|cob nut
+persimmon|persimmons|persimmon tree
+pomegranate|pomegranates|pomegranite|pomegranate tree
+quince|quinces|quince tree
+crabapple|crabapples|crab apples|crabapple tree|crab apple tree
+redbud|redbuds|red bud|redbud tree
+buckeye|buckeyes|buckeye tree
+horse chestnut|horse chestnuts|conker|conkers|horsechestnut
+boxelder|box elders|boxelder tree
+tamarack|tamaracks|hackmatack|tamarack tree
+arborvitae|arbor vitae|thuja|arborvitaes|arborvitae tree
+palo verde|paloverde|blue palo verde|palo verde tree
+ironwood|iron wood|ironwoods|ironwood tree
+ginkgo|ginkgos|ginko tree|gingko tree
+magnolia|southern magnolia tree
+# ---- kinds of tree by what they are
+Conifer|conifers|coniferous|coniferous tree|Conifer tree
+Deciduous|deciduous tree|deciduous trees|broadleaf|broadleaf tree|broad leaved tree
+Fruit tree|fruit trees
+Nut tree|nut trees
+Hardwood|hardwoods|hardwood tree
+Softwood|softwoods|softwood tree
+Shade tree|shade trees
+# ---- fruit and nut trees
+Lime|limes|citrus lime tree|lime fruit|key lime|persian lime|citrus lime|makrut lime|tahiti lime
+Grapefruit|grapefruits|grape fruit|Grapefruit tree
+Tangerine|tangerines|mandarin|mandarin orange|clementine|clementines|satsuma|mandarine|Tangerine tree
+Kumquat|kumquats|cumquat|Kumquat tree
+Pomelo|pummelo|pomelos|shaddock|Pomelo tree
+Citron|etrog|buddhas hand|Citron tree
+Yuzu|Yuzu tree
+Bergamot|bergamot orange|Bergamot tree
+Calamondin|calamansi|kalamansi|Calamondin tree
+Bitter orange|seville orange|sour orange|Bitter orange tree
+Blood orange|navel orange|valencia orange|Blood orange tree
+apricot|apricots
+nectarine|nectarines|nectarine tree
+Papaya|papayas|papaw|Papaya tree
+Guava|guavas|guayaba|Guava tree
+Lychee|litchi|lychees|lichee|lichi|Lychee tree
+Longan|longans|dragon eye|Longan tree
+Rambutan|rambutans|Rambutan tree
+Durian|durians|Durian tree
+Mangosteen|mangosteens|purple mangosteen|Mangosteen tree
+Starfruit|star fruit|carambola|Starfruit tree
+Loquat|loquats|japanese medlar|nispero|Loquat tree
+Medlar|medlars|common medlar|Medlar tree
+Jujube|jujubes|chinese date|red date|ber|Jujube tree
+Cashew|cashews|cashew nut|caju|Cashew tree
+Macadamia|macadamias|macadamia nut|queensland nut|Macadamia tree
+Pistachio|pistachios|pistachio nut
+Brazil nut|brazil nuts|castanha
+Coffee|coffee plant|coffee bean tree|arabica|coffea|Coffee tree
+Tea tree|melaleuca|ti tree
+Nutmeg|nutmeg tree|mace tree
+Clove|cloves|Clove tree
+Allspice|pimento tree|jamaica pepper|Allspice tree
+sweet bay|bay|bay tree|bay leaf|bay leaf tree|sweet bay tree
+Carob|carobs|locust bean|st johns bread|Carob tree
+Soursop|guanabana|graviola|Soursop tree
+Cherimoya|custard apple|chirimoya|Cherimoya tree
+Sugar apple|sweetsop|sitaphal|Sugar apple tree
+Sapodilla|chicle|chico|chikoo|naseberry|Sapodilla tree
+Mamey sapote|mamey|sapote|Mamey sapote tree
+Canistel|egg fruit|eggfruit|Canistel tree
+Lucuma|Lucuma tree
+Jabuticaba|jaboticaba|brazilian grape tree|Jabuticaba tree
+Feijoa|pineapple guava|Feijoa tree
+Tamarillo|tree tomato|Tamarillo tree
+Ackee|akee|Ackee tree
+Kola nut|kola|cola nut|cola tree|Kola nut tree
+Shea|shea tree|shea butter tree|karite
+Argan|argan tree
+Candlenut|kukui|kukui nut|candle nut|Candlenut tree
+Butternut|white walnut|butternut tree
+Heartnut|Heartnut tree
+Bael|bael fruit|bel|wood apple|stone apple|Bael tree
+Amla|indian gooseberry|amalaki|Amla tree
+Jamun|java plum|jambolan|malabar plum|jambul|Jamun tree
+Rose apple|water apple|wax apple|malay apple|mountain apple|Rose apple tree
+Mahua|mahua tree|mahwa
+Langsat|lanzones|duku|Langsat tree
+Santol|cotton fruit|Santol tree
+Breadnut|maya nut|ramon|Breadnut tree
+Noni|indian mulberry|noni fruit|Noni tree
+Star apple|caimito|Star apple tree
+Ice cream bean|inga|Ice cream bean tree
+Elder|elderberry|elderberries|elder tree|elderberry tree|black elder
+blackthorn|sloe tree|sloe bush|blackthorn tree
+Juneberry|saskatoon|shadbush|shadblow|amelanchier|Juneberry tree
+Cornelian cherry|cornel|Cornelian cherry tree
+mayhaw|Mayhaw tree
+Soapberry|soapnut|soap nut|reetha|soapberry tree
+Curry tree|curry leaf|curry leaf tree|kadi patta
+Moringa|drumstick tree|horseradish tree|miracle tree|Moringa tree
+Pinyon pine|pinyon|pinon|pinon pine|pine nut tree|pinyon pine tree
+Monkey orange|Monkey orange tree
+Marula|marula tree
+Kakadu plum|gubinge|Kakadu plum tree
+Quandong|native peach|Quandong tree
+Finger lime|Finger lime tree
+Bunya|bunya nut|Bunya tree
+Sea grape|seagrape|Sea grape tree
+Cocoplum|Cocoplum tree
+Barbados cherry|acerola|Barbados cherry tree
+Surinam cherry|pitanga|Surinam cherry tree
+Tonka bean|cumaru|tonka|Tonka bean tree
+Pili nut|pili|Pili nut tree
+# ---- palms
+royal palm|Royal palm tree
+fan palm|Fan palm tree
+sago palm|sago|Sago palm tree
+oil palm|african oil palm tree|Oil palm tree
+betel palm|areca nut|betel nut|Betel palm tree
+Traveller's palm|travelers palm|travellers tree|ravenala|Traveller's palm tree
+Chinese windmill palm|Windmill palm tree
+Canary palm|canary date palm|pineapple palm|Canary palm tree
+queen palm|Queen palm tree
+Bismarck palm|Bismarck palm tree
+Foxtail Palm|Foxtail palm tree
+Bottle palm|Bottle palm tree
+Cabbage Palmetto|sabal|Sabal palm tree
+Talipot palm|Talipot palm tree
+Cashapona|Walking palm tree
+Babassu|Babassu tree
+Buriti|Buriti tree
+South American jelly palm|pindo palm|Jelly palm tree
+# ---- North America
+Water oak|Pin oak tree
+Red Oak|Scarlet oak tree
+Blackjack oak|Blackjack oak tree
+Laurel Oak|Shingle oak tree
+Schneck's oak|Shumard oak tree
+Texas red oak|Nuttall oak tree
+Oregon white oak|garry oak tree|oregon white oak tree
+Scrub Oak|scrub oak tree|Gambel oak tree
+Pedunculate Oak|european oak|English oak tree
+Gray birch|Yellow birch tree
+black birch|Sweet birch tree
+goosefoot maple|Striped maple tree
+moose maple|Mountain maple tree
+red elm|Slippery elm tree
+Hackberry|Sugarberry tree
+Pacific dogwood|Pacific dogwood tree
+Kousa dogwood|japanese dogwood|chinese dogwood|Kousa dogwood tree
+White Cypress|Atlantic white cedar tree
+Lawson's Cypress|Port Orford cedar tree
+Alaska cedar|yellow cedar|alaska yellow cedar|Alaska cedar tree
+Alpine Fir|Subalpine fir tree
+christmas tree|Noble fir tree
+Pacific madrone|madrona|arbutus|Madrone tree
+pepperwood|California bay|california laurel|oregon myrtle|bay laurel tree|California bay tree
+Gumbo limbo|tourist tree|Gumbo limbo tree
+Manchineel|machineel|beach apple|manzanilla de la muerte|death apple|Manchineel tree
+Buttonwood|Buttonwood tree
+Poisonwood|Poisonwood tree
+Franklin tree|franklinia
+Silverbell|Silverbell tree
+Fringe tree|fringetree|old mans beard tree
+Staghorn sumac|sumac|sumach|stag horn sumac|Staghorn sumac tree
+Devil's walking stick|hercules club|Devil's walking stick tree
+Prickly ash|toothache tree|Prickly ash tree
+Hoptree|wafer ash
+Wax myrtle|bayberry tree|southern wax myrtle|Wax myrtle tree
+Cassina|Yaupon tree
+Sweet Magnolia|Sweetbay magnolia tree
+Loblolly bay|Loblolly bay tree
+Cascara|cascara buckthorn|Cascara tree
+Russian olive|oleaster|Russian olive tree
+Autumn olive|Autumn olive tree
+Buckthorn|common buckthorn|Buckthorn tree
+Chinese tallow|tallow tree|popcorn tree|Chinese tallow tree
+Bradford pear|Callery pear tree
+pink siris tree|persian silk tree|albizia julibrissin|mimosa silk tree
+Silver Wattle|mimosa tree|silver wattle tree
+Crape myrtle|crepe myrtle|crapemyrtle|crepe myrtle tree|lagerstroemia|Crape myrtle tree
+Katsura|katsura tree
+Stewartia|Stewartia tree
+Japanese snowbell|snowbell|Japanese snowbell tree
+Zelkova|Zelkova tree
+princess tree|Paulownia|kiri
+Texas ebony|Texas ebony tree
+Texas mountain laurel|mescal bean|Texas mountain laurel tree
+Huisache|sweet acacia tree|Huisache tree
+Anacua|Anacua tree
+Retama|jerusalem thorn|Retama tree
+Elephant tree
+Boojum|boojum tree|cirio
+ironwood|olneya
+Screwbean mesquite|Screwbean mesquite tree
+One-leaved Nut Pine|Singleleaf pinyon tree
+Digger pine|Digger pine tree
+Tanoak|Tanbark oak tree
+California redbud|Western redbud tree
+Blue elderberry|Blue elderberry tree
+Oregon crab apple|Pacific crabapple tree
+Sitka alder|Sitka alder tree
+mountain alder|Mountain alder tree
+balm-of-Gilead|Balm of Gilead tree
+Black cottonwood|Black cottonwood tree
+plains cottonwood|Plains cottonwood tree
+linden|American basswood tree
+Cucumber Magnolia|cucumbertree
+Wild plum|Wild plum tree
+Goat Willow|sallow|goat willow tree
+golden willow|White willow tree
+Lombardy poplar|Lombardy poplar tree
+Copper beech|purple beech|Copper beech tree
+Weeping birch|Weeping birch tree
+Weeping cherry|Weeping cherry tree
+Weeping beech|Weeping beech tree
+Spindle|spindle tree
+Box|boxwood|box tree|common box
+Alder buckthorn|Alder buckthorn tree
+Common Laburnum|laburnum|golden chain|common laburnum tree
+Italian cypress|pencil cypress|Italian cypress tree
+Umbrella pine|parasol pine|Umbrella pine tree
+Corsican pine|Corsican pine tree
+Austrian Pine|Austrian pine tree
+Mugo pine|mountain pine tree|dwarf mountain pine|Mugo pine tree
+Arolla Pine|Swiss stone pine tree
+Sugi|Cryptomeria|Cryptomeria tree
+Dove tree|handkerchief tree|ghost tree|davidia
+Tung tree|tung|tung oil tree
+Lacquer tree|chinese lacquer tree|urushi
+Parasol tree|chinese parasol tree|wutong|phoenix tree
+Star anise|star anise tree
+Agarwood|oud|aloeswood|eaglewood|agar tree|Agarwood tree
+Indian Mahogany|toon|red cedar toon|Indian mahogany tree
+Chinese toon|chinese mahogany|Chinese toon tree
+Chinese scholar tree|pagoda tree
+Chinese plum|plum blossom|mume|Ume tree
+Japanese zelkova|Keyaki tree
+# ---- tropics and the southern half of the world
+Bodhi tree|pipal|peepul|bo|Peepal tree
+Golden shower tree|golden shower|amaltas|indian laburnum|cassia fistula|purging cassia
+Ashoka|ashoka tree|asoka
+Kadamba|kadam|burflower tree|Kadamba tree
+Arjuna|arjun tree|arjun|Arjuna tree
+Palash|flame of the forest|dhak|butea|Palash tree
+Semal|silk cotton tree|red silk cotton tree|bombax|cotton tree|Semal tree
+Gulmohar|flamboyant tree|delonix|Gulmohar tree
+Shisham|sheesham|sissoo|indian rosewood tree|Shisham tree
+Babul|babool|kikar|gum arabic tree|Babul tree
+Khejri|shami|Khejri tree
+Orchid tree|bauhinia|kachnar|hong kong orchid tree|camel foot tree
+Cannonball tree|cannon ball tree
+Rain tree|monkeypod|monkey pod|saman|samanea
+Indian almond|tropical almond|badam tree|Sea almond tree
+Casuarina|she oak|sheoak|whistling pine|beefwood|Casuarina tree
+Screw pine|pandanus|pandan|hala|Screw pine tree
+Sea hibiscus|hau|beach hibiscus|Sea hibiscus tree
+Milo|portia tree|Milo tree
+Kou|Kou tree
+'ohi'a|Ohia tree
+Camphor laurel|camphor|camphor laurel tree
+Ylang-ylang|cananga|Ylang ylang tree
+Plumeria|frangipani tree|Plumeria tree
+Illawarra flame tree
+Bottle tree|kurrajong|queensland bottle tree
+Banksia|Banksia tree
+Bottlebrush|bottle brush|callistemon|Bottlebrush tree
+Lilly pilly|lillypilly|Lilly pilly tree
+Norfolk Island Araucaria|Norfolk Island pine tree
+Colonial Pine|Hoop pine tree
+Huon pine|Huon pine tree
+ghost gum|Ghost gum tree
+river redgum|red gum tree|river red gum tree
+Tasmanian oak|Mountain ash eucalyptus|australian mountain ash|Mountain ash eucalyptus tree
+Stringybark|Stringybark tree
+Coolibah|coolabah tree|Coolibah tree
+Mallee|Mallee tree
+Silky oak|grevillea|grevillea robusta|Silky oak tree
+Manuka|manuka tree|kahikatoa
+Kowhai|Kowhai tree
+Rata|Rata tree
+Cabbage tree|ti kouka|cordyline
+Kahikatea|white pine nz|Kahikatea tree
+Matai|Matai tree
+Miro|Miro tree
+Puriri|Puriri tree
+Tawa|Tawa tree
+Karaka|Karaka tree
+roble beech|nothofagus|roble beech tree
+Lenga|lenga beech|Lenga tree
+Antarctic beech|nire|Antarctic beech tree
+Alerce|fitzroya|Alerce tree
+Candelabra Tree|Parana pine tree
+Quebracho|Quebracho tree
+Lapacho|ipe|pau d arco|tabebuia|trumpet tree ipe|handroanthus|Lapacho tree
+Brazilwood|pernambuco|pau brasil|brazil wood|Brazilwood tree
+Purpleheart|purple heart|amaranth wood|Purpleheart tree
+Jatoba|brazilian cherry|Jatoba tree
+Cocobolo|Cocobolo tree
+Bubinga|Bubinga tree
+Padauk|padouk|narra|Padauk tree
+Iroko|african teak|Iroko tree
+Obeche|Obeche tree
+Okoume|gaboon|Okoume tree
+Afrormosia|Afrormosia tree
+Merbau|Merbau tree
+Ramin|Ramin tree
+Kempas|Kempas tree
+Guanacaste|elephant ear tree|Guanacaste tree
+Sandbox tree|hura|dynamite tree|monkey no climb
+Calabash tree|calabash
+Logwood|Logwood tree
+Annatto|achiote|lipstick tree|Annatto tree
+Cinchona|quinine tree|quinine|fever bark tree|Cinchona tree
+Andiroba|crabwood|Andiroba tree
+Copaiba|Copaiba tree
+Snakewood|Snakewood tree
+Balsam of Peru|balsam tree|Balsam of Peru tree
+Immortelle|Immortelle tree
+Blue mahoe|mahoe|Blue mahoe tree
+Bay rum tree|bay rum
+Frankincense|frankincense tree|boswellia|olibanum
+Myrrh|myrrh tree|commiphora
+Tamarisk|salt cedar|saltcedar|Tamarisk tree
+fevertree|yellow fever tree
+Leadwood|Leadwood tree
+Stinkwood|Stinkwood tree
+African tuliptree|spathodea
+camelthorn|Camel thorn|giraffe thorn|Camel thorn tree
+Shepherd's tree
+Natal mahogany|Natal mahogany tree
+Cape chestnut|Cape chestnut tree
+Silver tree
+Pepper tree|peppercorn tree|peruvian pepper|california pepper tree|schinus molle
+Brazilian pepper|christmasberry tree|Brazilian pepper tree
+Floss silk tree|palo borracho|ceiba speciosa
+Canary Islands dragon tree|drago|dracaena draco
+Lignum vitae|guaiacum|guayacan|ironwood of the caribbean|lignum vitae tree
+Divi divi|Divi divi tree
+Upas|upas tree
+Rudraksha|Rudraksha tree
+Indian beech|pongamia|karanja|Indian beech tree
+Saptaparni|blackboard tree|devils tree|alstonia|scholar tree alstonia|Saptaparni tree
+Jarul|Jarul tree
+Kusum|Kusum tree
+Tembusu|Tembusu tree
+Angsana|Angsana tree
+Dipterocarp|Dipterocarp tree
+Ironwood of Borneo|belian|ulin|Ironwood of Borneo tree
+Molave|Molave tree
+mabolo|kamagong|velvet apple|mabolo tree
+Talisay|Talisay tree
+Acacia mangium|Acacia mangium tree
+Paper mulberry|Paper mulberry tree
+White lead tree|leucaena|lead tree|ipil ipil
+Gliricidia|madre de cacao|Gliricidia tree
+European fan palm|mediterranean fan palm|blue mediterranean fan palm|hair palm|chamaerops|European fan palm tree
+Koa|acacia koa|koa tree
+Ombu|ombu tree
+Mopane|mopane tree
+knobthorn|knobthorn tree
+Meranti|meranti tree
+Pawpaw|paw paw|american pawpaw|pawpaw tree
+Yellowwood|podocarpus|podocarp|yellowwood tree
+double coconut|double coconut tree
+Kauri|kauri pine|agathis|kauri tree
 
 [drop]
+# The same tree twice (the plain name now has the "tree" spelling), a keyboard smash, and two entries whose first
+# name is a person's name or a stray word (the fan palm is added back under its real name).
 apple tree
+palm tree
+orange tree
+lemon tree
+pear tree
+fig tree
+cherry tree
+cedar tree
+walnut tree
+cherry blossom tree
+hazelnut
+filbert
 kiko rivera
 dfgadfg
+alexander
+# "lime" alone now means the citrus tree (linden keeps "lime tree")
 linden|lime
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+mate|Yerba mate
+joey|Joey palm

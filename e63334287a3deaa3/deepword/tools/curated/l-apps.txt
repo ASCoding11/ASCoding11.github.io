@@ -1,0 +1,1351 @@
+list: apps
+# Curated answers for the list "apps" (bank file l-apps.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   247 | Name an app or website
+# Open-ended and huge. Sub-groups worked through: social and messaging, video and music, AI, search and browsers,
+# shopping, food, travel and maps, money, school, work and making things, games on a phone or in a browser, sport and
+# news, health and home, the apps a phone comes with, and sites people remember from years ago. Left out on
+# purpose: betting, adult sites, piracy sites and anonymous chat with strangers.
+# Then: node tools/curate.js check apps
+
+[said]
+# Most said first: what a class would shout in 2026.
+tiktok
+instagram
+youtube
+--- 3
+snapchat
+google
+facebook
+netflix
+spotify
+amazon
+twitter
+--- 10
+whatsapp
+discord
+roblox
+chatgpt
+pinterest
+reddit
+wikipedia
+twitch
+gmail
+google maps
+disney plus
+duolingo
+uber
+doordash
+zoom
+linkedin
+messenger
+facetime
+minecraft
+temu
+--- 30
+# Past here an answer scores 70: things on everybody's phone that few say first.
+threads
+telegram
+imessage
+hulu
+apple music
+shein
+ebay
+etsy
+capcut
+canva
+google classroom
+google docs
+kahoot
+quizlet
+blooket
+microsoft teams
+slack
+skype
+venmo
+cash app
+paypal
+uber eats
+lyft
+waze
+airbnb
+safari
+chrome
+yahoo
+bing
+tumblr
+wechat
+signal
+soundcloud
+prime video
+hbo max
+peacock
+paramount plus
+crunchyroll
+among us
+candy crush
+pokemon go
+clash royale
+brawl stars
+subway surfers
+fortnite
+clash of clans
+google drive
+google photos
+google translate
+outlook
+life360
+find my
+siri
+alexa
+walmart
+target
+mcdonalds
+starbucks
+nike
+espn
+weather
+calculator
+camera
+photos
+messages
+app store
+google play
+notes
+clock
+settings
+calendar
+apple maps
+mail
+bumble
+hinge
+wordle
+gemini
+claude
+copilot
+grok
+grubhub
+instacart
+zelle
+apple pay
+vsco
+picsart
+wattpad
+webtoon
+kindle
+audible
+pandora
+steam
+xbox
+playstation
+khan academy
+ixl
+canvas lms
+schoology
+powerschool
+classdojo
+remind
+gimkit
+quizizz
+desmos
+photomath
+grammarly
+geometry dash
+block blast
+8 ball pool
+chess com
+kik
+bluesky
+firefox
+microsoft edge
+google meet
+microsoft word
+powerpoint
+excel
+google slides
+notion
+photoshop
+procreate
+dropbox
+icloud
+onedrive
+imdb
+yelp
+tripadvisor
+booking com
+expedia
+strava
+fitbit
+myfitnesspal
+calm
+headspace
+roku
+apple tv
+youtube music
+youtube kids
+depop
+vinted
+poshmark
+goodreads
+nextdoor
+deepseek
+perplexity
+character ai
+bbc
+cnn
+new york times
+stack overflow
+github
+quora
+craigslist
+zillow
+indeed
+ticketmaster
+best buy
+costco
+ikea
+dominos
+chick fil a
+chipotle
+taco bell
+aliexpress
+wish
+facebook marketplace
+angry birds
+temple run
+fruit ninja
+plants vs zombies
+candy crush soda
+genshin impact
+call of duty mobile
+pubg mobile
+free fire
+stumble guys
+monopoly go
+royal match
+tetris
+solitaire
+sudoku
+2048
+toca boca
+talking tom
+truth social
+mastodon
+clubhouse
+lightroom
+evernote
+phone
+music
+contacts
+reminders
+files
+health
+flashlight
+home
+stocks
+google calendar
+google sheets
+google forms
+
+[lure]
+# The "nobody will say this" picks that lots of people say.
+myspace
+vine
+flappy bird
+musically
+club penguin
+coolmath games
+bereal
+shazam
+
+[gem]
+# Real, a little off the beaten track, and fun to remember.
+geoguessr
+wayback machine
+wolfram alpha
+flightradar24
+akinator
+ask jeeves
+neopets
+letterboxd
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+instagram|insta|ig|instagram reels|reels|the gram
+tiktok|tik tok|tick tock|tic tok|tiktok lite|tik tock
+youtube|you tube|yt|youtube shorts|youtube com|utube
+snapchat|snap|snap chat|sc
+facebook|fb|face book|facebook com|meta
+twitter|twitter x|x twitter|x com|tweeter|x formerly twitter
+whatsapp|whats app|whatsup|whatsapp messenger|wa
+discord|disc|discord app
+spotify|spotify music|spotfy
+netflix|net flix|netflix com|netflicks
+pinterest|pintrest|pinterst
+reddit|redit|reddit com
+linkedin|linked in|linkdin
+twitch|twitch tv|twitchtv
+zoom|zoom meetings|zoom us|zoom call
+gmail|g mail|google mail|gmail com
+google maps|googlemaps|gmaps|google map
+uber|uber app|uber ride
+doordash|door dash|dasher
+amazon|amazon com|amazon shopping|amazon app|amazon prime
+duolingo|duo lingo|duo|dualingo
+tumblr|tumbler|tumbr
+threads|instagram threads|threads app
+bereal|be real|be real app
+telegram|telegram messenger|tg
+wechat|we chat|weixin
+messenger|facebook messenger|fb messenger
+imessage|i message|imessages|imsg
+facetime|face time
+skype|skype for business
+microsoft teams|ms teams|teams app
+slack|slack app
+waze|waze maps
+lyft|lift app
+uber eats|ubereats|uber eat
+grubhub|grub hub
+ebay|e bay|ebay com
+etsy|etsy com|esty
+shein|she in|sheinside
+temu|temu app|teemu
+venmo|venmo app
+cash app|cashapp|square cash
+paypal|pay pal|paypal com
+quizlet|quizlet live|quizlit
+kahoot|kahoot it|kahoot!|kahoots
+google classroom|classroom|google class room
+canva|canva com
+capcut|cap cut
+google docs|google doc|docs|googledocs
+chatgpt|chat gpt|gpt|chatgbt|chat gbt|openai|chat g p t
+shazam|shazaam
+soundcloud|sound cloud
+apple music|itunes|i tunes|apple itunes
+hulu|hulu plus|hulu com
+disney plus|disney+|disneyplus|d plus
+airbnb|air bnb|air b n b|airbandb
+google|google search|google com|googl|goggle|the google app
+signal|signal messenger|signal app
+line|line app|line messenger
+google meet|meet|googlemeet|google hangouts meet
+instacart|insta cart
+depop|de pop
+zelle|zell
+vsco|vsco cam|visco
+lightroom|adobe lightroom
+photoshop|adobe photoshop|photo shop|ps photoshop
+procreate|pro create
+notion|notion so
+siri|hey siri
+alexa|amazon alexa|echo app
+pandora|pandora radio|pandora music
+audible|audible com
+kindle|amazon kindle|kindle app
+wattpad|watpad|what pad
+webtoon|webtoons|line webtoon
+crunchyroll|crunchy roll|crunchyrole
+hbo max|hbomax|hbo|hbo go|hbo now
+prime video|amazon prime video|amazon video|primevideo
+peacock|peacock tv|nbc peacock
+paramount plus|paramount+|paramount|cbs all access
+roku|roku channel|the roku channel
+tripadvisor|trip advisor
+booking com|booking.com|bookingcom
+strava|strava app
+myfitnesspal|my fitness pal|mfp
+roblox|robloks|roblocks|rblx
+minecraft|mine craft|minecraft pocket edition|minecraft pe
+among us|amongus|amoung us
+candy crush|candy crush saga|candycrush
+pokemon go|pokémon go|pogo pokemon|pokemongo
+clash royale|clash royal|clashroyale
+brawl stars|brawlstars|brawl star
+subway surfers|subway surfer|subway surf
+flappy bird|flappybird|flappy birds
+musically|musical.ly|musicly
+myspace|my space|myspace com
+chrome|google chrome|chrome browser
+safari|safari browser|apple safari
+firefox|mozilla firefox|fire fox|mozilla
+bing|microsoft bing|bing com
+yahoo|yahoo com|yahoo!|yahoo search
+wikipedia|wiki|wikipedia org|wikapedia|wikipidia|wikepedia
+imdb|imdb com|internet movie database
+letterboxd|letterbox|letterboxed
+life360|life 360|life three sixty
+find my|find my iphone|find my friends|findmy|find my phone
+google photos|googlephotos
+icloud|i cloud|icloud drive
+dropbox|drop box
+google drive|drive|googledrive|gdrive
+onedrive|one drive|microsoft onedrive
+outlook|microsoft outlook|outlook com|hotmail|hotmail com|live com
+truth social|truthsocial
+bluesky|blue sky|bsky|bluesky social
+kik|kik messenger
+yik yak|yikyak
+houseparty|house party
+periscope|periscope tv
+# ---- social, chat and forums
+Quora|quora com
+Weibo|sina weibo
+QQ|tencent qq
+VK|vkontakte|vk com
+Douyin|chinese tiktok
+Xiaohongshu|rednote|red note|little red book|xhs
+Lemon8|lemon 8
+Likee|likee app
+Triller
+Dubsmash|dub smash
+Locket|locket widget
+NGL|ngl link|ngl app
+Sendit|send it app
+Ask.fm|ask fm|askfm
+Tellonym
+Google Plus|googleplus|g plus|google plus social network
+Orkut
+Friendster
+Bebo
+Meetup|meetup com|meet up
+GroupMe|group me
+Marco Polo|marco polo app
+KakaoTalk|kakao talk|kakao
+Viber|viber messenger
+Google Chat|gchat|google hangouts|hangouts
+Google Duo|duo google
+AIM|aol instant messenger|aol messenger
+MSN Messenger|msn|windows live messenger|msn com
+ICQ
+Yahoo Messenger|yahoo chat
+BBM|blackberry messenger
+Guilded
+TeamSpeak|team speak
+Patreon|patreon com
+Substack
+Medium|medium com
+Blogger|blogspot|blogger com
+WordPress|word press|wordpress com
+LiveJournal|live journal
+Xanga
+DeviantArt|deviant art
+ArtStation|art station
+Behance
+Dribbble|dribble
+Flickr|flicker
+Imgur|imgur com
+Giphy|giphy com
+Tenor|tenor gifs
+9GAG|9 gag|ninegag
+iFunny|i funny
+Know Your Meme|knowyourmeme
+Rumble|rumble video
+Kick|kick com|kick streaming
+Dailymotion|daily motion
+Vimeo
+Bilibili|bili bili
+Cameo
+Snow|snow app|snow camera
+Zepeto
+Stack Overflow|stackoverflow|stack exchange|stack overflow com
+GitHub|git hub|github com
+GitLab|git lab
+Discourse
+Fandom|fandom wiki|wikia|fandom com
+TV Tropes|tvtropes
+Wikihow|wiki how|wikihow com
+Yahoo Answers|yahoo answers com
+Digg
+StumbleUpon|stumble upon
+Slashdot
+# ---- video, television and film
+Apple TV|apple tv plus|apple tv+|appletv
+YouTube TV|youtube television
+YouTube Kids|yt kids
+Discovery Plus|discovery+|discoveryplus
+ESPN|espn app|espn plus|espn+|espn com
+Starz
+Showtime
+Sling TV|sling
+Fubo|fubotv|fubo tv
+Tubi|tubi tv
+Pluto TV|pluto|plutotv
+Plex
+Kodi
+Vudu|fandango at home
+Kanopy
+Mubi
+Criterion Channel|the criterion channel|criterion
+BritBox|brit box
+BBC iPlayer|iplayer|bbc i player
+ITVX|itv hub|itv
+Channel 4|all 4|4od
+Sky Go|sky|now tv|now
+Stan
+Crave
+Hotstar|disney plus hotstar|jiohotstar|jio hotstar
+Viki|rakuten viki
+iQIYI|iqiyi
+Funimation
+HIDIVE
+DAZN|da zn
+Nebula
+Dropout|dropout tv|collegehumor
+Curiosity Stream|curiositystream
+Vevo
+Rotten Tomatoes|rottentomatoes
+Metacritic
+JustWatch|just watch
+Fandango
+TV Time
+MyAnimeList|my anime list|mal
+AniList|ani list
+Movies Anywhere
+# ---- music, radio, podcasts and books
+YouTube Music|yt music
+Amazon Music|amazon prime music
+Tidal
+Deezer
+iHeartRadio|iheart radio|iheart
+TuneIn|tune in|tunein radio
+SiriusXM|sirius xm|sirius
+Bandcamp|band camp
+Audiomack
+Mixcloud
+Last.fm|last fm|lastfm
+Genius|genius lyrics|rap genius|genius com
+Musixmatch
+Ultimate Guitar|ultimate guitar tabs
+MuseScore|muse score
+GarageBand|garage band
+BandLab|band lab
+Soundtrap
+Simply Piano
+Yousician
+Napster
+Winamp
+Apple Podcasts|podcasts|podcast app
+Pocket Casts|pocketcasts
+Overcast
+BBC Sounds
+NPR|npr one|npr org
+Libby|libby app|overdrive
+Hoopla
+Sora|sora reading app
+Apple Books|ibooks|books app
+Google Play Books
+Kobo
+Nook
+Scribd|everand
+StoryGraph|the storygraph
+Archive of Our Own|ao3|archiveofourown
+FanFiction.net|fanfiction net|fanfiction|ffn
+Tapas|tapas io
+Shonen Jump|shonen jump app|viz
+Manga Plus|mangaplus
+Marvel Unlimited
+Project Gutenberg|gutenberg
+Internet Archive|archive org|wayback machine internet archive
+Wayback Machine|waybackmachine|the wayback machine|web archive
+Epic|epic books|epic!|getepic
+# ---- AI
+Claude|claude ai|anthropic|claude app
+Gemini|google gemini|bard|google bard|gemini ai
+Copilot|microsoft copilot|bing chat|co pilot
+Grok|grok ai|xai
+Perplexity|perplexity ai
+DeepSeek|deep seek
+Meta AI
+Character.AI|character ai|c ai|characterai|cai
+Midjourney|mid journey
+DALL-E|dall e|dalle
+Stable Diffusion|stablediffusion
+Suno|suno ai
+ElevenLabs|eleven labs
+NotebookLM|notebook lm
+Poe|poe ai
+My AI|snapchat ai|snapchat my ai
+Google Assistant|hey google|ok google
+Cortana
+Bixby
+Cursor|cursor ai
+GitHub Copilot
+Wolfram Alpha|wolframalpha|wolfram
+Google Lens|lens
+# ---- search, browsers and portals
+DuckDuckGo|duck duck go|ddg
+Ask Jeeves|ask com|askjeeves|jeeves|ask
+Baidu
+Yandex
+Naver
+Ecosia
+Brave|brave browser
+Microsoft Edge|edge|edge browser
+Internet Explorer|ie|explorer
+Opera|opera browser|opera gx
+Arc|arc browser
+Netscape|netscape navigator
+AOL|america online|aol com
+AltaVista|alta vista
+Lycos
+Google Earth|googleearth
+Google Scholar
+Google Translate|translate|googletranslate
+Google News
+Google Calendar|gcal
+Google Sheets|sheets|google sheet
+Google Slides|slides|google slide
+Google Forms|forms|google form
+Google Keep|keep notes
+Google Home
+Google Wallet|google pay|gpay|g pay
+Google Play|google play store|play store|playstore
+Google Fit
+Google Flights
+Google Sites
+Google One
+Google Authenticator|authenticator
+Jamboard|google jamboard
+# ---- shopping and selling
+Walmart|wal mart|walmart app|walmart com
+Target|target app|target circle|target com
+Costco|costco app
+Best Buy|bestbuy
+Home Depot|the home depot
+Lowe's|lowes
+IKEA|ikea app
+Wayfair
+Wish|wish app|wish com
+AliExpress|ali express
+Alibaba|alibaba com
+Taobao
+Shopee
+Lazada
+Mercado Libre|mercadolibre|mercado livre
+Flipkart
+Rakuten
+Zalando
+ASOS
+Zara|zara app
+H&M|h and m|hm
+Nike|nike app|snkrs|nike com
+Adidas|adidas app
+StockX|stock x
+GOAT|goat app
+Vinted
+Mercari
+ThredUp|thred up
+Grailed
+Facebook Marketplace|marketplace|fb marketplace
+Craigslist|craigs list
+OfferUp|offer up
+Gumtree
+Kijiji
+Chewy
+Shipt
+Gopuff|go puff
+Kroger
+Tesco|tesco app
+Sainsbury's|sainsburys
+Asda
+Ocado
+Argos
+Sephora
+Ulta|ulta beauty
+Macy's|macys
+Nordstrom
+Kohl's|kohls
+Old Navy
+Uniqlo
+Fashion Nova|fashionnova
+Romwe
+Cider|shop cider
+Hollister
+Lululemon
+Apple Store|apple com|apple store app
+App Store|appstore|the app store|apple app store
+Microsoft Store
+Newegg|new egg
+Groupon
+Honey|honey extension
+Klarna
+Afterpay|after pay
+Affirm
+Shop|shop app|shop pay
+Fetch|fetch rewards
+Ibotta
+Shopify
+Carvana
+AutoTrader|auto trader
+Cars.com|cars com
+Zillow|zillow com
+Redfin
+Realtor.com|realtor com|realtor
+Trulia
+Apartments.com|apartments com
+Rightmove|right move
+Zoopla
+Ticketmaster|ticket master
+StubHub|stub hub
+SeatGeek|seat geek
+Eventbrite|event brite
+# ---- food
+McDonald's|mcdonalds|mcdonalds app|mcdonald s|mickey ds app
+Starbucks|starbucks app
+Chick-fil-A|chick fil a|chickfila|chick fil a app
+Domino's|dominos|dominos pizza
+Pizza Hut|pizzahut
+Papa Johns|papa john s
+Taco Bell|tacobell
+Chipotle|chipotle app
+Dunkin'|dunkin|dunkin donuts
+Subway|subway app
+Wendy's|wendys
+Burger King|bk app
+Panera|panera bread
+Postmates|post mates
+Deliveroo
+Just Eat|justeat
+SkipTheDishes|skip the dishes|skip
+Foodpanda|food panda
+Zomato
+Swiggy
+Seamless
+Too Good To Go|toogoodtogo|2 good 2 go
+OpenTable|open table
+Resy
+Allrecipes|all recipes
+Tasty|tasty app|buzzfeed tasty
+Yummly
+HelloFresh|hello fresh
+Food Network|foodnetwork
+# ---- travel, maps and weather
+Apple Maps|maps|maps app
+MapQuest|map quest
+Citymapper|city mapper
+Transit|transit app
+Moovit
+Bolt|bolt app
+Grab|grab app
+Gojek
+DiDi|didi
+Ola
+Careem
+Lime|lime scooter
+Bird|bird scooter
+Zipcar|zip car
+Turo
+Vrbo|v r b o
+Hotels.com|hotels com
+Kayak|kayak com
+Skyscanner|sky scanner
+Hopper
+Priceline
+Trivago
+Agoda
+Trip.com|trip com
+Hostelworld|hostel world
+Flightradar24|flight radar 24|flightradar|flight radar
+FlightAware|flight aware
+Trainline|the trainline
+Amtrak|amtrak app
+Delta|fly delta|delta app
+United|united airlines app|united app
+Southwest|southwest airlines app
+Ryanair|ryan air
+easyJet|easy jet
+AllTrails|all trails
+Komoot
+what3words|what 3 words|w3w
+Geocaching|geo caching
+GasBuddy|gas buddy
+ParkMobile|park mobile
+Weather|weather app|the weather app|apple weather
+The Weather Channel|weather channel|weather com
+AccuWeather|accu weather
+Windy|windy com
+Dark Sky|darksky
+Met Office|met office weather
+# ---- money
+Apple Pay|applepay|apple wallet|wallet
+Samsung Pay
+Chime
+Revolut
+Monzo
+Starling|starling bank
+Wise|transferwise
+Western Union
+Robinhood|robin hood
+Coinbase|coin base
+Binance
+Webull
+Fidelity
+Acorns
+SoFi|so fi
+Mint|mint app|intuit mint
+YNAB|you need a budget
+Rocket Money|truebill
+Credit Karma|creditkarma
+TurboTax|turbo tax
+Greenlight|greenlight card
+Step|step app
+GoHenry|go henry
+Chase|chase app|chase bank
+Bank of America|bofa|bank of america app
+Wells Fargo|wellsfargo
+Capital One|capitalone
+Paytm
+PhonePe|phone pe
+Alipay|ali pay
+M-Pesa|mpesa|m pesa
+Stripe
+Square|square app
+GoFundMe|go fund me
+Kickstarter|kick starter
+Indiegogo
+Ko-fi|kofi|ko fi
+Splitwise|split wise
+# ---- school and learning
+Blooket|blooket com|bloket
+Gimkit|gim kit
+Quizizz|quizzizz|quizziz|wayground
+Canvas LMS|canvas lms|canvas student|instructure|canvas instructure
+Schoology|schoology app
+Blackboard|blackboard learn
+Moodle
+PowerSchool|power school
+Infinite Campus|infinitecampus
+Clever|clever portal
+ClassDojo|class dojo|dojo
+Seesaw|see saw
+Remind|remind app|remind101
+Edmodo
+Nearpod|near pod
+Pear Deck|peardeck
+Edpuzzle|ed puzzle
+Flip|flipgrid|flip grid
+Padlet
+Desmos|desmos calculator|desmos graphing calculator
+GeoGebra|geo gebra
+Photomath|photo math
+Mathway
+Symbolab
+Chegg
+Course Hero|coursehero
+Brainly
+Socratic
+SparkNotes|spark notes
+CliffsNotes|cliff notes|cliffs notes
+Grammarly
+Turnitin|turn it in
+EasyBib|easy bib
+Citation Machine
+IXL|ixl learning|ixl math
+Khan Academy|khanacademy|khan|khan academy kids
+Babbel
+Rosetta Stone|rosettastone
+Memrise
+Busuu
+Anki|ankidroid
+BrainPOP|brain pop
+Prodigy|prodigy math|prodigy math game
+ABCmouse|abc mouse
+Starfall
+Raz-Kids|raz kids|razkids
+Newsela
+CommonLit|common lit
+Membean
+Vocabulary.com|vocabulary com
+Typing.com|typing com
+Nitro Type|nitrotype
+TypeRacer|type racer
+Monkeytype|monkey type
+Coolmath Games|cool math games|coolmath|cool math|coolmathgames
+Hooda Math|hoodamath
+Math Playground|mathplayground
+PBS Kids|pbskids
+Funbrain|fun brain
+Poptropica
+ABCya|abc ya
+Sumdog
+Times Tables Rock Stars|ttrs|tt rockstars|times table rockstars
+Sparx|sparx maths
+Seneca|seneca learning
+BBC Bitesize|bitesize
+Satchel One|show my homework|smhw
+DeltaMath|delta math
+ALEKS
+College Board|collegeboard|ap classroom
+Common App|commonapp|common application
+Naviance
+Coursera
+edX|ed x
+Udemy
+Skillshare|skill share
+MasterClass|master class
+TED|ted talks|ted com
+MagicSchool|magic school|magicschool ai
+Gradescope
+Zearn
+i-Ready|iready|i ready
+Lexia
+ST Math|stmath|jiji
+Reflex|reflex math
+XtraMath|xtra math
+Studocu
+Britannica|encyclopedia britannica|britannica com
+Dictionary.com|dictionary com
+Thesaurus.com|thesaurus com
+Merriam-Webster|merriam webster|webster
+DeepL|deep l
+JSTOR
+Scratch|scratch mit|scratch jr
+Code.org|code org
+Tynker
+Codecademy|code academy
+freeCodeCamp|free code camp
+W3Schools|w3 schools|w3schools com
+LeetCode|leet code
+Replit|repl it
+CodePen|code pen
+Kaggle
+# ---- work and making things
+Microsoft Word|word|ms word
+Excel|microsoft excel|ms excel
+PowerPoint|microsoft powerpoint|power point|ppt
+OneNote|one note|microsoft onenote
+Microsoft 365|office 365|microsoft office|office
+Pages|apple pages
+Numbers|apple numbers
+Keynote|apple keynote
+Webex|cisco webex
+GoToMeeting|go to meeting
+Loom
+Calendly
+Doodle|doodle poll
+When2meet|when 2 meet
+Asana
+Trello
+Jira
+Monday.com|monday com|monday
+ClickUp|click up
+Basecamp
+Obsidian
+Todoist
+Airtable|air table
+Miro
+Figma|figjam
+Adobe Express|adobe spark
+Illustrator|adobe illustrator
+Premiere Pro|adobe premiere|premiere|adobe premiere pro
+After Effects|adobe after effects
+Adobe Acrobat|acrobat|adobe reader|acrobat reader
+Final Cut Pro|final cut|fcp
+iMovie|i movie
+Logic Pro|logic
+DaVinci Resolve|davinci|da vinci resolve
+InShot|in shot
+KineMaster|kine master
+Alight Motion
+Picsart|pics art
+Facetune|face tune
+Snapseed
+Pixlr
+Photopea
+GIMP
+Blender
+ibis Paint|ibispaint|ibis paint x
+Krita
+Clip Studio Paint|clip studio|csp
+FlipaClip|flipa clip
+Audacity
+FL Studio|fruity loops
+OBS|obs studio
+Streamlabs
+Zapier
+IFTTT
+DocuSign|docu sign
+WeTransfer|we transfer
+Box|box com
+VS Code|visual studio code|vscode
+Squarespace|square space
+Wix|wix com
+Weebly
+GoDaddy|go daddy
+Linktree|link tree
+Bitly|bit ly
+TinyURL|tiny url
+Typeform
+SurveyMonkey|survey monkey
+Mentimeter|menti
+Slido|sli do
+Unsplash
+Pexels
+Pixabay
+Shutterstock
+Google Fonts
+DaFont|da font
+Coolors
+remove.bg|remove bg|removebg
+Salesforce
+HubSpot
+Fiverr
+Upwork
+Indeed|indeed com
+Glassdoor
+ZipRecruiter|zip recruiter
+Handshake|handshake app
+# ---- games on a phone
+Fortnite|fortnite mobile
+Clash of Clans|coc|clash of clan
+Geometry Dash|geometry dash lite|gd
+Block Blast|blockblast
+8 Ball Pool|8ball pool|eight ball pool
+Temple Run|temple run 2
+Angry Birds|angry birds 2
+Fruit Ninja
+Cut the Rope
+Doodle Jump
+Jetpack Joyride
+Crossy Road
+Plants vs. Zombies|plants vs zombies|pvz|plants versus zombies|plants vs zombies 2
+Words With Friends|words with friends 2
+Wordscapes
+Wordle|wordle nyt
+NYT Games|new york times games|nyt connections|connections|nyt crossword
+Tetris|tetris app
+Solitaire|solitaire app
+Sudoku|sudoku app
+2048|2048 game
+Chess.com|chess com|chesscom|chess app
+Lichess|li chess
+Hay Day|hayday
+Boom Beach
+Squad Busters
+Stumble Guys
+Genshin Impact|genshin
+Honkai: Star Rail|honkai star rail|star rail
+PUBG Mobile|pubg|pubg mobile lite
+Free Fire|garena free fire|freefire
+Call of Duty Mobile|cod mobile|call of duty: mobile|codm
+Mobile Legends|mobile legends bang bang|mlbb
+Wild Rift|league of legends wild rift
+EA FC Mobile|fifa mobile|fc mobile|ea sports fc mobile
+Madden Mobile|madden nfl mobile
+Mario Kart Tour
+Super Mario Run
+Pocket Camp|animal crossing pocket camp
+Pokemon TCG Pocket|pokemon pocket|pokémon tcg pocket|tcg pocket
+Pokemon Unite|pokémon unite
+Pokemon Sleep|pokémon sleep
+Marvel Snap
+Hearthstone
+Monopoly Go|monopoly go!
+Royal Match
+Gardenscapes
+Homescapes
+Township
+Toon Blast
+Coin Master
+Candy Crush Soda|candy crush soda saga
+Toca Boca|toca life world|toca world|toca life|toca boca world
+My Talking Tom|talking tom|talking tom cat|talking tom 2
+My Talking Angela|talking angela
+Pou
+BitLife|bit life
+Episode|episode choose your story
+The Sims Mobile|sims mobile|sims freeplay|the sims freeplay
+SimCity BuildIt|simcity buildit|sim city buildit
+FarmVille|farm ville|farmville 2
+Draw Something
+Trivia Crack
+HQ Trivia|hq
+Heads Up|heads up!
+Akinator|the akinator
+Subway Surfers City
+Dragon City
+Hill Climb Racing
+Asphalt 9|asphalt|asphalt legends
+Rocket League Sideswipe
+Roblox Studio
+Bloons TD 6|bloons|btd6|bloons tower defense
+Cookie Run|cookie run kingdom
+Piano Tiles|piano tiles 2|magic tiles
+Color Switch
+Helix Jump
+Agar.io|agar io|agario
+Slither.io|slither io|slitherio
+Paper.io|paper io|paperio
+Hole.io|hole io
+Stardew Valley|stardew valley mobile|stardew
+Terraria|terraria mobile
+Dumb Ways to Die
+Smash Hit
+Alto's Adventure|altos adventure|altos odyssey
+Monument Valley|monument valley 2
+Threes
+Pokemon Home|pokémon home
+# ---- games and game sites in a browser
+Steam|steam app|steam store|steampowered
+Epic Games|epic games store|epic games launcher
+Xbox|xbox app|xbox game pass|game pass
+PlayStation|playstation app|ps app|psn
+Nintendo Switch Online|nintendo switch app|nintendo
+GeForce Now
+Battle.net|battle net|battlenet|blizzard
+itch.io|itch io|itchio|itch
+GOG|gog com
+GeoGuessr|geo guessr|geoguesser|geo guesser
+Skribbl.io|skribbl io|skribbl|skribblio
+Gartic Phone|garticphone|gartic
+Jackbox|jackbox tv|jackbox games
+Krunker|krunker io
+Shell Shockers|shellshockers|shell shockers io
+1v1.LOL|1v1 lol|1v1lol
+Diep.io|diep io
+Cookie Clicker
+Friday Night Funkin'|friday night funkin|fnf
+CrazyGames|crazy games
+Poki|poki games
+Miniclip|mini clip
+Addicting Games|addictinggames
+Armor Games|armorgames
+Kongregate
+Newgrounds|new grounds
+Y8|y8 games
+Friv
+Pogo|pogo com
+Neopets|neo pets
+Club Penguin|clubpenguin|club penguin island
+Webkinz|webkinz world
+Moshi Monsters|moshimonsters
+Animal Jam|animal jam classic
+Wizard101|wizard 101
+Habbo|habbo hotel
+Second Life
+RuneScape|rune scape|old school runescape|osrs
+Pokemon Showdown|pokémon showdown|showdown
+Serebii
+Bulbapedia
+Speedrun.com|speedrun com
+CurseForge|curse forge
+Planet Minecraft
+Minecraft Wiki
+GameFAQs|game faqs
+IGN|ign com
+GameSpot|game spot
+# ---- sport and news
+BBC|bbc news|bbc com|bbc co uk|bbc app
+CNN|cnn com|cnn app
+Fox News|foxnews
+NBC News|nbc
+ABC News|abc
+CBS News|cbs
+The New York Times|new york times|nyt|nytimes|ny times
+The Washington Post|washington post|wapo
+The Wall Street Journal|wall street journal|wsj
+USA Today
+The Guardian|guardian
+Daily Mail|mailonline|daily mail online
+Reuters
+AP News|associated press|ap
+Al Jazeera|aljazeera
+Bloomberg
+Forbes
+Business Insider
+CNBC
+The Verge
+Wired
+TechCrunch|tech crunch
+CNET
+Vox
+BuzzFeed|buzz feed
+HuffPost|huffington post
+The Onion|onion
+National Geographic|nat geo|natgeo
+NASA|nasa app|nasa gov
+Apple News|news app
+Flipboard|flip board
+Feedly
+Pocket|pocket app|getpocket
+SmartNews|smart news
+Snopes
+Bleacher Report|b r|bleacher
+The Athletic
+Sky Sports|skysports
+BBC Sport
+OneFootball|one football
+FotMob|fot mob
+LiveScore|live score
+FlashScore|flash score
+SofaScore|sofa score
+Transfermarkt
+ESPN Cricinfo|cricinfo
+Cricbuzz
+NFL|nfl app|nfl com
+NBA|nba app|nba com
+MLB|mlb app|mlb com
+NHL|nhl app
+Premier League|premier league app|fantasy premier league|fpl
+ESPN Fantasy|espn fantasy football|fantasy football
+Sleeper|sleeper app
+Yahoo Sports|yahoo fantasy
+Hudl
+GameChanger|game changer
+TeamSnap|team snap
+# ---- health, home and everyday life
+Nike Run Club|nrc
+Nike Training Club|ntc
+Peloton|peloton app
+Apple Fitness|fitness|apple fitness plus|fitness app
+Health|apple health|health app
+Samsung Health
+Garmin Connect|garmin
+Whoop
+Oura|oura ring
+Couch to 5K|couch to 5k|c25k
+MapMyRun|map my run
+Runkeeper|run keeper
+Zwift
+Noom
+WeightWatchers|weight watchers|ww
+Lose It!|lose it
+Yuka
+Flo
+Sleep Cycle
+BetterHelp|better help
+Insight Timer
+Finch|finch app
+Forest|forest app
+Habitica
+Daylio
+GoodRx|good rx
+MyChart|my chart
+Teladoc
+WebMD|web md
+Mayo Clinic|mayoclinic
+Healthline
+NHS App|nhs|nhs website
+23andMe|23 and me
+Ancestry|ancestry com
+FamilySearch|family search
+Tile|tile app
+Ring|ring doorbell|ring app
+Nest|google nest
+SmartThings|smart things
+Philips Hue|hue
+Tesla|tesla app
+Match|match com
+eHarmony|e harmony
+The Knot
+Evite
+Partiful
+Shutterfly
+Rover|rover com
+Petfinder|pet finder
+Merlin Bird ID|merlin|merlin bird app
+eBird|e bird
+iNaturalist|i naturalist|seek by inaturalist
+PictureThis|picture this
+Star Walk|star walk 2
+Sky Guide|skyguide
+Stellarium
+SkyView|sky view
+Bible|bible app|youversion|the bible app
+Muslim Pro
+TaskRabbit|task rabbit
+Thumbtack
+Angi|angies list
+USPS|usps com|usps mobile
+UPS|ups app
+FedEx|fed ex
+DHL
+Royal Mail
+Be My Eyes
+Change.org|change org
+Speedtest|speed test|speedtest net|ookla
+Downdetector|down detector
+Our World in Data
+Statista
+OpenStreetMap|open street map|osm
+# ---- the apps a phone or computer comes with
+Camera|camera app
+Photos|photos app|gallery|camera roll
+Messages|messages app|text messages|imessage app|google messages
+Phone|phone app
+Contacts|contacts app
+Settings|settings app
+Clock|clock app|alarm|alarm clock app
+Calculator|calculator app|calc
+Calendar|calendar app|apple calendar
+Notes|notes app|apple notes|samsung notes
+Reminders|reminders app
+Mail|mail app|apple mail|email
+Files|files app
+Music|music app
+Stocks|stocks app
+Voice Memos|voice memo|voice recorder
+Compass|compass app
+Measure|measure app
+Shortcuts|shortcuts app
+Freeform
+Journal|journal app
+Home|home app|apple home
+Flashlight|flashlight app|torch app
+Translate app|apple translate
+Paint|ms paint|microsoft paint
+Notepad|notepad++
+Snipping Tool|snip and sketch
+VLC|vlc media player|vlc player
+QuickTime|quicktime player
+Windows Media Player
+TeamViewer|team viewer
+1Password|one password
+LastPass|last pass
+Bitwarden
+NordVPN|nord vpn
+ExpressVPN|express vpn
+Proton Mail|protonmail|proton
+Yahoo Mail|yahoo mail app|ymail
+Duo Mobile|duo security
+Microsoft Authenticator
+Authy
+Gboard|g board
+Truecaller|true caller
+CamScanner|cam scanner
+Adobe Scan
+Zedge
+Widgetsmith|widget smith
+Photo Booth
+Game Center
+# ---- sites people remember
+GeoCities|geo cities
+Angelfire
+Homestar Runner|homestarrunner
+eBaum's World|ebaums world
+Albino Blacksheep
+Photobucket|photo bucket
+Picasa
+Justin.tv|justin tv
+Ustream
+Mixer
+Rdio
+Encarta
+MapMyRide
+Cartoon Network|cartoon network com|cartoonnetwork
+Nick.com|nick com|nickelodeon|nick jr
+Disney.com|disney com
+MovieStarPlanet|movie star planet|msp
+Stardoll|star doll
+GirlsGoGames|girls go games
+Bin Weevils|binweevils
+Moviefone
+Yahoo Games|yahoo! games
+
+[drop]
+
+[show]

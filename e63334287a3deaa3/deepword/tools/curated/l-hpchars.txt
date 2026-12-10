@@ -3,30 +3,516 @@ list: hpchars
 # top of tools/curate.js. Prompts that use the list:
 #   560 | Name a Harry Potter character
 #   561 | Name a Harry Potter character whose name ends in Y   (filter y$)
-#   562 | Name a Hogwarts teacher or member of staff   (filter ^(albus dumbledore|severus snape|rubeus hagrid|minerva mcgonagall|remus lupin|dolores umbridge|alastor moody|gilderoy lockhart|quirinus quirrell|horace slughorn|sybill trelawney|filius flitwick|pomona sprout|madam pomfrey|madam hooch|argus filch|professor binns|firenze|godric gryffindor|salazar slytherin|rowena ravenclaw|helga hufflepuff|neville longbottom)$)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show hpchars prints them).
+#   562 | Name a Hogwarts teacher or member of staff   (a hand-written list of names)
+# The list covers the seven books and eight films, The Cursed Child, the three Fantastic Beasts films and the two
+# games (Hogwarts Legacy, Hogwarts Mystery). No new story has come out since: the television series is not
+# on air yet (checked December 2026) and brings no new characters anyway.
 # Then: node tools/curate.js check hpchars
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class says first: the trio, then the teachers and villains, then the Weasleys and the Order.
+# Past the 30th line everything scores 70.
+harry potter
+hermione granger
+ron weasley
+--- 3
+albus dumbledore
+lord voldemort
+severus snape
+draco malfoy
+rubeus hagrid
+dobby
+sirius black
+--- 10
+luna lovegood
+ginny weasley
+neville longbottom
+minerva mcgonagall
+bellatrix lestrange
+fred weasley
+george weasley
+remus lupin
+hedwig
+dolores umbridge
+cedric diggory
+lucius malfoy
+molly weasley
+arthur weasley
+alastor moody
+nymphadora tonks
+peter pettigrew
+james potter
+lily potter
+dudley dursley
+--- 30
+buckbeak
+nagini
+cho chang
+viktor krum
+fleur delacour
+vernon dursley
+petunia dursley
+gilderoy lockhart
+quirinus quirrell
+argus filch
+nearly headless nick
+moaning myrtle
+vincent crabbe
+gregory goyle
+seamus finnigan
+dean thomas
+kreacher
+fawkes
+fluffy
+aragog
+crookshanks
+gellert grindelwald
+newt scamander
+ollivander
+narcissa malfoy
+percy weasley
+bill weasley
+charlie weasley
+horace slughorn
+sybill trelawney
+filius flitwick
+pomona sprout
+madam pomfrey
+madam hooch
+the fat lady
+oliver wood
+lee jordan
+lavender brown
+parvati patil
+padma patil
+pansy parkinson
+blaise zabini
+colin creevey
+cormac mclaggen
+katie bell
+angelina johnson
+griphook
+fang
+norbert
+winky
+firenze
+grawp
+kingsley shacklebolt
+aberforth dumbledore
+rita skeeter
+cornelius fudge
+barty crouch
+igor karkaroff
+madame maxime
+fenrir greyback
+godric gryffindor
+salazar slytherin
+rowena ravenclaw
+helga hufflepuff
+teddy lupin
+albus severus potter
+scorpius malfoy
+xenophilius lovegood
+regulus black
+aunt marge
+stan shunpike
+jacob kowalski
+queenie goldstein
+tina goldstein
+credence
+the bloody baron
+the grey lady
+hannah abbott
+ernie macmillan
+susan bones
+mundungus fletcher
+nicolas flamel
+rufus scrimgeour
+madam rosmerta
+professor binns
+bathilda bagshot
+bane
+lily luna potter
+james sirius potter
+rose weasley
+basilisk
+dementor
+justin finch-fletchley
+arabella figg
+amos diggory
+ariana dumbledore
+gabrielle delacour
+marcus flint
+millicent bulstrode
+penelope clearwater
+leta lestrange
+theseus scamander
+niffler
+hungarian horntail
+mountain troll
+trolley witch
+yaxley
+antonin dolohov
+andromeda tonks
+augusta longbottom
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "nobody will say this" picks that lots of people say: the poltergeist, the caretaker's cat, Neville's toad,
+# the tree that hits back, the squid in the lake, the hat, and the Weasleys' two owls.
+peeves
+mrs norris
+trevor
+whomping willow
+giant squid
+the sorting hat
+errol
+pigwidgeon
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The Quidditch star turned gambler who runs the Triwizard Tournament, the witch whose disappearance starts book
+# four, the Riddles' gardener, the knight in the portrait who guards Gryffindor Tower for a while, the ice cream
+# seller of Diagon Alley, Hufflepuff's ghost, the tiny wizard in the violet top hat, and the owner of the frilly
+# tea shop in Hogsmeade.
+ludo bagman
+bertha jorkins
+frank bryce
+sir cadogan
+florean fortescue
+fat friar
+dedalus diggle
+madam puddifoot
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings and short names for answers the list already has
+harry potter|harry|the boy who lived|boy who lived|the chosen one|chosen one|harry poter|harry james potter|potter
+hermione granger|hermione|hermoine|hermione grainger|hermoine granger|hermione jean granger|hermione weasley|hermiony|granger
+ron weasley|ron|ronald weasley|ron weasly|ronald|won won|weasley
+albus dumbledore|dumbledore|dumbledor|professor dumbledore|dumbeldore|albus|headmaster dumbledore|dumbledoor
+lord voldemort|voldemort|voldermort|tom riddle|he who must not be named|you know who|tom marvolo riddle|the dark lord|dark lord|voldy|heir of slytherin|the heir of slytherin|tom riddle jr
+severus snape|snape|professor snape|severus|half blood prince|the half blood prince|snivellus
+rubeus hagrid|hagrid|hagred|professor hagrid
+draco malfoy|draco|malfoy|draco malfoi
+minerva mcgonagall|mcgonagall|professor mcgonagall|mcgonagal|mcgonagle|minerva|mcgonigal|mcgonagal|headmistress mcgonagall
+sirius black|sirius|padfoot|snuffles|serius black
+neville longbottom|neville|professor longbottom|nevil longbottom
+luna lovegood|luna|loony lovegood
+ginny weasley|ginny|ginny weasly|ginny potter|ginevra weasley|ginnie weasley
+dobby|dobby the house elf|dobbie|dobby the elf
+fred weasley|fred
+george weasley|george
+bellatrix lestrange|bellatrix|bellatrix black|belatrix lestrange|bella
+remus lupin|lupin|professor lupin|remus|moony|lupin the werewolf
+hedwig|hedwig the owl
+dolores umbridge|umbridge|professor umbridge|dolores|umbrage|delores umbridge
+cedric diggory|cedric|cedric digory
+buckbeak|witherwings|buckbeak the hippogriff
+lucius malfoy|lucius|mr malfoy
+molly weasley|mrs weasley|molly|molly prewett
+arthur weasley|mr weasley|arthur
+cho chang|cho
+viktor krum|krum|victor krum|viktor
+fleur delacour|fleur|fleur weasley
+nymphadora tonks|tonks|nymphadora lupin|nymphadora|dora
+alastor moody|mad eye moody|moody|mad eye|professor moody|madeye moody|alastor
+peter pettigrew|wormtail|scabbers|pettigrew|peter|scabbers the rat
+james potter|james|prongs
+lily potter|lily|lily evans
+vernon dursley|uncle vernon|vernon|mr dursley
+petunia dursley|aunt petunia|petunia|mrs dursley
+dudley dursley|dudley|big d|duddykins
+gilderoy lockhart|lockhart|professor lockhart|gilderoy
+quirinus quirrell|professor quirrell|quirrell|quirrel|professor quirrel
+argus filch|filch|mr filch
+nearly headless nick|sir nicholas|sir nicholas de mimsy porpington|nicholas de mimsy porpington|nick|headless nick
+moaning myrtle|myrtle|myrtle warren|moaning mertle
+vincent crabbe|crabbe|crabb
+gregory goyle|goyle
+seamus finnigan|seamus|seamus finnegan
+dean thomas|dean
+fawkes|fawkes the phoenix|fawks
+fluffy|fluffy the three headed dog|three headed dog
+aragog|aragog the spider
+gellert grindelwald|grindelwald|gellert|grindlewald
+newt scamander|newt|newton scamander
+ollivander|mr ollivander|garrick ollivander|olivander
+the sorting hat|sorting hat
+narcissa malfoy|narcissa|narcissa black|mrs malfoy
+percy weasley|percy|weatherby
+bill weasley|bill|william weasley
+charlie weasley|charlie
+horace slughorn|slughorn|professor slughorn|horace
+sybill trelawney|trelawney|professor trelawney|sybil trelawney|sybill
+filius flitwick|flitwick|professor flitwick|filius
+pomona sprout|professor sprout|sprout|pomona
+madam pomfrey|pomfrey|poppy pomfrey|madam poppy pomfrey|madame pomfrey
+madam hooch|hooch|rolanda hooch|madame hooch
+mrs norris|mrs noris|filchs cat
+peeves|peeves the poltergeist|peaves
+the fat lady|fat lady
+the bloody baron|bloody baron
+the grey lady|helena ravenclaw|grey lady|gray lady
+pansy parkinson|pansy
+blaise zabini|blaise|zabini
+lavender brown|lavender
+parvati patil|parvati
+padma patil|padma
+oliver wood|wood|oliver
+lee jordan|lee
+angelina johnson|angelina
+katie bell|katie
+colin creevey|colin
+hannah abbott|hannah
+ernie macmillan|ernie
+susan bones|susan
+cormac mclaggen|cormac|mclaggen
+griphook|griphook the goblin
+norbert|norberta|norbert the dragon|norwegian ridgeback
+trevor|trevor the toad
+pigwidgeon|pig
+kingsley shacklebolt|kingsley|shacklebolt
+mundungus fletcher|mundungus|dung
+aberforth dumbledore|aberforth
+nicolas flamel|flamel|nicholas flamel
+rita skeeter|rita|skeeter
+cornelius fudge|fudge|minister fudge
+rufus scrimgeour|scrimgeour
+barty crouch|barty crouch jr|barty crouch junior|barty crouch sr|crouch|barty
+igor karkaroff|karkaroff|igor
+madame maxime|maxime|olympe maxime|madam maxime
+fenrir greyback|greyback|fenrir
+godric gryffindor|gryffindor|godric
+salazar slytherin|slytherin|salazar
+rowena ravenclaw|ravenclaw|rowena
+helga hufflepuff|hufflepuff|helga
+teddy lupin|ted lupin|teddy
+albus severus potter|albus potter|albus severus|al potter
+scorpius malfoy|scorpius
+xenophilius lovegood|xenophilius|xeno lovegood|mr lovegood
+regulus black|regulus|regulus arcturus black|rab|r a b
+bathilda bagshot|bathilda
+aunt marge|marge|marge dursley|marjorie dursley
+stan shunpike|stan
+madam rosmerta|rosmerta
+professor binns|binns|cuthbert binns
+jacob kowalski|jacob
+queenie goldstein|queenie
+tina goldstein|tina|porpentina goldstein
+credence|credence barebone|aurelius dumbledore
+arabella figg|mrs figg|figg
+tom riddle's basilisk|basilisk|the basilisk|slytherins basilisk|basilisk in the chamber of secrets
+irma pince|madam pince|pince
+aurora sinistra|professor sinistra|sinistra
+septima vector|professor vector|vector
+wilhelmina grubbly-plank|professor grubbly plank|grubbly plank
+silvanus kettleburn|professor kettleburn|kettleburn
+charity burbage|professor burbage|burbage
+armando dippet|headmaster dippet|professor dippet|dippet
+phineas nigellus black|phineas nigellus
+galatea merrythought|professor merrythought|merrythought
+herbert beery|professor beery|beery
+amycus carrow|amycus
+alecto carrow|alecto
+antonin dolohov|dolohov
+augustus rookwood|rookwood
+walden macnair|macnair
+thorfinn rowle|rowle
+rodolphus lestrange|rodolphus
+rabastan lestrange|rabastan
+ludo bagman|bagman|ludo
+amos diggory|amos
+gabrielle delacour|gabrielle
+justin finch-fletchley|justin
+zacharias smith|zacharias
+marietta edgecombe|marietta
+michael corner|michael
+dennis creevey|dennis
+romilda vane|romilda
+millicent bulstrode|millicent
+theodore nott|theodore|theo nott
+daphne greengrass|daphne
+astoria greengrass|astoria
+marcus flint|flint
+penelope clearwater|penelope
+alicia spinnet|alicia
+andromeda tonks|andromeda
+ted tonks|ted
+frank longbottom|frank longbottom
+alice longbottom|alice
+augusta longbottom|nevilles gran|nevilles grandmother|gran
+ariana dumbledore|ariana
+kendra dumbledore|kendra
+elphias doge|doge
+dedalus diggle|diggle
+pius thicknesse|thicknesse
+florean fortescue|fortescue
+madam malkin|malkin|madame malkin
+mr. borgin|mr borgin|borgin
+gregorovitch|gregorovich
+leta lestrange|leta
+theseus scamander|theseus
+delphini|delphi|delphi diggory|delphini riddle
+hugo weasley|hugo
+victoire weasley|victoire
+niffler|teddy the niffler|the niffler
+pickett|pickett the bowtruckle|bowtruckle
+frank|frank the thunderbird|thunderbird
+blast-ended skrewt|skrewt|blast ended skrewts
+whomping willow|the whomping willow
+merope gaunt|merope
+morfin gaunt|morfin
+marvolo gaunt|marvolo
+tom riddle sr.|tom riddle senior|tom riddle sr
+hepzibah smith|hepzibah
+bertha jorkins|bertha
+frank bryce|frank bryce the gardener
+sir cadogan|cadogan
+fat friar|the fat friar
+ernie prang|ernie prang
+bogrod|bogrod the goblin
+seraphina picquery|picquery|madam picquery
+yusuf kama|yusuf|kama
+bunty broadacre|bunty
+lally hicks|lally|professor hicks
+# ---- creatures and ghosts everyone pictures
+Dementor|dementors|a dementor
+Hungarian Horntail|horntail|the hungarian horntail
+Mountain Troll|troll|the troll|troll in the dungeon
+Giant Squid|the giant squid|squid
+Thestral|thestrals
+Cornish Pixies|pixies|cornish pixie
+Boggart|the boggart
+Grindylow|grindylows
+Trolley Witch|trolley lady|the trolley witch|honeydukes express witch
+The Ghoul|ghoul in the attic|ghoul|weasleys ghoul
+Sir Patrick Delaney-Podmore|sir patrick
+Violet|vi
+Mr. Tibbles|mr tibbles
+Dougal|dougal the demiguise|demiguise
+Zouwu|the zouwu
+Qilin|the qilin
+# ---- Hogwarts, Hogsmeade, Diagon Alley and the Ministry
+Bathsheda Babbling|professor babbling|babbling
+Wilkie Twycross|twycross
+Madam Puddifoot|puddifoot
+Ambrosius Flume|flume
+Ragnok
+Gornuk
+Doris Crockford
+Madam Marsh
+Perkins
+Eric Munch
+Cuthbert Mockridge
+Gilbert Wimple
+Arnold Peasegood
+Miriam Strout|healer strout
+Augustus Pye
+Mungo Bonham
+Jugson
+Crabbe Sr|mr crabbe|crabbe senior
+The Prime Minister|muggle prime minister|prime minister
+The Weird Sisters|weird sisters
+Myron Wagtail
+Stubby Boardman
+Aidan Lynch
+Kenneth Towler
+Patricia Stimpson
+Stewart Ackerley
+Orla Quirke
+Graham Pritchard
+Laura Madley
+Emma Dobbs
+Kevin Entwhistle
+Wayne Hopkins
+Megan Jones
+Geoffrey Hooper
+Flora Carrow
+Hestia Carrow
+Bertram Aubrey
+Davey Gudgeon
+Lorcan Scamander
+Lysander Scamander
+Molly Weasley II
+Lucy Weasley
+# ---- history, books and stories inside the stories
+Merlin
+Morgana|morgan le fay
+Babbitty Rabbitty
+Sir Luckless
+Uric the Oddball
+Egbert the Egregious
+Barnabas the Barmy
+Gregory the Smarmy
+Urg the Unclean
+Adalbert Waffling
+Emeric Switch
+Libatius Borage
+Wilbert Slinkhard
+# ---- Fantastic Beasts
+Chastity Barebone
+Gnarlak
+Henry Shaw|henry shaw sr|senator shaw
+# ---- Hogwarts Legacy and Hogwarts Mystery
+Sebastian Sallow|sebastian
+Ominis Gaunt|ominis
+Poppy Sweeting
+Natsai Onai|natty|natty onai
+Professor Fig|eleazar fig|fig
+Ranrok
+Victor Rookwood
+Matilda Weasley|professor weasley
+Mirabel Garlick|professor garlick|garlick
+Aesop Sharp|professor sharp
+Dinah Hecat|professor hecat|hecat
+Abraham Ronen|professor ronen|ronen
+Mudiwa Onai|professor onai
+Chiyo Kogawa|madam kogawa|professor kogawa
+Satyavati Shah|professor shah
+Bai Howin|professor howin
+Agnes Scribner|librarian scribner|madam scribner
+Gladwin Moon
+Noreen Blainey|nurse blainey
+Amit Thakkar|amit
+Garreth Weasley|garreth
+Deek
+Anne Sallow
+Solomon Sallow
+Isidora Morganach|isidora
+Percival Rackham|professor rackham
+Charles Rookwood
+Niamh Fitzgerald
+San Bakar
+Lodgok
+Sirona Ryan
+Imelda Reyes
+Everett Clopton
+Leander Prewett
+Highwing
+Ben Copper
+Barnaby Lee
+Patricia Rakepick|rakepick|professor rakepick
+Chiara Lobosca
+Talbott Winger
+Jae Kim
+Andre Egwu
+Liz Tuttle
+Badeea Ali
+Ismelda Murk
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The same character twice: the second name is now a spelling of the first (see [add]).
+half-blood prince
+heir of slytherin
+nicholas de mimsy-porpington
+poppy pomfrey
+credence barebone
+# From fan fiction, not from the books, films or games.
+malfoid
+harry james potter-evans-verres
+# A bare surname shared by four characters.
+lestrange
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+tom riddle's basilisk|Basilisk

@@ -153,6 +153,9 @@ beluga sturgeon
 giant manta
 
 [add]
+pteranodon|pterodactyl|pterosaur|pterosaurs
+manatee|sea cow
+Indominus rex|indominus
 # ---- more spellings for answers the list already has
 elephant|elephants|bull elephant|jumbo
 african elephant|african bush elephant|african forest elephant|savanna elephant|bush elephant

@@ -1,0 +1,780 @@
+list: stars
+# Curated answers for the list "stars" (bank file l-stars.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   444 | Name a star
+# Open-ended: the sky has hundreds of stars with proper names, and plenty more that are famous under a catalogue
+# name. Added here: the traditional Arabic, Latin, Chinese and other names astronomers have made official, the
+# names chosen by public vote for stars with planets, the nearest stars, the record holders (biggest, heaviest,
+# oldest, farthest), famous variable stars, pulsars and white dwarfs, and well-known planet hosts.
+# Then: node tools/curate.js check stars
+
+[said]
+# Most said first: our own star, the one that shows north, the brightest in the night sky.
+sun
+north star
+sirius
+--- 3
+betelgeuse
+alpha centauri
+proxima centauri
+vega
+rigel
+antares
+arcturus
+--- 10
+aldebaran
+altair
+canopus
+deneb
+capella
+spica
+pollux
+castor
+procyon
+regulus
+fomalhaut
+barnards star
+algol
+mizar
+eta carinae
+achernar
+tau ceti
+alnitak
+mintaka
+alnilam
+--- 30
+# Past here an answer scores 70: stars a stargazer or a space-video watcher knows, but few say first.
+saiph
+mira
+alcor
+dubhe
+merak
+alkaid
+hadar
+acrux
+mimosa
+gacrux
+denebola
+albireo
+epsilon eridani
+kepler 22
+51 pegasi
+r136a1
+alioth
+shaula
+kochab
+elnath
+alphard
+mirfak
+hamal
+alpheratz
+schedar
+rasalhague
+eltanin
+adhara
+alhena
+enif
+markab
+ross 128
+gliese 581
+luhman 16
+61 cygni
+dschubba
+phecda
+megrez
+caph
+mirach
+almach
+wezen
+menkar
+diphda
+algieba
+sadr
+nunki
+vindemiatrix
+alnair
+peacock
+kepler 452
+kepler 186
+beta pictoris
+toi 700
+
+[lure]
+# The "nobody will say this" picks that lots of people say: the giants from the size-comparison videos, the witch
+# from the wizard books, the seven-planet system, the faint companion, the "alien megastructure" star and the
+# battle from the space show.
+uy scuti
+stephenson 2 18
+vy canis majoris
+bellatrix
+trappist 1
+sirius b
+tabbys star
+wolf 359
+
+[gem]
+# The star with the tongue-twister name, the farthest single star ever seen, the one that looks older than it
+# should, the pole star of the pyramid builders, the heart of a king, a prank spelled backwards, the reddest
+# naked-eye star, and the pair a desert-planet film made famous.
+zubenelgenubi
+earendel
+methuselah star
+thuban
+cor caroli
+sualocin
+garnet star
+kepler 16
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+sun|our sun|sol star|helios|sunne|soleil|el sol|our star|sun star|solar
+north star|polaris a|alpha ursae minoris|lodestar|lode star|stella polaris|polar star|northern star|polarus|polaris star|guiding star|alpha umi
+sirius|alpha canis majoris|sirus|serius|syrius|sirious|alpha cma|sothis|sirius star
+betelgeuse|alpha orionis|betelgeuese|betelgeuce|betelguise|betleguese|bettlejuice|beetle juice|betalgeuse|betelgeux|beteljuice|beatlejuice|alpha ori
+proxima centauri|proxima cen|alpha centauri c|proxima centuri|proxima centari|proxima centaurus|proxima centory|v645 centauri
+alpha centauri|alpha cen|alpha centauri a|alpha centauri b|toliman|rigil kent|alpha centari|alpha centuri|alpha centaurus|alpha centori|alfa centauri|alpha centauri ab
+vega|alpha lyrae|wega|vaga|alpha lyr|harp star
+rigel|beta orionis|rigal|riegel|rigle|beta ori|rigel a
+arcturus|alpha bootis|arcturis|arcturas|arctaurus|arturus|arktouros|alpha boo
+aldebaran|alpha tauri|aldebran|aldeberan|alderbaran|aldebaron|eye of the bull|bulls eye|alpha tau
+antares|alpha scorpii|antaries|antarus|anteres|heart of the scorpion|rival of mars|alpha sco
+canopus|alpha carinae|canopis|kanopus|canopas|suhail star
+capella|alpha aurigae|capela|cappella|goat star|alpha aur
+altair|alpha aquilae|altaire|altar star|altiar|alpha aql
+deneb|alpha cygni|denab|denneb|alpha cyg
+spica|alpha virginis|spika|speeka|alpha vir
+pollux|beta geminorum|polux|polluks|pollox
+castor|alpha geminorum|caster|kastor
+procyon|alpha canis minoris|procyan|prosyon|procion|little dog star|alpha cmi
+regulus|alpha leonis|regulas|regulis|cor leonis|lion heart star|alpha leo
+bellatrix|gamma orionis|belatrix|bellatricks|amazon star
+fomalhaut|alpha piscis austrini|fomalhault|formalhaut|fomalhot|fomalhout|fomalaut|fomalhaut a
+achernar|alpha eridani|achenar|akernar
+mimosa|beta crucis|beta cru
+acrux|alpha crucis|alpha cru|a crux
+gacrux|gamma crucis|gamma cru
+hadar|agena|beta cen|beta centari
+alnitak|zeta orionis|alnitac|al nitak
+alnilam|epsilon orionis|alnilan|al nilam
+mintaka|delta orionis|mintaca|mintika
+saiph|kappa orionis|saif
+algol|beta persei|algal|ghoul star|winking demon
+mira|omicron ceti|mira a|wonderful star|mira ceti
+mizar|zeta ursae majoris|mizer|mizzar
+alcor|80 ursae majoris|alkor|rider star
+dubhe|alpha ursae majoris|dubh|dubhe star
+merak|beta ursae majoris|merac
+alkaid|eta ursae majoris|benetnasch|benetnash|alkaide
+thuban|alpha draconis|thubin|tuban
+barnards star|barnard star|bernards star|barnards runaway star|barnards arrow|barnard|gliese 699
+wolf 359|cn leonis|wolf359|wolf three five nine
+tau ceti|tau cetus|tao ceti|tau seti|52 ceti
+uy scuti|u y scuti|uy scutti|uy scooti|uy scuty
+vy canis majoris|vy cma|vy canis major|vy canis majorus|vy canis majoras|vy cmajoris
+eta carinae|eta carina|eta car|eta argus|eta carinea
+trappist 1|trappist1|trappist one|trapist 1|trappist 1a|2mass j23062928 0502285
+sirius b|the pup|pup star|sirius beta
+denebola|beta leonis|denabola
+albireo|beta cygni|alberio|albeiro|albirio
+alioth|epsilon ursae majoris|alioth star
+phecda|gamma ursae majoris|phad|phekda
+megrez|delta ursae majoris|megres
+kochab|beta ursae minoris|kocab|kochab star
+rasalhague|alpha ophiuchi|ras alhague|rasalhauge
+shaula|lambda scorpii|shawla
+sargas|theta scorpii|girtab
+kaus australis|epsilon sagittarii
+nunki|sigma sagittarii|nunky
+alpheratz|alpha andromedae|sirrah|alpharatz|alpherat
+mirach|beta andromedae|mirak
+almach|gamma andromedae|almak|alamak
+hamal|alpha arietis|hemal
+sheratan|beta arietis|sharatan
+menkar|alpha ceti|menkab
+diphda|beta ceti|deneb kaitos|difda
+enif|epsilon pegasi|eniph
+markab|alpha pegasi|marchab
+scheat|beta pegasi|sheat
+algenib|gamma pegasi
+alphecca|alpha coronae borealis|alphekka|alfecca
+sadr|gamma cygni|sador
+algieba|gamma leonis|algeiba
+zosma|delta leonis|duhr
+alphard|alpha hydrae|alfard|solitary one|cor hydrae
+elnath|beta tauri|el nath|alnath
+alhena|gamma geminorum|almeisan
+mebsuta|epsilon geminorum
+wezen|delta canis majoris|wesen
+adhara|epsilon canis majoris|adara
+mirzam|beta canis majoris|murzim
+aludra|eta canis majoris
+menkalinan|beta aurigae|menkalina
+alderamin|alpha cephei|alderaimin
+errai|gamma cephei|alrai|er rai
+schedar|alpha cassiopeiae|schedir|shedir
+caph|beta cassiopeiae|chaph|kaff
+ruchbah|delta cassiopeiae|rukbah|ksora
+mirfak|alpha persei|mirphak|algenib persei
+unukalhai|alpha serpentis|unuk|cor serpentis|unukalhay
+zubenelgenubi|alpha librae|zuben elgenubi|zubenelgenubie|zubenelgenoobi|zuben el genubi|kiffa australis|zubenelgenubi star
+zubeneschamali|beta librae|zuben eschamali|zubenelschamali|kiffa borealis|zuben el chamali
+sabik|eta ophiuchi
+rastaban|beta draconis|alwaid
+eltanin|gamma draconis|eltamin
+epsilon eridani|ran|eps eridani|epsilon eridanus|epsilon eri
+61 cygni|bessels star|61 cyg|piazzis flying star|sixty one cygni
+stephenson 2 18|stephenson 2-18|st2 18|stephenson 218|stephenson 2 ds1|stephenson2 18|stephenson 2
+tabbys star|kic 8462852|tabby star|tabetha boyajians star|alien megastructure star|wtf star|tabbies star
+kepler 22|kepler22|kepler 22a
+51 pegasi|helvetios|51 peg|fifty one pegasi
+sigma octantis|south pole star|south star|southern pole star|sigma oct
+r136a1|r136 a1|rmc 136a1|r 136a1
+luhman 16|wise 1049 5319|luhman16
+ross 128|fi virginis|ross128
+lalande 21185|gliese 411|lalande star
+teegardens star|teegarden star|teegarden|so j025300 5 165258
+kapteyns star|kapteyn star|kapteyn|kapteyns
+van maanens star|van maanen 2|van maanen star|van maanen
+gliese 581|gj 581|gliese581|wolf 562
+methuselah star|hd 140283|methuselah|methusela star|methusaleh star|methuselahs star
+vindemiatrix|epsilon virginis|vindemiatrex|grape gatherer
+porrima|gamma virginis|arich
+sadalmelik|alpha aquarii
+sadalsuud|beta aquarii|sadalsud
+deneb algedi|delta capricorni|deneb al giedi
+nashira|gamma capricorni
+tarazed|gamma aquilae
+alshain|beta aquilae
+alnair|alpha gruis|al nair
+ankaa|alpha phoenicis|ankha
+atria|alpha trianguli australis
+miaplacidus|beta carinae
+avior|epsilon carinae
+naos|zeta puppis
+suhail|lambda velorum|al suhail
+menkent|theta centauri
+kaus media|delta sagittarii
+kaus borealis|lambda sagittarii
+acrab|beta scorpii
+dschubba|delta scorpii|dschuba|jubba
+# ---- bright stars with old names (the official proper names, each with its star-map letter)
+Peacock|alpha pavonis|peacock star
+Alnasl|gamma sagittarii|nash|nushaba|al nasl
+Ascella|zeta sagittarii
+Albaldah|pi sagittarii
+Rukbat|alpha sagittarii|alrami
+Arkab|arkab prior|arkab posterior|beta sagittarii
+Polis|mu sagittarii
+Terebellum|omega sagittarii
+Ainalrami|nu sagittarii
+Lesath|upsilon scorpii|lesuth
+Fang|pi scorpii
+Iklil|rho scorpii
+Jabbah|nu scorpii
+Alniyat|sigma scorpii|al niyat
+Paikauhale|tau scorpii
+Larawag|epsilon scorpii|wei star
+Xamidimura|mu1 scorpii
+Pipirima|mu2 scorpii
+Fuyue|g scorpii
+Yed Prior|delta ophiuchi|yed
+Yed Posterior|epsilon ophiuchi
+Cebalrai|beta ophiuchi|cheleb|kelb alrai
+Marfik|lambda ophiuchi
+Guniibuu|36 ophiuchi
+Kornephoros|beta herculis|korneforos
+Rasalgethi|alpha herculis|ras algethi|rasalgeti
+Sarin|delta herculis
+Marsic|kappa herculis
+Maasym|lambda herculis
+Cujam|omega herculis
+Izar|epsilon bootis|pulcherrima
+Muphrid|eta bootis|mufrid
+Nekkar|beta bootis
+Seginus|gamma bootis
+Alkalurops|mu bootis
+Xuange|lambda bootis
+Merga|38 bootis
+Nusakan|beta coronae borealis
+Zavijava|beta virginis|zavijah
+Zaniah|eta virginis
+Minelauva|delta virginis|auva
+Heze|zeta virginis
+Syrma|iota virginis
+Khambalia|lambda virginis
+Kang|kappa virginis
+Elgafar|phi virginis
+Chertan|theta leonis|chort|coxa
+Adhafera|zeta leonis|aldhafera
+Rasalas|mu leonis|ras elased borealis
+Alterf|lambda leonis
+Subra|omicron leonis
+Praecipua|46 leonis minoris
+Acubens|alpha cancri|sertan
+Tarf|beta cancri|altarf|al tarf
+Asellus Australis|delta cancri|southern donkey
+Asellus Borealis|gamma cancri|northern donkey
+Tegmine|zeta cancri
+Wasat|delta geminorum
+Mekbuda|zeta geminorum
+Propus|eta geminorum|tejat prior
+Tejat|mu geminorum|tejat posterior
+Alzirr|xi geminorum
+Jishui|omicron geminorum
+Gomeisa|beta canis minoris|gomeiza
+Furud|zeta canis majoris|phurud
+Muliphein|gamma canis majoris
+Unurgunite|sigma canis majoris
+Meissa|lambda orionis|heka
+Tabit|pi3 orionis
+Hatysa|iota orionis|nair al saif
+Thabit|upsilon orionis
+Arneb|alpha leporis
+Nihal|beta leporis
+Phact|alpha columbae|phakt
+Wazn|beta columbae|wezn
+Cursa|beta eridani|kursa
+Zaurak|gamma eridani
+Rana|delta eridani
+Azha|eta eridani
+Acamar|theta eridani
+Beid|omicron1 eridani
+Keid|omicron2 eridani|40 eridani|40 eridani a
+Zibal|zeta eridani
+Baten Kaitos|zeta ceti
+Kaffaljidhma|gamma ceti|kaffaljidma
+Alrescha|alpha piscium|alrisha|al rischa
+Fumalsamakah|beta piscium
+Torcular|omicron piscium
+Revati|zeta piscium
+Alpherg|eta piscium|kullat nunu
+Mesarthim|gamma arietis|mesartim
+Botein|delta arietis
+Bharani|41 arietis
+Mothallah|alpha trianguli|metallah|caput trianguli
+Ain|epsilon tauri|oculus boreus
+Tianguan|zeta tauri
+Prima Hyadum|gamma tauri|hyadum i
+Secunda Hyadum|delta tauri|hyadum ii
+Chamukuy|theta2 tauri
+Alcyone|eta tauri
+Atlas|27 tauri|atlas star
+Electra|17 tauri|electra star
+Maia|20 tauri|maia star
+Merope|23 tauri|merope star
+Taygeta|19 tauri
+Pleione|28 tauri
+Celaeno|16 tauri
+Asterope|sterope|21 tauri
+Almaaz|epsilon aurigae|al maaz|almaz
+Haedus|eta aurigae|hoedus ii
+Saclateni|zeta aurigae|sadatoni|hoedus i
+Hassaleh|iota aurigae|kabdhilinan
+Mahasim|theta aurigae
+Atik|omicron persei|omicron persei 8
+Menkib|xi persei
+Miram|eta persei
+Misam|kappa persei
+Segin|epsilon cassiopeiae
+Achird|eta cassiopeiae
+Fulu|zeta cassiopeiae
+Navi|gamma cassiopeiae|tsih|gamma cas
+Alfirk|beta cephei
+Kurhah|xi cephei
+Garnet Star|mu cephei|herschels garnet star|erakis|the garnet star
+Pherkad|gamma ursae minoris|pherkad major
+Yildun|delta ursae minoris
+Talitha|iota ursae majoris|talitha borealis|dnoces
+Tania Borealis|lambda ursae majoris
+Tania Australis|mu ursae majoris
+Alula Borealis|nu ursae majoris
+Alula Australis|xi ursae majoris
+Muscida|omicron ursae majoris
+Alkaphrah|kappa ursae majoris
+Taiyangshou|chi ursae majoris
+Chalawan|47 ursae majoris
+Cor Caroli|alpha canum venaticorum|charles heart|cor caroli regis martyris|heart of charles
+Chara|beta canum venaticorum|asterion
+La Superba|y canum venaticorum|superba
+Diadem|alpha comae berenices
+Altais|delta draconis|nodus secundus
+Aldhibah|zeta draconis
+Edasich|iota draconis
+Giausar|lambda draconis|giansar
+Grumium|xi draconis
+Alrakis|mu draconis|arrakis
+Alsafi|sigma draconis
+Athebyne|eta draconis
+Dziban|psi draconis
+Fafnir|42 draconis
+Tianyi|7 draconis
+Taiyi|8 draconis
+Sheliak|beta lyrae|shelyak
+Sulafat|gamma lyrae|sulaphat
+Aladfar|eta lyrae
+Fawaris|delta cygni|rukh
+Aljanah|epsilon cygni|gienah cygni
+Azelfafage|pi cygni|azelfafage star
+Sualocin|alpha delphini|svalocin
+Rotanev|beta delphini|rotanen
+Aldulfin|epsilon delphini|deneb dulfim
+Musica|18 delphini
+Kitalpha|alpha equulei|kitalphar
+Sham|alpha sagittae
+Anser|alpha vulpeculae
+Okab|zeta aquilae|deneb el okab
+Libertas|xi aquilae
+Alya|theta serpentis
+Gudja|kappa serpentis
+Homam|zeta pegasi
+Matar|eta pegasi
+Biham|theta pegasi|baham
+Sadalbari|mu pegasi
+Salm|tau pegasi
+Alkarab|upsilon pegasi
+Sadachbia|gamma aquarii
+Skat|delta aquarii|scheat aquarii
+Albali|epsilon aquarii
+Ancha|theta aquarii
+Situla|kappa aquarii
+Bunda|xi aquarii
+Algedi|alpha capricorni|giedi|prima giedi|al giedi
+Dabih|beta capricorni
+Alshat|nu capricorni
+Adhil|xi andromedae
+Nembus|51 andromedae
+Titawin|upsilon andromedae
+Veritate|14 andromedae
+Alsciaukat|31 lyncis
+Intercrus|41 lyncis
+Alkes|alpha crateris
+Alchiba|alpha corvi
+Kraz|beta corvi
+Gienah|gamma corvi|gienah corvi|gienah ghurab
+Algorab|delta corvi
+Minchir|sigma hydrae
+Ukdah|iota hydrae
+Zhang|upsilon hydrae
+Felis|hd 85951
+Brachium|sigma librae|cornu
+Zubenelhakrabi|gamma librae|zuben elakrab|zubenelakrab
+Meridiana|alpha coronae australis|alfecca meridiana
+Imai|delta crucis
+Ginan|epsilon crucis
+Aspidiske|iota carinae|turais|scutulum
+Markeb|kappa velorum
+Alsephina|delta velorum
+Regor|gamma velorum|suhail al muhlif
+Azmidi|xi puppis|asmidiske
+Tureis|rho puppis
+Tiaki|beta gruis
+Aldhanab|gamma gruis|al dhanab
+Wurren|zeta phoenicis
+Dalim|alpha fornacis
+Elkurud|theta columbae
+Sceptrum|53 eridani
+Beemim|upsilon3 eridani
+Theemin|upsilon2 eridani
+Angetenar|tau2 eridani
+Castula|upsilon2 cassiopeiae
+Meleph|epsilon cancri
+Nahn|xi cancri
+Piautos|lambda cancri
+Lilii Borea|39 arietis
+Ashlesha|epsilon hydrae
+Copernicus|55 cancri|55 cancri a|rho1 cancri
+Cervantes|mu arae
+Lich|psr b1257+12|psr 1257+12
+Tonatiuh|hd 104985
+Ogma|hd 149026
+# ---- names chosen by public vote for stars with planets
+Absolutno|xo 5
+Alasia|hd 168746
+Amadioha|hd 43197
+Amansinaya|wasp 34
+Anadolu|wasp 52
+Aniara|hd 102956
+Arcalis|arcalís|hd 131496
+Atakoraka|wasp 64
+Axolotl star|axólotl|hd 224693
+Ayeyarwady|hd 18742
+Baekdu|8 ursae minoris
+Belel|hd 181720
+Belenos|bélénos|hd 8574
+Berehynia|hat p 15
+Bibha|bibhā|hd 86081
+Bosona|hd 206610
+Bubup|hd 38283
+Buna|hd 16175
+Ceibo|hd 63454
+Chaophraya|wasp 50
+Chason|chasoň|hat p 5
+Chechia|hd 192699
+Citadelle|hd 1502
+Citala|citalá|hd 52265
+Cocibolca|hd 4208
+Dingolay|hd 96063
+Diwo|dìwö|wasp 17
+Diya|wasp 72
+Dofida|hd 117618
+Dombay|hat p 3
+Ebla|hd 218566
+Emiw|hd 7199
+Felixvarela|felix varela|bd 17 63
+Flegetonte|hd 102195
+Formosa|hd 100655
+Franz|hat p 14
+Funi|hd 109246
+Gakyid|hd 73534
+Gloas|wasp 13
+Gumala|hd 179949
+Hoggar|hd 28678
+Horna|hat p 38
+Hunahpu|hunahpú|hd 98219
+Hunor|hat p 2
+Illyrian|hd 82886
+Inquill|hd 156411
+Intan|hd 20868
+Irena|wasp 38
+Itonda|hd 208487
+Kalausi|hd 83443
+Kamuy|hd 145457
+Karaka|hd 137388
+Kaveh|hd 175541
+Koeia|hip 12961
+Koit|xo 4
+Lerna|hat p 42
+Liesma|hd 118203
+Lionrock|hd 212771
+Lucilinburhuc|hd 45350
+Lusitania|lusitânia|hd 45652
+Macondo|hd 93083
+Mago|hd 32518
+Mahsati|hd 152581
+Malmok|wasp 39
+Marohu|márohu|wasp 6
+Mazaalai|hat p 21
+Moldoveanu|xo 1
+Monch|mönch|hd 130322
+Montuno|wasp 79
+Morava|wasp 60
+Moriah|hat p 23
+Mouhoun|hd 30856
+Mpingo|wasp 71
+Muspelheim|hat p 29
+Naledi|wasp 62
+Nasti|násti|hd 68988
+Natasha|hd 85390
+Nenque|hd 6434
+Nervia|hd 49674
+Nikawiy|hd 136418
+Nosaxa|hd 48265
+Nushagak|hd 17156
+Nyamien|wasp 15
+Parumleo|wasp 32
+Petra|wasp 80
+Phoenicia|hd 192263
+Pincoya|hd 164604
+Pipoltr|tres 3
+Poerava|hd 221287
+Rapeto|hd 153950
+Rosaliadecastro|rosalía de castro|rosalia de castro|hd 149143
+Sagarmatha|hd 100777
+Samaya|sāmaya|hd 205739
+Sansuna|hat p 34
+Shama|hd 99109
+Sharjah|hip 79431
+Sika|hd 181342
+Solaris|bd+14 4559
+Sterrennacht|hat p 6|starry night star
+Stribor|hd 75898
+Taika|hat p 40
+Tangra|wasp 21
+Tapecue|hd 63765
+Tevel|hat p 9
+Timir|hd 148427
+Tislit|wasp 161
+Tojil|wasp 22
+Tuiren|hat p 36
+Tupa|tupã|hd 108147
+Tupi|hd 23079
+Uklun|hd 102117
+Uruk|hd 231701
+Xihe|hd 173416
+Alruba|hd 161693
+# ---- the neighbours: stars within a few dozen light years
+Luytens star|luyten star|gliese 273|luyten
+Ross 154|v1216 sagittarii
+Ross 248|hh andromedae
+Ross 614|v577 monocerotis
+Lacaille 9352|gliese 887
+Lacaille 8760|ax microscopii
+Groombridge 34|gx andromedae
+Groombridge 1830|argelanders star
+Struve 2398|gliese 725
+Kruger 60|dq cephei
+UV Ceti|luyten 726 8|bl ceti|luytens flare star
+YZ Ceti|gliese 54 1
+EZ Aquarii|gliese 866
+Gliese 1061|gj 1061
+Gliese 876|gj 876|il aquarii
+Gliese 436|gj 436|noquisi
+Gliese 667|gliese 667 c|gj 667 c|gliese 667c
+Gliese 710|gj 710
+Gliese 229|gj 229
+Gliese 832|gj 832
+Gliese 445|gj 445|ac+79 3888
+Gliese 570|gj 570
+Gliese 1214|gj 1214|orkaria
+Gliese 12|gj 12
+Wolf 1061|gliese 628
+Wolf 1069|gj 1005
+Wolf 424|fl virginis
+AD Leonis|gliese 388
+EV Lacertae|gliese 873
+Scholzs star|scholz star|wise j072003 20 084651 2|scholz
+Van Biesbroecks star|vb 10|van biesbroeck star
+Epsilon Indi|eps indi|epsilon indi a
+Delta Pavonis|del pavonis
+Zeta Reticuli|zeta 1 reticuli|zeta 2 reticuli|zeta reticuli star
+Zeta Tucanae|zeta tuc
+Beta Hydri|bet hydri
+82 Eridani|e eridani|82 g eridani
+70 Ophiuchi|70 oph
+Xi Bootis|xi boo
+Eta Cassiopeiae B|eta cas b
+18 Scorpii|18 sco|solar twin
+16 Cygni|16 cygni a|16 cygni b
+Beta Comae Berenices|beta comae
+Procyon B|procyon beta
+40 Eridani B|omicron2 eridani b|keid b
+# ---- the record holders: biggest, heaviest, brightest, oldest, farthest
+WOH G64|woh g 64|wohg64
+NML Cygni|nml cyg|v1489 cygni
+KY Cygni|ky cyg
+VV Cephei|vv cep
+RW Cephei|rw cep
+V354 Cephei
+KW Sagittarii|kw sgr
+AH Scorpii|ah sco
+Westerlund 1 26|westerlund 1-26|w26|westerlund 26
+WOH S170|woh s 170
+R Doradus|r dor
+CW Leonis|irc+10216|irc 10216
+Pistol Star|v4647 sagittarii|the pistol star
+Rho Cassiopeiae|rho cas
+P Cygni|34 cygni
+S Doradus|s dor
+AG Carinae|ag car
+Zeta Ophiuchi|zeta oph|runaway star
+Plasketts star|plaskett star|hr 2422|v640 monocerotis
+WR 104|pinwheel star|wolf rayet 104
+WR 124|wolf rayet 124
+WR 140|wolf rayet 140
+Apep|apep star|2xmm j160050 7 514245
+V838 Monocerotis|v838 mon
+Przybylskis star|przybylski star|hd 101065|v816 centauri
+Earendel|whl0137 ls|earendil|morning star earendel|aerendel
+Icarus|macs j1149 lensed star 1|icarus star|ls1
+Godzilla|godzilla star|sunburst arc star
+Mothra|mothra star|eman 3
+S2|s0 2|s02|s2 star|s0-2
+HE 1523 0901|he 1523-0901
+SMSS J0313|smss j031300 36 670839 3|smss j031300
+Sneden star|snedens star|cs 22892 052
+BPM 37093|lucy|diamond star|lucy star|v886 centauri
+# ---- famous variable, double and new stars
+Delta Cephei|del cephei|delta cep
+RR Lyrae|rr lyr
+T Tauri|t tau
+T Coronae Borealis|blaze star|t crb|the blaze star
+R Coronae Borealis|r crb|fade out star
+Chi Cygni|chi cyg
+R Leonis|r leo
+R Scuti|r sct
+RV Tauri|rv tau
+Eta Aquilae|eta aql|bezek
+Delta Scuti|del scuti
+Gamma Doradus|gam doradus
+W Ursae Majoris|w uma
+U Geminorum|u gem
+SS Cygni|ss cyg
+FU Orionis|fu ori
+Epsilon Lyrae|double double|eps lyrae
+Theta1 Orionis C|theta orionis c|trapezium star
+Sigma Orionis|sig orionis
+Rho Ophiuchi|rho oph
+Tychos star|tycho star|sn 1572|tychos supernova|tychos nova|b cassiopeiae
+Keplers star|kepler star|sn 1604|keplers supernova|keplers nova
+Sanduleak 69 202|sanduleak -69 202|sn 1987a|sanduleak
+# ---- dead stars: pulsars and other neutron stars
+Crab Pulsar|psr b0531+21|crab nebula pulsar|crab pulsar star
+Vela Pulsar|psr b0833 45|vela x
+Geminga|geminga pulsar
+PSR B1919+21|lgm 1|cp 1919|psr 1919+21|little green men 1|first pulsar
+Hulse Taylor pulsar|psr b1913+16|hulse-taylor binary|hulse taylor
+Black Widow Pulsar|psr b1957+20
+SGR 1806 20|sgr 1806-20
+Calvera|calvera star|1rxs j141256 0+792204
+# ---- well-known stars with planets
+Kepler 452|kepler452|kepler 452a
+Kepler 186|kepler186
+Kepler 16|kepler16|kepler 16ab|tatooine star
+Kepler 442|kepler442
+Kepler 62|kepler62
+Kepler 90|kepler90
+Kepler 11|kepler11
+Kepler 10|kepler10
+Kepler 444|kepler444
+Kepler 438|kepler438
+Kepler 1649|kepler1649
+Kepler 69|kepler69
+Kepler 36|kepler36
+Kepler 47|kepler47
+TOI 700|toi700|toi-700
+TOI 715|toi715
+K2 18|k2-18|k218
+LHS 1140|gj 3053
+LHS 3844|batsu
+L 98 59|l98 59|l 98-59
+LP 890 9|speculoos 2|toi 4306
+HD 209458|osiris star|v376 pegasi
+HD 189733|v452 vulpeculae
+HD 40307|hd40307
+HD 10180|hd10180
+HD 80606|hd80606
+HD 69830|hd69830
+HR 8799|hr8799|v342 pegasi
+Beta Pictoris|beta pic|bet pictoris|beta pictorus
+AU Microscopii|au mic
+PDS 70|v1032 centauri
+HL Tauri|hl tau
+Tau Bootis|tau boo
+Rho Coronae Borealis|rho crb
+70 Virginis|70 vir
+14 Herculis|14 her
+WASP 12|wasp12
+WASP 121|wasp121|dilmun
+WASP 76|wasp76
+WASP 96|wasp96
+WASP 107|wasp107
+WASP 43|wasp43|gnomon
+WASP 18|wasp18
+WASP 69|wasp69|wouri
+KELT 9|kelt9|hd 195689
+HAT P 7|hat p7|kepler 2
+HAT P 11|hat p11|kepler 3
+CoRoT 7|corot7
+TrES 2|tres2|kepler 1
+Gliese 486|gj 486|gar|wolf 437
+Gliese 3470|gj 3470|kaewkosin
+Gliese 367|gj 367|ananuca
+Gliese 357|gj 357
+Gliese 163|gj 163
+Aiolos|hd 95086
+
+[drop]
+
+[show]

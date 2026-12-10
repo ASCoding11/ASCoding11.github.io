@@ -1,0 +1,102 @@
+list: shakespeare
+# Curated answers for the list "shakespeare" (bank file l-shakespeare.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   239 | Name a Shakespeare play
+# A closed set, checked play by play: the 36 plays of the First Folio, plus Pericles, The Two Noble Kinsmen and
+# Edward III. The two parts of Henry IV count as one answer and so do the three parts of Henry VI, which makes 36
+# answers. Three more are added below: the two lost plays, Cardenio and Love's Labour's Won, and Sir Thomas More,
+# which he wrote a part of and which modern complete editions print. Every play also gets the short titles people
+# really use ("Lear", "Much Ado", "Two Gents", "the Scottish play") and the usual misspellings.
+# Then: node tools/curate.js check shakespeare
+
+[said]
+# What people actually say, most said first: the three taught in every school, then the other big tragedies and
+# comedies, then the plays people know by name.
+romeo and juliet
+hamlet
+macbeth
+--- 3
+a midsummer nights dream
+othello
+julius caesar
+king lear
+the tempest
+much ado about nothing
+twelfth night
+--- 10
+as you like it
+richard iii
+henry v
+antony and cleopatra
+the comedy of errors
+the winters tale
+henry iv
+measure for measure
+alls well that ends well
+the merry wives of windsor
+loves labours lost
+richard ii
+henry viii
+
+[lure]
+# The "clever" picks lots of people reach for once the big three are gone.
+the merchant of venice
+the taming of the shrew
+titus andronicus
+
+[gem]
+# Real plays that few people can name: the shipwreck romance, the British king and his lost sons, the rich man who
+# turns on Athens, the history play nobody stages, the last play (shared with John Fletcher) and the Trojan War one.
+pericles
+cymbeline
+timon of athens
+king john
+the two noble kinsmen
+troilus and cressida
+
+[deep]
+# Nothing to write: Coriolanus, Henry VI, The Two Gentlemen of Verona and Edward III are deep because no said line
+# names them.
+
+[add]
+# ---- short titles, full titles and misspellings
+romeo and juliet|romeo & juliet|romeo juliet|romeo n juliet|romeo|the tragedy of romeo and juliet|romeo and julliet|romeo and juliette|romeo and juilet|romeo + juliet
+hamlet|the tragedy of hamlet|hamlet prince of denmark|the tragedy of hamlet prince of denmark|hamlett|hamlit
+macbeth|the tragedy of macbeth|mac beth|the scottish play|scottish play|mcbeth|macbath|mackbeth
+othello|the tragedy of othello|othello the moor of venice|the moor of venice|otello|othelo|othello moor of venice
+king lear|lear|the tragedy of king lear|king leer|king lier
+a midsummer nights dream|midsummer|a midsummers night dream|midsummers night dream|midsummer night dream|a midsummer night dream|a mid summer nights dream|mid summer nights dream|midsummer nights|midsummers nights dream|a midsummers nights dream
+the tempest|tempest play|the tempast
+julius caesar|caesar|the tragedy of julius caesar|julius ceasar|julius cesar|julius caeser|ceasar|julias caesar
+much ado about nothing|much ado|much to do about nothing|much a do about nothing|much ado bout nothing|much adoo about nothing
+twelfth night|12th night|twelfth night or what you will|what you will|twelth night|twelveth night|twelfth knight|twelfth
+the merchant of venice|merchant|a merchant of venice|merchant of venise|the merchant of vennice
+as you like it|as u like it|as you like
+the taming of the shrew|taming the shrew|the shrew|shrew|taming of shrew|the taming of a shrew|taming of the shrew play
+richard iii|richard 3|richard the 3rd|king richard iii|richard third|the tragedy of richard iii|king richard the third|richard iii play
+henry v|henry 5|henry the 5th|king henry v|the life of henry the fifth|king henry the fifth|henry fifth
+antony and cleopatra|anthony and cleopatra|antony & cleopatra|antony cleopatra|mark antony and cleopatra|anthony & cleopatra|antony and cleo
+the winters tale|a winters tale|winter tale|the winter tale
+measure for measure|measure 4 measure|measure
+alls well that ends well|alls well|all is well that ends well|all well that ends well|alls well that end well
+the comedy of errors|a comedy of errors|comedy of error|errors
+coriolanus|the tragedy of coriolanus|coriolanis|coreolanus
+titus andronicus|titus|titus andronicas|the tragedy of titus andronicus|titus adronicus
+timon of athens|timon|the life of timon of athens|timon athens
+troilus and cressida|troilus & cressida|troilus|troilus and cresida|troilus cressida
+cymbeline|cymbaline|cymbeline king of britain|cymbelline|cymberline
+pericles|pericles prince of tyre|pericles of tyre
+the two gentlemen of verona|two gents|2 gentlemen of verona|two gentleman of verona|the two gentleman of verona|gentlemen of verona|two gentlemen
+loves labours lost|loves labour lost|loves labor lost|love labours lost|loves labors lost play|lll|love labors lost
+the merry wives of windsor|merry wives|the merry wives|merry wives of winsor|the merry wives of winsor
+richard ii|richard 2|richard the second|richard the 2nd|king richard ii|king richard the second
+henry iv|henry 4|henry the fourth|henry the 4th|henry iv part one|henry iv part two|henry iv part i|henry iv part ii|henry 4 part 1|henry 4 part 2|1 henry iv|2 henry iv|king henry iv|henry the fourth part 1|henry the fourth part 2|henry iv parts 1 and 2
+henry vi|henry 6|henry the sixth|henry the 6th|henry vi part one|henry vi part two|henry vi part three|henry 6 part 1|henry 6 part 2|henry 6 part 3|1 henry vi|2 henry vi|3 henry vi|king henry vi|henry the sixth part 1|henry the sixth part 2|henry the sixth part 3
+henry viii|henry 8|henry the eighth|henry the 8th|king henry viii|all is true|king henry the eighth
+king john|the life and death of king john|king jon
+the two noble kinsmen|noble kinsmen|2 noble kinsmen|two noble kinsman|the two noble kinsman
+edward iii|edward 3|edward the third|king edward iii|the reign of king edward iii|king edward the third
+# ---- the two lost plays, and the one he wrote a part of
+Cardenio|the history of cardenio|cardenio play
+Love's Labour's Won|loves labors won|loves labour won|loves labor won
+Sir Thomas More|thomas more|the book of sir thomas more

@@ -192,7 +192,6 @@ caernarfon
 merthyr tydfil
 pontypridd
 carmarthen
-folkestone
 royal tunbridge wells
 royal leamington spa
 great yarmouth
@@ -244,12 +243,10 @@ hove
 whitstable
 ramsgate
 skegness
-boston
 grantham
 southport
 macclesfield
 buxton
-rochdale
 bury
 accrington
 morecambe
@@ -295,7 +292,11 @@ sandwich
 
 [deep]
 # Nothing here: every hand-written answer is on the said list or a lure, and the data answers that no line
-# names are deep already.
+# names are deep already. Three towns of said-list size are left unnamed on purpose. Boston is a lure in the
+# "ends in ton" prompt and would lose that by being said. Rochdale and Folkestone each have a data spelling
+# that passes that prompt's filter wrongly: it is dropped below, but a named answer from the tail files is
+# carried in the rank line with every spelling it came with until the next full build, which would bring the
+# spelling straight back.
 
 [add]
 # Real towns and well-known villages the data missed. England first.
