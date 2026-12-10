@@ -367,7 +367,69 @@ snapper|silk
 bream|satin
 flounder|butt
 buckeye|pansies|commodores
+# Trout is its own fish, not every fish: it gets its own answer under [add].
+fish|trout
 
+# Plain words and nicknames the data took as animals (a moth group, a fish's market name, or nothing at all) that
+# a player could type as a joke and get 90 for: none of them names an animal anyone would recognise.
+triangle
+tissue
+fern
+phoenix
+clay
+sisters
+streak
+sunbeams
+spike
+twister
+spectacle
+inspector
+nutmeg
+smilers
+blues
+flame
+simian
+chaser
+spotty
+rover
+mocha
+flashers
+snouts
+mao
+zona
+zono
+juba
+smok
+tras
+vily
+navi
+boop
+walking dandruff
+three spined stickleback|doctor
+yellowtail snapper|cola
+african arowana|no name
+puddingwife wrasse|lawyer
+chimango caracara|its an eagle
+brown moray eel|greek
+tomtate|seize
+tomtate|caesar
+walkingsticks|stick animals
+black triggerfish|niger head
+zebra mosaic|mosaic
+crested penguin|jumping jacks
+orangeback angelfish|jumping bean
+large tree finch|shell
+jack|deady
+grunt|jolle cocoon
+wafer
+pink
+reds
+white
+german
+chief
+stranger
+elf
+indian ornamental
 [add]
 # The names the drops above took off the wrong animal, given to the right one.
 Kelpie|australian kelpie
@@ -439,3 +501,4 @@ Italian greyhound
 Irish terrier
 Icelandic horse
 Japanese chin
+Trout|trouts

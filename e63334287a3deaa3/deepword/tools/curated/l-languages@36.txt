@@ -92,3 +92,7 @@ dhivehi
 okinawan
 
 [drop]
+# Feed answers that are not Asian languages. Portuguese (East Timor, Macau) and Greek (Cyprus) stay.
+french
+spanish
+ukrainian

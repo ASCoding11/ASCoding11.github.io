@@ -1,22 +1,87 @@
 prompt: 280 | Name a sport that starts with S
-# List "sports", filter ^s. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The big S sports first, then the Olympic ones, then backyard and beach games. Every sport on the list that
+# starts with S counts here without a line.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+soccer
+swimming
+softball
+--- 3
+skiing
+skateboarding
+surfing
+snowboarding
+squash
+sailing
+sprinting
+--- 10
+shot put
+scuba diving
+skydiving
+speed skating
+ski jumping
+sumo
+skeleton
+synchronized swimming
+show jumping
+sledding
+snooker
+skipping
+steeplechase
+strongman
+spikeball
+snorkeling
+shooting
+shuffleboard
+sand volleyball
+street hockey
+--- 30
+snowshoeing
+snowmobiling
+surf lifesaving
+sled hockey
+slalom
+speedway
+sambo
+super g
+stock car racing
+skimboarding
+sandboarding
+stoolball
+soft tennis
+snow tubing
+sport climbing
+stickball
+scootering
+slacklining
+skittles
+sitting volleyball
+snow volleyball
+ski racing
+snowkiting
+springboard diving
+snowboard cross
+slopestyle
+sea kayaking
 
 [lure]
+sepak takraw
+speedcubing
+sport stacking
+shin kicking
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+shinty
+savate
+skijoring
+schwingen
+swimrun
+ski mountaineering
+speed climbing
+sipa
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

@@ -221,12 +221,13 @@ equestrian|horseback|equestrianism
 water skiing|water ski
 skeleton|skeleton sled
 hiking|backpacking
+hunting|bowhunting|bow hunting
 sled hockey|sledge hockey|para ice hockey
 floorball|unihockey
 street hockey|ball hockey
 race walking|racewalking|speed walking
 harness racing|trotting
-greyhound racing|dog racing
+
 wheelchair rugby|murderball
 windsurfing|sailboarding
 powerboat racing|hydroplane racing

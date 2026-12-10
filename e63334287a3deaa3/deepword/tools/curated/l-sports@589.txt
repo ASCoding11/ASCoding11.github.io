@@ -1,22 +1,95 @@
 prompt: 589 | Name a sport that is played with a net
-# List "sports", filter ^(tennis|volleyball|badminton|table tennis|soccer|hockey|basketball|handball|water polo|netball|lacrosse|pickleball|beach volleyball|sand volleyball|field hockey|padel|paddle tennis|platform tennis|sepak takraw|futsal|beach soccer|floorball|footvolley|beach tennis|real tennis|soft tennis|wheelchair tennis|wheelchair basketball|sitting volleyball|bossaball|spikeball|fishing|gaelic football|hurling|bandy|roller hockey|street hockey|ringette|broomball|canoe polo|tchoukball|sled hockey|goalball|blind football|beach handball|snow volleyball|camogie|shinty|box lacrosse|walking football|walking netball)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The filter names 51 sports with a net over the court or in the goal. Fishing passes too: anglers land fish
+# with a net, so it stays. Missing net games are let in under [add]. No net in crossminton, korfball or quadball.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+volleyball
+tennis
+basketball
+--- 3
+badminton
+soccer
+table tennis
+pickleball
+hockey
+beach volleyball
+lacrosse
+--- 10
+netball
+water polo
+field hockey
+handball
+spikeball
+futsal
+fishing
+padel
+sand volleyball
+paddle tennis
+platform tennis
+beach soccer
+wheelchair basketball
+wheelchair tennis
+beach tennis
+street hockey
+roller hockey
+ringette
+broomball
+sled hockey
+--- 30
+gaelic football
+hurling
+sitting volleyball
+box lacrosse
+walking football
+snow volleyball
+real tennis
+soft tennis
+walking netball
+blind football
+beach handball
+goalball
+3x3 basketball
+streetball
 
 [lure]
+sepak takraw
+bossaball
+teqball
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+fistball
+footvolley
+tchoukball
+ball badminton
+wallyball
+throwball
+arena football
+canoe polo
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Arena football is the indoor game with rebound nets beside the goal posts. Horseball scores through a
+# netted hoop; cycle ball and motoball into netted goals.
+fistball
+wallyball
+throwball
+newcomb ball
+footbag net
+jianzi
+sipa
+peteca
+ball badminton
+pop tennis
+racketlon
+teqball
+3x3 basketball
+streetball
+powerchair football
+amputee football
+arena football
+cycle ball
+horseball
+motoball
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

@@ -1,22 +1,139 @@
 prompt: 598 | Name a sport where you would wear a helmet
-# List "sports", filter ^(american football|hockey|baseball|cricket|cycling|skateboarding|skiing|snowboarding|lacrosse|bmx|mountain biking|nascar|formula 1|motocross|karting|rock climbing|bobsled|luge|skeleton|polo|equestrian|horse racing|rodeo|softball|roller derby|kayaking|rafting|sled hockey|skydiving|kendo|show jumping|eventing|rallying|drag racing|indycar|motogp|speedway|snowmobiling|roller hockey|scootering|longboarding|ice climbing|mountaineering|hurling|camogie|ski jumping|hang gliding|paragliding|white water rafting|caving|zip lining|ringette|broomball|downhill mountain biking|freestyle skiing|inline skating)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The filter names 56 helmet sports, all correct (batters in cricket and baseball, riders, climbers, paddlers).
+# Under [add]: the other racing and cycling events, field hockey and bandy (keepers and players), the
+# gridiron codes, taekwondo, short track skating, jousting and more.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+american football
+hockey
+baseball
+--- 3
+cycling
+skateboarding
+snowboarding
+skiing
+lacrosse
+softball
+bmx
+--- 10
+motocross
+nascar
+formula 1
+cricket
+horse racing
+rock climbing
+bobsled
+mountain biking
+equestrian
+karting
+skeleton
+luge
+roller derby
+rodeo
+polo
+hurling
+skydiving
+longboarding
+inline skating
+scootering
+--- 30
+show jumping
+kayaking
+rafting
+drag racing
+indycar
+motogp
+rallying
+speedway
+snowmobiling
+roller hockey
+sled hockey
+taekwondo
+canadian football
+arena football
+field hockey
+ski jumping
+mountaineering
+caving
+zip lining
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+camogie
+bandy
+ringette
+horseball
+jousting
+kendo
+ice cross downhill
+canoe slalom
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Boxing: young and amateur boxers wear headguards. Fencing: the mask is a helmet in all but name.
+boxing
+fencing
+short track speed skating
+field hockey
+street hockey
+canadian football
+arena football
+bandy
+taekwondo
+jousting
+road cycling
+track cycling
+cyclocross
+bmx racing
+bmx freestyle
+gravel racing
+keirin
+handcycling
+wheelchair racing
+mountainboarding
+roller skiing
+ski mountaineering
+ski cross
+snowboard cross
+speed skiing
+ice cross downhill
+ice speedway
+supercross
+freestyle motocross
+superbike racing
+sidecar racing
+rallycross
+autocross
+hill climbing
+endurance racing
+touring car racing
+formula e
+truck racing
+off road racing
+dirt track racing
+sprint car racing
+demolition derby
+soapbox racing
+lawn mower racing
+monster trucks
+powerboat racing
+canoe slalom
+whitewater kayaking
+canyoning
+coasteering
+abseiling
+paramotoring
+wingsuit flying
+base jumping
+indoor skydiving
+bull riding
+endurance riding
+mounted games
+horseball
+polo cross
+cave diving
+enduro
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

@@ -1,22 +1,60 @@
 prompt: 606 | Name a sport with exactly six letters
-# List "sports", filter ^[a-z][a-z][a-z][a-z][a-z][a-z]$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The six-letter sports people find first. Every name or spelling on the list with exactly six letters counts.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+soccer
+tennis
+hockey
+--- 3
+boxing
+skiing
+karate
+rowing
+diving
+squash
+hiking
+--- 10
+biking
+ballet
+futsal
+nascar
+discus
+trials
+riding
+tubing
+caving
+moguls
+slalom
+pelota
+hammer
+sprint
+gaming
+boccia
+motogp
+enduro
+hurdle
+tenpin
+--- 30
+rugger
+luging
+inline
+bungee
+sevens
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+shinty
+savate
+keirin
+quoits
+molkky
+shinny
+roping
+aikido
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

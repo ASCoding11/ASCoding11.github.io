@@ -1,22 +1,78 @@
 prompt: 597 | Name a sport where you aim at a target
-# List "sports", filter ^(archery|darts|bowling|golf|curling|biathlon|cornhole|horseshoes|bocce|boccia|croquet|shuffleboard|billiards|disc golf|lawn bowls|petanque|mini golf|paintball|laser tag|archery tag|skittles|quoits|ring toss|ladder golf|kubb|molkky|footgolf|tiddlywinks)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The filter names 28 target sports, all fair (the hole in golf and the pins in bowling are targets). Missing
+# ones go under [add]: shooting, the throwing sports, the other kinds of bowling and the flicking board games.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+archery
+darts
+golf
+--- 3
+bowling
+cornhole
+mini golf
+billiards
+shooting
+curling
+paintball
+--- 10
+disc golf
+horseshoes
+bocce
+laser tag
+biathlon
+lawn bowls
+shuffleboard
+croquet
+ring toss
+petanque
+skittles
+boccia
+ladder golf
+clay pigeon shooting
+axe throwing
+top golf
+quoits
+washers
+knife throwing
+archery tag
+--- 30
 
 [lure]
+tiddlywinks
+kubb
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+kyudo
+tejo
+crokinole
+carrom
+ice stock sport
+molkky
+mounted archery
+candlepin bowling
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Tent pegging is spearing a small peg in the ground from a galloping horse.
+shooting
+clay pigeon shooting
+axe throwing
+knife throwing
+kyudo
+mounted archery
+candlepin bowling
+duckpin bowling
+nine pin bowling
+washers
+table shuffleboard
+carrom
+crokinole
+tejo
+ice stock sport
+pitch and putt
+top golf
+gateball
+tent pegging
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

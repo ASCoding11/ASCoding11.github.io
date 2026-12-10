@@ -1,22 +1,106 @@
 prompt: 595 | Name a sport done on wheels
-# List "sports", filter ^(cycling|skateboarding|bmx|mountain biking|roller skating|inline skating|roller derby|nascar|formula 1|motocross|karting|rallying|drag racing|indycar|motogp|speedway|drifting|monster trucks|roller hockey|scootering|longboarding|unicycling|wheelchair basketball|wheelchair rugby|wheelchair tennis|triathlon|road cycling|track cycling|cyclocross|bmx racing|bmx freestyle|downhill mountain biking|duathlon|harness racing|street hockey)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The filter names 35 sports on wheels. Street hockey is dropped: it is mostly played in shoes, and roller hockey
+# is its game on skates. Under [add]: the other motor and cycle races, wheelchair racing and handcycling,
+# roller skiing, land sailing, soapbox and lawn mower racing, and the ball games played on bikes and motorbikes.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+skateboarding
+cycling
+roller skating
+--- 3
+bmx
+nascar
+formula 1
+mountain biking
+karting
+motocross
+scootering
+--- 10
+roller derby
+drag racing
+monster trucks
+indycar
+wheelchair basketball
+longboarding
+inline skating
+roller hockey
+rallying
+drifting
+motogp
+unicycling
+speedway
+road cycling
+track cycling
+wheelchair racing
+triathlon
+downhill mountain biking
+bmx racing
+bmx freestyle
+--- 30
+harness racing
+wheelchair tennis
+wheelchair rugby
+cyclocross
+duathlon
+supercross
+demolition derby
+formula e
+freestyle motocross
+superbike racing
+endurance racing
+dirt track racing
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+artistic cycling
+cycle ball
+soapbox racing
+lawn mower racing
+land sailing
+roller skiing
+tractor pulling
+keirin
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+roller skiing
+wheelchair racing
+handcycling
+bicycle polo
+cycle ball
+artistic cycling
+keirin
+gravel racing
+soapbox racing
+lawn mower racing
+land sailing
+supercross
+freestyle motocross
+superbike racing
+sidecar racing
+rallycross
+autocross
+hill climbing
+endurance racing
+touring car racing
+formula e
+truck racing
+off road racing
+dirt track racing
+sprint car racing
+demolition derby
+tractor pulling
+motoball
+artistic roller skating
+enduro
+trials
+mountainboarding
+powerchair football
+wheelchair curling
+wheelchair fencing
+ice speedway
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+street hockey

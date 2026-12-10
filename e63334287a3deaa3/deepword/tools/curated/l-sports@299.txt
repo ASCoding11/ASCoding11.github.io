@@ -1,22 +1,124 @@
 prompt: 299 | Name a sport you do in or on the water
-# List "sports", filter ^(swimming|surfing|rowing|sailing|water polo|diving|kayaking|canoeing|rafting|paddleboarding|kitesurfing|windsurfing|wakeboarding|water skiing|synchronized swimming|scuba diving|snorkeling|free diving|cliff diving|fishing|triathlon)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The filter names 21 water sports, all correct. Many more happen in a pool, a river or the sea; they are let in
+# under [add].
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+swimming
+surfing
+water polo
+--- 3
+diving
+rowing
+sailing
+kayaking
+canoeing
+fishing
+water skiing
+--- 10
+scuba diving
+snorkeling
+paddleboarding
+wakeboarding
+synchronized swimming
+rafting
+jet skiing
+windsurfing
+kitesurfing
+bodyboarding
+triathlon
+cliff diving
+white water rafting
+dragon boat racing
+open water swimming
+water aerobics
+free diving
+lifesaving
+skimboarding
+high diving
+--- 30
+spearfishing
+wake surfing
+surf lifesaving
+powerboat racing
+kneeboarding
+fly fishing
+springboard diving
+platform diving
+wild swimming
+bodysurfing
+big wave surfing
+sea kayaking
+whitewater kayaking
+canoe slalom
+canoe sprint
+dinghy sailing
+coastal rowing
+ironman
+aquathlon
+cave diving
+canyoning
+wing foiling
 
 [lure]
+underwater hockey
+flyboarding
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+underwater rugby
+finswimming
+canoe polo
+outrigger canoeing
+coasteering
+bog snorkelling
+swimrun
+barefoot water skiing
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+jet skiing
+bodyboarding
+skimboarding
+wake surfing
+kneeboarding
+dragon boat racing
+canoe polo
+underwater hockey
+underwater rugby
+open water swimming
+wild swimming
+surf lifesaving
+lifesaving
+powerboat racing
+high diving
+platform diving
+springboard diving
+white water rafting
+coastal rowing
+dinghy sailing
+fly fishing
+spearfishing
+finswimming
+cave diving
+water aerobics
+aquathlon
+swimrun
+ironman
+canoe slalom
+canoe sprint
+sea kayaking
+whitewater kayaking
+outrigger canoeing
+bodysurfing
+big wave surfing
+wing foiling
+foil surfing
+barefoot water skiing
+coasteering
+ice swimming
+flyboarding
+bog snorkelling
+surf ski
+canyoning
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

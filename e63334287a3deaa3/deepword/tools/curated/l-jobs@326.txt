@@ -1,0 +1,74 @@
+prompt: 326 | Name a job that starts with P
+# List "jobs", filter ^p. Every line passes the filter as written ("postman" is the mail carrier).
+
+[said]
+police officer
+pilot
+plumber
+--- 3
+programmer
+principal
+president
+pharmacist
+photographer
+painter
+professor
+--- 10
+psychologist
+paramedic
+politician
+priest
+physician
+physical therapist
+personal trainer
+park ranger
+pediatrician
+postman
+physicist
+producer
+psychiatrist
+poet
+pastry chef
+publisher
+potter
+preacher
+porter
+prime minister
+--- 30
+personal assistant
+private investigator
+prison officer
+project manager
+pet groomer
+pet sitter
+pe teacher
+preschool teacher
+pro gamer
+public defender
+paralegal
+pianist
+pathologist
+philosopher
+podcaster
+product manager
+pharmacy technician
+personal shopper
+pool cleaner
+parking attendant
+playback singer
+publicist
+
+[lure]
+puppeteer
+pirate
+pope
+
+[gem]
+# Real P jobs a few players will know: the fossil scientist, the person who takes blood, the lender who holds
+# your watch, the foot doctor, the writer of plays, and the person who smooths walls.
+paleontologist
+phlebotomist
+pawnbroker
+podiatrist
+playwright
+plasterer

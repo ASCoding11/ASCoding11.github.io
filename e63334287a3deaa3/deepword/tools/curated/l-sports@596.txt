@@ -1,22 +1,76 @@
 prompt: 596 | Name a sport that involves an animal
-# List "sports", filter ^(equestrian|horse racing|rodeo|polo|dog sledding|fishing|hunting|show jumping|dressage|eventing|harness racing|greyhound racing|sheepdog trials|dog agility|pigeon racing|falconry|camel racing|barrel racing|polo cross|ice fishing|fly fishing)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The filter names 21 animal sports, all correct. Under [add]: the rodeo events, the dog sports, horse sports
+# from around the world (Argentina, Afghanistan, India) and the buffalo race of southern India.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+horse racing
+equestrian
+fishing
+--- 3
+rodeo
+polo
+hunting
+dog sledding
+show jumping
+bull riding
+barrel racing
+--- 10
+dressage
+greyhound racing
+dog agility
+harness racing
+falconry
+camel racing
+fly fishing
+ice fishing
+sheepdog trials
+eventing
+jousting
+team roping
+bronc riding
+steer wrestling
+polo cross
+endurance riding
 
 [lure]
+elephant polo
+pigeon racing
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+buzkashi
+pato
+skijoring
+flyball
+tent pegging
+kambala
+horseball
+equestrian vaulting
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+flyball
+dock diving
+canicross
+disc dog
+skijoring
+endurance riding
+equestrian vaulting
+reining
+bull riding
+bronc riding
+team roping
+steer wrestling
+mounted games
+tent pegging
+pato
+buzkashi
+horseball
+mounted archery
+carriage driving
+kambala
+elephant polo
+jousting
+spearfishing
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

@@ -444,3 +444,9 @@ wieliczka salt mine
 # (French islands in the southern Indian Ocean), Mount Pelee (Martinique) and Ilulissat Icefjord (Greenland). A
 # [drop] line in a prompt file only reaches answers the written filter lets through, so these need the feed itself
 # fixed (landmarks_europe in tools/sources-geo.js).
+# Feed answers outside Europe: the White House, Martinique, Greenland, the French southern islands.
+white house
+mount pelee
+ilulissat icefjord
+crozet islands
+ile amsterdam

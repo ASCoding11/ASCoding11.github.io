@@ -102,4 +102,9 @@ isla de mona
 # Bermuda is out in the Atlantic, about 1,500 km north of the Caribbean.
 bermuda
 # The data's region tags also let in the Isle of Man, New Caledonia, Peter I Island and "Caribbean" (the sea).
-# They come through the bank's own tag list, not this filter, so a [drop] here cannot reach them: see the report.
+# They come in through the data feed for this prompt; the lines at the end drop them.
+# (curate.js can now drop names a data feed adds to this prompt)
+isle of man
+new caledonia
+peter i island
+caribbean

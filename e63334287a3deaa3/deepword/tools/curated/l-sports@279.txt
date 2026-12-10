@@ -55,7 +55,6 @@ beach soccer
 gaga ball
 wallball
 stickball
-kickball
 
 [lure]
 sepak takraw
@@ -177,5 +176,6 @@ box lacrosse
 roller hockey
 street hockey
 table football
+tchoukball
 
 [drop]

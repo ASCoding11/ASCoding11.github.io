@@ -1,22 +1,97 @@
 prompt: 603 | Name a sport that ends in "ing"
-# List "sports", filter ing$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The everyday -ing sports first. Every sport on the list whose name ends in -ing counts without a line.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+swimming
+running
+bowling
+--- 3
+skiing
+skateboarding
+surfing
+boxing
+wrestling
+cycling
+snowboarding
+--- 10
+diving
+rowing
+sailing
+fishing
+cheerleading
+weightlifting
+ice skating
+figure skating
+rock climbing
+fencing
+curling
+kayaking
+hiking
+horse racing
+hunting
+skydiving
+sprinting
+bodybuilding
+powerlifting
+canoeing
+--- 30
+cross country skiing
+scuba diving
+snorkeling
+paddleboarding
+wakeboarding
+water skiing
+roller skating
+speed skating
+ski jumping
+bungee jumping
+mountain biking
+breakdancing
+show jumping
+jet skiing
+sledding
+skipping
+tumbling
+karting
+drifting
+rallying
+bouldering
+mountaineering
+dog sledding
+ice fishing
+fly fishing
+windsurfing
+kitesurfing
+bodyboarding
+longboarding
+scootering
+ballroom dancing
+power walking
+drag racing
+trail running
+ice climbing
+rafting
 
 [lure]
+cheese rolling
+wife carrying
+shin kicking
+speedcubing
+toe wrestling
+axe throwing
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+skijoring
+jousting
+tent pegging
+coasteering
+rogaining
+tractor pulling
+finswimming
+bog snorkelling
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

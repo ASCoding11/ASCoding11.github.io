@@ -1,22 +1,61 @@
 prompt: 601 | Name a sport that uses a board
-# List "sports", filter ^(snowboarding|skateboarding|surfing|paddleboarding|kitesurfing|windsurfing|wakeboarding|longboarding|bodyboarding|skimboarding|diving|chess|darts|shuffleboard|snowboard cross|wake surfing|cornhole|springboard diving|platform diving|snowkiting|sandboarding|kneeboarding|mountainboarding)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The filter names 23 board sports, all fair (a diving board, a dartboard, a chessboard, a cornhole board).
+# Under [add]: the other surf and snow events, the foil boards, the lifesaver's rescue board, the flicking
+# board games and chess boxing.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+skateboarding
+surfing
+snowboarding
+--- 3
+paddleboarding
+bodyboarding
+wakeboarding
+longboarding
+diving
+windsurfing
+kitesurfing
+--- 10
+skimboarding
+cornhole
+shuffleboard
+springboard diving
+sandboarding
+wake surfing
+kneeboarding
+snowboard cross
+platform diving
+big wave surfing
+halfpipe
+slopestyle
+big air
+surf lifesaving
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+carrom
+crokinole
+mountainboarding
+foil surfing
+wing foiling
+flyboarding
+table shuffleboard
+snowkiting
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+big wave surfing
+foil surfing
+wing foiling
+flyboarding
+carrom
+crokinole
+table shuffleboard
+halfpipe
+slopestyle
+big air
+surf lifesaving
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

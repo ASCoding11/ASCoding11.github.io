@@ -1,4 +1,171 @@
 list: athletes
+# Curated answers for the list "athletes" (bank file l-athletes.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   290 | Name a famous athlete
+#   297 | Name a famous basketball player (its own file, l-athletes@297.txt)
+# The data has nearly 12,000 sportspeople, so nothing is bulk-added. The work here is the said order (up to date to
+# December 2026: Shai Gilgeous-Alexander, Cooper Flagg, Lamine Yamal, the 2026 Winter Olympians), the few stars it
+# missed, and the actors, singers and presidents it let in for once having played a sport.
+# Then: node tools/curate.js check athletes
+
+[said]
+# Most said first: the GOAT arguments, then this decade's stars, then the legends.
+michael jordan
+lebron james
+cristiano ronaldo
+--- 3
+lionel messi
+tom brady
+serena williams
+stephen curry
+kobe bryant
+usain bolt
+simone biles
+--- 10
+michael phelps
+tiger woods
+muhammad ali
+babe ruth
+shohei ohtani
+patrick mahomes
+caitlin clark
+kylian mbappe
+neymar
+travis kelce
+shaquille oneal
+wayne gretzky
+pele
+roger federer
+rafael nadal
+novak djokovic
+david beckham
+mike tyson
+victor wembanyama
+luka doncic
+--- 30
+# Past here an answer scores 70: stars most people know, but few say first.
+aaron judge
+kevin durant
+giannis antetokounmpo
+nikola jokic
+erling haaland
+diego maradona
+magic johnson
+larry bird
+kareem abdul jabbar
+jackie robinson
+jesse owens
+venus williams
+coco gauff
+katie ledecky
+megan rapinoe
+alex morgan
+mia hamm
+lamine yamal
+jude bellingham
+mohamed salah
+vinicius junior
+harry kane
+shai gilgeous-alexander
+anthony edwards
+ja morant
+jayson tatum
+zion williamson
+bronny james
+cooper flagg
+angel reese
+a'ja wilson
+paige bueckers
+josh allen
+lamar jackson
+joe burrow
+jalen hurts
+saquon barkley
+travis hunter
+aaron rodgers
+peyton manning
+jerry rice
+deion sanders
+derek jeter
+mike trout
+juan soto
+sidney crosby
+alex ovechkin
+connor mcdavid
+lewis hamilton
+max verstappen
+conor mcgregor
+floyd mayweather
+jake paul
+canelo alvarez
+tony hawk
+shaun white
+chloe kim
+eileen gu
+mikaela shiffrin
+lindsey vonn
+ilia malinin
+noah lyles
+sha carri richardson
+gabby douglas
+sunisa lee
+jordan chiles
+ilona maher
+mondo duplantis
+carlos alcaraz
+jannik sinner
+aryna sabalenka
+scottie scheffler
+rory mcilroy
+jack nicklaus
+nadia comaneci
+carl lewis
+florence griffith joyner
+mark spitz
+eliud kipchoge
+mo farah
+sachin tendulkar
+virat kohli
+zinedine zidane
+ronaldinho
+johan cruyff
+wilt chamberlain
+bill russell
+tim duncan
+hank aaron
+willie mays
+lou gehrig
+bo jackson
+billie jean king
+dale earnhardt
+ayrton senna
+michael schumacher
+manny pacquiao
+ronda rousey
+dwayne johnson
+lando norris
+charles leclerc
+iga swiatek
+
+[lure]
+# The "clever" picks lots of people reach for: a racehorse, the all-sport Olympian, the golf-and-track pioneer.
+secretariat
+jim thorpe
+babe didrikson
+
+[gem]
+# Real legends a few players will know: the Hawaiian who spread surfing, the barefoot marathon champion, the
+# gymnast with 18 Olympic medals, the runner who won three distance golds in one Games, the "Flying Finn", the
+# polio survivor who won three sprint golds, and the long jumper whose 1968 leap stood for 23 years.
+duke kahanamoku
+abebe bikila
+larisa latynina
+emil zatopek
+paavo nurmi
+wilma rudolph
+bob beamon
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
@@ -13,3 +180,45 @@ Mariya Shurochkina
 Arturo Rodríguez|Arturo Rodriguez
 Francis Bell
 Kagiso Rabada
+# Stars of 2025 and 2026 and others the data missed (checked December 2026).
+Shai Gilgeous-Alexander|sga|shai gilgeous alexander
+Gout Gout
+Ilia Malinin
+Alysa Liu
+Eileen Gu|gu ailing
+Jordan Stolz
+Johannes Klaebo|johannes hoesflot klaebo|johannes høsflot klæbo|klaebo
+Federica Brignone
+Yoshinobu Yamamoto
+Cal Raleigh
+Travis Hunter
+Kenneth Walker III|kenneth walker
+Vinicius Junior|vinicius jr|vini jr|vinícius júnior
+Lando Norris
+Charles Leclerc
+Canelo Alvarez|canelo|saul alvarez|canelo álvarez
+Khabib Nurmagomedov|khabib
+Jon Jones
+Jalen Brunson
+Ilona Maher
+Stephen Nedoroscik
+Jordan Chiles
+Rebeca Andrade
+Elly De La Cruz
+
+[drop]
+# Famous for something else: actors, singers, writers and presidents who once played a sport.
+Bob Hope
+Rick Ross
+Nicholas Sparks
+Gerald Ford
+Nolan North
+Haruki Murakami
+Larry Fine
+Michael Landon
+Jack Warden
+Dean Martin
+John Wayne
+Bing Crosby
+George H. W. Bush
+George S. Patton
