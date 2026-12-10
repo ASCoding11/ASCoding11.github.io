@@ -26,12 +26,12 @@
 # ---------------------------------------------------------------- level A: must count
 59 | Elephants | same | elephant | a stray plural
 59 | foxes | same | fox | a stray -es
-644 | boxes | same | box | -es after x
+644 | boxes | count | box | -es after x (now written in as a spelling, so it counts exactly)
 109 | tomatoes | same | tomato | -es after o
 320 | churches | same | church | -es after ch
 310 | buses | same | bus | -es after s
 296 | heroes | same | hero | -es after o
-266 | watches | same | watch | -es after ch
+266 | watches | count | watch | -es after ch (now written in as a spelling, so it counts exactly)
 59 | snakes | same | snake | a word that ends in e takes -s: this is "snake" + s, not "snak" + es
 302 | capes | same | cape | the same: the plural of cape, not of cap
 59 | ponies | same | pony | -ies for -y
@@ -57,15 +57,15 @@
 63 | labrador dog | count | labrador | a generic word after
 109 | watermelons | same | watermelon | a stray plural
 109 | grapefruits | same | grapefruit | a stray plural
-234 | battle ship | same | battleship | a space put in
+234 | battle ship | count | battleship | a space put in (now written in as a spelling, so it counts exactly)
 255 | heliums | same | helium | a stray plural
 278 | tabletennis | same | table tennis | the space left out
 278 | baseballs | same | baseball | a stray plural
-300 | skyblue | same | sky blue | the space left out
-311 | pianos | same | piano | a stray plural
+300 | skyblue | count | sky blue | the space left out (now written in as a spelling, so it counts exactly)
+311 | pianos | count | piano | a stray plural (now written in as a spelling, so it counts exactly)
 320 | firestation | same | fire station | the space left out
 320 | sky scraper | same | skyscraper | a space put in
-92 | hedgehogs | same | hedgehog | a stray plural under a filter
+92 | hedgehogs | count | hedgehog | a stray plural under a filter (now written in as a spelling, so it counts exactly)
 92 | honeybadgers | same | honey badger | space and plural under a filter
 243 | The Lion King | exact | lion king | a leading "the"
 243 | beauty & the beast | exact | beauty and the beast | & is "and"
@@ -99,23 +99,23 @@
 5 | washingtn | fix | washington | a letter missing
 5 | pensilvanya | fix | pennsylvania | two slips in a long name
 5 | north carolna | fix | north carolina | a letter missing
-114 | chedar | fix | cheddar | a letter missing
+114 | chedar | count | cheddar | a letter missing (now written in as a spelling, so it counts exactly)
 22 | danub | fix | danube | a letter missing
 22 | missisipi | fix | mississippi | doubled letters left out
-63 | german shepard | fix | german shepherd | two slips in a long name
-63 | golden retreiver | fix | golden retriever | two letters swapped
-255 | oxygn | fix | oxygen | a letter missing
+63 | german shepard | count | german shepherd | two slips in a long name (now written in as a spelling, so it counts exactly)
+63 | golden retreiver | count | golden retriever | two letters swapped (now written in as a spelling, so it counts exactly)
+255 | oxygn | count | oxygen | a letter missing (now written in as a spelling, so it counts exactly)
 255 | carbn | fix | carbon | a letter missing, five letters typed
-300 | yelow | fix | yellow | a doubled letter left out
-300 | purpel | fix | purple | two letters swapped
+300 | yelow | count | yellow | a doubled letter left out (now written in as a spelling, so it counts exactly)
+300 | purpel | count | purple | two letters swapped (now written in as a spelling, so it counts exactly)
 0 | nigerai | fix | nigeria | two letters swapped
 0 | egipt | fix | egypt | one letter wrong
 243 | frozzen | fix | frozen | a doubled letter
 243 | the little mermiad | fix | little mermaid | two letters swapped, after "the"
 278 | soccor | fix | soccer | one letter wrong
 278 | voleyball | fix | volleyball | a doubled letter left out
-311 | saxaphone | fix | saxophone | one letter wrong
-311 | gitar | fix | guitar | a letter missing
+311 | saxaphone | count | saxophone | one letter wrong (now written in as a spelling, so it counts exactly)
+311 | gitar | count | guitar | a letter missing (now written in as a spelling, so it counts exactly)
 234 | monoply | fix | monopoly | a letter missing
 6 | bostn | fix | boston | a letter missing
 92 | horze | fix | horse | one letter wrong, under a filter
@@ -132,7 +132,7 @@
 5 | ohoi | button | ohio | four letters typed
 0 | nigera | button | nigeria | two known answers are one letter away (Nigeria, Niger): the player picks
 0 | nigera | button | niger | the second button
-63 | chiuaua | button | chihuahua | two slips in seven letters: too many to put right unasked
+63 | chiuaua | count | chihuahua | two slips in seven letters: too many to put right unasked (now written in as a spelling, so it counts exactly)
 109 | aple | button | apple | four letters typed
 59 | hooded pitohu | deep | hooded pitohui | a slip in a deep answer never counts by itself
 59 | hoffmans two toed sloth | deep | hoffmann's two-toed sloth | a doubled letter left out of a deep answer: still only offered

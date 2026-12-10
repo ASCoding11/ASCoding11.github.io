@@ -458,7 +458,9 @@ function compile(g, C, key) {
   const was = (g.bankRank && g.bankRank[key]) || {};
   for (const idx in was.p || {}) {
     if (!was.p[idx] || !was.p[idx].fa || !g.P.some(x => x.L === key && x.b === +idx)) continue;
-    const drop = new Set(String((P[idx] && P[idx].d) || '').split(';')), fa = String(was.p[idx].fa).split(';').filter(n => n && !drop.has(n));
+    // also minus what is no longer an answer of the list (a [drop] in the list file took it out)
+    if (!R.alive) R.alive = new Set(g.all(key).map(e => e.n));
+    const drop = new Set(String((P[idx] && P[idx].d) || '').split(';')), fa = String(was.p[idx].fa).split(';').filter(n => n && !drop.has(n) && R.alive.has(n));
     if (fa.length) (P[idx] || (P[idx] = {})).fa = fa.join(';');
   }
   // ---- the payload

@@ -1,0 +1,21 @@
+{
+  "kind": "feature",
+  "title": "Deepword: way more answers on every question",
+  "cover": "Way more answers",
+  "tags": ["Deepword"],
+  "items": [
+    "Every question now takes far more right answers: hundreds on most, thousands on the big ones.",
+    "Every question has real deep answers to find, including a Seafloor find worth 100.",
+    "Lots of wrong answers that used to sneak in no longer count.",
+    "New 2026 films, songs, games and roller coasters count too."
+  ],
+  "es": {
+    "Deepword: way more answers on every question": "Deepword: muchas más respuestas en cada pregunta",
+    "Way more answers": "Muchas más respuestas",
+    "Deepword": "Deepword",
+    "Every question now takes far more right answers: hundreds on most, thousands on the big ones.": "Cada pregunta acepta muchas más respuestas correctas: cientos en la mayoría y miles en las grandes.",
+    "Every question has real deep answers to find, including a Seafloor find worth 100.": "Cada pregunta tiene respuestas profundas de verdad, incluido un hallazgo del fondo marino que vale 100.",
+    "Lots of wrong answers that used to sneak in no longer count.": "Muchas respuestas incorrectas que antes se colaban ya no cuentan.",
+    "New 2026 films, songs, games and roller coasters count too.": "También cuentan películas, canciones, juegos y montañas rusas nuevos de 2026."
+  }
+}

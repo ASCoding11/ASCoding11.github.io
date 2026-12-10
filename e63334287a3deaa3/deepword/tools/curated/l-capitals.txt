@@ -427,7 +427,7 @@ honiara|honaira|honiarra|honeara|honiera
 port vila|port villa|porto vila
 nukualofa|nukualoffa|nukuolofa|nukalofa|nukualopha
 port moresby|port morseby|port moresbey|port moresbee|port morsby
-castries|castrees|casteries|castris
+castries|castrees|casteries
 kingstown|kingstwon
 st georges|st george|saint george
 roseau|rosseau|rosaeu
