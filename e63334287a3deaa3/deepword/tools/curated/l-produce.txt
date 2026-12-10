@@ -15,25 +15,111 @@ inherit: fruits vegetables berries
 # Then: node tools/curate.js check produce
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# No lines of its own ON PURPOSE (as in l-allanimals.txt): its own lines would come before every inherited one.
+# What people say for a fruit, a vegetable and a berry is in l-fruits.txt, l-vegetables.txt and l-berries.txt, and
+# all seven prompts that use this list have a filter and so their own file with their own order and Seafloor finds
+# (l-produce@141.txt ... l-produce@689.txt).
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Answers and spellings only this list needs: fruits and vegetables that start with P, M, B or C (the four letter
+# prompts) which l-fruits.txt does not have, and a few more names for ones it does.
+# ---- more spellings
+pear|packham pear|red pear|green pear
+bartlett pear|bartlett|williams bon chretien
+anjou pear|anjou|d anjou pear|danjou pear
+lemon|meyer lemon|eureka lemon
+mango|ataulfo mango|ataulfo|alphonso mango|alphonso|kent mango|tommy atkins|champagne mango|honey mango|manila mango|carabao mango
+fig|mission fig|black mission fig|calimyrna fig|brown turkey fig|common fig
+sour cherry|montmorency cherry|pie cherry|tart cherry|montmorency
+blood orange|moro orange|moro blood orange
+key lime|mexican lime
+green apple|mutsu|mutsu apple|crispin apple
+red apple|cripps pink|macoun|pippin
+grape|wild grape|muscat grapes|muscat grape|moscato grapes|crimson seedless|crimson grapes|black grape|purple grape
+passion fruit|maracuya|purple passion fruit|passion fruits|parcha
+pepino|melon pear|pepino dulce
+santa claus melon|piel de sapo|christmas melon
+sapodilla|chico|chiku|naseberry|ciku
+guava|pink guava|common guava|apple guava
+physalis|poha berry|poha|peruvian groundcherry
+plum|prune plum|italian plum|black plum|red plum|purple plum
+tomato|campari tomato|cocktail tomato
+pepper|pointed pepper|romano pepper|ramiro pepper|bullhorn pepper
+bird's eye chili|piri piri|peri peri|pili pili
+rocoto|manzano pepper|manzano
+pearl onion|pickling onion|button onion
+chard|perpetual spinach|chard leaves
+mint|peppermint|spearmint|mint leaves
+lentils|puy lentils|beluga lentils|black lentils
+black eyed peas|purple hull peas|crowder peas|field peas
+black beans|black turtle beans|turtle beans
+pattypan squash|patisson|peter pan squash
+red kuri squash|potimarron
+komatsuna|mustard spinach
+mustard greens|mustard cabbage|broadleaf mustard
+bitter melon|balsam pear|balsam apple
+porcini|bolete|boletus|cep mushroom
+kelp|bull kelp
+midgen berry|midyim|midyim berry
+potato|bintje|charlotte potato|cara potato|maincrop potato
+# ---- fruits and vegetables the list was missing
+Mamoncillo|spanish lime|quenepa|genip|guinep|limoncillo|mamon|chenet
+Mammee apple|mamey apple|mammee|south american apricot
+Mangaba
+Marang|tarap|johey oak
+Lucuma|lucmo
+Golden Delicious|golden delicious apple|yellow apple
+Monk fruit|luo han guo|monkfruit|lo han kuo
+Marian plum|plum mango|gandaria|maprang
+Malay apple|pomerac|mountain apple|malay rose apple|otaheite apple
+Palmyra fruit|ice apple|toddy palm fruit|nungu|palmyra palm fruit|tadgola
+Ponkan|ponkan orange
+Pitomba
+Peanut butter fruit|bunchosia
+Peacotum
+Babaco|champagne fruit
+Bullace|bullace plum
+Bush tomato|kutjera|akudjura
+Burdekin plum
+Burmese grape|mafai|latka
+Capulin|capulin cherry|capuli
+Carob|carob pod|locust bean|carob bean
+Cassabanana|musk cucumber|sikana
+Cocona
+Cocoplum|coco plum|icaco
+Cluster fig|gular|goolar
+Chiltepin|chiltepin pepper|chile tepin|bird pepper|tepin
+Malagueta pepper|malagueta
+Pequin pepper|pequin|piquin|chile pequin
+Paprika pepper|paprika|pimenton pepper
+Pea eggplant|turkey berry|pea aubergine|sundakkai
+Pacaya|pacaya palm
+Marrowfat peas|marrowfat pea|mushy peas|marrowfats
+Mitsuba|japanese wild parsley|japanese honewort
+Cauliflower mushroom|sparassis
+Milk cap|milkcap|milk cap mushroom
+Bladderwrack
+Wood apple|kaitha|kath bel
+Jocote|spanish plum|red mombin|purple mombin|ciruela
+Sweet lime|mosambi|mousambi|sweet limetta
+Etrog
+Wampee|wampi
+Rambai
+Davidson plum|davidsons plum
+Illawarra plum
+Lemon aspen
+Karonda|bengal currant
+Kokum|kokum fruit
+Lakoocha|monkey jack|lakuch
+Araza
+Uvaia
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

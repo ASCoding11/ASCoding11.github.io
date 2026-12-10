@@ -1,0 +1,414 @@
+list: ~147
+# Curated answers for the list "~147" (bank file p147.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   147 | Name a food that is yellow
+# Then: node tools/curate.js check ~147
+
+[said]
+# What a class would shout first: the fruit bowl, corn, then the dairy shelf.
+banana
+lemon
+corn
+--- 3
+cheese
+pineapple
+butter
+mustard
+egg yolk
+mango
+macaroni and cheese
+--- 10
+french fries
+popcorn
+honey
+yellow pepper
+squash
+potato chips
+pasta
+scrambled eggs
+lemonade
+yellow apple
+pear
+omelette
+potato
+cheddar
+american cheese
+pancakes
+waffles
+grapefruit
+cornbread
+custard
+--- 30
+# Past here an answer scores 70: yellow enough, but not what comes to mind first.
+yellow squash
+peach
+curry
+yellow cake
+twinkie
+yellow tomato
+nachos
+tortilla chips
+cheese pizza
+grilled cheese
+golden delicious
+chicken nuggets
+mayo
+apricot
+cantaloupe
+papaya
+passion fruit
+banana bread
+lemon cake
+lemon meringue pie
+cheetos
+doritos
+cheese puffs
+swiss
+gouda
+quesadilla
+hash browns
+fried chicken
+cornflakes
+cheerios
+corn dog
+yellow onion
+ginger
+caramel
+butterscotch
+pineapple juice
+yellow rice
+noodles
+banana pudding
+pound cake
+margarine
+velveeta
+chickpeas
+yellow beans
+vegetable oil
+vanilla ice cream
+lemon bars
+yellow jello
+banana milkshake
+yellow candy
+apple juice
+french toast
+potato salad
+egg salad
+vanilla pudding
+jackfruit
+flan
+taco
+candy corn
+
+[lure]
+# The "clever" picks lots of people reach for.
+starfruit
+turmeric
+saffron
+plantain
+yellow watermelon
+spaghetti squash
+hollandaise
+durian
+
+[gem]
+# Real, findable, and a small joy to think of.
+peeps
+lemon drops
+piccalilli
+canary melon
+golden kiwi
+omurice
+yellow pickled radish
+banana pepper
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+banana|yellow banana|ripe banana|cavendish banana
+lemon|meyer lemon|lemon slice|lemon wedge|lemon zest|lemon peel|lemon juice
+corn|sweetcorn|sweet corn|corn on the cob|maize|yellow corn|corn kernels|cob of corn|canned corn|corn cob
+cheese|yellow cheese|block of cheese|cheese cubes
+pineapple|pineapple chunks|pineapple rings|pineapple slices|canned pineapple|tinned pineapple|ananas
+butter|stick of butter|salted butter|butter stick|melted butter
+mustard|yellow mustard|american mustard|english mustard|dijon mustard|dijon|french mustard|hot dog mustard|honey mustard
+egg yolk|yolk|egg yolks|yolks|egg yellow|fried egg|sunny side up egg|hard boiled egg yolk
+mango|ataulfo mango|honey mango|yellow mango|alphonso mango|champagne mango|dried mango|mango slices
+macaroni and cheese|mac n cheese|mac & cheese|macaroni cheese|kraft dinner|kraft mac and cheese|kraft macaroni and cheese|mac cheese|cheesy pasta
+french fries|chips and fries|french fry|shoestring fries|curly fries|crinkle fries|steak fries|waffle fries|pommes frites|frites|potato wedges
+popcorn|buttered popcorn|butter popcorn|movie popcorn|pop corn|cheese popcorn|movie theater popcorn
+honey|honeycomb|raw honey|manuka honey
+yellow pepper|yellow bell pepper|yellow capsicum|capsicum|yellow sweet pepper
+squash|summer squash
+yellow squash|crookneck squash|yellow crookneck|straightneck squash
+scrambled eggs|scrambled egg|scramble|egg scramble
+omelette|omelet|cheese omelette|cheese omelet|egg omelette|french omelette
+potato|yukon gold|yukon gold potato|yellow potato|gold potato|boiled potato|baby potatoes|new potatoes
+cheddar|cheddar cheese|mild cheddar|sharp cheddar|colby|colby jack
+american cheese|kraft singles|cheese singles|processed cheese|kraft cheese|cheese slices
+swiss|swiss cheese|emmental|emmentaler|gruyere
+gouda|edam|gouda cheese
+pancakes|flapjacks|hotcakes|crepes|crepe
+waffles|eggo|eggos|eggo waffles|belgian waffle
+grapefruit|white grapefruit|yellow grapefruit|pomelo
+pear|yellow pear|bartlett pear|asian pear|nashi pear|williams pear
+peach|yellow peach|canned peaches|tinned peaches|nectarine
+yellow apple|yellow apples|opal apple
+golden delicious|golden delicious apple|golden apple
+custard|egg custard|vanilla custard|pastry cream|creme anglaise|custard sauce|birds custard|creme patissiere
+curry|yellow curry|thai yellow curry|korma|chicken korma|curry sauce|chicken curry
+yellow cake|yellow cake mix|butter cake|sponge cake|vanilla cake|yellow cupcake|vanilla cupcake
+twinkie|twinkies|hostess twinkie
+yellow tomato|yellow cherry tomato|yellow cherry tomatoes|yellow pear tomato|sungold tomato
+nachos|nacho cheese|nachos and cheese|queso|queso dip|cheese dip|cheese sauce|cheez whiz
+tortilla chips|corn chips|fritos|tostitos|nacho chips
+cheese pizza|plain pizza|plain cheese pizza
+grilled cheese|grilled cheese sandwich|cheese toastie|cheese on toast|welsh rarebit|cheese sandwich|toasted cheese
+chicken nuggets|nuggets|mcnuggets|chicken tenders|chicken fingers|chicken strips
+mayo|mayonnaise|garlic mayo
+passion fruit|yellow passion fruit|passionfruit|maracuya|lilikoi
+banana bread|banana muffin|banana cake
+lemon cake|lemon drizzle cake|lemon loaf|lemon pound cake|lemon drizzle|lemon cupcake|lemon muffin|lemon poppy seed muffin
+lemon meringue pie|lemon pie|lemon tart|tarte au citron|lemon meringue
+cheese puffs|cheese balls|cheese curls|cheesy puffs|wotsits
+hash browns|hash brown|hashbrowns|tater tots|rosti|latkes|potato pancakes|home fries
+fried chicken|chicken wings|fried chicken wings
+cornflakes|corn flakes|corn pops|kix|corn chex|capn crunch|captain crunch|honeycomb cereal
+corn dog|corndog|corn dogs
+yellow onion|onion|brown onion|spanish onion
+caramel|caramels|werthers|caramel candy
+butterscotch|butterscotch candy|butterscotch pudding|butterscotch chips
+pineapple juice|mango juice|pineapple soda|pineapple smoothie|mango smoothie
+banana pudding|banana cream pie|banana pie|bananas foster
+pound cake|madeira cake|butter pound cake
+chickpeas|garbanzo beans|chick peas|garbanzos
+yellow beans|yellow wax beans|yellow string beans|yellow green beans|butter beans
+wax beans|wax bean
+plantain|plantains|fried plantains|maduros|tostones|platanos|platano|plantain chips|patacones|ripe plantain
+starfruit|star fruit|carambola
+turmeric|tumeric|turmeric powder|haldi|curry powder
+saffron rice|saffron risotto|risotto milanese|risotto alla milanese
+ghee|clarified butter
+polenta|cornmeal|corn meal|grits|yellow grits|mush|cornmeal mush|corn flour
+lentils|yellow lentils|yellow split peas|split peas|moong dal|yellow dal
+dal|dhal|daal|tadka dal|dal tadka|yellow daal
+flan|creme caramel|leche flan|caramel custard|custard pudding|purin
+creme brulee|crema catalana|creme brûlée
+eggnog|egg nog
+cantaloupe|melon|rockmelon
+quesadilla|cheese quesadilla
+lemon curd|lemon filling
+ginger|ginger root|fresh ginger
+tempura|tempura shrimp|shrimp tempura|vegetable tempura
+Fish sticks|fish fingers|battered fish|fish and chips|fried fish
+Onion rings|onion ring
+arepa|arepas|cachapa|pupusa
+tamale|tamales|humitas
+corn tortilla|corn tortillas|tostada|tostadas
+egg fried rice|fried rice
+hollandaise|hollandaise sauce|eggs benedict
+aioli|alioli
+brie|camembert
+mango lassi|lassi
+durian|durian fruit
+jackfruit|jack fruit
+yuzu|citron
+mirabelle|mirabelle plum
+yellow plum|yellow plums|golden plum
+spaghetti squash|vegetable spaghetti
+chanterelle|chanterelles|chanterelle mushroom|girolle|golden chanterelle
+doritos|nacho cheese doritos
+cheetos|cheeto|cheese doodles|cheez doodles
+lemonade|lemon squash|yellow lemonade|lemon soda|lemon juice drink
+velveeta|velveeta cheese
+# ---- fruit
+Golden kiwi|yellow kiwi|gold kiwi|sungold kiwi|golden kiwifruit|yellow kiwifruit
+Canary melon|yellow melon|juan canary melon|korean melon|chamoe|golden honeydew|yellow honeydew
+Yellow dragon fruit|yellow pitaya|yellow dragonfruit|golden dragon fruit
+Yellow cherries|rainier cherry|rainier cherries|yellow cherry|golden cherries
+Golden raspberries|yellow raspberries|yellow raspberry|golden raspberry
+Golden berries|cape gooseberry|physalis|goldenberry|ground cherry|inca berry|cape gooseberries
+Loquat|loquats|japanese plum|nispero
+Buddha's hand|buddhas hand|fingered citron
+Yellow guava|guava|lemon guava
+Golden raisins|sultanas|yellow raisins|sultana
+Yellow dates|barhi dates|fresh dates
+Lucuma|eggfruit|canistel|egg fruit
+Ackee|ackee fruit
+Yellow fig|yellow figs
+Lemon drop melon
+Gooseberries|yellow gooseberry|gooseberry
+Marula|marula fruit
+Nance|nance fruit|yellow mombin|hog plum
+Bael|bael fruit|wood apple
+Yellow lime|ripe lime|sweet lime|mosambi
+Ugli fruit|ugli|uniq fruit
+Pineapple guava|feijoa
+Santol
+Langsat|lanzones|longkong
+Yellow grapes|golden grapes|white grapes
+# ---- vegetables, grains and spices
+Yellow zucchini|yellow courgette|golden zucchini|yellow summer squash
+Pattypan squash|patty pan squash|pattypan|scallop squash
+Delicata squash|delicata
+Baby corn|babycorn|mini corn
+Golden beet|yellow beet|golden beets|yellow beetroot|golden beetroot|yellow beets
+Yellow carrot|yellow carrots
+Banana pepper|banana peppers|pepperoncini|yellow wax pepper|hungarian wax pepper|yellow chili|yellow chilli
+Aji amarillo|yellow chili pepper|aji amarillo paste
+Yellow habanero|scotch bonnet|yellow scotch bonnet|lemon drop pepper
+Rutabaga|swede|yellow turnip|neeps
+Squash blossoms|zucchini flowers|courgette flowers|squash flowers|zucchini blossoms
+Golden oyster mushroom|yellow oyster mushroom|golden oyster mushrooms
+Yellow chard|golden chard|yellow swiss chard
+Soybeans|soya beans|soy beans
+Millet|yellow millet
+Couscous|cous cous
+Hominy|yellow hominy
+Creamed corn|cream corn|corn pudding|corn casserole|cream style corn
+Corn chowder|sweetcorn soup|chicken and sweetcorn soup|corn potage
+Elote|esquites|mexican street corn
+Corn fritters|hush puppies|hushpuppies|corn fritter|corn nuggets
+Corn muffin|corn muffins|johnnycake|johnny cake|corn pone|spoonbread
+Corn nuts|toasted corn|cancha
+Taco shells|taco shell|hard taco shell|hard shell taco|taco|tacos
+Mustard seeds|yellow mustard seeds|mustard powder|mustard seed
+Nutritional yeast|nooch
+Yellow pickled radish|danmuji|takuan|pickled daikon|yellow radish|pickled radish
+Preserved lemon|preserved lemons|lemon pickle|pickled lemon
+# ---- pasta, rice and noodles
+Pasta|spaghetti|macaroni|penne|fettuccine|linguine|fresh pasta|egg pasta|plain pasta|tagliatelle|rigatoni|fusilli|elbow macaroni|buttered noodles|butter noodles|pasta shells|ravioli|tortellini
+Noodles|egg noodles|ramen noodles|ramen|chow mein|lo mein|instant noodles|chow mein noodles|wonton noodles|yellow noodles
+Spaetzle|spatzle|spätzle
+Gnocchi|potato gnocchi
+Carbonara|spaghetti carbonara|pasta carbonara
+Yellow rice|turmeric rice|pilau rice|pilaf|rice pilaf|arroz amarillo|lemon rice|golden rice
+Paella|paella valenciana|seafood paella
+Biryani|chicken biryani|biriyani
+Kedgeree
+Khichdi|kitchari|khichuri
+Poha|pohe|flattened rice
+Wonton wrappers|wonton wrapper|wonton skins
+# ---- eggs and dairy
+Egg salad|egg mayo|egg mayonnaise|egg sandwich|egg salad sandwich
+Deviled eggs|devilled eggs|deviled egg
+Quiche|quiche lorraine|frittata|spanish omelette|tortilla espanola|spanish tortilla|egg bake
+Egg drop soup|egg flower soup
+Tamagoyaki|tamago|tamago sushi|rolled omelette|japanese omelette|gyeran mari
+Omurice|omu rice|omelette rice
+Steamed egg|gyeran jjim|chawanmushi
+Egg foo young|egg foo yung
+Egg tart|egg tarts|custard tart|pastel de nata|dan tat|portuguese egg tart|custard tarts|hong kong egg tart
+Custard pie|chess pie|buttermilk pie|egg custard pie|lemon chess pie
+Custard bun|lai wong bao|egg custard bun|cream pan
+Zabaglione|zabaione|sabayon
+Bearnaise|bearnaise sauce
+Margarine|butter spread|country crock|i cant believe its not butter|stork
+Parmesan|parmesan cheese|parmigiano|parmigiano reggiano|grated parmesan
+Provolone|provolone cheese|havarti|muenster|monterey jack|pepper jack|comte
+Cheese curds|cheese curd|squeaky cheese
+Cheese fondue|fondue|raclette
+Cauliflower cheese|cheesy cauliflower|cheesy potatoes|cheesy fries
+Mozzarella sticks|cheese sticks|fried cheese
+Vanilla ice cream|french vanilla ice cream|french vanilla|banana ice cream|mango ice cream|lemon ice cream|vanilla custard ice cream|frozen custard
+Lemon sorbet|lemon ice|italian ice|lemon italian ice|mango sorbet|pineapple sorbet|lemon sherbet ice|lemon water ice
+Dole whip|pineapple whip|pineapple soft serve
+Vanilla pudding|vanilla pudding cup|lemon pudding|banana pudding cup|pudding
+Banana milkshake|banana milk|banana smoothie|banana shake|banana yogurt|lemon yogurt
+Vla|vanilla vla|dutch custard
+# ---- sauces, spreads and oils
+Vegetable oil|oil|cooking oil|canola oil|corn oil|sunflower oil|olive oil|rapeseed oil|peanut oil
+Golden syrup|agave syrup|light treacle|agave
+Piccalilli|mustard pickle|chow chow|mustard relish
+Mango chutney|mango pickle|amba|mango relish
+Apple sauce|applesauce|apple puree
+Cheese spread|easy cheese|spray cheese|squeeze cheese
+Curry paste|yellow curry paste
+Chicken broth|chicken stock|chicken bouillon|bouillon|chicken soup|chicken noodle soup|broth
+Lentil soup|mulligatawny|yellow split pea soup
+Honey mustard sauce|honey mustard dressing|honey mustard dip
+Banana pepper rings|pickled banana peppers
+Huancaina sauce|papa a la huancaina|salsa huancaina
+Lemon butter|lemon butter sauce|beurre blanc|garlic butter
+# ---- baked things and breakfast
+French toast|eggy bread|french toast sticks|pain perdu
+Brioche|brioche bun|challah|challah bread
+Cornmeal pancakes|hoecake|hoecakes
+Lemon bars|lemon squares|lemon bar|lemon slice bar
+Lemon cookies|lemon cookie|lemon shortbread|lemon biscuits
+Shortbread|shortbread cookies|butter cookies|butter cookie|danish butter cookies
+Vanilla wafers|nilla wafers|golden oreos|golden oreo|vanilla oreos
+Custard creams|custard cream|lemon puffs|lemon puff
+Madeleines|madeleine
+Pineapple upside down cake|pineapple cake|pineapple tart|pineapple tarts
+Key lime pie|lime pie
+Castella|castella cake|kasutera|sponge
+Panettone|pandoro
+Chiffon cake|lemon chiffon cake|chiffon
+Crumpets|crumpet
+Pineapple bun|bolo bao|melon pan
+Banana fritters|fried banana|banana fritter|turon|pisang goreng
+Cheese scone|cheese straws|cheese crackers|cheese biscuits|cheese twists
+Gooey butter cake|butter tart|butter tarts
+Cassava cake|bibingka
+Pão de queijo|pao de queijo|cheese bread|brazilian cheese bread|pan de yuca|pandebono
+# ---- candy and frozen treats
+Lemon drops|lemon drop|lemonheads|lemon heads|lemonhead|sherbet lemons|sherbet lemon|lemon sherbets|lemon candy|lemon sweets|lemon hard candy
+Peeps|marshmallow peeps|peeps chicks|marshmallow chicks|yellow peeps
+Candy corn|candycorn
+Yellow candy|yellow starburst|lemon starburst|yellow skittles|lemon skittles|yellow m&m|yellow m&ms|yellow gummy bear|yellow gummy bears|yellow jelly beans|yellow jelly bean|yellow lollipop|yellow sour patch kid|yellow gumdrop|yellow gumball|yellow smarties|yellow jolly rancher|yellow sweets
+Banana candy|banana runts|banana laffy taffy|foam bananas|banana foams|banana sweets|banana taffy
+Honeycomb candy|cinder toffee|hokey pokey|sponge toffee|honeycomb toffee|dalgona|sponge candy
+Yellow jello|lemon jello|lemon jelly|pineapple jello|yellow jelly|lemon gelatin
+Banana popsicle|lemon popsicle|pineapple popsicle|yellow popsicle|lemon ice pop|lemon ice lolly|yellow freeze pop|banana ice pop
+Pineapple cubes|pineapple chunks sweets|pineapple candy|pineapple gummies
+Butter mints|buttermints
+Yema|yema candy
+Lemon bonbons|lemon bon bons
+Banana chips|dried banana|banana crisps
+Lemon mousse|lemon posset|lemon cheesecake|lemon syllabub
+Mango pudding|mango float|mango mousse|mango jelly|mango cheesecake
+# ---- snacks
+Potato chips|chips|crisps|lays|lays chips|pringles|plain chips|ruffles|kettle chips|ready salted crisps|walkers|potato crisps|plain crisps
+Funyuns|funyun|onion ring snacks
+Bugles|corn snacks|corn puffs|pirate's booty|pirates booty
+Potato sticks|shoestring potato sticks|potato straws|chip sticks
+Butter crackers|ritz|ritz crackers|club crackers|town house crackers
+Sev|bhujia|bombay mix|boondi|gathiya|chanachur
+Puffcorn|butter puffcorn
+# ---- drinks
+Mountain dew|mtn dew|mello yello
+Yellow gatorade|lemon lime gatorade|lemon gatorade|yellow powerade|gatorade
+Inca kola|inka kola|inca cola
+Apple juice|apple cider|pear juice
+Chamomile tea|camomile tea|chamomile
+Golden milk|turmeric latte|haldi doodh|turmeric milk|turmeric tea
+Lemon tea|ginger tea|lemon ginger tea|honey lemon tea
+# ---- dishes
+Potato salad|mustard potato salad|german potato salad|kartoffelsalat|egg potato salad
+Coronation chicken|coronation chicken sandwich
+Lemon chicken|chinese lemon chicken|honey lemon chicken|lemon pepper chicken
+Aji de gallina
+Causa|causa limena|causa rellena
+Aloo gobi|bombay potatoes|bombay aloo|jeera aloo|aloo sabzi|turmeric potatoes|aloo
+Kadhi|kadhi pakora|punjabi kadhi|kadi
+Dhokla|khaman|khaman dhokla
+Pakora|pakoras|bhaji|onion bhaji|bhajia
+Besan ladoo|ladoo|laddu|boondi ladoo|motichoor ladoo|besan laddu
+Jalebi|jilebi|jalebis
+Mysore pak|soan papdi|sohan papdi
+Rava kesari|kesari bath|kesari
+Kik alicha|alicha|yellow split pea stew
+Yellow garri|garri|gari|eba
+Quindim
+Canjica|curau|pamonha|mungunza
+Natillas|natilla
+Tahdig|crispy rice|persian crispy rice|saffron tahdig
+Empanada|corn empanada|colombian empanada
+Cheese souffle|souffle|cheese soufflé
+Egg curry|anda curry
+Corn salad|sweetcorn salad|corn salsa|corn relish
+Arroz con pollo|chicken and yellow rice
+Banana split|banana boat|frozen banana|chocolate banana
+Uni|sea urchin|sea urchin roe

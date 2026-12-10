@@ -123,6 +123,7 @@ table
 chair
 house
 axe
+weapons
 skeleton
 cloak
 ladder
@@ -178,13 +179,13 @@ turtle
 
 [add]
 # ---- more spellings for answers the list already has
-treasure|treasures|buried treasure|hidden treasure|treasure box|chest of gold|chest of treasure|pirate treasure|riches|fortune|dead mans chest|buried chest|stolen treasure|treasure chests
-ship|captured ship|stolen ship|prize ship|vessel|sailing ship|tall ship|pirates ship|man of war|man o war|ships|his ship|a ship
+treasure|treasures|buried treasure|hidden treasure|treasure box|chest of gold|chest of treasure|pirate treasure|riches|fortune|dead mans chest|buried chest|stolen treasure|treasure chests|one piece|the one piece
+ship|captured ship|stolen ship|prize ship|vessel|sailing ship|tall ship|pirates ship|man of war|man o war|ships|his ship|a ship|black pearl|the black pearl|queen annes revenge|whydah|adventure galley|royal fortune|hispaniola
 parrot|parrots|pet parrot|macaw|talking parrot|bird|pet bird|cockatoo|parrot on his shoulder|shoulder parrot|polly
 eye patch|eye patches|eyepatches|eye cover|eye covering|i patch|black eye patch|pirate patch
 map|maps|treasure maps|map to treasure|secret map|pirate map|x marks the spot|map of the island|old map
 hook|hooks|hook for a hand|metal hook|hooked hand|iron hook|hook arm|silver hook
-hat|captains hat|captain hat|bicorne|bicorn|cocked hat|feathered hat|three cornered hat|pirates hat|skull hat|big hat|hats
+hat|captains hat|captain hat|bicorne|bicorn|cocked hat|feathered hat|three cornered hat|pirates hat|skull hat|big hat|hats|straw hat|knitted cap|monmouth cap|wool cap
 gold|gold bars|gold bar|bullion|ingots|gold ingots|gold doubloons|pieces of 8|coin|gold coin|golden coins|gold pieces|spanish gold|dubloons|dubloon|golden coin
 flag|black flag|flags|skull flag|crossbones|skull and bones|jolly rodger|pirates flag|red flag|skull and cross bones|skull and crossbones flag|the jolly roger
 peg leg|wooden peg|peg|fake leg|peg legs|wood leg|peg foot|false leg|stump
@@ -200,7 +201,7 @@ rope|line|cordage|coil of rope|hawser|cable|length of rope|knotted rope
 headscarf|head scarf|head wrap|kerchief|head cloth|headwrap
 rubies|ruby
 diamonds|diamond
-pearls|pearl|string of pearls|pearl necklace|black pearls
+pearls|pearl|string of pearls|pearl necklace
 monkey|pet monkey|capuchin|monkeys|capuchin monkey
 earring|hoop earring|gold hoop|hoop|gold hoops|ear ring|golden earring|hoop earrings|earing|earings|gold earrings
 beard|long beard|braided beard|bushy beard|big beard|beards
@@ -219,7 +220,7 @@ bottle|bottles|glass bottle|empty bottle|ship in a bottle|note in a bottle
 necklace|gold chain|gold necklace|chain necklace|necklaces|golden necklace
 ring|gold ring|skull ring|signet ring|ruby ring|golden ring|gold rings
 crown|stolen crown|gold crown|kings crown|golden crown
-crew|crewmates|shipmates|pirate crew|crew members|mates|first mate|men|sailors|deckhands|mateys|cabin boy|shipmate|crewmen|loyal crew
+crew|crewmates|shipmates|pirate crew|crew members|mates|first mate|men|sailors|deckhands|mateys|cabin boy|shipmate|crewmen|loyal crew|quartermaster|bosun|boatswain|navigator|helmsman|gunner|ships cook
 cabin|captains cabin|captains quarters|quarters|cabins
 hammock|hammocks|bed hammock|rope hammock
 mop|swab|mops|deck mop|scrubbing brush|deck brush
@@ -348,14 +349,14 @@ Tiara|diadem|coronet
 Emeralds|emerald
 Sapphires|sapphire
 Ivory|tusks|elephant tusk|ivory tusks
-Silk|silks|fine silk|bolts of cloth|fabric|bolts of silk|satin|velvet
-Spices|spice|pepper|cinnamon|nutmeg|cloves
+Silk|silks|fine silk|bolts of cloth|fabric|bolts of silk|satin|velvet|calico|linen|cotton|wool
+Spices|spice|pepper|cinnamon|nutmeg|cloves|ginger|vanilla|allspice
 Sugar|molasses|treacle|honey|sugar cane
 Tea|tea leaves|chest of tea
 Coffee|coffee beans
 Chocolate|cocoa|cacao|cocoa beans
 Salt|sea salt|bag of salt
-Furs|fur|pelts|animal skins
+Furs|fur|pelts|animal skins|hides|leather|animal hides
 Idol|golden idol|gold statue|statue|gold idol|statuette|golden statue
 Skull|skulls|crystal skull|human skull
 Skeleton|bones|skeletons|bone
@@ -449,7 +450,7 @@ Cheese|wheel of cheese
 Beans|dried beans|dried peas|peas|lentils
 Rice|bag of rice
 Flour|grain|oats|oatmeal|cornmeal
-Vegetables|potatoes|onions|potato|onion|cabbage|yams|veg
+Vegetables|potatoes|onions|potato|onion|cabbage|yams|veg|plantain|plantains|cassava|breadfruit
 Eggs|egg|turtle eggs
 Stew|soup|broth|salmagundi
 Birdseed|bird seed|parrot food|bird food|seeds|sunflower seeds
@@ -486,6 +487,18 @@ Tent|canvas tent
 Hideout|hideaway|hide out|lair|secret hideout|pirate cove|cove|hidden cove|secret cove|den|secret base|base|pirate base|secret lair|safe harbour|safe harbor|pirate haven|haven
 Fort|fortress|stronghold
 House|home|hut|shack|cottage|mansion
+# ---- second pass
+Weapons|weapon|arms|arsenal|weaponry
+Navigation tools|navigational instruments|instruments|navigation instruments|navigation equipment
+Oakum|caulking iron|caulking mallet|caulk
+Sailmakers palm|sailmaker palm|sailors palm
+Indigo|dye|dyes|cochineal|logwood
+Iron|iron bars|lead|copper|tin|metal bars
+Ambergris|ambergrease
+Tortoiseshell|turtle shell|tortoise shell
+Plum duff|duff|pudding|figgy duff
+Jaw harp|mouth harp
+Hornpipe|horn pipe
 
 [drop]
 

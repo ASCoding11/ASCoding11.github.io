@@ -1,10 +1,10 @@
 list: capitals
 # Curated answers for the list "capitals" (bank file l-capitals.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# top of tools/curate.js. Prompts that use the list (7 has no filter; each of the others has its own prompt file):
 #   7 | Name a capital city
-#   8 | Name a capital city in Europe   (filter ^(paris|london|berlin|rome|madrid|moscow|athens|dublin|lisbon|amsterdam|brussels|vienna|stockholm|oslo|copenhagen|helsinki|reykjavik|warsaw|prague|budapest|bern|bucharest|sofia|belgrade|zagreb|kyiv|minsk|vilnius|riga|tallinn|bratislava|ljubljana|luxembourg|valletta|nicosia|tirana|skopje|sarajevo|podgorica|chisinau|ankara|tbilisi|yerevan)$)
-#   9 | Name a capital city in Asia   (filter ^(tokyo|beijing|seoul|bangkok|new delhi|jakarta|manila|hanoi|kuala lumpur|singapore|islamabad|kabul|tehran|baghdad|riyadh|ankara|jerusalem|kathmandu|dhaka|colombo|naypyidaw|phnom penh|vientiane|thimphu|male|doha|abu dhabi|kuwait city|muscat|sanaa|amman|beirut|damascus|manama|astana|tashkent|ulaanbaatar|tbilisi|yerevan|baku)$)
-#   10 | Name a capital city in Africa   (filter ^(cairo|nairobi|addis ababa|accra|abuja|pretoria|rabat|tunis|tripoli|khartoum|dakar|bamako|niamey|ndjamena|kinshasa|luanda|maputo|windhoek|gaborone|kigali|kampala|dodoma|antananarivo|harare|lusaka|yaounde|algiers|mogadishu|asmara|djibouti)$)
+#   8 | Name a capital city in Europe   (a hand-written list of names)
+#   9 | Name a capital city in Asia   (a hand-written list of names)
+#   10 | Name a capital city in Africa   (a hand-written list of names)
 #   57 | Name a capital city that starts with B   (filter ^b)
 #   384 | Name a capital city that ends in A   (filter a$)
 #   385 | Name a capital city with two or more words   (filter [a-z] [a-z])
@@ -12,29 +12,832 @@ list: capitals
 #   387 | Name a capital city that starts with A or C   (filter ^[ac])
 #   388 | Name a capital city with five letters or fewer   (filter ^.{3}$|^.{4}$|^.{5}$)
 #   389 | Name a capital city that ends in I or U   (filter i$|u$)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show capitals prints them).
+#
+# WHAT COUNTS AS A CAPITAL HERE (checked December 2026). The capital of each of the 193 members of the United
+# Nations, of the Vatican, Kosovo, Taiwan and Palestine (Ramallah, where its government sits, and East Jerusalem,
+# the capital it claims), and every extra capital a country really has: Cape Town and Bloemfontein beside Pretoria,
+# Sucre beside La Paz, Lobamba beside Mbabane, Gitega (the political capital of Burundi since 2019) beside
+# Bujumbura (still its economic capital), Sri Jayawardenepura Kotte (a spelling of Colombo here), Aden (the seat of
+# Yemen's recognised government) beside Sanaa. Added for the same reason: Abidjan (the working capital of Ivory
+# Coast, beside Yamoussoukro), Cotonou (where Benin's government sits, beside Porto-Novo) and Putrajaya (the
+# administrative capital of Malaysia). The data also brought the capitals of the countries of the United Kingdom
+# and of a few territories (Douglas, Torshavn, Mariehamn, Gibraltar), so the well-known territory capitals a
+# player may type are added too, from Nuuk and San Juan to Adamstown, with the capitals of the places the
+# "countries" list takes (Aruba, Curacao, Sint Maarten, the Cook Islands, Niue, Somaliland).
+# Capital moves, checked online: Equatorial Guinea made Ciudad de la Paz its capital by decree in January 2026
+# (Malabo, the capital until then, is still taken but is never a gem). Indonesia's capital is still Jakarta: no
+# decree has moved it to Nusantara, so Nusantara is not here. Seoul and Cairo are unchanged (Sejong and Egypt's
+# New Capital hold ministries but are not capitals). Kazakhstan's capital has been Astana again since 2022.
+# Not capitals, and left out on purpose: The Hague, Tel Aviv, Istanbul, Sydney, Rio, Dar es Salaam, Yangon, and
+# US state capitals (they have their own list). Two hand-written answers are not capitals either: Lagos (Nigeria's
+# capital until 1991; taken out of every prompt it reaches by that prompt's [drop]) and Hong Kong (a territory
+# that is one city; it stays on the said list so it never pays as a deep answer).
+#
+# WHY THE SPELLINGS MATTER. A letter question is tried on every spelling, and the data came with hundreds of them:
+# nicknames ("City of Love" let Paris start with C, "Big Smoke" let London start with B), the town written with
+# its country ("Cairo, Egypt": the game reads that by itself), ancient and third-language names (Lutetia,
+# Qahira, Bosna-Serai), administrative names ("Federal Territory of Kuala Lumpur") and stray codes (CPH, BSB).
+# They are dropped below. What is kept is a real name of the city: its English name and its usual other
+# spellings (Kiev, Peking, Tokio, Ulan Bator), the well-known name in its own language (Roma, Praha, Wien, Moskva,
+# Kobenhavn, Bucuresti, La Habana, Ciudad de Mexico, Krung Thep), and a former name people still know (Edo,
+# Tiflis, Nur-Sultan, Kishinev, Bathurst). A misspelling is written so that it has the same first letter, last
+# letter, number of words and length class as the real name, so it cannot slip a city into a letter question.
+# A hand-written short form that does (otawa, riyad, addis, ouaga, cdmx, "d c") is taken out by that prompt's
+# own [drop].
+#
+# HOW THE SCORES WORK HERE. [said] is every capital a class of 100 would bring up, in order. A capital no line
+# names is deep (90) wherever it fits: about a hundred small or far-away ones. Each prompt file has its own order
+# and its own gems, because a famous capital can be a rare answer to one question (Kuala Lumpur for K, Vienna for
+# "ends in A" is not).
 # Then: node tools/curate.js check capitals
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A mostly American class: its own capital first, then the two everyone knows.
+washington
+paris
+london
+--- 3
+tokyo
+rome
+berlin
+beijing
+moscow
+madrid
+mexico city
+--- 10
+# The capitals of school, the news and holidays, with the "it is not the biggest city" ones people enjoy knowing.
+ottawa
+cairo
+dublin
+athens
+canberra
+seoul
+new delhi
+amsterdam
+buenos aires
+havana
+lisbon
+vienna
+bangkok
+brasilia
+stockholm
+kyiv
+oslo
+jerusalem
+copenhagen
+baghdad
+--- 30
+# Past here a capital scores 70 unless a prompt file places it: known to most, said by few.
+brussels
+prague
+warsaw
+budapest
+lima
+bogota
+santiago
+manila
+tehran
+kabul
+nairobi
+wellington
+helsinki
+singapore
+hanoi
+jakarta
+kingston
+bern
+islamabad
+riyadh
+ankara
+caracas
+pyongyang
+taipei
+abu dhabi
+doha
+damascus
+beirut
+edinburgh
+vatican city
+monaco
+san juan
+kuala lumpur
+nassau
+panama city
+cape town
+pretoria
+abuja
+accra
+addis ababa
+quito
+la paz
+montevideo
+san jose
+santo domingo
+port au prince
+guatemala city
+san salvador
+managua
+asuncion
+bucharest
+sofia
+belgrade
+zagreb
+sarajevo
+minsk
+riga
+tallinn
+vilnius
+bratislava
+luxembourg
+cardiff
+belfast
+amman
+kuwait city
+dhaka
+colombo
+tripoli
+tunis
+algiers
+rabat
+dakar
+kinshasa
+mogadishu
+khartoum
+kampala
+harare
+luanda
+kigali
+baku
+tbilisi
+yerevan
+tashkent
+astana
+phnom penh
+muscat
+valletta
+nicosia
+tirana
+skopje
+suva
+port moresby
+hong kong
+lusaka
+maputo
+windhoek
+dodoma
+bamako
+freetown
+monrovia
+juba
+sanaa
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "nobody will think of this one" capitals that every class thinks of: the two that are fun to say, the cold
+# one, the mountain one, the long one on Madagascar, the one that shares its country's name, the one from the
+# spelling bee and the one with too many Js. They pay 30 wherever they fit.
+ouagadougou
+ulaanbaatar
+reykjavik
+kathmandu
+antananarivo
+djibouti
+tegucigalpa
+ljubljana
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Small, real and nameable by a keen player: Bhutan, Suriname, Brunei, Tonga, Mauritania, Kyrgyzstan, Palau and
+# Belize.
+thimphu
+paramaribo
+bandar seri begawan
+nukualofa
+nouakchott
+bishkek
+ngerulmud
+belmopan
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to write: every hand-written capital of weight 3 or more is on the said list, and the deep ones have
+# weight 1 or 2, so they are deep because no said line names them. By region: Niamey, N'Djamena, Gaborone, Asmara,
+# Yaounde, Bangui, Banjul, Bissau, Brazzaville, Bujumbura, Gitega, Conakry, Yamoussoukro, Abidjan, Lome,
+# Porto-Novo, Cotonou, Nouakchott, Libreville, Malabo, Ciudad de la Paz, Sao Tome, Praia, Moroni, Victoria, Port
+# Louis, Mbabane, Lobamba, Maseru, Lilongwe, Bloemfontein, Hargeisa - Thimphu, Male, Naypyidaw, Vientiane, Bandar
+# Seri Begawan, Dili, Putrajaya, Manama, Aden, Ramallah, East Jerusalem, Bishkek, Dushanbe, Ashgabat - Podgorica,
+# Chisinau, Pristina, Vaduz, Andorra la Vella, San Marino, Douglas, Torshavn, Mariehamn, Gibraltar, Saint Helier,
+# Saint Peter Port - Belmopan, Paramaribo, Georgetown, Sucre, Basseterre, Bridgetown, Castries, Kingstown, St.
+# George's, Roseau, St. John's, Port of Spain and the territory capitals - Ngerulmud, Majuro, Palikir, Tarawa,
+# Funafuti, Yaren, Honiara, Port Vila, Nuku'alofa, Apia and the Pacific territory capitals.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- capitals the list was missing
+# A second capital, or the place the government really sits.
+Abidjan|abijan|abidjian|abidjon
+Cotonou|cotonu|cotounou|cottonou
+Putrajaya|putrajya|putrajaia
+# Capitals of the other places the "countries" list takes.
+Hargeisa|hargeysa|hargiesa|hargaysa
+Oranjestad|oranjestadt|oranjested|oranjstad|orangestad
+Willemstad|willemstadt|wilemstad|willamstad|williamstad
+Philipsburg|phillipsburg|philipsberg|philipsburgh|phillipsberg
+Avarua|avaroa|avurua|averua
+Alofi
+# Territory capitals a player may well type (Greenland, Puerto Rico, Bermuda, French Polynesia, New Caledonia,
+# Jersey, Guernsey, the Falklands, American Samoa, Guam, the US and British Virgin Islands, the Turks and Caicos,
+# Anguilla, Saint Helena, Pitcairn).
+Nuuk|nuk|godthab
+San Juan|san jaun|san huan
+Hamilton|hamiliton|hamelton
+Papeete|papete|papeetee
+Nouméa|noumia|noumeia
+Saint Helier|st helier|saint hellier|st hellier|st heliers
+Saint Peter Port|st peter port|saint peters port|st peters port
+Stanley|port stanley|stanly|stanely
+Pago Pago|pango pango|pago pogo
+Hagåtña|hagatina|hagtana
+Charlotte Amalie|charlote amalie|charlotte amelie|charlotte amalle
+Road Town
+Cockburn Town
+The Valley
+Jamestown|jamestwon
+Adamstown|adamstwon
+# George Town, the capital of the Cayman Islands, is read as the same answer as Georgetown, Guyana (the way
+# Kingston stands for Jamaica's capital and Norfolk Island's).
+georgetown|george town|georgetwon|gorgetown
+# ---- names a capital goes by: its own language, its other English spelling, a former name people know
+prague|praha
+vienna|wien
+lisbon|lisboa
+moscow|moskva|moscaw
+warsaw|warszawa|warsow|worsaw
+athens|athina|athans
+belgrade|beograd|belgrad|bellgrade
+brussels|bruxelles|brusels|brussles|brussells
+helsinki|helsingfors|helsenki|hellsinki
+dublin|baile atha cliath
+nicosia|lefkosia|nikosia|nicossia
+mexico city|ciudad de mexico|mexcio city
+guatemala city|ciudad de guatemala|guatamala city|guatemela city
+kinshasa|leopoldville|kinshasha|kinsasa|kinchasa
+pretoria|tshwane|praetoria
+podgorica|titograd|podgoritsa|podgoritza|podgorika|podgorcia
+tirana|tirane|tiranna|terana
+torshavn|thorshavn|torshaven|torshavin
+cardiff|caerdydd|cardif
+ciudad de la paz|djibloho|cuidad de la paz
+colombo|sri jayewardenepura kotte|sri jayawardenapura kotte|jayawardenepura kotte|columbo|collombo
+# ---- slips of the pen. The game guesses its way to a well-known answer, never to a deep one, so the small
+# ---- capitals need theirs written out.
+tokyo|tokoyo|toyko
+beijing|beijin|bejiing|biejing
+washington|washinton|washingtn
+london|londen|londan
+berlin|berlen|burlin
+madrid|madird
+canberra|canbarra|camberra
+cairo|ciaro|cario
+amsterdam|amsterdan|amstredam|amsterdamn
+stockholm|stokholm|stockhom
+copenhagen|copenhaggen|copenhagn|copanhagen
+bucharest|bucharist|buchurest|bukarest
+reykjavik|reikjavik|reykyavik|rejkjavik|reykjavick
+budapest|budapast|buddapest|budepest
+seoul|seul|soeul
+bangkok|bangok|banckok
+new delhi|new dehli|new deli|new dheli|dehli
+jakarta|jakarata|jacarta|jarkarta
+manila|manilla
+kuala lumpur|kuala lampor|kuala lumpor|kuala lumper
+islamabad|islambad|islamabhad|islammabad
+tehran|tehren|terhan|tehraan
+baghdad|bagdhad|baghdhad|bhagdad
+riyadh|riyhad|riyahd
+ankara|ankarra|anakara
+jerusalem|jeruslem|jeruselum|jersualem
+nairobi|niarobi|nirobi|naiorbi
+addis ababa|addis abbaba|adiss ababa|adis abbaba
+accra|acra
+tripoli|tripolli|trippoli
+khartoum|kartoum|khartoom|khartom|kartum
+buenos aires|bueno aires|buenes aires|buenos airs|buenos ares|buenos airies
+brasilia|brazilia|brasillia|brasila
+santiago|santigo|santiagio|santaigo
+bogota|bogata|bagota|bogotta
+caracas|carcas|caraccas
+quito|qito
+la paz|la pas
+havana|havanna|hawana
+kingston|kingstone|kingstan
+wellington|welington|wellingtan|wellingten
+sofia|sophia|sofiya
+zagreb|zagrab|zagrebb
+vilnius|vilnus|vilinus|vilnuis|villnius
+tallinn|talinn|tallin
+bratislava|bratislova|bratslava|bratisalva|bratizlava
+ljubljana|lublijana|ljublijana|ljubliana|lubliana
+luxembourg|luxemberg|luxembourgh|luxenbourg
+valletta|valetta|valleta|vallatta
+skopje|skopie|skopye|scopje
+sarajevo|sarajavo|sarayevo|saraevo
+chisinau|chisnau|chisinou|chisanau|chishinau
+tbilisi|tbilsi|tibilisi
+yerevan|yeravan|yerevon|yereven
+astana|astanna
+tashkent|tashkant|tashkint|taskent|tashkend
+ulaanbaatar|ulanbaatar|ulaanbatar|ulaanbator|ulanbatar
+kathmandu|kathmadu|katmandhu|kathamandu
+dhaka|dakha|daka
+naypyidaw|napyidaw|naypyidow|nay pyi daw
+phnom penh|phnom phen|pnom pen|phenom penh|phnom pehn
+vientiane|vientaine|vientienne|vientian
+thimphu|thimbu|timphu|thimfu
+abu dhabi|abu dahbi|abu dhabbi|abu dabhi
+muscat|musqat|muscatt|mascat
+sanaa|sanna
+beirut|beruit|bayrut|beyrut|bierut
+damascus|damascas|damascuss|damaskus
+manama|mannama|menama
+dakar|dacar
+bamako|bamaco|bomako|bamakko
+niamey|naimey|niamay|niammey
+ndjamena|njamena|ndjamina|ndjemena|jamena
+luanda|luwanda
+maputo|mapoto|maputto
+windhoek|windhook|windhoeck|winhoek|vindhoek
+gaborone|gaberone|gabarone|gabrone
+kigali|kigalli|kagali
+kampala|kampalla|kampola
+dodoma|dodomma|dadoma|dodama
+antananarivo|antanananarivo|antannarivo|antananrivo
+harare|harrare|hararre
+lusaka|lusaca|lusakka|luzaka
+yaounde|yaunde|yaonde|younde
+algiers|algeirs|algers
+mogadishu|mogadisu|mogadischu|mogadeshu|magadishu
+asmara|azmara|asmarra
+djibouti|djibuti|jibouti|djiboti|dijbouti|djibooti
+san jose|san hose
+managua|managwa|manauga|manuagua|mangua
+tegucigalpa|tegucigalpha|tegusigalpa|teguchigalpa|tegucicalpa|tegucigapla
+san salvador|san salvadore|san salvidor|san savador
+port au prince|port o prince|port au prins|port a prince|port au prence
+santo domingo|santa domingo|santo domigo
+nassau|nasseau|nassou
+montevideo|montevidio|montivideo|montevedeo
+asuncion|asunsion|ascuncion|assuncion
+bandar seri begawan|bandar sri begawan|bandar seri bagawan|bandar seri begwan|bander seri begawan
+banjul|banjool|bangul|banjull
+basseterre|baseterre|bassetere|basetere
+belmopan|belmopen|bellmopan|belmopam
+bishkek|biskek|bishkeck|bishkik
+bissau|bisseau|bissou|bissao
+brazzaville|brazaville|brazzavile|brazzavill|brazavile
+bridgetown|brigetown|bridgetwon|bridgtown
+bujumbura|bujumbra|bujambura|bujumburra|bujunbura
+conakry|conackry|conakary|connakry
+freetown|freetwon|fretown
+monrovia|monrova|monroiva|monrovea
+yamoussoukro|yamousoukro|yamoussukro|yamasoukro|yamusukro|yamousukro
+ouagadougou|ouagadogou|ouagadougu|ouagoudougou|uagadugu
+porto novo|porta novo|puerto novo
+nouakchott|nuakchott|nouakshott|nouackchott|nuakchot
+libreville|librevile|libraville|librevill|libreveille
+malabo|malobo|mallabo|malaboo
+sao tome|san tome|sao thome|sau tome
+praia|praya
+moroni|maroni|morroni|moronni
+port louis|port luis|port lewis|port louise
+mbabane|mababane|mbabne|embabane
+maseru|masaru|mazeru|masuru
+lilongwe|lilonwe|lilongue|lillongwe
+ashgabat|ashgabaat|ashgebat
+dushanbe|dushanbay|dushambe|duschanbe|dushanbee|dushnabe
+ngerulmud|ngerelmud|ngurulmud|nerulmud|ngerulmad|ngerulmund
+majuro|majoro|madjuro
+palikir|palikeer|pallikir|palakir|palikar
+tarawa|tarrawa|tarowa|terawa
+funafuti|funifuti|funafutti|funaffuti|fanafuti
+yaren|yarin|yarren
+honiara|honaira|honiarra|honeara|honiera
+port vila|port villa|porto vila
+nukualofa|nukualoffa|nukuolofa|nukalofa|nukualopha
+port moresby|port morseby|port moresbey|port moresbee|port morsby
+castries|castrees|casteries|castris
+kingstown|kingstwon
+st georges|st george|saint george
+roseau|rosseau|rosaeu
+paramaribo|parimaribo|paramiribo|paramarebo|paramarimbo
+port of spain|port of spane|port of spian|port spain
+vaduz|vadus|vadooz|vadutz
+andorra la vella|andorra la vela|andora la vella|andorra la villa
+san marino|san merino|san mareno
+vatican city|vatacan city|vatican citty
+pyongyang|pyongyeng|pyongyong|piongyang|pyonyang
+taipei|tiapei|taypei
+douglas|duglas|douglass
+edinburgh|edinborough|edinburg|edinbrough|edinburough|edingburgh|edinbourgh
+belfast|bellfast|belfest
+mariehamn|marieham|mariehamm|marihamn
+gibraltar|gibralter|gilbraltar|gibraltor
+pristina|prisitna|pristena
+ramallah|ramalah|rammallah
+east jerusalem|east jeruselem|east jerusalam
+bloemfontein|bloemfontien|blomfontein|bloemfontain|bloomfontein|bloemfontin
+sucre|sukre|succre
+gitega|gitaga|getega
+lobamba|lobomba|labamba
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# No answer is dropped. These are spellings that came with the data and are not a name of the city (see the rule
+# at the top): each one let a capital through a letter question it does not belong to, or stood in for a name
+# nobody types.
+# Nicknames and descriptions.
+paris|city of love|city of light
+london|big smoke
+rome|city of marble|capital of the world|city of seven hills|eternal city
+washington|district|district of columbia|washington district of columbia|federal city|nations capital
+manila|pearl of the orient|queen city of the pacific and others
+singapore|lion city|garden city|spore
+lima|city of the kings
+bucharest|paris of the east|little paris
+yerevan|pink city
+baku|city of winds
+kathmandu|city of temples
+damascus|sham city|jasmine city|mint of damascus
+amman|mint of philadelphia|philadelphia
+jerusalem|mint of aelia capitolina|aelia capitolina|jlem
+belmopan|planned city|city of promise
+georgetown|garden city of the caribbean
+taipei|city of azaleas
+pyongyang|capital of revolution
+mogadishu|seat of the shah
+cape town|west side|mother city|cape
+nairobi|nairobi kenya|kenyan capital|kenyas capital|kenya capital city|kenya capital
+valletta|capital of malta|citta umilissima
+podgorica|capital of montenegro
+nouakchott|capital of mauritania
+sucre|illustrious and heroic sucre
+# The town with its country, state or status written after it (the game reads "Cairo, Egypt" by itself), "City
+# of" in front of it, and administrative names.
+london|london uk
+tokyo|tokyo to|tokyo metropolitan prefecture|tokyo metropolis|tokyo prefecture|tokyo japan
+washington|washington city dc|city of washington dc|dc washington
+berlin|de be|berlin germany
+rome|rome italy
+moscow|moskva russia|moskva rossiya|moskva federal city russia|moscow ussr|moscow soviet union
+ottawa|ottawa ontario|ottawa on|city of ottawa
+canberra|canberra australian capital territory|canberra australia
+mexico city|mexico city mexico|city of mexico
+cairo|cairo egypt
+athens|athens city
+dublin|dublin ireland|dublin city|city of dublin
+amsterdam|amsterdam north holland|amsterdam nl|amsterdam netherlands
+brussels|city of brussels|brussels city
+vienna|vienna austria
+copenhagen|copenhagen denmark
+reykjavik|reykjavikurborg
+prague|hlavni mesto praha|city of prague
+bern|city of bern
+seoul|soul tukpyolsi|seoul special city
+bangkok|bangkok thailand
+new delhi|new delhi municipal council area|ndmc area
+jakarta|specific capital region of jakarta|specific region of jakarta|jakarta province|jakarta indonesia|jakarta specific region
+manila|city of manila
+kuala lumpur|federal territory of kuala lumpur
+singapore|republic of singapore|singapore city
+pretoria|pretoria south africa|pretoria s africa|pretoria gauteng south africa|pretoria gauteng
+tripoli|tripoli libya
+buenos aires|ciudad de buenos aires|ciudad autonoma de buenos aires
+santiago|santiago chile|greater santiago
+bogota|santafe de bogota|bogota dc|bogota colombia
+caracas|santiago de leon de caracas
+quito|quito ecuador
+la paz|nuestra senora de la paz
+havana|havana cuba
+kingston|kingston jamaica|kingston surrey
+wellington|wellington nz|wellington metropolitan area|wellington new zealand
+bucharest|bucharest romania
+belgrade|city of belgrade|belgrade serbia
+tallinn|tallinn estonia
+ljubljana|ljubljana slovenia
+luxembourg|city of luxembourg
+sarajevo|city of sarajevo
+tbilisi|tbilisi georgia
+kathmandu|kathmandu metropolitan city
+dhaka|dhaka city
+male|male city
+amman|amman jordan
+niamey|niamey urban community
+luanda|luanda angola|loanda angola|sao paulo angola
+kigali|city of kigali|kigali city
+dodoma|dodoma city
+harare|salisbury zimbabwe|salisbury rhodesia|fort salisbury
+yaounde|yaounde cameroon
+mogadishu|mogadishu somalia
+san jose|san jose costa rica
+guatemala city|nueva guatemala de la asuncion|new guatemala of assumption|city of guatemala
+santo domingo|santo domingo dominican republic|santo domingo de guzman
+nassau|nassau bahamas|city of nassau
+montevideo|montevideo uruguay
+banjul|city of banjul
+lome|lome togo
+nouakchott|nouakchott mauritania
+libreville|libreville gabon
+moroni|moroni comoros
+victoria|victoria seychelles|port victoria
+dili|city of dili
+majuro|majuro marshall islands
+funafuti|funafuti island
+st georges|st georges grenada|st georges granada|saint georges granada|saint georges grenada
+st johns|st johns antigua and barbuda|saint johns antigua and barbuda|st johns city
+georgetown|georgetown guyana|georgetown british guiana
+vaduz|vaduz liechtenstein
+monaco|principaute de monaco|principatu de munegu|principato di monaco|principality of monaco|principality and diocese of monaco|munegu|fort hercule
+vatican city|status civitatis vaticanae|stato della citta del vaticano|state of vatican city|citta del vaticano|papal state|holy see
+taipei|taipei city
+cape town|cape town south africa
+# Codes and clipped forms.
+amsterdam|adam|mokum
+stockholm|sthlm
+copenhagen|kbh|cph|hafn
+helsinki|stadi|hesa
+caracas|ccs
+asuncion|asu|assumption
+bandar seri begawan|bsb|seri begawan|bandar brunei|brunei town
+paramaribo|parbo
+gaborone|gabs
+guatemala city|guate
+port louis|porlwi|polwi
+majuro|majro
+cape town|kaap|ikapa
+# Ancient names, names in a third language and old transcriptions nobody uses.
+paris|lutetia
+london|lundenwic|lundenburh|lundenburgh|loniniensi|londinion|londiniensium|londini
+tokyo|yedo|jedo|tokei
+beijing|peking shi|bei jing shi|chi cheng|yanking|yan ching|shuntianfu|shun tien|poh cin|pei ping
+moscow|mosky|moskvi|moskve|moskovi
+cairo|qahira
+athens|athenae
+helsinki|helsingin kaupunki|helsingia
+budapest|pesta|pest|budon|budapeszt|budapesta|buda pesth|alt ofen|ofen
+bern|berna
+seoul|namgyeong|keijou|hanseong|wiryeseong|keijo|gyeongseong|hanyang
+bangkok|sia yuthia
+new delhi|nayi dilli|nai dilli
+hanoi|ai la|dong do|thang long|tonkin
+kabul|kaboul|caubul|cabool|cabul|kabol
+tehran|tihran
+baghdad|bagdat
+riyadh|ar riyadh|alriyadh|al riyadh
+addis ababa|finfinne
+accra|akra
+tripoli|tarabulus
+quito|kitu
+la paz|chuqiyapu|chuqi yapu
+wellington|port nick|te whanganui a tara|te whanga nui a tara|port nicholson|poneke
+sofia|sredez|sredets|serdica|sofija
+kyiv|kiof|kieff|kiew|kief|kiou|ky v|kyjiw|kyiw|kiyev
+minsk|minskas|miensk|mensk
+vilnius|vilno|vilnia|vilne|vilna|vilnyus
+riga|rigo|riia|rija|rige
+tallinn|rewel|reuel|lyndanisse|lindanas|kolywan|revel
+ljubljana|labacum
+valletta|il belt valletta|la valleta
+nicosia|nicosie|leuteon|leukoi theoi|leucotheon|leucopolis|ledron|ledroi|ledrae
+skopje|escopia|uskub|skoplje|shkupi|shkup
+sarajevo|bosna serai
+podgorica|burgurice
+chisinau|kischinew|kyshyniv|kiszyniow|kisiniv|kisinev|kishinef|kiscinev|kischiniov
+tbilisi|tpilissi|tpilisi
+yerevan|revan|irevan|ravan|iravan
+baku|baky|baki
+astana|aqmola|akmolinsk
+tashkent|tashkand|shash|choch|binkath|shosh|chach
+ulaanbaatar|khuree|khan of urga|ikh khuree|ih huree|huree|east huree|kulun|wulan batuo|orgoo
+kathmandu|katmandou|katmandir|kasthamandap|kadmendu|catmeduour|catmandir
+vientiane|wiangchan|wiangcan|wei tien|vyentyan|viengchan|vieng can|vieng c n|vienchan
+kuwait city|al kuwait
+sanaa|san a
+amman|ammon
+manama|al manamah
+kinshasa|leopoldstad
+luanda|saint paul of loanda|st paul of luanda|st paul of loanda|sao paulo de loanda|sao paulo da assuncao de loanda
+maputo|cam phumo|lourenco marques
+windhoek|ai gams|windhok|otjomuise
+gaborone|motse mshate
+antananarivo|iarivo
+yaounde|ongola
+mogadishu|maqadishu|xamar|hamar
+ouagadougou|kumbee tenga
+porto novo|hogbonu|ajashe
+nouakchott|nuwakshut|nawakshut
+ashgabat|konjikala|ishqabat|ishqabad|ashqabad
+dushanbe|dyushambe|stalinabad
+bishkek|pishpek
+nukualofa|nuku alofa
+port of spain|puerto espana|cumucurapo
+pyongyang|pyong yang|ryugyong
+taipei|thoipet|thoi pet|tai pak|taipak|tanshoui|tai pei
+east jerusalem|arab jerusalem
+sucre|charcas|chuquisaca|la plata
+gitega|kitega
+ciudad de la paz|oyala
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# The hand-written names are all lower case: a capital is shown the way an atlas prints it.
+paris|Paris
+london|London
+tokyo|Tokyo
+washington|Washington, D.C.
+berlin|Berlin
+rome|Rome
+madrid|Madrid
+beijing|Beijing
+moscow|Moscow
+ottawa|Ottawa
+canberra|Canberra
+mexico city|Mexico City
+cairo|Cairo
+athens|Athens
+dublin|Dublin
+lisbon|Lisbon
+amsterdam|Amsterdam
+brussels|Brussels
+vienna|Vienna
+stockholm|Stockholm
+oslo|Oslo
+copenhagen|Copenhagen
+helsinki|Helsinki
+reykjavik|Reykjavík
+warsaw|Warsaw
+prague|Prague
+budapest|Budapest
+bern|Bern
+seoul|Seoul
+bangkok|Bangkok
+new delhi|New Delhi
+jakarta|Jakarta
+manila|Manila
+hanoi|Hanoi
+kuala lumpur|Kuala Lumpur
+singapore|Singapore
+islamabad|Islamabad
+kabul|Kabul
+tehran|Tehran
+baghdad|Baghdad
+riyadh|Riyadh
+ankara|Ankara
+jerusalem|Jerusalem
+nairobi|Nairobi
+addis ababa|Addis Ababa
+accra|Accra
+abuja|Abuja
+pretoria|Pretoria
+rabat|Rabat
+tunis|Tunis
+tripoli|Tripoli
+khartoum|Khartoum
+buenos aires|Buenos Aires
+brasilia|Brasília
+santiago|Santiago
+lima|Lima
+bogota|Bogotá
+caracas|Caracas
+quito|Quito
+la paz|La Paz
+havana|Havana
+kingston|Kingston
+wellington|Wellington
+bucharest|Bucharest
+sofia|Sofia
+belgrade|Belgrade
+zagreb|Zagreb
+kyiv|Kyiv
+minsk|Minsk
+vilnius|Vilnius
+riga|Riga
+tallinn|Tallinn
+bratislava|Bratislava
+ljubljana|Ljubljana
+luxembourg|Luxembourg
+valletta|Valletta
+nicosia|Nicosia
+tirana|Tirana
+skopje|Skopje
+sarajevo|Sarajevo
+podgorica|Podgorica
+chisinau|Chișinău
+tbilisi|Tbilisi
+yerevan|Yerevan
+baku|Baku
+astana|Astana
+tashkent|Tashkent
+ulaanbaatar|Ulaanbaatar
+kathmandu|Kathmandu
+dhaka|Dhaka
+colombo|Colombo
+naypyidaw|Naypyidaw
+phnom penh|Phnom Penh
+vientiane|Vientiane
+thimphu|Thimphu
+male|Malé
+doha|Doha
+abu dhabi|Abu Dhabi
+kuwait city|Kuwait City
+muscat|Muscat
+sanaa|Sanaa
+amman|Amman
+beirut|Beirut
+damascus|Damascus
+manama|Manama
+dakar|Dakar
+bamako|Bamako
+niamey|Niamey
+ndjamena|N'Djamena
+kinshasa|Kinshasa
+luanda|Luanda
+maputo|Maputo
+windhoek|Windhoek
+gaborone|Gaborone
+kigali|Kigali
+kampala|Kampala
+dodoma|Dodoma
+antananarivo|Antananarivo
+harare|Harare
+lusaka|Lusaka
+yaounde|Yaoundé
+algiers|Algiers
+mogadishu|Mogadishu
+asmara|Asmara
+djibouti|Djibouti
+panama city|Panama City
+san jose|San José
+managua|Managua
+tegucigalpa|Tegucigalpa
+san salvador|San Salvador
+guatemala city|Guatemala City
+port au prince|Port-au-Prince
+santo domingo|Santo Domingo
+nassau|Nassau
+montevideo|Montevideo
+asuncion|Asunción
+suva|Suva
+hong kong|Hong Kong
+bandar seri begawan|Bandar Seri Begawan
+bangui|Bangui
+banjul|Banjul
+basseterre|Basseterre
+belmopan|Belmopan
+bishkek|Bishkek
+bissau|Bissau
+brazzaville|Brazzaville
+bridgetown|Bridgetown
+bujumbura|Bujumbura
+conakry|Conakry
+freetown|Freetown
+monrovia|Monrovia
+yamoussoukro|Yamoussoukro
+ouagadougou|Ouagadougou
+lome|Lomé
+porto novo|Porto-Novo
+nouakchott|Nouakchott
+libreville|Libreville
+malabo|Malabo
+sao tome|São Tomé
+praia|Praia
+moroni|Moroni
+victoria|Victoria
+port louis|Port Louis
+mbabane|Mbabane
+maseru|Maseru
+lilongwe|Lilongwe
+juba|Juba
+ashgabat|Ashgabat
+dushanbe|Dushanbe
+dili|Dili
+ngerulmud|Ngerulmud
+majuro|Majuro
+palikir|Palikir
+tarawa|Tarawa
+funafuti|Funafuti
+yaren|Yaren
+honiara|Honiara
+port vila|Port Vila
+nukualofa|Nuku'alofa
+apia|Apia
+port moresby|Port Moresby
+castries|Castries
+kingstown|Kingstown
+st georges|St. George's
+roseau|Roseau
+st johns|St. John's
+paramaribo|Paramaribo
+georgetown|Georgetown
+port of spain|Port of Spain
+vaduz|Vaduz
+andorra la vella|Andorra la Vella
+monaco|Monaco
+san marino|San Marino
+vatican city|Vatican City
+pyongyang|Pyongyang
+taipei|Taipei
+lagos|Lagos

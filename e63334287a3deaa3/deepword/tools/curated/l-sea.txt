@@ -1,0 +1,484 @@
+list: sea
+# Curated answers for the list "sea" (bank file l-sea.js), in our own words. How this file works is at the top of
+# tools/curate.js. Prompts that use the list:
+#   67 | Name a sea creature
+#   108 | Name a sea creature that starts with S   (filter ^s)
+#   698 | Name a sea creature with a land animal or object in its name   (filter: a hand-written list of words)
+# The data is deep on sharks, rays, whales, seals and corals and nearly empty on everything else, so the adds
+# here are the sea's ordinary fish, shellfish, crabs, jellies, worms and old sea reptiles: each one lives (or
+# lived) in salt water. Freshwater animals (piranha, goldfish, electric eel) and sea monsters are left out.
+# Then: node tools/curate.js check sea
+
+[said]
+# What a class says: the big three, then the aquarium, then the fish counter.
+shark
+whale
+dolphin
+--- 3
+fish
+octopus
+jellyfish
+crab
+starfish
+turtle
+seahorse
+--- 10
+squid
+lobster
+stingray
+seal
+clownfish
+eel
+shrimp
+orca
+sea lion
+walrus
+great white shark
+blue whale
+swordfish
+pufferfish
+sea urchin
+coral
+manatee
+oyster
+clam
+tuna
+--- 30
+# Past here an answer scores 70: everybody knows it, few say it first.
+salmon
+hammerhead shark
+whale shark
+humpback whale
+sea otter
+penguin
+beluga
+sperm whale
+tiger shark
+sea anemone
+sea snake
+barracuda
+sponge
+krill
+plankton
+mussel
+scallop
+barnacle
+hermit crab
+moray eel
+lionfish
+flying fish
+marlin
+sailfish
+cod
+sardine
+mackerel
+herring
+anchovy
+halibut
+flounder
+giant squid
+sea slug
+nautilus
+porpoise
+dugong
+prawn
+surgeonfish
+angelfish
+king crab
+blue crab
+spider crab
+sunfish
+grouper
+snapper
+bull shark
+mako shark
+nurse shark
+leatherback turtle
+green sea turtle
+box jellyfish
+portuguese man o war
+parrotfish
+mahi mahi
+conch
+sand dollar
+seagull
+pelican
+albatross
+elephant seal
+harbor seal
+leopard seal
+fur seal
+basking shark
+reef shark
+lemon shark
+blue shark
+sawfish
+skate
+plaice
+haddock
+monk seal
+harp seal
+grey seal
+pilot whale
+gray whale
+minke whale
+fin whale
+right whale
+sea bass
+bluefin tuna
+moon jellyfish
+sole
+sea bream
+mullet
+pollock
+common dolphin
+goblin shark
+colossal squid
+puffin
+
+[lure]
+# The "clever" sea creatures that everyone thinks only they know.
+narwhal
+anglerfish
+blobfish
+sea cucumber
+mantis shrimp
+cuttlefish
+horseshoe crab
+megalodon
+
+[gem]
+# The octopus with ears, the seahorse dressed as seaweed, the jellyfish that can grow young again, the slug that
+# steals stings, the hairy-armed crab of the deep vents, the fish thought dead for 66 million years, the world's
+# rarest porpoise, and the shark that looks like a rug.
+dumbo octopus
+leafy seadragon
+immortal jellyfish
+blue dragon
+yeti crab
+coelacanth
+vaquita
+wobbegong
+
+[deep]
+# prompts.js gives these weight 3, but nobody in a class says them: deep, not ordinary.
+greenland shark
+angel shark
+electric ray
+leopard shark
+spinner dolphin
+thresher shark
+blacktip shark
+river dolphin
+
+[add]
+# ---- more spellings for answers the list has
+seagull|gull
+clownfish|nemo|ocellaris clownfish|percula clownfish|false clownfish
+surgeonfish|dory|yellow tang|powder blue tang
+angelfish|queen angelfish|emperor angelfish|french angelfish
+butterflyfish|copperband butterflyfish|longnose butterflyfish
+damselfish|chromis|blue chromis|blue damsel
+snapper|yellowtail snapper|mangrove snapper|mutton snapper
+tuna|tunafish|tuna fish
+salmon|atlantic salmon|sockeye salmon|sockeye|chinook salmon|chinook|coho salmon|coho|pink salmon|chum salmon|king salmon
+cod|atlantic cod|codfish|pacific cod
+halibut|atlantic halibut|pacific halibut
+sole|dover sole|lemon sole
+flounder|fluke|summer flounder|winter flounder
+mackerel|atlantic mackerel
+herring|atlantic herring
+sardine|pilchard|sardines
+anchovy|anchovies
+moray eel|green moray|giant moray
+swordfish|broadbill|broadbill swordfish
+marlin|black marlin|striped marlin|white marlin
+barracuda|great barracuda
+pufferfish|fugu
+lionfish|red lionfish|turkeyfish
+gulper eel|pelican eel
+squid|calamari
+prawn|tiger prawn|king prawn
+shrimp|pink shrimp|brown shrimp
+lobster|american lobster|maine lobster|european lobster|blue lobster
+spiny lobster|crayfish|cray|langouste
+mantis shrimp|peacock mantis shrimp
+pistol shrimp|snapping shrimp
+conch|queen conch
+oyster|pacific oyster
+clam|soft shell clam|steamer clam
+scallop|bay scallop|sea scallop|king scallop|queen scallop
+mussel|blue mussel|green lipped mussel
+box jellyfish|sea wasp
+lions mane jellyfish|lion's mane|lions mane
+blubber jellyfish|blue blubber|blue blubber jellyfish
+fried egg jellyfish|egg yolk jellyfish
+leidys comb jelly|sea walnut|warty comb jelly
+sponge|sea sponge
+ragworm|sandworm|clam worm
+brittle star|serpent star
+slate pencil urchin|pencil urchin
+chocolate chip sea star|chocolate chip starfish
+plankton|zooplankton
+loggerhead turtle|loggerhead
+hawksbill turtle|hawksbill
+marine iguana|galapagos marine iguana|sea iguana
+saltwater crocodile|salty|saltie|estuarine crocodile
+# ---- fish of the shore, shelf and fish counter
+Sea bass|bass|seabass|striped bass|european bass|black sea bass|branzino
+Sea bream|bream|gilthead bream|gilt head bream|dorade
+Mullet|grey mullet|gray mullet|striped mullet
+Goatfish|red mullet
+Pollock|pollack|alaska pollock|coley|coalfish|saithe
+Hake
+Whiting
+Sea trout|steelhead
+Sturgeon|beluga sturgeon|atlantic sturgeon
+Turbot
+Brill
+Dab
+John Dory|st peters fish|john dorey
+Gurnard|sea robin|searobin
+Sprat
+Bluefish
+Kingfish|yellowtail kingfish
+Amberjack|yellowtail|yellowtail amberjack
+Tilefish
+Pompano
+Cobia
+Snook
+Red drum|redfish|drum|black drum|channel bass
+Croaker|atlantic croaker
+Sheepshead
+Bonito
+Albacore|albacore tuna|longfin tuna
+Skipjack|skipjack tuna
+Bluefin tuna|bluefin|atlantic bluefin tuna
+Yellowfin tuna|yellowfin|ahi
+Bigeye tuna
+King mackerel
+Spanish mackerel
+Scad|horse mackerel|jack mackerel
+Jack|jackfish|crevalle jack
+Trevally|giant trevally
+Conger eel|conger
+Garden eel
+Wolf eel
+Ribbon eel
+Snake eel
+Snipe eel
+Wolffish|atlantic wolffish|sea wolf
+Lumpfish|lumpsucker
+Sculpin
+Rockfish|rock cod
+Lingcod
+Greenling
+Sablefish|black cod
+Ling
+Sand eel|sandeel|sand lance
+Smelt
+Capelin
+Shad
+Menhaden
+Saury|pacific saury
+Grunion
+Eulachon|candlefish
+Needlefish|garfish
+Halfbeak
+Trumpetfish
+Cornetfish
+Shrimpfish|razorfish
+Scorpionfish|scorpion fish
+Flathead
+Weever|weeverfish|weever fish
+Grunt
+Sweetlips
+Porgy|scup
+Moorish idol
+Unicornfish|unicorn fish
+Bannerfish
+Spadefish
+Fusilier
+Anthias
+Royal gramma|fairy basslet|basslet
+Hogfish
+Sergeant major|sergeant major fish
+Garibaldi
+Humphead wrasse|napoleon wrasse|maori wrasse|napoleon fish
+Cleaner wrasse|bluestreak cleaner wrasse
+Goliath grouper|giant grouper
+Reef triggerfish|humuhumunukunukuapuaa|picasso triggerfish|humuhumu
+Filefish|leatherjacket
+Boxfish|trunkfish
+Porcupinefish|porcupine fish|balloonfish
+Batfish
+Toadfish
+Handfish|red handfish|spotted handfish
+Jawfish
+Mudskipper
+Dragonet
+Mandarinfish|mandarin fish|mandarin dragonet
+Cardinalfish
+Hawkfish
+Soldierfish
+Squirrelfish
+Lizardfish
+Clingfish
+Pearlfish
+Weedy seadragon|weedy sea dragon|common seadragon
+Pygmy seahorse
+Sea catfish|hardhead catfish|gafftopsail catfish|saltwater catfish
+Ocean perch|sea perch
+Pomfret
+Butterfish
+Milkfish
+Barramundi
+Bombay duck|bummalo
+Pouting|bib|pout
+Eelpout|ocean pout
+Spearfish
+# ---- fish of the deep
+Opah|moonfish
+Ribbonfish|cutlassfish|hairtail
+Snailfish
+Icefish
+Toothfish|patagonian toothfish|chilean sea bass
+Orange roughy|roughy
+Grenadier|rattail
+Hoki|blue grenadier
+Cusk eel|cusk
+Tripod fish|tripodfish
+Black swallower
+Footballfish
+Lancetfish
+Flashlight fish
+Pinecone fish
+# ---- sea snakes and old sea reptiles, and other creatures of ancient seas
+Sea krait|banded sea krait
+Olive sea snake
+Yellow-bellied sea snake|yellow bellied sea snake
+Plesiosaur|plesiosaurus
+Mosasaur|mosasaurus
+Ichthyosaur|ichthyosaurus
+Liopleurodon
+Kronosaurus
+Elasmosaurus
+Tylosaurus
+Archelon
+Dunkleosteus
+Trilobite
+Anomalocaris
+Opabinia
+Hallucigenia
+Sea scorpion|eurypterid
+Belemnite
+# ---- snails, slugs, clams and their kin
+Sea snail|marine snail
+Triton|tritons trumpet|triton trumpet
+Murex
+Moon snail|necklace shell
+Tulip snail
+Top shell|topshell
+Turban snail|turban shell
+Oyster drill
+Slipper limpet|slipper shell
+Keyhole limpet
+Helmet shell|helmet snail
+Olive snail|olive shell
+Wentletrap
+Violet sea snail|janthina
+Flamingo tongue|flamingo tongue snail
+Bubble snail|bubble shell
+Sea bunny
+Leaf sheep|sea sheep|leaf slug
+Lettuce sea slug
+Spanish shawl
+Pearl oyster
+Thorny oyster|spondylus
+Quahog|hard clam|ocean quahog
+Geoduck|gooey duck
+Surf clam
+Manila clam
+Coquina|bean clam
+Tellin
+Venus clam
+Ark clam|ark shell
+Pen shell|fan mussel|noble pen shell
+Jingle shell
+Shipworm|teredo
+Piddock
+Chiton|sea cradle
+Tusk shell|tooth shell
+Coconut octopus|veined octopus
+Flapjack octopus
+Wunderpus|wunderpus octopus
+Day octopus|big blue octopus
+Atlantic pygmy octopus
+Glass squid
+Cockatoo squid
+Strawberry squid
+Piglet squid
+# ---- crabs, shrimps and other crustaceans
+Sally lightfoot crab|red rock crab
+Pea crab
+Mud crab|mangrove crab
+Shore crab|green crab|european green crab
+Edible crab|brown crab
+Velvet crab|velvet swimming crab
+Box crab|shame faced crab
+Porcelain crab
+Arrow crab
+Mole crab|sand crab
+Pom pom crab|boxer crab
+Sponge crab
+Jonah crab
+Rock crab
+Swimming crab|flower crab
+Harlequin shrimp
+Banded coral shrimp|coral banded shrimp
+Skeleton shrimp
+Ghost shrimp
+Mysid|opossum shrimp
+Sea louse|sea lice|fish louse
+Sea slater|sea roach
+Gribble
+Ostracod|seed shrimp
+# ---- jellies, sponges, worms and the rest
+Barrel jellyfish|dustbin lid jellyfish
+Crystal jelly
+Pink meanie
+Hydroid
+Sea pansy
+Sun coral
+Glass sponge
+Venus flower basket
+Tube sponge
+Barrel sponge|giant barrel sponge
+Vase sponge
+Harp sponge
+Sea mouse
+Fireworm|bearded fireworm
+Spoon worm
+Zombie worm|bone worm|osedax
+Pompeii worm
+Scale worm
+Paddle worm
+Acorn worm
+Horseshoe worm|phoronid
+Bryozoan|moss animal|sea mat
+Lamp shell|brachiopod
+Fire urchin
+Flower urchin
+Sea biscuit
+Ochre sea star|ochre star|purple sea star
+Blue starfish|blue sea star|blue linckia
+Sun star|sunstar
+
+[drop]
+# Not names of sea creatures: a stray translation, two words nobody uses, and a misspelt group name.
+king lizard
+atlantians
+crimorans
+echuniderm
+
+[show]

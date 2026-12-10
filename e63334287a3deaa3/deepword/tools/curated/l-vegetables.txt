@@ -405,7 +405,7 @@ Castelfranco|castelfranco radicchio
 Fenugreek leaves|methi|methi leaves|fresh fenugreek
 Gongura|roselle leaves|pulicha keerai
 Perilla leaves|kkaennip|sesame leaves|shiso leaves
-Water celery|minari|water dropwort|japanese parsley
+Water celery|minari|water dropwort
 Water mimosa
 Chaya|tree spinach
 Chipilin

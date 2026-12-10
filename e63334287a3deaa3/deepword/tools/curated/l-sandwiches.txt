@@ -256,53 +256,246 @@ cemita|cemitas|cemita poblana|cemitas poblanas|cemita de milanesa|puebla sandwic
 guajolota|guajolotas|torta de tamal|tamal sandwich|tamale sandwich|tamale torta|tortas de tamal|tamal en bolillo|tamale in a bun|guajolota mexico city|guajolota sandwhich
 garbage plate|garbage plates|rochester garbage plate|trash plate|garbage plate rochester|nick tahou garbage plate|plate rochester
 fool's gold loaf|fools gold loaf|fools gold|fool s gold loaf|fools gold sandwich|fool s gold sandwich|fools gold loaf sandwhich|fool s gold|fools gold loaf elvis|elvis fools gold|denver fools gold loaf
-bacon sandwich
 # ---- the lunch box and the deli counter
-Ice cream sandwich|ice cream sandwiches|icecream sandwich|ice cream sandwhich|ice cream sando|ice cream cookie sandwich|cookie ice cream sandwich|chipwich|klondike sandwich|fat boy|ice cream wafer sandwich|ice cream bread|ice cream bread sandwich|singapore ice cream sandwich|vanilla ice cream sandwich|neapolitan ice cream sandwich|it s it|its it|maxibon|giant sandwich ice cream|ice cream sammie|brioche con gelato|gelato sandwich|gelato panino|ice cream bun
-Taco|tacos|soft taco|hard taco|street taco|street tacos|beef taco|chicken taco|fish taco|fish tacos|taco sandwich
-Buffalo chicken|buffalo chicken sandwich|buffalo chicken sub|buffalo chicken hoagie|buffalo chicken sandwhich|buffalo chicken finger sub|buffalo chicken grinder|buffalo chicken melt|buffalo chicken panini|buffalo chicken cheesesteak|buffalo chicken tender sub|buffalo chicken tender sandwich|buffalo chicken cutlet|buffalo chicken hero|buffalo chicken burger|buffalo chicken slider|buffalo chicken sliders|buffalo chicken salad sandwich
-Cold cut|cold cut combo|cold cut sub|cold cuts|cold cut sandwich|cold cuts sandwich|deli sandwich|deli meat sandwich|lunch meat sandwich|lunchmeat sandwich|luncheon meat sandwich|deli meat|lunch meat|cold cut trio|cold cut hoagie|cold meat sandwich|meat sandwich|meat and cheese|meat and cheese sandwich|deli sub sandwich|sandwich meat|assorted cold cuts|mixed cold cuts|american sub|american cold cut|american combo|ham turkey and roast beef|ham and turkey|turkey and ham sandwich|ham and salami|ham salami and cheese|ham turkey sandwich
-Peanut butter and banana|peanut butter banana|peanut butter banana sandwich|peanut butter and banana sandwich|pb and banana|pb banana|banana and peanut butter|banana peanut butter sandwich|peanut butter banana honey|peanut butter banana and honey|peanut butter honey banana|pb banana honey|banana and peanut butter sandwich|pb and b|peanutbutter and banana
-Banana sandwich|banana and mayo|banana and mayonnaise|banana mayo sandwich|banana and mayonnaise sandwich|mashed banana sandwich|banana sandwhich|banana and honey sandwich|banana and sugar sandwich|banana butty|banana sarnie|banana on white|banana and nutella sandwich|sliced banana sandwich
-Peanut butter and pickle|peanut butter pickle|peanut butter pickle sandwich|peanut butter and pickle sandwich|pb and pickle|pickle and peanut butter|peanut butter and pickles|pb and pickles
-Peanut butter sandwich plain|plain peanut butter|peanut butter on white|peanut butter on bread|pb sandwich|peanut butter toast sandwich|peanut butter and butter|peanut butter and crackers sandwich|just peanut butter|peanut butter only
-Cream cheese and jelly|cream cheese and jelly sandwich|cream cheese and jam|cream cheese and jam sandwich|cream cheese jelly|jelly and cream cheese|cream cheese and guava|cream cheese and strawberry jam|cream cheese and grape jelly|cream cheese sandwich|cream cheese and date nut bread|date nut and cream cheese|cream cheese on date nut bread
-Cream cheese and olive|cream cheese and olive sandwich|olive and cream cheese|olive cream cheese sandwich|cream cheese olive|olive sandwich|olive nut sandwich|cream cheese and olives|olive nut spread sandwich|olive and cream cheese sandwich
-Jelly sandwich|jelly sandwhich|grape jelly sandwich|jam butty|jam sarnie|jam and butter sandwich|jam and bread|bread and jam|jam sandwhich|strawberry jam sandwich|jelly and butter|jelly on bread|jam piece|jeely piece|jelly piece|jam and cream cheese|jam sambo
-Honey sandwich|honey and butter sandwich|honey butter sandwich|bread and honey|honey and bread|honey on bread|honey and banana sandwich|peanut butter honey|honey sarnie
-Butter sandwich|bread and butter|butter and bread|bread and butter sandwich|buttered bread|butter and sugar sandwich|sugar sandwich|sugar butty|sugar sarnie|butter sugar sandwich|bread butter and sugar|sugar and butter sandwich|butter butty|buttered roll|roll with butter|butter roll|sprinkle sandwich|fairy bread|hundreds and thousands sandwich|condensed milk sandwich
-Mayonnaise sandwich|mayo sandwich|mayo and bread|mayonnaise and bread|mayo on white|plain mayo sandwich|mayo sandwhich|miracle whip sandwich|mayo and tomato|mayo and lettuce|lettuce and mayo|lettuce and mayonnaise sandwich|lettuce and mayo sandwich
-Ketchup sandwich|ketchup and bread|tomato sauce sandwich|sauce sandwich|sauce sanga|ketchup butty|ketchup sarnie|brown sauce sandwich|mustard sandwich|sauce butty|red sauce sandwich
-Pickle sandwich|pickle and cheese|cheese and pickle slices|dill pickle sandwich|pickle sub|pickle bun sandwich|pickle as bread sandwich|pickle and mayo|pickle and butter|bread and butter pickle sandwich|pickle sandwhich|pickles sandwich|pickle and peanut butter sandwich
-Cheese sandwich plain|plain cheese sandwich|cheese on bread|cheese and bread|bread and cheese|cheese and butter|cheese and butter sandwich|cheese and mayo|cheese and mayo sandwich|cheese and mustard|american cheese sandwich|cheddar sandwich|cheddar cheese sandwich|swiss cheese sandwich|cheese and lettuce|cheese sarnie|cheese butty|cheese roll|cheese bap|cheese cob|cheese barm|cold cheese sandwich|cheese and salad|cheese salad sandwich|cheese salad roll|cheese salad|provolone sandwich|cheese and crackers sandwich|kasebrot|käsebrot|kasebrotchen|broodje kaas|cheese and onion|cheese and onion sandwich|cheese and onion roll|cheese n onion|cheddar and onion|cheese savoury|cheese savoury sandwich|cheese savoury stottie|cheese and coleslaw|cheese and beetroot|cheese and cucumber|cheese and apple|cheddar and apple|cheese and marmite|cheese and vegemite|cheese and jam|cheese and jelly|cheese and guava|queso y guayaba|cheese and honey|cheese and ham roll
-Bagel sandwich|bagel and lox|lox bagel|bagel with lox|lox and bagel|lox and cream cheese|bagel and cream cheese|bagel with cream cheese|bagel with schmear|bagel and schmear|lox sandwich|bagel and nova|nova bagel|bagel with whitefish|whitefish bagel|whitefish salad sandwich|whitefish salad|bagel sandwhich|bagelwich|pizza bagel|bagel melt|turkey bagel|ham bagel|bagel burger|bagel dog|egg bagel sandwich|everything bagel sandwich|bagel with the works|loaded bagel|bagel and smoked salmon|smoked salmon bagel|salmon bagel|sable bagel|bialy sandwich|flagel sandwich|bagel blt|tuna bagel|bagel with tuna|bagel with egg salad
-Smoked salmon|smoked salmon sandwich|smoked salmon and cream cheese|salmon and cream cheese|smoked salmon and cucumber|smoked salmon sarnie|salmon sandwich|smoked salmon on rye|smoked salmon tea sandwich|smoked salmon and dill|lox on rye|gravlax sandwich|smoked salmon baguette|smoked salmon and egg|smoked salmon open sandwich|salmon and cucumber|salmon salad sandwich|canned salmon sandwich|salmon mayo sandwich|salmon paste sandwich|salmon burger|salmon patty sandwich|salmon cake sandwich|grilled salmon sandwich|salmon blt|salmon club|smoked trout sandwich
-Sardine sandwich|sardines on toast|sardine and onion sandwich|sardine sandwhich|sardines sandwich|sardine toast|sardine and tomato|sardine and mustard|sardine butty|pilchard sandwich|mackerel sandwich|smoked mackerel sandwich|kipper sandwich|herring sandwich|pickled herring sandwich|broodje haring|haring broodje|hollandse nieuwe broodje|matjes sandwich|matjesbrotchen|bismarck herring sandwich|bismarckbrotchen|rollmops sandwich|anchovy sandwich|anchovy and butter|boquerones sandwich|sprat sandwich|sprats on rye|sprotten|shproty sandwich|buterbrod so shprotami|fish paste sandwich|fish paste|anchovy paste sandwich|gentlemans relish sandwich
-Spam sandwich|spam and cheese|spam and egg sandwich|fried spam sandwich|spam sandwhich|grilled spam sandwich|spam burger|spam and mustard|spam and mayo|spamwich|spam musubi sandwich|spam egg and cheese|spam and pineapple sandwich|luncheon meat and egg sandwich|spam egg sandwich|spam fritter sandwich|spam butty|treet sandwich|potted meat sandwich|potted meat|deviled ham|deviled ham sandwich|underwood deviled ham|vienna sausage sandwich|vienna sausages sandwich|potted beef sandwich|meat paste sandwich|meat paste|beef paste sandwich|chicken paste sandwich|sandwich spread|sandwich spread sandwich|heinz sandwich spread|reno liver spread sandwich|liver spread sandwich|corned beef spread sandwich|chicken spread sandwich|tuna spread sandwich|cheese pimiento sandwich|cheese pimiento
-Meatloaf sandwich|meat loaf sandwich|meatloaf sandwhich|cold meatloaf sandwich|meatloaf sub|meatloaf melt|meatloaf on white|hot meatloaf sandwich|meatloaf and ketchup sandwich|meatloaf slider|open faced meatloaf sandwich|meatloaf panini|meatloaf burger|leftover meatloaf sandwich|meat loaf sandwhich
-Fried egg sandwich|fried egg sandwhich|egg banjo|fried egg butty|fried egg sarnie|fried egg roll|egg butty|egg sarnie|egg bap|egg roll sandwich|egg on toast sandwich|fried egg and cheese|fried egg and bacon|fried egg and ketchup|egg in bread|eggy sandwich|fried egg on a roll|egg on a roll|runny egg sandwich|egg and chips butty|egg and chip butty|egg and ham sandwich|ham and egg sandwich|ham and eggs sandwich|egg and tomato sandwich|scrambled egg sandwich|scrambled eggs sandwich|omelette sandwich|omelet sandwich|bread omelette|bun omelette|omelette pav|anda pav|omelette bun|omelette roll|omelette in bread|egg bun|egg burger|bombay bread omelette|bread omlet|french toast sandwich|egg toast sandwich|egg and sausage roll|egg salad and bacon|western omelet sandwich|denver omelet sandwich|pepper egg and cheese
-Chicken bacon ranch|chicken bacon ranch sandwich|chicken bacon ranch sub|chicken bacon ranch melt|cbr|chicken bacon ranch hoagie|chicken bacon ranch panini|chicken bacon ranch wrap sandwich|chicken and bacon|chicken and bacon sandwich|chicken bacon|chicken bacon sandwich|chicken bacon mayo|chicken and bacon mayo|chicken bacon club|chicken and bacon sub|chicken bacon swiss|chicken bacon and swiss|chicken bacon melt|chicken bacon avocado|chicken blt|chicken bacon lettuce tomato|bacon chicken ranch
-Chicken caesar wrap|chicken caesar sandwich|caesar sandwich|caesar chicken wrap|chicken ceasar wrap|chicken cesar wrap|chicken caesar pita|chicken caesar sub|chicken caesar baguette|chicken caesar roll|caesar salad wrap|caesar salad sandwich|chicken caesar salad wrap|grilled chicken caesar wrap|crispy chicken caesar wrap|chicken ceaser wrap|caesar wrap sandwich
-BBQ chicken|bbq chicken sandwich|barbecue chicken sandwich|barbecue chicken|bbq chicken sub|pulled chicken|pulled chicken sandwich|bbq pulled chicken|bbq pulled chicken sandwich|shredded chicken sandwich|shredded chicken|ohio shredded chicken sandwich|hot chicken sandwich ohio|creamed chicken sandwich|bbq chicken melt|bbq chicken panini|bbq chicken wrap|barbeque chicken sandwich|bbq chicken slider|bbq chicken burger|bbq chicken bun|pulled bbq chicken|honey bbq chicken sandwich|chicken bbq sandwich
-Chicken cordon bleu|chicken cordon bleu sandwich|cordon bleu sandwich|chicken cordon bleu sub|cordon bleu|chicken cordon blue sandwich|cordon bleu burger|cordon bleu sub|chicken ham and swiss
-Chicken teriyaki|chicken teriyaki sandwich|teriyaki chicken sandwich|teriyaki chicken|sweet onion chicken teriyaki|chicken teriyaki sub|teriyaki chicken sub|teriyaki chicken burger|teriyaki burger|teriyaki sandwich|teriyaki chicken wrap|teriyaki beef sandwich|teriyaki steak sandwich|teriyaki sub
-Chicken cheesesteak|chicken cheese steak|chicken philly|chicken philly cheesesteak|chicken philly sandwich|chicken cheesesteak sandwich|chicken cheesesteak hoagie|chicken steak|chicken steak sandwich|chicken cheesesteak sub|chicken philly sub|chicken cheese steak sandwich|buffalo chicken cheese steak|chicken steak hoagie
-Chicken tikka sandwich|chicken tikka|chicken tikka wrap|chicken tikka roll|chicken tikka naan|chicken tikka baguette|tikka sandwich|tikka wrap|chicken tikka sub|chicken tikka mayo|tandoori chicken sandwich|tandoori chicken wrap|tandoori sandwich|chicken tikka sarnie|paneer tikka sandwich|paneer tikka wrap|paneer wrap|paneer sandwich|chicken tikka panini|tikka roll|butter chicken sandwich|butter chicken wrap|chicken curry sandwich|curry chicken sandwich|chicken curry roll
-Chicken and stuffing|chicken and stuffing sandwich|chicken stuffing sandwich|chicken and stuffing roll|chicken stuffing and mayo|chicken and stuffing sarnie|chicken stuffing roll|roast chicken sandwich|roast chicken and stuffing|roast chicken roll|roast chicken and mayo|roast chicken sarnie|chicken roll sandwich|chicken and sweetcorn|chicken and sweetcorn sandwich|chicken sweetcorn|chicken and avocado|chicken avocado sandwich|chicken and lettuce|chicken mayo roll|chicken salad roll|chicken and salad sandwich|chicken salad sarnie|chicken and tomato|cold chicken sandwich|leftover chicken sandwich|rotisserie chicken sandwich|chicken and cranberry|chicken sarnie|chicken butty|chicken bap|chicken baguette|chicken and pesto|chicken pesto|chicken pesto sandwich|pesto chicken sandwich|chicken and mozzarella|chicken mozzarella sandwich|chicken and cheese sandwich|chicken melt|chicken and swiss|chicken and avocado club|chicken ciabatta|chicken focaccia
-Schnitzel sandwich|chicken schnitzel sandwich|schnitzel roll|chicken schnitzel roll|schnitty roll|schnitty sandwich|schnitzel burger|chicken schnitzel burger|schnitzelbrotchen|schnitzelsemmel|schnitzel semmel|schnitzel bun|schnitzel in a bun|pork schnitzel sandwich|schnitzel baguette|schnitzel sandwhich|schnitzel sub|chicken schnitzel wrap|schnitzel wrap|chicken schnitty burger|schnitzelwich|schnitzel sarnie|chicken milanese sandwich|chicken milanesa sandwich|cotoletta sandwich|panino con cotoletta|cutlet hero|cutlet roll
-Turkey burger|turkey burgers|turkey burger sandwich|ground turkey burger|turkey patty|turkey patty sandwich|turkey cheeseburger|turkey bacon burger|turkey burger with avocado
-Veggie burger|veggie burgers|vegetarian burger|vegan burger|black bean burger|bean burger|impossible burger|beyond burger|garden burger|gardenburger|boca burger|plant based burger|veggie patty|veggie burger sandwich|lentil burger|chickpea burger|mushroom burger|portobello burger|portobello sandwich|portobello mushroom sandwich|portobello mushroom burger|grilled portobello sandwich|portabella sandwich|portabella burger|quinoa burger|tofu burger|tofu sandwich|tempeh sandwich|tempeh burger|tempeh reuben|tlt|tempeh lettuce tomato|soy burger|meatless burger|veg burger|veggie cheeseburger|nut burger|beet burger|falafel burger|halloumi burger|halloumi sandwich|halloumi wrap|grilled halloumi sandwich|halloumi roll|halloumi pita|paneer burger|aloo tikki burger|mcaloo tikki|aloo tikki sandwich|potato burger|potato patty sandwich
-Quarter pounder|quarter pounder with cheese|quarter pounders|qpc|double quarter pounder|quarter pounder deluxe|mcdonalds quarter pounder|quarterpounder|royale with cheese|royal with cheese|quarter pounder burger|mcroyal|mc royal|royale|hamburger royal
-McDouble|mc double|mcdoubles|double cheeseburger mcdonalds|mcdonalds double cheeseburger|daily double|mcdouble burger|triple cheeseburger
-McGriddle|mcgriddles|mc griddle|sausage mcgriddle|sausage egg and cheese mcgriddle|bacon egg and cheese mcgriddle|mcgriddle sandwich|pancake sandwich|pancake breakfast sandwich|waffle sandwich|waffle breakfast sandwich|chicken and waffle sandwich|waffle burger|waffle taco|chicken mcgriddle|mcgridle
-Croissant sandwich|croissanwich|croissan wich|croissant sandwhich|ham and cheese croissant|chicken salad croissant sandwich|turkey croissant|croissant breakfast sandwich|egg and cheese croissant|bacon egg and cheese croissant|sausage egg and cheese croissant|croissant sub|croissant club|croissandwich|croissant sandwitch|filled croissant|stuffed croissant|ham croissant|tuna croissant|croissant blt|turkey and cheese croissant|croissant burger|cronut burger
-Biscuit sandwich|sausage biscuit|chicken biscuit|ham biscuit|country ham biscuit|bacon egg and cheese biscuit|sausage egg and cheese biscuit|egg and cheese biscuit|egg biscuit|bacon biscuit|steak biscuit|biscuit breakfast sandwich|breakfast biscuit sandwich|chicken biscuit sandwich|sausage biscuit sandwich|sausage and biscuit|sausage and egg biscuit|pork chop biscuit|tenderloin biscuit|bologna biscuit|fatback biscuit|chicken minis|chick n minis|honey butter chicken biscuit|spicy chicken biscuit|biscuit sandwhich|cathead biscuit sandwich|tomato biscuit|livermush biscuit|livermush sandwich|liver mush sandwich|fried livermush sandwich|livermush and egg|country ham sandwich|country ham and biscuit|ham and biscuit
-Bratwurst|brat|brats|bratwurst sandwich|brat on a bun|bratwurst on a bun|bratwurst in a bun|bratwurst roll|brat sandwich|beer brat|beer brats|bratwurstsemmel|bratwurstbrotchen|bratwurst im brotchen|wisconsin brat|sheboygan brat|double brat|brat burger|brat patty|bratwurst hoagie|brat and kraut|bratwurst and sauerkraut|thuringer|thuringer bratwurst|nurnberger im weckla|drei im weckla|drei im weggla|3 im weckla|rostbratwurst|rostbratwurst im brotchen|currywurst im brotchen|krakauer|krakauer im brotchen|wurstsemmel|wurstel sandwich|wurstelsemmel|kasekrainer hot dog|kasekrainer|kaesekrainer|frankfurter in a roll|wiener brotchen|bockwurst im brotchen|knackwurst sandwich|knockwurst sandwich|weisswurst sandwich
-Polish boy|polish boy sandwich|cleveland polish boy|polish girl|polish boy cleveland|kielbasa polish boy|polish boys
-Chicken fried chicken sandwich|chicken fried chicken
-Hot turkey sandwich with gravy|open faced turkey sandwich|open faced hot turkey|hot turkey and gravy|turkey and gravy sandwich|turkey manhattan|hot turkey manhattan|turkey commercial|hot turkey open faced|open face turkey sandwich|turkey devonshire|devonshire sandwich|devonshire|hot turkey plate
-Roast pork|roast pork sandwich|roast pork italian|roast pork and broccoli rabe|pork and broccoli rabe|roast pork and provolone|roast pork hoagie|philly roast pork|dinic s roast pork|dinics roast pork|john s roast pork|roast pork sub|italian roast pork|roast pork roll|pork roll with crackling|roast pork and apple sauce|pork and apple sauce|pork and stuffing|pork and stuffing sandwich|pork and stuffing roll|roast pork and stuffing|hog roast roll|hog roast|hog roast sandwich|hog roast bap|pork bap|roast pork bap|pork sandwich|pork roast sandwich|hot pork sandwich|hot roast pork|pork and crackling roll|pork and applesauce sandwich|pernil sandwich|sandwich de pernil|sanduiche de pernil|pan con pernil|pernil sub|sanduche de pernil|sanduche de chancho|sanduche de chancho hornado|lechon sandwich|pan con lechon|pan con lechón|cuban roast pork sandwich|lechon asado sandwich|sandwich de lechon|flaeskestegssandwich|flæskestegssandwich|flaeskesteg sandwich|danish roast pork sandwich|danish pork sandwich|schweinsbraten semmel|schweinebraten sandwich|krustenbraten brotchen|krustenbratensemmel|spanferkel brotchen|porchetta|porchetta sandwich|panino con porchetta|panino con la porchetta|porchetta panino|porchetta roll|porchetta sub|italian roast pork sandwich|porketta|porketta sandwich|porchetta panini
-Pork chop sandwich|fried pork chop sandwich|pork chop on a bun|butte pork chop sandwich|pork chop sandwhich|boneless pork chop sandwich|grilled pork chop sandwich|smoked pork chop sandwich|pork chop on white bread|bone in pork chop sandwich|pork cutlet bun|breaded pork chop sandwich|pork chop biscuit sandwich|pork loin sandwich|grilled pork sandwich|pork steak sandwich|pork fritter sandwich|pork fritter|breaded pork sandwich|breaded pork tenderloin|breaded tenderloin|tenderloin sandwich|bpt|indiana tenderloin|iowa tenderloin|hoosier tenderloin|breaded pork tenderloin sandwich|pork tenderloin sandwhich|grilled tenderloin sandwich
-Capicola|capicola sandwich|capicollo|capocollo|capocollo sandwich|gabagool|gabagool sandwich|capicola and provolone|coppa sandwich|capicola hoagie|capicola sub|cappicola|capacola|capicola and cheese|hot capicola|ham capicola|gabagool and provolone|soppressata sandwich|soppressata|sopressata sandwich|prosciutto and provolone|italian ham sandwich
-Prosciutto|prosciutto sandwich|prosciutto and mozzarella|prosciutto mozzarella|prosciutto and mozzarella sandwich|prosciutto panini|prosciutto and fig|prosciutto and arugula|prosciutto and brie|prosciutto baguette|prosciutto and melon sandwich|prosciutto and burrata|prosciutto crudo sandwich|panino al prosciutto|panino con prosciutto e mozzarella|parma ham sandwich|parma ham and mozzarella|prosciutto and fresh mozzarella|prosciutto sub|prosciutto and tomato|prosciutto di parma sandwich|speck sandwich|speck and brie|panino con speck|panino con la mortadella|panino con mortadella|mortadella panino|mortadella and pistachio|mortadella and burrata|mortadella focaccia|mortazza|pizza e mortazza|pizza bianca con mortadella|panino con la bresaola|bresaola sandwich|panino con salame|salame sandwich|panino al salame|panino con il lampredotto|panino con la salsiccia|panino salsiccia e friarielli|salsiccia e friarielli|sausage and broccoli rabe|sausage and friarielli|panino con wurstel|panino con frittata|frittata sandwich|panino con la frittata|panino con melanzane|panino con verdure|panino caprese|panino con tonno|panino al tonno|panino tonno e pomodoro|tonno e pomodoro
-Brie|brie sandwich|brie and cranberry|brie and cranberry sandwich|brie and apple|brie and apple sandwich|brie and bacon|brie and bacon sandwich|brie and grape|brie and grapes|brie baguette|brie and fig|brie and jam|turkey and brie sandwich|turkey brie and cranberry|brie and ham|ham and brie|brie and tomato|brie and pear|brie and walnut|brie and honey|grilled brie|brie panini|brie cranberry panini|brie bacon and cranberry|brie and turkey|camembert sandwich|camembert baguette|camembert and cranberry|goat cheese sandwich|goat cheese and beet|chevre sandwich|goat cheese panini|goats cheese sandwich|goats cheese and onion|gorgonzola and pear|pear and gorgonzola|blue cheese sandwich|stilton sandwich|stilton and pear|feta sandwich|feta and olive sandwich|feta wrap|greek salad sandwich|greek salad wrap|greek sandwich|greek pita sandwich|feta and cucumber|feta and tomato sandwich|feta and watermelon sandwich|labneh sandwich|labneh and zaatar|labneh wrap|labneh and cucumber|labneh and olive|zaatar sandwich|zaatar wrap|manakish wrap|manoushe wrap|zaatar and labneh|cheese and zaatar|halloumi and mint|akkawi sandwich|nabulsi cheese sandwich|white cheese sandwich|white cheese and tomato|white cheese and cucumber|beyaz peynir sandwich|kashkaval sandwich|kashkaval toast|sirene sandwich|feta toast|telemea sandwich|cas sandwich|cascaval sandwich|queso fresco sandwich|pan con queso|queso blanco sandwich|pan con queso fresco|queso de freir sandwich|queso frito sandwich|sandwich de queso|sandwich de queso blanco|sanduiche de queijo|queijo quente|pao com queijo|queijo minas sandwich|pao com queijo minas|requeijao sandwich|pao com requeijao|panino al formaggio|sandwich au fromage|sandwich fromage|fromage baguette|kaas broodje|kaasbroodje sandwich|ostemad|ostesmorbrod|ostmacka|ostsmorgas|juustoleipa sandwich|juustosampyla|ost og skinke|ost och skinka|skinke og ost|ham and cheese open sandwich|ostesandwich|brunost sandwich|brown cheese sandwich|brodskive med brunost|brunost on bread|sirnik sandwich|syr sandwich|buterbrod s syrom|buterbrod s kolbasoy|kolbasa sandwich|doktorskaya sandwich|buterbrod s maslom|buterbrod s ikroy|caviar sandwich|red caviar sandwich|salmon roe sandwich|buterbrod s seledkoy|herring on rye|sandwich with sprats|buterbrod s salom|salo sandwich|salo on rye|lard sandwich|smalec sandwich|chleb ze smalcem|schmalzbrot|griebenschmalzbrot|schmaltz sandwich|zsiros kenyer|bread and lard|dripping sandwich|dripping butty|mucky fat sandwich|mucky dripping|beef dripping sandwich|bread and dripping sandwich|pork dripping sandwich|lard butty
+Ice cream sandwich|ice cream sandwiches|icecream sandwich|ice cream sandwhich|ice cream sando|ice cream cookie sandwich|cookie ice cream sandwich|chipwich|klondike sandwich|ice cream bread|its it|maxibon
+Taco|tacos|soft taco|hard taco|street taco|street tacos|fish taco|fish tacos
+Buffalo chicken|buffalo chicken sandwich|buffalo chicken sub|buffalo chicken hoagie|buffalo chicken sandwhich|buffalo chicken finger sub|buffalo chicken melt|buffalo chicken panini|buffalo chicken cheesesteak|buffalo chicken cutlet
+Cold cut|cold cut combo|cold cut sub|cold cuts|cold cut sandwich|deli sandwich|deli meat sandwich|lunch meat sandwich|lunchmeat sandwich|deli meat|lunch meat|cold cut trio|meat and cheese|meat and cheese sandwich|ham and turkey|american sub
+Peanut butter and banana|peanut butter banana|peanut butter banana sandwich|peanut butter and banana sandwich|pb and banana|pb banana|banana and peanut butter|peanut butter banana honey|peanut butter banana and honey
+Banana sandwich|banana and mayo|banana and mayonnaise|banana mayo sandwich|banana and mayonnaise sandwich|mashed banana sandwich|banana butty|banana sarnie
+Peanut butter and pickle|peanut butter pickle|peanut butter pickle sandwich|peanut butter and pickle sandwich|pb and pickle|peanut butter and pickles
+Cream cheese and jelly|cream cheese and jelly sandwich|cream cheese and jam|cream cheese and jam sandwich|jelly and cream cheese|cream cheese sandwich|cream cheese and guava
+Cream cheese and olive|cream cheese and olive sandwich|olive and cream cheese|olive sandwich|olive nut sandwich|cream cheese and olives
+Sugar sandwich|butter and sugar sandwich|sugar butty|sugar sarnie|bread butter and sugar|sugar and butter sandwich
+Bread and butter|butter sandwich|butter and bread|bread and butter sandwich|buttered bread|butter butty|buttered roll
+Mayonnaise sandwich|mayo sandwich|mayo and bread|plain mayo sandwich|miracle whip sandwich
+Ketchup sandwich|ketchup and bread|tomato sauce sandwich|sauce sandwich|ketchup butty|sauce butty
+Pickle sandwich|dill pickle sandwich|pickle and cheese|pickle sub|pickle bread sandwich
+Cheese and onion|cheese and onion sandwich|cheese and onion roll|cheese n onion|cheddar and onion|cheese savoury|cheese savoury sandwich
+Bagel sandwich|bagel and lox|lox bagel|bagel with lox|lox and bagel|lox and cream cheese|bagel and cream cheese|bagel with cream cheese|bagel with schmear|lox sandwich|nova bagel|bagel sandwhich|bagelwich|bagel with the works
+Smoked salmon|smoked salmon sandwich|smoked salmon and cream cheese|salmon and cream cheese|smoked salmon and cucumber|salmon sandwich|smoked salmon on rye|gravlax sandwich|smoked salmon baguette
+Salmon burger|salmon patty sandwich|salmon cake sandwich|grilled salmon sandwich|salmon blt
+Whitefish salad|whitefish salad sandwich|bagel with whitefish|whitefish bagel|whitefish sandwich
+Sardine sandwich|sardines on toast|sardine and onion sandwich|sardines sandwich|sardine toast|sardine butty
+Herring sandwich|broodje haring|pickled herring sandwich|matjes sandwich|matjesbrotchen|bismarck herring sandwich|herring roll
+Spam sandwich|spam and cheese|spam and egg sandwich|fried spam sandwich|grilled spam sandwich|spam burger|spamwich|spam butty
+Deviled ham|deviled ham sandwich|potted meat sandwich|potted meat|ham spread sandwich
+Meatloaf sandwich|meat loaf sandwich|meatloaf sandwhich|cold meatloaf sandwich|meatloaf sub|meatloaf melt|hot meatloaf sandwich
+Fried egg sandwich|fried egg sandwhich|egg banjo|fried egg butty|fried egg sarnie|fried egg roll|egg butty|egg sarnie|egg bap|fried egg and cheese|egg on a roll|scrambled egg sandwich
+Bread omelette|bun omelette|omelette sandwich|omelet sandwich|omelette pav|anda pav|omelette bun|bombay bread omelette
+Chicken bacon ranch|chicken bacon ranch sandwich|chicken bacon ranch sub|chicken bacon ranch melt|cbr|chicken and bacon|chicken and bacon sandwich|chicken bacon sandwich|chicken bacon mayo|chicken bacon club|chicken bacon swiss|chicken bacon avocado
+Chicken caesar wrap|chicken caesar sandwich|caesar sandwich|chicken ceasar wrap|chicken cesar wrap|chicken caesar pita|chicken caesar sub|caesar salad wrap|caesar salad sandwich|chicken ceaser wrap
+BBQ chicken|bbq chicken sandwich|barbecue chicken sandwich|barbecue chicken|bbq chicken sub|pulled chicken|pulled chicken sandwich|bbq pulled chicken|bbq pulled chicken sandwich|barbeque chicken sandwich
+Shredded chicken sandwich|shredded chicken|ohio shredded chicken sandwich|creamed chicken sandwich|hot chicken sandwich ohio
+Chicken cordon bleu|chicken cordon bleu sandwich|cordon bleu sandwich|chicken cordon bleu sub|cordon bleu|chicken cordon blue sandwich
+Chicken teriyaki|chicken teriyaki sandwich|teriyaki chicken sandwich|teriyaki chicken|sweet onion chicken teriyaki|chicken teriyaki sub|teriyaki chicken sub|teriyaki burger|teriyaki sandwich
+Chicken cheesesteak|chicken cheese steak|chicken philly|chicken philly cheesesteak|chicken philly sandwich|chicken cheesesteak sandwich|chicken steak sandwich|chicken cheesesteak sub
+Chicken tikka sandwich|chicken tikka|chicken tikka wrap|chicken tikka roll|chicken tikka baguette|tikka sandwich|tikka wrap|chicken tikka mayo|tandoori chicken sandwich|tandoori chicken wrap
+Chicken and stuffing|chicken and stuffing sandwich|chicken stuffing sandwich|chicken and stuffing roll|roast chicken and stuffing|roast chicken sandwich|roast chicken roll
+Chicken and sweetcorn|chicken and sweetcorn sandwich|chicken sweetcorn|chicken mayo and sweetcorn
+Chicken pesto|chicken pesto sandwich|pesto chicken sandwich|chicken and pesto|chicken pesto ciabatta|pesto chicken
+Schnitzel sandwich|chicken schnitzel sandwich|schnitzel roll|chicken schnitzel roll|schnitty roll|schnitzel burger|chicken schnitzel burger|schnitzelbrotchen|schnitzelsemmel|schnitzel semmel|pork schnitzel sandwich|schnitzel in pita
+Turkey burger|turkey burgers|turkey burger sandwich|turkey patty|turkey cheeseburger
+Veggie burger|veggie burgers|vegetarian burger|vegan burger|black bean burger|bean burger|impossible burger|beyond burger|garden burger|gardenburger|boca burger|plant based burger|veggie patty
+Portobello sandwich|portobello burger|portobello mushroom sandwich|portobello mushroom burger|grilled portobello sandwich|portabella sandwich|mushroom burger|mushroom sandwich
+Halloumi sandwich|halloumi burger|halloumi wrap|grilled halloumi sandwich|halloumi roll|halloumi pita
+Tofu sandwich|tofu burger|tempeh sandwich|tempeh reuben|tlt|tofu banh mi sandwich
+Aloo tikki burger|mcaloo tikki|aloo tikki sandwich|potato patty burger
+Quarter pounder|quarter pounder with cheese|quarter pounders|double quarter pounder|quarterpounder|royale with cheese|royal with cheese
+McDouble|mc double|mcdoubles|mcdonalds double cheeseburger
+McGriddle|mcgriddles|mc griddle|sausage mcgriddle|sausage egg and cheese mcgriddle|bacon egg and cheese mcgriddle|pancake sandwich|mcgridle
+Waffle sandwich|waffle breakfast sandwich|chicken and waffle sandwich|waffle burger|waffle taco
+Croissant sandwich|croissanwich|croissan wich|croissant sandwhich|ham and cheese croissant|turkey croissant|croissant breakfast sandwich|egg and cheese croissant|bacon egg and cheese croissant|sausage egg and cheese croissant|croissandwich
+Biscuit sandwich|sausage biscuit|chicken biscuit|ham biscuit|country ham biscuit|bacon egg and cheese biscuit|sausage egg and cheese biscuit|egg and cheese biscuit|egg biscuit|bacon biscuit|steak biscuit|chicken minis|honey butter chicken biscuit
+Livermush sandwich|liver mush sandwich|fried livermush sandwich|livermush biscuit|livermush and egg
+Pork roll|taylor ham|pork roll egg and cheese|taylor ham egg and cheese|pork roll sandwich|taylor ham sandwich|pork roll and cheese|pec
+Scrapple sandwich|scrapple egg and cheese|scrapple and egg sandwich
+Bratwurst|brat|brats|bratwurst sandwich|brat on a bun|bratwurst on a bun|bratwurst in a bun|bratwurst roll|brat sandwich|beer brat|bratwurstsemmel|bratwurstbrotchen|drei im weckla|thuringer
+Polish boy|polish boy sandwich|cleveland polish boy|polish girl
+Polish sausage|polish sausage sandwich|kielbasa sandwich|kielbasa on a bun|polish on a bun
+Sausage and peppers|sausage and peppers sandwich|sausage and pepper hero|sausage and peppers sub|italian sausage sandwich|italian sausage|sausage peppers and onions|sausage parm
+Hot turkey sandwich|hot turkey|open faced turkey sandwich|open faced hot turkey|hot turkey and gravy|turkey and gravy sandwich|turkey manhattan|turkey commercial
+Turkey Devonshire|devonshire sandwich|devonshire|pittsburgh devonshire
+Hot beef sandwich|hot beef|beef commercial|roast beef manhattan|beef manhattan|open faced roast beef|hot roast beef sandwich|hot roast beef|hot beef commercial
+Roast pork|roast pork sandwich|roast pork italian|roast pork and broccoli rabe|pork and broccoli rabe|roast pork and provolone|roast pork hoagie|philly roast pork|dinics roast pork|pork sandwich
+Hog roast roll|hog roast|hog roast sandwich|pork and stuffing|pork and stuffing sandwich|pork and stuffing roll|roast pork and apple sauce|pork and apple sauce|pork bap
+Pernil sandwich|sandwich de pernil|sanduiche de pernil|pan con pernil|sanduche de pernil|sanduche de chancho
+Pan con lechon|pan con lechón|lechon sandwich|cuban roast pork sandwich|sandwich de lechon
+Porchetta|porchetta sandwich|panino con porchetta|panino con la porchetta|porchetta panino|porchetta roll|porketta|porketta sandwich
+Flaeskestegssandwich|flæskestegssandwich|flaeskesteg sandwich|danish roast pork sandwich
+Pork chop sandwich|fried pork chop sandwich|pork chop on a bun|butte pork chop sandwich|pork chop sandwhich
+Capicola|capicola sandwich|capicollo|capocollo|capocollo sandwich|gabagool|gabagool sandwich|capicola and provolone|cappicola|capacola
+Prosciutto|prosciutto sandwich|prosciutto and mozzarella|prosciutto mozzarella|prosciutto and mozzarella sandwich|prosciutto panini|prosciutto and fig|prosciutto and arugula|parma ham sandwich|panino al prosciutto
+Soppressata|soppressata sandwich|sopressata sandwich|sopressata
+Brie and cranberry|brie sandwich|brie and cranberry sandwich|brie and apple|brie and apple sandwich|brie and bacon|brie and bacon sandwich|brie baguette|brie and grape|turkey brie and cranberry
+Greek salad sandwich|greek salad wrap|greek sandwich|feta sandwich|feta wrap|greek salad pita
+Labneh sandwich|labneh and zaatar|labneh wrap|labneh and cucumber|labneh and olive|zaatar and labneh
+Mac and cheese sandwich|grilled mac and cheese|mac and cheese grilled cheese|mac n cheese sandwich|grilled mac and cheese sandwich|mac and cheese melt|mac and cheese burger
+Pizza sandwich|pizza burger|pizzaburger|pizza grilled cheese|pizza sub|pizza melt|pizza panini
+Pocket sandwich|hot pocket|hot pockets|lean pocket|pocket sandwiches|stuffed sandwich
+Knuckle sandwich
+Leftover sandwich|leftovers sandwich|leftover turkey sandwich|day after thanksgiving sandwich|boxing day sandwich|christmas sandwich|christmas dinner sandwich|moist maker|the moist maker|turkey and stuffing sandwich|turkey and cranberry|turkey and cranberry sandwich|turkey cranberry|turkey stuffing and cranberry|bobbie|the bobbie
+Marmite sandwich|marmite and butter sandwich|marmite and cheese sandwich|marmite sarnie|cheese and marmite
+Vegemite sandwich|vegemite and cheese sandwich|vegemite and butter sandwich|vegemite sanga|cheese and vegemite
+Prawn mayo|prawn mayonnaise|prawn mayo sandwich|prawn mayonnaise sandwich|prawn cocktail sandwich|prawn sandwich|prawn sarnie|prawn and avocado|prawn marie rose|shrimp mayo sandwich
+Shrimp sandwich|raksmorgas|räksmörgås|rakmacka|räkmacka|swedish shrimp sandwich|toast skagen|skagen toast|skagenrora|rejemad|shrimp open sandwich
+Tuna and sweetcorn sandwich|tuna sweetcorn|tuna sweetcorn sandwich|tuna mayo and sweetcorn
+Cheese and ham|cheese and ham sandwich|cheese ham sandwich|cheese and ham roll|cheese and ham sarnie
+Chicken salad sandwich british|chicken salad roll|chicken salad sarnie
+Pie barm|wigan kebab|pie butty|pie sandwich|pie in a barm|pie in a roll
+Ham and pease pudding|ham and pease pudding stottie|pease pudding sandwich|ham and pease pudding sandwich|stottie|stottie sandwich|saveloy dip|saveloy sandwich
+Roll and sausage|roll and square sausage|lorne sausage roll|square sausage roll|roll and lorne|roll n sausage|roll and slice
+Sausage sizzle|sausage in bread|democracy sausage|bunnings sausage|snag in bread|sausage sanga|snag sanga
+Braaibroodjie|braai broodjie|braaibroodjies|braai toastie|south african grilled cheese
+Kota|skhambane|sphatlho|township burger|kota sandwich|bunny chow kota
+# ---- Europe
+Baguette|baguette sandwich|filled baguette|sandwich baguette|ham baguette sandwich|tuna baguette|chicken baguette|cheese baguette|demi baguette
+Merguez sandwich|merguez frites|sandwich merguez|merguez baguette|merguez sandwich frites
+French tacos|tacos francais|tacos français|french taco|tacos lyonnais|matelas
+Saucisson sandwich|saucisson beurre|sandwich saucisson|saucisson baguette|rosette beurre
+Rillettes sandwich|sandwich rillettes|rillettes baguette|rillettes cornichons
+Sandwich au thon|thon crudites|thon mayo|tuna crudites sandwich|sandwich thon crudites
+Martino|broodje martino|martino sandwich
+Smos|broodje smos|smoske|smos kaas hesp|club sandwich belge
+Broodje kaas|kaasbroodje|dutch cheese roll|broodje oude kaas
+Broodje frikandel|broodje frikadel|frikandel sandwich|broodje bal|broodje bal gehakt
+Broodje pom|pom sandwich|surinamese pom sandwich
+Tosti|tosti ham kaas|tosti kaas|dutch toastie|tosti hawaii
+Belegtes Brotchen|belegtes brötchen|belegte brotchen|belegtes broetchen|belegte semmel|german roll sandwich
+Mettbrotchen|mettbrötchen|mett sandwich|hackepeterbrotchen|mett roll|zwiebelmett brotchen
+Wurstsemmel|wurstsemmerl|extrawurstsemmel|wurstel semmel|austrian sausage roll sandwich
+Kasekrainer|käsekrainer|kasekrainer hot dog|kaesekrainer
+Butterbrot|butterbrote|buterbrod|buterbrot|buterbrody|russian open sandwich
+Kanapka|kanapki|polish sandwich|kanapka z szynka|kanapki z serem
+Chlebicek|chlebicky|chlebíček|oblozeny chlebicek|czech open sandwich
+Smorgastarta|smörgåstårta|sandwich cake|swedish sandwich cake|smorgastorte|voileipakakku|voileipäkakku
+Stjerneskud|shooting star sandwich|stjerneskud smorrebrod
+Dyrlaegens natmad|dyrlægens natmad|veterinarians midnight snack|vets midnight snack
+Bofsandwich|bøfsandwich|danish burger|boefsandwich
+Kebabrulle|rullekebab|kebab rulle|swedish kebab roll
+Tunnbrodsrulle|tunnbrödsrulle|swedish hot dog wrap|tunnbrodrulle
+Panino con la milza|pani ca meusa|pane con la milza|spleen sandwich|pani ca meusa palermo
+Pane e panelle|pane con panelle|panelle sandwich|panelle|pane panelle e crocche
+Puccia|puccia salentina|puccia pugliese|puccia sandwich
+Schiacciata|schiacciata sandwich|schiacciata toscana|all antico vinaio|focaccia sandwich|focaccia panino|stuffed focaccia
+Panuozzo|panuozzo di gragnano|panuozzi
+Trapizzino|trapizzini|pizza pocket roman
+Crescentina|tigelle|tigella|crescentine|crescentine modenesi
+Montadito|montaditos|montadito de lomo|montadito de pringa|pulga|pulguita
+Serranito|serranitos|serranito sevillano|serranito de lomo
+Campero|campero malagueno|bocadillo campero
+Bocadillo de calamares|bocata de calamares|calamari bocadillo|madrid calamari sandwich
+Pepito de ternera|pepito de lomo|bocadillo de ternera
+Tosta mista|tosta mista portuguesa|portuguese ham and cheese toastie
+Sandes de leitao|leitao sandwich|sande de leitao|suckling pig sandwich|sandes de leitão
+Sandes de courato|courato sandwich|sandes courato
+Souvlaki|souvlaki pita|pita souvlaki|souvlaki sandwich|chicken souvlaki pita|pork souvlaki pita|souvlaki wrap|kalamaki pita
+Tantuni|tantuni wrap|mersin tantuni
+Kokorec|kokoreç|kokorec sandwich|kokorec ekmek|yarim ekmek kokorec
+Islak burger|wet burger|islak hamburger|turkish wet burger
+Kofte ekmek|köfte ekmek|kofte sandwich|kofta sandwich|kefta sandwich|turkish meatball sandwich
+Durum|dürüm|durum kebab|durum wrap|doner durum|tavuk durum|et durum
+Zapiekanka sandwich
+Langos burger
+Pljeskavica|pljeskavica u lepinji|pljeskavica sandwich|balkan burger|serbian burger|pleskavica
+Cevapi|cevapi u lepinji|cevapcici sandwich|cevapi u somunu|cevapi sandwich|ćevapi
+Komplet lepinja|lepinja|lepinja sa kajmakom|kajmak lepinja
+# ---- the Middle East, Africa and South Asia
+Arayes|arayes kofta|arayes sandwich|stuffed pita arayes
+Hawawshi|hawawshy|hawaoshi|egyptian hawawshi
+Kebda sandwich|kebda|kebda eskandarani|egyptian liver sandwich|liver sandwich
+Fricasse|fricassé|fricasse tunisien|tunisian fricasse|tunisian fried sandwich
+Jerusalem mixed grill|meorav yerushalmi|jerusalem mixed grill pita|mixed grill pita
+Schnitzel pita|schnitzel in a pita|israeli schnitzel sandwich|schnitzel baguette
+Tunisian sandwich|sandwich tunisien|tuna harissa sandwich|tunisian tuna sandwich
+Bandari sandwich|sosis bandari|sandwich bandari|bandari
+Kalbas sandwich|sandwich kalbas|iranian mortadella sandwich
+Mutabbaq sandwich
+Zaatar wrap|zaatar sandwich|manakish wrap|manoushe wrap|zaatar roll
+Kathi roll|kati roll|kathi rolls|kati rolls|frankie|bombay frankie|kolkata roll|egg roll kolkata|chicken kathi roll|paneer kathi roll|kaathi roll
+Bread pakora|bread pakoda|bread pakora sandwich|stuffed bread pakora|aloo bread pakora
+Chutney sandwich|cheese chutney sandwich|green chutney sandwich|cucumber chutney sandwich|veg sandwich indian|vegetable chutney sandwich
+Keema pav|kheema pav|keema bun|kheema pao
+Samosa pav|samosa sandwich|samosa bun
+Pav bhaji|pao bhaji|bhaji pav
+Paneer sandwich|paneer wrap|paneer tikka sandwich|paneer tikka wrap|paneer roll
+Grilled sandwich indian|veg grilled sandwich|veg cheese grilled sandwich|mumbai grilled sandwich
+Shami burger|shami kebab burger|shami bun
+Anda burger|egg burger pakistani|anday wala burger
+# ---- East and South-East Asia
+Onigirazu|rice sandwich|sushi sandwich|onigiri sandwich|sushi burger
+Korokke pan|croquette sandwich|croquette bun|korokke sando|croquette sando|potato croquette sandwich
+Rou jia mo|roujiamo|rou jia mo sandwich|chinese hamburger|chinese burger|xian burger|rougamo
+Inkigayo sandwich|inkigayo|idol sandwich
+Egg drop sandwich|egg drop|egg drop toast|korean egg drop sandwich
+Kaya toast|kaya toast sandwich|kaya butter toast|kaya sandwich|roti kaya|kaya and butter sandwich
+Ramly burger|burger ramly|ramly|malaysian street burger
+Num pang|cambodian sandwich|num pang sandwich|nom pang|num pang pate
+Satay beef sandwich
+Hong Kong egg sandwich|scrambled egg sandwich hong kong|egg sandwich hong kong|corned beef and egg sandwich|hk egg sandwich|australia dairy company sandwich
+Coffin bread|guan cai ban|tainan coffin bread|coffin toast
+Taiwanese breakfast sandwich|taiwanese sandwich|hong rui zhen|hung rui chen sandwich
+# ---- Latin America and the Caribbean
+Molletes|mollete|bean and cheese mollete
+Pelona|pelonas|pelona poblana
+Pan con bistec|pan con bistec cubano|cuban steak sandwich|bistec sandwich
+Frita cubana|frita|fritas|cuban frita|frita burger|cuban burger
+Elena Ruz|elena ruz sandwich|sandwich elena ruz|turkey cream cheese and strawberry jam
+Croqueta preparada|croqueta sandwich|croquette cuban sandwich
+Pan con minuta|minuta|minuta sandwich|cuban fried fish sandwich
+Chimi|chimichurri burger|chimi dominicano|chimi burger|dominican chimi|chimis
+Patacon|patacon sandwich|patacon maracucho|patacones sandwich|patacon relleno|patacon venezolano
+Triple|triple peruano|sanguche triple|sandwich triple|peruvian triple sandwich
+Completo|completo italiano|completo chileno|chilean hot dog
+Churrasco|churrasco italiano|churrasco sandwich|churrasco palta|churrasco completo|chilean steak sandwich
+Ave palta|ave mayo|ave palta sandwich|ave pimiento|chilean chicken avocado sandwich
+Sandwich de miga|sandwiches de miga|miga sandwich|sanguche de miga|sanguchitos de miga|crustless argentine sandwich
+Morcipan|morcipán|morcilla sandwich|blood sausage sandwich
+Tostado|tostado de jamon y queso|tostado mixto|tostados|argentine toastie
+Misto quente|misto quente sandwich|brazilian ham and cheese|queijo quente
+Beirute|beirute sandwich|sanduiche beirute
+Buraco quente|buraco quente sandwich
+Pao com mortadela|sanduiche de mortadela|mortadella sandwich sao paulo|mercadao mortadella sandwich
+Patty and coco bread|coco bread and patty|patty coco bread|patty sandwich|jamaican patty sandwich|patty in coco bread
+Bun and cheese|jamaican bun and cheese|easter bun and cheese|spice bun and cheese
+Cutters|cutter|fish cutter|bajan cutter|ham cutter|cheese cutter|flying fish cutter
+# ---- more of North America
+Peameal bacon sandwich|peameal sandwich|peameal bacon on a bun|peameal on a bun|back bacon sandwich|canadian bacon sandwich
+Guedille|guédille|quebec lobster roll|guedille au homard
+Clam roll|fried clam roll|clam strip roll|clam sandwich|fried clam sandwich
+Soft shell crab sandwich|soft shell crab|softshell crab sandwich|soft crab sandwich|soft shell sandwich
+Grouper sandwich|fried grouper sandwich|blackened grouper sandwich|grilled grouper sandwich
+Walleye sandwich|fried walleye sandwich|perch sandwich|fried perch sandwich
+Juicy Lucy|jucy lucy|juicy lucy burger|jucy lucy burger|stuffed cheeseburger
+Steamed cheeseburger|steamed burger|steamed cheese burger|connecticut steamed cheeseburger|steamer
+Butter burger|butterburger|butter burgers|culvers butterburger|wisconsin butter burger
+Green chile cheeseburger|green chili cheeseburger|green chile burger|hatch green chile cheeseburger|green chili burger
+Onion burger|oklahoma onion burger|fried onion burger|oklahoma fried onion burger
+Slugburger|slug burger|slugburgers|doughburger|dough burger
+Pastrami burger|pastrami cheeseburger|utah pastrami burger
+Luther burger|donut burger|doughnut burger|krispy kreme burger
+Fat sandwich|fat darrell|fat cat sandwich|rutgers fat sandwich|fat sandwiches
+Gym shoe|jim shoe|jim shoe sandwich|gym shoe sandwich
+Breaded steak sandwich|breaded steak|chicago breaded steak sandwich
+Prosperity sandwich|prosperity|st louis prosperity sandwich
+Hot salami sandwich|hot salami
+Chipped ham|chipped ham sandwich|chipped chopped ham|chipped chopped ham sandwich|ham barbecue|ham bbq|pittsburgh ham barbecue|isalys chipped ham
+Cannibal sandwich|tiger meat|tiger meat sandwich|raw beef sandwich|wildcat sandwich
+Cheese frenchee|cheese frenchie|frenchee|deep fried cheese sandwich
+Vermonter|the vermonter|vermonter sandwich
+Benedictine sandwich|benedictine|benedictine spread sandwich|cucumber benedictine sandwich
+Pineapple sandwich|pineapple and mayo|pineapple mayo sandwich|pineapple and mayonnaise sandwich
+Tri tip sandwich|tri tip|tritip sandwich|santa maria tri tip sandwich
+Pit beef|pit beef sandwich|baltimore pit beef
+Burnt ends sandwich|burnt ends|burnt end sandwich|z man
+Rib sandwich|bbq rib sandwich|barbecue rib sandwich|rib tip sandwich
+Chicken fried steak sandwich|country fried steak sandwich|chicken fried steak sandwhich
+Pork tenderloin sandwich breaded
+Half smoke|half smoke sandwich|dc half smoke|bens chili bowl half smoke
+Rachel|rachel sandwich|turkey reuben|georgia reuben
+Steak bomb|steak bomb sub|steak and cheese bomb
+Chow mein sandwich fall river
+Dynamite|dynamite sandwich|woonsocket dynamite|dynamites
+Frito pie sandwich
+Chili burger|chili size|chili cheeseburger|chiliburger|chili cheese burger
+Sloppy joe new jersey

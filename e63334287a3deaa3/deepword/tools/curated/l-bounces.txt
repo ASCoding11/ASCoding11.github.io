@@ -203,9 +203,9 @@ rubber|rubber bands|elastic|elastic bands|eraser|rubber eraser
 marble|marbles
 hacky sack|hackysack|footbag
 puck|hockey puck|air hockey puck|pucks
-kangaroo|kangaroos|roo|joey|kanga|kangeroo|tree kangaroo
+kangaroo|kangaroos|roo|joey|kanga|kangeroo|tree kangaroo|skippy
 rabbit|rabbits|bunnies|bunny rabbit|easter bunny|bugs bunny|thumper
-frog|frogs|tree frog|bullfrog
+frog|frogs|tree frog|bullfrog|frogger
 hare|hares|jackrabbit|jack rabbit|march hare
 flea|fleas
 lamb|lambs|spring lamb|spring lambs
@@ -241,7 +241,7 @@ bungee|bungee rope|bungee jump|bungee jumping|bungy|bungee trampoline
 baby bouncer|jumperoo|door bouncer|baby jumper|jolly jumper
 bouncy chair|bouncy seat|baby chair
 bed|beds|bouncy bed|bunk bed|my bed|hotel bed|parents bed|king size bed|bedsprings|bed springs
-mattress|mattresses|spring mattress
+mattress|mattresses|spring mattress|box spring|boxspring
 sofa|sofas|settee|couches
 cushion|cushions|sofa cushion|seat cushion
 pillow|pillows
@@ -261,13 +261,13 @@ bike|bikes|bmx|bicycle|dirt bike|motocross bike|motorbike
 tyre|tyres|wheel|wheels|car tyre|rubber tyre
 tire|tires|car tire
 inner tube|inner tubes|rubber ring|tube
-ricochet|ricochets|ricocheting bullet|bullet|rebound
+ricochet|ricochets|ricocheting bullet|bullet|rebound|cannonball|skipping cannonball
 radar|radar signal|radar waves|radio waves|radio wave|radio signal|microwaves
 signal|signals|wifi|wifi signal|phone signal|satellite signal
 light|light beam|light rays|sunlight|light off a mirror|ray of light|photon|photons|reflection|reflections
 laser|lasers|laser beam|laser pointer
 sound|sounds|sound waves|sound wave|noise|voice|voices
-echo|echoes|echos
+echo|echoes|echos|voice in a cave|yodel
 spring|coil|coil spring|coiled spring|metal spring|spring coil
 bubble|soap bubble|soap bubbles|bouncing bubbles
 email|emails|e mail|bounced email|mail
@@ -446,6 +446,24 @@ Leafhopper|treehopper|planthopper
 Katydid|bush cricket
 Jack jumper ant|jumping ant|jack jumper
 Rebounder net|rebound net|pitchback|crazy catch|rebound wall
+skipping rope|double dutch|skipping ropes|jump ropes
+wave|ripples|ripple|water waves
+French skipping|chinese jump rope|french elastics|chinese skipping|elastic skipping
+Waboba|waboba ball|water bouncing ball|water skipping ball|skim ball
+BB pellet|bb|bbs|airsoft pellet|airsoft bb|pellet|pellets|paintball
+Ruler|twanging ruler|ruler on a desk|bendy ruler
+Plank|bouncy plank|scaffold board|gangplank|wobbly plank
+Buffers|train buffers|buffer stop|railway buffers
+Wrestler|wrestlers|wwe wrestler|pro wrestler
+Curling stone|curling stones|curling rock
+Step|spring in your step|bouncy walk|stride|your step|walk
+Dock icon|mac dock icon|bouncing app icon|app icon|loading icon|bouncing icon
+Typing dots|typing indicator|three dots|typing bubbles|message dots
+Pixar lamp|luxo jr|luxo|pixar ball|luxo ball
+Peggle|peggle ball|plinko|plinko chip|pachinko|pachinko ball
+Red Ball|red ball 4|bounce tales|nokia bounce
+Spoink|buneary|scorbunny
+Mr Bounce|mister bounce
 
 [drop]
 

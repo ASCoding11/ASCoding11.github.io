@@ -1,0 +1,23 @@
+list: landmarks
+
+[said]
+eiffel tower
+statue of liberty
+great wall of china
+
+[gem]
+petra
+angkor wat
+
+[add]
+yellowstone|yellowstone national park|yellowstone park
+golden gate bridge|golden gate
+Ellis Island
+
+[drop]
+yellowstone national park
+golden gate vladimir|golden gate
+camelot
+
+[show]
+golden gate vladimir|Golden Gate of Vladimir

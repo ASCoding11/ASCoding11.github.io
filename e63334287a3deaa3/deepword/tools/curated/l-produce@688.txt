@@ -1,22 +1,94 @@
 prompt: 688 | Name a fruit or vegetable ending in O or A
-# List "produce", filter [oa]$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "produce", filter [oa]$ (ends in O or A). A line must pass the filter as it is written ("pitaya", which the
+# list calls dragon fruit, "satsuma" for mandarin, "cilantro" for coriander, "pea" for peas).
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first.
+banana
+potato
+tomato
+--- 3
+mango
+avocado
+papaya
+sweet potato
+guava
+okra
+jalapeno
+--- 10
+arugula
+cherry tomato
+pea
+cassava
+cilantro
+taro
+portobello
+habanero
+satsuma
+sultana
+rutabaga
+pomelo
+tangelo
+poblano
+radicchio
+gala
+garbanzo
+alfalfa
+plum tomato
+new potato
+--- 30
+# 70 from here.
+red potato
+russet potato
+serrano
+pimento
+bamboo
+kalamata
+grape tomato
+cara cara
+sapodilla
+maracuja
+cooking banana
+baby bella
+moringa
+calabaza
+purple potato
+walla walla
+green papaya
+green mango
+snow pea
+malanga
+luffa
+karela
+cacao
+acerola
+paprika
 
 [lure]
+# The O and A answers people pick to be clever.
+jicama
+pitaya
+carambola
+tomatillo
+cherimoya
+guanabana
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real, deep, and a pleasure to remember.
+jabuticaba
+feijoa
+romanesco
+kiwano
+kabocha
+tamarillo
+shishito
+cavolo nero
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+

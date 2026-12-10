@@ -213,7 +213,7 @@ dinghy|dinghies|sailing dinghy|dingy
 yacht|yachts|superyacht|sailing yacht
 sailboat|sailing boat|sail boat|sailboats|sloop
 surfboard|surf board|surfboards|longboard
-lily pad|lily pads|lilypad|waterlily|lilypads
+lily pad|lily pads|lilypad|waterlily|lilypads|giant water lily|giant lily pad|lotus leaf
 seaweed|sargassum|bladderwrack|seaweeds
 jellyfish|jelly fish|jellyfishes|moon jellyfish|jellies
 person|people|me|you|a person|man|woman|kid|baby|someone swimming
@@ -283,6 +283,15 @@ planet|planets|earth|mars|jupiter|venus
 moon|moons
 dandelion seed|dandelion fluff|dandelion clock|dandelion seeds|thistledown|thistle down|milkweed seed|cottonwood fluff
 rowboat|rowing boat|row boat|rowing boats
+otter|otters|raft of otters|river otter
+gas|gases|methane|natural gas|neon
+barge|barges|canal barge
+ferry|ferries|ferry boat|car ferry
+jet ski|jetski|jet skis|wave runner
+inflatable boat|rib|rigid inflatable|zodiac|rubber boat|blow up boat
+pond skater|pond skaters|sea skater|water skater
+water strider|water striders|water skeeter
+oil slick|petrol rainbow|oil sheen|oil film|rainbow sheen
 fishing boat|trawler|fishing trawler|fishing vessel
 tugboat|tug|tug boat
 cargo ship|container ship|cargo boat|merchant ship
@@ -356,7 +365,7 @@ Spores|spore|fungus spores
 Smell|scent|aroma|perfume|fragrance|odour|odor
 Music|sound|melody|notes|a tune
 # ---- in space and in stories
-Spaceship|spacecraft|space shuttle|space ship|space capsule
+Spaceship|spacecraft|space shuttle|space ship|space capsule|starship|rocket|tardis|millennium falcon
 UFO|flying saucer|ufos|alien spaceship
 Star|stars|sun
 Asteroid|comet|meteoroid|space rock|asteroids
@@ -374,16 +383,16 @@ Continents|continent|tectonic plates|earths crust|tectonic plate
 Diet coke can|diet coke|can of diet coke|diet soda can|diet cola can|diet soda
 Can|drinks can|empty can|soda can|tin can|coke can|aluminium can|aluminum can
 Popcorn|popcorn kernels
-Crisps|crisp|chips|potato chips|potato chip
+Crisps|crisp|chips|potato chips|potato chip|cheese puffs|wotsits|cheetos
 Bread|piece of bread|crust|toast|breadcrumbs|crumbs|slice of bread
-Dumplings|dumpling|gnocchi|ravioli|matzo balls
+Dumplings|dumpling|gnocchi|ravioli|matzo balls|wonton|wontons|tortellini|pierogi
 Doughnut|donut|doughnuts|donuts
 Ice cream|scoop of ice cream|ice cream scoop
 Cream|whipped cream|squirty cream|double cream
-Fat|grease|butter|lard|dripping|cooking fat
+Fat|grease|butter|lard|dripping|cooking fat|blubber
 Tea bag|teabag|tea leaves|tea bags
 Cucumber|cucumber slices|cucumber slice|courgette|zucchini
-Pepper|bell pepper|peppers|capsicum
+Pepper|bell pepper|peppers|capsicum|chilli|chili|ground pepper|black pepper
 Onion|onions
 Melon|cantaloupe|honeydew|honeydew melon|melons
 Pineapple|pineapples
@@ -392,13 +401,13 @@ Peach|peaches|nectarine
 Strawberry|strawberries
 Mushroom|mushrooms
 Lettuce|lettuce leaf|cabbage|salad leaves|spinach|salad
-Herbs|mint leaf|mint leaves|bay leaf|basil|parsley
+Herbs|mint leaf|mint leaves|bay leaf|basil|parsley|garnish|chives|spring onions|coriander|cilantro
 Cinnamon stick|cinnamon sticks|star anise
 Cracker|crackers|oyster crackers|soup crackers
 # ---- around the house
 Carton|milk carton|juice box|juice carton
 Straw|drinking straw|plastic straw|straws
-Bottle cap|bottle top|bottle lid|lid|plastic lid|jar lid
+Bottle cap|bottle top|bottle lid|lid|plastic lid|jar lid|foil lid|milk bottle top
 Cup|plastic cup|paper cup|empty cup
 Bowl|plastic bowl|tupperware|plastic tub|plastic container|container|lunchbox
 Basket|wicker basket|moses basket|reed basket
@@ -414,6 +423,70 @@ Bubble wrap|bubblewrap
 Lolly stick|lollipop stick|popsicle stick|ice lolly stick|craft stick
 Matchstick|match|matches|toothpick|cocktail stick|chopsticks|chopstick
 Paper clip|paperclip|needle|pin|sewing needle
+# ---- second pass: more real floaters
+Rowing shell|racing shell|rowing eight|scull
+Icebreaker|ice breaker ship
+Lightship|light vessel|lightvessel
+Sampan|junk boat|chinese junk
+Dredger|dredge
+Concrete canoe|concrete boat|concrete ship|ferrocement boat
+Fish farm|salmon farm|fish cage|mussel raft|oyster raft
+Boom|oil boom|log boom|containment boom|floating barrier
+Aqua park|inflatable water park|floating water park|wibit|water obstacle course|floating obstacle course
+Swim platform|swim raft|diving platform|floating platform|diving raft
+Floating market|floating village|floating restaurant|floating hotel|floatel
+Pull buoy|pullbuoy
+Tow float|swim buoy|safety buoy
+Rescue tube|rescue can|torpedo buoy|lifeguard float|rescue buoy
+Chlorine floater|chlorine dispenser|floating chlorinator|pool thermometer|floating thermometer
+Pool cover|solar cover|pool blanket
+Floating keyring|boat keyring|floating key fob|cork keyring
+Dry bag|drybag|waterproof bag
+Cool box|cooler|esky|ice chest|chilly bin
+Jerry can|empty jerry can|fuel can|petrol can|plastic drum|water carrier
+Fender|boat fender|fenders
+Floating rope|polypropylene rope|ski rope|tow rope|throw line|throw bag
+Dry fly|fishing fly|floating fly|fly line|floating lure|popper lure|fishing lure
+Fish food|fish flakes|pond pellets|koi pellets|floating pellets|duck food|fish pellets
+Training dummy|gundog dummy|retrieving dummy|fetch dummy
+Clothes peg|peg|pegs|wooden peg|clothespin|clothes pegs
+Ruler|wooden ruler|rulers
+Sea bean|sea beans|drift seed|drift seeds|sea heart|mangrove seed
+Ambergris|ambergrease
+Amber|baltic amber
+Water vole|vole|water rat|rat|coypu|nutria|mink
+Elephant|elephants|swimming elephant
+Horse|horses|swimming horse|pony
+Seahorse|sea horse|seahorses
+Pufferfish|puffer fish|blowfish|porcupine fish|puffer
+Blue dragon|blue sea dragon|glaucus atlanticus|blue glaucus|sea swallow
+Violet snail|violet sea snail|bubble raft snail|janthina
+Cormorant|shag|gannet|tern|petrel|shearwater
+Floating castle|castle in the sky|laputa|floating city|cloud city|sky island|sky islands
+Space probe|voyager|voyager 1|probe
+Levitating globe|floating globe|levitron|levitating speaker|levitating lamp|levitating plant
+Superconductor|levitating superconductor|quantum levitation|levitating magnet
+Milk foam|cappuccino foam|latte foam|coffee foam|crema|froth on coffee|latte art
+Coffee beans|coffee bean
+Milk skin|skin on custard|skin on hot milk|custard skin|skin on gravy
+Orange slice|slice of orange|orange peel|citrus peel|lemon peel|fruit slices|peel|zest
+Blueberries|blueberry|raspberries|raspberry|blackberries|berries
+Aubergine|eggplant|aubergines
+Broccoli|cauliflower|broccoli florets
+Corn on the cob|corn cob|sweetcorn|corn
+Garlic|garlic bulb
+Rice cake|rice cakes|puffed rice|prawn cracker|prawn crackers
+Milky Way|milky way bar|aero|aero bar|aerated chocolate
+Powder|talcum powder|talc|baby powder|flour|cocoa powder|cinnamon
+Cartesian diver|ketchup packet|sauce sachet|ketchup sachet|bottle diver
+Galileo thermometer|galilean thermometer|hydrometer
+Aerogel|frozen smoke
+Sodium|potassium|lithium|alkali metals|alkali metal
+Krathong|loy krathong|floating diya|diya|floating lamp|floating offering
+Milk float|milkfloat|milk floats
+Cash float|till float|petty cash float|shop float
+Eye floater|eye floaters|floater in your eye|vitreous floaters
+Floating point number|float variable|floating point|float in code
 
 [drop]
 # Golf balls sink.
