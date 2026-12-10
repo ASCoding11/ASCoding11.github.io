@@ -1,0 +1,42 @@
+list: countries
+# Curated answers for the list "countries" (bank file l-countries.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   4 | Name a country that borders the Pacific   (filter ^(canada|mexico|china|japan|australia|russia|chile|peru|colombia|ecuador|panama|costa rica|nicaragua|honduras|el salvador|guatemala|new zealand|indonesia|philippines|vietnam|thailand|malaysia|south korea|north korea|taiwan|papua new guinea|fiji|samoa|tonga|vanuatu|solomon islands|kiribati|tuvalu|nauru|palau|micronesia|marshall islands|cambodia|brunei|east timor|singapore|united states)$)
+#   51 | Name a country that starts with S   (filter ^s)
+#   52 | Name a country that ends in "ia"   (filter ia$)
+#   53 | Name a country with five letters in its name   (filter ^.....$)
+#   375 | Name a country that starts with A or B   (filter ^[ab])
+#   376 | Name a country that starts with C or D   (filter ^[cd])
+#   377 | Name a country that starts with M or N   (filter ^[mn])
+#   378 | Name a country whose name starts with a vowel   (filter ^[aeiou])
+#   379 | Name a country that ends in the letter A   (filter a$)
+#   380 | Name a country that ends in the letter N   (filter n$)
+#   381 | Name a country with two or more words in its name   (filter [a-z] [a-z])
+#   382 | Name a country with a J, Q, X or Z in its name   (filter j|q|x|z)
+#   383 | Name a country with a really long name   (filter ^.{11})
+# One answer per line, in any spelling the list accepts (node tools/curate.js show countries prints them).
+# Then: node tools/curate.js check countries
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name
