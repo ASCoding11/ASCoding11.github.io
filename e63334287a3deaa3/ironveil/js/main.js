@@ -81,9 +81,17 @@
       const e = add(open ? (d === C.current ? 'cur' : '') : 'lock', 'M' + d.num, open ? MO.T(d.title) + '  ·  ' + MO.T(d.place) : MO.T('Locked'), open ? MO.T(ch.before) + (C.rec(d.id).done ? ' ' + MO.T(ch.after) : '') : MO.T('Finish the mission before it to read on.'));
       if (d === C.current) setTimeout(() => { try { e.scrollIntoView({ block: 'nearest' }); } catch (x) {} }, 80); }
     $('b-ywatch').hidden = !(MO.cine && MO.cine.films[C.current.id]);
+    resetArm(false);
     show('story');
   }
   /* another mission: its world is built at start-up, so reload the page with it chosen */
+  /* Reset the story (the Story screen): the campaign back to its first mission, as on a first visit: every mission's
+     record and grade, which opening films have played, and the mission to open on. Settings, key bindings and the
+     control hints already learnt stay. It takes two presses within 4 s, because it cannot be undone. */
+  let resetT = 0;
+  function resetArm(on) { const b = $('b-yreset'); if (!b) return; clearTimeout(resetT); resetT = 0; b.classList.toggle('arm', on); b.textContent = MO.T(on ? 'Press again to erase all progress' : 'Reset the story'); if (on) resetT = setTimeout(() => resetArm(false), 4000); }
+  function resetStory() { if (!$('b-yreset').classList.contains('arm')) { resetArm(true); return; }
+    const first = MO.missions.list.slice().sort((a, b) => a.num - b.num)[0]; MO.save.missions = {}; MO.save.seen = {}; go(first.id); }
   function go(id) { MO.save.last = id; MO.store(); const u = new URL(location.href); u.searchParams.set('m', id); location.href = u.toString(); }
   /* the controls, written out for the chosen key layout: the Controls card in full, the title a short list */
   function keyRows() {
@@ -111,7 +119,7 @@
     const fullText = () => { $('b-full').textContent = MO.T(isFull() ? 'Exit full screen' : 'Full screen'); };
     on('b-full', () => { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } } catch (e) {} setTimeout(() => { fullText(); if (!isFull()) $('p-tip').hidden = false; }, 500); });
     document.addEventListener('fullscreenchange', fullText); document.addEventListener('webkitfullscreenchange', fullText); fullText();
-    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-ywatch', () => deploy(false, false, true)); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
+    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
     on('b-resume', () => pause(false)); on('b-quit', toTitle); on('b-dquit', toTitle); on('b-gquit', toTitle);
     const open = (which) => () => { back = MO.screen; show(which); };
     on('b-settings', open('settings')); on('b-psettings', open('settings')); on('b-controls', open('controls')); on('b-pcontrols', open('controls'));
