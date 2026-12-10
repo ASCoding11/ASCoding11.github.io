@@ -162,6 +162,16 @@ Philippines|philippine islands
 # The Canary Islands came in as a spelling of Tenerife: the group gets its own answer.
 Canary Islands|canary islands|canaries
 padre island|south padre|south padre island
+# Spellings players type for answers the data has.
+saint martin|st martin|sint maarten|st maarten
+saint john|st john
+galapagos|galapagos islands
+virgin islands|us virgin islands
+# "St Thomas" came in as a spelling of Sao Tome (its name in Portuguese means the same), but a player who types it
+# means the island in the Virgin Islands.
+saint thomas|st thomas
+Cook Islands
 
 [drop]
 tenerife|canary islands
+sao tome|st thomas

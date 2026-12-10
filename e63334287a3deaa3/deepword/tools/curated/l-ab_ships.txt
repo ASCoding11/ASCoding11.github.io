@@ -112,7 +112,6 @@ PT-109
 Belfast
 Britannia
 Musashi
-Golden Hind replica
 Mayflower II
 
 [lure]
@@ -129,14 +128,12 @@ Golden Hinde
 
 [gem]
 # Real ships a few players know: the Arctic ghost ship that drifted for decades, the first solo round-the-world
-# sloop, the steamer Robert Smalls sailed to freedom, the Hawaiian voyaging canoe, the polar robot named by an
-# internet vote, Chicago's Christmas tree schooner, the destroyer of the Philadelphia Experiment legend, and the
+# sloop, the steamer Robert Smalls sailed to freedom, the Hawaiian voyaging canoe, Chicago's Christmas tree schooner, the destroyer of the Philadelphia Experiment legend, and the
 # crab boat from Deadliest Catch.
 Baychimo
 Spray
 Planter
 Hokule'a
-Boaty McBoatface
 Rouse Simmons
 Eldridge
 Northwestern
@@ -215,7 +212,6 @@ HMS Prince of Wales
 USS Lexington
 HMS Ark Royal
 HMS Queen Elizabeth
-# Not a ship's name: the Trieste is a bathyscaphe, kept as Trieste below.
 
 [add]
 # ---- the real prefixes for the hand-written ships
@@ -230,7 +226,7 @@ Mauretania|rms mauretania
 Aquitania|rms aquitania
 Empress of Ireland|rms empress of ireland
 Oceanic|rms oceanic
-Edmund Fitzgerald|ss edmund fitzgerald|the fitz|fitzgerald
+Edmund Fitzgerald|ss edmund fitzgerald|the fitz
 United States|ss united states
 Normandie|ss normandie
 France|ss france
@@ -320,40 +316,25 @@ Kaga|carrier kaga
 Kursk|k 141 kursk
 Belgrano|general belgrano|ara general belgrano
 Ark|noahs ark|noah s ark
-Santa Maria|santa maría
 Nina|niña|la nina
 Pinta|la pinta
 Golden Hinde|golden hind
-Queen Anne's Revenge|queen annes revenge
 Gjoa|gjøa
 Kon-Tiki|kon tiki|kontiki
-Black Pearl|the black pearl
-Flying Dutchman|the flying dutchman
-Mayflower|the mayflower
 Thousand Sunny|sunny
 Going Merry|merry go
-Red October|the red october
 Love Boat|pacific princess
 Rainbow Warrior|greenpeace rainbow warrior
 # ---- the data answers, with their short names
 USS Iowa|iowa|battleship iowa
 USS Saratoga|saratoga
 Russian aircraft carrier Admiral Kuznetsov|admiral kuznetsov|kuznetsov
-French aircraft carrier Charles de Gaulle|charles de gaulle
-Japanese aircraft carrier Shinano|shinano
 INS Vikramaditya|vikramaditya
-Chinese aircraft carrier Liaoning|liaoning
 German battleship Gneisenau|gneisenau
 HMS Royal Oak|royal oak
-Japanese aircraft carrier Hiryū|hiryu
-Italian aircraft carrier Cavour|cavour
 German aircraft carrier Graf Zeppelin|graf zeppelin
 Russian battleship Potemkin|potemkin|battleship potemkin
-Trieste|bathyscaphe trieste
-Japanese aircraft carrier Sōryū|soryu
-Spanish aircraft carrier Príncipe de Asturias|principe de asturias
 SMS Schleswig-Holstein|schleswig holstein
-Japanese aircraft carrier Shōkaku|shokaku
 # ---- ships named in [said] that the list lacked
 Queen Elizabeth|rms queen elizabeth|hms queen elizabeth
 Queen Mary 2|rms queen mary 2|qm2
@@ -379,14 +360,12 @@ Abraham Lincoln|uss abraham lincoln
 PT-109|pt 109|pt109
 Belfast|hms belfast
 Britannia|royal yacht britannia|hmy britannia
-Golden Hind replica|golden hinde replica
 Mayflower II|mayflower 2
 # ---- gems
 Baychimo|ss baychimo
 Spray
 Planter|cso planter
 Hokule'a|hokulea|hokule a
-Boaty McBoatface|boaty mcboatface sub
 Rouse Simmons|christmas tree ship
 Eldridge|uss eldridge
 Northwestern|f v northwestern|fv northwestern
@@ -508,13 +487,10 @@ Wizard|f v wizard
 Destination|f v destination
 Knorr|rv knorr
 Atlantis|rv atlantis
-Alvin|dsv alvin
 Petrel|rv petrel
 Nadir
 Falkor
-Deepsea Challenger
-Titan|titan submersible
-Sir David Attenborough|rrs sir david attenborough
+Sir David Attenborough|rrs sir david attenborough|boaty mcboatface
 Challenger|hms challenger
 Investigator|hms investigator
 Steve Irwin|mv steve irwin
@@ -685,7 +661,6 @@ Shandong
 Admiral Makarov
 Zeven Provinciën|de zeven provincien|zeven provincien
 Amsterdam
-Batavia replica
 Kronan|kronan ship
 Mars|mars ship
 Esmeralda
@@ -693,7 +668,6 @@ Huáscar|huascar
 Amerigo Vespucci
 Juan Sebastián de Elcano|juan sebastian elcano
 Eagle|uscgc eagle
-Bounty replica|hms bounty replica
 Bluenose II
 # ---- explorers and tall ships
 Matthew
@@ -709,9 +683,6 @@ Quest
 Pourquoi-Pas|pourquoi pas
 Ra II|ra
 Tigris
-Discovery replica
-Investigator replica
-Sea Venture replica
 Suhaili
 Joshua
 Gipsy Moth IV|gipsy moth
@@ -719,7 +690,6 @@ Lively Lady
 Tinkerbelle
 America|yacht america
 Flying Cloud
-Sovereign of the Seas
 Great Republic
 Lightning
 Preussen|preußen
@@ -744,9 +714,7 @@ Rising Sun
 Speaker
 Happy Delivery
 Royal James
-Ranger pirate|blackbeards ranger
 Pelican
-Jesus of Lubeck replica
 Wicked Wench
 # ---- ancient and famous wrecks
 Khufu ship|solar barque|khufu solar ship
@@ -762,19 +730,15 @@ Ormrinn Langi|long serpent
 Skidbladnir|skidbladnir ship
 Naglfar
 Nanhai One|nanhai no 1
-Octavius
 Carroll A. Deering|carroll a deering
-Lady Lovibond
 Joyita|mv joyita
-Ourang Medan
 Kaz II
 High Aim 6
 # ---- famous fiction
 Venture|ss venture
 Belafonte
-Ghost|the ghost
+Ghost
 Covenant
-Abraham Lincoln frigate
 Duncan
 Rachel
 We're Here|were here
@@ -805,4 +769,3 @@ Tantive IV|tantive 4
 Executor
 King of Red Lions
 SS Anne|ss anne
-Moby Dick ship

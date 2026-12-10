@@ -1,22 +1,87 @@
 prompt: 407 | Name an island with two or more words in its name
-# List "islands", filter [a-z] [a-z]. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "islands", filter [a-z] [a-z]. Every island passes through a spelling such as "Cuba island", which scores
+# 70 at most (the game's own rule for "only through another spelling"), so the depth here is real two-word names.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+new zealand
+sri lanka
+puerto rico
+--- 3
+long island
+great britain
+easter island
+staten island
+hong kong
+isle of man
+key west
+--- 10
+marthas vineyard
+ellis island
+isle of wight
+cayman islands
+virgin islands
+canary islands
+galapagos islands
+faroe islands
+falkland islands
+bora bora
+new guinea
+vancouver island
+prince edward island
+saint lucia
+st thomas
+big island
+hilton head
+outer banks
+turks and caicos
+south island
+--- 30
+north island
+baffin island
+victoria island
+liberty island
+isle of skye
+tierra del fuego
+new caledonia
+solomon islands
+marshall islands
+cook islands
+aleutian islands
+channel islands
+british isles
+isle of capri
+padre island
+st barts
+st croix
+grand cayman
+kangaroo island
+fraser island
+christmas island
+cape breton
+mackinac island
+phi phi
+koh samui
+robinson crusoe island
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+rhode island
+coney island
+treasure island
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real two-word islands a few players will know: the island that turns every visitor away, the most remote
+# inhabited island, the Star Wars monastery rock, the tidal abbey in France, the Australian island with its own
+# tall volcanic peaks, the wolf-and-moose island in Lake Superior, the wild-horse island off Nova Scotia, and the
+# Russian Arctic island of the big bomb test.
+north sentinel island
+tristan da cunha
+skellig michael
+mont saint michel
+lord howe island
+isle royale
+sable island
+novaya zemlya
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

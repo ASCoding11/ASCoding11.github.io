@@ -1,4 +1,138 @@
 list: units
+# Curated answers for the list "units" (bank file l-units.js), in our own words. How this file works is at the top
+# of tools/curate.js. Prompts that use the list:
+#   264 | Name a unit of measurement
+#   461 | Name a unit named after a person (its own file, l-units@461.txt)
+#   462 | Name a unit for measuring length or distance (its own file, l-units@462.txt)
+# The data has some 600 units, from everyday ones to Planck units and old Russian lengths. The work here is the said
+# order, the everyday ones it missed (tonne, kilocalorie, Scoville heat unit ...), and a few data lines that are not
+# units at all.
+# Then: node tools/curate.js check units
+
+[said]
+# Most said first: the ruler and the scale, then the kitchen, the clock and the thermometer.
+meter
+inch
+pound
+--- 3
+foot
+mile
+centimeter
+kilogram
+gram
+liter
+second
+--- 10
+minute
+hour
+gallon
+kilometer
+ounce
+yard
+ton
+millimeter
+cup
+celsius
+fahrenheit
+degree
+milliliter
+pint
+quart
+teaspoon
+tablespoon
+acre
+light year
+calorie
+--- 30
+# Past here an answer scores 70: units people know, but few say first.
+kelvin
+watt
+volt
+amp
+byte
+gigabyte
+megabyte
+kilobyte
+terabyte
+bit
+day
+week
+month
+year
+decade
+century
+millennium
+hectare
+newton
+joule
+ohm
+hertz
+decibel
+knot
+mph
+horsepower
+stone
+kilowatt
+kilowatt hour
+milligram
+microgram
+nanometer
+micron
+nautical mile
+fathom
+furlong
+league
+astronomical unit
+mole
+pascal
+psi
+atmosphere
+bar
+square foot
+square mile
+cubic meter
+fluid ounce
+barrel
+bushel
+dozen
+pixel
+percentage
+millisecond
+nanosecond
+mach
+lumen
+candela
+tesla
+hand
+kilometres per hour
+square metre
+petabyte
+megahertz
+gigahertz
+pinch
+
+[lure]
+# The "clever" picks lots of people reach for.
+cubit
+parsec
+fortnight
+angstrom
+carat
+scoville heat unit
+
+[gem]
+# Real units a few players will know: the MIT student whose body measured a bridge, the old word for a split second,
+# a small barrel of ale, a very big barrel of wine, the grain of barley that sized shoes, the radiation in one banana,
+# and the tiny weight once used by chemists.
+smoot
+jiffy
+firkin
+hogshead
+barleycorn
+banana equivalent dose
+scruple
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
@@ -12,3 +146,17 @@ Lunar day
 Degree day
 Full-time equivalent|FTE
 Tithi
+# Everyday units the data missed.
+Kilocalorie|kcal
+Scoville heat unit|scoville|scoville unit|shu
+Fermi|femtometer|femtometre
+Beard-second|beard second
+Jigger|shot
+
+[drop]
+# Not units: scraps from the data.
+Negawatt market
+Traditional Chinese timekeeping
+ISO 2848
+meh
+Horse length|length

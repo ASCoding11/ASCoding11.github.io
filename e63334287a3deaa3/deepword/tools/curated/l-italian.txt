@@ -1,5 +1,242 @@
 list: italian
+# Curated answers for the list "italian" (bank file l-italian.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   122 | Name an Italian dish
+# Then: node tools/curate.js check italian
+# The list already has hundreds of regional dishes from the data. This file ranks what people really say, adds the
+# everyday and Italian-American dishes, cheeses, cured meats, breads and sweets it missed, and drops data answers
+# that are not Italian at all.
+
+[said]
+# Pizza and the big pasta dishes first, then the restaurant menu, then the deli counter and the dessert case.
+pizza
+pasta
+spaghetti
+--- 3
+lasagna
+ravioli
+fettuccine alfredo
+risotto
+tiramisu
+calzone
+carbonara
+--- 10
+gnocchi
+gelato
+bolognese
+chicken parmesan
+meatballs
+bruschetta
+cannoli
+minestrone
+pesto
+margherita pizza
+tortellini
+garlic bread
+penne
+macaroni
+panna cotta
+focaccia
+caprese
+prosciutto
+baked ziti
+eggplant parmesan
+--- 30
+# 70 from here: dishes most people know, said less often.
+penne alla vodka
+mozzarella
+marinara
+cacio e pepe
+polenta
+calamari
+stromboli
+panini
+biscotti
+cappuccino
+espresso
+nutella
+antipasto
+salami
+parmesan
+manicotti
+cannelloni
+linguine
+scampi
+marsala
+italian wedding soup
+zuppa toscana
+amatriciana
+arrabbiata
+puttanesca
+aglio e olio
+ciabatta
+panettone
+rigatoni
+fettuccine
+tagliatelle
+pappardelle
+farfalle
+fusilli
+orzo
+neapolitan pizza
+sicilian pizza
+burrata
+limoncello
+olive oil
+balsamic vinegar
+pasta e fagioli
+zeppole
+spumoni
+cassata
+frittata
+piccata
+cacciatore
+sausage and peppers
+braciole
+crostini
+granita
+semifreddo
+tomato sauce
+pasta salad
+caesar salad
+stuffed shells
+pepperoni pizza
+ricotta
+mascarpone
+provolone
+pancetta
+mortadella
+italian sub
+pizza bianca
+piadina
+cornetto
+bomboloni
+zabaglione
+pandoro
+amaretti
+torrone
+pizzelle
+fritto misto
+vermicelli
+capellini
+
+[lure]
+# The "clever" Italian dishes people pick to sound well travelled.
+osso buco
+arancini
+saltimbocca
+carpaccio
+sfogliatella
+affogato
+vitello tonnato
+panzanella
+
+[gem]
+# Real dishes a few players will know: Tuscany's bread soup, Rome's fried rice balls with a cheese string, the
+# Livorno fish stew, buckwheat pasta from the Alps, Sardinia's pleated dumplings, Rome's cream-filled bun, the
+# Piedmont garlic dip, and the Easter wheat-and-ricotta pie of Naples.
+ribollita
+supplì
+cacciucco
+pizzoccheri
+culurgiones
+maritozzo
+bagna cauda
+pastiera
 
 [add]
-# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
-Salame turco|chocolate salami
+# Everyday and Italian-American dishes the list was missing.
+Stuffed shells|stuffed pasta shells|jumbo shells
+Pepperoni pizza|pepperoni
+Pasta primavera|primavera
+Italian sub|italian hoagie|italian hero|italian sandwich
+Grandma pizza|grandma pie
+Rainbow cookies|italian rainbow cookies|tricolor cookies
+Pizza al taglio
+Fritto misto|fritto misto di mare
+Zuppa di pesce
+Brodetto
+Baba|rum baba|baba au rhum|baba napoletano
+Pizza fritta
+Carciofi alla giudia|jewish style artichokes
+Carciofi alla romana
+Abbacchio|abbacchio alla romana
+Fegato alla veneziana
+Brasato al Barolo|brasato
+Fonduta
+Tajarin
+Cotechino|cotechino con lenticchie
+Zampone
+Porceddu
+Bottarga
+Involtini
+Fiori di zucca|stuffed zucchini flowers|zucchini blossoms
+Tigelle
+Schiacciata
+Pignoli cookies|pignoli
+Mezzaluna
+Agnello
+Panzerotto fritto
+Polpette|polpette al sugo
+Spiedini
+Peperonata
+Pasta alla genovese
+Pasta al limone|lemon pasta
+Gnocchi al pesto
+Pesto alla trapanese
+Tortellini in brodo
+Lasagne alla bolognese
+Pollo alla diavola|chicken diavola
+Bistecca|t-bone fiorentina
+Risotto ai funghi|porcini risotto
+Risotto al nero di seppia|squid ink risotto|squid ink pasta
+Insalata mista
+Minestra
+Stracciatella soup|stracciatella alla romana
+# Cheeses and cured meats
+Ricotta
+Mascarpone
+Provolone
+Fontina
+Taleggio
+Asiago
+Scamorza
+Caciocavallo
+Stracchino
+Capicola|capocollo|gabagool|coppa
+Soppressata|sopressata
+Speck
+Lardo
+# Pasta shapes people name as the dish
+Vermicelli
+capellini|angel hair|angel hair pasta
+farfalle|bow tie pasta|bowtie pasta|bow ties
+Lumache
+Canederli|knodel
+
+[drop]
+# Not Italian, or not a dish: other countries' food, sweets sold under a brand name, and plain ingredients.
+Deviled egg
+Sponge cake
+Cabbage roll
+Meat pie
+Ice cream cone
+Blancmange
+Pizza bagel
+Bolinhos de bacalhau
+Brudet
+Genoa cake
+Almond paste
+Tomato purée
+Stuffed squash
+Kinder
+Kinder Surprise
+Kinder Joy
+Kinder Chocolate
+Ferrero Rocher
+Plasmon
+eurocrem
+gibanica
+pissaladiere
+lasagne sheet
+italian stuffed pasta
