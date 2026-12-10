@@ -1,22 +1,253 @@
 prompt: 511 | Name an animal with a colour in its name
-# List "allanimals", filter ^(red|blue|black|white|green|golden|gold|grey|gray|yellow|pink|purple|silver|brown|scarlet|snowy). A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals". The filter only looks for 16 colour words at the START of a name, which has two faults this
+# file patches:
+#   - [add] lets in well-known animals whose colour comes later in the name (american black bear, great blue
+#     heron, eastern bluebird) or is a colour the filter does not know (orange, tawny, indigo, olive, crimson,
+#     ruby, ivory, emerald, copper, lilac, rufous, cinnamon, turquoise, violet, azure, vermilion);
+#   - [drop] takes out names that pass only because they start with a person's or a place's name: Gray's, Grey's,
+#     White's, Brown's, Goldman's, Scarlett's, Greenland, Greenbrier, Yellowstone, Goldfields, blacksmith.
+# A line must pass the filter as it is written ("white shark" for the great white, "red cardinal", "red ant",
+# "blue tang", "golden hamster" are names the list keeps for other answers), unless it is under [add].
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Blue whale first, then the black and white animals, then the garden birds and the dogs.
+blue whale
+black bear
+white tiger
+--- 3
+red fox
+red panda
+golden retriever
+black widow
+blue jay
+goldfish
+greyhound
+--- 10
+black panther
+white shark
+black mamba
+white rhino
+brown bear
+red kangaroo
+snowy owl
+black swan
+blackbird
+bluebird
+golden eagle
+red squirrel
+grey wolf
+white lion
+goldfinch
+red ant
+green sea turtle
+blue tang
+red cardinal
+black rhino
+--- 30
+grey squirrel
+green tree frog
+red eared slider
+blue ringed octopus
+golden lion tamarin
+yellow jacket
+redback
+grey seal
+gray whale
+red deer
+white stork
+blue footed booby
+red tailed hawk
+green anaconda
+green iguana
+brown snake
+blue tongued skink
+golden hamster
+brown recluse
+blue crab
+yellowfin tuna
+silverback
+silver fox
+white tailed deer
+black cockatoos
+blue heeler
+black jaguar
+redfish
+green mamba
+blue shark
+great blue heron
+eastern bluebird
+orangutan
+orange roughy
+tawny owl
+great grey owl
+eastern grey kangaroo
+copperhead
+lemon shark
+ruby throated hummingbird
+olive baboon
+great white pelican
+great egret
+emerald tree boa
+coral snake
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# The blue sea slug that floats upside down and steals stings, the pocket-sized pink armadillo, the purple frog
+# of India that lives underground, the ibis that turns scarlet from its food, the blue-faced golden monkey of
+# China's snowy forests, the roller in eight colours, the gold frog with enough venom for ten people, and the white bird with the loudest
+# call ever measured.
+blue dragon
+pink fairy armadillo
+purple frog
+scarlet ibis
+golden snub nosed monkey
+lilac breasted roller
+golden poison frog
+white bellbird
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# The colour is later in the name, or is a colour the filter does not know.
+american black bear
+asian black bear
+great blue heron
+little blue heron
+eastern bluebird
+mountain bluebird
+great grey owl
+eastern grey kangaroo
+western grey kangaroo
+great white pelican
+great white egret
+great black backed gull
+lesser black backed gull
+northern white rhinoceros
+southern white rhinoceros
+eastern brown snake
+eastern green mamba
+western green mamba
+little blue penguin
+eastern red bat
+large blue
+common blue
+holly blue
+cobalt blue tarantula
+orangutan
+orange roughy
+orange tip
+tawny owl
+tawny frogmouth
+tawny eagle
+roseate spoonbill
+indigo bunting
+indigo snake
+olive baboon
+olive ridley
+crimson rosella
+crimson chat
+ruby throated hummingbird
+ruby crowned kinglet
+ivory billed woodpecker
+ivory gull
+emerald tree boa
+emerald dove
+copperhead
+lilac breasted roller
+rufous hummingbird
+cinnamon teal
+turquoise parrot
+violet turaco
+azure kingfisher
+vermilion flycatcher
+amethyst python
+lemon shark
+coral snake
+chestnut
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# A person's or a place's name, not a colour.
+greenland turbot
+greenland right whale
+grays dusky dolphin
+whites tree frog
+greenland dog
+blacksmith chromis
+grays brush turkey
+graysons dove
+greenland halibut
+whitelys sleeper shark
+grays monitor
+blacksmith lapwing
+grays beaked whale
+browns hutia
+grays giant flying squirrel
+greenland wolf
+blackburnian warbler
+whites thrush
+greenland cod
+browns pademelon
+redness tree squirrel
+whitey
+goldon ringtail possum
+grays lark
+grays grasshopper warbler
+grays funnel eared bat
+graybeard bat
+blacksmith thrush
+grays stream frog
+goldstreifiger
+goldmans water mouse
+goldmans pocket mouse
+whites seahorse
+goldmans pocket gopher
+goldmans broad clawed shrew
+blackburns butterflyfish
+graysby
+grays stone loach
+brownfields wrasse
+goldern puffer
+grays chinese gecko
+redonda anole
+goldfields bull frog
+goldmans warbler
+greys robber frog
+silverstones salamander
+greys granadier anchovy
+silverstones poison frog
+greenbrier cave crayfish
+grays cutthroat
+silverstones rocket frog
+goldmans woodrat
+goldmans nectar bat
+greenhalls dog faced bat
+greenwoods shrew
+blacksmith tree frog
+goldmans diminutive woodrat
+whitehouses emerald
+goldmans spiny pocket mouse
+whiteman mountains warbler
+grays water snake
+grays earth snake
+whites skink
+greens gem
+greensboro burrowing crayfish
+yellowstone cutthroat trout
+greenland argentine
+browns scaly toed gecko
+goldfields crevice skink
+greenbrier cavesnail
+scarletts duck
+goldfields spiny tailed gecko
+grays pipefish
+greenbrier cave amphipod
+greenes midshipman
+greys deepsea smelt
+reddells cave amphipod
+scarletts shearwater
+whites dune grasshopper
+grays river grass moth
+blackburns anchovy
+brownsville short wing grasshopper
+graysons thrush
+browns shieldback
+grays crowned monkey
+redis viper
+greenland wheatear

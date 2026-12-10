@@ -1,0 +1,165 @@
+prompt: 686 | Name a dessert with two or more words in its name
+# List "desserts", filter [a-z] [a-z] (a space between two words). Every line passes the filter as written
+# ("chocolate mousse" is the mousse, "ice cream sundae" the sundae).
+
+[said]
+ice cream
+birthday cake
+apple pie
+--- 3
+chocolate cake
+ice cream sandwich
+banana split
+carrot cake
+red velvet cake
+pumpkin pie
+cotton candy
+--- 10
+key lime pie
+creme brulee
+chocolate chip cookie
+cookie dough
+cake pop
+rice krispie treats
+ice cream cone
+fruit salad
+strawberry shortcake
+lemon meringue pie
+pecan pie
+cherry pie
+banana pudding
+rice pudding
+bread pudding
+frozen yogurt
+panna cotta
+lava cake
+angel food cake
+chocolate mousse
+--- 30
+ice cream sundae
+ice cream cake
+cream puff
+sugar cookie
+oatmeal cookie
+pound cake
+sponge cake
+black forest cake
+funnel cake
+candy apple
+chocolate covered strawberries
+chocolate bar
+mississippi mud pie
+boston cream pie
+sweet potato pie
+dirt cake
+cinnamon roll
+milk shake
+apple crumble
+peach cobbler
+dulce de leche
+arroz con leche
+gulab jamun
+turkish delight
+sticky toffee pudding
+christmas pudding
+mince pie
+banoffee pie
+lemon drizzle cake
+victoria sponge
+jam roly poly
+treacle tart
+millionaires shortbread
+swiss roll
+yule log
+hot cross bun
+jam doughnut
+arctic roll
+knickerbocker glory
+angel delight
+jaffa cake
+tim tam
+fairy bread
+nanaimo bar
+butter tart
+coffee cake
+bundt cake
+chocolate fondue
+peaches and cream
+strawberries and cream
+easter egg
+wedding cake
+french toast
+king cake
+peach pie
+blueberry pie
+banana cream pie
+coconut cake
+monkey bread
+pineapple upside down cake
+german chocolate cake
+devils food cake
+marble cake
+vanilla cake
+strawberry cake
+girl scout cookies
+chips ahoy
+nutter butter
+whoopie pie
+moon pie
+chocolate truffles
+belgian waffle
+apple fritter
+apple turnover
+fried ice cream
+fried dough
+caramel corn
+puppy chow
+milk and cookies
+dippin dots
+snow cone
+shaved ice
+chocolate chip muffin
+fruit tart
+peanut butter cookie
+ginger snap
+bear claw
+sweet roll
+chocolate cream pie
+coconut cream pie
+strawberry pie
+blackberry pie
+rhubarb pie
+oatmeal raisin
+christmas cookie
+layer cake
+white cake
+spice cake
+cream pie
+cheesecake bites
+brownie bites
+mango sticky rice
+gummy bears
+soft serve
+choc ice
+cornflake cake
+cherry bakewell
+apple strudel
+jelly and ice cream
+
+[lure]
+baked alaska
+tres leches
+bananas foster
+
+[gem]
+# Real desserts a few players will know: Brittany's butter pastry, the Portuguese custard tart, Catalonia's burnt
+# cream, the ring of choux named for a bike race, the upside-down apple tart, the opera singer's peaches and ice
+# cream, the British bread-and-jam meringue pudding, and Hungary's trifle-like sponge dumplings.
+kouign amann
+pastel de nata
+crema catalana
+paris brest
+tarte tatin
+peach melba
+queen of puddings
+somloi galuska

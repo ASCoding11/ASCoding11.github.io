@@ -148,6 +148,8 @@ Lion's Choice
 chicken licken
 
 [add]
+# McDonald's spin-off chain (2023-2025): closed, but a real chain players remember
+CosMc's|cosmcs|cosmc
 # Chains the list was missing, grouped by where they are. All were open as of 2026.
 # United States
 Lion's Choice|lions choice

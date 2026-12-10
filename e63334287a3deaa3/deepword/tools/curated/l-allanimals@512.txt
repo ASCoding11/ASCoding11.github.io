@@ -1,22 +1,98 @@
 prompt: 512 | Name an animal with "sea" in its name
-# List "allanimals", filter ^sea|sea. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter sea (anywhere in a name). A line must pass the filter as it is written: "sea star"
+# (starfish), "sea cow" (dugong), "sea monkey" (brine shrimp) and "sea dragon" (leafy seadragon) are names the
+# list keeps for other answers. The seals pass too, since "seal" really does hold the letters, and players reach
+# for them first: they are ranked. [drop] takes out the names that hold "sea" only by accident (roseate,
+# disease, a person's name).
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Seal, sea lion and seahorse come first; then the turtle, the gull and the rest of the rock pool.
+seal
+sea lion
+seahorse
+--- 3
+sea turtle
+seagull
+sea otter
+sea star
+sea urchin
+sea cucumber
+sea snake
+--- 10
+sea anemone
+elephant seal
+leopard seal
+sea cow
+harp seal
+fur seal
+sea slug
+sea bass
+sea monkey
+sea eagle
+sea dragon
+sea sponge
+green sea turtle
+grey seal
+harbor seal
+monk seal
+sea bream
+sea trout
+sea krait
+sea spider
+--- 30
+seadragon
+sea hare
+sea wasp
+sea jelly
+sea crocodile
+sea iguana
+sea nettle
+sea snail
+sea scallop
+sea robin
+sea wolf
+sea eel
+sea hawk
+sea perch
+chilean sea bass
+loggerhead sea turtle
+leatherback sea turtle
+hawksbill sea turtle
+weddell seal
+ringed seal
+hooded seal
+bearded seal
+crabeater seal
+ribbon seal
+steller sea lion
+california sea lion
+white tailed sea eagle
+stellers sea eagle
+african sea eagle
+deepsea anglerfish
+sea fan
+sea whip
+sea lily
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# The plump sea cucumber that walks the abyss on tube feet, the "sea angel" that flaps through open water, the
+# floating snail with wings, the soft coral shaped like a quill pen, the bag-shaped animal that is a distant
+# cousin of backboned animals, and the bristle worm that shines like a peacock.
+sea pig
+sea angel
+sea butterfly
+sea pen
+sea squirt
+sea mouse
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# "sea" only by accident: rose-ate, dis-ease, a person's name, a place.
+roseate spoonbill
+roseate tern
+roseate frog
+roseate skimmer
+dutch elm disease beetle
+losea rat
+cousseaus skate
+josea
+seam squirrels

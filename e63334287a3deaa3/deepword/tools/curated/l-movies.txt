@@ -184,6 +184,47 @@ the martian
 hidden figures
 the hunger games sunrise on the reaping
 happy gilmore
+snow white and the seven dwarfs
+snow white
+pinocchio
+bambi
+101 dalmatians
+hercules
+tarzan
+pocahontas
+lady and the tramp
+sleeping beauty
+the princess and the frog
+brave
+soul
+luca
+turning red
+incredibles 2
+finding dory
+monsters university
+cars 2
+shrek the third
+despicable me 2
+despicable me 4
+the boss baby
+trolls
+sing
+hotel transylvania
+the bad guys
+puss in boots the last wish
+spider-man across the spider-verse
+deadpool and wolverine
+the shining
+halloween
+get out
+the exorcist
+a nightmare on elm street
+john wick
+mad max fury road
+alien
+the black phone
+smile
+m3gan
 
 [lure]
 # The "film-class" picks lots of people reach for.
@@ -399,8 +440,7 @@ RoboCop
 Predator
 Predator Badlands
 Rambo|first blood
-Alien
-Aliens
+Alien|aliens
 Blade Runner
 Blade Runner 2049
 District 9
@@ -629,4 +669,10 @@ Dangal
 The Wandering Earth
 Steve Jobs
 Don't Look Up|dont look up
+The Big Lebowski|big lebowski
+The Blues Brothers|blues brothers
+21 Jump Street
+22 Jump Street
+300
+Deadpool 2
 Crash

@@ -1,0 +1,87 @@
+prompt: 547 | Name a famous movie with a number in its title
+# List "movies", filter: a digit, or a number word (one ... twelve, sixteen, hundred, thousand, first ... sixth).
+# Sequels count when their number is part of the name people use (Toy Story 2, Inside Out 2). Frozen II only passes
+# as "frozen 2", so that is the spelling below.
+
+[said]
+# Most said first: the sequels every class has seen, then the famous number titles.
+toy story 2
+shrek 2
+101 dalmatians
+--- 3
+inside out 2
+toy story 3
+toy story 4
+big hero 6
+five nights at freddys
+moana 2
+10 things i hate about you
+--- 10
+zootopia 2
+toy story 5
+frozen 2
+despicable me 2
+cars 2
+incredibles 2
+13 going on 30
+2012
+apollo 13
+sonic the hedgehog 2
+sonic the hedgehog 3
+f1
+the devil wears prada 2
+17 again
+1917
+oceans eleven
+the sixth sense
+fantastic four
+rogue one
+ready player one
+--- 30
+# Past here an answer scores 70.
+paddington 2
+kung fu panda 2
+despicable me 4
+despicable me 3
+how to train your dragon 2
+cars 3
+sing 2
+the two towers
+se7en
+50 first dates
+21 jump street
+five feet apart
+the fifth element
+sixteen candles
+miracle on 34th street
+dune part two
+snow white and the seven dwarfs
+deadpool 2
+28 days later
+28 years later
+the ten commandments
+minions 2
+the bad guys 2
+gladiator 2
+300
+five nights at freddys 2
+mortal kombat 2
+scream 7
+12 years a slave
+
+[lure]
+# The film-class number picks.
+2001 a space odyssey
+the godfather part 2
+12 angry men
+
+[deep]
+
+[gem]
+# Real number films a few players will know: Kurosawa's seven swordsmen, the Indian engineering-college comedy,
+# the aliens stuck in a Johannesburg camp, Fellini's film about a stuck director, and Truffaut's runaway boy.
+seven samurai
+3 idiots
+district 9
+8½
+the 400 blows

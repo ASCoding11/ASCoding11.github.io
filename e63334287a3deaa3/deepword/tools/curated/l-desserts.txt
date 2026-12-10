@@ -256,7 +256,6 @@ Baumkuchen|tree cake
 Rock cake|rock cakes|rock bun
 Chiffon cake
 Panettone|panetone
-Pandoro
 Dalgona|dalgona candy|honeycomb toffee|honeycomb
 # Spellings people type
 german chocolate cake|german chocolate
@@ -300,6 +299,10 @@ corned beef pie
 natchitoches meat pie
 curry pie
 bacon cake
+cottage pie
+coulibiac
+cheese straw
+chipa guasu
 # Not desserts: a category, a brand of butter, and names that are not a sweet at all.
 frozen dessert
 president
@@ -312,6 +315,9 @@ carolina
 lattice
 churchill
 cream filled
+chinese bakery product
+chinese desserts
+category fruit trompe l il
 # The same dessert twice: the other name is a spelling now.
 german chocolate
 # Wrong spellings the data gave the plain pie: a savoury pie and a casserole are not desserts.

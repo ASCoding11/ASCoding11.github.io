@@ -1,0 +1,79 @@
+prompt: 546 | Name a famous movie that starts with B
+# List "movies", filter ^b (a leading "The" is not counted). About 120 films pass now that the list file adds the
+# B films it was missing.
+
+[said]
+# Most said first: the pink and the superheroes, then the Disney films and the school favourites.
+barbie
+back to the future
+black panther
+--- 3
+batman
+beauty and the beast
+beetlejuice
+big hero 6
+bambi
+brave
+the blind side
+--- 10
+the boss baby
+the bad guys
+the black phone
+bee movie
+bolt
+batman begins
+bridge to terabithia
+big
+babe
+beethoven
+bad boys
+blade runner
+bullet train
+bird box
+bohemian rhapsody
+bring it on
+bend it like beckham
+braveheart
+the breakfast club
+brother bear
+--- 30
+# Past here an answer scores 70.
+the bfg
+black widow
+bumblebee
+the book thief
+the boy in the striped pyjamas
+bruce almighty
+the bourne identity
+billy madison
+big daddy
+birds of prey
+blue beetle
+batman v superman
+black beauty
+the ballad of songbirds and snakes
+the big lebowski
+the blues brothers
+the bad guys 2
+beetlejuice beetlejuice
+
+[lure]
+# The film-class B picks.
+ben-hur
+the birds
+breakfast at tiffanys
+bonnie and clyde
+
+[deep]
+
+[gem]
+# Real B films a few players will know: the Rome bicycle that feeds a family, the prisoners' bridge in Burma, the
+# horse and boy shipwrecked on an island, Miyazaki's grey heron, India's warrior-prince epic, the French new-wave
+# film of a young car thief, and the Australian picture-book monster.
+bicycle thieves
+the bridge on the river kwai
+the black stallion
+the boy and the heron
+baahubali
+breathless
+the babadook

@@ -1,0 +1,105 @@
+prompt: 544 | Name a famous movie with a one-word title
+# List "movies", filter: one word (a leading "The" is not counted, so The Incredibles and The Matrix pass). The list
+# now has some 480 one-word titles, with the classic Disney films, horror and the 2025 and 2026 releases added in the
+# list file.
+
+[said]
+# Most said first: the Disney and blockbuster one-worders, then the classics.
+frozen
+titanic
+avatar
+--- 3
+shrek
+barbie
+cars
+up
+moana
+wicked
+elf
+--- 10
+encanto
+coco
+minions
+zootopia
+twilight
+jaws
+oppenheimer
+inception
+interstellar
+dune
+rocky
+jumanji
+ghostbusters
+wonka
+grease
+beetlejuice
+transformers
+superman
+batman
+deadpool
+--- 30
+# Past here an answer scores 70.
+joker
+gladiator
+matilda
+paddington
+the incredibles
+the avengers
+e.t.
+the matrix
+the godfather
+the grinch
+the sandlot
+the goonies
+aladdin
+mulan
+tangled
+cinderella
+ratatouille
+madagascar
+bambi
+pinocchio
+hercules
+tarzan
+pocahontas
+brave
+soul
+luca
+sing
+trolls
+halloween
+scream
+smile
+alien
+it
+us
+nope
+coraline
+holes
+hook
+big
+sinners
+michael
+f1
+elio
+hoppers
+wish
+
+[lure]
+# The film-class one-worders.
+casablanca
+psycho
+parasite
+
+[deep]
+
+[gem]
+# Real one-word films a few players will know: Fritz Lang's robot city, the Paris cafe dreamer, the Indian wrestling
+# drama, the Tokyo motorbike epic, Miyazaki's goldfish girl, the chameleon western, and the shape-shifting knight.
+metropolis
+amelie
+dangal
+akira
+ponyo
+rango
+nimona
