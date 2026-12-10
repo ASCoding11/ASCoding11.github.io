@@ -113,6 +113,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.59', title: 'New game: Stringwatch', kind: 'game',
+     games: ['Stringwatch'], img: 'm/thumbs/stringwatch.jpg', tags: ['Stringwatch', 'Horror'], items: [
+      'Survive the night shift at a haunted puppet theatre, from midnight until 6 AM.',
+      'Watch eight security cameras, light the doorways and drop the steel shutters when something is standing there.',
+      'Four puppets come for you in four different ways, and your battery never lasts long enough.',
+      'Five nights that get harder, plus an Encore for anyone who survives the week.',
+      'Play it on a phone too, and turn on Calm mode if you want fewer jump scares.']},
     {date: '2026-12-10', version: '2.58', title: 'New game: Backrooms Escape', kind: 'game',
      games: ['Backrooms Escape:backrooms-escape'], img: 'm/thumbs/backrooms-escape.jpg', tags: ['Backrooms Escape', 'Horror'], items: [
       'A new first-person horror game: you\'ve noclipped into the endless yellow rooms of Level 0.',
