@@ -1,0 +1,119 @@
+list: worldcupteams
+# Curated answers for the list "worldcupteams" (bank file l-worldcupteams.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   623 | Name a country that has played at a men's football World Cup
+#   624 | Name a country that has finished in the top four of a men's World Cup
+#   625 | Name a country that has hosted, or been picked to host, a men's World Cup
+#   626 | Name a World Cup country (men's finals) that starts with S or C
+# A closed set: every country that has played at the finals, 1930 to 2026 (four first-timers in 2026: Cape Verde,
+# Curacao, Jordan, Uzbekistan; checked December 2026). Nothing to add but spellings.
+# Then: node tools/curate.js check worldcupteams
+
+[said]
+# Most said first: the winners and the big names, then the regulars.
+brazil
+argentina
+germany
+--- 3
+france
+england
+spain
+italy
+portugal
+united states
+mexico
+--- 10
+netherlands
+croatia
+belgium
+japan
+morocco
+uruguay
+south korea
+qatar
+australia
+saudi arabia
+canada
+switzerland
+senegal
+nigeria
+cameroon
+ghana
+denmark
+sweden
+poland
+colombia
+--- 30
+# Past here an answer scores 70: countries people know have been, but few say first.
+wales
+scotland
+south africa
+russia
+serbia
+ecuador
+iran
+tunisia
+costa rica
+egypt
+chile
+peru
+turkey
+paraguay
+ivory coast
+algeria
+norway
+austria
+czech republic
+hungary
+romania
+greece
+republic of ireland
+new zealand
+ukraine
+panama
+
+[lure]
+# The "nobody will say this" picks that lots of people say.
+iceland
+jamaica
+north korea
+china
+
+[gem]
+# One finals, long ago or against the odds.
+haiti
+cuba
+kuwait
+togo
+indonesia
+dr congo
+curacao
+israel
+
+[deep]
+
+[add]
+# ---- spellings only
+united states|the united states|the us|the usa|u s a|u s|united states of america
+netherlands|the netherlands|nederland
+south korea|republic of korea|s korea
+north korea|dprk|n korea
+ivory coast|cote d ivoire|côte d'ivoire|the ivory coast
+czech republic|czech|czechs
+republic of ireland|eire|rep of ireland|irish republic
+bosnia and herzegovina|bosnia herzegovina|bosnia & herzegovina|bih
+trinidad and tobago|trinidad & tobago|tobago|t&t
+united arab emirates|emirates|u a e
+dr congo|congo dr|dr of congo|d r congo|democratic republic of congo
+serbia|serbia and montenegro|fr yugoslavia
+russia|cis
+cape verde|cape verde islands
+saudi arabia|saudi|ksa
+new zealand|nz|aotearoa
+iran|ir iran|persia
+england|three lions
+germany|deutschland|unified germany
+east germany|gdr|ddr|german democratic republic
+northern ireland|n ireland|norn iron
+south africa|rsa|s africa
+el salvador|salvador

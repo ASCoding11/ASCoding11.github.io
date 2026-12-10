@@ -1,0 +1,44 @@
+prompt: 625 | Name a country that has hosted, or been picked to host, a men's World Cup
+# Every host from 1930 to the ones FIFA has picked: 2026 (United States, Canada, Mexico), 2030 (Morocco, Portugal,
+# Spain, with one match each in Uruguay, Argentina and Paraguay) and 2034 (Saudi Arabia). Colombia was picked for
+# 1986 and gave it up, which is what "picked to host" is there for.
+
+[said]
+# Most said first: the recent and coming ones, then the famous old ones.
+united states
+qatar
+brazil
+--- 3
+russia
+germany
+south africa
+mexico
+england
+france
+canada
+--- 10
+italy
+spain
+japan
+south korea
+saudi arabia
+argentina
+morocco
+portugal
+uruguay
+
+[lure]
+
+[deep]
+# Hosted once, a lifetime ago.
+switzerland
+sweden
+
+[gem]
+# Chile 1962; Paraguay gets one centenary match in 2030; Colombia won the vote for 1986 and handed it back.
+chile
+paraguay
+colombia
+
+[add]
+colombia
