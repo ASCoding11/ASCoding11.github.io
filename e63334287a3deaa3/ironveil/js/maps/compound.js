@@ -1,5 +1,5 @@
-/* Midnight Ops, mission 2: The Radio Mast. A signals compound in the woods, 5 km inland, three hours after Night
-   Drop. A wire fence around huts, a concrete bunker with the transmitter, a 32 m lattice mast and a generator shed,
+/* Midnight Ops, mission 8 (the last, and the winter one): The Radio Mast. 22 December 1944, a signals compound in the
+   Ardennes woods (until December 2026 this was mission 2, in Normandy three hours after Night Drop). A wire fence around huts, a concrete bunker with the transmitter, a 32 m lattice mast and a generator shed,
    watched by a sweeping searchlight on a wooden tower. Three ways in: the guarded main gate (south), a drainage
    ditch under the west fence, and a collapsed stretch of fence behind the generator (east).
    Once they know you are here the radio starts calling for artillery: 2:30 to silence it, or the shells land on you.
@@ -41,11 +41,14 @@
   }
 
   MO.missions.register({
-    id: 'radiomast', num: 2, seed: 4410, title: 'The Radio Mast', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 04:10',
+    id: 'radiomast', num: 8, seed: 4410, title: 'The Radio Mast', place: 'Ardennes, 22 December 1944', stamp: 'Ardennes, Belgium. 22 December 1944, 04:10',      // the last mission and the winter one since December 2026 (it was mission 2, Normandy, 6 June 1944, three hours after Night Drop)
     line: 'A signals compound with three ways in. Silence the transmitter before it calls in the guns, then bring down the mast.',
     views: [[-34, 1.8, 34, -6, 5, -12], [16, 1.7, 2, 8, 14, -20], [-6, 1.65, -16, -18, 1.4, -27]],
     paint: paint, flow: [-0.5, 0], exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
+    mood: 'snow',      // December 2026: the winter map (sky.js): snow lying and falling, a cold light, the floodlights full of flakes
     via: [[0.5, 14.5], [-30, -12], [32, -21.2]],        // the three ways through the fence: a long path that fails is tried again through the nearest
+    // wheel ruts in the snow (ground.js: snowField): down the road, through the gate to the lorry that burnt and the one parked
+    ruts: [[[12, 77], [10.2, 60], [5.05, 45], [0.72, 30], [0, 18], [0, 13], [-2.2, 8.6], [-0.6, 3.6], [2.6, 0.6]], [[0, 13], [3.6, 11.4], [7.4, 11.6], [11.8, 6.6], [13.2, 4.8]]],
     mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -34, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
     build: (b, L, rnd) => {
       // --- the fence, with the gate gap, the ditch gap and the collapsed stretch
@@ -126,6 +129,38 @@
         { k: 'r', x: -8, z: 36, path: [[-8, 36], [-18, 26], [-2, 25]] }, { k: 's', x: 26, z: 24, path: [[26, 24], [46, 0], [46, -30]] }
       ];
       L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
+
+      // --- December 2026: winter (mood 'snow'), and the yard full of what the last raid left: a lorry still burning, a
+      //     staff car burnt out by the gate, a tank knocked out on the road in, craters, sandbags thrown up round the yard,
+      //     rubble and litter, trees down in the woods. All of it draws from a stream of its own (PR.apart), so nothing
+      //     built above moves; it keeps clear of the posts, the patrol routes, the three ways in and the scripted route.
+      PR.apart(4412, () => {
+        // snow banked up on the lee side of the fence (the wind blows toward +x and +z), the huts and the bunker
+        PR.snowBank(b, -29, FZ1 + 0.9, -4.2, FZ1 + 0.9, 0.45, 0.8); PR.snowBank(b, 4.2, FZ1 + 0.9, 31, FZ1 + 0.9, 0.45, 0.8);
+        PR.snowBank(b, FX0 + 0.9, FZ1 - 1, FX0 + 0.9, DITCH + 2.4, 0.5, 0.85); PR.snowBank(b, FX0 + 0.9, DITCH - 2.4, FX0 + 0.9, FZ0 + 1, 0.5, 0.85);
+        PR.snowBank(b, -29, FZ0 + 0.9, 31, FZ0 + 0.9, 0.4, 0.8); PR.snowBank(b, FX1 + 0.9, FZ1 - 1, FX1 + 0.9, -17, 0.45, 0.8); PR.snowBank(b, FX1 + 0.9, -25.5, FX1 + 0.9, FZ0 + 1, 0.45, 0.8);
+        PR.snowBank(b, -12.1, -6.3, -12.1, -1.7, 0.55, 0.7); PR.snowBank(b, 0.9, -6.3, 0.9, -1.7, 0.55, 0.7); PR.snowBank(b, -20.5, -22.9, -12.5, -22.9, 0.5, 0.7);
+        // the yard: a lorry burnt out and still burning, a staff car by the gate, sandbags, crates and drums for cover
+        PR.wreckTruck(b, 6, 0, 1.35, { fire: true, fs: 1.6 }); PR.wreckCar(b, 10, 9, 0.5);
+        PR.sandbags(b, 13, -11, 17, -13, 3); PR.sandbags(b, -1.2, 7.8, 2.8, 8.4, 3); PR.sandbags(b, 25, -3, 25.4, 0.8, 3);
+        PR.crates(b, 18.5, -18, 0.3, 3); PR.barrel(b, 1.2, -9.6, 'paint_red'); PR.barrel(b, 1.8, -10.2); PR.barrel(b, 21, -14, 'paint_olive');
+        PR.rubble(b, -1.5, -13.5, 1.0, { h: 0.8, mat: 'concrete' }); PR.timber(b, 9, 4.5, 0.4, 3);
+        for (const [cx, cz, r] of [[11, -6, 1.6], [19.5, -1.5, 1.2], [-12.5, -15.5, 1.1], [27, -14, 1.4], [-2, -34.5, 1.2], [14, -27, 1.3]]) PR.crater(b, cx, cz, r);
+        PR.litter(b, 0, -6, 4, 16); PR.litter(b, 11, -12, 4, 14); PR.litter(b, -14, -12, 3.5, 12); PR.litter(b, 19, 4, 4, 14);
+        PR.kit(b, -2.5, -10.2); PR.kit(b, 12.5, -3.5); PR.kit(b, 23, -21);
+        PR.tinSheet(b, -21.95, 1.0, -3.2, Math.PI / 2, -1.2, 0, 1.0, 2.2); PR.tinSheet(b, 27.5, 0.04, -20.5, 0.7, 0, 0, 1.0, 2.0);
+        // the road in: a tank knocked out on the verge, shell holes, a crate thrown off a lorry
+        PR.wreckTank(b, 4.5, 29, 0.25, { broken: true, turn: 0.6 }); PR.crater(b, -0.5, 45, 1.8); PR.crater(b, 7, 58, 1.5);
+        // the woods: trees down across the way, rocks, the litter of the men who dug in there
+        PR.fallenTree(b, -44, 52, 1.0, 9, 1.1); PR.fallenTree(b, -44, 30, -0.4, 8, 1.0); PR.fallenTree(b, -50, -32, 0.3, 9, 1.1); PR.fallenTree(b, 48, 30, 1.3, 8, 1.0); PR.fallenTree(b, 40, -52, -0.9, 9, 1.1);
+        PR.crater(b, -22, 40, 1.6); PR.crater(b, 25, 36, 1.5); PR.crater(b, -46, -8, 1.4); PR.crater(b, 44, -40, 1.6);
+      });
+      // --- second pass (December 2026): snow shovelled off the ways round the huts and the yard into heaps (no colliders: you
+      //     wade through them), clear of the posts, the patrol route, the trench and the three ways in
+      PR.apart(4413, () => {
+        for (const [x, z, r, h] of [[-19.4, -0.4, 0.9, 0.5], [-14.4, -0.3, 0.7, 0.42], [-6.6, -0.2, 0.85, 0.48], [-1.6, -0.5, 0.6, 0.36], [-27, 8.5, 1.3, 0.55], [-26.5, 3.0, 0.9, 0.45],
+          [26, 11, 1.1, 0.5], [29.5, 2.5, 0.9, 0.45], [9.5, -31, 1.2, 0.5], [-24.5, -21, 1.0, 0.5], [16.5, -36.5, 1.2, 0.5], [-12, 10.5, 1.0, 0.45]]) PR.snowHeap(b, x, z, r, h);
+      });
     },
     after: (L, S) => {
       L.mg = NESTS.map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });
@@ -139,7 +174,7 @@
       if (!Ms.destroyed) return { title: 'Bring down the mast', count: 'Charges', done: M.done, total: 2 };
       return { title: 'Get to the treeline' };
     },
-    intro: (M) => { M.say(WHO, 'That mast is how they call the guns down on the beaches. Kill the transmitter in the bunker, then drop the mast.', 6); M.say(WHO, 'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.', 6); M.say(WHO, 'If they see you, that radio starts calling for artillery. Keep out of the searchlight.', 5); },
+    intro: (M) => { M.say(WHO, 'That mast is how they call the guns down on our lines. Kill the transmitter in the bunker, then drop the mast.', 6); M.say(WHO, 'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.', 6); M.say(WHO, 'If they see you, that radio starts calling for artillery. Keep out of the searchlight.', 5); },
     onBegin: (M, st) => {
       const L = MO.level; setPower(!st.dark); st.expo = 0; st.track = false; shells.length = 0;
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;

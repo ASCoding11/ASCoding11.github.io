@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 6: The Battery. The night of 9 June 1944, the coast. Marcel's plans (The Clocktower) show a
+/* Midnight Ops, mission 5: The Battery. The night of 9 June 1944, the coast. Marcel's plans (The Clocktower) show a
    battery of four big guns in casemates along the dunes, still shelling the beach where the supply ships come in. The
    ships come back at first light. You go in through the wire with Dunning, Hale and Marsh, along the trench line to
    the command post at its west end, and down the gallery that runs under the dunes behind the four casemates: a
@@ -348,9 +348,9 @@
   }
 
   MO.missions.register({
-    id: 'battery', num: 6, seed: 9634, title: 'The Battery', place: 'Normandy, 9 June 1944', stamp: 'Normandy, France. 9 June 1944, 03:10',
+    id: 'battery', num: 5, seed: 9634, title: 'The Battery', place: 'Normandy, 9 June 1944', stamp: 'Normandy, France. 9 June 1944, 03:10',
     line: 'Four big guns in the dunes are still shelling the beach. A charge on each breech, then the flare from the post on the point so the ships know.',
-    mood: 'night', edge: 92, guns: [0, 1],
+    mood: 'clear', edge: 92, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
     views: [[-30, 1.7, -2, 20, 3, 18], [40, 1.6, 18.5, -20, 1.6, 18.5], [80, 6, 14, 40, 2, 40]],
     paint: paint, flow: [0.05, -0.12], sea: SEA + 2, backdropSkip: (x, z) => z > 40, exitLabel: 'Boat', exitTitle: 'Get down to the boat on the beach', exitHold: true, par: [600, 900],
     via: [[SAP.x, -12], [SAP.x, 1.5], [-66.5, 5.5], [-66, 15], [0, 18.5], [62, 19], [66, 12]],
@@ -414,6 +414,21 @@
       PR.ruin(b, -82, -50, -74, -43, { s: [[-79, -77]], e: [[-48, -46]] });
       PR.signpost(b, -54, -61, 0.3);
       PR.dry.unshift({ minX: BX0, maxX: BX1, minZ: BZ, maxZ: BZ1, maxY: 4 }, ...CX.map((c) => ({ minX: c - 6.5, maxX: c + 6.5, minZ: BZ1, maxZ: 41, maxY: 4 })));      // (the first eight count: these go first)
+      // --- December 2026: the fields have been shelled for days: holes everywhere north of the wire, a lorry burning on the
+      //     road and a car burnt out beside it, rubble by the ruined barn (a stream of its own: PR.apart; clear of the way
+      //     in from the start through the hedge gap to the sap)
+      PR.apart(9635, () => {
+        PR.wreckTruck(b, 20, -64.3, Math.PI / 2 + 0.06, { fire: true, fs: 1.6 }); PR.wreckCar(b, -20, -59.5, 0.4, { mat: 'wreck_olive' }); PR.rubble(b, -70, -46.5, 1.0, { h: 0.7 });
+        for (const [cx, cz, r] of [[-40, -50, 1.6], [-20, -45, 1.5], [0, -40, 1.7], [25, -48, 1.5], [40, -40, 1.4], [30, -20, 1.6], [-5, -20, 1.4], [-75, -22, 1.5], [-70, -62, 1.5], [45, -72, 1.6], [-30, -72, 1.5], [5, -78, 1.4], [-48, -38, 1.2], [80, -50, 1.5]]) PR.crater(b, cx, cz, r);
+        PR.litter(b, 22, -60, 6, 12); PR.kit(b, -25, -24); PR.kit(b, 12, -22);
+      });
+      // --- second pass (December 2026): the fields less open: a lorry burnt out in front of the wire, rubble thrown up by
+      //     the shelling, a tree down north of the hedges, a car on the verge. Clear of the way in (the hedge gap at x -56
+      //     and the sap at x -42.5), the road and its gates, the nests' line over the wire at the sap
+      PR.apart(9636, () => {
+        PR.wreckTruck(b, 8, -20, Math.PI / 2 - 0.12, {}); PR.rubble(b, -30, -18.5, 1.0, { h: 0.75 }); PR.rubble(b, 40, -18, 1.0, { h: 0.75 }); PR.rubble(b, -6, -24, 0.9, { h: 0.7 });
+        PR.fallenTree(b, 25, -55, 0.4, 9, 1.1); PR.rubble(b, -12, -62, 1.0, { h: 0.75 }); PR.wreckCar(b, 56, -60, 0.5, {}); PR.timber(b, -26, -44, 0.3, 3);
+      });
       L.spawn = { x: START.x, z: START.z, yaw: PI };
       L.exit = { x: BOAT.x, z: BOAT.z };
       // ammunition: a stack in the crew room, another on the post's roof (see SUP)

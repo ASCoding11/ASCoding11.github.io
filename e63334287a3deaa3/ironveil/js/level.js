@@ -7,10 +7,11 @@
 
   L.build = (def) => {
     const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys;
-    P.reset(); PR.lights.length = 0; PR.dry.length = 0; PR.fires.length = 0; PR.seed(def.seed || 6644);
+    P.reset(); PR.lights.length = 0; PR.dry.length = 0; PR.fires.length = 0; PR.scorch.length = 0; PR.burning.length = 0; PR.wear.length = 0; PR.craters.length = 0; PR.seed(def.seed || 6644);
     MO.ground.build(def.paint, def.flow, def.sea);
     L.def = def; L.posts = []; L.gates = []; L.targets = [];
     MO.lightBoxes = R.Q.name === 'low';      // (see lightBox in geo.js)
+    PR.winter = !!MO.mood.snow;      // a winter map: broadleaf trees bare (props.js)
     def.build(b, L, MO.rng((def.seed || 6644) + 33));
     PR.backdrop(b, def.backdrop || 118, def.backdropSkip);      // backdropSkip(x, z): no far hills there (the sea)
     MO.lightBoxes = false;
@@ -29,6 +30,18 @@
     L.lights = []; L.lightN = R.Q.name === 'low' ? 4 : R.Q.name === 'medium' ? 6 : 8; L.lightT = -9;
     for (let i = 0; i < L.lightN; i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { src: null, ph: Math.random() * 9 }; S.add(l); L.lights.push(l); }
     grass(S, def.reeds);
+    // what the weathering layer needs (tex.js): the roofed boxes, where no rain or snow falls, shrunk a little so a wall's
+    // outer face stays out in the weather, up to their ceiling (y); and the burnt places that blacken what is round them
+    const sh = MO.shared, dry = PR.dry, sc = PR.scorch; sh.uDryN.value = Math.min(16, dry.length); sh.uScN.value = Math.min(8, sc.length);
+    for (let i = 0; i < 16; i++) { const d = dry[i]; if (d) { sh.uDryB.value[i].set(d.minX + 0.25, d.minZ + 0.25, d.maxX - 0.25, d.maxZ - 0.25); sh.uDryY.value[i] = d.y !== undefined ? d.y : d.maxY - 1; }
+      else { sh.uDryB.value[i].set(1e6, 1e6, 1e6, 1e6); sh.uDryY.value[i] = -1e6; } }
+    for (let i = 0; i < 8; i++) { const s = sc[i]; if (s) sh.uScorch.value[i].set(s.x, s.y, s.z, s.r); else sh.uScorch.value[i].set(1e6, 1e6, 1e6, 1); }
+    // how worn each building is (December 2026, second pass: tex.js), and in a winter mood how the snow lies: drifted
+    // against what stands up out of it, trodden on the paths and the patrol routes, rutted by wheels, dirty round fires
+    // and craters (ground.js: worked out here, once the colliders are known)
+    MO.wear.paint(PR.wear);
+    if (MO.mood.snow && MO.ground.snowField) MO.ground.snowField(def, L, P.boxes);
+    if (MO.weather) MO.weather.init(def);      // snow, ash, the fires of the wrecks (weather.js)
   };
 
   /* grass: thin blades in tufts wherever the mask says grass, as one mesh. They lean in gusts (vertex shader).
@@ -41,9 +54,11 @@
         P[o] = x + ox - Math.sin(a) * w; P[o + 1] = 0; P[o + 2] = z + oz + Math.cos(a) * w; P[o + 3] = x + ox + Math.sin(a) * w; P[o + 4] = 0; P[o + 5] = z + oz - Math.cos(a) * w; P[o + 6] = x + ox + lx; P[o + 7] = h; P[o + 8] = z + oz + lz;
         for (let v = 0; v < 3; v++) { N[o + v * 3 + 1] = 1; C[o + v * 3] = cr; C[o + v * 3 + 1] = cg; C[o + v * 3 + 2] = cb; U[(k * 3 + bl) * 6 + v * 2 + 1] = v === 2 ? 1 : 0; } }
       k++; };
+    const winter = !!MO.mood.snow;      // under snow: a few tufts of dead straw standing out of it, taller (December 2026)
     for (let t = 0; t < ng * 3 && k < ng; t++) {
       const x = (rnd() - 0.5) * 124, z = (rnd() - 0.5) * 156, g = MO.ground.at(x, z); if (g.grass < 0.7 || g.low < 0.44 || !MO.phys.walkable(x, z)) continue;
-      const tall = 0.14 + rnd() * 0.22 + (rnd() < 0.06 ? 0.35 : 0), c = 0.7 + rnd() * 0.9; tuft(x, z, tall, 0.024, 0.4, 0.25, 0.55 * c, 0.8 * c, 0.3 * c);
+      const tall = 0.14 + rnd() * 0.22 + (rnd() < 0.06 ? 0.35 : 0), c = 0.7 + rnd() * 0.9;
+      if (winter) { if (rnd() > 0.28) continue; tuft(x, z, tall * 1.5 + 0.12, 0.02, 0.3, 0.3, 1.1 * c, 0.92 * c, 0.55 * c); } else tuft(x, z, tall, 0.024, 0.4, 0.25, 0.55 * c, 0.8 * c, 0.3 * c);
     }
     for (let t = 0; t < nr * 40 && k < n && reeds; t++) {
       const x = (rnd() - 0.5) * 124, z = (rnd() - 0.5) * 156; if (rnd() > reeds(x, z)) continue;
@@ -51,8 +66,8 @@
     }
     // one mesh for each 52 m square of the map, so what is behind the camera is not drawn (a tuft is 27 numbers of position)
     const CELL = 52, cells = {}; for (let t = 0; t < k; t++) { const key = Math.floor(P[t * 27] / CELL) + ',' + Math.floor(P[t * 27 + 2] / CELL); (cells[key] = cells[key] || []).push(t); }
-    const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.05, 0.065, 0.03), roughness: 0.8, metalness: 0, vertexColors: true, side: THREE.DoubleSide });
-    MO.patchStd(m, { wet: 0, macro: 0.8, key: 'blade', uniforms: { uTime: MO.shared.uTime }, vpars: 'uniform float uTime;', fend: 'reflectedLight.indirectSpecular *= 0.35;',
+    const m = new THREE.MeshStandardMaterial({ color: winter ? new THREE.Color(0.17, 0.135, 0.075) : new THREE.Color(0.05, 0.065, 0.03), roughness: 0.8, metalness: 0, vertexColors: true, side: THREE.DoubleSide });
+    MO.patchStd(m, { wet: 0, macro: 0.8, key: 'blade', snow: 0, grime: 0, dust: 0.35, uniforms: { uTime: MO.shared.uTime }, vpars: 'uniform float uTime;', fend: 'reflectedLight.indirectSpecular *= 0.35;',
       vbegin: 'float gw = sin(uTime * 1.3 + position.x * 0.21 + position.z * 0.17) * 0.6 + sin(uTime * 3.1 + position.x * 1.3) * 0.4; transformed.x += uv.y * (0.05 + 0.09 * gw); transformed.z += uv.y * 0.05 * gw;' });
     // a blade keeps a fifth of the moon's (or sun's) highlight and about a third of the sky's reflection (fend above). Its
     // normal points straight up like the ground's, so looking toward a low moon every blade caught the full glare and the

@@ -429,6 +429,19 @@
     if (k.rnd() < 0.5) { const c = k.noise(0.09); D.fade(c, k.n(0.02), k.n(0.05)); k.sweep(c, 'bp', k.j(700), k.j(950), 12); k.add(d, D.norm(c), 0.1, 0.09); }   // a board creaks
     return d;
   });
+  // snow (December 2026, the winter map): the crust giving under the boot in a run of tiny cracks, bigger lumps lower down,
+  // the weight landing muffled, the hiss of it packing, and now and then the squeak of cold snow; no grit, no water.
+  // Played in place of whichever step the ground says when snow lies where you are (see play)
+  S('step_snow', { vars: 4, vol: 0.34, jit: 0.07, ref: 2, lpd: 15 }, function (k) {
+    const d = k.buf(0.42);
+    const cr = k.grains(0.22, 900, 3); k.env(cr, [[0, 0], [0.015, 1], [0.12, 0.8], [0.22, 0]]); k.bp(cr, k.j(2600, 0.15), 0.6);
+    k.add(d, D.norm(cr), 0.9, 0.005);
+    const cr2 = k.grains(0.18, 300, 2); k.dec(cr2, 0.07, 0); k.bp(cr2, k.j(1200, 0.15), 0.8); k.add(d, D.norm(cr2), 0.45, 0.02);
+    k.add(d, k.th(0.14, 90, 55, 0.02, 0.035, 0.004), 0.55);
+    k.add(d, k.nz(0.2, 'lp', 900, 0.6, 0.06, 0.01), 0.35, 0.01);
+    if (k.rnd() < 0.6) { const sq = D.chirp(k.n(0.05), k.j(1500, 0.2), k.j(2100, 0.2), 0.03, k.sr); D.fade(sq, k.n(0.005), k.n(0.03)); k.add(d, sq, 0.08, k.r(0.08, 0.14)); }
+    return d;
+  });
   S('jump', { vol: 0.32, peak: 0.8 }, function (k) {
     const d = k.buf(0.34);
     k.add(d, rustle(k, 0.26, k.j(900), 2), 0.8);
@@ -1263,6 +1276,7 @@
 
   function play(name, o) {
     if (!ctx || paused) return;
+    if (name.length > 5 && name.charCodeAt(4) === 95 && name.slice(0, 5) === 'step_' && MO.mood && MO.mood.snow && MO.weather && MO.weather.snowAt) { const P = MO.player.pos; if (MO.weather.snowAt(P.x, P.y, P.z, 1)) name = 'step_snow'; }      // your steps in snow crunch
     const d = defs[name];
     if (!d || d.internal || !d.bufs.length) return;                // not built yet: say nothing
     o = o || {};
