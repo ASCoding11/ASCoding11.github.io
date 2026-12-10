@@ -39,12 +39,11 @@ gumbo
 --- 30
 # 70 from here.
 mooli
-holly
+kaddu
 rowan
 assai
 lichi
 galia
-mamey
 anjou
 mutsu
 laver
@@ -68,7 +67,7 @@ morel
 ackee
 ramps
 nashi
-carob
+mamey
 
 [add]
 
@@ -77,3 +76,6 @@ carob
 # These only pass the filter through a misspelling the list forgives ("carot", "chery"): a carrot has six letters.
 carrot
 cherry
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+holly berry

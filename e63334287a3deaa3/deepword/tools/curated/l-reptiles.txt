@@ -1,0 +1,300 @@
+list: reptiles
+# Curated answers for the list "reptiles" (bank file l-reptiles.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   70 | Name a reptile
+#   71 | Name a kind of snake   (filter: a name ending in "snake", or one of 17 exact names)
+# The data holds over 5,000 living reptiles, so this file is the ranking, pet-shop and field names the data
+# missed, and the famous extinct reptiles: prompts.js already takes "dinosaur", so a player who types the dinosaur
+# itself, a pterosaur or a sea reptile should be right too. Dimetrodon is left out: it was not a reptile.
+# Then: node tools/curate.js check reptiles
+
+[said]
+# What a class says: the three shapes of reptile, then the zoo, then the pet shop.
+snake
+lizard
+turtle
+--- 3
+crocodile
+alligator
+iguana
+gecko
+chameleon
+tortoise
+komodo dragon
+--- 10
+python
+cobra
+bearded dragon
+rattlesnake
+anaconda
+dinosaur
+boa constrictor
+sea turtle
+king cobra
+viper
+monitor lizard
+caiman
+gila monster
+leopard gecko
+skink
+black mamba
+garter snake
+snapping turtle
+corn snake
+ball python
+--- 30
+# Past here an answer scores 70: well-known reptiles that come later.
+box turtle
+red eared slider
+terrapin
+green sea turtle
+leatherback
+galapagos tortoise
+giant tortoise
+saltwater crocodile
+nile crocodile
+american alligator
+copperhead
+coral snake
+water moccasin
+sea snake
+king snake
+milk snake
+rat snake
+grass snake
+adder
+taipan
+burmese python
+reticulated python
+green anaconda
+sidewinder
+diamondback
+anole
+horned lizard
+blue tongued skink
+tegu
+green iguana
+marine iguana
+crested gecko
+tokay gecko
+loggerhead turtle
+hawksbill turtle
+painted turtle
+softshell turtle
+alligator snapping turtle
+desert tortoise
+sulcata
+russian tortoise
+slow worm
+glass lizard
+hognose
+bull snake
+gopher snake
+tyrannosaurus
+triceratops
+velociraptor
+pterodactyl
+stegosaurus
+water monitor
+goanna
+veiled chameleon
+kingsnake
+puff adder
+green mamba
+tiger snake
+brown snake
+water snake
+house gecko
+day gecko
+spitting cobra
+pit viper
+
+[lure]
+# The "clever" reptiles: the living fossil, the spiky one, the one that runs on water, the one with the frill,
+# the thin-snouted crocodile and the giant snake from the documentary.
+tuatara
+thorny devil
+basilisk
+frilled lizard
+gharial
+titanoboa
+
+[gem]
+# A turtle that looks like dead leaves, a lizard that glides on its ribs, one that bites its tail to make a ring,
+# a tortoise flat enough to hide in a crack, a turtle with a green mohawk, a gecko shaped like a withered leaf,
+# a snake that flies, and the pine cone with two heads.
+mata mata
+flying dragon
+armadillo lizard
+pancake tortoise
+mary river turtle
+satanic leaf tailed gecko
+flying snake
+shingleback
+
+[deep]
+# prompts.js gives these weight 3, but they are a turtle-keeper's answers, not a class's.
+kemps ridley
+olive ridley
+flatback turtle
+wood turtle
+spotted turtle
+map turtle
+musk turtle
+mud turtle
+pond turtle
+aldabra tortoise
+leopard tortoise
+
+[add]
+# ---- more spellings for reptiles the list has
+bearded dragon|beardie
+crested gecko|crestie
+blue tongued skink|blue tongue
+shingleback|sleepy lizard
+mediterranean house gecko|mediterranean gecko
+solomon islands skink|monkey tailed skink
+fiji banded iguana|fiji iguana
+rhinoceros iguana|rhino iguana
+western fence lizard|blue belly|blue belly lizard
+tegu|argentine tegu|black and white tegu|argentine black and white tegu
+worm lizard|amphisbaenian|amphisbaena
+earless monitor lizard|earless monitor
+common agama|red headed agama|red headed rock agama
+philippine sailfin lizard|sailfin dragon
+flying dragon|draco
+uromastyx|dab lizard
+oriental garden lizard|bloodsucker
+pygmy chameleon|brookesia
+ocellated lizard|jewelled lizard|jeweled lizard
+giant girdled lizard|sungazer
+chinese crocodile lizard|crocodile lizard
+long nosed leopard lizard|leopard lizard
+smooth softshell turtle|smooth softshell
+florida softshell turtle|florida softshell
+chinese softshell turtle|chinese softshell
+snapping turtle|snapper
+alligator snapping turtle|alligator snapper
+amboina box turtle|malayan box turtle|southeast asian box turtle
+arrau turtle|giant river turtle|giant south american river turtle
+sulcata|spurred tortoise
+speckled cape tortoise|speckled padloper|padloper
+pinta island tortoise|lonesome george
+mary river turtle|punk turtle
+taipan|fierce snake
+mulga snake|king brown
+racer|blue racer
+brahminy blind snake|flowerpot snake
+bamboo pit viper|bamboo viper
+waglers pit viper|temple viper|temple pit viper
+beauty rat snake|taiwan beauty snake
+western shovelnose snake|shovel nosed snake
+african house snake|house snake
+mole viper|burrowing asp
+boa constrictor|red tailed boa
+sand boa|kenyan sand boa
+amazon tree boa|garden tree boa
+russells viper|chain viper
+horned viper|sahara horned viper
+timber rattlesnake|timber rattler|canebrake
+massasauga|eastern massasauga|western massasauga
+prairie rattlesnake|prairie rattler
+mojave rattlesnake|mojave green
+western rattlesnake|great basin rattlesnake|pacific rattlesnake
+santa catalina island rattlesnake|santa catalina rattlesnake|rattleless rattlesnake
+pygmy rattlesnake|pygmy rattler|ground rattler
+carpet python|jungle carpet python
+blood python|short tailed python
+bismarck ringed python|ringed python
+pygmy python|anthill python
+# ---- living reptiles the list is missing
+Mourning gecko
+Web-footed gecko|web footed gecko|namib sand gecko|palmato gecko
+Garden skink
+Ameiva|jungle runner
+Tree monitor
+Mountain horned dragon
+Red-bellied cooter|red bellied cooter|red bellied turtle
+Razorback musk turtle
+Bandy-bandy|bandy bandy
+Gwardar|western brown snake
+Urutu
+Jararaca
+Patch-nosed snake|patch nosed snake
+Leaf-nosed snake|leaf nosed snake
+Parrot snake
+False water cobra
+Rhinoceros ratsnake|rhino rat snake|rhinoceros rat snake
+Cat-eyed snake|cat eyed snake
+White-lipped pit viper|white lipped pit viper|green pit viper
+Mangrove pit viper
+Salt marsh snake
+Night adder
+Ridge-nosed rattlesnake|ridge nosed rattlesnake
+Aruba rattlesnake
+Zebra spitting cobra|zebra cobra
+Macklot's python|macklots python
+Central Ranges taipan|western desert taipan
+# ---- dinosaurs
+Tyrannosaurus|t rex|tyrannosaurus rex|trex
+Triceratops
+Velociraptor|raptor
+Stegosaurus
+Brachiosaurus
+Diplodocus
+Brontosaurus
+Apatosaurus
+Spinosaurus
+Allosaurus
+Ankylosaurus
+Iguanodon
+Parasaurolophus
+Pachycephalosaurus
+Giganotosaurus
+Carnotaurus
+Dilophosaurus
+Deinonychus
+Utahraptor
+Compsognathus|compy
+Gallimimus
+Oviraptor
+Therizinosaurus
+Argentinosaurus
+Baryonyx
+Styracosaurus
+Protoceratops
+Maiasaura
+Edmontosaurus
+Megalosaurus
+Coelophysis
+Plateosaurus
+Microraptor
+Troodon
+# ---- flying reptiles, sea reptiles and giant crocodiles of the same age
+Pterodactyl|pterodactylus
+Pteranodon
+Quetzalcoatlus
+Rhamphorhynchus
+Dimorphodon
+Ichthyosaur|ichthyosaurus
+Liopleurodon
+Elasmosaurus
+Kronosaurus
+Tylosaurus
+Sarcosuchus|supercroc
+Deinosuchus
+
+[drop]
+# Group names and scientific classes, not reptiles, and one stray phrase.
+archosaur
+scaled reptiles
+rhychocephalians
+diapsid
+anapsid
+lizard flippers
+typical sea turtles
+typical tortoises
+crurotarsans
+leptotyphlopid
+
+[show]

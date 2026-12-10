@@ -15,19 +15,21 @@ list: capitals
 #
 # WHAT COUNTS AS A CAPITAL HERE (checked December 2026). The capital of each of the 193 members of the United
 # Nations, of the Vatican, Kosovo, Taiwan and Palestine (Ramallah, where its government sits, and East Jerusalem,
-# the capital it claims), and every extra capital a country really has: Cape Town and Bloemfontein beside Pretoria,
-# Sucre beside La Paz, Lobamba beside Mbabane, Gitega (the political capital of Burundi since 2019) beside
-# Bujumbura (still its economic capital), Sri Jayawardenepura Kotte (a spelling of Colombo here), Aden (the seat of
-# Yemen's recognised government) beside Sanaa. Added for the same reason: Abidjan (the working capital of Ivory
-# Coast, beside Yamoussoukro), Cotonou (where Benin's government sits, beside Porto-Novo) and Putrajaya (the
-# administrative capital of Malaysia). The data also brought the capitals of the countries of the United Kingdom
-# and of a few territories (Douglas, Torshavn, Mariehamn, Gibraltar), so the well-known territory capitals a
-# player may type are added too, from Nuuk and San Juan to Adamstown, with the capitals of the places the
-# "countries" list takes (Aruba, Curacao, Sint Maarten, the Cook Islands, Niue, Somaliland).
+# the capital it claims), and every extra capital a country really has: Cape Town and Bloemfontein beside
+# Pretoria, Sucre beside La Paz, Lobamba beside Mbabane, Gitega (the political capital of Burundi since 2019)
+# beside Bujumbura (still its economic capital), Sri Jayawardenepura Kotte (a spelling of Colombo here), Aden
+# (the interim capital of Yemen's recognised government) beside Sanaa. Added for the same reason: Abidjan (the
+# working capital of Ivory Coast, beside Yamoussoukro), Cotonou (where Benin's government sits, beside
+# Porto-Novo) and Putrajaya (the administrative capital of Malaysia). The data also brought the capitals of the
+# countries of the United Kingdom and of a few territories (Douglas, Torshavn, Mariehamn, Gibraltar), so the
+# well-known territory capitals a player may type are added too, from Nuuk and San Juan to Adamstown, with the
+# capitals of the places the "countries" list takes (Aruba, Curacao, Sint Maarten, the Cook Islands, Niue,
+# Somaliland).
 # Capital moves, checked online: Equatorial Guinea made Ciudad de la Paz its capital by decree in January 2026
-# (Malabo, the capital until then, is still taken but is never a gem). Indonesia's capital is still Jakarta: no
-# decree has moved it to Nusantara, so Nusantara is not here. Seoul and Cairo are unchanged (Sejong and Egypt's
-# New Capital hold ministries but are not capitals). Kazakhstan's capital has been Astana again since 2022.
+# (Malabo, the capital until then, is still taken but sits on the said list and is never a gem). Indonesia's
+# capital is still Jakarta: no decree has moved it to Nusantara, so Nusantara is not here. Seoul and Cairo are
+# unchanged (Sejong and Egypt's New Capital hold ministries but are not capitals). Aden is still Yemen's interim
+# capital. Kazakhstan's capital has been Astana again since 2022.
 # Not capitals, and left out on purpose: The Hague, Tel Aviv, Istanbul, Sydney, Rio, Dar es Salaam, Yangon, and
 # US state capitals (they have their own list). Two hand-written answers are not capitals either: Lagos (Nigeria's
 # capital until 1991; taken out of every prompt it reaches by that prompt's [drop]) and Hong Kong (a territory
@@ -43,12 +45,13 @@ list: capitals
 # Tiflis, Nur-Sultan, Kishinev, Bathurst). A misspelling is written so that it has the same first letter, last
 # letter, number of words and length class as the real name, so it cannot slip a city into a letter question.
 # A hand-written short form that does (otawa, riyad, addis, ouaga, cdmx, "d c") is taken out by that prompt's
-# own [drop].
+# own [drop]. In a letter prompt only the spellings that fit are taken, and a capital that fits under another
+# name is shown under that name (Praha for "ends in A").
 #
 # HOW THE SCORES WORK HERE. [said] is every capital a class of 100 would bring up, in order. A capital no line
 # names is deep (90) wherever it fits: about a hundred small or far-away ones. Each prompt file has its own order
-# and its own gems, because a famous capital can be a rare answer to one question (Kuala Lumpur for K, Vienna for
-# "ends in A" is not).
+# and its own gems, because a capital that is deep in general can be an ordinary answer to one question (Baku
+# for "starts with B") and the other way round (Sucre for five letters, Bloemfontein for Africa).
 # Then: node tools/curate.js check capitals
 
 [said]
@@ -190,6 +193,9 @@ freetown
 monrovia
 juba
 sanaa
+# The capital of Equatorial Guinea until January 2026: still what most people would answer, so it is kept on the
+# said list and never pays as a deep answer.
+malabo
 
 [lure]
 # The "nobody will think of this one" capitals that every class thinks of: the two that are fun to say, the cold
@@ -220,7 +226,7 @@ belmopan
 # Nothing to write: every hand-written capital of weight 3 or more is on the said list, and the deep ones have
 # weight 1 or 2, so they are deep because no said line names them. By region: Niamey, N'Djamena, Gaborone, Asmara,
 # Yaounde, Bangui, Banjul, Bissau, Brazzaville, Bujumbura, Gitega, Conakry, Yamoussoukro, Abidjan, Lome,
-# Porto-Novo, Cotonou, Nouakchott, Libreville, Malabo, Ciudad de la Paz, Sao Tome, Praia, Moroni, Victoria, Port
+# Porto-Novo, Cotonou, Nouakchott, Libreville, Ciudad de la Paz, Sao Tome, Praia, Moroni, Victoria, Port
 # Louis, Mbabane, Lobamba, Maseru, Lilongwe, Bloemfontein, Hargeisa - Thimphu, Male, Naypyidaw, Vientiane, Bandar
 # Seri Begawan, Dili, Putrajaya, Manama, Aden, Ramallah, East Jerusalem, Bishkek, Dushanbe, Ashgabat - Podgorica,
 # Chisinau, Pristina, Vaduz, Andorra la Vella, San Marino, Douglas, Torshavn, Mariehamn, Gibraltar, Saint Helier,

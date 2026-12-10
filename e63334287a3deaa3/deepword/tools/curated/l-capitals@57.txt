@@ -1,22 +1,48 @@
 prompt: 57 | Name a capital city that starts with B
-# List "capitals", filter ^b. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "capitals", filter ^b. All 28 capitals on the list whose English name starts with B are here, checked one
+# by one (the list file's [drop] took out the nicknames and old names that let London, Sarajevo, Podgorica and
+# Tashkent in). Dublin passes under its Irish name, Baile Atha Cliath, and pays 70.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# The three everybody has, then Europe's and South America's B capitals.
+berlin
+beijing
+buenos aires
+--- 3
+bangkok
+brussels
+budapest
+baghdad
+brasilia
+bogota
+bern
+--- 10
+beirut
+belfast
+bucharest
+belgrade
+baku
+bratislava
+bamako
+brazzaville
+bridgetown
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Nothing to write: Bangui and Basseterre are deep because no said line names them, like the gems.
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Brunei's long one, Kyrgyzstan, Belize, Burundi's old capital on the lake, The Gambia, Guinea-Bissau and South
+# Africa's judicial capital.
+bandar seri begawan
+bishkek
+belmopan
+bujumbura
+banjul
+bissau
+bloemfontein
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

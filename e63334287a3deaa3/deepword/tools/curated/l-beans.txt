@@ -1,0 +1,204 @@
+list: beans
+# Curated answers for the list "beans" (bank file l-beans.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   517 | Name a bean, pea or lentil
+# The list takes the pulses and their named kinds, the pods eaten green, and the hand-written answers that are
+# a "bean" by name only (jelly beans, coffee beans) or are made of beans (tofu, hummus, refried beans): those
+# stay, and are ranked as said or as lures so none of them pays 90.
+# Then: node tools/curate.js check beans
+
+[said]
+# Most said first: the tins in every cupboard, then the rest of the shelf.
+black beans
+kidney beans
+green beans
+--- 3
+pinto beans
+chickpeas
+peas
+lentils
+baked beans
+lima beans
+black eyed peas
+--- 10
+navy beans
+soybeans
+refried beans
+split peas
+snow peas
+sugar snap peas
+cannellini beans
+broad beans
+great northern beans
+bean sprouts
+chili beans
+mixed beans
+wax beans
+hummus
+rice and beans
+red lentil dal
+yellow lentils
+adzuki beans
+borlotti beans
+black turtle beans
+--- 30
+# 70 from here: answers people give, a few at a time.
+falafel
+french lentils
+green split peas
+marrowfat peas
+field peas
+pink beans
+small red beans
+tempeh
+soy nuts
+soya chunks
+yardlong beans
+alfalfa
+clover
+tamarind
+carob
+castor beans
+guar
+chana dal
+urad dal
+mayocoba
+mesquite
+romano beans
+purple hull peas
+
+[lure]
+# A bean by name only, or "technically a legume": the answers people give to be clever.
+jelly beans
+coffee beans
+cocoa beans
+vanilla bean
+peanut
+edamame
+tofu
+mung beans
+
+[gem]
+# Real beans, peas and lentils a keen cook could name that hardly anyone would say.
+flageolet
+toor dal
+lupin beans
+scarlet runner beans
+anasazi beans
+gigante beans
+beluga lentils
+tonka bean
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+kidney beans|rajma|dark red kidney beans|light red kidney beans|kidney beens
+black beans|black beens|frijoles negros beans
+baked beans|pork and beans|beans on toast|heinz beans|boston baked beans|tinned beans|canned beans
+green beans|snap beans|haricots verts|fine beans|bobby beans|pole beans|bush beans|blue lake beans|kentucky wonder beans
+chickpeas|garbanzos|chick pea|chana|chole|ceci|ceci beans|egyptian peas|kabuli chana|chikpeas
+lentils|lentiles|lintels|lentles|lentil beans
+peas|english peas|petit pois|petits pois|sweet peas|frozen peas|matar|pea pod|pea pods
+pinto beans|frijoles pintos|pinto beens|pintos
+lima beans|baby lima beans|madagascar beans|sieva beans|garrofon|lima beens
+soybeans|soya|soy bean|soja|soya bean
+edamame|edamame beans|green soybeans|edemame
+black eyed peas|black eyed pea|blackeyed peas|lobia|southern peas|niebe|chawli
+navy beans|pea beans|white navy beans|boston beans|small white beans
+cannellini beans|canellini|canellini beans|white italian kidney beans
+broad beans|faba beans|field beans|horse beans|ful|bakla|fava bean|broad beens
+refried beans|refritos|frijoles refritos|refried beens
+jelly beans|jelly belly|jellybeans|jelly bellies
+coffee beans|espresso beans|arabica beans|robusta beans
+cocoa beans|cacao bean|chocolate beans
+mung beans|mung|moong beans|green mung beans|monggo
+split peas|split pea soup peas|dried split peas
+snow peas|chinese pea pods|snow pea pods
+sugar snap peas|sugar snap|snap pea
+peanut|goober|goober peas|monkey nuts|ground nuts
+tofu|soybean curd|doufu
+adzuki beans|azuki beans|aduki beans|red mung beans
+borlotti beans|october beans|borlotti bean
+urad dal|black matpe|ulundu|urid dal|urad beans
+toor dal|tur dal|congo peas|gungo peas|gunga peas|no eye peas
+moth beans|mat beans|turkish gram
+horse gram|kollu|hurali
+lupin beans|tarwi|lupini beans|lupin
+carob|st johns bread|carob pod
+tamarind|imli
+locust beans|dawadawa|african locust bean
+winged beans|goa beans|four angled beans|dragon bean
+hyacinth beans|sem|val beans|valor papdi|hyacinth bean
+velvet beans|mucuna|kaunch
+yardlong beans|asparagus beans|chinese long beans|yard long beans
+wax beans|yellow wax beans|butter wax beans
+calypso beans|vaquero beans|yin yang beans
+gigante beans|elephant beans|gigandes
+tempeh|tempe
+hummus|houmous|hommus|humus
+falafel|felafel
+rice and beans|red beans and rice|beans and rice
+bean sprouts|mung bean sprouts|soybean sprouts
+marrowfat peas|marrowfat
+field peas|southern field peas
+soya chunks|soya mince|textured vegetable protein
+bambara groundnut|bambara nut|jugo beans
+tonka bean|tonka
+castor beans|castor bean
+# ---- beans, peas and lentils the list was missing
+# the common bean and its named kinds
+Romano beans|flat beans|italian flat beans|helda beans
+Yellow eye beans|yellow eyed beans|yellow eye
+Soldier beans|european soldier beans
+Jacob's cattle beans|jacobs cattle beans|trout beans|jacobs cattle
+Tiger eye beans|tigers eye beans
+Rattlesnake beans
+Eye of the goat beans|ojo de cabra
+Flor de mayo beans|flor de mayo
+Bayo beans|frijol bayo
+Cherokee trail of tears beans|trail of tears beans
+Good mother stallard beans|good mother stallard
+Tongues of fire beans|tongue of fire beans
+Dragon tongue beans|dragons tongue beans
+Swedish brown beans
+Tarbais beans|tarbais
+Coco beans|coco de paimpol|coco blanc
+Fabes|fabada beans|asturian beans|fabes de la granja
+Carioca beans|feijao carioca
+Rosecoco beans|sugar beans|nyayo beans|red speckled beans
+Cargamanto beans|cargamanto
+Bolita beans
+Pinquito beans|santa maria pinquito
+Christmas lima beans|chestnut lima beans
+# cowpeas, peas and their kin
+Cream peas|lady peas|lady cream peas
+Purple hull peas|purple hull pea|pink eye purple hull peas
+Rice bean|ricebean
+Carlin peas|black peas|maple peas|parched peas|black badger peas
+White peas|vatana|safed vatana
+Wasabi peas
+Grass pea|chickling pea|khesari|cicerchia
+# chickpeas and lentils
+Kala chana|black chickpeas|desi chana|brown chickpeas
+Green chickpeas|hara chana|choliya
+Gram flour|besan|chickpea flour
+Pardina lentils|spanish brown lentils|pardina
+Castelluccio lentils|umbrian lentils
+# soy
+Black soybeans|kuromame|black soy beans
+Natto
+Fermented black beans|douchi|salted black beans
+# the rest of the family, and beans by name
+African yam bean
+Ice cream bean|inga|guaba
+Stink bean|petai|sator|sataw
+Mexican jumping beans|jumping beans
+Charro beans|frijoles charros|cowboy beans|borracho beans
+
+[drop]
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+toor dal|Pigeon peas
+red lentil dal|Dal

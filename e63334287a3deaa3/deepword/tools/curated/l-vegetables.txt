@@ -169,12 +169,12 @@ mangelwurzel
 carrot|purple carrot|rainbow carrots|heirloom carrots|chantenay carrot|chantenay|carrot sticks|gajar|carrit
 broccoli|calabrese|broccoli florets|broccoli crowns|head of broccoli|brocoli|broccoli stalk
 potato|yukon gold|yukon gold potato|maris piper|king edward|king edward potato|jersey royal|jersey royals|idaho potato|baking potato|white potato|gold potato|yellow potato|desiree|tater|taters|tattie|tatties|aloo|pototo
-tomato|vine tomato|tomatoes on the vine|yellow tomato|tamatar|tomatto
+tomato|vine tomato|tomatoes on the vine|yellow tomato|tamatar
 lettuce|head of lettuce|lettuce leaves|lettuse
 onion|spanish onion|bermuda onion|cooking onion|pyaz|onoin
 cucumber|english cucumber|persian cucumber|kirby cucumber|pickling cucumber|mini cucumber|lebanese cucumber|lemon cucumber|cuke|kheera|cucumer|cucumbar
 corn|corn cob|ear of corn|corn kernels|mealies|mielie|choclo|field corn
-spinach|baby spinach|spinach leaves|palak|spinage|spinnich
+spinach|baby spinach|spinach leaves|palak|spinage
 pepper|red bell pepper|green bell pepper|yellow bell pepper|orange pepper|orange bell pepper|mini sweet peppers|shimla mirch
 cabbage|green cabbage|head of cabbage|patta gobi|cabbidge
 cauliflower|purple cauliflower|orange cauliflower|gobi|gobhi|phool gobi|cauliflower florets|coliflower
@@ -195,7 +195,7 @@ pumpkin|sugar pumpkin|pie pumpkin|kaddu|pumkin|punkin
 brussels sprouts|brussels|brussel|brussell sprouts|brusselsprouts
 artichoke|baby artichoke|artichoke hearts|french artichoke|artichoak
 leek|baby leeks|leak
-okra|gumbo|okro|ochra|lady's fingers|ladys fingers|okra pods
+okra|gumbo|okro|lady's fingers|ladys fingers|okra pods
 parsnip|parsnep|parsnip root
 bok choy|baby bok choy|shanghai bok choy|buk choy|pechay|petsay|chinese white cabbage
 chard|silverbeet|silver beet|rainbow chard|red chard|ruby chard|leaf beet|swiss chard leaves
@@ -204,7 +204,7 @@ collard greens|collard|sukuma wiki|collard green|haak
 fennel|fennel bulb|florence fennel|finocchio|bulb fennel
 endive|belgian endive|witloof|witlof
 watercress|water cress
-rutabaga|swedish turnip|yellow turnip|rutabega|rootabaga
+rutabaga|swedish turnip|yellow turnip|rutabega
 kohlrabi|german turnip|kohl rabi|turnip cabbage|knol khol
 jicama|yam bean|mexican turnip|singkamas|mexican yam bean|hicama
 yam|true yam|white yam|african yam|yellow yam

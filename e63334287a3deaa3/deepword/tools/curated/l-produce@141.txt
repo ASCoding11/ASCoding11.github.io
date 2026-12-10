@@ -52,11 +52,11 @@ persian lime
 pie cherry
 puy lentils
 paprika pepper
-pokeberry
 pigeon peas
 puffball
 purple sprouting broccoli
 pointed cabbage
+pie plant
 
 [lure]
 # The P answers people pick to be clever. (Persimmon, pomelo, plantain and prickly pear are that kind of answer
@@ -80,3 +80,9 @@ plumcot
 [add]
 
 [drop]
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+privet berry
+pyracantha berry
+porcelain berry
+pokeberry

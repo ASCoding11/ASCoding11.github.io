@@ -1,22 +1,66 @@
 prompt: 385 | Name a capital city with two or more words
-# List "capitals", filter [a-z] [a-z]. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "capitals", filter: a space inside the name (a hyphen counts as one: Port-au-Prince, Porto-Novo). All 38
+# capitals on the list whose English name has two or more words are here, checked one by one. A capital also
+# counts under a real name of its own that has two words, and pays 70 unless a line below places it: Krung Thep,
+# Ha Noi, La Habana, Baile Atha Cliath, Luxembourg City, Djibouti City, Nur-Sultan (Astana's name from 2019 to
+# 2022), Ulan Bator, Nay Pyi Taw, South Tarawa, George Town (Cayman Islands), Port Stanley.
+# Washington is let in under [add]: its full name, Washington, D.C., is what an American class says first here.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+washington
+mexico city
+new delhi
+--- 3
+buenos aires
+abu dhabi
+kuala lumpur
+vatican city
+san juan
+cape town
+la paz
+--- 10
+panama city
+addis ababa
+san jose
+hong kong
+port au prince
+guatemala city
+san salvador
+santo domingo
+kuwait city
+phnom penh
+port moresby
+port of spain
+san marino
+luxembourg city
 
 [lure]
+# Ulaanbaatar (as Ulan Bator) and Djibouti (as Djibouti City) are the list's own lures and pay 30 here.
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Sri Lanka's law-making capital, which the list keeps as a spelling of Colombo: a real three-word capital that
+# almost nobody says. Colombo is on the list's said list, so without this line it would pay 70 here (check warns
+# that the line does nothing, but it is what lifts it to 90). (Nay Pyi Taw, South Tarawa, St. George's, St.
+# John's, East Jerusalem, Ciudad de la Paz, Saint Helier, Saint Peter Port, Road Town and Cockburn Town are deep
+# already: no said line names them.)
+sri jayawardenepura kotte
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Brunei's three words, Andorra's three, four small "Port" and "Sao" capitals of Africa and the Pacific, and two
+# territory capitals that are fun to say.
+bandar seri begawan
+andorra la vella
+port louis
+porto novo
+port vila
+sao tome
+pago pago
+charlotte amalie
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Washington, D.C. (the filter only sees "washington").
+washington
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Let through only by the misspelling "Buda Pest".
+budapest

@@ -1,23 +1,834 @@
 list: landmarks
+# Curated answers for the list "landmarks" (bank file l-landmarks.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   38 | Name a famous landmark
+#   39 | Name a landmark in Europe            (its own file: l-landmarks@39.txt)
+#   40 | Name a landmark in the United States (its own file: l-landmarks@40.txt)
+# The data gave this list about 1,900 heritage sites, towers, peaks and parks, but it missed many of the sights a
+# class names first (Disneyland, the Berlin Wall, the Spanish Steps, the Panama Canal, Shibuya Crossing). Those are
+# added by hand: the ones in Europe and in the United States in the two prompt files (an answer added there joins
+# the whole list), the rest of the world here.
+# Then: node tools/curate.js check landmarks
 
 [said]
+# What a class says, most said first: the three everybody names, then the postcard sights.
 eiffel tower
 statue of liberty
 great wall of china
+--- 3
+big ben
+taj mahal
+pyramids of giza
+colosseum
+golden gate bridge
+leaning tower of pisa
+mount rushmore
+--- 10
+grand canyon
+stonehenge
+sydney opera house
+empire state building
+white house
+niagara falls
+christ the redeemer
+machu picchu
+buckingham palace
+burj khalifa
+hollywood sign
+london eye
+times square
+washington monument
+lincoln memorial
+tower of london
+mount everest
+louvre
+sphinx
+space needle
+--- 30
+# Past here an answer scores 70: famous, but not what people say first. Roughly by how well known.
+notre dame
+arc de triomphe
+sagrada familia
+la sagrada familia
+acropolis
+parthenon
+kremlin
+central park
+gateway arch
+brooklyn bridge
+tower bridge
+london bridge
+vatican
+walt disney world
+disneyland
+yellowstone
+old faithful
+hoover dam
+alcatraz
+mount fuji
+great barrier reef
+cn tower
+berlin wall
+brandenburg gate
+forbidden city
+liberty bell
+pearl harbor
+las vegas strip
+one world trade center
+world trade center
+united states capitol
+pentagon
+westminster abbey
+windsor castle
+trevi fountain
+sistine chapel
+pantheon
+pompeii
+versailles
+red square
+saint basils cathedral
+kilimanjaro
+victoria falls
+tokyo tower
+willis tower
+yosemite national park
+mount st helens
+dome of the rock
+western wall
+table mountain
+petronas towers
+marina bay sands
+terracotta army
+galapagos
+iguazu falls
+northern lights
+dead sea
+amazon rainforest
+sahara
+mount vesuvius
+loch ness
+matterhorn
+mont blanc
+mount olympus
+st pauls cathedral
+palace of westminster
+trafalgar square
+british museum
+shard
+10 downing street
+abbey road
+edinburgh castle
+moulin rouge
+mont saint michel
+champs elysees
+sacre coeur
+alhambra
+guggenheim
+grand canal
+rialto bridge
+st marks basilica
+florence cathedral
+roman forum
+spanish steps
+auschwitz concentration camp
+anne frank house
+cologne cathedral
+reichstag building
+charles bridge
+blue mosque
+tiananmen square
+temple of heaven
+shanghai tower
+oriental pearl tower
+taipei 101
+tokyo skytree
+shibuya crossing
+fushimi inari taisha
+hiroshima peace memorial
+gardens by the bay
+merlion
+ha long bay
+golden temple
+red fort
+india gate
+gateway of india
+lotus temple
+masjid al haram
+burj al arab
+palm jumeirah
+sydney harbour bridge
+bondi beach
+serengeti national park
+kruger national park
+valley of the kings
+abu simbel
+cape of good hope
+panama canal
+suez canal
+teotihuacan
+copacabana beach
+sugarloaf mountain
+angel falls
+lake titicaca
+banff national park
+lake louise
+independence hall
+alamo mission
+kennedy space center
+smithsonian institution
+national mall
+arlington national cemetery
+national september 11 memorial and museum
+ellis island
+rockefeller center
+chrysler building
+grand central terminal
+broadway
+wall street
+metropolitan museum of art
+madison square garden
+hollywood walk of fame
+death valley national park
+lake tahoe
+denali
+everglades national park
+zion national park
+monument valley
+mount vernon
+jefferson memorial
+vietnam veterans memorial
+fenway park
+wrigley field
+yankee stadium
+wembley stadium
+camp nou
+lake superior
+lake michigan
+lake huron
+lake erie
+lake ontario
+lake victoria
+lake baikal
+lake como
+k2
+mount etna
+krakatoa
+troy
+babylon
+colossus of rhodes
+lighthouse of alexandria
+hanging gardens of babylon
+hadrians wall
+globe theatre
 
-[gem]
+[lure]
+# The "nobody else will say this" sights that half the class says.
 petra
 angkor wat
+easter island
+uluru
+chichen itza
+neuschwanstein
+hagia sophia
+area 51
+
+[gem]
+# Real wonders few name: the mirror-flat salt desert of Bolivia, the churches cut down into rock in Ethiopia, the
+# monasteries on Greek rock pillars, the lion-rock fortress of Sri Lanka, the cliff monastery of Bhutan, the desert
+# drawings of Peru, the great Buddhist stepped temple of Java, and the burning crater they call the Door to Hell.
+salar de uyuni
+lalibela
+meteora
+sigiriya
+paro taktsang
+nazca lines
+borobudur
+darvaza gas crater
+
+[deep]
 
 [add]
-yellowstone|yellowstone national park|yellowstone park
+# ======== real landmarks the list was missing (the rest of the world; Europe and the United States are in the
+# ======== prompt files)
+# ---- Canada
+Lake Louise
+Moraine Lake
+Parliament Hill|canadian parliament|parliament of canada|peace tower
+Notre-Dame Basilica|notre dame basilica montreal
+Old Quebec|vieux quebec|old quebec city
+Montmorency Falls
+Stanley Park
+Capilano Suspension Bridge|capilano bridge
+Whistler|whistler blackcomb
+Butchart Gardens
+West Edmonton Mall
+Calgary Tower
+Hopewell Rocks|bay of fundy|flowerpot rocks
+Peggy's Cove|peggys cove lighthouse|peggys point lighthouse
+Green Gables|green gables heritage place|anne of green gables house
+Confederation Bridge
+Signal Hill
+Royal Ontario Museum
+Casa Loma
+Rogers Centre|skydome
+Mount Royal|mont royal
+Montreal Olympic Stadium|the big o|olympic stadium montreal
+Habitat 67
+Hockey Hall of Fame
+Columbia Icefield|athabasca glacier
+Thousand Islands|1000 islands
+Gastown Steam Clock|steam clock|gastown
+Lions Gate Bridge
+Big Nickel
+Royal Tyrrell Museum|drumheller|drumheller hoodoos
+# ---- Mexico, Central America, the Caribbean
+Tulum|tulum ruins
+Zócalo|plaza de la constitucion
+Angel of Independence|el angel|angel de la independencia
+Palacio de Bellas Artes|bellas artes
+Frida Kahlo Museum|casa azul|frida kahlo house
+Xochimilco|xochimilco canals
+Basilica of Our Lady of Guadalupe|basilica of guadalupe|basilica de guadalupe
+Copper Canyon|barranca del cobre
+Arch of Cabo San Lucas|el arco|cabo arch|lands end cabo
+Hierve el Agua
+La Quebrada|acapulco cliff divers|la quebrada cliffs
+Panama Canal|miraflores locks
+Lake Atitlán|lago de atitlan
+Santa Catalina Arch|arco de santa catalina|antigua guatemala
+Arenal Volcano|arenal|volcan arenal
+Monteverde Cloud Forest|monteverde
+Malecón|havana malecon
+El Capitolio|capitolio|national capitol of cuba
+Morro Castle|el morro havana|castillo del morro
+Old Havana|habana vieja|la habana vieja
+Dunn's River Falls
+Bob Marley Museum
+The Pitons|gros piton|petit piton
+Stingray City
+Atlantis Paradise Island|atlantis bahamas|atlantis resort
+Citadelle Laferrière|the citadelle|citadelle henri christophe
+Harrison's Cave
+Seven Mile Beach
+Nelson's Dockyard
+# ---- South America
+Copacabana Beach|copacabana
+Ipanema|ipanema beach
+Maracanã|maracana stadium|estadio do maracana
+Sambadrome|sambodromo|sambadrome marques de sapucai
+Amazon Rainforest|amazon|amazon jungle|amazonia
+Cathedral of Brasília|brasilia cathedral
+Fernando de Noronha
+Sacred Valley|sacred valley of the incas
+Rainbow Mountain|vinicunca|montana de siete colores
+Colca Canyon
+Sacsayhuamán|saqsaywaman
+Huacachina|huacachina oasis
+Mount Roraima|roraima
+Mitad del Mundo|middle of the world|ciudad mitad del mundo|equator monument
+Walls of Cartagena|cartagena walls|cartagena|castillo san felipe de barajas
+Ciudad Perdida|lost city|teyuna
+Salt Cathedral of Zipaquirá|salt cathedral|zipaquira salt cathedral
+Caño Cristales|river of five colors
+Monserrate
+Atacama Desert|atacama|valle de la luna|valley of the moon
+Perito Moreno Glacier|perito moreno
+#
+Tierra del Fuego|ushuaia|end of the world|fin del mundo
+Patagonia
+Casa Rosada|pink house
+La Boca|caminito|el caminito
+La Recoleta Cemetery|recoleta cemetery|recoleta
+Plaza de Mayo
+Mount Fitz Roy|fitz roy|cerro fitz roy|monte fitz roy
+Marble Caves|cuevas de marmol|marble cathedral
+Devil's Island|ile du diable
+La Mano|the hand punta del este|los dedos|la mano de punta del este
+Itaipu Dam|itaipu
+Cape Horn|cabo de hornos
+# ---- Africa
+Aswan High Dam|aswan dam
+Suez Canal
+Bibliotheca Alexandrina|library of alexandria|new library of alexandria
+Siwa Oasis|siwa
+White Desert|white desert national park
+Cairo Citadel|citadel of saladin|saladin citadel
+Grand Egyptian Museum|egyptian museum
+Sahara|sahara desert
+Maasai Mara|masai mara|maasai mara national reserve
+Blyde River Canyon|gods window
+Drakensberg|drakensberg mountains
+V&A Waterfront|victoria and alfred waterfront
+Boulders Beach|boulders penguin colony
+Mandela House|soweto|vilakazi street
+Apartheid Museum
+Union Buildings
+Sun City
+Chobe National Park|chobe
+Kalahari Desert|kalahari
+Sossusvlei|deadvlei|dune 45|namib desert|big daddy dune
+Fish River Canyon
+Etosha National Park|etosha|etosha pan
+Skeleton Coast
+Avenue of the Baobabs|baobab alley|alley of the baobabs
+Jemaa el-Fnaa|jemaa el fna|djemaa el fna|marrakech square
+Majorelle Garden|jardin majorelle
+Chefchaouen|blue city|blue pearl of morocco
+Fes el Bali|fez medina|chouara tannery|fes medina
+Carthage|ruins of carthage
+Mount Nyiragongo|nyiragongo
+Danakil Depression|dallol|erta ale
+House of Slaves|goree island|maison des esclaves|door of no return
+Lake Retba|pink lake|lac rose
+Cape Coast Castle
+Kakum National Park|kakum canopy walk
+Zuma Rock
+Olumo Rock
+Anse Source d'Argent
+Seven Coloured Earths|chamarel|seven colored earth
+Kariba Dam|lake kariba
+# ---- Middle East
+Mount of Olives
+Via Dolorosa
+Bahá'í Gardens|hanging gardens of haifa|terraces of the bahai faith
+Wadi Rum|valley of the moon jordan
+Jerash|gerasa
+Burj Al Arab|burj al arab jumeirah
+Palm Jumeirah|the palm|palm islands|palm jumeirah island|the palm dubai
+Dubai Mall
+Dubai Fountain
+Dubai Frame
+Museum of the Future
+Louvre Abu Dhabi
+Ferrari World|ferrari world abu dhabi
+Emirates Palace
+Museum of Islamic Art|museum of islamic art doha
+Souq Waqif
+Lusail Stadium
+Tree of Life|tree of life bahrain
+Ziggurat of Ur|great ziggurat of ur
+Jeita Grotto
+Pigeon Rocks|raouche|raouche rocks
+Cappadocia|fairy chimneys|goreme
+Library of Celsus
+Sumela Monastery
+Socotra|dragon blood trees
+Shibam|manhattan of the desert
+Hanging Gardens of Babylon|hanging gardens
+# ---- South Asia
+Mysore Palace|mysuru palace
+Victoria Memorial|victoria memorial kolkata
+Howrah Bridge
+Marine Drive|queens necklace
+Khajuraho|khajuraho temples
+Varanasi Ghats|ghats of varanasi|dashashwamedh ghat|varanasi
+Kerala backwaters|backwaters|alleppey backwaters
+Jaisalmer Fort
+Mehrangarh|mehrangarh fort
+Lake Palace|city palace udaipur|lake pichola
+Golconda Fort|golkonda
+Bandra–Worli Sea Link|sea link
+Dal Lake
+Pangong Lake|pangong tso
+Rann of Kutch|great rann of kutch
+Tirumala Venkateswara Temple|tirupati temple|tirupati|tirupati balaji
+Everest Base Camp
+Kathmandu Durbar Square|durbar square
+Swayambhunath|monkey temple|swayambhu
+Lumbini
+Annapurna
+Punakha Dzong
+Adam's Peak|sri pada
+Galle Fort
+Nine Arch Bridge|nine arches bridge
+Minar-e-Pakistan
+Khyber Pass
+Lalbagh Fort
+Cox's Bazar|coxs bazar beach
+Band-e Amir
+# ---- East Asia
+Beijing National Stadium|birds nest|bird's nest stadium
+Water Cube|beijing national aquatics center
+The Bund|waitan
+Yu Garden|yuyuan garden
+Shanghai Disneyland|shanghai disney
+Three Gorges Dam
+Li River|guilin|guilin karst
+Zhangjiajie National Forest Park|zhangjiajie|avatar mountains|zhangjiajie glass bridge
+Chengdu Panda Base|chengdu research base of giant panda breeding|panda base
+West Lake|xihu|west lake hangzhou
+Victoria Harbour|hong kong harbour|victoria harbor
+Tian Tan Buddha|big buddha|big buddha hong kong
+Hong Kong Disneyland
+Ruins of St. Paul's|ruins of saint pauls|ruins of st pauls macau
+The Venetian Macao|venetian macau
+Sun Moon Lake
+Taroko Gorge|taroko national park|taroko
+Chiang Kai-shek Memorial Hall
+National Palace Museum
+Hanging Temple|xuankong temple|hanging monastery
+Hong Kong–Zhuhai–Macau Bridge|hzmb
+Shibuya Crossing|shibuya scramble|shibuya scramble crossing
+Hachikō statue|hachiko
+Sensō-ji|sensoji|asakusa temple|kaminarimon
+Meiji Shrine|meiji jingu
+Tokyo Disneyland|tokyo disney|tokyo disneysea
+Arashiyama Bamboo Grove|bamboo forest|arashiyama|sagano bamboo forest
+Nijō Castle
+Nara Park|nara deer park
+Osaka Castle
+Dōtonbori|glico sign|glico man
+Universal Studios Japan
+Nikkō Tōshō-gū|nikko toshogu|toshogu shrine
+Jigokudani Monkey Park|snow monkey park|jigokudani
+Ghibli Museum
+Korean Demilitarized Zone|dmz|korean dmz|panmunjom|joint security area
+Bukchon Hanok Village|bukchon
+Seongsan Ilchulbong|sunrise peak|jeju island|hallasan
+Gwanghwamun|gwanghwamun gate
+Mansu Hill Grand Monument|mansudae grand monument
+Gobi Desert|gobi
+Erdene Zuu Monastery|erdene zuu
+# ---- Southeast Asia
+Ta Prohm|tomb raider temple
+Merlion|merlion park|merlion statue
+Sentosa|sentosa island
+Raffles Hotel|raffles
+Jewel Changi Airport|jewel changi|rain vortex|changi airport
+Universal Studios Singapore
+Wat Arun|temple of dawn
+Wat Pho|reclining buddha|temple of the reclining buddha
+Wat Phra Kaew|temple of the emerald buddha|emerald buddha
+Damnoen Saduak Floating Market|floating market|damnoen saduak
+Phi Phi Islands|maya bay|koh phi phi|phi phi
+James Bond Island|khao phing kan|ko tapu
+Big Buddha Phuket|phuket big buddha
+Wat Rong Khun|white temple
+Wat Phra That Doi Suthep|doi suthep
+Bridge over the River Kwai|bridge on the river kwai|river kwai bridge|death railway
+Hoàn Kiếm Lake|sword lake
+Củ Chi tunnels
+Golden Bridge|golden bridge da nang|ba na hills|hands bridge|cau vang
+Japanese Covered Bridge|hoi an japanese bridge|hoi an|chua cau
+Mekong Delta
+Notre-Dame Cathedral Basilica of Saigon|saigon notre dame|notre dame saigon
+Independence Palace|reunification palace
+Mount Bromo|bromo
+Tanah Lot|tanah lot temple
+Uluwatu Temple|uluwatu|pura luhur uluwatu
+Tegallalang Rice Terraces|tegalalang|bali rice terraces|tegallalang
+Sacred Monkey Forest|ubud monkey forest|monkey forest
+Lake Toba
+Raja Ampat
+Banaue Rice Terraces|banaue|ifugao rice terraces|rice terraces of the philippine cordilleras
+Chocolate Hills
+Taal Volcano|taal
+Rizal Park|luneta|luneta park|rizal monument
+Intramuros|fort santiago
+Boracay|white beach boracay|boracay white beach
+Kyaiktiyo Pagoda|golden rock
+Inle Lake
+U Bein Bridge
+Pha That Luang|that luang
+Royal Palace of Cambodia|royal palace phnom penh|silver pagoda
+Choeung Ek|killing fields
+Tonlé Sap
+# ---- Central Asia and the Caucasus
+Darvaza gas crater|door to hell|gates of hell|darvaza crater
+Heydar Aliyev Center|heydar aliyev centre
+Gergeti Trinity Church|gergeti|kazbegi church
+Narikala|narikala fortress
+Khor Virap
+Tatev Monastery|tatev|wings of tatev
+# ---- Australia, New Zealand, the Pacific, the poles
+Bondi Beach|bondi
+Twelve Apostles|12 apostles
+Great Ocean Road
+Three Sisters|blue mountains
+Kata Tjuta|the olgas
+Daintree Rainforest|daintree
+Whitehaven Beach|whitsundays|whitsunday islands
+K'gari|fraser island
+Kangaroo Island
+Rottnest Island|rottnest
+The Pinnacles|pinnacles desert
+Wave Rock
+Bungle Bungle Range|bungle bungles|purnululu
+Watarrka National Park|watarrka|kings canyon australia
+Cradle Mountain
+Port Arthur|port arthur historic site
+Melbourne Cricket Ground|mcg
+Federation Square|fed square
+Flinders Street Station
+Royal Exhibition Building
+Parliament House, Canberra|australian parliament house
+Australian War Memorial
+Big Banana
+Sydney Tower|sydney tower eye|centrepoint tower
+Luna Park|luna park sydney
+Taronga Zoo
+Kati Thanda–Lake Eyre|lake eyre
+Horizontal Falls
+Milford Sound|piopiotahi|mitre peak
+Hobbiton|hobbiton movie set|the shire
+Aoraki / Mount Cook|mount cook|aoraki|mt cook
+Pōhutu Geyser|te puia|rotorua
+Waitomo Caves|waitomo glowworm caves|glowworm caves
+Franz Josef Glacier|franz josef
+Lake Tekapo|church of the good shepherd
+Bay of Islands
+Waitangi Treaty Grounds|waitangi
+Te Papa|te papa tongarewa|museum of new zealand
+The Beehive|new zealand parliament
+Mount Taranaki|taranaki|mount egmont
+Ninety Mile Beach|90 mile beach
+Moeraki Boulders
+Cathedral Cove
+Mount Otemanu|bora bora
+Bikini Atoll
+Mount Yasur|yasur
+Shark Bay
+# ======== one answer where the list had two: the data's copy is dropped below and its names are given to the
+# ======== hand-written answer, so both spellings score the same
+yellowstone|yellowstone national park|yellowstone park|yellow stone park
+alcatraz|alcatraz island
+grand canyon|grand canyon national park
+notre dame|notre dame de paris|notre dame cathedral|notre dame of paris
+pyramids of giza|great pyramid of giza|giza pyramid complex|giza pyramids|pyramid of khufu|pyramid of cheops|great pyramids
+10 downing street|downing street
+one world trade center|freedom tower
 golden gate bridge|golden gate
-Ellis Island
+iguazu falls|iguazu national park|iguacu national park|iguazu
+kilimanjaro|kilimanjaro national park
+uluru|uluru kata tjuta national park
+lalibela|rock hewn churches lalibela|rock hewn churches of lalibela
+louvre|louvre palace|palais du louvre
+angkor wat|angkor
+# ======== more spellings for answers the list already has
+willis tower|sears tower
+ryman auditorium|grand ole opry|opry
+rockefeller center|radio city music hall
+strat|stratosphere tower
+empire state building|empire state
+statue of liberty|lady liberty|liberty island|liberty statue
+mount rushmore|mount rushmore national memorial
+hollywood sign|hollywood
+gateway arch|st louis gateway arch|saint louis arch
+hoover dam|boulder dam
+las vegas strip|the strip|vegas strip|las vegas
+united states capitol|capitol hill
+one world trade center|1 wtc
+national september 11 memorial and museum|ground zero
+rockefeller center|rockefeller plaza|top of the rock|rockefeller
+chrysler building|chrysler
+flatiron building|flatiron
+alcatraz|alcatraz prison|the rock
+san francisco oakland bay bridge|oakland bay bridge
+arlington national cemetery|arlington cemetery|arlington
+vietnam veterans memorial|vietnam memorial|vietnam wall|vietnam war memorial
+denali|mckinley
+zion national park|zion canyon
+bryce canyon national park|bryce
+grand teton national park|tetons
+great smoky mountains national park|smoky mountains|smokies
+biltmore estate|biltmore|biltmore house
+space needle|seattle space needle
+niagara falls|horseshoe falls|niagara
+white house|1600 pennsylvania avenue
+cape canaveral space force station|cape canaveral
+colonial williamsburg|williamsburg
+faneuil hall|quincy market
+bunker hill monument|bunker hill
+temple square|salt lake temple
+indianapolis motor speedway|indy 500 track
+st patricks cathedral|saint patricks cathedral
+cape hatteras lighthouse|cape hatteras
+united states supreme court building|supreme court|us supreme court
+national archives building|national archives
+palace of westminster|uk parliament
+royal observatory|greenwich meridian|prime meridian
+tower of london|london tower|crown jewels
+st pauls cathedral|saint pauls cathedral
+globe theatre|shakespeare's globe
+big ben|big ben clock tower
+buckingham palace|buckingham
+10 downing street|no 10
+abbey road|abbey road crossing|abbey road studios|abbey road zebra crossing
+london eye|millennium wheel
+eiffel tower|la tour eiffel|tour eiffel|eiffel
+arc de triomphe|arch of triumph paris
+louvre|le louvre
+notre dame|notre dame paris
+sacre c ur|sacre coeur|sacre coeur basilica
+versailles|hall of mirrors
+cite de carcassonne|carcassonne
+chateau de chenonceau|chenonceau
+musee dorsay|orsay
+palais garnier|paris opera|paris opera house
+pont saint benezet|pont d'avignon
+colosseum|colosseo
+pantheon|pantheon paris|paris pantheon
+vatican|vatican city|vatican museums
+roman forum|forum romanum
+grand canal|venice canals|canals of venice|venice grand canal
+rialto bridge|rialto
+st marks basilica|san marco
+florence cathedral|florence duomo|brunelleschi's dome
+milan cathedral|milan duomo
+amalfi coast|amalfi|positano
+valle dei templi|valley of the temples
+santa maria delle grazie|the last supper
+sagrada familia|sagrada
+park guell|parc guell
+museo del prado|prado
+royal palace of madrid|palacio real
+mosque cathedral of cordoba|mezquita|mezquita de cordoba|cordoba mosque|great mosque of cordoba
+alcazar of seville|real alcazar|alcazar
+aqueduct of segovia|segovia aqueduct
+santiago de compostela cathedral|santiago de compostela
+belem tower|torre de belem|tower of belem
+pena palace|sintra|palacio da pena
+neuschwanstein|schloss neuschwanstein
+reichstag building|bundestag
+fernsehturm berlin|berlin tv tower|berlin television tower|fernsehturm
+museum island|museumsinsel
+cologne cathedral|kolner dom|cologne dom
+anne frank house|anne frank huis|anne frank museum|anne franks house
+grand place|grote markt
+jet deau|geneva water fountain|geneva fountain
+lake geneva|lac leman
+schonbrunn palace|schoenbrunn palace
+wiener riesenrad|prater|vienna ferris wheel
+vienna state opera|vienna opera
+hohensalzburg fortress|salzburg fortress|salzburg castle
+little mermaid|little mermaid statue|den lille havfrue
+kronborg|elsinore castle|hamlets castle
+resund bridge|oresundsbron
+charles bridge|karluv most
+wieliczka salt mine|wieliczka
+hungarian parliament building|hungarian parliament|budapest parliament
+szechenyi chain bridge|chain bridge
+bran castle|draculas castle|dracula castle
+palace of the parliament|romanian parliament|peoples palace
+lake bled|bled
+stari most|old bridge mostar
+knossos|palace of knossos
+saint basils cathedral|st basils|saint basils
+lenins mausoleum|lenins tomb|lenin mausoleum
+peterhof palace|peterhof
+church of the savior on blood|savior on the spilled blood
+kyiv pechersk lavra|pechersk lavra
+topkap palace|topkapi palace
+chateau frontenac|frontenac
+teotihuacan|pyramids of teotihuacan
+great blue hole|blue hole|belize blue hole
+christ the redeemer|cristo redentor|christ the redeemer statue rio|jesus statue|corcovado
+sugarloaf mountain|sugar loaf|sugarloaf
+iguazu falls|foz do iguacu
+salar de uyuni|uyuni salt flats|uyuni|bolivian salt flats
+nazca lines|nazca
+galapagos|galapagos islands
+easter island|rapa nui
+obelisco de buenos aires|obelisco|buenos aires obelisk
+pyramids of giza|egyptian pyramids|giza|pyramids of egypt
+karnak|karnak temple
+luxor temple|luxor
+ngorongoro conservation area|ngorongoro crater|ngorongoro
+okavango delta|okavango
+lalibela|rock churches of lalibela|church of saint george lalibela
+great mosque of djenne|djenne mosque
+great zimbabwe|great zimbabwe ruins
+kutubiyya mosque|koutoubia
+obelisk of axum|axum obelisk|aksum
+masjid al haram|kaaba|kaba|mecca|grand mosque of mecca
+petra|the treasury|al khazneh|petra treasury
+church of the holy sepulchre|holy sepulchre
+burj khalifa|burj dubai
+sheikh zayed grand mosque|grand mosque abu dhabi
+babylon|ruins of babylon
+taj mahal|taj
+golden temple|harmandir sahib|golden temple amritsar
+hawa mahal|palace of winds
+swaminarayan akshardham|akshardham temple
+ajanta caves|ajanta
+ellora caves|ellora
+konark sun temple|konark
+paro taktsang|tiger's nest monastery
+buddhas of bamiyan|bamiyan buddhas
+terracotta army|terracotta soldiers
+tiananmen square|tiananmen|tienanmen square
+oriental pearl tower|oriental pearl|pearl tower
+leshan giant buddha|leshan buddha
+tokyo skytree|skytree
+tokyo imperial palace|imperial palace tokyo
+fushimi inari taisha|fushimi inari|fushimi inari shrine|torii gates
+kinkaku ji|golden pavilion|temple of the golden pavilion
+todai ji|great buddha of nara
+hiroshima peace memorial|atomic bomb dome|a bomb dome
+itsukushima shrine|floating torii gate|miyajima|itsukushima
+kotoku in|great buddha of kamakura|kamakura buddha|kamakura daibutsu
+equestrian statue of genghis khan|genghis khan statue
+petronas towers|petronas|twin towers kuala lumpur
+kuala lumpur tower|kl tower
+gardens by the bay|supertree grove|supertrees
+ayutthaya historical park|ayutthaya
+hang son oong|son doong|hang son doong
+puerto princesa subterranean river national park|puerto princesa underground river|underground river
+shwedagon pagoda|shwedagon
+bagan|temples of bagan
+registan|registan square
+sydney harbour bridge|harbour bridge|the coathanger
+great barrier reef|barrier reef
+sky tower|auckland sky tower
+tongariro national park|tongariro|mount ngauruhoe|mount doom
+q1 tower|q1
+northern lights|aurora borealis
 
 [drop]
+# The data's second copy of an answer the list already has by hand (its names are re-added above).
 yellowstone national park
-golden gate vladimir|golden gate
+alcatraz island
+grand canyon national park
+notre dame de paris
+great pyramid of giza
+giza pyramid complex
+downing street
+iguazu national park
+iguacu national park
+kilimanjaro national park
+uluru kata tjuta national park
+rock hewn churches lalibela
+louvre palace
+angkor
+# "Freedom Tower" in the data is an old newspaper building in Miami, and "Golden Gate" a city gate in Vladimir,
+# Russia: players who type those mean One World Trade Center and the bridge.
+freedom tower
+golden gate
+# Not landmarks: a legend, towns and regions, rivers, a parliament, a kind of tomb, a biome, a hoax.
 camelot
+konigsberg
+aktobe
+asyut
+suwayda
+aysen region
+as salt
+serdobsk
+dubovka
+veliky ustyug
+le gua
+poggiomarino
+pankisi
+churchill river
+omo river
+legislative yuan
+turbe
+central stadium
+cerrado
+bosnian pyramid claims
+# Spellings that are a bare common word.
+memphis|man
+arches national park|arch
 
 [show]
-golden gate vladimir|Golden Gate of Vladimir
+national monument|National Monument (Monas)
+old town|Old Town of Lviv

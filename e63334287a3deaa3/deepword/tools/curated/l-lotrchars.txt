@@ -1,0 +1,357 @@
+list: lotrchars
+# Curated answers for the list "lotrchars" (bank file l-lotrchars.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   566 | Name a character from The Lord of the Rings or The Hobbit
+# The data is strong on kings from the appendices and hobbit family trees but had gaps in the stories themselves:
+# the trolls, the horses, Lake-town, most named orcs, and everyone invented for the films and the two screen
+# spin-offs (The War of the Rohirrim, 2024, and The Rings of Power, three seasons by November 2026).
+# Then: node tools/curate.js check lotrchars
+
+[said]
+# Most said first: the ring-bearer, the wizard and the creature, then the rest of the Fellowship and the villains.
+frodo
+gandalf
+gollum
+--- 3
+aragorn
+legolas
+bilbo
+samwise gamgee
+sauron
+gimli
+smaug
+--- 10
+pippin
+merry
+boromir
+saruman
+galadriel
+arwen
+elrond
+thorin
+eowyn
+faramir
+theoden
+treebeard
+the balrog
+shelob
+the witch-king
+nazgul
+kili
+fili
+tauriel
+radagast
+--- 30
+# Past here an answer scores 70: names a viewer knows but few say first.
+eomer
+denethor
+isildur
+grima wormtongue
+thranduil
+bard
+balin
+bombur
+dwalin
+bofur
+gloin
+oin
+bifur
+dori
+nori
+ori
+azog
+beorn
+bolg
+celeborn
+haldir
+shadowfax
+rosie cotton
+the great goblin
+lurtz
+the necromancer
+king of the dead
+elendil
+gwaihir
+great eagle
+gothmog
+farmer maggot
+dain ironfoot
+deagol
+thrain
+celebrimbor
+the three trolls
+ugluk
+gamling
+hama
+
+[lure]
+# The names people reach for to look clever: the man the films left out, the elf-lord Arwen replaced, the pony,
+# the first Dark Lord and so on.
+tom bombadil
+glorfindel
+bill the pony
+morgoth
+goldberry
+the mouth of sauron
+gil-galad
+quickbeam
+
+[gem]
+# Deep but gettable: the forgetful innkeeper at Bree, the tree that swallows hobbits, the chief of the Wild Men,
+# the prince of Dol Amroth, the relative after Bilbo's spoons, the old raven of the Lonely Mountain, the hobbit who
+# stayed behind at Crickhollow and the guard who befriends Pippin.
+barliman butterbur
+old man willow
+ghan-buri-ghan
+imrahil
+lobelia sackville-baggins
+roac
+fatty bolger
+beregond
+
+[deep]
+
+[add]
+# ---- spellings and short names for answers the list has
+frodo|mr frodo|frodo of the shire|froto|frodo bagins|ring bearer|the ring bearer
+gandalf|gandalph|gandolf the grey|gandalf the gray|gandolph|the grey wizard|the white wizard|gandalf stormcrow|stormcrow|the stranger
+gollum|golum|gollem|gollum smeagol|smeagol gollum|smegol|smeagle|smeagal
+aragorn|aragon|arragorn|aragorn son of arathorn|king aragorn|king elessar|longshanks|estel|the dunadan
+legolas|legalos|legolis|leggolas|prince legolas
+bilbo|mr baggins|bilbo bagins|bilbo the hobbit
+samwise gamgee|samwise the brave|sam wise|sam gamgie|samwise gamgie|master samwise
+sauron|the eye of sauron|eye of sauron|the dark lord|dark lord sauron|sauran|the great eye|halbrand|the lidless eye|the eye
+gimli|gimli son of gloin|gimly
+smaug|smaug the terrible|smaug the golden|smaug the magnificent|smog|smaug the dragon|the dragon
+pippin|pipin|peregrin|pip
+merry|mery|merry the hobbit
+boromir|borimir|boromere
+saruman|sarumon|sauroman|sharkey
+galadriel|lady galadriel|galadrial|lady of lorien|lady of light|the lady of the wood
+arwen|arwin|lady arwen
+elrond|lord elrond|elrond half elven|elrond halfelven|elrond of rivendell
+thorin|king under the mountain|the king under the mountain|thorin oakenshield son of thrain
+eowyn|eowin|dernhelm|lady eowyn|white lady of rohan
+faramir|farimir|captain faramir
+theoden|king of rohan|theoden king
+treebeard|tree beard
+the balrog|balrog|durins bane|balrog of moria|balrog of morgoth
+shelob|shelob the spider|sheelob
+the witch-king|witch king|the witch king of angmar|witchking|king of angmar
+nazgul|the nine|the black riders|black rider|the nine riders|ring wraiths|the ringwraiths
+kili|keeli
+fili|feeli
+tauriel|tauriel the elf
+radagast|radagast the wizard|radaghast
+eomer|eomer of rohan
+denethor|steward of gondor|denethor steward of gondor|lord denethor
+isildur|isildor|isuldur
+grima wormtongue|worm tongue|grima worm tongue
+thranduil|elvenking|the elvenking|king thranduil|king of the woodland realm|the elven king
+bard|bard of laketown|bard the dragon slayer
+azog|azog the defiler|the pale orc|pale orc
+beorn|beorn the bear|beorn the skin changer
+the great goblin|great goblin of the misty mountains
+the necromancer|necromancer of dol guldur
+king of the dead|the king of the dead|army of the dead|the army of the dead|dead men of dunharrow|the oathbreakers
+gwaihir|gwaihir the windlord|windlord
+great eagle|eagles|the eagles|great eagles|the great eagles|king of the eagles
+shadowfax|shadow fax
+bill the pony|bill
+rosie cotton|rosie
+farmer maggot|maggot
+barliman butterbur|barliman|butterbur
+fatty bolger|fredegar|fatty
+tom bombadil|bombadil|tom bombadill|old tom bombadil|iarwain ben adar
+glorfindel|glorfindal
+the mouth of sauron|mouth of sauron the messenger
+gil-galad|gil galad the elven king|ereinion gil galad
+quickbeam|bregalad|quick beam
+morgoth|morgoth bauglir|the first dark lord
+goldberry|river daughter|the river daughters daughter
+haldir|haldir of lorien
+celeborn|lord celeborn
+dain ii ironfoot|dain|dain ironfoot|king dain|dain of the iron hills
+thrain ii|thrain|thrain son of thror
+thror|king thror
+deagol|deagal
+lobelia bracegirdle|lobelia sackville-baggins|lobelia|lobelia sackville baggins
+otto sackville-baggins|otho sackville-baggins|otho
+lotho sackville-baggins|lotho|pimple
+hamfast gamgee|gaffer gamgee|the gaffer|gaffer|ham gamgee|old gaffer|hamfast
+gerontius took|old took|the old took
+bandobras took|bullroarer took
+gildor inglorion|gildor
+rumil of lorien|rumil
+elanor gardner|elanor|elanor gamgee
+forlong the fat|forlong
+imrahil|prince imrahil|prince of dol amroth|imrahil of dol amroth
+watcher in the water|the watcher
+master of lake-town|the master|master of the town
+tolman cotton|farmer cotton|tom cotton
+primula brandybuck|primula
+drogo baggins|drogo
+belladonna took|belladonna|belladonna baggins
+ghan-buri-ghan|ghan buri ghan chief of the woses|ghan
+leaflock|finglas
+skinbark|fladrif
+halbarad|halbarad dunadan
+beregond|beregond of the guard
+helm hammerhand|king helm
+grishnakh|grishnak
+old man willow|willow man
+roac|roac the raven|roac son of carc
+scatha the worm|scatha the dragon
+bill ferny|ferny
+elladan|elladan and elrohir|sons of elrond
+luthien|luthien of doriath
+earendil and elwing|earendil the mariner
+tar-miriel|queen miriel|queen regent miriel
+ar-pharazon|chancellor pharazon
+figwit|frodo is great who is that
+cirdan|cirdan the shipwright
+# ---- The Hobbit: book and films
+The Three Trolls|tom bert and william|bert tom and william|trolls|stone trolls|the trolls|the stone trolls|the troll brothers
+William the Troll|william|bill huggins|william huggins
+Bert the Troll|bert
+Tom the Troll
+Alfrid Lickspittle|alfrid
+Bain|bain son of bard
+Sigrid
+Tilda
+Braga
+Percy
+The Thrush|thrush|old thrush|the old thrush
+Bladorthin|king bladorthin
+Durin the Deathless|durin|durin i|father durin
+Sebastian the Hedgehog|sebastian
+Yazneg
+Fimbul
+Narzug
+Grinnah
+Goblin Scribe|the goblin scribe
+Mirkwood Spiders|the spiders|spiders of mirkwood|giant spiders
+The Blue Wizards|blue wizards|alatar|pallando|alatar and pallando|the two blue wizards
+# ---- The Lord of the Rings: book and films
+Celebrimbor|celebrimbor of eregion|lord celebrimbor
+Celebrian
+Asfaloth
+Hasufel
+Arod
+Roheryn
+Windfola
+Firefoot
+Stybba
+Lightfoot
+Snaga
+Mauhur
+Lugdush
+Radbug
+Lagduf
+Ufthak
+Orophin
+Erkenbrand
+Eothain
+Freda
+Bergil
+Ioreth
+Anborn
+Hirgon
+Irolas
+Ted Sandyman|sandyman|the miller
+Old Noakes
+Daddy Twofoot
+Folco Boffin|folco
+Nob
+Bob
+Harry Goatleaf|goatleaf
+Squint-Eyed Southerner|the southerner|squint eyed southerner
+Barrow-wight|barrow wights|the barrow wight
+Fell Beast|fell beasts|winged beast|winged steed|nazgul steed
+Beechbone
+The Ents|ents|ent
+Hurin of the Keys|hurin the tall
+Robin Smallburrow
+Hob Hayward
+Jolly Cotton|wilcome cotton
+Nibs Cotton|carl cotton
+Nick Cotton|bowman cotton
+Lily Cotton
+Holman Greenhand|old holman
+Halfred Gamgee
+Daisy Gamgee
+May Gamgee
+Merry Gardner
+Pippin Gardner
+Hamfast Gardner
+Daisy Gardner
+Primrose Gardner
+Bilbo Gardner
+Ruby Gardner
+Robin Gardner
+Tolman Gardner
+Angbor|angbor the fearless
+Duinhir
+Dervorin
+Golasgil
+Hirluin|hirluin the fair
+Targon
+Gleowine
+Ceorl
+Guthlaf
+Deorwine
+Widfara
+Eomund
+Garulf
+Ohtar
+Malbeth the Seer|malbeth
+Queen Beruthiel|beruthiel
+Nimrodel
+Marcho and Blanco|marcho|blanco
+Grip, Fang and Wolf|grip fang and wolf|farmer maggots dogs|grip
+Elbereth|varda|elbereth gilthoniel
+Ungoliant
+Finrod|finrod felagund|felagund
+Fingolfin
+Ancalagon|ancalagon the black
+Thorondor
+Orome
+Smeagol's Grandmother|gollums grandmother
+# ---- The War of the Rohirrim (2024 film)
+Hera|hera of rohan|princess hera
+Olwyn
+Lief
+General Targg|targg
+Lord Thorne|thorne
+# ---- The Rings of Power (series)
+Adar|lord father
+Arondir
+Bronwyn
+Theo|theo the boy
+Nori Brandyfoot|elanor brandyfoot|elanor nori brandyfoot
+Poppy Proudfellow|poppy
+Sadoc Burrows
+Largo Brandyfoot
+Marigold Brandyfoot
+Disa|princess disa
+Durin IV|prince durin|prince durin iv
+Durin III|king durin|king durin iii
+Earien
+Kemen
+Estrid
+Mirdania
+The Dark Wizard|dark wizard
+Glug
+Waldreg
+Ontamo
+
+[drop]
+# The Two Trees of Valinor are trees, not characters.
+laurelin
+telperion
+
+[show]
+dain ii ironfoot|Dáin Ironfoot
+lobelia bracegirdle|Lobelia Sackville-Baggins
+otto sackville-baggins|Otho Sackville-Baggins
+hamfast gamgee|Gaffer Gamgee

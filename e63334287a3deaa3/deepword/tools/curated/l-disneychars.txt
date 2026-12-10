@@ -1,0 +1,910 @@
+list: disneychars
+# Curated answers for the list "disneychars" (bank file l-disneychars.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   551 | Name a Disney character
+#   552 | Name a Disney character whose name starts with M   (filter ^m)
+#   553 | Name a Disney character with a five-letter name   (filter ^.{5}$)
+#   554 | Name a talking animal from a Disney film   (a hand-written list of names)
+# The list takes Disney in the wide sense a class does: the animated films, Mickey's gang, Pixar, the live-action
+# films, the Disney Channel and the parks. Marvel, Star Wars and the Muppets are left out on purpose.
+# Films checked up to December 2026: Zootopia 2, Hoppers, Toy Story 5 and Hexed are in.
+# Then: node tools/curate.js check disneychars
+
+[said]
+# What a class says first: Mickey and the princess of the day, then the rest of the gang and the big film leads.
+# Past the 30th line everything scores 70: the characters most people know but few say first.
+mickey mouse
+elsa
+minnie mouse
+--- 3
+donald duck
+goofy
+simba
+stitch
+cinderella
+ariel
+moana
+--- 10
+olaf
+anna
+belle
+snow white
+rapunzel
+aladdin
+jasmine
+mulan
+pluto
+winnie the pooh
+tinker bell
+peter pan
+genie
+maui
+woody
+buzz lightyear
+daisy duck
+mufasa
+tiana
+beast
+--- 30
+aurora
+pocahontas
+scar
+nala
+timon
+pumbaa
+lilo
+bambi
+dumbo
+pinocchio
+tarzan
+hercules
+alice
+maleficent
+ursula
+captain hook
+jafar
+cruella de vil
+gaston
+flynn rider
+sebastian
+flounder
+mushu
+baymax
+judy hopps
+nick wilde
+mirabel
+bruno
+merida
+raya
+nemo
+dory
+lightning mcqueen
+tigger
+piglet
+eeyore
+baloo
+mowgli
+wreck-it ralph
+vanellope
+kristoff
+sven
+hades
+dopey
+grumpy
+chip
+dale
+thumper
+cheshire cat
+mad hatter
+queen of hearts
+jiminy cricket
+rafiki
+zazu
+evil queen
+pascal
+hei hei
+mike wazowski
+sulley
+mr incredible
+wall-e
+jack skellington
+mary poppins
+perry the platypus
+phineas
+ferb
+jack sparrow
+scrooge mcduck
+huey
+dewey
+louie
+lumiere
+cogsworth
+mrs potts
+abu
+iago
+fairy godmother
+prince charming
+prince eric
+king triton
+kuzco
+megara
+hiro
+li shang
+isabela
+luisa
+lady
+tramp
+robin hood
+bagheera
+shere khan
+king louie
+kaa
+quasimodo
+esmeralda
+mother gothel
+maximus
+sisu
+pua
+te fiti
+hans
+christopher robin
+white rabbit
+geppetto
+wendy
+smee
+sleepy
+happy
+sneezy
+bashful
+doc
+pongo
+perdita
+marie
+john smith
+meeko
+naveen
+dr facilier
+jane
+philoctetes
+pegasus
+tamatoa
+flash
+yzma
+remy
+joy
+sadness
+anger
+disgust
+fear
+anxiety
+jessie
+rex
+mr potato head
+mater
+dash
+violet
+elastigirl
+edna mode
+frozone
+jack-jack
+boo
+marlin
+crush
+forky
+bo peep
+slinky dog
+hamm
+russell
+dug
+carl fredricksen
+eve
+miguel
+bing bong
+luca
+hannah montana
+kim possible
+dipper pines
+mabel pines
+dr doofenshmirtz
+candace flynn
+roger rabbit
+sally
+zero
+oogie boogie
+nani
+jumba
+pleakley
+angel
+chicken little
+bolt
+gus
+jaq
+lady tremaine
+lefou
+shenzi
+sarabi
+kiara
+kovu
+rabbit
+owl
+kanga
+roo
+zeus
+magic carpet
+duchess
+little john
+abuela
+dolores
+camilo
+antonio
+clawhauser
+chief bogo
+fix-it felix
+tweedledee
+tweedledum
+merlin
+frollo
+mabel
+
+[lure]
+# The "nobody else will think of this" picks that plenty of people think of.
+oswald the lucky rabbit
+max goof
+pete
+kronk
+powerline
+launchpad mcquack
+clarabelle cow
+chernabog
+
+[gem]
+# The parrot and the professor from Donald's side of the family, the princess of The Black Cauldron, Pinocchio's
+# bad-influence friend, the dragonfly with the outboard-motor buzz, the sorcerer whose hat Mickey borrows, the bear
+# who torments the park ranger, and the pink shape-shifter from Treasure Planet.
+jose carioca
+ludwig von drake
+eilonwy
+lampwick
+evinrude
+yen sid
+humphrey the bear
+morph
+
+[deep]
+# Nothing to write: every hand-written answer of weight 3 or more is famous enough to stay on the said list.
+
+[add]
+# ---- more spellings and short names for answers the list already has
+mickey mouse|mickey|micky mouse|mickie mouse|sorcerer mickey|steamboat willie
+minnie mouse|minnie|mini mouse|minny mouse
+donald duck|donald|donal duck
+goofy|goofey|goofie
+pluto|pluto the dog
+daisy duck|daisy|daisey duck
+winnie the pooh|pooh|pooh bear|winnie the poo|winnie pooh|whinnie the pooh
+tinker bell|tinkerbell|tink|tinkerbelle|tinker belle
+cinderella|ella|cinderela|cinderrella
+snow white|snowwhite|princess snow white
+rapunzel|repunzel|rapunzle
+ariel|princess ariel|arial|the little mermaid|little mermaid
+belle|bell|princess belle
+aladdin|prince ali|prince ali ababwa|ali ababwa|aladin|street rat
+jasmine|jasmin|princess jasmin
+pocahontas|pocahantas|pochahontas
+merida|princess merida
+moana|princess moana
+raya|princess raya
+elsa|queen elsa|elsa the snow queen|the snow queen
+olaf|olaf the snowman
+simba|simbah|king simba
+mufasa|mufassa|king mufasa
+scar|taka
+timon|timone
+stitch|stich|experiment 626|626
+maleficent|malificent|maleficient
+ursula|ursula the sea witch|sea witch
+cruella de vil|cruella|cruella deville|cruella devil|cruela de vil|estella
+captain hook|hook|captain james hook|capt hook
+jafar|jaffar
+gaston|gastone
+hades|lord hades
+flynn rider|flynn|eugene|eugene fitzherbert|flynn ryder|flin rider
+maui|demigod maui
+hei hei|heihei|hey hey
+mushu|mooshu
+baymax|bay max
+wreck-it ralph|ralph|wreck it ralph|wreckit ralph
+vanellope|vanellope von schweetz|vanelope|vanellopy
+judy hopps|judy|officer hopps|judy hops
+nick wilde|nick|nick wild
+mirabel|mirabel madrigal|mirabelle|maribel
+isabela|isabela madrigal|isabella madrigal
+luisa|luisa madrigal|louisa madrigal
+abuela|abuela alma|alma madrigal
+dolores|dolores madrigal
+camilo|camilo madrigal
+antonio|antonio madrigal
+pepa|pepa madrigal
+julieta|julieta madrigal
+kristoff|kristof|christoff
+jiminy cricket|jiminy|jimminy cricket|jiminey cricket
+pinocchio|pinnochio|pinochio|pinoccio
+geppetto|gepetto|gepeto
+cheshire cat|chesire cat|the cheshire cat
+mad hatter|the mad hatter|hatter
+caterpillar|absolem|the caterpillar
+winnie the pooh|christopher robins bear
+christopher robin|christopher robbin
+eeyore|eyore|eeyor
+tigger|tiger from winnie the pooh
+scrooge mcduck|uncle scrooge|scrooge|scrooge mc duck
+huey|huey duck|hubert duck
+dewey|dewey duck|dewford duck|deuteronomy duck
+louie|louie duck|louis duck|llewelyn duck
+oswald the lucky rabbit|oswald|oswald the rabbit|oswald rabbit
+max goof|max|maximilian goof
+pete|peg leg pete|pegleg pete
+clarabelle cow|clarabelle|clarabell cow
+horace horsecollar|horace horse collar
+ludwig von drake|professor ludwig von drake|ludwig
+darkwing duck|drake mallard|darkwing
+magica de spell|magica|magica despell
+gyro gearloose|gyro
+gladstone gander|gladstone
+flintheart glomgold|glomgold
+webby vanderquack|webby|webbigail
+fenton crackshell|gizmoduck|gizmo duck
+della duck|della
+gadget hackwrench|gadget
+monterey jack|monterey
+jose carioca|ze carioca|jose
+panchito pistoles|panchito
+aracuan bird|aracuan
+dr facilier|facilier|shadow man|doctor facilier|the shadow man
+li shang|shang|captain li shang|general shang
+grandmother willow|grandma willow
+tick-tock the crocodile|tick tock|tick tock croc|the crocodile|crocodile
+tiger lily|princess tiger lily
+cri-kee|crikee|cricket from mulan
+magic carpet|carpet|flying carpet
+lady tremaine|wicked stepmother|evil stepmother|stepmother
+jaq|jaq jaq|jaques
+mrs potts|mrs pots|miss potts
+lumiere|lumiere the candlestick
+lefou|le fou
+king triton|triton|king tritan
+prince eric|eric|prince erik
+chief tui|tui
+gramma tala|tala|grandma tala
+te ka|teka
+te fiti|tefiti
+dr doofenshmirtz|doof|doofenshmirtz|doctor doofenshmirtz|heinz doofenshmirtz|dr heinz doofenshmirtz
+phineas|phineas flynn
+ferb|ferb fletcher
+candace flynn|candace
+isabella garcia-shapiro|isabella
+buford van stomm|buford
+mabel pines|mabel from gravity falls
+grunkle stan|stan pines|stanley pines|stan
+stanford pines|ford pines|grunkle ford|ford
+soos ramirez|soos
+wendy corduroy|wendy from gravity falls
+bill cipher|bill
+old man mcgucket|mcgucket
+anne boonchuy|anne
+star butterfly|princess star
+kim possible|kimberly ann possible|kim
+ron stoppable|ron
+dr drakken|drakken|doctor drakken
+hannah montana|miley stewart|miley
+lizzie mcguire|lizzy mcguire
+jack skellington|jack|pumpkin king|the pumpkin king|jack skeleton
+oogie boogie|oogie
+mary poppins|marry poppins
+roger rabbit|rodger rabbit
+jessica rabbit|jessica
+tadashi hamada|tadashi
+go go tomago|gogo|gogo tomago|go go
+robert callaghan|yokai|professor callaghan|callaghan
+duke of weselton|duke of weaseltown|weselton
+grand pabbie|pabbie|troll king
+stabbington brother|stabbington brothers
+king candy|turbo
+sergeant calhoun|calhoun|sgt calhoun
+leodore lionheart|mayor lionheart|lionheart
+mr big|mister big
+bellwether|dawn bellwether|mayor bellwether|assistant mayor bellwether
+gary desnake|gary the snake|gary de snake
+pawbert lynxley|pawbert
+yzma|izma
+kuzco|emperor kuzco|kusco
+kronk|kronk pepikrankenitz|cronk
+jim hawkins|jim
+john silver|long john silver|silver
+captain amelia|amelia
+doctor doppler|dr doppler|doppler
+b.e.n.|ben the robot
+madam mim|mad madam mim|madame mim
+wart|arthur pendragon
+thomas omalley|omalley|thomas o malley|abraham de lacy giuseppe casey thomas omalley
+wilbur robinson|wilbur from meet the robinsons
+cobra bubbles|agent bubbles
+mertle edmonds|mertle|myrtle
+experiment 625/reuben|reuben|experiment 625
+buddy pine|syndrome|incrediboy
+emperor zurg|zurg|evil emperor zurg
+tow mater|mater|tow mater the tow truck
+mr. potato head|potato head|mr potatohead
+slinky dog|slinky|slink
+lotso|lots o huggin bear|lotso bear
+andy davis|andy
+bonnie|bonnie anderson
+stinky pete|the prospector|prospector
+dug muntz|dug|dug the dog
+carl fredricksen|carl|mr fredricksen
+charles muntz|muntz
+colette tatou|colette
+auguste gusteau|gusteau|chef gusteau
+randall boggs|randall
+henry j. waternoose|waternoose|mr waternoose
+celia mae|celia
+strip "the king" weathers|the king
+doc hudson|doc hudson hornet|hudson hornet
+cruz ramirez|cruz
+jackson storm|storm
+meilin lee|mei|mei lee|mei mei
+ember lumen|ember
+wade ripple|wade from elemental
+joe gardner|joe from soul
+ian lightfoot|ian
+barley lightfoot|barley
+elio solis|elio
+hector|hector rivera
+mama coco|coco
+jack-jack parr|jack jack|jackjack
+mr incredible|bob parr|mister incredible
+edna mode|edna|edna e mode
+eve|eva
+sulley|sully|james p sullivan|sullivan
+mike wazowski|mike|mike wasowski|mike wazowsky
+lightning mcqueen|mcqueen|lightening mcqueen|lightning mc queen
+buzz lightyear|buzz|buzz light year
+bo peep|little bo peep
+remy|remy the rat|ratatouille
+jessie|jessie the cowgirl
+22|twenty two|soul 22
+wardrobe|madame de garderobe|garderobe|the wardrobe
+pedro|pedro madrigal|abuelo pedro
+penny|penny proud
+manny|manny the mantis
+cody|cody martin
+ally|ally dawson
+jake|jake the pirate|captain jake
+# ---- Mickey and friends, the shorts and the package films
+Yen Sid|the sorcerer|sorcerer yen sid
+Chernabog|chernobog
+Magic Broom|magic brooms|enchanted broom|sorcerers apprentice broom
+Ben Ali Gator
+Three Little Pigs|the three little pigs
+Big Bad Wolf|the big bad wolf|zeke wolf
+Practical Pig
+Fiddler Pig
+Fifer Pig
+Ugly Duckling|the ugly duckling
+Max Hare
+Ferdinand the Bull|ferdinand
+Pecos Bill
+Paul Bunyan
+Ichabod Crane|ichabod
+Headless Horseman|the headless horseman
+Mr. Toad|mr toad|j thaddeus toad|toad
+Bongo|bongo the bear
+Willie the Whale
+Lambert the Sheepish Lion|lambert
+Ranger Woodlore|ranger j audubon woodlore
+Seven Dwarfs|the seven dwarfs|seven dwarves|the seven dwarves|dwarfs
+Beagle Boys|the beagle boys
+Lena Sabrewing|lena de spell|lena
+Kit Cloudkicker|kit
+Rebecca Cunningham
+Wildcat
+P.J.|pj
+Pistol Pete|pistol
+Bradley Uppercrust III|bradley uppercrust
+Toodles
+# ---- Snow White to The Jungle Book
+Prince Florian|the prince|florian
+Gideon the Cat|gideon
+Cleo|cleo the goldfish
+Mrs. Jumbo|mrs jumbo|dumbos mother|dumbos mom
+Casey Junior|casey jr
+Ringmaster|the ringmaster
+Friend Owl
+Bambi's Mother|bambis mom
+Great Prince of the Forest|the great prince
+Ronno
+Grand Duke|the grand duke
+Dodo|the dodo
+The Walrus|walrus
+The Carpenter|carpenter
+King of Hearts|the king of hearts
+Doorknob|the doorknob
+Red Queen|the red queen|iracebeth
+White Queen|the white queen|mirana
+Jabberwocky|jabberwock
+Bandersnatch
+Cubby
+Slightly
+Nibs
+Tootles
+Silvermist
+Rosetta
+Iridessa
+Fawn
+Vidia
+Terence
+Queen Clarion
+Zarina
+The Colonel|colonel
+Sir Ector|ector
+Sir Kay|kay
+Bert|bert the chimney sweep
+Jane Banks
+Michael Banks
+Mr. Banks|mr banks|george banks
+Mrs. Banks|mrs banks|winifred banks
+Uncle Albert
+Bird Woman|the bird woman
+Colonel Hathi|hathi
+Akela
+Raksha
+Shanti
+# ---- The Aristocats to Oliver and Company
+Edgar|edgar balthazar|edgar the butler
+Roquefort
+Scat Cat
+Frou-Frou
+Napoleon
+Lafayette
+Abigail Gabble
+Amelia Gabble
+Uncle Waldo
+Sheriff of Nottingham|the sheriff of nottingham
+Alan-a-Dale|allan a dale|the rooster
+Lady Kluck
+Skippy|skippy rabbit
+Trigger
+Nutsy
+King Richard
+Heffalump|heffalumps
+Woozle|woozles
+Kessie
+Madame Medusa|medusa
+Mr. Snoops|mr snoops|snoops
+Orville
+Evinrude
+Brutus and Nero
+Tod
+Copper
+Vixey
+Eilonwy|princess eilonwy
+Gurgi
+Horned King|the horned king
+Fflewddur Fflam
+Hen Wen
+Creeper
+# ---- The Little Mermaid to Tarzan
+Flotsam
+Jetsam
+Grimsby
+Chef Louis
+Carlotta
+Vanessa
+Morgana
+Attina
+Alana
+Adella
+Aquata
+Arista
+Andrina
+Plumette|babette|feather duster|the feather duster
+Maestro Cadenza|cadenza
+Enchantress|the enchantress|agathe
+Cassim
+Bunga
+Fuli
+Beshte
+Ono
+Janja
+John Rolfe
+Madellaine
+Hera
+Hermes
+The Fates|fates
+The Muses|muses
+Calliope
+Clio
+Melpomene
+Terpsichore
+Thalia
+Nessus
+Hydra|the hydra
+Cyclops|the cyclops
+Cerberus
+Amphitryon
+Alcmene
+Xianniang
+Bori Khan
+Honghui|chen honghui
+# ---- 2000 to 2010
+Commander Rourke|rourke|lyle rourke
+Helga Sinclair|helga
+Audrey Ramirez
+Vinny Santorini|vinny
+Mole|moliere|gaetan moliere
+Dr. Sweet|dr sweet|joshua sweet
+Mrs. Packard|mrs packard|wilhelmina packard
+Preston Whitmore|whitmore
+Pudge the Fish|pudge
+Nita
+Runt of the Litter|runt
+Fish Out of Water
+Foxy Loxy
+Buck Cluck
+Bowler Hat Guy|goob|michael yagoobian
+Doris|dor 15
+Dr. Calico|dr calico|the green eyed man
+Charlotte La Bouff|charlotte|lottie|charlotte labouff
+Big Daddy La Bouff|big daddy|eli la bouff
+Mama Odie
+Juju
+Lawrence
+Eudora
+Evangeline
+Ulf
+Varian
+Lance Strongbow
+# ---- 2012 to now
+Cy-Bug|cybug|cy bugs
+J.P. Spamley|spamley
+Double Dan
+Bruni
+The Nokk|nokk|water horse
+Lieutenant Mattias|mattias|destin mattias
+Honeymaren
+Ryder
+Yelana
+Earth Giants|earth giant
+Snowgies|snowgie
+Sitron
+Mr. Otterton|mr otterton|emmitt otterton
+Koslov
+Kakamora|the kakamora
+Simea
+Loto
+Kele
+Moni
+Matangi
+Nalo
+Boun
+Tong
+Little Noi|noi
+Chief Benja|benja
+Chief Virana|virana
+Ongis|the ongis
+Druun|the druun
+Agustin|agustin madrigal
+Mariano|mariano guzman
+Casita
+Searcher Clade|searcher
+Jaeger Clade|jaeger
+Meridian Clade|meridian
+Splat
+Callisto Mal
+Valentino
+Queen Amaya|amaya
+Sabino
+Dahlia
+Billie Doe|billie
+Alice Doe
+Queen Celeste|celeste
+# ---- Pixar's newer faces
+King George
+Mayor Jerry|jerry generazzo|mayor jerry generazzo
+Loaf
+Smarty Pants
+Atlas
+Snappy
+Dr. Nutcase|dr nutcase
+Blaze
+# ---- live-action films
+Jack Sparrow|captain jack sparrow|jack sparow
+Will Turner|william turner
+Elizabeth Swann|elizabeth swan
+Captain Barbossa|barbossa|hector barbossa
+Davy Jones
+Mr. Gibbs|gibbs|joshamee gibbs
+Tia Dalma|calypso
+Blackbeard
+Pintel
+Ragetti
+Bootstrap Bill|bootstrap bill turner
+Commodore Norrington|norrington|james norrington
+Cutler Beckett|lord beckett
+Captain Salazar|salazar
+Winifred Sanderson|winnie sanderson
+Mary Sanderson
+Sarah Sanderson
+Sanderson Sisters|the sanderson sisters
+Thackery Binx|binx
+Billy Butcherson
+Diaval
+The Baroness|baroness|baroness von hellman
+Mia Thermopolis|princess mia|mia
+Herbie|herbie the love bug|the love bug
+Elliott|elliot|elliott the dragon|petes dragon
+Baby Herman
+Benny the Cab
+Old Yeller
+Pollyanna
+Flubber
+Air Bud|buddy
+Shadow
+Chance
+Sassy
+Gordon Bombay|coach bombay
+Tron
+Kevin Flynn
+Sam Flynn
+Quorra
+Clu
+Rinzler
+Ares
+# ---- Disney Channel and Disney television
+Troy Bolton|troy
+Gabriella Montez|gabriella
+Sharpay Evans|sharpay
+Ryan Evans
+Chad Danforth|chad
+Taylor McKessie
+Mal
+Evie
+Carlos|carlos de vil
+Jay
+Uma
+Harry Hook
+King Ben
+Audrey
+Zed
+Addison
+Mitchie Torres|mitchie
+Marnie Piper|marnie
+Aggie Cromwell
+Lilly Truscott|lilly
+Gordo
+Raven Baxter|raven
+Chelsea Daniels
+Cory Baxter
+Zack Martin|zack
+London Tipton|london
+Maddie Fitzpatrick
+Mr. Moseby|mr moseby|moseby
+Alex Russo|alex
+Justin Russo
+Max Russo
+Harper Finkle
+Teddy Duncan
+Austin Moon
+Liv Rooney
+Maddie Rooney
+Riley Matthews
+Maya Hart
+Sonny Munroe
+Louis Stevens
+Luz Noceda|luz
+Eda Clawthorne|eda|eda the owl lady|the owl lady
+Amity Blight|amity
+Hooty
+Willow Park
+Emperor Belos|belos
+The Collector|collector
+Marco Diaz|marco
+Ludo
+Pony Head|princess pony head
+Eclipsa
+Toffee
+Cricket Green|cricket
+Bill Green
+Gramma Alice
+Sofia the First|sofia|princess sofia
+Princess Amber|amber
+Clover
+Cedric the Sorcerer|cedric
+Doc McStuffins|dottie mcstuffins
+Lambie
+Stuffy
+Hallie
+Chilly
+Izzy
+Skully
+Handy Manny
+Vampirina
+Goliath
+Demona
+Brooklyn
+Lexington
+Broadway
+Elisa Maza
+David Xanatos|xanatos
+Spinelli|ashley spinelli
+Vince LaSalle|vince
+Gretchen Grundler|gretchen
+Mikey Blumberg|mikey
+Miss Finster
+Principal Prickly
+Lock
+Shock
+Barrel
+Dr. Finkelstein|dr finkelstein|doctor finkelstein
+Mayor of Halloween Town|the mayor
+Sandy Claws
+# ---- the parks and the games
+Dreamfinder
+Orange Bird
+Hatbox Ghost|the hatbox ghost
+Madame Leota|leota
+Hitchhiking Ghosts|the hitchhiking ghosts
+ShellieMay|shellie may
+LinaBell|lina bell
+Big Al
+Sora
+Riku
+Kairi
+Roxas
+Axel|lea
+Xehanort|master xehanort
+Aqua
+Ventus|ven
+
+[drop]
+# The same character twice under a longer name: the longer name is now a spelling of the short one (see [add]).
+prince ali ababwa
+huey duck
+dewey duck
+louie duck
+phineas flynn
+ferb fletcher
+bonnie anderson
+# Spellings the data pinned on the wrong character: the feather duster is not Marie the kitten, and Oscar is not
+# Fix-It Felix.
+marie|fifi
+marie|fifi the peke
+marie|fifi the pekingese
+marie|plumette
+marie|feather duster
+marie|babette
+fix-it felix|oscar
+# Not characters: crowd labels, credits roles and a real racing driver who voices himself.
+one
+due
+producer
+the director
+citizen
+man in pet shop
+all of the otters
+all of the beavers
+abusive boyfriend
+abusive girlfriend
+drunken lackey
+lewis hamilton
+bimbo
+husband fish
+husband crab
+spanish dignitary
+german dignitary
+irish dignitary
+tv inspector
+
+[show]
+dug muntz|Dug
+tow mater|Mater

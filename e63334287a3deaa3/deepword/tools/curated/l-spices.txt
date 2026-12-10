@@ -1,0 +1,458 @@
+list: spices
+# Curated answers for the list "spices" (bank file l-spices.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   125 | Name a herb or spice
+# The list takes spices, herbs (every herb l-herbs.txt has), the seasonings sold on the spice shelf (salt, MSG,
+# garlic powder) and named spice blends.
+# Then: node tools/curate.js check spices
+
+[said]
+# Most said first: the shaker on every table, then the spice rack, then the herb pots.
+salt
+pepper
+cinnamon
+--- 3
+garlic
+paprika
+oregano
+basil
+cumin
+ginger
+parsley
+--- 10
+thyme
+rosemary
+chili powder
+nutmeg
+cayenne
+turmeric
+cilantro
+mint
+curry powder
+vanilla
+sage
+cloves
+dill
+bay leaf
+onion powder
+red pepper flakes
+chives
+mustard
+italian seasoning
+tarragon
+--- 30
+# 70 from here: on the rack in most kitchens, but few people's first thought.
+fennel
+marjoram
+lemongrass
+cajun seasoning
+old bay
+msg
+sesame
+poppy seed
+wasabi
+horseradish
+chipotle
+white pepper
+smoked paprika
+garam masala
+five spice
+everything bagel seasoning
+caraway
+celery seed
+lavender
+cocoa
+vanilla bean
+licorice
+juniper
+lemon balm
+chamomile
+stevia
+rocket
+watercress
+lemon zest
+curry leaves
+savory
+harissa
+kaffir lime
+taco seasoning
+seasoned salt
+pumpkin pie spice
+lemon pepper
+jerk seasoning
+tamarind
+catnip
+garlic chives
+rose
+ancho
+pink peppercorn
+chervil
+sorrel
+jalapeno
+bouquet garni
+steak seasoning
+poultry seasoning
+bbq rub
+mixed spice
+cinnamon sugar
+spring onion
+aloe vera
+ginseng
+dandelion
+nettle
+
+[lure]
+# The spices people pick to be clever.
+saffron
+cardamom
+sumac
+anise
+allspice
+fenugreek
+mace
+zaatar
+
+[gem]
+# Real, on a good spice shelf, and hardly ever said.
+grains of paradise
+asafoetida
+szechuan pepper
+nigella
+ras el hanout
+berbere
+dukkah
+aleppo pepper
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+salt|himalayan salt|pink salt|himalayan pink salt|smoked salt|fleur de sel|maldon salt|flaky salt|iodized salt|namak
+pepper|tellicherry pepper|cracked pepper|cracked black pepper|kali mirch|black peper|peper
+cinnamon|ceylon cinnamon|true cinnamon|saigon cinnamon|cinnamon bark|ground cinnamon|cinnamon sticks|dalchini|cinnamin|sinnamon
+garlic|granulated garlic|minced garlic|dried garlic|lehsun|garlick
+paprika|hot paprika|hungarian paprika|spanish paprika|tap de corti|papreka
+cumin|cumin seeds|cumin seed|cumen
+oregano|dried oregano|greek oregano|oragano
+basil|dried basil|genovese basil|lemon basil|basel|bazil
+ginger|dried ginger|sonth|adrak|ginjer
+chili powder|lal mirch|red chili powder|chilli powder mix
+cayenne|red pepper|ground red pepper|kayenne|cayenne peper
+nutmeg|jaiphal|whole nutmeg|nutmeg powder
+turmeric|turmeric root|fresh turmeric
+parsley|italian parsley|dried parsley|parsly
+thyme|dried thyme|wild thyme|creeping thyme|fresh thyme|thime
+rosemary|dried rosemary|fresh rosemary|rosemery
+curry powder|curry spice|curry powder mix
+cilantro|cilantro leaves|corriander|coriander seeds|coriander powder
+cloves|whole cloves|ground cloves|laung|lavang
+vanilla|vanilla flavoring|vanilla powder|vanilla paste
+mint|dried mint|mint leaves|pudina
+dill|dill seed|dill seeds|fresh dill|dried dill
+bay leaf|bay laurel|indian bay|bay leafs|laurel leaf
+sage|purple sage|rubbed sage|ground sage|garden sage
+onion powder|dried onion|onion flakes|minced onion|dehydrated onion
+red pepper flakes|red chili flakes|crushed chili|pizza pepper
+cardamom|green cardamom|cardamom pods|cardamom pod|ground cardamom|cardamon pods
+saffron|kesar|zafran|saffron threads
+allspice|pimento berries|allspice berries|ground allspice
+anise|chakra phool|anise star|star anise pods
+fennel|saunf|fennel pollen|ground fennel
+mustard|yellow mustard seed|brown mustard seed|black mustard seed|ground mustard|dry mustard|rai
+sumac|ground sumac|sumac powder
+zaatar|za'atar|zahtar|za atar
+garam masala|garam masala powder
+five spice|five spice mix|chinese 5 spice
+old bay|seafood seasoning
+cajun seasoning|tony chachere's|tony chacheres|cajun spice mix
+italian seasoning|italian herb mix|italian herb seasoning
+msg|aji no moto|umami seasoning
+fenugreek|kasuri methi|fenugreek leaves|fenugreek powder
+mace|javitri|blade mace
+juniper|juniper berry
+caraway|caraway seed powder
+celery seed|celery salt|celery powder|celery seeds
+poppy seed|khus khus
+sesame|til|benne|black sesame|white sesame
+chipotle|chipotle powder|chipotle pepper|chipotle chili
+ancho|ancho chili|ancho chile|ancho powder
+shichimi|seven spice powder japanese
+gochugaru|korean chili flakes|korean red pepper flakes|korean chili powder
+smoked paprika|pimenton de la vera|spanish smoked paprika
+pink peppercorn|pink pepper|pink peppercorns|rose pepper
+szechuan pepper|sichuan peppercorns|szechuan peppercorns|sichuan pepper corn|hua jiao
+long pepper|pippali|javanese long pepper|balinese long pepper|indian long pepper
+grains of paradise|melegueta pepper|guinea grains
+asafoetida|asafoetida powder
+nigella|black onion seed|charnushka
+ajwain|carom|carom seeds|ajowan
+kaffir lime|makrut lime leaf|kaffir lime leaf
+galangal|greater galangal|thai ginger|galanga|blue ginger
+curry leaves|curry leaf|kadi patta|curry patta
+annatto|achiote|annatto seed|achiote paste|recado rojo|annatto seeds
+vanilla bean|vanilla pod|vanilla beans
+cocoa|cacao powder|cacao nibs
+licorice|liquorice|licorice root|mulethi|liquorice root
+lavender|dried lavender|english lavender|french lavender|lavendar
+rocket|arugula|roquette
+cassia|chinese cinnamon|cassia bark|cassia cinnamon
+aleppo pepper|pul biber|halaby pepper|aleppo chili
+urfa biber|isot pepper|urfa pepper|urfa chili
+dried lime|loomi|black lime|limu omani|noomi basra
+piment d'espelette|espelette pepper|espelette
+black cardamom|badi elaichi|brown cardamom
+cubeb|kabab chini|tailed pepper|cubeb pepper
+sansho|sansho pepper|japanese pepper
+pandan|pandan leaf|screwpine
+tarragon|french tarragon|terragon|estragon
+marjoram|sweet marjoram|majoram
+chives|fresh chives
+lemongrass|lemmon grass
+wasabi|wasabi powder
+horseradish|horseradish powder|horse radish
+harissa|harissa paste|harissa powder
+ras el hanout|ras al hanout|rass el hanout
+dukkah|duqqa|dukka
+furikake|rice seasoning
+berbere|berbere spice
+baharat|lebanese seven spice|seven spice|sabaa baharat
+chaat masala|chat masala
+panch phoron|panch phoran|bengali five spice
+everything bagel seasoning|everything but the bagel seasoning|bagel seasoning
+# ---- spices and seasonings the list was missing
+# peppers and peppercorns
+Green peppercorn|green peppercorns|green pepper corn
+Tasmanian pepperberry|mountain pepper|pepperberry|tasmanian pepper
+Voatsiperifery|wild madagascar pepper
+Timut pepper|timur|nepali pepper|timut
+Selim pepper|grains of selim|uda|hwentia
+Ashanti pepper|west african pepper|false cubeb
+Andaliman|batak pepper
+Lemon pepper|lemon pepper seasoning
+# chilies
+Chile de arbol|arbol chili|arbol
+Cascabel|cascabel chili
+Mulato|mulato chili
+Morita|morita chili
+Aji amarillo|aji amarillo powder
+Aji panca
+Piri piri|peri peri|peri peri seasoning|piri piri seasoning|pili pili
+Bird's eye chili|birds eye chilli|thai chili|thai chilli
+Kashmiri chili|kashmiri mirch|kashmiri chilli powder|kashmiri chili powder
+Calabrian chili|calabrian chili flakes|calabrian pepper
+Jalapeno|jalapeno powder|jalapeno pepper
+Habanero|habanero powder|habanero pepper
+Ghost pepper|bhut jolokia|ghost chili
+Scotch bonnet|scotch bonnet pepper
+Merken|merquen
+# seeds
+Black cumin|kala jeera|shahi jeera|royal cumin|shah jeera
+Radhuni|wild celery seed
+Golpar|persian hogweed
+Candlenut|kemiri|kukui nut
+# barks, roots and resins
+Kencur|sand ginger|aromatic ginger|kaempferia
+Fingerroot|krachai|chinese keys
+Zedoary|white turmeric
+Sassafras|file powder|gumbo file|sassafras leaves
+Sarsaparilla
+Orris root|orris
+# flowers, fruits and peels
+Capers|caper
+Safflower|false saffron|kasubha
+Calendula|pot marigold|marigold|marigold petals
+Cassia buds
+Marathi moggu|kapok buds
+Black stone flower|dagad phool|kalpasi|stone flower
+Tamarind|imli|tamarind paste
+Barberries|zereshk|dried barberries
+Goraka|kudampuli|malabar tamarind|garcinia cambogia
+Orange peel|dried orange peel|chenpi|tangerine peel|orange zest
+# salts and seasonings
+Black salt|kala namak|himalayan black salt
+Seasoned salt|seasoning salt|lawry's|lawrys|season salt|all purpose seasoning
+Gomasio|gomashio|sesame salt
+Cinnamon sugar
+Mrs Dash|dash seasoning|salt free seasoning
+# blends
+Taco seasoning|taco spice|taco mix
+Pumpkin pie spice|pumpkin spice
+Apple pie spice
+Mixed spice|pudding spice
+Poultry seasoning
+Jerk seasoning|jerk spice|jamaican jerk|jerk
+Adobo seasoning|adobo
+Sazon
+Tajin
+Steak seasoning|montreal steak seasoning|steak spice|montreal seasoning
+BBQ rub|barbecue rub|dry rub|bbq seasoning|barbecue seasoning
+Ranch seasoning
+Fajita seasoning
+Greek seasoning
+Blackening seasoning|blackened seasoning
+Bouquet garni
+Fines herbes
+Pickling spice
+Mulling spices|mulled wine spice|mulling spice
+Chai spice|chai masala|tea masala
+Tandoori masala|tandoori spice|tandoori seasoning
+Sambar powder|sambar masala
+Rasam powder
+Biryani masala
+Pav bhaji masala
+Quatre epices|four spice
+Speculaas spice|speculoos spice
+Gingerbread spice
+Colombo powder
+Khmeli suneli
+Shawarma spice|shawarma seasoning
+Thirteen spice|shisanxiang
+Suya spice|yaji
+# ---- herbs (every one is in l-herbs.txt too)
+Holy basil|tulsi|kaprao|krapow
+Sweet cicely|cicely
+Salad burnet|burnet
+Pineapple sage
+Nettle|stinging nettle|nettles
+Dandelion|dandelion leaves|dandelion greens
+Yarrow|milfoil
+Comfrey
+Feverfew
+Echinacea|coneflower|purple coneflower
+Ginseng
+Aloe vera|aloe
+St John's wort|st johns wort|saint johns wort|hypericum
+Valerian
+Wormwood|absinthe wormwood|artemisia
+Horehound
+Wild garlic|ramsons|bear garlic|bears garlic
+Spring onion|scallion|green onion|scallions
+Vietnamese mint|vietnamese coriander|rau ram|laksa leaf|hot mint
+Mitsuba|japanese parsley
+Mexican oregano
+Celery leaves|leaf celery|smallage|cutting celery
+Nasturtium
+Elderflower|elder flower
+Rose|rose petals|rosebuds|dried rose
+Hibiscus|roselle
+Jasmine
+Catnip|catmint|cat nip
+# kitchen and garden herbs
+Cuban oregano|mexican mint|indian borage|broadleaf thyme|spanish thyme|ajwain leaves|doddapatre|karpooravalli
+Anise hyssop|agastache|licorice mint
+Mexican tarragon|mexican mint marigold|winter tarragon|sweet mace|pericon
+Calamint|nepitella|lesser calamint
+Yerba buena|hierba buena|mojito mint
+Pennyroyal
+Clary sage|clary
+White sage
+Curry plant|helichrysum|immortelle
+Costmary|alecost|bible leaf
+Lemon myrtle
+Aniseed myrtle|anise myrtle
+Myrtle|common myrtle|myrtle leaves
+Indian bay leaf|tej patta|tejpat|malabathrum
+Scented geranium|rose geranium|lemon geranium
+Citronella|citronella grass
+Vervain|verbena officinalis|blue vervain
+Purslane
+Chickweed
+Garlic mustard|jack by the hedge
+Ramps|wild leek|wild leeks
+Wood sorrel|oxalis
+Sweet violet|violet|violet leaves
+Dittany of Crete|dittany|cretan dittany
+Greek mountain tea|sideritis|ironwort|mountain tea
+Turmeric leaves|turmeric leaf|haldi leaves
+# herbs of Asian kitchens
+Vietnamese balm|kinh gioi|vietnamese lemon balm
+Rice paddy herb|ngo om|rau om
+Fish mint|houttuynia|diep ca|chameleon plant|fish herb
+La lot|wild betel leaf|piper lolot|lolot
+Water celery|minari|water dropwort
+Kinome|sansho leaves
+Gotu kola|pennywort|asiatic pennywort|centella
+Brahmi|bacopa|water hyssop
+# herbs of Latin American kitchens
+Papalo|papaloquelite|bolivian coriander|quirquina|quilquina
+Pipicha|pepicha|chepiche
+Hoja santa|mexican pepperleaf|acuyo|root beer plant
+Huacatay|peruvian black mint|black mint
+Guascas|galinsoga
+Boldo|boldo leaves
+Avocado leaf|avocado leaves
+# African, Australian and North American
+Scent leaf|efirin|nchanwu|african basil|clove basil
+Uziza|uziza leaf
+Saltbush|old man saltbush
+Mountain pepper leaf|pepperleaf|tasmanian pepperleaf
+Wintergreen
+Eucalyptus|eucalyptus leaves|gum leaves
+Sweetgrass|sweet grass
+# tea, garden and healing herbs
+Passionflower|passion flower
+Red clover
+Raspberry leaf|raspberry leaves
+Linden|lime flower|linden flower|lime blossom
+Marshmallow|marsh mallow|althaea
+Mullein
+Meadowsweet
+Lady's mantle|ladys mantle|alchemilla
+Hops|hop flowers
+Skullcap
+Betony|wood betony
+Agrimony
+Coltsfoot
+Horsetail
+Milk thistle
+Ginkgo|ginkgo biloba|ginkgo leaf
+Ashwagandha
+Goldenseal
+Evening primrose
+Eyebright
+Shepherd's purse|shepherds purse
+Cleavers|goosegrass|sticky willy
+Self-heal|heal all|prunella|selfheal
+Ground ivy|creeping charlie
+Plantain leaf|ribwort|ribwort plantain|broadleaf plantain
+
+[drop]
+# Wrong answers from the data: a restaurant, a burdock dish, a chili sauce, a paprika paste, a chili oil and a
+# table mustard are not herbs or spices.
+Lawry's The Prime Rib
+Tataki gobo
+Kōrēgusu
+Erős Pista
+Chili oil
+Creole mustard
+# Latin names and second copies of an answer the list has under its everyday name (each is a spelling of that
+# answer now, see [add]).
+Piper retrofractum
+Alpinia galanga
+Aleurites moluccanus
+Paprika Tap de Cortí
+red pepper
+arugula
+dried oregano
+dried thyme
+dried mint
+dried ginger
+dried lavender
+English lavender
+French lavender
+Italian parsley
+cumin seeds
+wild thyme
+chipotle powder
+pink pepper
+bay laurel
+Hungarian paprika
+ancho chili
+purple sage
+Pimentón de la Vera
+achiote
+Celery powder
+dill seed
+
+[show]
+# A better name to show for an answer: answer|Shown Name

@@ -1,22 +1,142 @@
 prompt: 8 | Name a capital city in Europe
-# List "capitals", filter ^(paris|london|berlin|rome|madrid|moscow|athens|dublin|lisbon|amsterdam|brussels|vienna|stockholm|oslo|copenhagen|helsinki|reykjavik|warsaw|prague|budapest|bern|bucharest|sofia|belgrade|zagreb|kyiv|minsk|vilnius|riga|tallinn|bratislava|ljubljana|luxembourg|valletta|nicosia|tirana|skopje|sarajevo|podgorica|chisinau|ankara|tbilisi|yerevan)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "capitals", filter: a hand-written list of 43 names, plus the six the data feed lets in (Monaco, Vatican
+# City, Vaduz, San Marino, Andorra la Vella, Pristina). Checked against the map (December 2026): every European
+# country's capital is there. Three things fixed under [add]:
+#   - the filter only knows each capital's first name, so "Kiev", "Roma", "Praha" or "Luxembourg City" were
+#     refused. Every one of the 43 is let in again under all its spellings.
+#   - the capitals of Scotland, Wales and Northern Ireland and of the European territories on the list (the Isle
+#     of Man, the Faroes, Aland, Gibraltar, Jersey, Guernsey) were missing.
+#   - Baku: the filter takes Tbilisi and Yerevan for Europe as well as Asia, so the third Caucasus capital counts
+#     the same way.
+# Ankara is on the hand-written list although the city stands in Asia. Turkey is partly in Europe, so it is left
+# in, down the said list where it pays 70 and can never be a gem.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Holidays, history lessons and the news.
+paris
+london
+rome
+--- 3
+berlin
+madrid
+moscow
+dublin
+athens
+amsterdam
+lisbon
+--- 10
+vienna
+stockholm
+kyiv
+oslo
+copenhagen
+brussels
+prague
+warsaw
+budapest
+helsinki
+edinburgh
+bern
+vatican city
+monaco
+bucharest
+belgrade
+zagreb
+sarajevo
+sofia
+minsk
+--- 30
+# Known to most, said by few (70).
+cardiff
+belfast
+riga
+tallinn
+vilnius
+bratislava
+luxembourg
+valletta
+nicosia
+tirana
+skopje
+tbilisi
+yerevan
+baku
+ankara
 
 [lure]
+# Reykjavik and Ljubljana are the list's own lures: the two "clever" European capitals pay 30 here.
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Nothing to write: the microstate capitals, Podgorica, Chisinau, Pristina and the six territory capitals are deep
+# because no said line names them.
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Montenegro, Moldova, Kosovo and three of the microstates.
+podgorica
+chisinau
+pristina
+vaduz
+andorra la vella
+san marino
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Missing from the filter.
+edinburgh
+cardiff
+belfast
+baku
+douglas
+torshavn
+mariehamn
+gibraltar
+saint helier
+saint peter port
+# Every answer that has other spellings, under all of them (the filter passed the first name only).
+london
+berlin
+rome
+madrid
+moscow
+athens
+dublin
+lisbon
+amsterdam
+brussels
+vienna
+stockholm
+copenhagen
+helsinki
+reykjavik
+warsaw
+prague
+budapest
+bern
+bucharest
+sofia
+belgrade
+zagreb
+kyiv
+vilnius
+tallinn
+bratislava
+ljubljana
+luxembourg
+valletta
+nicosia
+tirana
+skopje
+sarajevo
+podgorica
+chisinau
+ankara
+tbilisi
+yerevan
+# The ones the data feed lets in, named here so that the lines above can place them.
+monaco
+vatican city
+vaduz
+san marino
+andorra la vella
+pristina
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

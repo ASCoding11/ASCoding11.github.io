@@ -1,30 +1,202 @@
 list: ~133
-# Curated answers for the list "~133" (bank file p133.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Things people put on a hamburger. One prompt uses the list:
 #   133 | Name something people put on a hamburger
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~133 prints them).
-# Then: node tools/curate.js check ~133
+# Toppings, cheeses, sauces, seasonings and the stranger things real burger menus pile on. Varieties of one
+# thing (iceberg, romaine) are spellings of it; a different cheese or a different sauce is its own answer.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class would say, most said first.
+cheese
+lettuce
+tomato
+--- 3
+ketchup
+pickles
+onion
+mustard
+bacon
+mayo
+bbq sauce
+--- 10
+mushroom
+avocado
+egg
+jalapeno
+relish
+onion rings
+special sauce
+grilled onion
+american cheese
+cheddar
+ranch
+hot sauce
+pineapple
+guacamole
+chili
+swiss
+caramelized onion
+pepper jack
+salt
+french fries
+--- 30
+bun
+pepper
+red onion
+raw onion
+blue cheese
+coleslaw
+sriracha
+thousand island
+a1 sauce
+honey mustard
+butter
+salsa
+aioli
+hash brown
+mac and cheese
+potato chips
+spinach
+white onion
+cheese sauce
+teriyaki
+provolone
+mozzarella
+crispy onions
+ham
+garlic
+sauerkraut
+dijon
+banana peppers
+bell pepper
+seasoning
+cucumber
+olives
+pulled pork
+chipotle mayo
+spicy mayo
+queso
+worcestershire
+sprouts
+arugula
+sesame seeds
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The answers people reach for to sound adventurous: Australia's beet slice, the peanut butter burger, the
+# Korean one, and the two from the expensive menu.
+beetroot
+peanut butter
+kimchi
+foie gras
+truffle
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real and findable: New Mexico's roasted chile, the South's orange spread, the sweet smoky spoonful from
+# gastropubs, Utah's pink dip, the crunchy shreds on a Cuban frita, the brunch-burger sauce and Chicago's
+# pickled vegetables.
+green chile
+pimento cheese
+bacon jam
+fry sauce
+potato sticks
+hollandaise
+giardiniera
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# ---- more spellings for answers the list already has
+cheese|cheese slice|slice of cheese|sliced cheese|melted cheese|cheeze|chese|cheese slices|extra cheese|double cheese|vegan cheese|queso amarillo
+lettuce|iceberg lettuce|iceberg|shredded lettuce|romaine|romaine lettuce|butter lettuce|leaf lettuce|green leaf lettuce|lettuce leaf|letuce|lettuse|lettace|bibb lettuce|lechuga
+tomato|tomatoes|tomatoe|tomatos|sliced tomato|tomato slice|tomato slices|slice of tomato|beefsteak tomato|fresh tomato|tamato|tomate
+ketchup|catsup|ketchup sauce|tomato ketchup|ketsup|kechup|catchup|heinz|heinz ketchup|tomato sauce|red sauce|ketchap|cetchup
+onion|onions|sliced onion|sliced onions|diced onion|diced onions|chopped onion|chopped onions|onion slice|onion slices|sweet onion|vidalia onion|yellow onion|onoin|cebolla
+pickles|dill pickle|dill pickles|pickle chips|pickle slices|pickle slice|sliced pickles|bread and butter pickles|gherkin|gherkins|sweet pickles|pickel|pickels|pikles|dill chips|hamburger dills|sour pickles|kosher dill
+bacon|bacon strips|strips of bacon|crispy bacon|bacon bits|turkey bacon|smoked bacon|applewood bacon|candied bacon|bacon slices|streaky bacon|bakon|beef bacon
+mustard|yellow mustard|mustered|mustart|musterd|american mustard|frenchs mustard|classic mustard|mostaza|yellow mustered
+mayo|mayonaise|mayonnaise sauce|mayonaisse|mayonnase|miracle whip|kewpie|kewpie mayo|hellmanns|mayos|majo|mayonesa|vegan mayo
+bbq sauce|barbeque sauce|bbq|barbecue|barbeque|bar b q sauce|sweet baby rays|barbecue sauce bbq|smoky bbq sauce|honey bbq|honey bbq sauce|bbq sause
+mushroom|mushrooms|sauteed mushrooms|grilled mushrooms|sauteed mushroom|portobello|portobello mushroom|portabella|fried mushrooms|mushroom slices|button mushrooms|mushrom|shrooms|shiitake
+avocado|avocados|avocado slices|sliced avocado|avacado|avocodo|avacodo|smashed avocado|avo|aguacate|palta
+jalapeno|jalapeño|jalapenos|jalapeños|pickled jalapenos|pickled jalapeno|jalapeno peppers|fresh jalapeno|jalepeno|jalepenos|halapeno|jalapeno slices|candied jalapenos|cowboy candy
+egg|eggs|sunny side up egg|sunny side egg|over easy egg|egg over easy|runny egg|fried eggs|a fried egg|scrambled egg|duck egg|quail egg|huevo|egg yolk
+relish|pickle relish|sweet relish|dill relish|sweet pickle relish|hamburger relish|burger relish|green relish|relsh|gherkin relish|tomato relish
+ranch|ranch dressing|ranch sauce|hidden valley|hidden valley ranch|ranch dip|buttermilk ranch|spicy ranch|jalapeno ranch|rach
+hot sauce|hotsauce|tabasco|tabasco sauce|franks|franks red hot|cholula|louisiana hot sauce|tapatio|valentina|texas pete|crystal hot sauce|chili sauce|hot pepper sauce|salsa picante|pepper sauce
+sriracha|siracha|sriracha sauce|sirracha|rooster sauce|sriraja|sriracha hot sauce
+blue cheese|bleu cheese|blue cheese crumbles|crumbled blue cheese|blue cheese dressing|bleu cheese crumbles|gorgonzola|roquefort|stilton|blue cheeze|bleu cheese dressing|danish blue
+cheddar|cheddar cheese|sharp cheddar|white cheddar|smoked cheddar|aged cheddar|mild cheddar|chedder|cheder|chedar|sharp cheddar cheese|extra sharp cheddar|tillamook
+swiss|swiss cheese|emmental|emmentaler|emmenthal|baby swiss|jarlsberg|swis cheese|swiss chees|lacy swiss
+american cheese|american|kraft singles|kraft single|american cheese slice|yellow american|white american|processed cheese|cheese single|velveeta|american cheeze|sliced american
+pepper jack|pepperjack|pepper jack cheese|pepperjack cheese|peper jack|habanero jack|jalapeno jack|ghost pepper cheese|pepper jak
+caramelized onion|caramelized onions|caramelised onion|caramelised onions|carmelized onions|carmelized onion|caramel onions|caramelized red onion|onion jam|onion marmalade|onion chutney|onion confit|caramalized onions
+grilled onion|grilled onions|sauteed onions|sauteed onion|fried onions|fried onion|griddled onions|cooked onions|smashed onions|browned onions|soft onions|grilled onoins
+onion rings|onion ring|fried onion rings|beer battered onion rings|onion rigns|oninon rings|battered onion rings
+peanut butter|peanutbutter|pb|peanut butter sauce|creamy peanut butter|crunchy peanut butter|penut butter|peanut buter
+pineapple|grilled pineapple|pineapple ring|pineapple rings|pineapple slice|pineapple slices|pinapple|pineaple|piña|pina|teriyaki pineapple
+beetroot|beet|beets|pickled beet|pickled beets|pickled beetroot|sliced beetroot|beet slice|beet root|beetroot slice|tinned beetroot|roasted beets
+coleslaw|cole slaw|slaw|cabbage slaw|coleslaw salad|creamy slaw|vinegar slaw|colslaw|coldslaw|cold slaw|broccoli slaw|apple slaw
+chili|chilli|chili con carne|beef chili|chili meat|coney sauce|chili sauce topping|chile con carne|chilli con carne|meat chili|texas chili
+mac and cheese|macaroni and cheese|mac n cheese|mac cheese|mac and cheeze|macaroni cheese|fried mac and cheese|mac and cheese bites|mac n cheeze|macaroni
+hash brown|hash browns|hashbrown|hashbrowns|hash brown patty|potato rosti|rosti|potato cake|potato pancake|latke|hashed browns|hash brown pattie
+guacamole|guac|guacamoli|guacomole|guacamolie|gauc|guacamole dip|guaca|avocado dip|guacamol
+salsa|salsa roja|salsa verde|tomato salsa|red salsa|green salsa|fresh salsa|chunky salsa|salsa fresca|corn salsa|salza
+pico de gallo|pico|pico de gallo salsa|pico de galo|picodegallo|pico di gallo|salsa mexicana|salsa bandera
+aioli|aoli|aiolli|ailoi|lemon aioli|herb aioli|basil aioli|aioli sauce|allioli
+special sauce|big mac sauce|mac sauce|burger sauce|house sauce|shack sauce|animal sauce|animal style sauce|spread|in n out spread|secret burger sauce|signature sauce|campfire sauce|boom boom sauce|sauce special|zax sauce|canes sauce
+thousand island|thousand island dressing|1000 island|1000 island dressing|thousand islands|thousand island sauce|russian dressing|thousand iland|1000 islands
+honey mustard|honey mustard sauce|honey mustard dressing|honey dijon|hunny mustard|honey mustered|sweet mustard
+teriyaki|teriyaki sauce|teriyaki glaze|teryaki|terriyaki|teriyaki sause|teriaki|teriyaki marinade
+kimchi|kimchee|kim chi|kim chee|kimchi slaw|kimchie|gimchi|korean kimchi
+fried shallots|crispy shallots|fried shallot|crispy shallot|shallots|shallot|crispy fried shallots
+arugula|rocket|roquette|arugala|rucola|aragula|baby arugula|rocket leaves|rocket lettuce|arugla
+spinach|baby spinach|fresh spinach|spinach leaves|sauteed spinach|spinich|spinage|creamed spinach
+sauerkraut|kraut|sourkraut|sauer kraut|saurkraut|sour kraut|saurkrout|pickled cabbage|sauerkrout
+pastrami|hot pastrami|pastrami slices|pastromi|pastrammi|sliced pastrami
+ham|sliced ham|ham slice|deli ham|grilled ham|ham slices|jamon|black forest ham
+pulled pork|bbq pulled pork|pulled pork bbq|barbecue pork|pull pork|pulled pork meat|carolina pulled pork|shredded pork
+brisket|beef brisket|smoked brisket|bbq brisket|chopped brisket|burnt ends|brisket slices|briskit
+fried chicken|chicken tenders|chicken tender|chicken strips|crispy chicken|chicken patty|chicken fingers|chicken nuggets|chicken nugget|fried chicken tender|chicken
+shrimp|fried shrimp|grilled shrimp|prawn|prawns|shrimps|tempura shrimp|coconut shrimp|camarones
+lobster|lobster meat|lobster tail|lobster salad|butter poached lobster|lobster claw|lobstah
+foie gras|foie|fois gras|foi gras|seared foie gras|goose liver|duck liver|foie gra|foie gras torchon
+truffle|truffles|black truffle|white truffle|truffle oil|truffle mayo|truffle aioli|shaved truffle|truffle shavings|truffle butter|truffle sauce|truffel|trufle
+brie|brie cheese|melted brie|baked brie|bree cheese|double cream brie|triple cream brie|camembert
+goat cheese|chevre|chèvre|goats cheese|goat s cheese|goat cheeze|herbed goat cheese|fried goat cheese|goat chese|crumbled goat cheese
+feta|feta cheese|crumbled feta|fetta|feta crumbles|fetta cheese|whipped feta|greek feta
+halloumi|haloumi|halloumi cheese|grilled halloumi|hallumi|haloumi cheese|fried halloumi|hellim|halumi
+pesto|basil pesto|pesto sauce|pesto mayo|pesto aioli|red pesto|sun dried tomato pesto|pesto genovese|arugula pesto
+chimichurri|chimichurri sauce|chimi churri|chimmichurri|chimichuri|chimi|chimichurri verde|chimichurry
+tzatziki|tzatziki sauce|tsatsiki|tzaziki|zaziki|cucumber yogurt sauce|cacik|tzatiki|satziki|yogurt sauce|greek yogurt sauce
+hummus|houmous|humus|hommus|hummous|hummos|humous|hoummos|chickpea dip
+garlic|roasted garlic|garlic cloves|minced garlic|garlic powder|fresh garlic|garlic confit|fried garlic|crispy garlic|garlic chips|ajo|garlick
+banana peppers|banana pepper|pickled banana peppers|mild banana peppers|bannana peppers|banana pepper rings|hot banana peppers|sweet banana peppers
+pepperoncini|pepperoncinis|peperoncini|pepperoncini peppers|pepperocini|pepperchini|peperoncino|golden greek peppers|friggitello|tuscan peppers
+roasted peppers|roasted red peppers|roasted red pepper|roasted pepper|fire roasted peppers|roasted bell pepper|roasted capsicum|grilled peppers|piquillo peppers|roasted red bell pepper
+bell pepper|bell peppers|green pepper|green peppers|green bell pepper|red bell pepper|peppers|red pepper|capsicum|sweet pepper|sweet peppers|sauteed peppers|peppers and onions|yellow pepper
+cucumber|cucumbers|cucumber slices|sliced cucumber|cucmber|cucumer|pepino|cuke|cukes|cucumber ribbons
+sprouts|alfalfa sprouts|alfalfa|bean sprouts|broccoli sprouts|sprout|microgreens|micro greens|pea shoots|clover sprouts
+olives|olive|green olives|black olives|sliced olives|green olive|black olive|olive sauce|olive mayo|chopped olives|olive tapenade|tapenade|kalamata olives|aceitunas
+sun dried tomato|sun dried tomatoes|sundried tomato|sundried tomatoes|sun-dried tomatoes|oven dried tomato|semi dried tomato|sun dried tomatos|roasted tomato|roasted tomatoes
+french fries|french fry|frys|chips|hot chips|french frys|freedom fries|curly fries|waffle fries|shoestring fries|steak fries|sweet potato fries|crinkle fries|frites|papas fritas|chips on a burger
+potato chips|potato chip|crisps|crisp|chips crisps|lays|ruffles|kettle chips|crushed potato chips|bbq chips|pringles|salt and vinegar chips|crushed chips|crunchy chips|potatoe chips
+doritos|dorito|nacho cheese doritos|cool ranch doritos|crushed doritos|dorritos|doritoes
+mozzarella sticks|mozzarella stick|mozz sticks|mozzerella sticks|mozzarela sticks|fried mozzarella|cheese sticks|mozzarella stix|fried mozzarella sticks
+nutella|nutela|hazelnut spread|chocolate hazelnut spread|nutella spread|nuttella|chocolate spread
+cream cheese|creamcheese|philadelphia|philadelphia cream cheese|whipped cream cheese|jalapeno cream cheese|cream chese|philly cream cheese|creme cheese
+butter|garlic butter|herb butter|melted butter|pat of butter|compound butter|buttered|buter|salted butter|mantequilla|butter pat
+gravy|brown gravy|beef gravy|mushroom gravy|onion gravy|white gravy|country gravy|sausage gravy|poutine gravy|gravey|turkey gravy
+cheese sauce|cheese whiz|cheez whiz|cheese wiz|cheez wiz|whiz|melted cheese sauce|cheddar sauce|cheddar cheese sauce|fondue|cheese fondue|liquid cheese|easy cheese|mornay|mornay sauce|rarebit|welsh rarebit
+queso|queso dip|queso blanco|white queso|queso sauce|chile con queso|queso cheese|kayso|caso|queso fundido|queso dip sauce
+nacho cheese|nacho cheese sauce|nacho sauce|nacho cheeze|nachos cheese|nacho chese|stadium cheese|pump cheese|ballpark cheese
+raw onion|raw onions|fresh onion|fresh onions|uncooked onion|raw onion slice|raw sliced onion|raw white onion
+red onion|red onions|purple onion|purple onions|sliced red onion|red onion slices|red onion rings|raw red onion
+white onion|white onions|diced white onion|chopped white onion|minced onion|minced onions|dehydrated onions|rehydrated onions|tiny onions|mcdonalds onions
+dijon|dijon mustard|dijon mustered|grey poupon|djon|dijion|dijon mustart|french mustard|dijonnaise
+spicy mayo|sriracha mayo|spicy mayonnaise|hot mayo|sriracha aioli|sriracha mayonnaise|spicy aioli|jalapeno mayo|spicey mayo|chili mayo|cajun mayo
+chipotle mayo|chipotle mayonnaise|chipotle aioli|chipotle sauce|chipotle|chipotle crema|chipotle ranch|chipolte mayo|chipotle southwest sauce|southwest sauce|chipotle in adobo
+garlic aioli|garlic mayo|garlic mayonnaise|roasted garlic aioli|garlic aoli|garlic sauce|roasted garlic mayo|garlic ailoi|toum
+a1 sauce|a1|a 1|a 1 sauce|a1 steak sauce|steak sauce|a one sauce|a1 sause|heinz 57|57 sauce|a 1 steak sauce
+worcestershire|worcestershire sauce|worcester sauce|worchestershire|worchestershire sauce|wooster sauce|worcester|lea and perrins|worstershire|worcestershire sause|worchester sauce|wash your sister sauce
+soy sauce|soya sauce|soy|shoyu|soy sause|kikkoman|tamari|soya|soysauce
+hoisin|hoisin sauce|hoi sin|hoysin|hoisen|hoison sauce|hoi sin sauce|peking sauce
+gochujang|gochujang sauce|gochujang mayo|gochuchang|kochujang|korean chili paste|gochujang glaze|gochugang|korean pepper paste|gochujang aioli

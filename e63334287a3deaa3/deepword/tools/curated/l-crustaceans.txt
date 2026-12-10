@@ -2,29 +2,359 @@ list: crustaceans
 # Curated answers for the list "crustaceans" (bank file l-crustaceans.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   438 | Name a crustacean (crabs, shrimps and their relatives)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show crustaceans prints them).
 # Then: node tools/curate.js check crustaceans
+#
+# The data is mostly American crayfish, cave amphipods and lobsters named by fishery scientists. This file ranks
+# what people say, adds the names the data missed (seafood counter, aquarium shop, rock pool, pet isopods) and
+# drops rows that are not names.
+# Not crustaceans, and left out on purpose (people do say them): horseshoe crab, trilobite, sea spider.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class of 100 says, most said first.
+crab
+lobster
+shrimp
+--- 3
+crayfish
+prawn
+hermit crab
+krill
+barnacle
+king crab
+blue crab
+--- 10
+snow crab
+spider crab
+dungeness crab
+fiddler crab
+spiny lobster
+langoustine
+stone crab
+soft shell crab
+american lobster
+tiger prawn
+king prawn
+ghost crab
+mud crab
+copepod
+water flea
+cleaner shrimp
+ghost shrimp
+cherry shrimp
+land crab
+red crab
+--- 30
+# Past here an answer scores 70: the kinds a seafood menu, a rock pool or a fish tank teaches you, group words,
+# and the everyday animal with "common" or a colour or a place in front of it.
+slipper lobster
+squat lobster
+shore crab
+brown crab
+mitten crab
+pea crab
+porcelain crab
+decorator crab
+fairy shrimp
+amphipod
+yabby
+sally lightfoot crab
+freshwater crab
+freshwater shrimp
+swimming crab
+sand flea
+european lobster
+acorn barnacle
+red swamp crayfish
+signal crayfish
+antarctic krill
+true crabs
+true lobsters
+decapod
+red lobster
+rock crabs
+mole crabs
+sea louse
+pill woodlouse
+land hermit
+common hermit crab
+caribbean hermit crab
+common shrimp
+common prawn
+whiteleg shrimp
+northern prawn
+giant freshwater prawn
+feeder shrimp
+blue swimmer crab
+florida stone crab
+flathead lobster
+california spiny lobster
+common spiny lobster
+ornate spiny lobster
+japanese spiny lobster
+atlantic ghost crab
+blue land crab
+red rock crab
+atlantic rock crab
+jonah crab
+japanese mitten crab
+great spider crab
+pacific blue swimming crab
+lady crab
+calico crab
+green shore crab
+purple shore crab
+northern krill
+pacific krill
+giant acorn barnacle
+giant antarctic isopod
+cave crayfish
+rusty crayfish
+blue crayfish
+swamp crayfish
+river crayfish
+rock crayfish
+florida crayfish
+redclaw
+yellow crab
+purple crab
+green lobster
+japanese lobster
+african lobster
+china lobster
+banded cleaner shrimp
+scarlet cleaner shrimp
+odontodactylus
+tiger mantis shrimp
+common rough woodlouse
+common shiny woodlouse
+common striped woodlouse
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for: the famous puncher, the famous climber, the land one from under a
+# flowerpot, the pet in a packet, and so on.
+mantis shrimp
+coconut crab
+woodlouse
+brine shrimp
+snapping shrimp
+isopod
+goose barnacle
+tadpole shrimp
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a joy to think of: the crab with a warrior's face on its back, the hairy-armed one from
+# deep-sea vents, the one that waves anemones like pom-poms, the beach artist that leaves balls of sand, the
+# louse that takes the place of a fish's tongue, the tiny wood borer that sank piers, the stick-thin "shrimp"
+# on seaweed, and the crayfish that clones itself.
+heikegani
+yeti crab
+boxer crab
+sand bubbler crab
+tongue-eating louse
+gribble
+skeleton shrimp
+marbled crayfish
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+crayfish|mudbug|mud bug|mudbugs|crawdaddy|crawdaddies|crayfishes|freshwater lobster|mountain lobster|craw fish|cray fish
+hermit crab|hermit|hermits
+krill|euphausiid|krill shrimp
+king crab|king crabs|alaska king crab|alaskan crab
+blue crab|maryland blue crab|chesapeake blue crab|maryland crab|blue claw crab|jimmy crab
+snow crab|opilio|opilio crab|queen crab|opies
+dungeness crab|dungeness|dungeness crabs|dungies
+fiddler crab|calling crab|fiddler crabs
+spider crab|japanese giant spider crab
+coconut crab|birgus latro|coconut crabs
+mantis shrimp|stomatopod|prawn killer|thumb splitter|mantis shrimps|sea mantis|mantis prawn
+woodlouse|rolie polie|rollie pollie|roly-poly|roly polies|armadillo bug|chiggypig|cheeselog|cheesy bug|pillbugs|rolly pollies|chuggy pig|butcher boy|sowbug|sowbugs|rollie polly|rolly polly|roley poley
+langoustine|dublin bay prawn|nephrops|langoustines|norway lobsters
+spiny lobster|langouste|spiny lobsters|rock lobsters|florida lobster|florida spiny lobster
+stone crab|stone crabs
+mud crab|mangrove crab|giant mud crab|mangrove mud crab
+shore crab|european green crab|european shore crab|common shore crab
+brown crab|cromer crab
+mitten crab|chinese hairy crab|shanghai hairy crab
+pea crab|oyster crab|mussel crab
+porcelain crab|anemone crab|porcelain anemone crab
+boxer crab|pom-pom crab|pompom crab|cheerleader crab|mosaic boxer crab
+yeti crab|hoff crab|kiwa|yeti lobster|kiwa hirsuta
+slipper lobster|shovelnose lobster|shovel nosed lobster|flat lobster
+squat lobster|langostino|langostino lobster|galatheid|munida|lobster krill
+american lobster|northern lobster|canadian lobster|new england lobster|homarus americanus
+european lobster|homarus gammarus
+tiger prawn|tiger shrimp|giant tiger prawn|black tiger prawn|jumbo tiger prawn
+brine shrimp|artemia|sea-monkeys|brine shrimps|aqua dragons
+snapping shrimp|pistol shrimp|pistol shrimps|alpheid|snapping prawn|tiger pistol shrimp
+cherry shrimp|red cherry shrimp|neocaridina|blue velvet shrimp|blue dream shrimp
+amano shrimp|yamato shrimp|algae eating shrimp|japanese algae shrimp
+tadpole shrimp|shield shrimp|triop|dinosaur shrimp
+water flea|moina|water fleas|daphnid
+amphipod|scud|scuds|side swimmer|sideswimmer|amphipods|gammarus|gammarid
+isopod|bathynomus|deep sea isopod|giant deep sea isopod|isopods
+goose barnacle|percebes|gooseneck barnacles|goose barnacles|leaf barnacle
+acorn barnacle|rock barnacle|acorn barnacles
+box crab|shame faced crab|shame-faced crab|shamefaced crab
+opossum shrimp|mysis shrimp|mysid shrimp|mysids
+ostracod|mussel shrimp|ostracods
+skeleton shrimp|caprellid|caprella
+sand flea|beach hopper|beach hoppers
+sea slater|wharf roach
+yabby|yabbie
+true crabs|brachyuran
+true lobsters|clawed lobster|homarus
+land hermit|land hermit crab|terrestrial hermit crab
+caribbean hermit crab|purple pincher|purple pincher crab|purple claw hermit crab
+common shrimp|brown shrimp|sand shrimp|grey shrimp|gray shrimp|bay shrimp|crangon
+whiteleg shrimp|pacific white shrimp|vannamei|white leg shrimp|white shrimp
+giant freshwater prawn|freshwater prawn|malaysian prawn|giant malaysian prawn|macrobrachium
+california spot prawn|spot prawn|spot shrimp|spotted prawn
+flathead lobster|bay bug|bay lobster
+butterfly fan lobster|balmain bug
+australian spiny lobster|western rock lobster|western crayfish
+ornate spiny lobster|tropical rock lobster|ornate rock lobster|ornate lobster
+cape rock lobster|kreef|west coast rock lobster
+atlantic rock crab|peekytoe crab|peekytoe
+oates's spider crab|candy crab|soft coral crab
+banded cleaner shrimp|coral banded shrimp|banded boxer shrimp|barber pole shrimp
+striped bumblebee shrimp|bumblebee shrimp|bumble bee shrimp
+odontodactylus|peacock mantis shrimp|harlequin mantis shrimp|painted mantis shrimp|clown mantis shrimp
+sea louse|sea lice
+cyclopoid copepods|cyclops|cyclopoid
+water hoglouse|water louse|waterlouse|water slater|aquatic sowbug|hog louse|water hog louse
+marbled crayfish|marmorkrebs|marble crayfish|self cloning crayfish
+florida crayfish|electric blue crayfish|everglades crayfish|sapphire crayfish
+tasmanian giant freshwater crayfish|tasmanian giant crayfish|giant tasmanian crayfish|tayatea
+murray river crayfish|murray cray|murray crayfish|murray lobster
+redclaw|redclaw crayfish|red claw crayfish
+zarigani|japanese crayfish
+urugavian lobster|uruguayan lobster
+bismark burrowin crayfish|bismarck burrowing crayfish|bismark burrowing crayfish
+southern hooded shrimp|hooded shrimp
+# ---- crabs the data has no row for
+Blue swimmer crab|blue swimmer|flower crab|blue manna crab|blue swimming crab|blue swimmers
+Tanner crab|bairdi crab|bairdi
+Blue king crab
+Golden king crab|brown king crab
+Spanner crab|red frog crab|frog crab|kona crab
+Vampire crab|vampire crabs
+Halloween crab|moon crab|halloween moon crab|halloween land crab
+Rainbow crab|african rainbow crab|patriot crab
+Thai micro crab|micro crab
+Red claw crab|red clawed crab|red-clawed crab
+Teddy bear crab
+Orangutan crab|orang utan crab
+Harlequin crab|sea cucumber crab
+Coral crab|coral guard crab|guard crab
+Gall crab|coral gall crab
+Emerald crab|mithrax crab|green clinging crab|emerald mithrax
+Black land crab|purple land crab|zombie crab
+Pelagic red crab|tuna crab|red tuna crab
+Deep-sea red crab|deep sea red crab|red deepsea crab
+Paddle crab|new zealand paddle crab|nz paddle crab
+Porcupine crab
+Horned ghost crab|horn-eyed ghost crab|horn eyed ghost crab
+European spider crab|spiny spider crab|cornish king crab
+Strawberry hermit crab
+Ecuadorian hermit crab
+Blue leg hermit crab|blue legged hermit crab|dwarf blue leg hermit crab|blue leg hermit
+Scarlet hermit crab|scarlet reef hermit crab|red reef hermit crab
+# ---- lobsters and their look-alikes
+Hairy squat lobster|pink hairy squat lobster|fairy crab|pink squat lobster
+Mud lobster|mangrove lobster
+Lobsterette
+# ---- shrimps and prawns: fish counter, reef tank, freshwater tank
+Northern prawn|northern shrimp|coldwater shrimp|cold water prawn|pink shrimp|pandalus|maine shrimp|sweet shrimp|amaebi|ama ebi
+Rock shrimp
+Royal red shrimp|royal reds
+Banana prawn|banana shrimp|white banana prawn
+School prawn
+Kuruma prawn|japanese tiger prawn|kuruma shrimp|kuruma ebi
+Endeavour prawn
+Argentine red shrimp|argentine red prawn
+Carabinero|scarlet prawn|cardinal prawn|carabineros|scarlet shrimp
+Chameleon prawn
+Rockpool prawn|rock pool prawn|rockpool shrimp
+Mud shrimp|blue mud shrimp
+Peppermint shrimp
+Fire shrimp|blood shrimp|blood red fire shrimp|red fire shrimp
+Harlequin shrimp
+Emperor shrimp
+Anemone shrimp|glass anemone shrimp
+Pederson cleaner shrimp|pederson's cleaner shrimp|pedersons shrimp|pederson shrimp
+Camel shrimp|hinge beak shrimp|dancing shrimp|hingebeak shrimp|candy shrimp
+Marble shrimp|saron shrimp
+Crystal red shrimp|bee shrimp|crystal shrimp|crystal black shrimp|red bee shrimp
+Bamboo shrimp|wood shrimp|singapore flower shrimp|fan shrimp
+Vampire shrimp|african fan shrimp|giant african filter shrimp|viper shrimp
+Cardinal shrimp|sulawesi shrimp|cardinal sulawesi shrimp
+Opae ula|hawaiian red shrimp|volcano shrimp|opaeula|anchialine shrimp
+Clam shrimp
+# ---- crayfish
+Dwarf crayfish|mexican dwarf crayfish|cpo crayfish|dwarf orange crayfish|orange dwarf crayfish
+Bristly cave crayfish
+# ---- the small and the strange
+Tongue-eating louse|tongue eating louse|tongue eating isopod|tongue-eating isopod|tongue biter|cymothoa|cymothoa exigua|tongue eater
+Rubber ducky isopod|rubber duck isopod|rubber ducky
+Swift woodlouse|dairy cow isopod|smooth slater
+Plum woodlouse|powder blue isopod|powder orange isopod
+Zebra pill bug|zebra isopod|zebra pillbug
+Dwarf white isopod|dwarf white woodlouse|dwarf whites
+Fish louse|fish lice|argulus|carp louse|common fish louse
+Anchor worm|lernaea
+Sea firefly|cypridina|umihotaru
+Sacculina|parasitic barnacle|rhizocephalan
+Phronima|pram bug|barrel shrimp|barrel amphipod
+Cumacean|comma shrimp
+Cephalocarid|horseshoe shrimp
+Mystacocarid
+Branchiopod
+Tanaid
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Science words for a branch of the family tree, and "stygofauna", which means everything that lives in
+# groundwater, crustacean or not.
+pleocyematans
+macrobrachians
+palaemonids
+palaemonoideans
+ascothoracidans
+nectocrabs
+epialtid crabs
+Stygofauna
+# Second copies of answers the list already has under their everyday names (the names come back as spellings).
+Common shore crab
+Sowbugs
+Scuds
+Mud Bug
+Beach Hoppers
+# A female blue crab (a soup name), not a kind of crab.
+She Crab
+# Names a translation program mangled past recognising.
+Huang Ze Gray Crab
+Yuen Chak Thick Crab
+Blue-grey Ze Crab
+Qiu Shi Ze Crab
+Gray-taek Crab
+Ze Great Crab
+Ze Significant Tooth Crab
+Wide-taek Crab
+Fine Ashisawa Crab
+Chak Ko Shan Crab
+Nan Xize Crab
+Wu Ze Large Crab
+To Lanze Crab
+# A real name, but not one for a school game.
+Phallic Crayfish
+# Typed with a Greek letter for its first B, so nobody could ever enter it. Added back in plain letters above.
+Βristly Cave Crayfish
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+odontodactylus|Peacock mantis shrimp
+zarigani|Japanese crayfish
+bismark burrowin crayfish|Bismarck burrowing crayfish
+urugavian lobster|Uruguayan lobster
+land hermit|Land hermit crab

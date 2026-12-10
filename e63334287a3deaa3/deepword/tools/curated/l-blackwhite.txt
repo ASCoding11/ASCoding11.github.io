@@ -1,30 +1,494 @@
 list: blackwhite
-# Curated answers for the list "blackwhite" (bank file l-blackwhite.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "blackwhite" (bank file l-blackwhite.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
 #   656 | Name an animal that is black and white
-# One answer per line, in any spelling the list accepts (node tools/curate.js show blackwhite prints them).
+# Every add is an animal whose usual coat, plumage or pattern is black and white (a small accent of another colour,
+# like a puffin's bill, is allowed). Sub-groups worked through: wild mammals, whales and seals, farm breeds, dog
+# and rabbit breeds, penguins, sea birds, water birds, birds of prey, small birds, reptiles and amphibians, fish,
+# insects and spiders, and sea creatures. Farm and pet breeds are spellings of their animal where the list has it.
 # Then: node tools/curate.js check blackwhite
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first.
+zebra
+panda
+penguin
+--- 3
+cow
+skunk
+orca
+dalmatian
+panda bear
+cat
+dog
+--- 10
+horse
+badger
+border collie
+husky
+pig
+rabbit
+goat
+sheep
+ostrich
+stork
+chicken
+holstein
+raccoon
+seagull
+pelican
+woodpecker
+duck
+goose
+emperor penguin
+swan
+--- 30
+# Past here an answer scores 70: right, but seldom the first thought.
+king penguin
+adelie penguin
+chinstrap penguin
+african penguin
+gentoo penguin
+osprey
+albatross
+gannet
+tern
+swallow
+chickadee
+loon
+crane
+heron
+ibis
+hornbill
+toucan
+condor
+vulture
+kingfisher
+crow
+zebra finch
+zebra shark
+zebrafish
+angelfish
+clownfish
+damselfish
+butterflyfish
+king snake
+jumping spider
+gibbon
+pinto
+appaloosa
+shetland sheepdog
+boston terrier
+old english sheepdog
+great dane
+papillon
+shih tzu
+spaniel
+jack russell
+french bulldog
+guinea pig
+hamster
+mouse
+rat
+ferret
+pigeon
+minke whale
+humpback whale
+manta ray
+whale shark
+tasmanian devil
+giant anteater
+okapi
+wildebeest
+oryx
+hen
+newfoundland
+friesian
+secretary bird
+cabbage white
+bumblebee bat
+rockhopper penguin
+macaroni penguin
+magellanic penguin
+guineafowl
+porcupine
+snowy owl
+moorish idol
+bald faced hornet
+tiger mosquito
+koi
+narwhal
+harp seal
+coot
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+tapir
+honey badger
+puffin
+lemur
+magpie
+snow leopard
+white tiger
+bald eagle
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable and a small joy: the long-cloaked monkey, the wader with the upturned bill, the "Oreo" cow, the
+# little panda-patterned dolphin, Africa's skunk look-alike, the seal wrapped in white ribbons, the moth from the
+# textbook on evolution, and the small white duck with a black mask.
+colobus monkey
+avocet
+belted galloway
+commerson's dolphin
+zorilla
+ribbon seal
+peppered moth
+smew
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers that few people would find.
+indri
+sifaka
+razorbill
+guillemot
+murre
+auk
+eider
+tufted duck
+magpie lark
+butcherbird
+currawong
+lark bunting
+bobolink
+banded sea snake
+marbled white butterfly
+zebra swallowtail
+striped polecat
+spotted skunk
+hampshire pig
+landseer
+japanese chin
+penguin fish
+dall's porpoise
+numbat
+sable antelope
+bontebok
+blackbuck
+lapwing
+house martin
+zebra spider
+pied wagtail
+oystercatcher
+ruffed lemur
+nuthatch
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+zebra|plains zebra|grevys zebra|mountain zebra
+cow|dairy cow|friesian cow|black and white cow|dutch belted|lakenvelder|randall cattle|panda cow|british white|white park cattle|speckle park
+holstein|holstein friesian
+belted galloway|oreo cow|belty|beltie
+cat|cow cat|bicolor cat|bicolour cat|magpie cat|black and white cat|kitten|tuxedo
+dog|puppy|mutt
+horse|paint horse|irish cob|tobiano|pony|shetland pony
+pig|berkshire pig|gloucestershire old spots|pietrain|spotted pig|piglet
+hampshire pig|british saddleback|wessex saddleback
+goat|bagot goat|british alpine|alpine goat|valais blackneck|peacock goat
+sheep|jacob sheep|valais blacknose|suffolk sheep|dorper|zwartbles|scottish blackface|blackface sheep|lamb
+rabbit|english spot|checkered giant|hotot|blanc de hotot|dwarf hotot|himalayan rabbit|californian rabbit|magpie harlequin|bunny
+guinea pig|dutch guinea pig|himalayan guinea pig|magpie guinea pig
+hamster|panda bear hamster|panda hamster|dalmatian hamster
+rat|hooded rat|fancy rat
+ferret|panda ferret
+chicken|barred rock|plymouth rock|barred plymouth rock|dominique|light sussex|silver laced wyandotte|ancona chicken|silver spangled hamburg|lakenvelder chicken|silver sebright|light brahma|cuckoo marans|rooster
+duck|muscovy duck|ancona duck|muscovy
+husky|siberian husky|alaskan husky
+spaniel|english springer spaniel
+skunk|striped skunk|hooded skunk
+badger|european badger|american badger
+penguin|penguins
+african penguin|black footed penguin|cape penguin
+magpie|eurasian magpie|black billed magpie|australian magpie|yellow billed magpie|maggie
+seagull|great black backed gull|black backed gull|lesser black backed gull|kelp gull|black headed gull|laughing gull
+tern|sooty tern|arctic tern|common tern|black tern
+albatross|black browed albatross|laysan albatross|wandering albatross|mollymawk
+gannet|northern gannet
+stork|white stork|wood stork|marabou stork|saddle billed stork|black necked stork|jabiru
+crane|whooping crane|red crowned crane|black necked crane|japanese crane
+heron|pied heron|night heron|black crowned night heron
+ibis|australian white ibis|bin chicken|black headed ibis
+pelican|white pelican|american white pelican|australian pelican
+goose|brant|brent goose|snow goose
+swan|black necked swans
+loon|common loon|great northern diver|diver|black throated diver|arctic loon|pacific loon
+eider|common eider|king eider|spectacled eider|stellers eider
+woodpecker|hairy woodpecker|pileated woodpecker|ladder backed woodpecker|acorn woodpecker|red headed woodpecker|black backed woodpecker|white headed woodpecker|nuttalls woodpecker
+chickadee|black capped chickadee|carolina chickadee|mountain chickadee
+nuthatch|white breasted nuthatch
+vulture|king vulture|egyptian vulture|palm nut vulture
+condor|california condor
+hornbill|great hornbill|oriental pied hornbill|pied hornbill|rhinoceros hornbill|trumpeter hornbill|black and white casqued hornbill
+toucan|toco toucan
+kingfisher|crested kingfisher
+oystercatcher|pied oystercatcher|american oystercatcher|eurasian oystercatcher
+avocet|pied avocet|american avocet
+pied wagtail|white wagtail
+butcherbird|pied butcherbird
+currawong|pied currawong
+clownfish|black ocellaris|darwin clownfish|black and white clownfish
+damselfish|humbug damselfish|three stripe damselfish|domino damsel|humbug|striped damselfish
+butterflyfish|banded butterflyfish|black and white butterflyfish
+zebrafish|zebra danio
+king snake|eastern kingsnake|speckled kingsnake|chain kingsnake|kingsnake
+banded sea snake|banded sea krait|yellow lipped sea krait
+jumping spider|bold jumping spider|zebra jumping spider|daring jumping spider
+giant anteater|ant bear
+humpback whale|humpbacks
+oryx|arabian oryx
+ruffed lemur|black and white ruffed lemur
+colobus monkey|black and white colobus|guereza|mantled guereza|king colobus|angola colobus
+commerson's dolphin|panda dolphin|skunk dolphin
+cabbage white|large white|small white
+great dane|harlequin dane
+tapir|asian tapir
+honey badger|ratel
+# ---- wild mammals
+White faced capuchin|white headed capuchin|capuchin|white throated capuchin
+White faced saki
+White cheeked gibbon
+Black and white snub nosed monkey|yunnan snub nosed monkey|black snub nosed monkey
+Diana monkey
+Porcupine|crested porcupine|african porcupine
+Striped possum
+Eastern quoll
+Spotted bat
+Pied bat|badger bat|panda bat
+Stink badger|teledu
+Hog badger
+Ferret badger
+Hog nosed skunk
+Striped weasel|african striped weasel
+Marbled polecat
+African civet|civet
+Malayan civet
+Genet|common genet
+Linsang|banded linsang
+Silver fox
+Marble fox
+Ermine|winter stoat
+Knabstrupper
+# ---- whales, dolphins and seals
+Ribbon seal|banded seal
+Harp seal|saddleback seal
+Hourglass dolphin
+Right whale dolphin|southern right whale dolphin|northern right whale dolphin
+Pacific white sided dolphin
+White beaked dolphin
+Dusky dolphin
+Hectors dolphin|maui dolphin
+Heavisides dolphin
+Spectacled porpoise
+Bowhead whale|bowhead
+Right whale|southern right whale
+Narwhal
+Strap toothed whale
+# ---- dog breeds
+Alaskan malamute|malamute
+Alaskan klee kai|klee kai
+Karelian bear dog
+English setter
+Pointer|english pointer
+Portuguese water dog
+Bearded collie
+Bull terrier
+Staffordshire bull terrier|staffy
+Pit bull|pitbull
+Greyhound
+Whippet
+Fox terrier|wire fox terrier|smooth fox terrier
+Rat terrier
+Parti poodle
+Munsterlander|large munsterlander
+Stabyhoun|stabij
+Canaan dog
+Mcnab dog|mcnab
+Australian shepherd|aussie
+Pyrenean mastiff
+Russo european laika
+Lapponian herder
+# ---- penguins
+Humboldt penguin
+Magellanic penguin
+Galapagos penguin
+Rockhopper penguin|rockhopper
+Macaroni penguin
+Royal penguin
+Fiordland penguin
+Snares penguin
+Erect crested penguin
+Yellow eyed penguin
+# ---- sea birds
+Great auk
+Little auk|dovekie
+Black guillemot|tystie
+Murrelet|ancient murrelet
+Tufted puffin
+Horned puffin
+Manx shearwater|shearwater
+Cape petrel|pintado petrel|cape pigeon
+Storm petrel|wilsons storm petrel
+Black skimmer|skimmer
+Pied cormorant|pied shag|imperial shag|king shag|blue eyed shag
+Crab plover
+# ---- water birds
+Magpie goose
+Goldeneye|common goldeneye
+Bufflehead
+Smew
+Hooded merganser
+Long tailed duck|oldsquaw
+Scaup|greater scaup|lesser scaup
+Ring necked duck
+Surf scoter|velvet scoter|white winged scoter
+Radjah shelduck
+Comb duck|knob billed duck
+Western grebe|clarks grebe
+Coot|american coot|eurasian coot
+Black winged stilt|pied stilt|black necked stilt|stilt
+Blacksmith lapwing|blacksmith plover
+Grey plover|black bellied plover
+Turnstone|black turnstone|ruddy turnstone
+Egyptian plover
+Silver pheasant
+Guineafowl|guinea fowl|helmeted guineafowl|guinea hen
+Royal palm turkey
+# ---- birds of prey
+Stellers sea eagle
+Harpy eagle
+Black and white hawk eagle
+Swallow tailed kite
+Black shouldered kite|white tailed kite|black winged kite
+Pied harrier
+Pied falconet
+Snowy owl
+Black and white owl
+# ---- small birds
+Black and white warbler
+Blackpoll warbler
+Black throated gray warbler
+Snow bunting
+Junco|dark eyed junco
+Eastern kingbird
+Black phoebe
+Shrike|fiscal shrike|loggerhead shrike|southern fiscal|great grey shrike|magpie shrike
+Willie wagtail|willy wagtail
+Pied fantail
+Pied flycatcher|collared flycatcher
+Pied bush chat|pied bushchat
+Wheatear|pied wheatear
+Forktail|white crowned forktail|spotted forktail
+Magpie robin|oriental magpie robin
+Hooded robin
+Ring ouzel
+Pied myna|pied starling|asian pied starling
+Bali myna|bali starling
+Pied babbler|southern pied babbler
+Pied cuckoo|jacobin cuckoo
+Pied imperial pigeon|torresian imperial pigeon|nutmeg pigeon
+Pied triller|white winged triller|triller
+Pied water tyrant
+Magpie tanager
+Magpie mannikin|black and white mannikin
+Black and white seedeater
+Black and white antbird
+Barred antshrike
+Clarks nutcracker
+White throated swift
+Zebra dove
+Sapsucker|yellow bellied sapsucker|williamsons sapsucker
+Ivory billed woodpecker
+# ---- reptiles and amphibians
+Tegu|argentine black and white tegu|black and white tegu
+Krait|many banded krait|common krait
+Bandy bandy|bandy bandy snake
+Zebra cobra|zebra spitting cobra|zebra snake
+Diamondback terrapin
+Leatherback turtle|leatherback sea turtle|leatherback
+Amazon milk frog|milk frog
+Marbled salamander
+Slimy salamander|white spotted slimy salamander
+# ---- fish
+Moorish idol
+Bannerfish|pennant coralfish|heniochus|schooling bannerfish
+Convict cichlid|zebra cichlid
+Convict tang|convict surgeonfish
+Zebra pleco
+Panda cory|panda catfish|panda corydoras
+Panda goldfish|panda moor|panda oranda
+Koi|shiro utsuri|kumonryu
+Dalmatian molly|marble molly
+Striped raphael catfish
+Spotted drum|jackknife fish|highhat
+Sheepshead|convict fish
+Atlantic spadefish|spadefish
+Zebra moray
+Snowflake moray|snowflake eel
+Banded snake eel
+Zebra seahorse
+Guineafowl puffer
+Saddled puffer|black saddled toby|valentini puffer
+Panther grouper|humpback grouper|barramundi cod
+Clown triggerfish
+Banggai cardinalfish
+Archerfish
+Black ghost knifefish
+Magpie perch
+Old wife
+Pilot fish|pilotfish
+# ---- insects and spiders
+Bald faced hornet|white faced hornet
+Mason wasp|four toothed mason wasp
+Ashy mining bee
+Panda ant
+Tiger mosquito|asian tiger mosquito|yellow fever mosquito|aedes mosquito
+Phantom crane fly
+Paper kite butterfly|rice paper butterfly|large tree nymph|tree nymph butterfly
+Black veined white
+White admiral
+Checkered white
+Checkered skipper|grizzled skipper
+Peppered moth
+Giant leopard moth
+Leopard moth|wood leopard moth
+Magpie moth
+Ermine moth|white ermine
+Police car moth
+Domino cockroach|seven spotted roach
+Asian longhorned beetle|asian longhorn beetle
+Banded alder borer
+Cottonwood borer
+Eyed click beetle
+Ironclad beetle|texas ironclad beetle
+Domino beetle
+Spotted lanternfly nymph|lanternfly nymph
+Zebra tarantula|costa rican zebra tarantula
+White knee tarantula|brazilian whiteknee tarantula|whiteknee tarantula
+Spiny orb weaver|spiny backed orbweaver|spinybacked orbweaver
+# ---- shells, shrimps and other sea creatures
+Zebra mussel
+Zebra crab
+Panda shrimp|crystal black shrimp|black bee shrimp
+Zebra isopod
+Dairy cow isopod
+Panda king isopod
+Dalmatian isopod
+Dotted nudibranch|funeral nudibranch|jorunna
+Sea bunny
+Banded sea urchin
+Egg cowrie
+Magpie shell|west indian top shell
+Striped pyjama squid|pyjama squid|pajama squid
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

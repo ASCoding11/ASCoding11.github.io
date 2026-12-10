@@ -135,6 +135,13 @@ common dolphin
 goblin shark
 colossal squid
 puffin
+sturgeon
+hake
+whiting
+sprat
+turbot
+yellowfin tuna
+kingfish
 
 [lure]
 # The "clever" sea creatures that everyone thinks only they know.
@@ -324,6 +331,7 @@ Soldierfish
 Squirrelfish
 Lizardfish
 Clingfish
+Sarcastic fringehead|fringehead
 Pearlfish
 Weedy seadragon|weedy sea dragon|common seadragon
 Pygmy seahorse

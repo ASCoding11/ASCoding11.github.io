@@ -1,0 +1,197 @@
+list: bigcats
+# Curated answers for the list "bigcats" (bank file l-bigcats.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   62 | Name a big cat (or any wild cat)
+# Then: node tools/curate.js check bigcats
+#
+# A nearly closed set: every living wild cat species (the tilcayo of Bolivia, named in September 2026, is the
+# newest; checked December 2026), the subspecies and colour forms people name, the zoo hybrids, and the best-known
+# extinct cats. Not accepted on purpose: pet breeds (Bengal, Savannah), and cat-like animals that are not cats
+# (hyena, civet, genet, fossa, the marsupial "lion"). This list also feeds allanimals.
+
+[said]
+# A class of students: the two everyone says, then the fast one.
+lion
+tiger
+cheetah
+--- 3
+leopard
+jaguar
+panther
+cougar
+lynx
+bobcat
+snow leopard
+--- 10
+# The second wave: the famous kinds of tiger and lion, the ocelot (every Minecraft player knows it), the lynxes.
+ocelot
+white tiger
+bengal tiger
+siberian tiger
+wildcat
+white lion
+african lion
+florida panther
+canada lynx
+tigon
+eurasian lynx
+amur leopard
+sumatran tiger
+iberian lynx
+asiatic lion
+king cheetah
+african leopard
+european wildcat
+cave lion
+leopard cat
+--- 30
+# Past here an answer scores 70: a big cat with a place or colour in front of it, and the small cats with plain names.
+jungle cat
+golden cat
+indian leopard
+persian leopard
+arabian leopard
+malayan tiger
+indochinese tiger
+south china tiger
+caspian tiger
+barbary lion
+asiatic cheetah
+american lion
+bali tiger
+javan tiger
+east african lion
+west african lion
+sri lankan leopard
+javan leopard
+cape lion
+sunda clouded leopard
+asiatic wildcat
+golden tiger
+
+[lure]
+# The "clever" picks lots of players reach for: the grumpy-faced manul and the big-eared caracal of the internet,
+# the sabre-tooth, the liger, and the three small-big cats from every zoo.
+pallas cat
+sabertooth
+liger
+caracal
+serval
+sand cat
+clouded leopard
+
+[gem]
+# Real, findable, and a small joy to think of.
+# The smallest wild cat in the world, from India and Sri Lanka.
+rusty spotted cat
+# Africa's smallest cat and its most successful hunter.
+black footed cat
+# A cat that swims and dives for its dinner.
+fishing cat
+# The tree cat that can climb down a trunk head first.
+margay
+# A long, low, plain-coated cat that looks more like an otter.
+jaguarundi
+# The smallest cat of the Americas, from Chile.
+kodkod
+# The first new living cat species named in over a century (Bolivia, 2026).
+tilcayo
+andean mountain cat
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+lion|lioness|lion cub|king of the jungle|king of beasts
+tiger|tigress|tiger cub
+cheetah|hunting leopard
+leopard|leopardess|spotted leopard
+jaguar|onca|el tigre
+panther|black jaguar|black leopard|melanistic leopard|melanistic jaguar
+cougar|painter|mountain screamer|ghost cat
+lynx|lynx cat
+bobcat|bob cat
+snow leopard|ounce|irbis
+ocelot|painted leopard
+serval|serval cat|black serval|melanistic serval
+caracal|caracal cat|rooikat
+jaguarundi|otter cat|weasel cat|jaguarondi|yaguarundi
+sabertooth|saber tooth cat|sabre tooth cat|sabretooth cat|sabertooth cat
+bengal tiger|royal bengal tiger|indian tiger
+white tiger|bleached tiger
+pallas cat|pallas
+wildcat|felis silvestris
+asiatic lion|gir lion
+barbary lion|atlas lion|north african lion
+amur leopard|far eastern leopard|manchurian leopard|korean leopard
+persian leopard|anatolian leopard|caucasian leopard
+sri lankan leopard|ceylon leopard
+malayan tiger|malaysian tiger
+indochinese tiger|corbetts tiger
+caspian tiger|persian tiger
+oncilla|tigrillo|tigrina
+jungle cat|swamp lynx|jungle lynx
+asiatic wildcat|indian desert cat|asian wildcat|asian steppe wildcat
+arabian wildcat|gordons wildcat
+east african lion|maasai lion
+tilcayo|tilcayo cat|bolivian tiger cat
+terrible cat|dinofelis
+scimitar cat|homotherium
+leopon|leopard lion hybrid
+pumapard|puma leopard hybrid
+tuscany lion|tuscany jaguar
+clouded tiger cat|cloud forest tiger cat
+iriomote cat|iriomote wildcat|iriomote yamaneko
+kodkod|huina
+andean mountain cat|gato andino
+black footed cat|blackfooted cat
+european wildcat|highland tiger|forest wildcat
+# ---- living cats the list is missing
+Tsushima leopard cat|tsushima cat|amur leopard cat|far eastern forest cat|tsushima yamaneko
+Southern pampas cat|pajeros
+Uruguayan pampas cat|munoas pampas cat
+Sardinian wildcat|sardinian wild cat
+Mexican bobcat
+Newfoundland lynx
+Eastern cougar|eastern puma|eastern panther|eastern mountain lion
+North American cougar|north american puma
+South American cougar|south american puma
+Ethiopian lion|abyssinian lion|addis ababa lion
+Tsavo lion|maneless lion|tsavo man eater
+# ---- colour forms
+Golden tiger|golden tabby tiger|strawberry tiger
+Black tiger|melanistic tiger|pseudo melanistic tiger
+Strawberry leopard|erythristic leopard|pink leopard|red leopard
+# ---- zoo hybrids
+Jaglion|jaguar lion hybrid
+Liliger
+Litigon
+Tiliger
+Titigon
+Jagupard|jagulep|leguar|lepjag
+Blynx|lynxcat|bobcat lynx hybrid
+Caraval|servical
+# ---- extinct cats
+Machairodus
+Megantereon
+Xenosmilus
+Metailurus
+American cheetah|miracinonyx
+Giant cheetah
+European jaguar
+Mosbach lion|panthera fossilis
+Beringian cave lion
+Longdan tiger
+Ngandong tiger
+Wanhsien tiger
+Issoire lynx
+Proailurus
+Pseudaelurus
+
+[drop]
+# A legend, not an animal: the "spotted lion" of Kenya has never been shown to exist.
+Marozi
+
+[show]
+tilcayo|Tilcayo
+terrible cat|Dinofelis

@@ -76,6 +76,8 @@ chinese eggplant
 chinese radish
 chinese gooseberry
 camote
+campari tomato
+chinese white cabbage
 
 [lure]
 # The C answers people pick to be clever.
@@ -104,4 +106,8 @@ canistel
 
 
 [drop]
-
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+cotoneaster berry
+chinaberry
+coralberry

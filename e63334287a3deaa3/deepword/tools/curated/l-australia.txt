@@ -1,0 +1,332 @@
+list: australia
+# Curated answers for the list "australia" (bank file l-australia.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   76 | Name an animal from Australia
+# The data is strong on named species (every honeyeater and dunnart) and weak on what people actually type: the
+# plain kind ("snake", "spider", "parrot", "bat"), the everyday Australian name ("saltie", "wedgie", "bin chicken")
+# and whole groups (sea life, insects, spiders, the old megafauna). Those are the adds. Each one lives wild in
+# Australia or its seas, or is a breed made there (kelpie, blue heeler). Left out on purpose: animals brought in
+# that only run wild there (rabbit, fox, buffalo), the kiwi, and the drop bear and bunyip, which are stories.
+# Then: node tools/curate.js check australia
+
+[said]
+# What a class says: the two on every postcard and the egg-laying oddity, then the rest of the zoo's Australia house.
+kangaroo
+koala
+platypus
+--- 3
+wombat
+emu
+dingo
+tasmanian devil
+kookaburra
+wallaby
+crocodile
+--- 10
+echidna
+cockatoo
+possum
+snake
+spider
+great white shark
+redback spider
+funnel web spider
+box jellyfish
+frilled lizard
+bandicoot
+galah
+budgie
+goanna
+huntsman spider
+taipan
+blue tongue lizard
+magpie
+black swan
+flying fox
+--- 30
+# Past here an answer scores 70: Australian animals most people know, but not the first to mind.
+brown snake
+tiger snake
+thorny devil
+bearded dragon
+rainbow lorikeet
+cockatiel
+tree kangaroo
+red kangaroo
+grey kangaroo
+wallaroo
+camel
+blue ringed octopus
+cane toad
+green tree frog
+dugong
+sea lion
+pelican
+fairy penguin
+wedge tailed eagle
+tawny frogmouth
+ibis
+death adder
+red bellied black snake
+shark
+python
+bat
+parrot
+rosella
+brush turkey
+lizard
+gecko
+skink
+sea turtle
+dolphin
+whale
+stingray
+barramundi
+kelpie
+blue heeler
+brumby
+wobbegong
+irukandji
+bluebottle
+witchetty grub
+bull ants
+freshwater crocodile
+carpet python
+sulphur crested cockatoo
+black cockatoo
+brushtail possum
+ringtail possum
+fur seal
+stonefish
+seagull
+owl
+coral
+yabby
+
+[lure]
+# The "nobody will say this" marsupials and birds that every proud animal fan says.
+quokka
+thylacine
+cassowary
+sugar glider
+bilby
+numbat
+quoll
+lyrebird
+
+[gem]
+# A wallaby the size of a cat, two small hopping marsupials most people have never heard named, a mouse-sized
+# hunter, the biggest lizard in the country, the native water rat, a thumbnail spider that dances with a
+# coloured fan, and a blind golden mole that swims through sand.
+pademelon
+potoroo
+bettong
+antechinus
+perentie
+rakali
+peacock spider
+marsupial moles
+
+[deep]
+
+[add]
+# ---- more spellings for animals the list has
+marlo|big red|red roo
+eastern grey kangaroo|grey kangaroo|gray kangaroo|forester kangaroo
+southern hairy nosed wombat|hairy nosed wombat
+rakali|water rat
+sea lion|australian sea lion
+australian king parrot|king parrot
+bell miner|bellbird
+superb fairywren|fairy wren|blue wren|superb fairy wren|superb blue wren
+magpie lark|peewee|pee wee|mudlark
+australian brushturkey|brush turkey|bush turkey|scrub turkey
+bush stone curlew|curlew|bush thick knee
+fairy penguin|penguin
+wedge tailed eagle|wedgie|wedgetail|eagle
+tawny frogmouth|frogmouth
+common bronzewing|bronzewing
+short tailed shearwater|shearwater|muttonbird|mutton bird
+australian wood duck|wood duck|maned duck
+crocodile|saltie|salty|estuarine crocodile
+goanna|monitor lizard|monitor
+bobtail lizard|shingleback|shingleback lizard|sleepy lizard|stumpy tail
+taipan|inland taipan|coastal taipan|fierce snake
+brown snake|eastern brown snake|eastern brown
+king brown snake|king brown
+eastern long necked turtle|long necked turtle|snake necked turtle
+green tree frog|tree frog|frog
+funnel web spider|funnel web|funnelweb
+redback spider|redback|red back spider
+huntsman spider|huntsman
+giant gippsland earthworm|giant earthworm
+bull ants|bull ant|bulldog ant
+torresian crow|crow
+# ---- mammals the list is missing
+Rat-kangaroo|rat kangaroo|musky rat kangaroo
+Bettong
+Agile wallaby
+Red-necked wallaby|red necked wallaby|bennetts wallaby|bennett's wallaby
+Hare-wallaby|hare wallaby
+Phascogale|wambenger
+Kultarr
+Mulgara
+Planigale
+Ningaui
+Ringtail possum|common ringtail possum|ringtail
+Pygmy possum
+Leadbeater's possum|leadbeaters possum|fairy possum
+Bat|microbat
+Hopping mouse|spinifex hopping mouse
+Melomys
+Stick-nest rat|stick nest rat
+Fur seal|australian fur seal|seal
+Humpback whale|whale
+Southern right whale
+Dolphin|bottlenose dolphin
+Snubfin dolphin|australian snubfin dolphin
+Kelpie|australian kelpie
+Blue heeler|australian cattle dog|cattle dog|red heeler|queensland heeler
+Australian terrier
+Silky terrier|australian silky terrier
+# ---- birds
+Parrot
+Black cockatoo
+Corella
+Currawong
+Butcherbird
+Australian raven|raven
+Honeyeater
+Wattlebird
+Whipbird|eastern whipbird
+Bowerbird
+Willie wagtail|willy wagtail
+Jabiru|black necked stork
+Spoonbill|royal spoonbill
+Heron|white faced heron
+Egret
+Bustard|australian bustard|plains turkey
+Masked lapwing|plover|spur winged plover
+Sea eagle|white bellied sea eagle
+Whistling kite
+Black kite|kite
+Nankeen kestrel|kestrel|australian kestrel
+Peregrine falcon|falcon
+Barn owl|owl
+Boobook|southern boobook|mopoke
+Owlet-nightjar|owlet nightjar|nightjar
+Welcome swallow|swallow
+Sacred kingfisher|kingfisher
+Azure kingfisher
+Rainbow bee-eater|rainbow bee eater|bee eater
+Dollarbird
+Noisy pitta|pitta
+Zebra finch|finch
+Firetail
+Pardalote
+Thornbill
+Silvereye
+Silver gull|seagull|gull
+Tern|crested tern
+Albatross|shy albatross
+Gannet|australasian gannet
+Cormorant|pied cormorant|shag
+Darter|australasian darter|snakebird
+Pacific black duck|black duck|duck
+Teal|grey teal
+# ---- reptiles and frogs
+Snake
+Python
+Lizard
+Gecko
+Skink
+Water dragon|australian water dragon|eastern water dragon
+Legless lizard|burtons legless lizard
+Carpet python|diamond python
+Scrub python|amethystine python
+Green tree python
+Copperhead|australian copperhead
+Bandy-bandy|bandy bandy
+Sea snake
+Tree snake|green tree snake|common tree snake
+Sea turtle|turtle|green turtle|green sea turtle
+Flatback turtle|flatback
+Loggerhead turtle|loggerhead
+Pig-nosed turtle|pig nosed turtle
+# ---- fish and other sea life
+Barramundi|barra
+Lungfish|queensland lungfish|australian lungfish
+Shark
+Wobbegong
+Port Jackson shark
+Grey nurse shark
+Tiger shark
+Bull shark
+Whale shark
+Stingray
+Manta ray
+Stonefish
+Clownfish
+Blue groper|groper|eastern blue groper
+Snapper
+Flathead
+Weedy seadragon|weedy sea dragon
+Seahorse
+Handfish|red handfish
+Irukandji|irukandji jellyfish
+Bluebottle|blue bottle
+Giant cuttlefish|australian giant cuttlefish
+Cone snail
+Crown-of-thorns starfish|crown of thorns starfish|crown of thorns
+Giant clam
+Coral
+Marron
+Moreton Bay bug|balmain bug
+Mud crab
+Rock lobster|crayfish|southern rock lobster
+Prawn|tiger prawn|banana prawn
+# ---- spiders, insects and other small things
+Spider
+White-tailed spider|white tailed spider|white tail spider
+Mouse spider
+Trapdoor spider
+Wolf spider
+Peacock spider
+Golden orb weaver|golden orb spider|orb weaver
+Bird-eating spider|bird eating spider|australian tarantula|whistling spider|barking spider|tarantula
+Scorpion
+Giant centipede|centipede
+Paralysis tick|tick
+Leech
+Witchetty grub|witchetty|witchety grub
+Christmas beetle
+Cicada|greengrocer cicada|green grocer
+Green ant|green tree ant|weaver ant
+Termite|magnetic termite
+Stick insect|goliath stick insect
+Ulysses butterfly|blue mountain swallowtail
+Cairns birdwing|birdwing butterfly
+Bush fly|blowfly|blowie
+Native bee|stingless bee|sugarbag bee
+Blue-banded bee|blue banded bee
+Velvet worm
+# ---- the lost giants
+Diprotodon|giant wombat
+Thylacoleo|marsupial lion
+Megalania
+Procoptodon|giant short faced kangaroo|giant kangaroo
+Genyornis
+Zygomaturus
+Quinkana
+Wonambi
+Muttaburrasaurus
+Australovenator
+Minmi
+Kronosaurus
+
+[drop]
+
+[show]
+marlo|Red kangaroo
+euro|Wallaroo
+flier|Whiptail wallaby

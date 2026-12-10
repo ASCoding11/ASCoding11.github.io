@@ -1,22 +1,75 @@
 prompt: 388 | Name a capital city with five letters or fewer
-# List "capitals", filter ^.{3}$|^.{4}$|^.{5}$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "capitals", filter: three, four or five characters. All 38 capitals on the list whose English name has
+# five letters or fewer are here, checked one by one, with La Paz (five letters and a space, so the filter missed
+# it: let in under [add]). Four more pass under a real short name of their own: Delhi (placed below: half the
+# world calls India's capital that), Wien and Praha (70) and Kotte.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# People count on their fingers through the capitals they think of first.
+paris
+tokyo
+rome
+--- 3
+seoul
+cairo
+oslo
+lima
+kyiv
+hanoi
+kabul
+--- 10
+delhi
+quito
+doha
+bern
+sofia
+riga
+accra
+abuja
+minsk
+dhaka
+baku
+rabat
+tunis
+dakar
+amman
+la paz
+sanaa
+juba
+suva
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Kotte (Sri Jayawardenepura Kotte), Sri Lanka's law-making capital, which the list keeps as a spelling of
+# Colombo. Without this line it would pay 70 here, because Colombo is on the list's said list. (Aden, Alofi and
+# Nuuk are deep already: no said line names them.)
+kotte
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# The Maldives, Samoa, East Timor, Togo, Cape Verde, Nauru, Liechtenstein and Bolivia's other capital.
+male
+apia
+dili
+lome
+praia
+yaren
+vaduz
+sucre
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Five letters: the space is not one.
+la paz
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Let through only by a short form or a misspelling that is not a five-letter name of the city: "d c", "otawa",
+# "cdmx", "riyad", "addis", "ouaga" and "tapei".
+washington
+ottawa
+mexico city
+riyadh
+addis ababa
+ouagadougou
+taipei
+# Lagos was Nigeria's capital until 1991: not a capital now.
+lagos

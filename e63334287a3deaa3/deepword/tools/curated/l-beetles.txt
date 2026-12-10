@@ -2,29 +2,292 @@ list: beetles
 # Curated answers for the list "beetles" (bank file l-beetles.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   437 | Name a kind of beetle
-# One answer per line, in any spelling the list accepts (node tools/curate.js show beetles prints them).
 # Then: node tools/curate.js check beetles
+#
+# The data has about 1,400 names, nearly all deep. This file ranks what people say, gives the famous kinds their
+# everyday names (ladybird, superworm, kabutomushi, cockchafer), adds well-known kinds the data has no row for,
+# and drops rows that are science words for a branch of the family tree, not names.
+# Not beetles, and left out on purpose (people do say them): cockroach, stink bug, earwig, bed bug.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class of 100 says, most said first.
+ladybug
+dung beetle
+stag beetle
+--- 3
+firefly
+scarab
+rhinoceros beetle
+june bug
+hercules beetle
+weevil
+japanese beetle
+--- 10
+ground beetle
+click beetle
+tiger beetle
+diving beetle
+longhorn beetle
+potato beetle
+boll weevil
+bark beetle
+carpet beetle
+rove beetle
+blister beetle
+leaf beetle
+cucumber beetle
+chafer
+atlas beetle
+elephant beetle
+pine beetle
+flour beetle
+soldier beetle
+jewel beetle
+--- 30
+# Past here an answer scores 70: kinds gardeners, pet keepers and pest controllers know, and the plain beetle
+# with a place or a number in front of it.
+flea beetle
+asian longhorned beetle
+burying beetle
+christmas beetle
+harlequin ladybird
+seven spot ladybird
+rose chafer
+sacred scarab
+figeater beetle
+woodworm
+larder beetle
+hide beetle
+stink beetle
+rice weevil
+bean weevil
+oil beetle
+lily beetle
+fungus beetle
+flower beetle
+ambrosia beetle
+powderpost beetle
+japanese rhinoceros beetle
+european rhinoceros beetle
+asian rhinoceros beetle
+eastern hercules beetle
+giant stag beetle
+2-spot ladybird
+convergent lady beetle
+devil's coach horse beetle
+varied carpet beetle
+black carpet beetle
+drugstore beetle
+wheat weevil
+red flour beetle
+confused flour beetle
+red palm weevil
+vine weevil
+may beetles
+giant mealworm beetle
+mexican bean beetle
+striped cucumber beetle
+spotted cucumber beetle
+american burying beetle
+southern pine beetle
+spruce beetle
+european spruce bark beetle
+green tiger beetle
+six spotted tiger beetle
+violet ground beetle
+cardinal beetle
+curculionids
+buprestid
+carabid beetle
+longicorn beetle
+flower chafer
+lesser mealworm
+ten-lined june beetle
+maize weevil
+khapra beetle
+saw-toothed grain beetle
+bess beetles
+fire beetles
+clown beetles
+pollen beetles
+tumblebugs
+ox beetles
+water scavenger beetle
+northern cockchafer
+glowworm beetles
+cigarette beetle
+european chafers
+rainbow scarab
+sawyers
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+bombardier beetle
+goliath beetle
+titan beetle
+deathwatch beetle
+glowworm
+mealworm
+emerald ash borer
+whirligig beetle
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of: the beetle a car can drive over, the weevil with a crane for a
+# neck, the one that drinks fog off its own back, the flat one shaped like a violin, the living gold bead, the
+# powder-blue pet that plays dead, the one that looks like a fossil, and the three-horned dung burier.
+ironclad beetle
+giraffe weevil
+fog basking beetle
+violin beetle
+tortoise beetle
+blue death feigning beetle
+trilobite beetle
+minotaur beetle
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+ladybug|ladybird|lady beetle|ladybird beetle|lady bird|ladybirds|ladybeetle|lady beetles|lady bugs|coccinellid|ladybug beetle|lady bird beetle
+dung beetle|dung roller|poop beetle|dung beetles
+stag beetle|pinching bug|pinch bug|lucanus cervus|kuwagata|stag horn beetle
+firefly|lightning beetle|lightningbug|lampyrid|fire flies|firefly beetle
+scarab|scarabs|scarab beetles
+rhinoceros beetle|rhino beetle|rhinocerous beetle|rhinoceros beetles|unicorn beetle|horned beetle|rhino beetles|rhinocerus beetle
+june bug|junebugs|june beetles
+hercules beetle|hercules|hercules beetles|western hercules beetle|grant's hercules beetle|grants hercules beetle|dynastes hercules
+weevil|snout weevil|weavil|weevle|weevel
+japanese beetle|japanese beetles|popillia japonica
+goliath beetle|goliath|goliathus|goliath beetles
+ground beetle|ground beetles|black ground beetle
+click beetle|click beetles|wireworm|wire worm|clicking beetle
+bombardier beetle|bombardier|bombadier beetle
+tiger beetle|tiger beetles
+diving beetle|predaceous diving beetle|diving beetles|dytiscid|water tiger
+longhorn beetle|longhorn|long horn beetle|longhorns|longhorn beetles
+glowworm|glowworms|glow worms|glow-worm
+potato beetle|colorado potatoe beetle|potato beetles
+mealworm|mealworms|meal worm|darkling|darkling beetles|meal worm beetle
+boll weevil|cotton boll weevil|bollweevil|boll weevils
+bark beetle|bark beetles|elm bark beetle
+pine beetle|pine bark beetle
+emerald ash borer|eab|ash borer|emerald ash borer beetle|emerald borer
+asian longhorned beetle|asian longhorn|alb|starry sky beetle
+deathwatch beetle|deathwatch|death watch beetle|death-watch beetle
+carpet beetle|carpet beetles|museum beetle
+flour beetle|flour beetles|flour bug
+whirligig beetle|whirligig beetles|whirlygig beetle|whirligigs|whirlygig
+rove beetle|rove beetles|staph beetle|staphylinid
+soldier beetle|soldier beetles|leatherwing|bloodsucker beetle|leather-winged beetle
+blister beetle|blister beetles
+burying beetle|burying beetles|gravedigger beetle|carrion beetles
+jewel beetle|jewel beetles
+chafer|cockchafer|common cockchafer|chafers|chafer beetle|spang beetle|billy witch
+titan beetle|titanus|titanus giganteus|giant titan beetle
+christmas beetle|christmas beetles|king christmas beetle
+oil beetle|oil beetles
+rose chafer|rose beetle
+harlequin beetle|harlequin longhorn
+lily beetle|scarlet lily beetle|red lily beetle|lily leaf beetle
+acorn weevil|nut weevil
+giraffe weevil|giraffe beetle
+violin beetle|ghost walker beetle|violin beetles
+tortoise beetle|tortoise beetles|gold bug|goldbug
+powderpost beetle|powderpost|powder post beetle
+woodworm|wood worm|woodworm beetle
+hide beetle|dermestid|skin beetle|flesh eating beetle|flesh-eating beetle|dermestids|flesh eating beetles
+stink beetle|pinacate|darkling stink beetle|head stander beetle
+ironclad beetle|iron clad beetle|diabolical iron clad beetle|ironclad
+fog basking beetle|namib beetle|fog beetle|fogstand beetle|fog-basking beetle
+dor beetle|dumbledor|earth-boring dung beetle|dor beetles
+sacred scarab|egyptian scarab|scarabaeus sacer|egyptian dung beetle
+figeater beetle|figeater|fig beetle|fig eater beetle|green fruit beetle
+harlequin ladybird|harlequin ladybug|multicolored asian lady beetle|asian ladybug|asian ladybeetle|halloween beetle
+seven spot ladybird|7 spot ladybird|seven-spot ladybird|seven spotted lady beetle|7-spot ladybird
+checkered beetle|ant beetle|chequered beetle
+sap beetle|picnic beetle
+flower beetle|flower scarab
+eyed click beetle|big eyed click beetle|eastern eyed click beetle
+caterpillar hunter|forest caterpillar hunter|searcher beetle
+giant mealworm beetle|superworm|super worm|zophobas|superworms
+bess beetles|bessbug|bess bug|patent leather beetle|passalid|betsy beetle
+japanese rhinoceros beetle|kabutomushi|kabuto|kabuto mushi|japanese horned beetle
+khapra beetle|khapra
+huhu beetle|huhu grub|huhu
+rosalia longicorn|rosalia|alpine longhorn|alpine longhorn beetle|rosalia alpina
+palo verde root borer|palo verde beetle
+tile-horned prionus|prionus
+viburnum leaf beetle|viburnum beetle
+mint leaf beatle|mint beetle|mint leaf beetle
+trilobite beetle|trilobite beetles
+blue death feigning beetle|death feigning beetle|blue death-feigning beetle|bdfb|blue feigning death beetle
+chilean stag beetle|darwin's stag beetle|grant's stag beetle
+squeak beetles|screech beetle
+clown beetles|hister beetle|hister
+jewel scarab|chrysina|golden scarab|gold scarab|golden jewel scarab
+sawyers|pine sawyer|sawyer beetle|sawyer
+straight snout weevils|primitive weevil|brentid|straight-snouted weevil
+steelblue lady beetle|steelblue ladybird|steel blue ladybird
+cellar beetle|churchyard beetle
+2-spot ladybird|2 spot ladybird|two-spot ladybird|two spotted ladybug
+devil's coach horse beetle|devils coach horse beetle|cocktail beetle
+
+european chafers|european chafer beetle
+squash lady beetle|squash beetle
+saw-toothed grain beetle|grain beetle|sawtoothed grain beetle|sawtooth grain beetle
+# ---- well-known kinds the data has no row for
+Water scavenger beetle|giant water scavenger beetle|great silver water beetle|silver water beetle|hydrophilus
+Crawling water beetle
+Headlight beetle|cucujo|fire click beetle|headlight elater|luminous click beetle
+Cigarette beetle|tobacco beetle|cigar beetle
+Feather-winged beetle|featherwing beetle|feather winged beetle
+Tumbling flower beetle
+False blister beetle
+Antlike flower beetle|ant-like flower beetle
+Toktokkie|tok tokkie|tok-tokkie|tapping beetle|tok tok beetle
+Sun beetle|pachnoda|sun beetles
+Frog-legged leaf beetle|frog beetle|frog legged beetle|frog legged leaf beetle
+Garden chafer|garden foliage beetle
+Summer chafer
+Caucasus beetle
+Neptune beetle
+Five-horned rhinoceros beetle|five horned rhinoceros beetle|five horned beetle
+Siamese rhinoceros beetle|fighting beetle|siamese fighting beetle
+Sabertooth longhorn beetle|sabertooth longhorn|macrodontia|macrodontia cervicornis|sabertooth beetle
+Western corn rootworm|corn rootworm|corn rootworm beetle
+Palm weevil|palm weevils
+Mealybug destroyer|mealybug ladybird
+22-spot ladybird|twenty two spot ladybird|22 spot ladybird
+14-spot ladybird|fourteen spot ladybird|14 spot ladybird
+Orange ladybird
+Cream-spot ladybird|cream spot ladybird
+Cave beetle|cave beetles
+Manticora|monster tiger beetle|african giant tiger beetle
+Rosemary beetle
+Strawberry seed beetle
+Lesser stag beetle
+Miyama stag beetle
+Saw stag beetle|sawtooth stag beetle|saw-tooth stag beetle
+Golden stag beetle
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Science words for a branch of the beetle family tree (not a name anyone gives a beetle), one name in another
+# language, one row whose name came out broken, and second copies of the lily beetle and the deathwatch beetle.
+polyphagans
+adephagans
+archostematans
+myxophagans
+elateriform
+scarabaeoids
+caraboid
+lepturgotrichonans
+Goldstreifiger
+lytta spanishfly
+Scarlet lily beetle
+Death-watch Beetles
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+mint leaf beatle|Mint leaf beetle
+curculionids|Snout beetles
+buprestid|Buprestid beetle
+sawyers|Sawyer beetle

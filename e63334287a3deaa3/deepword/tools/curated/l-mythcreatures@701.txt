@@ -1,0 +1,87 @@
+prompt: 701 | Name a mythical creature with exactly six letters or fewer
+# List "mythcreatures", filter: a name of three to six letters. This prompt's own lines come before the list's.
+
+[said]
+# Most said first: the short names a class reaches for.
+dragon
+elf
+troll
+--- 3
+fairy
+ogre
+yeti
+ghost
+zombie
+goblin
+giant
+--- 10
+gnome
+genie
+dwarf
+kraken
+hydra
+medusa
+sphinx
+siren
+demon
+mummy
+orc
+pixie
+nymph
+angel
+harpy
+golem
+devil
+titan
+imp
+satyr
+--- 30
+gorgon
+ghoul
+nessie
+hobbit
+witch
+santa
+merman
+cupid
+sprite
+wraith
+naga
+oni
+ent
+lycan
+wyvern
+kelpie
+fenrir
+cherub
+lich
+yokai
+kobold
+slime
+mimic
+hag
+garuda
+tengu
+kirin
+
+[lure]
+
+[deep]
+
+[gem]
+# Short, real and findable.
+selkie
+kappa
+bunyip
+squonk
+roc
+pooka
+tanuki
+hodag
+
+[add]
+
+[drop]
+# These only get through the filter on a plural or an old spelling: the creature's own name is too long.
+pegasus
+phoenix

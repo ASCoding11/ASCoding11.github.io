@@ -38,6 +38,7 @@ plum tomato
 new potato
 --- 30
 # 70 from here.
+tomatillo
 red potato
 russet potato
 serrano
@@ -63,13 +64,13 @@ karela
 cacao
 acerola
 paprika
+luobo
 
 [lure]
 # The O and A answers people pick to be clever.
 jicama
 pitaya
 carambola
-tomatillo
 cherimoya
 guanabana
 
@@ -91,4 +92,7 @@ cavolo nero
 
 
 [drop]
-
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+pyracantha berry
+nightshade berry

@@ -1,0 +1,138 @@
+list: ~68
+# Curated answers for the inline list of prompt 68 (bank file p68.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   68 | Name a kind of shark
+# The data has nearly every living shark species, so this file is the ranking, the short everyday spellings
+# ("tiger", "bull", "nurse" typed without the word shark), trade names (huss, flake, tope) and a few extinct sharks.
+# Animals that are called sharks but are not (ghost shark, shark ray, Helicoprion) are left out on purpose.
+# Then: node tools/curate.js check ~68
+
+[said]
+# What a class says: the film star and the odd-shaped head, then the documentary regulars.
+great white
+hammerhead
+tiger shark
+--- 3
+whale shark
+bull shark
+mako
+megalodon
+nurse shark
+blue shark
+lemon shark
+--- 10
+reef shark
+blacktip
+basking shark
+thresher shark
+leopard shark
+sand tiger shark
+whitetip
+dogfish
+zebra shark
+angel shark
+oceanic whitetip shark
+bamboo shark
+sandbar shark
+silky shark
+sand shark
+carpet shark
+grey reef shark
+salmon shark
+spinner shark
+dusky shark
+--- 30
+# Past here an answer scores 70: names a shark fan knows well.
+bonnethead
+porbeagle
+sawshark
+galapagos shark
+horn shark
+port jackson shark
+sevengill shark
+sixgill shark
+lantern shark
+copper shark
+great hammerhead
+scalloped hammerhead
+longfin mako
+school shark
+swell shark
+silvertip shark
+blacktip shark
+cow shark
+requiem shark
+mackerel sharks
+tawny nurse shark
+river shark
+oceanic whitetip
+
+[lure]
+# The "weird shark" answers that every shark fan gives.
+goblin shark
+greenland shark
+cookiecutter shark
+wobbegong
+frilled shark
+
+[gem]
+# The filter-feeder found only in 1976, the shark that walks on its fins, the one in striped pyjamas, the one with
+# glowing pockets, the smallest shark of all, the black one named by children, the shy one that curls up and
+# hides its eyes with its tail, and the one that is simply nervous.
+megamouth shark
+epaulette shark
+pyjama shark
+pocket shark
+dwarf lanternshark
+ninja lanternshark
+puffadder shyshark
+nervous shark
+
+[deep]
+
+[add]
+# ---- the name typed without "shark", and other everyday spellings
+great white|white pointer|carcharodon
+tiger shark|tiger
+bull shark|bull
+nurse shark|nurse
+lemon shark|lemon
+blue shark|blue
+whale shark|whale
+basking shark|basking
+goblin shark|goblin
+leopard shark|leopard
+zebra shark|zebra
+reef shark|reef
+silky shark|silky
+sandbar shark|sandbar|brown shark
+sixgill shark|sixgill
+sevengill shark|sevengill
+epaulette shark|epaulette|walking shark
+megalodon|megladon|megalodon shark|meg|the meg
+mako|blue pointer|bonito shark
+thresher shark|fox shark
+cookiecutter shark|cigar shark
+sand tiger shark|grey nurse|gray nurse shark|raggie|ragged tooth
+school shark|soupfin shark|soupfin
+gummy shark|flake
+nursehound|huss|bull huss
+pyjama shark|pajama shark
+ninja lanternshark|ninja shark
+velvet belly lanternshark|velvet belly
+requiem shark|whaler shark|whaler
+silvertip shark|silvertip
+blacknose shark|blacknose
+crow shark|squalicorax
+# ---- kinds the list is missing
+Sharpnose shark
+Shyshark|shy shark
+# ---- sharks known only from teeth and bones
+Cretoxyrhina|ginsu shark
+Otodus
+Ptychodus
+Hybodus
+
+[drop]
+
+[show]

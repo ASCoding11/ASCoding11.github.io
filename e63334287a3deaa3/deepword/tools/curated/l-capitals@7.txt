@@ -1,0 +1,7 @@
+prompt: 7 | Name a capital city
+# List "capitals", no filter. The said order, lures and gems are the list file's. This file is here for one line.
+
+[drop]
+# Lagos was Nigeria's capital until 1991 (it is Abuja now). It is a hand-written answer, so the list file cannot
+# drop it. Taken out here, and in the two letter prompts it reaches (386 and 388).
+lagos

@@ -2,29 +2,229 @@ list: turtles
 # Curated answers for the list "turtles" (bank file l-turtles.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   434 | Name a kind of turtle or tortoise
-# One answer per line, in any spelling the list accepts (node tools/curate.js show turtles prints them).
 # Then: node tools/curate.js check turtles
+#
+# The data has about 300 species. This file ranks what people say, gives the well-known kinds their short names
+# and pet-shop names, adds group names and a few famous fossils the data has no row for, and drops second copies.
+# Not added: "turtle" on its own (the question asks for a kind), cartoon turtles.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class of 100 says, most said first: the sea, the pond, the pet shop, the zoo.
+sea turtle
+tortoise
+snapping turtle
+--- 3
+box turtle
+green sea turtle
+leatherback
+giant tortoise
+galapagos tortoise
+red eared slider
+loggerhead turtle
+--- 10
+painted turtle
+desert tortoise
+russian tortoise
+musk turtle
+mud turtle
+map turtle
+pond turtle
+kemps ridley
+olive ridley
+leopard tortoise
+aldabra tortoise
+wood turtle
+spotted turtle
+flatback turtle
+gopher tortoise
+hermanns tortoise
+greek tortoise
+red footed tortoise
+yellow bellied slider
+common snapping turtle
+--- 30
+# Past here an answer scores 70: kinds that keepers and field-guide readers know, and the plain turtle with a
+# place in front of it.
+eastern box turtle
+ornate box turtle
+three toed box turtle
+star tortoise
+radiated tortoise
+snake necked turtle
+side necked turtle
+cooter
+yellow footed tortoise
+spiny softshell
+florida softshell turtle
+chinese softshell turtle
+smooth softshell turtle
+european pond turtle
+eastern mud turtle
+northern map turtle
+mississippi map turtle
+false map turtle
+florida box turtle
+asian box turtle
+chinese box turtle
+chicken turtle
+blandings turtle
+reeves turtle
+egyptian tortoise
+marginated tortoise
+hingeback tortoise
+burmese star tortoise
+texas tortoise
+eastern long-necked turtle
+african helmeted turtle
+razor-backed musk turtle
+ridley sea turtle
+seychelles giant tortoise
+freshwater turtle
+florida red-bellied cooter
+peninsula cooter
+cumberland slider
+gulf coast box turtle
+desert box turtle
+japanese pond turtle
+river terrapin
+asian forest tortoise
+flapshell turtle
+roofed turtle
+leaf turtle
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+alligator snapping turtle
+hawksbill turtle
+terrapin
+softshell turtle
+mata mata
+sulcata
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of: the turtle with a pig's snout, the flat tortoise that squeezes
+# into cracks, the one with green "hair", Lonesome George's kind, the sea turtle the size of a car, the rarest
+# turtle on Earth, the rarest tortoise, and the palm-sized one.
+pig nosed turtle
+pancake tortoise
+mary river turtle
+pinta island tortoise
+archelon
+yangtze giant softshell turtle
+ploughshare tortoise
+bog turtle
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+sea turtle|sea turtles|ocean turtle|sea tortoise
+tortoise|tortoises|land turtle|land tortoise|tortus|tortuse|tortis|tortiose|tortuga
+snapping turtle|snapper|snapper turtle|snappers|snaping turtle
+box turtle|box turtles|box tortoise
+green sea turtle|green sea turtles|honu|hawaiian green sea turtle|black sea turtle|black turtle|pacific green turtle
+leatherback|leatherbacks|leather back|leather back turtle|leatherback tortoise|leatherneck turtle
+giant tortoise|giant tortoises|giant turtle
+galapagos tortoise|galapagos giant tortoise|galapagos turtle|galapagos tortoises|galapagos tortise|galapagos island tortoise
+red eared slider|red ear slider|red eared turtle|red eared sliders|res|red-eared slider|red ear turtle|red eared slider turtles
+loggerhead turtle|loggerheads|logger head|logger head turtle|loggerhead sea turtles
+hawksbill turtle|hawksbills|hawks bill|hawks bill turtle|hawkbill turtle
+painted turtle|painted turtles|western painted turtle|eastern painted turtle|midland painted turtle|southern painted turtle
+terrapin|terrapins|diamondback|diamond back terrapin|terapin|diamondbacks
+softshell turtle|soft-shell turtle|softshelled turtle|soft shell|softshell turtles|soft-shelled turtle
+alligator snapping turtle|alligator snapper|alligator turtle|gator snapper|alligator snapping turtles
+desert tortoise|desert tortoises|desert turtle
+sulcata|sulcatta|spurred tortoise|african spur thigh tortoise|sulcata tortoises|african spurred tortoises
+russian tortoise|horsfield tortoise|horsefield tortoise|horsfield's tortoise|russian tortoises
+leopard tortoise|leopard tortoises
+kemps ridley|kemp's ridley turtle|kemp ridley|kemps ridley sea turtles
+olive ridley|olive ridleys|olive turtle
+flatback turtle|flatback sea turtle|flat back turtle|australian flatback
+musk turtle|musk turtles
+mud turtle|mud turtles
+map turtle|map turtles|sawback|sawback turtle
+pond turtle|pond turtles|pond terrapin
+aldabra tortoise|aldabra|aldabran tortoise|aldabra giant tortoises
+gopher tortoise|gopher turtle|gopher tortoises
+hermanns tortoise|hermann tortoise|hermanns|hermann's tortoises
+greek tortoise|mediterranean tortoise|mediterranean spur thighed tortoise|spur-thighed tortoise
+red footed tortoise|redfoot|red foot|redfoot tortoise|cherry head tortoise|cherryhead tortoise|cherry head
+yellow footed tortoise|yellowfoot|yellow foot tortoise
+radiated tortoise|radiated tortoises
+star tortoise|star tortoises
+pancake tortoise|pancake tortoises|pancake turtle
+mata mata|mata mata turtle|mata-mata|matamata turtle
+pig nosed turtle|pig-nosed turtle|pignose turtle|pig nosed turtles
+snake necked turtle|snake-necked turtle|long-necked turtle|snakeneck turtle|longneck turtle|snake necked turtles
+yellow bellied slider|yellow belly slider|yellow-bellied slider|yellow belly turtle|yellow bellied turtle
+hingeback tortoise|hingeback|hinge-back tortoise|hinged tortoise
+egyptian tortoise|egyptian tortoises
+ploughshare tortoise|plowshare|ploughshare
+cooter|river cooters
+chicken turtle|chicken turtles
+blandings turtle|blanding turtle
+bog turtle|bog turtles|muhlenberg's turtle
+side necked turtle|sideneck|side-necked turtle|sideneck turtle|side necks
+big headed turtle|big-headed turtle|bighead turtle
+yangtze giant softshell turtle|yangtze softshell turtle|yangtze turtle|red river giant softshell turtle|hoan kiem turtle|rafetus
+spiny softshell|spiny softshell turtle|spiny soft shell turtle
+european pond turtle|european pond turtles
+reeves turtle|reeve's turtle|reeves terrapin
+mary river turtle|green haired turtle|punk turtle|mary river turtles
+common snapping turtle|common snapper
+archelon|archelon ischyros
+pinta island tortoise|lonesome george|pinta tortoise
+florida softshell turtle|florida softshell
+chinese softshell turtle|chinese softshell|chinese soft shell turtle
+smooth softshell turtle|smooth softshell
+black softshell turtle|bostami turtle
+indian narrow-headed softshell turtle|narrow headed softshell
+eastern long-necked turtle|eastern snake-necked turtle|eastern snake necked turtle|common snake-necked turtle|australian snake-necked turtle
+african helmeted turtle|african sideneck|african sideneck turtle|african side-necked turtle|helmeted turtle
+red-bellied short-necked turtle|pink belly sideneck|pink bellied side neck turtle|pink belly turtle
+razor-backed musk turtle|razorback musk turtle|razorback
+yellow-spotted river turtle|yellow spotted amazon river turtle|tracaja|yellow-spotted amazon river turtle
+arrau turtle|giant river turtle|giant amazon river turtle
+chinese stripe-necked turtle|golden thread turtle|chinese golden thread turtle
+spiny turtle|cogwheel turtle
+yellow-headed temple turtle|temple turtle
+amboina box turtle|malayan box turtle
+asian forest tortoise|asian brown tortoise
+dahl's toad-headed turtle|toad headed turtle
+speckled cape tortoise|speckled padloper|padloper
+northern river terrapin|river terrapins
+twist-necked turtle|twist-neck turtle
+wattle-necked softshell turtle|wattle-necked soft-shelled turtle
+brahminy river turtle|brahiminy river turtle
+madagascan big-headed turtle|madagascan big-headed side-necked turtle
+ridley sea turtle|ridley|ridleys
+# ---- group names and kinds the data has no row for
+Freshwater turtle|river turtle|freshwater turtles|fresh water turtle
+Flapshell turtle|flapshell|flap-shelled turtle
+Roofed turtle|roof turtle
+Leaf turtle
+Murray River turtle|macquarie turtle|murray short-necked turtle|macquarie river turtle
+Krefft's turtle|kreffts turtle|krefft's river turtle
+# ---- famous fossil turtles (prompts.js already takes Archelon)
+Stupendemys
+Meiolania|horned turtle
+Proganochelys
+Odontochelys
+Carbonemys|coal turtle
+Protostega
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Group headings and second copies of answers above (their names are spellings under [add]).
+Typical sea turtles
+Typical Tortoises
+Cooter Turtles
+mata mata turtle
+Flatback sea turtle
+Spiny softshell turtle
+Twist-neck Turtle
+Wattle-necked Soft-shelled Turtle
+Brahiminy River Turtle
+Madagascan Big-headed Side-necked Turtle
+Floreana giant tortoise|galapagos giant tortoise
 
 [show]
-# A better name to show for an answer: answer|Shown Name

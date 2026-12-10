@@ -1,0 +1,983 @@
+list: hard_spell
+# Curated answers for the list "hard_spell" (bank file l-hard_spell.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
+#   413 | Name a place whose name is tricky to spell
+# An open-ended list: any real place whose spelling trips people up (double letters, silent letters, letters that
+# do not sound the way they are written, names from Welsh, Polish, Icelandic, Hawaiian, Maori and the languages of
+# the first peoples of North America). The game already forgives a slip or two in a long name, so the spellings
+# added here are the ones too far off for that ("wooster", "albakerky"), older names and local names.
+# Then: node tools/curate.js check hard_spell
+
+[said]
+# What a class says, most said first: the spelling-bee states, then the countries that end in -stan.
+Mississippi
+Massachusetts
+Connecticut
+--- 3
+Albuquerque
+Philippines
+Hawaii
+Tennessee
+Pennsylvania
+Illinois
+Arkansas
+--- 10
+Cincinnati
+Pittsburgh
+Switzerland
+Czech Republic
+Mediterranean
+Caribbean
+Louisiana
+Minnesota
+Missouri
+Tallahassee
+Afghanistan
+Kazakhstan
+Edinburgh
+Zimbabwe
+Venezuela
+Guatemala
+Uzbekistan
+Luxembourg
+Sri Lanka
+Azerbaijan
+--- 30
+# Past here an answer scores 70: names people do find tricky but few say first, and the plainer names the list
+# accepts (a capital or a country that is not really hard should not pay like a deep find).
+Mozambique
+Madagascar
+Seychelles
+Kuala Lumpur
+Tajikistan
+Turkmenistan
+Bangladesh
+Nicaragua
+Colombia
+Ecuador
+Uruguay
+Paraguay
+Niagara
+Yosemite
+Kilimanjaro
+Chihuahua
+Saskatchewan
+Milwaukee
+Minneapolis
+Louisville
+Raleigh
+Tucson
+Des Moines
+Phoenix
+Philadelphia
+Sacramento
+Los Angeles
+San Francisco
+Seattle
+Delaware
+Wisconsin
+Michigan
+Wyoming
+Oklahoma
+Nebraska
+Kentucky
+Vermont
+New Hampshire
+Rhode Island
+Maryland
+California
+Oregon
+Puerto Rico
+Honolulu
+Juneau
+Boise
+Cheyenne
+Montpelier
+Albany
+Baton Rouge
+Indianapolis
+Chattanooga
+Kalamazoo
+Worcester
+Antarctica
+Arctic
+Australia
+New Zealand
+Britain
+Netherlands
+Greece
+Hungary
+Austria
+Romania
+Czechoslovakia
+Yugoslavia
+Scandinavia
+Egypt
+Israel
+Morocco
+Algeria
+Tunisia
+Libya
+Ethiopia
+Portugal
+Belgium
+Brussels
+Copenhagen
+Budapest
+Bucharest
+Marseille
+Versailles
+Bordeaux
+Barcelona
+Gibraltar
+Leicester
+Gloucester
+Greenwich
+Thames
+Himalayas
+Pyrenees
+Appalachian Mountains
+Machu Picchu
+Stonehenge
+Eiffel Tower
+Colosseum
+Acropolis
+Parthenon
+Buckingham Palace
+Taj Mahal
+Pompeii
+Mount Vesuvius
+Fuji
+Galapagos
+Rio de Janeiro
+Buenos Aires
+Sao Paulo
+Brazil
+Chile
+Argentina
+Jamaica
+Haiti
+Bahamas
+Tijuana
+Guadalajara
+Acapulco
+Cancun
+Quebec
+Montreal
+Ottawa
+Winnipeg
+Johannesburg
+Nairobi
+Cairo
+Beijing
+Shanghai
+Tokyo
+Kyoto
+Seoul
+Hanoi
+Bangkok
+Myanmar
+Cambodia
+Istanbul
+Jerusalem
+Baghdad
+Tehran
+Iraq
+Kuwait
+Lebanon
+Saudi Arabia
+Dubai
+Abu Dhabi
+Dhaka
+Quito
+Vienna
+Prague
+Athens
+Munich
+Cologne
+Zurich
+Kyiv
+Krakow
+Kathmandu
+Sydney
+Melbourne
+Brisbane
+Canberra
+Wellington
+Adelaide
+Thailand
+Vietnam
+Malaysia
+Indonesia
+Singapore
+Taiwan
+Mongolia
+Sweden
+Norway
+Ukraine
+Lithuania
+Slovakia
+Slovenia
+Belarus
+Moldova
+Macedonia
+Montenegro
+Qatar
+Yemen
+Bahrain
+Bhutan
+Brunei
+Botswana
+Namibia
+Senegal
+Cameroon
+Sierra Leone
+Burkina Faso
+Papua New Guinea
+Mauritius
+Euphrates
+Yangtze
+Mekong
+
+[lure]
+# The "nobody will think of this" picks that lots of people reach for.
+Ouagadougou
+Llanfairpwllgwyngyll
+Eyjafjallajokull
+Djibouti
+Kyrgyzstan
+Liechtenstein
+Worcestershire
+Reykjavik
+
+[gem]
+# Real, famous for being hard, and a joy to get right: the groundhog's town, the Sydney suburb with eight o's, the
+# Mexican volcano, the Hudson Valley city, two capitals and a port with too many consonants, and the Massachusetts
+# lake with the longest place name in the United States.
+Punxsutawney
+Woolloomooloo
+Popocatepetl
+Poughkeepsie
+Ljubljana
+Szczecin
+Antananarivo
+Lake Chargoggagoggmanchauggagoggchaubunagungamaugg
+
+[deep]
+# Hand-written answers of weight 3 that few players would think of: they stay deep (90).
+Tegucigalpa
+Phnom Penh
+Thimphu
+N'Djamena
+Nouakchott
+Guadeloupe
+Schenectady
+Titicaca
+Oaxaca
+Chisinau
+Wroclaw
+Skopje
+Podgorica
+Ulaanbaatar
+Naypyidaw
+Yaounde
+Brazzaville
+Mauritania
+Bratislava
+Dusseldorf
+
+[add]
+# ======== real places with tricky names that the list was missing
+# ---- US states and territories
+Puerto Rico|porto rico|peurto rico
+Oregon|oregan
+California|californa|califonia
+# ---- New England and New York
+Worcester|wooster|worchester|wuster
+Leominster|lemonster
+Scituate
+Billerica
+Haverhill
+Tewksbury
+Narragansett|naragansett
+Pawtucket
+Woonsocket
+Naugatuck
+Winnipesaukee|lake winnipesaukee|winnipesaukie
+Kennebunkport
+Passamaquoddy|passamaquoddy bay
+Penobscot
+Piscataqua
+Memphremagog|lake memphremagog
+Chappaquiddick|chappaquidick
+Nantucket
+Martha's Vineyard|marthas vinyard
+Skaneateles|skinny atlas
+Canandaigua
+Cheektowaga
+Tonawanda
+Chautauqua
+Massapequa
+Ronkonkoma|lake ronkonkoma
+Patchogue
+Hauppauge
+Quogue
+Wantagh
+Mamaroneck
+Coxsackie
+Cohoes
+Schoharie
+Ticonderoga
+Adirondacks|adirondack mountains|adirondack
+Catskills|catskill mountains
+# ---- Mid-Atlantic and the South
+Schuylkill|schuylkill river|skookill
+Conshohocken
+Manayunk
+Bryn Mawr
+Wilkes-Barre
+Duquesne
+Allegheny|allegheny mountains|alleghany|alleghenies
+Youghiogheny|youghiogheny river
+Secaucus
+Weehawken
+Hackensack
+Piscataway
+Parsippany
+Ho-Ho-Kus|hohokus
+Mahwah
+Chesapeake|chesapeake bay
+Annapolis
+Appomattox
+Chincoteague
+Shenandoah|shenandoah valley
+Fayetteville
+Asheville
+Hatteras|cape hatteras
+Okefenokee|okefenokee swamp
+Savannah|savanah
+Chattahoochee|chattahoochee river
+Tuscaloosa
+Tuskegee
+Talladega
+Apalachicola
+Boca Raton|boca ratone
+Fort Lauderdale|ft lauderdale
+Biloxi
+Natchez
+Pascagoula
+Natchitoches|nackatish
+Opelousas
+Thibodaux
+Tchoupitoulas|tchoupitoulas street
+Lafayette
+Shreveport
+Atchafalaya|atchafalaya basin
+Pontchartrain|lake pontchartrain
+Ouachita|ouachita mountains|washita
+Waxahachie
+Nacogdoches
+Corpus Christi
+Amarillo
+Murfreesboro
+Knoxville
+Paducah
+# ---- Midwest and Plains
+Champaign
+Schaumburg
+Des Plaines
+Kankakee
+Terre Haute|terra haute
+Mishawaka
+Ypsilanti|ipsilanti
+Ishpeming
+Menominee
+Chillicothe
+Cuyahoga|cuyahoga river|cuyahoga falls
+Gnadenhutten
+Wapakoneta
+Xenia
+Sheboygan
+Oconomowoc
+Waukesha
+Wauwatosa
+Menomonee Falls
+Eau Claire|o claire
+Fond du Lac|fondulac
+Prairie du Chien
+Lac du Flambeau
+Bemidji
+Wayzata
+Dubuque
+Ottumwa
+Keokuk
+Oskaloosa
+Sioux Falls|sioux city|sioux|sue falls
+Cape Girardeau
+Ozarks|ozark mountains
+Wichita|witchita
+Osawatomie
+Leavenworth
+Ogallala
+Bismarck|bismark
+Tahlequah
+Okmulgee
+# ---- The West, Alaska and Hawaii
+Los Angeles|los angelas|los angles
+San Francisco|san fransisco|san francisco bay
+Sequoia|sequoia national park|sequioa
+Tehachapi
+Temecula
+Cucamonga|rancho cucamonga
+Coachella|coachella valley
+Ojai
+Port Hueneme|hueneme
+Yreka
+Siskiyou
+Mojave|mojave desert|mohave
+San Joaquin|san joaquin valley|san wakeen
+Sausalito
+Berkeley|berkley
+Yucaipa
+Seattle|seatle
+Walla Walla
+Wenatchee
+Skagit|skagit valley
+Snohomish
+Issaquah
+Mukilteo
+Stillaguamish
+Umatilla
+Tillamook
+Klamath|klamath falls
+Yachats
+Coeur d'Alene|cour d'alene|cordalane
+Pocatello
+Kootenai
+Missoula
+Kalispell
+Laramie
+Tucumcari
+Ruidoso
+Tonopah
+Winnemucca
+Anchorage
+Ketchikan
+Utqiagvik|barrow alaska
+Wasilla
+Aleutian Islands|aleutians|aleutian
+Matanuska|matanuska susitna
+Waikiki
+Kauai|kauaʻi
+Oahu|oʻahu
+Molokai
+Kahoolawe
+Niihau
+Haleakala
+Kilauea
+Mauna Kea
+Mauna Loa
+Kaneohe
+Lahaina
+# ---- Canada
+Saskatoon
+Winnipeg|winnepeg
+Quebec|kebec
+Montreal
+Ottawa|otawa
+Mississauga
+Etobicoke
+Nunavut
+Iqaluit
+Newfoundland|newfoundland and labrador|new foundland
+Nova Scotia|nova scosha
+Charlottetown
+Fredericton
+Miramichi
+Kejimkujik
+Antigonish
+Musquodoboit
+Tuktoyaktuk
+Kapuskasing
+Penetanguishene
+Temiskaming|timiskaming
+Chicoutimi
+Saguenay
+Trois-Rivières
+Kelowna
+Nanaimo
+Esquimalt
+Coquitlam
+Tsawwassen
+Squamish
+Okanagan
+Athabasca
+Wetaskiwin
+Kananaskis
+# ---- Mexico, Central America and the Caribbean
+Zihuatanejo
+Ixtapa
+Xochimilco
+Tlaxcala
+Coatzacoalcos
+Quetzaltenango|xela
+Chichicastenango
+Managua
+Belize
+Haiti|hati|hatti
+Port-au-Prince
+Martinique
+Curaçao|curacoa
+Bahamas|bahammas
+Antigua and Barbuda|antigua
+Saint Kitts and Nevis|st kitts and nevis|saint kitts|st kitts
+Saint Lucia|st lucia
+Saint Vincent and the Grenadines|st vincent and the grenadines|grenadines
+Grenada
+Trinidad and Tobago|trinidad|tobago
+Jamaica|jamacia|jamaca
+Yucatán|yucatan peninsula
+Puerto Vallarta|porto vallarta
+Guanajuato
+Querétaro
+Iztaccíhuatl|ixtaccihuatl
+# ---- South America
+Caracas
+Bogotá
+Medellín
+Guayaquil
+Cusco|cuzco
+Cochabamba
+Argentina|argentena
+Tierra del Fuego|terra del fuego
+Ushuaia
+Chile|chili
+Valparaíso
+Brazil|brasil
+Brasília
+Florianópolis
+Iguazu Falls|iguazu|iguacu falls|iguassu
+Suriname|surinam
+Guyana|guiana
+French Guiana
+Paramaribo
+Chimborazo
+Cotopaxi
+Orinoco|orinoco river
+Atacama|atacama desert
+# ---- Britain and Ireland
+Gloucestershire|glostershire
+Leicestershire|lestershire
+Warwick|warwickshire|warrick
+Norwich|norrich
+Berwick|berwick upon tweed
+Alnwick
+Keswick
+Chiswick
+Southwark|suthark
+Marylebone
+Holborn
+Ruislip
+Loughborough|lufbra|loughbrough
+Slough
+Middlesbrough|middlesborough
+Scarborough
+Peterborough
+Marlborough
+Shrewsbury
+Salisbury|salsbury
+Tewkesbury
+Glastonbury
+Canterbury
+Bicester|bister
+Towcester|toaster
+Cirencester
+Frome
+Beaulieu|bewley
+Belvoir|belvoir castle
+Cholmondeley|chumley
+Mousehole
+Godmanchester
+Wymondham
+Happisburgh
+Milngavie
+Kirkcudbright
+Culzean|culzean castle
+Aberystwyth
+Llandudno
+Llanelli
+Pwllheli
+Machynlleth
+Betws-y-Coed
+Caerphilly
+Caernarfon|caernarvon|carnarvon
+Merthyr Tydfil
+Dún Laoghaire|dunleary
+Drogheda
+Cobh
+Youghal
+Portlaoise
+Tipperary
+Connacht|connaught
+Auchtermuchty
+Ecclefechan
+Kirkcaldy
+Stornoway
+Hebrides|outer hebrides|inner hebrides
+Britain|great britain|britian
+Birmingham
+# ---- France
+Champs-Élysées|champs elysee
+Fontainebleau
+Aix-en-Provence
+Reims|rheims
+Rouen
+Toulouse
+Montpellier
+Strasbourg|strassburg
+Cannes
+Calais
+Dunkirk|dunkerque
+Boulogne|boulogne sur mer
+Provence
+Champagne
+Saint-Tropez|st tropez
+Chamonix
+Loire|loire valley
+Seine|river seine
+Montmartre
+Louvre
+Notre-Dame
+# ---- Germany, Austria, Switzerland, Benelux
+Stuttgart
+Leipzig
+Frankfurt
+Heidelberg
+Neuschwanstein|neuschwanstein castle
+Garmisch-Partenkirchen|garmisch
+Schleswig-Holstein
+Mecklenburg-Vorpommern|mecklenburg
+Württemberg|baden wurttemberg
+Saarbrücken
+Mönchengladbach
+Gelsenkirchen
+Wuppertal
+Oberammergau
+Rothenburg|rothenburg ob der tauber
+Salzburg
+Innsbruck
+Bruges|brugge
+Antwerp|antwerpen
+Ghent
+Liège
+Zeebrugge
+Rotterdam
+Eindhoven
+'s-Hertogenbosch|den bosch|hertogenbosch
+Scheveningen
+Maastricht
+Utrecht
+Netherlands|netherland
+# ---- Nordic and Baltic
+Aarhus|arhus
+Þingvellir|thingvellir
+Akureyri
+Gothenburg|göteborg
+Uppsala
+Jönköping
+Jyväskylä
+Tallinn|talinn
+Vilnius
+Scandinavia|scandanavia
+# ---- Central and Eastern Europe, the Balkans, Greece, Turkey
+Gdańsk|danzig
+Łódź|lodz
+Poznań
+Bydgoszcz
+Rzeszów
+Szczebrzeszyn
+Auschwitz|oswiecim
+Brno
+Plzeň|pilsen
+České Budějovice|budweis
+Székesfehérvár
+Debrecen
+Győr
+Cluj-Napoca|cluj
+Timișoara
+Transylvania|transilvania
+Dubrovnik
+Sarajevo
+Thessaloniki|salonica|thessalonica
+Peloponnese|peloponnesus
+Mykonos
+Kharkiv|kharkov
+Dnipro|dnipropetrovsk
+Odesa|odessa
+Zaporizhzhia|zaporozhye
+Chernobyl|chornobyl
+Sevastopol
+Nizhny Novgorod
+Saint Petersburg|st petersburg|petersburg
+Arkhangelsk|archangel
+Petropavlovsk-Kamchatsky|petropavlovsk
+Kamchatka|kamchatka peninsula
+Chelyabinsk
+Krasnoyarsk
+Irkutsk
+Czechoslovakia|czeckoslovakia|chekoslovakia
+Yugoslavia|jugoslavia
+Hungary
+Romania|rumania|roumania
+Bulgaria
+Croatia
+Greece|grece
+Austria
+Cappadocia|capadocia
+Bosphorus|bosporus
+Constantinople
+Ephesus
+# ---- Italy, Spain, Portugal
+Genoa|genova
+Sicily
+Tuscany
+Pompeii|pompei|pompey
+Cinque Terre
+Civitavecchia
+Reggio Calabria
+Barcelona|barcalona
+Seville|sevilla
+Zaragoza|saragossa
+San Sebastián|donostia
+Ibiza
+Mallorca|majorca
+Gibraltar|gibralter
+Azores
+# ---- Middle East, Central and South Asia
+Lebanon
+Syria
+Kuwait
+Saudi Arabia|saudia arabia
+United Arab Emirates|uae|emirates
+Iraq|irak
+Bethlehem
+Nazareth
+Damascus
+Beirut|beyrouth
+Jeddah|jidda
+Mecca|makkah
+Sanaa
+Dubai
+Sharjah
+Isfahan|esfahan
+Mesopotamia
+Tigris|tigris river
+Islamabad
+Karachi
+Kandahar
+Tashkent
+Samarkand|samarqand
+Bishkek
+Dushanbe
+Ashgabat|ashkhabad
+Almaty|alma ata
+Yerevan
+Tbilisi
+Kolkata|calcutta
+Chennai
+Bengaluru|bangalore
+Hyderabad
+Thiruvananthapuram|trivandrum
+Visakhapatnam|vizag
+Tiruchirappalli|trichy
+Varanasi|benares
+Colombo
+Sri Jayawardenepura Kotte|kotte|sri jayawardenepura
+Maldives
+Annapurna
+Karakoram|karakorum
+Hindu Kush
+Brahmaputra|brahmaputra river
+Ganges|ganga
+Irrawaddy|irrawaddy river|ayeyarwady
+Caucasus|caucasus mountains
+# ---- East and Southeast Asia
+Myanmar|burma
+Cambodia|kampuchea
+Laos
+Bangkok|krung thep|krung thep maha nakhon
+Phuket
+Chiang Mai|chiangmai
+Ayutthaya
+Vientiane
+Luang Prabang
+Ho Chi Minh City|saigon|ho chi minh
+Yangon|rangoon
+Jakarta|djakarta
+Yogyakarta|jogjakarta
+Surabaya
+Zamboanga
+Taipei
+Kaohsiung
+Macau|macao
+Shenzhen
+Chongqing|chungking
+Xi'an
+Ürümqi
+Lhasa
+Tianjin
+Hangzhou
+Qingdao|tsingtao
+Sapporo
+Fukuoka
+Hokkaido
+Incheon
+Sakhalin
+Lake Baikal|baikal
+# ---- Africa
+Tanzania
+Rwanda
+Equatorial Guinea
+Guinea-Bissau
+Ghana
+Cabo Verde|cape verde
+Comoros
+Malawi
+Kinshasa
+Yamoussoukro
+Abidjan
+Accra
+Abuja
+Niamey
+Conakry
+Lomé
+Porto-Novo
+Cotonou
+Libreville
+Harare
+Bulawayo
+Mbabane
+Bloemfontein
+Pietermaritzburg
+Stellenbosch
+Gqeberha|port elizabeth
+Tshwane|pretoria
+Bujumbura
+Gitega
+Khartoum|khartum
+Hargeisa
+Tripoli
+Benghazi
+Algiers
+Marrakesh|marrakech
+Casablanca
+Tangier|tangiers
+Timbuktu|timbuctoo|tombouctou
+Zanzibar
+Serengeti|serengeti national park
+Ngorongoro|ngorongoro crater
+Limpopo|limpopo river
+Okavango|okavango delta
+Kalahari|kalahari desert
+Sahara|sahara desert
+Réunion
+Cairo
+Alexandria
+Suez|suez canal
+# ---- Australia, New Zealand and the Pacific
+Sydney|sidney
+Cairns
+Launceston
+Wollongong
+Toowoomba
+Wagga Wagga
+Kalgoorlie
+Mooloolaba
+Maroochydore
+Woolgoolga
+Indooroopilly
+Uluru|ayers rock
+Mount Kosciuszko|kosciuszko|kosciusko
+Auckland|aukland
+Christchurch
+Dunedin
+Whangārei
+Whakatāne
+Rotorua
+Taumarunui
+Paraparaumu
+Kaikōura
+Aotearoa
+Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu|taumata|taumatawhakatangihangakoauauotamateapokaiwhenuakitanatahu
+Tauranga
+Ngāruawāhia
+Oamaru
+Port Moresby
+Fiji
+Nukuʻalofa|nukualofa
+Funafuti
+Honiara
+Pago Pago
+Tahiti
+Papeete
+Nouméa
+Hagåtña|agana
+Palau
+Nauru
+Solomon Islands
+Marshall Islands
+# ---- seas, rivers, ranges, regions and famous sights
+Adriatic|adriatic sea
+Aegean|aegean sea
+Apennines|apennine mountains|appenines
+Carpathians|carpathian mountains
+Rhine|rhein
+Rhône
+Dnieper|dnipro river|dniepr
+Guadalquivir
+Potomac|potomac river
+Matterhorn
+Mont Blanc|mount blanc
+Taj Mahal|taj mahaal
+Angkor Wat|ankor wat
+Sagrada Família
+Alcatraz
+Lake Chargoggagoggmanchauggagoggchaubunagungamaugg|lake chaubunagungamaugg|webster lake|chargoggagoggmanchauggagoggchaubunagungamaugg|lake chargoggagogg|chaubunagungamaugg
+# ======== more spellings for answers the list already has (old names, local names, and misspellings too far off
+# ======== for the game to forgive by itself)
+poughkeepsie|pokipsie|pokeepsie
+albuquerque|albakerky
+edinburgh|edinbra
+worcestershire|woostershire|wustershire
+greenwich|grenich
+thames|tems
+versailles|versai
+bordeaux|bordo
+nuremberg|nürnberg
+munich|münchen
+cologne|köln
+vienna|wien
+copenhagen|kobenhavn|københavn
+wroclaw|vrotswaf
+krakow|cracow
+szczecin|stettin
+ljubljana|lubiana
+chisinau|kishinev
+bucharest|bucuresti
+kyiv|kyev
+kyrgyzstan|kirgizia
+ouagadougou|wagadugu
+antananarivo|tananarive
+mozambique|mozambik
+djibouti|jibuti
+seychelles|seychels
+eswatini|swaziland
+mediterranean|mediterranean sea
+caribbean|caribbean sea
+niagara|niagara falls|niagra falls
+yosemite|yosemite national park
+yangtze|yangzi
+
+[drop]
+
+[show]

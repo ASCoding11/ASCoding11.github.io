@@ -1,22 +1,158 @@
 prompt: 689 | Name a fruit or vegetable with a double letter in it
-# List "produce", filter aa|bb|cc|dd|ee|ff|gg|ll|mm|nn|oo|pp|rr|ss|tt|zz. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "produce", filter: a double letter (aa bb cc dd ee ff gg ll mm nn oo pp rr ss tt zz). A line must pass the
+# filter as it is written ("sweetcorn", which the list calls corn, "bell pepper", "beetroot").
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the answers with the double letter people spot at once.
+apple
+strawberry
+cherry
+--- 3
+carrot
+blueberry
+broccoli
+pineapple
+raspberry
+pepper
+lettuce
+--- 10
+blackberry
+cabbage
+mushroom
+cranberry
+zucchini
+eggplant
+sweet potato
+green beans
+passion fruit
+brussels sprouts
+beetroot
+cherry tomato
+green apple
+leek
+sweetcorn
+chilli
+butternut squash
+scallion
+gooseberry
+mulberry
+--- 30
+# 70 from here.
+persimmon
+currant
+boysenberry
+elderberry
+huckleberry
+marrow
+shallot
+watercress
+cassava
+fennel
+collard greens
+seaweed
+cress
+blood orange
+red apple
+crab apple
+custard apple
+lemongrass
+peppermint
+green peas
+green grape
+green olive
+yellow onion
+iceberg lettuce
+romaine lettuce
+butter lettuce
+spaghetti squash
+bamboo shoots
+swiss chard
+napa cabbage
+red cabbage
+savoy cabbage
+button mushroom
+portobello
+chanterelle
+bell pepper
+banana pepper
+scotch bonnet
+broccolini
+goji berry
+acai berry
+loganberry
+lingonberry
+bilberry
+juniper berry
+radicchio
+tomatillo
+truffle
+arrowroot
+baby carrots
+butter beans
+sweet onion
+medjool date
+morello cherry
+chinese gooseberry
+hass avocado
+yellow tomato
+parsnip root
+chinese white cabbage
+neep
+turnip cabbage
+mooli
+kaddu
 
 [lure]
+# The double-letter answers people pick to be clever.
+lychee
+mangosteen
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real, deep, and a pleasure to remember.
+cloudberry
+greengage
+fiddleheads
+cardoon
+tamarillo
+mirabelle
+salmonberry
+callaloo
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# These have no double letter. They only pass the filter through a misspelling the list forgives ("bannana",
+# "watermellon", "lemmon", "spinnach", "colliflower", "cellery", "apricott", "raddish"), so typing the right name
+# was being fixed to the wrong one and scored.
+banana
+watermelon
+lemon
+spinach
+cauliflower
+celery
+apricot
+radish
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+yew berry
+ivy berry
+privet berry
+honeysuckle berry
+pyracantha berry
+cotoneaster berry
+nightshade berry
+chinaberry
+coralberry
+porcelain berry
+spindle berry
+buckthorn berry
+baneberry
+pokeberry
+holly berry
+mistletoe berry
+winterberry
+snowberry

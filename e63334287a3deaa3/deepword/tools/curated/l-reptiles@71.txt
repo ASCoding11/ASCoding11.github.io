@@ -1,0 +1,299 @@
+prompt: 71 | Name a kind of snake
+# List "reptiles". The filter takes a name that ends in "snake" plus 17 exact names, so it misses nearly every
+# python, boa, cobra, viper, mamba, adder and krait with a longer name ("ball python", "puff adder"). [add] lets
+# in the well-known ones (every hand-written one and the better-known ones from the data); the filter itself needs
+# widening for the other 300 or so. [drop] takes out the word "snake" itself and a lizard.
+
+[said]
+# What a class says: the three famous kinds, then the big constrictors and the venomous ones from films.
+python
+cobra
+rattlesnake
+--- 3
+anaconda
+boa constrictor
+viper
+king cobra
+black mamba
+garter snake
+corn snake
+--- 10
+copperhead
+ball python
+coral snake
+king snake
+cottonmouth
+sea snake
+rat snake
+milk snake
+grass snake
+adder
+sidewinder
+taipan
+burmese python
+green anaconda
+bull snake
+gopher snake
+diamondback rattlesnake
+water snake
+hognose
+tiger snake
+--- 30
+reticulated python
+brown snake
+black snake
+green snake
+indigo snake
+kingsnake
+racer
+coachwhip
+ribbon snake
+ringneck snake
+vine snake
+timber rattlesnake
+mojave rattlesnake
+pygmy rattlesnake
+blind snake
+worm snake
+fox snake
+pine snake
+queen snake
+mud snake
+scarlet kingsnake
+california kingsnake
+bushmaster
+fer de lance
+puff adder
+death adder
+pit viper
+green mamba
+spitting cobra
+indian cobra
+egyptian cobra
+krait
+emerald tree boa
+rainbow boa
+rosy boa
+green tree python
+carpet python
+rock python
+russells viper
+saw scaled viper
+horned viper
+red bellied black snake
+mulga snake
+brown tree snake
+smooth snake
+aesculapian snake
+yellow bellied sea snake
+sea krait
+cat snake
+mangrove snake
+wolf snake
+file snake
+whip snake
+lyre snake
+night snake
+glossy snake
+long nosed snake
+ground snake
+earth snake
+pipe snake
+massasauga
+indian python
+sand boa
+tree boa
+yellow anaconda
+scarlet snake
+
+[lure]
+# The three "clever" snakes: the extinct giant, the tree snake with the odd name and the viper with the longest fangs.
+titanoboa
+boomslang
+gaboon viper
+
+[deep]
+
+[gem]
+# A snake that glides between trees, one with two feelers on its nose, a viper whose tail looks like a spider,
+# one that shines like oil, the smallest snake on Earth, one that swallows eggs whole, a viper with eyelashes and
+# the cobra that plays dead.
+flying snake
+tentacled snake
+spider tailed horned viper
+sunbeam snake
+barbados threadsnake
+egg eating snake
+eyelash viper
+rinkhals
+
+[add]
+# Snakes whose names do not end in "snake".
+green anaconda
+reticulated python
+burmese python
+russells viper
+sea krait
+saw scaled viper
+rock python
+carpet python
+lancehead
+racer
+green mamba
+horned viper
+green tree python
+indian python
+ball python
+spitting cobra
+pit viper
+rinkhals
+monocled cobra
+rainbow boa
+indian cobra
+mamushi
+cape cobra
+forest cobra
+yellow anaconda
+emerald tree boa
+egyptian cobra
+childrens python
+rubber boa
+puff adder
+woma
+eyelash viper
+titanoboa
+bush viper
+rosy boa
+boomslang
+rhinoceros viper
+krait
+diamond python
+tree boa
+keelback
+habu
+coastal taipan
+sand boa
+death adder
+coachwhip
+titan boa
+common krait
+common death adder
+checkered keelback
+horned desert viper
+many banded krait
+spider tailed horned viper
+aspic viper
+caspian cobra
+philippine cobra
+arabian sand boa
+black necked spitting cobra
+buff striped keelback
+black banded sea krait
+red necked keelback
+southern african rock python
+blood python
+malayan krait
+chinese cobra
+amethystine python
+red headed krait
+black headed python
+stimsons python
+mozambique spitting cobra
+red spitting cobra
+palestine viper
+jamesons mamba
+waglers pit viper
+olive python
+mang mountain pit viper
+equatorial spitting cobra
+hump nosed pit viper
+western green mamba
+snouted cobra
+desert cobra
+chinese moccasin
+blue lipped sea krait
+malayan pit viper
+samar cobra
+siamese spitting cobra
+ottoman viper
+bolivian anaconda
+spotted python
+cuban boa
+jamaican boa
+dark spotted anaconda
+meadow viper
+javan spitting cobra
+boelens python
+andaman cobra
+mexican cantil
+latastes viper
+dumerils boa
+puerto rican boa
+sahara sand viper
+amazon tree boa
+bamboo pit viper
+eastern russells viper
+arabian cobra
+dwarf puff adder
+javelin sand boa
+dwarf boas
+calabar python
+arabian horned viper
+false cobra
+greater black krait
+round island burrowing boa
+anchietas cobra
+borneo python
+horned adder
+sumatran short tailed python
+egyptian saw scaled viper
+sri lankan pit viper
+pygmy python
+dalbertis python
+water python
+madagascar boa
+namaqua dwarf adder
+anchietas dwarf python
+feas viper
+coffee palm viper
+palestine saw scaled viper
+persian horned viper
+seoanes viper
+schokari sand racer
+fea viper
+desert death adder
+bismarck ringed python
+round island boa
+caucasian viper
+nikolskys viper
+cyclades blunt nosed viper
+berg adder
+andamans krait
+rough scaled python
+lesser black krait
+dugite
+bandy bandy
+gwardar
+urutu
+jararaca
+false water cobra
+white lipped pit viper
+mangrove pit viper
+night adder
+zebra spitting cobra
+macklots python
+central ranges taipan
+mole viper
+# Through the filter only by a second spelling: let in under every name.
+massasauga
+gaboon viper
+diamondback
+water moccasin
+bronzeback
+
+[drop]
+# "snake" is not a kind of snake, and the glass lizard ("glass snake") and the Florida worm lizard ("graveyard
+# snake") are lizards.
+snake
+glass lizard
+florida worm lizard

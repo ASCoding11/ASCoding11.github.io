@@ -1,22 +1,51 @@
 prompt: 387 | Name a capital city that starts with A or C
-# List "capitals", filter ^[ac]. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "capitals", filter ^[ac]. All 35 capitals on the list whose English name starts with A or C are here,
+# checked one by one. Three more pass under their Spanish names and pay 70: Ciudad de Mexico (and CDMX, its
+# everyday short form), Ciudad de Panama and Ciudad de Guatemala.
+# Ciudad de la Paz has been the capital of Equatorial Guinea since January 2026.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+amsterdam
+athens
+cairo
+--- 3
+copenhagen
+canberra
+caracas
+abu dhabi
+ankara
+cape town
+accra
+--- 10
+amman
+addis ababa
+abuja
+algiers
+cardiff
+colombo
+asuncion
+astana
 
 [lure]
+# Antananarivo is the list's own lure: the long "clever" A pays 30 here.
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Nothing to write: Aden, Abidjan, Cotonou, Avarua, Alofi, Adamstown, Charlotte Amalie and Cockburn Town are deep
+# because no said line names them, like the gems.
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Turkmenistan, Eritrea, Samoa, Andorra, Guinea, Saint Lucia, Moldova and the newest capital in the world.
+ashgabat
+asmara
+apia
+andorra la vella
+conakry
+castries
+chisinau
+ciudad de la paz
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Let through only by "City of San Marino".
+san marino

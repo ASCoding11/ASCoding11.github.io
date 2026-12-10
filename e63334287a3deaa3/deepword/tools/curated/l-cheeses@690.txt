@@ -1,0 +1,90 @@
+prompt: 690 | Name a cheese that starts with a letter from A to G
+# List "cheeses", filter ^[a-g]: any spelling that starts with A to G passes, so a few cheeses from later in the
+# alphabet slip in under a describing word ("fresh mozzarella", "aged manchego", "grated parmesan"). [drop] takes
+# those out here. Cheeses with a real second name in A to G stay (Baby Swiss, Blue Stilton, Cheestrings, Dairylea,
+# Applewood, Easy Cheese, Fiore Sardo, Drunken Goat).
+
+[said]
+# Most said first: the A-to-G cheeses of a sandwich shop, then the cheese counter.
+cheddar
+american
+blue cheese
+--- 3
+feta
+gouda
+brie
+cream cheese
+goat cheese
+colby
+cottage cheese
+--- 10
+asiago
+cheese curds
+fontina
+babybel
+emmental
+edam
+cotija
+cheez whiz
+boursin
+comte
+double gloucester
+grana padano
+chevre
+farmer cheese
+brick cheese
+cheese spread
+fromage frais
+bocconcini
+danish blue
+buffalo mozzarella
+--- 30
+cheese strings
+cheese slices
+baby swiss
+blue stilton
+easy cheese
+dairylea
+applewood
+dairy free cheese
+cheese sauce
+bel paese
+butterkase
+cantal
+beemster
+chihuahua cheese
+drunken goat
+
+[lure]
+# The list's lures that pass here: camembert, gorgonzola, gruyere, burrata.
+
+[deep]
+
+[gem]
+# Sardinia's larva cheese, Norway's brown whey cheese, the Burgundy stinker, the Cornish cheese wrapped in nettle
+# leaves, Spain's cave-aged blue, the German blue-brie cross, and the gourd-shaped cheese hung in pairs.
+casu martzu
+brunost
+epoisses
+cornish yarg
+cabrales
+cambozola
+caciocavallo
+
+[add]
+
+[drop]
+# Their names start later in the alphabet: only a describing word in front got them through.
+mozzarella
+parmesan
+provolone
+ricotta
+havarti
+muenster
+halloumi
+manchego
+queso fresco
+lancashire
+neufchatel
+queso blanco
+tete de moine

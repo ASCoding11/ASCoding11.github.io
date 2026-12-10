@@ -1,0 +1,90 @@
+list: pixar
+# Curated answers for the list "pixar" (bank file l-pixar.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   244 | Name a Pixar movie
+# A closed set: the 31 feature films, Toy Story (1995) to Toy Story 5 (June 2026). Elio (June 2025), Hoppers
+# (March 2026) and Toy Story 5 are all out and all on the list already (checked December 2026). The next one,
+# Gatto, is due in 2027. Nothing to add but spellings. The short films are not counted as movies.
+# Then: node tools/curate.js check pixar
+
+[said]
+# Most said first. With 31 films almost every one gets said by somebody, so nearly all of them are ranked.
+toy story
+finding nemo
+cars
+--- 3
+inside out
+the incredibles
+monsters inc
+up
+coco
+ratatouille
+wall-e
+--- 10
+inside out 2
+toy story 5
+toy story 3
+toy story 4
+toy story 2
+finding dory
+luca
+turning red
+brave
+soul
+incredibles 2
+elemental
+hoppers
+monsters university
+cars 3
+cars 2
+
+[lure]
+
+[gem]
+# The five that slip people's minds: the second film of all, the two quiet releases of 2015 and 2020, the Buzz
+# spin-off and the 2025 space film.
+a bugs life
+the good dinosaur
+onward
+lightyear
+elio
+
+[deep]
+
+[add]
+# ---- spellings only
+toy story|toy story 1|toy story one|toystory|toy story 1995|the toy story
+toy story 2|toy story ii|toystory 2
+toy story 3|toy story iii|toystory 3
+toy story 4|toy story iv|toystory 4
+toy story 5|toy story five|toy story v|toystory 5
+a bugs life|a bugs life 1998|bugs life 1998|bug life|a bug life
+monsters inc|monster inc|monsters ink|monster ink|monsters inc 1|monsters inc 2001|monster incorporated
+finding nemo|nemo|finding nemo 1|findingnemo|finding nemo 2003
+the incredibles|the incredibles 1|incredables|the incredables|incredibles one|the incredible
+cars|cars 1|cars one|cars 2006|cars movie|cars the movie
+cars 2|cars ii
+cars 3|cars iii
+ratatouille|ratatoullie|ratatoille|ratatooie|ratatuille|ratatouile|rattatouille|ratatoulie
+wall-e|wally|wall e 2008|wal e
+up|up 2009|up movie|up the movie
+brave|brave 2012|brave movie
+monsters university|monsters u|monster university|monsters inc 2|monsters uni
+inside out|inside out 1|insideout|inside out 2015|inside out one
+inside out 2|inside out ii|insideout 2
+the good dinosaur|the good dino|good dino|good dinosaur 2015
+finding dory|dory|finding nemo 2|findingdory
+coco|coco 2017|coco movie
+incredibles 2|the incredibles 2|incredibles ii|the incredibles two|incredables 2
+onward|onward 2020|onwards
+soul|soul 2020|soul movie
+luca|luca 2021|luka
+turning red|turning red 2022
+lightyear|light year|buzz lightyear movie|lightyear 2022|buzz lightyear
+elemental|elemental 2023|elementals
+elio|elio 2025
+hoppers|hoppers 2026|hopper
+
+[drop]
+
+[show]

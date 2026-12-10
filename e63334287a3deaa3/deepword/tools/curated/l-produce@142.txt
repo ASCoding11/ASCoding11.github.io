@@ -41,7 +41,6 @@ monk fruit
 mamey
 maracuja
 mexican lime
-mistletoe berry
 mung bean sprouts
 marrowfat peas
 mixed greens
@@ -52,6 +51,7 @@ matoke
 maui onion
 morning glory
 mutsu
+mexican turnip
 
 [lure]
 # The M answers people pick to be clever.
@@ -77,4 +77,6 @@ malanga
 
 
 [drop]
-
+# Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
+# not a fruit or vegetable anyone means here.
+mistletoe berry

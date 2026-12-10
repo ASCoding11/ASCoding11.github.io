@@ -1,0 +1,111 @@
+prompt: 565 | Name a wizarding-world word with a double letter
+# List "wizardwords", filter: a doubled letter anywhere in the answer as it is typed. Hogwarts, wand, Voldemort and
+# Dumbledore do not pass. Harry Potter does twice over, and so do three of the four houses' worth of everyday words.
+
+[said]
+# The double letters people spot first: the hero's own name, two houses, then muggle and the sport.
+harry potter
+hufflepuff
+gryffindor
+--- 3
+muggle
+quidditch
+broomstick
+butterbeer
+diagon alley
+dobby
+spell
+--- 10
+hogwarts express
+hippogriff
+deathly hallows
+forbidden forest
+expelliarmus
+accio
+room of requirement
+gringotts
+mcgonagall
+neville
+bellatrix
+ginny
+luna lovegood
+tom riddle
+quaffle
+whomping willow
+floo powder
+mudblood
+seeker
+troll
+--- 30
+# Past here an answer scores 70.
+the burrow
+mirror of erised
+resurrection stone
+apparition
+galleon
+spellbook
+boggart
+the great hall
+ollivanders
+three broomsticks
+wizard chess
+keeper
+bertie botts
+scabbers
+crookshanks
+fluffy
+peeves
+mad eye moody
+quirrell
+cedric diggory
+lily potter
+james potter
+nearly headless nick
+killing curse
+riddikulus
+stunning spell
+yule ball
+common room
+hogwarts letter
+grimmauld place
+godrics hollow
+weasleys wizard wheezes
+three-headed dog
+half-blood
+professor
+sword of gryffindor
+kings cross
+platform nine and three quarters
+hogwarts school
+potions class
+pygmy puff
+griffin
+knockturn alley
+flying lessons
+tom riddles diary
+hufflepuffs cup
+dress robes
+moaning myrtles bathroom
+goal hoops
+
+[lure]
+# Remembrall and niffler are the list's own lures and pay 30 here too.
+
+[deep]
+# Nothing to write: the hand-written answers left unranked here are all weight 1 or 2, so they are deep already.
+
+[gem]
+# A doubled letter hiding in the deep end: the weed that grows gills, three sweets, the wizard's sticky tape, Snape's
+# eavesdropping spell, the cottage by the sea, the fluffy custard-coloured pet and the dancing-feet jinx.
+gillyweed
+puking pastilles
+fizzing whizzbees
+spellotape
+puffskein
+muffliato
+tarantallegra
+shell cottage
+
+[add]
+
+[drop]
