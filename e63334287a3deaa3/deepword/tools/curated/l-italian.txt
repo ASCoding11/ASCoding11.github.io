@@ -149,7 +149,7 @@ pastiera
 Stuffed shells|stuffed pasta shells|jumbo shells
 Pepperoni pizza|pepperoni
 Pasta primavera|primavera
-Italian sub|italian hoagie|italian hero|italian sandwich
+Italian sub|italian hoagie|italian hero
 Grandma pizza|grandma pie
 Rainbow cookies|italian rainbow cookies|tricolor cookies
 Pizza al taglio
@@ -157,14 +157,12 @@ Fritto misto|fritto misto di mare
 Zuppa di pesce
 Brodetto
 Baba|rum baba|baba au rhum|baba napoletano
-Pizza fritta
 Carciofi alla giudia|jewish style artichokes
 Carciofi alla romana
 Abbacchio|abbacchio alla romana
 Fegato alla veneziana
 Brasato al Barolo|brasato
 Fonduta
-Tajarin
 Cotechino|cotechino con lenticchie
 Zampone
 Porceddu
@@ -175,24 +173,15 @@ Tigelle
 Schiacciata
 Pignoli cookies|pignoli
 Mezzaluna
-Agnello
-Panzerotto fritto
-Polpette|polpette al sugo
+meatballs|polpette|polpette al sugo
 Spiedini
 Peperonata
 Pasta alla genovese
 Pasta al limone|lemon pasta
-Gnocchi al pesto
 Pesto alla trapanese
-Tortellini in brodo
-Lasagne alla bolognese
+tortellini|tortellini in brodo
 Pollo alla diavola|chicken diavola
-Bistecca|t-bone fiorentina
-Risotto ai funghi|porcini risotto
 Risotto al nero di seppia|squid ink risotto|squid ink pasta
-Insalata mista
-Minestra
-Stracciatella soup|stracciatella alla romana
 # Cheeses and cured meats
 Ricotta
 Mascarpone

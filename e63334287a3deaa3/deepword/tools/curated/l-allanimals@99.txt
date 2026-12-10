@@ -1,22 +1,106 @@
 prompt: 99 | Name an animal that starts with S
-# List "allanimals", filter ^s. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^s. A line must pass the filter as it is written ("stallion", which the list keeps as a
+# spelling of horse). This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# S is the richest letter: snake and shark come before anything else, then the farm, the garden and the sea.
+snake
+shark
+sheep
+--- 3
+squirrel
+seal
+spider
+skunk
+sloth
+swan
+starfish
+--- 10
+snail
+squid
+seahorse
+stingray
+sea lion
+snow leopard
+salmon
+scorpion
+shrimp
+sparrow
+seagull
+salamander
+sea turtle
+slug
+swordfish
+sea otter
+stork
+starling
+stallion
+sea urchin
+--- 30
+sabertooth
+sugar glider
+sun bear
+snowy owl
+siberian tiger
+sea cucumber
+siberian husky
+st bernard
+spider monkey
+squirrel monkey
+snapping turtle
+skink
+sardine
+stick insect
+sea snake
+sea anemone
+sole
+sturgeon
+sunfish
+stoat
+shrew
+sheepdog
+silverback
+siamese cat
+shih tzu
+spaniel
+serval
+slow loris
+sand cat
+shoebill
+secretary bird
+sea dragon
+sailfish
+scallop
+sponge
+sea slug
+sand dollar
+spoonbill
+swallow
+skylark
+spotted hyena
+saltwater crocodile
+sperm whale
+spinner dolphin
+spitting cobra
+sidewinder
+silkworm
+stag beetle
+stonefish
+snow goose
+sockeye salmon
+snowshoe hare
+stegosaurus
+spinosaurus
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The goat-antelope with the bendy nose, the leaf-tailed gecko that looks like a dead leaf, the Australian
+# lizard with a tail like a head, the kangaroo-like rodent, the pure-white Antarctic petrel, the river-dolphin
+# relative of the Ganges, the long-armed ape that sings, and the deer with a fringe of fangs.
+saiga
+satanic leaf tailed gecko
+shingleback
+springhare
+snow petrel
+siamang
+solenodon
+sifaka

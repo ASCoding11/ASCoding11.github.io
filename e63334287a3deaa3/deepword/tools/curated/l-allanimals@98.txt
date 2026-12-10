@@ -67,6 +67,8 @@ ragworm
 rock lobster
 razorbill
 ringtail possum
+russian blue
+rhodesian ridgeback
 
 [gem]
 # The wild cat no bigger than a house cat, Australia's water rat, the South African spitting cobra, the fish that
