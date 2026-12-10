@@ -69,24 +69,30 @@ html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparen
 .gs-nav[data-tone="b"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
 .gs-nav[data-tone="i"]{--gs-c:var(--ink);--gs-ink:var(--ground);--gs-t:var(--ink)}
 
-.gs-nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--gs-n,6),minmax(0,1fr));gap:2px;margin:0 0 30px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);--gs-c:var(--br-a);--gs-ink:var(--br-a-ink)}
+.gs-nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--gs-n,6),minmax(max-content,1fr));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;gap:2px;margin:0 0 30px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);--gs-c:var(--br-a);--gs-ink:var(--br-a-ink)}
 .gs-bub{position:absolute;z-index:0;left:0;top:0;width:var(--bw,0);height:var(--bh,0);transform:translate(var(--bx,0),var(--by,0));border-radius:999px;background:var(--gs-c);pointer-events:none}
 .gs-nav.ready .gs-bub{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1),background-color .35s}
-.gs-nb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:50px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 16px/1 var(--head);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
+.gs-nb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:max-content;height:50px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 16px/1 var(--head);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
 .gs-nb svg{flex:none;width:18px;height:18px}
-.gs-nb b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gs-nb b{font-weight:600}
+/* when the tabs don't fit, the bar scrolls sideways (swipe, trackpad or mouse wheel; tabs.js) instead of cutting names
+   off, and fades at the side that has more tabs (tabs.js sets .gs-more-l / .gs-more-r) */
+.gs-nav::-webkit-scrollbar{display:none}
+.gs-nav.gs-more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.gs-nav.gs-more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.gs-nav.gs-more-l.gs-more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
 .gs-nb small{flex:none;font:500 11px/1 var(--mono);color:var(--ink-3);transition:color .25s}
 .gs-nb:hover{color:var(--ink)}
 .gs-nb[aria-selected="true"]{color:var(--gs-ink)}
 .gs-nb[aria-selected="true"] small{color:inherit;opacity:.7}
-.gs-nb:focus-visible{outline:2px solid var(--br-b-t);outline-offset:2px}
+.gs-nb:focus-visible{outline:2px solid var(--br-b-t);outline-offset:-2px}
 @media (max-width:1060px){.gs-nav:not(.gs-nav-few) .gs-nb small{display:none}}
 @media (max-width:820px){.gs-nb{font-size:14.5px;gap:6px;padding:0 6px}.gs-nb svg{width:16px;height:16px}}
 /* phones: still one row, the icon over the word, in a rounder bar */
 @media (max-width:680px){
   .gs-nav{border-radius:20px;padding:4px;margin-bottom:24px}
   .gs-bub{border-radius:16px}
-  .gs-nb{flex-direction:column;gap:5px;height:58px;padding:0 2px;border-radius:16px;font-size:12px;letter-spacing:0}
+  .gs-nb{flex-direction:column;gap:5px;height:58px;padding:0 5px;border-radius:16px;font-size:12px;letter-spacing:0}
   .gs-nb svg{width:19px;height:19px}
   /* a bar of three or four (.gs-nav-few: Daily Puzzles) keeps one line per tab, with its count */
   .gs-nav-few{border-radius:999px;padding:4px}

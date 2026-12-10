@@ -2,10 +2,13 @@
   "kind": "feature",
   "title": "Favorites: star the games you love",
   "cover": "Star your favorites",
-  "tags": ["Favorites"],
+  "tags": [
+    "Favorites"
+  ],
   "items": [
     "Every game now has a star in its corner: tap it to make the game a favorite.",
     "Your favorites get their own tab, Favorites, first in the row of game types, and the page opens on it whenever you have some.",
+    "When the tabs don't all fit, swipe or scroll the row of tabs sideways to see the rest.",
     "Favorites are yours alone: they're kept in your browser, and if you sign in with Google they follow you to your other devices.",
     "Works on the phone page too."
   ],
@@ -16,6 +19,7 @@
     "Every game now has a star in its corner: tap it to make the game a favorite.": "Cada juego ahora tiene una estrella en la esquina: tócala para hacerlo favorito.",
     "Your favorites get their own tab, Favorites, first in the row of game types, and the page opens on it whenever you have some.": "Tus favoritos tienen su propia pestaña, Favoritos, la primera de los tipos de juego, y la página se abre en ella cuando tienes alguno.",
     "Favorites are yours alone: they're kept in your browser, and if you sign in with Google they follow you to your other devices.": "Los favoritos son solo tuyos: se guardan en tu navegador y, si inicias sesión con Google, te siguen a tus otros dispositivos.",
-    "Works on the phone page too.": "También funciona en la versión para celular."
+    "Works on the phone page too.": "También funciona en la versión para celular.",
+    "When the tabs don't all fit, swipe or scroll the row of tabs sideways to see the rest.": "Cuando no entran todas las pestañas, desliza la fila de pestañas hacia los lados para ver el resto."
   }
 }
