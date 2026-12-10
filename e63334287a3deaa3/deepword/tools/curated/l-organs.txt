@@ -48,7 +48,6 @@ blood vessels
 hair
 nails
 lymph nodes
-testes
 pituitary gland
 adrenal glands
 pharynx
@@ -60,7 +59,6 @@ cerebellum
 retina
 cornea
 aorta
-anus
 fallopian tubes
 vocal cords
 taste buds
@@ -150,7 +148,6 @@ Bones|bone|skeleton|the skeleton|skull
 Jejunum
 Ileum
 Cecum|caecum
-Anus
 Bile duct|bile ducts|common bile duct
 Mesentery|mesentary
 # ---- breathing
@@ -166,12 +163,9 @@ Capillaries|capillary
 Ureters|ureter
 Urethra|uretha
 # ---- reproductive, in textbook words
-Testes|testicles|testis|testicle
 Fallopian tubes|fallopian tube|oviduct|oviducts|uterine tubes
 Cervix
-Vagina
-Penis
-Vas deferens|sperm duct
+Vas deferens
 Epididymis
 Seminal vesicles|seminal vesicle
 Mammary glands|mammary gland|breasts|breast

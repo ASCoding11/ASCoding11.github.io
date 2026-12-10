@@ -421,7 +421,7 @@ Furnace|blast furnace
 Forge|blacksmithing|metalworking|smelting
 Bronze
 Steel|steelmaking|bessemer process
-Iron|iron smelting|ironworking|cast iron
+Iron smelting|ironworking|cast iron|wrought iron
 Sewer|sewers|sewage system|sewer system|sewage
 Chimney|chimneys
 Fishing net|net|nets
@@ -534,7 +534,7 @@ Barbed wire|barbwire|barb wire
 Jeans|blue jeans|denim jeans|levis
 Toaster|toasters|pop up toaster
 Kettle|electric kettle|tea kettle
-Clothes iron|electric iron|steam iron|flat iron
+Clothes iron|iron|electric iron|steam iron|flat iron|ironing
 Fountain pen
 Eraser|rubber eraser|pencil eraser
 Pencil sharpener
@@ -555,5 +555,207 @@ Penny farthing
 Tricycle|trike
 Unicycle
 Dental floss|floss
-Typewriter keyboard layout|qwerty layout
-Mason bee house
+# ---- flight, space and war
+Jet engine|jet|jet plane|jet aircraft|turbojet|jet engines
+Glider|gliders|hang glider
+Seaplane|flying boat
+Jetpack|jet pack
+Space shuttle|spaceship|spacecraft|space ship|space craft|shuttle
+Space station|international space station|iss
+Spacesuit|space suit
+Space probe|probe|voyager
+Rover|mars rover|lunar rover|moon buggy
+Space telescope|hubble|hubble telescope|hubble space telescope|james webb telescope
+Radar
+Sonar
+Black box|flight recorder
+Autopilot|auto pilot
+Ejection seat|ejector seat
+Propeller|propellers
+Tank|tanks|the tank
+Atomic bomb|nuclear bomb|atom bomb|nuclear weapon|nuclear weapons|nuke|nukes|a bomb|the atomic bomb|hydrogen bomb
+Bomb|bombs
+Grenade|hand grenade
+Missile|missiles|guided missile
+Torpedo|torpedoes
+Landmine|land mine|mine
+Gas mask
+Night vision goggles|night vision
+Bulletproof vest|bullet proof vest|body armor|kevlar vest
+Taser|stun gun
+Handcuffs
+Lie detector|polygraph
+Breathalyzer|breathalyser
+Fingerprinting|fingerprint|fingerprints
+Aircraft carrier
+# ---- getting around
+Bus|buses|omnibus|school bus
+Truck|lorry|trucks|lorries|pickup truck
+Van
+Taxi|cab|taxicab
+Tram|streetcar|trolley|trams
+Subway|metro|underground|the tube|underground railway
+Monorail
+Bullet train|high speed train|high speed rail|shinkansen
+Maglev|maglev train
+Cable car|gondola
+Ski lift|chairlift|chair lift
+Scooter|kick scooter|electric scooter|e scooter
+Segway
+Hoverboard
+Snowmobile|ski doo
+Jet ski|jetski
+Motorboat|speedboat|motor boat|speed boat|outboard motor
+Hovercraft
+Hydrofoil
+Lifeboat|life boat
+Kayak
+Surfboard|surf board
+Snowboard
+Skis|ski|skiing
+Ice skates|ice skate|skates
+Roller skates|rollerskates|roller skate|rollerblades|inline skates
+Sled|sledge|sleigh|toboggan
+Ambulance
+Fire engine|fire truck|firetruck
+Bulldozer
+Excavator|digger|backhoe
+Crane|cranes
+Forklift|fork lift
+Conveyor belt
+Pipeline
+Tunnel|tunnels
+Suspension bridge
+Drawbridge
+Traffic cone|cone
+Roundabout|traffic circle
+Crosswalk|zebra crossing|pedestrian crossing
+Stop sign|road sign|road signs
+Speed camera
+Parking meter
+Cats eye|cats eyes|cat s eye road stud|road stud|road studs|road reflectors|reflective road studs
+Asphalt|tarmac|tarmacadam|macadam
+Highway|motorway|freeway
+Windshield wiper|windscreen wiper|windshield wipers|wipers|windscreen wipers
+Turn signal|indicator|blinker|indicators
+Speedometer
+Cruise control
+Spark plug
+Catalytic converter
+Self driving car|driverless car|autonomous car|autonomous vehicle
+Hybrid car|hybrid
+Brakes|brake|disc brakes|anti lock brakes
+Steering wheel
+Car seat|child car seat|booster seat
+Crash helmet|helmet|bike helmet|helmets
+Wheelchair|wheel chair
+Stroller|pram|pushchair|baby carriage|buggy
+Suitcase|wheeled suitcase|luggage|rolling suitcase
+Backpack|rucksack|knapsack
+Life jacket|life vest|lifejacket
+Wetsuit|wet suit
+Scuba gear|aqualung|scuba|scuba tank|diving suit
+Snorkel
+Diving bell
+Periscope
+# ---- electricity, light and power
+Hydroelectric dam|hydroelectric power|hydropower|hydroelectricity
+Power station|power plant|power grid|electric grid
+Lithium ion battery|rechargeable battery|lithium battery
+Fuel cell
+Electrical outlet|outlet|plug|socket|plug socket|electric plug
+Light switch|switch
+Fuse|circuit breaker
+Extension cord|extension lead|power strip
+Wire|wires|electrical wire|cable|cables
+Circuit|electric circuit|circuit board
+Fluorescent lamp|fluorescent light|fluorescent tube|strip light
+Neon light|neon sign|neon lights|neon lamp
+Led|led light|led bulb|light emitting diode|leds
+Lcd|lcd screen|flat screen|flat screen tv|plasma tv
+Flashlight|torch light|flash light|electric torch
+Lava lamp
+Gas lamp|gas lighting|kerosene lamp|street light|streetlight|street lamp
+Bunsen burner
+Fiber optics|fibre optics|optical fiber|fiber optic cable|fibre optic cable
+Vacuum tube|valve|cathode ray tube
+Capacitor|leyden jar
+Heater|electric heater|space heater|central heating|radiator
+Thermostat
+Boiler|water heater
+Smoke detector|smoke alarm|fire alarm
+Fire extinguisher
+Sprinkler|sprinkler system|fire sprinkler
+Fire hydrant
+Doorbell|door bell
+Burglar alarm|alarm|security alarm
+Security camera|cctv|surveillance camera
+Safe|vault
+# ---- computers and the phone age
+Mobile phone|cell phone|cellphone|mobile|cell|cellular phone|flip phone
+Pager|beeper
+Walkie talkie|two way radio
+Answering machine|voicemail
+Text message|texting|sms|text messaging|texts
+Video call|video chat|zoom|skype|facetime|video calling
+Social media|social network|facebook|instagram|tiktok|twitter
+Search engine|google
+Web browser|browser
+App|apps|mobile app
+Software|computer program|programs
+Programming language|coding|code
+Operating system|windows
+Spreadsheet|excel
+Word processor
+Artificial intelligence|ai|a i|chatgpt|chatbot|machine learning
+Virtual assistant|siri|alexa|voice assistant|smart speaker
+Emoji|emojis|emoticon
+Password|passwords
+Cloud storage|the cloud|cloud computing
+Blockchain
+Cryptocurrency|bitcoin|crypto
+Streaming|netflix|youtube|video streaming
+Podcast|podcasts
+E reader|kindle|ebook|e book
+Hard drive|hard disk|hard disk drive
+Modem
+Router
+Ethernet
+Monitor|computer monitor|screen|computer screen
+Webcam|web cam
+Digital camera
+Polaroid camera|polaroid|instant camera
+Camcorder|video camera
+Mp3 player|ipod|mp3|walkman
+Boombox|stereo|hi fi|boom box
+Vinyl record|record|records|lp
+Jukebox|juke box
+Karaoke machine|karaoke
+Game console|games console|console|playstation|xbox|nintendo|game boy|gameboy|nintendo switch
+Joystick|game controller|controller
+Arcade machine|arcade game|arcade
+Pinball machine|pinball
+Virtual reality headset|vr headset|vr|virtual reality
+Hologram|holograms|holography
+Qr code scanner|barcode scanner
+Digital watch|quartz watch
+Atomic clock
+Pendulum clock|grandfather clock
+Alarm clock
+Stopwatch|stop watch|timer
+Cuckoo clock
+Metronome
+Television camera|tv camera
+Satellite dish
+Antenna|aerial
+Telephone exchange|switchboard
+Payphone|pay phone|phone booth|telephone box
+Intercom
+Megaphone|loudhailer|bullhorn
+Hearing aid|hearing aids
+Supercomputer
+Quantum computer
+Punch card|punched card
+Difference engine|analytical engine
+Slide rule
+Enigma machine|cipher machine
