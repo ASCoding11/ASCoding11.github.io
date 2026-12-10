@@ -189,7 +189,7 @@ shorts|pair of shorts|board shorts|bike shorts|cycling shorts|swim shorts|swim t
 dice|pair of dice|dices
 wings|pair of wings|bird wings|angel wings|butterfly wings
 headphones|pair of headphones|head phones|wireless earbuds
-flip flops|pair of flip flops|thongs|jandals
+flip flops|pair of flip flops|jandals
 sandals|pair of sandals|slides
 trainers|pair of trainers|runners|running shoes|tennis shoes|kicks
 skates|pair of skates|skate
