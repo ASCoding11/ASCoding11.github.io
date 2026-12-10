@@ -293,3 +293,29 @@
 .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):not([hidden]) ~ :is(#climbing,#playingnow,#party,#online){margin-top:0}
 .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):not([hidden]) ~ :is(#climbing,#playingnow,#party,#online) > :is(.pty,.onl){border-top-left-radius:0;border-top-right-radius:0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbing,#playingnow,#party,#online):not([hidden])) > :is(.pty,.onl){border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-width:0}
+
+/* ---------- wide screens: the live panels in a column beside the games ----------
+   On a wide window, Hot right now, Fastest climbing, Playing now, Party and Online sit in a 340px column on the right
+   and the game tabs start straight under What's new, instead of two screens down the page. They're still read in the
+   same order (top to bottom in the column), and nothing moves in the page itself: the panels float right (each under
+   the last), section.br-games is laid out beside them, and Leaderboards and the footer go under both. Narrower
+   windows and phones keep the one-column page. A player's own order (Edit layout) moves the panels inside the games
+   section, where they're full width as before. */
+@media (min-width:1200px){
+  .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online){float:right;clear:right;width:340px;margin-left:28px}
+  .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online) ~ section.br-games{display:flow-root;margin-top:22px}
+  .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online) ~ :is(#leaderboards,footer){clear:both}
+  /* sized for the column: smaller headings, Hot right now one game per line, the Party form stacked */
+  .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online) h2{font-size:21px}
+  .wrap > :is(#hotnow,#climbing,#playingnow,#party) :is(.pty-sub,.pn-empty){font-size:13.5px;line-height:1.45}
+  .wrap > :is(#hotnow,#climbing,#playingnow,#party) > .pty{padding:16px 16px 14px;gap:10px}
+  .wrap > #hotnow .hot-row{flex-direction:column;overflow:visible}
+  .wrap > #hotnow .hot-it a{padding:5px 10px 5px 5px}
+  .wrap > #hotnow .hot-it img{width:52px;height:32px}
+  .wrap > #party .pty-row{gap:8px}
+  .wrap > #party .pty label{flex:1 1 100%;max-width:none}
+  .wrap > #party .pty-or{display:none}
+  .wrap > #party :is(.pty-row > .btn,.pty-acts){flex:1 1 100%;margin-left:0}
+  .wrap > #party .pty-acts .btn{flex:1 1 auto;justify-content:center}
+  .wrap > #party .pty-row > .btn{justify-content:center}
+}
