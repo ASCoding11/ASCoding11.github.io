@@ -1,5 +1,281 @@
 list: fastfood
+# Curated answers for the list "fastfood" (bank file l-fastfood.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   120 | Name a fast food chain
+# Then: node tools/curate.js check fastfood
+# Checked as of December 2026. The list's hand-written names include sit-down chains and gas stations (Olive
+# Garden, Wawa) that players type anyway: they are ranked on the said list so they never score 90.
+
+[said]
+# The burger giants first, then chicken, tacos and pizza, then the coffee and dessert chains.
+mcdonalds
+burger king
+wendys
+--- 3
+taco bell
+chick fil a
+kfc
+subway
+popeyes
+five guys
+pizza hut
+--- 10
+dominos
+in n out
+chipotle
+sonic
+arbys
+dairy queen
+starbucks
+dunkin
+jack in the box
+panda express
+papa johns
+little caesars
+whataburger
+raising canes
+carls jr
+hardees
+wingstop
+culvers
+shake shack
+jersey mikes
+--- 30
+# 70 from here: well-known chains fewer people say first.
+jimmy johns
+panera
+krispy kreme
+del taco
+el pollo loco
+church's chicken
+zaxbys
+bojangles
+checkers
+steak n shake
+long john silvers
+a and w
+qdoba
+moes
+firehouse subs
+tim hortons
+daves hot chicken
+crumbl
+dutch bros
+cinnabon
+auntie annes
+baskin robbins
+cold stone
+jamba
+smoothie king
+tropical smoothie
+sbarro
+cava
+sweetgreen
+freddys
+smashburger
+habit burger
+portillos
+nathans
+marcos pizza
+papa murphys
+cicis
+hungry howies
+potbelly
+quiznos
+taco johns
+captain ds
+boston market
+greggs
+pret
+costa
+wimpy
+pizza express
+wagamama
+buffalo wild wings
+ihop
+dennys
+waffle house
+applebees
+chilis
+olive garden
+red robin
+tgi fridays
+texas roadhouse
+outback steakhouse
+red lobster
+cheesecake factory
+chuck e cheese
+golden corral
+cracker barrel
+wawa
+sheetz
+7 eleven
+din tai fung
+johnny rockets
+fatburger
+mccafe
+blaze pizza
+mod pizza
+slim chickens
+which wich
+mcalisters
+jasons deli
+einstein bros
+pf changs
+halal guys
+
+[lure]
+# The chains people pick to sound worldly or nostalgic.
+jollibee
+nandos
+white castle
+krystal
+cook out
+al baik
+taco cabana
+
+[gem]
+# Real chains a few players will know: Nebraska's meat-filled bread pockets, the hot dog chain with the A-frame
+# roofs, Japan's rice-bun burgers, Australia's Burger King, Guatemala's fried chicken, Seattle's burger stand,
+# Saint Louis's roast beef, and South Africa's spicy chicken.
+runza
+wienerschnitzel
+mos burger
+hungry jacks
+pollo campero
+dicks drive in
+Lion's Choice
+chicken licken
 
 [add]
-# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
-CosMc's|cosmcs|cosmc's
+# Chains the list was missing, grouped by where they are. All were open as of 2026.
+# United States
+Lion's Choice|lions choice
+Arctic Circle|arctic circle restaurants
+Huey Magoo's|huey magoos
+Chicken Salad Chick|chicken salad chick
+Krispy Krunchy Chicken|krispy krunchy
+Bush's Chicken|bushs chicken
+Layne's Chicken Fingers|laynes
+Chicken Guy!|chicken guy
+PDQ|pdq chicken
+Super Chix
+Kennedy Fried Chicken
+Crown Fried Chicken
+7 Brew|seven brew|7 brew coffee
+Swig|swig drinks
+Bahama Buck's|bahama bucks
+Handel's|handels|handels ice cream
+Tiff's Treats|tiffs treats
+Velvet Taco
+Taco Casa
+Pancheros|pancheros mexican grill
+Cafe Rio|cafe rio mexican grill
+Costa Vida
+Roti|roti mediterranean
+&pizza|and pizza|andpizza
+Toppers Pizza|toppers
+Fox's Pizza Den|foxs pizza
+Ledo Pizza|ledo
+Rosati's|rosatis
+Happy Joe's|happy joes
+Primo Hoagies
+Ike's Love and Sandwiches|ikes sandwiches|ikes
+Earl of Sandwich
+Tudor's Biscuit World|tudors biscuit world
+Arthur Treacher's|arthur treachers
+Ivar's|ivars
+Clean Juice
+Gray's Papaya|grays papaya
+# Britain and Ireland
+Chopstix|chopstix noodle bar
+Tossed
+Millie's Cookies|millies cookies
+Ben's Cookies|bens cookies
+Abokado
+Supermac's|supermacs ireland
+# Canada
+Quesada|quesada burritos
+Osmow's|osmows
+Burger Priest|the burger priest
+Chicken Delight
+# Australia and New Zealand
+Mad Mex
+Pie Face
+Muffin Break
+Crust Pizza|crust
+Burger Wisconsin
+# Europe and Turkey
+North Fish
+Bobby Burger
+Dean and David|dean & david
+Ditsch
+Wienerwald
+Le Crobag
+Class'croute|class croute
+Panino Giusto
+Komagene
+Simit Sarayi|simit sarayı
+Tavuk Dunyasi|tavuk dünyası
+# The Middle East and Africa
+Maestro Pizza
+Barbar
+Fishaways
+Hungry Lion
+Chicken Inn
+Creamy Inn
+Sweet Sensation
+# Asia
+Wallace|hualaishi
+Tastien
+Zhengxin Chicken Steak|zhengxin
+Yonghe King
+Real Kungfu|zhen gong fu
+Country Style Cooking
+Heytea|hey tea
+Chagee|cha ji
+Nayuki
+Cotti Coffee
+Wow Momo|wow! momo
+Jumbo King
+Goli Vada Pav|goli
+Faasos
+Burger Singh
+Haldiram's|haldirams
+Isaac Toast
+Kimbap Cheonguk|gimbap cheonguk
+Potato Corner
+Angel's Burger|angels burger
+Minute Burger
+Hoka Hoka Bento|hokben
+California Fried Chicken|cfc
+OldTown White Coffee|oldtown
+Toast Box|toastbox
+Highlands Coffee
+Phuc Long
+TKK Fried Chicken|tkk
+Ootoya
+Saizeriya
+Doutor|doutor coffee
+Komeda|komeda coffee
+Lotteria Vietnam
+# Spellings people type
+mcdonalds|mcdonald's|mcdonals|mcdonalds|mc donald's|mickey d's
+chick fil a|chick-fil-a|chickfilet|chick fil et
+max|max hamburgers|max premium burgers
+church's chicken|church's texas chicken
+a and w|a&w|a & w|a&w restaurants|a and w restaurants
+
+[drop]
+# Duplicates of chains the list has under another name: their names are now spellings of those chains.
+Max Hamburgers
+Church's Texas Chicken
+A&W Restaurants
+# Country branches of McDonald's, not chains of their own.
+McDonald's Ukraine
+McDonald's Israel
+McDonald's Taiwan
+# Names from the data that could not be confirmed as a fast food chain.
+Pakistānas kebabs
+Category Bakudan-yaki Honpo
+Le 129

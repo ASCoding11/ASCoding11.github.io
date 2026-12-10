@@ -1,0 +1,7 @@
+prompt: 213 | Name a word that rhymes with SOCK
+# Only here to take off two hand-written answers that do not rhyme: havoc and hammock are stressed on the first
+# syllable and end in an "uck" sound.
+
+[drop]
+havoc
+hammock

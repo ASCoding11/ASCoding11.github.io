@@ -1,22 +1,54 @@
 prompt: 679 | Name a musical instrument that starts with a vowel or B
-# List "instruments", filter ^[aeioub]. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# A, E, I, O, U or B as the first letter. This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+bass
+ukulele
+banjo
+--- 3
+accordion
+electric guitar
+oboe
+organ
+bassoon
+bongos
+acoustic guitar
+--- 10
+bass drum
+bells
+bugle
+euphonium
+upright bass
+alto saxophone
+english horn
+bass clarinet
+erhu
+balalaika
+bouzouki
+bodhran
+oud
+electric piano
+autoharp
+boomwhackers
+baritone
+electric violin
+banjolele
+bass ukulele
+--- 30
+irish harp
+bandoneon
+bansuri
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+bagpipes
+ocarina
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+Alphorn
+Otamatone
+Aeolian harp
+Berimbau
+Ophicleide
+Ondes Martenot
+Bullroarer
+Uilleann pipes

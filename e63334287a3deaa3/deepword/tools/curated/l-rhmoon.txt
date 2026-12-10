@@ -62,7 +62,6 @@ attune
 forenoon
 high noon
 wooden spoon
-misfortune
 
 [lure]
 # The ones people reach for to look clever.
@@ -110,7 +109,6 @@ high noon
 autotune|auto tune
 show tune|showtune
 importune
-misfortune
 sand dune
 hot air balloon
 water balloon
@@ -122,6 +120,18 @@ Kowloon
 Brigadoon
 Tutankhamun|tutankhamon
 Crab rangoon|rangoon
+# ---- added on resume (misfortune taken out: its last syllable is a weak "chun", not "moon")
+serving spoon
+theme tune
+too soon
+quarter moon
+man in the moon
+over the moon
+weather balloon
+party balloon
+spittoon|spitoon
+doubloon|dubloon
+bassoon|basoon
 
 [drop]
 

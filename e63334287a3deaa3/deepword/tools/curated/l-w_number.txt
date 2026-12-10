@@ -1,0 +1,128 @@
+list: w_number
+# Curated answers for the list "w_number" (bank file l-w_number.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   711 | Name a word with a number hiding inside it (like sTONe or atTENd)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show w_number prints them).
+# The list is worked out by rule from the word list (a number word from ONE to TEN inside a word of four letters or
+# more), so it is complete: this file ranks it, names lures and gems, and adds four common words it missed.
+# Then: node tools/curate.js check w_number
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+stone
+attend
+often
+--- 3
+phone
+money
+someone
+listen
+bone
+everyone
+anyone
+--- 10
+done
+gone
+alone
+tennis
+tent
+weight
+height
+honey
+lonely
+kitten
+tone
+zone
+cone
+network
+seventeen
+eighteen
+fourteen
+nineteen
+sixteen
+attention
+--- 30
+sentence
+none
+telephone
+written
+forgotten
+rotten
+bitten
+gotten
+eaten
+tenth
+fourth
+sixth
+seventh
+eighth
+seventy
+sixty
+ninety
+eighty
+content
+tender
+pretend
+honest
+freight
+frighten
+lighten
+mittens
+tension
+extend
+intend
+tenant
+ozone
+throne
+cyclone
+microphone
+headphones
+cellphone
+smartphone
+boneless
+pioneer
+prisoner
+fasten
+flatten
+straighten
+utensils
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+canine
+saxophone
+antenna
+tentacles
+heavyweight
+kindergarten
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+colonel
+asinine
+feminine
+bayonet
+tungsten
+baloney
+gluten
+trombone
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# ---- words that fit the rule (ONE, TWO, TEN ...) and were missing from the word list
+Bartender|bartender|bartenders
+Buttoned|buttoned
+Tennessee|tennessee
+iPhone|iphone
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

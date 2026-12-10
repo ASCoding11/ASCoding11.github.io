@@ -172,7 +172,40 @@ plein air|en plein air
 compere
 # ---- other
 hectare
+# ---- added on resume
+hot air
+fresh air
+thin air
+county fair
+state fair
+book fair
+job fair
+town square
+office chair
+folding chair
+beanbag chair|bean bag chair
+honey bear
+cave bear
+sloth bear
+moon bear
+kodiak bear|kodiak
+spectacled bear
+march hare
+snowshoe hare
+lens flare
+double dare
+intensive care
+Delaware
 
 [drop]
+# not real words
+unbear
+deair
+antiair
+antiwear
+outsware
+uptear
+mair
+retear
 
 [show]

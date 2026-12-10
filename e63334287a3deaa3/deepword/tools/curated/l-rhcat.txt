@@ -141,7 +141,36 @@ magnificat
 whereat
 thereat
 hereat
+# ---- added on resume
+scaredy cat|scaredycat|scardy cat
+fraidy cat
+kitty cat
+cheshire cat
+big cat
+cool cat
+lab rat
+rugrat|rug rat
+mall rat
+gym rat
+desert rat
+kangaroo rat
+sewer rat
+yoga mat
+mouse mat
+bowler hat
+party hat
+bucket hat
+witch hat|witches hat
+ten gallon hat
+old hat
+low fat|lowfat
+salt flat
+b flat
+Croat
 
 [drop]
+# not words
+kat
+grat
 
 [show]

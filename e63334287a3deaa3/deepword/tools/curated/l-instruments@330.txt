@@ -1,22 +1,236 @@
 prompt: 330 | Name a musical instrument with strings
-# List "instruments", filter ^(piano|guitar|violin|cello|harp|bass|ukulele|banjo|viola|double bass|electric guitar|acoustic guitar|mandolin|sitar|harpsichord|lute|lyre|zither|dulcimer|koto|shamisen|erhu|pipa|guzheng|fiddle|balalaika|bouzouki|oud|steel guitar|hurdy gurdy|keytar)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# Instruments whose sound comes from strings: plucked, bowed, struck or hammered (the piano counts). This prompt's
+# own lines come before the list's. The hand-written filter names only 31, so [add] lets in the rest.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+guitar
+violin
+piano
+--- 3
+cello
+harp
+bass
+ukulele
+electric guitar
+banjo
+viola
+--- 10
+double bass
+acoustic guitar
+mandolin
+sitar
+fiddle
+lute
+harpsichord
+lyre
+zither
+dulcimer
+koto
+balalaika
+steel guitar
+bouzouki
+shamisen
+erhu
+oud
+guzheng
+pipa
+autoharp
+--- 30
+electric violin
+charango
+clavichord
+Electric upright bass
+cavaquinho
+resonator guitar
+baritone guitar
+bass ukulele
+washtub bass
+psaltery
+santoor
+veena
+tanpura
+sarangi
+cuatro
+cimbalom
+banjolele
+electric cello
+cigar box guitar
+player piano
+harp guitar
+mandola
+rebec
+kantele
+guitarron
+vihuela
+gusli
+bandura
+saz
+domra
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+hurdy gurdy
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+Nyckelharpa
+Theorbo
+Viola da gamba
+Kora
+Hardanger fiddle
+Tromba marina
+Morin khuur
+Aeolian harp
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Answers with strings that the filter does not name.
+cimbalom
+nyckelharpa
+cuatro
+sarangi
+veena
+tanpura
+tromba marina
+theorbo
+viola da gamba
+charango
+santoor
+rebab
+fortepiano
+clavichord
+clavinet
+autoharp
+virginals
+kora
+violone
+ravanahatha
+lautenwerck
+cumbus
+ghijak
+kankles
+stroh violin
+viola organista
+bulbul tarang
+musical bow
+kacapi
+kobyz
+pandura
+sasando
+utogardon
+tanbura
+electric upright bass
+valiha
+kobza
+jetigen
+kokle
+krachappi
+mandobass
+huapanguera
+guitarra latina
+rawap
+romantic guitar
+tarawangsa
+kemane
+vielle organisee
+lutar
+moraharpa
+onavillu
+resonator guitar
+bass ukulele
+banjolele
+guitalele
+baritone guitar
+harp guitar
+chapman stick
+guitarron
+vihuela
+requinto
+tres
+tiple
+bandurria
+cavaquinho
+portuguese guitar
+bajo sexto
+cigar box guitar
+diddley bow
+electric sitar
+mandola
+mandocello
+octave mandolin
+cittern
+gittern
+bandura
+domra
+gusli
+tamburica
+saz
+setar
+dutar
+dombra
+komuz
+tanbur
+buzuq
+rubab
+sarod
+surbahar
+dilruba
+ektara
+dotara
+tumbi
+ngoni
+akonting
+krar
+begena
+masenqo
+nyatiti
+adungu
+oud bass
+ruan
+liuqin
+sanxian
+yueqin
+biwa
+dan bau
+dan tranh
+dan nguyet
+khim
+yangqin
+guqin
+gayageum
+geomungo
+qanun
+kantele
+langeleik
+psaltery
+monochord
+aeolian harp
+washtub bass
+berimbau
+kinnor
+electric cello
+electric violin
+baritone violin
+hardanger fiddle
+rebec
+vielle
+crwth
+jouhikko
+gusle
+gadulka
+cretan lyra
+kamancheh
+morin khuur
+igil
+haegeum
+kokyu
+gaohu
+baryton
+viola d'amore
+pochette
+player piano
+prepared piano
+tack piano
+electric harp
+synthesizer guitar
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# A keytar is a keyboard worn like a guitar: it has no strings.
+keytar

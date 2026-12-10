@@ -2,29 +2,192 @@ list: rhsock
 # Curated answers for the list "rhsock" (bank file l-rhsock.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   213 | Name a word that rhymes with SOCK
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhsock prints them).
 # Then: node tools/curate.js check rhsock
+# The -ock family, plus walk, talk, chalk, hawk and stalk, which rhyme with SOCK for most American speakers (the
+# cot/caught merger). Havoc and hammock (stressed on the first syllable, ending -uck) are taken off in
+# l-rhsock@213.txt.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first.
+rock
+clock
+lock
+--- 3
+block
+knock
+shock
+dock
+walk
+talk
+stock
+--- 10
+flock
+mock
+chalk
+o clock
+unlock
+padlock
+hawk
+sidewalk
+tick tock
+peacock
+stalk
+wok
+squawk
+crock
+smock
+jock
+frock
+doc
+croc
+alarm clock
+roadblock
+bedrock
+small talk
+crosswalk
+--- 30
+# Past here an answer scores 70.
+shamrock
+hemlock
+deadlock
+gridlock
+airlock
+livestock
+restock
+catwalk
+moonwalk
+boardwalk
+beanstalk
+cornstalk
+pep talk
+sweet talk
+cuckoo clock
+sleepwalk
+jaywalk
+cakewalk
+spacewalk
+headlock
+dreadlock
+sunblock
+unblock
+aftershock
+cellblock
+windsock
+kneesock
+woodblock
+tomahawk
+mohawk
+gawk
+balk
+caulk
+hock
+chock
+tock
+bloc
+mach
+lovelock
+warlock
+interlock
+wedlock
+laughingstock
+stumbling block
+writers block
+chopping block
+sherlock
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long or clever ones people reach for.
+poppycock
+shuttlecock
+hollyhock
+weathercock
+electroshock
+overstock
+nighthawk
+goshawk
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, fun.
+fetlock
+forelock
+picklock
+hammerlock
+oarlock
+manioc
+gemsbok
+kapok
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings
+o clock|o'clock|o’clock
+stumblingblock|stumbling block
+dreadlock|dreadlocks
+# ---- clock, lock, block, rock
+alarm clock
+grandfather clock
+body clock
+time clock
+round the clock
+bike lock
+combination lock
+door lock
+writers block|writer's block|writers' block
+chopping block
+city block
+starting block
+building block
+punk rock
+hard rock
+classic rock
+pet rock
+acid rock
+# ---- stock, shock, dock
+stockpot
+laughing stock
+culture shock
+shell shock|shellshock
+dry dock|drydock
+boat dock
+# ---- walk and talk
+sleepwalk
+spacewalk
+power walk
+moonwalk
+baby talk
+trash talk
+pillow talk
+crosstalk
+# ---- longer words
+peacock
+hollyhock
+oarlock|rowlock
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Not said with the -ock sound, proper names, or not words.
+loch
+och
+bach
+bangkok
+shylock
+havelock
+monadnock
+bechalk
+bytalk
+prerock
+antirock
+outrock
+superjock
+disfrock
+moc
+trock
+superblock
+subblock
+backblock
+overtalk
+outtalk
+outwalk
+superstock
+tipstock
+dorhawk

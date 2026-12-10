@@ -140,6 +140,43 @@ man bun
 # ---- ton
 gigaton
 metric ton|metric tonne
+# ---- more one, run, gun, bun, sun, ton and done (added on resume)
+each one
+loved one
+little one
+all in one
+square one
+day one
+two in one
+fun run
+trial run
+chicken run
+milk run
+long run
+print run
+bull run
+on the run
+flare gun
+starting gun
+tommy gun
+pellet gun
+laser gun
+toy gun
+paintball gun
+hot glue gun
+big gun
+six gun|sixgun
+shogun
+chelsea bun
+currant bun
+bao bun
+setting sun
+rising sun
+short ton
+long ton
+half done
+all done
+handspun|hand spun
 
 [drop]
 

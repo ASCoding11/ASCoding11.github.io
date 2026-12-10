@@ -92,7 +92,6 @@ thai dressing
 kimchi dressing
 curry dressing
 hot bacon dressing
-honey lime
 creamy dill
 creamy lemon
 truffle vinaigrette
@@ -117,7 +116,7 @@ roquefort
 
 [gem]
 # Real, findable, and fun to think of.
-Mayfair
+mayfair
 comeback sauce
 wafu
 Boiled dressing
@@ -127,20 +126,6 @@ Celery seed dressing
 Durkee dressing
 
 [deep]
-# Hand-written answers that really are deep.
-marie rose
-oil and lemon
-zaatar dressing
-harissa
-chimichurri
-remoulade
-wasabi
-coconut
-french catalina
-goddess dressing
-shallot vinaigrette
-tartar sauce
-mayfair
 
 [add]
 # ---- more spellings for answers the list already has
@@ -207,6 +192,8 @@ harissa|harissa dressing|harissa vinaigrette
 creamy italian|creamy italian dressing|italian creamy
 buttermilk|buttermilk herb dressing|buttermilk dill
 feta dressing|creamy feta|whipped feta dressing|feta vinaigrette
+catalina|kraft catalina|catalina dressing|tangy catalina
+avocado oil|avocado oil dressing|avocado oil vinaigrette
 # ---- dressings the list was missing
 Red wine vinaigrette|red wine dressing|red wine and oil|red wine vinegrette|red wine vinegar dressing
 White wine vinaigrette|white wine dressing|white wine vinegar dressing
@@ -269,25 +256,17 @@ Mint dressing|mint sauce dressing|fresh mint dressing
 Anchovy vinaigrette|anchovy garlic dressing|bagna cauda dressing
 Caper vinaigrette|caper dressing|lemon caper dressing
 Olive vinaigrette|olive dressing|tapenade vinaigrette|tapenade dressing
-Bacon ranch dressing|ranch with bacon
 Blue cheese ranch|bleu cheese ranch
-Avocado oil dressing|avocado oil vinaigrette
 Brown derby dressing|brown derby french dressing|old fashioned french dressing
-Green dressing|green sauce|herby green dressing
-Mustard vinaigrette|french mustard vinaigrette|mustard and honey vinaigrette
 Pepper jelly vinaigrette|pepper jelly dressing|hot pepper jelly dressing
-Kewpie roasted sesame|kewpie dressing|kewpie goma
-Molasses vinaigrette|pomegranate balsamic
-Lemon poppy seed vinaigrette|lemon poppyseed vinaigrette
 Hemp seed dressing|hemp oil dressing|hemp heart dressing
 Turmeric dressing|turmeric tahini|golden dressing|turmeric ginger dressing
-Mustard greens dressing|mustard oil dressing|kasundi dressing
+Mustard oil dressing|kasundi dressing
 Chaat dressing|chaat masala dressing|chaat chutney dressing
 Coriander chutney dressing|green chutney dressing|mint chutney dressing
-Russian dressing beet|beet vinaigrette|beetroot dressing
+Beet vinaigrette|beetroot dressing|beet dressing
 Carrot dressing|carrot miso dressing|carrot vinaigrette
 Herbes de provence vinaigrette|provencal vinaigrette|provençal dressing
-Mimosa vinaigrette|orange champagne vinaigrette
 Bourbon vinaigrette|bourbon bacon vinaigrette|bourbon dressing
 Beer vinaigrette|beer mustard dressing
 Smoked paprika dressing|paprika vinaigrette|smoky paprika vinaigrette
@@ -295,12 +274,8 @@ Cumin lime dressing|cumin vinaigrette|cumin lime vinaigrette
 Lemongrass dressing|lemongrass vinaigrette|lemongrass lime dressing
 Coconut lime dressing|coconut milk dressing|coconut curry dressing
 Kombu dashi dressing|dashi dressing|dashi vinaigrette
-Ponzu dressing|ponzu vinaigrette|citrus soy dressing
-Spicy mayo|spicy mayonnaise dressing|japanese spicy mayo
-Fish sauce vinaigrette|fish sauce dressing caramel
 Mustard dill dressing|hovmästarsås|hovmastarsas|gravlax sauce|swedish mustard sauce
 Pickle juice dressing|pickle brine dressing|dill pickle dressing|pickle ranch
-Kraft catalina|catalina dressing|tangy catalina
 
 [drop]
 # Data duplicates of hand-written answers (the spellings move to them above).

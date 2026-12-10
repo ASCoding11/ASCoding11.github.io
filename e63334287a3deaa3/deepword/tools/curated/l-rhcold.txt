@@ -2,29 +2,157 @@ list: rhcold
 # Curated answers for the list "rhcold" (bank file l-rhcold.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   208 | Name a word that rhymes with COLD
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhcold prints them).
 # Then: node tools/curate.js check rhcold
+# Three groups: the -old words (old, gold, hold, fold and their compounds), the past tenses that end in the same
+# sound (rolled, bowled, controlled), and the -fold number words.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the short -old words, then the -olled past tenses and the common long words.
+old
+gold
+hold
+--- 3
+told
+sold
+bold
+fold
+mold
+rolled
+scold
+--- 10
+unfold
+behold
+controlled
+strolled
+enrolled
+untold
+withhold
+uphold
+retold
+unsold
+scrolled
+trolled
+bowled
+patrolled
+consoled
+foretold
+foothold
+twofold
+polled
+handhold
+--- 30
+# Past here an answer scores 70.
+chokehold
+on hold
+tolled
+holed
+doled
+soled
+paroled
+bankrolled
+unrolled
+uncontrolled
+oversold
+resold
+outsold
+threefold
+tenfold
+fourfold
+billfold
+ahold
+rose gold
+white gold
+fools gold
+solid gold
+enfold
+toehold
+remold
+refold
+steamrolled
+years old
+age old
+centerfold
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+marigold
+threshold
+household
+stronghold
+blindfold
+manifold
+stranglehold
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, fun.
+kobold
+pigeonholed
+cajoled
+extolled
+sheepfold
+gatefold
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- gold and old
+rose gold
+white gold
+fools gold|fool's gold|fool’s gold
+solid gold
+pure gold
+years old
+age old|age-old|ageold
+# ---- hold
+on hold
+cargo hold
+# ---- past tenses that end in -olled or -oled
+steamrolled
+logrolled
+rerolled
+condoled
+shoaled
+self controlled|self-controlled
+remote controlled|remote-controlled
+# ---- spellings
+mold|mould
+remold|remould
+# ---- fold
+trifold|tri-fold
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Not real words, or prefixes stuck on nothing.
+bolled
+coled
+drolled
+goaled
+knolled
+mangold
+manyfold
+nailfold
+noncontrolled
+onefold
+outscold
+outtold
+overbold
+overcold
+overenrolled
+overhold
+overwithhold
+premold
+roothold
+snowmold
+stoled
+tholed
+throttlehold
+ultracold
+unpolled
+unenrolled
+anticold
+aureoled
+loopholed
+interfold
+souled
+decontrolled
+mould
+remould

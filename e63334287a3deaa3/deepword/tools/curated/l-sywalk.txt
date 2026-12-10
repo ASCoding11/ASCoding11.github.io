@@ -72,6 +72,7 @@ loiter
 dawdle
 foot it
 goose step
+take a walk
 
 [lure]
 # The long words that feel like a find and are on half the sheets.

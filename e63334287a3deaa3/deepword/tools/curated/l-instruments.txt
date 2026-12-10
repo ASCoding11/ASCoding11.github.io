@@ -188,7 +188,7 @@ mandolin|mandoline|mandolins|bluegrass mandolin
 sitar|sitars|sitaar
 bongos|bongo|bongo drums|bongo drum|bongoes
 maracas|maraca|rumba shakers|shak shak
-cymbals|cymbal|crash cymbals|clash cymbals|hand cymbals|orchestral cymbals|symbols|symbals|cimbals
+cymbals|cymbal|clash cymbals|hand cymbals|orchestral cymbals|symbols|symbals|cimbals
 kazoo|kazoos|gazoo
 piccolo|piccolos|piccolo flute|picolo|piccalo
 acoustic guitar|accoustic guitar|steel string guitar|folk guitar|acoustic guitars|dreadnought|acustic guitar
@@ -490,7 +490,7 @@ Chemnitzer concertina|chemnitzer
 Schwyzerorgeli|schwyzerorgeli accordion|swiss accordion|steirische harmonika|styrian accordion
 Trikitixa|basque accordion
 Regal|regal organ|bible regal
-Barrel organ|street organ|organ grinder|crank organ|fairground organ|dutch street organ
+Barrel organ|organ grinder|crank organ|fairground organ|dutch street organ
 Music box|musical box|jewelry box music|music boxes|carillon a musique
 Mellotron|melotron|chamberlin tape keyboard
 Omnichord|suzuki omnichord|q chord
@@ -523,7 +523,6 @@ Atabaque
 Bombo|bombo leguero|bombo criollo
 Tambora|tambora dominicana
 Tupan drum|lambeg drum
-Dhol|dhol drum|punjabi dhol
 Dholak|dholki|dholaki
 Mridangam|mridanga|mrudangam
 Kanjira|khanjira|ganjira
@@ -613,7 +612,6 @@ Tenor drum|tenor drums|quads|quints|marching tenors|tenors
 Sopranino saxophone|sopranino sax
 Contrabass saxophone|contrabass sax
 Contrabass flute
-Dhol|dhol drum|punjabi dhol
 Clapsticks|clap sticks|bilma
 Tingsha|tingshas
 

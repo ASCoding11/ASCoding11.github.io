@@ -116,7 +116,6 @@ vbscript
 
 [lure]
 # The "bet nobody says this" picks: the joke languages everyone has read about, and the famous old-timers.
-brainf
 lolcode
 whitespace
 malbolge
@@ -379,6 +378,7 @@ Jelly
 HQ9+|hq9 plus|hq9
 
 [drop]
+brainf
 # Not languages: a CERN analysis framework, a graphics API, a web framework, a spreadsheet, a grammar notation, a
 # database, two IDEs, a coding style, an agent toolkit, an app builder, a number-crunching library, an operating
 # system, a transaction monitor, and three entries that are only a general idea.
@@ -423,4 +423,3 @@ bsaspec|co owner
 
 [show]
 plankalkül|Plankalkül
-brainf|Brainf*ck

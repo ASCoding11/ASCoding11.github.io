@@ -1,30 +1,132 @@
 list: ab_bestpicture
-# Curated answers for the list "ab_bestpicture" (bank file l-ab_bestpicture.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "ab_bestpicture" (bank file l-ab_bestpicture.js), in our own words. How this file
+# works is at the top of tools/curate.js. Prompts that use the list:
 #   848 | Name a film that won the Oscar for Best Picture
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_bestpicture prints them).
+# A closed set: one winner per ceremony, Wings (1929) to One Battle After Another (98th ceremony, March 2026),
+# checked December 2026. The list had all but the newest. Nothing else to add but spellings.
 # Then: node tools/curate.js check ab_bestpicture
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The blockbusters and recent winners first, then the classics everyone has heard of.
+titanic
+the godfather
+parasite
+--- 3
+forrest gump
+oppenheimer
+gladiator
+the lord of the rings the return of the king
+everything everywhere all at once
+casablanca
+schindler's list
+--- 10
+the silence of the lambs
+rocky
+braveheart
+slumdog millionaire
+gone with the wind
+the sound of music
+coda
+moonlight
+green book
+chicago
+the godfather part ii
+one battle after another
+anora
+the departed
+the shape of water
+a beautiful mind
+west side story
+ben-hur
+no country for old men
+lawrence of arabia
+--- 30
+# Past here an answer scores 70: winners people know, but few think of first.
+one flew over the cuckoo's nest
+rain man
+the king's speech
+argo
+12 years a slave
+nomadland
+birdman
+spotlight
+the hurt locker
+million dollar baby
+american beauty
+dances with wolves
+unforgiven
+the artist
+crash
+shakespeare in love
+the english patient
+amadeus
+gandhi
+platoon
+the last emperor
+driving miss daisy
+annie hall
+kramer vs. kramer
+the deer hunter
+the sting
+the french connection
+midnight cowboy
+my fair lady
+patton
+on the waterfront
+the apartment
+all quiet on the western front
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The trivia answers: the first winner and the famous old ones film fans love to name.
+wings
+it happened one night
+all about eve
+the bridge on the river kwai
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real winners nobody remembers won: they make a great Seafloor find.
+marty
+cimarron
+cavalcade
+grand hotel
+the greatest show on earth
+how green was my valley
+the life of emile zola
+around the world in 80 days
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+One Battle After Another|one battle after the other|obaa
+the lord of the rings the return of the king|lotr return of the king|lord of the rings return of the king|lotr 3|lord of the rings 3|return of the king|the return of the king|lord of the rings|lotr
+the godfather part ii|godfather 2|godfather part 2|the godfather 2|godfather ii
+everything everywhere all at once|everything everywhere|eeaao|everything everywhere all at one
+forrest gump|forest gump|forrest gum
+schindler's list|schindlers list|shindlers list|schindler list
+the silence of the lambs|silence of the lamb|silence of lambs
+slumdog millionaire|slumdog|slum dog millionaire|slumdog millionare
+12 years a slave|twelve years a slave|12 years slave
+one flew over the cuckoo's nest|cuckoos nest|one flew over the cuckoos nest|one flew over cuckoos nest
+kramer vs. kramer|kramer versus kramer|kramer v kramer
+the bridge on the river kwai|bridge over the river kwai|bridge on river kwai
+around the world in 80 days|around the world in eighty days
+the life of emile zola|life of emile zola|emile zola
+birdman|birdman or the unexpected virtue of ignorance
+the shape of water|shape of the water
+oppenheimer|oppenhiemer|openheimer
+parasite|gisaengchung|parasite 2019
+titanic|titanic 1997|titantic
+gladiator|gladiator 2000|gladiater
+casablanca|casa blanca
+coda|c o d a
+anora|annora
+chicago|chicago 2002|chicago musical
+crash|crash 2004
+hamlet|hamlet 1948
+west side story|west side story 1961
+all quiet on the western front|all quiet on the western front 1930
+mrs. miniver|mrs miniver|misses miniver
+the best years of our lives|best years of our lives
+the broadway melody|broadway melody
+oliver!|oliver|oliver 1968
+the greatest show on earth|greatest show on earth 1952

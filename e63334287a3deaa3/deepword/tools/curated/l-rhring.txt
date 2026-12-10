@@ -83,7 +83,7 @@ wingding
 heartstring
 bullring
 mainspring
-ka ching
+Beijing
 
 [deep]
 
@@ -138,6 +138,55 @@ dayspring
 first string
 bee sting|beesting
 outsing
+# ---- added on resume: places and names that end on a stressed -ing
+Beijing
+Peking
+Nanjing
+Chongqing
+Ming
+bada bing
+ding a ling|ding-a-ling
+# ---- more ring, wing, spring, string, swing, sting, thing, king, sling
+promise ring
+championship ring
+pinky ring
+belly ring
+tongue ring
+brass ring
+gold ring
+piston ring
+growth ring
+life ring
+three ring|three ring circus
+west wing
+east wing
+buffalo wing
+hot wing
+angel wing
+butterfly wing
+bird wing
+coil spring
+early spring
+purse string|pursestring|purse strings
+apron string|apron strings
+kite string
+guitar string
+yo yo string
+golf swing
+rope swing
+full swing
+backswing|back swing
+wasp sting
+jellyfish sting
+sure thing
+real thing
+little thing
+same thing
+sea king
+lion king
+Burger King
+gin sling
+Singapore sling
 
 [drop]
 

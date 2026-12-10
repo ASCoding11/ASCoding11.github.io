@@ -725,6 +725,32 @@ garena|sea limited
 nexon|nexon games
 roblox|roblox studio|roblox corp
 
+# ---- more studios players of racing, sim, mobile and indie games know
+Giants Software|giants
+Kunos Simulazioni|kunos
+iRacing|iracing.com
+Bugbear Entertainment|bugbear
+EA Vancouver
+EA Tiburon|tiburon
+Slightly Mad Studios
+Hidden Path Entertainment|hidden path
+WB Games Montreal|wb montreal|warner bros montreal
+HB Studios
+Squanch Games|squanch
+Tribute Games
+Studio Pixel|daisuke amaya
+Kylotonn|kt racing
+Ankama
+Shiro Games
+Mimimi Games|mimimi
+Devsisters
+Neople
+FunPlus
+Habby
+Camouflaj
+Vertigo Games
+Puppet Combo
+
 [drop]
 
 [show]

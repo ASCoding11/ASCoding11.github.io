@@ -2,29 +2,163 @@ list: rhtop
 # Curated answers for the list "rhtop" (bank file l-rhtop.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   211 | Name a word that rhymes with TOP
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhtop prints them).
 # Then: node tools/curate.js check rhtop
+# The -op family: the short words, and the everyday compounds of top, stop, shop, drop, pop, chop and crop.
+# Swap counts, as it is said "swop" in both American and British English. Cyclops (it ends in -ops) is taken off
+# in l-rhtop@211.txt.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first.
+stop
+pop
+mop
+--- 3
+hop
+drop
+shop
+chop
+cop
+laptop
+flop
+--- 10
+crop
+prop
+plop
+swap
+slop
+raindrop
+teardrop
+desktop
+rooftop
+hip hop
+flip flop
+nonstop
+bus stop
+tank top
+pork chop
+crop top
+hilltop
+treetop
+backdrop
+cough drop
+--- 30
+# Past here an answer scores 70.
+shortstop
+pit stop
+coffee shop
+gumdrop
+tiptop
+atop
+bebop
+bellhop
+doo wop
+bop
+lop
+sop
+fop
+dewdrop
+truck stop
+pawnshop
+sweatshop
+airdrop
+doorstop
+blacktop
+stovetop
+cooktop
+spinning top
+big top
+gift shop
+pet shop
+thrift shop
+body shop
+chop chop
+lamb chop
+soda pop
+k pop
+mic drop
+belly flop
+full stop
+backstop
+bookshop
+co op
+photo op
+tube top
+high top
+glop
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long or clever ones people reach for.
+lollipop
+barbershop
+mountaintop
+eavesdrop
+countertop
+tabletop
+workshop
+whistle stop
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun.
+malaprop
+agitprop
+turboprop
+milksop
+snowdrop
+stonecrop
+sharecrop
+ripstop
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings
+swap|swop
+# ---- shop
+coffee shop
+gift shop
+pet shop
+thrift shop
+body shop
+chop shop
+swap shop
+# ---- stop
+pit stop
+full stop
+rest stop
+# ---- top
+tank top
+tube top
+stovetop|stove top
+spinning top
+big top
+# ---- drop and pop
+lemon drop
+mic drop|mike drop
+name drop|namedrop|name-drop
+soda pop
+k pop|kpop|k-pop
+# ---- chop, flop, hop, op
+pork chop
+lamb chop
+karate chop
+belly flop
+sock hop
+bunny hop
+clip clop
+photo op
+co op|co-op
+milksop
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Not words in use, or not said with -op.
+kop
+scop
+misstop
+outdrop
+postworkshop
+overcrop
+upprop
+anviltop
+cowflop
+cowplop
+lagniappe

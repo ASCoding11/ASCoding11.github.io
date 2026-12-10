@@ -172,6 +172,20 @@ Mark Twain
 Charlemagne
 Champlain|lake champlain
 Aquitaine
+# ---- added on resume
+gravy train
+toy train
+passenger train
+supply chain
+snow chain
+free rein
+whooping crane
+sandhill crane
+grass stain
+bus lane
+slow lane
+inclined plane
+paper chain
 
 [drop]
 # Data answers that do not end in the sound of "rain": both end in a weak "sun".
@@ -179,6 +193,15 @@ boatswain
 coxswain
 # a drug
 ibogaine
+# not real words
+ain
+ane
+gane
+kain
+hogmane
+immane
+stane
+sain
 
 [show]
 spain|Spain

@@ -1,0 +1,115 @@
+list: w_isogram
+# Curated answers for the list "w_isogram" (bank file l-w_isogram.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   712 | Name a word of nine letters or more that never repeats a letter
+# One answer per line, in any spelling the list accepts (node tools/curate.js show w_isogram prints them).
+# The list is worked out by rule from the word list (nine letters or more, no letter twice), so it is complete:
+# this file ranks it and names lures (the famous record holders) and gems. Every line was checked letter by letter.
+# Then: node tools/curate.js check w_isogram
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+something
+background
+playground
+--- 3
+education
+wonderful
+importance
+dangerous
+boyfriend
+lumberjack
+countryside
+--- 10
+personality
+nightmare
+blacksmith
+machinery
+chemistry
+discovery
+biography
+certainly
+copyright
+algorithm
+complaint
+republican
+documentary
+marketing
+journalism
+bankruptcy
+birthdays
+godfather
+workplace
+keyboards
+--- 30
+sunflower
+snowflake
+breakdown
+overnight
+downstream
+judgments
+youngster
+daughters
+platforms
+factories
+companies
+countries
+discharge
+comparing
+computers
+complaints
+champions
+boundaries
+behaviour
+favourite
+introduce
+wrestling
+manuscript
+drumstick
+nightclub
+cornflakes
+mousetrap
+gunpowder
+clipboard
+dumplings
+pitchfork
+farmhouse
+greyhound
+fruitcake
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+uncopyrightable
+dermatoglyphics
+ambidextrous
+lumberjacks
+pathfinder
+thunderclap
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+housewarming
+troublemaking
+unforgivable
+flamingos
+chipmunks
+ibuprofen
+tambourine
+shoplifter
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# the famous fifteen-letter record holder, which the word list only has without its S
+dermatoglyphic|dermatoglyphics
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

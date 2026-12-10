@@ -380,6 +380,36 @@ immersive sim|immersive simulator
 social deduction|imposter game|among us like|mafia game|werewolf game
 cozy game|cozy games|cosy|cosy game|wholesome game|relaxing game
 
+# ---- more sports, each a real shelf of games
+Cricket|cricket game
+Volleyball|volleyball game|beach volleyball
+Rugby|rugby game
+Cycling|cycling game|bike game|bmx|bmx game
+Horse Game|horse riding|horse racing|horse riding game|equestrian
+Formula Racing|f1|f1 game|formula 1|formula one
+Stock Car Racing|nascar|stock car
+Track and Field|olympics|olympic game|olympic games|athletics
+Martial Arts|martial arts game|kung fu game|karate game
+MMA|ufc|mma game|cage fighting
+Table Tennis|ping pong|ping pong game
+Darts|darts game
+Archery|archery game
+Surfing|surfing game|surf game
+Dodgeball|dodgeball game
+Boat Racing|sailing|boat game|jet ski
+# ---- more kinds players name
+Sniper Game|sniper|sniper shooter
+Action Horror
+Mining Game|mining|mining sim|mining simulator
+Tag|tag game|freeze tag|infection tag
+Spot the Difference|find the difference|spot the difference game
+Bingo|bingo game
+Heist Game|heist|heists|robbery game
+Ninja Game|ninja
+Slice of Life|slice of life game
+Trading Game|trading sim|trading simulator|trade sim
+Underwater Game|underwater|ocean game|diving game
+
 [drop]
 
 [show]

@@ -2,29 +2,229 @@ list: rhball
 # Curated answers for the list "rhball" (bank file l-rhball.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   207 | Name a word that rhymes with BALL
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhball prints them).
 # Then: node tools/curate.js check rhball
+# The -all family (and -awl, -aul, -awl), plus the many sports and games that end in ball. Words like doll,
+# alcohol and protocol rhyme for most American speakers (the cot/caught merger), so the common ones are ranked.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: tall, wall, call, then the other short words, then the sports.
+tall
+wall
+call
+--- 3
+fall
+all
+small
+mall
+hall
+football
+crawl
+--- 10
+baseball
+basketball
+stall
+snowball
+volleyball
+doll
+brawl
+haul
+eyeball
+meatball
+install
+recall
+softball
+dodgeball
+fireball
+sprawl
+shawl
+waterfall
+paintball
+pinball
+--- 30
+rainfall
+snowfall
+downfall
+nightfall
+firewall
+beach ball
+# Past here an answer scores 70.
+drawl
+scrawl
+bawl
+maul
+gall
+pall
+awl
+squall
+trawl
+hairball
+handball
+netball
+kickball
+gumball
+mothball
+curveball
+oddball
+drywall
+overhaul
+overall
+free fall
+city hall
+roll call
+catcall
+pitfall
+windfall
+landfall
+footfall
+befall
+appall
+enthrall
+alcohol
+protocol
+cholesterol
+atoll
+spitball
+screwball
+goofball
+fastball
+dance hall
+pool hall
+town hall
+phone call
+wake up call
+shopping mall
+stonewall
+seawall
+reinstall
+golf ball
+tennis ball
+bowling ball
+crystal ball
+disco ball
+pickleball
+brick wall
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long or clever ones people reach for.
+aerosol
+parasol
+knuckleball
+forestall
+racquetball
+cannonball
+free for all
+know it all
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a pleasure to land on.
+wherewithal
+caterwaul
+pratfall
+keelhaul
+carryall
+catchall
+tetherball
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+furball|fur ball
+free fall|freefall
+wake up call|wake-up call|wakeup call
+catchall|catch all|catch-all
+cureall|cure all|cure-all
+# ---- short rhymes the list missed
+yawl
+yall|y'all|y’all
+# ---- balls and games
+golf ball
+tennis ball
+bowling ball
+bouncy ball
+crystal ball
+disco ball
+cotton ball
+foul ball
+gutter ball
+eight ball|8 ball|8-ball
+medicine ball
+stress ball
+matzo ball|matzah ball
+rubber ball
+masked ball
+pickleball
+foosball
+tee ball|t-ball|t ball
+butterball
+# ---- wall, hall, call, mall
+brick wall
+paywall|pay wall
+off the wall
+town hall
+dance hall
+music hall
+study hall
+mess hall
+dining hall
+concert hall
+phone call
+close call
+cold call
+house call
+last call
+video call
+judgment call|judgement call
+shopping mall
+strip mall
+# ---- haul, crawl, doll and the -all phrases
+long haul
+front crawl
+rag doll|ragdoll
+baby doll
+paper doll
+free for all|free-for-all
+know it all|know-it-all
+methanol
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Not said like "ball", or not words at all.
+wormhole
+biocontrol
+banal
+natal
+nidal
+cabal
+minimill
+saul
+shaul
+sall
+lall
+dol
+mol
+sol
+pol
+consol
+moll
+dinitrophenol
+polyalcohol
+antialcohol
+anticholesterol
+becrawl
+begall
+outbawl
+outbrawl
+outcrawl
+inthrall
+inwall
+refall
+spurgall
+trapball
+turnhall
+wadmoll
+ultrasmall
+lithosol
+plasmasol
+podsol
+girosol
+awol

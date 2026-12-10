@@ -1,5 +1,236 @@
 list: diseases
+# Curated answers for the list "diseases" (bank file l-diseases.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompt that uses the list:
+#   263 | Name an illness or disease
+# The data already has nearly 2,000 conditions, so the work here is the said order, the everyday names it missed
+# (stomach flu, RSV, hives, COPD, heart attack ...), two wrong groups of spellings (COPD was a spelling of the
+# common cold, and hives and urticaria were spellings of HIV), and the data lines that are not illnesses at all.
+# Then: node tools/curate.js check diseases
+
+[said]
+# Most said first: what a class has had or heard about on the news, then the history-book plagues.
+cold
+flu
+covid
+--- 3
+cancer
+chickenpox
+measles
+diabetes
+asthma
+pneumonia
+the plague
+--- 10
+strep throat
+malaria
+tuberculosis
+smallpox
+polio
+mumps
+ebola
+pink eye
+alzheimers
+leukemia
+hiv
+aids
+rabies
+heart disease
+bronchitis
+arthritis
+mono
+norovirus
+lyme disease
+stroke
+--- 30
+# Past here an answer scores 70: common illnesses most people know, but few say first.
+heart attack
+parkinsons
+migraine
+scurvy
+cholera
+tetanus
+whooping cough
+ear infection
+sinus infection
+tonsillitis
+allergies
+anemia
+shingles
+eczema
+hepatitis
+rubella
+dementia
+depression
+anxiety
+autism
+adhd
+food poisoning
+appendicitis
+sepsis
+meningitis
+epilepsy
+dengue
+yellow fever
+typhoid
+zika
+leprosy
+lupus
+multiple sclerosis
+als
+celiac
+crohns
+ibs
+gout
+obesity
+hypertension
+scoliosis
+osteoporosis
+cataracts
+glaucoma
+sickle cell
+cystic fibrosis
+hemophilia
+schizophrenia
+bipolar disorder
+ocd
+ptsd
+down syndrome
+diarrhea
+acne
+psoriasis
+insomnia
+rickets
+hay fever
+croup
+scarlet fever
+hand foot and mouth
+ringworm
+athletes foot
+head lice
+warts
+cold sores
+swine flu
+bird flu
+mad cow disease
+spanish flu
+sars
+kidney stones
+rsv
+hives
+copd
+salmonella
+e coli
+diphtheria
+botulism
+anthrax
+gangrene
+concussion
+herpes
+dyslexia
+anorexia
+cerebral palsy
+muscular dystrophy
+mpox
+urinary tract infection
+lactose intolerance
+heatstroke
+sunburn
+frostbite
+hypothermia
+
+[lure]
+# The "clever" old-time and gross picks lots of people reach for.
+dysentery
+black lung disease
+trench foot
+elephantiasis
+kuru
+scabies
+
+[gem]
+# Real illnesses a few players will know: the sweating sickness of Tudor England, the tick fever named after the
+# Rockies, the Guinea worm that is nearly wiped out, parrot fever, sleeping sickness from tsetse flies, the
+# kissing-bug disease of the Americas, and the rye-mould poisoning once called Saint Anthony's fire.
+sweating sickness
+rocky mountain spotted fever
+dracunculiasis
+psittacosis
+sleeping sickness
+chagas disease
+ergotism
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Congenital heart disease
+# Everyday names the data missed.
+RSV|respiratory syncytial virus
+Hives|urticaria|nettle rash
+COPD|chronic obstructive pulmonary disease
+Spanish flu|1918 flu
+Rotavirus
+Pinworms
+# Spellings: the data's own copies of two hand-written answers.
+hand foot and mouth|hand foot and mouth disease
+kidney stones|kidney stone|kidney stone disease
+dracunculiasis|guinea worm|guinea worm disease
+
+[drop]
+# Wrong spellings in the hand-written answers: COPD is not the common cold, and hives are not HIV.
+cold|chronic obstructive pulmonary disease
+cold|pulmonary disease chronic obstructive
+cold|obstructive pulmonary disease chronic
+cold|obstructive lung disease chronic
+cold|disease chronic obstructive
+cold|copd chronic obstructive pulmonary disease
+cold|chronic obstructive lung disease disorder
+cold|chronic obstructive lung disease
+cold|chronic obstructive airways disease nos disorder
+hiv|urticaria
+hiv|rare urticaria
+hiv|rare hives
+hiv|nettlerash
+ibs|ibd
+# The data's duplicates of hand-written answers (their names become spellings above).
+Hand, foot, and mouth disease
+Kidney stone disease
+# Not illnesses: words, feelings, body parts, events and things that slipped in from the data.
+Hyperbole
+Larynx
+Déjà vu
+Yawn
+Freckle
+Hickey
+Evil eye
+Near-death experience
+White elephant
+Anti-Catholicism
+Anti-Chinese sentiment
+Yellow Peril
+Sourness
+Daisy and Violet Hilton
+Political apathy
+Airborne transmission
+Angiogenesis
+Common green bottle fly
+Mercury in fish
+Linea nigra
+Hh blood group
+Pallor mortis
+Blaschko's lines
+Irritation
+Superiority complex
+Lovesickness
+Drapetomania
+Breech birth
+Miscarriage
+Conjoined twins
+Intrusive thought
+Apathy
+Smut
+Noble rot
+Dyspareunia
+Paraphimosis
+Pediculosis pubis
+Infibulation

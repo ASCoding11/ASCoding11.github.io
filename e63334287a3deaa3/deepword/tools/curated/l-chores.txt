@@ -37,18 +37,18 @@ watering plants
 tidying up
 taking out recycling
 clearing the table
-cleaning the toilet
 grocery shopping
 shoveling snow
 weeding
 wiping counters
 cleaning windows
 scooping the litter box
+--- 30
+washing windows
 changing sheets
 organizing
 emptying the dishwasher
 putting away laundry
---- 30
 # Past here an answer scores 70: jobs everyone knows but few name first.
 gardening
 babysitting
@@ -76,7 +76,6 @@ decluttering
 polishing
 fixing things
 changing light bulbs
-cleaning gutters
 paying bills
 sorting socks
 painting
@@ -89,9 +88,7 @@ making lunch
 emptying the bins
 picking up dog poop
 feeding the fish
-dusting the blinds
 taking the bins out
-defrosting the freezer
 sorting mail
 stacking firewood
 sewing buttons
@@ -128,7 +125,7 @@ blacking the stove
 dishes|do the dishes|doing dishes|do dishes|washing up|wash up|doing the washing up|the washing up|dishwashing|dish washing|washing the dishes|wash the dishes|wash dishes|washing up the dishes|hand washing dishes
 taking out the trash|take out the trash|taking the trash out|take the trash out|taking out the garbage|take out the garbage|taking out the rubbish|take out the rubbish|garbage duty|trash duty|emptying the trash|empty the trash|taking out trash|take out trash
 laundry|do the laundry|doing the laundry|do laundry|washing|doing the washing|the washing|do the washing|load of laundry|laundry duty
-vacuuming|vacuum|vacuuming the floor|vacuum the floor|hoovering|hoover|vacumming|vacuming|vaccuming|hoovering the carpet|vacuuming the carpet|vacuum the carpet|vacuuming the stairs
+vacuuming|vacuum|vacuuming the floor|vacuum the floor|hoovering|hoover|vacumming|vacuming|vaccuming|hoovering the carpet|vacuuming the carpet|vacuum the carpet
 making the bed|make the bed|make your bed|making your bed|making beds|make my bed|bed making|making my bed
 cleaning my room|clean my room|cleaning your room|clean your room|cleaning the room|cleaning room|tidy my room|tidying my room|tidy your room|cleaning the bedroom|cleaning my bedroom
 sweeping|sweep|sweeping the floor|sweep the floor|sweeping the kitchen
@@ -139,26 +136,27 @@ cooking|making dinner|cook dinner|cooking dinner|cook|make dinner|cooking meals|
 walking the dog|walk the dog|dog walking|walking dogs|take the dog out|taking the dog out|taking the dog for a walk
 feeding the pet|feeding the dog|feeding the cat|feed the dog|feed the cat|feed the pets|feeding pets|feeding the pets|feeding the animals|feed the pet
 cleaning the bathroom|clean the bathroom|bathroom cleaning|cleaning bathrooms|scrubbing the bathroom
-cleaning the toilet|clean the toilet|scrubbing the toilet|scrub the toilet|toilet cleaning|cleaning toilets
+cleaning the bathroom|scrubbing the toilet|scrub the toilet|toilet cleaning|cleaning toilets
 folding clothes|folding laundry|fold clothes|fold the laundry|folding the laundry|fold laundry|folding the washing|folding towels
 loading the dishwasher|load the dishwasher|stacking the dishwasher|filling the dishwasher|loading dishwasher
-emptying the dishwasher|empty the dishwasher|unloading the dishwasher|unload the dishwasher|unpacking the dishwasher|unstacking the dishwasher
+emptying the dishwasher|empty the dishwasher|unload the dishwasher|unpacking the dishwasher|unstacking the dishwasher
 setting the table|set the table|laying the table|lay the table|table setting
 clearing the table|clear the table|clearing up after dinner
 washing the car|wash the car|car washing|cleaning the car|clean the car|car wash
 raking leaves|raking|rake leaves|rake the leaves|raking the leaves|raking the lawn
 ironing|iron clothes|ironing clothes|iron the clothes|ironing shirts|doing the ironing
-watering plants|watering the plants|water the plants|water plants|watering|watering the garden|water the garden|watering the lawn|watering flowers
+watering plants|watering the plants|water the plants|water plants|watering|watering the garden|water the garden|watering flowers
 tidying up|tidying|tidy up|picking up|pick up|cleaning up|clean up|straightening up|tidying the house|tidy the house|cleaning the house|clean the house|housework|house cleaning
 taking out recycling|recycling|take out the recycling|taking out the recycling|sorting the recycling|sorting recycling
 grocery shopping|shopping|food shopping|going grocery shopping|getting groceries|buying groceries|doing the shopping|the groceries|groceries|grocery run|weekly shop
 shoveling snow|shovelling snow|shovel snow|shoveling the driveway|shoveling|clearing snow|snow shoveling|shovel the driveway|clearing the driveway
-weeding|pulling weeds|pull weeds|weed the garden|weeding the garden|pulling the weeds
+weeding|pulling weeds|pull weeds|weeding the garden|pulling the weeds
 wiping counters|wipe the counters|wiping the counters|wiping down counters|cleaning counters|wipe down the counters|wiping the counter|cleaning the counters|wiping surfaces
-cleaning windows|washing windows|wash the windows|clean the windows|window cleaning|cleaning the windows|washing the windows
+cleaning windows|clean the windows|window cleaning|cleaning the windows
+washing windows|wash the windows|washing the windows
 scooping the litter box|litter box|cleaning the litter box|clean the litter box|scoop the litter box|changing the litter|cleaning the litter tray|litter tray|emptying the litter box|kitty litter
 changing sheets|changing the sheets|change the sheets|changing the bed|change the bed|washing the sheets|stripping the bed|changing bedding|washing bedding
-organizing|organising|organize|organizing the closet|organizing closets|reorganizing
+organizing|organising|organize|reorganizing
 gardening|garden work|working in the garden|doing the garden
 babysitting|babysit|watching my siblings|watching the kids|watching my little brother|watching my little sister|looking after siblings|childcare
 yard work|yardwork|doing yard work|garden chores|lawn care|outdoor chores
@@ -202,7 +200,6 @@ polishing|polishing furniture|polish the furniture|furniture polishing
 Cleaning the kitchen|clean the kitchen|kitchen cleaning|cleaning up the kitchen|clean up the kitchen
 Drying dishes|drying the dishes|dry the dishes|drying up|dry up|drying|wiping up|putting the dishes away|put away the dishes|putting away dishes|putting away the dishes
 Scrubbing pots|scrubbing pans|scrubbing pots and pans|washing pots and pans|scrubbing the pots|cleaning pots and pans
-Hand washing the dishes after dinner|washing up after dinner|cleaning up after dinner|cleaning up after meals
 Cleaning the stove|clean the stove|cleaning the stovetop|cleaning the hob|cleaning the cooker|cleaning the burners|scrubbing the stove
 Cleaning the sink|clean the sink|scrubbing the sink|cleaning the kitchen sink
 Cleaning the toaster|emptying the toaster crumbs|emptying the crumb tray
@@ -216,7 +213,6 @@ Cleaning the cabinets|wiping the cabinets|cleaning cupboards|cleaning the cupboa
 Organizing the pantry|cleaning the pantry|cleaning out the pantry|tidying the cupboards|organizing the cupboards
 Throwing out old food|clearing out old food|checking the fridge for old food|throwing away leftovers
 Putting away leftovers|packing up leftovers|storing leftovers
-Cleaning the counters after cooking|cleaning up after cooking
 Sharpening knives|sharpen the knives|knife sharpening
 Refilling the soap|refilling soap|refilling the soap dispenser|topping up the soap
 Refilling the water jug|filling the water jug|refilling the brita|filling the ice trays|refilling ice trays|making ice
@@ -232,11 +228,11 @@ Drying clothes|dry clothes|putting clothes in the dryer|putting the laundry in t
 Putting away laundry|put away laundry|putting away clothes|put away clothes|putting clothes away|putting the laundry away|put your clothes away
 Sorting laundry|sort the laundry|sorting the laundry|separating lights and darks|sorting the washing
 Bringing in the washing|bringing in the laundry|taking down the washing|taking in the washing|taking the laundry off the line
-Hand washing clothes|handwashing|hand washing|washing by hand
+Hand washing clothes|handwashing clothes|washing by hand
 Steaming clothes|steaming|steam clothes
 Darning socks|darning|darn socks
 Patching jeans|patching clothes|sewing patches
-Ironing shirts|pressing shirts|pressing clothes
+ironing|pressing shirts|pressing clothes
 Cleaning the lint trap|clean the lint trap|emptying the lint trap|lint trap|emptying the lint filter|cleaning the lint filter
 Cleaning the dryer vent|clean the dryer vent|dryer vent cleaning
 Cleaning the washing machine|clean the washing machine|cleaning the washer
@@ -298,11 +294,9 @@ Cleaning out the junk drawer|tidying the junk drawer|sorting the junk drawer|org
 Cleaning the playroom|tidying the playroom|cleaning the toy room
 Cleaning the living room|tidying the living room|tidy the living room|cleaning the lounge|tidying the lounge
 Cleaning the basement|clearing out the basement|cleaning the attic|clearing out the attic|tidying the loft|clearing the loft|cleaning the shed|tidying the shed
-Making the house smell nice|lighting candles|spraying air freshener|freshening up the house
 Wrapping cords|untangling cords|tidying cables|organizing cables
 Watering houseplants|watering the houseplants|water the houseplants|misting plants|repotting plants|repotting houseplants
 Dusting the houseplants|wiping plant leaves|cleaning plant leaves
-Charging devices|plugging in the phones|charging the phones
 Setting the alarm|locking up|lock up|locking the doors|lock the doors|locking up at night|closing the curtains|close the curtains|opening the curtains|closing the blinds|opening the blinds
 Turning off the lights|turn off the lights|switching off the lights
 # ---- rubbish and recycling
@@ -324,14 +318,14 @@ Brushing the cat|grooming the cat|brushing the pets|grooming pets
 Letting the dog out|let the dog out|letting the dog in|letting the cat out|putting the cat out
 Vacuuming pet hair|vacuuming dog hair|cleaning up pet hair|lint rolling dog hair
 Cleaning the horse stall|mucking out|muck out|mucking out the stable|mucking out the stalls|grooming the horse|feeding the horses|feeding the horse
-Feeding the animals on the farm|milking the cow|milking the cows|milking|feeding the pigs|slopping the pigs|feeding the goats|farm chores
+Farm chores|milking the cow|milking the cows|milking|feeding the pigs|slopping the pigs|feeding the goats
 Clipping the dog's nails|trimming the dog's nails|cutting the cat's claws
 Giving the pet medicine|flea treatment|giving the dog its pills
 # ---- plants, the garden and the yard
 Planting flowers|plant flowers|planting|planting seeds|sowing seeds|planting bulbs|planting the garden|planting vegetables
 Pruning roses|deadheading|deadheading flowers|pruning the roses|pruning bushes|pruning trees
 Mulching|spreading mulch|laying mulch|putting down mulch
-Edging the lawn|edging|edge the lawn|strimming|weed whacking|weed eating|weed eater|trimming the edges|whipper snipping|weedwhacking
+Edging the lawn|edging|edge the lawn|strimming|trimming the edges|whipper snipping
 Fertilizing the lawn|fertilising the lawn|feeding the lawn|fertilizing|spreading fertilizer
 Aerating the lawn|aerating|scarifying the lawn|reseeding the lawn|seeding the lawn|planting grass seed
 Blowing leaves|leaf blowing|using the leaf blower|bagging leaves|bag the leaves|picking up leaves|collecting leaves
@@ -346,9 +340,9 @@ Sweeping the sidewalk|sweeping the path|sweeping the yard|sweeping the garden
 Hosing down the driveway|hosing the patio|washing the driveway|hosing down the deck
 Staining the deck|staining the fence|painting the deck|oiling the deck|treating the fence
 Filling the bird feeder|refilling the bird feeder|fill the bird feeder|feeding the birds|cleaning the bird bath|changing the birdbath water
-Chopping weeds|digging|digging the garden|turning the soil|tilling|tilling the garden|hoeing
+Digging the garden|digging|turning the soil|tilling|tilling the garden|hoeing
 Picking up litter|picking up trash in the yard|litter picking
-Cleaning out the gutters on the shed|clearing the drains|clearing the drain outside
+Clearing the drains outside|clearing the drain outside
 # ---- the seasons
 Salting the driveway|salting the sidewalk|salting the steps|spreading salt|putting down salt|gritting the path|gritting
 Scraping ice off the car|scraping the windshield|scraping the windscreen|de-icing the car|defrosting the car|clearing snow off the car|brushing snow off the car
@@ -405,7 +399,7 @@ Helping with homework|homework help|checking homework|helping my sibling with ho
 Looking after grandma|caring for grandparents|helping grandma|helping grandpa|caring for a relative|checking on the neighbor
 Helping with dinner|helping cook|helping mom cook|helping in the kitchen|helping out
 Cutting hair|cutting the kids' hair|trimming the kids' nails|cutting nails|brushing hair|braiding hair
-Making appointments|booking appointments|scheduling appointments|making the doctor's appointment|calendar
+Making appointments|booking appointments|scheduling appointments|making the doctor's appointment
 Hosting guests|getting the guest room ready|making up the spare bed|making up the guest bed|setting up the guest room|cleaning before guests come
 Writing thank you notes|writing cards|sending birthday cards|wrapping presents|wrap presents|gift wrapping
 Packing for a trip|packing suitcases|unpacking suitcases|unpacking after a trip|unpacking|packing
@@ -413,7 +407,7 @@ Packing for a trip|packing suitcases|unpacking suitcases|unpacking after a trip|
 Changing the batteries|changing the smoke alarm battery|testing the smoke alarm|changing the batteries in the smoke detector|replacing batteries|checking the smoke detectors
 Changing the air filter|change the air filter|changing the furnace filter|replacing the air filter|changing the hvac filter|replacing the furnace filter|changing filters
 Changing the water filter|replacing the water filter|changing the brita filter
-Fixing a leaky faucet|fixing the tap|fixing a dripping tap|fixing the sink|fixing leaks|fixing the toilet|unblocking the toilet
+Fixing a leaky faucet|fixing the tap|fixing a dripping tap|fixing the sink|fixing leaks|fixing the toilet
 Tightening screws|tightening loose screws|fixing the door handle|oiling squeaky hinges|oiling the hinges|fixing a squeaky door
 Hanging pictures|putting up pictures|putting up shelves|hanging a picture|hanging shelves
 Assembling furniture|putting furniture together|building furniture|building flat pack furniture|flat pack
@@ -425,14 +419,13 @@ Blacking the stove|blackleading the stove|blacking the grate|black leading
 Bleeding the radiators|bleed the radiators|bleeding radiators|bleeding the radiator
 Resetting the circuit breaker|flipping the breaker|changing a fuse|replacing a fuse
 Checking the mousetraps|setting mousetraps|setting traps|pest control|killing spiders|getting rid of ants|spraying for bugs|catching mice
-Clearing out the gutters downpipe|unblocking the downpipe|clearing the downspout|clearing downspouts
+Clearing the downspout|unblocking the downpipe|clearing the downspout|clearing downspouts
 Washing the outside windows|cleaning the outside windows|cleaning the screens|washing the window screens
 Mowing the verge|mowing the strip|cutting the verge
 Fixing the fence|mending the fence|repairing the fence|mending fences
 Shoveling the gravel|raking the gravel|raking the driveway
 Cleaning the solar panels
 Sharpening the lawnmower blades|servicing the lawnmower|cleaning the lawn mower
-Taking care of the house plants|plant care
 # ---- the paperwork of a home
 Sorting paperwork|filing papers|filing|organizing papers|doing paperwork|paperwork|shredding papers|shredding
 Budgeting|doing the budget|making a budget|balancing the checkbook|doing the accounts|household budget
@@ -441,12 +434,10 @@ Renewing subscriptions|cancelling subscriptions|paying the rent|paying rent|payi
 Reading the meter|reading the gas meter|taking a meter reading|submitting a meter reading
 Calling the plumber|calling a repairman|booking a plumber|phoning the landlord
 Updating the calendar|planning the week|making a to do list|writing a to do list|chore chart
-Backing up the computer|updating the computer|resetting the wifi|restarting the router|fixing the wifi
-Printing things|printing forms|signing permission slips|signing school forms
 # ---- the once-in-a-while deep clean
 Cleaning out the freezer|clearing out the freezer|organizing the freezer
 Cleaning behind the fridge|cleaning behind the couch|cleaning under the couch|vacuuming the couch|vacuuming the sofa|cleaning the sofa|vacuuming under the cushions|cleaning under the cushions
-Washing the windows inside and out|cleaning the glass doors|cleaning the sliding door|wiping the patio door
+Cleaning the glass doors|cleaning the sliding door|wiping the patio door
 Cleaning the doors|wiping the doors|washing the front door|cleaning the front door|cleaning the door frames
 Cleaning the ceiling|dusting the ceiling|cleaning the light switch plates
 Cleaning the stairs|wiping the banisters|dusting the banister|cleaning the handrail|wiping the stair rails
