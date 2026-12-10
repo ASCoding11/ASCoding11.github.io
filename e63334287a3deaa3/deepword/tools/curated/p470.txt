@@ -61,7 +61,7 @@ list: ~470
 131072|131 072|one hundred thirty one thousand seventy two|one hundred and thirty one thousand and seventy two|2 17|2 to the 17|2 to the power of 17|2 to the power 17|two to the power of 17|two to the seventeenth|2 to the seventeenth
 262144|262 144|two hundred sixty two thousand one hundred forty four|two hundred and sixty two thousand one hundred and forty four|2 18|2 to the 18|2 to the power of 18|2 to the power 18|two to the power of 18|two to the eighteenth|2 to the eighteenth
 524288|524 288|five hundred twenty four thousand two hundred eighty eight|five hundred and twenty four thousand two hundred and eighty eight|2 19|2 to the 19|2 to the power of 19|2 to the power 19|two to the power of 19|two to the nineteenth|2 to the nineteenth
-1048576|1 048 576|ten hundred forty eight thousand five hundred seventy six|ten hundred and forty eight thousand five hundred and seventy six|2 20|2 to the 20|2 to the power of 20|2 to the power 20|two to the power of 20|two to the twentieth|2 to the twentieth
+1048576|1 048 576|one million forty eight thousand five hundred seventy six|one million and forty eight thousand five hundred and seventy six|2 20|2 to the 20|2 to the power of 20|2 to the power 20|two to the power of 20|two to the twentieth|2 to the twentieth
 
 [drop]
 

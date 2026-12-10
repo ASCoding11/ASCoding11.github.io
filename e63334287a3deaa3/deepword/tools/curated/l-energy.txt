@@ -247,6 +247,8 @@ Hydraulic power|hydraulics|hydraulic|hydraulic pressure
 Capacitor|supercapacitor|capacitors|ultracapacitor
 Clockwork|wind up|mainspring|wind-up spring|clockwork spring
 Molten salt|thermal storage|heat storage|hot water tank
+Ambient heat|heat pump|heat pumps|ground source heat|air source heat pump|ground source heat pump
+biomass|bagasse|sugarcane waste|wood waste|sawdust
 
 [drop]
 

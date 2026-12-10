@@ -1,5 +1,289 @@
 list: gamechars
+# Curated answers for the list "gamechars" (bank file l-gamechars.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompt that uses the list:
+#   233 | Name a video game character
+# The data has over 3,000 characters, so the work here is the order people say them in, the well-known ones the data
+# missed (mostly Pokemon, Minecraft mobs, Among Us and horror-game mascots), a few lures and gems.
+# Then: node tools/curate.js check gamechars
+
+[said]
+# Most said first: the mascots every class knows, then the big series' heroes, then the rest of the famous cast.
+mario
+sonic
+pikachu
+--- 3
+luigi
+link
+steve
+princess peach
+bowser
+kirby
+yoshi
+--- 10
+donkey kong
+pac-man
+zelda
+master chief
+knuckles
+tails
+creeper
+wario
+freddy fazbear
+crash bandicoot
+waluigi
+toad
+lara croft
+kratos
+dr eggman
+shadow
+charizard
+ash
+samus
+alex
+--- 30
+# Past here an answer scores 70: famous characters most people can name, but few say first.
+enderman
+spyro
+sans
+megaman
+fox mccloud
+princess daisy
+ganon
+diddy kong
+king dedede
+meta knight
+cuphead
+huggy wuggy
+herobrine
+jonesy
+peely
+amy rose
+eevee
+mewtwo
+jigglypuff
+charmander
+squirtle
+bulbasaur
+cloud
+sephiroth
+ellie
+joel
+arthur morgan
+geralt
+sora
+ryu
+chun-li
+scorpion
+sub-zero
+solid snake
+goomba
+boo
+bowser jr
+rosalina
+isabelle
+tom nook
+villager
+gengar
+lucario
+greninja
+snorlax
+mew
+meowth
+psyduck
+magikarp
+crewmate
+impostor
+springtrap
+bendy
+ezio
+cj
+trevor
+aloy
+atreus
+leon s. kennedy
+captain falcon
+ness
+tracer
+inkling
+sackboy
+rayman
+banjo
+ratchet
+clank
+dante
+bayonetta
+captain toad
+k. rool
+jinx
+mercy
+dva
+koopa
+pit
+olimar
+mr. game & watch
+foxy
+chica
+bonnie
+blinky
+
+[lure]
+# The "old-school" or "clever" picks a lot of people reach for.
+frogger
+earthworm jim
+glados
+q*bert
+bomberman
+navi
+
+[gem]
+# Real stars a few players will remember: a gecko who quips through TV worlds, the floppy-eared dream traveller,
+# the skeleton knight of MediEvil, the rapping dog, the top-hatted puzzle professor, Tingle's fairy-mad map seller,
+# and the digger who pumps up monsters.
+gex
+klonoa
+sir daniel fortesque
+parappa
+professor layton
+tingle
+dig dug
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Headcrab
+# Well-known characters the data missed. Arcade and retro.
+Q*bert|qbert|q bert
+Herobrine
+Dig Dug|digdug
+Blinky
+Pinky the ghost|pinky
+Inky
+Clyde the ghost|clyde
+Gex|gex the gecko
+ToeJam|toe jam
+Professor Layton|layton|hershel layton
+Neo Cortex|dr neo cortex|doctor neo cortex|cortex
+Ty the Tasmanian Tiger|ty
+Croc
+Vectorman
+Spike from Ape Escape
+Kid Icarus
+# Minecraft mobs and characters.
+Zombie|minecraft zombie
+Skeleton|minecraft skeleton
+Wither|the wither
+Ender Dragon|enderdragon|the ender dragon
+Warden|the warden
+Allay
+Iron Golem
+Piglin
+Villager from Minecraft|minecraft villager
+Pig|minecraft pig
+Ghast
+Slime|minecraft slime
+# Among Us, horror mascots and Roblox.
+Crewmate|among us crewmate
+Impostor|imposter|the impostor|the imposter
+Springtrap
+Spring Bonnie
+Bendy|bendy the ink demon
+Boris the Wolf|boris
+Kissy Missy
+Mommy Long Legs
+CatNap
+Poppy|poppy playtime
+Roblox Noob|noob|the noob
+Bacon Hair|bacon
+Guest|roblox guest
+Doors Figure|figure
+Rush from Doors|rush
+# Assassins and stealth.
+Altair|altair ibn la ahad
+Agent 47|hitman
+Kassandra
+Bayek
+Eivor
+Edward Kenway
+Connor Kenway
+# Platformer and Sony mascots.
+Astro Bot|astro
+Knack
+Kazuya Mishima|kazuya
+Heihachi Mishima|heihachi
+# Final Fantasy, Kingdom Hearts, Chrono.
+Zidane Tribal|zidane
+Chocobo
+Moogle
+Barret Wallace|barret
+Axel from Kingdom Hearts|axel
+# Pokemon people name as game characters.
+Ditto
+Raichu
+Pichu
+Vaporeon
+Jolteon
+Flareon
+Espeon
+Umbreon
+Leafeon
+Glaceon
+Sylveon
+Blastoise
+Venusaur
+Machamp
+Alakazam
+Onix
+Geodude
+Cubone
+Lapras
+Articuno
+Zapdos
+Moltres
+Gardevoir
+Garchomp
+Mimikyu
+Zoroark
+Dialga
+Palkia
+Giratina
+Kyogre
+Groudon
+Celebi
+Jirachi
+Deoxys
+Darkrai
+Cyndaquil
+Totodile
+Chikorita
+Treecko
+Torchic
+Mudkip
+Turtwig
+Chimchar
+Piplup
+Snivy
+Tepig
+Oshawott
+Chespin
+Fennekin
+Froakie
+Rowlet
+Litten
+Popplio
+Grookey
+Scorbunny
+Sobble
+Sprigatito
+Fuecoco
+Quaxly
+Koraidon
+Miraidon
+Dragapult
+Gary Oak|gary
+Team Rocket
+Nurse Joy
+
+[drop]
+# Not a character: a scrap of data.
+Label

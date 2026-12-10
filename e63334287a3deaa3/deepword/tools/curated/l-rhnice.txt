@@ -2,29 +2,134 @@ list: rhnice
 # Curated answers for the list "rhnice" (bank file l-rhnice.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   209 | Name a word that rhymes with NICE
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhnice prints them).
 # Then: node tools/curate.js check rhnice
+# The -ice sound is a small family: the short words, a handful of longer ones (advice, device, precise), and the
+# everyday compounds built on ice, rice, price, mice, lice and spice. Every add below ends in the same sound.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: ice, rice and mice come to everyone, then the other short words, then the common long ones.
+ice
+rice
+mice
+--- 3
+price
+twice
+slice
+dice
+spice
+advice
+lice
+--- 10
+device
+vice
+precise
+thrice
+splice
+dry ice
+fried rice
+half price
+concise
+entice
+suffice
+allspice
+brown rice
+head lice
+thin ice
+black ice
+shaved ice
+white rice
+on ice
+full price
+--- 30
+# Past here an answer scores 70: real, known, but rarely the first thing said.
+wild rice
+sticky rice
+list price
+asking price
+sale price
+cut price
+pumpkin spice
+field mice
+vise
+excise
+overprice
+underprice
+reprice
+crushed ice
+italian ice
+sea ice
+pizza slice
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+sacrifice
+paradise
+merchandise
+imprecise
+edelweiss
+dormice
+de-ice
+retail price
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real and findable, and a joy to land on.
+gneiss
+cockatrice
+titmice
+trice
+woodlice
+pack ice
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings
+de-ice|deice
+# ---- ice
+thin ice
+sea ice
+pack ice
+crushed ice
+cracked ice
+italian ice
+shave ice
+# ---- rice
+white rice
+sticky rice
+jasmine rice
+spanish rice
+puffed rice
+cauliflower rice
+# ---- price
+sale price
+retail price
+market price
+stock price
+sticker price
+cost price
+# ---- spice, slice, mice, lice
+pumpkin spice
+five spice|fivespice|five-spice
+pizza slice
+field mice|fieldmice
+church mice
+woodlice|wood lice
+body lice
+book lice|booklice
+# ---- longer words
+cockatrice
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Not words anyone uses, or not said with the -ice sound.
+devise
+bice
+fice
+pice
+sice
+preprice
+preslice
+rearmice
+resplice
+outprice
+overprecise
+ultraprecise

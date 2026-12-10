@@ -96,7 +96,6 @@ hi hat
 tom tom
 cajon
 slide whistle
-jaw harp
 steel guitar
 concertina
 celesta
@@ -174,10 +173,10 @@ harmonica|mouth organ|harmonicas|blues harp|mouth harp|harmonika|french harp|chr
 accordion|accordian|squeezebox|squeeze box|piano accordion|button accordion|accordions|acordion|melodeon|diatonic accordion|button box|bayan|garmon
 banjo|banjos|five string banjo|tenor banjo|bango|bluegrass banjo
 recorder|recorders|descant recorder|soprano recorder|alto recorder|treble recorder|tenor recorder|bass recorder|recoder|block flute|blockflute
-tambourine|tamborine|tambourines|tamborin|tamberine|tambourene|timbrel
+tambourine|tamborine|tambourines|tamberine|tambourene|timbrel
 triangle|triangles|the triangle
 oboe|oboes|obo|hautbois|hautboy
-bassoon|bassoons|basoon|basson|fagotto
+bassoon|bassoons|basoon|basson
 french horn|french horns|horn in f|double horn|orchestral horn
 viola|violas|the viola
 double bass|string bass|stand up bass|standup bass|bass fiddle|bass violin|doghouse bass|acoustic bass|bull fiddle|contrabasso
@@ -265,7 +264,6 @@ toy piano|toy pianos
 autoharp|auto harp|chord zither
 mellophone|mellophones|marching french horn|marching horn
 bass clarinet|bass clarinets
-contrabassoon|contra bassoon
 fife|fifes
 conch|conch shell|conch horn|shell horn|pu|shankha
 carillon|bell tower|carillon bells|chime bells tower
@@ -307,7 +305,6 @@ nyckelharpa|keyed fiddle|nyckelharpe
 serpent|serpent horn
 charango|charangos
 cuatro|venezuelan cuatro|puerto rican cuatro
-squeezebox answer|harmonia
 # ---- strings: guitars and their cousins
 Resonator guitar|dobro|resophonic guitar|resonator|national guitar|steel bodied guitar
 Bass ukulele|u bass|ubass
@@ -393,7 +390,7 @@ Crwth|crowd|welsh lyre
 Jouhikko|bowed lyre|talharpa
 Gusle|gusla
 Gadulka|gudulka
-Lyra|cretan lyra|pontic lyra|byzantine lyra|kemenche
+Cretan lyra|pontic lyra|byzantine lyra|kemenche
 Kamancheh|kamancha|kamanche|spike fiddle
 Morin khuur|horsehead fiddle|horse head fiddle|morin huur|matouqin
 Igil|tuvan fiddle
@@ -410,7 +407,7 @@ Electric piano|rhodes|fender rhodes|rhodes piano|wurlitzer|wurlitzer electric pi
 Player piano|pianola|self playing piano|reproducing piano
 Spinet|spinet piano
 Prepared piano
-Honky tonk piano|tack piano|saloon piano
+Tack piano|saloon piano
 Dulcitone
 # ---- wind: woodwinds
 Baritone|baritone horn|baritone bugle
@@ -430,7 +427,7 @@ Didjeribone|slide didgeridoo
 Superbone|valide trombone
 Soprano trombone|slide trumpet
 Jazzophone
-Bass saxophone|contrabass saxophone|sopranino saxophone|sopranino sax
+Bass saxophone
 Contrabass clarinet|contra alto clarinet|contrabass clarinets
 Basset horn|basset clarinet
 Chalumeau
@@ -465,18 +462,9 @@ Tonette|song flute|flutophone
 Flageolet|french flageolet
 Nose flute|nose whistle|humanatone
 Jug|jug bass|blown jug
-Bottle|blown bottle|bottles|beer bottle flute
 Bullroarer|bull roarer|rhombus|turndun
-Hosaphone|hose trumpet|garden hose trumpet
-Straw oboe|drinking straw oboe
-Party horn|party blower|noisemaker horn
-Air horn|stadium air horn
-Siren whistle|acme siren|siren
-Train whistle|wooden train whistle
 Bird whistle|water whistle|bird call whistle|nightingale whistle
-Duck call|goose call|duck whistle
 Samba whistle|apito
-Boatswain's whistle|bosun whistle|bosuns pipe|boatswain's pipe
 Uilleann pipes|irish pipes|union pipes|uillean pipes|irish bagpipes
 Northumbrian smallpipes|smallpipes|small pipes|border pipes|scottish smallpipes
 Musette|musette de cour|cornemuse|french bagpipe
@@ -495,15 +483,12 @@ Galoubet|flabiol
 Mijwiz|mizwiz
 Saxhorn|saxhorns
 Sudrophone
-Vuvuzela horn plastic|kuduzela|lepatata
 Kuhlohorn|flumpet horn
-Melodihorn
 # ---- squeezed and pumped
 Bandoneon|bandoneón|tango accordion
 Chemnitzer concertina|chemnitzer
 Schwyzerorgeli|schwyzerorgeli accordion|swiss accordion|steirische harmonika|styrian accordion
 Trikitixa|basque accordion
-Shruti box drone|electronic tanpura
 Regal|regal organ|bible regal
 Barrel organ|street organ|organ grinder|crank organ|fairground organ|dutch street organ
 Music box|musical box|jewelry box music|music boxes|carillon a musique
@@ -520,10 +505,9 @@ Seaboard|roli seaboard|continuum fingerboard|haken continuum
 Trautonium|mixtur trautonium
 Electric harp|electro harp
 Tenori on|tenori-on
-Loop station|looper|loop pedal
 # ---- percussion: drums
 Hi-hat|hi hat|hihat|high hat|hi hats|hihats|high hats|sock cymbal
-Tom-tom|tom tom|tom|toms|tomtom|rack tom|tom toms|tenor drum|tenor drums|quads|quad toms|tenors
+Tom-tom|tom tom|tom|toms|tomtom|rack tom|tom toms|quad toms
 Timbales|timbale|pailas
 Taiko|taiko drum|taiko drums|japanese drum|odaiko|wadaiko
 Talking drum|dondo|tama|kalangu|gangan
@@ -554,20 +538,14 @@ Tifa
 Pahu|hawaiian drum
 Ipu|ipu heke|gourd drum
 Lali|pate|polynesian log drum|toere
-Bodhran drum irish|tipper drum
-Tambourin provencal|tambourin drum
-Riq tambourine|pandereta|pandeireta|buben
+tambourin|tambourin provencal|tambourin drum
 Ocean drum|wave drum|sea drum
 Thunder drum|spring drum|thunder tube
 Steel tongue drum|tongue drum|tank drum|hank drum|hapi drum
-Kettle drum pair|naker drums
 Rototoms|roto toms|rototom
 Octoban|octobans|tube toms
-Marching drum|parade drum|drum corps snare
 Bucket drum|bucket drums|bucket drumming|trash can drums|junk percussion
 Tabla tarang
-Djun bell|kenken bell|gankogui|gankoqui|double bell
-Practice pad|drum practice pad
 # ---- percussion: tuned bars, bells and gongs
 Balafon|bala|balaphone|african xylophone
 Gyil|ghanaian xylophone
@@ -582,37 +560,26 @@ Kulintang|kolintang|kulintangan
 Khong wong|khong wong yai|gong circle
 Lithophone|stone chimes|bianqing|rock gong|stone xylophone
 Crotales|antique cymbals
-Finger cymbals|zills|zils|sagat|manjira|tingsha|tingshas
-Handbells set|hand chimes|handchimes|tone chimes|choir chimes
+Finger cymbals|zills|zils|sagat|manjira
+Handchimes|hand chimes|tone chimes|choir chimes
 Boomwhackers|boomwhacker|boom whackers|tuned percussion tubes
 Orff xylophone|classroom xylophone|orff instruments|bass xylophone|alto xylophone
 Xylorimba|xylomarimba
 Marimbaphone|steel marimba
 Aluphone
 Singing bowl|tibetan singing bowl|himalayan bowl|singing bowls|crystal bowl|crystal singing bowl|standing bell|tibetan bowl|rin gong
-Temple bell small|prayer bell|ghanta|dril bu|tibetan bell
-Sleigh bells|jingle bells|sleighbells|jingles|jingle stick|ankle bells
+Tibetan bell|prayer bell|ghanta|dril bu
+Sleigh bells|sleighbells|jingles|jingle stick|ankle bells
 Bell tree|pagoda bell tree
-Cowbell tree|almglocken|alpine bells|tuned cowbells
-Church bell peal|change ringing bells|tower bells
-Tuned gongs|nipple gongs|thai gongs
-Wind gong tam|feng gong
-Bianqing stone|qing chime
+Almglocken|alpine bells|tuned cowbells
+Tuned gongs|thai gongs|bossed gongs
 Glass harp|musical glasses|wine glasses|singing glasses|water glasses|glass xylophone
 Verrophone
 Cristal baschet|crystal baschet
-Waterphone drum|aquaphone
-Jal tarang bowls|water bowls
-Kalimba box|array mbira
 Marimbula|marímbula|rumba box|bass kalimba
-Music stand bell|desk bell|service bell|call bell
-Triangle beater|chime bar|chime bars|resonator bells|tone bar|tone bars|resonator bars
-Metallophone alto|orff metallophone|bass metallophone|soprano glockenspiel
-Tuning fork|tuning forks
 Anvil|orchestral anvil
 Brake drum|brake drums
 Thunder sheet|thundersheet
-Steel pan bass|tenor pan|double seconds|cello pan
 # ---- percussion: shaken, scraped and struck
 Wood block|woodblock|wood blocks|woodblocks|chinese block|tone block
 Temple blocks|temple block|dragon mouths|muyu|wooden fish|mokugyo
@@ -624,53 +591,98 @@ Cabasa|afuche|afuche cabasa|cabaca
 Shekere|sekere|axatse|chekere|gourd shaker|beaded gourd
 Caxixi|basket rattle
 Ganza|chocalho|rocar|samba shaker
-Egg maracas|chikitas|rumba eggs
-Rhythm sticks|lummi sticks|clap sticks|clapsticks|bilma|music sticks|sticks
+Rumba eggs|chikitas
+Rhythm sticks|lummi sticks|music sticks|sticks
 Sand blocks|sandpaper blocks|sand block
-Finger castanets|krakebs castanets|chácaras|chacaras
 Bones|rhythm bones|rib bones
 Sistrum|sistra|sistrums
-Mark tree chimes|bar chimes tree
-Shell chimes|bamboo chimes|bamboo wind chimes|kokiriko
 Seed pod rattle|seed rattle|juju beans|pod shaker|kenari shaker|ankle rattle|leg rattles|chajchas|goat toes|goat hoof rattle
 Gourd rattle|hosho|calabash rattle|ʻuliʻuli|uliuli
 Turtle shell rattle|deer hoof rattle|native american rattle
-Ghungroo bells answer|salangai
-Cajon snare|bongo cajon|cajon bongos
-Udu drum pot|clay pot drum
-Güiro frog|frog guiro|wooden frog|frog rasp|percussion frog
 Reco reco|reco-reco|raspador
-Washboard tie|zydeco tie
-Spoons wooden|cucharas
 Stomp box|stompbox|foot drum|foot tambourine|stomp board|porch board
-Body percussion|clapping|hand claps|handclaps|hand clap|finger snaps|snapping|hambone|juba|claps
-Tap shoes|taps|clogs
-Beatbox loop|vocal percussion
-Triangle set|triangles set
-Slapstick paddle|clapboard
-Castanet machine|paddle castanets|handle castanets
-Typewriter|orchestral typewriter
-Car horn|taxi horn|bulb horn|bicycle horn|clown horn|klaxon
-Cannon|orchestral cannon
 Wind machine|aeoliphone
-Thunder machine
 Lion roar drum|string drum roar
-Whip crack slapstick|orchestral whip
-Pop gun|popgun|cork gun
-Bird call|cuckoo call|cuckoo whistle|quail call
-Sleigh bell strap
-Glass chimes|glass wind chimes|shell wind chimes|key chimes|pin chimes
-Trash can lid|dustbin lid|pots and pans|pot and pan|saucepan lids|kitchen percussion
-Stones|river stones|stone clappers|ʻiliʻili|iliili
-Shells|coconut shells|coconuts|coconut halves|horse hooves coconuts
-Cup|cups|plastic cup|cup song cup
 Comb and paper|comb kazoo|paper and comb|comb
-Blade of grass|grass whistle|grass blade
-Leaf whistle|gum leaf|leaf
-Rubber band|rubber band guitar|elastic band|rubber bands
-Ruler|twanged ruler
-Balloon|balloon bassoon
-Paper|paper tearing
-Chains|chain rattle
-Hammer|mahler hammer|orchestral hammer
+musical leaf|leaf whistle|gum leaf
+Mahler hammer|orchestral hammer
 Voice|vocals|human voice|singing voice|vocal|vocal cords|vocal chords|singing|the voice
+
+# ---- a few more the list was missing
+Tenor drum|tenor drums|quads|quints|marching tenors|tenors
+Sopranino saxophone|sopranino sax
+Contrabass saxophone|contrabass sax
+Contrabass flute
+Dhol|dhol drum|punjabi dhol
+Clapsticks|clap sticks|bilma
+Tingsha|tingshas
+
+[drop]
+# Words for kinds of instrument, gear, sounds and stray things the data picked up: not an instrument.
+phonograph
+microphone
+multimedia
+brass instrument
+string instrument
+woodwind instrument
+percussion instrument
+wind instrument
+course
+beatboxing
+vocaloid
+keyboard instrument
+foghorn
+string
+kalatalo
+alarm
+chordophone
+electronic musical instrument
+evil laughter
+drum stick
+idiophone
+helmholtz resonance
+mixing console
+electrophone
+aerophone
+folk instrument
+transposing instrument
+dj mixer
+bowed string instrument
+cat organ
+plucked string instrument
+membranophone
+game call
+tutankhamuns trumpets
+chinese musical instrumets
+violin family
+bass instrument
+ligature
+lamellophone
+mechanical musical instrument
+bleep censor
+mauser mg 213
+fasttracker 2
+traditional japanese musical instruments
+cannone da 75 27 modello 11
+azerbaijani musical instruments
+royal drummers of burundi
+eight sounds
+free reed aerophone
+percussion brush
+fretless instrument
+electric instrument
+esophageal speech
+experimental musical instrument
+dragons head and wind chime
+ad rna
+sound module
+# Data answers that are only another name for one the list has, so the spelling goes to the common answer.
+grand piano
+stradivarius
+transverse flute
+electronic keyboard
+squeezebox
+bongo drum
+indian harmonium
+whistle|pipe
+electric organ

@@ -160,7 +160,7 @@ tenant
 anthem
 chant
 enchant
-panther
+panthers
 antelope
 anteater
 tarantula
@@ -188,7 +188,6 @@ xbox
 caterpillar
 catfish
 bulldog
-butterfly
 wombat
 hedgehog
 mongoose
@@ -211,6 +210,8 @@ turtleneck
 # ---- two-word spellings of words the list has
 hotdog|hot dog
 doghouse|dog house
+# panther (ANT, HEN) is only in the word list as its plural
+panthers|panther
 # ---- well-known names that hide an animal
 Santa|santa|santa claus
 Moscow|moscow

@@ -178,7 +178,7 @@ towel|towels|beach towels|bath towel
 umbrella|parasol|sun umbrella|sunshade|sun shade|umbrellas|brolly
 sunscreen|sun cream|suncream|sun lotion|suntan lotion|sun screen|spf|sun tan lotion|sun block
 sunglasses|shades|sunnies|sun glasses
-swimsuit|swim suit|swimming costume|bikini|swim trunks|trunks|swimming trunks|swimmers|togs|cossie|bathers|swimwear|one piece|swimming suit|speedo|speedos|swim shorts|tankini|bathing costume|swimsuits
+swimsuit|swim suit|swimming costume|bikini|swim trunks|trunks|swimming trunks|togs|cossie|bathers|swimwear|one piece|swimming suit|speedo|speedos|swim shorts|tankini|bathing costume|swimsuits
 sandcastle|sand castle|sandcastles|sand castles|sand sculpture|sand sculptures
 bucket|buckets|sand bucket|bucket and spade|sand pail
 shovel|shovels|sand shovel|scoop|trowel
@@ -189,7 +189,7 @@ surfboard|surf board|surfboards|longboard|shortboard|foam board|foamie
 boogie board|bodyboard|body board|boogieboard|boogie boards|bodyboards
 beach ball|beachball|beach balls
 cooler|ice chest|cool box|esky|cool bag|coolbox|coolers|chilly bin
-hat|straw hat|baseball cap|cap|bucket hat|visor|sunhat|floppy hat|wide brimmed hat|hats
+hat|straw hat|baseball cap|cap|visor|sunhat|floppy hat|wide brimmed hat|hats
 chair|chairs|beach chairs|folding chair|deck chair|deckchair|lounge chair|lounger|sun lounger|sunbed|sun bed|chaise|chaise lounge|lawn chair|recliner|deck chairs|sun loungers|loungers
 ocean|the ocean|the sea|seawater|sea water|salt water|saltwater|ocean water
 frisbee|flying disc|frisbees|disc
@@ -198,7 +198,7 @@ kite|kites|stunt kite
 lifeguard|lifeguards|life guard|beach patrol|coast guard
 sea gulls|gull|gulls|seagull|sea gull
 crabs|crab
-seaweed|kelp|sea weed|algae|seaweeds|bladderwrack|sargassum|sea lettuce
+seaweed|kelp|algae|seaweeds|bladderwrack|sargassum|sea lettuce
 jellyfish|jelly fish|jellies|jelly|moon jelly|moon jellyfish
 tide|tides|high tide|low tide|tide line|incoming tide
 boardwalk|promenade|esplanade|seafront|prom|board walk
@@ -340,12 +340,12 @@ Donkeys|donkey|donkey rides
 Iguana|lizard|lizards|iguanas
 Bugs|flies|mosquitoes|sand flies|sandflies|gnats|horseflies|midges|insects
 # ---- people
-People|crowd|crowds|tourists|beachgoers|families|sunbathers|person|tourist|beach goers
+People|crowd|crowds|tourists|beachgoers|sunbathers|person|tourist|beach goers
 Kids|children|kid|child|babies|baby|toddlers
 Swimmers|swimmer|people swimming
 Surfers|surfer|surfer dude|bodyboarders|kitesurfers|windsurfers
 Fishermen|fisherman|anglers|people fishing
-Friends|friend|family|my family|mom|dad|parents
+Friends|friend|family|families|my family|mom|dad|parents
 Vendors|vendor|beach vendors|hawkers|souvenir sellers
 Ice cream truck|ice cream van|ice cream man|ice cream cart|ice cream stand|ice cream seller
 Joggers|runners|jogger|runner|dog walkers|walkers

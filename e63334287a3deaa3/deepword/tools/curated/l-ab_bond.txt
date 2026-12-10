@@ -2,29 +2,73 @@ list: ab_bond
 # Curated answers for the list "ab_bond" (bank file l-ab_bond.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   849 | Name a James Bond film
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_bond prints them).
+# A closed set, checked December 2026: the 25 Eon films (Dr. No 1962 to No Time to Die 2021) plus the one outside
+# film with Connery as Bond, Never Say Never Again (1983). The 1967 spoof Casino Royale shares its answer with the
+# 2006 film. Bond 26 has no title or date yet (aimed at 2028). Too small for real depth: about 6 answers at 90.
 # Then: node tools/curate.js check ab_bond
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The Craig films and the famous Connery ones first, then the Brosnan run, then the Moore era.
+casino royale
+skyfall
+goldfinger
+--- 3
+no time to die
+goldeneye
+dr no
+from russia with love
+spectre
+quantum of solace
+die another day
+--- 10
+tomorrow never dies
+thunderball
+the world is not enough
+live and let die
+you only live twice
+moonraker
+the spy who loved me
+diamonds are forever
+the man with the golden gun
+octopussy
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "deep cut" most Bond fans reach for first.
+on her majesty's secret service
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real Bond films few people name: Dalton's two, and the rival Connery comeback.
+the living daylights
+licence to kill
+never say never again
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+for your eyes only
+a view to a kill
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+Never Say Never Again|never say never again 1983|nsna
+dr no|doctor no|dr no 1962|james bond dr no
+goldeneye|golden eye|goldeneye 007
+licence to kill|licence to kil|license to kil
+no time to die|nttd|no time 2 die
+quantum of solace|quantum|qos
+from russia with love|from russia
+the world is not enough|world not enough|twine
+tomorrow never dies|tnd
+you only live twice|yolt|you only live 2ice
+the man with the golden gun|golden gun|man with golden gun
+the spy who loved me|spy that loved me
+for your eyes only|fyeo
+a view to a kill|view to a kill|a view to kill
+the living daylights|living day lights
+on her majesty's secret service|ohmss|her majestys secret service|on her majestys service
+diamonds are forever|diamonds r forever
+live and let die|live let die
+moonraker|moon raker
+thunderball|thunder ball
+die another day|dad 2002
+casino royale|casino royal|casino royale 2006|casino royale 1967
+skyfall|sky fall
+spectre|specter
+goldfinger|gold finger

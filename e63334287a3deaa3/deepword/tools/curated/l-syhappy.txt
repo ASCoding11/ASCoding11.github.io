@@ -124,7 +124,6 @@ Thankful
 Blessed|blest
 Lucky
 Fortunate
-Willing
 Uplifted
 Cheered up|cheered
 Gladdened
@@ -167,8 +166,6 @@ Jocund
 Riant
 Eupeptic
 Felicitous
-Halcyon
-Idyllic
 # ---- informal
 Pumped|pumped up
 Psyched
@@ -200,12 +197,9 @@ mirthful|full of mirth
 gleeful|full of glee
 satisfied|well satisfied
 Laughing
-Hopeful
-Charmed
 Bucked|bucked up
 Fain
 Beamish
-Frabjous
 Joco
 High on life
 In fine feather|in high feather|in full feather

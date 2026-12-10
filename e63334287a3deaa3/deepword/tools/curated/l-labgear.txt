@@ -424,6 +424,20 @@ Confocal microscope
 Interferometer
 Bubble chamber
 
+# ---- a few more the list was missing, and the spellings people type
+Hazmat suit|hazmat suits|protective suit|chemical suit
+Eudiometer
+Swab|swabs|cotton swab|sterile swab
+Clock|wall clock|lab clock
+calorimeter|bomb calorimeter
+petri dish|culture dish
+inoculating loop|wire loop
+safety goggles|lab glasses
+fume hood|chemical hood
+scale|kitchen scale
+cover slip|slide cover
+magnifying glass|loupe
+computer|tablet|ipad
 [drop]
 # Reflux is a method and growth medium is what the bugs grow on, not equipment; "burner" and "medical glove" were
 # the same things as bunsen burner and gloves (now spellings of them).

@@ -221,5 +221,4 @@ Left field|out of left field
 Off kilter
 Amiss
 Not quite right|not right
-Dizzy
 Lightheaded|light headed

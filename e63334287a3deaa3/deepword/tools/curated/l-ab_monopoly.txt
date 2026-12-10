@@ -1,30 +1,130 @@
 list: ab_monopoly
-# Curated answers for the list "ab_monopoly" (bank file l-ab_monopoly.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "ab_monopoly" (bank file l-ab_monopoly.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
 #   847 | Name a space on a Monopoly board
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_monopoly prints them).
+# The question names no edition, so both classic boards count: the American (Atlantic City) board and the British
+# (London) board. A closed set: 40 squares on each, checked December 2026. Corner squares, Chance, Community Chest and
+# Income Tax are the same on both. The UK Super Tax is the US Luxury Tax square, so it is a spelling of that answer.
+# The other London names are their own answers: most US players never say them, so they are the depth here.
 # Then: node tools/curate.js check ab_monopoly
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Corners and the famous blues first, then the cards, railroads and the cheap and orange streets.
+go
+boardwalk
+park place
+--- 3
+jail
+free parking
+go to jail
+chance
+community chest
+mediterranean
+income tax
+--- 10
+baltic
+reading railroad
+luxury tax
+electric company
+water works
+pennsylvania railroad
+b&o railroad
+short line
+new york
+illinois
+kentucky
+oriental
+vermont
+connecticut
+states
+virginia
+indiana
+tennessee
+pacific
+north carolina
+--- 30
+# Past here an answer scores 70: the rest of the US board, then the London names British players would say.
+atlantic
+pennsylvania
+st james place
+just visiting
+mayfair
+old kent road
+park lane
+trafalgar square
+kings cross station
+oxford street
+regent street
+leicester square
+bond street
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The square everybody thinks is the clever pick.
+st charles place
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real squares few think of: the Atlantic City street whose name the board misspells, and London's oddities.
+ventnor
+marvin gardens
+the angel islington
+vine street
+fenchurch street station
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# ---- spellings for the US board
+go|start|go square|collect 200|pass go
+jail|in jail|jail square
+just visiting|visiting jail|just visiting jail
+free parking|parking
+go to jail|go directly to jail
+community chest|comunity chest|community chest card
+chance|chance card
+boardwalk|board walk
+park place|parkplace
+mediterranean|mediteranean|mediterranian|mediterranean avenue
+baltic|baltic av|baltik avenue
+reading railroad|reading|reading rr|reading railway
+pennsylvania railroad|pennsylvania rr|penn railroad|pennsylvania railway
+b&o railroad|b and o|b o railroad|b&o|baltimore and ohio railroad|b and o rail road
+short line|shortline|short line railroad|short line rr
+electric company|electric co|electricity company|electric
+water works|waterworks|water company|water works company
+luxury tax|super tax|luxury taxes
+income tax|income taxes
+st charles place|saint charles place|st charles|saint charles
+st james place|saint james place|st james|saint james
+states|states avenue|state avenue
+marvin gardens|marven gardens|marvin garden|marvin gardins
+ventnor|ventnor avenue|ventor avenue|ventnor ave
+oriental|oriental av|orient avenue
+north carolina|n carolina avenue
+new york|ny avenue|new york ave
+# ---- the British (London) board
+Old Kent Road|old kent rd|kent road
+Whitechapel Road|whitechapel|whitechapel rd|white chapel road
+Kings Cross Station|king's cross station|kings cross|king's cross
+The Angel Islington|angel islington|the angel|angel
+Euston Road|euston rd|euston
+Pentonville Road|pentonville rd|pentonville
+Pall Mall|pal mal|pall mall street
+Whitehall|white hall
+Northumberland Avenue|northumberland ave|northumberland
+Marylebone Station|marylebone|marylebone station
+Bow Street|bow st
+Marlborough Street|marlborough st|great marlborough street|marlborough
+Vine Street|vine st
+Strand|the strand
+Fleet Street|fleet st
+Trafalgar Square|trafalgar sq|trafalgar
+Fenchurch Street Station|fenchurch st station|fenchurch street|fenchurch station|fenchurch
+Leicester Square|leicester sq|lester square|leicester
+Coventry Street|coventry st|coventry
+Piccadilly|picadilly|piccadilly circus
+Regent Street|regent st|regents street
+Oxford Street|oxford st|oxford
+Bond Street|bond st|new bond street
+Liverpool Street Station|liverpool street|liverpool st station|liverpool station
+Park Lane|park ln
+Mayfair|may fair

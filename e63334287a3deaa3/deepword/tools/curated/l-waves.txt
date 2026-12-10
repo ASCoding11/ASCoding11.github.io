@@ -233,6 +233,10 @@ Theta wave|theta waves|theta rhythm
 Delta wave|delta waves|delta rhythm|slow wave sleep
 Gamma brain wave|gamma oscillation|gamma rhythm
 T wave|t waves|qrs complex|ecg wave|heartbeat wave
+# ---- waves of people and events
+Crime wave|crime waves
+electromagnetic wave|radiation
+radio wave|airwaves|air waves
 
 [drop]
 

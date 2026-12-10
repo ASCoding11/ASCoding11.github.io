@@ -147,7 +147,7 @@ barrel|keg|cask|barrel shape
 bowl|bowl shape|basin
 rhombohedron|rhombohedral|squashed cube
 cuboctahedron|cube octahedron
-bipyramid|double pyramid|hexagonal dipyramid
+bipyramid|double pyramid
 paraboloid|parabolic dish|satellite dish shape|parabolic bowl
 hyperboloid|cooling tower|cooling tower shape|hyperboloid of one sheet|hyperboloid of two sheets
 rhombicosidodecahedron|rhombicosadodecahedron|small rhombicosidodecahedron
@@ -237,6 +237,9 @@ circumscribed sphere
 regular dodecahedron
 regular octahedron
 unit cube
+# Polygon names the data glued onto two polyhedra: a 10-gon is a decagon, an 11-gon a hendecagon.
+decahedron|10-gon
+hendecahedron|11-gon
 
 [show]
 gomboc|Gömböc

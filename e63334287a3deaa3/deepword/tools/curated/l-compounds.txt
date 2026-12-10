@@ -663,6 +663,9 @@ Halogen|halogens
 Noble gas|noble gases|inert gas
 Greenhouse gas|greenhouse gases
 
+# ---- two more the list was missing
+Chitin
+Fluorescein
 [drop]
 # Spellings that pointed at the wrong chemical: glucose is not table sugar, sulfurous acid is not sulfuric acid,
 # calcium nitrate is not potassium nitrate, an amine is not benzene, and "particle" is not helium.

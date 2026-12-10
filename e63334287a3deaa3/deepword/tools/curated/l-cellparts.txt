@@ -141,8 +141,8 @@ leucoplast|leucoplasts|leukoplast
 chromoplast|chromoplasts
 plastid|plastids
 # ---- the membrane
-Channel protein|protein channel|ion channel|channel proteins|protein channels
-Carrier protein|carrier proteins|transport protein|transport proteins|protein pump|pump|sodium potassium pump
+Channel protein|protein channel|ion channel|channel proteins|protein channels|sodium channel|potassium channel|calcium channel
+Carrier protein|carrier proteins|transport protein|transport proteins|protein pump|pump|sodium potassium pump|proton pump
 Receptor|receptor protein|receptors|receptor proteins|cell receptor
 Glycoprotein|glycoproteins
 Glycolipid|glycolipids
@@ -175,7 +175,7 @@ Midbody
 Motor protein|kinesin|dynein|motor proteins
 Myosin
 # ---- organelles and their insides
-Inner membrane|inner mitochondrial membrane
+Inner membrane|inner mitochondrial membrane|mitochondrial membrane
 Intermembrane space
 Lumen|er lumen
 Proteasome|proteasomes
@@ -226,6 +226,44 @@ Zona pellucida|jelly coat|jelly layer
 Lipid|lipids|fats
 Carbohydrate|carbohydrates
 
+# ---- more the list was missing: bacteria, membranes and junctions, photosynthesis and energy, the nucleus, and
+# smaller organelles
+Outer membrane|bacterial outer membrane|outer mitochondrial membrane|outer membranes
+Lipopolysaccharide|lipopolysaccharides|lps
+S-layer|s layer|surface layer
+Endospore|endospores
+Heterocyst|heterocysts
+Thylakoid lumen
+Chloroplast envelope|chloroplast membrane|chloroplast membranes
+Chitin|chitin wall
+Primary cilium|primary cilia
+Lamellipodium|lamellipodia
+Filopodium|filopodia
+Focal adhesion|focal adhesions
+Hemidesmosome|hemidesmosomes
+Adherens junction|adherens junctions
+Integrin|integrins
+Cadherin|cadherins
+ATP synthase|atp synthetase
+Electron transport chain|electron transport chains|etc
+Photosystem|photosystems|photosystem i|photosystem ii|photosystem 1|photosystem 2
+Rubisco
+Spliceosome|spliceosomes
+Cajal body|cajal bodies|coiled body
+Nuclear speckle|nuclear speckles|speckles
+Nucleolus organizer region|nucleolar organizer|nor
+Lamin|lamins
+Multivesicular body|multivesicular bodies
+Lipofuscin|age pigment
+Axoneme|axonemes
+Microtubule organizing center|microtubule organising centre|mtoc
+Phragmoplast
+Statolith|statoliths
+Raphide|raphides|crystal|crystals
+Z disc|z disk|z line|z band
+Keratin
+Signal recognition particle
+cell membrane|cell surface
 [drop]
 # A liposome is a man-made bubble of fat, not a part of a cell.
 liposome

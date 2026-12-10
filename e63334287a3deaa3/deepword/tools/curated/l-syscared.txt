@@ -195,13 +195,11 @@ Got the heebie jeebies|heebie jeebies|the heebie jeebies
 Got the willies|the willies|willies
 Frit
 Feart|feartie
-Nesh
 
 # ---- a second pass
 cowardly|coward
 faint hearted|faint of heart
 Appalled
-Hunted
 Wary
 Threatened
 Traumatized|traumatised
@@ -227,4 +225,3 @@ Afraid of your own shadow|afraid of my own shadow|afraid of his own shadow|afrai
 Hen hearted
 Milquetoast
 Lost my bottle|bottled it|lost his bottle|lost one's bottle|lost your bottle
-Packing death|packing it

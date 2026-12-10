@@ -181,7 +181,7 @@ eid al adha|hari raya haji|eid ul adha|bakrid|bakra eid|big eid|eid al-adha
 columbus day|dia de la raza
 pentecost|whitsun|whit sunday|whitsunday
 remembrance day|remembrance sunday|poppy appeal day
-veterans day|veteran's day|november 11
+veterans day|veteran's day
 pride parade|pride|pride month|gay pride|lgbt pride|pride day
 childrens day|children's day|dia del nino|childrens day japan
 world teachers day|teachers day|teacher's day
@@ -225,7 +225,7 @@ obon|bon festival|o-bon|bon
 golden week|golden week japan
 oktoberfest|octoberfest|wiesn
 carnival|carnaval|rio carnival|venice carnival|carnivale|carnevale|rio carnaval|fasching|karneval
-bastille day|french national day|14 juillet|le quatorze juillet|fete nationale
+bastille day|french national day|14 juillet|le quatorze juillet
 canada day|july 1st|canada's birthday
 australia day|january 26
 anzac day|anzac
@@ -473,7 +473,7 @@ Giving Tuesday|givingtuesday
 Free Comic Book Day
 National Pizza Day|pizza day
 National Ice Cream Day|ice cream day
-National Dog Day|dog day|international dog day
+International Dog Day|national dog day
 National Pet Day|pet day
 National Puppy Day|puppy day
 National Best Friends Day|best friends day|best friend day

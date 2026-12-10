@@ -1,22 +1,153 @@
 prompt: 692 | Name a drink that is usually served hot
-# List "drinks", filter tea|coffee|latte|cappuccino|mocha|espresso|cocoa|hot chocolate|cider|chai|macchiato|americano|flat white|broth|bovril|horlicks|ovaltine|milo|malt|matcha|hot. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "drinks", filter is a list of hot-drink words. It lets through every tea and coffee name, iced and bottled
+# ones too: those are dropped below. It missed the hot drinks without one of its words in the name: those are
+# added. Nothing alcoholic (no hot toddy, mulled wine or Irish coffee).
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+coffee
+tea
+hot chocolate
+--- 3
+latte
+cappuccino
+espresso
+chai
+green tea
+mocha
+hot cider
+--- 10
+matcha
+americano
+pumpkin spice latte
+apple cider
+macchiato
+earl grey tea
+chamomile tea
+herbal tea
+black tea
+peppermint tea
+ovaltine
+milo
+decaf coffee
+instant coffee
+flat white
+ginger tea
+lemon tea
+hot lemon water
+cortado coffee
+mulled cider
+--- 30
+jasmine tea
+oolong tea
+white tea
+lipton tea
+mate tea
+filter coffee
+hibiscus tea
+moroccan mint tea
+hong kong milk tea
+cuban coffee
+red bush tea
+honey lemon
+cafe au lait
+cafe con leche
+warm milk
+babyccino
+barley tea
+ginseng tea
+lemongrass tea
+Hot Ribena
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# The answers that feel sideways but lots of people think of.
+hot water
+broth
+turkish coffee
+horlicks
+golden milk
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Tibet's salty butter tea, Hanoi's egg coffee, Mexico's thick chocolate-and-masa champurrado, the orchid-root
+# salep of Turkey, Germany's alcohol-free Christmas punch for children, the roasted-grain coffee substitute
+# Postum, and Bovril, the beef drink sipped hot at British football grounds.
+butter tea
+egg coffee
+champurrado
+salep
+kinderpunsch
+postum
+bovril
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Hot drinks the filter's words miss.
+champurrado
+atole
+salep
+golden milk
+kinderpunsch
+wedang jahe
+bandrek
+honey lemon
+postum
+chocolate caliente
+agua de panela
+api morado
+colada morada
+babyccino
+cafe au lait
+cafe con leche
+cafe de olla
+Warm milk|hot milk|warm milk and honey|hot milk and honey|glass of warm milk
+Hot Ribena|hot blackcurrant
+Hot Vimto|hot vimto
+Ponche navideño|ponche navideno|ponche de navidad|mexican christmas punch
+Cocoa tea|cocoa tea jamaica
+Bovril|bovril drink
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Served cold or iced, or bottled and canned cold drinks that only got in because they have "tea", "coffee",
+# "cider" or "malt" in the name.
+iced tea
+sweet tea
+bubble tea
+kombucha tea
+mocha frappuccino
+cold brew coffee
+half iced tea half lemonade
+5 hour energy shot
+chilsung cider
+barqs brothers bottling company
+malt
+Malta
+Iced coffee
+Ginger shot
+snapple peach tea
+arizona iced tea
+brisk iced tea
+Nestea
+pure leaf tea
+gold peak tea
+fuze tea
+Peace Tea
+Honest Tea
+sparkling cider
+Coca-Cola with Coffee
+Coffee milk
+espresso soda
+Starbucks Doubleshot
+Canned coffee
+Vietnamese iced coffee
+Freddo espresso
+thai iced coffee
+Thai iced tea
+dare iced coffee
+Farmers Union Iced Coffee
+Mitsuya Cider
+Milo Dinosaur
+Mr. Brown Coffee
+lets be coffee
+Dalgona coffee
+Coconut coffee
+Winter melon tea
+Peach tea
+soda sua hot ga

@@ -201,7 +201,7 @@ nim|nim lang
 zig|zig lang
 whitespace|white space
 lolcode|lol code
-sas|sas language|scss
+sas|sas language
 labview|lab view|g language
 abap|sap abap
 d|d lang
@@ -225,6 +225,7 @@ standard ml|sml nj language
 hack|hacklang|hack language
 blockly|blockly blocks
 # ---- everyday languages the data missed
+SCSS|sassy css
 Machine code|machine language|binary|binary code|ones and zeros|machine instructions
 AppleScript|apple script
 VBScript|vb script|visual basic script
@@ -422,3 +423,4 @@ bsaspec|co owner
 
 [show]
 plankalkül|Plankalkül
+brainf|Brainf*ck

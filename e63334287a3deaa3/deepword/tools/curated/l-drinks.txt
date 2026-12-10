@@ -357,7 +357,6 @@ julmust|paskmust|must
 cherryade|cherry soda|cherry pop
 cucumber soda|cucumber pop
 crystal pepsi|clear pepsi
-morir soñando|morir sonando
 guaraná jesus|guarana jesus|pink guarana
 ice peak|bingfeng|bing feng
 tarkhuna|tarragon soda|tarhun soda
@@ -892,7 +891,6 @@ Suanmeitang|sour plum drink|sour plum juice
 Grass jelly drink|chin chow|cincau
 Sikhye|shikhye|sweet rice drink
 Sujeonggwa|cinnamon punch|korean cinnamon punch
-Bong Bong|bon bon grape juice|haitai bong bong
 Sac Sac|ssac ssac
 Let's Be|lets be coffee
 McCol
@@ -932,3 +930,4 @@ duchess|Duchess (pear soda)
 urge|Urge (Norwegian soda)
 jaffa|Jaffa (Finnish orange soda)
 oro|Oro (Peruvian soda)
+sangria|Sangría Señorial (soda)

@@ -1,0 +1,217 @@
+prompt: 685 | Name a holiday or festival that is not in December
+# List "holidays". The filter is a hand-written set of names that start the answer. It is right about everything
+# it takes (New Year's Eve rides in with New Year, which players mean as New Year's Day), but it misses most of the
+# holidays in the list that fall outside December. [add] lets those in: only ones whose date is never in December.
+# Islamic holidays move through the year, so only the ones the filter already takes are counted.
+
+[said]
+# What a class says first: the big American and British holidays, then the world's big festivals.
+halloween
+easter
+thanksgiving
+--- 3
+new years
+valentines day
+fourth of july
+st patricks day
+mothers day
+fathers day
+lunar new year
+--- 10
+memorial day
+labor day
+martin luther king day
+diwali
+ramadan
+eid
+passover
+april fools day
+mardi gras
+cinco de mayo
+day of the dead
+earth day
+groundhog day
+good friday
+veterans day
+presidents day
+juneteenth
+columbus day
+rosh hashanah
+yom kippur
+--- 30
+holi
+birthday
+black friday
+guy fawkes night
+lent
+ash wednesday
+palm sunday
+canada day
+australia day
+bastille day
+oktoberfest
+carnival
+easter monday
+st georges day
+st andrews day
+remembrance day
+may day
+pi day
+purim
+anzac day
+cyber monday
+pentecost
+all saints day
+summer solstice
+midsummer
+arbor day
+flag day
+eid al adha
+mid autumn festival
+dragon boat festival
+lantern festival
+chinese new years eve
+pride parade
+world book day
+red nose day
+harvest festival
+international womens day
+teacher appreciation day
+grandparents day
+election day
+tax day
+three kings day
+epiphany
+
+[lure]
+# The "fun" days people pick to stand out.
+super bowl sunday
+leap day
+star wars day
+talk like a pirate day
+national donut day
+
+[gem]
+# Real festivals outside December that a few players will know: the witches' night before May Day, the Irish
+# day for Ulysses, the Inca sun festival, the Mongolian games, the Japanese dolls' day, the Hitchhiker's Guide
+# fans' day, the Balinese day of silence, and the old feast of candles in February.
+walpurgis night
+bloomsday
+inti raymi
+naadam
+hinamatsuri
+towel day
+nyepi
+candlemas
+
+[add]
+# Holidays and festivals in the list whose date is never in December.
+international womens day
+teacher appreciation day
+grandparents day
+siblings day
+election day
+tax day
+patriots day
+three kings day
+epiphany
+twelfth night
+star wars day
+talk like a pirate day
+national donut day
+national pancake day
+walpurgis night
+bloomsday
+inti raymi
+naadam
+hinamatsuri
+towel day
+nyepi
+candlemas
+imbolc
+navratri
+raksha bandhan
+ganesh chaturthi
+pongal
+onam
+tet
+seollal
+chuseok
+golden week
+easter monday
+holy saturday
+feast of the ascension
+feast of corpus christi
+whit monday
+feast of the annunciation
+st martins day
+michaelmas
+reformation day
+chhath
+karva chauth
+republic day
+maha shivaratri
+saint jean baptiste day
+german unity day
+fallas
+qixi festival
+gandhi jayanti
+white day
+koningsdag
+thaipusam
+ugadi
+tihar
+bhai dooj
+ratha yatra
+record store day
+rama navami
+vasant panchami
+dhanteras
+pohela boishakh
+losar
+bihu
+matariki
+victoria day
+showa day
+cosmonautics day
+russia day
+singles day
+victory in europe day
+victory day
+childrens day
+international mens day
+world environment day
+cannes film festival
+burning man
+south by southwest
+qingming festival
+islamic new year
+buddhas birthday
+national day of the peoples republic of china
+saint davids day
+waitangi day
+vaisakhi
+obon
+songkran
+vesak
+nowruz
+sukkot
+burns night
+international day of yoga
+world teachers day
+world kindness day
+world mental health day
+international cat day
+national cat day
+international day of peace
+leif erikson day
+saint josephs day
+clean monday
+fat thursday
+rosenmontag
+tsukimi
+ghost festival
+double ninth festival
+yom hashoah
+seville fair
+juneteenth

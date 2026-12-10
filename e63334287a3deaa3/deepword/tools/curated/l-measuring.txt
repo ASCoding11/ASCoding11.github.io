@@ -192,7 +192,7 @@ speedometer|speedo|speed gauge|speedometre
 compass|magnetic compass|compasses
 measuring cup|measuring cups|measuring beaker|pyrex jug|measuring glass|liquid measuring cup
 protractor|protracter|angle measurer
-calendar|calender|diary
+calendar|calender
 barometer|aneroid barometer|mercury barometer|barometre
 microscope|electron microscope|light microscope
 calculator|calculators

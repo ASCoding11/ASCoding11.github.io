@@ -1,22 +1,102 @@
 prompt: 24 | Name a river in Europe
-# List "rivers", filter ^(thames|danube|rhine|seine|volga|loire|rhone|po|tiber|elbe|oder|vistula|dnieper|don|shannon|severn|trent|liffey|tagus|ebro|douro|ural|neva|moskva|ruhr|main|mosel|meuse|scheldt|garonne|dordogne|arno|adige|guadalquivir)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "rivers". The data tags its European rivers, so about 4,000 are taken.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+thames
+danube
+seine
+--- 3
+rhine
+volga
+tiber
+loire
+rhone
+po
+elbe
+--- 10
+shannon
+liffey
+oder
+vistula
+dnieper
+don
+tagus
+ebro
+douro
+arno
+severn
+trent
+mersey
+tyne
+clyde
+avon
+main
+moselle
+garonne
+dordogne
+--- 30
+neva
+moskva
+meuse
+scheldt
+ruhr
+spree
+isar
+weser
+neckar
+dniester
+guadalquivir
+cam
+ouse
+dee
+tay
+tweed
+marne
+inn
+sava
+tisza
+mosel
 
 [lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# It marks the line between Europe and Asia, the clever pick.
+ural
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# The stream Caesar crossed, the river of Prague, the river Amsterdam is named after, the river past Chernobyl, the
+# river of the First World War battle, the river of the old bridge in Bosnia, and the Greek river of the underworld.
+rubicon
+vltava
+amstel
+pripyat
+somme
+drina
+acheron
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# European rivers the data already tags as European but the prompt's short filter does not name.
+mersey
+tyne
+clyde
+avon
+moselle
+spree
+isar
+weser
+neckar
+dniester
+cam
+ouse
+dee
+tay
+tweed
+marne
+inn
+sava
+tisza
+rubicon
+vltava
+amstel
+pripyat
+somme
+drina
+acheron

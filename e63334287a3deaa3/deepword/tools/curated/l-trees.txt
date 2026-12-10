@@ -355,16 +355,16 @@ Babassu|Babassu tree
 Moriche Palm|buriti|moriche palm tree
 South American jelly palm|pindo palm|Jelly palm tree
 # ---- North America
-Water oak|Pin oak tree
-Red Oak|Scarlet oak tree
+Pin oak|pin oak tree
+Scarlet oak|scarlet oak tree
 Blackjack oak|Blackjack oak tree
-Laurel Oak|Shingle oak tree
+Shingle oak|shingle oak tree
 Schneck's oak|Shumard oak tree
 Texas red oak|Nuttall oak tree
 Oregon white oak|garry oak tree|oregon white oak tree
 Scrub Oak|scrub oak tree|Gambel oak tree
 Pedunculate Oak|european oak|English oak tree
-Gray birch|Yellow birch tree
+Yellow birch|yellow birch tree
 black birch|Sweet birch tree
 goosefoot maple|Striped maple tree
 moose maple|Mountain maple tree
@@ -607,6 +607,12 @@ filbert
 kiko rivera
 dfgadfg
 alexander
+# The data gave four oaks and a birch the name of a different species (pin oak, scarlet oak, shingle oak, yellow
+# birch are their own trees, added above).
+Water oak|pin oak
+Red Oak|scarlet oak
+Laurel Oak|shingle oak
+Gray birch|yellow birch
 # "lime" alone now means the citrus tree (linden keeps "lime tree")
 linden|lime
 

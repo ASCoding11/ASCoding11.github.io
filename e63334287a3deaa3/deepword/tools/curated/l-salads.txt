@@ -120,7 +120,6 @@ pineapple salad
 zucchini salad
 pepper salad
 artichoke salad
-bagged salad
 antipasti
 crudites
 salad bar
@@ -164,6 +163,18 @@ Glorified rice
 [deep]
 
 [add]
+# ---- answers the said list names that the list was missing
+Mediterranean salad|mediterranean salads|mediterranean chopped salad|mediterranean green salad
+Fajita salad|chicken fajita salad|fajita salads
+Green goddess salad|green goddess|green goddess chopped salad|green goddess cabbage salad
+Brussels sprout salad|brussels sprouts salad|shaved brussels sprout salad|shaved brussels sprouts|brussel sprout salad|brussel sprouts salad|brussels salad
+Cottage cheese salad|cottage cheese and fruit salad|cottage cheese veggie salad
+Cranberry salad|cranberry relish salad|cranberry waldorf
+Pineapple salad|pineapple cucumber salad|pineapple and cucumber salad|pineapple cheese salad
+Zucchini salad|courgette salad|raw zucchini salad|shaved zucchini salad|zucchini ribbon salad|zucchini carpaccio
+Pepper salad|bell pepper salad|roasted pepper salad|roasted red pepper salad|sweet pepper salad|capsicum salad|peperoni arrostiti
+Artichoke salad|artichoke heart salad|marinated artichoke salad|artichoke and tomato salad
+Glorified rice|glorified rice salad|glorified rice pudding
 # ---- more spellings for answers the list already has
 caesar salad|caesars salad|ceaser salad|ceasar|cesar|caeser salad|caeser|ceaser|chicken ceasar salad|classic caesar|shrimp caesar salad|salmon caesar salad|ensalada cesar|caesar side salad|grilled chicken caesar|caesar salad with chicken
 greek salad|village salad|greek village salad|horiatiki salata|choriatiki|greek side salad|greek chicken salad
@@ -174,7 +185,7 @@ fruit salad|fresh fruit salad|fruit cup|fruit cocktail|mixed fruit|mixed fruit s
 pasta salad|italian pasta salad|pesto pasta salad|rotini salad|bowtie pasta salad|bow tie pasta salad|tri color pasta salad|cold pasta salad|cold pasta|penne salad|fusilli salad|spaghetti salad|blt pasta salad|caprese pasta salad|ranch pasta salad|chicken pasta salad|pasta primavera salad|insalata di pasta|nudelsalat|ensalada de coditos|macaroni salads|elbow macaroni salad|creamy pasta salad|veggie pasta salad|suddenly salad|farfalle salad|shell pasta salad|linguine salad|filipino macaroni salad|tuna macaroni salad|shrimp pasta salad|seafood pasta salad|pizza pasta salad|deli pasta salad
 cobb salad|chicken cobb salad|cob salad|cobb salads|brown derby salad|california cobb|shrimp cobb salad|lobster cobb|turkey cobb|classic cobb
 chicken salad|chicken mayo salad|chicken salad sandwich filling|cranberry chicken salad|curried chicken salad|curry chicken salad|sonoma chicken salad|pecan chicken salad|grape chicken salad|chicken and grape salad|southern chicken salad|rotisserie chicken salad|avocado chicken salad|cashew chicken salad|honsesalat|hønsesalat|ensalada de pollo|ensalada de gallina|chicken salad chick|chicken waldorf salad|chicken and bacon salad|chicken avocado salad|dill chicken salad
-tuna salad|tuna mayo|tuna mayonnaise|tuna fish salad|tunafish salad|tuna and sweetcorn|tuna sweetcorn|tuna mayo salad|ensalada de atun|salada de atum|tuna and egg salad|mediterranean tuna salad|tuna and bean salad|tuna and white bean salad|tonno e fagioli|fagioli e tonno|tunsalat|tuna avocado salad|spicy tuna salad
+tuna salad|tuna mayo|tuna mayonnaise|tuna fish salad|tunafish salad|tuna and sweetcorn|tuna sweetcorn|tuna mayo salad|ensalada de atun|salada de atum|tuna and egg salad|mediterranean tuna salad|tuna and bean salad|tuna and white bean salad|tuna and cannellini salad|tunsalat|tuna avocado salad|spicy tuna salad
 egg salad|egg mayonnaise|egg mayo|curried egg salad|deviled egg salad|devilled egg salad|eiersalat|aeggesalat|æggesalat|egg salad sandwich filling|tamago salad|ensalada de huevo|classic egg salad|avocado egg salad
 caprese|tomato mozzarella salad|mozzarella salad|tomato mozzarella|mozzarella and tomato|tomato basil mozzarella|caprese salads|mozzarella tomato basil|tomato and mozzarella salad|caprese salat|mozzarella tomato salad|insalata tricolore|tricolore salad|tricolore|buffalo mozzarella salad
 waldorf salad|apple walnut celery salad|waldorf astoria salad|waldorf chicken salad|waldorfsalat|waldorf slaw
@@ -326,7 +337,7 @@ leeks vinaigrette|poireaux vinaigrette|leek vinaigrette|leeks in vinaigrette|poi
 piedmontese salad|piemontaise|salade piémontaise|piemontaise salad|french potato and ham salad|salade piemontaise au jambon
 salade composee|salade composée|composed salad|mixed plate salad|salade mixte|french composed salad|salade complete|salade repas|salade gourmande|assiette composee
 onion salad|red onion salad|sumac onions|sumac onion salad|sogan salatasi|laccha pyaaz|lachha pyaz|laccha onion|pyaz ka salad|onion and tomato salad indian|pickled onion salad|turkish onion salad|sirke wale pyaz|laccha pyaz|sweet onion salad|vidalia onion salad|marinated onion salad|slaphakskeentjies|onion rings salad|zwiebelsalat|pajeori|pa muchim|green onion salad|scallion salad|korean green onion salad|pa jeori|spring onion salad|tiger salad|lao hu cai|cilantro salad|sarza criolla|salsa criolla|ensalada criolla|peruvian onion salad|cebolla encurtida|cebollas encurtidas|zarza criolla
-green bean salad|string bean salad|french bean salad|haricots verts salad|green bean and potato salad|salade liegeoise|salade liégeoise|green bean and tomato salad|bohnensalat grun|grune bohnen salat|green bean almondine salad|runner bean salad|yellow bean salad|wax bean salad|marinated green beans|green bean feta salad|insalata di fagiolini|ampelofasoula|green bean vinaigrette|haricot vert salad|luikse sla|liege salad|ensalada de ejotes|dilly bean salad|blistered green bean salad|green bean and shallot salad
+green bean salad|string bean salad|french bean salad|haricots verts salad|green bean and potato salad|salade liegeoise|salade liégeoise|green bean and tomato salad|bohnensalat grun|grune bohnen salat|green bean almondine salad|runner bean salad|yellow bean salad|wax bean salad|marinated green beans|green bean feta salad|ampelofasoula|green bean vinaigrette|haricot vert salad|luikse sla|liege salad|ensalada de ejotes|dilly bean salad|blistered green bean salad|green bean and shallot salad
 asparagus salad|shaved asparagus salad|grilled asparagus salad|asparagus and egg salad|asparagus mimosa|white asparagus salad|spargelsalat|asparagus and pea salad|asparagus vinaigrette|asparagus and tomato salad|raw asparagus salad|asparagus and strawberry salad|asparagus prosciutto salad|asparagus feta salad|asparagus pasta salad|asparagus and potato salad|asparagus radish salad
 roasted vegetable salad|roasted veggie salad|grilled vegetable salad|roast vegetable salad|roasted root vegetable salad|grilled veggie salad|roasted veg and couscous|warm roasted vegetable salad|roast pumpkin salad|charred vegetable salad|roasted vegetable and feta salad|mediterranean roasted vegetable salad|roasted beet and squash salad|roasted carrot salad|roasted broccoli salad|roasted potato salad|roast vegetable couscous|roasted vegetable quinoa salad|roasted winter vegetable salad|roasted root salad|grilled zucchini salad|grilled eggplant salad|roasted parsnip salad
 sweet potato salad|roasted sweet potato salad|kumara salad|sweet potato and black bean salad|sweet potato kale salad|sweet potato quinoa salad|sweet potato and feta salad|warm sweet potato salad|sweet potato spinach salad|yam salad|sweet potato chickpea salad|sweet potato and chickpea salad|grilled sweet potato salad|sweet potato and avocado salad|curried sweet potato salad|sweet potato lentil salad|sweet potato and pecan salad|camote salad|ensalada de camote
@@ -422,23 +433,22 @@ Kinilnat|kinilnat ilocano|ilocano salad|ensaladang ilocano|boiled vegetable sala
 Docang|docang cirebon
 Mont di|mont ti|mondi|rakhine mont di|mandalay mont di|mont di thoke|burmese rice noodle salad
 Meeshay|mishay|mi shay|mee shay|shan meeshay|mandalay meeshay|mogok meeshay|mee shay noodles
-Kelan antep|bali kelan antep
 Shakarap|achichuk|achik chuchuk|achchiq chuchuk|uzbek tomato salad|uzbek tomato onion salad|achuchuk|shakarob|uzbek salad|aччиқ-чучук salad|achik-chuchuk|plov salad|atchik tchutchuk
 aemono|goma ae|gomaae|goma-ae|spinach gomaae|horenso no gomaae|japanese sesame spinach|sesame spinach salad|shira ae|shiraae|tofu salad japanese|nuta|sumiso ae|ohitashi|spinach ohitashi|aemono salad|japanese dressed salad|karashi ae|ingen no gomaae|japanese spinach salad|tofu salad|silken tofu salad|hiyayakko salad|tofu and seaweed salad
 Rujak juhi|rujak juhi betawi|juhi salad|cuttlefish salad indonesian|rujak mie juhi
-anyang|anyang pakis|batak fern salad|anyang ayam|anyang pisang|fern salad|fiddlehead salad|fiddlehead fern salad|ensaladang pako|pako salad|paco salad|pako fern salad|warabi salad|pucuk paku salad|pohole salad|hoio salad|hawaiian fern salad|gosari salad
-Yum sen lon|yam sen lon
-Kung chae nampla|goong chae nam pla|raw shrimp salad|thai raw prawn salad|kung chae nam pla|goong chae nampla|shrimp in fish sauce|pla goong|pla kung|thai prawn salad|yam goong|yam kung|spicy shrimp salad thai|goong ten|dancing shrimp|yam talay|yum talay|thai seafood salad|yam thale|spicy seafood salad|yum seafood|yam pla muek|thai squid salad|squid salad|calamari salad|insalata di calamari|ika salad|ika sansai|squid and celery salad|cuttlefish salad|grilled squid salad|insalata di seppie|salade de calamars
+anyang|batak fern salad|anyang ayam|anyang pisang|fern salad|fiddlehead salad|fiddlehead fern salad|ensaladang pako|pako salad|paco salad|pako fern salad|warabi salad|pucuk paku salad|pohole salad|hoio salad|hawaiian fern salad|gosari salad
+Kung chae nampla|goong chae nam pla|raw shrimp salad|thai raw prawn salad|kung chae nam pla|goong chae nampla|shrimp in fish sauce|pla goong|pla kung|thai prawn salad|yam goong|yam kung|spicy shrimp salad thai|goong ten|dancing shrimp|yam talay|yum talay|thai seafood salad|yam thale|spicy seafood salad|yum seafood
+Squid salad|yam pla muek|thai squid salad|calamari salad|insalata di calamari|ika salad|ika sansai|squid and celery salad|cuttlefish salad|grilled squid salad|insalata di seppie|salade de calamars
 sahnehering|hering in sahnesauce|herring in cream sauce|cream herring|herring in sour cream|sahneheringe|sour cream herring salad|heringsstip|hausfrauenart hering|herring housewife style|matjes hausfrauenart|sill i gradde|creamed herring|herring with apples and onions|sild i flodesovs
 feiersténgszalot|feierstengszalot|luxembourg beef salad|luxembourgish meat salad|feierstengs zalot|flint salad|luxembourg salad
 kismur|kismoor|kismur goan|goan dried prawn salad|sungtache kismur|dry prawn kismur|goan prawn salad|sukat kismur|kismuri
-Chogi|chogi salad
 Shalgam|shalgam salad|uzbek turnip salad|turnip salad|turnip slaw|shaved turnip salad|hakurei turnip salad|shalgam uzbek|salgam salad|kohlrabi and turnip salad
 Saengchae|saengchae salad|korean raw vegetable salad|oi saengchae|doraji saengchae|baechu saengchae|korean fresh salad|buchu muchim|chive salad|korean chive salad|baechu geotjeori|geotjeori|fresh kimchi salad|cabbage geotjeori|bomdong geotjeori|pa kimchi salad|korean cabbage salad|minari salad|minari muchim|oi sobagi salad|buchu geotjeori
 Gỏi nhệch|goi nhech|eel salad vietnamese|goi ca nhech|nhech salad
-Aluek trei ngeat|cambodian dried fish watermelon|dried fish and watermelon|trei ngeat ovlek|watermelon and dried fish
-Kebebe|kebebe salad
 Käferbohnensalat|kaferbohnensalat|styrian bean salad|scarlet runner bean salad|styrian runner bean salad|austrian bean salad|kaeferbohnensalat|steirischer kaferbohnensalat|runner bean and pumpkin seed oil salad|bohnensalat mit kernol|styrian salad|kernol salat|pumpkin seed oil salad|steirischer salat|backhendlsalat|fried chicken salad austrian|styrian fried chicken salad|vogerlsalat|feldsalat|lamb's lettuce salad|lambs lettuce salad|mache salad|corn salad greens|rapunzel salad|nusslisalat|nüsslisalat|field salad|feldsalat mit speck|salade de mache|vogerlsalat mit erdapfel|rapunzelsalat|doucette salad
 Salată de boeuf|salata de boeuf|salata boeuf|romanian beef salad|romanian potato salad|salata de beuf|romanian olivier|boeuf salad|salata de bef|romanian christmas salad|beef salad romanian
 Şakşuka|saksuka|turkish saksuka|turkish fried vegetable salad|sakshuka turkish|patlican saksuka|saksuka meze
-Cookbook Fattoush salad placeholder
+
+[drop]
+# "ensalada" just means salad
+Kinilnat|ensalada

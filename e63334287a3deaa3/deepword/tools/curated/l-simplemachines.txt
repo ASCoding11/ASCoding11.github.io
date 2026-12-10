@@ -101,7 +101,6 @@ plow
 ferris wheel
 merry-go-round
 yo-yo
-funnel
 garage door
 car wheel
 spoon
@@ -248,7 +247,7 @@ Boom gate|boom barrier|barrier gate|parking barrier|level crossing gate
 Excavator|digger|backhoe|digger arm|excavator arm
 Drawbridge|draw bridge|bascule bridge
 Punt pole|barge pole|setting pole
-Claw|claws|talon|talons|fingernail|fingernails
+Claw|claws|talon|talons
 Beak|bird beak|bill|birds beak
 # ---- wheel and axle
 Car wheel|car wheels|tire|tyre|tires|tyres|car tire|bike wheel|bicycle wheel
@@ -301,7 +300,6 @@ Funicular|funicular railway|cliff railway|incline railway
 # ---- inclined planes
 Hill|hills|slope of a hill|mountain road|switchback|hairpin road|winding road|sloping road|hillside
 Escalator|escalators|moving staircase
-Funnel|funnels
 Skate ramp|skateboard ramp|half pipe|halfpipe|bmx ramp|jump ramp
 Boat ramp|slipway|boat launch
 Driveway|sloped driveway|steep driveway

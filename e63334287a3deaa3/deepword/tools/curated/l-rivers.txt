@@ -1,4 +1,117 @@
 list: rivers
+# Curated answers for the list "rivers" (bank file l-rivers.js), in our own words. How this file works is at the top
+# of tools/curate.js. Prompts that use the list:
+#   22 | Name a river   (no filter)
+#   23 | Name a river in the United States   (a hand-written list of names, its own file)
+#   24 | Name a river in Europe   (a hand-written list of names, its own file)
+#
+# The data already holds about 13,000 rivers, so nothing is bulk-added. [said] is what a class of 100 would bring
+# up, most said first: the three famous ones, then the rivers of school maps and news, then the ones a class reaches
+# late. Every river nobody ranks is deep (90).
+
+[said]
+nile
+amazon
+mississippi
+--- 3
+thames
+missouri
+colorado
+rio grande
+hudson
+ganges
+yangtze
+--- 10
+danube
+seine
+rhine
+ohio
+jordan
+yellow river
+mekong
+congo
+euphrates
+tigris
+volga
+columbia
+potomac
+niger
+st lawrence
+zambezi
+snake
+tennessee
+delaware
+charles
+yukon
+indus
+murray
+tiber
+loire
+--- 30
+shannon
+liffey
+chicago river
+east river
+arkansas
+red river
+rhone
+elbe
+po
+rio de la plata
+orinoco
+parana
+mackenzie
+fraser
+niagara
+sacramento
+brahmaputra
+mersey
+severn
+han
+pearl
+yellowstone
+savannah
+susquehanna
+james
+platte
+salmon
+orange
+darling
+irrawaddy
+don
+dnieper
+trent
+avon
+clyde
+tyne
+ob
+lena
+yenisei
+amur
+schuylkill
+connecticut
+ottawa
+san joaquin
+los angeles river
+
+[lure]
+# The river from the Greek underworld (a real Styx River exists too), and the "great grey-green greasy" one from the
+# old elephant story: the clever picks that lots of people reach for.
+styx
+limpopo
+
+[gem]
+# Real rivers a few players will know: the one that ends in a desert instead of the sea, the one Caesar crossed, the
+# river of Bangkok, the great river of Central Asia, the Cambodian river that runs backwards every rainy season, the
+# Ohio river that caught fire, the river of the old song, and the great river of Papua New Guinea.
+okavango
+rubicon
+chao phraya
+amu darya
+tonle sap
+cuyahoga
+shenandoah
+sepik
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
@@ -7,3 +120,29 @@ Toxkan He
 Konqi He
 Keriya He
 Jiulong Jiang
+# The Thames is called the Isis where it runs through Oxford, and Amazonas is its name in Spanish and Portuguese.
+thames|isis
+amazon|amazonas
+# New York's East River came in as a spelling of a Florida river: it gets its own answer.
+East River|east river
+
+[drop]
+hillsborough river|east river
+# Tiny European streams whose names are everyday English words: they let anyone type a random word and score 90.
+Mess
+Touch
+Sense
+Gulp
+Hill
+Fan
+Plane
+Else
+Mark
+Sob
+Lay
+Cure
+Our
+Era
+Ton
+Wetter
+Usa
