@@ -208,7 +208,7 @@ dragon|smaug|wyvern|fire breathing dragon
 bigfoot|sasquatch
 yeti|abominable snowman
 kraken|the kraken|sea monster
-sperm whale|moby dick|cachalot
+sperm whale|cachalot
 right whale|north atlantic right whale|southern right whale|north pacific right whale
 grey whale|california gray whale
 elephant seal|southern elephant seal|northern elephant seal
@@ -375,11 +375,9 @@ Sea serpent
 Hydra
 Roc
 Thunderbird
-Basilisk
 Behemoth
 Mothra
 Rodan
-Cerberus
 Kaiju
 Sandworm|shai hulud
 Oliphaunt|mumakil
