@@ -102,8 +102,6 @@ conical
 flower crown
 head wrap
 five-panel
-mickey ears
-nurse cap
 pillbox
 
 [lure]
@@ -211,7 +209,7 @@ straw|straw hats|straw boater hat|raffia hat|woven straw hat|scarecrow hat
 hard|hardhat|construction hat|construction helmet|safety helmet|builders hat|construction worker hat|safety hat|hard hats|bump cap|site helmet
 chef's|chef|chefs hats|cooks hat|cook hat|toque hat|tall white hat|bakers hat|chef's toque
 party|birthday hat|party hats|cone hat|birthday party hat|party cone|new years hat|birthday cap
-graduation|grad cap|grad hat|graduation caps|mortar board cap|mortarboard hat|graduation mortarboard|cap and gown|oxford cap|trencher
+graduation|grad cap|grad hat|graduation caps|mortar board cap|mortarboard hat|graduation mortarboard|oxford cap|trencher
 crown|kings crown|royal crown|queens crown|crowns|kings hat|imperial crown|paper crown|burger king crown
 tiara|tiaras|princess crown|princess tiara
 helmet|bike helmet|bicycle helmet|football helmet|motorcycle helmet|army helmet|helmets|crash helmet|batting helmet|ski helmet|hockey helmet|riding helmet|skate helmet|space helmet|knight helmet|knights helmet|military helmet|combat helmet|cycle helmet|racing helmet|climbing helmet|lacrosse helmet|diving helmet|firefighter helmet|fire helmet|firemans hat|fireman hat|firefighter hat|fire hat|welding helmet|miners helmet|miner hat|medieval helmet
@@ -220,7 +218,7 @@ turban|turbans|turbin|pagri turban|sikh turban|turbant
 hijab|hijabs|headscarf hijab|hejab|shayla|khimar|al amira
 headband|head band|sweatband|sweat band|headbands|hair band|hairband|alice band|ear warmer headband|hachimaki
 bandana|bandanna|bandanas|do rag bandana|head bandana|biker bandana
-witch's|witch hat|witches hat|witch|witchs hats|pointy hat|pointy witch hat|witch's hat|halloween hat
+witch's|witch hat|witches hat|witch|witchs hats|pointy hat|pointy witch hat|witch's hat
 santa|santa claus hat|christmas hat|santas hat|santa hats|xmas hat|father christmas hat|nisselue
 pirate|pirate hats|captain hook hat|pirates hat|jack sparrow hat|pirate captain hat
 newsboy|paperboy hat|paperboy cap|news boy cap|baker boy hat|baker boy cap|bakerboy|cabbie hat|cabbie cap|eight panel cap|apple cap|newsie cap|newsies hat|peaky blinders hat|peaky blinders cap|jay gatsby cap
@@ -236,8 +234,8 @@ deerstalker|sherlock holmes hat|sherlock hat|deer stalker|detective deerstalker|
 fascinator|fascinators|facinator|hatinator|cocktail fascinator
 ushanka|russian hat|ushanka hats|shapka|russian fur hat|soviet hat|shapka ushanka|chapka|russian winter hat|oushanka|treukh
 fez|tarboosh|fezzes|turkish hat|tarbush|fes|moroccan hat|shriner hat|chechia
-kufi|kufi cap|kofi|kofia|kufis|african cap
-kippah|kipa|kippa|kippot|yamaka|yarmulka|yamulke|yarmulkes|jewish cap|skullcap|skull cap|jewish hat|koppel|yamakah
+kufi|kufi cap|kofi|kufis|african cap
+kippah|kipa|kippa|kippot|yamaka|yarmulka|yamulke|yarmulkes|jewish cap|jewish hat|koppel|yamakah
 bearskin|bearskin hats|kings guard hat|queens guard hat|buckingham palace guard hat|royal guard hat|british guard hat|guardsman hat|palace guard hat|beefeater hat
 busby|busbies|hussar cap|hussar hat
 shako|marching band hat|shakos|band hat|drum major hat|nutcracker hat|toy soldier hat
@@ -292,7 +290,7 @@ pillbox|jackie kennedy hat|jackie o hat|pill box hat|bellhop hat|bellboy hat|pil
 juliet cap|juliette cap|juliet caps
 kerchief|head kerchief|kerchiefs|neckerchief head|head handkerchief
 babushka|babushka scarf|babushkas|grandma scarf
-headscarf|head scarf|headscarves|head scarves|hair scarf|silk headscarf|scarf|tichel scarf
+headscarf|head scarf|headscarves|head scarves|hair scarf|silk headscarf
 durag|do rag|doo rag|dew rag|du rag|durags|do-rag|doo-rag|durag cap
 wave cap|stocking wave cap|wave caps|spinning cap
 five-panel|five panel|5 panel|5 panel hat|five panel cap|5 panel cap|camp cap|camper cap|camper hat|supreme camp cap
@@ -305,7 +303,7 @@ topi|nepali topi|nepali hat|sindhi topi|sindhi cap|himachali cap|kullu cap|pahar
 gandhi cap|gandhi topi|nehru cap|nehru hat|gandhi hat|white cap india
 pakol|pakul|chitrali cap|afghan hat|afghan cap|pashtun cap|pakols|khapol|massoud hat
 karakul|jinnah cap|karakul hats|astrakhan hat|astrakhan cap|persian lamb hat|karzai hat|qaraqul hat
-taqiyah|taqiya|taqia|topi prayer cap|prayer cap|muslim cap|muslim prayer cap|tagiyah|kopiah|peci|songkok|kupiah
+taqiyah|taqiya|taqia|topi prayer cap|prayer cap|muslim cap|muslim prayer cap|tagiyah
 chullo|peruvian hat|chullos|andean hat|peruvian chullo|alpaca hat|llama hat|bolivian hat|inca hat|chulo|peruvian earflap hat
 montera|bullfighter hat|bullfighters hat|torero hat|toreador hat|monteras
 cordobes|cordobés|sombrero cordobes|sombrero cordobés|cordovan hat|zorro hat|flamenco hat|spanish hat|cordoba hat|bolero hat|andalusian hat|flat top hat spanish|spanish riding hat
@@ -350,7 +348,6 @@ chupalla|chilean hat|huaso hat|chupallas
 sombrero vueltiao|vueltiao|colombian hat|sombrero vueltiado|vueltiado|colombian sombrero|sombrero vueltao
 pava|puerto rican straw hat|jibaro hat|pava hat puerto rico
 lluchu|lluch'u|ch'ullu
-top|gibus
 jokduri|jokdu|korean bridal crown
 tantour|tantur|tantoor
 spodik|spodiks
@@ -420,6 +417,7 @@ Running cap|running hat|runners cap|jogging cap|marathon cap
 Legionnaire hat|legionnaire cap|sun flap hat|neck flap hat|flap cap|legionnaires hat|hat with neck flap|desert cap|foreign legion cap with flap
 Patrol cap|army cap|army hat|field cap|utility cap|utility cover|eight point cover|military cap|army patrol cap|bdu cap|cadet cap|castro cap|military hat|fatigue cap|ridgeway cap|soldier hat|camo hat|camo cap|camouflage hat
 Greek fisherman's cap|greek fishermans cap|fisherman cap|fishermans cap|fiddler cap|mariners cap|mariner cap|breton cap|greek sailor hat|greek fisherman hat|fiddler on the roof hat|john lennon cap|tevye hat|sailor fiddler cap|dutch boy cap|skipper fiddler cap
+Songkok|peci|kopiah|songkoks|indonesian cap|malay cap|kupiah|songkok hat|peci hat
 Mao cap|mao hat|mao zedong cap|chinese army cap|liberation cap|zhongshan cap|mao cap china
 Lenin cap|lenin hat|worker cap russian|kartuz
 Budenovka|budyonovka|red army hat|budenovka hat|bogatyrka
@@ -432,17 +430,12 @@ Halo hat|halo brim hat|bumper brim hat
 Lampshade hat|flowerpot hat|flower pot hat
 Mushroom hat|mushroom brim hat
 Pancake hat|pancake beret|saucer hat
-Slouch beanie hat
 Fruit hat|fruit turban|carmen miranda hat|tutti frutti hat|banana hat|chiquita banana hat|fruit basket hat
 Mickey ears|mouse ears|mickey mouse ears|mickey mouse hat|mickey ears hat|mouse ear hat|mouseketeer hat|minnie ears|mickey hat|mouseketeer ears|disney ears
 Cheesehead|cheese head|cheesehead hat|packers cheesehead|foam cheese hat|cheese wedge hat|green bay cheesehead|foam cheesehead
-Beer helmet|drinking helmet|beer hat|drinking hat|soda hat|can hat|beer can hat|guzzler helmet
 Uncle Sam hat|uncle sam|uncle sams hat|stars and stripes hat|patriotic top hat|fourth of july hat|4th of july hat|american flag top hat
 Balloon hat|balloon hats|balloon crown
 Turkey hat|thanksgiving turkey hat|gobbler hat
-Foam hat|foam visor|foam cowboy hat
-Sports visor|running visor
-Coonskin cap with tail
 Beekeeper hat|beekeeper veil|bee hat|beekeeping hat|beekeepers hat|bee veil|beekeeper helmet|bee keeper hat
 Mosquito net hat|bug net hat|head net|mosquito head net|bug hat|net hat|insect net hat
 Cork hat|aussie cork hat|corked hat|swagman hat|australian cork hat|hat with corks|swaggie hat
@@ -451,13 +444,11 @@ Cricket cap|cricket hat|cricketers cap|county cap|school cap|schoolboy cap|engli
 Jockey cap|jockey hat|jockey helmet|jockeys cap|jockey skull cap|racing silks cap|jockey skull
 Hunt cap|riding hat|riding cap|equestrian helmet|equestrian hat|horse riding hat|hunt hat|velvet riding hat|horse riding helmet|show jumping hat|dressage hat
 Scrum cap|rugby cap|rugby headgear|rugby hat|rugby scrum cap|rugby helmet
-Wrestling headgear|ear guards|wrestling ear guard|boxing headgear|headgear|sparring headgear
 Rally cap|rally hat|inside out cap
-Bathing bonnet
 # ---- hats with brims, crowns and feathers
 Optimo|optimo hat|optimo panama
 Planter hat|planters hat|plantation hat|planter's hat
-Outback hat leather|leather hat|leather outback hat|leather cowboy hat|oilskin hat australian|drover hat|drovers hat|leather bush hat
+Leather hat|leather outback hat|leather cowboy hat|oilskin hat australian|drover hat|drovers hat|leather bush hat|leather hats
 Gambler hat|gambler|riverboat gambler hat|gamblers hat|gambler crown hat|telescope crown hat
 Gus hat|gus crown|gus crease|lonesome dove hat
 Tom Mix hat|tom mix|ten gallon tom mix
@@ -472,7 +463,7 @@ Coachman hat|coachmans hat|coach driver hat
 Kevenhuller|kevenhuller hat|khevenhuller
 Monmouth cap|monmouth caps
 Caubeen|irish caubeen|irish beret|caubeens
-Tudor flat cap|tudor cap|tudor hat|henry viii hat|renaissance hat|renaissance flat cap|elizabethan hat|tudor bonnet flat
+Tudor cap|tudor hat|henry viii hat|renaissance hat|renaissance flat cap|elizabethan hat|tudor flat cap
 Canterbury cap|canterbury caps
 John Knox cap|john knox bonnet
 Feather bonnet|highland feather bonnet|pipers bonnet|pipers feather bonnet|scottish feather bonnet|bagpiper hat
@@ -486,17 +477,14 @@ Escoffion|escoffion headdress|horned headdress|heart shaped hennin
 Crespine|crespinette|caul|crespines|medieval hairnet|caul headdress
 Barbette|barbette and fillet|fillet|medieval barbette|chin band
 Bongrace|bongraces
-Halo crown|bridal crown|wedding crown|stefana|wedding crowns
+Wedding crown|bridal crown|stefana|wedding crowns|orthodox wedding crown
 Beguin|beguine cap|medieval baby cap
-Lappet cap|lappets|pinner cap|fontange|frelange|commode headdress
-Bergère hat straw
+Fontange|frelange|commode headdress|fontange headdress|fontanges
 Leghorn hat|leghorn|leghorn straw hat|tuscan straw hat|florentine hat
-Easter hat
-Lingerie cap|boudoir cap|breakfast cap|morning cap
+Boudoir cap|lingerie cap|breakfast cap|morning cap
 Smoking cap|lounging cap|victorian smoking cap|smoking hat
-Bandeau|bandeau headband|flapper headband
 Toque hat women|ladies toque|brimless hat|toque women
-Turban hat|turban cap|ladies turban|chemo turban|chemo cap|chemo hat
+Chemo cap|chemo hat|chemo turban|turban cap|chemo beanie
 # ---- helmets and military headwear
 Pickelhaube|spiked helmet|prussian helmet|german spiked helmet|kaiser helmet|pickelhaube helmet|pickle helmet|spike helmet|pickelhauben
 Stahlhelm|german helmet|steel helmet german|coal scuttle helmet|stahlhelme
@@ -519,7 +507,7 @@ Rogatywka|polish army cap|four cornered cap polish|rogatywka cap|konfederatka
 Maciejówka|maciejowka|polish cap|maciejowka cap
 Šajkača|sajkaca|serbian cap|shajkacha|serbian hat
 Tricornio|guardia civil hat|spanish civil guard hat
-Bersagliere hat|vaira|bersaglieri hat|feathered hat italian|moretto
+Bersagliere hat|vaira|bersaglieri hat|moretto
 Mirliton|mirliton hat|flugelmutze|flügelmütze|hussar mirliton
 Colback|colpack|kolpak hussar
 Tarleton helmet|tarleton
@@ -527,10 +515,8 @@ Raupenhelm|caterpillar helmet|bavarian helmet
 Dragoon helmet|cavalry helmet|horsehair helmet|household cavalry helmet|life guard helmet
 Lobster-tailed pot helmet|lobster pot helmet|lobster tail helmet|zischagge|roundhead helmet|harquebusier helmet|cromwell helmet
 Kulah khud|indo persian helmet|kulah khud helmet|persian helmet|khula khud
-Jingasa helmet flat
 Tank helmet|tanker helmet|soviet tank helmet|tankers helmet|padded tank helmet
 Leather football helmet|leatherhead helmet|leather helmet
-Gas hood
 # ---- church, temple, mosque and synagogue
 Camauro|papal camauro|popes winter cap|camauros
 Klobuk|klobuk hat|orthodox monk hat|orthodox klobuk
@@ -545,11 +531,7 @@ Salvation Army bonnet|hallelujah bonnet|salvation army hat
 Sikke|dervish hat|sufi hat|whirling dervish hat|mevlevi hat|dervish cap|sikke hat|kulah dervish|taj dervish
 Imama|imamah|amamah|shia turban|cleric turban|islamic turban
 Kalansuwa|qalansuwa|qalansuwah|kalansuwah
-Black Hat|zhanag|black hat tibetan|black crown|karmapa hat
-Yellow Hat|gelug hat|yellow hat tibetan|pandita hat|tsoksha
 Tokin|tokin cap|yamabushi cap
-Takuhatsugasa monk
-Mitpachat scarf
 Mitznefet|priestly turban|high priest turban|migbaat
 Polos|polos crown|polos headdress
 Nemes|pharaoh headdress|pharaohs headdress|nemes headdress|king tut headdress|egyptian headdress|pharaoh hat|pharaohs hat|nemes crown|tutankhamun headdress|egyptian pharaoh hat|sphinx headdress
@@ -561,8 +543,6 @@ Atef|atef crown|osiris crown
 Corona civica|civic crown|oak leaf crown|oak wreath
 Corona muralis|mural crown|turreted crown
 Corona radiata|radiant crown|rayed crown|solar crown|statue of liberty crown|sun crown
-Crown of thorns
-Halo
 # ---- Asia
 Nambawi|nambawi hat|pungdengi
 Ayam|ayam hat|aegeom
@@ -570,17 +550,15 @@ Jobawi|jobawi hat
 Hogeon|hogeon hat|tiger hood korean
 Gulle|gulle hat|gullae
 Manggeon|manggeon headband
-Samo|samo hat|korean official hat|samogwandae hat|iksunkwan
+Samo|samo hat|korean official hat|samogwandae hat
 Ikseongwan|ikseon gwan|joseon king hat|korean kings hat
 Jeonmo|jeonmo hat|kisaeng hat
-Jeongjagwan house hat
 Hachigane|forehead protector|ninja headband|naruto headband
 Zukin|ninja hood|okoso zukin|zukin hood|ninja mask hood
 Tsunokakushi|japanese bridal headdress|tsuno kakushi|horn hider
 Wataboshi|wata boshi|japanese bride hood|white bridal hood
 Ichimegasa|ichime gasa|heian travel hat
 Roningasa|ronin gasa|fukaamigasa|deep basket hat
-Futou hat
 Wushamao|wusha mao|black gauze cap|ming official hat|wu sha mao|ming dynasty hat|chinese official hat ming
 Qing official hat|guanmao|qing guanmao|mandarin hat|qing dynasty hat|chinese mandarin hat|jiangshi hat|chinese vampire hat|qing hat|manchu hat
 Mianguan|mian guan|emperors crown china|chinese emperor hat|chinese emperors crown|beaded crown chinese|emperor hat with beads
@@ -603,22 +581,16 @@ Buntal hat|buntal|baliuag hat|balibuntal|parabuntal
 Putong|potong|pudong headcloth
 Gaung baung|gaung paung|burmese turban|burmese hat|gaungbaung
 Khamauk|kamauk|burmese farmer hat|burmese bamboo hat
-Mokorotlo placeholder
 Rampuri cap|rampuri topi
-Mysore peta cap
-Kullu cap himachal
 Balochi cap|baloch cap|balochi topi|sindhi ajrak cap
 Lungee|lungi turban|pashtun turban|afghan turban|lungee turban
 Kolah namadi|felt cap persian|kolah namadi hat|namadi hat|persian felt hat|qashqai hat|dogushi
 Saukele|kazakh bridal hat|saukele headdress|kazakh wedding hat
 Malakhai|malahai|tymak|kazakh fur hat|tumak|malakai
 Kimeshek|kazakh kimeshek|elechek|kyrgyz elechek
-Jaapi hat assam
 # ---- Europe
-Nón lá placeholder
 Petushok|petushok hat|rooster hat|russian ski hat|cockerel hat
 Povoynik|povoinik|russian married womans cap
-Kartuz cap russian
 Qeleshe|plis|qylaf|albanian hat|albanian cap|plisi|kelesh
 Lika cap|licka kapa|lička kapa|croatian cap
 Montenegrin cap|montenegro cap|crnogorska kapa
@@ -629,38 +601,28 @@ Parta|párta|hungarian headdress|parta headdress|slovak parta
 Skotthúfa|skotthufa|icelandic tail cap|tail cap
 Student cap|studentmossa|studentmössa|ylioppilaslakki|studenterhue|swedish student cap|finnish student cap|danish student cap|studentlue|studenten mütze|studentenmütze|couleur cap
 Faluche|faluche hat|french student cap
+Calotte|calotte belge|belgian student cap
 Feluca|goliard hat|goliardo|pileo|italian student hat
-Penne|belgian student cap|calotte|calotte belge
-Txapela beret champion
 Sombrero calañés|calanes hat|sombrero calanes|calañés|sombrero de catite|catite
 Barrete|campino cap|barrete verde|portuguese cap|carapuça|carapuca
-Boina gaucha
 Zipfelmütze|zipfelmutze|german nightcap|deutscher michel cap|garden gnome hat
 Prinz Heinrich cap|prinz heinrich mütze|prince henry cap|elbsegler|helmut schmidt cap|hamburg cap
 Schiffermütze|schiffermutze|lotsenmutze|german sailor cap
 Loden hat|loden cap|jagerhut|jägerhut|hunters hat german|german hunting hat
 Gugel|gugel hood|medieval gugel|gugelhaube
-Hüttenhut
-Basque txapela
-Sami cap
-Pill hat
 # ---- Africa and the Middle East
 Mokorotlo|basotho hat|lesotho hat|basotho straw hat|molianyeoe|sotho hat|mokorotlo hat
 Isicholo|zulu hat|zulu married womans hat|isicholo hat|zulu headdress|inkehli
 Tagelmust|tuareg turban|litham|cheche|tuareg veil|tagelmoust|chech|tuareg scarf|eghewed|tuareg headdress
 Fila|aso oke hat|yoruba cap|fila cap|abeti aja|gobi cap|nigerian cap|aso oke fila|fila hat
 Kofia|swahili cap|kofia cap|zanzibar cap|kofia hat
-Ohorokova headdress|otjikaiva|herero hat|herero headdress|herero horn hat
+Otjikaiva|herero hat|herero headdress|herero horn hat
 Laket|kuba hat|kuba cap|kuba prestige hat
 Ade|yoruba crown|beaded crown|yoruba beaded crown|oba crown|ade crown
 Umqhele|zulu headband|zulu crown|umqele
 Satroka|malagasy hat|satroka hat|madagascar straw hat|penjy hat
 Bamileke hat|ashetu|prestige cap cameroon|cameroon hat|bamileke cap|ashetu hat
 Juju hat|bamileke feather headdress|tyn hat|feather hat cameroon|tyn headdress
-Zulu ibheshu placeholder
-Taqiyah crochet placeholder
-Tarboosh placeholder
-Sharbush placeholder
 # ---- the Americas and the Pacific
 Roach|porcupine roach|roach headdress|hair roach|porky roach|mohawk headdress
 Gustoweh|gustowah|iroquois headdress|haudenosaunee headdress|kastoweh|gustoweh hat
@@ -676,8 +638,71 @@ Aguadeño hat|aguadeno|sombrero aguadeno|sombrero aguadeño
 Chapéu de couro|chapeu de couro|cangaceiro hat|vaqueiro hat|sertanejo hat|lampiao hat|brazilian leather hat
 Montera cusco hat|montera peruana|peruvian montera
 Tejana|texana|tejana hat|sombrero tejano|texana hat|norteno hat|sombrero norteño
-Sombrero de paja toquilla placeholder
-Bombín cholita placeholder
-Potae|potae hat|maori hat
-Lemon squeezer hat nz placeholder
-Kiekie placeholder
+
+[drop]
+# The data lists these beside another answer for the same hat (visor, boater, flat cap, the Cordoban hat, the Fula
+# hat, the conical hat, and its own "wide-brimmed", "garden" and "golf" hats twice). Dropped, the name is read as
+# that hat (see [add]).
+sun visor
+skimmer
+cloth cap
+Cordovan hat
+Fulani hat
+bamboo hat
+wide-brim hat
+gardening hat
+golf cap
+# not a kind of hat: the French word for any hat, and a hat that is merely woven
+chapeau
+woven hat
+# "side" alone is not the side cap
+garrison|side
+
+[show]
+baseball|Baseball cap
+cowboy|Cowboy hat
+top|Top hat
+bucket|Bucket hat
+hard|Hard hat
+sun|Sun hat
+party|Party hat
+straw|Straw hat
+panama|Panama hat
+bowler|Bowler hat
+trucker|Trucker hat
+chef's|Chef's hat
+graduation|Graduation cap
+witch's|Witch's hat
+santa|Santa hat
+pirate|Pirate hat
+newsboy|Newsboy cap
+flat|Flat cap
+stetson|Stetson
+pork pie|Pork pie hat
+campaign|Campaign hat
+garrison|Garrison cap
+balmoral|Balmoral bonnet
+bush|Bush hat
+boonie|Boonie hat
+gatsby|Gatsby cap
+cavalier|Cavalier hat
+musketeer|Musketeer hat
+coonskin|Coonskin cap
+davy crockett|Davy Crockett hat
+aviator|Aviator hat
+bomber|Bomber hat
+trapper|Trapper hat
+toboggan|Toboggan (knit cap)
+cartwheel|Cartwheel hat
+pillbox|Pillbox hat
+five-panel|Five-panel cap
+fitted|Fitted cap
+conical|Conical hat
+gaucho|Gaucho hat
+slouch|Slouch hat
+pilgrim|Pilgrim hat
+jester|Jester hat
+tyrolean|Tyrolean hat
+alpine|Alpine hat
+felt hats|Felt hat
+cattleman|Cattleman hat

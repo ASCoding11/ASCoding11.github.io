@@ -104,7 +104,6 @@ yo-yo
 funnel
 garage door
 car wheel
-door
 spoon
 pedal
 hand truck
@@ -208,7 +207,7 @@ plow|snowplow|snow plow|snowplough|ploughshare
 needle|needles|sewing needle|pin|pins
 fork|forks|pitchfork|garden fork
 teeth|incisors|front teeth|fangs|incisor
-hinge|hinges|door hinge
+hinge|hinges|door hinge|doors|gate|garden gate
 car jack|screw jack|jackscrew|scissor jack|car jacks
 skateboard|rollerblades|roller blades|skates|skateboards|scooter
 wagon|trolley|handcart|hand cart|wagons|pull wagon
@@ -218,7 +217,6 @@ zip line|zip wire|flying fox
 well|bucket well|well crank|well bucket|wishing well
 fan|ceiling fan|fans|electric fan|propeller|propellor
 # ---- levers
-Door|doors|gate
 Light switch|switch|lightswitch|toggle switch|rocker switch
 Toilet handle|toilet flush handle|flush handle|toilet flusher|flush lever|toilet lever
 Chopsticks|chopstick
@@ -249,10 +247,9 @@ Ring pull|pull tab|can tab|pop tab|soda can tab
 Boom gate|boom barrier|barrier gate|parking barrier|level crossing gate
 Excavator|digger|backhoe|digger arm|excavator arm
 Drawbridge|draw bridge|bascule bridge
-Oarlock paddle boat|punt pole|barge pole
+Punt pole|barge pole|setting pole
 Claw|claws|talon|talons|fingernail|fingernails
 Beak|bird beak|bill|birds beak
-Tyre pressure foot pump|foot pump|bicycle pump|bike pump
 # ---- wheel and axle
 Car wheel|car wheels|tire|tyre|tires|tyres|car tire|bike wheel|bicycle wheel
 Shopping cart|shopping trolley|supermarket trolley|grocery cart
@@ -282,10 +279,7 @@ Tape dispenser|sellotape dispenser
 Paint roller|roller|lint roller
 Revolving door|revolving doors
 Turnstile|turnstiles
-Record player|turntable
 Pencil sharpener|sharpener|crank pencil sharpener
-Roller skates wheel|roller coaster wheels|train wheels|trolley wheels
-Rolling log|log rollers|rollers
 Tuning peg|tuning pegs|guitar tuning peg|machine head|violin peg
 Wheel brace|lug wrench|wheel wrench|tyre wrench
 # ---- pulleys
@@ -317,9 +311,8 @@ Gangplank|gangway|boarding ramp
 Ski slope|ski jump|piste|ski run
 Parking garage ramp|car park ramp|spiral ramp|helical ramp
 Helter skelter|spiral slide
-Sloping path|footpath slope|kerb ramp|curb ramp|dropped kerb|curb cut
+Curb ramp|kerb ramp|dropped kerb|curb cut|sloping path
 Cattle ramp|loading chute|stock ramp
-Wedge shoes|high heels
 # ---- wedges
 Push pin|thumbtack|thumb tack|drawing pin|pushpin|staple|staples
 Sword|swords|dagger|bayonet
@@ -339,8 +332,8 @@ Ship's bow|bow of a ship|prow|boat bow|boat hull
 Cleats|spikes|football boots studs|track spikes|crampons
 Letter opener|paper knife
 Lawn mower blade|mower blade|bulldozer blade
-Cowcatcher|train plow|pilot
-Nose|nose cone|airplane nose
+Cowcatcher|train plow|cow catcher
+Nose cone|airplane nose|rocket nose cone
 # ---- screws
 Light bulb|lightbulb|bulb|light bulb base|light bulb screw
 Nut|nuts|wing nut|hex nut
@@ -359,7 +352,6 @@ Pipe fitting|pipe thread|threaded pipe|hose connector|hose fitting
 Ice auger|post hole digger|earth auger|screw pile
 Micrometer|micrometer screw|screw gauge
 Toothpaste cap|toothpaste lid|tube cap
-Spiral parking screw|bottle neck thread|jar thread
 
 [drop]
 
