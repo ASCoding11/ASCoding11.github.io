@@ -79,5 +79,4 @@ tahr
 tiger quoll
 tinamou
 takahe
-tardigrade
 turaco

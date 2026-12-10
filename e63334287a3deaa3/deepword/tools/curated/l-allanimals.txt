@@ -11,9 +11,9 @@ inherit: animals birds sea reptiles amphibians insects farm safari australia arc
 #   1. [said] gives the list a sane start: the thirty everyday animals in the order l-animals.txt has them (the
 #      merged order would start dog, eagle, shark, snake ..., one line from each component list in turn), and after
 #      them the answers the component lists call lures.
-#   2. [lure] names the list's own eight: the same eight as "Name an animal". The component lists bring 59 lures
+#   2. [lure] names the list's own eight: the same eight as "Name an animal". The component lists bring 75 lures
 #      between them (each has its own eight), far too many for one list: an answer this file ranks under [said] is
-#      no longer a lure here, so the other 51 sit past place 30 and score 70 (never 90) wherever a prompt file does
+#      no longer a lure here, so the other 67 sit past place 30 and score 70 (never 90) wherever a prompt file does
 #      not rank them higher. A prompt file ranks the popular ones (llama under L, kiwi under K) where a class would
 #      really say them, and keeps its own [lure] section for clever picks that are not on this said list.
 #   3. [deep] lists the hand-written answers that really are deep.
@@ -110,6 +110,23 @@ sand cat
 shoebill
 secretary bird
 blue footed booby
+# The lures l-amphibians.txt and l-insects.txt bring, ranked here for the same reason.
+bullet ant
+orchid mantis
+atlas moth
+goliath beetle
+titan beetle
+water bear
+hissing cockroach
+velvet ant
+pacman frog
+glass frog
+goliath frog
+desert rain frog
+purple frog
+hellbender
+caecilian
+olm
 # Dog and cat breeds people type for a letter. The well-known ones sit here, past place 30, so that they score 70
 # and not 90 wherever a prompt file does not rank them (the ones the list was missing are under [add]).
 golden retriever
@@ -297,7 +314,6 @@ midge
 ground beetle
 click beetle
 japanese beetle
-goliath beetle
 bombardier beetle
 tiger beetle
 longhorn beetle
@@ -407,7 +423,6 @@ vily
 navi
 boop
 fosssoxa
-walking dandruff
 three spined stickleback|doctor
 yellowtail snapper|cola
 african arowana|no name
@@ -432,7 +447,6 @@ german
 chief
 stranger
 elf
-indian ornamental
 [add]
 # The names the drops above took off the wrong animal, given to the right one.
 Kelpie|australian kelpie

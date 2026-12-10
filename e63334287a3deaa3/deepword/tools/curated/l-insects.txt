@@ -1,5 +1,262 @@
 list: insects
+# Curated answers for the list "insects" (bank file l-insects.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   73 | Name an insect or bug
+# "Bug" is meant the everyday way: the list takes the spiders, ticks, centipedes, woodlice, slugs and worms people
+# call bugs, as well as the true insects. The data already has over eleven thousand names, so this file ranks what
+# people really say, adds the common words it missed, fixes a few spellings hung on the wrong insect, and takes
+# out plain words a player could type as a joke.
+# Then: node tools/curate.js check insects
+
+[said]
+# Ant, bee and butterfly first; then the house and garden bugs; then the summer-night ones and the creepy ones.
+ant
+bee
+butterfly
+--- 3
+fly
+mosquito
+ladybug
+spider
+beetle
+grasshopper
+cockroach
+--- 10
+dragonfly
+cricket
+caterpillar
+moth
+wasp
+praying mantis
+firefly
+termite
+flea
+bumblebee
+stink bug
+hornet
+centipede
+tick
+stick insect
+cicada
+louse
+earwig
+bedbug
+worm
+--- 30
+honeybee
+fire ant
+gnat
+aphid
+june bug
+locust
+katydid
+dung beetle
+scorpion
+millipede
+woodlouse
+slug
+garden snail
+yellow jacket
+housefly
+fruit fly
+horsefly
+silverfish
+mayfly
+damselfly
+monarch butterfly
+stag beetle
+rhinoceros beetle
+hercules beetle
+weevil
+maggot
+tarantula
+black widow
+daddy longlegs
+mite
+crane fly
+water strider
+carpenter ant
+carpenter bee
+mealworm
+inchworm
+glowworm
+lacewing
+leaf insect
+silkworm
+hummingbird hawk moth
+luna moth
+tsetse fly
+botfly
+army ant
+leafcutter ant
+africanized bee
+giant hornet
+wolf spider
+jumping spider
+brown recluse
+japanese beetle
+scarab
+click beetle
+tiger beetle
+bombardier beetle
+mole cricket
+cave cricket
+tarantula hawk
+mud dauber
+paper wasp
+assassin bug
+kissing bugs
+water boatman
+diving beetle
+blowfly
+bluebottle
+greenbottle
+sandfly
+black fly
+midge
+thrips
+whitefly
+mealybug
+spotted lanternfly
+emerald ash borer
+boll weevil
+swallowtail
+painted lady
+red admiral
+cabbage white
+peacock butterfly
+blue morpho
+clothes moth
+tiger moth
+hawk moth
+woolly bear
+armyworm
+hornworm
+antlion
+caddisfly
+dobsonfly
+cicada killer
+potato beetle
+potato bug
+cucumber beetle
+asian longhorned beetle
+queen bee
+worker bee
+grub
+drone bee
+no see um
+
+[lure]
+# The clever picks: the ant with the worst sting, the mantis shaped like a flower, the biggest moth, the heaviest
+# beetle, the biggest-jawed beetle of the Amazon, the water bear, the cockroach that hisses, and the furry wasp
+# called a "cow killer".
+bullet ant
+orchid mantis
+atlas moth
+goliath beetle
+titan beetle
+water bear
+hissing cockroach
+velvet ant
+
+[gem]
+# The weevil with a neck like a crane, the butterfly with see-through wings, the desert beetle that drinks fog, the
+# beetle a car can run over, Madagascar's long-tailed comet moth, the owlfly that looks like a dragonfly with
+# clubbed horns, the butterfly that folds into a dead leaf, and the giant New Zealand cricket heavier than a mouse.
+giraffe weevil
+glasswing
+fog basking beetle
+ironclad beetle
+comet moth
+owlfly
+dead leaf butterfly
+weta
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Eastern dobsonfly
+# Everyday words and nicknames the list was missing (or kept on the wrong insect).
+crane fly|dandy longlegs|leatherjacket|mosquito eater
+earthworm|worm|worms
+giant hornet|murder hornet
+africanized bee|killer bee|killer bees
+jerusalem crickets|jerusalem cricket
+dobsonfly|hellgrammite
+No-see-um|no see um|no see ums|noseeum|biting midge
+chinch bugs|chinch bug
+Lace bug
+minute pirate bugs|minute pirate bug|pirate bug
+ambush bugs|ambush bug
+Leaf miner|leafminer
+Grub|grubs|white grub
+Drone bee|drone
+Queen bee
+Worker bee
+american cockroach|palmetto bug|water bug
+bess beetles|bess beetle|patent leather beetle
+kissing bugs|kissing bug
+greenbottle|green bottle
+thrips|thrip
+botfly|bot fly|gadfly
+
+[drop]
+# The crane fly's names were hung on the mayfly: they go back to the crane fly under [add].
+mayfly|large crane flies|dandy longlegs|leatherjacket|mosquito eater
+# "water bugs" was a spelling of the water strider: it is a nickname for the big cockroach (and other bugs).
+water strider|water bugs
+# Plain words the data took as insects (an English moth or butterfly name that is also an everyday word, or
+# nothing at all) that a player would only type as a joke.
+triangle
+clay
+tissue
+fern
+phoenix
+spinach
+crackers
+marbles
+chief
+inspector
+nutmeg
+streak
+sisters
+sunbeams
+white
+flame
+spectacle
+confused
+suspected
+delicate
+the uncertain
+the infant
+the sweetheart
+the angel
+the beggar
+the olive
+the brick
+the shears
+the rustic
+the cameo
+the latin
+the skunk
+sailors
+banners
+gladiators
+dancers
+cruisers
+beauties
+pennants
+flashers
+chaser
+conformist
+panther
+horse chestnut
+chestnut
+mocha
+old lady
+elf
+streamer
+pugs
+
+[show]

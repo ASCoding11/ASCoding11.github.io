@@ -98,7 +98,6 @@ coati
 coelacanth
 colugo
 chevrotain
-caecilian
 capercaillie
 cuscus
 chuckwalla

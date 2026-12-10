@@ -41,7 +41,6 @@ oriental rat snake
 # The blind white cave salamander, the bird that rides on buffalo, the cave bird that finds its way by echo,
 # the ribbon-like "sea serpent" fish, the wild ass of Asia, the round moonfish, the small African antelope and
 # the raccoon cousin nobody had named until 2013.
-olm
 oxpecker
 oilbird
 oarfish

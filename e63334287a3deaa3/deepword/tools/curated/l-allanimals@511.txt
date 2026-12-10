@@ -97,7 +97,6 @@ coral snake
 # call ever measured.
 blue dragon
 pink fairy armadillo
-purple frog
 scarlet ibis
 golden snub nosed monkey
 lilac breasted roller
@@ -160,7 +159,6 @@ vermilion flycatcher
 amethyst python
 lemon shark
 coral snake
-chestnut
 
 [drop]
 # A person's or a place's name, not a colour.

@@ -93,6 +93,5 @@ addax
 arapaima
 anhinga
 avocet
-atlas moth
 argali
 antechinus

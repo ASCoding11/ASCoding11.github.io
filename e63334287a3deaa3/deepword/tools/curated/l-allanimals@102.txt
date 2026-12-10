@@ -51,7 +51,6 @@ ide
 # of the north, the African antelope of the floodplains, the yak-and-cow cross of the Himalayas, and the
 # smooth-billed cuckoo of the Americas.
 kea
-olm
 tui
 moa
 auk
