@@ -75,12 +75,17 @@ moorish idol
 chook
 
 [gem]
-# The bird that looks like a dead branch, the bushy-tailed rat-kangaroo, the crab-eating "raccoon" of the
-# mangroves, the sweet "cat" that is not a cat, the little owl named for its call (boobook), the mouse lemur
-# relative... no: the hoofed "mouse deer" of Asia, the blind snake-like amphibian? no. See the list below.
+# The night bird that freezes into a broken branch, the bushy-tailed rat-kangaroo, Africa's smallest wild cat
+# (the deadliest hunter of all cats), the little Australian owl named for its two-note call, the hairy
+# "moonrat" of Borneo that smells of onions, and the saw-billed duck the Americans call a merganser.
 potoo
 potoroo
 black footed cat
 boobook
 moonrat
 goosander
+
+[drop]
+# Only pass through a misspelling or baby talk (toucan, cow).
+toocan
+moo cow

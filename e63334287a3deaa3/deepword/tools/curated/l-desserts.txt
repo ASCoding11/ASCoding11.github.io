@@ -1,5 +1,292 @@
 list: desserts
+# Curated answers for the list "desserts" (bank file l-desserts.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   116 | Name a dessert
+#   137 | Name a kind of cake                                   (l-desserts@137.txt)
+#   145 | Name a dessert that starts with C                     (l-desserts@145.txt)
+#   686 | Name a dessert with two or more words in its name     (l-desserts@686.txt)
+# Then: node tools/curate.js check desserts
+# The list already has close to two thousand sweets from every country, so this file does not bulk-add. It ranks
+# what people really say, puts the common data answers (croissant, french toast, peach pie) on the said list so they
+# do not pay 90, and drops the savoury pies, pastries and brand names the data mixed in.
+
+[said]
+# Ice cream, cake and cookies first, then the bakery case, then the diner menu, then the dessert cart.
+ice cream
+cake
+cookie
+--- 3
+brownie
+cheesecake
+pie
+cupcake
+donut
+chocolate
+pudding
+--- 10
+apple pie
+cookies
+brownies
+tiramisu
+chocolate cake
+milkshake
+sundae
+banana split
+birthday cake
+ice cream sandwich
+creme brulee
+churro
+waffle
+pancake
+crepe
+mousse
+jello
+cobbler
+crumble
+popsicle
+--- 30
+# 70 from here: well-known desserts fewer people say first.
+gelato
+cannoli
+flan
+tart
+carrot cake
+red velvet cake
+pumpkin pie
+s'mores
+cotton candy
+rice krispie treats
+cake pop
+cinnamon roll
+muffin
+fudge
+eclair
+shortcake
+key lime pie
+pecan pie
+cherry pie
+lemon meringue pie
+banana pudding
+rice pudding
+bread pudding
+frozen yogurt
+sorbet
+panna cotta
+trifle
+custard
+meringue
+cream puff
+profiterole
+fruit salad
+chocolate chip cookie
+sugar cookie
+oatmeal cookie
+snickerdoodle
+gingerbread
+fruitcake
+angel food cake
+pound cake
+sponge cake
+black forest cake
+lava cake
+souffle
+ice cream cone
+ice cream cake
+funnel cake
+candy apple
+chocolate covered strawberries
+oreo
+twinkie
+marshmallow
+caramel
+toffee
+chocolate bar
+cookie dough
+mississippi mud pie
+boston cream pie
+sweet potato pie
+dirt cake
+dulce de leche
+sopapilla
+arroz con leche
+gulab jamun
+kulfi
+jalebi
+halva
+kunefe
+turkish delight
+strudel
+sticky toffee pudding
+christmas pudding
+mince pie
+banoffee pie
+lemon drizzle cake
+victoria sponge
+scone
+shortbread
+eton mess
+treacle tart
+jam roly poly
+flapjack
+millionaires shortbread
+swiss roll
+yule log
+hot cross bun
+jam doughnut
+99 flake
+arctic roll
+viennetta
+knickerbocker glory
+angel delight
+jaffa cake
+tim tam
+lamington
+fairy bread
+nanaimo bar
+butter tart
+beavertail
+blondie
+biscotti
+macaroon
+danish
+croissant
+french toast
+pretzel
+wafer
+ladyfingers
+king cake
+peach pie
+blueberry pie
+banana cream pie
+coconut cake
+monkey bread
+pineapple upside down cake
+german chocolate cake
+devils food cake
+marble cake
+vanilla cake
+strawberry cake
+sherbet
+girl scout cookies
+chips ahoy
+nutter butter
+mochi
+whoopie pie
+moon pie
+chocolate truffles
+belgian waffle
+apple fritter
+apple turnover
+fried ice cream
+fried dough
+caramel corn
+puppy chow
+milk and cookies
+dippin dots
+snow cone
+shaved ice
+parfait
+cronut
+coffee cake
+bundt cake
+chocolate fondue
+peaches and cream
+strawberries and cream
+easter egg
+wedding cake
+cheesecake bites
+brownie bites
+crepes suzette
+
+[lure]
+# The "fancy" desserts people pick to stand out.
+baked alaska
+baklava
+tres leches
+pavlova
+affogato
+bananas foster
+macaron
+churros with chocolate
+
+[gem]
+# Real desserts a few players will know: Brittany's buttery layered pastry, the Austrian torn-up pancake,
+# Brazil's chocolate truffle, Sweden's cream bun for Lent, the Scottish raspberry and oat cream, Russia's honey
+# layer cake, Hungary's caramel-topped layer cake, and Vienna's chocolate cake with apricot jam.
+kouign amann
+kaiserschmarrn
+brigadeiro
+semla
+cranachan
+medovik
+dobos torte
+sachertorte
 
 [add]
-# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
-Kogel mogel
+# A few common sweets the list was missing.
+Lollipop|lolly|lollipops
+Gummy bears|gummies|gummy bear|gummy worms
+Candy
+Baumkuchen|tree cake
+Rock cake|rock cakes|rock bun
+Chiffon cake
+Dalgona|dalgona candy|honeycomb toffee|honeycomb
+# Spellings people type
+german chocolate cake|german chocolate
+donut|donnut
+
+[drop]
+# Savoury dishes the data put on a dessert list: meat and fish pies, pasties, savoury pastries and soups.
+samosa
+congee
+cracker
+pasty
+meat pie
+paste
+dog biscuit
+pastel
+borek
+cold soup
+khachapuri
+chicken pot pie
+youtiao
+pizza pie
+sausage roll
+cholera
+shepherds pie
+pizza pat
+chicken pie
+savory spinach pie
+fish pie
+banitsa
+samsa
+gougere
+pork pie
+pirog
+curry puff
+potato babka
+chicken and mushroom pie
+sausage bread
+onion cake
+meat and potato pie
+corned beef pie
+natchitoches meat pie
+curry pie
+bacon cake
+# Not desserts: a category, a brand of butter, and names that are not a sweet at all.
+frozen dessert
+president
+moonlight
+dream
+metro
+domino
+et
+carolina
+lattice
+churchill
+cream filled
+# The same dessert twice: the other name is a spelling now.
+german chocolate
+# Wrong spellings the data gave the plain pie: a savoury pie and a casserole are not desserts.
+pie|savoury pie
+pie|casserole
