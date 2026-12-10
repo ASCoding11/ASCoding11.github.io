@@ -61,7 +61,8 @@
  * social.js moves the Online panel back under the Party panel once, so a MutationObserver puts any block that
  * lands out of place back in order before the page is drawn again.
  *
- * The row of game types (.gs-nav on the Back Room page, .gnav on the phone page) isn't a block of its own: it
+ * The game types (.gs-nav on the Back Room page, .gnav on the phone page) aren't a block of their own. On the Back Room
+ * page they're tabs that show one games section at a time (tabs(), below). The row of game types isn't a block: it
  * belongs to the games. In a different order it goes right above the first games block that comes after the
  * Online panel, so it's never above Online (or Party) while there are games below them; if every games block is
  * above Online (or the page has no Online panel), it goes right above the first games block. In the default
@@ -1000,6 +1001,73 @@
     removeEventListener('pointercancel', cancelDrag, true);
   }
 
+
+  // ---------------- The game types as tabs (Back Room page and the home page's copy) ----------------
+  // The row of game types (.gs-nav) is a tab bar: one games section shows at a time, the others get .is-off (games.css
+  // hides them). A bubble (.gs-bub) slides to the picked tab. The pick is kept for the visit (sessionStorage br:tab)
+  // and is the first section by default. While the game search has text in it, games.css shows every section, so
+  // results from all of them show. Each tab's count is the number of games and puzzles in its section.
+  // Arrow keys, Home and End move between tabs. A tab's data-go is its section's <h2> id.
+  var TAB_KEY = 'br:tab';
+  function tabs() {
+    var nav = games.querySelector('.gs-nav'); if (!nav || nav.__tabs) return; nav.__tabs = 1;
+    var btns = Array.prototype.slice.call(nav.querySelectorAll('[data-go]'));
+    if (!btns.length) return;
+    var bub = nav.querySelector('.gs-bub');
+    if (!bub) { bub = el('span', 'gs-bub'); bub.setAttribute('aria-hidden', 'true'); nav.insertBefore(bub, nav.firstChild); }
+    function secOf(b) { var h = byId(b.getAttribute('data-go')); return h && h.closest('section.gs'); }
+    function count() {
+      btns.forEach(function (b) {
+        var s = secOf(b), sm = b.querySelector('small'); if (!s || !sm) return;
+        var n = s.querySelectorAll('article.gc, article.pz').length; if (sm.textContent !== String(n)) sm.textContent = String(n);
+        sm.setAttribute('data-noi18n', '');
+      });
+    }
+    function slide() {
+      var b = nav.querySelector('[aria-selected="true"]'); if (!b || !b.offsetWidth) return;
+      nav.style.setProperty('--bx', b.offsetLeft + 'px'); nav.style.setProperty('--by', b.offsetTop + 'px');
+      nav.style.setProperty('--bw', b.offsetWidth + 'px'); nav.style.setProperty('--bh', b.offsetHeight + 'px');
+    }
+    function pick(b, focus, keep) {
+      btns.forEach(function (x) {
+        var on = x === b, s = secOf(x);
+        x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        if (s) s.classList.toggle('is-off', !on);
+      });
+      var g = /(?:^|\s)gs-([a-z0-9-]+)/.exec(b.className.replace(/\bgs-nb\b/, ''));
+      nav.setAttribute('data-on', g ? g[1] : '');
+      slide();
+      if (!keep) try { sessionStorage.setItem(TAB_KEY, b.getAttribute('data-go')); } catch (e) {}
+      if (focus) b.focus();
+    }
+    var saved = null; try { saved = sessionStorage.getItem(TAB_KEY); } catch (e) {}
+    var first = btns.filter(function (b) { return b.getAttribute('data-go') === saved; })[0] || btns[0];
+    pick(first, false, true);
+    count();
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-go]'); if (!b || !nav.contains(b)) return;
+      e.preventDefault();
+      var wasOff = b.getAttribute('aria-selected') !== 'true';
+      pick(b, false);
+      // On a small screen the tab bar can be scrolled out of view after a long section: bring the new section's top in.
+      var r = nav.getBoundingClientRect();
+      if (wasOff && r.top < 0) { var still = false; try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {} nav.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
+    });
+    nav.addEventListener('keydown', function (e) {
+      var i = btns.indexOf(document.activeElement); if (i < 0) return;
+      var j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % btns.length : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + btns.length) % btns.length : e.key === 'Home' ? 0 : e.key === 'End' ? btns.length - 1 : -1;
+      if (j < 0) return; e.preventDefault(); pick(btns[j], true);
+    });
+    addEventListener('resize', slide);
+    if (window.ResizeObserver) new ResizeObserver(slide).observe(nav);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(slide);
+    // the bubble only animates once it is in place, so it doesn't fly in from the left on load
+    requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.add('ready'); }); });
+    // cards can be added later (a new game in a copy of the page): keep the counts right
+    var cr = 0; if (window.MutationObserver) new MutationObserver(function () { if (!cr) cr = requestAnimationFrame(function () { cr = 0; count(); }); }).observe(games, { childList: true, subtree: true });
+    window.BackRoomTabs = { pick: function (id) { var b = btns.filter(function (x) { return x.getAttribute('data-go') === id || x.getAttribute('data-go') === 'gs-' + id; })[0]; if (b) pick(b); return !!b; } };
+  }
+
   // ---------------- Start ----------------
   function init() {
     games = doc.querySelector('section.br-games');
@@ -1036,17 +1104,7 @@
       });
       DEFAULT = ['party', 'online'].concat(rows.map(function (r) { return r.id; }), ['leaderboards']);
     }
-    // The row of game types at the top of the games (.gs-nav): a click scrolls to that section. Done here rather than
-    // with the links' own #anchors, because on the home page a # in the address would be read as a room code on reload.
-    doc.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var a = e.target.closest && e.target.closest('.gs-nav [data-go]'); if (!a) return;
-      var t = byId(a.getAttribute('data-go')); if (!t) return;
-      e.preventDefault();
-      var sec = t.closest('section') || t, still = false;
-      try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
-      sec.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-    });
+    if (games) tabs();
     addButton();
     sync();
     observe();
