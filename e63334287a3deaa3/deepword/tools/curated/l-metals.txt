@@ -194,7 +194,7 @@ gold|24k gold|24 karat gold|18k gold|14k gold|pure gold|fine gold
 silver|fine silver|pure silver|999 silver
 steel|steel alloy|stainless steal
 bronze|tin bronze|bronz
-brass|yellow brass|bras
+brass|yellow brass
 pewter|fine pewter|lead free pewter|pewtar
 cast iron|cast iron alloy
 sterling silver|sterling|925 silver|stirling silver|925 sterling silver
@@ -243,7 +243,6 @@ titanium alloys|titanium alloy
 zirconium alloys|zirconium alloy
 shape memory alloy|memory wire
 ferrocerium|ferro rod|fire steel|lighter flint|auermetall
-roses metal|roses alloy
 # ---- the metals of the periodic table that the list was missing
 Praseodymium|praseodynium|praesodymium|praseodimium|praseodymum|praseodymiam|prasodymium|praseodium
 Promethium|promethum|promethiam|promithium|prometheum|prometium
