@@ -310,7 +310,7 @@ pinocchio|pinnochio|pinochio|pinoccio
 lilo and stitch|lilo and stich|lilo stitch
 big hero 6|bh6
 wreck-it ralph|wreck it ralf
-finding dory|dory|finding nemo 2
+finding dory|dory
 inside out 2|inside out two
 frozen 2|frozen two
 the nightmare before christmas|tim burtons the nightmare before christmas|a nightmare before christmas|nightmare before xmas
@@ -375,7 +375,6 @@ ice age dawn of the dinosaurs|dawn of the dinosaurs|ice age three|ice age dawn o
 horton hears a who|horton|horton hears a hoo|dr seuss horton hears a who
 ferdinand|ferdinand the bull
 the mitchells vs the machines|mitchells vs machines|mitchells versus the machines|the mitchells|connected|mitchells and the machines
-the angry birds movie|angry birds movie
 the smurfs|smurfs movie|the smurfs movie
 castle in the sky|tenku no shiro rapyuta|laputa castle in the sky
 the boy and the heron|how do you live
@@ -386,10 +385,9 @@ fantastic mr fox|fantastic mister fox
 the curse of the were-rabbit|wallace and gromit the curse of the were rabbit|were rabbit|wallace and gromit curse of the were rabbit
 an american tail|american tale|an american tale
 paw patrol the movie|paw patrol
-the garfield movie|garfield movie
 flow|straume
 gnomeo and juliet|gnomeo
-monsters university|monsters u|monster university|monsters inc 2
+monsters university|monsters u|monster university
 the super mario galaxy movie|mario galaxy movie|super mario galaxy|mario galaxy|super mario bros movie 2|mario movie 2|super mario bros 2|super mario galaxy the movie
 wish|disney wish|disneys wish
 trolls band together|trolls 3|trolls three
@@ -451,7 +449,7 @@ Hexed|disney hexed
 Mufasa: The Lion King|mufasa|mufasa the lion king|mufasa lion king
 # ---- Disney sequels, spin-offs and television-studio films
 The Lion King II: Simba's Pride|lion king 2|the lion king 2|simbas pride|lion king 2 simbas pride|the lion king 2 simbas pride|lion king ii
-The Lion King 1½|lion king 1 1 2|the lion king 1 1/2|lion king one and a half|lion king 3|lion king 1 and a half|lion king 1.5|the lion king 3 hakuna matata
+The Lion King 1 1/2|lion king one and a half|lion king 3|lion king 1 and a half|the lion king 3 hakuna matata|lion king 3 hakuna matata
 The Return of Jafar|return of jafar|aladdin 2|aladdin the return of jafar|aladdin 2 the return of jafar
 Aladdin and the King of Thieves|aladdin 3|king of thieves|aladdin and the king of theives
 Cinderella II: Dreams Come True|cinderella 2|cinderella ii|cinderella 2 dreams come true
@@ -506,7 +504,7 @@ Valiant
 Mars Needs Moms|mars needs mums
 A Christmas Carol|disneys a christmas carol|christmas carol
 The Brave Little Toaster|brave little toaster
-The Brave Little Toaster to the Rescue|brave little toaster to the rescue|the brave little toaster 2
+The Brave Little Toaster to the Rescue|brave little toaster to the rescue
 The Brave Little Toaster Goes to Mars|brave little toaster goes to mars
 Who Framed Roger Rabbit|roger rabbit|who framed roger rabbit?
 Diary of a Wimpy Kid|wimpy kid|diary of a wimpy kid animated
@@ -514,7 +512,7 @@ Diary of a Wimpy Kid: Rodrick Rules|rodrick rules|diary of a wimpy kid 2|wimpy k
 Diary of a Wimpy Kid Christmas: Cabin Fever|cabin fever|diary of a wimpy kid cabin fever|wimpy kid cabin fever
 Diary of a Wimpy Kid: The Last Straw|the last straw|wimpy kid the last straw|diary of a wimpy kid 3
 Diary of a Wimpy Kid: The Getaway|the getaway|wimpy kid the getaway
-The Ice Age Adventures of Buck Wild|ice age adventures of buck wild|buck wild|ice age buck wild|ice age 6
+The Ice Age Adventures of Buck Wild|ice age adventures of buck wild|buck wild|ice age buck wild
 Chip 'n Dale: Rescue Rangers|chip n dale rescue rangers|chip and dale rescue rangers|chip and dale|rescue rangers
 # ---- Pixar (every feature is on the list) and Pixar-adjacent
 # ---- DreamWorks Animation
@@ -539,7 +537,7 @@ Surf's Up 2: WaveMania|surfs up 2|surfs up 2 wavemania|wavemania
 Cloudy with a Chance of Meatballs 2|cloudy 2|cloudy with a chance of meatballs two|cloudy with meatballs 2
 Hotel Transylvania 3: Summer Vacation|hotel transylvania 3|hotel transylvania 3 summer vacation|summer vacation|hotel transylvania three|hotel transylvania 3 a monster vacation
 Hotel Transylvania: Transformania|hotel transylvania 4|transformania|hotel transylvania transformania|hotel transylvania four
-Smurfs: The Lost Village|smurfs the lost village|the lost village|smurfs lost village|smurfs 3
+Smurfs: The Lost Village|smurfs the lost village|the lost village|smurfs lost village
 The Star
 The Angry Birds Movie 2|angry birds 2|angry birds movie 2|the angry birds 2
 Goat|g.o.a.t.|goat movie
@@ -614,7 +612,7 @@ Blue's Big Musical Movie|blues big musical movie|blues clues movie
 # ---- Laika and Aardman
 Wildwood
 Chicken Run: Dawn of the Nugget|chicken run 2|dawn of the nugget|chicken run dawn of the nugget|chicken run two
-Wallace & Gromit: Vengeance Most Fowl|vengeance most fowl|wallace and gromit vengeance most fowl|wallace and gromit 2
+Wallace & Gromit: Vengeance Most Fowl|vengeance most fowl|wallace and gromit vengeance most fowl
 Shaun the Sheep Movie|shaun the sheep the movie
 A Shaun the Sheep Movie: Farmageddon|farmageddon|shaun the sheep farmageddon|shaun the sheep movie farmageddon|shaun the sheep 2|shaun the sheep movie 2
 Shaun the Sheep: The Beast of Mossy Bottom|the beast of mossy bottom|beast of mossy bottom|shaun the sheep the beast of mossy bottom|shaun the sheep 3
@@ -641,7 +639,7 @@ The Chipmunk Adventure|chipmunk adventure
 Guillermo del Toro's Pinocchio|guillermo del toros pinocchio|del toros pinocchio|del toro pinocchio|guillermo del toro pinocchio
 Wendell & Wild|wendell and wild
 My Father's Dragon|my fathers dragon
-Apollo 10½: A Space Age Childhood|apollo 10 1 2|apollo 10 1/2|apollo 10 and a half|apollo 10.5
+Apollo 10 1/2: A Space Age Childhood|apollo 10 1/2|apollo 10 and a half
 The Magician's Elephant|magicians elephant
 Thelma the Unicorn
 Ultraman: Rising|ultraman rising

@@ -1,22 +1,124 @@
 prompt: 538 | Name an animated movie with a number in its title
-# List "animatedfilms", filter [0-9]. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "animatedfilms", filter [0-9]: any spelling with a digit, so every numbered sequel counts under its number
+# ("croods 2", "lion king 2"). Titles that spell their number out are let in below.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the big sequels.
+toy story 2
+shrek 2
+frozen 2
+--- 3
+inside out 2
+toy story 3
+moana 2
+zootopia 2
+despicable me 2
+kung fu panda 2
+cars 2
+--- 10
+toy story 4
+toy story 5
+big hero 6
+incredibles 2
+despicable me 3
+despicable me 4
+kung fu panda 3
+kung fu panda 4
+cars 3
+how to train your dragon 2
+madagascar 2
+madagascar 3
+sing 2
+the bad guys 2
+shrek 3
+shrek 4
+ice age 2
+ice age 3
+hotel transylvania 2
+minions 2
+--- 30
+rio 2
+the lego movie 2
+hotel transylvania 3
+hotel transylvania 4
+ice age 4
+ice age 5
+trolls 2
+trolls 3
+minions 3
+puss in boots 2
+spider verse 2
+super mario bros movie 2
+the secret life of pets 2
+cloudy with a chance of meatballs 2
+the angry birds movie 2
+how to train your dragon 3
+boss baby 2
+croods 2
+wreck it ralph 2
+lion king 2
+space jam 2
+happy feet 2
+chicken run 2
+ne zha 2
+paw patrol 2
+paw patrol 3
+planes 2
+open season 2
+spongebob movie 2
+spongebob movie 3
+mulan 2
+cinderella 2
+aladdin 2
+the jungle book 2
+peter pan 2
+bambi 2
+tarzan 2
+lilo and stitch 2 stitch has a glitch
+diary of a wimpy kid 2
+the addams family 2
+the nut job 2
+rugrats 2
+land before time 2
+transformers 1
+megamind 2
+3 musketeers
+kubo and the two strings
+pokemon the first movie
+one piece film red
 
 [lure]
+# The classic with a number that people are pleased to think of (101 Dalmatians is ranked by the list).
+snow white and the 7 dwarfs
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# A rag doll called 9, Disney's concert sequel, Timon and Pumbaa's half-film, Shinkai's cherry blossoms, a planet of
+# little green suburbanites, the second Pokemon film, a moon-landing childhood and a train to the stars.
+9
+fantasia 2000
+lion king 1 1/2
+5 centimeters per second
+planet 51
+pokemon 2000
+apollo 10 1/2
+galaxy express 999
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# The number is spelled out in the title: One Piece, Two Strings, Two Heroes, Three Musketeers, Seven Seas, Zero.
+one piece film red
+one piece stampede
+one piece film z
+one piece film gold
+one piece film strong world
+kubo and the two strings
+my hero academia two heroes
+barbie and the three musketeers
+sinbad
+no game no life zero
+# "First" is a counting word too: lenient, and a nice find.
+pokemon the first movie
+the first slam dunk
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

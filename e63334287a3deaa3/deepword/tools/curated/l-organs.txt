@@ -1,0 +1,210 @@
+list: organs
+# Curated answers for the list "organs" (bank file l-organs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   261 | Name an organ in the human body
+# What counts: the organs a biology book names, system by system (digestive, breathing, blood, urinary,
+# reproductive, hormone glands, lymph, nerves and senses, skin, the frame), plus the named parts of the gut, brain,
+# eye and ear that the hand-written list already takes (duodenum, cerebellum, cornea). Fluids and tissues (blood,
+# fat, cartilage) and limbs (arm, leg) are not organs and stay out.
+# Then: node tools/curate.js check organs
+
+[said]
+# Most said first: the ones a child can point to, then the school diagram of the torso.
+heart
+brain
+lungs
+--- 3
+liver
+stomach
+kidneys
+intestines
+skin
+bladder
+pancreas
+--- 10
+colon
+esophagus
+uterus
+thyroid
+ears
+nose
+trachea
+ovaries
+tonsils
+diaphragm
+spinal cord
+larynx
+muscles
+prostate
+bones
+mouth
+teeth
+veins
+arteries
+rectum
+--- 30
+# Past here an answer scores 70: real and well known, but few say them first.
+blood vessels
+hair
+nails
+lymph nodes
+testes
+pituitary gland
+adrenal glands
+pharynx
+nerves
+bronchi
+urethra
+salivary glands
+cerebellum
+retina
+cornea
+aorta
+anus
+fallopian tubes
+vocal cords
+taste buds
+capillaries
+sweat glands
+eardrum
+cervix
+
+[lure]
+# The "bet nobody says this one" organs that lots of people say.
+spleen
+appendix
+gallbladder
+tongue
+eyes
+
+[gem]
+# The mesentery, the fan of tissue holding the gut in place, was only reclassified as an organ in 2016. The
+# placenta is an organ a body grows and then gives up. The thymus trains the immune system and shrinks with age.
+mesentery
+thymus
+pineal gland
+placenta
+parathyroid glands
+epiglottis
+adenoids
+bone marrow
+
+[deep]
+
+[add]
+# ---- more spellings for organs the list already has
+heart|the heart|hart|cardiac organ
+brain|brains|the brain|brian
+lungs|left lung|right lung|lunges
+liver|livver|the liver
+stomach|tummy|belly|stomache|stomack|stumach
+kidneys|kidnies|kidny|left kidney|right kidney|kindey
+skin|epidermis|dermis|the skin|integument
+intestines|intestine|bowels|guts|small intestines|large intestines|small bowel|large bowel|intestins|intestings|small and large intestine
+bladder|urinary bladder|blader|bladdar
+pancreas|pancreus|pancrius|pancreis
+spleen|splean
+gallbladder|gall blader|gallblader|galbladder|gall
+appendix|vermiform appendix|appendex|apendex|appendicks
+eyes|eyeball|eyeballs|the eyes
+tongue|tounge|tung|toungue
+thyroid|thyroyd|thyriod
+esophagus|esophogas|esophagas|oesophagous|esofagus|aesophagus
+colon|sigmoid colon|ascending colon|descending colon|transverse colon|colan
+uterus|uteris|uterous
+tonsils|tonsil|tonsells|tonsels
+trachea|trakea|tracea
+larynx|larinx|laranx
+diaphragm|diaphragm muscle|diaphgram|diaphragme
+spinal cord|spinal chord|spine cord|spinal column cord
+nose|nostrils|nasal cavity
+ears|ear|inner ear|outer ear|middle ear
+ovaries|ovary|overies|ovarys
+prostate|prostate gland|prostrate
+adrenal glands|adrenal gland|adrenals|suprarenal glands|adrenal|adrenaline gland
+pituitary gland|pituatary gland|pituitary glands|master gland|pitutary
+pineal gland|pineal|pineal body|pinial gland
+thymus|thymus gland|thimus
+pharynx|throat|pharinx
+bone marrow|marrow|red marrow
+lymph nodes|lymph node|lymph glands|lymph gland|lymphnodes
+rectum|rectom
+duodenum|duodinum|duodenem
+cerebellum|cerebelum|cerabellum
+hypothalamus|hypothalmus|hypothalimus
+cornea|cornia
+retina|retena
+placenta|afterbirth|plasenta
+salivary glands|salivary gland|saliva glands|parotid gland|parotid glands|spit glands|submandibular gland|sublingual gland
+muscles|muscle|skeletal muscle|skeletal muscles
+blood vessels|blood vessel|vessels
+arteries|artery|carotid artery|coronary artery|pulmonary artery|coronary arteries
+veins|vein|vena cava|jugular vein|pulmonary vein|jugular
+teeth|tooth|wisdom teeth|molars|molar
+hair|hairs|hair follicles|hair follicle
+nails|fingernails|toenails|fingernail|toenail|nail
+mouth|oral cavity|mouthe
+# ---- the frame
+Bones|bone|skeleton|the skeleton|skull
+# ---- the gut
+Jejunum
+Ileum
+Cecum|caecum
+Anus
+Bile duct|bile ducts|common bile duct
+Mesentery|mesentary
+# ---- breathing
+Bronchi|bronchus|bronchial tubes|bronchial tube|bronchioles|bronchiole
+Alveoli|alveolus|air sacs|air sac
+Epiglottis|epiglotis
+Vocal cords|vocal chords|vocal folds|vocal cord
+Uvula
+# ---- blood
+Aorta|aeorta
+Capillaries|capillary
+# ---- urinary
+Ureters|ureter
+Urethra|uretha
+# ---- reproductive, in textbook words
+Testes|testicles|testis|testicle
+Fallopian tubes|fallopian tube|oviduct|oviducts|uterine tubes
+Cervix
+Vagina
+Penis
+Vas deferens|sperm duct
+Epididymis
+Seminal vesicles|seminal vesicle
+Mammary glands|mammary gland|breasts|breast
+# ---- hormone glands and lymph
+Parathyroid glands|parathyroid|parathyroid gland|parathyroids
+Adenoids|adenoid
+Lymphatic vessels|lymph vessels|lymph vessel|lymphatics
+# ---- nerves and the brain
+Nerves|nerve|peripheral nerves
+Cerebrum|cerebral cortex|cerebral hemispheres|cortex
+Brainstem|brain stem
+Medulla|medulla oblongata
+Thalamus
+Hippocampus
+Amygdala|amygdalae
+Optic nerve|optic nerves
+Olfactory bulb|olfactory bulbs
+# ---- eye, ear and tongue
+Iris
+Lens|eye lens|lens of the eye
+Eardrum|ear drum|tympanic membrane|tympanum
+Cochlea|cochlia
+Semicircular canals|semicircular canal|vestibular system|balance organ
+Organ of Corti|corti
+Taste buds|taste bud|tastebuds|tastebud
+Tear glands|tear gland|lacrimal gland|lacrimal glands|tear ducts|tear duct
+# ---- skin
+Sweat glands|sweat gland
+Sebaceous glands|sebaceous gland|oil glands|oil gland
+# ---- argued over
+# Fluid-filled spaces in the body's connective tissue, put forward as an organ in 2018.
+Interstitium
+
+[drop]
+
+[show]

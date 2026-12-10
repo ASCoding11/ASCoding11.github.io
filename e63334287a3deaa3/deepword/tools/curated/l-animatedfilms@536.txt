@@ -1,22 +1,117 @@
 prompt: 536 | Name an animated movie that starts with S
-# List "animatedfilms", filter ^s. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "animatedfilms", filter ^s (a leading "The" does not count). The filter also lets a film through on a
+# subtitle or nickname that starts with S, so the ones whose real title starts with another letter are dropped below.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the ogre, the bathhouse and the plumbers.
+shrek
+spirited away
+the super mario bros movie
+--- 3
+spider-man into the spider-verse
+sing
+snow white
+soul
+shrek 2
+the spongebob squarepants movie
+the secret life of pets
+--- 10
+sleeping beauty
+the simpsons movie
+space jam
+the super mario galaxy movie
+spider-man across the spider-verse
+sing 2
+shark tale
+shrek the third
+shrek forever after
+smallfoot
+storks
+the smurfs
+spirit
+surfs up
+scoob
+strange world
+the sea beast
+spies in disguise
+suzume
+the secret life of pets 2
+--- 30
+space jam a new legacy
+shaun the sheep movie
+south park
+the snowman
+the secret world of arrietty
+sherlock gnomes
+smurfs the lost village
+spirit untamed
+the spongebob movie sponge out of water
+the spongebob movie sponge on the run
+the spongebob movie search for squarepants
+saving bikini bottom
+star wars the clone wars
+scooby doo on zombie island
+spellbound
+swapped
+the star
+stitch the movie
+santa claus is comin to town
+secret of the wings
+steven universe the movie
+stick man
+scrooge a christmas carol
+surfs up 2
 
 [lure]
+# Two older S titles that feel like a clever pick.
+the swan princess
+sinbad
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Don Bluth's rats, two Irish folk tales, a summer of online chaos, a steam-powered Victorian adventure, Disney's
+# South American tour, Snoopy leaving home and a fairy musical from Lucasfilm.
+the secret of nimh
+song of the sea
+the secret of kells
+summer wars
+steamboy
+saludos amigos
+snoopy come home
+strange magic
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Through the filter only on a subtitle, nickname or foreign title: the film's own title starts with another letter.
+# Lilo & Stitch, Flow, The Peanuts Movie, The Adventures of Tintin
+lilo and stitch
+flow
+the peanuts movie
+the adventures of tintin
+# The Lion King II, Lady and the Tramp II, Lilo & Stitch 2, Pooh's Grand Adventure, Winnie the Pooh: Springtime with Roo
+simbas pride
+scamps adventure
+stitch has a glitch
+poohs grand adventure
+springtime with roo
+# Recess, Kim Possible, Hotel Transylvania 3, DC League of Super-Pets, Final Fantasy
+recess schools out
+kim possible so the drama
+hotel transylvania 3
+dc league of super pets
+final fantasy the spirits within
+# Pokemon 3, One Piece, The First Slam Dunk, the Slime film, Black Clover, Asterix
+pokemon 3
+one piece film strong world
+the first slam dunk
+that time i got reincarnated as a slime the movie
+black clover sword of the wizard king
+asterix the secret of the magic potion
+# Dia de Muertos, Ben 10, Rocko's Modern Life, Winx Club, Happily Ever After
+dia de muertos
+ben 10 secret of the omnitrix
+rockos modern life static cling
+winx club the secret of the lost kingdom
+happily ever after

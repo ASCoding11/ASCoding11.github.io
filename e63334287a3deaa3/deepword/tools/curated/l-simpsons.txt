@@ -1,0 +1,416 @@
+list: simpsons
+# Curated answers for the list "simpsons" (bank file l-simpsons.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   569 | Name a character from The Simpsons
+# The data doubled many townspeople (Patty and Patty Bouvier, Cletus and Cletus Spuckler ...): the second copy is
+# dropped and its name kept as a spelling. Guest stars who only played themselves, a religious figure and Bart's
+# prank-call names are dropped too. Added: the pets, the mob, Krusty's and Itchy & Scratchy's people, one-episode
+# favourites and the school's newer faces.
+# Then: node tools/curate.js check simpsons
+
+[said]
+# Most said first: the family, then the neighbour, the boss and the clown.
+homer simpson
+bart simpson
+marge simpson
+--- 3
+lisa simpson
+maggie simpson
+mr burns
+ned flanders
+krusty the clown
+milhouse
+moe
+--- 10
+smithers
+sideshow bob
+chief wiggum
+ralph wiggum
+nelson
+principal skinner
+apu
+grandpa simpson
+barney
+lenny
+carl
+itchy
+scratchy
+santas little helper
+comic book guy
+groundskeeper willie
+edna krabappel
+patty
+selma
+otto
+--- 30
+# Past here an answer scores 70: Springfield regulars a viewer knows, but few say first.
+snowball
+sideshow mel
+professor frink
+dr hibbert
+dr nick
+reverend lovejoy
+maude flanders
+rod flanders
+todd flanders
+martin prince
+jimbo jones
+kearney
+dolph
+sherri and terri
+superintendent chalmers
+mayor quimby
+kent brockman
+troy mcclure
+fat tony
+snake
+cletus
+duffman
+bumblebee man
+kang
+kodos
+lunchlady doris
+miss hoover
+rainier wolfcastle
+sea captain
+crazy cat lady
+mona simpson
+kirk van houten
+luann van houten
+agnes skinner
+uter
+helen lovejoy
+mr teeny
+radioactive man
+poochie
+lou
+eddie
+manjula
+brandine
+jasper
+squeaky voiced teen
+blue-haired lawyer
+rich texan
+database
+herb powell
+jebediah springfield
+artie ziff
+judge snyder
+wendell
+janey
+lewis
+jacqueline bouvier
+cookie kwan
+lindsey naegle
+old jewish man
+cecil terwilliger
+drederick tatum
+lurleen lumpkin
+legs
+louie
+yes guy
+luigi
+rabbi krustofsky
+arnie pye
+ling
+
+[lure]
+# The cult favourites everybody thinks nobody else will say.
+hans moleman
+frank grimes
+hank scorpio
+disco stu
+gil
+plopper
+bleeding gums murphy
+lionel hutz
+
+[gem]
+# One-episode legends and pets: the monorail salesman, Lisa's substitute teacher, Homer's exact double thrown out
+# of Moe's, the three-eyed fish, Bart's elephant, Homer's pet lobster, the singing nanny and the Prohibition agent.
+lyle lanley
+mr bergstrom
+guy incognito
+blinky
+stampy
+pinchy
+shary bobbins
+rex banner
+
+[deep]
+
+[add]
+# ---- spellings and short names for the regulars
+homer simpson|homer simson|homer thompson|mr plow|mr x|homer the dad|pie man|homr
+bart simpson|bart simson|bartholomew simpson|bartholomew|bart the son
+marge simpson|marg|marge simson|marjorie simpson|marjorie
+lisa simpson|lisa simson|lisa the sister
+maggie simpson|maggie simson|baby maggie|the baby
+ned flanders|ned flander|neddy|stupid flanders|flanders the neighbor
+mr burns|mr burn|mister burns|monty|montgomery|c montgomery burns the boss|mr snrub|snrub
+krusty the clown|krusty the clown show|crusty the clown|krusty clown|crusty
+milhouse|millhouse|milhous|mill house|milhouse vanhouten|millhouse van houten
+smithers|smither|waylon
+moe|moe the bartender|mo|moe sizlak|moe syzlak|moe szyslack
+chief wiggum|chief wiggam|wiggam|clancy|chief wigum|officer wiggum
+ralph wiggum|ralph wiggam|ralphie|ralph wigum
+principal skinner|seymour|skiner|principle skinner
+nelson|nelson munz|nelson the bully|nelson muntz the bully
+sideshow bob|side show bob|sideshow bob terwilliger|bob
+barney|barney gumbel|barney gumbell|barney the drunk|plow king
+apu|apu nahasapeemapetilon|apu nahasapeemapetilan|apu from the kwik e mart|appu
+grandpa simpson|abe|grampa abe|grandpa abe|abe simpson the grandpa|gramps
+lenny|lenny leonard|lenny and carl|lenford leonard
+carl|carl carlsen|carlton carlson
+itchy|itchy and scratchy|itchy the mouse|itchy and scratchy show
+scratchy|scratchy the cat
+santas little helper|santas helper|santa little helper|santos l halper|the dog|the simpsons dog
+edna krabappel|edna|krabappel|mrs krabapple|krabapple|edna krabapple|mrs crabapple
+groundskeeper willie|groundskeeper willy|willy|grounds keeper willie|groundskeeper
+comic book guy|comic book store guy|the comic book guy|comicbook guy
+patty|patty bouvier|patricia maleficent bouvier|patricia bouvier|aunt patty|patty and selma
+selma|selma bouvier|aunt selma|selma bouvier terwilliger
+sideshow mel|side show mel
+snowball|snowball v|snowball 5|snowball the cat|the simpsons cat|snowball two
+otto|otto the bus driver|bus driver otto
+professor frink|prof frink|proffesor frink
+dr hibbert|doctor hibbert|dr hibert
+dr nick|doctor nick
+reverend lovejoy|reverend love joy|pastor lovejoy
+maude flanders|maud flanders
+rod flanders|rod and todd|rodd
+martin prince|martin prince jr
+jimbo jones|jimbo the bully
+sherri and terri|sherri|terri|sherri mackleberry|terri mackleberry|sherry and terry|the twins
+superintendent chalmers|superintendant chalmers|super intendent chalmers
+mayor quimby|mayor joe quimby|mayor diamond joe quimby
+kent brockman|kent brockmen
+troy mcclure|troy mclure|troy maclure
+lionel hutz|lionel huts
+fat tony|fit tony|fat tony the mobster
+snake|snake the robber
+cletus|cletus spuckler|cletus the slack jawed yokel|cletus delroy spuckler|cletus the yokel
+hans moleman|moleman|hans mole man
+duffman|duff man
+bumblebee man|bumble bee man|the bumblebee man
+kang|kang and kodos|the aliens
+lunchlady doris|lunch lady|lunch lady doris the cook
+miss hoover|ms hoover|mrs hoover
+disco stu|disco stew
+rainier wolfcastle|ranier wolfcastle
+sea captain|the sea captain|captain mcallister|c w mcallister|the captain
+crazy cat lady|the crazy cat lady|cat lady
+mona simpson|grandma simpson|homers mom|homers mother
+kirk van houten|kirk
+luann van houten|luann
+agnes skinner|agnes|mrs skinner|skinners mom|skinners mother
+gil|gil gunderson|ol gil|old gil
+uter|uter zorker|üter
+bleeding gums murphy|bleeding gums
+poochie|poochie the dog
+mr teeny|mr teeny the monkey
+radioactive man|radio active man
+# ---- names for answers the data has (and the doubles dropped below)
+herb powell|herb|uncle herb|homers brother
+jacqueline bouvier|mrs bouvier|marges mom|marges mother
+brandine spuckler|brandine
+ling bouvier|ling
+manjula nahasapeemapetilon|manjula
+jasper beardsley|jasper|jasper beardley
+wendell borton|wendell
+janey powell|janey
+sanjay nahasapeemapetilon|sanjay
+abbie simpson|abbie
+lewis clark|lewis
+asa phelps|asa
+chester lampwick|chester j lampwick
+rabbi krustofsky|hyman krustofsky|rabbi hyman krustofsky|krustys dad|krustys father
+nana sophie|sophia mussolini|nana sophie mussolini
+frank grimes|frank grimes sr|grimes
+hank scorpio|scorpio
+plopper|plopper the pig|the pig|spider pig the pig
+squeaky voiced teen|squeaky voiced teenager|pimply faced teen|the squeaky voiced teen|squeaky teen
+blue-haired lawyer|mr burns lawyer|burns lawyer|the blue haired lawyer
+rich texan|the rich texan|texan
+jebediah springfield|jebadiah springfield|jebediah
+stampy|stampy the elephant
+blinky|blinky the three eyed fish|three eyed fish|the three eyed fish|blinky the fish
+pinchy|mr pinchy|pinchy the lobster
+mojo|mojo the helper monkey|mojo the monkey
+baby gerald|gerald|unibrow baby|the one eyebrowed baby|the baby with one eyebrow|one eyebrow baby
+shauna chalmers|shauna
+kumiko albertson|kumiko
+luigi risotto|luigi
+herman hermann|herman|one armed herman
+raphael|sarcastic guy|the sarcastic clerk|sarcastic clerk|sarcastic man
+yes guy|the yes guy|frustrated yes guy
+capital city goofball|the capital city goofball|the goofball
+dr marvin monroe|dr monroe
+mr bergstrom|mister bergstrom
+lyle lanley|lyle lanely
+judge snyder|the judge
+lou|officer lou|sergeant lou
+eddie|officer eddie
+old jewish man|crazy old man|the old jewish man
+artie ziff|ziff
+allison taylor|allison
+jessica lovejoy|jessica
+laura powers|laura
+mindy simmons|mindy
+lurleen lumpkin|lurleen
+cecil terwilliger|cecil
+drederick tatum|tatum
+lindsey naegle|lindsey nagle
+dewey largo|largo
+hugo|barts twin|barts evil twin
+frank grimes jr|grimes jr
+duncan|duncan the horse
+shary bobbins|sherry bobbins
+fallout boy|fall out boy
+# ---- the family's pets and relatives
+She's the Fastest|shes the fastest
+Laddie
+Strangles
+Coltrane|snowball iv|snowball 4
+Princess|lisas pony|princess the pony
+Chirpy Boy and Bart Junior|chirpy boy|bart junior|bart jr
+Nibbles|nibbles the hamster
+Bobo|bobo the bear|mr burns teddy bear|burns teddy bear
+The Hounds|mr burns hounds|burns hounds|the hounds of mr burns
+Hugh Parkfield
+Zia Simpson|zia
+Nedward Flanders Sr|neds father|neds dad
+Ginger Flanders
+Rachel Jordan
+Sara Sloane
+Francesca Terwilliger|francesca
+Dame Judith Underdunk|dame judith
+Nana Van Houten
+Mrs Muntz|nelsons mom|nelsons mother
+# ---- the school
+Richard
+Ms Peyton|rayshelle peyton|miss peyton|mrs peyton
+Mr Kupferberg|kupferberg
+Samantha Stanky|samantha
+Nikki McKenna|nikki
+Becky
+Jenny
+Bashir bin Laden|bashir
+Isabel Gutierrez|isabel
+Luke Stetson
+Thelonious
+Ham
+Cosine Tangent|cosine
+E-mail
+Report Card
+# ---- the power plant and Moe's
+Charlie
+Karl
+Tibor
+Zutroy
+Canary M. Burns|canary m burns
+Stuart the Duck|stuart
+Sam and Larry|sam the barfly|larry the barfly|larry
+Joey Jo-Jo Junior Shabadoo|joey jo jo junior shabadoo|joey joe joe junior shabadoo|joey jo jo
+Surly Duff|surly
+The Seven Duffs|seven duffs|the 7 duffs
+# ---- the mob, the law and town hall
+Johnny Tightlips|johnny tight lips
+Frankie the Squealer|frankie
+Don Vittorio DiMaggio|don vittorio
+Molloy|the cat burglar|cat burglar|springfield cat burglar
+Ms Botz|lucille botzcowski|babysitter bandit|the babysitter bandit|miss botz
+Don Brodka
+Freddy Quimby
+Bob Arnold|congressman bob arnold
+Birch Barlow
+Miss Springfield
+Colonel Leslie Hapablap|hapablap|colonel hapablap
+# ---- Krusty, cartoons and television
+Corporal Punishment
+Tina Ballerina
+Sideshow Raheem
+Princess Penelope
+Roger Meyers Sr|roger meyers|roger meyers senior
+June Bellamy
+Worker and Parasite
+Happy Little Elves|the happy little elves
+The Grumple|grumple
+Mendoza
+Scoey
+Captain Lance Murdock|lance murdock
+Mr Sparkle|mister sparkle
+Lard Lad
+Funzo
+Malibu Stacy
+Stacy Lovell
+Jay Sherman
+Buck McCoy
+# ---- one-episode and background favourites
+Space Coyote|the space coyote|homers spirit guide|johnny cash coyote
+Ralph's Leprechaun|the leprechaun|leprechaun
+God
+The Devil|devil flanders|satan|devil
+Serak the Preparer|serak
+Handsome Pete
+Very Tall Man|ian the very tall man|the very tall man|tall man
+Just Stamp the Ticket Man
+Mr Black
+Jack Marley
+Father Sean
+Gavin
+Grady
+Julio
+Kitenge
+Lugash
+Poor Violet|violet
+Frank Ormand|the pretzel man|pretzel man
+Dr Velimirovic
+Mr Honeybunny
+Apu's Octuplets|the octuplets|octuplets
+
+[drop]
+# Real people who only appear as themselves, and a religious figure.
+simon cowell
+lady gaga
+luke perry
+julio franco
+jesus christ
+# Not characters: the rude made-up names from Bart's prank calls, and one name that is not from the show at all.
+jacques strap
+oliver klozoff
+seymour butz
+mike rotch
+i p freely
+persephone odair
+# The waiter is just Akira: the film director's name is not his.
+akira|akira kurosawa
+# Doubles: the same character under a second name (the name is kept as a spelling above).
+selma bouvier
+patty bouvier
+apu nahasapeemapetilon
+cletus spuckler
+lenny leonard
+gil gunderson
+sherri
+terri
+sherri mackleberry
+terri mackleberry
+brandine
+ling
+manjula
+jasper
+wendell
+janey
+sanjay
+abbie
+lewis
+asa
+chester j lampwick
+hyman krustofsky
+sophia mussolini
+mr snrub
+plow king
+c w mcallister
+
+[show]

@@ -1,21 +1,860 @@
 list: pokemon
+# Curated answers for the list "pokemon" (bank file l-pokemon.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   572 | Name a Pokémon
+#   573 | Name a Pokémon that starts with S   (filter ^s)
+#   574 | Name a Pokémon that starts with M   (filter ^m)
+#   575 | Name a Pokémon with exactly seven letters   (filter ^.{7}$)
+#   576 | Name a Pokémon whose name ends in a vowel   (filter [aeiou]$)
+# A closed set, checked December 2026: the 1,025 species of the National Pokedex (Bulbasaur to Pecharunt; Legends Z-A
+# and its Mega Dimension add-on brought new Mega forms but no new species) plus the three starters already shown for
+# Winds and Waves (Browt, Pombon, Gecqua). The data had every species except plain Squawkabilly.
+# A Mega, regional or other named form is not a Pokemon of its own, so each one is folded into its species as a
+# spelling ("mega charizard x" is Charizard). Each letter prompt has its own file.
+# Then: node tools/curate.js check pokemon
+
 [said]
+# The mascot first, then the Kanto faces everyone has seen on a card or a lunchbox.
 pikachu
 charizard
 eevee
 --- 3
-[gem]
+bulbasaur
+squirtle
+charmander
+mewtwo
+snorlax
+jigglypuff
+gengar
+--- 10
+mew
+meowth
+psyduck
+lucario
+greninja
+magikarp
+gyarados
+ditto
+dragonite
+rayquaza
+raichu
+blastoise
+venusaur
+umbreon
+sylveon
+mimikyu
+piplup
+togepi
+lugia
+onix
+--- 30
+# Past here an answer scores 70: Pokemon most fans know but few name first. Kanto favourites and the
+# Eevee family, then every region's starters, the box-art legends, and the best-known of each later region.
+lapras
+pichu
+arceus
+vaporeon
+jolteon
+flareon
+espeon
+leafeon
+glaceon
+mudkip
+rowlet
+garchomp
+gardevoir
+arcanine
+vulpix
+ninetales
+growlithe
+machamp
+alakazam
+geodude
+zubat
+slowpoke
+cubone
+scyther
+articuno
+zapdos
+moltres
+ivysaur
+charmeleon
+wartortle
+caterpie
+butterfree
+pidgey
+rattata
+abra
+haunter
+gastly
+clefairy
+chansey
+koffing
+oddish
+diglett
+ponyta
+dratini
+dragonair
+ekans
+pidgeot
+metapod
+weedle
+beedrill
+torchic
+treecko
+chikorita
+cyndaquil
+totodile
+turtwig
+chimchar
+snivy
+tepig
+oshawott
+froakie
+fennekin
+chespin
+litten
+popplio
+grookey
+scorbunny
+sobble
+sprigatito
+fuecoco
+quaxly
+blaziken
+sceptile
+swampert
+infernape
+empoleon
+torterra
+typhlosion
+feraligatr
+meganium
+decidueye
+incineroar
+primarina
+cinderace
+inteleon
+rillaboom
+meowscarada
+skeledirge
+quaquaval
+serperior
+emboar
+samurott
+delphox
+chesnaught
+tyranitar
+salamence
+metagross
+ho-oh
+celebi
+kyogre
+groudon
+dialga
+palkia
+giratina
+darkrai
+suicune
+entei
+raikou
+latias
+latios
+jirachi
+deoxys
+reshiram
+zekrom
+kyurem
+xerneas
+yveltal
+zygarde
+solgaleo
+lunala
+necrozma
+zacian
+zamazenta
+eternatus
+koraidon
+miraidon
+wooper
+wailord
+absol
+zoroark
+zorua
+riolu
+luxray
+shinx
+togekiss
+scizor
+steelix
+heracross
+houndoom
+ampharos
+mareep
+marill
+sudowoodo
+slowbro
+slowking
+marowak
+exeggutor
+kangaskhan
+tauros
+electabuzz
+magmar
+jynx
+hitmonlee
+hitmonchan
+lickitung
+rhydon
+rhyhorn
+staryu
+starmie
+horsea
+seel
+krabby
+kingler
+voltorb
+electrode
+muk
+grimer
+weezing
+cloyster
+shellder
+drowzee
+hypno
+porygon
+aerodactyl
+kabuto
+kabutops
+omanyte
+pinsir
+mankey
+primeape
+persian
+golduck
+poliwag
+poliwhirl
+poliwrath
+bellsprout
+victreebel
+tentacool
+golem
+sandshrew
+sandslash
+nidoking
+nidoqueen
+nidoran
+vileplume
+paras
+magnemite
+doduo
+golbat
+arbok
+pidgeotto
+kakuna
+kadabra
+machop
+wigglytuff
+clefable
+rapidash
+dugtrio
+munchlax
+rotom
+weavile
+electivire
+magmortar
+gallade
+froslass
+mamoswine
+magnezone
+rhyperior
+staraptor
+starly
+pachirisu
+buneary
+lopunny
+drifloon
+gible
+cresselia
+manaphy
+shaymin
+regigigas
+heatran
+croagunk
+buizel
+ralts
+kirlia
+bagon
+beldum
+milotic
+feebas
+flygon
+aggron
+sableye
+mawile
+altaria
+swablu
+zangoose
+seviper
+shedinja
+ludicolo
+slaking
+zigzagoon
+plusle
+minun
+sharpedo
+torkoal
+wailmer
+skitty
+poochyena
+breloom
+banette
+regirock
+regice
+registeel
+spheal
+quagsire
+furret
+crobat
+kingdra
+blissey
+miltank
+smeargle
+teddiursa
+ursaring
+larvitar
+hoothoot
+sentret
+bellossom
+politoed
+azumarill
+cleffa
+igglybuff
+togetic
+skarmory
+sneasel
+murkrow
+misdreavus
+houndour
+donphan
+victini
+axew
+haxorus
+chandelure
+litwick
+hydreigon
+volcarona
+excadrill
+krookodile
+scraggy
+darmanitan
+minccino
+emolga
+joltik
+garbodor
+trubbish
+vanillite
+vanilluxe
+audino
+lillipup
+whimsicott
+braviary
+bisharp
+landorus
+keldeo
+meloetta
+genesect
+goomy
+goodra
+dedenne
+talonflame
+fletchling
+aegislash
+honedge
+pangoro
+pancham
+noivern
+hawlucha
+klefki
+diancie
+hoopa
+volcanion
+tyrantrum
+vivillon
+furfrou
+espurr
+pumpkaboo
+lycanroc
+rockruff
+cosmog
+bewear
+tapu koko
+wishiwashi
+toxapex
+salazzle
+tsareena
+golisopod
+silvally
+komala
+togedemaru
+kommo-o
+marshadow
+zeraora
+meltan
+melmetal
+buzzwole
+magearna
+wooloo
+yamper
+corviknight
+dragapult
+toxtricity
+snom
+cramorant
+applin
+falinks
+alcremie
+morpeko
+eiscue
+grimmsnarl
+hatterene
+sirfetch'd
+urshifu
+kubfu
+calyrex
+zarude
+dracovish
+kleavor
+ursaluna
+lechonk
+pawmi
+tinkaton
+fidough
+gholdengo
+gimmighoul
+annihilape
+kingambit
+clodsire
+ceruledge
+armarouge
+maushold
+smoliv
+wiglett
+palafin
+dondozo
+tatsugiri
+baxcalibur
+flutter mane
+ogerpon
+terapagos
+pecharunt
+flamigo
+# The three starters shown for Winds and Waves (out in 2027), already everywhere in 2026.
+browt
+pombon
+gecqua
+
+[lure]
+# The "nobody will say this one" picks that half the room says: the joke Pokemon and the famous glitch.
+bidoof
+wobbuffet
 shuckle
+missingno
+farfetch'd
+dunsparce
+unown
+mr mime
+
+[gem]
+# Real, odd and memorable: the dizzy panda with a different spot pattern on every one, the flat fish that grins,
+# the heart-shaped fish, the bird that hands out presents, the weather blob, the invisible chameleon, the haunted
+# anchor and the flying totem.
 spinda
+stunfisk
+luvdisc
+delibird
+castform
+kecleon
+dhelmise
+sigilyph
+
+[deep]
+
 [add]
-charizard|mega charizard x|mega charizard y|mega charizard
+# ---- the one species the data only had as its four colour forms
+# ---- forms folded into their species (each form answer is dropped below)
+Squawkabilly|squawkabilly green plumage|squawkabilly blue plumage|squawkabilly yellow plumage|squawkabilly white plumage
+ampharos|mega ampharos
+charizard|mega charizard y|mega charizard|mega charizard x
+sneasel|hisuian sneasel
+wooper|paldean wooper
+kyogre|primal kyogre
+meowth|alolan meowth
+persian|alolan persian
+rattata|alolan rattata
+raticate|alolan raticate
+sandslash|alolan sandslash
 vulpix|alolan vulpix
-Squawkabilly|squawkabily
+sandshrew|alolan sandshrew
+ninetales|alolan ninetales
+diglett|alolan diglett
+dugtrio|alolan dugtrio
+graveler|alolan graveler
+golem|alolan golem
+geodude|alolan geodude
+muk|alolan muk
+exeggutor|alolan exeggutor
+grimer|alolan grimer
+marowak|alolan marowak
+farfetchd|galarian farfetchd
+growlithe|hisuian growlithe
+voltorb|hisuian voltorb
+arcanine|hisuian arcanine
+electrode|hisuian electrode
+qwilfish|hisuian qwilfish
+typhlosion|hisuian typhlosion
+aerodactyl|mega aerodactyl
+alakazam|mega alakazam
+blastoise|mega blastoise
+beedrill|mega beedrill
+garchomp|mega garchomp|mega garchomp z
+gardevoir|mega gardevoir
+gyarados|mega gyarados
+gengar|mega gengar
+kangaskhan|mega kangaskhan
+latias|mega latias
+heracross|mega heracross
+latios|mega latios
+mewtwo|mega mewtwo x|mega mewtwo|mega mewtwo y
+pidgeot|mega pidgeot
+pinsir|mega pinsir
+scizor|mega scizor
+sceptile|mega sceptile
+slowbro|mega slowbro
+steelix|mega steelix
+venusaur|mega venusaur
+raichu|alolan raichu|mega raichu x|mega raichu|mega raichu y
+groudon|primal groudon
+goodra|hisuian goodra
+dragonite|mega dragonite
+victreebel|mega victreebel
+malamar|mega malamar
+hawlucha|mega hawlucha
+chesnaught|mega chesnaught
+delphox|mega delphox
+greninja|mega greninja
+meganium|mega meganium
+chimecho|mega chimecho
+starmie|mega starmie
+lucario|mega lucario z|mega lucario
+feraligatr|mega feraligatr
+skarmory|mega skarmory
+froslass|mega froslass
+emboar|mega emboar
+excadrill|mega excadrill
+scolipede|mega scolipede
+scrafty|mega scrafty
+eelektross|mega eelektross
+chandelure|mega chandelure
+pyroar|mega pyroar
+floette|mega floette|eternal flower floette
+barbaracle|mega barbaracle
+dragalge|mega dragalge
+drampa|mega drampa
+falinks|mega falinks
+baxcalibur|mega baxcalibur
+braviary|hisuian braviary
+zorua|hisuian zorua
+zoroark|hisuian zoroark
+avalugg|hisuian avalugg
+lilligant|hisuian lilligant
+decidueye|hisuian decidueye
+samurott|hisuian samurott
+sliggoo|hisuian sliggoo
+abomasnow|mega abomasnow
+absol|mega absol|mega absol z
+aggron|mega aggron
+diancie|mega diancie
+altaria|mega altaria
+audino|mega audino
+banette|mega banette
+camerupt|mega camerupt
+blaziken|mega blaziken
+gallade|mega gallade
+glalie|mega glalie
+houndoom|mega houndoom
+lopunny|mega lopunny
+manectric|mega manectric
+mawile|mega mawile
+medicham|mega medicham
+metagross|mega metagross
+sableye|mega sableye
+salamence|mega salamence
+sharpedo|mega sharpedo
+swampert|mega swampert
+tyranitar|mega tyranitar
+rayquaza|mega rayquaza
+tauros|paldean tauros
+eternatus|eternamax eternatus
+rotom|heat rotom|fan rotom|mow rotom|frost rotom|wash rotom
+kyurem|black kyurem|white kyurem
+zygarde|mega zygarde|zygarde complete forme|zygarde 10 forme|zygarde 50 forme
+zeraora|mega zeraora
+staraptor|mega staraptor
+heatran|mega heatran
+darkrai|mega darkrai
+golurk|mega golurk
+meowstic|mega meowstic
+crabominable|mega crabominable
+golisopod|mega golisopod
+magearna|mega magearna
+scovillain|mega scovillain
+tatsugiri|mega tatsugiri
+glimmora|mega glimmora
+gimmighoul|gimmighoul chest form|gimmighoul roaming form
+ogerpon|ogerpon hearthflame mask|ogerpon cornerstone mask|ogerpon teal mask|ogerpon wellspring mask
+terapagos|terapagos stellar form|terapagos normal form|terapagos terastal form
+hoopa|hoopa unbound|hoopa confined
+shaymin|shaymin sky forme|shaymin land forme
+darmanitan|darmanitan zen mode|galarian darmanitan zen mode
+necrozma|ultra necrozma|dusk mane necrozma|dawn wings necrozma
+giratina|giratina altered forme|giratina origin forme
+deoxys|deoxys attack forme|deoxys defense forme|deoxys speed forme
+calyrex|ice rider calyrex|shadow rider calyrex
+zamazenta|crowned shield zamazenta
+zacian|crowned sword zacian
+ursaluna|bloodmoon ursaluna
+basculin|basculin red striped form|basculin blue striped form|basculin white striped form
+lycanroc|lycanroc midday form|lycanroc midnight form|lycanroc dusk form
+toxtricity|toxtricity low key form|toxtricity amped form
+# ---- other ways people write the awkward names
+farfetch'd|farfetched|far fetched|farfetch d
+sirfetch'd|sirfetched|sir fetched|sirfetch d
+porygon2|porygon 2|porygon two
+porygon-z|porygonz
+mime jr|mime junior
+type null|typenull
+nidoran|nidoran male|nidoran female
+jangmo-o|jangmoo
+hakamo-o|hakamoo
+kommo-o|kommoo
+mr mime|mister mime
+mr rime|mister rime
+missingno|missing no
+charizard|gigantamax charizard
+pikachu|gigantamax pikachu|detective pikachu
+snorlax|gigantamax snorlax
+gengar|gigantamax gengar
+eevee|gigantamax eevee
+lapras|gigantamax lapras
+
 [drop]
-Mega Charizard X
-Mega Charizard Y
-Alolan Vulpix
+# A glitch placeholder, not a Pokemon.
+Ten question marks
+# Japanese names that are also plain English words: a guess of "fire" or "ghost" should not land on a Pokemon.
 haunter|ghost
 moltres|fire
+zapdos|thunder
+articuno|freezer
+chansey|lucky
+scyther|strike
+krabby|crab
+sandshrew|sand
+beedrill|spear
+kakuna|cocoon
+pidgeotto|pigeon
+doduo|dodo
+magnemite|coil
+vaporeon|showers
+flareon|booster
+hypno|sleeper
+abra|casey
+rapidash|gallop
+arceus|sinnoh
+arceus|almighty sinnoh
+# Forms, folded into their species under [add].
+Mega Ampharos
+Mega Charizard Y
+Mega Charizard X
+Hisuian Sneasel
+Paldean Wooper
+Primal Kyogre
+Alolan Meowth
+Alolan Persian
+Alolan Rattata
+Alolan Raticate
+Alolan Sandslash
+Alolan Vulpix
+Alolan Sandshrew
+Alolan Ninetales
+Alolan Diglett
+Alolan Dugtrio
+Alolan Graveler
+Alolan Golem
+Alolan Geodude
+Alolan Muk
+Alolan Exeggutor
+Alolan Grimer
+Alolan Marowak
+Galarian Farfetch'd
+Hisuian Growlithe
+Hisuian Voltorb
+Hisuian Arcanine
+Hisuian Electrode
+Hisuian Qwilfish
+Hisuian Typhlosion
+Mega Aerodactyl
+Mega Alakazam
+Mega Blastoise
+Mega Beedrill
+Mega Garchomp
+Mega Gardevoir
+Mega Gyarados
+Mega Gengar
+Mega Kangaskhan
+Mega Latias
+Mega Heracross
+Mega Latios
+Mega Mewtwo X
+Mega Mewtwo Y
+Mega Pidgeot
+Mega Pinsir
+Mega Scizor
+Mega Sceptile
+Mega Slowbro
+Mega Steelix
+Mega Venusaur
+Alolan Raichu
+Primal Groudon
+Hisuian Goodra
+Mega Dragonite
+Mega Victreebel
+Mega Malamar
+Mega Hawlucha
+Mega Chesnaught
+Mega Delphox
+Mega Greninja
+Mega Raichu X
+Mega Raichu Y
+Mega Meganium
+Mega Chimecho
+Mega Starmie
+Mega Lucario Z
+Mega Feraligatr
+Mega Skarmory
+Mega Froslass
+Mega Emboar
+Mega Excadrill
+Mega Scolipede
+Mega Scrafty
+Mega Eelektross
+Mega Chandelure
+Mega Pyroar
+Mega Floette
+Mega Barbaracle
+Mega Dragalge
+Mega Drampa
+Mega Falinks
+Mega Baxcalibur
+Hisuian Braviary
+Hisuian Zorua
+Hisuian Zoroark
+Hisuian Avalugg
+Hisuian Lilligant
+Hisuian Decidueye
+Hisuian Samurott
+Hisuian Sliggoo
+Mega Abomasnow
+Mega Absol
+Mega Aggron
+Mega Diancie
+Mega Altaria
+Mega Audino
+Mega Banette
+Mega Camerupt
+Mega Blaziken
+Mega Gallade
+Mega Glalie
+Mega Houndoom
+Mega Lopunny
+Mega Manectric
+Mega Lucario
+Mega Mawile
+Mega Medicham
+Mega Metagross
+Mega Sableye
+Mega Salamence
+Mega Sharpedo
+Mega Swampert
+Mega Tyranitar
+Mega Rayquaza
+Paldean Tauros
+Eternamax Eternatus
+Heat Rotom
+Fan Rotom
+Mow Rotom
+Frost Rotom
+Wash Rotom
+Black Kyurem
+White Kyurem
+Mega Zygarde
+Mega Zeraora
+Mega Absol Z
+Mega Staraptor
+Mega Garchomp Z
+Mega Heatran
+Mega Darkrai
+Mega Golurk
+Mega Meowstic
+Mega Crabominable
+Mega Golisopod
+Mega Magearna
+Mega Scovillain
+Mega Tatsugiri
+Mega Glimmora
 Squawkabilly Green Plumage
-Ten question marks
+Squawkabilly Blue Plumage
+Gimmighoul Chest Form
+Gimmighoul Roaming Form
+Squawkabilly Yellow Plumage
+Squawkabilly White Plumage
+Ogerpon Hearthflame Mask
+Ogerpon Cornerstone Mask
+Ogerpon Teal Mask
+Ogerpon Wellspring Mask
+Terapagos Stellar Form
+Terapagos Normal Form
+Terapagos Terastal Form
+Zygarde Complete Forme
+Hoopa Unbound
+Shaymin Sky Forme
+Darmanitan Zen Mode
+Zygarde 10% Forme
+Ultra Necrozma
+Dusk Mane Necrozma
+Dawn Wings Necrozma
+Hoopa Confined
+Zygarde 50% Forme
+Shaymin Land Forme
+Giratina Altered Forme
+Deoxys Attack Forme
+Deoxys Defense Forme
+Deoxys Speed Forme
+Galarian Darmanitan Zen Mode
+Ice Rider Calyrex
+Shadow Rider Calyrex
+Crowned Shield Zamazenta
+Crowned Sword Zacian
+Bloodmoon Ursaluna
+Eternal Flower Floette
+Giratina Origin Forme
+Basculin Red-Striped Form
+Basculin Blue-Striped Form
+Basculin White-Striped Form
+Lycanroc Midday Form
+Lycanroc Midnight Form
+Lycanroc Dusk Form
+Toxtricity Low Key Form
+Toxtricity Amped Form
+
+[show]

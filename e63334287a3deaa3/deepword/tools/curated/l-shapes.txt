@@ -1,0 +1,373 @@
+list: shapes
+# Curated answers for the list "shapes" (bank file l-shapes.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   272 | Name a shape
+# The data already had the long tail of named polygons and polyhedra. This file ranks what a class would say,
+# adds the everyday shape words, the curves, surfaces, fractals and 4D shapes the data missed, and drops the
+# data entries that are ideas about shapes rather than shapes.
+# Then: node tools/curate.js check shapes
+
+[said]
+# Most said first: the three every child draws, then the rest of the shape sorter, then school geometry.
+circle
+square
+triangle
+--- 3
+rectangle
+star
+heart
+hexagon
+oval
+pentagon
+octagon
+--- 10
+diamond
+rhombus
+trapezoid
+cube
+sphere
+parallelogram
+cylinder
+cone
+pyramid
+semicircle
+crescent
+cross
+arrow
+decagon
+heptagon
+nonagon
+kite
+prism
+ellipse
+quadrilateral
+--- 30
+# Past here an answer scores 70: shapes most people know, but few say first.
+cuboid
+polygon
+hemisphere
+spiral
+teardrop
+egg
+isosceles triangle
+equilateral triangle
+right triangle
+scalene triangle
+triangular prism
+square pyramid
+line
+point
+angle
+curve
+arc
+ball
+disc
+dome
+arch
+pentagram
+hexagram
+hendecagon
+obtuse triangle
+acute triangle
+helix
+parabola
+hourglass
+wedge
+lightning bolt
+cloud
+zigzag
+spade
+club
+clover
+polyhedron
+five-pointed star
+half-moon
+globe
+orb
+coil
+hexagonal prism
+pentagonal prism
+right angle
+figure-eight
+isosceles trapezoid
+hexahedron
+capsule
+sector
+segment
+chevron
+wave
+flower
+loop
+plane
+
+[lure]
+# The long words and the "mind-bending" shapes that plenty of people reach for to look clever.
+dodecahedron
+icosahedron
+tesseract
+mobius strip
+torus
+tetrahedron
+octahedron
+dodecagon
+
+[gem]
+# Real, nameable, and a pleasure to remember: the rounded square, the coin shape that rolls like a circle, the
+# bottle with no inside, a cone with its top cut off, the washer shape, the infinity loop, the almond where two
+# circles overlap, and the cell shape found in 2018.
+squircle
+reuleaux triangle
+klein bottle
+frustum
+annulus
+lemniscate
+vesica piscis
+scutoid
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+circle|circel|cirlce|round|circular
+square|sqaure|squere
+triangle|trigon|triange
+oval|ovel
+star|star shape
+heart|heart shape|love heart
+diamond|diamond shape|dimand
+pentagon|pentagone
+hexagon|hexagone|hexagan
+octagon|octigon|stop sign
+heptagon|septagon|heptigon
+nonagon|nonogon
+decagon|decogon
+dodecagon|duodecagon|dodecogon
+cube|dice shape|cube shape
+sphere|spere|spheer
+cylinder|cylinder shape|can shape
+cone|cone shape
+pyramid|pyramind
+trapezoid|trapezoide|trapizoid|trapeziod
+parallelogram|paralelogram|parallelogramm
+rhombus|rhombos|rombas
+crescent|crescent moon|moon|cresent|crecent
+semicircle|semi circle|half circle|half a circle|semi-circle
+cross|plus|plus sign|plus shape
+arrow|arrow shape
+ellipse|ellips|elipse shape
+torus|toroid|donut shape|ring doughnut
+annulus|washer|ring shape
+spiral|swirl|whorl
+teardrop|tear drop|raindrop|rain drop|drop|droplet|tear|teardrop shape
+egg|egg shape|ovoid
+prism|prisms
+cuboid|rectangular box|rectangular solid|brick shape
+tetrahedron|tetrahedren|triangle pyramid|triangle based pyramid|triangular based pyramid
+octahedron|octohedron|octahedran|octahedren
+dodecahedron|dodecohedron|dodecahedren
+icosahedron|icosahedren|d20
+hemisphere|half sphere|half a sphere|hemi sphere
+quadrilateral|quadralateral|quadrilaterel
+polygon|polygons|poligon
+scalene triangle|scalene triangel|scaline triangle
+isosceles triangle|isoceles triangle|isoceles|isosoles triangle|isosceles triangel
+equilateral triangle|equalateral triangle|equilateral triangel|equalateral
+right triangle|right angle triangle|right-angle triangle
+hendecagon|unidecagon|endecagon
+lemniscate|infinity symbol|infinity|infinity loop|lemniscate of bernoulli
+mobius strip|moebius strip|mobius band|mobius loop|moebius band|mobius
+helix|helical|corkscrew
+hexagram|star of david|six pointed star|six-pointed star|6 pointed star
+five-pointed star|five pointed star|5 point star
+line|straight line|line segment
+point|dot
+sector|pie slice|pizza slice|slice of pie|circular sector|pie wedge
+segment|circular segment
+frustum|frustrum|frustum of a cone
+stadium|pill|pill shape|discorectangle|obround|racetrack|race track shape
+capsule|spherocylinder
+tesseract|hypercube|tessaract|4 cube|4d cube|8 cell
+truncated icosahedron|soccer ball|football shape|buckyball|soccer ball shape
+klein bottle|kline bottle
+reuleaux triangle|rouleaux triangle|reuleaux
+squircle|squirkle
+figure-eight|figure eight|figure 8|figure of eight
+disc|circular disc
+ball|round ball
+arch|archway
+arc|circular arc
+wedge|wedge shape
+hourglass|hour glass|hourglass shape
+triangular prism|triangle prism
+square pyramid|square based pyramid|square-based pyramid
+ellipsoid|elipsoid
+paraboloid|parabolic dish
+sierpinski triangle|sierpinski gasket|sierpinski sieve
+koch snowflake|koch star|koch island
+heptagram|seven pointed star|septagram
+greek cross|equal armed cross
+cardioid|cardiod
+superellipse|lame curve|super ellipse
+vesica piscis|vesica pisces|mandorla
+spherical cap|spherical dome
+# ---- everyday shape words
+Lightning bolt|lightning|bolt|thunderbolt|lightning shape|lightning bolt shape
+Cloud|cloud shape
+Flower|flower shape|rosette
+Clover|shamrock|three leaf clover|four leaf clover|clover shape
+Spade|spades
+Club|clubs
+Shield|shield shape
+Speech bubble|speech balloon|thought bubble|callout
+Starburst|sunburst|burst
+Bow tie|bowtie|crossed quadrilateral|butterfly quadrilateral|self intersecting quadrilateral
+Keyhole|keyhole shape
+U shape|u-shape|horseshoe|horseshoe shape
+L shape|l-shape|ell shape
+T shape|t-shape|tee shape
+V shape|v-shape
+X shape|x-shape|saltire|diagonal cross
+Zigzag|zig zag|zig-zag|sawtooth
+Wave|wavy line|sine wave|sinusoid|sine curve|squiggle|squiggly line
+Loop|loop shape
+Rounded rectangle|rounded square|round rectangle|rounded box
+Four-pointed star|four pointed star|4 pointed star|sparkle
+Yin and yang|yin yang|taijitu|yin-yang
+rectangle|oblong shape
+# ---- flat shapes from geometry class
+Quadrant|quarter circle|quarter of a circle
+Plane|flat plane
+Lens|lens shape|biconvex
+Annular sector|ring sector|annulus sector
+Oblique triangle|non right triangle
+Pythagorean triangle|3 4 5 triangle|3-4-5 triangle
+30 60 90 triangle|30-60-90 triangle|thirty sixty ninety triangle
+Arrowhead|arrowhead quadrilateral|concave kite|arrow head
+Silver rectangle
+Penrose tile|penrose kite|penrose dart|penrose rhombus|penrose tiling
+Einstein tile|hat tile|aperiodic monotile|the hat|einstein hat
+Triquetra|trinity knot
+Cinquefoil
+Triskelion|triskele
+Borromean rings
+Reuleaux polygon|reuleaux pentagon|reuleaux heptagon
+Lune of Hippocrates|hippocrates lune
+Penrose triangle|impossible triangle|tribar
+Googolgon
+N-gon|ngon|n gon
+# ---- curves with a name
+Cycloid
+Catenary|hanging chain curve
+Nephroid
+Limacon|limaçon|limacon of pascal
+Rose curve|rhodonea|rhodonea curve|rose
+Archimedean spiral|arithmetic spiral|spiral of archimedes
+Logarithmic spiral|equiangular spiral|log spiral
+Golden spiral|fibonacci spiral
+Double helix
+trefoil|trefoil knot
+Witch of Agnesi|agnesi curve
+Folium of Descartes
+Cissoid|cissoid of diocles
+Conchoid|conchoid of nicomedes
+Cassini oval|cassini ovals
+Cartesian oval
+Tractrix
+Involute
+Epitrochoid
+Hypotrochoid
+Trochoid
+Lissajous curve|lissajous figure|lissajous
+Bell curve|gaussian curve|normal curve
+Euler spiral|clothoid|cornu spiral
+Brachistochrone
+Hippopede
+Superegg|super egg
+# ---- solids and surfaces
+Spheroid|oblate spheroid|prolate spheroid
+Geoid
+Bicone|double cone|dicone
+pentagonal pyramid|pentagon based pyramid
+Rectangular pyramid|rectangle based pyramid|rectangular based pyramid
+Square prism|square based prism
+Tube|pipe|hollow cylinder|cylindrical shell
+Barrel|barrel shape
+Obelisk
+Geodesic dome|geodesic sphere
+Saddle|hyperbolic paraboloid|saddle shape|pringle|pringle shape|hypar
+Monkey saddle
+Gabriel's horn|gabriels horn|torricelli's trumpet|torricellis trumpet
+Pseudosphere|tractricoid
+Steinmetz solid|bicylinder|mouhefanggai
+Reuleaux tetrahedron
+Meissner body|meissner tetrahedron
+Spherical wedge|ungula
+Spherical sector
+Spherical segment|spherical frustum
+Horn torus
+Spindle torus
+Roman surface|steiner surface
+Boy's surface|boys surface
+Cross-cap|cross cap|crosscap
+Dupin cyclide|cyclide
+Enneper surface
+Costa surface|costa's surface
+Conoid
+Double torus|genus two surface|two holed torus
+Umbilic torus
+Triaxial ellipsoid|scalene ellipsoid
+stellated octahedron|stella octangula|star tetrahedron|merkaba
+pentagonal trapezohedron|d10|ten sided die
+# ---- fractals
+Fractal|fractals
+Mandelbrot set|mandelbrot|mandelbrot fractal
+Julia set
+Menger sponge
+Sierpinski carpet
+Sierpinski tetrahedron|tetrix|sierpinski pyramid
+Dragon curve|heighway dragon|jurassic park fractal
+Hilbert curve
+Peano curve
+Koch curve
+Cantor set|cantor dust
+Pythagoras tree
+Apollonian gasket
+Barnsley fern
+Vicsek fractal
+Levy C curve|levy curve
+Mandelbulb
+# ---- four dimensions and up
+Hypersphere|3-sphere|3 sphere|glome
+5-cell|5 cell|pentachoron|pentatope|4-simplex|4 simplex
+16-cell|16 cell|hexadecachoron
+24-cell|24 cell|icositetrachoron
+120-cell|120 cell|hecatonicosachoron
+600-cell|600 cell|hexacosichoron
+Penteract|5-cube|5 cube
+Duocylinder
+Spherinder
+Cubinder
+Polytope
+Polychoron|4-polytope|4 polytope
+
+[drop]
+# Not shapes: a map grid system, 3D-modelling terms, labels for the whole subject, a graph-paper idea, a
+# colouring scheme, a tessellation, and algebra and topology tools that only have "polygon" in the name.
+universal transverse mercator coordinate system
+polygon mesh
+triangle mesh
+low poly
+geometric shapes
+irregular shape
+cell
+regular grid
+uniform coloring
+acute and obtuse triangles
+dual polyhedron
+dual polygon
+newton polygon
+fundamental polygon
+rhombic dodecahedral honeycomb
+wang tile
+
+[show]

@@ -1,0 +1,362 @@
+list: cardgames
+# Curated answers for the list "cardgames" (bank file l-cardgames.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   235 | Name a card game
+# The adds go group by group: playground games, family rummy and trick games, solitaire, poker and casino tables,
+# games from around the world, boxed games, trading card games and card games played on a screen.
+# Then: node tools/curate.js check cardgames
+
+[said]
+# What people actually say, most said first: the playground and kitchen-table games, then the trading cards.
+uno
+go fish
+poker
+--- 3
+blackjack
+solitaire
+war
+crazy eights
+old maid
+rummy
+spoons
+--- 10
+hearts
+spades
+slapjack
+speed
+pokemon cards
+magic the gathering
+bridge
+egyptian ratscrew
+bs
+president
+texas holdem
+exploding kittens
+yu-gi-oh
+snap
+memory
+phase 10
+skip-bo
+garbage
+kings in the corner
+cards against humanity
+--- 30
+# Past here an answer scores 70: games most people have heard of, but few say first.
+apples to apples
+golf
+nertz
+pig
+rook
+whist
+spider solitaire
+freecell
+klondike
+sevens
+thirty one
+big two
+sushi go
+love letter
+dutch blitz
+flux
+set
+mille bornes
+uno flip
+dos
+hearthstone
+munchkin
+five crowns
+sleeping queens
+slamwich
+rummy 500
+palace
+james bond
+tonk
+omaha
+five-card draw
+seven-card stud
+hand and foot
+monopoly deal
+skyjo
+flip 7
+taco cat goat cheese pizza
+unstable unicorns
+what do you meme
+top trumps
+happy families
+patience
+pyramid
+oh hell
+pitch
+kings cup
+ride the bus
+high low
+in between
+the game
+rage
+nines
+ninety nine
+michigan rummy
+beggar my neighbour
+tarot
+mau mau
+the mind
+
+[lure]
+# The "clever" picks lots of people reach for: the prank, the casino one from the spy films, and the games a
+# grandparent plays.
+52 pickup
+baccarat
+canasta
+pinochle
+euchre
+cribbage
+three-card monte
+
+[gem]
+# Real, findable, and a small joy to think of: the game whose rules nobody may explain, the Russian game with no
+# winner, only a loser, Japan's flower cards, the four-players-swap-and-signal game, the two-pile race older than
+# Skip-Bo, Wisconsin's trick game, Italy's sweep-the-table game and Vietnam's thirteen.
+mao
+durak
+hanafuda
+kemps
+spite and malice
+sheepshead
+scopa
+tien len
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+uno|uno cards|uno attack|uno card game|uno no mercy|uno show em no mercy
+go fish|fish|gofish|go fishing
+poker|poker cards|stud poker|draw poker
+solitaire|solitare|solitair|solitary|microsoft solitaire
+war|war card game|casino war|bataille|battle
+blackjack|black jack|pontoon|vingt et un|twenty-one|spanish 21
+crazy eights|crazy 8s|crazy 8|crazy eight|crazy eights card game
+old maid|old maids|babanuki|scabby queen
+rummy|gin|rami|romme|straight rummy|rumy
+slapjack|slaps|slap|slap jack card game
+spit|speed card game
+hearts|black lady|black maria
+spades|spade
+bridge|bridge card game
+spoons|spoon
+snap|snap cards
+concentration|memory game|matching|pairs|pelmanism|match game
+euchre|euker|yuker|bid euchre
+canasta|canaster
+pinochle|pinnacle|penuchle|double deck pinochle
+president|presidents|capitalism|scum card game
+egyptian ratscrew|egyptian rat slap|egyptian war|ratscrew|rat screw|egyptian rat killer|rat slap|egyptian slap
+cheat|bs|b s|bluff|bull|liar|i doubt it card game
+texas holdem|texas hold em|texas hold'em|hold em|texas holdem poker|texas hold em poker
+baccarat|punto banco|chemin de fer|bacarat
+kings in the corner|kings corner|kings corners|king in the corner
+phase 10|phase ten|phase10
+skip-bo|skipbo|skip bo
+exploding kittens|exploding kitten|imploding kittens
+magic the gathering|mtg|magic cards|magic the gathering arena
+pokemon cards|pokemon|pokemon trading card game|pokemon card game|pokemon tcg pocket|pokemon tcg live
+yu-gi-oh|yu gi oh|yugioh cards|yu-gi-oh trading card game|duel monsters|yugio|master duel
+pig|pigs card game
+nertz|nerts|pounce|racing demon
+oh hell|oh heck|up and down the river|nomination whist|contract whist|judgement|oh pshaw
+cards against humanity|cah
+freecell|free cell
+klondike|klondike solitaire
+golf|golf card game|six card golf|polish poker
+sevens|shichi narabe|card dominoes
+beggar my neighbour|beggar my neighbor|beggar thy neighbour
+scopa|scopone
+briscola|brisca
+thirty one|scat|schwimmen|stop the bus|thirty-one
+kings cup|ring of fire
+pitch|setback|high low jack
+tien len|thirteen|killer 13|tien len mien nam
+big two|pusoy dos|deuces|big deuce|chinese big two
+cassino|casino card game
+flux|fluxx|star fluxx
+set|set card game
+mille bornes|milles bornes|thousand milestones
+Garbage|trash|trash can
+Rummy 500|500 rummy|500 rum|rummy five hundred
+Patience|patience card game
+Palace|shed|karma|castle
+Kemps|signal|kent
+Spite and malice|cat and mouse
+Five-card draw|five card draw|5 card draw
+Seven-card stud|seven card stud|7 card stud
+Omaha|omaha poker
+Pai Gow|pai gow poker
+Contract rummy|may i
+Sette e mezzo|siete y media
+Court piece|hokm|coat piece
+Buraco|burraco
+Tri Peaks|tripeaks|tri peaks solitaire
+Monopoly Deal|monopoly deal card game
+Three-card monte|three card monte|3 card monte
+Happy families|happy family
+Top Trumps|top trump
+52 pickup|fifty two pickup|52 card pick up|52 pick up
+Canfield|demon
+Dou dizhu|fight the landlord card game
+Flip 7|flip seven
+Skyjo|sky jo
+# ---- playground and family games
+Double Solitaire|double klondike
+Authors
+Chase the Ace|screw your neighbor|ranter go round|cuckoo
+Go Boom
+My Ship Sails
+Tripoley|tripoli
+Rummoli
+Wizard|wizard card game
+Play Nine
+Knockout Whist|trumps
+Catch the Ten|scotch whist
+Bid Whist
+Pitty Pat
+Indian Poker|blind mans bluff
+Guts
+Liar's Poker|liars poker
+Samba
+Flinch
+Rack-O|racko
+Spot It|spot it!|dobble
+Blink
+Rat-a-Tat Cat|rat a tat cat
+Quiddler
+# ---- solitaire games
+Yukon|yukon solitaire
+Forty Thieves|40 thieves
+Accordion
+Clock Solitaire|clock patience|clock
+Scorpion|scorpion solitaire
+Monte Carlo
+La Belle Lucie
+Calculation
+Montana|gaps
+Russian Solitaire
+Baker's Dozen
+# ---- poker and casino games
+Five-card stud|five card stud|5 card stud
+Razz
+Badugi
+Three Card Poker|3 card poker
+Caribbean Stud|caribbean stud poker
+Let It Ride
+Video Poker
+Chinese Poker|pusoy
+Short Deck|six plus holdem
+Andar Bahar
+# ---- games from around the world
+Twenty-nine|29
+Callbreak|call break
+Seep|sweep
+Mendicot|dehla pakad
+Sheng Ji|tractor|80 points
+Guandan
+Tong-its|tongits
+Loba
+Ronda
+Scala 40|scala quaranta
+Schnapsen
+Tarock
+Elfer Raus|elfer raus!
+Baloot
+Estimation
+400|arba meyeh
+Shelem
+Whot|whot!
+Spar
+Matatu
+Kadi
+Ruff and Honours
+Maw
+# ---- boxed card games
+Coup
+Unstable Unicorns
+Here to Slay
+Taco Cat Goat Cheese Pizza|taco cat
+Throw Throw Burrito
+Bears vs Babies
+Zombie Kittens
+Joking Hazard
+Superfight
+Kids Against Maturity
+Guillotine
+Bang|bang!
+Citadels
+Saboteur
+Bohnanza
+6 Nimmt|take 5|6 nimmt!
+No Thanks|no thanks!
+Coloretto
+Timeline
+Anomia
+Happy Salmon
+Scout
+Sea Salt and Paper|sea salt & paper
+Cockroach Poker
+Point Salad
+Arboretum
+Battle Line|schotten totten
+Star Realms
+Dominion
+Ascension
+San Juan
+Innovation
+7 Wonders
+The Fox in the Forest|fox in the forest
+Regicide
+Red7|red 7
+Hanamikoji
+Marvel Champions
+Android Netrunner|netrunner
+Legend of the Five Rings
+# ---- trading card games
+Disney Lorcana|lorcana
+One Piece Card Game|one piece cards|one piece tcg
+Digimon Card Game|digimon cards|digimon tcg
+Dragon Ball Super Card Game|dragon ball cards|dragon ball z cards
+Flesh and Blood
+Star Wars Unlimited
+Weiss Schwarz
+Cardfight Vanguard|vanguard
+Duel Masters
+Chaotic
+Riftbound
+Gundam Card Game
+# ---- card games played on a screen
+Marvel Snap
+Legends of Runeterra|runeterra
+Gwent
+Slay the Spire
+Balatro
+Inscryption
+Triple Triad
+Queen's Blood|queens blood
+Sabacc
+
+[drop]
+# Not card games: two tile games, a word game played on easels, a box of prompts for artists, two historic tarot
+# decks, a poker hand, and two entries nobody could place.
+Mahjong
+Rummikub
+Just One
+Oblique Strategies
+Tarot of Marseilles
+Visconti–Sforza Tarot
+Run
+Russia Without Putin
+Shuffle track
+# A rude name for President.
+president|kings and assholes
+
+[show]
+cheat|BS
+flux|Fluxx
+spit|Speed

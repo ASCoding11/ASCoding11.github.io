@@ -1,22 +1,96 @@
 prompt: 409 | Name a UK town or city ending in ton, ter, ham or ford
 # List "ukcities", filter ton$|ter$|ham$|ford$. A line must pass the filter as it is written ("puma" under "starts with P", even
 # where the list calls the animal a cougar). This prompt's own lines come before the list's.
+#
+# About 800 places pass. The endings point straight at the big names (Manchester, Birmingham, Oxford), then at
+# the "-hampton" and "-chester" cities and the football towns. After this file's lines the list's own said
+# lines that pass the filter follow in their order (Hamilton, Kidderminster, Dartford and so on), all at 70.
+# A place that passes only by a short name people really use (Stratford for Stratford-upon-Avon, Kingston,
+# Stockton, Leamington) is taken under that short name.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+manchester
+birmingham
+oxford
+--- 3
+nottingham
+brighton
+southampton
+leicester
+chester
+bradford
+exeter
+--- 10
+wolverhampton
+winchester
+gloucester
+worcester
+lancaster
+preston
+luton
+durham
+tottenham
+fulham
+west ham
+watford
+bolton
+northampton
+colchester
+doncaster
+hereford
+chichester
+stratford
+eton
+--- 30
+rotherham
+oldham
+brentford
+westminster
+salford
+chelmsford
+cheltenham
+stafford
+telford
+bedford
+guildford
+taunton
+warrington
+darlington
 
 [lure]
+# The trick picks: names everyone knows from another country that are real British towns too. Washington is
+# in Tyne and Wear, Boston in Lincolnshire, Wellington in Somerset, Houston in Renfrewshire, and Kingston is
+# Kingston upon Thames. (Wrexham is a lure from the list file.)
+washington
+boston
+wellington
+houston
+kingston
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Hand-written answers that are deep in this prompt (see the list file). None: the hand-written ones that pass
+# are all well known.
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# A real village in Nottinghamshire that Batman's city borrowed its name from, four towns whose spelling hides
+# how they are said (Towcester, Leominster, Cirencester, Uttoxeter), the carpet town, the abbey town by
+# Hadrian's Wall, and the Cheshire town of Mrs Gaskell's Cranford.
+gotham
+towcester
+leominster
+cirencester
+uttoxeter
+axminster
+hexham
+knutsford
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Nothing: no real answer is kept out by the filter.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Two towns that do not end in any of the four endings but come through on a data spelling (an Old English
+# name ending in "ham", a misspelling ending in "ton"). The list file drops those spellings, but both towns
+# ride in the rank line from the tail files with their spellings until the next full build, so they are
+# dropped here as well.
+rochdale
+folkestone

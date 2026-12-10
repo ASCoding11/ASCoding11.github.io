@@ -1,0 +1,92 @@
+list: planets_moons
+inherit: moons
+# Curated answers for the list "planets_moons" (bank file l-planets_moons.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   443 | Name a planet, dwarf planet or moon in our solar system
+# The eight planets, the five official dwarf planets, the far-out worlds most astronomers also count as dwarf
+# planets, and every named moon. The moons come from the "moons" file (inherit: its said lines follow this file's,
+# and its lures, gems, new answers, spellings and one drop come along), so a moon is only ever fixed in one place.
+# Then: node tools/curate.js check planets_moons
+
+[said]
+# Most said first: the planets a class names straight away, Pluto and our Moon inside the first ten, then the
+# famous moons and the other dwarf planets.
+earth
+mars
+jupiter
+--- 3
+saturn
+venus
+pluto
+mercury
+neptune
+uranus
+moon
+--- 10
+titan
+europa
+io
+ganymede
+ceres
+callisto
+eris
+phobos
+deimos
+makemake
+haumea
+enceladus
+triton
+charon
+mimas
+sedna
+miranda
+titania
+oberon
+rhea
+--- 30
+# Past here an answer scores 70. The moons file's said lines carry on from here.
+planet nine
+iapetus
+quaoar
+ariel
+dione
+tethys
+orcus
+gonggong
+umbriel
+hyperion
+phoebe
+
+[lure]
+
+[gem]
+
+[deep]
+
+[add]
+# ---- spellings for the planets and dwarf planets
+earth|terra|world|our planet|planet earth|tierra|blue planet|gaia|erth
+mars|red planet|planet mars|marz
+jupiter|jove|planet jupiter|jupitar|jupiter planet
+saturn|ringed planet|planet saturn|saturnus|satturn|saturn planet
+venus|planet venus|veenus|morning star|evening star
+mercury|planet mercury|mercery|murcury|mercurry|mecury|merkury
+neptune|planet neptune|neptunus|neptone
+uranus|planet uranus|uranos|ouranos|urainus|uranes|urannus
+pluto|planet pluto|134340 pluto|plutoe|ploto
+ceres|dwarf planet ceres|ceries|seres
+eris|136199 eris|eres
+haumea|haumeia|humea|hauema|haumia|136108 haumea
+makemake|make make|maki maki|makimaki|make-make|136472 makemake
+sedna|90377 sedna|sedena
+quaoar|quaor|kwawar|quaoor|quoar|50000 quaoar
+orcus|90482 orcus|orkus
+gonggong|gong gong|225088 gonggong|2007 or10|snow white
+planet nine|planet ix|ninth planet
+# ---- two more far-out worlds that the dwarf-planet counts of working astronomers include
+Salacia|120347 salacia|salatia
+2002 MS4|2002ms4|ms4
+
+[drop]
+
+[show]

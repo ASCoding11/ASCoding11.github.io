@@ -1,31 +1,699 @@
 list: starwarschars
-# Curated answers for the list "starwarschars" (bank file l-starwarschars.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "starwarschars" (bank file l-starwarschars.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
 #   557 | Name a Star Wars character
 #   558 | Name a Star Wars character whose name has a B in it   (filter b)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show starwarschars prints them).
+# The data brought hundreds of names from the old novels, comics and games. What it lacked was the screen era
+# since 2019: The Clone Wars and Rebels supporting casts, The Bad Batch, The Mandalorian and The Book of Boba Fett,
+# Obi-Wan Kenobi, Andor, Ahsoka, The Acolyte, Skeleton Crew, and from 2026 Maul: Shadow Lord and The Mandalorian
+# and Grogu (checked December 2026). The list already took stormtrooper, ewok, jawa and porg as answers, so the
+# other troopers, droids and creatures people picture are in on the same footing.
 # Then: node tools/curate.js check starwarschars
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class says first: Vader, Luke and Yoda, then the films' leads, then the streaming-era favourites.
+# Past the 30th line everything scores 70.
+darth vader
+luke skywalker
+yoda
+--- 3
+han solo
+princess leia
+chewbacca
+r2-d2
+obi-wan kenobi
+anakin skywalker
+grogu
+--- 10
+c-3po
+kylo ren
+rey
+the mandalorian
+emperor palpatine
+boba fett
+ahsoka tano
+bb-8
+darth maul
+jabba the hutt
+stormtrooper
+padme amidala
+finn
+jar jar binks
+general grievous
+qui-gon jinn
+lando calrissian
+mace windu
+poe dameron
+count dooku
+--- 30
+jango fett
+captain rex
+commander cody
+admiral ackbar
+grand moff tarkin
+captain phasma
+supreme leader snoke
+cad bane
+bo-katan kryze
+ezra bridger
+grand admiral thrawn
+cassian andor
+jyn erso
+moff gideon
+porg
+ewok
+jawa
+clone trooper
+wedge antilles
+general hux
+rose tico
+maz kanata
+wicket
+tusken raider
+watto
+sebulba
+k-2so
+asajj ventress
+savage opress
+sabine wren
+kanan jarrus
+hera syndulla
+zeb
+chopper
+cal kestis
+bd-1
+fennec shand
+cara dune
+greef karga
+ig-11
+kuiil
+the armorer
+omega
+hunter
+wrecker
+tech
+echo
+crosshair
+fives
+darth revan
+darth plagueis
+kit fisto
+plo koon
+aayla secura
+shaak ti
+luminara unduli
+ki-adi-mundi
+nute gunray
+boss nass
+owen lars
+beru
+shmi skywalker
+bail organa
+mon mothma
+lobot
+bib fortuna
+dengar
+saw gerrera
+orson krennic
+chirrut imwe
+baze malbus
+bodhi rook
+galen erso
+qira
+tobias beckett
+hondo ohnaka
+mara jade
+darth bane
+zorii bliss
+jannah
+vice admiral holdo
+luthen rael
+peli motto
+battle droid
+wampa
+rancor
+sarlacc
+tauntaun
+bantha
+biggs darklighter
+admiral piett
+yaddle
+reva
+grand inquisitor
+dexter jettster
+cobb vanth
+black krrsantan
+dedra meero
+syril karn
+baylan skoll
+shin hati
+l3-37
+droideka
+scout trooper
+royal guard
+satine kryze
+pre vizsla
+mother talzin
+barriss offee
+captain panaka
+commander wolffe
+bix caleen
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "deep cut" picks that lots of people make: the bounty hunters on Vader's bridge, Jabba's court, the pilot
+# who "can hold it", and the tiny droidsmith.
+greedo
+porkins
+salacious crumb
+bossk
+ig-88
+nien nunb
+max rebo
+babu frik
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The man running through Cloud City with what looks like an ice cream maker, the dealer Obi-Wan sends home to
+# rethink his life, the leader of the cantina band, the gambler with lobster claws for hands in Solo, the singer
+# at Jabba's palace, the wanted doctor who picks a fight with Luke, the long-necked Jedi Council member, and the
+# door technician from Jedi: Survivor.
+willrow hood
+elan sleazebaggano
+figrin d'an
+therm scissorpunch
+sy snootles
+dr evazan
+yarael poof
+rick the door technician
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings and short names for answers the list already has
+luke skywalker|luke|master skywalker|luke sky walker
+darth vader|vader|darth vadar|lord vader|darth vador|dark vader
+princess leia|leia|leia organa|general leia|leia skywalker|princes leia|princess leah|leah
+han solo|han|hans solo|captain solo
+yoda|master yoda|yodah
+chewbacca|chewie|chewy|chewbaca|chewbacka|chubaka
+r2-d2|r2d2|artoo|r2|r2 d2|artoo deetoo
+c-3po|c3po|threepio|c3p0|3po|see threepio|c 3po|c3 po
+obi-wan kenobi|obi wan|ben kenobi|kenobi|old ben|old ben kenobi|obiwan|obiwan kenobi|obi wan kanobi|obi
+anakin skywalker|anakin|ani|the chosen one|chosen one|annakin skywalker|anikin skywalker
+emperor palpatine|palpatine|darth sidious|the emperor|sidious|sheev palpatine|sheev|galactic emperor|lord sidious|palpatin
+kylo ren|ben solo|kylo|supreme leader kylo ren|kylo wren
+rey|rey skywalker|rey palpatine|rey from nowhere
+boba fett|bobba fett|boba|boba fet|bobafett
+jango fett|jango|jango fet
+ahsoka tano|ahsoka|ashoka|ashoka tano|snips|fulcrum
+the mandalorian|mando|din djarin|din|mandalorian|the mando
+finn|fn 2187|fn2187
+poe dameron|poe|po dameron
+jabba the hutt|jabba|jabba the hut|jaba the hutt|jaba the hut
+lando calrissian|lando|lando calrisian
+padme amidala|padme|queen amidala|amidala|senator amidala|padmay
+qui-gon jinn|qui gon|qui gon jinn|quigon|quigon jinn|qui gon jin
+mace windu|windu|master windu
+darth maul|maul|lord maul|darth mal
+general grievous|grievous|general grevious|grevious
+jar jar binks|jar jar|jarjar|jarjar binks
+stormtrooper|storm trooper|stormtroopers|imperial stormtrooper|first order stormtrooper
+count dooku|dooku|darth tyranus|tyranus|count duku
+captain rex|rex|commander rex|ct 7567
+commander cody|cody|cc 2224
+admiral ackbar|ackbar|akbar|admiral akbar
+grand moff tarkin|tarkin|wilhuff tarkin|governor tarkin|moff tarkin
+bo-katan kryze|bo katan|bokatan|bo katan kryze
+grand admiral thrawn|thrawn|admiral thrawn
+clone trooper|clone troopers|clones|clone|clonetrooper
+tusken raider|sand people|tusken|tuskens|tusken raiders|sandpeople|sand person
+maz kanata|maz
+bib fortuna|bib
+mon mothma|senator mothma
+bail organa|bail|senator organa
+owen lars|uncle owen|owen
+beru|aunt beru|beru lars|beru whitesun lars|beru whitesun
+nute gunray|gunray|viceroy gunray
+kit fisto|kit
+plo koon|plo
+aayla secura|aayla
+ki-adi-mundi|ki adi mundi|ki adi
+luminara unduli|luminara
+asajj ventress|ventress|asajj
+savage opress|savage
+hera syndulla|hera|general syndulla
+chopper|c1 10p|chop
+k-2so|k2so|k2|kay tuesso
+chirrut imwe|chirrut
+baze malbus|baze
+saw gerrera|saw
+galen erso|galen
+bodhi rook|bodhi
+qira|qi ra|lady qira
+tobias beckett|beckett
+cal kestis|cal
+fennec shand|fennec
+cara dune|cara
+greef karga|greef
+peli motto|peli
+max rebo|max rebo band
+mara jade|mara jade skywalker|mara
+babu frik|babu
+zorii bliss|zorii
+vice admiral holdo|holdo|admiral holdo|amilyn holdo
+porkins|jek porkins|jek tono porkins
+reva|reva sevander|third sister|inquisitor reva
+salacious crumb|salacious|salacious b crumb
+ponda baba|walrus man
+garindan|long snoot
+momaw nadon|hammerhead
+biggs darklighter|biggs
+admiral piett|piett|captain piett
+general veers|veers
+dexter jettster|dex
+zam wesell|zam
+poggle the lesser|poggle
+wat tambor|tambor
+yaddle|master yaddle
+grand inquisitor|the grand inquisitor|inquisitor
+second sister|trilla suduri|trilla
+enfys nest|enfys
+l3-37|l3|l337
+dryden vos|dryden
+unkar plutt|unkar
+cobb vanth|cobb|the marshal
+paz vizsla|paz
+dedra meero|dedra
+syril karn|syril
+kino loy|kino
+maarva andor|maarva
+b2emo|bee|b2
+black krrsantan|krrsantan|santo
+doctor aphra|aphra|dr aphra
+hk-47|hk 47|hk47
+bastila shan|bastila
+jaina solo|jaina
+jacen solo|jacen
+kyle katarn|kyle
+pre vizsla|pre vizla
+satine kryze|duchess satine|satine
+barriss offee|barriss|bariss offee
+quinlan vos|quinlan
+aurra sing|aurra
+jocasta nu|jocasta
+mas amedda|mas ameda
+agent kallus|kallus|alexsandr kallus
+wullf yularen|admiral yularen|yularen|colonel yularen
+gilad pellaeon|pellaeon|captain pellaeon
+morgan elsbeth|morgan
+baylan skoll|baylan
+shin hati|shin
+dr. pershing|dr pershing|pershing|doctor pershing
+kelleran beq|kelleran
+iden versio|iden
+cere junda|cere
+greez dritus|greez
+jan dodonna|general dodonna|dodonna
+crix madine|general madine|madine
+carlist rieekan|general rieekan|rieekan
+admiral raddus|raddus
+jon vander|gold leader|dutch vander
+lieutenant connix|kaydel ko connix|connix|kaydel connix
+snap wexley|temmin wexley|snap
+rotta the hutt|rotta|stinky
+gardulla the hutt|gardulla
+pateesa|rancor|the rancor|jabbas rancor
+r5-d4|r5 d4|r5
+# ---- troopers, droids and creatures everyone pictures (the list already takes stormtrooper, ewok, jawa and porg)
+Scout Trooper|scout troopers|biker scout
+Snowtrooper|snowtroopers
+Death Trooper|death troopers
+Shoretrooper|shoretroopers
+Sith Trooper|sith troopers
+Purge Trooper|purge troopers
+Royal Guard|emperors royal guard|imperial royal guard|red guard
+Praetorian Guard|elite praetorian guard|praetorian guards
+Knights of Ren|the knights of ren
+Battle Droid|b1 battle droid|battle droids|roger roger droid|b1
+Super Battle Droid|b2 battle droid|super battle droids
+Droideka|destroyer droid|droidekas
+Commando Droid|bx commando droid
+MagnaGuard|ig 100 magnaguard|magnaguards
+Tactical Droid
+Buzz Droid|buzz droids
+Pit Droid|pit droids
+Probe Droid|imperial probe droid|probot
+Gonk Droid|gonk|power droid
+Mouse Droid|mse 6
+Sarlacc|the sarlacc|sarlac
+Wampa|the wampa
+Tauntaun|tauntauns|ton ton
+Bantha|banthas
+Dewback
+Dianoga|trash compactor monster
+Space Slug|exogorth
+Mynock
+Krayt Dragon
+Mudhorn
+Mythosaur
+Loth-cat|lothcat
+Loth-wolf|lothwolf
+Purrgil
+Rathtar|rathtars
+Fathier
+Vulptex|crystal fox
+Blurrg
+Acklay
+Nexu
+Reek
+Zillo Beast
+Gamorrean Guard|gamorrean
+Ugnaught
+Cantina Band|modal nodes|figrin dan and the modal nodes|the cantina band
+# ---- the original trilogy
+Wuher|the bartender
+Zev Senesca|zev
+Wes Janson|janson
+Hobbie|derek klivian|hobbie klivian
+Willrow Hood|ice cream maker guy
+Klaatu
+Barada
+cassio tagge|tagge
+raymus antilles|captain antilles|captain raymus antilles
+# ---- the prequels
+Kitster|kitster banai
+Wald
+Ric Olie
+TC-14|tc 14
+Ratts Tyerell
+Gasgano
+Fode and Beed|fode|beed
+Commander Appo|appo
+Commander Thire|thire
+Commander Fox|fox
+Commander Wolffe|wolffe|wolfe
+Odd Ball|oddball
+# ---- The Clone Wars
+Captain Gregor|gregor
+Hevy
+Kix
+Tup
+Dogma
+Hardcase
+Waxer
+Boil
+99|clone 99
+Cutup
+Droidbait
+Korkie Kryze|korkie
+Lux Bonteri|lux
+Mina Bonteri
+Embo
+Sugi
+Latts Razzi
+C-21 Highsinger|highsinger
+Rako Hardeen|hardeen
+Moralo Eval
+Riff Tamson
+Prince Lee-Char|lee char|king lee char
+Admiral Trench|trench
+The Son|son
+The Daughter|daughter
+The Father|father
+Todo 360|todo
+WAC-47|wac 47
+Colonel Gascon|meebur gascon|gascon
+Tiplar
+Tiplee
+Osi Sobeck
+Prime Minister Almec|almec
+Rook Kast
+Gar Saxon
+Numa
+Whorm Loathsom
+Chairman Papanoida|papanoida
+Queen Miraj Scintel|miraj scintel
+Cato Parasitti
+Gungi
+Katooni
+Petro
+Morai
+Old Daka
+Feral
+Lom Pyke
+Marg Krim
+# ---- Rebels and Resistance
+Governor Pryce|arihnda pryce|pryce
+Eighth Brother
+Tseebo
+Cikatro Vizago|vizago
+Azmorigan
+Ryder Azadi
+Mart Mattin
+Zare Leonis
+Jai Kell
+AP-5|ap5
+Commander Sato|jun sato
+Ketsu Onyo|ketsu
+Rukh
+Minister Tua|maketh tua
+Commandant Aresko|aresko
+Taskmaster Grint|grint
+Admiral Konstantine|konstantine
+Vult Skerris
+Old Jho
+Ephraim Bridger
+Mira Bridger
+Dume
+Klik-Klak
+Tiber Saxon
+Ursa Wren
+Tristan Wren
+Fenn Rau
+Kalani
+Jacen Syndulla
+Neeku Vozo|neeku
+Tam Ryvora|tam
+Jarek Yeager|yeager
+Torra Doza|torra
+CB-23|cb23
+Commander Pyre
+Kragan Gorr
+Synara San
+Hype Fazon
+# ---- The Bad Batch
+Cid
+Phee Genoa|phee
+Doctor Hemlock|royce hemlock|hemlock|dr hemlock
+Emerie Karr|emerie
+Captain Howzer|howzer
+Mayday
+Scorch|commander scorch
+Gonky
+Lyana Hazard
+Shep Hazard
+Roland Durand
+Batcher
+Avi Singh|senator singh
+CX-2|cx2
+# ---- The Mandalorian, The Book of Boba Fett and the 2026 film
+Xi'an|xian
+Ran Malk|ranzar malk
+Burg
+Toro Calican
+Omera
+Winta
+Frog Lady
+The Mythrol|mythrol
+Gor Koresh
+Captain Bombardier|bombardier
+The Duchess|duchess
+Commissioner Helgait|helgait
+Brendol Hux
+Ragnar Vizsla|ragnar
+Gorian Shard|pirate king gorian shard
+Vane
+IG-12|ig12
+Lang
+Valin Hess
+Trapper Wolf
+Colonel Ward|ward
+The Twins|hutt twins|the hutt twins
+8D8
+Drash
+Skad
+Lortha Peel
+Dokk Strassi
+Camie|camie marstrap
+Fixer|laze loneozner
+# ---- Obi-Wan Kenobi, Andor, Ahsoka, The Acolyte and Skeleton Crew
+Haja Estree|haja
+Kawlan Roken|roken
+Vect Nokru
+NED-B|ned b
+Nari
+Freck
+Teeka
+Bix Caleen|bix
+Brasso
+Vel Sartha|vel
+Cinta Kaz|cinta
+Kleya Marki|kleya
+Karis Nemik|nemik
+Arvel Skeen|skeen
+Taramyn Barcona|taramyn
+Lieutenant Gorn|gorn
+Major Partagaz|partagaz|lio partagaz
+Supervisor Blevin|blevin
+Supervisor Heert|heert|attendant heert
+Perrin Fertha|perrin
+Leida Mothma|leida
+Tay Kolma
+Davo Sculdun
+Eedy Karn
+Wilmon Paak|wilmon
+Salman Paak
+Timm Karlo
+Sergeant Mosk|linus mosk
+Doctor Gorst|dr gorst
+Anto Kreegyr|kreegyr
+Kloris
+Erskin Semaj
+Carro Rylanz
+Enza Rylanz
+Thela
+Lezine
+Captain Kaido
+Captain Enoch|enoch
+Great Mothers|the great mothers|nightsister great mothers
+Noti
+Howler
+Osha Aniseya|osha
+Mae Aniseya|mae
+Master Sol|sol
+Qimir|the stranger
+Vernestra Rwoh|vernestra
+Jecki Lon|jecki
+Yord Fandar|yord
+Master Indara|indara
+Kelnacca
+Master Torbin|torbin
+Bazil
+Mother Aniseya
+Mother Koril
+Jod Na Nawood|jod|captain silvo|crimson jack
+Wim
+Fern
+KB
+Neel
+SM-33|sm 33
+Captain Brutus|brutus
+Kh'ymm|khymm
+Pokkit
+Tak Rennod|captain tak rennod
+Devon Izara
+Brander Lawson|captain brander lawson
+Two-Boots|two boots
+Looti Vario
+Eleventh Brother
+Ronin
+Lop
+T0-B1|tobi
+# ---- Rogue One, Solo and the sequels
+Bor Gullet
+Moroff
+Moloch
+Quay Tolsite
+Therm Scissorpunch
+Six Eyes|argus panox
+Tag and Bink
+Paige Tico|paige
+Tallie Lintra|tallie
+Jess Pava|jessika pava
+Ello Asty
+Admiral Statura
+Teedo
+Tasu Leech
+ME-8D9
+Sidon Ithano|crimson corsair
+Captain Canady|moden canady|canady
+Caretakers|lanai|the caretakers
+Temiri Blagg|broom boy
+Beaumont Kin|beaumont
+Klaud
+Aftab Ackbar
+Boolio
+Dathan
+Ren
+# ---- the games, the books and the comics
+Ninth Sister|masana tide
+Taron Malicos|malicos
+Bode Akuna|bode
+Dagan Gera
+Rayvis
+Turgle
+Zee|zn a4
+Kata Akuna
+Santari Khri
+Oggdo Bogdo
+Rick the Door Technician
+Calo Nord
+Trask Ulgo
+Del Meeko
+Gideon Hask
+Shriv Suurgav|shriv
+Zay Versio
+Garrick Versio
+Kay Vess
+Nix
+ND-5|nd5
+Sliro
+Jaylen Vrax
+PROXY
+Darth Momin|momin
+Triple-Zero|0 0 0|triple zero
+BT-1|beetee
+Sana Starros
+Vi Moradi
+Oga Garra
+DJ R-3X|dj rex|r 3x
+Avar Kriss
+Elzar Mann
+Stellan Gios
+Bell Zettifar
+Loden Greatstorm
+Burryaga
+Keeve Trennis
+Sskeer
+Marchion Ro
+Lourna Dee
+Porter Engle
+Reath Silas
+Geode
+Princess Kneesaa|kneesaa
+Gorax
+Jek-14|jek 14
+Dev Greebling
+Yesi Scala
+Darth Jar Jar
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The same character twice: the second name is now a spelling of the first (see [add]).
+chosen one
+galactic emperor
+beru lars
+jek porkins
+reva sevander
+# Titles and crowd labels, not characters.
+supreme chancellor
+rebel techs
+grizzly rebel
+rebel mp
+czerka corperation master control system
+# Two nonsense spellings the data attached.
+obi-wan kenobi|ratio tile
+anakin skywalker|allah gold
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+pateesa|Rancor
+ct-5597 "jesse"|Jesse

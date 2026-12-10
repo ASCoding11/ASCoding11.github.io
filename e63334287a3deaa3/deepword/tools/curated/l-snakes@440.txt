@@ -1,22 +1,211 @@
 prompt: 440 | Name a kind of python, boa, viper, cobra or rattlesnake
 # List "snakes", filter python|boa|viper|cobra|anaconda|adder|mamba|rattle|diamondback. A line must pass the filter as it is written ("puma" under "starts with P", even
 # where the list calls the animal a cougar). This prompt's own lines come before the list's.
+#
+# The filter only sees the words in a name, so it misses real vipers and rattlesnakes whose names do not say so
+# (copperhead, cottonmouth, sidewinder, bushmaster, fer de lance, lanceheads, habu, mamushi, cantils, massasauga)
+# and one python (woma): [add] lets them in. It also lets through snakes that only sound right (ladder snake has
+# "adder" in it, Zamboanga has "boa", viperine snakes are water snakes, false cobras and false boas say so
+# themselves, mole vipers are not vipers): [drop] takes them out.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# What a class of 100 says here, most said first.
+rattlesnake
+cobra
+python
+--- 3
+anaconda
+boa constrictor
+king cobra
+viper
+black mamba
+ball python
+copperhead
+--- 10
+burmese python
+reticulated python
+green anaconda
+diamondback
+adder
+pit viper
+timber rattlesnake
+rock python
+green tree python
+green mamba
+indian cobra
+rainbow boa
+carpet python
+egyptian cobra
+russells viper
+horned viper
+eyelash viper
+bushmaster
+fer de lance
+saw scaled viper
+--- 30
+# Past here an answer scores 70: the next ones a snake fan gives, then the everyday name with a place, a colour
+# or "common" in front of it.
+indian python
+monocled cobra
+cape cobra
+forest cobra
+yellow anaconda
+mojave rattlesnake
+pygmy rattlesnake
+childrens python
+diamond python
+rubber boa
+rosy boa
+sand boa
+tree boa
+bush viper
+eastern diamondback rattlesnake
+western diamondback rattlesnake
+western rattlesnake
+prairie rattlesnake
+common death adder
+moccasins
+blood python
+spotted python
+olive python
+black-headed python
+amethystine python
+water python
+white-lipped python
+borneo python
+southern african rock python
+amazon tree boa
+cuban boa
+jamaican boa
+puerto rican boa
+central american boa
+madagascar boa
+dumeril's boa
+brazilian rainbow boa
+colombian rainbow boa
+kenyan sand boa
+arabian sand boa
+dwarf boas
+northern green anaconda
+bolivian anaconda
+chinese cobra
+philippine cobra
+desert cobra
+arabian cobra
+caspian cobra
+andaman cobra
+black-necked spitting cobra
+mozambique spitting cobra
+red spitting cobra
+siamese spitting cobra
+javan spitting cobra
+equatorial spitting cobra
+western green mamba
+jameson's mamba
+aspic viper
+horned desert viper
+palestine viper
+desert viper
+mountain viper
+forest vipers
+malayan pit viper
+bamboo pit viper
+white-lipped pit viper
+black-tailed rattlesnake
+tiger rattlesnake
+speckled rattlesnake
+rock rattlesnake
+red diamond rattlesnake
+southern pacific rattlesnake
+great basin rattlesnake
 
 [lure]
+# The "clever" picks lots of people reach for.
+titanoboa
+sidewinder
+water moccasin
+gaboon viper
+puff adder
+death adder
+spitting cobra
+emerald tree boa
 
 [deep]
 # Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real, findable, and a joy to think of: the viper with a fake spider on its tail, the one with horns on its
+# nose and a quilt for a skin, the python with no heat pits that hunts in burrows, the cobra cousin that spits
+# and plays dead, the island viper so deadly its home is closed to visitors, the swamp rattler with the
+# Ojibwe name, Okinawa's pit viper, and the one said to let you walk a hundred paces.
+spider-tailed horned viper
+rhinoceros viper
+woma
+rinkhals
+lancehead
+massasauga
+habu
+chinese moccasin
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Real vipers, rattlesnakes and one python that the filter cannot see, because the name does not say what
+# they are. All of these are answers the list already has.
+copperhead
+sidewinder
+water moccasin
+bushmaster
+fer de lance
+lancehead
+habu
+mamushi
+massasauga
+woma
+rinkhals
+moccasins
+chinese moccasin
+mexican cantil
+taylor's cantil
+yucatecan cantil
+jararaca
+jararacussu
+urutu
+rock mamushi
+ussuri mamushi
+atlantic bushmaster
+sao paulo lancehead
+caatinga lancehead
+alcatrazes lancehead
+cerrado lancehead
+piraja's lancehead
+saint lucia lancehead
+lojan lancehead
+sanzinia
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The name has one of the filter's words in it, but the snake is none of the five.
+# "adder" inside "ladder", "boa" inside "Zamboanga", "rattle" in a rat snake's nickname:
+ladder snake
+hoge's keelback
+zamboanga burrowing snake
+arboreal rat snake
+# water snakes and a sea snake named for looking like a viper:
+viperine snake
+viperine seasnake
+diamond-backed watersnake
+# a coral snake with "American cobra" as an old nickname:
+eastern coral snake
+# false cobras and false boas (the name says so), and the pet-shop false water cobra:
+false cobra
+big-eyed mountain keelback
+karl schmidt's false cobra
+bamboo false cobra
+baram false cobra
+false water cobra
+crowned false boa
+paraná false boa
+# a small burrowing snake from Fiji that is not a cobra:
+fiji cobra
+# mole vipers and stiletto snakes, which are not vipers:
+mole viper
+israeli burrowing asp
+bibron's stiletto snake

@@ -2,29 +2,250 @@ list: bones
 # Curated answers for the list "bones" (bank file l-bones.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   260 | Name a bone in the human body
-# One answer per line, in any spelling the list accepts (node tools/curate.js show bones prints them).
+# Close to a closed set: every named bone of the adult skeleton, with the everyday name (collarbone, kneecap,
+# funny bone, shin) as a spelling of the proper bone. The data listed many bones twice ("Frontal" beside
+# "frontal bone"), single numbered bones (third metacarpal), bumps and hollows on bones, and kinds of bone
+# (long bone): see [drop]. Teeth and cartilage are not bones and stay out.
 # Then: node tools/curate.js check bones
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the three everyone knows, then the arms, legs and trunk, then the school-diagram names.
+skull
+femur
+ribs
+--- 3
+spine
+humerus
+tibia
+pelvis
+collarbone
+kneecap
+jaw
+--- 10
+fibula
+radius
+ulna
+sternum
+scapula
+vertebrae
+tailbone
+phalanges
+carpals
+metacarpals
+tarsals
+metatarsals
+sacrum
+zygomatic
+calcaneus
+maxilla
+ilium
+talus
+frontal bone
+temporal bone
+--- 30
+# Past here an answer scores 70: on the classroom skeleton poster, but few say them first.
+parietal
+occipital
+nasal bone
+cervical vertebrae
+lumbar vertebrae
+thoracic vertebrae
+ischium
+pubis
+axis
+scaphoid
+sesamoid
+cuboid
+navicular
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "smallest bone in the body" trivia answers, which is exactly why lots of people say them.
+stapes
+malleus
+incus
+hyoid
+ossicles
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Atlas holds up the head as its namesake held up the sky. Vomer is the thin blade that splits the nose, pisiform
+# the pea in the wrist, hamate the one with the hook, sphenoid the butterfly in the middle of the skull.
+atlas
+vomer
+pisiform
+hamate
+sphenoid
+xiphoid process
+lunate
+cuneiform
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for bones the list already has
+skull|calvaria|skullcap|skull cap|crania|cranial bones|braincase|cranial bone|head bone
+femur|femer|femor|upper leg bone|thigh
+ribs|rib cage|ribcage|floating rib|floating ribs|false rib|false ribs|true rib|true ribs|rib bone|rib bones|costae|eleventh rib|twelfth rib|first rib|cervical rib
+spine|back bone|vertebral column|spinal bones|spine bones
+humerus|upper arm bone|humorous|humerus bone
+tibia|tibia bone|tibial bone|shin bones
+pelvis|hips|hip bones|pelvic girdle|os coxae|pelvic bone|pelvus|hipbones
+collarbone|collar bones|clavicles|clavicel|clavacle|clavicule
+jaw|jaw bone|jaw bones|lower jaw|lower jawbone|mandable|mandibular bone|jawbones
+kneecap|knee cap bone|patellar|patella bone|knee bone|kneecaps
+fibula|fibula bone|fibulla
+sternum|sternem|chest bone|chestbone|breast plate
+scapula|scapular|shoulder blades|scapulae|scapulas|shoulder blade bone
+radius|radious
+ulna|ulnar|ulnar bone
+vertebrae|vertebras|vertabra|vertebrea|vertibrae|vertebrate|spinal vertebrae
+tailbone|coccygeal vertebra|coccygeal vertebrae|coccix|coccygeal bone|tail bones
+phalanges|phalange|phalanxes|falanges|philanges|toe bone|toe bones|finger bone|phalanx of finger|phalanx of foot|proximal phalanx|proximal phalanges|middle phalanx|middle phalanges|intermediate phalanges|intermediate phalanx|distal phalanx|distal phalanges|middle phalanx of foot|distal phalanx of finger|digit bones|thumb bone|fingers and toes bones
+metacarpals|metacarpal|metacarpal bones|metacarpus|hand bones|hand bone|palm bones|first metacarpal bone|second metacarpal bone|third metacarpal bone|fourth metacarpal bone|fifth metacarpal bone|first metacarpal|second metacarpal|third metacarpal|fourth metacarpal|fifth metacarpal|metacarple|metacarples
+metatarsals|metatarsal|metatarsal bones|metatarsus|foot bones|foot bone|first metatarsal bone|second metatarsal bone|third metatarsal bone|fourth metatarsal bone|fifth metatarsal bone|first metatarsal|second metatarsal|third metatarsal|fourth metatarsal|fifth metatarsal|metatarsel
+carpals|carpal|carpal bones|carpus|wristbone|wrist bone|wrist bones|wristbones|carples
+tarsals|tarsal|tarsels|tarsal bone
+sacrum|sacral vertebrae|sacral bone|sacral vertebra|os sacrum
+stapes|stirrup bone|stapes stirrup|stapedius bone
+calcaneus|heel|calcaneum|calcaneous|heelbone|os calcis|calcaneal bone
+zygomatic|cheek bone|cheekbones|cheek bones|zygomatic arch|zygomatics
+ilium|ilium bone|illium|iliac crest
+ischium|sit bone|sit bones|sitting bones|sitz bone|sitz bones|ischial bone
+pubis|pubic bones|pubis bone
+maxilla|maxillary bone|upper jaw bone|maxillae|maxila
+incus|anvil bone
+malleus|hammer bone|maleus
+hyoid|hyoid bone|lingual bone|tongue bone|hiyoid
+atlas|atlas vertebra|atlas bone|c1
+axis|axis bone|c2
+talus|tallus|talus bone of the ankle
+cuboid|cuboid bone
+navicular|navicular bone|navicular bone of the foot
+cuneiform|cuneiform bones|cuneiforms|medial cuneiform|intermediate cuneiform|lateral cuneiform|medial cuneiform bone|intermediate cuneiform bone|lateral cuneiform bone|first cuneiform|second cuneiform|third cuneiform|cuniform
+scaphoid|carpal scaphoid|wrist scaphoid|scafoid
+lunate|lunate bone|semilunar bone|semilunar
+triquetrum|triquetral|triquetrum bone
+pisiform|pea bone|pisaform
+trapezium|greater multangular
+trapezoid|trapezoid bone|lesser multangular
+capitate|capitate bone|os magnum|capitatum
+hamate|hamate bone|unciform|unciform bone|hamatum
+nasal bone|nasal|nasal bones|nose bone|bridge of the nose
+frontal bone|frontal|forehead bone|brow bone|forehead|browbone
+parietal|parietal bone|parietal bones|parietals
+temporal bone|temporal|temporal bones|temple bone
+occipital|occipital bone|occiput|occipitals
+sphenoid|sphenoid bone|sphenoidal bone|butterfly bone|sphanoid
+ethmoid|ethmoid bone|ethmoidal bone|ethmoyd
+lacrimal|lacrimal bone|lacrimal bones|tear bone|lachrymal bone
+vomer|vomer of the nose
+palatine|palatine bone|palatine bones|palate bone
+sesamoid|sesamoid bone|sesamoid bones|sesamoids
+xiphoid process|xiphoid|xyphoid|xiphisternum|xyphoid process|ziphoid|xiphoid bone|ziphoid process
+cervical vertebrae|cervical vertebra|cervical spine|neck bones|neck bone|neck vertebrae|c3|c4|c5|c6|c7|c3 vertebra|c7 vertebra|cervical|vertebra prominens
+thoracic vertebrae|thoracic vertebra|thoracic spine|thoracic|dorsal vertebrae|t1|t12
+lumbar vertebrae|lumbar vertebra|lumbar spine|lumbar|lumbar bones|l1|l2|l3|l4|l5|lower back bones
+inferior nasal concha|nasal concha|inferior concha|inferior turbinate|turbinate|turbinate bone|nasal conchae|inferior nasal conchae|concha|turbinates
+ossicles|ear bones|ear bone|auditory ossicles|ear ossicles|middle ear bones|ossicle
+wormian bones|wormian bone|sutural bones|sutural bone
+# ---- bones the list was missing
+# The top plate of the breastbone, where the collarbones meet it.
+Manubrium|manubrium of the sternum|manubrium sterni
+# The little bean-shaped sesamoid behind the knee that only some people have.
+Fabella
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# The same bone under a second name: dropped, and the name given to the bone as a spelling above.
+frontal
+nasal
+temporal
+carpal bones
+hyoid bone
+occipital bone
+metatarsal bones
+sesamoid bone
+sphenoid bone
+palatine bone
+parietal bone
+metacarpal bones
+ethmoid bone
+lacrimal bone
+hamate bone
+navicular bone
+lunate bone
+cuboid bone
+capitate bone
+trapezoid bone
+cuneiform bones
+calvaria
+crania
+cranial bones
+jaw bones
+brow bone
+toe bone
+wristbone
+ankle bones
+coccygeal vertebra
+# One bone of a set the list already has as one answer (ribs, phalanges, metacarpals, metatarsals, cuneiform).
+floating rib
+false rib
+true rib
+eleventh rib
+cervical rib
+intermediate phalanges
+distal phalanges
+phalanx of finger
+proximal phalanx
+phalanx of foot
+middle phalanx of foot
+distal phalanx of finger
+first metacarpal bone
+second metacarpal bone
+third metacarpal bone
+fourth metacarpal bone
+fifth metacarpal bone
+first metatarsal bone
+second metatarsal bone
+third metatarsal bone
+fourth metatarsal bone
+fifth metatarsal bone
+lateral cuneiform bone
+medial cuneiform bone
+intermediate cuneiform bone
+c3 vertebra
+c7 vertebra
+# Kinds of bone and loose groups, not a bone.
+long bone
+flat bone
+short bone
+irregular bone
+pneumatized bone
+arm bones
+forearm bones
+limb bones
+# A bump, ridge or hollow on a bone, not a bone.
+malleolus
+lateral epicondyle of the humerus
+lateral parts of occipital bone
+tuberosity of the tibia
+pterygopalatine fossa
+intrajugular process of occipital bone
+sacral promontory
+sinus tarsi
+ala of sacrum
+# Not separate bones in a human adult: the premaxilla and interparietal fuse before birth, the os centrale and
+# os trigonum are rare extras.
+premaxilla
+interparietal bone
+os trigonum
+os centrale
+# Wrong spellings the hand-written list carries.
+humerus|bone bone
+trapezium|trapazoid
+cuboid|rectangular prism
+cuboid|rectangular cuboid
+sacrum|sakral vertebra huecos
+navicular|scaphoid bone
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+zygomatic|Cheekbone (zygomatic)
+calcaneus|Heel bone (calcaneus)

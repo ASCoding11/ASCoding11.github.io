@@ -1,0 +1,494 @@
+list: icecream
+# Curated answers for the list "icecream" (bank file l-icecream.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   117 | Name an ice cream flavor
+# Open-ended: the scoop-shop board, the tubs with brand names, gelato and sorbet flavours, what other countries
+# scoop (kulfi, ube, lucuma, salep), candy-bar and dessert flavours, and the odd ones a shop really has sold.
+# The hand-written list has a few doubles (bubblegum and bubble gum, cotton candy and candy floss): both halves
+# are ranked so neither scores as a deep find.
+# Then: node tools/curate.js check icecream
+
+[said]
+# What a class says, most said first: the three everyone names, then the rest of the tub aisle.
+vanilla
+chocolate
+strawberry
+--- 3
+mint chocolate chip
+cookies and cream
+cookie dough
+rocky road
+butter pecan
+neapolitan
+caramel
+--- 10
+coffee
+birthday cake
+chocolate chip
+cherry
+peanut butter
+moose tracks
+banana
+lemon
+mango
+coconut
+orange sherbet
+rainbow sherbet
+french vanilla
+twist
+raspberry
+peach
+butterscotch
+fudge
+brownie
+s'mores
+--- 30
+# Past here an answer scores 70: on plenty of menus, but few people say it first.
+blueberry
+pralines and cream
+cherry garcia
+chunky monkey
+phish food
+half baked
+triple chocolate
+orange creamsicle
+pineapple
+honeycomb
+biscoff
+dulce de leche
+toffee
+cheesecake
+strawberry cheesecake
+hazelnut
+black raspberry
+lime
+orange
+pumpkin
+peppermint
+eggnog
+mocha
+espresso
+white chocolate
+dark chocolate
+milk chocolate
+maple walnut
+maple
+banana split
+key lime pie
+red velvet
+tutti frutti
+snickers
+twix
+kit kat
+m&ms
+reeses peanut butter cup
+chocolate fudge brownie
+chocolate peanut butter
+chocolate mint
+blackberry
+watermelon
+grape
+apple pie
+cinnamon
+almond
+pecan
+walnut
+tiramisu
+yogurt
+custard
+sweet cream
+plain
+cream
+sprinkles
+blue raspberry
+lemon sherbet
+lime sherbet
+raspberry sorbet
+strawberry sorbet
+mixed berry
+strawberry banana
+strawberries and cream
+caramel fudge
+vanilla chocolate chip
+vanilla fudge
+chocolate marshmallow
+bubble gum
+bubblegum blue
+candy floss
+smore
+toffee fudge
+brownie batter
+honey
+coconut pineapple
+kiwi
+apple
+passion fruit
+mint oreo
+cookies and milk
+heath bar crunch
+strawberry shortcake
+pumpkin pie
+cinnamon bun
+hot chocolate
+cappuccino
+java chip
+madagascar vanilla
+turtle
+praline
+pecan pie
+peach cobbler
+lemonade
+cola
+cream soda
+fruit punch
+gummy bear
+jelly bean
+candy corn
+caramel apple
+unicorn
+play dough
+donut
+pancake
+churro
+french toast
+banana pudding
+carrot cake
+root beer
+cookie monster
+
+[lure]
+# The "nobody else will say this" flavours that half the room says.
+pistachio
+rum raisin
+green tea
+bubblegum
+cotton candy
+superman
+spumoni
+bacon
+
+[gem]
+# Real flavours a few people will know: the purple yam of the Philippines, the grey Japanese favourite, Canada's
+# orange and black-licorice swirl, the mystery blue of the American Midwest, the one fancy shops drizzle from a
+# bottle, the milk left at the bottom of the bowl, the Irish one made with toasted crumbs, and gelato's
+# chocolate-shard vanilla.
+ube
+black sesame
+tiger tail
+blue moon
+olive oil
+cereal milk
+brown bread
+stracciatella
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+vanilla|plain vanilla|old fashioned vanilla|vanella|vannila|vanilla ice cream|homemade vanilla|mexican vanilla|vaniglia|vanille|vainilla|vinila
+chocolate|chocolate ice cream|dutch chocolate|chocolate chocolate|choco|chocolet|chocalate|chocklate|rich chocolate|classic chocolate|schokolade|chocolatte
+strawberry|strawberry ice cream|strawberries|fresh strawberry|strawberrie|stawberry|very berry strawberry|roasted strawberry|fraise|erdbeere|strawbarry
+mint chocolate chip|mint chocolate chips|mint n chip|mint and chip|mint choc chips|mint chip ice cream|mintchip|mint cholate chip|menta|mint chocolate chip ice cream|mint chocolate chunk
+cookies and cream|cookies n creme|oreo cookie|oreos|cookie n cream|cookies cream|cookies and cream ice cream|oreo ice cream|cookies in cream|hydrox|cookies n cream ice cream|oreo cookies and cream
+cookie dough|cookie doh|choc chip cookie dough|chocolate chip cookie|cookie dough ice cream|cooky dough|cookie dough chunk
+rocky road|rocky rd|rocky rode|rockey road
+pistachio|pistachio almond|pistachio nut|pistasio|pistacchio|pistachios|sicilian pistachio|bronte pistachio|fistik
+coffee|coffe|cofee|kona coffee|cold brew|coffee bean|java|caffe|filter coffee|cafe
+caramel|caramel ice cream|caramal|caramel ripple|caramel ribbon|karamel|salted caramel swirl|caramel sea salt|caramel beurre sale|salted butter caramel
+butter pecan|buttered pecan|butter pecon|butter peacan|butter pecan ice cream|old fashioned butter pecan
+neapolitan|napoleon|neapolitan ice cream|napolitano|neapoliton|harlequin
+chocolate chip|chocolate chip ice cream|chocolate chunk|choc chunk|chocolate flake
+cherry|cherries|cherry ice cream|bing cherry|maraschino cherry|cherrie|cherry ripple|burgundy cherry|cherries jubilee
+mango|mango ice cream|mangoe|mango tango|mango sorbetto
+coconut|coconut ice cream|toasted coconut|coconut cream|coconut milk|coco|coconut sorbet|cocco
+peanut butter|pb|peanut butter swirl|peanut butter ice cream|peanutbutter|peanut butter fudge|peanut butter ripple
+bubblegum|pink bubblegum|bubblegum ice cream|bubble gum flavor
+birthday cake|birthday cake ice cream|cake batter ice cream|birthday|confetti cake|bday cake|birthday cake remix|yellow cake|vanilla cake|cupcake|cake mix
+honeycomb|honey comb|cinder toffee|crunchie|sponge toffee|sea foam|violet crumble
+biscoff|lotus|lotus biscoff|biscoff cookie
+triple chocolate|chocolate overload|chocoholic|chocolate lovers|chocolate decadence|chocolate therapy|double choc|triple choc|chocolate trio|devils food
+pineapple|pineapple ice cream|pineapple whip
+orange creamsicle|dreamsicle|orange dreamsicle|creamsicle orange|orange vanilla|orange cream swirl|orange creamcicle|fifty fifty
+twist|vanilla chocolate swirl|chocolate vanilla swirl|soft serve twist|twist cone
+lemon|lemon ice cream|lemon sorbetto|lemon custard|lemon gelato|lemmon|zitrone
+banana|banana ice cream|banana nut|banana cream|banana cream pie|banana fudge
+rum raisin|rum and raisin|rum n raisin|malaga|rum raisen|rhum raisin|rum raison
+cotton candy|cotton candy ice cream|cottoncandy|blue cotton candy|pink cotton candy
+moose tracks|moose track|denali moose tracks|mousetracks
+chunky monkey|chunkey monkey|ben and jerrys chunky monkey
+cherry garcia|cherries garcia|cherry garcia ice cream
+phish food|fish food
+pralines and cream|pralines n cream|praline and cream|pralines and creme|pralines n creme|southern praline
+dulce de leche|dulce|dulce de leche swirl|doce de leite|arequipe|cajeta|manjar
+tiramisu|tiramasu|tirimisu
+green tea|matcha ice cream|green tea ice cream|macha|maccha|matcha latte
+black sesame|kuro goma|black sesame seed|goma|kurogoma
+ube|ube ice cream|purple yam|ube halaya|ube macapuno|ube keso
+taro|taro ice cream|taro root|yam
+lavender|lavendar|lavande
+maple walnut|maple nut|maple walnut ice cream|maple pecan
+black raspberry|black raspberry chip|black raspberry chocolate chip|black rasberry
+raspberry|raspberries|razzleberry|rasberry ripple|raspberry swirl|red raspberry|raspberry ice cream|framboise
+blueberry|blueberries|blueberry ice cream|wild blueberry|blueberry swirl|blueberry pie
+peach|peaches|peach ice cream|fresh peach|georgia peach|peach melba|nectarine
+orange sherbet|orange sorbet|sherbit|shurbert|orange sherbit|sherbet ice cream
+rainbow sherbet|rainbow sorbet|rainbow sherbit|rainbow ice cream|rainbow swirl
+passion fruit|passionfruit|passion fruit sorbet|maracuya|lilikoi|parcha
+hazelnut|hazelnuts|hazel nut|nutella ice cream|hazelnut gelato|noisette|haselnuss
+stracciatella|straciatella|stracciatela|stratchiatella|straciatela|flocos
+spumoni|spumone|spimoni
+fudge|fudge ice cream|chocolate fudge swirl|fudge sundae|hot fudge sundae|fudge royale|fudge tracks
+brownie|brownies|brownie bite|brownie ice cream|brownie chunk|brownie sundae
+cinnamon|cinnamon ice cream|cinnamon swirl|cinamon|canela
+earl grey|earl gray|earl grey tea|london fog
+chai|chai tea|masala chai|chai spice|karak|karak chai
+mocha|mocha ice cream|moka|mocca|mocha fudge|mocha swirl
+espresso|espresso chip|expresso|espresso bean|affogato
+white chocolate|white chocolate raspberry|white chocolate chip
+peppermint|peppermint ice cream|peppermint bark|peppermint candy|pepermint|pink peppermint|peppermint crunch|polka
+eggnog|egg nog|egg nogg
+pumpkin|pumpkin ice cream|pumpkin cheesecake|pumkin
+cheesecake|cheesecake ice cream|plain cheesecake
+strawberry cheesecake|strawberry cheescake|strawberry cheese cake
+toffee|toffee ice cream|toffee bar|toffee chip|skor|daim|toffee pecan
+butterscotch|butterscotch ripple|butterscotch swirl|butter scotch|butterscotch ice cream|buterscotch
+almond|almonds|burnt almond|roasted almond|almond fudge|chocolate almond|almond chip|mandorla|badam|kesar badam
+walnut|walnuts|black walnut
+superman|superman ice cream|super man|rainbow superman|scooperman|superhero
+blue moon|bluemoon|blue moon ice cream
+tutti frutti|tutti fruity|tooty fruity|tutti fruitti|tuttifrutti|tutty fruity|tooti frooti
+grape|grape ice cream|grape sherbet|grape sorbet|concord grape|shine muscat
+watermelon|watermelon sherbet|watermelon sorbet|watermelon ice
+ferrero rocher|ferrero roche|rocher
+snickers|snickers ice cream|snicker
+m&ms|m and m|mms|m ms|smarties
+reeses peanut butter cup|reeses cup|reeses pieces
+half baked|halfbaked|ben and jerrys half baked
+banana split|bannana split|banana split ice cream
+key lime pie|keylime pie|keylime|key lime ice cream
+red velvet|red velvet cupcake|redvelvet
+black forest|black forest cake|black forest gateau|schwarzwald
+chocolate peanut butter|chocolate peanut butter cup|peanut butter and chocolate|choc peanut butter|chocolate pb
+chocolate orange|orange chocolate|terrys chocolate orange|jaffa cake
+chocolate mint|after eight|after dinner mint|mint aero|peppermint patty|york peppermint pattie|junior mints|andes mint|thin mint|thin mints|grasshopper|grasshopper pie
+chocolate hazelnut|hazelnut chocolate|baci
+chocolate marshmallow|marshmallow swirl|marshmallow ice cream|marshmellow|chocolate marshmallow swirl|marshmallow fluff
+milk chocolate|chocolate milk
+malted milk|malted|chocolate malt|malted milk ball|whoppers|maltesers|malteser|malt ball|horlicks
+sea salt caramel pretzel|salted pretzel|caramel pretzel|pretzels|chocolate covered pretzel|salted caramel pretzel
+caramel popcorn|buttered popcorn|popcorn ice cream|caramel corn|kettle corn|cracker jack
+butterbeer|butter beer|harry potter butterbeer
+turtle|turtles|turtle sundae|turtle ice cream|caramel pecan
+mississippi mud|mud pie|mississippi mud pie|mudslide
+mixed berry|berries|mixed berries|wildberry|wild berry|triple berry|very berry|summer berries|berry swirl|frutti di bosco
+strawberries and cream|fresas con crema|strawberry milk|strawberry milkshake
+tangerine|clementine|satsuma|mandarin orange|mikan
+plum|damson|greengage|ume
+lychee|litchi|lichi|lychee sorbet|lychee rose
+jackfruit|langka
+avocado|avocado ice cream|abacate|aguacate
+soursop|guanabana|graviola
+sweet corn|elote|milho verde|mais queso
+sweet potato|murasaki imo|beni imo|okinawan sweet potato
+sitaphal|cherimoya|chirimoya|atis
+guava|guava chili|amrood|guayaba
+tender coconut|buko|young coconut|buko salad
+milk tea|boba milk tea|boba ice cream|brown sugar boba|brown sugar milk tea|tapioca milk tea|royal milk tea
+mochi|mochi ice cream
+melon|melon ice cream|rockmelon|musk melon|honeydew melon|melona|korean melon
+kulfi|kulfi ice cream|indian ice cream|kesar kulfi|kulfee|qulfi
+salep|booza|bouza|sahlab|maras dondurma
+falooda|faloodeh|faludeh
+cardamom|elaichi|kesar elaichi
+licorice|black licorice|liquorice ice cream|licorish|lakrids|liquirizia|reglisse
+cloudberry|hjortron|lakka|multe
+custard|egg custard|french custard|egg
+creme brulee|creme brule|cream brulee
+zabaglione|sambayon
+yogurt|froyo|fro yo|tart yogurt|plain yogurt|yogurt ice cream|natural yogurt|plain tart
+rice|arroz con leche|riso
+oat|oatmeal cream pie|oatmeal creme pie|oatmeal raisin|oatmeal raisin cookie
+churro|churros|churro ice cream
+hibiscus|bissap|sorrel|agua de jamaica|zobo
+honey|manuka honey|honey ice cream|wildflower honey
+pine nut|pinoli|pinolata|pinon
+durian|durian ice cream|musang king|mao shan wang
+unicorn|mermaid
+play dough|playdoh
+blue raspberry|blue rasberry|blue razzberry|blue raspberry sherbet
+cola|cherry cola
+lemonade|strawberry lemonade
+lemon curd|lemon bar|lemon pie|lemon tart
+cereal milk|cap n crunch|captain crunch|cinnamon toast crunch|corn flakes|cornflake|frosted flakes
+plain|milk ice cream|fresh milk|leche|hokkaido milk|whole milk|fior di latte gelato
+cream|fresh cream|cream ice cream|jersey cream|panna
+clotted cream|kaymak
+rose milk|bandung
+the tonight dough|tonight dough ice cream
+candy floss|candyfloss
+
+# ---- tubs and scoop-shop names
+New York Super Fudge Chunk|super fudge chunk|ny super fudge chunk
+Everything But The...|everything but the kitchen sink|kitchen sink
+Gold Medal Ribbon
+World Class Chocolate
+Love Potion 31|love potion
+Baseball Nut
+Cookie Two Step
+Cookie Monster|blue monster|monster cookie|cookie monster ice cream
+Buckeye|buckeye blitz|buckeye bites
+Grape-Nuts|grape nut|grapenut|grape nuts
+Frozen pudding
+Teaberry
+Creole cream cheese
+Bananas Foster|banana foster|bananas foster ice cream
+Coffee cookies and cream|coffee oreo|coffee cookie
+Root beer|root beer float|rootbeer|root beer swirl|sarsaparilla
+Waffle cone|waffle cone swirl|waffle cone crunch|sugar cone|drumstick
+Graham cracker|graham central station|graham|graham cracker swirl
+Snickerdoodle|snicker doodle|cinnamon cookie
+Sugar cookie|sugar cookies|frosted sugar cookie|christmas cookie
+Circus animal cookie|circus animal|animal cookie|animal cracker
+Fruity cereal|fruity pebbles|froot loops|fruit loops|lucky charms|trix
+Popping candy|pop rocks|firecracker
+Cosmic brownie|cosmic brownies
+Peanut butter and jelly|pb and j|pbj|peanut butter jelly
+
+# ---- candy bars and chocolate
+Butterfinger|butterfinger crunch
+Milky Way|mars bar|mars
+Coconut chocolate|bounty|mounds|almond joy|coconut almond fudge|coconut almond chip|chocolate coconut|coconut fudge|coconut almond
+Raffaello
+Toblerone
+Samoas|samoa|caramel delites|caramel coconut cookie
+Tim Tam|timtam
+Ovaltine|ovomaltine
+Milo|milo dinosaur
+Chocolate covered strawberry|chocolate strawberry|strawberry chocolate|chocolate dipped strawberry|strawberry chocolate chip
+Cherry cordial|chocolate covered cherry|chocolate cherry
+Chocolate banana|chocolate covered banana|banana chocolate chip|banana chip
+Chocolate raspberry|raspberry truffle|chocolate raspberry truffle|raspberry chocolate
+Chocolate caramel|caramel chocolate|rolo|caramello|caramel cup|chocolate caramel swirl
+Chocolate truffle|chocolate ganache|ganache
+Mexican chocolate|mexican hot chocolate|abuelita|chocolate canela
+Ruby chocolate|ruby cacao|pink chocolate
+Dubai chocolate|dubai style chocolate|pistachio kunafa chocolate
+Nougat|torrone|turron|nougat de montelimar
+Marzipan|mazapan
+Krokan|almond brittle|croquant|krokant
+
+# ---- cakes, pies and puddings
+Blondie|blondies|blonde brownie|butterscotch blondie
+Tres leches|tres leches cake|three milks
+Macaron|macaroon|french macaron|coconut macaroon
+Meringue|meringata|meringue swirl
+Cherry pie|cherry cobbler|cherry crumble
+Coconut cream pie|coconut custard pie
+Boston cream pie|boston cream|boston creme
+French silk|french silk pie|chocolate cream pie|chocolate silk
+Fruitcake|fruit cake|christmas cake
+Sticky toffee pudding|sticky toffee
+Bakewell tart|cherry bakewell|bakewell
+Cranachan
+Tablet|scottish tablet
+Lamington
+Pavlova
+Anzac biscuit|anzac
+Malva pudding
+Cassata|cassata siciliana
+Kunafa|knafeh|kunefe|kanafeh
+Ras malai|rasmalai
+Gajar halwa|carrot halwa|gajar ka halwa
+Mango sticky rice|sticky rice mango
+Haupia
+
+# ---- fruit the list missed
+Apricot|apricot sorbet|marille|albicocca
+Rhubarb|rhubarb crumble|rhubarb sorbet|strawberry rhubarb
+Dragon fruit|pitaya|dragonfruit
+Persimmon
+Gooseberry|gooseberry fool
+Redcurrant|red currant
+Mulberry
+Sea buckthorn
+Feijoa
+Acai|acai berry|acai sorbet
+Cupuacu
+Mamey|mamey sapote
+Lucuma|eggfruit
+Prickly pear|cactus pear|tuna fruit
+Kiwi strawberry|strawberry kiwi
+Pina colada
+POG|passion orange guava
+Mangonada|mango chamoy|chamoyada|mango chile|mango con chile
+Strawberry balsamic|balsamic strawberry|strawberry basil|balsamic vinegar|balsamic
+Kala khatta
+Li hing mui|li hing
+
+# ---- milk, tea, spice and nuts
+Condensed milk|sweetened condensed milk|leche condensada|evaporated milk
+Leche quemada|burnt milk
+Creme fraiche
+Butter|salted butter|butter ice cream
+Sweet tea|iced tea|arnold palmer|peach tea|southern sweet tea
+Black tea|ceylon tea|assam|english breakfast|darjeeling
+Oolong|oolong tea
+Rooibos|red bush tea
+Teh tarik
+Turkish coffee|greek coffee
+Lemongrass
+Turmeric|golden milk|haldi doodh
+Anise|star anise|aniseed
+Nutmeg
+Tonka bean|tonka
+Woodruff|waldmeister
+Poppy seed|mohn|poppyseed|lemon poppy seed
+Pumpkin seed|pumpkin seed oil|kurbiskernol
+Marmalade|orange marmalade|seville orange
+Irn-Bru|irn bru|iron brew
+Ramune|ramune soda
+Tar|terva|pine tar
+Pine|spruce tip|douglas fir|pine needle
+
+# ---- from Asia and the Middle East
+Injeolmi
+Soy sauce|shoyu
+Miso|miso caramel|white miso
+Mung bean|green bean
+Gula melaka|palm sugar|gula jawa|coconut sugar
+Cendol|chendol
+Kaya|kaya toast|coconut jam
+Salted egg|salted egg yolk|salted duck egg
+Butterfly pea|butterfly pea flower|blue pea
+Thandai
+Rabri|rabdi
+Mawa|khoya|mawa malai
+Kaju kishmish|cashew raisin|kaju draksh
+Fruit and nut|dry fruit|dry fruits|fruit n nut
+Nolen gur|notun gur|date palm jaggery|jaggery|gur
+Mishti doi|sweet yogurt|mishti dahi
+Ashta|kashta|qishta|achta
+Bastani sonnati|bastani|persian ice cream|akbar mashti|saffron pistachio|saffron rosewater
+Plombir|plombieres|soviet ice cream
+Brigadeiro
+
+# ---- Europe, and New Zealand's own
+Smurf|puffo|schlumpf|pitufo|blue smurf|engelblau|angel blue
+Goody goody gum drops|goody gum drops
+Jelly tip
+Wattleseed
+
+# ---- savoury ones a shop has really sold
+Blue cheese|gorgonzola|roquefort|stilton
+Parmesan|parmigiano
+Black truffle|truffle|white truffle|truffle honey
+Candy cap mushroom|mushroom|candy cap|porcini
+Jalapeno|jalapeno lime|spicy jalapeno
+Ranch|hidden valley ranch|ranch dressing
+Mac and cheese|macaroni and cheese|kraft mac and cheese|mac n cheese
+Everything bagel|bagel
+Potato chip|chocolate covered potato chip|potato chips
+
+[drop]
+
+[show]

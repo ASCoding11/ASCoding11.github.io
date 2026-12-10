@@ -326,7 +326,7 @@ Cheese spaetzle|kasespatzle|spaetzle
 Pierogi|pierogies|perogies
 Gozleme
 # ---- from Mexico and Latin America
-Elote|mexican street corn|esquites|corn in a cup|street corn
+Elote|mexican street corn|esquites|corn in a cup
 Walking taco|taco in a bag|frito pie|fritos pie
 Navajo taco|indian taco|fry bread taco
 Fry bread|frybread|indian fry bread
