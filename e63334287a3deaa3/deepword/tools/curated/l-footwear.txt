@@ -139,7 +139,7 @@ espadrilles
 
 [add]
 # ---- more spellings for answers the list already has
-sneakers|sneaker|runners|joggers|jogger|gym shoes|kicks|trainer|running shoe|tennis shoe|athletic shoes|sport shoes|sports shoes|running trainers|marathon shoes|designer sneakers|sneeks|tennies|gym trainers|jogging shoes
+sneakers|sneaker|runners|joggers|jogger|gym shoes|kicks|trainer|running shoe|tennis shoe|tennis shoes|athletic shoes|sport shoes|sports shoes|running trainers|marathon shoes|designer sneakers|sneeks|tennies|gym trainers|jogging shoes
 boots|boot|leather boots
 sandals|sandal|open toed sandals|jesus sandals|summer sandals
 flip flops|flipflops|flip flop|jandals|chanclas|chancla|pluggers|beach sandals|shower shoes|shower sandals|toe post sandals|toe posts|havaianas|reefs|rainbow sandals
@@ -304,7 +304,7 @@ Heelys|wheelies|wheel shoes|roller shoes|wheely shoes|heelies|shoes with wheels
 # ---- sneakers and school shoes
 Light up shoes|light up sneakers|led shoes|flashing shoes|light up trainers|shoes that light up|twinkle toes|la lights
 Velcro shoes|velcro sneakers|velcro trainers|velcros
-Plimsolls|plimsoles|plimsoll|daps|sandshoes
+Plimsolls|plimsoles|plimsoll|daps|sandshoes|gutties|gutty
 Lace ups|lace up shoes|laced shoes
 Sock shoes|sock sneakers|sock boots
 Baby shoes|crib shoes|pram shoes|first walkers|baby booties|first shoes
@@ -390,6 +390,19 @@ Tsarouchia|tsarouchi|pom pom shoes
 Veldskoen|vellies|veldskoens
 # ---- not for people
 Horseshoes|horseshoe|horse shoes
+# ---- a few more brands people use as the word
+Red Wings|red wing boots|red wing
+Keens|keen sandals|keen shoes|keen boots
+Ecco|ecco shoes
+Manolo Blahniks|manolos|manolo blahnik
+Steve Maddens|steve madden
+Dr Scholls|dr scholl's|scholls
+Balenciagas|balenciaga sneakers|balenciaga
+Golden Goose|golden goose sneakers
+Vejas|veja|veja sneakers
+RM Williams|rm williams boots|r m williams
+Loakes|loake shoes
+Sabatons|sabaton|armored boots|armoured shoes
 
 [drop]
 # Not a kind of shoe: the word itself, and two toe shapes.

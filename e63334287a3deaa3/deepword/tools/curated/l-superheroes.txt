@@ -478,6 +478,11 @@ Nelvana of the Northern Lights|Nelvana
 
 Burka Avenger|Jiya
 
+# Checked again December 2026: a Thunderbolts* member, Disney's teen hero and Ms Marvel's own name.
+Taskmaster
+Kim Possible
+ms marvel|kamala khan
+
 [show]
 # The data files these heroes under their everyday names.
 marinette dupain cheng|Ladybug

@@ -1,22 +1,204 @@
 prompt: 514 | Name an animal with a compass direction or place in its name
-# List "allanimals", filter ^(african|american|arctic|asian|australian|bengal|canada|european|indian|japanese|siberian|tasmanian|galapagos|northern|southern|eastern|western|atlantic|pacific|chinese|egyptian|nile|sumatran|javan|andean|alpine|california|mexican|arabian|himalayan|eurasian|amazon|madagascar|komodo). A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals". The filter knows 34 opening words (african, arctic, bengal, northern, komodo ...) and misses
+# every other place: German shepherd, Great Dane, Persian cat, Siamese cat, guinea pig, Bactrian camel, Kodiak
+# bear, Gila monster, Shetland pony, the Irish and Scottish dogs, and the plain compass words (north, south,
+# east, west) without "-ern". [add] lets the well-known ones in (only answers that name one animal: not "texas
+# longhorn", which the list keeps as a spelling of cow, so that "cow" would count too). Polar bear is in: the
+# pole is a place.
+# A line must pass the filter as it is written ("asian elephant", "arctic wolf", "american bison" and "siberian
+# husky" are names the list keeps for elephant, wolf, bison and husky), unless it is under [add].
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# The polar and jungle animals with a place in their names come first, then the dogs and cats named for countries.
+arctic fox
+polar bear
+bengal tiger
+--- 3
+siberian tiger
+african elephant
+tasmanian devil
+german shepherd
+komodo dragon
+siberian husky
+arctic wolf
+--- 10
+great dane
+guinea pig
+galapagos tortoise
+african lion
+american alligator
+nile crocodile
+african wild dog
+persian cat
+siamese cat
+arctic hare
+french bulldog
+labrador
+chihuahua
+dalmatian
+american bison
+canada goose
+australian shepherd
+egyptian cobra
+japanese macaque
+american robin
+--- 30
+bengal cat
+irish setter
+mexican wolf
+california sea lion
+arctic tern
+african grey
+northern cardinal
+amazon parrot
+arabian horse
+arabian oryx
+himalayan tahr
+alpine ibex
+andean condor
+california condor
+galapagos penguin
+eurasian eagle owl
+european robin
+atlantic salmon
+pacific salmon
+japanese beetle
+nile monitor
+eastern box turtle
+western lowland gorilla
+siberian crane
+tasmanian tiger
+madagascar hissing cockroach
+amur leopard
+irish wolfhound
+yorkshire terrier
+pomeranian
+pekingese
+newfoundland
+saint bernard
+maine coon
+alaskan malamute
+scottish terrier
+scottish fold
+russian blue
+british shorthair
+boston terrier
+west highland terrier
+bernese mountain dog
+afghan hound
+shetland sheepdog
+shetland pony
+highland cow
+syrian hamster
+mongolian gerbil
+bactrian camel
+kodiak bear
+gila monster
+florida panther
+burmese python
+guinea fowl
+muscovy duck
+pekin duck
+west indian manatee
+irish elk
+barbary macaque
+egyptian mau
+japanese chin
+irish terrier
+abyssinian cat
+rhodesian ridgeback
+italian greyhound
+english setter
+icelandic horse
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# The little Andean wildcat with a ringed tail, the monkey-eating giant eagle of the Philippines, the peacock of
+# the Congo forest found only in 1936, the "crocodile bird" of the Nile banks, the wild dog of New Guinea that
+# yodels, and the flat toad of Suriname whose young hatch out of the skin of its back.
+andean mountain cat
+philippine eagle
+congo peafowl
+egyptian plover
+new guinea singing dog
+surinam toad
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Named for a place the filter does not know, or for a compass point without "-ern".
+polar bear
+german shepherd
+great dane
+guinea pig
+guinea fowl
+persian cat
+siamese cat
+french bulldog
+labrador
+chihuahua
+dalmatian
+pomeranian
+pekingese
+newfoundland
+saint bernard
+maine coon
+alaskan malamute
+yorkshire terrier
+irish setter
+irish wolfhound
+irish terrier
+irish elk
+scottish terrier
+scottish fold
+russian blue
+british shorthair
+abyssinian cat
+boston terrier
+rhodesian ridgeback
+west highland terrier
+bernese mountain dog
+afghan hound
+shetland sheepdog
+shetland pony
+highland cow
+italian greyhound
+english setter
+icelandic horse
+syrian hamster
+mongolian gerbil
+bactrian camel
+kodiak bear
+gila monster
+florida panther
+burmese python
+muscovy duck
+pekin duck
+java sparrow
+west indian manatee
+west african lion
+south china tiger
+barbary macaque
+barbary lion
+bornean orangutan
+malayan tapir
+malayan tiger
+brazilian tapir
+amur leopard
+caspian tiger
+persian leopard
+bali tiger
+sri lankan leopard
+congo peafowl
+chilean flamingo
+panamanian golden frog
+philippine eagle
+cuban crocodile
+cape cobra
+surinam toad
+iberian lynx
+iberian wolf
+iberian ibex
+nubian ibex
+ethiopian wolf
+new guinea singing dog
+greenland shark
+antarctic krill
+wandering spider
