@@ -3,14 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* PREVIEW GATE. While SK_PREVIEW is true Sketchy is a private preview: it opens only in a browser that holds the preview
-   flag (sessionStorage or localStorage 'sketchy:preview' = '1', set by the "Sketchy (preview)" button on the admin page),
-   on localhost (development and tests), or, while SK_PREVIEW_INVITES is true, from an invite link (#sk-<room>) that a
-   tester copied in the game, so friends can be brought in to play-test a room. Anyone else is sent to the Back Room
-   before the game loads. Set SK_PREVIEW to false to open the game to everyone (then add its Back Room card, phone row,
-   typed address, home-page invite prefix and What's new entry; see README). Page-only gating like Hemlock's: it is not
-   security. */
-window.SK_PREVIEW = true;
+/* PREVIEW GATE, off since Sketchy was released (December 2026). Set SK_PREVIEW back to true to make it a private preview
+   again: then it opens only in a browser holding the flag (sessionStorage or localStorage 'sketchy:preview' = '1'), on
+   localhost, or, while SK_PREVIEW_INVITES is true, from an invite link (#sk-<room>); anyone else is sent to the Back Room.
+   Page-only gating like Hemlock's: it is not security. */
+window.SK_PREVIEW = false;
 window.SK_PREVIEW_INVITES = true;
 (function () {
   if (!window.SK_PREVIEW) return;
@@ -32,6 +29,7 @@ window.SK_PREVIEW_INVITES = true;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@600;700;800;900&display=swap">
+<script src="/e63334287a3deaa3/stats.js" data-game="sketchy" data-board="off" defer></script> <!-- play time for the Back Room (see README); no Leaderboards entry yet -->
 <style>
 /* Sketchy: draw a word, everyone else guesses it in the chat (see README: Sketchy). One page, plus words.js. */
 :root{
@@ -277,7 +275,6 @@ body.land .lob{padding:10px}
   <div class="menuIn">
     <h1 class="logo">Sketch<span class="y">y</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32l3-9L27 7l6 6-16 16z" fill="#ffd43b" stroke="#1d2140" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 23l6 6M8 32l5-1-4-4z" fill="#1d2140" stroke="#1d2140" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 10l6 6" stroke="#1d2140" stroke-width="2.5"/></svg></h1>
     <p class="tag">Draw it. Guess it. Laugh about it.</p>
-    <span class="pre">Preview · not released yet</span>
     <div class="panel">
       <input id="name" maxlength="16" placeholder="Your name" autocomplete="off" spellcheck="false" aria-label="Your name">
       <div class="avPick" aria-label="Your look">
@@ -1468,5 +1465,6 @@ readInvite();addEventListener('hashchange',readInvite);   // an invite opened wh
 if(navigator.webdriver)window.__sk={G,Net,Paint,Pen,Censor,parseOps,poolFor,choicesFor,cleanRS,normW,guessForm,lev,containsWord,turnWord,hintMask,TOPICS,layout,pickWord,startGame,liveIds};
 })();
 </script>
+<script src="/analytics/tracker.js" data-site="sketchy" defer></script>
 </body>
 </html>

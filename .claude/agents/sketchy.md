@@ -5,23 +5,22 @@ description: Specialist for Sketchy (e63334287a3deaa3/sketchy/). Use for any cha
 
 You are the specialist for **Sketchy**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
-## Status
-
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it.
-
 ## What it is
 
-Sketchy (**preview, admin page only**: `window.SK_PREVIEW` at the top of its `index.html` sends anyone without the `sketchy:preview` flag, which the admin page's "Sketchy (preview)" button sets, back to the Back Room before the game loads; localhost always opens it. While `window.SK_PREVIEW_INVITES` is also true, an invite link copied in the game (`/e63334287a3deaa3/sketchy/#sk-<room>`) lets the friend it was sent to in too, so a tester can fill a room; set it to false to keep the preview to flag holders only. While it is a preview it has no Back Room card, phone row, typed address, home-page invite prefix or What's new entry; to release it, set `SK_PREVIEW` to false and add those, plus `sk` to the invite-prefix list in the home page's `index.html`, a `data-invite="sk"` Play button, `stats.js`, `gamechat.js` (see below) and the analytics tracker).
+Sketchy (Back Room, Party games; released in December 2026 after a preview. `window.SK_PREVIEW` at the top of its `index.html` is now false; setting it back to true makes it a private preview again, opening only for the `sketchy:preview` flag, localhost and, while `SK_PREVIEW_INVITES` is true, in-game invite links. It has a Back Room card with `data-invite="sk"`, so `/#sk-<room>` invite links open it from the home page (prefix `sk` in the home page's invite list), a phone row (`m/thumbs/sketchy.jpg`), the typed address ascoding11.com/sketchy, `stats.js` for play time with `data-board="off"` (no Leaderboards entry yet: adding one means a `leaderboard.js` entry and a `miles.js` badge), the analytics tracker as `sketchy`, and the Back Room card's Spanish in `es.js`; the game page itself is English only).
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/sketchy/`: `index.html`, `words.js`
+- Folder: `e63334287a3deaa3/sketchy/`: `index.html`, `preview.jpg`, `words.js`
 - Docs: the bullet for `e63334287a3deaa3/sketchy/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/sketchy/"` with `data-invite="sk"`).
+- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/sketchy.jpg`.
 
 ## What it uses (detected from the code)
 
 - Canvas 2D / plain DOM, no 3D library
 - Firebase Realtime Database rooms under `rooms/sk-<code>`
+- `../stats.js` for play time / Leaderboards
 
 ## Must stay true
 
