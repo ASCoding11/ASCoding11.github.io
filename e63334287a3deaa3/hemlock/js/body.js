@@ -234,11 +234,14 @@
   const HEAD_UP = 0.016;
   // The hood lying on the back (L.hood, built in buildBody): how far out from the back it stands at u across it (-1 to
   // 1) and v down it (0 at the neckline, 1 at its point), its half width at v, and so how far out it is at (x, y)
-  // (hoodAt), for straps to go over it
+  // (hoodAt), for straps to go over it. Its folds run down to the point, where the cloth gathers (u is across, so they
+  // close in with the width), two or three soft ones deep enough to catch the light, none just under the rim; and its
+  // point hangs a little to one side (hoodSk, each hood its own)
   const HOOD_Y = 1.5, HOOD_H = 0.235, hoodW = v => 0.122 * Math.pow(Math.max(0, 1 - Math.pow(v, 2.5)), 0.6) * (1 + 0.12 * Math.sin(v * Math.PI));
-  const hoodFold = (L, u, v) => Math.sin(u * 7.5 + L.seed) * (1 - u * u) * smooth(0.05, 0.5, v);
-  const hoodTh = (L, u, v) => { const k = smooth(0, 0.25, v); return 0.004 + 0.03 * Math.pow(1 - u * u, 0.8) * (k * (1 - Math.pow(v, 1.5)) + 0.3 * (1 - k)) + 0.003 * hoodFold(L, u, v); };
-  const hoodAt = (L, x, y) => { const v = (HOOD_Y - y) / HOOD_H, w = hoodW(v), u = x / Math.max(w, 1e-4); return L.hood && v >= 0 && v <= 1 && Math.abs(u) < 1 ? hoodTh(L, u, v) : 0; };
+  const hoodFold = (L, u, v) => (0.7 * Math.sin(u * 6.6 + L.seed) + 0.3 * Math.sin(u * 12.5 - L.seed * 1.7 + v * 2.2)) * (1 - u * u) * smooth(0.02, 0.4, v);
+  const hoodSk = L => 0.016 * Math.sin(L.seed * 3.1);
+  const hoodTh = (L, u, v) => { const k = smooth(0, 0.25, v); return 0.004 + 0.04 * Math.pow(1 - u * u, 0.75) * (k * (1 - Math.pow(v, 1.4)) + 0.32 * (1 - k)) + 0.013 * (1 - 0.55 * v) * hoodFold(L, u, v); };
+  const hoodAt = (L, x, y) => { const v = (HOOD_Y - y) / HOOD_H, w = hoodW(v), u = (x - hoodSk(L) * v * v) / Math.max(w, 1e-4); return L.hood && v >= 0 && v <= 1 && Math.abs(u) < 1 ? hoodTh(L, u, v) : 0; };
   // the scarf's roll round the neck: its middle at ph round (0 in front) is (sin ph R[0], Y[0] - Y[1] cos ph - Y[2] cos 2ph,
   // cos ph R[1] + R[2]): lying on the shoulders behind and at the sides, lower over the chest in front (the shader's ribs
   // are worked out round the same line)
@@ -391,15 +394,17 @@
       // A hood lying down: its pouch flattened on the back from the neckline to a rounded point between the shoulder
       // blades (tucked under the rim at the top, thickest just below it where it is doubled over, thinning to the point
       // and the edges, with soft folds running down), and the rolled rim of its opening lying round the back and sides of
-      // the neck and coming down to the front of the collar. Woven like the tunic, in its colour.
-      const W = [[CHEST, 1]], nu = q ? 12 : 6, nv = q ? 10 : 5, first = b.pos.length / 3;
+      // the neck and coming down to the front of the collar. Woven like the tunic, in its colour. Shaded darker in the
+      // hollows between the folds, where its edges curl under, and just under the rim, which hangs over it; the shadow it
+      // throws on the back round it is the shader's (HOOD_GLSL).
+      const W = [[CHEST, 1]], nu = q ? 12 : 6, nv = q ? 10 : 5, first = b.pos.length / 3, sk = hoodSk(L);
       const backZ = (x, y) => { const t = torsoAt(y, g), u = Math.min(0.999, Math.abs(x) / t[0]); return t[2] - t[1] * Math.pow(1 - Math.pow(u, TE), 1 / TE); };
       b.gm = G_HOOD;
       for (let j = 0; j <= nv; j++) {
         const v = j / nv, hw = hoodW(v);
         for (let i = 0; i <= nu; i++) {
-          const u = i / nu * 2 - 1, x = u * hw, y = HOOD_Y - HOOD_H * v - 0.014 * u * u * (1 - v), fold = hoodFold(L, u, v);
-          b.vert(x, y, backZ(x, y) - hoodTh(L, u, v), TUNIC, W, (0.86 + 0.14 * (1 - v)) * (1 - 0.2 * Math.pow(Math.abs(u), 3)) * (1 + 0.06 * fold));
+          const u = i / nu * 2 - 1, x = u * hw + sk * v * v, y = HOOD_Y - HOOD_H * v - 0.014 * u * u * (1 - v), fold = hoodFold(L, u, v);
+          b.vert(x, y, backZ(x, y) - hoodTh(L, u, v), TUNIC, W, (0.86 + 0.14 * (1 - v)) * (1 - 0.4 * Math.pow(Math.abs(u), 2.2)) * (1 + (0.2 * fold - 0.14 * Math.max(0, -fold) ** 2) * (1 - 0.4 * v)) * (0.66 + 0.34 * smooth(0, 0.22, v)));
         }
       }
       for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = first + j * (nu + 1) + i, c = a + nu + 1; b.idx.push(a, c, a + 1, a + 1, c, c + 1); }
@@ -1328,6 +1333,26 @@
   // Settings (uBlood 0): a grey scuff round the tear on cloth, and nothing on skin. Fresh blood is a brighter red, drying
   // to a dark brown. (Nothing shows more than 1.6 times its size out from its middle, even with the ragged edge, so
   // everywhere else skips the noise: a body covered in wounds costs little more to draw.)
+  // A hood lying on the back throws a soft shadow on the back round its edge, wider below it, where the light from
+  // above throws it: darkest at the edge and gone 1.4 to 3 cm out (not along its top, which is under the rim). uHoodE is
+  // its right edge (hoodW) at 13 steps down it, the same for everyone; uHood is whether this contender wears one down
+  // and how far its point hangs to one side (hoodSk). Only on the body (garment code 1), in a box round the hood.
+  const HOOD_E = Array.from({ length: 13 }, (_, i) => new THREE.Vector2(hoodW(i / 12), HOOD_Y - HOOD_H * i / 12));
+  const HOOD_GLSL = ['if (uHood.x > 0.5 && vBP.z < 0.0 && abs(vBP.x) < 0.2 && vBP.y > 1.2 && vBP.y < 1.5 && abs(vCloth.w - 1.0) < 0.3) {',
+    '  float hd = 1.0, hv = 0.0;',
+    '  for (int s = 0; s < 2; s++) {',
+    '    float sg = s == 0 ? 1.0 : -1.0;',
+    '    vec2 a = vec2(sg * uHoodE[0].x, uHoodE[0].y);',
+    '    for (int i = 1; i < 13; i++) {',
+    '      float v = float(i) / 12.0;',
+    '      vec2 b = vec2(sg * uHoodE[i].x + uHood.y * v * v, uHoodE[i].y), ab = b - a, ap = vBP.xy - a;',
+    '      float t = clamp(dot(ap, ab) / dot(ab, ab), 0.0, 1.0), d = length(ap - ab * t);',
+    '      if (d < hd) { hd = d; hv = v - (1.0 - t) / 12.0; }',
+    '      a = b;',
+    '    }',
+    '  }',
+    '  diffuseColor.rgb *= 1.0 - 0.42 * smoothstep(0.0, 0.25, hv) * (1.0 - smoothstep(0.0, mix(0.014, 0.03, smoothstep(0.35, 1.0, hv)), hd));',
+    '}'].join('\n');
   const WOUND_GLSL = ['if (uWndN > 0.5 && vWnd > 0.01) {',
     '  bool wSk = vWnd > 1.5;',
     '  float wS = 0.0, wC = 0.0, wF = 0.0;',
@@ -1628,8 +1653,11 @@
     '  }',
     // ---- the collar, sewn down; the strap, sewn along both edges and darker along them
     '  if (gm == 8) thr += clStitch((k.w - 8.0) * 0.03 - 0.002, atan(p.x, p.z) * 0.08, fw);',
-    // ---- a hood: a seam down its middle, sewn either side
-    '  if (gm == 11) { dk += 0.3 * clSeam(p.x, vec3(1.0, 0.0, 0.0), 0.0006, fw); thr += clStitch(abs(p.x) - 0.0045, p.y + abs(p.z), fw); }',
+    // ---- a hood: a seam down its middle (to its point, which hangs a little to one side: uHood.y), sewn either side
+    '  if (gm == 11) {',
+    '    float hv = clamp((1.5 - p.y) / 0.235, 0.0, 1.0), hx = p.x - uHood.y * hv * hv;',
+    '    dk += 0.3 * clSeam(hx, vec3(1.0, 2.0 * uHood.y * hv / 0.235, 0.0), 0.0006, fw); thr += clStitch(abs(hx) - 0.0045, p.y + abs(p.z), fw);',
+    '  }',
     // ---- a pack's shoulder straps: the same (how far across them from the garment code's fraction; along them by the
     // angle round the shoulder above the chest, and round the body below it)
     '  if (gm == 12) {',
@@ -1677,6 +1705,10 @@
     // the wounds (B.wounds): four numbers each for at most eight (WOUND_GLSL), and how many there are
     m.userData.wnd = { value: Array.from({ length: 32 }, () => new THREE.Vector4()) };
     m.userData.wndN = { value: 0 };
+    // a hood lying on the back (HOOD_GLSL): whether there is one, and how far its point hangs to one side
+    m.userData.hood = { value: new THREE.Vector2() };
+    // how far the tunic's hem has swung (swingHem), across the hips in their own frame (x their left, z forward)
+    m.userData.hem = { value: new THREE.Vector4() };
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
@@ -1685,12 +1717,13 @@
       }
       sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band; sh.uniforms.uBend = m.userData.bend; sh.uniforms.uClothOn = B.clothU; sh.uniforms.uHit = m.userData.hit;
       sh.uniforms.uWnd = m.userData.wnd; sh.uniforms.uWndN = m.userData.wndN; sh.uniforms.uBlood = B.bloodU;
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nattribute float wnd;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;\nvarying float vWnd;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth; vWnd = wnd;');
+      sh.uniforms.uHood = m.userData.hood; sh.uniforms.uHoodE = { value: HOOD_E }; sh.uniforms.uHem = m.userData.hem;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nattribute float wnd;\nuniform vec4 uHem;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;\nvarying float vWnd;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth; vWnd = wnd;\n' + HEM_GLSL);
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
       // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
       // highlight above reads); then the soaking darkens dirt and all
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nuniform vec2 uHit;\nuniform vec4 uWnd[32];\nuniform float uWndN;\nuniform float uBlood;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying float vWnd;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nuniform vec2 uHit;\nuniform vec4 uWnd[32];\nuniform float uWndN;\nuniform float uBlood;\nuniform vec2 uHood;\nuniform vec2 uHoodE[13];\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying float vWnd;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
         .replace('#include <color_fragment>', ['#include <color_fragment>',
           // the cloth's detail (the slopes across the screen are taken here, outside any branch, where they are always right)
           'vec3 clPx = dFdx(vBP), clPy = dFdy(vBP), clSx = dFdx(-vViewPosition), clSy = dFdy(-vViewPosition);',
@@ -1708,7 +1741,7 @@
           '    vec3 dc = (hkMud * kk.x + hkEarth * kk.y + hkDust * kk.z) / k * (0.7 + 0.6 * n1.g);',
           '    diffuseColor.rgb = mix(diffuseColor.rgb, dc, max(0.25 * smoothstep(0.0, 0.8, k), 0.9 * hkDirt));',
           '  }',
-          '}', WOUND_GLSL,
+          '}', WOUND_GLSL, HOOD_GLSL,
           '{ diffuseColor.rgb *= 1.0 - 0.42 * uWet * vWet; }'].join('\n'));
       if (wrapChunk) f = f.replace('#include <lights_lambert_pars_fragment>', wrapChunk);
       f = f.replace('#include <normal_fragment_maps>', ['#include <normal_fragment_maps>',
@@ -1733,6 +1766,7 @@
     }
     const skel = new THREE.Skeleton(bones, inv), mat = material(), sd = look.seed || 0;
     mat.userData.dirtO.value.set(sd * 0.731 % 1, sd * 0.377 % 1, sd * 0.519 % 1);
+    mat.userData.hood.value.set(look.hood ? 1 : 0, hoodSk(look));
     // the skin moves with the bones, not the mesh, so each mesh carries a bounding ball (kept at the chest by rig.js)
     // for the renderer to skip bodies that are off screen or outside the shadow map
     const sphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.7);
@@ -2094,6 +2128,47 @@
     X.set(e[0], e[1], e[2]).applyQuaternion(TQ); Y.set(e[4], e[5], e[6]).applyQuaternion(TQ); Z.set(e[8], e[9], e[10]).applyQuaternion(TQ);
     bone.matrixWorld.makeBasis(X, Y, Z).setPosition(TR);
   }
+  // ---- the tunic's skirt swings: its hem, 17 cm below the hips' joint, is a weight on a short pendulum there, pushed
+  // about by the acceleration the hips feel (side to side with each stride, back when setting off, forward when
+  // stopping, out when turning) and held back by the air going past (about 6 cm back at a run). How far it has swung,
+  // across the hips in their own frame, goes to the vertex shader (uHem, HEM_GLSL), which moves the side of the skirt
+  // facing that way out with it and leaves the side facing away against the legs, more toward the hem (the border
+  // moves as one) and with the hem rising a little as it swings out. Kept still lying down or swimming.
+  B.HEM = { k: 130, damp: 6, air: 1.2, felt: 0.05, maxAcc: 22, max: 0.08, vy: 0.5 };
+  const HEM_GLSL = ['if (abs(cloth.w - 2.0) < 0.3 && dot(uHem.xz, uHem.xz) > 1e-8) {',
+    '  float hk = smoothstep(0.99, 0.84, position.y), hl = length(uHem.xz);',
+    '  vec2 hd = uHem.xz / hl, hn = normalize(position.xz + vec2(1e-5, 0.0));',
+    '  float hw = hk * smoothstep(-0.5, 0.9, dot(hn, hd));',
+    '  transformed.xz += uHem.xz * hw;',
+    '  transformed.y += hw * hl * hl * 2.6;',
+    '}'].join('\n');
+  const HM = V(), HV = V(), HA = V(), HU = V(), HY = V();
+  function swingHem(body, H, still) {
+    const S = body.hem || (body.hem = { u: V(), uv: V(), r: V(), vr: V(), af: V(), n: 0, f: -9 }), P = B.HEM, dt = _dt, h = body.mat.userData.hem.value, e = H.elements;
+    HY.set(e[4], e[5], e[6]);
+    HM.set(e[12], e[13], e[14]).addScaledVector(HY, -0.17);
+    if (still) { h.set(0, 0, 0, 0); S.f = -9; return; }
+    if (S.f !== _fn - 1 || HM.distanceToSquared(S.r) > 0.36) { S.u.set(0, 0, 0); S.uv.set(0, 0, 0); S.af.set(0, 0, 0); S.n = 0; S.r.copy(HM); }
+    S.f = _fn;
+    // the hem's hanging point's velocity, and the acceleration it feels (none until there are two velocities)
+    HV.subVectors(HM, S.r).multiplyScalar(1 / dt);
+    if (S.n > 0) {
+      HA.subVectors(HV, S.vr).multiplyScalar(1 / dt); HA.y *= P.vy;
+      const l = HA.length();
+      if (l > P.maxAcc) HA.multiplyScalar(P.maxAcc / l);
+      S.af.lerp(HA, 1 - Math.exp(-dt / P.felt));
+    }
+    S.vr.copy(HV); S.n++;
+    // pulled back to hanging straight, damped, slowed by the air against its own velocity, pushed by what it feels
+    HA.copy(S.u).multiplyScalar(-P.k).addScaledVector(S.uv, -P.damp).addScaledVector(HU.addVectors(S.uv, HV), -P.air).sub(S.af);
+    S.uv.addScaledVector(HA, dt); S.u.addScaledVector(S.uv, dt);
+    // across the hips only, and no further than max
+    S.u.addScaledVector(HY, -S.u.dot(HY));
+    const l = S.u.length();
+    if (l > P.max) { S.u.multiplyScalar(P.max / l); S.uv.addScaledVector(S.u, -S.uv.dot(S.u) / (P.max * P.max)); }
+    S.r.copy(HM);
+    h.set(S.u.x * e[0] + S.u.y * e[1] + S.u.z * e[2], 0, S.u.x * e[8] + S.u.y * e[9] + S.u.z * e[10], 0);
+  }
   // hair kept still on its frame (and started again from rest when it next swings)
   function stillHair(S, H, bone) {
     const e = H.elements;
@@ -2116,6 +2191,7 @@
     if (body.tail) swingHair(body.tail, bn[HEAD].matrixWorld, bn[TAILB], B.TAIL, c.hasPack ? bn[CHEST].matrixWorld : null);
     if (body.long) { if (c.hasPack || c.arrowsN > 0 || (c.swapMask & 24) || c.lieK > 0.2) stillHair(body.long, bn[CHEST].matrixWorld, bn[LONGB]); else swingHair(body.long, bn[CHEST].matrixWorld, bn[LONGB], B.LONG, null); }
     if (body.scarf) { if (c.lieK > 0.85) stillHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB]); else swingHair(body.scarf, bn[CHEST].matrixWorld, bn[SCARFB], B.SCARF, null); }
+    swingHem(body, bn[HIPS].matrixWorld, c.lieK > 0.2 || c.swimK > 0.4);
     if (body.wear) for (let k = 0; k < 2; k++) { const S = body.wear[k]; if (c.lieK > 0.2) stillHair(S, bn[HEAD].matrixWorld, bn[WEARB + k]); else swingHair(S, bn[HEAD].matrixWorld, bn[WEARB + k], S.P, c.hasPack ? bn[CHEST].matrixWorld : null); }
     chain(bn[UPR], bn[FOR], bn[HAR], J.shR, J.elR, J.haR, L1, f.cu, f.cf, f.cr);
     chain(bn[UPL], bn[FOL], bn[HAL], J.shL, J.elL, J.haL, L1, f.cu, f.cf, L1);

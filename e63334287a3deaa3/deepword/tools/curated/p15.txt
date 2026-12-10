@@ -1,0 +1,224 @@
+list: ~15
+# Curated answers for the list "~15" (bank file p15.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   15 | Name a city in Florida
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ~15 prints them).
+# Then: node tools/curate.js check ~15
+
+[said]
+# Florida is the state everyone has been to on holiday: the beach, the theme parks and the bay take the first
+# answers, then the capital, spring break and the Keys.
+miami
+orlando
+tampa
+--- 3
+jacksonville
+tallahassee
+fort lauderdale
+key west
+daytona beach
+st petersburg
+pensacola
+--- 10
+naples
+gainesville
+sarasota
+fort myers
+boca raton
+palm beach
+west palm beach
+st augustine
+miami beach
+clearwater
+panama city
+destin
+kissimmee
+cape canaveral
+ocala
+key largo
+lakeland
+jupiter
+cocoa beach
+hialeah
+--- 30
+# Everything else an ordinary player knows: the big suburbs, the beach towns, the retirement towns and the
+# places in the news. Not sorted by coast on purpose.
+port st lucie
+cape coral
+coral gables
+melbourne
+hollywood
+the villages
+sanibel
+bradenton
+vero beach
+delray beach
+pompano beach
+boynton beach
+homestead
+winter park
+fort pierce
+marco island
+siesta key
+panama city beach
+parkland
+titusville
+sanford
+palm bay
+coral springs
+pembroke pines
+miramar
+davie
+plantation
+sunrise
+weston
+doral
+aventura
+kendall
+marathon
+bonita springs
+punta gorda
+port charlotte
+venice
+deltona
+palm coast
+new smyrna beach
+ormond beach
+deland
+fort walton beach
+jacksonville beach
+lake city
+crystal river
+spring hill
+brandon
+plant city
+winter haven
+largo
+st pete beach
+apopka
+altamonte springs
+winter garden
+st cloud
+clermont
+sebring
+stuart
+palm beach gardens
+wellington
+lake worth
+deerfield beach
+hallandale beach
+sunny isles beach
+north miami
+miami gardens
+key biscayne
+surfside
+seaside
+cocoa
+lehigh acres
+wesley chapel
+riverview
+
+[lure]
+# None. The answers that feel clever here (Tallahassee, Key West, Boca Raton, St. Augustine, Kissimmee) are said so
+# often that they sit in the first thirty places of the said list.
+
+[gem]
+# Old Florida and a few well-loved oddities: the oyster town, the village of islands, the Greek sponge docks, the
+# island at the end of the road, the antique town from the film, the big lake, the Victorian port on Amelia
+# Island, and the town Disney built.
+apalachicola
+islamorada
+tarpon springs
+cedar key
+micanopy
+okeechobee
+fernandina beach
+celebration
+
+[deep]
+
+[add]
+# Short forms and nicknames people type.
+st petersburg|st pete
+jacksonville|jax
+Jacksonville Beach|jax beach
+tallahassee|tally
+boca raton|boca
+west palm beach|west palm|wpb
+tampa|tampa bay
+delray beach|delray
+Vero Beach|vero
+Ponte Vedra Beach|ponte vedra
+Panama City Beach|pcb
+clearwater|clearwater beach
+cape canaveral|cape kennedy
+Bonita Springs|bonita
+port st lucie|psl
+Fort Walton Beach|fort walton|ft walton
+Fort Myers Beach|ft myers beach
+Saint Pete Beach|st petersburg beach
+Land O' Lakes|land of lakes
+Fernandina Beach|amelia island
+# The gems get no typo help from the game (only said answers do), so their usual misspellings are written out.
+Islamorada|islamarada|islamorado|islamorada key
+Apalachicola|apalachacola|appalachacola
+Okeechobee|okeechobe|okeechobie
+Tarpon Springs|tarpin springs
+# Places of 1,000 people or more that the data left out.
+St. Johns|saint johns
+Cantonment
+Lakewood Ranch
+Viera
+Medley
+# Small places (under 1,000 people, so not in the data) that players know by name: the two "cities" inside
+# Walt Disney World, the Gulf islands, the Panhandle beaches, the Keys, and Florida's oddest names.
+Lake Buena Vista
+Bay Lake
+Captiva|captiva island
+Boca Grande
+Matlacha
+Everglades City
+Chokoloskee
+Cedar Key
+Micanopy|miccanopy
+Cassadaga
+Weeki Wachee
+Yeehaw Junction|yeehaw
+Two Egg
+Sopchoppy
+St. Marks|saint marks
+Rosemary Beach
+Grayton Beach
+Seagrove Beach
+Pensacola Beach
+Perdido Key
+Navarre Beach
+Key Colony Beach
+Duck Key
+Fisher Island
+Indian Creek|indian creek village
+Golden Beach
+Manalapan
+Lithia
+
+[drop]
+# Old names from the data that would let a place outside Florida, or the wrong Florida town, count.
+# (Not fixable here: the data reads a bare "Lauderdale" as Lauderdale-by-the-Sea, 90 points, where the player
+# means Fort Lauderdale. An [add] is checked against the list before its drops, so the spelling cannot be moved.)
+Chipley|orange
+Ormond Beach|new britain
+
+[show]
+# The names these places go by now, and "St." where the town writes it that way.
+Cutler Ridge|Cutler Bay
+Citrus Ridge|Four Corners
+Marco|Marco Island
+Greenacres City|Greenacres
+Fountainebleau|Fontainebleau
+Saint Pete Beach|St. Pete Beach
+Saint Cloud|St. Cloud
+Port Saint Joe|Port St. Joe
+Port Saint John|Port St. John
+Saint Augustine Beach|St. Augustine Beach
+Saint James City|St. James City
+Saint Leo|St. Leo

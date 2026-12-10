@@ -1,0 +1,179 @@
+list: nfl
+# Curated answers for the list "nfl" (bank file l-nfl.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   281 | Name an NFL team
+# One answer per line, in any spelling the list accepts (node tools/curate.js show nfl prints them).
+# Then: node tools/curate.js check nfl
+#
+# How this list is laid out. All 32 teams playing today are on the said list, in the order a class of teenagers
+# would call them out: the famous few first, the teams only their own fans name last. The Abyss is the teams of
+# the past. A team that moved but kept its nickname is the same answer as today's team (Baltimore Colts, Oakland
+# Raiders, St. Louis Rams, Phoenix Cardinals, Boston Patriots), as in the hockey and baseball files; a team of the
+# past with a nickname of its own is its own answer (Houston Oilers, Decatur Staleys, Portsmouth Spartans).
+# Left out on purpose: Washington's old name (a slur, and not school-safe; "Washington" and "Washington Football
+# Team" count for the Commanders), the AFL names of the 1960s (the New York Titans were never an NFL team), teams
+# of other leagues (CFL, USFL, UFL, XFL) and college teams. The NFL teams of the 1920s to 1950s that share a name
+# with a baseball team (Brooklyn Dodgers, Pittsburgh Pirates, Cincinnati Reds) are left out as well: typed for an
+# NFL team, those are nearly always a baseball answer.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# "America's Team", the Mahomes-and-Kelce team every teenager knows, and the Brady dynasty.
+cowboys
+chiefs
+patriots
+--- 3
+# The other famous names: the recent champions from Philadelphia, Green Bay, the Bay Area, Pittsburgh, Chicago,
+# the Raiders with the most famous logo, and New York.
+eagles
+packers
+49ers
+steelers
+bears
+raiders
+giants
+--- 10
+# Teams with a big following or a recent star, then the ones named mostly by their own region.
+dolphins
+bills
+lions
+ravens
+jets
+seahawks
+broncos
+rams
+bengals
+buccaneers
+vikings
+chargers
+saints
+browns
+falcons
+commanders
+cardinals
+colts
+texans
+panthers
+--- 30
+# From here an answer scores 70: the two teams people forget most often.
+titans
+jaguars
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# None: the picks that feel rare (Jaguars, Titans, Texans) are teams of today, and they are on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Houston's team before it moved to Tennessee and became the Titans; the Bears' first name, from the starch company
+# in Decatur, Illinois that paid the players; the Ohio team whose town got the Hall of Fame, because the league was
+# founded there in 1920; the first league champions, from Akron; the team in Portsmouth, Ohio that moved and
+# became the Detroit Lions; the Philadelphia club that won the 1926 title; Providence's 1928 champions, who played
+# in a bicycle-racing stadium; and the "Steagles", the Eagles and Steelers playing as one team in 1943 because the
+# war had left both short of players.
+oilers
+decatur staleys
+canton bulldogs
+Akron Pros
+Portsmouth Spartans
+frankford yellow jackets
+providence steam roller
+Phil-Pitt Steagles
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# None: every hand-written answer is a team playing today, and all of them are on the said list.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# 1. Other ways of writing today's teams: nicknames, the city where only one NFL team plays, the three-letter
+#    codes on scoreboards and in fantasy football (not the ones that are ordinary words: SEA, DEN, MIN, CAR, TEN,
+#    WAS, NO, IND), and the Spanish names used on Spanish-language broadcasts in the US and Mexico.
+cowboys|americas team|dal|vaqueros|vaqueros de dallas
+chiefs|jefes|jefes de kansas city
+patriots|boston|ne|patriotas
+eagles|phi|aguilas|aguilas de filadelfia
+packers|gb|empacadores|empacadores de green bay
+49ers|sf|gambusinos
+steelers|pit|stillers|acereros|acereros de pittsburgh
+bears|chi|monsters of the midway|osos|osos de chicago
+raiders|lv|vegas|oakland|malosos
+giants|nyg|big blue|g men|gmen|new york football giants|gigantes|gigantes de nueva york
+dolphins|mia|phins|delfines|delfines de miami
+bills|buf
+lions|det|leones|leones de detroit
+ravens|bal|cuervos|cuervos de baltimore
+jets|nyj|gang green
+seahawks|halcones marinos
+broncos|broncos de denver
+rams|lar|cleveland rams|carneros
+bengals|cin|bengalies
+buccaneers|tb|bucaneros
+vikings|vikingos
+chargers|lac|san diego|cargadores
+saints|nola|santos
+browns|cle|cafes|cafes de cleveland
+falcons|atl|dirty birds|halcones
+commanders|wsh|wft|dc|comandantes
+cardinals|ari|phoenix|chicago cardinals|cardenales
+colts|potros
+texans|hou|texanos
+panthers|charlotte|panteras
+titans|nashville|titanes
+jaguars|jax|jaguares
+# 2. Teams that moved but kept their nickname: the same answer as today's team. Their copies from the data are
+#    under [drop].
+colts|baltimore colts
+patriots|boston patriots
+raiders|los angeles raiders
+cardinals|phoenix cardinals|st louis cardinals
+# 3. Teams of the past with a nickname of their own. Houston's Oilers kept the name for their first two seasons in
+#    Tennessee; the Staleys kept theirs for the 1921 season in Chicago.
+oilers|tennessee oilers
+decatur staleys|chicago staleys|staleys
+Portsmouth Spartans
+Akron Pros
+Phil-Pitt Steagles|steagles|phil pitt combine
+Card-Pitt|carpets
+Pottsville Maroons
+Rock Island Independents
+Dayton Triangles
+Rochester Jeffersons
+Columbus Panhandles
+Cleveland Bulldogs
+Hammond Pros
+Muncie Flyers
+Buffalo All-Americans
+Evansville Crimson Giants
+Milwaukee Badgers
+Racine Legion
+Kenosha Maroons
+Hartford Blues
+Louisville Colonels
+Minneapolis Red Jackets
+Orange Tornadoes
+Staten Island Stapletons
+St. Louis Gunners
+Boston Yanks
+New York Bulldogs
+New York Yanks
+Dallas Texans
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Second copies of today's teams under an older city (their names join today's team under [add]).
+Baltimore Colts
+Boston Patriots
+Los Angeles Raiders
+Phoenix Cardinals
+St. Louis Cardinals
+# The same Oilers twice: Tennessee Oilers joins Houston's under [add].
+Tennessee Oilers
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+oilers|Houston Oilers

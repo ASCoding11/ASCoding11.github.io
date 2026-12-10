@@ -1,0 +1,72 @@
+list: countries_6
+# Curated answers for the list "countries_6" (bank file l-countries_6.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   371 | Name a country with exactly six letters
+# A closed set: the 32 countries whose English name has six letters. A spelling added here must be a plain
+# misspelling of that six-letter name, never another name of a different length ("Türkiye" has seven letters and
+# stays refused). Short forms of longer names ("Bosnia") and former names ("Persia", "Ceylon") stay out.
+# Then: node tools/curate.js check countries_6
+
+[said]
+# The two neighbours and the first six-letter name in Europe.
+canada
+mexico
+france
+--- 3
+# Big, famous and quick to count on your fingers.
+brazil
+russia
+greece
+sweden
+turkey
+norway
+poland
+--- 10
+israel
+jordan
+taiwan
+panama
+cyprus
+kuwait
+monaco
+uganda
+serbia
+rwanda
+belize
+kosovo
+zambia
+angola
+latvia
+# Bhutan is the "clever" pick; in a closed set it sits where it really falls.
+bhutan
+guinea
+
+[lure]
+# None: a closed set (see the note at Bhutan).
+
+[gem]
+# Three small countries at the far end of the set: nine coral islands, the lake country, the sultan's.
+tuvalu
+malawi
+brunei
+
+[deep]
+# Gambia and Guyana are deep too (90): weight-1 answers that no line above names, so they need no line here.
+# With the three gems that is five of the 32 in the Abyss.
+
+[add]
+# Misspellings the typo rule does not catch. The five deep answers get theirs by hand, because the typo rule
+# only helps answers on the said list.
+cyprus|cypress
+taiwan|tawain
+tuvalu|tuvula|tuvalo|tuvala|tovalu|tuvulu|tavalu
+malawi|malowi|malawai|malawie|malwai|malwi
+brunei|bruni|burnei|brunie|bruney|brunay
+gambia|gambiya|gamiba|gambai
+guyana|guyanna|gyana|guayana|guyania
+
+[drop]
+# Nothing came from data: all 32 answers were written by hand, and every one is right.
+
+[show]
+# No changes.

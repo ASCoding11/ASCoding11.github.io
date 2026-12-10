@@ -1,0 +1,34 @@
+prompt: 405 | Name a US state with an O in its name
+# List "states", filter o. All 27 states that pass are listed. Looking for an O, the states that are mostly O
+# come first (Ohio, Colorado, Oregon), before the famous ones that merely have one.
+
+[said]
+ohio
+colorado
+oregon
+--- 3
+florida
+california
+new york
+oklahoma
+arizona
+idaho
+iowa
+--- 10
+washington
+georgia
+illinois
+missouri
+minnesota
+wisconsin
+wyoming
+montana
+connecticut
+vermont
+rhode island
+new mexico
+louisiana
+north carolina
+south carolina
+north dakota
+south dakota

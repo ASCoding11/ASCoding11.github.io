@@ -1,0 +1,71 @@
+list: arabic_countries
+# Curated answers for the list "arabic_countries" (bank file l-arabic_countries.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   355 | Name a country where Arabic is an official language
+# One answer per line, in any spelling the list accepts (node tools/curate.js show arabic_countries prints them).
+# Then: node tools/curate.js check arabic_countries
+
+[said]
+# A closed set of 23. Saudi Arabia has the word in its name and is what most players type; then Egypt and the
+# country of Dubai; then the Middle East of the news, then North Africa, then the Gulf's smaller states.
+saudi arabia
+egypt
+united arab emirates
+--- 3
+iraq
+qatar
+syria
+jordan
+morocco
+lebanon
+kuwait
+--- 10
+yemen
+libya
+oman
+algeria
+tunisia
+palestine
+bahrain
+sudan
+djibouti
+
+[lure]
+# None. Djibouti is the usual show-off pick for any country question, so it is on the said list above and not a
+# deep find.
+
+[gem]
+# The three hardly anyone thinks of: an island country off East Africa, a landlocked country in the middle of
+# Africa where Arabic shares the job with French, and the desert country on Africa's Atlantic coast.
+comoros
+chad
+mauritania
+
+[deep]
+# Arabic is official beside Somali, which very few players know. With the three gems that is 4 of the 23.
+somalia
+
+[add]
+# Other names for a country the list has: full official names, the country's own name for itself, the French or
+# other spelling people bring from home, and slips in the deep names.
+saudi arabia|kingdom of saudi arabia
+egypt|misr|masr|arab republic of egypt
+morocco|maroc|kingdom of morocco
+iraq|irak|irack
+syria|syrian arab republic
+lebanon|liban|lubnan
+jordan|hashemite kingdom of jordan|kingdom of jordan
+kuwait|koweit
+bahrain|kingdom of bahrain
+oman|sultanate of oman
+sudan|north sudan
+palestine|palestinian territories|palestinian territory
+comoros|comoro islands|comores|comoros islands|comoras|camoros
+chad|tchad
+mauritania|mauretania|mauritana|mauritiana|moritania
+somalia|somolia|somali republic
+
+[drop]
+# Nothing here came from data.
+
+[show]

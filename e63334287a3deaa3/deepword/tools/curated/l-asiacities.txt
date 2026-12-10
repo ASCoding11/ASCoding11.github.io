@@ -1,0 +1,606 @@
+list: asiacities
+# Curated answers for the list "asiacities" (bank file l-asiacities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   18 | Name a city in Asia
+# One answer per line, in any spelling the list accepts (node tools/curate.js show asiacities prints them).
+# Then: node tools/curate.js check asiacities
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# Tokyo is far ahead of everything, then Beijing. Seoul takes third with a crowd of teenagers who grew up on Korean
+# pop music and dramas; Shanghai and Hong Kong are close behind. Kyoto and Osaka come early because of anime and
+# travel; Delhi and Mumbai because they are India's best-known cities. Cities of the Middle East are known to
+# everybody but come to mind late for "Asia", so they sit lower than their fame alone would put them.
+tokyo
+beijing
+seoul
+--- 3
+shanghai
+hong kong
+bangkok
+singapore
+mumbai
+kyoto
+delhi
+--- 10
+osaka
+dubai
+manila
+taipei
+hanoi
+ho chi minh city
+kuala lumpur
+jakarta
+wuhan
+hiroshima
+busan
+pyongyang
+istanbul
+kolkata
+jerusalem
+nagasaki
+bangalore
+tehran
+baghdad
+kabul
+--- 30
+# Known to an ordinary player, said by few: these score 70. Mecca, Gaza City and Fallujah were in the data a second
+# time under another spelling (Makkah, Gaza, Al Fallujah); those copies are dropped and their spellings added below.
+karachi
+shenzhen
+macau
+abu dhabi
+mecca
+dhaka
+islamabad
+phnom penh
+yokohama
+sapporo
+chennai
+hyderabad
+bali
+lahore
+guangzhou
+riyadh
+doha
+tel aviv
+phuket
+chengdu
+damascus
+nagoya
+okinawa
+colombo
+yangon
+petra
+tianjin
+jeju
+kobe
+xian
+chongqing
+nanjing
+ankara
+beirut
+chiang mai
+cebu
+agra
+jaipur
+goa
+incheon
+daegu
+fukuoka
+nara
+hangzhou
+harbin
+lhasa
+quezon city
+davao
+da nang
+pune
+ahmedabad
+tashkent
+almaty
+astana
+baku
+amman
+kuwait city
+muscat
+jeddah
+medina
+fukushima
+kandahar
+aleppo
+gaza city
+mosul
+basra
+fallujah
+bethlehem
+nazareth
+jericho
+haifa
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The two capitals everybody reaches for to be clever.
+ulaanbaatar
+kathmandu
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+samarkand
+Vladivostok
+Mandalay
+Luang Prabang
+varanasi
+isfahan
+Yogyakarta
+Darjeeling
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# (Not added on purpose: districts and neighbourhoods such as Akihabara, Harajuku, Ginza, Gangnam, Itaewon, Kowloon's
+# Mong Kok; islands, provinces and regions such as Boracay, Koh Samui, Langkawi, Lombok, Hokkaido, Kashmir, Kerala,
+# Cappadocia, Siberia; Gallipoli and Edirne, which are in European Turkey; Moscow, Kazan, Ufa, Perm, Orenburg, Sochi
+# and Vorkuta, which are west of the Urals.)
+
+# Other names, short forms and common misspellings of answers the list has.
+seoul|soul|seul
+singapore|singapura|singapur
+ho chi minh city|hcm
+delhi|old delhi
+ankara|angora
+busan|pusan
+malacca|melaka
+jakarta|jarkata
+mecca|mekka|makkah|la meca|la mecca
+Gaza City|gaza|gaaza|azzah
+fallujah|al fallujah|al falluja|al falooja
+istanbul|byzantium
+tbilisi|tiflis
+bishkek|frunze
+Gwangju|kwangju
+Jeonju|chonju
+Taishan|toisan
+Kowloon City|kowloon
+Qui Nhon|quy nhon
+Kota Bharu|kota bahru
+Chiayi City|chiayi
+Pingtung City|pingtung
+Ballari|bellary
+Panaji|panjim
+Dharamshala|mcleod ganj|mcleodganj
+Mazar-i-Sharif|mazar
+Semey|semipalatinsk
+Beersheba|beer sheva|beersheva
+Acre|akko
+Urfa|edessa
+Yunjinghong|jinghong
+Afyonkarahisar|afyon
+adapazari|sakarya
+Izmit|kocaeli
+kahramanmaras|maras
+Yogyakarta|jogjakarta|jogja|yogya
+Davao|davao city
+Zamboanga|zamboanga city
+Hsinchu|hsinchu city
+Visakhapatnam|vizag
+Mangaluru|mangalore
+Antakya|antioch
+Izmir|smyrna
+Bergama|pergamon|pergamum
+Iznik|nicaea
+Bodrum|halicarnassus
+Trabzon|trebizond
+Erbil|irbil
+Ashgabat|ashkhabad|ashgabad
+Karbala|kerbala
+Urumqi|urumchi
+Qarshi|karshi
+Navoiy|navoi
+Alappuzha|alleppey
+Surakarta|solo
+Buon Ma Thuot|ban me thuot
+# The official "City" names Filipinos and Taiwanese write (the game does not take "city" off by itself).
+manila|manila city
+taipei|taipei city
+General Santos|general santos city|gensan
+Olongapo|olongapo city
+Puerto Princesa|puerto princesa city
+Tacloban|tacloban city
+Naga|naga city
+Dumaguete|dumaguete city
+Ormoc|ormoc city
+San Fernando|san fernando city
+Kaohsiung|kaohsiung city
+Tainan|tainan city
+Keelung|keelung city
+# Turkish and Vietnamese names whose plain-letter spelling the list did not read (the dotless i and the barred d).
+Kuşadası|kusadasi
+Şırnak|sirnak
+Çankırı|cankiri
+Bartın|bartin
+Đồng Xoài|dong xoai
+
+# Spellings the data had hung on the wrong city (dropped below), given to the city they belong to.
+Naha|naha shi|nafa
+Sylhet|sylhet town|silet|srihatta
+Machilipatnam|masulipatnam|masulipatam|masulipathnam
+Anantnag
+Temirtau
+Çorum|corum|chorum|corum city
+Andong
+Maoming
+Kish
+Caesarea
+Murun
+
+# Russia east of the Urals: the data had none of it.
+Vladivostok
+Novosibirsk
+Yekaterinburg|ekaterinburg|sverdlovsk
+Omsk
+Krasnoyarsk
+Irkutsk
+Chelyabinsk
+Tyumen
+Khabarovsk
+Tomsk
+Barnaul
+Kemerovo
+Novokuznetsk
+Yakutsk
+Ulan-Ude
+Chita
+Magadan
+Norilsk
+Surgut
+Kurgan
+Yuzhno-Sakhalinsk
+Petropavlovsk-Kamchatsky
+Blagoveshchensk
+Komsomolsk-on-Amur
+Bratsk
+Nakhodka
+Tobolsk
+Anadyr
+Kyzyl
+Abakan
+Angarsk
+Nizhnevartovsk
+Ussuriysk
+Birobidzhan
+Nizhny Tagil
+Kamensk-Uralsky
+Magnitogorsk
+Miass
+Salekhard
+Khanty-Mansiysk
+Noyabrsk
+Novy Urengoy
+Gorno-Altaysk
+# Cyprus is an island of western Asia.
+Nicosia|lefkosia
+Limassol
+Larnaca
+Paphos
+Famagusta
+Kyrenia|girne
+# Cities and towns the data left out. East Asia:
+Naruto
+Hakone
+Atami
+Karuizawa
+Takayama
+Ishigaki
+Sokcho
+Yongin
+PyeongChang|pyeong chang
+Pingyao
+Emeishan|emeishan city
+Wuzhen
+Zhouzhuang
+Qufu
+Hotan|khotan
+Hualien|hualien city
+Yilan|yilan city|ilan
+Miaoli
+Magong|makung
+Jiufen|chiufen
+# Southeast Asia:
+Chiang Rai
+Krabi|krabi town
+Sukhothai
+Kanchanaburi
+Lopburi|lop buri
+Phitsanulok
+Nong Khai
+Trang
+Songkhla
+Yala
+Putrajaya
+Cyberjaya
+Sihanoukville
+Kampot
+Vang Vieng
+Ubud
+Kuta
+Vigan
+Tagaytay
+Tagbilaran|tagbilaran city
+Surigao|surigao city
+El Nido
+Coron
+Subic
+Chau Doc
+Sa Pa|sapa
+Khe Sanh
+Dien Bien Phu
+# South Asia:
+Pushkar
+Margao|madgaon
+Munnar
+Kovalam
+Manali
+Vrindavan|brindavan
+Bodh Gaya|bodhgaya
+Madhubani
+Rameswaram|rameshwaram
+Kodaikanal
+Dharwad
+Manipal
+Kannur|cannanore
+Kottayam
+Kurukshetra
+Nuwara Eliya
+Sigiriya
+Lumbini
+Paro
+Punakha
+Addu City|addu
+Murree
+Gwadar
+Taxila
+# Central and western Asia:
+Cholpon-Ata
+Vanadzor
+Turkmenbashi
+Eilat|elat
+Sderot
+Jenin
+Jerash|gerasa
+Madaba
+Al Wakrah|al wakra
+Umm Al Quwain|umm al qaiwain
+Nizwa
+AlUla|al ula
+Diriyah
+Neom
+Fethiye
+Göreme|goreme
+Ürgüp|urgup
+Pamukkale
+Ayvalık|ayvalik
+Didim
+Datça|datca
+Dalaman
+Kemer
+Belek
+Sharm El Sheikh|sharm el sheik
+# The two best-known city wards of Tokyo; both call themselves a city in English, and the data already has others.
+Shibuya
+Shinjuku
+# Famous cities of the ancient world whose sites are in Asia. The data already counts Petra and Angkor, so these
+# count as well.
+Babylon
+Troy
+Persepolis
+Pasargadae
+Susa
+Ephesus
+Palmyra|tadmur
+Nineveh
+Nimrud
+Ur
+Uruk
+Lagash
+Eridu
+Nippur
+Akkad|agade
+Assur|ashur
+Hatra
+Ctesiphon
+Ebla
+Ugarit
+Dura-Europos
+Hattusa|hattusas
+Gordion|gordium
+Sardis|sardes
+Miletus
+Megiddo
+Hazor
+Lachish
+Shechem
+Capernaum
+Mohenjo-daro|mohenjodaro
+Harappa
+Lothal
+Dholavira
+Kapilavastu|kapilvastu
+Shravasti|sravasti
+Hampi|vijayanagara|vijayanagar
+Loulan
+Gaochang
+Xanadu|shangdu
+Karakorum|kharkhorin
+Bagan|pagan
+Angkor|angkor thom
+kyoto|heian-kyo
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+# In the European part of Turkey: the towns of Thrace and the districts of Istanbul west of the Bosphorus.
+Edirne
+Tekirdağ
+Kırklareli
+Lüleburgaz
+Çerkezköy
+Fatih
+Esenyurt
+Küçükçekmece
+Bağcılar
+Bahçelievler
+Esenler
+Sultangazi
+Beylikdüzü
+Şişli
+Zeytinburnu
+Beşiktaş
+Sarıyer
+Başakşehir
+Arnavutköy
+Büyükçekmece
+# Parts of Hong Kong, Singapore, Quezon City, Lahore and Jamshedpur that are not cities and that share a name with
+# a famous place or an everyday word.
+Aberdeen
+Victoria
+Woodlands
+Commonwealth
+Model Town
+Mango
+# Second copies of answers the said list has (their spellings are added to the first copy above).
+Makkah
+Gaza
+Al Fallujah
+# An old name of Danzhou that is also the Spanish word for "nothing"; and a small Mongolian town whose name, typed
+# in plain letters, is an insult (it is added back above as Murun).
+Nada
+Mörön
+# Spellings of another city, hung on the wrong one (the right city is added above; Corlu is in European Turkey;
+# Gensan, an old colonial name of Wonsan, is what Filipinos call General Santos).
+bandar seri begawan|kistna
+bandar seri begawan|krishna
+bandar seri begawan|machilipatnam
+bandar seri begawan|masulipatnam
+bandar seri begawan|masulipatam
+bandar seri begawan|masulipathnam
+okinawa|naha
+okinawa|naha shi
+okinawa|nahashi
+okinawa|nafa
+okinawa|napa
+Jalalabad|sylhet
+Jalalabad|sylhet town
+Jalalabad|silet
+Jalalabad|sylhet mahanagar
+Jalalabad|city of srihatta
+Jalalabad|rajnagar
+islamabad|anantnag
+islamabad|anantnagas
+samarkand|temirtau
+Rize|corum
+Rize|corum city
+Rize|corumas
+Rize|charum
+Rize|chorum
+Rize|corlu
+Rize|charlu
+Rize|chorlu
+Dandong|andong
+Chaozhou|maoming
+Shahrisabz|kish
+Kayseri|caesarea
+Mary|maras
+Wonsan|gensan
+# Spellings that are a famous city somewhere else, or an everyday word, so a wrong answer was counting.
+Changchun|cancun
+Mashhad|alexandria
+Taguig|santa ana
+Sahiwal|montgomery
+Samarra|samara
+Alasehir|philadelphia
+La Trinidad|trinidad
+Bilimora|mora
+Queenstown Estate|queenstown
+Vung Tau|saint james
+Vung Tau|cape saint james
+Angren|turk
+Al Faw|fava
+Sivas|megalopolis
+Manisa|magnesia
+agra|agro
+damascus|cham
+bali|bally
+colombo|columbum
+sapporo|sapara
+da nang|turon
+Isparta|baris
+Homs|hems
+phnom penh|nam van
+beijing|chi
+Plaridel|panda
+Al Ain|spring
+Changsha|tan
+Qinzhou|chin
+Tanggu|tango
+Erode|brod
+Diyarbakir|amid
+Tyre|sour
+Qods|gods
+Loni|lone
+Kalemyo|kale
+Wanning|manning
+Watampone|bone
+Concepcion|conception
+Munger|manger
+Beed|bid
+Lashkargah|bust
+Gilgit|gilt
+Kozan|sis
+Sinah|sine
+Baneh|bane
+Puri|juggernaut
+Tarsus|tars
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+# The data filed Karaj, one of Iran's biggest cities, as a spelling of its small neighbour Qods; show the name
+# people type.
+Qods|Karaj
+xian|Xi'an
+bali|Denpasar (Bali)
+Yunjinghong|Jinghong
+Kaysone Phomvihane|Savannakhet
+Kandahar|Kandahar
+Herat|Herat
+Jalalabad|Jalalabad
+Urumqi|Urumqi
+Izmir|Izmir
+Nikko|Nikko
+Hoi An|Hoi An
+Can Tho|Can Tho
+Kaesong|Kaesong
+Ayutthaya|Ayutthaya
+Makati|Makati
+Salalah|Salalah
+Rafah|Rafah
+Khan Younis|Khan Younis
+Aurangabad|Aurangabad
+Ghaziabad|Ghaziabad
+Thane|Thane
+Hamadan|Hamadan
+Taif|Taif
+Hamhung|Hamhung
+Wonsan|Wonsan
+Samarra|Samarra
+Vung Tau|Vung Tau
+Ha Long|Ha Long
+Bamiyan|Bamiyan
+Legazpi|Legazpi
+Phrae|Phrae
+Tartus|Tartus

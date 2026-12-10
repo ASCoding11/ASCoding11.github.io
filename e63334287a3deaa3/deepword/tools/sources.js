@@ -132,9 +132,25 @@ const jobs = [
   { id: 'safety' }, // after everything above: descriptions and adult/hate/crime flags for every item (see fetch.js)
   // ---------------------------------------------------------------- word data (not Wikidata)
   { id: 'gwordlist', url: 'https://raw.githubusercontent.com/hackerb9/gwordlist/master/frequency-alpha-alldicts.txt', file: 'gw.txt' },
+  // ENABLE (Enhanced North American Benchmark Lexicon, public domain): 172,820 plain words, one a line. build.js
+  // adds the ones the word list does not have (after the school-safe filter) to the tail of the '@words' files.
+  { id: 'enable', url: 'https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt', file: 'enable1.txt' },
   // places: GeoNames (CC BY 4.0), towns and cities of 5,000 people or more, with their other names
   { id: 'geonames', url: 'https://download.geonames.org/export/dump/cities5000.zip', file: 'cities5000.zip' },
   { id: 'geonames_admin1', url: 'https://download.geonames.org/export/dump/admin1CodesASCII.txt', file: 'admin1.txt' },
   { id: 'linguabase', url: 'https://huggingface.co/datasets/linguabase/linguabase/resolve/main/vocabulary/vocabulary.core.tsv.gz', file: 'lb_vocab_core.tsv.gz' },
 ];
-module.exports = { jobs };
+// More jobs, by group: every tools/sources-<group>.js exports (helpers) => ({ jobs: [...], feeds: {...} }), and may
+// add promptFeeds: { "<prompt index>": "<feed key>" } (see PROMPT_FEEDS in build.js).
+// A job there with the id of one above replaces it (a lower cut-off, say); new ids are added before the safety scan,
+// which must stay last of the Wikidata jobs. build.js reads the same files for `feeds`.
+const extras = [];
+for (const f of require('fs').readdirSync(__dirname).filter(f => /^sources-[a-z0-9]+\.js$/.test(f)).sort()) {
+  const x = require('./' + f)({ things, people, V, HEAD, TAIL });
+  extras.push({ file: f, feeds: x.feeds || {}, jobs: x.jobs || [], promptFeeds: x.promptFeeds || {} });
+  for (const j of x.jobs || []) {
+    const i = jobs.findIndex(k => k.id === j.id);
+    if (i >= 0) jobs[i] = j; else jobs.splice(jobs.findIndex(k => k.id === 'safety'), 0, j);
+  }
+}
+module.exports = { jobs, extras };

@@ -1,0 +1,16 @@
+prompt: 629 | Name a city or place that has an NFL, NBA, MLB or NHL team
+# List "procities", no filter. This file exists only for its [drop]: the order, the lure and the gems are the list's
+# (l-procities.txt).
+
+[said]
+
+[lure]
+
+[deep]
+
+[gem]
+
+[drop]
+# The question says "has": Oakland has had no team in the four leagues since the Athletics left after the 2024
+# season (the Warriors went to San Francisco in 2019 and the Raiders to Las Vegas in 2020).
+oakland

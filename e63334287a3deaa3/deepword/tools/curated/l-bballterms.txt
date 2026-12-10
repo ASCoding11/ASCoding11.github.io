@@ -1,0 +1,405 @@
+list: bballterms
+# Curated answers for the list "bballterms" (bank file l-bballterms.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   291 | Name a basketball word
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# A "basketball word" here is any word or phrase from the game's own vocabulary: shots, moves, passes, rules and
+# violations, positions, parts of the court and the hoop, the clock, the tournaments, and the slang. Names of
+# players, teams and shoe brands are not words of the game and stay out.
+# Then: node tools/curate.js check bballterms
+
+[said]
+# The dunk first, then the shots and the basics a PE class learns (three pointer, layup, free throw, dribble), then
+# the hoop, the calls a referee makes and the highlights everyone talks about.
+dunk
+three pointer
+layup
+--- 3
+free throw
+dribble
+hoop
+rebound
+foul
+alley oop
+travel
+--- 10
+assist
+swish
+airball
+net
+court
+block
+steal
+crossover
+jump shot
+buzzer beater
+double dribble
+Ball
+point guard
+brick
+backboard
+NBA
+shot clock
+timeout
+center
+Shot
+--- 30
+# Said, but by few (70).
+Pass
+fast break
+turnover
+and one
+and1
+triple double
+march madness
+key
+technical foul
+pick and roll
+fadeaway
+euro step
+ankle breaker
+mvp
+overtime
+halftime
+quarter
+tip off
+bank shot
+hook shot
+screen
+box out
+full court press
+zone defense
+man to man
+double double
+posterize
+Points
+Defense
+Offense
+Free throw line
+Three point line
+Half court
+HORSE
+Ball hog
+goaltending
+bench
+shooting guard
+small forward
+power forward
+Guard
+Forward
+Jersey
+Referee
+Coach
+Playoffs
+Finals
+final four
+sweet sixteen
+Elite eight
+bracket
+nba draft
+sixth man
+sixth man of the year
+flagrant foul
+chest pass
+bounce pass
+no look pass
+floater
+nothing but net
+Bucket
+Layup line
+Out of bounds
+Pivot
+Scoreboard
+give and go
+post up
+Tip in
+Mid range
+Field goal
+Two pointer
+three second violation
+backcourt
+frontcourt
+baseline
+inbound
+Double team
+Flop
+Carrying
+Pump fake
+Spin move
+Step back
+Behind the back
+Between the legs
+Dunk contest
+All star
+Rookie
+WNBA
+One on one
+Pickup game
+Streetball
+Knockout
+Around the world
+Twenty one
+Sideline
+Shot clock violation
+Backcourt violation
+Foul out
+handles
+splash
+Clutch
+Hang time
+Drive
+Finger roll
+Game winner
+outlet pass
+Starting lineup
+Three point contest
+Half court shot
+Three on three
+charge
+Triple threat
+NCAA
+Baller
+Sneakers
+Shorts
+
+[lure]
+# (none: no single "clever" basketball word is a crowd favourite; the fun ones are spread thin over many players)
+
+[gem]
+# Real terms with a story, that keen fans know and everyone else enjoys learning: the free throw line's nickname,
+# the tactic of fouling a bad free-throw shooter on purpose, a defence that guards one star with one player and
+# the rest in a zone, Kareem's unblockable shot, the small school that keeps winning in March, a stat line with
+# four double figures, the last minutes of a blowout, and the player who waits by the other basket.
+Charity stripe
+Hack a Shaq
+Box and one
+Sky hook
+Cinderella
+Quadruple double
+Garbage time
+Cherry picking
+
+[deep]
+# (every hand-written answer of weight 3 to 5 is on the said list)
+
+[add]
+# More names for answers the list has. A kind of an answer is a spelling of it ("windmill dunk" is a dunk, "foul
+# shot" a free throw), and so is the verb ("dribbling", "dunking").
+dunk|slam|jam|dunking|tomahawk dunk|windmill dunk|reverse dunk|360 dunk|two handed dunk|one handed dunk|tomahawk|windmill|between the legs dunk|dunker
+layup|reverse layup|lay in|layin
+three pointer|3 point shot|three point shot|trey|threes|from downtown|downtown|corner three|deep three|three ball|3 ball|three point field goal|3 point|3pt
+free throw|foul shot|free shot|freethrow|foul shooting
+rebound|boards|board|rebounding|offensive rebound|defensive rebound
+assist|dime|dish
+dribble|dribbling|dribbled|dribbler
+foul|fouling|personal foul|offensive foul|shooting foul|reach in|hand check|hand checking|blocking foul|intentional foul|loose ball foul|clear path foul
+alley oop|lob|oop|alley oop pass
+shot clock|24 second clock
+jump shot|pull up|pull up jumper|jumpshot
+block|blocked shot|swat|rejection|blocking|shot blocker
+steal|stealing
+travel|walking|walk|steps
+turnover|giveaway
+fast break|fast break points
+buzzer beater|buzzer
+hoop|basketball hoop|iron|basketball goal|hoops
+point guard|floor general|pg
+center|big man
+crossover|crossover dribble
+swish|cash|swoosh
+court|hardwood|basketball court
+backboard|glass
+shooting guard|two guard
+bench|benchwarmer|bench warmer
+pick and roll|pick n roll|screen and roll|pnr
+screen|ball screen|on ball screen
+box out|boxing out|block out
+zone defense|zone|2 3 zone|two three zone|zone d|1 3 1|1 3 1 zone|2 3|match up zone
+man to man|man defense|man to man defense
+technical foul|tech|tech foul
+and one|three point play
+brick|bricked|clank
+bank shot|bank|off the glass
+hook shot|hook|baby hook|jump hook
+fadeaway|fadeaway jumper|turnaround|turnaround jumper|turnaround fadeaway
+floater|teardrop|runner
+tip off|tipoff|opening tip
+overtime|double overtime|triple overtime|ot
+quarter|period|fourth quarter|first quarter|4th quarter|1st quarter|third quarter|second quarter
+mvp|most valuable player
+march madness|ncaa tournament|big dance|ncaa tourney
+charge|charging|take a charge|taking a charge
+no look pass|no look
+ankle breaker|ankles|broke his ankles
+sixth man|6th man
+flagrant foul|flagrant
+nba draft|draft pick|draft lottery|lottery|mock draft
+sweet sixteen|sweet 16
+bracket|bracketology
+posterize|posterized|posterizing|poster
+inbound|inbounds|inbound pass|inbounding|inbound play
+baseline|end line|endline
+three second violation|three seconds|3 seconds|3 second violation|three in the key|defensive three seconds
+goaltending|goaltend
+give and go|give n go
+outlet pass|outlet
+handles|handle|ball handling|ball handler
+full court press|full court|zone press|full court pressure
+final four|final 4
+# Words of the game the list was missing.
+Net|twine
+Ball|basketball|the rock|rock
+NBA|national basketball association
+WNBA
+Shot|shoot|shooting|shots|shooter|sharpshooter
+Pass|passing|passes
+Bucket|buckets|get buckets
+Points|point|score|scoring
+Guard|guards
+Forward|forwards
+Free throw line|foul line
+Charity stripe
+Three point line|arc|three point arc|3 point line|the arc
+Half court|half court line|midcourt|mid court|center court|center line
+Half court shot|half court heave|heave
+Sideline|sidelines
+Elbow|elbows
+Top of the key
+Post|low post|high post|post player|post move
+Wing
+Tip in|tip shot|putback|put back
+Mid range|midrange|mid range jumper|mid range shot|middy
+Field goal|field goals|field goal percentage
+Two pointer|2 pointer|two point shot|2 point shot
+Finger roll
+Sky hook|skyhook
+Game winner|game winning shot
+Double team|double teaming|double teamed
+Flop|flopping|flopper
+Carrying|carry|palming|carrying the ball|palming the ball
+Five second violation|5 second violation|five seconds
+Eight second violation|8 second violation|eight seconds|ten second violation|10 second violation
+Shot clock violation|24 second violation
+Backcourt violation|over and back|half court violation
+Basket interference
+Out of bounds|baseline out of bounds|sideline out of bounds
+Foul out|fouled out
+Bonus|double bonus|in the bonus
+Pump fake|shot fake|head fake
+Spin move
+Step back|stepback|step back three|step back jumper
+Behind the back|behind the back dribble|behind the back pass
+Between the legs|between the legs dribble
+Hesitation|hesi|hesitation dribble
+Isolation|iso|isolation play
+Pick and pop
+Backdoor cut|backdoor|back door
+Drive|driving|drive to the basket|dribble drive
+Pivot|pivot foot|pivoting
+Jab step
+Drop step
+Up and under
+Triple threat|triple threat position
+Overhead pass
+Skip pass
+Entry pass
+Defense|defence
+Offense|offence
+Coach|head coach|coaching
+Referee|ref|refs|official
+Jersey|jerseys|uniform
+# The rest of the kit, like the jersey (a typed "shorts" was otherwise read as a misspelt "shots").
+Shorts|basketball shorts
+Sneakers|basketball shoes|shoes|kicks|high tops
+Scoreboard
+HORSE|h o r s e|pig
+Around the world
+Knockout|bump|lightning
+Twenty one|21
+Pickup game|pickup|pick up|pickup basketball
+Streetball|street ball|street basketball
+One on one|1 on 1|1v1
+Three on three|3 on 3|3x3
+Ball hog|ball hogging
+Cherry picking|cherry picker|cherry pick
+Garbage time
+Hack a Shaq
+Cinderella|cinderella team|cinderella story
+Elite eight|elite 8
+Quadruple double|quad double
+Box and one
+Dream shake
+Hang time|hangtime
+Hops|ups|vertical|vertical leap
+Clutch
+Heat check
+Logo|logo shot|logo three
+Granny shot|underhand free throw|underhanded free throw
+Restricted area|charge circle
+Center circle|jump circle
+Playoffs|postseason|nba playoffs
+Finals|nba finals
+All star|all star game|all stars
+Dunk contest|slam dunk contest
+Three point contest|3 point contest
+Rookie|rookie of the year
+Starting lineup|starting five|starter|starters
+Layup line|layup lines|layup drill
+Line drills|suicides|suicide drill|down and backs
+Stretch four|stretch 4
+Swingman|swing man
+Rim protector
+Help defense|help side
+Closeout|close out
+Trap|trapping
+Switch|switching
+Deflection
+Lockdown|lockdown defense|lockdown defender
+Run and gun
+Small ball
+Motion offense
+Triangle offense|triangle
+Princeton offense
+Box score|stat sheet
+Plus minus
+Four point play
+Possession arrow|alternating possession|possession
+Game clock
+Foul trouble
+Ejection|ejected
+AAU|aau basketball
+G League|nba g league|d league
+NCAA|college basketball
+Scrimmage
+Jump stop
+Defensive stance|stance
+Defensive slide|defensive slides|slides
+Follow through
+BEEF
+Double clutch
+Chucker|gunner
+Role player
+Lane violation
+Kicked ball
+Held ball
+Loose ball
+Set shot
+Spacing
+Transition
+Points per game|ppg
+Corner
+Scorer's table|scorers table
+Combo guard
+Point forward
+King of the court
+Baller|ballin|balling
+Playmaker
+Press break
+
+[drop]
+# (nothing: the list has no data answers)
+
+[show]
+key|Key (the paint)
+hoop|Hoop (basket, rim)
+and1|And-1

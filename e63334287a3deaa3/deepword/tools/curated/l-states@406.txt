@@ -1,0 +1,35 @@
+prompt: 406 | Name a US state with an I in its name
+# List "states", filter i. All 28 states that pass are listed. Mississippi, Hawaii and Illinois are the ones full
+# of the letter, so they come before the famous states that merely have one.
+
+[said]
+mississippi
+hawaii
+illinois
+--- 3
+michigan
+florida
+california
+virginia
+ohio
+indiana
+idaho
+--- 10
+iowa
+wisconsin
+missouri
+minnesota
+arizona
+washington
+louisiana
+georgia
+pennsylvania
+maine
+connecticut
+wyoming
+new mexico
+rhode island
+new hampshire
+west virginia
+north carolina
+south carolina

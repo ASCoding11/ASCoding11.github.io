@@ -1,0 +1,8 @@
+prompt: 429 | Name a city that has hosted the Olympic Games
+# List "olympic_cities". The question has no filter, so the list's own order (l-olympic_cities.txt) is used as it
+# is; this file is here only to take out one answer that is wrong for the question.
+
+[drop]
+# Brisbane will host the 2032 Summer Games but has not hosted yet. It is written into the list by hand, so it can
+# only be taken out here.
+Brisbane

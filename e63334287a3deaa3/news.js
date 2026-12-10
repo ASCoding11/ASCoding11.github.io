@@ -3,18 +3,34 @@
  *
  *   <script src="/e63334287a3deaa3/news.js" defer></script>
  *
- * Puts a "What's new" panel under the page header (above the Party panel): a slow reel of the
- * latest SLIDES game updates (site-wide news stays in All updates), one at a time (picture, kind, version and day, the title as a headline
- * and its first points), easing to the next every DWELL ms, with a hairline along its foot that
- * fills as the reel runs and a running index (03 / 10) that moves it on. It holds still while
- * hovered, focused from the keyboard, scrolled away or in a hidden tab; swipe or the arrow keys
- * move it; with reduced motion it never moves by itself and switches without sliding. While
- * there are games less than a week old, a "New games!" row of chips opens them. Tapping the reel
- * or All updates opens the list of changes as a card per release, grouped by day, five days at a
- * time, or fewer once they hold ten cards ("Show older" for more).
- * A dot on the strip marks entries you haven't opened yet; it's remembered only in this
- * browser (localStorage `news:seen`). It takes its colours from the page's CSS variables
- * (--accent, --panel, --ink…), so it fits the light Back Room page and the dark phone page.
+ * Puts "What's new" under the page header (above the Party panel), laid out like a newsstand: a nameplate (What's
+ * new, the issue as Vol. 2 · No. 26 from the latest version, today's date, how many entries are new, ← → and All
+ * updates) over a rack of magazine covers that scrolls sideways and snaps to each one (drag it with a mouse, swipe
+ * it, or use the arrows or the ← → keys).
+ *
+ * Only the big news gets a cover: a new game, an update to a game (a 'feature' about a game with a card on the
+ * page) or a teaser ('soon'). A cover is mostly picture: the game's own preview.jpg (the screenshot on its card),
+ * zoomed in and printed like a poster (a wash of the cover's colour, a light leak, halftone dots, grain), with the
+ * masthead and issue line on top, a "New game!" sticker on a launch, and at the foot the kicker (All new, Update ·
+ * <game>, Coming soon), the headline sized to fill the width (a new game's name, or the entry's short `cover`
+ * line) and one line from the entry's first point. One cover per game: a launch leads its game's cover for NEW_DAYS
+ * days ("All new"), then the game's newest update does, and its other entries join that story under "Also new in
+ * <game>" (the newest MORE). An update about several games gets a cover of its own. The first cover is the lead,
+ * twice as wide where there's room; the rack holds SLIDES.
+ *
+ * The last slide is always In brief: the newest BRIEFS entries that aren't any cover's story (bug fixes, small
+ * tweaks, site-wide changes) as a newspaper column, as many lines as fit, each opening its own story, and Every
+ * update. A cover (or a brief) opens its story over the page: the picture, the same kicker and headline, the date,
+ * every point, the keywords, the rest of that game's news, a big Play button for each of its games (in the page's
+ * game layer when there is one), the entry's own link, and Next story (← → step through the stories). All updates
+ * opens every change as a card per release, grouped by day, PAGE days at a time, or fewer once they hold CARDS
+ * cards (Show older for more).
+ *
+ * A dot on the nameplate marks entries you haven't opened yet, and their covers say "Just in"; opening any story or
+ * the list counts as reading them all. It's remembered only in this browser (localStorage `news:seen`). The
+ * nameplate, In brief and the dialogs take the page's colours and fonts (--panel, --ink, --display…), so they fit
+ * the Back Room page, the phone page and the home page's copy, light or dark; the covers bring their own, a dark
+ * and a bright colour per game (PAL). With reduced motion nothing drifts, wobbles or slides.
  *
  * ---- Adding an entry ----
  * In a pull request, DON'T edit NEWS below: add your entry as its own file in news/ (see news/README.md). When the
@@ -27,12 +43,13 @@
  *
  *   date     the day it went live (the merge date, local time), as YYYY-MM-DD. An entry dated in the future is
  *            hidden until that day (for things that switch themselves on at a date, like the holidays)
- *   kind     'game'    a new game                  shows as "New game 1.7"
- *            'feature' a new feature or big update  shows as "Update 1.7"
- *            'fix'     bug fixes and small tweaks   shows as "Bug fix 1.7.1"
- *            'soon'    a teaser for something on its way: shows as "Coming soon" with a "?" for its icon, on a
- *                      dark card with a big picture. Its version is kept for the dot but not shown. Tease, never
- *                      tell: no names, no dates. Take the entry out again when the real news goes in.
+ *   kind     'game'    a new game: a cover, "All new"                                  "New game 1.7" in the list
+ *            'feature' a new feature or big update: a cover when it's about a game with a card on the page (named
+ *                      in tags or as "Game name:" at the start of the title), else a line In brief     "Update 1.7"
+ *            'fix'     bug fixes and small tweaks: a line In brief, never a cover          "Bug fix 1.7.1"
+ *            'soon'    a teaser for something on its way: a cover with "Coming soon" on dark violet, showing its img
+ *                      or else a drawing of a curtained stage. Its version is kept for the dot but not shown. Tease,
+ *                      never tell: no names, no dates. Take the entry out again when the real news goes in.
  *   version  a new game or a big feature bumps the minor number and drops the patch
  *            (1.6 -> 1.7, and 1.7.2 -> 1.8); a fix-only release adds or bumps a patch
  *            number (1.7 -> 1.7.1 -> 1.7.2). Never reuse a version.
@@ -41,37 +58,37 @@
  *            '2.01', never '2.1'. Entries before that keep their 1.x numbers.
  *            An entry added afterwards for something that already went out (like the four puzzle
  *            games of Oct 23) can leave version out; it then shows as just "New game".
- *   title    a few words; it's what the strip shows while it's the latest entry
- *   games    optional: the names of the brand-new games in this entry, as on their cards. For
- *            NEW_DAYS (7) days after the entry's date, the strip shows a "New games!" row with
- *            them as colourful chips that open the game (each opens the Back Room folder named
- *            like the game in lowercase with dashes, so 'Melon Merge' opens melon-merge/; write
- *            'Name:folder' when the folder is named differently). The open list shows them too.
- *            Leave it out for updates and fixes.
- *   items    the bullet points, written for players, in your own words
- *   img      optional: a snapshot for the entry, or a list of up to 3, as a path inside the Back Room folder
- *            (use the game's phone thumbnail, 'm/thumbs/<folder>.jpg', 560 × 350). The latest entry's first
- *            snapshot sits next to its headline on the strip, and the open list shows them on the card.
- *            Only plain relative paths to .jpg/.png/.webp files are used (no http:, no ../), so every
- *            picture comes from the site's own folders. In the reel, an entry with no picture (and no new game or
- *            game named in its tags to borrow one from) gets one of the NEWS_ART drawings instead, picked from its
- *            tags, title and points (artOf()), so every update has a picture without anyone having to make one.
- *   tags     optional: up to 4 short keywords shown as little tags on the card, like
- *            ['Battle royale', 'Up to 30 players', 'Build'] (each cut to 28 characters).
- *
+ *   title    a few words that say plainly what changed: the line In brief, the card's title in the list, and the
+ *            subhead under a cover line in the story (left out when the two share a word). With no `cover`, the
+ *            cover's headline too (a leading "Game name:" then moves up into the kicker).
+ *   cover    the headline on the cover: 2–4 simple words that say what's new at a glance, smooth and upbeat, never a
+ *            sentence and never a pun to puzzle out ('New levels added!', 'Redesigned characters', 'Harder than
+ *            ever', not 'Driftfall characters get real builds'). Give one to every 'feature' about a game and every
+ *            teaser. Leave the game's name out: it's in the kicker above. A new game's cover shows its name instead.
+ *   games    optional: the names of the brand-new games in this entry, as on their cards. The launch's cover says
+ *            "All new" and its story gets a Play button for each (each opens the Back Room folder named like the
+ *            game in lowercase with dashes, so 'Melon Merge' opens melon-merge/; write 'Name:folder' when the
+ *            folder is named differently). The list shows them as chips too. Leave it out for updates and fixes.
+ *   items    the bullet points, written for players, in your own words. The start of the first one, up to its first
+ *            colon or full stop, is the line under the cover's headline: lead with what players will notice.
+ *   img      optional: a snapshot for the entry, or a list of up to 3, as a path inside the Back Room folder. A cover
+ *            uses it only when it isn't a phone thumbnail ('m/thumbs/<folder>.jpg', 560 × 350); otherwise a cover
+ *            shows its games' preview.jpg (up to 3 side by side), then the thumbnail if a preview is missing, then
+ *            one of the NEWS_ART drawings, picked from its tags, title and points (artOf()). So a teaser can bring its
+ *            own poster and an update needs no picture at all. The list shows the entry's own snapshots on its card.
+ *            Only plain relative paths to .jpg/.png/.webp files are used (no http:, no ../), so every picture comes
+ *            from the site's own folders.
+ *   tags     optional: up to 4 short keywords shown as little tags in the story and in the list, like
+ *            ['Battle royale', 'Up to 30 players', 'Build'] (each cut to 28 characters). A tag that names a game with
+ *            a card on the page also files the entry under that game.
  *   link     optional: {text: 'Open the Marketplace', href: '/marketplace/'}, a link shown under the bullet points
  *            for news about another part of the site. Only paths on this site (starting with one /) are used.
  *
- * The "New games!" chips get a tiny picture each by themselves: the game's m/thumbs/<folder>.jpg (a game with no
- * thumbnail just keeps its coloured chip).
- *
  * ---- Spotlight ----
- * SPOTLIGHT (below NEWS) pins one game at the very top of the strip for `days` days from `from`: its snapshot, a
- * kicker ("New battle royale"), its name, 2–3 keyword tags and a Play button that opens it like the chips do.
- * While it shows, that game is left out of the "New games!" row. On phones (560 px wide or less, or a phone
- * sideways) it's one compact row: thumbnail, kicker and name, Play and ×. The × hides it in this browser
- * (localStorage `news:spot`, the spotlight's from|folder, removed again once the spotlight has ended), so a
- * new spotlight shows even to someone who closed the last one. Set SPOTLIGHT to null for none.
+ * SPOTLIGHT (below NEWS) puts one game's story first in the rack, as the lead cover, for `days` days from `from`,
+ * with its own kicker ("New battle royale") and 2–3 keywords. Set SPOTLIGHT to null for none. (The strip before the
+ * covers had a × that hid it, kept in localStorage `news:spot`: such a record still hides the spotlight it was for,
+ * and is removed once that spotlight has ended.)
  *
  * ---- Partner banner (the ADS list) ----
  * To change it, edit ADS (below SPOTLIGHT): one entry per banner, each with name, line, button, href, img, alt, art
@@ -94,6 +111,90 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.48', title: 'New game: Sandspike', kind: 'game',
+     games: ['Sandspike'], img: 'm/thumbs/sandspike.jpg', tags: ['Sandspike', 'Volleyball', '2 players'], items: [
+      'Sandspike is one-on-one beach volleyball: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'One Hit button does it all: bump on the sand, hold back to set it up for yourself, then jump at the net and spike it.',
+      'Hold Hit to power your serve, jump first for a jump serve, and dive for the low ones.',
+      'Five players with their own strengths, four bot levels from Easy to Expert, matches to 7 or 15, and three beaches: noon, sunset and night.',
+      'Your wins, win streak and spike winners against the bot go on the Leaderboards.',
+      'Open it by typing ascoding11.com/sandspike.']},
+    {date: '2026-12-09', version: '2.47', title: 'New game: Glidepuck', kind: 'game',
+     games: ['Glidepuck'], img: 'm/thumbs/glidepuck.jpg', tags: ['Glidepuck', 'Air hockey', '2 players'], items: [
+      'Glidepuck is air hockey: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'On a phone or tablet, lay it flat between you and each drag in your own half: your score and messages face you.',
+      'Move into the puck to hit it hard, bank it off the rails, and don\'t sit on it: after 8 seconds on one side it goes across.',
+      'Four bot levels from Easy to Expert, matches to 7 or a quick one to 5, and three tables: classic wood, an ice rink and a sunset arcade.',
+      'Your wins and goals against the bot and your best winning streak go on the Leaderboards.',
+      'Open it by typing ascoding11.com/glidepuck.']},
+    {date: '2026-12-09', version: '2.46', title: 'New game: Ringout', kind: 'game',
+     games: ['Ringout'], img: 'm/thumbs/ringout.jpg', tags: ['Ringout', 'Wrestling', '2 players'], items: [
+      'Ringout is a push-out wrestling duel in a round ring: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'Shove, Brace and Sidestep each beat another: a shove into a brace bounces off, and a well-timed sidestep sends the shover sliding toward the edge.',
+      'Near the edge you teeter: push back toward the middle fast and you can still stay in.',
+      'Six animal wrestlers, four bot levels from Easy to Expert, and three rings: a clay courtyard, a slippery ice floe and a rooftop at night.',
+      'Your wins against the bot and your best winning run go on the Leaderboards.',
+      'Open it by typing ascoding11.com/ringout.']},
+    {date: '2026-12-09', version: '2.45', title: 'New game: Tread Duel', kind: 'game',
+     games: ['Tread Duel'], img: 'm/thumbs/tread-duel.jpg', tags: ['Tread Duel', 'Tanks', '2 players'], items: [
+      'Tread Duel is a top-down tank duel: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'Turn, drive and fire. Shells bounce off walls twice, so you can bank a shot round a corner, but your own shells can hit you too.',
+      'One hit wins the round, and the first to five rounds takes the match.',
+      'Six arenas, from a dusty depot to a frozen lake where tanks slide, with crates to break and pickups you can switch off: Rush, Shield and Mine.',
+      'Four bot levels from Easy to Expert. Your wins and your best winning run against the bot go on the Leaderboards.',
+      'Open it by typing ascoding11.com/tread-duel.']},
+    {date: '2026-12-09', version: '2.44.1', title: 'Covers say the game\'s name at the top', kind: 'fix',
+     items: [
+      'Each cover in What\'s new now has the game\'s name across the top instead of Back Room, so you can see whose news it is at a glance.']},
+    {date: '2026-12-09', version: '2.44', title: 'New game: Rimshot', kind: 'game',
+     games: ['Rimshot'], img: 'm/thumbs/rimshot.jpg', tags: ['Rimshot', 'Basketball', '2 players'], items: [
+      'Rimshot is one-on-one streetball at a single hoop: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'Hold Shoot to jump and let go at the top of the jump: a green release goes in unless someone has a hand in your face.',
+      'Drive in to dunk or lay it up, jump to block shots on the way up, reach in for steals, and fill your Heat meter for an ankle-breaker.',
+      'Eight ballers with their own strengths, four bot levels from Easy to Expert, three courts and a practice mode with no clock.',
+      'Your wins and dunks against the bot and your best practice streak go on the Leaderboards.',
+      'Open it by typing ascoding11.com/rimshot.']},
+    {date: '2026-12-09', version: '2.43', title: 'A new look for What\'s new', kind: 'feature',
+     items: [
+      'What\'s new is a newsstand now: every new game and every big game update gets its own magazine cover, made from a picture of the game.',
+      'Click or tap a cover to read the whole story, with a big Play button that opens the game right away and Next story to keep reading.',
+      'Scroll the covers sideways or use the arrows. The last one, In brief, lists the latest small fixes and changes.',
+      'All updates still opens the full list of every change.']},
+    {date: '2026-12-09', version: '2.42', title: 'Six new stories', kind: 'feature',
+     tags: ['Flood Crew', 'Leaf Sweep'], items: [
+      'Flood Crew: three new stories of four jobs each, on their own tabs on the job board once Marlow Row has a star.',
+      'Spring Tide: a harbour town where the tide decides when water can leave. Drop in flood boards, shut the sluice and pump while the sea is out.',
+      'The Big Thaw: break frozen drains with an ice bar, shovel the snow and shut off pipes before they burst, in a hill village.',
+      'Night Shift: a city at night in the rain. Lift the manholes, bung the gullies when the sewer pushes back and reset a tripped breaker.',
+      'Leaf Sweep: three new stories, each with its own save. Clear the Front Yard, then press Stories on the title screen to pick one.',
+      'Gull Point: a lighthouse garden where gusts of wind move the leaves too. Put up hurdles to steer them.',
+      'Millbrook: an old mill\'s water garden. Push leaves into the brook and empty the nets they float down to.',
+      'Lantern Night: shake the trees, tip the stall awnings and use a leaf vacuum while a village gets ready for its lantern walk.']},
+    {date: '2026-12-09', version: '2.41', title: 'Deepword: more right answers, fairer scores', kind: 'feature',
+     cover: 'More right answers', tags: ['Deepword'], items: [
+      'Far more right answers count now, niche ones included: small towns, rivers, wild animals, dishes, players and much more.',
+      'Every question scores the same way: the answers most people would say sit in the Shallows (10), rarer ones sink deeper, and answers hardly anyone says reach the Abyss (90).',
+      'Some questions have a Seafloor find: one rare answer that is worth 100 that day.',
+      'On some questions, answers that only feel rare, because lots of divers reach for them, score 30 at most.',
+      'An answer written another way still counts: spaces, hyphens, plurals, accents and British or American spellings.',
+      'Small typos in common answers are fixed for you, and a near miss on a rare answer gets a “Did you mean” button instead of a guess.',
+      'Your results show how many of today\'s divers you went deeper than, and your best depth starts again on the new scale.']},
+    {date: '2026-12-08', version: '2.40.1', title: 'Odd One Out: walls stay solid', kind: 'fix',
+     img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'Fix'], items: [
+      'Squeezing between an object and a wall could push you into the wall, which set off the out-of-bounds warning, or pop you out on the other side. That no longer happens on any map: you stop at the wall and slide along it.',
+      'It happened most on Willow Lane and in Brightside Office, around shelves and boxes that stand close to a wall.',
+      'A sofa or a bench squeezed between two things could freeze there for good. Now it can slide its way out.']},
+    {date: '2026-12-08', version: '2.40', title: 'Odd One Out: two new maps', kind: 'feature',
+     cover: 'New maps added!', img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'New maps'], items: [
+      'New map: Kapok Creek, an expedition camp deep in the rainforest. Hide among the tents, the roots of a giant kapok tree, a mushroom hollow with a waterfall, old stone ruins, a field lab and a river dock.',
+      'New map: Comet Clipper, a friendly little starship. Hide in the cargo hold, the greenhouse, the mess hall, the sick bay, the bunks, the drive room with its glowing reactor, or up on the flight deck.',
+      '36 new things to turn into across the two maps, from a pebble pile, a bunch of bananas and a stone idol to a space helmet, a helper bot and a spare spacesuit.',
+      'Pick Jungle or Ship in the Map switch: in practice from the menu, or in the lobby if you are the host. Rotate now goes through all five maps.']},
+    {date: '2026-12-08', version: '2.39.1', title: 'Odd One Out: small props are easier to hit, and slower', kind: 'fix',
+     img: 'm/thumbs/odd-one-out.jpg', tags: ['Odd One Out', 'Balance'], items: [
+      'Tiny objects like the soda cup were close to impossible to shoot. Anything smaller than a shipping box now has a hit box about half a metre across, so a shot that only just misses it still counts.',
+      'Size changes your speed a lot more: a soda cup is properly slow now, and a tall plant or a sofa is nearly as quick as a hunter.',
+      'Nobody gets hit through a wall, a shelf or a table top, and bigger objects are hit exactly as before.']},
     {date: '2026-12-08', version: '2.39', title: 'The ASCoding logo is on the site', kind: 'feature',
      tags: ['Website'], items: [
       'The ASCoding logo, the tiger and the phoenix with the AS, now stands big beside the name at the top of the home page, and above it on a phone.',
@@ -132,7 +233,7 @@
       'Docket, Prompted, Project Daedalus, the guides and the About, Contact and Terms pages match too.',
       'Prefer it light? Pick Light in the theme switch at the top right for a light grey version.']},
     {date: '2026-12-07', version: '2.35', title: 'A new exclusive goal explosion', kind: 'feature',
-     tags: ['Boostball'], items: [
+     cover: 'New goal explosion', tags: ['Boostball'], items: [
       'Boostball has a second goal explosion made for just one player. You\'ll know it when you see it.']},
     {date: '2026-12-07', version: '2.34', title: 'Home page: faster wind, new shapes', kind: 'feature',
      tags: ['Home page'], items: [
@@ -146,7 +247,7 @@
       'Practice gives you as many puzzles as you like, with a rating that climbs as you solve them cleanly, so they get harder as you go.',
       'Tap or drag the pieces, on a computer or a phone, either way up.']},
     {date: '2026-12-07', version: '2.32', title: 'Slipstream: ghost laps and Drive alone', kind: 'feature',
-     tags: ['Slipstream'], items: [
+     cover: 'Race your ghost', tags: ['Slipstream'], items: [
       'New Drive alone mode: just you on the track, no bots, starting from pole.',
       'Your best lap on each track now comes back as a see-through ghost car you can race, in Drive alone and Practice vs bots.',
       'While you drive, a panel shows your ghost\'s time, how far ahead or behind you are, and the track record from the Leaderboards.',
@@ -154,7 +255,7 @@
       'Turn the ghost on or off from the menu, the lobby, or the 👻 button while you drive. The game remembers your choice.',
       'Ghosts can\'t touch you: no crashes, no slipstream, and they never change results, ratings or stats. Online races are unchanged.']},
     {date: '2026-12-07', version: '2.31', title: 'My replays', kind: 'feature',
-     tags: ['Replays', 'Slipstream', 'Boostball', 'Driftfall'], link: {text: 'Open My replays', href: '/e63334287a3deaa3/replays/'}, items: [
+     cover: 'Keep your replays', tags: ['Replays', 'Slipstream', 'Boostball', 'Driftfall'], link: {text: 'Open My replays', href: '/e63334287a3deaa3/replays/'}, items: [
       'Your replay clips from Slipstream, Boostball and Driftfall are now kept in My replays, so you can watch them again later.',
       'Open My replays from the games page, the phone version, or the clip panel after a race or match.',
       'Play, save, share or delete any clip. Your newest 10 are kept, only on your own device, and nothing is uploaded.']},
@@ -202,7 +303,7 @@
       'The Install app button is always on the home page, with steps for whichever browser you use.',
       'The games are still one tap away, at the bottom of the page.']},
     {date: '2026-12-03', version: '2.26', title: 'Quizstream: new Sherlock Holmes questions', kind: 'feature',
-     tags: ['Quizstream'], items: [
+     cover: 'New Sherlock questions', tags: ['Quizstream'], items: [
       'The Historical Lens set has new Sherlock Holmes questions to match the presentation: the theme, Jack the Ripper, Scotland Yard and Dr. Joseph Bell. The set is now 20 questions.']},
     {date: '2026-12-03', version: '2.25.1', title: 'Quizstream: Shift no longer boosts', kind: 'fix',
      tags: ['Quizstream'], items: [
@@ -245,7 +346,7 @@
       'Kneeling with the knee pads makes each handful twice as big, as the reward promised.',
       'The short note on what to do now shows when you start a new game.']},
     {date: '2026-11-27', version: '2.19', title: 'Replay clips', kind: 'feature',
-     tags: ['Slipstream', 'Boostball', 'Driftfall'], items: [
+     cover: 'Instant replay', tags: ['Slipstream', 'Boostball', 'Driftfall'], items: [
       'Slipstream, Boostball and Driftfall now save the last 15 seconds or so of every race or match as a video.',
       'When it ends, tap Share replay to send it to friends or post it, or Save video to keep it. It ends with a card that says where to play.',
       'The clip is made on your own device and never uploaded. If recording ever slows your game down, it switches itself off, and you can turn replays off any time.']},
@@ -270,7 +371,7 @@
       'Reach a new tier, or break into a game\'s top 100, top 10, top 3 or #1, and a Share achievement button pops up with a picture of your rank.',
       'Share it straight to your friends, save the picture, or copy a link that takes them to the game.']},
     {date: '2026-11-27', version: '2.15', title: 'Flood Crew: tougher jobs, fewer hints', kind: 'feature',
-     tags: ['Flood Crew'], items: [
+     cover: 'Tougher jobs', tags: ['Flood Crew'], items: [
       'The first job says much less: just a few short lines, and you find the rest yourself.',
       'Tanners Field has no pegs or step-by-step lines any more, but it can always be finished now: if water sits in your trench, dig the high part deeper.',
       'Pell Street is harder: deeper water and more rubbish that washes back onto the drains.',
@@ -297,7 +398,7 @@
       'A short note now shows you where the Retro TV switch is, the first time you visit this holiday season.',
       'You can turn the Retro TV look on or off right from the note.']},
     {date: '2026-11-26', version: '2.12', title: 'Chromeline gets tough', kind: 'feature',
-     tags: ['Chromeline'], items: [
+     cover: 'Harder than ever', tags: ['Chromeline'], items: [
       'Endless and the Daily run are much harder: the first jumps come within seconds, and the first big launch needs a short hold in the air or you come up short.',
       'The track gets hard far sooner, with the tough pieces turning up straight after the opening.',
       'Landings are stricter: tilt more than about 53° off the slope and you crash, and a clean landing must be within 9°.',
@@ -308,7 +409,7 @@
      tags: ['Boostball'], items: [
       'Boostball\'s card shows a real match now: the ball, the cars, both goals and the stadium.']},
     {date: '2026-11-26', version: '2.07', title: 'Leaf Sweep: one handful at a time', kind: 'feature',
-     tags: ['Leaf Sweep'], items: [
+     cover: 'New way to sweep', tags: ['Leaf Sweep'], items: [
       'Leaf Sweep now starts with a short note on what to do, and you pick up leaves one handful at a time: each click or tap grabs what is in a small circle.',
       'Bigger handfuls widens that circle, and Steady hands later lets you hold to keep grabbing.',
       'The rake pulls at first; Rake push lets it push leaves away too. If you already had the rake, you keep pushing.']},
@@ -361,13 +462,13 @@
       'Things you unlock by playing, like Chromeline\'s secret vehicles, Spire\'s level hats and Asteroid Run\'s free runners, still unlock the same way.',
       'In Blackwade, equipment you carry is still used up on a run and can\'t be restocked until the shop opens again.']},
     {date: '2026-11-26', version: '1.65', title: 'Blackwade: it hunts every hall', kind: 'feature',
-     img: 'm/thumbs/hush-pools.jpg', tags: ['Blackwade'], items: [
+     cover: 'Smarter monster', img: 'm/thumbs/hush-pools.jpg', tags: ['Blackwade'], items: [
       'The monster follows you into every hall and comes up out of the water ahead of you soon after you arrive, so you know it\'s there.',
       'The water gives you away: going in is heard across the whole hall, and every step you wade calls it closer.',
       'It gets a little sharper each hall further in: it hears farther, reacts faster and moves quicker. Easy stays gentle; Hard does not.',
       'Standing still and quiet on a tile is still safe, and pebbles, bottles, toys and flares pull it away.']},
     {date: '2026-11-26', version: '1.64', title: 'Driftfall characters get real builds', kind: 'feature',
-     tags: ['Driftfall'], items: [
+     cover: 'Redesigned characters', tags: ['Driftfall'], items: [
       'Characters look more like people and less like blocks: a smaller head on a neck, arms that taper to the wrist, a narrower waist and boots with a toe and a sole.',
       'Not everyone is the same shape any more: lean, average and broad builds, some with wider shoulders. Your outfit picks yours, and the Noob gets one from your colour.',
       'The Noob has a rounder head with ears and a nose, and keeps its colours, backpack and straps.',
@@ -1032,6 +1133,11 @@
       'Show older': 'Ver anteriores', 'Show older (1 more day)': 'Ver anteriores (1 día más)', 'Show older ({n} more days)': 'Ver anteriores ({n} días más)',
       'At a glance': 'De un vistazo', 'All updates': 'Ver todas', 'Next update': 'Siguiente novedad', 'Latest updates': 'Últimas novedades',
       'Update {i} of {n}': 'Novedad {i} de {n}', 'Hide this': 'Ocultar', 'Open': 'Abrir', 'Read more': 'Leer más', 'Latest': 'Lo último', 'Learn more': 'Más info',
+      // The rack of covers, In brief and the story.
+      'All new': 'Todo nuevo', 'Read the story': 'Leer la nota', 'Just in': 'Recién llegado', 'No. {v}': 'N.º {v}', 'Vol. {v} · No. {n}': 'Vol. {v} · N.º {n}',
+      '{n} new': '{n} nuevas', '1 new': '1 nueva', 'Newer': 'Más recientes', 'Older': 'Anteriores', 'In brief': 'En breve', 'Smaller fixes and changes': 'Arreglos y cambios pequeños',
+      'The small print': 'La letra chica', 'Every update': 'Todas las novedades', 'Nothing small to report.': 'Nada pequeño que contar.', 'Next story': 'Siguiente nota',
+      'Also new in {g}': 'También nuevo en {g}', '{a} & {b}': '{a} y {b}', 'Also new': 'También nuevo', 'Play {g}': 'Jugar a {g}', 'Keywords': 'Palabras clave', '{n} updates': '{n} novedades',
       '{n}: {l} {b} (opens in a new tab)': '{n}: {l} {b} (se abre en una pestaña nueva)',
       '{n}. {b} (opens in a new tab)': '{n}. {b} (se abre en una pestaña nueva)',
       // The spotlight and the ads' own words (brand names stay as they are).
@@ -1045,13 +1151,12 @@
     });
   })(0);
   var KIND = { game: 'New game', feature: 'Update', fix: 'Bug fix', soon: 'Coming soon' };
-  var ICON = { game: '🎮', feature: '✨', fix: '🔧', soon: '?' };
-  var SLIDES = 10;   // the latest game updates the reel at the top runs through, one at a time (isGameNews())
-  var DWELL = 7000;  // how long each one shows (ms) before the reel moves on
-  var PAGE = 5;      // days shown at first, and added by each "Show older"...
+  var SLIDES = 8;    // the most covers in the rack (the big stories: new games, teasers, game updates), before In brief
+  var BRIEFS = 8;    // the most entries In brief (the last slide) lists; it shows the ones that fit
+  var PAGE = 5;      // All updates: days shown at first, and added by each "Show older"...
   var CARDS = 10;    // ...or fewer, once those days hold this many cards (a day is never split), so a busy day doesn't make a very long list
-  var NEW_DAYS = 7;  // how long an entry's games get the "New games!" row on the strip
-  var MAX_CHIPS = 6;
+  var NEW_DAYS = 7;  // a game's story leads with its launch ("All new") for this many days, then with its newest update
+  var MORE = 4;      // the most of a game's other entries its story lists under "Also new" (Every update has the rest)
   var SEEN = 'news:seen', SPOT_X = 'news:spot';
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -1076,6 +1181,8 @@
     return (Array.isArray(e.tags) ? e.tags : []).filter(function (x) { return typeof x === 'string' && x.trim(); })
       .slice(0, 4).map(function (x) { return x.trim().slice(0, 28); });
   }
+  // An entry's cover line (its `cover`, a short headline for its cover), or ''.
+  function coverOf(e) { return typeof e.cover === 'string' && e.cover.trim() ? e.cover.trim().slice(0, 40) : ''; }
 
   // Keep only well-formed entries, newest first. An entry dated after today (the viewer's own date) is held back
   // until that day, so something that switches itself on at a date can have its entry written ahead of time.
@@ -1083,7 +1190,7 @@
   var list = NEWS.filter(function (e) {
     return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && typeof e.title === 'string' && Array.isArray(e.items) && e.date <= today;
   }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-  window.BackRoomNews = { entries: list.map(function (e) { return { date: e.date, version: e.version, title: e.title, kind: e.kind, games: gamesOf(e).map(function (g) { return g.n; }), items: e.items.slice(), img: imgsOf(e), tags: tagsOf(e) }; }) };
+  window.BackRoomNews = { entries: list.map(function (e) { return { date: e.date, version: e.version, title: e.title, kind: e.kind, games: gamesOf(e).map(function (g) { return g.n; }), items: e.items.slice(), img: imgsOf(e), tags: tagsOf(e), cover: coverOf(e) }; }) };
   if (!list.length) return;
 
   function store(k, v) {
@@ -1115,7 +1222,9 @@
   var esLoaded = false;
   function loadEs() {
     if (esLoaded || !window.BackRoomLang || BackRoomLang.get() !== 'es') return; esLoaded = true;
-    var sc = document.createElement('script'); sc.src = BASE + 'news-es.js'; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = BASE + 'news-es.js';
+    sc.onload = function () { document.dispatchEvent(new Event('nws:es')); };   // the covers' headlines are worked out in code: redraw them
+    document.head.appendChild(sc);
   }
   document.addEventListener('backroom:lang', function () {
     loadEs();
@@ -1163,17 +1272,6 @@
     return list.filter(function (e) { return e.date > d; }).length;
   }
 
-  // Games from entries of the last NEW_DAYS days, newest first, each once.
-  function freshGames() {
-    var out = [], seen = {};
-    list.forEach(function (e) {
-      var n = daysAgo(e.date);
-      if (n < 0 || n > NEW_DAYS) return;
-      gamesOf(e).forEach(function (g) { if (!seen[g.d] && !(spot && !spot.closed && spot.g.d === g.d)) { seen[g.d] = 1; out.push(g); } });
-    });
-    return out;
-  }
-
   // Open a game: in the page's game layer when there is one (home page, phone page), else by following the link.
   var BASE = (function () {
     var me = document.currentScript;
@@ -1204,7 +1302,7 @@
     c.style.setProperty('--h', HUES[i % HUES.length]);
     if (link) {
       opens(c, g);
-      var tri = el('span', 'nws-play', '▶'); th.appendChild(tri);
+      var tri = el('span', 'nws-play-ic', '▶'); tri.setAttribute('aria-hidden', 'true'); th.appendChild(tri);
       c.append(th, g.n);
       c.setAttribute('aria-label', T('Play') + ' ' + g.n);
     } else c.append(th, g.n);
@@ -1383,421 +1481,922 @@
     var head = document.querySelector('header');
     if (!head || !head.parentNode) return;
 
-    // Colours: the page's own variables (light Back Room page, dark phone page). Text on a tint mixes the hue with
-    // --ink, so it's darker than the hue on a light page and lighter on a dark one.
+    // Colours and type come from the page's variables (the light Back Room page, the dark phone page);
+    // the covers bring their own, as magazine covers do. The newspaper's spot colours: --nws-red and --nws-sun.
+    var DISP = 'var(--display,var(--f-d,"Arial Narrow",Impact,sans-serif))', MONO = 'var(--mono,var(--f-m,ui-monospace,monospace))', BODY = 'var(--body,var(--f-b,system-ui,sans-serif))';
+    // film grain for the covers: a small noise tile drawn by the browser (no file to load)
+    var GRAIN = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")';
+    var BURST = 'polygon(50% 0,58% 13%,72% 5%,74% 20%,90% 17%,85% 32%,99% 38%,88% 50%,99% 62%,85% 68%,90% 83%,74% 80%,72% 95%,58% 87%,50% 100%,42% 87%,28% 95%,26% 80%,10% 83%,15% 68%,1% 62%,12% 50%,1% 38%,15% 32%,10% 17%,26% 20%,28% 5%,42% 13%)';
     var css = document.createElement('style');
-    css.textContent =
-      // An editorial block: a crisp rule along the top, a plain page, square-ish corners; no glow, no gradient.
-      '.nws{--nws-g:var(--accent,#1d6a4b);--nws-w:#C0562F;position:relative;margin:20px 0 0;border:1px solid var(--line,#d3dad2);border-top:3px solid var(--ink,#16201b);border-radius:4px;' +
-        'background:var(--panel,#fff);color:var(--ink,#16201b);font-family:var(--body,system-ui,sans-serif);font-size:14px;line-height:1.45}' +
-      '#home > .nws{margin:0 0 18px}' +
-      '.nws *{box-sizing:border-box}.nws [hidden]{display:none!important}' +
-      // The reel: the latest entries one at a time, large, each easing into the next after a few seconds (calm, like a
-      // slow slideshow); a hairline along its foot fills as the reel runs through them. Above it, one masthead line:
-      // What's new (with the unseen dot), the running index (03 / 10, a button that moves on) and All updates.
-      '.nws-hd{display:flex;align-items:center;gap:14px;min-height:32px;padding:9px 16px 0}' +
-      '.nws-k{flex:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono,var(--f-m,monospace));font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink,#16201b);white-space:nowrap}' +
-      '.nws-dot{width:7px;height:7px;border-radius:50%;background:var(--down,#b42318);flex:none}' +
-      '.nws-idx,.nws-all{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0;border:0;border-radius:0;background:none;color:var(--ink-2,#4a5751);font:600 12px/1 var(--mono,var(--f-m,monospace));letter-spacing:.06em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-      '.nws-idx{margin-left:auto;font-variant-numeric:tabular-nums}.nws-idx b{font-weight:600;color:var(--ink,#16201b)}.nws-idx i{font-style:normal;transition:transform .2s ease}.nws-idx:hover i{transform:translateX(3px)}' +
-      '.nws-all{text-transform:uppercase;color:var(--ink,#16201b)}.nws-all span{padding:2px 0;border-bottom:1.5px solid currentColor}' +
-      '.nws-all:hover span{border-bottom-width:2.5px}.nws-idx:focus-visible,.nws-all:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}' +
-      '.nws-stage{--nws-fw:166px;position:relative;height:104px;margin:8px 16px 0;overflow:hidden;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;outline:0}' +
-      '.nws-stage:focus-visible{overflow:visible}.nws-stage:focus-visible .nws-sl.on{outline:2px solid var(--nws-g);outline-offset:4px}' +
-      '.nws-sl{--kc:var(--nws-g);position:absolute;inset:0;display:grid;grid-template-columns:var(--nws-fw) minmax(0,1fr);grid-template-rows:max-content max-content minmax(0,1fr);grid-template-areas:"f d" "f h" "f p";gap:0 20px;align-content:start;visibility:hidden}' +
-      '.nws-sl.on,.nws-sl.out{visibility:visible}.nws-sl.out{pointer-events:none}' +
-      '.nws-sl.k-feature{--kc:#3E5BA9}.nws-sl.k-fix{--kc:#C0562F}.nws-sl.k-soon{--kc:#8E6BFF}' +
-      '.nws-fig{grid-area:f;position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--kc) 7%,var(--panel,#fff))}' +
-      '.nws-fig img,.nws-fig svg{display:block;width:100%;height:100%;object-fit:cover}' +
-      // the drawings (NEWS_ART) for entries with no picture: flat shapes and hairlines in the page's own colours on the
-      // fig's tint; the lines stay one pixel at any size.
-      '.nws-fig:has(.nws-art){background:color-mix(in srgb,var(--kc) 11%,var(--panel,#fff))}' +
-      '.nws-art{--al:color-mix(in srgb,var(--ink,#16201b) 34%,var(--panel,#fff));--ac:color-mix(in srgb,var(--kc) 78%,var(--ink,#16201b));overflow:hidden}' +
-      '.nws-art .p,.nws-art .pf{fill:var(--panel,#fff)}.nws-art .p{stroke:var(--al)}.nws-art .pa{stroke:var(--ac)}' +
-      '.nws-art .o,.nws-art .oa,.nws-art .w{fill:none;stroke:var(--al);stroke-linecap:round;stroke-linejoin:round}.nws-art .oa{stroke:var(--ac);stroke-width:1.5}.nws-art .w{stroke:var(--panel,#fff);stroke-width:1.4}' +
-      '.nws-art .p,.nws-art .o,.nws-art .oa,.nws-art .w{vector-effect:non-scaling-stroke}.nws-art .p,.nws-art .o{stroke-width:1}' +
-      '.nws-art .a{fill:var(--ac)}.nws-art .a2{fill:color-mix(in srgb,var(--kc) 48%,var(--panel,#fff))}.nws-art .s{fill:color-mix(in srgb,var(--kc) 20%,var(--panel,#fff))}' +
-      '.nws-art .t{fill:color-mix(in srgb,var(--ink,#16201b) 66%,var(--panel,#fff))}.nws-art .m{fill:color-mix(in srgb,var(--ink,#16201b) 16%,var(--panel,#fff))}' +
-      '.nws-art .sh{fill:color-mix(in srgb,var(--kc) 17%,transparent)}.nws-art .f{opacity:.45}.nws-art .d{stroke-dasharray:3 3}' +
-      '.nws-dl{grid-area:d;margin:0;display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden;font-family:var(--mono,var(--f-m,monospace));font-size:11.5px;font-weight:600;line-height:16px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2,#4a5751)}' +
-      '.nws-dl > *{flex:none}.nws-dl > * + *::before{content:"";display:inline-block;width:1px;height:10px;margin-right:10px;vertical-align:-1px;background:var(--line,#d3dad2)}' +
-      '.nws-kd{color:color-mix(in srgb,var(--kc) 72%,var(--ink,#16201b))}.nws-nw{color:var(--down,#b42318)}' +
-      '.nws-hl{grid-area:h;margin:5px 0 0;min-width:0;font-family:var(--display,var(--f-d,"Arial Narrow",sans-serif));font-weight:800;font-size:31px;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-      '.nws-stage:hover .nws-sl.on .nws-hl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}' +
-      '.nws .nws-pts{grid-area:p;margin:6px 0 0;padding:0;overflow:hidden;list-style:none;display:grid;align-content:start;gap:3px;min-width:0;color:var(--ink-2,#4a5751);font-size:14.5px;line-height:1.4}' +
-      // each point wraps over the lines there's room for (fit()); a second point shows only when it fits whole
-      '.nws .nws-pts li{margin:0;position:relative;padding-left:14px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}' +
-      '.nws .nws-pts li.gone{display:none}' +
-      '.nws .nws-pts li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:1.5px;background:var(--kc)}' +
-      // the hairline: the whole reel end to end; its dark part grows through each entry's share while that entry shows
-      '.nws-run{position:relative;height:1px;margin:12px 16px 0;background:var(--line,#d3dad2)}' +
-      '.nws-run i{position:absolute;left:0;top:-.5px;width:100%;height:2px;background:var(--ink,#16201b);transform-origin:0 50%;transform:scaleX(0)}' +
-      '.nws[data-open] .nws-stage,.nws[data-open] .nws-run,.nws[data-open] .nws-idx{display:none}.nws[data-open] .nws-hd{padding-bottom:10px}' +
-      '.nws-ic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:14px;line-height:1}' +
-      '.nws-e.k-game{--kc:var(--nws-g)}.nws-e.k-feature{--kc:#3E5BA9}.nws-e.k-fix{--kc:#C0562F}' +
-      // a teaser (kind 'soon'): a dark card with a big picture in the list, in both themes;
-      // the "?" and a glow over the picture's question mark breathe slowly (opacity only, so nothing moves)
-      '.nws-e.k-soon{--kc:#8E6BFF}' +
-      '.k-soon .nws-ic{font-family:var(--display,var(--f-d,"Arial Narrow",sans-serif));font-weight:800;font-size:15px;color:#fff;text-shadow:0 0 6px #A88BFF;animation:nws-q 3s ease-in-out infinite}' +
-      '@keyframes nws-q{50%{opacity:.4}}' +
-      '.nws-e.k-soon{--ink:#F3EFFF;--ink-2:#CFC8EA;--panel:#15122E;color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,#1F1846 0%,#0C0A1C 72%);border-color:#2F2860;border-left-color:var(--kc)}' +
-      '.nws-e.k-soon .nws-em{position:relative;display:block;width:min(100%,420px);border-radius:9px}' +
-      '.nws-e.k-soon .nws-em img{width:100%;background:#0B0A1C;box-shadow:0 0 0 1px #3A3176,0 10px 26px -14px #8E6BFF}' +
-      '.nws-e.k-soon .nws-em::after{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;mix-blend-mode:screen;' +
-        'background:radial-gradient(ellipse 20% 36% at 50% 26%,rgba(196,178,255,.5),rgba(142,107,255,.16) 55%,transparent 75%);animation:nws-q 3s ease-in-out infinite}' +
-      // "New games!" row
-      '.nws-fresh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 16px;padding:10px 0 11px}' +
-      '.nws-run:has(+ .nws-fresh[hidden]),.nws-run:last-child{margin-bottom:14px}.nws[data-open] .nws-fresh{border-top:1px solid var(--line,#d3dad2)}' +
-      '.nws-fl{display:inline-flex;align-items:center;gap:6px;margin-right:6px;font-family:var(--mono,monospace);font-weight:700;font-size:12px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink,#16201b)}' +
-      '.nws-fl .nws-ic{font-size:14px}' +
-      '@keyframes nws-sheen{to{background-position:-200% 0}}' +
-      '.nws-chip{--h:#1D6A4B;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 10px 3px 4px;border-radius:3px;font-weight:600;font-size:13.5px;line-height:1.1;text-decoration:none;white-space:nowrap;' +
-        'color:var(--ink,#16201b);background:var(--panel-2,#f6f8f4);border:1px solid var(--line,#d3dad2);border-left:3px solid var(--h);transition:border-color .15s ease,background .15s ease}' +
-      'a.nws-chip:hover{border-color:var(--ink-2,#4a5751);border-left-color:var(--h)}' +
-      'a.nws-chip:focus-visible{outline:2px solid var(--h);outline-offset:2px}' +
-      '.nws-th{flex:none;display:inline-grid;place-items:center;width:30px;height:19px;margin-left:0;border-radius:2px;background:var(--h) center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}' +
-      '.nws-play{font-size:7px;line-height:1;width:14px;height:14px;border-radius:50%;display:inline-grid;place-items:center;padding-left:1px;background:color-mix(in srgb,var(--h) 70%,rgba(0,0,0,.5));color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}' +
-      // the spotlight: one game pinned at the top
-      '.nws-spot{--sw:#D9663A;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 12px;border-bottom:1px solid var(--line,#d3dad2);background:color-mix(in srgb,var(--sw) 8%,var(--panel,#fff))}' +
-      '.nws-sth{flex:none;position:relative;display:block;width:120px;aspect-ratio:16/10;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--sw) 30%,var(--panel,#fff));box-shadow:0 6px 14px -8px var(--sw),0 0 0 1px color-mix(in srgb,var(--sw) 35%,transparent)}' +
-      '.nws-sth img{display:block;width:100%;height:100%;object-fit:cover}' +
-      '.nws-stx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}' +
-      '.nws-sk{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono,monospace);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:color-mix(in srgb,var(--sw) 72%,var(--ink,#16201b))}' +
-      '@keyframes nws-pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--sw,#D9663A) 0%,transparent)}}' +
-      '.nws-sk::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 3px color-mix(in srgb,var(--sw) 25%,transparent);animation:nws-pulse 2s ease-in-out infinite}' +
-      '.nws-sn{font-family:var(--display,var(--f-d,"Arial Narrow",sans-serif));font-weight:800;font-size:28px;line-height:.95;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit;text-decoration:none}' +
-      '.nws .nws-kws{display:flex;flex-wrap:wrap;gap:5px;margin:1px 0 0;padding:0;list-style:none}' +
-      '.nws .nws-kws li{margin:0;display:inline-flex;align-items:center;font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap;padding:3px 9px;border-radius:3px;' +
-        'color:color-mix(in srgb,var(--kh,var(--nws-g)) 60%,var(--ink,#16201b));background:color-mix(in srgb,var(--kh,var(--nws-g)) 11%,transparent);border:1px solid color-mix(in srgb,var(--kh,var(--nws-g)) 32%,transparent)}' +
-      '.nws-spot .nws-kws{--kh:var(--sw)}' +
-      '.nws-sp{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 20px;border-radius:4px;background:var(--sw);color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 16px -10px var(--sw);transition:filter .15s ease,transform .15s ease}' +
-      '.nws-sp:hover{filter:brightness(1.08);transform:translateY(-1px)}.nws-sp:active{transform:scale(.97)}' +
-      '.nws-sp:focus-visible,.nws-sx:focus-visible,.nws-sth:focus-visible{outline:2px solid var(--sw);outline-offset:2px}' +
-      '.nws-sx{flex:none;align-self:flex-start;display:grid;place-items:center;width:30px;height:30px;margin:-2px -2px 0 -6px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink-2,#4a5751);font:600 19px/1 var(--mono,monospace);cursor:pointer}' +
-      '.nws-sx:hover{background:color-mix(in srgb,var(--sw) 14%,transparent);color:var(--ink,#16201b)}' +
-      '@media (max-width:560px),(max-height:500px){.nws-spot{gap:10px;padding:7px 6px 7px 7px}.nws-sth{width:64px;border-radius:7px}.nws-stx{gap:2px}.nws-sk{font-size:10px;letter-spacing:.08em;gap:6px}.nws-sk::before{width:6px;height:6px}' +
-        '.nws-sn{font-size:21px}.nws-spot .nws-kws{display:none}.nws-sp{min-height:36px;padding:5px 14px;font-size:14px}.nws-sx{align-self:center;width:28px;height:28px;margin:0 0 0 -4px}}' +
-      '.nws-plus{font-size:13px;color:var(--ink-2,#4a5751)}' +
-      // a phone: the picture small beside the dateline and a two-line headline, one point under them; the New games
-      // row is one line that scrolls sideways
-      '@media (max-width:560px){.nws-hd{padding:8px 12px 0;gap:12px}.nws-stage{--nws-fw:92px;height:118px;margin:8px 12px 0}' +
-        '.nws-sl{grid-template-rows:max-content max-content minmax(0,1fr);grid-template-areas:"f d" "f h" "p p";column-gap:12px}.nws-fig{align-self:start}' +
-        '.nws-dl{font-size:10.5px;letter-spacing:.06em;gap:8px}.nws-dl > * + *::before{margin-right:8px}' +
-        '.nws-hl{margin-top:3px;font-size:22px;line-height:1.03;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}' +
-        '.nws .nws-pts{margin-top:8px;font-size:14px}' +
-        '.nws-run{margin:12px 12px 0}' +
-        '.nws-fresh{margin:0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}' +
-        '.nws-fresh::-webkit-scrollbar{display:none}.nws-fresh > *{flex:none}.nws-fresh > :last-child{margin-right:24px}.nws-chip{font-size:13px;min-height:32px}}' +
-      // the open list
-      '.nws-body{border-top:1px solid var(--line,#d3dad2);margin:0 16px;padding:4px 0 14px}' +
-      '.nws-day{padding:12px 0 2px}' +
-      '.nws h3.nws-dh{margin:0 0 9px;font-family:var(--mono,monospace);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#4a5751)}' +
-      '.nws-dh b{color:var(--nws-g);font-weight:600}' +
-      '.nws-e{--kc:var(--nws-g);margin:0 0 10px;padding:12px 14px 12px 15px;border-radius:4px;background:var(--panel-2,#f6f8f4);border:1px solid var(--line,#d3dad2);border-left:4px solid var(--kc)}' +
-      '.nws-eh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 6px}' +
-      '.nws-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono,monospace);font-size:11.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap;border-radius:999px;padding:2px 9px 2px 6px;' +
-        'color:color-mix(in srgb,var(--kc) 55%,var(--ink,#16201b));background:color-mix(in srgb,var(--kc) 14%,transparent);border:1px solid color-mix(in srgb,var(--kc) 35%,transparent)}' +
-      '.nws-et{flex-basis:100%;font-family:var(--display,var(--f-d,"Arial Narrow",sans-serif));font-weight:800;font-size:22px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere;order:5}' +
-      '.nws-new{font-family:var(--mono,monospace);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--down,#b42318);border-radius:999px;padding:2px 8px}' +
-      '.nws-eg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}' +
-      '.nws-em{display:flex;gap:8px;margin:4px 0 8px;overflow:hidden}' +
-      '.nws-em img{display:block;flex:0 1 150px;min-width:0;width:150px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:9px;background:color-mix(in srgb,var(--kc) 14%,var(--panel,#fff));box-shadow:0 0 0 1px color-mix(in srgb,var(--kc) 22%,transparent)}' +
-      '.nws-e .nws-kws{--kh:var(--kc);margin:0 0 8px}' +
-      '@media (max-width:560px){.nws-em img{flex-basis:110px;width:110px}.nws .nws-kws li{font-size:11.5px;padding:2px 8px}}' +
-      '.nws-eg .nws-chip{min-height:26px;font-size:12.5px;padding:3px 10px}' +
-      '.nws ul{margin:0;padding:0 0 0 20px;color:var(--ink-2,#4a5751)}' +
-      '.nws li{margin:4px 0;overflow-wrap:anywhere}' +
-      '.nws li::marker{color:var(--kc)}' +
-      '.nws-acts{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}' +
-      '.nws-acts button{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line,#d3dad2);background:var(--panel-2,#f6f8f4);color:var(--ink,#16201b);cursor:pointer}' +
-      '.nws-acts button:hover{border-color:var(--ink-2,#4a5751)}' +
-      // The sponsor: a wide banner under the strip, its photo on one side and the name, line and button on the other
-      // (photo on top on a phone). It's an inline-size container, so it follows its own width, not the screen's.
-      '.nws-row{margin:20px 0 0}#home > .nws-row{margin:0 0 18px}' +
-      '.nws-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.nws-cols > .nws{margin:0}' +
-      '.nws-ads{container:nwsads/inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}' +
-      '@container nwsads (min-width:1000px){.nws-ads.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}' +
-      '.nws-ad{container:nwsad/inline-size;position:relative;display:block;min-width:0;border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ad-ink);background:var(--ad-bg);' +
-        'border:1px solid color-mix(in srgb,var(--ad-ink) 18%,var(--ad-bg));box-shadow:0 1px 0 color-mix(in srgb,var(--ad-ink) 10%,transparent),0 14px 30px -22px var(--ad-ink);font-family:var(--body,system-ui,sans-serif);-webkit-tap-highlight-color:transparent}' +
-      '.nws-ad::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ad-btn);z-index:1}' +
-      '.nws-ad:focus-visible{outline:3px solid var(--ink,#16201b);outline-offset:3px}' +
-      '.nws-ad-in{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}' +
-      '.nws-ad-pic{display:block;min-width:0;aspect-ratio:960/510;overflow:hidden}' +
-      '.nws-ad-pic img,.nws-ad-pic svg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}' +
-      '.nws-ad:hover .nws-ad-pic img{transform:scale(1.03)}' +
-      '.nws-ad-tx{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:16px 18px 18px}' +
-      '.nws-ad-n{font-family:var(--body,var(--f-b,system-ui,sans-serif));font-weight:400;font-size:clamp(28px,5.4cqi,48px);line-height:1;letter-spacing:-.01em;color:var(--ad-ink);overflow-wrap:anywhere}' +
-      '.nws-ad-n b{font-weight:700}' +
-      '.nws-ad-l{font-size:15.5px;font-weight:500;line-height:1.4;color:color-mix(in srgb,var(--ad-ink) 82%,var(--ad-bg));max-width:40ch}' +
-      '.nws-ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:6px;padding:8px 22px;border-radius:4px;background:var(--ad-btn);color:var(--ad-bi);font-weight:700;font-size:15.5px;line-height:1.1;white-space:nowrap;' +
-        'box-shadow:0 8px 16px -10px var(--ad-btn);transition:filter .15s ease,transform .15s ease}' +
-      '.nws-ad:hover .nws-ad-btn{filter:brightness(1.12);transform:translateY(-1px)}.nws-ad:active .nws-ad-btn{transform:scale(.97)}' +
-      '@container nwsad (max-width:519.98px){.nws-ad-btn{align-self:stretch}}' +
-      '@container nwsad (min-width:520px){.nws-ad-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.nws-ad-tx{padding:22px 28px 24px 8px;gap:10px}.nws-ad-pic{height:100%;aspect-ratio:auto;min-height:220px}}' +
-      '@container nwsad (min-width:880px){.nws-ad-tx{padding:28px 40px 30px 12px}.nws-ad-l{font-size:17px}}' +
-      '@media (prefers-reduced-motion:reduce){.nws-idx i{transition:none}.nws-sk::before,.k-soon .nws-ic,.nws-e.k-soon .nws-em::after{animation:none}.nws-chip,.nws-sp,.nws-ad-btn,.nws-ad-pic img{transition:none}.nws-ad:hover .nws-ad-pic img{transform:none}}';
+    css.textContent = [
+      // ---- The block: a newspaper's front page ----
+      // A nameplate over a double rule (What's new, the issue number and today's date, arrows, All updates), the rack of
+      // covers that scrolls sideways, and a hairline under it that shows how far along the rack you are.
+      '.nws,.nws-dlg{--nws-red:#E8242B;--nws-sun:#FFD23F;--nws-g:var(--accent,#1d6a4b)}',
+      '.nws{container:nws/inline-size;position:relative;margin:20px 0 0;border:1px solid var(--line,#d3dad2);border-radius:4px;overflow:hidden;',
+        'background:var(--panel,#fff);color:var(--ink,#16201b);font-family:' + BODY + ';font-size:14px;line-height:1.45}',
+      '#home > .nws{margin:0 0 18px}',
+      '.nws *,.nws-dlg *{box-sizing:border-box}.nws [hidden],.nws-dlg [hidden]{display:none!important}',
+      '.nws-np{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 18px;padding:15px 18px 11px;border-bottom:3px solid var(--ink,#16201b)}',
+      '.nws-np::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--ink,#16201b)}',
+      '.nws-np-t{margin:0;display:flex;align-items:center;gap:10px;font:800 42px/.8 ' + DISP + ';letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}',
+      '.nws-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--down,#b42318);box-shadow:0 0 0 3px color-mix(in srgb,var(--down,#b42318) 22%,transparent)}',
+      '.nws-np-d{margin:0 0 1px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:600 11px/1.3 ' + MONO + ';letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
+      '.nws-np-d > * + *::before{content:"";display:inline-block;width:4px;height:4px;margin-right:10px;border-radius:50%;background:currentColor;opacity:.55;vertical-align:2px}',
+      '.nws-np-n{color:var(--down,#b42318)}',
+      '.nws-np-r{margin-left:auto;display:flex;align-items:center;gap:8px}',
+      '.nws-arr{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1.5px solid var(--ink,#16201b);border-radius:50%;background:none;color:var(--ink,#16201b);cursor:pointer;',
+        'transition:background .15s ease,color .15s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}',
+      '.nws-arr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
+      '.nws-arr:hover:not(:disabled){background:var(--ink,#16201b);color:var(--panel,#fff)}.nws-arr:disabled{opacity:.28;cursor:default}',
+      '.nws-all{flex:none;min-height:38px;margin-left:6px;padding:0;border:0;background:none;color:var(--ink,#16201b);font:600 12px/1 ' + MONO + ';letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}',
+      '.nws-all span{padding:2px 0;border-bottom:1.5px solid currentColor}.nws-all:hover span{border-bottom-width:3px}',
+      '.nws-arr:focus-visible,.nws-all:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
+      // ---- The rack ----
+      // Covers 3:4, --cw wide (from the block's width: about 290 px on a computer, three quarters of a phone), the lead
+      // story twice as wide where there's room; it scrolls sideways and snaps to a cover, and its edges fade.
+      '.nws-rack{--cw:clamp(220px,74cqi,288px);--gap:14px;position:relative;display:flex;gap:var(--gap);overflow-x:auto;overflow-y:hidden;padding:24px 18px 22px;scroll-padding-inline:18px;',
+        'scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:0;-webkit-user-select:none;user-select:none;',
+        '-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent)}',
+      '.nws-rack::-webkit-scrollbar{display:none}',
+      '.nws-rack.drag{scroll-snap-type:none;cursor:grabbing}.nws-rack.drag > *{pointer-events:none}',
+      '@media (max-height:500px){.nws-rack{--cw:min(clamp(150px,74cqi,288px),46vh);padding-top:18px;padding-bottom:16px}}',
+      '.nws-run{position:relative;height:2px;margin:0 18px 16px;background:var(--line,#d3dad2)}',
+      '.nws-run i{position:absolute;left:0;top:0;height:100%;width:30%;background:var(--ink,#16201b)}',
+      // ---- A cover ----
+      // The game's own picture (its preview.jpg, the one on its card), zoomed in past the game's HUD and pushed like a
+      // print: more colour and contrast, the cover's colour washed into the top, a light leak in its corner, a dark fade
+      // at the foot with halftone dots in it, and film grain. On it: the masthead and issue line, a sticker for a new
+      // game, the kicker (All new, Update, Coming soon), the headline sized to fill the width, and one line under it.
+      '.nws-cv{--c1:#0E1F5B;--c2:#FF5A1F;container-type:inline-size;position:relative;flex:none;display:block;width:var(--cw);aspect-ratio:3/4;margin:0;padding:0;border:0;border-radius:3px;overflow:hidden;isolation:isolate;',
+        'scroll-snap-align:start;background:var(--c1);color:#fff;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;',
+        'box-shadow:0 1px 0 rgba(0,0,0,.08),0 22px 30px -22px rgba(0,0,0,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}',
+      '@container nws (min-width:720px){.nws-cv.lead{width:calc(var(--cw) * 2 + var(--gap));aspect-ratio:auto;height:calc(var(--cw) * 4 / 3)}}',
+      '.nws-cv > span{display:block}',
+      '.nws-cv:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 30px 36px -24px rgba(0,0,0,.8)}.nws-cv:active{transform:scale(.985)}',
+      '.nws-cv:focus-visible,.nws-br-go:focus-visible{outline:3px solid var(--ink,#16201b);outline-offset:3px}',
+      '.nws-ph{position:absolute;inset:0;z-index:0;display:flex!important;gap:3px;background:var(--c2);filter:saturate(1.35) contrast(1.14) brightness(1.03)}',
+      '.nws-ph img{display:block;flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.16);transform-origin:50% 72%;',
+        '-webkit-user-drag:none;transition:transform .9s cubic-bezier(.2,.7,.2,1)}',
+      '.nws-cv:hover .nws-ph img{transform:scale(1.24)}',
+      '@container nws (min-width:720px){.nws-cv.lead .nws-ph img{transform:scale(1.14)}.nws-cv.lead:hover .nws-ph img{transform:scale(1.2)}}',
+      // the lead story's picture drifts slowly closer and back while the rack is on screen
+      '@keyframes nws-kb{to{transform:scale(1.07) translate(-1.2%,-1%)}}',
+      '.nws-cv.lead .nws-ph{animation:nws-kb 18s ease-in-out infinite alternate}',
+      '.nws.away .nws-cv .nws-ph,.nws.away .nws-burst{animation-play-state:paused}',
+      '.nws-ph.art{display:grid!important;place-items:center;background:color-mix(in srgb,var(--c2) 22%,var(--c1));filter:none}',
+      '.nws-ph.art svg{width:86%;height:auto;max-height:70%}',
+      '.nws-wash,.nws-leak,.nws-shade,.nws-dots,.nws-grain{position:absolute;inset:0;pointer-events:none}',
+      '.nws-wash{z-index:1;background:linear-gradient(180deg,var(--c1) 0%,color-mix(in srgb,var(--c1) 70%,transparent) 13%,color-mix(in srgb,var(--c1) 25%,transparent) 24%,transparent 38%);mix-blend-mode:multiply}',
+      '.nws-leak{z-index:1;background:radial-gradient(75% 55% at 100% 0%,color-mix(in srgb,var(--c2) 75%,transparent),transparent 72%);mix-blend-mode:screen;opacity:.7}',
+      '.nws-shade{z-index:1;background:linear-gradient(180deg,transparent 38%,color-mix(in srgb,var(--c1) 72%,#000) 76%,color-mix(in srgb,var(--c1) 58%,#000) 100%)}',
+      '.nws-dots{z-index:1;opacity:.34;background:radial-gradient(circle,color-mix(in srgb,var(--c2) 80%,#fff) 0 .9px,transparent 1.35px) 0 0/5px 5px;',
+        '-webkit-mask-image:linear-gradient(180deg,transparent 48%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 48%,#000 78%,transparent 100%)}',
+      '.nws-grain{z-index:2;opacity:.2;mix-blend-mode:overlay;background:' + GRAIN + ' 0 0/180px 180px}',
+      '.nws-band{position:absolute;z-index:3;left:0;right:0;top:0;display:flex!important;flex-direction:column;align-items:flex-start;gap:.5em;padding:4.6cqi 4.8cqi 0;text-shadow:0 1px 8px rgba(0,0,0,.4)}',
+      '.nws-mast{font:800 clamp(15px,8cqi,30px)/.9 ' + DISP + ';letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}',
+      '.nws-iss{max-width:100%;font:600 clamp(7.5px,3.2cqi,10.5px)/1.35 ' + MONO + ';letter-spacing:.14em;text-transform:uppercase}',
+      '@container nws (min-width:720px){.nws-cv.lead .nws-band{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}.nws-cv.lead .nws-iss{white-space:nowrap}}',
+      '.nws-iss b{font-weight:600;color:var(--nws-sun)}',
+      '@keyframes nws-wob{0%,84%,100%{transform:rotate(12deg)}88%{transform:rotate(3deg) scale(1.09)}93%{transform:rotate(17deg) scale(1.03)}}',
+      '.nws-burst{position:absolute;z-index:4;right:4.4cqi;top:21cqi;width:clamp(56px,29cqi,100px);aspect-ratio:1;display:grid!important;place-items:center;padding:0 9%;isolation:isolate;',
+        'color:#14110a;font:800 clamp(12px,6.2cqi,21px)/.88 ' + DISP + ';text-transform:uppercase;text-align:center;transform:rotate(12deg);animation:nws-wob 6s ease-in-out infinite}',
+      '.nws-burst::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--nws-sun);clip-path:' + BURST + '}',
+      '@container nws (min-width:720px){.nws-cv.lead .nws-burst{width:clamp(56px,17cqi,108px);top:11cqi;right:3.4cqi;font-size:clamp(12px,3.6cqi,23px)}}',
+      '.nws-tx{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 5.2cqi 5.2cqi}',
+      '.nws-kick{display:inline-block!important;max-width:100%;padding:.48em .75em .4em;background:var(--nws-red);color:#fff;font:600 clamp(8.5px,3.7cqi,11px)/1 ' + MONO + ';letter-spacing:.16em;',
+        'text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:3px 3px 0 rgba(0,0,0,.35)}',
+      '.nws-cv.k-feature .nws-kick,.nws-st.k-feature .nws-st-k{background:var(--nws-sun);color:#14110a}.nws-cv.k-soon .nws-kick,.nws-st.k-soon .nws-st-k{background:#8E6BFF}',
+      '.nws-st.k-fix .nws-st-k{background:var(--ink,#16201b);color:var(--panel,#fff)}',
+      '.nws-hl{display:block;margin-top:.15em;font:800 60px/.94 ' + DISP + ';letter-spacing:.003em;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:manual;',
+        'text-shadow:0 2px 0 rgba(0,0,0,.22),0 6px 24px rgba(0,0,0,.35)}',
+      '.nws-deck{margin-top:.65em;max-width:34ch;font:600 clamp(11px,4.7cqi,16px)/1.3 ' + BODY + ';text-shadow:0 1px 8px rgba(0,0,0,.6);display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}',
+      '@container nws (min-width:720px){.nws-cv.lead .nws-deck{font-size:clamp(12px,2.7cqi,17px);-webkit-line-clamp:3;max-width:40ch}}',
+      '.nws-read{display:none!important}',
+      '.nws-cv.lead .nws-read{display:inline-flex!important;align-items:center;gap:7px;margin-top:12px;padding:7px 11px;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;',
+        'font:600 clamp(9px,3.4cqi,11px)/1 ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;transition:background .2s ease,color .2s ease}',
+      '.nws-cv.lead:hover .nws-read{background:#fff;color:#14110a}',
+      '.nws-cv.k-soon .nws-ph{filter:none}',
+      // ---- The last slide: In brief ----
+      // Always there, always last: the latest small fixes and site-wide changes as a newspaper column on newsprint,
+      // each line opening its story, and Every update for the whole list.
+      '.nws-br{container-type:inline-size;position:relative;flex:none;display:flex;flex-direction:column;width:var(--cw);aspect-ratio:3/4;padding:14px 15px 15px;border-radius:3px;overflow:hidden;scroll-snap-align:start;',
+        'color:#1A1712;background:#F3EEE2 linear-gradient(rgba(60,40,10,.035) 1px,transparent 1px) 0 0/100% 4px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 22px 30px -22px rgba(0,0,0,.55)}',
+      '@container nws (min-width:720px){.nws-br:first-child{width:calc(var(--cw) * 2 + var(--gap));aspect-ratio:auto;height:calc(var(--cw) * 4 / 3)}}',
+      '.nws-br-m{display:flex;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid currentColor;font:600 clamp(7.5px,3.3cqi,10px)/1 ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;color:#5B5244}',
+      '.nws-br-t{margin:.2em 0 0;font:800 clamp(30px,16cqi,48px)/.86 ' + DISP + ';text-transform:uppercase;letter-spacing:.005em;color:#1A1712}',
+      '.nws-br-s{margin:6px 0 2px;padding-bottom:7px;border-bottom:3px double #1A1712;font:600 clamp(11px,4.4cqi,13px)/1.3 ' + BODY + ';color:#5B5244}',
+      '.nws .nws-br ol{flex:1 1 auto;min-height:0;margin:0;padding:0;list-style:none;overflow:hidden}',
+      '.nws .nws-br li{margin:0;padding:0;border-bottom:1px solid rgba(26,23,18,.16)}',
+      '.nws-br li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;width:100%;padding:.5em 0;border:0;background:none;color:inherit;',
+        'font:600 clamp(11.5px,4.6cqi,13.5px)/1.25 ' + BODY + ';text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '.nws-br li button:hover .nws-br-h{text-decoration:underline;text-underline-offset:2px}',
+      '.nws-br li button:focus-visible{outline:2px solid #1A1712;outline-offset:2px}',
+      '.nws-br-h{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}',
+      '.nws-br-dd{font:600 clamp(7.5px,3.2cqi,9.5px)/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;color:#7A6F5E;white-space:nowrap}',
+      '.nws-br-dd.nw{color:var(--nws-red)}',
+      '.nws-br-go{flex:none;margin-top:9px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:8px 12px;border:0;border-radius:2px;background:#1A1712;color:#F3EEE2;',
+        'font:600 clamp(9px,3.7cqi,11px)/1 ' + MONO + ';letter-spacing:.12em;text-transform:uppercase;cursor:pointer}',
+      '.nws-br-go:hover{background:var(--nws-red)}',
+      '.nws-br-none{margin:10px 0 0;font:600 13px/1.4 ' + BODY + ';color:#5B5244}',
+      // ---- The story: a cover opened ----
+      // A dialog over the page: the cover's picture down one side (on top on a phone) and the article beside it: the
+      // kicker, the headline, the dateline, the points, the rest of that game's news, and a big Play button.
+      '.nws-dlg{width:min(980px,calc(100vw - 32px));max-width:none;height:min(640px,calc(100dvh - 48px));max-height:none;margin:auto;padding:0;border:0;border-radius:6px;overflow:hidden;',
+        'background:var(--panel,#fff);color:var(--ink,#16201b);font-family:' + BODY + ';font-size:15px;line-height:1.5;box-shadow:0 34px 80px -24px rgba(0,0,0,.65)}',
+      '.nws-dlg::backdrop{background:rgba(8,10,14,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
+      '.nws-dlg:not([open]){display:none}',
+      '.nws-dlg.fb{position:fixed;inset:0;z-index:2600;box-shadow:0 0 0 100vmax rgba(8,10,14,.66),0 34px 80px -24px rgba(0,0,0,.65)}',
+      'html.nws-lock,html.nws-lock body{overflow:hidden}',
+      '.nws-x{position:absolute;z-index:6;top:12px;right:12px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(10,12,16,.62);color:#fff;cursor:pointer;',
+        '-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}',
+      '.nws-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}',
+      '.nws-x:hover{background:rgba(10,12,16,.85)}.nws-x:focus-visible{outline:3px solid var(--nws-sun);outline-offset:2px}',
+      '.nws-st{--c1:#0E1F5B;--c2:#FF5A1F;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:100%}',
+      '.nws-st-fig{container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;background:var(--c1);color:#fff}',
+      '.nws-st-fig > span{display:block}',
+      '.nws-st-fig .nws-ph img{transform:scale(1.1)}',
+      // no words on the story's picture, so it needs only a little of the cover's dark foot
+      '.nws-st-fig .nws-shade{background:linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--c1) 55%,transparent) 100%)}.nws-st-fig .nws-dots{opacity:.22}',
+      '.nws-st-fig .nws-ph.art svg{width:76%}',
+      '.nws-st-body{display:flex;flex-direction:column;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:30px 32px 0}',
+      '.nws-st-k{align-self:flex-start;padding:.5em .8em .42em;background:var(--nws-red);color:#fff;font:600 11px/1 ' + MONO + ';letter-spacing:.16em;text-transform:uppercase;box-shadow:3px 3px 0 color-mix(in srgb,var(--ink,#16201b) 25%,transparent)}',
+      '.nws-st-hl{margin:12px 0 0;font:800 clamp(34px,5.2vw,54px)/.9 ' + DISP + ';letter-spacing:.005em;text-transform:uppercase;overflow-wrap:anywhere}',
+      '.nws-st-dk{margin:8px 0 0;font:600 17px/1.35 ' + BODY + ';color:var(--ink-2,#4a5751);overflow-wrap:anywhere}',
+      '.nws-st-dl{margin:12px 0 0;padding:8px 0;display:flex;flex-wrap:wrap;gap:4px 10px;border-top:1px solid var(--ink,#16201b);border-bottom:1px solid var(--line,#d3dad2);',
+        'font:600 11px/1.3 ' + MONO + ';letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
+      '.nws-st-dl > * + *::before{content:"";display:inline-block;width:4px;height:4px;margin-right:10px;border-radius:50%;background:currentColor;opacity:.55;vertical-align:2px}',
+      '.nws-st-tx{margin-top:14px}',
+      '.nws-st-tx p{margin:0 0 .75em;font-size:16px;line-height:1.55;overflow-wrap:anywhere}',
+      // the first paragraph opens with a drop cap, like a news story
+      '.nws-st-tx p:first-child::first-letter{float:left;margin:.06em .1em 0 0;font:800 3.35em/.8 ' + DISP + ';color:var(--nws-red);text-transform:uppercase}',
+      '.nws-st .nws-kws{margin:4px 0 0}',
+      '.nws-st-more{margin-top:18px;padding-top:12px;border-top:3px double var(--ink,#16201b)}',
+      '.nws-st-mh{margin:0 0 8px;font:600 11px/1.3 ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
+      '.nws-st-mi{padding:10px 0;border-bottom:1px solid var(--line,#d3dad2)}.nws-st-mi:last-of-type{border-bottom:0}',
+      '.nws-st-ev{margin:4px 0 0;padding:8px 0;border:0;background:none;color:var(--ink,#16201b);font:600 11.5px/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;cursor:pointer}',
+      '.nws-st-ev span{padding-bottom:2px;border-bottom:1.5px solid currentColor}.nws-st-ev:hover span{border-bottom-width:3px}.nws-st-ev:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
+      '.nws-st-mt{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font:800 21px/1 ' + DISP + ';text-transform:uppercase;letter-spacing:.01em}',
+      '.nws-st-mt span{font:600 10.5px/1 ' + MONO + ';letter-spacing:.1em;color:var(--ink-2,#4a5751)}',
+      '.nws-dlg .nws-st-mi ul{margin:6px 0 0;padding:0 0 0 18px;color:var(--ink-2,#4a5751);font-size:14.5px}',
+      '.nws-dlg .nws-st-mi li{margin:3px 0}',
+      '.nws-st-act{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;padding:30px 0 22px;',
+        'background:linear-gradient(color-mix(in srgb,var(--panel,#fff) 0%,transparent),var(--panel,#fff) 26px)}',
+      '.nws-play span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.nws-play{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 24px 9px 20px;border-radius:4px;background:var(--nws-red);color:#fff;text-decoration:none;',
+        'font:800 22px/1 ' + DISP + ';letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 22px -14px var(--nws-red);transition:filter .15s ease,transform .15s ease}',
+      '.nws-play svg{width:15px;height:15px;fill:currentColor}',
+      '.nws-play:hover{filter:brightness(1.1);transform:translateY(-1px)}.nws-play:active{transform:scale(.97)}',
+      '.nws-play:focus-visible{outline:3px solid var(--ink,#16201b);outline-offset:3px}',
+      '.nws-next,.nws-lnk{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:8px 18px;border:1.5px solid var(--ink,#16201b);border-radius:4px;background:none;color:var(--ink,#16201b);',
+        'font:600 12px/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}',
+      '.nws-next:hover,.nws-lnk:hover{background:var(--ink,#16201b);color:var(--panel,#fff)}',
+      '.nws-next:focus-visible,.nws-lnk:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
+      // ---- All updates (the archive) ----
+      '.nws-ar{display:flex;flex-direction:column;height:100%}',
+      '.nws-ar-hd{position:relative;flex:none;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px;padding:22px 70px 12px 26px;border-bottom:3px solid var(--ink,#16201b)}',
+      '.nws-ar-hd::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--ink,#16201b)}',
+      '.nws-ar-t{margin:0;font:800 40px/.82 ' + DISP + ';text-transform:uppercase}',
+      '.nws-ar-s{margin:0 0 2px;font:600 11px/1.3 ' + MONO + ';letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
+      '.nws-ar .nws-x{background:none;color:var(--ink,#16201b);top:14px}.nws-ar .nws-x:hover{background:color-mix(in srgb,var(--ink,#16201b) 10%,transparent)}',
+      '.nws-ar-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 26px 22px}',
+      '.nws-day{padding:12px 0 2px}',
+      '.nws-dlg h3.nws-dh{margin:0 0 9px;font-family:' + MONO + ';font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
+      '.nws-dh b{color:var(--nws-red);font-weight:600}',
+      '.nws-e{--kc:var(--nws-g);margin:0 0 10px;padding:12px 14px 12px 15px;border-radius:3px;background:var(--panel-2,#f6f8f4);border:1px solid var(--line,#d3dad2);border-left:4px solid var(--kc)}',
+      '.nws-e.k-feature{--kc:#3E5BA9}.nws-e.k-fix{--kc:#C0562F}.nws-e.k-soon{--kc:#8E6BFF}',
+      '.nws-eh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 6px}',
+      '.nws-tag{display:inline-flex;align-items:center;gap:6px;font-family:' + MONO + ';font-size:11.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap;border-radius:999px;padding:2px 9px 2px 8px;',
+        'color:color-mix(in srgb,var(--kc) 55%,var(--ink,#16201b));background:color-mix(in srgb,var(--kc) 14%,transparent);border:1px solid color-mix(in srgb,var(--kc) 35%,transparent)}',
+      '.nws-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--kc)}',
+      '.nws-et{flex-basis:100%;order:5;min-width:0;font:800 22px/1.05 ' + DISP + ';letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}',
+      '.nws-new{font-family:' + MONO + ';font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--down,#b42318);border-radius:999px;padding:2px 8px}',
+      '.nws-eg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}',
+      '.nws-em{display:flex;gap:8px;margin:4px 0 8px;overflow:hidden}',
+      '.nws-em img{display:block;flex:0 1 150px;min-width:0;width:150px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:color-mix(in srgb,var(--kc) 14%,var(--panel,#fff))}',
+      '.nws-dlg .nws-e ul:not(.nws-kws){margin:0;padding:0 0 0 20px;color:var(--ink-2,#4a5751)}',
+      '.nws-dlg .nws-e li{margin:4px 0;overflow-wrap:anywhere}.nws-dlg .nws-e li::marker{color:var(--kc)}',
+      '.nws-acts{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}',
+      '.nws-acts button{font:inherit;font-weight:600;font-size:14px;min-height:42px;padding:6px 18px;border-radius:999px;border:1px solid var(--line,#d3dad2);background:var(--panel-2,#f6f8f4);color:var(--ink,#16201b);cursor:pointer}',
+      '.nws-acts button:hover{border-color:var(--ink-2,#4a5751)}',
+      // keywords and game chips (the story and the archive)
+      '.nws-dlg .nws-kws{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;padding:0;list-style:none}',
+      '.nws-dlg .nws-kws li{margin:0;display:inline-flex;align-items:center;font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap;padding:3px 9px;border-radius:3px;',
+        'color:color-mix(in srgb,var(--kh,var(--nws-g)) 60%,var(--ink,#16201b));background:color-mix(in srgb,var(--kh,var(--nws-g)) 11%,transparent);border:1px solid color-mix(in srgb,var(--kh,var(--nws-g)) 32%,transparent)}',
+      '.nws-e .nws-kws{--kh:var(--kc)}',
+      '.nws-chip{--h:#1D6A4B;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 10px 3px 4px;border-radius:3px;font-weight:600;font-size:13.5px;line-height:1.1;text-decoration:none;white-space:nowrap;',
+        'color:var(--ink,#16201b);background:var(--panel-2,#f6f8f4);border:1px solid var(--line,#d3dad2);border-left:3px solid var(--h);transition:border-color .15s ease}',
+      'a.nws-chip:hover{border-color:var(--ink-2,#4a5751);border-left-color:var(--h)}a.nws-chip:focus-visible{outline:2px solid var(--h);outline-offset:2px}',
+      '.nws-th{flex:none;display:inline-grid;place-items:center;width:30px;height:19px;border-radius:2px;background:var(--h) center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}',
+      '.nws-play-ic{font-size:7px;line-height:1;width:14px;height:14px;border-radius:50%;display:inline-grid;place-items:center;padding-left:1px;background:color-mix(in srgb,var(--h) 70%,rgba(0,0,0,.5));color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}',
+      // the drawings (NEWS_ART), for an update with no picture: flat shapes and hairlines in the page's own colours
+      '.nws-art{--kc:var(--c2,var(--nws-g));--al:color-mix(in srgb,var(--ink,#16201b) 34%,var(--panel,#fff));--ac:color-mix(in srgb,var(--kc) 78%,var(--ink,#16201b));overflow:hidden}',
+      '.nws-art .p,.nws-art .pf{fill:var(--panel,#fff)}.nws-art .p{stroke:var(--al)}.nws-art .pa{stroke:var(--ac)}',
+      '.nws-art .o,.nws-art .oa,.nws-art .w{fill:none;stroke:var(--al);stroke-linecap:round;stroke-linejoin:round}.nws-art .oa{stroke:var(--ac);stroke-width:1.5}.nws-art .w{stroke:var(--panel,#fff);stroke-width:1.4}',
+      '.nws-art .p,.nws-art .o,.nws-art .oa,.nws-art .w{vector-effect:non-scaling-stroke}.nws-art .p,.nws-art .o{stroke-width:1}',
+      '.nws-art .a{fill:var(--ac)}.nws-art .a2{fill:color-mix(in srgb,var(--kc) 48%,var(--panel,#fff))}.nws-art .s{fill:color-mix(in srgb,var(--kc) 20%,var(--panel,#fff))}',
+      '.nws-art .t{fill:color-mix(in srgb,var(--ink,#16201b) 66%,var(--panel,#fff))}.nws-art .m{fill:color-mix(in srgb,var(--ink,#16201b) 16%,var(--panel,#fff))}',
+      '.nws-art .sh{fill:color-mix(in srgb,var(--kc) 17%,transparent)}.nws-art .f{opacity:.45}.nws-art .d{stroke-dasharray:3 3}',
+      // a phone: the nameplate on two lines, smaller; the story fills the screen, its picture on top
+      '@container nws (max-width:560px){.nws-np{padding:13px 14px 10px;gap:7px 10px;align-items:center}.nws-np-t{font-size:clamp(28px,9.4cqi,36px)}.nws-np-d{order:5;flex-basis:100%;font-size:10px;letter-spacing:.1em}',
+        '.nws-arr{display:none}.nws-all{margin-left:0;font-size:11px}.nws-rack{padding:20px 14px 18px;scroll-padding-inline:14px}.nws-run{margin:0 14px 14px}}',
+      '@media (max-width:640px){.nws-dlg{width:100vw;height:100dvh;max-height:none;border-radius:0}',
+        '.nws-st{display:flex;flex-direction:column;height:auto;min-height:100%}.nws-dlg:has(.nws-st){overflow-y:auto;overscroll-behavior:contain}',
+        '.nws-st-fig{flex:none;height:min(40vh,300px)}.nws-st-fig .nws-ph img{transform:scale(1.22)}.nws-st-body{overflow:visible;padding:20px 18px 0;flex:1 0 auto}',
+        // the buttons in one row: Play across (a second game's, or the entry's own link, under it) and Next story as an arrow
+        '.nws-st-act{display:grid;grid-template-columns:minmax(0,1fr);padding:26px 0 calc(14px + env(safe-area-inset-bottom,0px))}.nws-st-act:has(.nws-next){grid-template-columns:minmax(0,1fr) 50px}',
+        '.nws-st-act .nws-play,.nws-st-act .nws-lnk{grid-column:1;justify-content:center;min-width:0}.nws-play{font-size:20px;padding-inline:14px}',
+        '.nws-next{grid-column:2;grid-row:1;width:50px;padding:0;justify-content:center;font-size:20px}',
+        '.nws-next span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}',
+        '.nws-ar-hd{padding:18px 62px 12px 18px}.nws-ar-t{font-size:34px}.nws-ar-body{padding:10px 16px 18px}}',
+      '@media (max-height:500px) and (min-width:641px){.nws-dlg{height:calc(100dvh - 16px);width:min(980px,calc(100vw - 16px))}',
+        '.nws-st-body{padding:16px 22px 0}.nws-st-hl{margin-top:8px;font-size:clamp(26px,4vw,40px)}.nws-st-dl{margin-top:8px;padding:5px 0}.nws-st-tx{margin-top:10px}',
+        '.nws-st-act{padding:22px 0 12px}.nws-play{min-height:44px;padding:8px 16px 7px 14px;font-size:18px}.nws-lnk{min-height:44px}',
+        '.nws-next{width:44px;min-height:44px;padding:0;justify-content:center;font-size:18px}',
+        '.nws-next span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nws-x{top:10px;right:10px;width:36px;height:36px}}',
+      '@media (prefers-reduced-motion:reduce){.nws-cv,.nws-ph,.nws-ph img,.nws-burst,.nws-read,.nws-play{animation:none!important;transition:none!important}.nws-cv:hover{transform:none}}',
+      // ---- The partner banner (ADS) under the block ----
+      '.nws-row{margin:20px 0 0}#home > .nws-row{margin:0 0 18px}',
+      '.nws-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.nws-cols > .nws{margin:0}',
+      '.nws-ads{container:nwsads/inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}',
+      '@container nwsads (min-width:1000px){.nws-ads.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}',
+      '.nws-ad{container:nwsad/inline-size;position:relative;display:block;min-width:0;border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ad-ink);background:var(--ad-bg);',
+        'border:1px solid color-mix(in srgb,var(--ad-ink) 18%,var(--ad-bg));box-shadow:0 1px 0 color-mix(in srgb,var(--ad-ink) 10%,transparent),0 14px 30px -22px var(--ad-ink);font-family:var(--body,system-ui,sans-serif);-webkit-tap-highlight-color:transparent}',
+      '.nws-ad::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ad-btn);z-index:1}',
+      '.nws-ad:focus-visible{outline:3px solid var(--ink,#16201b);outline-offset:3px}',
+      '.nws-ad-in{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}',
+      '.nws-ad-pic{display:block;min-width:0;aspect-ratio:960/510;overflow:hidden}',
+      '.nws-ad-pic img,.nws-ad-pic svg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}',
+      '.nws-ad:hover .nws-ad-pic img{transform:scale(1.03)}',
+      '.nws-ad-tx{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:16px 18px 18px}',
+      '.nws-ad-n{font-family:var(--body,var(--f-b,system-ui,sans-serif));font-weight:400;font-size:clamp(28px,5.4cqi,48px);line-height:1;letter-spacing:-.01em;color:var(--ad-ink);overflow-wrap:anywhere}',
+      '.nws-ad-n b{font-weight:700}',
+      '.nws-ad-l{font-size:15.5px;font-weight:500;line-height:1.4;color:color-mix(in srgb,var(--ad-ink) 82%,var(--ad-bg));max-width:40ch}',
+      '.nws-ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:6px;padding:8px 22px;border-radius:4px;background:var(--ad-btn);color:var(--ad-bi);font-weight:700;font-size:15.5px;line-height:1.1;white-space:nowrap;',
+        'box-shadow:0 8px 16px -10px var(--ad-btn);transition:filter .15s ease,transform .15s ease}',
+      '.nws-ad:hover .nws-ad-btn{filter:brightness(1.12);transform:translateY(-1px)}.nws-ad:active .nws-ad-btn{transform:scale(.97)}',
+      '@container nwsad (max-width:519.98px){.nws-ad-btn{align-self:stretch}}',
+      '@container nwsad (min-width:520px){.nws-ad-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.nws-ad-tx{padding:22px 28px 24px 8px;gap:10px}.nws-ad-pic{height:100%;aspect-ratio:auto;min-height:220px}}',
+      '@container nwsad (min-width:880px){.nws-ad-tx{padding:28px 40px 30px 12px}.nws-ad-l{font-size:17px}}',
+      '@media (prefers-reduced-motion:reduce){.nws-ad-btn,.nws-ad-pic img{transition:none}.nws-ad:hover .nws-ad-pic img{transform:none}}'
+    ].join('');
     document.head.appendChild(css);
 
-    // The reel shows game updates only: a new game (kind 'game' or a `games` list), or an entry whose tags (just one game)
-    // or title name a game with a card on this page (cardOf()), or whose title starts "Game name:". Site-wide entries
-    // (and features shared by several games) stay in All updates. With no game updates at all, it shows the latest
-    // entries as before rather than nothing.
-    // The unseen dot and the reel's "New" marks count only the entries the reel shows; the open list still tags every
-    // unseen entry, and opening it marks them all seen (news:seen is the latest entry overall, as before).
-    var reel = list.filter(isGameNews);
-    if (!reel.length) reel = list;
-    var latest = list[0], seenUpTo = unseen(), shown = 0, games = freshGames();
-    var SL = reel.slice(0, SLIDES), n = SL.length, cur = 0;
-    var at = SL.map(function (e) { return list.indexOf(e); });  // each slide's place in the full list
-    var fresh = at.filter(function (x) { return x < seenUpTo; }).length;
-    var box = el('div', 'nws' + (games.length || (spot && !spot.closed) ? ' hot' : '')); box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'What\'s new');
-    // The masthead: What's new (with the unseen dot), the running index and All updates (opens the full list).
-    var hd = el('div', 'nws-hd');
-    var k = el('span', 'nws-k'), dot = el('span', 'nws-dot'), dotTxt = el('span', '', ' (new)');
-    dot.setAttribute('aria-hidden', 'true'); dotTxt.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
-    k.append(dot, 'What\'s new', dotTxt);
-    var idx = el('button', 'nws-idx'), idxN = el('b'), idxOf = el('span', '', ' / ' + pad(n)), idxGo = el('i', '', '\u2192');
-    idx.type = 'button'; idx.setAttribute('aria-label', 'Next update'); idx.title = 'Next update';
-    idxN.setAttribute('data-noi18n', ''); idxOf.setAttribute('data-noi18n', ''); idxGo.setAttribute('aria-hidden', 'true');
-    idx.append(idxN, idxOf, idxGo); idx.hidden = n < 2;
-    var bar = el('button', 'nws-all'), barT = el('span', '', 'All updates');
-    bar.type = 'button'; bar.setAttribute('aria-expanded', 'false'); bar.setAttribute('aria-controls', 'nws-body'); bar.appendChild(barT);
-    hd.append(k, idx, bar);
+    var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var latest = list[0], seenUpTo = unseen();
+    function fresh(e) { var i = list.indexOf(e); return i >= 0 && i < seenUpTo; }
+    function svgIcon(d, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>'; }
+    var I_L = 'M15 5l-7 7 7 7', I_R = 'M9 5l7 7-7 7', I_X = 'M6 6l12 12M18 6L6 18';
 
-    // The reel: the latest SLIDES game updates, one at a time. Each slide: a picture (the entry's own, else its first new
-    // game's, else a game named in its tags, else one of the NEWS_ART drawings, picked by artOf()), a dateline (kind,
-    // version, day), the title as a headline and its first points. A tap opens the full list at that entry.
-    var stage = el('div', 'nws-stage'); stage.tabIndex = 0; stage.setAttribute('role', 'group'); stage.setAttribute('aria-label', 'Latest updates');
-    var runEl = el('div', 'nws-run'), fill = el('i'); runEl.setAttribute('aria-hidden', 'true'); runEl.appendChild(fill);
-    function figOf(e) {
-      var s0 = imgsOf(e)[0]; if (s0) return s0;
-      var g = gamesOf(e)[0]; if (g) return 'm/thumbs/' + g.d + '.jpg';
-      var tg = tagsOf(e);
-      for (var j = 0; j < tg.length; j++) { var d = cardOf(tg[j]); if (d) return 'm/thumbs/' + d + '.jpg'; }
-      return '';
-    }
+    // ---- The games on this page ----
     // The folder of a game card on this page that opens the game called nm (its folder can differ from its name), or ''.
+    // Its "Open <name>" link, else a link to the folder named like it inside a game's or a daily puzzle's <article>;
+    // links outside one (the phone version, My replays, All puzzles) aren't games, so a "Replays" tag finds nothing.
     function cardOf(nm) {
       nm = String(nm).trim().replace(/["\\]/g, '');
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       if (!nm) return '';
-      var a = document.querySelector('a[aria-label$=" ' + nm + '"][href^="' + BASE + '"]') || (slug && document.querySelector('a[href="' + BASE + slug + '/"]'));
+      var a = document.querySelector('a[aria-label$=" ' + nm + '"][href^="' + BASE + '"]') || (slug && document.querySelector('article a[href="' + BASE + slug + '/"]'));
       var m = a && a.getAttribute('href').slice(BASE.length).match(/^([a-z0-9-]{1,40})\/$/);
       return m ? m[1] : '';
     }
     // The phone page's game tiles are buttons, not links: <button class="tile" data-path="BASE<folder>/"> with the
-    // name in <strong>. Used only to tell game updates apart there (the reel's pictures still come from cardOf()).
+    // name in <strong>, except a daily puzzle's tile (in a .pz grid), which has its tagline there and its name under
+    // it. Either way, not the "En inglés" tag lang.js adds to an English-only game's name in Spanish. The Daily
+    // Puzzles tile (.pz-all) opens the list of puzzles, so like All puzzles on the Back Room page it isn't a game.
+    function tileName(b) {
+      if (b.classList.contains('pz-all')) return '';
+      var x = b.closest('.pz') ? b.querySelector('.t > span') : b.querySelector('strong'), s = '';
+      if (x) for (var n = x.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) s += n.nodeValue;
+      return s.trim();
+    }
     function tileOf(nm) {
       nm = String(nm).trim();
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''), out = '';
       if (!nm) return '';
       document.querySelectorAll('.tile[data-path^="' + BASE + '"]').forEach(function (b) {
-        var d = b.getAttribute('data-path').slice(BASE.length).replace(/\/$/, ''), s = b.querySelector('strong');
-        if (!out && /^[a-z0-9-]{1,40}$/.test(d) && (d === slug || (s && s.textContent.trim() === nm))) out = d;
+        var d = b.getAttribute('data-path').slice(BASE.length).replace(/\/$/, '');
+        if (!out && /^[a-z0-9-]{1,40}$/.test(d) && (d === slug || tileName(b) === nm)) out = d;
       });
       return out;
     }
     function gameCard(nm) { return cardOf(nm) || tileOf(nm); }
-    // The names on this page's game cards ("Open Leaf Sweep" -> Leaf Sweep, or a phone tile's name), for spotting a
-    // game named in a title.
+    // The name game folder d has on this page today ("Open Chromeline" on its card, Chromeline on its tile), else nm.
+    function cardName(d, nm) {
+      var a = document.querySelector('a[aria-label^="Open "][href="' + BASE + d + '/"]');
+      if (a) return a.getAttribute('aria-label').slice(5).trim() || nm;
+      var t = document.querySelector('.tile[data-path="' + BASE + d + '/"]');
+      return (t && tileName(t)) || nm;
+    }
+    // The names on this page's game cards and tiles, for spotting a game named in a title.
     var cardNames = null;
     function namesOnPage() {
       if (cardNames) return cardNames;
       cardNames = [];
       var add = function (nm) { nm = (nm || '').trim(); if (nm && cardNames.indexOf(nm) < 0) cardNames.push(nm); };
       document.querySelectorAll('a[aria-label^="Open "][href^="' + BASE + '"]').forEach(function (a) { add(a.getAttribute('aria-label').slice(5)); });
-      document.querySelectorAll('.tile[data-path^="' + BASE + '"] strong').forEach(function (x) { add(x.textContent); });
+      document.querySelectorAll('.tile[data-path^="' + BASE + '"]').forEach(function (b) { add(tileName(b)); });
       return cardNames;
     }
-    function namesGame(t) {
-      return namesOnPage().some(function (nm) {
-        var i = t.indexOf(nm), b = i > 0 ? t.charAt(i - 1) : '', c = t.charAt(i + nm.length);
-        return i >= 0 && !/[A-Za-z0-9]/.test(b) && !/[A-Za-z0-9]/.test(c);
-      });
+    function namesAt(t, nm) {
+      var i = t.indexOf(nm), b = i > 0 ? t.charAt(i - 1) : '', c = t.charAt(i + nm.length);
+      return i >= 0 && !/[A-Za-z0-9]/.test(b) && !/[A-Za-z0-9]/.test(c);
     }
-    // A game update: a new game, or news about a game that has a card here (see the reel above).
-    function isGameNews(e) {
-      if (e.kind === 'game' || gamesOf(e).length) return true;
-      // tags naming one game; tags naming several (Replay clips, Game shops closed) mark a site-wide change
-      var tg = {}; tagsOf(e).forEach(function (x) { var d = gameCard(x); if (d) tg[d] = 1; });
-      if (Object.keys(tg).length === 1) return true;
-      var c = e.title.indexOf(':');
-      if (c > 0 && gameCard(e.title.slice(0, c))) return true;
-      return namesGame(e.title);
+    // The games an entry is about, each once as {n: its name on its card, d: its folder}: its tags that name a game
+    // with a card here, the "Game name:" its title starts with, or else a game its title names.
+    function gamesIn(e) {
+      var out = [], seen = {};
+      function add(nm) { nm = String(nm || '').trim(); var d = nm && gameCard(nm); if (d && !seen[d]) { seen[d] = 1; out.push({ n: cardName(d, nm), d: d }); } }
+      tagsOf(e).forEach(add);
+      var c = e.title.indexOf(':'); if (c > 0) add(e.title.slice(0, c));
+      if (!out.length) namesOnPage().forEach(function (nm) { if (namesAt(e.title, nm)) add(nm); });
+      return out;
     }
-    var slides = SL.map(function (e, i) {
-      var kd = kindOf(e), sl = el('article', 'nws-sl k-' + kd), fig = el('span', 'nws-fig');
-      sl.setAttribute('aria-label', 'Update ' + (i + 1) + ' of ' + n); fig.setAttribute('aria-hidden', 'true');
-      var none = function () { fig.innerHTML = artSvg(artOf(e)); };  // no picture, or it's missing: its drawing
-      var src = figOf(e);
-      if (src) { var im = el('img'); im.alt = ''; im.decoding = 'async'; im.width = 560; im.height = 350; im.addEventListener('error', none); im.src = BASE + src; fig.appendChild(im); } else none();
-      var dl = el('p', 'nws-dl');
-      dl.appendChild(el('span', 'nws-kd', KIND[kd]));
-      if (shownVer(e)) { var vn = el('span', 'nws-vn', shownVer(e)); vn.setAttribute('data-noi18n', ''); dl.appendChild(vn); }
-      var dd = el('span', 'nws-d'); dd.setAttribute('data-noi18n', ''); dd.setAttribute('data-nws-d', e.date); drawDate(dd); dl.appendChild(dd);
-      if (at[i] < seenUpTo) dl.appendChild(el('span', 'nws-nw', 'New'));
-      var pts = el('ul', 'nws-pts');
-      e.items.slice(0, 2).forEach(function (x) { if (typeof x === 'string' && x) pts.appendChild(el('li', '', x)); });
-      sl.append(fig, dl, el('p', 'nws-hl', e.title), pts);
-      stage.appendChild(sl);
-      return sl;
-    });
 
-    // Moving on: the slide leaving drifts a little the way the reel goes and fades; the next one's picture, dateline,
-    // headline and points follow it in one after another. Reduced motion: a plain switch, and no automatic moving on.
-    var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var anim = !reduce && typeof stage.animate === 'function';
-    var EASE = 'cubic-bezier(.22,.61,.36,1)', run = null, live = [];
-    var hover = false, kbd = false, away = false;
-    function pad(x) { return (x < 10 ? '0' : '') + x; }
-    function mark() {
-      idxN.textContent = pad(cur + 1);
-      slides.forEach(function (sl, j) { var on = j === cur; sl.setAttribute('aria-hidden', on ? 'false' : 'true'); sl.inert = !on; });
-    }
-    function settle() {
-      live.forEach(function (x) { try { x.cancel(); } catch (er) {} }); live = [];
-      slides.forEach(function (sl, j) { sl.classList.toggle('on', j === cur); sl.classList.remove('out'); });
-    }
-    function show(j, dir) {
-      j = ((j % n) + n) % n;
-      if (j === cur || n < 2) return;
-      var from = slides[cur], to = slides[j];
-      settle(); cur = j; mark();
-      from.classList.remove('on'); to.classList.add('on');
-      if (anim && dir) {
-        from.classList.add('out');
-        var o = from.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-dir * 22) + 'px)' }], { duration: 480, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' });
-        o.onfinish = function () { from.classList.remove('out'); o.cancel(); };
-        live.push(o);
-        [to.querySelector('.nws-fig'), to.querySelector('.nws-dl'), to.querySelector('.nws-hl'), to.querySelector('.nws-pts')].forEach(function (x, q) {
-          if (x) live.push(x.animate([{ opacity: 0, transform: 'translateX(' + (dir * (q ? 30 : 16)) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 950, delay: q ? 360 + q * 80 : 140, easing: EASE, fill: 'backwards' }));
-        });
-        // and its picture settles very slowly while it's up
-        var im = to.querySelector('.nws-fig > *');
-        if (im) { if (im._kb) im._kb.cancel(); im._kb = im.animate([{ transform: 'scale(1.06)' }, { transform: 'none' }], { duration: DWELL + 1500, easing: 'ease-out', fill: 'forwards' }); }
+    // ---- The stories: what gets a cover ----
+    // Only the big news gets a cover: a new game, a teaser ('soon'), or an update to a game (a 'feature' about a game
+    // that has a card here). Everything else, bug fixes, small tweaks and site-wide changes, goes in the briefs on
+    // the last slide. One cover per game: its other updates (and its launch) join its story as "Also new", so a busy
+    // week for one game doesn't fill the rack. An update about several games (Replay clips) is a story of its own.
+    var stories = [], byId = {}, inStory = {};
+    list.forEach(function (e) {
+      var kd = kindOf(e), gs = gamesOf(e), id, all = [];
+      if (kd === 'fix') return;
+      if (kd === 'soon') id = 'soon';
+      else {
+        all = gs.length ? gs.map(function (g) { return { n: g.n, d: g.d }; }) : gamesIn(e);
+        if (!all.length) return;   // about no game: a brief
+        id = all.length === 1 ? 'g:' + all[0].d : 'e:' + key(e);
       }
-      tick();
+      var s = byId[id];
+      if (!s) { s = byId[id] = { id: id, entries: [], gs: all }; stories.push(s); }
+      s.entries.push(e); inStory[key(e)] = 1;
+    });
+    // A story leads with its game's launch while the game is less than NEW_DAYS old ("All new"), else with its newest
+    // entry; it sits in the rack by its newest entry.
+    stories.forEach(function (s) {
+      var launch = null;
+      s.entries.forEach(function (e) { if (!launch && kindOf(e) === 'game') launch = e; });
+      s.e = launch && daysAgo(launch.date) <= NEW_DAYS ? launch : s.entries[0];
+      s.more = s.entries.filter(function (x) { return x !== s.e; });
+    });
+    // The spotlight's game leads the rack while it's on, with the spotlight's kicker and keywords.
+    if (spot && !spot.closed) {
+      var sid = 'g:' + spot.g.d, ss = byId[sid];
+      if (ss) stories.splice(stories.indexOf(ss), 1);
+      else ss = { id: sid, gs: [spot.g], more: [], entries: [], e: { date: spot.from, title: spot.g.n, kind: 'game', items: [], tags: spot.tags } };
+      ss.spot = spot; stories.unshift(ss);
     }
-    // The hairline: the reel end to end; while a slide shows, the dark part grows from its start to its end, and the
-    // reel moves on when it gets there. Held (hovered, focused, tab hidden, scrolled away, list open): it waits.
-    function tick() {
-      var a0 = cur / n, b0 = (cur + 1) / n, m = /matrix\(([-\d.e]+)/.exec(getComputedStyle(fill).transform), now = m ? +m[1] : a0;
-      if (run) { run.cancel(); run = null; }
-      if (!anim || n < 2) { fill.style.transform = 'scaleX(' + b0 + ')'; return; }
-      if (held()) now = a0;  // held: show where it is at once, as it won't move until let go
-      fill.style.transform = 'scaleX(' + b0 + ')';
-      run = fill.animate([{ transform: 'scaleX(' + now + ')' }, { transform: 'scaleX(' + a0 + ')', offset: .07 }, { transform: 'scaleX(' + b0 + ')' }], { duration: DWELL, easing: 'linear' });
-      run.onfinish = function () { run = null; show(cur + 1, 1); };
-      hold();
+    var covers = stories.slice(0, SLIDES);
+    // The briefs: the latest entries that aren't any game's story, newest first (the last slide shows those that fit).
+    var briefs = list.filter(function (e) { return !inStory[key(e)]; }).slice(0, BRIEFS).map(function (e) {
+      var gs = gamesIn(e);
+      return { id: 'b:' + key(e), e: e, entries: [e], more: [], gs: gs, brief: true };
+    });
+    // Each story's colours: a dark and a bright one, the same for a game every time (from its folder), never the same
+    // pair twice in a row. A teaser is always the dark violet of the "?" picture.
+    var PAL = [['#0E1F5B', '#FF5A1F'], ['#2A0E4A', '#FFB547'], ['#3A1405', '#36D6C3'], ['#062B2A', '#FF4F79'], ['#1C1F06', '#C6F432'], ['#3B0A14', '#FFD23F'], ['#0B2540', '#58D3FF'], ['#241238', '#FF7AD9']];
+    var lastPal = -1;
+    covers.concat(briefs).forEach(function (s) {
+      var h = 0, id = s.gs.length ? s.gs[0].d : s.id;
+      for (var j = 0; j < id.length; j++) h = (h * 31 + id.charCodeAt(j)) | 0;
+      var p = Math.abs(h) % PAL.length;
+      if (p === lastPal) p = (p + 1) % PAL.length;
+      lastPal = p; s.kind = kindOf(s.e);
+      s.pal = s.kind === 'soon' ? ['#0C0A1C', '#8E6BFF'] : PAL[p];
+      s.fresh = s.entries.some(fresh);
+    });
+    var seq = covers.concat(briefs);   // the order Next story goes through
+    window.BackRoomNews.covers = covers.map(function (s) { return { title: s.e.title, kind: s.kind, games: s.gs.map(function (g) { return g.n; }), more: s.more.length }; });
+    window.BackRoomNews.briefs = briefs.map(function (s) { return s.e.title; });
+
+    // ---- Words on a cover ----
+    // The kicker: All new, New games, Update or Coming soon (or the spotlight's own).
+    function kickOf(s) {
+      if (s.spot) return s.spot.kicker;
+      if (s.kind === 'game') return s.gs.length > 1 ? 'New games' : 'All new';
+      return s.kind === 'soon' ? 'Coming soon' : 'Update';
     }
-    function held() { return hover || kbd || away || document.hidden || !body.hidden; }
-    function hold() {
-      var stop = held();
-      stage.setAttribute('aria-live', stop || !anim ? 'polite' : 'off');
-      if (!run) { if (!stop && anim && n > 1 && body.hidden) tick(); return; }
-      if (stop && run.playState === 'running') run.pause(); else if (!stop && run.playState === 'paused') run.play();
+    // The headline, in the page's language: a new game's name; else the entry's cover line (`cover`, "New levels
+    // added!"); else its title less a leading "Game name:". The game's name goes next to the kicker, unless the
+    // headline says it.
+    function headOf(s) {
+      if (s.spot || (s.kind === 'game' && s.gs.length === 1)) return { h: s.gs[0].n, g: '' };
+      var cv = coverOf(s.e);
+      if (cv) { cv = T(cv); return { h: cv, g: kickNames(s, cv) }; }
+      var t = T(s.e.title), b = bare(s.e), g = '';
+      if (b !== t && s.gs.length) g = s.gs[0].n;
+      else g = kickNames(s, t);
+      return { h: b, g: g };
     }
-    slides[0].classList.add('on'); mark();
-    // Points: as many lines as the space under the headline holds (two on most slides, three at most). The first
-    // point gets them; the second shows only if it fits whole in what's left. Redone when the width, the fonts or the
-    // words (Spanish) change.
+    // The games next to the kicker: one name, or two ("Flood Crew & Leaf Sweep", so "Six new stories" says whose);
+    // none if headline h names one of them, or for three or more, which wouldn't fit.
+    function kickNames(s, h) {
+      var gs = s.gs;
+      if (!gs.length || gs.length > 2) return '';
+      for (var i = 0; i < gs.length; i++) if (h.indexOf(gs[i].n) >= 0) return '';
+      return gs.length === 1 ? gs[0].n : T('{a} & {b}', { a: gs[0].n, b: gs[1].n });
+    }
+    // The masthead: the game's name (two joined: "Flood Crew & Leaf Sweep") instead of Back Room, so the kicker
+    // needn't say it. A new game keeps Back Room, as its name is already the headline; so do stories about no game or
+    // three or more, and the teasers.
+    function mastOf(s) {
+      if (s.brief || s.kind === 'soon' || !s.gs.length || s.gs.length > 2) return '';
+      if (s.spot || (s.kind === 'game' && s.gs.length === 1)) return '';
+      return s.gs.length === 1 ? s.gs[0].n : T('{a} & {b}', { a: s.gs[0].n, b: s.gs[1].n });
+    }
+    // An entry's title in the page's language, less a leading "Game name:".
+    function bare(e) {
+      var t = T(e.title), c = e.title.indexOf(':');
+      return c > 0 && gameCard(e.title.slice(0, c)) && t.indexOf(':') > 0 ? t.slice(t.indexOf(':') + 1).trim() : t;
+    }
+    // A line's words, to tell whether two lines say the same thing: lower case, longer than three letters, less a
+    // plural s ("Tougher jobs" and "Tougher jobs, fewer hints" share "tougher" and "job").
+    function wordsOf(t) {
+      return String(t).toLowerCase().split(/[^a-z0-9\u00c0-\u024f]+/).filter(function (w) { return w.length > 3; }).map(function (w) { return w.replace(/s$/, ''); });
+    }
+    // One line under the headline: the start of the entry's first point, up to its first colon or full stop.
+    function deckOf(s) {
+      var x = s.e.items && s.e.items[0];
+      if (typeof x !== 'string' || !x) return s.spot ? s.spot.tags.join(' · ') : '';
+      x = T(x);
+      var re = /(:|\.|;|\s[\u2013\u2014])\s/g, m;
+      while ((m = re.exec(x))) {
+        var before = x.slice(0, m.index), last = before.split(/\s+/).pop();
+        if (before.length >= 24 && !(m[1] === '.' && last.length <= 3)) { x = before; break; }
+      }
+      return x.length > 120 ? x.slice(0, 118).replace(/\s+\S*$/, '') + '\u2026' : x;
+    }
+    function issueOf(e) { return e.version && kindOf(e) !== 'soon' ? T('No. {v}', { v: e.version }) : ''; }
+
+    // ---- Pictures ----
+    // A story's picture: its entry's own when it isn't a phone thumbnail (a teaser's), else the preview.jpg of each of
+    // its games (up to three side by side), falling back to the phone thumbnail, then to a drawing (NEWS_ART).
+    function picsOf(s) {
+      var im = imgsOf(s.e), out = [];
+      if (im[0] && !/^m\/thumbs\//.test(im[0])) return [{ src: im[0] }];
+      s.gs.slice(0, 3).forEach(function (g) { out.push({ src: g.d + '/preview.jpg', alt: 'm/thumbs/' + g.d + '.jpg' }); });
+      if (!out.length && im[0]) out.push({ src: im[0] });
+      return out;
+    }
+    function photo(s, eager) {
+      var ph = el('span', 'nws-ph'), pics = picsOf(s), art = function () { ph.className = 'nws-ph art'; ph.innerHTML = artSvg(artOf(s.e)); };
+      if (!pics.length) { art(); return ph; }
+      pics.forEach(function (p) {
+        var im = el('img'); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.width = 1920; im.height = 1200;
+        if (eager) im.setAttribute('fetchpriority', 'high'); else im.loading = 'lazy';
+        im.addEventListener('error', function () {
+          if (p.alt && im.getAttribute('src') !== BASE + p.alt) { im.src = BASE + p.alt; return; }
+          im.remove(); if (!ph.querySelector('img')) art();
+        });
+        im.src = BASE + p.src;
+        ph.appendChild(im);
+      });
+      return ph;
+    }
+    function fx(host) {
+      ['nws-wash', 'nws-leak', 'nws-shade', 'nws-dots', 'nws-grain'].forEach(function (c) { var x = el('span', c); x.setAttribute('aria-hidden', 'true'); host.appendChild(x); });
+    }
+
+    // ---- The block ----
+    var box = el('div', 'nws'); box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'What\'s new');
+    var np = el('div', 'nws-np'), npT = el('p', 'nws-np-t'), dot = el('span', 'nws-dot'), dotTxt = el('span', '', ' (new)');
+    dot.setAttribute('aria-hidden', 'true'); dotTxt.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+    npT.append(dot, 'What\'s new', dotTxt);
+    // The dateline: the issue (the latest version, as Vol. 2 · No. 26), today's date and how many entries are new.
+    var npD = el('p', 'nws-np-d'), npIss = el('span'), npDay = el('span'), npN = el('span', 'nws-np-n');
+    [npIss, npDay, npN].forEach(function (x) { x.setAttribute('data-noi18n', ''); });
+    npD.append(npIss, npDay, npN);
+    var npR = el('div', 'nws-np-r'), prev = el('button', 'nws-arr'), next = el('button', 'nws-arr'), all = el('button', 'nws-all'), allT = el('span', '', 'All updates');
+    prev.type = next.type = all.type = 'button'; prev.innerHTML = svgIcon(I_L); next.innerHTML = svgIcon(I_R);
+    prev.setAttribute('aria-label', 'Newer'); prev.title = 'Newer'; next.setAttribute('aria-label', 'Older'); next.title = 'Older';
+    all.setAttribute('aria-haspopup', 'dialog'); all.appendChild(allT);
+    npR.append(prev, next, all);
+    np.append(npT, npD, npR);
+    function drawDateline() {
+      var v = String(latest.version || '').split('.');
+      // the issue number is the minor one: a fix's last number is left out (2.40.1 is still No. 40)
+      npIss.textContent = v.length > 1 && Number(v[1]) >= 0 ? T('Vol. {v} · No. {n}', { v: v[0], n: String(Number(v[1])) }) : '';
+      npIss.hidden = !npIss.textContent;
+      var d = new Date();
+      npDay.textContent = window.BackRoomLang && BackRoomLang.get() !== 'en' ? BackRoomLang.date(d, { weekday: 'short', month: 'short', day: 'numeric' }) : DAY[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate();
+      npN.textContent = seenUpTo > 1 ? T('{n} new', { n: seenUpTo }) : seenUpTo === 1 ? T('1 new') : '';
+      npN.hidden = dot.hidden = dotTxt.hidden = seenUpTo <= 0;
+    }
+
+    // The rack: a cover per story, then the briefs.
+    var rack = el('div', 'nws-rack'); rack.setAttribute('role', 'group'); rack.setAttribute('aria-label', 'Latest updates');
+    var redraws = [];   // what to redraw when the language changes (or news-es.js arrives)
+    covers.forEach(function (s, i) {
+      var cv = el('button', 'nws-cv k-' + s.kind + (i === 0 ? ' lead' : '') + (s.gs.length > 1 && s.kind !== 'soon' ? ' multi' : ''));
+      cv.type = 'button'; cv.setAttribute('aria-haspopup', 'dialog');
+      cv.style.setProperty('--c1', s.pal[0]); cv.style.setProperty('--c2', s.pal[1]);
+      cv.appendChild(photo(s, i < 2)); fx(cv);
+      var band = el('span', 'nws-band'), mast = el('span', 'nws-mast', 'Back Room'), iss = el('span', 'nws-iss');
+      band.setAttribute('aria-hidden', 'true'); iss.setAttribute('data-noi18n', '');
+      if (mastOf(s)) { mast.textContent = mastOf(s); mast.setAttribute('data-noi18n', ''); }
+      mast.id = 'nws-m' + i;
+      band.append(mast, iss); cv.appendChild(band);
+      if (s.kind === 'game' || s.spot) { var bu = el('span', 'nws-burst', s.gs.length > 1 ? 'New games!' : 'New game!'); bu.setAttribute('aria-hidden', 'true'); cv.appendChild(bu); }
+      var tx = el('span', 'nws-tx'), kick = el('span', 'nws-kick'), hl = el('span', 'nws-hl'), deck = el('span', 'nws-deck'), rd = el('span', 'nws-read');
+      kick.id = 'nws-k' + i; hl.id = 'nws-h' + i; deck.id = 'nws-d' + i;
+      [kick, hl, deck].forEach(function (x) { x.setAttribute('data-noi18n', ''); });
+      rd.setAttribute('aria-hidden', 'true'); rd.append(el('span', '', 'Read the story'), ' \u2192');
+      tx.append(kick, hl, deck, rd); cv.appendChild(tx);
+      cv.setAttribute('aria-labelledby', (mastOf(s) ? mast.id + ' ' : '') + kick.id + ' ' + hl.id); cv.setAttribute('aria-describedby', deck.id);
+      function draw() {
+        var h = headOf(s), dk = deckOf(s);
+        kick.textContent = T(kickOf(s)) + (h.g && !mastOf(s) ? ' \u00b7 ' + h.g : '');
+        hl.textContent = h.h; deck.textContent = dk; deck.hidden = !dk;
+        var no = issueOf(s.e);
+        iss.textContent = ''; if (no) iss.append(no + ' \u00b7 ');
+        if (s.fresh && seenUpTo > 0) iss.appendChild(el('b', '', T('Just in'))); else iss.append(T(rel(s.e.date)));
+      }
+      draw(); redraws.push(draw);
+      cv.addEventListener('click', function () { openStory(i, cv); });
+      rack.appendChild(cv);
+    });
+    // The last slide, always: In brief.
+    var brief = el('div', 'nws-br'), brM = el('p', 'nws-br-m'), brT = el('p', 'nws-br-t', 'In brief'), brS = el('p', 'nws-br-s', 'Smaller fixes and changes'), brL = el('ol');
+    brM.append(el('span', '', 'Back Room'), el('span', '', 'The small print'));
+    brief.append(brM, brT, brS);
+    if (briefs.length) {
+      brief.appendChild(brL);
+      briefs.forEach(function (s, j) {
+        var li = el('li'), b = el('button'), dd = el('span', 'nws-br-dd' + (s.fresh && seenUpTo > 0 ? ' nw' : ''));
+        b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); dd.setAttribute('data-noi18n', ''); dd.setAttribute('data-nws-d', s.e.date); drawDate(dd);
+        b.append(el('span', 'nws-br-h', s.e.title), dd); li.appendChild(b); brL.appendChild(li);
+        b.addEventListener('click', function () { openStory(covers.length + j, b); });
+      });
+    } else brief.appendChild(el('p', 'nws-br-none', 'Nothing small to report.'));
+    var brGo = el('button', 'nws-br-go'); brGo.type = 'button'; brGo.setAttribute('aria-haspopup', 'dialog'); brGo.append(el('span', '', 'Every update'), ' \u2192');
+    brGo.addEventListener('click', function () { openArchive(brGo); });
+    brief.appendChild(brGo);
+    rack.appendChild(brief);
+    var runEl = el('div', 'nws-run'), runI = el('i'); runEl.setAttribute('aria-hidden', 'true'); runEl.appendChild(runI);
+    box.append(np, rack, runEl);
+    drawDateline(); redraws.push(drawDateline);
+
+    // Headlines as big as their cover allows: every word fits the width, and the headline stays under its share of the
+    // height. A kicker too long for its cover ("Update · Flood Crew & Leaf Sweep" on a phone) keeps just the games.
+    // Redone when the size, the fonts or the words change.
     var fitQ = 0;
     function fit() {
       fitQ = 0;
-      var H = stage.clientHeight;
-      slides.forEach(function (sl) {
-        var ul = sl.querySelector('.nws-pts'), li = ul ? ul.querySelectorAll('li') : [];
-        if (!li.length || !H) return;
-        for (var j = 0; j < li.length; j++) { li[j].classList.remove('gone'); li[j].style.webkitLineClamp = ''; }
-        var cs = getComputedStyle(li[0]), lh = parseFloat(cs.lineHeight) || 20, gap = parseFloat(getComputedStyle(ul).rowGap) || 0;
-        var L = Math.max(1, Math.min(3, Math.floor((H - ul.offsetTop + 1) / lh)));
-        var lines = function (x) { return Math.round(x.scrollHeight / lh); };
-        li[0].style.webkitLineClamp = L;
-        var used = Math.min(L, lines(li[0]));
-        if (li[1]) {
-          var left = Math.floor((H - ul.offsetTop - used * lh - gap + 1) / lh);
-          if (left >= 1 && lines(li[1]) <= left) li[1].style.webkitLineClamp = left; else li[1].classList.add('gone');
+      rack.querySelectorAll('.nws-cv').forEach(function (cv) {
+        var hl = cv.querySelector('.nws-hl'), W = cv.clientWidth; if (!hl || !W) return;
+        fitMast(cv);
+        var lead = cv.classList.contains('lead'), wide = lead && W > cv.clientHeight;
+        var maxH = cv.clientHeight * (wide ? .42 : .36), lo = 14, hi = Math.min(wide ? 132 : 96, W * (wide ? .2 : .3)), best = lo;
+        for (var k = 0; k < 8; k++) {
+          var mid = (lo + hi) / 2; hl.style.fontSize = mid + 'px';
+          if (hl.scrollWidth <= hl.clientWidth + 1 && hl.offsetHeight <= maxH) { best = mid; lo = mid; } else hi = mid;
         }
+        hl.style.fontSize = Math.floor(best) + 'px';
       });
+      // In brief: as many lines as fit whole
+      var lis = brief.querySelectorAll('li'), H = brL.clientHeight;
+      lis.forEach(function (li) { li.hidden = false; });
+      lis.forEach(function (li) { if (li.offsetTop - brL.offsetTop + li.offsetHeight > H + 1) li.hidden = true; });
+      scrolled();
+    }
+    // A game's name in the masthead shrinks to fit the top of its cover (beside the issue line on a wide lead cover).
+    function fitMast(box) {
+      var m = box.querySelector('.nws-mast'), b = box.querySelector('.nws-band'), is = box.querySelector('.nws-iss');
+      if (!m || !b) return;
+      m.style.fontSize = '';
+      var cs = getComputedStyle(b), room = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (getComputedStyle(b).flexDirection === 'row' && is) room -= is.offsetWidth + 12;
+      if (m.scrollWidth > room && room > 0) m.style.fontSize = Math.max(11, Math.floor(parseFloat(getComputedStyle(m).fontSize) * room / m.scrollWidth)) + 'px';
     }
     function refit() { if (!fitQ) fitQ = requestAnimationFrame(fit); }
-    if (window.ResizeObserver) new ResizeObserver(refit).observe(stage); else window.addEventListener('resize', refit);
-    if (window.MutationObserver) new MutationObserver(refit).observe(stage, { characterData: true, childList: true, subtree: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+    if (window.ResizeObserver) new ResizeObserver(refit).observe(rack); else window.addEventListener('resize', refit);
+    if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }
+    if (window.MutationObserver) new MutationObserver(refit).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    function redraw() { redraws.forEach(function (f) { f(); }); refit(); }
+    document.addEventListener('backroom:lang', redraw);
+    document.addEventListener('nws:es', redraw);
 
-    var sx = null, sy = 0, swiped = false;
-    stage.addEventListener('pointerdown', function (e) { if (e.button) return; sx = e.clientX; sy = e.clientY; swiped = false; });
-    stage.addEventListener('pointercancel', function () { sx = null; });
-    stage.addEventListener('pointerup', function (e) {
-      if (sx == null) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) { swiped = true; show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+    // ---- Moving along the rack ----
+    // Arrows step one slide at a time; the hairline shows which part of the rack is in view. A mouse can drag the
+    // rack; touch scrolls it natively. ← and → move between slides from the keyboard.
+    function slides() { return Array.prototype.slice.call(rack.children); }
+    function stopOf(c) { return c.offsetLeft - rack.firstElementChild.offsetLeft; }
+    function go(dir) {
+      var x = rack.scrollLeft, st = slides().map(stopOf), t = x, max = rack.scrollWidth - rack.clientWidth;
+      if (dir > 0) { for (var i = 0; i < st.length; i++) if (st[i] > x + 4) { t = st[i]; break; } }
+      else { t = 0; for (var j = st.length - 1; j >= 0; j--) if (st[j] < x - 4) { t = st[j]; break; } }
+      rack.scrollTo({ left: Math.max(0, Math.min(max, t)), behavior: reduce ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    all.addEventListener('click', function () { openArchive(all); });
+    var scQ = 0;
+    function scrolled() {
+      scQ = 0;
+      var W = rack.scrollWidth, cw = rack.clientWidth, x = rack.scrollLeft, max = W - cw;
+      runI.style.width = (W ? Math.min(100, cw / W * 100) : 100) + '%';
+      runI.style.left = (W ? x / W * 100 : 0) + '%';
+      prev.disabled = x <= 2; next.disabled = x >= max - 2;
+      runEl.hidden = max <= 2;
+    }
+    rack.addEventListener('scroll', function () { if (!scQ) scQ = requestAnimationFrame(scrolled); }, { passive: true });
+    rack.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var sl = slides(), at = -1;
+      sl.forEach(function (c, i) { if (c === document.activeElement || c.contains(document.activeElement)) at = i; });
+      if (at < 0) return;
+      var to = sl[at + (e.key === 'ArrowRight' ? 1 : -1)]; if (!to) return;
+      e.preventDefault();
+      var f = to.matches('button') ? to : to.querySelector('button');
+      if (f) f.focus({ preventScroll: true });
+      rack.scrollTo({ left: Math.min(stopOf(to), rack.scrollWidth - rack.clientWidth), behavior: reduce ? 'auto' : 'smooth' });
     });
-    stage.addEventListener('click', function () { if (swiped) { swiped = false; return; } openAt(cur); });
-    stage.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(cur + (e.key === 'ArrowRight' ? 1 : -1), e.key === 'ArrowRight' ? 1 : -1); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAt(cur); }
+    var drag = null, dragged = false;
+    rack.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, s: rack.scrollLeft, id: e.pointerId, on: false };
     });
-    idx.addEventListener('click', function () { show(cur + 1, 1); });
-    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; hold(); } });
-    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; hold(); } });
-    // focus holds it only when it came from the keyboard, so a click or a tap doesn't stop the reel for good
-    box.addEventListener('focusin', function (e) { var v = false; try { v = e.target.matches(':focus-visible'); } catch (er) { v = true; } kbd = v; hold(); });
-    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { kbd = false; hold(); } });
-    document.addEventListener('visibilitychange', hold);
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { away = !es[es.length - 1].isIntersecting; hold(); }).observe(stage);
+    rack.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.on && Math.abs(dx) > 6) { drag.on = true; rack.classList.add('drag'); try { rack.setPointerCapture(drag.id); } catch (er) {} }
+      if (drag.on) rack.scrollLeft = drag.s - dx;
+    });
+    function dragEnd() {
+      if (!drag) return;
+      var was = drag.on, x0 = rack.scrollLeft; drag = null;
+      if (!was) return;
+      dragged = true; setTimeout(function () { dragged = false; }, 0);
+      rack.classList.remove('drag');
+      // settle on the nearest slide
+      var best = 0, bd = 1e9;
+      slides().forEach(function (c) { var d = Math.abs(stopOf(c) - x0); if (d < bd) { bd = d; best = stopOf(c); } });
+      rack.scrollLeft = x0;
+      rack.scrollTo({ left: Math.min(best, rack.scrollWidth - rack.clientWidth), behavior: reduce ? 'auto' : 'smooth' });
+    }
+    rack.addEventListener('pointerup', dragEnd);
+    rack.addEventListener('pointercancel', dragEnd);
+    rack.addEventListener('click', function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+    rack.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
-    // The spotlight: one game pinned at the top, with its picture, keywords and a Play button; × hides it here.
-    var spotRow = null;
-    if (spot && !spot.closed) {
-      spotRow = el('div', 'nws-spot'); spotRow.setAttribute('role', 'group'); spotRow.setAttribute('aria-label', spot.kicker + ': ' + spot.g.n);
-      var sth = opens(el('a', 'nws-sth'), spot.g); sth.tabIndex = -1; sth.setAttribute('aria-hidden', 'true');
-      var sim = pic(spot.img, ''); sim.loading = 'eager'; sth.appendChild(sim);
-      var stx = el('div', 'nws-stx'), sn = opens(el('a', 'nws-sn', spot.g.n), spot.g); sn.tabIndex = -1; sn.setAttribute('aria-hidden', 'true');
-      stx.append(el('span', 'nws-sk', spot.kicker), sn);
-      if (spot.tags.length) {
-        var kws = el('ul', 'nws-kws'); kws.setAttribute('aria-label', 'At a glance');
-        spot.tags.forEach(function (x) { kws.appendChild(el('li', '', x)); });
-        stx.appendChild(kws);
+    // Off screen (or in a hidden tab), the lead picture and the stickers stop moving. The first time the rack comes
+    // into view, the covers arrive one after another.
+    var arrived = false;
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) {
+      var on = es[es.length - 1].isIntersecting;
+      box.classList.toggle('away', !on);
+      if (on && !arrived) {
+        arrived = true;
+        if (!reduce && typeof box.animate === 'function') slides().slice(0, 5).forEach(function (c, i) {
+          c.animate([{ opacity: 0, transform: 'translateY(22px) rotate(' + (i % 2 ? 1.2 : -1.2) + 'deg)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 80 + i * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        });
       }
-      var sp = opens(el('a', 'nws-sp'), spot.g), spT = el('span', '', '▶'); spT.setAttribute('aria-hidden', 'true');
-      sp.append(spT, 'Play'); sp.setAttribute('aria-label', T('Play') + ' ' + spot.g.n);
-      var sx = el('button', 'nws-sx', '×'); sx.type = 'button'; sx.setAttribute('aria-label', 'Hide this');
-      sx.title = 'Hide this';
-      sx.addEventListener('click', function () {
-        store(SPOT_X, spot.id); spot.closed = true;
-        spotRow.remove(); spotRow = null;
-        // the game goes back among the "New games!" chips
-        var g2 = freshGames();
-        if (g2.length !== games.length) { games = g2; drawFresh(); }
-        if (!games.length) box.classList.remove('hot');
-        bar.focus({ preventScroll: true });
+    }, { threshold: .15 }).observe(rack);
+
+    // ---- The story and the archive: a dialog ----
+    var dlg = null, opener = null, curS = -1, archive = null;
+    function dialog() {
+      if (dlg) return dlg;
+      dlg = el('dialog', 'nws-dlg');
+      dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
+      // a click on the dimmed page around it closes it
+      dlg.addEventListener('click', function (e) {
+        if (e.target !== dlg) return;
+        var r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) shut();
       });
-      spotRow.append(sth, stx, sp, sx);
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && dlg.classList.contains('fb')) { e.preventDefault(); shut(); return; }
+        if (curS < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+        if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        e.preventDefault(); openStory(curS + (e.key === 'ArrowRight' ? 1 : -1));
+      });
+      document.body.appendChild(dlg);
+      return dlg;
+    }
+    function show(content, label) {
+      var d = dialog();
+      d.textContent = ''; d.appendChild(content); d.setAttribute('aria-labelledby', label);
+      if (!d.open) {
+        if (typeof d.showModal === 'function') { try { d.showModal(); } catch (er) { d.setAttribute('open', ''); d.classList.add('fb'); } }
+        else { d.setAttribute('open', ''); d.classList.add('fb'); }
+        document.documentElement.classList.add('nws-lock');
+        if (!reduce && typeof d.animate === 'function') d.animate([{ opacity: 0, transform: 'translateY(16px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      }
+      d.scrollTop = 0;
+      var fg = d.querySelector('.nws-st-fig'); if (fg) fitMast(fg);
+      var x = d.querySelector('[data-first]') || d.querySelector('.nws-x');
+      if (x) x.focus({ preventScroll: true });
+      // opening anything marks every entry seen, as opening the list always did
+      if (seenUpTo > 0) {
+        store(SEEN, key(latest)); seenUpTo = 0;
+        covers.concat(briefs).forEach(function (s) { s.fresh = false; });
+        rack.querySelectorAll('.nws-br-dd.nw').forEach(function (x) { x.classList.remove('nw'); });
+        redraw();
+      }
+    }
+    function shut(now) {
+      if (!dlg || !dlg.open) return;
+      var d = dlg, done = function () {
+        if (typeof d.close === 'function' && !d.classList.contains('fb')) d.close(); else d.removeAttribute('open');
+        d.classList.remove('fb'); document.documentElement.classList.remove('nws-lock');
+        curS = -1;
+        if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+      };
+      if (now || reduce || typeof d.animate !== 'function') { done(); return; }
+      d.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(10px) scale(.98)' }], { duration: 160, easing: 'ease-in' }).onfinish = done;
+    }
+    function closeBtn() {
+      var x = el('button', 'nws-x'); x.type = 'button'; x.innerHTML = svgIcon(I_X); x.setAttribute('aria-label', 'Close'); x.title = 'Close';
+      x.addEventListener('click', function () { shut(); });
+      return x;
+    }
+    // A link that opens game g: in the page's game layer when there is one (the story closes first, so the game is on
+    // top), else as a plain link to its folder.
+    function playLink(a, g) {
+      a.href = BASE + g.d + '/';
+      a.addEventListener('click', function (ev) {
+        var br = window.BackRoom;
+        if (br && typeof br.openGame === 'function' && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) { ev.preventDefault(); opener = null; shut(true); br.openGame(a.getAttribute('href'), g.n); }
+      });
+      return a;
+    }
+    function dateline(e) {
+      var dl = el('p', 'nws-st-dl'), dd = el('span');
+      dd.setAttribute('data-noi18n', '');
+      var x = local(e.date);
+      dd.textContent = window.BackRoomLang && BackRoomLang.get() !== 'en' ? BackRoomLang.date(x, { weekday: 'long', month: 'long', day: 'numeric' }) : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][x.getDay()] + ', ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][x.getMonth()] + ' ' + x.getDate();
+      dl.appendChild(dd);
+      return dl;
+    }
+    function openStory(i, from) {
+      if (!seq.length) return;
+      i = ((i % seq.length) + seq.length) % seq.length; curS = i;
+      if (from) opener = from;
+      var s = seq[i], e = s.e, art = el('article', 'nws-st k-' + s.kind);
+      art.style.setProperty('--c1', s.pal[0]); art.style.setProperty('--c2', s.pal[1]);
+      var fig = el('div', 'nws-st-fig'); fig.setAttribute('aria-hidden', 'true');
+      fig.appendChild(photo(s, true)); fx(fig);
+      var band = el('span', 'nws-band'), iss = el('span', 'nws-iss'); iss.setAttribute('data-noi18n', ''); iss.textContent = issueOf(e);
+      var sm = el('span', 'nws-mast', mastOf(s) || 'Back Room'); if (mastOf(s)) sm.setAttribute('data-noi18n', '');
+      band.append(sm, iss); fig.appendChild(band);
+      if (s.kind === 'game') fig.appendChild(el('span', 'nws-burst', s.gs.length > 1 ? 'New games!' : 'New game!'));
+      var body = el('div', 'nws-st-body');
+      // the same kicker and headline as its cover: the kind (and game) in the kicker, so the headline needn't repeat them
+      var hd = headOf(s), k = el('span', 'nws-st-k'), hl = el('p', 'nws-st-hl');
+      k.setAttribute('data-noi18n', ''); hl.setAttribute('data-noi18n', '');
+      k.textContent = (s.brief ? T(KIND[s.kind]) : T(kickOf(s))) + (hd.g && !mastOf(s) ? ' \u00b7 ' + hd.g : '');
+      hl.textContent = hd.h; hl.id = 'nws-st-h'; hl.setAttribute('role', 'heading'); hl.setAttribute('aria-level', '2');
+      body.append(k, hl);
+      // under a cover line, the plain title says what changed ("Smarter monster" / "It hunts every hall"), unless it
+      // only says the headline again ("Tougher jobs" / "Tougher jobs, fewer hints": they share a word)
+      if (coverOf(e) && !(s.spot || (s.kind === 'game' && s.gs.length === 1))) {
+        var dk = s.gs.length === 1 ? bare(e) : T(e.title), hw = wordsOf(hd.h);
+        if (!wordsOf(dk).some(function (w) { return hw.indexOf(w) >= 0; })) {
+          var sub = el('p', 'nws-st-dk');
+          sub.setAttribute('data-noi18n', ''); sub.textContent = dk.charAt(0).toUpperCase() + dk.slice(1);
+          body.appendChild(sub);
+        }
+      }
+      body.appendChild(dateline(e));
+      var tx = el('div', 'nws-st-tx');
+      e.items.forEach(function (x) { if (typeof x === 'string' && x) tx.appendChild(el('p', '', x)); });
+      body.appendChild(tx);
+      var tg = tagsOf(e);
+      if (tg.length) {
+        var kw = el('ul', 'nws-kws'); kw.setAttribute('aria-label', 'Keywords'); kw.style.setProperty('--kh', s.pal[1]);
+        tg.forEach(function (x) { kw.appendChild(el('li', '', x)); });
+        body.appendChild(kw);
+      }
+      // the rest of this game's news, newest first (the newest MORE; Every update has them all)
+      if (s.more.length) {
+        var mo = el('section', 'nws-st-more'), mh = el('p', 'nws-st-mh');
+        mh.setAttribute('data-noi18n', ''); mh.textContent = s.gs.length === 1 ? T('Also new in {g}', { g: s.gs[0].n }) : T('Also new');
+        mo.appendChild(mh);
+        s.more.slice(0, MORE).forEach(function (m) {
+          var mi = el('div', 'nws-st-mi'), mt = el('p', 'nws-st-mt'), md = el('span');
+          md.setAttribute('data-noi18n', ''); md.setAttribute('data-nws-d', m.date); drawDate(md);
+          var mb = el('b'); mb.setAttribute('data-noi18n', ''); mb.textContent = s.gs.length === 1 ? bare(m) : T(m.title);
+          mt.append(mb, md); mi.appendChild(mt);
+          var ul = el('ul');
+          m.items.forEach(function (x) { if (typeof x === 'string' && x) ul.appendChild(el('li', '', x)); });
+          mi.appendChild(ul); mo.appendChild(mi);
+        });
+        if (s.more.length > MORE) {
+          var ev = el('button', 'nws-st-ev'); ev.type = 'button'; ev.append(el('span', '', 'Every update'), ' \u2192');
+          ev.addEventListener('click', function () { openArchive(); });
+          mo.appendChild(ev);
+        }
+        body.appendChild(mo);
+      }
+      // Play (each new game of a launch with several), an entry's own link, Next story
+      var act = el('div', 'nws-st-act');
+      if (s.kind !== 'soon') s.gs.slice(0, 3).forEach(function (g, j) {
+        var p = playLink(el('a', 'nws-play'), g);
+        p.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 1.8v12.4L14 8z"/></svg>';
+        var pt = el('span'); pt.setAttribute('data-noi18n', ''); pt.textContent = T('Play {g}', { g: g.n }); p.appendChild(pt);
+        if (!j) p.setAttribute('data-first', '');
+        act.appendChild(p);
+      });
+      if (e.link && typeof e.link.href === 'string' && /^\/(?!\/)[\w\-./#]*$/.test(e.link.href) && typeof e.link.text === 'string' && e.link.text.trim()) {
+        var lk = el('a', 'nws-lnk', e.link.text.trim().slice(0, 40) + ' \u2192'); lk.href = e.link.href; lk.target = '_top';
+        if (!act.firstChild) lk.setAttribute('data-first', '');
+        act.appendChild(lk);
+      }
+      if (seq.length > 1) {
+        var nx = el('button', 'nws-next'); nx.type = 'button'; nx.append(el('span', '', 'Next story'), ' \u2192');
+        nx.addEventListener('click', function () { openStory(curS + 1); });
+        if (!act.firstChild) nx.setAttribute('data-first', '');
+        act.appendChild(nx);
+      }
+      body.appendChild(act);
+      art.append(fig, body, closeBtn());
+      show(art, hl.id);
     }
 
-    // "New games!" and a chip for each game less than a week old (links, so they work as links too).
-    var row = el('div', 'nws-fresh');
-    function drawFresh() {
-      row.textContent = ''; row.hidden = !games.length;
-      if (!games.length) return;
-      var fl = el('span', 'nws-fl'), fi = el('span', 'nws-ic', '🎮'); fi.setAttribute('aria-hidden', 'true');
-      fl.append(fi, games.length === 1 ? 'New game!' : 'New games!');
-      row.appendChild(fl);
-      games.slice(0, MAX_CHIPS).forEach(function (g, i) { row.appendChild(chip(g, i, true)); });
-      if (games.length > MAX_CHIPS) row.appendChild(el('span', 'nws-plus', '+' + (games.length - MAX_CHIPS) + ' more'));
+    // All updates: every entry as a card per release, grouped by day, PAGE days at a time (fewer once they hold CARDS
+    // cards; a day is never split), with Show older for more. Built the first time it's opened, then kept.
+    var groups = [];
+    list.forEach(function (e, i) {
+      var g = groups[groups.length - 1];
+      if (!g || g.date !== e.date) groups.push(g = { date: e.date, entries: [] });
+      g.entries.push({ e: e, i: i });
+    });
+    var shown = 0, newUpTo = seenUpTo, days = null, more = null;
+    function drawMore() {
+      var end = Math.min(groups.length, shown + PAGE), drawn = 0;
+      for (; shown < end && drawn < CARDS; shown++) {
+        var g = groups[shown], day = el('div', 'nws-day'), h = el('h3', 'nws-dh');
+        drawn += g.entries.length;
+        h.setAttribute('data-noi18n', ''); h.setAttribute('data-nws-day', g.date); drawDay(h);
+        day.appendChild(h);
+        g.entries.forEach(function (it) {
+          var e = it.e, kd = kindOf(e), art = el('article', 'nws-e k-' + kd), eh = el('p', 'nws-eh');
+          art.setAttribute('data-nws-k', key(e));
+          var tag = el('span', 'nws-tag', label(e)); tag.setAttribute('data-noi18n', '');
+          eh.append(tag, el('span', 'nws-et', e.title));
+          if (it.i < newUpTo) eh.appendChild(el('span', 'nws-new', 'New'));
+          art.appendChild(eh);
+          var ims = imgsOf(e), tg = tagsOf(e);
+          if (ims.length) {
+            var em = el('div', 'nws-em');
+            ims.forEach(function (src) { em.appendChild(pic(src, '')); });
+            art.appendChild(em);
+          }
+          if (tg.length) {
+            var kw = el('ul', 'nws-kws'); kw.setAttribute('aria-label', 'Keywords');
+            tg.forEach(function (x) { kw.appendChild(el('li', '', x)); });
+            art.appendChild(kw);
+          }
+          var gs = gamesOf(e);
+          if (gs.length) {
+            var eg = el('div', 'nws-eg'); eg.setAttribute('aria-label', gs.length === 1 ? 'New game' : 'New games');
+            gs.forEach(function (gm, j) { eg.appendChild(chip(gm, j, true)); });
+            art.appendChild(eg);
+          }
+          var ul = el('ul');
+          e.items.forEach(function (s) { if (typeof s === 'string' && s) ul.appendChild(el('li', '', s)); });
+          art.appendChild(ul);
+          // An optional link to another page of this site (never an outside address).
+          if (e.link && typeof e.link.href === 'string' && /^\/(?!\/)[\w\-./#]*$/.test(e.link.href) && typeof e.link.text === 'string' && e.link.text.trim()) {
+            var lk = el('a', 'nws-link', e.link.text.trim().slice(0, 40) + ' \u2192'); lk.href = e.link.href; lk.target = '_top';
+            lk.style.cssText = 'display:inline-block;margin-top:8px;font-weight:600;color:var(--accent)';
+            art.appendChild(lk);
+          }
+          day.appendChild(art);
+        });
+        days.appendChild(day);
+      }
+      var left = groups.length - shown;
+      more.hidden = left <= 0;
+      more.textContent = left === 1 ? T('Show older (1 more day)') : T('Show older ({n} more days)', { n: left });
     }
-    drawFresh();
+    function openArchive(from) {
+      if (from) opener = from;
+      curS = -1;
+      if (!archive) {
+        archive = el('div', 'nws-ar');
+        var hd = el('div', 'nws-ar-hd'), t = el('p', 'nws-ar-t', 'All updates'), sub = el('p', 'nws-ar-s');
+        t.id = 'nws-ar-t'; t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2');
+        sub.setAttribute('data-noi18n', ''); sub.textContent = T('{n} updates', { n: list.length });
+        hd.append(t, sub);
+        var bd = el('div', 'nws-ar-body'); days = el('div', 'nws-days');
+        var acts = el('div', 'nws-acts'); more = el('button', 'nws-more'); more.type = 'button';
+        more.addEventListener('click', function () {
+          var first = shown; drawMore();
+          var h = days.children[first] && days.children[first].querySelector('h3');
+          if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+        });
+        acts.appendChild(more); bd.append(days, acts);
+        archive.append(hd, bd, closeBtn());
+        drawMore();
+      }
+      show(archive, 'nws-ar-t');
+    }
 
-    var body = el('div', 'nws-body'); body.id = 'nws-body'; body.hidden = true;
-    var days = el('div', 'nws-days');
-    var acts = el('div', 'nws-acts'), more = el('button', 'nws-more'), shut = el('button', 'nws-x', 'Close');
-    more.type = 'button'; shut.type = 'button'; acts.append(more, shut);
-    body.append(days, acts);
-    if (spotRow) box.append(spotRow);
-    box.append(hd, stage, runEl, row, body);
-
-    var outer = box, adEl = null;   // adEl: the ads' grid (one tile or two)
+    // The ads: partner banners under the block (see ADS).
+    var outer = box, adEl = null;
     function tile(ad) {
       var t = el('a', 'nws-ad'); t.href = ad.href; t.target = '_blank'; t.rel = 'noopener sponsored';
       t.referrerPolicy = 'origin';  // the advertiser sees the site's name, never the page's address
@@ -1820,8 +2419,8 @@
       aIn.append(aPic, aTx); t.appendChild(aIn);
       return t;
     }
-    // The ad tiles: links next to the strip in a row that takes the strip's place under the header (so the sign-in
-    // nudge and everything else still sit under "news"). No ads: the strip is the block, as before.
+    // The ad tiles: links under the block in a row that takes the block's place under the header (so the sign-in
+    // nudge and everything else still sit under "news"). No ads: the block is the row, as before.
     if (ads.length) {
       adEl = el('div', 'nws-ads' + (ads.length > 1 ? ' two' : ''));
       ads.forEach(function (ad) { adEl.appendChild(tile(ad)); });
@@ -1829,95 +2428,6 @@
       outer = el('div', 'nws-row'); outer.appendChild(cols);
     }
     outer.id = 'news';
-
-    function showDot() { dot.hidden = dotTxt.hidden = fresh <= 0; }
-    showDot();
-    tick();
-
-    // Group by date (the list is newest first), then draw PAGE more days each time.
-    var groups = [];
-    list.forEach(function (e, i) {
-      var g = groups[groups.length - 1];
-      if (!g || g.date !== e.date) groups.push(g = { date: e.date, entries: [] });
-      g.entries.push({ e: e, i: i });
-    });
-    var newUpTo = seenUpTo;  // entries above this index get a "New" tag in the open list
-    function drawMore() {
-      var end = Math.min(groups.length, shown + PAGE), drawn = 0;
-      for (; shown < end && drawn < CARDS; shown++) {
-        var g = groups[shown], day = el('div', 'nws-day'), h = el('h3', 'nws-dh'), n = daysAgo(g.date), x = local(g.date);
-        drawn += g.entries.length;
-        h.setAttribute('data-noi18n', ''); h.setAttribute('data-nws-day', g.date); drawDay(h);
-        day.appendChild(h);
-        g.entries.forEach(function (it) {
-          var e = it.e, kd = kindOf(e), art = el('article', 'nws-e k-' + kd), eh = el('p', 'nws-eh');
-          art.setAttribute('data-nws-k', key(e));
-          var tag = el('span', 'nws-tag'), ti = el('span', 'nws-ic', ICON[kd]); ti.setAttribute('aria-hidden', 'true');
-          tag.append(ti, label(e));
-          eh.append(tag, el('span', 'nws-et', e.title));
-          if (it.i < newUpTo) eh.appendChild(el('span', 'nws-new', 'New'));
-          art.appendChild(eh);
-          var ims = imgsOf(e), tg = tagsOf(e);
-          if (ims.length) {
-            var em = el('div', 'nws-em');
-            ims.forEach(function (src) { em.appendChild(pic(src, '')); });
-            art.appendChild(em);
-          }
-          if (tg.length) {
-            var kw = el('ul', 'nws-kws'); kw.setAttribute('aria-label', 'Keywords');
-            tg.forEach(function (x) { kw.appendChild(el('li', '', x)); });
-            art.appendChild(kw);
-          }
-          var gs = gamesOf(e);
-          if (gs.length) {
-            var eg = el('div', 'nws-eg'); eg.setAttribute('aria-label', gs.length === 1 ? 'New game' : 'New games');
-            gs.forEach(function (gm, j) { eg.appendChild(chip(gm, j, false)); });
-            art.appendChild(eg);
-          }
-          var ul = el('ul');
-          e.items.forEach(function (s) { if (typeof s === 'string' && s) ul.appendChild(el('li', '', s)); });
-          art.appendChild(ul);
-          // An optional link to another page of this site (never an outside address).
-          if (e.link && typeof e.link.href === 'string' && /^\/(?!\/)[\w\-./#]*$/.test(e.link.href) && typeof e.link.text === 'string' && e.link.text.trim()) {
-            var lk = el('a', 'nws-link', e.link.text.trim().slice(0, 40) + ' \u2192'); lk.href = e.link.href; lk.target = '_top';
-            lk.style.cssText = 'display:inline-block;margin-top:8px;font-weight:600;color:var(--accent)';
-            art.appendChild(lk);
-          }
-          day.appendChild(art);
-        });
-        days.appendChild(day);
-      }
-      var left = groups.length - shown;
-      more.hidden = left <= 0;
-      more.textContent = left === 1 ? T('Show older (1 more day)') : T('Show older ({n} more days)', { n: left });
-    }
-
-    function setOpen(o) {
-      // the ad tile keeps its size and place at the top while the list is open, instead of stretching down it
-      if (adEl) { if (o && body.hidden) adEl.style.setProperty('--adh', adEl.offsetHeight + 'px'); outer.classList.toggle('open', !!o); }
-      if (o && !shown) drawMore();
-      body.hidden = !o; box.toggleAttribute('data-open', o);
-      bar.setAttribute('aria-expanded', o ? 'true' : 'false');
-      barT.textContent = o ? 'Close' : 'All updates';
-      if (o && seenUpTo > 0) { stage.querySelectorAll('.nws-nw').forEach(function (x) { x.remove(); }); fresh = seenUpTo = 0; store(SEEN, key(latest)); showDot(); }
-      if (!o) bar.focus({ preventScroll: true });
-      hold();
-    }
-    // Open the full list at slide i's entry.
-    function openAt(i) {
-      if (body.hidden) setOpen(true);
-      if (stage.contains(document.activeElement)) bar.focus({ preventScroll: true });  // the reel hides while the list is open
-      var art = at[i] > 0 && days.querySelector('[data-nws-k="' + key(SL[i]).replace(/"/g, '') + '"]');
-      if (art) art.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-    }
-    bar.addEventListener('click', function () { setOpen(body.hidden); });
-    shut.addEventListener('click', function () { setOpen(false); });
-    more.addEventListener('click', function () {
-      var first = shown; drawMore();
-      var h = days.children[first] && days.children[first].querySelector('h3');
-      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-    });
-    box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !body.hidden) { e.stopPropagation(); setOpen(false); } });
 
     // Sit right under the header. party.js also inserts its panel right after the header, and may
     // run after this, so move back above it whenever something lands in between.
@@ -1927,6 +2437,7 @@
     }
     place();
     if (window.MutationObserver) new MutationObserver(place).observe(head.parentNode, { childList: true });
+    refit();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

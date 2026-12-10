@@ -1,0 +1,905 @@
+list: eucities
+# Curated answers for the list "eucities" (bank file l-eucities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   17 | Name a city in Europe
+# Europe here: the continent west of the Urals and the Ural River, its islands, Cyprus and the European part of
+# Turkey (Istanbul, Edirne). Not counted: Russia east of the Urals, France's overseas departments and Greenland.
+# Georgia, Armenia, Azerbaijan and Kazakhstan are not in the list either (most maps put them in Asia).
+
+[said]
+# What a crowd of mostly American high-school players (and some British ones) types, most said first. Spanish
+# class, soccer, history lessons and holidays decide most of it; UK players add their own big towns.
+paris
+london
+rome
+--- 3
+berlin
+barcelona
+madrid
+amsterdam
+venice
+athens
+dublin
+--- 10
+prague
+vienna
+milan
+moscow
+florence
+lisbon
+munich
+brussels
+istanbul
+budapest
+stockholm
+edinburgh
+copenhagen
+manchester
+kyiv
+oslo
+warsaw
+naples
+zurich
+liverpool
+--- 30
+geneva
+monaco
+nice
+helsinki
+st petersburg
+seville
+krakow
+frankfurt
+hamburg
+salzburg
+marseille
+glasgow
+lyon
+pisa
+belfast
+porto
+verona
+turin
+oxford
+birmingham
+cambridge
+cardiff
+valencia
+bordeaux
+bristol
+santorini
+split
+zagreb
+belgrade
+sarajevo
+bucharest
+sofia
+riga
+tallinn
+vilnius
+minsk
+luxembourg
+bern
+cologne
+basel
+lucerne
+innsbruck
+dresden
+stuttgart
+dusseldorf
+bonn
+heidelberg
+nuremberg
+leipzig
+dortmund
+rotterdam
+the hague
+antwerp
+bruges
+ghent
+malaga
+granada
+ibiza
+bilbao
+san sebastian
+palma
+toledo
+salamanca
+cordoba
+pamplona
+thessaloniki
+mykonos
+sorrento
+amalfi
+positano
+capri
+pompeii
+cannes
+monte carlo
+strasbourg
+toulouse
+lille
+nantes
+gdansk
+valletta
+tirana
+skopje
+chisinau
+odessa
+lviv
+gothenburg
+bergen
+malmo
+aarhus
+cork
+galway
+limerick
+aberdeen
+inverness
+dundee
+newcastle
+sheffield
+leeds
+nottingham
+leicester
+southampton
+portsmouth
+plymouth
+exeter
+canterbury
+dover
+windsor
+york
+bath
+brighton
+blackpool
+swansea
+derry
+coventry
+sunderland
+wolverhampton
+bournemouth
+stratford upon avon
+chester
+norwich
+hull
+andorra la vella
+san marino
+vaduz
+genoa
+bologna
+palermo
+catania
+bari
+siena
+lucca
+como
+trieste
+padua
+rimini
+parma
+modena
+cagliari
+alicante
+zaragoza
+cadiz
+marbella
+benidorm
+las palmas
+funchal
+faro
+coimbra
+braga
+avignon
+versailles
+chamonix
+grenoble
+montpellier
+rennes
+reims
+calais
+rouen
+aachen
+bremen
+hanover
+essen
+potsdam
+freiburg
+augsburg
+regensburg
+graz
+linz
+poznan
+wroclaw
+lodz
+brno
+plzen
+cluj napoca
+brasov
+varna
+novi sad
+budva
+corfu
+rhodes
+heraklion
+sparta
+kharkiv
+sochi
+kazan
+volgograd
+chernobyl
+eindhoven
+utrecht
+maastricht
+delft
+lausanne
+lugano
+zermatt
+st moritz
+davos
+interlaken
+hallstatt
+cesky krumlov
+karlovy vary
+sintra
+nicosia
+limassol
+paphos
+larnaca
+gibraltar
+
+[lure]
+# The "clever" picks: small countries' capitals and a Game of Thrones town feel rare, and lots of players reach for them.
+reykjavik
+vatican city
+dubrovnik
+ljubljana
+bratislava
+
+[gem]
+# Santa's home town on the Arctic Circle, the walled city of the board game, the bridge divers jump from, the
+# northern-lights city, the bay with the cats, the cave city, one of the oldest living cities, the Pied Piper's town.
+rovaniemi
+carcassonne
+mostar
+tromso
+kotor
+matera
+plovdiv
+hamelin
+
+[deep]
+# Hand-written answers that really are deep (90): none; every hand-written answer of weight 3 to 5 is well known.
+
+[add]
+# Real cities and towns the list was missing (a few small ones are here because they are famous: Hallstatt,
+# Zermatt, St. Moritz, Portofino, St Davids, the UK's smallest city).
+Vatican City|vatican|holy see|citta del vaticano|vatican city state
+Vaduz
+Český Krumlov|cesky krumlov|krumlov
+Hallstatt
+Zermatt
+St. Moritz|st moritz|saint moritz|sankt moritz
+Davos
+Interlaken
+Grindelwald
+Lauterbrunnen
+Locarno
+Fribourg|freiburg im ueechtland|freiburg im uechtland
+Świebodzice|swiebodzice|freiburg in schlesien
+Sion
+Kitzbühel|kitzbuhel
+Zell am See
+Berchtesgaden
+Oberammergau
+Brașov|brasov
+Veliko Tŭrnovo|veliko tarnovo
+Bansko
+Nesebar|nessebar
+Trogir
+Rovinj
+Hvar
+Makarska
+Korčula|korcula
+Mykonos
+Ayia Napa|agia napa
+Edirne|adrianople
+Tekirdağ|tekirdag
+Çorlu|corlu
+Mykolayiv|mykolaiv|nikolaev|nikolayev
+Chernobyl|chornobyl
+Pripyat|prypiat
+Suzdal
+Kiruna
+Ystad
+Hammerfest
+Billund
+Ribe
+Mariehamn
+Palanga
+Eton
+St Ives|saint ives
+Whitby
+Aberystwyth
+St Davids|st david's|saint davids|saint david's|tyddewi
+Carmarthen|caerfyrddin
+Llandudno
+Fort William
+Oban
+Killarney
+Kinsale
+Spa
+Dinant
+Edam
+Albufeira
+Nazaré|nazare
+Fátima|fatima
+Jerez de la Frontera|jerez
+Portofino
+Mdina
+# Famous small towns and villages the data leaves out (it stops at about 20,000 people): the ones travellers, UK
+# players and history lessons name. Islands, regions and ski areas without a town of that name are left out.
+St Asaph
+Ascot
+Henley-on-Thames|henley
+Glastonbury
+Alnwick
+Berwick-upon-Tweed|berwick
+Holyhead
+Conwy
+Caernarfon
+Tenby
+Lyme Regis
+Rye
+Arundel
+Sandwich
+Bakewell
+Skipton
+Haworth
+Matlock
+Knaresborough
+Windermere
+Keswick
+Ambleside
+Hexham
+Padstow
+Dartmouth
+Southwold
+Cromer
+Kirkwall
+Lerwick
+Stornoway
+Portree
+Pitlochry
+Aviemore
+Gretna Green|gretna
+Linlithgow
+Tobermory
+Stonehaven
+Peterhead
+Fraserburgh
+Kildare
+Wicklow
+Cobh
+Dingle
+Westport
+Donegal
+Bantry
+Kenmare
+Enniskillen
+Portrush
+Strabane
+Giverny
+Étretat
+Rocamadour
+Saint-Émilion|st emilion
+Gordes
+Cognac
+Cassis
+Collioure
+Chablis
+Saint-Jean-Pied-de-Port|st jean pied de port
+Courchevel
+Megève
+Val-d'Isère|val d isere
+Vernazza
+Manarola
+Riomaggiore
+Monterosso al Mare|monterosso
+Varenna
+Pienza
+Polignano a Mare|polignano
+Cadaqués
+Tossa de Mar
+Albarracín
+Setenil de las Bodegas|setenil
+Frigiliana
+Dinkelsbühl
+Mittenwald
+Cochem
+Rüdesheim am Rhein|rudesheim|ruedesheim
+Meersburg
+Bad Ischl
+Dürnstein
+Melk
+Wengen
+Gstaad
+Verbier
+Saas-Fee
+Vevey
+Gruyères
+Appenzell
+Engelberg
+Andermatt
+Giethoorn
+Marken
+Durbuy
+Reine
+Svolvær
+Abisko
+Åre
+Monemvasia
+Kalambaka
+Hydra
+Parga
+Lindos
+Motovun
+Opatija
+Perast
+Telč
+Tihany
+Óbidos
+Selfoss
+Châlons-en-Champagne|chalons en champagne
+Lüleburgaz
+Kırklareli
+# Real towns whose name the data had hung on another answer (that spelling is dropped below and made again here)
+Colmar|kolmar
+Kalmar|kalmar kommuna|kalmar stad
+Mons
+Valence|valence drome|valence sur rhone
+Beroun|beraun
+Frankfurt an der Oder|frankfurt oder|frankfurt on the oder|frankfurt brandenburg|frankfurt a d oder
+Konstanz|constance
+biel bienne|bienne
+Eger
+Stavropol|stawropol
+Burgos
+Barry
+Rhondda|y rhondda
+Podolsk
+Korolev|korolyov
+Vyborg
+Borisoglebsk
+Târgoviște|targoviste
+Waterlooville
+Pokrovsk
+Biała Podlaska|biala podlaska
+Woerden
+Volodymyr|volodymyr volynskyi|volodymyr volynskyy
+Dubno
+Lier|lierre
+Mosonmagyaróvár|mosonmagyarovar|magyarovar
+Saint-Étienne-du-Rouvray|saint etienne du rouvray|st etienne du rouvray
+Tavira
+Vittoria|vittoria sicily
+# The two halves of an answer the data had twice (the second one is dropped below)
+cologne|koln|koeln|colonia
+ghent|gent|gand
+bruges|brugge
+lucerne|luzern
+vitoria gasteiz|vitoria|gasteiz|gasteiz vitoria
+syracuse|siracusa
+thebes|thivai|thiva
+heraklion|irakleio|iraklion
+weilheim|weilheim in oberbayern|weilheim oberbayern
+stade|hansestadt stade
+vitebsk|viciebsk|vicebsk
+mogilev|mahiliou|mahilyou
+stip|shtip
+peterhof|petrodvorets|petergof
+nizhny novgorod|nizhniy novgorod|gorky|gorkiy|gorkij
+chystiakove|chystyakove
+kamianets podilskyi|kamyanets podilskyi
+sankt polten|st polten|saint polten
+marseille|massalia|massilia|marsella
+# Local, older and Spanish names people type
+london|city of london|londres|londinium
+newcastle upon tyne|newcastle
+derry|londonderry
+saint peter port|st peter port
+st andrews|saint andrews
+dunkirk|dunkerque
+brussels|bruxelles|bruselas
+ieper|ypres
+the hague|den haag|s gravenhage|la haya
+s hertogenbosch|den bosch
+antwerp|anvers|antwerpen
+leuven|louvain
+a coruna|la coruna|corunna
+andorra la vella|andorra
+genoa|genova
+ercolano|herculaneum
+Cortina d'Ampezzo|cortina
+rothenburg ob der tauber|rothenburg
+garmisch partenkirchen|garmisch
+vienna|wien|viena
+sankt gallen|st gallen
+warsaw|warszawa|varsovia|varsovie
+Wrocław|breslau
+szczecin|stettin
+ceske budejovice|budweis
+karlovy vary|karlsbad
+bratislava|pressburg|pozsony
+cluj napoca|cluj|kolozsvar
+belgrade|beograd|belgrad
+sarande|saranda
+athens|athina|atenas
+santorini|fira|thira|thera
+sparta|sparti
+kharkiv|kharkov
+odesa|odessa
+lviv|lemberg|lwow
+zaporizhzhia|zaporozhye|zaporozhe
+gomel|homel
+st petersburg|leningrad|petrograd
+veliky novgorod|novgorod
+rostov on don|rostov
+kaliningrad|konigsberg|koenigsberg
+istanbul|estambul|byzantium
+geneva|ginebra
+moscow|moscu|moskva
+nice|niza
+lisbon|lisboa|lisbonne
+venice|venezia|venecia|venise
+florence|firenze|florencia
+prague|praha
+copenhagen|copenhague|kobenhavn
+tallinn|reval
+helsinki|helsingfors
+vilnius|wilno|vilna
+brno|brunn
+samara|kuybyshev
+rome|rom
+edinburgh|dun eideann
+portsmouth|pompey
+barcelona|barca
+birmingham|brum
+podgorica|titograd
+chemnitz|karl marx stadt
+luhansk|voroshilovgrad|lugansk
+kropyvnytskyi|kirovohrad|kirovograd
+mariupol|zhdanov
+dnipro|yekaterinoslav|ekaterinoslav
+sovetsk|tilsit
+plovdiv|philippopolis
+chernivtsi|czernowitz|chernovtsy
+cluj napoca|klausenburg
+budapest|buda|pest
+lyon|lugdunum
+vienna|vindobona
+zadar|zara
+# St for Saint, where only one of the two was taken
+saint malo|st malo
+saint quentin|st quentin
+saint denis|st denis
+saint raphael|st raphael
+saint jean de luz|st jean de luz
+saint remy de provence|st remy de provence|st remy
+saint paul de vence|st paul de vence
+saint germain en laye|st germain en laye
+saint ouen|st ouen
+saint maur des fosses|st maur des fosses|st maur
+saint gilles|st gilles
+sint niklaas|st niklaas
+sint truiden|st truiden
+sankt ingbert|st ingbert
+sankt wendel|st wendel
+
+[drop]
+# Spellings that are really another town (the town is made again under [add])
+valencia|valence|valence drome|valence sur rhone
+verona|beroun|beraun
+bergen|mons
+vienna|bienne
+frankfurt|francfort del oder|francfort del odra|frankfurt brandenburg|frankfurt on the oder|frankfurt a d oder
+Chodzież|colmar|kalmar|colmaria|koimar|calmaria|kalmar kommuna|kalmar stad|kolmar
+Constanţa|konstanz|constance
+Freiburg im Breisgau|fribourg|freiburg im ueechtland|freiburg im uechtland|swiebodzice|freiburg in schlesien
+Vienne|viena|viana
+Vénissieux|venise
+Berat|belgrad|beligrad
+Tolyatti|stavropol|stawropol
+Polotsk|podolsk
+Burgas|burgos|bourgos
+Kaliningrad|korolev
+Viborg|vyborg
+Ronda|rhondda|y rhondda
+Daugavpils|borisoglebsk|borisoglebska
+Targovishte|targoviste
+Waterloo|waterlooville|uoterluvil|voterluvil
+Krasnoarmeysk|pokrovsk
+Alba|bia a podlaska|biala podlaska
+Bari|barry
+Cheb|eger|egera|egeris|agria
+Verden|woerden
+Vladimir|volodymyr volynskyi|vladimir volynsk|lodomeria
+Dubna|dubno|doubno
+Leer|lier|lierre|lijr
+Altenburg|mosonmagyarovar|magyarovar
+Saint-Étienne|saint etienne du rouvray|sent etjen di ruvre|sent ehten dju ruvreh
+Durango|tavira
+Riom|rom
+Stara Zagora|zara
+Vitoria-Gasteiz|vittoria|vittoria sicily|vittoira
+Saint-Denis|saint denis reunion|saint denis de la reunion
+# Junk spellings: a Paris district and a church under Luxembourg
+luxembourg|paris 06 luxembourg|arrondissement du luxembourg|chiesa di saint sulpice
+# The second copy of an answer the data had twice (its spellings join the first under [add])
+Köln
+Gent
+Brugge
+Luzern
+Gasteiz / Vitoria
+Siracusa
+Thívai
+Irákleio
+Weilheim in Oberbayern
+Hansestadt Stade
+Universitäts- und Hansestadt Greifswald
+Viciebsk
+Mahilioŭ
+Shtip
+Petrodvorets
+Nizhniy Novgorod
+Chystyakove
+Kamyanets-Podilskyi
+St. Pölten
+Marseille 10
+# Districts of a city, not cities: the arrondissements of Paris and Marseille, the districts of Warsaw, two London
+# neighbourhoods (Edmonton is typed for the Canadian city)
+Paris 03 Temple
+Paris 04 Hôtel-de-Ville
+Paris 05 Panthéon
+Paris 08 Élysée
+Paris 09 Opéra
+Paris 10 Entrepôt
+Paris 11 Popincourt
+Paris 12 Reuilly
+Paris 13 Gobelins
+Paris 14 Observatoire
+Paris 15 Vaugirard
+Paris 16 Passy
+Paris 17 Batignolles-Monceau
+Paris 18 Buttes-Montmartre
+Paris 19 Buttes-Chaumont
+Paris 20 Ménilmontant
+Marseille 01
+Marseille 02
+Marseille 03
+Marseille 04
+Marseille 05
+Marseille 06
+Marseille 07
+Marseille 08
+Marseille 09
+Marseille 11
+Marseille 12
+Marseille 13
+Marseille 14
+Marseille 15
+Śródmieście
+Mokotów
+Wola
+Bielany
+Ursynów
+Bemowo
+Targówek
+Ochota
+Żoliborz
+Wawer
+Ursus
+Włochy
+Archway
+Edmonton
+# Not in Europe: France's overseas departments, and towns in the Pacific and the Caribbean
+Cayenne
+Fort-de-France
+Basse-Terre
+Mamoudzou
+Kourou
+Saint-Laurent-du-Maroni
+Pointe-à-Pitre
+Le Tampon
+Le Lamentin
+Nouméa
+Papeete
+Cockburn Town
+Road Town
+Mata Utu
+# Not in Europe: Russia east of the Urals (Siberia and the Far East). Vorkuta, Inta and Mirny stay: they are west
+# of the Urals. Pervouralsk, on the border itself, stays too.
+Vladivostok
+Novosibirsk
+Yekaterinburg
+Khabarovsk
+Krasnoyarsk
+Irkutsk
+Omsk
+Tomsk
+Ulan-Ude
+Barnaul
+Yuzhno-Sakhalinsk
+Chita
+Kemerovo
+Abakan
+Nizhny Tagil
+Kurgan
+Chelyabinsk
+Tyumen
+Komsomolsk-on-Amur
+Bratsk
+Angarsk
+Yakutsk
+Prokop’yevsk
+Kamensk-Ural’skiy
+Petropavlovsk-Kamchatsky
+Miass
+Nizhnevartovsk
+Ussuriysk
+Nakhodka
+Norilsk
+Kyzyl
+Tobolsk
+Tara
+Leninsk-Kuznetsky
+Kiselëvsk
+Artëm
+Kansk
+Khanty-Mansiysk
+Ust’-Ilimsk
+Serov
+Biysk
+Novoural’sk
+Magadan
+Usol’ye-Sibirskoye
+Kisilevsk
+Anzhero-Sudzhensk
+Shadrinsk
+Asbest
+Birobidzhan
+Minusinsk
+Chernogorsk
+Belogorsk
+Ishim
+Neryungri
+Lesosibirsk
+Polevskoy
+Seversk
+Nefteyugansk
+Gorno-Altaysk
+Berdsk
+Krasnoturinsk
+Iskitim
+Novoaltaysk
+Verkhnyaya Pyshma
+Talnakh
+Kogalym
+Cheremkhovo
+Achinsk
+Nazarovo
+Berëzovskiy
+Krasnokamensk
+Zarinsk
+Nyagan
+Tulun
+Snezhinsk
+Sayanogorsk
+Salekhard
+Verkhnyaya Salda
+Osinniki
+Megion
+Kuybyshev
+Ust’-Kut
+Raduzhny
+Shelekhov
+Beryozovsky
+Amursk
+Chebarkul’
+Nadym
+Rubtsovsk
+Spassk-Dal’niy
+Strezhevoy
+Myski
+Alapayevsk
+Sayansk
+Mariinsk
+Sharypovo
+Partizansk
+Lesozavodsk
+Irbit
+Kyshtym
+Pyt-Yakh
+Noyabrsk
+Yelizovo
+Bol'šoj Kamen'
+Korkino
+Langepas
+Uray
+Tavda
+Yuzhnoural’sk
+Muravlenko
+Nizhneudinsk
+Dalnegorsk
+Lyantor
+Tayshet
+Rezh
+Tynda
+Tayga
+Sukhoy Log
+Yalutorovsk
+Kopeysk
+Korsakov
+Slavgorod
+Severoural’sk
+Zima
+Verkhniy Ufaley
+Kholmsk
+Bogdanovich
+Barabinsk
+Yugorsk
+Topki
+Borzya
+Karpinsk
+Divnogorsk
+Yemanzhelinsk
+Sovetskaya Gavan’
+Karasuk
+Kartaly
+Dalnerechensk
+Poykovskiy
+Polysayevo
+Aleysk
+Kamyshlov
+Kolpashevo
+Kayyerkan
+Krasnoural’sk
+Nikolayevsk-on-Amure
+Asino
+Labytnangi
+Zeya
+Okha
+Kaltan
+Nev’yansk
+Severobaykal’sk
+Zavodoukovsk
+Ob’
+Vilyuchinsk
+Tatarsk
+Aldan
+Gusinoozyorsk
+Kalachinsk
+Raychikhinsk
+Lensk
+Bogotol
+Dudinka
+Fedorovskiy
+Tashtagol
+Kirovgrad
+Vikhorevka
+Sysert’
+Toguchin
+Luchegorsk
+Shimanovsk
+Yarovoye
+Gubkinskiy
+Sredneuralsk
+Cherepanovo
+Beloyarskiy
+Isil’kul’
+Vrangel’
+Kamensk-Uralsky
+
+[show]
+# A better name to show
+city of san marino|San Marino

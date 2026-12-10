@@ -1,0 +1,300 @@
+list: onhead
+# Curated answers for the list "onhead" (bank file l-onhead.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   668 | Name something you wear on your head
+# A subjective list with no data behind it: everything it accepts was written by hand, here or in prompts.js.
+# Then: node tools/curate.js check onhead
+
+[said]
+# Hats and caps first, then what teenagers wear every day (beanies, headphones, hoods), then the special hats.
+hat
+cap
+helmet
+--- 3
+beanie
+crown
+headband
+headphones
+hood
+wig
+glasses
+--- 10
+bandana
+scarf
+tiara
+cowboy hat
+bike helmet
+sun hat
+hijab
+earmuffs
+bow
+top hat
+hair tie
+goggles
+mask
+party hat
+snapback
+hair clip
+visor
+beret
+turban
+du rag
+--- 30
+# Said, but by few (70). Order does not matter from here on.
+bonnet
+scrunchie
+balaclava
+earrings
+earphones
+headset
+hearing aid
+vr headset
+hard hat
+chef hat
+graduation cap
+santa hat
+witch hat
+wizard hat
+pirate hat
+straw hat
+bowler hat
+flat cap
+newsboy cap
+trilby
+beanie cap
+toque
+swimming cap
+shower cap
+hair net
+bobby pin
+barrette
+kirby grip
+ponytail holder
+ribbon
+flower crown
+halo
+horns
+cat ears
+bunny ears
+mickey ears
+reindeer antlers
+feather
+headdress
+headgear
+veil
+kippah
+yarmulke
+skullcap
+hood up
+rain hat
+umbrella hat
+sweatband
+bandage
+towel
+curlers
+rollers
+hair extensions
+toupee
+hair gel
+hairspray
+makeup
+face paint
+lipstick
+sunscreen
+sun cream
+eye patch
+sleep mask
+blindfold
+police hat
+sailor hat
+captain's hat
+pilot hat
+viking helmet
+miner's helmet
+headlamp
+head torch
+scuba mask
+snorkel
+nose ring
+piercing
+earpiece
+mic
+microphone headset
+propeller hat
+animal hat
+paper hat
+nightcap
+jester hat
+wreath
+# The joke answers: they count (they were written in by hand), but they must not pay 90.
+pot
+saucepan
+bucket
+colander
+lampshade
+traffic cone
+box
+bag
+bird
+parrot
+cat
+butterfly
+shampoo
+
+[lure]
+# The "unusual hat" a player reaches for to sound rare, and lots of players reach for the same one.
+sombrero
+fez
+fedora
+tin foil hat
+
+[gem]
+# Real hats with a story, each one checkable: Sherlock's hat, a royal-wedding hat, a bishop's hat, an explorer's
+# hat, a pirate's hat, the guards' tall fur hat, a fisherman's rain hat, the Russian fur hat with ear flaps.
+deerstalker
+fascinator
+mitre
+pith helmet
+tricorn
+bearskin
+sou'wester
+ushanka
+
+[deep]
+# Hand-written answers of weight 3 that few would think of.
+snood
+mantilla
+monocle
+cochlear implant
+
+[add]
+# One more name for an answer the list has. A kind of an answer is a spelling of it (a trucker hat is a cap, a
+# football helmet a helmet, a burger king crown a crown); a different kind of hat is an answer of its own.
+cap|ball cap|baseball hat|fitted cap|fitted hat|dad hat|dad cap|trucker hat|trucker cap|golf cap|sports cap
+helmet|football helmet|motorcycle helmet|motorbike helmet|ski helmet|hockey helmet|batting helmet|lacrosse helmet|riding helmet|army helmet|military helmet|soldiers helmet|knights helmet|roman helmet|spartan helmet|space helmet|astronaut helmet|diving helmet
+bike helmet|bicycle helmet
+hard hat|construction helmet|construction hat|safety helmet|builders hat
+beanie|beany|toboggan|stocking cap|knit cap|knit hat|knitted hat|pom pom hat|ski hat|snow hat|watch cap
+toque|tuque
+crown|paper crown|cracker hat|burger king crown|birthday crown|kings crown|queens crown|royal crown|princess crown|beauty queen crown|coronet
+tiara|diadem|circlet
+headband|maid headband
+hair tie|hair elastic|elastic band|rubber band
+scrunchie|scrunchy
+hair clip|claw clip|butterfly clip|banana clip|snap clip|jaw clip|hair stick
+kirby grip|hair grip
+ribbon|hair ribbon
+rollers|flexi rods|velcro rollers
+towel|hair towel
+wig|lace front|lace front wig|wig cap
+toupee|hairpiece
+hair extensions|weave|clip in extensions|clip ins
+hair gel|gel|pomade|hair wax
+du rag|do rag|doo rag
+bonnet|satin bonnet|silk bonnet|hair bonnet|sleep bonnet|baby bonnet|easter bonnet|sun bonnet
+scarf|headwrap|head wrap|hair wrap|babushka|dupatta|silk scarf
+bandana|kerchief|handkerchief
+veil|bridal veil|wedding veil|bride veil|face veil
+turban|dastar|patka|pagri
+kippah|kipa|kippa|kippot
+yarmulke|yamaka|yarmulka|yamulka
+skullcap|zucchetto
+balaclava|ski mask|baclava
+mask|gas mask|welding mask|hockey mask|halloween mask|superhero mask|catchers mask|masquerade mask|costume mask
+sleep mask|eye mask|sleeping mask
+scuba mask|snorkel mask
+glasses|shades|spectacles|specs|reading glasses|3d glasses|eyeglasses|sunnies
+goggles|ski goggles|swim goggles|swimming goggles|night vision goggles|safety goggles|snow goggles
+headset|gaming headset|bluetooth headset
+vr headset|virtual reality headset|vr goggles|oculus|oculus quest|meta quest|apple vision pro|vision pro
+earpiece|bluetooth earpiece
+headlamp|miners lamp
+earmuffs|ear warmers|ear warmer
+earrings|ear cuff
+makeup|mascara|eyeliner|eyeshadow|lip gloss
+sunscreen|sunblock
+bandage|band aid|head bandage
+visor|golf visor|tennis visor
+sun hat|sun cap|fishing hat|fisherman hat|fishermans hat
+cowboy hat|cowgirl hat|ten gallon hat|stetson
+top hat|stovepipe hat|stovepipe|magician hat|magicians hat|mad hatter hat
+bowler hat|derby|derby hat
+newsboy cap|newsboy|baker boy hat|baker boy cap
+straw hat|panama
+fedora|indiana jones hat
+deerstalker|sherlock holmes hat|sherlock hat|detective hat
+party hat|birthday hat|cone hat
+propeller hat|propeller beanie|propeller cap|hat with a propeller|beanie with propeller
+chef hat|chefs toque|toque blanche|cooks hat
+santa hat|christmas hat|santa claus hat
+graduation cap|grad cap|graduation hat
+hood|hoody|parka hood|hooded sweatshirt|rain hood
+snood|neck gaiter|buff
+headdress|feather headdress
+wreath|olive wreath
+horns|unicorn horn
+swimming cap|bathing cap
+flower crown|flower headband
+trapper hat|fur hat
+# Moved here from the wrong answer (see [drop]), each as an answer of its own.
+Witch hat|witches hat|witchs hat
+Wizard hat|wizards hat
+Pirate hat|pirates hat
+Jester hat|jesters hat|jester cap
+Paper hat|newspaper hat
+Sailor hat|sailors hat|sailor cap|navy hat
+Captain's hat|captain hat|skipper hat
+Pilot hat|pilots hat|pilot cap
+Conical hat|rice hat|non la|rice paddy hat|bamboo hat
+Pillbox hat
+Nightcap|night cap|sleeping cap|sleep cap
+Bunny ears|rabbit ears
+Mickey ears|mouse ears|mickey mouse ears|minnie ears|minnie mouse ears|disney ears
+Shower cap
+Rain hat|rain cap
+Umbrella hat
+Hairspray|hair spray
+# Answers the list was missing. Each one is really worn on the head.
+# Left out on purpose: a mouthguard, a retainer, braces and contact lenses (in the mouth or the eye, not on the
+# head), hair dye and conditioner (not worn), a lei (worn round the neck).
+Headgear|head gear|headpiece|headwear|head covering
+Mitre|miter|bishops hat|bishop hat|pope hat|popes hat
+Wimple|nuns veil|nun veil|nuns habit
+Keffiyeh|kufiya|keffiya|kaffiyeh|shemagh|ghutra
+Kufi|taqiyah|prayer cap
+Niqab
+Burqa|burka
+Pith helmet|safari hat|sun helmet
+Pork pie hat|porkpie hat|porkpie
+Tricorn|tricorn hat|tricorne|three cornered hat
+Dunce cap|dunce hat
+Sorting Hat
+Cheesehead|cheese hat
+Wave cap
+Hair beads|beads
+Hair comb
+Head camera|gopro|helmet camera|helmet cam|head cam
+Nurse's cap|nurse hat|nurses cap|nurse cap
+bearskin|royal guard hat|queens guard hat|kings guard hat
+ushanka|russian hat|russian fur hat
+sou'wester|southwester
+
+[drop]
+# Spellings written under the wrong answer in prompts.js; each one is added back above, under the right answer.
+# (elf hat stays a santa hat; diving mask stays a scuba mask; crash helmet and cycle helmet stay bike helmets)
+# Not moved: bucket hat stays a spelling of sun hat. The game takes "hat" off a typed answer, so a Bucket hat of its
+# own would be read as the joke answer "bucket"; as a spelling of sun hat it is read right.
+trapper hat|conical hat|rice hat|pillbox hat|baker boy hat|trucker hat|trucker cap|dad cap|night cap|nightcap
+santa hat|witch hat|wizard hat|pirate hat|jester hat
+tin foil hat|paper hat|newspaper hat|paper crown|cracker hat|burger king crown
+police hat|sailor hat|captains hat|pilot hat
+scuba mask|diving helmet|space helmet|astronaut helmet|gas mask|welding mask
+viking helmet|knights helmet|roman helmet|army helmet
+bike helmet|football helmet
+cat ears|bunny ears|mouse ears|mickey ears
+swimming cap|shower cap
+hood up|rain hood|rain hat|umbrella hat
+eye patch|eye mask
+hair gel|hair spray|hairspray
+
+[show]

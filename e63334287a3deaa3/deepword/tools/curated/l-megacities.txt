@@ -1,0 +1,143 @@
+list: megacities
+# Curated answers for the list "megacities" (bank file l-megacities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   427 | Name a megacity with more than 10 million people
+# One answer per line, in any spelling the list accepts (node tools/curate.js show megacities prints them).
+# Then: node tools/curate.js check megacities
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The crowd: mostly Americans. "Biggest city in the world" means Tokyo to nearly everyone and New York is the home
+# answer. Then the giants taught in AP Human Geography (Shanghai, Delhi, Mexico City, Beijing, Mumbai, Sao Paulo,
+# Cairo), Los Angeles, Seoul (K-pop and K-dramas put it in front of every teenager) and London from the British
+# players. After that the famous capitals, then China and India for people who know where the people are.
+# A set of about fifty, so nearly all of it is ranked; the bottom of the order is under [gem] and [lure], and the
+# rest of the deep end is listed under [deep] in a comment.
+Tokyo
+New York
+Shanghai
+--- 3
+Beijing
+Mexico City
+Mumbai
+Delhi
+Los Angeles
+Seoul
+London
+--- 10
+Sao Paulo
+Cairo
+Moscow
+Istanbul
+Paris
+Manila
+Karachi
+Bangkok
+Rio de Janeiro
+Buenos Aires
+Osaka
+Kolkata
+Shenzhen
+Guangzhou
+Lima
+Bogota
+Tehran
+# Wuhan: "a city of eleven million" was in every news story of 2020.
+Wuhan
+Bangalore
+Kinshasa
+--- 30
+# Big cities people have heard of but seldom think of as giants.
+Ho Chi Minh City
+Chengdu
+Lahore
+Johannesburg
+Chennai
+Hyderabad
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "bet you didn't know how big it is" cities: the answers of everyone who wants to look well travelled.
+# Jakarta and Dhaka also topped the UN's new count of the world's biggest cities in late 2025, and Chongqing is
+# the "biggest city you've never heard of" of every geography video.
+Jakarta
+Lagos
+Dhaka
+Chongqing
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Four Chinese cities that China itself counts as megacities (more than ten million in their city districts):
+# the port next to Beijing, the Terracotta Army city, the West Lake city of the 2023 Asian Games, and the factory
+# city between Guangzhou and Shenzhen.
+Tianjin
+Xi'an
+Hangzhou
+Dongguan
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# No line needed. Deep without one: Nagoya, Luanda and Nanjing (weight 2; each is near the ten-million line, so
+# none of them is a gem), and the adds Rhine-Ruhr and Pearl River Delta. With the gems that is nine deep answers,
+# under a fifth of the set.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# --- answers the list left out. Dongguan: 10.5 million at the 2020 census and on China's own list of megacities.
+# Rhine-Ruhr: the Cologne-Dusseldorf-Dortmund-Essen region, about 10 million, on most lists of megacities.
+# Pearl River Delta: the World Bank's count (2015) made the joined-up Guangzhou-Shenzhen-Dongguan region the
+# biggest urban area on Earth.
+Dongguan
+Rhine-Ruhr|Rhein-Ruhr|Rhine-Ruhr region|Rhine-Ruhr metropolitan region
+Pearl River Delta
+# Left out on purpose (under ten million by the usual counts): Chicago, Hong Kong, Singapore, Toronto, Dubai,
+# Washington, Taipei, Kuala Lumpur, Riyadh, Baghdad, Ahmedabad, Hanoi, Dar es Salaam; and Yokohama, Kobe, Incheon,
+# Foshan and Quezon City, which are parts of a megacity but not one on their own; and the Ruhr alone (5 million).
+# --- other names people use: short forms, the wider metro name, older spellings, Spanish names, slips a
+# spell-checker would not guess
+New York|NY|Big Apple|Nueva York|Greater New York
+Tokyo|Tokio|Greater Tokyo|Tokyo-Yokohama
+Mexico City|Ciudad de Mexico|Mexico DF|DF|Distrito Federal|Greater Mexico City
+Delhi|Dheli|Nueva Delhi|Delhi NCR
+Mumbai|Greater Mumbai
+Sao Paulo|San Pablo|Sampa|Greater Sao Paulo
+London|Greater London|Londres
+Los Angeles|Greater Los Angeles
+Beijing|Pekin
+Shanghai|Shangai
+Seoul|Seul|Seoul-Incheon|Greater Seoul|Seoul Capital Area
+Cairo|El Cairo|Greater Cairo
+Moscow|Moskva|Moscu
+Istanbul|Constantinople|Estambul
+Paris|Greater Paris
+Manila|Metro Manila|Greater Manila
+Bangkok|Krung Thep|Greater Bangkok
+Buenos Aires|Bs As|Greater Buenos Aires|Gran Buenos Aires
+Osaka|Keihanshin|Osaka-Kobe|Osaka-Kobe-Kyoto|Osaka-Kyoto-Kobe
+Guangzhou|Guangzhou-Foshan
+Jakarta|Djakarta|Yakarta|Jabodetabek|Greater Jakarta
+Dhaka|Dacca|Dakha|Daka|Greater Dhaka
+Tehran|Teheran
+Bogota|Santa Fe de Bogota
+Chennai|Greater Chennai
+Hyderabad|Greater Hyderabad
+Ho Chi Minh City|Ho Chi Minh|HCMC|HCM City|Sai Gon
+Johannesburg|Joburg|Jozi|Johannesburg-Pretoria
+Chongqing|Chungking
+Nanjing|Nanking
+Tianjin|Tientsin|Tianjing
+Hangzhou|Hangchow
+Xi'an|Sian
+Nagoya|Chukyo|Greater Nagoya
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing: every answer here was written by hand.
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Sao Paulo|São Paulo
+Bogota|Bogotá

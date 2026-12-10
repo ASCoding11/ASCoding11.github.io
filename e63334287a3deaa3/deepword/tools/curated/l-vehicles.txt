@@ -1,0 +1,621 @@
+list: vehicles
+# Curated answers for the list "vehicles" (bank file l-vehicles.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   310 | Name a vehicle
+#   329 | Name a vehicle that starts with S   (filter ^s)
+#   683 | Name a vehicle with two or more words in its name   (filter [a-z] [a-z])
+# One answer per line, in any spelling the list accepts (node tools/curate.js show vehicles prints them).
+# Then: node tools/curate.js check vehicles
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# Road vehicles come first to mind (car, truck, bus), then the bike, plane, train and boat. From place 31 on the
+# order does not matter (all 70): everything an ordinary player knows and might say is here.
+car
+truck
+bus
+--- 3
+motorcycle
+bicycle
+airplane
+train
+van
+boat
+helicopter
+--- 10
+suv
+jeep
+tractor
+ship
+scooter
+taxi
+pickup truck
+ambulance
+fire truck
+minivan
+tank
+skateboard
+sedan
+rocket
+semi
+police car
+jet
+golf cart
+go kart
+moped
+--- 30
+school bus
+spaceship
+race car
+rv
+limousine
+sports car
+subway
+sailboat
+canoe
+yacht
+kayak
+cruise ship
+dump truck
+garbage truck
+ferry
+bulldozer
+forklift
+snowmobile
+jet ski
+atv
+dirt bike
+monster truck
+tricycle
+sled
+tram
+convertible
+wagon
+carriage
+cable car
+tow truck
+cement mixer
+crane
+excavator
+ice cream truck
+fighter jet
+private jet
+speedboat
+raft
+rowboat
+tugboat
+barge
+cargo ship
+aircraft carrier
+battleship
+pirate ship
+hoverboard
+drone
+stroller
+wheelchair
+electric car
+bullet train
+steam train
+monorail
+double decker bus
+glider
+coupe
+hatchback
+muscle car
+hot rod
+motorboat
+fishing boat
+lifeboat
+houseboat
+steamboat
+paddle boat
+catamaran
+zeppelin
+chariot
+stagecoach
+covered wagon
+cart
+tuk tuk
+mountain bike
+e-bike
+electric scooter
+skates
+food truck
+hearse
+humvee
+minibus
+coach
+trailer
+caravan
+locomotive
+freight train
+airliner
+bomber
+seaplane
+biplane
+warship
+viking ship
+destroyer
+frigate
+steamroller
+combine harvester
+backhoe
+snowplow
+street sweeper
+delivery truck
+mail truck
+moving truck
+armored car
+armored truck
+police van
+dune buggy
+bumper car
+bmx
+wheelbarrow
+shopping cart
+toboggan
+bobsled
+horse and buggy
+tandem bicycle
+lunar rover
+mars rover
+ocean liner
+container ship
+tanker
+cruiser
+corvette
+gondola
+chairlift
+hybrid vehicle
+self driving car
+flying car
+antique car
+lowrider
+microcar
+compact car
+luxury car
+motor vehicle
+military vehicle
+emergency vehicle
+construction vehicle
+aircraft
+roadster
+stock car
+formula one car
+dragster
+supercar
+mine cart
+caboose
+boxcar
+steamship
+sailing ship
+passenger train
+front loader
+riding mower
+mobility scooter
+road bike
+sport bike
+luge
+crop duster
+hang glider
+paraglider
+warplane
+cargo plane
+propeller plane
+attack helicopter
+pontoon
+dinghy
+off road vehicle
+flatbed truck
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+submarine
+hovercraft
+hot air balloon
+zamboni
+unicycle
+segway
+blimp
+rickshaw
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+funicular
+hydrofoil
+penny farthing
+galleon
+trireme
+snowcat
+maglev
+ironclad
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# ---- other names for answers the list already has (regional, slang, short forms, brands that became the name)
+car|automobile|auto|motorcar|motor car
+truck|lorry
+semi|semi truck|semi trailer|semi trailer truck|tractor trailer|tractor trailer truck|big rig|eighteen wheeler|articulated lorry|artic
+bus|busses|omnibus|city bus|party bus|shuttle bus
+bicycle|bycicle|push bike|pushbike|cycle|pedal bike|push cycle
+sedan|saloon|saloon car
+taxi|black cab|yellow cab|hackney carriage|hackney cab
+limousine|stretch limo|stretch limousine
+suv|four by four|crossover|crossover suv|cuv
+pickup truck|ute
+convertible|soft top|drop top|ragtop|rag top
+electric car|ev|electric vehicle
+police car|panda car
+race car|racing car
+go kart|go cart|kart
+dune buggy|beach buggy
+golf cart|golf buggy
+atv|quad|four wheeler|4 wheeler
+lunar rover|moon buggy|moon rover
+antique car|classic car|vintage car|veteran car
+self driving car|driverless car|robotaxi|robot car|autonomous vehicle
+safety car|pace car
+microcar|smart car|bubble car
+hybrid vehicle|hybrid|hybrid car
+hydrogen vehicle|hydrogen car|fuel cell car
+dump truck|tipper truck|tipper lorry|tipper|dumper truck|dumper
+garbage truck|trash truck|bin lorry|dustcart|dust cart|refuse truck|refuse lorry|rubbish truck|bin truck|sanitation truck
+tow truck|wrecker|breakdown truck|recovery truck|recovery vehicle
+cement mixer|concrete mixer|cement truck|concrete truck|mixer truck
+tanker|tanker truck|fuel tanker|petrol tanker|tank truck|oil tanker|supertanker
+van|panel van
+rv|camper van|campervan|recreational vehicle|motor home|winnebago
+snowplow|snow plow|snowplough|snow plough
+fire truck|ladder truck|hook and ladder
+excavator|digger
+bulldozer|dozer
+forklift|forklift truck|fork truck|lift truck
+crane|mobile crane|crane truck
+zamboni|ice resurfacer
+double decker bus|double decker
+trolleybus|trolley bus|trackless trolley
+jeep|army jeep|military jeep
+tank|panzer|battle tank|army tank
+military vehicle|army truck|military truck|army vehicle
+# ---- road vehicles the list was missing
+Supercar|hypercar|super car|hyper car
+Formula One car|formula 1 car|f1 car|formula car|open wheel car|open wheeler
+IndyCar|indy car
+Stock car|nascar|nascar car
+Dragster|drag racer|drag car|funny car|top fuel dragster
+Rally car
+UTV|side by side|utility task vehicle
+Mars rover|rover|space rover|planetary rover
+Hearse
+Police van|paddy wagon|police wagon|patrol wagon
+Armored car|armoured car
+Armored truck|armoured truck|security van|cash van
+Armored personnel carrier|armoured personnel carrier|apc|troop carrier
+Humvee|hummer|hmmwv
+Half-track|halftrack|half track
+Amphibious vehicle|amphibious car|amphibious truck|duck boat
+Jeepney
+Ice cream truck|ice cream van
+Food truck|taco truck|food van|lunch truck
+Mail truck|postal truck|mail van|post van|postal van
+Delivery truck|delivery van|box truck|box van|courier van
+Moving truck|moving van|removal van|removals van|u haul|uhaul
+Milk float|milk truck|milk van
+Flatbed truck|flatbed|flatbed lorry
+Logging truck|log truck
+Car carrier|car transporter|car hauler|auto transporter
+Street sweeper|road sweeper|street cleaner|sweeper truck
+Cherry picker|bucket truck|boom lift
+Gritter|salt truck|gritting lorry|salt spreader
+Caravan|travel trailer|camper trailer|touring caravan
+Trailer|utility trailer|horse trailer|horsebox|horse box|horse float
+# ---- construction and farm machines
+Backhoe|backhoe loader|jcb
+Skid steer|skid steer loader|bobcat
+Front loader|front end loader|wheel loader|loader|payloader|bucket loader
+Steamroller|steam roller|road roller|roadroller
+Grader|motor grader|road grader
+Combine harvester|combine|harvester
+Riding mower|ride on mower|riding lawn mower|riding lawnmower|lawn tractor|ride on lawnmower
+Snowcat|snow cat|sno cat|snow groomer|piste basher
+Airport tug|baggage tug|baggage tractor|pushback tug|tow tractor
+# ---- buses
+Minibus|mini bus|minicoach
+Coach|motorcoach|coach bus|tour bus|charter bus|greyhound bus
+Articulated bus|bendy bus|accordion bus
+Jitney
+# ---- bikes, boards and other small vehicles
+Mountain bike|mountain bicycle
+Road bike|racing bike|road bicycle|racing bicycle|ten speed|10 speed
+BMX|bmx bike|bmx bicycle
+E-bike|ebike|e bike|electric bike|electric bicycle|pedelec
+tandem bicycle|tandem|tandem bike
+penny farthing|high wheeler|high wheel bicycle
+Velocipede|boneshaker
+Recumbent bicycle|recumbent|recumbent bike|recumbent trike
+tricycle|trike
+Balance bike
+Sport bike|sportbike|superbike|sports bike
+dirt bike|motocross bike|trail bike|pit bike|enduro bike
+Minibike|mini bike|pocket bike
+scooter|kick scooter|razor scooter|push scooter|motor scooter|vespa
+electric scooter|e scooter|escooter
+Mobility scooter
+wheelchair|electric wheelchair|power chair|powered wheelchair|power wheelchair
+skateboard|longboard|penny board|electric skateboard
+skates|rollerblades|roller blades|inline skates
+sled|sledge
+Toboggan
+Bobsled|bobsleigh|bob sled|bob sleigh
+Luge
+snowmobile|ski doo|skidoo|snow machine|snowmachine
+stroller|pram|pushchair|baby carriage|baby buggy|perambulator
+wagon|little red wagon
+Cart|handcart|hand cart|pushcart|push cart|horse and cart|horse cart|ox cart|oxcart|bullock cart|donkey cart|pony cart
+Shopping cart|shopping trolley|grocery cart
+wheelbarrow|barrow
+Sedan chair|palanquin
+rickshaw|pedicab|cycle rickshaw|trishaw|bike taxi
+tuk tuk|auto rickshaw|autorickshaw|motor rickshaw
+# ---- pulled by horses
+carriage|horse and carriage|horse drawn carriage|horse carriage
+horse and buggy|buggy|horse buggy|amish buggy
+Stagecoach|stage coach
+Covered wagon|conestoga wagon|conestoga|prairie schooner
+Chariot|war chariot
+Sulky
+Hansom cab|hansom
+Landau
+Buckboard
+Surrey
+Barouche
+Brougham
+Chuckwagon|chuck wagon
+# ---- on rails
+subway|underground|tube|underground train|subway train|metro train
+tram|tramcar|trolley car|light rail
+bullet train|high speed train|high speed rail|shinkansen|tgv
+maglev|maglev train
+steam train|steam engine
+Locomotive|train engine|loco|diesel locomotive|electric locomotive
+freight train|cargo train
+passenger train|commuter train|express train|intercity train|sleeper train|night train
+passenger car|railroad car|train car|railcar|rail car|railway carriage|train carriage
+Caboose|brake van
+Boxcar|box car|freight car
+Handcar|hand car|pump car|pump trolley
+Mine cart|minecart|mine car|mining cart
+Funicular|funicular railway|cliff railway|incline railway|inclined railway
+cable car|aerial tramway|aerial lift
+chairlift|chair lift|ski lift
+gondola|gondola lift
+# ---- on water
+sailboat|sailing boat
+rowboat|rowing boat
+dinghy|rubber dinghy|inflatable boat|inflatable dinghy|rubber boat
+raft|life raft|rubber raft|inflatable raft|log raft
+Lifeboat|life boat|rescue boat
+Motorboat|motor boat|powerboat|power boat|jet boat|runabout|cabin cruiser
+jet ski|personal watercraft|waverunner|wave runner|sea doo|seadoo
+ferry|car ferry
+ocean liner|liner
+Container ship|containership|box ship
+tugboat|tug
+canal boat|narrowboat|narrow boat
+viking ship|longship|longboat|viking longship
+Punt
+paddle boat|pedal boat|pedalo|swan boat
+steamboat|paddle steamer|paddlewheeler|sternwheeler|riverboat|showboat
+Trimaran
+Hydrofoil
+Airboat|swamp boat|fan boat|fanboat
+Fishing boat|fishing vessel|trawler|fishing trawler|shrimp boat|lobster boat|crab boat|bass boat
+Sampan
+Junk|junk boat|junk ship|chinese junk
+Dhow
+Felucca
+Sloop
+Schooner
+Clipper|clipper ship|tea clipper
+Frigate
+Man-of-war|man o war|man of war|manowar
+Brig
+Brigantine
+Caravel
+Carrack
+Trireme
+sailing ship|tall ship
+Destroyer
+Cruiser|battlecruiser|battle cruiser
+battleship|dreadnought
+aircraft carrier|supercarrier
+submarine|u boat|uboat|nuclear submarine|nuclear sub
+Gunboat
+Torpedo boat|pt boat|motor torpedo boat
+Landing craft|landing ship|landing boat|higgins boat
+Minesweeper|mine sweeper|minehunter
+Patrol boat|patrol vessel
+Cutter|coast guard cutter|coast guard boat|revenue cutter
+Icebreaker|ice breaker
+Research vessel|research ship
+Dredger|dredge
+Fireboat|fire boat
+Water taxi|water bus|vaporetto|water cab
+Outrigger canoe|outrigger
+Dugout canoe|dugout|log canoe
+Coracle
+pontoon|pontoon boat
+Skiff
+Rowing shell|racing shell|scull
+Dragon boat
+Bumper boat
+Submersible|deep sea submersible|mini sub|minisub
+Bathyscaphe|bathyscaph
+Bathysphere
+Ironclad|ironclad warship
+# ---- in the air and in space
+jet|jet plane|jet airplane|jet aircraft
+Airliner|jetliner|jumbo jet|passenger jet|passenger plane|commercial airliner|commercial jet|commercial plane|airline plane|wide body jet
+fighter jet|fighter plane|fighter aircraft|fighter
+Warplane|military plane|military aircraft|war plane|combat aircraft
+Bomber|bomber plane|stealth bomber|bomber jet
+Spy plane|reconnaissance plane|recon plane
+private jet|business jet|learjet|corporate jet|bizjet|lear jet
+Cargo plane|freight plane|transport plane|cargo jet|cargo aircraft
+Propeller plane|prop plane|propeller aircraft|turboprop|prop airplane
+Triplane
+Monoplane
+seaplane|floatplane|float plane|flying boat|amphibious plane|amphibious aircraft|sea plane
+glider|sailplane
+Hang glider
+Paraglider|paramotor
+Ultralight|microlight|ultralight aircraft|microlight aircraft
+Crop duster|crop dusting plane|crop sprayer|agricultural aircraft
+helicopter|chopper|copter|heli|helo|whirlybird
+Attack helicopter|helicopter gunship|gunship
+Autogyro|gyrocopter|gyroplane|autogiro
+Tiltrotor|tilt rotor
+drone|quadcopter|uav|unmanned aerial vehicle|quad copter
+blimp|dirigible
+hot air balloon|balloon
+rocket|rocket ship|rocketship
+spaceship|spacecraft|space craft|shuttle
+Space capsule
+Lunar module|lunar lander|moon lander|lunar excursion module
+Air ambulance|medevac helicopter|air medical helicopter|medevac
+Water bomber|firefighting plane|firefighting aircraft|air tanker
+# ---- military
+Tank destroyer
+Self-propelled gun|self propelled artillery|self propelled howitzer
+MRAP|mine resistant vehicle
+# ---- found going through the alphabet
+City car
+subcompact car|subcompact
+Livestock truck|cattle truck|cattle lorry
+sled|dogsled
+Bulk carrier|bulker
+hovercraft|air cushion vehicle
+heavy equipment|earthmover|earth mover
+tractor|farm tractor
+car|jalopy
+motorcycle|harley|harley davidson
+rocket|space rocket
+Ketch
+Yawl
+Barque
+yacht|motor yacht|sailing yacht
+Off-road vehicle|off roader|off road vehicle
+Road train
+Solar car|solar powered car
+Land yacht|sand yacht|land sailer
+Ekranoplan|ground effect vehicle
+Sidecar|motorcycle sidecar
+Lightship|light vessel
+Pirogue
+Umiak
+Spaceplane|space plane|rocket plane
+Traction engine
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Car makes and models, single aircraft and ship classes: "a vehicle" here is a kind of vehicle, not a model
+# (the car models have their own list, ab_carmodels).
+Ford Explorer
+Mini Hatch
+Ford Mustang Mach-E
+North American X-15
+Peugeot 404
+Citroen C6
+Volkswagen Schwimmwagen
+Toyota Previa
+Opel Rekord
+Jaguar XE
+Buick LaCrosse
+Mercedes-Benz W120/W121
+Spirit of St. Louis
+Kia Stinger
+Volkswagen ID. Buzz
+Kia Stonic
+Rolls-Royce Phantom VIII
+Alfa Romeo Tonale
+BMW 3 Series
+Volvo V40
+Toyota Carina
+Ferrari Portofino
+Rimac Nevera
+Renault 4 E-Tech
+Toyota Verso
+Toyota Cressida
+Hyundai Nexo
+Polestar 2
+Bentley 3 Litre
+Yangwang U9
+Tupolev ANT-25
+Volkswagen Atlas
+Cadillac XT6
+VAZ-2104
+Toyota Ractis
+Pontiac Vibe
+Toyota AA
+Toyota Sports 800
+Mikoyan-Gurevich MiG-8
+Toyota Probox
+Ford Contour
+Ford Explorer EV
+Aston Martin Vulcan
+Toyota Soarer
+Ford Maverick
+Toyota LiteAce
+MG 4 EV
+SNCASE SE.161 Languedoc
+Lockheed XFV
+Chrysler Imperial
+KGM Tivoli
+Renault Express
+Sa'ar 4-class fast attack craft
+GAZ-M1
+Toyota Raum
+Lotus Emeya
+Mercedes-Benz EQE SUV
+Ferrari Amalfi
+Buick Verano
+Buick Envision
+Ferrari FXX-K
+Kia Pegas
+BYD Atto 3
+# Not vehicles: market size classes, a car part, an engine layout, a kitchen, a hoax, a stripped wreck, a car's
+# condition (any car can be "used").
+A-segment
+B-segment
+C-segment
+D-segment
+E-segment
+F-segment
+Mid-engine design
+Rain sensor
+Field kitchen
+Water-fuelled car
+Hulk
+Used car
+# Wrong spellings: "oupe" is a broken coupe; spider (the animal), smart car (the tiny Smart city car, now under
+# microcar), trooper (a police officer), teleporter, a rude nickname; a boom lift is a cherry picker, not a telehandler.
+coupe|oupe
+roadster|spider
+self driving car|smart car|smart automobile
+troopship|trooper
+telescopic handler|teleporter|teleport|boom lift
+littoral combat ship|little crappy ship
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+heavy equipment|Construction vehicle
+telescopic handler|Telehandler
+phaeton body|Phaeton
+gravity racer|Soapbox car
+bumper cars|Bumper car
