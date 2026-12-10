@@ -117,9 +117,6 @@ opossum
 cottontail
 yellowjacket
 octopus
-squirrel
-turtle
-spider
 
 [lure]
 # The "clever" picks lots of people reach for.
