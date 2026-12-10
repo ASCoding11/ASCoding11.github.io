@@ -2638,6 +2638,7 @@ function endMatch(){
   const win=R.sb>R.so?0:1,mine=me?me.team:0;
   if((mode==='online'||mode==='practice')&&me&&win===mine&&window.BackRoomStats)BackRoomStats.add('wins',1);
   // ranked rating (../elo.js): online matches only; opp is everyone on the other team
+  if(mode==='online')ffClear();   // finished normally: no forfeit owed (see "leaving a match early")
   if(mode==='online'&&me&&window.BackRoomElo){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
   $('endTitle').textContent=mode==='online'||mode==='practice'?(win===mine?'Victory!':'Defeat'):T('{t} wins',{t:TN(win)});
   $('endTitle').style.color=TEAM[win].lite;
@@ -3355,7 +3356,9 @@ const remoteSeen=new Map(); // uid -> {j,seen}
 const Net={
   ready:false,uid:null,db:null,roomTc:-1,offset:0,room:null,refs:null,isPublic:false,j:0,joinT:0,seen:new Set(),pubT:0,hostT:0,host:null,overT:0,
   now(){return Date.now()+this.offset},
-  async init(){
+  initP:null,
+  init(){if(this.ready)return Promise.resolve();return this.initP||(this.initP=this.init0().finally(()=>{this.initP=null}))},
+  async init0(){
     if(this.ready)return;
     if(!window.firebase||!firebase.database){
       try{await loadScript(FIREBASE_SDK+'firebase-app-compat.js');await loadScript(FIREBASE_SDK+'firebase-auth-compat.js');await loadScript(FIREBASE_SDK+'firebase-database-compat.js')}
@@ -3430,6 +3433,7 @@ const Net={
   },
   tick(now){
     if(!online||!this.refs)return;
+    ffKeep(false);
     const t=performance.now();
     if(t-this.pubT>=(state==='playing'?55:300)){
       this.pubT=t;
@@ -3569,9 +3573,67 @@ function remoteDemo(c,dm){
   c.dmFlag=dm;
 }
 function onRemoteLeft(uid){
+  const seen=remoteSeen.get(uid);
   remoteSeen.delete(uid);
-  const c=carById(uid);if(c){if(state==='playing')addFeed(T('{n} left',{n:c.name}));removeCar(c)}
+  const c=carById(uid);if(c)ffTheyLeft(c,seen);
+  if(c){if(state==='playing')addFeed(T('{n} left',{n:c.name}));removeCar(c)}
   if(owner===uid)owner=Net.hostUid();
+}
+// ---------- leaving a match early (ranked, ../elo.js) ----------
+// Leaving an online match that is under way while your team is losing or tied counts as a loss, and each player on the
+// other team gets a win against you, the same as if the match had ended there. Only once you've been in the room
+// FF_IN, and not before the first kickoff or after the final whistle.
+// Your side: while you're at stake, ffKeep keeps 'boostball-forfeit' ({ id, uid, opp, at }) up to date, about once a
+// second; it is cleared when your team goes ahead, when the match ends (endMatch) or once it's reported. Leave / Menu
+// reports it at once (toMenu); closing the tab or reloading leaves it in place and ffSettle reports it the next time
+// Boostball opens (within 7 days). It uses the match's own id, so a match can't be rated twice.
+// Their side: when an opponent's node goes (onRemoteLeft) while their team is losing or tied, the win against them is
+// reported once they haven't come back for FF_BACK (a Wi-Fi blip that reconnects doesn't count).
+const FF_IN=30000,FF_BACK=20000,FF_KEY='boostball-forfeit';
+function matchLive(now){return mode==='online'&&online&&!!R&&!!me&&state==='playing'&&!endShown&&!((R.g|0)===0&&now<R.ko)&&phaseOf(now)!=='over'}
+function behindOrTied(t){return (t===0?R.sb:R.so)<=(t===0?R.so:R.sb)}
+function ffClear(){try{localStorage.removeItem(FF_KEY)}catch(e){}}
+let ffT=0;
+function ffKeep(force){
+  const t=performance.now();if(!force&&t-ffT<1000)return;ffT=t;
+  try{
+    const now=nowMs();
+    if(!matchLive(now)||Net.now()-Net.j<FF_IN||!behindOrTied(me.team)){if(mode==='online')ffClear();return}
+    const opp=cars.filter(c=>c!==me&&c.team!==me.team&&c.active!==false).map(c=>c.isBot?{bot:1,s:0}:{u:c.id,s:0});
+    if(!opp.some(o=>o.u)){ffClear();return}   // bots only: not rated anyway
+    localStorage.setItem(FF_KEY,JSON.stringify({id:Net.room+':'+R.id,uid:Net.uid,opp,at:Date.now()}));
+  }catch(e){}
+}
+function ffSettle(){
+  let f=null;try{f=JSON.parse(localStorage.getItem(FF_KEY)||'null')}catch(e){}
+  if(!f)return;
+  if(typeof f.id!=='string'||!Array.isArray(f.opp)||Date.now()-(+f.at||0)>7*864e5){ffClear();return}
+  if(!window.BackRoomElo)return;   // elo.js not here yet: try again next time
+  Net.init().then(()=>{
+    ffClear();
+    if(f.uid&&f.uid!==Net.uid)return;   // someone else is signed in on this computer now
+    BackRoomElo.report({id:f.id,won:false,opp:f.opp});
+  }).catch(()=>{});
+}
+window.addEventListener('pagehide',()=>ffKeep(true));
+window.addEventListener('load',()=>setTimeout(ffSettle,1500));
+const ffGone=new Map(); // uid -> { key, at }: opponents who left while losing or tied, waiting FF_BACK
+function ffTheyLeft(c,seen){
+  const now=nowMs();
+  if(c.isBot||!me||c.team===me.team||!seen||!matchLive(now)||Net.now()-seen.j<FF_IN||!behindOrTied(c.team))return;
+  ffGone.set(c.id,{key:Net.room+':'+R.id,at:Date.now()});
+  setTimeout(ffFlush,FF_BACK+100);
+}
+function ffFlush(){
+  const by=new Map();
+  for(const [uid,g] of ffGone){
+    if(Date.now()-g.at<FF_BACK)continue;
+    ffGone.delete(uid);
+    if(remoteSeen.has(uid))continue;   // came back
+    if(!by.has(g.key))by.set(g.key,[]);by.get(g.key).push(uid);
+  }
+  if(!window.BackRoomElo)return;
+  for(const [key,us] of by)BackRoomElo.report({id:key+':left:'+us.map(u=>u.slice(0,6)).join('.'),won:true,opp:us.map(u=>({u,s:1}))});
 }
 function handleEvent(ev){
   if(!R||ev.m!==R.id)return;
@@ -3587,7 +3649,7 @@ function handleEvent(ev){
 // Host: runs the bots, takes over the ball if its owner left, and starts the next public match.
 let wasHost=false;
 function hostDuties(now){
-  for(const [uid,v] of remoteSeen)if(performance.now()-v.seen>9000){remoteSeen.delete(uid);const c=carById(uid);if(c)removeCar(c);if(owner===uid)owner=Net.hostUid()}
+  for(const [uid,v] of remoteSeen)if(performance.now()-v.seen>9000){remoteSeen.delete(uid);const c=carById(uid);if(c){ffTheyLeft(c,v);removeCar(c)}if(owner===uid)owner=Net.hostUid()}
   const host=Net.isHost();
   if(owner!==Net.uid&&owner!=='local'&&!remoteSeen.has(owner))owner=Net.hostUid();
   if(host!==wasHost){
@@ -3726,6 +3788,7 @@ async function quickMatch(){
   finally{busy(false)}
 }
 function toMenu(){
+  ffKeep(true);ffSettle();   // leaving a match you're losing or tied: the loss is rated now
   if(window.BackRoomReplay)BackRoomReplay.stop();
   setupAttract();showAd('adMenu');
   try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}

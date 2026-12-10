@@ -93,7 +93,9 @@
  * ---- Partner banner (the ADS list) ----
  * To change it, edit ADS (below SPOTLIGHT): one entry per banner, each with name, line, button, href, img, alt, art
  * and four colours, and optionally `strong`, a part of the name drawn in bold (Flux **Pre**formance, like its logo);
- * `on: false` hides that banner. Up to two: side by side when there's room for both, stacked otherwise.
+ * `on: false` hides that banner. By default the banner takes the page's colours (the card colour, the text colour and
+ * the Back Room's maroon for the button, blue in the holiday look), so it matches Dark, Light and the seasonal looks; the
+ * four colours are then only fallbacks. `theme: false` on an entry keeps its own four colours instead. Up to two: side by side when there's room for both, stacked otherwise.
  * Each is a partner's banner under the strip, full width: its photo on one side and the name, the line and the button
  * on the other (photo on top on a phone). It carries no "Sponsored" or "Ad" tag (the owners' call: it's a partnership);
  * it opens in a new tab with rel="noopener sponsored". Nothing is loaded from the partner's site or anywhere else until
@@ -111,6 +113,30 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.51.1', title: 'The Back Room: games closer to the top', kind: 'fix',
+     cover: 'Games up top', tags: ['Back Room'], items: [
+      'On a computer, Hot right now, Playing now, Party and Online sit in a column beside the games, so the game tabs start right under What\'s new.',
+      'Fixed the Back Room sometimes showing half of its new look (big coloured buttons and the old fonts) until the page was refreshed.']},
+    {date: '2026-12-10', version: '2.51', title: 'The Back Room: a new look, with game tabs', kind: 'feature',
+     cover: 'A whole new look', tags: ['Back Room'], items: [
+      'The Back Room now looks like the home page: black and white, with maroon and orange, and blue and white for the holidays.',
+      'Game types are tabs now: pick Cars, Shooters, Parkour, Party, Puzzles or Arcade instead of scrolling through every game. A search still looks through all of them.',
+      'Every game card has a new cover, with the game\'s name across its picture.',
+      'The Online panel is one slim row until you open it. Show everyone lists everybody here, and it stays the way you left it.',
+      'The holiday look has a deeper blue and more snow.',
+      'The partner banner matches the page in dark, light and the holiday look.']},
+    {date: '2026-12-10', version: '2.50', title: 'Deepword: a pixel-art dive, best answers at the end', kind: 'feature',
+     cover: 'All new pixel look', tags: ['Deepword'], items: [
+      'Deepword is pixel art now: the screens, the letters, the ocean and the Blowfish Brawl fish.',
+      'The ocean is deeper and more alive, with light shafts, far-off schools of fish, marine snow, glowing plankton and the dark closing in as you sink.',
+      'While you play, the card only says how your own answer did. How many answers count, and the best answers, wait for the end.',
+      'On the results screen, tap a prompt to open its best answers: the Seafloor find, the Abyss answers, the most said, and every answer.',
+      'The zone name now shows in open water instead of behind the card.']},
+    {date: '2026-12-10', version: '2.49', title: 'Boostball: leaving a ranked match early now costs Elo', kind: 'feature',
+     cover: 'No more rage quits', tags: ['Boostball'], items: [
+      'Leave an online match while your team is losing or tied and it counts as a loss in Elo.',
+      'The other team gets the win they would have had, even if you close the tab.',
+      'Leaving while your team is ahead changes nothing, and a short Wi-Fi drop that reconnects doesn\'t count.']},
     {date: '2026-12-09', version: '2.48', title: 'New game: Sandspike', kind: 'game',
      games: ['Sandspike'], img: 'm/thumbs/sandspike.jpg', tags: ['Sandspike', 'Volleyball', '2 players'], items: [
       'Sandspike is one-on-one beach volleyball: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
@@ -1119,7 +1145,7 @@
       href: 'https://fluxpreformance.com/',                   // where the tile goes (https only), in a new tab; reserving is on the home page
       img: 'flux-oats.webp',      alt: 'Five pouches of Flux Preformance overnight oats, one per flavor, one held up by a hand',  // the brand's own photo, cropped
       art: 'candy',                                           // the drawing used if there's no picture
-      bg: '#F8F3E9', ink: '#10233D', btn: '#246B67', btnInk: '#FFFFFF'   // the site's cream, navy and teal
+      bg: '#F8F3E9', ink: '#10233D', btn: '#246B67', btnInk: '#FFFFFF'   // the site's cream, navy and teal: used only with theme: false (or as fallbacks)
     }
   ];
 
@@ -1258,7 +1284,7 @@
     var strong = txt(A.strong, 28);
     return { name: txt(A.name, 28), strong: strong && txt(A.name, 28).indexOf(strong) >= 0 ? strong : '', line: txt(A.line, 60), button: txt(A.button, 18) || 'Learn more', href: A.href, img: imgsOf(A)[0] || '', alt: txt(A.alt, 120),
       art: A.art === 'car' || A.art === 'video' || A.art === 'youtube' ? A.art : 'candy',
-      bg: hex(A.bg, '#FFD23F'), ink: hex(A.ink, '#2A1608'), btn: hex(A.btn, '#C2185B'), btnInk: hex(A.btnInk, '#FFFFFF') };
+      bg: hex(A.bg, '#FFD23F'), ink: hex(A.ink, '#2A1608'), btn: hex(A.btn, '#C2185B'), btnInk: hex(A.btnInk, '#FFFFFF'), theme: A.theme !== false };
   }).filter(Boolean).slice(0, 2);
   window.BackRoomNews.ad = ads[0] ? { name: ads[0].name, href: ads[0].href } : null;
   window.BackRoomNews.ads = ads.map(function (a) { return { name: a.name, href: a.href }; });
@@ -1736,6 +1762,9 @@
         'box-shadow:0 8px 16px -10px var(--ad-btn);transition:filter .15s ease,transform .15s ease}',
       '.nws-ad:hover .nws-ad-btn{filter:brightness(1.12);transform:translateY(-1px)}.nws-ad:active .nws-ad-btn{transform:scale(.97)}',
       '@container nwsad (max-width:519.98px){.nws-ad-btn{align-self:stretch}}',
+      // a banner in the page's colours: the page's card shape too (rounder, a hairline border, a pill button, no glow)
+      '.nws-ad.nws-ad-th{border-radius:20px;border-color:var(--line,color-mix(in srgb,var(--ad-ink) 18%,var(--ad-bg)));box-shadow:none}',
+      '.nws-ad-th::before{height:3px}.nws-ad-th .nws-ad-btn{border-radius:999px;box-shadow:none}',
       '@container nwsad (min-width:520px){.nws-ad-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.nws-ad-tx{padding:22px 28px 24px 8px;gap:10px}.nws-ad-pic{height:100%;aspect-ratio:auto;min-height:220px}}',
       '@container nwsad (min-width:880px){.nws-ad-tx{padding:28px 40px 30px 12px}.nws-ad-l{font-size:17px}}',
       '@media (prefers-reduced-motion:reduce){.nws-ad-btn,.nws-ad-pic img{transition:none}.nws-ad:hover .nws-ad-pic img{transform:none}}'
@@ -2401,7 +2430,14 @@
       var t = el('a', 'nws-ad'); t.href = ad.href; t.target = '_blank'; t.rel = 'noopener sponsored';
       t.referrerPolicy = 'origin';  // the advertiser sees the site's name, never the page's address
       t.setAttribute('aria-label', ad.line ? T('{n}: {l} {b} (opens in a new tab)', { n: ad.name, l: T(ad.line), b: T(ad.button) }) : T('{n}. {b} (opens in a new tab)', { n: ad.name, b: T(ad.button) }));
-      t.style.setProperty('--ad-bg', ad.bg); t.style.setProperty('--ad-ink', ad.ink); t.style.setProperty('--ad-btn', ad.btn); t.style.setProperty('--ad-bi', ad.btnInk);
+      // theme (the default): the banner takes the page's own colours, so it follows Dark / Light and the seasonal looks
+      // (the holiday look tints --panel and makes the Back Room's maroon blue). The partner's four colours are the
+      // fallbacks, for a page without those variables. theme: false keeps the partner's colours as they are.
+      if (ad.theme) {
+        t.classList.add('nws-ad-th');
+        t.style.setProperty('--ad-bg', 'var(--panel, ' + ad.bg + ')'); t.style.setProperty('--ad-ink', 'var(--ink, ' + ad.ink + ')');
+        t.style.setProperty('--ad-btn', 'var(--br-a, var(--accent, ' + ad.btn + '))'); t.style.setProperty('--ad-bi', 'var(--br-a-ink, var(--accent-ink, ' + ad.btnInk + '))');
+      } else { t.style.setProperty('--ad-bg', ad.bg); t.style.setProperty('--ad-ink', ad.ink); t.style.setProperty('--ad-btn', ad.btn); t.style.setProperty('--ad-bi', ad.btnInk); }
       var aIn = el('span', 'nws-ad-in'), aPic = el('span', 'nws-ad-pic'), aTx = el('span', 'nws-ad-tx'), aBtn = el('span', 'nws-ad-btn', ad.button), aGo = el('span', '', '\u2192');
       var drawn = function () { aPic.innerHTML = ARTS[ad.art] || AD_ART; };  // no picture (or it's missing): the drawing made in code
       if (ad.img) {
