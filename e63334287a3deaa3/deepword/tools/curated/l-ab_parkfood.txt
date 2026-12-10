@@ -410,7 +410,7 @@ Cheese spaetzle|kasespatzle|spaetzle
 Piadina
 Tapas|patatas bravas
 Apple turnover|appelflap|apple pastry|turnover
-Apple cider|hot cider|cider
+Apple cider|hot cider|hot apple cider
 # ---- lunch-box snacks
 Yogurt|yogurt parfait|parfait|gogurt|yoghurt
 Whole fruit|banana|apple|orange|piece of fruit

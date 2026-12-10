@@ -85,7 +85,6 @@ trundle bed
 card table
 folding table
 kitchen chair
-drawer
 cupboard
 pantry
 kitchen island
@@ -157,10 +156,10 @@ crib|cot|baby crib|baby bed|baby cot|cot bed
 rocking chair|rocker|rocking chairs|glider|glider chair|nursery glider
 loveseat|love seat|two seater|two seat sofa|loveseats
 chest|storage chest|wooden chest|treasure chest
-chest of drawers|drawers|chest of draws|set of drawers|drawer chest|drawer unit
+chest of drawers|drawers|drawer|chest of draws|set of drawers|drawer chest|drawer unit|draws
 mirror|standing mirror|full length mirror|floor mirror|wall mirror|cheval mirror|dressing mirror
 rug|carpet|area rug|throw rug|rugs
-shelf|shelving|wall shelf|shelving unit|shelf unit|rack with shelves|floating shelf
+shelf|shelving|wall shelf|shelving unit|shelf unit|rack with shelves|floating shelf|floating shelves|floating shelving|wall shelves
 tv stand|television stand|tv unit|tv table|tv cabinet|tv console|media console|media stand|telly stand
 dining table|dining room table|dinner table|dinning table|dining tables
 mattress|matress|mattres|box spring|boxspring
@@ -216,7 +215,7 @@ curtains|curtain|drapes|drapery|draperies
 blinds|window blinds|shades|window shades|venetian blinds|roller blinds
 closet|closets|walk in closet|clothes closet
 hutch|kitchen hutch|desk hutch
-bench|benches|garden bench
+bench|benches|garden bench|park bench|park benches|street bench|bus stop bench
 trunk|steamer trunk|storage trunk|footlocker|foot locker
 side tables|side table|accent table|occasional table|sidetable
 curio cabinet|curio|curio case
@@ -279,7 +278,6 @@ mesh chair|ergonomic chair|ergonomic office chair
 glass cabinet|glass fronted cabinet
 corner shelf|corner shelves|corner bookshelf|corner bookcase
 corner unit|corner cabinet|corner cupboard
-floating shelves|floating shelving
 pedestal|plinth|display pedestal|column stand
 # ---- chairs and seats
 Adirondack chair|adirondack|adirondack chairs|muskoka chair|adirondak chair
@@ -304,7 +302,7 @@ Kitchen chair|kitchen chairs|wooden kitchen chair
 Kneeling chair
 Saddle stool|saddle chair
 Drafting chair|drafting stool
-Floor chair|floor seat|legless chair|zaisu
+Floor chair|floor seat|legless chair|zaisu|tatami chair
 Floor cushion|floor pillow|zabuton|meditation cushion|zafu
 Theater seat|theatre seat|cinema seat|movie theater seat|home theater seating
 Curule chair|curule seat
@@ -400,11 +398,10 @@ Bedside crib|co sleeper|side sleeper crib|cosleeper
 Highboy|tallboy|high boy|tall boy|tall chest|chest on chest|chest on stand
 Lowboy|low boy|low chest
 Chifforobe|chifferobe|chiffarobe|chiffrobe
-Chiffonier|chiffonnier|semainier|lingerie chest
+Chiffonier|chiffonnier|semainier
 Computer armoire|armoire desk
 Cupboard|cupboards|kitchen cupboard|cuboard|press
 Pantry|pantry unit|kitchen pantry
-Drawer|a drawer|desk drawer|junk drawer|drawer set
 Apothecary cabinet|apothecary chest|apothecary drawers
 Card catalog|card catalogue|library card catalog|card catalog cabinet
 Map chest|plan chest|flat file|flat file cabinet|map drawers
@@ -485,7 +482,6 @@ Bandaji|korean blanket chest
 Jhula|indian swing|oonjal
 Kang|kang bed|kang bed stove
 Majlis|floor sofa|floor couch|arabic floor seating
-Zaisu|tatami chair
 Aquarium stand|fish tank stand|aquarium cabinet
 Drinks cabinet|bar cabinet|home bar
 Coat tree|standing coat rack
@@ -494,7 +490,6 @@ Speaker stand|speaker stands
 Television cabinet|tv armoire|tv lift cabinet
 Deck box|garden storage box|patio storage box|outdoor storage box
 Learning tower|kitchen helper|toddler tower
-Park bench|park benches|memorial bench|street bench|bus stop bench
 
 [drop]
 # Not furniture at all, or a kind of furniture rather than a piece of it.

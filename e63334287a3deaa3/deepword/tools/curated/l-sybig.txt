@@ -2,29 +2,218 @@ list: sybig
 # Curated answers for the list "sybig" (bank file l-sybig.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   215 | Name a word that means BIG
-# One answer per line, in any spelling the list accepts (node tools/curate.js show sybig prints them).
 # Then: node tools/curate.js check sybig
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class writes first: the plain size words, then the playground ones, then the rest of the size family.
+large
+huge
+giant
+--- 3
+enormous
+massive
+gigantic
+humongous
+great
+tall
+vast
+--- 10
+ginormous
+jumbo
+oversized
+mighty
+tremendous
+grand
+wide
+hefty
+bulky
+monstrous
+whopping
+supersized
+spacious
+mega
+extra large
+fat
+sizable
+substantial
+towering
+extensive
+--- 30
+# Past here an answer scores 70: known to most, written first by few.
+roomy
+epic
+considerable
+giant sized
+king size
+important
+major
+heavy
+broad
+high
+mountainous
+hulking
+burly
+ample
+grown up
+older
+significant
+stupendous
+cosmic
+monster
+brawny
+plus size
+beefy
+stout
+generous
+powerful
+serious
+popular
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The big-sounding words that feel like a discovery and are on every other sheet.
+gargantuan
+colossal
+immense
+mammoth
+titanic
+astronomical
+monumental
+behemoth
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, a pleasure to land on, and within reach of a few.
+brobdingnagian
+elephantine
+cavernous
+leviathan
+walloping
+strapping
+palatial
+capacious
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# ---- more spellings for answers the list already has
+humongous|humungous|humongus|humungus
+ginormous|ginormus
+gigantic|jigantic
+enormous|enormus
+jumbo|jumbo sized|jumbo size
+oversized|oversize|over sized|outsized|outsize|overlarge
+supersized|super sized|supersize|super size
+giant sized|giant size|giantsized
+king size|kingsize|king sized
+sizable|good sized|good size|fair sized|decent sized
+astronomical|astronomic
+behemoth|behemothic
+hulking|hulking great
+whopping|whopping great
+large|large sized|large size
+substantial|substantive
+# ---- plain size
+Grand
+Mega|mega sized|mega size|megasized
+Extra large|xl|xxl|extra extra large
+Wide
+Broad
+High
+Lofty
+Soaring
+Skyscraping|sky scraping
+Largish
+Overgrown
+Monster|monster sized|monster size
+Staggering
+Almighty
+Immeasurable
+Boundless
+Expansive
+Sweeping
+Sprawling
+Palatial
+Cavernous
+Commodious
+Monolithic
+Ponderous
+Chunky
+Large scale|on a grand scale|full scale
+Macro
+Maxi
+Bumper
+Industrial sized|industrial size
+Family size|family sized
+Economy size|economy sized
+Man sized|man size
+Plus size|plus sized
+# ---- a big amount
+Generous
+Handsome
+Tidy
+Goodly
+Princely
+Hearty
+# ---- a big person
+Fat
+Heavy
+Stout
+Portly
+Heavyset|heavy set
+Thickset|thick set
+Beefy
+Husky
+Strapping
+Well built
+Broad shouldered
+# ---- named after giants
+Brobdingnagian|brobdignagian
+Leviathan
+Cyclopean|cyclopian
+Bunyanesque
+Pharaonic
+Homeric
+Galactic
+Oceanic
+# ---- informal, British, Scottish and American
+Walloping|walloping great
+Whacking|whacking great
+Thumping|thumping great
+Socking great|socking
+Dirty great
+Stonking|stonking great
+Swingeing
+Mahoosive
+Mondo
+Honking|honking great|honkin
+Texas sized|texas size
+Gurt|gert
+Muckle|mickle
+# ---- old and literary
+Massy
+Vasty
+# ---- big as in important, powerful or well known
+Important
+Major
+Significant
+Momentous
+Weighty
+Consequential
+Serious
+Major league
+Powerful
+Influential
+Prominent
+Leading
+Popular
+Successful
+Famous
+Ambitious
+Grandiose
+# ---- big as in grown, and as in big-hearted
+Grown up|grownup
+Grown|full grown|fully grown
+Adult
+Mature
+Older
+Elder
+Magnanimous

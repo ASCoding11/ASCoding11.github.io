@@ -114,9 +114,9 @@ joplin
 clara schumann
 
 [gem]
-# Real, findable, and a small joy to think of: the medieval abbess, Felix's sister, the Chicago symphonist whose
-# manuscripts turned up in an attic, the man behind O Fortuna, the name on the famous Adagio, the composer of the
-# Psycho strings, the Charlie Brown pianist and the first woman to win the film-score Oscar.
+# Real, findable, and a small joy to think of: the medieval abbess, Felix's sister, the first Black woman played by a major
+# American orchestra, the man behind O Fortuna, the name on the famous Adagio, the composer of the
+# Psycho strings, the Charlie Brown pianist and the first woman composer to win an Oscar for a film score.
 hildegard von bingen
 fanny mendelssohn
 florence price
@@ -136,7 +136,7 @@ bach|j s bach|js bach|johann bach|sebastian bach|johan sebastian bach|bach johan
 chopin|frederic chopin|fryderyk chopin|frederick chopin|frederic francois chopin|chopan|choppin
 tchaikovsky|pyotr ilyich tchaikovsky|pyotr tchaikovsky|peter tchaikovsky|peter ilyich tchaikovsky|tchaikovski|tchaikowsky|chaikovsky|tschaikowsky|tchaicovsky|tchaikofsky
 vivaldi|antonio vivaldi|antonio lucio vivaldi|vivaldy
-handel|george frideric handel|georg friedrich handel|george frederick handel|george handel|haendel|g f handel|handle
+handel|george frideric handel|georg friedrich handel|george frederick handel|george handel|haendel|g f handel
 haydn|joseph haydn|franz joseph haydn|hayden|josef haydn|papa haydn|franz josef haydn
 brahms|johannes brahms|brahm|johann brahms
 schubert|franz schubert|franz peter schubert|shubert
@@ -219,7 +219,7 @@ lin-manuel miranda|lin manuel|lin manuel miranda composer|lin miranda
 joe hisaishi|hisaishi|mamoru fujisawa|jo hisaishi
 nobuo uematsu|uematsu
 koji kondo|kondo|kondo koji
-ludovico einaudi|ludovico|eunaudi
+ludovico einaudi|eunaudi|ludovico enaudi
 max richter|max richter composer
 arvo part|arvo paert|part arvo
 yiruma|lee ru-ma|yiruma composer
@@ -235,7 +235,7 @@ Josquin des Prez|josquin|josquin desprez|des prez
 Johannes Ockeghem|ockeghem
 Palestrina|giovanni pierluigi da palestrina|giovanni palestrina
 Orlando di Lasso|lassus|orlande de lassus|di lasso|orlandus lassus
-Tomás Luis de Victoria|victoria|tomas luis de victoria
+Tomás Luis de Victoria|tomas luis de victoria|luis de victoria
 John Dowland|dowland
 Carlo Gesualdo|gesualdo
 Giovanni Gabrieli|gabrieli
@@ -337,9 +337,9 @@ Agustín Barrios|barrios|agustin barrios mangore
 Stephen Foster|stephen collins foster
 Arthur Sullivan|sullivan|sir arthur sullivan|gilbert and sullivan
 Hubert Parry|parry
-Charles Villiers Stanford|stanford
+Charles Villiers Stanford|charles stanford
 Edward MacDowell|macdowell
-Amy Beach|beach|mrs h h a beach
+Amy Beach|mrs h h a beach|amy marcy beach
 Cécile Chaminade|chaminade|cecile chaminade
 Louise Farrenc|farrenc
 Ethel Smyth|smyth|dame ethel smyth
@@ -415,7 +415,7 @@ Ferde Grofé|grofe|ferde grofe
 Leroy Anderson
 William Grant Still
 Florence Price|florence b price|florence beatrice price
-Margaret Bonds|bonds
+Margaret Bonds|margaret allison bonds
 Ruth Crawford Seeger|ruth crawford
 Henry Cowell|cowell
 Elliott Carter
@@ -474,7 +474,7 @@ Samuel Hazo|hazo
 James Swearingen|swearingen
 Richard Meyer
 Karl King|karl l king
-Henry Fillmore|fillmore
+Henry Fillmore
 # ---- film
 Bernard Herrmann|herrmann|bernard herman|bernard hermann
 Max Steiner|steiner
@@ -526,7 +526,7 @@ Ludwig Göransson|goransson|ludwig goransson|ludwig gorannson
 Hildur Guðnadóttir|hildur gudnadottir|gudnadottir|hildur
 Jóhann Jóhannsson|johann johannsson|johannsson
 Trent Reznor|trent reznor and atticus ross|reznor|atticus ross
-Jonny Greenwood|greenwood
+Jonny Greenwood|johnny greenwood
 Mica Levi
 Nicholas Britell|britell
 Justin Hurwitz|hurwitz
@@ -585,7 +585,7 @@ Jerry Herman
 Stephen Schwartz|steven schwartz
 Claude-Michel Schönberg|claude-michel schonberg|claude michel schonberg
 Marvin Hamlisch|hamlisch
-Jonathan Larson|larson
+Jonathan Larson|jonathon larson
 Jason Robert Brown
 Jeanine Tesori|tesori
 Pasek and Paul|benj pasek|justin paul|pasek & paul

@@ -483,7 +483,7 @@ Root beer|birch beer|sarsaparilla
 Iced tea|sweet tea|ice tea
 Limeade|cherry limeade
 Orange juice|fresh orange juice|orangeade
-Apple cider|cider|hot cider|hot apple cider
+Apple cider|hot cider|hot apple cider|mulled apple juice
 Fruit punch|punch
 Cream soda
 Ginger beer|ginger ale
@@ -506,8 +506,6 @@ Salt potatoes
 Spiedies|spiedie
 Egg on a stick|hard boiled egg|boiled egg
 Ice cream waffle|ice cream waffle sandwich|waffle ice cream sandwich
-Nanaimo bar
-Tourtiere
 # ---- more from British and Irish fairs
 Black peas|parched peas
 Boiled sweets|humbugs|pear drops|hard candy|rhubarb and custard
@@ -543,7 +541,6 @@ Brigidini
 Merguez|merguez frites
 Fried vendace|muikku|muikut|vendace
 Blini|bliny
-Kvass
 Pirozhki|piroshki
 Chak-chak
 Oscypek|grilled oscypek

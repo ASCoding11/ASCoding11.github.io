@@ -272,7 +272,7 @@ Double Gloucester
 Colby|colby jack|colby cheese
 Mimolette
 Shropshire blue
-Gouda|aged gouda
+Aged Gouda|old amsterdam|extra aged gouda
 Muenster|munster
 Port Salut
 Pimento cheese|pimiento cheese
@@ -319,8 +319,7 @@ Kimchi stew|kimchi jjigae|sundubu jjigae|soft tofu stew
 Cochinita pibil
 Al pastor
 Jamaican patty|beef patty|jamaican beef patty
-Arancini
-Patatas bravas|bravas sauce
+Bravas sauce|salsa brava|patatas bravas
 Moi moi|moin moin
 Chakalaka
 Moqueca
@@ -398,7 +397,6 @@ Gatorade|orange gatorade|orange powerade
 Orange Julius
 Hi-C|hi c orange|orange lavaburst
 Orange Kool-Aid|kool aid
-Capri Sun|orange capri sun
 Mango juice|mango nectar|rubicon mango
 Peach juice|peach nectar
 Apricot nectar|apricot juice
@@ -438,8 +436,6 @@ Kimchi fried rice
 Jjamppong
 Yangnyeom chicken|korean fried chicken
 Mapo tofu
-Duck a l'orange|orange duck|duck with orange
-Orange beef|crispy orange beef
 Tortilla soup|chicken tortilla soup
 Mulligatawny
 Groundnut soup|peanut stew|maafe|groundnut stew
@@ -453,10 +449,8 @@ Crab sticks|surimi|imitation crab|crab stick
 Dried shrimp
 Sea pineapple|sea squirt|hoya
 # ---- more sweet things and drinks
-Orange rolls|orange sweet rolls|orange cinnamon rolls
 Peaches and cream
 Peach ice cream|peach sorbet
-Turmeric latte|golden milk
 Jarritos|mandarin jarritos
 Frooti|mango frooti|maaza
 Tampico
