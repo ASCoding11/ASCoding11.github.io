@@ -125,7 +125,7 @@ popcorn|buttered popcorn|butter popcorn|popcorn bucket|souvenir popcorn bucket|r
 turkey leg|turkey legs|smoked turkey leg|jumbo turkey leg|giant turkey leg|turkey drumstick
 ice cream|ice cream cone|waffle cone|cone|scoop of ice cream|icecream
 hot dog|hotdog|footlong|foot long hot dog|nathans|chili dog|coney dog|cheese coney|chilli dog|frankfurter
-pretzel|soft pretzel|mickey pretzel|giant pretzel|cream cheese pretzel|jalapeno cheese pretzel|bavarian pretzel|pretzel bites
+pretzel|soft pretzel|mickey pretzel|giant pretzel|auntie annes|cream cheese pretzel|jalapeno cheese pretzel|bavarian pretzel|pretzel bites
 corn dog|corndog|hand dipped corn dog|corn dog nuggets|foot long corn dog|dagwood dog|pluto pup|korean corn dog
 pizza|pizza slice|slice of pizza|pepperoni pizza|cheese pizza|flatbread|personal pizza
 dole whip|dole whip float|pineapple dole whip|pineapple whip|dolewhip|raspberry dole whip
@@ -172,8 +172,8 @@ spring roll|egg roll|spring rolls|egg rolls
 dumpling|potstickers|pot stickers|dumplings|dim sims
 bao|bao bun|steamed bun|pork bun|nikuman|minion bun
 crepe|crepes|nutella crepe
-loaded fries|chili cheese fries|chili fries|cheesy fries|cheesy chips|garlic parmesan fries|potato patch fries|dirty fries
-fried chicken|fried chicken dinner|chicken dinner|karaage|korean fried chicken
+loaded fries|chili cheese fries|chili fries|cheesy fries|cheesy chips|garlic parmesan fries|potato patch fries|dirty fries|carne asada fries|asada fries
+fried chicken|fried chicken dinner|chicken dinner|karaage|korean fried chicken|kfc
 elote|esquites|mexican street corn|corn in a cup
 cheesesteak|philly cheesesteak|philly
 clam chowder|chowder|clam chowder bread bowl
@@ -224,7 +224,7 @@ Totchos
 Troll horn
 Alien mochi|little green men mochi|little green dumplings
 Gyoza bun|gyoza sausage bun
-Flavored popcorn|curry popcorn|honey popcorn|soy sauce popcorn|cheese popcorn|cheddar popcorn|maple popcorn
+Flavored popcorn|curry popcorn|honey popcorn|soy sauce popcorn|cheddar popcorn|maple popcorn|milk tea popcorn|sweet popcorn
 Melon bread|melon pan
 Cinnamon bread|dollywood cinnamon bread
 Apple fries|grannys apple fries
@@ -245,7 +245,7 @@ Wrap|chicken wrap|caesar wrap|wraps
 Salad|caesar salad|chicken caesar salad|side salad
 Pasta|spaghetti|spaghetti and meatballs|pasta bowl
 Noodles|chow mein|stir fry|yakisoba|lo mein|noodle bowl
-Orange chicken
+Orange chicken|panda express
 Fried rice
 Rice bowl|teriyaki bowl|chicken rice bowl
 Teriyaki chicken|chicken teriyaki|teriyaki
@@ -265,7 +265,7 @@ Jambalaya
 Kids meal|kids meal box|kid meal
 Uncrustables|uncrustable|pb and j|peanut butter and jelly|pbj sandwich
 Breakfast sandwich|breakfast burrito|egg sandwich|egg and cheese
-Pancakes|mickey pancakes|pancake
+Pancakes|mickey pancakes|pancake|pannenkoeken
 Chicken and waffles|chicken and waffle sandwich
 Hummus|hummus fries
 Croque monsieur
@@ -366,3 +366,55 @@ Dorilocos|tostilocos
 Coxinha
 Pastel|pasteis
 Acai bowl|acai
+# ---- more park-only treats
+Pizza fries
+Pickle corn dog|dill pickle corn dog
+Cheeseburger spring rolls|cheeseburger egg rolls|pizza spring rolls
+Candy cane|candy canes|handmade candy canes
+Gingerbread|gingerbread cookie|mickey gingerbread
+POG juice|pog|passion orange guava
+Crab fries|crabfries
+Tornado potato|spiral potato|tater twists|potato twists|potato tornado|chip stick|potato on a stick
+Chandu tail
+Ukiwah bun|ukiwa bun|shrimp bun
+Sea salt ice cream|sea salt monaka|sea salt ice cream monaka
+Pancake sandwich|mario pancake sandwich|luigi pancake sandwich
+Mushroom pizza bowl|super mushroom pizza bowl
+Tiramisu|question block tiramisu
+Calzone|koopa shell calzone|green shell calzone|yoshi calzone
+Toad in the hole
+Ploughman's|ploughmans lunch|ploughmans
+Banana pudding
+Reese's|reeses|reeses cup|peanut butter cup
+# ---- more meals and sides
+Shrimp|fried shrimp|popcorn shrimp|shrimp basket|coconut shrimp
+Fish tacos|fish taco
+Fish sandwich|fried fish sandwich|fish fillet
+Crab cakes|crab cake
+Calamari|fried calamari
+Catfish|fried catfish
+Grilled squid|dried squid|squid|ikayaki
+Biscuits|biscuit|biscuits and gravy|chicken biscuit
+Pork rinds|chicharrones|pork skins|fried pork skins|pork scratchings
+Veggie burger|impossible burger|plant based burger|beyond burger
+Fry bread|navajo taco|indian taco|frybread
+Jerk chicken|jerk
+Jamaican patty|beef patty
+Cuban sandwich|cubano
+Pho
+Banh mi
+Poke bowl|poke
+Spam musubi|musubi
+Flammkuchen|tarte flambee
+Cheese spaetzle|kasespatzle|spaetzle
+Piadina
+Tapas|patatas bravas
+Apple turnover|appelflap|apple pastry|turnover
+Apple cider|hot cider|cider
+# ---- lunch-box snacks
+Yogurt|yogurt parfait|parfait|gogurt|yoghurt
+Whole fruit|banana|apple|orange|piece of fruit
+Veggie cup|carrot sticks|veggies|vegetables|baby carrots
+String cheese|cheese and crackers|cheese cubes|babybel
+Granola bar|cereal bar|protein bar
+Crackers|goldfish crackers|animal crackers

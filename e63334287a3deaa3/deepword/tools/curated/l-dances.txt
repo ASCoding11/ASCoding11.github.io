@@ -1,0 +1,868 @@
+list: dances
+# Curated answers for the list "dances" (bank file l-dances.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   249 | Name a dance
+# The data behind this list was pulled from a catalogue of art genres, so about half of its 457 data answers were
+# not dances at all (graffiti, sculpture, pixel art, still life): they are dropped below, along with a few moves that
+# are not school-safe. What is left is ranked, and the dances the data missed are added: viral and wedding-floor
+# dances, ballroom and swing, Latin America, the 1960s crazes, ceilidh and old-time dances, and folk and classical
+# dances from every continent.
+# Then: node tools/curate.js check dances
+
+[said]
+# Most said first: the styles a dance school teaches, then the dances everybody can do.
+ballet
+hip hop
+tap
+--- 3
+salsa
+tango
+waltz
+breakdancing
+jazz
+the floss
+macarena
+--- 10
+cha cha slide
+line dancing
+swing
+contemporary
+moonwalk
+the dab
+robot
+the griddy
+square dance
+ballroom
+disco
+hula
+flamenco
+samba
+the worm
+twist
+irish dance
+belly dance
+cha cha
+cupid shuffle
+--- 30
+# Past here an answer scores 70: dances everybody knows that few say first.
+electric slide
+chicken dance
+hokey pokey
+limbo
+polka
+foxtrot
+rumba
+bachata
+merengue
+cumbia
+modern
+lyrical
+lindy hop
+charleston
+shuffle
+bollywood
+bhangra
+zumba
+mambo
+running man
+ymca
+the whip
+jive
+quickstep
+paso doble
+the hustle
+mashed potato
+dougie
+krump
+popping
+locking
+voguing
+kpop
+k-pop dance
+folk dance
+tap dance
+step
+clogging
+jitterbug
+the sprinkler
+the renegade
+the wobble
+cotton eye joe
+slow dancing
+two-step
+jig
+harlem shake
+time warp
+locomotion
+reggaeton
+moshing
+cheerleading
+freestyle
+street dance
+latin dance
+orange justice
+default dance
+the woah
+hit the quan
+stanky leg
+soulja boy
+bunny hop
+the bump
+highland dance
+minuet
+bolero
+fandango
+pole dance
+house
+tutting
+boogie woogie
+soft shoe
+the bird
+the lawnmower
+the shopping cart
+lion dance
+dragon dance
+viennese waltz
+argentine tango
+west coast swing
+interpretive dance
+country dance
+barn dance
+hoedown
+reel
+ceilidh
+maymorris dance
+morris dancing
+maypole dance
+sword dance
+african dance
+wedding dance
+rain dance
+acro
+pointe
+musical theatre
+hammer dance
+single ladies
+milly rock
+juju on that beat
+jerusalema
+rock and roll
+boogie
+
+[lure]
+# The "nobody will say this" picks that lots of people say.
+capoeira
+haka
+the carlton
+gangnam style
+cancan
+tarantella
+thriller
+conga
+
+[gem]
+# Real, a little out of the way, and fun to remember.
+tinikling
+hand jive
+sirtaki
+schuhplattler
+hopak
+lambada
+sufi whirling
+the stroll
+
+[deep]
+
+[add]
+# ---- more spellings for dances the list already has
+ballet|classical ballet|balet|ballett
+hip hop|hiphop|hip-hop|hip hop style
+tap|tapping
+breakdancing|break dance|break dancing|b-boying|bboying|b boying|b-girling|breakin|break
+jazz|jazz style
+the floss|flossing|the floss dance|backpack kid dance
+macarena|the macarena|macarana|macerena
+cha cha|chacha|cha-cha-cha|cha cha cha|chachacha
+line dancing|country line dancing|country line dance|line dances
+square dance|square dancing|squaredance|square dances
+samba|brazilian samba
+flamenco|flamenko|flamenco spanish
+hula|hula hula|hawaiian hula|hawaiian dance
+contemporary|contemp
+moonwalk|moon walk|the moonwalk|moonwalking
+robot|robot arms|do the robot
+cha cha slide|chacha slide|cha-cha slide|the cha cha slide|casper slide
+disco|disco fever|saturday night fever dance|disco point
+foxtrot|fox trot|foxtrott
+polka|polka dot dance|polca
+rumba|rhumba|cuban rumba
+irish dance|irish dancing|river dance|irish stepdance|irish jig|step dancing irish
+belly dance|bellydance|bellydancing|belly dancer dance
+bachata|bachatta
+merengue|meringue dance
+modern|modern contemporary
+lyrical|lyrical dance|lyrical jazz
+ballroom|ball room|ballroom dances
+lindy hop|lindy|lindyhop|the lindy
+charleston|the charleston|charlston
+twist|twisting|twist and shout
+the worm|the worm dance|do the worm
+the dab|dabbing|dabb
+electric slide|the electric slide|electric glide
+cupid shuffle|the cupid shuffle|cupids shuffle
+chicken dance|the chicken dance|birdie song|birdie dance|funky chicken dance song|duck dance
+hokey pokey|the hokey pokey|hokey-cokey|okey cokey|hokie pokie|hokey pokie
+limbo|the limbo|limbo rock
+conga|la conga|conga line|the conga line
+shuffle|shuffling|the shuffle|t step
+bollywood|bolly wood|bollywood style
+haka|the haka|maori haka|ka mate
+capoeira|capoera|capoiera
+zumba|zoomba
+cancan|the can can|can-can|french cancan
+gangnam style|gangnam|gagnam style|oppa gangnam style
+ymca|y m c a|the ymca|y.m.c.a.
+paso doble|pasodoble|paso double
+the whip|whip and nae nae|watch me whip|whip nae nae|watch me whip nae nae|the nae nae
+the hustle|do the hustle|disco hustle
+mashed potato|mash potato|the mashed potato|mashed potatoes
+dougie|the dougie|teach me how to dougie|dougy
+krump|krumping|crump|krumpin
+popping|pop and lock|popping and locking|pop lock|pop n lock|pop locking
+voguing|vogueing|vogue dance|ballroom voguing
+house|house music dance
+kathak|katak
+bharatanatyam|bharatnatyam|bharathanatyam|bharata natyam
+kpop|k-pop|k pop|kpop choreography
+clogging|clog dance|clog dancing|clogs|clog
+step|step dance|step dancing|stepping dance|step team
+highland dance|highland dancing|scottish highland dance
+polonaise|polonez
+bolero|spanish bolero
+jitterbug|jitter bug|the jitterbug
+boogie woogie|boogie-woogie|boogiewoogie
+the renegade|renegade|renegade dance|renegade tiktok
+the carlton|carlton|carlton dance|the carlton dance
+thriller|thriller dance michael jackson|the thriller dance
+the lawnmower|lawnmower|lawn mower|start the lawnmower
+stanky leg|stanky legg|the stanky leg
+quickstep|quick step
+waltz|the waltz|walz|slow waltz|english waltz
+salsa|salsa cubana|cuban salsa|salsa on2
+swing|swing style
+# ---- more spellings for data answers
+gigue|irish jig dance|jigs|giga
+slow dancing|slow dance|slowdance|slow dances
+soulja boy|crank that|crank dat|crank that soulja boy|superman that
+moshing|mosh|mosh pit|moshpit|mosh pitting
+time warp|the time warp|timewarp
+locomotion|the locomotion|loco-motion|the loco-motion|loco motion
+melbourne shuffle|melbourne shuffling|the melbourne shuffle
+watusi|the watusi|wah watusi
+hand jive|handjive|the hand jive|born to hand jive
+sirtaki|syrtaki|zorbas dance|zorba the greek dance|zorba dance|zorba
+schuhplattler|schuhplattler slap dance|shoe slapping dance|schuhplatteln
+hopak|gopak|cossack dance ukraine
+tinikling|tinikling bamboo dance|bamboo dance|bamboo pole dance
+lambada|the lambada|forbidden dance
+sufi whirling|whirling dervishes|whirling dervish|dervish dance|sema|whirling
+c-walk|crip walk|cwalk|c walking
+waacking|whacking|waack|punking
+two-step|two step|2 step|twostep
+country dance|country dancing|english country dance|country dances
+morris dancing|morris dance|morris|morris men
+maypole dance|maypole|may pole dance|maypole dancing|dancing round the maypole
+lion dance|chinese lion dance|lion dancing
+dragon dance|chinese dragon dance|dragon dancing
+ceilidh|ceilidh dancing|ceili|ceili dance|ceilidh dance
+reel|scottish reel|irish reel|reels
+hornpipe|sailors hornpipe|the hornpipe
+tarantella|tarantela|tarentella
+hora|horah|the hora|hava nagila dance
+dabke|dabka|debke
+garba|garbha|garba raas
+bon odori|bon dance|obon dance
+jarabe tapatio|mexican hat dance|jarabe|hat dance mexico
+kazachok|kozachok|cossack squat dance|kazatsky|kazotsky kick|kazotsky
+freestyle|free style|freestyle dance|freestyling
+street dance|street dancing|streetdance|street style
+latin dance|latin|latin dancing|latin ballroom
+african dance|african dancing|afro dance|afrobeats dance|afro
+cheerleading|cheer routine|cheerleader dance
+contra dance|contra|contra dancing
+quadrille|quadrilles|the quadrille
+cotillion|cotillon
+galop|galopp
+krakowiak|cracovienne
+pavane|pavan
+canary|canario|canarie|canary dance
+jerkin|jerking|the jerk dance jerkin
+viennese waltz|vienna waltz
+argentine tango|tango argentino
+fan dance|chinese fan dance|korean fan dance
+ribbon dance|chinese ribbon dance
+gumboot|gumboot dance|gumboot dancing|gum boot dance|isicathulo
+boogie|boogie dance|boogying
+barn dance|barn dancing
+# ---- viral, party and wedding-floor dances
+The Griddy|griddy|gritty dance|the gritty
+The Woah|woah|whoa dance|the whoa
+Hit the Quan|hit da quan|quan|hit the quan dance
+Milly Rock|milly rocking|millyrock|milly rock dance
+Shoot|shoot dance|blocboy shoot|the shoot
+Hit Dem Folks|hit them folks|hit dem folk|hit dem folks dance
+Juju on That Beat|juju on dat beat|juju on the beat|tz anthem|juju on that beat dance
+Orange Justice|orange justice dance
+Default Dance|fortnite default dance|the default dance|dance moves emote
+Take the L|take the l dance|loser dance
+Electro Shuffle|electro shuffle dance
+The Wobble|wobble|wobble baby|wobble dance
+Cotton Eye Joe|cotton eyed joe|cotton-eyed joe|cotton eye joe dance
+Boot Scootin' Boogie|boot scootin boogie|boot scoot boogie|boot scooting boogie
+Achy Breaky Heart|achy breaky|achy breaky heart dance
+Tush Push|the tush push|tush push dance
+Copperhead Road|copperhead road line dance
+Watermelon Crawl|watermelon crawl dance
+The Git Up|git up|git up challenge
+Jerusalema|jerusalema dance|jerusalema challenge
+The Ketchup Song|ketchup song|asereje|asereje dance|las ketchup
+Saturday Night|saturday night dance whigfield|whigfield dance
+Agadoo|agadoo dance
+Superman|superman dance|gioca jouer
+Hammer Dance|hammer time|the hammer|hammertime|mc hammer dance|typewriter dance
+Cabbage Patch|the cabbage patch dance
+Roger Rabbit|the roger rabbit dance
+Kid 'n Play|kid n play|kid n play kickstep|kick step|kid n play dance
+The Wop|wop|wop dance
+The Snake|snake
+The Prep|prep|prep dance
+The Smurf|smurf|smurf dance
+The Butterfly|butterfly|butterfly dance
+Bankhead Bounce|bank head bounce
+Tootsee Roll|tootsie roll|the tootsie roll
+Humpty Dance|the humpty dance|humpty hump
+Percolator|the percolator|percolator dance
+Raise the Roof|raising the roof|raise the roof dance
+The Bernie|bernie|bernie lean|movin like bernie|bernie dance
+Cat Daddy|the cat daddy|cat daddy dance
+Single Ladies|single ladies dance|the single ladies dance
+Bye Bye Bye|bye bye bye dance
+Shmoney Dance|shmoney
+Hype|hype dance
+Best Mates|best mates dance
+Say So|say so dance
+Savage|savage dance|savage challenge
+Kiki Challenge|in my feelings challenge|kiki|in my feelings dance
+Interpretive dance|interpretative dance|interpretive
+Headbanging|head banging|headbang
+Jumpstyle|jump style
+Tecktonik|tecktonic|tektonik|electro dance
+Cutting shapes|shape cutting|shapes|cutting shapes dance
+Rave|rave dancing|raving
+Glowsticking|glow sticking|gloving
+Liquid dancing|liquid|liquid and digits
+Turfing|turf dancing|turf
+Memphis jookin|jookin|jooking|gangsta walking|gangsta walk|memphis jookin dance
+Flexing|bone breaking|bonebreaking|flex dance
+Litefeet|lite feet|light feet|litefeet dance
+Footwork|chicago footwork|juke|juking|footwork dance
+Detroit jit|jit|the jit|detroit jit dance
+Chicago stepping|steppin|chicago steppin|chicago step
+Hand dance|dc hand dance
+Electric boogaloo|electric boogie|boogaloo popping|electric boogaloo dance
+Animation|animation dance
+Waving|wave|the wave|arm wave
+Gliding|glide|the glide
+Strutting|strut
+Uprock|up rock|rocking|uprock dance
+Toprock|top rock|toprock dance
+Jazz funk|jazzfunk|jazz funk dance
+Commercial dance|commercial
+Acro|acro dance|acrobatic dance|acrobatics
+Pointe|pointe ballet|en pointe|pointe dance
+Musical theatre|musical theater|broadway dance|broadway jazz
+Pom|pom dance|poms|dance team|drill team
+Majorette|majorette dance|majorettes|baton twirling
+Praise dance|liturgical dance|worship dance
+Ice dance|ice dancing|ice dance skating
+Aerial dance|aerial silks|aerial
+Jazzercise|jazzercise dance
+Dancesport|dance sport|competitive ballroom
+Wheelchair dance|wheelchair dancing|wheelchair dancesport
+Neoclassical ballet|neoclassical
+Classical dance|classical
+# ---- ballroom, swing and Latin
+West Coast Swing|westie|wcs
+East Coast Swing|ecs
+Slow foxtrot|slowfox|slow foxtrot dance
+American Smooth|american smooth dance
+Nightclub two step|night club two step
+Country two-step|texas two step|country two step|country western two step
+Peabody|the peabody|peabody dance
+Modern jive|ceroc|leroc|le roc|modern jive dance
+Rock and roll|rock n roll|acrobatic rock and roll|rock n roll dance|rock and roll dancing
+Milonga|milonga dance
+Tango nuevo|nuevo tango|tango nuevo dance
+Rueda de casino|rueda|salsa rueda|casino|rueda de casino dance
+Pachanga|la pachanga|pachanga dance
+Guaguanco|guaguancó dance|rumba guaguanco
+Timba|timba dance
+Dembow|dembow dance
+Punta|punta dance
+Champeta|champeta dance
+Quebradita|la quebradita|quebradita dance
+Duranguense|pasito duranguense|duranguense dance
+Zapateado|zapateo|zapateado dance
+Ballet folklorico|folklorico|folklórico|baile folklorico|mexican folk dance
+Danza azteca|aztec dance|concheros|danza de los concheros
+La Raspa|raspa|mexican hat dance la raspa
+Huapango|huapango dance
+Son jarocho|la bamba|son jarocho dance
+Kompa|compas|konpa|compa|kompa dance
+Biguine|beguine|biguine dance
+Gwo ka|gwoka|gwo ka dance
+Samba de gafieira|gafieira|samba de gafieira dance
+Pagode|pagode dance
+Maracatu|maracatu dance
+Maculele|maculelê|maculele dance
+Jongo|jongo dance
+Xote|xotis|xote dance
+Xaxado|xaxado dance
+Passinho|funk carioca|baile funk|passinho do funk|passinho dance
+Quadrilha|quadrilha junina|festa junina dance
+Bumba meu boi|boi bumba|bumba-meu-boi|bumba meu boi dance
+Malambo|malambo dance
+Chamame|chamamé|chamame dance
+Gato|el gato|gato dance
+Murga|murga dance
+Pericon|pericón|pericon dance
+Festejo|festejo dance
+Lando|landó|lando dance
+Caporales|caporal|caporales dance
+Diablada|la diablada|diablada dance
+Morenada|la morenada|morenada dance
+Tinku|tinku dance
+Saya|saya afroboliviana|saya dance
+Sanjuanito|san juanito|sanjuanito dance
+Pasillo|pasillo dance
+Currulao|currulao dance
+Bullerengue|bullerengue dance
+Tamborito|el tamborito|tamborito dance
+Palo de Mayo|palo de mayo dance
+Mangulina|mangulina dance
+Bele|bélé|bele dance
+# ---- the Americas, from the porch to the powwow
+Flatfooting|flatfoot|flat footing|flatfoot dancing
+Zydeco|zydeco dancing
+Cajun two-step|cajun dance|cajun jig|cajun waltz|fais do do
+Second line|second lining|second line dance
+Lambeth Walk|the lambeth walk
+The Frug|frug|frug dance
+The Monkey|monkey|monkey dance
+The Swim|swim|swim dance
+Hitch hike|the hitch hike|hitchhike|hitchhiker|hitch hike dance
+The Jerk|jerk|jerk dance
+Hully Gully|the hully gully|hully-gully|hully gully dance
+The Bop|bop|bop dance
+The Freddie|freddie|freddie dance
+The Shake|shake|shake dance
+Funky Chicken|the funky chicken|funky chicken dance
+Bus Stop|the bus stop|bus stop dance
+The Fly|fly|fly dance
+The Batusi|batusi|batusi dance
+Powwow dance|pow wow dance|powwow dancing|powwow|pow wow
+Eagle dance
+Deer dance|danza del venado|yaqui deer dance
+Rain dance|raindance
+Corn dance|green corn dance
+Bear dance
+Buffalo dance
+Friendship dance
+Rabbit dance
+# ---- Britain, Ireland and the rest of Europe
+Highland fling|the highland fling
+Strathspey|strathspey dance
+Slip jig
+Set dancing|irish set dancing|set dance
+Sean-nos|sean nos|sean nos dance|sean-nós
+Rapper sword|rapper sword dance|rapper dance|longsword dance|long sword dance
+Furry Dance|floral dance|helston furry dance|flora dance
+Scottish country dancing|scottish country dance|scottish dancing
+Gay Gordons|the gay gordons|gay gordons dance
+Strip the Willow|strip the willow dance
+Dashing White Sergeant|the dashing white sergeant|dashing white sergeant dance
+Eightsome Reel|eightsome
+Canadian Barn Dance
+Military Two-Step|military two step
+St Bernard's Waltz|st bernards waltz|saint bernards waltz
+Veleta|the veleta|veleta dance
+Sequence dancing|sequence dance|old time dancing
+Schottische|schottis|scottische|schottish|schottische dance
+Varsovienne|varsoviana|varsouvienne|varsovienne dance
+Redowa|redowa dance
+Ecossaise|écossaise dance
+Contredanse|contradanse|contre danse|contredanse dance
+Courante|corrente|coranto|courante dance
+Chaconne|ciaccona|chaconne dance
+Passacaglia|passacaille|passacaglia dance
+Loure|loure dance
+Forlane|forlana|furlana|forlane dance
+Siciliana|sicilienne|siciliano|siciliana dance
+Tambourin|tambourin dance
+Carole|carol dance
+Oberek|oberek dance
+Kujawiak|kujawiak dance
+Czardas|csardas|csárdás|chardash|czardas dance
+Verbunkos|verbunkos dance
+Barynya|barynya dance
+Khorovod|khorovod dance
+Troika|troika dance
+Trepak|tropak|trepak dance
+Lezginka|lezginka dance
+Horo|bulgarian horo|pravo horo|horo dance
+Syrtos|sirtos|syrtos dance
+Zeibekiko|zeibekiko dance|zeybekiko
+Hasapiko|hasapiko dance|hassapiko
+Tsamiko|tsamikos|tsamiko dance
+Pentozali|pentozali dance
+Pizzica|pizzica pizzica|pizzica dance
+Bulerias|bulerías|buleria|bulerias dance
+Seguidilla|seguidillas|seguidilla dance
+Muneira|muñeira|muiñeira|muneira dance
+Vira|vira dance
+Corridinho|corridinho dance
+Zwiefacher|zwiefacher dance
+Rheinlander|rheinländer|rheinlander dance
+Dutch clog dance|klompendans|klompen dance|wooden shoe dance
+Halling|hallingdans
+Springar|springar dance
+Polska|polska dance
+Hambo|hambopolska|hambo dance
+Humppa|humppa dance
+Letkajenkka|letkis|letkajenka|letka jenkka|letkiss|letkajenkka dance
+Jenkka|jenkka dance
+# ---- the Caucasus, the Middle East and Africa
+Halay|halay dance
+Horon|horon dance
+Zeybek|zeybek dance
+Ciftetelli|çiftetelli|tsifteteli|ciftetelli dance
+Kochari|kochari dance
+Kartuli|kartuli dance
+Khorumi|khorumi dance
+Shalakho|shalakho dance
+Attan|attan dance|atan
+Bandari|bandari dance
+Tanoura|tanoura dance|tannoura
+Baladi|beledi|balady|baladi dance
+Saidi|saidi dance|sa'idi
+Debka|debkah|debka dance
+Kwassa kwassa|kwasa kwasa|kwassa kwassa dance
+Makossa|makossa dance
+Bikutsi|bikutsi dance
+Kuku|kuku dance
+Atilogwu|atilogwu dance
+Bata|bata dance
+Mbalax|mbalax dance
+Ngoma|ngoma dance
+Jerusarema|mbende|mbende jerusarema|jerusarema dance
+Muchongoyo|muchongoyo dance
+Marrabenta|marrabenta dance
+Semba|semba dance
+Funana|funaná|funana dance
+Sega|sega dance|séga
+Maloya|maloya dance
+Xibelani|xibelani dance
+Toyi-toyi|toyi toyi|toyi toyi dance
+Legwork|zanku|gbese|legwork dance
+Shaku shaku|shaku|shaku shaku dance
+Shoki|shoki dance
+Skelewu|skelewu dance
+Vosho|vosho dance
+Bhenga|bhenga dance
+Tshwala Bam|tshwala bam dance
+# ---- South, East and South-East Asia and the Pacific
+Giddha|gidda|giddha dance
+Dandiya Raas|raas|dandiya ras|dandiya raas dance
+Kathakali|kathakali dance
+Mohiniyattam|mohiniattam|mohini attam|mohiniyattam dance
+Manipuri|manipuri dance|manipuri raas
+Sattriya|sattriya dance
+Chhau|chau dance|chhau dance
+Lavani|lavani dance
+Ghoomar|ghoomar dance|ghumar
+Kalbelia|kalbeliya|kalbelia dance
+Bihu|bihu dance
+Yakshagana|yakshagana dance
+Kuthu|dappankuthu|koothu|dappan koothu|kuthu dance
+Kandyan dance|kandyan|ves dance
+Baila|baila dance
+Peacock dance|dai peacock dance
+Guozhuang|tibetan circle dance|guozhuang dance
+Plaza dancing|guangchang wu|chinese square dancing|chinese plaza dance|plaza dance
+Ganggangsullae|ganggangsulae|ganggangsullae dance
+Salpuri|salpuri dance
+Seungmu|seungmu dance
+Awa Odori|awa dance|awaodori
+Yosakoi|yosakoi dance
+Nihon buyo|nihonbuyo|buyo|japanese classical dance
+Eisa|eisa dance
+Para Para|parapara|para para dance
+Soran Bushi|soran|soran dance|soran bushi dance
+Pendet|pendet dance
+Jaipongan|jaipong|jaipongan dance
+Poco-poco|poco poco|poco poco dance
+Zapin|zapin dance
+Joget|joget dance
+Singkil|singkil dance
+Itik-itik|itik itik|itik itik dance
+Maglalatik|maglalatik dance
+Khon|khon dance
+Lakhon|lakhon dance
+Poi|poi dance|poi spinning
+Kapa haka|kapahaka|kapa haka dance
+Siva|siva samoa|samoan siva|siva dance
+Sasa|sasa dance
+Fa'ataupati|faataupati|samoan slap dance|slap dance
+Taualuga|taualuga dance
+Tamure|tamouré|tahitian dance|ori tahiti|otea|ote'a
+Meke|meke dance
+Tau'olunga|tauolunga|tauolunga dance
+Lakalaka|lakalaka dance
+Corroboree|corroboree dance
+Fire knife dance|siva afi|fire knife
+
+[drop]
+# ---- wrong spellings
+gigue|jig
+galop|gallop
+keening|moan
+# ---- the same dance twice (the hand-written answer keeps the name)
+square dancing
+krumping
+pole dancing
+lyrical dance
+clog dance
+b-boying
+pavan
+country dancing
+body rolling
+twerking
+# ---- not school-safe
+twerk
+grinding
+grind
+bumping
+freaking
+lap dance
+exotic dance
+bump and grind
+booty shake
+slow grind
+slow wind
+hip thrust
+hip roll
+cage dancing
+burlesque
+mapouka
+sandungueo
+bargirl
+gyrate
+winding
+whining
+# ---- not dances: art forms, genres and loose words the data pulled in
+graffiti
+fiction
+satire
+vaporwave
+sculpture
+visual arts
+stick figure
+calligraphy
+portrait
+music genre
+silhouette
+web series
+caricature
+impressionism
+still life
+pastoral
+abstract art
+ascii art
+self-portrait
+performance art
+pixel art
+apotheosis
+contemporary art
+leap
+slice of life
+happening
+stomp
+digital art
+twirl
+choreography
+street art
+pastiche
+figurative art
+folk art
+emblem
+rock art
+fan art
+political cartoon
+literary genre
+conceptual art
+outsider art
+keening
+kabuki
+profile portrait
+solarpunk
+suspense
+panorama
+constructivism
+paleoart
+ai art
+retrofuturism
+chinese calligraphy
+wood carving
+vanitas
+charge
+lament
+ceramic art
+psychedelic art
+style
+escapology
+scenic design
+found object
+textile arts
+detournement
+concept art
+decorative arts
+marine art
+culture jamming
+assemblage
+gesamtkunstwerk
+enso
+azulejo
+historicism
+blazon
+bhavacakra
+snake charmer
+land art
+carving
+computer art
+paper doll
+christian art
+line art
+text-to-image model
+tree of life
+video art
+ancient art
+generative art
+religious art
+buddhist art
+kinetic art
+artists book
+public art
+zoomorphism
+immersion
+tricking
+graphic arts
+roman mosaic
+tribal art
+commercial art
+tronie
+stone sculpture
+lyricism
+animal art
+string art
+video essay
+community art
+child art
+penjing
+figure drawing
+new media art
+electronic art
+lubok
+emakimono
+courtroom sketch
+funerary art
+cityscape
+idyll
+indigenismo
+environmental art
+sound art
+fractal art
+indigenous australian art
+interactive art
+video installation
+food art
+veduta
+internet art
+coptic art
+animal style
+geometric abstraction
+nose art
+botanical illustration
+donor portrait
+genre art
+feminist art
+bai choi
+bijin-ga
+chindogu
+gyotaku
+slavic paper cutting
+roman portraiture
+singerie
+mingei
+yakusha-e
+fantastic art
+gzhel
+lyrical abstraction
+site-specific art
+military art
+contemporary circus
+okubi-e
+yayue
+biomorphism
+action art
+monumental art
+light art
+nishiki-e
+son et lumiere
+algorithmic art
+transgressive art
+byzantine mosaics
+ecological art
+led art
+Đờn ca tài tử
+urushi-e
+chaekgeori
+bodegon
+avadhanam
+microbial art
+zhostovo painting
+auricular style
+ephemeral art
+yokohama-e
+jera
+systems art
+artivism
+bioart
+vegetable carving
+surimono
+imigongo
+micrography
+soviet nonconformist art
+visionary art
+space art
+anime and manga
+uchiwa-e
+radio art
+fourth dimension in art
+divertimento
+corps de ballet
+floorwork
+
+[show]
+gigue|Jig
+slow dancing|Slow dance
+soulja boy|Crank That (Soulja Boy)

@@ -91,9 +91,9 @@ bunny
 # Nothing to write: Taran, Kenai, Gantu, Basil and the like are light hand-written answers, deep already.
 
 [gem]
-# The "yoo-hoo, big summer blowout" shopkeeper, Esmeralda's goat, the pink shape-shifter from Treasure Planet,
-# the fire salamander of Frozen 2, the kind llama herder of The Emperor's New Groove, and the munchings-and-
-# crunchings creature of The Black Cauldron.
+# The trading-post owner with the sauna in Frozen, Esmeralda's goat, the pink shape-shifter from Treasure Planet,
+# the fire salamander of Frozen 2, the kind llama herder of The Emperor's New Groove, and the furry, apple-loving
+# creature of The Black Cauldron.
 oaken
 djali
 morph

@@ -1,0 +1,6 @@
+prompt: 831 | Name a word with four consonants in a row (like STRENGTH)
+# List "@words", filter [bcdfghjklmnpqrstvwxz][bcdfghjklmnpqrstvwxz][bcdfghjklmnpqrstvwxz][bcdfghjklmnpqrstvwxz]. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.

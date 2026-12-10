@@ -128,7 +128,7 @@ element of
 
 [add]
 # ---- more spellings for answers the list already has
-plus|plus symbol|positive sign|positive|adding sign|and sign plus
+plus|plus symbol|positive sign|positive|adding sign
 minus|minus symbol|negative sign|negative|dash|hyphen|takeaway sign
 times|times symbol|multiplication symbol|multiplication cross|cross|multiplied by|timesing sign|x sign
 divide|division symbol|divide sign|divide symbol|dividing sign
@@ -175,7 +175,7 @@ subset|subset of|subset sign|subset symbol|proper subset|is a subset of
 empty set|empty set symbol|null set symbol|slashed zero|o with a slash
 y|variable y|letter y
 n|variable n|natural numbers|natural numbers symbol|set of natural numbers|letter n
-i|imaginary number|imaginary i|imaginary|iota imaginary
+i|imaginary number|imaginary i|imaginary
 e|euler's number|euler number|natural base|exponential constant|eulers constant
 hash|octothorpe|number symbol|hash sign|hash symbol
 caret|hat|circumflex|power sign|up caret|to the power of sign|exponent caret
@@ -195,7 +195,7 @@ partial derivative|partial|curly d|partial d|partial sign|partial differential|r
 identical to|identical|equivalent to|identity sign|equivalence sign|three lines|triple equals|is identical to|equivalence
 for all|for all sign|universal quantifier|upside down a|for every|for any|turned a|for each
 there exists|there exists sign|existential quantifier|backwards e|exists|there is|turned e|reversed e
-mean bar|overline|overbar|bar over|x-bar|bar|mean symbol|macron
+mean bar|overline|overbar|bar over|x-bar|mean symbol|macron
 theta|theta symbol
 alpha|alpha symbol
 beta|beta symbol
@@ -244,15 +244,14 @@ Much greater than|much greater|double greater than|far greater than
 Much less than|much less|double less than|far less than
 Defined as|colon equals|is defined as|definition sign|equal by definition|triangle equals|defined to be|delta equals
 Double colon|proportion sign|as sign|proportion symbol
-Vertical bar|divides|pipe|such that|given|given that|divides sign|vertical line|conditional bar
+Vertical bar|pipe|is a factor of|such that|given|given that|divides sign|vertical line|conditional bar
 Does not divide|not divides|does not divide sign
 Not parallel|not parallel sign
 Asymptotically equal|asymptotic to|asymptotically equal to|tilde equals
-Not less than|not greater than|neither less nor greater
 # ---- brackets and marks above a letter
 Square brackets|square bracket|box brackets|closed interval|interval brackets
 Curly brackets|braces|curly braces|set brackets|brace|curly bracket|squiggly brackets|set braces
-Angle brackets|chevrons|bra ket|bra-ket|angle bracket|pointy brackets|inner product brackets
+Angle brackets|chevrons|dirac notation|angle bracket|pointy brackets|inner product brackets
 Floor|floor function|floor brackets|floor symbol|floor sign|round down brackets
 Ceiling|ceiling function|ceiling brackets|ceiling symbol|ceiling sign|round up brackets
 Norm|double bars|norm bars|double vertical bar|double vertical bars
@@ -328,7 +327,7 @@ Probability|p of a|p(a)|probability sign|probability of|pr
 Variance|sigma squared|var|variance sign
 Chi squared|chi-squared|chi square|chi squared sign
 Null hypothesis|h0|h nought|h zero|h naught|h sub zero
-P hat|hat symbol|estimate hat|estimator hat|y hat
+Estimate hat|p hat|y hat|hat symbol|estimator hat
 
 [drop]
 

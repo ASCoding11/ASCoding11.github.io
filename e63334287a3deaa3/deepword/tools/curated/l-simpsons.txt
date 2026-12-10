@@ -151,7 +151,7 @@ mr burns|mr burn|mister burns|monty|montgomery|c montgomery burns the boss|mr sn
 krusty the clown|krusty the clown show|crusty the clown|krusty clown|crusty
 milhouse|millhouse|milhous|mill house|milhouse vanhouten|millhouse van houten
 smithers|smither|waylon
-moe|moe the bartender|mo|moe sizlak|moe syzlak|moe szyslack
+moe|moe the bartender|mo|moe sizlak|moe syzlak|moe szyslack|the bartender
 chief wiggum|chief wiggam|wiggam|clancy|chief wigum|officer wiggum
 ralph wiggum|ralph wiggam|ralphie|ralph wigum
 principal skinner|seymour|skiner|principle skinner
@@ -159,7 +159,7 @@ nelson|nelson munz|nelson the bully|nelson muntz the bully
 sideshow bob|side show bob|sideshow bob terwilliger|bob
 barney|barney gumbel|barney gumbell|barney the drunk|plow king
 apu|apu nahasapeemapetilon|apu nahasapeemapetilan|apu from the kwik e mart|appu
-grandpa simpson|abe|grampa abe|grandpa abe|abe simpson the grandpa|gramps
+grandpa simpson|abe|grampa abe|grandpa abe|abe simpson the grandpa|gramps|homers dad|homers father
 lenny|lenny leonard|lenny and carl|lenford leonard
 carl|carl carlsen|carlton carlson
 itchy|itchy and scratchy|itchy the mouse|itchy and scratchy show
@@ -172,7 +172,7 @@ patty|patty bouvier|patricia maleficent bouvier|patricia bouvier|aunt patty|patt
 selma|selma bouvier|aunt selma|selma bouvier terwilliger
 sideshow mel|side show mel
 snowball|snowball v|snowball 5|snowball the cat|the simpsons cat|snowball two
-otto|otto the bus driver|bus driver otto
+otto|otto the bus driver|bus driver otto|bus driver|the bus driver
 professor frink|prof frink|proffesor frink
 dr hibbert|doctor hibbert|dr hibert
 dr nick|doctor nick
@@ -183,7 +183,7 @@ martin prince|martin prince jr
 jimbo jones|jimbo the bully
 sherri and terri|sherri|terri|sherri mackleberry|terri mackleberry|sherry and terry|the twins
 superintendent chalmers|superintendant chalmers|super intendent chalmers
-mayor quimby|mayor joe quimby|mayor diamond joe quimby
+mayor quimby|mayor joe quimby|mayor diamond joe quimby|the mayor
 kent brockman|kent brockmen
 troy mcclure|troy mclure|troy maclure
 lionel hutz|lionel huts
@@ -197,12 +197,12 @@ kang|kang and kodos|the aliens
 lunchlady doris|lunch lady|lunch lady doris the cook
 miss hoover|ms hoover|mrs hoover
 disco stu|disco stew
-rainier wolfcastle|ranier wolfcastle
-sea captain|the sea captain|captain mcallister|c w mcallister|the captain
+rainier wolfcastle|ranier wolfcastle|wolfcastle
+sea captain|the sea captain|captain mcallister|c w mcallister|the captain|horatio mccallister|horatio mcallister
 crazy cat lady|the crazy cat lady|cat lady
-mona simpson|grandma simpson|homers mom|homers mother
-kirk van houten|kirk
-luann van houten|luann
+mona simpson|grandma simpson|homers mom|homers mother|mona
+kirk van houten|kirk|mr van houten|milhouses dad
+luann van houten|luann|mrs van houten|milhouses mom
 agnes skinner|agnes|mrs skinner|skinners mom|skinners mother
 gil|gil gunderson|ol gil|old gil
 uter|uter zorker|üter
@@ -259,6 +259,11 @@ laura powers|laura
 mindy simmons|mindy
 lurleen lumpkin|lurleen
 cecil terwilliger|cecil
+gino terwilliger|gino
+greta wolfcastle|greta
+sarah wiggum|mrs wiggum
+bernice hibbert|mrs hibbert
+helen lovejoy|mrs lovejoy
 drederick tatum|tatum
 lindsey naegle|lindsey nagle
 dewey largo|largo

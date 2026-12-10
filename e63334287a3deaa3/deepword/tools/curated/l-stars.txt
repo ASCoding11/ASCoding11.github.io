@@ -79,21 +79,11 @@ ross 128
 gliese 581
 luhman 16
 61 cygni
-dschubba
 phecda
 megrez
 caph
 mirach
 almach
-wezen
-menkar
-diphda
-algieba
-sadr
-nunki
-vindemiatrix
-alnair
-peacock
 kepler 452
 kepler 186
 beta pictoris
@@ -129,7 +119,7 @@ kepler 16
 
 [add]
 # ---- more spellings for answers the list already has
-sun|our sun|sol star|helios|sunne|soleil|el sol|our star|sun star|solar
+sun|our sun|sol star|helios|soleil|el sol|our star|sun star
 north star|polaris a|alpha ursae minoris|lodestar|lode star|stella polaris|polar star|northern star|polarus|polaris star|guiding star|alpha umi
 sirius|alpha canis majoris|sirus|serius|syrius|sirious|alpha cma|sothis|sirius star
 betelgeuse|alpha orionis|betelgeuese|betelgeuce|betelguise|betleguese|bettlejuice|beetle juice|betalgeuse|betelgeux|beteljuice|beatlejuice|alpha ori
@@ -140,7 +130,7 @@ rigel|beta orionis|rigal|riegel|rigle|beta ori|rigel a
 arcturus|alpha bootis|arcturis|arcturas|arctaurus|arturus|arktouros|alpha boo
 aldebaran|alpha tauri|aldebran|aldeberan|alderbaran|aldebaron|eye of the bull|bulls eye|alpha tau
 antares|alpha scorpii|antaries|antarus|anteres|heart of the scorpion|rival of mars|alpha sco
-canopus|alpha carinae|canopis|kanopus|canopas|suhail star
+canopus|alpha carinae|canopis|kanopus|canopas
 capella|alpha aurigae|capela|cappella|goat star|alpha aur
 altair|alpha aquilae|altaire|altar star|altiar|alpha aql
 deneb|alpha cygni|denab|denneb|alpha cyg
@@ -275,7 +265,7 @@ Iklil|rho scorpii
 Jabbah|nu scorpii
 Alniyat|sigma scorpii|al niyat
 Paikauhale|tau scorpii
-Larawag|epsilon scorpii|wei star
+Larawag|epsilon scorpii
 Xamidimura|mu1 scorpii
 Pipirima|mu2 scorpii
 Fuyue|g scorpii
@@ -373,7 +363,7 @@ Haedus|eta aurigae|hoedus ii
 Saclateni|zeta aurigae|sadatoni|hoedus i
 Hassaleh|iota aurigae|kabdhilinan
 Mahasim|theta aurigae
-Atik|omicron persei|omicron persei 8
+Atik|omicron persei
 Menkib|xi persei
 Miram|eta persei
 Misam|kappa persei
@@ -491,119 +481,119 @@ Tonatiuh|hd 104985
 Ogma|hd 149026
 # ---- names chosen by public vote for stars with planets
 Absolutno|xo 5
-Alasia|hd 168746
-Amadioha|hd 43197
+Alasia
+Amadioha
 Amansinaya|wasp 34
 Anadolu|wasp 52
-Aniara|hd 102956
-Arcalis|arcalís|hd 131496
+Aniara
+Arcalis|arcalís
 Atakoraka|wasp 64
-Axolotl star|axólotl|hd 224693
-Ayeyarwady|hd 18742
+Axolotl star|axólotl
+Ayeyarwady
 Baekdu|8 ursae minoris
-Belel|hd 181720
-Belenos|bélénos|hd 8574
+Belel
+Belenos|bélénos
 Berehynia|hat p 15
-Bibha|bibhā|hd 86081
-Bosona|hd 206610
-Bubup|hd 38283
-Buna|hd 16175
-Ceibo|hd 63454
+Bibha|bibhā
+Bosona
+Bubup
+Buna
+Ceibo
 Chaophraya|wasp 50
 Chason|chasoň|hat p 5
-Chechia|hd 192699
-Citadelle|hd 1502
-Citala|citalá|hd 52265
-Cocibolca|hd 4208
-Dingolay|hd 96063
+Chechia
+Citadelle
+Citala|citalá
+Cocibolca
+Dingolay
 Diwo|dìwö|wasp 17
 Diya|wasp 72
-Dofida|hd 117618
+Dofida
 Dombay|hat p 3
-Ebla|hd 218566
-Emiw|hd 7199
-Felixvarela|felix varela|bd 17 63
-Flegetonte|hd 102195
-Formosa|hd 100655
+Ebla
+Emiw
+Felixvarela|felix varela
+Flegetonte
+Formosa
 Franz|hat p 14
-Funi|hd 109246
-Gakyid|hd 73534
+Funi
+Gakyid
 Gloas|wasp 13
-Gumala|hd 179949
-Hoggar|hd 28678
+Gumala
+Hoggar
 Horna|hat p 38
-Hunahpu|hunahpú|hd 98219
+Hunahpu|hunahpú
 Hunor|hat p 2
-Illyrian|hd 82886
-Inquill|hd 156411
-Intan|hd 20868
+Illyrian
+Inquill
+Intan
 Irena|wasp 38
-Itonda|hd 208487
-Kalausi|hd 83443
-Kamuy|hd 145457
-Karaka|hd 137388
-Kaveh|hd 175541
-Koeia|hip 12961
+Itonda
+Kalausi
+Kamuy
+Karaka
+Kaveh
+Koeia
 Koit|xo 4
 Lerna|hat p 42
-Liesma|hd 118203
-Lionrock|hd 212771
-Lucilinburhuc|hd 45350
-Lusitania|lusitânia|hd 45652
-Macondo|hd 93083
-Mago|hd 32518
-Mahsati|hd 152581
+Liesma
+Lionrock
+Lucilinburhuc
+Lusitania|lusitânia
+Macondo
+Mago
+Mahsati
 Malmok|wasp 39
 Marohu|márohu|wasp 6
 Mazaalai|hat p 21
 Moldoveanu|xo 1
-Monch|mönch|hd 130322
+Monch|mönch
 Montuno|wasp 79
 Morava|wasp 60
 Moriah|hat p 23
-Mouhoun|hd 30856
+Mouhoun
 Mpingo|wasp 71
 Muspelheim|hat p 29
 Naledi|wasp 62
-Nasti|násti|hd 68988
-Natasha|hd 85390
-Nenque|hd 6434
-Nervia|hd 49674
-Nikawiy|hd 136418
-Nosaxa|hd 48265
-Nushagak|hd 17156
+Nasti|násti
+Natasha
+Nenque
+Nervia
+Nikawiy
+Nosaxa
+Nushagak
 Nyamien|wasp 15
 Parumleo|wasp 32
 Petra|wasp 80
-Phoenicia|hd 192263
-Pincoya|hd 164604
+Phoenicia
+Pincoya
 Pipoltr|tres 3
-Poerava|hd 221287
-Rapeto|hd 153950
-Rosaliadecastro|rosalía de castro|rosalia de castro|hd 149143
-Sagarmatha|hd 100777
-Samaya|sāmaya|hd 205739
+Poerava
+Rapeto
+Rosaliadecastro|rosalía de castro|rosalia de castro
+Sagarmatha
+Samaya|sāmaya
 Sansuna|hat p 34
-Shama|hd 99109
-Sharjah|hip 79431
-Sika|hd 181342
-Solaris|bd+14 4559
+Shama
+Sharjah
+Sika
+Solaris
 Sterrennacht|hat p 6|starry night star
-Stribor|hd 75898
+Stribor
 Taika|hat p 40
 Tangra|wasp 21
-Tapecue|hd 63765
+Tapecue
 Tevel|hat p 9
-Timir|hd 148427
+Timir
 Tislit|wasp 161
 Tojil|wasp 22
 Tuiren|hat p 36
-Tupa|tupã|hd 108147
-Tupi|hd 23079
-Uklun|hd 102117
-Uruk|hd 231701
-Xihe|hd 173416
-Alruba|hd 161693
+Tupa|tupã
+Tupi
+Uklun
+Uruk
+Xihe
+Alruba
 # ---- the neighbours: stars within a few dozen light years
 Luytens star|luyten star|gliese 273|luyten
 Ross 154|v1216 sagittarii
@@ -616,7 +606,7 @@ Groombridge 1830|argelanders star
 Struve 2398|gliese 725
 Kruger 60|dq cephei
 UV Ceti|luyten 726 8|bl ceti|luytens flare star
-YZ Ceti|gliese 54 1
+YZ Ceti|gliese 54.1|gj 54.1
 EZ Aquarii|gliese 866
 Gliese 1061|gj 1061
 Gliese 876|gj 876|il aquarii
@@ -630,7 +620,7 @@ Gliese 570|gj 570
 Gliese 1214|gj 1214|orkaria
 Gliese 12|gj 12
 Wolf 1061|gliese 628
-Wolf 1069|gj 1005
+Wolf 1069|gj 1253
 Wolf 424|fl virginis
 AD Leonis|gliese 388
 EV Lacertae|gliese 873
@@ -644,7 +634,6 @@ Beta Hydri|bet hydri
 82 Eridani|e eridani|82 g eridani
 70 Ophiuchi|70 oph
 Xi Bootis|xi boo
-Eta Cassiopeiae B|eta cas b
 18 Scorpii|18 sco|solar twin
 16 Cygni|16 cygni a|16 cygni b
 Beta Comae Berenices|beta comae
@@ -660,7 +649,6 @@ V354 Cephei
 KW Sagittarii|kw sgr
 AH Scorpii|ah sco
 Westerlund 1 26|westerlund 1-26|w26|westerlund 26
-WOH S170|woh s 170
 R Doradus|r dor
 CW Leonis|irc+10216|irc 10216
 Pistol Star|v4647 sagittarii|the pistol star
@@ -679,11 +667,10 @@ Przybylskis star|przybylski star|hd 101065|v816 centauri
 Earendel|whl0137 ls|earendil|morning star earendel|aerendel
 Icarus|macs j1149 lensed star 1|icarus star|ls1
 Godzilla|godzilla star|sunburst arc star
-Mothra|mothra star|eman 3
+Mothra|mothra star
 S2|s0 2|s02|s2 star|s0-2
 HE 1523 0901|he 1523-0901
 SMSS J0313|smss j031300 36 670839 3|smss j031300
-Sneden star|snedens star|cs 22892 052
 BPM 37093|lucy|diamond star|lucy star|v886 centauri
 # ---- famous variable, double and new stars
 Delta Cephei|del cephei|delta cep
@@ -711,7 +698,7 @@ Keplers star|kepler star|sn 1604|keplers supernova|keplers nova
 Sanduleak 69 202|sanduleak -69 202|sn 1987a|sanduleak
 # ---- dead stars: pulsars and other neutron stars
 Crab Pulsar|psr b0531+21|crab nebula pulsar|crab pulsar star
-Vela Pulsar|psr b0833 45|vela x
+Vela Pulsar|psr b0833 45|vela pulsar star
 Geminga|geminga pulsar
 PSR B1919+21|lgm 1|cp 1919|psr 1919+21|little green men 1|first pulsar
 Hulse Taylor pulsar|psr b1913+16|hulse-taylor binary|hulse taylor

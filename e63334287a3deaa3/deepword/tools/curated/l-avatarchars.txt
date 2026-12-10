@@ -371,6 +371,18 @@ Jargala
 # ---- Avatar Aang: The Last Airbender (2026 film)
 Tagah
 Yuddah
+# ---- groups the shows treat as one, and family words people type
+The Badgermoles|badgermoles|badger moles|badgermole
+The Freedom Fighters|freedom fighters
+Yu Yan Archers|the yu yan archers|yuyan archers
+Team Avatar|the gaang|gaang|the boomeraang squad
+bosco|basco
+fire lord ozai|zukos dad|zukos father
+azula|zukos sister
+hakoda|kataras dad|sokkas dad
+kya|kataras mom|sokkas mom
+tonraq|korras dad|korras father
+senna|korras mom|korras mother
 
 [drop]
 # The same person twice: "opal" is hand-written, so the data's second copy goes and its name becomes a spelling.

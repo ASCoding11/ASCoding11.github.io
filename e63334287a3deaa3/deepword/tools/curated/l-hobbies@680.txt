@@ -1,22 +1,106 @@
 prompt: 680 | Name a hobby that ends in -ing
-# List "hobbies", filter ing$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "hobbies", filter ing$. A line must pass the filter as it is written, so video games is "gaming" here,
+# theater is "acting" and astronomy is "stargazing". This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the same top as the open prompt, with the sports that happen to end in -ing moved up.
+reading
+drawing
+gaming
+--- 3
+painting
+cooking
+dancing
+singing
+baking
+swimming
+fishing
+--- 10
+running
+hiking
+gardening
+knitting
+writing
+biking
+camping
+skateboarding
+sewing
+collecting
+shopping
+skiing
+crocheting
+bowling
+surfing
+skating
+coding
+snowboarding
+horse riding
+traveling
+--- 30
+walking
+ice skating
+rock climbing
+woodworking
+exercising
+weightlifting
+boxing
+wrestling
+cheerleading
+golfing
+hunting
+acting
+stargazing
+sailing
+kayaking
+journaling
+coloring
+sketching
+doodling
+roller skating
+trampolining
+canoeing
+exploring
+sculpting
+scrapbooking
+coin collecting
+card collecting
+mountain biking
+scootering
+hula hooping
+rock collecting
+filmmaking
+go karting
+grilling
+quilting
+volunteering
+streaming
+thrifting
+binge watching
 
 [lure]
+# The -ing hobbies people reach for to be clever.
+stamp collecting
+bird watching
+birdwatching
+beekeeping
+geocaching
+metal detecting
+juggling
+paper folding
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Old crafts and odd pursuits whose names all end the right way.
+whittling
+mudlarking
+trainspotting
+glassblowing
+bell ringing
+bookbinding
+orienteering
+fly tying
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

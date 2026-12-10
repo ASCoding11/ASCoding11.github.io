@@ -167,7 +167,7 @@ banana|sliced banana|mashed banana|banana slices
 cream cheese|philadelphia|philly|soft cheese|schmear
 tomato|sliced tomato|grilled tomato|cherry tomatoes|tinned tomatoes|fried tomato|roasted tomatoes|grated tomato|pan con tomate|tomatos
 bacon|crispy bacon|streaky bacon|bacon bits|rashers
-margarine|marg|flora|i cant believe its not butter|stork|country crock|vegetable spread
+margarine|marg|flora|olive spread|bertolli|i cant believe its not butter|stork|country crock|vegetable spread
 fried egg|sunny side up egg|over easy egg|runny egg|fried eggs
 poached egg|poached eggs
 chocolate spread|choc spread
@@ -394,7 +394,7 @@ Liver|chicken livers|chicken liver
 Bone marrow|roasted bone marrow|marrow
 Foie gras
 Rillettes|pork rillettes
-Lardo
+Lardo|salo
 Bolognese|bolognese sauce|ragu|meat sauce
 Creamed chicken|chicken a la king
 Bovril
@@ -409,7 +409,7 @@ Lobster
 Sea urchin|uni
 Taramasalata|tarama|cod roe|smoked cod roe
 Mentaiko|pollock roe|mentai
-Fish roe|salmon roe|ikura|roe|tobiko
+Fish roe|salmon roe|ikura|roe|tobiko|red caviar
 Gentleman's Relish|patum peperium|anchovy paste|anchovy butter
 Fish paste|salmon paste|crab paste|bloater paste
 Potted shrimp|potted shrimps
@@ -468,3 +468,42 @@ Cheese and beans|beans and cheese
 Avocado and egg|egg and avocado
 Bacon and eggs|egg and bacon|bacon and egg
 Ham and cheese|cheese and ham
+# ---- more pairs people name as one topping
+Butter and jam|jam and butter|butter and jelly
+Peanut butter and honey|honey and peanut butter
+Nutella and banana|banana and nutella
+Cream cheese and jam|cream cheese and jelly
+Salmon and cream cheese|smoked salmon and cream cheese|lox and cream cheese
+Egg and cheese|cheesy eggs
+Cheese and marmite|marmite and cheese
+Vegemite and cheese|cheese and vegemite
+Pizza toppings|pizza toast|pizza sauce and cheese
+Tuna melt|tuna and cheese
+Chicken salad|chicken mayo
+Roasted vegetables|grilled vegetables|veggies|vegetables
+# ---- more spreads from around the world
+Cheez Whiz|cheese whiz|easy cheese
+Branston pickle|branston
+Piccalilli
+Horseradish
+Miso butter|miso
+Halva|halva spread|halwa
+Pekmez|grape molasses|carob molasses|tahini and molasses
+Kaymak|kajmak|bal kaymak
+Ajvar
+Lutenitsa|lyutenitsa
+Zacusca
+Eggplant caviar|aubergine caviar|vegetable caviar
+Ratatouille
+Liverwurst|liver sausage|braunschweiger|leberwurst|teewurst
+Cod liver
+Tinned fish|canned fish|conservas
+Lemon marmalade|grapefruit marmalade|three fruit marmalade
+Sorghum|sorghum syrup|cane syrup
+# ---- more old-fashioned things on toast
+Creamed tuna|tuna in white sauce|tuna mornay
+Creamed eggs|eggs goldenrod|eggs a la goldenrod
+Smoked oysters|oysters|angels on horseback
+Soft roes|herring roe|soft roe
+Steak tartare|beef tartare|tartare|tuna tartare
+Terrine|ham hock terrine

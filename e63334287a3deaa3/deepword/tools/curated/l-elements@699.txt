@@ -1,22 +1,165 @@
 prompt: 699 | Name a chemical element named after a person or a place
-# List "elements", filter ^(einsteinium|curium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|seaborgium|bohrium|meitnerium|roentgenium|copernicium|flerovium|oganesson|gadolinium|samarium|americium|europium|francium|germanium|polonium|californium|berkelium|dubnium|darmstadtium|hassium|nihonium|moscovium|tennessine|livermorium|scandium|gallium|ruthenium|rhenium|lutetium|hafnium|holmium|thulium|yttrium|ytterbium|terbium|erbium|strontium|magnesium|manganese|copper|indium|selenium|tellurium|helium|uranium|neptunium|plutonium|cerium|palladium|titanium|vanadium|thorium|promethium|tantalum|niobium|mercury)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "elements". The filter is a hand-written list of 62 names: real people, places on Earth, places in the sky and people of myth. The game asks this question twice (prompts 459 and
+# 699) with two different lists, so an answer could count on one day and be refused on another. Both prompts now
+# take the same 63 elements, checked one by one against where each name comes from:
+#   - 16 after a real person: the fourteen scientists from Curie to Oganessian (flerovium by way of the Flerov
+#     laboratory), and gadolinium and samarium by way of minerals named after Johan Gadolin and Vasili Samarsky
+#   - 30 after a place on the map: continents, countries, states and cities (americium, francium, californium,
+#     dubnium ...), their old or Latin names (gallium for Gaul, lutetium for Paris, hafnium for Copenhagen,
+#     holmium for Stockholm, ruthenium, rhenium for the Rhine, scandium, thulium for Thule), the four from the
+#     village of Ytterby, strontium from Strontian in Scotland, magnesium and manganese from Magnesia in Greece,
+#     and copper from Cyprus
+#   - 9 after a place in the sky: helium (the Sun), selenium (the Moon), tellurium (the Earth), mercury, uranium,
+#     neptunium, plutonium, cerium (Ceres) and palladium (Pallas)
+#   - 8 after a person of myth: titanium (the Titans), vanadium (Vanadis, a name of Freyja), thorium, promethium,
+#     tantalum, niobium (Niobe), cadmium (Cadmus, by way of an old word for zinc ore) and iridium (Iris)
+# This file adds cadmium and iridium, which neither list had, and takes out indium, which was on this one by mistake.
+# Kept out, though they sound right: indium (named for the indigo line in its spectrum, not for India), rhodium
+# (rose-coloured salts, not Rhodes), krypton (Greek for "hidden"), cobalt and nickel (goblins, not people).
+# The filter also knows first names only, so every answer is let in under all its spellings.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# The names nobody can miss.
+einsteinium
+californium
+americium
+--- 3
+curium
+francium
+germanium
+europium
+polonium
+nobelium
+tennessine
+--- 10
+# More scientists and more of the map, then the planets and the gods.
+copernicium
+plutonium
+uranium
+neptunium
+mercury
+fermium
+mendelevium
+rutherfordium
+bohrium
+berkelium
+moscovium
+nihonium
+oganesson
+lawrencium
+titanium
+helium
+thorium
+scandium
+gallium
+livermorium
+--- 30
+# Names a keen player works out (70).
+darmstadtium
+roentgenium
+seaborgium
+meitnerium
+dubnium
+hassium
+flerovium
+promethium
 
 [lure]
+# Ytterbium is the list's own lure: the "clever" Ytterby answer pays 30. (The other list lures that fit are ranked
+# above, where they belong.)
+
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# On the list's said list, and rare and correct finds here: who thinks of Magnesia for manganese, the Moon for
+# selenium, an asteroid for palladium, a Norse goddess for vanadium, Cadmus or the rainbow's goddess? (`check`
+# warns that these lines do nothing because the six have weight 1 or 2: they are needed all the same, or the
+# list's said list would rank them here.)
+manganese
+selenium
+palladium
+vanadium
+cadmium
+iridium
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Everyday or half-known names with a place or a person hidden inside: Cyprus in copper, a Scottish village in
+# strontium, a Greek district in magnesium, Copenhagen, Paris, Stockholm and the Rhine in their Latin names, and a
+# Finnish chemist in gadolinium.
+copper
+strontium
+magnesium
+hafnium
+lutetium
+holmium
+rhenium
+gadolinium
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# All 63, each under all its spellings. The filter itself has 61 of them: see the note at the top.
+helium
+magnesium
+scandium
+titanium
+vanadium
+manganese
+copper
+gallium
+germanium
+selenium
+strontium
+yttrium
+niobium
+ruthenium
+palladium
+cadmium
+tellurium
+cerium
+promethium
+samarium
+europium
+gadolinium
+terbium
+holmium
+erbium
+thulium
+ytterbium
+lutetium
+hafnium
+tantalum
+rhenium
+iridium
+mercury
+polonium
+francium
+thorium
+uranium
+neptunium
+plutonium
+americium
+curium
+berkelium
+californium
+einsteinium
+fermium
+mendelevium
+nobelium
+lawrencium
+rutherfordium
+dubnium
+seaborgium
+bohrium
+hassium
+meitnerium
+darmstadtium
+roentgenium
+copernicium
+nihonium
+flerovium
+moscovium
+livermorium
+tennessine
+oganesson
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Indium is named after the indigo-blue line in its spectrum, not after India or the Indies.
+indium

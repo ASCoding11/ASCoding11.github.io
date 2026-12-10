@@ -1,22 +1,179 @@
 prompt: 257 | Name a metal on the periodic table
-# List "elements", filter ^(gold|iron|silver|copper|sodium|calcium|aluminum|lead|uranium|potassium|magnesium|zinc|mercury|platinum|lithium|titanium|nickel|tin|plutonium|cobalt|chromium|manganese|beryllium|tungsten|radium|cesium|barium|bismuth|cadmium|gallium|rubidium|strontium|yttrium|zirconium|niobium|molybdenum|palladium|rhodium|ruthenium|indium|osmium|iridium|tantalum|hafnium|rhenium|thallium|scandium|vanadium|thorium|francium|lanthanum|cerium|neodymium|europium|gadolinium)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "elements". The filter is a hand-written list of 55 metals. The game's data already widens it to the 92
+# elements that chemists class as metals: everything except the seventeen non-metals, the six metalloids every
+# table agrees on (boron, silicon, germanium, arsenic, antimony, tellurium), astatine, and elements 117 and 118,
+# whose nature nobody has measured. Checked one by one (December 2026): nothing on it is wrong.
+# Polonium: most tables colour it as a metal and some school tables as a metalloid. It is taken here and under
+# "a non-metal or a metalloid" (prompt 458) as well, so no player is told off for what their own textbook says.
+# One thing the filter missed, fixed under [add]: it knows each metal's first name only, so "aluminium",
+# "caesium" or "wolfram" depended on luck. All 92 are let in again under every spelling.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# What a metal is to most people: treasure and the ironworks.
+gold
+iron
+silver
+--- 3
+copper
+aluminum
+lead
+tin
+zinc
+nickel
+titanium
+--- 10
+# The rest of the workshop and the jewellery box, then the soft metals of the first two columns that school
+# chemistry insists are metals too.
+platinum
+mercury
+sodium
+calcium
+lithium
+magnesium
+potassium
+uranium
+tungsten
+cobalt
+chromium
+plutonium
+manganese
+beryllium
+barium
+radium
+cesium
+bismuth
+palladium
+strontium
+--- 30
+# Known names that few people get to (70).
+gallium
+cadmium
+vanadium
+zirconium
+scandium
+rubidium
+iridium
+osmium
+neodymium
+thorium
+polonium
 
 [lure]
+# Molybdenum, francium, einsteinium, californium, americium and ytterbium are the list's own lures: the show-off
+# metals pay 30 here.
+
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Nothing to write: the forty-odd metals that no said line names are deep already.
+
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Metals that hide in things people own or have heard of: the precious metal in a car's exhaust cleaner, the one in
+# every phone's capacitors, the one in every touch screen, the superconducting-magnet metal, the poisoner's metal
+# of detective stories, the jet-engine metal, the spark in a lighter flint and the one injected for a body scan.
+rhodium
+tantalum
+indium
+niobium
+thallium
+rhenium
+cerium
+gadolinium
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Every metal, so that each one counts under all its spellings.
+lithium
+beryllium
+sodium
+magnesium
+aluminum
+potassium
+calcium
+scandium
+titanium
+vanadium
+chromium
+manganese
+iron
+cobalt
+nickel
+copper
+zinc
+gallium
+rubidium
+strontium
+yttrium
+zirconium
+niobium
+molybdenum
+technetium
+ruthenium
+rhodium
+palladium
+silver
+cadmium
+indium
+tin
+cesium
+barium
+lanthanum
+cerium
+praseodymium
+neodymium
+promethium
+samarium
+europium
+gadolinium
+terbium
+dysprosium
+holmium
+erbium
+thulium
+ytterbium
+lutetium
+hafnium
+tantalum
+tungsten
+rhenium
+osmium
+iridium
+platinum
+gold
+mercury
+thallium
+lead
+bismuth
+polonium
+francium
+radium
+actinium
+thorium
+protactinium
+uranium
+neptunium
+plutonium
+americium
+curium
+berkelium
+californium
+einsteinium
+fermium
+mendelevium
+nobelium
+lawrencium
+rutherfordium
+dubnium
+seaborgium
+bohrium
+hassium
+meitnerium
+darmstadtium
+roentgenium
+copernicium
+nihonium
+flerovium
+moscovium
+livermorium
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Nothing: every name on the filter's list is a metal.

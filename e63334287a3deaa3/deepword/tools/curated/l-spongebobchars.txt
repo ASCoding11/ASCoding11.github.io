@@ -260,6 +260,17 @@ GrandPat|grandpat star|grandpa star
 Ouchie
 Tinkle
 Pat-Tron|pat tron|patron
+# ---- more short names, and two more names from the show
+sam star|sam|patricks sister
+todd squarepants|todd
+chip plankton ii|chip
+clem plankton|clem
+norma rechid|norma
+ma cheeks|sandys mom
+pa cheeks|sandys dad
+randy cheeks|sandys brother|randy
+Cashina
+Judy
 
 [drop]
 # Doubles: the same fish under a second name (the name is kept as a spelling above).

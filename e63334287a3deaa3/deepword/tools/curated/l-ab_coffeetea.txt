@@ -133,10 +133,10 @@ cappuccino|capp|cappucino|capuccino|cappuchino
 espresso|shot of espresso|expresso|espresso shot|single espresso|caffe
 americano|caffe americano|cafe americano|iced americano
 mocha|caffe mocha|mocha latte|mochaccino|cafe mocha|moccha
-iced coffee|ice coffee|cold coffee|iced coffe
+iced coffee|ice coffee|cold coffee|iced coffe|caramel iced coffee|vanilla iced coffee|mocha iced coffee
 macchiato|espresso macchiato|caffe macchiato|machiato
 frappuccino|frap|frapp|frappucino|caramel frappuccino|mocha frappuccino|java chip frappuccino|frappachino
-cold brew|cold brew coffee|coldbrew|sweet cream cold brew|vanilla sweet cream cold brew
+cold brew|cold brew coffee|coldbrew|pumpkin cream cold brew|sweet cream cold brew|vanilla sweet cream cold brew
 flat white|flatwhite
 cortado|gibraltar
 drip coffee|filter coffee|brewed coffee|filtered coffee|batch brew
@@ -151,7 +151,7 @@ red eye|shot in the dark|depth charge|hammerhead
 cafe au lait|misto|caffe misto|cafe misto|milchkaffee
 cafe con leche|cafe com leite
 cafe cubano|cuban espresso
-turkish coffee|turk kahvesi|ibrik coffee|cezve coffee
+turkish coffee|turk kahvesi|ibrik coffee|cezve coffee|sand coffee|turkish sand coffee
 vietnamese iced coffee|vietnamese coffee|ca phe sua|cafe sua da
 breve|cafe breve
 nitro cold brew|nitro|nitro coffee
@@ -187,7 +187,7 @@ rooibos|red bush|redbush|rooibos tea|red tea
 hibiscus|hibiscus tea|agua de jamaica|karkade|sorrel|bissap|zobo
 yerba mate|mate tea|yerba
 english breakfast|english breakfast tea|breakfast tea
-lapsang souchong|lapsang|smoked tea
+lapsang souchong|lapsang|smoked tea|zhengshan xiaozhong
 genmaicha|brown rice tea|popcorn tea
 hojicha|houjicha|roasted green tea|hojicha latte
 pu-erh|puer|puerh|pu er
@@ -219,7 +219,7 @@ Half caff|half caf
 Iced latte|ice latte|iced vanilla latte|iced caramel latte
 Iced mocha|iced mocha latte
 Iced cappuccino|iced capp|ice capp
-Frappe|greek frappe|cafe frappe|nescafe frappe
+Frappe|greek frappe|cafe frappe|nescafe frappe|caramel frappe|mocha frappe
 Freddo|freddo espresso|freddo cappuccino
 Frozen coffee|blended coffee|ice blended|coolatta|coffee slushie
 Coffee milkshake|coffee shake
@@ -364,7 +364,7 @@ Shui xian|shui hsien|water sprite
 Flowering tea|blooming tea
 # ---- iced and fruit teas
 Lemon tea|iced lemon tea|tea with lemon|lemon iced tea|hong kong lemon tea
-Peach tea|peach iced tea
+Peach tea|peach iced tea|peach green tea|white peach tea
 Raspberry tea|raspberry iced tea
 Mango tea|mango iced tea|mango black tea
 Passion fruit tea|passion tea|passion tango
@@ -397,7 +397,7 @@ Doodh pati|doodh patti|dudh pati
 Cardamom tea|elaichi chai|cardamom chai
 Ginger chai|adrak chai
 # ---- herbal
-Ginger tea|lemon ginger tea|ginger lemon tea|honey ginger tea
+Ginger tea|lemon ginger tea|ginger lemon tea|honey ginger tea|saenggang cha|wedang jahe
 Spearmint tea|spearmint
 Honeybush
 Mate cocido
@@ -435,10 +435,101 @@ Sobacha|buckwheat tea|soba tea|memil cha
 Corn tea|oksusu cha|corn silk tea
 Jujube tea|daechu cha|red date tea
 Ginseng tea|insam cha
-Job's tears tea|yulmu cha
+Job's tears tea|yulmu cha|hatomugicha
 Eight treasure tea|ba bao cha|eight treasures tea
 Goji tea|goji berry tea|wolfberry tea
 Sakura tea|sakurayu|cherry blossom tea
+# ---- more from the big chains
+Double double|cream and sugar|triple triple|coffee with cream and sugar
+Dunkaccino
+Matcha lemonade|iced matcha lemonade|green tea lemonade
+Medicine ball|honey citrus mint tea|cold buster
+Oleato|olive oil coffee|olive oil latte
+Undertow
+# ---- more coffee from around the world
+Kahawa chungu
+Boiled coffee|kokkaffe|kokekaffe
+Perico
+Carioca
+Barbajada
+Coffee granita|granita di caffe|granita al caffe
+Mirra
+# ---- more tea from Africa and the Middle East
+Tea with pine nuts|the aux pignons
+Koshary tea|shai|egyptian tea
+Anise tea|yansoon|aniseed tea|star anise tea
+Fenugreek tea|helba
+Ataya|attaya|senegalese tea
+Kinkeliba
+Buchu tea
+# ---- more tea from South and Southeast Asia
+Kadha
+Tibetan sweet tea|cha ngamo
+Seven layer tea|seven color tea|saat rong cha
+Burmese milk tea|laphet yay
+Thai black iced tea|cha dam yen
+Lotus tea|tra sen
+Tra da|vietnamese iced tea
+Artichoke tea|tra atiso
+Teh c
+Three layer tea|teh c special
+Es teh|teh manis|teh botol|es teh manis
+Pandan tea
+Bael tea|bael fruit tea|matoom
+# ---- more Chinese and Taiwanese tea
+Liang cha|leung cha|chinese herbal tea|cooling tea|wong lo kat|wanglaoji
+Lei cha|thunder tea|pounded tea
+Gongfu tea|kung fu tea|gongfu cha
+Wuyi rock tea|yancha|tie luohan|rock tea
+Anji bai cha
+Liu an gua pian|melon seed tea
+Taiping houkui|monkey king tea
+Maojian|xinyang maojian
+Baozhong|pouchong
+Sun Moon Lake black tea|ruby 18|red jade
+# ---- more Japanese and Korean tea
+Tamaryokucha|guricha
+Kamairicha
+Wakoucha|japanese black tea
+Black soybean tea|kuromamecha|black bean tea
+Burdock tea|gobocha
+Plum tea|umecha|maesil cha
+Amacha|hydrangea tea
+Ssanghwa cha|ssanghwacha
+Solomon's seal tea|dunggeulle cha
+Quince tea|mogwa cha
+# ---- more herbal and flavoured tea
+Ivan chai|fireweed tea|koporye tea|willowherb tea
+Afternoon tea|afternoon blend
+Navajo tea|greenthread tea
+Cedar tea
+Boldo tea|boldo
+Muna tea|muna
+Emoliente
+Cerasee
+Soursop leaf tea
+Bay leaf tea
+Billy tea
+Lemon myrtle tea
+Kawakawa tea
+Valerian tea|valerian root tea
+Passionflower tea
+Catnip tea
+Mullein tea
+Red clover tea
+Hawthorn tea
+Olive leaf tea
+Mulberry leaf tea
+Guava leaf tea
+Saffron tea
+Apple cinnamon tea|apple spice tea
+Red Zinger|lemon zinger|zinger tea
+Throat coat|throat tea|throat comfort
+Pomegranate tea|pomegranate green tea
+Blackcurrant tea
+Vanilla tea|vanilla black tea
+Cacao tea|chocolate tea|cacao husk tea|cocoa shell tea
+Christmas tea|winter tea|holiday tea
 
 [show]
 tisane|Herbal tea

@@ -115,12 +115,12 @@ rainbow
 
 [add]
 # ---- short names and spellings for answers the list has
-percy jackson|percy jacson|persy jackson|seaweed brain|perseus|peter johnson|percy jakson
+percy jackson|percy jacson|persy jackson|seaweed brain|perseus|peter johnson|percy jakson|kelp head|water boy
 annabeth chase|annabeth|anabeth|annabeth chase jackson|wise girl|annabeth chace|annabelle
 grover underwood|grover the satyr|g man|grover underwod
 luke castellan|luke castelan|luke castellen
 thalia grace|thalia daughter of zeus|pinecone face
-nico di angelo|nico de angelo|nico diangelo|ghost king|neeks
+nico di angelo|nico de angelo|nico diangelo|ghost king|neeks|death breath
 clarisse la rue|clarisse larue|clarice|clarisse la roux
 tyson|tyson the cyclops
 chiron|mr brunner|kiron|chiron the centaur
@@ -132,13 +132,13 @@ bianca di angelo|bianca de angelo
 zoe nightshade|zoe nightshade the hunter
 charles beckendorf|charlie beckendorf
 silena beauregard|selena beauregard|silena
-travis stoll|travis
+travis stoll|travis|the stolls|stoll brothers|the stoll brothers|travis and connor stoll
 connor stoll|connor|conner stoll
 ethan nakamura|ethan
 kronos|cronus|cronos|chronos|saturn|the titan lord
-jason grace|jason grace son of jupiter
+jason grace|jason grace son of jupiter|sparky|superman
 piper mclean|piper mcclean|beauty queen
-leo valdez|leo valdes|repair boy
+leo valdez|leo valdes|repair boy|bad boy supreme|commander tool belt|supreme commander of the argo ii
 hazel levesque|hazel levesque daughter of pluto
 frank zhang|frank zang
 reyna|reyna ramirez arellano|praetor reyna|rara
@@ -194,6 +194,7 @@ typhon|typhoon
 Blackjack|black jack|blackjack the pegasus
 Hestia|vesta|lady hestia
 Nancy Bobofit|nancy
+Estelle Blofis|estelle|percys sister|percys baby sister
 Cerberus|cerebus|cerberous
 Charon|charon the ferryman|the ferryman
 The Furies|furies|the kindly ones|the three furies|kindly ones
@@ -306,12 +307,12 @@ Cacus
 Alabaster Torrington|alabaster
 Lamia
 Dr Claymore|howard claymore
-Halcyon Green|hal green
+Halcyon Green|hal green|hal
 # ---- The Heroes of Olympus
 Mellie|mellie hedge
 Chuck Hedge|chuck|baby chuck
 Tristan McLean|pipers dad
-Esperanza Valdez|leos mom
+Esperanza Valdez|leos mom|esperanza
 Aeolus
 Boreas
 Khione|chione
@@ -348,7 +349,7 @@ Arion|arion the horse
 Marie Levesque|queen marie|hazels mom
 Sammy Valdez|sammy
 Emily Zhang|franks mom
-Grandmother Zhang|franks grandmother
+Grandmother Zhang|franks grandmother|grandma zhang
 Bellona
 Otrera
 Kinzie
@@ -404,7 +405,7 @@ Harpocrates
 Luguselwa|lu
 Paolo Montes|paolo
 Chiara Benvenuti|chiara
-Damien White
+Damien White|damien
 Billie Ng
 Cecil Markowitz|cecil
 Olujime|jamie
@@ -436,7 +437,7 @@ Jack the Sword|jack|sumarbrander|sword of summer
 Halfborn Gunderson|halfborn
 Mallory Keen|mallory
 T.J.|thomas jefferson jr|tj
-Randolph Chase|uncle randolph
+Randolph Chase|uncle randolph|randolph
 Loki
 Thor
 Odin

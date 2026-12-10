@@ -1,38 +1,278 @@
 list: elements
 # Curated answers for the list "elements" (bank file l-elements.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# top of tools/curate.js. Prompts that use the list (all but the first have a filter, and their own prompt file):
 #   255 | Name a chemical element
 #   256 | Name a chemical element that ends in -ium   (filter ium$)
-#   257 | Name a metal on the periodic table   (filter ^(gold|iron|silver|copper|sodium|calcium|aluminum|lead|uranium|potassium|magnesium|zinc|mercury|platinum|lithium|titanium|nickel|tin|plutonium|cobalt|chromium|manganese|beryllium|tungsten|radium|cesium|barium|bismuth|cadmium|gallium|rubidium|strontium|yttrium|zirconium|niobium|molybdenum|palladium|rhodium|ruthenium|indium|osmium|iridium|tantalum|hafnium|rhenium|thallium|scandium|vanadium|thorium|francium|lanthanum|cerium|neodymium|europium|gadolinium)$)
-#   456 | Name a man-made (synthetic) chemical element   (filter ^(technetium|promethium|neptunium|plutonium|americium|curium|berkelium|californium|einsteinium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|dubnium|seaborgium|bohrium|hassium|meitnerium|darmstadtium|roentgenium|copernicium|nihonium|flerovium|moscovium|livermorium|tennessine|oganesson)$)
-#   457 | Name a radioactive chemical element   (filter ^(uranium|plutonium|radium|radon|polonium|thorium|francium|astatine|actinium|protactinium|technetium|promethium|neptunium|americium|curium|berkelium|californium|einsteinium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|dubnium|seaborgium|bohrium|hassium|meitnerium|darmstadtium|roentgenium|copernicium|nihonium|flerovium|moscovium|livermorium|tennessine|oganesson)$)
-#   458 | Name an element that is a non-metal or a metalloid   (filter ^(hydrogen|helium|carbon|nitrogen|oxygen|fluorine|neon|phosphorus|sulfur|chlorine|argon|selenium|bromine|krypton|iodine|xenon|radon|boron|silicon|germanium|arsenic|antimony|tellurium|astatine)$)
-#   459 | Name an element named after a person or a place   (filter ^(einsteinium|curium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|seaborgium|bohrium|meitnerium|roentgenium|copernicium|flerovium|oganesson|gadolinium|americium|californium|berkelium|francium|germanium|polonium|europium|scandium|gallium|ruthenium|nihonium|moscovium|tennessine|livermorium|dubnium|darmstadtium|hassium|yttrium|ytterbium|terbium|erbium|holmium|lutetium|hafnium|strontium|magnesium|copper|rhenium|thulium|samarium)$)
-#   460 | Name an element with six letters or fewer in its name   (filter ^(...|....|.....|......)$)
-#   699 | Name a chemical element named after a person or a place   (filter ^(einsteinium|curium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|seaborgium|bohrium|meitnerium|roentgenium|copernicium|flerovium|oganesson|gadolinium|samarium|americium|europium|francium|germanium|polonium|californium|berkelium|dubnium|darmstadtium|hassium|nihonium|moscovium|tennessine|livermorium|scandium|gallium|ruthenium|rhenium|lutetium|hafnium|holmium|thulium|yttrium|ytterbium|terbium|erbium|strontium|magnesium|manganese|copper|indium|selenium|tellurium|helium|uranium|neptunium|plutonium|cerium|palladium|titanium|vanadium|thorium|promethium|tantalum|niobium|mercury)$)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show elements prints them).
+#   257 | Name a metal on the periodic table   (a hand-written list of 55 names, widened to all 92 by the data)
+#   456 | Name a man-made (synthetic) chemical element   (a hand-written list of 28 names)
+#   457 | Name a radioactive chemical element   (a hand-written list of 37 names)
+#   458 | Name an element that is a non-metal or a metalloid   (a hand-written list of 24 names)
+#   459 | Name an element named after a person or a place   (a hand-written list of 45 names)
+#   460 | Name an element with six letters or fewer in its name   (filter: three to six characters)
+#   699 | Name a chemical element named after a person or a place   (a hand-written list of 62 names)
+#
+# A CLOSED SET (checked December 2026). The 118 elements the chemists' union IUPAC recognises, hydrogen to
+# oganesson. The last four were named in 2016 and nothing has been added since: laboratories in Japan and Russia
+# are trying for element 119 and nobody has made it yet. All 118 are in prompts.js, so there is no answer to add,
+# only spellings.
+#
+# THE SPELLINGS, and why they need care. A filter is tried on every spelling, so a spelling is also a decision
+# about "ends in -ium" and "six letters or fewer".
+#   - Both sides of the Atlantic: aluminum and aluminium, sulfur and sulphur, cesium and caesium were there already.
+#   - Older and other names a keen player may type: wolfram, quicksilver, brimstone, columbium, glucinium, the Latin
+#     names the symbols come from (natrium, kalium, ferrum, cuprum, argentum, stannum, stibium, aurum, plumbum), and
+#     the stand-in names the newest elements carried until they were named (ununbium ... ununoctium).
+#   - "chrome" and "silicone" are read as chromium and silicon: that is what the player means.
+#   - "element 33" and "element 100" to "element 118" complete the row the data began ("element 1" ... "element 99").
+#   - Slips of the pen for every element. The game guesses its way to a well-known answer but never to a deep one,
+#     so the rare elements need theirs written out.
+#   - No symbols are added. The data brought a handful written as number-and-symbol (29cu, 80hg): they stay, and the
+#     two prompts with a letter filter take out whatever slips through by them.
+# Taken out under [drop]: two brand names of medical devices that the data filed under copper, an ore filed under
+# niobium, "gad" for gadolinium, and two garbled stand-in names that were on the wrong elements.
+# Where a spelling lets an element into a letter question it does not belong to ("platinium" under -ium, "chrome"
+# under six letters), that prompt's own [drop] takes the element out again.
+#
+# HOW THE SCORES WORK HERE. [said] is every element a class of 100 would bring up for "name a chemical element",
+# in order: 63 of them. The eight lures are the "bet nobody says this" names that half the class says. The other
+# 47 are deep (90) with no line needed, because prompts.js gives them weight 1 or 2: the lanthanides, the far end
+# of the actinides, elements 104 to 116, and a dozen quiet metals (yttrium, niobium, rhodium, indium, tantalum ...).
+# Each prompt file then has its own order and its own gems: copper is the first metal anyone says and a rare find
+# for "named after a place".
 # Then: node tools/curate.js check elements
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The three everyone has known since primary school.
+hydrogen
+oxygen
+helium
+--- 3
+# What the body, the air, a ring and a salt shaker are made of.
+carbon
+gold
+nitrogen
+iron
+sodium
+silver
+neon
+--- 10
+# The rest of school chemistry: the first twenty of the table, the everyday metals, the famous dangerous ones.
+copper
+calcium
+lithium
+potassium
+uranium
+aluminum
+chlorine
+magnesium
+mercury
+lead
+zinc
+sulfur
+titanium
+argon
+fluorine
+plutonium
+krypton
+silicon
+platinum
+phosphorus
+--- 30
+# Past here an element scores 70 unless a prompt file places it: a name everybody has heard, said by few.
+nickel
+tin
+boron
+beryllium
+iodine
+xenon
+radon
+cobalt
+radium
+tungsten
+chromium
+arsenic
+manganese
+bromine
+barium
+cesium
+bismuth
+palladium
+strontium
+gallium
+selenium
+polonium
+germanium
+thorium
+vanadium
+scandium
+rubidium
+zirconium
+cadmium
+iridium
+osmium
+antimony
+neodymium
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The show-off names lots of people reach for: Einstein's element, the two with a place everyone knows in them,
+# the very last one on the table and its neighbour, the one from the "most reactive metal" videos, and the two
+# that are fun to say. They pay 30 wherever they fit, unless a prompt file ranks them.
+einsteinium
+californium
+americium
+oganesson
+tennessine
+francium
+molybdenum
+ytterbium
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# For "name a chemical element" itself: real depth that a keen player can reach. The first element ever made in a
+# laboratory, the rarest one in the Earth's crust, the one whose name means "hard to get", a tongue-twister, the
+# first element named after someone still alive, Copernicus, Copenhagen's metal and the parent of actinium.
+technetium
+astatine
+dysprosium
+praseodymium
+seaborgium
+copernicium
+hafnium
+protactinium
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to write: every element left over has weight 1 or 2 in prompts.js, so it is deep because no said line
+# names it. They are: yttrium, niobium, technetium, ruthenium, rhodium, indium, tellurium, lanthanum, cerium,
+# praseodymium, promethium, samarium, europium, gadolinium, terbium, dysprosium, holmium, erbium, thulium, lutetium,
+# hafnium, tantalum, rhenium, thallium, astatine, actinium, protactinium, neptunium, curium, berkelium, fermium,
+# mendelevium, nobelium, lawrencium, rutherfordium, dubnium, seaborgium, bohrium, hassium, meitnerium, darmstadtium,
+# roentgenium, copernicium, nihonium, flerovium, moscovium, livermorium.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- spellings only (see the note at the top). Other names first, then slips of the pen.
+hydrogen|hydrogan|hyrdogen|hydorgen|hydrogne
+helium|hellium|helim|hilium
+lithium|lithiam|litium|lithim
+beryllium|glucinium|beryllum|berilium|beryllim
+boron|borron|borone
+carbon|carbone|carben|karbon
+nitrogen|nitrogan|nitogen|nitrogne|nitrgen
+oxygen|oxygene|oxagen|oxogen|oxyegn|oxygn
+fluorine|flurine|fluroine|flourin
+sodium|natrium|sodim|sodeum
+magnesium|magnesum|magneseum|magnisum
+aluminum|aluminuim|alumnium|aluminim|alumminum
+silicon|silicone|silcon|sillicon
+phosphorus|phospherus|phosphrus|fosforus
+sulfur|sulfar|sulphor|sulpur
+chlorine|cholrine|chloreen
+argon|argone
+potassium|kalium|potassim
+calcium|callcium|kalcium|calicum
+scandium|scandum|skandium|scanduim
+titanium|titanuim|tytanium
+vanadium|vanadum|vandium|venadium|vanaduim
+chromium|chrome|chromuim|chromeum|chromum
+manganese|manganes|mangenese|manganeze|mangnese
+iron|ferrum|iorn
+cobalt|kobalt|cobault
+nickel|nickal|nickell
+copper|cuprum|cooper|coppar
+zinc|zinck|zync
+gallium|galliam|gallum|galluim
+germanium|germanum|germainium|germanuim
+arsenic|arsinic|arsenec|arcenic|element 33
+selenium|selenum|sellenium|selenuim
+bromine|bromeen|bromiene
+krypton|kryptan|krypten
+rubidium|rubidiam|rubidim|rubiduim
+strontium|strontum|strontuim|stronsium
+yttrium|yttrum|yitrium|ittrium|yttriam
+zirconium|zirconum|zirconuim|zerconium|zirkonium
+niobium|niobum|niobiam|neobium|niobuim
+molybdenum|molybdenem|molybdenun|molydenum|molybdeum
+technetium|technetum|tecnetium|technetiam|technicium
+ruthenium|rutheniam|ruthinium|ruthenuim
+rhodium|rodium|rhodiam|rhodum|rhoduim
+palladium|palladum|pallidium|palladuim
+silver|argentum|silvar|sivler
+cadmium|cadmum|cadnium|kadmium
+indium|indiam|indum|induim
+tin|stannum
+antimony|stibium|antimonie|antimoni|antomony
+tellurium|tellurum|telluriam|telerium|telluruim
+iodine|idoine|iodinne|ioidine
+xenon|xenan|xeon
+cesium|cesiam|caesiam|caesuim|ceseum
+barium|barum|baruim|berium
+lanthanum|lanthanam|lanthenum|lanthinum|lantanum
+cerium|ceriam|cerum|ceruim|serium
+praseodymium|praseodymum|praseodymiam|prasodymium|praseodium
+neodymium|neodymum|neodymiam|neodyium
+promethium|promethiam|promithium|prometheum|prometium
+samarium|samariam|samarum|samaruim|sumarium
+europium|europiam|europum|europeum|europuim
+gadolinium|gadoliniam|gadolinuim|gadollinium
+terbium|terbiam|terbum|terbuim|turbium
+dysprosium|dysprosum|dysprosuim|dysprossium|dysporsium
+holmium|holmiam|holmum|holmuim|holmeum
+erbium|erbiam|erbum|erbuim
+thulium|thuliam|thulum|thuluim|thullium|tulium
+ytterbium|ytterbum|ytterbiam|iterbium|yttirbium
+lutetium|lutetum|lutetiam|lutitium|lutesium
+hafnium|hafniam|hafnuim|halfnium
+tantalum|tantalam|tantulum|tantelum
+tungsten|tungstun|tungstin|tungesten
+rhenium|rheniam|rhenum|renium|rhenuim
+osmium|osmiam|osmum|osmuim|ozmium
+iridium|iridiam|iriduim
+platinum|platinun|plattinum|platinim
+gold|aurum
+mercury|quick silver|mercery|murcury|mercurie|mecury
+thallium|thalliam|thallum|thalluim
+lead|plumbum
+bismuth|bismouth|bismath|bismut|bismuthe
+polonium|polonum|polonuim|pollonium
+astatine|astatene|astitine|astateen|astatyne
+radon|raddon|radan
+francium|franciam|francum|francuim|fransium
+radium|radum|raduim|raidium
+actinium|actiniam|actinum|actinuim|actineum
+thorium|thoriam|thorum|thoruim|thoreum
+protactinium|protactiniam|protactinuim|protactineum
+uranium|uranum|urainium
+neptunium|neptuniam|neptunum|neptunuim|neptuneum
+plutonium|plutonum|plutoneum
+americium|americuim|amerisium|americanium
+curium|curiam|curum|curuim|cureum
+berkelium|berkeliam|berkeluim|berkellium|berklium
+californium|californum|californuim|califonium
+einsteinium|einsteiniam|einstinium|einsteinuim|einsteineum
+fermium|fermiam|fermum|fermuim|firmium|element 100
+mendelevium|mendeleviam|mendelivium|mendelevuim|element 101
+nobelium|nobeliam|nobeluim|nobellium|element 102
+lawrencium|lawrenciam|lawrencuim|laurencium|lawrensium|element 103
+rutherfordium|ruthefordium|rutherforduim|rutherfordeum|element 104
+dubnium|dubniam|dubnum|dubnuim|element 105
+seaborgium|seaborgiam|seaborguim|seaborgeum|seborgium|element 106
+bohrium|bohriam|bohrum|bohruim|borium|element 107
+hassium|hassiam|hassum|hassuim|hasium|element 108
+meitnerium|meitneriam|meitneruim|meitnirium|mitnerium|element 109
+darmstadtium|ununnilium|darmstadtiam|darmstadtum|darmstadtuim|element 110
+roentgenium|unununium|roentgeniam|roentgenuim|rentgenium|element 111
+copernicium|ununbium|coperniciam|copernicuim|kopernicium|copernisium|element 112
+nihonium|ununtrium|nihoniam|nihonuim|nihoneum|element 113
+flerovium|ununquadium|fleroviam|flerovuim|fleruvium|florovium|element 114
+moscovium|ununpentium|moscoviam|moscovuim|moskovium|element 115
+livermorium|ununhexium|livermoriam|livermoruim|livermoreum|element 116
+tennessine|ununseptium|tennessin|tennessene|tennisine|element 117
+oganesson|ununoctium|oganneson|oganessan|oganession|element 118
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Spellings that came with the data and are not names of the element.
+copper|tatum t|cu 7
+niobium|columbite
+gadolinium|gad
+copernicium|ununnunium
+nihonium|ununnubium
 
 [show]
-# A better name to show for an answer: answer|Shown Name

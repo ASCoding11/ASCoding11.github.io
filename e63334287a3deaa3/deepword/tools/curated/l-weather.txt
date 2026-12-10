@@ -1,0 +1,321 @@
+list: weather
+# Curated answers for the list "weather" (bank file l-weather.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   269 | Name a kind of weather
+# What counts: anything a forecast or a look out of the window would call the weather - conditions (sunny, muggy),
+# everything that falls (rain, graupel), storms, named winds, fog and frost, fronts and pressure systems, the lights
+# and arcs weather puts in the sky, and the cloud types prompts.js already takes. Seasons and climates do not count.
+# Then: node tools/curate.js check weather
+
+[said]
+# What people actually say, most said first: the forecast icons, then the storms.
+rain
+sunny
+snow
+--- 3
+wind
+cloudy
+storm
+hail
+thunder
+lightning
+fog
+--- 10
+tornado
+hurricane
+hot
+cold
+sleet
+thunderstorm
+blizzard
+drizzle
+humid
+frost
+mist
+rainbow
+overcast
+heat wave
+warm
+freezing
+flood
+drought
+breeze
+monsoon
+--- 30
+# Past here an answer scores 70: weather everyone knows, but few say first.
+typhoon
+cyclone
+dust storm
+dew
+cool
+chilly
+clear
+shower
+downpour
+haze
+smog
+gale
+gust
+muggy
+partly cloudy
+ice storm
+freezing rain
+cold front
+warm front
+icy
+dry
+wet
+mild
+flurries
+slush
+tropical storm
+wind chill
+high pressure
+low pressure
+jet stream
+la nina
+gloomy
+whiteout
+squall
+cumulus
+stratus
+cirrus
+nimbus
+cumulonimbus
+waterspout
+
+[lure]
+# The "clever" picks lots of people reach for.
+sun shower
+aurora
+el nino
+polar vortex
+acid rain
+thundersnow
+indian summer
+black ice
+
+[gem]
+# Real, findable, and a small joy to think of: soft hail, the desert wall of dust, the straight-line windstorm, the
+# bright spots beside the sun, rain that dries up before it lands, feathery frost, a rainbow by moonlight, and the
+# glowing sphere people report in thunderstorms.
+graupel
+haboob
+derecho
+sundog
+virga
+hoarfrost
+moonbow
+ball lightning
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+rain|rainy|raining|rainfall|rains|wet weather|rainy weather|rain shower|rain showers
+sunny|sun|the sun|sunny weather|bright|sunny day|sunny skies|sunny spells|sunny intervals
+snow|snowy|snowing|snowfall|snowy weather|heavy snow|heavy snowfall
+wind|winds|windy weather|blustery|blowy
+cloudy|cloud|cloudy weather|cloudy skies|grey skies|gray skies|cloud cover
+storm|stormy|storms|stormy weather|tempest
+thunder|thunderclap|thundery|rolling thunder
+lightning|lightning bolt|lightning strike|forked lightning|sheet lightning|lightning storm|bolt of lightning
+hail|hailing|hailstones|hail stones|hailstone|hailstorm|hail storm|hailstorms
+fog|foggy|foggy weather|thick fog|dense fog|pea souper|pea soup fog
+tornado|tornadoes|tornados|tornadic storm
+hurricane|hurricanes
+sleet|sleeting|wintry mix|wintry shower
+drizzle|drizzling|drizzly|light drizzle|mizzle|spitting|light rain|sprinkle|sprinkling|sprinkles
+blizzard|blizzards|snowstorms|winter storm
+thunderstorm|thunderstorms|thunder and lightning|electrical storm|electric storm|thundershower
+rainbow|rainbows|double rainbow
+frost|frosty|ground frost|hard frost|air frost
+mist|misty|scotch mist
+humid|humid weather|sticky|sultry|close|steamy
+heat wave|heatwave|heat waves|hot spell|heat dome
+cold front|cold fronts
+warm front|warm fronts
+monsoon|monsoons|monsoon rain|monsoon season|rainy season|wet season
+typhoon|typhoons|super typhoon
+cyclone|cyclones|tropical cyclone
+drought|droughts|dry spell
+flood|flooding|floods|flash flood|flash flooding|flash floods
+dust storm|sand storm|duststorm|dust storms
+dew|morning dew|dewdrops|dewy
+breeze|breezy|breezy weather|light breeze|gentle breeze|sea breeze|land breeze
+overcast|grey|gray|dull|overcast skies|leaden skies
+ice storm|ice storms|glaze ice
+freezing rain|freezing drizzle
+haze|hazy|heat haze
+smog|smoggy
+gale|gales|gale force winds|gale force wind|windstorm|wind storm|high winds|strong winds
+gust|gusts|gusty|gust of wind|gusty winds
+downpour|heavy rain|heavy rainfall|hard rain|driving rain|lashing rain|pouring|pouring rain|cloudburst|deluge|torrential rain|torrential downpour|raining cats and dogs|bucketing|chucking it down
+shower|showers|showery|light shower|april showers|scattered showers|passing shower
+partly cloudy|partly sunny|mostly cloudy|mostly sunny|partially cloudy|scattered clouds|broken clouds
+clear|clear skies|clear sky|fair|fine|fair weather|blue skies|blue sky|cloudless
+muggy|muggy weather|clammy
+chilly|nippy|brisk|crisp|parky
+freezing|freezing cold|frigid|bitter|bitterly cold|bitter cold|arctic|sub zero|below zero|freezing temperatures
+hot|heat|hot weather|scorching|sweltering|boiling|baking|scorcher|roasting|blazing|extreme heat
+cold|cold weather|cold spell|raw
+warm|warm weather|balmy|warmth
+cool|cool weather
+polar vortex|arctic blast
+high pressure|anticyclone|high pressure system|ridge|ridge of high pressure
+low pressure|depression|low pressure system|trough
+whiteout|white out|whiteout conditions
+squall|squalls|squall line|line squall
+waterspout|water spout|waterspouts
+microburst|downburst
+flurries|snow flurries|flurry|snow flurry|light snow|snow shower|snow showers
+slush|slushy
+black ice|glare ice
+sun shower|sunshower|monkey s wedding|fox rain
+aurora|northern lights|aurora borealis|southern lights|aurora australis
+halo|sun halo|moon halo|lunar halo
+sundog|sun dog|sundogs|parhelion|mock sun
+indian summer|second summer
+hoarfrost|hoar frost|rime|rime ice|rime frost
+graupel|soft hail|snow pellets
+snow squall|snow squalls
+chinook|chinook wind
+sirocco|scirocco
+haboob|haboobs
+cumulonimbus|thundercloud|thunder cloud|thunderhead|storm cloud|storm clouds
+nimbus|rain cloud|rain clouds|raincloud
+# ---- more ways to describe the day
+Icy|ice|icy weather|icy conditions
+Dry|dry weather|arid|dryness
+Wet|damp|soggy
+Mild|mild weather|temperate|pleasant
+Gloomy|dreary|miserable|murky|grim
+Calm|still|calm weather|no wind|settled
+Unsettled|changeable|unsettled weather
+Wintry|wintry weather|wintery
+# ---- rain and floods
+Rainstorm|rain storm
+Acid rain
+Thundersnow|thunder snow
+Atmospheric river|pineapple express
+Storm surge
+# ---- snow, ice and cold
+Lake effect snow|lake effect
+Powder snow|powder
+Blowing snow|drifting snow|snowdrift|snow drift|snowdrifts
+Ice pellets
+Freezing fog
+Ice fog|pogonip
+Diamond dust
+Cold snap|cold wave|deep freeze|big freeze|cold blast
+Thaw|the thaw|melting
+# ---- storms
+Tropical storm|tropical storms
+Tropical depression
+Supercell|supercell thunderstorm
+Dust devil|dust devils|willy willy
+Landspout
+Gustnado
+Firestorm|fire whirl|fire tornado|firenado
+Bomb cyclone|weather bomb|bombogenesis
+Superstorm
+Dry thunderstorm|dry lightning|dry storm
+Heat lightning
+Ball lightning
+Extratropical cyclone|mid latitude cyclone
+Medicane
+Funnel cloud
+# ---- winds
+Trade winds|trade wind|trades
+Westerlies|prevailing westerlies
+Santa Ana|santa ana winds|santa ana wind|santa anas
+Foehn|fohn|foehn wind
+Bora
+Harmattan
+Khamsin
+Zephyr
+Simoom|simoon
+Pampero
+Williwaw
+Katabatic wind|katabatic
+Shamal
+Zonda
+Tramontane|tramontana
+Levanter|levant
+Meltemi|etesian
+Southerly buster
+Fremantle Doctor
+Cape Doctor
+Helm Wind
+Crosswind|headwind|tailwind
+Doldrums
+Wind shear
+Updraft|thermal|thermals
+# ---- fog, fronts and pressure
+Sea fog|haar|sea fret|fret
+Ground fog|radiation fog
+Tule fog
+Occluded front|occlusion
+Stationary front
+Weather front|front|fronts
+Temperature inversion|inversion
+Air mass
+Heat index|feels like temperature
+Dog days|dog days of summer
+# ---- lights and arcs in the sky
+Moonbow|lunar rainbow|moon bow
+Fogbow|fog bow|white rainbow
+Sun pillar|light pillar
+Crepuscular rays|sunbeams|god rays|sun rays
+Red sky|red sky at night
+St Elmo's fire|saint elmos fire|st elmos fire
+# ---- clouds
+Altostratus
+Altocumulus
+Stratocumulus
+Nimbostratus
+Cirrostratus
+Cirrocumulus
+Mammatus|mammatus clouds
+Wall cloud
+Shelf cloud
+Lenticular cloud|lenticular
+Virga|fallstreaks
+# ---- more named winds, storms and rarer sights
+Sundowner|sundowner wind
+Norther|blue norther|texas norther
+Nor'wester|norwester|nor wester|kalbaishakhi
+Berg wind
+Brickfielder
+Bise
+Loo
+Sudestada
+Squamish|squamish wind
+Alberta clipper|clipper
+Kona storm|kona low
+Tropical wave|easterly wave
+Dry line|dryline
+Blocking high|omega block|blocking pattern
+Cut off low|cutoff low
+Heat burst
+Flash freeze
+Hard freeze|killing frost|black frost
+Ground blizzard
+Snow grains
+Steam fog|sea smoke|arctic sea smoke
+Valley fog
+Advection fog
+Smoke|wildfire smoke|smoke haze|smoky
+Mango showers|mango rain
+Plum rain|meiyu|baiu|tsuyu
+Mackerel sky
+Mares tails|mare s tails
+Noctilucent clouds|noctilucent cloud|night shining clouds
+Green flash
+Glory
+Brocken spectre|brocken specter
+Sprite|red sprite|lightning sprite|sprites
+
+[drop]
+
+[show]

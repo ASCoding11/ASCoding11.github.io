@@ -1,0 +1,6 @@
+prompt: 742 | Name a word with ASH hiding inside it (like wASH)
+# List "@words", filter [a-z]ash|ash[a-z]. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.

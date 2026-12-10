@@ -1,30 +1,1195 @@
 list: ab_typefaces
-# Curated answers for the list "ab_typefaces" (bank file l-ab_typefaces.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "ab_typefaces" (bank file l-ab_typefaces.js), in our own words. How this file works is
+# at the top of tools/curate.js. Prompts that use the list:
 #   857 | Name a typeface or font
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_typefaces prints them).
+# What counts: a named typeface or font family, from any era and for any script: the fonts in the Word and Google
+# Docs menus, the ones that come with Windows, macOS, Android and Linux, classic metal type, signage alphabets,
+# coding fonts, brand fonts. A weight or width of a family (Arial Black, Gill Sans MT) is a spelling of the family.
+# A class of type (serif, sans serif, script, italic, bold) is not an answer.
 # Then: node tools/curate.js check ab_typefaces
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the three everyone knows from school, then the rest of the Word and
+# Google Docs menus.
+times new roman
+arial
+comic sans
+--- 3
+calibri
+helvetica
+courier
+georgia
+verdana
+impact
+roboto
+--- 10
+garamond
+cambria
+tahoma
+century gothic
+trebuchet
+futura
+lobster
+open sans
+montserrat
+poppins
+lato
+bodoni
+rockwell
+baskerville
+palatino
+gill sans
+lucida
+consolas
+brush script
+pacifico
+--- 30
+# Past here an answer scores 70: in a font menu most people have scrolled past, but few say first.
+franklin gothic
+book antiqua
+bookman
+century schoolbook
+copperplate
+didot
+optima
+avenir
+gotham
+proxima nova
+myriad
+segoe ui
+san francisco
+inter
+raleway
+source sans
+noto
+ubuntu
+monaco
+menlo
+chalkboard
+marker felt
+bradley hand
+cooper black
+symbol
+candara
+constantia
+corbel
+stencil
+broadway
+bauhaus
+oswald
+playfair display
+merriweather
+bebas neue
+minion
+caslon
+univers
+frutiger
+goudy
+zapfino
+aptos
+comfortaa
+caveat
+amatic sc
+nunito
+lexend
+lora
+quicksand
+dancing script
+roboto mono
+kristen
+harrington
+haettenschweiler
+agency fb
+magneto
+ravie
+showcard gothic
+snap itc
+mistral
+vivaldi
+edwardian script
+lucida handwriting
+lucida console
+freestyle script
+monotype corsiva
+ink free
+segoe print
+century
+american typewriter
+fira
+jetbrains mono
+source code pro
+google sans
+helvetica neue
+dm sans
+rubik
+anton
+permanent marker
+indie flower
+bangers
+league spartan
+cinzel
+great vibes
+bahnschrift
+wide latin
+berlin sans
+elephant
+forte
+gigi
+playbill
+tempus sans
+arial rounded
+tw cen mt
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "funny font" picks lots of people reach for.
+wingdings
+papyrus
+webdings
+jokerman
+curlz
+algerian
+chiller
+old english
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of: the road-sign alphabet, the Underground's lettering, the font made
+# for dyslexic readers, the movie-poster capitals, the first Macintosh's system font.
+highway gothic
+johnston
+opendyslexic
+trajan
+fraktur
+zapf dingbats
+chicago
+mojangles
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers that designers know and most people do not.
+akzidenz-grotesk
+din
+eurostile
+neue haas grotesk
+sabon
+perpetua
+bembo
+jenson
+clarendon
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+times new roman|times|times roman|tnr|times new romans|times new roman ps|new times roman|time new roman|times ten
+arial|arial black|arial narrow|arial bold|arial unicode|arial unicode ms|ariel|arial mt|arial nova
+comic sans|comic sans ms|comicsans|comic san|comic sands
+helvetica|helvetica bold|helvetica light|helvetia|helvetika|helvetica world|helvetica now
+calibri|calibri light|calibri body|calibiri|calabri
+courier|courier 10 pitch|courier std|courrier|courier new ps
+georgia|georgia pro
+verdana|verdana pro
+garamond|eb garamond|adobe garamond|garamond premier|garamond premier pro|itc garamond|stempel garamond|garamont|garamound|cormorant garamond|garamond no 8|simoncini garamond|monotype garamond
+futura|futura pt|futura bold|futura condensed|futura std|futura now|futura black
+cambria|cambria math
+impact|impact bold
+roboto|roboto condensed|roboto flex|roboto light|robotto
+open sans|opensans|open sans condensed
+tahoma|tahoma bold
+trebuchet|trebuchet ms|trebuche|trebuchet sans
+baskerville|baskerville old face|new baskerville|itc new baskerville|libre baskerville|baskervville|mrs baskerville|john baskerville|baskerville 10
+gill sans|gill sans mt|gillsans|gill sans nova|gill sans ultra bold|gill sans bold|gill kayo
+wingdings|wingdings 2|wingdings 3|wing dings|windings|wingding
+lato|lato light|lato black
+montserrat|monserrat|montserat|montserrat alternates
+inter|inter ui|inter tight|inter variable
+san francisco|sf|sf ui|sf pro display|sf pro text|sf compact|sf mono|apple system font|sf pro rounded
+segoe ui|segoe ui variable|segoe ui light|sego ui|segoe ui emoji|segoe ui symbol
+bodoni|bodoni mt|bodoni 72|bauer bodoni|bodoni moda|bodoni poster|itc bodoni|libre bodoni|bodoni mt black
+didot|didot htf|linotype didot|firmin didot|gfs didot
+rockwell|rockwell extra bold|rockwell condensed|rockwell nova
+franklin gothic|franklin gothic medium|franklin gothic book|franklin gothic demi|franklin gothic heavy|itc franklin gothic|libre franklin
+century gothic|century gothic pro|centry gothic
+lucida|lucida sans|lucida sans unicode|lucida bright|lucida fax|lucida sans typewriter
+palatino|palatino linotype|palatino nova|palladio|zapf calligraphic
+book antiqua|antiqua book
+bookman|bookman old style|itc bookman|bookman oldstyle
+century schoolbook|new century schoolbook|century schoolbook l|schoolbook
+optima|optima nova|zapf humanist
+avenir|avenir next|avenir book|avenir next condensed|avenir black
+gotham|gotham rounded|gotham bold|gotham narrow|gotham condensed
+proxima nova|proxima|proxima soft|proxima sans
+univers|univers next|linotype univers|universe
+frutiger|frutiger next|neue frutiger|roissy
+myriad|myriad pro|myriad set|myriad web
+minion|minion pro|minion 3
+caslon|adobe caslon|big caslon|caslon 540|itc founders caslon|libre caslon|william caslon|caslon pro|adobe caslon pro
+clarendon|clarendon bt|clarendon blk
+copperplate|copperplate gothic|copperplate gothic bold|copperplate gothic light|copper plate
+brush script|brush script mt|brushscript
+lobster|lobster two
+poppins|popins
+raleway|raleway dots|ralway
+source sans|source sans pro|source sans 3
+noto|noto sans|noto serif|noto sans jp|noto color emoji|noto emoji|noto sans mono
+ubuntu|ubuntu mono|ubuntu sans|ubuntu condensed
+fira|fira sans|fira code|fira mono|firacode
+jetbrains mono|jetbrains|jet brains mono
+trajan|trajan pro|trajan sans
+chalkboard|chalkboard se
+bradley hand|bradley hand itc|bradley
+cooper black|cooper|cooper bt
+goudy|goudy old style|goudy oldstyle|goudy stout|goudy modern|goudy catalogue|sorts mill goudy
+akzidenz-grotesk|akzidenz grotesk|berthold akzidenz grotesk|standard medium
+din|din 1451|din next|ff din|din alternate|din condensed|din pro|din 2014|din mittelschrift|din engschrift|din schrift
+eurostile|eurostile extended|eurostile bold extended
+neue haas grotesk|haas grotesk|neue haas
+jenson|adobe jenson|nicolas jenson
+helvetica neue|neue helvetica|helvetica neue light
+johnston|johnston sans|new johnston|johnston100|london underground font|underground
+transport|new transport
+kabel|itc kabel|neue kabel
+bembo|bembo book|bembo mt
+rail alphabet|new rail alphabet|british rail alphabet
+brandon grotesque|brandon text|brandon
+circular|lineto circular|circular std
+gt america|gt america mono
+apercu|apercu mono|apercu pro
+mrs eaves|mr eaves
+bauhaus|bauhaus 93|itc bauhaus
+arnold bocklin|arnold boecklin|boecklin
+avant garde|avant garde gothic|itc avant garde gothic|avantgarde
+benguiat|itc benguiat|stranger things font
+old english|old english text|old english text mt|olde english|engravers old english|cloister black
+curlz|curlz mt|curls mt
+kristen|kristen itc
+stencil|stencil std
+ocr-a|ocr a|ocra|ocr a extended
+source code pro|source code
+ibm plex|ibm plex sans|ibm plex mono|ibm plex serif|plex sans|plex mono
+cascadia code|cascadia mono
+droid sans|droid|droid serif|droid sans mono
+product sans|google logo font
+google sans|google sans text|google sans flex
+playfair display|playfair display sc
+bebas neue|bebas kai
+hoefler text|hoefler
+snell roundhand|snell
+edwardian script|edwardian script itc
+bell|bell mt
+crimson|crimson text|crimson pro
+cormorant|cormorant infant|cormorant sc|cormorant upright
+alegreya|alegreya sans
+archivo|archivo narrow|archivo black
+officina|itc officina|officina sans|officina serif
+meta|ff meta|meta serif|ff meta serif
+thesis|thesis sans|thesans|the sans|themix|theserif
+scala|ff scala|scala sans|ff scala sans
+dax|ff dax
+highway gothic|fhwa series|fhwa|interstate road sign font|standard alphabets for traffic control devices
+clearview|clearviewhwy|clearview highway
+centaur|centaur mt
+doves type|doves press type|doves
+press start 2p|press start|press start 2 p
+kunstler script|kuenstler script|künstler script
+lucida console|lucida terminal
+segoe script|segoe script bold
+webdings|web dings
+symbol|symbol mt
+fraktur|fette fraktur|fractur|unger fraktur|walbaum fraktur|breitkopf fraktur
+comic neue|comic neue angular
+chicago|chicago flf|chikarego
+windsor|windsor bt
+microsoft jhenghei|jhenghei
+freestyle script|freestyle
+fe-schrift|fe schrift|fe mittelschrift
+# ---- the rest of the Word menu (the Microsoft Office fonts)
+Aptos|aptos display|aptos narrow|aptos mono|aptos serif|bierstadt
+Century|century expanded|century old style|century roman|century oldstyle|itc century
+Tw Cen MT|twentieth century|tw cen|20th century|tw cen mt condensed|twentieth century mt|century twentieth
+Arial Rounded|arial rounded mt|arial rounded mt bold|arial rounded bold
+Bahnschrift
+Berlin Sans|berlin sans fb|berlin sans fb demi
+Bernard MT|bernard mt condensed|bernard condensed
+Blackadder|blackadder itc
+Britannic Bold|britannic
+Californian FB|californian|university of california old style|berkeley old style|itc berkeley oldstyle
+Calisto|calisto mt
+Castellar
+Colonna|colonna mt
+Elephant|elephant italic
+Engravers MT|engravers|engravers gothic
+Eras|eras itc|eras bold itc|eras demi itc|eras medium itc|eras light itc
+Felix Titling|felix
+Footlight|footlight mt|footlight mt light
+Forte
+French Script|french script mt
+Gigi
+Gloucester|gloucester mt|gloucester mt extra condensed
+Harlow Solid|harlow solid italic|harlow
+High Tower Text|high tower|hightower text
+Imprint|imprint mt shadow|imprint shadow|imprint mt
+Informal Roman
+Juice|juice itc
+Lucida Handwriting
+Magneto
+Maiandra|maiandra gd
+Matura|matura mt script capitals|matura script
+Modern No. 20|modern no 20|modern 20
+Monotype Corsiva|corsiva
+Niagara|niagara engraved|niagara solid
+Onyx
+Palace Script|palace script mt
+Parchment
+Playbill
+Poor Richard
+Pristina
+Rage Italic|rage
+Ravie
+Script MT|script mt bold
+Showcard Gothic|showcard
+Snap ITC|snap
+Tempus Sans|tempus sans itc|tempus
+Viner Hand|viner hand itc
+Vladimir Script|vladimir
+Grandview
+Seaford
+Skeena
+Tenorite
+Sitka|sitka text|sitka display|sitka small
+Ink Free|inkfree
+Segoe Print
+Nyala
+Ebrima
+Gadugi
+Leelawadee|leelawadee ui
+Malgun Gothic|malgun
+Meiryo|meiryo ui
+Microsoft Sans Serif|ms sans serif
+Microsoft YaHei|yahei
+MingLiU|pmingliu|mingliu hkscs
+MS Gothic|ms pgothic|ms ui gothic
+MS Mincho|ms pmincho
+Yu Gothic|yu gothic ui|yugothic
+Yu Mincho
+SimSun|nsimsun|sim sun
+SimHei
+KaiTi|kaiti
+FangSong
+MV Boli
+Nirmala UI|nirmala
+Mangal
+Batang
+Gulim
+Dotum
+Gungsuh
+Aharoni
+David|david libre
+Miriam|miriam libre
+Narkisim
+Frank Ruehl|frankruehl|frank ruhl libre
+Angsana New|angsana
+Cordia New|cordia
+Arabic Typesetting
+Traditional Arabic
+Simplified Arabic
+Andalus
+Sakkal Majalla
+Estrangelo Edessa
+Plantagenet Cherokee
+Mongolian Baiti
+Microsoft Himalaya
+Javanese Text
+Myanmar Text
+Terminal|terminal font
+MS Serif
+Small Fonts
+Segoe Fluent Icons|segoe mdl2 assets
+# ---- the fonts that come with a Mac or an iPhone, old and new
+American Typewriter|itc american typewriter
+Apple Chancery
+Apple Garamond
+Apple Color Emoji|apple emoji
+Athelas
+Chalkduster
+Charter|bitstream charter|xcharter|itc charter
+Cochin
+Herculanum
+Hiragino|hiragino sans|hiragino kaku gothic|hiragino mincho
+Iowan Old Style|iowan
+Kefa
+Luminari
+Marion
+New York|new york font apple
+Noteworthy
+Osaka
+Party LET
+Phosphate
+PT Sans|pt sans narrow|pt sans caption|paratype sans
+PT Serif|pt serif caption|paratype serif
+PT Mono
+Savoye|savoye let
+Seravek
+SignPainter|sign painter|signpainter house script
+Superclarendon
+Thonburi
+Trattatello
+Zapf Dingbats|itc zapf dingbats|dingbats|zapfdingbats
+Zapf Chancery|itc zapf chancery|chancery
+PingFang|pingfang sc|ping fang
+Heiti|heiti sc|stheiti
+Songti|songti sc|stsong
+Kohinoor|kohinoor devanagari
+Krungthep
+Silom
+Ayuthaya
+Sathu
+Athens
+Cairo
+London
+Los Angeles
+Toronto
+Venice
+Espy Sans|espy
+Apple Symbols
+Bodoni Ornaments
+# ---- Google Fonts, the Google Docs menu and the Canva favourites
+Comfortaa
+Caveat|caveat brush
+Amatic SC|amatic
+Nunito|nunito sans
+Lexend|lexend deca|lexend exa|lexend giga|lexend zetta
+Lora
+Quicksand
+Dancing Script
+Roboto Mono
+Roboto Slab
+Roboto Serif
+DM Sans
+DM Serif|dm serif display|dm serif text
+DM Mono
+Rubik|rubik mono one
+Work Sans
+Mulish|muli
+Barlow|barlow condensed|barlow semi condensed
+Karla
+Heebo
+Josefin Sans
+Josefin Slab
+Cabin|cabin condensed
+Cabin Sketch
+Bitter
+Arvo
+Dosis
+Titillium|titillium web
+Oxygen|oxygen mono
+Hind|hind siliguri|hind madurai
+Inconsolata
+Permanent Marker
+Indie Flower
+Bangers
+League Spartan|spartan
+League Gothic
+Cinzel|cinzel decorative
+Great Vibes
+Shadows Into Light
+Satisfy
+Sacramento
+Courgette
+Kaushan Script
+Righteous
+Fredoka|fredoka one
+Abel
+Exo|exo 2
+Orbitron
+Special Elite
+Creepster
+Monoton
+Bungee|bungee shade|bungee inline
+Alfa Slab One|alfa slab
+Passion One
+Russo One
+Staatliches
+Teko
+Rajdhani
+Manrope
+Outfit
+Plus Jakarta Sans|jakarta sans
+Sora
+Urbanist
+Figtree
+Red Hat Display|red hat text|red hat mono
+Overpass|overpass mono
+Varela Round|varela
+Asap|asap condensed
+Maven Pro
+Catamaran
+Kanit
+Prompt
+Sarabun|th sarabun|th sarabun new
+Tajawal
+Amiri
+Zilla Slab
+Source Serif|source serif pro|source serif 4
+Cardo
+Old Standard TT|old standard
+Gentium|gentium plus|gentium book
+Neuton
+Domine
+Noticia Text
+Tinos
+Arimo
+Cousine
+Carlito
+Caladea
+Gelasio
+Questrial
+Signika
+Yanone Kaffeesatz|kaffeesatz
+Patua One
+Fjalla One
+Bree Serif|bree
+Crete Round
+Rokkitt
+Slabo|slabo 27px|slabo 13px
+Marcellus
+Forum
+Parisienne
+Allura
+Alex Brush
+Pinyon Script
+Tangerine
+Cookie
+Yellowtail
+Handlee
+Patrick Hand
+Gloria Hallelujah
+Architects Daughter
+Coming Soon
+Rock Salt
+Reenie Beanie
+Covered By Your Grace
+Homemade Apple
+Schoolbell
+Kalam
+Gochi Hand
+Chewy
+Luckiest Guy
+Lilita One
+Baloo|baloo 2|baloo bhai
+Bubblegum Sans
+Sniglet
+Titan One
+Fredericka the Great
+Rye
+Nosifer
+Butcherman
+Eater
+Metal Mania
+Pirata One
+UnifrakturMaguntia|unifraktur maguntia|unifraktur
+UnifrakturCook|unifraktur cook
+MedievalSharp|medieval sharp
+Uncial Antiqua
+IM Fell|im fell english|im fell dw pica|im fell double pica|fell types
+Almendra
+Audiowide
+Electrolize
+Share Tech Mono|share tech
+Major Mono Display
+Syncopate
+Michroma
+Gruppo
+Poiret One
+Julius Sans One
+Codystar
+Faster One
+Londrina|londrina solid|londrina sketch|londrina outline
+Henny Penny
+Mountains of Christmas
+Just Another Hand
+Waiting for the Sunrise
+Annie Use Your Telescope
+Sue Ellen Francisco
+La Belle Aurore
+Zeyada
+Cedarville Cursive
+Nothing You Could Do
+Short Stack
+Walter Turncoat
+Neucha
+Itim
+Mali
+Chakra Petch
+Shrikhand
+Yeseva One
+Libre Caslon Display
+Libre Barcode|libre barcode 39|libre barcode 128
+Atkinson Hyperlegible|atkinson
+Public Sans
+Hanken Grotesk
+Albert Sans
+Be Vietnam Pro|be vietnam
+Epilogue
+Onest
+Golos|golos text
+Jost
+Chivo|chivo mono
+Encode Sans
+Saira|saira condensed
+Sen
+Readex Pro
+Instrument Sans
+Instrument Serif
+Newsreader
+Literata
+Petrona
+Piazzolla
+Brygada 1918|brygada
+Young Serif
+Gloock
+Rozha One
+Prata
+Antonio
+Big Shoulders|big shoulders display
+Black Ops One
+Bowlby One|bowlby one sc
+Changa|changa one
+Concert One
+Days One
+Fugaz One
+Paytone One
+Squada One
+Viga
+Secular One
+Sigmar|sigmar one
+Kumbh Sans
+Nanum Gothic|nanumgothic
+Nanum Myeongjo
+Nanum Pen Script|nanum pen
+M PLUS|m plus 1p|mplus|m plus rounded 1c
+Zen Maru Gothic|zen kaku gothic
+Kosugi|kosugi maru
+Sawarabi Gothic|sawarabi mincho
+Shippori Mincho
+DotGothic16|dot gothic 16
+Jersey 10|jersey 15|jersey 20|jersey 25
+Tiny5
+Micro 5
+Workbench
+Sixtyfour
+Honk
+Nabla
+Foldit
+Kablammo
+Rubik Glitch|rubik wet paint|rubik bubbles|rubik iso|rubik maze
+Protest Revolution|protest guerrilla|protest strike|protest riot
+Playwrite|playwrite usa|playwrite england
+Playpen Sans
+Edu SA Beginner|edu nsw act foundation|edu vic wa nt beginner|edu tas beginner|edu qld beginner
+Grandstander
+Sofia|sofia sans
+Sofia Pro|sofia soft|sofia rounded
+Delius|delius swash caps
+Glacial Indifference
+Garet
+Open Sauce|open sauce one
+Kollektif
+Norwester
+Canva Sans
+Aileron
+Agrandir
+Cooper Hewitt
+Peace Sans
+Alice
+Brittany|brittany signature
+# ---- the classics of metal and film type
+Bank Gothic|bankgothic
+Microgramma
+News Gothic|news gothic mt
+Trade Gothic|trade gothic next
+Alternate Gothic
+Bell Gothic
+Bell Centennial
+Folio
+Venus
+Neuzeit|neuzeit grotesk|neuzeit s
+Lubalin Graph|itc lubalin graph|lubalin
+Serif Gothic|itc serif gothic
+Korinna|itc korinna
+Tiffany|itc tiffany
+Friz Quadrata|friz
+Machine|itc machine
+Cheltenham|itc cheltenham|chelt
+Egyptienne|egyptienne f
+Memphis
+Stymie
+Beton
+Serifa
+Glypha
+Prestige Elite|prestige
+Letter Gothic
+Orator
+Fenice|itc fenice
+Scotch Roman|scotch
+Bulmer
+Galliard|itc galliard
+Times Europa
+Aldus
+Melior
+Trump Mediaeval|trump medieval
+Berling
+Weiss|weiss antiqua
+Kennerley
+Deepdene
+Goudy Text
+Cloister|cloister old style
+Cooper Old Style|cooper oldstyle
+Pabst
+Belwe
+Bernhard Modern
+Bernhard Fashion
+Bernhard Gothic
+Lydian
+Pilgrim
+Golden Cockerel
+Utopia
+Arno|arno pro
+Chaparral|chaparral pro
+Kepler
+Warnock|warnock pro
+Tekton
+Lithos
+Charlemagne
+Stone|itc stone|stone sans|itc stone sans|stone serif|itc stone serif|stone informal
+Swift
+Gulliver
+Lexicon
+Trinité|trinite
+Quadraat|ff quadraat
+Caecilia|pmn caecilia
+Syntax
+Rotis|rotis sans|rotis semi sans|rotis serif
+Corporate ASE|corporate a|corporate s|corporate e
+Miller|miller text|miller display
+Mantinia
+Bickham Script
+Shelley Script|shelley
+Commercial Script
+Dom Casual
+Balloon
+Kaufmann
+Murray Hill
+Banco
+Choc
+Neuland
+Parisian
+Bifur
+Futura Display
+Wilhelm Klingspor Gotisch|klingspor gotisch
+Linotext
+San Marco
+Duc de Berry
+Tannenberg
+American Text
+American Uncial
+Libra
+Hammer Unziale|hammer uncial
+Omnia
+Eckmann|eckmann schrift
+Auriol
+Desdemona
+Davida
+Victorian
+Rosewood
+Ponderosa
+Mesquite
+Cottonwood
+Ironwood
+Juniper
+Zebrawood
+Blackoak
+Birch
+Poplar
+Giddyup
+Caflisch Script
+Ex Ponto
+Cronos
+Penumbra
+Poetica
+Acumin|acumin pro
+Adobe Clean
+Kozuka Gothic|kozuka mincho|kozuka
+Gill Facia
+Monotype Grotesque
+Bureau Grotesque|bureau grot
+Antique Olive
+Vendome
+Anzeigen Grotesk
+Aurora
+Compacta
+Data 70
+Countdown
+Amelia
+Westminster
+Moore Computer
+Blippo
+Bottleneck
+Baby Teeth
+Glaser Stencil
+Busorama
+Tom's Roman
+Handel Gothic
+ITC Ronda|ronda
+Revue
+Cooper Hilite
+Hellenic Wide
+Egyptian 505
+Ionic|ionic no 5
+Excelsior
+Olympian
+Times Modern
+Nimrod
+Concorde
+Candida
+Schadow
+Craw Clarendon
+Egizio
+Figgins|figgins sans
+Thorowgood
+Caslon Egyptian
+Normande
+Ultra Bodoni
+Falstaff
+# ---- newer foundry type that designers know by name
+Neutraface|neutra
+Burbank|burbank big condensed|fortnite font
+Museo|museo sans|museo slab
+Gibson
+Gilroy
+Nexa
+Chunk Five|chunkfive|chunk
+Verlag
+Ideal Sans
+Decimal
+Operator|operator mono
+Requiem
+Champion Gothic|champion
+Surveyor
+Obsidian
+Ringside
+Idlewild
+Forza
+Vitesse
+Ziggurat
+Quarto
+Inkwell
+Canela
+Publico
+Guardian Egyptian|guardian|guardian sans
+Austin
+Atlas Grotesk|atlas
+Chiswick
+Stag
+National
+Calibre
+Founders Grotesk
+Domaine|domaine display
+Karbon
+Metric
+Pitch
+Financier
+Signifier
+GT Walsheim|walsheim
+GT Sectra|sectra
+GT Haptik|haptik
+GT Pressura|pressura
+GT Eesti
+GT Flexa|flexa
+GT Alpina|alpina
+GT Super
+Brown|lineto brown
+Replica
+Gravur
+Riforma
+Reader
+Basis Grotesque|basis
+Favorit
+Whyte|whyte inktrap
+Diatype|abc diatype
+Monument Grotesk|monument
+Ginto
+Template Gothic
+Keedy Sans
+Dead History
+Modula
+Oakland
+Emperor
+Citizen
+Matrix
+Triplex
+Senator
+Remedy
+Exocet
+Mason
+Dogma
+Totally Gothic
+Platelet
+Base|base 9|base 12
+Tarzana
+Vendetta
+Fairplex
+Cholla
+Los Feliz
+Lo-Res|lo res
+Chalet
+House Gothic
+Eames Century Modern|eames
+United
+FF Blur|blur
+FF Trixie|trixie
+FF Beowolf|beowolf
+FF Mark
+FF Clan|clan
+FF Tisa|tisa|tisa sans|ff tisa sans
+FF Kievit|kievit
+FF Chartwell|chartwell
+FF Erikrighthand|erikrighthand
+FF Justlefthand|justlefthand
+Effra
+Aktiv Grotesk|aktiv
+Colfax
+Lineto Akkurat Mono|akkurat mono
+Maison Neue|maison
+Euclid|euclid circular|euclid flex
+Suisse|suisse intl|suisse international|suisse works
+Styrene
+Untitled Sans
+Untitled Serif
+Pangram Sans|pangram
+Neue Plak|plak
+Larsseit
+Moderat
+Roobert
+Aeonik
+Gellix
+Basier|basier circle|basier square
+TT Norms|tt norms pro
+TT Commons
+TT Hoves
+Cera|cera pro
+Averta
+Lufga
+Biennale
+Visby|visby cf
+Qanelas
+Campton
+Bryant
+Omnes
+Filson|filson pro|filson soft
+Freight|freight text|freight sans|freight display|freight big
+Tablet Gothic
+Adelle|adelle sans
+Abril|abril display|abril text
+Karmina
+Ronnia
+Skolar
+Calluna|calluna sans
+Elena
+Lava
+Greta|greta text|greta sans
+Fedra|fedra sans|fedra serif
+Brioni
+Nocturno
+Editorial New
+Migra
+Mondwest
+Right Grotesk
+Object Sans
+Telegraf
+Neue World
+Hatton
+# ---- signs, plates, timetables and screens
+Tiresias
+Parisine
+Tern
+SNV
+Motorway
+Calvert
+Brunel
+Rawlinson|nps rawlinson
+Toronto Subway
+Caractères|caracteres
+Tratex
+Drogowskaz
+Austria|tern austria
+Hangil
+Mandatory|uk number plate font|charles wright
+Wayfinding Sans
+Trafikkalfabetet
+E-13B|e13b|micr|micr font
+CMC-7|cmc7
+Farrington 7B
+Dyslexie
+OpenDyslexic|open dyslexic|opendyslexic font|dyslexic font|open dyslexia
+Sassoon|sassoon primary|sassoon infant
+Sylexiad
+Read Regular
+Lexia Readable|lexia
+Andika
+APHont
+# ---- coding and terminal fonts
+Hack
+DejaVu|dejavu sans|dejavu sans mono|dejavu serif|deja vu
+Liberation|liberation sans|liberation serif|liberation mono
+Bitstream Vera|vera|vera sans|vera sans mono
+Victor Mono
+Anonymous Pro|anonymous
+Input|input mono|input sans
+Dank Mono
+MonoLisa|mono lisa
+Berkeley Mono
+Commit Mono
+Geist|geist sans|geist mono
+Monaspace|monaspace neon|monaspace argon|monaspace xenon|monaspace radon|monaspace krypton
+Intel One Mono
+Comic Mono
+Comic Shanns|comic shanns mono
+Fantasque Sans Mono|fantasque
+Hasklig|hasklug
+Terminus
+ProggyClean|proggy|proggy clean
+Envy Code R|envy code
+PragmataPro|pragmata|pragmata pro
+Go Mono|go font
+Recursive|recursive mono
+Mononoki
+Hermit
+Monoid
+Cozette
+Tamsyn
+Dina
+Unifont|gnu unifont
+Maple Mono
+0xProto
+Departure Mono
+Zed Mono|zed plex
+Meslo|meslo lg|meslolgs
+Courier Final Draft
+Monofur
+Sudo
+Agave
+Lilex
+Julia Mono|juliamono
+Martian Mono
+Spleen
+Gohu|gohufont
+Scientifica
+Tamzen
+Luculent
+Sometype Mono
+Xanh Mono
+Azeret Mono|azeret
+Fragment Mono
+Sono
+Reddit Mono
+# ---- free and system fonts on Linux, Android and the web
+Linux Libertine|libertine|libertinus
+Linux Biolinum|biolinum
+Charis SIL
+Doulos SIL|doulos
+Cantarell
+Nimbus Sans|nimbus|nimbus roman|nimbus mono
+FreeSans|free sans|freeserif|freemono|gnu freefont
+Computer Modern|cmu serif|cm roman|latex font|tex font|computer modern roman
+Latin Modern|latin modern roman|lm roman
+Junicode
+Comic Relief
+Luxi|luxi sans|luxi mono
+STIX|stix two|stix math
+TeX Gyre|tex gyre termes|tex gyre heros|tex gyre pagella|tex gyre bonum|tex gyre schola|tex gyre adventor
+Selawik
+Clear Sans|intel clear
+Source Han Sans|source han serif|noto sans cjk
+Fira Go|firago
+Vazir|vazirmatn
+Lohit
+Lateef
+Scheherazade
+Harmattan
+Padauk
+Abyssinica SIL|abyssinica
+Kacst
+Samyak
+Tibetan Machine Uni
+WenQuanYi|wenquanyi micro hei|wqy
+AR PL UMing|uming
+Takao|takao gothic|ipa gothic|ipafont
+VL Gothic
+Baekmuk
+UnBatang|un batang
+Jomolhari
+Akshar
+Gargi
+Kalimati
+Purisa
+Garuda
+Loma
+Norasi
+Waree
+Tlwg Typewriter|tlwg
+Khmer OS
+Phetsarath
+# ---- brand, screen and game fonts people know by sight
+Mojangles|minecraft|minecraftia|minecraft seven|minecrafter|minecraft ten
+Amazon Ember|ember
+Bookerly
+Netflix Sans
+Airbnb Cereal|cereal
+Uber Move
+YouTube Sans
+Chirp|twitter chirp
+gg sans|discord font
+Reddit Sans
+Spotify Mix
+Samsung One|samsungone|samsung sharp sans
+One UI Sans
+BBC Reith|reith|reith sans|reith serif
+CNN Sans
+VAG Rounded|vag rundschrift|vag
+Waltograph|walt disney font|disney font|walt disney script
+Star Jedi|star wars font
+Harry P|harry potter font|lumos
+Feather Bold|duolingo font
+Builder Sans|roblox font
+Rodin|fot rodin|nintendo font
+Seurat|fot seurat
+Determination Mono|undertale font|determination
+Pokemon Solid|pokemon font|pokemon hollow
+Ringbearer|lord of the rings font
+Optimus Princeps
+Bleeding Cowboys
+Pricedown|gta font
+Ethnocentric
+Good Times
+Coolvetica
+Akbar|simpsons font
+Some Time Later|spongebob font
+Budmo
+Scriptina
+Champagne and Limousines|champagne & limousines
+Walkway
+Caviar Dreams
+Code Pro|code light|code bold
+Bignoodletitling|big noodle titling|overwatch font
+Riffic
+Insaniburger|insanibc
+Badaboom|badaboom bb
+Komika|komika axis|komika title
+Anime Ace
+Wild Words|wildwords|cc wild words
+Marvel
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Kinds of lettering and collections, not typefaces.
+Technical lettering
+Blackboard bold
+National Fonts
+Civil Script
+Ming typefaces

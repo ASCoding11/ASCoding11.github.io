@@ -330,7 +330,6 @@ Bronwyn
 Theo|theo the boy
 Nori Brandyfoot|elanor brandyfoot|elanor nori brandyfoot
 Poppy Proudfellow|poppy
-Sadoc Burrows
 Largo Brandyfoot
 Marigold Brandyfoot
 Disa|princess disa
@@ -344,6 +343,12 @@ The Dark Wizard|dark wizard
 Glug
 Waldreg
 Ontamo
+# ---- more first names for hobbits the list has
+rosie cotton|rose
+saradoc brandybuck|saradoc
+esmeralda brandybuck|esmeralda
+paladin took ii|paladin|paladin took
+Sadoc Burrows|sadoc
 
 [drop]
 # The Two Trees of Valinor are trees, not characters.

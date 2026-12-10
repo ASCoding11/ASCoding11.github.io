@@ -1,30 +1,392 @@
 list: ~135
-# Curated answers for the list "~135" (bank file p135.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Cookies and sweet biscuits. One prompt uses the list:
 #   135 | Name a kind of cookie
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~135 prints them).
-# Then: node tools/curate.js check ~135
+# The word "cookie" is not dropped from what a player types, so every answer carries its "... cookie" form as a
+# spelling, and the data's "Chocolate chip cookie" style doubles are folded into the hand-written answer.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class would say, most said first.
+chocolate chip
+oatmeal raisin
+sugar cookie
+--- 3
+peanut butter
+oreo
+snickerdoodle
+gingerbread
+shortbread
+m and m cookie
+double chocolate
+--- 10
+white chocolate macadamia
+fortune cookie
+macaroon
+chocolate chunk
+butter cookie
+girl scout cookies
+thin mints
+ginger snap
+fig newton
+molasses
+animal cracker
+lemon cookie
+thumbprint
+black and white
+wafer
+sandwich cookie
+christmas cookie
+frosted cookies
+chips ahoy
+nutter butter
+--- 30
+no bake
+almond cookies
+coconut cookies
+pinwheel
+ginger cookie
+chocolate crinkle
+snowball
+digestive
+vanilla wafer
+samoas
+tagalongs
+peanut butter blossom cookie
+linzer
+sprinkle cookies
+red velvet cookie
+smores cookie
+brookie
+cookies and cream cookie
+pumpkin cookie
+monster cookie
+milano
+graham cracker
+oatmeal chocolate chip
+cookie cake
+cinnamon cookies
+holiday cookies
+toffee cookie
+spritz
+cutout cookies
+meringue cookies
+mint chocolate chip cookie
+stuffed cookie
+kitchen sink cookie
+salted caramel cookie
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The answers people reach for to sound like they know a bakery: the Paris sandwich, the twice-baked Italian
+# one, the shell-shaped French one, the Dutch syrup waffle and the airline biscuit.
+macaron
+biscotti
+madeleine
+stroopwafel
+speculoos
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real and findable: the Italian snowflake waffle, the dulce de leche sandwich, the rolled cream cheese crescent,
+# the oat biscuit sent to soldiers, the lacy candied-fruit disc, New Mexico's anise state cookie, the
+# three-cornered Purim cookie and Germany's peppery Christmas nut.
+pizzelle
+alfajor
+rugelach
+anzac biscuit
+florentine
+biscochito
+hamantaschen
+pfeffernusse
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- the data's doubles folded in, and more spellings for answers the list already has
+chocolate chip|chocolate chip cookie|choc chip|choc chip cookie|chocolate chips|chocolatechip|chocolate chip cookie dough cookie|toll house|toll house cookie|tollhouse|tollhouse cookie|nestle toll house|chocolate chip walnut|chocolate chip pecan|chocolate chip sea salt|brown butter chocolate chip|choclate chip|chocolate chp|chocolat chip|chocochip|semi sweet chocolate chip|milk chocolate chip|mini chocolate chip
+oatmeal raisin|oatmeal cookie|oatmeal raisin cookie|oatmeal and raisin|oat raisin|oatmeal raison|oatmeal rasin|oatmeal raisen|oat cookie|oat and raisin|iced oatmeal|iced oatmeal cookie|oatmeal cookies with raisins|oats cookie|oatmeal walnut
+sugar cookie|sugar cookies|suger cookie|sugar cooky|plain sugar cookie|soft sugar cookie|chewy sugar cookie|vanilla sugar cookie|brown sugar cookie|shugar cookie
+peanut butter|peanut butter cookie|peanutbutter cookie|pb cookie|peanut butter chocolate chip|peanut butter chip|peanut butter oatmeal|flourless peanut butter cookie|peanut butter criss cross|penut butter cookie|peanut buter|chocolate peanut butter cookie|peanut cookie
+snickerdoodle|snickerdoodles|snicker doodle|snickerdoodle cookie|snickerdodle|snikerdoodle|snickerdoddle|snickerdoodel|sneakerdoodle|snickerdoole|cinnamon snickerdoodle
+gingerbread|gingerbread men|gingerbread cookies|gingerbread cookie|ginger bread|ginger bread man|gingerbread person|gingerbread people|gingerbread boy|gingerbread men cookies|gingerbread woman|ginger bread men
+oreo|oreos|oreo cookie|oreo cookies|double stuf oreo|double stuffed oreo|golden oreo|mint oreo|oero|orio|oreoes|double stuf|mega stuf oreo|oreo thins
+shortbread|shortbread cookie|short bread|scottish shortbread|shortbread fingers|shortbread biscuit|walkers shortbread|walkers|lorna doone|lorna doones|petticoat tails|scotch finger|shortbred|butter shortbread|shortbread round
+macaron|macarons|french macaron|french macarons|macaron cookie|parisian macaron|macaron parisien|macron cookie|french macaroon
+fortune cookie|fortune cookies|fortune cooky|chinese fortune cookie|fortune coookie|fourtune cookie|fortune
+macaroon|macaroons|coconut macaroon|coconut macaroons|almond macaroon|macaroon cookie|chocolate dipped macaroon|makronen|kokosmakronen|macarroon|coconut macroon
+biscotti|biscotto|cantucci|cantuccini|almond biscotti|biscotti di prato|chocolate biscotti|biscoti|biscotty|tozzetti|anise biscotti
+fig newton|fig newtons|fig roll|fig rolls|fig bar|fig bars|newtons|fig cookie|fig newton cookie|fig newtin
+butter cookie|butter cookies|royal dansk|danish butter cookies|blue tin cookies|butter cooky|butterplatzchen|chessmen|chessmen cookies|vaniljekranse|vanillekranse|danish butter biscuit|sewing kit cookies|buttercookie
+black and white|black and white cookie|black and white cookies|half moon|half moon cookie|half moons|black n white cookie|halfmoon cookie|black and whites|new york black and white
+thumbprint|thumbprint cookie|thumbprint cookies|hallongrotta|raspberry thumbprint cookies|jam thumbprint|jam cookie|jelly cookie|jam drops|thumb print cookie|jam thumbprints|engelsaugen|husarenkrapfen|hallongrottor|thumbprints
+white chocolate macadamia|white chocolate macadamia nut|white chocolate macadamia cookie|macadamia|macadamia cookie|macadamia nut cookie|white chocolate chip macadamia|white chocolate|white chocolate chip|white chocolate chip cookie|white macadamia|white choc macadamia|macadamia white chocolate|white chocolate cookie
+double chocolate|double chocolate chip|double chocolate cookie|double chocolate chip cookie|chocolate cookie|chocolate|triple chocolate|triple chocolate cookie|chocolate chocolate chip|double choc|double choc chip|dark chocolate cookie|chocolate fudge cookie|death by chocolate cookie
+ginger snap|ginger snaps|gingersnaps|ginger nut|ginger nuts|gingernut|gingersnap cookie|ginger snap cookie|ginger biscuit|ginger nut biscuit
+m and m cookie|m and m|m and ms|m and m cookies|mm cookie|m m cookie|m n m cookie|m n m|mnm cookie|m and m s cookie|m and ms cookie|mnm|smartie cookie|smarties cookie|candy cookie
+chocolate chunk|chocolate chunk cookie|choc chunk|chocolate chunks|dark chocolate chunk|chunky chocolate|chocolate chunk cookies|double chocolate chunk
+linzer|linzer cookie|linzer augen|linzeraugen|linzer auge|linzer cookies|linzer tart cookie|linzer biscuit|spitzbuben|linzer sandwich cookie|raspberry linzer
+madeleine|madeleines|madeline|madelines|madeleine cookie|madelaine|french madeleine|magdalena
+molasses|molasses cookie|molasses cookies|molasses crinkle|soft molasses cookie|chewy molasses cookie|molasses spice cookie|ginger molasses|ginger molasses cookie|molases cookie|mollasses cookie
+animal cracker|animal crackers|animal cookies|animal cookie|barnums animal crackers|animal biscuit|animal biscuits|zoo biscuits|animal crackers cookies
+wafer|wafers|wafer cookie|sugar wafer|sugar wafers|pink wafer|wafer biscuit|cream wafer|wafer cookies|gaufrette|neapolitan wafer|strawberry wafer|vanilla wafers cream|chocolate wafer
+pizzelle|pizzelles|pizzelle cookie|pizelle|ferratelle|pizzella|italian waffle cookie|pizzele|piselle cookie
+rugelach|rugalach|rugelah|rugulach|ruggelach|rugelach cookie|rogelach|rugala
+snowball|snowball cookies|snowball cookie|wedding cookies|wedding cookie|russian tea cakes|mexican wedding cookies|mexican wedding cake|italian wedding cookies|snowballs|pecan snowball|galletas de boda|putri salju|butterballs|pecan balls|russian teacakes
+lemon cookie|lemon cookies|lemon|lemon crinkle|lemon crinkle cookie|lemon drop cookie|lemon sugar cookie|lemon shortbread|lemon ups|lemonades|lemon cooler|lemon coolers|lemon snaps
+chocolate crinkle|chocolate crinkles|crinkle cookie|crinkle cookies|chocolate crinkle cookie|crinkles|chocolate crackle cookie|crackle cookie|fudge crinkle
+no bake|no bake cookie|no bake cookies|no bakes|chocolate oatmeal no bake|no bake chocolate oatmeal|nobake cookie|preacher cookies|no bake oatmeal cookie|unbaked cookie
+spritz|spritz cookies|spritz cookie|spritzgeback|spritzgebäck|cookie press cookies|pressed cookies|spritz butter cookies|spritzes
+anzac biscuit|anzac biscuits|anzac cookie|anzacs|anzac bikkie|anzac biscut
+digestive|digestive biscuit|digestives|digestive biscuits|chocolate digestive|chocolate digestives|mcvities|mcvities digestive|sweet meal biscuit|digestive cookie
+alfajor|alfajores|alfajor de maicena|alfajores de maicena|alfajor cookie|alfahor|dulce de leche cookie|havanna alfajor
+stroopwafel|stroopwafels|stroop waffle|stroopwaffle|stroopwafle|dutch waffle cookie|syrup waffle|stroopwaffel|caramel waffle cookie
+florentine|florentines|florentine biscuit|florentine cookie|florentin|florentiner|florentine lace cookie
+amaretti|amaretto cookie|amaretti cookies|amaretti di saronno|amaretti morbidi|amaretti cookie|ameretti|amaretti biscuits
+speculoos|speculaas|speculaas biscuit|biscoff cookie|biscoff cookies|lotus biscoff|lotus cookie|lotus biscuit|spekulatius|speculoos cookie|windmill cookie|windmill cookies|dutch windmill cookie|delta cookies|airplane cookies
+polvoron|polvorones|polvorón|polvoron cookie|polvorones de naranja|spanish polvoron|pulburon
+sandwich cookie|sandwich cookies|cream filled|cream filled cookie|creme filled cookie|cream sandwich cookie|sandwich creme|creme sandwich|vienna fingers|el fudge|prinzenrolle|cream cookie|sandwich cremes
+ginger cookie|ginger cookies|soft ginger cookie|chewy ginger cookie|triple ginger cookie|ginger
+pinwheel|pinwheel cookie|pinwheel cookies|pinwheels|swirl cookie|spiral cookie|chocolate pinwheel|pinwheel swirl
+# ---- more spellings for answers that came from the data
+Ladyfingers|ladyfinger|lady finger|savoiardi biscuits|broas|ladyfinger cookie|sponge fingers
+Girl Scout Cookies|girl scout cookie|girl scout|girl scouts|girlscout cookies|girl guide cookies|girl scouts cookies
+Christmas cookie|christmas cookies|xmas cookies|platzchen|plätzchen|weihnachtsplatzchen|christmas sugar cookies
+holiday cookies|holiday cookie|festive cookies
+frosted cookies|frosted cookie|frosted sugar cookie|frosted sugar cookies|lofthouse|lofthouse cookie|lofthouse cookies|iced sugar cookie|iced sugar cookies|pink frosted cookie|iced cookie|iced cookies|icing cookies|frosted
+cutout cookies|cutout cookie|cut out cookies|cut out cookie|cookie cutter cookies|rolled cookies|roll out cookies|decorated cookies|royal icing cookies|shaped cookies
+sprinkle cookies|sprinkle cookie|funfetti cookie|funfetti cookies|confetti cookie|confetti cookies|birthday cake cookie|birthday cake cookies|rainbow sprinkle cookie|galletas de gragea|galletas de grajea|sprinkles cookie|funfetti|birthday cookie
+almond cookies|almond cookie|almond biscuit|almond|almond butter cookie|almond flour cookies
+Chinese almond biscuit|chinese almond cookies|almond cake cookie
+Coconut cookies|coconut cookie|coconut|coconut biscuit|coconut crisps
+cinnamon cookies|cinnamon cookie|cinnamon|cinnamon sugar cookie|cinnamon roll cookie|cinnamon roll cookies
+hazelnut cookies|hazelnut cookie|hazelnut|nutella cookie|nutella cookies|nutella stuffed cookie
+meringue cookies|meringue cookie|meringue|meringues|meringue kisses|suspiros|forgotten cookies|baiser|meringue drops
+candy cane cookies|candy cane cookie|peppermint cookie|peppermint cookies|peppermint bark cookie|peppermint chocolate cookie|candy cane|peppermint
+Rainbow cookie|rainbow cookies|italian rainbow cookie|italian rainbow cookies|seven layer cookie|seven layer cookies|tricolor cookie|tricolore cookies|italian flag cookies|venetians|neapolitan cookies|7 layer cookie
+Peanut butter blossom cookie|peanut butter blossom|peanut butter blossoms|peanut blossom|peanut blossoms|kiss cookie|kiss cookies|hershey kiss cookie|hershey kiss cookies|peanut butter kiss cookies|blossom cookie
+Fudge cookie|fudge cookies|fudge|fudge stripes|fudge striped cookies|fudge stripe cookie|keebler fudge stripes|fudge round
+Cookie cake|giant cookie|big cookie|pizookie|skillet cookie|cookie skillet|deep dish cookie|cookie pie|cookie pizza|birthday cookie cake
+Stuffed cookie|stuffed cookies|filled cookie|filled cookies|crumbl cookie|crumbl
+Marie biscuit|marie|maria cookie|maria cookies|galletas maria|galleta maria|marie biscuits|maria biscuit|marie cookie
+Rich tea|rich tea biscuits|tea biscuit|tea biscuits|rich tea finger
+Garibaldi biscuit|garibaldi|garibaldi biscuits|squashed fly biscuit|golden raisin biscuits
+Afghan|afghan biscuits|afghan cookie|afghans
+Chocolate biscuit|chocolate biscuits|chocolate covered biscuit|chocolate bikkie
+Berger Cookies|berger cookie|bergers|baltimore berger cookie
+Corn cookie|corn cookies|cornmeal cookie|cornmeal cookies|milk bar corn cookie
+Tahini cookie|tahini cookies|sesame tahini cookie
+Carrot cake cookie|carrot cake cookies|carrot cookie
+Achappam|achu murukku|kokis
+Jodenkoek|jodenkoeken
+star cookies|star cookie|star shaped cookies
+Nutella Biscuits|nutella biscuit|nutella b ready
+Barquillo|barquillos|barquillo wafer roll
+Hodu-gwaja|hodu gwaja|hodugwaja|korean walnut cookie
+# ---- packaged cookies people name as a kind
+Thin mints|thin mint|thinmints|thin mint cookie|girl scout thin mints|grasshoppers cookies
+Samoas|samoa|caramel delites|caramel delights|samoa cookie|caramel delite|samoas cookies
+Tagalongs|tagalong|peanut butter patties|peanut butter patty|tagalong cookie
+Do-si-dos|do si dos|dosidos|peanut butter sandwich cookie|do si do|dosido
+Trefoils|trefoil|shortbread girl scout cookies|trefoil cookie
+Chips Ahoy|chips ahoy cookie|chips ahoy cookies|chipsahoy|chewy chips ahoy|chips a hoy|chips ahoys
+Nutter Butter|nutter butters|nutterbutter|nutter butter cookie|nutter butter cookies
+Vanilla wafer|vanilla wafers|nilla wafer|nilla wafers|nilla|nillas|vanilla wafer cookie|nilla cookies
+Milano|milanos|milano cookie|milano cookies|pepperidge farm milano|mint milano|pepperidge farm
+Famous Amos|famous amos cookies|famous amos chocolate chip
+Pecan sandies|pecan sandie|sandies|pecan shortbread|pecan cookie|butter pecan cookie|pecan sandy|pecan cookies
+Mallomars|mallomar|chocolate marshmallow cookie|marshmallow cookie|whippet cookie|viva puffs|mallowpuffs|pinwheels marshmallow cookies|tunnocks teacake|chocolate teacake|chocolate mallow biscuit
+Circus animal cookies|frosted animal cookies|frosted animal crackers|circus animals|pink and white animal cookies|iced animal crackers|mothers circus animals
+Oatmeal creme pie|oatmeal cream pie|oatmeal creme pies|oatmeal cream pies|little debbie oatmeal creme pie
+Hydrox|hydrox cookie|hydrox cookies
+Graham cracker|graham crackers|graham|grahams|teddy grahams|honey graham|honey grahams|graham cracker cookie|golden grahams cookie
+Pocky|pocky sticks|pocky stick|chocolate pocky|strawberry pocky|pepero|biscuit sticks
+Tim Tam|tim tams|timtam|timtams|tim tam biscuit
+Parle-G|parle g|parle g biscuit|glucose biscuit|glucose biscuits|parle gluco
+Petit beurre|petit-beurre|butterkeks|leibniz|leibniz butterkeks|lu petit beurre|petit beurre biscuit|veritable petit beurre
+# ---- baked at home
+Red velvet cookie|red velvet cookies|red velvet|red velvet crinkle|red velvet white chocolate chip
+Smores cookie|s mores cookie|smores cookies|s more cookie|smore cookie|smores|s mores|s mores cookies
+Brookie|brookies|brownie cookie|brownie cookies|brownie chocolate chip cookie|brookie bar
+Blondie|blondies|blonde brownie|blonde brownies|butterscotch blondie
+Cookies and cream cookie|cookies and cream|cookies n cream cookie|cookies n cream|oreo chunk cookie|cookies and creme
+Pumpkin cookie|pumpkin cookies|pumpkin chocolate chip|pumpkin chocolate chip cookie|pumpkin spice cookie|pumpkin|pumpkin snickerdoodle|pumpkin oatmeal cookie
+Monster cookie|monster cookies|monster|monster m and m cookie
+Kitchen sink cookie|kitchen sink|kitchen sink cookies|compost cookie|compost cookies|everything cookie|everything but the kitchen sink cookie|garbage cookies
+Cowboy cookie|cowboy cookies|cowgirl cookies|texas cowboy cookies|ranger cookies|ranger cookie
+Oatmeal chocolate chip|oatmeal chocolate chip cookie|oatmeal choc chip|chocolate chip oatmeal|oat chocolate chip|oatmeal chip
+Oatmeal scotchie|oatmeal scotchies|butterscotch cookie|butterscotch chip cookie|butterscotch|oatmeal butterscotch|scotchies|butterscotch oatmeal cookie|butterscotch chip
+Mint chocolate chip cookie|mint chocolate chip|mint chocolate cookie|chocolate mint cookie|andes mint cookie|grasshopper cookie|mint chip cookie|mint cookie|mint
+Toffee cookie|toffee|heath cookie|toffee crunch cookie|toffee chip cookie|brown butter toffee cookie|heath bar cookie|toffee cookies|english toffee cookie
+Salted caramel cookie|caramel cookie|salted caramel|caramel|caramel cookies|caramel stuffed cookie|carmelita|carmelitas|caramel apple cookie
+Turtle cookie|turtle cookies|turtle thumbprint|chocolate caramel pecan cookie|turtles
+Maple cookie|maple cookies|maple leaf cookie|maple leaf cookies|maple cream cookie|maple creme cookies|maple leaf creme|maple
+Cranberry cookie|white chocolate cranberry|cranberry orange cookie|cranberry oatmeal|cranberry white chocolate|cranberry white chocolate chip|oatmeal cranberry|cranberry cookies|cranberry pistachio
+Raisin cookie|raisin|raisin cookies|raisin filled cookie|raisin filled cookies|golden raisin cookie
+Hermit|hermits|hermit cookie|hermit cookies|hermit bars|new england hermits
+Date cookie|date pinwheel|date pinwheels|date filled cookie|date swirl cookies|date nut cookie|date cookies|date squares|date bar
+Cherry winks|cherry cookie|cherry chip cookie|cherry almond cookie|cherry wink|cherry cookies|maraschino cherry cookie|cherry
+Gooey butter cookie|gooey butter cookies|gooey butter|ooey gooey butter cookie
+Sour cream cookie|sour cream cookies|sour cream sugar cookie|sour cream drop cookies
+Ricotta cookie|ricotta cookies|italian ricotta cookies|ricotta cheese cookies
+Anise cookie|anise cookies|anisette cookie|anisette cookies|anise drops|anisplatzchen|italian anise cookies|anise
+Potato chip cookie|potato chip cookies
+Spice cookie|spice|spice cookies|spiced cookies|chai cookie|chai spice cookie|spiced cookie
+Stained glass cookie|stained glass cookies|stained glass window cookies|window cookies
+Icebox cookie|icebox cookies|refrigerator cookie|refrigerator cookies|slice and bake|slice and bake cookies|ice box cookies
+Drop cookie|drop cookies|dropped cookies
+Checkerboard cookie|checkerboard cookies|checkerboard|chessboard cookies|checkered cookies
+Magic bar|seven layer bar|7 layer bar|hello dolly bar|magic cookie bar|magic bars|seven layer bars|hello dollies
+Lemon bar|lemon bars|lemon square|lemon squares
+Haystacks|haystack|haystack cookie|haystack cookies|butterscotch haystacks|chow mein noodle cookies
+Lace cookie|lace cookies|oatmeal lace cookies|kletskoppen|lacey cookies|lacy cookies|almond lace cookies
+Brandy snap|brandy snaps|brandysnap|brandy snap biscuit
+Almond crescent|almond crescents|crescent cookies|crescent cookie|viennese crescents|vanillekipferl|vanilla crescents|kipferl|vanilla kipferl|almond crescent cookies
+Almond horn|almond horns|mandelhornchen|mandelhörnchen|almond horn cookie
+Matcha cookie|matcha cookies|green tea cookie|green tea cookies|matcha white chocolate cookie|matcha
+Sesame cookie|sesame cookies|biscotti regina|reginelle|sesame seed cookies|black sesame cookie|sesame|italian sesame cookies
+Benne wafer|benne wafers|benne cookies|benne seed wafers|charleston benne wafers
+Arrowroot biscuit|arrowroot cookie|arrowroot cookies|uraro|arrowroot|milk arrowroot|arrowroot biscuits
+Rusk|rusks|beskuit|ouma rusks|paximadia|tea rusk|cake rusk
+# ---- Britain, Ireland, Australia and New Zealand
+Hobnob|hobnobs|hob nob|hob nobs|chocolate hobnob|chocolate hobnobs|oat biscuit|oat biscuits
+Custard cream|custard creams|custard cream biscuit|custard creme
+Bourbon biscuit|bourbon|bourbons|bourbon cream|bourbon creams|bourbon biscuits|chocolate bourbon
+Jammie dodger|jammie dodgers|jammy dodger|jammy dodgers|jam sandwich biscuit|jam ring|jam rings
+Malted milk biscuit|malted milk|malted milks|malted milk biscuits|cow biscuits
+Nice biscuit|nice biscuits|coconut nice biscuit
+Party rings|party ring|iced ring biscuits|iced rings
+Viennese whirl|viennese whirls|viennese fingers|viennese biscuit|viennese swirl
+Empire biscuit|empire biscuits|german biscuit|belgian biscuit|imperial biscuit|belgium biscuit
+Shrewsbury biscuit|shrewsbury|shrewsbury biscuits|shrewsbury cake
+Melting moments|melting moment|yo yo biscuits|yoyo biscuits|yo yos|melting moment biscuits
+Iced VoVo|iced vovo|iced vo vo|vovo|iced vovos
+Monte Carlo biscuit|monte carlo|monte carlos|arnotts monte carlo
+Hokey pokey biscuit|hokey pokey biscuits|hokey pokey cookies
+Romany creams|romany cream|romany creams biscuit
+Tennis biscuit|tennis biscuits|bakers tennis biscuits
+Soetkoekies|soetkoekie|south african spice cookies
+# ---- Germany, Austria, Switzerland and the Low Countries
+Lebkuchen|leb kuchen|nurnberger lebkuchen|elisenlebkuchen|german gingerbread|lebkuchenherz|lebkuchen cookie
+Pfeffernusse|pfeffernüsse|pfeffernuesse|peppernuts|pepernoten|pebernodder|pebernødder|pfeffernuse|pfeffernusse cookie|peppernut|pfeffernuss
+Kruidnoten|kruidnootjes|sinterklaas cookies|kruidnoot
+Springerle|springerle cookies|springerles|anise springerle
+Zimtsterne|zimtstern|cinnamon stars|cinnamon star|cinnamon star cookies
+Heidesand|heidesand cookies|heidesandplatzchen
+Printen|aachener printen|aachen printen
+Basler Lackerli|basler läckerli|lackerli|läckerli|leckerli|basel leckerli
+Bethmannchen|bethmännchen|bethmaennchen|frankfurter bethmannchen
+Russisch Brot|russian bread cookies|alphabet cookies|letter cookies
+Brunsli|basler brunsli|swiss brownie cookies|brunsli cookies
+Mailanderli|mailänderli|swiss butter cookies|mailaenderli
+Chrabeli|chräbeli|anischrabeli|swiss anise cookies
+Tirggel|zurcher tirggel|züri tirggel
+Willisauer Ringli|willisauer ringli cookies|ringli
+Bokkenpootjes|bokkenpootje|goats feet cookies
+Krakeling|krakelingen|dutch pretzel cookie|sugar pretzel cookie
+Jan Hagel|jan hagel cookies|janhagel
+# ---- France and Italy
+Sable|sablé|sables|sablés|sable breton|sablé breton|sables bretons|galette bretonne|french butter cookie|palets bretons|french shortbread
+Palmier|palmiers|elephant ear|elephant ears|orejas|palmier cookie|pig s ear cookie|schweineohren|french palmier|palmeritas|palmeras
+Langue de chat|langues de chat|cat tongue cookie|cats tongue|cat s tongue|lengua de gato|lenguas de gato|lidah kucing|katzenzungen|lingue di gatto|cat tongues
+Tuile|tuiles|almond tuile|tuile cookie|tuiles aux amandes
+Navette|navettes|navette de marseille|navettes provencales
+Croquant|croquants|croquants aux amandes|croquets
+Cigarette russe|cigarettes russes|pirouline|pirouette cookie|pirouettes|rolled wafer|wafer rolls|rolled wafer cookie|piroulines|creme de pirouline
+Baci di dama|baci di dama cookies|lady s kisses|ladys kisses
+Cuccidati|cucidati|buccellati|italian fig cookies|sicilian fig cookies|cuccidati cookies
+Pignoli|pignoli cookies|pignoli cookie|pine nut cookies|pinoli cookies|pignolata cookies|pignolis
+Ricciarelli|ricciarelli di siena|ricciarello|siena almond cookies
+Canestrelli|canestrello|canestrelli liguri
+Brutti ma buoni|brutti e buoni|ugly but good cookies|brutti ma buoni cookies
+Krumiri|crumiri|krumiri di casale
+Anginetti|italian lemon drop cookies|italian lemon cookies|anginetti cookies|italian knot cookies|taralli dolci
+Mostaccioli|mostaccioli cookies|mustaccioli|mustazzoli|italian chocolate spice cookies
+# ---- Spain, Portugal and Latin America
+Mantecado|mantecados|mantecados de estepa|spanish mantecado
+Mantecaditos|mantecadito|puerto rican shortbread cookies|mantecaditos cookies
+Hojarascas|hojarasca|pan de polvo|mexican cinnamon shortbread|hojarascas cookies
+Marranitos|marranito|puerquitos|cochinitos|cochinito|mexican gingerbread pigs|pig cookies|puerquito|cochitos de piloncillo
+Biscochito|biscochitos|bizcochito|bizcochitos|biscochito cookie|new mexico biscochito
+Casadinhos|casadinho|brazilian wedding cookies
+Sequilhos|sequilho|brazilian cornstarch cookies
+# ---- Greece, Turkey and the Middle East
+Kourabiedes|kourabiethes|kourampiedes|kourabie|greek butter cookies|greek wedding cookies|kourambiethes
+Melomakarona|melomakarono|finikia|greek honey cookies|melomacarona
+Koulourakia|koulouraki|greek easter cookies|koulourakia cookies|greek butter twists
+Ma'amoul|maamoul|mamoul|ma amoul|mamool|date maamoul|maamoul cookies
+Ghraybeh|ghorayeba|ghoriba|ghraybe|graybeh|qurabiya|kurabiye|un kurabiyesi|kurabye|lebanese butter cookies|ghorayebah|ghriba|ghribia
+Barazek|barazeq|baraziq|sesame pistachio cookies|syrian sesame cookies
+Kahk|kahk el eid|kaak|eid cookies|egyptian eid cookies|ka ak
+Kleicha|kleeja|klecha|iraqi date cookies
+Nan-e nokhodchi|nan e nokhodchi|chickpea cookies|nokhodchi|persian chickpea cookies|naan nokhodchi
+Nan-e berenji|nan e berenji|persian rice cookies|rice cookies|naan berenji|berenji
+Acibadem kurabiyesi|acıbadem kurabiyesi|turkish almond cookie|acibadem
+Fekkas|fekkas cookies|moroccan biscotti|feqqas
+Gazelle horns|kaab el ghazal|cornes de gazelle|kaab ghzal|gazelle ankles|kaab el ghzal
+Chebakia|shebakia|chebakiya|mkharka|moroccan sesame cookies
+Makroud|makrout|maqroudh|makroudh|semolina date cookies
+# ---- Jewish, Polish, Russian and Nordic baking
+Hamantaschen|hamantash|hamentaschen|hamantashen|humentashen|oznei haman|hamantasch|homentashen|purim cookies
+Mandelbrot|mandel bread|mandelbread|mandelbroit|kamish bread|kamishbroit|jewish biscotti
+Kichel|kichlach|bow tie cookies|eier kichel|bowtie cookies
+Kolaczki|kolacky|kolachky|kolaczki cookies|polish kolaczki|kiffles|kifli|kiffle
+Angel wings|chrusciki|faworki|chiacchiere|crostoli|bugnes|krusciki|chrust|angel wing cookies|bow knots
+Pierniki|piernik|pierniczki|torun gingerbread|polish gingerbread|katarzynki
+Pryanik|pryaniki|tula pryanik|russian gingerbread|prianik|russian spice cookies
+Oreshki|oreshki cookies|russian walnut cookies|walnut shaped cookies|oreshek
+Vanilice|vanilice cookies|serbian vanilla cookies|vanilice srpske
+Krumkake|krumkaker|krumkaka|krum kake|norwegian waffle cookie
+Rosette|rosettes|rosette cookies|rosette cookie|struva|struvor|rosettbakkels
+Sandbakkelse|sandbakelse|sandbakkels|sandbakkel|sand tarts|norwegian sand cookies
+Pepparkakor|pepparkaka|piparkakut|pepperkaker|swedish ginger thins|swedish gingersnaps|ginger thins|brunkager|brune kager|piparkakku|pepperkake
+Fattigmann|fattigman|fattigmand|fattigmann bakkels|poor man cookies
+Berlinerkranser|berlinerkranser cookies|berliner kranser|norwegian wreath cookies
+Serinakaker|serinakake|serina cookies
+Drommar|drömmar|swedish dream cookies|dream cookies|drommar cookies
+Finska pinnar|finnish sticks|finskbrod|finsk brod|finnish fingers
+# ---- Asia
+Nankhatai|nan khatai|naan khatai|nankhatai biscuit|indian shortbread|nankatai|narayan katar
+Jeera biscuit|jeera biscuits|jeera cookies|cumin cookies|zeera biscuit
+Karachi biscuit|karachi biscuits|fruit biscuit|karachi bakery biscuits|tutti frutti biscuit
+Thekua|thekuwa|khajuria|thokwa|thekua cookie
+Love letters|kuih kapit|kue semprong|egg roll cookie|egg roll cookies|kuih sepit|egg rolls biscuit|phoenix egg rolls|love letter cookies
+Pineapple tart|pineapple tarts|nastar|pineapple cookies|kue nastar|pineapple cookie|kuih tart
+Kaasstengels|kaastengel|kue keju|cheese stick cookies|kastengel
+Kuih bangkit|kue bangkit|tapioca cookies|kuih bangkit cookies|coconut tapioca cookies
+Kuih makmur|kue makmur|makmur
+Hup toh soh|chinese walnut cookie|hup toh sou|he tao su|hetao su|chinese walnut cookies
+Yakgwa|yakwa|korean honey cookie|yak gwa|yakgwa cookie|gwajul
+Dasik|korean tea cookies|dasik cookies|songhwa dasik
+Otap|utap|otap biscuit|cebu otap
+Rosquillos|rosquillo|cebu rosquillos|titay s rosquillos
+Puto seko|puto seco|putoseko
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Not cookies: the bare word (which also swallowed "cracker" and "biscuit"), a dog treat, cakes built from
+# biscuits, a milk sweet, a pastry, a plain cracker and a Southern bread biscuit.
+Cookie
+Dog biscuit
+Biscuit cake
+Bolo de bolacha
+Sandesh
+kolache
+Water biscuit
+Beaten biscuit
+# The same cookie as a hand-written answer or another data answer: the name moves there as a spelling.
+Chocolate chip cookie
+gingerbread men
+gingerbread cookies
+Digestive biscuit
+oatmeal cookie
+Peanut butter cookie
+molasses cookies
+Speculaas
+Florentine biscuit
+Black and white cookie
+snowball cookies
+wedding cookies
+spritz cookies
+Linzer Augen
+Hallongrotta
+Almond biscuit
+cream filled
+# A wrong or unkind spelling on a data answer.
+Oblea|wafer cookie
+Jodenkoek|jew cookie

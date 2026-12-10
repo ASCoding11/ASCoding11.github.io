@@ -3,29 +3,906 @@ list: hobbies
 # top of tools/curate.js. Prompts that use the list:
 #   315 | Name a hobby
 #   680 | Name a hobby that ends in -ing   (filter ing$)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show hobbies prints them).
+# What counts: anything people do regularly for fun in their own time: sports, arts, crafts, music, games,
+# collecting, outdoor pursuits, making and fixing things, and things people enjoy watching or following.
 # Then: node tools/curate.js check hobbies
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class says first: reading, drawing and games, then the kitchen and the stage, then sport and the outdoors.
+reading
+video games
+drawing
+--- 3
+painting
+cooking
+dancing
+singing
+soccer
+baking
+fishing
+--- 10
+swimming
+basketball
+photography
+gardening
+sports
+hiking
+knitting
+running
+writing
+biking
+playing music
+guitar
+piano
+collecting
+sewing
+camping
+chess
+skateboarding
+watching tv
+football
+--- 30
+# Past here an answer scores 70: ordinary hobbies that few say first.
+crocheting
+puzzles
+traveling
+watching movies
+shopping
+working out
+yoga
+art
+listening to music
+coding
+building legos
+board games
+baseball
+tennis
+golf
+gymnastics
+karate
+horse riding
+crafts
+walking
+woodworking
+pottery
+surfing
+skiing
+snowboarding
+rock climbing
+bowling
+volleyball
+hockey
+skating
+ice skating
+roller skating
+drums
+violin
+ballet
+theater
+journaling
+sketching
+coloring
+doodling
+coin collecting
+card collecting
+scrapbooking
+martial arts
+boxing
+wrestling
+weightlifting
+cheerleading
+youtube
+anime
+cards
+card games
+magic tricks
+astronomy
+model building
+crosswords
+sudoku
+kayaking
+sailing
+hunting
+archery
+volunteering
+hanging out with friends
+playing outside
+cosplay
+poetry
+calligraphy
+embroidery
+quilting
+jewelry making
+learning languages
+dog training
+pets
+trivia
+speedcubing
+podcasts
+streaming
+social media
+makeup
+fashion
+thrifting
+binge watching
+robotics
+choir
+band
+track and field
+softball
+table tennis
+badminton
+darts
+billiards
+flute
+ukulele
+watching sports
+slime making
+meditation
+DIY
+dungeons and dragons
+comic books
+reading comics
+cricket
+rugby
+lacrosse
+pickleball
+field hockey
+dodgeball
+frisbee
+judo
+taekwondo
+jump rope
+trampolining
+hula hooping
+scootering
+mountain biking
+canoeing
+exploring
+going to the beach
+trumpet
+saxophone
+clarinet
+cello
+recorder
+orchestra
+tap dancing
+hip hop dancing
+sculpting
+animation
+filmmaking
+rock collecting
+shell collecting
+action figures
+stuffed animal collecting
+sticker collecting
+friendship bracelets
+houseplants
+science experiments
+car restoration
+motorcycling
+go karting
+paintball
+laser tag
+mini golf
+grilling
+eating out
+going to concerts
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "unusual" hobbies lots of people reach for. Bird watching is in the hand-written list twice, so both are here.
+stamp collecting
+bird watching
+birdwatching
+origami
+beekeeping
+geocaching
+metal detecting
+juggling
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real pastimes with a following, each one a small pleasure to remember.
+falconry
+bonsai
+whittling
+ham radio
+mudlarking
+trainspotting
+ventriloquism
+glassblowing
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+reading|reading books|books|reading novels|book reading|novels
+drawing|drawing pictures|illustration|illustrating|fan art|drawing fan art|pencil drawing|life drawing|figure drawing|portrait drawing
+painting|watercolor painting|watercolors|watercolour|oil painting|acrylic painting|watercolor|watercolour painting|acrylics|landscape painting
+video games|playing video games|video gaming|videogames|pc gaming|console gaming|playing games|games|esports|minecraft|fortnite|roblox|computer games|playing computer games|vr gaming|mobile games|playing xbox|playing playstation|nintendo
+cooking|cookery|cooking food|making food|cooking dinner|home cooking
+baking|baking cakes|cake baking|baking cookies|pastry making|baking pies|baking cupcakes
+dancing|dance|jazz dance|contemporary dance|modern dance|dance class|dance lessons
+singing|sing|vocals
+photography|taking photos|taking pictures|photos|film photography|nature photography|wildlife photography|digital photography|street photography|taking photographs
+gardening|garden|growing vegetables|vegetable gardening|growing plants|planting|growing flowers|flower gardening|horticulture|herb gardening|growing herbs|allotment|allotment gardening|community gardening|growing food|growing tomatoes
+hiking|hike|hill walking|hillwalking|trekking|rambling|bushwalking|tramping|going on hikes
+fishing|angling|go fishing|sport fishing|deep sea fishing|bass fishing|sea fishing|coarse fishing
+playing music|music|playing an instrument|playing instruments|instruments|making music|musical instruments|playing musical instruments
+camping|camp|going camping|car camping|wild camping|tent camping
+knitting|knit|loom knitting|knitting scarves
+crocheting|crochet|amigurumi
+sewing|sew|dressmaking|dress making|tailoring|making clothes|clothes making
+writing|creative writing|writing stories|story writing|writing fiction|fiction writing|writing novels|novel writing|fan fiction|writing fanfiction|fanfiction|screenwriting|writing books
+collecting|collecting things|collections|collecting stuff
+puzzles|jigsaws|jigsaw|puzzle|doing puzzles|puzzling|jigsaw puzzling
+running|run|marathon running|marathons|distance running|trail running|cross country running|cross country|sprinting|long distance running
+swimming|swim|open water swimming|wild swimming|lap swimming|cold water swimming
+biking|bike riding|riding bikes|bicycling|riding a bike|bike|road cycling|riding my bike|bikes
+traveling|travelling|travel|road trips|sightseeing|world travel|going on trips|road tripping|going on vacation|touring
+guitar|playing guitar|playing the guitar|guitar playing|acoustic guitar|electric guitar|bass guitar|bass
+piano|playing piano|playing the piano|piano playing|keyboard|keyboards
+journaling|journalling|keeping a journal|diary|keeping a diary|diary writing|writing in a diary|writing in a journal
+stamp collecting|collecting stamps|stamps|philately
+coin collecting|collecting coins|coins|numismatics
+bird watching|bird spotting|watching birds|twitching
+woodworking|woodwork|carpentry|wood working|furniture making|making furniture|joinery|cabinet making|wood shop|woodshop
+pottery|ceramics|pottery making|clay|making pottery|throwing pots|wheel throwing|pottery painting
+scrapbooking|scrapbook|scrap booking|memory keeping
+origami|paper folding|folding paper|paper cranes
+chess|playing chess
+board games|boardgames|playing board games|tabletop games|board gaming|tabletop gaming
+yoga|hot yoga|doing yoga
+skateboarding|skateboard|skate boarding
+surfing|surf|surfboarding
+rock climbing|climbing|bouldering|indoor climbing|sport climbing|wall climbing
+skiing|downhill skiing|alpine skiing|ski
+snowboarding|snow boarding|snowboard
+watching movies|films|watching films|going to the movies|cinema|film watching|movie watching|going to the cinema|film|watching documentaries
+watching tv|tv|television|watching television|watching shows|tv shows|netflix|watching netflix|watching cartoons|cartoons|watching series
+coding|computer programming|writing code|software development|computer coding|app development|making apps|computers
+building legos|legos|lego building|building lego|building with legos|lego sets|playing with legos|building with lego
+model building|model making|modelling|scale modeling|scale modelling|scale models|model kits|building models|model airplanes|model planes|model aircraft|model ships|model cars|plastic models|gunpla|model railways|model railroading|model railroad|train sets|toy trains|models|making models
+astronomy|star gazing|looking at stars|amateur astronomy|skywatching|sky watching|looking at the stars|watching meteor showers|planet watching
+shopping|window shopping|online shopping|retail therapy|going shopping
+working out|exercising|gym|going to the gym|fitness|working out at the gym|the gym|keeping fit
+weightlifting|lifting weights|lifting|weight training|powerlifting|strength training|bodybuilding|body building
+theater|theatre|drama|community theater|community theatre|musical theater|musical theatre|amateur dramatics|drama club|performing|plays|being in plays|musicals
+cosplay|cosplaying|costume making|dressing up|costuming|making costumes
+crosswords|crossword puzzles|crossword|doing crosswords|cryptic crosswords
+sudoku|sudokus|soduku
+card collecting|trading cards|collecting cards|baseball cards|collecting baseball cards|pokemon cards|collecting pokemon cards|sports cards|baseball card collecting|trading card collecting|football cards|basketball cards|collecting trading cards
+martial arts|mma|mixed martial arts|self defense|self defence
+watching tv|telly
+binge watching|binge watching shows|bingeing shows
+podcasts|listening to podcasts|podcast listening
+blogging|blog|writing a blog|food blogging|travel blogging
+vlogging|vlog|making vlogs
+youtube|watching youtube|youtubing|watching videos|watching youtube videos
+streaming|twitch|live streaming|twitch streaming|livestreaming
+robotics|building robots|robot building|combat robotics|robots|making robots
+rc cars|remote control cars|radio controlled cars|rc car racing|rc trucks|rc crawling|rc racing|remote controlled cars
+drones|drone flying|flying drones|fpv drones|drone racing|drone photography|drone
+magic tricks|magic|card tricks|doing magic|performing magic|sleight of hand|conjuring|illusions|close up magic
+juggling|contact juggling
+calligraphy|hand lettering|lettering|brush lettering|penmanship|handwriting
+sketching|sketch|urban sketching|pencil sketching
+doodling|doodle|doodles|zentangle|zentangles
+coloring|colouring|coloring books|adult coloring|colouring in|coloring in|colouring books
+embroidery|embroidering|hand embroidery|needlework|needlecraft|sashiko
+cross stitch|cross stitching|counted cross stitch|crossstitch
+quilting|quilt making|patchwork|making quilts
+jewelry making|jewellery making|making jewelry|jewelry|jewellery|making jewellery|jewelry design
+candle making|candlemaking|making candles
+soap making|soapmaking|making soap
+leather working|leatherwork|leather craft|leathercraft|leather crafting|leather tooling
+metal detecting|metal detector|detecting|treasure hunting|metal detectoring
+geocaching|geo caching|geocache
+volunteering|volunteer work|community service|volunteer|charity work|helping others|fundraising
+thrifting|thrift shopping|thrift store shopping|charity shopping|second hand shopping|flea markets|garage sales|yard sales|car boot sales|bargain hunting
+fashion|fashion design|styling|fashion designing|designing clothes|clothing design
+makeup|make up|makeup artistry|doing makeup|cosmetics|beauty|sfx makeup|special effects makeup
+nail art|nails|doing nails|painting nails|nail painting|manicures|nail polish
+hair styling|hairstyling|doing hair|hair braiding|braiding hair|hair|hairdressing|braiding
+meditation|meditating|mindfulness
+pilates|reformer pilates
+bowling|ten pin bowling|tenpin bowling|candlepin bowling|duckpin bowling|going bowling
+golf|golfing|playing golf
+tennis|playing tennis
+basketball|hoops|shooting hoops|playing basketball|bball
+soccer|futbol|playing soccer|footy|five a side|futsal|playing footy
+karaoke|singing karaoke
+improv|improvisation|improv comedy
+stand up comedy|standup|stand up|comedy|telling jokes|joke telling|joke writing|standup comedy
+poetry|writing poetry|poems|writing poems|poetry writing|slam poetry|spoken word|haiku
+learning languages|language learning|learning a language|learning spanish|studying languages|languages|duolingo|learning new languages|learning french|learning japanese|learning a new language
+genealogy|family history|family tree|researching family history|ancestry|family tree research|tracing ancestors
+anime|watching anime
+reading comics|comic reading|reading manga|manga|graphic novels|reading graphic novels
+fantasy football|fantasy sports|fantasy baseball|fantasy basketball|fantasy leagues
+cards|playing cards|card playing
+poker|texas hold em
+word games|wordle|word puzzles|anagrams|boggle|scrabble|words with friends
+bullet journaling|bullet journalling|bujo|planner decorating
+baking bread|bread making|breadmaking|sourdough|making sourdough|sourdough baking|making bread
+brewing|homebrewing|home brewing|beer brewing
+foraging|wild food foraging|wild foraging
+beekeeping|bee keeping|keeping bees|apiculture
+keeping chickens|raising chickens|backyard chickens|chicken keeping|chickens
+aquariums|fishkeeping|keeping fish|fish tanks|aquarium keeping|reef tanks|reef keeping|aquascaping|planted tanks
+dog training|dog agility|training dogs|agility|training my dog|dog obedience
+horse riding|horseback riding|riding horses|equestrian|riding|dressage|show jumping|equestrianism|horses|horseriding
+kayaking|kayak|sea kayaking|whitewater kayaking
+sailing|yachting|dinghy sailing|sailboat racing|sail
+scuba diving|diving|scuba|deep sea diving
+skydiving|parachuting|sky diving
+paragliding|paramotoring
+parkour|free running|freerunning
+roller skating|rollerskating|roller skates|quad skating
+ice skating|iceskating|figure skating|speed skating
+archery|bow and arrow|target archery|shooting arrows
+fencing|sword fighting|swordfighting|sabre fencing|foil|epee|hema|historical fencing
+walking|going for walks|taking walks|walks|nature walks|strolling|power walking|long walks|nordic walking|race walking|going on walks|walking the dog|walking dogs|walking my dog
+building|building things|making things|building stuff|construction toys|knex|meccano|building blocks
+pets|pet care|taking care of pets|caring for pets|playing with pets|playing with my dog|playing with my cat
+skating|skate
+flute|playing flute|playing the flute|piccolo
+drums|drumming|playing drums|playing the drums|percussion|drum kit
+crafts|arts and crafts|craft|craft projects|making crafts|handicrafts|handcrafts|crafting|diy crafts|craft making
+electronics|arduino|raspberry pi|circuits|building circuits|soldering|circuit bending|electronics projects
+karate|shotokan
+ballet|ballet dancing|pointe
+comic books|comic book collecting|collecting comics|comic collecting|comics|collecting comic books
+card games|uno|go fish|rummy|gin rummy|cribbage|euchre|hearts|spades
+solitaire|patience|klondike
+boating|motorboating|powerboating|boats|going boating
+trivia|quizzes|pub quiz|quizzing|quiz nights|trivia nights|pub trivia|quiz|quiz bowl
+checkers|draughts
+DIY|do it yourself|diy projects|home improvement|home renovation|renovating|home repair|fixing things|remodeling|fixing up the house
+retro gaming|retro games|retro game collecting|collecting retro games|video game collecting|collecting video games
+audiobooks|listening to audiobooks|audio books
+snorkeling|snorkelling|snorkel
+podcasting|making podcasts|making a podcast|hosting a podcast
+billiards|pool|snooker|playing pool|shooting pool|eight ball|cue sports
+fermenting|fermentation|kombucha brewing|making kombucha|making sauerkraut
+vinyl records|record collecting|collecting records|vinyl collecting|collecting vinyl|vinyl|records
+ukulele|uke|playing ukulele|playing the ukulele
+wood carving|woodcarving|carving wood|carving|chip carving|spoon carving
+canning|home canning|preserving|jam making|making jam|making preserves|bottling|jelly making
+fountain pens|fountain pen collecting|pen collecting|collecting pens|collecting fountain pens
+bonsai|bonsai trees|growing bonsai|bonsai growing
+rollerblading|inline skating|roller blading|rollerblades|in line skating
+coffee brewing|coffee|coffee making|making coffee|latte art|espresso|home barista|coffee roasting|pour over coffee
+web design|web development|making websites|building websites|website design|web dev
+digital art|digital drawing|digital painting|procreate|digital illustration|pixel art
+whittling|whittle|whittling wood
+3D printing|3d printer|three d printing
+beading|bead work|beadwork|bead weaving|beads|seed beading|perler beads|hama beads|fuse beads|melty beads
+ham radio|amateur radio|ham radio operating
+mushroom hunting|mushroom foraging|mushrooming|mushroom picking|fungi foraging
+kite flying|flying kites|kites|kiting|kite making|stunt kites|flying a kite
+bookbinding|book binding|binding books
+tai chi|taichi|qigong
+winemaking|wine making|making wine
+puppetry|puppets|puppet shows|puppeteering|marionettes|puppet making|making puppets
+dungeons and dragons|d&d|dnd|d and d|playing dnd|tabletop rpgs|ttrpgs|role playing games|tabletop roleplaying|rpgs|pathfinder|role playing
+metalworking|metalwork|metal working|machining|metal fabrication
+cheese making|cheesemaking|making cheese
+yo-yo tricks|yoyo|yo yo|yoyoing|yo yoing|yo yos|yoyo tricks|yoyos
+lockpicking|lock picking|locksport
+falconry|hawking
+slime making|slime|making slime
+miniature painting|painting miniatures|mini painting|warhammer painting|painting minis|painting figurines
+modding|game modding|mods|making mods
+pen spinning|pen twirling
+wargaming|war gaming|warhammer|war games|tabletop wargaming|historical wargaming|warhammer 40k
+rock tumbling|tumbling rocks|polishing rocks|rock polishing
+LARPing|larp|live action role playing|live action roleplay
+lapidary|gem cutting|stone polishing|faceting|gem faceting
+speedcubing|speed cubing|speedsolving|rubiks cube|rubiks cubes|cubing|solving rubiks cubes|rubik cube|rubix cube|solving a rubiks cube
+# ---- sport: teams and balls
+Sports|playing sports|sport|playing sport
+Football|american football|flag football|playing football|tackle football|touch football
+Baseball|playing baseball|wiffle ball|t ball
+Softball|playing softball
+Volleyball|beach volleyball|playing volleyball
+Hockey|ice hockey|street hockey|roller hockey|playing hockey
+Field hockey
+Lacrosse|lax
+Cricket|playing cricket
+Rugby|rugby union|rugby league|touch rugby
+Netball
+Handball|team handball
+Dodgeball
+Kickball
+Water polo
+Table tennis|ping pong|pingpong|playing ping pong
+Badminton
+Squash|racquetball|racketball
+Pickleball|pickle ball
+Padel|paddle tennis|platform tennis
+Track and field|track|athletics|pole vaulting|hurdles|shot put
+Gymnastics|rhythmic gymnastics|tumbling
+Cheerleading|cheer|competitive cheer
+Boxing|shadow boxing|shadowboxing
+Kickboxing|muay thai|kick boxing
+Wrestling|amateur wrestling
+Judo
+Taekwondo|tae kwon do
+Kung fu|wushu|wing chun
+Jiu jitsu|bjj|brazilian jiu jitsu|jujitsu
+Aikido
+Kendo
+Capoeira
+Krav maga
+Triathlon|triathlons|ironman|duathlon
+Ninja warrior|obstacle course racing|mud runs|obstacle courses|spartan racing|ninja training
+Calisthenics|bodyweight training|street workout
+CrossFit|cross fit
+Aerobics|step aerobics|water aerobics|aqua aerobics
+Spinning|spin class|indoor cycling|peloton
+Zumba|dance fitness
+Jump rope|jumping rope|skipping|skipping rope|double dutch
+Hula hooping|hula hoop|hooping
+Trampolining|trampoline|jumping on the trampoline|trampoline tricks
+Darts|playing darts
+Disc golf|frisbee golf
+Frisbee|ultimate frisbee|ultimate|throwing a frisbee
+Mini golf|miniature golf|putt putt|crazy golf|minigolf
+Croquet
+Bocce|bocce ball|boules|petanque
+Lawn bowls|lawn bowling|bowls
+Horseshoes|horseshoe pitching
+Cornhole|bean bag toss
+Shuffleboard
+Curling
+Foosball|table football|table soccer
+Air hockey
+Hacky sack|footbag|hackysack
+Paintball|paintballing
+Airsoft
+Laser tag|lazer tag|laser quest
+Nerf battles|nerf wars|nerf|nerf guns
+Coaching|coaching youth sports|refereeing|umpiring
+Watching sports|sports watching|watching football|watching soccer|following sports|going to games|watching baseball|watching basketball|going to matches
+Groundhopping|ground hopping|visiting stadiums|stadium visiting
+# ---- wheels, boards and balance
+Longboarding|longboard
+Mountain biking|mtb|mountain bike riding|mountain bike
+BMX|bmx biking|bmx riding|bmx racing
+Scootering|scooter riding|riding scooters|scooter tricks|scooter|riding my scooter
+Unicycling|unicycle|riding a unicycle
+Roller derby
+Slacklining|slackline|tightrope walking|tightrope
+Pogo stick|pogo sticking|pogoing|extreme pogo
+Stilt walking|stilts
+Go karting|karting|go karts|go kart racing
+Bike repair|bicycle repair|bike building|fixing bikes|bike maintenance|bike mechanics|building bikes
+# ---- water
+Canoeing|canoe|canoe trips
+Rowing|crew|sculling
+Rafting|white water rafting|whitewater rafting|river rafting
+Paddleboarding|paddle boarding|stand up paddleboarding|sup|stand up paddle boarding|paddle board
+Bodyboarding|boogie boarding|body boarding
+Windsurfing|wind surfing|sailboarding
+Kitesurfing|kiteboarding|kite surfing|kite boarding
+Wakeboarding|wake boarding|wakesurfing
+Water skiing|waterskiing|water ski
+Jet skiing|jet ski|jetskiing
+Skimboarding|skim boarding
+Tubing|river tubing|inner tubing
+Freediving|free diving
+Springboard diving|high diving|platform diving
+Synchronized swimming|artistic swimming|synchronised swimming
+Dragon boating|dragon boat racing
+Canal boating|narrowboating|houseboating
+Fly fishing|flyfishing
+Ice fishing
+Fly tying|tying flies
+Spearfishing|spear fishing
+Crabbing|crab fishing|catching crabs
+Magnet fishing
+Beachcombing|beach combing
+Shell collecting|collecting shells|seashell collecting|collecting seashells|shells|seashells
+Sea glass collecting|collecting sea glass|sea glass hunting|sea glass
+Sandcastle building|building sandcastles|sand sculpting|sand castles|sandcastles
+Tide pooling|tidepooling|rock pooling
+Skipping stones|stone skipping|skimming stones|stone skimming
+Mudlarking|mud larking
+Going to the beach|beach|beach trips|sunbathing|tanning
+# ---- snow and ice
+Cross country skiing|nordic skiing|xc skiing
+Snowshoeing|snow shoeing
+Sledding|sledging|tobogganing
+Snowmobiling|snowmobiles
+Ice climbing
+Dog sledding|mushing|dogsledding
+Ice sculpting|ice carving
+# ---- hills, trails and the sky
+Backpacking|backpacking trips|thru hiking
+Mountaineering|mountain climbing|alpinism|peak bagging|climbing mountains
+Tree climbing|climbing trees
+Caving|spelunking|potholing|cave exploring
+Canyoning|canyoneering
+Abseiling|rappelling
+Orienteering
+Bushcraft|survival skills|wilderness survival|survivalism
+Fort building|den building|building forts|building dens
+Exploring|adventuring|going on adventures|exploring nature|exploring outside|exploring the woods
+Playing outside|playing outdoors|playing|playing in the park|going to the park
+Picnicking|picnics|having picnics
+Caravanning|rving|rv camping|motorhoming|van life
+Zip lining|ziplining|zip line|high ropes|ropes courses
+Bungee jumping|bungee|bungy jumping
+Hang gliding
+Gliding|soaring|sailplanes
+Flying|piloting|flying planes|aviation|private flying|flying lessons
+Hot air ballooning|ballooning
+Sandboarding
+Storm chasing|tornado chasing
+Cloud watching|cloudspotting|cloud spotting
+Weather watching|meteorology|amateur meteorology|weather tracking|weather
+Eclipse chasing|eclipse watching|chasing eclipses
+Aurora chasing|aurora hunting|northern lights chasing|watching the northern lights
+Astrophotography|photographing stars
+Sunset watching|watching sunsets|watching the sunset|watching sunrises
+Leaf peeping|fall foliage viewing|looking at fall leaves
+# ---- hunting and shooting sports
+Hunting|deer hunting|duck hunting|bow hunting
+Target shooting|clay pigeon shooting|skeet shooting|trap shooting|marksmanship|shooting sports
+Axe throwing|ax throwing|hatchet throwing|knife throwing
+Boomerang throwing|boomerang|boomerangs
+# ---- animals and plants
+Dog shows|dog showing|showing dogs
+Pigeon racing|pigeon keeping|pigeon fancying|racing pigeons|homing pigeons
+Reptile keeping|keeping reptiles|keeping snakes|keeping lizards|herpetoculture
+Herping|looking for reptiles
+Ant keeping|ant farms|ant farm|keeping ants
+Fostering animals|animal fostering|fostering pets|fostering kittens|fostering dogs
+Farming|hobby farming|homesteading|smallholding|raising animals|raising livestock|raising goats
+Rodeo|roping|barrel racing|trick roping
+Feeding birds|bird feeding|feeding the birds|feeding ducks|feeding the ducks
+Birdhouse building|building birdhouses|making birdhouses|birdhouses
+Wildlife watching|wildlife spotting|animal watching|watching wildlife
+Whale watching
+Butterfly watching|butterflying
+Bug collecting|insect collecting|collecting bugs|entomology|butterfly collecting|collecting butterflies|bug catching|catching bugs|bug hunting
+Pond dipping|pond study
+Botany|plant identification|identifying plants|wildflower identification|botanizing|tree identification
+Nature journaling|nature sketching|nature study
+Houseplants|house plants|plant collecting|indoor plants|plants|plant care|growing houseplants|collecting plants
+Growing succulents|succulents|cacti|cactus collecting|growing cacti
+Orchid growing|orchids|growing orchids
+Composting|compost
+Hydroponics
+Flower arranging|floral arranging|floristry|flower arrangement|ikebana|arranging flowers
+Flower pressing|pressing flowers|pressed flowers|leaf pressing
+Terrariums|terrarium building|terrarium making|making terrariums
+Topiary
+Landscaping|lawn care|yard work|mowing the lawn|lawn mowing|garden design
+Berry picking|picking berries|blackberry picking|blueberry picking|fruit picking|apple picking|strawberry picking
+Maple sugaring|maple syrup making|tapping maple trees|making maple syrup
+# ---- rocks, finds and treasure
+Rock collecting|rockhounding|collecting rocks|rock hunting|mineral collecting|collecting minerals|rocks|crystal collecting|collecting crystals|geology|crystals
+Fossil hunting|fossil collecting|collecting fossils|fossils
+Gold panning|panning for gold|gold prospecting|prospecting
+Ghost hunting|paranormal investigation|paranormal investigating
+Brass rubbing|grave rubbing|gravestone rubbing
+# ---- watching the world go by
+Plane spotting|planespotting|aircraft spotting|plane watching
+Trainspotting|train spotting|railfanning|train watching|trains
+Car spotting|carspotting
+People watching|peoplewatching
+Train travel|riding trains|rail travel|railway journeys
+Roller coasters|riding roller coasters|amusement parks|theme parks|going to theme parks|coaster riding
+Going to concerts|concerts|concert going|live music|gigs|going to gigs|festivals|music festivals
+Going to museums|museums|visiting museums|art galleries|gallery hopping|museum visiting
+Going to the theater|theatergoing|seeing plays|seeing shows|watching plays|going to shows
+Visiting historic sites|visiting castles|touring castles|historic houses|stately homes
+Visiting national parks|national parks|collecting national park stamps
+Visiting lighthouses|lighthouse visiting|lighthouse spotting
+Eating out|trying restaurants|trying new restaurants|dining out|restaurants|trying new foods|food tasting
+Reading the news|news|following the news|current events
+Listening to music|music listening
+Listening to the radio|radio|listening to radio
+Hanging out with friends|hanging out|socializing|socialising|spending time with friends|friends|seeing friends|hanging with friends
+Social media|tiktok|instagram|snapchat|scrolling|scrolling social media|making tiktoks
+# ---- drawing, paint and print
+Art|making art|arts|fine art
+Sculpting|sculpture|clay sculpting|clay modeling|clay modelling|sculpting clay|modelling clay
+Cartooning|drawing comics|making comics|drawing cartoons|comic drawing|manga drawing|drawing manga|drawing anime
+Animation|animating|stop motion|stop motion animation|making animations
+Graphic design|designing|design|logo design
+3D modeling|3d modelling|blender|cad|3d design|3d art
+Printmaking|linocut|lino printing|block printing|screen printing|silk screening|linocuts|woodcut
+Collage|collaging|collage making
+Decoupage
+Mosaics|mosaic making|mosaic art|mosaic
+Stained glass|stained glass making|glass art
+Glassblowing|glass blowing|lampworking
+Mural painting|murals|painting murals|street art
+Chalk art|sidewalk chalk|chalk drawing|pavement art
+Face painting
+Tie dye|tie dyeing|tie dying
+Fabric dyeing|dyeing|natural dyeing|dyeing yarn
+Batik
+Paint by numbers|paint by number|painting by numbers
+Diamond painting|diamond art|diamond dotz
+Rock painting|painting rocks|stone painting|painting stones
+Pour painting|acrylic pouring|paint pouring|fluid art
+Resin art|epoxy resin|resin crafts|resin casting|resin
+Airbrushing|airbrush
+String art
+Sand art
+Art journaling|art journal
+Wood burning|pyrography|woodburning
+Woodturning|wood turning|lathe work|bowl turning
+Fretwork|scroll sawing|scroll saw
+Stone carving|stone sculpting|soapstone carving
+Pumpkin carving|carving pumpkins
+Engraving|etching|glass etching
+Photo editing|photoshop|photoshopping|editing photos
+Filmmaking|film making|making movies|making films|videography|video editing|editing videos|making videos|video making|making youtube videos
+# ---- thread, yarn and cloth
+Macrame
+Knot tying|knots|tying knots
+Weaving|loom weaving|hand weaving
+Basket weaving|basketry|basket making|basketweaving
+Spinning yarn|hand spinning|spinning wool|yarn spinning|wool spinning
+Needlepoint|needle point|tapestry
+Needle felting|felting|wet felting|felt crafts
+Rug making|latch hook|rug hooking|tufting|rug tufting|latch hooking
+Punch needle|punch needling
+Lace making|lacemaking|tatting|bobbin lace
+Hat making|millinery
+Applique
+Friendship bracelets|making friendship bracelets|bracelet making|making bracelets|lanyards|boondoggle|scoubidou
+Loom bands|rainbow loom
+Doll making|dollmaking|making dolls|rag dolls
+Plushie making|teddy bear making|making plushies|making stuffed animals|sewing stuffed animals|plush making
+Upcycling|repurposing|refashioning
+Furniture restoration|furniture refinishing|refinishing furniture|restoring furniture|furniture flipping|upholstery|reupholstery
+# ---- paper, wax and small crafts
+Paper making|papermaking|handmade paper
+Paper mache|papier mache
+Paper crafts|papercraft|paper craft|paper cutting|papercutting|kirigami
+Quilling|paper quilling
+Card making|cardmaking|making cards|greeting cards|making greeting cards
+Rubber stamping|stamping|stamp making
+Junk journaling|junk journal
+Zine making|zines|making zines
+Bath bomb making|making bath bombs
+Perfume making|perfumery|making perfume
+Balloon twisting|balloon animals|balloon modelling|making balloon animals|balloon art
+Paper airplanes|paper planes|making paper airplanes|folding paper airplanes|paper aeroplanes
+Silversmithing|silver smithing|goldsmithing
+Wire wrapping|wire jewelry|wire art
+Blacksmithing|smithing|forging|bladesmithing|knife making|blacksmith
+Welding
+# ---- models, miniatures and small machines
+Model rockets|model rocketry|rocketry|launching rockets
+Ships in bottles|ship in a bottle|building ships in bottles
+Dioramas|diorama building|diorama making
+Dollhouses|dollhouse miniatures|miniatures|dollhouse building|doll houses|miniature making
+Toy soldiers|collecting toy soldiers|painting toy soldiers|model soldiers|tin soldiers
+RC planes|rc airplanes|radio controlled planes|remote control planes|rc helicopters|rc flying
+RC boats|remote control boats|model boat sailing|model yachting|model boats
+Slot cars|slot car racing|scalextric
+Soapbox racing|soap box derby|pinewood derby|soapbox derby
+Marble runs|marble run building|marble racing
+Rube Goldberg machines|chain reaction machines|rube goldberg
+Domino toppling|domino art|domino falls|domino runs
+Card stacking|house of cards|building card houses|card towers|card houses
+# ---- music
+Violin|playing violin|playing the violin|fiddle|fiddling
+Cello|playing cello
+Viola
+Double bass|upright bass|string bass
+Trumpet|playing trumpet|cornet
+Trombone
+Clarinet|playing clarinet
+Saxophone|sax|playing saxophone
+Oboe
+Bassoon
+French horn|horn
+Tuba|euphonium|baritone horn
+Harmonica|mouth organ|playing harmonica
+Recorder|playing recorder|playing the recorder
+Banjo
+Mandolin
+Harp|playing the harp
+Accordion|accordian
+Bagpipes|bagpipe|piping
+Xylophone|marimba|glockenspiel|vibraphone
+Organ|pipe organ|playing the organ
+Synthesizer|synth|synths|modular synths|synthesizers
+Ocarina
+Tin whistle|penny whistle|irish whistle
+Didgeridoo
+Steel drums|steel pan|steelpan
+Bongos|bongo drums|congas|hand drums|djembe|hand drumming|drum circle
+Kalimba|thumb piano|mbira
+Dulcimer
+Bell ringing|change ringing|church bell ringing|campanology|handbells|handbell ringing
+Whistling
+Beatboxing|beat boxing
+Rapping|rap|freestyle rap|freestyling|writing raps
+DJing|dj|deejaying|mixing music|turntablism
+Music production|producing music|making beats|beat making|beatmaking|producing beats
+Songwriting|writing songs|song writing|composing|composing music|writing music
+Band|marching band|playing in a band|school band|being in a band|concert band|jazz band|garage band|drumline
+Orchestra|playing in an orchestra|youth orchestra
+Choir|chorus|singing in a choir|choral singing|glee club
+A cappella|acapella|barbershop|barbershop quartet|barbershop singing
+Yodeling|yodelling
+Instrument making|luthiery|guitar building|guitar making|violin making|building guitars
+Busking|street performing
+# ---- dance and the stage
+Tap dancing|tap dance|tap
+Ballroom dancing|ballroom dance|ballroom
+Salsa dancing|salsa
+Swing dancing|swing dance|lindy hop
+Line dancing|line dance
+Square dancing|square dance
+Irish dancing|irish dance|step dancing
+Belly dancing|belly dance
+Breakdancing|break dancing|breaking
+Hip hop dancing|hip hop dance|hip hop
+Folk dancing|folk dance
+Tango
+Baton twirling|twirling
+Color guard|colour guard|flag twirling|winter guard
+Aerial silks|aerial arts|aerials|trapeze|aerial hoop
+Acrobatics|acro|acroyoga
+Circus skills|circus arts|circus
+Poi spinning|poi|flow arts
+Mime|miming
+Ventriloquism|ventriloquist
+Voice acting|doing impressions|impressions|doing voices|voiceover
+Storytelling|telling stories
+Historical reenactment|reenacting|civil war reenactment|reenactment|living history|renaissance fairs|ren faires
+Cardistry|card flourishing|card flourishes
+Kendama
+Diabolo|chinese yoyo
+Cup stacking|sport stacking|speed stacking
+# ---- collecting
+Action figures|collecting action figures|action figure collecting|figurines|collecting figurines|figure collecting|funko pops|collecting funko pops|funko pop collecting|toy collecting|collecting toys
+Stuffed animal collecting|collecting stuffed animals|plushies|squishmallows|collecting squishmallows|beanie babies|collecting beanie babies|collecting plushies|teddy bear collecting
+Doll collecting|collecting dolls|dolls|barbies|collecting barbies
+Sneaker collecting|collecting sneakers|collecting shoes|sneakers|shoe collecting|sneakerhead
+Hot Wheels|collecting hot wheels|toy cars|collecting toy cars|diecast cars|die cast collecting|matchbox cars
+Pin collecting|pin trading|collecting pins|enamel pins|badge collecting|collecting badges
+Sticker collecting|collecting stickers|stickers|sticker making|making stickers
+Autograph collecting|collecting autographs|autographs
+Postcard collecting|collecting postcards|postcards|deltiology
+Bottle cap collecting|collecting bottle caps|bottle caps
+Keychain collecting|collecting keychains|keychains|keyrings|collecting keyrings
+Magnet collecting|collecting magnets|fridge magnets
+Snow globe collecting|collecting snow globes|snow globes
+Spoon collecting|collecting spoons|souvenir spoons
+Watch collecting|collecting watches|watches
+Watch repair|watchmaking|horology|clock repair|clock making|fixing watches|fixing clocks
+Marbles|marble collecting|collecting marbles|playing marbles
+Bottle collecting|collecting bottles|bottle digging
+Antiquing|antiques|antique collecting|collecting antiques|antique hunting|antique shopping
+Art collecting|collecting art
+Memorabilia|sports memorabilia|collecting memorabilia|movie memorabilia
+Banknote collecting|collecting banknotes|collecting paper money|banknotes|currency collecting
+Pressed pennies|pressed penny collecting|elongated coins|smashed pennies
+Thimble collecting|collecting thimbles|thimbles
+Patch collecting|collecting patches|patches
+License plate collecting|collecting license plates|license plates|number plates
+Typewriter collecting|typewriters|collecting typewriters
+Camera collecting|collecting cameras|vintage cameras
+Mug collecting|collecting mugs|mugs
+Eraser collecting|erasers|collecting erasers
+Book collecting|collecting books|rare books
+Ticket stub collecting|collecting ticket stubs|ticket stubs
+Trading card games|tcg|magic the gathering|mtg|pokemon tcg|yugioh|yu gi oh|collectible card games
+Pokemon Go|pokemon|playing pokemon
+# ---- games and puzzles
+Bridge|contract bridge|playing bridge
+Mahjong|mah jong|mahjongg
+Dominoes|playing dominoes
+Backgammon
+Go|baduk|weiqi
+Bingo
+Pinball|pinball machines|playing pinball
+Arcade games|arcades|going to the arcade|arcade gaming
+Escape rooms|escape room|doing escape rooms
+Word searches|word search|wordsearch|word finds
+Logic puzzles|brain teasers|riddles|brainteasers|puzzle books|nonograms|kakuro
+Speedrunning|speed running|speedruns
+Sim racing|racing simulators
+Flight simulation|flight sim|flight simulator|flight simming
+Game development|game dev|making video games|making games|game design|game making
+# ---- computers and gadgets
+Building computers|pc building|building pcs|computer building|building a pc|custom pcs
+Mechanical keyboards|keyboard building|building keyboards|custom keyboards
+Home automation|smart home
+Electronics repair|fixing electronics|phone repair|repairing electronics|computer repair|fixing computers
+Retro computing|vintage computers|retro computers|vintage computing
+Cryptography|ciphers|code breaking|codebreaking|cryptograms|secret codes
+Typing|speed typing|typing games|typing tests
+Wikipedia editing|editing wikipedia
+Citizen science
+Map making|cartography|mapmaking|drawing maps|fantasy map making
+Worldbuilding|world building
+Conlanging|constructed languages|inventing languages|making up languages
+Inventing|inventions|making inventions
+Science experiments|experiments|doing experiments|chemistry|home chemistry|chemistry experiments|kitchen science|science
+Microscopy|microscope|looking through a microscope
+# ---- cars, engines and flight
+Car restoration|restoring cars|classic cars|working on cars|fixing cars|car repair|auto repair|car mechanics|tinkering with cars|hot rods|cars
+Car detailing|detailing cars|washing cars|car washing|auto detailing|car care
+Car shows|going to car shows|car meets|classic car shows
+Motorcycling|motorcycles|riding motorcycles|motorbiking|motorbikes
+Dirt biking|dirt bikes|motocross
+Off roading|four wheeling|atv riding|quad biking|offroading
+Auto racing|racing|car racing|drag racing|track days
+Driving|going for drives|going for a drive
+Small engine repair|engine repair|lawnmower repair|engine building
+Tractor pulling|antique tractors|tractor restoration|tractors
+# ---- food and drink
+Grilling|barbecuing|bbq|barbecue|smoking meat|barbecueing
+Cake decorating|decorating cakes|cookie decorating|sugarcraft|sugar craft|cake design
+Candy making|making candy|chocolate making|making chocolates|sweet making|confectionery|fudge making|making sweets
+Ice cream making|making ice cream
+Pasta making|making pasta
+Sushi making|making sushi
+Pickling|making pickles
+Hot sauce making|making hot sauce
+Jerky making|making jerky|dehydrating food|dehydrating
+Sausage making|charcuterie|curing meat
+Juicing|making smoothies|smoothie making
+Tea tasting|tea|tea drinking|drinking tea|tea ceremony|tea collecting|loose leaf tea
+Recipe collecting|collecting recipes|recipe writing|trying new recipes|trying recipes
+Cider pressing|apple pressing|pressing cider
+# ---- words, learning and the mind
+Sign language|learning sign language|asl
+History|studying history|reading history|local history|learning history
+Philosophy|reading philosophy
+Math|maths|doing math|mathematics|recreational math|math puzzles
+Learning new things|learning|studying|taking classes|online courses
+Debating|debate|debate club|speech and debate|model un|model united nations|mock trial
+Public speaking|toastmasters|speech
+Pen pals|writing letters|letter writing|penpals|snail mail|having a pen pal|writing to pen pals
+Reviewing|writing reviews|movie reviews|book reviews|reviewing movies
+Book club|book clubs|reading group
+Memory sports|memorizing pi|memory training|memorization
+Astrology|horoscopes|reading horoscopes
+Tarot reading|tarot|tarot cards|reading tarot
+Politics|following politics|political activism|activism|campaigning
+Scouting|scouts|boy scouts|girl scouts|cub scouts|girl guides|guides|brownies
+# ---- home, money and looks
+Interior design|interior decorating|home decorating|decorating|home decor|redecorating|room decorating|decorating my room
+Holiday decorating|christmas decorating|decorating for holidays|halloween decorating|christmas lights
+Organizing|organising|decluttering|cleaning|tidying
+Party planning|event planning|hosting|hosting parties|entertaining|throwing parties|dinner parties
+Skincare|skin care|skincare routine
+Couponing|extreme couponing|coupon clipping|clipping coupons
+Entering competitions|comping|entering contests|entering sweepstakes|sweepstakes
+Investing|stocks|stock trading|stock market|trading stocks|investing in stocks
+Reselling|flipping|selling on ebay|selling online|etsy shop
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Not hobbies, only words about them.
+hobby
+amateur
+pastimes
+hobbyist
+# The same pastime as another answer: each of these is now a spelling of that answer (see [add]).
+D&D
+magic
+card tricks
+drone flying
+amateur radio
+homebrewing
+philately
+numismatics
+leathercraft
+crafting
+DIY crafts
+aquascaping
+puppet making
 
 [show]
-# A better name to show for an answer: answer|Shown Name

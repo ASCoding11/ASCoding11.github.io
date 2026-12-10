@@ -952,6 +952,29 @@ Wizarding War|the wizarding war
 Dragot|dragots
 Decree for the Reasonable Restriction of Underage Sorcery|restriction of underage sorcery
 Death Eater Mask|death eater masks
+# ---- more names and plurals people type
+credence barebone|credence
+queenie goldstein|queenie
+jacob kowalski|jacob
+tina goldstein|tina
+albus severus potter|albus severus
+scorpius malfoy|scorpius
+delphini|delphi
+xenophilius lovegood|xenophilius|mr lovegood
+mudblood|mudbloods
+pure-blood|purebloods|pure bloods
+half-blood|half bloods|halfblood|halfbloods
+broomstick|broomsticks|brooms
+portkey|portkeys
+seers|seer
+lightning scar|lightning bolt|lightning bolt scar on his forehead
+chocolate frog|wizard cards
+Merlin|merlins beard|order of merlin first class wizard
+Spectrespecs|spectre specs
+Ancient Magic
+The Weasleys|weasleys|weasley family|the weasley family|weasley
+The Dursleys|dursleys|dursley family
+Honeydukes Express Trolley|trolley|the trolley|sweet trolley|food trolley|trolley cart
 
 [drop]
 # Not from the books, films or games: a Star Wars phrase, two fan-fiction inventions, and two team names that are

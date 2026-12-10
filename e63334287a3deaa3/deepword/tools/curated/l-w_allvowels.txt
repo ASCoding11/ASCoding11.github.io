@@ -1,0 +1,146 @@
+list: w_allvowels
+# Curated answers for the list "w_allvowels" (bank file l-w_allvowels.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   702 | Name a word that uses all five vowels: A, E, I, O and U
+# The list is worked out from the word list by rule, so it is complete: this file ranks it, names the lures and the
+# gems, and adds a handful of well-known words and names the word list does not carry.
+# Then: node tools/curate.js check w_allvowels
+
+[said]
+# What people actually say, most said first: EDUCATION is the classroom example, then the everyday words.
+education
+automobile
+equation
+--- 3
+dialogue
+favourite
+cauliflower
+communicate
+evacuation
+behaviour
+authorize
+--- 10
+pneumonia
+educational
+regulation
+reputation
+encouraging
+housemaid
+precaution
+discourage
+questionnaire
+tambourine
+evaluation
+miscellaneous
+authorities
+ultraviolet
+simultaneous
+unsociable
+boundaries
+mountaineer
+exhaustion
+persuasion
+--- 30
+# Past here an answer scores 70: common words that take a moment longer to find.
+revolutionary
+outpatient
+questionable
+unavoidable
+auctioneer
+businesswoman
+automotive
+documentation
+speculation
+subordinate
+simultaneously
+authorized
+euphoria
+pandemonium
+precarious
+instantaneous
+overqualified
+mouthwatering
+housewarming
+unprofessional
+uncomplicated
+unemotional
+unmotivated
+unorganized
+delusional
+evolutionary
+neurological
+equatorial
+unauthorized
+unconventional
+discouraged
+communicated
+equations
+regulations
+automobiles
+dialogues
+favourites
+authorise
+gregarious
+tenacious
+nefarious
+unquestionable
+groundbreaking
+malnourished
+mountaineering
+autobiographies
+multimillionaire
+unintentional
+consequential
+housecleaning
+authentication
+unrecognizable
+intravenous
+unequivocal
+cautioned
+auctioned
+auditioned
+
+[lure]
+# The "clever" picks lots of people reach for: the puzzle-book words.
+sequoia
+facetious
+abstemious
+eunoia
+facetiously
+mozambique
+
+[gem]
+# Real, findable, and a small joy to think of.
+ratatouille
+discombobulated
+hippopotamuses
+ambidextrous
+tourmaline
+jalousie
+mustachioed
+bougainvillea
+
+[deep]
+
+[add]
+# ---- well-known words and names that fit the rule and the word list lacks
+Eunoia|eunoia
+Mozambique|mozambique
+Bougainvillea|bougainvillea|bougainvilleas
+Ecuadorian|ecuadorian
+Telecommunication|telecommunication
+Neurotransmitter|neurotransmitter
+Audiocassette|audiocassette
+Gesticulation|gesticulation
+Autosuggestion|autosuggestion
+Australopithecus|australopithecus
+Eudaimonia|eudaimonia
+Educationalist|educationalist
+Quatrefoil|quatrefoil
+Customizable|customizable|customisable
+Regularisation|regularisation
+Conceptualisation|conceptualisation
+
+[drop]
+
+[show]

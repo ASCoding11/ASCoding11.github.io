@@ -123,8 +123,10 @@ boggs|commander boggs
 madge undersee|madge undersea
 greasy sae|sae
 buttercup|buttercup the cat
+claudius templesmith|claudius
+lyme|commander lyme
 dr gaul|doctor gaul|gaul|head gamemaker gaul
-mrs everdeen|katniss mom|katniss mother|asterid
+mrs everdeen|katniss mom|katniss mother|asterid|katnisss mom|katnisss mother
 lady|lady the goat|prims goat
 lavinia|the avox girl|avox girl|the avox
 casca highbottom|highbottom|dean casca highbottom
@@ -134,7 +136,7 @@ lenore dove|lenore dove baird|lenore
 coral|coral of district 4
 reaper|reaper ash
 lucretius flickerman|lucky flickerman|lucky
-mr everdeen|burdock everdeen|burdock|katniss dad|katniss father
+mr everdeen|burdock everdeen|burdock|katniss dad|katniss father|katnisss dad|katnisss father
 clemensia dovecote|clemensia|clemmie
 arachne crane|arachne
 festus creed|festus
@@ -186,7 +188,7 @@ Antonius
 # ---- The Ballad of Songbirds and Snakes
 Grandma'am|grandmaam|the grandmaam|lady grandmaam|grandma am
 Crassus Snow|crassus xanthos snow
-Strabo Plinth|mr plinth
+Strabo Plinth|mr plinth|strabo
 Ma Plinth|mrs plinth
 Maude Ivory|maude ivory baird
 Barb Azure|barb azure baird

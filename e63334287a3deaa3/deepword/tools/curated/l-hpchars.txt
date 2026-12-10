@@ -414,13 +414,18 @@ Emeric Switch
 Libatius Borage
 Wilbert Slinkhard
 # ---- Fantastic Beasts
-Chastity Barebone
+Chastity Barebone|chastity
+modesty barebone|modesty
+Occamy|the occamy
+Doxy|doxies|doxie
+Audrey Weasley
+angelina johnson|angelina weasley
 Gnarlak
 Henry Shaw|henry shaw sr|senator shaw
 # ---- Hogwarts Legacy and Hogwarts Mystery
 Sebastian Sallow|sebastian
 Ominis Gaunt|ominis
-Poppy Sweeting
+Poppy Sweeting|poppy
 Natsai Onai|natty|natty onai
 Professor Fig|eleazar fig|fig
 Ranrok

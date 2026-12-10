@@ -164,21 +164,21 @@ hog roast
 
 [add]
 # ---- more spellings for answers the list already has
-candy floss|candyfloss|fairy floss|spun sugar|cottoncandy|barbe a papa|cotton candy on a stick
+candy floss|suikerspin|zuckerwatte|candyfloss|fairy floss|spun sugar|cottoncandy|barbe a papa|cotton candy on a stick
 hot dog|footlong|foot long hot dog|footlong hot dog|frankfurter|wiener|frank|coney dog|coney
 popcorn|buttered popcorn|butter popcorn|pop corn|salted popcorn|sweet popcorn|cheese popcorn
 ice cream|ice cream cone|cone|cornet|icecream|waffle cone
 toffee apple|candied apple|candy apples|caramel apples|toffee apples|taffy apple|apple on a stick|chocolate apple|jelly apple|pomme d amour
-doughnut|mini donuts|mini doughnuts|hot donuts|sugar donuts|ring donuts|hot jam donuts|donught
+doughnut|tiny tom donuts|mini donuts|mini doughnuts|hot donuts|sugar donuts|ring donuts|hot jam donuts|donught
 burger|cheeseburger|beefburger|burgers
 chips|fresh cut fries|boardwalk fries|vinegar fries|frites|patat|pommes frites|hot chips|chips and vinegar
 funnel cake|funnel cakes|funnelcake|funnel fries
-corn dog|corndog|pronto pup|dagwood dog|pluto pup|dippy dog|mini corn dogs|korean corn dog
+corn dog|corndog|pronto pup|dagwood dog|pluto pup|dippy dog|corny dog|fletchers corny dog|mini corn dogs|korean corn dog
 pizza|pizza slice|slice of pizza|wood fired pizza
 nachos|nacho|nachos and cheese|cheese nachos|loaded nachos
 pretzel|giant pretzel|pretzel bites|bavarian pretzel|brezel|pretzle
 slushie|icee|slurpee|slush puppie|slush puppy|frozen drink
-lemonade|fresh squeezed lemonade|lemon shake up|lemon shakeup|shake up|pink lemonade|fresh lemonade
+lemonade|nimbu pani|shikanji|fresh squeezed lemonade|lemon shake up|lemon shakeup|shake up|pink lemonade|fresh lemonade
 churros|churros and chocolate|chichi|chichis
 waffle|belgian waffle|waffle on a stick
 fudge|homemade fudge
@@ -207,7 +207,7 @@ fried chicken|chicken drumstick|karaage|hot wings|buffalo wings
 fish and chips|fish n chips|fish supper
 cheese curds|fried cheese curds|deep fried cheese curds|curds
 mozzarella sticks|mozzarella stick|mozz sticks
-baked potato|loaded baked potato|jacket spud
+baked potato|loaded baked potato|jacket spud|kumpir|jaga bata
 noodles|chow mein|stir fry|yakisoba|pad thai|lo mein
 hog roast|pig roast|roast pork|roast pork sandwich|pork sandwich|pig on a spit
 ribs|bbq ribs|rack of ribs|spare ribs|rib tips
@@ -229,7 +229,7 @@ float|root beer float|coke float|ice cream float
 gingerbread|gingerbread heart|lebkuchen|gingerbread men|lebkuchenherz
 toffee|bonfire toffee|treacle toffee
 nougat|torrone|turron
-honeycomb|cinder toffee
+honeycomb|cinder toffee|yellowman
 brittle|croccante|nut brittle
 liquorice|licorice ropes|red vines|twizzlers|liquorice laces
 sherbet|sherbet dip|dip dab|sherbet fountain
@@ -250,7 +250,7 @@ Fried Kool-Aid|deep fried kool aid
 Deep fried cookie dough|fried cookie dough
 Fried PB and J|deep fried peanut butter and jelly|fried pbj
 Fried mac and cheese|mac and cheese bites|deep fried mac and cheese
-Cheese on a stick|fried cheese|fried cheese on a stick
+Cheese on a stick|fried cheese|fried cheese on a stick|queijo coalho
 Fried green tomatoes
 Fried okra
 Fried mushrooms|breaded mushrooms|garlic mushrooms
@@ -288,7 +288,7 @@ Potato pancakes|latkes|potato pancake|reibekuchen|kartoffelpuffer
 Halloumi fries|halloumi
 # ---- meat and sandwiches
 Pork chop on a stick|pork chop|pork chops
-Bacon on a stick|chocolate covered bacon|candied bacon|bacon
+Bacon on a stick|chocolate covered bacon|candied bacon|bacon|chicken fried bacon|fried bacon
 Meatballs|meatball sub|meatball
 Sausage and peppers|italian sausage|sausage and peppers sandwich|sausage peppers and onions
 Polish sausage|kielbasa|polish dog
@@ -364,7 +364,7 @@ Saltfish fritters|accra|stamp and go|fish fritters
 Pholourie
 Bake and shark|shark and bake
 Sugar cane|sugarcane|sugar cane juice
-Coconut water|fresh coconut
+Coconut water|coconut juice
 # ---- Mardi Gras and carnival season
 King cake
 Gumbo
@@ -376,14 +376,14 @@ Pralines|praline|chouchous
 Moon pie|moonpie|moon pies
 Berliner|krapfen|paczki|fastnacht|fasnacht|jelly donut|jelly doughnut|jam doughnut
 Malasada|malasadas
-Chiacchiere|crostoli|galani|frappe|angel wings|bugie|faworki|chrusciki
+Chiacchiere|crostoli|galani|frappe|angel wings|bugie|faworki|chrusciki|bugnes|oreillettes|merveilles
 Frittelle|fritole
 # ---- fried dough around the world
 BeaverTail|beaver tail|beavertails|beaver tails
 Zeppole|zeppoli|zeppola
 Langos
 Chimney cake|kurtoskalacs|trdelnik|kurtos
-Oliebollen|oliebol|smoutebollen
+Oliebollen|oliebol|smoutebollen|croustillons
 Stroopwafel|stroopwafels
 Loukoumades|greek donuts|honey puffs|lokma
 Aebleskiver|ebelskiver
@@ -441,7 +441,7 @@ Saltwater taffy|salt water taffy|taffy|laffy taffy
 Rock candy|sugar crystals|crystal candy
 Brandy snaps|brandy snap
 Coconut ice
-Coconut|coconut shy coconut
+Coconut|coconut shy coconut|coconut slices|fresh coconut
 Maple candy|maple sugar candy|maple sugar|maple cotton candy
 Maple taffy|sugar on snow|tire sur la neige
 Pixy stix|pixie sticks|sherbet straws
@@ -488,3 +488,74 @@ Fruit punch|punch
 Cream soda
 Ginger beer|ginger ale
 Milk|chocolate milk|fresh milk
+# ---- more from North American state fairs
+Hush puppies|hushpuppies|corn fritters|corn nuggets
+Fried ravioli|toasted ravioli
+Hot beef sundae
+Pork tenderloin sandwich|tenderloin|breaded tenderloin|pork tenderloin
+Pork burger
+Gizzards|chicken gizzards|fried gizzards
+Bison burger|buffalo burger
+Walleye on a stick|walleye|walleye cakes
+Pickle pizza
+Hotdish on a stick|hotdish
+Fried pie|fried pies|hand pie|fried apple pie
+Kolache|kolaches|klobasnek
+Buckeyes|buckeye candy|peanut butter buckeyes
+Salt potatoes
+Spiedies|spiedie
+Egg on a stick|hard boiled egg|boiled egg
+Ice cream waffle|ice cream waffle sandwich|waffle ice cream sandwich
+Nanaimo bar
+Tourtiere
+# ---- more from British and Irish fairs
+Black peas|parched peas
+Boiled sweets|humbugs|pear drops|hard candy|rhubarb and custard
+Dulse|dillisk
+Tablet|scottish tablet
+Welsh cakes|welsh cake
+# ---- more festival and carnival food from around the world
+Castella|baby castella
+Imagawayaki|obanyaki
+Ramune
+Jianbing
+Stinky tofu
+Sugar painting|sugar figure|blown sugar candy|tang hua
+Dragon's beard candy|dragon beard candy
+Roasted sweet potato|baked sweet potato
+Aloo tikki
+Chole bhature
+Kachori
+Falooda|faluda
+Lassi
+Dosa|masala dosa
+Kwek kwek|tokneneng
+Banana cue|banana q|turon
+Halo-halo|halo halo
+Martabak
+Pamonha
+Canjica
+Pe de moleque
+Pacoca
+Cocada|coconut candy
+Tapioca|tapioca crepe
+Brigidini
+Merguez|merguez frites
+Fried vendace|muikku|muikut|vendace
+Blini|bliny
+Kvass
+Pirozhki|piroshki
+Chak-chak
+Oscypek|grilled oscypek
+Zapiekanka
+Simit
+Stuffed mussels|midye dolma
+Macun|ottoman candy
+Turkish ice cream|dondurma|maras ice cream
+Roasted chickpeas|leblebi
+Hamantaschen|hamantashen|oznei haman
+Pelau
+Griot|griyo
+Ackee and saltfish|saltfish
+Macaroni pie
+Mehlsuppe|flour soup|basler mehlsuppe

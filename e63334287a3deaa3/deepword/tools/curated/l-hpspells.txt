@@ -1,30 +1,318 @@
 list: hpspells
-# Curated answers for the list "hpspells" (bank file l-hpspells.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Curated answers for the list "hpspells" (bank file l-hpspells.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
 #   563 | Name a spell from Harry Potter
-# One answer per line, in any spelling the list accepts (node tools/curate.js show hpspells prints them).
+# A closed set, widened to every spell with a name: the incantations of the seven books, the named charms, jinxes,
+# hexes and curses that have no incantation, the spells first heard in the films, The Cursed Child and the
+# Fantastic Beasts films, and the ones that only the games use (Hogwarts Legacy and the older film tie-ins).
+# Each spell takes both its incantation and its plain-English name (stupefy / stunning spell).
 # Then: node tools/curate.js check hpspells
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class says first: the disarming spell, the feather lesson and the killing curse, then the other film
+# spells. Past the 30th line everything scores 70. Most of the list is deliberately left unranked: a spell only
+# readers and players know is real depth.
+expelliarmus
+wingardium leviosa
+avada kedavra
+--- 3
+expecto patronum
+lumos
+accio
+alohomora
+stupefy
+crucio
+petrificus totalus
+--- 10
+imperio
+riddikulus
+obliviate
+sectumsempra
+nox
+reparo
+protego
+incendio
+lumos maxima
+bombarda
+confundo
+reducto
+aguamenti
+engorgio
+apparition
+silencio
+impedimenta
+immobulus
+confringo
+diffindo
+--- 30
+finite incantatem
+episkey
+arresto momentum
+fiendfyre
+unbreakable vow
+revelio
+legilimens
+ascendio
+sonorus
+protego maxima
+depulso
+descendo
+levioso
+glacius
+oppugno
+flipendo
+evanesco
+scourgify
+incarcerous
+fidelius charm
+vera verto
+brackium emendo
+liberacorpus
+bat-bogey hex
+reducio
+rennervate
+locomotor mortis
+periculum
+arania exumai
+disillusionment charm
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "nobody else will say this" spells that fans all reach for: three of the Half-Blood Prince's, the Dark
+# Mark, the duelling-club trio, McGonagall's statues and Lockhart's made-up pixie spell.
+levicorpus
+muffliato
+morsmordre
+serpensortia
+rictusempra
+tarantallegra
+piertotum locomotor
+peskipiksi pesternomi
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Lupin fires chewing gum up Peeves's nose, Slughorn clears a choking student's throat, Draco gives Hermione
+# beaver teeth, Ollivander makes flowers burst from a wand, Harry's wand turns compass in the maze, the Prince
+# glues a tongue to the roof of a mouth, the counter-charm for the rain in a Ministry office, and Hermione
+# siphons the blood off Harry's face.
+waddiwasi
+anapneo
+densaugeo
+orchideous
+point me
+langlock
+meteolojinx recanto
+tergeo
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings and plain-English names for spells the list already has
+expelliarmus|expeliarmus|expelliamus|disarming charm|disarming spell|expeliamus|expelliarmis|expeliarmis
+wingardium leviosa|leviosa|levitation charm|wingardium leviosar|wingardium|levitation spell|wingardiam leviosa
+expecto patronum|patronus charm|expecto patronus|patronus|expecto petronum|patronum
+lumos|wand lighting charm|lumos spell|lumus
+avada kedavra|killing curse|avada kadavra|the killing curse|avada cadavra|avada kedavera
+alohomora|alohamora|unlocking charm|alohamora|aloha mora|alohomara
+accio|summoning charm|summoning spell|acio
+stupefy|stunning spell|stunner|stupify|stunning charm
+riddikulus|ridikulus|ridiculus|riddiculus|ridikkulus
+obliviate|memory charm|forgetfulness charm|obliviate charm|oblivate
+petrificus totalus|body bind curse|full body bind|full body bind curse|petrificus|petrificus totallus
+reparo|oculus reparo|mending charm|repairo|repairing charm
+crucio|cruciatus curse|cruciatus|torture curse
+imperio|imperius curse|imperius
+protego|shield charm|shield spell
+sectumsempra|sectum sempra
+incendio|fire making spell|fire making charm|incendo
+apparition|apparate|disapparate|apparating|disapparition
+levicorpus|levi corpus
+aguamenti|water making spell|aguamenti charm
+confundo|confundus charm|confundus
+bombarda|exploding charm
+episkey|healing spell
+rennervate|ennervate|reviving spell|renervate
+diffindo|severing charm|cutting charm
+engorgio|engorgement charm|enlarging charm
+reducio|shrinking charm
+finite incantatem|finite|finite incantato|general counter spell
+quietus|quietening charm
+morsmordre|dark mark|the dark mark
+locomotor mortis|leg locker curse|leg locker
+serpensortia|snake summons spell|snake summoning spell
+aparecium|revealing charm
+arresto momentum|slowing charm
+immobulus|freezing charm|immobilus
+colloportus|locking spell|locking charm
+confringo|blasting curse
+evanesco|vanishing spell|vanishing charm
+flipendo|knockback jinx
+homenum revelio|revelio|hominum revelio
+impervius|impervius charm
+legilimens|legilimency
+liberacorpus|libera corpus
+scourgify|scouring charm|cleaning charm
+tergeo|siphoning spell
+depulso|banishing charm|banishing spell
+duro|hardening charm
+geminio|gemino curse|doubling charm|gemino
+obscuro|blindfold spell
+incarcerous|incarcerous spell|binding spell
+locomotor|locomotion charm|locomotor trunk
+mobiliarbus|mobiliarbus charm
+point me|four point spell
+specialis revelio|scarpins revelaspell
+densaugeo|tooth growing spell
+furnunculus|pimple jinx|furnunculus curse
+ferula|bandaging charm
+bat-bogey hex|bat bogey|bat bogey hex
+jelly-legs jinx|jelly legs|jelly legs curse|locomotor wibbly
+relashio|revulsion jinx
+oppugno|oppugno jinx
+piertotum locomotor|piertotum
+avis|bird conjuring charm
+orchideous|flower conjuring spell
+deletrius|deletrius spell
+glisseo|glisseo charm
+defodio|gouging spell
+anapneo|anapneo spell
+salvio hexia|salvio hexia charm
+langlock|langlock jinx
+waddiwasi|waddiwasi jinx
+vera verto|vera verto spell
+brackium emendo|bone mending spell
+peskipiksi pesternomi|peskipiksi
+fiendfyre|cursed fire|fiendfyre curse
+# ---- incantations from the books
+Deprimo
+Dissendium
+Erecto
+Flagrate
+Meteolojinx Recanto|meteolojinx
+Mobilicorpus
+Pack
+Protego Horribilis
+Protego Totalum
+Repello Muggletum|muggle repelling charm
+Cave Inimicum
+# ---- named spells from the books that have no incantation
+Disillusionment Charm|disillusionment
+Bubble-Head Charm|bubble head charm|bubblehead charm
+Cheering Charm
+Undetectable Extension Charm|extension charm|capacious extremis
+Switching Spell
+Conjunctivitis Curse
+Babbling Curse
+Bedazzling Hex
+Hot-Air Charm|hot air charm|drying charm
+Flame-Freezing Charm|flame freezing charm
+Bluebell Flames|bluebell flame
+Cushioning Charm|molliare
+Protean Charm
+Supersensory Charm
+Tongue-Tying Curse|tongue tying curse|mimblewimble
+Permanent Sticking Charm|sticking charm
+Trip Jinx
+Toenail-Growing Hex|toenail growing hex
+Twitchy-Ears Hex|twitchy ears hex
+Horn Tongue Hex
+Knee-Reversal Hex|knee reversal hex
+Pepper Breath Hex
+Hurling Hex
+Entrail-Expelling Curse|entrail expelling curse
+Imperturbable Charm
+Intruder Charm
+Caterwauling Charm
+Anti-Disapparition Jinx|anti disapparition jinx|anti apparition charm
+Anti-Cheating Spell|anti cheating charm
+Refilling Charm
+Drought Charm
+Colour-Change Charm|colovaria|colour change charm|color change charm
+Unbreakable Charm
+Homorphus Charm
+Curse of the Bogies
+Jelly-Brain Jinx|jelly brain jinx
+Jelly-Fingers Curse|jelly fingers curse
+Sponge-Knees Curse|sponge knees curse
+Flagrante Curse|flagrante
+Obliteration Charm
+Extinguishing Spell
+Stealth Sensoring Spell
+Featherweight Charm
+Stretching Jinx
+Taboo|the taboo
+Hair-Thickening Charm|hair thickening charm
+Gripping Charm
+Slug-Vomiting Charm|slugulus eructo|eat slugs
+# ---- incantations from the films
+Arania Exumai
+Alarte Ascendare
+Bombarda Maxima
+Cistem Aperio
+Everte Statum
+Fianto Duri
+Harmonia Nectere Passus
+Lacarnum Inflamari|lacarnum inflamarae
+Lumos Solem
+Periculum
+Vipera Evanesca
+Vulnera Sanentur
+Repello Inimicum
+Baubillious
+Partis Temporus
+# ---- Fantastic Beasts and The Cursed Child
+Appare Vestigium
+Avenseguim
+Nebulus
+Papyrus Reparo
+Finestra
+Surgito
+Protego Diabolica
+Oscausi
+Ventus
+Brachiabindo
+Emancipare
+Fulgari
+# ---- the games (Hogwarts Legacy and the older film tie-ins)
+Levioso
+Glacius
+Carpe Retractum
+Herbivicus
+Spongify|softening charm
+Skurge
+Verdimillious
+Vermillious
+Avifors
+Lapifors
+Draconifors
+Ducklifors
+Melofors
+Ebublio
+Epoximise
+Entomorphis
+Steleus
+Mucus ad Nauseam
+Colloshoo|stickfast hex
+Tentaclifors
+Anteoculatia
+Calvorio
+Cantis
+Engorgio Skullus
+Redactum Skullus
+Titillando
+Inflatus
+Illegibilus
+Orbis
+Fumos
+Informous
+Magicus Extremos
+Reparifors
+Reparifarge
+Aqua Eructo
+Lumos Duo
+Incendio Tria
+Multicorfors
+Mutatio Skullus
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

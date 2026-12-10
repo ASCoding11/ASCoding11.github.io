@@ -2,29 +2,413 @@ list: safari
 # Curated answers for the list "safari" (bank file l-safari.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   75 | Name an animal you'd see on an African safari
-# One answer per line, in any spelling the list accepts (node tools/curate.js show safari prints them).
+# This list also feeds allanimals (the "animal that starts with ..." prompts), so every add is a real animal.
 # Then: node tools/curate.js check safari
+#
+# What counts: a wild animal a visitor could really meet on a wildlife trip in Africa: the game drive, the boat,
+# the night drive, the bird walk, the forest trek for apes, and the small things round the camp. Each antelope is
+# its own answer. Kinds of one animal are spellings of it (Masai giraffe is the giraffe, the spotted hyena the
+# hyena, the banded mongoose the mongoose), and birds are mostly taken family by family the same way. Left out on
+# purpose: animals from other continents that people often guess (tiger, kangaroo, bear, deer), livestock and
+# camels, sea life, and characters' names.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# A class of students: the film cast first.
+lion
+elephant
+giraffe
+--- 3
+zebra
+rhino
+hippo
+cheetah
+leopard
+hyena
+monkey
+--- 10
+gazelle
+crocodile
+buffalo
+antelope
+wildebeest
+ostrich
+meerkat
+gorilla
+warthog
+snake
+baboon
+flamingo
+chimpanzee
+vulture
+impala
+lizard
+jackal
+eagle
+python
+mongoose
+--- 30
+# Still ordinary: what a second look at the picture book brings up.
+springbok
+tortoise
+porcupine
+kudu
+bat
+owl
+frog
+oryx
+hornbill
+stork
+pelican
+termite
+cobra
+black mamba
+chameleon
+dung beetle
+mosquito
+serval
+caracal
+eland
+secretary bird
+scorpion
+spider
+ant
+guinea fowl
+monitor lizard
+butterfly
+parrot
+hawk
+tsetse fly
+bushbaby
+squirrel
+hare
+heron
+crane
+bee
+fly
+beetle
+toad
+gecko
+thomson's gazelle
+waterbuck
+vervet monkey
+colobus monkey
+bonobo
+civet
+marabou stork
+fish eagle
+kingfisher
+weaver bird
+puff adder
+grasshopper
+locust
+otter
+hyrax
+egret
+dove
+falcon
+crow
+ibis
+swallow
+mouse
+rat
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks half the room reaches for.
+okapi
+pangolin
+honey badger
+aardvark
+dik dik
+african wild dog
+lemur
+mandrill
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Four of the "Little Five" that guides tease visitors with (the fifth, the leopard tortoise, is the tortoise),
+# and four animals a safari-goer boasts about afterwards.
+Elephant shrew
+Antlion
+Rhinoceros beetle
+Buffalo weaver
+gerenuk
+Shoebill
+aardwolf
+Springhare
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# More spellings and kinds for the animals already here.
+lion|lioness|african lion|lion cub|male lion|white lion
+elephant|african elephant|african bush elephant|bush elephant|savanna elephant|african savanna elephant|forest elephant|african forest elephant|bull elephant|baby elephant|tusker
+giraffe|masai giraffe|maasai giraffe|reticulated giraffe|rothschild's giraffe|rothschild giraffe|southern giraffe|northern giraffe|angolan giraffe|nubian giraffe|somali giraffe|thornicroft's giraffe
+zebra|plains zebra|burchell's zebra|burchell zebra|grevy's zebra|grevy zebra|mountain zebra|cape mountain zebra|hartmann's mountain zebra|common zebra|grant's zebra
+rhino|black rhino|white rhino|black rhinoceros|white rhinoceros|southern white rhino|northern white rhino|hook lipped rhino|square lipped rhino
+hippo|common hippo|nile hippo
+cheetah|king cheetah
+leopard|african leopard
+hyena|spotted hyena|striped hyena|brown hyena|laughing hyena|strandwolf
+buffalo|african buffalo|african cape buffalo|forest buffalo|dagga boy
+gazelle|gazzele|gazel
+wildebeest|blue wildebeest|black wildebeest|white bearded wildebeest|brindled gnu|white tailed gnu|wilderbeast|wildabeast
+warthog|common warthog|desert warthog|wart pig
+meerkat|suricate|meerkats
+baboon|olive baboon|chacma baboon|yellow baboon|guinea baboon|hamadryas baboon|cape baboon|anubis baboon
+crocodile|nile crocodile|nile croc|african crocodile|dwarf crocodile|slender snouted crocodile
+ostrich|common ostrich|somali ostrich|masai ostrich
+impala|black faced impala|rooibok|impalla
+kudu|greater kudu|lesser kudu|koodoo
+eland|common eland|giant eland|cape eland|lord derby eland
+springbok|springbuck|springbock
+oryx|gemsbok|gemsbuck|beisa oryx|fringe eared oryx|east african oryx|scimitar oryx|scimitar horned oryx
+topi|tiang|korrigum
+hartebeest|red hartebeest|kongoni|coke's hartebeest|lichtenstein's hartebeest|lelwel hartebeest|jackson's hartebeest|hartebeast
+dik dik|dikdik|kirk's dik dik|damara dik dik|guenther's dik dik
+duiker|common duiker|grey duiker|gray duiker|blue duiker|red duiker|bush duiker|yellow backed duiker|diker
+waterbuck|defassa waterbuck|common waterbuck|ellipsen waterbuck|water buck
+bushbuck|cape bushbuck|harnessed bushbuck|imbabala|bush buck
+nyala|lowland nyala|inyala
+sable antelope|sable|giant sable|giant sable antelope
+roan antelope|roan
+gerenuk|giraffe gazelle|giraffe necked antelope|waller's gazelle|gerenuc
+klipspringer|klipspringer antelope|klip springer
+jackal|black backed jackal|side striped jackal|golden jackal|silver backed jackal|african golden wolf
+african wild dog|painted hunting dog|african painted dog|african hunting dog|african painted wolf|lycaon
+serval|serval cat
+caracal|african lynx|rooikat|caracal cat
+civet|african civet|civet cat
+genet|common genet|large spotted genet|small spotted genet|genet cat|blotched genet|gennet
+mongoose|banded mongoose|dwarf mongoose|slender mongoose|yellow mongoose|white tailed mongoose|marsh mongoose|egyptian mongoose|water mongoose
+aardvark|antbear|ant bear|earth pig
+aardwolf|ardwolf|maanhaar jackal
+pangolin|ground pangolin|temminck's pangolin|cape pangolin|giant pangolin|tree pangolin
+porcupine|cape porcupine|crested porcupine|african porcupine
+bat eared fox|bateared fox|big eared fox
+vervet monkey|green monkey|grivet|vervit monkey
+colobus monkey|black and white colobus|red colobus|guereza|mantled guereza|black and white colobus monkey|angolan colobus|colobus guereza
+chimpanzee|common chimpanzee|chimpanzie
+gorilla|mountain gorilla|silverback|silverback gorilla|lowland gorilla|western lowland gorilla|eastern gorilla
+bonobo|pygmy chimpanzee|pygmy chimp
+okapi|forest giraffe
+bongo|mountain bongo|bongo antelope
+secretary bird|secretary eagle
+vulture|white backed vulture|lappet faced vulture|hooded vulture|cape vulture|ruppell's vulture|egyptian vulture|white headed vulture|griffon vulture|palm nut vulture|bearded vulture|lammergeier
+marabou stork|marabou|maribou stork|undertaker bird
+hornbill|ground hornbill|southern ground hornbill|yellow billed hornbill|red billed hornbill|grey hornbill|trumpeter hornbill|silvery cheeked hornbill|abyssinian ground hornbill
+flamingo|lesser flamingo|greater flamingo|pink flamingo
+pelican|great white pelican|pink backed pelican|white pelican
+fish eagle|african fish eagle|fishing eagle|african sea eagle
+lilac breasted roller|lilac roller|roller|european roller|purple roller|racket tailed roller|roller bird
+guinea fowl|helmeted guineafowl|vulturine guineafowl|crested guineafowl|helmeted guinea fowl|vulturine guinea fowl
+weaver bird|weaver|masked weaver|sociable weaver|village weaver|weaverbird|golden weaver|social weaver
+oxpecker|red billed oxpecker|yellow billed oxpecker|ox pecker|tick bird|tickbird
+python|african rock python|african python
+black mamba|mamba
+puff adder|puffadder
+monitor lizard|nile monitor|water monitor|rock monitor|savannah monitor|savanna monitor|leguaan|white throated monitor|monitor
+tortoise|pancake tortoise|hinge back tortoise|hingeback tortoise|african spurred tortoise|sulcata tortoise|angulate tortoise
+dung beetle|dung beatle|scarab|scarab beetle|dungbeetle|tumblebug
+termite|white ant|termites
+tsetse fly|tsetse|tse tse fly|tsetsefly|tetse fly|tzetze fly
+
+# The plain words a student types.
+Monkey|guenon|monkeys
+Snake
+Lizard
+Eagle|martial eagle|tawny eagle|crowned eagle|african crowned eagle|steppe eagle|snake eagle|brown snake eagle|verreaux's eagle|black eagle|wahlberg's eagle|african hawk eagle|long crested eagle
+Owl|eagle owl|verreaux's eagle owl|giant eagle owl|pearl spotted owlet|spotted eagle owl|scops owl|barn owl|pel's fishing owl|fishing owl|milky eagle owl|owlet
+Bat|fruit bat|epauletted fruit bat|straw coloured fruit bat|yellow winged bat|free tailed bat
+Frog|tree frog|reed frog|painted reed frog|foam nest frog|grey foam nest frog|rain frog|bushveld rain frog|goliath frog|grass frog
+Toad|guttural toad|red toad|african common toad|leopard toad
+Mouse|striped mouse|four striped grass mouse|grass mouse|pygmy mouse|spiny mouse|tree mouse
+Rat|tree rat|acacia rat|cane rat|greater cane rat|grasscutter|giant rat|gambian pouched rat|pouched rat|vlei rat
+
+# Hoofed animals the list had missed.
+Thomson's gazelle|thomson gazelle|thompson's gazelle|thompson gazelle|tommy|tommie
+Grant's gazelle|grant gazelle
+Tsessebe|sassaby|tsesebe|tsessebi
+Blesbok|bontebok|blesbuck
+Lechwe|red lechwe|kafue lechwe|black lechwe|nile lechwe|lechwe antelope
+Puku
+Kob|uganda kob|white eared kob|ugandan kob
+Reedbuck|bohor reedbuck|southern reedbuck|mountain reedbuck|common reedbuck|reed buck
+Steenbok|steinbok|steenbuck|steinbuck
+Oribi
+Suni
+Grysbok|sharpe's grysbok|cape grysbok
+Sitatunga|marshbuck|situtunga
+Mountain nyala|balbok
+Hirola|hunter's hartebeest|hunter's antelope
+Rhebok|grey rhebok|gray rhebok|vaal rhebok|reebok
+Walia ibex|ibex|nubian ibex|abyssinian ibex
+Giant forest hog|forest hog
+Bushpig|bush pig
+Red river hog|red hog
+
+# Hunters and small mammals.
+African wildcat|african wild cat|wildcat|wild cat
+Cape fox|silver backed fox|cama fox
+Ethiopian wolf|simien wolf|abyssinian wolf|simien jackal|red jackal
+Otter|cape clawless otter|african clawless otter|spotted necked otter|clawless otter
+Zorilla|striped polecat|african polecat
+Striped weasel|african striped weasel
+Hyrax|rock hyrax|dassie|rock dassie|tree hyrax|rock rabbit|bush hyrax
+Bushbaby|bush baby|galago|lesser bushbaby|greater galago|thick tailed bushbaby|nagapie
+Elephant shrew|sengi|jumping shrew
+Springhare|spring hare|springhaas
+Hare|scrub hare|cape hare|african savanna hare|red rock hare|rock hare
+Squirrel|ground squirrel|cape ground squirrel|tree squirrel|bush squirrel|unstriped ground squirrel|striped ground squirrel|smith's bush squirrel
+Hedgehog|african hedgehog|four toed hedgehog|african pygmy hedgehog
+Cape fur seal|fur seal|seal|brown fur seal|south african fur seal
+
+# Monkeys and their kin.
+Lemur|ring tailed lemur|ringtailed lemur|sifaka|indri
+Mandrill|mandril
+Gelada|gelada baboon|bleeding heart monkey
+Blue monkey|samango monkey|sykes monkey|diademed monkey|samango
+Patas monkey|hussar monkey|patas
+Red-tailed monkey|red tailed guenon|redtail monkey
+De Brazza's monkey|de brazza monkey|debrazza monkey
+Golden monkey
+Mangabey|grey cheeked mangabey|gray cheeked mangabey|red capped mangabey
+Potto
+
+# Birds, family by family.
+Bateleur|bateleur eagle|batteleur
+Hawk|harrier hawk|african harrier hawk|gymnogene|sparrowhawk|shikra
+Goshawk|pale chanting goshawk|chanting goshawk|gabar goshawk|dark chanting goshawk
+Kite|black kite|yellow billed kite|black shouldered kite|black winged kite
+Falcon|lanner falcon|pygmy falcon|kestrel|peregrine falcon|amur falcon|red necked falcon
+Buzzard|augur buzzard|steppe buzzard|jackal buzzard|lizard buzzard
+Harrier|marsh harrier|pallid harrier|montagu's harrier
+Osprey
+Stork|white stork|woolly necked stork|open billed stork|openbill|abdim's stork|black stork
+Saddle-billed stork|saddlebill|saddlebilled stork|saddle bill stork
+Yellow-billed stork|yellowbilled stork
+Shoebill|shoebill stork|shoe billed stork|whale headed stork|whalebill|shoe bill
+Hamerkop|hammerkop|hammerhead stork|hammerkopf|lightning bird
+Crowned crane|grey crowned crane|gray crowned crane|black crowned crane|crested crane|uganda crane
+Crane|blue crane|wattled crane|paradise crane
+Kori bustard|bustard|kori|black bellied bustard|korhaan|white bellied bustard|arabian bustard|denham's bustard
+Ibis|sacred ibis|hadada ibis|hadeda|hadada|glossy ibis|hadeda ibis|african sacred ibis
+Egret|cattle egret|great egret|little egret|great white egret|white egret|black egret
+Heron|goliath heron|grey heron|gray heron|black headed heron|purple heron|squacco heron|night heron|green backed heron|striated heron
+Spoonbill|african spoonbill
+Bittern|dwarf bittern|little bittern
+Egyptian goose|nile goose
+Spur-winged goose|spurwing goose
+Whistling duck|white faced whistling duck|white faced duck|fulvous whistling duck
+Knob-billed duck|comb duck|knobbed duck
+Teal|red billed teal|hottentot teal|cape teal
+Kingfisher|pied kingfisher|malachite kingfisher|giant kingfisher|woodland kingfisher|grey headed kingfisher|striped kingfisher|brown hooded kingfisher
+Bee-eater|carmine bee eater|little bee eater|white fronted bee eater|southern carmine bee eater|european bee eater|beeeater
+Sunbird|scarlet chested sunbird|malachite sunbird|variable sunbird|collared sunbird|sun bird
+Starling|superb starling|glossy starling|cape glossy starling|burchell's starling|greater blue eared starling|wattled starling|violet backed starling
+Hoopoe|african hoopoe|hoopoo|wood hoopoe|green wood hoopoe
+Go-away bird|grey go away bird|gray go away bird|grey lourie|grey loerie|white bellied go away bird|kwevoel|bare faced go away bird
+Turaco|purple crested turaco|lourie|loerie|knysna turaco|ross's turaco|touraco|great blue turaco|hartlaub's turaco|schalow's turaco
+Francolin|spurfowl|swainson's spurfowl|red necked spurfowl|crested francolin|yellow necked spurfowl|natal spurfowl|swainson's francolin
+Sandgrouse|namaqua sandgrouse|double banded sandgrouse|burchell's sandgrouse|sand grouse
+Quelea|red billed quelea
+Buffalo weaver|red billed buffalo weaver|white headed buffalo weaver|buffalo weaver bird
+Lapwing|plover|blacksmith lapwing|blacksmith plover|crowned lapwing|crowned plover|wattled lapwing|three banded plover|spur winged lapwing
+Jacana|african jacana|lily trotter|lilytrotter|jesus bird
+Darter|african darter|snakebird|anhinga
+Cormorant|reed cormorant|white breasted cormorant|long tailed cormorant
+African skimmer|skimmer
+African finfoot|finfoot
+Nightjar|pennant winged nightjar|fiery necked nightjar|night jar
+Thick-knee|water thick knee|dikkop|spotted thick knee|water dikkop|stone curlew
+Courser|temminck's courser|two banded courser|double banded courser
+Stilt|black winged stilt
+Mousebird|speckled mousebird|red faced mousebird|mouse bird
+Shrike|fiscal shrike|magpie shrike|fiscal|crimson breasted shrike|bush shrike|white crowned shrike|butcher bird|grey headed bushshrike
+Drongo|fork tailed drongo
+Barbet|crested barbet|red and yellow barbet|black collared barbet|d'arnaud's barbet
+Woodpecker|cardinal woodpecker|bearded woodpecker|golden tailed woodpecker|nubian woodpecker
+Honeyguide|greater honeyguide|honey guide|honey bird
+Lovebird|rosy faced lovebird|fischer's lovebird|peach faced lovebird|love bird|yellow collared lovebird
+Parrot|african grey parrot|meyer's parrot|brown headed parrot|grey parrot|cape parrot|brown parrot
+Dove|laughing dove|cape turtle dove|ring necked dove|emerald spotted wood dove|namaqua dove|red eyed dove|mourning dove|turtle dove
+Pigeon|speckled pigeon|green pigeon|african green pigeon
+Swallow|barn swallow|lesser striped swallow|wire tailed swallow|red rumped swallow
+Swift|palm swift|little swift
+Crow|pied crow|cape crow|raven|white necked raven|fan tailed raven
+Whydah|pin tailed whydah|paradise whydah|widowbird|long tailed widowbird|widow bird
+Bishop bird|red bishop|southern red bishop|bishop|yellow bishop
+Waxbill|blue waxbill|cordon bleu|red cheeked cordon bleu|common waxbill|firefinch
+Bulbul|dark capped bulbul|common bulbul|black eyed bulbul
+Wagtail|african pied wagtail|cape wagtail
+Coucal|white browed coucal|burchell's coucal|rain bird
+Cuckoo|diederik cuckoo|red chested cuckoo|klaas's cuckoo|piet my vrou
+Trogon|narina trogon
+Oriole|black headed oriole|african golden oriole
+Flycatcher|paradise flycatcher|african paradise flycatcher
+Longclaw|rosy throated longclaw|yellow throated longclaw|pink throated longclaw
+Lark|rufous naped lark|sabota lark|red capped lark
+Sparrow|house sparrow|sparrow weaver|white browed sparrow weaver|grey headed sparrow
+Canary|yellow fronted canary|yellow canary|brimstone canary
+Coot|red knobbed coot
+Crake|black crake
+Swamphen|purple gallinule|african swamphen|gallinule
+
+# Reptiles and amphibians.
+Cobra|spitting cobra|cape cobra|egyptian cobra|mozambique spitting cobra|snouted cobra|forest cobra|black necked spitting cobra|rinkhals|red spitting cobra
+Green mamba|eastern green mamba|western green mamba
+Boomslang|tree snake
+Vine snake|twig snake|bird snake
+Gaboon viper|gaboon adder
+Adder|night adder|horned adder|berg adder|peringuey's adder
+Egg-eating snake|egg eater|egg eater snake
+Chameleon|flap necked chameleon|flap neck chameleon|chamaeleon|chamelion|cameleon|jackson's chameleon|namaqua chameleon
+Agama|rainbow agama|red headed rock agama|agama lizard|tree agama|blue headed tree agama|rock agama
+Gecko|tropical house gecko|barking gecko|house gecko|tree gecko|geko
+Skink|striped skink|rainbow skink|five lined skink
+Girdled lizard|armadillo lizard|sungazer|giant girdled lizard
+Plated lizard|giant plated lizard
+Terrapin|turtle|marsh terrapin|helmeted terrapin|serrated hinged terrapin|side necked turtle|freshwater turtle|softshell turtle
+Bullfrog|african bullfrog|giant bullfrog|pixie frog|bull frog
+Clawed frog|african clawed frog|platanna
+
+# Fish of the safari rivers.
+Tigerfish|tiger fish|african tigerfish|goliath tigerfish
+Catfish|sharptooth catfish|barbel|african catfish|vundu
+Tilapia|kurper|nile tilapia|mozambique tilapia
+Lungfish|african lungfish
+Nile perch
+
+# The small things round the camp.
+Antlion|ant lion|doodlebug
+Rhinoceros beetle|rhino beetle|rhinocerous beetle
+Ant|safari ant|driver ant|army ant|siafu|matabele ant|cocktail ant|whistling thorn ant|acacia ant|harvester ant
+Mosquito|anopheles mosquito|malaria mosquito|mosquitoe|moskito|mozzie
+Fly|house fly|horse fly|horsefly|blow fly
+Butterfly|african monarch|swallowtail|citrus swallowtail|charaxes|blue pansy|mother of pearl butterfly|african migrant|brown veined white|painted lady
+Moth|emperor moth|hawk moth|hawkmoth|moon moth|african moon moth
+Mopane worm|mopani worm|mopane caterpillar|mopane moth|mopanie worm
+Scorpion|emperor scorpion|thick tailed scorpion|burrowing scorpion|scorpian
+Spider|baboon spider|golden orb spider|golden orb weaver|orb weaver|rain spider|jumping spider|wolf spider|tarantula|community spider|social spider|kite spider|button spider|bark spider
+Solifuge|sun spider|camel spider|roman spider|red roman|wind scorpion
+Millipede|giant african millipede|shongololo|giant millipede|songololo|chongololo|milipede
+Locust|desert locust|red locust|brown locust
+Grasshopper|elegant grasshopper|foam grasshopper|bush hopper|koppie foam grasshopper
+Cricket|armoured ground cricket|corn cricket|armoured bush cricket|koringkriek|king cricket
+Praying mantis|mantis|mantid|preying mantis|flower mantis
+Stick insect|walking stick|stick bug
+Dragonfly|dragon fly|damselfly
+Bee|honey bee|honeybee|african honey bee|african bee|carpenter bee
+Wasp|paper wasp|mud dauber|hornet|spider wasp
+Cicada|sicada
+Firefly|glow worm|lightning bug
+Tick|bont tick|pepper tick
+Beetle|blister beetle|toktokkie|tok tokkie|darkling beetle|jewel beetle|ground beetle|longhorn beetle|fruit chafer|goliath beetle
+Velvet mite|red velvet mite|rain bug
+Giant land snail|african land snail|giant african land snail|giant african snail|land snail
+Crab|river crab|freshwater crab
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+dik dik|Dik-dik
+bat eared fox|Bat-eared fox
+lilac breasted roller|Lilac-breasted roller

@@ -1,0 +1,718 @@
+list: candy
+# Curated answers for the list "candy" (bank file l-candy.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   118 | Name a candy or chocolate bar
+#   691 | Name a candy or chocolate bar with a number or a name in it   (its own file, l-candy@691.txt)
+# Open-ended: branded bars and sweets from anywhere, plus the plain kinds (fudge, toffee, lollipop). The list
+# already held the US, UK, Canadian and Australian shelves, so the adds are the things those missed, the sweets
+# of the rest of the world, and the candy of the moment (Dubai chocolate, Feastables, tanghulu, Swedish candy).
+# The drops are data lines that are cocoa products, biscuits, medicine, customs or a second copy of an answer.
+# Then: node tools/curate.js check candy
+
+[said]
+# What a class says, most said first: the checkout-aisle bars, then the bag candy.
+snickers
+reeses
+kit kat
+--- 3
+m&ms
+skittles
+hershey
+twix
+milky way
+starburst
+sour patch kids
+--- 10
+butterfinger
+jolly ranchers
+gummy bears
+three musketeers
+twizzlers
+nerds
+almond joy
+lollipop
+baby ruth
+crunch
+airheads
+kisses
+laffy taffy
+tootsie roll
+swedish fish
+jelly beans
+candy corn
+chocolate
+gummy worms
+mike and ike
+--- 30
+# Past here an answer scores 70: everybody knows it, but few people say it first.
+candy cane
+dark chocolate
+white chocolate
+sour gummies
+hard candy
+marshmallow
+cotton candy
+bubble gum
+mints
+caramel
+toffee
+fudge
+haribo
+smarties
+sweet tarts
+pixy stix
+ring pop
+blow pop
+dum dums
+tootsie pop
+jawbreaker
+gobstopper
+lemonheads
+hot tamales
+red vines
+dots
+junior mints
+york peppermint pattie
+andes mints
+rolo
+whoppers
+milk duds
+raisinets
+payday
+100 grand
+heath bar
+mounds
+mr goodbar
+cadbury
+cadbury creme egg
+lindt
+ghirardelli
+godiva
+mars bar
+bounty
+aero
+maltesers
+galaxy
+kinder
+kinder bueno
+kinder surprise
+pocky
+hi chew
+tic tacs
+altoids
+mentos
+life savers
+fun dip
+push pop
+baby bottle pop
+chupa chups
+trolli
+welchs fruit snacks
+gushers
+fruit by the foot
+fruit roll ups
+peeps
+nerds gummy clusters
+fizzy belts
+jelly rings
+toxic waste
+now and later
+ice breakers
+gum balls
+candy necklace
+easter egg
+milk chocolate eggs
+salt water taffy
+truffles
+box of chocolates
+hersheys cookies and creme
+sour punch straws
+charleston chew
+take 5
+hubba bubba
+trident
+orbit
+extra
+juicy fruit
+5 gum
+sour skittles
+crispy m&ms
+chocolate coins
+chocolate orange
+quality street
+celebrations
+roses
+heroes
+milka
+milkybar
+twirl
+flake
+crunchie
+wispa
+double decker
+curly wurly
+freddo
+jelly babies
+wine gums
+fruit pastilles
+percy pigs
+polo
+chocolate buttons
+minstrels
+after eights
+penguin
+parma violets
+love hearts
+swizzels
+squashies
+sherbet lemons
+flying saucers
+cola bottles
+pear drops
+bonbons
+millions
+strawberry laces
+gumdrops
+conversation hearts
+peppermint bark
+cinder toffee
+rock candy
+peanut brittle
+butterscotch
+werthers
+nougat
+marzipan
+turkish delight
+coffee crisp
+caramilk
+hello panda
+yan yan
+choco pie
+pepero
+tamarind candy
+mazapan
+bubble tape
+dubble bubble
+bazooka
+big league chew
+sixlets
+runts
+sugar daddy
+sugar babies
+bit o honey
+good and plenty
+circus peanuts
+cry baby
+juicy drop pop
+bubblicious
+wrigleys
+caramello koala
+candy apples
+caramel apples
+gummy sharks
+sour worms
+dove promises
+hershey nuggets
+m&ms minis
+chocolate covered raisins
+chocolate covered almonds
+chocolate covered peanuts
+malt balls
+turtles
+pralines
+
+[lure]
+# The "bet nobody says this" picks that plenty of people say, and the two candies of the moment.
+toblerone
+ferrero rocher
+pop rocks
+pez
+warheads
+black licorice
+dubai chocolate
+feastables
+
+[gem]
+# Real candy with a story: the bar named because nobody could think of a name, Nashville's round cluster from
+# 1912, the chalky pastel wafers, the Chinese milk candy in edible rice paper, the stamped honeycomb from Squid
+# Game, the mint slab carried up Everest, the potato-shaped bar from Boise, and candied fruit on a stick.
+whatchamacallit
+goo goo cluster
+necco wafers
+white rabbit
+dalgona
+kendal mint cake
+idaho spud
+tanghulu
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+snickers|snickers bars|sneakers bar|snicker|snickers almond|snikkers
+reeses|reeses peanut butter cup|reeses big cup|reeses pb cups|resses|reces|reeses minis|reese cups
+kit kat|kit kats|kitkats|kit kat bars|kit cat|kitcat
+m&ms|peanut m&ms|peanut butter m&ms|pretzel m&ms|caramel m&ms|plain m&ms|m and ms|m ms|mnms|m&m s
+skittles|original skittles|skittels|skiddles|skittle candy
+twix|twix bars|twixx|left twix|right twix
+hershey|hershey almond|hersheys with almonds|hersheys milk chocolate|hershys|hersheys bars|hershey s
+milky way|milky way midnight|milkey way
+starburst|starburts|starbust|pink starburst
+sour patch kids|sour patch kidz|sourpatch|sour patch candy|sour patches
+gummy bears|gummie bears|gummybears|gummy bares|gummi bear
+jolly ranchers|jolly ranchers hard candy|jolly rachers|jollyranchers|jolly rancher candy
+butterfinger|butterfinger bar|buterfinger
+three musketeers|three musketeers bar|3 muskateers|3 musketers
+twizzlers|pull n peel|twizzlers pull n peel|twizzlers nibs|nibs|twislers
+nerds|nerds candy|nerd clusters|nerds box
+crunch|buncha crunch|crunch bars|nestle crunch bar
+kisses|hersheys kiss|chocolate kisses|kisses chocolate|hershey kisses candy
+lollipop|swirl lollipop|whirly pop|giant lollipop|swirly lollipop|lollypops|lollie|lolipop|lollipop candy|suckers
+tootsie roll|tootsie rolls candy|tootsi roll|tootsie role
+swedish fish|swedish fishes|sweedish fish candy|red fish
+jelly beans|jelly belly beans|jelly bean candy|jellybean
+candy corn|candy corns
+laffy taffy|laffy taffys|lafy tafy|laffy taffie
+airheads|air head|airheads xtremes|airhead xtremes|airheads bites
+mike and ike|mike n ike|mike and ikes candy|mike ike|zours
+gummy worms|gummy worm candy|gummie worms|worms
+candy cane|peppermint candy cane|candy cain|candycanes
+marshmallow|chamallows|marshmellow|marshmellows|marsh mallow
+cotton candy|cottoncandy|cotton candie
+bubble gum|bubble gum balls|chewing gums|gum stick|stick of gum
+mints|starlight mints|pinwheel mints|peppermint candy|peppermint|butter mints|pillow mints
+caramel|caramel candy|caramel chews|soft caramels|caramel squares|kraft caramels
+toffee|toffee candy|toffy candy|toffe
+fudge|chocolate fudge|fudge squares|vanilla fudge
+haribo|haribo gummies|haribo sweets|supermix
+smarties|smarties candy|nestle smarties
+sweet tarts|sweet tarts candy|sweettarts|giant chewy sweetarts
+pixy stix|pixi stix|pixie stick|pixy stick
+jawbreaker|jaw busters|jawbusters|jaw breakers candy
+lemonheads|lemon head|lemonhead candy
+york peppermint pattie|york patty|york mints|peppermint patties|york pattie
+andes mints|andes mint|andes creme de menthe
+whoppers|robin eggs|whoppers robin eggs
+payday|payday bar|pay day bar
+heath bar|heath toffee bar|heath bars
+mounds|mounds bar|peter paul mounds
+cadbury|dairy milk silk|cadbury chocolate|cadbury bar|cadburry|cadbury dairy milk bar
+toblerone|toblerone bar|tobleron|toblerone chocolate
+ferrero rocher|ferrero rochers|ferrero rocher chocolates|rocher|fererro rocher
+lindt|lindor truffles|lindt truffles|lindt balls|lint chocolate
+mars bar|mars bars|mars chocolate
+kinder|kinder riegel|kinder bar|kinder chocolate bar
+kinder surprise|kinder surprise egg|kinder joy egg
+pocky|pocky stick|chocolate pocky|strawberry pocky|pockey
+hi chew|hi chews|hi-chew candy|high chew
+tic tacs|tick tacks|tic tac mints|tik tak
+mentos|mentos mints|mentoes
+life savers|life saver|lifesavers candy|life savers mints|wint o green
+pop rocks|space dust|fizz wiz|peta zetas|pop rocks candy
+fun dip|fundip|fun dips
+chupa chups|chupa chups lollipop|chupachups|chupa chupa
+warheads|warheads sour candy|war head|warheads extreme sour
+toxic waste|toxic waste candy|toxic waste sour
+pez|pez candy|pez dispenser
+black licorice|drop|dropjes|zoute drop|dutch licorice|regaliz|black liquorice
+turkish delight|lokum|rahat lokum|loukoumi|turkish delights
+fizzy belts|sour power belts|sour power|airheads xtremes belts|sour straps
+jelly rings|peachios|peach os|trolli peachie os|apple rings|watermelon rings
+gum balls|gumball machine gum|gum ball
+box of chocolates|heart shaped box|valentines chocolates|assorted chocolates|chocolate box|selection box|chocolate assortment
+truffles|chocolate truffle|truffle chocolates
+cinder toffee|sponge candy|seafoam candy|hokey pokey|fairy food|angel food candy
+rock candy|rock sugar|nabat|misri|mishri|rock candy sticks|crystal candy
+peanut brittle|peanut brittle candy|nut brittle
+werthers|werthers caramels|werther|werthers originals
+nougat|nougat de montelimar|nougat bar
+marzipan|marsepein|marzipan candy
+tamarind candy|imli candy|imli goli|tamarind balls|tamarindo|thai tamarind candy|tamarind sweets
+flying saucers|satellite wafers|ufo candy|sherbet saucers
+gummy cola|happy cola
+wispa|wispa gold|wispa bar
+freddo|freddo bar|freddos
+fruit roll ups|fruit leather|fruit rollup candy
+candy sticks|candy cigarettes
+tootsie pop|tutsi pop|tootsie roll pop
+gumdrops|jujuba|gum drop candy
+conversation hearts|valentine hearts|sweetheart candy
+circus peanuts|circus peanut
+easter egg|chocolate easter egg|chocolate eggs|easter chocolate
+chocolate coins|chocolate gold coins|gold chocolate coins
+salt water taffy|taffy candy|salt water taffies
+hard candy|hard candies|boiled candy|hard sweets
+sour gummies|sour gummy|sour gummy candy
+chocolate|chocolate bars|plain chocolate|bar of chocolate|choclate bar|candy bar
+dark chocolate|dark chocolate bar|bittersweet chocolate
+white chocolate|white chocolate bar
+# ---- spellings for answers that came from the data
+dubai chocolate|dubai chocolate bar|pistachio kunafa chocolate|fix chocolate|kunafa chocolate|viral dubai chocolate|knafeh chocolate|dubai bar
+dalgona|squid game candy|honeycomb cookie|korean honeycomb|dalgona candy
+goo goo cluster|goo goo clusters|googoo|goo goo
+idaho spud|idaho spud bar
+penny candy|penny sweets|pick and mix|pick n mix|pic n mix|losgodis
+torrone|turron|turron de jijona|turron de alicante
+ptasie mleczko|ptichye moloko|birds milk|bird milk candy
+krówki|korovka|krowki
+ginger candy|ginger chews|chimes ginger chews|gin gins|ting ting jahe|crystallized ginger|candied ginger
+halva|halawa|helva|halvah|halwa
+goiabada|guava cheese|guava paste
+jordan almonds|noghl|mlabas|koufeta|sugared almonds|confetti almonds
+candy apples|candy apple|candied apple|toffee apple|candied apples
+caramel apples|caramel apple|taffy apple|caramel apple candy
+wonka bar|willy wonka bar|wonka chocolate|willy wonka chocolate|wonka
+bridge|bridge mix|bridge mixture
+lemon drop|lemon drops|lemondrops
+zero|zero bar|zero candy bar
+bottle caps|bottlecaps|bottle caps candy
+konpeito|kompeito|japanese sugar candy
+dragon's beard candy|dragons beard|dragon beard candy
+candied fruit|glace cherries|glace fruit|candied cherries
+violet candy|violetas|violet pastilles
+haw flakes|haw rolls|hawthorn candy|shan zha|hawthorn flakes
+
+# ---- the candy of the moment
+Feastables|mr beast bar|mrbeast bar|mr beast chocolate|feastables bar|mrbeast chocolate|beast bar
+Tanghulu|bingtanghulu|candied hawthorn|candied fruit skewer|tang hulu
+Bubs|bubs candy|bubs godis|swedish candy|bubs skulls
+Freeze dried candy|freeze dried skittles|freeze dried sweets|freeze dried
+Hot chocolate bomb|hot cocoa bomb|cocoa bombs
+SmartSweets|smart sweets
+Candy Kittens
+
+# ---- North America: what the list missed
+Spree|chewy spree|sprees
+Tart n Tinys|tart n tiny
+Chiclets|chiclet|chicle
+Bubble Yum|bubbleyum
+Super Bubble|superbubble
+Big Red|big red gum
+Winterfresh|winterfresh gum
+Fruit Stripe|fruit stripe gum|zebra gum
+Gold Mine gum|gold nugget bubble gum|gold rush gum
+Breath Savers|breathsavers
+Root beer barrels|root beer barrel
+Strawberry hard candy|grandma strawberry candy|strawberry candies|strawberry filled candy
+Fruit gems|sunkist fruit gems
+Sour keys|sour key
+Cookie dough bites
+Brookside|brookside dark chocolate|brookside chocolate
+Chocolate covered cherries|cherry cordials|cherry cordial|chocolate cherries|cella cherries
+Chocolate covered strawberries|chocolate strawberries|chocolate dipped strawberries
+Chocolate covered pretzels|chocolate pretzels|flipz|yogurt pretzels|chocolate dipped pretzels
+Chocolate covered espresso beans|chocolate coffee beans|chocolate espresso beans
+Chocolate bark|almond bark|bark|white chocolate bark
+Peanut clusters|chocolate peanut clusters|nut clusters|chocolate clusters|haystacks
+Buckeyes|buckeye candy|peanut butter balls|buckeye balls
+Penuche
+Rocky road|rocky road bar|rocklea road|rocky road candy
+Candied nuts|candied pecans|sugared peanuts|french burnt peanuts|burnt peanuts|glazed nuts|candied walnuts
+Maple candy|maple sugar candy|maple leaf candy|maple taffy|maple syrup candy|sugar on snow|maple sugar
+Molasses kisses|halloween kisses|kerrs kisses|kerrs
+Chicken bones|ganong chicken bones|ganong
+Glosettes|glosette raisins|glosette
+Mirage|mirage bar
+Laura Secord
+Purdys|purdys chocolates
+Bertie Bott's Every Flavour Beans|bertie botts|bertie botts beans|every flavour beans|every flavor beans
+
+# ---- Britain and Ireland
+Flumps|flump
+Wham bar|wham|wham bars
+Mini gems|maynards mini gems
+Giant strawbs|strawbs|haribo strawbs|foam strawberries
+Twin cherries|happy cherries|haribo cherries|fizzy cherries
+Liquorice torpedoes|licorice torpedoes|torpedoes
+Licorice wheels|liquorice wheels|catherine wheels|lakritzschnecken|haribo wheels
+Toffo
+Walkers toffee|walkers nonsuch|nonsuch toffee
+Poppets|paynes poppets
+Black Magic|black magic chocolates
+Milk Tray|cadbury milk tray
+Animal bar|nestle animal bar
+Texan|texan bar
+Anglo Bubbly|bubbly gum
+Eclairs|cadbury eclairs|eclair toffee|chocolate eclairs|eclair sweets
+
+# ---- the rest of Europe
+Gott och blandat|gott and blandat|gott blandat
+Läkerol|lakerol pastilles
+Ga-Jol|gajol
+Smash|smash chocolate|nidar smash
+Stratos|stratos bar
+Malabar|malabar gum
+Dragibus|haribo dragibus
+Anis de Flavigny|flavigny|anise pastilles|anise candy
+Calisson|calissons|calissons d aix
+Bêtises de Cambrai|betises
+Pâte de fruits|pates de fruits|fruit paste candy
+Marrons glacés|marron glace|candied chestnuts|glazed chestnuts
+Côte d'Or|cote dor chocolate
+Guylian|guylian seashells|chocolate seashells|belgian seashells
+Suchard|rochers suchard
+Cailler|cailler chocolate
+Ricola|ricola herb drops
+Droste|droste pastilles
+Hopjes|haagse hopjes
+Wilhelmina peppermints|wilhelmina pepermunt
+Chocolate letter|chocoladeletter|chocolate letters|sinterklaas letter
+Schogetten
+Schokokuss|schokokusse|dickmanns|super dickmanns|schaumkuss|flodebolle|flodeboller
+Center Shock|centershock
+Ahoj-Brause|ahoj brause|brause
+Manner|manner wafers|manner schnitten
+Katjes
+Rossana|caramelle rossana
+Galatine
+Golia
+Alpenliebe
+Lacasitos
+Wedel|e wedel|wedel chocolate
+Michałki|michalki
+Kukułki|kukulki
+Grześki|grzeski
+Fidorka
+Margot|margot bar
+Lentilky
+Hašlerky|haslerky
+Bon Pari
+Tatranky
+Balaton szelet|balaton bar
+Mishka Kosolapy|mishka|clumsy bear candy
+Kara-Kum|karakum
+Belochka|squirrel candy
+Kozinaki|gozinaki|sunflower brittle
+Zefir|zephyr
+Pastila
+Churchkhela|churchkela|georgian snickers|cevizli sucuk
+Pişmaniye|pismaniye|pashmak|turkish cotton candy|floss halva|persian cotton candy
+Akide şekeri|akide
+Ülker|ulker chocolate
+Mastic gum|mastiha gum|falim|chios gum
+Sesame snaps|sesame brittle|pasteli|sesame bar|sesame candy
+ION chocolate|ion amygdalou
+Krembo
+
+# ---- the Middle East, Asia and Africa
+Gaz|persian nougat|gaz candy
+Sohan|sohan qom
+Perk|cadbury perk
+Cadbury Gems|gems
+Melody|parle melody|melody toffee
+Mango Bite|kaccha mango bite
+Pulse candy|pass pass pulse|pulse
+Kismi|parle kismi|kismi toffee
+Poppins|parle poppins
+Center Fresh
+Boomer|boomer gum
+Big Babol
+Coffee Bite|coffy bite|lotte coffy bite
+Amul chocolate|amul dark chocolate
+Bar One|nestle bar one
+Chikki|peanut chikki|gajak|gachak|til gajak
+Aam papad|mango leather|amavat
+Orange candy|santra goli|orange drops|narangi candy
+Morinaga caramel|morinaga milk caramel|morinaga
+Fujiya Milky|milky candy|peko chan milky
+Crunky|lotte crunky
+Kancho|lotte kancho
+ABC chocolate|lotte abc chocolate
+Mychew|my chew
+Yeot|korean taffy|hobakyeot|pumpkin taffy
+Ginseng candy|korean ginseng candy
+Want Want milk candy|hot kid milk candy|wangzai milk candy|want want
+Li hing mui|crack seed|saladitos|preserved plum|salted plum candy
+Marukawa|marukawa bubble gum|fusen gum
+Choc Nut|chocnut|hany
+Flat Tops|flat tops chocolate|curly tops
+Potchi
+Yema|yema candy
+Haw Haw|hawhaw milk candy
+Beng-Beng|beng beng
+Silver Queen|silverqueen
+Choki Choki|chokichoki
+Ovalteenies|ovaltine tablets
+Dodol|durian dodol|durian candy|kalamay
+Coconut candy|keo dua|ben tre coconut candy|coconut chews
+Kashata
+Mabuyu
+Tom Tom|tomtom candy
+Baba dudu
+Alewa
+Golden Tree|kingsbite|golden tree chocolate
+
+# ---- Australia, New Zealand and South Africa
+Tim Tam|tim tams|timtam
+Golden Rough|golden roughs
+Bertie Beetle
+Clinkers
+Fruit Tingles|tingles
+Wizz Fizz|wiz fizz
+Zappo|zappos|zappo chews
+Darrell Lea|darrell lea licorice
+Haigh's|haighs chocolate|haighs frogs
+Furry Friends|cadbury furry friends
+Strawberries and cream|allens strawberries and cream
+Pinky|pinky bar|cadbury pinky
+Jet planes|jet plane lollies
+K Bar|k bars
+Chocolate fish|choc fish
+RJ's licorice|rjs|rjs licorice logs
+Lunch Bar|cadbury lunch bar
+P.S.|ps bar|cadbury ps
+Tex|tex bar|nestle tex
+Top Deck|cadbury top deck
+Wilson's toffees|wilsons toffees|wilsons
+Chappies|chappies bubblegum
+Sparkles|beacon sparkles
+Mallow eggs|beacon easter eggs|beacon mallow eggs
+Speckled eggs|mister sweet speckled eggs
+Astros
+Sweetie Pie|sweetie pies|beacon sweetie pie
+
+# ---- Latin America and the Caribbean
+Pica Fresa|picafresa
+Tama-Roca|tamaroca|tamarindo banderilla
+Tarugos
+Miguelito|miguelito chamoy|chamoy powder
+Limon 7|limon siete
+Bocadin
+Tin Larin
+Kranky|ricolino kranky
+Panditas|ricolino panditas
+Chocoretas
+Conejos|conejos turin|turin chocolate
+Freskas
+Nucita|nucita tricolor
+Mamut|mamut gamesa
+Canel's|canels gum|canels
+Jamoncillo|dulce de leche candy|leche quemada candy|mexican milk fudge
+Alegría|alegrias|amaranth candy
+Palanqueta|mexican peanut brittle
+Sugar skulls|calaveras de azucar|sugar skull|calaverita de azucar
+Dulces enchilados|chamoy gummies|chili covered gummies|chamoy candy|enchilados
+Paçoca|pacoquita
+Pé de moleque
+Beijinho
+Laka
+Baton|garoto baton|batom garoto
+Suflair
+Ouro Branco|lacta ouro branco
+7 Belo|sete belo
+Fini|fini gummies|fini tubes
+Dadinho
+Bananinha
+Mantecol
+Marroc
+Cofler|cofler block
+Aguila|chocolate aguila
+Cabsha
+Flynn Paff
+Palitos de la selva
+Mogul|mogul gummies
+Billiken
+Media Hora
+Pico Dulce|picodulce
+Rocklets
+Arcor|arcor candy
+butter toffee|arcor butter toffees
+Alfajor|alfajores|havanna alfajor|jorgito|guaymallen
+Bon Bon Bum|bonbonbum|bom bom bum
+Supercoco|super coco
+Barrilete
+Frunas
+Coffee Delight
+Jumbo|jumbo jet|jumbo mani
+Burbuja|burbujas jet
+Trululu
+Quipitos
+Sublime|sublime chocolate
+Triángulo|triangulo donofrio
+Doña Pepa|dona pepa chocolate
+Princesa|princesa chocolate
+Lentejas
+Cua Cua
+Super 8|super ocho
+Sahne-Nuss|sahne nuss
+Trencito
+Calugas|caluga
+Chokita
+Frugelé|frugele
+Savoy|chocolate savoy
+Toronto|toronto savoy
+Susy|susy wafer
+Cocosette
+Samba|samba savoy
+Pirulín|pirulin
+Ping Pong|ping pong savoy
+Manicho
+Pirulí|piruli|pilones
+Coconut drops|jamaican coconut drops
+Grater cake|sugar cake|coconut sugar cake
+Bustamante backbone|busta|stagga back
+Paradise plums
+Toolum
+Catch|catch bar|charles catch
+
+[drop]
+# Cocoa products and decorations, not a candy or a bar.
+baking chocolate
+chocolate syrup
+dutch process cocoa
+couverture chocolate
+compound chocolate
+modeling chocolate
+organic chocolate
+raw chocolate
+ganache
+chocolate chip
+sprinkles
+hagelslag
+# Biscuits, cakes and other sweets from the bakery.
+christmas cookie
+zimtstern
+kruidnoten
+brunsli
+mailänderli
+vanillekipferl
+magenbrot
+cake pop
+fig cake
+sellou
+chak-chak
+marmelade
+# Medicine.
+throat lozenge
+strepsils
+takabb anti-cough pill
+# Customs, page titles and whole categories.
+kit kats in japan
+giri choco
+honmei choco
+presidential m&m's
+chocolate candy
+novelty candy
+christmas candy
+easter candy
+flavorless candy
+# Unexplained one-word entries.
+drops
+creams
+crisp
+ate
+# Second copies of answers the list already has.
+hershey's cookies 'n' creme
+cadbury dairy milk fruit & nut
+cadbury dairy milk caramel
+nestlé munch
+sourball
+toffee apples
+caramello
+# Junk spellings on Freddo, from a cartoon page.
+freddo|nerds and monsters and sonic x
+freddo|lisa ortiz tabitha st germain
+
+[show]
+nuts|Nuts (Nestlé)
+king|King peppermints

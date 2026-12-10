@@ -1,0 +1,604 @@
+list: painters
+# Curated answers for the list "painters" (bank file l-painters.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   237 | Name a famous painter
+# The data came in as "anyone on record as having painted", so it held film stars and royals but missed painters as
+# big as Henri Rousseau's neighbours in any museum. The drops take out the people who are not painters, and the adds
+# are painters only, school by school and country by country.
+# Then: node tools/curate.js check painters
+
+[said]
+# What people actually say, most said first: the four every class names, then the poster-shop painters.
+leonardo da vinci
+vincent van gogh
+pablo picasso
+--- 3
+michelangelo
+claude monet
+bob ross
+salvador dali
+frida kahlo
+andy warhol
+rembrandt
+--- 10
+raphael
+georgia okeeffe
+jackson pollock
+banksy
+henri matisse
+edvard munch
+johannes vermeer
+pierre auguste renoir
+paul cezanne
+edgar degas
+edouard manet
+botticelli
+jean michel basquiat
+keith haring
+norman rockwell
+gustav klimt
+francisco goya
+caravaggio
+wassily kandinsky
+rene magritte
+--- 30
+# Past here an answer scores 70: painters most people have heard of, but few say first.
+piet mondrian
+edward hopper
+roy lichtenstein
+georges seurat
+paul gauguin
+marc chagall
+henri de toulouse lautrec
+el greco
+titian
+diego velazquez
+peter paul rubens
+albrecht durer
+hieronymus bosch
+pieter bruegel
+jan van eyck
+jmw turner
+john constable
+william blake
+eugene delacroix
+camille pissarro
+mary cassatt
+katsushika hokusai
+yayoi kusama
+mark rothko
+diego rivera
+grant wood
+james mcneill whistler
+john singer sargent
+winslow homer
+david hockney
+amedeo modigliani
+joan miro
+paul klee
+egon schiele
+giotto
+damien hirst
+jeff koons
+takashi murakami
+jacques louis david
+kehinde wiley
+thomas gainsborough
+willem de kooning
+francis bacon
+lucian freud
+marcel duchamp
+tintoretto
+canaletto
+andrew wyeth
+jasper johns
+ai weiwei
+
+[lure]
+# The "clever" picks lots of people reach for: the president who took up oils, the sticker-folder artist, the
+# "painter of light", the staircase man and the prime minister with an easel.
+george w bush
+lisa frank
+thomas kinkade
+m c escher
+winston churchill
+
+[gem]
+# Real, findable, and a small joy to think of: the farm wife who started in her seventies, the Baroque woman who
+# painted Judith, the man who made faces out of fruit, the Swede who painted abstracts before anyone, the telegraph
+# inventor who was a portrait painter first, the Art Nouveau poster master, the toll collector who painted jungles
+# he never saw, and the man who painted every bird in America.
+grandma moses
+artemisia gentileschi
+giuseppe arcimboldo
+hilma af klint
+samuel morse
+alphonse mucha
+henri rousseau
+john james audubon
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+leonardo da vinci|davinci|leonardo davinci|da vinchi|leonardo di ser piero da vinci|leo da vinci|leanardo da vinci
+vincent van gogh|van gough|vincent van gough|vangogh|vincent vangogh|van goh|van gogh vincent
+pablo picasso|picaso|pablo picaso|piccaso|picasso pablo
+michelangelo|michelangelo buonarroti|michel angelo|michelangleo|michelangello
+claude monet|monet painter|claude monnet|monnet
+rembrandt|rembrandt van rijn|rembrant|rembrandt harmenszoon van rijn|rembrandt van rhijn
+salvador dali|salvador dahli|dahli|salvidor dali|dalli
+andy warhol|andy warhal|warhal|andy worhol
+frida kahlo|frieda kahlo|frida kalo|frida carlo|frida kahlo painter
+bob ross|bobross|bob ross painter
+georgia okeeffe|georgia okeefe|georgia o keeffe|okeefe|georgia o keefe
+jackson pollock|jackson pollack|pollack|jackson pollok
+raphael|rafael|raffaello|raphael sanzio|raffaello sanzio
+edvard munch|edward munch|edvard munsch
+henri matisse|henry matisse|mattise|henri mattise
+paul cezanne|paul cezzane|cezzane
+edgar degas|edgar dega|dega
+pierre auguste renoir|pierre renoir|renior|pierre-auguste renoir
+johannes vermeer|jan vermeer|vermeer van delft|vermer|johannes vermer
+keith haring|keith herring|keith harring
+jean michel basquiat|basquiat painter|jean basquiat|basquait|jean-michel basquiat
+banksy|bansky|banksie
+roy lichtenstein|roy lichenstein|lichenstein|roy lictenstein
+norman rockwell|norman rockwel|rockwel
+edward hopper|ed hopper
+gustav klimt|gustav klimpt|klimpt
+wassily kandinsky|vasily kandinsky|kandinski|wassily kandinski
+piet mondrian|piet mondrain|mondrain
+rene magritte|rene magrite|magrite
+marc chagall|mark chagall|chagal|marc chagal
+paul gauguin|gauguin|gaugin|paul gaugin
+georges seurat|george seurat|seurat|georges-pierre seurat
+botticelli|boticelli|botticeli|sandro boticelli
+caravaggio|michelangelo merisi da caravaggio|carravagio|caravagio|carravaggio
+titian|tiziano|tiziano vecellio
+el greco|domenikos theotokopoulos|greco
+francisco goya|francisco de goya|goya y lucientes
+diego velazquez|velasquez|diego velasquez|diego rodriguez de silva y velazquez
+jan van eyck|jan van eyk|van eyk
+hieronymus bosch|hieronymous bosch|bosch painter
+pieter bruegel|pieter bruegel the elder|bruegel the elder|brueghel|pieter brueghel|peter bruegel|breughel|pieter breughel|peasant bruegel
+albrecht durer|albert durer|durer painter|duerer|albrecht duerer
+peter paul rubens|rubens painter|ruebens
+jmw turner|turner painter|joseph turner|j m w turner|william turner painter
+thomas gainsborough|gainsborough painter
+william blake|blake painter
+eugene delacroix|delacroix painter|de la croix
+jacques louis david|jacques-louis david|jl david
+caspar david friedrich|friedrich|caspar friedrich
+edouard manet|manet painter|eduard manet painter
+camille pissarro|pissaro|camille pissaro
+mary cassatt|mary cassat|cassat
+henri de toulouse lautrec|toulouse-lautrec|henri toulouse lautrec|henri de toulouse-lautrec|lautrec painter
+paul klee|paul klea
+joan miro|juan miro
+mark rothko|rothco|mark rothco
+willem de kooning|dekooning|de kooning willem
+david hockney|hockney painter
+yayoi kusama|kusama yayoi|yayoi
+takashi murakami|murakami takashi
+diego rivera|diego rivera painter
+jose clemente orozco|jose orozco
+amedeo modigliani|modigliani painter|modigiliani
+james mcneill whistler|whistler painter|james whistler painter
+john singer sargent|john sargent|sargent painter
+katsushika hokusai|hokusai painter
+hiroshige|ando hiroshige painter
+fra angelico|angelico|beato angelico
+jean-honore fragonard|jean honore fragonard|fragonard painter
+courbet|gustave courbet painter
+rousseau|le douanier rousseau|henri rousseau painter|douanier rousseau
+sisley|alfred sisley painter
+braque|braque painter
+fernand leger|leger painter
+juan gris|juan gris painter
+giorgio de chirico|de chirico painter|chirico painter
+max ernst|max ernst painter
+marcel duchamp|duchamp painter
+jasper johns|jasper johns painter
+robert rauschenberg|rauschenberg painter
+cy twombly|twombly
+gerhard richter|richter
+anselm kiefer|kiefer painter
+jeff koons|koons painter
+damien hirst|damian hirst|damien hurst
+amy sherald|sherald
+thomas kinkade|kinkade|thomas kincade|kincade
+lisa frank|lisa frank art
+George W. Bush|george bush|george w bush|w bush|dubya
+M. C. Escher|mc escher|escher|maurits escher|maurits cornelis escher|m c escher
+Hilma af Klint|af klint|hilma klint
+John James Audubon|audubon|john audubon
+Amrita Sher-Gil|amrita shergil|sher gil
+M. F. Husain|mf husain|husain|maqbool fida husain
+H. R. Giger|hr giger|giger
+Élisabeth Vigée Le Brun|vigee le brun|elisabeth vigee lebrun|vigee lebrun|elisabeth louise vigee le brun
+Beatrix Potter|beatrix potter painter
+Hans Holbein the Younger|holbein|hans holbein
+Anthony van Dyck|anthony vandyke|vandyke
+Kathe Kollwitz|kollwitz
+Masaccio|tommaso masaccio
+Giorgione|giorgio da castelfranco
+# ---- old masters the data missed
+Rachel Ruysch|ruysch
+Clara Peeters
+Carel Fabritius|fabritius
+Gerard ter Borch|ter borch
+Gerrit Dou|gerard dou
+Meindert Hobbema|hobbema
+Orazio Gentileschi
+Sebastiano del Piombo
+Rosso Fiorentino
+Simone Martini
+Carlo Crivelli|crivelli
+Cosme Tura|cosimo tura
+Domenico Veneziano
+Luca Giordano
+Pompeo Batoni|batoni
+Rosalba Carriera|carriera
+Elisabetta Sirani|sirani
+Plautilla Nelli
+Adélaïde Labille-Guiard|labille-guiard|adelaide labille guiard
+Nicolas Lancret|lancret
+Jean-Baptiste Greuze|greuze
+Hubert Robert
+Claude-Joseph Vernet|joseph vernet
+Jean-Marc Nattier|nattier
+Le Nain brothers|le nain|louis le nain
+Juan Sánchez Cotán|sanchez cotan|cotan
+Luis de Morales
+Alonso Cano
+Juan de Valdés Leal|valdes leal
+Claudio Coello
+Nuno Gonçalves|nuno goncalves
+George Stubbs|stubbs
+Edwin Landseer|landseer|sir edwin landseer
+# ---- nineteenth century
+Jules Breton
+Ernest Meissonier|meissonier
+Eva Gonzalès|eva gonzales
+Marie Bracquemond|bracquemond
+Giovanni Segantini|segantini
+Giovanni Fattori|fattori
+Mariano Fortuny|fortuny
+Wilhelm Leibl|leibl
+Franz von Stuck|von stuck
+Fernand Khnopff|khnopff
+Vilhelm Hammershøi|hammershoi|vilhelm hammershoi
+Theodor Kittelsen|kittelsen
+Jacek Malczewski|malczewski
+Félix Vallotton|vallotton|felix vallotton
+Ignacio Zuloaga|zuloaga
+Ramon Casas|ramon casas i carbo
+Osman Hamdi Bey|osman hamdi
+Kamal-ol-Molk|kamal ol molk|mohammad ghaffari
+Raden Saleh
+Juan Luna
+José María Velasco|jose maria velasco
+# ---- American painters
+Gilbert Stuart
+John Singleton Copley|copley
+Benjamin West
+Charles Willson Peale|peale|charles wilson peale
+Rembrandt Peale
+John Trumbull|trumbull
+Emanuel Leutze|leutze
+Edward Hicks
+Asher Durand|asher b durand|durand
+Fitz Henry Lane|fitz hugh lane
+Martin Johnson Heade|heade
+George Caleb Bingham|bingham
+George Inness|inness
+Thomas Moran
+Frederic Remington|remington|frederick remington
+Charles Marion Russell|charles m russell|c m russell|charlie russell
+Albert Pinkham Ryder
+William Merritt Chase
+Childe Hassam|hassam
+Cecilia Beaux
+Henry Ossawa Tanner|henry tanner
+Robert Henri
+John Sloan
+George Bellows|bellows
+Marsden Hartley|hartley
+Charles Demuth|demuth
+Stuart Davis
+Thomas Hart Benton
+N. C. Wyeth|nc wyeth|n c wyeth|newell convers wyeth
+Howard Pyle|pyle
+Maxfield Parrish
+J. C. Leyendecker|jc leyendecker|leyendecker
+Grandma Moses|anna mary robertson moses|grandma mose
+Horace Pippin|pippin
+Jacob Lawrence
+Romare Bearden|bearden
+Aaron Douglas
+Archibald Motley|motley
+Loïs Mailou Jones|lois mailou jones
+Norman Lewis
+Alma Thomas
+Faith Ringgold|ringgold
+Sam Gilliam|gilliam
+Kerry James Marshall
+Paul Cadmus|cadmus
+Alice Neel|neel
+Hans Hofmann|hofmann
+Barnett Newman
+Clyfford Still|clifford still
+Franz Kline|kline
+Robert Motherwell|motherwell
+Lee Krasner|krasner
+Elaine de Kooning
+Joan Mitchell
+Ad Reinhardt|reinhardt
+Agnes Martin
+Ellsworth Kelly
+Frank Stella
+Sam Francis
+Richard Diebenkorn|diebenkorn
+Philip Guston|guston
+Wayne Thiebaud|thiebaud
+Ed Ruscha|ruscha|edward ruscha
+Alex Katz
+Chuck Close
+Julian Schnabel|schnabel
+David Salle
+Eric Fischl|fischl
+Cecily Brown
+Mark Bradford
+Julie Mehretu|mehretu
+Titus Kaphar|kaphar
+Mickalene Thomas
+Njideka Akunyili Crosby|njideka akunyili
+Shepard Fairey|fairey|shepherd fairey
+KAWS|brian donnelly
+Margaret Keane|keane
+LeRoy Neiman|neiman|leroy nieman
+Peter Max
+Wyland|robert wyland
+Frank Frazetta|frazetta
+Bill Alexander|william alexander
+# ---- modern Europe
+Georges Rouault|rouault
+Francis Picabia|picabia
+Jean Metzinger|metzinger
+Albert Gleizes|gleizes
+Amédée Ozenfant|ozenfant
+Yves Tanguy|tanguy
+André Masson|andre masson
+Dorothea Tanning|tanning
+Remedios Varo|varo
+Balthus
+Bernard Buffet
+Pierre Soulages|soulages
+Nicolas de Staël|de stael|nicolas de stael
+Jean Fautrier|fautrier
+Georges Mathieu
+Zao Wou-Ki|zao wouki|zao wou ki
+Tsuguharu Foujita|foujita|leonard foujita|tsuguharu fujita
+Gino Severini|severini
+Carlo Carrà|carra|carlo carra
+Lucio Fontana
+Alberto Burri|burri
+Renato Guttuso|guttuso
+Max Pechstein|pechstein
+Hannah Höch|hannah hoch|hoch
+Georg Baselitz|baselitz
+Jörg Immendorff|immendorff|jorg immendorff
+Martin Kippenberger|kippenberger
+Neo Rauch|rauch
+Maria Lassnig|lassnig
+Cuno Amiet|amiet
+František Kupka|kupka|frantisek kupka
+Mikhail Larionov|larionov
+Lyubov Popova|popova
+Varvara Stepanova|stepanova
+Olga Rozanova|rozanova
+Kuzma Petrov-Vodkin|petrov-vodkin|petrov vodkin
+Ilya Kabakov|kabakov
+Paula Rego|rego
+Amadeo de Souza-Cardoso|souza-cardoso|amadeo de souza cardoso
+# ---- Britain, Ireland and the Commonwealth
+L. S. Lowry|ls lowry|lowry|l s lowry|laurence stephen lowry
+Stanley Spencer
+Paul Nash
+Walter Sickert|sickert
+Augustus John
+Gwen John
+Graham Sutherland
+Peter Blake|sir peter blake
+Bridget Riley
+Peter Doig|doig
+Jenny Saville|saville
+Jack Vettriano|vettriano
+Beryl Cook
+Tony Hart
+Winston Churchill|churchill|sir winston churchill
+Charles III|king charles|prince charles|king charles iii
+Jack B. Yeats|jack yeats|jack butler yeats
+Sidney Nolan|nolan
+Albert Namatjira|namatjira
+Tom Thomson
+Emily Carr
+Lawren Harris
+Irma Stern
+Gerard Sekoto|sekoto
+Ben Enwonwu|enwonwu
+Marlene Dumas
+# ---- Latin America
+Rufino Tamayo|tamayo
+Dr. Atl|dr atl|gerardo murillo
+María Izquierdo|maria izquierdo
+Wifredo Lam|wilfredo lam
+Joaquín Torres-García|torres garcia|joaquin torres garcia
+Tarsila do Amaral|tarsila
+Candido Portinari|portinari
+Roberto Matta|matta
+Oswaldo Guayasamín|guayasamin|oswaldo guayasamin
+Antonio Berni|berni
+Xul Solar
+Emilio Pettoruti|pettoruti
+Benito Quinquela Martín|quinquela martin
+Armando Reverón|reveron
+Fernando de Szyszlo|szyszlo
+Pedro Figari|figari
+Romero Britto|britto
+# ---- Asia and the Middle East
+Qi Baishi
+Xu Beihong
+Zhang Daqian|chang dai-chien
+Wu Guanzhong
+Tang Yin
+Bada Shanren|zhu da
+Gu Kaizhi
+Fan Kuan
+Zhang Zeduan
+Wu Daozi
+Yue Minjun
+Zeng Fanzhi
+Liu Xiaodong
+Utagawa Kuniyoshi|kuniyoshi
+Sharaku|toshusai sharaku
+Itō Jakuchū|ito jakuchu|jakuchu
+Ogata Kōrin|ogata korin|korin
+Kanō Eitoku|kano eitoku
+Tawaraya Sōtatsu|sotatsu|tawaraya sotatsu
+Maruyama Ōkyo|maruyama okyo|okyo
+Kawanabe Kyōsai|kyosai|kawanabe kyosai
+Tsukioka Yoshitoshi|yoshitoshi
+Suzuki Harunobu|harunobu
+Yoshitomo Nara
+Kazuo Shiraga|shiraga
+Kim Whanki|whanki kim
+Lee Ufan
+Jamini Roy
+S. H. Raza|sh raza|raza|sayed haider raza
+Abanindranath Tagore
+Nandalal Bose
+Tyeb Mehta
+F. N. Souza|fn souza|francis newton souza
+Sadequain
+Abdur Rahman Chughtai|chughtai
+Fernando Amorsolo|amorsolo
+Affandi
+Basuki Abdullah
+Mahmoud Said
+Fahrelnissa Zeid
+
+[drop]
+# People the data listed because they once picked up a brush, but who are not painters: sculptors, architects,
+# photographers, scientists, rulers and their families, and a few whose fame is of the wrong kind for a school game.
+Donatello
+Auguste Rodin
+Gian Lorenzo Bernini
+Constantin Brâncuși
+Antonio Canova
+Phidias
+Frédéric Auguste Bartholdi
+Camille Claudel
+Barbara Hepworth
+Antony Gormley
+Richard Serra
+Eduardo Chillida
+Ossip Zadkine
+Alexander Archipenko
+Ernst Barlach
+Wäinö Aaltonen
+Magdalena Abakanowicz
+Lorenzo Ghiberti
+Arnolfo di Cambio
+Zaha Hadid
+Louis Kahn
+Aldo Rossi
+Marcel Breuer
+Balthasar Neumann
+Josef Hoffmann
+Domenico Fontana
+Sebastião Salgado
+Yann Arthus-Bertrand
+Nicolaus Copernicus
+Luke the Evangelist
+Wilhelm II
+Prince Albert of Saxe-Coburg and Gotha
+L. Ron Hubbard
+Traudl Junge
+Nestor Makhno
+Laurent Fabius
+Cyril N. Hinshelwood
+Wilhelm Ostwald
+Michel Eugène Chevreul
+Mikhail Lomonosov
+Alfred Brehm
+Ulisse Aldrovandi
+Francesco Redi
+Johan Huizinga
+Konrad Zuse
+Pyrrho
+Christina, Queen of Sweden
+Alexandra of Denmark
+Victoria, Princess Royal
+Princess Alice of the United Kingdom
+Princess Margaret of Connaught
+Alexandra Feodorovna
+Maria Feodorovna
+Anna Pavlovna of Russia
+Ulrika Eleonora of Denmark
+Louise of Hesse-Kassel
+Margaret of Austria, Duchess of Savoy
+Ferdinand II of Portugal
+Prince Bernhard of Lippe-Biesterfeld
+Philippe II, Duke of Orléans
+Naser al-Din Shah Qajar
+Bhumibol Adulyadej
+Vajiravudh
+Empress Dowager Cixi
+Shunzhi Emperor
+Toghon Temür
+Freddie Mercury
+Walt Disney
+Sylvia Kristel
+Édouard-Henri Avril
+Aleister Crowley
+Uri Geller
+Kaspar Hauser
+Rudolf von Laban
+Johann Kaspar Lavater
+Catalina Sandino Moreno
+Clive Dunn
+John Carradine
+Harold Lloyd
+Peter Cushing
+John Leguizamo
+Adrian Smith
+Sarah McLachlan
+Elmer Bernstein
+Goran Bregović
+Georges Moustaki
+Romina Power
+Anne Tyler
+Patricia Highsmith
+Clarice Lispector
+Alejandra Pizarnik
+Mercè Rodoreda
+José Martí
+Inca Garcilaso de la Vega
+Gustavo Adolfo Bécquer
+Cao Xueqin
+Wang Anshi
+Karel Čapek
+Verner von Heidenstam
+Suman Pokhrel
+Ronald Golias
+Al Oerter
+# The data's "Pieter Bruegel the Elder" is the hand-written Pieter Bruegel (the name comes back above as a spelling).
+Pieter Bruegel the Elder
+# Bare words that should not find a painter on their own.
+grant wood|wood
+fra angelico|giovanni
+bob ross|ross
+raphael|urbino
+George W. Bush|bush

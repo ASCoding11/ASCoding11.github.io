@@ -66,8 +66,8 @@ smarty pants
 
 [gem]
 # The old toy repairer with the drawers of spare parts, the pull-along phone who knows the way out of Sunnyside,
-# the doll's head on metal spider legs, the wrestler figure who lifts things for Woody, the broken-hearted clown,
-# and the insect warrior who guards the daycare gate.
+# the doll's head on metal spider legs from Sid's room, the wrestler figure in Andy's room, the broken-hearted
+# clown, and the insect warrior in Lotso's gang.
 geri
 chatter telephone
 babyface

@@ -243,7 +243,7 @@ onyx|onyx black
 jet|jet black
 ebony|ebony black
 champagne|champagne gold|champaign
-rose gold|rosegold
+rose gold|rosegold|pink gold
 blush|blush pink
 tangerine|tangerine orange
 marigold|marigold yellow|marigold orange
@@ -289,7 +289,8 @@ fire engine red|fire truck red|firetruck red|fire red engine
 robin egg blue|robins egg|robin blue
 safety orange|hi vis orange|traffic cone orange|construction orange|hunter orange|high visibility orange
 british racing green|racing green|brg
-school bus yellow|bus yellow|taxi yellow|schoolbus yellow
+school bus yellow|bus yellow|schoolbus yellow
+Taxi yellow|taxi cab yellow|cab yellow
 international klein blue|klein blue|yves klein blue
 candy apple red|candy red|candy apple
 celadon|celadon green
@@ -322,7 +323,7 @@ pewter|pewter gray|pewter grey
 anthracite|anthracite gray|anthracite grey|coal black
 slate gray|slate grey colour
 jungle green|jungle
-titanium white|titanium
+Titanium|titanium gray|titanium grey
 yinmn blue|yinmn
 cadmium yellow|cad yellow
 # ---- light, dark, neon and pastel versions of the basics
@@ -337,7 +338,7 @@ Dark yellow|deep yellow
 Light orange|pale orange|pastel orange
 Dark orange|darkorange|deep orange
 Light red|pale red
-Light brown|pale brown colour|lightbrown
+Light brown|lightbrown
 Dark brown|darkbrown|deep brown
 Light gray|light grey|lightgray|lightgrey|pale gray|pale grey
 Neon pink|fluorescent pink|highlighter pink|electric pink
@@ -355,17 +356,16 @@ Red-orange|red orange|reddish orange|orange red|orangered|orangey red
 Yellow-orange|yellow orange|orange yellow|yellowish orange
 Yellow-green|yellow green|green yellow|greenyellow|yellowgreen
 Blue-violet|blue violet|blueviolet|violet blue|blue purple|bluish purple|purple blue
-Red-brown|reddish brown colour|red brown|brownish red
-Pinkish red|reddish pink
-Purplish blue|blurple
+Red-brown|red brown|brownish red
+Blurple|purplish blue
 Greige|grey beige|gray beige
-Black and white|grayscale|greyscale
 # ---- reds and pinks
 Cranberry|cranberry red
 Strawberry|strawberry pink|wild strawberry
 Watermelon|watermelon pink|watermelon red|wild watermelon
 Tomato|tomato red
-Rose red|rose pink|rose colour pink
+Rose red
+Rose pink
 Dusty rose|dusty pink|old rose|ashes of roses|dusky pink
 Bubblegum pink|bubblegum|bubble gum pink|bubble gum
 Baby pink|babypink
@@ -375,9 +375,7 @@ Carnation pink|carnation
 Cotton candy|cotton candy pink|candy floss pink|candyfloss
 Rouge
 Merlot|merlot red
-Sangria
 Marsala
-Cabernet
 Pomegranate|pomegranate red
 Beet|beetroot|beet red|beetroot red|beetroot purple
 Currant|redcurrant|red currant
@@ -391,8 +389,7 @@ Venetian red
 Cadmium red|cad red
 Cadmium orange|cad orange
 Imperial red
-Madder lake|rose lake
-Magenta rose|viva magenta
+Viva magenta
 Razzmatazz
 Tickle me pink
 Razzle dazzle rose
@@ -400,7 +397,7 @@ Jazzberry jam
 Radical red
 Mauvelous
 Piggy pink|pig pink
-Salmon rose|light salmon|lightsalmon
+Light salmon|lightsalmon
 Dark salmon|darksalmon
 Light coral|lightcoral
 Misty rose|mistyrose
@@ -419,7 +416,6 @@ Shell pink|seashell pink
 Ballet pink|ballet slipper|ballet slipper pink
 Powder pink
 Barbie pink
-Schiaparelli pink
 Thulian pink
 French rose
 Tea rose
@@ -429,13 +425,7 @@ Punch|fruit punch
 Persimmon
 Paprika
 Cayenne
-Chestnut red|maroon brown
-Garnet rose|rhodolite
-Carnation red
-Crimson lake
-Ruby wine|ruby port|port|port wine
-Mahogany red|redwood
-Lust red|lust
+Redwood
 # ---- oranges and yellows
 Burnt orange|burntorange
 Carrot orange|carrot
@@ -472,7 +462,7 @@ Laser lemon
 Unmellow yellow
 Lemon chiffon|lemonchiffon
 Cornsilk|corn silk
-Cream yellow colour|custard|custard yellow
+Custard|custard yellow
 Egg yolk|yolk
 Blonde|blond
 Strawberry blonde|strawberry blond
@@ -519,13 +509,9 @@ Kiwi|kiwi green
 Asparagus|asparagus green
 Artichoke|artichoke green
 Celery|celery green
-Cucumber green|cucumber
-Lettuce green|lettuce
 Wasabi|wasabi green
 Matcha|matcha green
-Pickle green|pickle
-Emerald isle green|paris green
-Hookers green
+Paris green
 Sap green
 Phthalo green|pthalo green|thalo green
 Chrome green
@@ -552,25 +538,20 @@ Ivy green|ivy
 Cactus green|cactus
 Evergreen
 Spruce|spruce green
-Emerald city green|oz green
 Frog green|frog
 Lizard green
 Parrot green
 Peacock green
 Dartmouth green
 Harlequin|harlequin green
-Absinthe green
 Bud green
 Tea green
-Mint julep
 Eau de nil|nile green
 Duck egg|duck egg blue|duck egg green
 Petrol|petrol blue|petrol green
 Greenery
-Neon lime green|slime green|slime
-Zucchini green|courgette green
+Slime green|slime
 # ---- blues
-Cornflower crayon blue|light cornflower blue
 Cadet blue|cadetblue
 Dodger blue|dodgerblue
 Carolina blue|tar heel blue|unc blue
@@ -580,7 +561,7 @@ Yale blue
 Duke blue
 French blue
 Federal blue
-True navy|ink blue|inky blue
+Ink blue|inky blue
 Peacock blue|peacock
 Ocean blue|ocean|sea blue|ocean colour
 Lapis lazuli|lapis|lapis blue
@@ -606,7 +587,6 @@ Persian indigo
 Zaffre
 Smalt
 Cobalt teal|cobalt turquoise
-Azure mist
 Baby blue eyes
 Bondi blue
 Capri blue|capri
@@ -615,17 +595,15 @@ Mediterranean blue
 Aegean blue|aegean
 Classic blue
 Serenity
-Liberty blue|liberty
+Liberty blue
 Space cadet
 Sonic blue
-Facebook blue
-Twitter blue
-Azure sky|celeste|celeste blue|bianchi green
-Stone blue|stonewash|stonewashed blue
+Celeste|celeste blue|bianchi green
+Stonewash|stonewashed blue|stonewashed denim
 Uranian blue
 Picton blue
 Blue sapphire
-Teal blue green|dark teal|deep teal
+Dark teal|deep teal
 Light teal
 # ---- purples
 Grape|grape purple
@@ -676,8 +654,6 @@ Mocha|mocha brown|mocha mousse
 Espresso|espresso brown
 Latte|latte brown
 Cappuccino
-Cognac
-Whiskey|whisky
 Nutmeg
 Gingerbread
 Peanut|peanut butter|peanut brown
@@ -685,7 +661,7 @@ Pecan
 Maple|maple brown
 Oak|oak brown
 Teak
-Walnut wood brown|wenge
+Wenge
 Cedar|cedar brown
 Sandalwood
 Driftwood
@@ -696,7 +672,6 @@ Burlywood|burly wood
 Peru
 Buff
 Bistre|bister
-Van dyke brown|vandyke brown
 Coyote brown|coyote
 Beaver
 Sable
@@ -704,7 +679,6 @@ Tumbleweed
 Fuzzy wuzzy|fuzzy wuzzy brown
 Antique brass
 Bole
-Burnt orange brown|cocoa bean
 Brunette
 Sorrel
 Bay
@@ -712,16 +686,13 @@ Palomino
 Buckskin
 Dun
 Mud|mud brown|muddy brown
-Dirt|dirt brown|earth|earth brown|earthy brown
+Earth brown|earth|earthy brown|dirt brown|dirt
 Clay|clay brown|clay red
 Sandstone
-Desert tan|desert
 Toast|toasted
 Biscuit|biscotti
 Oatmeal
 Mushroom
-Truffle
-Tobacco brown
 Leather|leather brown
 Chocolate milk|milk chocolate
 Dark chocolate
@@ -733,7 +704,6 @@ Bone|bone white
 Linen
 Parchment|papyrus
 Manila|manilla
-Cardboard|cardboard brown
 # ---- whites
 Snow|snow colour|snowy white
 Alabaster
@@ -745,7 +715,6 @@ Ghost white|ghostwhite
 Floral white|floralwhite
 White smoke|whitesmoke
 Old lace|oldlace
-Navajo cream|cream white colour
 Magnolia
 Lily white|lily
 Cotton|cotton white
@@ -753,13 +722,8 @@ Paper white
 Frost|frosted white|frost white
 Bright white|optic white|brilliant white
 Warm white|soft white
-Coconut|coconut white
-Rice|rice white
-Marshmallow
-Cloud white|cloud|cloud dancer
+Cloud dancer|cloud white|cloud
 Dove white|dove
-Swan white
-Lace
 Opal|opalescent
 Moonstone
 # ---- greys and blacks
@@ -784,17 +748,15 @@ Iron gray|iron grey|iron
 Lead|lead gray|lead grey
 Nickel
 Chrome|chrome silver
-Titanium gray|titanium grey
 Aluminum|aluminium
 Cement|cement gray|concrete|concrete gray|concrete grey
 Stormy gray|storm gray|storm grey|storm cloud|stormcloud
 Mouse gray|mouse grey|mousy
 Elephant gray|elephant grey
-Shark gray|shark grey
 Silver sand
 Fog|fog gray|mist|misty gray
 Oyster|oyster gray|oyster white
-Greige stone|pebble|pebble gray
+Pebble|pebble gray|pebble grey
 Obsidian
 Raven|raven black
 Ink|ink black|inky
@@ -811,38 +773,32 @@ Off black|soft black
 Matte black|matt black
 Black cherry
 # ---- metallics and specials
-Metallic|metallic colour
-Rose pink gold|pink gold
 White gold
-Bronze gold|antique bronze
-Gold leaf|gilt
-Pyrite|fools gold
-Steel silver|stainless steel
-Mercury|quicksilver
-Iridescent
-Holographic
-Translucent pearl|mother of pearl|nacre
+Antique bronze
+Stainless steel
+Mother of pearl|nacre
 # ---- named by a place, a team or a thing
-Pompadour
-Robin red|robin redbreast
 Post office red|pillar box red|postbox red|royal mail red
 Signal red|traffic red|stop sign red
 Coca cola red|coke red
 Harvard crimson
-Texas orange|burnt orange texas
 Princeton orange
-Syracuse orange
 Dutch orange|oranje
 International orange|golden gate orange
 John deere green
 Kermit green|kermit
-Hulk green
-Shrek green
 Minion yellow
-Lego yellow
-Post it yellow|canary post it
-Highlighter|highlighter colour
 Traffic yellow|caution yellow|warning yellow
-Taxi cab yellow|cab yellow
 Tennis ball yellow|tennis ball green|optic yellow
-Stoplight green|traffic green|go green
+
+[drop]
+# Not colour names: a heraldic beast, a word for "one colour", and a family of pigments (its members are answers).
+Lion
+Monochrome
+Cadmium pigments
+# "Bright red" is not what coquelicot (poppy red) means to anyone typing it.
+coquelicot|bright red
+
+[show]
+# The data files this green under the painter it was named for; everyone else calls it viridian.
+Paolo Veronese green|Viridian

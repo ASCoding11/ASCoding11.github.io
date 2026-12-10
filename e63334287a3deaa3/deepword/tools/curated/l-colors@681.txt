@@ -1,22 +1,279 @@
 prompt: 681 | Name a colour with a food, flower or gem in its name
-# List "colors", filter lemon|lime|peach|cherry|rose|olive|mint|plum|salmon|coral|gold|silver|ruby|emerald|sapphire|chocolate|coffee|cream|lavender|lilac|violet|orange|apricot|mustard|wine|berry|jade|amber|pearl|ivory|copper|bronze|honey|caramel|cinnamon|melon|mango|banana|apple|pea|sky|sea|forest|sand|snow|rust|brick|smoke|charcoal|slate|steel. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "colors". The filter is a list of words looked for anywhere in the name. It also holds words that are none
+# of the three (sky, sea, forest, sand, snow, rust, brick, smoke, charcoal, slate, steel, copper, bronze), so the
+# colours those let through are dropped below, and the foods, flowers and gems it has no word for are let in
+# by [add]. Gold and silver stay: jewellery metals are close enough to "gem" that turning them away would feel
+# unfair.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the fruit bowl, then the flower bed, then the jewellery box.
+orange
+peach
+lime
+--- 3
+lavender
+violet
+rose
+emerald
+ruby
+lemon
+salmon
+--- 10
+cherry
+olive
+mint
+plum
+sapphire
+turquoise
+chocolate
+cream
+lilac
+coral
+jade
+tangerine
+raspberry
+gold
+silver
+amber
+pearl
+mustard
+apricot
+caramel
+--- 30
+ivory
+eggplant
+wine
+coffee
+fuchsia
+periwinkle
+aquamarine
+cinnamon
+strawberry
+watermelon
+pumpkin
+vanilla
+grape
+butter
+banana
+honey
+mango
+champagne
+cranberry
+chestnut
+orchid
+marigold
+blueberry
+mocha
+avocado
+tomato
+sage
+hazel
+onyx
+sunflower
+bubblegum pink
+cotton candy
+burnt orange
+light orange
+dark orange
+neon orange
+pea green
+apple green
+blackberry
+olive drab
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Two purple-and-red gemstones, a green nut, the yellow spice, a meadow flower, a berry tree, a climbing
+# flower and a yellow gem.
+amethyst
+garnet
+pistachio
+saffron
+cornflower blue
+mulberry
+wisteria
+topaz
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Foods, flowers and gems the filter has no word for.
+tangerine
+eggplant
+periwinkle
+champagne
+turquoise
+fuchsia
+aquamarine
+pumpkin
+saffron
+vanilla
+pistachio
+amethyst
+garnet
+cornflower blue
+jasmine
+orchid
+thistle
+heliotrope
+chestnut
+wheat
+maize
+citron
+citrine
+carnelian
+jonquil
+amaranth
+onyx
+jet
+butter
+tomato
+grape
+fig
+pomegranate
+beet
+currant
+guava
+grapefruit
+persimmon
+paprika
+cayenne
+nectarine
+clementine
+papaya
+carrot orange
+macaroni and cheese
+ginger
+butterscotch
+toffee
+sunflower
+daffodil
+buttercup
+dandelion
+topaz
+custard
+egg yolk
+corn yellow
+mimosa
+curry
+turmeric
+almond
+blanched almond
+bisque
+avocado
+kiwi
+asparagus
+artichoke
+celery
+wasabi
+matcha
+basil
+malachite
+lapis lazuli
+blue bell
+baby blue eyes
+wisteria
+iris
+heather
+blackcurrant
+pansy
+petunia
+hyacinth
+crocus
+lupine
+radiant orchid
+medium orchid
+dark orchid
+hazel
+walnut
+cocoa
+mocha
+espresso
+latte
+cappuccino
+nutmeg
+gingerbread
+pecan
+biscuit
+oatmeal
+mushroom
+toast
+magnolia
+lily white
+opal
+moonstone
+obsidian
+licorice
+peony
+hibiscus
+azalea
+begonia
+camellia
+carnation pink
+cotton candy
+bubblegum pink
+poppy
+tiger lily
+lobster red
+chili red
+sage
+tea green
+milk
+grape jelly
+cerise
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# Let through by a word that is not a food, a flower or a gem (sky, sea, forest, sand, snow, rust, brick, smoke,
+# charcoal, slate, steel, copper, bronze), or by a word hiding inside another (pea in peacock, lime in slime,
+# cream in screamin), or only by a data spelling that is a different colour.
+teal
+cardinal
+platinum
+dark purple
+sky blue
+forest green
+sea green
+slate
+sand
+steel blue
+brick
+rust
+copper
+bronze
+charcoal
+seashell
+zinc white
+slate gray
+seal brown
+seafoam
+tropical rain forest
+dark sea green
+medium sea green
+light sea green
+peacock green
+peacock blue
+ocean blue
+slate blue
+dark slate blue
+medium slate blue
+light steel blue
+light sky blue
+deep sky blue
+sandalwood
+sandy brown
+sandstone
+snow
+white smoke
+smoke
+steel gray
+light slate gray
+dark slate gray
+chrome
+silver sand
+antique bronze
+stainless steel
+firebrick
+screamin green
+slime green
+shell pink

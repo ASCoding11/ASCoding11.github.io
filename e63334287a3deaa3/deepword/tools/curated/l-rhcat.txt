@@ -1,0 +1,147 @@
+list: rhcat
+# Curated answers for the list "rhcat" (bank file l-rhcat.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   192 | Name a word that rhymes with CAT
+# Then: node tools/curate.js check rhcat
+
+[said]
+# What people actually say, most said first: the three-letter words everyone learned to read with, then the
+# other short ones, then the everyday longer words.
+hat
+bat
+rat
+--- 3
+mat
+sat
+fat
+pat
+that
+flat
+chat
+--- 10
+brat
+splat
+gnat
+spat
+at
+vat
+scat
+combat
+format
+slat
+tat
+stat
+drat
+frat
+doormat
+bobcat
+wildcat
+tomcat
+nonfat
+chitchat
+--- 30
+# Past here an answer scores 70: words most people know, but few say first.
+bathmat
+matt
+prat
+begat
+bureaucrat
+matte
+autocrat
+expat
+hard hat
+top hat
+reformat
+lat
+plat
+phat
+blat
+sprat
+polecat
+mudflat
+babysat
+fruit bat
+alley cat
+fat cat
+house cat
+dingbat
+
+[lure]
+# The long ones people reach for to look clever.
+acrobat
+habitat
+copycat
+thermostat
+democrat
+aristocrat
+diplomat
+wombat
+
+[gem]
+# Real, findable, and fun to land on.
+ziggurat
+meerkat
+hazmat
+cravat
+muskrat
+laundromat
+placemat
+kleptocrat
+
+[deep]
+
+[add]
+# ---- one-syllable rhymes the list missed
+skat
+# ---- animals
+meerkat|meer kat|meercat
+house cat|housecat
+alley cat|alleycat
+fat cat|fatcat
+fruit bat|fruitbat
+vampire bat
+numbat
+pack rat|packrat
+water rat
+# ---- hats, mats and bats
+hard hat|hardhat
+top hat|tophat
+sun hat|sunhat
+straw hat
+cowboy hat
+placemat|place mat|table mat
+welcome mat
+automat
+baseball bat
+cricket bat
+at bat|at-bat
+# ---- people and rule: the -crat words
+kleptocrat
+eurocrat
+physiocrat
+expat
+standpat
+# ---- gadgets: the -stat words
+rheostat
+humidistat
+hydrostat
+bacteriostat
+appestat
+# ---- the rest
+hazmat
+butterfat
+babysat|baby sat
+housesat|house sat
+outsat
+cowpat|cow pat
+pitapat|pit a pat
+ratatat|rat a tat|rat a tat tat|ratatattat
+concordat
+magnificat
+whereat
+thereat
+hereat
+
+[drop]
+
+[show]

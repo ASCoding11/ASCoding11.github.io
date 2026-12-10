@@ -98,7 +98,7 @@ card
 pet
 egg
 orb
-wood
+materials
 power-up
 multiplier
 emote
@@ -129,10 +129,6 @@ energy tank
 heart piece
 
 [deep]
-# Hand-written with a middling weight, but really only said by players of that one game.
-wumpa fruit
-wonder flower
-warp pipe
 
 [add]
 # ---- more spellings for answers the list already has
@@ -161,8 +157,8 @@ v-bucks|v bucks|v buck|vbuck|fortnite money|vbux
 robux|bobux|robuck|robucks
 xp|xp points|exp points|experience orbs|xp orbs|experience orb|xp orb|level up|levels|xp boost|double xp
 armor|body armor|armor plates|armor plate|vest|armor vest|kevlar|chestplate|chest plate|suit of armor|armor set|body armour
-nitro|nitrous|nos|speed booster|boost pad|boost pads|rocket boost|booster|turbo boost
-bullet bill|bullet bills|the bullet|bullet
+nitro|nitrous|nos|speed booster|boost pad|boost pads|rocket boost|booster|boosters|turbo boost
+bullet bill|bullet bills
 lightning|thunderbolt|lightning strike|shock|lightning power up
 super leaf|leaf|raccoon leaf|racoon leaf|raccoon tail
 cape feather|cape|super cape|feathers|mario cape
@@ -184,7 +180,7 @@ golden apple|gold apple|enchanted golden apple|notch apple|god apple|gapple|gold
 mana|magic|magic points|mp|mana potions|magic potion blue|blue potion|mana crystal|magic meter
 jetpack|jet pack|jetpacks|rocket pack
 grappling hook|grapple hook|grappler|grapple gun|hookshot|hook shot|grappling gun|claw shot|clawshot
-invisibility cloak|invisibility potion|invisible|cloak|invisibility cape|stealth|cloaking device|active camo|camo
+invisibility cloak|invisibility potion|invisible|cloak|invisibility cape|stealth|cloaking device|active camo|cloak of invisibility
 double jump|double jumping|air jump|triple jump
 magnet|magnets|magnet power up|coin magnets
 checkpoint|checkpoints|check point|save points|checkpoint flag|save
@@ -193,12 +189,12 @@ battle pass|battlepass|season pass|battle pass tiers
 smash ball|smashball|smash balls|final smash
 wumpa fruit|wumpa|wumpa fruits|crash fruit
 power moon|moons|power moons
-life|a life|extra live|another life|free life|bonus life|more lives|new life
-power star|power stars|grand star|green star|gold star|golden star
+life|a life|extra live|another life|free life|free lives|bonus life|more lives|new life|infinite lives|unlimited lives
+power star|power stars|grand star|green star|green stars|gold star|golden star
 wonder flower|wonder flowers|wonder seed|wonder seeds
 warp pipe|warp pipes|green pipe|pipes
 golden mushroom|gold mushroom|golden shroom
-super bell|cat suit|cat mario|bell|cat power up|lucky bell
+super bell|cat suit|cat mario|cat power up|lucky bell
 mini mushroom|small mushroom|tiny mushroom|mini shroom
 propeller mushroom|propeller suit|propeller hat|propeller
 pow block|pow|pow blocks|p switch|p block
@@ -266,33 +262,32 @@ crate|wooden crate|wooden crates|box|boxes|wooden box|tnt crate|nitro crate
 barrel|dk barrel|wooden barrel|barrel cannon
 backpack|back pack|backpacks|bag|bigger bag|inventory upgrade|satchel|pouch|back bling
 upgrade|power ups upgrade|weapon upgrade|weapon upgrades|upgrade point|upgrade points|upgrade token
-power-up|powerup|power up|power ups|powerups|buff|buffs|boosts
+power-up|powerup|power up|power ups|powerups|buff|buffs
 cheat code|cheat codes|cheats|cheat
 bonus level|bonus round|bonus stages|bonus levels|secret level|bonus room
 warp zone|portals|warp|warp zones|warp portal
-teleporter|teleport|teleporters|teleportation|launch pad|launchpad|rift|rift to go
+teleporter|teleport|teleporters|teleportation
 # ---- the plain words every game shares
 Sword|swords|a sword|blade|katana|longsword|broadsword|iron sword|wooden sword|diamond sword|gold sword|golden sword|netherite sword
 Weapon|weapons|a weapon|new weapon|new weapons|melee weapon
 Gun|guns|a gun|pistol|handgun|rifle|firearm|blaster|revolver
-Ammo|ammunition|bullets|ammo box|ammo crate|ammo pack|rounds|ammo clip|magazine|max ammo|shells ammo
+Ammo|ammunition|bullets|ammo box|ammo crate|ammo pack|rounds|ammo clip|magazine|max ammo
 Bomb|bombs|a bomb|cherry bomb|bomb bag|time bomb|remote bomb
 Grenade|grenades|hand grenade|frag grenade|frag|stun grenade|flashbang|smoke grenade|sticky grenade|impulse grenade|shockwave grenade|shockwave|boogie bomb|stink bomb|clinger
 Dynamite|tnt|stick of dynamite|c4|explosives|explosive
 Gold|gold bars|gold bar|gold ingot|gold ingots|gold nugget|gold nuggets|golden nugget|nugget|gold ore|bars of gold
-Money|cash|dollars|bucks|in game money|in game currency|currency|coins and cash|money bag|money bags|bag of money|dollar bills|credits|gil|munny|zenny|bells|simoleons|septims|bottle caps|caps|mora|glimmer|hacksilver|gp|gold pieces|zeni
+Money|cash|dollars|bucks|in game money|in game currency|currency|coins and cash|money bag|money bags|bag of money|dollar bills|credits|gil|munny|zenny|simoleons|septims|bottle caps|caps|mora|glimmer|hacksilver|gp|gold pieces|zeni|premium currency
 Emerald|emeralds|green gem|green gems
 Ruby|rubies|red gem|red gems
 Sapphire|sapphires|blue gem|blue gems
 Amethyst|amethysts|purple gem|purple gems|amethyst shard
 Crystal|crystals|power crystal|power crystals|crystal shard|crystal shards|magic crystal|energy crystal|life crystal
 Pearl|pearls|big pearl|black pearl
-Orb|orbs|magic orb|energy orb|power orb|red orbs|green orbs|blue orbs|spirit orb|spirit orbs|mana orbs|ultimate orb|soul orb|experience orbs blue
+Orb|orbs|magic orb|energy orb|power orb|red orbs|green orbs|blue orbs|spirit orb|spirit orbs|mana orbs|soul orb
 Shard|shards|fragment|fragments|star fragment|star fragments|shard of glass|prismatic shard
 Crown|crowns|golden crown|kings crown|victory crown|tiara
 Medal|medals|gold medal|silver medal|bronze medal|medallion|medallions
 Badge|badges|gym badge|gym badges|merit badge|roblox badge
-Trophy case
 Bow|bow and arrow|bow and arrows|longbow|bows|crossbow|fairy bow|heros bow
 Arrows|arrow|quiver|fire arrows|fire arrow|ice arrows|ice arrow|bomb arrows|bomb arrow|light arrows|light arrow|silver arrows|quiver of arrows
 Axe|axes|battle axe|battleaxe|hatchet|war axe|iron axe|diamond axe
@@ -320,10 +315,10 @@ Drone|uav|recon drone
 Nuke|nuclear bomb|tactical nuke|atomic bomb|smart bomb|screen clear
 Killstreak|killstreaks|scorestreak|kill streak|airstrike|air strike|orbital strike
 Dog Tags|dog tag|dogtags
-Flag|flags|enemy flag|capture the flag|special flag|the flag
+Flag|flags|enemy flag|special flag|the flag
 Intel|intelligence|briefcase|intel briefcase|documents|secret documents|secret files|data|data pad|datapad
 Blueprint|blueprints|schematic|schematics|recipe|recipes|crafting recipe|diy recipe|diy recipes|pattern|plans
-Scrap|scrap metal|junk|salvage|parts|spare parts|machine parts|components|gears|gear parts|bolts|bolt|nuts and bolts|screws|screw
+Scrap|scrap metal|junk|salvage|parts|spare parts|machine parts|components|bolts|bolt|nuts and bolts|screws|screw
 Battery|batteries|power cell|power cells|energy cell|energy cells|fusion core|fuel cell|fuel cells|power core
 Fuel|gas|gas can|gasoline|petrol|jerry can|fuel can|gas canister|fuel tank
 Wrench|spanner|toolbox|tool box|tools|tool|repair kit|screwdriver
@@ -343,28 +338,28 @@ Cookie|cookies|candy|candies|sweets|lollipop|chocolate|chocolate bar|donut|dough
 Carrot|carrots|golden carrot|potato|baked potato|vegetables|vegetable|melon|watermelon|pumpkin|corn|wheat|crops
 Fruit|fruits|bonus fruit|strawberry|strawberries|orange|peach|grapes|pear|pineapple|coconut|mango|lemon|devil fruit|blox fruit
 Flower|flowers|a flower|rose|sunflower|tulip|flower petals|petal|petals|blossom
-Herb|herbs|green herb|red herb|medicinal herb|healing herb|plant|plants|leaves|root|roots
+Herb|herbs|green herb|red herb|medicinal herb|healing herb|plant|plants|root|roots
 Seeds|seed|seed packet|seed packets|magic beans|magic bean|beans|sapling|saplings
 Wood|logs|log|planks|plank|timber|lumber|wooden planks|oak log|oak wood
 Stone|stones|rock|rocks|cobblestone|pebble|pebbles|boulder|brick|bricks|flint
 Iron|iron ore|iron ingot|iron ingots|iron nugget|iron nuggets|iron bar|iron bars|steel|copper|copper ore|copper ingot|tin|silver|silver ore|silver bar|metal|metals|ore|ores|ingot|ingots|mithril|titanium|platinum|cobalt|iridium
 Coal|charcoal|lump of coal
 Materials|mats|building materials|crafting materials|resources|resource|raw materials|supplies|loot items|craftables|crafting items|ingredients|ingredient|reagents
-Leather|hide|hides|animal hide|pelt|pelts|fur|animal skin|skins of animals|wool|cloth|fabric|silk|thread|string|spider silk|linen
+Leather|hide|hides|animal hide|pelt|pelts|fur|animal skin|wool|cloth|fabric|silk|thread|string|spider silk|linen
 Bone|bones|skull|skulls|monster bones|bone meal|bonemeal|fang|fangs|claw|claws|horn|horns|scale|scales|dragon scale|dragon scales|tooth|teeth|monster parts|tail
-Feather Item|bird feather|chicken feather|phoenix plume|eagle feather|red feather|gold feather|golden feather
 Gunpowder|gun powder|sulfur|powder|blast powder
 Slime|slimeball|slime ball|goo|gel|jelly|slime balls|ectoplasm
 Dust|stardust|star dust|magic dust|pixie dust|fairy dust|glowstone dust|arcane dust|ash|ashes
 Essence|essences|soul essence|spirit essence|ether essence|magic essence|life essence
-Soul|souls|lost soul|lost souls|soul gem|soul gems|dragon soul|dragon souls|spirits|spirit|wisp|wisps
+Soul|souls|lost soul|lost souls|soul gem|soul gems|dragon soul|dragon souls|spirits|spirit
 Rune|runes|rune stone|runestone|runestones|great rune|glyph|glyphs|sigil|sigils
 Scroll|scrolls|magic scroll|spell scroll|ancient scroll|sunken scroll|parchment
 Spellbook|spell book|spell|spells|magic spell|tome|tomes|grimoire|book of spells|enchanted book|magic book|skill book
 Book|books|journal|journals|diary|diary page|diary pages|note|notes|pages|page|letter|letters|log entry|audio log|audio logs|audio diary|holotape|holotapes|lore book|codex|cassette|cassette tape|tape|tapes|secret tape|vhs tape
 Artifact|artifacts|relic|relics|ancient artifact|ancient relic|treasure|treasures|idol|golden idol|idols|antique|antiques|statue|statues|figurine|figurines|bobblehead|bobbleheads|amiibo
-Collectible|collectibles|collectable|collectables|hidden collectible|secret|secrets|hidden package|hidden packages|hidden item|secret item|pickups|pickup|items|item|trinket|trinkets|charm|charms|knick knack
-Puzzle Piece|puzzle pieces|jigsaw piece|jigsaw pieces|piece of the puzzle|kong letters|skate letters|letter tiles|letters of a word
+Collectible|collectibles|collectable|collectables|hidden collectible|hidden package|hidden packages|hidden item|secret item|pickups|pickup|trinket|trinkets|charm|charms|knick knack
+Puzzle Piece|puzzle pieces|jigsaw piece|jigsaw pieces|piece of the puzzle
+KONG Letters|kong letter|skate letters
 Fossil|fossils|helix fossil|dome fossil|dinosaur bone|dinosaur bones|old amber|amber
 Bug|bugs|insect|insects|butterfly|butterflies|beetle|firefly|fireflies|bug net|net|butterfly net
 Seashell|sea shell|seashells|sea shells|conch|conch shell|clam|sea snail|sea snails
@@ -374,25 +369,21 @@ Photo|photos|photograph|picture|pictures|snapshot|camera|polaroid
 Pet|pets|companion|companions|pet companion|sidekick|familiar|neon pet|legendary pet|huge pet|brainrot|brainrots|mount|mounts|horse|steed
 Character|characters|new character|new characters|unlockable character|hero|heroes|brawler|brawlers|champion|champions|fighter|fighters|party member|agents|operator|legend|legends
 Vehicle|vehicles|car|cars|new car|kart|karts|kart parts|bike|bicycle|motorcycle|boat|ship|spaceship|plane|helicopter|tank
-Hat|hats|cap|top hat|party hat|headgear|bunny hood|mask|masks|face mask|gas mask|helmet skin|hood
-Cape Item|cloak of invisibility
-Boots|boot|shoes|iron boots|hover boots|pegasus boots|hermes boots|rocket boots|winged boots|high jump boots|hi jump boots|jump boots|spring shoes|kuribos shoe|running boots|rain boots|flippers|zora flippers
+Hat|hats|top hat|party hat|headgear|bunny hood|mask|masks|face mask|gas mask|hood
+Boots|boot|shoes|iron boots|hover boots|pegasus boots|hermes boots|rocket boots|winged boots|high jump boots|hi jump boots|jump boots|spring shoes|running boots|rain boots|flippers|zora flippers
 Gloves|glove|gauntlet|gauntlets|power glove|power gloves|power bracelet|infinity gauntlet|boxing glove|boxing gloves|mittens
 Belt|sash|utility belt|champion belt|championship belt|title belt
 Necklace|amulet|amulets|pendant|pendants|locket|talisman|talismans|choker|chain necklace
 Bracelet|bracelets|bangle|wristband|armband|watch|wristwatch
 Earring|earrings|jewelry|jewellery|brooch
 Clothes|clothing|shirt|shirts|pants|tunic|robe|robes|dress|jacket|suit|suits|gear|equipment|loot gear|epic gear|legendary gear|new gear|armor pieces|leggings|greaves
-Furniture|decorations|decoration|decor|house items|chair|table|bed|rug|painting|paintings|poster|posters|wallpaper|house|home|base
+Furniture|decorations|decoration|decor|house items|chair|table|rug|painting|paintings|poster|posters|wallpaper
 Music Disc|music disk|music discs|record|records|vinyl|vinyl record|song|songs|soundtrack|music track|music tracks|kk song|kk slider song|music sheet|sheet music|musical note|musical notes|music notes|music note
 Candle|candles
 Mirror|magic mirror|hand mirror
-Bell Item|cowbell|sleigh bell
-Feather Duster
 Skill Point|skill points|ability point|ability points|talent point|talent points|stat point|stat points|perk point|perk points|attribute point|sp|ability|abilities|new ability|new abilities|skill|skills|new skill|new move|new moves|move|moves|perk|perks|talent|talents|technique|techniques|power|powers|new power|superpower|super power|special ability|special move|ultimate|ult
 Achievement|achievements|gamerscore|platinum trophy|accomplishment|challenge reward|reward|rewards|prize|prizes|daily reward|login bonus|bonus|bonuses|gift|gifts|present|presents
-Stars Rating|three stars|3 stars|level stars
-Points|point|score|high score|bonus points|score points|extra points|kudos|fame|reputation|rep|renown|honor|prestige
+Points|point|score|high score|bonus points|score points|extra points|kudos
 Energy|stamina|stamina potion|energy potion|energy boost|energy bar|stamina vessel|endurance|fatigue potion|adrenaline|adrenaline shot|adrenaline syringe|syringe|stim|stim shot|stimpak|stimpack
 Antidote|cure|antivenom|poison cure|remedy|panacea|full heal|full restore|paralyze heal|burn heal|awakening|antidotes|medicine|pills|painkillers|pain pills|first aid spray|bacta
 Poison|poison potion|venom|poison vial|toxic potion|poison mushroom|purple mushroom|rotten mushroom
@@ -402,26 +393,25 @@ Fire Resistance Potion|fire resistance|fire potion|lava potion|heat resistance
 Water Breathing Potion|water breathing|oxygen|air|air bubble|air bubbles|oxygen tank|scuba gear|scuba tank|diving helmet|diving suit|breathing mask|rebreather|snorkel|zora tunic|zora armor
 Night Vision Potion|potion of night vision
 Jump Boost|jump potion|high jump|super jump|jump boost potion|leaping potion|spring boots|moon jump|bounce|jump pad|bounce pad|trampoline
-Invincibility Power|invincible|invincibility potion|god mode|invulnerability|invulnerable|immunity|immune|temporary invincibility|invincibility candy|invincible candy|star candy
-Shrink Potion|shrinking potion|shrink|shrink ray|mini|tiny
-Growth Potion|grow|growth|giant potion|size up|bigger|embiggen
+Invincibility Candy|invincible candy|star candy|kirby candy
+God Mode|invulnerability|invulnerable|immunity|temporary invincibility|invincible|invincibility potion
+Shrink Potion|shrinking potion|shrink ray|shrink
+Growth Potion|giant potion|grow|size up
 Slow Motion|slow mo|bullet time|slow time|time slow|time stop|stop time|freeze time|time freeze power|time warp
 Freeze Ray|freeze|ice power|ice beam|freeze gun|snowball|snowballs|ice ball|iceball|freezie
 Fireball|fire ball|fireballs|fire power|flame|fire|fire beam
 Magic Lamp|genie lamp|genie
-Flashbang Item
 Smoke Bomb|smoke bombs|smoke screen|smokescreen|smoke ball|decoy|decoys|decoy grenade
 Shield Cell|shield cells|shield battery|shield batteries|shield recharge|overshield|over shield|evo shield|shield boost|armor shard|armor shards|plates|shield keg|phoenix kit
-Extra Heart Slot|more hearts|health upgrade|health upgrades|max health|health increase|hp up|life upgrade|heart upgrade|life up|vitality|soul heart|golden heart|absorption hearts|bonus hearts|heart canister|megahealth|mega health|soul sphere|supercharge
+Health Upgrade|health upgrades|max health|more hearts|health increase|hp up|life upgrade|heart upgrade|life up|soul heart|soul hearts|golden heart|absorption hearts|megahealth|mega health|soul sphere|supercharge|heart canister
 Regeneration|regen|health regen|regeneration potion|healing|heal over time|lifesteal|life steal|vampirism
 Fishing Rod|fishing pole|rod and reel|old rod|good rod|super rod|fishing net|bait|lure|lures|worms|worm|fishing line|fishing bait
 Shovel|spade|shovels|trowel
-Hoe|watering can|scythe|sickle|farming tools|rake|pitchfork
+Watering Can|hoe|scythe|sickle|farming tools|rake|pitchfork
 Bucket|water bucket|lava bucket|pail|buckets
 Saddle|saddles|horse armor|reins
 Name Tag|nametag|name tags
-Bed Item|sleeping bag|tent|tents|campfire|bonfire|camp
-TNT Block|tnt minecart
+Tent|tents|sleeping bag|campfire|cozy campfire|camp|bed
 Redstone|redstone dust|lapis|lapis lazuli|quartz|nether quartz|glowstone
 Netherite|netherite ingot|netherite scrap|ancient debris|netherite armor
 Obsidian|crying obsidian
@@ -439,13 +429,12 @@ Enchantment|enchantments|enchant|mending|sharpness|fortune|silk touch|looting|un
 Red Coin|red coins|8 red coins
 Blue Coin|blue coins
 Purple Coin|purple coins|regional coin|regional coins|flower coin|flower coins|10 flower coin
-Green Stars|green star coin|star bit|star bits|comet medal|comet medals|stamp mario
-Goomba's Shoe|goombas shoe|kuribo shoe|goomba shoe|the shoe|shoe|boot goomba|stiletto
+Star Bit|star bits|comet medal|comet medals
+Goomba's Shoe|goombas shoe|kuribos shoe|kuribo shoe|goomba shoe|boot goomba|stiletto
 Cappy|cap throw|marios cap|marios hat
 FLUDD|f l u d d|water pack|water jetpack|fludd nozzle|hover nozzle|rocket nozzle|turbo nozzle
 Superball Flower|superball|super ball
-Carrot Power Up|bunny ears|bunny mario|rabbit ears
-Super Hammer Suit|hammer bro suit|hammer mario
+Bunny Ears|bunny mario|rabbit ears|carrot power up
 Blooper|squid|ink|blooper ink
 Bob-omb|bobomb|bob omb|bob ombs|bobombs|walking bomb
 Piranha Plant|piranha plant item|potted piranha plant|pirahna plant
@@ -462,14 +451,16 @@ Flagpole|flag pole|goal pole|goal flag
 Poltergust|poltergust 3000|poltergust 5000|vacuum|ghost vacuum
 Dice Block|dice|custom dice block|double dice|golden pipe|mini star|mini stars|party star
 # ---- Zelda
-Master Sword|the master sword|mastersword|legendary sword|sword of evils bane|excalibur|buster sword|keyblade|legendary weapon
+Master Sword|the master sword|mastersword|sword of evils bane
+Keyblade|keyblades|kingdom key
+Legendary Sword|excalibur|buster sword|legendary weapon
 Hylian Shield|hylians shield|mirror shield|deku shield|wooden shield
 Bombchu|bombchus
 Slingshot|sling shot|fairy slingshot|catapult
 Lens of Truth|lens
 Deku Nut|deku nuts|deku stick|deku sticks|deku seeds
 Korok Seed|korok seeds|korok|koroks|hestus gift
-Spirit Orb Shrine|light of blessing|lights of blessing|shrine orb|shrine orbs
+Light of Blessing|lights of blessing|shrine orb|shrine orbs
 Sheikah Slate|purah pad|sheikah sensor
 Zonai Device|zonai devices|zonaite|zonai charge
 Gold Skulltula Token|skulltula token|gold skulltula|skulltula tokens|skulltula
@@ -482,38 +473,39 @@ Champion's Tunic|champions tunic|green tunic|goron tunic|hylian tunic
 Tears of Light|dragon tear|dragon tears|tear|tears|bubbul gem|bubbul gems|sage will|sages will|light dragon tears
 # ---- Pokemon
 Technical Machine|tm|tms|hm|hms|technical machines|hidden machine
-Pokedex|pokedex entry|pokedex entries|pokemon|a pokemon|pokemons|shiny pokemon|shiny|shinies|legendary pokemon
-Exp Share|exp share item|experience share|lucky egg
+Pokemon|a pokemon|pokemons|shiny pokemon|shiny|shinies|legendary pokemon|pokedex entry|pokedex entries
+Pokedex
+Exp Share|experience share|lucky egg
 Leftovers|leftover|held item|held items|choice band|choice scarf|focus sash|life orb
 Repel|super repel|max repel|repels
-Bicycle Pokemon|mach bike|acro bike
+Mach Bike|acro bike
 Poke Flute|pokeflute|silph scope|old sea map|ss ticket
 Quick Ball|quickball|dusk ball|premier ball|safari ball|luxury ball|timer ball|net ball|heal ball|love ball|cherish ball|beast ball|nest ball|dive ball|repeat ball|park ball|friend ball|level ball|heavy ball|fast ball|moon ball|lure ball|dream ball
 Z-Crystal|z crystal|z crystals|tera orb|tera shard|tera shards|dynamax band|max mushroom|mega ring|key stone
 Incense|lure module|lure modules|lucky incense
 Shiny Charm|oval charm|catching charm
-Pokemon Candy|candy pokemon go|xl candy|exp candy
+Exp Candy|xl candy|exp candy xl
 # ---- Sonic
 Master Emerald|the master emerald|super emerald|super emeralds|sol emerald|sol emeralds|time stone|time stones
 Item Monitor|monitor|monitors|tv monitor|item capsule|capsule|capsules
 Red Star Ring|red star rings|red rings|red ring|special ring|giant ring|big ring|warp ring
-Wisp Capsule|color power|color powers|wisp power
+Wisp|wisps|wisp capsule|color power|color powers
 Flame Shield|fire shield|lightning shield|thunder shield|water shield|aqua shield|elemental shield
-Chao|chaos chao|chao egg|chao fruit|animals|small animals|flickies|flicky
+Chao|chao egg|chao fruit|flickies|flicky|small animals
 Emblem|emblems|sonic emblem
 # ---- Kirby, Metroid, Donkey Kong, Crash, Spyro and the mascots
 Copy Ability|copy abilities|copy essence|ability star|kirby ability
-Point Star|point stars|energy sphere|energy spheres|code cube|waddle dee
+Point Star|point stars|energy sphere|energy spheres|code cube|code cubes
 Missile|missiles|missile tank|missile expansion|missile tanks|super missile|super missiles|missile pack
 Power Bomb|power bombs|power bomb tank
 Varia Suit|gravity suit|power suit|phazon suit|suit upgrade|suit upgrades|fusion suit
-Screw Attack|space jump|speed booster metroid|spider ball|boost ball|spring ball
+Screw Attack|space jump|spider ball|boost ball|spring ball
 Wave Beam|plasma beam|charge beam|spazer|spazer beam|long beam|beam upgrade|grapple beam|x ray scope|x ray visor|thermal visor|scan visor
 Golden Banana|golden bananas|banana coin|banana coins|banana medal|crystal coconut|crystal coconuts|dk coin|dk coins|banana fairy
 Balloon|balloons|red balloon|extra life balloon|life balloon|red balloons
 Animal Crate|rambi|rambi crate|animal buddy|animal buddies|enguarde
 Time Relic|time relics|crash gem|clear gem|colored gems|coloured gems|crash crystal
-Jiggy|jiggies|jigsaw piece banjo|golden jiggy
+Jiggy|jiggies|golden jiggy|jigsaw jiggy
 Jinjo|jinjos|honeycomb|honeycombs|empty honeycomb|mumbo token|mumbo tokens|mumbo skull|cheato page
 Lum|lums|yellow lums|electoon|electoons|teensies|teensy
 Precursor Orb|precursor orbs|eco|blue eco|dark eco|scout fly|scout flies
@@ -521,16 +513,17 @@ Clue Bottle|clue bottles|thievius raccoonus page
 Golden Bolt|gold bolt|gold bolts|golden bolts|raritanium|titanium bolt|platinum bolt
 Stud|studs|lego stud|lego studs|silver stud|gold stud|blue stud|purple stud
 Minikit|minikits|mini kit|mini kits|red brick|red bricks|gold brick|gold bricks|kyber brick|kyber bricks|character token|character tokens|true jedi
-Talisman Spyro|dragon orb|spyro orb|spyro orbs|dragonfly|dragonflies|light gem|light gems
+Light Gem|light gems|dragonfly|dragonflies
 Sun|suns|sunlight|plant food|sun points
 Golden Egg|golden eggs|power egg|power eggs|salmon eggs|super sea snail|super sea snails|sardinium|ability chunk|ability chunks
-Ship Part|ship parts|rocket part|rocket parts|spaceship part|spaceship parts|treasure pikmin|pikmin|pellet posy|onion|sparklium
-Strawberry Celeste|golden strawberry|crystal heart|crystal hearts|b side|b sides
+Ship Part|ship parts|rocket part|rocket parts|spaceship part|spaceship parts|sparklium
+Pikmin|red pikmin|blue pikmin|yellow pikmin|pikmin sprout
+Crystal Heart|crystal hearts|golden strawberry|b side|b sides
 # ---- role-playing and adventure games
 Estus Flask|estus|flask of crimson tears|crimson flask|flask of cerulean tears|healing flask|sacred tear|sacred tears|golden seed|golden seeds|estus shard
 Humanity|ember|embers|titanite|titanite shard|titanite shards|smithing stone|smithing stones|ashes of war|ash of war|larval tear|larval tears|spirit ashes
 Geo|mask shard|mask shards|vessel fragment|vessel fragments|pale ore|grub|grubs|rosary|rosaries|shell shards|silk spool
-Materia|magicite|esper|summon|summons|summon materia|aeon|gf|guardian force
+Materia|magicite|esper|summon|summons|summon materia|aeon|guardian force
 Hi-Potion|hi potion|x potion|mega potion|high potion
 Gysahl Greens|chocobo|chocobo feather|moogle charm
 Mini Medal|mini medals|tiny medal|tiny medals|small medal|small medals
@@ -539,80 +532,82 @@ Daedric Artifact|daedric artifacts|dragon priest mask|dragon priest masks|stones
 RadAway|rad away|rad x|radx|power armor|power armour|pip boy|pipboy|perk card|perk cards|vault tec bobblehead
 Riddler Trophy|riddler trophies|riddle|riddles
 Blast Shard|blast shards|agility orb|agility orbs|hidden orb|hidden orbs
-Feathers Assassin|animus fragment|animus fragments|templar flag|viewpoint|viewpoints|synchronization point
+Animus Fragment|animus fragments|templar flag|templar flags
 Gorgon Eye|gorgon eyes|phoenix feathers|idunn apple|idunn apples|horn of blood mead|odins raven|odins ravens|nornir chest
 Engram|engrams|exotic|exotics|exotic engram|legendary engram|bright dust|ghost shell|sparrow
-Legendary|legendaries|legendary item|legendary items|legendary weapon drop|legendary loot|epic loot|rare loot|rare drop|rare item|rare items|epic item|mythic|mythic item|mythic weapon|mythics|unique item|set item|orange gun|eridium|golden key borderlands
+Legendary|legendaries|legendary item|legendary items|legendary weapon drop|legendary loot|epic loot|rare loot|rare drop|rare item|rare items|epic item|mythic|mythic item|mythic weapon|mythics|unique item|set item|orange gun|eridium
 Health Globe|health globes|health orb|health orbs|green orb|red orb|blood vial|blood vials|lifeblood
-Hearthstone Item|mount token
-Ward|wards|control ward|vision ward|blue buff|red buff|baron buff|dragon buff|infinity edge|rabadons deathcap|item shop item|aegis|aegis of the immortal
+Ward|wards|control ward|vision ward|blue buff|red buff|baron buff|dragon buff|infinity edge|rabadons deathcap|aegis|aegis of the immortal
 Primogem|primogems|wish|wishes|intertwined fate|acquaint fate|resin|fragile resin|stellar jade|star rail pass|gacha pull|pulls|gacha ticket|summon ticket
 Boon|boons|nectar|ambrosia|darkness|titan blood|chthonic key|chthonic keys|pom of power|daedalus hammer|centaur heart|obol|obols|charons obol
-Tarot Card Item|planet card|planet cards|spectral card|voucher|vouchers|relic slay the spire
-Passive Item|trinket isaac|brimstone|soul hearts|black heart|penny|pennies|nickel|dime|quarter
-Experience Gem|experience gems|xp gem|xp gems|blue gem xp|garlic|floor chicken vampire survivors
-Cell|cells|dead cells|scroll of power|power scroll|power scrolls
-Stardrop|stardrops|star drop|star drops|starr drop|starr drops|iridium ore|ancient seed|qi gem|qi gems|golden walnut|golden walnuts
-Nook Miles|nook miles ticket|nook mile ticket|miles|bell bag|bag of bells|gyroid|gyroids|kk slider record|turnip|turnips
-Fallen Star|fallen stars|hermes boots terraria|cloud in a bottle|zenith|terra blade|life fruit|heart crystal|heart crystals
-Hidden Treasure|buried treasure|pirate treasure|treasure map|treasure maps|x marks the spot|doubloon|doubloons|pieces of eight|booty
-Green Herb Item
-Typewriter Ribbon|ink ribbon|ink ribbons|typewriter|save crystal|save room
-Supplement|supplements|firefly pendant|firefly pendants|comic|comics|comic book|comic books|trading cards last of us
-Backpack Token|landmark token|base token|challenge token|crime token|tech parts|city tokens|suit|spider suit|spider suits|new suit
+Planet Card|planet cards|spectral card|spectral cards|voucher|vouchers
+Penny|pennies|nickel|dime|quarter
+Experience Gem|experience gems|xp gem|xp gems
+Cell|cells
+Stardrop|stardrops|iridium ore|ancient seed|qi gem|qi gems|golden walnut|golden walnuts
+Starr Drop|starr drops|star drop|star drops
+Nook Miles|nook miles ticket|nook mile ticket|miles|gyroid|gyroids|turnip|turnips
+Bells|bell bag|bag of bells|animal crossing bells
+Fallen Star|fallen stars|cloud in a bottle|zenith|terra blade|life fruit|heart crystal|heart crystals
+Treasure Map|treasure maps|buried treasure|pirate treasure|hidden treasure|doubloon|doubloons|pieces of eight|booty
+Ink Ribbon|ink ribbons|typewriter ribbon
+Firefly Pendant|firefly pendants|comic|comics|comic book|comic books
+Spider Suit|spider suits|new suit
+Tech Parts|landmark token|base token|challenge token|crime token|city tokens
 # ---- shooters and battle royale
-Mystery Weapon|random weapon|wonder weapon|pack a punch|pack a punched gun|wall weapon|wall gun
+Wonder Weapon|wonder weapons|pack a punch|pack a punched gun|wall weapon|wall gun|random weapon
 Perk-a-Cola|perk a cola|juggernog|jugg|speed cola|quick revive|double tap|double tap root beer|stamin up|mule kick|perk machine|perk bottle|gobblegum|gobblegums
-Insta-Kill|insta kill|instakill|instant kill|one hit kill|death machine|carpenter|fire sale|bonus points zombies
-Gas Mask Item|self revive kit|armor satchel|munitions box|loadout drop|loadout|buy station|uav tower
-Med Mist|medmist|med kit fortnite|campfire fortnite|cozy campfire|small fry|shield fish|shield mushroom|shield mushrooms|apple fortnite|coconut fortnite|cabbage|pepper|peppers|hop rock|hop rocks|shadow stone|shadow stones|nitro splash|fizz
+Insta-Kill|insta kill|instakill|instant kill|one hit kill|death machine|carpenter|fire sale
+Loadout Drop|loadout|self revive kit|armor satchel|munitions box
+Med Mist|medmist
+Shield Fish|small fry|shield mushroom|shield mushrooms
+Hop Rock|hop rocks|shadow stone|shadow stones
 Loot Llama|llama|supply llama|llamas|pinata llama
-Gold Bars Fortnite|fortnite gold|fortnite gold bars
-Battle Stars|battle star|xp coin|xp coins|fortnite xp|season level|tier|tiers|levels battle pass|supercharged xp|quest reward
-Building Materials Fortnite|wood brick metal|metal fortnite
-Port-a-Fort|port a fort|portafort|port a fortress|shield bubble|bubble shield fortnite|bush|bush consumable|balloons fortnite|crash pad|crash pads|bouncer|bouncers|shield bubble jr
-Medallion Fortnite|society medallion|boss medallion|mythic medallion|vault key
+Battle Stars|battle star|xp coin|xp coins|fortnite xp|season level|tier|tiers|supercharged xp|quest reward
+Port-a-Fort|port a fort|portafort|port a fortress|shield bubble|bush
 Frying Pan|pan|ghillie suit|level 3 vest|level 3 backpack|level 3 armor|level three helmet
 Heirloom|heirlooms|heirloom shards|apex pack|apex packs|crafting metals|legend token|legend tokens
-Spike|the spike|ult orb|ult orbs|ultimate orbs|radianite|radianite points|gun buddy|gun buddies|buddy|vandal skin
+Ultimate Orb|ult orb|ult orbs|ultimate orbs
+Spike|the spike
+Radianite|radianite points|gun buddy|gun buddies|buddy
 Case|cases|weapon case|weapon cases|crate key|case key|knife skin|karambit|butterfly knife|stattrak|operation pass
 Golden Gun|gold gun|golden weapon|gold camo|diamond camo|dark matter camo|mastery camo|camos|camo unlock|weapon camo|weapon camos
-Oddball|the oddball|skull halo|halo skull|halo skulls|terminal|terminals|needler|gravity hammer|spartan laser
+Halo Skull|halo skulls|oddball|the oddball|terminal|terminals
+Needler|gravity hammer|spartan laser
 Quad Damage|quad|quad damage rune|haste|haste rune|protection rune|regeneration rune|megaarmor|red armor|yellow armor|invisibility ring
-Sandvich Item|dispenser|unusual hat|unusual|hats tf2|refined metal|mann co key|mann co crate|australium
+Unusual Hat|unusual|unusuals|mann co key|mann co crate|refined metal|australium
 Hextech Chest|hextech key|blue essence|orange essence|riot points|rp|mastery token|champion shard|skin shard|skin shards
 # ---- Roblox and the phone games
 Gamepass|game pass|gamepasses|game passes|vip|vip pass|premium|developer product
-Gear|gears roblox|speed coil|gravity coil|regen coil|coil|coils|linked sword|rainbow carpet|magic carpet|grapple hook roblox|trowel roblox
+Speed Coil|gravity coil|regen coil|coil|coils|linked sword|rainbow carpet|magic carpet
 Limited|limiteds|limited item|limited items|dominus|valkyrie helm|faces|face|avatar item|avatar items|accessories|accessory|ugc|ugc item|ugc items|hair
-Crucifix|lighter doors|vitamins|vitamin|lockpick doors|skeleton key doors|candle doors|guiding light
-Godly|godlies|godly knife|chroma|chromas|knife mm2|corrupt|harvester|ancient knife
+Crucifix|doors crucifix
+Vitamins|vitamin
+Godly|godlies|godly knife|chroma|chromas|corrupt|harvester|ancient knife
 Honey|pollen|royal jelly|treat|treats|gumdrops|gumdrop|bee egg|bee eggs|sprout
-Power Cube|power cubes|power point|power points|star power|star powers|gadget|gadgets|hypercharge|hypercharges|bling|chroma credits|trophy road reward|mega box|big box|brawl box|brawl boxes|omega box
-Gold Clash|dark elixir clash|magic item|magic items|book of heroes|wild card|wild cards|chest key|king chest|legendary chest|magical chest|silver chest|golden chest clash|super magical chest|emote clash|tower skin|banner token|banner tokens|star points|evolution shard|evolution shards|elite wild card
-Mystery Box Subway|super mystery box|headstart|head start|mega headstart|score multiplier subway|keys subway
-Secret Coin|secret coins|user coin|user coins|mana orb|demon key|demon keys|moons geometry dash|icons|icon|cube|cubes|icon kit
-Mighty Eagle|power potion angry birds|king sling|sling scope|birdquake|golden egg angry birds
-Lollipop Hammer|color bomb|colour bomb|striped candy|wrapped candy|free switch|jelly fish|coconut wheel|lucky candy|booster|boosters|candy bomb
-Plant Food Item
-Monkey Money|bananas bloons|banana farm|insta monkey|insta monkeys|monkey knowledge|powers bloons|cash drop
+Power Cube|power cubes|power point|power points|gadget|gadgets|hypercharge|hypercharges|bling|chroma credits|mega box|big box|brawl box|brawl boxes|omega box
+Wild Card|wild cards|elite wild card|magic item|magic items|book of heroes|king chest|legendary chest|magical chest|silver chest|super magical chest|tower skin|banner token|banner tokens|star points|evolution shard|evolution shards|chest key
+Headstart|head start|mega headstart|super mystery box
+Secret Coin|secret coins|user coin|user coins|mana orb|demon key|demon keys|icons|icon|cube|cubes|icon kit
+Mighty Eagle|king sling|sling scope|birdquake
+Lollipop Hammer|color bomb|colour bomb|striped candy|wrapped candy|free switch|jelly fish|coconut wheel|lucky candy|candy bomb
+Monkey Money|insta monkey|insta monkeys|monkey knowledge|cash drop|banana farm
 Gacha Capsule|capsule toy|gachapon
 Daily Spin|spin|spins|free spin|wheel spin|lucky spin|lucky wheel|spin the wheel
-Diamonds Currency|premium currency|gems currency
-Energy Refill|lives refill|refill|free lives|infinite lives|unlimited lives
-Ad Reward|watch an ad reward
 # ---- the old arcade and console games
 Pac-Dot|pac dot|pac dots|pacdots|dots|dot|pellet|pellets|pac pellets|small dots|pac man dots|wafer|wafers
-Bonus Fruit Pac-Man|galaxian|galaxian flagship|pac man key|pac man bell|pac man fruit
+Galaxian Flagship|galaxian
 Spread Gun|spread shot|spreader|laser contra|falcon|weapon capsule|rapid fire|rapid fire power up
 Option|options|multiple|multiples|gradius option|speed up gradius|force pod
-Fire Up|fire power up|bomb up|extra bomb|speed skates|skates|roller skates|remote control|bomb kick|kick|power glove bomberman|full fire
-Holy Water|cross|crucifix castlevania|stopwatch castlevania|sub weapon|sub weapons|subweapon|subweapons|whip upgrade|morning star whip|rosary castlevania|double shot|triple shot
-E-Tank Weapon|weapon energy|weapon capsule mega man|bolt mega man|w tank|m tank|rush coil|rush jet|energy pellet|energy pellets|energy capsule|life energy|robot master weapon|boss weapon|boss weapons|special weapon|special weapons
-Secret Tape Hawk|stat point tony hawk|skate letters hawk|stat points hawk
-Tri-Shot|tri shot|triple shots|twin shot|double shots|dual fighter|double ship|captured fighter|1up ship|extra ship|extra ships
-Paddle Extend|bigger paddle|wide paddle|long paddle|multiball|multi ball|extra ball|extra balls|sticky paddle|laser paddle
-Tetris Piece|line piece|i piece|long block|long piece|tetromino
-Parappa Item
-Wall Jump|wall climb|wall run|dash|air dash|dash ability|sprint|slide|ground pound|glide|swim|climbing gear|hover|flight|flying|fly
-Shield Bash Item
+Fire Up|fire power up|bomb up|extra bomb|speed skates|skates|roller skates|remote control|bomb kick|full fire
+Holy Water|cross|sub weapon|sub weapons|subweapon|subweapons|whip upgrade|double shot|triple shot
+Weapon Energy|w tank|m tank|rush coil|rush jet|energy pellet|energy pellets|energy capsule|life energy|boss weapon|boss weapons|special weapon|special weapons|robot master weapon
+Dual Fighter|double ship|captured fighter|extra ship|extra ships|tri shot|twin shot
+Multiball|multi ball|extra ball|extra balls|bigger paddle|wide paddle|long paddle|sticky paddle|laser paddle
+Wall Jump|wall climb|wall run|ground pound
+Dash|air dash|dash ability|sprint|slide
+
+Launch Pad|launchpad|launch pads|rift to go|rift|crash pad|crash pads|bouncer|bouncers
+
+[show]
+yoshi egg|Egg

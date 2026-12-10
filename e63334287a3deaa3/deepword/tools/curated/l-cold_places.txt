@@ -166,7 +166,7 @@ antarctica|antarctic|antartica|antartic|antarctic circle
 arctic|artic|artic circle
 north pole|geographic north pole
 south pole|geographic south pole
-canada|northern canada|canadian arctic|arctic canada|north canada
+canada|northern canada|canadian arctic|north canada
 russia|northern russia|russian arctic
 alaska|northern alaska
 norway|northern norway
@@ -427,7 +427,6 @@ Marquette
 Sault Ste. Marie|sault ste marie|sault saint marie
 Mackinac Island
 Lake Superior
-Lake Michigan
 Great Lakes
 Omaha
 Des Moines
@@ -617,4 +616,5 @@ Puncak Jaya|carstensz pyramid
 # Nothing to drop: the list has no data answers.
 
 [show]
-# Nothing to rename: the hand-written answers already have their proper names.
+# The Alaskan town has gone by its Inupiaq name since 2016. "Barrow" still counts.
+barrow|Utqiagvik

@@ -1,0 +1,891 @@
+list: beach_spots
+# Curated answers for the list "beach_spots" (bank file l-beach_spots.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   412 | Name somewhere people go for a beach holiday
+#
+# What counts. An open question: any real place people travel to for its beaches. Countries and regions known for
+# beach holidays, islands, resort towns, seaside towns and single famous beaches all count, anywhere in the
+# world, and so do a few general answers a player may type instead of a name (the seaside, a tropical island, a
+# beach resort). What does not: countries and big cities nobody visits for the beach, lakeside or river places
+# with no real beach, and made-up places.
+#
+# The list had 203 hand-written answers and 46 from place data (small seaside resorts, mostly on the North Sea,
+# the Baltic and the Black Sea). The [add] section adds several hundred more, grouped by part of the world.
+# Scoring: places 1 to 3 of [said] score 10, 4 to 10 score 30, 11 to 30 score 50 and the rest of the said list
+# 70. Everything no line names is deep (90): the hand-written answers of weight 1 and 2 left off the said list,
+# the data resorts, and the adds that are not named.
+
+[said]
+# The first answers of almost any class.
+hawaii
+florida
+bahamas
+--- 3
+caribbean
+miami
+california
+mexico
+cancun
+spain
+bali
+--- 10
+maldives
+jamaica
+greece
+australia
+thailand
+fiji
+italy
+malibu
+bora bora
+maui
+puerto rico
+dominican republic
+cuba
+barbados
+ibiza
+tahiti
+brazil
+portugal
+turkey
+san diego
+--- 30
+# Famous beaches and beach towns of the United States.
+myrtle beach
+santa monica
+venice beach
+waikiki
+los angeles
+honolulu
+oahu
+kauai
+key west
+florida keys
+clearwater
+daytona beach
+panama city beach
+destin
+fort lauderdale
+tampa
+outer banks
+virginia beach
+ocean city
+jersey shore
+atlantic city
+cape cod
+hamptons
+santa cruz
+huntington beach
+laguna beach
+south carolina
+north carolina
+texas
+new jersey
+# The Caribbean and Mexico.
+aruba
+bermuda
+cayman islands
+turks and caicos
+virgin islands
+st lucia
+antigua
+costa rica
+cabo
+puerto vallarta
+acapulco
+cozumel
+playa del carmen
+nassau
+# Europe and the Mediterranean.
+france
+french riviera
+nice
+cannes
+saint-tropez
+majorca
+tenerife
+canary islands
+benidorm
+marbella
+costa del sol
+algarve
+crete
+sicily
+sardinia
+croatia
+cyprus
+malta
+mediterranean
+cornwall
+brighton
+blackpool
+bournemouth
+# Farther away.
+egypt
+dubai
+sri lanka
+goa
+philippines
+boracay
+vietnam
+phuket
+rio de janeiro
+copacabana
+cape town
+sydney
+gold coast
+bondi beach
+byron bay
+whitsundays
+great barrier reef
+# General answers.
+the seaside
+tropical island
+
+[lure]
+# The dream-holiday picks people reach for when they want to sound well travelled.
+seychelles
+mauritius
+zanzibar
+santorini
+mykonos
+amalfi coast
+tulum
+st barts
+
+[gem]
+# Real beach places with something to tell. Cox's Bazar in Bangladesh is known for the longest unbroken sea beach in the
+# world. Fernando de Noronha is a protected island off Brazil that limits its visitors. Surfers Paradise is
+# the Gold Coast suburb with the name to match, and Whitehaven Beach in the Whitsundays is known for its white
+# silica sand. Exuma in the Bahamas has the beach with swimming pigs. Palawan is the Philippine island of El
+# Nido's lagoons, Biarritz the old French resort that became Europe's surfing town, and Langkawi a Malaysian
+# island group.
+cox's bazar
+fernando de noronha
+surfers paradise
+whitehaven beach
+exuma
+palawan
+biarritz
+langkawi
+
+[deep]
+# Nothing needed: the hand-written answers of weight 3 and up are all on the said list or lures, and those of
+# weight 1 and 2 that no line names (Koh Samui, Sanibel, Roatan, Capri and the like) are deep already.
+
+[add]
+# More spellings for answers the list has: longer and shorter names, local names, well-known beaches inside a
+# resort, and common slips.
+hawaii|hawai|hawaiian islands|hawaii islands
+caribbean|carribean|caribean|carribbean|caribbean islands|west indies|caribbean sea
+miami|south beach
+california|southern california|socal|california coast
+maldives|maldive islands
+malibu|malibu beach|zuma beach
+dominican republic|dominican|bavaro
+phuket|patong|patong beach
+waikiki|waikiki beach
+copacabana|copacabana beach
+myrtle beach|myrtle
+santa monica|santa monica pier|santa monica beach
+turkey|turkiye
+cayman islands|caymans|grand cayman|cayman|seven mile beach
+turks and caicos|turks|providenciales|turks and caicos islands|grace bay
+virgin islands|us virgin islands|british virgin islands|usvi|bvi
+antigua|antigua and barbuda
+cabo|cabo mexico
+puerto vallarta|vallarta
+florida keys|keys
+clearwater|clearwater beach
+daytona beach|daytona
+panama city beach|panama city|pcb
+fort lauderdale|fort lauderdale beach|lauderdale
+outer banks|obx
+ocean city|ocean city maryland
+jersey shore|new jersey shore
+hamptons|east hampton
+huntington beach|surf city
+laguna beach|laguna
+oahu|north shore
+majorca|palma|palma de mallorca
+canary islands|canaries
+french riviera|south of france
+saint-tropez|san tropez
+byron bay|byron
+whitsundays|whitsunday islands|airlie beach
+great barrier reef|barrier reef
+brighton|brighton beach
+blackpool|blackpool beach|blackpool pleasure beach
+trinidad and tobago|trinidad
+koh samui|ko samui|samui
+phi phi islands|koh phi phi|ko phi phi|maya bay
+krabi|ao nang
+hilton head|hilton head island
+lake tahoe|tahoe
+galapagos|galapagos islands
+sharm el sheikh|sharm|sharm el shiekh
+st barts|st barth|st barths|saint barthelemy
+jeju|jeju island
+monaco|monte carlo
+barcelona|barceloneta
+florianopolis|floripa
+montego bay|mobay
+nassau|paradise island|atlantis
+carmel|carmel by the sea
+pismo beach|pismo
+rehoboth beach|rehoboth
+sanibel|sanibel island
+tybee island|tybee
+south padre island|south padre|padre island
+sarande|saranda
+rio de janeiro|rio brazil
+santorini|santorini greece|thira
+zanzibar|zanzibar island
+amalfi coast|amalfi coast italy
+langkawi|langkawi island|lankawi
+biarritz|biaritz|biarritz france
+
+# New answers. General ones first.
+The Seaside|seaside|the coast|coast|seashore|the shore|shore|the beach|beach|the ocean|the sea
+Tropical Island|island|an island|a tropical island|desert island|the tropics|tropics|islands|tropical islands
+Beach Resort|resort|all inclusive resort|a resort|holiday resort|all inclusive
+Mediterranean|the med|mediterranean sea|mediterranean coast|med
+South Pacific|pacific islands|polynesia|pacific island
+Gulf Coast|gulf of mexico|the gulf
+
+# United States: Florida.
+Tampa|tampa bay
+St. Pete Beach|st pete beach|st petersburg|saint petersburg|st pete
+Sarasota
+Fort Myers|fort myers beach|ft myers
+Marco Island
+Captiva|captiva island
+Anna Maria Island|anna maria
+Palm Beach
+West Palm Beach
+Boca Raton|boca
+Jacksonville Beach|jacksonville|jax beach
+St. Augustine|st augustine|saint augustine
+Amelia Island
+Pensacola|pensacola beach
+Fort Walton Beach
+Santa Rosa Beach|30a
+Key Largo
+Islamorada
+Vero Beach
+New Smyrna Beach|new smyrna
+Hollywood Beach
+Delray Beach
+# United States: the Gulf and the Atlantic coast.
+Orange Beach
+Dauphin Island
+Biloxi
+Corpus Christi
+Port Aransas
+Texas
+Alabama
+St. Simons Island|st simons|saint simons island
+Jekyll Island
+South Carolina
+Charleston|folly beach|isle of palms
+Kiawah Island|kiawah
+North Carolina
+Nags Head
+Kitty Hawk
+Wrightsville Beach|wilmington
+Carolina Beach
+Emerald Isle
+Topsail Island|topsail beach|topsail
+Cape Hatteras|hatteras
+Ocracoke|ocracoke island
+Chincoteague|assateague|assateague island
+Bethany Beach
+Dewey Beach
+Delaware|delaware beaches
+New Jersey
+Wildwood
+Cape May
+Seaside Heights
+Asbury Park
+Point Pleasant|point pleasant beach
+Montauk
+Fire Island
+Jones Beach
+Long Island
+Rockaway Beach|rockaway|the rockaways
+Provincetown|p town
+Newport
+Block Island
+Narragansett
+Hampton Beach
+Old Orchard Beach
+Ogunquit
+Kennebunkport
+Indiana Dunes
+Sleeping Bear Dunes
+# United States: the West and Hawaii.
+Los Angeles|la
+Orange County
+Santa Barbara
+La Jolla
+Coronado|coronado beach|coronado island
+Pacific Beach
+Mission Beach
+Oceanside
+Carlsbad
+Encinitas
+Del Mar
+Dana Point
+San Clemente
+Manhattan Beach
+Hermosa Beach
+Redondo Beach
+Ventura
+Monterey
+Half Moon Bay
+Catalina Island|catalina|santa catalina island|avalon
+Stinson Beach
+Oregon Coast
+Seaside Oregon|seaside or
+Ocean Shores
+Big Island|kona|kailua kona
+Lahaina
+Kaanapali
+Wailea
+Hanalei|hanalei bay
+Lanikai|lanikai beach
+Kailua
+Molokai
+Lanai
+# Canada.
+Wasaga Beach
+Tofino
+Prince Edward Island|pei
+Grand Bend
+Sauble Beach
+
+# The Caribbean and Bermuda.
+Freeport|grand bahama
+Exuma|exumas|pig beach|great exuma|the exumas
+Harbour Island|pink sands beach
+Eleuthera
+Bimini
+Ocho Rios
+Cayo Coco
+Cayo Largo
+Holguin|guardalavaca
+Puerto Plata
+La Romana
+Samana
+Sosua
+Cabarete
+Labadee
+Vieques
+Culebra|flamenco beach
+Rincon
+Condado|isla verde
+St. Thomas|st thomas|saint thomas
+St. John|st john|saint john
+St. Croix|st croix|saint croix
+Tortola
+Virgin Gorda
+Anguilla
+St. Kitts and Nevis|st kitts|saint kitts|nevis|st kitts and nevis|saint kitts and nevis
+St. Vincent and the Grenadines|st vincent|saint vincent|grenadines|the grenadines|st vincent and the grenadines
+Bequia
+Mustique
+Horseshoe Bay
+
+# Mexico and Central America.
+Riviera Maya|mayan riviera
+Isla Mujeres
+Holbox|isla holbox
+Mazatlan
+Ixtapa|zihuatanejo|ixtapa zihuatanejo
+Huatulco
+Puerto Escondido
+Sayulita
+Riviera Nayarit|nuevo vallarta
+Rosarito
+Ensenada
+Puerto Penasco|rocky point
+La Paz
+Manzanillo
+Ambergris Caye|san pedro belize
+Caye Caulker
+Placencia
+Honduras
+Tamarindo
+Manuel Antonio
+Guanacaste
+Jaco
+Puerto Viejo
+Santa Teresa
+Panama
+Bocas del Toro
+San Blas Islands|san blas|guna yala
+Nicaragua
+San Juan del Sur
+
+# South America.
+Colombia
+San Andres
+Santa Marta|tayrona
+Margarita Island|isla margarita
+Los Roques
+Ipanema|ipanema beach
+Buzios
+Fernando de Noronha|fernando de noronia|noronha
+Salvador
+Bahia
+Porto de Galinhas
+Jericoacoara
+Fortaleza
+Natal
+Recife
+Trancoso
+Ilha Grande
+Maceio
+Porto Seguro
+Balneario Camboriu
+Guaruja
+Ubatuba
+Uruguay
+Jose Ignacio
+Mar del Plata
+Pinamar
+Vina del Mar
+Mancora
+Montanita
+
+# Britain and Ireland.
+Skegness
+Scarborough
+Whitby
+Margate
+Southend-on-Sea|southend
+Weston-super-Mare|weston super mare
+Torquay
+Paignton
+Devon
+Dorset
+Weymouth
+St Ives|saint ives
+Tenby
+Llandudno
+Rhyl
+Barry Island
+Clacton-on-Sea|clacton
+Cromer
+Hunstanton
+Bridlington
+Filey
+Morecambe
+Bude
+Padstow
+Falmouth
+Penzance
+Woolacombe
+Croyde
+Ilfracombe
+Exmouth
+Sidmouth
+Lyme Regis
+Swanage
+Poole|sandbanks
+Isle of Wight
+Worthing
+Hastings
+Broadstairs
+Ramsgate
+Whitstable
+Southwold
+Cleethorpes
+Mablethorpe
+Minehead
+Camber Sands
+Tynemouth
+Saltburn-by-the-Sea|saltburn
+Felixstowe
+Porthcawl
+Gower Peninsula|gower
+Pembrokeshire
+Abersoch
+Jersey
+Guernsey
+Isles of Scilly|scilly isles|scilly
+Portrush
+Bundoran
+Tramore
+
+# Spain and Portugal.
+Balearic Islands|balearics
+Formentera
+Magaluf
+Alcudia
+Costa Blanca
+Alicante
+Torrevieja
+Costa Dorada|costa daurada
+Salou
+Lloret de Mar
+Tossa de Mar
+Sitges
+Malaga
+Torremolinos
+Fuengirola
+Benalmadena
+Nerja
+Estepona
+Costa de la Luz
+Cadiz
+Tarifa
+San Sebastian|donostia|la concha
+Playa de las Americas
+Costa Adeje
+Los Cristianos
+Maspalomas
+Playa del Ingles
+Puerto del Carmen
+Corralejo
+Costa Teguise
+La Palma
+Denia
+Javea
+Calpe
+Gandia
+Cambrils
+Cadaques
+Albufeira
+Lagos
+Faro
+Vilamoura
+Portimao|praia da rocha
+Tavira
+Sagres
+Cascais
+Estoril
+Nazare
+Ericeira
+Peniche
+Porto Santo
+Comporta
+
+# France and Italy.
+France
+Corsica
+Antibes|juan les pins
+Menton
+Cassis
+La Rochelle
+Ile de Re
+Arcachon
+Deauville
+Saint-Malo|st malo
+Brittany
+La Baule
+Les Sables-d'Olonne|les sables dolonne
+Cap d'Agde
+Collioure
+Hossegor
+Saint-Jean-de-Luz|st jean de luz
+Le Touquet
+Positano
+Sorrento
+Cinque Terre
+Portofino
+Italian Riviera|liguria
+Puglia|apulia
+Jesolo|lido di jesolo
+Venice Lido|lido|lido di venezia
+Riccione
+Viareggio
+Forte dei Marmi
+Taormina
+Cefalu
+Costa Smeralda
+Ischia
+Elba
+Tropea
+Calabria
+Lampedusa
+Gallipoli
+Polignano a Mare
+Sanremo|san remo
+Alghero
+Bibione
+Lignano|lignano sabbiadoro
+Cattolica
+San Vito Lo Capo
+
+# Greece, Cyprus and Malta.
+Greek Islands|greek isles
+Kefalonia|cephalonia
+Lefkada
+Naxos
+Paros
+Ios
+Milos
+Skiathos
+Skopelos
+Halkidiki|chalkidiki
+Thassos
+Samos
+Karpathos
+Parga
+Faliraki
+Malia
+Kavos
+Chania
+Elafonisi|elafonissi
+Navagio Beach|shipwreck beach|navagio
+Ayia Napa|agia napa
+Paphos
+Limassol
+Protaras
+Larnaca
+Kyrenia
+Gozo
+Comino|blue lagoon
+Mellieha
+
+# The Adriatic, the Black Sea and Turkey.
+Hvar
+Brac|zlatni rat
+Makarska
+Zadar
+Pula
+Rovinj
+Istria
+Korcula
+Dalmatian Coast|dalmatia
+Novalja|zrce|zrce beach|pag
+Montenegro
+Budva
+Sveti Stefan
+Albania
+Ksamil
+Vlore|vlora
+Durres
+Albanian Riviera
+Dhermi
+Bulgaria
+Golden Sands
+Varna
+Burgas
+Albena
+Mamaia
+Constanta
+Portoroz
+Piran
+Marmaris
+Fethiye
+Oludeniz
+Alanya
+Side
+Kusadasi
+Kemer
+Belek
+Dalaman
+Kas
+Kalkan
+Cesme
+Alacati
+Icmeler
+Turkish Riviera|turquoise coast
+Sochi
+Yalta
+Odesa|odessa
+Batumi
+
+# The North Sea and the Baltic.
+Sylt
+Rugen|binz
+Usedom
+Warnemunde
+Travemunde
+Timmendorfer Strand
+Norderney
+Sankt Peter-Ording|st peter ording
+Zandvoort
+Noordwijk
+Texel
+Domburg
+Zeeland
+Blankenberge
+De Panne
+Skagen
+Bornholm
+Gotland
+Jurmala
+Sopot
+Parnu
+Kolobrzeg
+Swinoujscie
+Curonian Spit|nida
+
+# North Africa and the Middle East.
+Red Sea|red sea riviera
+Dahab
+Marsa Alam
+El Gouna
+Hammamet
+Sousse
+Djerba
+Monastir
+Essaouira
+Taghazout
+Saidia
+Israel
+Aqaba
+Dead Sea
+Abu Dhabi
+Ras Al Khaimah
+Fujairah
+United Arab Emirates|uae
+Oman
+Salalah
+Muscat
+
+# Africa and the Indian Ocean.
+Cape Verde|cabo verde
+Sal
+Boa Vista
+The Gambia|gambia
+Kenya
+Diani Beach|diani
+Malindi
+Lamu
+Watamu
+Tanzania
+Mozambique
+Bazaruto|bazaruto archipelago
+Tofo
+Vilanculos
+South Africa
+Camps Bay
+Garden Route
+Plettenberg Bay|plett
+Jeffreys Bay|j bay
+Umhlanga
+Ballito
+Nosy Be
+Reunion|reunion island
+Mahe
+Praslin
+La Digue|anse source dargent
+
+# South Asia.
+India
+Kerala
+Kovalam
+Varkala
+Andaman Islands|andaman and nicobar islands|andamans|andaman|havelock island
+Lakshadweep
+Pondicherry|puducherry
+Gokarna
+Puri
+Diu
+Alibaug|alibag
+Digha
+Cox's Bazar|coxs bazar|cox bazar|coxs bazaar|cox's bazaar
+Mirissa
+Unawatuna
+Bentota
+Hikkaduwa
+Arugam Bay
+Trincomalee
+
+# Southeast and East Asia.
+Pattaya
+Hua Hin
+Koh Tao|ko tao
+Koh Phangan|ko phangan|koh pha ngan
+Koh Lanta|ko lanta
+Koh Chang|ko chang
+Koh Lipe|ko lipe
+Khao Lak
+Railay Beach|railay
+Malaysia
+Perhentian Islands|perhentian
+Tioman|tioman island
+Redang|redang island
+Kota Kinabalu|sabah
+Indonesia
+Gili Islands|gili trawangan|gili
+Nusa Penida
+Nusa Dua
+Kuta|kuta beach
+Seminyak
+Canggu
+Uluwatu
+Raja Ampat
+Bintan
+Batam
+Palawan|palawan island
+El Nido
+Coron
+Cebu|mactan
+Siargao
+Bohol|panglao
+Phu Quoc
+Hoi An|an bang beach
+Mui Ne
+Quy Nhon
+Cambodia
+Sihanoukville
+Koh Rong
+Ngapali|ngapali beach
+Qingdao
+Beidaihe
+Kenting
+Ishigaki
+Miyako|miyakojima
+Shirahama
+Busan|haeundae|haeundae beach
+
+# Australia, New Zealand and the Pacific.
+Queensland
+Sunshine Coast
+Noosa|noosa heads
+Surfers Paradise|surfers|surfer's paradise
+Cairns
+Port Douglas
+Whitehaven Beach|whitehaven
+Hamilton Island
+Magnetic Island
+Fraser Island|kgari|k'gari
+Manly|manly beach
+Coffs Harbour
+Port Macquarie
+Jervis Bay|hyams beach
+Perth|cottesloe|cottesloe beach
+Broome|cable beach
+Rottnest Island|rottnest
+Ningaloo|ningaloo reef
+Bells Beach
+New Zealand
+Bay of Islands
+Coromandel|coromandel peninsula
+Mount Maunganui
+Abel Tasman
+Waiheke Island|waiheke
+Moorea
+French Polynesia
+Rarotonga
+Aitutaki
+Saipan
+
+[drop]
+# Data spellings that are not a name anyone uses for the resort today: ancient names, a transliteration of a
+# council's full title, a dialect form, and the bare word "list" for a village on the island of Sylt.
+list auf sylt|list
+sozopol|apollonia pontica
+pomorie|anchialos
+ahtopol|agatopolis
+sarande|santi quaranta|porto edda
+sunny beach|kurorten kompleks slanchev bryag
+neustadt in holstein|niestadt in holsteen
+
+[show]
+# Nothing to rename.

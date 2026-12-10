@@ -84,6 +84,38 @@ pinyon pine
 
 [add]
 # Answers that count for THIS prompt whatever its filter says (all are answers of the list).
+# First the 29 the filter already names, so each counts under every spelling ("apple tree", "coconut", "hazelnut",
+# "cocoa"), not only the one word in the filter.
+apple
+cherry
+lemon
+orange
+peach
+pear
+plum
+mango
+avocado
+coconut palm
+date palm
+olive
+fig
+walnut
+chestnut
+hickory
+almond
+pecan
+hazel
+persimmon
+pomegranate
+quince
+crabapple
+mulberry
+breadfruit
+tamarind
+cacao
+oak
+beech
+# Then the ones the filter misses.
 palm
 pine
 key lime

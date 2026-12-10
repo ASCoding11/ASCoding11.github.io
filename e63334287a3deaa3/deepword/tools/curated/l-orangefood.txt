@@ -101,7 +101,7 @@ jalebi
 chanterelle
 mimolette
 annatto
-kabocha
+sea buckthorn
 thai tea
 salmon roe
 circus peanuts
@@ -126,7 +126,6 @@ orange cauliflower
 pawpaw
 guava
 passion fruit
-sea buckthorn
 physalis
 orange tomato
 golden kiwi
