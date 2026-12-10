@@ -1,0 +1,21 @@
+{
+  "kind": "feature",
+  "title": "Sandspike: play a friend online",
+  "cover": "Play online now",
+  "tags": ["Sandspike"],
+  "items": [
+    "New Online 1v1 mode: make a room and send a friend the invite link or the code.",
+    "Pick your player, and the host picks the match length and the beach.",
+    "Works on phones too, with the same touch buttons as against the bot.",
+    "Ask for a rematch when the match is over, or go back to the room to change players."
+  ],
+  "es": {
+    "Sandspike: play a friend online": "Sandspike: juega contra un amigo en línea",
+    "Play online now": "Ya se juega en línea",
+    "Sandspike": "Sandspike",
+    "New Online 1v1 mode: make a room and send a friend the invite link or the code.": "Nuevo modo En línea 1 contra 1: crea una sala y mándale a un amigo el enlace de invitación o el código.",
+    "Pick your player, and the host picks the match length and the beach.": "Elige tu jugador; el anfitrión elige la duración del partido y la playa.",
+    "Works on phones too, with the same touch buttons as against the bot.": "También funciona en el teléfono, con los mismos botones táctiles que contra el bot.",
+    "Ask for a rematch when the match is over, or go back to the room to change players.": "Pide la revancha cuando termine el partido, o vuelve a la sala para cambiar de jugador."
+  }
+}
