@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Rimshot": "Juego nuevo: Rimshot",
+    "Rimshot": "Rimshot",
+    "Basketball": "Básquet",
+    "2 players": "2 jugadores",
+    "Rimshot is one-on-one streetball at a single hoop: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.": "Rimshot es básquet callejero uno contra uno en un solo aro: juega contra el bot o contra un amigo en el mismo teclado (WASD contra las flechas) o con dos mandos.",
+    "Hold Shoot to jump and let go at the top of the jump: a green release goes in unless someone has a hand in your face.": "Mantén Tirar para saltar y suelta en lo más alto del salto: un tiro en verde entra, salvo que alguien te ponga una mano en la cara.",
+    "Drive in to dunk or lay it up, jump to block shots on the way up, reach in for steals, and fill your Heat meter for an ankle-breaker.": "Entra al aro para volcarla o hacer una bandeja, salta para tapar tiros mientras suben, estira la mano para robar y llena tu medidor de Fuego para un crossover que rompe tobillos.",
+    "Eight ballers with their own strengths, four bot levels from Easy to Expert, three courts and a practice mode with no clock.": "Ocho jugadores con sus propias fortalezas, cuatro niveles de bot de Fácil a Experto, tres canchas y un modo de práctica sin reloj.",
+    "Your wins and dunks against the bot and your best practice streak go on the Leaderboards.": "Tus victorias y volcadas contra el bot y tu mejor racha de práctica van a las Tablas de posiciones.",
+    "Open it by typing ascoding11.com/rimshot.": "Ábrelo escribiendo ascoding11.com/rimshot.",
     "A new look for What's new": "Novedades con un aspecto nuevo",
     "What's new is a newsstand now: every new game and every big game update gets its own magazine cover, made from a picture of the game.": "Novedades ahora es un quiosco: cada juego nuevo y cada actualización grande de un juego tiene su propia portada de revista, hecha con una imagen del juego.",
     "Click or tap a cover to read the whole story, with a big Play button that opens the game right away and Next story to keep reading.": "Haz clic o toca una portada para leer la nota completa, con un botón grande de Jugar que abre el juego al instante y Siguiente nota para seguir leyendo.",

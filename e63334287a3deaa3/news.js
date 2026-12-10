@@ -111,6 +111,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-09', version: '2.44', title: 'New game: Rimshot', kind: 'game',
+     games: ['Rimshot'], img: 'm/thumbs/rimshot.jpg', tags: ['Rimshot', 'Basketball', '2 players'], items: [
+      'Rimshot is one-on-one streetball at a single hoop: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',
+      'Hold Shoot to jump and let go at the top of the jump: a green release goes in unless someone has a hand in your face.',
+      'Drive in to dunk or lay it up, jump to block shots on the way up, reach in for steals, and fill your Heat meter for an ankle-breaker.',
+      'Eight ballers with their own strengths, four bot levels from Easy to Expert, three courts and a practice mode with no clock.',
+      'Your wins and dunks against the bot and your best practice streak go on the Leaderboards.',
+      'Open it by typing ascoding11.com/rimshot.']},
     {date: '2026-12-09', version: '2.43', title: 'A new look for What\'s new', kind: 'feature',
      items: [
       'What\'s new is a newsstand now: every new game and every big game update gets its own magazine cover, made from a picture of the game.',
