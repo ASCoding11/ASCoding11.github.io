@@ -201,27 +201,18 @@ neville longbottom|neville|professor longbottom|nevil longbottom
 luna lovegood|luna|loony lovegood
 ginny weasley|ginny|ginny weasly|ginny potter|ginevra weasley|ginnie weasley
 dobby|dobby the house elf|dobbie|dobby the elf
-fred weasley|fred
-george weasley|george
 bellatrix lestrange|bellatrix|bellatrix black|belatrix lestrange|bella
 remus lupin|lupin|professor lupin|remus|moony|lupin the werewolf
 hedwig|hedwig the owl
 dolores umbridge|umbridge|professor umbridge|dolores|umbrage|delores umbridge
 cedric diggory|cedric|cedric digory
 buckbeak|witherwings|buckbeak the hippogriff
-lucius malfoy|lucius|mr malfoy
-molly weasley|mrs weasley|molly|molly prewett
 arthur weasley|mr weasley|arthur
-cho chang|cho
 viktor krum|krum|victor krum|viktor
-fleur delacour|fleur|fleur weasley
 nymphadora tonks|tonks|nymphadora lupin|nymphadora|dora
 alastor moody|mad eye moody|moody|mad eye|professor moody|madeye moody|alastor
 peter pettigrew|wormtail|scabbers|pettigrew|peter|scabbers the rat
 james potter|james|prongs
-lily potter|lily|lily evans
-vernon dursley|uncle vernon|vernon|mr dursley
-petunia dursley|aunt petunia|petunia|mrs dursley
 dudley dursley|dudley|big d|duddykins
 gilderoy lockhart|lockhart|professor lockhart|gilderoy
 quirinus quirrell|professor quirrell|quirrell|quirrel|professor quirrel
@@ -229,20 +220,14 @@ argus filch|filch|mr filch
 nearly headless nick|sir nicholas|sir nicholas de mimsy porpington|nicholas de mimsy porpington|nick|headless nick
 moaning myrtle|myrtle|myrtle warren|moaning mertle
 vincent crabbe|crabbe|crabb
-gregory goyle|goyle
 seamus finnigan|seamus|seamus finnegan
-dean thomas|dean
 fawkes|fawkes the phoenix|fawks
 fluffy|fluffy the three headed dog|three headed dog
 aragog|aragog the spider
 gellert grindelwald|grindelwald|gellert|grindlewald
-newt scamander|newt|newton scamander
 ollivander|mr ollivander|garrick ollivander|olivander
-the sorting hat|sorting hat
 narcissa malfoy|narcissa|narcissa black|mrs malfoy
 percy weasley|percy|weatherby
-bill weasley|bill|william weasley
-charlie weasley|charlie
 horace slughorn|slughorn|professor slughorn|horace
 sybill trelawney|trelawney|professor trelawney|sybil trelawney|sybill
 filius flitwick|flitwick|professor flitwick|filius
@@ -251,30 +236,20 @@ madam pomfrey|pomfrey|poppy pomfrey|madam poppy pomfrey|madame pomfrey
 madam hooch|hooch|rolanda hooch|madame hooch
 mrs norris|mrs noris|filchs cat
 peeves|peeves the poltergeist|peaves
-the fat lady|fat lady
-the bloody baron|bloody baron
 the grey lady|helena ravenclaw|grey lady|gray lady
-pansy parkinson|pansy
 blaise zabini|blaise|zabini
-lavender brown|lavender
-parvati patil|parvati
-padma patil|padma
 oliver wood|wood|oliver
 lee jordan|lee
 angelina johnson|angelina
 katie bell|katie
-colin creevey|colin
 hannah abbott|hannah
 ernie macmillan|ernie
 susan bones|susan
 cormac mclaggen|cormac|mclaggen
 griphook|griphook the goblin
 norbert|norberta|norbert the dragon|norwegian ridgeback
-trevor|trevor the toad
-pigwidgeon|pig
 kingsley shacklebolt|kingsley|shacklebolt
 mundungus fletcher|mundungus|dung
-aberforth dumbledore|aberforth
 nicolas flamel|flamel|nicholas flamel
 rita skeeter|rita|skeeter
 cornelius fudge|fudge|minister fudge
@@ -289,17 +264,12 @@ rowena ravenclaw|ravenclaw|rowena
 helga hufflepuff|hufflepuff|helga
 teddy lupin|ted lupin|teddy
 albus severus potter|albus potter|albus severus|al potter
-scorpius malfoy|scorpius
 xenophilius lovegood|xenophilius|xeno lovegood|mr lovegood
 regulus black|regulus|regulus arcturus black|rab|r a b
 bathilda bagshot|bathilda
-aunt marge|marge|marge dursley|marjorie dursley
 stan shunpike|stan
 madam rosmerta|rosmerta
-professor binns|binns|cuthbert binns
 jacob kowalski|jacob
-queenie goldstein|queenie
-tina goldstein|tina|porpentina goldstein
 credence|credence barebone|aurelius dumbledore
 arabella figg|mrs figg|figg
 tom riddle's basilisk|basilisk|the basilisk|slytherins basilisk|basilisk in the chamber of secrets
@@ -339,7 +309,6 @@ penelope clearwater|penelope
 alicia spinnet|alicia
 andromeda tonks|andromeda
 ted tonks|ted
-frank longbottom|frank longbottom
 alice longbottom|alice
 augusta longbottom|nevilles gran|nevilles grandmother|gran
 ariana dumbledore|ariana
@@ -349,7 +318,6 @@ dedalus diggle|diggle
 pius thicknesse|thicknesse
 florean fortescue|fortescue
 madam malkin|malkin|madame malkin
-mr. borgin|mr borgin|borgin
 gregorovitch|gregorovich
 leta lestrange|leta
 theseus scamander|theseus
@@ -360,21 +328,16 @@ niffler|teddy the niffler|the niffler
 pickett|pickett the bowtruckle|bowtruckle
 frank|frank the thunderbird|thunderbird
 blast-ended skrewt|skrewt|blast ended skrewts
-whomping willow|the whomping willow
 merope gaunt|merope
 morfin gaunt|morfin
 marvolo gaunt|marvolo
-tom riddle sr.|tom riddle senior|tom riddle sr
 hepzibah smith|hepzibah
 bertha jorkins|bertha
 frank bryce|frank bryce the gardener
 sir cadogan|cadogan
-fat friar|the fat friar
-ernie prang|ernie prang
 bogrod|bogrod the goblin
 seraphina picquery|picquery|madam picquery
 yusuf kama|yusuf|kama
-bunty broadacre|bunty
 lally hicks|lally|professor hicks
 # ---- creatures and ghosts everyone pictures
 Dementor|dementors|a dementor

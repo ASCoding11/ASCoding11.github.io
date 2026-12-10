@@ -2,31 +2,847 @@ list: colors
 # Curated answers for the list "colors" (bank file l-colors.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   300 | Name a color
-#   301 | Name a shade of blue or green   (filter ^(blue|green|teal|turquoise|navy|cyan|lime|olive|mint|aqua|emerald|jade|sapphire|chartreuse|cerulean|azure|cobalt|royal blue|sky blue|baby blue|neon green|forest green|sea green|steel blue|powder blue|ultramarine|prussian blue|midnight blue|sage|moss|pine|hunter green|kelly green|denim|periwinkle|indigo|slate)$)
-#   681 | Name a colour with a food, flower or gem in its name   (filter lemon|lime|peach|cherry|rose|olive|mint|plum|salmon|coral|gold|silver|ruby|emerald|sapphire|chocolate|coffee|cream|lavender|lilac|violet|orange|apricot|mustard|wine|berry|jade|amber|pearl|ivory|copper|bronze|honey|caramel|cinnamon|melon|mango|banana|apple|pea|sky|sea|forest|sand|snow|rust|brick|smoke|charcoal|slate|steel)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show colors prints them).
+#   301 | Name a shade of blue or green   (own file: l-colors@301.txt)
+#   681 | Name a colour with a food, flower or gem in its name   (own file: l-colors@681.txt)
 # Then: node tools/curate.js check colors
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class says, most said first: the rainbow and the crayon box, then the "fancy" everyday names, then the
+# light/dark versions and the names from clothes and paint charts.
+blue
+red
+green
+--- 3
+yellow
+purple
+orange
+pink
+black
+white
+brown
+--- 10
+gray
+gold
+silver
+turquoise
+teal
+violet
+indigo
+magenta
+navy
+maroon
+cyan
+lavender
+tan
+beige
+light blue
+lime
+hot pink
+burgundy
+peach
+crimson
+--- 30
+# Past here an answer scores 70: names everyone knows, but few say first.
+aqua
+sky blue
+mint
+coral
+scarlet
+olive
+salmon
+fuchsia
+lilac
+cream
+ivory
+khaki
+emerald
+dark blue
+mauve
+periwinkle
+charcoal
+neon green
+baby blue
+royal blue
+rose gold
+bronze
+copper
+dark green
+light green
+forest green
+ruby
+sapphire
+jade
+amber
+mustard
+plum
+tangerine
+rust
+sage
+chocolate
+lemon
+cobalt
+azure
+aquamarine
+mahogany
+sand
+seafoam
+off white
+hunter green
+midnight blue
+dark red
+dark purple
+light pink
+wine
+cherry
+raspberry
+neon pink
+light purple
+dark brown
+light brown
+dark gray
+light gray
+neon yellow
+neon orange
+caramel
+apricot
+eggplant
+blush
+platinum
+champagne
+brick
+terracotta
+slate
+denim
+pearl
+ebony
+jet
+onyx
+orchid
+cinnamon
+chestnut
+moss
+pine
+canary
+butter
+kelly green
+powder blue
+steel blue
+marigold
+sea green
+eggshell
+brass
+blood red
+electric blue
+mocha
+bubblegum pink
+baby pink
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "I know a fancy one" colours that half the room reaches for.
+chartreuse
+cerulean
+vermilion
+puce
+ochre
+sepia
+taupe
+ultramarine
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real colour names with a story: the painter's cold green, the grey-green of old Chinese glazes, the average
+# colour of the universe, the green of old racing cars, a jeweller's box, two crayon-box classics, and a
+# meadow flower's blue.
+viridian
+celadon
+cosmic latte
+british racing green
+tiffany blue
+sienna
+goldenrod
+cornflower blue
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# ---- more spellings for answers the list already has
+red|redd|pure red|primary red|true red
+blue|bleu|primary blue|pure blue|bule
+green|grean|gren|pure green
+yellow|yelow|yello|yellwo|primary yellow
+orange|ornage|orenge|oragne|ornge
+purple|purpel|pruple|purpal|perple
+pink|pnik|pinke
+black|blak|pitch black|pure black|balck
+white|whit|wite|pure white|plain white|whtie
+brown|browm|borwn|bown
+gray|gery|graey|grey colour|gray color
+gold|golden|metallic gold|gold colour|gold color|golden yellow
+silver|sliver|silvery|metallic silver|silver colour|silver color
+teal|teal blue|teal green
+turquoise|turqoise|turquise|torquoise|turquiose|turquois|turquoise blue|turcoise
+navy|dark navy|navy bleu
+maroon|marroon|maroone|meroon|maroon red
+beige|biege|bage|baige|beige colour
+violet|voilet|violet purple
+indigo|indego|indigo blue
+lavender|lavander|lavendar|lavender purple|lavendor
+magenta|majenta|megenta|magneta
+cyan|cian|cyan blue
+lime|limegreen|lime colour|lime color
+burgundy|burgandy|burgendy|bergundy|burgundi
+crimson|crimsen|crimson red
+scarlet|scarlett
+coral|coral pink|coral orange|living coral|coral red
+peach|peachy|peach colour|peach color|peach orange|peach pink
+salmon|salmon pink|salmon colour|salmon color
+mint|mint green|minty green
+aqua|aqua blue|aqua green
+cream|creme|cream colour|cream color|creamy|cream white
+ivory|ivory white
+khaki|kaki|khakhi|kahki|khaky
+charcoal|charcoal gray|charcoal grey|charcoal black
+mauve|mouve|muave
+lilac|lilack|lylac|lilac purple
+periwinkle|perrywinkle|periwinkel|periwinkle blue|perwinkle|very peri
+fuchsia|fuschia|fushia|fucsia|fuchia|fuchsia pink|fuscia
+emerald|emrald|emerald colour
+jade|jade green
+sapphire|saphire|sapphire blue|saphire blue
+ruby|ruby red
+amber|amber yellow|amber orange
+mustard|mustard yellow|mustard colour
+rust|rusty|rust orange|rust red|rusty red|rust brown
+copper|copper brown|copper red|coppery
+bronze|bronzed
+chartreuse|chartruse|chartruese|chartreuse green|chartreuse yellow
+cerulean|cerulian|cerulean blue|serulean
+azure|azure blue
+sky blue|skyblue
+baby blue|babyblue
+hot pink|hotpink
+neon green|fluorescent green|highlighter green
+forest green|forrest green
+sea green|seagreen
+mahogany|mahagony|mahogany brown
+chocolate|chocolate brown|choclate
+caramel|carmel|caramel brown
+taupe|tope|taup
+sepia|sepia brown|sepia tone
+ochre|yellow ochre|ochre yellow|oker
+sienna|burnt sienna|raw sienna|burnt siena|siena
+vermilion|vermilion red|vermilian|cinnabar|cinnabar red
+carmine|carmine red
+cardinal|cardinal red
+plum|plum purple
+eggplant|eggplant purple|aubergine purple
+orchid|orchid purple|orchid pink
+eggshell|eggshell white|egg shell
+off white|offwhite
+gunmetal|gunmetal gray|gunmetal grey|gun metal|gun metal gray
+onyx|onyx black
+jet|jet black
+ebony|ebony black
+champagne|champagne gold|champaign
+rose gold|rosegold
+blush|blush pink
+tangerine|tangerine orange
+marigold|marigold yellow|marigold orange
+canary|canary yellow
+butter|butter yellow|buttery yellow
+sand|sandy|sand colour|sand color|sand beige
+denim|denim blue|jean blue
+steel blue|steelblue
+powder blue|powderblue
+ultramarine|ultramarine blue|ultra marine
+prussian blue|prussian|berlin blue
+midnight blue|midnight
+sage|sage green
+moss|moss green|mossy green
+hunter green|hunter
+kelly green|kelly
+wine|wine red|red wine
+raspberry|raspberry red|raspberry pink
+cherry|cherry red
+brick|brick red
+terracotta|terracota
+cinnamon|cinnamon brown
+slate|slate colour
+platinum|platinum silver
+pearl|pearlescent
+apricot|apricot orange
+crimson|deep crimson
+# ---- more spellings for answers that came from the data
+dark blue|deep blue
+dark red|deep red
+dark purple|deep purple
+electric blue|neon blue
+aquamarine|aqua marine|aquamarine blue
+blue green|bluegreen|greenish blue|blueish green|green blue
+red violet|violet red
+blood red|blood
+auburn|auburn red
+pistachio green|pistachio colour
+cornflower blue|cornflower colour
+garnet|garnet colour
+tiffany blue|tiffany|tiffany and co blue
+fire engine red|fire truck red|firetruck red|fire red engine
+robin egg blue|robins egg|robin blue
+safety orange|hi vis orange|traffic cone orange|construction orange|hunter orange|high visibility orange
+british racing green|racing green|brg
+school bus yellow|bus yellow|taxi yellow|schoolbus yellow
+international klein blue|klein blue|yves klein blue
+candy apple red|candy red|candy apple
+celadon|celadon green
+saffron|saffron yellow|saffron orange
+pumpkin|pumpkin orange
+camel|camel brown|camel colour
+coffee|coffee brown|coffee colour
+amethyst|amethyst purple
+straw|straw yellow|straw colour
+flame|flame red
+pear|pear green
+cerise|cerise pink
+flax|flaxen
+air force blue|raf blue
+alice blue|aliceblue
+paynes grey|paynes gray
+alizarin crimson|alizarin|madder|madder red
+rosso corsa|ferrari red|racing red|italian racing red
+baker miller pink|drunk tank pink
+coquelicot|poppy red|poppy
+mexican pink|rosa mexicano
+tawny|tawny brown
+russet|russet brown
+old gold|antique gold
+mulberry|mulberry purple
+wheat|wheaten
+vanilla|vanilla white|vanilla cream
+bordeaux|claret red|bordeaux red
+pewter|pewter gray|pewter grey
+anthracite|anthracite gray|anthracite grey|coal black
+slate gray|slate grey colour
+jungle green|jungle
+titanium white|titanium
+yinmn blue|yinmn
+cadmium yellow|cad yellow
+# ---- light, dark, neon and pastel versions of the basics
+Light blue|lightblue|pale blue|lite blue|pastel blue|soft blue
+Light green|lightgreen|pale green|pastel green|lite green|soft green
+Dark green|darkgreen|deep green
+Light pink|lightpink|pale pink|pastel pink|soft pink
+Dark pink|deep pink|deeppink
+Light purple|pale purple|pastel purple|light violet
+Light yellow|pale yellow|pastel yellow|lightyellow
+Dark yellow|deep yellow
+Light orange|pale orange|pastel orange
+Dark orange|darkorange|deep orange
+Light red|pale red
+Light brown|pale brown colour|lightbrown
+Dark brown|darkbrown|deep brown
+Light gray|light grey|lightgray|lightgrey|pale gray|pale grey
+Neon pink|fluorescent pink|highlighter pink|electric pink
+Neon yellow|fluorescent yellow|highlighter yellow|electric yellow|hi vis yellow|high visibility yellow|safety yellow
+Neon orange|fluorescent orange|highlighter orange|electric orange
+Neon purple|electric purple|electric violet
+Neon red
+Bright green
+Bright blue
+Bright yellow
+Bright pink
+Bright orange
+# ---- two-colour names
+Red-orange|red orange|reddish orange|orange red|orangered|orangey red
+Yellow-orange|yellow orange|orange yellow|yellowish orange
+Yellow-green|yellow green|green yellow|greenyellow|yellowgreen
+Blue-violet|blue violet|blueviolet|violet blue|blue purple|bluish purple|purple blue
+Red-brown|reddish brown colour|red brown|brownish red
+Pinkish red|reddish pink
+Purplish blue|blurple
+Greige|grey beige|gray beige
+Black and white|grayscale|greyscale
+# ---- reds and pinks
+Cranberry|cranberry red
+Strawberry|strawberry pink|wild strawberry
+Watermelon|watermelon pink|watermelon red|wild watermelon
+Tomato|tomato red
+Rose red|rose pink|rose colour pink
+Dusty rose|dusty pink|old rose|ashes of roses|dusky pink
+Bubblegum pink|bubblegum|bubble gum pink|bubble gum
+Baby pink|babypink
+Millennial pink|millenial pink
+Flamingo pink|flamingo|pink flamingo
+Carnation pink|carnation
+Cotton candy|cotton candy pink|candy floss pink|candyfloss
+Rouge
+Merlot|merlot red
+Sangria
+Marsala
+Cabernet
+Pomegranate|pomegranate red
+Beet|beetroot|beet red|beetroot red|beetroot purple
+Currant|redcurrant|red currant
+Lipstick red|lipstick
+Barn red
+Chili red|chilli red|chili pepper red|chile red
+Lobster red|lobster
+Firebrick|fire brick
+Indian red|indianred
+Venetian red
+Cadmium red|cad red
+Cadmium orange|cad orange
+Imperial red
+Madder lake|rose lake
+Magenta rose|viva magenta
+Razzmatazz
+Tickle me pink
+Razzle dazzle rose
+Jazzberry jam
+Radical red
+Mauvelous
+Piggy pink|pig pink
+Salmon rose|light salmon|lightsalmon
+Dark salmon|darksalmon
+Light coral|lightcoral
+Misty rose|mistyrose
+Lavender blush|lavenderblush
+Pale violet red|palevioletred
+Medium violet red|mediumvioletred
+Rose quartz
+Rosewood
+Peony|peony pink
+Hibiscus|hibiscus pink|hibiscus red
+Azalea|azalea pink
+Begonia
+Camellia|camellia pink
+Cherry blossom|cherry blossom pink|sakura|sakura pink
+Shell pink|seashell pink
+Ballet pink|ballet slipper|ballet slipper pink
+Powder pink
+Barbie pink
+Schiaparelli pink
+Thulian pink
+French rose
+Tea rose
+Guava|guava pink
+Grapefruit|grapefruit pink|pink grapefruit
+Punch|fruit punch
+Persimmon
+Paprika
+Cayenne
+Chestnut red|maroon brown
+Garnet rose|rhodolite
+Carnation red
+Crimson lake
+Ruby wine|ruby port|port|port wine
+Mahogany red|redwood
+Lust red|lust
+# ---- oranges and yellows
+Burnt orange|burntorange
+Carrot orange|carrot
+Peach fuzz
+Cantaloupe|melon|cantaloupe orange|melon orange
+Papaya|papaya orange|papaya whip|papayawhip
+Mango|mango orange|mango yellow|mango tango
+Nectarine
+Clementine
+Orange peel
+Atomic tangerine
+Neon carrot
+Macaroni and cheese|mac and cheese
+Ginger|ginger orange
+Copper orange|copper penny
+Tiger orange|tiger
+Tiger lily
+Amber gold|honey amber
+Honey|honey yellow|honey gold|honey colour
+Butterscotch
+Toffee
+Banana|banana yellow|banana mania
+Sunflower|sunflower yellow
+Daffodil|daffodil yellow
+Buttercup|buttercup yellow
+Dandelion|dandelion yellow
+Primrose|primrose yellow
+Goldenrod|golden rod
+Dark goldenrod|darkgoldenrod
+Pale goldenrod|palegoldenrod|light goldenrod|lightgoldenrodyellow
+Sunshine yellow|sunshine|sunny yellow|sun yellow
+Sunglow
+Laser lemon
+Unmellow yellow
+Lemon chiffon|lemonchiffon
+Cornsilk|corn silk
+Cream yellow colour|custard|custard yellow
+Egg yolk|yolk
+Blonde|blond
+Strawberry blonde|strawberry blond
+Brass|brassy
+Topaz|topaz yellow
+Sulphur|sulfur|sulphur yellow|sulfur yellow
+Chrome yellow
+Yellow gold
+Bumblebee yellow|bumblebee
+Pineapple|pineapple yellow
+Corn yellow|corn colour
+Mimosa
+Curry|curry yellow
+Turmeric
+Moccasin
+Navajo white|navajowhite
+Bisque
+Peach puff|peachpuff
+Blanched almond|blanchedalmond
+Almond
+# ---- greens
+Seafoam|seafoam green|sea foam|sea foam green|seafoam blue
+Avocado|avocado green
+Pea green|pea soup green|pea
+Apple green|green apple|granny smith apple|granny smith
+Fern green|fern
+Grass green|grass
+Lawn green|lawngreen
+Leaf green|leaf
+Shamrock|shamrock green|clover|clover green|irish green
+Bottle green
+Army green|military green|olive drab|olivedrab|army
+Dark olive green|darkolivegreen|dark olive
+Camouflage green|camo green
+Malachite|malachite green
+Verdigris
+Eucalyptus|eucalyptus green
+Juniper|juniper green
+Basil|basil green
+Spearmint|spearmint green
+Mint cream|mintcream
+Honeydew|honeydew green
+Kiwi|kiwi green
+Asparagus|asparagus green
+Artichoke|artichoke green
+Celery|celery green
+Cucumber green|cucumber
+Lettuce green|lettuce
+Wasabi|wasabi green
+Matcha|matcha green
+Pickle green|pickle
+Emerald isle green|paris green
+Hookers green
+Sap green
+Phthalo green|pthalo green|thalo green
+Chrome green
+Cadmium green
+Bright lime|electric lime|neon lime
+Inchworm
+Screamin green|screaming green
+Mountain meadow
+Tropical rain forest|rainforest green
+Dark sea green|darkseagreen
+Medium sea green|mediumseagreen
+Light sea green|lightseagreen
+Medium spring green|mediumspringgreen
+Medium aquamarine|mediumaquamarine
+Pale turquoise|paleturquoise|light turquoise
+Dark turquoise|darkturquoise
+Medium turquoise|mediumturquoise
+Dark cyan|darkcyan
+Light cyan|lightcyan
+Mantis
+Myrtle green|myrtle
+Laurel green|laurel
+Ivy green|ivy
+Cactus green|cactus
+Evergreen
+Spruce|spruce green
+Emerald city green|oz green
+Frog green|frog
+Lizard green
+Parrot green
+Peacock green
+Dartmouth green
+Harlequin|harlequin green
+Absinthe green
+Bud green
+Tea green
+Mint julep
+Eau de nil|nile green
+Duck egg|duck egg blue|duck egg green
+Petrol|petrol blue|petrol green
+Greenery
+Neon lime green|slime green|slime
+Zucchini green|courgette green
+# ---- blues
+Cornflower crayon blue|light cornflower blue
+Cadet blue|cadetblue
+Dodger blue|dodgerblue
+Carolina blue|tar heel blue|unc blue
+Oxford blue
+Cambridge blue
+Yale blue
+Duke blue
+French blue
+Federal blue
+True navy|ink blue|inky blue
+Peacock blue|peacock
+Ocean blue|ocean|sea blue|ocean colour
+Lapis lazuli|lapis|lapis blue
+Ice blue|icy blue|glacier blue|arctic blue|frost blue
+Blueberry|blueberry blue
+Pacific blue
+Wild blue yonder
+Blizzard blue
+Blue bell|bluebell
+Slate blue|slateblue
+Dark slate blue|darkslateblue
+Medium slate blue|mediumslateblue
+Light steel blue|lightsteelblue
+Light sky blue|lightskyblue
+Deep sky blue|deepskyblue
+Medium blue|mediumblue
+Phthalo blue|pthalo blue|thalo blue
+Manganese blue
+Delft blue|delft
+Wedgwood blue|wedgwood
+China blue
+Persian indigo
+Zaffre
+Smalt
+Cobalt teal|cobalt turquoise
+Azure mist
+Baby blue eyes
+Bondi blue
+Capri blue|capri
+Caribbean blue
+Mediterranean blue
+Aegean blue|aegean
+Classic blue
+Serenity
+Liberty blue|liberty
+Space cadet
+Sonic blue
+Facebook blue
+Twitter blue
+Azure sky|celeste|celeste blue|bianchi green
+Stone blue|stonewash|stonewashed blue
+Uranian blue
+Picton blue
+Blue sapphire
+Teal blue green|dark teal|deep teal
+Light teal
+# ---- purples
+Grape|grape purple
+Royal purple
+Tyrian purple|imperial purple
+Wisteria
+Iris|iris purple
+Heather|heather purple
+Boysenberry
+Blackberry|blackberry purple
+Blackcurrant|black currant|cassis
+Fig|fig purple
+Purple heart
+Purple mountains majesty|purple mountain majesty
+Vivid violet
+Ultra violet|ultraviolet
+Rebecca purple|rebeccapurple
+Medium purple|mediumpurple
+Medium orchid|mediumorchid
+Dark orchid|darkorchid
+Dark violet|darkviolet
+Dark magenta|darkmagenta
+African violet
+Pansy|pansy purple
+Petunia
+Hyacinth
+Crocus
+Lupine
+Radiant orchid
+Mardi gras purple|mardi gras
+Dioxazine purple|dioxazine
+Quinacridone magenta|quinacridone
+Manganese violet
+Cobalt violet
+Mauveine|perkins mauve
+Grape jelly|grape soda
+Purple pizzazz
+Electric indigo
+Dusty purple|dusty lavender
+Pale lavender|light lavender
+English lavender
+Cadbury purple
+# ---- browns and tans
+Hazel|hazelnut|hazel brown
+Walnut|walnut brown
+Cocoa|cocoa brown|cacao
+Mocha|mocha brown|mocha mousse
+Espresso|espresso brown
+Latte|latte brown
+Cappuccino
+Cognac
+Whiskey|whisky
+Nutmeg
+Gingerbread
+Peanut|peanut butter|peanut brown
+Pecan
+Maple|maple brown
+Oak|oak brown
+Teak
+Walnut wood brown|wenge
+Cedar|cedar brown
+Sandalwood
+Driftwood
+Saddle brown|saddlebrown|saddle
+Sandy brown|sandybrown
+Rosy brown|rosybrown
+Burlywood|burly wood
+Peru
+Buff
+Bistre|bister
+Van dyke brown|vandyke brown
+Coyote brown|coyote
+Beaver
+Sable
+Tumbleweed
+Fuzzy wuzzy|fuzzy wuzzy brown
+Antique brass
+Bole
+Burnt orange brown|cocoa bean
+Brunette
+Sorrel
+Bay
+Palomino
+Buckskin
+Dun
+Mud|mud brown|muddy brown
+Dirt|dirt brown|earth|earth brown|earthy brown
+Clay|clay brown|clay red
+Sandstone
+Desert tan|desert
+Toast|toasted
+Biscuit|biscotti
+Oatmeal
+Mushroom
+Truffle
+Tobacco brown
+Leather|leather brown
+Chocolate milk|milk chocolate
+Dark chocolate
+Kobicha
+Taupe gray|taupe grey
+Stone|stone gray|stone grey
+Putty
+Bone|bone white
+Linen
+Parchment|papyrus
+Manila|manilla
+Cardboard|cardboard brown
+# ---- whites
+Snow|snow colour|snowy white
+Alabaster
+Chalk|chalk white
+Porcelain
+Milk|milky white|milk white
+Antique white|antiquewhite
+Ghost white|ghostwhite
+Floral white|floralwhite
+White smoke|whitesmoke
+Old lace|oldlace
+Navajo cream|cream white colour
+Magnolia
+Lily white|lily
+Cotton|cotton white
+Paper white
+Frost|frosted white|frost white
+Bright white|optic white|brilliant white
+Warm white|soft white
+Coconut|coconut white
+Rice|rice white
+Marshmallow
+Cloud white|cloud|cloud dancer
+Dove white|dove
+Swan white
+Lace
+Opal|opalescent
+Moonstone
+# ---- greys and blacks
+Ash|ash gray|ash grey|ashen
+Smoke|smoke gray|smoke grey|smoky gray|smoky grey
+Steel gray|steel grey|steel
+Graphite
+Dove gray|dove grey
+Battleship gray|battleship grey
+Cool gray|cool grey
+Warm gray|warm grey
+Dim gray|dimgray|dim grey
+Gainsboro
+Light slate gray|lightslategray|light slate grey
+Dark slate gray|darkslategray|dark slate grey
+Ultimate gray|ultimate grey
+Timberwolf
+Manatee
+Outer space
+Shadow|shadow gray
+Iron gray|iron grey|iron
+Lead|lead gray|lead grey
+Nickel
+Chrome|chrome silver
+Titanium gray|titanium grey
+Aluminum|aluminium
+Cement|cement gray|concrete|concrete gray|concrete grey
+Stormy gray|storm gray|storm grey|storm cloud|stormcloud
+Mouse gray|mouse grey|mousy
+Elephant gray|elephant grey
+Shark gray|shark grey
+Silver sand
+Fog|fog gray|mist|misty gray
+Oyster|oyster gray|oyster white
+Greige stone|pebble|pebble gray
+Obsidian
+Raven|raven black
+Ink|ink black|inky
+Soot|sooty
+Licorice|liquorice|licorice black
+Midnight black
+Vantablack|vanta black
+Ivory black
+Lamp black|lampblack
+Mars black
+Carbon black|carbon
+Black olive
+Off black|soft black
+Matte black|matt black
+Black cherry
+# ---- metallics and specials
+Metallic|metallic colour
+Rose pink gold|pink gold
+White gold
+Bronze gold|antique bronze
+Gold leaf|gilt
+Pyrite|fools gold
+Steel silver|stainless steel
+Mercury|quicksilver
+Iridescent
+Holographic
+Translucent pearl|mother of pearl|nacre
+# ---- named by a place, a team or a thing
+Pompadour
+Robin red|robin redbreast
+Post office red|pillar box red|postbox red|royal mail red
+Signal red|traffic red|stop sign red
+Coca cola red|coke red
+Harvard crimson
+Texas orange|burnt orange texas
+Princeton orange
+Syracuse orange
+Dutch orange|oranje
+International orange|golden gate orange
+John deere green
+Kermit green|kermit
+Hulk green
+Shrek green
+Minion yellow
+Lego yellow
+Post it yellow|canary post it
+Highlighter|highlighter colour
+Traffic yellow|caution yellow|warning yellow
+Taxi cab yellow|cab yellow
+Tennis ball yellow|tennis ball green|optic yellow
+Stoplight green|traffic green|go green

@@ -2,29 +2,619 @@ list: cold_places
 # Curated answers for the list "cold_places" (bank file l-cold_places.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   411 | Name a place on Earth that is really cold
-# One answer per line, in any spelling the list accepts (node tools/curate.js show cold_places prints them).
-# Then: node tools/curate.js check cold_places
+#
+# What counts. An open question: any real place on Earth that is known for hard cold, all year or every
+# winter. Countries, regions, towns, mountains, seas, islands and research stations all count, and so do a few
+# kinds of place a player may type instead of a name (a glacier, a mountaintop, the tundra, the deep ocean).
+# What does not: places that are only cool or rainy (England, Seattle, San Francisco), places off the Earth,
+# places from stories, and jokes about a freezer.
+#
+# The list had 129 hand-written answers and no data. The [add] section brings it to several hundred, grouped by
+# part of the world. Scoring: places 1 to 3 of [said] score 10, 4 to 10 score 30, 11 to 30 score 50 and the
+# rest of the said list 70. Everything a line does not name is deep (90): the hand-written answers of weight
+# 1 and 2 that are left off the said list, and all the adds that are not named.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The answers nearly everyone starts with.
+antarctica
+alaska
+north pole
+--- 3
+russia
+canada
+siberia
+greenland
+iceland
+south pole
+arctic
+--- 10
+# Cold countries, the famous mountains, and the cold corners of North America that students live in or near.
+norway
+mount everest
+sweden
+minnesota
+finland
+chicago
+moscow
+himalayas
+alps
+switzerland
+maine
+michigan
+new york
+montana
+north dakota
+wisconsin
+colorado
+arctic ocean
+tundra
+boston
+--- 30
+vermont
+buffalo
+toronto
+montreal
+quebec
+denmark
+scotland
+mongolia
+tibet
+anchorage
+fairbanks
+new hampshire
+wyoming
+south dakota
+idaho
+detroit
+cleveland
+minneapolis
+rocky mountains
+yukon
+nunavut
+northwest territories
+winnipeg
+ottawa
+edmonton
+calgary
+illinois
+ohio
+iowa
+nebraska
+denver
+utah
+massachusetts
+pennsylvania
+new england
+midwest
+great lakes
+green bay
+milwaukee
+ontario
+patagonia
+andes
+nepal
+k2
+mount kilimanjaro
+denali
+reykjavik
+helsinki
+oslo
+stockholm
+st petersburg
+scandinavia
+ukraine
+poland
+kazakhstan
+north korea
+austria
+estonia
+latvia
+lithuania
+belarus
+southern ocean
+hudson bay
+aspen
+juneau
+saskatchewan
+manitoba
+alberta
+newfoundland
+hokkaido
+mount fuji
+yellowstone
+polar ice caps
+the poles
+glacier
+mountaintop
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The trivia answers: the coldest village, the coldest city, the coldest reading ever taken, the coldest
+# capital, the Arctic islands with the seed vault, Santa's home region, the frozen mining city and the big
+# Antarctic base.
+oymyakon
+yakutsk
+vostok station
+ulaanbaatar
+svalbard
+lapland
+norilsk
+mcmurdo station
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real cold spots with a story. Verkhoyansk shares the title "Pole of Cold" with Oymyakon. Longyearbyen is the
+# most northerly town in the world and Alert the most northerly place where people live all year. Snag in the
+# Yukon holds North America's record low (about minus 63 C in 1947). Embarrass is the cold spot of Minnesota and
+# Coldfoot a truck stop north of the Arctic Circle in Alaska, both with names to match. Ifrane in Morocco holds
+# Africa's record low, and Mauna Kea is the Hawaiian volcano that gets snow.
+verkhoyansk
+longyearbyen
+alert
+snag
+embarrass
+coldfoot
+ifrane
+mauna kea
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Nothing needed: the hand-written answers of weight 3 and up are all on the said list or lures, and those of
+# weight 1 and 2 that no line names (Harbin, Tromso, Yellowknife, Ushuaia, International Falls and the like) are
+# deep already.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# More spellings for answers the list has (regions people type the long way, other names, common slips).
+antarctica|antarctic|antartica|antartic|antarctic circle
+arctic|artic|artic circle
+north pole|geographic north pole
+south pole|geographic south pole
+canada|northern canada|canadian arctic|arctic canada|north canada
+russia|northern russia|russian arctic
+alaska|northern alaska
+norway|northern norway
+sweden|northern sweden
+finland|northern finland
+minnesota|northern minnesota
+maine|northern maine
+michigan|northern michigan
+greenland|greenland ice sheet|greenland ice cap|kalaallit nunaat
+siberia|sibera|syberia
+mount everest|mount everst|everest summit|top of mount everest|top of everest|everest base camp
+himalayas|himalaya|himalayan mountains|himilayas|hymalayas
+alps|swiss alps|french alps|austrian alps|italian alps
+rocky mountains|rocky mountain|canadian rockies
+st petersburg|saint petersberg|st petersberg
+quebec|quebec city
+tundra|arctic tundra|frozen tundra
+barrow|point barrow
+vostok station|vostok base|vostok research station|lake vostok
+mcmurdo station|mcmurdo base|mcmurdo sound
+denali|mount denali|mt denali|mount mckinley|mt mckinley|mckinley
+falkland islands|falklands|malvinas
+faroe islands|faroes|faeroe islands
+south georgia|south georgia island
+ural mountains|ural
+lake baikal|baikal
+kamchatka|kamchatka peninsula
+upper peninsula|upper peninsula of michigan
+new york|upstate new york|new york state|new york city|nyc
+tromso|tromsoe
+mont blanc|mount blanc|monte bianco
+northwest territories|north west territories|nwt
+newfoundland|newfoundland and labrador
+ulaanbaatar|ulan bator|ulaan bator|ulan bataar|ulanbator
+astana|nur sultan|nursultan
+oymyakon|oimyakon|omyakon|oymiakon|oymakon
+nuuk|godthab
+iqaluit|frobisher bay
+k2|mount k2|mt k2
+andes|andes mountains
+ladakh|ladak
+tibet|tibetan plateau
+mongolia|outer mongolia
+lapland|finnish lapland|swedish lapland
+svalbard|spitsbergen|spitzbergen
+scotland|scottish highlands
+tierra del fuego|tierra del fuego argentina
+rovaniemi|santa claus village
+yakutsk|yakutia|sakha|sakha republic
+norilsk|norilsk russia
+murmansk|murmansk russia
+harbin|haerbin|harbin ice festival
+sapporo|sapporo snow festival
+
+# New answers. Kinds of place first.
+Polar Ice Caps|ice caps|ice cap|polar ice cap|polar caps|ice sheet|polar ice
+The Poles|poles|polar regions|polar region|both poles
+Glacier|glaciers|a glacier|on a glacier
+Mountaintop|mountain top|top of a mountain|mountain tops|mountain peak|mountain peaks|mountain summit|high mountains|mountains
+Iceberg|icebergs|an iceberg|on an iceberg
+Taiga|boreal forest
+Deep Ocean|deep sea|ocean floor|bottom of the ocean|bottom of the sea|sea floor|seabed|mariana trench|marianas trench|ocean depths
+
+# Antarctica and the far south.
+Antarctic Peninsula
+East Antarctic Plateau|antarctic plateau|polar plateau|east antarctica
+Dome Argus|dome a
+Dome Fuji|dome f
+Concordia Station|concordia|dome c|dome charlie
+Amundsen-Scott South Pole Station|amundsen scott station|south pole station|amundsen scott
+Halley Research Station|halley station|halley
+Palmer Station
+Rothera Research Station|rothera station|rothera
+Scott Base
+Mawson Station|mawson
+Casey Station
+Davis Station
+Esperanza Base|esperanza
+Villa Las Estrellas
+Ross Ice Shelf
+Ross Sea
+Ross Island
+Weddell Sea
+Larsen Ice Shelf
+Mount Erebus|erebus|mt erebus
+Vinson Massif|mount vinson|mt vinson|vinson
+Transantarctic Mountains
+McMurdo Dry Valleys|dry valleys
+Commonwealth Bay
+Thwaites Glacier|doomsday glacier
+Lambert Glacier
+Beardmore Glacier
+Queen Maud Land|dronning maud land
+Marie Byrd Land
+Deception Island
+Elephant Island
+King George Island
+South Shetland Islands|south shetlands
+South Orkney Islands|south orkneys
+South Sandwich Islands
+Bouvet Island|bouvetoya
+Heard Island|heard island and mcdonald islands
+Kerguelen Islands|kerguelen|desolation islands
+Macquarie Island
+Drake Passage
+Cape Horn
+
+# The Arctic: seas, islands and Greenland.
+Longyearbyen|longyearbyn|longyearben|longyearbyen svalbard
+Ny-Alesund|ny alesund
+Barentsburg
+Jan Mayen
+Bear Island|bjornoya
+Franz Josef Land
+Novaya Zemlya
+Severnaya Zemlya
+Wrangel Island
+New Siberian Islands
+Diomede Islands|little diomede|big diomede|diomede
+Barents Sea
+Kara Sea
+Laptev Sea
+East Siberian Sea
+Chukchi Sea
+Beaufort Sea
+Bering Sea
+Bering Strait
+Baffin Bay
+Davis Strait
+Greenland Sea
+White Sea
+Sea of Okhotsk
+Gulf of Bothnia
+Baltic Sea
+Northwest Passage
+Ilulissat
+Qaanaaq|thule
+Pituffik Space Base|thule air base|pituffik
+Kangerlussuaq
+Summit Station|summit camp
+Ittoqqortoormiit|scoresbysund|ittoqqortormiit
+Tasiilaq
+Sisimiut
+Upernavik
+Uummannaq
+
+# Canada.
+Alert|alert nunavut
+Eureka|eureka nunavut
+Resolute|resolute bay
+Grise Fiord
+Pond Inlet
+Cambridge Bay
+Rankin Inlet
+Arctic Bay
+Baker Lake
+Igloolik
+Pangnirtung
+Kugluktuk
+Devon Island
+Victoria Island
+Banks Island
+Axel Heiberg Island
+Dawson City|dawson
+Klondike|the klondike
+Inuvik
+Tuktoyaktuk
+Old Crow
+Norman Wells
+Snag|snag yukon
+Mount Logan
+Great Slave Lake
+Great Bear Lake
+Fort McMurray
+Thompson
+Thunder Bay
+Sudbury
+Timmins
+Saskatoon
+Regina
+Ontario|northern ontario
+Kuujjuaq
+Nunavik
+Labrador City
+Goose Bay|happy valley goose bay
+Banff
+Lake Louise
+Jasper
+Columbia Icefield
+Whistler
+
+# Alaska.
+Kotzebue
+Bethel
+North Slope
+Brooks Range
+Fort Yukon
+Tok
+Deadhorse
+Prospect Creek
+Coldfoot|cold foot|coldfoot alaska
+Arctic Village
+Kaktovik
+Point Hope
+Valdez
+Gates of the Arctic|gates of the arctic national park
+Arctic National Wildlife Refuge|anwr
+Glacier Bay
+Mendenhall Glacier
+
+# The rest of the United States.
+Embarrass|embarrass minnesota|embarass|embarras
+Bemidji
+Saint Paul|st paul
+Bismarck
+Grand Forks
+Minot
+Sioux Falls
+Butte
+Bozeman
+Helena
+West Yellowstone
+Rogers Pass
+Big Sky
+Glacier National Park
+Yellowstone|yellowstone national park
+Jackson Hole|jackson wyoming
+Grand Tetons|teton range|tetons|grand teton
+Sun Valley
+Leadville
+Gunnison
+Fraser
+Vail
+Breckenridge
+Telluride
+Steamboat Springs
+Alamosa
+Pikes Peak
+Denver
+Park City
+Peter Sinks
+Utah
+Mount Rainier|mt rainier
+Caribou
+Burlington
+Stowe
+Killington
+Saranac Lake
+Lake Placid
+Adirondacks|adirondack mountains
+Syracuse
+Rochester
+Erie
+Green Bay|lambeau field
+Milwaukee
+Madison
+Marquette
+Sault Ste. Marie|sault ste marie|sault saint marie
+Mackinac Island
+Lake Superior
+Lake Michigan
+Great Lakes
+Omaha
+Des Moines
+Illinois
+Iowa
+Nebraska
+Ohio
+Massachusetts
+Pennsylvania
+New England
+Midwest|upper midwest|midwestern united states
+Mauna Kea|mauna kea hawaii|maunakea
+
+# The Nordic countries.
+Scandinavia
+Akureyri
+Vatnajokull|vatnajokull glacier
+Kiruna
+Abisko
+Jukkasjarvi|icehotel|ice hotel
+Jokkmokk
+Lulea
+Umea
+Hammerfest
+Kirkenes
+Narvik
+Alta
+Karasjok
+Kautokeino
+Roros
+Finnmark
+Lofoten|lofoten islands
+North Cape|nordkapp
+Bodo
+Trondheim
+Oulu
+Inari
+Ivalo
+Sodankyla
+Kemi
+Kittila
+Utsjoki
+Kuusamo
+
+# The rest of Europe.
+Zermatt
+St. Moritz|st moritz|saint moritz|sankt moritz
+Davos
+Chamonix
+Innsbruck
+Jungfraujoch|jungfrau|top of europe
+Zugspitze
+Eiger
+Aletsch Glacier
+Dolomites
+Pyrenees
+Carpathian Mountains|carpathians
+Tatra Mountains|tatras|high tatras
+Zakopane
+Mount Elbrus|elbrus|mt elbrus
+Caucasus Mountains|caucasus
+Cairngorms|cairngorm mountains
+Ben Nevis
+Braemar
+Aviemore
+Shetland|shetland islands
+Baltic States|baltics
+Tallinn
+Riga
+Vilnius
+Minsk
+Warsaw
+Kyiv|kiev
+
+# Russia.
+Verkhoyansk|verhoyansk|verkoyansk|verkhoyansk russia
+Arkhangelsk|archangel
+Vorkuta
+Salekhard
+Karelia
+Kola Peninsula
+Magadan
+Kolyma
+Chukotka
+Anadyr
+Pevek
+Tiksi
+Dikson
+Dudinka
+Khatanga
+Krasnoyarsk
+Irkutsk
+Omsk
+Tomsk
+Yekaterinburg|ekaterinburg
+Perm
+Chita
+Ulan-Ude|ulan ude
+Khabarovsk
+Vladivostok
+Surgut
+Tyumen
+Novy Urengoy
+Mirny
+Yamal Peninsula|yamal
+Taymyr Peninsula|taymyr|taimyr
+Sakhalin
+Altai Mountains|altai
+Russian Far East
+
+# The rest of Asia.
+Lhasa
+Kangchenjunga|kanchenjunga
+Lhotse
+Annapurna
+Nanga Parbat
+Karakoram|karakoram range
+Hindu Kush
+Pamir Mountains|pamirs|pamir
+Tian Shan|tien shan
+Siachen Glacier|siachen
+Dras|drass
+Kargil
+Kashmir
+Gulmarg
+Spiti Valley|spiti
+Manali
+Shimla
+Sikkim
+Skardu
+Gilgit-Baltistan|gilgit
+Tajikistan
+Bhutan
+Heilongjiang
+Mohe
+Inner Mongolia
+Manchuria|northeast china|northern china|dongbei
+Changchun
+Qinghai
+Gobi Desert|gobi
+Asahikawa
+Niseko
+Nagano
+Mount Fuji|fuji|mt fuji
+Pyeongchang
+Erzurum
+Kars
+Mount Ararat|ararat
+
+# South America.
+Punta Arenas
+Puerto Williams
+Strait of Magellan
+Torres del Paine
+Perito Moreno Glacier|perito moreno
+El Calafate
+Southern Patagonian Ice Field
+Aconcagua|mount aconcagua
+Bariloche|san carlos de bariloche
+Altiplano
+El Alto
+
+# Africa.
+Ifrane|ifrane morocco|ifran
+Atlas Mountains|atlas
+Mount Kenya
+Rwenzori Mountains|rwenzori|mountains of the moon
+Lesotho
+Drakensberg|drakensberg mountains
+Sutherland
+
+# Australia, New Zealand and the Pacific.
+Mount Cook|aoraki|aoraki mount cook|mt cook
+Southern Alps
+Queenstown
+Franz Josef Glacier|franz josef
+Fox Glacier
+Snowy Mountains
+Mount Kosciuszko|kosciuszko|mt kosciuszko
+Thredbo
+Perisher
+Charlotte Pass
+Tasmania
+Puncak Jaya|carstensz pyramid
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Nothing to drop: the list has no data answers.
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+# Nothing to rename: the hand-written answers already have their proper names.

@@ -1,22 +1,231 @@
 prompt: 463 | Name a tree that grows fruit or nuts you can eat
-# List "trees", filter ^(apple|cherry|lemon|orange|peach|pear|plum|mango|avocado|coconut palm|date palm|olive|fig|walnut|chestnut|hickory|almond|pecan|hazel|persimmon|pomegranate|quince|crabapple|mulberry|breadfruit|tamarind|cacao|oak|beech)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "trees". The filter is a hand-written list of 29 names and misses most fruit and nut trees, so [add] lets the
+# rest in: citrus, stone fruit, tropical fruit, nut trees, the pines with edible nuts, and the named species and
+# varieties the data has (sweet cherry, black walnut, Granny Smith). Banana is left out on purpose: the plant is a
+# giant herb, not a tree.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the lunchbox fruit, then the nuts, then the trees people need a second to think of.
+apple
+orange
+cherry
+--- 3
+peach
+pear
+lemon
+coconut palm
+mango
+plum
+walnut
+--- 10
+fig
+olive
+avocado
+palm
+key lime
+almond
+pecan
+chestnut
+apricot
+grapefruit
+pomegranate
+date palm
+hazel
+cashew
+oak
+pistachio
+papaya
+tangerine
+pine
+mulberry
+--- 30
+nectarine
+hickory
+persimmon
+crabapple
+cacao
+quince
+beech
+tamarind
+breadfruit
+black walnut
+elder
+pomelo
+blood orange
+sweet cherry
+hawthorn
+nutmeg
 
 [lure]
+# The fruit and nuts people pick to be clever.
+durian
+jackfruit
+macadamia
+brazil nut
+lychee
+kumquat
+starfruit
+guava
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real trees with fruit or nuts you can eat that few people think of: the custard-like pawpaw of the eastern US, the
+# medlar and loquat, the jujube (red date), carob pods, the monkey puzzle's big seeds, the strawberry tree, and the
+# pinyon pine that pine nuts come from.
+pawpaw
+medlar
+loquat
+jujube
+carob
+monkey puzzle
+strawberry tree
+pinyon pine
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# Answers that count for THIS prompt whatever its filter says (all are answers of the list).
+palm
+pine
+key lime
+apricot
+grapefruit
+tangerine
+nectarine
+papaya
+cashew
+pistachio
+macadamia
+brazil nut
+guava
+lychee
+kumquat
+durian
+jackfruit
+starfruit
+black walnut
+elder
+pomelo
+citron
+yuzu
+bergamot
+calamondin
+bitter orange
+blood orange
+longan
+rambutan
+mangosteen
+loquat
+medlar
+jujube
+carob
+soursop
+cherimoya
+sugar apple
+sapodilla
+mamey sapote
+canistel
+lucuma
+jabuticaba
+feijoa
+tamarillo
+ackee
+kola nut
+shea
+candlenut
+butternut
+heartnut
+bael
+amla
+jamun
+rose apple
+langsat
+santol
+breadnut
+noni
+star apple
+ice cream bean
+blackthorn
+juneberry
+serviceberry
+cornelian cherry
+mayhaw
+moringa
+pinyon pine
+stone pine
+korean pine
+marula
+kakadu plum
+quandong
+finger lime
+bunya
+sea grape
+cocoplum
+barbados cherry
+surinam cherry
+pili nut
+nutmeg
+pawpaw
+ginkgo
+monkey puzzle
+strawberry tree
+baobab
+hawthorn
+chinese haw
+rowan
+sweet cherry
+sour cherry
+black cherry
+european plum
+chinese pear
+black mulberry
+white mulberry
+red mulberry
+american persimmon
+cherry plum
+damson
+greengage
+mirabelle plum
+fuji apple
+granny smith apple
+williams pear
+cox orange
+bosc pear
+conference pear
+anjou pear
+alphonso mango
+pluot
+flat peach
+black sapote
+mabolo
+salak
+acai palm
+peach palm
+date plum
+american plum
+canadian plum
+beach plum
+chickasaw plum
+chokecherry
+chinese chestnut
+japanese chestnut
+american chestnut
+sweet chestnut
+chinquapin
+shagbark hickory
+shellbark hickory
+mockernut hickory
+japanese walnut
+chinese plum
+hog plum
+indian almond
+toddy palm
+double coconut
+african oil palm
+sugar palm
+jelly palm
+kwini
+bachang
+bambangan
+kasturi
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
