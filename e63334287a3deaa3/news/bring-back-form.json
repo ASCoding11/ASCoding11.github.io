@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Ask for a game back",
+  "tags": [
+    "Feedback"
+  ],
+  "items": [
+    "Miss a game we took away? At the end of the games, pick it from the list and ask for it back.",
+    "You can also say what you'd change in it.",
+    "It's at the bottom of the games on the phone page too."
+  ],
+  "es": {
+    "Ask for a game back": "Pide que vuelva un juego",
+    "Feedback": "Sugerencias",
+    "Miss a game we took away? At the end of the games, pick it from the list and ask for it back.": "¿Extrañas un juego que quitamos? Al final de los juegos, elígelo de la lista y pide que vuelva.",
+    "It's at the bottom of the games on the phone page too.": "También está al final de los juegos en la página para el teléfono.",
+    "You can also say what you'd change in it.": "También puedes decir qué le cambiarías."
+  }
+}
