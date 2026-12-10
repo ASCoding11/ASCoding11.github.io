@@ -1,0 +1,2000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="/e63334287a3deaa3/ringout/es.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ringout</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16121f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Ringout: one canvas draws the ring, both wrestlers and every effect. The score bug along the top, the menus,
+   the touch controls and the results are HTML over it. */
+:root{
+  --bg:#16121f;
+  --ink:#fff5ea;
+  --ink-2:rgba(255,245,234,.74);
+  --ink-3:rgba(255,245,234,.5);
+  --line:rgba(255,245,234,.16);
+  --acc:#ff9b3d;
+  --acc-2:#ffc15e;
+  --p1:#ff6a3d;
+  --p2:#3cb4ff;
+  --good:#6ef0a0;
+  --panel:rgba(26,22,40,.97);
+  --f-d:'Lilita One','Arial Black',system-ui,sans-serif;
+  --f-u:'Nunito',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);overscroll-behavior:none}
+body{font-family:var(--f-u);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc-2);outline-offset:2px}
+
+/* Top bar: back, the score bug, pause and sound */
+#bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:flex-start;gap:8px;
+  padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));pointer-events:none}
+#bar>*{pointer-events:auto}
+#back{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 13px 0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(14,12,24,.6);color:var(--ink);text-decoration:none;font:800 15px var(--f-u);flex:none}
+#back:hover{background:rgba(255,255,255,.12)}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(14,12,24,.6);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.ib:hover{background:rgba(255,255,255,.12)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ib .off{display:none}
+body.muted .ib .on{display:none}
+body.muted .ib .off{display:block}
+#mid{flex:1;min-width:0;display:flex;justify-content:center;pointer-events:none}
+body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
+
+/* The score bug: names, bouts won (pips) and stamina */
+#hud{display:flex;align-items:stretch;border-radius:14px;overflow:hidden;background:rgba(14,12,24,.8);border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.tm{position:relative;display:flex;align-items:center;gap:9px;padding:5px 12px 10px;min-width:130px}
+.tm.a{justify-content:flex-end;border-left:5px solid var(--p1)}
+.tm.b{justify-content:flex-start;border-right:5px solid var(--p2)}
+.tm .nm{font:400 16px/1 var(--f-d);letter-spacing:.04em;color:var(--ink);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.pips{display:flex;gap:4px}
+.pips i{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:block}
+.pips i.on{background:var(--acc-2);border-color:var(--acc-2);box-shadow:0 0 8px rgba(255,193,94,.6)}
+.tm .stb{position:absolute;left:12px;right:12px;bottom:3px;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.tm .stb i{display:block;height:100%;width:100%;border-radius:99px;background:#6ef0a0;transition:background .2s}
+.tm .stb i.mid{background:#ffd24a}
+.tm .stb i.low{background:#ff6f5a}
+.tm.flash .pips{animation:pflash .7s ease-out}
+@keyframes pflash{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.md{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 12px 5px;min-width:86px;background:rgba(255,255,255,.05)}
+#boutN{font:400 20px/1 var(--f-d);letter-spacing:.03em;white-space:nowrap}
+#sub{font:900 10.5px/1.2 var(--f-u);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;margin-top:2px}
+#sub.warn{color:#ff8f7a}
+
+/* Overlays */
+.ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(10,8,20,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.panel{width:min(460px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;
+  background:linear-gradient(180deg,rgba(44,36,66,.97),rgba(24,20,38,.97));box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);text-align:center}
+.panel h2{margin:0 0 10px;font:400 30px/1.1 var(--f-d);letter-spacing:.02em;color:var(--acc-2)}
+.panel p{margin:0 0 10px;color:var(--ink-2);font-size:15px;line-height:1.45}
+.panel ul{margin:0 0 12px;padding:0 0 0 18px;text-align:left;color:var(--ink-2);font-size:14.5px;line-height:1.45}
+.panel li{margin:0 0 6px}
+.panel li b{color:var(--ink)}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cta,.ghost{display:block;width:100%;border-radius:14px;padding:11px 14px;font:400 18px var(--f-d);letter-spacing:.03em;text-decoration:none;text-align:center}
+.cta{border:0;background:linear-gradient(180deg,#ffbf5e,#ff8a2a);color:#3a1600;box-shadow:0 4px 0 #b45812}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #b45812}
+.ghost{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+.ghost:hover{background:rgba(255,255,255,.12)}
+.small{display:inline-flex;align-items:center;width:auto;padding:7px 14px;font-size:15px}
+body.touch .kbonly{display:none!important}
+.touchonly{display:none!important}
+body.touch .touchonly{display:revert!important}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.18)}
+.seg button{border:0;background:transparent;padding:7px 11px;font:800 14px var(--f-u);color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:#211a30}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 6px;text-align:left;font-size:14px;color:var(--ink-2)}
+.keys dt{font-weight:900;color:var(--ink);text-align:right;white-space:nowrap}
+.keys dd{margin:0}
+.keys .hd{grid-column:1/-1;font:400 16px var(--f-d);letter-spacing:.04em;margin-top:4px;text-align:left}
+.c1{color:var(--p1)}.c2{color:var(--p2)}
+.kb2{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:12px 0 0;padding:10px 14px 6px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+.kb2 .keys{margin:0;font-size:13.5px}
+
+/* Menu */
+#menu .panel{width:min(760px,100%);padding:18px 20px 14px}
+.logo{display:flex;align-items:center;justify-content:center;gap:2px;margin:0;font:400 58px/1 var(--f-d);letter-spacing:.03em;color:var(--ink);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.logo svg{width:.8em;height:.8em;margin:0 .03em;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.tag{margin:6px 0 14px;color:var(--ink-2);font-size:15.5px;font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mode{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));text-align:left}
+.mode .go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:none;padding:0;text-align:left;width:100%}
+.mode .t{font:400 25px/1.05 var(--f-d);letter-spacing:.02em}
+.mode .s{font-size:13.5px;color:var(--ink-2);font-weight:700;line-height:1.3}
+.mode .play{margin-top:auto}
+.mode.bot .t{color:var(--acc-2)}
+.mode.two .t{color:var(--p2)}
+.rec{font-size:12.5px;color:var(--ink-3);font-weight:800;min-height:1.2em;margin:0}
+.opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:12px 0 0}
+.opt{display:inline-flex;align-items:center;gap:7px;font:800 13.5px var(--f-u);color:var(--ink-2)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:12px}
+
+/* Wrestler select */
+#sel .panel{width:min(860px,100%);padding:16px 18px 14px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.slot{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:15px;border:2px solid var(--line);background:rgba(0,0,0,.2);text-align:left;min-height:62px}
+.slot.s1{border-color:rgba(255,106,61,.55)}
+.slot.s2{border-color:rgba(60,180,255,.55)}
+.slot.act{box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.slot .who{font:400 14px var(--f-d);letter-spacing:.06em;padding:2px 8px;border-radius:8px;color:#211a30;flex:none}
+.slot.s1 .who{background:var(--p1)}
+.slot.s2 .who{background:var(--p2)}
+.slot .nm{font:400 22px/1 var(--f-d);letter-spacing:.02em}
+.slot .tg{font-size:12.5px;color:var(--ink-3);font-weight:800}
+.slot .rd{margin-left:auto;font:900 12px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.slot .rd.on{color:var(--good)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 8px;border-radius:15px;border:2px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
+.card:hover{background:rgba(255,255,255,.12)}
+.card canvas{width:100%;height:auto;aspect-ratio:1/1;display:block}
+.card .nm{font:400 19px/1 var(--f-d);letter-spacing:.03em}
+.card .tg{font-size:11px;color:var(--ink-3);font-weight:900;letter-spacing:.05em;text-transform:uppercase;text-align:center;line-height:1.15}
+.card .bars{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;width:100%;padding:4px 4px 0;font:900 9.5px/1.25 var(--f-u);color:var(--ink-3);letter-spacing:.04em;text-align:left}
+.card .pp{display:flex;gap:2px;align-items:center}
+.card .pp i{flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,.12)}
+.card .pp i.on{background:var(--acc-2)}
+.card.k1{border-color:var(--p1)}
+.card.k2{border-color:var(--p2)}
+.card.k1.k2{border-color:var(--p1) var(--p2) var(--p2) var(--p1)}
+.card .bd{position:absolute;top:6px;display:none;font:400 12px var(--f-d);padding:1px 6px;border-radius:7px;color:#211a30}
+.card .bd.b1{left:6px;background:var(--p1)}
+.card .bd.b2{right:6px;background:var(--p2)}
+.card.k1 .b1,.card.k2 .b2{display:block}
+.selfoot{display:flex;gap:8px;margin-top:10px}
+.selfoot .ghost{width:auto;flex:none;padding:11px 20px}
+.selfoot .cta{flex:1}
+.selhelp{margin:8px 0 0;font-size:12.5px;color:var(--ink-3);font-weight:700}
+
+/* Results */
+#over .panel{width:min(520px,100%)}
+.win{font:400 40px/1 var(--f-d);letter-spacing:.02em;margin:2px 0 6px}
+.final{font:400 54px/1 var(--f-d);margin:0 0 4px;font-variant-numeric:tabular-nums}
+.final .d{color:var(--ink-3);margin:0 .2em}
+.note{display:inline-block;margin:2px 0 8px;padding:3px 12px;border-radius:99px;background:rgba(110,240,160,.15);color:var(--good);font:800 14px var(--f-u)}
+table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
+.box th,.box td{padding:4px 8px;border-bottom:1px solid var(--line)}
+.box th{font:400 15px var(--f-d);letter-spacing:.04em}
+.box td{font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.box td:first-child{text-align:left;color:var(--ink-3);font-weight:800}
+.box td.hi{color:var(--ink)}
+
+/* Big messages in the middle of the ring */
+#banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;text-align:center;white-space:nowrap}
+#banner .t{font:400 54px/1 var(--f-d);letter-spacing:.03em;text-shadow:0 5px 0 rgba(0,0,0,.4),0 0 30px rgba(0,0,0,.35)}
+#banner .s{margin-top:6px;font:900 16px var(--f-u);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 6px rgba(0,0,0,.7)}
+#banner.show{animation:ban 1.6s ease-out forwards}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+#banner .vs{display:flex;align-items:center;gap:16px;justify-content:center}
+#banner .vs .x{font-size:30px;color:var(--ink-3)}
+#toast{position:absolute;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:99px;
+  background:rgba(12,10,24,.8);border:1px solid var(--line);font:800 14px var(--f-u);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+
+/* Touch controls (vs the bot): a stick on the left, Shove, Brace and Sidestep on the right */
+#touch{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+body.touch.playing #touch{display:block}
+#tStick{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle,rgba(255,255,255,.06),rgba(14,12,26,.42));pointer-events:auto;touch-action:none}
+#tKnob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 3px 0 rgba(0,0,0,.35);pointer-events:none}
+.tb{position:absolute;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.75);
+  background:rgba(14,12,26,.42);color:#fff;font:400 14px var(--f-d);letter-spacing:.04em;padding:0;-webkit-user-select:none;user-select:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.tb.on{background:rgba(255,255,255,.32);transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.tb.cd{opacity:.5}
+#tShove{width:92px;height:92px;right:calc(16px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));background:rgba(255,138,42,.62);font-size:17px}
+#tShove.on{background:rgba(255,170,80,.92)}
+#tBrace{width:72px;height:72px;right:calc(118px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));background:rgba(60,140,255,.42)}
+#tStep{width:72px;height:72px;right:calc(30px + env(safe-area-inset-right));bottom:calc(124px + env(safe-area-inset-bottom));font-size:13px}
+@media (orientation:portrait){
+  #tStick{width:156px;height:156px;bottom:calc(26px + env(safe-area-inset-bottom))}
+  #tShove{width:96px;height:96px;bottom:calc(30px + env(safe-area-inset-bottom))}
+  #tBrace{right:calc(122px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom))}
+  #tStep{right:calc(34px + env(safe-area-inset-right));bottom:calc(138px + env(safe-area-inset-bottom))}
+}
+@media (orientation:portrait) and (max-width:380px){
+  #tStick{width:138px;height:138px;left:calc(12px + env(safe-area-inset-left))}
+  #tKnob{width:56px;height:56px;margin:-28px 0 0 -28px}
+  #tShove{width:86px;height:86px;right:calc(12px + env(safe-area-inset-right))}
+  #tBrace{width:64px;height:64px;right:calc(104px + env(safe-area-inset-right))}
+  #tStep{width:64px;height:64px;right:calc(24px + env(safe-area-inset-right));bottom:calc(126px + env(safe-area-inset-bottom))}
+}
+@media (orientation:landscape) and (max-height:420px){
+  #tStick{width:132px;height:132px;bottom:calc(14px + env(safe-area-inset-bottom))}
+  #tKnob{width:54px;height:54px;margin:-27px 0 0 -27px}
+  #tShove{width:84px;height:84px;bottom:calc(14px + env(safe-area-inset-bottom))}
+  #tBrace{width:64px;height:64px;right:calc(106px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}
+  #tStep{width:64px;height:64px;right:calc(26px + env(safe-area-inset-right));bottom:calc(108px + env(safe-area-inset-bottom))}
+}
+
+@media (max-width:760px){
+  .modes{grid-template-columns:1fr}
+  .mode{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .mode .go{flex:1 1 200px}
+  .mode .play{margin:0;flex:none;width:auto;padding:10px 18px}
+  .mode .seg,.mode .rec{flex:1 1 100%}
+  .grid{grid-template-columns:repeat(3,1fr);gap:6px}
+  .logo{font-size:46px}
+  .kb2{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .tm{min-width:0;padding:5px 8px 10px;gap:6px}
+  .tm .nm{font-size:12px;max-width:62px}
+  .pips i{width:10px;height:10px}
+  .md{min-width:58px;padding:3px 6px 5px}
+  #boutN{font-size:16px}
+  #back{padding:0 10px 0 8px}
+  #back .lbl{display:none}
+  .slots{grid-template-columns:1fr}
+  .slot{min-height:0;padding:6px 10px}
+  .card .nm{font-size:15px}
+  .card .bars{display:none}
+  #banner .t{font-size:38px}
+}
+@media (max-width:420px){
+  body:not(.inmenu) #muteBtn{display:none}
+  #bar{gap:6px}
+  .tm{padding:5px 6px 10px;gap:5px}
+  .tm .nm{max-width:none;font-size:12px}
+  @media (max-width:370px){.tm .nm{font-size:11px;letter-spacing:.01em}}
+  .tm .stb{left:6px;right:6px}
+  .pips{gap:2px}
+  .pips i{width:9px;height:9px;border-width:1.5px}
+  .md{min-width:0;padding:3px 5px 5px}
+  #sub{font-size:8.5px;letter-spacing:.03em}
+}
+@media (max-height:840px){
+  #sel .panel h2{font-size:26px;margin-bottom:6px}
+  .slot{min-height:50px;padding:5px 12px}
+  .selhelp,.selfoot{margin-top:6px}
+}
+@media (max-height:560px){
+  .ov{padding:8px}
+  #menu .panel{padding:10px 14px 10px}
+  .logo{font-size:38px}
+  .tag{margin:2px 0 8px;font-size:13.5px}
+  .mode{padding:8px 10px;gap:6px}
+  .mode .t{font-size:21px}
+  .mode .s{font-size:12.5px}
+  .opts,.foot{margin-top:8px}
+  .panel h2{font-size:24px;margin-bottom:6px}
+  .cta,.ghost{padding:8px 12px;font-size:16px}
+  #sel .panel{padding:10px 12px}
+  .slots{grid-template-columns:1fr 1fr;margin-bottom:6px}
+  .slot{min-height:0;padding:4px 10px}
+  .slot .nm{font-size:18px}
+  .grid{grid-template-columns:repeat(6,1fr);gap:5px}
+  .card{padding:3px 3px 5px}
+  .card .tg,.card .bars{display:none}
+  .card .nm{font-size:13px}
+  .win{font-size:30px}
+  .final{font-size:40px}
+  .box th,.box td{padding:2px 6px}
+  #banner .t{font-size:40px}
+}
+
+/* Controls panel (../keybinds.js) */
+:root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--acc);--kb-accent-ink:#3a1600;--kb-warn:#ff8f7a;
+  --kb-border:1px solid var(--line);--kb-radius:20px;--kb-key-radius:10px;--kb-key-border:1px solid var(--line);--kb-key-bg:rgba(255,255,255,.08);
+  --kb-font:var(--f-u);--kb-font-display:var(--f-d);--kb-font-key:var(--f-u);--kb-key-weight:800;--kb-title-size:28px;--kb-title-track:.02em;--kb-title:var(--acc-2);
+  --kb-backdrop:rgba(10,8,20,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
+</style>
+<script src="/e63334287a3deaa3/stats.js" data-game="ringout" defer></script>
+</head>
+<body class="inmenu">
+<div id="app">
+  <canvas id="cv" aria-label="Ringout: a round ring seen from above with two wrestlers"></canvas>
+
+  <div id="bar">
+    <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room">‹ <span class="lbl">Back</span></a>
+    <div id="mid">
+      <div id="hud" data-noi18n>
+        <div class="tm a" id="tmA"><span class="nm" id="nmA">P1</span><span class="pips" id="pipA"></span><span class="stb"><i id="stA"></i></span></div>
+        <div class="md"><span id="boutN">1</span><span id="sub"></span></div>
+        <div class="tm b" id="tmB"><span class="pips" id="pipB"></span><span class="nm" id="nmB">P2</span><span class="stb"><i id="stB"></i></span></div>
+      </div>
+    </div>
+    <button class="ib" id="pauseBtn" type="button" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+    <button class="ib" id="muteBtn" type="button" aria-label="Sound on or off" title="Sound (M)"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  </div>
+
+  <div id="banner" hidden></div>
+  <div id="toast" hidden></div>
+
+  <div id="touch" aria-hidden="true">
+    <div id="tStick" data-no-ad-refresh><div id="tKnob"></div></div>
+    <button class="tb" id="tShove" type="button" data-no-ad-refresh>SHOVE</button>
+    <button class="tb" id="tBrace" type="button" data-no-ad-refresh>BRACE</button>
+    <button class="tb" id="tStep" type="button" data-no-ad-refresh>STEP</button>
+  </div>
+
+  <div class="ov" id="menu">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
+      <h1 class="logo" id="logoT" data-noi18n>RING<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="#c9764a" stroke="#fff5ea" stroke-width="3.2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#a75a34" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="14" cy="20" r="4.2" fill="#ff6a3d" stroke="#2a1405" stroke-width="1.6"/><circle cx="27" cy="20" r="4.2" fill="#3cb4ff" stroke="#2a1405" stroke-width="1.6"/></svg>UT</h1>
+      <p class="tag">Two heavyweights, one round ring. Push the other one out. Play a bot or a friend on the same keyboard.</p>
+      <div class="modes">
+        <div class="mode bot">
+          <button class="go" id="botGo" type="button"><span class="t">Vs Bot</span><span class="s">Four levels, from a pushover to a brick wall.</span></button>
+          <div class="seg" id="lvlSeg" role="group" aria-label="Bot level"><button type="button" data-v="easy">Easy</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="hard">Hard</button><button type="button" data-v="expert">Expert</button></div>
+          <p class="rec" id="botRec" data-noi18n></p>
+          <button class="cta play" id="botPlay" type="button">Play</button>
+        </div>
+        <div class="mode two">
+          <button class="go" id="twoGo" type="button"><span class="t">2 Players</span><span class="s">Same keyboard (WASD against the arrows), or two controllers.</span></button>
+          <p class="rec touchonly" id="twoNote">Needs a keyboard or two controllers.</p>
+          <button class="cta play" id="twoPlay" type="button">Play</button>
+        </div>
+      </div>
+      <div class="opts">
+        <span class="opt"><span>Match</span><span class="seg" id="lenSeg" role="group" aria-label="Match length"><button type="button" data-v="3">First to 3</button><button type="button" data-v="2">Quick: first to 2</button></span></span>
+        <span class="opt"><span>Ring</span><span class="seg" id="ringSeg" role="group" aria-label="Ring"><button type="button" data-v="0">Courtyard</button><button type="button" data-v="1">Ice Floe</button><button type="button" data-v="2">Rooftop</button></span></span>
+      </div>
+      <div class="kb2 kbonly" id="menuKeys"></div>
+      <div class="foot">
+        <button class="ghost small" id="helpBtn" type="button">How to play</button>
+        <button class="ghost small kbonly" id="keysBtn" type="button">Change keys</button>
+        <div data-lang-toggle></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov" id="sel" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="selT">
+      <h2 id="selT">Pick your wrestler</h2>
+      <div class="slots">
+        <button class="slot s1" id="slot1" type="button"><span class="who" id="who1">P1</span><span><span class="nm" id="sn1" data-noi18n></span><br><span class="tg" id="st1"></span></span><span class="rd" id="rd1"></span></button>
+        <button class="slot s2" id="slot2" type="button"><span class="who" id="who2">P2</span><span><span class="nm" id="sn2" data-noi18n></span><br><span class="tg" id="st2"></span></span><span class="rd" id="rd2"></span></button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="selhelp kbonly" id="selKeys"></p>
+      <div class="selfoot"><button class="ghost" id="selBack" type="button">Back</button><button class="cta" id="selGo" type="button">Play</button></div>
+    </div>
+  </div>
+
+  <div class="ov" id="helpOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="helpT">
+      <h2 id="helpT">How to play</h2>
+      <ul>
+        <li>Push the other wrestler out of the ring: <b>a bout is lost when your middle crosses the edge</b>. Win 3 bouts (or 2 in a quick match).</li>
+        <li><b>Shove</b>: a short wind-up, then a big push. Watch for the other wrestler's wind-up: they lean back and pull their arms in.</li>
+        <li><b>Brace</b> (hold): plant your feet. A shove into your front bounces off and leaves the shover wobbling. You can't move, it drains stamina, and a shove from the side still moves you.</li>
+        <li><b>Sidestep</b>: a quick hop to one side. Time it on their wind-up and they rush past you toward the edge. Hop too early and they shove you as you land.</li>
+        <li><b>Shove</b> beats a sidestep that comes too early, <b>Brace</b> beats Shove, and a <b>Sidestep</b> gets you round to the side of a Brace.</li>
+        <li>Near the edge you <b>teeter</b>. Push back toward the middle, fast, to stay in.</li>
+        <li>Every move costs <b>stamina</b> (the bar under your name). Tired wrestlers push softer, hop shorter and brace weaker. It comes back while you walk.</li>
+        <li>A long bout makes the ring close in.</li>
+      </ul>
+      <p class="kbonly">Against the bot, either player's keys work.</p>
+      <ul class="touchonly"><li><b>Stick</b> to move, <b>SHOVE</b> to push, hold <b>BRACE</b>, and <b>STEP</b> to hop sideways (toward the side you push the stick, or toward the middle).</li></ul>
+      <div class="btns"><button class="cta" id="helpGo" type="button">Got it</button></div>
+    </div>
+  </div>
+
+  <div class="ov" id="pauseOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseT">
+      <h2 id="pauseT">Paused</h2>
+      <div class="kb2 kbonly" id="pauseKeys"></div>
+      <div class="btns">
+        <button class="cta" id="resumeBtn" type="button">Resume</button>
+        <div class="row2"><button class="ghost" id="pRestart" type="button">Restart</button><button class="ghost" id="pMenu" type="button">Menu</button></div>
+        <div class="row2"><button class="ghost" id="pHelp" type="button">How to play</button><button class="ghost" id="pMute" type="button">Sound: on</button></div>
+        <button class="ghost kbonly" id="pKeys" type="button">Change keys</button>
+        <a class="ghost" href="/e63334287a3deaa3/">Back to the Back Room</a><div data-lang-toggle></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov" id="over" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="winT">
+      <div class="win" id="winT" data-noi18n></div>
+      <div class="final" data-noi18n><span id="fA">0</span><span class="d">–</span><span id="fB">0</span></div>
+      <div class="note" id="overNote" hidden data-noi18n></div>
+      <table class="box" id="boxT" data-noi18n></table>
+      <div class="btns">
+        <button class="cta" id="againBtn" type="button">Rematch</button>
+        <div class="row2"><button class="ghost" id="oPick" type="button">Change wrestlers</button><button class="ghost" id="oMenu" type="button">Menu</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<template id="keysTpl">
+  <dl class="keys">
+    <dt class="hd c1">Player 1</dt>
+    <dt><span data-kb="p1up p1left p1down p1right" data-kb-sep=" " data-kb-max="1"></span></dt><dd>Move</dd>
+    <dt><span data-kb="p1shove" data-kb-sep=" / "></span></dt><dd>Shove</dd>
+    <dt><span data-kb="p1brace" data-kb-sep=" / "></span></dt><dd>Brace (hold)</dd>
+    <dt><span data-kb="p1step" data-kb-sep=" / "></span></dt><dd>Sidestep</dd>
+  </dl>
+  <dl class="keys">
+    <dt class="hd c2">Player 2</dt>
+    <dt><span data-kb="p2up p2left p2down p2right" data-kb-sep=" " data-kb-max="1"></span></dt><dd>Move (or I J K L)</dd>
+    <dt><span data-kb="p2shove" data-kb-sep=" / "></span></dt><dd>Shove</dd>
+    <dt><span data-kb="p2brace" data-kb-sep=" / "></span></dt><dd>Brace (hold)</dd>
+    <dt><span data-kb="p2step" data-kb-sep=" / "></span></dt><dd>Sidestep</dd>
+  </dl>
+</template>
+<script src="../keybinds.js"></script>
+<script id="core">
+/* Ringout core: the whole match (ring, wrestlers, moves, the edge and the bots) as plain functions on plain objects,
+   with no DOM, no clocks and no Math.random, so the page draws it and node can run it headless for bot-vs-bot balance
+   runs. Fixed 120 Hz step; one seeded random stream per match (S.seed). Units are metres and seconds, seen from
+   above: the ring's centre is (0, 0), x runs right and y runs down the screen. */
+(function (root) {
+  'use strict';
+
+  var DT = 1 / 120;
+  // The rings. R: radius, k: how quickly sliding stops (friction), grip: how much of a wrestler's drive reaches the floor.
+  var RINGS = [
+    { id: 'yard', n: 'Courtyard', R: 4.4, k: 2.5, grip: 1 },
+    { id: 'ice', n: 'Ice Floe', R: 4.4, k: 1.1, grip: 0.5 },
+    { id: 'roof', n: 'Rooftop', R: 3.9, k: 2.5, grip: 1 }
+  ];
+  var K_REF = 2.5;                 // the friction the wrestlers' speeds are quoted on
+  var WIND_T = 0.24;               // shove wind-up (the tell)
+  var BURST_T = 0.15, BURST_V = 5.6;
+  var SHOVE_CD = 0.8, REC_T = 0.2, WHIFF_T = 0.6, STAG_T = 0.42, HITSTUN_T = 0.22;
+  var HOP_T = 0.17, LAND_T = 0.16, HOP_CD = 0.85;
+  var HIT_CONE = Math.cos(48 * Math.PI / 180);      // a shove only lands on someone within 48° of where it was aimed
+  var BRACE_FRONT = Math.cos(72 * Math.PI / 180);   // a brace only holds against a shove from within 72° of the front
+  var BAND = 0.32;                 // the teeter band just inside the edge
+  var VOUT = 3.3;                  // reach the band faster than this (outward) and there is no teeter: straight out
+  var READY_T = 1.25, POINT_T = 1.7, SHRINK_AT = 18, SHRINK_V = 0.1, RMIN = 2.1, CAP_T = 60;
+
+  // Six original wrestlers. st: weight, power (shove), speed, agility (turning and the sidestep), stamina, 1 to 5.
+  // The numbers come from mkPlayer(); they were tuned with bot-vs-bot round robins (see README).
+  var CHARS = [
+    { id: 'moss', n: 'Moss', tag: 'The Boulder', kind: 'tortoise', body: '#6f8f4e', dark: '#3f5a2e', belly: '#d9c27a', sash: '#d94f3a', st: { wgt: 5, pow: 2, spd: 2, agi: 1, sta: 4 } },
+    { id: 'rhubarb', n: 'Rhubarb', tag: 'Battering Ram', kind: 'rhino', body: '#9a8f9e', dark: '#625a68', belly: '#c9bfcc', sash: '#2f7fd6', st: { wgt: 4, pow: 5, spd: 2, agi: 1, sta: 2 } },
+    { id: 'bramble', n: 'Bramble', tag: 'Brawler', kind: 'boar', body: '#8a5a3c', dark: '#5a3824', belly: '#c79a74', sash: '#f2b134', st: { wgt: 3, pow: 4, spd: 3, agi: 3, sta: 2 } },
+    { id: 'tansy', n: 'Tansy', tag: 'Grinder', kind: 'badger', body: '#5d6068', dark: '#2c2e33', belly: '#f2efe8', sash: '#8e44d6', st: { wgt: 3, pow: 3, spd: 3, agi: 3, sta: 4 } },
+    { id: 'kip', n: 'Kip', tag: 'Slippery', kind: 'otter', body: '#a06a3a', dark: '#6b4322', belly: '#e9c79a', sash: '#1fb38a', st: { wgt: 2, pow: 3, spd: 4, agi: 4, sta: 2 } },
+    { id: 'juniper', n: 'Juniper', tag: 'Quickstep', kind: 'hare', body: '#d8cbb6', dark: '#a8977c', belly: '#fff6ea', sash: '#ff5d8a', st: { wgt: 1, pow: 3, spd: 5, agi: 5, sta: 4 } }
+  ];
+
+  // Bots differ only in these numbers. react: seconds before they see what you started; read: chance they answer a
+  // shove with the right counter; centre: how hard they keep themselves off the edge; punish: chance they shove you
+  // when you are off balance; flank: chance they go around a brace instead of shoving into it; care: stamina sense;
+  // jitter: random wasted moves; spd: their legs.
+  var BOTS = {
+    easy:   { react: 0.48, read: 0.12, centre: 0.25, aggr: 0.4,  think: 0.55, care: 0.15, flank: 0.05, punish: 0.15, jitter: 0.35, spd: 0.8,  save: 0.45 },
+    normal: { react: 0.34, read: 0.38, centre: 0.55, aggr: 0.55, think: 0.34, care: 0.5,  flank: 0.3,  punish: 0.45, jitter: 0.15, spd: 0.92, save: 0.75 },
+    hard:   { react: 0.27, read: 0.62, centre: 0.8,  aggr: 0.65, think: 0.22, care: 0.8,  flank: 0.6,  punish: 0.7,  jitter: 0.06, spd: 0.98, save: 0.92 },
+    expert: { react: 0.22, read: 0.85, centre: 1,    aggr: 0.75, think: 0.13, care: 1,    flank: 0.9,  punish: 0.92, jitter: 0,    spd: 1.02, save: 1 }
+  };
+
+  // ---------- small helpers ----------
+  function rnd(S) {                     // mulberry32
+    var t = (S.seed = (S.seed + 0x6D2B79F5) | 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ev(S, k, o) { o = o || {}; o.k = k; o.t = S.t; S.ev.push(o); return o; }
+  function setSt(p, st, dur) { p.pst = p.st; p.st = st; p.t = 0; p.dur = dur || 0; p.sid++; }
+  function angDiff(a, b) { var d = (b - a) % 6.283185307; if (d > Math.PI) d -= 6.283185307; if (d < -Math.PI) d += 6.283185307; return d; }
+  function turnTo(a, b, mx) { var d = angDiff(a, b); return a + (d > mx ? mx : d < -mx ? -mx : d); }
+  function free(p) { return p.st === 'idle' || p.st === 'brace'; }
+  // low stamina makes every move weaker: full strength down to half a bar, then down to 38%
+  function staF(p) { return 0.38 + 0.62 * Math.min(1, p.sta / 0.5); }
+
+  // ---------- setup ----------
+  function mkPlayer(i, ch) {
+    var s = ch.st;
+    return {
+      i: i, ch: ch, bot: null, spdMul: 1,
+      m: 0.88 + 0.12 * s.wgt,                 // 1.0 .. 1.48 (×100 kg, roughly)
+      r: 0.56 + 0.05 * s.wgt,                 // body radius, m
+      vmax: 1.75 + 0.32 * s.spd,              // top walking speed on the courtyard, m/s
+      J: 6.0 + 0.6 * s.pow,                  // shove impulse
+      push: 0.9 + 0.05 * s.pow,               // extra drive when leaning into someone
+      turn: 4.2 + 1.1 * s.agi,                // rad/s
+      wind: WIND_T * (1.14 - 0.05 * s.agi),   // wind-up: quicker for nimble wrestlers
+      scd: SHOVE_CD * (1.16 - 0.06 * s.agi),  // time between shoves
+      hopV: 4.6 + 0.45 * s.agi,               // sidestep speed
+      regen: 0.13 + 0.025 * s.sta,            // stamina back per second
+      cost: 1.18 - 0.07 * s.sta,              // stamina cost multiplier
+      braceK: 2.6 + 0.35 * s.wgt,             // how much heavier a brace makes you
+      x: 0, y: 0, vx: 0, vy: 0, a: 0, aim: 0,
+      st: 'idle', pst: 'idle', t: 0, dur: 0, sid: 0,
+      sta: 1, cd: 0, hcd: 0, hit: false, hopX: 0, hopY: 0, bal: 0, inw: 0, out: false, dodgeBy: -1, mvx: 0, mvy: 0,
+      bouts: 0, shoves: 0, landed: 0, bounced: 0, dodges: 0, saves: 0, outs: 0
+    };
+  }
+
+  // o: { chars: [def, def], ring: 0..2, first: bouts to win (2 or 3), bots: [lvl|null, lvl|null], seed }
+  function newMatch(o) {
+    var rg = RINGS[o.ring | 0] || RINGS[0];
+    var S = {
+      seed: (o.seed >>> 0) || 1, t: 0, pt: 0, live: 0, ring: rg, R: rg.R, first: o.first || 3,
+      phase: 'ready', score: [0, 0], bout: 1, over: false, winner: -1, lastOut: -1, ev: [], P: [], bot: [{}, {}], flip: false, slow: 0
+    };
+    S.P = [mkPlayer(0, o.chars[0]), mkPlayer(1, o.chars[1] || o.chars[0])];
+    for (var i = 0; i < 2; i++) {
+      var lv = o.bots && o.bots[i];
+      if (lv && BOTS[lv]) { S.P[i].bot = lv; S.P[i].spdMul = BOTS[lv].spd; S.bot[i] = { next: 0, mvx: 0, mvy: 0, seen: -1, plan: '', planT: 0, side: 1 }; }
+    }
+    resetBout(S);
+    return S;
+  }
+
+  function resetBout(S) {
+    S.phase = 'ready'; S.pt = 0; S.live = 0; S.R = S.ring.R; S.lastOut = -1;
+    for (var i = 0; i < 2; i++) {
+      var p = S.P[i], sx = i ? 1 : -1;
+      p.x = sx * 1.55; p.y = 0; p.vx = p.vy = 0; p.a = p.aim = i ? Math.PI : 0;
+      p.sta = 1; p.cd = 0.3; p.hcd = 0; p.out = false; p.bal = 0; p.hit = false; p.dodgeBy = -1;
+      setSt(p, 'idle');
+      if (S.bot[i]) { S.bot[i].next = 0; S.bot[i].plan = ''; S.bot[i].seen = -1; }
+    }
+    ev(S, 'ready', { bout: S.bout });
+  }
+
+  // ---------- the step ----------
+  var NOIN = { mx: 0, my: 0, shP: 0, br: 0, ssP: 0 };
+
+  function step(S, inA, inB) {
+    S.t += DT; S.pt += DT;
+    if (S.slow > 0) S.slow -= DT;
+    var A = S.P[0], B = S.P[1];
+    if (S.phase === 'ready' && S.pt >= READY_T) { S.phase = 'live'; S.pt = 0; ev(S, 'go'); }
+    var live = S.phase === 'live' && !S.over;
+    // both bots look at the same moment (before anyone moves)
+    var in0 = live ? (A.bot ? botInput(S, A, B) : inA || NOIN) : NOIN;
+    var in1 = live ? (B.bot ? botInput(S, B, A) : inB || NOIN) : NOIN;
+    // the two wrestlers take turns to move first, step by step; contact is settled only after both have moved
+    S.flip = !S.flip;
+    if (S.flip) { stepP(S, B, in1, A); stepP(S, A, in0, B); } else { stepP(S, A, in0, B); stepP(S, B, in1, A); }
+    contact(S);
+    edges(S);
+    if (live) {
+      S.live += DT;
+      if (S.live > SHRINK_AT) {
+        var R1 = Math.max(RMIN, S.ring.R - SHRINK_V * (S.live - SHRINK_AT));
+        if (S.R > RMIN && R1 <= RMIN) ev(S, 'minring');
+        if (S.R === S.ring.R) ev(S, 'shrink');
+        S.R = R1;
+      }
+      if (S.live >= CAP_T && S.phase === 'live') {   // never seen in bot tests, but a bout must end: nearer the edge loses
+        var dA = Math.hypot(A.x, A.y) - A.r * 0, dB = Math.hypot(B.x, B.y);
+        lose(S, dA >= dB ? 0 : 1, 'time');
+      }
+    } else if (S.phase === 'point' && S.pt >= POINT_T) {
+      if (S.score[0] >= S.first || S.score[1] >= S.first) { S.over = true; S.phase = 'over'; S.winner = S.score[0] > S.score[1] ? 0 : 1; ev(S, 'over', { w: S.winner }); }
+      else { S.bout++; resetBout(S); }
+    }
+  }
+
+  function lose(S, i, how) {
+    if (S.phase !== 'live') return;
+    var w = 1 - i;
+    S.phase = 'point'; S.pt = 0; S.lastOut = i; S.score[w]++; S.P[w].bouts++; S.P[i].outs++;
+    S.slow = 0.55;
+    ev(S, 'point', { w: w, i: i, how: how || 'out' });
+  }
+
+  function stepP(S, p, I, o) {
+    var f = staF(p), rg = S.ring, k = rg.k, drive = 0, mx = 0, my = 0;
+    p.t += DT; p.cd = Math.max(0, p.cd - DT); p.hcd = Math.max(0, p.hcd - DT);
+    var toO = Math.atan2(o.y - p.y, o.x - p.x);
+    if (p.out || p.st === 'fall') { p.vx *= Math.exp(-k * 0.6 * DT); p.vy *= Math.exp(-k * 0.6 * DT); p.x += p.vx * DT; p.y += p.vy * DT; return; }
+    // movement wish (a stick or keys); a length over 1 is trimmed
+    var ix = I.mx || 0, iy = I.my || 0, il = Math.hypot(ix, iy);
+    if (il > 1) { ix /= il; iy /= il; il = 1; }
+    p.mvx = ix; p.mvy = iy;
+    // what the wrestler can start this step
+    if (free(p) && S.phase === 'live') {
+      if (I.shP && p.cd <= 0) { startShove(S, p, toO); }
+      else if (I.ssP && p.hcd <= 0) { startHop(S, p, ix, iy, o); }
+      else if (I.br && p.st === 'idle' && p.sta > 0.06) { setSt(p, 'brace'); ev(S, 'brace', { i: p.i }); }
+      else if (p.st === 'brace' && (!I.br || p.sta <= 0)) setSt(p, 'idle');
+    } else if (p.st === 'wind' && I.br && p.t < p.wind * 0.85 && S.phase === 'live') {
+      setSt(p, 'brace'); ev(S, 'feint', { i: p.i });                 // a wind-up can be pulled back into a brace
+    }
+    var st = p.st;
+    if (st === 'idle') {
+      p.a = turnTo(p.a, toO, p.turn * DT);
+      drive = 1; mx = ix; my = iy;
+      p.sta = Math.min(1, p.sta + p.regen * DT);
+    } else if (st === 'brace') {
+      p.a = turnTo(p.a, toO, 1.5 * DT);
+      p.sta = Math.max(0, p.sta - 0.42 * p.cost * DT);
+      k *= 4;
+    } else if (st === 'wind') {
+      p.aim = turnTo(p.aim, toO, 2.2 * DT); p.a = p.aim;
+      k *= 2;
+      if (p.t >= p.wind) {
+        setSt(p, 'burst'); p.hit = false; p.dodgeBy = -1;
+        p.vx = Math.cos(p.aim) * BURST_V * (0.75 + 0.25 * f); p.vy = Math.sin(p.aim) * BURST_V * (0.75 + 0.25 * f);
+        ev(S, 'burst', { i: p.i });
+      }
+    } else if (st === 'burst') {
+      k = 0;
+      if (p.t >= BURST_T) {
+        if (p.hit) setSt(p, 'rec', REC_T);
+        else { setSt(p, 'whiff', WHIFF_T); ev(S, 'whiff', { i: p.i }); if (p.dodgeBy >= 0) { S.P[p.dodgeBy].dodges++; ev(S, 'dodge', { i: p.dodgeBy }); } }
+      }
+    } else if (st === 'hop') {
+      p.vx = p.hopX; p.vy = p.hopY; k = 0;
+      if (p.t >= HOP_T) { setSt(p, 'land', LAND_T); p.vx *= 0.45; p.vy *= 0.45; }
+    } else if (st === 'teeter') {
+      p.a = turnTo(p.a, toO, 2 * DT);
+      var d = Math.hypot(p.x, p.y) || 1, nx = -p.x / d, ny = -p.y / d;
+      p.inw = Math.max(0, ix * nx + iy * ny) * (I.br ? 0.6 : 1);
+      p.tbr = !!I.br;
+      k *= 3;
+    } else {                                                          // rec, whiff, stag, stun, land: no new moves
+      if (p.t >= p.dur) setSt(p, 'idle');
+      else {
+        if (st === 'whiff') k *= 0.3;
+        if (st === 'rec' || st === 'land') { drive = 0.35; mx = ix; my = iy; p.a = turnTo(p.a, toO, p.turn * 0.5 * DT); }
+      }
+    }
+    if (drive) {
+      var F = p.vmax * K_REF * rg.grip * f * p.spdMul * drive;      // acceleration (per unit mass) at full stick
+      p.vx += mx * F * DT; p.vy += my * F * DT;
+    }
+    var damp = Math.exp(-k * DT);
+    p.vx *= damp; p.vy *= damp;
+    p.x += p.vx * DT; p.y += p.vy * DT;
+  }
+
+  function startShove(S, p, toO) {
+    if (p.st === 'brace') setSt(p, 'idle');
+    setSt(p, 'wind'); p.aim = p.a = turnTo(p.a, toO, 0.6);
+    p.cd = p.scd; p.sta = Math.max(0, p.sta - 0.2 * p.cost); p.shoves++;
+    ev(S, 'wind', { i: p.i });
+  }
+
+  function startHop(S, p, ix, iy, o) {
+    var rx = -Math.sin(p.a), ry = Math.cos(p.a);                   // the wrestler's right
+    var lat = ix * rx + iy * ry, side;
+    if (Math.abs(lat) > 0.25) side = lat > 0 ? 1 : -1;
+    else { var c = -p.x * rx - p.y * ry; side = c >= 0 ? 1 : -1; }   // no side asked for: hop toward the middle of the ring
+    var v = p.hopV * (0.6 + 0.4 * staF(p));
+    // a touch of backwards in the hop, so it clears a shove coming straight on
+    p.hopX = (rx * side * 0.94 - Math.cos(p.a) * 0.34) * v; p.hopY = (ry * side * 0.94 - Math.sin(p.a) * 0.34) * v;
+    setSt(p, 'hop'); p.hcd = HOP_CD; p.sta = Math.max(0, p.sta - 0.12 * p.cost);
+    ev(S, 'hop', { i: p.i, side: side });
+  }
+
+  // how heavy a wrestler is to move right now (from the direction nx, ny: the way they are being pushed)
+  function effMass(p, nx, ny) {
+    var m = p.m;
+    if (p.st === 'brace') {
+      var fr = -(Math.cos(p.a) * nx + Math.sin(p.a) * ny);           // 1 when pushed straight on from the front
+      m *= fr > BRACE_FRONT ? p.braceK * (0.6 + 0.4 * staF(p)) : 1.35;
+    } else if (p.st === 'land' || p.st === 'stag' || p.st === 'whiff') m *= 0.72;
+    else if (p.st === 'teeter') m *= 0.85;
+    return m;
+  }
+
+  function contact(S) {
+    var A = S.P[0], B = S.P[1];
+    if (A.out || B.out) return;
+    var dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1e-6, nx = dx / d, ny = dy / d, rr = A.r + B.r;
+    if (d > rr + 0.12) {
+      for (var q = 0; q < 2; q++) { var P = S.P[q], O = S.P[1 - q]; if (P.st === 'burst' && !P.hit && (O.st === 'hop' || O.st === 'land')) P.dodgeBy = O.i; }
+      return;
+    }
+    // shoves: both checked first, then applied, so neither seat settles first
+    var hA = A.st === 'burst' && !A.hit && (Math.cos(A.aim) * nx + Math.sin(A.aim) * ny) > HIT_CONE;
+    var hB = B.st === 'burst' && !B.hit && -(Math.cos(B.aim) * nx + Math.sin(B.aim) * ny) > HIT_CONE;
+    if (A.st === 'burst' && !A.hit && !hA && (B.st === 'hop' || B.st === 'land')) A.dodgeBy = 1;
+    if (B.st === 'burst' && !B.hit && !hB && (A.st === 'hop' || A.st === 'land')) B.dodgeBy = 0;
+    if (hA && hB) {                                                  // head-on: both bounce
+      var jA = A.J * staF(A), jB = B.J * staF(B);
+      A.hit = B.hit = true;
+      A.vx = -nx * jB * 0.55 / A.m; A.vy = -ny * jB * 0.55 / A.m;
+      B.vx = nx * jA * 0.55 / B.m; B.vy = ny * jA * 0.55 / B.m;
+      setSt(A, 'stag', STAG_T * 0.6); setSt(B, 'stag', STAG_T * 0.6);
+      ev(S, 'clash', { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 });
+      return;
+    }
+    if (hA) shoveHit(S, A, B, nx, ny);
+    else if (hB) shoveHit(S, B, A, -nx, -ny);
+    // bodies: push apart, and trade momentum along the line between them
+    dx = B.x - A.x; dy = B.y - A.y; d = Math.hypot(dx, dy) || 1e-6; nx = dx / d; ny = dy / d;
+    if (d >= rr) return;
+    var mA = effMass(A, nx, ny), mB = effMass(B, -nx, -ny), iA = 1 / mA, iB = 1 / mB, pen = rr - d;
+    A.x -= nx * pen * iA / (iA + iB); A.y -= ny * pen * iA / (iA + iB);
+    B.x += nx * pen * iB / (iA + iB); B.y += ny * pen * iB / (iA + iB);
+    var vn = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny;
+    if (vn < 0) {
+      var j = -(1.15) * vn / (iA + iB);
+      A.vx -= j * iA * nx; A.vy -= j * iA * ny; B.vx += j * iB * nx; B.vy += j * iB * ny;
+    }
+    // leaning in: a wrestler walking into the other adds a steady push (stronger wrestlers push harder)
+    leanIn(S, A, B, nx, ny, mB); leanIn(S, B, A, -nx, -ny, mA);
+  }
+  function leanIn(S, p, o, nx, ny, mo) {
+    if (p.st !== 'idle') return;
+    var w = p.mvx * nx + p.mvy * ny; if (w <= 0) return;
+    var F = w * p.vmax * K_REF * S.ring.grip * staF(p) * p.spdMul * p.push * p.m * 0.55;
+    o.vx += nx * F / mo * DT; o.vy += ny * F / mo * DT;
+    p.vx -= nx * F * 0.25 / p.m * DT; p.vy -= ny * F * 0.25 / p.m * DT;
+  }
+
+  function shoveHit(S, p, o, nx, ny) {
+    p.hit = true;
+    var J = p.J * staF(p);
+    var fr = -(Math.cos(o.a) * nx + Math.sin(o.a) * ny);
+    if (o.st === 'brace' && fr > BRACE_FRONT) {                    // into a brace: it bounces off
+      var bk = 0.6 + 0.4 * staF(o);
+      o.vx += nx * J * 0.1 / o.m; o.vy += ny * J * 0.1 / o.m;
+      p.vx = -nx * J * 0.68 * bk / p.m; p.vy = -ny * J * 0.68 * bk / p.m;
+      setSt(p, 'stag', STAG_T); p.bounced++;
+      o.sta = Math.max(0, o.sta - 0.08);
+      ev(S, 'bounce', { i: p.i, j: o.i, x: (p.x + o.x) / 2, y: (p.y + o.y) / 2 });
+      return;
+    }
+    var m = effMass(o, nx, ny), dv = J / m, side = o.st === 'brace';
+    o.vx = o.vx * 0.3 + nx * dv; o.vy = o.vy * 0.3 + ny * dv;
+    p.vx *= 0.2; p.vy *= 0.2;
+    p.landed++;
+    if (o.st !== 'teeter' && o.st !== 'fall') setSt(o, 'stun', HITSTUN_T);
+    ev(S, 'hit', { i: p.i, j: o.i, v: dv, x: (p.x + o.x) / 2, y: (p.y + o.y) / 2, side: side });
+  }
+
+  // the edge: teeter, recover or go out
+  function edges(S) {
+    var outs = [];
+    for (var i = 0; i < 2; i++) {
+      var p = S.P[i]; if (p.out) continue;
+      var d = Math.hypot(p.x, p.y) || 1e-6, nx = p.x / d, ny = p.y / d, vr = p.vx * nx + p.vy * ny, R = S.R;
+      if (d > R) { p.out = true; outs.push(i); if (p.st !== 'fall') setSt(p, 'fall'); continue; }
+      if (S.phase !== 'live' && S.phase !== 'point') { continue; }
+      if (p.st === 'fall') continue;
+      if (p.st === 'teeter') {
+        var lim = R - 0.06;
+        if (d > lim) { p.x = nx * lim; p.y = ny * lim; }
+        if (vr > 0) { p.bal += vr * 0.3; p.vx -= nx * vr; p.vy -= ny * vr; }
+        p.bal += (p.tbr ? 0.3 : 0.62) * DT;
+        if (p.tbr) p.sta = Math.max(0, p.sta - 0.3 * DT);
+        p.bal -= 2.1 * p.inw * staF(p) * DT;
+        if (p.bal >= 1) { setSt(p, 'fall'); p.vx = nx * 1.4; p.vy = ny * 1.4; ev(S, 'fall', { i: i }); }
+        else if (p.bal <= 0) { setSt(p, 'idle'); p.vx = -nx * 1.3; p.vy = -ny * 1.3; p.saves++; p.cd = Math.max(p.cd, 0.2); ev(S, 'save', { i: i }); }
+        continue;
+      }
+      if (d > R - BAND && vr > 0.02) {
+        if (vr > VOUT) { setSt(p, 'fall'); ev(S, 'fall', { i: i, hard: 1 }); }
+        else {
+          setSt(p, 'teeter'); p.bal = 0.3 + 0.62 * vr / VOUT; p.inw = 0; p.tbr = false;
+          p.vx -= nx * vr; p.vy -= ny * vr;
+          ev(S, 'teeter', { i: i });
+        }
+      } else if (d > R - BAND * 0.5 && S.live > SHRINK_AT) {         // the ring closing in nudges you inward
+        p.x = nx * (R - BAND * 0.5); p.y = ny * (R - BAND * 0.5);
+      }
+    }
+    if (outs.length && S.phase === 'live') {
+      var i0 = outs[0];
+      if (outs.length === 2) { var a = S.P[0], b = S.P[1]; i0 = Math.hypot(a.x, a.y) >= Math.hypot(b.x, b.y) ? 0 : 1; }
+      lose(S, i0, 'out');
+    }
+  }
+
+  // ---------- bots ----------
+  // They press the same buttons a player can and see the other wrestler's moves `react` seconds late.
+  function seenSt(o, L) { return o.t >= L.react ? o.st : (o.pst || o.st); }
+  function botInput(S, p, o) {
+    var L = BOTS[p.bot], m = S.bot[p.i], I = { mx: 0, my: 0, shP: 0, br: 0, ssP: 0 };
+    var os = seenSt(o, L), dx = o.x - p.x, dy = o.y - p.y, d = Math.hypot(dx, dy) || 1e-6, ux = dx / d, uy = dy / d;
+    var gap = d - p.r - o.r;
+    var pd = Math.hypot(p.x, p.y), od = Math.hypot(o.x, o.y), pe = S.R - pd, oe = S.R - od;   // distance to the edge
+    var canShove = free(p) && p.cd <= 0, canHop = free(p) && p.hcd <= 0;
+    // teetering: push back toward the middle
+    if (p.st === 'teeter') {
+      var k = L.save * (m.saveR == null ? (m.saveR = 0.55 + 0.45 * rnd(S)) : m.saveR);
+      I.mx = -p.x / (pd || 1) * k; I.my = -p.y / (pd || 1) * k;
+      return I;
+    }
+    m.saveR = null;
+    // how much the other one mashes Shove: a running count of their wind-ups, fading over about 3 s
+    if (o.st === 'wind' && m.lastW !== o.sid) { m.lastW = o.sid; m.mash = (m.mash || 0) + 1; }
+    m.mash = (m.mash || 0) * Math.exp(-DT / 3);
+    if (m.mash > 1.6 && gap < 0.7 && o.cd < 0.25 && (o.st === 'idle' || o.st === 'rec') && p.st === 'idle' && p.sta > 0.3 && !m.plan && S.t >= (m.preT || 0)) {
+      m.preT = S.t + 0.5;
+      if (rnd(S) < L.read * Math.min(1, (m.mash - 1.2) / 2)) { m.plan = 'brace'; m.planT = S.t + 0.45; }
+    }
+    // a shove is coming: answer it once per wind-up
+    var aimHit = Math.cos(o.aim) * -ux + Math.sin(o.aim) * -uy;
+    if (os === 'wind' && o.st === 'wind' && m.seen !== o.sid && gap < 1.6) {
+      m.seen = o.sid;
+      if (aimHit > 0.6 && rnd(S) < L.read) {
+        var braceOk = p.sta > 0.25 && (p.st === 'idle' || p.st === 'brace');
+        // back to the edge: a brace is safer than a hop; near the middle either works
+        var hop = !braceOk || (pe > 1.4 && rnd(S) < (m.mash > 1.5 ? 0.15 : 0.5));
+        if (hop && canHop) { m.plan = 'hop'; m.planT = S.t; }
+        else if (braceOk) { m.plan = 'brace'; m.planT = S.t + 0.5; }
+      } else if (rnd(S) < L.jitter) { m.plan = rnd(S) < 0.5 ? 'brace' : 'hop'; m.planT = S.t + 0.35; }
+      else if (canShove && rnd(S) < 0.25 * L.aggr) { m.plan = 'shove'; m.planT = S.t; }
+    }
+    // a good sidestep waits for the end of the wind-up, when the shove can no longer turn to follow
+    if (m.plan === 'hop' && o.st === 'wind' && o.t < o.wind - 0.05) { I.mx = 0; I.my = 0; return I; }
+    if (m.plan === 'hop') { m.plan = ''; if (canHop) { I.ssP = 1; var c = -(p.x) * -Math.sin(p.a) + -(p.y) * Math.cos(p.a); var side = c >= 0 ? 1 : -1; I.mx = -Math.sin(p.a) * side; I.my = Math.cos(p.a) * side; return I; } }
+    if (m.plan === 'shove') { m.plan = ''; if (canShove) { I.shP = 1; return I; } }
+    if (m.plan === 'brace') {
+      if (S.t < m.planT && p.sta > 0.05 && (os === 'wind' || os === 'burst' || o.st === 'wind' || o.st === 'burst' || S.t < m.planT - 0.25)) { I.br = 1; return I; }
+      m.plan = '';
+    }
+    // they're off balance (a whiff, a bounce, a bad landing): chase them and shove, once per stumble
+    var offB = os === 'land' || os === 'stag' || os === 'whiff' || os === 'stun';
+    if (offB && m.pun !== o.sid && free(p)) {
+      if (gap < 2.4) { m.chase = o.sid; }
+      if (gap < 0.95 && canShove) { m.pun = o.sid; if (rnd(S) < L.punish) { I.shP = 1; I.mx = ux; I.my = uy; return I; } }
+    }
+    if (m.chase === o.sid && offB) { I.mx = ux; I.my = uy; return I; }
+    // the move plan is refreshed every `think` seconds
+    if (S.t >= m.next) {
+      m.next = S.t + L.think * (0.7 + 0.6 * rnd(S));
+      // where to stand: between the other wrestler and the middle, so a shove sends me inward, not out
+      var cx = -o.x / (od || 1), cy = -o.y / (od || 1);
+      var want = 0.3 + p.r + o.r;
+      var tx = o.x + cx * want * L.centre + (-ux * want) * (1 - L.centre), ty = o.y + cy * want * L.centre + (-uy * want) * (1 - L.centre);
+      var mvx = tx - p.x, mvy = ty - p.y;
+      // near my own edge: get back toward the middle first
+      if (pe < 1.1 + 0.5 * L.centre) { mvx += -p.x / (pd || 1) * 2 * L.centre; mvy += -p.y / (pd || 1) * 2 * L.centre; }
+      // close to them and they're near the edge: lean in
+      if (gap < 0.3 && oe < 1.5) { mvx += ux * 1.5; mvy += uy * 1.5; }
+      var ml = Math.hypot(mvx, mvy);
+      if (ml > 0.25) { mvx /= ml; mvy /= ml; } else { mvx = mvy = 0; }
+      if (L.jitter && rnd(S) < L.jitter * 0.5) { var ja = rnd(S) * 6.283; mvx = Math.cos(ja) * 0.7; mvy = Math.sin(ja) * 0.7; }
+      m.mvx = mvx; m.mvy = mvy;
+      // what to do from here
+      m.act = '';
+      var tired = p.sta < 0.32 * L.care;
+      var offBal = os === 'land' || os === 'stag' || os === 'whiff' || os === 'rec' || os === 'stun';
+      var oBrace = os === 'brace' && (Math.cos(o.a) * -ux + Math.sin(o.a) * -uy) > BRACE_FRONT;
+      if (gap < 0.75 && canShove && !tired) {
+        if (offBal && rnd(S) < L.punish) m.act = 'shove';
+        else if (os === 'teeter' && rnd(S) < 0.4 + 0.6 * L.punish) m.act = 'shove';
+        else if (oBrace) {
+          if (rnd(S) < L.flank) m.act = 'flank'; else if (rnd(S) < 0.5 - 0.4 * L.care) m.act = 'shove';
+        } else if (rnd(S) < L.aggr * (0.45 + 0.6 * Math.max(0, 1.6 - oe) + (p.sta - 0.5) * 0.5 * L.care)) m.act = 'shove';
+      } else if (gap < 0.9 && os === 'teeter') { m.mvx = ux; m.mvy = uy; }
+      if (tired && L.care > 0.3 && gap < 1.2) { m.mvx = -ux * 0.6 + (-p.x / (pd || 1)) * 0.4; m.mvy = -uy * 0.6 + (-p.y / (pd || 1)) * 0.4; }
+      if (!m.act && L.jitter && rnd(S) < L.jitter * 0.25) m.act = rnd(S) < 0.5 ? 'hop' : 'shove';
+      if (m.act === 'flank') { m.flankSide = rnd(S) < 0.5 ? 1 : -1; m.flankT = S.t + 0.9; }
+    }
+    I.mx = m.mvx; I.my = m.mvy;
+    if (m.act === 'shove' && canShove) { I.shP = 1; m.act = ''; }
+    else if (m.act === 'hop' && canHop) { I.ssP = 1; m.act = ''; }
+    if (m.flankT > S.t) {                                         // walk around a brace, then shove its side
+      var tx2 = -uy * m.flankSide, ty2 = ux * m.flankSide;
+      I.mx = tx2 + ux * (gap > 0.4 ? 0.6 : -0.2); I.my = ty2 + uy * (gap > 0.4 ? 0.6 : -0.2);
+      var front = Math.cos(o.a) * -ux + Math.sin(o.a) * -uy;
+      if ((front < BRACE_FRONT || os !== 'brace') && canShove && gap < 0.6) { I.shP = 1; m.flankT = 0; }
+    }
+    return I;
+  }
+
+  var api = { DT: DT, RINGS: RINGS, CHARS: CHARS, BOTS: BOTS, newMatch: newMatch, step: step, staF: staF,
+    WIND_T: WIND_T, BURST_T: BURST_T, HOP_T: HOP_T, BAND: BAND, SHRINK_AT: SHRINK_AT, RMIN: RMIN, READY_T: READY_T, POINT_T: POINT_T, SHOVE_CD: SHOVE_CD };
+  root.ROCore = api;
+})(window);
+</script>
+<script>
+(function () {
+'use strict';
+var R = window.ROCore, DT = R.DT, CH = R.CHARS, RINGS = R.RINGS;
+var L10 = window.BackRoomLang;
+function TX(s, v) { return L10 ? L10.t(s, v) : String(s).replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; }); }
+var $ = function (id) { return document.getElementById(id); };
+var cv = $('cv'), g = cv.getContext('2d');
+var TEST = !!navigator.webdriver;
+var LV = ['easy', 'normal', 'hard', 'expert'];
+var LVN = { easy: 'Easy', normal: 'Normal', hard: 'Hard', expert: 'Expert' };
+var LVC = { easy: '#6ef0a0', normal: '#9fe0ff', hard: '#ffd24a', expert: '#ff6f9a' };
+var SEAT = ['#ff6a3d', '#3cb4ff'];
+var OL = '#1d1420';
+var TILT = 0.8;                       // how much the ring is squashed: a camera a little above and to the front
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function rng(seed) {
+  return function () { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), seed | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function shade(hex, k) {             // k < 1 darkens, k > 1 lightens toward white
+  var n = parseInt(hex.slice(1), 16), r = n >> 16, gg = (n >> 8) & 255, b = n & 255;
+  if (k <= 1) { r *= k; gg *= k; b *= k; } else { var q = k - 1; r += (255 - r) * q; gg += (255 - gg) * q; b += (255 - b) * q; }
+  return 'rgb(' + (r | 0) + ',' + (gg | 0) + ',' + (b | 0) + ')';
+}
+var SHADE = {};
+function sh(hex, k) { var key = hex + k; return SHADE[key] || (SHADE[key] = shade(hex, k)); }
+function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+
+// ---------------------------------------------------------------- saved data
+var SAVE_KEY = 'ringout:save', MUTE_KEY = 'ringout:mute';
+var save = { v: 1, lvl: 'normal', first: 3, ring: 0, c1: 2, c2: 4, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, streak: 0, best: 0, help: 0, lastMode: 'bot' };
+try {
+  var raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+  if (raw && raw.v === 1) for (var key in save) if (raw[key] != null && typeof raw[key] === typeof save[key]) save[key] = raw[key];
+} catch (e) {}
+if (LV.indexOf(save.lvl) < 0) save.lvl = 'normal';
+if (['bot', '2p'].indexOf(save.lastMode) < 0) save.lastMode = 'bot';
+if (save.first !== 2 && save.first !== 3) save.first = 3;
+save.ring = clamp(save.ring | 0, 0, RINGS.length - 1); save.c1 = clamp(save.c1 | 0, 0, CH.length - 1); save.c2 = clamp(save.c2 | 0, 0, CH.length - 1);
+LV.forEach(function (l) { var r = save.rec[l]; if (!r || r.length !== 2) save.rec[l] = [0, 0]; });
+function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+var muted = false; try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
+function stat(fn, k, v) { if (!TEST && window.BackRoomStats) try { BackRoomStats[fn](k, v); } catch (e) {} }
+
+// ---------------------------------------------------------------- keys
+['menuKeys', 'pauseKeys'].forEach(function (id) { $(id).appendChild($('keysTpl').content.cloneNode(true)); });
+var G1 = 'Player 1, and you when playing alone', G2 = 'Player 2, and you when playing alone';
+var KB = Keybinds.create({
+  game: 'ringout',
+  actions: [
+    { id: 'p1up', label: 'Up', group: G1, keys: ['KeyW'] },
+    { id: 'p1left', label: 'Left', group: G1, keys: ['KeyA'] },
+    { id: 'p1down', label: 'Down', group: G1, keys: ['KeyS'] },
+    { id: 'p1right', label: 'Right', group: G1, keys: ['KeyD'] },
+    { id: 'p1shove', label: 'Shove', group: G1, keys: ['Space'] },
+    { id: 'p1brace', label: 'Brace (hold)', group: G1, keys: ['KeyQ'] },
+    { id: 'p1step', label: 'Sidestep', group: G1, keys: ['KeyE'] },
+    { id: 'p2up', label: 'Up', group: G2, keys: ['ArrowUp', 'KeyI'] },
+    { id: 'p2left', label: 'Left', group: G2, keys: ['ArrowLeft', 'KeyJ'] },
+    { id: 'p2down', label: 'Down', group: G2, keys: ['ArrowDown', 'KeyK'] },
+    { id: 'p2right', label: 'Right', group: G2, keys: ['ArrowRight', 'KeyL'] },
+    { id: 'p2shove', label: 'Shove', group: G2, keys: ['Slash', 'KeyU'] },
+    { id: 'p2brace', label: 'Brace (hold)', group: G2, keys: ['Period', 'KeyO'] },
+    { id: 'p2step', label: 'Sidestep', group: G2, keys: ['Comma', 'Semicolon'] },
+    { id: 'pause', label: 'Pause', keys: ['KeyP'] },
+    { id: 'mute', label: 'Sound on / off', keys: ['KeyM'] }
+  ],
+  classes: { button: 'ghost', primary: 'cta' }
+});
+
+// ---------------------------------------------------------------- sound (all made here, no files)
+var AC = null, master = null, sfxBus = null, noiseBuf = null;
+function audio() {
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return AC; }
+  var A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+  try { AC = new A(); } catch (e) { return null; }
+  master = AC.createGain(); master.gain.value = muted ? 0 : 0.85; master.connect(AC.destination);
+  var comp = AC.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(master);
+  sfxBus = AC.createGain(); sfxBus.gain.value = 0.9; sfxBus.connect(comp);
+  var n = AC.sampleRate * 2 | 0; noiseBuf = AC.createBuffer(1, n, AC.sampleRate);
+  var d = noiseBuf.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  return AC;
+}
+function quiet() { return !AC || muted || G.demo; }
+function envl(gn, t, a, v, d) { gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(v, t + a); gn.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+function tone(f0, f1, dur, type, vol, delay) {
+  if (!AC || muted) return;
+  var t = AC.currentTime + (delay || 0), o = AC.createOscillator(), gn = AC.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t);
+  if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  envl(gn, t, 0.004, vol, dur); o.connect(gn); gn.connect(sfxBus); o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(dur, vol, ft, f0, f1, q, delay, att) {
+  if (!AC || muted) return;
+  var t = AC.currentTime + (delay || 0), a = att || 0.004;
+  var s = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain();
+  s.buffer = noiseBuf; f.type = ft || 'bandpass'; f.frequency.setValueAtTime(f0, t);
+  if (f1 && f1 !== f0) f.frequency.exponentialRampToValueAtTime(f1, t + a + dur);
+  f.Q.value = q || 1; envl(gn, t, a, vol, dur);
+  s.connect(f); f.connect(gn); gn.connect(sfxBus); s.start(t, Math.random() * 1.2); s.stop(t + a + dur + 0.05);
+}
+var SFX = {
+  hup: function () { var f = 150 + Math.random() * 30; tone(f, f * 1.5, 0.14, 'triangle', 0.16); noise(0.12, 0.06, 'bandpass', 600, 1400, 1.2, 0, 0.03); },
+  whoosh: function (v) { noise(0.18, 0.16 * (v || 1), 'bandpass', 500, 2200, 1.1, 0, 0.03); },
+  thud: function (v) { v = Math.min(1, (v || 4) / 6); tone(95, 38, 0.32, 'sine', 0.85 * v); noise(0.16, 0.35 * v, 'lowpass', 900, 180, 0.8); noise(0.07, 0.16 * v, 'bandpass', 1800, 900, 1, 0.005); },
+  boing: function () { tone(88, 40, 0.25, 'sine', 0.6); tone(260, 560, 0.18, 'triangle', 0.12, 0.02); tone(560, 300, 0.2, 'triangle', 0.08, 0.17); },
+  clash: function () { SFX.thud(6); tone(70, 30, 0.4, 'sine', 0.5, 0.05); },
+  hop: function () { noise(0.12, 0.14, 'bandpass', 1400, 3200, 1.3, 0, 0.01); tone(500, 760, 0.08, 'sine', 0.05); },
+  skid: function () { noise(0.2, 0.09, 'bandpass', 900, 500, 1, 0, 0.02); },
+  stomp: function () { tone(70, 45, 0.18, 'sine', 0.55); noise(0.1, 0.18, 'lowpass', 500, 150, 0.7); },
+  wobble: function () { var f = 420 + Math.random() * 60; tone(f, f * 0.75, 0.2, 'triangle', 0.08); tone(f * 0.75, f, 0.18, 'triangle', 0.05, 0.1); },
+  phew: function () { tone(330, 660, 0.22, 'sine', 0.12); noise(0.5, 0.12, 'bandpass', 900, 700, 0.6, 0.05, 0.1); },
+  ooh: function () { noise(1.0, 0.2, 'bandpass', 380, 760, 2.5, 0, 0.15); noise(0.9, 0.1, 'bandpass', 600, 1100, 3, 0.05, 0.2); },
+  cheer: function (big) { var v = big ? 0.34 : 0.2, d = big ? 2.2 : 1.3; noise(d, v, 'bandpass', 1100, 850, 0.5, 0, 0.16); noise(d * 0.8, v * 0.55, 'bandpass', 2500, 2000, 0.6, 0.05, 0.2); },
+  splash: function () { noise(0.7, 0.4, 'lowpass', 2600, 400, 0.6, 0, 0.01); noise(0.4, 0.18, 'highpass', 4000, 2500, 0.7, 0.05, 0.02); tone(120, 50, 0.3, 'sine', 0.4); },
+  fall: function () { tone(140, 52, 0.3, 'sine', 0.6); noise(0.2, 0.26, 'lowpass', 700, 160, 0.8, 0.03); },
+  tick: function () { tone(880, 880, 0.07, 'square', 0.05); },
+  go: function () { tone(1320, 1320, 0.12, 'square', 0.07); tone(1760, 1760, 0.26, 'square', 0.07, 0.12); },
+  rumble: function () { noise(1.2, 0.22, 'lowpass', 220, 90, 0.7, 0, 0.2); },
+  win: function () { [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(f, f, 0.32, 'triangle', 0.12, i * 0.09); }); },
+  lose: function () { [392, 349, 311, 262].forEach(function (f, i) { tone(f, f * 0.98, 0.3, 'triangle', 0.09, i * 0.12); }); }
+};
+function sfx(name, a) { if (!quiet()) SFX[name](a); }
+function setMute(m) {
+  muted = m; document.body.classList.toggle('muted', m);
+  try { localStorage.setItem(MUTE_KEY, m ? '1' : '0'); } catch (e) {}
+  if (master) master.gain.value = m ? 0 : 0.85;
+  $('pMute').textContent = TX(m ? 'Sound: off' : 'Sound: on');
+}
+
+// ---------------------------------------------------------------- the view
+// World metres to the screen: x as it is, y squashed by TILT; things standing up are drawn upward from their feet.
+var V = { W: 0, H: 0, dpr: 1, s: 40, cx: 0, cy: 0, por: false, ox: 0, oy: 0, shake: 0, low: false };
+var BG = { c: null, ring: -1, key: '' };
+function X(x) { return V.cx + x * V.s + V.ox; }
+function Y(y) { return V.cy + y * V.s * TILT + V.oy; }
+function isTouch() { return document.body.classList.contains('touch'); }
+function touchPlay() { return isTouch() && (!G.cfg || G.cfg.mode !== '2p'); }
+var MARGIN = 1.05;
+function layout() {
+  V.dpr = Math.min(window.devicePixelRatio || 1, V.low ? 1 : 2);
+  V.W = Math.max(200, window.innerWidth); V.H = Math.max(200, window.innerHeight);
+  cv.width = Math.round(V.W * V.dpr); cv.height = Math.round(V.H * V.dpr);
+  V.por = V.H > V.W * 1.05;
+  var top = 58, bot = 10, left = 8, right = 8;
+  if (touchPlay() && !G.menuView) {
+    if (V.por) bot = Math.min(250, Math.max(190, V.H * 0.27));
+    else { left = V.H < 430 ? 150 : 180; right = V.H < 430 ? 168 : 196; bot = 6; }
+  }
+  var Rv = 4.4 + MARGIN, aw = V.W - left - right, ah = V.H - top - bot;
+  V.s = Math.min(aw / (2 * Rv), ah / (2 * Rv * TILT + 0.6));
+  V.cx = left + aw / 2; V.cy = top + ah / 2 + 0.22 * V.s;          // a little low: heads stand up above the far edge
+  BG.key = '';
+}
+
+function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+function ell(b, x, y, rx, ry) { b.beginPath(); b.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, 6.2832); }
+function circ(b, x, y, r) { b.beginPath(); b.arc(x, y, Math.max(0.1, r), 0, 6.2832); b.fill(); }
+
+// ---- painting the still parts of a ring into one picture (redone on resize or a new ring)
+var LOOK = [
+  { bg: '#e7c79a', edge: '#fff7ea', line: 'rgba(255,248,236,.95)', close: 'rgba(120,40,20,.38)' },
+  { bg: '#0e3550', edge: '#ff5a4a', line: 'rgba(255,90,74,.95)', close: 'rgba(10,40,70,.5)' },
+  { bg: '#121225', edge: '#5ef2ff', line: 'rgba(94,242,255,.95)', close: 'rgba(60,0,40,.45)' }
+];
+function buildBg() {
+  var ri = G.cfg ? G.cfg.ring : save.ring, rg = RINGS[ri], key = ri + ':' + V.W + 'x' + V.H + ':' + V.dpr + ':' + V.s.toFixed(2);
+  if (BG.key === key) return;
+  BG.key = key; BG.ring = ri;
+  var c = mkCanvas(V.W * V.dpr, V.H * V.dpr), b = c.getContext('2d'); b.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
+  var r = rng(77 + ri * 13), s = V.s, cx = V.cx, cy = V.cy, Rr = rg.R;
+  if (ri === 0) paintYard(b, r, s, cx, cy, Rr);
+  else if (ri === 1) paintIce(b, r, s, cx, cy, Rr);
+  else paintRoof(b, r, s, cx, cy, Rr);
+  // vignette
+  var m = Math.max(V.W, V.H), gr = b.createRadialGradient(cx, cy, m * 0.3, cx, cy, m * 0.78);
+  gr.addColorStop(0, 'rgba(8,6,16,0)'); gr.addColorStop(1, 'rgba(8,6,16,.5)');
+  b.fillStyle = gr; b.fillRect(0, 0, V.W, V.H);
+  BG.c = c;
+}
+function platform(b, cx, cy, Rp, s, hgt, side, top, rim) {
+  b.fillStyle = 'rgba(0,0,0,.28)'; ell(b, cx + 0.12 * s, cy + hgt + 0.25 * s, Rp * s * 1.02, Rp * s * TILT * 1.02); b.fill();
+  b.fillStyle = side; ell(b, cx, cy + hgt, Rp * s, Rp * s * TILT); b.fill();
+  b.fillRect(cx - Rp * s, cy, Rp * s * 2, hgt);
+  var gr = b.createLinearGradient(cx - Rp * s, 0, cx + Rp * s, 0);
+  gr.addColorStop(0, 'rgba(0,0,0,.25)'); gr.addColorStop(0.5, 'rgba(255,255,255,.06)'); gr.addColorStop(1, 'rgba(0,0,0,.3)');
+  b.fillStyle = gr; ell(b, cx, cy + hgt, Rp * s, Rp * s * TILT); b.fill(); b.fillRect(cx - Rp * s, cy, Rp * s * 2, hgt);
+  b.fillStyle = top; ell(b, cx, cy, Rp * s, Rp * s * TILT); b.fill();
+  if (rim) { b.strokeStyle = rim; b.lineWidth = Math.max(1, s * 0.05); ell(b, cx, cy, Rp * s, Rp * s * TILT); b.stroke(); }
+}
+function paintYard(b, r, s, cx, cy, Rr) {
+  // warm stone tiles, planters and a raised clay ring under an afternoon sun
+  b.fillStyle = '#d9b48a'; b.fillRect(0, 0, V.W, V.H);
+  var tw = s * 1.1, th = tw * TILT;
+  for (var ty = -1; ty * th < V.H + th; ty++) for (var tx = -1; tx * tw < V.W + tw; tx++) {
+    var off = (ty & 1) * tw * 0.5, k = 0.92 + r() * 0.14;
+    b.fillStyle = sh('#e2be92', k); b.fillRect(tx * tw + off + 1, ty * th + 1, tw - 2, th - 2);
+    if (r() < 0.08) { b.fillStyle = 'rgba(120,80,40,.12)'; b.fillRect(tx * tw + off + tw * 0.2, ty * th + th * 0.3, tw * 0.3, th * 0.25); }
+  }
+  // spectators on benches above and below the ring
+  var yTop = cy - (Rr + 1.15) * s * TILT, yBot = cy + (Rr + 1.0) * s * TILT + 0.5 * s;
+  for (var row = 0; row < 3; row++) {
+    crowd(b, r, s, yTop - row * 0.75 * s, cx, Rr, -1);
+    crowd(b, r, s, yBot + row * 0.75 * s, cx, Rr, 1);
+  }
+  for (var k2 = 0; k2 < 4; k2++) {
+    var ang = [-2.4, -0.74, 2.4, 0.74][k2], px = cx + Math.cos(ang) * (Rr + 1.55) * s, py = cy + Math.sin(ang) * (Rr + 1.55) * s * TILT;
+    b.fillStyle = 'rgba(60,30,10,.25)'; ell(b, px + 0.1 * s, py + 0.25 * s, 0.62 * s, 0.4 * s); b.fill();
+    b.fillStyle = '#b8643c'; ell(b, px, py + 0.12 * s, 0.55 * s, 0.4 * s); b.fill();
+    b.fillStyle = '#8a4527'; ell(b, px, py, 0.5 * s, 0.34 * s); b.fill();
+    for (var l = 0; l < 9; l++) { var la = r() * 6.28, lr = r() * 0.36; b.fillStyle = sh('#4f8a3a', 0.8 + r() * 0.45); circ(b, px + Math.cos(la) * lr * s, py - 0.25 * s + Math.sin(la) * lr * s * 0.8, (0.2 + r() * 0.12) * s); }
+    b.fillStyle = '#f2c84b'; for (var f = 0; f < 4; f++) circ(b, px + (r() - 0.5) * 0.6 * s, py - 0.3 * s + (r() - 0.5) * 0.5 * s, 0.07 * s);
+  }
+  // the clay ring: a low round platform
+  var Rp = Rr + 0.45;
+  platform(b, cx, cy, Rp, s, 0.32 * s, '#9c5634', '#c8744a', '#e3a173');
+  var gr = b.createRadialGradient(cx - Rp * s * 0.3, cy - Rp * s * 0.35, s, cx, cy, Rp * s);
+  gr.addColorStop(0, 'rgba(255,220,170,.28)'); gr.addColorStop(1, 'rgba(90,40,15,.18)');
+  b.fillStyle = gr; ell(b, cx, cy, Rp * s, Rp * s * TILT); b.fill();
+  // raked clay
+  b.strokeStyle = 'rgba(120,58,28,.18)'; b.lineWidth = 1;
+  for (var q = 0.6; q < Rr; q += 0.32) { ell(b, cx, cy, q * s, q * s * TILT); b.stroke(); }
+  for (var sp = 0; sp < 220; sp++) { var a = r() * 6.28, d = Math.sqrt(r()) * Rp; b.fillStyle = r() < 0.5 ? 'rgba(255,230,200,.12)' : 'rgba(90,40,20,.12)'; b.fillRect(cx + Math.cos(a) * d * s, cy + Math.sin(a) * d * s * TILT, 2, 2); }
+  // starting marks: a small seat-coloured dot each side
+  [-1, 1].forEach(function (sd, i) { b.fillStyle = rgba(SEAT[i], 0.5); ell(b, cx + sd * 1.55 * s, cy, 0.16 * s, 0.16 * s * TILT); b.fill(); });
+}
+function paintIce(b, r, s, cx, cy, Rr) {
+  // open water, an ice floe, and loose chunks drifting
+  var gr = b.createLinearGradient(0, 0, 0, V.H); gr.addColorStop(0, '#0b3a58'); gr.addColorStop(1, '#072438');
+  b.fillStyle = gr; b.fillRect(0, 0, V.W, V.H);
+  b.strokeStyle = 'rgba(160,220,255,.12)'; b.lineWidth = 1.5;
+  for (var w = 0; w < 70; w++) { var wx = r() * V.W, wy = r() * V.H, wl = (0.4 + r() * 0.8) * s; b.beginPath(); b.moveTo(wx, wy); b.quadraticCurveTo(wx + wl / 2, wy - 3, wx + wl, wy); b.stroke(); }
+  for (var ch = 0; ch < 9; ch++) {
+    var a = r() * 6.28, dd = Rr + 2 + r() * 3, px = cx + Math.cos(a) * dd * s, py = cy + Math.sin(a) * dd * s * TILT;
+    floe(b, r, px, py, (0.35 + r() * 0.5) * s, 7, 0.14 * s);
+  }
+  floe(b, r, cx, cy, (Rr + 0.95) * s, 22, 0.36 * s, true);
+  // cracks and snow
+  b.strokeStyle = 'rgba(120,170,200,.35)'; b.lineWidth = 1.2;
+  for (var c2 = 0; c2 < 9; c2++) {
+    var a2 = r() * 6.28, d2 = r() * Rr, x0 = cx + Math.cos(a2) * d2 * s, y0 = cy + Math.sin(a2) * d2 * s * TILT;
+    b.beginPath(); b.moveTo(x0, y0); for (var j = 0; j < 4; j++) { x0 += (r() - 0.5) * s * 0.9; y0 += (r() - 0.5) * s * 0.6; b.lineTo(x0, y0); } b.stroke();
+  }
+  for (var sn = 0; sn < 14; sn++) { var a3 = r() * 6.28, d3 = Rr * (0.2 + r() * 0.9); b.fillStyle = 'rgba(255,255,255,.4)'; ell(b, cx + Math.cos(a3) * d3 * s, cy + Math.sin(a3) * d3 * s * TILT, (0.3 + r() * 0.5) * s, (0.12 + r() * 0.18) * s); b.fill(); }
+  var gl = b.createRadialGradient(cx - Rr * s * 0.4, cy - Rr * s * 0.4, s, cx, cy, Rr * s * 1.2);
+  gl.addColorStop(0, 'rgba(255,255,255,.3)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  b.fillStyle = gl; ell(b, cx, cy, (Rr + 0.6) * s, (Rr + 0.6) * s * TILT); b.fill();
+  [-1, 1].forEach(function (sd, i) { b.fillStyle = rgba(SEAT[i], 0.45); ell(b, cx + sd * 1.55 * s, cy, 0.16 * s, 0.16 * s * TILT); b.fill(); });
+}
+// a bench of onlookers: round animal heads and shoulders, seen from above, facing the ring
+var FANS = ['#8a5a3c', '#5d6068', '#d8cbb6', '#a06a3a', '#9a8f9e', '#6f8f4e', '#c98b5a', '#e9e2d4', '#4c4f63'];
+var SHIRTS = ['#e85d4a', '#3c8fd6', '#f2b134', '#4cae6a', '#8e44d6', '#ff7ab8', '#f4efe6', '#2f3550'];
+function crowd(b, r, s, y, cx, Rr, side) {
+  if (y < 30 || y > V.H + 20) return;
+  var gap = 0.78 * s, half = Math.max(V.W / 2, (Rr + 2) * s), n = Math.ceil(half * 2 / gap) + 2;
+  b.fillStyle = side < 0 ? '#9c6a44' : '#a8744c'; b.fillRect(0, y + 0.08 * s, V.W, 0.3 * s);
+  for (var i = 0; i < n; i++) {
+    if (r() < 0.16) continue;
+    var x = cx - half - gap + i * gap + (r() - 0.5) * 0.2 * s, rad = (0.24 + r() * 0.05) * s, fur = FANS[(r() * FANS.length) | 0];
+    b.fillStyle = 'rgba(0,0,0,.22)'; ell(b, x + 0.06 * s, y + 0.14 * s, rad * 1.5, rad * 0.9); b.fill();
+    b.fillStyle = SHIRTS[(r() * SHIRTS.length) | 0]; ell(b, x, y + 0.05 * s, rad * 1.45, rad * 0.85); b.fill();
+    var ear = r(); b.fillStyle = sh(fur, 0.75);
+    if (ear < 0.25) { ell(b, x - rad * 0.45, y - rad * 0.95, rad * 0.2, rad * 0.6); b.fill(); ell(b, x + rad * 0.45, y - rad * 0.95, rad * 0.2, rad * 0.6); b.fill(); }
+    else if (ear < 0.7) { circ(b, x - rad * 0.7, y - rad * 0.55, rad * 0.32); circ(b, x + rad * 0.7, y - rad * 0.55, rad * 0.32); }
+    b.fillStyle = fur; circ(b, x, y - rad * 0.2, rad);
+    b.fillStyle = 'rgba(255,255,255,.14)'; circ(b, x - rad * 0.3, y - rad * 0.5, rad * 0.4);
+    if (side < 0) { b.fillStyle = '#1d1420'; circ(b, x - rad * 0.32, y + rad * 0.05, rad * 0.11); circ(b, x + rad * 0.32, y + rad * 0.05, rad * 0.11); }
+    if (r() < 0.25) { b.fillStyle = fur; circ(b, x + (r() < 0.5 ? -1 : 1) * rad * 1.1, y - rad * 1.1, rad * 0.28); }
+  }
+}
+function floe(b, r, cx, cy, rad, n, hgt, big) {
+  var pts = [];
+  for (var i = 0; i < n; i++) { var a = i / n * 6.2832, k = big ? 0.96 + r() * 0.08 : 0.75 + r() * 0.4; pts.push([Math.cos(a) * rad * k, Math.sin(a) * rad * k * TILT]); }
+  function path(dy) { b.beginPath(); pts.forEach(function (p, i) { if (i) b.lineTo(cx + p[0], cy + p[1] + dy); else b.moveTo(cx + p[0], cy + p[1] + dy); }); b.closePath(); }
+  b.fillStyle = 'rgba(0,20,40,.35)'; path(hgt * 1.7); b.fill();
+  b.fillStyle = '#7fb6d6'; path(hgt); b.fill();
+  b.fillStyle = '#9cd0ea'; path(hgt * 0.5); b.fill();
+  b.fillStyle = big ? '#e8f6ff' : '#d8eefa'; path(0); b.fill();
+}
+function paintRoof(b, r, s, cx, cy, Rr) {
+  // a flat roof at night: tar seams, vents, a water tank, the city glowing past the parapet
+  b.fillStyle = '#1b1a2a'; b.fillRect(0, 0, V.W, V.H);
+  b.strokeStyle = 'rgba(255,255,255,.04)'; b.lineWidth = 2;
+  for (var y = 0; y < V.H; y += s * 1.6 * TILT) { b.beginPath(); b.moveTo(0, y); b.lineTo(V.W, y); b.stroke(); }
+  for (var sp = 0; sp < 400; sp++) { b.fillStyle = r() < 0.5 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.2)'; b.fillRect(r() * V.W, r() * V.H, 2, 2); }
+  // parapet glow at the top, the city beyond
+  var gr = b.createLinearGradient(0, 0, 0, V.H * 0.35); gr.addColorStop(0, 'rgba(255,120,200,.22)'); gr.addColorStop(1, 'rgba(255,120,200,0)');
+  b.fillStyle = gr; b.fillRect(0, 0, V.W, V.H * 0.35);
+  var gr2 = b.createLinearGradient(0, V.H, 0, V.H * 0.7); gr2.addColorStop(0, 'rgba(80,160,255,.18)'); gr2.addColorStop(1, 'rgba(80,160,255,0)');
+  b.fillStyle = gr2; b.fillRect(0, V.H * 0.7, V.W, V.H * 0.3);
+  // the city past the parapet: tall blocks with lit windows
+  var x = -10;
+  while (x < V.W) {
+    var bw = (0.9 + r() * 1.6) * s, bh = (0.6 + r() * 1.8) * s, top = Math.max(0, cy - (Rr + 1.9) * s * TILT - bh);
+    b.fillStyle = sh('#2a2340', 0.7 + r() * 0.4); b.fillRect(x, top, bw - 3, cy - (Rr + 1.9) * s * TILT - top);
+    for (var wy = top + 6; wy < cy - (Rr + 1.9) * s * TILT - 6; wy += 0.22 * s) for (var wx = x + 5; wx < x + bw - 10; wx += 0.2 * s) if (r() < 0.3) { b.fillStyle = r() < 0.7 ? 'rgba(255,210,120,.55)' : 'rgba(140,220,255,.5)'; b.fillRect(wx, wy, 0.07 * s, 0.09 * s); }
+    x += bw;
+  }
+  b.fillStyle = '#2c2a40'; b.fillRect(0, cy - (Rr + 1.9) * s * TILT, V.W, 0.25 * s);
+  // boxes (air units, vents) around the edge
+  var spots = [[-1.5, -1.05, 1.3, 0.9], [1.45, -1.1, 0.9, 0.9], [-1.55, 0.95, 1, 0.8], [1.5, 1, 1.4, 0.8]];
+  spots.forEach(function (q, i) {
+    var bx = cx + q[0] * (Rr + 0.6) * s, by = cy + q[1] * (Rr + 0.4) * s * TILT, w = q[2] * s, h = q[3] * s * TILT, ht = 0.55 * s;
+    b.fillStyle = 'rgba(0,0,0,.35)'; b.fillRect(bx - w / 2 + 0.15 * s, by - h / 2 + 0.2 * s, w, h);
+    b.fillStyle = '#3a3a52'; b.fillRect(bx - w / 2, by - h / 2, w, h);
+    b.fillStyle = '#4c4c68'; b.fillRect(bx - w / 2, by - h / 2 - ht, w, h);
+    b.fillStyle = '#2b2b3e'; b.fillRect(bx - w / 2, by + h / 2 - ht, w, ht);
+    if (i % 2 === 0) { b.strokeStyle = '#2b2b3e'; b.lineWidth = 2; circ(b, bx, by - ht, 0.01); b.beginPath(); b.arc(bx, by - ht, Math.min(w, h) * 0.32, 0, 6.28); b.stroke(); b.beginPath(); b.moveTo(bx - Math.min(w, h) * 0.3, by - ht); b.lineTo(bx + Math.min(w, h) * 0.3, by - ht); b.stroke(); }
+    b.fillStyle = i % 2 ? '#ff4fa3' : '#5ef2ff'; circ(b, bx + w * 0.35, by - ht - h * 0.3, 0.05 * s);
+  });
+  // string lights across the top and bottom
+  [[-0.98, 0], [0.98, 1]].forEach(function (q) {
+    var y0 = cy + q[0] * (Rr + 0.7) * s * TILT, x0 = 0, x1 = V.W, n = Math.max(8, (V.W / (0.7 * s)) | 0);
+    b.strokeStyle = 'rgba(0,0,0,.5)'; b.lineWidth = 1.2; b.beginPath();
+    for (var i = 0; i <= n; i++) { var t = i / n, x = x0 + (x1 - x0) * t, yy = y0 + Math.sin(t * Math.PI * 3) * 0.18 * s; if (i) b.lineTo(x, yy); else b.moveTo(x, yy); }
+    b.stroke();
+    for (var j = 0; j <= n; j++) { var t2 = j / n, x2 = x0 + (x1 - x0) * t2, y2 = y0 + Math.sin(t2 * Math.PI * 3) * 0.18 * s + 3; var col = ['#ffd36a', '#ff7ab8', '#7ef0ff'][j % 3]; b.fillStyle = rgba(col, 0.22); circ(b, x2, y2, 0.16 * s); b.fillStyle = col; circ(b, x2, y2, 0.045 * s + 1); }
+  });
+  // the mat: a dark rubber disc with a painted ring
+  var Rp = Rr + 0.5;
+  platform(b, cx, cy, Rp, s, 0.09 * s, '#0d0d18', '#26263a', null);
+  b.strokeStyle = 'rgba(255,255,255,.05)'; b.lineWidth = 1;
+  for (var q = 0.5; q < Rp; q += 0.45) { ell(b, cx, cy, q * s, q * s * TILT); b.stroke(); }
+  var gl = b.createRadialGradient(cx, cy, 0, cx, cy, Rp * s); gl.addColorStop(0, 'rgba(94,242,255,.08)'); gl.addColorStop(1, 'rgba(94,242,255,0)');
+  b.fillStyle = gl; ell(b, cx, cy, Rp * s, Rp * s * TILT); b.fill();
+  [-1, 1].forEach(function (sd, i) { b.fillStyle = rgba(SEAT[i], 0.55); ell(b, cx + sd * 1.55 * s, cy, 0.16 * s, 0.16 * s * TILT); b.fill(); });
+}
+
+// ---------------------------------------------------------------- the wrestlers
+// Each one is drawn from above and a little in front: a shadow, two feet, a round body with its belly toward where
+// it faces, a belt in its seat's colour, two hands that show what it is doing, and a head with its animal's features.
+function mkAnim() { return { hl: [0, 0], hr: [0, 0], lean: [0, 0], sq: 1, low: 0, ph: 0, blink: 2, bl: 0, wob: 0, init: false }; }
+var POSE = {
+  //        hand angle (deg from facing), reach (× body radius), lean forward (× r), squash
+  idle:  [55, 0.98, 0, 1],
+  wind:  [128, 0.92, -0.2, 0.92],
+  burst: [16, 1.5, 0.26, 1.04],
+  rec:   [30, 1.25, 0.12, 1],
+  brace: [84, 1.32, -0.04, 0.84],
+  hop:   [72, 1.08, 0, 1.06],
+  land:  [96, 1.18, 0, 0.94],
+  stag:  [104, 1.2, -0.12, 0.96],
+  stun:  [100, 1.15, -0.1, 0.96],
+  whiff: [22, 1.42, 0.3, 1.02],
+  teeter: [90, 1.25, 0, 1],
+  fall:  [150, 1.2, 0, 1]
+};
+function animUpdate(dt) {
+  var S = G.S;
+  for (var i = 0; i < 2; i++) {
+    var p = S.P[i], an = AN[i], P = POSE[p.st] || POSE.idle, k = Math.min(1, dt * (p.st === 'burst' || p.st === 'wind' ? 22 : 12));
+    var ang = P[0] * Math.PI / 180, rch = P[1];
+    if (p.st === 'teeter') ang = (90 + Math.sin(G.T * 17 + i) * 70) * Math.PI / 180;
+    if (p.st === 'fall') ang = (130 + Math.sin(G.T * 22) * 30) * Math.PI / 180;
+    var fa = p.a, tl = [Math.cos(fa - ang) * rch, Math.sin(fa - ang) * rch], tr = [Math.cos(fa + ang) * rch, Math.sin(fa + ang) * rch];
+    if (p.st === 'teeter') tr = [Math.cos(fa + (90 + Math.sin(G.T * 17 + i + 2) * 70) * Math.PI / 180) * rch, Math.sin(fa + (90 + Math.sin(G.T * 17 + i + 2) * 70) * Math.PI / 180) * rch];
+    if (!an.init) { an.hl = tl.slice(); an.hr = tr.slice(); an.init = true; }
+    an.hl[0] += (tl[0] - an.hl[0]) * k; an.hl[1] += (tl[1] - an.hl[1]) * k;
+    an.hr[0] += (tr[0] - an.hr[0]) * k; an.hr[1] += (tr[1] - an.hr[1]) * k;
+    var ln = P[2], lx = Math.cos(fa) * ln, ly = Math.sin(fa) * ln;
+    if (p.st === 'teeter') { var d = Math.hypot(p.x, p.y) || 1; var w = Math.sin(G.T * 11 + i) * 0.12 + 0.1 + p.bal * 0.15; lx = p.x / d * w; ly = p.y / d * w; }
+    if (p.st === 'hop') { var hv = Math.hypot(p.vx, p.vy) || 1; lx = p.vx / hv * 0.12; ly = p.vy / hv * 0.12; }
+    an.lean[0] += (lx - an.lean[0]) * k; an.lean[1] += (ly - an.lean[1]) * k;
+    an.sq += (P[3] - an.sq) * k;
+    var spd = Math.hypot(p.vx, p.vy); an.ph += spd * dt * 5.5;
+    an.blink -= dt; if (an.blink < 0) { an.bl = 0.12; an.blink = 1.8 + Math.random() * 3; }
+    if (an.bl > 0) an.bl -= dt;
+    // dust from feet when moving fast, sweat when tired
+    if (spd > 3 && Math.random() < dt * 30 && p.st !== 'fall') fx('dust', p.x - p.vx * 0.05, p.y - p.vy * 0.05, 1);
+    if (p.sta < 0.3 && Math.random() < dt * 3 && !p.out) fx('sweat', p.x, p.y, 1, { h: p.r * 2.2 });
+    if (p.st === 'teeter' && (an.wob -= dt) < 0) { an.wob = 0.32; sfx('wobble'); }
+  }
+}
+function drawWrestler(c, p, i, sx, sy, sc, an, opts) {
+  opts = opts || {};
+  var ch = p.ch, r = p.r * sc, fa = p.a, fx_ = Math.cos(fa), fy = Math.sin(fa);
+  var lean = an ? an.lean : [0, 0], sq = an ? an.sq : 1, hl = an ? an.hl : [Math.cos(fa - 0.96), Math.sin(fa - 0.96)], hr = an ? an.hr : [Math.cos(fa + 0.96), Math.sin(fa + 0.96)];
+  var lx = lean[0] * p.r * sc, ly = lean[1] * p.r * sc * TILT;
+  var hgt = r * 0.95 * sq;                      // how high the body's middle sits above the feet
+  var bx = sx + lx, by = sy + ly - hgt;
+  var belt = opts.belt || SEAT[i], alpha = opts.alpha == null ? 1 : opts.alpha;
+  c.save(); c.globalAlpha = alpha;
+  // shadow
+  if (!opts.noShadow) { c.fillStyle = 'rgba(0,0,0,.3)'; ell(c, sx + lx * 0.4, sy + ly * 0.4, r * 1.08, r * 1.08 * TILT * 0.8); c.fill(); }
+  // feet: step while walking, wide while bracing
+  var fw = p.st === 'brace' ? 0.78 : 0.5, step = an ? Math.sin(an.ph) * 0.18 : 0;
+  var rx = -fy, ry = fx_;
+  c.fillStyle = sh(ch.dark, 0.85);
+  for (var f = -1; f <= 1; f += 2) {
+    var fx2 = sx + (rx * f * fw + fx_ * step * f) * r, fy2 = sy + (ry * f * fw + fy * step * f) * r * TILT;
+    ell(c, fx2, fy2 - r * 0.08, r * 0.3, r * 0.2); c.fill();
+  }
+  // hands behind the body (pointing away from the camera) are drawn first
+  var hands = [hl, hr];
+  function hand(h) {
+    var hx = bx + h[0] * r, hy = by + h[1] * r * TILT + r * 0.12;
+    c.fillStyle = ch.dark; circ(c, hx, hy, r * 0.27);
+    c.fillStyle = ch.body; circ(c, hx - r * 0.04, hy - r * 0.05, r * 0.22);
+  }
+  hands.forEach(function (h) { if (h[1] < -0.15) hand(h); });
+  // head behind the body when facing away
+  var headR = r * (ch.kind === 'tortoise' ? 0.4 : ch.kind === 'hare' ? 0.46 : 0.5);
+  var hx = bx + fx_ * r * 0.66, hy = by + fy * r * 0.66 * TILT - r * 0.42;
+  if (fy < 0) head(c, ch, hx, hy, headR, fx_, fy, an);
+  // body
+  var brx = r, bry = r * (0.98 * sq);
+  var gr = c.createRadialGradient(bx - brx * 0.35, by - bry * 0.45, brx * 0.1, bx, by, brx * 1.05);
+  gr.addColorStop(0, sh(ch.body, 1.18)); gr.addColorStop(0.65, ch.body); gr.addColorStop(1, ch.dark);
+  c.fillStyle = gr; ell(c, bx, by, brx, bry); c.fill();
+  c.strokeStyle = OL; c.lineWidth = Math.max(1, r * 0.07); c.stroke();
+  // shell plates (tortoise), stripes (badger)
+  if (ch.kind === 'tortoise') {
+    c.strokeStyle = rgba('#24361a', 0.55); c.lineWidth = Math.max(1, r * 0.05);
+    for (var pl = 0; pl < 6; pl++) { var pa = pl / 6 * 6.2832 + 0.3; c.beginPath(); c.moveTo(bx + Math.cos(pa) * brx * 0.38, by + Math.sin(pa) * bry * 0.38 - r * 0.1); c.lineTo(bx + Math.cos(pa) * brx * 0.86, by + Math.sin(pa) * bry * 0.86); c.stroke(); }
+    ell(c, bx, by - r * 0.1, brx * 0.4, bry * 0.36); c.stroke();
+  }
+  // belly toward the front
+  var bel = ch.kind === 'tortoise' ? 0 : 1;
+  if (bel && fy > -0.6) {
+    c.fillStyle = rgba(ch.belly, 0.85);
+    ell(c, bx + fx_ * brx * 0.34, by + fy * bry * 0.3 + r * 0.12, brx * (0.55 - 0.15 * Math.abs(fx_)), bry * 0.5 * (0.5 + 0.5 * Math.max(0, fy))); c.fill();
+  }
+  // the belt in the seat's colour
+  c.strokeStyle = belt; c.lineWidth = Math.max(2, r * 0.2);
+  c.beginPath(); c.ellipse(bx, by + bry * 0.4, brx * 0.93, bry * 0.42, 0, 0.08, Math.PI - 0.08); c.stroke();
+  c.strokeStyle = sh(belt, 0.6); c.lineWidth = Math.max(1, r * 0.06);
+  c.beginPath(); c.ellipse(bx, by + bry * 0.4, brx * 0.93, bry * 0.42, 0, 0.08, Math.PI - 0.08); c.stroke();
+  // a knot on the belt at the back when facing away, or a buckle at the front
+  c.fillStyle = sh(belt, 1.2); circ(c, bx + fx_ * brx * 0.5, by + bry * 0.4 + Math.max(0, fy) * bry * 0.38, r * 0.12);
+  // brace: planted ring on the floor
+  if (p.st === 'brace') { c.strokeStyle = rgba('#9fd4ff', 0.75); c.lineWidth = Math.max(1.5, r * 0.08); ell(c, sx, sy, r * 1.35, r * 1.35 * TILT); c.stroke(); }
+  if (fy >= 0) head(c, ch, hx, hy, headR, fx_, fy, an);
+  hands.forEach(function (h) { if (h[1] >= -0.15) hand(h); });
+  c.restore();
+}
+function head(c, ch, hx, hy, R, fx_, fy, an) {
+  var k = ch.kind, rx = -fy, ry = fx_, sfy = fy * TILT;
+  // ears and horns behind the head
+  c.strokeStyle = OL; c.lineWidth = Math.max(1, R * 0.12);
+  if (k === 'hare') {
+    for (var e = -1; e <= 1; e += 2) {              // two tall ears, standing up and swept back a little
+      var ex = hx + rx * e * R * 0.36 - fx_ * R * 0.2, ey = hy + ry * e * R * 0.2 * TILT - R * 0.55;
+      c.save(); c.translate(ex, ey); c.rotate(e * 0.22 - fx_ * 0.35);
+      c.fillStyle = ch.body; ell(c, 0, -R * 0.62, R * 0.27, R * 0.82); c.fill(); c.stroke();
+      c.fillStyle = '#f2a9b8'; ell(c, 0, -R * 0.6, R * 0.12, R * 0.6); c.fill();
+      c.restore();
+    }
+  } else if (k !== 'tortoise') {
+    var er = k === 'otter' ? 0.2 : k === 'rhino' ? 0.22 : 0.27;
+    for (var e2 = -1; e2 <= 1; e2 += 2) {
+      var ex2 = hx + rx * e2 * R * 0.7 - fx_ * R * 0.2, ey2 = hy + ry * e2 * R * 0.7 * TILT - sfy * R * 0.2 - R * 0.55;
+      c.fillStyle = ch.dark;
+      if (k === 'boar') { c.beginPath(); c.moveTo(ex2 - R * 0.22, ey2 + R * 0.2); c.lineTo(ex2 + e2 * R * 0.1, ey2 - R * 0.35); c.lineTo(ex2 + R * 0.22, ey2 + R * 0.2); c.closePath(); c.fill(); c.stroke(); }
+      else { circ(c, ex2, ey2, R * er); c.stroke(); }
+    }
+  }
+  // the head
+  var gr = c.createRadialGradient(hx - R * 0.35, hy - R * 0.4, R * 0.1, hx, hy, R * 1.1);
+  var hc = k === 'badger' ? '#f2efe8' : ch.body;
+  gr.addColorStop(0, sh(hc, 1.15)); gr.addColorStop(1, k === 'badger' ? '#c9c5bc' : ch.dark);
+  c.fillStyle = gr; circ(c, hx, hy, R); c.stroke();
+  if (k === 'badger') {             // two dark stripes running back over the head
+    c.save(); c.beginPath(); c.arc(hx, hy, R * 0.97, 0, 6.2832); c.clip();
+    c.strokeStyle = '#2c2e33'; c.lineWidth = R * 0.42;
+    for (var e3 = -1; e3 <= 1; e3 += 2) { c.beginPath(); c.moveTo(hx + rx * e3 * R * 0.42 + fx_ * R * 0.7, hy + ry * e3 * R * 0.42 * TILT + sfy * R * 0.7); c.lineTo(hx + rx * e3 * R * 0.5 - fx_ * R * 1.2, hy + ry * e3 * R * 0.5 * TILT - sfy * R * 1.2 - R * 0.4); c.stroke(); }
+    c.restore();
+  }
+  // snout toward the front
+  var sxp = hx + fx_ * R * 0.62, syp = hy + sfy * R * 0.62 + R * 0.18;
+  var front = fy > -0.55;
+  if (k === 'boar') { if (front) { c.fillStyle = '#e8a08f'; ell(c, sxp, syp, R * 0.38, R * 0.3); c.fill(); c.stroke(); c.fillStyle = OL; circ(c, sxp - R * 0.12, syp, R * 0.06); circ(c, sxp + R * 0.12, syp, R * 0.06); c.fillStyle = '#fff8ea'; for (var t = -1; t <= 1; t += 2) { c.beginPath(); c.moveTo(sxp + t * R * 0.3, syp + R * 0.12); c.lineTo(sxp + t * R * 0.5, syp - R * 0.18); c.lineTo(sxp + t * R * 0.22, syp + R * 0.05); c.fill(); } } }
+  else if (k === 'rhino') {
+    c.fillStyle = sh(ch.body, 1.08); ell(c, sxp, syp, R * 0.42, R * 0.32); c.fill(); c.stroke();
+    var hxp = hx + fx_ * R * 0.95, hyp = hy + sfy * R * 0.95 - R * 0.1;
+    c.fillStyle = '#efe6d2'; c.beginPath(); c.moveTo(hxp - rx * R * 0.18, hyp - ry * R * 0.18 * TILT + R * 0.05); c.lineTo(hxp + fx_ * R * 0.42, hyp + sfy * R * 0.42 - R * 0.42); c.lineTo(hxp + rx * R * 0.18, hyp + ry * R * 0.18 * TILT + R * 0.05); c.closePath(); c.fill(); c.stroke();
+  } else if (k === 'otter') { if (front) { c.fillStyle = ch.belly; ell(c, sxp, syp, R * 0.4, R * 0.3); c.fill(); c.fillStyle = OL; circ(c, sxp, syp - R * 0.08, R * 0.1); c.strokeStyle = rgba('#ffffff', 0.7); c.lineWidth = 1; for (var w = -1; w <= 1; w += 2) for (var w2 = 0; w2 < 2; w2++) { c.beginPath(); c.moveTo(sxp + w * R * 0.2, syp + w2 * R * 0.08); c.lineTo(sxp + w * R * 0.62, syp - R * 0.05 + w2 * R * 0.14); c.stroke(); } } }
+  else if (k === 'hare') { if (front) { c.fillStyle = ch.belly; ell(c, sxp, syp, R * 0.3, R * 0.24); c.fill(); c.fillStyle = '#e07890'; circ(c, sxp, syp - R * 0.06, R * 0.09); } }
+  else if (k === 'tortoise') { if (front) { c.fillStyle = OL; c.fillRect(sxp - R * 0.25, syp + R * 0.04, R * 0.5, Math.max(1, R * 0.06)); } }
+  else if (k === 'badger') { if (front) { c.fillStyle = OL; circ(c, sxp, syp - R * 0.02, R * 0.12); } }
+  // eyes
+  if (fy > -0.75) {
+    var shut = an && an.bl > 0;
+    for (var e4 = -1; e4 <= 1; e4 += 2) {
+      var ex4 = hx + rx * e4 * R * 0.38 + fx_ * R * 0.32, ey4 = hy + ry * e4 * R * 0.38 * TILT + sfy * R * 0.32 - R * 0.12;
+      if (shut) { c.strokeStyle = OL; c.lineWidth = Math.max(1, R * 0.08); c.beginPath(); c.moveTo(ex4 - R * 0.1, ey4); c.lineTo(ex4 + R * 0.1, ey4); c.stroke(); }
+      else { c.fillStyle = '#fff'; circ(c, ex4, ey4, R * 0.15); c.fillStyle = OL; circ(c, ex4 + fx_ * R * 0.04, ey4 + sfy * R * 0.04, R * 0.085); }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- effects
+var FX = [], POPS = [];
+function fx(kind, x, y, n, o) {
+  o = o || {};
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * 6.2832, sp = Math.random();
+    var P = { k: kind, x: x, y: y, z: o.h || 0, vx: 0, vy: 0, vz: 0, t: 0, life: 0.5, s: 1, col: o.col || '#fff' };
+    if (kind === 'dust') { P.vx = Math.cos(a) * (0.4 + sp) ; P.vy = Math.sin(a) * (0.4 + sp); P.life = 0.45 + sp * 0.3; P.s = 0.12 + sp * 0.12; P.col = o.col || 'rgba(230,200,160,'; }
+    else if (kind === 'puff') { P.vx = Math.cos(a) * (1 + sp * 2); P.vy = Math.sin(a) * (1 + sp * 2); P.vz = 0.5 + sp; P.life = 0.5 + sp * 0.3; P.s = 0.15 + sp * 0.15; P.col = o.col || 'rgba(255,240,220,'; }
+    else if (kind === 'ring') { P.life = 0.45; P.s = o.s || 1; }
+    else if (kind === 'spark') { P.vx = Math.cos(a) * (2 + sp * 3); P.vy = Math.sin(a) * (2 + sp * 3); P.vz = 1 + sp * 3; P.z = o.h || 0.6; P.life = 0.35 + sp * 0.25; }
+    else if (kind === 'sweat') { P.vx = (Math.random() - 0.5) * 1.2; P.vy = (Math.random() - 0.5) * 0.6; P.vz = 1.5 + sp; P.life = 0.6; P.col = '#bfe6ff'; }
+    else if (kind === 'star') { P.life = 0.7; P.a = a; P.z = o.h || 1.2; }
+    else if (kind === 'splash') { P.vx = Math.cos(a) * (0.5 + sp * 1.5); P.vy = Math.sin(a) * (0.5 + sp * 1.5); P.vz = 2.5 + sp * 3; P.life = 0.8; P.col = '#cdefff'; }
+    else if (kind === 'conf') { P.vx = Math.cos(a) * (1 + sp * 3); P.vy = Math.sin(a) * (1 + sp * 3); P.vz = 3 + sp * 4; P.z = 1; P.life = 1.6 + sp; P.col = ['#ff6a3d', '#3cb4ff', '#ffc15e', '#6ef0a0', '#ff6f9a', '#fff'][(Math.random() * 6) | 0]; P.rot = a; }
+    FX.push(P);
+  }
+}
+function stepFX(dt) {
+  for (var i = FX.length - 1; i >= 0; i--) {
+    var P = FX[i]; P.t += dt;
+    if (P.t >= P.life) { FX.splice(i, 1); continue; }
+    P.x += P.vx * dt; P.y += P.vy * dt; P.z += P.vz * dt;
+    if (P.k === 'spark' || P.k === 'sweat' || P.k === 'splash' || P.k === 'conf') { P.vz -= (P.k === 'conf' ? 5 : 12) * dt; if (P.z < 0) { P.z = 0; P.vz = 0; P.vx *= 0.5; P.vy *= 0.5; } }
+    P.vx *= 1 - dt * 2.5; P.vy *= 1 - dt * 2.5;
+  }
+  for (var j = POPS.length - 1; j >= 0; j--) { POPS[j].t += dt; if (POPS[j].t > POPS[j].life) POPS.splice(j, 1); }
+}
+function drawFX() {
+  var s = V.s;
+  for (var i = 0; i < FX.length; i++) {
+    var P = FX[i], u = P.t / P.life, x = X(P.x), y = Y(P.y) - P.z * s;
+    if (P.k === 'dust' || P.k === 'puff') { g.fillStyle = P.col + ((1 - u) * 0.5).toFixed(3) + ')'; circ(g, x, y, (P.s + u * 0.25) * s); }
+    else if (P.k === 'ring') { g.strokeStyle = 'rgba(255,255,255,' + (1 - u).toFixed(3) + ')'; g.lineWidth = 3 * (1 - u) + 1; ell(g, x, y, (0.3 + u * 1.4) * s * P.s, (0.3 + u * 1.4) * s * P.s * TILT); g.stroke(); }
+    else if (P.k === 'spark') { g.fillStyle = 'rgba(255,230,160,' + (1 - u).toFixed(3) + ')'; circ(g, x, y, 0.05 * s + 1); }
+    else if (P.k === 'sweat' || P.k === 'splash') { g.fillStyle = P.col; g.globalAlpha = 1 - u; circ(g, x, y, (P.k === 'splash' ? 0.09 : 0.05) * s + 1); g.globalAlpha = 1; }
+    else if (P.k === 'star') { g.fillStyle = '#ffe680'; g.globalAlpha = 1 - u; for (var k = 0; k < 3; k++) { var a = P.a + G.T * 6 + k * 2.09; star(g, x + Math.cos(a) * 0.35 * s, y + Math.sin(a) * 0.35 * s * TILT, 0.09 * s + 1.5); } g.globalAlpha = 1; }
+    else if (P.k === 'conf') { g.save(); g.translate(x, y); g.rotate(P.rot + P.t * 8); g.fillStyle = P.col; g.globalAlpha = Math.min(1, 2 * (1 - u)); g.fillRect(-0.06 * s, -0.03 * s, 0.12 * s, 0.06 * s); g.restore(); }
+  }
+}
+function star(c, x, y, r) { c.beginPath(); for (var i = 0; i < 10; i++) { var a = i / 10 * 6.2832 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+function pop(txt, x, y, col, z, life, sub) { POPS.push({ txt: txt, x: x, y: y, col: col, z: z || 1, life: life || 1.1, t: 0, sub: sub || '' }); }
+function drawPops() {
+  var s = V.s;
+  for (var i = 0; i < POPS.length; i++) {
+    var P = POPS[i], u = P.t / P.life, sc = u < 0.12 ? 0.6 + u / 0.12 * 0.55 : u < 0.22 ? 1.15 - (u - 0.12) * 1.5 : 1;
+    var x = X(P.x), y = Y(P.y) - (2.2 + u * 0.6) * s, fs = Math.max(16, 0.62 * s * P.z) * sc;
+    g.globalAlpha = u > 0.75 ? (1 - u) / 0.25 : 1;
+    g.font = '400 ' + fs.toFixed(1) + 'px ' + "'Lilita One','Arial Black',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineWidth = Math.max(3, fs * 0.16); g.strokeStyle = 'rgba(20,12,24,.85)'; g.strokeText(P.txt, x, y);
+    g.fillStyle = P.col; g.fillText(P.txt, x, y);
+    if (P.sub) { var f2 = Math.max(11, fs * 0.36); g.font = '900 ' + f2.toFixed(1) + 'px Nunito,sans-serif'; g.lineWidth = 3; g.strokeText(P.sub, x, y + fs * 0.62); g.fillStyle = '#fff'; g.fillText(P.sub, x, y + fs * 0.62); }
+    g.globalAlpha = 1;
+  }
+}
+function shake(n) { V.shake = Math.min(1, V.shake + n); }
+
+// ---------------------------------------------------------------- drawing a frame
+var AN = [mkAnim(), mkAnim()];
+function seatCol(i) { return G.cfg && G.cfg.mode === 'bot' && i === 1 ? LVC[G.cfg.lvl] : SEAT[i]; }
+function render(dt) {
+  var S = G.S, s = V.s;
+  g.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
+  V.shake = Math.max(0, V.shake - dt * 1.8);
+  var q = V.shake * V.shake * 12; V.ox = (Math.random() - 0.5) * q; V.oy = (Math.random() - 0.5) * q;
+  buildBg();
+  var ri = BG.ring, look = LOOK[ri], rg = RINGS[ri];
+  g.fillStyle = look.bg; g.fillRect(0, 0, V.W, V.H);
+  g.drawImage(BG.c, V.ox, V.oy, V.W, V.H);
+  if (!S) return;
+  // the edge (and the part that has closed in)
+  var Rn = S.R, R0 = rg.R;
+  if (Rn < R0 - 0.01) {
+    g.fillStyle = look.close; g.beginPath(); g.ellipse(X(0), Y(0), R0 * s, R0 * s * TILT, 0, 0, 6.2832); g.ellipse(X(0), Y(0), Rn * s, Rn * s * TILT, 0, 0, 6.2832, true); g.fill('evenodd');
+  }
+  var pulse = S.live > R.SHRINK_AT && S.phase === 'live' ? 0.5 + 0.5 * Math.sin(G.T * 8) : 0;
+  g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = Math.max(3, 0.13 * s); ell(g, X(0), Y(0) + 2, Rn * s, Rn * s * TILT); g.stroke();
+  g.strokeStyle = look.line; g.lineWidth = Math.max(2.5, 0.1 * s);
+  if (ri === 2) { g.shadowColor = look.edge; g.shadowBlur = 12 + pulse * 10; }
+  ell(g, X(0), Y(0), Rn * s, Rn * s * TILT); g.stroke(); g.shadowBlur = 0;
+  if (pulse) { g.strokeStyle = 'rgba(255,90,60,' + (0.35 + 0.4 * pulse).toFixed(3) + ')'; g.lineWidth = 2; ell(g, X(0), Y(0), (Rn - 0.12) * s, (Rn - 0.12) * s * TILT); g.stroke(); }
+  // teeter band: a soft warning just inside the edge, brighter while someone is teetering
+  var tee = S.P[0].st === 'teeter' || S.P[1].st === 'teeter';
+  g.strokeStyle = tee ? 'rgba(255,80,60,.32)' : 'rgba(255,255,255,.07)'; g.lineWidth = R.BAND * s * 0.9;
+  ell(g, X(0), Y(0), (Rn - R.BAND * 0.5) * s, (Rn - R.BAND * 0.5) * s * TILT); g.stroke();
+  // shove tells: a wedge on the floor in front of anyone winding up
+  for (var i = 0; i < 2; i++) {
+    var p = S.P[i];
+    if (p.st === 'wind') {
+      var u = Math.min(1, p.t / (p.wind || R.WIND_T)), ax = Math.cos(p.aim), ay = Math.sin(p.aim), L = (p.r + 0.35 + 0.9 * u);
+      g.fillStyle = rgba(seatCol(i), 0.25 + 0.4 * u);
+      g.beginPath(); g.moveTo(X(p.x + ax * p.r * 0.8 - ay * 0.45), Y(p.y + ay * p.r * 0.8 + ax * 0.45)); g.lineTo(X(p.x + ax * L), Y(p.y + ay * L)); g.lineTo(X(p.x + ax * p.r * 0.8 + ay * 0.45), Y(p.y + ay * p.r * 0.8 - ax * 0.45)); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,' + (0.35 + 0.6 * u).toFixed(2) + ')'; g.lineWidth = 2 + 2 * u; g.lineJoin = 'round'; g.stroke();
+    }
+    // stamina ring under each wrestler when it isn't full
+    if (p.sta < 0.85 && !p.out) {
+      var col = p.sta > 0.5 ? '#6ef0a0' : p.sta > 0.25 ? '#ffd24a' : '#ff6f5a';
+      g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 4; g.beginPath(); g.ellipse(X(p.x), Y(p.y), (p.r + 0.18) * s, (p.r + 0.18) * s * TILT, 0, 0, 6.2832); g.stroke();
+      g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.ellipse(X(p.x), Y(p.y), (p.r + 0.18) * s, (p.r + 0.18) * s * TILT, 0, -Math.PI / 2, -Math.PI / 2 + 6.2832 * p.sta); g.stroke();
+    }
+  }
+  // wrestlers, the one further down the screen in front
+  var ord = S.P[0].y <= S.P[1].y ? [0, 1] : [1, 0];
+  for (var k = 0; k < 2; k++) {
+    var j = ord[k], pj = S.P[j], sxp = X(pj.x), syp = Y(pj.y), alpha = 1;
+    if (ri === 1 && pj.out) { var dd = Math.hypot(pj.x, pj.y) - (rg.R + 0.75); if (dd > 0) { alpha = Math.max(0.15, 1 - dd * 1.6); syp += Math.min(0.8, dd) * s * 0.6; } }
+    drawWrestler(g, pj, j, sxp, syp, s, AN[j], { belt: seatCol(j), alpha: alpha });
+    // stars over a wobbling wrestler
+    if ((pj.st === 'stag' || pj.st === 'whiff') && pj.t < 0.05 && !G.frozen) fx('star', pj.x, pj.y, 1, { h: pj.r * 2.5 });
+  }
+  drawFX();
+  // markers over heads and the balance meter of anyone teetering
+  for (var m = 0; m < 2; m++) {
+    var P2 = S.P[m]; if (P2.out) continue;
+    var tx = X(P2.x), ty = Y(P2.y) - P2.r * s * 2.45 - 6;
+    if (P2.st === 'wind') {                         // the tell: a "!" pops up over anyone winding up a shove
+      var u2 = Math.min(1, P2.t / 0.08), fz = Math.max(18, 0.6 * s) * (0.6 + 0.4 * u2);
+      g.font = '400 ' + fz.toFixed(1) + "px 'Lilita One','Arial Black',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'bottom';
+      g.lineWidth = Math.max(3, fz * 0.18); g.strokeStyle = 'rgba(20,12,24,.9)'; g.strokeText('!', tx, ty - 10); g.fillStyle = '#ffd24a'; g.fillText('!', tx, ty - 10);
+    }
+    if (!G.demo) {
+      g.fillStyle = seatCol(m); g.beginPath(); g.moveTo(tx - 7, ty - 9); g.lineTo(tx + 7, ty - 9); g.lineTo(tx, ty); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(20,12,24,.7)'; g.lineWidth = 1.5; g.stroke();
+    }
+    if (P2.st === 'teeter') {
+      var bw = Math.max(46, 1.4 * s), bh = 9, bxx = tx - bw / 2, byy = ty - 26;
+      g.fillStyle = 'rgba(14,10,24,.8)'; g.fillRect(bxx - 2, byy - 2, bw + 4, bh + 4);
+      var gr = g.createLinearGradient(bxx, 0, bxx + bw, 0); gr.addColorStop(0, '#6ef0a0'); gr.addColorStop(0.6, '#ffd24a'); gr.addColorStop(1, '#ff4a3a');
+      g.fillStyle = gr; g.fillRect(bxx, byy, bw * clamp(P2.bal, 0, 1), bh);
+      if (!G.demo && !(G.cfg && G.cfg.mode === 'bot' && m === 1)) {
+        g.font = '900 ' + Math.max(12, 0.32 * s).toFixed(0) + 'px Nunito,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
+        g.lineWidth = 3; g.strokeStyle = 'rgba(14,10,24,.85)'; g.strokeText(TX('PUSH BACK!'), tx, byy - 4); g.fillStyle = '#fff'; g.fillText(TX('PUSH BACK!'), tx, byy - 4);
+        // an arrow toward the middle
+        var dd2 = Math.hypot(P2.x, P2.y) || 1, ax2 = -P2.x / dd2, ay2 = -P2.y / dd2, x0 = X(P2.x + ax2 * (P2.r + 0.3)), y0 = Y(P2.y + ay2 * (P2.r + 0.3)), x1 = X(P2.x + ax2 * (P2.r + 1.1)), y1 = Y(P2.y + ay2 * (P2.r + 1.1));
+        g.strokeStyle = 'rgba(255,255,255,' + (0.6 + 0.4 * Math.sin(G.T * 14)).toFixed(2) + ')'; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+        var an2 = Math.atan2(y1 - y0, x1 - x0); g.beginPath(); g.moveTo(x1 + Math.cos(an2) * 4, y1 + Math.sin(an2) * 4); g.lineTo(x1 + Math.cos(an2 + 2.5) * 12, y1 + Math.sin(an2 + 2.5) * 12); g.lineTo(x1 + Math.cos(an2 - 2.5) * 12, y1 + Math.sin(an2 - 2.5) * 12); g.closePath(); g.fillStyle = '#fff'; g.fill();
+      }
+    }
+  }
+  drawPops();
+}
+
+// ---------------------------------------------------------------- the score bug
+var HC = {};
+function setT(id, v) { v = String(v); if (HC[id] !== v) { HC[id] = v; $(id).textContent = v; } }
+function setW(id, v) { if (HC['w' + id] !== v) { HC['w' + id] = v; $(id).style.width = v; } }
+function setC(id, cls, on) { var k = id + '.' + cls; on = !!on; if (HC[k] !== on) { HC[k] = on; $(id).classList.toggle(cls, on); } }
+function pips(id, n, of) {
+  var k = id + n + '/' + of; if (HC[id] === k) return; HC[id] = k;
+  var el = $(id); el.textContent = '';
+  for (var i = 0; i < of; i++) { var it = document.createElement('i'); if (i < n) it.className = 'on'; el.appendChild(it); }
+}
+function hud() {
+  var S = G.S; if (!S || G.demo) return;
+  pips('pipA', S.score[0], S.first); pips('pipB', S.score[1], S.first);
+  setT('boutN', TX('Bout {n}', { n: S.bout }));
+  var closing = S.live > R.SHRINK_AT && S.phase === 'live';
+  setT('sub', closing ? TX('Closing in') : G.cfg.mode === 'bot' ? (V.W < 400 ? TX(LVN[G.cfg.lvl]) : TX('Bot: {l}', { l: TX(LVN[G.cfg.lvl]) })) : TX('First to {n}', { n: S.first }));
+  setC('sub', 'warn', closing);
+  for (var i = 0; i < 2; i++) {
+    var p = S.P[i], id = i ? 'stB' : 'stA';
+    setW(id, Math.round(p.sta * 100) + '%'); setC(id, 'mid', p.sta <= 0.5 && p.sta > 0.25); setC(id, 'low', p.sta <= 0.25);
+  }
+  if (touchPlay()) {
+    var P = S.P[0];
+    setC('tShove', 'cd', P.cd > 0 || !(P.st === 'idle' || P.st === 'brace'));
+    setC('tStep', 'cd', P.hcd > 0 || !(P.st === 'idle' || P.st === 'brace'));
+  }
+}
+function flash(i) { var el = $(i ? 'tmB' : 'tmA'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function banner(html, ms) {
+  var el = $('banner'); el.innerHTML = html; el.hidden = false; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(banner.t); banner.t = setTimeout(function () { el.hidden = true; }, ms || 1650);
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function toast(msg, ms) {
+  var el = $('toast'); el.textContent = msg; el.hidden = false; el.style.opacity = '1';
+  clearTimeout(toast.t); toast.t = setTimeout(function () { el.style.opacity = '0'; toast.t = setTimeout(function () { el.hidden = true; }, 320); }, ms || 2200);
+}
+
+// ---------------------------------------------------------------- what happened this step
+function human(i) { return G.cfg && !G.demo && (G.cfg.mode === '2p' || i === 0); }
+function onEvents(evs) {
+  var S = G.S;
+  for (var k = 0; k < evs.length; k++) {
+    var e = evs[k], P = e.i != null ? S.P[e.i] : null, col = e.i != null ? seatCol(e.i) : '#fff';
+    switch (e.k) {
+      case 'ready':
+        if (!G.demo && G.mode === 'play' && e.bout > 1) banner('<div class="t">' + esc(TX('Bout {n}', { n: e.bout })) + '</div>' + (S.score[0] === S.first - 1 && S.score[1] === S.first - 1 ? '<div class="s">' + esc(TX('Deciding bout')) + '</div>' : ''), 1300);
+        AN[0].init = AN[1].init = false; break;
+      case 'go': if (!G.demo && G.mode === 'play') { banner('<div class="t">' + esc(TX('PUSH!')) + '</div>', 900); sfx('go'); } break;
+      case 'wind': sfx('hup'); break;
+      case 'burst': sfx('whoosh', 1); fx('dust', P.x, P.y, 4); break;
+      case 'hit':
+        sfx('thud', e.v); shake(Math.min(0.5, e.v * 0.06)); fx('ring', e.x, e.y, 1); fx('puff', e.x, e.y, 6); fx('spark', e.x, e.y, 5, { h: 0.8 });
+        if (e.v > 5.5) sfx('ooh');
+        if (e.side) pop(TX('ROUND THE SIDE!'), e.x, e.y, col, 0.7, 1);
+        break;
+      case 'bounce': sfx('boing'); shake(0.25); fx('ring', e.x, e.y, 1, { s: 1.3 }); pop(TX('BOUNCED!'), e.x, e.y, seatCol(e.j), 0.95, 1); break;
+      case 'clash': sfx('clash'); shake(0.45); fx('ring', e.x, e.y, 1, { s: 1.4 }); fx('spark', e.x, e.y, 10, { h: 0.8 }); pop(TX('CLASH!'), e.x, e.y, '#ffc15e', 1, 1); break;
+      case 'whiff': sfx('skid'); fx('dust', P.x, P.y, 5); break;
+      case 'dodge': pop(TX('DODGED!'), P.x, P.y, col, 0.85, 1); break;
+      case 'hop': sfx('hop'); fx('dust', P.x, P.y, 5); break;
+      case 'brace': sfx('stomp'); fx('dust', P.x, P.y, 6); break;
+      case 'feint': sfx('stomp'); break;
+      case 'teeter': sfx('wobble'); AN[e.i].wob = 0.3; if (human(e.i) && touchPlay() && !G.hintTee) { G.hintTee = 1; toast(TX('Push the stick toward the middle!'), 1600); } break;
+      case 'save': sfx('phew'); pop(TX('SAVED!'), P.x, P.y, '#6ef0a0', 0.85, 1.1); fx('dust', P.x, P.y, 8); break;
+      case 'fall': sfx('fall'); if (e.hard) shake(0.3); break;
+      case 'point': onPoint(e); break;
+      case 'shrink': sfx('rumble'); if (!G.demo) toast(TX('The ring is closing in!'), 1800); break;
+      case 'over': onOver(e); break;
+    }
+  }
+}
+function onPoint(e) {
+  var S = G.S, L = S.P[e.i], W = S.P[e.w], ri = G.cfg ? G.cfg.ring : save.ring;
+  if (ri === 1) { sfx('splash'); fx('splash', L.x + L.vx * 0.3, L.y + L.vy * 0.3, 18); }
+  else { fx('dust', L.x, L.y, 14); fx('puff', L.x, L.y, 8); }
+  shake(0.6);
+  if (G.demo) return;
+  sfx('cheer', true); flash(e.w);
+  var big = S.score[e.w] >= S.first;
+  pop(e.how === 'time' ? TX('TIME!') : TX('RINGOUT!'), 0, -0.6, seatCol(e.w), 1.5, 1.6, (G.cfg.mode === 'bot' ? (e.w ? TX('Bot') : TX('You')) : 'P' + (e.w + 1)) + ' · ' + W.ch.n);
+  if (big) fx('conf', W.x, W.y, 50);
+  if (G.cfg.mode === 'bot' && e.w === 0) G.boutsWon = (G.boutsWon || 0) + 1;
+}
+function onOver(e) {
+  var S = G.S, cfg = G.cfg; G.overT = 0;
+  if (G.demo || !cfg) return;
+  G.res = null;
+  if (cfg.mode === 'bot') {
+    var won = e.w === 0, r = save.rec[cfg.lvl], first = won && r[0] === 0;
+    r[won ? 0 : 1]++;
+    if (cfg.lvl !== 'easy') { if (won) { save.streak++; if (save.streak > save.best) save.best = save.streak; } else save.streak = 0; }
+    store();
+    G.res = { won: won, first: first };
+    if (S.P[0].bouts) stat('add', 'bouts', S.P[0].bouts);
+    if (won) { stat('add', 'wins', 1); stat('max', 'beat', LV.indexOf(cfg.lvl) + 1); if (cfg.lvl !== 'easy') stat('max', 'streak', save.streak); }
+  }
+}
+
+// ---------------------------------------------------------------- input
+var keys = {}, EDGE = [edge0(), edge0()], TCH = { mx: 0, my: 0, br: 0 };
+var ACTS = ['up', 'left', 'down', 'right', 'shove', 'brace', 'step'];
+function edge0() { return { sh: 0, ss: 0 }; }
+function press(s, act) {
+  audio();
+  if (G.mode === 'sel') { selPress(s, act); return; }
+  if (G.mode !== 'play') return;
+  if (act === 'shove') EDGE[s].sh = 1;
+  else if (act === 'step') EDGE[s].ss = 1;
+}
+addEventListener('keydown', function (e) {
+  if (KB.busy()) return;
+  var code = e.code, game = false;
+  for (var s = 0; s < 2; s++) for (var a = 0; a < ACTS.length; a++) if (KB.is('p' + (s + 1) + ACTS[a], code)) { game = true; if (!e.repeat) press(s, ACTS[a]); }
+  if (game) {
+    keys[code] = true;
+    if (G.mode === 'play' || G.mode === 'sel') e.preventDefault();
+    if (isTouch() && !e.repeat && G.mode === 'play') setTouch(false);
+  }
+  if (e.repeat) return;
+  if (code === 'Escape') { onEsc(); e.preventDefault(); return; }
+  if (KB.is('pause', code) && (G.mode === 'play' || G.mode === 'pause')) { togglePause(); return; }
+  if (KB.is('mute', code)) { setMute(!muted); return; }
+  if ((code === 'Enter' || code === 'NumpadEnter') && !(e.target && e.target.closest && e.target.closest('button,a,input'))) onEnter();
+});
+addEventListener('keyup', function (e) { delete keys[e.code]; });
+addEventListener('blur', function () { keys = {}; TCH.mx = TCH.my = TCH.br = 0; touchOff(); });
+function seatIn(s) {
+  var pre = 'p' + (s + 1), E = EDGE[s], pd = PADS[s];
+  var mx = (KB.held(pre + 'right', keys) ? 1 : 0) - (KB.held(pre + 'left', keys) ? 1 : 0), my = (KB.held(pre + 'down', keys) ? 1 : 0) - (KB.held(pre + 'up', keys) ? 1 : 0);
+  if (mx && my) { mx *= 0.7071; my *= 0.7071; }
+  var I = { mx: mx, my: my, shP: E.sh, ssP: E.ss, br: KB.held(pre + 'brace', keys) ? 1 : 0 };
+  if (pd) { if (Math.abs(pd.mx) + Math.abs(pd.my) > Math.abs(I.mx) + Math.abs(I.my)) { I.mx = pd.mx; I.my = pd.my; } if (pd.br) I.br = 1; }
+  return I;
+}
+function inputFor(pi) {
+  var S = G.S, P = S.P[pi];
+  if (P.bot) return null;
+  if (G.cfg.mode === '2p') return seatIn(pi);
+  var I = seatIn(0), J = seatIn(1);
+  for (var k in J) if (J[k] && !I[k]) I[k] = J[k];
+  if (TCH.mx || TCH.my) { I.mx = TCH.mx; I.my = TCH.my; }
+  if (TCH.br) I.br = 1;
+  return I;
+}
+function clearEdges() { EDGE[0] = edge0(); EDGE[1] = edge0(); }
+
+var PADS = [null, null], PADP = [{}, {}];
+function pollPads() {
+  if (!navigator.getGamepads) return;
+  var list; try { list = navigator.getGamepads() || []; } catch (e) { return; }
+  var n = 0;
+  for (var i = 0; i < list.length && n < 2; i++) {
+    var gp = list[i]; if (!gp || !gp.connected) continue;
+    var bt = gp.buttons, ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
+    var pr = function (k) { return !!(bt[k] && (bt[k].pressed || bt[k].value > 0.5)); };
+    var mx = Math.abs(ax) > 0.2 ? ax : 0, my = Math.abs(ay) > 0.2 ? ay : 0;
+    if (pr(14)) mx = -1; if (pr(15)) mx = 1; if (pr(12)) my = -1; if (pr(13)) my = 1;
+    var st = { mx: mx, my: my, sh: pr(0), ss: pr(1) || pr(5), br: pr(2) || pr(4) || pr(6) || pr(7), start: pr(9), l: mx < -0.5, r: mx > 0.5 };
+    var pv = PADP[n];
+    PADS[n] = st;
+    if (st.sh && !pv.sh) { press(n, 'shove'); if (G.mode !== 'play' && G.mode !== 'sel') padA(); }
+    if (st.ss && !pv.ss) press(n, 'step');
+    if (G.mode === 'sel') { if (st.l && !pv.l) selPress(n, 'left'); if (st.r && !pv.r) selPress(n, 'right'); }
+    if (st.start && !pv.start) { if (G.mode === 'play' || G.mode === 'pause') togglePause(); else onEnter(); }
+    PADP[n] = st; n++;
+  }
+  for (; n < 2; n++) { PADS[n] = null; PADP[n] = {}; }
+}
+function padA() {
+  if (G.mode === 'menu') openSel(save.lastMode || 'bot');
+  else if (G.mode === 'over') startMatch(G.cfg);
+  else if (G.mode === 'pause') resume();
+  else if (G.mode === 'help') closeHelp();
+}
+
+function setTouch(on) {
+  if (isTouch() === on) return;
+  document.body.classList.toggle('touch', on); layout();
+}
+if (window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) document.body.classList.add('touch');
+addEventListener('pointerdown', function (e) { audio(); if (e.pointerType === 'touch') setTouch(true); }, true);
+// the stick: drag anywhere inside its circle; the knob follows the finger
+var stick = $('tStick'), knob = $('tKnob'), stId = null;
+function stSet(e) {
+  var r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, rad = r.width * 0.36;
+  var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy), k = d > rad ? rad / d : 1;
+  dx *= k; dy *= k;
+  knob.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+  var m = Math.hypot(dx, dy) / rad;
+  if (m < 0.18) { TCH.mx = TCH.my = 0; } else { TCH.mx = dx / rad; TCH.my = dy / rad; }
+}
+stick.addEventListener('pointerdown', function (e) { e.preventDefault(); stId = e.pointerId; try { stick.setPointerCapture(stId); } catch (_) {} stSet(e); });
+stick.addEventListener('pointermove', function (e) { if (e.pointerId === stId) stSet(e); });
+function stEnd(e) { if (e && e.pointerId !== stId) return; stId = null; TCH.mx = TCH.my = 0; knob.style.transform = ''; }
+stick.addEventListener('pointerup', stEnd); stick.addEventListener('pointercancel', stEnd);
+function tbtn(id, down, up) {
+  var el = $(id);
+  el.addEventListener('pointerdown', function (e) { e.preventDefault(); audio(); el.classList.add('on'); try { el.setPointerCapture(e.pointerId); } catch (_) {} down(); });
+  var end = function () { if (!el.classList.contains('on')) return; el.classList.remove('on'); if (up) up(); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end);
+}
+tbtn('tShove', function () { press(0, 'shove'); });
+tbtn('tBrace', function () { TCH.br = 1; }, function () { TCH.br = 0; });
+tbtn('tStep', function () { press(0, 'step'); });
+function touchOff() { stEnd(); TCH.br = 0; ['tShove', 'tBrace', 'tStep'].forEach(function (id) { $(id).classList.remove('on'); }); }
+$('pauseBtn').addEventListener('click', function () { togglePause(); });
+$('muteBtn').addEventListener('click', function () { audio(); setMute(!muted); });
+
+// ---------------------------------------------------------------- screens
+var G = { mode: 'menu', S: null, cfg: null, demo: false, T: 0, acc: 0, overT: 0, intro: 0, frozen: false, menuView: true };
+var OVS = ['menu', 'sel', 'helpOv', 'pauseOv', 'over'];
+function showOnly(id) { OVS.forEach(function (k) { $(k).hidden = k !== id; }); }
+function bodyMode(menu, playing) {
+  document.body.classList.toggle('inmenu', menu); document.body.classList.toggle('playing', playing);
+  if (G.menuView !== menu) { G.menuView = menu; layout(); }
+}
+function showMenu() {
+  G.mode = 'menu'; showOnly('menu'); bodyMode(true, false);
+  refreshMenu(); newDemo();
+}
+function newDemo() {
+  var a = (Math.random() * CH.length) | 0, b = (a + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
+  G.cfg = null; G.demo = true;
+  G.S = R.newMatch({ chars: [CH[a], CH[b]], ring: save.ring, first: 9, bots: ['hard', 'normal'], seed: (Math.random() * 4294967296) >>> 0 });
+  resetScene();
+}
+function resetScene() { AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; G.acc = 0; G.overT = 0; V.shake = 0; HC = {}; G.boutsWon = 0; clearEdges(); }
+function startMatch(cfg) {
+  if (!save.help) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
+  G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store();
+  var c0 = CH[cfg.c[0]], c1 = CH[cfg.c[1]];
+  G.S = R.newMatch({ chars: [c0, c1], ring: cfg.ring, first: cfg.first, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
+  resetScene(); G.res = null;
+  G.mode = 'play'; showOnly(null); bodyMode(false, cfg.mode !== '2p');
+  setT('nmA', c0.n); setT('nmB', c1.n);
+  G.intro = 1.5;
+  var c1c = seatCol(1);
+  var sub = (cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) + ' · ' : '') + TX('First to {n}', { n: cfg.first }) + ' · ' + TX(RINGS[cfg.ring].n);
+  banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + c1c + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(sub) + '</div>', 1900);
+}
+function togglePause() { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
+function pause() { if (G.mode !== 'play') return; G.mode = 'pause'; showOnly('pauseOv'); keys = {}; touchOff(); }
+function resume() { if (G.mode !== 'pause') return; G.mode = 'play'; showOnly(null); clearEdges(); }
+var helpBack = null;
+function openHelp(after) { helpBack = { mode: G.mode, after: after || null }; G.mode = 'help'; showOnly('helpOv'); }
+function closeHelp() {
+  var hb = helpBack || { mode: 'menu' }; helpBack = null;
+  if (hb.after) { G.mode = 'menu'; hb.after(); return; }
+  G.mode = hb.mode;
+  showOnly(hb.mode === 'pause' ? 'pauseOv' : hb.mode === 'sel' ? 'sel' : hb.mode === 'over' ? 'over' : 'menu');
+}
+function onEsc() {
+  if (G.mode === 'play') pause();
+  else if (G.mode === 'pause') resume();
+  else if (G.mode === 'help') closeHelp();
+  else if (G.mode === 'sel' || G.mode === 'over') showMenu();
+}
+function onEnter() {
+  if (G.mode === 'sel') selGo();
+  else if (G.mode === 'over') startMatch(G.cfg);
+  else if (G.mode === 'pause') resume();
+  else if (G.mode === 'help') closeHelp();
+  else if (G.mode === 'menu') openSel(save.lastMode || 'bot');
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play') pause(); });
+
+function showOver() {
+  var S = G.S, cfg = G.cfg, w = S.winner, P = S.P;
+  G.mode = 'over'; bodyMode(false, false); touchOff();
+  var t = $('winT');
+  if (cfg.mode === 'bot') { t.textContent = w === 0 ? TX('You win!') : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : LVC[cfg.lvl]; }
+  else { t.textContent = TX('{p} wins!', { p: 'P' + (w + 1) + ' · ' + P[w].ch.n }); t.style.color = SEAT[w]; }
+  $('fA').textContent = S.score[0]; $('fB').textContent = S.score[1];
+  $('fA').style.color = SEAT[0]; $('fB').style.color = seatCol(1);
+  var note = $('overNote');
+  if (cfg.mode === 'bot') {
+    var r = save.rec[cfg.lvl];
+    note.textContent = (G.res && G.res.first ? TX('First win against {l}!', { l: TX(LVN[cfg.lvl]) }) + ' ' : '') + TX('Record vs {l}: {w}–{o}', { l: TX(LVN[cfg.lvl]), w: r[0], o: r[1] });
+    note.hidden = false;
+  } else note.hidden = true;
+  var rows = [['Bouts won', function (p) { return p.bouts; }], ['Shoves', function (p) { return p.shoves; }], ['Shoves that landed', function (p) { return p.landed; }],
+    ['Bounced off a brace', function (p) { return p.bounced; }, function (p) { return -p.bounced; }], ['Dodges', function (p) { return p.dodges; }], ['Saved at the edge', function (p) { return p.saves; }]];
+  var tb = $('boxT'); tb.textContent = '';
+  var hr = document.createElement('tr'); hr.appendChild(document.createElement('th'));
+  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = (cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : 'P' + (i + 1)) + ' · ' + P[i].ch.n; th.style.color = seatCol(i); hr.appendChild(th); }
+  tb.appendChild(hr);
+  rows.forEach(function (row) {
+    var tr = document.createElement('tr'), td = document.createElement('td'); td.textContent = TX(row[0]); tr.appendChild(td);
+    var v = (row[2] || row[1]), a = v(P[0]), b = v(P[1]);
+    for (var i = 0; i < 2; i++) { var c = document.createElement('td'); c.textContent = row[1](P[i]); if ((i ? b > a : a > b)) c.className = 'hi'; tr.appendChild(c); }
+    tb.appendChild(tr);
+  });
+  showOnly('over');
+  if (cfg.mode === 'bot') sfx(w === 0 ? 'win' : 'lose'); else sfx('win');
+}
+
+// ---------------------------------------------------------------- menu
+function segInit(id, get, set) {
+  $(id).addEventListener('click', function (e) { var bt = e.target.closest('button'); if (!bt) return; audio(); set(bt.dataset.v); segDraw(id, get()); });
+  segDraw(id, get());
+}
+function segDraw(id, v) { $(id).querySelectorAll('button').forEach(function (bt) { bt.classList.toggle('on', bt.dataset.v === String(v)); }); }
+segInit('lvlSeg', function () { return save.lvl; }, function (v) { save.lvl = v; store(); refreshMenu(); });
+segInit('lenSeg', function () { return save.first; }, function (v) { save.first = +v; store(); });
+segInit('ringSeg', function () { return save.ring; }, function (v) { save.ring = +v; store(); if (G.mode === 'menu') newDemo(); });
+function refreshMenu() {
+  var r = save.rec[save.lvl];
+  $('botRec').textContent = (r[0] + r[1] ? TX('Record vs {l}: {w}–{o}', { l: TX(LVN[save.lvl]), w: r[0], o: r[1] }) : TX('No matches against {l} yet', { l: TX(LVN[save.lvl]) })) +
+    (save.best > 1 ? ' · ' + TX('Best run: {n} wins', { n: save.best }) : '');
+}
+$('botGo').addEventListener('click', function () { openSel('bot'); });
+$('botPlay').addEventListener('click', function () { openSel('bot'); });
+$('twoGo').addEventListener('click', function () { openSel('2p'); });
+$('twoPlay').addEventListener('click', function () { openSel('2p'); });
+$('helpBtn').addEventListener('click', function () { openHelp(); });
+$('helpGo').addEventListener('click', function () { closeHelp(); });
+$('keysBtn').addEventListener('click', function () { KB.open(); });
+$('pKeys').addEventListener('click', function () { KB.open(); });
+$('resumeBtn').addEventListener('click', resume);
+$('pRestart').addEventListener('click', function () { startMatch(G.cfg); });
+$('pMenu').addEventListener('click', showMenu);
+$('pHelp').addEventListener('click', function () { openHelp(); });
+$('pMute').addEventListener('click', function () { audio(); setMute(!muted); });
+$('againBtn').addEventListener('click', function () { startMatch(G.cfg); });
+$('oPick').addEventListener('click', function () { openSel(G.cfg.mode); });
+$('oMenu').addEventListener('click', showMenu);
+
+// ---------------------------------------------------------------- picking wrestlers
+var SEL = { mode: 'bot', pick: [0, -1], ready: [false, false], act: 0 }, cards = [];
+var STATN = [['wgt', 'WGT'], ['pow', 'PWR'], ['spd', 'SPD'], ['agi', 'AGI'], ['sta', 'STA']];
+function buildGrid() {
+  var grid = $('grid'); grid.textContent = ''; cards = [];
+  CH.forEach(function (ch, i) {
+    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'card';
+    var b1 = document.createElement('span'); b1.className = 'bd b1'; b1.textContent = 'P1'; bt.appendChild(b1);
+    var b2 = document.createElement('span'); b2.className = 'bd b2'; b2.textContent = 'P2'; bt.appendChild(b2);
+    var cvs = document.createElement('canvas'); bt.appendChild(cvs);
+    var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = ch.n; nm.setAttribute('data-noi18n', ''); bt.appendChild(nm);
+    var tg = document.createElement('span'); tg.className = 'tg'; tg.textContent = TX(ch.tag); bt.appendChild(tg);
+    var bars = document.createElement('span'); bars.className = 'bars';
+    STATN.forEach(function (sn) {
+      var l = document.createElement('span'); l.textContent = TX(sn[1]); bars.appendChild(l);
+      var pp = document.createElement('span'); pp.className = 'pp';
+      for (var k = 1; k <= 5; k++) { var it = document.createElement('i'); if (k <= ch.st[sn[0]]) it.className = 'on'; pp.appendChild(it); }
+      bars.appendChild(pp);
+    });
+    bt.appendChild(bars);
+    bt.addEventListener('click', function () { audio(); selClick(i); });
+    grid.appendChild(bt); cards.push({ bt: bt, cv: cvs, tg: tg, bars: bars });
+  });
+  portraits();
+}
+function portrait(c, ch, w, h, belt) {
+  var gr = c.createRadialGradient(w / 2, h * 0.6, 4, w / 2, h * 0.6, w * 0.62);
+  gr.addColorStop(0, rgba(ch.sash, 0.45)); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  var sc = w * 0.62, fp = { ch: ch, r: 0.56 + 0.05 * ch.st.wgt, a: Math.PI / 2 - 0.35, st: 'idle', t: 0, x: 0, y: 0, vx: 0, vy: 0 };
+  var sy = h * 0.88 - (0.6 - fp.r) * sc * 0.3;
+  drawWrestler(c, fp, 0, w / 2, sy, sc * 0.95, null, { belt: belt || ch.sash });
+}
+function portraits() {
+  cards.forEach(function (cd, i) {
+    var w = 120, h = 120, dpr = Math.min(2, window.devicePixelRatio || 1), cvs = cd.cv;
+    cvs.width = w * dpr; cvs.height = h * dpr;
+    var c = cvs.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    portrait(c, CH[i], w, h);
+  });
+}
+function openSel(mode) {
+  SEL.mode = mode; SEL.pick = [save.c1, mode === '2p' ? save.c2 : -1]; SEL.ready = [false, false]; SEL.act = 0;
+  if (mode === '2p' && SEL.pick[1] === SEL.pick[0]) SEL.pick[1] = (SEL.pick[0] + 1) % CH.length;
+  G.mode = 'sel'; showOnly('sel'); bodyMode(true, false);
+  $('selT').textContent = TX(mode === '2p' ? 'Pick your wrestlers' : 'Pick your wrestler');
+  selDraw();
+}
+function selClick(i) {
+  var s = SEL.act;
+  SEL.pick[s] = i; SEL.ready[s] = true;
+  SEL.act = s ? 0 : 1;
+  selDraw();
+}
+function selPress(s, act) {
+  if (SEL.mode !== '2p') s = 0;
+  if (act === 'left' || act === 'right') {
+    var cur = SEL.pick[s] < 0 ? 0 : SEL.pick[s];
+    SEL.pick[s] = (cur + (act === 'left' ? CH.length - 1 : 1)) % CH.length; SEL.ready[s] = false; SEL.act = s; selDraw();
+  } else if (act === 'shove') {
+    if (SEL.pick[s] < 0) SEL.pick[s] = 0;
+    SEL.ready[s] = !SEL.ready[s]; selDraw();
+    if (SEL.ready[0] && (SEL.mode !== '2p' || SEL.ready[1])) selGo();
+  }
+}
+function selDraw() {
+  var two = SEL.mode === '2p', bot = SEL.mode === 'bot';
+  for (var s = 0; s < 2; s++) {
+    var k = SEL.pick[s], ch = k >= 0 ? CH[k] : null, n = s + 1;
+    $('who' + n).textContent = s && bot ? TX('BOT') : 'P' + n;
+    $('sn' + n).textContent = ch ? ch.n : TX('Random');
+    $('st' + n).textContent = s && bot ? TX('Bot: {l}', { l: TX(LVN[save.lvl]) }) + (ch ? ' · ' + TX(ch.tag) : '') : ch ? TX(ch.tag) : '';
+    var rd = $('rd' + n); rd.textContent = (s && bot) ? '' : SEL.ready[s] ? TX('Ready!') : TX('Picking…'); rd.classList.toggle('on', SEL.ready[s]);
+    $('slot' + n).classList.toggle('act', SEL.act === s);
+  }
+  cards.forEach(function (cd, i) { cd.bt.classList.toggle('k1', SEL.pick[0] === i); cd.bt.classList.toggle('k2', SEL.pick[1] === i); cd.bt.querySelector('.b2').textContent = bot ? TX('BOT') : 'P2'; });
+  $('selKeys').textContent = two
+    ? TX('P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.label('p1shove', ' / ', ' ', 1), b: KB.label(['p2left', 'p2right'], ' / ', ' ', 1), t: KB.label('p2shove', ' / ', ' ', 1) })
+    : TX('{a} to pick, {s} to play. Or click a card.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.label('p1shove', ' / ', ' ', 1) }) + (bot ? ' ' + TX('Click the BOT slot to choose who you face.') : '');
+}
+function selGo() {
+  var c = SEL.pick.slice(); if (c[0] < 0) c[0] = 0;
+  if (SEL.mode === 'bot' && c[1] < 0) c[1] = (c[0] + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
+  save.c1 = c[0]; if (SEL.mode === '2p') save.c2 = c[1]; store();
+  startMatch({ mode: SEL.mode, lvl: save.lvl, first: save.first, ring: save.ring, c: c });
+}
+$('slot1').addEventListener('click', function () { SEL.act = 0; SEL.ready[0] = false; selDraw(); });
+$('slot2').addEventListener('click', function () { SEL.act = 1; SEL.ready[1] = false; selDraw(); });
+$('selBack').addEventListener('click', showMenu);
+$('selGo').addEventListener('click', selGo);
+document.addEventListener('backroom:lang', function () {
+  HC = {}; refreshMenu(); setMute(muted);
+  cards.forEach(function (cd, i) { cd.tg.textContent = TX(CH[i].tag); var ls = cd.bars.children; for (var k = 0; k < 5; k++) ls[k * 2].textContent = TX(STATN[k][1]); });
+  if (G.mode === 'sel') selDraw();
+});
+KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
+
+// ---------------------------------------------------------------- the loop
+var lastNow = 0, slowT = 0, slowN = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
+  G.T += dt;
+  pollPads();
+  var S = G.S, run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo);
+  if (run && G.intro > 0) { G.intro -= dt; run = false; }
+  var rate = S && S.slow > 0 ? 0.35 : 1;
+  if (run) {
+    G.acc += dt * rate; var n = 0;
+    while (G.acc >= DT && n < 40) {
+      var i0 = G.demo ? null : inputFor(0), i1 = G.demo ? null : inputFor(1);
+      R.step(S, i0, i1); clearEdges();
+      if (S.ev.length) { onEvents(S.ev); S.ev.length = 0; }
+      G.acc -= DT; n++;
+    }
+    if (n >= 40) G.acc = 0;
+    animUpdate(dt * rate);
+    if (S.over) {
+      G.overT += dt;
+      if (G.demo && G.overT > 2) newDemo();
+      else if (!G.demo && G.mode === 'play' && G.overT > 1.4) showOver();
+    }
+  }
+  if (S && G.mode !== 'pause' && !G.frozen) stepFX(run ? dt * rate : dt);
+  render(run ? dt * rate : (G.mode === 'pause' ? 0 : dt));
+  hud();
+  if (!V.low && V.dpr > 1 && run) {
+    slowT += dt; slowN++;
+    if (slowT > 4) { if (slowT / slowN > 0.026) { V.low = true; layout(); } slowT = 0; slowN = 0; }
+  }
+}
+var rz = 0;
+addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(layout); });
+
+// a test hook for automated checks and screenshots (only under webdriver)
+if (TEST) window.__ro = { G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
+  ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; }, portrait: portrait };
+
+layout();
+buildGrid();
+setMute(muted);
+showMenu();
+requestAnimationFrame(frame);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { portraits(); });
+})();
+</script>
+<script src="/analytics/tracker.js" data-site="ringout" defer></script>
+</body>
+</html>
