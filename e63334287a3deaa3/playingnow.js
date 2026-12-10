@@ -81,7 +81,7 @@
     ko: { m: 16, l: 10000, q: 1 }, dw: { m: 12, l: 12000 }, pf: { m: 12, l: 12000 }, bs: { m: 12, l: 10000, q: 1 },
     lh: { m: 4, l: 12000 }, hp: { m: 4, l: 12000 },
     vq: { m: 8, l: 7000, q: 1 }, qg: { m: 8, l: 12000, q: 1 }, kf: { m: 4, l: 8000, q: 1 }, rg: { m: 2, l: 8000, q: 1 },
-    gk: { m: 2, l: 8000, q: 1 }, td: { m: 2, l: 8000, q: 1 }
+    gk: { m: 2, l: 8000, q: 1 }, td: { m: 2, l: 8000, q: 1 }, vb: { m: 2, l: 8000, q: 1 }
   };
 
   var me0 = document.currentScript && document.currentScript.src;
