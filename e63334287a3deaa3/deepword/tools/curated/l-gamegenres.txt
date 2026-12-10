@@ -234,7 +234,8 @@ Extreme Sports
 Bowling|bowling game
 Pool|billiards|snooker|pool game
 Arcade Racing|arcade racer
-Street Racing|street racer|drag racing|drifting
+Drag Racing|drag race
+Drifting|drift game|drift racing
 Rally|rally racing|off road racing|rallying
 Motorcycle Racing|bike racing|motocross|dirt bike
 Futuristic Racing|anti gravity racing|hover racing
@@ -243,6 +244,7 @@ Demolition Derby|destruction derby
 Falling Block Puzzle|falling block|block puzzle|tetris like
 Tile Matching|tile matching game|tile match
 Physics Puzzle
+Physics Game|physics|physics based|physics based game|ragdoll game|ragdoll
 Logic Puzzle|logic game|brain teaser
 Sokoban|block pushing|box pushing
 Jigsaw|jigsaw puzzle|jigsaw puzzles
@@ -296,8 +298,8 @@ Dinosaur|dinosaur game|dino game
 # ---- more ways to say genres the list has
 shooter|shooting|shooting game|shooters|first person|gun game|shoot|shooter game|fps game
 platformer|platforming|platformers|jump and run|platform games
-rpg|role play game|rpgs|role-playing|rpg game
-racing|race|car game|car racing|racing games|car games|racer
+rpg|rpgs|role-playing|rpg game
+racing|race|car game|car racing|racing games|car games|racer|street racing|street racer
 puzzle|puzzles|puzzler|puzzle games
 fighting|fighter|fighting games|fight|1v1 fighter|versus fighter
 sports|sport|sports games|sport game

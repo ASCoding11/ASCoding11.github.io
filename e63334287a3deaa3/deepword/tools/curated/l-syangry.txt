@@ -99,7 +99,6 @@ fit to be tied
 # ---- more spellings for answers the list already has
 mad|big mad|good and mad|maddened
 hopping mad|hopping|fighting mad|boiling mad|raving mad
-ticked off|ticked|tee'd off
 teed off|t'd off
 boiling|boiling over|at boiling point
 steaming|steamed|steamed up
@@ -107,7 +106,6 @@ riled|riled up|roiled
 vexed|vex|vex up
 hot under the collar|hot and bothered
 raging|rageful|full of rage
-upset|upsetted
 apoplectic|apoplectic with rage
 fit to be tied|fit to burst
 # ---- made angry
@@ -132,7 +130,7 @@ Offended
 Exercised
 Bristling
 # ---- in a temper
-In a rage|in a fury|enraged with fury
+In a rage|in a fury
 In a temper|in a bad temper
 In a huff
 In a strop
