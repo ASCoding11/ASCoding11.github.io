@@ -4,3 +4,11 @@ prompt: 781 | Name a word that starts with SUPER
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+supercomputer
+superconductor
+supercharger
+superhighway
+supermodel
+superglue
+supergiant
+supercontinent

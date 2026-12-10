@@ -225,21 +225,21 @@ sunflower|sunflowers|sunflour|helianthus
 lily|lilies|lilium|lilys|lillies|asiatic lily|oriental lily|trumpet lily|casa blanca lily
 daffodil|daffodils|dafodill|daffodile|daffodills|king alfred daffodil|double daffodil
 orchid|orchids|orchidaceae
-dandelion|dandelions|dandilions|dandelion flower|taraxacum
+dandelion|dandelions|dandilions|taraxacum
 carnation|carnations
 lavender|lavenders|lavandula
 poppy|poppies|red poppy|common poppy|corn poppy|field poppy|flanders poppy
 violet|violets
 lilac|lilacs|syringa
 marigold|marigolds|tagetes|merigold
-hibiscus|hibiscuses|hibiscus flower
+hibiscus|hibiscuses
 peony|peonies|paeonia|pioney
 hydrangea|hydrangeas|hortensia|hydrengea
 iris|irises
 chrysanthemum|chrysanthemums|mums|crysanthamum|chrisanthemum|chrysanthemem|spider mum
 cherry blossom|cherry blossoms|sakura|cherry flower
 lotus|lotuses|lotus blossom|water lotus
-jasmine|jasmines|yasmin|jasmine flower
+jasmine|jasmines|yasmin
 magnolia|magnolias
 azalea|azaleas
 begonia|begonias
@@ -261,7 +261,6 @@ honeysuckle|honeysuckles
 poinsettia|poinsettias|christmas flower|christmas star
 gerbera|gerbera daisy|gerbera daisies|gerberas|barberton daisy|transvaal daisy|gerber daisy
 aster|asters
-cosmos|cosmos flower
 foxglove|foxgloves|digitalis
 freesia|freesias
 gladiolus|gladioluses|glads|sword lily
@@ -278,7 +277,7 @@ verbena|verbenas
 wisteria|wisterias
 anemone|anemones|anenome
 amaryllis|amaryllises|hippeastrum
-bird of paradise|birds of paradise|strelitzia|bird of paradise flower
+bird of paradise|birds of paradise|strelitzia
 bleeding heart|bleeding hearts|dicentra
 calla lily|calla lilies|calla|cala lily
 clematis|clematises
@@ -288,12 +287,12 @@ daylily|daylilies|day lily|day lilies|hemerocallis
 goldenrod|golden rod|solidago
 heather|heathers|calluna
 impatiens|busy lizzie|busy lizzy|impatients
-lily of the valley|lily of the valley flower|convallaria|lilly of the valley
+lily of the valley|convallaria|lilly of the valley
 oleander|oleanders
 passionflower|passion flowers|passiflora
 plumeria|plumerias
 protea|proteas|sugarbush
-queen annes lace|wild carrot|queen annes lace flower
+queen annes lace|wild carrot
 snowdrop|snowdrops|galanthus
 stargazer|stargazer lily|star gazer lily
 thistle|thistles|scotch thistle|scottish thistle
@@ -306,7 +305,7 @@ coneflower|coneflowers
 lisianthus|eustoma|prairie gentian
 statice|sea lavender|limonium
 baby's breath|gypsophila|baby breath|babies breath
-clover|clovers|red clover|white clover|clover flower|shamrock|four leaf clover
+clover|clovers|red clover|white clover|shamrock|four leaf clover
 cactus flower|cactus blossom|cactus
 corpse flower|titan arum|corpse plant|amorphophallus
 dianthus|dianthus flower
@@ -333,7 +332,7 @@ wallflower|wallflowers
 cowslip|cowslips
 Harebell|harebells
 Moth orchid|phalaenopsis
-Flamingo Flower|anthuriums|laceleaf|tailflower
+Flamingo Flower|laceleaf|tailflower
 Lady's Slipper Orchids|lady slipper|ladys slipper|lady slipper orchid|ladys slipper orchid
 rhododendron|rosebay
 Butterfly-bush|buddleia|buddleja
@@ -347,7 +346,7 @@ Blanket Flower|gaillardia
 forsythia|forsythias
 gentian|gentians
 Indian shot|canna|cannas
-dogwood|dogwood blossom|dogwood flower
+dogwood|dogwood blossom
 orange blossom|orange blossoms
 Texas bluebonnet|bluebonnet|bluebonnets|blue bonnet
 grape hyacinth|muscari
@@ -386,9 +385,8 @@ Shooting star
 Camas|camas lily|quamash|camassia
 Mariposa lily
 Bitterroot
-Joe Pye weed|joe pye
 Ironweed
-Milkweed|butterfly weed|butterfly milkweed|asclepias
+Milkweed|butterfly milkweed|asclepias
 Bee balm|monarda|bergamot flower|oswego tea
 Blazing Star|liatris|gayfeather
 Boneset
@@ -416,7 +414,7 @@ Jacaranda|jacaranda blossom
 Ixora|jungle geranium
 Allamanda|golden trumpet
 Mandevilla|dipladenia
-Heliconia|lobster claw
+Heliconia
 Ginger lily|torch ginger|red ginger|ginger flower
 Peace lily|spathiphyllum
 Banksia
@@ -461,7 +459,7 @@ Scarlet pimpernel|pimpernel
 Loosestrife|purple loosestrife
 Bindweed
 Jacob's ladder|polemonium
-Speedwell|veronica
+Veronica|speedwell|veronica flower
 Toadflax|butter and eggs|linaria
 Mullein
 Self heal|selfheal|heal all
@@ -535,7 +533,7 @@ Bergenia|elephant ears
 Brunnera|siberian bugloss
 Viper's bugloss|echium
 Hound's tongue
-Twinflower|linnea|linnaea
+Linnea|twinflower|linnaea
 Bryony|white bryony
 Jessamine|carolina jessamine|yellow jessamine|carolina jasmine
 Erica|ericas|cape heath
@@ -575,15 +573,12 @@ Swamp milkweed
 Fringed gentian
 turk's-cap lily|turks cap
 japanese rose|beach rose
-Desert marigold
-Desert lily
 Prickly pear flower|prickly pear blossom
 Yucca flower|yucca
 Saguaro blossom|saguaro flower
 Brittlebush
 Globemallow|globe mallow
 Sand verbena
-Desert five spot
 Tidy tips
 Owl's clover
 Mission bells
@@ -596,7 +591,6 @@ Fire pink
 Atamasco lily
 Trailing arbutus|mayflower|epigaea
 Rose pogonia
-Grass pink
 Arctic poppy
 Iceland poppy
 Oriental poppy
@@ -605,7 +599,7 @@ Welsh poppy
 Shirley poppy
 Dutch iris
 Yellow Iris|Flag iris
-Victoria water lily|giant water lily
+Victoria water lily
 Lady's bedstraw
 Agrimony
 Eyebright
@@ -697,5 +691,6 @@ passionflower|love in a mist
 [show]
 delphiniums|Delphinium
 lady's slipper orchids|Lady's slipper orchid
-devil in the bush|Love-in-a-mist
+devil in the bush|Nigella
 tenweeks stock|Stock
+amaranth|Love-lies-bleeding

@@ -1,0 +1,134 @@
+list: w_novowels
+# Curated answers for the list "w_novowels" (bank file l-w_novowels.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   703 | Name a word with no A, E, I, O or U in it (like MYTH)
+# The list is worked out from the word list by rule (Y is allowed, the five vowels are not). It is small, so this file
+# also adds the plurals, sounds and well-known names the word list lacks. Every add was checked to have none of the
+# five vowels.
+# Then: node tools/curate.js check w_novowels
+
+[said]
+# What people actually say, most said first: RHYTHM is the famous one, then the short -Y words.
+rhythm
+why
+sky
+--- 3
+fly
+my
+cry
+try
+gym
+by
+dry
+--- 10
+myth
+shy
+spy
+hymn
+lynx
+fry
+sly
+crypt
+nymph
+hmm
+shh
+pry
+sync
+thy
+psst
+cyst
+wry
+lymph
+ply
+rhythms
+--- 30
+# Past here an answer scores 70: ordinary words and sounds that come later.
+myths
+gyms
+hymns
+sty
+brr
+grr
+zzz
+tsk
+mm
+hm
+nth
+psych
+synth
+tryst
+pygmy
+spry
+shyly
+slyly
+dryly
+wryly
+flyby
+ssh
+pfft
+cysts
+crypts
+nymphs
+synths
+brrr
+sh
+
+[lure]
+# The "clever" picks lots of people reach for: the puzzle-book and Scrabble words.
+syzygy
+myrrh
+cwm
+crwth
+
+[gem]
+# Real, findable, and a small joy to think of.
+scry
+sylphs
+skyr
+sphynx
+tsktsk
+pyx
+ghyll
+kyrgyz
+
+[deep]
+
+[add]
+# ---- plurals and other forms of words the list has (a word prompt takes only the exact spelling)
+glyphs|glyph
+sylphs|sylph
+tryst|trysts
+sync|syncs
+psych|psychs
+lymph|lymphs
+flyby|flybys|fly by
+why|whys
+tsk|tsks
+tsktsk|tsk tsk|tsktsks
+cwm|cwms
+crwth|crwths
+hmm|hmmm
+shh|shhh
+mm|mmm
+psst|pssst
+# ---- sounds and words the word list lacks
+Grr|grr|grrr
+Zzz|zzz
+Pst|pst
+Skyr|skyr
+Cwtch|cwtch
+Hwyl|hwyl
+Twyndyllyngs|twyndyllyngs
+# ---- well-known names
+Sphynx|sphynx
+Kyrgyz|kyrgyz
+Styx|styx
+Nyx|nyx
+
+[drop]
+# crude slang for an illness: not for a school game
+syph
+
+[show]
+sylphs|Sylph
+tsktsk|Tsk-tsk

@@ -553,7 +553,7 @@ Resident Evil|resident evil movies|resident evil apocalypse
 Underworld|underworld evolution|underworld movies
 Charlie's Angels|charlies angels|charlies angels full throttle|charlie angels
 Johnny English|johnny english reborn|johnny english strikes again
-Austin Powers|austin powers international man of mystery|the spy who shagged me|austin powers in goldmember|goldmember
+Austin Powers|austin powers international man of mystery|austin powers in goldmember|goldmember
 Hot Shots!|hot shots|hot shots part deux
 Airplane!|airplane|airplane ii the sequel|airplane 2|flying high
 Scary Movie|scary movie 2|scary movie 3|scary movies
@@ -749,7 +749,7 @@ V/H/S|vhs|v h s|vhs 2|v/h/s/2
 Unfriended|unfriended dark web
 The Boy|brahms the boy ii|the boy 2
 Quarantine|quarantine 2 terminal
-REC|rec 2|[rec]
+REC|rec 2|rec 3 genesis
 Casper|casper a spirited beginning|casper meets wendy|casper the friendly ghost
 Dracula|horror of dracula|dracula prince of darkness|draculas daughter|hammer dracula
 Frankenstein|bride of frankenstein|son of frankenstein|the curse of frankenstein
@@ -770,7 +770,6 @@ Paul Blart: Mall Cop|paul blart mall cop|paul blart|mall cop|paul blart mall cop
 Big Momma's House|big mommas house|big mommas house 2|big momma
 Madea|tyler perrys madea|diary of a mad black woman|madeas family reunion|a madea family funeral|madea movies
 Barbershop|barbershop 2|barbershop 2 back in business|barbershop the next cut
-Friday|next friday|friday after next
 Bridget Jones|bridget joness diary|bridget jones diary|bridget jones the edge of reason|bridget jones mad about the boy|bridget joness baby
 Father of the Bride|father of the bride part ii|father of the bride 2
 Daddy Day Care|daddy day camp|daddy daycare
@@ -959,6 +958,28 @@ Crayon Shin-chan|crayon shin chan|shin chan|shin chan movies
 Charlotte's Web|charlottes web|charlottes web 2 wilburs great adventure
 Bibi & Tina|bibi and tina|bibi und tina
 Vicky the Viking|wickie und die starken manner|wickie
+# ---- a few more, old and new
+Captain Marvel|captain marvel 2|captain marvel movies
+The Crow|crow|the crow city of angels
+Nativity!|nativity|nativity 2|nativity 2 danger in the manger|nativity 3 dude wheres my donkey|nativity rocks
+The Railway Children|railway children|the railway children return
+The Descent|descent|the descent part 2
+Red Dog|red dog true blue
+The Man from Snowy River|man from snowy river|the man from snowy river ii|return to snowy river
+Bird Box|bird box barcelona
+Under Wraps|under wraps 2
+Airport|airport 1975|airport 77|the concorde airport 79
+The Lost Boys|lost boys|lost boys the tribe
+Teen Wolf|teen wolf too
+Mannequin|mannequin two on the move|mannequin 2
+American Ninja|american ninja 2|american ninja 2 the confrontation
+Best of the Best|best of the best 2|best of the best ii
+The Beastmaster|beastmaster|beastmaster 2|beastmaster 2 through the portal of time
+K-9|k 9|k9|k 911|k9 pi
+Angels in the Outfield|angels in the endzone|angels in the infield
+The Brady Bunch|the brady bunch movie|brady bunch movie|a very brady sequel
+Grumpy Old Men|grumpier old men
+Urban Legend|urban legends final cut|urban legends
 
 [drop]
 

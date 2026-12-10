@@ -4,3 +4,11 @@ prompt: 769 | Name a word that starts with UN
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+unabashed
+unbeknownst
+unearth
+unfurl
+ungainly
+unkempt
+unfathomable
+unflinching

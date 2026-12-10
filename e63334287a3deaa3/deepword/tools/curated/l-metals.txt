@@ -17,7 +17,7 @@ list: metals
 # "Stainless steel" is a spelling of steel and "wrought iron" of cast iron in prompts.js, and stay so. Billet and
 # bullion are hand-written and stay, though they are forms of metal rather than metals.
 #
-# HOW THE SCORES WORK HERE. [said] is what a class of 100 says, in order: 60 answers. Everything else is deep
+# HOW THE SCORES WORK HERE. [said] is what a class of 100 says, in order: 63 answers. Everything else is deep
 # (90): the quiet elements, and some 300 named alloys. A hand-written answer of weight 3 or more that no line
 # named would join the said list by itself: all of them are ranked below.
 # Then: node tools/curate.js check metals
@@ -90,6 +90,10 @@ alloy steel
 yellow gold
 precious metal
 alkali metal
+# The show-off elements, which are metals too: said by a few in every class.
+einsteinium
+californium
+americium
 
 [lure]
 # The "clever" metals lots of people reach for: the gold-and-silver alloy of old coins and of games, the sword
@@ -242,7 +246,7 @@ magnesium alloy|magnesium alloys
 titanium alloys|titanium alloy
 zirconium alloys|zirconium alloy
 shape memory alloy|memory wire
-ferrocerium|ferro rod|fire steel|lighter flint|auermetall
+ferrocerium|ferro rod|lighter flint|auermetall
 # ---- the metals of the periodic table that the list was missing
 Praseodymium|praseodynium|praesodymium|praseodimium|praseodymum|praseodymiam|prasodymium|praseodium
 Promethium|promethum|promethiam|promithium|prometheum|prometium

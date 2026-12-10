@@ -2,29 +2,223 @@ list: rhbee
 # Curated answers for the list "rhbee" (bank file l-rhbee.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   195 | Name a word that rhymes with BEE
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhbee prints them).
 # Then: node tools/curate.js check rhbee
+# A rhyme here ends in a stressed "ee" sound, or is spelled with a final -ee (coffee, frisbee). Words that only
+# end in a weak -y (happy, money) are not on the list.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the tiny everyday words, then the other one-syllable ones, then
+# the common longer words.
+tree
+see
+me
+--- 3
+free
+three
+knee
+he
+she
+we
+key
+--- 10
+tea
+sea
+be
+flea
+pea
+fee
+ski
+flee
+glee
+agree
+degree
+pee
+tee
+wee
+plea
+coffee
+bumblebee
+honeybee
+spree
+lee
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+gee
+thee
+ye
+disagree
+toffee
+oversee
+decree
+teevee
+carefree
+committee
+family tree
+christmas tree
+palm tree
+foresee
+zee
+dee
+vee
+cee
+trainee
+trustee
+nominee
+yippee
+whee
+teepee
+emcee
+frisbee
+chickpea
+sightsee
+debris
+brie
+twenty three
+dvd
+cd
+id
+queen bee
+spelling bee
+iced tea
+absentee
+retiree
+attendee
+whoopee
+levee
+undersea
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+chimpanzee
+referee
+guarantee
+refugee
+employee
+jamboree
+manatee
+jubilee
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on.
+potpourri
+squeegee
+banshee
+goatee
+chickadee
+filigree
+ennui
+repartee
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+teevee|tv|t v
+emcee|mc
+teepee|tepee|tipi
+wannabee|wannabe
+veepee|vp
+jayvee|jv
+freebee|freebie
+# ---- one-syllable rhymes the list missed
+whee|wheee
+twee
+qi|chi
+prix|grand prix
+# ---- letters said aloud that dictionaries list as words
+dvd
+cd
+pc
+id
+vip
+mvp
+abc
+rsvp
+# ---- numbers that end in three, as one answer
+twenty three|thirty three|forty three|fifty three|sixty three|seventy three|eighty three|ninety three|twentythree|23
+# ---- bee, tree, tea, pea, key, sea, ski, free
+queen bee
+spelling bee
+busy bee
+worker bee
+christmas tree|xmas tree
+apple tree
+pine tree
+oak tree
+iced tea|ice tea
+green tea
+sweet tea
+chickpea|chick pea
+sweet pea
+snow pea
+split pea
+cowpea
+master key
+skeleton key
+car key
+hotkey|hot key
+deep sea
+jet ski
+water ski
+sugar free|sugarfree
+gluten free
+fat free
+toll free
+tax free
+hands free|handsfree
+scot free
+# ---- longer words that end in a stressed "ee" or are spelled -ee
+frisbee
+chickadee
+lychee|litchi
+kedgeree
+corroboree
+tennessee
+cherokee
+yankee
+sadducee
+tweedledee|tweedle dee
+tee hee|teehee
+sirree|siree|no sirree
+ennui
+bonhomie
+precis
+vis a vis
+maitre d
+mentee
+standee
+examinee
+mortgagee
+assignee
+consignee
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers that do not end in the sound of "bee".
+# said "ness-ul" (the data took it from the brand)
+nestle
+# end in "ay"
+fiancee
+nee
+ne
+allee
+donnee
+pattee
+# said "fye"
+fie
+# said "kee-uh" or "kay-uh"
+kea
+olea
+# end in a weak -y or -i, like "happy", which this list does not take
+gutsy
+artsy
+tootsie
+louie
+tiki
+curie
+indri
+# not words
+ag
+de
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+teevee|TV

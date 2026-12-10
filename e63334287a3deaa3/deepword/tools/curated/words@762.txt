@@ -4,3 +4,11 @@ prompt: 762 | Name a word that ends in -ship
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+marksmanship
+penmanship
+showmanship
+starship
+horsemanship
+longship
+comradeship
+oarsmanship

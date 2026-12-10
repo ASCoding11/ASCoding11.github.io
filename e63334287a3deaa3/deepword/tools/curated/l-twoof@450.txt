@@ -1,0 +1,6 @@
+prompt: 450 | Name a part of the body you have exactly two of
+# No filter here: this file only takes out one hand-written answer that is wrong for the question.
+
+[drop]
+# A mouth has four canine teeth, two up and two down.
+canine teeth

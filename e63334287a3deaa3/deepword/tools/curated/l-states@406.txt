@@ -1,6 +1,8 @@
 prompt: 406 | Name a US state with an I in its name
-# List "states", filter i. All 28 states that pass are listed. Mississippi, Hawaii and Illinois are the ones full
-# of the letter, so they come before the famous states that merely have one.
+# List "states", filter i. All 28 states that pass were checked one by one. Mississippi, Hawaii and Illinois are
+# full of the letter, so they come before the famous states that merely have one. The deep answers have their I
+# tucked into a second word or a quiet syllable: New Hampshire, New Mexico, West Virginia, Connecticut. Missouri
+# and South Carolina are real but rarely reached.
 
 [said]
 mississippi
@@ -17,7 +19,6 @@ idaho
 --- 10
 iowa
 wisconsin
-missouri
 minnesota
 arizona
 washington
@@ -25,11 +26,16 @@ louisiana
 georgia
 pennsylvania
 maine
-connecticut
 wyoming
-new mexico
 rhode island
+north carolina
+
+[gem]
+connecticut
 new hampshire
 west virginia
-north carolina
+new mexico
+
+[deep]
+# South Carolina is on the list's said list, so it needs this line to be deep here. Missouri is deep without one.
 south carolina

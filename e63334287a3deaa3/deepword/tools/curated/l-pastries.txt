@@ -89,8 +89,6 @@ welsh cake
 flapjack
 pretzel
 crescent roll
-cinnamon twist donut
-egg tart
 apple tart
 choux cream
 sopapilla
@@ -131,7 +129,7 @@ croquembouche
 gougere
 paczki
 koeksister
-khachapuri
+pastilla
 curry pan
 croffle
 runza
@@ -149,7 +147,7 @@ eclair|eclairs|éclair|coffee eclair|cream eclair|eclair au chocolat|eclair au c
 pie|apple pie|cherry pie|pumpkin pie|pecan pie|chicken pie|steak and kidney pie|steak and ale pie|chicken and mushroom pie|fruit pie|blueberry pie|peach pie|rhubarb pie|key lime pie|lemon meringue pie|mince and cheese pie|steak and cheese pie|cheese and onion pie|butter pie|game pie|slice of pie|savoury pie|sweet pie|berry pie
 muffin|blueberry muffin|chocolate muffin|chocolate chip muffin|bran muffin|banana muffin|muffins
 scone|scones|fruit scone|cheese scone|plain scone|cream scone|blueberry scone|scone with jam and cream|sultana scone
-pain au chocolat|pain au chocolats|pain chocolat|chocolate croissants|napolitana de chocolate|napolitana|choc croissant|pan au chocolat|petit pain au chocolat|chocolatine pastry|schokocroissant
+pain au chocolat|saccottino|saccottini|pain au chocolats|pain chocolat|chocolate croissants|napolitana de chocolate|napolitana|choc croissant|pan au chocolat|petit pain au chocolat|chocolatine pastry|schokocroissant
 tart|fruit tarts|strawberry tart|raspberry tart|tarts|tarte|chocolate tart|tarte au chocolat|pear tart|tarte bourdaloue|frangipane tart|almond tart|coconut tart|blueberry tart|peach tart|plum tart|rhubarb tart|apricot tart|berry tart|tarte aux fraises|jam tarts|crostata|caramel tart
 apple turnover|apple turnovers|cherry turnover|turnovers|fruit turnover|raspberry turnover|jam turnover|apfeltasche|strawberry turnover|blueberry turnover|peach turnover|kirschtasche
 profiterole|cream puffs|choux buns|choux puff|bigne|windbeutel|chou a la creme|choux a la creme|princes krofne|ptys|carolina pastry|profiterol|cream bun|choux craquelin
@@ -167,7 +165,7 @@ cheese danish|cheese danishes|cream cheese pastry|blueberry cheese danish
 apple fritter|apple fritters|fritters
 brioche|brioche bun|brioche loaf|brioche a tete|brioche roll|brioche feuilletee|brioche col tuppo|chocolate brioche
 quiche|quiche lorraine|spinach quiche|mini quiche|quiches|cheese quiche|vegetable quiche
-strudel|strudels|apple strudels|strudl|retes|apfel strudel|pear strudel|savoury strudel
+strudel|strudels|apple strudels|strudl|retes|pear strudel|savoury strudel
 cherry strudel|topfenstrudel|quark strudel|cream cheese strudel|poppy seed strudel
 baklava|baklawa|paklava|pakhlava|pistachio baklava|walnut baklava|baklava rolls|turkish baklava|greek baklava|baclava|baklavas
 sticky bun|sticky buns|honey buns|pecan sticky bun|caramel roll|caramel rolls|pecan sticky buns|schnecken buns
@@ -204,7 +202,7 @@ jamaican patty|jamaican patties|jamaican beef patty|beef patties|jamaican pattie
 concha|conchas|mexican sweet bread|pan dulce mexicano|concha bread
 mooncake|mooncakes|yue bing|moon cakes chinese|snow skin mooncake
 filo pastry|filo dough|phyllo pastry|fillo|fillo pastry|yufka|filo sheets|phyllo sheets
-choux|pate a choux|choux dough|choux paste|choux puffs|pate a chou
+choux|pate a choux|choux dough|choux paste|pate a chou
 pie crust|pie dough|pie shell|pastry shell|tart shell|pie pastry|pastry dough|crust
 shortcrust|short crust pastry|pate brisee|pate sucree|pate sablee|sweet shortcrust|sweet pastry|short pastry|sweet shortcrust pastry|shortcrust dough
 flaky pastry|rough puff pastry|blitz puff pastry|flaky dough
@@ -229,7 +227,6 @@ pithivier|pithiviers
 chausson aux pommes|chausson aux pomme|french apple turnover|chaussons
 croquembouche|croque en bouche|croquenbouche|profiterole tower
 opera cake|opera gateau
-paris brest|paris-brest
 religieuse|religieuses
 saint honore|st honore|gateau saint honore|saint honore cake|st honore cake
 chouquette|chouquettes sugar puffs|sugar puffs choux
@@ -285,7 +282,7 @@ schnecke|schnecken|mohnschnecke|streuselschnecke|puddingschnecke|nuss schnecke
 plunder|plundergeback|plunderstuck|danish dough|laminated dough|croissant dough|yeasted puff pastry|plunderteilchen|kopenhagener
 spandauer|spandauers|spandau pastry|danish spandauer
 wienerbrod|wienerbrød|weinerbrod|wienerbroed|viennese bread|wienerbrot danish
-kanelbulle|kanelbullar|swedish cinnamon bun|swedish cinnamon roll|kanelsnurrer|kanelboller|korvapuusti|skillingsbolle|kanelsnurr|kanelstang
+kanelbulle|kanelbullar|swedish cinnamon bun|swedish cinnamon roll|kanelsnurrer|kanelboller|korvapuusti|skillingsbolle|kanelsnurr
 semla|semlor|fastelavnsbolle|fastlagsbulle|laskiaispulla|fastelavnsboller|vastlakukkel|lent bun|shrove bun
 karjalanpiirakka|karjalanpiirakat|karelian pies|karelian pasties|kalitki|kalitka|karelian pirog|riisipiirakka
 pulla|pullat|finnish cardamom bread|cardamom bun|kardemummabulle|cardamom buns|kardemummabullar|voisilmapulla
@@ -319,13 +316,12 @@ pastel de nata|pasteis de nata|pastel de belem|pasteis de belem|portuguese egg t
 flapjack|flapjacks
 pierogi|pierogies|perogies|pierogi ruskie
 # ---- France
-Gougere|gougeres|gougère|gougères|cheese puff|cheese puffs|cheese choux|cheese gougeres
+Gougere|gougeres|gougère|gougères|cheese gougeres|french cheese puff|burgundy cheese puffs
 Petit four|petits fours|petit fours|petit four glace|mignardises
 Viennoiserie|viennoiseries|french breakfast pastry
 Apple tart|tarte aux pommes|french apple tart|tarte normande|tarte fine aux pommes|apple frangipane tart|appeltaart|dutch apple tart
 Flan patissier|flan parisien|parisian flan|french custard tart|flan patissier parisien|custard flan
 Tarte tropezienne|tropezienne|tarte tropézienne|la tropezienne
-Kugelhopf|kouglof|gugelhupf|kugelhupf|kougelhopf
 Oranais|lunettes aux abricots|abricotine|apricot pastry|croissant aux abricots
 Jesuite|jésuite|jesuita|jesuitas|jesuite pastry
 Puits d'amour|puits d amour|well of love pastry
@@ -338,16 +334,15 @@ Conversation tart|tarte conversation|conversations pastry
 Pet de nonne|pets de nonne|nun's puffs|beignets souffles
 Bugnes|bugne|oreillettes|merveilles|bugnes lyonnaises
 Tarte au sucre|sugar pie|sugar tart|tarte a la creme|sugar cream pie
-Divorce pastry|divorcé|salambo|salammbo|gland pastry|choux gland
-Mont blanc tart|tarte au citron meringuee|lemon meringue tart|tarte citron meringuee
+Salambo|salammbo|divorce pastry|gland pastry
+Lemon meringue tart|tarte au citron meringuee|tarte citron meringuee
 Tarte flambee|flammkuchen|flammekueche|tarte flambée
 Pissaladiere|pissaladière
 Croustade|croustade aux pommes|pastis gascon|tourtiere landaise
-Allumette pastry|allumettes|allumettes glacees
-Pain aux noix feuillete|croissant aux noix|walnut croissant
+Allumette|allumettes|allumettes glacees
 Chocolate almond croissant|pain au chocolat aux amandes|almond pain au chocolat|twice baked croissant
 Pistachio croissant|croissant pistache|pistachio pain suisse
-New york roll|supreme croissant|croissant roll|circular croissant|round croissant|suprême|croissant wheel|cube croissant|croissant cube
+New york roll|supreme croissant|circular croissant|round croissant|suprême|croissant wheel|cube croissant|croissant cube
 Crookie|croissant cookie|le crookie|cookie croissant
 Flat croissant|smashed croissant|croissant plat
 Croffle|croffles|croissant waffle|waffle croissant
@@ -370,15 +365,14 @@ Cream doughnut|fresh cream doughnut|cream finger|fresh cream finger|cream finger
 Stargazy pie|starry gazey pie|star gazy pie
 Homity pie|homity pies
 Fidget pie|fitchett pie
-Steak and kidney pudding|suet pudding|suet pastry|suet crust|suet crust pastry|steak pudding
-Egg custard tart|egg custard|english custard tart|custard tarts british
+Suet pastry|suet crust|suet crust pastry|steak and kidney pudding|suet pudding|steak pudding
+Egg custard tart|egg custard|english custard tart
 Jam roly poly|roly poly|roly poly pudding
-Fruit pie british|apple and blackberry pie|gooseberry pie
-Sausage and egg pie|picnic pie egg|bacon and egg pie|egg and bacon pie
-Cheese and onion roll|cheese roll pastry|cheese and bacon turnover|cheese and bacon wrap|cheese savoury pastry
+Bacon and egg pie|egg and bacon pie|sausage and egg pie
+Cheese and onion roll|cheese and bacon turnover|cheese and bacon wrap
 Spinach roll|spinach and ricotta roll|spinach and feta roll|spinach rolls
-Coconut tart british|coconut macaroon tart|fern cake|fern tart
-Apple slice pastry|apple slice|apple lattice|apple puff|apple lattice pastry
+Fern cake|fern tart|fern cakes
+Apple lattice|apple slice|apple lattice pastry|apple puff
 # ---- Italy
 Crostata di marmellata|jam crostata|crostata di frutta|italian jam tart|crostatina
 Pasticciotto|pasticciotti|pasticciotto leccese
@@ -388,7 +382,6 @@ Torta della nonna|grandmother's cake|torta della nonna tart
 Pastiera|pastiera napoletana|neapolitan easter pie|pastiera di grano
 Graffa|graffe|graffa napoletana|graffe napoletane
 Panzerotto|panzerotti|fried calzone|panzarotti|calzone fritto
-Calzone|calzones
 Erbazzone|scarpazzone
 Torta pasqualina|pasqualina
 Sfogliatine|sfogliatine glassate|italian puff pastry biscuits
@@ -396,12 +389,11 @@ Chiacchiere|frappe|crostoli|cenci|galani|bugie|italian angel wings
 Castagnole|castagnola
 Cartellate|carteddate
 Seadas|sebadas|seada|sardinian cheese pastry
-Iris pastry|iris siciliana|iris fritta
+Iris|iris siciliana|iris fritta
 Cartocci|cartoccio siciliano|sicilian cream horn
 Cassatelle|cassatella|cassateddi|cassatelle di ricotta
 Genovesi|genovesi ericine|genovese pastry
-Strudel di mele trentino|kiachl|strauben
-Girella|treccia pastry|veneziana|fagottino|saccottino
+Veneziana|veneziane|veneziana alla crema
 Budino di riso|budini di riso|rice pudding tart
 Cannoncino|cannoncini alla crema
 # ---- Spain and Portugal
@@ -416,7 +408,7 @@ Pastissets|pastisset|robiols|rubiols
 Pionono|piononos|pionono de santa fe
 Tortas de aceite|torta de aceite|ines rosales|olive oil tortas
 Fartons|farton|fartons de horchata
-Empanada de atun|hornazo|hornazo de salamanca
+Hornazo|hornazo de salamanca
 Travesseiro|travesseiros|travesseiros de sintra
 Queijada|queijadas|queijadas de sintra|queijada de sintra
 Pastel de tentugal|pasteis de tentugal
@@ -425,8 +417,7 @@ Pastel de santa clara|pasteis de santa clara
 Rissol|rissois|rissole|rissoles|risoles|risole|rissois de camarao|shrimp rissoles
 Empada|empadas|empadinha|empadinhas|empada de frango|empadao
 Folhado|folhados|folhado de salsicha|folhado de carne|folhadinho
-Guardanapo|guardanapos pastry
-Bolo de arroz pastry|pao de deus
+Guardanapo|guardanapos
 # ---- Latin America and the Caribbean
 Campechana|campechanas
 Banderilla|banderillas pan dulce
@@ -447,7 +438,6 @@ Guarguero|guargueros
 Pastel de acelga|chard pie|pascualina
 Picarones|picaron
 Calzones rotos|calzon roto
-Kuchen|kuchen de manzana|kuchen chileno|streuselkuchen
 Carimanola|carimañola|carimanolas
 Gizzada|gizzadas|pinch me round|coconut tart jamaican
 Plantain tart|plantain tarts
@@ -455,11 +445,9 @@ Currant roll|currants roll|trinidad currant roll
 Aloo pie|aloo pies|trinidad aloo pie
 Pine tart|pine tarts|guyanese pine tart|pineapple tart guyanese
 Pastechi|pastechis|pastechi aruba
-Niño envuelto pastry|cocol|bigote pan dulce|besos pan dulce|cuerno pan dulce
 # ---- Germany, Austria, Switzerland and the Low Countries
 Linzer torte|linzertorte|linzer tart
 Kremowka|kremsnita|kremes|cremeschnitte|krempita|papal cream cake|kremowka papieska|kremna rezina|bled cream cake|kremeschnitte|kremsnite
-Punschkrapfen|punschkrapferl|punch cake
 Topfentascherl|quarktasche|topfentasche|quarktaschen|cheese pocket|turos taska|turos batyu|sweet cheese pocket
 Nusshornchen|nusshoernchen|mandelhornchen|hornchen|nut horn|nut horns|nut crescent
 Pressburger beugel|nussbeugel|mohnbeugel|pozsonyi kifli|bratislavske rozky|bratislava rolls
@@ -476,17 +464,14 @@ Wahe|wähe|waehe|swiss fruit tart|apfelwahe|fruchtwahe|zwetschgenwahe
 Engadiner nusstorte|nusstorte|bundner nusstorte|engadine nut tart|swiss nut tart
 Schenkeli|schenkele
 Fasnachtskuchlein|fasnachtskuechli|fasnachtschuechli
-Zwetschgendatschi|zwetschgenkuchen|plum tart german|pflaumenkuchen|zwetschgenfleck
-Kasekuchen|käsekuchen|german cheesecake|quarkkuchen
-Bienenstich|bee sting cake|bee sting
-Apfelkuchle|apfelkuchle pastry|apfelkrapfen|apple rings fried
-Worstenbrood|brabants worstenbroodje
-Saucijs|frikandelbroodje|kaasbroodje|kaas broodje|cheese pastry dutch|hamkaas croissant
+Apfelkuchle|apfelkrapfen|fried apple rings
+Frikandelbroodje
+Kaasbroodje|kaas broodje|hamkaas croissant
 Gevulde koek|gevulde koeken|almond filled cookie
 Bossche bol|bossche bollen|moorkop|chocolate ball pastry
 Limburgse vlaai|vlaai|limburg pie|rijstevlaai|kersenvlaai
 Rijsttaartje|rice tart|belgian rice tart|tarte au riz|rijsttaart
-Eclair belge|couque suisse|couque au beurre|boterkoek pastry|koffiekoek|koffiekoeken
+Koffiekoek|koffiekoeken|couque suisse|couque au beurre|boterkoeken
 Mattentaart|mattentaarten|geraardsbergse mattentaart
 # ---- Central and Eastern Europe
 Paczki|pączki|paczek|pączek|ponchki|polish doughnut|polish donut|punchki
@@ -534,37 +519,33 @@ Samsa|somsa|uzbek samsa|samsy|samsa pastry|sambusa uzbek
 Baursak|boortsog|bawirsaq|baursaki|boorsok|bauyrsak
 Chak chak|chakchak|cak cak
 Khachapuri|hachapuri|adjaruli khachapuri|adjarian khachapuri|imeruli khachapuri|khachapuri adjaruli|georgian cheese bread|penovani|megruli khachapuri|acharuli
-Lobiani|lobiani bread
-Gata|armenian gata|kata|nazook|nazouk|nazuk
+Gata|armenian gata|kata
+Nazook|nazouk|nazuk
 Shekerbura|sekerbura|shakarbura
 Badambura|badamburi
-Qutab|kutab|gutab
 # ---- Scandinavia
-Kringle danish pretzel|smorkringle|kringler
-Tebirkes|birkes|frosnapper|frøsnapper|grovbirkes
+Tebirkes|birkes|grovbirkes
+Frosnapper|frøsnapper
 Hindbaersnitter|hindbærsnitter|raspberry slices danish|raspberry slice
 Kanelstang|kanelstænger|cinnamon braid|wienerstang
-Fastelavnsbolle danish|flodebolle pastry
-Brunsviger|brunsviger cake
-Direktorsnegl|direktørsnegl|chocolate snail danish|onsdagssnegl|kanelsnegle
+Direktorsnegl|direktørsnegl|chocolate snail danish|onsdagssnegl
 Romsnegl|rum snail
-Traestammer|træstammer|romkugle|romkugler|rum balls danish
+Traestammer|træstammer
+Romkugler|romkugle
 Skolebolle|skolebrod|skolebrød|skoleboller|school bun
 Solskinnsbolle|solbolle|sunshine bun
-Lefse|lefser|potato lefse
 Smultring|smultringer|norwegian doughnut
 Fattigmann|fattigmannbakkels|klenater|klejner|kleinur|klenat|klejne|kleina
 Krumkake|krumkaker|norwegian waffle cookie
 Rosettes|rosette pastry|struvor|rosetter|rosette cookies
 Mazarin|mazariner|mazarin tart|swedish almond tart
-Prinsesstarta bakelse|wienerbrod med vanilj|vaniljbulle|vaniljbullar|vanilla bun|vaniljhjarta|vaniljhjartan|vanilla hearts
-Runebergintorttu|runeberg torte|runeberg tart|runebergin torttu|runeberg cake
+Vaniljbulle|vaniljbullar|vanilla bun|vaniljhjarta|vaniljhjartan|vanilla hearts
 Joulutorttu|joulutortut|finnish christmas tart|star pastry|christmas star pastry|tahtitorttu
 Lihapiirakka|finnish meat pie|lihis
 Munkki|munkit|finnish doughnut|munkkipossu|berliininmunkki
-Dallaspulla|rahkapulla|laskiaispulla finnish
+Dallaspulla|rahkapulla
 Kalakukko|fish rooster pie
-Vinarterta|vinarterta icelandic|kleinur icelandic|snudur|snúður|astarpungar
+Snudur|snúður|icelandic cinnamon roll
 # ---- Greece, Turkey and the Balkans
 Loukoumades|lokma|loukoumas|lokmades|luqaimat|awameh|lokma tatlisi|greek doughnuts|loukmades|lugaimat|luqmat al qadi
 Diples|thiples|diples greek
@@ -576,7 +557,11 @@ Daktyla|ladies fingers pastry|kyrion daktyla
 Kalitsounia|kalitsounia kritika|lychnarakia|cretan cheese pies
 Peinirli|peynirli|peinirli boat
 Portokalopita|greek orange pie|orange phyllo cake
-Kreatopita|kotopita|prasopita|hortopita|kolokithopita|greek meat pie|greek chicken pie|greek leek pie|pita greek pie
+Kreatopita|greek meat pie
+Kotopita|greek chicken pie
+Prasopita|greek leek pie
+Hortopita|greek greens pie
+Kolokithopita|greek zucchini pie|greek pumpkin pie
 Milopita|milopitakia|greek apple pie
 Galatopita|greek milk pie
 Su boregi|su böreği|water borek
@@ -591,7 +576,6 @@ Sutlu nuriye|sütlü nuriye
 Ay coregi|ay çöreği|moon pastry|turkish crescent pastry
 Boyoz|izmir boyoz
 Sekerpare|şekerpare|shekerpare
-Lahmacun|lahmajoun|lahmajun|turkish pizza
 # ---- Middle East and North Africa
 Pastilla|bastilla|b'stilla|bisteeya|bstilla|pastilla moroccan|moroccan pigeon pie|b stilla|chicken pastilla
 Briouat|briouats|briwat|briouates|briwate
@@ -603,7 +587,6 @@ Bambalouni|bambaloni|tunisian doughnut
 Makroudh|makroud|makrout|maqrud|makrout el louz
 Brik|brik a l'oeuf|tunisian brik|brick a l'oeuf|bourek algerian
 Brick pastry|warqa|feuille de brick|brik pastry|warka|malsouka|ouarka|feuilles de brick
-Msemen|rghaif|meloui|moroccan pancake pastry
 Feteer meshaltet|feteer|fatir|fiteer|feteer meshaltit|egyptian feteer|fteer
 Egyptian goulash|gollash|goulash pastry|goulash bil lahma
 Om ali|umm ali|om aly|oum ali
@@ -611,8 +594,6 @@ Warbat|shaabiyat|shaibiyat|warbat bil ashta|warbat bi kishta
 Znoud el sit|znoud el sitt|lady's arms|zunud al sitt
 Asabe zainab|zainab fingers|asabi zainab
 Mutabbaq|murtabak|martabak|mutabak|motabbaq|martabak telur|murtabak daging
-Khaliat nahl|honeycomb bread|honeycomb buns|khaliat al nahl|bee hive buns
-Manakish|manoushe|manakeesh|manaeesh|zaatar manakish|manouche
 Malawach|malawah|melawach|malawach yemeni
 Jachnun|jahnun|jachnoon
 Sufganiyah|sufganiyot|sufganiya|hanukkah doughnut|sufganiot
@@ -621,7 +602,7 @@ Qottab|ghotab|qotab
 Goosh e fil|gosh e fil|goosh fil|persian elephant ears
 # ---- South Asia
 Gujiya|karanji|ghughra|kajjikayalu|pedakiya|nevri|gujia|ghujiya|karjikai|somas|chandrakala|suryakala|purukiya
-Khaja|khaja sweet|chirote|chiroti|pheni|madatha kaja
+Khaja|khaja sweet|chirote|chiroti|madatha kaja
 Balushahi|badusha|balusahi|badushah
 Shakarpara|shankarpali|shakkarpara|shakarpare|shankarpale
 Mathri|mathiya|mathari|namak para|namak pare|nimki|namkeen para
@@ -630,10 +611,7 @@ Bakarkhani|baqarkhani|bakorkhani
 Dilpasand|dil pasand|dil kush|dilkush|dilkhush
 Lukhmi|lukhmi hyderabadi
 Cream pastry|black forest pastry|pineapple pastry|chocolate pastry|butterscotch pastry|strawberry pastry|cake pastry|pastry cake|cake slice pastry
-Chicken patty pakistani|bakery patties
-Chinese roll|sri lankan rolls|mutton rolls|fish rolls sri lankan
-Malai puff|cream puff indian|malai khaja
-Ghevar|ghewar|ghevar sweet
+Mutton roll|mutton rolls|sri lankan rolls|chinese roll
 # ---- East and South-East Asia
 Curry pan|kare pan|curry bread|karepan|japanese curry bread
 Korone|choco cornet|chocolate cornet|choco korone|chocolate coronet|cornet bread
@@ -652,10 +630,10 @@ Soboro ppang|soboro bread|soboro bun|korean streusel bread
 Hwangnam ppang|gyeongju bread|hwangnam bread
 Cocktail bun|gai mei bao|coconut bun|gai mei bau
 Egg custard bun|lai wong bao|liu sha bao|custard bun|molten custard bun|nai wong bao
-Egg tart|dan tat|hong kong egg tart|egg tarts hong kong|daan taat|chinese egg tart
-Coconut tart hong kong|ye tat|hong kong coconut tart
+Hong kong egg tart|dan tat|daan taat|chinese egg tart|hong kong style egg tart
+Hong kong coconut tart|ye tat
 Sun cake|suncake|taiyang bing|taichung sun cake
-Pineapple cake|feng li su|taiwanese pineapple cake|pineapple tart|pineapple tarts|nastar|pineapple pastry taiwanese
+Pineapple cake|feng li su|taiwanese pineapple cake|pineapple tart|pineapple tarts|nastar
 Mung bean pastry|lu dou peng|mung bean cake|green bean pastry|tau sar piah|tambun biscuit|tau sar pia
 Heong peng|heong peah|fragrant biscuit
 Turnip puff|radish puff|daikon puff|luo bo si bing|radish pastry
@@ -666,7 +644,6 @@ Sachima|shaqima|saqima|sha qi ma
 Youtiao|you tiao|chinese cruller|chinese fried dough|pa tong go|patongko|cakwe|chinese donut stick|dau chao quay|yau char kwai|chinese doughnut
 Mahua|ma hua|fried dough twist|tianjin mahua|shakoy|pilipit
 Sesame ball|jian dui|jin deui|sesame balls|onde onde|buchi|banh cam|banh ran|sesame seed ball
-Shaobing|shao bing|sesame flatbread|huoshao
 Buko pie|buko pies|coconut pie filipino
 Egg pie|filipino egg pie
 Otap|utap
@@ -675,10 +652,9 @@ Turon|turon saging|banana lumpia|banana spring roll
 Banh pate so|pate chaud|pate so|banh pate chaud|vietnamese meat pie
 Banh pia|khanom pia|banh pia sau rieng
 Banh tieu|banh tieu donut|vietnamese hollow donut
-Banh goi|pillow cake|vietnamese fried dumpling pastry
+Banh goi|pillow cake
 Pisang molen|bolen|pisang bolen|molen|banana molen
 Kue pastel|pastel indonesia|jalangkote|pastel goreng
-Roti canai|roti prata|paratha|roti paratha|prata|lachha paratha|parotta|flaky flatbread
 # ---- Africa
 Koeksister|koeksisters|koesister|koesisters|koeksuster
 Vetkoek|vetkoeke|fat cake|fat cakes|amagwinya|magwinya
@@ -687,8 +663,8 @@ Hertzoggie|hertzoggies|hertzog cookie|hertzog tartlet
 Mandazi|mandasi|maandazi|mahamri|east african doughnut
 Puff puff|puffpuff|bofrot|boflot|togbei|mikate|beignets africains|puff puffs
 Chin chin|chinchin|nigerian chin chin
-Nigerian meat pie|meat pie nigerian|nigerian fish roll|fish roll|nigerian sausage roll|gala sausage roll
-Fish pie nigerian|fish pies fried
+Nigerian meat pie|nigerian pie
+Fish roll|nigerian fish roll
 # ---- North America and Australasia
 Morning bun|morning buns|sugar bun
 King cake|king cakes|mardi gras king cake|new orleans king cake|galette des rois cake|rosca de reyes|roscon de reyes|bolo rei
@@ -696,9 +672,7 @@ Apple dumpling|apple dumplings|baked apple dumpling
 Crescent roll|crescent rolls|pillsbury crescent|pillsbury crescent rolls|crescents
 Klobasnek|klobasnik|klobasniky|sausage kolache|texas kolache|jalapeno sausage kolache
 Runza|runzas|bierock|bierocks|krautburger|cabbage burger|runza sandwich
-Pepperoni roll|pepperoni rolls|west virginia pepperoni roll
 Hot pocket|hot pockets|hotpocket|pizza pocket
-Pizza roll pastry|stromboli|sausage bread
 Persian roll|persian donut|thunder bay persian
 Tourtiere|tourtière|quebec meat pie|french canadian meat pie|tourtiere du lac saint jean
 Pets de soeurs|pets de soeur|nun's farts|pet de soeur
@@ -706,19 +680,16 @@ Touton|toutons|newfoundland touton
 Flapper pie|saskatoon pie|saskatoon berry pie
 Fry bread|frybread|navajo fry bread|indian fry bread|bannock|fried bannock|navajo taco bread
 Malasada|malasadas|leonards malasadas|portuguese doughnut|malassada|filhos|filhoses
-Coffee cake|crumb cake|coffee ring|tea ring|swedish tea ring|danish coffee cake|pecan coffee ring
-Honey bun pastry|little debbie honey bun
+Tea ring|swedish tea ring|coffee ring|pecan coffee ring
 Pastry heart|pastry hearts|buffalo pastry hearts
 Toaster scramble|pillsbury toaster scrambles
 Neenish tart|neenish tarts|nenish tart
 Chiko roll|chiko rolls
-Meat pie|aussie meat pie|australian meat pie|four n twenty pie|four'n twenty|nz mince pie|party pie|party pies|pie floater
-Custard tart australian|portuguese tart australian|caramel slice tart
-Apple pie pastry|mcdonalds pie
-Lamington pastry|boston bun|sally lunn|sally lunn bun
-Sweet roll|sweet rolls|sweet bun|sweet buns|buns|bun|pan dulce roll
-Turnover pastry|savory turnover|savoury turnover|meat turnover|vegetable turnover|cheese turnover
-Savory pastry|savoury pastry|savory pastries|cheese pastry|meat pastry|spinach pastry|cheese and spinach pastry|spinach and cheese pastry|ham and cheese pastry
+Aussie meat pie|australian meat pie|four n twenty pie|four'n twenty|party pie|party pies|pie floater
+Boston bun|sally lunn|sally lunn bun
+Sweet roll|sweet rolls|sweet bun|sweet buns|buns|bun
+Savory turnover|savoury turnover|meat turnover|vegetable turnover
+Savory pastry|savoury pastry|cheese pastry|meat pastry|spinach pastry|ham and cheese pastry|spinach and cheese pastry
 Fruit pastry|fruit pastries|apple pastry|cherry pastry|berry pastry|jam pastry|jam puff
-Chocolate pastry twist|chocolate puff|nutella pastry|nutella puff|chocolate pastry puff
+Nutella pastry|nutella puff|chocolate puff
 Custard pie|custard pies|egg custard pie|coconut custard pie|buttermilk pie|chess pie|sugar cream pie indiana

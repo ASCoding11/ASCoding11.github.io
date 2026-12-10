@@ -4,3 +4,11 @@ prompt: 779 | Name a word that starts with INTER
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+intergalactic
+interloper
+interlocutor
+interregnum
+interweave
+interjection
+intermezzo
+interrobang

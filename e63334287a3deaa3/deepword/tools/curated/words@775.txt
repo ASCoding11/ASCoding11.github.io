@@ -4,3 +4,11 @@ prompt: 775 | Name a word that starts with MIS
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+mistral
+miscellany
+misshapen
+miserly
+misstep
+misprint
+misdirection
+misanthropy

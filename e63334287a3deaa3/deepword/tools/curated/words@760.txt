@@ -4,3 +4,11 @@ prompt: 760 | Name a word that ends in -ence
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+effervescence
+incandescence
+quintessence
+ambience
+omniscience
+malevolence
+sentience
+opalescence

@@ -114,14 +114,12 @@ fruit roll ups
 peeps
 nerds gummy clusters
 fizzy belts
-jelly rings
 toxic waste
 now and later
 ice breakers
 gum balls
 candy necklace
 easter egg
-milk chocolate eggs
 salt water taffy
 truffles
 box of chocolates
@@ -140,86 +138,34 @@ crispy m&ms
 chocolate coins
 chocolate orange
 quality street
-celebrations
-roses
-heroes
-milka
 milkybar
 twirl
-flake
 crunchie
-wispa
-double decker
 curly wurly
 freddo
 jelly babies
 wine gums
-fruit pastilles
-percy pigs
-polo
-chocolate buttons
-minstrels
-after eights
-penguin
-parma violets
-love hearts
-swizzels
-squashies
-sherbet lemons
-flying saucers
-cola bottles
-pear drops
-bonbons
-millions
-strawberry laces
 gumdrops
 conversation hearts
 peppermint bark
-cinder toffee
 rock candy
 peanut brittle
 butterscotch
 werthers
 nougat
-marzipan
 turkish delight
-coffee crisp
-caramilk
 hello panda
-yan yan
-choco pie
-pepero
-tamarind candy
-mazapan
 bubble tape
 dubble bubble
 bazooka
 big league chew
-sixlets
 runts
-sugar daddy
-sugar babies
-bit o honey
-good and plenty
-circus peanuts
-cry baby
-juicy drop pop
-bubblicious
-wrigleys
-caramello koala
 candy apples
 caramel apples
-gummy sharks
 sour worms
 dove promises
-hershey nuggets
 m&ms minis
 chocolate covered raisins
-chocolate covered almonds
-chocolate covered peanuts
-malt balls
-turtles
-pralines
 
 [lure]
 # The "bet nobody says this" picks that plenty of people say, and the two candies of the moment.

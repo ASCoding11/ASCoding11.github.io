@@ -1,22 +1,130 @@
 prompt: 464 | Name a flower that is also used as a girl's name
-# List "flowers", filter ^(rose|lily|daisy|violet|iris|jasmine|poppy|heather|marigold|dahlia|camellia|azalea|lavender|primrose|petunia|magnolia|hyacinth|zinnia|lilac|aster|clover|pansy|lotus)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "flowers". The filter is a hand-written list of 23 names, so [add] lets in the other flowers that really are
+# given as girls' names (Daphne, Veronica, Viola, Erica, Angelica, Myrtle, Laurel, Tansy, Bryony, Saffron ...), and
+# names each of the 23 again so it counts under every spelling ("lilly", "roses"). Plants that are names but not
+# flowers (Ivy, Holly, Fern, Hazel, Willow, Rosemary) are left out on purpose.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the names in every classroom, then the grandmothers, then the rarer ones.
+rose
+lily
+daisy
+--- 3
+violet
+jasmine
+iris
+poppy
+heather
+dahlia
+lavender
+--- 10
+marigold
+magnolia
+camellia
+azalea
+petunia
+primrose
+hyacinth
+zinnia
+lilac
+aster
+clover
+pansy
+lotus
+daphne
+veronica
+viola
+erica
+angelica
+laurel
+myrtle
+--- 30
+sakura
+black eyed susan
+peony
+calla lily
+amaryllis
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# On the list's said list as flowers, but rare as names (Tulip Siddiq, Bluebell Halliwell, Buttercup of The Princess
+# Bride, Fuchsia Dunlop), so they are deep here. (check warns that these lines "do nothing" for the w1/w2 ones, but
+# they do: without them the list's own said list would hold these at 70.)
+tulip
+bluebell
+buttercup
+gardenia
+freesia
+columbine
+verbena
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Flowers few people think of that are real girls' names: Tansy, Bryony, Saffron (the crocus), Marguerite (the
+# daisy), Linnea (the twinflower), Nigella (love-in-a-mist), Jessamine, and Althea (the rose of Sharon).
+tansy
+bryony
+saffron
+marguerite
+linnea
+nigella
+jessamine
+althea
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# The 23 the filter already names, so each counts under every spelling.
+rose
+lily
+daisy
+violet
+iris
+jasmine
+poppy
+heather
+marigold
+dahlia
+camellia
+azalea
+lavender
+primrose
+petunia
+magnolia
+hyacinth
+zinnia
+lilac
+aster
+clover
+pansy
+lotus
+# The ones the filter misses.
+daphne
+veronica
+viola
+erica
+angelica
+mountain laurel
+myrtle
+cherry blossom
+black eyed susan
+peony
+calla lily
+amaryllis
+tulip
+bluebell
+buttercup
+gardenia
+freesia
+columbine
+verbena
+jonquil
+fuchsia
+tansy
+bryony
+saffron
+marguerite
+linnea
+devil in the bush
+jessamine
+rose of sharon
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

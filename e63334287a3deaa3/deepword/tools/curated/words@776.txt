@@ -4,3 +4,11 @@ prompt: 776 | Name a word that starts with DIS
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+disheveled
+disingenuous
+disembodied
+dispirited
+disinherit
+disconsolate
+dissonant
+disentangle

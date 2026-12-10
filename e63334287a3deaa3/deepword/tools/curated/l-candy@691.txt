@@ -48,9 +48,7 @@ werthers
 swedish fish
 turkish delight
 after eights
-sixlets
 hersheys cookies and creme
-hershey nuggets
 milkybar
 cadbury mini eggs
 terrys chocolate orange
@@ -61,19 +59,8 @@ whitmans
 welchs fruit snacks
 tonys chocolonely
 ritter sport
-percy pigs
 freddo
-5 star
-millions
 kitkat chunky
-reeses sticks
-haribo goldbears
-mr big
-tim tam
-jordan almonds
-boston baked beans
-black jacks
-dolly mixture
 
 [lure]
 

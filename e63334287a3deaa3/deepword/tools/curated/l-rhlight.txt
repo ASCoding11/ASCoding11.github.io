@@ -2,29 +2,178 @@ list: rhlight
 # Curated answers for the list "rhlight" (bank file l-rhlight.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   194 | Name a word that rhymes with LIGHT
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhlight prints them).
 # Then: node tools/curate.js check rhlight
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the short -ight and -ite words, then their homophones, then the
+# everyday compounds of light, night, sight and right.
+night
+bright
+right
+--- 3
+fight
+sight
+kite
+bite
+white
+might
+tight
+--- 10
+flight
+height
+write
+tonight
+site
+quite
+knight
+fright
+polite
+delight
+midnight
+spite
+slight
+sprite
+byte
+excite
+invite
+mite
+cite
+unite
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+alright
+sunlight
+moonlight
+flashlight
+daylight
+twilight
+highlight
+spotlight
+website
+ignite
+despite
+recite
+rite
+trite
+plight
+blight
+smite
+termite
+outright
+upright
+overnight
+campsite
+headlight
+nightlight
+starlight
+eyesight
+insight
+copyright
+goodnight
+lite
+nite
+rewrite
+frostbite
+streetlight
+skylight
+candlelight
+stoplight
+playwright
+megabyte
+gigabyte
+airtight
+uptight
+incite
+reunite
+impolite
+hindsight
+foresight
+oversight
+downright
+fortnight
+weeknight
+parasite
+graphite
+finite
+snow white
+traffic light
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+dynamite
+satellite
+appetite
+kryptonite
+stalactite
+stalagmite
+meteorite
+fahrenheit
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on.
+indict
+gesundheit
+trilobite
+troglodyte
+luddite
+pyrite
+sleight
+ammonite
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+alright|all right
+sulfite|sulphite
+hematite|haematite
+# ---- one-syllable rhymes the list missed
+krait
+twite
+# ---- light, night, sight, site, fight, bite, byte
+goodnight|good night
+traffic light|traffic lights
+green light|greenlight
+black light|blacklight
+brake light|brakelight
+tea light|tealight
+pilot light
+footlight|footlights
+snow white|snowwhite
+offsite|off site
+gravesite|grave site
+worksite|work site
+snowball fight
+swordfight|sword fight
+soundbite|sound bite
+exabyte
+cartwright
+# ---- rocks, minerals and fossils
+trilobite
+quartzite
+zeolite
+rhyolite
+chlorite
+kimberlite
+aragonite
+vermiculite
+alexandrite
+tanzanite
+tektite
+chondrite
+dendrite
+thermite
+gelignite
+theodolite
+# ---- people
+anchorite
+cosmopolite
+mennonite
+canaanite
+carmelite
+levite
+bipartite
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

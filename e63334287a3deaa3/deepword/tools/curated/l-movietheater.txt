@@ -1,0 +1,427 @@
+list: movietheater
+# Curated answers for the list "movietheater" (bank file l-movietheater.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   548 | Name something you'd find at a movie theater
+# An open-ended list: the auditorium, the lobby, the snack counter (down to the classic boxes of candy), the people,
+# what is on the screen, what you carry in, and the kit that runs the show.
+# Then: node tools/curate.js check movietheater
+
+[said]
+# What people actually say, most said first: the snack, the screen and the seats.
+popcorn
+screen
+seats
+--- 3
+tickets
+soda
+candy
+movie
+projector
+snacks
+3d glasses
+--- 10
+nachos
+hot dog
+slushie
+trailers
+posters
+cup holder
+audience
+bathroom
+speakers
+exit sign
+lights
+usher
+arcade
+box office
+butter
+pretzel
+ice cream
+water
+chocolate
+aisle
+--- 30
+# Past here an answer scores 70: things everyone has seen there, but few say first.
+lobby
+curtains
+imax
+darkness
+pizza
+line
+carpet
+stairs
+straw
+napkins
+trash can
+cashier
+ticket machine
+credits
+ads
+armrest
+employees
+m&ms
+skittles
+sour patch kids
+gummy bears
+popcorn machine
+soda machine
+doors
+floor
+walls
+phone
+friends
+family
+kids
+cup
+popcorn bucket
+tray
+menu
+cotton candy
+coffee
+chicken tenders
+fries
+sound
+air conditioning
+rows
+seat numbers
+money
+manager
+security guard
+premiere
+couples
+signs
+spilled popcorn
+parking lot
+candy counter
+cheese
+ice
+mop
+
+[lure]
+# The "clever" picks lots of people reach for.
+sticky floor
+ticket stub
+red carpet
+booster seat
+cardboard cutout
+claw machine
+photo booth
+balcony
+
+[gem]
+# Real, findable, and a small joy to think of: the lit sign out front, the person upstairs, what the film used to
+# come on, the rope by the door, the usher's torch, the shaker of flavoured salt, the little room behind the back
+# wall and a box of chocolate caramels.
+marquee
+projectionist
+film reel
+velvet rope
+flashlight
+popcorn seasoning
+projection booth
+milk duds
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+popcorn|pop corn|popcorn bag|bag of popcorn|buttered popcorn|butter popcorn|kettle corn|caramel popcorn|caramel corn|large popcorn
+screen|the big screen|silver screen|cinema screen|projection screen|giant screen|huge screen
+seats|seating|comfy seats|reclining seats|recliners|leather seats|cinema seats|movie seats|theater seats|luxury seats|rocking seats|folding seats
+tickets|movie tickets|cinema ticket|admission ticket|e ticket|digital ticket|paper ticket
+soda|coke|cola|pepsi|sprite|fountain drink|soda pop|large soda|soft drinks|coca cola|fanta|dr pepper|root beer|diet coke|large drink|fountain soda
+candy|candies|boxed candy|movie candy|candy box|box of candy|lollies|confectionery
+projector|movie projector|film projector|digital projector|laser projector|projectors
+3d glasses|3 d glasses|three d glasses|3d specs|glasses|imax glasses|3d
+snacks|food|concession|the concession stand|snack counter|snack stand|refreshments|refreshment stand|concession counter|treats|snack
+posters|film posters|movie poster|coming soon posters|film poster
+trailers|coming attractions|movie trailers|movie previews|sneak peek
+nachos|nacho|nachos and cheese|nachos with cheese|nacho chips|tortilla chips
+hot dog|hotdog|hotdogs|frankfurter
+slushie|slush|slurpee|frozen drink|frozen coke|slush puppie|slushee|frozen icee|blue raspberry icee|frozen lemonade
+cup holder|cupholder|cupholders|drink holder|drinks holder
+exit sign|exit signs|exits|fire exit|emergency exits|fire exits|exit door|exit doors|emergency exit sign
+box office|ticket office|ticket desk|ticket window|ticket booths|ticket stand|ticket counter window
+usher|ticket taker|ticket checker|ticket collector|attendant|ticket ripper
+arcade|arcade machines|arcade game|game room|video games|games|arcade machine|game machines
+speakers|speaker|surround sound speakers|loudspeakers|sound speakers|dolby|dolby atmos|subwoofer|loud speakers
+curtains|red curtains|stage curtains|velvet curtains|drapes|screen curtains
+aisle|aisles seat|walkway|the aisle|gangway
+audience|other people|moviegoers|movie goers|viewers|customers|strangers|crowds|spectators|cinema goers
+lobby|entrance hall|lobby area|front lobby|entrance|atrium
+ice cream|icecream|dippin dots|dipping dots|ice cream cone|choc top|ben and jerrys|soft serve|ice cream tub
+pretzel|soft pretzel|pretzel bites|soft pretzels|giant pretzel
+imax|imax theater|imax cinema|imax theatre
+movie|movie playing|feature film|the movie|feature|a film|blockbuster|picture|motion picture|the film|flick
+chocolate|chocolate bar|candy bar|chocolates|kit kat|hershey bar|chocolate bars|candy bars|snickers|twix
+lights|lighting|dim lights|house lights|floor lights|step lights|ceiling lights|dimmed lights|lamps|light
+butter|butter topping|melted butter|butter dispenser|butter pump|buttery topping
+pizza|pizza slice|slice of pizza|personal pizza
+bathroom|restrooms|toilet|bathrooms|washroom|loo|loos|the toilets|wc|mens room|ladies room
+line|lines|long line|queues|ticket line|long lines|waiting line|concession line
+ticket stub|ticket stubs|torn ticket|stubs
+carpet|carpeting|patterned carpet|carpets|rug
+stairs|staircase|stairway|steps up|step
+red carpet|the red carpet
+booster seat|booster|kids booster seat|booster seats|child booster seat|booster cushion
+straw|drinking straw|paper straw|plastic straw
+napkins|napkin|paper napkins|napkin dispenser|serviettes|serviette|tissues
+trash can|trash|garbage can|rubbish bin|bins|trash bin|waste bin|garbage|trash cans|garbage bin|rubbish
+cashier|cashiers|ticket seller|box office worker|clerk|ticket clerk
+ticket machine|ticket kiosk|self service kiosk|ticket kiosks|self serve kiosk|ticket machines|self checkout|kiosks
+credits|closing credits|credit roll|end credit scene|post credits scene|post credit scene|opening credits|after credits scene
+ads|advertisements|adverts before the film|commercial|advertising|advert|ad
+darkness|the dark|dark room|pitch black|dark theater
+sticky floor|sticky floors|sticky carpet|sticky seats
+armrest|arm rest|arm rests
+balcony|balcony seats|upper level|mezzanine|upper circle
+premiere|movie premiere|film premiere|opening night|midnight premiere
+water|water bottle|bottle of water|bottled waters
+gummy bears|gummy bear|gummi bears|haribo|gummy worms|gummy candy
+cotton candy|fairy floss
+coffee|coffee machine|hot coffee|cappuccino|latte
+claw machine|crane game|claw game|grabber machine|crane machine|claw crane
+photo booth|photobooth|photo machine
+cardboard cutout|cardboard cutouts|cutout|movie standee|standees|character cutout|cardboard standee|cut out
+menu|menu board|snack menu|food menu|price board|prices|price list|menu screen
+screen number|theater number|auditorium number|screen 1
+# ---- the auditorium
+Rows|row|row of seats|rows of seats|row letters|back row|front row|seat row
+Seat numbers|seat number|numbered seats|reserved seating|assigned seats|reserved seats|assigned seating
+Doors|door|double doors|theater doors|auditorium doors|swinging doors
+Floor|floors|sloped floor|sloping floor|the floor
+Walls|wall|padded walls|acoustic panels|soundproof walls|sound panels|soundproofing|wall panels
+Ceiling|high ceiling|ceilings
+Air conditioning|ac|a c|air conditioner|cold air|aircon|air con|air vents|vents
+Sound|surround sounds|loud noise|loud sound|loud sounds|noise|audio|volume|loud music|bass
+Auditorium|theater room|screening room|the theater|cinema hall|screen room|theatre room|hall|cinema room|movie room
+Projection booth|projection room|projector room|projection box|projectionist booth|booth
+Wheelchair space|wheelchair spaces|wheelchair seating|accessible seating|wheelchair spot|wheelchair area|wheelchair ramp|ramp
+Handrail|handrails|railing|railings|rail|banister|stair rail
+Footrest|footrests|foot rest|leg rest
+Tray table|seat tray|swivel table|seat table|tray tables
+Headrest|headrests|head rest
+Stage|platform|the stage
+Screen masking|masking|black bars|screen border
+Emergency lighting|emergency lights|safety lights
+Fire alarm|fire alarms|smoke detector|smoke alarm|alarm
+Fire extinguisher|fire extinguishers|extinguisher
+Sprinklers|sprinkler|fire sprinklers|sprinkler system
+Security camera|security cameras|cctv|camera|cameras|night vision camera
+Clock|wall clock
+Love seat|loveseat|couple seat|double seat|couples seat|sofa seat|sofa|couch
+Bean bags|bean bag|beanbag seats
+Heated seats|heated recliners|seat warmer
+Motion seats|4dx|d box|4d seats|moving seats|4dx seats|d box seats|shaking seats|4d
+Call button|service button|waiter button
+Blanket|blankets|throw blanket
+Pillow|cushion|pillows|cushions|seat cushion
+# ---- the lobby and the building
+Marquee|marquee sign|theater marquee|cinema sign|letter board|marquee letters|neon sign|neon lights
+Velvet rope|velvet ropes|rope barrier|stanchion|stanchions|rope|ropes|queue barrier|barrier|rope line|queue ropes
+Showtimes|showtimes board|show times|movie times|movie listings|listings board|schedule|times board|film times|now showing board|session times
+Signs|sign|no talking sign|quiet sign|coming soon sign|now showing sign|no phones sign|signage
+Parking lot|car park|parking|parking garage|parking spaces|cars
+Escalator|escalators|moving stairs
+Elevator|lift|elevators
+Water fountain|drinking fountain|water fountains|bubbler
+Bench|benches|lobby bench|waiting bench
+ATM|cash machine|cashpoint|atm machine
+Vending machine|vending machines|snack machine|drink machine
+Gift cards|gift card|gift vouchers|vouchers|voucher|movie gift card
+Loyalty card|membership card|rewards card|member card|membership|movie pass|cinema pass|unlimited card|rewards program
+Party room|birthday room|birthday party|party|kids party|birthday parties
+Lost and found|lost property|lost and found box
+Coat check|cloakroom|coat rack|coat hooks
+Digital screens|tv screens|tvs|lobby screens|monitors|display screens|televisions|tv
+Ticket scanner|scanner|barcode scanner|qr code scanner|ticket reader
+QR code|barcode|qr codes|bar code
+Turnstile|turnstiles|ticket barrier|ticket gate
+Entrance doors|front doors|glass doors|front door|revolving door|automatic doors
+Windows|window|glass windows
+Mirror|mirrors|bathroom mirror
+Sink|sinks|hand dryer|hand dryers|soap dispenser
+Changing table|baby changing table|baby changing room
+Kids play area|play area|playground|soft play|play zone
+Air hockey|air hockey table
+Pinball|pinball machine|pinball machines
+Racing game|driving game|racing arcade|car racing game|racing games
+Dance machine|dance dance revolution|dance game|ddr
+Coin pusher|penny pusher|coin machine|2p machine
+Gumball machine|gumball machines|candy machine|bubble gum machine|toy capsule machine|capsule machine|gacha machine
+Skee-Ball|skee ball|skeeball machine
+Basketball game|basketball machine|hoops game|basketball arcade
+Token machine|change machine|coin changer|tokens|coins
+Prize counter|prizes|prize|toy prizes|stuffed animals|plush toys|teddy bears
+Movie merchandise|merchandise|merch|souvenirs|collectibles|collectible cups|toys|souvenir cup|collectable cup|t shirts
+Gift shop|merch stand|merchandise stand|shop
+Cafe|coffee shop|coffee bar|coffee counter|lounge|vip lounge
+Restaurant|dine in|dine in theater|kitchen|dining area
+Tables|table|tables and chairs|chairs and tables|high tables
+Plants|potted plants|fake plants|plant
+Chandelier|chandeliers|fancy lights
+Statue|statues|movie props|props display|display case|film props|costume display
+Stars on the floor|walk of fame|star tiles
+Wet floor sign|caution sign|yellow sign
+Mop|mop bucket|broom|brooms|dustpan|broom and dustpan|sweeper|vacuum|vacuum cleaner|cleaning supplies|cleaning cart
+Office|managers office|staff room|break room|staff only door|employees only door
+Storage room|stock room|storeroom|supply closet
+Cash register|register|till|tills|cash registers|card reader|card machine|pin pad|checkout
+Wifi|free wifi|wi fi
+Drive-in speaker|drive in|drive in screen|drive in theater
+# ---- the snack counter
+Popcorn machine|popcorn maker|popcorn popper|popper|popcorn kettle|popcorn warmer
+Popcorn bucket|bucket of popcorn|popcorn tub|tub of popcorn|popcorn bag large|collectible popcorn bucket|refillable bucket|bucket|popcorn box|popcorn container
+Popcorn seasoning|popcorn salt|seasoning|flavoured salt|flavored salt|white cheddar seasoning|popcorn flavoring|seasoning shakers|salt
+Popcorn kernels|kernels|unpopped kernels|kernel
+Soda machine|soda fountain|drink dispenser|fountain machine|drinks machine|coke machine|freestyle machine|soda dispenser|drink fountain
+Slushie machine|icee machine|slush machine|slurpee machine|frozen drink machine
+Cup|cups|paper cup|plastic cup|large cup|drink cup|paper cups|plastic cups
+Lid|lids|cup lid|cup lids
+Ice|ice cubes|ice machine|crushed ice
+Tray|trays|food tray|snack tray|cardboard tray|drink tray|drink carrier|cup carrier
+Combo|combo deal|combo meal|meal deal|popcorn combo|kids combo|kids pack|kids meal|kids tray|snack pack|kids snack pack
+Refill|free refill|refills|free refills|popcorn refill
+Cheese|nacho cheese|cheese sauce|cheese dip|melted cheese|cheese cup|queso
+Jalapenos|jalapeno|jalapeños|jalapeno peppers
+Salsa|salsa dip|guacamole|sour cream
+Ketchup|mustard|condiments|ketchup packets|sauce|sauces|condiment station|relish|mayo
+Chicken tenders|chicken strips|chicken nuggets|nuggets|chicken fingers|popcorn chicken|chicken bites
+Fries|french fries|chips|curly fries|hot chips|loaded fries|waffle fries
+Burger|hamburger|cheeseburger|burgers|sliders
+Mozzarella sticks|mozzarella stick|cheese sticks|mozz sticks
+Onion rings|onion ring
+Corn dog|corn dogs|corndog
+Quesadilla|quesadillas
+Wings|chicken wings|buffalo wings
+Sandwich|sandwiches|wrap|wraps|panini
+Churros|churro
+Cookies|cookie|chocolate chip cookie|cookie dough bites|cookie dough
+Brownie|brownies|chocolate brownie
+Donuts|donut|doughnuts|doughnut|mini donuts
+Cake|cupcake|cupcakes|muffin|muffins
+Funnel cake|funnel cake fries
+Crisps|potato chips|bag of chips|doritos|pringles|lays
+Fruit snacks|fruit gummies|welchs fruit snacks
+Trail mix|nuts|peanuts|mixed nuts
+Beef jerky|jerky
+Pickle|pickles|dill pickle|pickle in a bag
+Milkshake|milkshakes|shake|thickshake
+Lemonade|pink lemonade
+Juice|juice box|apple juice|orange juice|capri sun|fruit juice
+Iced tea|tea|hot tea|ice tea|sweet tea
+Hot chocolate|hot cocoa|cocoa
+Energy drink|energy drinks|red bull|monster
+Smoothie|smoothies
+Milk|chocolate milk
+Sparkling water|fizzy water|seltzer
+# ---- the candy shelf
+M&M's|m and ms|m&ms|mms|peanut m&ms|m and m|m&m
+Skittles|skittle
+Sour Patch Kids|sour patch|sour patch kid
+Milk Duds|milk dud|milkduds
+Raisinets|raisinettes|chocolate raisins|chocolate covered raisins
+Junior Mints|junior mint
+Twizzlers|twizzler|red vines|licorice|liquorice|red licorice|strawberry laces
+Reese's Pieces|reeses pieces|reeses|reeses cups|reeses peanut butter cups
+Sno-Caps|sno caps|snocaps|nonpareils
+Mike and Ike|mike and ikes|mike & ike
+Swedish Fish|swedish fish candy
+Whoppers|malted milk balls|maltesers|malt balls
+Goobers|chocolate peanuts|chocolate covered peanuts
+Dots|dots candy|gumdrops|gum drops
+Buncha Crunch|bunch a crunch|crunch bar|nestle crunch
+Starburst|starbursts
+Nerds|nerds candy|nerds rope|nerds gummy clusters
+Sour gummies|sour worms|sour gummy worms|sour candy|sour belts|sour straps|trolli
+Jelly beans|jelly bean|jellybeans|jelly belly
+Lollipop|lollipops|sucker|ring pop|chupa chups|lolly
+Gum|chewing gum|bubble gum|bubblegum|gum under the seat|gum under the seats|chewed gum
+Mints|mint|breath mints|tic tacs|mentos|altoids
+Airheads|air heads|laffy taffy|taffy
+Hot Tamales|hot tamale|cinnamon candy
+Good & Plenty|good and plenty|good n plenty
+Butterfinger|butterfinger bites|baby ruth|3 musketeers|milky way
+Pick and mix station|pick n mix|pic n mix|bulk candy|candy bins|candy scoops|pick and mix bags|candy wall
+Candy counter|candy display|candy case|glass case|display counter|counter|snack display
+Popping candy|pop rocks
+Chocolate covered pretzels|chocolate pretzels|flipz
+Toblerone|toblerone bar
+# ---- people
+Employees|staff|workers|employee|worker|theater staff|cinema staff|crew|staff members|theater employees|concession worker|concession workers|snack bar worker
+Manager|theater manager|cinema manager|managers|supervisor
+Projectionist|projection operator|projector operator|film projectionist
+Security guard|security|guards|security guards|bouncer
+Janitor|cleaner|cleaners|custodian|cleaning crew|cleaning staff
+Friends|friend|your friends|group of friends|best friend
+Family|families|parents|mom and dad|family members|siblings
+Kids|children|kid|child|little kids|toddlers|babies|baby|crying baby|screaming kids|noisy kids
+Couples|couple|date|people on a date|date night|boyfriend|girlfriend|first date
+Teenagers|teens|teenager|loud teenagers
+Film critic|critic|critics|movie critic|reviewer
+Movie fans|fans|film fans|fan|superfans|cosplayers|people in costume|people in costumes
+Actors|actor|movie stars|celebrities|celebrity|the cast|stars|movie star
+Talkers|people talking|someone talking|whispering|whispers|loud people|loud talkers|chatter|noisy people
+Someone on their phone|people on their phones|phone light|bright phone|texting|someone texting
+Tall person in front|tall person|someone tall in front of you|big head in front
+Seat kicker|someone kicking your seat|kid kicking your seat|seat kicking
+Snoring|someone snoring|snorer|sleeping person|someone sleeping|someone asleep
+Laughter|laughing|people laughing|laughs|giggles|giggling
+Screams|screaming|people screaming|gasps|jump scares|jump scare
+Applause|clapping|cheering|people clapping|cheers
+Tears|crying|people crying
+Latecomers|late people|people arriving late|someone arriving late
+School trip|field trip|school group|class trip
+# ---- on the screen
+Movie logo|studio logo|logos|production logo|studio logos
+Subtitles|captions|closed captions|subtitle|open captions
+Rating|age rating|movie rating|rating card|ratings|pg 13|pg rating|certificate|age restriction
+Silence your phone message|turn off your phone message|no phones reminder|phone warning|turn off your phone|silence your phones|please silence your phone
+Opening scene|opening titles|title sequence|title card|titles
+Intermission|interval|break
+Double feature|double bill|movie marathon|marathon
+Matinee|matinee showing|matinee show|afternoon showing|morning show|early show
+Midnight showing|midnight screening|late show|late showing|midnight release|midnight movie
+Sneak preview|advance screening|early screening|preview screening|test screening
+Sing-along|sing along|sing along screening|singalong
+Cartoon short|short before the movie|short cartoon|pixar short
+Countdown|film countdown|countdown leader
+Special effects|cgi|visual effects|explosions
+Soundtrack|movie music|background music|score|theme music|music
+Story|plot|plot twist|ending|cliffhanger|happy ending
+Characters|heroes|villains|hero|villain|main character
+Pre-show|preshow|pre show trivia|trivia|movie trivia|quiz
+Concert film|live broadcast|live event|opera broadcast|event cinema
+# ---- what you carry in
+Phone|phones|cell phone|mobile phone|cellphone|mobile|cell phones|iphone|smartphone
+Money|cash|wallet|wallets|dollars|coins and notes
+Credit card|debit card|bank card|card|cards
+Purse|handbag|bag|bags|backpack|purses|tote bag
+Jacket|coat|hoodie|sweater|jumper|sweatshirt|coats|jackets
+Keys|car keys|key
+Hand sanitizer|sanitizer|hand sanitiser|wipes|wet wipes
+Earplugs|ear plugs|ear defenders|headphones|hearing device|assistive listening device|closed caption device|caption device|caption glasses|audio description headset|hearing loop
+Sneaked-in snacks|sneaked in snacks|snuck in snacks|snacks from home|outside food|smuggled snacks|hidden snacks|sneaked in candy|snuck in candy
+Receipt|receipts
+Glasses case|reading glasses|spectacles|contact lenses
+Shoes|feet on seats|feet
+Hat|hats|cap
+Stroller|pram|pushchair|buggy
+# ---- the kit that runs the show
+Film reel|film reels|reel|reels|movie reel|reel of film|film canister|film can
+Film|film strip|35mm film|celluloid|film stock|35mm|70mm|70mm film|filmstrip
+Lens|projector lens|lenses
+Projector beam|beam of light|projector light|light beam|projection light
+Platter|film platter|platter system
+Hard drive|digital cinema package|dcp|server
+Amplifier|amp|amplifiers|sound rack|sound processor
+Light switch|dimmer|dimmer switch|light switches
+Flashlight|torch|flashlights|ushers flashlight|usher torch|torches
+Walkie talkie|radio|walkie talkies|headset|two way radio
+Uniform|uniforms|name tag|name badge|staff uniform|vest|bow tie
+Ticket printer|printer|ticket roll|receipt printer
+Spilled popcorn|popcorn on the floor|crumbs|spilt popcorn|dropped popcorn|mess|spilled soda|spilled drink|spills|litter|spilled drinks
+Dust|cobwebs|dust in the projector beam
+Smell of popcorn|popcorn smell|smell|butter smell|smell of butter
+Echo|echoes
+Excitement|fun|entertainment|suspense|anticipation

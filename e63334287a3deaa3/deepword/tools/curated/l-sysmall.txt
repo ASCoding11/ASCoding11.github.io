@@ -1,0 +1,230 @@
+list: sysmall
+# Curated answers for the list "sysmall" (bank file l-sysmall.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   216 | Name a word that means SMALL
+# Then: node tools/curate.js check sysmall
+
+[said]
+# What a class writes first: little and tiny by a mile, then the mini family, then the baby-talk ones.
+little
+tiny
+mini
+--- 3
+miniature
+short
+petite
+microscopic
+teeny
+itty bitty
+minute
+--- 10
+wee
+compact
+micro
+slight
+puny
+baby
+teensy
+itsy bitsy
+minor
+teeny weeny
+undersized
+young
+dinky
+insignificant
+slim
+limited
+fun size
+modest
+pocket sized
+trivial
+--- 30
+# Past here an answer scores 70: familiar, but few write them first.
+toy
+dwarf
+cramped
+dainty
+meager
+skimpy
+measly
+stunted
+scant
+small scale
+minimal
+unimportant
+petty
+travel size
+tight
+humble
+lowercase
+weeny
+narrow
+half pint
+paltry
+slender
+
+[lure]
+# The grown-up words that feel clever and turn up on half the sheets.
+diminutive
+minuscule
+infinitesimal
+pint sized
+bite sized
+negligible
+miniaturized
+
+[gem]
+# Real, a small joy to think of, and findable.
+lilliputian
+elfin
+bijou
+titchy
+bantam
+peewee
+poky
+knee high to a grasshopper
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+little|lil
+teeny|teeny tiny|teeny little
+teensy|teensy weensy|eensy|eensy weensy|weensy
+itsy bitsy|itsy|bitsy
+itty bitty|bitty|little bitty|itty bitty little
+teeny weeny|teenie weenie|teeny weenie
+minuscule|miniscule
+pocket sized|pocket size|pocket|pocketsize
+bite sized|bite size|bitesize|bitesized
+pint sized|pint size|pintsize
+lilliputian|liliputian
+undersized|undersize
+scant|scanty
+meager|meagre
+dwarf|dwarfish
+small scale|scaled down|downsized|shrunk down
+mini|mini sized|mini size
+microscopic|microscopical
+modest|modest sized
+# ---- plain size
+Micro|micro sized|microscale
+Nano sized|nano|nanoscale|nanoscopic
+Atomic
+Miniaturized|miniaturised
+Minimal
+Slim
+Slender
+Narrow
+Tight
+Confined
+Subcompact
+Palm sized|palm size
+Vest pocket
+Travel size|travel sized
+Fun size|fun sized
+Child sized|child size|kid sized|kid size|toddler sized
+Doll sized|doll size|dollhouse sized
+Postage stamp|postage stamp sized
+Lowercase|lower case
+Young
+Humble
+# ---- a small amount or a small matter
+Nominal
+Fractional
+Marginal
+Imperceptible
+Inconsiderable
+Inconsequential
+Unimportant
+Petty
+Lesser
+Trifling
+Piddling|piddly
+Piffling
+Derisory
+Exiguous
+Nickel and dime
+Two bit
+Penny ante
+# ---- informal, British, Scottish and American
+Weeny
+Tiddly
+Titchy|tichy
+Diddy
+Ickle
+Half pint
+Peewee|pee wee
+Runty
+Shrimpy
+Poky|pokey
+Bijou
+Bantam
+Peerie|peedie
+Knee high to a grasshopper|knee high
+Vertically challenged
+
+# ---- a second pass: more spellings
+toy|toylike
+elfin|elflike
+slight|slightly built|slight of build
+# ---- short and slight
+Stubby
+Stumpy
+Squat
+Scrawny
+Scrubby
+Delicate
+Shrunken
+Slimline
+Junior
+Juvenile
+# ---- tiny things and tiny rooms
+Fine
+Subatomic
+Microminiature
+Thumbnail|thumbnail sized|thumb sized
+Pea sized|pea size
+Half size|half sized
+Snack size|snack sized
+Trial size|trial sized|sample size|sample sized
+Shoebox|shoebox sized|closet sized|cupboard sized
+Boxy
+Restricted
+Constricted
+# ---- a small number, amount or chance
+Low
+Light
+Sparse
+Token
+Remote
+Inadequate
+Insufficient
+Miserly
+Stingy
+Mingy
+Scrimpy
+Shoestring
+# ---- small as in small-time
+Lightweight
+Minor league
+Bush league
+One horse
+Podunk
+Tinpot
+Rinky dink|rinky dinky
+Mickey Mouse
+Twopenny halfpenny|tuppenny hapenny|twopenny|tuppenny
+Picayune
+De minimis
+Footling
+Niggling
+Fiddling
+Unpretentious
+# ---- a small voice, and feeling small
+Quiet
+Soft
+Faint
+Mean
+Humiliated
+Ashamed

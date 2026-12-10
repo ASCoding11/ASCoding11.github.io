@@ -1,22 +1,138 @@
 prompt: 700 | Name a flower that is also used as a first name
-# List "flowers", filter ^(rose|lily|daisy|violet|iris|jasmine|poppy|holly|heather|ivy|fern|flora|dahlia|marigold|primrose|rosemary|lavender|magnolia|camellia|azalea|petunia|hyacinth|blossom|clover|willow|laurel|myrtle|olive|hazel|juniper|sage|saffron|zinnia|lotus|lilac|aster|tansy|bryony|pansy|posy|fleur|flower|daffodil|tulip|buttercup|bluebell|snowdrop|sorrel|angelica|veronica|erica|viola|amaryllis|calla|leilani|sakura|orchid|peony|begonia|cosmos|linnea|narcissus|yarrow|briar|bryony|rue|senna|yasmin|susan|black eyed susan|sweet william|william|basil|jack|johnny|rosa|marguerite|margaret|daphne|kalmia|lantana|leona|reed)$. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "flowers". The filter is a long hand-written list of names. A flower passes it only under the one spelling
+# the filter names (cherry blossom as "sakura", calla lily as "calla", salvia as "sage", mountain laurel as
+# "laurel", speedwell as "veronica", twinflower as "linnea"), which is right for those. The plain ones are named
+# again under [add] so they count under every spelling ("lilly", "roses"). The filter's plant names that are not
+# flowers (holly, ivy, fern, willow, hazel, olive, juniper, basil, rosemary) match nothing on this list.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the names in every classroom, then the grandmothers, then the rarer ones.
+rose
+lily
+daisy
+--- 3
+violet
+jasmine
+iris
+poppy
+heather
+dahlia
+lavender
+--- 10
+marigold
+magnolia
+camellia
+azalea
+petunia
+primrose
+hyacinth
+zinnia
+lilac
+aster
+clover
+pansy
+lotus
+daphne
+veronica
+viola
+erica
+angelica
+sage
+laurel
+--- 30
+myrtle
+sakura
+sweet william
+black eyed susan
+tulip
+orchid
+daffodil
+peony
+buttercup
+bluebell
+amaryllis
+calla
+begonia
+cosmos
+snowdrop
+yarrow
+briar
+narcissus
+lantana
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Real flowers with a first name in them that few people think of: Tansy, Bryony, Saffron (the crocus), Linnea (the
+# twinflower), Marguerite (the daisy), Valerian, and two with a boy's name inside: herb Robert and Jack-in-the-pulpit.
+tansy
+bryony
+saffron
+linnea
+marguerite
+valerian
+herb robert
+jack in the pulpit
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+# The plain names the filter already has, so each counts under every spelling.
+rose
+lily
+daisy
+violet
+iris
+jasmine
+poppy
+heather
+dahlia
+marigold
+primrose
+lavender
+magnolia
+camellia
+azalea
+petunia
+hyacinth
+clover
+zinnia
+lotus
+lilac
+aster
+pansy
+daffodil
+tulip
+buttercup
+bluebell
+snowdrop
+amaryllis
+orchid
+peony
+begonia
+cosmos
+narcissus
+yarrow
+black eyed susan
+sweet william
+lantana
+viola
+bryony
+saffron
+marguerite
+erica
+angelica
+myrtle
+# First names the filter misses: Valerian, Robert (herb Robert), Robin (ragged robin), Jack (Jack-in-the-pulpit),
+# Johnny (Johnny-jump-up), Sharon and Althea (rose of Sharon), Nigella (love-in-a-mist), Jessamine, Jonquil.
+valerian
+herb robert
+ragged robin
+jack in the pulpit
+johnny jump up
+rose of sharon
+devil in the bush
+jessamine
+jonquil
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

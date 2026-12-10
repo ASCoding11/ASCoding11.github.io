@@ -1,0 +1,199 @@
+list: twoof
+# Curated answers for the list "twoof" (bank file l-twoof.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   450 | Name a part of the body you have exactly two of
+# What counts: anything a body has one left and one right of (or one upper and one lower, like lips and jaws):
+# the paired outside parts, single fingers and toes by name, paired organs and glands, paired bones, paired
+# muscles and joints, and the two-of-a-kind parts of the eye, ear, heart and brain. Not things there are many of
+# (ribs, knuckles, fingers) and not things there is one of (nose, liver).
+# The hand-written list has "canine teeth" and "eyelids", and a mouth has four canines and a face four eyelids:
+# see l-twoof@450.txt, which takes the canines out.
+# Then: node tools/curate.js check twoof
+
+[said]
+# Most said first: what you would count on yourself in a mirror, top to bottom, then the school-biology pairs.
+eyes
+hands
+ears
+--- 3
+legs
+arms
+feet
+lungs
+kidneys
+knees
+elbows
+--- 10
+shoulders
+thumbs
+ankles
+wrists
+hips
+lips
+cheeks
+heels
+thighs
+shins
+calves
+eyelids
+palms
+pinkies
+biceps
+forearms
+jaws
+front teeth
+soles
+buttocks
+--- 30
+# Past here an answer scores 70: easy once you think of them, but few say them first.
+collarbones
+shoulder blades
+temples
+hamstrings
+index fingers
+eardrums
+femurs
+triceps
+quads
+glutes
+ovaries
+cheekbones
+middle fingers
+ring fingers
+little toes
+irises
+breasts
+pecs
+hip bones
+upper arms
+retinas
+corneas
+tibias
+eye sockets
+
+[lure]
+# The pairs people feel clever for spotting, which is why so many spot them.
+nostrils
+tonsils
+eyebrows
+armpits
+kneecaps
+earlobes
+big toes
+pupils
+
+[gem]
+# Two vocal cords make every word, two halves make one brain, two tubes run from the ears to the throat and pop
+# on a plane, and each elbow has a funny bone.
+vocal cords
+brain hemispheres
+adrenal glands
+funny bones
+eustachian tubes
+thumbnails
+optic nerves
+achilles tendons
+
+[deep]
+
+[add]
+# ---- more spellings for pairs the list already has
+eyes|eyeballs|eyeball|two eyes
+hands|two hands
+feet|two feet
+lungs|two lungs
+kidneys|kidnies
+hips|hip joints|hip joint
+nostrils|nose holes|nares|nasal passages|nostril holes
+lips|upper and lower lip|top and bottom lip
+calves|calf muscles|calfs|calf muscle
+big toes|great toes|great toe|hallux
+pinkies|pinky fingers|pinkie|pinkie fingers|pinky finger|baby fingers
+armpits|underarms|underarm|arm pits
+biceps|biceps muscles|bicep muscles
+collarbones|clavicles|collar bones
+shoulder blades|scapulas|scapulae|shoulderblades
+kneecaps|knee caps|patellas|patellae
+earlobes|ear lobes|ear lobe|lobes
+index fingers|pointer fingers|forefingers|forefinger|pointers|first fingers
+eardrums|ear drums|ear drum|tympanic membranes
+femurs|thigh bones|femora|thighbones
+jaws|jawbones|jaw bones|upper and lower jaw
+front teeth|two front teeth|buck teeth
+soles|soles of the feet|sole of the foot
+quads|quadriceps|quad|quadricep
+glutes|gluteus maximus|glute|gluteal muscles
+adrenal glands|adrenals|suprarenal glands
+eye sockets|orbits|eye orbits
+achilles tendons|achilles|achilles heels|heel cords
+hamstrings|hamstring muscles
+temples|sides of the forehead
+# ---- outside
+Buttocks|buttock|bottom cheeks|bum cheeks
+Breasts|breast
+Upper arms|upper arm
+Funny bones|funny bone
+Middle fingers|middle finger
+Ring fingers|ring finger
+Thumbnails|thumbnail|thumb nails|thumb nail
+Little toes|little toe|pinky toes|pinky toe|baby toes|baby toe|pinkie toes|small toes
+Arches|arch|arches of the feet|foot arches|insteps|instep
+Balls of the feet|ball of the foot|balls of your feet
+Backs of the knees|back of the knee|knee pits|kneepits
+Flanks|flank|sides|side
+# ---- eyes and ears
+Irises|iris
+Lenses|lens|eye lenses|eye lens
+Optic nerves|optic nerve
+Tear glands|tear gland|lacrimal glands|lacrimal gland|tear ducts|tear duct
+Whites of the eyes|sclera|scleras|sclerae
+Ear canals|ear canal|ear holes|ear hole
+Inner ears|inner ear|cochleas|cochlea|cochleae
+Eustachian tubes|eustachian tube|ear tubes
+# ---- inside
+Ovaries|ovary
+Fallopian tubes|fallopian tube|oviducts
+Ureters|ureter
+Bronchi|main bronchi|bronchus|bronchial tubes|primary bronchi
+Vocal cords|vocal cord|vocal chords|vocal folds|vocal chord
+Brain hemispheres|hemispheres|halves of the brain|cerebral hemispheres|sides of the brain|brain halves|left and right brain|hemisphere
+Atria|atrium|atriums|upper chambers of the heart|heart atria
+Heart ventricles|ventricles|ventricle|ventricles of the heart|lower chambers of the heart
+Carotid arteries|carotid artery|carotids|carotid
+Parotid glands|parotid gland|parotids
+Frontal lobes|frontal lobe
+Temporal lobes|temporal lobe
+Parietal lobes|parietal lobe
+Occipital lobes|occipital lobe
+Amygdalae|amygdala|amygdalas
+Hippocampi|hippocampus|hippocampuses
+# ---- bones and joints
+Hip bones|hip bone|hipbones|pelvic bones|ilium|ilia
+Cheekbones|cheekbone|cheek bones|zygomatic bones|zygomatic bone
+Tibias|tibia|shin bones|shinbones|shinbone|tibiae
+Fibulas|fibula|fibulae|calf bones
+Humerus bones|humerus|humeri|humeruses|upper arm bones
+Radius bones|radius|radii|radiuses
+Ulnas|ulna|ulnae
+Heel bones|heel bone|calcaneus|calcanei|heelbones
+Talus bones|talus|tali|ankle bones|anklebones
+Parietal bones|parietal bone
+Temporal bones|temporal bone
+Nasal bones|nasal bone
+Sit bones|sit bone|sitting bones|ischium|ischia
+Stapes|stirrup bones|stirrup bone|stirrups
+Malleus bones|malleus|hammer bones|mallei
+Incus bones|incus|anvil bones|incudes
+Jaw joints|jaw joint|tmj|temporomandibular joints|temporomandibular joint
+Sacroiliac joints|sacroiliac joint|si joints
+# ---- muscles and tendons
+Pecs|pectorals|pec|pectoral muscles|chest muscles
+Lats|lat|latissimus dorsi
+Deltoids|deltoid|delts|shoulder muscles
+Traps|trapezius|trapezius muscles
+Rotator cuffs|rotator cuff
+ACLs|acl|anterior cruciate ligaments|anterior cruciate ligament
+
+[drop]
+
+[show]

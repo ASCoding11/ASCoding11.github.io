@@ -4,3 +4,11 @@ prompt: 754 | Name a word that ends in -ish
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+sheepish
+impish
+gibberish
+squeamish
+ghoulish
+skittish
+cuttlefish
+vanquish

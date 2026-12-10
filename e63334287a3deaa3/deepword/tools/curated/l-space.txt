@@ -276,11 +276,19 @@ Space dog|laika|dog|dogs in space|soviet space dog|belka and strelka
 Space monkey|monkey|chimp|chimpanzee|ham the chimp|space chimp|ham the astrochimp
 Tardigrade|tardigrades|water bear|water bears|moss piglet
 Bacteria|microbes|germs|microbe|microorganisms|space germs
+Animals|animal|space animals|creatures|pets
+Mice|mouse|rats|rodents|space mice
+Fruit flies|fruit fly|flies|insects|bugs
+Spiders|spider|space spiders|arabella and anita
+Tortoises|tortoise|turtles|turtle|zond tortoises
+Space cat|cat|felicette|félicette|cats
+Fish|jellyfish|frogs|frog|newts|zebrafish|tadpoles
+Worms|worm|nematodes|roundworms
 # ---- machines people have put up there, by kind
 Spaceship|space ship|spaceships|space ships|spacecraft|space craft|space vehicle|spacecrafts|star ship|ship|ships|space vessel|crewed spacecraft
 Space probe|probe|probes|space probes|unmanned probe|robotic probe|deep space probe|unmanned spacecraft|robot probe
 Telescope|telescopes|space telescope|space telescopes|orbiting telescope|space observatory
-Space junk|space debris|space trash|space garbage|orbital debris|junk|debris|trash|garbage|space rubbish|rubbish|space litter|litter|space waste|dead satellite|dead satellites|broken satellite|old satellites|defunct satellite|scrap metal|satellite debris|spacejunk|debris field|debris cloud
+Space junk|space debris|space trash|space garbage|orbital debris|junk|debris|trash|garbage|space rubbish|rubbish|space litter|litter|space waste|dead satellite|dead satellites|broken satellite|old satellites|defunct satellite|scrap metal|satellite debris|spacejunk|paint flecks|paint chips|flecks of paint|nuts and bolts|bolts|screws|lost bolts|debris field|debris cloud
 Space capsule|capsule|crew capsule|space pod|pod|escape pod|capsules|command module|crew module
 Lander|landers|moon landers|mars lander|landing craft|robot lander
 Orbiter spacecraft|mars orbiter|lunar orbiter
@@ -299,6 +307,14 @@ Jetpack|jet pack|manned maneuvering unit|mmu|safer
 Oxygen tank|oxygen tanks|air tank|air supply|life support|oxygen supply|oxygen
 Tether|safety tether|tethers|space tether|umbilical
 Space toilet|toilet|zero gravity toilet
+Space pen|pen|pens|pencil|pencils|zero gravity pen
+Duct tape|tape|gaffer tape
+Guitar|space guitar|chris hadfields guitar|musical instrument|keyboard|saxophone
+Coffee machine|espresso machine|isspresso|coffee
+3D printer|3d printers|printer
+Landing site|apollo landing site|moon landing site|landing sites|descent stage|landing stage
+Hypergiant|hypergiants|hypergiant star
+Main sequence star|main sequence|main sequence stars|ordinary star
 Space food|astronaut food|freeze dried food|astronaut ice cream|food|freeze dried ice cream|tang
 Sleeping bag|sleeping bags|sleep station|astronaut sleeping bag
 Treadmill|exercise bike|space treadmill|exercise machine
