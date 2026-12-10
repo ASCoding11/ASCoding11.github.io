@@ -5,7 +5,7 @@
  * looking grey on top of it), lets leaves and the odd acorn drift down, and draws a small harvest scene behind the
  * page: a low sun glow, a field along the bottom edge, a pumpkin patch with wheat in the bottom left corner, a
  * Thanksgiving turkey in a pilgrim hat in the bottom right (it sways, blinks and pecks) and a branch in the top left.
- * Winter (Nov 27 to the end of February) tints the page cool blue, makes the accent blue, drops snow, slowly builds a
+ * Winter (Nov 27 to the end of February) tints the page blue (deep navy when dark), makes the accent blue, drops snow, slowly builds a
  * thin line of snow along the bottom edge and puts snowy ground and a snowman behind the page. During the holidays,
  * the first part of winter (Nov 27, the day after Thanksgiving, to Jan 6), it also draws lights and hanging
  * gingerbread across the top of the margins, a Christmas tree with presents and a diya with a little rangoli in the
@@ -101,7 +101,7 @@
   }
   // How far each variable moves towards the season's colour. Backgrounds the most, cards very little.
   var VARS={'--ground':.62,'--bg':.5,'--night':.5,'--panel-2':.45,'--line':.45,'--panel':.25};
-  var TINT={fall:{light:[250,190,120],dark:[110,50,8]},winter:{light:[165,208,246],dark:[20,60,110]},sunset:{light:[255,200,222],dark:[27,16,54]}};
+  var TINT={fall:{light:[250,190,120],dark:[110,50,8]},winter:{light:[140,186,234],dark:[10,34,78]},sunset:{light:[255,200,222],dark:[27,16,54]}};
   // Fall gives each variable its own colour to move towards, so cards end up a warm cream (light) or a deep chestnut
   // (dark) that belongs with the background, where one shared tint left dark cards a grey-green on brown.
   // [colour, how far] per variable; a variable not listed here uses TINT and VARS above.
@@ -127,6 +127,9 @@
   var styleEl=null;
   function tint(season){
     if(styleEl){styleEl.remove();styleEl=null}
+    // data-season on <html> while a look is on, so a page can swap its own colours too (games.css: maroon and orange
+    // become blues in winter)
+    if(season==='none')document.documentElement.removeAttribute('data-season');else document.documentElement.setAttribute('data-season',season);
     if(season==='none')return;
     var cs=getComputedStyle(document.documentElement),out=[],base=null;
     ['--ground','--bg','--night'].forEach(function(v){if(!base)base=parse(cs.getPropertyValue(v))});
@@ -747,7 +750,7 @@
   function counts(){
     var a=W*H/1024000;
     if(season==='fall')return {n:Math.round(Math.max(8,Math.min(phone?11:28,a*27)))*(still?.25:1)|0,r:phone?5:10,ac:still?0:phone?1:3};
-    return {n:Math.round(Math.max(18,Math.min(phone?28:56,a*50)))*(still?.3:1)|0,f:(phone?7:14)-(still?(phone?4:8):0)};
+    return {n:Math.round(Math.max(30,Math.min(phone?44:96,a*85)))*(still?.3:1)|0,f:(phone?10:22)-(still?(phone?6:13):0)};
   }
 
   function spawnLeaf(p,top){

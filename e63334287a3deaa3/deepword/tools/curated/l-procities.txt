@@ -1,0 +1,191 @@
+list: procities
+# Curated answers for the list "procities" (bank file l-procities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   629 | Name a city or place that has an NFL, NBA, MLB or NHL team
+# One answer per line, in any spelling the list accepts (node tools/curate.js show procities prints them).
+# Then: node tools/curate.js check procities
+#
+# How this list is laid out (checked against the 2026 season).
+# - Said: every city that is the home of a team, biggest and best-known first. A player names their own city or a
+#   famous one, so the big three are far ahead, then the cities of the famous clubs (Cowboys, Red Sox, Heat, Eagles,
+#   Chiefs ...). Canada's seven cities and the smaller markets fill the rest.
+# - Green Bay is the lure: the "clever" small town everybody knows has the Packers.
+# - The deep end is the suburbs where the stadiums really are: the Giants and Jets in East Rutherford, the Patriots
+#   in Foxborough, the 49ers in Santa Clara, the Cardinals in Glendale, the Panthers (hockey) in Sunrise, the Rams,
+#   Chargers and Clippers in Inglewood, the Bills in Orchard Park, the Commanders in Landover, the Dolphins in Miami
+#   Gardens, the Raiders and Golden Knights in Paradise (the Las Vegas Strip is outside the city), the Islanders in
+#   Elmont, the Braves in Cobb County, the Senators in Kanata, the Athletics in West Sacramento (2025-2027).
+# - A state or province is a place that has a team, as the hand-written spellings already said for Colorado, Arizona,
+#   Utah, Minnesota, Indiana, Tennessee and New Jersey. Where all of a state's teams are in one city the state is a
+#   spelling of that city (Michigan is Detroit); where they are in several it is its own answer (Texas, Ohio). Both
+#   score like an ordinary answer, never as a find. A state with no team (Kansas, Virginia, Connecticut) stays out.
+# - Not answers in 2026: Oakland (the Warriors, Raiders and Athletics have all left; dropped for prompt 629 in
+#   l-procities@629.txt), Tempe and Uniondale (former homes), Frisco (only the Cowboys' offices), Hartford, Quebec
+#   City, London, Mexico City.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+new york
+los angeles
+chicago
+--- 3
+boston
+dallas
+miami
+philadelphia
+houston
+atlanta
+denver
+--- 10
+seattle
+san francisco
+detroit
+kansas city
+las vegas
+pittsburgh
+cleveland
+toronto
+phoenix
+washington
+baltimore
+minneapolis
+tampa
+new orleans
+san diego
+buffalo
+st louis
+milwaukee
+indianapolis
+nashville
+--- 30
+charlotte
+cincinnati
+orlando
+oklahoma city
+salt lake city
+sacramento
+portland
+jacksonville
+san antonio
+memphis
+brooklyn
+columbus
+montreal
+vancouver
+calgary
+edmonton
+texas
+ottawa
+winnipeg
+california
+san jose
+anaheim
+florida
+new england
+long island
+bronx
+arlington
+ohio
+raleigh
+newark
+st paul
+pennsylvania
+st petersburg
+queens
+manhattan
+missouri
+wisconsin
+maryland
+massachusetts
+ontario
+alberta
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+green bay
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+east rutherford
+foxborough
+santa clara
+glendale
+sunrise
+inglewood
+orchard park
+landover
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# The stadium towns and boroughs the list did not have.
+Orchard Park
+Landover
+Miami Gardens
+Paradise
+Cobb County|cumberland
+West Sacramento
+Kanata
+Bronx
+Queens
+Manhattan
+Flushing
+# Moved off another answer (see [drop]): New England is the Patriots' region, not the town they play in, and Elmont
+# is the town on Long Island where the Islanders' arena is.
+New England
+Elmont
+# States and provinces with teams in more than one city.
+Texas
+Florida
+California
+Ohio
+Pennsylvania
+Missouri
+Wisconsin
+Maryland
+Massachusetts
+Ontario
+Alberta
+# States and provinces whose teams are all in one city, and other names for the cities.
+atlanta|georgia|atl|hotlanta
+detroit|michigan|motor city|motown
+chicago|illinois|windy city|chi town|chitown
+new orleans|louisiana|nola|big easy
+oklahoma city|oklahoma
+portland|oregon|rip city
+las vegas|nevada|sin city
+montreal|quebec
+vancouver|british columbia
+winnipeg|manitoba
+seattle|washington state|emerald city
+san francisco|golden state|san fran
+new york|ny|big apple|new york state
+los angeles|l a
+boston|beantown
+denver|mile high city|mile high
+pittsburgh|steel city|the burgh
+nashville|music city
+kansas city|kc
+st louis|stl
+salt lake city|salt lake|slc
+indianapolis|indy
+cincinnati|cincy|cinci
+jacksonville|jax
+st petersburg|saint petersburg|st pete
+dallas|dfw|dallas fort worth
+minneapolis|minneapolis st paul
+houston|h town
+toronto|6ix
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+foxborough|new england
+long island|elmont
+
+[show]
+# A better name to show for an answer: answer|Shown Name

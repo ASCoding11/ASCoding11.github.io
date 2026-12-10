@@ -1,0 +1,208 @@
+list: deserts
+# Curated answers for the list "deserts" (bank file l-deserts.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   33 | Name a desert
+# One answer per line, in any spelling the list accepts (node tools/curate.js show deserts prints them).
+# Then: node tools/curate.js check deserts
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The Sahara is far ahead of everything. Then the school-map names, the American deserts a mostly American crowd
+# grew up near, and after 30 the ones a keen map reader knows.
+sahara
+gobi
+mojave
+--- 3
+kalahari
+arabian
+sonoran
+atacama
+death valley
+namib
+chihuahuan
+--- 10
+great basin
+thar
+negev
+great victoria
+patagonian
+painted desert
+sinai
+syrian
+arctic
+simpson
+rub al khali
+taklamakan
+black rock desert
+white sands
+great sandy
+gibson
+libyan
+nubian
+colorado desert
+karakum
+--- 30
+kyzylkum
+judean desert
+tanami
+dasht e kavir
+great salt lake desert
+high desert
+anza-borrego
+baja california desert
+western desert
+nafud
+yuma desert
+karoo
+little sandy desert
+sturt stony desert
+ordos
+red desert
+strzelecki desert
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# Antarctica: "it is technically the biggest desert" is the one clever answer everybody has.
+antarctic
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Danakil (the hottest place people live), Tabernas (Spain, where the spaghetti westerns were shot), Carcross
+# (Yukon, "the smallest desert in the world"), the Desert of Maine, Aralkum (the newest one: the dried-up Aral Sea),
+# the Tenere (and its lonely tree), Wadi Rum (Jordan, in every film about Mars), the Lut (the hottest ground on Earth).
+danakil
+tabernas
+carcross
+desert of maine
+aralkum
+tenere
+wadi rum
+dasht e lut
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# the list knew the bare names only: "Sahara Desert" was refused
+sahara|sahara desert|desierto del sahara
+antarctic|antarctica|antarctic desert|antarctic polar desert|antarctica desert
+arctic|arctic polar desert
+gobi|goby|gobie
+mojave|mohave|mohave desert|mohavi
+kalahari|calahari
+atacama|desierto de atacama
+namib|namibian desert
+chihuahuan|chihuahua|chihuahua desert|desierto de chihuahua
+great victoria|victoria desert
+patagonian|patagonian desert|patagonia desert|patagonia|patagonian steppe
+negev|negev desert
+thar|marusthali
+dasht e lut|lut desert|lut|dasht i lut
+dasht e kavir|kavir desert|kavir|great salt desert|dasht i kavir
+rub al khali|rub al khali desert
+kyzylkum|kizilkum|qizilqum|kyzyl kum desert
+karakum|garagum|qaraqum|kara kum desert|black sand desert
+registan|rigestan
+white sands|white sands national park
+# other names for deserts the data has
+Algodones Dunes|imperial sand dunes|imperial dunes|glamis dunes
+High Desert|oregon high desert
+Gran Desierto de Altar|altar desert|gran desierto
+Baja California desert|baja desert
+Bolsón de Mapimí|mapimi|mapimi desert
+Erg Chebbi|merzouga|merzouga desert|merzouga dunes|chebbi
+Erg Chigaga|chigaga|chegaga
+Grand Erg Occidental|great western erg
+Erg of Bilma|bilma|bilma erg
+Kaokoveld|kaokoland
+Danakil Desert|danakil depression|afar desert
+Sharqiya Sands|wahiba|sharqiya|wahiba desert
+Ad-Dahna Desert|al dahna
+Al-Hammad|hamad|hamad desert
+Alashan|alxa|alxa desert|alashan desert|ala shan desert
+Gurbantünggüt Desert|dzungarian desert
+Dasht-e Margo|margo desert
+Chala|peruvian coastal desert|peruvian desert
+Médanos de Coro National Park|medanos de coro
+La Guajira Desert|guajira desert|guajira
+Zin Desert|wilderness of zin|desert of zin
+Desert of Paran|paran|wilderness of paran|paran desert
+Judaean Desert|judean wilderness|wilderness of judea|wilderness of judah|judea desert
+Arabah|arava|aravah|arava desert|arava valley
+Sturt Stony Desert|sturt desert
+Desert of Maine|maine desert
+arabian|great arabian desert
+# names the data spelt with letters the game cannot read
+Błędów Desert|bledow desert|bledow
+Kozłow Desert|kozlow desert|kozlow
+Mirzachoʻl|mirzachol|mirzachul|hungry steppe
+Mælifellssandur|maelifellssandur
+# deserts the data did not have
+Wadi Rum|wadi rum desert
+Nazca Desert|nazca|nasca desert
+Tatacoa Desert|tatacoa|desierto de la tatacoa
+Vizcaíno Desert|vizcaino|el vizcaino desert
+Forty Mile Desert|40 mile desert|forty mile
+San Rafael Desert
+Okanagan Desert|osoyoos desert
+Karoo|great karoo|karoo desert|nama karoo|succulent karoo
+Ogaden|ogaden desert
+Bayuda Desert|bayuda
+White Desert|sahara el beyda
+Rann of Kutch|great rann of kutch|rann of kachchh|white rann
+Bardenas Reales|bardenas|bardenas desert
+Accona Desert|accona|deserto di accona
+Oleshky Sands|oleshky desert|oleshky
+Ica Desert
+Grand Bara|grand bara desert|bara desert
+Kaisut Desert|kaisut
+Hami Desert
+Ulan Buh Desert|ulan buh
+Pinnacles Desert
+Rangipo Desert|rangipo
+Agriates Desert|desert des agriates|agriates|agriate desert
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# typing just "desert" counted as the Sahara
+sahara|desert|desart|great desert
+black rock desert|sandy desert
+Great Salt Lake Desert|great salt lake|salt lake
+Pacific desert|pacific
+Salvador Dalí Desert|salvador dali
+Indus Valley Desert|indus valley
+Badia|steppe
+# not deserts: grazing land, scrub and plains, valleys and dry lakes, a crater, a lava field, a culture area, a
+# nature reserve, a mountain plateau, and one sweet yoghurt (a dessert, not a desert)
+Rangeland
+Channeled Scablands
+Antelope Valley
+Piute Valley
+Delamar Flat
+Kebira Crater
+Geitlandshraun
+North Saharan steppe and woodlands
+Western Desert cultural bloc
+Tehuacán Valley matorral
+Central Mexican matorral
+San Lucan xeric scrub
+Tamaulipan mezquital
+Gulf of California xeric scrub
+Khuzestan Plain
+Arid Diagonal
+Goravan State Nature Reservation
+Puna
+Bogurar doi
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+Baja California desert|Baja California Desert
+Nafud desert|Nafud Desert
+Siloli desert|Siloli Desert
+Lompoul desert|Lompoul Desert
+Tin-Toumma desert|Tin-Toumma Desert
+Médanos de Coro National Park|Médanos de Coro

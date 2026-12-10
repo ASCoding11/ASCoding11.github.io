@@ -1,0 +1,591 @@
+list: named_person
+# Curated answers for the list "named_person" (bank file l-named_person.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   415 | Name a place that is named after a real person
+# One answer per line, in any spelling the list accepts (node tools/curate.js show named_person prints them).
+# Then: node tools/curate.js check named_person
+#
+# What counts: the place's own name (as people use it today, or a well-known former name) honours a real person,
+# saints included, also through a title (New York, Baltimore) or a family (Saudi Arabia). Not counted: places named
+# after a myth or legend (Rome, Athens, Hawaii, Kyiv), an angel (Los Angeles, Mont-Saint-Michel, San Rafael), a
+# tribe or people (Utah, Cheyenne), a ship, a feast (Corpus Christi, Veracruz) or another place, and current names
+# that only an older name honoured (Podgorica, once Titograd: the older name is an answer, the new one is not).
+# Left out on purpose: Orlando (the Orlando Reeves story is doubtful), Hastings and Salisbury (the famous ones are not
+# named after people), Kingston and Queenstown (only "the king's town"), Arlington and Lexington (titles taken from
+# places), Rhode Island (the red island, or the island of Rhodes; see l-named_person@415.txt).
+
+[said]
+# What people actually say, most said first.
+washington
+america
+pennsylvania
+--- 3
+columbus
+houston
+georgia
+virginia
+lincoln
+mount everest
+eiffel tower
+--- 10
+colombia
+bolivia
+maryland
+jacksonville
+louisiana
+disneyland
+seattle
+st petersburg
+mount rushmore
+philippines
+lincoln memorial
+saudi arabia
+austin
+north carolina
+new york
+denver
+washington monument
+jackson
+victoria
+walt disney world
+--- 30
+pittsburgh
+dallas
+hudson river
+nashville
+madison
+west virginia
+jefferson city
+hoover dam
+south carolina
+kennedy space center
+cleveland
+sydney
+baltimore
+new york city
+delaware
+charlotte
+alexandria
+raleigh
+san francisco
+st louis
+jefferson memorial
+john f. kennedy international airport
+darwin
+hudson bay
+lake victoria
+victoria falls
+mount mckinley
+tasmania
+vancouver
+melbourne
+wellington
+queensland
+rhodesia
+big ben
+taj mahal
+burj khalifa
+chrysler building
+trump tower
+rockefeller center
+carson city
+louisville
+fort worth
+fort lauderdale
+fort knox
+fort wayne
+fort bragg
+charleston
+jamestown
+williamsburg
+knoxville
+montgomery
+bismarck
+lafayette
+hamilton
+san diego
+san antonio
+san jose
+santa monica
+santa barbara
+saint paul
+cincinnati
+new orleans
+north america
+south america
+district of columbia
+british columbia
+prince edward island
+strait of magellan
+bering strait
+drake passage
+cook islands
+marshall islands
+mount rainier
+pikes peak
+mount st. helens
+vancouver island
+hershey
+queens
+el salvador
+dominican republic
+sao paulo
+harvard
+yale
+stanford
+carnegie hall
+madison square garden
+wrigley field
+o'hare international airport
+laguardia airport
+george washington bridge
+martin luther king jr. memorial
+grant's tomb
+
+[lure]
+# The "clever" picks lots of people reach for (30 points).
+ho chi minh city
+constantinople
+stalingrad
+leningrad
+
+[gem]
+# Real, deep, fun; one is the day's Seafloor find.
+angel falls
+dolomites
+the bronx
+monte carlo
+appian way
+downing street
+sistine chapel
+holland tunnel
+
+[deep]
+# Hand-written answers few players would think of here (90).
+liechtenstein
+seychelles
+mauritius
+kiribati
+bermuda
+falkland islands
+gibraltar
+eswatini
+alberta
+fayetteville
+juneau
+albany
+annapolis
+auckland
+brisbane
+adelaide
+hobart
+johannesburg
+pretoria
+durban
+kimberley
+brazzaville
+livingstone
+monrovia
+halifax
+tasman sea
+mount cook
+mount kosciuszko
+baffin island
+lake champlain
+
+[add]
+# Other names people use for answers the list has
+america|usa|united states|us
+washington|washington state
+saudi arabia|saudi|ksa
+new york|ny
+new york city|nyc
+san francisco|san fran
+walt disney world|disney world|disneyworld|walt disney world resort
+john f. kennedy international airport|jfk airport|jfk|kennedy airport|jfk international airport
+o'hare international airport|o'hare|ohare|o'hare airport
+laguardia airport|laguardia|la guardia
+logan international airport|logan airport
+dulles international airport|dulles airport|dulles
+ronald reagan washington national airport|reagan airport|reagan national airport|reagan national
+george bush intercontinental airport|bush airport|bush intercontinental
+hartsfield–jackson atlanta international airport|hartsfield-jackson|hartsfield jackson|hartsfield-jackson airport
+paris charles de gaulle airport|charles de gaulle airport|cdg airport
+saint paul|st paul
+saint lucia|st lucia
+saint helena|st helena
+saint vincent|st vincent
+saint martin|st martin|sint maarten
+saint barthélemy|st barts|st barths|saint barts|st barth
+saint peter port|st peter port
+st. lawrence river|saint lawrence river|st lawrence|saint lawrence
+prince edward island|pei
+bouvet island|bouvet
+ho chi minh city|ho chi minh|hcmc
+johannesburg|joburg|jo'burg
+kruger national park|kruger park
+são tomé|sao tome and principe
+ciudad juárez|juarez
+stanley|port stanley
+isabela island|isabela
+juan fernández islands|juan fernandez
+yekaterinburg|ekaterinburg
+tolyatti|togliatti
+petergof|peterhof
+lviv|lvov|lemberg
+wrocław|wroclaw
+thessaloniki|salonika|salonica
+iskenderun|alexandretta
+kuybyshev|kuibyshev
+kirovohrad oblast|kirovohrad
+lapu-lapu city|lapu-lapu
+sejong city|sejong
+soekarno–hatta international airport|soekarno-hatta
+sheikh zayed grand mosque|sheikh zayed mosque
+jomo kenyatta international airport|jomo kenyatta airport
+o. r. tambo international airport|or tambo|or tambo airport
+gibraltar|rock of gibraltar|strait of gibraltar
+big ben|elizabeth tower
+eiffel tower|tour eiffel
+mount st. helens|mt st helens|mount saint helens
+miami-dade county|miami-dade
+broward county|broward
+loudoun county|loudoun
+anne arundel county|anne arundel
+queens|queens county
+hershey|hersheypark
+kati thanda–lake eyre|lake eyre
+bernabéu|santiago bernabeu
+san siro|giuseppe meazza|stadio giuseppe meazza
+san sebastián|donostia
+appian way|via appia
+trajan's forum|forum of trajan
+verrazzano–narrows bridge|verrazzano bridge|verrazano bridge|verrazano-narrows bridge
+rockefeller center|rockefeller plaza
+amundsen–scott south pole station|amundsen-scott
+mcmurdo station|mcmurdo
+st. moritz|saint moritz
+st. pölten|sankt pölten
+saint-malo|st malo
+harry reid international airport|mccarran|mccarran airport|mccarran international airport
+lafayette|lafayette square
+st. peter's basilica|saint peter's basilica
+vabb|chhatrapati shivaji maharaj international airport|mumbai chhatrapati shivaji airport
+# Real answers the list was missing: the United States
+West Virginia
+Dallas
+Cincinnati
+San Jose|san josé
+Virginia Beach
+San Bernardino
+Santa Clarita
+Newport News
+Bakersfield
+Monterey
+Redding
+Davis
+Compton
+Gilbert
+Hagerstown
+Youngstown
+Frederick
+Greenville
+Casper
+Brownsville
+McAllen
+Killeen
+Norman
+Beaumont
+South America
+Central America
+Lincoln Memorial
+Washington Monument
+Jefferson Memorial
+Martin Luther King Jr. Memorial|mlk memorial|martin luther king memorial
+Franklin Delano Roosevelt Memorial|fdr memorial|roosevelt memorial
+Grant's Tomb
+Kennedy Space Center|kennedy space centre
+Kennedy Center|john f. kennedy center for the performing arts
+Ellis Island
+Holland Tunnel
+Lincoln Tunnel
+Bryant Park
+Washington Square Park|washington square
+Grant Park
+Columbus Circle
+Carnegie Hall
+Madison Square Garden
+Wrigley Field
+Lambeau Field
+Busch Stadium
+Busch Gardens
+Knott's Berry Farm|knotts berry farm
+Dollywood
+Graceland
+Hearst Castle
+Woolworth Building
+Winchester Mystery House
+Ford's Theatre|ford's theater
+Smithsonian|smithsonian institution
+Guggenheim Museum|guggenheim
+Getty Center|getty museum
+Camp David
+Fort Sumter
+Fort McHenry
+Fort Hood
+Fort Benning
+Fort Lee
+Cape Kennedy
+Lake Louise
+Lake Powell
+Lake Mead
+Lake Pontchartrain
+Lake George
+Lake Lanier
+Muir Woods
+Mount Mitchell
+Longs Peak
+Mount Elbert
+Mount Evans
+Clingmans Dome
+Theodore Roosevelt Island
+Roosevelt Island
+Crazy Horse Memorial|crazy horse
+Martha's Vineyard
+Cape May
+Cape Charles
+Cape Henry
+Cape Ann
+Hilton Head|hilton head island
+Amelia Island
+Santa Catalina Island|catalina island|catalina
+Block Island
+Rikers Island
+Puget Sound
+Prince William Sound
+Cook Inlet
+Strait of Juan de Fuca|juan de fuca strait
+Point Barrow|barrow
+Martin Luther King Jr. Boulevard|mlk boulevard|martin luther king boulevard
+Harvard|harvard university
+Yale|yale university
+Stanford|stanford university
+Duke University|duke
+Brown University
+Vanderbilt University|vanderbilt
+Johns Hopkins University|johns hopkins
+Cornell University|cornell
+Purdue University|purdue
+Rice University
+Tulane University|tulane
+Baylor University|baylor
+Rutgers University|rutgers
+Carnegie Mellon University|carnegie mellon
+Brigham Young University|byu
+Howard University
+Clemson University|clemson
+George Washington University|gwu
+Juilliard|juilliard school
+# Canada, Australia, New Zealand, the poles
+Gatineau
+Brantford
+Dawson City
+Fort McMurray
+Prince Albert
+Prince Rupert
+Sherbrooke
+Mackay
+Mount Gambier
+Port Augusta
+Port Hedland
+Katherine
+Palmerston
+Port Macquarie
+Ayers Rock
+Napier
+Palmerston North
+Invercargill
+Gisborne
+Stewart Island
+Ross Ice Shelf
+# Europe
+Hadrian's Wall
+Hadrian's Villa
+Trajan's Column
+Sistine Chapel
+St Peter's Square|saint peter's square
+St Paul's Cathedral|saint paul's cathedral
+St Mark's Square|saint mark's square|piazza san marco
+Notre-Dame|notre dame|notre dame cathedral|notre-dame de paris
+Sorbonne
+Centre Pompidou|pompidou centre|pompidou center
+Buckingham Palace
+Nelson's Column
+Royal Albert Hall|albert hall
+Victoria and Albert Museum|v&a
+Victoria Station
+Regent Street
+Charlottenburg|charlottenburg palace
+Gorky Park
+St Andrews|saint andrews
+St Ives
+Fort William
+Fort Augustus
+O'Connell Street
+Croke Park
+Orléans
+Saint-Tropez|st tropez
+Saint-Étienne|st etienne
+Augsburg
+Wilhelmshaven
+Carlsbad|karlsbad|carlsbad caverns
+Zaragoza|saragossa
+Santander
+Santiago de Compostela
+Aosta
+Frederiksberg
+Christiania
+Kristiansand
+Kristiansund
+Mykolaiv|nikolaev|nikolayev
+Karl-Marx-Stadt
+Titograd
+Sverdlovsk
+Frunze
+Dnipropetrovsk
+# Asia, Africa, the Americas, the oceans
+Caesarea
+Tiberias
+Seleucia
+Ismailia
+Nur-Sultan
+Turkmenbashi
+Chennai
+Udaipur
+Jaisalmer
+Bikaner
+Port Blair
+Qutub Minar|qutb minar
+Kim Il-sung Square
+Chiang Kai-shek Memorial Hall
+Victoria Peak
+Victoria Harbour
+Mount Godwin-Austen|godwin-austen
+Sultan Ahmed Mosque|sultan ahmet mosque
+Lake Nasser
+Mozambique
+Harare
+Mahé
+Léopoldville
+Élisabethville
+El Salvador
+Dominican Republic
+San Juan
+Nassau
+Saint Kitts and Nevis|st kitts|saint kitts
+Saint Thomas|st thomas
+Monterrey
+Mendoza
+Teresina
+Petrópolis
+Christ the Redeemer
+Pitcairn Islands|pitcairn
+Norfolk Island
+Heard Island and McDonald Islands|heard island|mcdonald islands
+Jarvis Island
+Wallis and Futuna|wallis island
+# found on a second pass
+Elizabethtown
+Louis Armstrong New Orleans International Airport|louis armstrong airport|louis armstrong international airport
+John Wayne Airport
+Bob Hope Airport
+Will Rogers World Airport
+Dallas Love Field|love field
+William P. Hobby Airport|hobby airport
+St. Louis Lambert International Airport|lambert airport
+Mount Jefferson
+Mount Adams
+Washington Heights
+Fort Washington
+Arthur Ashe Stadium
+Shea Stadium
+Ebbets Field
+Comiskey Park
+Fort Jackson
+Jackson Hole
+Jackson Square
+
+[drop]
+# Data answers whose name does not honour a person: named after a place, a myth, a feast or a tribe, or in the
+# data only because a former name did (the former name is added above where people know it).
+venezuela
+hawaiian islands
+k2
+denali
+kinshasa
+u.s. route 66
+westminster abbey
+canterbury cathedral
+cologne cathedral
+york minster
+helsinki cathedral
+uppsala cathedral
+wawel cathedral
+šibenik cathedral
+veracruz
+la plata
+bridgetown
+council bluffs
+maracanã stadium
+luzhniki stadium
+estadio monumental
+arena fonte nova
+stadion narodowy
+kiel canal
+white sea–baltic canal
+volga–don canal
+rio–antirrio bridge
+bishkek
+podgorica
+krasnodar
+utqiagvik
+varna
+chongqing
+toyota
+santa cruz island
+mount taranaki
+k'gari
+severnaya zemlya
+bonin islands
+el escorial
+merv
+lubumbashi
+vladikavkaz
+palace of culture and science
+naqsh-e jahan square
+ilkhanate
+kenitra
+jagodina
+tartar district
+sughd region
+orenburg oblast
+kuçovë
+tashir
+vanadzor
+adygeysk
+chlef
+skikda
+starobilsk
+aizkraukle
+gatchina
+coro
+kadapa district
+eisleben
+blue mosque, istanbul
+addis ababa bole international airport
+sochi international airport
+baghdad international airport
+
+[show]
+vabb|Chhatrapati Shivaji Maharaj International Airport
+bernabéu|Santiago Bernabéu Stadium

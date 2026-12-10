@@ -1,0 +1,131 @@
+list: ~69
+# Curated answers for the list "~69" (bank file p69.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   69 | Name a kind of whale
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ~69 prints them).
+# Then: node tools/curate.js check ~69
+#
+# Dolphins and porpoises stay accepted: biologically they are toothed whales (the killer whale and the pilot whales
+# are dolphins too), so refusing "dolphin" would refuse a correct answer. The plain words "dolphin" and "porpoise"
+# and the best-known dolphins are on the said list so they do not pay 90. Fossil whales count too (Basilosaurus,
+# Livyatan ...). Not whales, so refused on purpose: whale shark, megalodon, manatee, and single animals
+# (Shamu, Willy, Moby Dick, Tilikum).
+
+[said]
+# The big famous ones first, then the whales people know from whale watching and documentaries.
+blue whale
+killer whale
+humpback
+--- 3
+beluga
+sperm whale
+gray whale
+right whale
+bowhead whale
+minke whale
+fin whale
+--- 10
+pilot whale
+dolphin
+sei whale
+beaked whale
+baleen whale
+porpoise
+bottlenose dolphin
+southern right whale
+toothed whale
+bottlenose whale
+amazon river dolphin
+antarctic minke whale
+long-finned pilot whale
+short-finned pilot whale
+north pacific right whale
+common dolphin
+river dolphin
+harbour porpoise
+spinner dolphin
+pygmy blue whale
+--- 30
+# From here on every answer scores 70: other forms of answers above, so that adding a place word to a said whale
+# does not pay like a real find.
+northern bottlenose whale
+southern bottlenose whale
+common bottlenose dolphin
+oceanic dolphin
+southern long-finned pilot whale
+southern sei whale
+
+[lure]
+# The "unicorn of the sea" feels like a rare pick, but it is one of the first whales people name.
+narwhal
+
+[gem]
+# Real whales that a whale fan can come up with, each with a story: the killer whale's look-alike, a whale with a
+# melon for a head, the two little sperm whales that squirt a cloud of ink, the deepest diver of all mammals, a
+# rorqual named after a Norwegian whaling man, the last of an old family, and a whale first described in 2003.
+false killer whale
+melon headed whale
+pygmy sperm whale
+dwarf sperm whale
+cuvier's beaked whale
+brydes whale
+pygmy right whale
+omuras whale
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Missing whales
+Pygmy killer whale|pigmy killer whale
+Cuvier's beaked whale|cuviers beaked whale|goose-beaked whale|cuvier's whale|cuvier beaked whale
+# Well-known fossil whales (the data has Basilosaurus only under its translated name, King Lizard)
+King Lizard|basilosaurus
+Livyatan|livyatan melvillei|leviathan melvillei
+Dorudon
+Ambulocetus
+Pakicetus
+Rodhocetus
+Perucetus|perucetus colossus
+# Other names people use, and the bare name without "whale"
+sperm whale|cachalot
+bowhead whale|greenland whale
+narwhal|sea unicorn|unicorn of the sea
+killer whale|killer
+gray whale|gray
+fin whale|fin|razorback whale
+right whale|right|atlantic right whale
+north pacific right whale|pacific right whale
+sei whale|sei|rudolphis rorqual
+pilot whale|pilot
+brydes whale|brydes|bryde|bryde whale
+baleen whale|baleen|mysticete
+toothed whale|toothed|odontocete
+beaked whale|beaked
+blue whale|sibbalds rorqual
+omuras whale|omura whale
+rice's whale|rice whale
+pygmy right whale|pigmy right whale
+bottlenose whale|bottlenose
+amazon river dolphin|pink dolphin|amazon dolphin
+# Duplicates in the data, merged into one answer each (dropped below)
+baiji|chinese river dolphin
+ganges river dolphin|ganges dolphin
+harbour porpoise|common porpoise
+
+[drop]
+# Cuvier's beaked whale is its own whale (added above), not a spelling of the family name
+beaked whale|cuviers beaked whale
+beaked whale|goose beaked whale
+# The same animals twice in the data
+Chinese River Dolphin
+Ganges Dolphin
+Common porpoises
+
+[show]
+King Lizard|Basilosaurus
+brydes whale|Bryde's whale
+omuras whale|Omura's whale
+melon headed whale|Melon-headed whale
+bairds beaked whale|Baird's beaked whale

@@ -1,0 +1,100 @@
+list: flag_two_colours
+# Curated answers for the list "flag_two_colours" (bank file l-flag_two_colours.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   368 | Name a country whose flag uses only two colours
+# A closed set: every country whose national flag really has two colours and no more (39 with England and
+# Scotland). Flags that only look two-coloured are left out on purpose: Spain, Argentina, Uruguay, Malta, the
+# Vatican, El Salvador, Nicaragua and Guatemala all carry a badge, sun or cross in other colours.
+# Then: node tools/curate.js check flag_two_colours
+
+[said]
+# The three flags everyone can draw: a red dot, a red leaf, a white cross.
+japan
+canada
+switzerland
+--- 3
+# Flags from the news, the Olympics and the flat-pack shop.
+china
+ukraine
+poland
+sweden
+israel
+turkey
+greece
+--- 10
+denmark
+finland
+vietnam
+england
+austria
+indonesia
+nigeria
+pakistan
+# Monaco and Qatar are the "clever" picks here; in a closed set they sit where they really fall.
+monaco
+singapore
+saudi arabia
+peru
+qatar
+scotland
+morocco
+bangladesh
+somalia
+albania
+georgia
+tunisia
+--- 30
+# Known countries whose flags few people can picture.
+honduras
+latvia
+kazakhstan
+bahrain
+
+[lure]
+# None: a closed set (see the note at Monaco).
+
+[gem]
+# The far end of the set: a yellow moon on blue, a red cross in the corner of a red flag, a yellow sun on red.
+palau
+tonga
+kyrgyzstan
+
+[deep]
+# Micronesia and North Macedonia are deep too (90): they are weight-2 answers that no line above names, so they
+# need no line here. With the three gems that is five of the 39 in the Abyss.
+
+[add]
+# England and Scotland are countries with their own two-colour flags (the red cross on white, the white saltire
+# on blue), and UK players will type them. Wales has three colours and stays out.
+England
+Scotland
+# Other names people use, and a misspelling the typo rule does not catch.
+monaco|monoco|principality of monaco
+georgia|republic of georgia
+saudi arabia|kingdom of saudi arabia
+japan|nippon|nihon
+poland|polska
+sweden|sverige
+finland|suomi
+greece|hellas|hellenic republic
+switzerland|swiss confederation
+china|mainland china
+israel|state of israel
+turkey|republic of turkey
+bahrain|kingdom of bahrain
+qatar|state of qatar
+morocco|kingdom of morocco
+denmark|kingdom of denmark
+# The five deep answers get their misspellings by hand too, because the typo rule only helps answers on the said
+# list.
+north macedonia|n macedonia|northern macedonia|republic of macedonia|republic of north macedonia|fyrom|macadonia|north macadonia|macedona|masedonia|macidonia
+kyrgyzstan|kirghizia|kirgistan|kyrgistan|kyrgyzistan|kirgyzstan|kyrgyztan|kyrgizstan|krygyzstan|kyrgzystan|kirgystan|kyrgestan|kergistan
+palau|republic of palau|palua|palao|pulau
+tonga|kingdom of tonga|tounga
+micronesia|micronisia|mircronesia|micronesa|mikronesia|micronessia
+
+[drop]
+# Nothing came from data: all 37 answers were written by hand, and every one is right.
+
+[show]
+# No changes.

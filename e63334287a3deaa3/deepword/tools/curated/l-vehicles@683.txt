@@ -1,0 +1,125 @@
+prompt: 683 | Name a vehicle with two or more words in its name
+# List "vehicles", filter [a-z] [a-z]. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+
+[said]
+# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# The emergency and street vehicles kids grow up naming come first. Four lures of the list file only pass this
+# filter under a two-word spelling (nuclear submarine, air cushion vehicle, cycle rickshaw, ice resurfacer): they
+# are named at the end so those spellings score 70 here, not 30.
+fire truck
+school bus
+police car
+--- 3
+race car
+hot air balloon
+pickup truck
+garbage truck
+ice cream truck
+dump truck
+golf cart
+--- 10
+cruise ship
+monster truck
+tow truck
+sports car
+space shuttle
+jet ski
+go kart
+cement mixer
+semi truck
+aircraft carrier
+double decker bus
+food truck
+dirt bike
+mountain bike
+cable car
+hot rod
+steam train
+bullet train
+fighter jet
+private jet
+--- 30
+dune buggy
+cargo ship
+pirate ship
+viking ship
+station wagon
+electric car
+electric scooter
+police van
+mail truck
+delivery truck
+moving truck
+fishing boat
+paddle boat
+freight train
+horse and buggy
+covered wagon
+shopping cart
+baby carriage
+tandem bicycle
+lunar rover
+mars rover
+motor home
+stretch limo
+quad bike
+armored car
+armored truck
+combine harvester
+front loader
+street sweeper
+steam roller
+forklift truck
+bumper car
+flying car
+self driving car
+muscle car
+compact car
+stock car
+formula one car
+hang glider
+jumbo jet
+jet plane
+cargo plane
+spy plane
+stealth bomber
+crop duster
+attack helicopter
+ocean liner
+container ship
+oil tanker
+sailing ship
+ferry boat
+horse and cart
+tuk tuk
+riding mower
+mobility scooter
+road bike
+sport bike
+flatbed truck
+off road vehicle
+motor vehicle
+military vehicle
+emergency vehicle
+construction vehicle
+nuclear submarine
+air cushion vehicle
+cycle rickshaw
+ice resurfacer
+
+[lure]
+
+[deep]
+# Hand-written answers that are deep in this prompt (see the list file).
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+hansom cab
+milk float
+cherry picker
+penny farthing
+sedan chair
+dragon boat
+road train
+soapbox car

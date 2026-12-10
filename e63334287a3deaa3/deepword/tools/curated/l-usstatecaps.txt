@@ -1,0 +1,98 @@
+list: usstatecaps
+# Curated answers for the list "usstatecaps" (bank file l-usstatecaps.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   6 | Name a US state capital
+# A closed set of 50. People answer with the capital of a big state they learned as a trick question (Sacramento,
+# not Los Angeles), with a big city that happens to be a capital, or with their own state's, so the capitals of
+# the big states with a smaller capital (Harrisburg, Springfield, Lansing, Trenton) come earlier than their fame.
+# Washington, D.C. is not a state capital and stays out, as do the big cities people mistake for capitals.
+# Then: node tools/curate.js check usstatecaps
+
+[said]
+sacramento
+austin
+boston
+--- 3
+atlanta
+albany
+tallahassee
+denver
+phoenix
+nashville
+honolulu
+--- 10
+salt lake city
+juneau
+indianapolis
+columbus
+springfield
+harrisburg
+raleigh
+richmond
+baton rouge
+oklahoma city
+lansing
+santa fe
+trenton
+olympia
+madison
+boise
+little rock
+st paul
+montgomery
+annapolis
+--- 30
+providence
+carson city
+des moines
+hartford
+columbia
+salem
+topeka
+jackson
+# Remembered from the school test by fewer people every year. Cheyenne, Bismarck and Helena are the ones people
+# reach for when they want a rare one, so they are not at the very bottom.
+cheyenne
+bismarck
+helena
+lincoln
+charleston
+
+[lure]
+
+[gem]
+# Small capitals of small states that a few players still have from fifth grade: the smallest capital of all,
+# the one said "peer", and the one that is neither Louisville nor Lexington.
+montpelier
+pierre
+frankfort
+
+[deep]
+# Nothing to write here: Jefferson City, Concord, Augusta and Dover (weight 2) are deep already when no line
+# above names them. With the three gems they are the bottom seven of the fifty.
+
+[add]
+# Short forms people type. (A capital with its state after it, "Austin Texas", is left to the game, which reads
+# the state off by itself.)
+jefferson city|jeff city|jefferson
+carson city|carson
+oklahoma city|okla city
+atlanta|atl
+phoenix|phx
+tallahassee|tally
+# Misspellings the typo check cannot reach (too short, or too far off).
+juneau|juno
+cheyenne|shyanne|shyenne|cheyan
+# The game only forgives typos in answers on the said list, so the likely misspellings of the seven deep ones
+# are written out. A player who types Frankfurt or Montpellier here means the capital, not the European city.
+montpelier|montpellier|montpilier|montpeiler|montpeliar|montpelior|montpeilier|montpillier|mount pelier|montpeller|montpeler|montpielier|monpelier|montplier|montepelier|montipelier|montpelliar|montpellior|mont pelier|mount pellier
+pierre|piere|peirre|peire|pierr|pirre|pieere|pierrre|peiree
+frankfort|frankfurt|frankford|frankfourt|frankfot|frankfert|frakfort|frankfrot|franfort|frankforte|frankfurth|frankfor
+jefferson city|jeferson city|jefferson cty|jefferson citty|jeffersen city|jefersen city|jeffeson city|jefferson cit|jefforson city|jeffereson city|jeffersn city|jeffferson city
+concord|concorde|conkord|concrod|conchord|concored|concod|conccord|concourd
+augusta|agusta|augusa|auguste|augustia|augasta|agousta|augutsa|auguta
+dover|dovar|dovor|dovre
+
+[drop]
+
+[show]

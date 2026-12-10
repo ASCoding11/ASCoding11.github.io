@@ -1,0 +1,550 @@
+list: ab_nyclandmarks
+# Curated answers for the list "ab_nyclandmarks" (bank file l-ab_nyclandmarks.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   837 | Name a New York City landmark or building
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ab_nyclandmarks prints them).
+# Then: node tools/curate.js check ab_nyclandmarks
+#
+# "Landmark" is read the way people use it: any famous place in the city that a visitor would go and see, so the
+# list already had parks, bridges, restaurants and jazz clubs. Added below: the museums (their buildings are among the
+# best known in the city), the other bridges and the tunnels, the big parks and squares, the three streets people
+# name as sights (Wall Street, Broadway, Fifth Avenue), the airports and stations, the Broadway theatres, the big
+# shops on Fifth Avenue and Herald Square, and buildings that are gone but still famous (the Twin Towers, Shea
+# Stadium, Ebbets Field). Left out: neighbourhoods and boroughs (Chinatown, Harlem, SoHo, Roosevelt Island),
+# expressways, chain shops (the M&M's and Nintendo stores), and the stadiums and arenas just outside the city
+# (MetLife Stadium and the Prudential Center are in New Jersey, UBS Arena is in Nassau County).
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+# The skyline and the statue first, then the squares, bridges and towers on every postcard, the arenas and halls,
+# the memorial and the towers it remembers, the museums and big shops, then everything a visitor or a New Yorker
+# would name from the five boroughs.
+empire state building
+statue of liberty
+times square
+--- 3
+central park
+brooklyn bridge
+one world trade center
+chrysler
+rockefeller center
+grand central
+madison square garden
+--- 10
+9/11 memorial & museum
+flatiron
+twin towers
+yankee stadium
+wall street
+radio city music hall
+wall street bull
+metropolitan museum of art
+ellis island
+trump tower
+coney island
+top of the rock
+broadway
+st. patrick's cathedral
+new york public library
+macy's
+vessel
+american museum of natural history
+lincoln center
+carnegie hall
+--- 30
+# From here on everything scores 70.
+un headquarters
+plaza hotel
+george washington bridge
+guggenheim museum
+museum of modern art
+apollo theater
+penn station
+bronx zoo
+citi field
+barclays center
+hudson yards
+summit one vanderbilt
+edge
+washington square arch
+new york stock exchange
+fifth avenue
+staten island ferry
+manhattan bridge
+bryant park
+woolworth
+verrazzano-narrows bridge
+intrepid museum
+columbus circle
+union square
+prospect park
+wonder wheel
+cyclone
+chelsea market
+stonewall inn
+tiffany & co.
+city hall
+whitney museum
+queensboro bridge
+williamsburg bridge
+unisphere
+bethesda fountain
+strawberry fields
+little island
+cathedral of st. john the divine
+trinity church
+federal hall
+nathan's famous
+katz's
+gracie mansion
+central park zoo
+arthur ashe stadium
+one vanderbilt
+madame tussauds
+hearst tower
+the cloisters
+brooklyn museum
+herald square
+battery park
+governors island
+south street seaport
+port authority bus terminal
+jfk airport
+laguardia airport
+shea stadium
+ebbets field
+fearless girl
+alice in wonderland statue
+bow bridge
+saks fifth avenue
+fao schwarz
+brooklyn botanic garden
+new york botanical garden
+riverside church
+metlife
+central park tower
+432 park
+roosevelt island tramway
+ed sullivan theater
+chelsea hotel
+waldorf astoria
+studio 54
+moynihan train hall
+peter luger
+metropolitan opera house
+flushing meadows corona park
+new york aquarium
+luna park
+washington square park
+brooklyn bridge park
+bloomingdale's
+tavern on the green
+wollman rink
+citigroup center
+st. paul's chapel
+brooklyn navy yard
+domino sugar
+pepsi-cola sign
+apple fifth avenue
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# John Lennon's building, the white "bird" at the World Trade Center, and the park on the old railway that every
+# guide calls a hidden gem.
+dakota
+oculus
+high line
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The Ghostbusters' firehouse, the lighthouse under the George Washington Bridge from the children's book, the
+# Egyptian obelisk in Central Park, the general in his tomb, Central Park's castle, "Brooklyn's Eiffel Tower" at
+# Coney Island, the sled dog's statue, and the theatre where Hamilton plays.
+ghostbusters firehouse
+little red lighthouse
+cleopatra's needle
+grant's tomb
+belvedere castle
+parachute jump
+balto
+richard rodgers theatre
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Buildings that architecture fans know and most people do not, and smaller sights. Grant's Tomb is a gem; its
+# formal name is a separate answer in the list and stays deep.
+seagram
+lever house
+san remo
+ansonia
+steinway hall
+steinway tower
+56 leonard
+8 spruce
+bank of america tower
+new york times building
+castle clinton
+fort jay
+williamsburgh savings bank tower
+kings theatre
+forest hills stadium
+gapstow bridge
+general grant national memorial
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+#
+# --- the World Trade Center site: the new tower (the list has it), the memorial, and the towers it remembers
+one world trade center|world trade center|wtc|1 wtc|one wtc|1 world trade center
+9/11 Memorial & Museum|9/11 memorial|911 memorial|9/11 museum|911 museum|9/11 memorial museum|national september 11 memorial|national september 11 memorial & museum|september 11 memorial|ground zero|reflecting pools|world trade center memorial|wtc memorial
+Twin Towers
+# --- the streets people name as sights, the stock exchange, and the big shops
+Wall Street|wall st
+Broadway|broadway theaters|theater district|great white way
+Fifth Avenue|5th avenue|5th ave|fifth ave
+New York Stock Exchange|nyse|stock exchange|ny stock exchange
+Trump Tower
+Macy's|macys herald square|macy's herald square|macy's department store
+Tiffany & Co.|tiffany's|tiffany|tiffany's fifth avenue
+Saks Fifth Avenue|saks
+Bloomingdale's
+FAO Schwarz|fao schwartz
+Apple Fifth Avenue|apple store fifth avenue|apple store 5th avenue|fifth avenue apple store|apple cube
+Strand Bookstore|the strand|strand book store
+# --- museums
+Metropolitan Museum of Art|the met|met museum|metropolitan museum|met fifth avenue
+American Museum of Natural History|amnh|natural history museum|museum of natural history|natural history|hayden planetarium
+Guggenheim Museum|guggenheim|solomon r guggenheim museum
+Museum of Modern Art|moma
+Whitney Museum|whitney|whitney museum of american art
+Intrepid Museum|intrepid|uss intrepid|intrepid sea air and space museum
+The Cloisters|met cloisters
+Brooklyn Museum
+Madame Tussauds|madame tussauds new york|tussauds
+Frick Collection|frick
+Tenement Museum|lower east side tenement museum
+The Morgan Library|morgan library and museum|pierpont morgan library
+Museum of the City of New York
+Queens Museum
+MoMA PS1|ps1
+Hamilton Grange|hamilton grange national memorial
+Louis Armstrong House
+Schomburg Center|schomburg center for research in black culture
+# --- parks, squares and gardens
+High Line
+Bryant Park
+Prospect Park
+Washington Square Park|washington square
+Battery Park|battery
+Flushing Meadows Corona Park|flushing meadows|corona park
+Brooklyn Bridge Park
+Union Square|union sq
+Herald Square|herald sq
+Columbus Circle|columbus monument|columbus statue
+Madison Square Park
+Central Park Zoo
+Wollman Rink|wollman skating rink|central park ice rink|central park skating rink
+Tavern on the Green
+Governors Island
+South Street Seaport|seaport|pier 17|south street seaport museum
+Chelsea Piers
+Luna Park
+New York Aquarium|ny aquarium|coney island aquarium|nyc aquarium
+Brooklyn Botanic Garden|brooklyn botanical garden
+Green-Wood Cemetery
+Woodlawn Cemetery
+Brooklyn Heights Promenade|brooklyn promenade
+# --- bridges
+George Washington Bridge|gwb|gw bridge
+Verrazzano-Narrows Bridge|verrazzano bridge|verrazano bridge|verrazano narrows bridge|verrazzano|verrazano
+Manhattan Bridge
+Williamsburg Bridge
+Queensboro Bridge|queensboro|59th street bridge|59th st bridge|ed koch queensboro bridge|queensborough bridge
+RFK Bridge|triborough bridge|triborough|robert f kennedy bridge|triboro bridge
+Hell Gate Bridge
+# The oldest bridge in the city (1848), the aqueduct over the Harlem River.
+High Bridge
+Throgs Neck Bridge
+Bronx-Whitestone Bridge|whitestone bridge
+# --- stadiums of today and of the past
+Shea Stadium|shea
+Ebbets Field|ebbets
+Polo Grounds
+# --- theatres, halls, clubs, hotels and restaurants
+Metropolitan Opera House|met opera|metropolitan opera
+Ed Sullivan Theater
+Richard Rodgers Theatre|richard rogers theatre
+Gershwin Theatre
+Majestic Theatre
+New Amsterdam Theatre
+Minskoff Theatre
+Winter Garden Theatre
+Shubert Theatre
+Studio 54
+CBGB
+Brooklyn Academy of Music|bam
+Algonquin Hotel
+New Yorker Hotel
+Russian Tea Room
+Junior's|juniors restaurant|junior's cheesecake
+Lombardi's|lombardis pizza
+TWA Hotel|twa flight center
+# --- inside the big buildings, and the halls of Lincoln Center
+Whispering Gallery
+Grand Central Oyster Bar
+David Geffen Hall|avery fisher hall
+Juilliard|juilliard school|julliard|juliard
+The Shed
+Prospect Park Zoo
+Queens Zoo
+Staten Island Zoo
+# --- the Broadway theatres (most of them are city landmarks), with the names some had until a few years ago
+Al Hirschfeld Theatre
+Ambassador Theatre
+August Wilson Theatre
+Belasco Theatre
+Bernard B. Jacobs Theatre
+Booth Theatre
+Broadhurst Theatre
+Circle in the Square Theatre
+Ethel Barrymore Theatre
+Eugene O'Neill Theatre
+Gerald Schoenfeld Theatre
+Hayes Theater|helen hayes theatre
+Hudson Theatre
+Imperial Theatre
+James Earl Jones Theatre|cort theatre
+John Golden Theatre
+Lena Horne Theatre|brooks atkinson theatre
+Longacre Theatre
+Lunt-Fontanne Theatre
+Lyceum Theatre
+Lyric Theatre
+Marquis Theatre
+Music Box Theatre
+Nederlander Theatre
+Neil Simon Theatre
+Palace Theatre
+Samuel J. Friedman Theatre
+St. James Theatre
+Stephen Sondheim Theatre
+Todd Haimes Theatre|american airlines theatre
+Vivian Beaumont Theater
+Walter Kerr Theatre
+# --- other stages and clubs
+Public Theater
+Delacorte Theater
+New York City Center|city center
+United Palace
+Irving Plaza
+Brooklyn Paramount
+Cafe Wha?
+The Bitter End
+Comedy Cellar
+# --- more bridges, and the tunnels (the Holland Tunnel is a National Historic Landmark)
+Kosciuszko Bridge
+Pulaski Bridge
+Henry Hudson Bridge
+Macombs Dam Bridge
+Marine Parkway Bridge|gil hodges memorial bridge|marine parkway gil hodges memorial bridge
+Goethals Bridge
+Bayonne Bridge
+Outerbridge Crossing|outerbridge
+Holland Tunnel
+Lincoln Tunnel
+Brooklyn-Battery Tunnel|hugh l carey tunnel|brooklyn battery tunnel
+Queens-Midtown Tunnel|queens midtown tunnel
+# --- buildings that architecture fans name
+Ford Foundation Building|ford foundation
+New Museum
+Starrett-Lehigh Building
+The Apthorp|apthorp
+The Beresford|beresford
+The Eldorado|eldorado
+Met Life Tower|metropolitan life tower|metropolitan life insurance company tower
+New York Life Building
+Alexander Hamilton Custom House|custom house|us custom house
+Brookfield Place|world financial center|winter garden atrium
+# The narrowest house in the city, 75 1/2 Bedford Street, nine and a half feet wide.
+Narrowest House|75 1/2 bedford street|narrowest house in new york
+# --- more places in the five boroughs
+Bowling Green
+Foley Square
+Irish Hunger Memorial
+Hudson River Park
+Four Freedoms Park|fdr four freedoms park|franklin d roosevelt four freedoms park
+The Octagon|octagon tower
+Gantry Plaza State Park|gantry plaza
+Domino Park
+Silvercup Studios
+Kaufman Astoria Studios
+Museum of the Moving Image
+New York Hall of Science|hall of science
+Bowne House
+Hotel Theresa
+City College of New York|city college|ccny
+Rucker Park
+Cotton Club
+St. Mark's Church in-the-Bowery|st marks church|st marks in the bowery
+Wave Hill
+Hall of Fame for Great Americans
+Bronx Museum of the Arts|bronx museum
+St. George Theatre
+Jacques Marchais Museum of Tibetan Art|tibetan museum
+Brooklyn Public Library|central library brooklyn|brooklyn central library
+Brooklyn Borough Hall
+Jane's Carousel
+Prospect Park Boathouse
+Maimonides Park|brooklyn cyclones stadium|mcu park|keyspan park
+Coney Island Sideshow|sideshows by the seashore
+Serendipity 3|serendipity
+Zabar's
+# --- other buildings
+Gracie Mansion
+Javits Center|jacob javits center|javits convention center
+Port Authority Bus Terminal|port authority|port authority bus station
+JFK Airport|jfk|john f kennedy airport|john f kennedy international airport|kennedy airport
+LaGuardia Airport|laguardia|lga
+Deutsche Bank Center|time warner center
+Federal Reserve Bank of New York|new york fed|federal reserve|federal reserve bank
+African Burial Ground|african burial ground national monument
+Cooper Union
+Columbia University|low library|low memorial library
+Islamic Cultural Center of New York
+Lipstick Building
+# The windowless telephone tower in Tribeca.
+33 Thomas Street|long lines building|at&t long lines building
+# The 1964 World's Fair towers in Flushing Meadows (the flying saucers of Men in Black).
+New York State Pavilion|ny state pavilion
+Snug Harbor|snug harbor cultural center|sailors snug harbor
+Van Cortlandt House
+Conference House
+Historic Richmond Town
+Strivers' Row
+# The building in the Bronx where hip hop was born at a back-to-school party in 1973.
+1520 Sedgwick Avenue|1520 sedgwick
+Audubon Ballroom
+Atlas statue|atlas
+Prometheus statue
+# The Tribeca firehouse of Hook & Ladder Company 8, the Ghostbusters' headquarters in the films.
+Ghostbusters Firehouse|ghostbusters hq|ghostbusters fire station|ghostbusters headquarters|ghostbusters building|hook and ladder 8|hook and ladder company 8
+# The building on the corner of Bedford and Grove Streets shown as the friends' apartment block in Friends, and the
+# Upper West Side diner shown in Seinfeld.
+Friends Apartment Building|friends building|friends apartment|90 bedford street
+Tom's Restaurant|seinfeld diner
+#
+# --- other names for answers the list has
+statue of liberty|lady liberty|liberty island|estatua de la libertad|la estatua de la libertad|liberty statue|statue of liberty national monument
+empire state building|esb
+times square|times sq|one times square|times square ball
+brooklyn bridge|puente de brooklyn
+grand central|grand central station
+rockefeller center|rockefeller|rockefeller plaza|30 rockefeller plaza|rockefeller center christmas tree|rockefeller christmas tree|rockefeller tree|rockefeller ice rink|rink at rockefeller center|ge building|rca building|comcast building|nbc studios|rock center|rockefeller rink|rockefeller plaza christmas tree
+st. patrick's cathedral|saint patricks cathedral|st patricks|saint patricks|st pats
+new york public library|public library|nyc public library|ny public library|stephen a schwarzman building|library lions
+un headquarters|un|un building|united nations headquarters|united nations building|un hq
+apollo theater|apollo
+top of the rock|top of the rock observation deck
+madison square garden|the garden
+radio city music hall|radio city hall
+fearless girl|fearless girl statue
+lincoln center|lincoln center for the performing arts
+moynihan train hall|moynihan
+brooklyn navy yard|navy yard
+st. paul's chapel|saint pauls chapel
+one vanderbilt|one vanderbilt tower
+hearst tower|hearst building
+penn station|pennsylvania station|old penn station|original penn station
+summit one vanderbilt|summit
+edge|edge nyc|edge hudson yards
+vessel|hudson yards vessel
+oculus|world trade center oculus|wtc oculus|world trade center transportation hub
+washington square arch|washington arch
+bethesda fountain|bethesda terrace|angel of the waters
+strawberry fields|imagine mosaic|john lennon memorial
+cathedral of st. john the divine|st john the divine|saint john the divine|st john the divine cathedral
+nathan's famous|nathans|nathan's hot dogs
+katz's|katz's deli|katz's delicatessen|katz deli
+stonewall inn|stonewall|stonewall national monument
+peter luger|peter luger steak house|peter luger steakhouse
+wall street bull|bull statue|charging bull statue|bowling green bull|bull
+alice in wonderland statue|alice in wonderland|alice statue
+balto|balto statue
+cleopatra's needle|central park obelisk|obelisk
+castle clinton|castle garden
+little red lighthouse|jeffreys hook lighthouse
+waldorf astoria|waldorf
+chelsea hotel|hotel chelsea
+dakota|dakota apartments
+san remo|san remo apartments
+ansonia|ansonia hotel
+st. thomas|saint thomas church|st thomas church
+eldridge street synagogue|museum at eldridge street
+old st. patrick's|basilica of st patricks old cathedral|old st patricks cathedral
+blackwell island lighthouse|roosevelt island lighthouse
+metlife|pan am building
+citigroup center|citicorp center|citicorp building
+432 park|432 park avenue|432 park ave
+steinway tower|111 west 57th street|111 w 57th
+williamsburgh savings bank tower|williamsburg savings bank|one hanson place
+federal hall|federal hall national memorial
+trinity church|trinity church wall street
+city hall|new york city hall|nyc city hall
+roosevelt island tramway|roosevelt island tram
+yankee stadium|the house that ruth built
+barclays center|barclays|barclay center|barclays arena
+arthur ashe stadium|arthur ashe|billie jean king national tennis center|usta billie jean king national tennis center
+new york botanical garden|nybg|bronx botanical garden
+coney island|coney island boardwalk|riegelmann boardwalk|coney island beach|brighton beach boardwalk
+ellis island|ellis island immigration museum|ellis island museum
+poe cottage|edgar allan poe cottage
+cyclone|coney island cyclone|cyclone roller coaster
+wonder wheel|denos wonder wheel
+parachute jump|coney island parachute jump
+unisphere|worlds fair globe
+little island|pier 55|little island park
+domino sugar|domino sugar refinery|domino sugar factory
+pepsi-cola sign|pepsi sign
+staten island ferry|si ferry|staten island ferry terminal|whitehall terminal|st george terminal
+jefferson market library|jefferson market courthouse
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+chrysler|Chrysler Building
+flatiron|Flatiron Building
+woolworth|Woolworth Building
+seagram|Seagram Building
+metlife|MetLife Building
+dakota|The Dakota
+san remo|The San Remo
+ansonia|The Ansonia
+grand central|Grand Central Terminal
+haughwout|Haughwout Building
+bayard-condict|Bayard-Condict Building
+katz's|Katz's Delicatessen
+domino sugar|Domino Sugar Refinery
+432 park|432 Park Avenue
+oculus|The Oculus
+vessel|The Vessel
+cyclone|The Cyclone (Coney Island)
+edge|Edge (Hudson Yards)
+un headquarters|United Nations Headquarters
+wall street bull|Charging Bull (Wall Street Bull)
+old st. patrick's|Old St. Patrick's Cathedral
+st. thomas|St. Thomas Church
+marble collegiate|Marble Collegiate Church
+st. bartholomew's|St. Bartholomew's Church
+smalls|Smalls Jazz Club
+peter luger|Peter Luger Steak House
+citigroup center|Citigroup Center (Citicorp)
+steinway tower|Steinway Tower (111 West 57th)
+8 spruce|8 Spruce Street
+56 leonard|56 Leonard Street
+balto|Balto statue
+smallpox hospital|Smallpox Hospital (Renwick Ruin)

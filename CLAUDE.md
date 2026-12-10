@@ -1,6 +1,6 @@
 # Working on this repo
 
-This is Arjun's personal site (ascoding11.github.io, also served at ascoding11.com). Contributors work in a fork and send changes as pull requests, which Arjun reviews and merges. Read `README.md` first: it describes every page and game, and how each one stores its data.
+This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by Arjun and ngcoding10, who have equal say. Either owner can decide on changes and merge pull requests on their own; don't ask one owner for the other's approval. When an owner asks Claude to merge, or has said Claude may merge automatically, Claude merges once the change is tested. Other contributors work in a fork and send pull requests for an owner to review. Read `README.md` first: it describes every page and game, and how each one stores its data.
 
 ## How the site is built
 
@@ -13,7 +13,7 @@ This is Arjun's personal site (ascoding11.github.io, also served at ascoding11.c
 There are two places a game can live:
 
 - **Public games** (Hype Cycle Exchange, Boxed) have their own folder at the site root, a full card in `projects/index.html`, and an entry in `sitemap.xml`.
-- **Back Room games** live in `e63334287a3deaa3/<game>/` and get a card in `e63334287a3deaa3/index.html`. The Back Room is kept out of search engines: every page there has `<meta name="robots" content="noindex,nofollow,noarchive">`, isn't in the sitemap, and isn't linked from the public pages. Keep it that way. New games go in the Back Room unless Arjun says otherwise.
+- **Back Room games** live in `e63334287a3deaa3/<game>/` and get a card in `e63334287a3deaa3/index.html`. The Back Room is kept out of search engines: every page there has `<meta name="robots" content="noindex,nofollow,noarchive">`, isn't in the sitemap, and isn't linked from the public pages. Keep it that way. New games go in the Back Room unless an owner says otherwise.
 
 When editing a game, read its section in `README.md` first and keep its existing storage paths, room prefixes and saved-data formats working, so players' saved progress and ratings carry over. Keep its touch controls working too, and keep the keyboard-and-mouse version unchanged on computers.
 
@@ -27,7 +27,7 @@ When adding a game:
 - If the game shows ads, follow the existing `AD_SLOT` pattern and leave `AD_SLOT` empty; Arjun fills it in, and load `/adrefresh.js` in the `<head>`. Mark in-game touch buttons that aren't inside `#touch` with `data-no-ad-refresh`, so tapping them during play never reloads an ad.
 - Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so typing ascoding11.com/<name> opens it (see Typed game addresses in `README.md`).
 - Add a section for the game to `README.md`, in the same style as the others: what it is, how it stores data, and anything a later editor needs to know.
-- Add a `kind: 'game'` What's new entry for it as a new file in `e63334287a3deaa3/news/` (see the README there), with the game in `games`, its phone thumbnail as `img` and its Spanish in `es`, so it appears in the "New games!" row.
+- Add a `kind: 'game'` What's new entry for it as a new file in `e63334287a3deaa3/news/` (see the README there), with the game in `games`, its phone thumbnail as `img` and its Spanish in `es`, so it gets an "All new" cover with a Play button in What's new.
 - Make it playable on a phone: on-screen touch controls shown only on touch screens (see how Shell Crackers or Kartwheel do it), with nothing overlapping in portrait or with the phone sideways. Then add it to the phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and a 560 × 350 thumbnail in `e63334287a3deaa3/m/thumbs/`.
 
 ## Skills
@@ -37,7 +37,7 @@ When adding a game:
 ## Rules
 
 - Keep each pull request to one feature or fix, and leave unrelated code alone.
-- Every pull request that changes something players will notice adds its What's new entry as **one new file** in `e63334287a3deaa3/news/` (copy `_example.json`; the README there lists the fields): `kind` (`game`, `feature`, `fix` or `soon`), a short title, bullet points written for players, a new game's name in `games` so it shows as a "New games!" chip for a week, and the Spanish for every line in `es`. Don't edit the top of `NEWS` in `news.js` and don't pick a version or date: when the pull request is merged, a workflow gives the entry the next version and the merge date, adds it to `news.js` and `news-es.js`, and deletes the file, so open pull requests never conflict there. The only exception is a change players can't notice at all (a README or comment edit); say so in the pull request and label it `no-news`. (Commits pushed straight to `main` can do the same, or edit `news.js` directly as before, since nothing else is editing it at that moment.)
+- Every pull request that changes something players will notice adds its What's new entry as **one new file** in `e63334287a3deaa3/news/` (copy `_example.json`; the README there lists the fields): `kind` (`game`, `feature`, `fix` or `soon`), a short title, bullet points written for players, a new game's name in `games` so it leads What's new with an "All new" cover for a week, and the Spanish for every line in `es`. An update to a game, or a teaser, also gets a `cover`: the headline on its cover, 2–4 simple words that say what's new at a glance ("New levels added!", "Redesigned characters", "Harder than ever"), never a sentence like "Driftfall characters get real builds" or a pun players have to work out, and without the game's name, which the cover already shows. Don't edit the top of `NEWS` in `news.js` and don't pick a version or date: when the pull request is merged, a workflow gives the entry the next version and the merge date, adds it to `news.js` and `news-es.js`, and deletes the file, so open pull requests never conflict there. The only exception is a change players can't notice at all (a README or comment edit); say so in the pull request and label it `no-news`. (Commits pushed straight to `main` can do the same, or edit `news.js` directly as before, since nothing else is editing it at that moment.)
 - Don't change these without saying so clearly in the pull request: `.github/workflows/`, `_redirects`, `_routes.json`, `functions/`, `ads.txt`, `privacy.html`, `robots.txt`, `sitemap.xml`, `account/`, `analytics/`, AdSense code, or Firebase config.
 - Never commit secrets, API keys, passwords or private files. `rounds.json` for Hype Cycle Exchange is deliberately kept out of the repo.
 - Don't add outside scripts, trackers or ads unless the pull request is specifically about that.
@@ -47,4 +47,4 @@ When adding a game:
 
 ## Pull request description
 
-Arjun reviews and approves every change, so start the description with a few plain-English bullet points saying what changed and which pages it affects. Mention anything risky, such as deleted content, data storage changes, or edits to the files listed above.
+Start the description with a few plain-English bullet points saying what changed and which pages it affects. Mention anything risky, such as deleted content, data storage changes, or edits to the files listed above.

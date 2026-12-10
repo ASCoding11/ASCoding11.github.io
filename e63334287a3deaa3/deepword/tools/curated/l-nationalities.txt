@@ -1,0 +1,336 @@
+list: nationalities
+# Curated answers for the list "nationalities" (bank file l-nationalities.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   424 | Name a nationality (like French or Kenyan)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show nationalities prints them).
+# Then: node tools/curate.js check nationalities
+
+[said]
+# Mostly American teenagers: their own nationality first, then Mexican, then the big European and Asian ones and
+# the family backgrounds common in US schools (Irish, Italian, Puerto Rican, Filipino, Cuban, Vietnamese). The two
+# examples in the question are still typed by some: French near the top, Kenyan lower.
+american
+mexican
+italian
+--- 3
+chinese
+german
+japanese
+spanish
+canadian
+british
+irish
+--- 10
+russian
+french
+indian
+korean
+brazilian
+australian
+greek
+english
+puerto rican
+polish
+swedish
+filipino
+dutch
+cuban
+vietnamese
+kenyan
+jamaican
+swiss
+colombian
+scottish
+--- 30
+# From here on every answer scores 70: nationalities an ordinary player knows and might give.
+nigerian
+egyptian
+turkish
+dominican
+norwegian
+ukrainian
+portuguese
+haitian
+israeli
+thai
+salvadoran
+danish
+argentine
+pakistani
+iranian
+welsh
+peruvian
+south african
+guatemalan
+palestinian
+belgian
+chilean
+indonesian
+ethiopian
+austrian
+honduran
+lebanese
+new zealander
+finnish
+venezuelan
+somali
+taiwanese
+moroccan
+czech
+hawaiian
+saudi
+ecuadorian
+afghan
+ghanaian
+hungarian
+iraqi
+texan
+croatian
+nepali
+syrian
+romanian
+cambodian
+armenian
+malaysian
+bosnian
+singaporean
+tibetan
+bangladeshi
+serbian
+costa rican
+north korean
+kurdish
+albanian
+sri lankan
+qatari
+bulgarian
+laotian
+emirati
+georgian
+congolese
+bolivian
+maltese
+lithuanian
+tanzanian
+burmese
+panamanian
+kazakh
+yemeni
+estonian
+ugandan
+uzbek
+latvian
+northern irish
+jordanian
+nicaraguan
+zimbabwean
+slovak
+algerian
+kuwaiti
+basque
+cypriot
+sudanese
+fijian
+paraguayan
+belarusian
+rwandan
+uruguayan
+macedonian
+tunisian
+slovenian
+bahamian
+cameroonian
+catalan
+samoan
+libyan
+trinidadian
+senegalese
+liberian
+azerbaijani
+barbadian
+moldovan
+zambian
+angolan
+guyanese
+greenlandic
+eritrean
+sierra leonean
+mozambican
+belizean
+namibian
+cape verdean
+papua new guinean
+bhutanese
+south sudanese
+tongan
+maldivian
+cornish
+emirian
+
+[lure]
+# The picks a rarity hunter reaches for: the far-away country, the island in the north, and the two tiny countries
+# whose names make an easy nationality.
+mongolian
+icelandic
+liechtensteiner
+luxembourger
+
+[gem]
+# Real nationalities with surprising names that a few players do know: Madagascar, Monaco, San Marino, Burkina
+# Faso, St Kitts, Lesotho, Vanuatu and the Seychelles.
+malagasy
+monegasque
+sammarinese
+burkinabe
+kittitian
+basotho
+ni-vanuatu
+seychellois
+
+[deep]
+# Hand-written answers few players would think of: these score 90 like a real find.
+botswanan
+kosovar
+montenegrin
+bahraini
+omani
+malian
+ivorian
+
+[add]
+# The country names the data had as answers of their own now count as the nationality, as nearly every other
+# country name already does, with the other names that came with them (Aussie, Spaniard, Briton, Dane).
+australian|australia|aussies|aussie
+canadian|canada
+spanish|spain|spaniard|espanol
+british|united kingdom|briton|brit|britain|great britain|uk
+brazilian|brazil
+mexican|mexico|mexicano|mexicana
+israeli|israel
+danish|denmark|dane
+albanian|albania
+nigerian|nigeria
+venezuelan|venezuela|venezolano
+burmese|myanmar|myanma|myanmarese|burma
+tajik|tajikistan|tajikistani
+uzbek|uzbekistan|uzbekistani
+luxembourger|luxembourg|luxembourgian
+costa rican|costa rica|costarricense|tico
+latvian|latvia
+zimbabwean|zimbabwe
+rwandan|rwanda|rwandese
+ecuadorian|ecuador|ecuadoran
+turkmen|turkmenistan|turkmenistani
+seychellois|seychelles|seychelloise
+swazi|eswatini|swaziland|liswati|emaswati
+zambian|zambia
+comorian|comoros|comoran
+antiguan|antigua and barbuda|barbudan
+vincentian|saint vincent and the grenadines|saint vincentian|st vincent|vincy
+cypriot|turkish cypriot|greek cypriot
+# Country names that were missing, and names the guess cannot be trusted with (America and Micronesia are also
+# names of regions, so the game will not guess them into the nationality).
+american|america|usa|united states of america
+irish|ireland
+icelandic|iceland
+czech|czech republic|czechia
+dominican|dominican republic|dominicano
+ukrainian|ukraine
+bruneian|brunei
+timorese|east timor
+emirian|uae
+congolese|congo|drc
+pakistani|pakistan
+saudi|saudi arabia
+micronesian|micronesia
+korean|korea
+macedonian|macedonia
+kittitian|st kitts|saint kitts
+trinidadian|trinidad|trini|tobagonian
+# The other words people use for someone from a country.
+polish|pole
+turkish|turk
+swedish|swede
+english|england|englishman|englishwoman
+scottish|scotland|scotsman|scotswoman
+welsh|wales|welshman|welshwoman
+irish|irishman|irishwoman
+french|frenchman|frenchwoman
+dutch|holland|dutchman|dutchwoman
+cambodian|khmer
+belarusian|byelorussian
+kyrgyz|kirghiz|kirgiz|krygyz
+afghan|afghani
+filipino|pinoy
+puerto rican|boricua|puertorriqueno
+hungarian|magyar
+catalan|catalonian
+samoan|american samoan
+# Spanish names for the nationalities of the big Latino communities in the US, and two more forms people use.
+guatemalan|guatemalteco
+peruvian|peruano
+chilean|chileno
+nicaraguan|nicaraguense
+panamanian|panameno|panamian
+cuban|cubano
+colombian|colombiano
+salvadoran|salvadoreno
+hawaiian|native hawaiian
+yemeni|yemenite
+# Nationalities the list was missing: the fourth part of the UK, a country in the middle of Africa, and the
+# people of territories like the Bermudians and Caymanians the list already has.
+Northern Irish|northern ireland
+Central African|central african republic
+Gibraltarian
+Falkland Islander|falklander
+Macanese
+Virgin Islander
+Tahitian|french polynesian
+# Left out on purpose: groups that are not a nationality (Hispanic, Latino, Arab, Asian, African, European, Jewish,
+# Native American, Scandinavian, Slavic), peoples inside a country (Maori, Inuit, Zulu, Navajo, Uyghur, Sami, Bengali,
+# Flemish, Bavarian, Sicilian), countries that no longer exist (Soviet, Yugoslavian, Prussian, Rhodesian), and
+# slang that can be rude (Yank, Pom, Gringo).
+
+[drop]
+# Country names from the data that duplicate a nationality the list has (their names move to it under [add]), and
+# two that are not nationalities at all.
+australia
+canada
+spain
+united kingdom
+brazil
+mexico
+israel
+denmark
+albania
+nigeria
+venezuela
+myanmar
+tajikistan
+uzbekistan
+luxembourg
+costa rica
+latvia
+zimbabwe
+rwanda
+ecuador
+turkmenistan
+seychelles
+eswatini
+zambia
+comoros
+antigua and barbuda
+saint vincent and the grenadines
+danish realm
+northern cyprus
+
+[show]
+# Data answers with no hand-written twin: show the nationality, not the country.
+equatorial guinea|Equatorial Guinean
+curacao|Curaçaoan
+somaliland|Somalilander
+cook islands|Cook Islander
+sao tome and principe|São Toméan
+guinea-bissau|Bissau-Guinean
+niue|Niuean
+sint maarten|Sint Maartener

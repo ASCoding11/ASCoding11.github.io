@@ -1,0 +1,172 @@
+list: territories
+# Curated answers for the list "territories" (bank file l-territories.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   423 | Name a territory that belongs to another country
+# One answer per line, in any spelling the list accepts (node tools/curate.js show territories prints them).
+# Then: node tools/curate.js check territories
+
+[said]
+# Mostly American teenagers: the US territories they learn in school come first (Puerto Rico far ahead), with
+# Greenland right behind it since the news about the US wanting to buy it, then Hong Kong and the famous British
+# islands. A few players give a US state or a part of the UK; those are hand-written answers, ranked where a crowd
+# would say them.
+puerto rico
+greenland
+guam
+--- 3
+hong kong
+us virgin islands
+american samoa
+bermuda
+gibraltar
+cayman islands
+falkland islands
+--- 10
+aruba
+french polynesia
+northern mariana islands
+british virgin islands
+hawaii
+isle of man
+turks and caicos
+curacao
+scotland
+new caledonia
+martinique
+guadeloupe
+easter island
+canary islands
+jersey
+reunion
+alaska
+guernsey
+galapagos islands
+northern ireland
+--- 30
+# From here on every answer scores 70: places an ordinary player knows and might give, but few do.
+antarctica
+st martin
+sint maarten
+st barts
+wales
+bonaire
+yukon
+anguilla
+channel islands
+england
+montserrat
+cook islands
+nunavut
+azores
+madeira
+midway
+northwest territories
+zanzibar
+northern territory
+western sahara
+french west indies
+australian capital territory
+
+[lure]
+# The "clever" picks: Macau for the player who skips Hong Kong, the Faroes for the one who skips Greenland, and
+# the bit of France in South America.
+macau
+faroe islands
+french guiana
+
+[gem]
+# Real, checkable and fun to learn: Norway's Arctic islands with the seed vault, Napoleon's last island, the Bounty
+# mutineers' island, the most remote inhabited island on Earth, the bit of France next to Newfoundland, a Spanish
+# city on the African coast, Australia's island of red crabs, and the tiny island linked to New Zealand.
+svalbard
+st helena
+pitcairn islands
+tristan da cunha
+st pierre and miquelon
+ceuta
+christmas island
+niue
+
+[deep]
+# Hand-written answers few players have heard of: these score 90 like a real find.
+tokelau
+norfolk island
+cocos islands
+wallis and futuna
+mayotte
+ascension island
+british indian ocean territory
+south georgia
+aland
+saba
+sint eustatius
+wake island
+melilla
+
+[add]
+# Territories the list was missing. Canada's and Australia's territories are territories of a country by name; the
+# exclaves (a piece of one country cut off from it, often surrounded by another) fit the question as Ceuta,
+# Melilla and Alaska already do. Left out on purpose, as disputed or as ordinary parts of a country: Taiwan, Tibet,
+# Crimea, Kashmir, Palestine, Northern Cyprus, Guantanamo Bay, Corsica, Sicily, Sardinia, Tasmania, Quebec.
+Yukon|yukon territory
+Northwest Territories|nwt
+Nunavut
+Northern Territory
+Australian Capital Territory
+Jervis Bay Territory|jervis bay
+Andaman and Nicobar Islands|andaman islands|nicobar islands|andaman and nicobar
+Lakshadweep
+Kaliningrad|kaliningrad oblast
+Nakhchivan|nakhichevan|naxcivan
+Cabinda
+Llivia
+Busingen|busingen am hochrhein
+Baarle-Hertog
+Campione d'Italia|campione
+Bouvet Island|bouvet|bouvetoya
+Peter I Island|peter the first island
+Chilean Antarctic Territory|chilean antarctica|antartica chilena
+Channel Islands
+French West Indies|french antilles
+Dutch Caribbean|caribbean netherlands|netherlands antilles|dutch antilles|bes islands
+# Main islands, short forms, older names and the Spanish and native names people use.
+us virgin islands|st thomas|saint thomas|st croix|saint croix|st john|danish west indies|islas virgenes
+british virgin islands|tortola|virgin gorda
+french polynesia|bora bora|moorea|marquesas islands
+northern mariana islands|cnmi|tinian|mariana islands|marianas
+american samoa|pago pago|tutuila
+easter island|rapa nui|isla de pascua
+falkland islands|malvinas|islas malvinas
+canary islands|islas canarias
+french guiana|guayana francesa
+cayman islands|islas caiman
+greenland|kalaallit nunaat
+guernsey|alderney|sark
+sint maarten|st maarten|saint maarten
+st pierre and miquelon|miquelon
+tristan da cunha|tristan
+cocos islands|cocos|cocos keeling
+british indian ocean territory|chagos|chagos archipelago|biot
+akrotiri and dhekelia|akrotiri|dhekelia
+navassa island|navassa
+clipperton island|clipperton
+french southern and antarctic lands|kerguelen|kerguelen islands|crozet islands|crozet|taaf
+heard island and mcdonald islands|heard island|mcdonald islands
+
+[drop]
+# Sovereign countries, not territories (they came in as the owners of Greenland and Aruba).
+denmark
+netherlands
+# Junk spellings from the data.
+british antarctic territory|bat
+navassa island|lavash|lavash island
+
+[show]
+reunion|Réunion
+curacao|Curaçao
+aland|Åland Islands
+galapagos islands|Galápagos Islands
+turks and caicos|Turks and Caicos Islands
+st pierre and miquelon|Saint Pierre and Miquelon
+st helena|Saint Helena
+midway|Midway Atoll

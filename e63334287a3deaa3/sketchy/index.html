@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE, off since Sketchy was released (December 2026). Set SK_PREVIEW back to true to make it a private preview
+   again: then it opens only in a browser holding the flag (sessionStorage or localStorage 'sketchy:preview' = '1'), on
+   localhost, or, while SK_PREVIEW_INVITES is true, from an invite link (#sk-<room>); anyone else is sent to the Back Room.
+   Page-only gating like Hemlock's: it is not security. */
+window.SK_PREVIEW = false;
+window.SK_PREVIEW_INVITES = true;
+(function () {
+  if (!window.SK_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('sketchy:preview') === '1' || localStorage.getItem('sketchy:preview') === '1'; } catch (e) {}
+  if (!ok && window.SK_PREVIEW_INVITES && /^#sk-[a-z0-9-]{1,17}$/.test(location.hash)) ok = true;
+  if (ok) { try { sessionStorage.setItem('sketchy:preview', '1'); } catch (e) {} return; }
+  window.SK_LOCKED = true;
+  location.replace('/e63334287a3deaa3/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Sketchy</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2536b8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@600;700;800;900&display=swap">
+<script src="/e63334287a3deaa3/stats.js" data-game="sketchy" data-board="off" defer></script> <!-- play time for the Back Room (see README); no Leaderboards entry yet -->
+<style>
+/* Sketchy: draw a word, everyone else guesses it in the chat (see README: Sketchy). One page, plus words.js. */
+:root{
+  --bg:#2536b8;--bg2:#1b288f;--ink:#1d2140;--ink2:#5a5f80;--ink3:#9095b0;--paper:#fff;--line:#e3e5f0;
+  --yel:#ffd43b;--grn:#2fbf71;--grnBg:#dcf7e8;--blu:#3a6bff;--org:#ff8a1f;--red:#ff4d5e;--pur:#8b5cf6;
+  --hand:'Gochi Hand',cursive;--f:'Nunito',system-ui,sans-serif;
+  --r:14px;--sh:0 6px 0 rgba(10,16,70,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 40c10-14 22 14 32 0s22 14 32 0'/%3E%3Cpath d='M150 30l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Ccircle cx='60' cy='150' r='16'/%3E%3Cpath d='M140 130l40 40M180 130l-40 40'/%3E%3Cpath d='M110 200c0-12 18-12 18 0s-18 12-18 0'/%3E%3Cpath d='M20 100l14-14 14 14-14 14z'/%3E%3Cpath d='M170 90q15-25 30 0'/%3E%3C/svg%3E"),radial-gradient(1200px 700px at 50% -10%,#3448d8,transparent 70%)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column}
+
+/* ---------- menu ---------- */
+#menu{overflow-y:auto;align-items:center;padding:max(18px,env(safe-area-inset-top)) 14px 30px}
+.menuIn{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.logo{font-family:var(--hand);font-weight:400;color:#fff;font-size:clamp(64px,17vw,92px);line-height:.9;margin:6px 0 0;letter-spacing:.01em;text-shadow:0 5px 0 rgba(10,16,70,.45);display:flex;align-items:center;gap:6px}
+.logo .y{color:var(--yel)}
+.logo svg{width:.62em;height:.62em;transform:rotate(-8deg) translateY(-4px)}
+.tag{color:#dfe4ff;margin:-6px 0 4px;font-weight:800;font-size:16px;text-align:center}
+.pre{background:rgba(255,212,59,.18);color:var(--yel);border:1px dashed rgba(255,212,59,.6);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.panel{width:100%;background:var(--paper);border-radius:18px;box-shadow:var(--sh);padding:16px}
+#name{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:800;font-size:18px;outline:0;background:#f7f8fc}
+#name:focus,#room:focus{border-color:var(--blu)}
+.avPick{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;margin:12px 0}
+.avPick .col{display:flex;flex-direction:column;gap:6px}
+.arr{width:44px;height:34px;border:0;border-radius:10px;background:#eef0fa;font-weight:900;font-size:18px;color:var(--ink2)}
+.arr:hover{background:#e1e5fb;color:var(--ink)}
+.avMid{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+#avBig{width:120px;height:120px}
+#avDice{position:absolute;right:calc(50% - 82px);bottom:22px;width:32px;height:32px;border-radius:50%;border:0;background:#eef0fa;font-size:16px}
+.avLbl{font-size:11px;font-weight:900;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:900;font-size:16px;background:#eef0fa;color:var(--ink);box-shadow:0 4px 0 rgba(10,16,70,.18);transition:transform .08s,filter .12s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(10,16,70,.18)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.big{width:100%;font-size:22px;padding:13px 16px;margin-top:8px}
+.btn.go{background:var(--grn);color:#fff;box-shadow:0 5px 0 #1d8a4f}
+.btn.alt{background:var(--blu);color:#fff;box-shadow:0 5px 0 #2546b8}
+.btn.yel{background:var(--yel);color:#3a2c00;box-shadow:0 5px 0 #c9a10c}
+.btn.small{font-size:13px;padding:7px 11px;box-shadow:0 3px 0 rgba(10,16,70,.18)}
+.joinRow{display:flex;gap:8px;margin-top:12px}
+#room{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;outline:0;background:#f7f8fc}
+.msg{min-height:20px;margin:10px 0 0;font-weight:700;color:var(--ink2);font-size:14px;text-align:center}
+.msg.err{color:#d42a3a}
+.how h2{margin:0 0 8px;font-family:var(--hand);font-weight:400;font-size:28px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.how li{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--ink2);font-size:15px;line-height:1.3}
+.how li b{color:var(--ink)}
+.how li i{font-style:normal;flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#eef0fa;font-size:16px}
+
+/* ---------- game ---------- */
+#bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+#bar .chip{background:var(--paper);border-radius:12px;box-shadow:0 4px 0 rgba(10,16,70,.35);height:46px;display:flex;align-items:center}
+#clockChip{width:46px;justify-content:center;position:relative;flex:0 0 auto}
+#clockChip svg{position:absolute;inset:5px;width:36px;height:36px;transform:rotate(-90deg)}
+#clockChip circle{fill:none;stroke-width:4}
+#clock{position:relative;font-weight:900;font-size:15px}
+#clockChip.low #clock{color:var(--red)}
+#roundChip{padding:0 12px;font-weight:900;font-size:14px;white-space:nowrap;flex:0 0 auto}
+#wordChip{flex:1;min-width:0;justify-content:center;flex-direction:column;padding:2px 10px;overflow:hidden}
+#wordHint{font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase;line-height:1.1}
+#word{font-weight:900;font-size:22px;letter-spacing:.06em;white-space:nowrap;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:clip}
+#word .bl{display:inline-block;min-width:.66em;text-align:center;border-bottom:3px solid var(--ink);margin:0 .12em;line-height:1}
+#word .sp{display:inline-block;width:.8em}
+#word .cnt{font-size:12px;color:var(--ink3);margin-left:6px;letter-spacing:0;vertical-align:super}
+#word.got{color:var(--grn)}
+.barBtns{display:flex;gap:6px;flex:0 0 auto}
+.barBtns button{height:46px;min-width:46px;border:0;border-radius:12px;background:var(--paper);box-shadow:0 4px 0 rgba(10,16,70,.35);font-weight:900;font-size:14px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:5px}
+.barBtns button svg{width:20px;height:20px}
+#main{flex:1;min-height:0;display:grid;gap:10px;padding:0 10px 10px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom));
+  grid-template-columns:220px minmax(0,1fr) 300px;grid-template-areas:"players stage chat"}
+#players{grid-area:players;background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);overflow-y:auto;min-height:0}
+#stageCol{grid-area:stage;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+#stageBox{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center}
+#stage{position:relative;background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;touch-action:none;width:100%;aspect-ratio:4/3}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;image-rendering:auto}
+#stage.drawing #cv{cursor:none}
+#cur{position:absolute;left:0;top:0;border:2px solid rgba(0,0,0,.55);box-shadow:0 0 0 1px rgba(255,255,255,.8);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);display:none}
+#cur.fill{border-radius:4px;width:18px!important;height:18px!important;border-style:dashed}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(22,30,110,.72);color:#fff;text-align:center;padding:16px;overflow-y:auto;opacity:1;transition:opacity .2s}
+#ov.off{opacity:0;pointer-events:none}
+#ov.top{align-items:flex-start}
+#ov h2{font-family:var(--hand);font-weight:400;font-size:clamp(28px,5vw,44px);margin:0 0 10px;line-height:1.05}
+#ov p{margin:6px 0;font-weight:800}
+#ov .sub{color:#c9d0ff;font-size:14px}
+.choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.choices button{border:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:900;font-size:clamp(16px,2.4vw,22px);padding:12px 18px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.choices button:hover{background:var(--yel)}
+.choices button small{display:block;font-size:11px;color:var(--ink3);font-weight:800;letter-spacing:.06em}
+.reveal{min-width:min(360px,90%);background:rgba(16,22,84,.88);padding:16px 22px;border-radius:18px}
+.reveal .w{color:var(--yel);font-size:clamp(26px,4vw,40px);font-weight:900;margin:2px 0 12px;font-family:var(--f)}
+.pts{list-style:none;padding:0;margin:0 auto;max-width:320px;display:grid;gap:3px;text-align:left}
+.pts li{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:15px;padding:2px 8px;border-radius:8px}
+.pts li b{color:#7dff9f}.pts li b.z{color:#ff9aa5}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:12px 0 6px}
+.podium .pl{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px}
+.podium .blk{width:100%;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;font-family:var(--hand);font-size:34px;padding-top:4px;color:#3a2c00}
+.podium .pl canvas{width:56px;height:56px}
+.podium .nm{font-weight:900;font-size:14px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium .sc{font-size:12px;color:#c9d0ff;font-weight:800}
+.banner{font-family:var(--hand);font-size:clamp(40px,8vw,72px)!important;color:var(--yel)}
+/* lobby settings card */
+.lob{background:#fff;color:var(--ink);border-radius:16px;padding:14px;width:min(560px,100%);text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.25);margin:auto}
+.lob h3{margin:0 0 2px;font-size:20px;font-weight:900}
+.lob .who{margin:0 0 10px;color:var(--ink2);font-weight:700;font-size:13px}
+.lob .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px}
+body.tall .lob .grid{grid-template-columns:1fr 1fr}
+.lob label.f{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase}
+.lob select{border:2px solid var(--line);border-radius:10px;padding:6px 8px;font-weight:800;font-size:15px;background:#f7f8fc;color:var(--ink);text-transform:none;letter-spacing:0}
+.lob select:disabled,.lob textarea:disabled{opacity:.8;cursor:default}
+.lob .tl{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;margin:12px 0 5px;display:flex;justify-content:space-between;align-items:center}
+.lob .tl span{text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink2)}
+.topics{display:flex;flex-wrap:wrap;gap:6px}
+.topics button{border:2px solid var(--line);background:#f7f8fc;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;color:var(--ink2)}
+.topics button.on{background:#e6edff;border-color:var(--blu);color:#1c3fc4}
+.topics button.all.on{background:var(--yel);border-color:#e0b400;color:#3a2c00}
+.topics button:disabled{cursor:default}
+.lob textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:7px 10px;font-weight:700;font-size:14px;background:#f7f8fc;resize:vertical;min-height:42px;height:42px;outline:0}
+.lob textarea:focus{border-color:var(--blu)}
+.ck{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;margin-top:6px;color:var(--ink2)}
+.ck input{width:18px;height:18px}
+.inv{display:flex;gap:8px;align-items:center;margin-top:12px;background:#f2f4fb;border-radius:12px;padding:8px 10px}
+.inv code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:13px;color:var(--ink2);font-family:var(--f)}
+.lob .startRow{display:flex;gap:6px 10px;align-items:center;margin-top:10px;flex-wrap:wrap;position:sticky;bottom:-16px;background:#fff;padding:8px 0 12px;border-top:1px solid var(--line)}
+.lob .startRow .btn{flex:1}
+.lob .note{flex:1 1 100%;font-weight:800;font-size:13px;color:var(--ink2);margin:0}
+/* drawing tools */
+#tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;flex:0 0 auto}
+.tgrp{background:var(--paper);border-radius:12px;box-shadow:0 4px 0 rgba(10,16,70,.35);padding:5px;display:flex;gap:4px;align-items:center}
+#pal{display:grid;grid-template-columns:repeat(13,20px);grid-auto-rows:20px;gap:2px;padding:3px}
+#pal button{border:0;border-radius:5px;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+#pal button.on{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
+#curCol{width:36px;height:36px;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15);flex:0 0 auto}
+.tb{width:36px;height:36px;border:0;border-radius:10px;background:#f2f4fb;display:grid;place-items:center;padding:0;color:var(--ink)}
+.tb:hover{background:#e6eaf8}
+.tb.on{background:var(--yel)}
+.tb svg{width:22px;height:22px}
+.sz span{display:block;border-radius:50%;background:var(--ink)}
+#sizeBtn{display:none}
+#sizePop{position:absolute;z-index:20;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.3);padding:6px;display:flex;gap:4px}
+/* players */
+.pl-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);position:relative;cursor:pointer;min-height:56px}
+.pl-row:last-child{border-bottom:0}
+.pl-row.me .nm{color:var(--blu)}
+.pl-row.got{background:var(--grnBg)}
+.pl-row .rk{font-weight:900;font-size:13px;color:var(--ink3);width:24px;flex:0 0 auto}
+.pl-row .mid{flex:1;min-width:0;display:flex;flex-direction:column}
+.pl-row .nm{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-row .pt{font-weight:700;font-size:13px;color:var(--ink2)}
+.pl-row canvas{width:40px;height:40px;flex:0 0 auto}
+.pl-row .tagI{font-size:16px;flex:0 0 auto}
+.pl-row .vt{position:absolute;right:6px;top:4px;font-size:11px;font-weight:900;color:var(--red)}
+.pl-empty{padding:14px;color:var(--ink3);font-weight:800;font-size:14px;text-align:center}
+#pmenu{position:fixed;z-index:30;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:8px;min-width:190px}
+#pmenu .t{font-weight:900;padding:4px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+#pmenu .t canvas{width:32px;height:32px}
+#pmenu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px;font-weight:800}
+#pmenu button:hover{background:#f2f4fb}
+#pmenu button.bad{color:#d42a3a}
+/* chat */
+#chat{grid-area:chat;background:var(--paper);border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#log{flex:1;min-height:0;overflow-y:auto;padding:6px 0;font-size:14px;overscroll-behavior:contain}
+#log div{padding:3px 10px;line-height:1.3;overflow-wrap:anywhere;font-weight:600}
+#log div:nth-child(even){background:#f6f7fb}
+#log b{font-weight:900}
+#log .sys{font-weight:800}
+#log .g{color:#1e9a57}#log .b{color:#2f5be0}#log .o{color:#d07000}#log .r{color:#d42a3a}#log .p{color:#7c4ddb}
+#log .hid{background:#e8faef!important}
+#log .hid::before{content:"guessed only · ";font-size:11px;color:#1e9a57;font-weight:900}
+#chatForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+#chatIn{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;font-weight:700;outline:0;background:#f7f8fc}
+#chatIn:focus{border-color:var(--blu)}
+#chatForm button{border:0;border-radius:10px;background:var(--blu);color:#fff;font-weight:900;padding:0 12px}
+#rate{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:2}
+#rate button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px}
+#rate button.on{background:var(--yel)}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#111633;color:#fff;font-weight:800;padding:9px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+
+/* phone held upright: the picture full width, then players and chat side by side */
+body.tall #bar{gap:6px;padding:6px}
+body.tall #bar .chip,body.tall .barBtns button{height:40px}
+body.tall #clockChip{width:40px}
+body.tall #clockChip svg{inset:3px}
+body.tall #roundChip{display:none}
+body.tall .barBtns button{min-width:40px;padding:0 8px}
+body.tall .barBtns .lbl{display:none}
+body.tall #word{font-size:18px}
+body.tall #main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stage stage" "players chat";gap:8px;padding:0 6px 6px}
+body.tall #stageBox{flex:0 0 auto}
+body.tall #pal{grid-template-columns:repeat(13,minmax(0,1fr));grid-auto-rows:20px;width:100%}
+body.tall #tools{gap:5px}
+body.tall .tgrp.palG{flex:1 1 100%}
+body.tall .tb{width:36px;height:36px}
+body.tall .pl-row{min-height:44px;padding:5px 7px;gap:6px}
+body.tall .pl-row canvas{width:30px;height:30px}
+body.tall .pl-row .rk{display:none}
+body.tall .pl-row .nm{font-size:13px}
+body.tall .pl-row .pt{font-size:12px}
+body.tall #log{font-size:13px}
+body.tall #log div{padding:2px 7px}
+body.tall #chatForm{padding:5px;gap:4px}
+body.tall #chatForm button{padding:0 9px}
+/* phone held sideways: players, picture, chat in a row; the picture sized from the height */
+body.land #bar{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px;gap:6px}
+body.land #bar .chip,body.land .barBtns button{height:36px}
+body.land #clockChip{width:36px}
+body.land #clockChip svg{inset:2px;width:32px;height:32px}
+body.land #word{font-size:17px}
+body.land #wordHint{display:none}
+body.land .barBtns .lbl{display:none}
+body.land #main{grid-template-columns:128px var(--sw,auto) minmax(0,1fr);gap:6px;padding-top:0}
+body.land #stageBox{flex:1}
+body.land #pal{grid-template-columns:repeat(13,15px);grid-auto-rows:15px;gap:1px;padding:3px}
+body.land .tgrp{padding:3px}
+body.land .tb{width:30px;height:30px}
+body.land .tb svg{width:18px;height:18px}
+body.land #curCol{display:none}
+body.land #tools{gap:4px;flex-wrap:nowrap}
+body.land .szG{display:none}
+body.land #sizeBtn{display:grid}
+body.land .pl-row{min-height:36px;padding:3px 5px;gap:5px}
+body.land .pl-row canvas{width:24px;height:24px}
+body.land .pl-row .rk,body.land .pl-row .tagI{display:none}
+body.land .pl-row .nm{font-size:12px}
+body.land .pl-row .pt{font-size:11px}
+body.land #log{font-size:12px}
+body.land #log div{padding:2px 6px}
+body.land #chatForm{padding:4px}
+body.land #chatIn{padding:6px 8px}
+body.land #ov h2{font-size:26px;margin-bottom:4px}
+body.land .lob{padding:10px}
+@media (prefers-reduced-motion:reduce){#ov,#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="menu" class="screen">
+  <div class="menuIn">
+    <h1 class="logo">Sketch<span class="y">y</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32l3-9L27 7l6 6-16 16z" fill="#ffd43b" stroke="#1d2140" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 23l6 6M8 32l5-1-4-4z" fill="#1d2140" stroke="#1d2140" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 10l6 6" stroke="#1d2140" stroke-width="2.5"/></svg></h1>
+    <p class="tag">Draw it. Guess it. Laugh about it.</p>
+    <div class="panel">
+      <input id="name" maxlength="16" placeholder="Your name" autocomplete="off" spellcheck="false" aria-label="Your name">
+      <div class="avPick" aria-label="Your look">
+        <div class="col"><button class="arr" data-p="e" data-d="-1" aria-label="Previous eyes">‹</button><button class="arr" data-p="m" data-d="-1" aria-label="Previous mouth">‹</button><button class="arr" data-p="c" data-d="-1" aria-label="Previous colour">‹</button></div>
+        <div class="avMid"><canvas id="avBig" width="240" height="240"></canvas><button id="avDice" type="button" title="Random look" aria-label="Random look">🎲</button><span class="avLbl">Eyes · Mouth · Colour</span></div>
+        <div class="col"><button class="arr" data-p="e" data-d="1" aria-label="Next eyes">›</button><button class="arr" data-p="m" data-d="1" aria-label="Next mouth">›</button><button class="arr" data-p="c" data-d="1" aria-label="Next colour">›</button></div>
+      </div>
+      <button id="quick" class="btn big go" type="button">Play!</button>
+      <button id="create" class="btn big alt" type="button">Create private room</button>
+      <div class="joinRow"><input id="room" maxlength="20" placeholder="Room code" autocomplete="off" spellcheck="false" aria-label="Room code"><button id="joinRoom" class="btn" type="button">Join</button></div>
+      <p id="netMsg" class="msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="panel how">
+      <h2>How to play</h2>
+      <ol>
+        <li><i>✏️</i><span><b>Take turns drawing.</b> When it's your go, pick one of the words and draw it. No letters or numbers!</span></li>
+        <li><i>💬</i><span><b>Everyone else guesses in the chat.</b> Wrong guesses cost nothing, and you'll be told when you're close.</span></li>
+        <li><i>⚡</i><span><b>Guess fast for more points.</b> The artist scores when people get it. Letters show up as hints as time runs out.</span></li>
+        <li><i>🏆</i><span><b>Most points after the last round wins.</b> Private rooms let you pick the topics, time, rounds and your own words.</span></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div id="game" class="screen" hidden>
+  <header id="bar">
+    <div class="chip" id="clockChip"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#e6e8f3"/><circle id="clockRing" cx="18" cy="18" r="15" stroke="#3a6bff" stroke-dasharray="94.25" stroke-dashoffset="0" stroke-linecap="round"/></svg><span id="clock">–</span></div>
+    <div class="chip" id="roundChip">Lobby</div>
+    <div class="chip" id="wordChip"><div id="wordHint">Waiting</div><div id="word"></div></div>
+    <div class="barBtns">
+      <button id="sndBtn" type="button" title="Sound on/off" aria-label="Sound on/off"></button>
+      <button id="inviteBtn" type="button" title="Copy the invite link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span class="lbl">Invite</span></button>
+      <button id="leaveBtn" type="button" title="Leave the room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span class="lbl">Leave</span></button>
+    </div>
+  </header>
+  <div id="main">
+    <aside id="players" aria-label="Players"></aside>
+    <section id="stageCol">
+      <div id="stageBox">
+        <div id="stage">
+          <canvas id="cv" width="800" height="600" aria-label="Drawing"></canvas>
+          <div id="cur"></div>
+          <div id="rate" hidden><button id="likeBtn" type="button" title="Nice drawing!" aria-label="Like the drawing">👍</button><button id="dislikeBtn" type="button" title="Not a fan" aria-label="Dislike the drawing">👎</button></div>
+          <div id="ov"></div>
+        </div>
+      </div>
+      <div id="tools" hidden>
+        <div class="tgrp palG"><div id="pal"></div></div>
+        <div id="curCol" title="Your colour"></div>
+        <div class="tgrp szG" id="sizes"></div>
+        <div class="tgrp">
+          <button class="tb" id="sizeBtn" type="button" title="Brush size" data-no-ad-refresh><span class="dot"></span></button>
+          <button class="tb" id="tBrush" type="button" title="Brush (B)" aria-label="Brush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20l1.5-4.5L16 5l3 3L8.5 18.5z"/><path d="M14 7l3 3"/></svg></button>
+          <button class="tb" id="tFill" type="button" title="Fill (F)" aria-label="Fill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 11l7-7 7 7-7 7z"/><path d="M5 11h14"/><path d="M20 15s2 2.5 2 3.6a2 2 0 0 1-4 0c0-1.1 2-3.6 2-3.6z" fill="currentColor"/></svg></button>
+          <button class="tb" id="tErase" type="button" title="Eraser (E)" aria-label="Eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 20l-4-4 10-10 6 6-8 8z"/><path d="M8 20h12M9 11l5 5"/></svg></button>
+          <button class="tb" id="tUndo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/></svg></button>
+          <button class="tb" id="tClear" type="button" title="Clear the picture" aria-label="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <aside id="chat" aria-label="Chat">
+      <div id="log" aria-live="polite"></div>
+      <form id="chatForm" autocomplete="off"><input id="chatIn" maxlength="100" placeholder="Type your guess here…" enterkeyhint="send" autocomplete="off" spellcheck="false" aria-label="Guess or chat"><button type="submit">Send</button></form>
+    </aside>
+  </div>
+  <div id="pmenu" hidden></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="words.js"></script>
+<script>
+(function(){
+'use strict';
+if(window.SK_LOCKED)return;
+
+// =====================================================================
+//  Firebase: the site's existing project and Realtime Database rules (the same as Rumble Karts and every other room
+//  game). A room lives under rooms/sk-<code>; each player writes only their own node, players/<uid>, with the n, c,
+//  x, z, h, ts the shared rules expect, so nothing in the rules or the config changes. See README: Sketchy.
+// =====================================================================
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM",
+  authDomain:"rumblekarts.firebaseapp.com",
+  databaseURL:"https://rumblekarts-default-rtdb.firebaseio.com",
+  projectId:"rumblekarts",
+  storageBucket:"rumblekarts.firebasestorage.app",
+  messagingSenderId:"910009166464",
+  appId:"1:910009166464:web:cb0f8872c8f06749fc9465"
+};
+const FIREBASE_SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+
+const PREFIX='sk';
+const MAX_ROOM=12;          // players in a room
+const LIVE_MS=15000;        // a node that hasn't written for this long is someone who's gone (a phone gone to sleep)
+const CHOOSE_MS=15000;      // time the artist has to pick a word
+const REVEAL_MS=6000;       // "the word was…" between turns
+const OVER_MS=14000;        // the podium
+const AUTO_MS=12000;        // public rooms start by themselves this long after a second player arrives
+const CHUNK=3800,MAX_CHUNKS=8,MAX_D=CHUNK*MAX_CHUNKS;  // a picture is sent as up to 8 text fields of 3,800 characters
+const CW_MAX=1200;          // characters of custom words a room can carry
+const W=800,H=600;          // the picture is always 800 x 600, whatever the screen
+
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const finN=v=>typeof v==='number'&&isFinite(v);
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const ID_RE=/^[A-Za-z0-9][\w-]{0,63}$/;
+const isId=s=>typeof s==='string'&&ID_RE.test(s);
+const int=(v,a,b,d)=>finN(v)?clamp(Math.round(v),a,b):d;
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('sketchy:'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('sketchy:'+k,v)}catch(e){}}};
+function rng(seed){let a=seed>>>0||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(arr,seed){const a=arr.slice(),r=rng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+let toastT=0;function toast(t,ms){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms||2200)}
+
+// =====================================================================
+//  Words and topics (words.js)
+// =====================================================================
+const TOPICS=window.SKETCHY_TOPICS||[];
+const TOPIC_KEYS=new Set(TOPICS.map(t=>t.k));
+// What a guess and a word are compared as: lower case, no accents, letters and digits only ("T-Rex!" -> "trex").
+function normW(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+function parseCustom(text){
+  const out=[],seen=new Set();
+  for(let w of String(text||'').split(/[,\n]/)){
+    w=w.toLowerCase().replace(/[^\p{L}\p{N} '\-]/gu,'').replace(/\s+/g,' ').trim().slice(0,30);
+    const n=normW(w);
+    if(!n||seen.has(n)||Censor.bad(w))continue;
+    seen.add(n);out.push(w);if(out.length>=300)break;
+  }
+  return out;
+}
+function poolFor(set){
+  const custom=parseCustom(set.cw);
+  if(set.co&&custom.length>=3)return custom;
+  const keys=set.tp.length?set.tp:TOPICS.map(t=>t.k),seen=new Set(),out=[];
+  for(const t of TOPICS)if(keys.indexOf(t.k)>=0)for(const w of t.w){const n=normW(w);if(!seen.has(n)){seen.add(n);out.push(w)}}
+  for(const w of custom){const n=normW(w);if(!seen.has(n)){seen.add(n);out.push(w)}}
+  return out.length?out:TOPICS[0].w.slice();
+}
+let deckKey='',deck=[];
+function deckFor(rs){
+  const k=rs.sd+'|'+JSON.stringify(rs.set);
+  if(k!==deckKey){deckKey=k;deck=shuffled(poolFor(rs.set),rs.sd)}
+  return deck;
+}
+// the words offered to the artist this turn: the next few cards of the room's shuffled deck
+function choicesFor(rs){const d=deckFor(rs),out=[];for(let i=0;i<rs.set.wc;i++)out.push(d[(rs.dk+i)%d.length]);return out}
+function topicOf(w){for(const t of TOPICS)if(t.w.indexOf(w)>=0)return t;return null}
+// The word travels between players lightly scrambled, so it isn't sitting in plain text for anyone peeking at the
+// database. This is not security: a determined player could still find it.
+function obf(word,tn){const s=unescape(encodeURIComponent(word)),k='sk'+tn+'~'+(G.room||'');let o='';for(let i=0;i<s.length;i++)o+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));return btoa(o)}
+function deobf(code,tn){try{const s=atob(code),k='sk'+tn+'~'+(G.room||'');let o='';for(let i=0;i<s.length;i++)o+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));return decodeURIComponent(escape(o)).slice(0,40)}catch(e){return''}}
+
+// =====================================================================
+//  Chat filter. Every message is cleaned before it is sent and again when it arrives (a broken or hostile copy of
+//  the page could send anything). Rude words are starred out; links, emails and phone numbers are removed. The word
+//  list is the name filter's (namefilter.js) plus chat words, kept in ROT13 like the rest of the site so this file
+//  doesn't read as a list of swear words. WORST words are found anywhere in a word or spelled out with spaces
+//  ("f u c k"); WORDS at the start of a word; EXACT only as a whole word (so "class" and "Dickens" are fine).
+// =====================================================================
+const Censor=(function(){
+  const rot=w=>w.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97));
+  const WORST=['shpx','fuvg','avtt','snttbg','juber','ovgpu','zbgureshpx','cbea','encr','encvfg','uvgyre','pbpxfhpx','oybjwbo','phag','fyhg','ergneq','jnax','qvyqb','betnfz','unaqwbo','wvmm','chffl'].map(rot);
+  const WORDS=['nffubyr','onfgneq','gjng','cravf','intvan','xxx','fcrez','pyvg','qvpxurnq','uragnv','shx','snt','puvax','fcvp','xvxr','qlxr','genaal','jrgonpx','tbbx','ornare','ahqr','ubeal','zvys','cvff','gvggl','obbo','ahgfnp','fpebghz','zbyrfg','anmv','fuvgr','crqbcuvy'].map(rot);
+  const EXACT=['nff','nffrf','qvpx','qvpxf','pbpx','pbpxf','gvgf','frk','frkl','ubr','ubrf','phz','nany','jgs','fgsh','xlf','gjngf','nefr','pbba','fzhg','rebgvp','ubzb','arteb','fyntf','ovgpurf','fyhgf'].map(rot);
+  // ordinary words that contain or start like one of the above; taken out before looking
+  const SAFE=['grape','drape','trapez','scrape','therap','parapet','scunthorpe','cockpit','cocktail','peacock','hancock','shitake','shiitake','spicy','spice','spick','pussycat','pussywillow','analys','dickens','fagus'];
+  const LEET={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','8':'b','@':'a','$':'s','!':'i','|':'l','+':'t'};
+  function norm(tok){let o='';for(const ch of tok.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))o+=LEET[ch]||ch;return o.replace(/[^a-z]/g,'').replace(/(.)\1{2,}/g,'$1')}
+  function unsafe(t){for(const s of SAFE)if(s)t=t.split(s).join('_');return t}
+  function badTok(t){
+    if(!t)return false;
+    const u=unsafe(t);
+    for(const w of WORST)if(u.indexOf(w)>=0)return true;
+    for(const w of WORDS)if(u.indexOf(w)===0)return true;
+    if(EXACT.indexOf(t)>=0)return true;
+    return false;
+  }
+  const star=s=>s.charAt(0)+'*'.repeat(Math.max(2,Math.min(8,s.length-1)));
+  function clean(text){
+    let s=String(text==null?'':text).replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯﻿]/g,'').replace(/\s+/g,' ').trim().slice(0,100);
+    // links, emails, @handles and phone numbers
+    s=s.replace(/\b(?:https?:\/\/|www\.)\S+/gi,'[link]').replace(/\b[\w.-]+\.(?:com|net|org|gg|io|co|me|ly|tv|xyz|app|dev|link|site|online|info|us|uk)\b\S*/gi,'[link]')
+       .replace(/\S+@\S+\.\S+/g,'[email]').replace(/(?:\+?\d[\s().-]*){7,}/g,'[number]');
+    const toks=s.split(' ');
+    for(let i=0;i<toks.length;i++)if(badTok(norm(toks[i])))toks[i]=star(toks[i]);
+    // spelled out a letter at a time: "f u c k", "s h i t"
+    for(let i=0;i<toks.length;){
+      let j=i;while(j<toks.length&&norm(toks[j]).length===1)j++;
+      if(j-i>=3){const joined=toks.slice(i,j).map(norm).join('');if(WORST.some(w=>unsafe(joined).indexOf(w)>=0)||badTok(joined))for(let k=i;k<j;k++)toks[k]='*'}
+      i=Math.max(j,i+1);
+    }
+    return toks.join(' ');
+  }
+  function bad(text){return clean(text)!==String(text).replace(/\s+/g,' ').trim().slice(0,100)}
+  return{clean,bad};
+})();
+function cleanName(n){n=String(n||'').replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);if(window.NameFilter)n=NameFilter.clean(n);if(Censor.bad(n))n='Player';return n||'Player'}
+
+// =====================================================================
+//  Avatars: a round face, one of 12 colours, 10 eyes and 10 mouths, sent as one number c*100+e*10+m.
+// =====================================================================
+const AV_COLS=['#ff5b5b','#ff9f40','#ffd43b','#7bd65a','#2fbf71','#38c6d9','#4d8dff','#7a5cff','#c45cff','#ff6fb5','#b07a45','#9aa3b5'];
+function avParts(av){av=int(av,0,1199,0);return{c:Math.floor(av/100)%12,e:Math.floor(av/10)%10,m:av%10}}
+function drawAvatar(cv,av){
+  const ctx=cv.getContext('2d'),S=cv.width,p=avParts(av),k=S/100;
+  ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,100,100);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(50,93,30,5,0,0,7);ctx.fill();
+  ctx.fillStyle=AV_COLS[p.c];ctx.strokeStyle='#1d2140';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(50,10);ctx.bezierCurveTo(80,9,90,32,89,54);ctx.bezierCurveTo(88,80,72,90,50,90);ctx.bezierCurveTo(27,90,11,80,11,54);ctx.bezierCurveTo(11,31,22,11,50,10);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(34,28,9,5,-.5,0,7);ctx.fill();
+  const ink='#1d2140';ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.lineWidth=3.5;
+  const eye=(x,y)=>{switch(p.e){
+    case 0:ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();break;
+    case 1:ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,8.5,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x+2,y+1,4,0,7);ctx.fill();break;
+    case 2:ctx.beginPath();ctx.arc(x,y+3,6,Math.PI*1.1,Math.PI*1.9);ctx.stroke();break;
+    case 3:ctx.beginPath();ctx.moveTo(x-6,y+1);ctx.lineTo(x+6,y+1);ctx.stroke();break;
+    case 4:ctx.beginPath();ctx.arc(x,y+2,4,0,7);ctx.fill();ctx.beginPath();x<50?(ctx.moveTo(x-8,y-9),ctx.lineTo(x+6,y-4)):(ctx.moveTo(x+8,y-9),ctx.lineTo(x-6,y-4));ctx.stroke();break;
+    case 5:ctx.beginPath();ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5);ctx.stroke();break;
+    case 6:ctx.fillStyle='#ff3b6b';ctx.beginPath();ctx.moveTo(x,y+7);ctx.bezierCurveTo(x-12,y-2,x-4,y-10,x,y-3);ctx.bezierCurveTo(x+4,y-10,x+12,y-2,x,y+7);ctx.fill();ctx.fillStyle=ink;break;
+    case 7:ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,2.5,0,7);ctx.fill();break;
+    case 8:if(x<50){ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill()}else{ctx.beginPath();ctx.arc(x,y+3,6,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}break;
+    case 9:ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();if(x<50){ctx.beginPath();ctx.moveTo(x+8,y);ctx.lineTo(100-x-8,y);ctx.stroke()}ctx.lineWidth=3.5;break;
+  }};
+  eye(37,45);eye(63,45);
+  ctx.fillStyle=ink;
+  switch(p.m){
+    case 0:ctx.beginPath();ctx.arc(50,60,11,.15*Math.PI,.85*Math.PI);ctx.stroke();break;
+    case 1:ctx.beginPath();ctx.moveTo(37,61);ctx.quadraticCurveTo(50,82,63,61);ctx.closePath();ctx.fill();ctx.fillStyle='#ff7a8a';ctx.beginPath();ctx.ellipse(50,71,6,3.5,0,0,7);ctx.fill();break;
+    case 2:ctx.beginPath();ctx.moveTo(41,67);ctx.lineTo(59,67);ctx.stroke();break;
+    case 3:ctx.beginPath();ctx.ellipse(50,68,5,6.5,0,0,7);ctx.fill();break;
+    case 4:ctx.beginPath();ctx.arc(50,62,10,.15*Math.PI,.85*Math.PI);ctx.stroke();ctx.fillStyle='#ff7a8a';ctx.beginPath();ctx.ellipse(54,72,4.5,5.5,0,0,7);ctx.fill();ctx.stroke();break;
+    case 5:ctx.beginPath();ctx.moveTo(42,68);ctx.quadraticCurveTo(53,72,60,62);ctx.stroke();break;
+    case 6:ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect?ctx.roundRect(38,61,24,11,4):ctx.rect(38,61,24,11);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(46,61);ctx.lineTo(46,72);ctx.moveTo(54,61);ctx.lineTo(54,72);ctx.stroke();break;
+    case 7:ctx.beginPath();ctx.arc(50,74,10,1.15*Math.PI,1.85*Math.PI);ctx.stroke();break;
+    case 8:ctx.beginPath();ctx.moveTo(40,64);ctx.quadraticCurveTo(45,70,50,64);ctx.quadraticCurveTo(55,70,60,64);ctx.stroke();break;
+    case 9:ctx.beginPath();ctx.moveTo(38,67);ctx.quadraticCurveTo(44,62,50,67);ctx.quadraticCurveTo(56,72,62,67);ctx.stroke();break;
+  }
+  if(p.e!==6&&p.m!==7){ctx.fillStyle='rgba(255,90,120,.35)';ctx.beginPath();ctx.ellipse(27,58,6,4,0,0,7);ctx.ellipse(73,58,6,4,0,0,7);ctx.fill()}
+}
+function avCanvas(av,px){const c=document.createElement('canvas');c.width=c.height=px||80;drawAvatar(c,av);return c}
+
+// =====================================================================
+//  Sound: a few small blips made on the spot (no files).
+// =====================================================================
+let AC=null,soundOn=store.get('snd','1')==='1';
+function beep(f,d,type,vol,delay){
+  if(!soundOn)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.12,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}
+}
+const SFX={
+  join(){beep(660,.12,'triangle',.1);beep(880,.14,'triangle',.08,.08)},
+  leave(){beep(440,.14,'triangle',.08);beep(330,.16,'triangle',.07,.09)},
+  guess(){beep(784,.12,'sine',.12);beep(1047,.18,'sine',.12,.09)},
+  mine(){[523,659,784,1047].forEach((f,i)=>beep(f,.18,'triangle',.13,i*.08))},
+  close(){beep(520,.08,'square',.05);beep(520,.08,'square',.05,.1)},
+  tick(){beep(1200,.04,'square',.035)},
+  turn(){beep(392,.14,'triangle',.1);beep(523,.2,'triangle',.1,.12)},
+  chat(){beep(980,.05,'sine',.04)},
+  over(){[523,659,784,659,784,1047].forEach((f,i)=>beep(f,.22,'triangle',.12,i*.12))},
+  pick(){beep(880,.08,'sine',.1)}
+};
+function drawSnd(){$('sndBtn').innerHTML=soundOn?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
+
+// =====================================================================
+//  The picture. A drawing is one text string of operations, each ended with ';':
+//    S<colour><size><x><y><dx dy>…  a brush stroke: colour and size one character each, the first point as two
+//                                   two-character numbers, then each further point as a step of -31..31 in x and y,
+//                                   one character each (longer steps are split)
+//    F<colour><x><y>                a fill
+//  The last stroke has no ';' while it is still being drawn. Strings only ever grow while someone draws, so a
+//  watcher can keep drawing from where it got to; when the string shrinks (undo, clear) it starts again.
+// =====================================================================
+const PAL=['#ffffff','#c2c2c2','#ef1f1f','#ff7a00','#ffe100','#4cd02a','#00c2a8','#1fa3ff','#2b3bdc','#9b2fd6','#ff5fb0','#ffbe94','#a0662d',
+           '#000000','#555555','#8a0f0f','#c24a00','#c29b00','#1f7a12','#00796b','#0b5c9e','#14196e','#561178','#a3195b','#d9845c','#5a3414'];
+const SIZES=[4,9,16,26,40];
+const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const B64I={};for(let i=0;i<64;i++)B64I[B64[i]]=i;
+const e2=v=>B64[(v>>6)&63]+B64[v&63];
+const d2=(s,i)=>{const a=B64I[s[i]],b=B64I[s[i+1]];return a==null||b==null?-1:a*64+b};
+function parseOps(D){
+  const parts=D.split(';'),ops=[];
+  for(let i=0;i<parts.length;i++){
+    const s=parts[i],live=i===parts.length-1;
+    if(!s)continue;
+    if(s[0]==='S'&&s.length>=7){
+      const c=B64I[s[1]],z=B64I[s[2]];let x=d2(s,3),y=d2(s,5);
+      if(c==null||c>=PAL.length||z==null||z>=SIZES.length||x<0||y<0)continue;
+      const pts=[x,y];
+      for(let j=7;j+1<s.length;j+=2){const a=B64I[s[j]],b=B64I[s[j+1]];if(a==null||b==null)break;x=clamp(x+a-32,0,W);y=clamp(y+b-32,0,H);pts.push(x,y)}
+      ops.push({t:'S',c,z,pts,done:!live});
+    }else if(s[0]==='F'&&s.length>=6){
+      const c=B64I[s[1]],x=d2(s,2),y=d2(s,4);
+      if(c==null||c>=PAL.length||x<0||y<0||x>=W||y>=H)continue;
+      ops.push({t:'F',c,x,y,done:true});
+    }
+  }
+  return ops;
+}
+const cv=$('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+const Paint={
+  str:'',ops:[],oi:0,pi:0,
+  reset(){this.str='';this.ops=[];this.oi=0;this.pi=0;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H)},
+  // set the picture to D; instant draws all of it now (a late joiner, an undo), otherwise step() draws it over a few frames
+  set(D,instant){
+    if(D===this.str)return;
+    if(!D.startsWith(this.str)){this.reset();instant=true}
+    this.str=D;this.ops=parseOps(D);
+    if(this.oi>this.ops.length){this.reset();this.str=D;this.ops=parseOps(D);instant=true}
+    if(instant)this.step(Infinity);
+  },
+  pending(){let n=0;for(let i=this.oi;i<this.ops.length;i++){const o=this.ops[i];n+=o.t==='F'?10:(o.pts.length/2-(i===this.oi?this.pi:0))}return n},
+  step(budget){
+    while(budget>0&&this.oi<this.ops.length){
+      const o=this.ops[this.oi];
+      if(o.t==='F'){floodFill(o.x,o.y,PAL[o.c]);this.oi++;this.pi=0;budget-=10;continue}
+      const p=o.pts,n=p.length/2;
+      ctx.strokeStyle=ctx.fillStyle=PAL[o.c];ctx.lineWidth=SIZES[o.z];ctx.lineCap='round';ctx.lineJoin='round';
+      if(this.pi===0){ctx.beginPath();ctx.arc(p[0],p[1],SIZES[o.z]/2,0,Math.PI*2);ctx.fill();this.pi=1;budget--}
+      // each segment is its own stroke, so the picture comes out the same however the points arrived
+      if(this.pi<n){
+        const end=Math.min(n,this.pi+Math.max(1,Math.ceil(budget)));
+        for(let k=this.pi;k<end;k++){ctx.beginPath();ctx.moveTo(p[k*2-2],p[k*2-1]);ctx.lineTo(p[k*2],p[k*2+1]);ctx.stroke()}
+        budget-=end-this.pi;this.pi=end;
+      }
+      if(this.pi>=n){if(o.done){this.oi++;this.pi=0}else break}
+    }
+  }
+};
+// A scanline flood fill on the 800 x 600 picture. Colours close to the one clicked count as the same, so the soft
+// edge of a line doesn't leave a pale ring.
+function floodFill(x0,y0,hex){
+  const img=ctx.getImageData(0,0,W,H),d=new Uint32Array(img.data.buffer);
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  const fill=(255<<24)|(b<<16)|(g<<8)|r;
+  const start=d[y0*W+x0];
+  const sr=start&255,sg=(start>>8)&255,sb=(start>>16)&255;
+  if(Math.abs(sr-r)+Math.abs(sg-g)+Math.abs(sb-b)<12)return;
+  const TOL=110;
+  const seen=new Uint8Array(W*H);
+  const same=i=>{if(seen[i])return false;const c=d[i];return Math.abs((c&255)-sr)+Math.abs(((c>>8)&255)-sg)+Math.abs(((c>>16)&255)-sb)<=TOL};
+  const stack=[x0,y0];
+  while(stack.length){
+    const y=stack.pop();let x=stack.pop();
+    let i=y*W+x;
+    while(x>0&&same(i-1)){x--;i--}
+    let up=false,dn=false;
+    while(x<W&&same(i)){
+      d[i]=fill;seen[i]=1;
+      if(y>0){if(same(i-W)){if(!up){stack.push(x,y-1);up=true}}else up=false}
+      if(y<H-1){if(same(i+W)){if(!dn){stack.push(x,y+1);dn=true}}else dn=false}
+      x++;i++;
+    }
+  }
+  ctx.putImageData(img,0,0);
+}
+
+// =====================================================================
+//  Drawing (the artist's side)
+// =====================================================================
+const Pen={
+  tool:'brush',col:13,size:1,ops:[],live:'',lx:0,ly:0,down:false,pid:null,sentT:0,sendTimer:0,dirty:false,full:false,
+  D(){return this.ops.join('')+this.live},
+  canDraw(){return G.rs&&G.rs.ph==='draw'&&G.rs.dr===Net.uid&&Net.refs},
+  begin(x,y){
+    if(this.D().length>MAX_D-200){if(!this.full)toast('The picture is full. Undo or clear to draw more.');this.full=true;return false}
+    this.full=false;
+    if(this.tool==='fill'){this.ops.push('F'+B64[this.col]+e2(x)+e2(y)+';');this.changed(true);return false}
+    const c=this.tool==='eraser'?0:this.col;
+    this.live='S'+B64[c]+B64[this.size]+e2(x)+e2(y);this.lx=x;this.ly=y;this.down=true;this.changed();return true;
+  },
+  move(x,y){
+    if(!this.down)return;
+    let dx=x-this.lx,dy=y-this.ly;const dist=Math.hypot(dx,dy);
+    if(dist<(SIZES[this.size]>12?3:2))return;
+    if(this.live.length>MAX_D/2){this.end();this.begin(x,y);return}
+    const steps=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/31);
+    let px=this.lx,py=this.ly;
+    for(let s=1;s<=steps;s++){const nx=Math.round(this.lx+dx*s/steps),ny=Math.round(this.ly+dy*s/steps);this.live+=B64[nx-px+32]+B64[ny-py+32];px=nx;py=ny}
+    this.lx=x;this.ly=y;this.changed();
+  },
+  end(){if(!this.down)return;this.down=false;this.ops.push(this.live+';');this.live='';this.changed(true)},
+  undo(){if(this.down||!this.ops.length)return;this.ops.pop();this.changed(true)},
+  clear(){if(this.down)this.end();if(!this.ops.length)return;this.ops=[];this.changed(true)},
+  resetFor(){this.ops=[];this.live='';this.down=false;this.full=false},
+  changed(now){
+    Paint.set(this.D(),false);Paint.step(Infinity);
+    this.dirty=true;
+    const wait=Math.max(0,90-(performance.now()-this.sentT));
+    clearTimeout(this.sendTimer);
+    if(now||wait===0)this.send();else this.sendTimer=setTimeout(()=>this.send(),wait);
+  },
+  send(){
+    if(!this.dirty||!Net.refs||!G.rs)return;
+    this.dirty=false;this.sentT=performance.now();
+    const D=this.D(),o={gt:G.rs.tn};
+    for(let i=0;i<MAX_CHUNKS;i++){const part=D.slice(i*CHUNK,(i+1)*CHUNK);if(part!==(this.sent[i]||'')){o['g'+i]=part||null;this.sent[i]=part}}
+    Net.upd(o);
+  },
+  sent:[]
+};
+function canvasXY(e){const r=cv.getBoundingClientRect();return[clamp(Math.round((e.clientX-r.left)*W/r.width),0,W-1),clamp(Math.round((e.clientY-r.top)*H/r.height),0,H-1)]}
+cv.addEventListener('pointerdown',e=>{
+  if(!Pen.canDraw()||e.button>0)return;
+  e.preventDefault();
+  if(document.activeElement===$('chatIn')&&matchMedia('(pointer:coarse)').matches)$('chatIn').blur();
+  const [x,y]=canvasXY(e);
+  if(Pen.begin(x,y)){Pen.pid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+});
+cv.addEventListener('pointermove',e=>{
+  moveCursor(e);
+  if(!Pen.down||e.pointerId!==Pen.pid)return;
+  if(!Pen.canDraw()){Pen.end();return}
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of (evs.length?evs:[e])){const [x,y]=canvasXY(ev);Pen.move(x,y)}
+});
+const penUp=e=>{if(Pen.down&&e.pointerId===Pen.pid)Pen.end()};
+cv.addEventListener('pointerup',penUp);cv.addEventListener('pointercancel',penUp);cv.addEventListener('lostpointercapture',penUp);
+cv.addEventListener('pointerleave',()=>{$('cur').style.display='none'});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+function moveCursor(e){
+  const c=$('cur');
+  if(!Pen.canDraw()||e.pointerType!=='mouse'){c.style.display='none';return}
+  const r=cv.getBoundingClientRect(),s=$('stage').getBoundingClientRect(),px=SIZES[Pen.size]*r.width/W;
+  c.style.display='block';c.className=Pen.tool==='fill'?'fill':'';
+  c.style.width=c.style.height=Math.max(6,px)+'px';c.style.left=(e.clientX-s.left)+'px';c.style.top=(e.clientY-s.top)+'px';
+}
+
+// the tool bar
+function buildTools(){
+  const pal=$('pal');
+  PAL.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.title=c;b.setAttribute('aria-label','Colour '+(i+1));b.dataset.c=i;pal.appendChild(b)});
+  pal.onclick=e=>{const b=e.target.closest('button');if(!b)return;Pen.col=+b.dataset.c;if(Pen.tool==='eraser')Pen.tool='brush';drawToolState()};
+  const sz=$('sizes');
+  SIZES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='tb sz';b.dataset.s=i;b.title='Size '+(i+1);b.setAttribute('aria-label','Brush size '+(i+1));b.innerHTML='<span style="width:'+Math.max(4,Math.round(s*.6))+'px;height:'+Math.max(4,Math.round(s*.6))+'px"></span>';sz.appendChild(b)});
+  sz.onclick=e=>{const b=e.target.closest('button');if(!b)return;Pen.size=+b.dataset.s;if(Pen.tool==='fill')Pen.tool='brush';drawToolState()};
+  $('sizeBtn').onclick=e=>{e.stopPropagation();Pen.size=(Pen.size+1)%SIZES.length;if(Pen.tool==='fill')Pen.tool='brush';drawToolState()};
+  $('tBrush').onclick=()=>{Pen.tool='brush';drawToolState()};
+  $('tFill').onclick=()=>{Pen.tool='fill';drawToolState()};
+  $('tErase').onclick=()=>{Pen.tool='eraser';drawToolState()};
+  $('tUndo').onclick=()=>Pen.undo();
+  $('tClear').onclick=()=>Pen.clear();
+  drawToolState();
+}
+function drawToolState(){
+  for(const b of $('pal').children)b.classList.toggle('on',+b.dataset.c===Pen.col);
+  for(const b of $('sizes').children)b.classList.toggle('on',+b.dataset.s===Pen.size);
+  $('tBrush').classList.toggle('on',Pen.tool==='brush');$('tFill').classList.toggle('on',Pen.tool==='fill');$('tErase').classList.toggle('on',Pen.tool==='eraser');
+  $('curCol').style.background=PAL[Pen.col];
+  const s=Math.max(4,Math.round(SIZES[Pen.size]*.5));$('sizeBtn').innerHTML='<span style="display:block;border-radius:50%;background:'+(Pen.tool==='eraser'?'#999':PAL[Pen.col]==='#ffffff'?'#ccc':PAL[Pen.col])+';width:'+s+'px;height:'+s+'px"></span>';
+}
+
+// =====================================================================
+//  Network. Each player's node, rooms/sk-<code>/players/<uid>:
+//    n, c, x, z, h, ts  what the shared rules expect (name, avatar colour, x z h always 0, last write in server time)
+//    av  avatar number   j  join time   m  their last few chat lines (JSON)   gk  "<turn>.<ms>" when they guessed it
+//    vk  who they vote to kick          vt  "<turn>:<1|-1>" thumbs up or down for the picture
+//    wp  "<turn>|<word>" the artist's pick (lightly scrambled)   gt, g0…g7  the artist's picture and its turn
+//    rs, he  the host only: the room's state (JSON, see cleanRS) and the host's term
+//  Values in other players' nodes are untrusted and are checked as they're read.
+// =====================================================================
+const NET_BLOCKED='Couldn\'t reach the game server. If you\'re on a school or work network it may be blocking it; try another network.';
+function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
+const Net={
+  ready:false,uid:null,db:null,offset:0,refs:null,nodes:new Map(),loaded:false,j:0,hbT:0,
+  now(){return Date.now()+this.offset},
+  async init(){
+    if(this.ready)return;
+    if(!window.firebase||!firebase.database){
+      try{await loadScript(FIREBASE_SDK+'firebase-app-compat.js');await loadScript(FIREBASE_SDK+'firebase-auth-compat.js');await loadScript(FIREBASE_SDK+'firebase-database-compat.js')}
+      catch(e){throw new Error('Could not reach the game server. Check your connection.')}
+    }
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    const slow=setTimeout(()=>setMsg('Still connecting…'),8000);
+    try{await withTimeout((a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth()),25000,'Connecting to the game server timed out. Check your connection.')}
+    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console.':'Sign-in failed: '+(err.message||c))}
+    finally{clearTimeout(slow)}
+    this.uid=firebase.auth().currentUser.uid;this.db=firebase.database();
+    await new Promise(res=>{setTimeout(res,3000);this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()})});
+    this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
+    this.ready=true;
+  },
+  base(){return{n:myName(),c:AV_COLS[avParts(myAv).c],x:0,z:0,h:0,ts:Math.round(this.now()),av:myAv,j:this.j}},
+  async count(room){
+    const s=await this.db.ref('rooms/'+room+'/players').once('value');let n=0;
+    s.forEach(c=>{const v=c.val();if(c.key!==this.uid&&v&&this.now()-(+v.ts||0)<LIVE_MS)n++});
+    return n;
+  },
+  async join(room){
+    this.loaded=false;this.nodes.clear();
+    const others=await withTimeout(this.count(room),10000,NET_BLOCKED);
+    if(others>=MAX_ROOM)throw new Error('That room is full ('+MAX_ROOM+' players). Try another code.');
+    const roomRef=this.db.ref('rooms/'+room);
+    this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
+    this.j=Math.round(this.now());
+    try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
+    catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database turned the game down ('+(e.code||e.message||'permission denied')+').')}
+    this.refs.me.onDisconnect().remove();
+    const up=s=>{if(s.key!==this.uid&&isId(s.key))onNode(s.key,s.val())};
+    this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
+    this.refs.players.on('child_removed',s=>{if(s.key!==this.uid)onNodeGone(s.key)});
+    const players=this.refs.players;players.once('value',()=>{if(this.refs&&this.refs.players===players){this.loaded=true;tick()}});
+  },
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
+  leave(){
+    if(this.refs){const r=this.refs;try{r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    this.refs=null;this.nodes.clear();this.loaded=false;
+  }
+};
+// a node as this page uses it: only known fields, each checked
+function cleanNode(v){
+  if(!isObj(v))return null;
+  const o={n:cleanName(str(v.n,40)),av:int(v.av,0,1199,0),j:int(v.j,0,1e14,0),ts:int(v.ts,0,1e14,0),he:int(v.he,0,1e6,0),rs:str(v.rs,8000),
+    m:str(v.m,3000),gk:str(v.gk,40),vk:isId(v.vk)?v.vk:'',vt:str(v.vt,40),wp:str(v.wp,200),gt:int(v.gt,0,1e9,-1),g:''};
+  let g='';for(let i=0;i<MAX_CHUNKS;i++){const p=v['g'+i];if(typeof p!=='string'||!p)break;g+=p.slice(0,CHUNK)}o.g=g;
+  return o;
+}
+
+// =====================================================================
+//  The room's state, kept by the host (the player who has been in the room longest) in its own node as rs.
+// =====================================================================
+const DEF_SET={r:3,t:80,wc:3,hn:2,tp:[],cw:'',co:0};
+function cleanSet(s){
+  s=isObj(s)?s:{};
+  const tp=Array.isArray(s.tp)?s.tp.filter(k=>typeof k==='string'&&TOPIC_KEYS.has(k)):[];
+  return{r:int(s.r,1,10,3),t:int(s.t,20,240,80),wc:int(s.wc,1,5,3),hn:int(s.hn,0,5,2),tp:tp.length>=TOPICS.length?[]:[...new Set(tp)],cw:str(s.cw,CW_MAX),co:s.co?1:0};
+}
+function cleanRS(o){
+  if(!isObj(o))return null;
+  const ph=['lobby','choose','draw','reveal','over'].indexOf(o.ph)>=0?o.ph:null;if(!ph)return null;
+  const ids=a=>Array.isArray(a)?a.filter(isId).slice(0,24):[];
+  const nmap=(m,a,b)=>{const r={};if(isObj(m))for(const k in m)if(isId(k)&&finN(m[k]))r[k]=clamp(Math.round(m[k]),a,b);return r};
+  const num=v=>finN(v)?v:0;
+  return{id:int(o.id,0,1e12,0),ph,pub:o.pub?1:0,set:cleanSet(o.set),sd:int(o.sd,1,2147483647,1),dk:int(o.dk,0,1e7,0),rn:int(o.rn,0,99,0),tn:int(o.tn,0,1e9,0),
+    dr:isId(o.dr)?o.dr:'',ord:ids(o.ord),oi:int(o.oi,-1,30,0),t0:num(o.t0),ends:num(o.ends),as:num(o.as),aw:str(o.aw,200),wr:str(o.wr,60),
+    sc:nmap(o.sc,0,1e6),gd:nmap(o.gd,0,3e5),lt:nmap(o.lt,0,1e4),kk:ids(o.kk),msg:int(o.msg,0,9,0),hv:int(o.hv,0,1e6,0)};
+}
+function newLobby(pub){return{id:1,ph:'lobby',pub:pub?1:0,set:Object.assign({},DEF_SET,{tp:[]}),sd:1,dk:0,rn:0,tn:0,dr:'',ord:[],oi:0,t0:0,ends:0,as:0,aw:'',wr:'',sc:{},gd:{},lt:{},kk:[],msg:0,hv:0}}
+
+const G={screen:'menu',room:null,isPublic:false,host:false,he:0,rs:null,hostUid:null,myGuessTn:-1,lastTn:-1,lastPh:'',seenMsg:new Map(),
+  mySeq:0,myMsgs:[],names:new Map(),avs:new Map(),muted:new Set(),myVk:'',myVt:'',lastTickSec:-1,sentWp:-1,sendRate:[],lastSent:'',seenGk:new Map(),seenVk:new Map(),seenVt:new Map(),roundShown:-1};
+let myAv=store.get('av',null)==null?-1:int(+store.get('av',''),0,1199,-1);if(myAv<0){myAv=Math.floor(Math.random()*12)*100+Math.floor(Math.random()*10)*10+Math.floor(Math.random()*10);store.set('av',myAv)}
+function myName(){return cleanName(store.get('name','')||'')}
+
+function liveIds(){
+  const out=[];const now=Net.now(),kk=G.rs?G.rs.kk:[];
+  if(Net.refs&&kk.indexOf(Net.uid)<0)out.push({uid:Net.uid,j:Net.j,n:myName(),av:myAv});
+  for(const [k,v] of Net.nodes)if(now-v.ts<LIVE_MS&&kk.indexOf(k)<0)out.push({uid:k,j:v.j,n:v.n,av:v.av});
+  out.sort((a,b)=>a.j-b.j||(a.uid<b.uid?-1:1));
+  return out;
+}
+const isLive=uid=>uid===Net.uid?!!Net.refs:(()=>{const v=Net.nodes.get(uid);return !!v&&Net.now()-v.ts<LIVE_MS&&(!G.rs||G.rs.kk.indexOf(uid)<0)})();
+const nameOf=uid=>uid===Net.uid?myName():(Net.nodes.get(uid)||{}).n||G.names.get(uid)||'Someone';
+const avOf=uid=>uid===Net.uid?myAv:(Net.nodes.has(uid)?Net.nodes.get(uid).av:(G.avs.get(uid)||0));
+
+// The host: the live player with the highest host term who has published a state; with none, whoever joined first.
+function elect(){
+  let best=null,bh=-1,bj=Infinity;
+  const consider=(uid,he,j)=>{if(he>bh||(he===bh&&(j<bj||(j===bj&&uid<best)))){best=uid;bh=he;bj=j}};
+  if(Net.refs)consider(Net.uid,G.host?G.he:0,Net.j);
+  for(const [k,v] of Net.nodes){if(!isLive(k))continue;consider(k,v.rs?v.he:0,v.j)}
+  return best;
+}
+function curRS(){
+  if(G.host)return G.rs;
+  const h=G.hostUid&&Net.nodes.get(G.hostUid);if(!h||!h.rs)return G.rs;
+  try{return cleanRS(JSON.parse(h.rs))||G.rs}catch(e){return G.rs}
+}
+function pubRS(){if(!G.host||!G.rs)return;G.rs.id++;Net.upd({rs:JSON.stringify(G.rs),he:G.he});applyRS()}
+
+// what the artist is drawing this turn (the host and every guesser read it the same way)
+function turnWord(rs){
+  if(!rs||!(rs.ph==='draw'||rs.ph==='reveal'))return'';
+  if(rs.ph==='reveal'&&rs.wr)return rs.wr;
+  if(rs.dr===Net.uid&&G.myWord&&G.myWord.tn===rs.tn)return G.myWord.w;
+  const n=Net.nodes.get(rs.dr);
+  if(n&&n.wp){const i=n.wp.indexOf('|');if(+n.wp.slice(0,i)===rs.tn){const w=deobf(n.wp.slice(i+1),rs.tn);if(w)return w}}
+  return rs.aw?deobf(rs.aw,rs.tn):'';
+}
+function gkOf(uid,tn){
+  const s=uid===Net.uid?(G.myGuessTn===tn?tn+'.'+G.myGuessMs:''):(Net.nodes.get(uid)||{}).gk;
+  if(!s)return -1;const [t,ms]=s.split('.');return +t===tn&&finN(+ms)?clamp(+ms,0,3e5):-1;
+}
+const round5=v=>Math.round(v/5)*5;
+
+// ---------- the host's rules ----------
+function hostTick(){
+  const rs=G.rs;if(!rs)return;
+  const now=Net.now(),live=liveIds(),liveSet=new Set(live.map(p=>p.uid));
+  let ch=false;
+  // votes to kick: once enough of the others agree, that player is out of the room
+  const votes=new Map();
+  for(const p of live){const v=p.uid===Net.uid?G.myVk:(Net.nodes.get(p.uid)||{}).vk;if(v&&v!==p.uid&&liveSet.has(v)){votes.set(v,(votes.get(v)||0)+1)}}
+  for(const [t,n] of votes){if(n>=kickNeed(live.length)&&rs.kk.indexOf(t)<0){rs.kk.push(t);if(rs.kk.length>20)rs.kk.shift();ch=true}}
+  switch(rs.ph){
+    case'lobby':
+      if(rs.pub){
+        if(live.length>=2){if(!rs.as){rs.as=now+AUTO_MS;ch=true}else if(now>=rs.as){startGame(rs,live,now);ch=true}}
+        else if(rs.as){rs.as=0;ch=true}
+      }
+      break;
+    case'choose':{
+      if(live.length<2){toLobby(rs,1);ch=true;break}
+      if(!liveSet.has(rs.dr)){nextTurn(rs,live,now);ch=true;break}
+      const n=rs.dr===Net.uid?null:Net.nodes.get(rs.dr);
+      const picked=rs.dr===Net.uid?(G.myWord&&G.myWord.tn===rs.tn):(n&&n.wp&&+n.wp.split('|')[0]===rs.tn);
+      if(picked||now>=rs.ends){
+        if(!picked){const c=choicesFor(rs);rs.aw=obf(c[Math.floor(Math.random()*c.length)],rs.tn)}
+        rs.ph='draw';rs.t0=now;rs.ends=now+rs.set.t*1000;rs.gd={};rs.hv=0;ch=true;
+      }
+      break;}
+    case'draw':{
+      const T=rs.set.t*1000;
+      for(const p of live){if(p.uid===rs.dr||p.uid in rs.gd)continue;const ms=gkOf(p.uid,rs.tn);if(ms>=0){rs.gd[p.uid]=Math.min(ms,T);ch=true}}
+      const others=live.filter(p=>p.uid!==rs.dr);
+      const allIn=others.length>0&&others.every(p=>p.uid in rs.gd);
+      if(!liveSet.has(rs.dr)||allIn||now>=rs.ends||live.length<2){endTurn(rs,others,now);ch=true}
+      break;}
+    case'reveal':if(now>=rs.ends){nextTurn(rs,live,now);ch=true}break;
+    case'over':if(now>=rs.ends){toLobby(rs,0);ch=true}break;
+  }
+  if(ch)pubRS();
+}
+function kickNeed(n){return Math.max(2,Math.ceil((n-1)/2))}
+function startGame(rs,live,now){
+  rs.sc={};for(const p of live)rs.sc[p.uid]=0;
+  rs.sd=1+Math.floor(Math.random()*2147483000);rs.dk=0;rs.rn=1;rs.ord=live.map(p=>p.uid).slice(0,MAX_ROOM);rs.oi=-1;rs.as=0;rs.msg=0;
+  rs.dk=-rs.set.wc;   // nextTurn moves it on to the first cards
+  nextTurn(rs,live,now,true);
+}
+function nextTurn(rs,live,now){
+  const liveSet=new Set(live.map(p=>p.uid));
+  if(live.length<2){toLobby(rs,1);return}
+  let oi=rs.oi+1;
+  while(oi<rs.ord.length&&!liveSet.has(rs.ord[oi]))oi++;
+  if(oi>=rs.ord.length){
+    rs.rn++;
+    if(rs.rn>rs.set.r){rs.ph='over';rs.t0=now;rs.ends=now+OVER_MS;rs.dr='';return}
+    rs.ord=live.map(p=>p.uid).slice(0,MAX_ROOM);oi=0;
+  }
+  for(const p of live)if(!(p.uid in rs.sc))rs.sc[p.uid]=0;
+  // keep the scores small: forget players who've left, beyond the 16 best
+  const keys=Object.keys(rs.sc);if(keys.length>16){keys.filter(k=>!liveSet.has(k)).sort((a,b)=>rs.sc[a]-rs.sc[b]).slice(0,keys.length-16).forEach(k=>delete rs.sc[k])}
+  rs.oi=oi;rs.dr=rs.ord[oi];rs.tn++;rs.dk+=rs.set.wc;rs.ph='choose';rs.t0=now;rs.ends=now+CHOOSE_MS;rs.aw='';rs.wr='';rs.gd={};rs.lt={};
+}
+function endTurn(rs,others,now){
+  const T=rs.set.t*1000,word=turnWord(rs);
+  rs.lt={};let sum=0;const possible=new Set(others.map(p=>p.uid));
+  for(const uid in rs.gd){possible.add(uid);const pts=round5(60+440*(1-rs.gd[uid]/T));rs.lt[uid]=pts;rs.sc[uid]=(rs.sc[uid]||0)+pts;sum+=pts}
+  for(const uid of possible)if(!(uid in rs.lt))rs.lt[uid]=0;
+  const dp=Object.keys(rs.gd).length?round5(sum/Math.max(1,possible.size)):0;
+  if(rs.dr){rs.lt[rs.dr]=dp;rs.sc[rs.dr]=(rs.sc[rs.dr]||0)+dp}
+  rs.wr=word.slice(0,60);rs.ph='reveal';rs.t0=now;rs.ends=now+REVEAL_MS;
+}
+function toLobby(rs,msg){rs.ph='lobby';rs.as=0;rs.dr='';rs.ord=[];rs.oi=0;rs.gd={};rs.lt={};rs.aw='';rs.wr='';rs.msg=msg||0;rs.rn=0}
+function hostSet(k,v){
+  if(!G.host||!G.rs||G.rs.ph!=='lobby')return;
+  const s=Object.assign({},G.rs.set);s[k]=v;G.rs.set=cleanSet(s);pubRS();drawLobby(true);
+}
+
+// ---------- what every player does with the state ----------
+function onNode(uid,raw){
+  const v=cleanNode(raw);if(!v){onNodeGone(uid);return}
+  const had=Net.nodes.has(uid),old=Net.nodes.get(uid);
+  Net.nodes.set(uid,v);G.names.set(uid,v.n);G.avs.set(uid,v.av);
+  if(!had&&Net.loaded&&Net.now()-v.ts<LIVE_MS){sysLine('<b>'+esc(v.n)+'</b> joined the room','b');SFX.join()}
+  if(!had)G.seenMsg.set(uid,maxSeq(v.m));     // don't replay what they said before we arrived
+  else readMsgs(uid,v);
+  // votes to kick and thumbs, said once each
+  if(v.vk&&v.vk!==(old&&old.vk)&&G.rs){const live=liveIds();const n=live.filter(p=>(p.uid===Net.uid?G.myVk:(Net.nodes.get(p.uid)||{}).vk)===v.vk).length;
+    sysLine('<b>'+esc(v.n)+'</b> is voting to kick <b>'+esc(nameOf(v.vk))+'</b> ('+n+'/'+kickNeed(live.length)+')','p')}
+  if(v.vt&&v.vt!==(old&&old.vt)&&G.rs){const [t,s]=v.vt.split(':');if(+t===G.rs.tn&&had)sysLine('<b>'+esc(v.n)+'</b> '+(s==='1'?'liked':'didn\'t like')+' the drawing',s==='1'?'g':'r')}
+  if(G.rs&&uid===G.rs.dr&&(G.rs.ph==='draw'||G.rs.ph==='reveal')&&v.gt===G.rs.tn)Paint.set(v.g,!had);
+  if(uid===G.hostUid)applyRS();
+  checkGuesses();schedUI();
+}
+function onNodeGone(uid){
+  const v=Net.nodes.get(uid);if(!v)return;
+  Net.nodes.delete(uid);
+  if(Net.loaded&&!(G.rs&&G.rs.kk.indexOf(uid)>=0))sysLine('<b>'+esc(v.n)+'</b> left the room','r'),SFX.leave();
+  tick();schedUI();
+}
+function checkGuesses(){
+  const rs=G.rs;if(!rs||rs.ph!=='draw')return;
+  for(const [uid] of Net.nodes){
+    if(uid===rs.dr)continue;
+    const ms=gkOf(uid,rs.tn),key=uid+'@'+rs.tn;
+    if(ms>=0&&!G.seenGk.has(key)){G.seenGk.set(key,1);sysLine('<b>'+esc(nameOf(uid))+'</b> guessed the word!','g');SFX.guess()}
+  }
+}
+function applyRS(){
+  const rs=curRS();if(!rs)return;
+  // what was last applied, kept apart from G.rs: the host changes its own state object in place
+  const prev=G.seen;G.rs=rs;G.seen={tn:rs.tn,ph:rs.ph,msg:rs.msg};
+  if(rs.kk.indexOf(Net.uid)>=0){kicked();return}
+  if(prev&&prev.ph==='lobby'&&rs.ph!=='lobby'){G.seenGk.clear();sysLine('The game has started!','b')}
+  if(!prev||prev.tn!==rs.tn){
+    // a new turn
+    Paint.reset();Pen.resetFor();Pen.sent=[];G.myVt='';
+    if(rs.ph==='choose'||rs.ph==='draw'){
+      if(rs.dr===Net.uid){Net.upd({gt:rs.tn,g0:null,g1:null,g2:null,g3:null,g4:null,g5:null,g6:null,g7:null,vt:null});SFX.turn()}
+      if(prev)sysLine('<b>'+esc(nameOf(rs.dr))+'</b> is drawing now!','b');
+    }
+  }
+  if((rs.ph==='draw'||rs.ph==='reveal')&&rs.dr!==Net.uid){const n=Net.nodes.get(rs.dr);if(n&&n.gt===rs.tn)Paint.set(n.g,!prev||prev.tn!==rs.tn)}
+  if(!prev||prev.ph!==rs.ph)layout();
+  if(prev&&prev.ph!==rs.ph){
+    if(rs.ph==='reveal'){if(Pen.down)Pen.end();sysLine('The word was <b>'+esc(rs.wr)+'</b>','g')}
+    if(rs.ph==='over')SFX.over();
+    if(rs.ph==='lobby'&&rs.msg===1)sysLine('Not enough players to keep going. Back to the lobby.','o');
+    if(rs.ph==='draw'&&rs.dr!==Net.uid)SFX.pick();
+  }
+  checkGuesses();
+  schedUI();
+}
+function kicked(){
+  try{sessionStorage.setItem('sketchy:kicked:'+G.room,String(Date.now()))}catch(e){}
+  leaveRoom();setMsg('You were removed from that room.',true);
+}
+
+// the turn's hints: letters shown to guessers as time runs out, in the same order for everyone
+function hintMask(rs,word){
+  const letters=[];for(let i=0;i<word.length;i++)if(/[\p{L}\p{N}]/u.test(word[i]))letters.push(i);
+  const cap=Math.max(0,Math.min(rs.set.hn,Math.ceil(letters.length/2)-1));
+  const T=rs.set.t*1000,el=Net.now()-rs.t0;
+  const shown=Math.min(cap,Math.floor(clamp(el/T,0,1)*(rs.set.hn+1)));
+  const order=shuffled(letters,hashStr(rs.sd+':'+rs.tn));
+  return new Set(order.slice(0,shown));
+}
+
+// =====================================================================
+//  Chat and guesses
+// =====================================================================
+function maxSeq(m){let mx=0;try{const a=JSON.parse(m||'[]');if(Array.isArray(a))for(const x of a)if(Array.isArray(x)&&finN(x[0]))mx=Math.max(mx,x[0])}catch(e){}return mx}
+function readMsgs(uid,v){
+  let a;try{a=JSON.parse(v.m||'[]')}catch(e){return}
+  if(!Array.isArray(a))return;
+  let seen=G.seenMsg.get(uid)||0;
+  for(const x of a.slice(-8)){
+    if(!Array.isArray(x)||!finN(x[0])||x[0]<=seen)continue;
+    seen=x[0];
+    const text=Censor.clean(str(x[1],120)),kind=x[2]===1?1:0,tn=int(x[3],0,1e9,-1);
+    if(!text||G.muted.has(uid))continue;
+    const rs=G.rs;
+    // messages from the artist and from those who've guessed are only for others who know the word
+    if(kind===1&&rs&&rs.ph==='draw'&&rs.tn===tn&&!knowsWord(rs))continue;
+    chatLine(uid,text,kind===1);
+    SFX.chat();
+  }
+  G.seenMsg.set(uid,seen);
+}
+function knowsWord(rs){return rs.dr===Net.uid||G.myGuessTn===rs.tn}
+function sendMsg(text,kind){
+  G.mySeq++;G.myMsgs.push([G.mySeq,text,kind,G.rs?G.rs.tn:0]);G.myMsgs=G.myMsgs.slice(-6);
+  Net.upd({m:JSON.stringify(G.myMsgs)});
+}
+// "is it a dog?" counts the same as "dog"
+function guessForm(s){return normW(String(s).toLowerCase().replace(/^\s*(is it|it's|its|it is|maybe|um+|uh+)\s+/,'').replace(/^\s*(a|an|the)\s+/,''))}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i]}for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+  return d[a.length][b.length]}
+function containsWord(text,word){const t=' '+normWords(text)+' ',w=normWords(word);return w.length>=2&&t.indexOf(' '+w+' ')>=0||normW(text).indexOf(normW(word))>=0&&normW(word).length>=4}
+function normWords(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['\-]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+$('chatForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=$('chatIn'),raw=inp.value;inp.value='';
+  let text=Censor.clean(raw);if(!text)return;
+  if(!Net.refs||!G.rs)return;
+  // a little rate limit: 4 lines every 4 seconds, and not the same line twice in a row quickly
+  const t=performance.now();G.sendRate=G.sendRate.filter(x=>t-x<4000);
+  if(G.sendRate.length>=4){toast('Slow down a little!');return}
+  if(text===G.lastSent&&t-G.lastSentT<5000){toast('You just said that.');return}
+  G.sendRate.push(t);G.lastSent=text;G.lastSentT=t;
+  const rs=G.rs,word=turnWord(rs),drawing=rs.ph==='draw'&&!!word;
+  if(drawing&&!knowsWord(rs)){
+    const g=guessForm(raw),w=normW(word);
+    if(g&&g===w){
+      const ms=Math.round(clamp(Net.now()-rs.t0,0,rs.set.t*1000));
+      G.myGuessTn=rs.tn;G.myGuessMs=ms;Net.upd({gk:rs.tn+'.'+ms});
+      sysLine('You guessed the word! It was <b>'+esc(word)+'</b>','g');SFX.mine();schedUI();return;
+    }
+    if(containsWord(raw,word)){chatLine(Net.uid,text,false,'(only you can see this)');return}
+    const gn=normW(raw);
+    if(gn.length>=3&&lev(gn,w)<=(w.length>=8?2:1)){sendMsg(text,0);chatLine(Net.uid,text,false);sysLine('<b>'+esc(text)+'</b> is close!','o');SFX.close();return}
+    sendMsg(text,0);chatLine(Net.uid,text,false);return;
+  }
+  if(drawing&&knowsWord(rs)){
+    if(containsWord(raw,word)){chatLine(Net.uid,text,true,'(not sent: no giving away the word!)');return}
+    sendMsg(text,1);chatLine(Net.uid,text,true);return;
+  }
+  sendMsg(text,0);chatLine(Net.uid,text,false);
+});
+function addLine(html,cls){
+  const log=$('log'),atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<40;
+  const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;log.appendChild(d);
+  while(log.children.length>160)log.removeChild(log.firstChild);
+  if(atEnd)log.scrollTop=log.scrollHeight;
+}
+function chatLine(uid,text,hid,note){addLine('<b>'+esc(nameOf(uid))+':</b> '+esc(text)+(note?' <span style="color:#9095b0;font-size:12px">'+esc(note)+'</span>':''),hid?'hid':'')}
+function sysLine(html,c){addLine('<span class="sys '+(c||'')+'">'+html+'</span>')}
+
+// =====================================================================
+//  Screen
+// =====================================================================
+let uiQueued=false;function schedUI(){if(!uiQueued){uiQueued=true;requestAnimationFrame(()=>{uiQueued=false;drawUI()})}}
+function drawUI(){if(G.screen!=='game')return;drawPlayers();drawBar();drawOverlay();drawToolsVis();}
+function scoreOf(uid){return G.rs&&G.rs.sc[uid]||0}
+function drawPlayers(){
+  const box=$('players'),rs=G.rs,live=liveIds();
+  const list=live.slice().sort((a,b)=>scoreOf(b.uid)-scoreOf(a.uid)||a.j-b.j);
+  const ranks=new Map();let r=0,last=null;list.forEach((p,i)=>{const s=scoreOf(p.uid);if(s!==last){r=i+1;last=s}ranks.set(p.uid,r)});
+  const key=JSON.stringify([list.map(p=>[p.uid,p.n,p.av,scoreOf(p.uid),ranks.get(p.uid)]),rs&&rs.dr,rs&&rs.ph,rs&&rs.tn,G.hostUid,[...G.muted],list.map(p=>rs&&rs.ph==='draw'&&gkOf(p.uid,rs.tn)>=0),[...votesNow()]]);
+  if(box.dataset.k===key)return;box.dataset.k=key;
+  box.textContent='';
+  const votes=votesNow();
+  for(const p of list){
+    const row=document.createElement('div');row.className='pl-row';row.dataset.uid=p.uid;
+    if(p.uid===Net.uid)row.classList.add('me');
+    if(rs&&rs.ph==='draw'&&p.uid!==rs.dr&&gkOf(p.uid,rs.tn)>=0)row.classList.add('got');
+    row.innerHTML='<span class="rk">#'+ranks.get(p.uid)+'</span>';
+    row.appendChild(avCanvas(p.av,80));
+    const mid=document.createElement('div');mid.className='mid';
+    mid.innerHTML='<span class="nm">'+esc(p.n)+(p.uid===Net.uid?' (You)':'')+'</span><span class="pt">'+scoreOf(p.uid)+' points</span>';
+    row.appendChild(mid);
+    const tags=[];if(rs&&rs.dr===p.uid&&rs.ph!=='lobby'&&rs.ph!=='over')tags.push('✏️');if(p.uid===G.hostUid&&!(rs&&rs.pub))tags.push('👑');if(G.muted.has(p.uid))tags.push('🔇');
+    if(tags.length){const t=document.createElement('span');t.className='tagI';t.textContent=tags.join('');row.appendChild(t)}
+    if(votes.get(p.uid)){const v=document.createElement('span');v.className='vt';v.textContent='kick '+votes.get(p.uid)+'/'+kickNeed(live.length);row.appendChild(v)}
+    box.appendChild(row);
+  }
+  if(list.length<2){const e=document.createElement('div');e.className='pl-empty';e.textContent=G.isPublic?'Looking for players…':'Invite friends with the link button up top!';box.appendChild(e)}
+}
+function votesNow(){const m=new Map();for(const p of liveIds()){const v=p.uid===Net.uid?G.myVk:(Net.nodes.get(p.uid)||{}).vk;if(v&&v!==p.uid)m.set(v,(m.get(v)||0)+1)}return m}
+$('players').addEventListener('click',e=>{
+  const row=e.target.closest('.pl-row');if(!row||row.dataset.uid===Net.uid)return;
+  openPMenu(row.dataset.uid,e.clientX,e.clientY);
+});
+function openPMenu(uid,x,y){
+  const m=$('pmenu'),rs=G.rs;m.innerHTML='';
+  const t=document.createElement('div');t.className='t';t.appendChild(avCanvas(avOf(uid),64));t.appendChild(document.createTextNode(nameOf(uid)));m.appendChild(t);
+  const add=(label,fn,bad)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(bad)b.className='bad';b.onclick=()=>{m.hidden=true;fn()};m.appendChild(b)};
+  add(G.muted.has(uid)?'Unmute':'Mute (hide their chat)',()=>{G.muted.has(uid)?G.muted.delete(uid):G.muted.add(uid);schedUI()});
+  if(G.host&&rs&&!rs.pub)add('Kick from the room',()=>{if(G.rs.kk.indexOf(uid)<0){G.rs.kk.push(uid);if(G.rs.kk.length>20)G.rs.kk.shift();sysLine('<b>'+esc(nameOf(uid))+'</b> was kicked by the host','r');pubRS()}},true);
+  else add(G.myVk===uid?'Take back my kick vote':'Vote to kick',()=>{G.myVk=G.myVk===uid?'':uid;Net.upd({vk:G.myVk||null});if(G.myVk){const live=liveIds();const n=[...votesNow()].find(v=>v[0]===uid);sysLine('You voted to kick <b>'+esc(nameOf(uid))+'</b> ('+(n?n[1]:1)+'/'+kickNeed(live.length)+')','p')}schedUI()},true);
+  m.hidden=false;
+  const r=m.getBoundingClientRect();m.style.left=clamp(x,6,innerWidth-r.width-6)+'px';m.style.top=clamp(y,6,innerHeight-r.height-6)+'px';
+}
+document.addEventListener('pointerdown',e=>{if(!$('pmenu').hidden&&!e.target.closest('#pmenu')&&!e.target.closest('.pl-row'))$('pmenu').hidden=true},true);
+
+function drawBar(){
+  const rs=G.rs,wd=$('word'),hint=$('wordHint');
+  if(!rs){$('roundChip').textContent='Joining…';hint.textContent='Joining';wd.textContent='';return}
+  $('roundChip').textContent=rs.ph==='lobby'?'Lobby':rs.ph==='over'?'Game over':'Round '+Math.min(rs.rn,rs.set.r)+' of '+rs.set.r;
+  const word=turnWord(rs);
+  wd.classList.remove('got');
+  if(rs.ph==='draw'&&word){
+    if(rs.dr===Net.uid){hint.textContent='Draw this';wd.textContent=word}
+    else if(G.myGuessTn===rs.tn){hint.textContent='You got it!';wd.textContent=word;wd.classList.add('got')}
+    else{
+      hint.textContent='Guess this';
+      const show=hintMask(rs,word);let h='';const lens=[];let cur=0;
+      for(let i=0;i<word.length;i++){const ch=word[i];
+        if(ch===' '){h+='<span class="sp"></span>';if(cur)lens.push(cur);cur=0}
+        else if(/[\p{L}\p{N}]/u.test(ch)){h+='<span class="bl">'+(show.has(i)?esc(ch):'&nbsp;')+'</span>';cur++}
+        else h+=esc(ch);
+      }
+      if(cur)lens.push(cur);
+      h+='<span class="cnt">'+lens.join(' ')+'</span>';
+      if(wd.dataset.h!==h){wd.innerHTML=h;wd.dataset.h=h;fitWord()}
+      return;
+    }
+  }else if(rs.ph==='reveal'){hint.textContent='The word was';wd.textContent=rs.wr}
+  else if(rs.ph==='choose'){hint.textContent=rs.dr===Net.uid?'Your turn':'Get ready';wd.textContent=rs.dr===Net.uid?'Pick a word':nameOf(rs.dr)+' is choosing'}
+  else if(rs.ph==='over'){hint.textContent='Thanks for playing';wd.textContent='Game over'}
+  else{hint.textContent=rs.pub?'Public room':'Private room';wd.textContent='Waiting to start'}
+  wd.dataset.h='';fitWord();
+}
+// long words and phrases shrink to fit the bar instead of being cut off
+function fitWord(){const wd=$('word');wd.style.fontSize='';let f=parseFloat(getComputedStyle(wd).fontSize);while(wd.scrollWidth>wd.clientWidth+1&&f>10){f-=1;wd.style.fontSize=f+'px'}}
+function drawClock(){
+  const rs=G.rs,el=$('clock'),ring=$('clockRing');
+  if(!rs||!(rs.ph==='choose'||rs.ph==='draw'||rs.ph==='reveal'||rs.ph==='over'||(rs.ph==='lobby'&&rs.as))){el.textContent='–';ring.style.strokeDashoffset=0;$('clockChip').classList.remove('low');return}
+  const end=rs.ph==='lobby'?rs.as:rs.ends,tot=rs.ph==='draw'?rs.set.t*1000:rs.ph==='choose'?CHOOSE_MS:rs.ph==='reveal'?REVEAL_MS:rs.ph==='over'?OVER_MS:AUTO_MS;
+  const left=clamp(end-Net.now(),0,tot),sec=Math.ceil(left/1000);
+  el.textContent=sec;ring.style.strokeDashoffset=(94.25*(1-left/tot)).toFixed(1);
+  ring.style.stroke=rs.ph==='draw'&&sec<=10?'#ff4d5e':'#3a6bff';
+  $('clockChip').classList.toggle('low',rs.ph==='draw'&&sec<=10);
+  if(rs.ph==='draw'&&sec<=10&&sec>0&&sec!==G.lastTickSec){G.lastTickSec=sec;SFX.tick()}
+}
+function drawToolsVis(){
+  const rs=G.rs,mine=!!rs&&rs.ph==='draw'&&rs.dr===Net.uid;
+  const was=!$('tools').hidden;
+  $('tools').hidden=!mine;$('stage').classList.toggle('drawing',mine);
+  if(was!==mine)layout();
+  const canRate=!!rs&&(rs.ph==='draw'||rs.ph==='reveal')&&rs.dr!==Net.uid&&!!rs.dr;
+  $('rate').hidden=!canRate;
+  $('likeBtn').classList.toggle('on',G.myVt===rs?.tn+':1');$('dislikeBtn').classList.toggle('on',G.myVt===rs?.tn+':-1');
+  $('chatIn').placeholder=!rs?'Type here…':rs.ph==='draw'&&rs.dr===Net.uid?'Chat with players who guessed it…':rs.ph==='draw'&&G.myGuessTn===rs.tn?'Chat with players who guessed it…':rs.ph==='draw'?'Type your guess here…':'Say something…';
+}
+function rate(v){const rs=G.rs;if(!rs||rs.dr===Net.uid)return;const s=rs.tn+':'+v;if(G.myVt===s)return;G.myVt=s;Net.upd({vt:s});sysLine('You '+(v>0?'liked':'didn\'t like')+' the drawing',v>0?'g':'r');schedUI()}
+$('likeBtn').onclick=()=>rate(1);$('dislikeBtn').onclick=()=>rate(-1);
+
+// the panel over the picture
+let ovKey='';
+function drawOverlay(force){
+  const rs=G.rs,ov=$('ov');
+  if(!rs){setOv('join','<div><h2>Joining…</h2><p class="sub">Getting the room ready</p></div>');return}
+  const now=Net.now();
+  switch(rs.ph){
+    case'lobby':drawLobby(force);return;
+    case'choose':{
+      const fresh=rs.oi===0&&now-rs.t0<2200;
+      if(fresh&&G.roundShown!==rs.rn+':'+rs.tn){setOv('round'+rs.tn,'<div><h2 class="banner">Round '+rs.rn+'</h2><p class="sub">of '+rs.set.r+'</p></div>');setTimeout(()=>{G.roundShown=rs.rn+':'+rs.tn;drawOverlay()},Math.max(50,2200-(now-rs.t0)));return}
+      if(rs.dr===Net.uid&&G.myWord&&G.myWord.tn===rs.tn){setOv('picked'+rs.tn,'<div><h2>'+esc(G.myWord.w)+'</h2><p class="sub">Get ready to draw!</p></div>');return}
+      if(rs.dr===Net.uid){
+        const k='choose'+rs.tn;if(ovKey===k)return;
+        const c=choicesFor(rs);
+        setOv(k,'<div><h2>Choose a word</h2><div class="choices">'+c.map((w,i)=>{const t=topicOf(w);return'<button type="button" data-i="'+i+'">'+esc(w)+(t?'<small>'+esc(t.e+' '+t.n)+'</small>':'<small>Custom</small>')+'</button>'}).join('')+'</div></div>');
+        ov.querySelector('.choices').onclick=e=>{const b=e.target.closest('button');if(!b)return;pickWord(c[+b.dataset.i])};
+      }else{
+        const k='wait'+rs.tn;if(ovKey===k)return;
+        setOv(k,'<div><div id="ovAv"></div><h2>'+esc(nameOf(rs.dr))+' is choosing a word…</h2><p class="sub">Get ready to guess!</p></div>');
+        $('ovAv').appendChild(avCanvas(avOf(rs.dr),160)).style.cssText='width:80px;height:80px';
+      }
+      return;}
+    case'draw':setOv('',null);return;
+    case'reveal':{
+      const k='rev'+rs.tn+'|'+JSON.stringify(rs.lt);if(ovKey===k)return;
+      const rows=Object.keys(rs.lt).sort((a,b)=>rs.lt[b]-rs.lt[a]).map(u=>'<li><span>'+esc(nameOf(u))+(u===rs.dr?' ✏️':'')+'</span><b class="'+(rs.lt[u]?'':'z')+'">+'+rs.lt[u]+'</b></li>').join('');
+      const nobody=!Object.keys(rs.gd).length;
+      setOv(k,'<div class="reveal"><p class="sub">'+(nobody?'Nobody got it! ':'')+'The word was</p><div class="w">'+esc(rs.wr||'?')+'</div><ul class="pts">'+rows+'</ul></div>');
+      return;}
+    case'over':{
+      const k='over'+rs.tn+'|'+JSON.stringify(rs.sc);if(ovKey===k)return;
+      const ranked=Object.keys(rs.sc).sort((a,b)=>rs.sc[b]-rs.sc[a]).slice(0,3);
+      const place=[1,0,2].filter(i=>ranked[i]);
+      const hs=[150,110,80],bg=['#ffd43b','#cfd6e6','#e3a36b'];
+      // equal scores share a place
+      const rk=ranked.map(u=>1+Object.keys(rs.sc).filter(v=>rs.sc[v]>rs.sc[u]).length);
+      const tie=ranked.length>1&&rk[1]===1;
+      let h='<div><h2>'+(tie?'It\'s a tie!':ranked[0]===Net.uid?'You win!':esc(nameOf(ranked[0]||''))+' wins!')+'</h2><div class="podium">';
+      for(const i of place){const r=rk[i]-1;h+='<div class="pl" data-u="'+esc(ranked[i])+'"><span class="nm">'+esc(nameOf(ranked[i]))+'</span><span class="sc">'+rs.sc[ranked[i]]+' pts</span><div class="blk" style="height:'+hs[r]*.6+'px;background:'+bg[r]+'">'+(r+1)+'</div></div>'}
+      h+='</div><p class="sub">'+(rs.pub?'A new game starts soon':'Back to the lobby in a moment')+'</p></div>';
+      setOv(k,h);
+      ov.querySelectorAll('.podium .pl').forEach(el=>{el.insertBefore(avCanvas(avOf(el.dataset.u),112),el.firstChild)});
+      return;}
+  }
+}
+function setOv(key,html){
+  const ov=$('ov');
+  if(html==null){ovKey='';ov.classList.add('off');return}
+  if(key&&ovKey===key)return;ovKey=key;
+  ov.classList.remove('off','top');ov.innerHTML=html;
+}
+function pickWord(w){
+  const rs=G.rs;if(!rs||rs.dr!==Net.uid||rs.ph!=='choose')return;
+  G.myWord={tn:rs.tn,w};Net.upd({wp:rs.tn+'|'+obf(w,rs.tn)});SFX.pick();
+  setOv('picked'+rs.tn,'<div><h2>'+esc(w)+'</h2><p class="sub">Get ready to draw!</p></div>');
+}
+
+// the lobby card: room settings (only the host can change them), the invite link and Start
+function drawLobby(force){
+  const rs=G.rs,host=G.host&&!rs.pub,live=liveIds();
+  const key='lobby|'+host+'|'+rs.pub;
+  if(ovKey!==key||force===true&&!host){
+    if(ovKey!==key){
+      const sel=(id,vals,cur,fmt)=>'<select id="'+id+'"'+(host?'':' disabled')+'>'+vals.map(v=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+(fmt?fmt(v):v)+'</option>').join('')+'</select>';
+      let h='<div class="lob"><h3>'+(rs.pub?'Public room':'Private room')+'</h3><p class="who" id="lobWho"></p>';
+      if(!rs.pub){
+        h+='<div class="grid">'+
+          '<label class="f">Rounds'+sel('sRounds',[2,3,4,5,6,7,8,10],rs.set.r)+'</label>'+
+          '<label class="f">Draw time'+sel('sTime',[30,45,60,80,100,120,150,180,240],rs.set.t,v=>v+' seconds')+'</label>'+
+          '<label class="f">Word choices'+sel('sWc',[1,2,3,4,5],rs.set.wc)+'</label>'+
+          '<label class="f">Hints'+sel('sHn',[0,1,2,3,4,5],rs.set.hn,v=>v?v+(v>1?' letters':' letter'):'None')+'</label></div>'+
+          '<div class="tl">Topics <span id="tpCount"></span></div><div class="topics" id="tpBox"></div>'+
+          '<div class="tl">Your own words <span>separate with commas</span></div><textarea id="sCw" maxlength="'+CW_MAX+'" placeholder="e.g. our teacher, pizza friday, the bus stop"'+(host?'':' disabled')+'></textarea>'+
+          '<label class="ck"><input type="checkbox" id="sCo"'+(host?'':' disabled')+'> Use only our own words (needs at least 3)</label>';
+      }else{
+        h+='<p class="sub" style="color:var(--ink2)">Every topic, 80 seconds to draw, 3 rounds. Want to choose? Create a private room from the menu.</p>';
+      }
+      h+='<div class="inv"><code id="invLink"></code><button class="btn small yel" type="button" id="invCopy">Copy invite</button></div>';
+      h+='<div class="startRow">'+(host?'<button class="btn go" type="button" id="startBtn">Start game</button>':'')+'<p class="note" id="lobNote"></p></div></div>';
+      setOv(key,h);$('ov').classList.add('top');
+      $('invCopy').onclick=copyInvite;
+      if(!rs.pub){
+        const box=$('tpBox');
+        const all=document.createElement('button');all.type='button';all.className='all';all.dataset.k='';all.textContent='🌍 All topics';box.appendChild(all);
+        for(const t of TOPICS){const b=document.createElement('button');b.type='button';b.dataset.k=t.k;b.textContent=t.e+' '+t.n;box.appendChild(b)}
+        if(host){
+          box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+            let tp=G.rs.set.tp.slice();
+            if(!b.dataset.k)tp=[];else{const i=tp.indexOf(b.dataset.k);if(i>=0)tp.splice(i,1);else tp.push(b.dataset.k)}
+            hostSet('tp',tp)};
+          $('sRounds').onchange=e=>hostSet('r',+e.target.value);$('sTime').onchange=e=>hostSet('t',+e.target.value);
+          $('sWc').onchange=e=>hostSet('wc',+e.target.value);$('sHn').onchange=e=>hostSet('hn',+e.target.value);
+          let cwT=0;$('sCw').value=rs.set.cw;$('sCw').oninput=e=>{clearTimeout(cwT);cwT=setTimeout(()=>hostSet('cw',e.target.value.slice(0,CW_MAX)),500)};
+          $('sCw').onblur=e=>{clearTimeout(cwT);hostSet('cw',e.target.value.slice(0,CW_MAX))};
+          $('sCo').onchange=e=>hostSet('co',e.target.checked?1:0);
+        }else for(const b of box.children)b.disabled=true;
+      }
+      if(host)$('startBtn').onclick=()=>{const live=liveIds();if(live.length<2){toast('You need at least 2 players. Send friends the invite!');return}if(document.activeElement&&document.activeElement.id==='sCw')hostSet('cw',$('sCw').value);startGame(G.rs,live,Net.now());pubRS();schedUI()};
+    }
+  }
+  // fill in what changes
+  if(!rs.pub){
+    const set=rs.set;
+    if(!host){$('sRounds').value=set.r;$('sTime').value=set.t;$('sWc').value=set.wc;$('sHn').value=set.hn;if(document.activeElement!==$('sCw'))$('sCw').value=set.cw}
+    $('sCo').checked=!!set.co;
+    for(const b of $('tpBox').children)b.classList.toggle('on',b.dataset.k?set.tp.indexOf(b.dataset.k)>=0:!set.tp.length);
+    const pool=poolFor(set).length,cw=parseCustom(set.cw).length;
+    $('tpCount').textContent=(set.co&&cw>=3?'only your words, ':'')+pool+' words'+(cw&&!(set.co&&cw>=3)?' (incl. '+cw+' of yours)':'');
+  }
+  $('invLink').textContent=inviteUrl().replace(/^https?:\/\//,'');
+  const hostName=G.hostUid?nameOf(G.hostUid):'';
+  $('lobWho').textContent=live.length+(live.length===1?' player':' players')+' here'+(rs.pub?'':' · host: '+hostName);
+  let note='';
+  if(rs.pub)note=live.length<2?'Waiting for one more player…':'Starting in '+Math.max(0,Math.ceil((rs.as-Net.now())/1000))+'…';
+  else if(host)note=live.length<2?'Waiting for at least one more player. Send them the invite!':'Press Start when everyone is in.';
+  else note='Waiting for '+hostName+' to start the game…';
+  if(rs.msg===1&&live.length<2)note='Everyone else left, so the game stopped. '+note;
+  $('lobNote').textContent=note;
+}
+function inviteUrl(){return location.origin+location.pathname+'#'+G.room}
+function copyInvite(){
+  const url=inviteUrl();
+  const done=ok=>toast(ok?'Invite link copied! Send it to your friends.':url,ok?2200:5000);
+  try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
+}
+
+// =====================================================================
+//  Layout: the picture is always 4:3, as big as fits
+// =====================================================================
+function layout(){
+  const w=innerWidth,h=innerHeight;
+  const mode=w>=900&&h>=560?'wide':w>h?'land':'tall';
+  document.body.classList.toggle('tall',mode==='tall');document.body.classList.toggle('land',mode==='land');
+  const st=$('stage'),box=$('stageBox');
+  if(mode==='land'){
+    const bar=$('bar').offsetHeight,tools=$('tools').hidden?0:$('tools').offsetHeight+6;
+    const ah=h-bar-tools-8-Math.max(6,0),aw=w-128-200-30;
+    const sw=Math.max(200,Math.min(ah*4/3,aw));
+    document.body.style.setProperty('--sw',Math.floor(sw)+'px');
+    st.style.width=Math.floor(sw)+'px';st.style.height=Math.floor(sw*.75)+'px';
+  }else if(mode==='tall'){
+    document.body.style.removeProperty('--sw');
+    const bw=box.clientWidth||w-12,maxH=h*.5;
+    const sw=Math.min(bw,maxH*4/3);
+    // in the lobby the picture isn't used, so the settings get more of the screen
+    const lobby=!G.rs||G.rs.ph==='lobby';
+    st.style.width=Math.floor(lobby?bw:sw)+'px';st.style.height=Math.floor(lobby?Math.max(sw*.75,h*.6):sw*.75)+'px';
+  }else{
+    document.body.style.removeProperty('--sw');
+    const bw=box.clientWidth,bh=box.clientHeight;
+    const sw=Math.min(bw,bh*4/3);
+    st.style.width=Math.floor(sw)+'px';st.style.height=Math.floor(sw*.75)+'px';
+  }
+}
+addEventListener('resize',()=>{layout();schedUI()});
+if(window.ResizeObserver)new ResizeObserver(()=>layout()).observe($('stageBox'));
+
+// =====================================================================
+//  The loop: every quarter second, heartbeat, host rules, clock; every frame, catch the picture up
+// =====================================================================
+function tick(){
+  if(G.screen!=='game'||!Net.refs)return;
+  if(performance.now()-Net.hbT>2500)Net.upd({});
+  if(Net.loaded){
+    const h=elect();
+    if(h!==G.hostUid){G.hostUid=h;schedUI()}
+    if(h===Net.uid&&!G.host){
+      // taking over (first in an empty room, or the host left): carry on from the last state seen
+      G.host=true;let mx=0;for(const [,v] of Net.nodes)mx=Math.max(mx,v.he);G.he=mx+1;
+      G.rs=G.rs||newLobby(G.isPublic);G.rs.pub=G.isPublic?1:G.rs.pub;pubRS();
+    }else if(h!==Net.uid&&G.host){G.host=false;Net.upd({rs:null,he:0});applyRS()}
+    if(G.host)hostTick();else applyRS();
+  }
+  drawClock();
+  if(G.rs&&G.rs.ph==='draw'&&G.rs.dr!==Net.uid)drawBar();
+  if(G.rs&&G.rs.ph==='lobby'&&ovKey.startsWith('lobby'))drawLobby();
+  if(G.rs&&G.rs.ph==='choose'&&G.rs.dr===Net.uid&&!(G.myWord&&G.myWord.tn===G.rs.tn)&&Net.now()>G.rs.ends-300){const c=choicesFor(G.rs);pickWord(c[0])}
+}
+setInterval(tick,250);
+function frame(){
+  if(G.screen==='game'&&!(G.rs&&G.rs.dr===Net.uid)){const p=Paint.pending();if(p>0)Paint.step(Math.max(6,Math.ceil(p/5)))}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// =====================================================================
+//  Menu and rooms
+// =====================================================================
+function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^.*#/,'').replace(/^sk-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
+function randomRoom(){return pick(['doodle','crayon','sketch','pencil','marker','paint','brush','scribble'])+'-'+Math.floor(100+Math.random()*900)}
+function busy(on){for(const id of ['quick','create','joinRoom'])$(id).disabled=on}
+function saveName(){const n=cleanName($('name').value);if($('name').value.trim())store.set('name',n);if(!$('name').value.trim())store.set('name','');return n}
+async function goOnline(room,isPublic){
+  saveName();if(!store.get('name','')){const n='Artist '+Math.floor(10+Math.random()*90);store.set('name',n);$('name').value=n}
+  try{const k=+sessionStorage.getItem('sketchy:kicked:'+room)||0;if(Date.now()-k<15*60000)throw new Error('You were removed from that room. Try another one.')}catch(e){if(e.message&&/removed/.test(e.message))throw e}
+  await Net.init();
+  G.room=room;G.isPublic=isPublic;G.host=false;G.he=0;G.rs=null;G.hostUid=null;G.myGuessTn=-1;G.myWord=null;G.seenMsg.clear();G.myMsgs=[];G.mySeq=0;G.myVk='';G.myVt='';G.seenGk.clear();G.seen=null;
+  ovKey='';$('log').textContent='';$('players').dataset.k='';
+  await Net.join(room);
+  try{history.replaceState(null,'','#'+room)}catch(e){}
+  G.screen='game';$('menu').hidden=true;$('game').hidden=false;
+  Paint.reset();layout();drawUI();
+  sysLine(isPublic?'You joined a public room. Have fun, and be nice!':'You\'re in room <b>'+esc(room.replace(/^sk-/,''))+'</b>. Copy the invite link to bring friends.','b');
+}
+function leaveRoom(){
+  Net.leave();G.screen='menu';G.rs=null;G.host=false;G.hostUid=null;
+  $('game').hidden=true;$('menu').hidden=false;$('pmenu').hidden=true;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+}
+async function quickMatch(){
+  busy(true);setMsg('Finding a room…');
+  try{
+    await Net.init();
+    const rooms=[1,2,3,4].map(i=>PREFIX+'-pub-'+i);
+    const res=await Promise.all(rooms.map(r=>withTimeout(Net.count(r),8000,NET_BLOCKED).catch(e=>e)));
+    if(res.every(x=>x instanceof Error))throw new Error(res[0].message===NET_BLOCKED?NET_BLOCKED:'Couldn\'t look for rooms ('+(res[0].code||res[0].message)+').');
+    const counts=res.map(x=>x instanceof Error?-1:x);let best=0,bn=-1;counts.forEach((n,i)=>{if(n<MAX_ROOM&&n>bn){bn=n;best=i}});
+    await goOnline(rooms[best],true);setMsg('');
+  }catch(err){if(Net.refs)Net.leave();setMsg(err.message||String(err),true)}
+  finally{busy(false)}
+}
+async function joinPrivate(create){
+  let code=sanitizeRoom($('room').value);
+  if(create||!code)code=randomRoom();
+  if(/^pub-/.test(code)){quickMatch();return}
+  $('room').value=code;store.set('room',code);
+  busy(true);setMsg('Connecting…');
+  try{await goOnline(PREFIX+'-'+code,false);setMsg('')}
+  catch(err){if(Net.refs)Net.leave();setMsg(err.message||String(err),true)}
+  finally{busy(false)}
+}
+$('quick').onclick=quickMatch;
+$('create').onclick=()=>joinPrivate(true);
+$('joinRoom').onclick=()=>joinPrivate(false);
+$('room').addEventListener('keydown',e=>{if(e.key==='Enter')joinPrivate(false)});
+$('name').value=store.get('name','');
+$('name').addEventListener('change',saveName);$('name').addEventListener('blur',saveName);
+$('room').value=store.get('room','');
+$('leaveBtn').onclick=()=>{if(G.rs&&G.rs.ph!=='lobby'&&!confirm('Leave this game?'))return;leaveRoom()};
+$('inviteBtn').onclick=copyInvite;
+$('sndBtn').onclick=()=>{soundOn=!soundOn;store.set('snd',soundOn?'1':'0');drawSnd();if(soundOn)SFX.pick()};
+drawSnd();
+// the avatar picker
+function drawAvBig(){drawAvatar($('avBig'),myAv)}
+document.querySelector('.avPick').addEventListener('click',e=>{
+  const b=e.target.closest('.arr');if(!b)return;
+  const p=avParts(myAv),d=+b.dataset.d;
+  if(b.dataset.p==='c')p.c=(p.c+d+12)%12;else if(b.dataset.p==='e')p.e=(p.e+d+10)%10;else p.m=(p.m+d+10)%10;
+  myAv=p.c*100+p.e*10+p.m;store.set('av',myAv);drawAvBig();
+});
+$('avDice').onclick=()=>{myAv=Math.floor(Math.random()*12)*100+Math.floor(Math.random()*10)*10+Math.floor(Math.random()*10);store.set('av',myAv);drawAvBig()};
+drawAvBig();
+// keys: Enter anywhere focuses the chat; B / F / E pick tools and Ctrl+Z undoes while you draw
+addEventListener('keydown',e=>{
+  if(G.screen!=='game')return;
+  const typing=e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  if(!typing&&e.key==='Enter'){e.preventDefault();$('chatIn').focus();return}
+  if(typing||!Pen.canDraw())return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();Pen.undo();return}
+  const k=e.key.toLowerCase();
+  if(k==='b'){Pen.tool='brush';drawToolState()}else if(k==='f'){Pen.tool='fill';drawToolState()}else if(k==='e'){Pen.tool='eraser';drawToolState()}
+  else if(/^[1-5]$/.test(k)){Pen.size=+k-1;drawToolState()}
+});
+addEventListener('beforeunload',()=>{if(Net.refs)Net.leave()});
+buildTools();layout();
+
+// An invite opens this page with #sk-<code>: fill in the room and point at Join.
+function readInvite(){
+  const inv=/^#sk-([a-z0-9-]{1,17})$/.exec(location.hash);
+  if(!inv||G.screen!=='menu')return;
+  $('room').value=inv[1];setMsg('You were invited to room '+inv[1]+'. Pick a name and press Join.');$('joinRoom').classList.add('go');$('joinRoom').style.color='#fff';
+}
+readInvite();addEventListener('hashchange',readInvite);   // an invite opened while the menu is already up
+
+// In automated browsers only: a handle for tests.
+if(navigator.webdriver)window.__sk={G,Net,Paint,Pen,Censor,parseOps,poolFor,choicesFor,cleanRS,normW,guessForm,lev,containsWord,turnWord,hintMask,TOPICS,layout,pickWord,startGame,liveIds};
+})();
+</script>
+<script src="/analytics/tracker.js" data-site="sketchy" defer></script>
+</body>
+</html>

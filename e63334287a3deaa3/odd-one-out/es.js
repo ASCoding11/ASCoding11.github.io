@@ -15,7 +15,18 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Pillow': 'Almohadón', 'Green pillow': 'Almohadón verde', 'Letter block': 'Cubo con letra', 'Blue letter block': 'Cubo azul', 'Washing machine': 'Lavarropas',
   'Bucket': 'Balde', 'Blue bucket': 'Balde azul', 'Bar stool': 'Banqueta', 'Suitcase': 'Valija', 'Trash bag': 'Bolsa de basura', 'Shopping basket': 'Canasto',
   'Speaker': 'Parlante', 'Watering can': 'Regadera', 'Clothes rack': 'Perchero', 'Laptop': 'Laptop', 'Mini fridge': 'Heladerita', 'Food tray': 'Bandeja',
+  // props of the rainforest map
+  'Pebble pile': 'Montón de piedritas', 'Mushroom cluster': 'Racimo de hongos', 'Bunch of bananas': 'Racimo de bananas', 'Camp lantern': 'Farol de campamento',
+  'Campfire pot': 'Olla de fogata', 'Jungle fern': 'Helecho de la selva', 'Broad-leaf plant': 'Planta de hojas anchas', 'Jungle flower': 'Flor de la selva',
+  'River rock': 'Piedra de río', 'Mossy boulder': 'Roca con musgo', 'Clay urn': 'Vasija de barro', 'Tropical fruit basket': 'Canasta de frutas tropicales',
+  'Trail backpack': 'Mochila de excursión', 'Rolled sleeping bag': 'Bolsa de dormir enrollada', 'Camp stool': 'Banquito de campamento',
+  'Expedition crate': 'Cajón de expedición', 'Mossy log': 'Tronco con musgo', 'Stone idol': 'Ídolo de piedra',
   'a prop': 'un objeto',
+  // props of the spaceship map
+  'Energy cell': 'Celda de energía', 'Space helmet': 'Casco espacial', 'Space meal box': 'Vianda espacial', 'Crew med kit': 'Botiquín de a bordo', 'Power cable coil': 'Rollo de cable',
+  'Cleaning robot': 'Robot de limpieza', 'Oxygen tank': 'Tubo de oxígeno', 'Cargo canister': 'Bidón de carga', "Engineer's tool case": 'Maletín de herramientas', 'Deck stool': 'Banquito de cubierta',
+  'Hydroponic planter': 'Macetero hidropónico', 'Algae tank': 'Tanque de algas', 'Helper bot': 'Robot ayudante', 'Deck terminal': 'Terminal de cubierta', 'Freight pod': 'Cápsula de carga',
+  'Pilot seat': 'Butaca de piloto', 'Crew locker': 'Casillero de la tripulación', 'Spare spacesuit': 'Traje espacial de repuesto',
   // HUD
   'Odd One Out game view': 'Vista del juego Odd One Out', 'Props': 'Objetos', 'Lobby': 'Sala', 'Hunters': 'Cazadores', 'Players': 'Jugadores',
   "You're a hunter": 'Eres cazador', 'Rotation locked': 'Giro bloqueado', 'Turns with your view': 'Gira con tu vista', 'Click to play': 'Haz clic para jugar',
@@ -84,7 +95,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and click to': 'tienen 30 segundos para esconderse mientras los cazadores esperan encerrados. Apunta a cualquier objeto y haz clic para',
   'it, then park yourself where it looks at home.': 'en él, y ubícate donde parezca estar en su lugar.',
   'Lock rotation': 'Bloquea el giro', 'to keep facing the way the real ones do while you look around. Keep still: moving gives you away.': 'para mirar hacia donde miran los de verdad mientras observas. Quédate quieto: moverte te delata.',
-  'Size matters:': 'El tamaño importa:', 'a small object is harder to spot, but it moves slower and has less health. A big one is quicker and tougher.': 'un objeto chico se ve menos, pero es más lento y tiene menos vida. Uno grande es más rápido y resistente.',
+  'Size matters:': 'El tamaño importa:', 'a small object is harder to spot, but it moves a lot slower, has less health, and a shot that only just misses it still counts. A big one is quicker and tougher.': 'un objeto chico se ve menos, pero es mucho más lento, tiene menos vida, y un disparo que le pasa rozando también cuenta. Uno grande es más rápido y resistente.',
   'Every few seconds every prop lets out a': 'Cada pocos segundos cada objeto hace un', 'ping': 'ping',
   ', so the hunters can hear roughly where you are. Pings come faster in the last minute.': ', así los cazadores oyen más o menos dónde estás. En el último minuto son más seguidos.',
   'shoot anything suspicious. Hitting a disguised prop damages it. Shooting a real object costs nothing, unless the host switches the Wrong shot penalty on.': 'disparan a todo lo sospechoso. Darle a un objeto disfrazado le quita vida. Dispararle a un objeto real no cuesta nada, salvo que el anfitrión active la penalización por fallo.',
@@ -93,7 +104,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Prop: line up': 'Objeto: alinear', 'Hunter: shoot': 'Cazador: disparar', 'Hunter: aim': 'Cazador: apuntar', 'Hunter: reload': 'Cazador: recargar', 'Watch someone else': 'Mirar a otro',
   'Change keys': 'Cambiar teclas', 'Settings': 'Ajustes', 'Look speed': 'Velocidad de vista', 'Invert look up/down': 'Invertir vista arriba/abajo', 'Volume': 'Volumen',
   'Effects': 'Efectos', 'Music': 'Música', 'Graphics': 'Gráficos', 'Graphics quality': 'Calidad gráfica', 'High': 'Alta', 'Medium': 'Media', 'Low': 'Baja', 'Advertisement': 'Publicidad',
-  'Language': 'Idioma', '{n} was out of bounds': '{n} salió del mapa', '{n} ran out of health': '{n} se quedó sin vida', '{a} found {b}': '{a} encontró a {b}', '· {r} rounds': '· {r} rondas', 'You (you)': 'Tú (tú)', 'host': 'anfitrión', '{n} joined': '{n} entró', '{n} left': '{n} se fue', 'Mall': 'Shopping', 'House': 'Casa', 'Office': 'Oficina',
+  'Language': 'Idioma', '{n} was out of bounds': '{n} salió del mapa', '{n} ran out of health': '{n} se quedó sin vida', '{a} found {b}': '{a} encontró a {b}', '· {r} rounds': '· {r} rondas', 'You (you)': 'Tú (tú)', 'host': 'anfitrión', '{n} joined': '{n} entró', '{n} left': '{n} se fue', 'Mall': 'Shopping', 'House': 'Casa', 'Office': 'Oficina', 'Jungle': 'Selva', 'Ship': 'Nave',
   // keybinds panel labels
   'Move forward': 'Avanzar', 'Move back': 'Retroceder', 'Move left': 'Izquierda', 'Move right': 'Derecha', 'Hold': 'Mantener', 'Match': 'Partida',
   'Pause, invite, settings': 'Pausa, invitar, ajustes', 'Become what you aim at': 'Convertirte en lo que apuntas', 'As a prop': 'Como objeto', 'Look around without turning': 'Mirar sin girar',

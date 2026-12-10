@@ -1,0 +1,122 @@
+prompt: 675 | Name a boy's name with exactly four letters
+# List "boynames", filter ^.{4}$. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# Short forms count here as the name they are short for (Mike is Michael, Will and Bill are William), so they are
+# placed by the short form people type. Only one spelling of a name is written here.
+
+[said]
+# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+john
+jack
+noah
+--- 3
+liam
+ryan
+luke
+mike
+adam
+mark
+alex
+--- 10
+kyle
+eric
+matt
+evan
+owen
+josh
+jake
+nick
+paul
+sean
+zach
+theo
+levi
+dave
+will
+cole
+finn
+jose
+ezra
+juan
+--- 30
+luis
+andy
+tony
+jeff
+greg
+carl
+gary
+dean
+todd
+neil
+kurt
+troy
+ross
+chad
+seth
+brad
+joel
+leon
+hugo
+ivan
+omar
+otto
+luca
+zane
+rory
+axel
+jude
+nate
+cody
+toby
+milo
+joey
+pete
+gabe
+rick
+glen
+hank
+fred
+phil
+cade
+jace
+kane
+beau
+knox
+nash
+saul
+abel
+rhys
+walt
+stan
+doug
+gene
+clay
+cory
+dale
+alan
+alec
+enzo
+raul
+kris
+olly
+eddy
+
+[lure]
+
+[deep]
+# Hand-written answers that are deep in this prompt (see the list file). (Isak and Xavi, the only four-letter
+# forms of Isaac and Xavier, would belong here, but an answer on the list's said list scores 70 when it passes the
+# filter only by another spelling, and a line here cannot change that.)
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Four-letter names a few players would find: three from the Bible (Esau is Jacob's twin), the Viking explorer, a
+# Welsh name, a Swedish name and the French designer's first name.
+amos
+boaz
+esau
+leif
+ivor
+nils
+yves

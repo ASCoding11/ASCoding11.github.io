@@ -1,0 +1,15 @@
+list: athletes
+
+[add]
+# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
+Pau Gasol
+J. R. Smith|JR Smith
+Archie Hahn
+Robert de Castella
+Sylvie Fréchette|Sylvie Frechette
+Jon Henricks
+Teófilo Yldefonso|Teofilo Yldefonso
+Mariya Shurochkina
+Arturo Rodríguez|Arturo Rodriguez
+Francis Bell
+Kagiso Rabada

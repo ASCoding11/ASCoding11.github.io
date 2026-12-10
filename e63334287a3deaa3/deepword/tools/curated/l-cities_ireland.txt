@@ -1,0 +1,529 @@
+list: cities_ireland
+# Curated answers for the list "cities_ireland" (bank file l-cities_ireland.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   344 | Name a city or town in Ireland (north or south)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_ireland prints them).
+# Then: node tools/curate.js check cities_ireland
+#
+# Counties that are not also towns (Kerry, Mayo, Clare, Meath, Tyrone ...) stay refused on purpose, and so do
+# regions and islands (Connemara, Achill, the Aran Islands). Holywood (County Down) is kept off the said list so
+# that a typed "Hollywood" is not guessed to be it.
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+Dublin
+Belfast
+Cork
+--- 3
+Galway
+Limerick
+Derry
+Kilkenny
+Waterford
+Tipperary
+Killarney
+--- 10
+Donegal
+Sligo
+Wexford
+Kildare
+Blarney
+Dingle
+Armagh
+Shannon
+Kinsale
+Wicklow
+Cobh
+Tralee
+Drogheda
+Dundalk
+Athlone
+Bangor
+Lisburn
+Newry
+Ennis
+Howth
+--- 30
+Letterkenny
+Bray
+Dun Laoghaire
+Westport
+Carlow
+Enniskillen
+Mullingar
+Navan
+Omagh
+Antrim
+Portrush
+Ballymena
+Swords
+Coleraine
+Maynooth
+Monaghan
+Naas
+Cavan
+Castlebar
+Longford
+Clonmel
+Roscommon
+Cashel
+Ballina
+Carrickfergus
+Tullamore
+Larne
+Portlaoise
+Kenmare
+Doolin
+Arklow
+Clifden
+Lurgan
+Adare
+Bantry
+Portadown
+Malahide
+Newtownards
+Rosslare
+Downpatrick
+Trim
+Strabane
+Kells
+Dungannon
+Bundoran
+Tallaght
+Knock
+Ballycastle
+Newcastle
+Cong
+Lahinch
+Craigavon
+Carlingford
+Newtownabbey
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# (none: nothing here is a crowd favourite that feels rare)
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+Athenry
+Skibbereen
+Lisdoonvarna
+Bushmills
+Clonakilty
+Youghal
+Carrick-on-Shannon
+Ballybunion
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# other names people use
+Dublin|Dublin City
+Cork|Cork City
+Derry|Derry City|Doire|Derry Londonderry
+Waterford|Waterford City
+Kilkenny|Kilkenny City
+Armagh|Armagh City
+Sligo|Sligo Town|Sligeach
+Wexford|Wexford Town
+Wicklow|Wicklow Town
+Kildare|Kildare Town
+Tipperary|Tipperary Town
+Carlow|Carlow Town
+Cavan|Cavan Town
+Monaghan|Monaghan Town
+Longford|Longford Town
+Roscommon|Roscommon Town
+Antrim|Antrim Town
+Limerick|Luimneach
+Dundalk|Dun Dealgan
+Drogheda|Droichead Atha
+Ennis|Inis
+Athlone|Baile Atha Luain|Ath Luain
+Bray|Bre
+Tullamore|Tulach Mhor
+Donegal|Dun na nGall
+Enniskillen|Inis Ceithleann
+Cobh|Queenstown|Cove
+Dun Laoghaire|Kingstown|Dun Laoire
+Carrick-on-Shannon|Carrick
+Hillsborough|Royal Hillsborough
+Kiltamagh|Kiltimagh
+Inishcrone|Enniscrone
+Ennistimon|Ennistymon
+Cahersiveen|Caherciveen
+Tobercurry|Tubbercurry
+Ballintoy Harbour|Ballintoy
+# towns and well-known villages the data (which starts at a few thousand people) does not reach
+Borris
+Leighlinbridge
+Hacketstown
+Rathvilly
+Killeshandra
+Shercock
+Blacklion
+Swanlinbar
+Lisdoonvarna
+Ballyvaughan
+Corofin
+Scarriff|Scariff
+Bunratty
+Miltown Malbay|Milltown Malbay
+Spanish Point
+Kilfenora
+Feakle
+Mountshannon
+Clarecastle
+Doonbeg
+Liscannor
+Carrigaholt
+Kildysart
+Schull|Skull
+Baltimore
+Castletownbere|Castletown Berehaven|Castletownberehaven
+Glengarriff
+Rosscarbery
+Ballydehob
+Goleen
+Allihies
+Timoleague
+Courtmacsherry
+Innishannon
+Ballycotton
+Doneraile
+Buttevant
+Newmarket
+Castletownroche
+Glanworth
+Ballyvourney
+Inchigeelagh
+Union Hall
+Glandore
+Castletownshend
+Drimoleague
+Coachford
+Ballinspittle
+Kilbrittain
+Banteer
+Kildorrery
+Killeagh
+Shanagarry
+Glounthaune
+Ringaskiddy
+Eyeries
+Crookhaven
+Stranorlar
+Bunbeg
+Falcarragh
+Dunfanaghy
+Creeslough
+Carrigart
+Downings
+Milford
+Rathmullan
+Kerrykeel
+Glenties
+Ardara
+Glencolmcille|Glencolumbkille|Glencolumbcille
+Kilcar
+Mountcharles
+Pettigo
+Rossnowlagh
+St Johnston|Saint Johnston|St Johnstone
+Malin
+Culdaff
+Clonmany
+Ballyliffin
+Burnfoot
+Fahan
+Annagry
+Burtonport
+Kincasslagh
+Gortahork
+Dunkineely
+Killygordon
+Castlefin|Castlefinn
+Kilmacrennan|Kilmacrenan
+Portnoo
+Garristown
+Headford
+Glenamaddy
+Mountbellew
+Kinvara|Kinvarra
+Craughwell
+Clarinbridge
+Spiddal|Spiddle|An Spideal
+Carraroe
+Letterfrack
+Cleggan
+Roundstone
+Leenane|Leenaun
+Ballyconneely
+Clonbur
+Ardrahan
+Eyrecourt
+Ahascragh
+Monivea
+Moylough
+Tarbert
+Waterville
+Sneem
+Portmagee
+Glenbeigh
+Annascaul|Anascaul
+Castlegregory
+Ballyferriter
+Ventry
+Ballyheigue
+Ardfert
+Fenit
+Rathmore
+Kilgarvan
+Ballylongford
+Ballyduff
+Abbeydorney
+Lixnaw
+Castlemaine
+Farranfore
+Knightstown
+Caherdaniel
+Ballinskelligs
+Knocknagoshel
+Straffan
+Ballymore Eustace
+Allenwood
+Robertstown
+Ballitore
+Kilmeague
+Freshford
+Inistioge
+Bennettsbridge
+Gowran
+Paulstown
+Goresbridge
+Stoneyford
+Knocktopher
+Ballyhale
+Mullinavat
+Kilmacow
+Durrow
+Borris-in-Ossory
+Clonaslee
+Timahoe
+Ballyroan
+Ballinamore
+Drumshanbo
+Mohill
+Dromahair
+Drumkeeran
+Dromod
+Rooskey|Roosky
+Carrigallen
+Drumsna
+Foynes
+Glin
+Bruff
+Patrickswell
+Cappamore
+Pallasgreen
+Kilfinane
+Ballylanders
+Galbally
+Murroe
+Pallaskenry
+Dromcollogher|Drumcollogher
+Athea
+Bruree
+Granard
+Drumlish
+Newtownforbes
+Abbeyshrule
+Omeath
+Collon
+Annagassan
+Baltray
+Greenore
+Louisburgh
+Knock
+Killala
+Cong
+Mulranny|Mallaranny|Mulrany
+Achill Sound
+Bangor Erris
+Kilmaine
+Shrule
+Kilkelly
+Ballindine
+Lahardane|Lahardaun
+Bonniconlon
+Nobber
+Kilmessan
+Moynalty
+Julianstown
+Gormanston
+Emyvale
+Glaslough
+Inniskeen
+Scotstown
+Smithborough
+Newbliss
+Rockcorry
+Kilcormac
+Shinrone
+Shannonbridge
+Kinnitty
+Geashill
+Moneygall
+Strokestown
+Elphin
+Athleague
+Ballinlough
+Frenchpark
+Tulsk
+Keadue
+Knockcroghery
+Tarmonbarry|Termonbarry
+Rosses Point
+Mullaghmore
+Easkey
+Coolaney
+Gurteen
+Cliffoney
+Drumcliff|Drumcliffe
+Borrisokane
+Borrisoleigh
+Cloughjordan
+Holycross
+Killenaule
+Mullinahone
+Clogheen
+Ardfinnan
+Bansha
+Emly
+Cappawhite
+Ballyporeen
+Toomevara
+Silvermines
+Portroe
+Dromineer
+Terryglass
+Lorrha
+Kilsheelan
+Templetuohy
+Kilmacthomas
+Cappoquin
+Ardmore
+Tallow
+Passage East
+Cheekpoint
+Bunmahon|Bonmahon
+Dunhill
+Kilmeaden
+Delvin
+Tyrrellspass
+Multyfarnham
+Ballynacargy
+Clonmellon
+Glasson
+Kilmore Quay
+Fethard-on-Sea
+Wellingtonbridge
+Taghmon
+Kilmuckridge
+Oulart
+Camolin
+Ballycanew
+Clonroche
+Rosslare Harbour
+Campile
+Curracloe
+Coolgreany
+Tinahely
+Shillelagh
+Dunlavin
+Delgany
+Avoca
+Roundwood
+Cushendun
+Glenarm
+Ballynure
+Ballygally
+Ballycarry
+Armoy
+Dervock
+Cloughmills
+Rasharkin
+Toomebridge
+Portballintrae
+Bessbrook
+Camlough
+Forkhill
+Richhill
+Markethill
+Loughgall
+Poyntzpass
+Strangford
+Killough
+Groomsport
+Crawfordsburn
+Hilltown
+Scarva
+Loughbrickland
+Dromara
+Killinchy
+Belleek
+Lisbellaw
+Maguiresbridge
+Newtownbutler
+Rosslea|Roslea
+Derrygonnelly
+Belcoo
+Brookeborough
+Greysteel
+Swatragh
+Tobermore
+Ballygawley
+Augher
+Caledon
+Carrickmore
+Pomeroy
+Stewartstown
+Donaghmore
+Beragh
+Gortin
+Plumbridge
+Drumquin
+Trillick
+Benburb
+Bettystown
+Arvagh
+Ballinagh
+Durrus
+Ballintra
+Ballinalee
+Duncannon
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+Nenagh Bridge
+Old Kilcullen
+Kinsealy-Drinan
+Ferns|alder trees
+Glenariff|warren
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+An Ros|Rush
+Leifear|Lifford
+Bearna|Barna
+Ballybunnion|Ballybunion
+Kiltamagh|Kiltimagh
+Inishcrone|Enniscrone
+Ennistimon|Ennistymon
+Tobercurry|Tubbercurry
+Ballintoy Harbour|Ballintoy

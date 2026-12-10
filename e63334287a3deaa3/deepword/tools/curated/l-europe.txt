@@ -1,0 +1,193 @@
+list: europe
+# Curated answers for the list "europe" (bank file l-europe.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   1 | Name a country in Europe
+# One answer per line, in any spelling the list accepts (node tools/curate.js show europe prints them).
+# Then: node tools/curate.js check europe
+#
+# A closed set of 55: the 51 hand-written answers (Scotland and Wales are their own answers; England is read as
+# the United Kingdom), Kazakhstan and Northern Cyprus from the data, and two adds (Northern Ireland, Azerbaijan).
+# 42 are on the said list and four are lures. The nine deep ones are the countries people genuinely almost never
+# say: Moldova, Montenegro and North Macedonia (the gems), Kosovo, Georgia, Armenia, Azerbaijan, Kazakhstan and
+# Northern Cyprus. The hand-written ones among them have weight 1, so they are deep without a [deep] line.
+
+[said]
+# England, the UK and Britain are one answer here, which puts it level with France and Germany.
+france
+germany
+united kingdom
+--- 3
+# Holidays, family roots and school: the rest of western Europe.
+italy
+spain
+ireland
+greece
+switzerland
+sweden
+portugal
+--- 10
+# Known to everyone, said a little less. Russia and Ukraine are in the news; Turkey is said less than its size
+# suggests because many people place it in Asia.
+poland
+netherlands
+norway
+russia
+ukraine
+belgium
+denmark
+austria
+finland
+iceland
+scotland
+hungary
+czech republic
+croatia
+romania
+turkey
+bulgaria
+serbia
+malta
+lithuania
+--- 30
+# Heard of, seldom said. Andorra and San Marino are here, not among the deep answers: football and quiz fans
+# reach for them as their rare pick, so they are not real finds.
+estonia
+latvia
+slovakia
+albania
+slovenia
+cyprus
+andorra
+san marino
+wales
+belarus
+bosnia and herzegovina
+northern ireland
+
+[lure]
+# The small countries everybody is proud of remembering: in a game about rare answers they are typed about as
+# often as Poland or Norway.
+liechtenstein
+luxembourg
+vatican city
+monaco
+
+[gem]
+# Real countries of the east and the Balkans that almost nobody thinks of in time: the one that tops every
+# "least visited in Europe" list, and two small ones on and behind the Adriatic coast.
+moldova
+montenegro
+north macedonia
+
+[deep]
+# Nothing to list: the deep hand-written answers have weight 1 already.
+
+[add]
+# --- real answers the list was missing ---
+# Scotland and Wales count as their own answers, so the fourth nation of the UK does too.
+Northern Ireland|N Ireland|North Ireland|Irlanda del Norte
+# Georgia, Armenia and Kazakhstan are accepted, so the third country of the Caucasus is as well.
+Azerbaijan|Azerbijan|Azerbajan|Azerbaidjan|Azerbaijhan|Azerbaiyan
+# --- other names ---
+united kingdom|gb|reino unido|inglaterra
+czech republic|czech rep|republica checa|chequia
+bosnia and herzegovina|bih
+north macedonia|n macedonia|fyrom|macedonia del norte|macadonia
+wales|cymru|gales
+scotland|escocia
+# The country's own name for itself, and the Spanish name (common among American players).
+france|francia
+germany|deutschland|alemania|allemagne
+italy|italia
+spain|espana|espagne
+netherlands|holanda|paises bajos|nederland
+sweden|suecia|sverige
+norway|noruega|norge
+switzerland|suiza|schweiz|suisse|svizzera
+ireland|irlanda
+greece|grecia|hellas
+poland|polonia|polska
+austria|osterreich|oesterreich
+belgium|belgica|belgie|belgique
+denmark|dinamarca
+finland|finlandia|suomi
+iceland|islandia
+ukraine|ucrania
+russia|rusia
+hungary|hungria
+turkey|turquia
+croatia|croacia|hrvatska
+luxembourg|luxemburgo
+vatican city|vaticano|ciudad del vaticano
+latvia|letonia
+slovakia|eslovaquia
+slovenia|eslovenia
+cyprus|chipre
+belarus|bielorrusia
+# The deep answers get no typo guessing, so their usual misspellings are written out.
+moldova|maldova|moldovia
+san marino|san merino|san mareno
+kosovo|kosova
+kazakhstan|kazakstan|khazakstan|kazahkstan|kazakhistan|kazajistan
+
+[drop]
+# No answer is dropped; one stray spelling from the data.
+denmark|tan
+
+[show]
+# The hand-written names are all lower case; a country is shown with its capitals.
+france|France
+germany|Germany
+united kingdom|United Kingdom
+italy|Italy
+spain|Spain
+ireland|Ireland
+greece|Greece
+switzerland|Switzerland
+sweden|Sweden
+portugal|Portugal
+poland|Poland
+netherlands|Netherlands
+norway|Norway
+russia|Russia
+ukraine|Ukraine
+belgium|Belgium
+denmark|Denmark
+austria|Austria
+finland|Finland
+iceland|Iceland
+scotland|Scotland
+hungary|Hungary
+czech republic|Czech Republic
+croatia|Croatia
+romania|Romania
+turkey|Turkey
+bulgaria|Bulgaria
+serbia|Serbia
+malta|Malta
+lithuania|Lithuania
+estonia|Estonia
+latvia|Latvia
+slovakia|Slovakia
+albania|Albania
+slovenia|Slovenia
+cyprus|Cyprus
+wales|Wales
+belarus|Belarus
+bosnia and herzegovina|Bosnia and Herzegovina
+liechtenstein|Liechtenstein
+luxembourg|Luxembourg
+vatican city|Vatican City
+monaco|Monaco
+andorra|Andorra
+san marino|San Marino
+moldova|Moldova
+north macedonia|North Macedonia
+montenegro|Montenegro
+kosovo|Kosovo
+georgia|Georgia
+armenia|Armenia
+# Recognised only by Turkey: accepted, and labelled for what it is.
+northern cyprus|Northern Cyprus (self-declared)
+# Mostly in Asia; the part west of the Ural River is in Europe. The name says why it counts.
+kazakhstan|Kazakhstan (partly in Europe)

@@ -1,0 +1,181 @@
+list: allanimals
+inherit: animals birds sea reptiles amphibians insects farm safari australia arctic rainforest nocturnal bigcats
+# Curated answers for the list "allanimals" (bank file l-allanimals.js), in our own words. How this file works is at the
+# top of tools/curate.js. The list is what the 35 "Name an animal that starts with A" (letters, lengths, patterns)
+# prompts use: 87-103 and 497-514. prompts.js makes it out of the lists on the "inherit:" line (and "moreanimals",
+# which has no bank file and so no curated file): their said lines are merged in after this file's own, line 1 of
+# each, then line 2, and their lures, gems, adds, drops and shown names come too.
+#
+# This file has no said lines of its own ON PURPOSE. Its own lines would come before every inherited line, so "hen"
+# written here would outrank "horse" under H. What people say for "an animal" is in l-animals.txt (the everyday
+# animals of every kind, 300 lines), and that order is the order here. A letter prompt that needs a better order,
+# or its own Seafloor finds, gets a prompt file (l-allanimals@92.txt, l-allanimals@503.txt).
+# Then: node tools/curate.js check allanimals
+
+[deep]
+# prompts.js gives these weight 3 or 4, so without a line here each would sit on the said list after the curated
+# lines and score 70. They are deep cuts (90). The everyday ones of the same weight (sea otter, vampire bat,
+# emperor penguin, fire ant, ball python ...) are left out of this section on purpose and do score 70.
+painted lady
+cabbage white
+red admiral
+marten
+polecat
+fisher
+civet
+genet
+aardwolf
+dugong
+coati
+ringtail
+pika
+snowshoe hare
+giant otter
+fossa
+tenrec
+colugo
+tree shrew
+elephant shrew
+hyrax
+solenodon
+desman
+star nosed mole
+golden mole
+striped hyena
+brown hyena
+monk seal
+weddell seal
+ringed seal
+hooded seal
+bearded seal
+crabeater seal
+ribbon seal
+steller sea lion
+silky anteater
+nine banded armadillo
+giant armadillo
+pink fairy armadillo
+three banded armadillo
+least weasel
+black footed ferret
+american mink
+european badger
+american badger
+hog badger
+ferret badger
+spotted skunk
+hog nosed skunk
+zorilla
+tayra
+grison
+sable
+long tailed weasel
+asian small clawed otter
+banded mongoose
+dwarf mongoose
+yellow mongoose
+indian grey mongoose
+african civet
+palm civet
+linsang
+olingo
+olinguito
+cacomistle
+crab eating raccoon
+little brown bat
+big brown bat
+pipistrelle
+horseshoe bat
+long eared bat
+free tailed bat
+ghost bat
+bumblebee bat
+hammer headed bat
+leaf nosed bat
+noctule
+barbastelle
+bulldog bat
+european rabbit
+brown hare
+mountain hare
+pygmy rabbit
+swamp rabbit
+volcano rabbit
+european hedgehog
+long eared hedgehog
+african pygmy hedgehog
+moonrat
+pygmy shrew
+water shrew
+common shrew
+etruscan shrew
+european mole
+african bush elephant
+african forest elephant
+west indian manatee
+amazonian manatee
+jackdaw
+rook
+mute swan
+mynah
+plaice
+blacktip shark
+thresher shark
+greenland shark
+leopard shark
+angel shark
+electric ray
+skate
+spinner dolphin
+reticulated python
+bull snake
+gopher snake
+russian tortoise
+kemps ridley
+olive ridley
+flatback turtle
+musk turtle
+mud turtle
+map turtle
+pond turtle
+wood turtle
+spotted turtle
+aldabra tortoise
+pond skater
+antlion
+midge
+ground beetle
+click beetle
+japanese beetle
+goliath beetle
+bombardier beetle
+tiger beetle
+longhorn beetle
+blue morpho
+peacock butterfly
+small tortoiseshell
+brimstone
+tiger moth
+emperor moth
+silk moth
+spongy moth
+clothes moth
+deaths head hawkmoth
+hummingbird hawk moth
+viceroy
+tiger swallowtail
+black swallowtail
+zebra swallowtail
+mourning cloak
+buckeye
+huntsman
+trapdoor spider
+crab spider
+camel spider
+hobo spider
+cellar spider
+water spider
+fishing spider
+goliath birdeater
+banana spider
+wandering spider

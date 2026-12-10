@@ -1,0 +1,110 @@
+prompt: 328 | Name a girl's name that starts with A
+# List "girlnames", filter ^a. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# The crowd here thinks of A names only: the short everyday ones first (Ava, Abigail, Anna, Amelia, Ashley), then
+# their classmates' and parents' names, then the Disney and story names (Ariel, Aurora, Anastasia), then names from
+# families of other backgrounds. Every ordinary A name is ranked, so only the unusual ones pay 90.
+
+[said]
+ava
+abigail
+anna
+--- 3
+amelia
+ashley
+alice
+amy
+avery
+abby
+aria
+--- 10
+alexis
+amanda
+addison
+allison
+audrey
+alexa
+alyssa
+angela
+ariana
+andrea
+amber
+annabelle
+aubrey
+aurora
+alexandra
+april
+anne
+athena
+autumn
+annie
+--- 30
+aaliyah
+angelina
+ariel
+ana
+alicia
+adriana
+alana
+allie
+adeline
+ada
+arya
+adele
+alina
+anastasia
+anya
+aisha
+amara
+agnes
+alejandra
+astrid
+antonia
+amira
+amelie
+ainsley
+alondra
+aileen
+annika
+arabella
+ariella
+amaya
+aniyah
+ayla
+adalyn
+alaina
+amani
+addie
+alma
+ashlyn
+amina
+alessandra
+annabella
+abril
+aspen
+alexia
+aylin
+alessia
+anahi
+ansley
+
+[lure]
+# The "clever" A names people reach for when they want a rare one
+agatha
+aphrodite
+
+[deep]
+# Hand-written answers that are deep in this prompt (see the list file).
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# Ariadne: the princess with the thread in the labyrinth; Araminta: an old English name (Harriet Tubman's birth
+# name); Augusta: a Roman title that became a name; Aurelia: "golden" in Latin; Apollonia: a saint's name used in
+# Italy and Poland; Azalea: a flower name; Antigone: the heroine of the Greek play many students read.
+ariadne
+araminta
+augusta
+aurelia
+apollonia
+azalea
+antigone

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@600&display=swap">
 <script src="/e63334287a3deaa3/feedback.js" defer></script>
-<script src="/e63334287a3deaa3/news.js" defer></script>
+<script src="/e63334287a3deaa3/news.js?v=20261210" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
 <script src="/e63334287a3deaa3/account-nudge.js" defer></script>
 <script src="/e63334287a3deaa3/avatar.js" defer></script>
@@ -31,7 +31,7 @@
 <script src="/e63334287a3deaa3/cosmetics.js" data-hub defer></script>
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
-<script src="/e63334287a3deaa3/layout.js" defer></script>
+<script src="/e63334287a3deaa3/layout.js?v=20261210" defer></script>
 <script src="/e63334287a3deaa3/gamesearch.js" defer></script>
 <script src="/e63334287a3deaa3/door.js" defer></script> <!-- the secret door to the admin page (see door.js) -->
 <style>
@@ -230,7 +230,8 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['odd-one-out','Odd One Out','Props vs Hunters: turn into anything in the room, or shoot what doesn\'t belong.',1],
       ['showdown','Showdown','No-limit Hold\'em with friends or bots.',0],
       ['puffer-party','Puffer Party','Name something in the category before the pufferfish pops.',0],
-      ['putterby','Putterby','Mini golf for up to 8: loops, ramps, gates and ponds, plus a new hole every day.',0]
+      ['putterby','Putterby','Mini golf for up to 8: loops, ramps, gates and ponds, plus a new hole every day.',0],
+      ['sketchy','Sketchy','Draw the word, guess the others\' drawings. Pick your topics.',0]
     ],'partygames'],
     ['Today’s puzzles, one tap each',[
       ['deepword','Deepword','Deepword',0,'','Dig up the answer hardly anyone knows',1],
@@ -264,8 +265,13 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['patchwork-tower','Patchwork Tower','Fix the windows while a gargoyle kicks bricks at you.',0],
       ['flickerwood','Flickerwood','A maze chase by moonlight: gather pollen, outfly four night critters.',0],
       ['lanternhold','Lanternhold','Co-op tower defense for up to 4: build towers and keep the lantern lit.',1],
-      ['windrow','Leaf Sweep','Gather, rake and blow thousands of real leaves out of five walled gardens.',0],
+      ['windrow','Leaf Sweep','Gather, rake and blow thousands of real leaves, from walled gardens to a lantern-lit village.',0],
       ['ebbwork','Flood Crew','Work out why each place flooded, then drain it: rake, dig, sandbag and pump.',0],
+      ['rimshot','Rimshot','One-on-one streetball against a bot: dunks, blocks and ankle-breakers.',1],
+      ['tread-duel','Tread Duel','A top-down tank duel against a bot: bank shots, crates and mines.',1],
+      ['ringout','Ringout','Push the other wrestler out of the ring: shove, brace and sidestep.',0],
+      ['glidepuck','Glidepuck','Air hockey against a bot, or two players on one screen laid flat.',0],
+      ['sandspike','Sandspike','One-on-one beach volleyball against a bot: bump, set, spike and dive.',1],
       ['hype-cycle-exchange','Hype Cycle Exchange','A stock market game: trade the rumors, beat the index.',0,'/hype-cycle-exchange/']
     ],'arcade']
   ];
@@ -378,7 +384,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 
   // An invite link (#<room>) opens its game straight away. Room codes start with the game's prefix; any other code is a Rumble Karts room.
-  var PREFIX={tv:'trivium',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle'};
+  var PREFIX={tv:'trivium',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',sk:'sketchy'};
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
@@ -404,7 +410,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   };
   var ps=document.createElement('script');ps.src=B+'party.js';document.body.appendChild(ps);
   // Online (social.js): who else is here, private messages, invites and the cabin chat, under the Party panel.
-  var os=document.createElement('script');os.src=B+'social.js';document.body.appendChild(os);
+  var os=document.createElement('script');os.src=B+'social.js?v=20261210';document.body.appendChild(os);
   var ai=document.createElement('script');ai.src=B+'aisles.js';document.body.appendChild(ai); // Aisles (aisles.js): crews, tags by names, the Aisle boards
   // Avis miles (avismiles.js): the claim dialog, opened from the Online panel or #avis-miles.
   var avm=document.createElement('script');avm.src=B+'avismiles.js';document.body.appendChild(avm);
@@ -436,7 +442,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="phone-games" defer></script>
-<script src="/e63334287a3deaa3/seasons.js" defer></script>
+<script src="/e63334287a3deaa3/seasons.js?v=20261210" defer></script>
 <script src="/e63334287a3deaa3/events.js" defer></script>
 </body>
 </html>

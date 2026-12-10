@@ -1,0 +1,8 @@
+prompt: 430 | Name a place with "New" in its name
+# List "new_places". The question has no filter, so the list's own order (l-new_places.txt) is used as it is; this
+# file is here only to take out one answer that is wrong for the question.
+
+[drop]
+# Nova Scotia means "New Scotland" in Latin, but "New" is not in its name. It is written into the list by hand,
+# so it can only be taken out here.
+Nova Scotia

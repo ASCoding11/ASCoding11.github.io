@@ -1,0 +1,73 @@
+list: central_caribbean
+# Curated answers for the list "central_caribbean" (bank file l-central_caribbean.js), in our own words. How this
+# file works is at the top of tools/curate.js. Prompts that use the list:
+#   362 | Name a country in Central America or the Caribbean
+# A closed set: the seven countries of Central America (Belize and Guatemala down to Panama) and the thirteen
+# island countries of the Caribbean, plus the three Dutch Caribbean islands that are countries within the Kingdom
+# of the Netherlands (Aruba, Curacao, Sint Maarten), as the list "americas" has them.
+# Left out on purpose: Puerto Rico (a US territory, and the wrong answer people will type most), Mexico (North
+# America), Guyana, Suriname, Colombia and Venezuela (South America), Bermuda, the Cayman Islands, the Virgin
+# Islands, Turks and Caicos, Martinique, Guadeloupe, Saint Martin and the other territories that are not countries.
+# Then: node tools/curate.js check central_caribbean
+
+[said]
+# The two islands everybody knows and the holiday favourite of Central America.
+cuba
+jamaica
+costa rica
+--- 3
+panama
+dominican republic
+haiti
+bahamas
+guatemala
+honduras
+el salvador
+--- 10
+nicaragua
+belize
+barbados
+trinidad and tobago
+# Known to everyone as a beach, seldom thought of as a country.
+aruba
+saint lucia
+grenada
+antigua and barbuda
+
+[lure]
+# None: on a set this small the clever picks (Belize, Barbados) sit where they really fall on the said list.
+
+[gem]
+# The two-name island countries of the eastern Caribbean that are hardest to bring to mind.
+saint kitts and nevis
+saint vincent and the grenadines
+
+[deep]
+# Nothing to write here: Dominica (weight 2) and the added Curacao and Sint Maarten are deep (90) already when no
+# line above names them. Dominica is kept out of the gems because "Dominican" is one letter away, and the two Dutch
+# islands because they are countries inside a kingdom rather than independent states.
+
+[add]
+# The three Dutch Caribbean countries (see the top of the file).
+Aruba
+Curaçao|curacoa|curaco|curazao|curasao|curacau|curacow|curocao|curcao
+Sint Maarten|st maarten|saint maarten|sint marten|st marten|saint marten|sint maartin|st maartin|saint maartin|sint martin
+# Short forms, the Spanish name, an older name.
+dominican republic|dr|dom rep|republica dominicana
+belize|british honduras
+# Misspellings the game cannot guess (too short, or two letters out).
+haiti|hati
+honduras|hondorus
+# One island of a two-island country stands for the country, as Trinidad and Antigua already do.
+trinidad and tobago|tobago|t and t
+antigua and barbuda|barbuda
+saint kitts and nevis|nevis|st kitts nevis|kitts and nevis|saint christopher and nevis|st christopher and nevis
+saint vincent and the grenadines|grenadines|svg
+# The game only guesses at misspellings of said answers, so the likely slips in the deep ones are written out.
+saint kitts and nevis|saint kits and nevis|st kits and nevis|saint kits|st kits|saint kitt and nevis|st kitt and nevis|st kitt|saint kitts and nevus|st kitts and nevus|saint kitts and neves|st kitts and neves|st kitts and navis
+saint vincent and the grenadines|saint vincent and grenadines|st vincent and grenadines|saint vincent grenadines|st vincent grenadines|saint vincent and the granadines|st vincent and the granadines|saint vincent and the grenedines|st vincent and the grenedines|saint vincent and the grenadins|st vincent and the grenadins|saint vincient|st vincient|st vincient and the grenadines
+dominica|dominca|domenica|dominika|domnica|domincia
+
+[drop]
+
+[show]

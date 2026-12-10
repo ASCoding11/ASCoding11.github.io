@@ -1,0 +1,569 @@
+list: ~21
+# Curated answers for the list "~21" (bank file p21.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   21 | Name a city in Canada
+# One answer per line, in any spelling the list accepts (node tools/curate.js show ~21 prints them).
+# Then: node tools/curate.js check ~21
+#
+# The crowd is mostly American with some Canadians and British players. Americans know the hockey cities, the
+# capital, the tourist places and a few names that are fun to say; Canadians add the big suburbs and the regional
+# cities. Small towns are left off on purpose: they are the Abyss here.
+
+[said]
+# The three everybody knows.
+toronto
+vancouver
+montreal
+--- 3
+# The capital, then "Quebec" (typed for the city, and by people thinking of the province), the other big-league
+# cities and the two coastal capitals.
+ottawa
+quebec city
+calgary
+edmonton
+winnipeg
+halifax
+victoria
+--- 10
+# Tourist names, the other prairie capital, the big Ontario cities and suburbs, and the northern capitals.
+niagara falls
+regina
+hamilton
+mississauga
+banff
+Whistler
+london ontario
+windsor
+st johns
+Kitchener
+kelowna
+surrey
+Brampton
+whitehorse
+thunder bay
+Moose Jaw
+kingston
+Waterloo
+iqaluit
+fredericton
+--- 30
+# Provincial capitals nobody remembers, then the cities a Canadian or a hockey fan says.
+charlottetown
+sudbury
+Saint John
+moncton
+burnaby
+Medicine Hat
+Red Deer
+Laval
+Richmond
+Lethbridge
+Kamloops
+Oshawa
+Guelph
+Barrie
+Gatineau
+Sherbrooke
+Markham
+Scarborough
+Nanaimo
+St. Catharines
+Trois-Rivières
+Fort McMurray
+Peterborough
+Jasper
+Vaughan
+Oakville
+Burlington
+Sault Ste. Marie
+Abbotsford
+Prince George
+Brandon
+Coquitlam
+North Bay
+Cambridge
+Dartmouth
+Stratford
+Sarnia
+Brantford
+Longueuil
+Grande Prairie
+Prince Albert
+Lake Louise
+Etobicoke
+North York
+Richmond Hill
+Canmore
+Timmins
+Belleville
+Chilliwack
+Langley
+North Vancouver
+Penticton
+Cornwall
+Swift Current
+Corner Brook
+Lévis
+Saguenay
+Whitby
+Ajax
+Pickering
+Delta
+Vernon
+Airdrie
+Sydney
+Summerside
+Kenora
+Lloydminster
+Yorkton
+Prince Rupert
+Squamish
+Mont-Tremblant
+Drummondville
+Chicoutimi
+
+[lure]
+# The names people reach for because they sound far away and funny: said about as often as Halifax.
+saskatoon
+yellowknife
+
+[gem]
+# Small, famous and fun: polar bears, the gold rush, the 9/11 airport town, dinosaurs.
+Churchill
+Flin Flon
+Dawson City
+Gander
+Tuktoyaktuk
+Drumheller
+Lunenburg
+Tofino
+
+[deep]
+
+[add]
+quebec city|quebec city quebec|quebec city canada|quebec city qc|quebec canada|quebec qc
+london ontario|london canada|london ont
+# Short names, nicknames and the usual wrong spellings.
+toronto|to|t dot|tdot|the six|6ix|hogtown
+vancouver|vancity|van city|van|vancouver canada
+montreal|mtl|montreal quebec|montreal qc|montreal canada
+ottawa|ottawa canada
+calgary|cowtown|yyc
+edmonton|yeg|e town|edmonton canada
+winnipeg|the peg|winterpeg|peg city|winnipeg canada
+halifax|halifax nova scotia|halifax ns|halifax canada
+saskatoon|saskatoon saskatchewan|saskatoon sk|stoon
+hamilton|the hammer|steeltown
+mississauga|sauga
+thunder bay|tbay|t bay
+Drumheller|drumhellar
+st paul|saint paul
+Cap-aux-Meules|magdalen islands
+Mont-Royal|town of mount royal
+L'Ancienne-Lorette|ancienne lorette
+Portugal Cove-St. Phillip’s|portugal cove
+banff|banff alberta
+niagara falls|niagara|niagra|niagra falls|niagara falls canada
+st johns|st johns nl|st johns nfld
+Saint John|saint john nb|saint john new brunswick
+Kitchener|kitchener waterloo|kitchner
+Brampton|bramton
+Moose Jaw|moose jaw saskatchewan
+Medicine Hat|medicine hat alberta|medecine hat
+Lethbridge|lethbridge alberta
+Kamloops|kamloops bc
+Prince George|prince george bc
+Fort McMurray|fort mac|ft mcmurray|fort mcmurry
+Sault Ste. Marie|the soo|soo|sault|sault saint marie|sault st marie
+St. Catharines|st catherines|saint catherines
+Lloydminster|lloyd
+Fort Saskatchewan|fort sask
+Dawson City|dawson
+Happy Valley-Goose Bay|goose bay|happy valley
+Mont-Tremblant|tremblant
+Rouyn-Noranda|rouyn|noranda
+Sept-Îles|seven islands
+Vaudreuil-Dorion|vaudreuil
+Thetford-Mines|thetford
+Cookshire-Eaton|cookshire
+Carleton-sur-Mer|carleton
+Tracadie-Sheila|tracadie
+Nackawic-Millville|nackawic
+Lac-Brome|knowlton
+Gatineau|hull
+Salaberry-de-Valleyfield|valleyfield
+Dollard-Des Ormeaux|ddo|dollard
+Fogo Island|fogo
+# "St" for "Saint" in the Quebec names people shorten.
+Saint-Jean-sur-Richelieu|st jean sur richelieu
+Saint-Hyacinthe|st hyacinthe
+Saint-Jérôme|st jerome
+Saint-Eustache|st eustache
+Saint-Bruno-de-Montarville|st bruno de montarville
+Sainte-Julie|ste julie
+Sainte-Thérèse|ste therese
+Saint-Constant|st constant
+Saint-Lazare|st lazare
+Saint-Sauveur|st sauveur
+Sainte-Agathe-des-Monts|sainte agathe|ste agathe|ste agathe des monts
+Sainte-Anne-de-Bellevue|ste anne de bellevue
+# Former cities that are now part of a bigger one, still named every day.
+Scarborough|scarboro
+North York
+Verdun
+Lachine
+Outremont
+Saint-Laurent|st laurent|ville saint laurent
+Anjou
+Sainte-Foy|ste foy
+Charlesbourg
+Beauport
+Chicoutimi
+Jonquière
+# Cities and towns the data did not have. The North.
+Tuktoyaktuk|tuk|tuktoyuktuk|tuktuyaktuk
+Churchill|churchill manitoba
+Churchill Falls
+Watson Lake
+Haines Junction
+Carcross
+Old Crow
+Fort Simpson
+Norman Wells
+Behchoko
+Cambridge Bay
+Pond Inlet
+Pangnirtung
+Kugluktuk
+Kinngait|cape dorset
+Grise Fiord
+Resolute|resolute bay
+Gjoa Haven
+Nain
+Wabush
+Hopedale
+Cartwright
+Faro
+Mayo
+Teslin
+Aklavik
+Fort McPherson
+Fort Providence
+Fort Resolution
+Paulatuk
+Sachs Harbour
+Ulukhaktok
+Taloyoak
+Kugaaruk
+Coral Harbour
+Chesterfield Inlet
+Whale Cove
+Naujaat|repulse bay
+Sanirajak|hall beach
+Clyde River
+Qikiqtarjuaq
+Arctic Bay
+Kimmirut
+Sanikiluaq
+Inukjuak
+Salluit
+Kangiqsujuaq
+# British Columbia and the Prairies.
+Lake Louise
+Harrison Hot Springs
+Kaslo
+Nakusp
+New Denver
+Radium Hot Springs|radium
+Valemount
+McBride
+Fort St. James|fort st james|fort saint james
+Burns Lake
+Hazelton
+Stewart
+Dease Lake
+Atlin
+Hudson's Hope
+100 Mile House|hundred mile house|one hundred mile house
+Cache Creek
+Ashcroft
+Lytton
+Masset
+Daajing Giids|queen charlotte|queen charlotte city
+Alert Bay
+Bamfield
+Lions Bay
+Keremeos
+Sicamous
+Fort Langley
+Steveston
+Ladner
+Tsawwassen
+Waterton|waterton park
+Fort Chipewyan
+Vulcan
+Oyen
+Mundare
+Kamsack
+Wynyard
+Watrous
+Wilkie
+Shaunavon
+Gravelbourg
+Indian Head
+Fort Qu'Appelle
+Lumsden
+Uranium City
+Creighton
+Eston
+Carlyle
+Oxbow
+Roblin
+Boissevain
+Lac du Bonnet
+Pinawa
+Gillam
+Lynn Lake
+Snow Lake
+Oakbank
+Teulon
+Arborg
+Morris
+Emerson
+Carberry
+Souris
+Crowsnest Pass
+Bassano
+Leaf Rapids
+# Ontario. East York was one of the six cities of Metro Toronto, like Etobicoke; Barrhaven is an Ottawa town
+# centre like Orleans.
+Georgina
+East York
+Barrhaven
+Port Credit
+Streetsville
+Pikangikum
+Fort Albany
+Kawartha Lakes
+Clarington
+Lakeshore
+Moosonee
+Moose Factory
+Attawapiskat
+Cobalt
+Englehart
+Smooth Rock Falls
+Chapleau
+Marathon
+Terrace Bay
+Schreiber
+Nipigon
+Red Rock
+Geraldton
+Longlac
+Manitouwadge
+Hornepayne
+White River
+Ignace
+Ear Falls
+Rainy River
+Gore Bay
+Thessalon
+Mattawa
+Powassan
+Burk's Falls
+Sundridge
+Bala
+Port Carling
+Haliburton
+Minden
+Barry's Bay
+Eganville
+Merrickville
+Kemptville
+Brighton
+Colborne
+Unionville
+Courtice
+Port Dover
+Southampton
+Sauble Beach
+Wiarton
+Tobermory
+Thornbury
+Dundas
+Beamsville
+Pelham
+Fonthill
+Caledonia
+Hagersville
+St. Jacobs|st jacobs|saint jacobs
+Arthur
+Durham
+Markdale
+Stayner
+# Quebec.
+Saint-Lambert|st lambert
+Oka
+Tadoussac
+Schefferville
+Natashquan
+Blanc-Sablon
+Sainte-Anne-de-Beaupré|ste anne de beaupre
+Kamouraska
+Murdochville
+North Hatley
+Lennoxville
+Hemmingford
+Ormstown
+Saint-Donat|st donat
+Lac-Etchemin
+Danville
+Kingsey Falls
+Sillery
+# The Atlantic provinces.
+Baddeck
+Louisbourg
+Mahone Bay
+Annapolis Royal
+Pugwash
+Tatamagouche
+Parrsboro
+Canso
+Guysborough
+Inverness
+Cole Harbour
+Kensington
+Alberton
+Tignish
+Cavendish
+Richibucto
+Hartland
+Florenceville|florenceville bristol
+Perth-Andover
+Chipman
+Doaktown
+Come By Chance
+Trinity
+Brigus
+Ferryland
+Baie Verte
+Harbour Breton
+Burgeo
+Gambo
+Glovertown
+Rocky Harbour
+Witless Bay
+Bay Bulls
+Petty Harbour
+Fortune
+Heart's Content
+
+[drop]
+# The same city twice: the data's copy goes, and the hand-written answer is shown under the data's name (see
+# [show]), which also makes that name a spelling of it: "Quebec", "London" and "Greater Sudbury" then count.
+Québec
+London
+Greater Sudbury
+# Not a town: a business district, a hotel, a township's legal name.
+Central Business District
+Jasper Park Lodge
+Dysart and Others
+# Boroughs and districts of Montreal, Laval and Quebec City.
+Rosemont–La Petite-Patrie
+Villeray–Saint-Michel–Parc-Extension
+Mercier–Hochelaga-Maisonneuve
+Rivière-des-Prairies–Pointe-aux-Trembles
+Le Plateau-Mont-Royal
+Le Sud-Ouest
+L'Île-Bizard–Sainte-Geneviève
+Pierrefonds-Roxboro
+Neufchâtel-Est–Lebourgneuf
+Le Plateau
+Duvernay-Est
+Laval-des-Rapides
+# Neighbourhoods of Ottawa, Toronto, Kingston, Vancouver, Surrey, Halifax and Saint John.
+Ottawa South
+Lowertown
+Sandy Hill
+ByWard Market
+Hintonburg
+Overbrook
+Blossom Park
+Queenswood Heights
+Glen Cairn
+Fallingbrook
+Bridlewood
+Bells Corners
+Blackburn Hamlet
+Elmvale Acres
+New Edinburgh
+Viscount Alexander Park
+Convoy Place
+Greektown
+West End
+Polson Park
+Calvin Park
+Strathcona Park
+Victoria-Fraserview
+Riley Park
+Strawberry Hill
+Burquitlam
+Saint John West
+Saint John East
+Aldergrove East
+Ville-Marie
+Cartierville
+Willowdale
+Fleetwood
+Bridgeview
+Harewood
+Tillicum
+Lakeburn
+Gunningsville
+Kingscourt
+Pemberton Heights
+Albro Lake
+Port Wallace
+Kearney Lake
+Millidgeville
+Forest Hills
+# "Saint Paul" goes to St. Paul in Alberta (a town of 6,000), not to a small parish south of Montreal.
+Saint-Paul-d'Abbotsford|saint paul
+
+[show]
+# Proper capitals for the hand-written names, and the usual name where the data's is odd.
+toronto|Toronto
+vancouver|Vancouver
+montreal|Montreal
+ottawa|Ottawa
+calgary|Calgary
+edmonton|Edmonton
+quebec city|Québec
+winnipeg|Winnipeg
+halifax|Halifax
+victoria|Victoria
+hamilton|Hamilton
+saskatoon|Saskatoon
+regina|Regina
+london ontario|London
+kelowna|Kelowna
+whitehorse|Whitehorse
+yellowknife|Yellowknife
+iqaluit|Iqaluit
+st johns|St. John's
+fredericton|Fredericton
+charlottetown|Charlottetown
+banff|Banff
+niagara falls|Niagara Falls
+kingston|Kingston
+windsor|Windsor
+mississauga|Mississauga
+surrey|Surrey
+burnaby|Burnaby
+thunder bay|Thunder Bay
+sudbury|Greater Sudbury
+moncton|Moncton
+Saint-Thomas|St. Thomas
+Eskasoni 3|Eskasoni
+Cross Lake 19A|Cross Lake

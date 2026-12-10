@@ -140,6 +140,24 @@ button.gi{min-height:64px}
 #hot.one button em{display:none}
 #hot.one button svg{width:22px;height:22px}
 #scanfx{position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(111,182,216,.5);opacity:0;transition:opacity .4s}
+/* a story job's own line (the tide, the temperature, the time): top left, out of the way */
+#story{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px));font-weight:700;font-size:14px;letter-spacing:.01em;max-width:min(300px,40vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--water)}
+#story.warn{border-left-color:var(--warn);color:#ffe8a6}
+/* the job board's story tabs, the card that opens a story, and its last word on the result card */
+.tabs{display:flex;gap:7px;margin-top:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.tab{flex:1 0 132px;position:relative;text-align:left;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:7px 11px 8px;border-top:3px solid var(--sc,var(--hi));min-height:52px}
+.tab b{display:block;font-family:var(--f-d);font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.05}
+.tab small{display:block;color:var(--tx-3);font-size:12px;font-weight:600;margin-top:2px}
+.tab[aria-selected="true"]{background:#2e3c43;box-shadow:inset 0 0 0 1px var(--sc,var(--hi))}
+.tab i{position:absolute;right:7px;top:6px;font:700 10.5px var(--f-b);font-style:normal;text-transform:uppercase;letter-spacing:.05em;background:var(--hi);color:#1b1206;border-radius:999px;padding:1px 7px}
+.sblurb{margin:9px 0 0!important;font-size:14px!important}
+.scard{overflow:hidden;padding-top:0!important}
+.scard .sband{height:10px;margin:0 -20px 16px;background:var(--hi)}
+.scard small{display:block;color:var(--tx-3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.scard h2{font-size:38px!important;margin:2px 0 6px}
+.scard p{font-size:16px!important;color:#d8e2e1!important}
+.outro{margin:10px 0 4px;font-size:14.5px;line-height:1.45;color:var(--tx-2);text-align:left;background:var(--panel-2);border-radius:10px;padding:10px 12px}
+.outro b{display:block;font-family:var(--f-d);font-size:17px;text-transform:uppercase;letter-spacing:.04em;color:var(--warn);margin-bottom:3px}
 #scanfx.on{opacity:1}
 
 /* ---------- touch ---------- */
@@ -160,11 +178,14 @@ body.touch #hot{bottom:auto;top:calc(56px + env(safe-area-inset-top,0px));max-wi
 body.touch #hot button{flex:0 1 50px;min-width:34px;width:auto;height:48px}
 body.touch #hot.one button{flex:none;height:38px}
 body.touch #inflow{top:calc(112px + env(safe-area-inset-top,0px))}
+body.touch #story{top:calc(110px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));font-size:13px;padding:5px 11px;max-width:calc(50vw - 20px)}
+body.touch.shud #inflow{left:auto;right:calc(10px + env(safe-area-inset-right,0px));transform:none}
 body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 420px);font-size:16px;padding:7px 14px}
 @media (orientation:portrait){
   body.touch #bar{left:calc(10px + env(safe-area-inset-left,0px));transform:none;width:calc(100vw - 168px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
   body.touch #say{bottom:calc(196px + env(safe-area-inset-bottom,0px));max-width:88vw;font-size:17px}
   body.touch #stick{bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+  body.touch #story{max-width:calc(56vw - 20px)}
 }
 @media (orientation:landscape) and (max-height:440px){
   .card{padding:13px 15px}.card h2{font-size:24px}.gear,.load{max-height:44vh}
@@ -184,6 +205,7 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
     <div id="cross"></div>
     <div id="bar" class="pill" role="img" aria-label="Water left"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c3.6 4.6 6.5 8.2 6.5 12a6.5 6.5 0 0 1-13 0c0-3.8 2.9-7.4 6.5-12z"/></svg><div id="gauge"><i id="gaugeFill"></i><u></u></div><b id="pct" data-noi18n>100%</b></div>
     <div id="inflow" hidden>Still filling</div>
+    <div id="story" class="pill" hidden data-noi18n></div>
     <div id="place" class="pill" hidden><span>The Depot</span><b class="coin" id="coins" data-noi18n hidden>0</b></div>
     <div id="right">
       <button class="tbtn" id="bScan" data-no-ad-refresh aria-label="Scan for water" title="Scan for water" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M4.5 12a7.5 7.5 0 0 1 15 0M2 12a10 10 0 0 1 20 0" opacity=".7"/><path d="M12 15v6"/></svg></button>
@@ -218,8 +240,20 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
   <div id="board" class="overlay" hidden>
     <div class="card wide">
       <h2>Jobs</h2>
+      <div class="tabs" id="storyTabs" role="tablist" data-noi18n hidden></div>
+      <p class="sblurb" id="storyBlurb" data-noi18n hidden></p>
       <div class="split"><div class="jobs" id="jobList"></div><div id="jobInfo" class="info"></div></div>
       <div class="row end"><button class="btn alt" id="bBoardX">Close</button><button class="btn" id="bTake">Go</button></div>
+    </div>
+  </div>
+
+  <div id="storyCard" class="overlay" hidden>
+    <div class="card scard">
+      <div class="sband" id="scBand"></div>
+      <small id="scPlace" data-noi18n></small>
+      <h2 id="scName" data-noi18n></h2>
+      <p id="scIntro" data-noi18n></p>
+      <div class="row end"><button class="btn alt" id="bScBack">Back</button><button class="btn" id="bScGo">Take the job</button></div>
     </div>
   </div>
 
@@ -304,6 +338,7 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
       <h2 id="rTitle" data-noi18n></h2>
       <div class="stars" id="rStars" data-noi18n></div>
       <div class="sum" id="rSum" data-noi18n></div>
+      <p class="outro" id="rOutro" data-noi18n hidden></p>
       <div class="row mid"><button class="btn alt" id="bAgain">Again</button><button class="btn" id="bBack">Next</button></div>
     </div>
   </div>
@@ -313,6 +348,10 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
 <script src="../autores.js"></script>
 <script src="core.js"></script>
 <script src="models.js"></script>
+<!-- the other stories: each adds its jobs, look, tools and Spanish (see README.md, Flood Crew, Stories) -->
+<script src="stories/tide.js"></script>
+<script src="stories/thaw.js"></script>
+<script src="stories/night.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

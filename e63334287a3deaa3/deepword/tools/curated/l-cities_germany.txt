@@ -1,0 +1,415 @@
+list: cities_germany
+# Curated answers for the list "cities_germany" (bank file l-cities_germany.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   337 | Name a city in Germany
+# One answer per line, in any spelling the list accepts (node tools/curate.js show cities_germany prints them).
+# Then: node tools/curate.js check cities_germany
+
+[said]
+# A mostly American and British crowd with 30 seconds: the capital, Oktoberfest and the airport city, then the
+# football clubs, the car makers, the US Army and Air Force towns many families have lived in, and the old
+# capital. Kaiserslautern, Ramstein and Gelsenkirchen sit as high as they do because of the bases and the
+# 2024 Euros.
+berlin
+munich
+frankfurt
+--- 3
+hamburg
+cologne
+dortmund
+stuttgart
+dusseldorf
+dresden
+nuremberg
+--- 10
+leipzig
+bonn
+hanover
+heidelberg
+bremen
+leverkusen
+wolfsburg
+essen
+potsdam
+mainz
+freiburg
+aachen
+augsburg
+kaiserslautern
+gelsenkirchen
+mannheim
+karlsruhe
+baden-baden
+monchengladbach
+ramstein miesenbach
+--- 30
+# From here on every answer scores 70: the other big cities, the castle and Christmas-market towns, the Alps,
+# the clubs and the bases.
+wiesbaden
+kiel
+lubeck
+munster
+duisburg
+bochum
+dachau
+weimar
+regensburg
+wurzburg
+trier
+rostock
+erfurt
+magdeburg
+kassel
+bielefeld
+ulm
+wuppertal
+koblenz
+saarbrucken
+chemnitz
+halle
+braunschweig
+darmstadt
+rothenburg
+garmisch-partenkirchen
+bamberg
+ingolstadt
+gottingen
+tubingen
+konstanz
+hoffenheim
+heidenheim an der brenz
+passau
+oldenburg
+osnabruck
+paderborn
+bremerhaven
+schwerin
+fussen
+berchtesgaden
+oberammergau
+landstuhl
+grafenwohr
+vilseck
+spangdahlem
+baumholder
+ansbach
+bitburg
+solingen
+furth
+sindelfingen
+boblingen
+schweinfurt
+heilbronn
+pforzheim
+ludwigshafen
+krefeld
+oberhausen
+hamm
+hagen
+cottbus
+zwickau
+eisenach
+stralsund
+luneburg
+celle
+flensburg
+wilhelmshaven
+cuxhaven
+
+[lure]
+# None: no German city is the "clever" pick that crowds of players reach for. Baden-Baden and Heidelberg come
+# closest and are ranked above.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Pied Piper town; Luther's theses; the Diet of Worms; the castle prison camp; porcelain; the bridge on the Rhine;
+# the Wagner festival; Napoleon's battle and the lens makers.
+hamelin
+wittenberg
+worms
+colditz
+meissen
+remagen
+bayreuth
+jena
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+# Towns the data did not have
+Frankfurt (Oder)|frankfurt an der oder|frankfurt oder
+Bacharach
+Osterode|osterode am harz
+Lübben|luebben|lubben spreewald|luebben spreewald
+Spremberg
+Oberhof
+Sankt Goarshausen|st goarshausen|goarshausen
+Kaub
+Heringsdorf|seebad heringsdorf|ostseebad heringsdorf
+Peenemünde|peenemuende
+Eisenhüttenstadt|stalinstadt
+Oberwiesenthal|kurort oberwiesenthal
+Seiffen|kurort seiffen
+Helgoland|heligoland
+Usedom
+Juist
+Polle
+Nürburg|nuerburg
+Ettal
+Marktl|marktl am inn
+Wildau
+Rüdersdorf|ruedersdorf|rudersdorf bei berlin
+Hoppegarten
+Oderberg
+Chorin
+# Towns of the US bases that the data missed
+Hohenfels
+Illesheim
+Büchel|buechel
+Sembach
+Spangdahlem
+# Other names for the well-known ones
+cologne|köln|koeln
+trier|treves
+hann munden|muenden
+wangen|wangen im allgau
+leinefelde worbis|leinefelde
+oranienbaum|wörlitz|oranienbaum wörlitz
+spiesen elversberg|elversberg
+westerland|sylt
+munich|munchen
+frankfurt|frankfurt main|frankfurt on the main|frankfurt on main
+cologne|colonia
+nuremberg|nuernberg|nuremburg|norimberga
+stuttgart|stoccarda
+leipzig|lipsia|leipsic
+aachen|aquisgran
+trier|treveris|treviri
+freiburg|friburgo
+gottingen|gotinga
+tubingen|tubinga
+berlin|east berlin|west berlin
+chemnitz|karl marx stadt
+monchengladbach|m gladbach|mgladbach
+garmisch partenkirchen|partenkirchen
+# Misspellings and older spellings of deep answers that the game does not offer a button for
+hamelin|hamlin
+bayreuth|bayruth|beyreuth
+meissen|meisen
+speyer|speier
+cottbus|cotbus|kottbus
+zwickau|zwikau
+coburg|coberg
+brandenburg|brandenberg
+# The short name people use
+ramstein miesenbach|ramstein
+heidenheim an der brenz|heidenheim
+titisee neustadt|titisee
+villingen schwenningen|schwenningen
+kempten|kempten im allgau
+clausthal zellerfeld|clausthal
+bad neuenahr ahrweiler|bad neuenahr|ahrweiler
+sankt ingbert|st ingbert
+sankt wendel|st wendel
+sankt michaelisdonn|st michaelisdonn
+sankt katharinen|st katharinen
+sankt kilian|st kilian
+# The ae/oe/ue/ss way of writing a name, and the name without "an der ...", where the list refused it
+Wörth|Woerth
+Bösel|Boesel
+Jüchen|Juechen
+Büchen|Buechen
+Niederkrüchten|Niederkruechten
+Rödermark|Roedermark
+Lauda-Königshofen|Lauda-Koenigshofen
+Immenstadt im Allgäu|Immenstadt im Allgaeu
+Bad Wörishofen|Bad Woerishofen
+Hösbach|Hoesbach
+Röthenbach an der Pegnitz|Roethenbach an der Pegnitz|Röthenbach|Roethenbach
+Walldürn|Wallduern
+Pößneck|Pössneck
+Großräschen|Grossräschen
+Nörvenich|Noervenich
+Böhl-Iggelheim|Boehl-Iggelheim
+Maxhütte-Haidhof|Maxhuette-Haidhof
+Veitshöchheim|Veitshoechheim
+Hambühren|Hambuehren
+Süßen|Suessen
+Weil im Schönbuch|Weil im Schoenbuch
+Wölfersheim|Woelfersheim
+Plüderhausen|Pluederhausen
+Töging am Inn|Toeging am Inn|Töging|Toeging
+Großenlüder|Grossenlueder
+Möckmühl|Moeckmuehl
+Fürstenzell|Fuerstenzell
+Königsbronn|Koenigsbronn
+Waldmünchen|Waldmuenchen
+Großröhrsdorf|Grossröhrsdorf
+Altomünster|Altomuenster
+Niedergörsdorf|Niedergoersdorf
+Bad Königshofen im Grabfeld|Bad Koenigshofen im Grabfeld
+Geiselhöring|Geiselhoering
+Sögel|Soegel
+Höchstädt an der Donau|Hoechstaedt an der Donau
+Grafenwöhr|Grafenwoehr
+Türkheim|Tuerkheim
+Isenbüttel|Isenbuettel
+Wassertrüdingen|Wassertruedingen
+Rotthalmünster|Rotthalmuenster
+Königsfeld im Schwarzwald|Koenigsfeld im Schwarzwald|Königsfeld
+Mittelschöntal|Mittelschoental
+Külsheim|Kuelsheim
+Wernberg-Köblitz|Wernberg-Koeblitz
+Ovelgönne|Ovelgoenne
+Müden|Mueden
+Großpösna|Grosspoesna
+Thalmässing|Thalmaessing
+Schäftlarn|Schaeftlarn
+Bötzingen|Boetzingen
+Wörth am Main|Woerth am Main
+Schönau|Schoenau
+Winhöring|Winhoering
+Röthlein|Roethlein
+Ötisheim|Oetisheim
+Königsbrück|Koenigsbrueck
+Steinhöfel|Steinhoefel
+Röttenbach|Roettenbach
+Breitengüßbach|Breitenguessbach
+Doberschütz|Doberschuetz
+Wörth an der Donau|Woerth an der Donau
+Rückersdorf|Rueckersdorf
+Ötigheim|Oetigheim
+Althütte|Althuette
+Rheinböllen|Rheinboellen
+Unterlüß|Unterlüss
+Gößweinstein|Gössweinstein
+Gößnitz|Gössnitz
+Großrückerswalde|Grossrueckerswalde
+Kühbach|Kuehbach
+Steinhöring|Steinhoering
+Mühlhausen-Ehingen|Muehlhausen-Ehingen
+Unterwössen|Unterwoessen
+Plößberg|Ploessberg
+Mühlheim am Bach|Muehlheim am Bach
+Sülfeld|Suelfeld
+Königheim|Koenigheim
+Tüßling|Tüssling
+Höhn|Hoehn
+Pürgen|Puergen
+Bühlertann|Buehlertann
+Untermünkheim|Untermuenkheim
+Vaihingen an der Enz|Vaihingen
+Remseck am Neckar|Remseck
+Bad Münder am Deister|Bad Münder
+Weißenburg in Bayern|Weißenburg|Weissenburg
+Königslutter am Elm|Königslutter|Koenigslutter
+Wendlingen am Neckar|Wendlingen
+St. Georgen im Schwarzwald|St. Georgen
+Wentorf bei Hamburg|Wentorf
+Burgkirchen an der Alz|Burgkirchen
+Hirschberg an der Bergstraße|Hirschberg
+Rüdesheim am Rhein|Rüdesheim|Ruedesheim
+Neunburg vorm Wald|Neunburg
+Vohburg an der Donau|Vohburg
+Immenstaad am Bodensee|Immenstaad
+Oettingen in Bayern|Oettingen|Öttingen
+Wyk auf Föhr|Wyk
+Kraiburg am Inn|Kraiburg
+Weidhausen bei Coburg|Weidhausen
+Markt Indersdorf|Indersdorf
+Ostseebad Kühlungsborn|Kühlungsborn
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Villages (not towns) whose names are everyday English words: typing the word should not count as a city
+much
+kissing
+twist
+jade
+rot
+tarp
+plate
+berg
+sand
+polling
+grub
+# Villages and small market towns whose names are everyday English words, or spellings that are
+Floß
+massing
+inning am ammersee|inning
+waging am see|waging
+bad ems|ems
+# Köln came as an answer of its own, apart from Cologne: it is a spelling of Cologne now (see [add])
+köln
+# The same town twice
+hansestadt stade
+universitats und hansestadt greifswald
+# Spellings that are an English word, another country's city, or a different place
+lohne|lone
+schortens|shortens
+pocking|poking|peking
+thale|tale
+schwabisch hall|hall
+garching|arching
+floha|flea
+mendig|mending
+haan|khan
+zell im wiesental|cell
+soest|zest
+wietze|vice
+lunen|linen
+damme|dame
+bous|buss
+roth|rota
+leer|lier
+maulbronn|maul
+kaarst|karst
+prum|prim
+bosel|bezel
+moers|mors
+rhede|rede
+schotten|shotten
+tittling|titling
+sinzing|zincing
+palling
+rotthalmunster|minster
+dohna|dona
+lathen|laten
+hilders|gilders
+bolheim|bola
+bad muskau|hora
+rietschen|richen
+linz am rhein|linz
+dorf mecklenburg|mecklenburg
+hamm|hamas
+konstanz|constanta
+# Frankfurt (Oder) is a different city from Frankfurt: it has its own answer now
+frankfurt|francfort del oder|francfort del odra|frankfurt brandenburg|frankfurt on the oder|frankfurt a d oder
+
+[show]
+# A better name to show for an answer: answer|Shown Name
+ostseebad binz|Binz
+lubnjow|Lübbenau
+ramstein miesenbach|Ramstein
+heidenheim an der brenz|Heidenheim
+ostseebad kuhlungsborn|Kühlungsborn
+hansestadt salzwedel|Salzwedel
+seeheilbad graal muritz|Graal-Müritz
+ostseebad zinnowitz|Zinnowitz
+dusseldorf|Düsseldorf
+lubeck|Lübeck
+munster|Münster
+monchengladbach|Mönchengladbach
+wurzburg|Würzburg
+saarbrucken|Saarbrücken
+gottingen|Göttingen
+tubingen|Tübingen
+osnabruck|Osnabrück
+fussen|Füssen
+mulheim|Mülheim
+luneburg|Lüneburg
+furth|Fürth

@@ -1,0 +1,61 @@
+list: countries_1vowel
+# Curated answers for the list "countries_1vowel" (bank file l-countries_1vowel.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   374 | Name a country that uses only one vowel (like Chad or Kosovo)
+# A closed set: the 25 countries whose name has just one of A, E, I, O, U, however often (Y is not counted, so
+# Egypt, Cyprus and Kyrgyzstan are in). Thirteen use A, five E, five O, Fiji is the only I and Cyprus the only U.
+# The two examples in the question prime A and O, so the A countries come first.
+# Then: node tools/curate.js check countries_1vowel
+
+[said]
+# Chad and Kosovo are printed in the question, so they are the answers that cost no thought: a good few players
+# just type one of them. They sit high so that copying the example never pays well.
+canada
+japan
+chad
+--- 3
+kosovo
+sweden
+greece
+egypt
+panama
+ghana
+morocco
+--- 10
+congo
+bahamas
+madagascar
+fiji
+malta
+qatar
+cyprus
+yemen
+togo
+rwanda
+kazakhstan
+myanmar
+
+[gem]
+# The deep end of the set, and the three most satisfying names in it: three E's, three O's, and a ten-letter name
+# whose only vowel is one A.
+seychelles
+comoros
+kyrgyzstan
+
+[deep]
+# Nothing to write here: the three gems are the hand-written deep end (weight 1), and Bharat from [add] is deep
+# too. That is 4 of 26.
+
+[add]
+# Bharat is the other official name of India (its constitution opens "India, that is Bharat") and is used in
+# English there. Only A.
+Bharat
+# Short names the game does not guess (it only guesses from five letters typed).
+fiji|figi|fidji
+ghana|gana
+chad|tchad
+# Deep answers are only matched exactly (the game never guesses its way to a deep answer), so the slips people
+# make in these go in by hand.
+seychelles|seychells|seyshells|seychels|sychelles|seychelles islands
+kyrgyzstan|kirgizstan|kyrgistan|kyrgyztan|kirghizstan|kirgistan|kyrgizstan
+comoros|comores

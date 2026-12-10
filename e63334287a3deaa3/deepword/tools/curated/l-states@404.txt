@@ -1,0 +1,28 @@
+prompt: 404 | Name a US state that ends in A
+# List "states", filter a$. All 21 states that pass are listed, in the order they come to mind with the ending
+# in your head (the big ones, then the ones whose last syllable you can hear: Alabama, Montana, Indiana).
+
+[said]
+california
+florida
+alaska
+--- 3
+arizona
+georgia
+alabama
+virginia
+montana
+indiana
+louisiana
+--- 10
+nevada
+pennsylvania
+oklahoma
+minnesota
+north carolina
+south carolina
+iowa
+nebraska
+north dakota
+south dakota
+west virginia

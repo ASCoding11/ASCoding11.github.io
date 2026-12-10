@@ -1,0 +1,136 @@
+list: bigcountries
+# Curated answers for the list "bigcountries" (bank file l-bigcountries.js), in our own words. How this file works
+# is at the top of tools/curate.js. Prompts that use the list:
+#   47 | Name one of the world's biggest countries by area
+# The list is the 60 largest countries by area plus Japan and Germany (and Norway, added below, which is larger than
+# both when Svalbard is counted, as it usually is). Players do not know where the cut is: they name a country that
+# feels big, so the said list is "what feels big", not the true order by area.
+# Then: node tools/curate.js check bigcountries
+
+[said]
+# The map in everybody's head: Russia first by a mile, then the other giants.
+russia
+canada
+china
+--- 3
+united states
+brazil
+australia
+india
+argentina
+mexico
+kazakhstan
+--- 10
+# The "ninth and tenth largest" facts, the countries that look huge on a classroom map, and the famous countries
+# people guess because they are important rather than large (Germany, France, Japan all count).
+algeria
+mongolia
+saudi arabia
+indonesia
+egypt
+south africa
+iran
+germany
+france
+democratic republic of the congo
+sudan
+japan
+libya
+nigeria
+turkey
+peru
+pakistan
+colombia
+spain
+ukraine
+--- 30
+# Well-known countries somebody in the crowd tries, and the big blocks of the Sahara that a player who knows the
+# map of Africa goes for.
+chile
+ethiopia
+venezuela
+thailand
+mali
+chad
+afghanistan
+niger
+kenya
+iraq
+angola
+sweden
+madagascar
+bolivia
+morocco
+tanzania
+
+[lure]
+# None. The one real lure of this question is Greenland, which is not a country and does not count; Kazakhstan,
+# the other "clever" pick, is on the said list at place 10 already.
+
+[gem]
+# Countries that really are among the largest and that hardly anybody thinks of as big: Mauritania is larger than
+# Egypt, Namibia and Mozambique are larger than Turkey.
+mauritania
+namibia
+mozambique
+papua new guinea
+botswana
+south sudan
+
+[deep]
+# Nothing to list: every answer left off the said list above is hand-written with weight 1 (or added here), so it
+# is deep (90) already: Somalia, Myanmar, Yemen, Zambia, the Central African Republic, Turkmenistan, Uzbekistan,
+# Cameroon, Paraguay, Zimbabwe and Norway, besides the gems.
+
+[add]
+# Norway is 385,000 square km with Svalbard and Jan Mayen (the usual figure), which puts it above Japan and
+# Germany; they count, so it has to.
+Norway|norge|noruega|kingdom of norway
+# Other names people type.
+united states|states|us of a|us of america|murica|merica|estados unidos|eeuu|ee uu
+russia|rossiya|russland
+china|mainland china|zhongguo
+brazil|federative republic of brazil
+australia|down under|oz|straya|commonwealth of australia
+india|bharat|hindustan|republic of india
+mexico|mejico|united mexican states
+democratic republic of the congo|zaire|dem rep of congo|dem rep congo|dem republic of the congo|democratic rep of congo|democratic republic congo|congo drc|drc congo|republica democratica del congo|congo democratic republic
+saudi arabia|kingdom of saudi arabia|arabia saudita|saudia
+indonesia|republic of indonesia
+egypt|egipto
+south africa|sudafrica|republic of south africa|suid afrika
+iran|persia|islamic republic of iran
+germany|deutschland|alemania|federal republic of germany
+france|francia|french republic
+japan|nippon|nihon|japon
+turkey|turquia|republic of turkey|republic of turkiye
+spain|espana|kingdom of spain
+ukraine|ucrania|ukraina
+algeria|argelia|algerie
+mongolia|outer mongolia
+ethiopia|abyssinia|etiopia
+thailand|siam|tailandia|kingdom of thailand
+iraq|irak
+kenya|kenia
+morocco|marruecos|maroc|kingdom of morocco
+sweden|sverige|suecia|kingdom of sweden
+kazakhstan|kazajistan|qazaqstan|republic of kazakhstan
+central african republic|central african rep|republica centroafricana
+tanzania|united republic of tanzania
+# The game only forgives a typo by itself in a said answer, so the deep ones get their usual misspellings and
+# other names written out.
+south sudan|s sudan|southern sudan|republic of south sudan|sudan del sur
+zimbabwe|rhodesia|zimbabwa|zimbobwe|zimbabway|zimbabe
+myanmar|birmania|mianmar|myanmar burma|burma myanmar|myanamar|myanmmar
+mauritania|mauretania|mauritaina|mauratania|moritania|mauritiana|mauritana
+namibia|namibea|nimibia|nabimia|namiba
+mozambique|mozambik|mozambeque|mosambique|mozanbique|mozambiqe|mozambiqu
+papua new guinea|papa new guinea|papua new guinnea|papau new guinea|papua new ginea|papua new guniea|papua nueva guinea|papua new guinie
+botswana|botsawana|bostwana|botswania|botswna
+turkmenistan|turkministan|turkmenestan|turkemenistan|turkmanistan|turkmenia
+uzbekistan|uzbekhistan|uzbeckistan|uzbekestan|usbekistan|uzbekastan|uzbeckstan
+cameroon|cameron|camerun|kamerun|cameroons
+paraguay|paraguai|paragauy|paraquay|parguay
+zambia|zamiba|zambiya
+somalia|somolia|somaila|somalie
+yemen|yeman|yemin

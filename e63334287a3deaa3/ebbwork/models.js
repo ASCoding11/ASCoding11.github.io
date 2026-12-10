@@ -102,6 +102,7 @@ function thing(B,b,seed,cx,cz){var x0=b.x0,x1=b.x1,z0=b.z0,z1=b.z1,y0=b.y0,y1=b.
     [[w0-0.02,z0+0.85],[w1+0.02,z0+0.85],[w0-0.02,z1-0.95],[w1+0.02,z1-0.95]].forEach(function(q){M4.makeRotationZ(Math.PI/2).scale(V.set(0.36,0.24,0.36)).setPosition(q[0],gy+0.36,q[1]);B.plain.geo(UNIT.cyl,M4,0x17191b)});
     B.plain.box(w0+0.15,gy+2.25,z0+1.8,w0+0.2,gy+2.4,z1-0.2,0x2b2f33);B.plain.box(w1-0.2,gy+2.25,z0+1.8,w1-0.15,gy+2.4,z1-0.2,0x2b2f33);B.wood.box(w0+0.3,gy+2.4,z0+1.7,w0+0.42,gy+2.46,z1-0.1,0xb89a5a);B.wood.box(w0+0.7,gy+2.4,z0+1.7,w0+0.82,gy+2.46,z1-0.1,0xb89a5a)}
   else if(kd==='boiler'){B.plain.cyl(mx,y0,mz,Math.min(x1-x0,z1-z0)*0.48,y1-y0,c);B.plain.cyl(mx,y1,mz,0.07,0.9,0x8b9499);B.plain.box(mx-0.12,gy+0.9,z1-0.02,mx+0.12,gy+1.14,z1+0.03,0xe0b21c)}
+  else if(KINDS[kd])KINDS[kd](B,b,HELP,r,seed,cx,cz);   // a story's own kind of block (EWLook.kind)
   else B.plain.box(x0,y0,z0,x1,y1,z1,c)}
 function deco(B,w,d){var gy=w.groundAt(d.x,d.z),s=d.s,r=rnd(Math.floor(d.x*31+d.z*17)+5),k;
   if(d.kind==='bush'){var cols=[0x4f7a3c,0x5b8a3f,0x44693a];for(k=0;k<3;k++)B.plain.blob(d.x+(r()-0.5)*0.6*s,gy+(0.35+r()*0.25)*s,d.z+(r()-0.5)*0.6*s,(0.45+r()*0.2)*s,(0.4+r()*0.2)*s,(0.45+r()*0.2)*s,cols[k],r()*3)}
@@ -113,9 +114,25 @@ function signTex(text,bg,fg){var c=document.createElement('canvas');c.width=256;
   x.fillStyle=fg||'#1d2a33';x.font='700 34px "Barlow Condensed",Arial Narrow,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,128,34,236);return new THREE.CanvasTexture(c)}
 var swirlTex=(function(){var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.translate(64,64);x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=3;x.lineCap='round';
   for(var a=0;a<6;a++){x.rotate(6.283/6);x.beginPath();for(var t=0;t<1;t+=0.04){var r=6+t*56,an=t*3.4;x.globalAlpha=1-t;x.lineTo(Math.cos(an)*r,Math.sin(an)*r)}x.stroke()}return new THREE.CanvasTexture(c)})();
+var DEBK=[
+  {geo:function(){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-0.17,0,0, -0.05,0.012,0.085, 0.06,0.02,0.07, 0.17,0.004,0, 0.06,0.02,-0.07, -0.05,0.012,-0.085],3));g.setIndex([0,1,5, 1,2,4, 1,4,5, 2,3,4]);g.computeVertexNormals();return g},
+    cols:[0xc9852b,0xa9641f,0xd9a531,0x8a8f2f,0xb04a1f,0xd46a2a],lift:0.014,scale:1.25,shadow:false},                                      // 0 leaves
+  {geo:function(){var g=new THREE.CylinderGeometry(0.016,0.022,0.5,5);g.rotateZ(Math.PI/2);return g},cols:[0x4a3524,0x5b4330,0x3c2c1f],lift:0.014,scale:1,shadow:true},   // 1 twigs
+  {geo:function(){var g=new THREE.CylinderGeometry(0.03,0.03,0.105,8);g.rotateZ(Math.PI/2);return g},cols:[0xd8d2c0,0xc0463a,0x4f86b8,0xd9bd4a],lift:0.035,scale:1,shadow:true}];  // 2 cans and litter
+var KINDS={},TOOLM={};
 var STATION={board:['JOB BOARD','#24323a','#ffd27a'],shop:['GEAR','#3a2a18','#ffb25a'],van:['LOAD THE VAN','#1d2a33','#e9efe9']};
-var TYPECOL=[[0.34,0.50,0.22],[0.66,0.63,0.57],[0.36,0.27,0.19],[0.74,0.74,0.70],[0.25,0.26,0.28],[0.56,0.52,0.45],[0.60,0.59,0.56]],TYPEPAT=[0,0.75,0,0.4,0,0,2.5];
+var TYPECOL=[[0.34,0.50,0.22],[0.66,0.63,0.57],[0.36,0.27,0.19],[0.74,0.74,0.70],[0.25,0.26,0.28],[0.56,0.52,0.45],[0.60,0.59,0.56],
+  [0.76,0.68,0.50],[0.90,0.92,0.95],[0.46,0.45,0.43],[0.68,0.78,0.84]],TYPEPAT=[0,0.75,0,0.4,0,0,2.5,0,0,0.3,0];   // ...sand, snow, cobbles, ice (the stories' ground)
 
+// the land round the map (a flat skirt F metres wide at height bg), and a ring of houses and trees beyond it.
+// o.skip(angle, x, z) can leave gaps (where a story puts the sea instead); o.cols, o.n, o.R change the look.
+function skirt(B,w,bg,gc,F){var dw=w.def.w,dh=w.def.h;F=F||140;B.plain.box(-F,bg-0.5,-F,dw+F,bg,0.3,gc);B.plain.box(-F,bg-0.5,dh-0.3,dw+F,bg,dh+F,gc);B.plain.box(-F,bg-0.5,0.3,0.3,bg,dh-0.3,gc);B.plain.box(dw-0.3,bg-0.5,0.3,dw+F,bg,dh-0.3,gc)}
+function town(B,w,bg,o){o=o||{};var dw=w.def.w,dh=w.def.h,cx=dw/2,cz=dh/2,R=o.R||Math.max(dw,dh)*0.5+11,r=rnd((w.def.seed||3)*7),hc=o.cols||[0xb39a82,0xa58b74,0xbfae96,0x9c9aa0,0xb07a5e],N=o.n||14,k;
+  for(k=0;k<N;k++){var a=k/N*6.283+0.2,d=R+(k%3)*8,hx=cx+Math.cos(a)*d,hz=cz+Math.sin(a)*d,hw=4.5+(k*7%4),hh=5+(k*5%3)*0.9,hd=3.6;
+    if(o.skip&&o.skip(a,hx,hz)){for(var q=0;q<28;q++)r();continue}   // use up this tree's numbers, so the others stay where they were
+    house(B,{x0:hx-hw,x1:hx+hw,z0:hz-hd,z1:hz+hd,y0:bg-0.6,y1:bg+hh,col:hc[k%hc.length],noDoor:true,far:true},hz>cz,k+2);
+    if(o.trees===false)continue;
+    var tx=cx+Math.cos(a+0.22)*(d-6),tz=cz+Math.sin(a+0.22)*(d-6);B.wood.cyl(tx,bg,tz,0.2,2.6,0x5b4630);for(var j=0;j<4;j++)B.plain.blob(tx+(r()-0.5)*1.8,bg+3+r()*1.6,tz+(r()-0.5)*1.8,1.2+r()*0.6,1+r()*0.5,1.2+r()*0.6,(o.leaves||[0xb5772a,0x6f8a3a,0xc98f2e,0x55793a])[(k+j)%4],r()*3)}}
 // A job site. opt: {terrainMat, waterMat, T (translate), shown: which stations exist yet}
 function level(w,opt){
   var S=w.S,W=w.W,H=w.H,n=S.n,grp=new THREE.Group(),i,x,z,k,MT=mats(opt.clip),L={grp:grp,W:W,H:H,dyn:null,gush:[],mats:MT};
@@ -125,20 +142,20 @@ function level(w,opt){
   for(z=0;z<H-1;z++)for(x=0;x<W-1;x++){i=z*W+x;idx[q++]=i;idx[q++]=i+W;idx[q++]=i+1;idx[q++]=i+1;idx[q++]=i+W;idx[q++]=i+W+1}
   var tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(pos,3));tg.setAttribute('normal',new THREE.BufferAttribute(nor,3));tg.setAttribute('color',new THREE.BufferAttribute(col,3));
   tg.setAttribute('aPat',new THREE.BufferAttribute(pat,1));tg.setAttribute('aWet',new THREE.BufferAttribute(wet,1));tg.setIndex(new THREE.BufferAttribute(idx,1));L.tg=tg;L.wet=wet;
+  var tc=w.def.typeCol,tp=w.def.typePat;   // a job's own colours or paving pattern for a ground type
   L.vert=function(i){var x=i%W,z=(i/W)|0,g=S.g,gl=g[x>0?i-1:i],gr=g[x<W-1?i+1:i],gu=g[z>0?i-W:i],gd=g[z<H-1?i+W:i],nx=(gl-gr),nz=(gu-gd),ny=2*CS,l=Math.sqrt(nx*nx+ny*ny+nz*nz);
-    pos[i*3+1]=g[i];nor[i*3]=nx/l;nor[i*3+1]=ny/l;nor[i*3+2]=nz/l;var t=w.type[i],c=TYPECOL[t],dug=w.g0?Math.max(0,Math.min(0.45,(w.g0[i]-g[i])*1.6)):0,sh=1-dug;col[i*3]=c[0]*sh;col[i*3+1]=c[1]*sh;col[i*3+2]=c[2]*sh;pat[i]=TYPEPAT[t]};
+    pos[i*3+1]=g[i];nor[i*3]=nx/l;nor[i*3+1]=ny/l;nor[i*3+2]=nz/l;var t=w.type[i],c=tc&&tc[t]||TYPECOL[t],dug=w.g0?Math.max(0,Math.min(0.45,(w.g0[i]-g[i])*1.6)):0,sh=1-dug;col[i*3]=c[0]*sh;col[i*3+1]=c[1]*sh;col[i*3+2]=c[2]*sh;pat[i]=tp&&tp[t]!=null?tp[t]:TYPEPAT[t]};
   for(i=0;i<n;i++)L.vert(i);
   tg.computeBoundingSphere();var tm=new THREE.Mesh(tg,opt.terrainMat);tm.frustumCulled=false;tm.receiveShadow=true;grp.add(tm);
   var cellar=w.def.sky==='cellar',B={brick:new Batch(),wood:new Batch(),roof:new Batch(),plain:new Batch(),glass:new Batch()},cx=w.def.w/2,cz=w.def.h/2;
   w.boxes.forEach(function(b,bi){if(b.kind==='house'&&w.def.depot)b.noDoor=b.noWin=true;thing(B,b,bi+(w.def.seed||1),cx,cz)});
   w.decos.forEach(function(d){deco(B,w,d)});
-  if(!cellar){ // the land and the neighbours around the map
-    var bg=0,bn=0;for(x=0;x<W;x++){bg+=S.g[x]+S.g[(H-1)*W+x];bn+=2}for(z=0;z<H;z++){bg+=S.g[z*W]+S.g[z*W+W-1];bn+=2}bg=bg/bn-0.04;var dw=w.def.w,dh=w.def.h,F=140,gc=0x58773a;
-    B.plain.box(-F,bg-0.5,-F,dw+F,bg,0.3,gc);B.plain.box(-F,bg-0.5,dh-0.3,dw+F,bg,dh+F,gc);B.plain.box(-F,bg-0.5,0.3,0.3,bg,dh-0.3,gc);B.plain.box(dw-0.3,bg-0.5,0.3,dw+F,bg,dh-0.3,gc);
-    var R=Math.max(dw,dh)*0.5+11,r=rnd((w.def.seed||3)*7),hc=[0xb39a82,0xa58b74,0xbfae96,0x9c9aa0,0xb07a5e];
-    for(k=0;k<14;k++){var a=k/14*6.283+0.2,d=R+(k%3)*8,hx=cx+Math.cos(a)*d,hz=cz+Math.sin(a)*d,hw=4.5+(k*7%4),hh=5+(k*5%3)*0.9,hd=3.6;
-      house(B,{x0:hx-hw,x1:hx+hw,z0:hz-hd,z1:hz+hd,y0:bg-0.6,y1:bg+hh,col:hc[k%5],noDoor:true,far:true},hz>cz,k+2);
-      var tx=cx+Math.cos(a+0.22)*(d-6),tz=cz+Math.sin(a+0.22)*(d-6);B.wood.cyl(tx,bg,tz,0.2,2.6,0x5b4630);for(var j=0;j<4;j++)B.plain.blob(tx+(r()-0.5)*1.8,bg+3+r()*1.6,tz+(r()-0.5)*1.8,1.2+r()*0.6,1+r()*0.5,1.2+r()*0.6,[0xb5772a,0x6f8a3a,0xc98f2e,0x55793a][(k+j)%4],r()*3)}
+  // what lies beyond the edge of the map: 'town' (grass and a ring of houses, the default outdoors), 'none' (a cellar),
+  // or a function(B,H,w,o) from a story that draws its own (the sea, fells, a city), using H.skirt and H.town if it likes
+  var around=w.def.around==null?(cellar?'none':'town'):w.def.around;
+  if(around!=='none'){
+    var bg=0,bn=0;for(x=0;x<W;x++){bg+=S.g[x]+S.g[(H-1)*W+x];bn+=2}for(z=0;z<H;z++){bg+=S.g[z*W]+S.g[z*W+W-1];bn+=2}bg=bg/bn-0.04;
+    if(typeof around==='function')around(B,HELP,w,{bg:bg,cx:cx,cz:cz});else{skirt(B,w,bg,0x58773a);town(B,w,bg)}
   }
   w.sockets.forEach(function(s){var gy=w.groundAt(s.x,s.z)+s.y;B.plain.box(s.x-0.13,gy-0.13,s.z-0.13,s.x+0.13,gy+0.13,s.z+0.13,0xe0b21c);B.plain.box(s.x-0.05+s.nx*0.12,gy-0.05,s.z-0.05+s.nz*0.12,s.x+0.05+s.nx*0.12,gy+0.05,s.z+0.05+s.nz*0.12,0x1c1f22)});
   w.pipes.forEach(function(p){for(var k=0;k<p.pts.length-1;k++){var a=p.pts[k],b=p.pts[k+1],ya=w.groundAt(a[0],a[1])+p.y,yb=w.groundAt(b[0],b[1])+p.y;B.plain.rod(a[0],ya,a[1],b[0],yb,b[1],0.035,0xb87333);
@@ -151,6 +168,7 @@ function level(w,opt){
     var hole=new THREE.Mesh(new THREE.PlaneGeometry(h*2,h*2),new THREE.MeshBasicMaterial({color:0x050607}));hole.rotation.x=-Math.PI/2;hole.position.set(d.x,gy+0.018,d.z);grp.add(hole);
     for(var k=0;k<6;k++){var bx=d.x-h+0.05+k*(h*2-0.1)/5;B.plain.box(bx-0.025,gy+0.012,d.z-h,bx+0.025,gy+0.034,d.z+h,0x596268)}
     var sw=new THREE.Mesh(new THREE.RingGeometry(0.08,1.05,28,1),new THREE.MeshBasicMaterial({map:swirlTex,transparent:true,opacity:0,depthWrite:false}));sw.rotation.x=-Math.PI/2;sw.position.set(d.x,gy,d.z);sw.renderOrder=6;grp.add(sw);return{d:d,sw:sw,gy:gy}});
+  L.story=w.def.look?w.def.look(L,w,HELP,B,grp,opt)||null:null;   // a story job draws its own things (and may return {update(dt,time,api)})
   ['brick','wood','roof','plain','glass'].forEach(function(k){var m=B[k].mesh(MT[k]);if(m)grp.add(m)});
   // valves: a red wheel on a pipe
   L.valves=w.valves.map(function(v){var g=new THREE.Group(),gy=w.groundAt(v.x,v.z);g.position.set(v.x,gy+v.y,v.z);g.rotation.y=Math.atan2(v.nx,v.nz);
@@ -169,13 +187,15 @@ function level(w,opt){
     if(s.kind==='board'){var bd=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.1,0.04),new THREE.MeshLambertMaterial({color:0x9a7446}));bd.position.set(s.x+s.nx*0.03,w.groundAt(s.x,s.z)+s.y,s.z+s.nz*0.03);bd.rotation.y=ry;g.add(bd);
       for(var k=0;k<6;k++){var pp=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.42),new THREE.MeshLambertMaterial({color:[0xf3efe2,0xf7e9b0,0xe3eef2][k%3]}));pp.position.set(bd.position.x+(k%3-1)*0.5,bd.position.y+(k<3?0.25:-0.25),bd.position.z+0.03);pp.rotation.y=ry;pp.rotation.z=(k*37%7-3)*0.02;g.add(pp)}}
     grp.add(g);return{s:s,g:g}});
-  // debris: leaves, twigs and litter, drawn as instances
-  var leaf=new THREE.BufferGeometry();leaf.setAttribute('position',new THREE.Float32BufferAttribute([-0.17,0,0, -0.05,0.012,0.085, 0.06,0.02,0.07, 0.17,0.004,0, 0.06,0.02,-0.07, -0.05,0.012,-0.085],3));leaf.setIndex([0,1,5, 1,2,4, 1,4,5, 2,3,4]);leaf.computeVertexNormals();
-  var twig=new THREE.CylinderGeometry(0.016,0.022,0.5,5);twig.rotateZ(Math.PI/2);var can=new THREE.CylinderGeometry(0.03,0.03,0.105,8);can.rotateZ(Math.PI/2);
-  var cols=[[0xc9852b,0xa9641f,0xd9a531,0x8a8f2f,0xb04a1f,0xd46a2a],[0x4a3524,0x5b4330,0x3c2c1f],[0xd8d2c0,0xc0463a,0x4f86b8,0xd9bd4a]];
-  L.deb=[leaf,twig,can].map(function(g,kd){var cnt=0;w.debris.forEach(function(p){if(p.k===kd)cnt++});var m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),Math.max(1,cnt));m.frustumCulled=false;m.count=cnt;m.castShadow=kd>0;
-    var c=new THREE.Color(),j=0;w.debris.forEach(function(p,pi){if(p.k!==kd)return;c.setHex(cols[kd][pi%cols[kd].length]);m.setColorAt(j,c);p._m=m;p._j=j++;p.dy=S.g[w.cell(p.x,p.z)];p.hop=0});
-    if(m.instanceColor)m.instanceColor.needsUpdate=true;grp.add(m);return m});
+  // debris: leaves, twigs and litter, drawn as instances; a story adds kinds of its own (EWLook.debrisKind) and asks for
+  // spare instances (def.debrisSpare: a number for every kind, or {kind: n}) for pieces that arrive while playing
+  var nk=3,sp=w.def.debrisSpare;w.debris.forEach(function(p){if(p.k+1>nk)nk=p.k+1});if(sp&&typeof sp==='object')for(var sk in sp)if(+sk+1>nk)nk=+sk+1;
+  L.deb=[];L.debFree=[];L.debLift=[];L.debScale=[];
+  for(var kd=0;kd<nk;kd++)(function(kd){var K=DEBK[kd]||DEBK[0],cnt=0,spare=!sp?0:typeof sp==='number'?sp:sp[kd]||0;w.debris.forEach(function(p){if(p.k===kd)cnt++});
+    var m=new THREE.InstancedMesh(K.geo(),new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),Math.max(1,cnt+spare));m.frustumCulled=false;m.count=cnt+spare;m.castShadow=!!K.shadow;
+    var c=new THREE.Color(),j=0,cols=K.cols;w.debris.forEach(function(p,pi){if(p.k!==kd)return;c.setHex(cols[pi%cols.length]);m.setColorAt(j,c);p._m=m;p._j=j++;p.dy=S.g[w.cell(p.x,p.z)];p.hop=0});
+    var free=[];for(var q=0;q<spare;q++){c.setHex(cols[(cnt+q)%cols.length]);m.setColorAt(j,c);M4.makeScale(0.001,0.001,0.001).setPosition(0,-50,0);m.setMatrixAt(j,M4);free.push(j++)}
+    if(m.instanceColor)m.instanceColor.needsUpdate=true;grp.add(m);L.deb[kd]=m;L.debFree[kd]=free.reverse();L.debLift[kd]=K.lift;L.debScale[kd]=K.scale})(kd);
   // water: the same grid, its own material
   var wp=new Float32Array(n*3),wd=new Float32Array(n),wf=new Float32Array(n*2);for(i=0;i<n;i++){wp[i*3]=pos[i*3];wp[i*3+2]=pos[i*3+2]}
   var wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.BufferAttribute(wp,3));wg.setAttribute('aDepth',new THREE.BufferAttribute(wd,1));wg.setAttribute('aFlow',new THREE.BufferAttribute(wf,2));wg.setIndex(new THREE.BufferAttribute(idx,1));
@@ -243,10 +263,19 @@ function hands(camera){
   mods.sandbags=carry(function(o){var b=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),hess);b.scale.set(0.24,0.075,0.16);o.add(b);o.userData.hy=0.1},0.26,-0.42,-0.7);
   mods.pump=carry(function(o){o.add(box(0.34,0.2,0.26,or));o.add(box(0.16,0.1,0.16,dark,0,0.15,0));o.add(box(0.36,0.022,0.022,dark,0,0.25,0));o.userData.hy=0.25},0.28,-0.56,-0.68);
   mods.generator=carry(function(o){o.add(box(0.4,0.26,0.28,L(0xe0b21c)));o.add(box(0.46,0.025,0.32,dark,0,0.16,0));o.userData.hy=0.18},0.28,-0.56,-0.7);
+  // tools a story lends (EWLook.toolModel(id, function(k){...}) from stories/<id>.js): built with these same parts
+  var kit={THREE:THREE,pole:pole,carry:carry,box:box,rod:rod,ball:ball,grip:grip,L:L,wood:wood,steel:steel,dark:dark,or:or,hess:hess,glove:glove,UP:UP};
+  for(var tm in TOOLM)if(!mods[tm])mods[tm]=TOOLM[tm](kit);
   var bw=mods.bucket.children[0].userData.water,by0=0;
   for(var id in mods){root.add(mods[id]);bake(mods[id],id==='bucket'?THREE.DoubleSide:THREE.FrontSide);mods[id].visible=false}
   by0=bw.position.y;
   return{root:root,mods:mods,show:function(id){for(var k in mods)mods[k].visible=k===id},bucketWater:function(f){bw.visible=f>0.02;bw.position.y=by0-0.2+0.2*Math.min(1,f)}};
 }
-return{level:level,dyn:dyn,hands:hands,dispose:dispose,TEX:TEX,swirlTex:swirlTex};
+// what a story's look (def.look, def.around and EWLook.kind) can use
+var HELP={Batch:Batch,UNIT:UNIT,shade:shade,rnd:rnd,house:house,fence:fence,hedge:hedge,shed:shed,thing:thing,deco:deco,signTex:signTex,tex:tex,TEX:TEX,bake:bake,
+  skirt:skirt,town:town,tube:tube,linePts:linePts,M4:M4,V:V,Q:Q,SC:SC,E:E,UP:UP,mats:mats,swirlTex:swirlTex};
+return{level:level,dyn:dyn,hands:hands,dispose:dispose,TEX:TEX,swirlTex:swirlTex,H:HELP,
+  kind:function(name,fn){KINDS[name]=fn},                 // fn(B, block, H, rnd, seed, cx, cz): draw one block of this kind into the batches
+  debrisKind:function(k,o){DEBK[k]=o},                    // o: {geo(): geometry, cols: [hex...], lift, scale, shadow}
+  toolModel:function(id,fn){TOOLM[id]=fn}};               // fn(kit): a THREE.Group held in front of the camera
 })();

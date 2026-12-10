@@ -1,0 +1,225 @@
+list: rodents
+# Curated answers for the list "rodents" (bank file l-rodents.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   486 | Name a rodent
+# One answer per line, in any spelling the list accepts (node tools/curate.js show rodents prints them).
+# Then: node tools/curate.js check rodents
+#
+# Not rodents, and left out on purpose (people do say them): rabbit, hare, bunny, pika (lagomorphs), mole, shrew,
+# hedgehog, tenrec, elephant shrew (insect-eaters), ferret, weasel, skunk, raccoon, opossum, possum, sugar glider,
+# hyrax, bat. "Tree rat" is left out too: it is slang for a squirrel as well as a loose name for several rats.
+
+[said]
+# What a school-age player with 30 seconds says, most said first: the pest, the pet, the backyard, then the wild.
+rat
+mouse
+squirrel
+--- 3
+hamster
+guinea pig
+beaver
+chipmunk
+gerbil
+porcupine
+chinchilla
+--- 10
+groundhog
+prairie dog
+gopher
+lemming
+vole
+marmot
+muskrat
+flying squirrel
+dormouse
+kangaroo rat
+field mouse
+house mouse
+mole rat
+jerboa
+nutria
+red squirrel
+grey squirrel
+pack rat
+ground squirrel
+degu
+--- 30
+# From here on every answer scores 70: the rest of what pet owners, nature-show watchers and UK players say, and
+# the everyday animal with a species name in front of it (so "North American porcupine" does not pay 90).
+brown rat
+black rat
+black squirrel
+fox squirrel
+deer mouse
+harvest mouse
+water vole
+agouti
+paca
+cavy
+fancy rat
+fancy mouse
+syrian hamster
+dwarf hamster
+roborovski hamster
+chinese hamster
+mongolian gerbil
+american beaver
+eurasian beaver
+North American porcupine
+crested porcupine
+Eastern chipmunk
+Black-tailed prairie dog
+Southern flying squirrel
+Northern flying squirrel
+yellow bellied marmot
+alpine marmot
+hoary marmot
+bank vole
+field vole
+meadow vole
+white footed mouse
+spiny mouse
+kangaroo mouse
+pocket mouse
+jumping mouse
+hazel dormouse
+edible dormouse
+Norway lemming
+giant beaver
+cotton rat
+rice rat
+thirteen lined ground squirrel
+Rakali
+
+[lure]
+# The "clever" picks lots of players reach for because they feel rare.
+capybara
+# The naked mole-rat is the other big lure, but it cannot be added yet: the school-safe rule (check-safe.js) refuses
+# the word "naked", and the build dropped the data row for the same reason. Once 'naked mole rat' and 'naked molerat'
+# are in ALLOW there, add "Naked mole-rat" here, its [add] line below, and move "sand puppy" to it.
+
+[gem]
+# Real, deep and fun to learn about; a few players in a hundred could get there.
+giant pouched rat
+grasshopper mouse
+viscacha
+springhare
+mara
+giant squirrel
+maned rat
+mountain beaver
+
+[deep]
+
+[add]
+# Naked mole-rat|naked mole rat|naked molerat|sand puppy   (waiting for the school-safe ALLOW list, see [lure])
+mouse|mice|white mouse|lab mouse|laboratory mouse|pet mouse
+rat|lab rat|laboratory rat|white rat|pet rat
+hamster|pet hamster
+syrian hamster|teddy bear hamster
+chinchilla|domestic chinchilla|domesticated chinchilla|pet chinchilla
+guinea pig|cuy
+capybara|capy
+nutria|nutria rat
+muskrat|musquash
+red squirrel|chickaree
+pack rat|trade rat
+edible dormouse|glis glis
+giant pouched rat|african giant pouched rat|african giant rat|giant rat|gambian giant pouched rat
+European ground squirrel|suslik
+Jird
+deer mouse|deer mice
+jumping mouse|jumping mice
+Giant Deermouse|giant deer mice
+Fat mouse|fat mice
+Oldfield mouse|oldfield mice
+Climbing Mice|climbing mouse
+Leaf-Eared Mice|leaf-eared mouse
+Big-footed mouse|lesser big-footed mouse
+Black-tailed giant rat|black tailed giant rat
+Bougainville giant rat
+Isabel giant rat
+# Plurals with "mice" are not folded into "mouse" by the game, so the ones people type are spelled out here.
+dormouse|dormice
+field mouse|field mice|wood mice
+house mouse|house mice
+harvest mouse|harvest mice
+kangaroo mouse|kangaroo mice
+pocket mouse|pocket mice
+grasshopper mouse|grasshopper mice
+white footed mouse|white footed mice
+mouse|white mice
+# Other names people use: nicknames, pet-shop names, regional and Spanish names, common misspellings.
+grey squirrel|white squirrel|albino squirrel
+giant squirrel|rainbow squirrel
+Rope squirrel
+Pygmy squirrel
+Anomalure|scaly-tailed squirrel|scaly tailed squirrel
+Woodland dormouse|african dormouse|african pygmy dormouse
+Pygmy jerboa
+Natal multimammate mouse|multimammate mouse|multimammate rat
+Barbary striped grass mouse|zebra mouse
+Alston's brown mouse|singing mouse|alston's singing mouse
+Rakali|australian water rat
+Northern Luzon Phloeomys|giant cloud rat|northern luzon giant cloud rat
+Greater bandicoot rat|bandicoot rat
+giant pouched rat|hero rat|herorat
+Common rock rat|rock rat
+Greater stick-nest rat|stick-nest rat|stick nest rat
+Brush-tailed rabbit rat|rabbit rat
+Polynesian rat|kiore
+African grass rat|nile rat|nile grass rat|grass rat
+bank vole|skomer vole
+Northern mole vole|mole vole
+dwarf hamster|russian dwarf hamster|russian hamster|russian dwarf
+Fat-tailed gerbil|duprasi
+tree porcupine|coendou|hairy dwarf porcupine
+capybara|carpincho|chiguire|kapibara|kapybara
+cavy|wild guinea pig|wild cavy
+Southern Mountain Viscacha|mountain viscacha
+Desmarest's hutia|cuban hutia
+paca|tepezcuintle|gibnut|royal rat
+yellow bellied marmot|rock chuck
+Tanezumi rat|asian house rat
+Blunt-toothed giant hutia|giant hutia
+jerboa|gerboa
+fancy rat|dumbo rat
+mountain beaver|aplodontia
+
+[drop]
+# Spellings that belong to another answer (moved under [add]) or to an animal that is not a rodent.
+house mouse|mice
+fancy rat|pet rat
+syrian hamster|pet hamster
+Domesticated chinchilla
+Emin's pouched rat|giant rat
+Deer Mice
+jumping mice
+Giant Deer Mice
+Fat mice
+Oldfield mice
+Vancouver Island marmot|chinese ferret badger
+Gunnison's prairie dog|ruddy mongoose
+Mexican gray squirrel|bushy tailed olingo
+Particolored flying squirrel|african linsang
+Red-legged sun squirrel|crab eating mongoose
+Asian red-cheeked squirrel|haussa genet
+Perny's long-nosed squirrel|servaline genet
+Western white-eared giant rat|arrow tailed flying squirrels
+Finlayson's squirrel|white squirrel
+
+[show]
+giant squirrel|Indian giant squirrel
+maned rat|Crested rat
+Water Rats|Water rat
+Palm Squirrels|Palm squirrel
+Giant Flying Squirrels|Giant flying squirrel
+Climbing Mice|Climbing mouse
+Leaf-Eared Mice|Leaf-eared mouse
+Fish-eating rats|Fish-eating rat
+African karoo rats|African karoo rat
+horned gophers|Horned gopher
+lamia|Broad-headed tree mouse
+Clethrionomys|Red-backed vole
+Northern Luzon Phloeomys|Northern Luzon giant cloud rat
+Southern Luzon Phloeomys|Southern Luzon giant cloud rat

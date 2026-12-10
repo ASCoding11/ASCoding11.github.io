@@ -1,0 +1,97 @@
+list: french
+# Curated answers for the list "french" (bank file l-french.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   45 | Name a French-speaking country
+# A closed set: the 29 countries where French is an official language, the four where it is the everyday second
+# language (Morocco, Algeria, Tunisia, Lebanon), and two more of that kind added below (Mauritius, Mauritania).
+# 28 are on the said list; seven are the deep end (three of them gems).
+# Then: node tools/curate.js check french
+
+[said]
+# France and Canada (Quebec) are the two everyone has; Belgium is the next European neighbour.
+france
+canada
+belgium
+--- 3
+# Switzerland and Haiti run Belgium close. Then the small rich neighbours, and the North and West African
+# countries a school French class talks about.
+switzerland
+haiti
+monaco
+morocco
+senegal
+luxembourg
+algeria
+--- 10
+# French-speaking Africa, biggest names first. Djibouti sits higher than its size: it is a name players enjoy typing.
+ivory coast
+madagascar
+congo
+cameroon
+tunisia
+mali
+lebanon
+niger
+chad
+rwanda
+gabon
+djibouti
+togo
+benin
+burkina faso
+guinea
+seychelles
+republic of the congo
+
+[lure]
+# None: a closed set.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# The one in the Pacific, the islands between Madagascar and Africa, and the country better known for Spanish.
+vanuatu
+comoros
+equatorial guinea
+
+[deep]
+# The rest of the deep end is deep without a line: Burundi and the Central African Republic (hand-written with
+# weight 1 and not named above), and the two added below.
+
+[add]
+# Two countries of the same kind as Morocco or Lebanon, which the list already has: French is not the official
+# language but is used every day, in the press, at school and in offices.
+Mauritius|Ile Maurice
+Mauritania|Mauritanie
+# Older names of answers the list has:
+congo|zaire|belgian congo
+burkina faso|upper volta
+benin|dahomey
+vanuatu|new hebrides
+# ("French Guinea", the colonial name, is left out on purpose: with it, "French Guiana", which is part of France
+# and not a country, was read as a typo for Guinea.)
+guinea|guinea conakry
+# The country's own French name, the Spanish name a bilingual player in the US types, and the misspellings of
+# the deep answers (a typo is only forgiven by itself for answers on the said list).
+france|la france|francia
+belgium|belgique|belgica
+switzerland|suisse|schweiz|suiza
+morocco|maroc|marruecos
+algeria|algerie|argelia
+tunisia|tunisie|tunez
+lebanon|liban|libano
+chad|tchad
+ivory coast|costa de marfil
+cameroon|camerun
+luxembourg|luxemburgo
+guinea|guinee
+comoros|comoro islands|comores|comoro
+seychelles|seychelle islands|seychelles islands
+vanuatu|vanatu
+equatorial guinea|equitorial guinea|guinee equatoriale
+central african republic|central african rep|centrafrique
+
+[drop]
+# Nothing to drop: every answer is hand-written.
+
+[show]
+# Nothing to rename.

@@ -128,7 +128,12 @@
       'Most props found in a round': 'Más objetos encontrados en una ronda', 'Longest survival as a prop': 'Más tiempo sobreviviendo como objeto', 'Props found (all time)': 'Objetos encontrados (histórico)',
       'Most crowns in a row': 'Más coronas seguidas', 'Shows played': 'Shows jugados', 'Answers given (all time)': 'Respuestas dadas (histórico)', 'Longest answer streak': 'Racha de respuestas más larga',
       'Lines cleared (all time)': 'Líneas borradas (histórico)', 'Biggest tile': 'Ficha más grande', 'Most lines': 'Más líneas', 'Watermelons grown (all time)': 'Sandías logradas (histórico)',
-      'Most waves held': 'Más oleadas aguantadas', 'Daily puzzles finished': 'Puzles diarios terminados', 'Best daily streak (any puzzle)': 'Mejor racha diaria (cualquier puzle)',
+      'Most waves held': 'Más oleadas aguantadas', 'Wins against bots': 'Victorias contra bots', 'Bot wins': 'Victorias vs. bots',
+      'Dunks against bots (all time)': 'Volcadas contra bots (histórico)', 'Dunks': 'Volcadas', 'Most shots in a row (practice)': 'Más tiros seguidos (práctica)',
+      'Practice streak': 'Racha de práctica', 'Most wins in a row against bots (Normal or harder)': 'Más victorias seguidas contra bots (Normal o más)', 'Win streak': 'Racha de victorias', 'Tanks knocked out against bots (all time)': 'Tanques eliminados contra bots (histórico)', 'Knockouts': 'Eliminaciones', 'Toughest bot beaten (1 Easy to 4 Expert)': 'Bot más difícil vencido (1 Fácil a 4 Experto)', 'Daily puzzles finished': 'Puzles diarios terminados', 'Best daily streak (any puzzle)': 'Mejor racha diaria (cualquier puzle)',
+      'Bouts won against bots (all time)': 'Asaltos ganados contra bots (histórico)', 'Bouts won': 'Asaltos ganados', 'Most wins in a row (Normal or harder)': 'Más victorias seguidas (Normal o más difícil)',
+      'Goals against bots (all time)': 'Goles contra bots (histórico)', 'Goals': 'Goles', 'Most wins in a row against bots': 'Más victorias seguidas contra bots',
+      'Spike winners against bots (all time)': 'Remates ganadores contra bots (histórico)', 'Spike winners': 'Remates ganadores',
       'Perfect days': 'Días perfectos', 'Perfect days (no mistakes)': 'Días perfectos (sin errores)', 'Clean daily solves': 'Resueltos limpios diarios', 'Daily clues solved': 'Pistas diarias resueltas',
       'No hints': 'Sin pistas', 'Solved with no hints': 'Resuelto sin pistas', 'Daily puzzles solved': 'Puzles diarios resueltos', 'Best practice rating': 'Mejor puntuación de práctica', 'Practice rating': 'Puntuación de práctica', 'Spotless dailies': 'Diarios impecables', 'Guesses to spare': 'Intentos de sobra', 'Mistakes to spare': 'Errores de sobra',
       // A game's main board: who holds its mini badge (miles.js). Names and values are filled in as they are.
@@ -350,6 +355,43 @@
       { k: 'revives', l: 'Teammates pulled out (all time)', chip: 'Rescues', f: 'n', u: 'rescue', rate: 1 / 8 }] },
     { d: 'lanternhold', n: 'Lanternhold', st: [{ k: 'wave', l: 'Most waves held', f: 'n', u: 'wave', hi: 1000 },
       { k: 'bosses', l: 'Gloomwardens beaten (all time)', chip: 'Gloomwardens', f: 'n', u: 'Gloomwarden', rate: 1 / 60 }] },
+    // Rimshot counts only games against the bot: in a 2-player game two people share one browser, so a result isn't one account's.
+    // A match lasts a minute or more, hence a win per 45 seconds played at most; beat is the hardest bot level beaten.
+    { d: 'rimshot', n: 'Rimshot', st: [
+      { k: 'wins', l: 'Wins against bots', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 45 },
+      { k: 'dunks', l: 'Dunks against bots (all time)', chip: 'Dunks', f: 'n', u: 'dunk', rate: 0.5 },
+      { k: 'streak', l: 'Most shots in a row (practice)', chip: 'Practice streak', f: 'n', u: 'shot', hi: 1000 },
+      { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
+    // Tread Duel also counts only games against the bot (two people share one browser in 2 Players). A match is at least
+    // three rounds of 3.5 s or more each, hence a win per 10 seconds played at most; kos are tanks knocked out (one per
+    // round at most); streak is the longest run of match wins against Normal or harder.
+    { d: 'tread-duel', n: 'Tread Duel', st: [
+      { k: 'wins', l: 'Wins against bots', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 10 },
+      { k: 'streak', l: 'Most wins in a row against bots (Normal or harder)', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
+      { k: 'kos', l: 'Tanks knocked out against bots (all time)', chip: 'Knockouts', f: 'n', u: 'knockout', rate: 0.3 },
+      { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
+    // Ringout counts only games against the bot, for the same reason. The quickest possible match (first to 2, two instant
+    // ringouts) still takes about 10 seconds and a bout about 4, hence the rates; streak only counts Normal or harder.
+    { d: 'ringout', n: 'Ringout', st: [
+      { k: 'wins', l: 'Wins against bots', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 8 },
+      { k: 'bouts', l: 'Bouts won against bots (all time)', chip: 'Bouts won', f: 'n', u: 'bout', rate: 1 / 3 },
+      { k: 'streak', l: 'Most wins in a row (Normal or harder)', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
+      { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
+    // Glidepuck counts only games against the bot, like Rimshot. A match to 7 takes about two minutes between bots, and even
+    // a quick 5-0 over Easy takes well over 30 s, so a win per 30 s played at most and a goal per 4 s; streak is the most
+    // wins in a row against any bot level.
+    { d: 'glidepuck', n: 'Glidepuck', st: [
+      { k: 'wins', l: 'Wins against bots', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 30 },
+      { k: 'goals', l: 'Goals against bots (all time)', chip: 'Goals', f: 'n', u: 'goal', rate: 0.25 },
+      { k: 'streak', l: 'Most wins in a row against bots', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
+      { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
+    // Sandspike counts only games against the bot, like Rimshot. A quick match (to 7) takes well over a minute, hence a win
+    // per 60 seconds played at most; streak is wins in a row against Normal or harder; beat is the hardest level beaten.
+    { d: 'sandspike', n: 'Sandspike', st: [
+      { k: 'wins', l: 'Wins against bots', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 60 },
+      { k: 'streak', l: 'Most wins in a row against bots', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
+      { k: 'kills', l: 'Spike winners against bots (all time)', chip: 'Spike winners', f: 'n', u: 'spike winner', rate: 0.25 },
+      { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
     // Daily Puzzles: grp puts them in their own group in the Board menu. The hub's `done` (one per puzzle finished, counted
     // on the hub page) is checked against the time played in every daily game together (rateOf), as the hub itself is only
     // open for a few seconds between puzzles.
@@ -977,13 +1019,13 @@
   var TOP_MODES = { stackfall: ['classic', 'sand'] };
   // The daily puzzles rank by their best daily streak (winning every day in a row), not by wins (days played) or fewest
   // guesses (ties at the minimum); the rest pick the board that says "best", not a count that only grows with play.
-  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak' };
+  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak', rimshot: 'streak', 'tread-duel': 'streak', ringout: 'streak', glidepuck: 'streak', sandspike: 'streak' };
   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle', 'forkful',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
   var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
     rampline: 5, flipline: 200, tidewick: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
-    'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3 };
+    'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putterby card at most 36 strokes,
   // par (27) plus one a hole.
   var TOP_MAX = { spire: 600, putterby: 36 };
