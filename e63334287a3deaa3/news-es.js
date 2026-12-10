@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: a pixel-art dive, best answers at the end": "Deepword: un buceo en pixel art, las mejores respuestas al final",
+    "All new pixel look": "Nuevo look pixelado",
+    "Deepword": "Deepword",
+    "Deepword is pixel art now: the screens, the letters, the ocean and the Blowfish Brawl fish.": "Deepword ahora es pixel art: las pantallas, las letras, el océano y los peces de Blowfish Brawl.",
+    "The ocean is deeper and more alive, with light shafts, far-off schools of fish, marine snow, glowing plankton and the dark closing in as you sink.": "El océano es más profundo y tiene más vida: rayos de luz, bancos de peces a lo lejos, nieve marina, plancton que brilla y la oscuridad que se cierra al bajar.",
+    "While you play, the card only says how your own answer did. How many answers count, and the best answers, wait for the end.": "Mientras juegas, la tarjeta solo dice cómo le fue a tu respuesta. Cuántas respuestas valen, y las mejores, esperan al final.",
+    "On the results screen, tap a prompt to open its best answers: the Seafloor find, the Abyss answers, the most said, and every answer.": "En los resultados, toca una consigna para abrir sus mejores respuestas: el Hallazgo del Lecho marino, las del Abismo, las más dichas y todas las respuestas.",
+    "The zone name now shows in open water instead of behind the card.": "El nombre de la zona ahora aparece en el agua abierta, no detrás de la tarjeta.",
+    "Boostball: leaving a ranked match early now costs Elo": "Boostball: salir antes de tiempo de una partida clasificatoria ahora cuesta Elo",
+    "No more rage quits": "Se acabó abandonar",
+    "Boostball": "Boostball",
+    "Leave an online match while your team is losing or tied and it counts as a loss in Elo.": "Si sales de una partida en línea cuando tu equipo va perdiendo o empatado, cuenta como una derrota en Elo.",
+    "The other team gets the win they would have had, even if you close the tab.": "El otro equipo se lleva la victoria que le tocaba, aunque cierres la pestaña.",
+    "Leaving while your team is ahead changes nothing, and a short Wi-Fi drop that reconnects doesn't count.": "Salir cuando tu equipo va ganando no cambia nada, y un corte breve del wifi que se reconecta no cuenta.",
     "New game: Sandspike": "Juego nuevo: Sandspike",
     "Sandspike": "Sandspike",
     "Volleyball": "Vóley",

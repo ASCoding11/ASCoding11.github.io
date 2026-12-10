@@ -113,6 +113,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.50', title: 'Deepword: a pixel-art dive, best answers at the end', kind: 'feature',
+     cover: 'All new pixel look', tags: ['Deepword'], items: [
+      'Deepword is pixel art now: the screens, the letters, the ocean and the Blowfish Brawl fish.',
+      'The ocean is deeper and more alive, with light shafts, far-off schools of fish, marine snow, glowing plankton and the dark closing in as you sink.',
+      'While you play, the card only says how your own answer did. How many answers count, and the best answers, wait for the end.',
+      'On the results screen, tap a prompt to open its best answers: the Seafloor find, the Abyss answers, the most said, and every answer.',
+      'The zone name now shows in open water instead of behind the card.']},
+    {date: '2026-12-10', version: '2.49', title: 'Boostball: leaving a ranked match early now costs Elo', kind: 'feature',
+     cover: 'No more rage quits', tags: ['Boostball'], items: [
+      'Leave an online match while your team is losing or tied and it counts as a loss in Elo.',
+      'The other team gets the win they would have had, even if you close the tab.',
+      'Leaving while your team is ahead changes nothing, and a short Wi-Fi drop that reconnects doesn\'t count.']},
     {date: '2026-12-09', version: '2.48', title: 'New game: Sandspike', kind: 'game',
      games: ['Sandspike'], img: 'm/thumbs/sandspike.jpg', tags: ['Sandspike', 'Volleyball', '2 players'], items: [
       'Sandspike is one-on-one beach volleyball: play the bot, or a friend on the same keyboard (WASD against the arrows) or with two controllers.',

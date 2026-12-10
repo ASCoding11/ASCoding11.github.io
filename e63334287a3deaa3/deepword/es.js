@@ -14,8 +14,8 @@
     'Day streak': 'Racha de días', 'Best depth': 'Mejor profundidad', 'Dives': 'Buceos', 'Blowfish Brawl · 2–12 players': 'Blowfish Brawl · 2 a 12 jugadores',
     'Join the busiest public room.': 'Entra a la sala pública con más gente.', 'Play in room': 'Jugar en la sala',
     'Everyone gets the same prompt and ten seconds. Blank, invalid or already taken, and you puff up. Three puffs and you pop.': 'Todos reciben la misma consigna y diez segundos. Si dejas en blanco, no vale o alguien ya la dijo, te inflas. Tres infladas y explotas.',
-    'The box turns green when your answer counts. Capitals, accents, "the", plurals, spaces, hyphens and British or American spelling never matter. A small typo of a well-known answer counts by itself; other near misses get a "Did you mean" button to press. When the dive is over you can open every answer to each prompt.':
-      'El recuadro se pone verde cuando tu respuesta cuenta. Nunca importan las mayúsculas, los acentos, "the", los plurales, los espacios, los guiones ni la ortografía británica o estadounidense. Un error chico en una respuesta conocida cuenta solo; si casi aciertas otra, aparece un botón de "¿Quisiste decir?" para tocar. Cuando termina el buceo puedes abrir todas las respuestas de cada consigna.',
+    'The box turns green when your answer counts. Capitals, accents, "the", plurals, spaces, hyphens and British or American spelling never matter. A small typo of a well-known answer counts by itself; other near misses get a "Did you mean" button to press. When the dive is over, open each prompt to see its best answers, or every answer.':
+      'El recuadro se pone verde cuando tu respuesta cuenta. Nunca importan las mayúsculas, los acentos, "the", los plurales, los espacios, los guiones ni la ortografía británica o estadounidense. Un error chico en una respuesta conocida cuenta solo; si casi aciertas otra, aparece un botón de "¿Quisiste decir?" para tocar. Cuando termina el buceo puedes abrir cada consigna para ver sus mejores respuestas, o todas.',
     'Your month': 'Tu mes', 'Advertisement': 'Publicidad',
     'Prompts and the lists of what people say are our own. More answers, and how well known they are, come from Wikidata, Wikipedia pageviews, Linguabase and GeoNames (geonames.org, CC BY 4.0). ·':
       'Las consignas y las listas de lo que dice la gente son nuestras. Más respuestas, y qué tan conocidas son, salen de Wikidata, las visitas de Wikipedia, Linguabase y GeoNames (geonames.org, CC BY 4.0). Las consignas y respuestas están en inglés. ·',
@@ -70,6 +70,10 @@
     'New personal best!': '¡Nuevo récord personal!', 'Copied! Paste it anywhere.': '¡Copiado! Pégalo donde quieras.', 'All answers': 'Ver todas', 'All answers for: {q}': 'Todas las respuestas de: {q}',
     '{k} other': '{k} más', '{k} others': '{k} más', 'Other divers who said this today': 'Otros buzos que dijeron esto hoy', 'Your daily progress is saved': 'Tu progreso del día está guardado',
     '(replay)': '(repetición)', 'Deepword practice': 'Deepword práctica', '{m} down': '{m} de profundidad', 'deepest find: {t}': 'hallazgo más hondo: {t}',
+    // the reveal says only how your own answer did; the results open each prompt's best answers
+    'Yours is the #{r} most said': 'La tuya es la #{r} más dicha', 'Not on the most-said list': 'No está entre las más dichas',
+    'Open a prompt to see its best answers.': 'Abre una consigna para ver sus mejores respuestas.', 'Seafloor find': 'Hallazgo del Lecho marino',
+    'Most said': 'Las más dichas', 'No points': 'Sin puntos',
     // every answer
     'Every answer': 'Todas las respuestas', 'Search the answers': 'Buscar en las respuestas', 'Show more': 'Mostrar más', '{a} of {b} answers': '{a} de {b} respuestas', '{b} answers': '{b} respuestas', 'showing {n}': 'se ven {n}',
     // pause
