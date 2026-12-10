@@ -117,6 +117,57 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.69', title: 'Tread Duel: play a friend online', kind: 'feature',
+     cover: 'Play online now', tags: ['Tread Duel'], items: [
+      'Tread Duel has an Online mode: make a room, send a friend the invite link and duel one on one from two computers or phones.',
+      'The host picks the arena, the rounds to win and whether pickups are on, and can start a rematch straight from the results.',
+      'Your keys, controllers and the phone stick and Fire button all work online, and the bot and 2 Players modes are just as before.']},
+    {date: '2026-12-10', version: '2.68', title: 'Sandspike: play a friend online', kind: 'feature',
+     cover: 'Play online now', tags: ['Sandspike'], items: [
+      'New Online 1v1 mode: make a room and send a friend the invite link or the code.',
+      'Pick your player, and the host picks the match length and the beach.',
+      'Works on phones too, with the same touch buttons as against the bot.',
+      'Ask for a rematch when the match is over, or go back to the room to change players.']},
+    {date: '2026-12-10', version: '2.67', title: 'Ringout: play a friend online, and a tougher bot', kind: 'feature',
+     cover: 'Online and tougher', tags: ['Ringout'], items: [
+      'New Online mode: make a room, send a friend the link, and wrestle 1 v 1 from anywhere, on a computer or a phone.',
+      'The bot is smarter on Normal, Hard and Expert: it keeps out of reach, reads your shoves, braces at the edge and stops walking itself out of the ring.',
+      'Easy plays just like before, for anyone new.']},
+    {date: '2026-12-10', version: '2.66', title: 'Rimshot: play online, and shots that need good timing', kind: 'feature',
+     cover: 'Play online now', tags: ['Rimshot', 'Online 1v1'], items: [
+      'Play Rimshot one on one with a friend online: make a room and send them the link, on a computer or a phone.',
+      'The green band on the shot meter is much thinner, and only a release inside it is close to a sure thing.',
+      'Let go early or late and the shot usually comes up short; long shots and a hand in your face make it harder still.',
+      'Layups can miss now too, and the bots shoot by the same rules, so every level is still a fair game.']},
+    {date: '2026-12-10', version: '2.65.1', title: 'Kerfuffle: online rooms work again', kind: 'fix',
+     cover: 'Online fixed', tags: ['Kerfuffle'], items: [
+      'Quick match, room codes and invite links get you into a room again instead of showing an error.',
+      'Knocking out another player online now counts as your knockout, for everyone and on the Leaderboards.']},
+    {date: '2026-12-10', version: '2.65', title: 'Glidepuck: a slower puck and online play', kind: 'feature',
+     cover: 'Slower puck, online play', tags: ['Glidepuck'], items: [
+      'The puck moves slower, so rallies are easier to follow and every save feels earned.',
+      'The bots were tuned to the slower puck, so each level is still a fair fight.',
+      'New Online 1v1: pick a room code, send a friend the invite link and play on two devices.',
+      'Online, you always defend the bottom of your own screen.']},
+    {date: '2026-12-10', version: '2.64', title: 'New game: Fairwild', kind: 'game',
+     games: ['Fairwild'], img: 'm/thumbs/fairwild.jpg', tags: ['Fairwild', 'Golf'], items: [
+      'Real golf, full length: drives, irons, wedges and putts on three 18-hole courses.',
+      'Play by the sea at Saltmere Links, among the pines at Pinecrown or in the desert at Redrock Canyon.',
+      'Time your swing with a three-press meter. Miss the line and the ball hooks or slices.',
+      'Wind, rough, bunkers, water, spin and sloping greens all change your shot, so par is hard to make.',
+      'Play 3, 9 or 18 holes. Your round saves after every shot, so you can stop and come back later.']},
+    {date: '2026-12-10', version: '2.63', title: 'Backrooms Escape: a much scarier Level 0', kind: 'feature',
+     cover: 'Scarier than ever', tags: ['Backrooms Escape', 'Horror'], items: [
+      'The thing down there is taller, thinner and hunched under the ceiling, and it moves in sudden jerks.',
+      'Lights die around it and flicker harder as it gets close, while the hum warps and your heartbeat grows louder.',
+      'Sometimes you glimpse it at the end of a hallway, and then it\'s gone.',
+      'Lights go out down corridors, doors slam somewhere, and whispers pass from ear to ear.',
+      'Getting caught is far worse now. Gentler scare still turns that off.']},
+    {date: '2026-12-10', version: '2.62', title: 'Ask for a game back', kind: 'feature',
+     tags: ['Feedback'], items: [
+      'Miss a game we took away? At the end of the games, pick it from the list and ask for it back.',
+      'You can also say what you\'d change in it.',
+      'It\'s at the bottom of the games on the phone page too.']},
     {date: '2026-12-10', version: '2.61', title: 'Favorites: star the games you love', kind: 'feature',
      cover: 'Star your favorites', tags: ['Favorites'], items: [
       'Every game now has a star in its corner: tap it to make the game a favorite.',
