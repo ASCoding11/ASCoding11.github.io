@@ -1,17 +1,308 @@
 list: asianfood
+# Curated answers for the list "asianfood" (bank file l-asianfood.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   124 | Name an Asian dish
+# Then: node tools/curate.js check asianfood
+# The data already has well over a thousand dishes. This file ranks what people really say, adds the common dishes
+# it missed (takeout favourites, Indian, Korean, Burmese, Central Asian and Middle Eastern dishes; the Middle East
+# and Central Asia are in Asia too), and drops data answers that are sauces, store-bought sweets or not food.
+
+[said]
+# Takeout and the big four cuisines first: sushi, ramen and fried rice, then dumplings and curry.
+sushi
+ramen
+fried rice
+--- 3
+dumplings
+pad thai
+curry
+pho
+orange chicken
+noodles
+spring rolls
+--- 10
+egg rolls
+teriyaki
+kimchi
+chow mein
+dim sum
+general tso's chicken
+sweet and sour chicken
+bibimbap
+butter chicken
+tikka masala
+miso soup
+sashimi
+tempura
+bulgogi
+udon
+peking duck
+kung pao chicken
+wonton soup
+korean bbq
+biryani
+edamame
+gyoza
+naan
+samosa
+beef and broccoli
+--- 30
+# 70 from here: well-known dishes that fewer people say first.
+korean fried chicken
+bao
+mochi
+onigiri
+katsu curry
+tonkatsu
+boba
+hot pot
+fortune cookie
+crab rangoon
+sesame chicken
+mongolian beef
+egg drop soup
+hot and sour soup
+chop suey
+lo mein
+congee
+tom yum
+green curry
+red curry
+massaman curry
+panang curry
+satay
+nasi goreng
+adobo
+lumpia
+pancit
+yakisoba
+yakitori
+okonomiyaki
+soba
+char siu
+mapo tofu
+dal
+chana masala
+palak paneer
+korma
+vindaloo
+tandoori chicken
+dosa
+idli
+pakora
+gulab jamun
+lassi
+momos
+japchae
+kimbap
+jajangmyeon
+ramyeon
+instant noodles
+cup noodles
+indomie
+teppanyaki
+japanese curry
+egg foo young
+lemon chicken
+shumai
+har gow
+spring pancake
+thai curry
+drunken noodles
+pad see ew
+mango sticky rice
+thai iced tea
+halo halo
+sinigang
+lechon
+nasi lemak
+roti canai
+hainanese chicken rice
+goi cuon
+banh xeo
+bun cha
+som tam
+larb
+tom kha
+gyudon
+katsudon
+oyakodon
+ramen
+karaage
+shabu shabu
+sukiyaki
+taiyaki
+mooncake
+daifuku
+dango
+matcha ice cream
+mochi ice cream
+pani puri
+vada pav
+pav bhaji
+paneer tikka
+cashew chicken
+singapore noodles
+szechuan chicken
+honey walnut shrimp
+kimchi fried rice
+bento
+egg tart
+shawarma
+falafel
+hummus
+kebab
+
+[lure]
+# The "clever" or daring Asian dishes people pick to stand out.
+banh mi
+xiaolongbao
+takoyaki
+tteokbokki
+laksa
+rendang
+century egg
+stinky tofu
+
+[gem]
+# Real dishes a few players will know: northern Thailand's curry noodle soup, Myanmar's fish noodle breakfast,
+# the Chinese street crepe, Liuzhou's snail noodle soup, Malaysia's pork rib tea soup, Sri Lanka's chopped
+# flatbread stir-fry, Japan's savoury egg custard, and the Xi'an "Chinese hamburger".
+khao soi
+mohinga
+jianbing
+luosifen
+bak kut teh
+kottu roti
+chawanmushi
+roujiamo
 
 [add]
-# Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
-Sanuki udon
-Sadya
-Shahe fen
-Idiyappam
-Asazuke
-Chhau-a-koe
-Rousong|meat floss|pork floss
-Luk chup
-Yi mein
-Lai fun
-Kamir
-Tenkasu
-Beni shoga|beni shōga
+# Dishes the list was missing.
+# Chinese and Chinese-American takeout
+Singapore noodles|singapore rice noodles|singapore mei fun
+Szechuan chicken|sichuan chicken
+Honey walnut shrimp|walnut shrimp
+Cashew chicken|cashew nut chicken
+Moo goo gai pan
+Egg tart|dan tat|portuguese egg tart
+Pineapple bun|bolo bao
+Turnip cake|lo bak go|radish cake
+Cheung fun|rice noodle roll|cheong fun
+Chicken feet|phoenix claws
+Wonton noodles|wonton mee|wonton noodle soup
+Salt and pepper shrimp
+Hong Kong french toast
+# Japanese
+Bento|bento box
+Nikujaga
+Tsukemen
+Inari|inarizushi|inari sushi
+Temaki|hand roll
+Zaru soba|cold soba
+# Korean
+Kimchi fried rice|kimchi bokkeumbap
+Naengmyeon|cold noodles
+Samgyetang|ginseng chicken soup
+Pajeon|haemul pajeon|korean pancake
+Hotteok
+Bungeoppang
+Dalgona|dalgona candy
+Seolleongtang
+Kimchi stew
+Galbi jjim
+# Indian, Pakistani and Bangladeshi
+Paneer tikka
+Malai kofta
+Rogan josh
+Jalfrezi|chicken jalfrezi
+Bhindi masala
+Baingan bharta
+Bhel puri|bhelpuri
+Chaat|papdi chaat
+Uttapam|uthappam
+Upma
+Poha
+Paratha|parotta
+Roti
+Jalebi
+Rasmalai|ras malai
+Kulfi
+Haleem
+Nihari
+Seekh kebab
+Karahi|chicken karahi
+# Sri Lanka, Nepal, Myanmar, Cambodia, Thailand, Vietnam
+Kottu roti|kottu
+Mohinga
+Tea leaf salad|lahpet thoke
+Fish amok|amok
+Lok lak
+Khao man gai
+Moo ping
+Khao pad|thai fried rice
+Bo kho
+Ca kho to|caramelized fish
+# Malaysia, Singapore, the Philippines
+Hokkien mee
+Kaya toast
+Kare kare
+Bistek tagalog|bistek
+Balut
+# Mongolia and Central Asia
+Buuz
+Khuushuur
+Plov|osh|pilaf
+Lagman|laghman
+Manti
+Samsa
+# The Middle East (West Asia)
+Shawarma
+Falafel
+Hummus
+Kebab|kabob|kebap
+Doner kebab|doner
+Tabbouleh
+Mansaf
+Kabsa
+Fattoush
+Baklava
+# Spellings people type
+teppanyaki|hibachi|hibachi chicken|hibachi steak
+
+[drop]
+# Not dishes: sauces, seasonings, store-bought sweets and snacks, and names that are not food.
+Fish sauce
+Shrimp paste
+Sweet soy sauce
+dark soy sauce
+tamari sauce
+nam pla
+nuoc mam
+doubanjiang
+budu
+cincalok
+petis
+Banana ketchup
+Panko
+Dashi
+Katsuobushi
+mizuame
+Hi chew
+Pretz
+Kinoko no yama
+Takenoko no sato
+Shiroi koibito
+Sakuma drops
+Nissin donbei
+Nissin rao
+Nissin yakisoba ufo
+Mie sedaap
+Model
+Italian
+Ghana
+Et
+Chelsea
+Caldo verde
+# A real regional dish whose name is a rude word in everyday Indonesian: not for a school game.
+memek

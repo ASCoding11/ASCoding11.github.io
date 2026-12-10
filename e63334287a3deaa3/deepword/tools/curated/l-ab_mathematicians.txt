@@ -1,5 +1,171 @@
 list: ab_mathematicians
+# Curated answers for the list "ab_mathematicians" (bank file l-ab_mathematicians.js), in our own words. How this
+# file works is at the top of tools/curate.js. Prompt that uses the list:
+#   852 | Name a mathematician
+# The list has some 1,300 people. The work here is the said order; a few full names the data kept as separate
+# answers (Ada Lovelace beside Lovelace, Terence Tao beside Tao ...), which become spellings of the hand-written
+# answer so both score the same; and the presidents, popes and writers the data let in for once having taught maths.
+# Then: node tools/curate.js check ab_mathematicians
+
+[said]
+# Most said first: the names on the theorems from school, then the famous lives and films.
+Pythagoras
+Newton
+Euclid
+--- 3
+Archimedes
+Albert Einstein
+Fibonacci
+Euler
+Pascal
+Descartes
+Gauss
+--- 10
+Turing
+Lovelace
+Katherine Johnson
+Ramanujan
+Fermat
+Leibniz
+Galileo
+Nash
+Riemann
+al-Khwarizmi
+Aryabhata
+Napier
+Boole
+Kepler
+Eratosthenes
+Thales
+Bernoulli
+Cantor
+Godel
+Hilbert
+--- 30
+# Past here an answer scores 70: real mathematicians most people know, but few say first.
+Noether
+Galois
+Lagrange
+Laplace
+Cauchy
+Fourier
+Poincare
+Erdos
+Tao
+Wiles
+Perelman
+Mandelbrot
+Conway
+Shannon
+Bayes
+Markov
+Kolmogorov
+Mirzakhani
+Brahmagupta
+Khayyam
+Lobachevsky
+Diophantus
+Ptolemy
+Germain
+von Neumann
+Hardy
+Leonardo da Vinci
+Nicolaus Copernicus
+Charles Babbage
+Dorothy Vaughan
+Mary Jackson
+Bhaskara
+Somerville
+De Morgan
+Hamilton
+Cayley
+Russell
+Pearson
+Fisher
+Knuth
+Huygens
+Stirling
+Legendre
+Mobius
+Chebyshev
+Minkowski
+Pythagoras of Samos|Pythagoras
+Apollonius
+Heron
+Cardano
+Venn|john venn
+Florence Nightingale
+Grace Hopper
+
+[lure]
+# The "clever" picks lots of people reach for: the Alice author, the Alexandria scholar, the paradox man.
+Lewis Carroll
+Hypatia
+Zeno
+
+[gem]
+# Real mathematicians a few players will know: India's "human computer", the comic songwriter who taught maths at
+# Harvard and MIT, the woman whose sums made GPS work, the first woman to earn a maths doctorate in Europe, the
+# Italian of the "witch" curve, the Chinese astronomer who pinned pi to seven places, the actress who proved a
+# theorem, and the Samarkand ruler who built an observatory.
+Shakuntala Devi
+Tom Lehrer
+Gladys West
+Kovalevskaya
+Agnesi
+Zu Chongzhi
+Danica McKellar
+Ulugh Beg
+
+[deep]
 
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Sebastian Münster|Sebastian Munster
+# Full names for the hand-written answers (their separate data copies are dropped below).
+Lovelace|ada lovelace|augusta ada king
+Ramanujan|srinivasa ramanujan
+Tao|terence tao|terry tao
+Wiles|andrew wiles|sir andrew wiles
+Mirzakhani|maryam mirzakhani
+Wiener|norbert wiener
+De Morgan|augustus de morgan
+Somerville|mary somerville
+Turing|alan turing
+Boole|george boole
+Germain|sophie germain
+Galileo|galileo galilei
+Khayyam|omar khayyam
+Godel|kurt godel
+Galois|evariste galois
+Hypatia|hypatia of alexandria
+# Famous people with real mathematics the data missed.
+John Venn|venn
+Florence Nightingale
+
+[drop]
+# The data's copies of hand-written answers (their names are spellings above now).
+Ada Lovelace
+Srinivasa Ramanujan
+Terence Tao
+Andrew Wiles
+Maryam Mirzakhani
+Norbert Wiener
+Augustus De Morgan
+Mary Somerville
+# Not mathematicians: leaders, writers and others who studied or taught maths once.
+Thomas Edison
+Nostradamus
+Thomas Hobbes
+Gregor Mendel
+Ernő Rubik
+Pope Leo XIV
+Éamon de Valera
+William J. Perry
+Thomas Carlyle
+Boris Berezovsky
+Keith Mitchell
+Hasan-i Sabbah
+Henry Adams
+Sima Qian
+Juana Inés de la Cruz

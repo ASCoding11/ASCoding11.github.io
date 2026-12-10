@@ -62,7 +62,7 @@ Sesame Place
 Typhoon Lagoon
 Blizzard Beach
 Volcano Bay
-Six Flags New England|riverside park
+Six Flags New England
 Six Flags St. Louis
 Six Flags America
 California's Great America
@@ -273,7 +273,7 @@ Mt. Olympus|mount olympus water and theme park
 Noah's Ark Waterpark|noahs ark
 Nickelodeon Universe|nickelodeon universe new jersey|camp snoopy
 Worlds of Fun Oceans of Fun|oceans of fun
-Silver Dollar City White Water
+White Water Branson
 Kemah Boardwalk
 Cliff's Amusement Park|cliffs
 Castle Amusement Park
