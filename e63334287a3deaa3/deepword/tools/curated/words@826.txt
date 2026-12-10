@@ -4,3 +4,11 @@ prompt: 826 | Name a word with X as its second letter
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+axolotl
+oxpecker
+uxorious
+exosphere
+exude
+extol
+exorcise
+exhort

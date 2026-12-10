@@ -4,3 +4,11 @@ prompt: 827 | Name a word with a Y in the middle (not first or last)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+cygnet
+hyacinth
+amethyst
+chrysalis
+halcyon
+wyvern
+xylophone
+syzygy

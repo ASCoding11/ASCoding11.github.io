@@ -4,3 +4,11 @@ prompt: 830 | Name a word with three vowels in a row (like BEAUTY)
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+queasy
+bouillon
+mellifluous
+beautician
+vacuous
+paean
+squeal
+aeon

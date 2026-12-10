@@ -4,3 +4,11 @@ prompt: 829 | Name a word containing AI, AU or EI
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+bailiwick
+caiman
+cauldron
+gauntlet
+nautilus
+centaur
+edelweiss
+zeitgeist
