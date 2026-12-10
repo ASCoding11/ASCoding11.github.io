@@ -392,6 +392,11 @@
       { k: 'streak', l: 'Most wins in a row against bots', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
       { k: 'kills', l: 'Spike winners against bots (all time)', chip: 'Spike winners', f: 'n', u: 'spike winner', rate: 0.25 },
       { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
+    // Stringwatch: night is the furthest night survived (1 to 5, 6 for the Encore); a night takes 4.5 minutes of play, hence
+    // a survived night per 270 seconds played at most.
+    { d: 'stringwatch', n: 'Stringwatch', st: [
+      { k: 'night', l: 'Furthest night survived', chip: 'Furthest night', f: 'n', u: 'night', lo: 1, hi: 6 },
+      { k: 'nights', l: 'Nights survived (all time)', chip: 'Nights survived', f: 'n', u: 'night', rate: 1 / 270 }] },
     // Daily Puzzles: grp puts them in their own group in the Board menu. The hub's `done` (one per puzzle finished, counted
     // on the hub page) is checked against the time played in every daily game together (rateOf), as the hub itself is only
     // open for a few seconds between puzzles.
