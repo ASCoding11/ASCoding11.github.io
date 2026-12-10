@@ -1,22 +1,51 @@
 prompt: 253 | Name a board game that starts with C
-# List "boardgames", filter ^c. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "boardgames", filter ^c. Around 120 games pass, from the family shelf to hobby boxes. The ranking is this
+# prompt's own: with only C names left, Cranium and Codenames move up.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+# Most said first: the three everyone has, then the kids' classics, then party and hobby games.
+chess
+checkers
+clue
+--- 3
+candy land
+connect four
+chutes and ladders
+catan
+chinese checkers
+cranium
+cards against humanity
+--- 10
+codenames
+carcassonne
+cribbage
+catch phrase
+cootie
+crocodile dentist
+concentration
+coup
+cascadia
+camel up
+careers
+chinese chess
 
 [lure]
 
 [deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Nothing to write: Cash Flow, Crossbows and Catapults and the rest are deep because no said line names them.
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+# The Canadian flicking board, the South Asian one, the dice game of pushing your luck, the train robbery, the
+# submarine team game, the alien powers classic, the map-drawing game and the French vineyard dice game.
+crokinole
+carrom
+can't stop
+colt express
+captain sonar
+cosmic encounter
+cartographers
+castles of burgundy
 
 [add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
 
 [drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

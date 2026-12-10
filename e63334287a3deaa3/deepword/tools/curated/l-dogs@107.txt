@@ -1,0 +1,77 @@
+prompt: 107 | Name a dog breed that starts with S
+# List "dogs", filter ^s. A line must pass the filter as it is written, so names that start with S stand for
+# their breed here (siberian husky, sausage dog, sheltie, staffy).
+
+[said]
+# Most said first.
+shih tzu
+siberian husky
+saint bernard
+--- 3
+shiba inu
+samoyed
+schnauzer
+springer spaniel
+scottish terrier
+shar pei
+shetland sheepdog
+--- 10
+staffordshire bull terrier
+sausage dog
+standard poodle
+sheepdog
+setter
+soft coated wheaten terrier
+silky terrier
+scottish deerhound
+schnoodle
+sheepadoodle
+smooth fox terrier
+swiss mountain dog
+spanish water dog
+spinone
+sealyham terrier
+shikoku
+smooth collie
+shiloh shepherd
+spanish mastiff
+shorkie
+--- 30
+# Past here an answer scores 70.
+sprocker
+st hubert hound
+spanish greyhound
+south african boerboel
+small munsterlander
+silver lab
+scotch collie
+schaferhund
+swedish elkhound
+snap dog
+show cocker
+
+[lure]
+# The S dog players reach for to be clever: the Viking corgi.
+swedish vallhund
+
+[deep]
+
+[gem]
+# Real, findable, and a small joy to think of.
+# The North African sighthound.
+sloughi
+# The breed of Greyfriars Bobby.
+skye terrier
+# A Dutch farm dog whose name means "stand by me".
+stabyhoun
+# The Dutch wolfdog.
+saarloos wolfdog
+sussex spaniel
+schapendoes
+# The Korean "ghost-chasing" shaggy dog.
+sapsali
+sarplaninac
+
+[add]
+
+[drop]

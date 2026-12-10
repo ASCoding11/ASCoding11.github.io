@@ -1,0 +1,82 @@
+prompt: 106 | Name a dog breed that starts with B
+# List "dogs", filter ^b. A line must pass the filter as it is written, so nicknames that start with B stand for
+# their breed here (blue heeler, black lab, bull mastiff).
+
+[said]
+# Most said first: the three everyone knows.
+bulldog
+beagle
+boxer
+--- 3
+border collie
+bernese mountain dog
+basset hound
+bloodhound
+boston terrier
+blue heeler
+bichon frise
+--- 10
+bull terrier
+black lab
+belgian malinois
+bullmastiff
+brittany
+bernedoodle
+bearded collie
+border terrier
+brussels griffon
+bully
+black and tan coonhound
+bluetick coonhound
+belgian shepherd laekenois
+boykin spaniel
+bolognese
+briard
+bouvier des flandres
+beauceron
+belgian sheepdog
+black russian terrier
+--- 30
+# Past here an answer scores 70.
+blue lacy
+black mouth cur
+biewer terrier
+boxador
+borador
+beaglier
+bull arab
+bordeaux
+bordoodle
+brazilian mastiff
+bernhardiner
+british mastiff
+badger dog
+butterfly dog
+blue nose pitbull
+
+[lure]
+# The "clever" B dogs lots of players reach for: the long-nosed meme dog and the one that cannot bark.
+borzoi
+basenji
+
+[deep]
+
+[gem]
+# Real, findable, and a small joy to think of.
+# A sheepdog in flat felted mats.
+bergamasco
+# The scruffy French herder from the film Because of Winn-Dixie.
+berger picard
+# Italy's old pointing dog.
+bracco italiano
+# The curly French water dog that gave its name to the beard ("barbe").
+barbet
+# The big calm Dane.
+broholmer
+bavarian mountain hound
+basset fauve de bretagne
+bolonka
+
+[add]
+
+[drop]

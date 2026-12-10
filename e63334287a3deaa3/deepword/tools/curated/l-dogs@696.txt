@@ -1,0 +1,328 @@
+prompt: 696 | Name a dog breed named after a place
+# List "dogs". The filter is a hand-written list of place words, so this file lets in the place-named breeds it
+# misses ([add]) and takes out the ones it passes whose name is not a place ([drop]). A line must pass the filter
+# as it is written, or be named under [add].
+
+[said]
+# Most said first: Germany, Labrador and the town of Chihuahua.
+german shepherd
+labrador
+chihuahua
+--- 3
+french bulldog
+great dane
+siberian husky
+rottweiler
+dalmatian
+pomeranian
+australian shepherd
+--- 10
+saint bernard
+yorkshire terrier
+bernese mountain dog
+border collie
+boston terrier
+english bulldog
+maltese
+irish setter
+afghan hound
+newfoundland
+alaskan malamute
+rhodesian ridgeback
+scottish terrier
+shetland sheepdog
+akita
+weimaraner
+pekingese
+irish wolfhound
+belgian malinois
+west highland terrier
+--- 30
+# Past here an answer scores 70: place-named breeds most people could name, but few say first.
+portuguese water dog
+old english sheepdog
+great pyrenees
+havanese
+lhasa apso
+italian greyhound
+chinese crested
+norwegian elkhound
+brittany
+english setter
+australian cattle dog
+staffordshire bull terrier
+american bulldog
+american bully
+american pit bull terrier
+english mastiff
+german shorthaired pointer
+pembroke welsh corgi
+cardigan welsh corgi
+english springer spaniel
+american cocker spaniel
+japanese chin
+shar pei
+airedale
+norfolk terrier
+norwich terrier
+border terrier
+bedlington terrier
+kerry blue terrier
+skye terrier
+welsh terrier
+lakeland terrier
+manchester terrier
+irish terrier
+finnish spitz
+japanese spitz
+german spitz
+american eskimo dog
+bolognese
+swedish vallhund
+chesapeake bay retriever
+tibetan terrier
+anatolian shepherd
+dogo argentino
+neapolitan mastiff
+greater swiss mountain dog
+american staffordshire terrier
+caucasian shepherd
+tibetan spaniel
+scottish deerhound
+american foxhound
+english foxhound
+german pinscher
+german wirehaired pointer
+dutch shepherd
+white swiss shepherd
+spanish water dog
+irish water spaniel
+australian terrier
+australian kelpie
+sussex spaniel
+italian mastiff
+russian wolfhound
+hungarian vizsla
+french poodle
+kangal
+brussels griffon
+catalan sheepdog
+icelandic sheepdog
+greenland dog
+polish lowland sheepdog
+thai ridgeback
+korean jindo
+peruvian hairless dog
+fila brasileiro
+presa canario
+dogue de bordeaux
+czechoslovakian wolfdog
+canadian eskimo dog
+
+[lure]
+# The place names players reach for to be clever: the island of Ibiza, the Carolinas, Tibet's giant, and the
+# five-word one from Nova Scotia.
+ibizan hound
+carolina dog
+nova scotia duck tolling retriever
+tibetan mastiff
+
+[deep]
+
+[gem]
+# Real, findable, and a small joy to think of.
+# A lean sighthound named after a valley of the southern Sahara.
+azawakh
+# A valley in County Wicklow, Ireland.
+glen of imaal terrier
+# A country house in Wales.
+sealyham terrier
+# Clumber Park in Nottinghamshire.
+clumber spaniel
+# The old province of Kai, in Japan.
+kai ken
+# The hound of Mount Etna.
+cirneco dell'etna
+# A port in Madagascar.
+coton de tulear
+# The smallest Swiss mountain dog, from the Entlebuch valley.
+entlebucher mountain dog
+
+[add]
+# Place-named breeds the filter's word list misses.
+anatolian shepherd
+kangal shepherd dog
+caucasian shepherd dog
+central asian shepherd dog
+greenland dog
+canadian eskimo dog
+icelandic sheepdog
+polish lowland sheepdog
+tatra shepherd dog
+polish hound
+polish greyhound
+czechoslovakian wolfdog
+bohemian shepherd
+cesky terrier
+slovak cuvac
+croatian sheepdog
+serbian hound
+montenegrin mountain hound
+transylvanian hound
+carpathian shepherd dog
+bucovina shepherd dog
+bulgarian shepherd dog
+karst shepherd
+sarplaninac
+austrian pinscher
+austrian black and tan hound
+styrian coarse haired hound
+tyrolean hound
+alpine dachsbracke
+westphalian dachsbracke
+bavarian mountain hound
+hanover hound
+small munsterlander
+large munsterlander
+kromfohrlander
+eurasier
+estrela mountain dog
+rafeiro do alentejo
+castro laboreiro dog
+saint miguel cattle dog
+dogue de bordeaux
+beauceron
+briard
+berger picard
+bouvier des flandres
+bouvier des ardennes
+brussels griffon
+groenendael dog
+tervuren dog
+laekenois dog
+basset fauve de bretagne
+basset bleu de gascogne
+grand bleu de gascogne
+blue picardy spaniel
+picardy spaniel
+braque du bourbonnais
+braque d'auvergne
+drentse patrijshond
+appenzeller sennenhund
+entlebucher mountain dog
+karelian bear dog
+lapponian herder
+jamthund
+norrbottenspets
+yakutian laika
+moscow watchdog
+east european shepherd
+armenian gampr
+georgian shepherd
+kurdish mastiff
+canaan dog
+azawakh
+armant
+africanis
+fila brasileiro
+brazilian terrier
+dogo argentino
+cimarron uruguayo
+chilean terrier
+peruvian hairless dog
+coton de tulear
+neapolitan mastiff
+bergamasco
+maremmano abruzzese sheepdog
+lagotto romagnolo
+cirneco dell'etna
+catalan sheepdog
+basque shepherd dog
+presa canario
+podenco canario
+podenco andaluz
+andalusian terrier
+galgo espanol
+ca de bou
+greek shepherd
+cretan hound
+kars dog
+aksaray malaklisi
+glen of imaal terrier
+sealyham terrier
+lancashire heeler
+patterdale terrier
+cumberland sheepdog
+tenterfield terrier
+murray river curly coated retriever
+new zealand heading dog
+tahitian dog
+hawaiian poi dog
+new guinea singing dog
+kintamani
+thai ridgeback
+thai bangkaew dog
+phu quoc ridgeback
+taiwan dog
+chongqing dog
+kunming dog
+xiasi dog
+hokkaido
+kishu
+shikoku
+kai ken
+satsuma dog
+ryukyu dog
+korean jindo
+pungsan dog
+jeju dog
+rajapalayam dog
+mudhol hound
+rampur greyhound
+kombai dog
+chippiparai
+himalayan sheepdog
+treeing tennessee brindle
+sakhalin husky
+tahltan bear dog
+st johns water dog
+alpine mastiff
+texas heeler
+mucuchies
+kamchatka sled dog
+chukotka sled dog
+faroese sheepdog
+gotland hound
+smaland hound
+dumfriesshire hound
+sardinian shepherd dog
+corsican dog
+sicilian sheepdog
+macedonian shepherd dog
+romanian mioritic shepherd dog
+
+[drop]
+# The filter passes these, but the name is not a place: a badger dog, a tax collector called Dobermann, a
+# moustache, a people (the Samoyedic herders), brushwood, a butterfly, a pile of stones, a king of Egypt, a
+# village-dog word from the Congo, and "spitz" (pointed).
+dachshund
+doberman
+schnauzer
+miniature schnauzer
+giant schnauzer
+samoyed
+shiba inu
+papillon
+cairn terrier
+pharaoh hound
+basenji
+keeshond
+black spitz
+silky spitz
+miniature shar pei
+oriental shar pei
+# Crosses that only pass through a part of a parent's name.
+frenchton
+bordoodle
+goldador
+labsky

@@ -1,0 +1,21 @@
+list: pokemon
+[said]
+pikachu
+charizard
+eevee
+--- 3
+[gem]
+shuckle
+spinda
+[add]
+charizard|mega charizard x|mega charizard y|mega charizard
+vulpix|alolan vulpix
+Squawkabilly|squawkabily
+[drop]
+Mega Charizard X
+Mega Charizard Y
+Alolan Vulpix
+haunter|ghost
+moltres|fire
+Squawkabilly Green Plumage
+Ten question marks

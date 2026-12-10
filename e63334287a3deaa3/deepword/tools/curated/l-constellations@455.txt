@@ -1,0 +1,99 @@
+prompt: 455 | Name a constellation named after an animal
+# List "constellations", a hand-written filter of 42 names. Checked against all 88: these 42 are the ones named for
+# a real or storybook animal (the unicorn, the dragon, the firebird and the winged horse count, the half-man
+# Centaurus and Sagittarius do not). The filter only knows each one's main name, so every one of them is also under
+# [add] below: that lets in "Ursa Major", "Scorpio", "the swan", "lizard" and the rest of the list's spellings.
+
+[said]
+# Most said first: the animal star signs, the two bears, then the dogs and the birds.
+leo
+taurus
+scorpius
+--- 3
+ursa major
+cancer
+aries
+pisces
+ursa minor
+capricornus
+pegasus
+--- 10
+draco
+canis major
+cygnus
+canis minor
+hydra
+aquila
+cetus
+delphinus
+lupus
+lepus
+serpens
+corvus
+columba
+leo minor
+pavo
+grus
+
+[lure]
+# The "clever" picks lots of people reach for.
+monoceros
+camelopardalis
+phoenix
+lynx
+
+[deep]
+
+[gem]
+# The little fox, the toucan, the chameleon, the hunting dogs, the lizard and the foal.
+vulpecula
+tucana
+chamaeleon
+canes venatici
+lacerta
+equuleus
+
+[add]
+# All 42, so that every spelling the list knows counts here too (see the note at the top).
+leo
+taurus
+cancer
+scorpius
+pisces
+aries
+capricornus
+ursa major
+ursa minor
+canis major
+canis minor
+cygnus
+aquila
+draco
+lepus
+lupus
+lynx
+delphinus
+corvus
+columba
+grus
+tucana
+pavo
+apus
+musca
+hydra
+hydrus
+serpens
+cetus
+vulpecula
+lacerta
+camelopardalis
+monoceros
+pegasus
+phoenix
+chamaeleon
+dorado
+volans
+equuleus
+leo minor
+canes venatici
+piscis austrinus

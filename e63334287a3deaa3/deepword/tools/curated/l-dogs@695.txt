@@ -1,0 +1,172 @@
+prompt: 695 | Name a dog breed with two or more words in its name
+# List "dogs", filter [a-z] [a-z] (a space in the name). A line must pass the filter as it is written, so the
+# long form stands for its breed here (labrador retriever, siberian husky, doberman pinscher).
+
+[said]
+# Most said first.
+golden retriever
+german shepherd
+french bulldog
+--- 3
+labrador retriever
+pit bull
+great dane
+border collie
+siberian husky
+shih tzu
+cocker spaniel
+--- 10
+australian shepherd
+saint bernard
+yorkshire terrier
+bernese mountain dog
+jack russell
+english bulldog
+cavalier king charles spaniel
+shiba inu
+basset hound
+boston terrier
+chow chow
+bichon frise
+doberman pinscher
+shar pei
+great pyrenees
+irish setter
+bull terrier
+cane corso
+german shorthaired pointer
+wiener dog
+--- 30
+# Past here an answer scores 70: two-word breeds most people could name, but few say first.
+australian cattle dog
+old english sheepdog
+irish wolfhound
+alaskan malamute
+west highland terrier
+scottish terrier
+springer spaniel
+belgian malinois
+rhodesian ridgeback
+afghan hound
+portuguese water dog
+lhasa apso
+italian greyhound
+miniature schnauzer
+toy poodle
+standard poodle
+american bulldog
+american bully
+staffordshire bull terrier
+american staffordshire terrier
+shetland sheepdog
+miniature pinscher
+airedale terrier
+cairn terrier
+fox terrier
+rat terrier
+bearded collie
+border terrier
+bedlington terrier
+brussels griffon
+japanese chin
+norwegian elkhound
+english setter
+gordon setter
+soft coated wheaten terrier
+pembroke welsh corgi
+cardigan welsh corgi
+golden doodle
+mixed breed
+english mastiff
+bull mastiff
+neapolitan mastiff
+french mastiff
+anatolian shepherd
+american eskimo dog
+flat coated retriever
+chesapeake bay retriever
+german wirehaired pointer
+giant schnauzer
+greater swiss mountain dog
+bouvier des flandres
+black russian terrier
+kerry blue terrier
+irish terrier
+welsh terrier
+norfolk terrier
+norwich terrier
+parson russell terrier
+scottish deerhound
+dogo argentino
+presa canario
+caucasian shepherd
+kangal shepherd
+bluetick coonhound
+redbone coonhound
+black and tan coonhound
+treeing walker coonhound
+plott hound
+basset fauve de bretagne
+finnish spitz
+japanese spitz
+german spitz
+alaskan klee kai
+boykin spaniel
+clumber spaniel
+skye terrier
+silky terrier
+toy fox terrier
+smooth fox terrier
+wire fox terrier
+swedish vallhund
+blue lacy
+carolina dog
+teddy bear dog
+dutch shepherd
+white swiss shepherd
+miniature american shepherd
+spanish water dog
+irish water spaniel
+welsh springer spaniel
+curly coated retriever
+wirehaired pointing griffon
+american foxhound
+english foxhound
+russian wolfhound
+mop dog
+barkless dog
+coton de tulear
+catahoula leopard dog
+
+[lure]
+# The two-word breeds players reach for to be clever: the lion-maned giant, the crested and the hairless ones,
+# the Egyptian-looking hound and the dog with the ridge.
+tibetan mastiff
+chinese crested
+mexican hairless
+pharaoh hound
+thai ridgeback
+ibizan hound
+
+[deep]
+
+[gem]
+# Real, findable, and a small joy to think of.
+# Five words, and the longest name in the kennel club book.
+nova scotia duck tolling retriever
+# A six-toed climber bred to take puffins from Norwegian cliffs.
+norwegian lundehund
+# The curly Italian truffle hunter.
+lagotto romagnolo
+# A low terrier named after a character in a Walter Scott novel.
+dandie dinmont terrier
+# Three words for a valley in County Wicklow.
+glen of imaal terrier
+new guinea singing dog
+# The black-and-white dog Finns send after bears.
+karelian bear dog
+petit basset griffon vendeen
+
+[add]
+
+[drop]

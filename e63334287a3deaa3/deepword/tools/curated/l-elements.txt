@@ -1,0 +1,38 @@
+list: elements
+# Curated answers for the list "elements" (bank file l-elements.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   255 | Name a chemical element
+#   256 | Name a chemical element that ends in -ium   (filter ium$)
+#   257 | Name a metal on the periodic table   (filter ^(gold|iron|silver|copper|sodium|calcium|aluminum|lead|uranium|potassium|magnesium|zinc|mercury|platinum|lithium|titanium|nickel|tin|plutonium|cobalt|chromium|manganese|beryllium|tungsten|radium|cesium|barium|bismuth|cadmium|gallium|rubidium|strontium|yttrium|zirconium|niobium|molybdenum|palladium|rhodium|ruthenium|indium|osmium|iridium|tantalum|hafnium|rhenium|thallium|scandium|vanadium|thorium|francium|lanthanum|cerium|neodymium|europium|gadolinium)$)
+#   456 | Name a man-made (synthetic) chemical element   (filter ^(technetium|promethium|neptunium|plutonium|americium|curium|berkelium|californium|einsteinium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|dubnium|seaborgium|bohrium|hassium|meitnerium|darmstadtium|roentgenium|copernicium|nihonium|flerovium|moscovium|livermorium|tennessine|oganesson)$)
+#   457 | Name a radioactive chemical element   (filter ^(uranium|plutonium|radium|radon|polonium|thorium|francium|astatine|actinium|protactinium|technetium|promethium|neptunium|americium|curium|berkelium|californium|einsteinium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|dubnium|seaborgium|bohrium|hassium|meitnerium|darmstadtium|roentgenium|copernicium|nihonium|flerovium|moscovium|livermorium|tennessine|oganesson)$)
+#   458 | Name an element that is a non-metal or a metalloid   (filter ^(hydrogen|helium|carbon|nitrogen|oxygen|fluorine|neon|phosphorus|sulfur|chlorine|argon|selenium|bromine|krypton|iodine|xenon|radon|boron|silicon|germanium|arsenic|antimony|tellurium|astatine)$)
+#   459 | Name an element named after a person or a place   (filter ^(einsteinium|curium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|seaborgium|bohrium|meitnerium|roentgenium|copernicium|flerovium|oganesson|gadolinium|americium|californium|berkelium|francium|germanium|polonium|europium|scandium|gallium|ruthenium|nihonium|moscovium|tennessine|livermorium|dubnium|darmstadtium|hassium|yttrium|ytterbium|terbium|erbium|holmium|lutetium|hafnium|strontium|magnesium|copper|rhenium|thulium|samarium)$)
+#   460 | Name an element with six letters or fewer in its name   (filter ^(...|....|.....|......)$)
+#   699 | Name a chemical element named after a person or a place   (filter ^(einsteinium|curium|fermium|mendelevium|nobelium|lawrencium|rutherfordium|seaborgium|bohrium|meitnerium|roentgenium|copernicium|flerovium|oganesson|gadolinium|samarium|americium|europium|francium|germanium|polonium|californium|berkelium|dubnium|darmstadtium|hassium|nihonium|moscovium|tennessine|livermorium|scandium|gallium|ruthenium|rhenium|lutetium|hafnium|holmium|thulium|yttrium|ytterbium|terbium|erbium|strontium|magnesium|manganese|copper|indium|selenium|tellurium|helium|uranium|neptunium|plutonium|cerium|palladium|titanium|vanadium|thorium|promethium|tantalum|niobium|mercury)$)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show elements prints them).
+# Then: node tools/curate.js check elements
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name

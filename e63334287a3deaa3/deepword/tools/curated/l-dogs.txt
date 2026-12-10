@@ -1,0 +1,463 @@
+list: dogs
+# Curated answers for the list "dogs" (bank file l-dogs.js), in our own words. How this file works is at the top of
+# tools/curate.js. Prompts that use the list:
+#   63  | Name a dog breed
+#   106 | Name a dog breed that starts with B
+#   107 | Name a dog breed that starts with S
+#   695 | Name a dog breed with two or more words in its name
+#   696 | Name a dog breed named after a place
+# Then: node tools/curate.js check dogs
+#
+# The data already has about 800 breeds, so this file ranks what people say, adds the names people really type
+# (nicknames, misspellings, the doodle crosses, a few well-known lost breeds), merges data answers that repeat a
+# hand-written one, and drops data lines that are not breeds. Kinds of dog that are not a breed are left out on
+# purpose (terrier, hound, spaniel, retriever, puppy, police dog, guide dog).
+
+[said]
+# A class of students with 30 seconds: the family dogs first.
+golden retriever
+german shepherd
+labrador
+--- 3
+poodle
+bulldog
+husky
+chihuahua
+pug
+beagle
+pit bull
+--- 10
+dachshund
+rottweiler
+corgi
+french bulldog
+doberman
+great dane
+dalmatian
+pomeranian
+boxer
+border collie
+shih tzu
+yorkshire terrier
+australian shepherd
+saint bernard
+greyhound
+cocker spaniel
+maltese
+bernese mountain dog
+shiba inu
+collie
+--- 30
+# Past here an answer scores 70: breeds most people could name, but few say in the first rush.
+jack russell
+mastiff
+bloodhound
+basset hound
+cavalier king charles spaniel
+boston terrier
+bichon frise
+akita
+samoyed
+malamute
+chow chow
+shar pei
+whippet
+newfoundland
+great pyrenees
+irish setter
+weimaraner
+vizsla
+pointer
+springer spaniel
+papillon
+havanese
+lhasa apso
+pekingese
+schnauzer
+scottish terrier
+west highland terrier
+airedale
+bull terrier
+staffordshire bull terrier
+cane corso
+irish wolfhound
+old english sheepdog
+shetland sheepdog
+australian cattle dog
+labradoodle
+goldendoodle
+cockapoo
+mutt
+belgian malinois
+rhodesian ridgeback
+afghan hound
+standard poodle
+american bully
+american bulldog
+miniature schnauzer
+german shorthaired pointer
+italian greyhound
+bullmastiff
+portuguese water dog
+cairn terrier
+dingo
+fox terrier
+rat terrier
+miniature pinscher
+brittany
+english setter
+coonhound
+foxhound
+dogo argentino
+leonberger
+saluki
+keeshond
+kelpie
+norwegian elkhound
+american eskimo dog
+soft coated wheaten terrier
+bearded collie
+border terrier
+japanese chin
+american staffordshire terrier
+anatolian shepherd
+giant schnauzer
+maltipoo
+cavapoo
+bernedoodle
+puggle
+alaskan klee kai
+kangal
+chesapeake bay retriever
+flat coated retriever
+cardigan welsh corgi
+bedlington terrier
+brussels griffon
+shikoku
+greater swiss mountain dog
+caucasian shepherd
+tosa
+dogue de bordeaux
+neapolitan mastiff
+presa canario
+scottish deerhound
+gordon setter
+finnish spitz
+coton de tulear
+schipperke
+affenpinscher
+catahoula
+boerboel
+blue lacy
+lurcher
+
+[lure]
+# The "nobody will say this" picks that lots of players say: the hairless dog from Coco, the long-nosed meme dog,
+# the two mop dogs, the dog that cannot bark, the crested one and the giant one from the news.
+xoloitzcuintli
+borzoi
+komondor
+puli
+basenji
+chinese crested
+tibetan mastiff
+
+[gem]
+# Real, findable, and a small joy to think of.
+# A six-toed climber bred to take puffins from Norwegian cliffs.
+norwegian lundehund
+# The longest breed name in the kennel club book: a red dog that lures ducks.
+nova scotia duck tolling retriever
+# The curly Italian truffle hunter.
+lagotto romagnolo
+# A sheepdog in flat felted mats.
+bergamasco
+otterhound
+# A low terrier named after a character in a Walter Scott novel.
+dandie dinmont terrier
+# A wild-living dog that howls in chorus.
+new guinea singing dog
+kooikerhondje
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+labrador|black lab|yellow lab|chocolate lab|labrador retreiver|labradore|field labrador|english lab|american lab|silver lab|fox red labrador|labrador dog
+golden retriever|golden retreiver|golden retriver|golden retreaver
+german shepherd|german shepard|german sheperd|german shephard|german shepperd
+poodle|toy poodle|miniature poodle|mini poodle|teacup poodle|french poodle|caniche|pudel
+bulldog|bull dog|english bull dog
+husky|alaskan husky|huskey|siberian huskey
+chihuahua|chiwawa|chiuaua|chihuaha|chiuahua|teacup chihuahua|long haired chihuahua|apple head chihuahua|deer head chihuahua
+pug|chinese pug
+beagle|pocket beagle
+pit bull|pitbull terrier|pit bull terrier|pittie|pitty|american pitbull|american pit bull|red nose pitbull|blue nose pitbull
+dachshund|daschund|dashund|dachsund|dachshound|doxie|weiner dog|weenie dog|badger dog|miniature dachshund|mini dachshund|long haired dachshund|wire haired dachshund|wirehaired dachshund|longhaired dachshund|smooth dachshund
+rottweiler|rottweiller|rotweiler|rott
+corgi|corgie|pembroke|pembroke corgi
+french bulldog|bouledogue francais|french bull dog
+doberman|dobie|doberman pincher|dobermann pincher
+great dane|dane
+dalmatian|dalmation|dalmatien|carriage dog|firehouse dog
+pomeranian|pom|pomeranien|zwergspitz
+border collie|border colly
+shih tzu|shih tsu|shi tzu|shihtzu|chrysanthemum dog
+yorkshire terrier|teacup yorkie|yorky
+australian shepherd|australian sheperd|aussie shepherd|toy australian shepherd
+saint bernard|saint bernhard|st bernhard
+greyhound|grey hound|english greyhound|racing greyhound|gray hound|grayhound
+cocker spaniel|cocker|working cocker|show cocker
+bernese mountain dog|berner|bernese mountain|burmese mountain dog
+shiba inu|doge|shibe
+collie|rough collie|lassie|lassie dog|scotch collie|long haired collie
+jack russell|jrt|jack russel|jack russel terrier
+basset hound|basset|bassett hound|hush puppy
+cavalier king charles spaniel|king charles|king charles cavalier|cavalier spaniel
+boston terrier|boston bull|boston bull terrier
+bichon frise|bichon frisee|bichon friese
+samoyed|sammie|smiling sammy
+shar pei|sharpei|chinese shar pei|traditional shar pei|bone mouth shar pei
+newfoundland|newfie|newf|newfoundland dog
+great pyrenees|pyr|pyrenees|great pyrenese|pyrenees mountain dog
+weimaraner|weimeraner|weimaranar|weim|long haired weimaraner
+vizsla|viszla|vizla|magyar vizsla
+springer spaniel|springer|english springer|english springer spaniel
+papillon|butterfly dog
+lhasa apso|lhasa|lasa apso|llasa apso
+pekingese|peke|pekingnese
+schnauzer|schnauser|shnauzer
+west highland terrier|poltalloch terrier
+airedale|airedale terrier|king of terriers
+bull terrier|mini bull terrier
+staffordshire bull terrier|staffordshire|stafford
+leonberger|leo
+irish wolfhound|wolfhound
+saluki|persian greyhound|gazelle hound
+basenji|barkless dog|congo dog
+rhodesian ridgeback|ridgeback
+old english sheepdog|sheepdog|sheep dog|bobtail|dulux dog
+shetland sheepdog|shetland sheep dog|shelty|miniature collie
+portuguese water dog|portie
+labradoodle|labra doodle|australian labradoodle
+goldendoodle|golden doodle|groodle|mini goldendoodle
+cockapoo|cockerpoo|spoodle
+mutt|mixed breed|mix|mixed|crossbreed|cross breed|heinz 57
+xoloitzcuintli|mexican hairless
+chinese crested|chinese crested dog|crested|powderpuff
+italian greyhound|iggy|italian grey hound
+kelpie|australian kelpie
+keeshond|dutch barge dog
+norwegian elkhound|elkhound
+plott hound|plott
+catahoula|catahoula leopard dog|louisiana catahoula leopard dog|catahoula cur|catahoula hound
+komondor|mop dog|komodor
+puli|hungarian puli
+bullmastiff|bull mastiff
+neapolitan mastiff|mastino|neo mastiff|mastino napoletano
+miniature pinscher|min pin|mini pinscher
+coton de tulear|coton
+american eskimo dog|eskimo dog|american eskimo|eskie
+bearded collie|beardie
+bedlington terrier|bedlington|lamb dog
+soft coated wheaten terrier|wheaten terrier|wheaten|wheatie|irish soft coated wheaten terrier
+cairn terrier|cairn
+spinone|spinone italiano
+shikoku|shikoku dog|shikoku ken|kochi ken
+silky terrier|australian silky terrier|sydney silky terrier
+bloodhound|st hubert hound|st huberts hound|st hubert|st huberts bloodhound
+boykin spaniel|boykin
+clumber spaniel|clumber
+sussex spaniel|sussex
+kerry blue terrier|kerry blue
+sealyham terrier|sealyham
+lowchen|little lion dog
+dogo argentino|argentinian dogo
+american bully|xl bully|pocket bully|american bully xl|micro bully|bully xl|exotic bully
+nova scotia duck tolling retriever|toller|duck toller|duck tolling retriever|nova scotia duck toller|nova scotia retriever|tolling retriever
+kooikerhondje|nederlandse kooikerhondje|kooiker|dutch decoy dog|kooikerhond
+alaskan klee kai|klee kai
+caucasian shepherd dog|caucasian shepherd|caucasian ovcharka|russian bear dog|caucasian sheepdog
+entlebucher mountain dog|entlebucher
+appenzeller sennenhund|appenzeller|appenzeller mountain dog|appenzell cattle dog
+greater swiss mountain dog|swiss mountain dog|greater swiss
+parson russell terrier|russell terrier|parson terrier|parson russell
+german shorthaired pointer|gsp|german short haired pointer|german shorthair|shorthaired pointer
+german wirehaired pointer|gwp|drahthaar|deutsch drahthaar|german wire haired pointer
+miniature schnauzer|mini schnauzer|zwergschnauzer
+giant schnauzer|riesenschnauzer
+dogue de bordeaux|bordeaux mastiff|bordeaux
+kangal shepherd dog|turkish kangal|kangal shepherd|sivas kangal
+chesapeake bay retriever|chessie|chesapeake|chesapeake retriever
+flat coated retriever|flatcoat|flat coat retriever
+curly coated retriever|curly coat retriever
+wirehaired pointing griffon|korthals griffon|wirehaired griffon
+cardigan welsh corgi|cardigan corgi|cardigan|cardi
+american staffordshire terrier|american staffy|american stafford
+american bulldog|american bull dog
+fox terrier|foxie
+scottish deerhound|deerhound
+dandie dinmont terrier|dandie dinmont|dandie
+glen of imaal terrier|glen of imaal
+lagotto romagnolo|lagotto|truffle dog
+norwegian lundehund|lundehund|puffin dog|norwegian puffin dog
+new guinea singing dog|singing dog|new guinea highland dog
+dingo|australian dingo
+czechoslovakian wolfdog|czech wolfdog|vlcak|czechoslovakian vlcak|wolfdog|wolf dog
+saarloos wolfdog|saarloos|saarlooswolfhond
+petit basset griffon vendeen|petit basset
+korean jindo|jindo dog|jindo gae
+peruvian hairless dog|peruvian inca orchid|inca orchid|peruvian hairless
+bergamasco|bergamasco shepherd dog|bergamasco shepherd|bergamasco sheepdog
+biewer terrier|biewer|biewer yorkie
+treeing walker coonhound|treeing walker|walker coonhound
+bluetick coonhound|bluetick|blue tick hound|blue tick coonhound
+redbone coonhound|redbone|red bone coonhound
+olde english bulldogge|olde english bulldog
+pye dog|indian pariah dog|desi dog|indian native dog|indog
+thai bangkaew dog|bangkaew|thai bangkaew
+kintamani|bali dog|kintamani dog
+himalayan sheepdog|bhotia|bhote kukur
+mountain feist|feist|feist dog
+groenendael dog|belgian sheepdog|belgian groenendael
+maremmano abruzzese sheepdog|maremma sheepdog|maremma|maremmano
+galgo espanol|galgo
+cirneco dell'etna|cirneco
+volpino italiano|volpino|italian volpino
+kai ken|kai
+australian stumpy tail cattle dog|stumpy tail cattle dog|stumpy
+miniature american shepherd|mini american shepherd
+berger picard|picard
+polish lowland sheepdog|pon
+tatra shepherd dog|tatra sheepdog
+rafeiro do alentejo|rafeiro
+patterdale terrier|patterdale
+small munsterlander|munsterlander
+rastreador brasileiro|brazilian tracker
+poochon|bichpoo|bichon poo|bichoodle
+zuchon|shichon|teddy bear dog
+morkie|morkshire terrier
+# ---- the crosses people own and name
+Puggle
+Maltipoo|malti poo|maltepoo|moodle|multipoo
+Cavapoo|cavoodle|cavadoodle|cava poo
+Bernedoodle|bernadoodle|bernese doodle|mini bernedoodle
+Schnoodle
+Yorkipoo|yorkiepoo|yorkie poo
+Aussiedoodle|aussie doodle|aussiepoo
+Sheepadoodle|sheepdoodle|sheepapoo
+Chiweenie|chiweeny|choxie
+Shih-poo|shihpoo|shipoo|shoodle
+Cavachon
+Pomchi|chiranian|pomahuahua
+Goldador|golden lab|golden labrador
+Peekapoo|pekapoo|peke a poo
+Whoodle|wheatendoodle
+Chug|pugwawa|pughuahua
+Shorkie|shorkie tzu
+Pitsky
+Frenchton|frenchbo
+Pomapoo|pooranian
+Saint Berdoodle|st berdoodle|saint berpoo
+Huskita
+Labsky|huskador|siberian retriever
+Goberian
+Corgipoo|corgidoodle
+Bordoodle|border doodle
+Irish doodle
+Double doodle
+Newfypoo|newfiedoodle|newfydoodle
+Doxiepoo|doxiedoodle
+Malshi|mal shi|malti tzu|shihtese
+Dorgi
+Dorkie
+Jackapoo|jack a poo|jackadoodle
+Cheagle
+Rottsky
+Texas heeler
+Sprocker|sprocker spaniel
+Lurcher
+Longdog|long dog
+# ---- breeds the data missed
+Tamaskan|tamaskan dog
+Utonagan
+Sakhalin husky|karafuto ken|karafuto dog
+Labrador husky
+Mackenzie River husky
+McNab|mcnab dog|mcnab shepherd|mcnab collie
+Plummer terrier
+Fell terrier
+Old German Shepherd Dog|old german shepherd|altdeutscher schaferhund
+Kuchi dog|afghan shepherd|sage kuchi
+Gaddi Kutta|gaddi dog|indian panther hound
+Kyi-Leo
+Moyen poodle|klein poodle|medium poodle
+# ---- lost breeds that people still name
+Turnspit dog|turnspit|kitchen dog
+St. John's water dog|lesser newfoundland|st johns dog
+Old English Bulldog
+Bullenbeisser|german bulldog
+Cumberland sheepdog
+Tweed water spaniel|tweed spaniel
+English white terrier|old english white terrier
+Hawaiian Poi Dog|poi dog
+Salish Wool Dog|comox dog|woolly dog
+Alaunt
+Toy bulldog
+Norfolk spaniel
+Southern hound
+North Country beagle|northern hound
+Blue Paul terrier
+Hare Indian dog
+Tahltan bear dog
+Tesem
+Kuri|kuri dog|maori dog
+Alpine mastiff
+Russian tracker
+Chien-gris|gris de saint louis
+Old Spanish pointer
+
+[drop]
+# Not breeds: catch-all words and stray lines from the data.
+Hairless dog
+Rare dog breed
+Comforter
+tumbler
+dropper
+aquarius
+Terry
+U.S. state dogs
+Kitler
+Celtic Hounds
+Toy Munchkin
+# The same breed as a hand-written answer (its names are added to that answer above).
+Newfoundland dog
+Airedale Terrier
+Australian Kelpie
+Chinese Crested Dog
+Spinone Italiano
+Shikoku dog
+English Springer Spaniel
+Catahoula Leopard Dog
+Australian Silky Terrier
+Bergamasco Shepherd Dog
+Peruvian Inca Orchid
+Bone-mouth
+badger dog
+Poltalloch Terrier
+St. Hubert
+Basset
+Rough Collie
+Toy Poodle
+miniature dachshund
+Long haired dachshund
+wire-haired dachshund
+Field labrador
+pocket beagle
+# Wrong spellings the data gave a real breed.
+Appenzeller Sennenhund|Blackberry Pink Justice
+Saarloos wolfdog|perro enojón
+Russian Toy|Russian Terrier
+Philippines Islands Dog|Philippines Edible Dog
+
+[show]

@@ -2,29 +2,694 @@ list: musicals
 # Curated answers for the list "musicals" (bank file l-musicals.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   246 | Name a musical
-# One answer per line, in any spelling the list accepts (node tools/curate.js show musicals prints them).
+# The hand-written list already takes stage shows and film musicals alike (La La Land, High School Musical, Moana),
+# so this file does the same: Broadway and the West End from the 1920s to the 2025-26 season, off-Broadway and
+# cult shows, school-hall favourites, film and television musicals, animated musicals and the big jukebox shows.
+# A sequel is a spelling of the first film or show, not a second answer.
 # Then: node tools/curate.js check musicals
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the three everybody knows, then the long-runners and what a school has put on.
+hamilton
+wicked
+the lion king
+--- 3
+les miserables
+mamma mia
+grease
+the phantom of the opera
+the sound of music
+cats
+high school musical
+--- 10
+annie
+the greatest showman
+frozen
+west side story
+six
+chicago
+hairspray
+dear evan hansen
+mean girls
+matilda
+mary poppins
+rent
+aladdin
+the wizard of oz
+beauty and the beast
+la la land
+the book of mormon
+legally blonde
+moana
+into the woods
+--- 30
+# Past here an answer scores 70: well-known shows that few people say first.
+newsies
+little shop of horrors
+school of rock
+fiddler on the roof
+oklahoma
+the music man
+my fair lady
+cabaret
+a chorus line
+evita
+jesus christ superstar
+joseph and the amazing technicolor dreamcoat
+waitress
+jersey boys
+in the heights
+the rocky horror show
+anastasia
+moulin rouge
+footloose
+shrek the musical
+back to the future
+mj
+and juliet
+the outsiders
+guys and dolls
+the king and i
+hello dolly
+oliver
+billy elliot
+charlie and the chocolate factory
+the little mermaid
+encanto
+the prom
+singin in the rain
+dirty dancing
+the wiz
+funny girl
+dreamgirls
+miss saigon
+avenue q
+spamalot
+pippin
+godspell
+hair
+the producers
+the color purple
+tina
+south pacific
+anything goes
+mrs doubtfire
+the great gatsby
+kpop demon hunters
+descendants
+pitch perfect
+tangled
+coco
+wonka
+the nightmare before christmas
+sing
+trolls
+bugsy malone
+chitty chitty bang bang
+peter pan
+cinderella
+the addams family
+seussical
+bye bye birdie
+epic the musical
+tick tick boom
+sunset boulevard
+company
+camp rock
+teen beach movie
+zombies
+hercules
+the hunchback of notre dame
+the prince of egypt
+enchanted
+a star is born
+rocketman
+fame
+sister act
+elf the musical
+the pirates of penzance
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The theatre-kid picks: each feels like a secret and half the room says them.
+hadestown
+heathers
+beetlejuice
+come from away
+be more chill
+spring awakening
+sweeney todd
+next to normal
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, loved by the people who know them, and a small joy to pull out.
+urinetown
+the drowsy chaperone
+natasha pierre and the great comet of 1812
+man of la mancha
+brigadoon
+the fantasticks
+starlight express
+ride the cyclone
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for shows the list already has
+hamilton|hamilton an american musical|hamilton the musical|hamilton musical|hamilten
+wicked|wicked the musical|wicked for good|wicked part 2|wicked part two|wicked part one|wicked 2|wicked musical
+the lion king|lion king the musical|the lion king musical|lion king musical|lion king jr
+les miserables|les miserable|les mes|les miz|les mis the musical|les miserabes|le miserables|les miserables musical
+the phantom of the opera|phantom of opera|the phantom|phantom of the opra|potO
+cats|cats the musical|cats musical|cats the jellicle ball
+grease|grease the musical|greece|grease musical|grease live
+mamma mia|mama mia|mamma mia here we go again|mamma mia 2|mama mia 2|mamma mia the musical|mamamia
+the sound of music|sound of music musical|the sound of music live
+chicago|chicago the musical|chicago musical
+rent|rent the musical|rent musical|rent live
+dear evan hansen|dear evan hanson|evan hansen|deh
+west side story|westside story|west side story 2021|west side story 1961
+annie|annie the musical|annie jr|little orphan annie
+hairspray|hair spray|hairspray the musical|hairspray live
+matilda|matilda the musical|matilda musical|roald dahls matilda the musical
+six|six the musical|six musical|6 the musical
+fiddler on the roof|fiddler|fiddler on a roof|fidler on the roof
+the book of mormon|book of mormons|the book of morman|book of morman
+mean girls|mean girls the musical|mean girls musical|mean girls 2024
+frozen|frozen the musical|frozen 2|frozen musical|frozen jr|frozen ii
+aladdin|aladdin the musical|aladdin musical|aladdin jr|disneys aladdin
+beauty and the beast|beauty and the beast the musical|beauty and the beast musical|beauty and the beast jr
+newsies|newsies the musical|newsies musical|newsies jr
+into the woods|into the woods jr|in to the woods
+hadestown|hades town|hadestown the musical
+heathers|heathers the musical|heathers musical
+beetlejuice|beetlejuice the musical|beetle juice|beetlejuice musical|beetlejuice the musical the musical the musical
+moulin rouge|moulin rouge the musical|moulin rouge musical|mulan rouge
+the music man|music man musical|meredith willsons the music man
+oklahoma|oklahoma musical
+my fair lady|my fair lady musical
+cabaret|cabaret the musical|cabaret at the kit kat club|caberet
+a chorus line|a chorusline|chorusline
+evita|evita the musical
+jesus christ superstar|jesus christ super star|jcs|jesus christ superstar live
+joseph and the amazing technicolor dreamcoat|joseph and the technicolor dreamcoat|joseph and the amazing technicolour dreamcoat|joseph and his amazing technicolor dreamcoat|joseph and the technicolour dreamcoat|technicolor dreamcoat|joseph and the dreamcoat
+waitress|waitress the musical|waitress musical
+come from away|come from a way|comefromaway
+jersey boys|jersey boys musical|the jersey boys
+in the heights|in the hights|inthe heights
+sweeney todd|sweeney todd the demon barber of fleet street|sweeny todd|sweeney tod|sweeney todd demon barber of fleet street
+little shop of horrors|little shop|little shop of horror|the little shop of horrors
+the rocky horror show|rocky horror picture show|the rocky horror picture show|rocky horror show
+mary poppins|mary poppins the musical|mary poppins returns|mary poppins musical
+legally blonde|legally blonde the musical|legally blond|legally blonde musical
+school of rock|school of rock the musical|school of rock musical
+high school musical|hsm|high school musical 2|high school musical 3|highschool musical|high school musical the musical|hsm 2|hsm 3|high school musical 3 senior year
+the greatest showman|greatest show man|the greatest show man|greatest showman musical
+anastasia|anastasia the musical|anastasia musical
+guys and dolls|guys n dolls|guys and dolls jr
+spring awakening|spring awakening musical
+next to normal|next 2 normal|n2n
+the wiz|the wiz live|wiz musical
+the wizard of oz|wizard of oz musical|wizard of oz 1939|the wizard of oz musical
+the king and i|king and i|the king & i|the king and me
+south pacific|south pacific musical
+carousel|carousel musical|carosel
+hello dolly|hello dolly musical
+anything goes|anything goes musical
+kiss me kate|kiss me kate musical
+show boat|showboat
+porgy and bess|porgy & bess|porgy and bes
+godspell|god spell|godspel
+pippin|pipin|pippin musical
+hair|hair the musical|hair musical
+the producers|producers musical
+spamalot|monty pythons spamalot|spam a lot
+avenue q|ave q|avenue q musical
+shrek the musical|shrek musical|shrek the musical jr
+the prom|the prom musical
+bring it on|bring it on the musical
+footloose|footloose the musical|foot loose
+dirty dancing|dirty dancing the musical
+la la land|lala land|la la land musical
+tick tick boom|tick tick boom musical|tick tick boom!
+the color purple|the colour purple|color purple musical
+once|once the musical|once musical
+fun home|funhome
+miss saigon|ms saigon|miss saigon musical
+sunset boulevard|sunset blvd|sunset boulevard musical
+starlight express|starlight express musical|star light express
+company|company musical|company the musical
+follies|follies musical
+sunday in the park with george|sunday in the park
+a little night music|little night music
+funny girl|funny girl musical
+42nd street|forty second street|42 street
+the pirates of penzance|pirates penzance|pirates the penzance musical
+hms pinafore|h m s pinafore|pinafore
+the mikado|mikado opera
+mrs doubtfire|mrs doubtfire the musical|misses doubtfire|mrs doubtfire musical
+back to the future|back to the future the musical|back to the future musical|bttf the musical
+and juliet|& juliet the musical|and juliet musical
+hells kitchen|hells kitchen musical
+the outsiders|outsiders musical|the outsiders musical|the outsiders a new musical
+merrily we roll along|merrily|merrily we roll
+the great gatsby|great gatsby musical|the great gatsby musical|gatsby
+water for elephants|water for elephants musical
+moana|moana jr|moana 2|moana musical
+tina|tina the tina turner musical|tina turner musical|tina the musical
+mj|mj the musical|mj musical|michael jackson musical
+aint too proud|aint too proud the life and times of the temptations|ain t too proud
+beautiful|beautiful the carole king musical|carole king musical
+dreamgirls|dream girls
+memphis|memphis the musical
+urinetown|urine town|urinetown the musical
+the drowsy chaperone|drowsy chaperone musical|the drowsy chaperon
+natasha pierre and the great comet of 1812|the great comet of 1812|great comet of 1812|natasha pierre and the great comet|the great comet|natasha pierre & the great comet
+the whos tommy|whos tommy|tommy the musical|the who tommy
+man of la mancha|man of la mancha musical|man of lamancha
+the fantasticks|fantasticks|the fantastiks|fantastiks
+brigadoon|brigadoon musical|brigadune
+bye bye birdie|bye bye birdy|byebye birdie
+something rotten|something rotten musical
+kimberly akimbo|kimberley akimbo
+maybe happy ending|maybe a happy ending
+the bands visit|bands visit musical
+a strange loop|strange loop
+jekyll and hyde|jekyll & hyde the musical|jekyll and hyde the musical|jekyl and hyde
+spider man turn off the dark|spiderman turn off the dark|spider man musical|spiderman musical|turn off the dark
+the secret garden|secret garden musical
+little women|little women the musical
+big fish|big fish musical
+groundhog day|groundhog day the musical
+tuck everlasting|tuck everlasting musical
+blood brothers|blood brothers musical
+ragtime|rag time|ragtime the musical
+camelot|camelot musical
+sweet charity|sweet charity musical
+damn yankees|damn yankees musical
+the pajama game|pajama game musical|pyjama game
+death becomes her|death becomes her musical
+some like it hot|some like it hot musical
+escape to margaritaville|margaritaville
+diana|diana the musical
+carrie|carrie the musical
+xanadu|xanadu musical|zanadu
+shucked|shucked musical
+titanic|titanic the musical
+assassins|assassins musical
+falsettos|falsetto|falsettos musical
+parade|parade musical
+chess|chess the musical|chess musical
+boop|boop the musical|betty boop musical
+smash|smash the musical
+coco|coco musical
+# ---- Broadway, 1920s to 1960s
+Annie Get Your Gun|annie get ur gun|annie get your gun musical
+Cinderella|rodgers and hammersteins cinderella|cinderella musical|rodgers and hammerstein cinderella|cinderella the musical
+Flower Drum Song|flower drum song musical
+State Fair|state fair musical
+On the Town|on the town musical
+Wonderful Town|wonderful town musical
+Candide|candide musical|candide operetta
+Peter Pan|peter pan musical|peter pan the musical|peter pan live|peter pan jr
+The Most Happy Fella|most happy fella
+Finian's Rainbow|finians rainbow
+Paint Your Wagon|paint ur wagon
+Kismet|kismet musical
+Pal Joey|pal joey musical
+Babes in Arms|babes in arms musical
+On Your Toes
+The Boys from Syracuse|boys from syracuse
+Lady in the Dark
+Of Thee I Sing
+Girl Crazy
+Crazy for You|crazy for you musical
+No, No, Nanette|no no nanette
+Funny Face|funny face musical
+The Desert Song|desert song
+The Student Prince|student prince
+Call Me Madam
+Can-Can|can can|cancan
+Silk Stockings
+High Button Shoes
+Where's Charley?|wheres charley
+How to Succeed in Business Without Really Trying|how to succeed in business|how to succeed|h2s
+Once Upon a Mattress|once upon a matress
+The Unsinkable Molly Brown|unsinkable molly brown
+Carnival|carnival musical
+Oliver!|oliver|oliver the musical|oliver twist the musical|oliver musical|oliver jr
+She Loves Me|she loves me musical
+110 in the Shade|one hundred ten in the shade
+A Funny Thing Happened on the Way to the Forum|a funny thing happened on the way to the forum musical|funny thing happened on the way to the forum|forum
+Stop the World - I Want to Get Off|stop the world i want to get off|stop the world
+The Roar of the Greasepaint - The Smell of the Crowd|the roar of the greasepaint the smell of the crowd|roar of the greasepaint
+Half a Sixpence|half a six pence|half a sixpence musical
+Do I Hear a Waltz?|do i hear a waltz
+On a Clear Day You Can See Forever|on a clear day
+Mame|mame musical|auntie mame musical
+I Do! I Do!|i do i do
+You're a Good Man, Charlie Brown|youre a good man charlie brown|charlie brown musical|you are a good man charlie brown|good man charlie brown
+Promises, Promises|promises promises
+1776|1776 the musical|seventeen seventy six
+Zorba|zorba musical
+George M!|george m
+Golden Boy|golden boy musical
+Purlie|purlie musical
+Applause|applause musical
+Two Gentlemen of Verona|two gentlemen of verona musical
+Hallelujah, Baby!|hallelujah baby
+Redhead|redhead musical
+The Apple Tree|apple tree musical
+Zorro|zorro the musical
+# ---- Broadway and off-Broadway, 1970s to 1990s
+Grease 2|grease two
+Barnum|barnum musical
+Nine|nine the musical|nine musical
+La Cage aux Folles|la cage|la cage aux folle|cage aux folles
+Me and My Girl|me & my girl
+Big River|big river the adventures of huckleberry finn
+City of Angels|city of angels musical
+Once on This Island|once on this island jr|once on this island musical
+The Will Rogers Follies|will rogers follies
+Kiss of the Spider Woman|kiss of the spider woman musical|kiss of the spiderwoman
+Bring in 'da Noise, Bring in 'da Funk|bring in da noise bring in da funk|bring in da noise
+Fosse|fosse musical
+Contact|contact musical
+Aida|aida musical|elton john and tim rices aida|aida the musical
+The Full Monty|full monty musical
+Thoroughly Modern Millie|thoroughly modern milly|modern millie|millie
+Movin' Out|movin out|moving out
+Caroline, or Change|caroline or change
+The Boy from Oz|boy from oz
+The Light in the Piazza|light in the piazza musical
+The 25th Annual Putnam County Spelling Bee|25th annual putnam county spelling bee|putnam county spelling bee|spelling bee musical|the spelling bee|25th annual spelling bee
+Grey Gardens|gray gardens
+Curtains|curtains musical
+Young Frankenstein|young frankenstein musical
+13|13 the musical|thirteen the musical|thirteen
+Rock of Ages|rock of ages musical
+American Idiot|american idiot musical|green days american idiot
+Fela!|fela
+Million Dollar Quartet|million dollar quartet musical
+The Addams Family|addams family musical|the addams family musical|adams family musical|the adams family
+Sister Act|sister act the musical|sister act musical
+Catch Me If You Can|catch me if you can musical
+Priscilla, Queen of the Desert|priscilla queen of the desert|priscilla
+Nice Work If You Can Get It|nice work if you can get it musical
+Motown: The Musical|motown the musical|motown
+A Gentleman's Guide to Love and Murder|a gentlemans guide to love and murder|gentlemans guide to love and murder|gentlemans guide
+If/Then|if then
+The Bridges of Madison County|bridges of madison county musical
+Rocky|rocky the musical
+Bullets Over Broadway|bullets over broadway musical
+An American in Paris|american in paris musical
+Finding Neverland|finding neverland musical|finding never land
+On Your Feet!|on your feet|on your feet the musical
+Shuffle Along|shuffle along musical
+Bandstand|bandstand musical
+War Paint|war paint musical
+Amelie|amelie the musical|amelie musical
+A Bronx Tale|a bronx tale the musical|bronx tale musical
+SpongeBob SquarePants|spongebob squarepants the musical|spongebob the musical|spongebob musical|the spongebob musical|sponge bob the musical
+Summer: The Donna Summer Musical|summer the donna summer musical|donna summer musical
+Pretty Woman|pretty woman the musical|pretty woman musical
+Head Over Heels|head over heels musical
+King Kong|king kong the musical|king kong musical
+The Cher Show|cher show|cher musical
+Tootsie|tootsie the musical|tootsie musical
+Jagged Little Pill|jagged little pill musical|jagged little pill the musical
+The Lightning Thief|the lightning thief the percy jackson musical|percy jackson musical|percy jackson the musical|lightning thief musical|the percy jackson musical
+Girl from the North Country|girl from north country
+Mr. Saturday Night|mr saturday night|mister saturday night
+Almost Famous|almost famous the musical|almost famous musical
+New York, New York|new york new york|new york new york musical
+Bad Cinderella|bad cinderella musical
+Once Upon a One More Time|once upon a one more time musical|britney spears musical
+Gutenberg! The Musical!|gutenberg the musical|gutenberg
+How to Dance in Ohio|how to dance in ohio musical
+Harmony|harmony musical|harmony a new musical
+Days of Wine and Roses|days of wine and roses musical
+The Notebook|the notebook the musical|notebook musical|the notebook musical
+The Heart of Rock and Roll|heart of rock and roll|the heart of rock & roll
+Illinoise|illinoise musical
+A Wonderful World|a wonderful world the louis armstrong musical|louis armstrong musical
+Tammy Faye|tammy faye musical
+Elf the Musical|elf|elf musical|elf the broadway musical|elf jr
+A Beautiful Noise|a beautiful noise the neil diamond musical|beautiful noise|neil diamond musical
+# ---- the 2024-25 and 2025-26 seasons
+Redwood|redwood musical
+Buena Vista Social Club|buena vista social club musical
+Operation Mincemeat|operation mincemeat a new musical|operation mince meat|operation mincemeat musical
+Just in Time|just in time musical|bobby darin musical
+Dead Outlaw|dead outlaw musical
+Real Women Have Curves|real women have curves the musical|real women have curves musical
+The Last Five Years|last five years|last 5 years|the last 5 years|l5y
+The Queen of Versailles|queen of versailles|queen of versailles musical
+Two Strangers (Carry a Cake Across New York)|two strangers carry a cake across new york|two strangers|two strangers carry a cake
+The Lost Boys|the lost boys a new musical|lost boys musical|the lost boys musical
+Schmigadoon!|schmigadoon|shmigadoon|schmigadoon the musical
+Titanique|titanique musical|titanique the musical
+Beaches|beaches the musical|beaches a new musical
+Dolly: A True Original Musical|dolly a true original musical|dolly musical|dolly parton musical|hello im dolly
+Paddington The Musical|paddington the musical|paddington musical|paddington
+The Devil Wears Prada|the devil wears prada the musical|devil wears prada musical|the devil wears prada musical
+Burlesque|burlesque the musical|burlesque musical
+# ---- London and the rest of Europe
+We Will Rock You|we will rock you musical|wwry|queen musical
+Bat Out of Hell|bat out of hell the musical|bat out of hell musical
+Everybody's Talking About Jamie|everybodys talking about jamie|everybody is talking about jamie|jamie the musical|jamie
+Billy Elliot|billy elliot the musical|billy elliott|billy eliot|billy elliot musical
+Charlie and the Chocolate Factory|charlie and the chocolate factory the musical|charlie and the chocolate factory musical|charlie & the chocolate factory
+Willy Wonka and the Chocolate Factory|willy wonka|willy wonka & the chocolate factory|willy wonka jr|willy wonka musical
+Wonka|wonka 2023|wonka movie
+Chitty Chitty Bang Bang|chitty chitty bang bang musical|chitty bang bang|chitty
+Love Never Dies|love never dies musical|phantom 2
+Whistle Down the Wind|whistle down the wind musical
+The Woman in White|woman in white musical
+Aspects of Love|aspects of love musical
+Stephen Ward|stephen ward musical
+By Jeeves|jeeves musical
+Song and Dance|song & dance
+Tell Me on a Sunday
+The Witches of Eastwick|witches of eastwick musical
+Martin Guerre|martin guerre musical
+Betty Blue Eyes
+Top Hat|top hat musical
+Salad Days|salad days musical
+The Boy Friend|boy friend musical|the boyfriend
+Calamity Jane|calamity jane musical
+Scrooge|scrooge the musical|scrooge musical
+Bugsy Malone|bugsy malone musical|bugsy|bugsy malone jr
+Our House|our house musical|our house the madness musical|madness musical
+Made in Dagenham|made in dagenham musical
+Bend It Like Beckham|bend it like beckham the musical|bend it like beckham musical
+Sunshine on Leith|sunshine on leith musical
+Standing at the Sky's Edge|standing at the skys edge
+Buddy|buddy the buddy holly story|buddy holly musical|buddy holly story
+Return to the Forbidden Planet|return to forbidden planet
+Sunny Afternoon|sunny afternoon musical|kinks musical
+Thriller Live|thriller live musical
+Just for One Day|just for one day the live aid musical|live aid musical
+The Curious Case of Benjamin Button|curious case of benjamin button musical|benjamin button musical
+Kathy and Stella Solve a Murder|kathy & stella solve a murder|kathy and stella
+Why Am I So Single?|why am i so single
+The Little Big Things|little big things musical
+Sylvia|sylvia musical
+Ghost|ghost the musical|ghost musical
+The Bodyguard|the bodyguard musical|bodyguard musical|the bodyguard the musical
+Flashdance|flashdance the musical|flash dance|flashdance musical
+Fame|fame the musical|fame musical|fame jr
+Saturday Night Fever|saturday night fever musical|saturday night fever the musical
+Strictly Ballroom|strictly ballroom the musical|strictly ballroom musical
+An Officer and a Gentleman|officer and a gentleman musical
+9 to 5|9 to 5 the musical|nine to five|9 to 5 musical|nine to five the musical
+Cruel Intentions|cruel intentions the 90s musical|cruel intentions musical
+Bonnie and Clyde|bonnie & clyde|bonnie and clyde the musical|bonnie and clyde musical
+Clueless|clueless the musical|clueless musical
+13 Going on 30|13 going on 30 the musical|thirteen going on thirty
+Notre-Dame de Paris|notre dame de paris|notre dame de paris musical
+Elisabeth|elisabeth musical|elisabeth das musical
+Dance of the Vampires|tanz der vampire|dance of the vampires musical
+Rebecca|rebecca musical|rebecca das musical
+Starmania|starmania musical
+Mozart!|mozart das musical|mozart musical|mozart
+Mozart, l'opera rock|mozart l opera rock|mozart lopera rock|mozart opera rock
+Romeo et Juliette|romeo and juliet musical|romeo et juliette de la haine a l amour|romeo and juliet the musical
+Hercules|hercules the musical|hercules musical|disneys hercules
+Tarzan|tarzan the musical|tarzan musical
+The Hunchback of Notre Dame|hunchback of notre dame musical|hunchback musical|the hunchback
+The Little Mermaid|little mermaid musical|the little mermaid musical|little mermaid jr|the little mermaid 2023
+Bedknobs and Broomsticks|bedknobs and broomsticks musical|bed knobs and broomsticks
+Freaky Friday|freaky friday the musical|freaky friday musical
+# ---- off-Broadway, cult and school-hall shows
+Ride the Cyclone|ride the cyclone musical|ride the cyclone the musical
+Be More Chill|be more chill musical|bmc
+Hedwig and the Angry Inch|hedwig|hedwig & the angry inch|hedwig and the angry itch
+Bat Boy|bat boy the musical|batboy the musical|batboy
+Dogfight|dogfight musical|dog fight
+Ordinary Days|ordinary days musical
+Songs for a New World|songs for a new world musical
+Bare: A Pop Opera|bare a pop opera|bare the musical|bare
+Altar Boyz|altar boys musical|altar boys
+Forever Plaid|forever plaid musical
+Nunsense|nunsense musical|nun sense
+I Love You, You're Perfect, Now Change|i love you youre perfect now change|i love you you are perfect now change
+[title of show]|title of show
+Zanna, Don't!|zanna dont
+Bloody Bloody Andrew Jackson|bloody bloody andrew jackson musical
+Passing Strange|passing strange musical
+A New Brain|new brain musical
+Violet|violet musical
+The Wild Party|wild party musical
+Road Show|road show musical|bounce musical
+Saturday Night|saturday night musical
+The Frogs|the frogs musical|frogs musical
+A Very Potter Musical|very potter musical|avpm|a very potter sequel|a very potter senior year
+Twisted|twisted the untold story of a royal vizier|twisted musical
+The Guy Who Didn't Like Musicals|the guy who didnt like musicals|guy who didnt like musicals|tgwdlm
+Firebringer|firebringer musical|fire bringer
+Black Friday|black friday musical
+Nerdy Prudes Must Die|nerdy prudes must die musical|npmd
+Starship|starship musical
+Dr. Horrible's Sing-Along Blog|dr horribles sing along blog|dr horrible|doctor horribles sing along blog|doctor horrible
+Repo! The Genetic Opera|repo the genetic opera|repo
+Evil Dead: The Musical|evil dead the musical|evil dead musical
+The Toxic Avenger|toxic avenger musical|the toxic avenger musical
+Epic: The Musical|epic the musical|epic musical|epic|epic the troy saga
+Seussical|seussical the musical|suessical|seussical jr|seusical
+Honk!|honk|honk jr|honk the musical
+Schoolhouse Rock Live!|schoolhouse rock live|school house rock live|schoolhouse rock live jr
+James and the Giant Peach|james and the giant peach musical|james and the giant peach jr
+A Year with Frog and Toad|year with frog and toad|frog and toad musical
+Junie B. Jones The Musical|junie b jones the musical|junie b jones musical|junie b jones
+Diary of a Wimpy Kid: The Musical|diary of a wimpy kid the musical|diary of a wimpy kid musical|wimpy kid musical
+Madagascar: A Musical Adventure|madagascar a musical adventure|madagascar the musical|madagascar jr|madagascar musical
+Finding Nemo: The Musical|finding nemo the musical|finding nemo jr|finding nemo musical
+A Christmas Story: The Musical|a christmas story the musical|a christmas story musical|christmas story musical
+White Christmas|irving berlins white christmas|white christmas musical|white christmas the musical
+How the Grinch Stole Christmas! The Musical|how the grinch stole christmas the musical|grinch musical|the grinch musical|grinch the musical|dr seuss how the grinch stole christmas the musical
+A Christmas Carol|a christmas carol the musical|christmas carol musical|a christmas carol musical
+Emma: A Pop Musical|emma a pop musical|emma musical
+Big|big the musical|big musical
+Honeymoon in Vegas|honeymoon in vegas musical
+Dirty Rotten Scoundrels|dirty rotten scoundrels musical
+The Wedding Singer|wedding singer musical|the wedding singer musical
+Cry-Baby|cry baby|crybaby|cry baby the musical
+Sweet Smell of Success|sweet smell of success musical
+All Shook Up|all shook up musical|elvis musical
+Smokey Joe's Cafe|smokey joes cafe|smokey joes
+Ain't Misbehavin'|aint misbehavin|aint misbehaving
+Five Guys Named Moe|5 guys named moe
+Jelly's Last Jam|jellys last jam
+Sophisticated Ladies
+Dames at Sea
+Little Me|little me musical
+The Me Nobody Knows|me nobody knows
+Working|working musical|working a musical
+Baby|baby musical
+Closer Than Ever
+Starting Here, Starting Now|starting here starting now
+Children of Eden|children of eden musical
+The Baker's Wife|bakers wife musical|the bakers wife
+The Scarlet Pimpernel|scarlet pimpernel musical
+The Civil War|civil war musical
+Dracula, the Musical|dracula the musical|dracula musical
+Wonderland|wonderland musical|wonderland a new alice
+# ---- film musicals
+Singin' in the Rain|singin in the rain|singing in the rain|singin in the rain musical|singing in the rain musical
+Meet Me in St. Louis|meet me in st louis|meet me in saint louis
+Seven Brides for Seven Brothers|7 brides for 7 brothers|seven brides for 7 brothers|seven brides
+The Band Wagon|band wagon musical|the bandwagon
+Gigi|gigi musical
+Easter Parade|easter parade musical
+Swing Time|swingtime
+Holiday Inn|holiday inn musical
+Yankee Doodle Dandy
+Summer Stock
+The Harvey Girls|harvey girls
+Anchors Aweigh|anchors away
+A Star Is Born|a star is born 2018|star is born|a star is born 1954|a star is born 1976
+All That Jazz|all that jazz musical
+Victor/Victoria|victor victoria|victor victoria musical
+Yentl|yentl musical
+The Blues Brothers|blues brothers|blues brothers musical
+Labyrinth|labyrinth 1986|labyrinth musical
+Across the Universe|across the universe musical
+Dancer in the Dark
+Enchanted|enchanted 2007|disenchanted
+Rocketman|rocket man|rocketman musical
+Sing Street|sing street musical
+Pitch Perfect|pitch perfect 2|pitch perfect 3|pitchperfect
+The Muppet Movie|muppet movie
+The Muppet Christmas Carol|muppet christmas carol|muppets christmas carol|a muppet christmas carol
+The Muppets|the muppets 2011|muppets most wanted|muppets
+Phantom of the Paradise
+Shock Treatment
+Cyrano|cyrano musical|cyrano 2021
+Spirited|spirited 2022
+Emilia Perez|emilia pérez musical
+Joker: Folie a Deux|joker folie a deux|joker 2|joker folie à deux
+Camp Rock|camp rock 2|camp rock 2 the final jam|camprock
+Descendants|descendants 2|descendants 3|the descendants|descendants the rise of red|descendants the musical|disney descendants
+Zombies|z o m b i e s|zombies 2|zombies 3|zombies 4|disney zombies|zombies 4 dawn of the vampires
+Teen Beach Movie|teen beach movie 2|teen beach 2|teen beach
+Lemonade Mouth|lemonade mouth movie
+The Cheetah Girls|cheetah girls|cheetah girls 2|the cheetah girls 2
+Barbie as the Princess and the Pauper|barbie princess and the pauper|the princess and the pauper|barbie as the princess & the pauper|princess and the pauper
+KPop Demon Hunters|kpop demon hunters|k pop demon hunters|k-pop demon hunters|kpop demon hunter|kpdh
+Encanto|encanto musical|disneys encanto
+Tangled|tangled the musical|tangled musical
+The Princess and the Frog|princess and the frog musical|princess and the frog
+Mulan|mulan musical|mulan jr
+Pocahontas|pocahontas musical
+The Jungle Book|jungle book musical|the jungle book kids
+Snow White|snow white and the seven dwarfs|snow white 2025|snow white musical
+Sleeping Beauty|sleeping beauty musical
+Alice in Wonderland|alice in wonderland jr|alice in wonderland musical
+Pinocchio|pinocchio musical|my son pinocchio
+The Aristocats|aristocats|aristocats kids
+Oliver and Company|oliver & company
+Wish|wish 2023|disney wish
+The Nightmare Before Christmas|nightmare before christmas|tim burtons the nightmare before christmas
+The Prince of Egypt|prince of egypt|prince of egypt musical|the prince of egypt musical
+Joseph: King of Dreams|joseph king of dreams
+The Road to El Dorado|road to el dorado
+Cats Don't Dance|cats dont dance
+The Swan Princess|swan princess
+Thumbelina|thumbelina 1994
+An American Tail|american tail
+Quest for Camelot
+Sing|sing 2|sing movie|sing 2016
+Trolls|trolls world tour|trolls band together|trolls movie
+Vivo|vivo 2021
+Over the Moon|over the moon 2020
+Leo|leo 2023
+Spellbound|spellbound 2024
+Happy Feet|happy feet two|happy feet 2
+The Lorax|lorax|dr seuss the lorax
+Smallfoot|small foot
+Mufasa|mufasa the lion king
+Corpse Bride|the corpse bride|tim burtons corpse bride
+Steven Universe: The Movie|steven universe the movie|steven universe movie
+# ---- jukebox shows and Gilbert and Sullivan
+Good Vibrations|good vibrations musical
+Lennon|lennon musical
+Viva Forever|viva forever musical|spice girls musical
+Never Forget|never forget musical|take that musical
+Tonight's the Night|tonights the night|rod stewart musical
+Get Up, Stand Up!|get up stand up|get up stand up the bob marley musical|bob marley musical
+The Drifters Girl|drifters girl
+Desperately Seeking Susan|desperately seeking susan musical
+American Psycho|american psycho musical|american psycho the musical
+Iolanthe|iolanthe opera
+The Gondoliers|gondoliers
+Patience|patience opera
+Ruddigore|ruddygore
+The Yeomen of the Guard|yeomen of the guard
+Trial by Jury
+Princess Ida
+The Sorcerer|the sorcerer opera
+The Merry Widow|merry widow
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name
