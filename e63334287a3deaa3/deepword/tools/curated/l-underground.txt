@@ -171,6 +171,8 @@ mudskipper
 ant lion
 
 [add]
+# a real East African rodent (now allowed in check-safe.js)
+Naked mole rat|naked mole rats
 # ---- more spellings for answers the list already has
 mole|european mole|eastern mole|moles|garden mole
 mole rat|blind mole rat|damaraland mole rat|african mole rat|sand puppy

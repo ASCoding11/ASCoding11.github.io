@@ -107,6 +107,8 @@ the six swans
 [deep]
 
 [add]
+# English folk tale and pantomime (now allowed in check-safe.js)
+Dick Whittington
 # ---- the titles people really use for tales the list already has
 cinderella|cinder ella|cendrillon|aschenputtel|ashputtel|the little glass slipper|cinderela|cinderrella|cinderella and the glass slipper
 snow white|snow white and the seven dwarfs|snow white and the seven dwarves|snow white and the 7 dwarfs|little snow white|schneewittchen|snowwhite|snow white and seven dwarfs

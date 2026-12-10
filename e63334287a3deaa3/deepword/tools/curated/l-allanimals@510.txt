@@ -75,11 +75,11 @@ moorish idol
 chook
 
 [gem]
-# The night bird that freezes into a broken branch, the bushy-tailed rat-kangaroo, Africa's smallest wild cat
+# The first bird found to be poisonous to touch, the small eagle with feathered "boots", Africa's smallest wild cat
 # (the deadliest hunter of all cats), the little Australian owl named for its two-note call, the hairy
 # "moonrat" of Borneo that smells of onions, and the saw-billed duck the Americans call a merganser.
-potoo
-potoroo
+hooded pitohui
+booted eagle
 black footed cat
 boobook
 moonrat

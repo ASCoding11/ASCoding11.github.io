@@ -370,8 +370,10 @@ buckeye|pansies|commodores
 # Trout is its own fish, not every fish: it gets its own answer under [add].
 fish|trout
 
-# Plain words and nicknames the data took as animals (a moth group, a fish's market name, or nothing at all) that
-# a player could type as a joke and get 90 for: none of them names an animal anyone would recognise.
+# Plain words the data took as animals (a moth group's English name, a fish's local market name, or nothing at
+# all) that a player could type as a joke and get 90 for. Where the word was the answer's only real name the
+# whole answer goes (a few obscure fish lose their place on this list, not on the fish list); otherwise only the
+# stray spelling does.
 triangle
 tissue
 fern
@@ -494,7 +496,7 @@ Scottish fold
 Calico cat|calico
 Burmese cat
 Archaeopteryx
-# Everyday names the prompt files rank that the list did not take (allanimals prompt files 497 and others).
+# Breeds and everyday names the prompt files rank that the list did not take.
 bulldog|english bulldog|british bulldog
 Egyptian Mau|egyptian mau cat
 English setter
@@ -502,7 +504,9 @@ Italian greyhound
 Irish terrier
 Icelandic horse
 Japanese chin
+# Trout, taken off "fish" under [drop]: it is a fish of its own.
 Trout
+# Horse types people name as animals of their own.
 Palomino|palomino horse
 Pinto horse|pinto
 Bronco

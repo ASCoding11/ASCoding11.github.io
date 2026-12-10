@@ -52,7 +52,7 @@ jenny
 [gem]
 # The plain, otter-shaped wild cat of the Americas, the iridescent bird that hawks butterflies, the lily-trotter
 # with toes long enough to walk on leaves, the rarest rhino of all, the giant salamander as long as a person,
-# the beetle used as living jewellery, and the black-necked giant stork of the Pantanal.
+# the beetle whose shining wing cases are made into jewellery, and the black-necked giant stork of the Pantanal.
 jaguarundi
 jacamar
 jacana

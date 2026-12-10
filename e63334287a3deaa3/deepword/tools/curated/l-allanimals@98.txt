@@ -72,8 +72,8 @@ rhodesian ridgeback
 
 [gem]
 # The wild cat no bigger than a house cat, Australia's water rat, the South African spitting cobra, the fish that
-# rides on sharks, the big horse antelope, the tiniest antelope of all, the hornbill with a horn on its horn, and
-# the hard-shelled Galapagos-style lizard of the Caribbean.
+# rides on sharks, the big horse-like antelope, the tiniest antelope of all, the hornbill with a horn on its
+# bill, and the horned iguana of Hispaniola.
 rusty spotted cat
 rakali
 rinkhals

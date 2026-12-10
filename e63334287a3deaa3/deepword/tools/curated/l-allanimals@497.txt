@@ -68,7 +68,7 @@ elephant hawk moth
 english setter
 
 [gem]
-# Africa's rarest wild dog, the sparrow-sized owl that nests in a cactus, the African fish with a trunk-like chin,
+# Africa's rarest wild canid, the sparrow-sized owl that nests in a cactus, the African fish with a trunk-like chin,
 # the little reef shark that walks on its fins, the parrot whose males and females look like two species, the
 # monkey with a long white moustache, the snake that swallows eggs whole, and Madagascar's giant extinct bird.
 ethiopian wolf

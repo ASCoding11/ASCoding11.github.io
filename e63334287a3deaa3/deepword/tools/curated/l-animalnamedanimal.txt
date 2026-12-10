@@ -230,6 +230,8 @@ crab plover
 mouse lemur
 
 [add]
+# a real East African rodent (now allowed in check-safe.js)
+Naked mole rat|naked mole rats
 # ---- more spellings for answers the list already has (only names that still hold the other animal: a typed
 # "manatee" or "cougar" is not an animal named after another animal, so those are not spellings here)
 zebra fish|zebra danio

@@ -109,6 +109,8 @@ havana brown
 [deep]
 
 [add]
+# spellings the school-safe filter used to refuse (now allowed in check-safe.js)
+maine coon|maine coon cat|coon cat
 # ---- more spellings for answers the list already has
 siamese|seal point siamese|blue point siamese|flame point siamese|lynx point siamese|chocolate point siamese|modern siamese|siamese kitten|meezer
 persian|persian longhair|teacup persian|flat faced persian|peke faced persian

@@ -202,6 +202,8 @@ powell peralta
 [deep]
 
 [add]
+# US sports shop chain (now allowed in check-safe.js)
+Dick's Sporting Goods|dicks sporting goods
 # ---- more spellings for answers the list already has
 nike|nike air|nikes|swoosh|nike inc|nike sb|nike acg
 adidas|adidas originals|adiddas|adidas ag|three stripes|addias

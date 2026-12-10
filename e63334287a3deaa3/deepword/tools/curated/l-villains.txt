@@ -187,6 +187,8 @@ chernabog
 [deep]
 
 [add]
+# Wacky Races villain (now allowed in check-safe.js)
+Dick Dastardly
 # ---- more spellings for answers the list already has
 darth vader|lord vader|anakin skywalker|anakin|darth vadar|dark vader
 voldemort|he who must not be named|you know who|tom riddle|tom marvolo riddle|the dark lord|voldermort|voldemorte

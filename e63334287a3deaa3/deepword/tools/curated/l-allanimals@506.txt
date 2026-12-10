@@ -69,13 +69,15 @@ apollo
 turaco
 
 [gem]
-# The fat night parrot of New Zealand, the bird that perches as a dead stick, the rat-kangaroo the size of a
-# rabbit, the slow "softly-softly" primate of the African canopy, the olingo's newly found little cousin, the
-# gliding "flying lemur", and the little burrowing rodent of South America that says its own name.
-kakapo
-potoo
+# Two New Zealand birds (the purple swamphen with a red bill, and the blue-wattled crow with an organ-pipe song),
+# the bushy-tailed rat-kangaroo, the slow "softly-softly" primate of the African canopy, the olingo's little
+# cousin named in 2013, the gliding "flying lemur", the black-and-white tree kangaroo that lives on the ground,
+# and the little burrowing rodent of South America that says its own name.
+pukeko
+kokako
 potoroo
 potto
 olinguito
 colugo
+dingiso
 tuco tuco
