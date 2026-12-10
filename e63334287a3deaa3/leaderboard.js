@@ -114,7 +114,7 @@
       'Online match wins': 'Partidas en línea ganadas', 'Online wins': 'Victorias en línea', 'Round wins': 'Rondas ganadas', 'Rounds won': 'Rondas ganadas', 'Races won': 'Carreras ganadas',
       'Most kills in a match': 'Más bajas en una partida', 'Kills (all time)': 'Bajas (histórico)', 'Kills counted for K/D': 'Bajas para K/D', 'K/D (all time)': 'K/D (histórico)',
       'Most wrecks in a round': 'Más choques en una ronda', 'Wrecks (all time)': 'Choques (histórico)', 'Wrecks counted for K/D': 'Choques para K/D', 'Times wrecked': 'Veces chocado',
-      'Most knockouts in a match': 'Más derribos en una partida', 'Best placing': 'Mejor puesto', 'Matches played': 'Partidas jugadas', 'Touches (all time)': 'Toques (histórico)',
+      'Most knockouts in a match': 'Más derribos en una partida', 'Knockouts (all time)': 'Derribos (histórico)', 'Knockouts': 'Derribos', 'Best match': 'Mejor partida', 'Best placing': 'Mejor puesto', 'Matches played': 'Partidas jugadas', 'Touches (all time)': 'Toques (histórico)',
       'Longest touch streak': 'Racha de toques más larga', 'Most goals in a match': 'Más goles en una partida', 'Goals (all time)': 'Goles (histórico)', 'Longest snake': 'Serpiente más larga',
       'Cut-offs (all time)': 'Cortes (histórico)', 'Best Daily score': 'Mejor puntaje diario', 'Best Daily streak': 'Mejor racha diaria', 'Biggest pot (practice)': 'Bote más grande (práctica)',
       'Hands played (practice)': 'Manos jugadas (práctica)', 'Most hiders found in a round': 'Más escondidos encontrados en una ronda', 'Hiders found (all time)': 'Escondidos encontrados (histórico)',
@@ -201,6 +201,9 @@
       { k: 'deaths', l: 'Deaths', f: 'n', u: 'death', rate: 0.5, hide: true },
       { k: 'kd', l: 'K/D (all time)', chip: 'K/D', f: 'kd', kd: ['kdkills', 'deaths'], min: 20, hi: 100 },
       { k: 'wins', l: 'Online match wins', f: 'n', u: 'win', rate: 1 / 60 }] },
+    { d: 'kerfuffle', n: 'Kerfuffle', st: [{ k: 'wins', l: 'Online match wins', f: 'n', u: 'win', rate: 1 / 60 },
+      { k: 'mkos', l: 'Most knockouts in a match', chip: 'Best match', f: 'n', u: 'knockout', hi: 15, le: 'kos' },
+      { k: 'kos', l: 'Knockouts (all time)', chip: 'Knockouts', f: 'n', u: 'knockout', rate: 0.5 }] },
     { d: 'putterby', n: 'Putterby', st: [
       { k: 'card9', l: 'Best 9-hole card (fewest strokes)', chip: 'Best card', f: 'n', u: 'stroke', low: 1, lo: 9, hi: 72 },
       { k: 'aces', l: 'Holes in one', f: 'n', u: 'ace', rate: 0.25 },
