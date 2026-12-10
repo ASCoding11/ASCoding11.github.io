@@ -98,7 +98,6 @@ gravity
 space capsule
 moon rock
 flag
-space debris cloud
 solar wind
 ceres
 io
@@ -281,8 +280,7 @@ Bacteria|microbes|germs|microbe|microorganisms|space germs
 Spaceship|space ship|spaceships|space ships|spacecraft|space craft|space vehicle|spacecrafts|star ship|ship|ships|space vessel|crewed spacecraft
 Space probe|probe|probes|space probes|unmanned probe|robotic probe|deep space probe|unmanned spacecraft|robot probe
 Telescope|telescopes|space telescope|space telescopes|orbiting telescope|space observatory
-Space junk|space debris|space trash|space garbage|orbital debris|junk|debris|trash|garbage|space rubbish|rubbish|space litter|litter|space waste|dead satellite|dead satellites|broken satellite|old satellites|defunct satellite|scrap metal|satellite debris|spacejunk
-Space debris cloud|debris field|debris cloud|kessler cloud
+Space junk|space debris|space trash|space garbage|orbital debris|junk|debris|trash|garbage|space rubbish|rubbish|space litter|litter|space waste|dead satellite|dead satellites|broken satellite|old satellites|defunct satellite|scrap metal|satellite debris|spacejunk|debris field|debris cloud
 Space capsule|capsule|crew capsule|space pod|pod|escape pod|capsules|command module|crew module
 Lander|landers|moon landers|mars lander|landing craft|robot lander
 Orbiter spacecraft|mars orbiter|lunar orbiter
@@ -306,10 +304,7 @@ Sleeping bag|sleeping bags|sleep station|astronaut sleeping bag
 Treadmill|exercise bike|space treadmill|exercise machine
 Laptop|laptops|computer|computers|flight computer
 Skylab|sky lab|skylab station|skylab space station
-Greenhouse|space garden|space plants|plants|lettuce|space lettuce
-Space hotel|orbital hotel
-Space elevator
-Space gun|laser|lasers|space laser
+Plants|plant|space plants|space garden|lettuce|space lettuce|greenhouse|flowers|zinnias|seeds
 Spy satellite|spy satellites|reconnaissance satellite|military satellite
 Weather satellite|weather satellites|goes|goes satellite|meteosat
 GPS satellite|gps|gps satellites|navigation satellite|navstar|galileo satellite|glonass
@@ -322,14 +317,13 @@ Nuclear reactor|rtg|plutonium|nuclear battery|radioisotope generator
 Heat shield|heat shields|heat tiles|thermal tiles
 Parachute|parachutes
 Moon buggy|lunar rover|lunar roving vehicle|moon car|lunar buggy|moon rover buggy|lrv
-Space plane|spaceplane|x 37b|x37b|x 37|dream chaser|spaceshiptwo|spaceshipone|buran
-Space tug|cargo ship|cargo spacecraft|supply ship|resupply ship|progress|cygnus cargo ship|htv|atv
+Space plane|spaceplane|x 37b|x37b|x 37|spaceshiptwo|spaceshipone|buran
+Cargo spacecraft|cargo ship|cargo spacecraft|supply ship|resupply ship|progress|cygnus cargo ship|htv|atv
 # ---- crewed spacecraft and stations by name
 International Space Station|zarya|unity module|destiny module|cupola|kibo|columbus module|zvezda
 Mir|mir space station|mir station
 Tiangong|tiangong space station|chinese space station|tiangong 1|tiangong 2|tianhe|china space station
 Salyut|salyut 1|salyut 7|salyut station
-Lunar Gateway|gateway|gateway station
 Soyuz|soyuz capsule|soyuz spacecraft|soyuz rocket
 Vostok|vostok 1|vostok capsule
 Voskhod
@@ -359,7 +353,8 @@ Euclid|euclid telescope|euclid space telescope
 Planck|planck satellite|planck telescope
 Herschel telescope|herschel space observatory|herschel
 Fermi telescope|fermi|fermi gamma ray telescope
-WMAP|cobe|wilkinson microwave anisotropy probe
+WMAP|wilkinson microwave anisotropy probe
+COBE|cosmic background explorer
 SOHO|solar and heliospheric observatory|soho spacecraft
 Solar Dynamics Observatory|sdo
 Explorer 1|explorer one|explorer satellite
@@ -371,7 +366,8 @@ SPHEREx|spherex telescope
 # ---- robot explorers by name
 Pioneer|pioneer 10|pioneer 11|pioneer probe|pioneer spacecraft
 New Horizons|new horizons probe|new horizon
-Cassini|cassini huygens|cassini probe|cassini spacecraft|huygens|huygens probe
+Cassini|cassini huygens|cassini probe|cassini spacecraft
+Huygens|huygens probe|huygens lander
 Juno|juno probe|juno spacecraft|juno orbiter
 Galileo probe|galileo|galileo spacecraft|galileo orbiter
 Parker Solar Probe|parker probe|parker|solar probe
@@ -379,20 +375,25 @@ Curiosity|curiosity rover|mars curiosity|msl
 Perseverance|perseverance rover|percy|percy rover
 Opportunity|opportunity rover|oppy
 Spirit|spirit rover
-Sojourner|sojourner rover|pathfinder|mars pathfinder
+Sojourner|sojourner rover
+Mars Pathfinder|pathfinder
 Ingenuity|ingenuity helicopter|mars helicopter|ginny
-Zhurong|zhurong rover|tianwen 1|tianwen
+Zhurong|zhurong rover
+Tianwen-1|tianwen 1|tianwen|tianwen 2
 Viking|viking 1|viking 2|viking lander|viking landers
 Mariner|mariner 4|mariner 9|mariner 10|mariner 2|mariner probe
 Venera|venera 7|venera 13|venera probe|venera lander
 Magellan|magellan probe|magellan spacecraft
-MESSENGER|messenger probe|bepicolombo|bepi colombo
+MESSENGER|messenger probe
+BepiColombo|bepi colombo
 Luna probe|luna 2|luna 9|luna 3|luna 16|luna 25|lunik
 Lunokhod|lunokhod 1|lunokhod 2
 Surveyor|surveyor 3|surveyor lander|surveyor 1
 Ranger|ranger 7|ranger probe
-Chang'e|change|chang e|change 4|change 5|change 6|yutu|yutu rover|jade rabbit|jade rabbit rover
-Chandrayaan|chandrayaan 3|chandrayaan 1|chandrayaan 2|vikram|vikram lander|pragyan|pragyan rover
+Chang'e|change|chang e|change 4|change 5|change 6|change 3
+Yutu|yutu rover|jade rabbit|jade rabbit rover|yutu 2
+Chandrayaan|chandrayaan 3|chandrayaan 1|chandrayaan 2|vikram|vikram lander
+Pragyan|pragyan rover
 Mangalyaan|mars orbiter mission
 Lunar Reconnaissance Orbiter|lro
 Odysseus lander|odysseus|odie|im 1|nova c
@@ -402,9 +403,13 @@ Beresheet|beresheet lander
 Phoenix lander|phoenix|phoenix mars lander
 InSight|insight lander|mars insight
 Mars Reconnaissance Orbiter|mro
-MAVEN|maven orbiter|mars odyssey|mars express|mars global surveyor
+MAVEN|maven orbiter
+Mars Odyssey|2001 mars odyssey
+Mars Express
+Mars Global Surveyor|mgs
 Hope probe|emirates mars mission|al amal
-Rosetta|rosetta probe|philae|philae lander|rosetta spacecraft
+Rosetta|rosetta probe|rosetta spacecraft
+Philae|philae lander
 Giotto|giotto probe
 Deep Impact|deep impact probe
 Stardust probe|stardust spacecraft
@@ -421,7 +426,9 @@ Ulysses|ulysses probe
 Solar Orbiter|solo
 Akatsuki
 Hera|hera spacecraft
-Dragonfly|dragonfly drone|dragonfly rotorcraft
+MMX|martian moons exploration|idefix rover
+SMILE|smile satellite
+Pandora telescope|pandora smallsat
 # ---- what people have left up there
 Tesla Roadster|tesla|starman|elon musks car|tesla car|car|a car|sports car|roadster|elons tesla|elon musks tesla|red tesla|spacex tesla|cars
 Golden Record|voyager golden record|golden records|voyager record|gold record|golden disc|pioneer plaque|plaque|plaques
@@ -440,14 +447,13 @@ Wreckage|crash site|crashed probe|crashed spacecraft|crashed lander|wreck
 Lego figures|lego|lego minifigures|lego astronauts
 Bible|lunar bible
 Statue|fallen astronaut|fallen astronaut statue|sculpture
-Frozen pee|urine|frozen urine|astronaut pee|pee
 # ---- what space is made of
 Nothing|nothingness|not much|nothing at all|empty|blank|none
 Vacuum|vaccum|vacum|vacuum of space|the vacuum|a vacuum|vaccuum
 Darkness|dark|the dark|blackness|black|pitch black|pitch dark
 Silence|quiet|no sound
 Cold|coldness|freezing cold|the cold|extreme cold|absolute zero|freezing temperatures
-Heat|extreme heat|hot|extreme temperatures|high temperatures
+Heat|extreme heat|extreme temperatures|high temperatures
 Light|starlight|sunlight|star light|light rays|sun light|photons|photon|moonlight|sunshine|sun rays|sunbeams|rays|sun ray
 Radiation|solar radiation|space radiation|cosmic radiation|uv rays|ultraviolet|uv light|ultraviolet light|radioactivity|uv radiation|ultraviolet radiation
 Gravity|gravitational pull|gravitational force|gravitation|gravitational field|gravity wells|gravity well
@@ -476,17 +482,15 @@ X-rays|x rays|xrays|x ray
 Gamma rays|gamma radiation|gamma ray
 Infrared|infrared light|microwaves|microwave radiation
 Cosmic microwave background|cmb|cosmic background radiation|background radiation|afterglow of the big bang|cmbr
-Spacetime|space time|space-time|time|fabric of space|space itself|space
+Spacetime|space time|fabric of space|fabric of spacetime
 Van Allen belts|van allen belt|radiation belt|radiation belts|van allen radiation belt
 Heliosphere|heliopause|termination shock
 Lagrange point|lagrange points|l2|l1|lagrangian point
-Orbit|orbits|low earth orbit|geostationary orbit
 Zodiacal light|false dawn|gegenschein
 Comet tail|tail of a comet|comets tail|coma|comet dust|ion tail
 Micrometeoroid|micrometeorite|micrometeoroids|micrometeorites|space pebbles
 Solar corona|corona|suns corona|solar prominence|prominence
-Light year|light years|distance|vast distances|infinity
-Atmosphere|atmospheres|air|thin air|exosphere
+Atmosphere|atmospheres|exosphere|thin atmosphere
 Clouds|cloud|storm clouds|cloud bands
 Storm|storms|dust storm|dust storms|hurricane|lightning|cyclone|space storm
 Solar system|our solar system|the solar system|solar systems|other solar systems
@@ -513,7 +517,6 @@ Jezero crater|jezero|gale crater|gale
 Caloris Basin|caloris
 Maxwell Montes|ishtar terra
 # ---- more worlds of the solar system
-Moons of Mars|martian moons|mars moons
 Quaoar
 Orcus
 Gonggong
@@ -552,9 +555,7 @@ Comet Lovejoy|lovejoy
 Trojan asteroids|trojans|trojan asteroid|jupiter trojans|trojan
 Near-Earth asteroid|near earth asteroid|near earth object|neo|near earth objects|killer asteroid|potentially hazardous asteroid
 Planet Nine|planet x|planet 9|ninth planet
-Vulcanoid|vulcanoids
 Scattered disc|scattered disk|scattered disc object
-Europa ocean|europas ocean
 Mimas|death star moon
 Rhea
 Iapetus
@@ -629,7 +630,7 @@ Kepler-16|kepler 16
 51 Pegasi|51 peg
 Crab Pulsar
 Vela Pulsar
-Summer Triangle|winter triangle|winter hexagon
+Summer Triangle
 Pleiades|seven sisters|m45|pleides|pliades|subaru|the pleiades|pleiades cluster
 Hyades|hyades cluster
 Omega Centauri|omega cen
@@ -746,8 +747,9 @@ Hoags Object|hoag object
 Stephans Quintet|stephan quintet
 IC 1101
 GN-z11|gn z11
-JADES-GS-z14-0|jades gs z14 0|most distant galaxy|farthest galaxy
-Sagittarius Dwarf|sagittarius dwarf galaxy|canis major dwarf
+JADES-GS-z14-0|jades gs z14 0
+MoM-z14|mom z14
+Sagittarius Dwarf|sagittarius dwarf galaxy
 Elliptical galaxy|elliptical galaxies|elliptical
 Irregular galaxy|irregular galaxies
 Lenticular galaxy|lenticular
@@ -758,7 +760,7 @@ Coma Cluster|coma galaxy cluster
 Bullet Cluster
 Laniakea|laniakea supercluster
 Great Attractor|the great attractor
-Sloan Great Wall|hercules corona borealis great wall|cfa2 great wall
+Sloan Great Wall|sloan wall
 Cosmic web|the cosmic web
 Sagittarius A*|sagittarius a|sgr a|sagittarius a star|sgr a star|milky ways black hole|galactic center|galactic centre|centre of the galaxy|center of the galaxy
 Cygnus X-1|cygnus x 1|cyg x 1
@@ -774,7 +776,7 @@ Crab Nebula|m1|crab
 Eagle Nebula|m16
 Pillars of Creation|pillars of creation nebula|the pillars of creation|pillars
 Horsehead Nebula|horsehead|horse head nebula|barnard 33
-Helix Nebula|eye of god|helix|eye of sauron nebula
+Helix Nebula|eye of god|helix
 Ring Nebula|m57
 Carina Nebula|cosmic cliffs|eta carinae nebula
 Cats Eye Nebula|cat eye nebula|cats eye
@@ -794,7 +796,7 @@ Cone Nebula|christmas tree cluster
 Bubble Nebula|ngc 7635
 Coalsack|coalsack nebula|coal sack
 Southern Ring Nebula|ngc 3132
-Heart Nebula|soul nebula|heart and soul nebulae
+Heart Nebula|heart and soul nebulae
 California Nebula
 Pelican Nebula
 Witch Head Nebula|witchhead nebula
@@ -827,15 +829,13 @@ WASP-39b|wasp 39b|bocaprins
 WASP-76b|wasp 76b|iron rain planet
 WASP-96b|wasp 96b
 TrES-2b|tres 2b|darkest planet
-Gliese 581c|gliese 581 c|gliese 581g|gliese 581d|gliese 581 g
+Gliese 581c|gliese 581 c
 Gliese 667 Cc|gliese 667cc
 LHS 1140 b|lhs 1140b
 TOI-700 d|toi 700 d|toi 700d
 GJ 1214 b|gj 1214b|enaiposha
-Fomalhaut b|dagon
 Beta Pictoris b|beta pic b
 Ross 128 b|ross 128b
-Tau Ceti e|tau ceti f
 Teegardens star b|teegarden b
 Barnards star b|barnard b
 Epsilon Eridani b|aegir planet

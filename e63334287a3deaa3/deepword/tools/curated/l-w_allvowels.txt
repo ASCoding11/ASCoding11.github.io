@@ -146,11 +146,7 @@ Mozambique|mozambique
 Ecuadorian|ecuadorian
 Australopithecus|australopithecus
 Eudaimonia|eudaimonia
-Educationalist|educationalist
-Quatrefoil|quatrefoil
 Customizable|customizable|customisable
-Regularisation|regularisation
-Conceptualisation|conceptualisation
 # ---- the singular of words the list has only as plurals
 bougainvilleas|bougainvillea
 telecommunications|telecommunication
@@ -158,6 +154,11 @@ neurotransmitters|neurotransmitter
 audiocassettes|audiocassette
 gesticulations|gesticulation
 autosuggestions|autosuggestion
+educationalists|educationalist
+quatrefoils|quatrefoil
+# ---- the other spelling of words the list has one way only
+regularization|regularisation
+conceptualization|conceptualisation
 
 [drop]
 

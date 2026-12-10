@@ -140,7 +140,7 @@ bed|beds|a bed|single bed|double bed|twin bed|queen bed|king bed|king size bed|q
 couch|couches|coach|sofas|sofa couch|chesterfield|chesterfield sofa|three seater|lounge suite|davenport sofa
 desk|desks|study desk|school desk|study table|work desk
 dresser|dressers|dreser|dressing chest
-bookshelf|bookshelves|book shelf|book case|book shelves|bookcases|bookshelve
+bookshelf|bookshelves|book shelf|book case|book shelves|bookcases|bookshelve|billy bookcase
 lamp|lamps|table lamp|desk lamp|bedside lamp|reading lamp
 stool|stools|wooden stool
 nightstand|night stand|night table|bedside cabinet|bedside stand|bedside locker|nightstands
@@ -153,7 +153,7 @@ bunk bed|bunkbed|bunk beds|bunks|bunk|bunkbeds
 ottoman|foot stool|foot rest|footrest|ottomans|hassock
 futon|futon couch|futon bed
 crib|cot|baby crib|baby bed|baby cot|cot bed
-rocking chair|rocker|rocking chairs|glider|glider chair|nursery glider
+rocking chair|rocker|rocking chairs|glider|glider chair|nursery glider|boston rocker|porch rocker
 loveseat|love seat|two seater|two seat sofa|loveseats
 chest|storage chest|wooden chest|treasure chest
 chest of drawers|drawers|drawer|chest of draws|set of drawers|drawer chest|drawer unit|draws
@@ -238,7 +238,7 @@ bathroom cabinet|bathroom vanity|vanity unit|sink cabinet
 umbrella stand|brolly stand
 music stand|sheet music stand
 magazine rack|magazine holder|newspaper rack
-plant stand|plant shelf|flower stand|plant table
+plant stand|plant shelf|flower stand|plant table|jardiniere|planter stand
 tea cart|tea trolley|serving cart|bar cart|drinks trolley|serving trolley|drinks cart
 washstand|wash table
 dining chair|dining chairs|dining room chair|dinner chair
@@ -466,6 +466,75 @@ Reading nook|book nook|reading corner|book sling|kids bookshelf
 Bathroom shelf|over toilet shelf|bathroom rack|bathroom etagere
 Shower bench|shower seat|bath stool|shower stool|shower chair
 Laundry sorter|laundry cart|laundry station
+# ---- designer and period chairs
+Barcelona chair
+Wassily chair
+Tulip chair|pedestal chair
+Womb chair
+Ball chair|globe chair
+Panton chair|s chair
+Wishbone chair|y chair
+Tolix chair|metal cafe chair
+Ghost chair|louis ghost chair|acrylic chair
+Chiavari chair|wedding chair|banquet chair
+Parsons chair
+Parsons table
+Hitchcock chair
+Queen anne chair
+Chippendale chair
+Captain's chair|captains chair
+Banker's chair|bankers chair
+Glastonbury chair
+Wainscot chair
+Fauteuil
+Tabouret
+Faldstool|folding stool of state
+Mission chair|stickley chair|craftsman chair
+Poang chair|cantilever chair
+Library steps|library ladder|rolling ladder
+Deacon's bench|deacons bench
+Tree bench|tree seat
+Arbor bench|arbour seat
+Guest chair|visitor chair|reception chair
+Lab stool|shop stool|work stool
+# ---- more tables and stands
+Gueridon
+Candle stand|candlestand|tripod table
+Teapoy
+Tavern table|sawbuck table
+Hunt table|hunt board
+Live edge table|slab table
+Shuffleboard table
+Mahjong table
+Credence table|credence
+Dumbwaiter|dumb waiter|tiered stand
+Canterbury
+Printer stand|printer table|printer cart
+Monitor stand|monitor riser
+Desk pedestal|mobile pedestal|pedestal drawers|under desk drawers
+Lateral file|lateral filing cabinet
+# ---- more beds and old house pieces
+Jenny lind bed|spindle bed|spool bed
+Brass bed|iron bed|metal bed
+Tester bed|half tester bed
+Floor bed|montessori bed|house bed
+Triple bunk|triple bunk bed
+Dry sink
+Dough box|dough trough|dough bin
+Breakfront|breakfront cabinet|breakfront bookcase
+Revolving bookcase|rotating bookcase
+Bachelor's chest|bachelors chest
+Court cupboard
+Aumbry|ambry
+Kas|kast|schrank|dutch cupboard
+Vargueno|bargueno
+Bonheur du jour
+Meridienne
+Duchesse|duchesse brisee
+Triclinium
+Kline|greek couch|lectus
+Mudroom locker|mudroom cubby|entryway locker
+Toy shelf|toy shelves|montessori shelf
 # ---- furniture from around the world
 Byobu|japanese folding screen
 Moroccan pouf|leather pouf|moroccan pouffe
