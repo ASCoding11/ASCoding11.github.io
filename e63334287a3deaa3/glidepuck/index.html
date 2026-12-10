@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/glidepuck/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -63,6 +64,11 @@ body.inmenu #hud,body.inmenu #pauseBtn,body.flat #hud{visibility:hidden}
 .tm .sc{font:400 30px/1 var(--f-d);min-width:1.1em;text-align:center;color:var(--ink)}
 .tm.flash .sc{animation:scflash .7s ease-out}
 @keyframes scflash{0%{transform:scale(1.6);color:var(--acc)}100%{transform:scale(1)}}
+/* online, the guest's own score sits on the left, like their end of the table */
+#hud.swap{flex-direction:row-reverse}
+#hud.swap .tm{flex-direction:row-reverse}
+#hud.swap .tm.a{border-left:0;border-right:5px solid var(--p1)}
+#hud.swap .tm.b{border-right:0;border-left:5px solid var(--p2)}
 .md{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 10px;min-width:70px;background:rgba(255,255,255,.05)}
 #to{font:900 10.5px/1.2 var(--f-u);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
 
@@ -115,6 +121,24 @@ body.touch .touchonly{display:revert!important}
 .opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:12px 0 0}
 .opt{display:inline-flex;align-items:center;gap:7px;font:800 13.5px var(--f-u);color:var(--ink-2)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:12px}
+
+/* Online: the third card on the menu, and the room's lobby */
+.mode.net{grid-column:1/-1}
+.mode.net .t{color:var(--good)}
+.netrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.txt{font:700 16px var(--f-u);color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:8px 11px;min-width:0;user-select:text;-webkit-user-select:text}
+.txt:focus{outline:2px solid var(--acc);outline-offset:1px}
+#name{flex:1 1 120px;max-width:170px}
+.pre{display:inline-flex;align-items:center;flex:1 1 150px;max-width:220px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);padding-left:10px;font:800 15px var(--f-u);color:var(--ink-3)}
+.pre .txt{border:0;background:none;flex:1;padding-left:2px;width:100%}
+.mode.net .play{width:auto;flex:none;padding:9px 18px;margin:0}
+.netmsg{margin:0;font-size:13px;font-weight:700;color:var(--ink-2);min-height:1.2em}
+.netmsg.err{color:#ff8f7a}
+#lobList{list-style:none;padding:0;margin:4px 0 10px;text-align:left}
+#lobList li{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;margin:0 0 6px;font-weight:800}
+#lobList i{width:14px;height:14px;border-radius:50%;flex:none}
+#lobList span{margin-left:auto;color:var(--ink-3);font-size:13px}
+#lobRoom{color:var(--ink);font-weight:900}
 
 /* Results */
 .win{font:400 40px/1.05 var(--f-d);letter-spacing:.02em;margin:0 0 4px}
@@ -177,6 +201,11 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   .foot{margin-top:6px}
   .ghost.small{padding:5px 12px;font-size:14px}
 }
+@media (max-height:560px){
+  .mode.net{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .mode.net .go{flex:1 1 200px}
+  .txt{padding:6px 9px;font-size:15px}
+}
 @media (max-height:380px){
   .ov{padding:4px}
   #menu .rec{display:none}
@@ -191,6 +220,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   --kb-backdrop:rgba(10,8,18,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="glidepuck" defer></script>
+<script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
 <div id="app">
@@ -226,6 +256,15 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
           <button class="go" id="twoGo" type="button"><span class="t">2 Players</span><span class="s kbonly">Same keyboard (WASD vs arrows) or two controllers.</span><span class="s touchonly">Lay the phone or tablet flat between you. Each of you drags in your own half.</span></button>
           <button class="cta play" id="twoPlay" type="button">Play</button>
         </div>
+        <div class="mode net">
+          <div class="go"><span class="t">Online 1v1</span><span class="s">Play a friend on another device: pick a room code, then send them the invite link.</span></div>
+          <div class="netrow">
+            <input class="txt" id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Your name" aria-label="Your name" data-noi18n>
+            <span class="pre">gk-<input class="txt" id="room" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Room code" data-noi18n></span>
+            <button class="cta play" id="joinRoom" type="button">Play in room</button>
+          </div>
+          <p class="netmsg" id="netMsg" data-noi18n></p>
+        </div>
       </div>
       <div class="opts">
         <span class="opt"><span>Match</span><span class="seg" id="toSeg" role="group" aria-label="Match"><button type="button" data-v="7">First to 7</button><button type="button" data-v="5">Quick: to 5</button></span></span>
@@ -239,6 +278,19 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     </div>
   </div>
 
+  <div class="ov" id="lobby" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="lobT">
+      <h2 id="lobT">Online 1v1</h2>
+      <p><span>Room</span> <span id="lobRoom" data-noi18n></span></p>
+      <ul id="lobList" data-noi18n></ul>
+      <p id="lobMsg" data-noi18n></p>
+      <div class="btns">
+        <button class="cta" id="lobCopy" type="button">Copy invite link</button>
+        <button class="ghost" id="lobLeave" type="button">Leave room</button>
+      </div>
+    </div>
+  </div>
+
   <div class="ov" id="helpOv" hidden>
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="helpT">
       <h2 id="helpT">How to play</h2>
@@ -248,6 +300,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
         <li>Bounce it off the side rails for <b>bank shots</b> around the other mallet.</li>
         <li>Your mallet stays in <b>your own half</b>. Whoever lets in a goal gets the puck next.</li>
         <li>Don't sit on it: a puck left on one side for <b>8 seconds</b> goes to the other player, after a warning.</li>
+        <li>Online, you always defend the bottom of your own screen (the left when it's sideways).</li>
       </ul>
       <dl class="keys kbonly">
         <dt class="hd c1">Player 1 (left)</dt>
@@ -292,6 +345,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   </div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../netsmooth.js"></script>
 <script id="core">
 /* Glidepuck core: the whole match (table, puck physics, rules and the bots) as plain functions on plain objects, with no
    DOM, no clocks and no Math.random, so the page draws it and node can run it headless for bot-vs-bot balance runs.
@@ -310,21 +364,27 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     home: 0.8,              // where a mallet starts (distance from the centre line)
     serve: 0.42             // where the puck is put down for the player who conceded
   };
-  var PUCK_MAX = 7.0;       // top speed of the puck, m/s
-  var FRIC = 0.2;           // the air cushion's drag: speed lost per second, as a fraction
-  var E_RAIL = 0.88;        // how much speed a rail gives back
-  var E_MAL = 0.72;         // how much a mallet hit gives back (moving mallets add their own speed on top)
+  // Slowed down in December 2026 ("way too fast"): top speed 7 -> 4.5 m/s, a mallet passes on 70% of its speed
+  // (was all of it), rails give back 0.8 (was 0.88), mallets 0.6 (was 0.72), and the air cushion drags a little more.
+  var PUCK_MAX = 4.5;       // top speed of the puck, m/s
+  var FRIC = 0.3;           // the air cushion's drag: speed lost per second, as a fraction
+  var E_RAIL = 0.8;         // how much speed a rail gives back
+  var E_MAL = 0.6;          // how much a mallet hit gives back (moving mallets add their own speed on top)
+  var HIT_K = 0.7;          // how much of a moving mallet's speed counts in a hit ((1 + E_MAL) * HIT_K > 1, so the puck still leaves it)
   var GOAL_T = 1.25;        // pause after a goal before the puck is put down
   var STALL_WARN = 5, STALL_T = 8;
   var HUMAN = { vmax: 4.2, acc: 55, dec: 120, pacc: 150 };
 
   // Bot levels differ only in these numbers: top mallet speed (m/s), how late they see the puck (s), how far off their
   // read of its speed and angle is, how wide their aim strays, how often they rethink, and how often they bank a shot.
+  // Re-tuned with the slower puck (December 2026): a bot's shots come from its mallet speed, so every level moves faster
+  // to keep its shots dangerous, and Easy reacts a little sooner, so each level does about as well as before against a
+  // stand-in player with your mallet speed.
   var BOTS = {
-    easy:   { vmax: 1.7, react: 0.3,  err: 0.38, aim: 0.12, think: 0.3,  bank: 0,    smart: 0,    strike: 0.55 },
-    normal: { vmax: 2.4, react: 0.19, err: 0.2,  aim: 0.08, think: 0.18, bank: 0,    smart: 0.3,  strike: 0.8 },
-    hard:   { vmax: 3.1, react: 0.12, err: 0.1,  aim: 0.05, think: 0.11, bank: 0.25, smart: 0.65, strike: 0.95 },
-    expert: { vmax: 3.8, react: 0.07, err: 0.04, aim: 0.03, think: 0.07, bank: 0.6,  smart: 1,    strike: 1 }
+    easy:   { vmax: 3.0, react: 0.24, err: 0.3,  aim: 0.12, think: 0.3,  bank: 0,    smart: 0,    strike: 0.65 },
+    normal: { vmax: 3.2, react: 0.17, err: 0.18, aim: 0.08, think: 0.18, bank: 0,    smart: 0.3,  strike: 0.8 },
+    hard:   { vmax: 4.0, react: 0.1,  err: 0.1,  aim: 0.05, think: 0.11, bank: 0.25, smart: 0.65, strike: 0.95 },
+    expert: { vmax: 4.3, react: 0.07, err: 0.04, aim: 0.03, think: 0.07, bank: 0.6,  smart: 1,    strike: 1 }
   };
 
   // ---------- small helpers ----------
@@ -386,6 +446,12 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
       else { moveMallet(A, null, DT); moveMallet(B, null, DT); }
       return;
     }
+    if (S.pend) {
+      // online: a goal on the guest's side waits a moment, in case the guest's browser saw their mallet save it
+      moveMallet(A, inA, DT);
+      if (S.t - S.pend.t >= S.holdT) { var pg = S.pend; S.pend = null; goal(S, pg.sc); }
+      return;
+    }
     S.live += DT;
     // both bots read the table before anyone moves, taking turns to go first so neither seat always reads first
     S.flip = !S.flip;
@@ -395,7 +461,11 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     for (var k = 0; k < SUB; k++) {
       moveMallet(A, in0, H); moveMallet(B, in1, H);
       var g = movePuck(S, b, H);
-      if (g) { goal(S, g === 1 ? 1 : 0); return; }
+      if (g) {
+        var def = g === 1 ? 0 : 1;
+        if (S.P[def].ghost && S.holdT) { S.pend = { sc: 1 - def, t: S.t }; b.vx = b.vy = 0; return; }
+        goal(S, 1 - def); return;
+      }
       // contact after both mallets have moved, the order alternating
       if ((S.flip ? 1 : 0) ^ k) { hitMallet(S, B, b); hitMallet(S, A, b); } else { hitMallet(S, A, b); hitMallet(S, B, b); }
     }
@@ -502,14 +572,18 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
 
   // A mallet is far heavier than the puck, so a hit is a bounce off a moving wall: the puck leaves with its own speed
   // reflected and the mallet's speed added along the line between their centres.
+  // Returns true when the puck bounced off it. A ghost mallet (the other player's, online) is drawn but never touched:
+  // that player's own browser works out their hits and sends them.
   function hitMallet(S, m, b) {
-    var R = C.pr + C.mr, dx = b.x - m.x, dy = b.y - m.y, d2 = dx * dx + dy * dy;
-    if (d2 >= R * R) return;
+    if (m.ghost) return false;
+    var R = C.pr + C.mr, dx = b.x - m.x, dy = b.y - m.y, d2 = dx * dx + dy * dy, hit = false;
+    if (d2 >= R * R) return false;
     var d = Math.sqrt(d2), nx, ny;
     if (d < 1e-6) { nx = 0; ny = -sideOf(m.i); } else { nx = dx / d; ny = dy / d; }
     b.x = m.x + nx * R; b.y = m.y + ny * R;
-    var rvx = b.vx - m.ex, rvy = b.vy - m.ey, vn = rvx * nx + rvy * ny;
+    var mex = m.ex * HIT_K, mey = m.ey * HIT_K, rvx = b.vx - mex, rvy = b.vy - mey, vn = rvx * nx + rvy * ny;
     if (vn < 0) {
+      hit = true;
       b.vx -= (1 + E_MAL) * vn * nx; b.vy -= (1 + E_MAL) * vn * ny;
       var s2 = b.vx * b.vx + b.vy * b.vy;
       if (s2 > PUCK_MAX * PUCK_MAX) { var f = PUCK_MAX / Math.sqrt(s2); b.vx *= f; b.vy *= f; }
@@ -522,8 +596,8 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
           m.hits++;
           // a save: the puck was heading for this mallet's goal fast and now isn't
           var s = sideOf(m.i), was = (b.vy + (1 + E_MAL) * vn * ny) * s;
-          if (was > 1.5 && b.vy * s < 0 && Math.abs(m.y) > 0.55) m.saves++;
-          if (b.vy * s < -2.5) m.shots++;
+          if (was > 1 && b.vy * s < 0 && Math.abs(m.y) > 0.55) m.saves++;
+          if (b.vy * s < -1.7) m.shots++;
           if (sp > m.top) m.top = sp;
           ev(S, 'hit', { i: m.i, x: m.x + nx * C.mr, y: m.y + ny * C.mr, sp: -vn, out: sp });
         }
@@ -545,6 +619,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
         var pb = b.vx * nx + b.vy * ny; if (pb > 0) { b.vx -= pb * nx * 0.8; b.vy -= pb * ny * 0.8; }
       }
     }
+    return hit;
   }
 
   // ---------- bots ----------
@@ -645,7 +720,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   }
 
   var api = { DT: DT, SUB: SUB, C: C, BOTS: BOTS, HUMAN: HUMAN, PUCK_MAX: PUCK_MAX, STALL_WARN: STALL_WARN, STALL_T: STALL_T, GOAL_T: GOAL_T,
-    newMatch: newMatch, step: step, movePuck: movePuck, sideOf: sideOf };
+    newMatch: newMatch, step: step, movePuck: movePuck, moveMallet: moveMallet, hitMallet: hitMallet, sideOf: sideOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.GPCore = api;
 })(typeof window !== 'undefined' ? window : this);
@@ -737,10 +812,10 @@ function noise(dur, vol, ft, f0, f1, q, delay, att) {
 }
 var SFX = {
   // a hard plastic knock, brighter and louder the harder the hit
-  hit: function (v) { v = clamp(v / 5, 0.15, 1); var f = 700 + 500 * v; tone(f, f * 0.55, 0.06, 'triangle', 0.4 * v + 0.1); noise(0.035, 0.32 * v + 0.06, 'bandpass', 2600 + 1800 * v, 1800, 1.4); tone(180, 90, 0.07, 'sine', 0.3 * v); },
+  hit: function (v) { v = clamp(v / 3.5, 0.15, 1); var f = 700 + 500 * v; tone(f, f * 0.55, 0.06, 'triangle', 0.4 * v + 0.1); noise(0.035, 0.32 * v + 0.06, 'bandpass', 2600 + 1800 * v, 1800, 1.4); tone(180, 90, 0.07, 'sine', 0.3 * v); },
   // the rail: a short wooden clack
-  rail: function (v) { v = clamp(v / 5, 0.12, 1); noise(0.03, 0.3 * v, 'bandpass', 1500, 1100, 2.2); tone(420, 260, 0.045, 'square', 0.05 * v); tone(260, 160, 0.06, 'sine', 0.22 * v); },
-  post: function (v) { v = clamp(v / 4, 0.2, 1); tone(1250, 1210, 0.22, 'sine', 0.12 * v); tone(2700, 2650, 0.12, 'sine', 0.05 * v); noise(0.03, 0.15 * v, 'highpass', 3000, 3000, 0.8); },
+  rail: function (v) { v = clamp(v / 3.5, 0.12, 1); noise(0.03, 0.3 * v, 'bandpass', 1500, 1100, 2.2); tone(420, 260, 0.045, 'square', 0.05 * v); tone(260, 160, 0.06, 'sine', 0.22 * v); },
+  post: function (v) { v = clamp(v / 3, 0.2, 1); tone(1250, 1210, 0.22, 'sine', 0.12 * v); tone(2700, 2650, 0.12, 'sine', 0.05 * v); noise(0.03, 0.15 * v, 'highpass', 3000, 3000, 0.8); },
   goal: function () { noise(0.16, 0.4, 'lowpass', 900, 160, 0.8); tone(380, 110, 0.32, 'sine', 0.5); [523, 659, 784].forEach(function (f, i) { tone(f, f, 0.5, 'triangle', 0.09, 0.14 + i * 0.07); tone(f * 1.5, f * 1.5, 0.4, 'sine', 0.03, 0.14 + i * 0.07); }); },
   warn: function () { tone(880, 880, 0.09, 'square', 0.06); tone(880, 880, 0.09, 'square', 0.06, 0.16); },
   stall: function () { noise(0.25, 0.16, 'bandpass', 500, 1800, 1, 0, 0.04); tone(600, 300, 0.2, 'triangle', 0.08); },
@@ -771,7 +846,8 @@ var RIM = 0.075;
 
 // ---------------------------------------------------------------- view
 // Upright screens show the table standing up with P1 at the bottom; wide ones lay it on its side with P1 on the left.
-var V = { W: 0, H: 0, dpr: 1, s: 200, cx: 0, cy: 0, por: true, shake: 0, sx: 0, sy: 0, low: false };
+// Online, the guest (seat 1) sees the table turned half a turn (V.flip), so each player defends the bottom (or the left).
+var V = { W: 0, H: 0, dpr: 1, s: 200, cx: 0, cy: 0, por: true, shake: 0, sx: 0, sy: 0, low: false, flip: false };
 var BG = { c: null, key: '' };
 function layout() {
   V.dpr = Math.min(window.devicePixelRatio || 1, V.low ? 1 : 2);
@@ -784,20 +860,24 @@ function layout() {
   V.cx = V.W / 2; V.cy = top + ah / 2;
   BG.key = '';
 }
+function FL() { return V.flip ? -1 : 1; }
 // table (x, y) -> screen pixels, and back
-function SX(x, y) { return V.por ? V.cx + x * V.s : V.cx - y * V.s; }
-function SY(x, y) { return V.por ? V.cy + y * V.s : V.cy + x * V.s; }
+function SX(x, y) { var f = FL(); return V.por ? V.cx + f * x * V.s : V.cx - f * y * V.s; }
+function SY(x, y) { var f = FL(); return V.por ? V.cy + f * y * V.s : V.cy + f * x * V.s; }
 function toTable(px, py) {
-  if (V.por) return { x: (px - V.cx) / V.s, y: (py - V.cy) / V.s };
-  return { x: (py - V.cy) / V.s, y: -(px - V.cx) / V.s };
+  var f = FL();
+  if (V.por) return { x: f * (px - V.cx) / V.s, y: f * (py - V.cy) / V.s };
+  return { x: f * (py - V.cy) / V.s, y: -f * (px - V.cx) / V.s };
 }
 // a direction on screen (keys, sticks) -> the same direction on the table
-function dirTable(sx, sy) { return V.por ? { dx: sx, dy: sy } : { dx: sy, dy: -sx }; }
+function dirTable(sx, sy) { var f = FL(); return V.por ? { dx: f * sx, dy: f * sy } : { dx: f * sy, dy: -f * sx }; }
 function tableXf(c, k, ox, oy) {
   k = k || 1; ox = ox || 0; oy = oy || 0;
-  if (V.por) c.setTransform(V.s * k, 0, 0, V.s * k, (V.cx + ox) * k, (V.cy + oy) * k);
-  else c.setTransform(0, V.s * k, -V.s * k, 0, (V.cx + ox) * k, (V.cy + oy) * k);
+  var a = V.s * k * FL();
+  if (V.por) c.setTransform(a, 0, 0, a, (V.cx + ox) * k, (V.cy + oy) * k);
+  else c.setTransform(0, a, -a, 0, (V.cx + ox) * k, (V.cy + oy) * k);
 }
+function bgKey() { return G.table + ':' + V.W + 'x' + V.H + ':' + V.dpr + ':' + (V.flip ? 1 : 0); }
 function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
 function rr(b, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); b.beginPath(); b.moveTo(x + r, y); b.arcTo(x + w, y, x + w, y + h, r); b.arcTo(x + w, y + h, x, y + h, r); b.arcTo(x, y + h, x, y, r); b.arcTo(x, y, x + w, y, r); b.closePath(); }
 function circ(b, x, y, r) { b.beginPath(); b.arc(x, y, Math.max(0.0001, r), 0, Math.PI * 2); }
@@ -885,20 +965,23 @@ function buildBg() {
   b.save(); rr(b, -hw, -hl, hw * 2, hl * 2, 0.035); b.clip();
   b.strokeStyle = 'rgba(0,0,0,.22)'; b.lineWidth = 0.02; rr(b, -hw, -hl, hw * 2, hl * 2, 0.035); b.stroke();
   b.restore();
-  BG.c = c; BG.key = G.table + ':' + V.W + 'x' + V.H + ':' + V.dpr;
+  BG.c = c; BG.key = bgKey();
 }
 
 // ---------------------------------------------------------------- game state
 var G = { mode: 'menu', S: null, cfg: null, demo: false, T: 0, acc: 0, table: save.table, intro: 0, overT: 0, flash: 0, flashC: '#fff', msgs: [], fx: [], rings: [], trail: [], frozen: false, res: null };
+// Online state (see the online section below). ox, oy: how far the guest's drawn puck still is from its simulated one.
+var ON = { on: false, seat: 0, mid: 0, rd: 0, oppUid: '', oppName: '', oppSeen: 0, lag: null, snaps: [], evN: 0, evs: [], seenEv: 0,
+  hn: 0, lastHit: 0, lastServe: 0, hc: 0, lastCid: 0, lastClaimFx: 0, cid: 0, claimAt: 0, held: false, ox: 0, oy: 0 };
 
 // ---------------------------------------------------------------- drawing
-function shadowOff() { return V.por ? { x: 0.01, y: 0.016 } : { x: 0.016, y: -0.01 }; }
+function shadowOff() { var f = FL(); return V.por ? { x: 0.01 * f, y: 0.016 * f } : { x: 0.016 * f, y: -0.01 * f }; }
 function drawMallet(c, m, col) {
   var x = m.x, y = m.y, r = C.mr, so = shadowOff();
   c.fillStyle = 'rgba(0,0,0,.28)'; circ(c, x + so.x, y + so.y, r * 1.02); c.fill();
   // the base, then the raised top and the knob, lit from the top left of the screen
   c.fillStyle = shade(col, 0.55); circ(c, x, y, r); c.fill();
-  var lx = V.por ? -0.4 : -0.4, ly = V.por ? -0.4 : 0.4;
+  var lx = -0.4 * FL(), ly = (V.por ? -0.4 : 0.4) * FL(), ar = V.flip ? Math.PI : 0;
   var gr = c.createRadialGradient(x + lx * r * 0.6, y + ly * r * 0.6, r * 0.1, x, y, r * 0.95);
   gr.addColorStop(0, shade(col, 1.35)); gr.addColorStop(0.7, col); gr.addColorStop(1, shade(col, 0.75));
   c.fillStyle = gr; circ(c, x, y, r * 0.86); c.fill();
@@ -906,7 +989,7 @@ function drawMallet(c, m, col) {
   var kg = c.createRadialGradient(x + lx * r * 0.25, y + ly * r * 0.25, r * 0.03, x, y, r * 0.45);
   kg.addColorStop(0, shade(col, 1.5)); kg.addColorStop(1, shade(col, 0.8));
   c.fillStyle = kg; circ(c, x, y, r * 0.42); c.fill();
-  c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 0.004; c.beginPath(); c.arc(x, y, r * 0.8, Math.PI * 1.05, Math.PI * 1.55); c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 0.004; c.beginPath(); c.arc(x, y, r * 0.8, Math.PI * 1.05 + ar, Math.PI * 1.55 + ar); c.stroke();
 }
 var SHADE = {};
 function shade(hex, k) {
@@ -920,13 +1003,14 @@ function drawPuck(c, b, T) {
   // a short trail when it's moving fast
   for (var i = 0; i < G.trail.length; i++) {
     var p = G.trail[i], a = (i + 1) / (G.trail.length + 1);
-    c.fillStyle = T.puckRing; c.globalAlpha = a * 0.22 * clamp((p.sp - 2) / 3, 0, 1); circ(c, p.x, p.y, r * (0.55 + 0.4 * a)); c.fill();
+    c.fillStyle = T.puckRing; c.globalAlpha = a * 0.22 * clamp((p.sp - 1.3) / 2, 0, 1); circ(c, p.x, p.y, r * (0.55 + 0.4 * a)); c.fill();
   }
   c.globalAlpha = 1;
   c.fillStyle = 'rgba(0,0,0,.3)'; circ(c, b.x + so.x * 0.6, b.y + so.y * 0.6, r); c.fill();
   c.fillStyle = T.puck; circ(c, b.x, b.y, r); c.fill();
   c.strokeStyle = T.puckRing; c.lineWidth = 0.006; circ(c, b.x, b.y, r * 0.64); c.stroke();
-  c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 0.004; c.beginPath(); c.arc(b.x, b.y, r * 0.88, Math.PI * 1.1, Math.PI * 1.6); c.stroke();
+  var ar = V.flip ? Math.PI : 0;
+  c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 0.004; c.beginPath(); c.arc(b.x, b.y, r * 0.88, Math.PI * 1.1 + ar, Math.PI * 1.6 + ar); c.stroke();
   if (G.S && G.S.warned && G.S.phase === 'live') {
     // the stall warning: a ring that closes in as the time runs out
     var left = clamp((R.STALL_T - G.S.stallT) / (R.STALL_T - R.STALL_WARN), 0, 1);
@@ -1011,12 +1095,12 @@ function drawScores(c) {
   var size = Math.round(V.s * 0.2);
   for (var i = 0; i < 2; i++) {
     // flat: each on its own player's left; upright: both on the left; sideways: both below the middle
-    var sd = R.sideOf(i), x = flat() ? (i ? 0.3 : -0.3) : V.por ? -0.3 : 0.3, y = sd * 0.2;
+    var sd = R.sideOf(i), x = flat() ? (i ? 0.3 : -0.3) : (V.por ? -0.3 : 0.3) * FL(), y = sd * 0.2;
     textAt(c, String(S.score[i]), x, y, faceAngle(i), size, SEAT[i], 0.3, '', '', true);
   }
 }
 function render(dt) {
-  if (BG.key !== G.table + ':' + V.W + 'x' + V.H + ':' + V.dpr) buildBg();
+  if (BG.key !== bgKey()) buildBg();
   var k = V.dpr, S = G.S, T = TABLES[G.table];
   V.sx = V.shake > 0 ? (Math.random() - 0.5) * 10 * V.shake : 0; V.sy = V.shake > 0 ? (Math.random() - 0.5) * 10 * V.shake : 0;
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
@@ -1029,9 +1113,9 @@ function render(dt) {
     g.globalAlpha = G.flash * 0.45; g.fillStyle = G.flashC; rr(g, -C.hw, -C.hl, C.hw * 2, C.hl * 2, 0.035); g.fill(); g.globalAlpha = 1;
     if (G.flashSide) { g.globalAlpha = G.flash; g.fillStyle = G.flashC; rr(g, -C.gw, G.flashSide > 0 ? C.hl : -C.hl - RIM * 0.8, C.gw * 2, RIM * 0.8, 0.02); g.fill(); g.globalAlpha = 1; }
   }
-  if (S.phase !== 'goal' || S.pt < 0.1) drawPuck(g, S.puck, T);
+  if (S.phase !== 'goal' || S.pt < 0.1) drawPuck(g, ON.ox || ON.oy ? { x: S.puck.x + ON.ox, y: S.puck.y + ON.oy, vx: S.puck.vx, vy: S.puck.vy } : S.puck, T);
   drawMallet(g, S.P[0], SEAT[0]);
-  drawMallet(g, S.P[1], G.cfg && G.cfg.mode === 'bot' ? SEAT[1] : SEAT[1]);
+  drawMallet(g, S.P[1], SEAT[1]);
   drawFX(g);
   drawMsgs(g);
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -1054,18 +1138,20 @@ function onEvents(evs) {
     var e = evs[i];
     if (e.k === 'hit') {
       sfx('hit', e.sp);
-      var n = Math.round(clamp(e.sp * 2.6, 3, 22));
-      fxBurst(e.x, e.y, n, 0.5 + e.sp * 0.32, e.sp > 4 ? '#ffa526' : SEAT[e.i], 0.3);
-      if (e.sp > 1.5) fxRing(e.x, e.y, e.sp > 4 ? '#ffa526' : SEAT[e.i], 0.04 + e.sp * 0.012, 0.28);
-      if (e.sp > 5) V.shake = Math.min(1, V.shake + 0.25);
+      // (thresholds scaled to the slower puck of December 2026: its hits are about two thirds as fast as before)
+      var n = Math.round(clamp(e.sp * 3.8, 3, 22));
+      fxBurst(e.x, e.y, n, 0.5 + e.sp * 0.45, e.sp > 2.8 ? '#ffa526' : SEAT[e.i], 0.3);
+      if (e.sp > 1) fxRing(e.x, e.y, e.sp > 2.8 ? '#ffa526' : SEAT[e.i], 0.04 + e.sp * 0.017, 0.28);
+      if (e.sp > 3.4) V.shake = Math.min(1, V.shake + 0.25);
     } else if (e.k === 'rail') {
       sfx(e.post ? 'post' : 'rail', e.sp);
-      if (e.sp > 1.5) fxBurst(e.x, e.y, Math.round(clamp(e.sp, 2, 7)), 0.3 + e.sp * 0.1, 'rgba(255,255,255,.9)', 0.2);
+      if (e.sp > 1) fxBurst(e.x, e.y, Math.round(clamp(e.sp * 1.4, 2, 7)), 0.3 + e.sp * 0.14, 'rgba(255,255,255,.9)', 0.2);
     } else if (e.k === 'goal') {
       sfx('goal'); G.flash = 1; G.flashC = SEAT[e.i]; G.flashSide = e.i === 0 ? -1 : 1; V.shake = Math.min(1, V.shake + 0.6);
       fxBurst(e.x, e.y, 26, 1.4, SEAT[e.i], 0.5); flashScore(e.i);
       if (!G.demo) {
-        var who = G.cfg.mode === 'bot' ? (e.i === 0 ? TX('GOAL!') : TX('BOT SCORES')) : TX('GOAL!');
+        var who = G.cfg.mode === 'bot' ? (e.i === 0 ? TX('GOAL!') : TX('BOT SCORES')) :
+          G.cfg.mode === 'online' ? (e.i === ON.seat ? TX('GOAL!') : TX('{n} SCORES', { n: ON.oppName.toUpperCase() })) : TX('GOAL!');
         var sub = S.score[0] + ' – ' + S.score[1];
         if (flat()) { msg(TX('GOAL!'), S.score[e.i] + ' – ' + S.score[1 - e.i], SEAT[e.i], e.i, 1.3); msg(TX('Your puck'), S.score[1 - e.i] + ' – ' + S.score[e.i], SEAT[1 - e.i], 1 - e.i, 1.3); }
         else msg(who, sub, SEAT[e.i], -1, 1.3);
@@ -1088,6 +1174,7 @@ function onFinal(e) {
   if (G.demo) return;
   var cfg = G.cfg, w = e.i, S = G.S;
   if (flat()) { msg(TX('YOU WIN!'), '', SEAT[w], w, 2.4); msg(TX('GAME'), '', SEAT[1 - w], 1 - w, 2.4); }
+  else if (cfg.mode === 'online') msg(w === ON.seat ? TX('YOU WIN!') : TX('GAME'), S.score[0] + ' – ' + S.score[1], SEAT[w], -1, 2.4);
   else msg(cfg.mode === 'bot' ? (w === 0 ? TX('YOU WIN!') : TX('GAME')) : TX('P{n} WINS!', { n: w + 1 }), S.score[0] + ' – ' + S.score[1], SEAT[w], -1, 2.4);
   G.res = { first: false };
   if (cfg.mode === 'bot') {
@@ -1106,6 +1193,7 @@ var PTR = {};            // pointerId -> { seat, x, y } (table coordinates)
 var MOUSE = { on: false, x: 0, y: 0 };
 addEventListener('keydown', function (e) {
   if (KB.busy()) return;
+  if (e.target && e.target.tagName === 'INPUT') return;     // typing a name or a room code
   var code = e.code, game = false;
   ['p1up', 'p1down', 'p1left', 'p1right', 'p2up', 'p2down', 'p2left', 'p2right'].forEach(function (a) { if (KB.is(a, code)) game = true; });
   if (game) {
@@ -1132,7 +1220,7 @@ function inputFor(seat) {
   if (p) return { pt: 1, x: p.x, y: p.y };
   if (!two && MOUSE.on) return { pt: 1, x: MOUSE.x, y: MOUSE.y };
   var d = keyDir(seat), pd = PADS[seat];
-  if (!two) { var d2 = keyDir(1); d.x = d.x || d2.x; d.y = d.y || d2.y; pd = pd || PADS[1]; }
+  if (!two) { var d2 = keyDir(1 - seat); d.x = d.x || d2.x; d.y = d.y || d2.y; pd = pd || PADS[1 - seat]; }
   var sx = d.x, sy = d.y;
   if (pd && (Math.abs(pd.x) > 0.01 || Math.abs(pd.y) > 0.01)) { sx = pd.x; sy = pd.y; }
   var l = Math.sqrt(sx * sx + sy * sy); if (l > 1) { sx /= l; sy /= l; }
@@ -1161,7 +1249,7 @@ function pollPads() {
 }
 function padA() {
   if (G.mode === 'menu') startMatch(cfgFor(save.lastMode || 'bot'));
-  else if (G.mode === 'over') startMatch(G.cfg);
+  else if (G.mode === 'over') rematch();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
 }
@@ -1174,7 +1262,7 @@ addEventListener('pointerdown', function (e) { audio(); if (e.pointerType === 't
 cv.addEventListener('pointerdown', function (e) {
   if (G.mode !== 'play' || !G.S) return;
   e.preventDefault();
-  var t = toTable(e.clientX, e.clientY), seat = G.cfg.mode === 'bot' ? 0 : (t.y > 0 ? 0 : 1);
+  var t = toTable(e.clientX, e.clientY), seat = G.cfg.mode === 'bot' ? 0 : G.cfg.mode === 'online' ? ON.seat : (t.y > 0 ? 0 : 1);
   if (G.S.P[seat].bot) return;
   if (e.pointerType === 'mouse' && G.cfg.mode === '2p') return;
   for (var id in PTR) if (PTR[id].seat === seat) delete PTR[id];     // a new finger in the same half takes over
@@ -1184,7 +1272,7 @@ cv.addEventListener('pointerdown', function (e) {
 cv.addEventListener('pointermove', function (e) {
   var t = toTable(e.clientX, e.clientY), p = PTR[e.pointerId];
   if (p) { p.x = t.x; p.y = t.y; }
-  if (e.pointerType === 'mouse' && G.cfg && G.cfg.mode === 'bot' && G.mode === 'play') {
+  if (e.pointerType === 'mouse' && G.cfg && G.cfg.mode !== '2p' && G.mode === 'play') {
     if (!MOUSE.on && Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0) < 2) return;
     MOUSE.on = true; MOUSE.x = t.x; MOUSE.y = t.y;
   }
@@ -1194,11 +1282,328 @@ cv.addEventListener('pointerup', ptrEnd); cv.addEventListener('pointercancel', p
 $('pauseBtn').addEventListener('click', function () { togglePause(); });
 $('muteBtn').addEventListener('click', function () { audio(); setMute(!muted); });
 
+// ---------------------------------------------------------------- online 1v1 (Firebase Realtime Database, rooms/gk-<code>)
+// Same Firebase project and rules as the other online games; Glidepuck only writes rooms/gk-<code>/players/<uid>.
+// Whoever has been in the room longest is the host: seat 0 (red), and the one whose browser runs the match (the puck, the
+// rules, the score: goals are the host's call). The other player is the guest: seat 1 (blue), with the table turned half
+// a turn so they defend the bottom too. Each browser sends its own mallet (with a time stamp, ts) about 20 times a second,
+// and draws the other one through ../netsmooth.js. The host's node also carries the match (g: the puck, score, phase and
+// the last few events for sounds and effects). The guest's browser moves its own copy of the puck between updates and
+// bounces it off its own mallet at once; when it does, it sends that hit (hk: where the puck was and how fast it left),
+// and the host takes it unless the host's own mallet has touched the puck since. A goal on the guest's side waits 0.4 s
+// for such a hit before it counts, so a save the guest saw on their screen isn't lost to the delay.
+var FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM',
+  authDomain: 'rumblekarts.firebaseapp.com',
+  databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com',
+  projectId: 'rumblekarts',
+  storageBucket: 'rumblekarts.firebasestorage.app',
+  messagingSenderId: '910009166464',
+  appId: '1:910009166464:web:cb0f8872c8f06749fc9465'
+};
+var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+var NET_BLOCKED = 'Couldn’t reach the game database. If you’re on a school or work network it may be blocking it; try another network, or play the bot.';
+var SEND_MS = 50, FRESH = 6000, HOLD = 0.4, NAME_KEY = 'glidepuck:name';
+var SIMQ = { sim: true };
+function netGame() { return !!(ON.on && ON.mid && G.cfg && G.cfg.mode === 'online' && !G.demo); }
+function r3(v) { return Math.round(v * 1000) / 1000; }
+function num(v) { v = +v; return isFinite(v) ? v : 0; }
+function withTimeout(p, ms, m) { var t; return Promise.race([p, new Promise(function (_, rej) { t = setTimeout(function () { rej(new Error(m)); }, ms); })]).finally(function () { clearTimeout(t); }); }
+function loadScript(src) { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = function () { rej(new Error('Could not load ' + src)); }; document.head.appendChild(sc); }); }
+function cleanName(n) { n = String(n || '').replace(/[^\w \-.'!?]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); return window.NameFilter ? NameFilter.clean(n) : n; }
+function sanitizeRoom(v) { return String(v || '').toLowerCase().trim().replace(/^.*#?gk-/, '').replace(/[^a-z0-9-]/g, '').slice(0, 17); }
+function randomRoom() { var w = ['rink', 'slot', 'rail', 'puck', 'bank', 'glide']; return w[Math.floor(Math.random() * w.length)] + '-' + Math.floor(100 + Math.random() * 900); }
+function setNetMsg(t, err) { var m = $('netMsg'); m.textContent = t; m.classList.toggle('err', !!err); }
+var myName = '';
+try { myName = cleanName(localStorage.getItem(NAME_KEY) || ''); } catch (e) {}
+if (!myName) myName = 'Player' + Math.floor(100 + Math.random() * 900);
+function seatName(i) { return i === ON.seat ? TX('You') : ON.oppName || '?'; }
+
+var Net = {
+  ready: false, uid: '', db: null, offset: 0, room: '', refs: null, j: 0, others: {}, pubT: 0, tickT: 0, lastKey: '', lastSent: 0, claim: null,
+  now: function () { return Date.now() + this.offset; },
+  init: async function () {
+    if (this.ready) return;
+    if (!window.firebase || !firebase.database) {
+      try { await loadScript(FIREBASE_SDK + 'firebase-app-compat.js'); await loadScript(FIREBASE_SDK + 'firebase-auth-compat.js'); await loadScript(FIREBASE_SDK + 'firebase-database-compat.js'); }
+      catch (e) { throw new Error(TX('Could not reach the game server. Check your connection, or play the bot.')); }
+    }
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    var a = firebase.auth();
+    try {
+      await withTimeout(new Promise(function (r) { var un = a.onAuthStateChanged(function () { un(); r(); }); }).then(function () { return a.currentUser || a.signInAnonymously(); }), 25000, TX('Signing in to the game server timed out. Check your connection, or play the bot.'));
+    } catch (err) { throw new Error(err && err.message || String(err)); }
+    this.uid = a.currentUser.uid;
+    this.db = firebase.database();
+    var self = this;
+    await new Promise(function (res) { setTimeout(res, 3000); self.db.ref('.info/serverTimeOffset').once('value', function (sn) { self.offset = sn.val() || 0; res(); }); });
+    this.db.ref('.info/serverTimeOffset').on('value', function (sn) { self.offset = sn.val() || 0; });
+    this.ready = true;
+  },
+  // the other people in the room whose node is fresh, oldest first
+  list: function () {
+    var a = [{ uid: this.uid, n: myName, j: this.j, rd: ON.rd }], now = this.now();
+    for (var k in this.others) { var v = this.others[k]; if (now - v.ts < FRESH) a.push({ uid: k, n: v.n, j: v.j, rd: v.rd, v: v }); }
+    return a.sort(function (p, q) { return p.j - q.j || (p.uid < q.uid ? -1 : 1); });
+  },
+  count: async function (room) {
+    var sn = await this.db.ref('rooms/' + room + '/players').once('value'), n = 0, now = this.now(), me = this.uid;
+    sn.forEach(function (c) { var v = c.val(); if (c.key !== me && v && now - (+v.ts || 0) < 10000) n++; });
+    return n;
+  },
+  join: async function (room) {
+    await this.init();
+    var n = await withTimeout(this.count(room), 10000, NET_BLOCKED);
+    if (n >= 2) throw new Error(TX('That room already has two players. Try another code.'));
+    var ref = this.db.ref('rooms/' + room);
+    this.room = room; this.others = {}; this.lastKey = ''; this.claim = null;
+    this.refs = { players: ref.child('players'), me: ref.child('players/' + this.uid) };
+    this.j = Math.round(this.now()); ON.on = true; ON.mid = 0; ON.rd = 0;
+    try { await withTimeout(this.refs.me.set(this.stateOf()), 10000, NET_BLOCKED); }
+    catch (e) { ON.on = false; this.refs = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : TX('The database rules blocked the game ({e}).', { e: e.code || e.message })); }
+    this.refs.me.onDisconnect().remove();
+    var self = this, up = function (sn) { if (sn.key !== self.uid) onNode(sn.key, sn.val()); };
+    this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
+    this.refs.players.on('child_removed', function (sn) { delete self.others[sn.key]; });
+    clearInterval(this.pubT); clearInterval(this.tickT);
+    this.pubT = setInterval(function () { self.publish(); }, SEND_MS);
+    this.tickT = setInterval(function () { self.tick(); }, 250);
+    try { history.replaceState(null, '', '#' + room); } catch (e) {}
+  },
+  stateOf: function () {
+    // the shared rules want n, c (a colour), x, z, h (numbers) and ts on every player record; x, z, h mean nothing here
+    var o = { n: myName, c: netGame() ? SEAT[ON.seat] : '#ffb347', x: 0, z: 0, h: 0, j: this.j, ts: Math.round(this.now()), rd: ON.rd }, S = G.S;
+    if (netGame() && S) {
+      var m = S.P[ON.seat]; o.mid = ON.mid; o.m = [r3(m.x), r3(m.y)];
+      if (ON.seat === 0) {
+        var b = S.puck;
+        o.g = { mid: ON.mid, n: ON.oppUid, to: S.to, ph: S.phase, pt: r3(S.pt), sc: [S.score[0], S.score[1]], w: S.winner, wr: S.warned ? 1 : 0, sl: r3(S.stallT),
+          lv: Math.round(S.live * 10) / 10, p: [r3(b.x), r3(b.y), r3(b.vx), r3(b.vy)], hc: ON.hc, ev: ON.evs.slice() };
+        if (S.over) o.g.bx = S.P.map(function (p) { return [p.goals, p.shots, p.saves, r3(p.top), p.hits]; });
+      } else if (this.claim && this.claim.mid === ON.mid) o.hk = this.claim;
+    }
+    return o;
+  },
+  publish: function (force) {
+    if (!ON.on || !this.refs) return;
+    // 20 a second during a match; when nothing changes (the lobby, the results), once a second keeps the node fresh
+    var st = this.stateOf(), key = JSON.stringify(st, function (k, v) { return k === 'ts' ? undefined : v; }), t = performance.now();
+    if (!force && key === this.lastKey && t - this.lastSent < 1000) return;
+    this.lastKey = key; this.lastSent = t;
+    this.refs.me.set(st).catch(function () {});
+  },
+  tick: function () { if (ON.on && this.refs) roomTick(); },
+  leave: function () {
+    clearInterval(this.pubT); clearInterval(this.tickT);
+    if (this.refs) { var r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    this.refs = null; this.room = ''; this.others = {}; this.claim = null;
+    ON.on = false; ON.mid = 0; ON.rd = 0; ON.oppUid = ''; ON.ox = ON.oy = 0;
+    try { if (/^#gk-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+};
+
+function onNode(uid, v) {
+  if (!v || typeof v !== 'object') return;
+  var ts = num(v.ts), was = Net.others[uid];
+  Net.others[uid] = { n: cleanName(v.n) || 'Guest', j: num(v.j) || ts, ts: ts, rd: num(v.rd), mid: num(v.mid) };
+  if (!was && G.mode === 'lobby') sfx('serve');
+  if (uid !== ON.oppUid || !netGame()) { if (v.g && v.g.n === Net.uid && uid === hostUid() && uid !== Net.uid) guestNode(v, ts); return; }
+  // their mallet, for netsmooth
+  if (v.m && num(v.mid) === ON.mid && ON.lag && ON.lag.note(ts, Net.now())) {
+    ON.snaps.push({ t: ts, x: num(v.m[0]), y: num(v.m[1]) }); if (ON.snaps.length > 24) ON.snaps.shift();
+  }
+  if (ON.seat === 0) { if (v.hk && typeof v.hk === 'object' && num(v.hk.mid) === ON.mid && num(v.hk.id) !== ON.lastCid) { ON.lastCid = num(v.hk.id); applyClaim(v.hk); ON.hc = ON.lastCid; } }
+  else if (v.g) guestNode(v, ts);
+}
+function hostUid() { var l = Net.list(); return l.length ? l[0].uid : ''; }
+
+// The host and the room: who is here, when to start, when someone has gone.
+function roomTick() {
+  var l = Net.list(), me = Net.uid, host = l[0].uid === me, opp = null;
+  for (var i = 0; i < l.length && i < 2; i++) if (l[i].uid !== me) opp = l[i];
+  if (l.length > 2 && l[0].uid !== me && l[1].uid !== me) opp = null;      // a third person: only the first two play
+  if (netGame()) {
+    // the other player left, or went back to the lobby: end the match here too
+    var gone = !opp || opp.uid !== ON.oppUid || (ON.seat === 0) !== host;
+    if (gone) { var nm = ON.oppName; ON.mid = 0; ON.rd = 0; showLobby(); toast(TX('{n} left the match', { n: nm }), 2600); return; }
+    if (ON.seat === 0 && G.S.over && ON.rd === ON.mid && opp.rd === ON.mid) hostStart(opp);
+  } else if (G.mode === 'lobby') {
+    if (opp) { if (!ON.oppSeen || ON.oppUid !== opp.uid) { ON.oppSeen = performance.now(); ON.oppUid = opp.uid; } }
+    else { ON.oppSeen = 0; ON.oppUid = ''; }
+    if (host && opp && performance.now() - ON.oppSeen > 1200 && opp.rd === ON.rd) hostStart(opp);
+    lobbyDraw(l, host, opp);
+  }
+}
+function hostStart(opp) {
+  var mid = (Math.floor(Net.now() / 10) % 1e9) || 1;
+  if (mid === ON.mid) mid++;
+  netStart(mid, save.to, 0, opp);
+  Net.publish(true);
+}
+function netStart(mid, to, seat, opp) {
+  ON.mid = mid; ON.seat = seat; ON.oppUid = opp.uid; ON.oppName = opp.n || 'Guest'; ON.rd = 0;
+  ON.lag = window.NetSmooth ? NetSmooth.lag() : null; ON.snaps = []; ON.evN = 0; ON.evs = []; ON.seenEv = 0; ON.hn = 0;
+  ON.lastHit = 0; ON.lastServe = Net.now(); ON.hc = 0; ON.lastCid = 0; ON.cid = 0; ON.claimAt = 0; ON.held = false; Net.claim = null;
+  G.cfg = { mode: 'online', lvl: save.lvl, to: to }; G.demo = false;
+  G.S = R.newMatch({ to: to, bots: [null, null], seed: mid >>> 0 });
+  G.S.P[1 - seat].ghost = true;
+  if (seat === 0) G.S.holdT = HOLD;
+  resetScene(); G.res = null; MOUSE.on = false; keys = {};
+  V.flip = seat === 1; BG.key = ''; $('hud').classList.toggle('swap', seat === 1);
+  G.mode = 'play'; showOnly(null); bodyMode(false, true); document.body.classList.remove('flat');
+  setT('nmA', seatName(0)); setT('nmB', seatName(1)); $('nmB').style.color = '';
+  setT('to', TX('First to {n}', { n: to }));
+  G.intro = 1.1;
+  msg(TX('First to {n}', { n: to }), TX('vs {n}', { n: ON.oppName }), SEAT[seat], -1, 1.6);
+  if (isTouch()) toast(TX('Drag your mallet with a finger'), 2400);
+  else toast(TX('Move with {k}, or use the mouse', { k: KB.label(['p1up', 'p1left', 'p1down', 'p1right'], ' ', '', 1) }), 2600);
+  humTo(0.022);
+}
+function netRematch() {
+  if (!netGame()) return;
+  ON.rd = ON.mid; Net.publish(true);
+  var n = $('overNote'); n.textContent = TX('Waiting for {n} to press Rematch…', { n: ON.oppName }); n.hidden = false;
+}
+
+// host: keep the last few events for the guest's sounds and effects (its own mallet's hits it makes itself)
+function netEvents(evs) {
+  for (var i = 0; i < evs.length; i++) {
+    var e = evs[i];
+    if (e.k === 'serve') ON.lastServe = Net.now();
+    if (e.k === 'rail') continue;
+    ON.evs.push([++ON.evN, e.k, e.i == null ? -1 : e.i, r3(e.x || 0), r3(e.y || 0), r3(e.sp || 0)]);
+    if (ON.evs.length > 10) ON.evs.shift();
+  }
+}
+// host: the guest says their mallet hit the puck
+function applyClaim(c) {
+  var S = G.S; if (!S || S.over || S.phase !== 'live') return;
+  var t = num(c.t), p = c.p;
+  if (!p || p.length < 4 || t < ON.lastHit - 30 || t < ON.lastServe) return;   // the host's mallet got there later, or it's an old point
+  var x = num(p[0]), y = num(p[1]), vx = num(p[2]), vy = num(p[3]), sp = Math.sqrt(vx * vx + vy * vy);
+  if (y > C.pr + 0.02 || Math.abs(x) > C.hw || y < -C.hl - C.pr) return;       // only on the guest's own half
+  if (sp > R.PUCK_MAX) { vx *= R.PUCK_MAX / sp; vy *= R.PUCK_MAX / sp; sp = R.PUCK_MAX; }
+  var b = S.puck; b.x = x; b.y = y; b.vx = vx; b.vy = vy;
+  // move it on by the time the message took
+  var n = Math.round(clamp((Net.now() - t) / 1000, 0, 0.4) / (DT / R.SUB));
+  for (var i = 0; i < n; i++) if (R.movePuck(SIMQ, b, DT / R.SUB)) break;
+  S.pend = null; S.last = 1;
+  var P = S.P[1], now = Net.now();
+  if (sp > P.top) P.top = sp;
+  if (now - ON.lastClaimFx > 120) {
+    ON.lastClaimFx = now; P.hits++; if (vy > 1.7) P.shots++;
+    onEvents([{ k: 'hit', i: 1, x: x, y: y - C.pr, sp: Math.min(sp, 4) }]);
+  }
+}
+// guest: the host's node, with the match in it
+function guestNode(v, ts) {
+  var g = v.g; if (!g || typeof g !== 'object') return;
+  var mid = num(g.mid);
+  if (mid !== ON.mid) {
+    if (g.ph === 'over' || !mid || G.mode === 'menu') return;
+    var op = Net.others[hostUid()]; netStart(mid, num(g.to) === 5 ? 5 : 7, 1, { uid: hostUid(), n: op ? op.n : 'Host' });
+  }
+  var S = G.S; if (!S) return;
+  if (v.m && ON.lag && ON.lag.note(ts, Net.now())) { ON.snaps.push({ t: ts, x: num(v.m[0]), y: num(v.m[1]) }); if (ON.snaps.length > 24) ON.snaps.shift(); }
+  S.score[0] = num(g.sc && g.sc[0]); S.score[1] = num(g.sc && g.sc[1]);
+  var ph = g.ph === 'goal' || g.ph === 'over' ? g.ph : 'live';
+  if (ph !== S.phase) { S.phase = ph; S.pt = num(g.pt); }
+  S.warned = !!g.wr; S.stallT = num(g.sl); S.live = num(g.lv);
+  if (g.bx) for (var i = 0; i < 2; i++) { var bx = g.bx[i] || [], P = S.P[i]; P.goals = num(bx[0]); P.shots = num(bx[1]); P.saves = num(bx[2]); P.top = num(bx[3]); P.hits = num(bx[4]); }
+  // the host's events, each once
+  var evs = Array.isArray(g.ev) ? g.ev : [], out = [];
+  for (i = 0; i < evs.length; i++) {
+    var e = evs[i]; if (!e || num(e[0]) <= ON.seenEv) continue;
+    ON.seenEv = num(e[0]);
+    if (e[1] === 'hit' && e[2] === 1) continue;
+    out.push({ k: String(e[1]), i: num(e[2]), x: num(e[3]), y: num(e[4]), sp: num(e[5]) });
+  }
+  if (ph === 'over' && !S.over) { S.over = true; S.winner = num(g.w); if (!out.some(function (o) { return o.k === 'over'; })) out.push({ k: 'over', i: S.winner }); }
+  if (out.length) onEvents(out);
+  // the puck: wait for the host to take our last hit, else start again from the host's puck, moved on by the delay
+  if (ON.cid > num(g.hc) && performance.now() - ON.claimAt < 700) return;
+  var p = g.p || [], q = { x: num(p[0]), y: num(p[1]), vx: num(p[2]), vy: num(p[3]) }, b = S.puck;
+  if (ph === 'live') {
+    var n = Math.round(clamp((Net.now() - ts) / 1000, 0, 0.3) / (DT / R.SUB));
+    for (i = 0; i < n; i++) if (R.movePuck(SIMQ, q, DT / R.SUB)) break;
+  }
+  ON.ox += b.x - q.x; ON.oy += b.y - q.y;
+  if (ON.ox * ON.ox + ON.oy * ON.oy > 0.09 || ph !== 'live') ON.ox = ON.oy = 0;
+  b.x = q.x; b.y = q.y; b.vx = q.vx; b.vy = q.vy; ON.held = false;
+}
+// guest: one 1/120 s step of its own mallet and its copy of the puck
+function guestStep(S, inp) {
+  S.t += DT; S.pt += DT;
+  if (S.over) return;
+  var me = S.P[1], b = S.puck, h = DT / R.SUB;
+  for (var k = 0; k < R.SUB; k++) {
+    R.moveMallet(me, S.phase === 'goal' ? null : inp, h);
+    if (S.phase !== 'live' || ON.held) continue;
+    if (R.movePuck(S, b, h)) { ON.held = true; b.vx = b.vy = 0; continue; }      // in a goal: the host says whether it counts
+    if (R.hitMallet(S, me, b)) {
+      ON.cid++; ON.claimAt = performance.now();
+      Net.claim = { id: ON.cid, mid: ON.mid, t: Math.round(Net.now()), p: [r3(b.x), r3(b.y), r3(b.vx), r3(b.vy)] };
+      if (performance.now() - Net.lastSent > 30) Net.publish(true);
+    }
+  }
+}
+// every frame online: draw the other mallet from its recent updates, and ease the guest's puck correction away
+var NS = { x: 0, y: 0 };
+function netFrame(dt) {
+  var S = G.S; if (!S) return;
+  var o = S.P[1 - ON.seat];
+  if (ON.snaps.length && ON.lag) {
+    NetSmooth.sample(ON.snaps, ON.lag.time(Net.now()), NS, ['x', 'y']);
+    var sd = R.sideOf(o.i), xr = C.hw - C.mr, ly = clamp(NS.y * sd, C.mr, C.hl - C.mr);
+    o.x = clamp(NS.x, -xr, xr); o.y = ly * sd;
+  }
+  var k = Math.exp(-dt / 0.09); ON.ox *= k; ON.oy *= k;
+  if (Math.abs(ON.ox) + Math.abs(ON.oy) < 1e-4) ON.ox = ON.oy = 0;
+}
+
+// menu and lobby
+async function joinPrivate() {
+  audio();
+  myName = cleanName($('name').value) || myName; $('name').value = myName;
+  try { localStorage.setItem(NAME_KEY, myName); } catch (e) {}
+  var code = sanitizeRoom($('room').value) || randomRoom(); $('room').value = code;
+  $('joinRoom').disabled = true; setNetMsg(TX('Joining gk-{c}…', { c: code }));
+  try { Net.leave(); await Net.join('gk-' + code); setNetMsg(''); showLobby(); Net.tick(); }
+  catch (err) { Net.leave(); setNetMsg(TX(err && err.message || String(err)), true); }
+  finally { $('joinRoom').disabled = false; }
+}
+function showLobby() {
+  G.mode = 'lobby'; V.flip = false; BG.key = ''; showOnly('lobby'); bodyMode(true, false); document.body.classList.remove('flat');
+  if (!G.demo) newDemo();
+  humTo(0); $('lobRoom').textContent = Net.room; lobbyDraw(Net.list(), true, null);
+}
+var lobKey = '';
+function lobbyDraw(l, host, opp) {
+  var key = JSON.stringify([l.map(function (p) { return [p.uid, p.n]; }), host, !!opp, BackRoomLangKey()]);
+  if (key === lobKey) return; lobKey = key;
+  var ul = $('lobList'); ul.textContent = '';
+  l.slice(0, 2).forEach(function (p, k) {
+    var li = document.createElement('li'), i = document.createElement('i'), b = document.createElement('b'), sp = document.createElement('span');
+    i.style.background = SEAT[k]; b.textContent = p.n; sp.textContent = (k === 0 ? TX('host') : TX('guest')) + (p.uid === Net.uid ? ' · ' + TX('you') : '');
+    li.append(i, b, sp); ul.appendChild(li);
+  });
+  $('lobMsg').textContent = opp ? TX('Starting…') : TX('Waiting for a friend. Send them the invite link, or the room code {c}.', { c: Net.room });
+}
+function BackRoomLangKey() { try { return L10 && L10.get ? L10.get() : ''; } catch (e) { return ''; } }
+function copyInvite() {
+  var link = location.origin + '/#' + Net.room, el = $('lobMsg');
+  var done = function () { el.textContent = TX('Invite link copied: {l}', { l: link }); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function () { el.textContent = link; }); else el.textContent = link;
+  lobKey = '';
+}
+
 // ---------------------------------------------------------------- screens
-var OVS = ['menu', 'helpOv', 'pauseOv', 'over'];
+var OVS = ['menu', 'lobby', 'helpOv', 'pauseOv', 'over'];
 function showOnly(id) { OVS.forEach(function (k) { $(k).hidden = k !== id; }); }
 function bodyMode(menu, playing) { document.body.classList.toggle('inmenu', menu); document.body.classList.toggle('playing', playing); }
 function showMenu() {
+  if (ON.on) Net.leave();
+  V.flip = false;
   G.mode = 'menu'; showOnly('menu'); bodyMode(true, false); document.body.classList.remove('flat');
   refreshMenu(); newDemo(); humTo(0);
 }
@@ -1207,11 +1612,11 @@ function newDemo() {
   G.S = R.newMatch({ to: 99, bots: ['hard', 'normal'], seed: (Math.random() * 4294967296) >>> 0 });
   resetScene();
 }
-function resetScene() { G.fx.length = 0; G.rings.length = 0; G.msgs.length = 0; G.trail.length = 0; G.acc = 0; G.overT = 0; G.flash = 0; V.shake = 0; HC = {}; PTR = {}; }
+function resetScene() { G.fx.length = 0; G.rings.length = 0; G.msgs.length = 0; G.trail.length = 0; G.acc = 0; G.overT = 0; G.flash = 0; V.shake = 0; HC = {}; PTR = {}; ON.ox = ON.oy = 0; }
 function cfgFor(mode) { return { mode: mode, lvl: save.lvl, to: save.to }; }
 function startMatch(cfg) {
   if (!save.help) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
-  G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store();
+  G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store(); $('hud').classList.remove('swap');
   G.S = R.newMatch({ to: cfg.to, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
   resetScene(); G.res = null; MOUSE.on = false;
   G.mode = 'play'; showOnly(null); bodyMode(false, true);
@@ -1227,8 +1632,10 @@ function startMatch(cfg) {
   humTo(0.022);
 }
 function togglePause() { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
-function pause() { if (G.mode !== 'play') return; G.mode = 'pause'; showOnly('pauseOv'); keys = {}; PTR = {}; humTo(0); }
+// Online the match can't stop for one player: the menu opens over it and play goes on underneath.
+function pause() { if (G.mode !== 'play') return; G.mode = 'pause'; $('pRestart').hidden = netGame(); showOnly('pauseOv'); keys = {}; PTR = {}; if (!netGame()) humTo(0); }
 function resume() { if (G.mode !== 'pause') return; G.mode = 'play'; showOnly(null); humTo(0.022); }
+function rematch() { if (netGame()) netRematch(); else startMatch(G.cfg); }
 var helpBack = null;
 function openHelp(after) { helpBack = { mode: G.mode, after: after || null }; G.mode = 'help'; showOnly('helpOv'); }
 function closeHelp() {
@@ -1245,11 +1652,11 @@ function onEsc() {
 }
 function onEnter() {
   if (G.mode === 'menu') startMatch(cfgFor(save.lastMode || 'bot'));
-  else if (G.mode === 'over') startMatch(G.cfg);
+  else if (G.mode === 'over') rematch();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
 }
-document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play') pause(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play' && !netGame()) pause(); });
 
 function kmh(v) { return Math.round(v * 3.6); }
 function showOver() {
@@ -1257,6 +1664,7 @@ function showOver() {
   G.mode = 'over'; bodyMode(false, false); humTo(0);
   var t = $('winT');
   if (cfg.mode === 'bot') { t.textContent = w === 0 ? TX('You win!') : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : LVC[cfg.lvl]; }
+  else if (cfg.mode === 'online') { t.textContent = w === ON.seat ? TX('You win!') : TX('{p} wins!', { p: ON.oppName }); t.style.color = SEAT[w]; }
   else { t.textContent = TX('{p} wins!', { p: 'P' + (w + 1) }); t.style.color = SEAT[w]; }
   $('fA').textContent = S.score[0]; $('fB').textContent = S.score[1];
   $('fA').style.color = SEAT[0]; $('fB').style.color = cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[1];
@@ -1266,13 +1674,14 @@ function showOver() {
     note.textContent = (G.res && G.res.first ? TX('First win against {l}!', { l: TX(LVN[cfg.lvl]) }) + ' ' : '') + TX('Record vs {l}: {w}–{o}', { l: TX(LVN[cfg.lvl]), w: r[0], o: r[1] }) +
       (save.run > 1 ? ' · ' + TX('{n} wins in a row', { n: save.run }) : '');
     note.hidden = false;
-  } else note.hidden = true;
+  } else if (cfg.mode === 'online') { note.textContent = TX('Rematch starts when you both press it.'); note.hidden = false; }
+  else note.hidden = true;
   var mins = Math.floor(S.live / 60), secs = Math.round(S.live % 60);
   var rows = [['Goals', function (p) { return p.goals; }], ['Hard shots', function (p) { return p.shots; }], ['Saves', function (p) { return p.saves; }],
     ['Hardest hit', function (p) { return TX('{n} km/h', { n: kmh(p.top) }); }, function (p) { return p.top; }]];
   var tb = $('boxT'); tb.textContent = '';
   var hr = document.createElement('tr'); hr.appendChild(document.createElement('th'));
-  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : 'P' + (i + 1); th.style.color = i && cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[i]; hr.appendChild(th); }
+  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : cfg.mode === 'online' ? seatName(i) : 'P' + (i + 1); th.style.color = i && cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[i]; hr.appendChild(th); }
   tb.appendChild(hr);
   rows.forEach(function (row) {
     var tr = document.createElement('tr'), td = document.createElement('td'); td.textContent = TX(row[0]); tr.appendChild(td);
@@ -1310,9 +1719,13 @@ $('pKeys').addEventListener('click', function () { KB.open(); });
 $('resumeBtn').addEventListener('click', resume);
 $('pRestart').addEventListener('click', function () { startMatch(G.cfg); });
 $('pMenu').addEventListener('click', showMenu);
+$('joinRoom').addEventListener('click', joinPrivate);
+$('room').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); joinPrivate(); } });
+$('lobCopy').addEventListener('click', copyInvite);
+$('lobLeave').addEventListener('click', showMenu);
 $('pHelp').addEventListener('click', function () { openHelp(); });
 $('pMute').addEventListener('click', function () { audio(); setMute(!muted); });
-$('againBtn').addEventListener('click', function () { startMatch(G.cfg); });
+$('againBtn').addEventListener('click', rematch);
 $('oMenu').addEventListener('click', showMenu);
 if (L10) document.addEventListener('backroom:lang', function () { refreshMenu(); setMute(muted); });
 
@@ -1323,19 +1736,23 @@ function frame(now) {
   var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
   G.T += dt;
   pollPads();
-  var S = G.S, run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo);
+  var S = G.S, net = netGame(), run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || (net && G.mode === 'pause'));
+  if (net) netFrame(dt);
   if (run && G.intro > 0 && !G.demo) { G.intro -= dt; run = false; stepFX(dt); }
   if (run) {
     G.acc += dt; var n = 0;
     var i0 = G.demo ? null : inputFor(0), i1 = G.demo ? null : inputFor(1);
+    if (net) { var mine = G.mode === 'play' ? inputFor(ON.seat) : null; i0 = ON.seat === 0 ? mine : null; i1 = mine; }
     while (G.acc >= DT && n < 24) {
-      R.step(S, i0, i1);
-      if (S.ev.length) { onEvents(S.ev); S.ev.length = 0; }
+      // online: the host runs the match; the guest moves its own mallet and its own copy of the puck (see netFrame)
+      if (net && ON.seat === 1) guestStep(S, i1); else R.step(S, i0, net ? null : i1);
+      if (net && ON.seat === 0 && S.hitN !== ON.hn) { ON.hn = S.hitN; ON.lastHit = Net.now(); }
+      if (S.ev.length) { if (net && ON.seat === 0) netEvents(S.ev); onEvents(S.ev); S.ev.length = 0; }
       G.acc -= DT; n++;
     }
     if (n >= 24) G.acc = 0;
     var b = S.puck, sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-    G.trail.push({ x: b.x, y: b.y, sp: sp }); if (G.trail.length > 7) G.trail.shift();
+    G.trail.push({ x: b.x + ON.ox, y: b.y + ON.oy, sp: sp }); if (G.trail.length > 7) G.trail.shift();
     if (S.phase !== 'live') G.trail.length = 0;
     stepFX(dt);
     if (S.over) {
@@ -1363,6 +1780,10 @@ if (TEST) window.__gp = { G: G, R: R, V: V, save: save, start: startMatch, cfgFo
 layout();
 setMute(muted);
 showMenu();
+$('name').value = myName;
+// An invite (ascoding11.com/#gk-<code>) opens this page with #gk-<code>: fill in the room and point at its button.
+var invite = /^#gk-([a-z0-9-]{1,17})$/.exec(location.hash);
+if (invite) { $('room').value = invite[1]; setNetMsg(TX('You were invited to room gk-{c}. Press Play in room to join.', { c: invite[1] })); }
 requestAnimationFrame(frame);
 })();
 </script>
