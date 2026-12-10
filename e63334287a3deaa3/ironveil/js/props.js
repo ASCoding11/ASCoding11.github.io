@@ -8,12 +8,37 @@
   PR.seed = (s) => { rnd = MO.rng(s); };
   PR.lights = [];      // {x, y, z, c: [r,g,b], i, d}: practical lights the level turns into point lights
   PR.dry = [];         // boxes the rain does not fall in (under a roof)
-  PR.fires = [];       // {x, y, z, s}: places that burn
+  PR.fires = [];       // {x, y, z, s}: small fires (a hearth, a campfire: fx.js)
+  PR.burning = [];     // {x, y, z, s}: wrecks that burn with a column of smoke (weather.js lights them when the level is built)
+  PR.scorch = [];      // {x, y, z, r}: burnt places whose soot blackens what is round them (the first 8: tex.js)
+  PR.wear = [];        // {minX, minZ, maxX, maxZ, wear, burnt, top, seed}: how worn each building is (tex.js: MO.wear; level.js paints it)
+  PR.craters = [];     // {x, z, r}: shell holes (the snow round them is dirty with the earth they threw out: ground.js)
   const xf = MO.xf, PI = Math.PI, hyp = Math.hypot;
   const jit = (a) => (rnd() - 0.5) * a;
+  /* December 2026: everything added for wear, damage and wrecks takes its numbers from a stream of its own, seeded from
+     where it is, so the shared stream (rnd) is drawn exactly as before and nothing built after it moves */
+  const KEEP = { keepUV: true }, ku = (mt) => (mt === 'window' || mt === 'decal' ? KEEP : undefined);
+  /* a decal's seed (its vertex colour: the decal shader varies its shape by it), from where it is: until December 2026 the
+     shader took it from the world position of each pixel in half-metre cells, which drew a big mark as a grid of squares */
+  const dsd = (b, m, u, v) => { const e = m ? m.elements : null, f = b.base ? b.base.elements : null;
+    const s = Math.sin((e ? e[12] * 12.9898 + e[14] * 78.233 : 0) + (f ? f[12] * 3.71 + f[14] * 9.13 : 0) + (u || 0) * 5.3 + (v || 0) * 2.9 + 0.7) * 43758.5453; return 0.05 + 0.9 * (s - Math.floor(s)); };      // (a pane's and a decal's UVs carry their data: the builder must keep them)
+  const own = (x, z, k) => MO.rng((Math.imul(Math.round(x * 10), 73856093) ^ Math.imul(Math.round(z * 10), 19349663) ^ (k || 0x2545f491)) >>> 0);
   let LOW = false; MO.on('boot', () => { LOW = MO.R.Q.name === 'low'; });
+  /* December 2026, second pass: how worn a building is, for the weathering (tex.js). (x0, z0)-(x1, z1) its footprint in
+     the builder's frame (b.at), top the height of its walls; wear, burnt and seed 0 to 1 */
+  const wearBox = (b, x0, z0, x1, z1, top, wear, burnt, seed) => { let a = 1e9, c = -1e9, e = 1e9, f = -1e9;
+    for (const [px, pz] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) { const v = new THREE.Vector3(px, 0, pz); if (b.base) v.applyMatrix4(b.base); a = Math.min(a, v.x); c = Math.max(c, v.x); e = Math.min(e, v.z); f = Math.max(f, v.z); }
+    PR.wear.push({ minX: a, maxX: c, minZ: e, maxZ: f, wear: wear, burnt: burnt || 0, top: top, seed: seed }); };
+  /* shutters and doors are painted wood (tex.js: 'shutter', one material for every colour): the colour of each paint a
+     map names, as a colour scaled to that paint's own brightness, times k */
+  const SHC = {};
+  const paintCol = (name, k) => { if (!SHC[name]) { const p = MO.matInfo(name); if (!p || p.f !== 'paint' || p.c === undefined) return null;
+      const c = MO.lin(p.c), l = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b, sc = Math.pow(l / 0.065, 0.6) / l; SHC[name] = [c.r * sc, c.g * sc, c.b * sc]; }
+    const c = SHC[name]; return [c[0] * k, c[1] * k, c[2] * k]; };
 
   MO.on('boot', () => {
+    MO.addMat('window', MO.windowMat(), { noCast: true, whole: true });      // a pane with a room behind it (tex.js); one mesh for the map: a pane is two triangles
+    MO.addMat('decal', MO.decalMat(), { noCast: true, whole: true });      // soot, scorch, runs and stains laid on surfaces (tex.js)
     MO.addMat('window_lit', new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 1.75, 0.55) }), { noCast: true });
     MO.addMat('glow_warm', new THREE.MeshBasicMaterial({ color: new THREE.Color(9, 4.6, 1.3) }), { noCast: true });
     MO.addMat('glow_red', new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 0.5, 0.2) }), { noCast: true });
@@ -33,6 +58,7 @@
     for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, gone = rnd() < 0.06;
       if (!gone) b.add(LOW ? new THREE.BoxGeometry(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93) : MO.chamferBox(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93, 0.04), mat, xf(x1 + (x2 - x1) * u, h + 0.06, z1 + (z2 - z1) * u, jit(0.06), a + jit(0.05), jit(0.09)), 0.8 + rnd() * 0.4); }
     b.colSeg(x1, z1, x2, z2, t, 0, h + 0.13, 'stone');
+    { const q = own(mx, mz, 0x3f84d5b5); PR.wear.push({ seg: [x1, z1, x2, z2], t: t, wear: 0.45 + 0.5 * q(), burnt: 0, top: h + 0.2, seed: q() }); }      // (worn: tex.js)
   };
   /* a long lumpy mass along local z (len long, w its half width, hh its half height): a tube pushed in and out by
      noise along it and round it, its top rising and falling, its ends rounded off. rough is how lumpy (1 for leaves,
@@ -81,11 +107,16 @@
     b.colSeg(x1, z1, x2, z2, t * 0.75, 0, 1.15, 'dirt');
     b.colSeg(x1, z1, x2, z2, t * 0.7, 1.15, h - 0.2, 'leaf', true);
   };
+  /* a post-and-rail fence. Since the second pass it has had a war too: posts knocked askew, rails hanging off one nail
+     and broken ones in the grass (all from a stream of its own: the shared stream is drawn exactly as before) */
   PR.fence = (b, x1, z1, x2, z2) => {
-    const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 2.1));
-    for (let i = 0; i <= n; i++) { const u = i / n; b.box('planks_dark', 0.1, 1.25 + jit(0.1), 0.1, x1 + (x2 - x1) * u, 0.6, z1 + (z2 - z1) * u, { ry: a + jit(0.2), rz: jit(0.07), ch: 0.015, col: 0.8 + rnd() * 0.3 }); }
-    for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++) { if (rnd() < 0.08) continue; const u = (i + 0.5) / n;
-      b.box('planks_dark', 0.035, 0.11, len / n + 0.1, x1 + (x2 - x1) * u, 0.45 + k * 0.5 + jit(0.03), z1 + (z2 - z1) * u, { ry: a, rx: jit(0.03), ch: 0.01, col: 0.8 + rnd() * 0.3 }); }
+    const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 2.1)), q = own((x1 + x2) / 2, (z1 + z2) / 2, 0x1f83d9ab);
+    for (let i = 0; i <= n; i++) { const u = i / n, ph = 1.25 + jit(0.1), pry = a + jit(0.2), prz = jit(0.07), pc = 0.8 + rnd() * 0.3, lean = q() < 0.2 ? (q() - 0.5) * 0.7 : 0;
+      b.box('planks_dark', 0.1, ph, 0.1, x1 + (x2 - x1) * u, 0.6, z1 + (z2 - z1) * u, { ry: pry, rz: prz + lean, ch: 0.015, col: pc }); }
+    for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, rl = len / n + 0.1;
+      if (rnd() < 0.08) { if (q() < 0.6) b.box('planks_dark', 0.035, 0.11, rl * (0.5 + q() * 0.4), x1 + (x2 - x1) * u + (q() - 0.5) * 0.8, 0.03, z1 + (z2 - z1) * u + (q() - 0.5) * 0.8, { ry: a + (q() - 0.5) * 1.2, rz: PI / 2, ch: 0.01, col: 0.6 }); continue; }      // gone: broken, in the grass
+      const ry0 = 0.45 + k * 0.5 + jit(0.03), rx0 = jit(0.03), rc = 0.8 + rnd() * 0.3, hang = q() < 0.16 ? (q() < 0.5 ? -1 : 1) * Math.min(0.25 + q() * 0.35, Math.asin(Math.min(1, (ry0 - 0.05) / (0.95 * rl)))) : 0;      // one hanging off its nail (its low end above the grass)
+      b.box('planks_dark', 0.035, 0.11, rl, x1 + (x2 - x1) * u, ry0 - Math.abs(Math.sin(hang)) * rl * 0.45, z1 + (z2 - z1) * u, { ry: a, rx: rx0 + hang, ch: 0.01, col: rc }); }
     b.colSeg(x1, z1, x2, z2, 0.12, 0, 1.05, 'wood');
   };
   /* A tree at x, z, scale s (bare: no leaves). kind is the species: 'oak' (the default: three to five limbs from a fork
@@ -183,11 +214,11 @@
       const a = a0 + i * 6.283 / L + (q() - 0.5) * 0.8, d = reach * (0.7 + q() * 0.55), up = d * lift * (0.68 + q() * 0.3), y0 = fork - (q() * (apple ? 0.3 : 0.6)) * s;
       const ca = Math.cos(a), sa = Math.sin(a), ex = tx + ca * d, ey = y0 + up, ez = tz + sa * d;
       b.add(limb([[tx, y0, tz], [tx + ca * d * 0.45, y0 + up * 0.38, tz + sa * d * 0.45], [ex, ey, ez]], (apple ? 0.075 : 0.09) * s, 5), 'bark');
-      if (bare || q() < 0.5) { const b2 = a + (q() - 0.5) * 1.6, l2 = d * 0.5;
+      if (bare || PR.winter || q() < 0.5) { const b2 = a + (q() - 0.5) * 1.6, l2 = d * 0.5;
         b.add(limb([[tx + ca * d * 0.5, y0 + up * 0.45, tz + sa * d * 0.5], [tx + ca * d * 0.5 + Math.cos(b2) * l2, y0 + up * 0.45 + l2 * lift * 0.8, tz + sa * d * 0.5 + Math.sin(b2) * l2]], 0.05 * s, 4), 'bark'); }
       ends.push([ex, ey, ez]);
     }
-    if (bare) return;
+    if (bare || PR.winter) return;      // (in winter, PR.winter, a broadleaf stands bare: the shared stream's draws are as before)
     // the crown: a mass on the end of every limb, a core and one or two over it, big enough to run into each other
     const cy = fork + reach * lift * 0.75 + (apple ? 0.4 : 0.8) * s, top = cy + 1.7 * s, sh = (y) => 0.72 + 0.5 * MO.clamp((y - fork) / Math.max(0.5, top - fork), 0, 1);
     for (const [ex, ey, ez] of ends) {
@@ -280,14 +311,32 @@
   };
 
   // ---- buildings
-  function windowAt(b, x, y, z, ry, lit, mat) {       // on a wall face whose outward normal is +Z after ry
-    const m = xf(x, y, z, 0, ry, 0), put = (g, mt, lx, ly, lz, col, rry) => b.add(g, mt, m.clone().multiply(xf(lx, ly, lz, 0, rry || 0, 0)), col);
+  /* a window on a wall face whose outward normal is +Z after ry. Since December 2026 the pane is a room seen through
+     dirty, often broken glass (the window material, tex.js), not a flat dark or orange rectangle; and windows have had
+     a war: some boarded up, a shutter hanging off one hinge or gone, glass on the sill, dirty runs under the sill, now
+     and then a burnt room with soot over it. The shutters' draw from the shared stream is as before; everything else
+     takes its numbers from a stream of its own */
+  function windowAt(b, x, y, z, ry, lit, mat, wo) {
+    wo = wo || {}; const brn = wo.burnt || 0; if (brn) lit = false;      // (wo.burnt: the room behind it burnt out, 1, or 2 with the roof gone over it: tex.js)
+    const m = xf(x, y, z, 0, ry, 0), put = (g, mt, lx, ly, lz, col, rry, rrz) => b.add(g, mt, m.clone().multiply(xf(lx, ly, lz, 0, rry || 0, rrz || 0)), col, ku(mt));
+    const W0 = new THREE.Vector3(x, y, z); if (b.base) W0.applyMatrix4(b.base); const q = own(W0.x, W0.z, Math.round(W0.y * 7) + 0x51ed27);
     put(MO.chamferBox(1.3, 0.24, 0.16, 0.03), 'stone', 0, 0.82, 0.04, 1.25); put(MO.chamferBox(1.36, 0.1, 0.24, 0.02), 'stone', 0, -0.76, 0.07, 1.2);
-    put(new THREE.BoxGeometry(0.98, 1.44, 0.03), lit ? 'window_lit' : 'glass', 0, 0.02, 0.0);
-    put(new THREE.BoxGeometry(0.05, 1.44, 0.05), 'planks_dark', 0, 0.02, 0.02, 0.6); put(new THREE.BoxGeometry(0.98, 0.05, 0.05), 'planks_dark', 0, 0.25, 0.02, 0.6); put(new THREE.BoxGeometry(0.98, 0.05, 0.05), 'planks_dark', 0, -0.3, 0.02, 0.6);
-    const st = rnd();      // shutters: open flat, one ajar, or closed
-    if (st < 0.25 && !lit) { put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), mat, -0.25, 0.02, 0.06, 0.9); put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), mat, 0.25, 0.02, 0.06, 1.05); }
-    else { put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), mat, -0.78, 0.02, 0.05, 0.9, st < 0.5 ? 0.5 : 0); put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), mat, 0.78, 0.02, 0.05, 1.05, st > 0.8 ? -0.7 : 0); }
+    put(MO.paneGeo(0.98, 1.44, lit, brn), 'window', 0, 0.02, 0.012);
+    const fc = brn ? 0.22 : 0.6; put(new THREE.BoxGeometry(0.05, 1.44, 0.05), 'planks_dark', 0, 0.02, 0.03, fc); put(new THREE.BoxGeometry(0.98, 0.05, 0.05), 'planks_dark', 0, 0.25, 0.03, fc); put(new THREE.BoxGeometry(0.98, 0.05, 0.05), 'planks_dark', 0, -0.3, 0.03, fc);
+    // the shutters: painted wood (second pass: they were painted steel, chipped to rust), charred on a burnt house
+    const sm = paintCol(mat, 1) ? 'shutter' : mat, sc = (k) => (sm === 'shutter' ? paintCol(mat, k * (brn ? 0.25 : 1)) : k);
+    const st = rnd(), fate = q();      // shutters: open flat, one ajar, or closed; and what the war did to it
+    if (st < 0.25 && !lit && !brn) { put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), sm, -0.25, 0.02, 0.06, sc(0.9)); put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), sm, 0.25, 0.02, 0.06, sc(1.05)); }
+    else {
+      if (fate < 0.2 && !lit) for (let i = 0; i < 3; i++) put(LOW ? new THREE.BoxGeometry(1.3, 0.15, 0.035) : MO.chamferBox(1.3, 0.15, 0.035, 0.008), q() < 0.5 ? 'planks' : 'planks_dark', (q() - 0.5) * 0.1, 0.48 - i * 0.48 + (q() - 0.5) * 0.12, 0.08, 0.7 + q() * 0.4, 0, (q() - 0.5) * 0.3);      // boarded up
+      if (fate > 0.2 && fate < 0.34) put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), sm, -0.62, -0.18, 0.1, sc(0.85), 0.25, 0.5 + q() * 0.35);      // a shutter hanging off its lower hinge
+      else if (fate < 0.2 || fate > 0.44) put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), sm, -0.78, 0.02, 0.05, sc(0.9), st < 0.5 ? 0.5 : 0);
+      else b.add(new THREE.BoxGeometry(0.5, 1.46, 0.05), sm, m.clone().multiply(xf(-0.35 - q() * 0.9, -y + 0.035, 0.55 + q() * 1.1 + y * 0.12, -PI / 2 + (q() - 0.5) * 0.12, q() * 3, (q() - 0.5) * 0.1)), sc(0.75), ku(sm));      // (0.34 to 0.44) blown off: it lies in the street below
+      if (!(brn && q() < 0.45)) put(MO.chamferBox(0.5, 1.46, 0.05, 0.01), sm, 0.78, 0.02, 0.05, sc(1.05), st > 0.8 ? -0.7 : 0); }
+    if (q() < 0.5) for (let i = 0, n = 2 + Math.floor(q() * 4); i < n; i++) { const gw = 0.05 + q() * 0.09, gd = 0.04 + q() * 0.07, gx = (q() - 0.5) * 1.0, gz = 0.07 + q() * 0.1, gr = q() * 3; if (!LOW) put(new THREE.BoxGeometry(gw, 0.006, gd), 'glass', gx, -0.7, gz, 1, gr); }      // glass on the sill (not on Low; the same draws)
+    if (q() < 0.6) put(MO.decalGeo(2, 1.0, 0.95), 'decal', 0, -1.28, 0.035, dsd(b, m, 1));      // dirty runs under the sill
+    if (brn) put(MO.decalGeo(0, 1.9 + q() * 0.6, 2.6 + q() * 1.2), 'decal', 0, 1.45, 0.04, dsd(b, m, 2));      // the fire came out of it: soot up the wall
+    else if (!lit && q() < 0.13) put(MO.decalGeo(0, 1.7, 2.5), 'decal', 0, 1.35, 0.04, dsd(b, m, 2));      // a room that burnt: soot up the wall over it
     if (lit) { const p = new THREE.Vector3(0, 0, 1.1).applyMatrix4(b.base ? b.base.clone().multiply(m) : m); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.52, 0.2], i: 1.1, d: 9 }); }
   }
   function roof(b, w, d, h, rh, mat, over) {
@@ -296,28 +345,140 @@
     b.box(mat, w + over * 2, 0.16, sl, 0, h + rh / 2 + 0.02 - Math.sin(pitch) * over * 0.5, -(d / 2 + over) / 2 + 0.02, { rx: -pitch, ch: 0.03 });
     b.box(mat, w + over * 2 + 0.05, 0.14, 0.3, 0, h + rh + 0.06, 0, { ch: 0.05, col: 0.8 });
   }
-  /* a two-storey stone or plaster house; ry in quarter turns keeps its collider exact */
+  /* ---- December 2026: what the war did to the buildings. All of it in the building's own frame (b.at), with numbers
+     from q, a stream of the building's own. The second pass (the same month: walls still looked new) added roofs fallen
+     in, houses burnt out to their walls, shell holes you see into, corners shot away, chimneys broken off, shutters
+     blown into the street and painted wood peeling, and with them the wear of each building (MO.props.wear: tex.js) */
+  /* a ragged outline round the origin: n points, radius r, roughness k */
+  const ragged = (q, n, r, k) => { const p = []; for (let i = 0; i < n; i++) { const a = i / n * PI * 2, rr2 = r * (1 - k * 0.5 + k * q()); p.push([Math.cos(a) * rr2, Math.sin(a) * rr2 * 0.85]); } return p; };
+  /* a frame for a shape drawn flat on a wall: its x along (tx, tz), its y up, its z out along (nx, nz), at (px, py, pz) */
+  const onWall = (tx, tz, nx, nz, px, py, pz) => new THREE.Matrix4().makeBasis(new THREE.Vector3(tx, 0, tz), new THREE.Vector3(0, 1, 0), new THREE.Vector3(nx, 0, nz)).setPosition(px, py, pz);
+  /* a shell hole through a wall: you see into it (the window material draws the opening: the depth of the wall round
+     it, a burnt room behind, the sky in it too where the roof over it has gone, sky true); a ring of broken brick and
+     stone round it, chunks of the face standing proud, joists broken off in it upstairs, soot above. (lx, ly) on the
+     face at lz facing +Z after ry; r its radius */
+  function shellHole(b, q, lx, ly, lz, ry, r, sky) {
+    const m = xf(lx, ly, lz, 0, ry, 0), at = (g, mt, x, y, z, col, rx, rry, rz) => b.add(g, mt, m.clone().multiply(xf(x, y, z, rx || 0, rry || 0, rz || 0)), col, ku(mt));
+    const np = LOW ? 8 : 15, hole = ragged(q, np, r, 0.55); at(MO.holeGeo(hole, sky ? 2 : 1), 'window', 0, 0, 0.012);
+    const ring = ragged(q, np, r * 1.55, 0.5); at(MO.extrude(ring, 0.04, [hole.slice().reverse()]), 'rubble', 0, 0, 0.022, 0.85);      // the broken edge: brick and stone where the face came away
+    for (let i = 0, n = LOW ? 4 : 11; i < n; i++) { const a = q() * PI * 2, dd = r * (0.95 + q() * 0.7), s = 0.08 + q() * 0.16;
+      at(new THREE.BoxGeometry(s * 1.4, s, s * 0.8), q() < 0.5 ? 'stone' : 'rubble', Math.cos(a) * dd, Math.sin(a) * dd * 0.85, 0.04 + q() * 0.05, 0.8 + q() * 0.4, (q() - 0.5) * 0.6, q() * 3, (q() - 0.5) * 0.6); }      // (plain boxes: a bevel on a chunk this small is not seen, and on High it is 108 triangles)
+    if (ly > 2.6) for (let i = 0, n = 2 + Math.floor(q() * 2); i < n; i++) at(new THREE.BoxGeometry(0.07, 0.09, 0.45 + q() * 0.4), q() < 0.6 ? 'charcoal' : 'planks_dark', (q() - 0.5) * r * 1.1, -r * (0.15 + q() * 0.45), 0.06, 0.6, (q() - 0.5) * 0.5, (q() - 0.5) * 0.5, 0);      // joists broken off in it
+    at(MO.decalGeo(0, r * 3.4, r * 4.6), 'decal', 0, r * 1.25, 0.03, dsd(b, m, r));      // scorched round it, more above
+  }
+  /* rubble fallen at the foot of a wall (no collider: it lies low enough to walk over) at (lx, lz) in this frame */
+  function footRubble(b, q, lx, lz, r, mat) {
+    b.add(MO.blob(Math.floor(q() * 6)), 'rubble', xf(lx, -r * 0.08, lz, 0, q() * 6.28, 0, r, r * 0.3, r * 0.75), 0.85);
+    for (let i = 0, n = LOW ? 3 : 10; i < n; i++) { const a = q() * PI * 2, dd = r * (0.3 + q() * 1.2), s = 0.08 + q() * 0.18;
+      b.box(q() < 0.5 ? mat : 'rubble', s * 1.4, s * 0.55, s, lx + Math.cos(a) * dd, s * 0.25 + Math.max(0, r * 0.22 - dd * 0.2), lz + Math.sin(a) * dd * 0.6, { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.5, col: 0.75 + q() * 0.4 }); }
+    if (q() < 0.5) b.box(q() < 0.6 ? 'charcoal' : 'planks_dark', 0.13, 0.12, 1.4 + q() * 1.2, lx + (q() - 0.5) * r, 0.12, lz + (q() - 0.5) * 0.4, { ch: 0.02, ry: q() * 3, rx: (q() - 0.5) * 0.4, col: 0.7 });      // a beam in it
+  }
+  /* a hole in a pitched roof (the slab of roof() on side sd, +1 the front): slates gone, charred rafters across it, slates
+     fallen on the ground below the eaves */
+  function roofHole(b, q, w, d, h, rh, over, sd) {
+    const pitch = Math.atan2(rh, d / 2), sl = hyp(d / 2 + over, rh * (1 + over / (d / 2))), m = xf(0, h + rh / 2 + 0.02 - Math.sin(pitch) * over * 0.5, sd * ((d / 2 + over) / 2 - 0.02), sd * pitch, 0, 0);
+    const hx = (q() - 0.5) * (w - 2.5), ht = (q() - 0.3) * sl * 0.4, r = 0.7 + q() * 0.7, hole = ragged(q, 12, r, 0.6);
+    b.add(MO.extrude(hole, 0.02), 'void', m.clone().multiply(xf(hx, 0.085, ht, -PI / 2, 0, 0)));
+    for (let i = -1; i <= 1; i++) b.add(new THREE.BoxGeometry(0.11, 0.12, r * (2.0 + q() * 0.4)), 'charcoal', m.clone().multiply(xf(hx + i * r * 0.55 + (q() - 0.5) * 0.15, 0.04, ht + (q() - 0.5) * 0.3, 0, (q() - 0.5) * 0.2, 0)));
+    for (let i = 0, n = LOW ? 5 : 10; i < n; i++) b.box('slate', 0.3 + q() * 0.2, 0.025, 0.2 + q() * 0.15, hx + (q() - 0.5) * 3, 0.03, sd * (d / 2 + 0.6 + q() * 1.6), { ch: 0, ry: q() * 3, rx: (q() - 0.5) * 0.3, col: 0.7 + q() * 0.4 });
+  }
+  /* a pitched roof with a section fallen in on side sd (+1 the front), gw wide round gx along the ridge: the slates and
+     battens gone, the rafters still across the gap, charred, some broken off short, the dark of the attic under them, a
+     slab of roof hanging into it at one side, a batten or two across, and slates down in the street */
+  function brokenRoof(b, q, w, d, h, rh, mat, over, sd, gx, gw) {
+    const sl = hyp(d / 2 + over, rh * (1 + over / (d / 2))), pitch = Math.atan2(rh, d / 2), cy = h + rh / 2 + 0.02 - Math.sin(pitch) * over * 0.5, W = w + over * 2;
+    b.box(mat, W, 0.16, sl, 0, cy, -sd * ((d / 2 + over) / 2 - 0.02), { rx: -sd * pitch, ch: 0.03 });      // the other side, whole
+    const m = xf(0, cy, sd * ((d / 2 + over) / 2 - 0.02), sd * pitch, 0, 0), a1 = gx - gw / 2, c0 = gx + gw / 2;
+    if (a1 + W / 2 > 0.1) b.add(MO.chamferBox(a1 + W / 2, 0.16, sl, 0.03), mat, m.clone().multiply(xf((a1 - W / 2) / 2, 0, 0)));
+    if (W / 2 - c0 > 0.1) b.add(MO.chamferBox(W / 2 - c0, 0.16, sl, 0.03), mat, m.clone().multiply(xf((c0 + W / 2) / 2, 0, 0)));
+    b.box(mat, W + 0.05, 0.14, 0.3, 0, h + rh + 0.06, 0, { ch: 0.05, col: 0.8 });      // the ridge
+    b.add(new THREE.PlaneGeometry(gw + 0.1, sl * 0.94), 'void', m.clone().multiply(xf(gx, -0.07, 0.03 * sd, -PI / 2, 0, 0)));      // the dark of the attic
+    for (let x = a1 + 0.28; x < c0 - 0.12; x += LOW ? 0.8 : 0.55) { const k = q(); if (k < 0.12) continue; const l = k < 0.42 ? sl * (0.25 + q() * 0.4) : sl * 0.97, top = k < 0.27;      // rafters: whole, or broken off at the eaves or the ridge
+      b.add(new THREE.BoxGeometry(0.09, 0.13, l), 'charcoal', m.clone().multiply(xf(x, -0.02, top ? -sl / 2 + l / 2 : sl / 2 - l / 2, (q() - 0.5) * 0.12, 0, (q() - 0.5) * 0.05)), 0.8); }
+    for (let i = 0; i < 2; i++) { const bl = gw * (0.4 + q() * 0.55), bz = (q() - 0.5) * sl * 0.7;      // battens hanging on across it
+      b.add(new THREE.BoxGeometry(bl, 0.04, 0.05), q() < 0.5 ? 'charcoal' : 'planks_dark', m.clone().multiply(xf(gx + (q() < 0.5 ? -1 : 1) * (gw - bl) / 2, 0.05, bz, 0, 0, (q() - 0.5) * 0.25)), 0.6); }
+    b.add(new THREE.BoxGeometry(0.7 + q() * 0.5, 0.14, 1.0 + q() * 0.6), mat, m.clone().multiply(xf(a1 + 0.3, -0.25, (q() - 0.5) * sl * 0.4, 0.5 + q() * 0.4, 0.2, 0.35)), 0.75);      // a slab of roof hanging into the hole
+    for (let i = 0, n = LOW ? 4 : 12; i < n; i++) b.box('slate', 0.3 + q() * 0.2, 0.025, 0.2 + q() * 0.15, gx + (q() - 0.5) * gw * 1.4, 0.03, sd * (d / 2 + 0.5 + q() * 1.8), { ch: 0, ry: q() * 3, rx: (q() - 0.5) * 0.3, col: 0.7 + q() * 0.4 });
+  }
+  /* a house burnt out to its walls: no roof, the gables standing with their tops broken, the ridge beam and a few black
+     rafters left across or fallen in, the inside full of what came down (seen from above, from a tower), loose stones
+     along the tops of the walls */
+  function shellTop(b, q, w, d, h, rh, mat) {
+    const gable = [[-d / 2, 0], [d / 2, 0], [d * 0.18, rh * (0.55 + q() * 0.2)], [d * 0.04, rh * (0.75 + q() * 0.2)], [-d * 0.12, rh * (0.6 + q() * 0.3)], [-d * 0.3, rh * (0.35 + q() * 0.2)]];
+    for (const s of [-1, 1]) b.add(MO.extrude(gable, 0.45), mat, xf(s * (w / 2 - 0.225), h - 0.01, 0, 0, PI / 2, 0));
+    b.box('charcoal', w - 0.9, 0.06, d - 0.9, 0, h + 0.02, 0, { ch: 0 });      // what is left inside, charred
+    for (let i = 0, n = LOW ? 3 : 6; i < n; i++) b.add(MO.blob(Math.floor(q() * 6)), 'rubble', xf((q() - 0.5) * (w - 2), h + 0.05, (q() - 0.5) * (d - 2), 0, q() * 6, 0, 0.7 + q() * 0.8, 0.3, 0.6 + q() * 0.6), 0.6);
+    if (q() < 0.65) b.box('charcoal', w - 0.6, 0.2, 0.2, 0, h + rh * 0.62, 0, { ch: 0.02 });      // the ridge beam, if it held
+    for (let x = -w / 2 + 1.0; x < w / 2 - 0.8; x += 1.1 + q() * 0.8) { const k = q(); if (k < 0.35) continue;
+      for (const s of [-1, 1]) { if (k < 0.6 && s > 0) continue; const len = hyp(d / 2, rh * 0.62) * (k < 0.75 ? 0.5 + q() * 0.3 : 1);
+        b.box('charcoal', 0.1, 0.14, len, x + (q() - 0.5) * 0.2, h + rh * 0.31 - (k < 0.75 ? 0.15 : 0), s * d / 4, { ch: 0.01, rx: s * Math.atan2(rh * 0.62, d / 2) * (k < 0.75 ? 0.5 : 1), rz: (q() - 0.5) * 0.15, col: 0.8 }); } }
+    for (let i = 0, n = LOW ? 8 : 16; i < n; i++) { const e = q() < 0.5, s = q() < 0.5 ? -1 : 1, a = (q() - 0.5) * (e ? d : w) * 0.9, sz = 0.15 + q() * 0.2;      // loose along the wall tops
+      b.box(q() < 0.6 ? mat : 'rubble', sz * 1.4, sz * 0.7, sz, e ? s * (w / 2 - 0.2) : a, h + sz * 0.3, e ? a : s * (d / 2 - 0.2), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
+  }
+  /* a corner shot away: the face broken off round it on both walls (the stone under it showing), bits at its foot.
+     (sx, sz) which corner of a w by d house, y how high, r how far along each wall */
+  function chipCorner(b, q, w, d, sx, sz, y, r) {
+    const sh = ragged(q, LOW ? 6 : 11, r, 0.65).map((p) => [Math.abs(p[0]), p[1] * 1.3]);
+    b.add(MO.extrude(sh, 0.035), 'rubble', onWall(-sx, 0, 0, sz, sx * w / 2, y, sz * (d / 2 + 0.014)), 0.8);
+    b.add(MO.extrude(sh.map((p) => [p[0] * (0.7 + q() * 0.5), p[1]]), 0.035), 'rubble', onWall(0, -sz, sx, 0, sx * (w / 2 + 0.014), y, sz * d / 2), 0.8);
+    for (let i = 0, n = LOW ? 1 : 4; i < n; i++) { const s = 0.1 + q() * 0.16;
+      b.box(q() < 0.5 ? 'stone' : 'rubble', s * 1.4, s * 0.6, s, sx * (w / 2 + 0.3 + q() * 0.8), s * 0.25, sz * (d / 2 + 0.3 + q() * 0.8), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
+  }
+  /* a chimney stack at cx on a roof of height rh; broken: a shell took its top off (shorter, ragged, its pots gone, a
+     few bricks left on it and slid down the roof) */
+  function chimney(b, q, cx, h, rh, broken) {
+    if (!broken) { b.box('stone', 0.75, rh + 1.3, 0.75, cx, h + (rh + 1.3) / 2, 0, { ch: 0.04, col: 0.85 }); b.box('stone', 0.9, 0.14, 0.9, cx, h + rh + 1.3, 0, { ch: 0.03 });
+      b.cyl('paint_red', 0.11, 0.14, 0.4, cx - 0.16, h + rh + 1.55, 0, { seg: 8 }); b.cyl('paint_red', 0.11, 0.14, 0.4, cx + 0.16, h + rh + 1.55, 0, { seg: 8 }); return; }
+    const hh = rh + 0.15 + q() * 0.55; b.box('stone', 0.75, hh, 0.75, cx, h + hh / 2, 0, { ch: 0.04, col: 0.8 });
+    for (let i = 0; i < 4; i++) b.box(q() < 0.5 ? 'stone' : 'rubble', 0.22 + q() * 0.2, 0.12 + q() * 0.22, 0.2 + q() * 0.2, cx + (q() - 0.5) * 0.5, h + hh + 0.05, (q() - 0.5) * 0.5, { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.7, col: 0.7 });
+    b.add(MO.decalGeo(0, 0.9, 1.4), 'decal', xf(cx, h + hh - 0.5, 0.385, 0, 0, 0), dsd(b, null, cx, hh), KEEP);
+  }
+  /* the damage one house took, picked from q: shell holes (in the band between the floors on the long walls, where they
+     miss the windows; bigger ones off to one side on an end wall that shows), with rubble below, soot, its corners shot
+     away. o: { wear, burnt, sky (the roof is gone over its upper floor), ends (which end walls show: see PR.house) } */
+  function damage(b, q, w, d, h, rh, mat, door, o) {
+    const wear = o.wear, n = (q() < 0.45 + 0.3 * wear ? 1 : 0) + (wear > 0.6 && q() < 0.5 ? 1 : 0);
+    for (let k = 0; k < n; k++) { const sd = q() < 0.5 ? 1 : -1; let hx = (q() - 0.5) * (w - 2.6); const r = 0.3 + q() * 0.13, hy = 3.0 + q() * 0.14;
+      if (sd > 0 && door !== undefined && Math.abs(hx - door) < 1.5) hx = MO.clamp(door + (hx < door ? -1.6 : 1.6), -w / 2 + 1.2, w / 2 - 1.2);      // (the rubble not in front of the door)
+      shellHole(b, q, hx, hy, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, r, false); footRubble(b, q, hx + (q() - 0.5), sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); }
+    for (const e of ['r', 'l']) if ((o.ends || '').indexOf(e) >= 0 && q() < 0.25 + 0.45 * wear) { const s = e === 'r' ? 1 : -1, r = 0.45 + q() * 0.3, hz = (q() < 0.5 ? -1 : 1) * (1.12 + r + q() * Math.max(0, d / 2 - 1.4 - 2 * r)), hy = 1.9 + q() * 2.6;      // (clear of the end's windows, in its middle)
+      shellHole(b, q, s * (w / 2 + 0.002), hy, hz, s * PI / 2, r, o.sky && hy > 3); footRubble(b, q, s * (w / 2 + 0.7), hz + (q() - 0.5), 0.9 + q() * 0.6, mat); }
+    if (q() < 0.3 || o.burnt > 0.3) { const sd = q() < 0.5 ? 1 : -1, hx = door !== undefined && sd > 0 ? door : (q() - 0.5) * (w - 2);      // the ground floor burnt: soot up the face from a doorway or a window
+      b.add(MO.decalGeo(0, 2.4, 4.0), 'decal', xf(hx, 2.1, sd * (d / 2 + 0.03), 0, sd > 0 ? 0 : PI, 0), dsd(b, null, hx, sd), KEEP); }
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.2 + 0.55 * wear) chipCorner(b, q, w, d, sx, sz, 0.8 + q() * (h - 1.8), 0.35 + q() * 0.55);
+  }
+  /* a two-storey stone or plaster house; ry in quarter turns keeps its collider exact. How it has worn (December 2026,
+     second pass) comes from a stream of its own unless o says: o.wear and o.burnt (0 to 1; one house in seven burns),
+     o.cave (a section of its roof fallen in: more likely the more worn or burnt it is), o.shell (burnt out to its walls,
+     no roof: its collider stops at the tops of the walls) */
   PR.house = (b, x, z, ry, w, d, o) => {
     o = o || {}; const h = o.h || 5.6, rh = o.rh || d * 0.42, mat = o.mat || 'stone', sh = o.shutter || 'paint_blue', lit = o.lit || [];
+    const qw = own(x, z, 0x2c1b3c6d), wear = o.wear !== undefined ? o.wear : 0.3 + 0.7 * qw(), qb = qw(), burnt = o.burnt !== undefined ? o.burnt : (qb < 0.14 ? 0.6 + 0.4 * qw() : 0), shell = !!o.shell;
+    const cave = !shell && (o.cave !== undefined ? o.cave : qw() < 0.12 + 0.4 * burnt + 0.2 * wear), cs = qw() < 0.5 ? 1 : -1, cg = Math.min(w - 2.2, 2.2 + qw() * 2.4), cx = (qw() - 0.5) * (w - cg - 1.8);
     b.at(x, 0, z, ry);
     b.box(mat, w, h, d, 0, h / 2, 0, { ch: 0.04 });
     b.box('stone', w + 0.14, 0.55, d + 0.14, 0, 0.27, 0, { ch: 0.04, col: 0.8 });
-    b.add(MO.extrude([[-d / 2, 0], [d / 2, 0], [0, rh]], w - 0.02), mat, xf(0, h - 0.01, 0, 0, PI / 2, 0));
-    roof(b, w, d, h, rh, 'slate', 0.4);
+    if (shell) shellTop(b, qw, w, d, h, rh, mat);
+    else { b.add(MO.extrude([[-d / 2, 0], [d / 2, 0], [0, rh]], w - 0.02), mat, xf(0, h - 0.01, 0, 0, PI / 2, 0)); if (cave) brokenRoof(b, qw, w, d, h, rh, 'slate', 0.4, cs, cx, cg); else roof(b, w, d, h, rh, 'slate', 0.4); }
+    const b1 = burnt > 0 ? 1 : 0, b2 = (sd, wx) => (!b1 ? 0 : shell || (cave && sd === cs && Math.abs(wx - cx) < cg / 2 + 0.7) ? 2 : 1);      // (a room upstairs under the gap, or in a shell, has the sky over it)
     let k = 0; const cols = Math.max(2, Math.floor(w / 2.7));
     for (let f = 0; f < 2; f++) for (let c = 0; c < cols; c++) { const wx = (c + 0.5) / cols * w - w / 2, wy = 1.75 + f * 2.5;
-      if (!(f === 0 && c === (o.door === undefined ? Math.floor(cols / 2) : o.door))) windowAt(b, wx, wy, d / 2, 0, lit.indexOf(k) >= 0, sh); k++;
-      windowAt(b, wx, wy, -d / 2, PI, lit.indexOf(k) >= 0, sh); k++; }
+      if (!(f === 0 && c === (o.door === undefined ? Math.floor(cols / 2) : o.door))) windowAt(b, wx, wy, d / 2, 0, lit.indexOf(k) >= 0, sh, { burnt: f ? b2(1, wx) : b1 }); k++;
+      windowAt(b, wx, wy, -d / 2, PI, lit.indexOf(k) >= 0, sh, { burnt: f ? b2(-1, wx) : b1 }); k++; }
     const ends = o.ends === undefined ? 'lr' : (o.ends || '');      // o.ends: which gable ends have windows ('r' the +X end, 'l' the -X end; '' for a house in the middle of a terrace)
-    for (let f = 0; f < 2; f++) { if (ends.indexOf('r') >= 0) windowAt(b, w / 2, 1.75 + f * 2.5, 0, PI / 2, lit.indexOf(k) >= 0, sh); k++; if (ends.indexOf('l') >= 0) windowAt(b, -w / 2, 1.75 + f * 2.5, 0, -PI / 2, lit.indexOf(k) >= 0, sh); k++; }
-    const dx = ((o.door === undefined ? Math.floor(cols / 2) : o.door) + 0.5) / cols * w - w / 2;
-    b.box('planks_dark', 1.05, 2.15, 0.1, dx, 1.08, d / 2 + 0.02, { ch: 0.015, col: 0.75 }); b.box('stone', 1.5, 0.26, 0.2, dx, 2.3, d / 2 + 0.05, { ch: 0.03, col: 1.25 });
+    for (let f = 0; f < 2; f++) { if (ends.indexOf('r') >= 0) windowAt(b, w / 2, 1.75 + f * 2.5, 0, PI / 2, lit.indexOf(k) >= 0, sh, { burnt: f && shell ? 2 : b1 }); k++; if (ends.indexOf('l') >= 0) windowAt(b, -w / 2, 1.75 + f * 2.5, 0, -PI / 2, lit.indexOf(k) >= 0, sh, { burnt: f && shell ? 2 : b1 }); k++; }
+    const dx = ((o.door === undefined ? Math.floor(cols / 2) : o.door) + 0.5) / cols * w - w / 2, DC = ['paint_red', 'paint_blue', 'paint_olive', 'paint_dark', 'paint_tan'], dp = qw();
+    if (burnt > 0.5) { b.box('void', 1.05, 2.15, 0.02, dx, 1.08, d / 2 + 0.01, { ch: 0 }); b.box('charcoal', 1.0, 2.0, 0.07, dx - 0.5 + Math.cos(1.2) * 0.5, 1.02, d / 2 + 0.04 + Math.sin(1.2) * 0.5, { ch: 0.01, ry: -1.2, rz: 0.05 }); }      // burnt through: a charred door hanging open on the dark
+    else if (dp < 0.5) b.box('shutter', 1.05, 2.15, 0.1, dx, 1.08, d / 2 + 0.02, { ch: 0.015, col: paintCol(DC[Math.floor(qw() * DC.length)], 0.85) });      // a painted door, the paint peeling
+    else b.box('planks_dark', 1.05, 2.15, 0.1, dx, 1.08, d / 2 + 0.02, { ch: 0.015, col: 0.75 });
+    b.box('stone', 1.5, 0.26, 0.2, dx, 2.3, d / 2 + 0.05, { ch: 0.03, col: 1.25 });
     b.box('stone', 0.2, 2.2, 0.16, dx - 0.64, 1.1, d / 2 + 0.04, { ch: 0.03, col: 1.2 }); b.box('stone', 0.2, 2.2, 0.16, dx + 0.64, 1.1, d / 2 + 0.04, { ch: 0.03, col: 1.2 });
-    b.box('stone', 1.6, 0.16, 0.5, dx, 0.08, d / 2 + 0.25, { ch: 0.03 }); b.box('brass', 0.03, 0.12, 0.05, dx + 0.38, 1.05, d / 2 + 0.08, { ch: 0.01 });
-    for (let c = 0; c < (o.chimneys || 1); c++) { const cx = (c ? -1 : 1) * (w / 2 - 0.7);
-      b.box('stone', 0.75, rh + 1.3, 0.75, cx, h + (rh + 1.3) / 2, 0, { ch: 0.04, col: 0.85 }); b.box('stone', 0.9, 0.14, 0.9, cx, h + rh + 1.3, 0, { ch: 0.03 });
-      b.cyl('paint_red', 0.11, 0.14, 0.4, cx - 0.16, h + rh + 1.55, 0, { seg: 8 }); b.cyl('paint_red', 0.11, 0.14, 0.4, cx + 0.16, h + rh + 1.55, 0, { seg: 8 }); }
-    b.col(0, (h + rh * 0.6) / 2, 0, w, h + rh * 0.6, d, 'stone');
+    b.box('stone', 1.6, 0.16, 0.5, dx, 0.08, d / 2 + 0.25, { ch: 0.03 }); if (burnt <= 0.5) b.box('brass', 0.03, 0.12, 0.05, dx + 0.38, 1.05, d / 2 + 0.08, { ch: 0.01 });
+    if (burnt > 0) b.add(MO.decalGeo(0, 2.2, 3.4), 'decal', xf(dx, 3.0, d / 2 + 0.035, 0, 0, 0), dsd(b, null, dx, 7), KEEP);      // soot up from the door
+    for (let c = 0; c < (o.chimneys || 1); c++) chimney(b, qw, (c ? -1 : 1) * (w / 2 - 0.7), h, rh, qw() < 0.12 + 0.35 * wear + 0.3 * burnt);
+    damage(b, own(x, z, 0x1b873593), w, d, h, rh, mat, dx, { wear: wear, burnt: burnt, sky: shell || (cave && burnt > 0), ends: ends });      // December 2026: shell holes, soot, corners shot away (its own numbers)
+    if (shell) b.col(0, h / 2, 0, w, h, d, 'stone'); else b.col(0, (h + rh * 0.6) / 2, 0, w, h + rh * 0.6, d, 'stone');
+    wearBox(b, -w / 2, -d / 2, w / 2, d / 2, h, Math.min(1, wear + 0.3 * burnt), burnt, qw());
     b.at();
   };
   /* a farmhouse you fight through. The ground floor is rooms (stone walls, a plank floor, a beamed ceiling); the upper floor
@@ -328,6 +489,8 @@
      a lamp hangs, [x, z] each. Use quarter turns for ry so the colliders stay exact. */
   PR.farmhouse = (b, x, z, ry, w, d, o) => {
     o = o || {}; const h = o.h || 5.6, rh = d * 0.42, T = 0.45, H1 = 2.7, SILL = 1.05, TOP = 2.15, mat = o.mat || 'stone', sh = o.shutter || 'paint_blue', lit = o.lit || [];
+    // how it has worn (second pass): a house that is fought through is well worn; o.wear and o.burnt as for PR.house
+    const qw = own(x, z, 0x4a7484aa), wear = o.wear !== undefined ? o.wear : 0.55 + 0.45 * qw(), burnt = o.burnt || 0, SM = paintCol(sh, 1) ? 'shutter' : sh, shc = (k) => paintCol(sh, k) || k;
     b.at(x, 0, z, ry);
     // one wall along x (at z = c) or along z (at x = c) from a0 to a1, with its holes; out: which way is outside (0: an inner wall)
     const run = (ax, c, a0, a1, holes, out, th, top) => { th = th || T; top = top || h;
@@ -340,7 +503,7 @@
         trim('stone', g[0], TOP + 0.13, th / 2 + 0.03, g[1] + 0.5, 0.26, 0.16, 1.25);                                                  // lintel
         for (const q of [-1, 1]) trim('stone', g[0] + q * (g[1] / 2 + 0.1), (g[2] ? 0 : SILL) / 2 + TOP / 2, th / 2 + 0.02, 0.2, TOP - (g[2] ? 0 : SILL), 0.12, 1.2);      // jambs
         if (g[2]) trim('stone', g[0], 0.07, th / 2 + 0.2, g[1] + 0.3, 0.14, 0.5, 1);                                                    // doorstep
-        else { trim('stone', g[0], SILL + 0.04, th / 2 + 0.06, g[1] + 0.26, 0.1, 0.26, 1.2); for (const q of [-1, 1]) trim(sh, g[0] + q * (g[1] / 2 + 0.36), (SILL + TOP) / 2, th / 2 + 0.04, 0.5, TOP - SILL, 0.05, q > 0 ? 1.05 : 0.9); } }      // sill, shutters open flat
+        else { trim('stone', g[0], SILL + 0.04, th / 2 + 0.06, g[1] + 0.26, 0.1, 0.26, 1.2); for (const q of [-1, 1]) trim(SM, g[0] + q * (g[1] / 2 + 0.36), (SILL + TOP) / 2, th / 2 + 0.04, 0.5, TOP - SILL, 0.05, shc(q > 0 ? 1.05 : 0.9)); } }      // sill, shutters open flat (painted wood, peeling)
       part(at, a1, 0, top); };
     const side = (k) => (o.open || []).filter((q) => q[0] === k).map((q) => q.slice(1));
     run('x', d / 2 - T / 2, -w / 2, w / 2, side('f'), 1); run('x', -d / 2 + T / 2, -w / 2, w / 2, side('b'), -1);
@@ -350,17 +513,20 @@
     b.box('planks', w - 2 * T + 0.1, 0.1, d - 2 * T + 0.1, 0, H1 + 0.05, 0, { ch: 0, col: 0.4 });                                       // ceiling, its beams
     for (let i = 0; i < 6; i++) b.box('planks_dark', 0.18, 0.2, d - 2 * T, -w / 2 + (i + 0.5) * w / 6, H1 - 0.1, 0, { ch: 0.02, col: 0.5 });
     b.col(0, (H1 + 0.1 + h + rh * 0.6) / 2, 0, w, h + rh * 0.6 - H1 - 0.1, d, 'stone');                                                 // everything above the ceiling is solid
-    b.add(MO.extrude([[-d / 2, 0], [d / 2, 0], [0, rh]], w - 0.02), mat, xf(0, h - 0.01, 0, 0, PI / 2, 0)); roof(b, w, d, h, rh, 'slate', 0.4);
-    let k = 0; const cols = Math.max(2, Math.floor(w / 2.7));                                                                           // the upper windows, as on the other houses
-    for (let c = 0; c < cols; c++) { const wx = (c + 0.5) / cols * w - w / 2; windowAt(b, wx, 4.25, d / 2, 0, lit.indexOf(k) >= 0, sh); k++; windowAt(b, wx, 4.25, -d / 2, PI, lit.indexOf(k) >= 0, sh); k++; }
-    windowAt(b, w / 2, 4.25, 0, PI / 2, false, sh); windowAt(b, -w / 2, 4.25, 0, -PI / 2, false, sh);
-    for (let c = 0; c < (o.chimneys || 1); c++) { const cx = (c ? -1 : 1) * (w / 2 - 0.7);
-      b.box('stone', 0.75, rh + 1.3, 0.75, cx, h + (rh + 1.3) / 2, 0, { ch: 0.04, col: 0.85 }); b.box('stone', 0.9, 0.14, 0.9, cx, h + rh + 1.3, 0, { ch: 0.03 });
-      b.cyl('paint_red', 0.11, 0.14, 0.4, cx - 0.16, h + rh + 1.55, 0, { seg: 8 }); b.cyl('paint_red', 0.11, 0.14, 0.4, cx + 0.16, h + rh + 1.55, 0, { seg: 8 }); }
+    b.add(MO.extrude([[-d / 2, 0], [d / 2, 0], [0, rh]], w - 0.02), mat, xf(0, h - 0.01, 0, 0, PI / 2, 0));
+    const cave = !!o.cave, cs = qw() < 0.5 ? 1 : -1, cg = Math.min(w - 2.2, 2.4 + qw() * 1.8), cx0 = (qw() - 0.5) * (w - cg - 1.8);      // o.cave: a section of the roof fallen in
+    if (cave) brokenRoof(b, qw, w, d, h, rh, 'slate', 0.4, cs, cx0, cg); else roof(b, w, d, h, rh, 'slate', 0.4);
+    let k = 0; const cols = Math.max(2, Math.floor(w / 2.7)), ub = (sd, wx) => (!burnt ? 0 : cave && sd === cs && Math.abs(wx - cx0) < cg / 2 + 0.7 ? 2 : 1);      // the upper windows, as on the other houses
+    for (let c = 0; c < cols; c++) { const wx = (c + 0.5) / cols * w - w / 2; windowAt(b, wx, 4.25, d / 2, 0, lit.indexOf(k) >= 0, sh, { burnt: ub(1, wx) }); k++; windowAt(b, wx, 4.25, -d / 2, PI, lit.indexOf(k) >= 0, sh, { burnt: ub(-1, wx) }); k++; }
+    windowAt(b, w / 2, 4.25, 0, PI / 2, false, sh, { burnt: burnt ? 1 : 0 }); windowAt(b, -w / 2, 4.25, 0, -PI / 2, false, sh, { burnt: burnt ? 1 : 0 });
+    for (let c = 0; c < (o.chimneys || 1); c++) chimney(b, qw, (c ? -1 : 1) * (w / 2 - 0.7), h, rh, qw() < 0.15 + 0.35 * wear);
+    { const q = own(x, z, 0x5be0cd19); for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.25 + 0.5 * wear) chipCorner(b, q, w, d, sx, sz, 0.7 + q() * (h - 1.6), 0.35 + q() * 0.5);      // corners shot away
+      if (q() < 0.5 + 0.4 * wear) { const sd = q() < 0.5 ? 1 : -1, hx = (q() - 0.5) * (w - 3); shellHole(b, q, hx, 2.98 + q() * 0.12, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, 0.3 + q() * 0.14, false); footRubble(b, q, hx, sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); } }      // a shell hole upstairs
     for (const q of o.lamps || []) { b.cyl('steel_dark', 0.006, 0.006, H1 - 2.25, q[0], (H1 + 2.25) / 2, q[1], { seg: 4 }); b.cyl('paint_dark', 0.16, 0.04, 0.1, q[0], 2.25, q[1], { seg: 10 }); b.sph('glow_warm', 0.05, q[0], 2.17, q[1], { seg: 6, seg2: 4 });
       const p = new THREE.Vector3(q[0], 2.0, q[1]).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.55, 0.2], i: 1.9, d: 9 }); }
     const c0 = new THREE.Vector3(-w / 2, 0, -d / 2).applyMatrix4(b.base), c1 = new THREE.Vector3(w / 2, 0, d / 2).applyMatrix4(b.base);
-    PR.dry.push({ minX: Math.min(c0.x, c1.x), maxX: Math.max(c0.x, c1.x), minZ: Math.min(c0.z, c1.z), maxZ: Math.max(c0.z, c1.z), maxY: h + rh });
+    PR.dry.push({ minX: Math.min(c0.x, c1.x), maxX: Math.max(c0.x, c1.x), minZ: Math.min(c0.z, c1.z), maxZ: Math.max(c0.z, c1.z), maxY: h + rh, y: H1 + 0.25 });      // (y: under the ceiling no rain or snow falls: tex.js, weather.js)
+    wearBox(b, -w / 2, -d / 2, w / 2, d / 2, h, wear, burnt, qw());
     b.at();
   };
   /* an open-fronted barn you can walk into: stone base, plank walls, a wide doorway on +Z */
@@ -380,7 +546,8 @@
     b.col(-2.6, 2, 0.5, 0.28, 4, 0.28, 'wood'); b.col(2.6, 2, 0.5, 0.28, 4, 0.28, 'wood');
     PR.haystack(b, -w / 2 + 2.2, -d / 2 + 1.7, 3); PR.haystack(b, -w / 2 + 2.0, 1.2, 2); PR.crate(b, w / 2 - 1.6, 0, -d / 2 + 1.4, 0.3, 1.1); PR.crate(b, w / 2 - 1.5, 0, -0.6, 0.1, 0.9); PR.barrel(b, w / 2 - 1.4, 1.2);
     const c0 = new THREE.Vector3(-w / 2, 0, -d / 2).applyMatrix4(b.base), c1 = new THREE.Vector3(w / 2, 0, d / 2).applyMatrix4(b.base);
-    PR.dry.push({ minX: Math.min(c0.x, c1.x), maxX: Math.max(c0.x, c1.x), minZ: Math.min(c0.z, c1.z), maxZ: Math.max(c0.z, c1.z), maxY: h + rh });
+    PR.dry.push({ minX: Math.min(c0.x, c1.x), maxX: Math.max(c0.x, c1.x), minZ: Math.min(c0.z, c1.z), maxZ: Math.max(c0.z, c1.z), maxY: h + rh, y: h });
+    { const q = own(x, z, 0x6c44198c); wearBox(b, -w / 2, -d / 2, w / 2, d / 2, h, 0.55 + 0.45 * q(), 0, q()); }      // (worn: tex.js)
     const lp = new THREE.Vector3(0, 3.3, 0.6).applyMatrix4(b.base); b.cyl('steel_dark', 0.01, 0.01, 0.9, 0, 3.9, 0.6, { seg: 4 }); b.sph('glow_warm', 0.07, 0, 3.4, 0.6, { seg: 6, seg2: 4 }); b.cyl('paint_dark', 0.2, 0.05, 0.12, 0, 3.5, 0.6, { seg: 10 });
     PR.lights.push({ x: lp.x, y: lp.y, z: lp.z, c: [1, 0.5, 0.18], i: 2.2, d: 13 });
     b.at();
@@ -401,6 +568,7 @@
     b.box('stone', W, 7.5, 0.8, 0, 3.75, -3.2 - L, { ch: 0.05 }); b.col(0, 3.75, -3.2 - L, W, 7.5, 0.8, 'stone');
     for (let i = 0; i < 9; i++) { const rx = jit(W - 2.5), rz = -5 - rnd() * (L - 4), s2 = 0.4 + rnd() * 0.7; b.box('stone', s2 * 1.3, s2 * 0.7, s2, rx, s2 * 0.3, rz, { ch: 0.08, ry: rnd() * 3, rz: jit(0.5), col: 0.7 + rnd() * 0.4 }); }
     b.col(0, 0.25, -11, 5, 0.5, 9, 'stone'); void u;
+    wearBox(b, -3.5, -3.5, 3.5, 3.5, 12.5, 0.8, 0.15, 0.37); wearBox(b, -W / 2 - 0.4, -3.2 - L - 0.4, W / 2 + 0.4, -3.2, 6.5, 1, 0.55, 0.61);      // (worn; the nave shelled and burnt: tex.js)
     b.at();
   };
   PR.grave = (b, x, z, ry) => {
@@ -529,8 +697,8 @@
     for (const s of [3.2, 4.2, 5.2]) b.box('concrete', 0.9, 0.31, 2.62, s, 1.6 - (s - 5.2 + 5.2) * 0.22 + 1.14 - 0.0, 2.2 - (s - 5.2) * 0.15, { ch: 0.1, rz: -0.22, ry: 0.15, col: s === 4.2 ? 0.25 : 2.4 });
     for (let i = 0; i < 7; i++) b.box('planks', 0.5 + rnd(), 0.06, 0.2 + rnd() * 0.4, jit(5), 0.05, -1.5 + jit(3), { ry: rnd() * 3, rx: jit(0.3), ch: 0.01, col: 0.7 });
     b.col(0, 1.0, 2.5, 2.2, 2.0, 7.4, 'wood'); b.col(0, 0.9, -5.2, 2.2, 1.8, 5.8, 'wood'); b.col(5, 0.9, 2.2, 9, 1.8, 2.4, 'wood');
-    const f = new THREE.Vector3(0.4, 0.9, -1.3).applyMatrix4(b.base); PR.fires.push({ x: f.x, y: f.y, z: f.z, s: 1.5 }); PR.lights.push({ x: f.x, y: f.y + 0.9, z: f.z, c: [1, 0.42, 0.1], i: 6, d: 26, flicker: 1 });
-    b.at(); };
+    const f = new THREE.Vector3(0.4, 0.9, -1.3).applyMatrix4(b.base);
+    b.at(); PR.blaze(b, f.x, f.y, f.z, 1.7); };      // (December 2026: the wrecks' fire, with its column of smoke; it was the small flames of fx.js)
   /* a parachute caught in a tree at x, z: the canopy hangs off the branches, lines down to a kit bag */
   PR.chute = (b, x, z) => {
     const g = new THREE.SphereGeometry(2.6, 14, 8, 0, PI * 2, 0, PI * 0.55), p = g.attributes.position;
@@ -575,8 +743,12 @@
      height), blow(instant), mend()} for a target t at its position. */
   const darken = (group, k) => group.traverse((o) => { if (o.isMesh && !o.userData.burnt) { o.userData.burnt = 1; const c = o.geometry.attributes.color; if (c) { o.userData.orig = c.array.slice(); for (let i = 0; i < c.count; i++) c.setXYZ(i, c.getX(i) * k, c.getY(i) * k * 0.95, c.getZ(i) * k * 0.95); c.needsUpdate = true; } } });
   const undarken = (group) => group.traverse((o) => { if (o.isMesh && o.userData.burnt) { o.userData.burnt = 0; const c = o.geometry.attributes.color; c.array.set(o.userData.orig); c.needsUpdate = true; } });
-  const burn = (t, y, s) => { if (!t.fire) { t.fire = { x: t.x, y: y, z: t.z, s: s }; PR.fires.push(t.fire); } };
-  const unburn = (t) => { if (t.fire) { const i = PR.fires.indexOf(t.fire); if (i >= 0) PR.fires.splice(i, 1); t.fire = null; } };
+  /* a target that blows burns: since December 2026 with the wrecks' fire (weather.js: layered flames, embers, a column of
+     smoke, a flickering light), a little bigger than its old flames; the old small fire (fx.js) if that is not there */
+  const burn = (t, y, s) => { if (t.fire) return; const W = MO.weather;
+    if (W && W.fire) t.fire = W.fire(t.x, y, t.z, s * 1.25, { smoke: 0.8 }); else { t.fire = { x: t.x, y: y, z: t.z, s: s }; PR.fires.push(t.fire); } };
+  const unburn = (t) => { if (!t.fire) return; const W = MO.weather;
+    if (W && W.fires.indexOf(t.fire) >= 0) W.unfire(t.fire); else { const i = PR.fires.indexOf(t.fire); if (i >= 0) PR.fires.splice(i, 1); } t.fire = null; };
   PR.target = {
     flak: (t) => { const f = PR.flak();
       return { group: f.group, r: 0.75, h: 1.7, my: 2.3,
@@ -599,20 +771,64 @@
     if (!o.noCol) for (let i = 0; i < n; i++) { if (o.gap && o.gap(i)) continue; const u0 = i / n, u1 = (i + 1) / n;
       b.colSeg(x1 + (x2 - x1) * u0, z1 + (z2 - z1) * u0, x1 + (x2 - x1) * u1, z1 + (z2 - z1) * u1, 0.16, 0, 2.6, 'metal'); b.colliders[b.colliders.length - 1].thin = true; }
   };
-  /* a wooden barrack hut on blocks, tar-paper roof, door on +Z, windows; lit: list of lit window indices */
+  /* icicles along an eave (second pass, the winter map): from x -w/2 to w/2 at local z, hanging from y, most short, a few
+     long; their numbers from q */
+  let icicle = null;
+  function icicles(b, q, w, y, z) { if (!icicle) { icicle = new THREE.ConeGeometry(0.02, 1, 5, 1, true); icicle.rotateX(PI); }
+    for (let x = -w / 2 + 0.12; x < w / 2 - 0.08; x += 0.1 + q() * 0.3) { const l = 0.05 + Math.pow(q(), 2.4) * 0.6, r = 0.01 + l * 0.04;
+      b.add(icicle, 'ice', xf(x, y - l / 2, z + (q() - 0.5) * 0.04, 0, q() * 6, 0, r / 0.02, l, r / 0.02), 0.9 + q() * 0.2); } }
+  /* a wooden barrack hut on blocks, door on +Z, windows; lit: list of lit window indices. Rebuilt in December 2026,
+     when it looked like a clean new shed: weathered siding with its paint flaking off (siding in tex.js) over a sill beam,
+     corner boards and a fascia; boards gone here and there with the dark inside showing, one hanging off a nail, a patch
+     of rusty tin nailed over a hole; a roof of corrugated tin with sheets missing and the rafters showing; a stovepipe; a
+     door left ajar on the dark; windows with rooms behind them (one in four boarded over), dirty runs under the sills,
+     and on some huts the soot of a fire. The footprint, the collider, the lights and the shared stream's draws are as
+     before; the rest takes its numbers from the hut's own stream */
   PR.hut = (b, x, z, ry, w, d, lit) => {
-    w = w || 9; d = d || 5; const h = 2.7; b.at(x, 0, z, ry);
+    w = w || 9; d = d || 5; const h = 2.7, y0 = 0.45, top = y0 + h, q = own(x, z, 0x7f4a7c15); b.at(x, 0, z, ry);
     for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) b.box('concrete', 0.4, 0.45, 0.4, -w / 2 + 0.4 + i * (w - 0.8) / 3, 0.22, (j ? 1 : -1) * (d / 2 - 0.3), { ch: 0.03 });
-    b.box('planks_dark', w, h, d, 0, 0.45 + h / 2, 0, { ch: 0.03 });
-    for (let i = 0; i < Math.floor(w / 0.32); i++) b.box('planks_dark', 0.05, h, 0.04, -w / 2 + 0.16 + i * 0.32, 0.45 + h / 2, d / 2 + 0.005, { ch: 0.004, col: 0.75 + rnd() * 0.5 });
-    b.add(MO.extrude([[-d / 2 - 0.35, 0], [d / 2 + 0.35, 0], [0, 1.25]], w + 0.6), 'paint_dark', xf(0, 0.45 + h, 0, 0, PI / 2, 0), 0.6);
-    for (const s of [-1, 1]) { b.box('planks', 0.06, 0.06, w + 0.6, 0, 0.45 + h + 0.62, s * 0.01, { ch: 0, col: 0.5 }); }
-    b.box('planks', 1.0, 2.0, 0.08, 0, 1.45, d / 2 + 0.03, { ch: 0.01, col: 0.7 }); b.box('planks_dark', 1.4, 0.18, 0.9, 0, 0.36, d / 2 + 0.45, { ch: 0.02 }); b.box('planks_dark', 1.4, 0.18, 0.5, 0, 0.14, d / 2 + 1.05, { ch: 0.02 });
-    let k = 0; for (const s of [-1, 1]) for (const fx of [-0.3, 0.3]) { const lt = (lit || []).indexOf(k++) >= 0;
-      b.box(lt ? 'window_lit' : 'glass', 0.9, 0.7, 0.04, fx * w, 1.9, s * (d / 2 + 0.01), { ch: 0 }); b.box('planks', 1.05, 0.08, 0.1, fx * w, 1.52, s * (d / 2 + 0.03), { ch: 0.01 });
-      if (lt) { const p = new THREE.Vector3(fx * w, 1.9, s * (d / 2 + 1)).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.55, 0.22], i: 0.9, d: 7 }); } }
-    b.box('steel_dark', 0.12, 1.4, 0.12, w / 2 - 0.6, 3.9, 0, { ch: 0.01 });
-    b.col(0, (0.45 + h + 1.2) / 2, 0, w, 0.45 + h + 1.2, d, 'wood'); b.at();
+    for (let i = 0; i < Math.floor(w / 0.32); i++) rnd();      // (the old battens' draws)
+    const sid = q() < 0.6 ? 'siding' : 'siding_red', winX = [-0.3 * w, 0.3 * w];
+    b.box(sid, w, h, d, 0, y0 + h / 2, 0, { ch: 0.015 });
+    b.box('planks_dark', w + 0.1, 0.18, d + 0.1, 0, y0 + 0.09, 0, { ch: 0.02, col: 0.5 });      // the sill beam
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box('planks_dark', 0.15, h, 0.15, sx * (w / 2 + 0.01), y0 + h / 2, sz * (d / 2 + 0.01), { ch: 0.015, col: 0.55 + q() * 0.2 });      // corner boards
+    for (const s of [-1, 1]) b.box('planks_dark', w + 0.24, 0.2, 0.05, 0, top - 0.08, s * (d / 2 + 0.05), { ch: 0.01, col: 0.55 });      // the fascia under the eaves
+    // boards gone (the dark inside shows through), one left hanging off a nail; not over the door or a window
+    for (let i = 0, n = 3 + Math.floor(q() * 3); i < n; i++) {
+      const s = q() < 0.55 ? 1 : -1, bx = (q() - 0.5) * (w - 1.2), bw = 0.16 + q() * 0.22, bh = 0.45 + q() * 1.3, by = y0 + 0.12 + q() * (h - bh - 0.3);
+      if ((s > 0 && Math.abs(bx) < 1.0) || winX.some((wx) => Math.abs(bx - wx) < 0.75 && by + bh > 1.45 && by < 2.35)) continue;
+      b.box('void', bw, bh, 0.02, bx, by + bh / 2, s * (d / 2 + 0.006), { ch: 0 });
+      if (q() < 0.55) b.box(sid, bw * 0.95, bh * 0.85, 0.025, bx + bw * 0.55 * s, by + bh * 0.45, s * (d / 2 + 0.03), { ch: 0.004, rz: (q() - 0.5) * 0.7, col: 0.85 }); }
+    { const s = q() < 0.5 ? 1 : -1, px = (q() < 0.5 ? -1 : 1) * (0.5 + q() * 0.3) * w / 2, py = y0 + 0.5 + q() * 0.6;      // tin nailed over a hole
+      if (!(s > 0 && Math.abs(px) < 1.2)) b.box('tin', 1.0 + q() * 0.5, 0.7 + q() * 0.5, 0.02, px, py, s * (d / 2 + 0.02), { ch: 0, rz: (q() - 0.5) * 0.25, col: 0.9 }); }
+    // the gables boarded, the roof corrugated tin on rafters, sheets missing here and there
+    const rh = 1.15, pitch = Math.atan2(rh, d / 2 + 0.35), sl = hyp(d / 2 + 0.4, rh) + 0.1, nsh = Math.max(4, Math.round((w + 0.6) / 0.95));
+    for (const s of [-1, 1]) b.add(MO.extrude([[-d / 2, 0], [d / 2, 0], [0, rh]], 0.12), sid, xf(s * (w / 2 - 0.04), top, 0, 0, PI / 2, 0), 0.9);
+    for (const sd of [-1, 1]) for (let i = 0; i < nsh; i++) { const sx = -(w + 0.6) / 2 + (i + 0.5) * (w + 0.6) / nsh, gone = q() < 0.1 && i > 0 && i < nsh - 1;
+      const cy = top + rh / 2 + 0.02, cz = sd * (d / 2 + 0.4) / 2;
+      if (gone) { b.box('void', (w + 0.6) / nsh, 0.02, sl * 0.8, sx, cy - 0.06, cz, { ch: 0, rx: sd * pitch });      // the dark through the gap, and the rafters across it
+        for (const o of [-0.3, 0.3]) b.box('planks_dark', 0.07, 0.1, sl * 0.95, sx + o, cy - 0.02, cz, { ch: 0, rx: sd * pitch, col: 0.5 }); continue; }
+      b.box(q() < 0.8 ? 'tin' : 'tin_red', (w + 0.6) / nsh + 0.06, 0.035, sl, sx, cy + (i & 1) * 0.012, cz, { ch: 0, rx: sd * pitch + (q() - 0.5) * 0.03, rz: (q() - 0.5) * 0.04, col: 0.8 + q() * 0.35 }); }
+    b.box('tin', w + 0.7, 0.1, 0.24, 0, top + rh + 0.04, 0, { ch: 0.02, col: 0.7 });      // the ridge
+    if (PR.winter) for (const sd of [-1, 1]) icicles(b, q, w + 0.5, top - 0.02, sd * (d / 2 + 0.38));      // in winter, icicles along the eaves
+    // a stovepipe through the roof, soot on the tin round it
+    { const px = w / 2 - 0.9; b.cyl('steel_dark', 0.075, 0.075, 1.7, px, top + rh * 0.55 + 0.6, -0.5, { seg: 8 }); b.cyl('steel_dark', 0.14, 0.09, 0.12, px, top + rh * 0.55 + 1.5, -0.5, { seg: 8 });
+      b.add(MO.decalGeo(3, 1.3, 1.3), 'decal', xf(px, top + rh * 0.55 + 0.03, -0.55, -PI / 2 + pitch, 0, 0), dsd(b, null, px, top), KEEP); }
+    // the door, ajar on the dark inside; its steps
+    b.box('void', 1.0, 2.0, 0.02, 0, 1.45, d / 2 + 0.008, { ch: 0 });
+    { const a = 0.35 + q() * 0.6; b.box('planks', 1.0, 2.0, 0.06, -0.5 + Math.cos(a) * 0.5, 1.45, d / 2 + 0.03 + Math.sin(a) * 0.5, { ch: 0.01, ry: -a, col: 0.7 }); }
+    b.box('planks_dark', 1.4, 0.18, 0.9, 0, 0.36, d / 2 + 0.45, { ch: 0.02 }); b.box('planks_dark', 1.4, 0.18, 0.5, 0, 0.14, d / 2 + 1.05, { ch: 0.02 });
+    // windows: a room behind each (tex.js), a frame round it, its sill, dirty runs under it; one in four boarded over
+    let k = 0; for (const s of [-1, 1]) for (const fx of [-0.3, 0.3]) { const lt = (lit || []).indexOf(k++) >= 0, wx = fx * w, wz = s * (d / 2 + 0.012), r = s > 0 ? 0 : PI;
+      b.add(MO.paneGeo(0.9, 0.7, lt), 'window', xf(wx, 1.9, wz, 0, r, 0), 1, KEEP);
+      for (const yy of [-0.38, 0.38]) b.box('planks_dark', 1.02, 0.07, 0.07, wx, 1.9 + yy, wz + s * 0.02, { ch: 0.008, col: 0.55 });
+      for (const xx of [-0.48, 0.48]) b.box('planks_dark', 0.07, 0.83, 0.07, wx + xx, 1.9, wz + s * 0.02, { ch: 0.008, col: 0.55 });
+      b.box('planks_dark', 0.04, 0.7, 0.04, wx, 1.9, wz + s * 0.02, { ch: 0, col: 0.5 }); b.box('planks', 1.05, 0.08, 0.1, wx, 1.52, s * (d / 2 + 0.03), { ch: 0.01 });
+      if (!lt && q() < 0.25) for (const yy of [-0.18, 0.15]) b.box('planks', 1.1, 0.14, 0.03, wx, 1.9 + yy, wz + s * 0.05, { ch: 0.006, rz: (q() - 0.5) * 0.4, col: 0.7 });
+      if (q() < 0.75) b.add(MO.decalGeo(2, 1.0, 0.85), 'decal', xf(wx, 1.06, s * (d / 2 + 0.035), 0, r, 0), dsd(b, null, wx, s), KEEP);
+      if (lt) { const p = new THREE.Vector3(wx, 1.9, s * (d / 2 + 1)).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.55, 0.22], i: 0.9, d: 7 }); } }
+    if (q() < 0.4) { const s = q() < 0.5 ? 1 : -1; b.add(MO.decalGeo(0, 2.0, 2.8), 'decal', xf(winX[q() < 0.5 ? 0 : 1], 2.6, s * (d / 2 + 0.04), 0, s > 0 ? 0 : PI, 0), dsd(b, null, s, 4), KEEP); }      // a fire inside once: soot up the wall
+    b.col(0, (0.45 + h + 1.2) / 2, 0, w, 0.45 + h + 1.2, d, 'wood'); wearBox(b, -w / 2, -d / 2, w / 2, d / 2, top, 0.75 + 0.25 * q(), q() < 0.3 ? 0.35 : 0, q()); b.at();
   };
   /* the signals bunker: thick concrete, walk-in, the door on local +X; returns the inside centre in world space */
   PR.bunker = (b, x, z, ry) => {
@@ -628,15 +844,16 @@
     b.cyl('steel_dark', 0.006, 0.006, 0.5, 0.6, H - 0.5, 0, { seg: 4 }); b.sph('glow_warm', 0.05, 0.6, H - 0.78, 0, { seg: 6, seg2: 4 }); b.cyl('paint_dark', 0.16, 0.04, 0.1, 0.6, H - 0.7, 0, { seg: 10 });
     const lp = new THREE.Vector3(0.6, H - 0.9, 0).applyMatrix4(b.base); const light = { x: lp.x, y: lp.y, z: lp.z, c: [1, 0.55, 0.2], i: 1.6, d: 8 }; PR.lights.push(light);
     const c0 = new THREE.Vector3(-W / 2, 0, -D / 2).applyMatrix4(b.base), c1 = new THREE.Vector3(W / 2, 0, D / 2).applyMatrix4(b.base);
-    PR.dry.push({ minX: Math.min(c0.x, c1.x), maxX: Math.max(c0.x, c1.x), minZ: Math.min(c0.z, c1.z), maxZ: Math.max(c0.z, c1.z), maxY: H });
-    b.at(); return { light: light };
+    PR.dry.push({ minX: Math.min(c0.x, c1.x), maxX: Math.max(c0.x, c1.x), minZ: Math.min(c0.z, c1.z), maxZ: Math.max(c0.z, c1.z), maxY: H, y: H });
+    if (PR.winter) { const q = own(x, z, 0x3c6ef372); for (const sd of [-1, 1]) icicles(b, q, W + 0.4, H - 0.04, sd * (D / 2 + 0.29)); }      // (icicles along the roof's edge in winter)
+    wearBox(b, -W / 2, -D / 2, W / 2, D / 2, H, 0.75, 0.1, 0.53); b.at(); return { light: light };
   };
   /* a floodlight on a pole aimed at the ground; returns its light entry so the generator can switch it off */
   PR.flood = (b, x, z, ry, h) => {
     h = h || 6; b.cyl('planks_dark', 0.09, 0.13, h, x, h / 2, z, { seg: 8, col: 0.7 }); const ox = Math.sin(ry) * 0.45, oz = Math.cos(ry) * 0.45;
     b.box('steel_dark', 0.06, 0.06, 0.55, x + ox / 2, h - 0.1, z + oz / 2, { ry: ry, ch: 0.01 });
     b.add(MO.lathe([[0, 0.2], [0.12, 0.2], [0.22, 0.02], [0.24, -0.02], [0.2, -0.02], [0.1, 0.16], [0, 0.16]], 12), 'paint_grey', xf(x + ox, h - 0.25, z + oz, 0.5 * Math.cos(ry), 0, -0.5 * Math.sin(ry)));
-    const q = { x: x + ox * 2.2, y: h - 0.6, z: z + oz * 2.2, c: [1, 0.85, 0.6], i: 5.5, d: 22, grid: true, gx: x + ox, gy: h - 0.3, gz: z + oz }; PR.lights.push(q);
+    const q = { x: x + ox * 2.2, y: h - 0.6, z: z + oz * 2.2, c: [1, 0.85, 0.6], i: PR.winter ? 3.4 : 5.5, d: 22, grid: true, gx: x + ox, gy: h - 0.3, gz: z + oz }; PR.lights.push(q);      // (dimmer over snow, which gives so much of it back: second pass)
     b.col(x, h / 2, z, 0.26, h, 0.26, 'wood'); return q;
   };
   /* the targets for mission 2 */
@@ -762,6 +979,7 @@
     for (let i = 0; i < 18; i++) { const x = x0 + 0.5 + rnd() * (x1 - x0 - 1), z = z0 + 0.5 + rnd() * (z1 - z0 - 1), edge = Math.min(x - x0, x1 - x, z - z0, z1 - z) < 1.2;
       b.blob('stone', edge ? 0.28 + rnd() * 0.32 : 0.12 + rnd() * 0.14, x, 0.06, z, { i: i, sy: 0.6, col: 0.6 + rnd() * 0.4 }); }
     for (let i = 0; i < 5; i++) b.box('planks_dark', 0.16, 0.16, 2.2 + rnd() * 2.2, x0 + 1.2 + rnd() * (x1 - x0 - 2.4), 0.25 + rnd() * 0.8, z0 + 1.2 + rnd() * (z1 - z0 - 2.4), { ry: rnd() * 3, rx: (rnd() - 0.5) * 0.8, ch: 0.02, col: 0.28 + rnd() * 0.2 });
+    PR.wear.push({ minX: x0, maxX: x1, minZ: z0, maxZ: z1, wear: 1, burnt: 0.7, top: 0, seed: own(x0, z0)() });      // (shelled and burnt out: tex.js)
   };
   /* a machine-gun nest: a horseshoe of sandbags open to the rear, facing `face` (0 = south, +z; PI / 2 = east) */
   PR.mgNest = (b, x, z, face) => {
@@ -1059,9 +1277,9 @@
     b.box('stone', w, h1, d, 0, h1 / 2, 0, { ch: 0.04 }); b.box('stone', w + 0.14, 0.4, d + 0.14, 0, 0.2, 0, { ch: 0.04, col: 0.8 });
     for (const k of [-1.5, 0, 1.5]) { b.box('void', 0.6, 0.8, 0.02, k, 1.7, d / 2 + 0.01, { ch: 0 }); for (const q of [-0.15, 0, 0.15]) b.box('steel_dark', 0.03, 0.8, 0.03, k + q, 1.7, d / 2 + 0.03, { ch: 0 }); }
     b.box('planks_dark', w + 0.3, h2, d + 0.3, 0, h1 + h2 / 2, 0, { ch: 0.03, col: 0.8 });
-    for (let i = 0; i < N; i++) b.box(o.lit && (i === 1 || i === 2) ? 'window_lit' : 'glass', w / N - 0.2, 1.3, 0.02, -w / 2 + (i + 0.5) * w / N, h1 + 1.45, d / 2 + 0.16, { ch: 0 });
+    for (let i = 0; i < N; i++) b.add(MO.paneGeo(w / N - 0.2, 1.3, !!(o.lit && (i === 1 || i === 2))), 'window', xf(-w / 2 + (i + 0.5) * w / N, h1 + 1.45, d / 2 + 0.16), 1, KEEP);      // (rooms behind the glass since December 2026)
     for (let i = 0; i <= N; i++) b.box('planks_dark', 0.08, 1.42, 0.06, -w / 2 + i * w / N, h1 + 1.45, d / 2 + 0.18, { ch: 0, col: 0.6 });
-    for (const s of [-1, 1]) b.box('glass', 0.02, 1.3, d - 0.5, s * (w / 2 + 0.16), h1 + 1.45, 0, { ch: 0 });
+    for (const s of [-1, 1]) b.add(MO.paneGeo(d - 0.5, 1.3, false), 'window', xf(s * (w / 2 + 0.16), h1 + 1.45, 0, 0, s * PI / 2, 0), 1, KEEP);
     b.add(MO.extrude([[-(d + 0.3) / 2, 0], [(d + 0.3) / 2, 0], [0, 1.3]], w + 0.28), 'planks_dark', xf(0, h1 + h2 - 0.01, 0, 0, PI / 2, 0), 0.7);
     roof(b, w + 0.3, d + 0.3, h1 + h2, 1.3, 'slate', 0.35);
     const sx = -w / 2 - 0.55;      // the stair, climbing toward -z to a landing by the door
@@ -1070,6 +1288,7 @@
     b.box('planks_dark', 1.0, 0.08, 1.0, sx, h1, -d / 2 + 0.2, { ch: 0, col: 0.6 }); b.box('planks', 0.06, 2.0, 0.9, -w / 2 - 0.17, h1 + 1.0, -d / 2 + 0.55, { ch: 0.01, col: 0.6 });
     if (o.lit) { const p = new THREE.Vector3(0, h1 + 1.4, d / 2 + 1.0).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.6, 0.25], i: 2.0, d: 11 }); }
     b.col(0, (h1 + h2 + 0.8) / 2, 0, w + 0.3, h1 + h2 + 0.8, d + 0.3, 'stone'); b.col(sx, h1 / 2, 0, 1.0, h1, d, 'wood');
+    wearBox(b, -w / 2 - 0.15, -d / 2 - 0.15, w / 2 + 0.15, d / 2 + 0.15, h1 + h2, 0.7, 0, 0.29);      // (worn: tex.js)
     b.at();
   };
   /* a water tower for the engines: a riveted tank on four steel legs with a conical roof, a ladder, and an arm with a
@@ -1125,7 +1344,8 @@
     for (const q of lamps || []) { b.cyl('steel_dark', 0.008, 0.008, 1.5, q[0], h - 0.75, q[1], { seg: 4 }); b.cyl('paint_dark', 0.22, 0.05, 0.14, q[0], h - 1.5, q[1], { seg: 10 }); b.sph('glow_warm', 0.06, q[0], h - 1.58, q[1], { seg: 6, seg2: 4 });
       PR.lights.push({ x: q[0], y: h - 1.8, z: q[1], c: [1, 0.55, 0.2], i: 2.4, d: 12 }); }
     b.col(cx, h + rh * 0.3, cz, W, rh * 0.6, D, 'stone');      // the roof stops bullets
-    PR.dry.push({ minX: x0, maxX: x1, minZ: z0, maxZ: z1, maxY: h + rh });
+    PR.wear.push({ minX: x0, maxX: x1, minZ: z0, maxZ: z1, wear: 0.85, burnt: 0.3, top: h, seed: 0.71 });      // (worn, and black with the engines' smoke: tex.js)
+    PR.dry.push({ minX: x0, maxX: x1, minZ: z0, maxZ: z1, maxY: h + rh, y: h });
   };
   /* the end of a track: a timber beam with two buffers on posts, braced back to the rails. Faces +x. */
   PR.bufferStop = (b, x, z, ry) => {
@@ -1224,6 +1444,151 @@
     b.build(group, { dynamic: true, ao: false, cast: false });
     return { group: group, r: 0, h: 0, my: y + 1.0, blow: () => { group.visible = false; }, mend: () => { group.visible = true; } };
   };
+
+  // ---- December 2026: wrecks, rubble and the litter of a fight (every map: see each map's "war" section)
+  /* run fn with the shared stream swapped for one of its own (k), so whatever it builds with the props above (sandbags,
+     crates, barrels: they draw from the shared stream) moves nothing that was built before or after it */
+  PR.apart = (k, fn) => { const keep = rnd; rnd = MO.rng(k >>> 0); try { fn(); } finally { rnd = keep; } };
+  /* a fire that burns on (weather.js: flames, embers, a column of smoke, a flickering light), soot on what is round it
+     (the first eight on a map: tex.js) and scorch on the ground under it. World coordinates, whatever b.at is set to */
+  PR.blaze = (b, x, y, z, s, o) => { o = o || {}; const keep = b.base; b.base = null;
+    PR.burning.push({ x: x, y: y, z: z, s: s, smoke: o.smoke });
+    if (o.soot !== false) PR.scorch.push({ x: x, y: y + 0.5 * s, z: z, r: 1.5 + 1.5 * s });
+    if (o.ground !== false) b.add(MO.decalGeo(1, 3.2 * s + 1.6, 3.2 * s + 1.6), 'decal', xf(x, 0.03, z, -PI / 2, 0, own(x, z)() * 6.28), dsd(b, null, x, z), KEEP);
+    b.base = keep; };
+  /* a scorch mark on the ground, world coordinates (r its radius) */
+  PR.scorchMark = (b, x, z, r) => { const keep = b.base; b.base = null; b.add(MO.decalGeo(1, r * 2, r * 2), 'decal', xf(x, 0.028, z, -PI / 2, 0, own(x, z, 7)() * 6.28), dsd(b, null, x, z), KEEP); b.base = keep; };
+  /* a wheel's steel rim, its tyre burnt away (wd its width), at matrix m */
+  const rim = (b, m, r, wd) => { b.add(MO.lathe([[0, -wd / 2], [r * 0.55, -wd / 2], [r * 0.62, -wd * 0.3], [r * 0.66, wd * 0.3], [r * 0.6, wd / 2], [0, wd / 2]], LOW ? 10 : 14), 'wreck', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.7); };
+  /* a lorry burnt out on its frame: the cab a shell with no glass, the bonnet sprung, the canvas gone from its hoops, the
+     bed's planks charred through, tyres burnt off the rims, one wheel gone and that corner down. Nose toward local +Z.
+     Its colliders are the truck's. o.fire: still burning; o.mat: what is left of its paint (wreck, wreck_olive) */
+  PR.wreckTruck = (b, x, z, ry, o) => { o = o || {}; const q = own(x, z, 0x6a09e667), M = o.mat || 'wreck', tilt = (q() < 0.5 ? -1 : 1) * (0.05 + q() * 0.06);
+    b.at(x, 0, z, ry); const T = (mt, w, h, d, lx, ly, lz, op) => b.box(mt, w, h, d, lx, ly - lx * tilt * 0.5, lz, Object.assign({ ch: 0.02, rz: tilt }, op || {}));
+    for (const s of [-1, 1]) T('wreck', 0.1, 0.16, 5.6, s * 0.42, 0.6, -0.2);
+    for (const [wx, wz, gone] of [[0.92, 2.0, q() < 0.4], [-0.92, 2.0, false], [0.95, -1.9, false], [-0.95, -1.9, q() < 0.3]]) { if (gone) continue;
+      rim(b, xf(wx, 0.32 - wx * tilt * 0.5, wz, 0, 0, tilt), 0.46, 0.24); if (q() < 0.35) b.add(new THREE.TorusGeometry(0.3, 0.055, 5, 12, PI * (0.6 + q())), 'rubber', xf(wx * 1.02, 0.32 - wx * tilt * 0.5, wz, 0, PI / 2, q() * 6), 0.6); }
+    T(M, 1.1, 0.62, 1.7, 0, 1.3, 2.05, { ch: 0.1, rx: 0.07 }); T('wreck', 1.0, 0.08, 0.7, 0.12, 1.66, 2.5, { ch: 0.02, rx: -0.6 - q() * 0.4 });      // the bonnet, one half sprung up
+    T('steel_dark', 0.92, 0.6, 0.06, 0, 1.3, 2.93, { ch: 0.02 }); T('steel_dark', 2.05, 0.14, 0.1, 0, 0.66, 3.08, { ch: 0.03, rz: tilt + 0.08 });
+    T(M, 2.02, 1.45, 1.35, 0, 1.73, 0.55, { ch: 0.08 }); T('void', 1.66, 0.48, 0.03, 0, 2.08, 1.24, { ch: 0, rx: -0.12 }); for (const s of [-1, 1]) T('void', 0.03, 0.42, 0.8, s * 1.02, 2.02, 0.55, { ch: 0 });
+    T('charcoal', 1.8, 0.5, 0.5, 0, 1.25, 0.4, { ch: 0.05 });      // what is left of the seat
+    for (let i = 0; i < 9; i++) { if (q() < 0.3) continue; T(q() < 0.6 ? 'charcoal' : 'planks_dark', 0.22, 0.08, 3.4 - q() * 1.4, -0.98 + i * 0.245, 1.17, -2.0 + (q() - 0.5) * 0.5, { ch: 0.01, rx: (q() - 0.5) * 0.08, col: 0.6 }); }      // the bed, burnt through
+    for (const s of [-1, 1]) T('charcoal', 0.07, 0.4 - q() * 0.2, 3.5, s * 1.08, 1.4, -2.0, { ch: 0.01 });
+    for (let i = 0; i < 4; i++) { if (q() < 0.25) continue; const zz = -3.5 + i * 1.0, bend = (q() - 0.5) * 0.4, p = []; for (let k = 0; k <= 8; k++) { const a = k / 8 * PI; p.push([Math.cos(a) * 1.08, 1.4 + Math.sin(a) * 0.85 + (k === 8 || k === 0 ? 0 : bend * Math.sin(a)), zz]); }
+      b.add(MO.tube(p, 0.018, 4), 'steel_dark', xf(0, -tilt * 0.2, 0, 0, 0, tilt)); }      // the canvas's hoops, bare
+    for (let i = 0; i < (LOW ? 3 : 6); i++) T(q() < 0.5 ? 'charcoal' : 'wreck', 0.15 + q() * 0.5, 0.04, 0.1 + q() * 0.3, (q() - 0.5) * 4, 0.03 + q() * 0.02 + 0.3, (q() - 0.5) * 7, { ch: 0, ry: q() * 3, rz: 0 });
+    b.col(0, 1.2, 1.6, 2.1, 2.4, 3.2, 'metal'); b.col(0, 0.9, -2.0, 2.3, 1.8, 3.7, 'metal');
+    const c = new THREE.Vector3(0, 0, -0.6).applyMatrix4(b.base), f = new THREE.Vector3(0.1, 1.2, o.fire === 'cab' ? 1.2 : -1.4).applyMatrix4(b.base); b.at();
+    if (o.fire) PR.blaze(b, f.x, f.y, f.z, o.fs || 1.5, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 3.4);
+  };
+  /* a staff car burnt out: the body down on its rims, the roof sagging, no glass, the seats burnt to their springs.
+     Nose toward local +Z */
+  PR.wreckCar = (b, x, z, ry, o) => { o = o || {}; const q = own(x, z, 0x3c6ef372), M = o.mat || 'wreck', tilt = (q() - 0.5) * 0.1;
+    b.at(x, 0, z, ry); const T = (mt, w, h, d, lx, ly, lz, op) => b.box(mt, w, h, d, lx, ly - lx * tilt * 0.4, lz, Object.assign({ ch: 0.06, rz: tilt }, op || {}));
+    T(M, 1.72, 0.55, 4.4, 0, 0.62, 0, { ch: 0.12 }); T(M, 1.6, 0.18, 1.6, 0, 0.96, 1.25, { ch: 0.08, rx: 0.04 });      // the body, the bonnet
+    for (const s of [-1, 1]) { T(M, 0.36, 0.3, 1.0, s * 0.78, 0.66, 1.45, { ch: 0.1 }); T(M, 0.36, 0.3, 1.0, s * 0.78, 0.66, -1.45, { ch: 0.1 });      // wings over the wheels
+      for (const wz of [1.45, -1.45]) rim(b, xf(s * 0.8, 0.3 - s * 0.8 * tilt * 0.4, wz, 0, 0, tilt), 0.34, 0.16); }
+    for (const [px, pz] of [[0.78, 0.55], [-0.78, 0.55], [0.78, -0.95], [-0.78, -0.95]]) T(M, 0.07, 0.62, 0.07, px, 1.2, pz, { ch: 0.01, rz: tilt + (q() - 0.5) * 0.1 });      // the pillars
+    T(M, 1.62, 0.06, 1.65, 0, 1.5 - 0.08, -0.2, { ch: 0.02, rx: (q() - 0.5) * 0.15, rz: tilt + (q() - 0.5) * 0.12 });      // the roof, sagging
+    T('charcoal', 1.4, 0.35, 0.5, 0, 0.98, -0.3, { ch: 0.04 }); T('charcoal', 1.4, 0.35, 0.5, 0, 0.98, -1.2, { ch: 0.04 });
+    T('steel_dark', 1.3, 0.45, 0.05, 0, 0.78, 2.22, { ch: 0.02 }); T('void', 1.5, 0.4, 0.02, 0, 1.22, 0.62, { ch: 0, rx: -0.4 });
+    b.col(0, 0.8, 0, 1.9, 1.6, 4.5, 'metal');
+    const c = new THREE.Vector3(0, 1.0, -0.3).applyMatrix4(b.base); b.at();
+    if (o.fire) PR.blaze(b, c.x, c.y, c.z, o.fs || 1.1, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 2.6);
+  };
+  /* a tank knocked out and burnt: the hull, its turret knocked askew and the gun drooping, one track broken and run off
+     its wheels onto the ground behind, a hatch blown open. Plain, no markings. Nose toward local +Z */
+  PR.wreckTank = (b, x, z, ry, o) => { o = o || {}; const q = own(x, z, 0xbb67ae85), M = o.mat || 'wreck';
+    b.at(x, 0, z, ry);
+    b.box(M, 2.5, 0.85, 5.6, 0, 0.95, 0, { ch: 0.06 }); b.box(M, 2.5, 0.7, 1.6, 0, 1.0, 3.0, { ch: 0.06, rx: 0.55 }); b.box(M, 3.1, 0.45, 4.2, 0, 1.55, -0.3, { ch: 0.05 });      // the hull: lower, the glacis, the upper over the tracks
+    b.box(M, 2.4, 0.3, 1.6, 0, 1.85, -2.0, { ch: 0.04, col: 0.8 }); for (let i = 0; i < 5; i++) b.box('steel_dark', 2.0, 0.03, 0.08, 0, 2.02, -2.6 + i * 0.3, { ch: 0 });      // the engine deck and its louvres
+    for (const s of [-1, 1]) { b.box('steel_dark', 0.5, 0.75, s < 0 || !o.broken ? 5.9 : 3.6, s * 1.33, 0.48, s < 0 || !o.broken ? 0 : 1.15, { ch: 0.04, col: 0.6 });      // the tracks
+      for (let i = 0; i < 6; i++) b.cyl(M, 0.32, 0.32, 0.18, s * 1.1, 0.42, -2.3 + i * 0.92, { rz: PI / 2, seg: LOW ? 10 : 14, col: 0.7 }); }
+    if (o.broken) for (let i = 0; i < 5; i++) b.box('steel_dark', 0.5, 0.06, 0.9, 1.5 + i * 0.05, 0.04, -2.6 - i * 0.85, { ch: 0.01, ry: i * 0.06, col: 0.6 });      // the broken track, run off onto the ground
+    const ta = (q() - 0.5) * 1.4 + (o.turn || 0), tt = (q() - 0.5) * 0.16;
+    b.add(MO.lathe([[0, 0], [1.05, 0], [1.1, 0.1], [1.02, 0.62], [0.85, 0.75], [0, 0.75]], LOW ? 10 : 16), M, xf(0.15, 1.78, 0.2, tt, ta, tt * 0.6, 1, 1, 1.15));      // the turret, knocked askew
+    { const gx = 0.15 + Math.sin(ta) * 1.1, gz = 0.2 + Math.cos(ta) * 1.1, el = -0.12 - q() * 0.12; b.add(new THREE.CylinderGeometry(0.075, 0.09, 3.2, 10), M, xf(gx + Math.sin(ta) * 1.5 * Math.cos(el), 2.1 + Math.sin(el) * 1.5, gz + Math.cos(ta) * 1.5 * Math.cos(el), PI / 2 - el, ta, 0)); }
+    b.box(M, 0.6, 0.06, 0.6, 0.6, 2.62, -0.1, { ch: 0.02, rx: -1.1, ry: ta });      // a hatch blown open
+    b.col(0, 1.0, 0, 3.3, 2.0, 6.2, 'metal');
+    const c = new THREE.Vector3(0.1, 1.9, -0.6).applyMatrix4(b.base); b.at();
+    if (o.fire) PR.blaze(b, c.x, c.y, c.z, o.fs || 1.6, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 4);
+  };
+  /* a shell crater: a rim of thrown-up earth, lumpy, higher in places; the bowl scorched; clods thrown out round it.
+     No collider: you walk through it */
+  PR.crater = (b, x, z, r, o) => { o = o || {}; const q = own(x, z, 0xa54ff53a), hk = Math.min(0.55, r * 0.22), seg = LOW ? 14 : 24;
+    const g = MO.lathe([[r * 0.5, -0.03], [r * 0.78, hk * 0.65], [r * 0.95, hk], [r * 1.15, hk * 0.6], [r * 1.55, -0.03]], seg), p = g.attributes.position, s0 = q() * 90;
+    for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), k = 0.55 + 0.9 * MO.fbm(Math.cos(a) * 1.6 + s0, Math.sin(a) * 1.6 + s0, 3);
+      p.setXYZ(i, px * (0.92 + 0.16 * k), py > 0 ? py * k : py, pz * (0.92 + 0.16 * k)); }
+    PR.craters.push({ x: x, z: z, r: r });
+    g.computeVertexNormals(); const em = o.mat || (PR.winter ? 'earth' : 'mud'); b.add(g, em, xf(x, 0, z, 0, q() * 6.28, 0), 0.75);      // (earth that snow does not lie on, in winter)
+    b.add(MO.decalGeo(1, r * 2.5, r * 2.5), 'decal', xf(x, 0.026, z, -PI / 2, 0, q() * 6.28), dsd(b, null, x, z), KEEP);
+    for (let i = 0, n = LOW ? 5 : 11; i < n; i++) { const a = q() * 6.28, d = r * (1.15 + q() * 1.5), s = 0.07 + q() * 0.15;
+      b.box(em, s * 1.3, s * 0.7, s, x + Math.cos(a) * d, s * 0.25, z + Math.sin(a) * d, { ch: 0, ry: q() * 3, rx: (q() - 0.5) * 0.6, col: 0.6 + q() * 0.4 }); }
+  };
+  /* a heap of rubble: broken brick and stone, a beam or two, slates. r its radius, o.h its height, o.col false: no collider
+     (it is low cover: r * 1.5 across) */
+  PR.rubble = (b, x, z, r, o) => { o = o || {}; const q = own(x, z, 0x510e527f), h = (o.h || 0.75) * (0.85 + q() * 0.3);
+    b.add(MO.blob(Math.floor(q() * 6)), 'rubble', xf(x, -h * 0.12, z, 0, q() * 6.28, 0, r, h, r * (0.75 + q() * 0.4)), 0.8 + q() * 0.3);
+    for (let i = 0, n = LOW ? 8 : 16; i < n; i++) { const a = q() * 6.28, d = r * Math.sqrt(q()) * 1.3, s = 0.1 + q() * 0.3, hy = Math.max(0, h * (1 - (d / (r * 1.3)) ** 2)) * 0.85;
+      b.box(q() < 0.6 ? (o.mat || 'stone') : 'rubble', s * (1 + q()), s * 0.6, s, x + Math.cos(a) * d, hy + s * 0.2, z + Math.sin(a) * d, { ch: LOW || s < 0.25 ? 0 : 0.03, ry: q() * 3, rx: (q() - 0.5) * 0.8, rz: (q() - 0.5) * 0.8, col: 0.7 + q() * 0.4 }); }      // (the small ones plain: second pass)
+    for (let i = 0; i < 2; i++) { const a = q() * 6.28, l = 1.6 + q() * 1.4; b.box(q() < 2 ? 'planks_dark' : 'charcoal', 0.15, 0.15, l, x + Math.cos(a) * r * 0.3, h * 0.55, z + Math.sin(a) * r * 0.3, { ch: 0.02, ry: q() * 3, rx: (q() - 0.5) * 0.6, col: 0.7 }); }
+    // (its collider is never between 0.42 m, what a body steps over, and 0.45 m, the lowest the path grid counts: a pile
+    //  in that band was walkable to the grid and a wall to soldiers, nine such links round the crossroads in Night Drop)
+    const ch = Math.max(h * 0.84, 0.47); if (o.col !== false) b.col(x, ch / 2, z, r * 1.5, ch, r * 1.5, 'stone');
+  };
+  /* what a fight leaves lying about, in a circle of radius r: bricks and stones, boards, scraps of tin, a few spent cases
+     and tins, paper. No collider */
+  PR.litter = (b, x, z, r, n) => { const q = own(x, z, 0x9b05688c); n = Math.round((n || 14) * (LOW ? 0.6 : 1));      // (four materials every map has: each more is a draw call in every 40 m cell it lies in)
+    for (let i = 0; i < n; i++) { const a = q() * 6.28, d = r * Math.sqrt(q()), px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, k = q(), ry = q() * 6.28;
+      if (k < 0.35) b.box('stone', 0.2, 0.08, 0.1, px, 0.04, pz, { ch: 0, ry: ry, col: 0.6 + q() * 0.5 });
+      else if (k < 0.65) b.box('planks_dark', 0.1 + q() * 0.08, 0.025, 0.6 + q() * 0.9, px, 0.015, pz, { ch: 0, ry: ry, rz: (q() - 0.5) * 0.2, col: 0.4 + q() * 0.4 });
+      else if (k < 0.82) b.box('tin', 0.5 + q() * 0.6, 0.012, 0.4 + q() * 0.5, px, 0.02, pz, { ch: 0, ry: ry, rx: (q() - 0.5) * 0.2, col: 0.8 });
+      else b.cyl(q() < 0.5 ? 'steel_dark' : 'paint_olive', 0.04, 0.04, 0.12, px, 0.04, pz, { rz: PI / 2, ry: ry, seg: 6 }); }
+  };
+  /* kit dropped where a man fell or ran: a helmet, an ammunition box, a jerrycan, a pack, a rifle. No collider */
+  PR.kit = (b, x, z, o) => { o = o || {}; const q = own(x, z, 0x1f83d9ab), c = o.col || 'paint_field';
+    if (q() < 0.8) b.add(new THREE.SphereGeometry(0.145, 10, 6, 0, PI * 2, 0, PI * 0.52), c, xf(x + (q() - 0.5), 0.02, z + (q() - 0.5), PI * (q() < 0.4 ? 1 : 0) + (q() - 0.5) * 0.6, q() * 6, 0));
+    if (q() < 0.7) { const ax = x + (q() - 0.5) * 1.4, az = z + (q() - 0.5) * 1.4, ar = q() * 3; b.box('paint_olive', 0.3, 0.18, 0.14, ax, 0.09, az, { ch: 0.015, ry: ar }); b.box('paint_olive', 0.31, 0.03, 0.15, ax + 0.04, 0.2, az, { ch: 0.005, ry: ar, rz: 0.5 }); }
+    if (q() < 0.5) b.box('paint_olive', 0.34, 0.46, 0.15, x + (q() - 0.5) * 1.6, 0.075, z + (q() - 0.5) * 1.6, { ch: 0.03, ry: q() * 3, rz: PI / 2 });      // a jerrycan on its side
+    if (q() < 0.6) b.box('paint_olive', 0.42, 0.22, 0.3, x + (q() - 0.5) * 1.2, 0.11, z + (q() - 0.5) * 1.2, { ch: 0.08, ry: q() * 3, rx: (q() - 0.5) * 0.3 });      // a pack
+    if (q() < 0.45) { const rx = x + (q() - 0.5) * 1.5, rz = z + (q() - 0.5) * 1.5, rr2 = q() * 6.28; b.box('planks_dark', 0.06, 0.06, 0.75, rx, 0.04, rz, { ch: 0.01, ry: rr2 }); b.cyl('steel_dark', 0.012, 0.012, 0.5, rx + Math.sin(rr2) * 0.55, 0.05, rz + Math.cos(rr2) * 0.55, { rx: PI / 2, ry: rr2, seg: 5 }); }
+  };
+  /* a wall left standing after the house went: a ragged top, stone or brick showing, rubble along its foot. Colliders
+     piece by piece at their own heights (cover). From (x1, z1) to (x2, z2), at most h high */
+  PR.brokenWall = (b, x1, z1, x2, z2, h, o) => { o = o || {}; const q = own((x1 + x2) / 2, (z1 + z2) / 2, 0x5be0cd19), len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), t = o.t || 0.45, mat = o.mat || 'stone';
+    const n = Math.max(2, Math.round(len / 0.9));
+    for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, um = (u0 + u1) / 2, hh = h * (0.35 + 0.65 * Math.pow(MO.fbm(um * 3 + q() * 0.2, 2.5, 2) * 1.35, 1.4) * (0.75 + q() * 0.25)), cx = x1 + (x2 - x1) * um, cz = z1 + (z2 - z1) * um;
+      const hc = Math.max(0.5, Math.min(h, hh)); b.add(MO.chamferBox(t, hc, len / n + 0.02, 0.04), mat, xf(cx, hc / 2, cz, 0, a, 0), 0.8 + q() * 0.3);
+      for (let k = 0; k < 2; k++) { const sx = t * (0.4 + q() * 0.5), sy = 0.15 + q() * 0.2, sz = len / n * (0.3 + q() * 0.5), mt = q() < 0.5 ? mat : 'rubble', ox = (q() - 0.5) * 0.1, rx = (q() - 0.5) * 0.4, rz = (q() - 0.5) * 0.5;      // (the same draws on every quality: the pieces' heights, and so their colliders, must not depend on it)
+        if (!LOW || k === 0) b.add(MO.chamferBox(sx, sy, sz, 0.03), mt, xf(cx + ox, hc + 0.05, cz, rx, a, rz), 0.8); }
+      b.colSeg(x1 + (x2 - x1) * u0, z1 + (z2 - z1) * u0, x1 + (x2 - x1) * u1, z1 + (z2 - z1) * u1, t, 0, hc + 0.1, 'stone'); }
+    PR.wear.push({ seg: [x1, z1, x2, z2], t: t, wear: 1, burnt: 0.35, top: 0, seed: q() });      // (worn: tex.js)
+    if (o.foot !== false) for (let i = 0, m = Math.max(1, Math.round(len / 3)); i < m; i++) { const u = (i + 0.5) / m, side = q() < 0.5 ? 1 : -1, px = x1 + (x2 - x1) * u + Math.cos(a) * side * (t / 2 + 0.45), pz = z1 + (z2 - z1) * u - Math.sin(a) * side * (t / 2 + 0.45);
+      footRubble(b, q, px, pz, 0.6 + q() * 0.5, mat); }
+  };
+  /* a tree blown down: the trunk lying, its root plate torn up with earth on it, broken limbs. Collider along the trunk
+     (cover, about 0.9 m) */
+  PR.fallenTree = (b, x, z, ry, len, s) => { s = s || 1; const q = own(x, z, 0x428a2f98), ca = Math.sin(ry), sa = Math.cos(ry), r = 0.26 * s;
+    b.add(new THREE.CylinderGeometry(r * 0.45, r, len, LOW ? 7 : 10), 'bark', xf(x, r * 0.9, z, PI / 2, ry, 0));
+    const rx = x - ca * len / 2, rz = z - sa * len / 2; b.add(MO.blob(Math.floor(q() * 6)), 'mud', xf(rx - ca * 0.2, 0.75 * s, rz - sa * 0.2, 0, ry, 0, 0.35 * s, 1.0 * s, 1.15 * s), 0.6);
+    for (let i = 0; i < (LOW ? 3 : 6); i++) { const t = 0.35 + q() * 0.6, px = x + ca * (t - 0.5) * len, pz = z + sa * (t - 0.5) * len, side = q() < 0.5 ? 1 : -1, l = (0.8 + q() * 1.4) * s;
+      b.add(limb([[px, r, pz], [px + sa * side * l * 0.6 + ca * l * 0.3, r + l * 0.3 * q(), pz - ca * side * l * 0.6 + sa * l * 0.3], [px + sa * side * l + ca * l * 0.5, 0.15 + q() * 0.5, pz - ca * side * l + sa * l * 0.5]], 0.06 * s, 4), 'bark'); }
+    b.colSeg(x - ca * len / 2, z - sa * len / 2, x + ca * len * 0.35, z + sa * len * 0.35, r * 2, 0, Math.max(0.9, r * 2), 'wood');
+  };
+  /* a sheet of corrugated tin, lying or leaning (rx, rz tilt it), w by l */
+  PR.tinSheet = (b, x, y, z, ry, rx, rz, w, l) => b.box(own(x, z)() < 0.75 ? 'tin' : 'tin_red', w || 1.0, 0.02, l || 2.2, x, y, z, { ch: 0, ry: ry, rx: rx || 0, rz: rz || 0, col: 0.85 });
+  /* burnt beams lying across each other (no collider), or one beam with o.col: a low collider */
+  PR.timber = (b, x, z, ry, n) => { const q = own(x, z, 0x923f82a4);
+    for (let i = 0; i < (n || 3); i++) { const l = 1.8 + q() * 2.2, a = ry + (q() - 0.5) * 1.4; b.box(q() < 0.7 ? 'charcoal' : 'planks_dark', 0.2, 0.2, l, x + (q() - 0.5) * 1.2, 0.1 + i * 0.12, z + (q() - 0.5) * 1.2, { ch: 0.03, ry: a, rx: (q() - 0.5) * 0.15, col: 0.7 }); } };
+  /* snow banked up along a line (wind-driven against a fence or a wall), h high */
+  PR.snowBank = (b, x1, z1, x2, z2, h, w) => { const q = own((x1 + x2) / 2, (z1 + z2) / 2, 0xab1c5ed5), len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1);
+    const m = mound(len, w || 0.9, h || 0.4, q, 0.45, Math.ceil(len / (LOW ? 2 : 1)), LOW ? 5 : 8, false, true);
+    b.add(m.g, 'snow', xf((x1 + x2) / 2, -0.04, (z1 + z2) / 2, 0, a, 0), 1); };
+  /* a heap of snow shovelled off a path (second pass), r across and about h high, lumps of it round its foot; no collider
+     (you wade through it) */
+  PR.snowHeap = (b, x, z, r, h) => { const q = own(x, z, 0x2e1b2138);
+    b.add(MO.blob(Math.floor(q() * 6)), 'snow', xf(x, -h * 0.42, z, 0, q() * 6.28, 0, r, h, r * (0.65 + q() * 0.3)), 0.95);
+    for (let i = 0, n = LOW ? 3 : 6; i < n; i++) { const a = q() * 6.28, d = r * (0.9 + q() * 0.6), s = 0.12 + q() * 0.2; b.add(MO.blob(Math.floor(q() * 6)), 'snow', xf(x + Math.cos(a) * d, -s * 0.3, z + Math.sin(a) * d, 0, q() * 6, 0, s, s * 0.7, s), 0.9); } };
 
   void jit;
 })();
