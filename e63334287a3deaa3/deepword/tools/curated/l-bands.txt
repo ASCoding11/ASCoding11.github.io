@@ -185,10 +185,10 @@ Hootie and the Blowfish
 [add]
 # ---- more spellings for groups the list already has
 the beatles|beatels|beattles|the beetles band
-bts|bangtan boys|bangtan sonyeondan|beyond the scene|bts army
+bts|bangtan boys|bangtan sonyeondan|beyond the scene
 one direction|1d|1 direction|onedirection
 ac/dc|ac dc|a c d c
-blackpink|black pink|blink pink
+blackpink|black pink
 imagine dragons|imagine dragon|imagin dragons
 coldplay|cold play
 the rolling stones|rolling stone|the stones|rolling stones band
@@ -199,7 +199,7 @@ pink floyd|pink flloyd
 the jonas brothers|jonas brothers|jonas bros|jo bros
 red hot chili peppers|red hot chilli peppers|red hot chili pepers
 backstreet boys|back street boys
-twenty one pilots|21 pilots|twentyonepilots|21 savage pilots
+twenty one pilots|21 pilots|twentyonepilots
 fleetwood mac|fleetwood mack
 aerosmith|aerosmyth|areosmith
 nsync|n sync|*nsync|insync
@@ -259,7 +259,6 @@ Flight of the Conchords|flight of the concords
 The Cheetah Girls|cheetah girls
 The Banana Splits|banana splits
 The Electric Mayhem|electric mayhem|dr teeth and the electric mayhem
-The Beets|beets band
 # ---- the 1950s and 60s: rock and roll, doo-wop, Motown, the British Invasion and folk
 Bill Haley and His Comets|bill haley and the comets
 Buddy Holly and the Crickets|the crickets
@@ -1131,6 +1130,14 @@ The Winans|winans
 Sounds of Blackness|sounds of blackness choir
 
 [drop]
+# Spellings in the hand-written list that are a person's name or an ordinary word, not the band.
+maroon 5|ryan michael dusick
+coldplay|starfish
+the grateful dead|dead
+fall out boy|forget me not
+sum 41|sums
+simple plan|plan simple
+the offspring|manic subsidal
 # The solo project of a man convicted of murder: not something to offer on a school site.
 Burzum
 

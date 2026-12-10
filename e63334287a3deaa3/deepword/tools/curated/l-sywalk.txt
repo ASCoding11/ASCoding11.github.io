@@ -139,7 +139,7 @@ perambulate|perambulates|perambulating|perambulated
 ambulate|ambulates|ambulating|ambulated
 power walk|power walks|power walked|powerwalk|powerwalking|power walking|speed walk|speed walking
 jog|jogs|jogging|jogged
-go on foot|goes on foot|going on foot|went on foot on foot|gone on foot on foot|travel on foot|travelling on foot|traveling on foot|move on foot|by foot|on foot|walk it
+go on foot|goes on foot|going on foot|went on foot|gone on foot|travel on foot|travelling on foot|traveling on foot|move on foot|by foot|on foot|walk it
 hoof it|hoofs it|hoofing it|hoofed it|leg it|legging it|legged it
 foot it|foots it|footing it|footed it
 wade|wades|wading|waded
@@ -148,12 +148,12 @@ sidle|sidles|sidling|sidled
 # ---- moving on foot
 Travel|travels|traveling|traveled|travelling|travelled
 Stretch your legs|stretches your legs|stretching your legs|stretched your legs|stretch my legs|stretch one's legs|stretching my legs|stretching your legs|stretch the legs
-Take a walk|takes a walk|taking a walk|took a walk a walk|taken a walk a walk|go for a walk|went for a walk|going for a walk|take a stroll|have a walk
-Take a turn|takes a turn|taking a turn|took a turn a turn|taken a turn a turn|take a turn around|have a turn about|a turn
-Take the air|takes the air|taking the air|took the air the air|taken the air the air|get some air|get some fresh air
+Take a walk|takes a walk|taking a walk|took a walk|taken a walk|go for a walk|went for a walk|going for a walk|take a stroll|have a walk
+Take a turn|takes a turn|taking a turn|took a turn|taken a turn|take a turn around|have a turn about|a turn
+Take the air|takes the air|taking the air|took the air|taken the air|get some air|get some fresh air
 Proceed|proceeds|proceeding|proceeded
 Advance|advances|advancing|advanced
-Make your way|makes your way|making your way|made your way your way|make one's way|make my way|making my way|made my way|wend|wend your way|wend one's way|wended|wending
+Make your way|makes your way|making your way|made your way|make one's way|make my way|making my way|made my way|wend|wend your way|wend one's way|wended|wending
 Footslog|footslogs|footslogging|footslogged|foot slog|foot slogging
 Hillwalk|hillwalks|hillwalking|hillwalked|hill walk|hill walking|hillwalking|fellwalk|fell walk|fell walking|fellwalking
 Bushwalk|bushwalks|bushwalking|bushwalked|bush walk|bushwalking|bush walking
@@ -227,7 +227,7 @@ Guide|guides|guiding|guided
 Usher|ushers|ushering|ushered
 Conduct|conducts|conducting|conducted
 Shepherd|shepherds|shepherding|shepherded
-See home|sees home|seeing home|saw home home|seen home home|see someone home|see you home|see her home|see him home|walk home|walk someone home
+See home|sees home|seeing home|saw home|seen home|see someone home|see you home|see her home|see him home|walk home|walk someone home
 # ---- a walk, the noun
 Constitutional|a constitutional
 Shanks's pony|ride shanks's pony|shank it|shanks pony|shank's pony|shanks's mare|shanks mare|shank's mare|by shanks's pony|on shanks's pony

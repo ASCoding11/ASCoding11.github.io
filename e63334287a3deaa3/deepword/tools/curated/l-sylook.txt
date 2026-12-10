@@ -130,8 +130,8 @@ scrutinize|scrutinizes|scrutinizing|scrutinized|scrutinise|scrutinises|scrutinis
 contemplate|contemplates|contemplating|contemplated
 eyeball|eyeballs|eyeballing|eyeballed
 check out|checks out|checking out|checked out|check it out|check that out|checking it out|check over
-take a look|takes a look|taking a look|took a look a look|taken a look a look|have a look|had a look|having a look|give a look|a look|take a look at|have a look at
-get a load of|gets a load of|geting a load of|got a load of a load of|gotten a load of a load of
+take a look|takes a look|taking a look|took a look|taken a look|have a look|had a look|having a look|give a look|a look|take a look at|have a look at
+get a load of|gets a load of|geting a load of|got a load of|gotten a load of
 rubberneck|rubbernecks|rubbernecking|rubbernecked
 leer|leers|leering|leered|leer at
 glower|glowers|glowering|glowered|glower at
@@ -141,12 +141,12 @@ perceive|perceives|perceiving|perceived
 detect|detects|detecting|detected
 # ---- to look at
 Look over|looks over|looking over|looked over
-Lay eyes on|lays eyes on|laying eyes on|laid eyes on eyes on|set eyes on|clap eyes on|clapped eyes on|set eyes upon
-Catch sight of|catches sight of|catching sight of|caught sight of sight of|catch a sight of
-Keep an eye on|keeps an eye on|keeping an eye on|kept an eye on an eye on|keep watch|keep watch over|keep tabs on|keep an eye out
+Lay eyes on|lays eyes on|laying eyes on|laid eyes on|set eyes on|clap eyes on|clapped eyes on|set eyes upon
+Catch sight of|catches sight of|catching sight of|caught sight of|catch a sight of
+Keep an eye on|keeps an eye on|keeping an eye on|kept an eye on|keep watch|keep watch over|keep tabs on|keep an eye out
 Watch over|watches over|watching over|watched over
-Make out|makes out|making out|made out out
-Take in|takes in|taking in|took in in|taken in in
+Make out|makes out|making out|made out
+Take in|takes in|taking in|took in|taken in
 Spectate|spectates|spectating|spectated
 Sightsee|sightsees|sightseeing|sightsaw
 Peruse|peruses|perusing|perused
@@ -156,7 +156,7 @@ Flick through|flicks through|flicking through|flicked through|flicking through|f
 Leaf through|leafs through|leafing through|leafed through|leafing through|leafed through
 Thumb through|thumbs through|thumbing through|thumbed through|thumbing through|thumbed through
 Review|reviews|reviewing|reviewed
-Go over|goes over|going over|went over over|gone over over|go through
+Go over|goes over|going over|went over|gone over|go through
 Vet|vets|vetting|vetted
 Audit|audits|auditing|audited
 Monitor|monitors|monitoring|monitored
@@ -164,7 +164,7 @@ Note|notes|noting|noted
 Pay attention|pays attention|paying attention|payed attention|pay attention to|paid attention
 Focus|focuses|focusing|focused|focus on|focusing|focussing|focused|focussed
 Fix your eyes on|fixes your eyes on|fixing your eyes on|fixed your eyes on|fix one's eyes on|fix your gaze on|fixed my eyes on|rivet your eyes on
-Drink in|drinks in|drinking in|drank in in|drunk in in
+Drink in|drinks in|drinking in|drank in|drunk in
 Feast your eyes on|feasts your eyes on|feasting your eyes on|feasted your eyes on|feast one's eyes on|feast your eyes|feast my eyes on|feasted my eyes on
 Size up|sizes up|sizing up|sized up|sizing up|sized up
 Scope out|scopes out|scoping out|scoped out|scope|scoping|scoped
@@ -175,7 +175,7 @@ Stake out|stakes out|staking out|staked out|staking out|staked out
 Snoop|snoops|snooping|snooped
 Pry|pries|prying|pried|prying
 Nose around|noses around|nosing around|nosed around|nose about|nosing around|nosed around|have a nose|nosy
-Sneak a peek|sneaks a peek|sneaking a peek|snuck a peek a peek|sneaked a peek a peek|steal a glance|sneak a look|steal a look|stole a glance
+Sneak a peek|sneaks a peek|sneaking a peek|snuck a peek|sneaked a peek|steal a glance|sneak a look|steal a look|stole a glance
 Scowl|scowls|scowling|scowled
 Recce|recces|reccing|recced|reccy|reconnoitre|reconnoiter|recon
 Espy|espies|espying|espied|espied|espies|espying
@@ -186,10 +186,10 @@ Turn your eyes|turns your eyes|turning your eyes|turned your eyes|turn one's eye
 # ---- to look like: to seem
 Seem|seems|seeming|seemed|seem like|seems like|seemed like|look like|looks like|looked like
 Appear|appears|appearing|appeared|appear to be|appears to be
-Come across|comes across|coming across|came across across|come across as|came across as
-Strike you as|strikes you as|striking you as|struck you as you as|strikes me as|struck me as
+Come across|comes across|coming across|came across|come across as|came across as
+Strike you as|strikes you as|striking you as|struck you as|strikes me as|struck me as
 Resemble|resembles|resembling|resembled
-Give the impression|gives the impression|giving the impression|gave the impression the impression|given the impression the impression|give the impression of|gives the impression|gave the impression
+Give the impression|gives the impression|giving the impression|gave the impression|given the impression|give the impression of|gives the impression|gave the impression
 # ---- to look for: to search
 Search|searches|searching|searched|search for
 Seek|seeks|seeking|sought|seek out
@@ -244,7 +244,7 @@ Aesthetic|aesthetics|esthetic
 Overlook|overlooks|overlooking|overlooked|overlooking
 Front|fronts|fronting|fronted|front onto|fronts onto
 Command a view of|commands a view of|commanding a view of|commanded a view of|commands a view of
-Give onto|gives onto|giving onto|gave onto onto|given onto onto|gives onto|give on to
+Give onto|gives onto|giving onto|gave onto|given onto|gives onto|give on to
 Open onto|opens onto|opening onto|opened onto|opens onto
 # ---- look out: watch out
 Watch out|watches out|watching out|watched out|watch it|watch out for|look out|lookout|look out for
