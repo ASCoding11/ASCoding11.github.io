@@ -1036,11 +1036,18 @@
     function show(b) { btns.forEach(function (x) { var s = secOf(x); if (s) s.classList.toggle('is-off', x !== b); }); }
     var kept = '';
     try { kept = localStorage.getItem(TAB_KEY) || ''; if (!kept) { var old = sessionStorage.getItem(TAB_KEY); if (old) localStorage.setItem(TAB_KEY, kept = old.replace(/^gs-/, '')); } } catch (e) {}
-    show(btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-' + kept; })[0] || btns[0]);
+    // Favorites (favorites.js, localStorage br:favs) is the first tab: the page opens on it whenever the player has
+    // starred a game, and on the first game type while they haven't (an empty tab is no way to start).
+    var favTab = btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-favs'; })[0], favN = 0;
+    try { var fv = JSON.parse(localStorage.getItem('br:favs') || '[]'); favN = Array.isArray(fv) ? fv.length : 0; } catch (e) {}
+    var first = favTab && !favN ? btns.filter(function (b) { return b !== favTab; })[0] : btns[0];
+    if (favTab && favN) { kept = 'favs'; try { localStorage.setItem(TAB_KEY, kept); } catch (e) {} }
+    else if (favTab && kept === 'favs') { kept = ''; try { localStorage.removeItem(TAB_KEY); } catch (e) {} }
+    show(btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-' + kept; })[0] || first);
     var api = null;
     withTabs(function () {
       api = BRTabs.init(nav, {
-        key: TAB_KEY, def: (btns[0].getAttribute('data-go') || '').replace(/^gs-/, ''),
+        key: TAB_KEY, def: (first.getAttribute('data-go') || '').replace(/^gs-/, ''),
         hash: location.pathname.indexOf(HERE) === 0,
         show: function (id, b) { show(b); }
       });

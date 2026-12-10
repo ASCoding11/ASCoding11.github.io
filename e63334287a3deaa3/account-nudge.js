@@ -114,6 +114,7 @@
     'ol:join', 'party:pub',   // Let people join my games (social.js) and the party's Public / Private switch (party.js)
     'wallet:v1', 'cosmetics:v1',   // coins and the locker (wallet.js, cosmetics.js), switched off for now
     'layout:v1',   // Edit layout (layout.js): the order of the Back Room's blocks
+    'br:favs',     // the player's favorite games (favorites.js and the phone page)
     'nametile:v1', // the colour of the player's name tile (avatar.js), which only a Google account can choose
     'badges:v1',   // which of their badges show by their name, and in what order (miles.js's picker)
     'school:v1',   // Your school (school.js): the school the player picked
