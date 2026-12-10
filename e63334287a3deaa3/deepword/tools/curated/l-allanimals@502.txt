@@ -1,22 +1,60 @@
 prompt: 502 | Name an animal that starts with V
-# List "allanimals", filter ^v. A line must pass the filter as it is written ("puma" under "starts with P", even
-# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+# List "allanimals", filter ^v. A line must pass the filter as it is written ("vixen", which the list keeps as a
+# spelling of fox). This prompt's own lines come before the list's.
 
 [said]
-# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
-
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
+# Vulture and viper are what most people find; the vampire bat and the vole come next, then the dinosaur.
+vulture
+viper
+vampire bat
+--- 3
+vole
+vixen
+velociraptor
+vicuna
+vervet monkey
+veiled chameleon
+viceroy
+--- 10
+viperfish
+vinegaroon
+vine snake
+vizsla
+vireo
+violin spider
+velvet ant
+vermilion flycatcher
+varying hare
+virginia opossum
+valais blacknose
+velvet crab
+violet carpenter bee
+venus clam
+vinegar fly
+vampire deer
+viviparous lizard
+vampire fish
+variable hare
+vietnamese mossy frog
+--- 30
+veery
+verdin
+vendace
+volute
+violet snail
+vimba bream
+violin beetle
 
 [gem]
-# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
-
-[add]
-# Answers that count for THIS prompt whatever its filter says.
-# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
-# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
-
-[drop]
-# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).
+# The smallest and rarest porpoise, the velvet worm that shoots slime nets, the chinchilla's big burrowing
+# cousin, the tiny rabbit of Mexico's volcanoes, the giant blue pigeon with a lace crown, the "by-the-wind
+# sailor" that floats on the open sea, the deep-sea squid that turns itself inside out, and the forest ox found
+# by scientists only in 1992.
+vaquita
+velvet worm
+viscacha
+volcano rabbit
+victoria crowned pigeon
+velella
+vampire squid
+vu quang ox

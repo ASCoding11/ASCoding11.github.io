@@ -38,3 +38,4 @@ new mexico
 
 [deep]
 # South Carolina is on the list's said list, so it needs this line to be deep here. Missouri is deep without one.
+south carolina

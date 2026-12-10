@@ -105,7 +105,6 @@ pesto
 lunchbox
 dog food
 eggnog
-lemonade
 salami
 cookie dough
 custard
@@ -114,24 +113,15 @@ mousse
 potato salad
 coleslaw
 sushi
-leftover pizza
 spring onions
 onions
 kale
 cabbage
 cherries
-watermelon
 pineapple
-blueberries
-peaches
-plums
-kiwi
-mango
-limes
 relish
 horseradish
 worcestershire sauce
-fish sauce
 tomato paste
 honey
 bagels
@@ -145,6 +135,58 @@ crisper drawer
 egg tray
 magnets
 butter dish
+turkey
+steak
+mince
+peas
+corn on the cob
+green beans
+cauliflower
+asparagus
+tuna
+noodles
+curry
+lasagna
+stew
+cheese slices
+tzatziki
+brown sauce
+salad cream
+lamb
+burgers
+meatballs
+fried chicken
+pasta salad
+potatoes
+cookies
+cupcakes
+dumplings
+spring rolls
+mac and cheese
+stock
+gravy
+kefir
+buttermilk
+sweets
+pastry
+dough
+fish fingers
+chillies
+sweet chili sauce
+chutney
+tartar sauce
+beetroot
+radishes
+leeks
+courgette
+rocket
+aubergine
+coconut water
+sports drink
+squash
+iced coffee
+milkshake
+lemon juice
 
 [lure]
 baking soda
@@ -194,6 +236,14 @@ Kale|kale
 Cabbage|cabbage|red cabbage
 Courgette|courgette|zucchini|courgettes|zucchinis
 Fresh herbs|herbs|fresh herbs|coriander|parsley|basil|mint|cilantro|dill|chives|thyme|rosemary
+Corn on the cob|sweetcorn|corn on the cob|corn|corn cobs|ears of corn
+Green beans|green beans|runner beans|string beans|french beans
+Peas|peas|sugar snap peas|snap peas|snow peas|mangetout|edamame
+Beetroot|beetroot|beets|beet|cooked beetroot
+Radishes|radishes|radish|daikon|mooli
+Cauliflower|cauliflower|cauliflower rice
+Leeks|leeks|leek
+Asparagus|asparagus
 Apples|apples|apple|green apples|red apples
 Grapes|grapes|green grapes|red grapes
 Strawberries|strawberries|strawberry
@@ -216,7 +266,6 @@ Pesto|pesto|basil pesto|red pesto
 Maple syrup|maple syrup|syrup|pancake syrup|golden syrup
 Horseradish|horseradish|horseradish sauce|creamed horseradish
 Worcestershire sauce|worcestershire sauce|worcester sauce|lea and perrins
-Fish sauce|fish sauce|oyster sauce|hoisin|hoisin sauce|nam pla
 Tomato paste|tomato paste|tomato puree
 Curry paste|curry paste|thai curry paste|red curry paste|green curry paste
 Chutney|chutney|mint sauce|mango chutney|mint jelly|branston pickle
@@ -264,7 +313,7 @@ Dough|dough|croissant dough|pizza dough|crescent rolls|pillsbury dough|pillsbury
 Cinnamon rolls|cinnamon rolls|cinnamon roll dough
 Chocolate milk|chocolate milk|strawberry milk|flavoured milk|flavored milk|yazoo|nesquik
 Milkshake|milkshake|milkshakes|protein shake|protein shakes
-Kefir|kefir
+Kefir|kefir|kefir drink
 Buttermilk|buttermilk
 Smoothie|smoothie|smoothies|innocent smoothie
 Iced coffee|iced coffee|cold brew|frappuccino|starbucks bottles
@@ -383,14 +432,6 @@ Rocket|rocket|arugula
 Bok choy|bok choy|pak choi|bok choi|choy sum
 Aubergine|aubergine|eggplant|brinjal
 Brussels sprouts|brussels sprouts|brussel sprouts|sprouts
-Asparagus|asparagus
-Corn on the cob|corn on the cob|corn|sweetcorn|corn cobs|ears of corn
-Green beans|green beans|runner beans|string beans|french beans
-Peas|peas|sugar snap peas|snap peas|snow peas|mangetout|edamame
-Beetroot|beetroot|beets|beet|cooked beetroot
-Radishes|radishes|radish|daikon|mooli
-Cauliflower|cauliflower|cauliflower rice
-Leeks|leeks|leek
 Fennel|fennel
 Artichokes|artichokes|artichoke hearts
 Celeriac|celeriac|celery root
@@ -439,16 +480,14 @@ Shepherds pie|shepherds pie|cottage pie|fish pie
 Overnight oats|overnight oats|bircher muesli|chia pudding|chia seed pudding
 Cooked pasta|leftover pasta|spaghetti|cooked spaghetti|bolognese|spaghetti bolognese|pasta sauce|tomato sauce|marinara|alfredo sauce|carbonara
 Gnocchi|gnocchi|fresh gnocchi|tortellini|ravioli|fresh ravioli|fresh pasta
-Fried rice leftovers|biryani|jollof rice|jollof|paella|risotto
+Biryani|biryani|jollof rice|jollof|paella|risotto
 Dal|dal|daal|dhal|lentil curry|chana masala|rajma
 Kimbap|kimbap|gimbap
 Banchan|banchan|side dishes|korean side dishes|japchae
 Tamagoyaki|tamagoyaki|rolled omelette
 Uncrustables|uncrustables|crustless sandwiches
-Hard taco shells|taco meat|taco filling|leftover tacos|tacos
-Pizza dough balls|dough balls|garlic dough balls
-Sauce jars|jar of sauce|open jar of pasta sauce|pasta sauce jar
-Gravy boat|cranberry relish
+Tacos|tacos|taco meat|taco filling|leftover tacos
+Dough balls|dough balls|garlic dough balls
 # ---- desserts and baking
 Tiramisu|tiramisu
 Panna cotta|panna cotta|pannacotta
@@ -472,27 +511,21 @@ Jelly cups|jelly cups|konjac jelly|grass jelly|almond jelly
 Bubble tea|bubble tea|boba|milk tea
 Horchata|horchata
 Lemonade|homemade lemonade|pink lemonade|cloudy lemonade
-Wine|cooking wine|mirin|rice wine|sake for cooking|cooking sherry
 Vinegar|vinegar|rice vinegar|apple cider vinegar|balsamic vinegar
-Cold drinks|cold drinks|drinks|beverages|cans|cans of drink
-Hot chocolate|hot chocolate bottle|chocolate drink
+Cold drinks|cold drinks|drinks|beverages|cans of drink
 Tea|tea|cold tea|matcha|tea bags|loose tea
 Ginger shots|ginger shots|wellness shots|juice shots
 Protein bars|protein bars|protein pudding
 Aloe vera drink|aloe vera drink|aloe drink
-Soy milk drink|vitasoy|soy drink
 Sikhye|sikhye|rice punch
-Ayran|kefir drink
 # ---- pantry things some people keep cold
 Peanut butter|peanut butter|natural peanut butter|almond butter|cashew butter|sunflower butter|sunbutter
 Tortilla chips|tortilla chips|crisps|chips|potato chips
-Chocolate spread|biscoff spread|cookie butter|speculoos spread
+Biscoff spread|biscoff spread|cookie butter|speculoos spread
 Maple butter|maple butter|apple butter
-Brown sugar|brown sugar|sugar
 Oil|oil|sesame oil|walnut oil|nut oils|flaxseed oil|olive oil
 Spices|spices|paprika|chili powder|spice rack
 Popcorn kernels|popcorn kernels|popcorn
-Potato starch|cornflour|cornstarch
 Corn tortillas|corn tortillas
 Pita bread|pita bread|pitta|pita|naan|naan bread|flatbread|rotis|roti|chapati
 English muffins|english muffins|english muffin|crumpets
@@ -502,20 +535,14 @@ Crackers|crackers|rice cakes
 Cereal|cereal|cornflakes
 # ---- non food
 Flowers|flowers|corsage|cut flowers|roses|buttonhole|boutonniere
-Flower bulbs|flower bulbs|bulbs|tulip bulbs|daffodil bulbs|seed packets|garden seeds
+Flower bulbs|flower bulbs|tulip bulbs|daffodil bulbs|seed packets|garden seeds
 Mealworms|mealworms|crickets|wax worms|waxworms|reptile food|fish food
 Eye mask|eye mask|cooling eye mask|jade roller|ice roller|face roller
-Contact lens case|cucumber slices for eyes
-Candles|candles|lipstick in the fridge
 Water filter cartridge|water filter cartridge|filter cartridge
-Ice cube tray|ice cube tray|ice cube trays|ice tray
-Dirty dishes|plates|bowls|a plate|covered plate|clingfilmed bowl
-Notes|notes|shopping list|post it notes
-Ice|ice|ice cubes
-Fruit flies|fruit flies|bugs|ants
+Plates|plates|bowls|a plate|covered plate|clingfilmed bowl
 Frost|frost|ice build up
-Stains|spills|sticky stains|crumbs
-Leftover wine|wine bottle|champagne for later
+Spills|spills|sticky stains|crumbs
+
 
 [drop]
 # ---- spellings moved to their own answer above
@@ -547,6 +574,14 @@ vegetables|cabbage
 vegetables|courgette
 vegetables|zucchini
 vegetables|herbs
+vegetables|sweetcorn
+vegetables|green beans
+vegetables|peas
+vegetables|beetroot
+vegetables|radishes
+vegetables|cauliflower
+vegetables|leeks
+vegetables|asparagus
 garlic|fresh herbs
 garlic|coriander
 garlic|parsley
@@ -582,9 +617,6 @@ hot sauce|maple syrup
 hot sauce|syrup
 hot sauce|horseradish
 hot sauce|worcestershire sauce
-hot sauce|fish sauce
-hot sauce|oyster sauce
-hot sauce|hoisin
 hot sauce|tomato paste
 hot sauce|curry paste
 hot sauce|chutney
