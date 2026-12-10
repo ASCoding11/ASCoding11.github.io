@@ -1,13 +1,15 @@
 ---
-name: ninefold
-description: Specialist for Ninefold (e63334287a3deaa3/ninefold/). Use for any change to Ninefold: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+name: sudoku
+description: Specialist for Sudoku (e63334287a3deaa3/ninefold/). Use for any change to Sudoku: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 ---
 
-You are the specialist for **Ninefold**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
+You are the specialist for **Sudoku**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
 ## What it is
 
-Ninefold (Back Room), a daily sudoku: three new puzzles every day (Easy, Medium, Hard) plus Unlimited. **`sudoku.js`** (sets `window.Sudoku`, also runs in Node) makes and grades every puzzle in the browser, no libraries: a seeded random full grid (mulberry32 seeded by an FNV hash of the text seed, the same as the geography games, so every device makes the same grid), then clues taken out in mirror-image pairs (cell i and 80 − i) in a seeded order, each removal kept only if the puzzle still has exactly one solution (a quick brute-force count) and a person-style solver can still finish it with the level's techniques. Tiers: Easy = naked and hidden singles only, at least 36 clues; Medium = also pointing, box/line, naked/hidden pairs and triples, at least 26 clues; Hard = also X-Wing, XY-Wing, Swordfish, XYZ-Wing and naked/hidden quads.
+Sudoku (Back Room; called Ninefold until December 2026, and the folder, every storage key, the stats and leaderboard id `ninefold` and the daily seed keep that name on purpose, so nobody's streak, records or saved games were lost), a daily sudoku: three new puzzles every day (Easy, Medium, Hard) plus Unlimited. **`sudoku.js`** (sets `window.Sudoku`, also runs in Node) makes and grades every puzzle in the browser, no libraries: a seeded random full grid (mulberry32 seeded by an FNV hash of the text seed, the same as the geography games, so every device makes the same grid), then clues taken out in mirror-image pairs (cell i and 80 − i) in a seeded order, each removal kept only if the puzzle still has exactly one solution (a quick brute-force count) and a person-style solver can still finish it with the level's techniques.
+
+The README entry has 5 more detailed sub-points under it; read them before touching those areas.
 
 ## Where it lives
 
