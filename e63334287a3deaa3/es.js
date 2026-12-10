@@ -55,6 +55,7 @@
     "Open Ringout": "Abrir Ringout", "More about Ringout": "Más sobre Ringout",
     "Open Glidepuck": "Abrir Glidepuck", "More about Glidepuck": "Más sobre Glidepuck",
     "Open Sandspike": "Abrir Sandspike", "More about Sandspike": "Más sobre Sandspike",
+    "Open Backrooms Escape": "Abrir Backrooms Escape", "More about Backrooms Escape": "Más sobre Backrooms Escape",
     "Open Sketchy": "Abrir Sketchy", "More about Sketchy": "Más sobre Sketchy",
     // The Daily Puzzles line (#dailyToday, filled in by the script at the end of the page).
     'Nothing done yet today': 'Nada hecho hoy todavía', '✓ {d} done today': '✓ {d} hechos hoy',
@@ -80,7 +81,7 @@
   L.add(
   {
     "ou found it": "a lo encontraste",
-    "Thirty games and ten daily puzzles that aren't on the main site.": "Treinta juegos y diez puzles diarios que no están en el sitio principal.",
+    "Forty-two games and nine daily puzzles that aren't on the main site.": "Cuarenta y dos juegos y nueve puzles diarios que no están en el sitio principal.",
     "On a phone? Open the phone version →": "¿En el celular? Abre la versión para celular →",
     "Every game, made for touch, and you can add it to your home screen.": "Todos los juegos, hechos para pantallas táctiles, y puedes agregarla a tu pantalla de inicio.",
     "🎬 My replays →": "🎬 Mis repeticiones →",
@@ -350,7 +351,8 @@
     "Find the word by meaning": "Encuentra la palabra por su significado",
     "Four word guesses at once": "Cuatro palabras para adivinar a la vez",
     "Find the country on a globe": "Encuentra el país en un globo terráqueo",
-    "Sudoku, three a day": "Sudoku, tres por día",
+    "Three a day, from Easy to Hard": "Tres por día, de Fácil a Difícil",
+    "Done today": "Hecho hoy",
     "Hot or cold word hunt": "Busca la palabra: frío o caliente",
     "Guess the 5-letter word": "Adivina la palabra de 5 letras",
     "Word ladder": "Escalera de palabras",
@@ -395,7 +397,7 @@
     "Miss a puzzle we took away, or want a new one?": "¿Extrañas un puzle que sacamos o quieres uno nuevo?",
     "Tell us which in the suggestion box.": "Cuéntanos cuál en el buzón de sugerencias.",
     "Tell us": "Cuéntanos",
-    "Quick games with a joystick feel: snakes, sword duels, platformers, a maze chase, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey and beach volleyball.": "Juegos rápidos con sensación de joystick: serpientes, duelos de espadas, plataformas, una persecución en laberinto, defensa de torres en equipo, un jardín que barrer, una inundación que despejar, básquet uno contra uno, un duelo de tanques, un duelo de lucha para sacar al otro del círculo, hockey de aire y vóley de playa.",
+    "Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey and beach volleyball.": "Juegos rápidos con sensación de joystick: serpientes, duelos de espadas, un corredor al ritmo de la música, defensa de torres en equipo, un jardín que barrer, una inundación que despejar, básquet uno contra uno, un duelo de tanques, un duelo de lucha para sacar al otro del círculo, hockey de aire y vóley de playa.",
     "Grow your snake and cut off the bigger ones.": "Haz crecer tu serpiente y córtales el paso a las más grandes.",
     "Online · up to 10": "En línea · hasta 10",
     "An online snake arena. Eat glowing pellets to grow, boost to slip in front of other snakes, and when they run into your body their whole length spills out as food for you. Stay inside the red ring.": "Una arena de serpientes en línea. Come bolitas brillantes para crecer, usa el turbo para meterte delante de otras serpientes, y cuando chocan contra tu cuerpo todo su largo se vuelve comida para ti. Quédate dentro del anillo rojo.",
@@ -496,6 +498,8 @@
     "Work out why it flooded, then get it dry.": "Descubre por qué se inundó y déjalo seco.",
     "18 jobs": "18 trabajos",
     "4 stories": "4 historias",
+    "8 stories": "8 historias",
+    "Four more stories with 20 new gardens, getting harder from one to the next: Hollow Farm, Ferry Street Allotments, Hollin College and Ashcombe Castle": "Cuatro historias más con 20 jardines nuevos, cada una más difícil que la anterior: la Granja Hondonada, los huertos de la calle Ferry, el Colegio Hollin y el Castillo de Ashcombe",
     "New · First person": "Nuevo · Primera persona",
     "Flood Crew in play, seen through the player's eyes in a flooded back yard in low evening sun: brown flood water lies over the paving with the brick house, its windows and the sky mirrored in it, and a pale line where the water meets the ground. A copper pipe runs along the house wall, autumn trees and a wooden fence stand behind, and a rake is held out in gloved hands. A single bar at the top reads 85% water left, and one line at the bottom says Find the drain under the leaves.": "Flood Crew en juego, visto desde los ojos del jugador en un patio trasero inundado con sol bajo de la tarde: el agua marrón de la inundación cubre las baldosas y en ella se reflejan la casa de ladrillo, sus ventanas y el cielo, con una línea clara donde el agua toca el suelo. Un caño de cobre recorre la pared de la casa, detrás hay árboles de otoño y una cerca de madera, y unas manos con guantes sostienen un rastrillo. Una sola barra arriba marca 85% de agua restante, y una línea abajo dice Encuentra el desagüe bajo las hojas.",
     "The storm has gone and the water has not. You are the one-person crew that gets called out: walk the flooded place, find what is keeping it wet, and fix that. The water is real: it runs downhill, pools in the low spots, stops at walls and sandbags, and only leaves through a drain, a ditch or your pump.": "La tormenta ya pasó y el agua no. Eres la cuadrilla de una sola persona a la que llaman: recorre el lugar inundado, encuentra qué lo mantiene mojado y arréglalo. El agua es de verdad: corre cuesta abajo, se junta en los puntos bajos, se detiene en paredes y sacos de arena, y solo se va por un desagüe, una zanja o tu bomba.",
@@ -530,6 +534,20 @@
     "Quick matches to 7 or Standard to 15 (win by 2), on three beaches: noon, sunset and night under the lights": "Partidos rápidos a 7 o normales a 15 (ganando por 2), en tres playas: mediodía, atardecer y de noche con luces",
     "Your wins, win streak and spike winners against the bot on the Leaderboards": "Tus victorias, tu racha y tus remates ganadores contra el bot en las Tablas de posiciones",
     "Two players share one keyboard (WASD against the arrows) or use two controllers. On a phone you play the bot with left and right, Jump and Hit buttons, best held sideways. Your record and settings save in this browser.": "Dos jugadores comparten un teclado (WASD contra las flechas) o usan dos mandos. En el celular juegas contra el bot con botones de izquierda, derecha, Saltar y Golpe, mejor con el celular de costado. Tu historial y tus ajustes se guardan en este navegador.",
+    "Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey, beach volleyball, a platform fighter and a Backrooms escape.": "Juegos rápidos con sensación de joystick: serpientes, duelos de espadas, un corredor al ritmo de la música, defensa de torres en equipo, un jardín que barrer, una inundación que despejar, básquet uno contra uno, un duelo de tanques, un duelo de lucha para sacar al otro del círculo, hockey de aire, vóley de playa, un juego de peleas en plataformas y un escape de los Backrooms.",
+    // Backrooms Escape
+    "Find five tapes and the exit. Don't let it see you.": "Encuentra cinco cintas y la salida. Que no te vea.",
+    "First-person": "Primera persona", "Horror": "Terror", "New · Horror": "Nuevo · Terror",
+    "Backrooms Escape in play, seen first-person: a long corridor of stained mono-yellow wallpaper and damp carpet under a dropped ceiling with one working fluorescent panel. At the far end a tall, thin black figure with pale eyes stands in a doorway, and a red It sees you warning shows at the top. A lost tape glows pale blue on the floor nearby. The tape count is at the top left, the clock at the top right and the stamina, sanity and light bars at the bottom left.": "Backrooms Escape en juego, en primera persona: un pasillo largo de papel tapiz amarillo manchado y alfombra húmeda bajo un techo falso con un solo panel fluorescente encendido. Al fondo, una figura negra, alta y delgada, de ojos pálidos, está de pie en una puerta, y arriba aparece el aviso rojo Te ve. Cerca, una cinta perdida brilla en azul pálido sobre el suelo. Las cintas están arriba a la izquierda, el reloj arriba a la derecha y las barras de energía, cordura y luz abajo a la izquierda.",
+    "A single-player first-person horror game. You noclipped out of reality into Level 0: endless mono-yellow rooms, damp carpet and the buzz of fluorescent lights. Somewhere in the maze are five lost tapes, and once you have all five, a door marked EXIT on an outer wall unlocks. Something tall lives here too. It wanders, it follows sounds, and once it sees you it runs. Break its line of sight, hide in the dark, and keep your head.": "Un juego de terror en primera persona para un jugador. Atravesaste la realidad y caíste en el Nivel 0: habitaciones amarillas sin fin, alfombra húmeda y el zumbido de las luces fluorescentes. En algún lugar del laberinto hay cinco cintas perdidas, y cuando tengas las cinco se abre una puerta con un cartel de EXIT en una pared exterior. Aquí también vive algo alto. Deambula, sigue los ruidos y, cuando te ve, corre. Rompe su línea de visión, escóndete en la oscuridad y no pierdas la cabeza.",
+    "A new maze every run, with rooms, pillars, doorways, dead lights and pitch-dark zones": "Un laberinto nuevo en cada partida, con habitaciones, columnas, puertas, luces fundidas y zonas totalmente oscuras",
+    "Running is loud, crouching is almost silent, and your flashlight shows you the way but lets it see you from further away": "Correr hace ruido, agacharse es casi silencioso, y la linterna te muestra el camino pero deja que te vea desde más lejos",
+    "Sanity drains in the dark and when you look at it; almond water brings it back. At zero, it always knows where you are": "La cordura baja en la oscuridad y cuando lo miras; el agua de almendras la recupera. En cero, siempre sabe dónde estás",
+    "Listen to point toward the next tape for a moment, at the cost of a little noise": "Escucha para ver por un momento hacia dónde está la siguiente cinta, a cambio de hacer un poco de ruido",
+    "Easy, Normal and Nightmare, with your best escape time for each": "Fácil, Normal y Pesadilla, con tu mejor tiempo de escape en cada uno",
+    "Code-made textures and sound, with a gentler scare in Settings": "Texturas y sonidos hechos con código, y un susto más suave en Ajustes",
+    "Mouse and keyboard (WASD, Shift to run, C to crouch, F for the flashlight, Q to listen), or touch on a phone: a stick to walk, drag to look, and Run, Crouch, Light and Listen buttons. Best with headphones.": "Ratón y teclado (WASD, Shift para correr, C para agacharte, F para la linterna, Q para escuchar), o pantalla táctil en el teléfono: un joystick para caminar, arrastra para mirar, y botones de Correr, Agacharse, Luz y Escuchar. Mejor con auriculares.",
+    "Find five tapes in the endless yellow rooms, then the exit. Don't let it see you.": "Encuentra cinco cintas en las habitaciones amarillas sin fin y luego la salida. Que no te vea.",
     "One-on-one beach volleyball against a bot: bump, set, spike and dive.": "Vóley de playa uno contra uno contra un bot: recibe, arma, remata y lánzate.",
     "Basketball": "Básquet",
     "One-on-one streetball: dunk, block, break ankles.": "Básquet callejero uno contra uno: vuelca, tapa, rompe tobillos.",
@@ -621,8 +639,8 @@
     "Join tiles to 2048: Classic, 6 × 6 Mega, or College and Dessert ladders.": "Une fichas hasta 2048: Clásico, Mega de 6 × 6, o escaleras de Universidades y Postres.",
     "Drop blocks on an 8 × 8 grid and pop full rows and columns.": "Pon bloques en una grilla de 8 × 8 y haz explotar filas y columnas completas.",
     "Tell us ↑": "Cuéntanos ↑",
-    "Snakes, sword duels, platformers and more.": "Serpientes, duelos de espadas, plataformas y más.",
-    "Snakes, duels, mazes and platformers": "Serpientes, duelos, laberintos y plataformas",
+    "Snakes, sword duels, sports and more.": "Serpientes, duelos de espadas, deportes y más.",
+    "Snakes, duels and sports": "Serpientes, duelos y deportes",
     "A rainy-harbour platformer: stomp, jump, and get past the Tollkeeper.": "Un plataformas en un puerto lluvioso: aplasta, salta y supera al Tollkeeper.",
     "One button, every jump on the beat. Six songs and a level editor.": "Un botón, cada salto al ritmo. Seis canciones y un editor de niveles.",
     "Two runners, two thumbs: the sun below, the moon upside down above.": "Dos corredores, dos pulgares: el sol abajo y la luna cabeza abajo arriba.",
@@ -678,11 +696,12 @@
   });
 
   // Puzzles and games whose content is English by design (words, trivia, answers people type): an "En inglés" tag on
-  // their tile or card while Spanish is on. Their own pages translate the buttons around the words.
+  // their cover or card while Spanish is on (on a puzzle's cover, after the line under its picture: its <h3> is only
+  // for screen readers). Their own pages translate the buttons around the words.
   var EN_ONLY = ['deepword', 'trivium', 'nearword', 'fourcast', 'warmer', 'hunch', 'poopdle', 'mainstream', 'puffer-party'];
   function tag() {
     EN_ONLY.forEach(function (g) {
-      document.querySelectorAll('.pz a[href="/e63334287a3deaa3/' + g + '/"] h3, .gc a.shot[href="/e63334287a3deaa3/' + g + '/"] ~ .body h3')
+      document.querySelectorAll('.pz a[href="/e63334287a3deaa3/' + g + '/"] .pz-t, .gc a.shot[href="/e63334287a3deaa3/' + g + '/"] ~ .body h3')
         .forEach(function (h) { L.englishOnly(h); });
     });
   }

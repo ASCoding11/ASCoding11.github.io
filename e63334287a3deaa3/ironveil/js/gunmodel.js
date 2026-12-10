@@ -663,6 +663,28 @@
     return done(B, grp);
   }
 
+  /* A fist round something held upright at its own origin, for either hand (m: 1 the right, -1 the left, mirrored): the
+     grenade (actions.js). wide: closed round the grenade's body (a 33 mm radius), the thumb round the back; otherwise
+     closed tight on something small, the pin's ring, as the bolt hand is on its knob. The sleeve goes down and back. */
+  function buildFist(grp, m, wide) {
+    const B = newB(), A = NY, F = v(0, 0, -1), U = v(m, 0, 0), P0 = v(0, wide ? 0.022 : 0.012, 0), ra = wide ? 0.031 : 0.0068, rb = wide ? 0.032 : 0.0074;
+    const K = wrap(P0, A, U, F, ra, rb), Kt = wide ? K : wrap(P0, A, U, F, 0.0035, 0.004), M = new THREE.Matrix4(), mx = (x, y, z) => v(x * m, y, z);
+    const last = K(0.0375, 172, 0.015), Wr = last.clone().add(mx(0.0086, -0.0344, 0.0332)), d = mx(0.25, -0.703, 0.662).normalize();
+    palm(B, M, [K(0.0255, 75, 0.012), K(0.0275, 105, 0.013), K(0.0315, 140, 0.014), last, Wr, Wr.clone().addScaledVector(d, 0.03)], A,
+      [0.043, 0.042, 0.039, 0.034, 0.030, 0.030], [0.011, 0.0125, 0.014, 0.016, 0.021, 0.022]);
+    [0, 0.0195, 0.038, 0.055].forEach((t, i) => {
+      const W = i < 2 ? K : Kt, k = i === 3 ? 0.88 : 1, a = wide ? [80, 28, -30, -84 + i * 3] : i < 2 ? [80, 8, -72, -150] : [80, 0, -85, -170];
+      finger(B, M, [W(t, a[0], 0.0105), W(t + 0.001, a[1], 0.0102 * k), W(t + 0.002, a[2], 0.0096 * k), W(t + 0.003, a[3], 0.0088 * k)], [0.0098 * k, 0.0094 * k, 0.0088 * k, 0.0078 * k], A);
+      B.add(new THREE.SphereGeometry(0.0112 * k, 10, 8), GL, new THREE.Matrix4().makeTranslation(...W(t, 80, 0.0125).toArray()));
+    });
+    if (wide) { finger(B, M, [K(0.03, 186, 0.016), K(0.014, 222, 0.014), K(0.002, 256, 0.012), K(-0.006, 288, 0.0105)], [0.0135, 0.0122, 0.0108, 0.0092], Y);
+      const tp = K(0.034, 184, 0.012); B.add(new THREE.SphereGeometry(0.017, 12, 9), GL, new THREE.Matrix4().makeScale(1, 1.25, 1.1).setPosition(tp.x, tp.y, tp.z)); }
+    else { finger(B, M, [mx(-0.006, -0.008, 0.017), mx(-0.0155, 0.002, 0.0084), mx(-0.0185, 0.012, -0.0012), mx(-0.016, 0.018, -0.011)], [0.0135, 0.0122, 0.0108, 0.0092], Y);
+      B.add(new THREE.SphereGeometry(0.017, 12, 9), GL, new THREE.Matrix4().makeScale(1, 1.25, 1.1).setPosition(-0.002 * m, -0.022, 0.0184)); }
+    arm(B, M, Wr, d, A);
+    return done(B, grp);
+  }
+
   function buildLeftHand(grp) {
     const B = newB(), A = v(0, 0, -1), L = wrap(v(0, FEY, 0), A, X, NY, 0.0245, FEB);
     const O = L(0.2685, 0, 0.013), M = new THREE.Matrix4().makeTranslation(-O.x, -O.y, -O.z); grp.position.copy(O);
@@ -686,6 +708,9 @@
   // the materials every model needs: the gun's own (gunMats) and the black behind openings
   function prep() { try { MO.mat(VO); } catch (e) { MO.addMat(VO, new THREE.MeshBasicMaterial({ color: 0x000000, fog: false }), { noCast: true }); } gunMats(); }
   MO.gunModel = {
+    /* the hands that throw a grenade (actions.js): the right closed round it, the left closed on the pin's ring; and the
+       patch of jacket and webbing the grenades hang on, seen when you look down for one (a Builder to add its parts to) */
+    buildNadeHands() { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildFist(r, 1, true); buildFist(l, -1, false); return { rhand: r, lhand: l, builder: newB, done: done }; },
     build() {
       prep();
       const root = new THREE.Group(), gun = new THREE.Group(), bolt = new THREE.Group(), mag = new THREE.Group(), trigger = new THREE.Group(), rhand = new THREE.Group(), lhand = new THREE.Group();

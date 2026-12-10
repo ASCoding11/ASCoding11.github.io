@@ -61,8 +61,9 @@
  * social.js moves the Online panel back under the Party panel once, so a MutationObserver puts any block that
  * lands out of place back in order before the page is drawn again.
  *
- * The game types (.gs-nav on the Back Room page, .gnav on the phone page) aren't a block of their own. On the Back Room
- * page they're tabs that show one games section at a time (tabs(), below). The row of game types isn't a block: it
+ * The game types (.gs-nav on the Back Room page, .gnav on the phone page) aren't a block of their own. On both pages
+ * they're tabs (tabs.js): on the Back Room page tabs(), below, shows one games section at a time; the phone page's own
+ * script runs its bar, hiding the other types' rows by their data-mode wherever they are. The row of game types isn't a block: it
  * belongs to the games. In a different order it goes right above the first games block that comes after the
  * Online panel, so it's never above Online (or Party) while there are games below them; if every games block is
  * above Online (or the page has no Online panel), it goes right above the first games block. In the default
@@ -177,7 +178,7 @@
     '.lay-h{flex:none;display:grid;place-items:center;width:42px;height:50px;padding:0;border:0;border-radius:9px;background:none;color:var(--ink-2);cursor:grab;touch-action:none}' +
     '.lay-h:hover{color:var(--ink)}' +
     '.lay-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;overflow:hidden;background:var(--gs-c,var(--accent));color:var(--gs-ink,var(--accent-ink))}' +
-    '.lay-ic.th{width:58px;height:38px;border-radius:8px;background:#0d0b1c}.lay-ic img{display:block;width:100%;height:100%;object-fit:cover}' +
+    '.lay-ic.th{width:58px;height:38px;border-radius:8px;background:var(--tape,var(--panel-2))}.lay-ic img{display:block;width:100%;height:100%;object-fit:cover}' +
     '.lay-t{flex:1;min-width:0}' +
     '.lay-t b{display:block;font-family:var(--display,var(--f-d,sans-serif));font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.lay-t span{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
@@ -199,7 +200,7 @@
     '.lay-pv{display:grid;grid-template-columns:repeat(var(--lay-c,4),minmax(0,1fr));gap:8px}' +
     '.lay-tl{position:relative;display:flex;flex-direction:column;min-width:0;margin:0;padding:0;border-radius:11px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);overflow:hidden;text-align:left;font:inherit;font-family:var(--body,var(--f-b,sans-serif));cursor:pointer;transition:transform .12s ease}' +
     '.lay-tl:hover{border-color:var(--ink-2)}.lay-tl:active{transform:scale(.98)}.lay-tl:focus-visible{outline:3px solid var(--gs-c,var(--accent));outline-offset:2px}' +
-    '.lay-tl img{display:block;width:100%;height:58px;object-fit:cover;background:#0d0b1c}' +
+    '.lay-tl img{display:block;width:100%;height:58px;object-fit:cover;background:var(--tape,var(--panel-2))}' +
     '.lay-tl-t{display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 8px}' +
     '.lay-tl-t b{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.lay-pill{flex:none;font-family:var(--mono,var(--f-m,monospace));font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2)}' +
@@ -224,11 +225,10 @@
     'html.lay-m-on .wrap > h3[data-lay]{font-family:var(--f-m);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 10px}' +
     'html.lay-m-on .wrap > .grid + #party,html.lay-m-on .wrap > .grid + #online{margin-top:26px}' +
     // Even rows on the phone page (the Back Room's are in games.css): a wide tile is two columns (a whole row
-    // upright, two of three sideways with the picture on the left); puzzle tiles only stretch.
+    // upright, two of three sideways with its picture, the .cv-shot cover, on the left).
     '.grid[data-ev]{grid-template-columns:repeat(var(--ev-cols,var(--ev-max,2)),minmax(0,1fr))}' +
     '.grid[data-ev] > .tile[data-ev-w]{grid-column:span 2}' +
-    '.grid[data-ev]:not(.pz) > .tile[data-ev-w] strong{font-size:25px}' +
-    '@media (min-width:600px){.grid[data-ev]:not(.pz) > .tile[data-ev-w]{flex-direction:row}.grid[data-ev]:not(.pz) > .tile[data-ev-w] img{flex:0 0 52%;width:52%;min-width:0;aspect-ratio:auto;height:auto;min-height:150px}.grid[data-ev]:not(.pz) > .tile[data-ev-w] .t{padding:12px 14px}}';
+    '@media (min-width:600px){.grid[data-ev] > .tile[data-ev-w]{flex-direction:row}.grid[data-ev] > .tile[data-ev-w] .cv-shot{flex:0 0 54%;min-width:0;aspect-ratio:auto;min-height:160px}.grid[data-ev] > .tile[data-ev-w] .cv-shot img{position:absolute;inset:0}.grid[data-ev] > .tile[data-ev-w] .cv-shot::after{inset:0 0 0 auto;width:1px;height:auto}.grid[data-ev] > .tile[data-ev-w] .t{justify-content:center;padding:14px 16px}}';
   doc.head.appendChild(css);
 
   // ---------------- The page ----------------
@@ -659,8 +659,8 @@
       var mh = modeHeads[r.mode] && modeHeads[r.mode].querySelector('h2');
       s = (mh ? mh.textContent + ' · ' : '') + names.join(', ');
       if (img) { ic.className = 'lay-ic th'; var im = el('img'); im.src = img.getAttribute('src'); im.alt = ''; ic.appendChild(im); }
-      try { if (mh) color = getComputedStyle(mh).color; } catch (e) {}
-      ink = '#15122a';
+      // the game type's own colours (kit.css: the mode heading carries the type's class, gs-cars and so on)
+      try { var ms = modeHeads[r.mode] && getComputedStyle(modeHeads[r.mode]); if (ms) { color = ms.getPropertyValue('--gs-c').trim(); ink = ms.getPropertyValue('--gs-ink').trim(); } } catch (e) {}
     } else if (id === 'daily') {
       var c = dailyCard(), h = c && c.querySelector('h3');
       t = h ? h.textContent : 'Daily Puzzles'; s = 'Today’s puzzles and your streak'; cls = 'gs-puzzles';
@@ -789,7 +789,7 @@
       var pv = previewSpans(s), C = pv.C, custom = s.cards.some(function (c) { return wsize[c.key]; });
       var spans = pv.spans;
       var box = el('div', 'lay-sz' + (phone ? '' : ' gs-' + s.id)); box.setAttribute('data-sec', s.id);
-      if (phone) { var mh = modeHeads[s.mode] && modeHeads[s.mode].querySelector('h2'); try { if (mh) { box.style.setProperty('--gs-c', getComputedStyle(mh).color); box.style.setProperty('--gs-ink', '#15122a'); } } catch (e) {} }
+      if (phone) { try { var ms = modeHeads[s.mode] && getComputedStyle(modeHeads[s.mode]); if (ms && ms.getPropertyValue('--gs-c').trim()) { box.style.setProperty('--gs-c', ms.getPropertyValue('--gs-c').trim()); box.style.setProperty('--gs-ink', ms.getPropertyValue('--gs-ink').trim()); } } catch (e) {} }
       var h = el('div', 'lay-sz-h'), nm = el('b', '', s.name); nm.id = 'lay-sz-' + s.id;
       var acts = el('div', 'lay-sz-acts');
       var allS = el('button', 'lay-sb', 'All small'), allB = el('button', 'lay-sb', 'All big'), def = el('button', 'lay-sb', 'Default');
@@ -1003,18 +1003,27 @@
 
 
   // ---------------- The game types as tabs (Back Room page and the home page's copy) ----------------
-  // The row of game types (.gs-nav) is a tab bar: one games section shows at a time, the others get .is-off (games.css
-  // hides them). A bubble (.gs-bub) slides to the picked tab. The pick is kept for the visit (sessionStorage br:tab)
-  // and is the first section by default. While the game search has text in it, games.css shows every section, so
-  // results from all of them show. Each tab's count is the number of games and puzzles in its section.
-  // Arrow keys, Home and End move between tabs. A tab's data-go is its section's <h2> id.
-  var TAB_KEY = 'br:tab';
+  // The row of game types (.gs-nav) is a bar of tabs (tabs.js, shared with the phone page and the Daily Puzzles page):
+  // one games section shows at a time, the others get .is-off (games.css hides them), and a bubble slides to the picked
+  // tab. The pick is remembered between visits (localStorage br:tab; it used to be kept for the visit only, in
+  // sessionStorage, and such a pick is carried over once) and is the first section by default. On the Back Room page
+  // itself #tab=<type> in the address opens that type and the address follows the tabs; the home page's copy leaves
+  // the address alone (its # is for invites). While the game search has text in it, games.css shows every section, so
+  // results from all of them show. Each tab's count is the number of games and puzzles in its section. Arrow keys,
+  // Home and End move between tabs. A tab's data-go is its section's <h2> id.
+  var TAB_KEY = 'br:tab', HERE = '/e63334287a3deaa3/';
+  var ME = (doc.currentScript && doc.currentScript.src) || '';
+  function withTabs(fn) {
+    if (window.BRTabs) { fn(); return; }
+    // the home page's reveal() loads this file without tabs.js: fetch it from this file's own folder
+    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261210b';
+    s.onload = function () { if (window.BRTabs) fn(); };
+    doc.head.appendChild(s);
+  }
   function tabs() {
     var nav = games.querySelector('.gs-nav'); if (!nav || nav.__tabs) return; nav.__tabs = 1;
     var btns = Array.prototype.slice.call(nav.querySelectorAll('[data-go]'));
     if (!btns.length) return;
-    var bub = nav.querySelector('.gs-bub');
-    if (!bub) { bub = el('span', 'gs-bub'); bub.setAttribute('aria-hidden', 'true'); nav.insertBefore(bub, nav.firstChild); }
     function secOf(b) { var h = byId(b.getAttribute('data-go')); return h && h.closest('section.gs'); }
     function count() {
       btns.forEach(function (b) {
@@ -1023,49 +1032,23 @@
         sm.setAttribute('data-noi18n', '');
       });
     }
-    function slide() {
-      var b = nav.querySelector('[aria-selected="true"]'); if (!b || !b.offsetWidth) return;
-      nav.style.setProperty('--bx', b.offsetLeft + 'px'); nav.style.setProperty('--by', b.offsetTop + 'px');
-      nav.style.setProperty('--bw', b.offsetWidth + 'px'); nav.style.setProperty('--bh', b.offsetHeight + 'px');
-    }
-    function pick(b, focus, keep) {
-      btns.forEach(function (x) {
-        var on = x === b, s = secOf(x);
-        x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
-        if (s) s.classList.toggle('is-off', !on);
+    // until tabs.js has loaded (only ever a moment, in the home page's copy), the first or remembered section shows
+    function show(b) { btns.forEach(function (x) { var s = secOf(x); if (s) s.classList.toggle('is-off', x !== b); }); }
+    var kept = '';
+    try { kept = localStorage.getItem(TAB_KEY) || ''; if (!kept) { var old = sessionStorage.getItem(TAB_KEY); if (old) localStorage.setItem(TAB_KEY, kept = old.replace(/^gs-/, '')); } } catch (e) {}
+    show(btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-' + kept; })[0] || btns[0]);
+    var api = null;
+    withTabs(function () {
+      api = BRTabs.init(nav, {
+        key: TAB_KEY, def: (btns[0].getAttribute('data-go') || '').replace(/^gs-/, ''),
+        hash: location.pathname.indexOf(HERE) === 0,
+        show: function (id, b) { show(b); }
       });
-      var g = /(?:^|\s)gs-([a-z0-9-]+)/.exec(b.className.replace(/\bgs-nb\b/, ''));
-      nav.setAttribute('data-on', g ? g[1] : '');
-      slide();
-      if (!keep) try { sessionStorage.setItem(TAB_KEY, b.getAttribute('data-go')); } catch (e) {}
-      if (focus) b.focus();
-    }
-    var saved = null; try { saved = sessionStorage.getItem(TAB_KEY); } catch (e) {}
-    var first = btns.filter(function (b) { return b.getAttribute('data-go') === saved; })[0] || btns[0];
-    pick(first, false, true);
+    });
     count();
-    nav.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('[data-go]'); if (!b || !nav.contains(b)) return;
-      e.preventDefault();
-      var wasOff = b.getAttribute('aria-selected') !== 'true';
-      pick(b, false);
-      // On a small screen the tab bar can be scrolled out of view after a long section: bring the new section's top in.
-      var r = nav.getBoundingClientRect();
-      if (wasOff && r.top < 0) { var still = false; try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {} nav.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
-    });
-    nav.addEventListener('keydown', function (e) {
-      var i = btns.indexOf(document.activeElement); if (i < 0) return;
-      var j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % btns.length : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + btns.length) % btns.length : e.key === 'Home' ? 0 : e.key === 'End' ? btns.length - 1 : -1;
-      if (j < 0) return; e.preventDefault(); pick(btns[j], true);
-    });
-    addEventListener('resize', slide);
-    if (window.ResizeObserver) new ResizeObserver(slide).observe(nav);
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(slide);
-    // the bubble only animates once it is in place, so it doesn't fly in from the left on load
-    requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.add('ready'); }); });
     // cards can be added later (a new game in a copy of the page): keep the counts right
     var cr = 0; if (window.MutationObserver) new MutationObserver(function () { if (!cr) cr = requestAnimationFrame(function () { cr = 0; count(); }); }).observe(games, { childList: true, subtree: true });
-    window.BackRoomTabs = { pick: function (id) { var b = btns.filter(function (x) { return x.getAttribute('data-go') === id || x.getAttribute('data-go') === 'gs-' + id; })[0]; if (b) pick(b); return !!b; } };
+    window.BackRoomTabs = { pick: function (id) { return !!(api && api.pick(String(id).replace(/^gs-/, ''))); } };
   }
 
   // ---------------- Start ----------------

@@ -2,7 +2,8 @@
  * Back Room status tiers: "miles with us". Every player is Economy, Business Class, First Class or Private Jet,
  * except the site's owners (OWNERS below), who always show as Captain, a tier above Private Jet (Arjun, in FOUNDER_LIST,
  * shows as Arjun, the site founder's own tier, one above Captain), and the people in
- * VICE_CAPTAINS, who show as Vice Captain, between Private Jet and Captain. Tiers are worked out
+ * VICE_CAPTAINS, who show as Vice Captain, between Private Jet and Captain, and the people in TOILET_ATTENDANTS, who
+ * show as Toilet Attendant, a joke tier below Economy. Tiers are worked out
  * from their leaderboard node (rooms/lb-all/players/<uid>, written by stats.js): play time plus points for
  * doing well in the games. A small badge next to names in the Online panel, the Party panel, the Leaderboards and the
  * admin page. Tiers are for fun: the data is self-reported by each player's own browser (see README: stats.js).
@@ -19,6 +20,7 @@
  *   isOwner(uid)        whether a uid is in OWNERS
  *   isFounder(uid)         whether a uid is in FOUNDER_LIST (and OWNERS): shown as Arjun (the founder's tier), owner true and founder true
  *   isVice(uid)         whether a uid is in VICE_CAPTAINS (and not in OWNERS: an owner is always Captain)
+ *   isToilet(uid)       whether a uid is in TOILET_ATTENDANTS (and in neither list above); its result has toilet true and tier TOILET
  *   badge(result, opts) a <span class="bra-tier"> pill for it (opts.miles: show the miles too). For the top three on the
  *                       Leaderboards' Miles board it is a <span class="bra-tw"> holding the pill and a "#1 all time",
  *                       "#2 this week" … tag: gold, silver, bronze (see "#1 on the Miles board" below). For someone
@@ -108,7 +110,8 @@
         'Se ganan con millas: las millas salen del tiempo que pasas jugando cualquier juego, más puntos por victorias y récords personales en cada uno (con tope por juego, así que ningún juego solo te lleva).',
       'Where everyone starts. Under 2,000 miles.': 'Donde empiezan todos. Menos de 2.000 millas.', '2,000 miles. A few weeks of regular play.': '2.000 millas. Unas semanas jugando seguido.',
       '10,000 miles. A lot of play, or about half as much with a lot of winning.': '10.000 millas. Mucho juego, o más o menos la mitad ganando mucho.', '40,000 miles. Roughly a year of play.': '40.000 millas. Más o menos un año de juego.',
-      'Crew': 'Tripulación', 'Given, not earned: these sit above every miles tier, whatever someone’s miles.': 'Se otorgan, no se ganan: están por encima de todos los niveles de millas, tenga las millas que tenga.',
+      'Crew': 'Tripulación', 'Given, not earned: whatever someone’s miles, these take the place of their tier.': 'Se otorgan, no se ganan: tenga las millas que tenga, reemplazan su nivel.',
+      'Keeps the plane’s toilets spotless. Given by the Captains.': 'Mantiene impecables los baños del avión. Lo otorgan los Captains.',
       'The co-pilot. Given by the Captains.': 'El copiloto. Lo otorgan los Captains.', 'Flies the plane: the people who run the site.': 'Pilotea el avión: la gente que maneja el sitio.',
       'The site founder. There is only one.': 'El fundador del sitio. Hay uno solo.', 'Miles board places': 'Puestos en la tabla de millas',
       'Shown after the tier for the top three on the Leaderboards’ Miles board. They change hands as the board does.': 'Se muestran después del nivel para los tres primeros de la tabla de Millas. Cambian de dueño cuando cambia la tabla.',
@@ -178,8 +181,13 @@
   // Vice captains, by account uid, the same way: always shown as Vice Captain (between Private Jet and Captain).
   // Add or remove them exactly like OWNERS above; someone in both lists shows as Captain.
   var VICE_CAPTAINS = [
-    'jHIYq4Viwbg8ni944R6z91kqk7q2',   // Cooper Yang (Google sign-in, "Cooper")
     '7KFEzAVFO5bu1pmImvSmHOdvRJn2'    // Wesley Smith (Google sign-in, "Wesley")
+  ];
+  // Toilet attendants, by account uid, the same way again: a joke tier the Captains hand out, always shown as Toilet
+  // Attendant whatever their miles (below Economy, they clean the plane's toilets). Add or remove them exactly like OWNERS;
+  // someone who is also an owner or a vice captain shows as that instead.
+  var TOILET_ATTENDANTS = [
+    'jHIYq4Viwbg8ni944R6z91kqk7q2'    // Cooper Yang (Google sign-in, "Cooper"): moved off Vice Captain by Arjun, Dec 2026
   ];
   // Arjun: one step above Captain, for the site founder alone, named for him (and for Arjuna, the archer of the Mahabharata,
   // hence the bow). Captain flies the plane; the founder built the airline it flies
@@ -193,9 +201,11 @@
   var CAPTAIN = { k: 'captain', n: 'Captain', min: Infinity };
   var FOUNDER = { k: 'founder', n: 'Arjun', min: Infinity };   // above Captain: the site founder
   var VICE_CAPTAIN = { k: 'vice', n: 'Vice Captain', min: Number.MAX_VALUE };   // above every miles tier, below Captain
+  var TOILET = { k: 'toilet', n: 'Toilet Attendant', min: -1 };   // given, not earned: below Economy
   function isOwner(uid) { return typeof uid === 'string' && OWNERS.indexOf(uid) >= 0; }
   function isFounder(uid) { return isOwner(uid) && FOUNDER_LIST.indexOf(uid) >= 0; }
   function isVice(uid) { return typeof uid === 'string' && !isOwner(uid) && VICE_CAPTAINS.indexOf(uid) >= 0; }
+  function isToilet(uid) { return typeof uid === 'string' && !isOwner(uid) && !isVice(uid) && TOILET_ATTENDANTS.indexOf(uid) >= 0; }
   // ---- Awards: honours the owners give to particular players. Not a tier and not a rank: a small ribbon after the tier
   // pill (and after any #1 tags), everywhere the badge is drawn, whatever the player's miles. ----
   // The kinds of award. n: the words on the ribbon (short); tip: the tooltip; icon: the mark on the round medal, drawn
@@ -285,6 +295,7 @@
     'ringout': { c: '#9C4A2A', e: '<ellipse cx="8" cy="8.3" rx="4.7" ry="3.9" fill="#E7A070" stroke="#fff" stroke-width="1"/><circle cx="6.2" cy="8.1" r="1.35" fill="#FF6A3D"/><circle cx="9.9" cy="8.1" r="1.35" fill="#3CB4FF"/>' },
     'glidepuck': { c: '#1F5E8C', e: '<circle cx="8" cy="9" r="3.6" fill="#1B1B22" stroke="#fff" stroke-width=".9"/><circle cx="8" cy="9" r="1.9" fill="none" stroke="#FF9A4A" stroke-width=".8"/><path d="M3.6 4.8l2.4 1.9M12.4 4.8l-2.4 1.9" stroke="#9FD8FF" stroke-width="1" stroke-linecap="round"/>' },
     'sandspike': { c: '#1F7FA6', e: '<path d="M2.8 12.4h10.4" stroke="#FFE2A0" stroke-width="1.4" stroke-linecap="round"/><path d="M8 12.2V6.6" stroke="#fff" stroke-width=".8"/><circle cx="8" cy="5.6" r="2.9" fill="#fff"/><path d="M8 2.7c-1.4 1.3-1.4 4.4 0 5.8M5.2 4.9c1.8.4 3.9.3 5.6-.2" fill="none" stroke="#FFC94A" stroke-width=".8"/>' },
+    'stringwatch': { c: '#5A1622', e: '<path d="M4.2 4.4h7.6M8 3.4v3.2" stroke="#D9A441" stroke-width="1.2" stroke-linecap="round"/><path d="M5 4.6v3.6M11 4.6v3.6M8 6.6v1" stroke="#fff" stroke-width=".5"/><circle cx="8" cy="9.6" r="2.4" fill="#EFE3CF"/><circle cx="7.1" cy="9.4" r=".45" fill="#1A0D0D"/><circle cx="8.9" cy="9.4" r=".45" fill="#1A0D0D"/><path d="M7.2 10.8h1.6" stroke="#8A1220" stroke-width=".6"/>' },
     'daily': { c: '#3E525C', e: '<rect x="4" y="4.4" width="8" height="7.4" rx="1" fill="#fff"/><rect x="4" y="4.4" width="8" height="2.1" fill="#FF6B5B"/><path d="M5.9 9.1l1.4 1.3 2.8-2.6" fill="none" stroke="#3E525C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>' },
     'hunch': { c: '#5547C9', e: '<path d="M8 3.4a3 3 0 0 1 1.8 5.4v1.3H6.2V8.8A3 3 0 0 1 8 3.4z" fill="#FFE066"/><rect x="6.4" y="10.6" width="3.2" height="1.3" rx=".4" fill="#fff"/>' },
     'fourcast': { c: '#336396', e: '<path d="M5.3 9.6a2 2 0 0 1 .4-3.9 2.6 2.6 0 0 1 5 .6 1.7 1.7 0 0 1 .2 3.3z" fill="#fff"/><path d="M6.1 11l-.4 1M8.1 11l-.4 1M10.1 11l-.4 1" stroke="#9FD3FF" stroke-width="1" stroke-linecap="round"/>' },
@@ -331,7 +342,7 @@
   // One node → miles. Anything leaderboard.js wouldn't show (stale, oversized, from the future, impossible numbers) is Economy.
   // An owner (OWNERS) shows as Captain whatever the node says, even with no node at all; their miles stay real.
   function of(node, uid, now) {
-    var out = { miles: 0, tier: TIERS[0], next: nextOf(0), hours: 0, play: 0, bonus: 0, ok: false, owner: false, founder: false, vice: false, real: TIERS[0], uid: '', ids: [] };
+    var out = { miles: 0, tier: TIERS[0], next: nextOf(0), hours: 0, play: 0, bonus: 0, ok: false, owner: false, founder: false, vice: false, toilet: false, real: TIERS[0], uid: '', ids: [] };
     var p = null, B = LB();
     try {
       if (parsed(node)) p = node;
@@ -344,6 +355,7 @@
     [who, p && p.uid, p && p.into].forEach(function (u) { if (typeof u === 'string' && u && out.ids.indexOf(u) < 0) out.ids.push(u); });
     if (isOwner(who)) { out.owner = true; out.founder = isFounder(who); out.tier = out.founder ? FOUNDER : CAPTAIN; out.next = null; }
     else if (isVice(who)) { out.vice = true; out.tier = VICE_CAPTAIN; out.next = null; }
+    else if (isToilet(who)) { out.toilet = true; out.tier = TOILET; out.next = null; }
     if (!p) return out;
     var play = Math.max(0, num(p.total) || 0), bonus = 0;
     Object.keys(p.g).forEach(function (d) {
@@ -373,7 +385,7 @@
     bonus += avis;
     var miles = Math.floor(play / 3600 * HOUR + bonus);
     out.miles = miles; out.real = tierOf(miles);
-    if (!out.owner && !out.vice) { out.tier = out.real; out.next = nextOf(miles); }
+    if (!out.owner && !out.vice && !out.toilet) { out.tier = out.real; out.next = nextOf(miles); }
     out.hours = play / 3600; out.play = Math.floor(play / 3600 * HOUR); out.bonus = Math.floor(bonus); out.avis = Math.floor(avis); out.ok = true;
     return out;
   }
@@ -387,18 +399,20 @@
     // Pilot's wings: a round badge with a feathered wing on each side.
     // Vice Captain: the same wings with a plain bar across the middle in place of the star.
     vice: '<path d="M4.5 5.5L.3 3.2l.6 1.6-.5.1 1 1.2-.5.2 1.4 1 2.2.3zM7.5 5.5l4.2-2.3-.6 1.6.5.1-1 1.2.5.2-1.4 1-2.2.3z" fill="currentColor"/><circle cx="6" cy="6.4" r="2" fill="currentColor"/><rect x="4.9" y="6" width="2.2" height=".8" rx=".3" fill="#13233F"/>',
+    // Toilet Attendant: a little toilet, seen from the side (tank, bowl, base).
+    toilet: '<rect x="2" y="1.2" width="3.4" height="5" rx=".6" fill="currentColor"/><path d="M1.6 6.6h8.8c0 1.9-1.4 3-3.2 3.2l.5 1.6H4l.4-1.7C2.8 9.4 1.6 8.3 1.6 6.6z" fill="currentColor"/>',
     captain: '<path d="M4.5 5.5L.3 3.2l.6 1.6-.5.1 1 1.2-.5.2 1.4 1 2.2.3zM7.5 5.5l4.2-2.3-.6 1.6.5.1-1 1.2.5.2-1.4 1-2.2.3z" fill="currentColor"/><circle cx="6" cy="6.4" r="2" fill="currentColor"/><path d="M6 5.2l.4.8.9.1-.65.6.15.9L6 7.2l-.8.4.15-.9-.65-.6.9-.1z" fill="#141B2D"/>',
     // Arjun (the founder): a drawn bow in gold, Arjuna's Gandiva, with an arrow nocked and pointing right.
     founder: '<path d="M3.4 1C8 2.6 8 9.4 3.4 11" fill="none" stroke="#FFD84D" stroke-width="1.15" stroke-linecap="round"/><path d="M3.4 1L2.4 6 3.4 11" fill="none" stroke="#FFF6C9" stroke-width=".5" stroke-linejoin="round"/><path d="M2.4 6h7.2" stroke="#FFF6C9" stroke-width=".75" stroke-linecap="round"/><path d="M11.3 6L9 4.7v2.6z" fill="#FFD84D"/><path d="M2.6 6L1.1 4.9M2.6 6L1.1 7.1" stroke="#FFD84D" stroke-width=".6" stroke-linecap="round"/>'
   };
   function badge(res, opts) {
-    var t = res && res.tier && ICON[res.tier.k] ? res.tier : TIERS[0], zs = t.k === 'founder', cap = t.k === 'captain' || zs, vc = t.k === 'vice';
+    var t = res && res.tier && ICON[res.tier.k] ? res.tier : TIERS[0], zs = t.k === 'founder', cap = t.k === 'captain' || zs, vc = t.k === 'vice', wc = t.k === 'toilet';
     var s = document.createElement('span');
     s.className = 'bra-tier bra-tier-' + t.k;
     s.innerHTML = '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false">' + ICON[t.k] + '</svg>';   // fixed markup, no text from anyone
     var label = document.createElement('span'); label.textContent = t.n; s.appendChild(label);
     if (opts && opts.miles && res && res.ok) { var m = document.createElement('span'); m.className = 'bra-mi'; m.textContent = '· ' + fmt(res.miles) + ' mi'; s.appendChild(m); }
-    s.title = t.n + (zs ? ' · site founder' : cap ? ' · flies the plane' : vc ? ' · co-pilot' : '') + (res && res.ok ? ' · ' + fmt(res.miles) + ' miles' + ((cap || vc) && res.real ? ' (' + res.real.n + ' by miles alone)' : '') : '') + (res && res.next ? ' · ' + fmt(res.next.miles) + ' to ' + res.next.tier.n : '');
+    s.title = t.n + (zs ? ' · site founder' : cap ? ' · flies the plane' : vc ? ' · co-pilot' : wc ? ' · cleans the plane’s toilets' : '') + (res && res.ok ? ' · ' + fmt(res.miles) + ' miles' + ((cap || vc || wc) && res.real ? ' (' + res.real.n + ' by miles alone)' : '') : '') + (res && res.next ? ' · ' + fmt(res.next.miles) + ' to ' + res.next.tier.n : '');
     // First on the Miles board: the pill and its "#1" tags in one wrapper. Everyone else gets the pill alone, as before.
     // An award holder gets the same wrapper, with a ribbon for each award after the tags.
     // The earned awards (the Slipstream ace, then Top Cracker) come last, after any award that was given.
@@ -589,6 +603,7 @@
     if (res.founder) return mi + 'site founder';   // next to the Arjun badge
     if (res.owner) return mi + 'flies the plane';   // next to the Captain badge: "Captain 12,000 miles · flies the plane"
     if (res.vice) return mi + 'co-pilot';           // next to the Vice Captain badge
+    if (res.toilet) return mi + 'on toilet duty';   // next to the Toilet Attendant badge
     return res.ok ? mi + (res.next ? fmt(res.next.miles) + ' to ' + res.next.tier.n : 'the top tier') : '';
   }
   var css = document.createElement('style');
@@ -602,6 +617,8 @@
     // Captain: gold on near-black navy with a gold rim, so it reads as above Private Jet's purple in light and dark mode.
     // Vice Captain: silver on steel blue with a silver rim: Captain's shape and glow, clearly not gold.
     '.bra-tier-vice{color:#E3E9F2;background:linear-gradient(135deg,#2F4E7E,#13233F);border-color:#AEB9C9;box-shadow:0 0 0 1px rgba(208,217,230,.18),0 1px 4px rgba(120,150,200,.35);letter-spacing:.08em}' +
+    // Toilet Attendant: porcelain white with a toilet-water blue rim and a plunger-red icon: plainly a joke, and clear of every other pill.
+    '.bra-tier-toilet{color:#2C5566;background:linear-gradient(135deg,#FFFFFF,#DDEFF5);border-color:#7FC3D8}.bra-tier-toilet svg{color:#C0392B}' +
     '.bra-tier-captain{color:#F7C948;background:linear-gradient(135deg,#1F2A44,#0B1020);border-color:#D4A72C;box-shadow:0 0 0 1px rgba(247,201,72,.18),0 1px 4px rgba(212,167,44,.35);letter-spacing:.1em}' +
     // Arjun, the founder (above Captain): his gold bow and pale gold on a violet storm with a gold rim and a purple glow, and a flash of light that
     // sweeps across it every few seconds (still for anyone who asks for reduced motion). Same size as every pill.
@@ -1098,7 +1115,8 @@
     var how = { economy: 'Where everyone starts. Under 2,000 miles.', business: '2,000 miles. A few weeks of regular play.',
       first: '10,000 miles. A lot of play, or about half as much with a lot of winning.', jet: '40,000 miles. Roughly a year of play.' };
     TIERS.forEach(function (t) { gRow(l, [pill(t)], t.n, how[t.k]); });
-    l = gSec(box, 'Crew', 'Given, not earned: these sit above every miles tier, whatever someone’s miles.');
+    l = gSec(box, 'Crew', 'Given, not earned: whatever someone’s miles, these take the place of their tier.');
+    gRow(l, [pill(TOILET)], 'Toilet Attendant', 'Keeps the plane’s toilets spotless. Given by the Captains.');
     gRow(l, [pill(VICE_CAPTAIN)], 'Vice Captain', 'The co-pilot. Given by the Captains.');
     gRow(l, [pill(CAPTAIN)], 'Captain', 'Flies the plane: the people who run the site.');
     gRow(l, [pill(FOUNDER)], FOUNDER.n, 'The site founder. There is only one.');
@@ -1152,7 +1170,7 @@
   (document.head || document.documentElement).appendChild(gcss);
 
   window.BackRoomMiles = { of: of, tierOf: tierOf, isOwner: isOwner, badge: badge, guide: guide, line: line, peek: peek, load: load, fmt: fmt, TIERS: TIERS, RULES: RULES, PATH: PATH, HOUR: HOUR,
-    CAPTAIN: CAPTAIN, OWNERS: OWNERS.slice(), FOUNDER: FOUNDER, isFounder: isFounder, isVice: isVice, VICE_CAPTAIN: VICE_CAPTAIN, VICE_CAPTAINS: VICE_CAPTAINS.slice(), forget: function (uid) { if (uid) delete cache[uid]; else cache = {}; },
+    CAPTAIN: CAPTAIN, OWNERS: OWNERS.slice(), FOUNDER: FOUNDER, isFounder: isFounder, isVice: isVice, VICE_CAPTAIN: VICE_CAPTAIN, isToilet: isToilet, TOILET: TOILET, TOILET_ATTENDANTS: TOILET_ATTENDANTS.slice(), VICE_CAPTAINS: VICE_CAPTAINS.slice(), forget: function (uid) { if (uid) delete cache[uid]; else cache = {}; },
     setTops: setTops, topOf: topOf, needTops: needTops,
     minisOf: minisOf, minisAllOf: minisAllOf, minisList: minisList, heldOf: heldOf, shownOf: shownOf, picker: picker, pickMine: pickMine, pickParse: pickParse, learnPick: learnPick, savePick: savePick, MINI_SHOW: MINI_SHOW, MINI: JSON.parse(JSON.stringify(MINI)), MINI_ANY: JSON.parse(JSON.stringify(MINI_ANY)), miniTag: miniTag,
     awardsOf: awardsOf, aceOf: aceOf, ACE_MIN: ACE_MIN, crackerOf: crackerOf, CRACK_MIN: CRACK_MIN, AWARD_KINDS: JSON.parse(JSON.stringify(AWARD_KINDS)), AWARDS: JSON.parse(JSON.stringify(AWARDS)) };

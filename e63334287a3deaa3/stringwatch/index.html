@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Stringwatch's Spanish words -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stringwatch</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d0809">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<!--
+  STRINGWATCH: style brief (see the game-art-direction skill)
+  1. Mood: dusty, tungsten, dread.
+  2. Palette: background oxblood black (--night), dominant tarnished brass (--brass), accent CCTV phosphor green
+     (--phos, the camera feeds and map only), danger signal red (--danger), neutrals bone (--bone) and ash (--ash).
+     The 3D scene's colours are the PAL constants at the top of the script.
+  3. Shape language: angular and boxy: square-cornered plates (2px radius), riveted metal buttons, hard shutters.
+  4. Lighting: tungsten point and spot lights in fog, ACES tone mapping; camera feeds are a monochrome-green CCTV pass.
+  5. Realism: polished-stylized (physically based materials on code-made textures, no outside assets).
+  6. Type: Special Elite (typewriter) for titles, clock and notes; IBM Plex Mono for everything else.
+  Everything here is our own: the Halloway Marionette Theatre, its four puppets, the notes, sounds and art.
+-->
+<style>
+:root{
+  color-scheme:dark;
+  --night:#0d0809;--plate:rgba(18,11,11,.86);--plate-2:#1d1413;--edge:#4a3527;
+  --brass:#d9a441;--brass-d:#8a6424;--bone:#efe3cf;--ash:#a8998a;--phos:#7fe0a0;--phos-d:#2c5a3b;--danger:#ff3b2f;
+  --display:"Special Elite","Courier New",ui-monospace,monospace;
+  --body:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);--sal:env(safe-area-inset-left);--sar:env(safe-area-inset-right);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night)}
+body{color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.45;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#fade{position:fixed;inset:0;pointer-events:none;background:#000;opacity:0;transition:opacity .35s ease-in}
+#fade.on{opacity:1}
+button{font-family:var(--body);color:var(--bone);cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* Top bar */
+#bar{position:fixed;left:0;right:0;top:0;height:calc(44px + var(--sat));padding:var(--sat) max(10px,var(--sar)) 0 max(10px,var(--sal));display:flex;align-items:center;gap:8px;z-index:20;pointer-events:none}
+#bar>*{pointer-events:auto}
+#back{font-family:var(--display);font-size:22px;color:var(--ash);text-decoration:none;padding:4px 10px;border-radius:2px;background:var(--plate)}
+#back:hover{color:var(--bone)}
+#bar h1{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:2px;color:var(--brass);margin:0 auto 0 4px;text-shadow:0 1px 0 #000;white-space:nowrap}
+.ib{width:40px;height:40px;display:grid;place-items:center;background:var(--plate);border:1px solid var(--edge);border-radius:2px;padding:0}
+.ib svg{width:20px;height:20px}
+.ib:hover{border-color:var(--brass)}
+
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+.playing #hud{display:block}
+#clock{position:absolute;left:max(12px,var(--sal));top:calc(52px + var(--sat));background:var(--plate);border:1px solid var(--edge);border-radius:2px;padding:6px 12px 6px 10px;min-width:120px}
+#clock b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.05;color:var(--bone);font-variant-numeric:tabular-nums}
+#clock span{font-size:14px;color:var(--ash);letter-spacing:1px;text-transform:uppercase}
+#pw{position:absolute;right:max(12px,var(--sar));top:calc(52px + var(--sat));background:var(--plate);border:1px solid var(--edge);border-radius:2px;padding:6px 10px;text-align:right;min-width:132px}
+#pw .lbl{font-size:14px;color:var(--ash);letter-spacing:1px;text-transform:uppercase}
+#pwv{display:block;font-family:var(--display);font-size:28px;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--brass)}
+#use{display:flex;gap:3px;justify-content:flex-end;margin-top:4px}
+#use i{width:12px;height:8px;background:#2a201c;border:1px solid #3b2d25}
+#use i.on{background:var(--brass);border-color:var(--brass)}
+#use i.hot{background:var(--danger);border-color:var(--danger)}
+#pw.low #pwv{color:var(--danger);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+#toast{position:absolute;left:50%;top:calc(58px + var(--sat));transform:translateX(-50%);max-width:min(560px,80vw);background:var(--plate);border:1px solid var(--edge);border-left:3px solid var(--brass);padding:8px 14px;font-size:15px;opacity:0;transition:opacity .25s ease-out;text-align:center}
+#toast.on{opacity:1}
+
+/* Controls (play) */
+#ctl{position:fixed;left:0;right:0;bottom:0;padding:0 max(12px,var(--sar)) calc(12px + var(--sab)) max(12px,var(--sal));display:flex;align-items:flex-end;justify-content:space-between;gap:10px;z-index:12;pointer-events:none}
+#ctl .grp{display:flex;gap:8px;pointer-events:auto;align-items:flex-end}
+.cb{position:relative;min-width:76px;height:64px;padding:6px 10px 6px;background:linear-gradient(#2a1d18,#170f0d);border:1px solid var(--edge);border-bottom-width:3px;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--bone)}
+.cb svg{width:24px;height:24px}
+.cb:hover{border-color:var(--brass-d)}
+.cb.on{background:linear-gradient(#5a4116,#2f210d);border-color:var(--brass);color:#fff3d6}
+.cb.lit{background:linear-gradient(#efe1a6,#b58c3a);color:#1d1209;border-color:#fff0b8}
+.cb.warn{border-color:var(--danger)}
+.cb:disabled{opacity:.35;cursor:default}
+.cb kbd{position:absolute;top:3px;right:4px;font-family:var(--body);font-size:11px;color:var(--ash);font-weight:400}
+.cb.on kbd,.cb.lit kbd{color:inherit;opacity:.7}
+body.touch .cb kbd{display:none}
+#bCams{min-width:150px;height:56px;flex-direction:row;gap:10px;font-size:15px}
+#bCams.on{background:linear-gradient(#1f4a30,#0f2618);border-color:var(--phos);color:#dfffe9}
+.mid{align-self:flex-end}
+
+/* Camera feed overlay */
+#cam{position:fixed;inset:0;z-index:11;pointer-events:none}
+#camTag{position:absolute;left:max(14px,var(--sal));top:calc(118px + var(--sat));font-size:16px;color:var(--phos);letter-spacing:1px;text-shadow:0 0 6px rgba(127,224,160,.5);background:rgba(0,0,0,.45);padding:4px 10px}
+#camTag b{font-weight:600}
+#rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--danger);margin-right:8px;animation:pulse 1.2s steps(2) infinite;vertical-align:1px}
+#map{position:absolute;right:max(12px,var(--sar));bottom:calc(84px + var(--sab));width:300px;height:260px;pointer-events:auto;background:rgba(3,12,6,.78);border:1px solid var(--phos-d);border-radius:2px}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+#map .mb{position:absolute;transform:translate(-50%,-50%);width:48px;height:36px;background:#08170d;border:1px solid var(--phos-d);color:var(--phos);font-family:var(--body);font-size:16px;font-weight:600;border-radius:2px;padding:0}
+#map .mb:hover{border-color:var(--phos)}
+#map .mb.sel{background:var(--phos);color:#04100a;border-color:var(--phos)}
+#map .you{position:absolute;transform:translate(-50%,-50%);font-size:12px;color:var(--brass);letter-spacing:1px;font-weight:600}
+#lightsUp{position:absolute;left:50%;bottom:calc(84px + var(--sab));transform:translateX(-50%);pointer-events:auto;min-width:200px;height:52px;background:linear-gradient(#5a4116,#2f210d);border:1px solid var(--brass);border-radius:2px;font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+#lightsUp:disabled{opacity:.4}
+#camOff{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:22px;color:var(--phos);letter-spacing:2px}
+
+/* Screens */
+.scr{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:calc(56px + var(--sat)) 16px calc(16px + var(--sab));overflow:auto;background:radial-gradient(90% 80% at 50% 40%,rgba(13,8,9,.35),rgba(13,8,9,.92))}
+.card{width:min(560px,100%);background:var(--plate);border:1px solid var(--edge);border-radius:2px;padding:22px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 6px;color:var(--brass);letter-spacing:1px}
+.card p{margin:0 0 12px;color:var(--bone);font-size:15px}
+.card .sub{color:var(--ash);font-size:14px}
+.big{display:block;width:100%;height:56px;background:linear-gradient(#e0b154,#a87726);color:#1b1208;border:0;border-bottom:3px solid #6a4814;border-radius:2px;font-family:var(--display);font-size:22px;letter-spacing:1px;margin-top:8px}
+.big:hover{filter:brightness(1.08)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sec{flex:1;min-width:130px;height:46px;background:var(--plate-2);border:1px solid var(--edge);border-radius:2px;font-size:14px;font-weight:600;letter-spacing:.5px}
+.sec:hover{border-color:var(--brass)}
+#title .card{text-align:center}
+#title h2{font-size:46px;letter-spacing:4px;margin-bottom:2px}
+#title .tag{font-size:13px;color:var(--ash);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+#nights{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+#nights button{width:52px;height:48px;background:var(--plate-2);border:1px solid var(--edge);border-radius:2px;font-family:var(--display);font-size:20px}
+#nights button.sel{border-color:var(--brass);color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass)}
+#nights button:disabled{opacity:.3;cursor:default}
+#nights button.enc{width:auto;padding:0 10px;font-size:16px}
+#best{font-size:14px;color:var(--ash);margin-top:6px}
+.note{font-family:var(--display);font-size:18px;line-height:1.5;background:#e9dcc2;color:#2a1c12;padding:16px 18px;border-radius:2px;transform:rotate(-.6deg);box-shadow:0 6px 20px rgba(0,0,0,.5);margin:8px 0 12px}
+.note .sig{text-align:right;margin-top:6px}
+#intro .card h2 span{color:var(--ash);font-size:20px;margin-left:8px}
+#help .card{width:min(680px,100%)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:8px 0 14px;align-items:center}
+kbd.k{display:inline-block;min-width:28px;padding:2px 7px;border:1px solid var(--edge);border-bottom-width:3px;border-radius:3px;background:var(--plate-2);font-family:var(--body);font-size:13px;text-align:center;color:var(--bone)}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 12px}
+.cast div{background:var(--plate-2);border:1px solid var(--edge);border-left:3px solid var(--brass);padding:8px 10px;font-size:14px}
+.cast b{display:block;font-family:var(--display);font-weight:400;font-size:17px;color:var(--brass)}
+#help h3{font-family:var(--display);font-weight:400;color:var(--bone);font-size:19px;margin:12px 0 4px}
+#res h2.lost{color:var(--danger)}
+#res .time{font-family:var(--display);font-size:52px;line-height:1;margin:4px 0 10px}
+.tip{font-size:14px;color:var(--ash);border-top:1px solid var(--edge);padding-top:10px;margin-top:6px}
+.toggles{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--ash);margin-top:12px}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+
+/* Phones */
+body.touch .kbonly{display:none!important}
+.touchonly{display:none!important}
+body.touch .touchonly{display:revert!important}
+@media (max-width:760px),(max-height:520px){
+  .cb{min-width:62px;height:58px;font-size:12px;padding:4px 6px}
+  .cb svg{width:22px;height:22px}
+  #bCams{min-width:110px;height:52px}
+  #map{width:250px;height:216px;bottom:calc(76px + var(--sab))}
+  #map .mb{width:44px;height:32px;font-size:15px}
+  #clock b,#pwv{font-size:22px}
+  #clock,#pw{min-width:0;padding:4px 8px}
+  #clock span,#pw .lbl{font-size:12px}
+  #camTag{top:calc(100px + var(--sat));font-size:14px}
+  #lightsUp{bottom:calc(76px + var(--sab));min-width:160px;height:48px;font-size:13px}
+}
+@media (max-height:520px){
+  #map{width:230px;height:200px;bottom:calc(72px + var(--sab))}
+  #map .mb{width:42px;height:30px;font-size:14px}
+  #camTag{top:calc(48px + var(--sat));left:auto;right:max(160px,var(--sar))}
+  #clock,#pw{top:calc(48px + var(--sat))}
+  #lightsUp{left:auto;right:calc(240px + var(--sar));transform:none}
+}
+/* Upright phone: the three middle buttons get their own row above the door buttons */
+@media (max-aspect-ratio:1/1) and (max-width:760px){
+  #ctl{flex-wrap:wrap}
+  #ctl .mid{order:-1;width:100%;justify-content:center}
+  #map{left:50%;right:auto;transform:translateX(-50%);bottom:calc(150px + var(--sab))}
+  #lightsUp{bottom:calc(360px + var(--sab))}
+  .card h2{font-size:26px}
+  #title h2{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){#pw.low #pwv,#rec{animation:none}}
+</style>
+<script src="/e63334287a3deaa3/stats.js" data-game="stringwatch" data-board-in="#title .card" defer></script>
+</head>
+<body>
+<canvas id="gl" aria-label="Stringwatch: the projection booth of the Halloway Marionette Theatre"></canvas>
+<div id="vig"></div>
+
+<header id="bar">
+  <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room" aria-label="Back to the Back Room">‹</a>
+  <h1>STRINGWATCH</h1>
+  <button class="ib" id="bHelp" type="button" title="How to play" aria-label="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+  <button class="ib" id="bSound" type="button" title="Sound (M)" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="snd" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+  <button class="ib" id="bPause" type="button" title="Pause (Esc)" aria-label="Pause" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+</header>
+
+<div id="hud" hidden>
+  <div id="clock"><b id="clockT">12 AM</b><span id="clockN">Night 1</span></div>
+  <div id="pw"><span class="lbl">Power</span><b id="pwv">100%</b><div id="use" aria-label="Power use"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="cam" hidden>
+  <div id="camTag"><span id="rec"></span><b id="camName">CAM 1 · Stage</b></div>
+  <div id="camOff" hidden>NO SIGNAL</div>
+  <button id="lightsUp" type="button" hidden>Lights up <span class="kbonly">(L)</span></button>
+  <div id="map" aria-label="Camera map">
+    <svg viewBox="0 0 300 260" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#2c5a3b" stroke-width="2">
+        <rect x="96" y="4" width="108" height="36"/><rect x="80" y="46" width="140" height="50"/><rect x="128" y="88" width="44" height="18"/><rect x="70" y="112" width="160" height="80"/>
+        <rect x="226" y="4" width="68" height="36"/><rect x="226" y="46" width="68" height="50"/><rect x="6" y="112" width="50" height="140"/><rect x="244" y="112" width="50" height="140"/><rect x="112" y="222" width="76" height="32"/>
+        <path d="M56 238H112M188 238H244M150 96v16M220 70h6M260 40v6M150 40v6M56 150h14M230 150h14"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div id="ctl" hidden>
+  <div class="grp">
+    <button class="cb" id="bLL" type="button" aria-label="Left hall light (hold)"><kbd>A</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Light</button>
+    <button class="cb" id="bDL" type="button" aria-label="Left shutter"><kbd>Q</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>Shutter</button>
+  </div>
+  <div class="grp mid">
+    <button class="cb" id="bV" type="button" aria-label="Vent cover"><kbd>W</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12"/><path d="M7 9v6M11 9v6M15 9v6M19 9v6" stroke-width="1.6"/></svg>Vent</button>
+    <button class="cb" id="bCrank" type="button" aria-label="Crank the generator (hold)"><kbd>C</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="14" r="5"/><path d="M9 14l7-7h4"/><circle cx="20" cy="7" r="1.5" fill="currentColor"/></svg>Crank</button>
+    <button class="cb" id="bCams" type="button" aria-label="Cameras"><kbd>S</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="11" r="2.5"/></svg>Cameras</button>
+  </div>
+  <div class="grp">
+    <button class="cb" id="bDR" type="button" aria-label="Right shutter"><kbd>E</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>Shutter</button>
+    <button class="cb" id="bLR" type="button" aria-label="Right hall light (hold)"><kbd>D</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Light</button>
+  </div>
+</div>
+
+<section class="scr" id="title" aria-label="Stringwatch">
+  <div class="card">
+    <h2>STRINGWATCH</h2>
+    <div class="tag">The Halloway Marionette Theatre · night watch</div>
+    <p>The theatre closed in 1962. The puppets never left. Sit in the old projection booth from midnight to six, watch the cameras, drop the shutters, and keep the power on until dawn.</p>
+    <div id="nights" role="group" aria-label="Pick a night"></div>
+    <button class="big" id="bStart" type="button">Clock in</button>
+    <div id="best"></div>
+    <div class="row">
+      <button class="sec" type="button" data-help>How to play</button>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="optMotion"> Calm mode (no shaking or lunges)</label>
+      <span data-lang-toggle></span>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="intro" hidden aria-label="Night note">
+  <div class="card">
+    <h2 id="introH">Night 1</h2>
+    <div class="note"><div id="introNote"></div><div class="sig">— Marsh, the last watchman</div></div>
+    <button class="big" id="bClockIn" type="button">Clock in</button>
+  </div>
+</section>
+
+<section class="scr" id="pause" hidden aria-label="Paused">
+  <div class="card">
+    <h2>Paused</h2>
+    <p class="sub">The clock has stopped. So have they.</p>
+    <button class="big" id="bResume" type="button">Back to the booth</button>
+    <div class="row">
+      <button class="sec" id="bRestart" type="button">Restart night</button>
+      <button class="sec" type="button" data-help>How to play</button>
+      <button class="sec" id="bQuit" type="button">Leave</button>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="res" hidden aria-label="Result">
+  <div class="card">
+    <h2 id="resH">6 AM</h2>
+    <div class="time" id="resT">6 AM</div>
+    <p id="resP"></p>
+    <p class="tip" id="resTip"></p>
+    <button class="big" id="bNext" type="button">Next night</button>
+    <div class="row"><button class="sec" id="bAgain" type="button">Try again</button><button class="sec" id="bMenu" type="button">Main menu</button></div>
+  </div>
+</section>
+
+<section class="scr" id="help" hidden aria-label="How to play">
+  <div class="card">
+    <h2>How to play</h2>
+    <p>Survive from 12 AM to 6 AM (about four and a half minutes). Four puppets roam the theatre. Each comes for you a different way. Everything you switch on drains the battery, so use only what you need.</p>
+    <h3>The booth</h3>
+    <div class="keys kbonly">
+      <span><kbd class="k">A</kbd> <kbd class="k">D</kbd></span><span>Hold to light the left or right doorway</span>
+      <span><kbd class="k">Q</kbd> <kbd class="k">E</kbd></span><span>Drop or raise the left or right shutter</span>
+      <span><kbd class="k">W</kbd></span><span>Close or open the vent above the desk</span>
+      <span><kbd class="k">S</kbd> <kbd class="k">Space</kbd></span><span>Cameras up or down; <kbd class="k">1</kbd>–<kbd class="k">8</kbd> or <kbd class="k">←</kbd> <kbd class="k">→</kbd> pick one</span>
+      <span><kbd class="k">C</kbd></span><span>Hold to crank the generator</span>
+      <span><kbd class="k">←</kbd> <kbd class="k">→</kbd> / mouse</span><span>Look around (move the mouse to the edge of the screen)</span>
+      <span><kbd class="k">Esc</kbd> <kbd class="k">M</kbd></span><span>Pause, sound</span>
+    </div>
+    <div class="keys touchonly">
+      <span>Drag</span><span>Look left and right</span>
+      <span>Light</span><span>Hold to light a doorway</span>
+      <span>Shutter</span><span>Tap to drop or raise it</span>
+      <span>Vent · Crank · Cameras</span><span>Close the vent, hold to crank, open the cameras</span>
+    </div>
+    <h3>The company</h3>
+    <div class="cast">
+      <div><b>Ringmaster Vell</b>Walks the west hall to your left door. He will not move while you watch him on a camera.</div>
+      <div><b>Pirouette</b>Dances the east hall to your right door. Also holds still when watched, but she can leap two rooms at once.</div>
+      <div><b>Gully</b>Crawls through the fly loft to the vent over your desk. Listen for little bells, then close the vent.</div>
+      <div><b>The Prompter</b>Hides in the prompt box under the stage (CAM 8). Hit Lights up when his curtain moves. If the box is empty, he's coming: shut the side you hear dragging.</div>
+    </div>
+    <h3>Staying alive</h3>
+    <p>If a light shows someone in a doorway, drop that shutter and wait for the bang that means they gave up. The crank on the desk recharges the battery, but the noise makes every puppet restless and your hands are too busy for the cameras. If the power runs out, pray for six o'clock.</p>
+    <button class="big" id="bHelpClose" type="button">Got it</button>
+  </div>
+</section>
+
+<div id="fade"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../autores.js"></script>
+<script>
+'use strict';
+(function () {
+/* ======================================================================================================
+   Stringwatch. A night-shift survival game of our own: the Halloway Marionette Theatre, closed in 1962, and
+   its four puppets. One file, three.js r128 (+ ../autores.js), Web Audio, saves in this browser only.
+   See README.md (Stringwatch) for how it is put together.
+   ====================================================================================================== */
+var $ = function (id) { return document.getElementById(id); };
+var TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+if (TOUCH) document.body.classList.add('touch');
+var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+var QS = new URLSearchParams(location.search);
+var SHOT = LOCAL ? QS.get('shot') : null;   // screenshots for the cards (localhost only)
+var TEST = !!navigator.webdriver || !!SHOT;
+function T(s, v) {
+  if (window.BackRoomLang) return BackRoomLang.t(s, v);
+  return s.replace(/\{(\w+)\}/g, function (m, k) { return v && k in v ? v[k] : m; });
+}
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+function stat(fn, k, v) { if (!TEST && window.BackRoomStats) try { BackRoomStats[fn](k, v); } catch (e) {} }
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || store.get('stringwatch-calm') === '1';
+$('optMotion').checked = reduce;
+$('optMotion').addEventListener('change', function () { reduce = this.checked; store.set('stringwatch-calm', reduce ? '1' : '0'); });
+
+/* ---------- palette (3D) ---------- */
+var PAL = {
+  night: 0x0d0809, brass: 0xd9a441, velvet: 0x6e1220, bone: 0xefe3cf, tung: 0xffc27a, hall: 0xfff0d4,
+  wall: 0x3a1a1a, wood: 0x4a2e1e, woodL: 0x8a5a36, metal: 0x6b6862, danger: 0xff3b2f
+};
+
+/* ---------- rules: nights, puppets, power ---------- */
+var HOUR = 45;                 // seconds per in-game hour; 12 AM to 6 AM is 6 hours
+var NIGHTS = [null,            // aggression per night: [Vell, Pirouette, Gully, Prompter]
+  [0.55, 0.35, 0, 0],
+  [0.75, 0.6, 0.4, 0],
+  [0.9, 0.8, 0.6, 0.5],
+  [1.1, 1.0, 0.8, 0.75],
+  [1.3, 1.2, 1.0, 0.95],
+  [1.55, 1.45, 1.25, 1.2]];    // Night 6: the Encore
+var DRAIN = [0, 0.07, 0.075, 0.082, 0.09, 0.095, 0.1];   // % per second per unit of use
+var CRANK = 1.15;              // % per second while cranking
+var NOISE = 1.8;               // how much faster everyone gets restless while the crank is turning
+var NOTES = [null,
+  'Welcome to the booth. The power runs off the old house battery and it won\'t last if you\'re careless. Hold a light to check a doorway. If someone\'s standing there, drop the shutter until you hear them give up. Vell walks the west hall. He won\'t move while you watch him on the cameras.',
+  'Pirouette is out of her dressing room now: east hall, right door. She\'s light on her feet and can skip a room. If you hear little bells in the ceiling, that\'s Gully in the vent over the desk. Close it.',
+  'Don\'t forget the Prompter under the stage. Check CAM 8. When his curtain moves, give him the Lights up. If the box is empty, shut the door on whichever side you hear dragging. Fast.',
+  'The battery runs down quicker these nights. The hand crank on the desk works, but it\'s loud, and they all hear it. Crank when the halls are quiet.',
+  'Last night of the week. Whatever happens, stay in the booth until six. Morning puts them back on their strings.',
+  'Encore. Everyone, all at once, from the first minute. I never made it to six on one of these. Maybe you will.'];
+
+/* ---------- renderer ---------- */
+var canvas = $('gl');
+var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: (window.devicePixelRatio || 1) < 2, powerPreference: 'high-performance' });
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+var HIGH = !TOUCH;
+renderer.shadowMap.enabled = HIGH;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.75 : 2));
+var ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+
+/* ---------- code-made textures ---------- */
+function ctex(w, h, draw, rep) {
+  var c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  var t = new THREE.CanvasTexture(c);
+  t.encoding = THREE.sRGBEncoding; t.anisotropy = ANISO;
+  if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+  return t;
+}
+function rnd(a, b) { return a + Math.random() * (b - a); }
+var seed = 7; function srnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+function grain(g, w, h, n, a) { for (var i = 0; i < n; i++) { g.fillStyle = 'rgba(' + (srnd() < .5 ? '0,0,0' : '255,235,210') + ',' + (srnd() * a) + ')'; g.fillRect(srnd() * w, srnd() * h, 1 + srnd() * 2, 1 + srnd() * 2); } }
+var TX = {};
+TX.planks = ctex(512, 512, function (g, w, h) {
+  for (var i = 0; i < 8; i++) {
+    var l = 18 + srnd() * 8; g.fillStyle = 'hsl(24,38%,' + l + '%)'; g.fillRect(0, i * 64, w, 64);
+    g.strokeStyle = 'rgba(0,0,0,.25)'; for (var k = 0; k < 14; k++) { g.beginPath(); var y = i * 64 + srnd() * 64; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + rnd(-6, 6), w * .6, y + rnd(-6, 6), w, y + rnd(-4, 4)); g.stroke(); }
+    g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, i * 64, w, 2); g.fillRect(srnd() * w, i * 64, 2, 64);
+  }
+  grain(g, w, h, 3000, .15);
+});
+TX.paper = ctex(256, 256, function (g, w, h) {
+  g.fillStyle = '#4a1d1f'; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(217,164,65,.13)';
+  for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++) {
+    var cx = x * 64 + (y % 2) * 32 + 16, cy = y * 64 + 32;
+    g.beginPath(); g.moveTo(cx, cy - 22); g.quadraticCurveTo(cx + 16, cy, cx, cy + 22); g.quadraticCurveTo(cx - 16, cy, cx, cy - 22); g.fill();
+    g.fillRect(cx - 1, cy - 30, 2, 60);
+  }
+  g.fillStyle = 'rgba(0,0,0,.18)'; for (var s = 0; s < 8; s++) g.fillRect(s * 32, 0, 1, h);
+  grain(g, w, h, 1500, .18);
+  var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(30,15,5,.25)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+}, [3, 1]);
+TX.paperG = ctex(256, 256, function (g, w, h) {
+  g.fillStyle = '#23302a'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(217,164,65,.14)'; g.lineWidth = 3;
+  for (var x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  g.fillStyle = 'rgba(217,164,65,.1)'; for (var y = 16; y < h; y += 32) for (var x2 = 16; x2 < w; x2 += 32) g.fillRect(x2 - 3, y - 3, 6, 6);
+  grain(g, w, h, 1500, .2);
+}, [3, 1]);
+TX.panel = ctex(256, 256, function (g, w, h) {
+  g.fillStyle = '#2d1b12'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 6; g.strokeRect(14, 14, w - 28, h - 28);
+  g.strokeStyle = 'rgba(160,110,70,.25)'; g.lineWidth = 2; g.strokeRect(22, 22, w - 44, h - 44);
+  grain(g, w, h, 2000, .2);
+}, [4, 1]);
+TX.metal = ctex(256, 512, function (g, w, h) {
+  g.fillStyle = '#6b6862'; g.fillRect(0, 0, w, h);
+  for (var y = 0; y < h; y += 24) { var gr = g.createLinearGradient(0, y, 0, y + 24); gr.addColorStop(0, '#8a877f'); gr.addColorStop(.5, '#5e5b55'); gr.addColorStop(1, '#3d3b37'); g.fillStyle = gr; g.fillRect(0, y, w, 24); }
+  for (var i = 0; i < 26; i++) { g.fillStyle = 'rgba(110,50,20,' + (srnd() * .35) + ')'; g.beginPath(); g.ellipse(srnd() * w, srnd() * h, 4 + srnd() * 20, 10 + srnd() * 50, 0, 0, 7); g.fill(); }
+  for (var x = 0; x < w; x += 32) { g.fillStyle = (x / 32) % 2 ? '#d9a441' : '#151210'; g.beginPath(); g.moveTo(x, h - 40); g.lineTo(x + 32, h - 40); g.lineTo(x + 16, h); g.lineTo(x - 16, h); g.fill(); }
+  grain(g, w, h, 2500, .2);
+});
+TX.velvet = ctex(256, 64, function (g, w, h) {
+  var gr = g.createLinearGradient(0, 0, w, 0);
+  for (var i = 0; i <= 8; i++) gr.addColorStop(i / 8, i % 2 ? '#3a070e' : '#7a1626');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h); grain(g, w, h, 800, .15);
+}, [2, 1]);
+TX.carpet = ctex(256, 256, function (g, w, h) {
+  g.fillStyle = '#4c0f16'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(217,164,65,.35)'; g.lineWidth = 6; g.strokeRect(10, -10, w - 20, h + 20);
+  g.fillStyle = 'rgba(217,164,65,.18)';
+  for (var y = 0; y < h; y += 64) { g.beginPath(); g.moveTo(w / 2, y + 8); g.lineTo(w / 2 + 40, y + 32); g.lineTo(w / 2, y + 56); g.lineTo(w / 2 - 40, y + 32); g.fill(); }
+  grain(g, w, h, 2500, .25);
+}, [1, 6]);
+TX.concrete = ctex(256, 256, function (g, w, h) {
+  g.fillStyle = '#3c3936'; g.fillRect(0, 0, w, h);
+  for (var i = 0; i < 40; i++) { g.fillStyle = 'rgba(' + (srnd() < .5 ? '0,0,0' : '120,110,100') + ',' + srnd() * .12 + ')'; g.beginPath(); g.arc(srnd() * w, srnd() * h, 6 + srnd() * 40, 0, 7); g.fill(); }
+  grain(g, w, h, 4000, .25);
+}, [3, 2]);
+function poster(t1, t2, t3, hue) {
+  return ctex(256, 384, function (g, w, h) {
+    g.fillStyle = 'hsl(' + hue + ',35%,78%)'; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'hsl(' + hue + ',55%,22%)'; g.fillRect(10, 10, w - 20, h - 20);
+    g.fillStyle = 'hsl(' + hue + ',35%,78%)'; g.textAlign = 'center';
+    g.font = '18px Georgia,serif'; g.fillText('THE HALLOWAY', w / 2, 46);
+    g.font = 'bold 36px Georgia,serif'; g.fillText(t1, w / 2, 110);
+    g.font = 'italic 20px Georgia,serif'; g.fillText(t2, w / 2, 140);
+    // a marionette's control bar with its strings hanging down
+    g.strokeStyle = g.fillStyle; g.lineWidth = 7; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(w / 2 - 60, 178); g.lineTo(w / 2 + 60, 178); g.moveTo(w / 2, 160); g.lineTo(w / 2, 214); g.moveTo(w / 2 - 34, 204); g.lineTo(w / 2 + 34, 204); g.stroke();
+    g.lineWidth = 1.5; [-60, -34, 0, 34, 60].forEach(function (x, i) { g.beginPath(); g.moveTo(w / 2 + x, i === 2 ? 214 : i % 2 ? 204 : 178); g.lineTo(w / 2 + x * .7, 290); g.stroke(); });
+    g.font = '16px Georgia,serif'; g.fillText(t3, w / 2, 320); g.fillText('NIGHTLY AT EIGHT', w / 2, 344);
+    grain(g, w, h, 2500, .3);
+    g.fillStyle = 'rgba(60,40,20,.25)'; g.fillRect(0, h * .7, w, h * .3);
+  });
+}
+TX.p1 = poster('VELL', 'and his Circus of Strings', 'SEASON OF 1961', 8);
+TX.p2 = poster('PIROUETTE', 'the Dancer Who Never Tires', 'LAST WEEK · 1962', 340);
+TX.backdrop = ctex(512, 256, function (g, w, h) {
+  var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1d2b4a'); gr.addColorStop(1, '#4b3a52'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#efe0b0'; g.beginPath(); g.arc(380, 70, 34, 0, 7); g.fill();
+  g.fillStyle = '#1d2b4a'; g.beginPath(); g.arc(394, 62, 30, 0, 7); g.fill();
+  g.fillStyle = '#20182a'; for (var i = 0; i < 9; i++) { g.beginPath(); g.moveTo(i * 64 - 20, h); g.lineTo(i * 64 + 20, h - 60 - srnd() * 70); g.lineTo(i * 64 + 60, h); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,.6)'; for (var s = 0; s < 40; s++) g.fillRect(srnd() * w, srnd() * h * .5, 2, 2);
+  grain(g, w, h, 3000, .25);
+});
+TX.crt = ctex(128, 96, function (g, w, h) {
+  g.fillStyle = '#06140b'; g.fillRect(0, 0, w, h);
+  for (var y = 0; y < h; y += 2) { g.fillStyle = 'rgba(80,190,120,' + (.05 + srnd() * .08) + ')'; g.fillRect(0, y, w, 1); }
+  g.fillStyle = 'rgba(127,224,160,.7)'; g.font = '10px monospace'; g.fillText('CAM 03', 8, 14); g.fillText('\u25CF REC', 84, 14);
+  g.strokeStyle = 'rgba(127,224,160,.35)'; g.strokeRect(40, 30, 48, 44);
+});
+TX.ledger = ctex(256, 192, function (g, w, h) {
+  g.fillStyle = '#e8dcc0'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(60,80,140,.35)'; for (var y = 30; y < h; y += 18) { g.beginPath(); g.moveTo(10, y); g.lineTo(w - 10, y); g.stroke(); }
+  g.strokeStyle = 'rgba(160,30,30,.5)'; g.beginPath(); g.moveTo(36, 0); g.lineTo(36, h); g.stroke();
+  g.fillStyle = '#2a1c12'; g.font = '14px "Courier New",monospace';
+  ['NIGHT LOG', '12:40 vell - west', '01:15 bells in vent', '02:02 shutter L', '03:30 ??'].forEach(function (s, i) { g.fillText(s, 44, 26 + i * 18); });
+});
+
+/* ---------- materials ---------- */
+function std(o) { return new THREE.MeshStandardMaterial(o); }
+var M = {
+  floor: std({ map: TX.planks, roughness: .75, color: 0xb08a70 }),
+  wall: std({ map: TX.paper, roughness: .9 }),
+  wallG: std({ map: TX.paperG, roughness: .9 }),
+  panel: std({ map: TX.panel, roughness: .7 }),
+  ceil: std({ color: 0x1b1412, roughness: 1 }),
+  metal: std({ map: TX.metal, roughness: .55, metalness: .6 }),
+  dark: std({ color: 0x0a0707, roughness: 1 }),
+  wood: std({ color: PAL.wood, roughness: .6 }),
+  woodL: std({ color: PAL.woodL, roughness: .55 }),
+  brass: std({ color: PAL.brass, roughness: .35, metalness: .85 }),
+  iron: std({ color: 0x2b2926, roughness: .5, metalness: .7 }),
+  velvet: std({ map: TX.velvet, roughness: .95 }),
+  carpet: std({ map: TX.carpet, roughness: 1 }),
+  concrete: std({ map: TX.concrete, roughness: .95 }),
+  string: new THREE.LineBasicMaterial({ color: 0xcfc6b2, transparent: true, opacity: .55 }),
+  glass: std({ color: 0x223028, roughness: .1, metalness: .2, transparent: true, opacity: .28 }),
+  none: new THREE.MeshBasicMaterial({ visible: false })
+};
+function mesh(geo, mat, x, y, z, parent, shadow) {
+  var m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0);
+  if (shadow) { m.castShadow = true; m.receiveShadow = true; }
+  if (parent) parent.add(m); return m;
+}
+function box(w, h, d, mat, x, y, z, parent, shadow) { return mesh(new THREE.BoxGeometry(w, h, d), mat, x, y, z, parent, shadow); }
+function cyl(rt, rb, h, mat, x, y, z, parent, seg, shadow) { return mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 12), mat, x, y, z, parent, shadow); }
+function sph(r, mat, x, y, z, parent, seg) { return mesh(new THREE.SphereGeometry(r, seg || 14, Math.max(8, (seg || 14) * .7 | 0)), mat, x, y, z, parent); }
+/* A room seen from inside: box faces turned inward; mats are [+x, -x, top, bottom, +z, -z] (none = left open) */
+function shell(parent, w, h, d, mats, x, y, z) {
+  var g = new THREE.BoxGeometry(w, h, d);
+  var mm = mats.map(function (m) { if (m === M.none) return m; var c = m.clone(); c.side = THREE.BackSide; return c; });
+  var s = new THREE.Mesh(g, mm); s.position.set(x || 0, (y || 0) + h / 2, z || 0); s.receiveShadow = true; parent.add(s); return s;
+}
+function folds(w, h, n, amp, mat) {
+  var g = new THREE.PlaneGeometry(w, h, n * 6, 1), p = g.attributes.position;
+  for (var i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) / w * n * Math.PI * 2) * amp);
+  g.computeVertexNormals(); return new THREE.Mesh(g, mat);
+}
+
+/* ---------- puppets ---------- */
+function faceTex(kind) {
+  return ctex(256, 256, function (g, w, h) {
+    var skin = { vell: '#efe7dc', pir: '#f4e0d8', gully: '#eadbb8', prom: '#a7ab9a' }[kind];
+    g.fillStyle = skin; g.fillRect(0, 0, w, h);
+    var ex = 50, ey = 118;
+    function eye(rx, ry) { g.fillStyle = '#0c0606'; [-1, 1].forEach(function (s) { g.beginPath(); g.ellipse(128 + s * ex, ey, rx, ry, 0, 0, 7); g.fill(); }); }
+    function cheeks(c) { g.fillStyle = c; [-1, 1].forEach(function (s) { g.beginPath(); g.arc(128 + s * 66, 168, 18, 0, 7); g.fill(); }); }
+    g.lineCap = 'round';
+    if (kind === 'vell') {
+      eye(23, 31); cheeks('rgba(150,20,30,.45)');
+      g.strokeStyle = '#1a0d0d'; g.lineWidth = 5;
+      [-1, 1].forEach(function (s) { g.beginPath(); g.moveTo(128 + s * 24, 82); g.quadraticCurveTo(128 + s * 50, 60, 128 + s * 82, 88); g.stroke(); });
+      g.lineWidth = 6; [-1, 1].forEach(function (s) { g.beginPath(); g.moveTo(128, 176); g.quadraticCurveTo(128 + s * 30, 178, 128 + s * 46, 196); g.stroke(); });
+      g.fillStyle = '#5a0a14'; g.fillRect(104, 204, 48, 6);
+      g.strokeStyle = 'rgba(40,20,20,.6)'; g.lineWidth = 2; [-1, 1].forEach(function (s) { g.beginPath(); g.moveTo(128 + s * 24, 207); g.lineTo(128 + s * 28, 240); g.stroke(); });
+    } else if (kind === 'pir') {
+      eye(16, 20); cheeks('rgba(220,110,130,.45)');
+      g.strokeStyle = '#1a0d0d'; g.lineWidth = 3;
+      [-1, 1].forEach(function (s) { for (var i = 0; i < 4; i++) { g.beginPath(); g.moveTo(128 + s * (ex - 14 + i * 8), ey - 18); g.lineTo(128 + s * (ex - 18 + i * 10), ey - 32); g.stroke(); } });
+      g.fillStyle = '#b02a48'; g.beginPath(); g.moveTo(108, 198); g.quadraticCurveTo(128, 186, 148, 198); g.quadraticCurveTo(128, 212, 108, 198); g.fill();
+      g.strokeStyle = 'rgba(60,40,40,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(170, 40); g.lineTo(158, 80); g.lineTo(172, 96); g.lineTo(160, 140); g.stroke();
+    } else if (kind === 'gully') {
+      g.fillStyle = '#0c0606';
+      [-1, 1].forEach(function (s) { g.beginPath(); g.moveTo(128 + s * ex, ey - 30); g.lineTo(128 + s * (ex + 20), ey); g.lineTo(128 + s * ex, ey + 30); g.lineTo(128 + s * (ex - 20), ey); g.fill(); });
+      cheeks('rgba(200,60,60,.4)');
+      g.fillStyle = '#2a0808'; g.beginPath(); g.moveTo(60, 170); g.quadraticCurveTo(128, 250, 196, 170); g.quadraticCurveTo(128, 200, 60, 170); g.fill();
+      g.fillStyle = '#efe6c8'; for (var t = 0; t < 9; t++) { var tx = 76 + t * 13; g.fillRect(tx, 178 + Math.abs(t - 4) * -2 + 6, 8, 12); }
+    } else {
+      eye(28, 30); g.fillStyle = '#d8d8c8'; [-1, 1].forEach(function (s) { g.beginPath(); g.arc(128 + s * ex, ey, 34, 0, 7); g.lineWidth = 3; g.strokeStyle = '#3a3a30'; g.stroke(); });
+      g.fillStyle = '#120808'; g.beginPath(); g.ellipse(128, 196, 20, 26, 0, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(40,40,30,.6)'; g.lineWidth = 2; for (var k = 0; k < 6; k++) { g.beginPath(); g.moveTo(60 + k * 26, 230); g.lineTo(66 + k * 26, 246); g.stroke(); }
+    }
+    grain(g, w, h, 2500, .12);
+  });
+}
+/* A marionette: wooden ball joints, cloth body, painted face, strings rising into the dark. Built 1.8 units tall, scaled
+   to o.h. j holds the joints so poses can move them; eyeMat glows faintly (brighter when the power is out). */
+function puppet(o) {
+  var g = new THREE.Group(), root = new THREE.Group(); g.add(root);
+  var wood = std({ color: o.wood || 0xc9a27a, roughness: .5 });
+  var coat = std({ color: o.coat, roughness: .85 }), pants = std({ color: o.pants, roughness: .85 });
+  var hands = std({ color: o.hands || 0xe9e2d4, roughness: .6 });
+  var armA = o.armA ? std({ color: o.armA, roughness: .85 }) : coat, armB = o.armB ? std({ color: o.armB, roughness: .85 }) : coat;
+  var legA = o.legA ? std({ color: o.legA, roughness: .85 }) : pants, legB = o.legB ? std({ color: o.legB, roughness: .85 }) : pants;
+  var eyeMat = std({ color: 0x111111, emissive: o.eye, emissiveIntensity: .25, roughness: .2 });
+  var j = {}, sl = o.slim || 1, as = o.armS || 1;
+  mesh(new THREE.SphereGeometry(.15, 12, 8), pants, 0, .95, 0, root).scale.set(sl, .8, .8);
+  var spine = new THREE.Group(); spine.position.y = .98; root.add(spine); j.spine = spine;
+  var torso = cyl(.2 * sl, .15 * sl, .52, coat, 0, .27, 0, spine, 12); torso.scale.z = .75;
+  [-1, 1].forEach(function (s) {
+    var sh = new THREE.Group(); sh.position.set(s * .23 * sl, .47, 0); spine.add(sh);
+    sph(.05, wood, 0, 0, 0, sh, 10);
+    cyl(.045, .04, .3 * as, s > 0 ? armA : armB, 0, -.16 * as, 0, sh, 8);
+    var el = new THREE.Group(); el.position.y = -.31 * as; sh.add(el); sph(.04, wood, 0, 0, 0, el, 8);
+    cyl(.04, .032, .27 * as, s > 0 ? armA : armB, 0, -.14 * as, 0, el, 8);
+    var hd = sph(.05, hands, 0, -.3 * as, .01, el, 10); hd.scale.set(.8, 1.2, .6);
+    j[s > 0 ? 'sa' : 'sb'] = sh; j[s > 0 ? 'ea' : 'eb'] = el; j[s > 0 ? 'ha' : 'hb'] = hd;
+    var hp = new THREE.Group(); hp.position.set(s * .09 * sl, .92, 0); root.add(hp);
+    cyl(.06, .05, .42, s > 0 ? legA : legB, 0, -.22, 0, hp, 8);
+    var kn = new THREE.Group(); kn.position.y = -.44; hp.add(kn); sph(.05, wood, 0, 0, 0, kn, 8);
+    cyl(.048, .04, .4, s > 0 ? legA : legB, 0, -.21, 0, kn, 8);
+    box(.09, .05, o.foot || .18, o.shoe || M.dark, 0, -.44, .04, kn);
+    j[s > 0 ? 'hipa' : 'hipb'] = hp; j[s > 0 ? 'kna' : 'knb'] = kn;
+  });
+  var neck = new THREE.Group(); neck.position.y = .56; spine.add(neck); j.neck = neck;
+  cyl(.03, .035, .1, wood, 0, .04, 0, neck, 8);
+  var head = new THREE.Group(); head.position.y = .2; neck.add(head); j.head = head;
+  var hs = o.headS || 1; head.scale.setScalar(hs);
+  sph(.14, wood, 0, 0, 0, head, 18);
+  var face = new THREE.Mesh(new THREE.SphereGeometry(.142, 24, 16, Math.PI / 2 - .9, 1.8, .5, 2.0), std({ map: faceTex(o.face), roughness: .4 }));
+  head.add(face);
+  [-1, 1].forEach(function (s) {
+    var ph = Math.PI / 2 + s * .35, th = 1.45, r = .143;
+    var e = sph(o.pupil || .016, eyeMat, -r * Math.cos(ph) * Math.sin(th), r * Math.cos(th), r * Math.sin(ph) * Math.sin(th), head, 8);
+    e.scale.z = .5;
+  });
+  // strings to the head and hands, and the knees, rising to a crossbar far above
+  var sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(30), 3));
+  var strings = new THREE.LineSegments(sg, M.string); strings.frustumCulled = false; g.add(strings);
+  var P = { g: g, root: root, j: j, eyeMat: eyeMat, strings: strings, h: o.h, top: 3.4, phase: Math.random() * 9, name: o.name };
+  if (o.extra) o.extra(P, { head: head, spine: spine, root: root, coat: coat, wood: wood, hands: hands });
+  g.scale.setScalar(o.h / 1.8);
+  g.traverse(function (m) { if (m.isMesh) { m.castShadow = true; } });
+  return P;
+}
+var V3 = new THREE.Vector3();
+function setPose(P, name, tilt) {
+  var j = P.j, k;
+  ['sa', 'sb', 'ea', 'eb', 'hipa', 'hipb', 'kna', 'knb', 'spine', 'neck', 'head'].forEach(function (n) { j[n].rotation.set(0, 0, 0); });
+  tilt = tilt || 0;
+  switch (name) {
+    case 'reach': j.sa.rotation.set(-1.35, 0, .12); j.sb.rotation.set(-1.25, 0, -.12); j.ea.rotation.x = -.2; j.eb.rotation.x = -.35; j.head.rotation.set(.1, 0, tilt); break;
+    case 'lunge': j.sa.rotation.set(-1.6, 0, .6); j.sb.rotation.set(-1.6, 0, -.6); j.ea.rotation.x = -.5; j.eb.rotation.x = -.5; j.spine.rotation.x = .25; j.head.rotation.set(-.1, 0, .25); break;
+    case 'slump': j.spine.rotation.x = .3; j.head.rotation.set(.5, 0, .35 + tilt); j.sa.rotation.z = .05; j.sb.rotation.z = -.05; j.hipa.rotation.x = -.35; j.hipb.rotation.x = -.35; j.kna.rotation.x = .7; j.knb.rotation.x = .7; break;
+    case 'dance': j.sa.rotation.set(0, 0, 2.7); j.ea.rotation.z = .5; j.sb.rotation.set(-.2, 0, -1.35); j.eb.rotation.z = -.3; j.hipb.rotation.x = .55; j.knb.rotation.x = .5; j.head.rotation.set(-.1, .3, tilt); break;
+    case 'sit': j.hipa.rotation.x = -1.5; j.hipb.rotation.x = -1.5; j.kna.rotation.x = 1.5; j.knb.rotation.x = 1.5; j.sa.rotation.x = -.6; j.sb.rotation.x = -.5; j.ea.rotation.x = -.8; j.eb.rotation.x = -.9; j.head.rotation.set(.35, 0, tilt); break;
+    case 'crouch': j.hipa.rotation.x = -1.1; j.hipb.rotation.x = -1.1; j.kna.rotation.x = 2.0; j.knb.rotation.x = 2.0; j.spine.rotation.x = .55; j.head.rotation.set(-.4, 0, tilt); j.sa.rotation.set(-.9, 0, .3); j.sb.rotation.set(-1.2, 0, -.3); j.ea.rotation.x = -.6; break;
+    case 'peek': j.sa.rotation.set(-2.6, 0, .35); j.sb.rotation.set(-2.6, 0, -.35); j.ea.rotation.x = -.5; j.eb.rotation.x = -.5; j.head.rotation.set(-.15, 0, tilt); break;
+    case 'lean': j.spine.rotation.x = .7; j.head.rotation.set(-.6, 0, tilt); j.sa.rotation.set(-1.6, 0, .2); j.sb.rotation.set(-.6, 0, -.1); j.hipa.rotation.x = -.6; j.hipb.rotation.x = -.6; j.kna.rotation.x = 1.4; j.knb.rotation.x = 1.4; break;
+    default: j.sa.rotation.z = .14; j.sb.rotation.z = -.14; j.ea.rotation.x = -.15; j.eb.rotation.x = -.1; j.head.rotation.set(.05, 0, tilt);
+  }
+  // keep the lower foot on the floor
+  var dA = .44 * Math.cos(j.hipa.rotation.x) + .46 * Math.cos(j.hipa.rotation.x + j.kna.rotation.x);
+  var dB = .44 * Math.cos(j.hipb.rotation.x) + .46 * Math.cos(j.hipb.rotation.x + j.knb.rotation.x);
+  k = Math.max(dA, dB); P.root.position.y = k - .92;
+  P.pose = name; P.tilt = tilt;
+}
+var ATT = ['head', 'ha', 'hb', 'kna', 'knb'];
+function stringsUpdate(P) {
+  P.g.updateMatrixWorld(true);
+  var a = P.strings.geometry.attributes.position, i;
+  for (i = 0; i < 5; i++) {
+    var n = P.j[ATT[i]]; n.getWorldPosition(V3); P.g.worldToLocal(V3);
+    if (i === 0) V3.y += .14 * (P.j.head.scale.x);
+    a.setXYZ(i * 2, V3.x, V3.y, V3.z);
+    a.setXYZ(i * 2 + 1, V3.x * .4 + (i === 1 ? .25 : i === 2 ? -.25 : 0), P.top + (i > 2 ? -.4 : 0), V3.z * .4);
+  }
+  a.needsUpdate = true;
+}
+
+var VELL = puppet({ name: 'vell', h: 2.05, coat: 0x5a1220, pants: 0x151012, hands: 0xf2efe8, face: 'vell', eye: 0xffe9a8, shoe: M.dark,
+  extra: function (P, p) {
+    var hat = new THREE.Group(); hat.position.y = .14; p.head.add(hat);
+    var blk = std({ color: 0x0e0b0c, roughness: .5 });
+    cyl(.1, .1, .22, blk, 0, .12, 0, hat, 16); cyl(.18, .18, .015, blk, 0, .01, 0, hat, 20); cyl(.102, .102, .04, std({ color: 0x8a1220, roughness: .6 }), 0, .04, 0, hat, 16);
+    hat.rotation.z = -.12;
+    var tails = mesh(new THREE.CylinderGeometry(.17, .3, .58, 12, 1, true), std({ color: 0x4a0e1a, roughness: .85, side: THREE.DoubleSide }), 0, -.24, -.01, p.spine);
+    box(.12, .05, .03, std({ color: 0xe8e2d0 }), 0, .5, .12, p.spine);
+    [-1, 1].forEach(function (s) { box(.03, .03, .02, M.brass, s * .05, .32 - s * 0, .115, p.spine); box(.03, .03, .02, M.brass, s * .05, .2, .115, p.spine); });
+    var bat = cyl(.008, .008, .45, std({ color: 0xf0ece0 }), 0, -.05, .2, P.j.ha, 6); bat.rotation.x = 1.4;
+  } });
+var PIR = puppet({ name: 'pir', h: 1.72, coat: 0xc98d9b, pants: 0xe9dcd4, legA: 0xe9dcd4, legB: 0xe9dcd4, hands: 0xf4e0d8, face: 'pir', eye: 0xbfe2ff, slim: .82, foot: .2, shoe: std({ color: 0xd9a7b0, roughness: .5 }),
+  extra: function (P, p) {
+    var tulle = std({ color: 0xe8b8c4, roughness: .9, side: THREE.DoubleSide, transparent: true, opacity: .92 });
+    mesh(new THREE.CylinderGeometry(.14, .5, .1, 28, 1, true), tulle, 0, .97, 0, p.root);
+    mesh(new THREE.CylinderGeometry(.15, .42, .1, 28, 1, true), tulle, 0, 1.02, 0, p.root);
+    sph(.09, std({ color: 0x2b1810, roughness: .7 }), 0, .1, -.08, p.head, 12);
+    var tia = mesh(new THREE.TorusGeometry(.12, .01, 6, 20, Math.PI), M.brass, 0, .08, .02, p.head); tia.rotation.x = -.5;
+  } });
+var GULLY = puppet({ name: 'gully', h: 1.05, coat: 0xc9a227, pants: 0x2a6f6b, armA: 0x2a6f6b, armB: 0xc9a227, legA: 0xc9a227, legB: 0x2a6f6b, hands: 0xeadbb8, face: 'gully', eye: 0x9dff9a, headS: 1.25, pupil: .02,
+  extra: function (P, p) {
+    var red = std({ color: 0x8a1a22, roughness: .8 }), teal = std({ color: 0x2a6f6b, roughness: .8 });
+    mesh(new THREE.TorusGeometry(.13, .045, 8, 18), std({ color: 0xefe6d4, roughness: .9 }), 0, .55, 0, p.spine).rotation.x = Math.PI / 2;
+    [-1, 0, 1].forEach(function (s, i) {
+      var pt = new THREE.Group(); pt.position.set(s * .07, .12, 0); pt.rotation.z = -s * .9; pt.rotation.x = s === 0 ? -.4 : 0; p.head.add(pt);
+      var c = mesh(new THREE.ConeGeometry(.055, .26, 10), i === 1 ? red : teal, 0, .13, 0, pt);
+      sph(.028, M.brass, 0, .27, 0, pt, 8);
+    });
+  } });
+var PROM = puppet({ name: 'prom', h: 1.6, coat: 0x3b4a3f, pants: 0x262a25, hands: 0xb8b9a8, face: 'prom', eye: 0xffffff, headS: 1.45, armS: 1.35, pupil: .02,
+  extra: function (P, p) {
+    var rim = std({ color: 0x2a2a24, roughness: .4, metalness: .6 });
+    [-1, 1].forEach(function (s) { var r = mesh(new THREE.TorusGeometry(.04, .006, 6, 16), rim, s * .05, .005, .14, p.head); });
+    mesh(new THREE.CylinderGeometry(.16, .28, .55, 12, 1, true), std({ color: 0x2f3b33, roughness: .9, side: THREE.DoubleSide }), 0, -.2, 0, p.spine);
+    var scr = box(.16, .22, .02, std({ color: 0xe6dcc4, roughness: .9 }), 0, -.05, .04, P.j.hb); scr.rotation.x = .3;
+  } });
+var CAST = { vell: VELL, pir: PIR, gully: GULLY, prom: PROM };
+
+/* ---------- the booth (office) ---------- */
+var office = new THREE.Scene();
+office.background = new THREE.Color(0x050304);
+office.fog = new THREE.FogExp2(0x0a0606, .05);
+var OF = {};
+(function () {
+  var s = office;
+  var hemi = new THREE.HemisphereLight(0x5a4a44, 0x120a08, .55); s.add(hemi); OF.hemi = hemi;
+  box(7, .1, 6.2, M.floor, 0, -.05, -1, s).receiveShadow = true;
+  var cl = box(7, .1, 6.2, M.ceil, 0, 3.25, -1, s);
+  // wall with a doorway: a run of wall along local x with a hole at dx (width dw, height dh)
+  function wall(len, dx, dw, dh, mat, low) {
+    var g = new THREE.Group(), H = 3.2, t = .2;
+    var a = (len / 2 + dx - dw / 2), b = (len / 2 - dx - dw / 2);
+    function seg(w, h, x, y, m) { var me = box(w, h, t, m, x, y, 0, g); me.receiveShadow = true; var mm = me.material; if (mm.map) { mm = mm.clone(); mm.map = mm.map.clone(); mm.map.needsUpdate = true; mm.map.repeat.set(w / 2.2, h / 3.2); me.material = mm; } }
+    seg(a, H, -len / 2 + a / 2, H / 2, mat); seg(b, H, len / 2 - b / 2, H / 2, mat); seg(dw, H - dh, dx, dh + (H - dh) / 2, mat);
+    // wainscot
+    box(a, 1.0, .03, M.panel, -len / 2 + a / 2, .5, t / 2 + .015, g); box(b, 1.0, .03, M.panel, len / 2 - b / 2, .5, t / 2 + .015, g);
+    // door frame
+    box(.08, dh, t + .06, M.woodL, dx - dw / 2 - .04, dh / 2, 0, g); box(.08, dh, t + .06, M.woodL, dx + dw / 2 + .04, dh / 2, 0, g); box(dw + .16, .1, t + .06, M.woodL, dx, dh + .05, 0, g);
+    return g;
+  }
+  var DZ = -1.2, DW = 1.3, DH = 2.3;
+  // side walls run along z; turned a quarter round, local x is -(worldZ + 1) on the left and (worldZ + 1) on the right
+  var lw = wall(6.2, -(DZ + 1), DW, DH, M.wall); lw.position.set(-3.6, 0, -1); lw.rotation.y = Math.PI / 2; s.add(lw);
+  var rw = wall(6.2, (DZ + 1), DW, DH, M.wall); rw.position.set(3.6, 0, -1); rw.rotation.y = -Math.PI / 2; s.add(rw);
+  // front wall with the vent hole (1.1 x .62 at y 2.55)
+  var fw = new THREE.Group(); fw.position.set(0, 0, -4.1); s.add(fw);
+  function fseg(w, h, x, y) { var me = box(w, h, .2, M.wall, x, y, 0, fw); var mm = me.material.clone(); mm.map = TX.paper.clone(); mm.map.needsUpdate = true; mm.map.repeat.set(w / 2.2, h / 3.2); me.material = mm; me.receiveShadow = true; }
+  fseg(2.95, 3.2, -2.05, 1.6); fseg(2.95, 3.2, 2.05, 1.6); fseg(1.1, 2.24, 0, 1.12); fseg(1.1, .34, 0, 3.03);
+  box(7, 1.0, .03, M.panel, 0, .5, .115, fw);
+  box(7, 3.2, .2, M.wall, 0, 1.6, 2.2, s);   // back wall
+  // vent duct and grille
+  shell(s, 1.1, .62, 1.3, [M.concrete, M.concrete, M.concrete, M.concrete, M.none, M.concrete], 0, 2.24, -4.85);
+  var gr = new THREE.Group(); gr.position.set(0, 2.55, -4.0); s.add(gr);
+  box(1.18, .06, .05, M.iron, 0, .34, 0, gr); box(1.18, .06, .05, M.iron, 0, -.34, 0, gr); box(.06, .7, .05, M.iron, -.58, 0, 0, gr); box(.06, .7, .05, M.iron, .58, 0, 0, gr);
+  for (var i = -4; i <= 4; i++) box(.018, .62, .02, M.iron, i * .12, 0, 0, gr);
+  OF.ventCover = box(1.12, .64, .04, M.metal, 1.2, 0, -.05, gr);
+  OF.ventCover.material = M.metal.clone(); OF.ventCover.material.map = TX.metal.clone(); OF.ventCover.material.map.needsUpdate = true; OF.ventCover.material.map.repeat.set(1, .5);
+  // halls behind the doors
+  [-1, 1].forEach(function (side) {
+    var hx = side * 6.7;
+    shell(s, 6.2, 2.6, 1.7, side < 0 ? [M.none, M.wall, M.ceil, M.carpet, M.wall, M.wall] : [M.wall, M.none, M.ceil, M.carpet, M.wall, M.wall], hx, 0, DZ);
+    var sp = new THREE.SpotLight(PAL.hall, 0, 9, .62, .5, 1.6);
+    sp.position.set(side * 3.85, 2.45, DZ); sp.target.position.set(side * 6.5, .3, DZ); s.add(sp); s.add(sp.target);
+    OF[side < 0 ? 'lightL' : 'lightR'] = sp;
+    var lamp = box(.25, .08, .14, M.brass, side * 3.78, 2.48, DZ, s);
+    var bulb = sph(.05, std({ color: 0x332a20, emissive: 0xfff0c8, emissiveIntensity: 0 }), side * 3.78, 2.42, DZ, s, 8);
+    OF[side < 0 ? 'bulbL' : 'bulbR'] = bulb;
+    // shutter: a ribbed steel plate with a wired-glass slot at eye height
+    var sh = new THREE.Group(); sh.position.set(side * 3.6, 0, DZ); sh.rotation.y = Math.PI / 2; s.add(sh);
+    var sm = M.metal.clone(); sm.map = TX.metal.clone(); sm.map.needsUpdate = true; sm.map.repeat.set(1, 1);
+    box(DW + .04, 1.5, .05, sm, 0, .75, 0, sh, true); box(DW + .04, .5, .05, sm, 0, 2.05, 0, sh, true);
+    box(.42, .3, .05, sm, -.44, 1.65, 0, sh); box(.42, .3, .05, sm, .44, 1.65, 0, sh);
+    box(.46, .3, .02, M.glass, 0, 1.65, 0, sh);
+    sh.userData.y = 0; OF[side < 0 ? 'shutL' : 'shutR'] = sh; sh.position.y = DH;
+    // a little red lamp over each door that is lit while its shutter is down
+    var tl = sph(.04, std({ color: 0x2a0a0a, emissive: PAL.danger, emissiveIntensity: 0 }), side * 3.48, 2.55, DZ + .9, s, 8);
+    OF[side < 0 ? 'tellL' : 'tellR'] = tl;
+  });
+  // desk and what's on it
+  var desk = new THREE.Group(); desk.position.set(0, 0, -2.25); s.add(desk);
+  box(3.2, .08, 1.1, M.wood, 0, .86, 0, desk, true); box(.08, .82, 1.0, M.wood, -1.5, .41, 0, desk, true); box(.08, .82, 1.0, M.wood, 1.5, .41, 0, desk, true);
+  box(3.0, .6, .04, M.wood, 0, .5, -.5, desk, true);
+  var crt = new THREE.Group(); crt.position.set(.15, .9, -.1); desk.add(crt);
+  box(.62, .5, .55, std({ color: 0x3b362e, roughness: .6 }), 0, .25, 0, crt, true);
+  OF.screen = mesh(new THREE.PlaneGeometry(.5, .38), std({ color: 0x0a120c, map: TX.crt, emissive: 0xffffff, emissiveMap: TX.crt, emissiveIntensity: .9, roughness: .2 }), 0, .26, .28, crt);
+  // lamp
+  var lp = new THREE.Group(); lp.position.set(-1.0, .9, -.15); desk.add(lp);
+  cyl(.12, .14, .03, M.brass, 0, .015, 0, lp, 16); var arm = cyl(.012, .012, .5, M.brass, 0, .26, 0, lp, 6); arm.rotation.z = .25;
+  var shade = mesh(new THREE.ConeGeometry(.13, .16, 16, 1, true), std({ color: 0x1f3b2a, roughness: .4, metalness: .3, side: THREE.DoubleSide }), .1, .52, .05, lp); shade.rotation.x = .5;
+  var lb = sph(.035, std({ color: 0x332a20, emissive: PAL.tung, emissiveIntensity: 2 }), .1, .47, .08, lp, 8); OF.lampBulb = lb;
+  var key = new THREE.SpotLight(PAL.tung, 2.4, 9, 1.05, .65, 1.4);
+  key.position.set(-.9, 1.45, -2.3); key.target.position.set(.4, 1.1, -4.1); s.add(key); s.add(key.target);
+  key.castShadow = HIGH; key.shadow.mapSize.set(512, 512); key.shadow.bias = -.002; key.shadow.camera.near = .2; key.shadow.camera.far = 8;
+  OF.key = key;
+  var fill = new THREE.PointLight(PAL.tung, .7, 4.2, 2); fill.position.set(0, 2.7, -1.9); s.add(fill); OF.fill = fill;
+  var bulb2 = sph(.035, std({ color: 0x332a20, emissive: PAL.tung, emissiveIntensity: 1.2 }), 0, 2.74, -1.9, s, 10); OF.ceilBulb = bulb2;
+  mesh(new THREE.ConeGeometry(.16, .12, 14, 1, true), std({ color: 0x1f2a22, roughness: .5, metalness: .5, side: THREE.DoubleSide }), 0, 2.8, -1.9, s);
+  var wire = cyl(.006, .006, .42, M.dark, 0, 3.0, -1.9, s, 4);
+  // fan
+  var fan = new THREE.Group(); fan.position.set(1.05, .9, -.05); desk.add(fan);
+  cyl(.08, .1, .04, M.iron, 0, .02, 0, fan, 12); cyl(.015, .015, .26, M.iron, 0, .15, 0, fan, 6);
+  var blades = new THREE.Group(); blades.position.set(0, .3, .06); fan.add(blades);
+  for (var b = 0; b < 3; b++) { var bl = box(.05, .17, .005, M.brass, 0, .085, 0, new THREE.Group()); var bg = bl.parent; bg.rotation.z = b * 2.094; blades.add(bg); }
+  var cage = mesh(new THREE.TorusGeometry(.19, .006, 6, 24), M.iron, 0, .3, .07, fan); OF.blades = blades;
+  fan.rotation.y = -.5;
+  // the crank generator
+  var gen = new THREE.Group(); gen.position.set(.95, .9, -.35); desk.add(gen);
+  box(.34, .26, .3, std({ color: 0x2e3a30, roughness: .5, metalness: .4 }), 0, .13, 0, gen, true);
+  box(.2, .06, .01, std({ color: 0xd9c9a0, roughness: .8 }), 0, .2, .155, gen);
+  var hub = new THREE.Group(); hub.position.set(.18, .14, 0); hub.rotation.z = Math.PI / 2; gen.add(hub);
+  cyl(.04, .04, .04, M.brass, 0, 0, 0, hub, 12);
+  var crankArm = new THREE.Group(); crankArm.position.y = .03; hub.add(crankArm);
+  box(.02, .02, .16, M.iron, 0, .02, .08, crankArm); cyl(.015, .015, .1, M.woodL, 0, .06, .16, crankArm, 6);
+  OF.crank = crankArm;
+  // paper bits
+  var led = mesh(new THREE.PlaneGeometry(.36, .27), std({ map: TX.ledger, roughness: .9 }), -.45, .905, .25, desk); led.rotation.x = -Math.PI / 2; led.rotation.z = .15;
+  var mug = cyl(.045, .04, .1, std({ color: 0x7d2a22, roughness: .5 }), -.6, .95, -.25, desk, 12);
+  // posters on the side walls near the front
+  var p1 = mesh(new THREE.PlaneGeometry(.7, 1.05), std({ map: TX.p1, roughness: .9 }), -3.48, 1.75, -3.0, s); p1.rotation.y = Math.PI / 2; p1.rotation.z = .03;
+  var p2 = mesh(new THREE.PlaneGeometry(.7, 1.05), std({ map: TX.p2, roughness: .9 }), 3.48, 1.75, -3.0, s); p2.rotation.y = -Math.PI / 2; p2.rotation.z = -.02;
+  var p3 = mesh(new THREE.PlaneGeometry(.6, .9), std({ map: TX.p1, roughness: .9 }), -1.6, 1.7, -3.99, s); p3.rotation.z = -.05;
+  // a stack of film cans and the old projector in the corner (this was the projection booth)
+  var pj = new THREE.Group(); pj.position.set(-2.6, 0, -3.3); s.add(pj);
+  box(.5, .9, .5, M.wood, 0, .45, 0, pj, true); box(.5, .3, .7, M.iron, 0, 1.05, 0, pj, true);
+  [-.2, .25].forEach(function (z) { var r = cyl(.22, .22, .05, M.iron, 0, 1.45, z, pj, 20); r.rotation.x = Math.PI / 2; r.rotation.z = Math.PI / 2; });
+  for (var c = 0; c < 4; c++) cyl(.18, .18, .05, M.iron, 2.2 + (c % 2) * .05, .03 + c * .055, -3.5, s, 18);
+})();
+
+var cam = new THREE.PerspectiveCamera(70, 1, .05, 40);
+cam.position.set(0, 1.4, .3);
+cam.rotation.order = 'YXZ';
+
+/* ---------- camera rooms ---------- */
+var ROOMS = {};
+function room(key, build) {
+  var s = new THREE.Scene(); s.background = new THREE.Color(0x020202); s.fog = new THREE.FogExp2(0x050404, .07);
+  var r = { key: key, scene: s, slots: {}, cam: new THREE.PerspectiveCamera(62, 16 / 9, .05, 40), lights: [] };
+  s.add(new THREE.HemisphereLight(0x8a7a70, 0x1a1210, .35));
+  build(r, s);
+  r.baseYaw = r.cam.rotation.y;
+  ROOMS[key] = r; return r;
+}
+function point(r, x, y, z, i, d, c) { var l = new THREE.PointLight(c || PAL.tung, i, d || 8, 2); l.position.set(x, y, z); r.scene.add(l); r.lights.push(l); l.userData.base = i; return l; }
+function aim(c, x, y, z, tx, ty, tz) { c.position.set(x, y, z); c.lookAt(tx, ty, tz); }
+room('stage', function (r, s) {
+  shell(s, 12, 7, 8, [M.concrete, M.concrete, M.ceil, M.floor, M.concrete, M.concrete]);
+  var bd = mesh(new THREE.PlaneGeometry(10, 5), std({ map: TX.backdrop, roughness: 1 }), 0, 2.8, -3.9, s);
+  [-1, 1].forEach(function (sd) { var c = folds(2.2, 6.5, 5, .12, M.velvet); c.position.set(sd * 4.6, 3.25, -2.5); s.add(c); var c2 = folds(2.2, 6.5, 5, .12, M.velvet); c2.position.set(sd * 4.8, 3.25, 1.5); s.add(c2); });
+  var top = folds(12, 1.2, 10, .1, M.velvet); top.position.set(0, 6.3, 1.6); s.add(top);
+  for (var i = -5; i <= 5; i++) sph(.07, std({ color: 0x333, emissive: PAL.tung, emissiveIntensity: .6 }), i * .9, .1, 3.6, s, 8);
+  var th = new THREE.Group(); th.position.set(2.2, 0, -2.2); th.rotation.y = -.4; s.add(th);
+  box(.9, .5, .8, M.velvet, 0, .45, 0, th); box(.9, 1.3, .12, M.woodL, 0, 1.2, -.38, th); box(.1, .7, .7, M.woodL, -.45, .6, 0, th); box(.1, .7, .7, M.woodL, .45, .6, 0, th);
+  cyl(.25, .3, .5, std({ color: 0x5a4a30, roughness: 1 }), -3.2, .25, -1.5, s, 10);
+  var sp = new THREE.SpotLight(PAL.tung, 2.2, 16, .5, .6, 1.2); sp.position.set(0, 6.5, 2); sp.target.position.set(0, 0, -.8); s.add(sp); s.add(sp.target); r.lights.push(sp); sp.userData.base = 2.2;
+  point(r, -3, 2, 3, .5, 8);
+  aim(r.cam, 5.2, 4.6, 3.6, -.4, 1.0, -1.2);
+  r.slots.vell = { p: [-.3, 0, -.9], r: .5, pose: 'slump' };
+});
+room('stalls', function (r, s) {
+  shell(s, 12, 6, 14, [M.wall, M.wall, M.ceil, M.carpet, M.wall, M.wall]);
+  var seatG = new THREE.BoxGeometry(.55, .5, .5), backG = new THREE.BoxGeometry(.55, .6, .08);
+  var n = 0, rows = 8, cols = 14, im = new THREE.InstancedMesh(seatG, M.velvet, rows * cols), ib = new THREE.InstancedMesh(backG, M.velvet, rows * cols), mt = new THREE.Matrix4();
+  for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+    var px = (x - cols / 2 + .5) * .62 + (x >= cols / 2 ? .8 : -.8) * .5, pz = -4 + y * 1.1;
+    mt.makeTranslation(px, .25 + y * .12, pz); im.setMatrixAt(n, mt); mt.makeTranslation(px, .65 + y * .12, pz + .26); ib.setMatrixAt(n, mt); n++;
+  }
+  s.add(im); s.add(ib);
+  for (var k = 0; k < rows; k++) box(12, .12, 1.1, M.carpet, 0, k * .12 - .06, -4 + k * 1.1, s);
+  var stg = box(12, 1.0, 2, M.wood, 0, .5, -6.2, s);
+  var c = folds(12, 4.5, 12, .14, M.velvet); c.position.set(0, 3.2, -6.9); s.add(c);
+  [-5.9, 5.9].forEach(function (x) { for (var z = -3; z <= 5; z += 4) { box(.2, .3, .1, M.brass, x * .99, 3, z, s); point(r, x * .9, 3, z, .45, 4); } });
+  aim(r.cam, -5.2, 4.6, 6.4, .4, .4, -2.2);
+  r.slots.vell = { p: [.05, .2, -1.2], r: .3, pose: 'stand' };
+  r.slots.pir = { p: [3.2, .65, 1.6], r: -.6, pose: 'dance' };
+});
+function hall(key, mat, deco) {
+  room(key, function (r, s) {
+    shell(s, 2.2, 2.8, 16, [mat, mat, M.ceil, M.floor, mat, mat], 0, 0, -6);
+    box(1.2, .01, 15.6, M.carpet, 0, .005, -6, s);
+    [-1, 1].forEach(function (sd) { box(.02, .9, 15.8, M.panel, sd * 1.09, .45, -6, s); });
+    for (var z = 0; z > -14; z -= 3.4) {
+      box(.04, .5, .7, M.woodL, -1.08, 1.6, z - 1, s);
+      var pic = mesh(new THREE.PlaneGeometry(.6, .4), std({ map: z % 2 ? TX.p1 : TX.p2, roughness: .9 }), -1.05, 1.6, z - 1, s); pic.rotation.y = Math.PI / 2;
+      box(.06, 2.1, 1.0, M.wood, 1.08, 1.05, z - 2.3, s);
+      box(.1, .08, .1, M.brass, 1.06, 2.2, z - .4, s);
+    }
+    point(r, 0, 2.4, -3, .9, 5); point(r, 0, 2.4, -10.5, .9, 5);
+    if (deco) deco(r, s);
+    aim(r.cam, .7, 2.55, 1.4, -.1, .9, -8);
+    r.slots.far = { p: [-.1, 0, -10.6], r: 0, pose: 'stand' };
+    r.slots.near = { p: [.2, 0, -3.4], r: 0, pose: 'reach' };
+  });
+}
+hall('west', M.wall, function (r, s) { cyl(.3, .25, .6, M.iron, .7, .3, -7, s, 10); });
+hall('east', M.wallG, function (r, s) { cyl(.18, .14, .4, std({ color: 0x8a1a1a, roughness: .5 }), -.8, 1.3, -5, s, 10); box(.5, .9, .4, M.wood, -.75, .45, -8.5, s); });
+room('dress', function (r, s) {
+  shell(s, 6, 3, 5, [M.wallG, M.wallG, M.ceil, M.floor, M.wallG, M.wallG]);
+  box(4, .08, .6, M.wood, 0, .9, -2.15, s); box(4, .86, .5, M.wood, 0, .43, -2.2, s);
+  var mir = mesh(new THREE.PlaneGeometry(3.2, 1.0), std({ color: 0x8a9a9a, roughness: .05, metalness: .9 }), 0, 1.65, -2.45, s);
+  var bm = std({ color: 0x332a20, emissive: PAL.tung, emissiveIntensity: 1.4 });
+  for (var i = 0; i < 9; i++) { sph(.05, bm, -1.6 + i * .4, 2.22, -2.42, s, 8); }
+  for (var k = 0; k < 3; k++) { sph(.05, bm, -1.7, 1.15 + k * .4, -2.42, s, 8); sph(.05, bm, 1.7, 1.15 + k * .4, -2.42, s, 8); }
+  cyl(.02, .02, 2.6, M.iron, 2.3, 1.7, -.3, s, 6).rotation.x = Math.PI / 2;
+  for (var c = 0; c < 6; c++) { var cl = folds(.5, 1.1, 1, .05, std({ color: [0x5a1220, 0x2a6f6b, 0xc9a227, 0xe8b8c4, 0x20202a, 0x3b4a3f][c], roughness: .9, side: THREE.DoubleSide })); cl.position.set(2.3, 1.1, -1.4 + c * .42); cl.rotation.y = Math.PI / 2; s.add(cl); }
+  cyl(.22, .22, .06, M.velvet, -.3, .6, -1.6, s, 14); cyl(.03, .03, .6, M.iron, -.3, .3, -1.6, s, 6);
+  point(r, 0, 2.0, -1.6, 1.2, 6);
+  aim(r.cam, -2.6, 2.6, 2.2, .3, .8, -2.0);
+  r.slots.pir = { p: [-.3, .6, -1.55], r: 2.9, pose: 'sit' };
+});
+room('wings', function (r, s) {
+  shell(s, 7, 8, 7, [M.concrete, M.concrete, M.ceil, M.floor, M.concrete, M.concrete]);
+  for (var i = 0; i < 12; i++) cyl(.015, .015, 8, std({ color: 0x8a7a5a, roughness: 1 }), 3.2, 4, -2.5 + i * .3, s, 4);
+  box(.2, .2, 4, M.iron, 3.3, 1.2, -1, s);
+  for (var k = 0; k < 4; k++) { var sb = cyl(.18, .22, .45, std({ color: 0x6a5a3a, roughness: 1 }), 3.0, .7 + k * .9, -2 + k * .8, s, 8); }
+  var fl = box(2.4, 3.6, .08, std({ map: TX.backdrop, roughness: 1 }), -1.8, 1.8, -2.6, s); fl.rotation.z = .08; fl.rotation.y = .3;
+  var fl2 = box(1.6, 3.0, .08, M.wood, -2.6, 1.5, -1.4, s); fl2.rotation.z = -.1; fl2.rotation.y = .8;
+  var c = folds(3, 7, 4, .12, M.velvet); c.position.set(-3.4, 3.5, 1.5); c.rotation.y = Math.PI / 2; s.add(c);
+  point(r, 1, 3.5, 0, 1.0, 7, 0x9fb0ff); point(r, -1, 1.5, 2.5, .4, 5);
+  aim(r.cam, 2.6, 3.4, 3.2, -.6, .8, -1.2);
+  r.slots.pir = { p: [.4, 0, -.6], r: .5, pose: 'dance' };
+});
+room('loft', function (r, s) {
+  s.fog.density = .1;
+  box(1.2, .06, 14, M.iron, 0, 0, -5, s); box(.04, 1.0, 14, M.iron, -.6, .5, -5, s).visible = false;
+  for (var z = 2; z > -12; z -= 1) { cyl(.015, .015, 1.0, M.iron, -.6, .5, z, s, 4); cyl(.015, .015, 1.0, M.iron, .6, .5, z, s, 4); }
+  [-.6, .6].forEach(function (x) { var rail = cyl(.02, .02, 14, M.iron, x, 1.0, -5, s, 4); rail.rotation.x = Math.PI / 2; });
+  for (var i = 0; i < 18; i++) { var rp = cyl(.012, .012, 12, std({ color: 0x8a7a5a, roughness: 1 }), rnd(-4, 4), 0, rnd(-12, 2), s, 4); if (Math.abs(rp.position.x) < .9) rp.position.x += 1.6 * Math.sign(rp.position.x || 1); }
+  for (var b = 0; b < 4; b++) { var bt = cyl(.06, .06, 10, M.iron, 0, 2.4, -1 - b * 3, s, 6); bt.rotation.z = Math.PI / 2; }
+  shell(s, 12, 6, 18, [M.concrete, M.concrete, M.ceil, M.dark, M.concrete, M.concrete], 0, -3, -5);
+  point(r, 0, 2.2, -2.5, .8, 6, 0xffd9a0); point(r, 0, 2.2, -9, .6, 6, 0xffd9a0);
+  aim(r.cam, .4, 2.3, 2.4, -.05, .2, -8);
+  r.slots.far = { p: [.1, .03, -9.5], r: 0, pose: 'crouch' };
+  r.slots.near = { p: [-.1, .03, -3.2], r: 0, pose: 'crouch' };
+});
+room('prompt', function (r, s) {
+  shell(s, 6, 3, 4, [M.concrete, M.concrete, M.ceil, M.floor, M.concrete, M.concrete], 0, -1.2, 0);
+  box(6, .2, 1.4, M.wood, 0, 1.5, -1.3, s);
+  var hood = mesh(new THREE.CylinderGeometry(.75, .75, 1.0, 20, 1, true, Math.PI / 2, Math.PI), std({ color: 0x3a2a1e, roughness: .6, side: THREE.DoubleSide }), 0, .55, -.9, s);
+  hood.rotation.x = Math.PI / 2; hood.rotation.y = 0;
+  shell(s, 1.5, 1.6, 1.2, [M.dark, M.dark, M.dark, M.floor, M.none, M.dark], 0, -.3, -1.25);
+  var cm = std({ map: TX.velvet, roughness: .95, side: THREE.DoubleSide });
+  var cl = folds(.78, 1.25, 2, .05, cm), cr = folds(.78, 1.25, 2, .05, cm);
+  var cgL = new THREE.Group(), cgR = new THREE.Group(); cgL.position.set(-.74, .9, -.66); cgR.position.set(.74, .9, -.66); cl.position.set(.39, -.62, 0); cr.position.set(-.39, -.62, 0); cgL.add(cl); cgR.add(cr); s.add(cgL); s.add(cgR);
+  r.curtL = cgL; r.curtR = cgR;
+  for (var i = -3; i <= 3; i++) sph(.04, std({ color: 0x333, emissive: PAL.tung, emissiveIntensity: .3 }), i * .8, 1.62, -.62, s, 8);
+  var script = box(.25, .02, .32, std({ color: 0xe6dcc4 }), .5, -.28, -.2, s); script.rotation.y = .4; r.script = script;
+  var sp = new THREE.SpotLight(0xfff0d0, .9, 8, .6, .6, 1.4); sp.position.set(0, 2.6, 1.6); sp.target.position.set(0, .3, -1); s.add(sp); s.add(sp.target); r.lights.push(sp); sp.userData.base = .9; r.flash = sp;
+  aim(r.cam, .25, 1.5, 2.3, 0, .45, -.9);
+  r.slots.s0 = { p: [0, -.3, -1.25], r: 0, pose: 'crouch' };
+  r.slots.s1 = { p: [0, -.3, -1.0], r: 0, pose: 'crouch' };
+  r.slots.s2 = { p: [.15, -.3, -.45], r: -.1, pose: 'lean' };
+});
+var CAMS = [null,
+  { key: 'stage', name: 'Stage', x: 50, y: 25 },
+  { key: 'stalls', name: 'Stalls', x: 50, y: 59 },
+  { key: 'west', name: 'West Hall', x: 10.3, y: 68 },
+  { key: 'east', name: 'East Hall', x: 89.7, y: 68 },
+  { key: 'dress', name: 'Dressing Room', x: 86.7, y: 8.5 },
+  { key: 'wings', name: 'Wings', x: 86.7, y: 27.5 },
+  { key: 'loft', name: 'Fly Loft', x: 50, y: 8.5 },
+  { key: 'prompt', name: 'Prompt Box', x: 50, y: 40.5 }];
+
+/* ---------- CCTV pass: a camera renders into a small target, then a full-screen shader makes it a feed ---------- */
+var RT = new THREE.WebGLRenderTarget(TOUCH ? 640 : 854, TOUCH ? 360 : 480, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+var post = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+var postMat = new THREE.ShaderMaterial({
+  uniforms: { tex: { value: RT.texture }, time: { value: 0 }, burst: { value: 0 }, scale: { value: new THREE.Vector2(1, 1) }, mid: { value: .5 }, off: { value: 0 } },
+  vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: [
+    'uniform sampler2D tex;uniform float time,burst,off,mid;uniform vec2 scale;varying vec2 vUv;',
+    'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
+    'void main(){',
+    ' vec2 uv=(vUv-vec2(.5,mid))*scale+.5; vec2 cc=uv-.5; uv=.5+cc*(1.+.07*dot(cc,cc));',
+    ' float row=floor(uv.y*240.); uv.x+=(h(vec2(row,floor(time*24.)))-.5)*.003*(1.+burst*10.);',
+    ' vec3 c=texture2D(tex,uv).rgb*1.6;',
+    ' c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);',
+    ' float l=dot(c,vec3(.3,.59,.11)); vec3 g=mix(vec3(l),c,.25)*vec3(.82,1.06,.88);',
+    ' float n=h(uv*vec2(731.,517.)+fract(time*7.31)*vec2(13.1,7.7));',
+    ' g+=(n-.5)*(.07+burst*.6); g=mix(g,vec3(n*.8),clamp(burst,0.,1.)*.8); g=mix(g,vec3(n*.35),off);',
+    ' g*=.9+.1*sin(uv.y*820.+time*4.); g*=1.-.1*smoothstep(.0,.04,fract(uv.y*3.-time*.25))*.0+.02*sin(time*60.);',
+    ' g*=smoothstep(.82,.2,length(cc));',
+    ' if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)g=vec3(0.);',
+    ' gl_FragColor=vec4(pow(clamp(g,0.,1.),vec3(1./2.2)),1.);',
+    '}'].join('\n'),
+  depthTest: false, depthWrite: false
+});
+post.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+/* ---------- sound: all made in the page ---------- */
+var AU = { ctx: null, muted: store.get('stringwatch-mute') === '1' };
+function audio() {
+  if (AU.ctx) { if (AU.ctx.state === 'suspended') AU.ctx.resume(); return AU.ctx; }
+  var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  var c = AU.ctx = new C();
+  AU.master = c.createGain(); AU.master.gain.value = AU.muted ? 0 : .9;
+  var comp = c.createDynamicsCompressor(); AU.master.connect(comp); comp.connect(c.destination);
+  var len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  AU.noise = buf;
+  // room tone: a low two-note hum and the fan
+  AU.amb = c.createGain(); AU.amb.gain.value = 0; AU.amb.connect(AU.master);
+  [55, 55.6, 110.3].forEach(function (f, i) { var o = c.createOscillator(); o.frequency.value = f; o.type = i === 2 ? 'triangle' : 'sine'; var g = c.createGain(); g.gain.value = i === 2 ? .012 : .045; o.connect(g); g.connect(AU.amb); o.start(); (AU.hum = AU.hum || []).push(o); });
+  var fn = c.createBufferSource(); fn.buffer = buf; fn.loop = true; var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500; var fg = c.createGain(); fg.gain.value = .05; fn.connect(lp); lp.connect(fg); fg.connect(AU.amb); fn.start();
+  // light buzz
+  var bz = c.createOscillator(); bz.type = 'sawtooth'; bz.frequency.value = 120; var bf = c.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = 900; bf.Q.value = 3;
+  AU.buzz = c.createGain(); AU.buzz.gain.value = 0; bz.connect(bf); bf.connect(AU.buzz); AU.buzz.connect(AU.master); bz.start();
+  return c;
+}
+function setMute(m) { AU.muted = m; store.set('stringwatch-mute', m ? '1' : '0'); if (AU.master) AU.master.gain.value = m ? 0 : .9; $('snd').style.display = m ? 'none' : ''; }
+setMute(AU.muted);
+function out(pan, when) {
+  var c = AU.ctx, g = c.createGain();
+  if (pan && c.createStereoPanner) { var p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(AU.master); } else g.connect(AU.master);
+  return g;
+}
+function tone(f, dur, type, vol, pan, delay, f2) {
+  var c = AU.ctx; if (!c) return; var t = c.currentTime + (delay || 0);
+  var o = c.createOscillator(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  var g = out(pan); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); o.start(t); o.stop(t + dur + .05);
+}
+function hiss(dur, vol, type, freq, q, pan, delay, f2, attack) {
+  var c = AU.ctx; if (!c) return; var t = c.currentTime + (delay || 0);
+  var s = c.createBufferSource(); s.buffer = AU.noise; var f = c.createBiquadFilter(); f.type = type || 'lowpass'; f.frequency.setValueAtTime(freq, t); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t + dur); f.Q.value = q || 1;
+  var g = out(pan); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + (attack || .005)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f); f.connect(g); s.start(t, Math.random() * 1.5); s.stop(t + dur + .05);
+}
+var SFX = {
+  shutter: function (side, down) { hiss(.45, .35, 'lowpass', down ? 1400 : 500, 1, side * .7, 0, down ? 300 : 1600); tone(90, .25, 'square', .14, side * .7, down ? .38 : .05); tone(60, .3, 'sine', .3, side * .7, down ? .38 : .05); },
+  vent: function () { hiss(.3, .25, 'bandpass', 1800, 2, 0, 0, 700); tone(300, .12, 'square', .06, 0, .25); },
+  click: function () { tone(1400, .04, 'square', .05); },
+  camUp: function () { tone(1800, .06, 'sine', .08); hiss(.18, .12, 'highpass', 3000); },
+  camSwitch: function () { hiss(.14, .14, 'bandpass', 2600, .8); },
+  steps: function (side, light, far) { for (var i = 0; i < 4; i++) { var d = i * (light ? .26 : .42), v = (far ? .18 : .45) * (light ? .6 : 1); tone(light ? 140 : 70, .14, 'sine', v, side * .85, d, light ? 90 : 40); hiss(.1, v * .4, 'lowpass', light ? 1200 : 400, 1, side * .85, d); } },
+  bells: function () { for (var i = 0; i < 7; i++) { var d = i * .11 + Math.random() * .05, f = [2093, 2349, 2637, 3136][i % 4]; tone(f, .35, 'sine', .07, rnd(-.2, .2), d); tone(f * 2.76, .2, 'sine', .025, 0, d); } },
+  drag: function (side) { var c = AU.ctx; if (!c) return; for (var i = 0; i < 6; i++) hiss(.45, .3, 'bandpass', 350 + Math.random() * 200, 2.5, side * .9, i * .38, 0, .15); },
+  bang: function (side) { for (var i = 0; i < 3; i++) { tone(55, .3, 'sine', .6, side * .8, i * .22); hiss(.18, .4, 'lowpass', 900, 1, side * .8, i * .22); tone(180, .2, 'square', .08, side * .8, i * .22); } },
+  crank: function () { hiss(.03, .12, 'highpass', 2500, 1); tone(900 + Math.random() * 200, .02, 'square', .03); },
+  creak: function () { hiss(1.1, .06, 'bandpass', 380, 8, rnd(-.8, .8), 0, 300, .3); },
+  scare: function () { hiss(1.3, .55, 'lowpass', 6000, .7, 0, 0, 900); tone(160, 1.2, 'sawtooth', .28, 0, 0, 55); tone(610, .9, 'square', .1, 0, 0, 230); tone(450, .9, 'sawtooth', .1, 0, .05, 300); },
+  dawn: function () { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, 1.6, 'sine', .14, 0, i * .32); tone(f * 2.01, .9, 'sine', .04, 0, i * .32); }); },
+  outage: function () { var c = AU.ctx; if (!c) return; tone(110, 1.6, 'sawtooth', .12, 0, 0, 30); hiss(.5, .2, 'lowpass', 400); },
+  tick: function () { tone(2400, .025, 'square', .05, -.6); tone(1200, .05, 'sine', .06, -.6); },
+  flash: function () { tone(70, .2, 'square', .1); hiss(.3, .2, 'highpass', 1500); }
+};
+
+/* ---------- state ---------- */
+var S = { mode: 'menu', night: 1, t: 0, power: 100, doorL: false, doorR: false, vent: false, lightL: false, lightR: false, cams: false, cam: 1, crank: false,
+  out: false, outT: 0, outEnd: 0, yaw: 0, yawV: 0, look: 0, shake: 0, burst: 0, flashCd: 0, flash: 0, scare: null, scareT: 0, hour: -1, creakT: 8 };
+var unlocked = Math.max(1, Math.min(6, parseInt(store.get('stringwatch-night'), 10) || 1));
+var best = parseInt(store.get('stringwatch-best'), 10) || 0;
+var pick = Math.min(unlocked, 5);
+var TH = {};
+function resetThreats() {
+  var a = NIGHTS[S.night];
+  TH.vell = { id: 'vell', route: ['stage:vell', 'stalls:vell', 'west:far', 'west:near', 'door:L'], i: 0, m: 0, need: rnd(.7, 1.3), rate: a[0], fill: 1 / 8, side: -1 };
+  TH.pir = { id: 'pir', route: ['dress:pir', 'wings:pir', 'stalls:pir', 'east:far', 'east:near', 'door:R'], i: 0, m: 0, need: rnd(.7, 1.3), rate: a[1], fill: 1 / 8.5, side: 1 };
+  TH.gully = { id: 'gully', route: ['loft:far', 'loft:near', 'rafters', 'vent'], i: 0, m: 0, need: rnd(.7, 1.3), rate: a[2], fill: 1 / 10 };
+  TH.prom = { id: 'prom', st: 0, m: 0, need: rnd(.7, 1.3), rate: a[3], fill: 1 / 11, run: 0, side: 1 };
+  if (!a[2]) TH.gully.route = ['off']; if (!a[3]) TH.prom.st = -1;
+  TH.vell.wait = TH.pir.wait = TH.gully.wait = 0;
+  ['vell', 'pir', 'gully', 'prom'].forEach(place);
+}
+function loc(th) { return th.id === 'prom' ? (th.st < 0 ? 'off' : th.st < 3 ? 'prompt:s' + th.st : th.run ? 'run' : 'prompt:gone') : th.route[th.i]; }
+function camOf(l) { var r = l.split(':')[0]; for (var i = 1; i < CAMS.length; i++) if (CAMS[i].key === r) return i; return 0; }
+/* Put a puppet's model where its location says: a camera room's slot, a doorway or the vent in the booth, or nowhere. */
+function place(id) {
+  var P = CAST[id], l = id === 'prom' ? loc(TH.prom) : loc(TH[id]), parts = l.split(':');
+  if (P.g.parent) P.g.parent.remove(P.g);
+  P.where = null;
+  if (S.out && id === 'vell') return;   // during the outage Vell is placed by the outage itself
+  var r = ROOMS[parts[0]], slot = null, sc = null;
+  if (r && r.slots[id === 'prom' ? parts[1] : (parts[1] === 'far' || parts[1] === 'near') ? parts[1] : id]) { slot = r.slots[id === 'prom' ? parts[1] : (parts[1] === 'far' || parts[1] === 'near') ? parts[1] : id]; sc = r.scene; }
+  else if (parts[0] === 'door') { sc = office; slot = { p: [parts[1] === 'L' ? -4.55 : 4.55, 0, -1.2], r: parts[1] === 'L' ? Math.PI / 2 : -Math.PI / 2, pose: id === 'pir' ? 'dance' : 'reach' }; }
+  else if (parts[0] === 'vent') { sc = office; slot = { p: [0, 1.42, -4.42], r: 0, pose: 'peek' }; }
+  if (!slot) return;
+  P.g.position.set(slot.p[0], slot.p[1], slot.p[2]); P.g.rotation.set(0, slot.r + rnd(-.15, .15), 0);
+  setPose(P, slot.pose, rnd(-.3, .3));
+  sc.add(P.g); P.where = sc; stringsUpdate(P);
+  if (parts[0] === 'prompt') { var o = { s0: .0, s1: .45, s2: 1, gone: 1 }[parts[1]]; ROOMS.prompt.open = o; }
+}
+function curtains() {
+  var r = ROOMS.prompt, o = TH.prom && TH.prom.st >= 0 ? [0, .45, 1, 1][Math.min(3, TH.prom.st)] : 0;
+  r.curtL.scale.x = 1 - o * .8; r.curtR.scale.x = 1 - o * .8;
+  r.script.visible = TH.prom && TH.prom.st >= 3;
+}
+
+/* ---------- HUD ---------- */
+var hc = {};
+function setT(id, v) { if (hc[id] !== v) { hc[id] = v; $(id).textContent = v; } }
+function setC(el, c, on) { if (el.classList.contains(c) !== !!on) el.classList.toggle(c, !!on); }
+function clockText(h) { return h === 0 ? '12 AM' : h + ' AM'; }
+var toastT = 0;
+function toast(s, t) { $('toast').textContent = s; $('toast').classList.add('on'); toastT = t || 3.5; }
+function usage() { return 1 + S.doorL + S.doorR + S.vent + (S.lightL && !S.out) + (S.lightR && !S.out) + S.cams; }
+function hud() {
+  setT('clockT', T(clockText(Math.min(6, Math.floor(S.t / HOUR)))));
+  setT('clockN', S.night === 6 ? T('Encore') : T('Night {n}', { n: S.night }));
+  setT('pwv', Math.max(0, Math.ceil(S.power)) + '%');
+  setC($('pw'), 'low', S.power < 15);
+  var u = S.out ? 0 : usage(), pips = $('use').children;
+  for (var i = 0; i < pips.length; i++) { setC(pips[i], 'on', i < u); setC(pips[i], 'hot', i < u && u >= 5); }
+  setC($('bDL'), 'on', S.doorL); setC($('bDR'), 'on', S.doorR); setC($('bV'), 'on', S.vent);
+  setC($('bLL'), 'lit', S.lightL && !S.out); setC($('bLR'), 'lit', S.lightR && !S.out);
+  setC($('bCrank'), 'on', S.crank); setC($('bCams'), 'on', S.cams);
+  var dis = S.out || S.mode !== 'play';
+  ['bDL', 'bDR', 'bV', 'bLL', 'bLR', 'bCrank', 'bCams'].forEach(function (id) { if ($(id).disabled !== dis) $(id).disabled = dis; });
+  if ($('bCrank').disabled !== (dis || S.power >= 99.9)) $('bCrank').disabled = dis || S.power >= 99.9;
+}
+function showCams(on) {
+  $('cam').hidden = !on; $('ctl').querySelectorAll('.grp:not(.mid) .cb, #bV, #bCrank').forEach(function (b) { b.style.visibility = on ? 'hidden' : ''; });
+  if (on) selCam(S.cam, true);
+}
+var mapBtns = [];
+(function () {
+  for (var i = 1; i < CAMS.length; i++) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'mb'; b.textContent = i; b.style.left = CAMS[i].x + '%'; b.style.top = CAMS[i].y + '%';
+    b.setAttribute('aria-label', 'CAM ' + i + ' ' + CAMS[i].name); b.title = CAMS[i].name;
+    (function (n) { b.addEventListener('click', function () { selCam(n); }); })(i);
+    $('map').appendChild(b); mapBtns[i] = b;
+  }
+  var y = document.createElement('span'); y.className = 'you'; y.textContent = 'YOU'; y.style.left = '50%'; y.style.top = '91.5%'; $('map').appendChild(y);
+})();
+function selCam(n, quiet) {
+  if (n !== S.cam || quiet) { S.cam = n; S.burst = Math.max(S.burst, .55); if (!quiet) SFX.camSwitch(); }
+  for (var i = 1; i < mapBtns.length; i++) setC(mapBtns[i], 'sel', i === n);
+  setT('camName', 'CAM ' + n + ' · ' + T(CAMS[n].name));
+  $('lightsUp').hidden = n !== 8 || !(TH.prom && TH.prom.st >= 0);
+}
+
+/* ---------- actions ---------- */
+function canAct() { return S.mode === 'play' && !S.out; }
+function door(side) {
+  if (!canAct() || S.cams) return;
+  var k = side < 0 ? 'doorL' : 'doorR'; S[k] = !S[k]; SFX.shutter(side, S[k]); hud();
+}
+function vent() { if (!canAct() || S.cams) return; S.vent = !S.vent; SFX.vent(); hud(); }
+function light(side, on) {
+  if (on && (!canAct() || S.cams)) on = false;
+  var k = side < 0 ? 'lightL' : 'lightR'; if (S[k] === on) return; S[k] = on; if (on) SFX.click(); hud();
+}
+function cams(on) {
+  if (on === undefined) on = !S.cams;
+  if (on && (!canAct() || S.crank)) return;
+  if (S.cams === on) return;
+  S.cams = on; if (on) { S.lightL = S.lightR = false; SFX.camUp(); } else SFX.click();
+  showCams(on); hud();
+}
+function crank(on) {
+  if (on && (!canAct() || S.power >= 99.9)) on = false;
+  if (S.crank === on) return; S.crank = on; if (on) { cams(false); toast(T('Cranking… they can hear it.'), 2); } hud();
+}
+function lightsUp() {
+  if (!canAct() || !S.cams || S.cam !== 8 || S.flashCd > 0) return;
+  S.flashCd = 5; S.flash = 1; S.power -= 2.5; SFX.flash();
+  var p = TH.prom; if (p.st === 1 || p.st === 2) { p.st = 0; p.m = 0; place('prom'); curtains(); S.burst = .3; } else if (p.st === 0) p.m *= .4;
+}
+
+/* ---------- the night ---------- */
+function startNight(n) {
+  audio();
+  S.night = n; S.t = 0; S.power = 100; S.doorL = S.doorR = S.vent = S.lightL = S.lightR = S.cams = S.crank = false; S.out = false; S.outT = 0; S.scare = null;
+  S.yaw = 0; S.yawV = 0; S.shake = 0; S.hour = -1; S.cam = 1; S.flash = 0; S.flashCd = 0; S.cause = null;
+  OF.shutL.position.y = OF.shutR.position.y = 2.3; OF.ventCover.position.x = 1.2;
+  resetThreats(); curtains();
+  ['title', 'intro', 'pause', 'res', 'help'].forEach(function (id) { $(id).hidden = true; });
+  $('hud').hidden = false; $('ctl').hidden = false; $('bPause').hidden = false; showCams(false);
+  S.mode = 'play'; lights(true); hud();
+  if (AU.amb) AU.amb.gain.setTargetAtTime(1, AU.ctx.currentTime, .5);
+  if (n === 1) toast(T('Hold Light to check each doorway.'), 5);
+}
+function intro(n) {
+  S.night = n;
+  ['title', 'pause', 'res', 'help'].forEach(function (id) { $(id).hidden = true; });
+  $('introH').innerHTML = ''; $('introH').textContent = n === 6 ? T('Encore') : T('Night {n}', { n: n });
+  var sp = document.createElement('span'); sp.textContent = '12 AM'; $('introH').appendChild(sp);
+  $('introNote').textContent = T(NOTES[n]); $('intro').hidden = false; S.mode = 'intro';
+  setTimeout(function () { $('bClockIn').focus(); }, 50);
+}
+function lights(on) {
+  OF.key.intensity = on ? 2.4 : 0; OF.fill.intensity = on ? .7 : 0; OF.hemi.intensity = on ? .55 : .1;
+  OF.lampBulb.material.emissiveIntensity = on ? 2 : 0; OF.ceilBulb.material.emissiveIntensity = on ? 1.2 : 0; OF.screen.material.emissiveIntensity = on ? .9 : 0;
+}
+function advance(th) {
+  var from = loc(th);
+  if (th.id === 'pir' && th.i < th.route.length - 2 && Math.random() < .28) th.i += 2; else th.i++;
+  if (th.id === 'vell' && Math.random() < .08 && th.i > 1 && th.i < 4) th.i -= 2;
+  th.i = Math.max(0, Math.min(th.route.length - 1, th.i));
+  var to = loc(th);
+  if (to === 'door:L' || to === 'door:R') { th.wait = Math.max(3.2, 6 - .45 * (S.night - 1)) + rnd(0, 1.5); SFX.steps(th.side, th.id === 'pir'); }
+  else if (to === 'west:near' || to === 'east:near') SFX.steps(th.side, th.id === 'pir', true);
+  if (to === 'rafters') SFX.creak();
+  if (to === 'vent') { th.wait = Math.max(3.6, 6.5 - .4 * (S.night - 2)); SFX.bells(); th.bell = 1.6; }
+  noticeMove(from, to);
+  place(th.id);
+}
+function noticeMove(from, to) {
+  if (!S.cams) return;
+  var c = S.cam; if (camOf(from) === c || camOf(to) === c) S.burst = Math.max(S.burst, .9);
+}
+function retreat(th, side) {
+  SFX.bang(side); S.power -= 1;
+  if (th.id === 'vell') th.i = Math.random() < .5 ? 1 : 2;
+  else if (th.id === 'pir') th.i = Math.random() < .5 ? 1 : 2;
+  else th.i = 0;
+  th.m = 0; th.need = rnd(.7, 1.3); place(th.id);
+}
+function caught(id) {
+  if (S.mode !== 'play') return;
+  S.mode = 'scare'; S.cause = id; S.scareT = 0; cams(false); S.crank = false; S.lightL = S.lightR = false;
+  var P = CAST[id]; if (P.g.parent) P.g.parent.remove(P.g);
+  office.add(P.g); setPose(P, 'lunge', 0); P.g.rotation.set(0, 0, 0);
+  S.yaw = 0; cam.rotation.set(0, 0, 0);
+  P.eyeMat.emissiveIntensity = 2.5;
+  SFX.scare(); S.shake = reduce ? 0 : 1;
+  if (AU.amb) AU.amb.gain.setTargetAtTime(0, AU.ctx.currentTime, .1);
+  OF.fill.intensity = 2.2; OF.fill.color.setHex(0xff6a50);
+  $('ctl').hidden = true; $('hud').hidden = true;
+}
+function powerOut() {
+  S.out = true; S.outT = 0; S.outEnd = rnd(7, 19); S.power = 0;
+  S.doorL = S.doorR = S.vent = S.lightL = S.lightR = false; S.crank = false; cams(false);
+  lights(false); SFX.outage(); SFX.shutter(-1, false); SFX.shutter(1, false);
+  if (AU.amb) AU.amb.gain.setTargetAtTime(0, AU.ctx.currentTime, .6);
+  toast(T('The power is out.'), 3); hud();
+  Object.keys(CAST).forEach(function (k) { var P = CAST[k]; if (P.g.parent === office) { office.remove(P.g); P.where = null; } });
+}
+function outageVell() {
+  var P = VELL; if (P.g.parent) P.g.parent.remove(P.g);
+  P.g.position.set(-4.3, 0, -1.2); P.g.rotation.set(0, Math.PI / 2, 0); setPose(P, 'stand', .3); office.add(P.g); P.eyeMat.emissiveIntensity = 3; stringsUpdate(P);
+}
+function win() {
+  if (S.mode !== 'play') return;
+  S.mode = 'won'; SFX.dawn(); cams(false); crank(false);
+  if (AU.amb) AU.amb.gain.setTargetAtTime(0, AU.ctx.currentTime, .4);
+  var n = S.night;
+  if (n < 6 && n + 1 > unlocked) { unlocked = n + 1; store.set('stringwatch-night', String(unlocked)); }
+  if (n > best) { best = n; store.set('stringwatch-best', String(best)); }
+  stat('max', 'night', n); stat('add', 'nights', 1);
+  $('hud').hidden = true; $('ctl').hidden = true; $('bPause').hidden = true;
+  $('resH').textContent = n === 6 ? T('Encore survived') : T('Night {n} survived', { n: n }); $('resH').className = '';
+  $('resT').textContent = '6 AM';
+  $('resP').textContent = n === 5 ? T('The week is over. Morning puts them back on their strings. One more night is waiting, if you dare: the Encore.') : n === 6 ? T('Nobody has ever stayed for the whole Encore. Until now.') : T('Morning puts them back on their strings. Same time tomorrow.');
+  $('resTip').textContent = T('Power left: {p}%', { p: Math.max(0, Math.round(S.power)) });
+  $('bAgain').hidden = false; $('bNext').hidden = n >= 6; $('bNext').textContent = n === 5 ? T('Play the Encore') : T('Next night');
+  setTimeout(function () { $('res').hidden = false; $('bNext').hidden ? $('bMenu').focus() : $('bNext').focus(); }, 900);
+}
+var TIPS = {
+  vell: ['Ringmaster Vell came through the left door.', 'Hold the left light now and then. When he is in the doorway, drop the left shutter until you hear him bang and leave. Watching him on CAM 3 keeps him still.'],
+  pir: ['Pirouette danced in through the right door.', 'She can skip a room, so check the right doorway even when CAM 4 looked empty a moment ago.'],
+  gully: ['Gully dropped out of the vent.', 'Little bells in the ceiling mean he is in the vent over the desk. Close it until they stop.'],
+  prom: ['The Prompter came up from under the stage.', 'Give him Lights up on CAM 8 whenever his curtain opens. If the box is empty, shut the side you hear dragging.'],
+  out: ['The power ran out.', 'Each thing you switch on adds to the drain. Use the crank when the halls are quiet, and keep shutters down only while someone is there.']
+};
+function lose() {
+  S.mode = 'lost';
+  var tip = TIPS[S.outCause ? 'out' : S.cause] || TIPS.vell;
+  $('resH').textContent = T('Caught'); $('resH').className = 'lost';
+  $('resT').textContent = T(clockText(Math.min(5, Math.floor(S.t / HOUR))));
+  $('resP').textContent = T(tip[0]); $('resTip').textContent = T(tip[1]);
+  $('bNext').hidden = false; $('bNext').textContent = T('Try again'); $('bAgain').hidden = true; $('bPause').hidden = true;
+  $('fade').classList.remove('on');
+  $('res').hidden = false; $('bNext').focus();
+  stat('add', 'shifts', 1);
+}
+
+/* ---------- simulation step ---------- */
+function step(dt) {
+  if (S.mode !== 'play') return;
+  S.t += dt;
+  var hour = Math.floor(S.t / HOUR);
+  if (hour !== S.hour) { S.hour = hour; if (hour > 0 && hour < 6) tone(880, .5, 'sine', .05); }
+  if (S.t >= HOUR * 6) { win(); return; }
+  // power
+  if (!S.out) {
+    S.power -= dt * usage() * DRAIN[S.night];
+    if (S.crank) { S.power = Math.min(100, S.power + dt * CRANK); S.crankClick = (S.crankClick || 0) - dt; if (S.crankClick <= 0) { SFX.crank(); S.crankClick = .09; } if (S.power >= 99.9) crank(false); }
+    if (S.power <= 0) { powerOut(); }
+  } else {
+    S.outT += dt;
+    if (S.outT > 4 && !VELL.g.parent) outageVell();
+    if (S.outT > 4) { S.tickT = (S.tickT || 0) - dt; if (S.tickT <= 0) { SFX.tick(); S.tickT = 1.1 - Math.min(.7, (S.outT - 4) / S.outEnd * .7); } }
+    if (S.outT > 4 + S.outEnd) { S.outCause = 1; caught('vell'); }
+    return;
+  }
+  var noise = S.crank ? NOISE : 1, ramp = 1 + .1 * hour;
+  // Vell and Pirouette: hold still while watched; wait at the door, then either give up (shutter down) or come in
+  ['vell', 'pir'].forEach(function (k) {
+    var th = TH[k], l = loc(th);
+    if (l.indexOf('door') === 0) {
+      th.wait -= dt;
+      if (th.wait <= 0) { if (th.side < 0 ? S.doorL : S.doorR) retreat(th, th.side); else { S.outCause = 0; caught(k); } }
+      return;
+    }
+    if (S.cams && camOf(l) === S.cam) return;
+    th.m += dt * th.rate * th.fill * noise * ramp;
+    if (th.m >= th.need) { th.m = 0; th.need = rnd(.7, 1.3); advance(th); }
+  });
+  // Gully: through the loft, the rafters, then the vent; listen for bells
+  var g = TH.gully;
+  if (g.route[0] !== 'off') {
+    if (loc(g) === 'vent') {
+      g.wait -= dt; g.bell -= dt; if (g.bell <= 0) { SFX.bells(); g.bell = 1.5; }
+      if (g.wait <= 0) { if (S.vent) retreat(g, 0); else { S.outCause = 0; caught('gully'); } }
+    } else {
+      g.m += dt * g.rate * g.fill * noise * ramp;
+      if (g.m >= g.need) { g.m = 0; g.need = rnd(.7, 1.3); advance(g); }
+    }
+  }
+  // the Prompter: curtain opens, leans out, the box empties, then he runs at one side
+  var p = TH.prom;
+  if (p.st >= 0) {
+    if (p.run) {
+      p.run -= dt;
+      if (p.run <= 0) {
+        p.run = 0;
+        if (p.side < 0 ? S.doorL : S.doorR) { SFX.bang(p.side); S.power -= 2; p.st = 0; p.m = 0; place('prom'); curtains(); }
+        else { S.outCause = 0; caught('prom'); }
+      }
+    } else {
+      p.m += dt * p.rate * p.fill * noise * ramp;
+      if (p.m >= p.need) {
+        p.m = 0; p.need = rnd(.7, 1.3); var from = loc(p);
+        if (p.st < 3) p.st++;
+        else { p.side = Math.random() < .5 ? -1 : 1; p.run = Math.max(2.6, 3.4 - .15 * (S.night - 3)); SFX.drag(p.side); }
+        noticeMove(from, loc(p)); place('prom'); curtains();
+        if (S.cams && S.cam === 8) $('lightsUp').hidden = false;
+      }
+    }
+  }
+  // the odd creak
+  S.creakT -= dt; if (S.creakT <= 0) { S.creakT = rnd(9, 22); SFX.creak(); }
+  if (S.flashCd > 0) S.flashCd -= dt;
+  hud();
+}
+
+/* ---------- drawing ---------- */
+var W = 1, H = 1;
+function resize() {
+  W = window.innerWidth; H = window.innerHeight;
+  renderer.setSize(W, H, false);
+  var a = W / H; cam.aspect = a;
+  var hf = a < 1 ? 74 : 96;   // horizontal field of view
+  cam.fov = Math.max(55, Math.min(a < 1 ? 92 : 96, 2 * Math.atan(Math.tan(hf * Math.PI / 360) / a) * 180 / Math.PI));
+  cam.updateProjectionMatrix();
+  // the feed fills the screen; on an upright phone it shows whole, in the upper part, above the camera map
+  var R = 16 / 9;
+  if (a < 1) { postMat.uniforms.scale.value.set(1, R / a); postMat.uniforms.mid.value = .69; }
+  else { postMat.uniforms.scale.value.set(a > R ? 1 : a / R, a > R ? R / a : 1); postMat.uniforms.mid.value = .5; }
+}
+window.addEventListener('resize', resize); resize();
+var YAW = .95, lookKeys = 0, mouseX = .5, mouseIn = false, drag = null;
+function frame(dt, now) {
+  // look
+  if (S.mode === 'play' && !S.cams) {
+    var v = lookKeys;
+    if (!TOUCH && mouseIn && !drag) { var e = (mouseX - .5) * 2, dz = .45; if (Math.abs(e) > dz) v += -Math.sign(e) * ((Math.abs(e) - dz) / (1 - dz)) * 1.4; }
+    S.yaw += v * 1.6 * dt;
+    S.yaw = Math.max(-YAW, Math.min(YAW, S.yaw));
+  } else if (S.mode === 'menu' || S.mode === 'intro') S.yaw = Math.sin(now * .00012) * .5;
+  var bob = reduce ? 0 : Math.sin(now * .0011) * .006;
+  // shutters and vent cover glide
+  var ly = S.doorL ? 0 : 2.3, ry = S.doorR ? 0 : 2.3;
+  OF.shutL.position.y += (ly - OF.shutL.position.y) * Math.min(1, dt * 9);
+  OF.shutR.position.y += (ry - OF.shutR.position.y) * Math.min(1, dt * 9);
+  OF.ventCover.position.x += ((S.vent ? 0 : 1.2) - OF.ventCover.position.x) * Math.min(1, dt * 10);
+  OF.tellL.material.emissiveIntensity = S.doorL ? 2 : 0; OF.tellR.material.emissiveIntensity = S.doorR ? 2 : 0;
+  var on = !S.out && S.mode === 'play';
+  var fl = S.mode === 'play' && Math.random() < .015 && !reduce ? .4 : 1;
+  OF.lightL.intensity = S.lightL && on ? 2.6 * fl : 0; OF.lightR.intensity = S.lightR && on ? 2.6 * fl : 0;
+  OF.bulbL.material.emissiveIntensity = S.lightL && on ? 3 : 0; OF.bulbR.material.emissiveIntensity = S.lightR && on ? 3 : 0;
+  if (AU.buzz) AU.buzz.gain.setTargetAtTime((S.lightL || S.lightR) && on ? .02 : 0, AU.ctx.currentTime, .02);
+  if (!S.out && S.mode !== 'scare') { var fk = (Math.random() < .01 && !reduce) ? .5 : 1; OF.fill.intensity = .7 * fk; }
+  OF.blades.rotation.z -= dt * (S.out ? 0 : 14);
+  if (S.crank) OF.crank.rotation.y += dt * 12;
+  // puppets breathe a little on their strings (only the ones being drawn)
+  var drawScene = S.cams ? ROOMS[CAMS[S.cam].key].scene : office;
+  Object.keys(CAST).forEach(function (k) {
+    var P = CAST[k]; if (P.where !== drawScene || S.mode === 'scare') return;
+    P.root.rotation.z = Math.sin(now * .0007 + P.phase) * .02; P.j.head.rotation.y = Math.sin(now * .0004 + P.phase) * .12;
+    if (!reduce && Math.random() < .004) P.j.head.rotation.z = P.tilt + rnd(-.3, .3);
+    stringsUpdate(P);
+  });
+  // jumpscare
+  if (S.mode === 'scare') {
+    S.scareT += dt;
+    var P = CAST[S.cause], k = Math.min(1, S.scareT / .35), dist = reduce ? 1.2 : 2.2 - 1.45 * (1 - Math.pow(1 - k, 3));
+    var hy = P.h * .93;
+    P.g.position.set(0, cam.position.y - hy + (S.cause === 'gully' ? .25 : 0), cam.position.z - dist);
+    if (S.cause === 'gully') P.g.position.y = cam.position.y - hy * .95;
+    if (!reduce) { P.g.rotation.z = Math.sin(S.scareT * 70) * .04; P.j.head.rotation.z = Math.sin(S.scareT * 40) * .3; }
+    stringsUpdate(P);
+    if (S.scareT > 1.15 && !$('fade').classList.contains('on')) $('fade').classList.add('on');
+    if (S.scareT > 1.6) { OF.fill.color.setHex(PAL.tung); P.eyeMat.emissiveIntensity = .25; lose(); }
+  }
+  if (S.out && VELL.g.parent === office) VELL.eyeMat.emissiveIntensity = 2 + Math.sin(now * .004) * 1;
+  // camera shake
+  S.shake = Math.max(0, S.shake - dt * 1.4);
+  var sh = S.shake * S.shake * .05;
+  cam.rotation.y = S.yaw + (sh ? rnd(-sh, sh) : 0); cam.rotation.x = .06 + bob + (sh ? rnd(-sh, sh) : 0);
+  if (S.cams) {
+    var r = ROOMS[CAMS[S.cam].key];
+    r.cam.rotation.y = r.baseYaw + Math.sin(now * .00025) * .08;
+    if (S.cam === 8 && r.flash) { S.flash = Math.max(0, S.flash - dt * 1.6); r.flash.intensity = .9 + S.flash * 6; }
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.setRenderTarget(RT); renderer.render(r.scene, r.cam); renderer.setRenderTarget(null);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    S.burst = Math.max(0, S.burst - dt * 2.2);
+    postMat.uniforms.time.value = now / 1000; postMat.uniforms.burst.value = S.burst; postMat.uniforms.off.value = 0;
+    renderer.render(post, postCam);
+  } else renderer.render(office, cam);
+  if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
+}
+var last = performance.now(), acc = 0, STEP = 1 / 60, running = true;
+function loop(now) {
+  if (!running) return;
+  requestAnimationFrame(loop);
+  var dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (S.mode === 'play') { acc += dt; while (acc >= STEP) { step(STEP); acc -= STEP; } } else acc = 0;
+  frame(dt, now);
+}
+requestAnimationFrame(loop);
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { running = false; pause(); if (AU.ctx) AU.ctx.suspend(); }
+  else { running = true; last = performance.now(); requestAnimationFrame(loop); if (AU.ctx && S.mode === 'play') AU.ctx.resume(); }
+});
+window.addEventListener('blur', function () { if (!TEST) pause(); });
+
+/* ---------- menus ---------- */
+function buildNights() {
+  var box2 = $('nights'); box2.innerHTML = '';
+  for (var n = 1; n <= 6; n++) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = n === 6 ? T('Encore') : n; if (n === 6) b.className = 'enc';
+    b.disabled = n > unlocked; if (n === 6 && unlocked < 6) b.hidden = true;
+    b.setAttribute('aria-label', n === 6 ? 'Encore' : 'Night ' + n);
+    if (n === pick) b.classList.add('sel');
+    (function (k) { b.addEventListener('click', function () { pick = k; buildNights(); }); })(n);
+    box2.appendChild(b);
+  }
+  $('bStart').textContent = pick === 6 ? T('Clock in · Encore') : T('Clock in · Night {n}', { n: pick });
+  $('best').textContent = best ? (best >= 6 ? T('You survived the Encore.') : T('Furthest night survived: {n}', { n: best })) : T('Six hours. Four puppets. One battery.');
+}
+function menu() {
+  S.mode = 'menu'; cams(false);
+  Object.keys(CAST).forEach(function (k) { var P = CAST[k]; if (P.g.parent) P.g.parent.remove(P.g); P.where = null; });
+  // the title shows Vell waiting in the lit left doorway
+  VELL.g.position.set(-4.5, 0, -1.2); VELL.g.rotation.set(0, Math.PI / 2 - .2, 0); setPose(VELL, 'stand', .25); office.add(VELL.g); VELL.where = office; stringsUpdate(VELL);
+  S.doorL = S.doorR = S.vent = false; S.out = false; lights(true);
+  ['intro', 'pause', 'res', 'help'].forEach(function (id) { $(id).hidden = true; });
+  $('hud').hidden = true; $('ctl').hidden = true; $('bPause').hidden = true; $('title').hidden = false; $('fade').classList.remove('on');
+  if (AU.amb) AU.amb.gain.setTargetAtTime(.5, AU.ctx.currentTime, .5);
+  buildNights(); setTimeout(function () { $('bStart').focus(); }, 30);
+}
+var helpFrom = null;
+function help(on) { if (on) { helpFrom = S.mode; $('help').hidden = false; $('bHelpClose').focus(); } else { $('help').hidden = true; } }
+function pause() {
+  if (S.mode !== 'play') return;
+  S.mode = 'paused'; S.lightL = S.lightR = false; S.crank = false;
+  $('pause').hidden = false; $('bResume').focus();
+  if (AU.amb) AU.amb.gain.setTargetAtTime(.2, AU.ctx.currentTime, .2);
+}
+function resume() { if (S.mode !== 'paused') return; $('pause').hidden = true; $('help').hidden = true; S.mode = 'play'; last = performance.now(); if (AU.amb) AU.amb.gain.setTargetAtTime(S.out ? 0 : 1, AU.ctx.currentTime, .3); }
+$('bStart').addEventListener('click', function () { audio(); intro(pick); });
+$('bClockIn').addEventListener('click', function () { startNight(S.night); });
+$('bResume').addEventListener('click', resume);
+$('bRestart').addEventListener('click', function () { intro(S.night); });
+$('bQuit').addEventListener('click', menu);
+$('bAgain').addEventListener('click', function () { intro(S.night); });
+$('bMenu').addEventListener('click', menu);
+$('bNext').addEventListener('click', function () { if (S.mode === 'lost') { intro(S.night); return; } pick = Math.min(6, S.night + 1); intro(pick); });
+document.querySelectorAll('[data-help]').forEach(function (b) { b.addEventListener('click', function () { help(true); }); });
+$('bHelp').addEventListener('click', function () { if (S.mode === 'play') pause(); help(true); });
+$('bHelpClose').addEventListener('click', function () { help(false); });
+$('bSound').addEventListener('click', function () { audio(); setMute(!AU.muted); });
+$('bPause').addEventListener('click', pause);
+$('lightsUp').addEventListener('click', lightsUp);
+
+/* ---------- controls ---------- */
+function hold(id, fn) {
+  var el = $(id);
+  el.addEventListener('pointerdown', function (e) { e.preventDefault(); audio(); try { el.setPointerCapture(e.pointerId); } catch (x) {} fn(true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { el.addEventListener(ev, function () { fn(false); }); });
+  el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+}
+hold('bLL', function (on) { light(-1, on); });
+hold('bLR', function (on) { light(1, on); });
+hold('bCrank', function (on) { crank(on); });
+$('bDL').addEventListener('click', function () { door(-1); });
+$('bDR').addEventListener('click', function () { door(1); });
+$('bV').addEventListener('click', vent);
+$('bCams').addEventListener('click', function () { cams(); });
+var KEYS = {};
+window.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (k === 'Escape' || k === 'p') { if (!$('help').hidden) help(false); else if (S.mode === 'play') pause(); else if (S.mode === 'paused') resume(); e.preventDefault(); return; }
+  if (k === 'm') { audio(); setMute(!AU.muted); return; }
+  if (S.mode !== 'play') return;
+  if (e.repeat && 'adc'.indexOf(k) >= 0) return;
+  audio();
+  if (k === 'a') light(-1, true); else if (k === 'd') light(1, true);
+  else if (k === 'q') door(-1); else if (k === 'e') door(1);
+  else if (k === 'w') vent(); else if (k === 's' || k === ' ') { cams(); e.preventDefault(); }
+  else if (k === 'c') crank(true); else if (k === 'l') lightsUp();
+  else if (k >= '1' && k <= '8' && S.cams) selCam(+k);
+  else if (k === 'ArrowLeft') { if (S.cams) selCam(S.cam === 1 ? 8 : S.cam - 1); else KEYS.l = 1; e.preventDefault(); }
+  else if (k === 'ArrowRight') { if (S.cams) selCam(S.cam === 8 ? 1 : S.cam + 1); else KEYS.r = 1; e.preventDefault(); }
+  lookKeys = (KEYS.l || 0) - (KEYS.r || 0);
+});
+window.addEventListener('keyup', function (e) {
+  var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (k === 'a') light(-1, false); else if (k === 'd') light(1, false); else if (k === 'c') crank(false);
+  else if (k === 'ArrowLeft') KEYS.l = 0; else if (k === 'ArrowRight') KEYS.r = 0;
+  lookKeys = (KEYS.l || 0) - (KEYS.r || 0);
+});
+canvas.addEventListener('pointermove', function (e) { mouseX = e.clientX / W; mouseIn = true; if (drag && drag.id === e.pointerId) { S.yaw += (e.clientX - drag.x) * (2.2 / W); drag.x = e.clientX; } });
+canvas.addEventListener('pointerleave', function () { mouseIn = false; });
+canvas.addEventListener('pointerdown', function (e) { audio(); if (S.mode === 'play' && !S.cams) { drag = { id: e.pointerId, x: e.clientX }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} } });
+['pointerup', 'pointercancel'].forEach(function (ev) { canvas.addEventListener(ev, function (e) { if (drag && drag.id === e.pointerId) drag = null; }); });
+document.addEventListener('backroom:lang', function () { buildNights(); hud(); if (S.cams) selCam(S.cam, true); });
+
+/* ---------- start ---------- */
+menu();
+if (SHOT) {   // localhost only: set up a scene for a card picture
+  setTimeout(function () {
+    ['title', 'intro', 'help', 'pause', 'res'].forEach(function (id) { $(id).hidden = true; });
+    document.getElementById('bar').style.display = 'none';
+    if (SHOT === 'office') { startNight(3); S.mode = 'shot'; S.yaw = .62; S.lightL = true; S.doorR = true; TH.vell.i = 4; place('vell'); TH.gully.i = 3; place('gully'); S.power = 47; S.t = 160; hud(); $('ctl').hidden = true; $('hud').hidden = true; OF.lightL.intensity = 2.6; }
+    if (SHOT === 'cam') { startNight(3); S.cams = true; S.cam = 3; TH.vell.i = 3; place('vell'); showCams(true); S.mode = 'shot'; S.burst = 0; $('ctl').hidden = true; $('hud').hidden = true; $('cam').hidden = true; }
+    if (SHOT === 'cam8') { startNight(3); TH.prom.st = 2; place('prom'); curtains(); S.cams = true; S.cam = 8; showCams(true); S.mode = 'shot'; }
+    if (SHOT === 'hud') { startNight(2); S.t = 100; S.power = 71; S.yaw = .1; S.mode = 'shot'; hud(); }
+    if (SHOT === 'cams') { startNight(4); S.cams = true; S.cam = 4; TH.pir.i = 4; place('pir'); showCams(true); S.mode = 'shot'; }
+  }, 300);
+}
+if (TEST) window.__sw = { S: S, TH: TH, place: place, caught: caught, step: step, startNight: startNight, ROOMS: ROOMS, CAST: CAST, renderer: renderer };
+})();
+</script>
+<script src="/analytics/tracker.js" data-site="stringwatch" defer></script>
+</body>
+</html>

@@ -35,10 +35,17 @@ stand still · 7 Ground types and moving water · 8 The light (look) and changin
   `force` runs once per awake leaf per frame (up to a few thousand), so keep it to a few arithmetic operations.
 - The Walled Gardens must stay exactly as it is: do not touch `WR.PLANS.main`, `windrow:v1` or `keybinds:windrow`.
 
+**Plain stories.** A story with no mechanics of its own (only areas, walls, props, bins, chutes and scenery) can be
+written as `WR.PLANS.<id> = WR.storyKit.plan({ ... })` (`js/story-kit.js`): it adds the rake start, `wallList` (a list
+of `['x', z, from, to, [gaps], height]` / `['z', x, ...]`, height `'low'` or a number), `ring` (trees and hills beyond
+the walls) and a `tick` that opens the next gate when every open area is clear and the gate costs more than the player
+has. `js/story-farm.js` is the shortest example.
+
 ## 2. Loading and choosing a story
 
 Script order in `index.html`: `lang.js`, `es.js` (head) ... `three.min.js`, `../autores.js`, `../keybinds.js`,
-`js/story-main.js`, `js/story-gull.js`, `js/story-brook.js`, `js/story-lantern.js`, then `world.js`, `leaves.js`,
+`js/story-main.js`, `js/story-gull.js`, `js/story-brook.js`, `js/story-lantern.js`, `js/story-kit.js`, `js/story-farm.js`,
+`js/story-allot.js`, `js/story-college.js`, `js/story-castle.js`, then `world.js`, `leaves.js`,
 `audio.js`, `models.js`, `game.js`. A story file runs before the engine, after `lang.js` (so `BackRoomLang.add` works).
 
 `WR.STORY` (the active id) is chosen once, in `world.js`:

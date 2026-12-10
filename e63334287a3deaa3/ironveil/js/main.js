@@ -1,11 +1,11 @@
-/* Midnight Ops: start-up, the frame loop, and the menus. States: boot, title, intro, play, pause, dead, done. */
+/* Midnight Ops: start-up, the frame loop, and the menus. States: boot, title, cine (the film before a mission: cine.js), intro, play, pause, dead, done. */
 (function () {
   'use strict';
   const MO = window.MO, $ = (id) => document.getElementById(id), M = MO.mission;
   let last = 0, back = 'title', frames = 0, booted = false;
   MO.time = 0;
-  const screens = ['title', 'note', 'pause', 'dead', 'done', 'settings', 'controls', 'missions'];
-  const MAIN = { title: 'b-deploy', note: 'b-accept', pause: 'b-resume', dead: 'b-retry', done: 'b-next', settings: 'b-sclose', controls: 'b-cclose', missions: 'b-mclose' };
+  const screens = ['title', 'note', 'pause', 'dead', 'done', 'settings', 'controls', 'missions', 'story'];
+  const MAIN = { title: 'b-deploy', note: 'b-accept', pause: 'b-resume', dead: 'b-retry', done: 'b-next', settings: 'b-sclose', controls: 'b-cclose', missions: 'b-mclose', story: 'b-yclose' };
   /* Every menu works from the keyboard: when one opens its main button takes the focus (Enter presses it, Tab moves on),
      and when play starts nothing keeps the focus, so Space and Enter go to the game and not to a button left behind. */
   function show(name) { screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = name;
@@ -33,18 +33,27 @@
   }
 
   let deployT = 0;      // a deploy is fading in: a second click (a double-click on Deploy or Retry) must not start the mission twice
-  function deploy(fromCp) {
+  /* noCine: straight into the mission (the tests); film: play the mission's film even if it has been seen (the Story screen) */
+  function deploy(fromCp, noCine, film) {
     if (deployT) return;
     MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click');
     $('fade').classList.add('on');
     deployT = setTimeout(() => { deployT = 0; show(''); M.begin(!!fromCp); MO.R.warm();      // (behind the fade: anything this mission adds is compiled before the first frame of play)
       // back in from a checkpoint: straight into play (the opening title card and radio lines are for a fresh start)
-      if (fromCp && M.hasCp()) { M.state = 'play'; document.getElementById('intro').classList.remove('on'); } else M.intro();
-      MO.hud.show(true); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); MO.audio.setRain(1); MO.audio.setMusic(true); $('fade').classList.remove('on'); }, 650);
+      const start = () => { if (fromCp && M.hasCp()) { M.state = 'play'; document.getElementById('intro').classList.remove('on'); } else M.intro();
+        MO.hud.show(true); MO.input.active = true; MO.input.lock(); };
+      // a fresh start opens with the mission's film the first time (cine.js): the world is ready behind it, and it ends at your own eyes
+      const f = !fromCp && !noCine && MO.cine ? MO.cine.wanted(MO.missions.current, film) : null;
+      if (f) { M.state = 'cine'; MO.hud.show(false); MO.input.active = false; MO.input.lock();
+        MO.cine.play(f, () => { if (M.state !== 'cine') return; MO.player.reset(MO.level.spawn); MO.R.hideWeapon = false; start(); last = performance.now();
+          if (MO.cine.lostMouse) setTimeout(() => { if ((M.state === 'play' || M.state === 'intro') && !MO.input.locked) pause(true); }, 300); }); }
+      else start();
+      MO.audio.pause(false); MO.audio.setRain(1); MO.audio.setMusic(true); $('fade').classList.remove('on'); }, 650);
   }
   function pause(on) { if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }
     else { M.state = M.prev || 'play'; show(''); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); last = performance.now(); } }
   function toTitle() { if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
+    if (MO.cine && MO.cine.on) { M.state = 'title'; MO.cine.stop(true); }
     M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
   MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.unlock(); show(s); });
 
@@ -63,7 +72,26 @@
     for (const c of C.COMING) row(c.num, c.title, c.line, MO.T('Coming soon'), false, false, null);
     show('missions');
   }
+  /* the Story screen: the campaign so far, a chapter for every mission you can play (story.js) */
+  function storyCard() {
+    const box = $('y-list'), C = MO.missions, ST = MO.story; box.textContent = ''; if (!ST) { show('title'); return; }
+    const add = (cls, k, t, body) => { const d = document.createElement('section'); d.className = 'ch ' + cls; d.innerHTML = '<h3><b></b><span></span></h3><p></p>'; d.querySelector('b').textContent = k; d.querySelector('span').textContent = t; d.querySelector('p').textContent = body; box.appendChild(d); return d; };
+    add('pre', MO.T('Before'), MO.T(ST.prologue.title), MO.T(ST.prologue.text));
+    for (const d of C.list) { const open = C.unlocked(d), ch = ST.chapters[d.id]; if (!ch) continue;
+      const e = add(open ? (d === C.current ? 'cur' : '') : 'lock', 'M' + d.num, open ? MO.T(d.title) + '  ·  ' + MO.T(d.place) : MO.T('Locked'), open ? MO.T(ch.before) + (C.rec(d.id).done ? ' ' + MO.T(ch.after) : '') : MO.T('Finish the mission before it to read on.'));
+      if (d === C.current) setTimeout(() => { try { e.scrollIntoView({ block: 'nearest' }); } catch (x) {} }, 80); }
+    $('b-ywatch').hidden = !(MO.cine && MO.cine.films[C.current.id]);
+    resetArm(false);
+    show('story');
+  }
   /* another mission: its world is built at start-up, so reload the page with it chosen */
+  /* Reset the story (the Story screen): the campaign back to its first mission, as on a first visit: every mission's
+     record and grade, which opening films have played, and the mission to open on. Settings, key bindings and the
+     control hints already learnt stay. It takes two presses within 4 s, because it cannot be undone. */
+  let resetT = 0;
+  function resetArm(on) { const b = $('b-yreset'); if (!b) return; clearTimeout(resetT); resetT = 0; b.classList.toggle('arm', on); b.textContent = MO.T(on ? 'Press again to erase all progress' : 'Reset the story'); if (on) resetT = setTimeout(() => resetArm(false), 4000); }
+  function resetStory() { if (!$('b-yreset').classList.contains('arm')) { resetArm(true); return; }
+    const first = MO.missions.list.slice().sort((a, b) => a.num - b.num)[0]; MO.save.missions = {}; MO.save.seen = {}; go(first.id); }
   function go(id) { MO.save.last = id; MO.store(); const u = new URL(location.href); u.searchParams.set('m', id); location.href = u.toString(); }
   /* the controls, written out for the chosen key layout: the Controls card in full, the title a short list */
   function keyRows() {
@@ -91,7 +119,7 @@
     const fullText = () => { $('b-full').textContent = MO.T(isFull() ? 'Exit full screen' : 'Full screen'); };
     on('b-full', () => { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } } catch (e) {} setTimeout(() => { fullText(); if (!isFull()) $('p-tip').hidden = false; }, 500); });
     document.addEventListener('fullscreenchange', fullText); document.addEventListener('webkitfullscreenchange', fullText); fullText();
-    on('b-missions', missionList); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
+    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
     on('b-resume', () => pause(false)); on('b-quit', toTitle); on('b-dquit', toTitle); on('b-gquit', toTitle);
     const open = (which) => () => { back = MO.screen; show(which); };
     on('b-settings', open('settings')); on('b-psettings', open('settings')); on('b-controls', open('controls')); on('b-pcontrols', open('controls'));
@@ -129,6 +157,8 @@
       if (st === 'done') { I.mx = I.my = 0; I.fire = false; }
       P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); MO.squad.update(dt); M.update(dt); if (st === 'play' || st === 'intro') MO.hud.update(dt);
       I.endFrame();
+    } else if (st === 'cine') {      // the film before a mission: the world runs (nobody sees you), the film moves the camera
+      MO.cine.update(dt); if (M.state === 'cine') MO.enemies.update(dt); I.endFrame();
     } else {      // title: a slow drift past three views of the hamlet
       const TV = MO.missions.current.views; tvt += dt; if (tvt > 14) { tvt = 0; tvi = (tvi + 1) % TV.length; } const v = TV[tvi % TV.length], k = tvt / 14;
       R.camera.position.set(v[0] + k * 1.6, v[1] + k * 0.1, v[2] - k * 1.2); R.camera.lookAt(v[3], v[4], v[5]); P.pos.set(v[0], 0, v[2]);
@@ -148,7 +178,7 @@
      each target, from there to its checkpoint and the way out, and from every gate to each target? It returns what
      cannot be reached, so an empty list is a pass. Run it after changing a map: a gap the player squeezes through
      can still be closed to everyone else, and a checkpoint can end up inside something added later. */
-  window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: deploy, pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state,
+  window.__mo = { MO: MO, step: (n) => { for (let i = 0; i < n; i++) frame(performance.now(), true); }, deploy: (cp, film) => deploy(cp, !film, film), pause: pause, tp: (x, z, yaw) => { MO.player.pos.set(x, 0, z); if (yaw !== undefined) MO.player.yaw = yaw; }, state: () => M.state,
     reach: () => { const L = MO.level, Ph = MO.phys, s = L.spawn, bad = [], ok = (ax, az, x, z) => { const p = Ph.path(ax, az, x, z), e = p && p[p.length - 1]; return !!e && Math.hypot(e.x - x, e.z - z) < 1.5; };
       L.targets.forEach((t) => { const r = (t.reach || 2.6) - 0.3; let q = null;        // somewhere to stand at the target, with a clear view of it, that you can walk to from the start
         if ((t.y0 || 0) > 1) { if (t.foot && Ph.walkable(t.foot.x, t.foot.z) && ok(s.x, s.z, t.foot.x, t.foot.z)) q = [t.foot.x, t.foot.z]; }      // up on a floor the grid doesn't know (a roof): the foot of the way up instead

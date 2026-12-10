@@ -113,6 +113,38 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.59', title: 'New game: Stringwatch', kind: 'game',
+     games: ['Stringwatch'], img: 'm/thumbs/stringwatch.jpg', tags: ['Stringwatch', 'Horror'], items: [
+      'Survive the night shift at a haunted puppet theatre, from midnight until 6 AM.',
+      'Watch eight security cameras, light the doorways and drop the steel shutters when something is standing there.',
+      'Four puppets come for you in four different ways, and your battery never lasts long enough.',
+      'Five nights that get harder, plus an Encore for anyone who survives the week.',
+      'Play it on a phone too, and turn on Calm mode if you want fewer jump scares.']},
+    {date: '2026-12-10', version: '2.58', title: 'New game: Backrooms Escape', kind: 'game',
+     games: ['Backrooms Escape:backrooms-escape'], img: 'm/thumbs/backrooms-escape.jpg', tags: ['Backrooms Escape', 'Horror'], items: [
+      'A new first-person horror game: you\'ve noclipped into the endless yellow rooms of Level 0.',
+      'Find five lost tapes, then reach the green EXIT door before the tall thing that lives there finds you.',
+      'It follows sounds and chases on sight: crouch to stay quiet, run to break away, and watch your sanity in the dark.',
+      'A new maze every run, Easy, Normal and Nightmare, and your best escape time for each. Plays on phones too.']},
+    {date: '2026-12-10', version: '2.57', title: 'Leaf Sweep: four new stories, 20 new gardens', kind: 'feature',
+     cover: '20 new levels!', tags: ['Leaf Sweep'], items: [
+      'Four new stories with five gardens each, picked from the Stories button on the title.',
+      'Hollow Farm is the gentlest: a farmhouse garden, a barnyard, raised beds, a paddock and a pond meadow.',
+      'Ferry Street Allotments is busier: bean rows, sheds, pumpkins and beds for the leaves to catch on.',
+      'Hollin College has stone courts where leaves slide far, a cloister full of pillars and a big deer lawn.',
+      'Ashcombe Castle is the hardest: thick leaves, a knot garden with no chutes and the keep terrace.']},
+    {date: '2026-12-10', version: '2.56', title: 'Badges: a new Toilet Attendant badge', kind: 'feature',
+     cover: 'New crew badge', tags: ['Badges'], items: [
+      'A new crew badge, Toilet Attendant, given by the Captains. It sits below Economy, whatever your miles.',
+      'Cooper is no longer Vice Captain. He\'s now the site\'s first Toilet Attendant.']},
+    {date: '2026-12-10', version: '2.55', title: 'The Back Room: clearer puzzles, and tabs on the phone page and Daily Puzzles', kind: 'feature',
+     cover: 'Fewer, clearer puzzles', tags: ['Back Room', 'Daily Puzzles', 'Phone page'], items: [
+      'Today\'s puzzles are big covers now: each one shows the game itself, with its name across the picture and one line on what it is.',
+      'The phone page works in tabs like the Back Room: pick Cars, Shooters, Parkour, Party, Puzzles or Arcade instead of scrolling past every game. It opens on the tab you used last.',
+      'Daily Puzzles has tabs too: To play, Done and All, with a cover for every puzzle and today\'s result on each one.',
+      'Both pages have the Back Room\'s look now: black or white to match your device or the theme you pick, with maroon and orange, and blue for winter.',
+      'Eight games hardly anyone played have left the lists: Patchwork Tower, Fourcast, Flickerwood, Halfsky, Warmer, Tidewick, Poopdle and Forkful.',
+      'Your saved progress is kept, your daily streak is not affected, and an old link or bookmark to one of them still opens it.']},
     {date: '2026-12-10', version: '2.54', title: 'New game: Kerfuffle', kind: 'game',
      games: ['Kerfuffle:kerfuffle'], img: 'm/thumbs/kerfuffle.jpg', tags: ['Kerfuffle', 'Platform fighter', 'Online · up to 4'], items: [
       'Kerfuffle is a new platform fighter for up to four: knock everyone else off the stage, and the more damage you have taken, the further each hit sends you flying.',
@@ -1218,7 +1250,13 @@
     d = (d || n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     return n && /^[a-z0-9-]{1,40}$/.test(d) ? { n: n, d: d } : null;
   }
-  function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(Boolean) : []; }
+  // Archived games (README: Archived Back Room games) keep their old entries, but a game named in `games` that has been
+  // archived gets no "All new" cover, no Play button and no New game chip, so nothing here opens a game that is off the
+  // lists. Add a folder here when a game is archived.
+  var GONE = ' starhop quarry kartwheel abyssal hail-mary top-bins crosslet outline sleight scout-report teamsheet deadline-day' +
+    ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood halfsky warmer tidewick' +
+    ' poopdle forkful ';
+  function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(function (g) { return g && GONE.indexOf(' ' + g.d + ' ') < 0; }) : []; }
   // Snapshots: plain relative paths inside the Back Room folder only (no scheme, no //, no ..), at most 3.
   var IMG_RE = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_.-]*\.(?:jpe?g|png|webp)$/i;
   function imgsOf(e) {
@@ -1801,23 +1839,25 @@
 
     // ---- The games on this page ----
     // The folder of a game card on this page that opens the game called nm (its folder can differ from its name), or ''.
-    // Its "Open <name>" link, else a link to the folder named like it inside a game's or a daily puzzle's <article>;
-    // links outside one (the phone version, My replays, All puzzles) aren't games, so a "Replays" tag finds nothing.
+    // Its "Open <name>" link, else a link to the folder named like it inside a game's or a daily puzzle's <article>,
+    // else the link of a puzzle's cover whose <h3> is the name (Sudoku lives in ninefold/); links outside an article
+    // (the phone version, My replays, All puzzles) aren't games, so a "Replays" tag finds nothing.
     function cardOf(nm) {
       nm = String(nm).trim().replace(/["\\]/g, '');
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       if (!nm) return '';
       var a = document.querySelector('a[aria-label$=" ' + nm + '"][href^="' + BASE + '"]') || (slug && document.querySelector('article a[href="' + BASE + slug + '/"]'));
+      if (!a) Array.prototype.some.call(document.querySelectorAll('article.pz h3'), function (h) { if (h.textContent.trim() !== nm) return false; a = h.closest('article').querySelector('a[href^="' + BASE + '"]'); return !!a; });
       var m = a && a.getAttribute('href').slice(BASE.length).match(/^([a-z0-9-]{1,40})\/$/);
       return m ? m[1] : '';
     }
     // The phone page's game tiles are buttons, not links: <button class="tile" data-path="BASE<folder>/"> with the
-    // name in <strong>, except a daily puzzle's tile (in a .pz grid), which has its tagline there and its name under
-    // it. Either way, not the "En inglés" tag lang.js adds to an English-only game's name in Spanish. The Daily
-    // Puzzles tile (.pz-all) opens the list of puzzles, so like All puzzles on the Back Room page it isn't a game.
+    // name in <strong> (a puzzle's tile too, since its cover carries the name), not counting the "En inglés" tag
+    // lang.js adds to an English-only game in Spanish. The Daily Puzzles tile (.pz-all) opens the list of puzzles, so
+    // like All puzzles on the Back Room page it isn't a game.
     function tileName(b) {
       if (b.classList.contains('pz-all')) return '';
-      var x = b.closest('.pz') ? b.querySelector('.t > span') : b.querySelector('strong'), s = '';
+      var x = b.querySelector('strong'), s = '';
       if (x) for (var n = x.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) s += n.nodeValue;
       return s.trim();
     }
@@ -1846,6 +1886,7 @@
       cardNames = [];
       var add = function (nm) { nm = (nm || '').trim(); if (nm && cardNames.indexOf(nm) < 0) cardNames.push(nm); };
       document.querySelectorAll('a[aria-label^="Open "][href^="' + BASE + '"]').forEach(function (a) { add(a.getAttribute('aria-label').slice(5)); });
+      document.querySelectorAll('article.pz h3').forEach(function (h) { add(h.textContent); });
       document.querySelectorAll('.tile[data-path^="' + BASE + '"]').forEach(function (b) { add(tileName(b)); });
       return cardNames;
     }

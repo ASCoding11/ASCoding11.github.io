@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="br-look">
 <head>
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <script src="/e63334287a3deaa3/leaderboard.js" defer></script>
-<meta name="theme-color" content="#15122a">
+<meta name="theme-color" content="#08090B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,9 +21,10 @@
 <link rel="apple-touch-icon" href="/e63334287a3deaa3/m/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261210b"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
 <script src="/e63334287a3deaa3/feedback.js" defer></script>
-<script src="/e63334287a3deaa3/news.js?v=20261210" defer></script>
+<script src="/e63334287a3deaa3/news.js?v=20261210b" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
 <script src="/e63334287a3deaa3/account-nudge.js" defer></script>
 <script src="/e63334287a3deaa3/avatar.js" defer></script>
@@ -31,124 +32,116 @@
 <script src="/e63334287a3deaa3/cosmetics.js" data-hub defer></script>
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
-<script src="/e63334287a3deaa3/layout.js?v=20261210" defer></script>
+<script src="/e63334287a3deaa3/layout.js?v=20261210b" defer></script>
 <script src="/e63334287a3deaa3/gamesearch.js" defer></script>
 <script src="/e63334287a3deaa3/door.js" defer></script> <!-- the secret door to the admin page (see door.js) -->
 <style>
-/* The phone version of the Back Room: every game as a tile, opened full screen with a bar to come back.
-   It can be added to the home screen, where it runs like an app. */
-:root{
-  --bg:#15122a;
-  --panel:#201c3b;
-  --line:rgba(255,248,232,.12);
-  --ink:#fff8e8;
-  --ink-2:#b9b2d4;
-  --accent:#ffc93c;
-  --c-arcade:#ffab7a;--c-puzzles:#b7a8ff;--c-parkour:#6cc8ff;--c-shooters:#ff8a94;--c-partygames:#f39bd3;
-  --f-d:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif;
-  --f-b:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --f-m:'IBM Plex Mono',ui-monospace,monospace;
-  color-scheme:dark;
-}
-/* Light: Light chosen with the theme switch, or Auto on a device in light mode (theme.js; dark is this page's own look) */
-:root[data-theme="light"]{
-  color-scheme:light;--bg:#f4f1fb;--panel:#ffffff;--panel-2:#ebe7f7;--line:rgba(21,18,42,.14);--ink:#15122a;--ink-2:#555070;
-  --accent:#9a6200;--accent-ink:#ffffff;--down:#b42318;
-  --c-arcade:#b4532a;--c-puzzles:#5b45b0;--c-parkour:#1c6b9c;--c-shooters:#b3263a;--c-partygames:#a3267e;
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    color-scheme:light;--bg:#f4f1fb;--panel:#ffffff;--panel-2:#ebe7f7;--line:rgba(21,18,42,.14);--ink:#15122a;--ink-2:#555070;
-    --accent:#9a6200;--accent-ink:#ffffff;--down:#b42318;
-    --c-arcade:#b4532a;--c-puzzles:#5b45b0;--c-parkour:#1c6b9c;--c-shooters:#b3263a;--c-partygames:#a3267e;
-  }
-}
+/* The phone version of the Back Room: every game as a cover, one game type at a time in tabs like the Back Room page,
+   each opened full screen with a bar to come back. It can be added to the home screen, where it runs like an app.
+   The look is the Back Room's, from kit.css (<html class="br-look">): the home page's black, or white when Light is
+   picked or the switch is on Auto and the device is in light mode, with maroon and orange, blue and white in winter. */
+:root{--bg:var(--ground);--f-d:var(--head);--f-b:var(--body);--f-m:var(--mono)}   /* the names this page's older scripts use */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body{padding:calc(18px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
 .wrap{max-width:760px;margin:0 auto}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 12px;margin-bottom:18px}
 /* the title takes the room left of the theme, language and Main site buttons (.hbtns), but never less than 264px, enough
-   for "ASCoding" on a line and the count line in at most two lines; where that room isn't there (a phone held upright)
+   for "ASCoding games" on a line and the count line under it; where that room isn't there (a phone held upright)
    the title gets a line of its own and the buttons go on the next line, under it on the left, wrapping if even they
    don't fit on one line (their margin-top only shows then: next to the title, the title is taller).
    The Turkey Week switch gets a line of its own under them (no height while it is hidden) */
 header>div:first-child{flex:1 1 0;min-width:min(100%,264px)}
-header>.hbtns{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;margin-top:12px}
+header>.hbtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 header>.tkrow{flex:0 0 100%;order:1}
 header>[data-school]{flex:0 0 100%;order:2;max-width:none}
-h1{font-family:var(--f-d);font-weight:800;font-size:44px;line-height:.9;letter-spacing:.01em;margin:0;text-transform:uppercase}
-h1 span{color:var(--accent)}
+h1{font:700 40px/.95 var(--head);letter-spacing:-.045em;margin:0}
+h1 span{color:var(--br-b-t)}
 /* the "ASC" of ASCoding: the phone page's secret door (door.js); same colour as the rest, with a bigger invisible tap area */
 h1 [data-door]{color:inherit;padding:12px 10px;margin:-12px -10px;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-.count{font-family:var(--f-m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:6px 0 0}
+.count{font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:9px 0 0}
 button.full{background:none;cursor:pointer}
-.full{font-family:var(--f-m);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
-.tip{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.full{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;font:500 13.5px/1 var(--body);color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;white-space:nowrap;transition:color .16s,border-color .16s}
+.full:hover{color:var(--ink);border-color:var(--ink-3)}
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .tip b{color:var(--ink)}
 .tip button{margin-left:auto;flex:0 0 auto;background:none;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:0 2px;cursor:pointer}
-.cont{display:flex;align-items:center;gap:12px;width:100%;background:linear-gradient(90deg,rgba(255,201,60,.18),rgba(255,201,60,.04));border:1px solid rgba(255,201,60,.35);border-radius:14px;padding:10px;margin-bottom:22px;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.cont img{width:84px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;flex:0 0 auto}
-.cont small{display:block;font-family:var(--f-m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.cont strong{display:block;font-family:var(--f-d);font-weight:800;font-size:24px;text-transform:uppercase;line-height:1.05}
-.cont .go{margin-left:auto;font-size:22px;color:var(--accent);padding-right:6px}
-h2{font-family:var(--f-m);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:22px 0 10px}
-.mode{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:30px 0 2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.mode h2{font-family:var(--f-d);font-weight:800;font-size:32px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:0;color:var(--ink)}
-.mode.cars h2{color:var(--accent)}.mode.arcade h2{color:var(--c-arcade)}.mode.puzzles h2{color:var(--c-puzzles)}.mode.parkour h2{color:var(--c-parkour)}.mode.shooters h2{color:var(--c-shooters)}.mode.partygames h2{color:var(--c-partygames)}
-.mode p{margin:4px 0 0;font-size:13px;color:var(--ink-2)}
-/* the row of game types above the lists */
-.gnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:16px 0 0}
-.gnav button{font-family:var(--f-d);font-weight:800;font-size:13px;line-height:1;letter-spacing:.01em;text-transform:uppercase;min-height:44px;padding:0 2px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
-.gnav button:active{transform:scale(.96)}
-.gnav .cars{color:var(--accent)}.gnav .arcade{color:var(--c-arcade)}.gnav .puzzles{color:var(--c-puzzles)}.gnav .parkour{color:var(--c-parkour)}.gnav .shooters{color:var(--c-shooters)}.gnav .partygames{color:var(--c-partygames)}
-.mode{scroll-margin-top:10px}
-/* the daily puzzles: small tiles, what the puzzle is first and its name under it */
-.grid.pz{gap:8px}
-.grid.pz .tile{flex-direction:row;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:12px}
-.grid.pz .tile img{flex:none;width:50px;height:38px;aspect-ratio:auto;border-radius:7px}
-.grid.pz .tile .t{padding:0;gap:2px;min-width:0}
-.grid.pz .tile strong{font-family:inherit;font-weight:700;font-size:13px;line-height:1.2;text-transform:none;letter-spacing:0}
-.grid.pz .tile.pz-all{grid-column:1 / -1}   /* Daily Puzzles, last: a whole row, so the puzzle rows come out even */
-.grid.pz .tile span{font-family:var(--f-m);font-size:10px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--c-puzzles)}
-.mode .n{flex:none;font-family:var(--f-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-#lists h3{font-family:var(--f-m);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 10px}
-.ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px;padding:14px;border-radius:14px;border:1px dashed rgba(255,201,60,.45);background:linear-gradient(115deg,rgba(255,201,60,.14),rgba(143,211,255,.08))}
-.ask p{margin:0;flex:1 1 220px;font-size:14px;line-height:1.45;color:var(--ink-2)}.ask b{color:var(--ink)}
-.ask button{flex:1 1 auto;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--accent);color:var(--bg);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
-/* the smaller one at the bottom of Puzzles: "Miss a puzzle we took away?", in the Puzzles colour */
-.ask.ask-sm{margin-top:14px;padding:10px 12px;gap:10px;border-color:rgba(183,168,255,.45);background:linear-gradient(115deg,rgba(183,168,255,.13),rgba(183,168,255,.04))}
+/* Keep playing: the last game played, a tap away */
+.cont{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:22px;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s,transform .15s}
+.cont:hover{border-color:var(--ink-3)}
+.cont:active{transform:scale(.98)}
+.cont img{width:96px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:11px;flex:0 0 auto;background:var(--tape)}
+.cont small{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--br-b-t)}
+.cont strong{display:block;margin-top:4px;font:700 21px/1.1 var(--head);letter-spacing:-.03em}
+.cont .go{margin:0 4px 0 auto;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--ground);font-size:13px}
+h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;margin:22px 0 10px}
+/* the game types: kit.css's bar of tabs (tabs.js): one type shows at a time (.m-off hides the others), except while
+   the game search (gamesearch.js) has text in it, when every type shows */
+.wrap > .gnav{margin:14px 0 22px}
+.wrap .m-off{display:none}
+.wrap:has(.gsearch input:not(:placeholder-shown)) :is(.mode,.ask-sm).m-off{display:flex}
+.wrap:has(.gsearch input:not(:placeholder-shown)) .grid.m-off{display:grid}
+.wrap:has(.gsearch input:not(:placeholder-shown)) h3.m-off{display:block}
+.wrap:has(.gsearch input:not(:placeholder-shown)) .gnav .gs-bub{opacity:0}
+.wrap:has(.gsearch input:not(:placeholder-shown)) .gnav .gs-nb[aria-selected="true"]{color:var(--ink-2)}
+.wrap [data-mode]:not(.m-off){animation:br-in .4s var(--ease) both}
+/* each type's heading, at the top of its tab */
+.mode{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0;scroll-margin-top:10px}
+.mode h2{margin:0;font:700 30px/1 var(--head);letter-spacing:-.04em;color:var(--ink)}
+.mode p{margin:7px 0 0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.mode .n{flex:none;font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
+#lists h3{font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:22px 0 10px}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px;padding:14px;border-radius:18px;border:1px dashed var(--ink-3);background:transparent}
+.ask p{margin:0;flex:1 1 220px;font-size:14px;line-height:1.45;color:var(--ink-2)}.ask b{color:var(--ink);font-weight:600}
+.ask button{flex:1 1 auto;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--ground);font:600 15px/1 var(--body);cursor:pointer}
+/* the smaller one at the bottom of Puzzles: "Miss a puzzle we took away?" */
+.ask.ask-sm{margin-top:14px;padding:10px 12px;gap:10px;border-color:var(--line)}
 .ask.ask-sm p{font-size:13px}
-.ask.ask-sm button{flex:0 0 auto;min-height:40px;padding:6px 16px;font-size:14px;background:#b7a8ff}
-/* --ev-max: the most tiles across; layout.js (Even rows) picks how many each row uses and which tiles are wide so every row is full */
+.ask.ask-sm button{flex:0 0 auto;min-height:40px;padding:6px 16px;font-size:14px;background:transparent;color:var(--ink);border-color:var(--line)}
+/* the covers. --ev-max: the most across; layout.js (Even rows) picks how many each row uses and which are wide so every row is full */
 .grid{--ev-max:2;display:grid;grid-template-columns:repeat(var(--ev-max),minmax(0,1fr));gap:12px}
 @media (min-width:600px){.grid{--ev-max:3}}
-.tile{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;font:inherit;text-align:left;padding:0;cursor:pointer;transition:transform .12s}
+.tile{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;transition:transform .15s var(--ease),border-color .2s}
 .tile:active{transform:scale(.97)}
-.tile img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#0d0b1c}
-.tile .t{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
-.tile strong{font-family:var(--f-d);font-weight:800;font-size:21px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
-.tile span{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
-.tile em{margin-top:auto;padding-top:5px;font-style:normal;font-family:var(--f-m);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-footer{margin-top:30px;font-size:12px;color:var(--ink-2);text-align:center}
+.tile:focus-visible{outline:2px solid var(--br-b-t);outline-offset:3px}
+@media (hover:hover){.tile:hover{border-color:var(--ink-3)}}
+.tile .t{flex:1;display:flex;flex-direction:column;gap:4px;padding:9px 11px 11px;min-width:0}
+.tile strong{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the name is on the cover; kept for screen readers, the search and Edit layout */
+.tile .ln{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
+.tile .t .lng-en{align-self:flex-start;margin:2px 0 0}   /* lang.js's "En inglés" tag, under the line */
+.tile em{margin-top:auto;padding-top:2px;font:500 10px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;font-style:normal;color:var(--ink-2)}
+.tile .hot-badge{top:8px;right:8px;font:600 10.5px/1.2 var(--body);background:rgba(8,9,11,.62);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+/* today's puzzles: what each puzzle is, in plain words, under its cover */
+.grid.pz .tile .ln{font-size:13px;font-weight:500;line-height:1.3;color:var(--ink)}
+/* Daily Puzzles, last: a whole row (so the puzzle rows come out even), its picture on the left */
+.grid.pz .tile.pz-all{grid-column:1 / -1;flex-direction:row;align-items:center}
+.grid.pz .tile.pz-all .cv-shot{flex:0 0 38%;max-width:180px;align-self:stretch;aspect-ratio:auto;min-height:84px}
+.grid.pz .tile.pz-all .cv-shot img{position:absolute;inset:0}
+.grid.pz .tile.pz-all .cv-shot::after{inset:0 0 0 auto;width:1px;height:auto}
+.grid.pz .tile.pz-all .t{justify-content:center;padding:10px 14px}
+.grid.pz .tile.pz-all strong{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;font:700 19px/1.1 var(--head);letter-spacing:-.03em}
+.grid.pz .tile.pz-all .ln{font-weight:400;color:var(--ink-2)}
+.grid.pz .tile.pz-all::after{content:"\2192";align-self:center;margin:0 14px 0 auto;padding-left:4px;color:var(--ink-2);font:600 18px/1 var(--body)}
+footer{margin-top:30px;font-size:12.5px;line-height:1.5;color:var(--ink-2);text-align:center}
 footer a{color:var(--ink-2)}
+@media (prefers-reduced-motion: reduce){.wrap [data-mode]:not(.m-off){animation:none}.tile,.cont{transition:none}}
 
 /* A game fills the screen under a thin bar with the way back. */
-#play{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:#000}
-#bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:calc(34px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) calc(10px + env(safe-area-inset-right,0px)) 0 calc(10px + env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--line)}
-#back{font-family:var(--f-m);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
-#name{font-family:var(--f-m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#turn{margin-left:auto;font-family:var(--f-m);font-size:11px;color:var(--ink-2);white-space:nowrap}
+#play{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:var(--ground)}
+#bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:calc(40px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) calc(10px + env(safe-area-inset-right,0px)) 0 calc(10px + env(safe-area-inset-left,0px));background:var(--panel);border-bottom:1px solid var(--line)}
+#back{font:600 13px/1 var(--body);color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+#name{font:600 14px/1 var(--head);letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#turn{margin-left:auto;font:500 12px/1 var(--body);color:var(--ink-2);white-space:nowrap}
 @media (orientation:landscape){#turn{display:none}}
-#frame{flex:1;width:100%;border:0;display:block;background:#000}
+#frame{flex:1;width:100%;border:0;display:block;background:var(--ground)}
 body.playing{overflow:hidden}
-/* Party panel (party.js): the colours and button styles it borrows from site.css on the computer version. */
-:root{--panel-2:#2a2550;--accent-ink:#15122a;--down:#ff8a7a;--mono:var(--f-m);--body:var(--f-b)}
+/* Party panel (party.js) and the other live panels: the home page's headings and buttons, as on the Back Room page (games.css). */
 body #party{padding-top:0;margin-bottom:18px}
-body .pty h2{font-family:var(--f-d);font-weight:800;font-size:30px;letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
-.pty .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);font-family:var(--f-b);font-size:15px}
-.pty .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:is(#hotnow,#climbing,#playingnow,#party,#online,#leaderboards) h2{font-family:var(--head);font-weight:700;letter-spacing:-.03em;text-transform:none}
+body .pty h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;text-transform:none;color:var(--ink)}
+.pty .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:600 15px/1.1 var(--body)}
+.pty .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 /* The live panels (Hot right now, Fastest climbing, Playing now, Party, Online) as one card with a hairline between its
    parts, as on the computer version (games.css). Only in the page's own order: Edit layout's rows sit between them otherwise. */
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbing,#playingnow,#party,#online):not([hidden])){margin-bottom:0!important}
@@ -187,18 +180,19 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   <iframe id="frame" title="Game" allow="fullscreen; autoplay; gamepad; clipboard-write; web-share" allowfullscreen></iframe>
 </div>
 
+<script src="/e63334287a3deaa3/tabs.js?v=20261210b"></script> <!-- the bar of tabs (kit.css has its look) -->
 <script>
 (function(){
   // land: plays best with the phone turned sideways
   var B='/e63334287a3deaa3/';
   // Each group: [kind, games, mode, and 1 if its tiles are the daily puzzles]. mode puts it under one of the six
-  // headings in MODES (the same sections as the computer version, most played type first, and inside each the most
-  // played game first: see the README's note on play-time order): keep groups of one mode together.
+  // game types in MODES, each a tab (the same sections as the computer version, most played type first, and inside
+  // each the most played game first: see the README's note on play-time order): keep groups of one mode together.
   // A game: [folder, name, one line, best sideways (1/0), its address if it lives outside the Back Room folder, for a
-  // puzzle tile what it is in plain words (shown as the tile's heading with the name under it), and 1 if that tile
+  // puzzle tile what it is in plain words (shown under its cover, which carries the name), and 1 if that tile
   // is a game of its own (Deepword, Trivium) and so counts towards the number of games].
   // daily (Daily Puzzles), the last puzzle tile, is the dashboard for every daily puzzle and the streak.
-  var MODES={cars:['Cars','Racing, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],arcade:['Arcade','Snakes, sword duels, platformers and more.']};
+  var MODES={cars:['Cars','Racing, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],arcade:['Arcade','Snakes, sword duels, sports and more.']};
   var GROUPS=[
     ['Racing and car games',[
       ['slipstream','Slipstream','22-car open-wheel races. Draft, brake late, pass.',1],
@@ -237,16 +231,12 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['deepword','Deepword','Deepword',0,'','Dig up the answer hardly anyone knows',1],
       ['trivium','Trivium','Trivium',0,'','Trivia quiz',1],
       ['nearword','Nearword','Nearword',0,'','Find the word by meaning'],
-      ['fourcast','Fourcast','Fourcast',0,'','Four word guesses at once'],
       ['hotspot','Hotspot','Hotspot',0,'','Find the country on a globe'],
-      ['ninefold','Sudoku','Sudoku',0,'','Sudoku, three a day'],
-      ['warmer','Warmer','Warmer',0,'','Hot or cold word hunt'],
+      ['ninefold','Sudoku','Sudoku',0,'','Three a day, from Easy to Hard'],
       ['hunch','Hunch','Hunch',0,'','Guess the 5-letter word'],
-      ['poopdle','Poopdle','Poopdle',0,'','Word ladder'],
       ['mainstream','Mainstream','Mainstream',0,'','Say what most people would say'],
       ['thereabouts','Thereabouts','Thereabouts',0,'','Estimate the big numbers'],
       ['yardstick','Yardstick','Yardstick',0,'','Guess real-life sizes by eye'],
-      ['forkful','Forkful','Forkful',0,'','Chess puzzle of the day'],
       ['daily','Daily Puzzles','Daily Puzzles',0,'','All of today’s puzzles and your streak']
     ],'puzzles',1],
     ['Blocks and numbers',[
@@ -255,15 +245,11 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['2048','2048','Join tiles to 2048: Classic, 6 × 6 Mega, or College and Dessert ladders.',0],
       ['gridpop','Gridpop','Drop blocks on an 8 × 8 grid and pop full rows and columns.',0]
     ],'puzzles'],
-    ['Snakes, duels, mazes and platformers',[
+    ['Snakes, duels and sports',[
       ['coil','Coil','Grow your snake and cut off the bigger ones.',0],
       ['lunge-line','Lokop','Pixel sword duels. Win, run, and drop into the pit.',1],
       ['kerfuffle','Kerfuffle','A platform fighter for up to 4: knock everyone else off the stage.',1],
-      ['tidewick','Tidewick','A rainy-harbour platformer: stomp, jump, and get past the Tollkeeper.',0],
       ['beatvault','Pulsebox','One button, every jump on the beat. Six songs and a level editor.',1],
-      ['halfsky','Halfsky','Two runners, two thumbs: the sun below, the moon upside down above.',1],
-      ['patchwork-tower','Patchwork Tower','Fix the windows while a gargoyle kicks bricks at you.',0],
-      ['flickerwood','Flickerwood','A maze chase by moonlight: gather pollen, outfly four night critters.',0],
       ['lanternhold','Lanternhold','Co-op tower defense for up to 4: build towers and keep the lantern lit.',1],
       ['windrow','Leaf Sweep','Gather, rake and blow thousands of real leaves, from walled gardens to a lantern-lit village.',0],
       ['ebbwork','Flood Crew','Work out why each place flooded, then drain it: rake, dig, sandbag and pump.',0],
@@ -272,6 +258,8 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['ringout','Ringout','Push the other wrestler out of the ring: shove, brace and sidestep.',0],
       ['glidepuck','Glidepuck','Air hockey against a bot, or two players on one screen laid flat.',0],
       ['sandspike','Sandspike','One-on-one beach volleyball against a bot: bump, set, spike and dive.',1],
+      ['backrooms-escape','Backrooms Escape','Find five tapes in the endless yellow rooms, then the exit. Don\'t let it see you.',0],
+      ['stringwatch','Stringwatch','Night watch in a haunted puppet theatre: cameras, shutters and one battery until 6 AM.',1],
       ['hype-cycle-exchange','Hype Cycle Exchange','A stock market game: trade the rumors, beat the index.',0,'/hype-cycle-exchange/']
     ],'arcade']
   ];
@@ -279,56 +267,87 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   var $=function(id){return document.getElementById(id)};
 
+  // A game's cover: its phone thumbnail with its name across it (kit.css), and its line under it. The name is also in
+  // <strong> (hidden, for screen readers, the search and Edit layout); a puzzle's line says what it is in plain words.
   function tile(g){
     var b=document.createElement('button');b.type='button';b.className='tile';if(g.url)b.setAttribute('data-path',g.url);   /* offline.js fades games not saved on this device while offline */
-    var img=document.createElement('img');img.src='thumbs/'+g.id+'.jpg';img.alt='';img.loading='lazy';img.width=560;img.height=350;
-    var t=document.createElement('div');t.className='t';
-    var n=document.createElement('strong');n.textContent=g.plain||g.name;
-    var d=document.createElement('span');d.textContent=g.desc;
+    var shot=document.createElement('span');shot.className='cv-shot';
+    var img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.width=560;img.height=350;img.src='thumbs/'+g.id+'.jpg';   /* loading before src: a closed tab's pictures wait until it opens */
+    shot.append(img);
+    if(g.id!=='daily'){var cn=document.createElement('span');cn.className='cv-name';cn.setAttribute('aria-hidden','true');cn.textContent=g.name;shot.append(cn)}
+    var t=document.createElement('span');t.className='t';
+    var n=document.createElement('strong');n.textContent=g.name;
+    var d=document.createElement('span');d.className='ln';d.textContent=g.plain||g.desc;
     t.append(n,d);
-    if(window.BackRoomLang&&/^(deepword|trivium|nearword|fourcast|warmer|hunch|poopdle|mainstream|puffer-party)$/.test(g.id))BackRoomLang.englishOnly(n);   // English by design: an "En inglés" tag while Spanish is on
+    if(window.BackRoomLang&&/^(deepword|trivium|nearword|hunch|mainstream|puffer-party)$/.test(g.id))BackRoomLang.englishOnly(t);   // English by design: an "En inglés" tag while Spanish is on
     if(g.land){var e=document.createElement('em');e.textContent='↻ Best sideways';t.append(e)}
-    b.append(img,t);b.addEventListener('click',function(){openGame(g)});
+    b.append(shot,t);b.addEventListener('click',function(){openGame(g)});
     return b;
   }
-  var mode='',modeN=null,modeCount=0,modePz=0;
+  var mode='',modeN=null,modeCount=0,modePz=0,modeOrder=[],modeTotal={};
   // At the bottom of Puzzles: a small feedback tab (feedback.js opens the suggestion box for data-feedback-open and
   // starts an empty box with "Puzzles: ", so the note says it's about puzzles).
   function pzAsk(){
-    var a=document.createElement('div');a.className='ask ask-sm';
+    var a=document.createElement('div');a.className='ask ask-sm';a.setAttribute('data-mode','puzzles');
     var p=document.createElement('p'),b=document.createElement('b');b.textContent='Miss a puzzle we took away, or want a new one?';
     p.append(b,' Tell us which in the suggestion box.');
     var bt=document.createElement('button');bt.type='button';bt.setAttribute('data-feedback-open','Puzzles: ');bt.textContent='Tell us ↑';
     a.append(p,bt);return a;
   }
+  // Every element of a game type carries data-mode, so the tabs can show one type wherever Edit layout has put its rows.
   GROUPS.forEach(function(gr){
     if(gr[2]!==mode){
       if(mode==='puzzles')$('lists').append(pzAsk());
-      mode=gr[2];modeCount=0;modePz=0;var M=MODES[mode]||[mode,''];
-      var mh=document.createElement('div');mh.className='mode '+mode;
+      mode=gr[2];modeCount=0;modePz=0;modeOrder.push(mode);modeTotal[mode]=0;var M=MODES[mode]||[mode,''];
+      var mh=document.createElement('div');mh.className='mode '+mode+' gs-'+mode;mh.setAttribute('data-mode',mode);
       var mt=document.createElement('div');var h=document.createElement('h2');h.textContent=M[0];var mp=document.createElement('p');mp.textContent=M[1];mt.append(h,mp);
       modeN=document.createElement('span');modeN.className='n';
       mh.append(mt,modeN);$('lists').append(mh);
     }
-    var k=document.createElement('h3');k.textContent=gr[0];
-    var grid=document.createElement('div');grid.className='grid';
-    gr[1].forEach(function(r){var g={id:r[0],name:r[1],desc:r[2],land:!!r[3],url:r[4]||B+r[0]+'/',plain:r[5]||''};if(g.id==='daily')g.scope=B;byId[g.id]=g;if(g.id!=='daily'){if(!gr[3]||r[6])total++;if(gr[3])modePz++;else modeCount++}var tl=tile(g);if(g.id==='daily')tl.classList.add('pz-all');grid.append(tl)});
+    var k=document.createElement('h3');k.textContent=gr[0];k.setAttribute('data-mode',mode);
+    var grid=document.createElement('div');grid.className='grid gs-'+mode;grid.setAttribute('data-mode',mode);
+    gr[1].forEach(function(r){var g={id:r[0],name:r[1],desc:r[2],land:!!r[3],url:r[4]||B+r[0]+'/',plain:r[5]||'',mode:mode};if(g.id==='daily')g.scope=B;byId[g.id]=g;if(g.id!=='daily'){modeTotal[mode]++;if(!gr[3]||r[6])total++;if(gr[3])modePz++;else modeCount++}var tl=tile(g);if(g.id==='daily')tl.classList.add('pz-all');grid.append(tl)});
     if(gr[3])grid.classList.add('pz');
     modeN.textContent=(modePz?modePz+' puzzles + ':'')+modeCount+(modeCount===1?' game':' games');
     $('lists').append(k,grid);
   });
   if(mode==='puzzles')$('lists').append(pzAsk());
   $('count').textContent=total+' games · made for touch';
-  // A row of game types above the lists, most played first: tap one to jump to its heading.
-  var gnav=document.createElement('div');gnav.className='gnav';gnav.setAttribute('role','navigation');gnav.setAttribute('aria-label','Game types');
-  var seenMode={};
-  GROUPS.forEach(function(gr){
-    var m=gr[2];if(seenMode[m])return;seenMode[m]=1;
-    var nb=document.createElement('button');nb.type='button';nb.className=m;nb.textContent=m==='partygames'?'Party':(MODES[m]||[m])[0];
-    nb.addEventListener('click',function(){var h=document.querySelector('.mode.'+m);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})});
-    gnav.append(nb);
+  // The game types as tabs, most played first, like the Back Room page: one bar (kit.css, tabs.js) with the type's
+  // icon, name and number of games. One type shows at a time; the pick is remembered between visits (localStorage
+  // m:tab) and #tab=<type> opens a type straight away (#tab=puzzles). The list (#lists) is the tab panel.
+  var ICON={cars:'<path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/>',
+    shooters:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/>',
+    parkour:'<circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/>',
+    partygames:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/>',
+    puzzles:'<path d="M6 11h3V8a2 2 0 1 1 4 0v3h3v3a2 2 0 1 0 0 4v2H6v-3a2 2 0 1 0 0-4z"/>',
+    arcade:'<path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/>'};
+  var gnav=document.createElement('nav');gnav.className='gnav gs-nav';gnav.setAttribute('role','tablist');gnav.setAttribute('aria-label','Game types');
+  gnav.style.setProperty('--gs-n',modeOrder.length);
+  var bub=document.createElement('span');bub.className='gs-bub';bub.setAttribute('aria-hidden','true');gnav.append(bub);
+  modeOrder.forEach(function(m){
+    var nb=document.createElement('button');nb.type='button';nb.className='gs-nb gs-'+m;nb.id='mt-'+m;
+    nb.setAttribute('role','tab');nb.setAttribute('data-tab',m);nb.setAttribute('aria-controls','lists');nb.setAttribute('aria-selected','false');
+    nb.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[m]||'')+'</svg>';
+    var nm=document.createElement('b');nm.textContent=m==='partygames'?'Party':(MODES[m]||[m])[0];
+    var nc=document.createElement('small');nc.setAttribute('data-noi18n','');nc.textContent=String(modeTotal[m]||0);
+    nb.append(nm,nc);gnav.append(nb);
   });
   $('lists').parentNode.insertBefore(gnav,$('lists'));
+  $('lists').setAttribute('role','tabpanel');
+  function showMode(m){
+    document.querySelectorAll('.wrap [data-mode]').forEach(function(e){e.classList.toggle('m-off',e.getAttribute('data-mode')!==m)});
+    $('lists').setAttribute('aria-labelledby','mt-'+m);
+  }
+  var tabs=window.BRTabs?BRTabs.init(gnav,{key:'m:tab',hash:true,def:modeOrder[0],show:showMode}):null;
+  if(!tabs)showMode(modeOrder[0]);
+  // Edit layout (layout.js) clones a type's heading when its rows are split up: give a new copy the open tab's state
+  if(window.MutationObserver)new MutationObserver(function(ms){
+    var cur=tabs?tabs.current():modeOrder[0],any=false;
+    ms.forEach(function(x){x.addedNodes.forEach(function(nd){if(nd.nodeType===1&&nd.hasAttribute('data-mode'))any=true})});
+    if(any)showMode(cur);
+  }).observe($('home'),{childList:true});
+
   // Under the games: ask for ideas through the feedback bar at the top (feedback.js opens it for data-feedback-open).
   var ask=document.createElement('div');ask.className='ask';
   var at=document.createElement('p');var ab=document.createElement('b');ab.textContent='Want more games, or have an idea?';
@@ -380,6 +399,10 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     showContinue();
   }
   $('back').onclick=function(){history.back()};
+  // The browser's bar (and the home-screen app's) takes the page's own colour: dark, light or the winter blue.
+  function barColour(){var m=document.querySelector('meta[name="theme-color"]'),g='';try{g=getComputedStyle(document.documentElement).getPropertyValue('--ground').trim()}catch(e){}if(m&&g)m.setAttribute('content',g)}
+  barColour();addEventListener('site-theme',function(){setTimeout(barColour,60)});addEventListener('load',function(){setTimeout(barColour,400)});
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',barColour)}catch(e){}
   // My replays (replays/): opens in the game frame like a game, but isn't remembered as the last game played.
   $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 
@@ -388,14 +411,14 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
-  if(typedGame){history.replaceState(null,'',location.pathname);var tg=byId[typedGame[1]];if(tg)openGame({id:tg.id,name:tg.name,land:tg.land,url:tg.url,scope:tg.scope})}
+  if(typedGame){history.replaceState(null,'',location.pathname);var tg=byId[typedGame[1]];if(tg){if(tabs&&tg.mode)tabs.pick(tg.mode,{quiet:true});openGame({id:tg.id,name:tg.name,land:tg.land,url:tg.url,scope:tg.scope})}}
   var inv=/^#([a-z0-9-]{1,20})$/.exec(location.hash),party='';
   if(inv){
     history.replaceState(null,'',location.pathname);
     var pre=/^([a-z]{2})-/.exec(inv[1]),g=byId[pre&&PREFIX[pre[1]]||'rumble-karts'];
     if(pre&&pre[1]==='pt')party=inv[1].slice(3);
     else if(pre&&pre[1]==='xj'){try{sessionStorage.setItem('aisle:inv',inv[1].slice(3))}catch(e){}} // an Aisle invite: aisles.js picks it up
-    else if(g)openGame({id:g.id,name:g.name,land:g.land,url:g.url,scope:g.scope,hash:'#'+inv[1]});
+    else if(g){if(tabs&&g.mode)tabs.pick(g.mode,{quiet:true});openGame({id:g.id,name:g.name,land:g.land,url:g.url,scope:g.scope,hash:'#'+inv[1]})}
   }
   addEventListener('popstate',function(){closeGame()});
 
