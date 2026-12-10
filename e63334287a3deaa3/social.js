@@ -134,7 +134,7 @@
       'Couldn’t create a party. See the Party panel for why.': 'No se pudo crear un grupo. Mira el panel de Grupo para ver por qué.', 'You’re already in that party.': 'Ya estás en ese grupo.',
       'Couldn’t join that party. The Party panel says why.': 'No se pudo entrar a ese grupo. El panel de Grupo dice por qué.',
       'In a public party': 'En un grupo público', 'In a party': 'En un grupo', 'Public party of {n}': 'Grupo público de {n}', 'Party of {n}': 'Grupo de {n}',
-      'Show fewer': 'Ver menos', 'Show everyone ({n})': 'Ver a todos ({n})', 'Seat {n}': 'Asiento {n}',
+      'Show fewer': 'Ver menos', 'Show everyone ({n})': 'Ver a todos ({n})', 'Show everyone': 'Ver a todos', 'Hide the list': 'Ocultar la lista', 'Show everyone online': 'Ver a todos los que están en línea', 'Hide the list of people online': 'Ocultar la lista de gente en línea', 'Just you right now': 'Solo tú por ahora', 'is here too': 'también está aquí', 'and {k} more': 'y {k} más', 'Nobody here yet': 'Todavía no hay nadie', '{n} unread': '{n} sin leer', 'Seat {n}': 'Asiento {n}',
       'Sign in with Google to edit your avatar': 'Inicia sesión con Google para editar tu avatar', 'Edit avatar (sign in with Google first)': 'Editar avatar (primero inicia sesión con Google)',
       'You’re hidden, so nobody sees your games anyway': 'Estás oculto, así que nadie ve tus juegos de todos modos',
       'You’re hidden, so nobody can see you. Nobody else is around right now either.': 'Estás oculto, así que nadie te ve. Y ahora tampoco hay nadie más.',
@@ -423,6 +423,20 @@
     '@media (prefers-reduced-motion:reduce){.onl-nt.flash{animation:none}}' +
     // On a name tile: the hover edge, and a ring so the unread count doesn't melt into a red tile.
     '.onl-p.bra-nt.bra-nt.bra-nt:not(.me):hover{border-color:var(--nt-ink)}.bra-nt .onl-n{box-shadow:0 0 0 1.5px var(--nt-ring)}' +
+    // Collapsed (the default; localStorage ol:open = '1' keeps it open): one slim row, the first faces stacked and how
+    // many are here, instead of the whole list. Show everyone opens the list at full length (no scroll box).
+    '.onl-tog{order:19;gap:6px}.onl-tog svg{transition:transform .2s ease}.onl-tog[aria-expanded="true"] svg{transform:rotate(180deg)}' +
+    '.onl.onl-shut .onl-sub,.onl.onl-shut .onl-find,.onl.onl-shut .onl-list,.onl.onl-shut .onl-fine{display:none}' +
+    '.onl:not(.onl-shut) .onl-peek{display:none}' +
+    '.onl{grid-template-columns:minmax(0,1fr)}.onl-peek{min-width:0}' +   // the one-line names never widen the panel past the screen
+    '.onl:not(.onl-shut) .onl-list{max-height:none;overflow:visible}' +
+    '.onl-peek{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 6px;margin:-4px 0 0;border:0;border-radius:12px;background:none;color:var(--ink-2);font:inherit;font-size:14px;text-align:left;cursor:pointer}' +
+    '.onl-peek:hover{background:var(--panel-2);color:var(--ink)}.onl-peek:focus-visible{outline:2px solid var(--accent);outline-offset:2px}' +
+    '.onl-stk{display:flex;flex:none;padding-left:8px}.onl-stk:empty{display:none}' +
+    '.onl-stk > *{margin-left:-8px;border-radius:50%;box-shadow:0 0 0 2px var(--panel);line-height:0}' +
+    '.onl-stk .onl-av{width:30px;height:30px;font-size:12px}' +
+    '.onl-pt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.onl-pt b{color:var(--ink);font-weight:600}' +
     '.onl-empty{margin:0;color:var(--ink-2);font-size:14px}' +
     '.onl-msg{margin:0;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}' +
     '.onl-msg:empty{display:none}.onl-msg.err{color:var(--down)}' +
@@ -481,7 +495,27 @@
   // Badges: miles.js's list of every badge and how to get it (the same window as the Leaderboards' Badges button).
   var $badgesBtn = btn('Badges', 'onl-bdg'); $badgesBtn.setAttribute('aria-label', 'Every badge and how to get it');
   $badgesBtn.addEventListener('click', function () { if (window.BackRoomMiles && BackRoomMiles.guide) BackRoomMiles.guide(); });
-  top.append(live, $title, $sub, $badgesBtn, $partyBtn, $loungeBtn);
+  // Show everyone / Hide the list (see the CSS above): open is remembered in this browser.
+  var listOpen = store('ol:open') === '1';
+  var $tog = btn('Show everyone', 'onl-tog', 'tog'); $tog.setAttribute('aria-controls', 'onl-list');
+  $tog.append(el('span', 'onl-n'));
+  var chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('viewBox', '0 0 16 16'); chev.setAttribute('width', '14'); chev.setAttribute('height', '14'); chev.setAttribute('aria-hidden', 'true');
+  chev.innerHTML = '<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+  $tog.insertBefore(chev, $tog.firstChild);
+  var $peek = el('button', 'onl-peek'); $peek.type = 'button'; $peek.setAttribute('aria-controls', 'onl-list');
+  var $stk = el('span', 'onl-stk'), $pt = el('span', 'onl-pt'); $stk.setAttribute('aria-hidden', 'true'); $peek.append($stk, $pt);
+  function setOpen(o, focus) {
+    listOpen = !!o; store('ol:open', listOpen ? '1' : null);
+    box.classList.toggle('onl-shut', !listOpen);
+    $tog.setAttribute('aria-expanded', listOpen ? 'true' : 'false'); $peek.setAttribute('aria-expanded', listOpen ? 'true' : 'false');
+    $tog.firstChild.nextSibling.textContent = T(listOpen ? 'Hide the list' : 'Show everyone');
+    $tog.setAttribute('aria-label', T(listOpen ? 'Hide the list of people online' : 'Show everyone online'));
+    if (focus) try { $tog.focus({ preventScroll: true }); } catch (e) {}
+    if (typeof draw === 'function' && uid) draw();
+  }
+  $tog.addEventListener('click', function () { setOpen(!listOpen, false); });
+  $peek.addEventListener('click', function () { setOpen(true, true); });
+  top.append(live, $title, $sub, $tog, $badgesBtn, $partyBtn, $loungeBtn);
   var meRow = el('div', 'onl-me');
   var nameLbl = el('label'); nameLbl.append(el('span', 'onl-lbl', 'You'));
   var $name = el('input'); $name.type = 'text'; $name.maxLength = NAME_MAX; $name.autocomplete = 'nickname'; $name.spellcheck = false; $name.placeholder = 'Your name'; $name.setAttribute('aria-label', 'Your name in the Online list');
@@ -556,11 +590,12 @@
   $find.type = 'search'; $find.placeholder = 'Find someone online: name, seat or game'; $find.autocomplete = 'off'; $find.spellcheck = false;
   $find.maxLength = 40; $find.setAttribute('aria-label', 'Find someone in the Online list'); $find.setAttribute('enterkeyhint', 'search');
   findRow.append($find);
-  var $list = el('ul', 'onl-list'); $list.setAttribute('aria-label', 'People online');
+  var $list = el('ul', 'onl-list'); $list.id = 'onl-list'; $list.setAttribute('aria-label', 'People online');
   var $msg = el('p', 'onl-msg'); $msg.setAttribute('role', 'status'); $msg.setAttribute('aria-live', 'polite');
   var fine = el('p', 'onl-fine'), plink = el('a', '', 'Privacy'); plink.href = '/privacy.html'; plink.target = '_blank'; plink.rel = 'noopener';
   fine.append(plink);
-  box.append(top, findRow, $list, $msg, fine);
+  box.append(top, $peek, findRow, $list, $msg, fine);
+  setOpen(listOpen);
   sec.append(box);
   function place() {
     var party = document.getElementById('party'), head = document.querySelector('header');
@@ -1764,7 +1799,8 @@
     var me = el('li'); me.append(personBtn(meEntry(), true));
     var q = all0 ? [] : findQ(), all = others(), os = all.filter(function (p) { return matches(p, q); });
     if (uid && withMe && !q.length) ul.append(me);
-    var cut = ul0 === $list && !q.length && phoneMq && phoneMq.matches && os.length > PHONE_FEW + 2;
+    // The list is either closed (the slim row) or open at full length, so it never cuts to the first few any more.
+    var cut = false;
     (cut && !showAll ? os.slice(0, PHONE_FEW) : os).forEach(function (p) { var li = el('li'); li.append(personBtn(p, false)); joinBtn(li, p); ul.append(li); });
     if (cut) {
       var mli = el('li', 'onl-more'), mb = btn(showAll ? 'Show fewer' : 'Show everyone (' + os.length + ')');
@@ -1825,6 +1861,20 @@
     if (findRow.hidden && $find.value) $find.value = '';
     fillList($list);
     var dmTotal = 0; Object.keys(threads).forEach(function (u) { dmTotal += unreadOf(u); });
+    // The slim row: up to 7 faces (you first), and how many are here. Unread messages show on Show everyone.
+    var face = (uid && !hidden ? [meEntry()] : []).concat(os).slice(0, 7);
+    swapIn($stk, function (st) { face.forEach(function (p) { st.append(avatarEl(p.uid, p.n, p.c, 30)); }); });
+    $pt.textContent = '';
+    if (!uid) $pt.append(T('Nobody here yet'));
+    else if (!os.length) $pt.append(T('Just you right now'));
+    else {
+      // "Connor, Dbomb and 11 more": the names are drawn as text, through mask() like everywhere else
+      var nm = function (p) { var x = el('b', '', mask(p.n)); x.setAttribute('data-noi18n', ''); return x; }, k = os.length - 2;
+      if (os.length === 1) $pt.append(nm(os[0]), ' ', T('is here too'));
+      else { $pt.append(nm(os[0]), ', ', nm(os[1])); if (k > 0) $pt.append(' ' + T('and {k} more', { k: k })); }
+    }
+    var tn = $tog.lastChild; tn.textContent = !listOpen && dmTotal ? String(dmTotal) : '';
+    if (tn.textContent) tn.setAttribute('aria-label', T('{n} unread', { n: dmTotal })); else tn.removeAttribute('aria-label');
     document.querySelectorAll('.onl-bar:not(.onl-pbar)').forEach(function (b) { b.firstChild.textContent = 'Online ' + n; b.lastChild.textContent = dmTotal + lu ? String(dmTotal + lu) : ''; });
     // Party chat buttons: the Online panel, the Party panel (party.js) and the open game's top bar.
     var inParty = !!(P && P.code), mates = partyMembers().length, pu = partyUnread(), pus = pu ? String(pu) : '';
