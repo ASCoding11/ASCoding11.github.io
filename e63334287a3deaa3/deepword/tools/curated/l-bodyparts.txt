@@ -176,10 +176,10 @@ heel|heels
 thumb|thumbs|pollex
 palm|palms|palm of the hand
 fingernail|finger nail|nails|fingernails|finger nails|thumbnail
-knuckle|knuckles
+knuckle|knuckles|finger joints|finger joint
 waist|waistline
 thigh|thighs|upper leg
-calf|calf muscle|calves muscle|lower leg
+calf|calf muscle|calf muscles|lower leg|gastrocnemius
 shin|shins
 butt|bum|backside|behind|rear|rear end|tush|rump|derriere|booty|tushy
 belly button|tummy button|umbilicus|belly botton|bely button
@@ -393,6 +393,75 @@ Fallopian tubes|fallopian tube
 Cervix
 Alveoli|air sacs|alveolus
 Mesentery
+# ---- more named bones
+Atlas|atlas bone|atlas vertebra
+Axis|axis bone|axis vertebra
+Cervical vertebrae|neck bones|cervical spine|neck vertebrae
+Thoracic vertebrae|thoracic spine
+Lumbar vertebrae|lumbar spine|lumbar
+Frontal bone|forehead bone
+Temporal bone|temporal bones
+Parietal bone|parietal bones
+Occipital bone|occipital
+Sphenoid|sphenoid bone
+Ethmoid|ethmoid bone
+Vomer
+Nasal bone|nose bone|nasal bones
+Pubic bone|pubis
+Navicular|navicular bone
+Cuboid|cuboid bone
+Cuneiform|cuneiform bones|cuneiforms
+Lunate|lunate bone
+Pisiform|pisiform bone
+Hamate|hamate bone
+Capitate|capitate bone
+Trapezium|trapezium bone
+Triquetrum|triquetral
+Sesamoid bone|sesamoid|sesamoid bones
+Manubrium
+Shoulder socket|glenoid|shoulder joint socket
+Hip socket|acetabulum
+# ---- more named muscles
+Gluteus medius|glute medius
+Brachialis
+Brachioradialis
+Serratus anterior|serratus
+Tibialis anterior|shin muscle
+Intercostals|intercostal muscles|rib muscles
+Erector spinae|spinal erectors|back muscles|lower back muscles
+Rectus femoris
+Piriformis
+Psoas|iliopsoas
+Pelvic floor|pelvic floor muscles
+Forearm muscles|wrist flexors
+Neck muscles|sternocleidomastoid|neck muscle
+Eye muscles|eye muscle
+Facial muscles|face muscles
+Buccinator|cheek muscle
+Platysma
+# ---- more of the inside
+Jejunum
+Ileum
+Cecum|caecum
+Bile duct|bile ducts
+Thalamus
+Medulla|medulla oblongata
+Corpus callosum
+Heart valves|heart valve|mitral valve|aortic valve
+Ventricles|ventricle|left ventricle|right ventricle
+Atria|atrium|left atrium|right atrium
+Vena cava
+Sciatic nerve|sciatic
+Vagus nerve|vagus
+Parotid gland|parotid
+Placenta
+Semicircular canals|semicircular canal
+Ossicles|ear bones|ear ossicles
+# ---- more small outside parts
+Corner of the eye|inner corner of the eye|canthus|eye corner
+Helix|ear rim|rim of the ear
+Tip of the nose|nose tip
+Tip of the tongue|tongue tip
 
 [drop]
 

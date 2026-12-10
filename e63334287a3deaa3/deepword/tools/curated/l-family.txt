@@ -1,0 +1,227 @@
+list: family
+# Curated answers for the list "family" (bank file l-family.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   319 | Name a family member
+# What counts: every name for a relation, by blood, marriage, adoption or fostering, with the pet names families
+# really use (nan, gramps, abuela), the words for a person's place in the family (firstborn, middle child) and
+# for the family's head (matriarch). English has only so many of these, so this is a smaller list than most.
+# Then: node tools/curate.js check family
+
+[said]
+# What a class says first: the house, then the grandparents, then the wider family.
+mom
+dad
+brother
+--- 3
+sister
+grandma
+grandpa
+aunt
+uncle
+cousin
+son
+--- 10
+daughter
+husband
+wife
+niece
+nephew
+baby
+stepmom
+stepdad
+great grandma
+great grandpa
+twin
+stepbrother
+stepsister
+parent
+sibling
+child
+grandparent
+mother in law
+father in law
+godmother
+--- 30
+# Past here an answer scores 70: relations everyone knows but few say first.
+half brother
+half sister
+grandson
+granddaughter
+brother in law
+sister in law
+grandchild
+in laws
+spouse
+partner
+stepson
+stepdaughter
+son in law
+daughter in law
+great aunt
+great uncle
+first cousin
+family
+relatives
+guardian
+fiance
+godson
+goddaughter
+triplets
+stepparent
+foster parent
+adoptive parent
+godparent
+stepsibling
+half sibling
+great grandparent
+stepchild
+only child
+youngest
+firstborn
+great grandchild
+
+[lure]
+# The "clever" picks lots of people reach for: the dog, the film, and the cousins nobody can work out.
+pet
+black sheep
+cousin once removed
+second cousin
+godfather
+great great grandma
+great great grandpa
+ancestors
+
+[gem]
+# Real relations with a name of their own that few think to say.
+matriarch
+patriarch
+nibling
+middle child
+ward
+double cousin
+grandniece
+
+[deep]
+
+[add]
+# ---- the names families really use for the people the list already has
+mom|ma|mam|mammy|momma|mummy|mumsy|mami|madre|amma|ammi|maman|mother dear|single mom|single mother|birth mother|birth mom|biological mother
+dad|pa|pop|pops|da|dada|papi|padre|abba|old man|pappa|dadda|single dad|single father|birth father|biological father|birth dad
+brother|bro|big brother|little brother|older brother|younger brother|baby brother|kid brother|elder brother|hermano|brothers|bruv
+sister|sis|sissy|big sister|little sister|older sister|younger sister|baby sister|kid sister|elder sister|hermana|sisters
+grandma|nan|nanny|gran|grammy|grams|gram|mawmaw|memaw|meemaw|mimi|gigi|nonna|abuela|oma|bubbe|babushka|yaya|lola|nani|dadi|mamaw|big mama|grandmama|nanna|grannie|grammie|grandmamma|maternal grandmother|paternal grandmother|abuelita|nai nai|halmoni
+grandpa|gramps|grandad|granddaddy|grandpop|papaw|pawpaw|peepaw|pappy|poppy|nonno|abuelo|opa|zayde|lolo|grampa|grandpappy|grampy|granda|grandpapa|maternal grandfather|paternal grandfather|abuelito|ye ye
+aunt|aunty|tia|titi|tante|maternal aunt|paternal aunt|aunts
+uncle|unc|tio|maternal uncle|paternal uncle|uncles|unkie
+cousin|cuz|primo|prima|cousins|cuzzie
+son|sonny|boy|little boy|baby boy|eldest son|only son|sons
+daughter|little girl|baby girl|eldest daughter|only daughter|daughters|girl
+niece|nieces
+nephew|nephews
+husband|hubby|hubs|man of the house
+wife|wifey|missus|the missus
+baby|infant|newborn|the baby|bub|new baby
+stepmom|step mom|step mother|stepmum|step mum|bonus mom
+stepdad|step dad|step father|bonus dad
+stepbrother|step brother|stepbro
+stepsister|step sister|stepsis
+half brother|halfbrother
+half sister|halfsister
+twin|twin brother|twin sister|identical twin|fraternal twin|identical twins|fraternal twins
+great grandma|great gran|great granny|great nan|great nana|great grandmom
+great grandpa|great granddad|great grandad|great gramps
+mother in law|mom in law|mum in law|mil
+father in law|dad in law
+brother in law|bro in law
+sister in law|sis in law
+godmother|god mother|fairy godmother
+godfather|god father
+grandson|grand son
+granddaughter|grand daughter
+parent|parents|folks|single parent|birth parent|biological parent|mom and dad|mum and dad
+sibling|siblings|sib|sibs|brothers and sisters
+son in law|sons in law
+daughter in law|daughters in law
+godson|god son
+goddaughter|god daughter
+grandchild|grandchildren|grandkid|grandkids|grandbaby|grandbabies
+great aunt|grandaunt|grand aunt|great auntie|great aunty
+great uncle|granduncle|grand uncle
+second cousin|2nd cousin
+first cousin|1st cousin|full cousin
+cousin once removed|first cousin once removed|once removed|second cousin once removed|cousin twice removed|first cousin twice removed
+spouse|better half|other half|significant other|married partner
+partner|life partner|domestic partner
+fiance|fiancee|betrothed|husband to be|wife to be
+in laws|inlaws|in law|parents in law|the in laws
+relatives|relative|relations|relation|blood relative|blood relation|loved ones|extended family
+ancestors|ancestor|forebears|forefathers|forebear|foremothers
+descendants|descendant
+stepson|step son
+stepdaughter|step daughter
+foster parent|foster parents|foster mom|foster mother|foster dad|foster father|foster carer
+adoptive parent|adoptive parents|adoptive mother|adoptive mom|adoptive father|adoptive dad
+guardian|legal guardian|guardians
+triplets|triplet
+quadruplets|quadruplet|quads
+kin|kinfolk|kinsman|kinswoman|next of kin|kith and kin|kinsfolk
+family|immediate family|nuclear family|household|whole family
+# ---- children, and a child's place in the family
+Child|kid|children|kids|offspring|little one|my kid|kiddo
+Firstborn|first born|eldest|oldest|eldest child|oldest child|first child
+Middle child|middle kid|middle sibling
+Youngest|youngest child|baby of the family|last born|youngest sibling
+Only child
+Adopted child|adopted son|adopted daughter|adoptee|adopted kid
+Foster child|foster kid|foster son|foster daughter|foster children
+Stepchild|stepkid|step child|stepchildren|step kid
+Godchild|god child|godchildren
+Ward
+Quintuplets|quintuplet|quints
+# ---- grandparents and beyond
+Grandparent|grandparents|grand parent
+Great grandparent|great grandparents
+Great great grandma|great great grandmother|great great gran|great great granny
+Great great grandpa|great great grandfather|great great granddad
+Great great grandparent|great great grandparents
+Great grandchild|great grandchildren|great grandkid|great grandkids
+Great grandson
+Great granddaughter
+Step grandma|step grandmother|stepgrandmother|stepgrandma
+Step grandpa|step grandfather|stepgrandfather|stepgrandpa
+Grandparent in law|grandmother in law|grandfather in law|grandparents in law
+Godparent|godparents|god parent
+# ---- aunts, uncles, nieces, nephews and cousins
+Great great aunt|great grandaunt
+Great great uncle|great granduncle
+Half aunt
+Half uncle
+Grandniece|great niece|grand niece|greatniece
+Grandnephew|great nephew|grand nephew|greatnephew
+Nibling|niblings
+Third cousin|3rd cousin
+Fourth cousin|4th cousin
+Distant cousin|distant relative|distant relation
+Double cousin|double first cousin
+Step cousin|stepcousin
+Cousin in law
+# ---- step, half, adopted and fostered
+Stepparent|step parent|stepparents
+Stepsibling|step sibling|stepsiblings
+Half sibling|half siblings
+Adopted sibling|adopted brother|adopted sister
+Foster sibling|foster brother|foster sister
+Godsibling|godbrother|godsister
+Stepfamily|step family|blended family
+# ---- the family's head, and its odd ones out
+Matriarch
+Patriarch
+Head of the family|head of the household|head of household|breadwinner
+Black sheep|black sheep of the family
+Widow
+Widower
+Pet|dog|cat|family pet|the dog|fur baby|pets|the cat
+
+[drop]
+
+[show]

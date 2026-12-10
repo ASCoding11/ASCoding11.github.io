@@ -1,0 +1,738 @@
+list: food_places
+# Prompt 426: a place that a food is named after. Every place here has a real food, dish,
+# breed or crop that carries its name (hamburger, Brussels sprouts, Kalamata olives ...).
+# Coffee and tea origins count, as the hand-written list already had Java, Mocha and Assam.
+# Places known only for a wine, beer or spirit are left out (school site).
+
+[said]
+Hamburg
+Turkey
+Frankfurt
+--- 3
+Buffalo
+Philadelphia
+Sandwich
+Brussels
+France
+Cheddar
+Belgium
+--- 10
+New York
+Bologna
+Switzerland
+Texas
+Chicago
+Parma
+Boston
+Kentucky
+Idaho
+Italy
+Denmark
+Sweden
+Greece
+Hawaii
+Nashville
+Peking
+Vienna
+Dijon
+Naples
+Mongolia
+--- 30
+Germany
+Mexico
+China
+America
+England
+Canada
+Brazil
+Kyiv
+Yorkshire
+Cornwall
+California
+Alaska
+Key West
+Black Forest
+Hungary
+Szechuan
+Poland
+Russia
+Spain
+Scotland
+Ireland
+Wales
+Portugal
+Holland
+Japan
+Korea
+Thailand
+Georgia
+Mississippi
+Manhattan
+New England
+Maryland
+Louisiana
+Carolina
+Kansas City
+St Louis
+Memphis
+Detroit
+Denver
+Cincinnati
+Coney Island
+Montreal
+Jamaica
+Cuba
+Bermuda
+Havana
+Rome
+Paris
+Florence
+Milan
+Sicily
+Genoa
+Gouda
+Brie
+Camembert
+Roquefort
+Edam
+Gorgonzola
+Stilton
+Munster
+Colby
+Monterey
+Asiago
+Gruyeres
+Emmental
+Wensleydale
+Leicester
+Gloucester
+Cheshire
+Seville
+Valencia
+Jersey
+Devon
+Bath
+Bakewell
+Berlin
+Bombay
+Madras
+Ceylon
+Darjeeling
+Singapore
+Hunan
+Vidalia
+Sardinia
+London
+Maine
+Vermont
+Wisconsin
+Virginia
+Washington
+Michigan
+San Francisco
+Seattle
+Baltimore
+Bavaria
+Lorraine
+Jerusalem
+Colombia
+Vietnam
+Kona
+Madagascar
+Hong Kong
+Shanghai
+
+[lure]
+# the "did you know" answers plenty of players reach for
+Worcestershire
+Tabasco
+Jalapa
+Kobe
+Mocha
+Java
+Cayenne
+Lima
+
+[gem]
+# real and findable: cantaloupe, mayonnaise, currants, damsons, sriracha, tangerines,
+# bearnaise sauce and arborio rice all carry a place name
+Cantalupo
+Mahon
+Corinth
+Damascus
+Si Racha
+Tangier
+Béarn
+Arborio
+
+[deep]
+# hand-written answers that few players would reach, so they should pay 90
+Satsuma
+Linz
+Liege
+Vichy
+Caerphilly
+Limburg
+Arbroath
+Aberdeen
+Dundee
+Cumberland
+Melton Mowbray
+Banbury
+Eccles
+Chelsea
+Lancashire
+Lincolnshire
+Hainan
+Assam
+Savoy
+Provence
+Nice
+Lyon
+Modena
+Nanaimo
+Newton
+
+[add]
+# spellings for answers already on the list
+Mahon|mahón|port mahon|mao
+Cantalupo|cantalupo in sabina|cantaloupe
+Hamburg|hamburg germany
+Frankfurt|frankfurt am main
+Philadelphia|philadelphia pennsylvania
+Kyiv|kyiv ukraine
+Peking|peking china
+Szechuan|szechwan
+Worcestershire|worcester england
+Black Forest|schwarzwald
+Brussels|bruxelles
+Vienna|wien
+Naples|napoli
+Florence|firenze
+Milan|milano
+Genoa|genova
+Sicily|sicilia
+Bombay|bombay india
+Carolina|the carolinas|carolinas
+Coney Island|coney
+Damascus|damascus syria
+# new answers, grouped by where they are
+# ---- countries and wide regions (French fries, German potato salad, Chinese cabbage, American cheese ...)
+Germany
+Mexico
+China
+Japan
+Korea|south korea
+Thailand
+Vietnam
+America|united states|usa|united states of america
+Norway
+New Zealand
+Israel
+Colombia
+Chile
+Paraguay
+Bulgaria
+Armenia
+Lebanon
+Persia|iran
+Arabia|arabian peninsula
+Asia
+Taiwan|formosa
+Bhutan
+Guinea
+Madagascar
+Macedonia|north macedonia
+Atlantic|atlantic ocean
+Pacific|pacific ocean
+Arctic
+Iberia|iberian peninsula
+# ---- United States and Canada
+Baltimore
+Virginia
+Smithfield
+Chesapeake|chesapeake bay
+Charleston
+Alabama
+Wisconsin
+Sheboygan
+Omaha
+Michigan
+Seattle
+Washington|washington state
+San Francisco
+Sonoma
+Santa Maria
+Anaheim
+Fresno
+Gilroy
+Mission District|the mission
+Santa Rosa
+Pismo Beach|pismo
+Dungeness
+Walla Walla
+Tillamook
+Olympia
+Mount Rainier|rainier
+Copper River
+Rocky Mountains|rockies
+Rocky Ford
+New Mexico
+Hatch
+Sonora
+Kona
+Maui
+Springfield
+Frogmore
+Brunswick
+Pittsburgh
+Trenton
+Syracuse
+Utica
+Saratoga|saratoga springs
+Cortland
+Long Island
+Blue Point
+Vermont
+Maine
+Rhode Island
+Connecticut
+New Haven
+Concord
+Wellfleet
+Ipswich
+Nantucket
+Plymouth
+Chincoteague
+Apalachicola
+Catawba|catawba river
+Niagara
+Scuppernong|scuppernong river
+Brandywine
+Arkansas
+Kennebec|kennebec river
+Katahdin|mount katahdin
+Yukon
+Winnipeg
+Halifax
+Nova Scotia
+Lunenburg
+Digby
+Malpeque|malpeque bay
+Prince Edward Island|pei
+Oka
+British Columbia|bc
+# ---- Britain and Ireland
+London
+York
+Lincoln
+Derby|derbyshire
+Shropshire
+Dorset
+Wiltshire
+Staffordshire
+Bedfordshire
+Sussex
+Kent
+Norfolk
+Suffolk
+Berkshire
+Hampshire
+Hereford|herefordshire
+Cambridge
+Oxford
+Eton
+Windsor
+Manchester
+Coventry
+Shrewsbury
+Tewkesbury
+Tottenham
+Newmarket
+Aylesbury
+Dorking
+Orpington
+Tamworth
+Gressingham
+Dover
+Whitstable
+Colchester
+Maldon
+Cromer
+Craster
+Morecambe Bay|morecambe
+Bury
+Chorley
+Pontefract
+Kendal
+Grasmere
+Harrogate
+Everton
+Blackpool
+Brighton
+Swaledale
+Cotherstone
+Isle of Man|mann
+Guernsey
+Anglesey
+Glamorgan
+Edinburgh
+Angus
+Ayrshire
+Dunlop
+Lanark
+Galloway
+Selkirk
+Forfar
+Cullen
+Findon|finnan
+Loch Fyne
+Moffat
+Stornoway
+Balmoral
+River Tay|tay
+Dublin|dublin bay
+Galway
+Waterford
+Clonakilty
+Ulster
+Belfast
+# ---- France
+Paris
+Brest
+Lorraine
+Alsace
+Brittany|bretagne
+Normandy
+Burgundy|bourgogne
+Bordeaux
+Béarn
+Chantilly
+Bayonne
+Basque Country|basque
+Espelette
+Périgord
+Toulouse
+Castelnaudary
+Agen
+Cavaillon
+Montélimar
+Grenoble
+Dauphiné
+Nantes
+Guérande
+Camargue
+Auvergne
+Le Puy-en-Velay|le puy|puy
+Rouen
+Cancale
+Marennes|marennes oleron
+Belon|belon river
+Nîmes
+Menton
+Aix-en-Provence|aix
+Roscoff
+Isigny-sur-Mer|isigny
+Charente|charentes
+Limousin
+Charolles|charolais
+Tours
+Le Mans
+Orléans
+Strasbourg
+Anjou
+Montmorency
+Nancy
+Commercy
+Reims|rheims
+Bresse
+Franche-Comté|comte
+Montbéliard
+Morteau
+Meaux
+Coulommiers
+Neufchâtel|neufchatel en bray
+Livarot
+Pont-l'Évêque
+Époisses
+Langres
+Chaource
+Maroilles
+Morbier
+Saint-Nectaire|st nectaire
+Salers
+Cantal
+Laguiole
+Banon
+Valençay
+Sainte-Maure-de-Touraine|sainte maure
+Selles-sur-Cher
+Chavignol
+Abondance
+Beaufort
+Ambert
+Gex
+Saint-Marcellin|st marcellin
+Rocamadour
+# ---- Italy
+Rome|roma
+Venice
+Turin|torino
+Piedmont|piemonte
+Tuscany|toscana
+Siena
+Livorno|leghorn
+Prato
+Verona
+Treviso
+Chioggia
+Vicenza
+Cremona
+Pavia
+Valtellina
+San Daniele|san daniele del friuli
+Reggio Emilia
+Romagna|emilia romagna
+Zibello
+Felino
+Colonnata
+Recco
+Norcia
+Amatrice
+Ascoli Piceno|ascoli
+Castelluccio|castelluccio di norcia
+Val di Chiana|valdichiana|chiana valley
+Arborio
+Castelmagno
+Val Taleggio|taleggio
+Sorrento
+Amalfi|amalfi coast
+Capri
+San Marzano|san marzano sul sarno
+Bari
+Altamura
+Calabria
+Tropea
+Bronte
+Marsala
+Pantelleria
+Trapani
+Pachino
+Ragusa
+Modica
+# ---- Spain and Portugal
+La Mancha|mancha
+Toledo
+Madrid
+Burgos
+Asturias
+Cabrales
+Galicia
+Santiago de Compostela|santiago
+Padrón
+Idiazabal
+Roncal|roncal valley
+La Rioja|rioja
+Teruel
+Guijuelo
+Jabugo
+Canary Islands|canaries
+Mallorca|majorca
+Catalonia|cataluna|catalunya
+Alicante
+Jijona|xixona
+Andalusia|andalucia
+Málaga
+Calasparra
+Porto|oporto
+Lisbon
+Belém
+Aveiro
+Madeira
+São Jorge
+Serra da Estrela
+Alentejo
+Elvas
+# ---- Germany, Austria, Switzerland, the Low Countries, Scandinavia
+Bavaria
+Nuremberg|nurnberg
+Munich
+Thuringia
+Swabia
+Westphalia
+Braunschweig|brunswick germany
+Leipzig
+Dresden
+Lübeck
+Aachen
+Düsseldorf
+Königsberg|kaliningrad
+Kiel
+Holstein|schleswig holstein
+Spreewald
+Battenberg
+Salzburg
+Tyrol|tirol|south tyrol
+Zurich
+Basel
+Graubünden|grisons
+Appenzell
+Fribourg
+Simmental|simme valley
+Tilsit|sovetsk
+Flanders
+Ardennes
+Herve
+Chimay
+Zeeland
+Leiden|leyden
+Leerdam
+Maasdam
+Friesland|frisia
+Texel
+Jarlsberg
+Västerbotten
+Karelia
+# ---- central and eastern Europe, the Caucasus
+Kraków|cracow
+Białystok|bialystok
+Toruń
+Prague
+Karlovy Vary|karlsbad|carlsbad
+Olomouc
+Bratislava
+Debrecen
+Szeged
+Kalocsa
+Sibiu
+Riga
+Tula
+Vologda
+Muscovy
+Crimea|krim
+Baltic Sea|baltic
+Caspian Sea|caspian
+Adjara|adjaria|ajaria
+Circassia
+# ---- Greece, Turkey and the Middle East
+Kalamata
+Chios
+Zakynthos|zante
+Smyrna|izmir
+Adana
+Şanlıurfa|sanliurfa|urfa
+Gaziantep|antep
+Kahramanmaraş|maras
+Bursa
+Kasaba|turgutlu|casaba
+Aleppo
+Jerusalem
+Jaffa
+Ashkelon|ascalon
+Nablus
+Acre|akko|akka
+Shiraz
+Tabriz
+Khorasan
+Damietta
+Nile|river nile|nile river
+# ---- India and its neighbours
+Kashmir
+Bengal
+Mysore|mysuru
+Hyderabad
+Malabar|malabar coast
+Tellicherry|thalassery
+Nilgiri|nilgiris|nilgiri hills
+Chettinad
+Bikaner
+Guntur
+Nagaland|naga
+Patna
+Peshawar
+Kabul
+# ---- China, Japan, Korea and south-east Asia
+Canton|guangzhou|guangdong
+Shanghai
+Chongqing
+Lanzhou
+Yangzhou
+Nanjing|nanking
+Fujian|hokkien
+Yunnan
+Manchuria
+Hong Kong
+Zhenjiang|chinkiang
+Jinhua
+Hami
+Longjing|dragon well
+Wuyi Mountains|wuyi|wuyishan
+Pu'er|pu erh
+Qimen|keemun
+Hokkaido
+Sapporo
+Okinawa
+Nagasaki
+Hakata|fukuoka
+Kumamoto
+Matsusaka
+Uji
+Yubari
+Fuji|mount fuji|fujisaki
+Jeonju
+Chuncheon
+Andong
+Pyongyang
+Jeju|jeju island
+Si Racha|sriracha|sri racha
+Penang
+Malacca|melaka
+Sarawak
+Sumatra
+Padang
+Lampung|lampong
+Muntok
+Banten|bantam
+Manila
+Saigon|ho chi minh city
+Hue
+Kampot
+# ---- Africa, the Indian Ocean and the Pacific
+Réunion|ile bourbon|bourbon island
+Tahiti
+Yirgacheffe
+Harar
+Barbary Coast|barbary
+Tasmania
+Queensland
+Sydney
+Balmain
+Moreton Bay
+Coffin Bay
+Murray River|murray
+Kakadu
+Illawarra
+Bowen
+Jarrahdale
+Canterbury
+Bluff
+# ---- Mexico, the Caribbean and South America
+Puebla
+Oaxaca
+Veracruz
+Tampico
+Chihuahua
+Cotija
+Baja California|baja
+Blue Mountains|blue mountain
+Trinidad|trinidad and tobago
+Moruga
+Barbados
+Demerara
+Santos
+Pará
+Minas Gerais|minas
+Huancayo
+Salta
+Patagonia
+Greenland

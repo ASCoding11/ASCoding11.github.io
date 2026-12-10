@@ -2,29 +2,152 @@ list: rhcake
 # Curated answers for the list "rhcake" (bank file l-rhcake.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   198 | Name a word that rhymes with CAKE
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhcake prints them).
 # Then: node tools/curate.js check rhcake
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the short -ake words, then break and steak, then the everyday
+# compounds.
+make
+bake
+take
+--- 3
+lake
+snake
+wake
+shake
+rake
+fake
+break
+--- 10
+steak
+brake
+mistake
+flake
+stake
+quake
+sake
+ache
+awake
+cupcake
+pancake
+drake
+jake
+remake
+toothache
+heartache
+fruitcake
+shortcake
+outbreak
+daybreak
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+jailbreak
+heartbreak
+retake
+intake
+forsake
+keepsake
+namesake
+partake
+cornflake
+backache
+earache
+bellyache
+overtake
+undertake
+birthday cake
+wedding cake
+hotcake
+wide awake
+spring break
+piece of cake
+double take
+hake
+slake
+pattycake
+beefsteak
+teacake
+carrot cake
+chocolate cake
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+earthquake
+snowflake
+milkshake
+rattlesnake
+cheesecake
+handshake
+headache
+stomachache
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on.
+opaque
+sheikh
+kittiwake
+mandrake
+sweepstake
+clambake
+johnnycake
+deepfake
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+sheikh|sheik|shaikh
+pattycake|pat a cake|patacake|patty cake
+stomachache|stomach ache|tummy ache|tummyache
+headache|head ache
+toothache|tooth ache
+heartache|heart ache
+bellyache|belly ache
+backache|back ache
+sweepstake|sweepstakes
+cornflake|corn flake
+snowflake|snow flake
+earthquake|earth quake
+cupcake|cup cake
+pancake|pan cake
+cheesecake|cheese cake
+# ---- ache, fake, drake, crake
+earache|ear ache
+deepfake|deep fake
+sheldrake
+corncrake
+# ---- cake
+birthday cake
+wedding cake
+carrot cake
+chocolate cake
+christmas cake
+angel food cake|angel cake
+funnel cake
+bundt cake
+layer cake
+rice cake|ricecake
+fishcake|fish cake
+crab cake|crabcake
+mooncake|moon cake
+piece of cake
+# ---- snake
+garter snake
+grass snake
+sea snake
+coral snake
+corn snake
+milk snake
+# ---- break, brake, steak, take
+tiebreak|tie break
+spring break
+lunch break
+coffee break
+parking brake
+footbrake|foot brake
+cheesesteak|cheese steak
+give and take
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

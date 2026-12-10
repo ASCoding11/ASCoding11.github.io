@@ -2,29 +2,187 @@ list: rhrain
 # Curated answers for the list "rhrain" (bank file l-rhrain.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   199 | Name a word that rhymes with RAIN
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhrain prints them).
 # Then: node tools/curate.js check rhrain
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the short -ain and -ane words, then the homophones, then the
+# everyday verbs in -ain.
+train
+plane
+pain
+--- 3
+brain
+chain
+main
+lane
+cane
+gain
+drain
+--- 10
+stain
+grain
+mane
+again
+vein
+vain
+crane
+sprain
+strain
+sane
+pane
+plain
+explain
+complain
+remain
+contain
+spain
+jane
+reign
+rein
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+insane
+maine
+dane
+wane
+vane
+bane
+slain
+lain
+obtain
+maintain
+sustain
+campaign
+terrain
+domain
+refrain
+restrain
+detain
+retain
+regain
+attain
+abstain
+disdain
+humane
+mundane
+arcane
+ordain
+feign
+deign
+propane
+membrane
+methane
+sugarcane
+candy cane
+twain
+swain
+ukraine
+wayne
+shane
+zane
+lorraine
+elaine
+profane
+urbane
+germane
+inane
+cain
+kane
+constrain
+ascertain
+pertain
+octane
+butane
+keychain
+unchain
+seaplane
+aeroplane
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+hurricane
+airplane
+entertain
+champagne
+cellophane
+novocaine
+windowpane
+migraine
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on.
+weathervane
+scatterbrain
+legerdemain
+chow mein
+skein
+romaine
+wolfsbane
+charlemagne
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+thane|thegn
+aeroplane|aero plane
+airplane|air plane|paper airplane|paper plane|jet plane
+weathervane|weather vane|wind vane|windvane
+# ---- gases, like the propane and butane the list has
+methane
+# ---- brain, train, chain, grain, drain, lane
+harebrain|hare brain
+peabrain|pea brain
+freight train
+bullet train
+steam train
+wagon train
+powertrain|power train
+cross train|crosstrain
+potty train|toilet train
+keychain|key chain
+food chain|foodchain
+daisy chain
+ball and chain
+whole grain|wholegrain
+brain drain
+storm drain
+memory lane
+fast lane
+bike lane
+candy cane|candycane
+plain jane
+spaceplane|space plane
+appertain
+# ---- food
+chow mein|chowmein
+lo mein|lomein
+# ---- well-known names (the list already has Spain, Maine, Jane, Dane and Cain)
+Ukraine
+Bahrain
+Lorraine
+Elaine
+Wayne
+Shane
+Zane
+Dwayne|duane
+Blaine
+Great Dane
+Mark Twain
+Charlemagne
+Champlain|lake champlain
+Aquitaine
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Data answers that do not end in the sound of "rain": both end in a weak "sun".
+boatswain
+coxswain
+# a drug
+ibogaine
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+spain|Spain
+maine|Maine
+jane|Jane
+dane|Dane
+cain|Cain

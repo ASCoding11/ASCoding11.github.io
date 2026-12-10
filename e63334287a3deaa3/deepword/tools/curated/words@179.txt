@@ -4,3 +4,11 @@ prompt: 179 | Name a word with a double O
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+bassoon
+hullabaloo
+cockatoo
+bloodhound
+bookworm
+cahoots
+buffoon
+gooseberry

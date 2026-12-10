@@ -4,3 +4,11 @@ prompt: 186 | Name a word that ends in -er
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+harbinger
+cliffhanger
+colander
+dulcimer
+rapier
+pewter
+interloper
+oleander

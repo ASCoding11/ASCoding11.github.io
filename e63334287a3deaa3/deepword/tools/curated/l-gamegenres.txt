@@ -1,0 +1,383 @@
+list: gamegenres
+# Curated answers for the list "gamegenres" (bank file l-gamegenres.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   584 | Name a type (genre) of video game
+# An open-ended list: the big genres, their named sub-genres, the kinds of sports, simulation and puzzle game, the
+# ways of playing (co-op, PvP, single player), the settings people use as a type (zombie, war, space) and the
+# kinds players name on Roblox and phones. Every [add] is a term players and stores really use for a kind of game.
+# Then: node tools/curate.js check gamegenres
+
+[said]
+# What people say first: guns, cars and the three letters, then the shelf labels of a game shop.
+shooter
+racing
+rpg
+--- 3
+platformer
+sports
+action
+adventure
+fighting
+puzzle
+horror
+--- 10
+strategy
+battle royale
+simulation
+survival
+sandbox
+open world
+mmo
+multiplayer
+party game
+arcade
+co-op
+tycoon
+rhythm
+stealth
+tower defense
+obby
+card game
+story game
+action adventure
+building
+--- 30
+# Past here an answer scores 70: kinds of game most players could name, but few say first.
+third-person shooter
+action rpg
+real-time strategy
+endless runner
+driving
+dance
+cooking
+mystery
+farming sim
+fitness
+cozy game
+dress up
+trivia
+fantasy
+sci-fi
+idle game
+educational
+vr
+roleplay
+board game
+word game
+crafting
+exploration
+jrpg
+hack and slash
+beat em up
+kart racer
+city builder
+life sim
+point and click
+turn-based strategy
+match three
+monster collecting
+pet sim
+flight simulator
+hero shooter
+indie
+mobile game
+zombie
+war
+space
+pvp
+single player
+minigames
+parkour
+soccer
+basketball
+dungeon crawler
+side scroller
+dating sim
+hide and seek
+physics game
+wrestling
+skateboarding
+golf
+fishing
+superhero
+casual
+retro
+online
+
+[lure]
+# The words players reach for to sound like they know games.
+metroidvania
+soulslike
+roguelike
+moba
+visual novel
+walking simulator
+bullet hell
+gacha
+
+[gem]
+# Real shelf names few can produce: explore, expand, exploit, exterminate; playing a god over tiny people; lobbing
+# shells across a hill; toy figures you stand on a portal; the shooter that moves you along a track; the game
+# you win by typing fast; the shooter you aim with a plastic gun; and the sneaky first-person games where every
+# problem has five solutions.
+4x
+god game
+artillery game
+toys-to-life
+rail shooter
+typing game
+light gun shooter
+immersive sim
+
+[deep]
+
+[add]
+# ---- shooters
+Bullet Hell|danmaku|bullet hell shooter
+Twin-Stick Shooter|twin stick
+Rail Shooter|on rails shooter|on-rails shooter
+Light Gun Shooter|light gun|lightgun|light gun game
+Looter Shooter|looter
+Arena Shooter
+Boomer Shooter|retro fps|retro shooter
+Military Shooter|military fps
+Cover Shooter|cover based shooter
+Space Shooter
+Top-Down Shooter|top down shooter|top down
+Run and Gun|run n gun
+Shooting Gallery
+# ---- action and platform
+Side Scroller|side scrolling|sidescroller|side scrolling game|2d side scroller
+Puzzle Platformer
+3D Platformer|3d platform game
+2D Platformer|2d platform game
+Precision Platformer|hard platformer
+Collectathon|collect a thon
+Cinematic Platformer
+Parkour|parkour game|free running
+Platform Fighter|smash clone
+Arena Fighter|arena brawler
+Character Action|spectacle fighter|stylish action
+Musou|warriors game|1 vs 1000
+Boss Rush
+Dungeon Crawler|dungeon crawl|dungeon game
+Survivors-like|bullet heaven|horde survival|vampire survivors like
+Monster Hunting|hunting action|monster hunter like
+Vehicular Combat|car combat|combat racing
+Mech Game|mecha|mech|giant robot game
+Tank Game|tank battle
+Air Combat|dogfighting|flight combat|combat flight simulator
+Naval Combat|ship battle|naval warfare
+Rage Game|rage games
+Climbing Game|climbing
+Friendslop
+# ---- adventure and story
+Story Game|story driven|narrative|narrative game|story mode|story rich|narrative adventure|story
+Interactive Movie|fmv|full motion video|interactive film|fmv game
+Graphic Adventure
+Choose Your Own Adventure|choices matter|branching story|choice game
+Episodic Adventure|episodic
+Puzzle Adventure
+Dating Sim|dating simulator|dating game|romance
+Otome|otome game
+Survival Crafting|survival craft|open world survival craft
+Psychological Horror
+Mascot Horror
+Alternate Reality Game|arg
+# ---- role-playing
+Tactical RPG|strategy rpg|srpg|trpg|tactics rpg
+CRPG|computer rpg
+Western RPG|wrpg
+Turn-Based RPG|turn based rpg
+Open World RPG
+MUD|multi user dungeon
+# ---- strategy
+4X|4x strategy
+God Game|god sim|god simulator
+Artillery Game|artillery
+Wargame|war game|war simulation
+Real-Time Tactics|rtt
+Turn-Based Tactics|tactics|tactical
+Colony Sim|colony simulator|colony management
+Base Building|base builder
+Factory Game|automation|factory builder|factory sim|automation game
+Collectible Card Game|ccg|tcg|trading card game|digital card game
+# ---- simulation
+Vehicle Simulator|vehicle simulation|vehicle sim
+Driving Simulator|driving sim|truck simulator|truck sim|bus simulator
+Train Simulator|train sim|train game
+Space Sim|space simulator|space flight sim|space trading
+Sim Racing|racing sim|racing simulator
+Job Simulator|work simulator|job sim
+Medical Sim|surgery simulator|doctor game|hospital game|surgery game
+Time Management|restaurant game|time management game
+Social Sim|social simulation
+Physics Sandbox|physics sandbox game
+Interior Design|decorating|home design|house design|decorating game|design game
+Makeover|makeover game|makeup game
+Fishing|fishing game|fishing sim
+Hunting|hunting game|hunting sim
+Raising Sim|raising simulator
+# ---- sports and racing
+Soccer|football|football game|soccer game|fifa
+Basketball|basketball game
+Baseball|baseball game
+American Football|nfl|american football game|gridiron
+Hockey|hockey game|ice hockey
+Golf|golf game|mini golf|minigolf
+Tennis|tennis game
+Wrestling|wrestling game|wwe
+Boxing|boxing game
+Skateboarding|skating|skate game|skateboarding game|skater
+Snowboarding|snowboarding game|skiing
+Extreme Sports
+Bowling|bowling game
+Pool|billiards|snooker|pool game
+Arcade Racing|arcade racer
+Street Racing|street racer|drag racing|drifting
+Rally|rally racing|off road racing|rallying
+Motorcycle Racing|bike racing|motocross|dirt bike
+Futuristic Racing|anti gravity racing|hover racing
+Demolition Derby|destruction derby
+# ---- puzzle and casual
+Falling Block Puzzle|falling block|block puzzle|tetris like
+Tile Matching|tile matching game|tile match
+Physics Puzzle
+Logic Puzzle|logic game|brain teaser
+Sokoban|block pushing|box pushing
+Jigsaw|jigsaw puzzle|jigsaw puzzles
+Sudoku
+Maze|maze game|mazes
+Brain Training|brain game|brain games
+Bubble Shooter|bubble pop|bubble popper
+Merge Game|merge
+Brick Breaker|breakout clone|block breaker|breakout
+Snake Game|snake
+Solitaire|patience
+Mahjong|mahjong solitaire
+Hyper-Casual|hypercasual
+Casual|casual game
+Minigames|minigame collection|mini games|minigame|mini game collection
+Game Show|quiz show
+Drawing Game|drawing|art game|coloring|colouring|painting game
+Typing Game|typing
+Programming Game|coding game|coding
+Karaoke|singing game|singing
+# ---- ways of playing
+PvP|player vs player|player versus player|versus|competitive
+PvE|player vs environment
+Single Player|singleplayer|solo|one player|campaign
+Local Multiplayer|couch multiplayer|split screen|splitscreen
+Asymmetric Multiplayer|asymmetrical|asymmetric|asymmetrical multiplayer|1v4
+Online|online game|online multiplayer|live service
+Hide and Seek|prop hunt|hide n seek
+Augmented Reality|ar|ar game|location based game|location based
+Toys-to-Life|toys to life game
+Audio Game
+# ---- where it runs and who makes it, said as a type
+Indie|indie game|indie games|independent
+Mobile Game|mobile|phone game|mobile games|app game
+Browser Game|flash game|io game|web game|browser games|flash games
+Retro|retro game|8 bit|16 bit|pixel game
+# ---- settings people name as a type
+Zombie|zombie game|zombie survival|zombies|zombie shooter
+War|war games|military|military game|world war game
+Space|space game|space exploration|space games
+Superhero|superhero game|super hero
+Western|cowboy game|wild west
+Post-Apocalyptic|post apocalypse|apocalypse|post apocalyptic game
+Cyberpunk
+Historical|history game|historical game
+Medieval|medieval game|knights
+Pirate|pirate game|pirates
+Anime|anime game|anime fighting
+Crime|gangster game|crime game|gta clone
+Dinosaur|dinosaur game|dino game
+# ---- more ways to say genres the list has
+shooter|shooting|shooting game|shooters|first person|gun game|shoot|shooter game|fps game
+platformer|platforming|platformers|jump and run|platform games
+rpg|role play game|rpgs|role-playing|rpg game
+racing|race|car game|car racing|racing games|car games|racer
+puzzle|puzzles|puzzler|puzzle games
+fighting|fighter|fighting games|fight|1v1 fighter|versus fighter
+sports|sport|sports games|sport game
+adventure|adventure game|adventure games
+action|action game|action games
+strategy|strategy game|strategy games
+battle royale|battle royal|br|last man standing
+simulation|simulators|simulation game|sims|simulator game
+sandbox|sandbox game|creative|free build|open sandbox
+survival|survival game|survival games
+horror|scary|horror game|scary game|horror games|jump scare
+open world|open world game|free roam|openworld|free roaming
+mmo|massively multiplayer|mmos|massively multiplayer online
+moba|multiplayer online battle arena|battle arena
+rhythm|music|rhythm games|guitar game|band game
+party game|party games
+stealth|stealth game|sneaking|stealth action
+roguelike|rogue like|rogue lite|rogue|roguelikes
+tower defense|td|tower defense game
+real-time strategy|real time strategy game
+endless runner|infinite runner|auto runner|running game
+arcade|arcade game|arcade style
+tycoon|business sim|business simulation|management sim|tycoon game|management game
+co-op|coop|co op|couch co-op|team game|cooperative game
+multiplayer|multi player|multiplayer game
+action adventure|action-adventure game
+metroidvania|metroid like|search action
+turn-based strategy|tbs|turn based game|turn-based
+card game|card games|cards|card battler|roguelike deckbuilder|deck building
+visual novel|vn|kinetic novel
+point and click|point and click adventure|point n click|point & click
+text adventure|interactive fiction|text based|text game|text based game
+idle game|incremental|incremental game|clicker game|idle clicker|afk game
+match three|match-3 game|match 3 puzzle
+trivia|quiz game|trivia game
+educational|edutainment|learning game|learning|math game|educational game
+beat em up|brawler|beat em ups|beat-em-up
+hack and slash|hack n slash|slasher
+soulslike|soulsborne|souls
+jrpg|japanese rpg|japanese role playing game
+action rpg|arpg|action role playing
+third-person shooter|tps|third person|3rd person shooter
+city builder|city sim|city building game|town builder
+farming sim|farm game|farming game|farm sim|farming simulator
+life sim|life simulator|life game|sims like
+flight simulator|flying game|plane game|flying|flight
+walking simulator|walking sim
+shoot em up|shoot-em-up|shmups|scrolling shooter
+vr|vr game|virtual reality game
+hero shooter|class based shooter
+gacha|gacha game|hero collector
+kart racer|kart game|go kart|mario kart like|karting
+dance|dancing|dance game|dancing game
+fitness|exercise|workout|exergame|exercise game|workout game
+hidden object|hidden objects|hidden object game|seek and find
+escape room|escape game|escape|room escape
+word game|word games|word puzzle|crossword|spelling game|word search
+obby|obbies|obstacle course game
+roleplay|rp|role play|roleplay game
+monster collecting|monster catching|pokemon like|creature collecting|monster tamer
+crafting|crafting game|craft
+exploration|exploring|exploration game
+mystery|detective game|murder mystery|whodunit
+board game|board games|digital board game|chess|tabletop
+fantasy|fantasy game|magic
+sci-fi|scifi|sci fi|sci fi game
+building|builder|building game|construction game
+driving|driving game
+cooking|cooking game|baking|restaurant sim
+dress up|fashion|dress up game|fashion game|dressup
+pet sim|pet game|pet simulator|animal game|pet raising
+sports management|football manager|manager game|sports manager
+extraction shooter|extraction
+tactical shooter|tactical fps|milsim
+auto battler|autobattler|auto chess
+grand strategy|grand strategy game
+immersive sim|immersive simulator
+social deduction|imposter game|among us like|mafia game|werewolf game
+cozy game|cozy games|cosy|cosy game|wholesome game|relaxing game
+
+[drop]
+
+[show]

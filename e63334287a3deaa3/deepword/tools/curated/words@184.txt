@@ -4,3 +4,11 @@ prompt: 184 | Name a word that ends in -ck
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+hemlock
+lumberjack
+potluck
+ransack
+turtleneck
+piggyback
+bailiwick
+woodchuck

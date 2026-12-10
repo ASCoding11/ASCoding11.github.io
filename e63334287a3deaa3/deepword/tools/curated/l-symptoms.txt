@@ -130,7 +130,7 @@ vomiting|throw up|puke|puking up|being sick to your stomach|barfing|barf|spewing
 nausea|nauseated|queasiness|feeling queasy|sick to your stomach|nausia|nasea|feeling nauseous
 rash|rashes|skin rash|red rash|a rash
 chills|the chills|shivery|shiver|feeling shivery|cold chills|shaking chills|rigors
-tiredness|feeling tired|fatigued|exhausted|no energy|low energy|worn out|lethargy|lethargic|feeling drained|always tired
+tiredness|loss of energy|sleeping all day|feeling tired|fatigued|exhausted|no energy|low energy|worn out|lethargy|lethargic|feeling drained|always tired
 dizziness|feeling dizzy|dizzy spells|dizzyness|woozy|woozy feeling
 diarrhea|the runs|diarrea runs|loose stools|upset bowels|dirrhea|diahrrea|diarrhoea runs
 stuffy nose|stuffed nose|stuffed up nose|blocked up nose|congested|stuffiness|bunged up|stuffy
@@ -139,7 +139,7 @@ earache|ear pain|sore ear|ear hurts|earaches
 toothache|tooth pain|sore tooth|toothaches
 itching|itchiness|itchy skin|scratching|itches
 swelling|swollen|puffiness|swollen lymph nodes|swollen neck|puffy|swell|swollen glands in the neck
-pain|hurting|soreness|it hurts|throbbing|sharp pain|dull ache|stabbing pain|throbbing pain|shooting pain
+pain|hurting|soreness|sore|it hurts|throbbing|sharp pain|dull ache|stabbing pain|throbbing pain|shooting pain
 sweating|sweaty|sweating a lot|perspiring|perspiration|excessive sweating
 loss of appetite|no appetite|not eating|lost appetite|not wanting to eat|poor appetite|off your food
 loss of taste|cant taste|cant smell|no taste|no sense of smell|losing your sense of smell|lost sense of taste
@@ -235,7 +235,7 @@ Blocked ears|plugged ears|muffled hearing|ears feel blocked|clogged ears|ear pre
 Chest tightness|tight chest|tightness in the chest|chest congestion|chesty|heavy chest|congested chest
 Chesty cough|rattling chest|rattly chest|wet cough|phlegmy cough|productive cough|rattly cough|barking cough|whooping cough sound|persistent cough|cough that wont go away
 Coughing up blood|blood when you cough
-Rapid breathing|fast breathing|breathing fast|panting|hyperventilating|shallow breathing
+Rapid breathing|heavy breathing|fast breathing|breathing fast|panting|hyperventilating|shallow breathing
 Trouble swallowing|difficulty swallowing|painful swallowing|hurts to swallow|pain when swallowing|cant swallow|hard to swallow
 Swollen throat|lump in the throat|tight throat|throat swelling|closing throat
 Tickle in the throat|tickly throat|frog in your throat|clearing your throat|throat clearing
@@ -249,14 +249,14 @@ Painful urination|burning when you pee|pain when peeing|hurts to pee|stinging wh
 Dry heaving|retching|gagging|dry heaves|heaving
 # ---- skin
 Cold sores|cold sore|fever blister|fever blisters|sore on the lip
-Sores|open sores|skin sores|ulcer on the skin|scabs
+Open sores|skin sores|skin ulcers|ulcer on the skin|scabs|weeping sores
 Blue lips|blue fingertips|bluish lips|lips turning blue|blue skin
 Chapped lips|cracked lips|dry lips
 Dark circles|dark circles under the eyes|bags under the eyes|eye bags|dark rings under the eyes
 Puffy face|swollen face|puffy eyes|swollen eyes|swollen eyelids|puffy eyelids|swollen lips
 Itchy scalp|dandruff|flaky scalp
 Brittle nails|weak nails|ridged nails|splitting nails
-Pus|oozing|weeping sore|yellow pus
+Pus|oozing|yellow pus
 Warm skin|skin hot to the touch|hot skin|burning skin|skin feels hot
 Sunken eyes|hollow eyes
 Spots in the mouth|white patches in the mouth|white tongue|coated tongue|furry tongue|white spots in the throat

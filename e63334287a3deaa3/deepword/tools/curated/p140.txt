@@ -1,30 +1,190 @@
 list: ~140
-# Curated answers for the list "~140" (bank file p140.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Teas. One prompt uses the list:
 #   140 | Name a kind of tea
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~140 prints them).
-# Then: node tools/curate.js check ~140
+# True teas, herbal and fruit infusions, milk teas, iced teas, national tea customs and the brands people name as
+# a kind (the list already counted Lipton and Twinings). The word "tea" is not dropped from what a player types,
+# so every answer carries its "... tea" form, and the data's "Jasmine tea" style doubles are folded in.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class would say, most said first.
+green tea
+black tea
+chamomile
+--- 3
+earl grey
+peppermint
+chai
+iced tea
+sweet tea
+english breakfast
+lemon
+--- 10
+jasmine
+oolong
+matcha
+bubble tea
+herbal tea
+ginger
+white tea
+hibiscus
+lipton
+hong kong milk tea
+thai tea
+raspberry tea
+peach tea
+honey tea
+arnold palmer
+decaf
+fruit tea
+lavender
+sleepytime
+hot tea
+--- 30
+masala chai
+cinnamon
+turmeric
+ginseng
+berry tea
+apple tea
+spearmint
+twinings
+celestial seasonings
+tazo
+tetley
+arizona
+snapple
+assam
+ceylon
+echinacea
+licorice
+dandelion
+afternoon tea
+cream tea
+chrysanthemum
+lemongrass
+barley tea
+orange pekoe
+irish breakfast tea
+pg tips
+yorkshire tea
+builders tea
+instant tea
+matcha latte
+tea bag
+loose leaf tea
+blueberry tea
+mango tea
+rose tea
+vanilla tea
+detox tea
+nettle
+moroccan mint
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The answers people reach for to sound like a tea person or to be funny: the fizzy fermented one, the gourd
+# one from Argentina, the South African red one, the aged one, the smoky one, the "champagne of teas", the
+# vanilla Earl Grey latte and the cocktail with no tea in it.
+kombucha
+yerba mate
+rooibos
+pu erh
+lapsang souchong
+darjeeling
+london fog
+long island iced tea
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real and findable: Tibet's salty yak butter tea, Japan's green tea with toasted rice, the green tea rolled
+# into pellets, the flower tea that turns from blue to purple with lemon, Malaysia's "pulled" tea, the smoky
+# blend named for camel trains, Japan's roasted green tea and Kashmir's pink salted tea.
+butter tea
+genmaicha
+gunpowder tea
+butterfly pea
+teh tarik
+russian caravan
+hojicha
+kashmiri chai
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# ---- the data's doubles folded in, and more spellings for answers the list already has
+green tea|green teas|grean tea|gren tea|ocha|o cha|japanese green tea|chinese green tea|green tea with honey|lemon green tea|decaf green tea|hot green tea|iced green tea|te verde|thé vert|gruner tee
+black tea|black teas|plain tea|regular tea|kocha|hong cha|blak tea|plain black tea|normal tea|tea|te negro|thé noir|schwarztee|cuppa|a cuppa
+chamomile|chamomile tea|camomile|camomile tea|chamomille|chamomile flower tea|manzanilla|te de manzanilla|chamomile lavender|camomille|kamillentee|chamomile honey|camomile flowers|chammomile|chamomile vanilla
+earl grey|earl gray|earl gray tea|bergamot tea|earl grey creme|cream earl grey|earl grey cream|early grey|earl gray creme|earl grey black tea|decaf earl grey|earl
+chai|chai tea|cha|chaa|chay|chai spice|vanilla chai|chai tea bags|indian tea|indian chai|chai spice tea
+peppermint|peppermint tea|mint tea|pepermint|peppermint herbal tea|pepper mint tea|fresh mint tea|menthe|pfefferminztee|te de menta|peppermint leaf tea|pepermint tea
+english breakfast|breakfast tea|english tea|english breakfast blend|english breakfest|english breakfast black tea|british tea|british breakfast tea
+oolong|oolong teas|wu long|wulong|oolong milk tea|oo long|ulong|oolong cha|formosa oolong|taiwanese oolong|chinese oolong
+matcha|matcha green tea|ceremonial matcha|macha|matcha powder tea|iced matcha|matcha milk tea|usucha|koicha|matcha green tea powder
+jasmine|jasmine tea|jasmine green tea|jasmin tea|jasmine pearls|jasmine pearl tea|jasmine dragon pearls|jasmin|sanpin cha|moli hua cha|jasmine flower tea|jasmine milk tea
+ginger|ginger tea|ginger root tea|fresh ginger tea|lemon ginger|lemon ginger tea|ginger lemon tea|honey ginger tea|ginger honey tea|ginger turmeric tea|adrak chai|ginger chai|gingembre|te de jengibre|ginger root
+lemon|lemon tea|tea with lemon|lemon black tea|iced lemon tea|lemon iced tea|nimbu chai|dong ling cha|hong kong lemon tea|hot lemon tea|lemon zinger|te con limon
+hibiscus|hibiscus tea|sorrel|sorrel tea|agua de jamaica|jamaica|karkade|bissap|zobo|roselle tea|red zinger|hibiscus flower tea|flor de jamaica tea|hibiscus iced tea|te de jamaica
+rooibos|roobios|rooibus|red rooibos|green rooibos|red bush tea|vanilla rooibos|rooibos chai|roibos|rooibos herbal tea|redbush|red tea rooibos
+white tea|white teas|white peony|bai cha|white tea leaves|whte tea
+iced tea|iced teas|unsweetened iced tea|unsweet tea|unsweetened tea|iced black tea|cold tea|ice t|iced t|cold brew tea|icetea|freshly brewed iced tea|fresh brewed iced tea|te helado|eistee
+sweet tea|southern sweet tea|sweet iced tea|sweetened tea|sweet t|mcdonalds sweet tea|sweetened iced tea|sweettea|es teh manis|es teh|teh manis|southern tea|sweet ice tea
+bubble tea|bubble milk tea|boba drink|bubble teas|bobba|tapioca milk tea|pearl tea|tra sua|trà sữa|zhenzhu naicha|boba pearl tea|bubbletea|black sugar boba
+darjeeling|darjeeling tea|darjeeling black tea|first flush darjeeling|second flush darjeeling|darjiling|darjeling|darjeeling first flush
+assam|assam black tea|asam tea|assam chai|assamese tea
+ceylon|ceylon tea|ceylon black tea|sri lankan tea|sri lanka tea|dimbula|uva tea|nuwara eliya tea|ceylon orange pekoe
+lapsang souchong|lapsang|lapsang souchong tea|lapsang suchong|smoked tea|smoky tea|zhengshan xiaozhong|lapsang soochong|smoked black tea
+pu erh|pu-erh|puerh|pu er|pu erh tea|puerh tea|pu-erh tea|pu er tea|ripe puerh|raw puerh|sheng puerh|shou puerh|pu erh cake|puer cha|bo lei|po lei
+genmaicha|genmaicha tea|brown rice green tea japanese|popcorn tea|genmai tea|toasted rice tea|roasted rice tea|genmaicha green tea
+sencha|sencha green tea|japanese sencha|sen cha
+hojicha|hojicha tea|roasted green tea|hoji cha|hojicha latte|houjicha latte|japanese roasted tea
+gyokuro|gyokuro tea|gyokuro green tea|shade grown tea
+bancha|bancha tea|ban cha|japanese bancha
+kukicha|kukicha tea|twig tea|stem tea|bocha|kuki cha|stalk tea
+yerba mate|yerba mate tea|mate tea|yerba|chimarrao|chimarrão|mate cocido|yerba matte|yerba maté|mate de coca free yerba|yerba mate latte
+lavender|lavender tea|lavander tea|lavender chamomile|lavender flower tea|lavendar tea|lavender earl grey
+lemongrass|lemongrass tea|lemon grass tea|lemon grass|fever grass tea|fever grass|te de limon|te limon|serai tea|erva principe
+echinacea|echinacea tea|echinecea tea|echinacea herbal tea|coneflower tea
+nettle|nettle tea|stinging nettle tea|nettle leaf tea|nettles tea
+dandelion|dandelion tea|dandelion root tea|dandelion leaf tea|roasted dandelion root tea|dandilion tea
+licorice|licorice tea|licorice root tea|liquorice tea|liquorice|licorice root|liquorice root tea
+cinnamon|cinnamon tea|cinnamon spice tea|cinnamon stick tea|te de canela|canela|gyepi cha|hot cinnamon spice|cinnamon bark tea
+turmeric|turmeric tea|turmeric ginger tea|golden milk|turmeric latte|golden tea|tumeric tea|haldi tea|golden milk tea
+ginseng|ginseng tea|insam cha|korean ginseng tea|red ginseng tea|ginsing tea
+barley tea|barley|roasted barley|bori cha|mugi cha|korean barley tea|japanese barley tea|damai cha
+corn tea|roasted corn tea|oksusucha|korean corn tea|corn
+buckwheat tea|buckwheat|sobacha|roasted buckwheat tea|tartary buckwheat tea|ku qiao cha
+butterfly pea|butterfly pea tea|butterfly pea flower tea|blue tea butterfly pea|butterfly pea flower|blue pea tea|anchan tea|nam dok anchan|blue flower tea|bunga telang tea
+chrysanthemum|chrysanthemum tea|juhua cha|ju hua cha|gukhwacha|chrysanthemum flower tea|kek fa cha|guk fa cha|chrysanthemum honey tea
+osmanthus|osmanthus tea|gui hua cha|osmanthus oolong|sweet osmanthus tea|osmanthus flower tea
+tieguanyin|tie guan yin|iron goddess|iron goddess of mercy|ti kuan yin|tieguanyin tea|tie guan yin tea|iron buddha|tit kwun yum
+da hong pao|big red robe|dahongpao|da hong pao tea|big red robe tea|dahongpao tea
+longjing|longjing tea|dragon well tea|west lake dragon well tea|dragonwell|long jing|lung ching|dragon well green tea|xihu longjing
+silver needle|silver needle white tea|yin zhen|silver needles
+keemun|keemun tea|qimen|qimen hongcha|keemun black tea|keemun hao ya
+yunnan|yunnan tea|dianhong|yunnan black tea|dian hong|yunnan gold|yunnan red|golden yunnan
+nilgiri|nilgiri tea|blue mountain tea|nilgiri black tea|nilgiris tea
+masala chai|masala tea|masala chai tea|spiced chai|karak chai|karak tea|kadak chai|chai masala|spiced milk tea|indian spiced tea|iced chai latte|chai tea latte|dirty chai|masala chai latte
+kashmiri chai|noon chai|pink tea|gulabi chai|sheer chai|kashmiri pink tea|kashmiri tea|pink chai|nun chai|namkeen chai|shir chai
+thai tea|thai milk tea|cha yen|cha thai|thai iced milk tea|thai orange tea|chayen|thai tea boba
+hong kong milk tea|silk stocking milk tea|pantyhose tea|lai cha|hk milk tea|milk teas|nai cha|hong kong tea|hk style milk tea|classic milk tea
+teh tarik|pulled tea|teh tarek|malaysian pulled tea|teh tarik tea|the tarik
+london fog|london fog latte|earl grey latte|london fog tea latte|earl grey tea latte|vanilla earl grey latte
+arnold palmer|half and half|half tea half lemonade|iced tea lemonade|tea and lemonade|lemonade iced tea|arnie palmer|arnold palmers|half lemonade half iced tea|lemonade tea
+lipton|lipton tea|liptons|lipton ice tea|lipton iced tea|lipton yellow label|lipton black tea|lipton brisk tea bags
+twinings|twinings tea|twinnings|twining|twinings of london
+tetley|tetley tea|tetleys|tetly
+yorkshire tea|yorkshire|yorkshire gold|yorkshire tea gold|taylors of harrogate|yorkshire red
+pg tips|pg|pg tips tea|pgtips
+tazo|tazo tea|tazo chai|tazo passion|tazo zen
+celestial seasonings|celestial|celestial tea|celestial seasonings tea
+sleepytime|sleepy time tea|sleepytime tea|sleepy time|sleep tea|bedtime tea|nighttime tea|night time tea|sleepy tea|sleepytime extra|nighty night tea
+builders tea|builder s tea|builders brew|builders|tea with milk|milky tea|tea with milk and sugar|strong tea with milk|a brew|proper brew|white tea with sugar british
+cream tea|cream teas|devon cream tea|cornish cream tea|devonshire tea
+afternoon tea|high tea|afternoon teas|low tea|afternoon tea blend|royal tea
+kombucha|kombucha tea|booch|kombutcha|kambucha|kumbucha|jun kombucha|jun tea|hard kombucha|kombucha drink
+moroccan mint|moroccan mint tea|maghrebi mint tea|tunisian mint tea|algerian mint tea|atay|mint green tea|moroccan tea|the a la menthe|thé à la menthe|nana tea|shai bil nana|north african mint tea|moroccan mint green tea
+touareg|touareg tea|tuareg tea|tuareg|sahara tea|desert tea
+apple tea|apple cinnamon tea|apple cinnamon|turkish apple tea|elma cayi|elma çayı|apple spice tea|cinnamon apple spice|apple herbal tea
+fruit tea|fruit teas|fruity tea|fruit infusion|fruchtetee|früchtetee|mixed fruit tea|tropical tea|tropical fruit tea|fruit iced tea|citrus tea
+berry tea|berry teas|wild berry tea|mixed berry tea|wild berry zinger|berry blend tea|forest fruits tea|very berry tea|berry
+decaf|decaf tea|decaffeinated tea|decaf black tea|caffeine free tea|decaffeinated|decaff tea|no caffeine tea
+herbal tea|herbal teas|tisane|tisanes|herb tea|herbal infusion|infusion|herbal blend|herbal tisane|krautertee|kräutertee

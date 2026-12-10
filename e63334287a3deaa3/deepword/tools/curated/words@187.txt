@@ -4,3 +4,11 @@ prompt: 187 | Name a word that ends in -nk or -ng
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+lemming
+inkling
+ginseng
+gosling
+chipmunk
+diphthong
+dumpling
+sapling

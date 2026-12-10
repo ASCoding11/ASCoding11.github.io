@@ -4,3 +4,11 @@ prompt: 182 | Name a word with a double S
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+albatross
+croissant
+gossamer
+colossus
+sassafras
+crevasse
+narcissus
+watercress

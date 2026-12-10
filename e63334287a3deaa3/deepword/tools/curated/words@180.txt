@@ -4,3 +4,11 @@ prompt: 180 | Name a word with a double E
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+banshee
+buccaneer
+smithereens
+wildebeest
+filigree
+lychee
+bittersweet
+puppeteer

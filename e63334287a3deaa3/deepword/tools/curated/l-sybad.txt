@@ -1,0 +1,340 @@
+list: sybad
+# Curated answers for the list "sybad" (bank file l-sybad.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   219 | Name a word that means BAD
+# BAD has many everyday senses and each is let in: poorly made, evil, badly behaved, harmful, unpleasant, serious
+# (a bad cut), gone off (bad milk), unwell or sore (a bad back), sorry (feeling bad) and fake (a bad cheque).
+# Then: node tools/curate.js check sybad
+
+[said]
+# What a class writes first: terrible, awful, horrible, then evil and mean, then the yuck words.
+terrible
+awful
+horrible
+--- 3
+evil
+poor
+nasty
+mean
+rotten
+naughty
+wicked
+--- 10
+gross
+disgusting
+wrong
+dreadful
+lousy
+horrid
+not good
+unpleasant
+harmful
+lame
+rubbish
+trash
+garbage
+cruel
+crummy
+vile
+foul
+pathetic
+horrendous
+negative
+--- 30
+# Past here an answer scores 70: well known, written first by few.
+yucky
+icky
+spoiled
+sour
+rude
+unhealthy
+dangerous
+useless
+worthless
+hopeless
+weak
+sick
+ill
+guilty
+serious
+severe
+appalling
+inferior
+sinful
+mischievous
+disobedient
+badly behaved
+unlucky
+unfortunate
+horrific
+miserable
+ghastly
+hideous
+toxic
+cheap
+unacceptable
+faulty
+villainous
+malicious
+mediocre
+cruddy
+wretched
+sorry
+off
+shoddy
+no good
+
+[lure]
+# The big words that feel like a find and are on half the sheets.
+atrocious
+abysmal
+heinous
+egregious
+deplorable
+abominable
+despicable
+diabolical
+
+[gem]
+# Real, a pleasure to remember, and within reach.
+nefarious
+dastardly
+execrable
+ropey
+naff
+beastly
+rancid
+grotty
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+spoiled|spoilt|gone off|gone bad|turned
+off|off colour|off color
+rotten|rotten to the core
+yucky|yukky|yuck
+icky|ick
+trash|trashy
+garbage|garbagey
+rubbish|rubbishy
+subpar|sub par|below par|under par|not up to par|not up to scratch|not up to snuff
+substandard|below standard|sub standard
+bum|bum deal
+# ---- poorly made, badly done
+Not good|not great|not so good|not very good|not so great
+No good
+Low quality|poor quality|low grade
+Second rate|second class
+Third rate
+Cheap
+Junky
+Sloppy
+Slipshod
+Amateurish
+Incompetent
+Inept
+Unsatisfactory
+Imperfect
+Flawed
+Unsound
+Weak
+Feeble
+Wanting
+Lacking
+Useless
+Hopeless
+Worthless
+Pitiful
+Lamentable
+Laughable
+Dismal
+Indifferent
+Negative
+# ---- the horror words
+Horrid
+Horrendous
+Horrific
+Horrifying
+Frightful
+Shocking
+Abominable
+Execrable
+Disgraceful
+Shameful
+Disastrous
+Catastrophic
+Calamitous
+Nightmarish
+Hellish
+# ---- evil
+Mean
+Cruel
+Vicious
+Immoral
+Unethical
+Corrupt
+Crooked
+Dishonest
+Criminal
+Nefarious
+Iniquitous
+Malevolent
+Base
+Low
+Depraved
+Wrongful
+Dishonorable|dishonourable
+Unprincipled
+Unscrupulous
+Shady
+Black hearted|blackhearted
+Sinister
+Dark
+Diabolical|diabolic
+Devilish
+Demonic
+Fiendish
+Monstrous
+Abhorrent
+Despicable
+Contemptible
+Reprehensible
+Detestable
+Loathsome
+Hateful
+Damnable
+Dastardly
+Infernal
+Ungodly
+Unholy
+# ---- badly behaved
+Badly behaved|ill behaved|misbehaving|misbehaved
+Disobedient
+Mischievous
+Unruly
+Wayward
+Defiant
+Rude
+Bratty
+Undisciplined
+Troublesome
+Delinquent
+# ---- bad for you
+Damaging
+Detrimental
+Injurious
+Hurtful
+Destructive
+Dangerous
+Unhealthy
+Unwholesome
+Toxic
+Poisonous
+Noxious
+Deleterious
+Ruinous
+Pernicious
+Adverse
+# ---- unpleasant
+Disagreeable
+Unwelcome
+Undesirable
+Regrettable
+Unfortunate
+Unlucky
+Unfavorable|unfavourable
+Inauspicious
+Inconvenient
+Inopportune
+Troubling
+Distressing
+Upsetting
+Gloomy
+Bleak
+Tough
+Rough
+Hard
+Revolting
+Repulsive
+Repugnant
+Repellent
+Sickening
+Nauseating
+Odious
+Obnoxious
+Objectionable
+Offensive
+Distasteful
+Unsavory|unsavoury
+Unpalatable
+Displeasing
+Stinking
+Rank
+# ---- a bad cut, a bad mistake
+Serious
+Severe
+Grave
+Critical
+Acute
+Grievous
+# ---- food gone bad
+Rancid
+Putrid
+Moldy|mouldy
+Decayed
+Stale
+Curdled
+Tainted
+Contaminated
+Addled
+# ---- a bad back, feeling bad
+Ill
+Sick
+Unwell
+Poorly
+Under the weather
+Sore
+Painful
+Aching
+Injured
+Hurt
+Gammy
+Guilty|guilt ridden
+Ashamed
+Remorseful
+Regretful
+Contrite
+Conscience stricken
+# ---- a bad cheque, bad language
+Invalid
+Counterfeit
+Fake
+Bogus
+Phony|phoney
+Fraudulent
+Dud
+Vulgar
+Crude
+Coarse
+Profane
+# ---- slang and regional: British, Australian, American
+Naff
+Duff
+Ropey|ropy
+Grotty
+Pants
+Manky
+Minging
+Dodgy
+Iffy
+Chronic
+Beastly
+The pits
+For the birds
+Wack|whack
+Janky
+Grody
+Mid
+Shonky
+Crook

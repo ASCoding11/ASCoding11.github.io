@@ -1,16 +1,125 @@
 list: allanimals
 inherit: animals birds sea reptiles amphibians insects farm safari australia arctic rainforest nocturnal bigcats
 # Curated answers for the list "allanimals" (bank file l-allanimals.js), in our own words. How this file works is at the
-# top of tools/curate.js. The list is what the 35 "Name an animal that starts with A" (letters, lengths, patterns)
-# prompts use: 87-103 and 497-514. prompts.js makes it out of the lists on the "inherit:" line (and "moreanimals",
-# which has no bank file and so no curated file): their said lines are merged in after this file's own, line 1 of
-# each, then line 2, and their lures, gems, adds, drops and shown names come too.
+# top of tools/curate.js. The list is what the 35 "Name an animal that starts with A" (letters, lengths, endings,
+# "with a Z in its name" ...) prompts use: 87-103 and 497-514. prompts.js makes it out of the lists on the "inherit:"
+# line (and "moreanimals", which has no bank file and so no curated file): their said lines are merged in after
+# this file's own, line 1 of each, then line 2, and their lures, gems, adds, drops and shown names come too.
 #
-# This file has no said lines of its own ON PURPOSE. Its own lines would come before every inherited line, so "hen"
-# written here would outrank "horse" under H. What people say for "an animal" is in l-animals.txt (the everyday
-# animals of every kind, 300 lines), and that order is the order here. A letter prompt that needs a better order,
-# or its own Seafloor finds, gets a prompt file (l-allanimals@92.txt, l-allanimals@503.txt).
+# EVERY prompt on this list has a filter, and every one has its own prompt file (l-allanimals@87.txt ...) with its
+# own said order, lures and Seafloor finds. So this file only has to do three things:
+#   1. [said] gives the list a sane start: the thirty everyday animals in the order l-animals.txt has them (the
+#      merged order would start dog, eagle, shark, snake ..., one line from each component list in turn), and after
+#      them the answers the component lists call lures.
+#   2. [lure] names the list's own eight: the same eight as "Name an animal". The component lists bring 59 lures
+#      between them (each has its own eight), far too many for one list: an answer this file ranks under [said] is
+#      no longer a lure here, so the other 51 sit past place 30 and score 70 unless a prompt file says more. A
+#      prompt file makes the ones that are the clever pick for ITS letter a lure again (at most eight each).
+#   3. [deep] lists the hand-written answers that really are deep.
+# Gems: the component lists bring 60, and a few are a gem in one list and something else in another (kakapo, potoo,
+# hoatzin and tawny frogmouth are gems twice over, tuatara is a reptile lure and a nocturnal gem, colugo and
+# olinguito are under [deep] here). None of that reaches a player: a prompt whose file has a [gem] section uses only
+# its own gems, and all 35 do.
 # Then: node tools/curate.js check allanimals
+
+[said]
+# The first thirty are l-animals.txt's first thirty, in its order.
+dog
+cat
+lion
+--- 3
+elephant
+tiger
+horse
+giraffe
+monkey
+bear
+cow
+--- 10
+pig
+zebra
+fish
+bird
+rabbit
+snake
+shark
+wolf
+panda
+penguin
+dolphin
+whale
+fox
+mouse
+sheep
+chicken
+duck
+frog
+kangaroo
+turtle
+--- 30
+# The component lists' lures that are not this list's eight (see 2. above): everyday ones first.
+llama
+peacock
+ostrich
+lemur
+emu
+kiwi
+alpaca
+honey badger
+dodo
+kookaburra
+cuttlefish
+horseshoe crab
+sea cucumber
+anglerfish
+megalodon
+mantis shrimp
+blobfish
+cassowary
+sugar glider
+fennec fox
+serval
+caracal
+clouded leopard
+liger
+sabertooth
+mandrill
+african wild dog
+thylacine
+tuatara
+thorny devil
+frilled lizard
+basilisk
+gharial
+titanoboa
+dik dik
+bilby
+numbat
+quoll
+lyrebird
+kinkajou
+harpy eagle
+tarsier
+aye aye
+quetzal
+slow loris
+bush baby
+pallas cat
+sand cat
+shoebill
+secretary bird
+blue footed booby
+
+[lure]
+# The list's own eight: what a player reaches for to be clever when asked for any animal at all.
+platypus
+axolotl
+narwhal
+capybara
+quokka
+pangolin
+okapi
+aardvark
 
 [deep]
 # prompts.js gives these weight 3 or 4, so without a line here each would sit on the said list after the curated
@@ -179,3 +288,52 @@ fishing spider
 goliath birdeater
 banana spider
 wandering spider
+
+[drop]
+# Spellings the data hung on the wrong animal. Each one let a different creature in under an everyday name (often
+# through a letter filter, at 70 points and shown as the wrong animal): a catfish as the panda, a butterfly as the
+# peacock, porcupinefish as the hedgehog, needlefish as the swordfish, horned frogs as the horned lizard, a sheepdog
+# as a wrasse. Where the real animal has its own answer the spelling goes back to it under [add].
+panda|panda corydoras
+peacock|european peacock butterfly
+hedgehog|spot fin porcupinefish|spotted percupine fish|spotted porcupine|spotted porcupinefish
+beluga|european sturgeon|giant sturgeon|great sturgeon
+eel|congo
+swordfish|agujon|green gar|harvest pike|northern needlefish
+gila monster|ozempic monster
+fruit bat|flying fox carp
+salmon|rainbow runner|striped fish|tabio|jamaica weakfish|jamaican weakfish|mongolar drummer|southern weakfish|bangamarymother|green weakfish|rockhead bashaw|barbel drum|petota
+horned lizard|long nosed horned frog|borneon horned frog|large horned frog|malayan horned frog
+herring|protestant|split|herron|melker|mattie
+sardine|atlantic anchoveta|bocon|tarpon fry|toothless anchovy|whalebone anchovy
+catfish|brown large eyed croaker|reef croaker|barbu threadfin|sevenfingered threadfin|chinese nose
+moray eel|double tooth soldierfish
+caspian tiger|culo mojao
+bearded dragon|jew lizard
+surgeonfish|cape dory|new zealand dory|american john dory|buckler dory|john dorgy|sailfin dory|silver john dory|silvery john dory|cape john dory
+new zealand banded wrasse|kelpie
+nurse shark|slender bamboo shark|ridge back shark|ridgeback catshark|ridgebacked bamboo shark
+black widow|black brotula
+turbot|sargassum triggerfish|sargussum triggerfish
+pollock|atlantic horse mackerel|common scad|european horse mackerel|western horse mackerel|japanese horse mackerel
+whiting|sand tilefish|law croaker
+bulldog|bulldog fish|tana bulldog|monteiris bulldog
+hyrax|cape white seabream
+ringtail|ocean surgeonfish|grey doctorfish|ocean surgeon|ocean tang
+parrotfish|two tone wrasse|bluehead wrasse|bluntheaded wrasse|island hogfish
+grouper|gorean snapper|pink snapper
+snapper|silk
+bream|satin
+flounder|butt
+buckeye|pansies|commodores
+
+[add]
+# The names the drops above took off the wrong animal, given to the right one.
+Kelpie|australian kelpie
+needlefish|northern needlefish
+horned frog|long nosed horned frog|malayan horned frog|large horned frog
+beluga sturgeon|great sturgeon|giant sturgeon
+horse mackerel|atlantic horse mackerel|european horse mackerel|japanese horse mackerel|common scad
+peacock butterfly|european peacock butterfly
+bamboo shark|slender bamboo shark
+wrasse|bluehead wrasse

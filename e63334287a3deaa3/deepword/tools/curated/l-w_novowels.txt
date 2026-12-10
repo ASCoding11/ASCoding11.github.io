@@ -124,6 +124,25 @@ Sphynx|sphynx
 Kyrgyz|kyrgyz
 Styx|styx
 Nyx|nyx
+# ---- forms the bank left out: build.js folded each into its plural or singular twin, which a word prompt (exact
+# spelling only) then never accepts. Worked out with the game's own rule code. Each is a spelling of its twin.
+by|bys
+hyp|hyps
+dry|drys
+byrl|byrls
+ghyll|ghylls
+glycyl|glycyls
+myrrh|myrrhs
+rynd|rynds
+synch|synchs
+syph|syphs
+typp|typps
+wynd|wynds
+wynn|wynns
+wyn|wyns
+xylyl|xylyls
+xyst|xysts
+# ---- end of the folded forms
 
 [drop]
 # crude slang for an illness: not for a school game

@@ -2,30 +2,508 @@ list: cereal
 # Curated answers for the list "cereal" (bank file l-cereal.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   119 | Name a breakfast cereal
-#   694 | Name a breakfast cereal with an animal, a colour or a shape in its name   (filter tiger|bear|monkey|toucan|rabbit|bee|honey|coco|golden|gold|red|blue|berry|loops|hoops|rings|stars|puffs|pops|flakes|squares|shreddies|wheels|o s|os$|cheerio|frog|bird|lion|elephant|gorilla|panda|koala|penguin|shark|dino|unicorn|cap n|captain|count|lucky|trix|krispies|bran)
-# One answer per line, in any spelling the list accepts (node tools/curate.js show cereal prints them).
-# Then: node tools/curate.js check cereal
+#   694 | Name a breakfast cereal with an animal, a colour or a shape in its name   (its own file, l-cereal@694.txt)
+# Open-ended: boxed cereals from anywhere, the plain kinds (granola, bran flakes) and the hot ones (oatmeal,
+# grits). The list was strong on the US and UK shelves and on 1980s oddities; the adds are the store-brand bag
+# cereals, the tie-in boxes of the last few years, the health-aisle brands and the breakfast bowls of the rest
+# of the world. Then: node tools/curate.js check cereal
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class says, most said first.
+cheerios
+frosted flakes
+lucky charms
+--- 3
+froot loops
+cinnamon toast crunch
+cap n crunch
+rice krispies
+honey nut cheerios
+cocoa puffs
+corn flakes
+--- 10
+fruity pebbles
+trix
+raisin bran
+frosted mini wheats
+apple jacks
+reeses puffs
+cookie crisp
+honey bunches of oats
+special k
+cocoa pebbles
+life
+kix
+chex
+corn pops
+golden grahams
+oatmeal
+granola
+wheaties
+cocoa krispies
+honeycomb
+--- 30
+# Past here an answer scores 70: known to most of the room, said by few.
+shredded wheat
+krave
+crunch berries
+all bran
+bran flakes
+muesli
+cream of wheat
+grits
+weetabix
+coco pops
+crunchy nut
+shreddies
+fiber one
+total
+kashi
+special k red berries
+instant oatmeal
+rice chex
+corn chex
+wheat chex
+honey nut chex
+cinnamon chex
+chocolate chex
+chocolate cheerios
+multigrain cheerios
+apple cinnamon cheerios
+frosted cheerios
+cinnamon life
+nesquik cereal
+weetos
+golden nuggets
+sugar puffs
+fruit and fibre
+nutri grain
+wheat biscuits
+multigrain hoops
+honey stars
+franken berry
+boo berry
+golden crisp
+peanut butter crunch
+crispix
+smores cereal
+chocolate lucky charms
+chocolate frosted flakes
+marshmallow mateys
+tootie fruities
+basic 4
+great grains
+oatmeal squares
+cracklin oat bran
+porridge oats
+steel cut oats
+puffed rice
+magic spoon
+malt o meal
+quaker oats
+kellogg's
+nature valley
+cascadian farm
+natures path
+kashi go lean
+chocapic
+raisin nut bran
+oatmeal crisp
+smacks
+pops
+rice krispies treats cereal
+cinnabon cereal
+chips ahoy cereal
+pop tarts cereal
+eggo cereal
+sour patch kids cereal
+oreo puffs
+bran chex
+corn bran
+oat bran
+farina
+cream of rice
+coco shreddies
+frosted shreddies
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "nobody will say this" picks that a good part of the room says.
+grape nuts
+count chocula
+oreo os
+waffle crisp
+french toast crunch
+oops all berries
+alpha bits
+honey smacks
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Boxes with a story: the sitcom neighbour's O's, the two-bag Mario and Zelda box, the sprinkle-covered stars,
+# the flavour South Korea voted for in 2004 and got sixteen years later, the propeller-headed alien, the A-Team
+# box Pee-wee poured, the little king with the big spoon, and the hot-pink flakes.
+urkel os
+nintendo cereal system
+sprinkle spangles
+chex green onion
+quisp
+mr t cereal
+king vitaman
+pink panther flakes
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+cheerios|plain cheerios|original cheerios|regular cheerios|cheerios original|cheerioes|cherioes|toasted oats|toasted os|oat os|happy os|toasty os|tasteeos
+frosted flakes|frosted flaks|tony the tiger cereal|kelloggs frosted flakes|kelloggs frosties|sucrilhos|corn frosty|corn frost|frosted corn flakes|frostys
+froot loops|froot loop|fruit loops cereal|fruit rings|fruit whirls|fruit spins|fruity os|toucan sam cereal|fruit loupes
+lucky charms|lucky charms marshmallows|lucky charmz|luckey charms|marshmallows and stars|magically delicious
+cinnamon toast crunch|cinamon toast crunch|cinnamon toast cruch|cinnimon toast crunch|cinnamon crunch|cinnamon toasters|cinnamon squares|cinnamon crunch squares|canela toast crunch
+rice krispies|rice crispy|rice krispy|rice crispie cereal|crispy rice|crisp rice|crisped rice|snap crackle pop|kelloggs rice krispies|rice crisps
+corn flakes|corn flake|plain corn flakes|kellogs cornflakes|kellogs corn flakes|toasted corn flakes|maizoro corn flakes
+cap n crunch|cap n crunch original|captn crunch|captain crunch cereal|capn crunch original|cap and crunch|captian crunch|capitan crunch
+honey nut cheerios|honey nut cherrios|honeynut cherios|honey nut os|honey nut scooters|honey nut toasted oats
+cocoa puffs|coco puffs cereal|cocoa puffs brownie crunch|coco puff|cuckoo for cocoa puffs
+trix|trix yogurt cereal|classic trix|trix fruity shapes|triks
+frosted mini wheats|frosted mini wheat|mini wheat|frosted shredded wheat|frosted mini spooners|mini spooners|frosted wheat squares|little bites mini wheats
+raisin bran|two scoops raisin bran|kelloggs raisin bran|post raisin bran|raisen bran|raisin brand|total raisin bran
+apple jacks|apple jack|aple jacks|cinnamon jacks|apple zings|apple dapples
+honey bunches of oats|honey bunches of oats with almonds|honey bunch of oats|honey bunches oats|hbo cereal|honey bunches of oats almonds
+life|original life|life original|quaker life|life cereal original
+kix|kix original|berry berry kix|honey kix
+reeses puffs|reeses cereal|reeses pieces cereal|reese s puffs|resses puffs|reeses puff
+cookie crisp|cookie crisp original|cooky crisp|chocolate chip cookie cereal|cookie cereal
+golden grahams|golden grams|gold grahams
+special k|special k original|kelloggs special k|special kay
+chex|chex original|plain chex
+corn pops|corn pop|korn pops
+cocoa pebbles|cocoa pebble|chocolate pebbles
+fruity pebbles|fruity pebbels|fruty pebbles|flintstones cereal|fruity pebles|marshmallow fruity pebbles
+wheaties|wheeties|breakfast of champions
+granola|granola clusters|homemade granola|crunchy granola|oat clusters|granolla|low fat granola|quaker natural granola|100% natural granola
+oatmeal|oat meal|oatmeel|hot oatmeal|bowl of oatmeal|avena|overnight oats|baked oats|haferflocken|havregryn|oat porridge|porrige|poridge
+instant oatmeal|quaker instant oatmeal|oatmeal packets|instant oats|quick oats|maple and brown sugar oatmeal|instant porridge
+weetos|weetos chocolate|chocolate weetos
+nesquik cereal|nesquik chocolate cereal|nesquick cereal|nesquick
+golden nuggets|nestle golden nuggets
+fruit and fibre|fruit and fiber|fruit n fiber|kelloggs fruit n fibre
+sugar puffs|honey puffs|sanitarium honey puffs|honey puffed wheat
+nutri grain|nutri-grain cereal|kelloggs nutri grain
+special k red berries|special k strawberry|special k with strawberries|special k berries
+wheat biscuits|wheat bix|wheat biscuit cereal
+multigrain hoops|multigrain os|cheerio hoops
+honey stars|nestle honey stars
+grape nuts|grapenuts|grape nut|post grape nuts
+shredded wheat|shredded wheat biscuits|big biscuit shredded wheat|spoon size shredded wheat|shreded wheat|bitesize shredded wheat|nabisco shredded wheat
+cracklin oat bran|cracklin oat brand|crackling oat bran
+honeycomb|honey combs|honeycomb big bite|post honeycomb
+count chocula|count chocola|count chocula monster cereal|count choculah
+franken berry|franken berry cereal
+boo berry|booberry|boo berries
+waffle crisp|waffle crisps|post waffle crisp
+oreo os|oreo o s|oreos cereal|oreo cereal|golden oreo os
+krave|chocolate krave|krave chocolate|double chocolate krave
+honey smacks|dig em smacks|honey smack
+golden crisp|sugar bear cereal|super golden crisp|super golden crisp cereal
+alpha bits|alphabet cereal|alpha-bits cereal|letter cereal
+all bran|all-bran original|bran cereal|all bran buds
+bran flakes|bran flake|post bran flakes|kelloggs bran flakes|complete bran flakes|40% bran
+muesli|müsli|swiss muesli|mueslie|muesli mix|alpen muesli
+cream of wheat|creme of wheat|cream o wheat|semolina porridge|griessbrei|mannapuuro
+grits|hominy grits|corn grits|cheese grits|instant grits|grit
+weetabix|weet-bix|weetbix cereal|sanitarium weet bix|wheetabix|weatabix
+shreddies|original shreddies|nestle shreddies|post shreddies
+coco pops|coco pop|kelloggs coco pops|chocos|kelloggs chocos|choco krispies
+crunchy nut|kelloggs crunchy nut|crunchy nut clusters|honey nut corn flakes|honey nut cornflakes
+quaker oats|old fashioned oats|quaker old fashioned oats|quaker oatmeal|avena quaker
+malt o meal|malt-o-meal hot cereal|maltomeal
+kashi|kashi go lean crunch|kashi golean crunch
+cinnamon life|life cinnamon
+total|whole grain total|general mills total
+fiber one|fibre 1|fiber 1|fibre one
+smart start|kelloggs smart start
+crispix|crispix cereal original
+rice krispies treats cereal|rice krispie treats cereal|rice crispy treats cereal
+cocoa krispies|coco krispies cereal|cocoa crispies|cocoa rice krispies|chocolate rice krispies|cocoa krispys
+peanut butter crunch|peanut butter capn crunch|capn crunch peanut butter crunch|pb crunch
+crunch berries|capn crunch berries|captain crunch berries|crunchberries|capn crunch crunch berries|crunch berry
+oops all berries|all berries|capn crunch oops all berries|oops all berries cereal
+french toast crunch|french toast crunch original
+chocolate toast crunch|chocolate cinnamon toast crunch
+marshmallow mateys|marshmallow matey
+tootie fruities|tootie fruity|tooty fruities|tutti frutti cereal
+golden puffs|golden puffs cereal
+dyno bites|dyno-bites|fruity dyno bites|cocoa dyno bites|dino bites
+puffed rice|puffed rice cereal|quaker puffed rice|rice puffs|muri cereal
+porridge oats|scotts porage oats|scottish oats|scotch oats|jumbo oats
+steel cut oats|irish oats|irish oatmeal|pinhead oats|mccanns oatmeal|steel cut oatmeal
+harvest crunch|quaker harvest crunch
+vector|kelloggs vector
+sugar crisp|post sugar crisp
+cinnabon cereal|cinnabon bakery inspired cereal
+eggo cereal|eggo waffle cereal
+pop tarts cereal|pop tart cereal|pop-tarts crunch
+ohs|oh s|ohs cereal
+quisp|quisp and quake
+c 3pos|c3po cereal|c3pos|star wars cereal
+mr t cereal|mr t s cereal
+nintendo cereal system|nintendo cereal box|mario cereal 1988|zelda cereal
+pac man cereal|pacman cereal
+reptar crunch|reptar cereal|rugrats cereal
+nerds cereal|nerds candy cereal
+oatmeal squares|quaker oatmeal squares
+puffins|barbaras puffins|peanut butter puffins|cinnamon puffins
+natures path|natures path organic|flax plus|mesa sunrise|natures path flakes
+gorilla munch|envirokidz gorilla munch|envirokidz
+panda puffs|peanut butter panda puffs|envirokidz panda puffs
+koala crisp|envirokidz koala crisp
+magic spoon|magic spoon cereal
+catalina crunch|catalina crunch cereal
+three wishes|three wishes cereal
+kashi go lean|kashi go cereal
+wheat germ|kretschmer wheat germ|toasted wheat germ
+farina|farina cereal|hot farina
+maypo|maple oatmeal maypo
+cornmeal mush|cornmeal porridge|jamaican cornmeal porridge|corn mush|polenta porridge
+champorado|chocolate rice porridge|tsampurado
+bircher muesli|overnight muesli|swiss oatmeal
+chocapic|nestle chocapic|chocapic cereal
+estrelitas|estrellitas|nestle estrelitas
+koko krunch|nestle koko krunch|kokokrunch|koko crunch
+fitness|fitness flakes
+milo cereal|nestle milo cereal|milo balls cereal
+lion cereal|nestle lion cereal|lion caramel cereal
+ricicles|kelloggs ricicles
+jordans|jordans granola|jordans muesli
+dorset cereals|dorset cereals muesli
+weetabix minis|weetabix crispy minis|weetabix chocolate minis|mini weetabix
+oatibix|oatibix flakes
+special k red berries|red berry special k
+sprinkle spangles|sprinkle spangle
+hidden treasures|hidden treasure cereal
+cinnamon mini buns|mini buns cereal
+honey nut clusters|clusters cereal
+raisin nut bran|raisin and nut bran
+great grains|post great grains
+heart to heart|kashi heart to heart
+autumn wheat|kashi autumn wheat
+miel pops|kelloggs miel pops|honey nut loops|hunny bs
+choco pillows|nougat bits|nougat pillows|nuss nougat kissen|choco kissen|chocolate filled pillows
+honey smacks|sugar smacks|sugar smacks cereal
+post toasties|post toasties corn flakes
+coco wheats|cocoa wheats|coco wheats hot cereal
+cerelac|nestle cerelac|nestum|nestle nestum
+brinta|brinta pap
+crispy critters|crispy critters cereal post
+teenage mutant ninja turtles|ninja turtles cereal|tmnt cereal
+ghostbusters|ghostbusters cereal ralston
+donkey kong|donkey kong crunch|donkey kong junior cereal
+dunkaroos|dunkaroos cereal general mills
+chex green onion|green onion chex cereal|chex pa mat
+monster cereals|monster mash cereal
+
+# ---- store-brand and bag cereals
+Coco Roos|coco roos cereal
+Colossal Crunch|berry colossal crunch|colossal berry crunch
+Honey Buzzers|honey buzzers cereal
+Cocoa Bunnies|annies cocoa bunnies|annies cereal
+Berry Bunnies|annies berry bunnies
+
+# ---- newer boxes and tie-ins
+Very Berry Cheerios|berry cheerios
+Blueberry Cheerios
+Banana Nut Cheerios
+Cinnamon Cheerios
+Maple Cheerios
+Chocolate Peanut Butter Cheerios|peanut butter cheerios|chocolate pb cheerios
+Cheerios Oat Crunch|oat crunch cheerios|oat crunch
+Cheerios Protein|protein cheerios
+Peanut Butter Toast Crunch
+Apple Pie Toast Crunch
+Tiny Toast|blueberry tiny toast|strawberry tiny toast
+Cinnamon Toast Crunch Rolls|cinnamon toast crunch minis
+Blueberry Morning|post blueberry morning
+Cranberry Almond Crunch|post cranberry almond crunch
+Banana Nut Crunch|post banana nut crunch
+Marshmallow Pebbles
+Cinnamon Pebbles
+Dino Pebbles
+Birthday Cake Pebbles|cupcake pebbles
+Unicorn cereal|kelloggs unicorn cereal|unicorn froot loops
+Caticorn cereal|caticorn
+Baby Shark cereal|kelloggs baby shark cereal
+Minecraft Creeper Crunch|minecraft cereal|creeper crunch
+Super Mario cereal|mario cereal|super mario cereal kelloggs
+Pokemon cereal|pokémon cereal|pikachu cereal
+SpongeBob SquarePants cereal|spongebob cereal
+Scooby-Doo cereal|scooby doo cereal|scooby snacks cereal
+Green Slime cereal|nickelodeon green slime cereal|slime cereal
+Jif Peanut Butter cereal|jif cereal
+Nutter Butter cereal
+Peeps cereal
+Thin Mints cereal|girl scouts thin mints cereal|girl scout cookie cereal
+Oatmeal Creme Pies cereal|little debbie oatmeal creme pies cereal|little debbie cereal
+Cosmic Brownies cereal|little debbie cosmic brownies cereal
+Honey Bun cereal|hostess honey bun cereal
+Donettes cereal|hostess donettes cereal
+Hershey's Kisses cereal|hersheys kisses cereal
+Kit Kat cereal|kitkat cereal
+Dunkin' cereal|dunkin cereal|dunkin donuts cereal
+Wendy's Frosty cereal|frosty cereal
+Elf on the Shelf cereal|elf cereal
+Carmella Creeper|carmella creeper cereal
+Sweet Dreams|post sweet dreams
+Snoop Cereal|snoop loopz|snoop dogg cereal
+Christmas Crunch|capn crunch christmas crunch
+Halloween Crunch|capn crunch halloween crunch
+Cotton Candy Crunch|capn crunch cotton candy crunch
+Sprinkled Donut Crunch|capn crunch sprinkled donut crunch|donut crunch
+Chocolatey Crunch|capn crunch chocolatey crunch|chocolate capn crunch|choco crunch
+Wild Berry Froot Loops
+Frosted Flakes with marshmallows|marshmallow frosted flakes
+Banana Creme Frosted Flakes|banana frosted flakes
+Coco Pops Moons and Stars|moons and stars
+Special K Vanilla Almond|vanilla almond special k
+Special K Chocolatey Delight|chocolate special k|special k chocolate
+Special K Protein|protein special k
+Special K Fruit and Yogurt|special k yogurt
+Honey Nut Cheerios Medley Crunch|medley crunch
+
+# ---- older boxes people still bring up
+Bill and Ted's Excellent Cereal|bill and teds cereal
+E.T. cereal|et cereal
+Gremlins cereal
+Strawberry Shortcake cereal
+Cabbage Patch Kids cereal
+Rainbow Brite cereal
+Jurassic Park Crunch|jurassic park cereal|jurassic world cereal
+Homer's Cinnamon Donut cereal|simpsons cereal|homers cinnamon donut cereal
+Spider-Man cereal|spiderman cereal
+Shrek cereal|shreks cereal
+Powerpuff Girls cereal
+Pro Stars|pro stars cereal|gretzky cereal
+OJ's|ojs cereal
+Frosty O's|frosty os
+Quangaroos
+Vanilly Crunch|capn crunch vanilly crunch
+Dinky Donuts
+Powdered Donutz|donutz cereal
+Circus Fun|circus fun cereal
+Body Buddies
+Country Corn Flakes
+Team Cheerios
+Millenios
+Nut and Honey Crunch O's
+Sugar Sparkled Flakes
+Kellogg's Concentrate|concentrate cereal
+Uncle Sam cereal|uncle sam
+
+# ---- the health aisle
+Ezekiel cereal|ezekiel 4:9 cereal|food for life cereal|sprouted grain cereal
+Purely Elizabeth|purely elizabeth granola
+KIND granola|kind healthy grains
+Bob's Red Mill|bobs red mill muesli|bobs red mill oats|10 grain hot cereal
+Seven Sundays|seven sundays muesli
+OffLimits|off limits cereal
+Lovebird|lovebird cereal
+Schoolyard Snacks|schoolyard snacks cereal
+Love Crunch|natures path love crunch
+Erewhon Crispy Brown Rice|erewhon cereal|crispy brown rice
+Barbara's Shredded Wheat|barbaras bakery
+Wheat bran|unprocessed bran|millers bran
+Puffed kamut|puffed millet|puffed corn|arrowhead mills puffed
+Mom's Best|moms best cereal
+Dinosaur Eggs oatmeal|dino eggs oatmeal|quaker dinosaur eggs|dinosaur egg oatmeal
+Baby cereal|gerber cereal|infant cereal|pablum|baby rice cereal|baby oatmeal
+
+# ---- Britain, Ireland and Canada
+Surreal|surreal cereal
+Bear Alphabites|alphabites
+Rude Health|rude health granola
+Lizi's granola|lizis
+Mornflake|mornflake oats
+Flahavan's|flahavans oats|flahavans porridge
+Kellogg's Wheats|blueberry wheats|apricot wheats
+Coco Pops Croc Prints|croc prints
+Advantage|weetabix advantage
+Red River cereal|red river hot cereal
+Sunny Boy cereal|sunny boy
+Rogers Porridge Oats|rogers oats
+
+# ---- Europe
+Cruesli|quaker cruesli
+Kölln|kolln haferflocken|koelln muesli|kolln musli
+Vitalis|dr oetker vitalis|vitalis knuspermusli
+Mymuesli
+Seitenbacher|seitenbacher muesli
+Kalaspuffar
+Guldkorn|ota guldkorn
+Solgryn|ota solgryn
+Elovena
+Rugfras
+Kellogg's Extra|extra pepites|kelloggs extra muesli
+Kasha|buckwheat porridge|grechka|buckwheat kasha
+Hercules oats|gerkules|herkules kasha
+
+# ---- Latin America
+La Lechera Flakes|lechera flakes
+Carlos V cereal|cereal carlos v
+Maizoro
+Granvita
+Nescau cereal|nescau
+Snow Flakes|snow flakes nestle
+Moça Flakes|moca flakes
+Farinha Láctea|farinha lactea
+
+# ---- Asia, Africa and the Pacific
+Frugra|fruit granola|calbee frugra|furugura|calbee granola
+Genmai Flakes|brown rice flakes|kelloggs genmai flakes
+Ciscorn|cisco ciscorn
+Corn Flight|post corn flight
+Bagrry's|bagrrys muesli
+Masala oats|saffola masala oats|saffola oats
+Daliya|dalia|broken wheat porridge|lapsi
+Jungle Oats|jungle oats porridge
+ProNutro|pro nutro
+Maltabella|maltabella porridge
+Mabele|mabele meal|sorghum porridge
+Mealie pap|mieliepap|maize porridge|pap
+Morvite
+Otees|bokomo otees
+Golden Morn|nestle golden morn
+Nasco Corn Flakes|nasco
+Tom Brown|tom brown porridge
+Hausa koko|koko porridge|millet porridge
+Uji|uji porridge
+Temmy's|temmys cereal
+Vita Brits
+Weeties
+Ricies|sanitarium ricies
+Skippy Cornflakes|sanitarium skippy cornflakes
+Light 'n' Tasty|light n tasty
+Uncle Tobys|uncle tobys oats|uncle tobys plus
+Carman's|carmans muesli
+Hubbards|hubbards muesli
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Not breakfast cereals: a chicken coating, a chocolate snack, and three entries nobody can place.
+shake 'n bake
+mugi choco
+plus
+eterna
+piti mi
+# Second copies of answers the list already has.
+cheerios multigrain
+fruity freakies
+super golden crisp
+sugar smacks
+# A spelling that names two cereals at once (Sir Grapefellow is its own answer).
+baron von redberry|sir grapefellow and baron von redberry
 
 [show]
-# A better name to show for an answer: answer|Shown Name
+force|Force (wheat flakes)
+batman|Batman cereal
+ghostbusters|Ghostbusters cereal
+teenage mutant ninja turtles|Teenage Mutant Ninja Turtles cereal
+donkey kong|Donkey Kong cereal
+pep|Pep (Kellogg's)

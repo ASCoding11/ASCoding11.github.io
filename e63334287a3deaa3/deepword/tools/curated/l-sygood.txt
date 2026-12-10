@@ -1,0 +1,398 @@
+list: sygood
+# Curated answers for the list "sygood" (bank file l-sygood.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   218 | Name a word that means GOOD
+# GOOD has many everyday senses and each is let in: well made, morally right, well behaved, skilled, kind,
+# enjoyable, healthy, tasty, valid, suitable.
+# Then: node tools/curate.js check sygood
+
+[said]
+# What a class writes first: great, nice, awesome, then the other praise words, then the other senses of good.
+great
+nice
+awesome
+--- 3
+amazing
+fine
+excellent
+wonderful
+fantastic
+cool
+kind
+--- 10
+okay
+super
+terrific
+decent
+brilliant
+incredible
+outstanding
+fabulous
+perfect
+lovely
+sweet
+pleasant
+positive
+superb
+marvelous
+splendid
+neat
+fun
+well behaved
+tasty
+--- 30
+# Past here an answer scores 70: common enough, written first by few.
+delicious
+helpful
+magnificent
+phenomenal
+exceptional
+solid
+honest
+moral
+healthy
+skilled
+talented
+yummy
+epic
+rad
+dope
+top notch
+first class
+acceptable
+satisfactory
+stellar
+beautiful
+right
+fair
+polite
+generous
+spectacular
+sensational
+enjoyable
+grand
+wicked
+first rate
+sick
+lit
+fire
+remarkable
+admirable
+adequate
+superior
+worthy
+well
+quality
+glorious
+delightful
+friendly
+caring
+obedient
+useful
+swell
+ace
+
+[lure]
+# The dressed-up words that feel like a find and half the room writes.
+exquisite
+sublime
+superlative
+exemplary
+impeccable
+virtuous
+stupendous
+sterling
+
+[gem]
+# Real, a joy to remember, and within reach.
+copacetic
+hunky dory
+the bee's knees
+spiffing
+bonzer
+splendiferous
+supercalifragilisticexpialidocious
+tickety boo
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+okay|all right|alright|a ok|a okay|okey dokey
+brilliant|brill
+fabulous|fab|fabby
+marvelous|marvy
+rad|radical
+awesome|awsome|awesomesauce
+top notch|top drawer|top tier|top shelf|top flight|top class|top quality
+first rate|a1|a one|a 1|grade a
+first class|world class
+sweet|sweet as
+neat|neato
+dandy|jim dandy|fine and dandy
+ace|aces
+cool|kewl
+excellent|excellant
+# ---- well made, the best of its kind
+Perfect
+Superlative
+Supreme
+Sterling
+Exemplary
+Impeccable
+Flawless
+Ideal
+Quality|high quality|good quality
+Premium
+Prime
+Choice
+Select
+Top
+Tip top|tiptop
+Five star|5 star
+Blue ribbon
+Gold standard|gold star
+Award winning|prize winning|prize
+Champion
+Classic
+Vintage
+Consummate
+Peerless
+Matchless
+Unrivaled|unrivalled|unequaled|unequalled
+Unsurpassed
+Unbeatable
+Second to none
+Elite
+# ---- praise words
+Glorious
+Wondrous
+Spectacular
+Sensational
+Stupendous
+Gorgeous
+Beautiful
+Heavenly
+Divine
+Dreamy
+Super duper
+Splendiferous
+Fantabulous
+Supercalifragilisticexpialidocious
+Out of this world
+To die for
+The bee's knees|bees knees
+The cat's pyjamas|the cats pajamas|cats pyjamas|cats pajamas|the cat's meow|cats meow|the cat's whiskers|cats whiskers
+# ---- good enough
+Not bad|not too bad|not half bad
+Fair
+Tolerable
+Passable
+Respectable
+Reasonable
+Up to scratch|up to snuff|up to par|up to standard|up to the mark
+Well
+Fit
+# ---- morally good
+Righteous
+Honorable|honourable
+Noble
+Upright
+Upstanding
+Ethical
+Principled
+Just
+Trustworthy
+Saintly
+Angelic
+Pure
+Wholesome
+Blameless
+Right
+Proper
+Commendable
+Praiseworthy
+Laudable
+Meritorious
+Creditable
+Estimable
+# ---- well behaved
+Well behaved|behaved|good as gold|as good as gold
+Obedient
+Polite
+Well mannered|mannerly
+Courteous
+Dutiful
+Respectful
+# ---- good at something
+Skilled
+Skillful|skilful
+Talented
+Gifted
+Capable
+Able
+Competent
+Proficient
+Accomplished
+Expert
+Adept
+Adroit
+Deft
+Masterly
+Masterful
+Crack
+Handy
+# ---- kind
+Kindly
+Kind hearted|kindhearted
+Friendly
+Generous
+Charitable
+Benevolent
+Caring
+Gracious
+Thoughtful
+Considerate
+Compassionate
+Selfless
+Giving
+Helpful
+Obliging
+Humane
+Benign
+# ---- a good time
+Fun
+Enjoyable
+Agreeable
+Pleasing
+Pleasurable
+Delightful
+Gratifying
+Satisfying
+Welcome
+# ---- good for you, good luck, good news
+Healthy
+Healthful
+Beneficial
+Nutritious
+Nourishing
+Advantageous
+Useful
+Valuable
+Worthwhile
+Profitable
+Salutary
+Salubrious
+Auspicious
+Propitious
+Lucky
+Fortunate
+Promising
+# ---- good to eat
+Tasty
+Delicious|delish
+Yummy|yum
+Scrumptious|scrumdiddlyumptious
+Scrummy
+Delectable
+Appetizing|appetising
+Mouthwatering|mouth watering
+Flavorful|flavourful|flavoursome|flavorsome
+Luscious
+Toothsome
+Palatable
+Moreish
+Lip smacking
+Fresh
+# ---- a good reason, a good time to call, a good friend, a good look, a good while
+Valid
+Genuine
+Legitimate|legit
+Authentic
+Real
+Bona fide|bonafide
+Convincing
+Persuasive
+Cogent
+Compelling
+Strong
+Suitable
+Appropriate
+Fitting
+Convenient
+Opportune
+Apt
+Close
+Dear
+True
+Loyal
+Faithful
+Trusty
+Reliable
+Dependable
+Thorough
+Considerable
+Substantial
+Goodly
+# ---- slang
+Sick
+Lit
+Fire
+Killer
+Boss
+Groovy
+Far out
+Out of sight|outta sight
+Gnarly
+Tubular
+Bodacious
+Banging|bangin
+Bussin
+Clutch
+Golden
+Peachy|peachy keen|just peachy
+Nifty
+Hunky dory|hunky dorey
+Copacetic|copasetic
+Ducky
+Bully
+Primo
+Plum
+Kosher
+Jake
+Def
+Crackerjack
+Bang up
+# ---- British and Irish
+Smashing
+Spiffing
+Cracking
+Corking
+Ripping
+Topping
+Top hole
+Wizard
+Magic
+Pukka
+Tickety boo|ticketyboo
+Mint
+Class
+Lush
+Tidy
+Safe
+Peng
+Belting
+Bostin
+Gradely
+Canny
+Braw
+Barry
+Deadly
+Savage
+# ---- Australian, New Zealand, South African
+Bonzer|bonza
+Beaut
+Ripper
+Grouse
+Bosker
+Lekker

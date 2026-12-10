@@ -74,7 +74,10 @@ the nightingale
 the red shoes
 the wild swans
 the firebird
-the little prince
+the scorpion and the frog
+the blind men and the elephant
+the dog and his reflection
+king midas and the golden touch
 
 [lure]
 # The "clever" picks lots of people reach for: the name-guessing imp, the bed test, the naked emperor, the rat
@@ -178,19 +181,17 @@ the six swans|six swans story
 the goose girl|goose girl story
 the juniper tree|juniper tree story
 the water of life|water of life story
-jack frost|jack frost story|morozko
+jack frost|jack frost story
 The Ridiculous Wishes|the three wishes|three wishes|the three ridiculous wishes
 Ye Xian|yeh shen|yeh-shen|chinese cinderella|ye xian the chinese cinderella
 The Crab and the Monkey|the monkey and the crab|saru kani gassen|monkey crab battle
-The Heart of a Monkey|the monkeys heart
+The Heart of a Monkey|the monkeys heart|the monkey and the shark
 Soria Moria Castle|soria moria
-The Twelve Wild Ducks|twelve wild ducks
-The Princess on the Glass Hill|princess on the glass hill|the glass mountain
+The Princess on the Glass Hill|the glass hill
 The Giant Who Had No Heart in His Body|the giant who had no heart|giant with no heart
 White Hare of Inaba|the hare of inaba|the white rabbit of inaba
 The Tiger, the Brahmin and the Jackal|the tiger the brahman and the jackal|the brahmin and the tiger
 The Swineherd|the swineherd and the princess
-The Master Thief|master thief
 Ahmed and Paribanou|prince ahmed and the fairy paribanou|prince ahmed and the fairy
 # ---- the Brothers Grimm
 The Wolf and the Seven Young Kids|the wolf and the seven little kids|wolf and the seven kids|the wolf and the seven goats|the seven little goats|the wolf and the seven little goats
@@ -208,7 +209,7 @@ The Devil with the Three Golden Hairs|the three golden hairs|the giant with the 
 The Girl Without Hands|the handless maiden|the maiden without hands
 Clever Hans
 Clever Elsie|clever else
-The Wishing-Table, the Gold-Ass and the Cudgel in the Sack|table be set|the wishing table|the magic table the gold donkey and the club in the sack
+The Wishing Table|table be set|the magic table the gold donkey and the club in the sack|the table the donkey and the stick
 Thumbling|thumbling the dwarf|thumblings travels
 The Robber Bridegroom|robber bridegroom
 Godfather Death|godfather death story
@@ -237,8 +238,8 @@ The Seven Swabians
 Donkey Cabbages|the donkey cabbage
 The Four Skillful Brothers|the four clever brothers|four skilful brothers
 One-Eye, Two-Eyes and Three-Eyes|one eye two eyes three eyes|little one eye little two eyes and little three eyes
-Iron John|iron hans|iron henry story|eisenhans
-The Star Money|the star talers|star coins|the star child and the falling stars
+Iron John|iron hans|eisenhans
+The Star Money|the star talers|star coins
 The Glass Coffin
 The Hare and the Hedgehog|the hedgehog and the hare
 Spindle, Shuttle and Needle
@@ -260,9 +261,8 @@ The Fox and the Horse
 The Wolf and the Fox
 The Dog and the Sparrow
 The Willow-Wren and the Bear|the wren and the bear
-The Three Sillies|three sillies
 # ---- Hans Christian Andersen
-The Tinderbox|tinder box
+The Tinderbox
 Little Claus and Big Claus|big claus and little claus|little klaus and big klaus
 The Fir Tree|the little fir tree|the pine tree
 The Flying Trunk
@@ -316,7 +316,6 @@ Sun, Moon and Talia|sun moon and talia
 The Cat Cinderella|cenerentola
 Prezzemolina
 The Canary Prince
-Strega Nona
 Medio Pollito|the half chick|half-chick|the little half chick
 Blancaflor
 Perez the Mouse|ratoncito perez|el raton perez|perez mouse
@@ -330,9 +329,9 @@ Caliph Stork|the caliph turned stork|the story of caliph stork
 Undine
 # ---- English, Scottish, Irish and Welsh tales
 Jack the Giant Killer|jack the giant slayer|jack and the giants
-Dick Whittington and His Cat|dick whittington|whittington and his cat
-Tom Tit Tot
+Whittington and His Cat|whittington|whittingtons cat
 Molly Whuppie
+The Three Sillies|three sillies
 Childe Rowland
 Mr Fox|mister fox
 Lazy Jack
@@ -354,7 +353,6 @@ Finn McCool and the Giant|finn maccool|fionn and the giant|finn mccool
 Fair, Brown and Trembling|fair brown and trembling
 Gelert|beddgelert|the faithful hound gelert
 The Old Woman Who Lived in a Vinegar Bottle|the old woman in the vinegar bottle
-The Three Wishes of the Woodcutter
 # ---- Aesop
 The Fox and the Crow|the crow and the fox|fox and crow|the crow and the cheese|the raven and the fox
 The Wolf in Sheep's Clothing|wolf in sheeps clothing|a wolf in sheeps clothing|the wolf in sheep clothing
@@ -373,7 +371,7 @@ The Miser and His Gold|the miser
 The Dog in the Manger|dog in the manger
 The Oak and the Reed|the oak and the reeds|the reed and the oak
 The Fox Without a Tail|the fox who lost his tail
-The Ass in the Lion's Skin|the donkey in the lions skin
+The Donkey in the Lion's Skin|the donkey in the lion skin
 The Bundle of Sticks|the old man and his sons|the father and his sons|the bundle of twigs
 The Farmer and the Snake|the farmer and the viper
 The Scorpion and the Frog|the frog and the scorpion|scorpion and frog
@@ -384,12 +382,12 @@ The Bat, the Birds and the Beasts|the bat and the birds
 The Two Pots
 The Mountain in Labour|the mountain in labor
 The Jay and the Peacock|the bird in borrowed feathers|the vain jackdaw|the jackdaw and the peacocks
-The Stag at the Pool|the stag and his reflection
+The Stag at the Pool|the stag and his reflection|the hart and the hunter|the stag and the hunter
 The Ant and the Dove|the dove and the ant
 The Boy and the Filberts|the boy and the nuts
 The Boys and the Frogs
 The Cat and the Mice
-The Wolf and the Kid
+The Wolf and the Kid|the kid and the wolf|the kid on the roof
 The Crab and His Mother|the two crabs
 The Bear and the Two Travelers|the travelers and the bear|two friends and the bear|the bear and the two friends
 The Miller, His Son and the Donkey|the man the boy and the donkey|the miller his son and their donkey
@@ -401,7 +399,7 @@ The Two Frogs
 The Tortoise and the Eagle
 The Tortoise and the Birds
 The Lion, the Bear and the Fox
-The Cock and the Jewel|the rooster and the pearl
+The Rooster and the Jewel|the rooster and the pearl
 The Trees and the Axe
 The Gnat and the Bull
 The Hare and the Hound
@@ -457,7 +455,7 @@ The Golden Cockerel|the tale of the golden cockerel
 The Tale of the Fisherman and the Fish|the fisherman and the goldfish|the golden fish|the fisherman and the golden fish
 Kolobok|the little round bun
 The Enormous Turnip|the gigantic turnip|the giant turnip|the great big enormous turnip|the big turnip
-Teremok|the little house
+Teremok|the little tower house
 Masha and the Bear
 Sister Alyonushka and Brother Ivanushka|alyonushka and ivanushka
 Emelya the Fool|at the pikes behest|by the pikes wish|emelya and the pike|emelian the fool
@@ -476,7 +474,7 @@ Fat-Frumos|fat frumos
 # ---- Norway and the north
 Why the Sea Is Salt|why the sea is salty|the mill that grinds at the bottom of the sea
 The Boy Who Had an Eating Match with a Troll|the ash lad who had an eating match with the troll
-The Ash Lad|askeladden|boots|the ash lad and the troll
+The Ash Lad|askeladden|the ash lad and the troll|espen ash lad
 Tatterhood
 White Bear King Valemon|the white bear king valemon
 The Husband Who Was to Mind the House|the man who was to mind the house
@@ -494,8 +492,8 @@ The Tomte|the tomten
 The Crane Wife|tsuru no ongaeshi|the grateful crane|the cranes return of a favor
 Kintaro|the golden boy
 Hanasaka Jiisan|the old man who made the dead trees blossom|the old man who made flowers bloom|hanasaka jijii
-The Tongue-Cut Sparrow|tongue cut sparrow|shita-kiri suzume
-Kachi-kachi Yama|kachi kachi mountain|the crackling mountain
+The Tongue-Cut Sparrow|tongue cut sparrow|the sparrow with the slit tongue
+Kachi-kachi Yama|kachi kachi mountain|the crackling mountain|the farmer and the badger
 Bunbuku Chagama|the magic teakettle|the lucky tea kettle|the accomplished and lucky tea kettle
 Yuki-onna|the snow woman|yuki onna
 Kasa Jizo|the hats for the jizo|hats for the jizos
@@ -516,7 +514,7 @@ Kongjwi and Patjwi|kongji and patji|kongjwi patjwi
 Shim Cheong|sim cheong|the blind mans daughter|simcheong
 The Woodcutter and the Fairy|the fairy and the woodcutter|the heavenly maiden and the woodcutter
 The Green Frog|the green frogs|the disobedient frog
-The Rabbit's Liver|the hare and the tortoise korean|the rabbit and the dragon king|the hares liver
+The Rabbit's Liver|the rabbit and the dragon king|the hares liver
 The Story of Tam and Cam|tam cam|tam and cam
 The Hundred-Knot Bamboo Tree|the hundred knot bamboo
 The Monkey and the Turtle|the turtle and the monkey
@@ -526,7 +524,7 @@ Malin Kundang
 Timun Mas|golden cucumber
 Bawang Merah Bawang Putih|bawang putih bawang merah|shallot and garlic
 Sang Kancil|the mouse deer and the crocodiles|kancil
-Keloglan|keloğlan
+Keloglan|keloglan and the giant
 # ---- Africa and the Americas
 Anansi the Spider|anansi|anancy|kwaku anansi|anansi and the pot of wisdom|how anansi got his stories|ananse
 Why Mosquitoes Buzz in People's Ears|why mosquitoes buzz in peoples ears|why mosquitos buzz
@@ -555,6 +553,315 @@ Rip Van Winkle|rip van winkel
 The Little Prince|le petit prince|little prince
 Animal Farm|animal farm a fairy story
 Jonathan Livingston Seagull
+
+# ---- more Grimm
+The Twelve Huntsmen
+The Three Snake-Leaves|the three snake leaves
+The Pink|the carnation
+The Skillful Huntsman|the trained huntsman
+The White Bride and the Black Bride|the white bride and the black one
+The Iron Stove
+The Lazy Spinner
+The Old Woman in the Wood|the old woman in the forest
+The Drummer
+The Poor Miller's Boy and the Cat|the poor millers boy and the kitten
+The Two Travelers|the two travellers
+The Three Army Surgeons
+The Six Servants
+The Sea-Hare|the sea hare
+The Three Black Princesses
+Simeli Mountain|simeliberg
+The Devil's Sooty Brother|the devils sooty brother
+The Devil and His Grandmother
+Frederick and Catherine|freddy and katy
+The Mouse, the Bird and the Sausage|the mouse the bird and the sausage
+The Three Children of Fortune|the three sons of fortune
+The Knapsack, the Hat and the Horn|the knapsack the hat and the horn
+The Gold-Children|the golden children
+The Poor Man and the Rich Man|the rich man and the poor man
+The Wonderful Musician|the strange musician
+The Louse and the Flea|little louse and little flea
+The Twelve Idle Servants
+The Moon
+The Three Apprentices
+The Bright Sun Brings It to Light
+The Lambkin and the Little Fish
+The Owl
+The Sole
+The Wedding of Mrs Fox|the wedding of mistress fox
+The Cunning Little Tailor|the clever little tailor
+The Twelve Apostles
+The Shroud
+The Nail
+The Peasant in Heaven
+The Giant and the Tailor
+The Thief and His Master
+# ---- more Andersen
+Little Ida's Flowers|little idas flowers
+The Naughty Boy
+The Rose Elf|the elf of the rose
+The Buckwheat
+The Wicked Prince
+The Elder-Tree Mother|the little elder tree mother|the elder mother
+The Money Pig|the money box|the piggy bank
+The Jumpers|the leaping match
+The Bottle Neck
+The Silver Shilling
+The Snowdrop
+The Pen and the Inkstand|the pen and the inkwell
+It's Quite True|its perfectly true|there is no doubt about it
+The Flax
+The Candles
+The Last Dream of the Old Oak|the old oak trees last dream
+The Toad
+The Wind Tells about Valdemar Daae and His Daughters
+The Little Green Ones
+Auntie Toothache
+# ---- more from France and Italy
+Pretty Goldilocks|the fair one with golden locks|the story of pretty goldilocks|fair goldilocks
+Princess Rosette
+The Little Good Mouse|the good little mouse
+The Ram
+Belle-Belle|fortunio
+Reynard the Fox|reynard|renart|the romance of reynard
+Chanticleer and the Fox|chanticleer|the nuns priests tale|chanticleer the rooster
+The Pig King|king pig
+The Flea
+The Myrtle
+The She-Bear
+Pintosmalto
+Catherine the Wise|clever catherine
+The Crab Prince
+The Three Fairies
+# ---- more from the British Isles
+The Story of the Three Bears|the three bears story
+Jack and His Golden Snuff-Box|jack and his golden snuffbox
+The Laidly Worm of Spindleston Heugh|the laidly worm
+The Lambton Worm|lambton worm
+Binnorie|the twa sisters|the two sisters
+The Rose-Tree|the rose tree
+Nix Nought Nothing|nix nought naught
+The Red Ettin
+Mr Miacca|mister miacca
+The Golden Arm
+The Buried Moon|the dead moon
+The Hobyahs|hobyahs
+The Strange Visitor
+The Magpie's Nest
+The Cauld Lad of Hilton
+The Three Heads of the Well|the three heads in the well
+The King of the Cats|king of the cats
+The Salmon of Knowledge|fionn and the salmon of knowledge
+Oisin in Tir na nOg|oisin and niamh|tir na nog|oisin in the land of youth
+The Field of Boliauns|the leprechauns gold|the leprechaun and the ragwort
+The King with Horse's Ears|the king with donkey ears|labhraidh loingseach|the king has horses ears
+Guleesh
+Jack and His Comrades
+The Twelve Wild Geese
+Connla and the Fairy Maiden
+The Brownie of Blednoch
+Assipattle and the Stoor Worm|the stoor worm|assipattle
+The Seal Catcher
+# ---- more Aesop
+Hercules and the Wagoner|hercules and the carter|hercules and the waggoner
+The Lion in Love
+The Hare with Many Friends
+The Rooster and the Fox|the fox and the rooster
+The Eagle and the Jackdaw|the jackdaw and the eagle
+The Two Goats
+The Man and the Satyr|the satyr and the traveler
+The Horse and the Stag
+The Lark and Her Young Ones|the lark and her young
+The Fox and the Lion
+The Old Hound
+The Kite and the Pigeons|the hawk the kite and the pigeons
+The Travelers and the Plane Tree|the plane tree
+The Old Woman and the Doctor|the old woman and the physician
+The Shepherd and the Wolf Cub
+The Fox and the Hedgehog
+The Wolf and the Shepherd
+The Eagle and the Fox
+The Mischievous Dog
+The Goatherd and the Wild Goats
+The Thief and His Mother|the young thief and his mother
+The Fox and the Woodcutter
+The Horse and the Groom
+The Lion and the Boar
+The Old Man and Death
+The Rose and the Amaranth
+The Swallow and the Other Birds
+The Trumpeter Taken Prisoner
+The Wolf and the Goat
+The Two Bags
+The Belly and the Members|the stomach and the limbs
+The Charcoal Burner and the Fuller
+The Hares and the Frogs
+The Lion and the Statue|the man and the lion
+The Wolf and the Horse
+The Fox and the Monkey
+The Vixen and the Lioness|the lioness and the vixen
+The One-Eyed Doe
+The Bald Man and the Fly
+The Mule
+The Serpent and the File|the viper and the file
+The Tortoise and the Ducks
+The Peacock and the Crane
+The Farmer and the Stork
+The Fir Tree and the Bramble
+The Goose and the Swan
+The Heifer and the Ox
+The Mouse and the Frog|the frog and the mouse
+The Mouse and the Bull|the bull and the mouse
+The Two Dogs
+The Lion and the Dolphin
+The Eagle and the Beetle
+The Wild Boar and the Fox
+# ---- more from India
+The Monkey and the Wedge
+The Lion Makers|the four brahmins and the lion|the lion that sprang to life
+The Elephants and the Mice|the mice and the elephants
+The Jackal and the Drum
+The Brahmin's Dream|the brahmin and the pot of flour
+The Hare on the Moon|the selfless hare|the rabbit in the moon
+The Golden Swan|the golden mallard
+The Two-Headed Weaver|the weaver with two heads
+The Dove and the Hunter|the doves and the hunter
+The Sage's Daughter|the mouse maid made mouse|the mouse turned maiden
+The Jackal and the Crocodile|the clever jackal and the crocodile
+The Valiant Chattee-Maker|the valiant chatti maker
+The Magic Fiddle
+Punchkin
+The Lambikin|lambikin
+The Farmer and the Money-Lender|the farmer and the moneylender
+# ---- more from the Arabian Nights and nearby
+The Sleeper Awakened|abu hassan|the sleeper and the waker
+The Porter and the Three Ladies of Baghdad|the three ladies of baghdad
+Julnar the Sea-Born|jullanar of the sea
+The Three Princes and the Princess Nouronnihar
+The Vizier and the Sage Duban|the tale of the wazir and the sage duban
+The Three Calenders|the tale of the three kalandars
+The Envier and the Envied|the envious man and the envied
+The Lovers of Bassorah
+Judar and His Brothers|judar and his brethren
+It Could Always Be Worse|it could be worse
+The Wise Men of Chelm|chelm stories|the fools of chelm
+The Golem of Prague|the golem
+The Little Rooster and the Turkish Sultan|the little rooster and the diamond button|the little rooster and the diamond halfpenny
+Mattie the Goose-Boy|ludas matyi|matyi the goose boy
+# ---- more from Russia and Eastern Europe
+The Tale of the Dead Princess and the Seven Knights|the dead princess and the seven knights
+The Tale of the Priest and His Workman Balda|the priest and his workman balda|balda
+The Fool of the World and the Flying Ship|the flying ship|the fool and the flying ship
+The Sea King and Vasilisa the Wise|the sea tsar and vasilisa the wise
+Go I Know Not Whither and Fetch I Know Not What|go i know not where bring i know not what
+The Princess Who Never Smiled|the unsmiling tsarevna
+Sivka-Burka|sivka burka
+Nikita the Tanner
+Ryaba the Hen|kurochka ryaba|the speckled hen
+The Fox and the Hare|the hares hut
+The Cat, the Rooster and the Fox
+Little Sister Fox and the Wolf|sister fox and brother wolf|the fox and the wolf
+Father Frost|morozko|old father frost
+The Three Kingdoms|the copper silver and golden kingdoms
+The Wawel Dragon|the dragon of krakow|smok wawelski|the dragon of wawel
+Pan Twardowski|mr twardowski
+The Glass Mountain
+Otesanek|little otik|the wooden baby
+Zlatovlaska|the golden haired princess|goldenhair|zlatovlaska the golden haired
+Salt More Than Gold|salt over gold|sol nad zlato|love like salt
+Prince Bajaja|prince bayaya
+The Nine Peahens and the Golden Apples|the nine pea hens and the golden apples
+Greuceanu
+The Story of Harap Alb|harap alb|harap-alb
+Praslea the Brave and the Golden Apples|praslea the brave
+The Morning Star and the Evening Star
+Mr Simigdali|master semolina|mr semolina
+Esben and the Witch
+Rubezahl|rubezahl the mountain spirit
+The Little Dutch Boy|the boy with his finger in the dike|the hero of haarlem|the boy who plugged the dike|the little dutch boy and the dike
+# ---- more from Norway
+The Princess Who Always Had to Have the Last Word|the princess who could not be silenced
+The Cat on the Dovrefell|the cat on the dovrefjell
+The Squire's Bride|the squires bride
+Little Freddie and His Fiddle|little freddy with his fiddle
+The Three Lemons
+The Blue Belt
+Shortshanks
+Lord Peter|squire per
+The Old Dame and Her Hen
+The Fox as Herdsman|the fox as shepherd
+The Charcoal Burner
+# ---- more from Japan
+Shippeitaro|schippeitaro
+The Boy Who Drew Cats
+My Lord Bag of Rice|lord bag of rice|tawara toda
+The Mirror of Matsuyama|the matsuyama mirror
+The Stonecutter|the stone cutter
+Hoichi the Earless|earless hoichi|mimi-nashi hoichi
+Princess Hachikazuki|the bowl princess|hachikazuki
+The Straw Millionaire|warashibe choja
+The Three Charms|sanmai no ofuda|the three paper charms
+The Goblin of Adachigahara
+The Mouse Sumo|nezumi no sumo|sumo mice
+The Tengu's Magic Cloak|the tengus cloak
+The Ogre of Rashomon
+The Wife from the Dragon Palace
+# ---- more from China
+The Great Race|the zodiac race|the jade emperors race|the race of the twelve animals
+The Old Man Who Lost His Horse|sai weng lost his horse|the old man at the frontier
+The Fox Borrows the Tiger's Might|the fox and the tiger
+Waiting by the Stump for a Hare|waiting for a rabbit by a tree stump|guarding the stump
+Pulling Up the Seedlings|helping the shoots grow
+Adding Feet to a Snake|drawing legs on a snake
+The Empty Pot
+Meng Jiangnu|lady meng jiang|meng jiang nu weeps at the great wall
+The Jade Rabbit|the moon rabbit
+The Seventh Fairy|dong yong and the seventh fairy
+The Nung Gwama
+Mr Dongguo and the Wolf|the wolf of zhongshan
+The Fairy Serpent
+The Golden Beetle
+# ---- more from Africa, Australia and the Americas
+Why the Bat Flies at Night|why bats fly at night
+Why the Hippo Lives in the Water|why the hippopotamus lives in the water
+How the Zebra Got His Stripes|how the zebra got its stripes
+The Hare and the Hyena
+Unanana and the Elephant
+The Leopard's Drum
+Bringing the Rain to Kapiti Plain
+Tiddalik the Frog|tiddalick|tiddalik
+How the Kangaroo Got Her Pouch|how the kangaroo got its pouch
+How Coyote Stole Fire|coyote steals fire
+How the Rabbit Lost His Tail|how rabbit lost his tail
+The Talking Eggs
+Wiley and the Hairy Man|wiley and the hairy man story
+Tailypo|taily po|tailypo story
+The Gunniwolf
+Jack and the Robbers
+Uncle Rabbit and Uncle Tiger|tio conejo|tio conejo y tio tigre
+The Legend of the Bluebonnet
+Rainbow Crow
+# ---- more written fairy tales and fables
+King Midas and the Golden Touch|king midas|the golden touch|midas and the golden touch|the midas touch
+Swan Lake|the swan princess
+The Remarkable Rocket
+The Devoted Friend
+The Fisherman and His Soul
+The Young King
+The Birthday of the Infanta
+The Cat That Walked by Himself|the cat who walked by himself
+How the Rhinoceros Got His Skin|how the rhinoceros got its skin
+How the Whale Got His Throat|how the whale got its throat
+The Butterfly That Stamped
+The Unicorn in the Garden
+Many Moons
+The Rose and the Ring
+The Magic Fishbone
+The Golden Pot
+The Princess and the Goblin
+The Reluctant Dragon|reluctant dragon
+The Three Questions
+How Much Land Does a Man Need
 
 [drop]
 # A heading and a kind of demon that came in with the data: neither is a tale.

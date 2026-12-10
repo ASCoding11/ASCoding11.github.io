@@ -4,3 +4,10 @@ prompt: 807 | Name a five-letter word that starts with J
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+jaunt
+jiffy
+joule
+junco
+jabot
+jinni
+jenny

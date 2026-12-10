@@ -2,29 +2,308 @@ list: geoperiods
 # Curated answers for the list "geoperiods" (bank file l-geoperiods.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   453 | Name a geological period or an "age" of prehistory
-# One answer per line, in any spelling the list accepts (node tools/curate.js show geoperiods prints them).
+# A near-closed set, completed here: every eon, era, period and epoch of the geological time scale and all 102 of its
+# ages (stages), as on the International Chronostratigraphic Chart of 2026/06 (checked December 2026: no unit has been
+# renamed since the Chibanian in 2020, and the Anthropocene is still informal), the old informal names (Tertiary,
+# Precambrian, Lias), the ice-age stages, the periods of the Moon and Mars the data brought, and the "ages" of
+# prehistory with their main subdivisions and tool cultures.
 # Then: node tools/curate.js check geoperiods
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# Most said first: the dinosaur film, the two ages everyone learns first, then the school timeline.
+jurassic
+ice age
+stone age
+--- 3
+cretaceous
+triassic
+bronze age
+iron age
+cambrian
+mesozoic
+paleozoic
+--- 10
+cenozoic
+permian
+devonian
+carboniferous
+neolithic
+silurian
+ordovician
+quaternary
+tertiary
+eocene
+miocene
+pliocene
+oligocene
+paleocene
+late cretaceous
+late jurassic
+paleogene
+neogene
+archean
+proterozoic
+--- 30
+# Past here an answer scores 70: names from the full time scale that people have met, but few say first.
+phanerozoic
+ediacaran
+early cretaceous
+early jurassic
+middle jurassic
+late triassic
+early triassic
+middle triassic
+upper paleolithic
+late devonian
+late pleistocene
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+anthropocene
+holocene
+precambrian
+hadean
+copper age
+mesolithic
+pennsylvanian
+mississippian
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of: the age we live in now (named after an Indian state), the last age of
+# the dinosaurs, the age named after Chiba in Japan, the Snowball Earth period, the cold snap that ended the last
+# ice age, the age the Mediterranean dried up, the Proterozoic "iron" period, and the quiet stretch geologists
+# nicknamed for being dull.
+meghalayan
+maastrichtian
+chibanian
+cryogenian
+younger dryas
+messinian
+siderian
+boring billion
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+jurassic|the jurassic|jurasic|jurrasic|jurassic era|jurassic age
+cretaceous|the cretaceous|cretacious|cretaceous era|cretatious|cretaceus
+triassic|the triassic|triasic|triassic era|trias
+cambrian|the cambrian|cambrian era|age of trilobites
+ice age|the ice age|pleistocene ice age|quaternary glaciation|quaternary ice age|ice ages|great ice age|pliestocene
+stone age|the stone age|stoneage|paleolithic era|paleolithic age|paleolithic period|palaeolithic period
+bronze age|the bronze age|bronzeage
+iron age|the iron age|ironage
+copper age|the copper age|eneolithic|aeneolithic|chalcolithic age|chalcolithic period
+neolithic|neolithic age|neolithic period|neolithic era|late stone age
+mesolithic|mesolithic age|mesolithic period|mesolithic era
+mesozoic|the mesozoic|dinosaur age|dinosaur era|age of the dinosaurs|mezozoic|secondary era
+paleozoic|the paleozoic|paleozoic age|primary era
+cenozoic|the cenozoic|cainozoic|kainozoic|cenozoic age
+precambrian|pre cambrian|precambrian era|precambrian time|cryptozoic|precambrian supereon
+permian|the permian|permian era
+carboniferous|the carboniferous|coal age|age of amphibians|carboniferous era
+devonian|the devonian|devonian era
+silurian|the silurian|silurian era
+ordovician|the ordovician|ordovician era|ordivician
+holocene|holocene era|holocene period|recent epoch|the holocene
+anthropocene|the anthropocene|age of humans|age of man
+quaternary|the quaternary|quaternary era
+tertiary|the tertiary|tertiary era
+eocene|eocene epoch|eocene series|eocine
+paleocene|paleocene series|palaeocene epoch|paleocine
+oligocene|oligocine
+miocene|miocine
+pliocene|pliocine
+mississippian|mississippian period|mississippian subperiod|lower carboniferous|early carboniferous|mississipian
+pennsylvanian|pennsylvanian period|pennsylvanian subperiod|upper carboniferous|late carboniferous|pensylvanian
+hadean|hadean eon|hadean era|pre archean
+archean|archean eon|archaean eon|archean era|archeozoic
+proterozoic|proterozoic eon|proterozoic era
+phanerozoic|phanerozoic eon
+ediacaran|vendian|ediacaran era
+cryogenian|cryogenian era
+middle jurassic|dogger|mid jurassic
+early jurassic|lower jurassic|lias|liassic
+early triassic|lower triassic
+middle devonian|mid devonian
+middle ordovician|mid ordovician
+lopingian|late permian|upper permian
+furongian|late cambrian|upper cambrian
+llandovery epoch|llandovery|llandoverian
+wenlock epoch|wenlock|wenlockian
+ludlow epoch|ludlow|ludlovian
+přídolí epoch|pridoli|pridoli epoch|pridolian
+paleoarchean|palaeoarchean|paleoarchaean
+late cenozoic ice age|antarctic glaciation|current ice age
+# ---- the ages (stages) of the Cenozoic, youngest first
+Meghalayan|meghalayan age|late holocene|upper holocene
+Northgrippian|northgrippian age|middle holocene|mid holocene
+Greenlandian|greenlandian age|early holocene|lower holocene
+Late Pleistocene|upper pleistocene|tarantian
+Chibanian|middle pleistocene|mid pleistocene|ionian
+Calabrian
+Gelasian
+Early Pleistocene|lower pleistocene
+Piacenzian
+Zanclean
+Messinian|messinian age
+Tortonian
+Serravallian
+Langhian
+Burdigalian
+Aquitanian
+Chattian
+Rupelian
+Priabonian
+Bartonian
+Lutetian
+Ypresian
+Thanetian
+Selandian
+Danian
+# ---- the ages of the Mesozoic
+Maastrichtian|maastrichtian age|maestrichtian
+Campanian
+Santonian
+Coniacian
+Turonian
+Cenomanian
+Albian
+Aptian
+Barremian
+Hauterivian
+Valanginian
+Berriasian
+Tithonian
+Kimmeridgian
+Oxfordian
+Callovian
+Bathonian
+Bajocian
+Aalenian
+Toarcian
+Pliensbachian
+Sinemurian
+Hettangian
+Rhaetian
+Norian
+Carnian
+Ladinian
+Anisian
+Olenekian
+Induan
+# ---- the ages of the Paleozoic
+Changhsingian
+Wuchiapingian
+Capitanian
+Wordian
+Roadian
+Kungurian
+Artinskian
+Sakmarian
+Asselian
+Gzhelian
+Kasimovian
+Moscovian
+Bashkirian
+Serpukhovian
+Visean|viséan
+Tournaisian
+Famennian
+Frasnian
+Givetian
+Eifelian
+Emsian
+Pragian
+Lochkovian
+Ludfordian
+Gorstian
+Homerian
+Sheinwoodian
+Telychian
+Aeronian
+Rhuddanian
+Hirnantian
+Katian
+Sandbian
+Darriwilian
+Dapingian
+Floian
+Tremadocian
+Cambrian Stage 10|stage 10
+Jiangshanian
+Paibian
+Guzhangian
+Drumian
+Wuliuan
+Cambrian Stage 4|stage 4
+Cambrian Stage 3|stage 3
+Cambrian Stage 2|stage 2
+Fortunian
+# ---- ice-age stages and other informal spans of time
+Last Glacial Period|last glacial maximum|last glaciation|last glacial|lgm
+Younger Dryas|the younger dryas|younger dryas period
+Older Dryas
+Bolling Allerod|bølling allerød|allerod|bolling allerod interstadial
+Eemian|eemian interglacial|last interglacial|ipswichian|sangamonian
+Wisconsin glaciation|wisconsinan|wisconsin ice age|wisconsinan glaciation
+Illinoian|illinoian glaciation
+Wurm glaciation|würm|wurm|würm glaciation
+Riss glaciation|riss
+Mindel glaciation|mindel
+Gunz glaciation|günz|gunz
+Devensian|devensian glaciation
+Anglian|anglian glaciation
+Weichselian|weichselian glaciation
+Saalian|saalian glaciation
+Elsterian|elsterian glaciation
+Huronian glaciation|huronian ice age|huronian
+Sturtian glaciation|sturtian
+Marinoan glaciation|marinoan
+Karoo Ice Age|late paleozoic ice age|karoo glaciation
+Andean Saharan glaciation|late ordovician glaciation|hirnantian glaciation
+Boring Billion|the boring billion|barren billion
+Late Heavy Bombardment|lunar cataclysm
+# ---- other worlds: the periods of Mars
+Noachian|noachian period
+Amazonian|amazonian period
+Pre-Noachian|pre noachian
+# ---- the "ages" of prehistory: subdivisions and tool cultures
+Lower Paleolithic|lower palaeolithic|early stone age|early paleolithic
+Middle Paleolithic|middle palaeolithic|mid paleolithic
+Upper Paleolithic|upper palaeolithic|late paleolithic
+Epipaleolithic|epipalaeolithic|epi paleolithic
+Pre-Pottery Neolithic|pre pottery neolithic|aceramic neolithic|ppna|ppnb
+Early Bronze Age
+Middle Bronze Age
+Late Bronze Age
+Early Iron Age
+Late Iron Age
+Oldowan|olduwan|oldowan industry
+Acheulean|acheulian|acheulean industry
+Mousterian|mousterian industry
+Aurignacian
+Gravettian
+Solutrean
+Magdalenian
+Chatelperronian|châtelperronian
+Natufian
+Clovis|clovis period|clovis culture
+Paleo-Indian period|paleo indian|paleoindian|paleoindian period|lithic stage
+Archaic period|archaic stage
+Woodland period
+Jomon period|jomon|jōmon
+Hallstatt|hallstatt period|hallstatt culture
+La Tene|la tène|la tene period|la tene culture
+Nordic Bronze Age
+Atlantic Bronze Age
+Megalithic age|megalithic|megalithic period
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+# Not a period of time: a name for the present coined as social criticism, and the sinking of iron to the young
+# Earth's core (an event).
+capitalocene
+iron catastrophe
 
 [show]
-# A better name to show for an answer: answer|Shown Name

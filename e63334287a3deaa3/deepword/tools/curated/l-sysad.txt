@@ -1,0 +1,234 @@
+list: sysad
+# Curated answers for the list "sysad" (bank file l-sysad.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   220 | Name a word that means SAD
+# SAD is mostly a feeling, but it also describes the thing that causes it (a sad story: tragic, heartbreaking) and a
+# sorry state of affairs (pitiful, pathetic). Those are let in after the feelings.
+# Then: node tools/curate.js check sysad
+
+[said]
+# What a class writes first: unhappy, upset, depressed, then the crying and heartbreak words.
+unhappy
+upset
+depressed
+--- 3
+miserable
+down
+blue
+gloomy
+heartbroken
+tearful
+sorrowful
+--- 10
+glum
+lonely
+hurt
+disappointed
+devastated
+mournful
+hopeless
+bummed
+down in the dumps
+low
+grieving
+teary
+somber
+mopey
+sorry
+tragic
+distressed
+crushed
+broken hearted
+downhearted
+--- 30
+# Past here an answer scores 70: familiar, written first by few.
+downcast
+bummed out
+weepy
+troubled
+dismal
+distraught
+heavyhearted
+grief stricken
+discouraged
+disheartened
+heartbreaking
+depressing
+pathetic
+pitiful
+woeful
+despairing
+joyless
+cheerless
+gutted
+bleak
+dreary
+wounded
+defeated
+broken
+let down
+sullen
+pensive
+wistful
+
+[lure]
+# The literary words that feel like a find and are on half the sheets.
+melancholy
+despondent
+crestfallen
+forlorn
+morose
+dejected
+inconsolable
+desolate
+
+[gem]
+# Real, lovely to land on, and findable.
+lugubrious
+woebegone
+disconsolate
+lachrymose
+doleful
+in the doldrums
+dolorous
+long faced
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+unhappy|not happy
+tearful|in tears|tear filled|full of tears
+teary|teary eyed|watery eyed
+heartbroken|heart broken|heartbroke
+broken hearted|broken heart
+heavyhearted|heavy hearted|with a heavy heart|heavy of heart
+grief stricken|griefstricken|stricken|grief struck|stricken with grief
+down in the dumps|in the dumps
+low|feeling low
+blue|feeling blue|got the blues|having the blues
+down|feeling down
+melancholy|melancholly
+miserable|mis|miz
+devastated|devo
+sorrowful|sorrow filled|full of sorrow|filled with sorrow
+woeful|full of woe
+disappointed|dissapointed|disapointed
+somber|sombre
+mopey|mopish|moping|mopy
+inconsolable|unconsolable
+depressed|depresed
+desolate|desolated
+# ---- the feeling
+Downhearted|down hearted
+Sorry
+Sorrowing
+Grieving|grieved
+Mourning|in mourning
+Bereaved
+Bereft
+Heartsick|sick at heart
+Heartsore
+Despairing|in despair|in the depths of despair|in the depths
+Anguished
+Tormented
+Pained
+Wounded
+Broken
+Shattered
+Destroyed
+Defeated
+Deflated
+Dispirited
+Demoralized|demoralised
+Dismayed
+Let down
+Cast down
+Disconsolate
+Joyless
+Cheerless
+Wretched
+Woebegone
+Rueful
+Regretful
+Dreary
+Funereal
+Saturnine
+Lamenting
+Plaintive
+Elegiac
+Lachrymose
+Misty eyed
+Choked up|all choked up|choked|verklempt
+Hangdog
+Long faced|with a long face|long face
+Sorry for oneself|sorry for yourself|feeling sorry for yourself|sorry for myself
+Out of sorts
+In a funk|in a blue funk
+In the doldrums|down in the doldrums
+Lugubrious
+Dolorous
+# ---- informal, British and Australian
+Gutted
+Cut up
+Broken up|all broken up
+Torn up|tore up
+Sick as a parrot|as sick as a parrot
+Like a wet weekend|face like a wet weekend
+Eeyorish
+# ---- old and literary
+Triste
+Tristful
+Dumpish
+Atrabilious
+Chapfallen|chopfallen
+# ---- a sad story
+Tragic
+Heartbreaking|heart breaking
+Heartrending|heart rending
+Depressing
+Upsetting
+Distressing
+Poignant
+Tear jerking|tearjerking
+Harrowing
+Painful
+Grievous
+Bleak
+# ---- a sad state of affairs
+Pitiful
+Pitiable
+Piteous
+Pathetic
+Unfortunate
+Regrettable
+Lamentable
+Deplorable
+# ---- a second pass
+Crying|bawling|greetin
+Weeping
+Sobbing|blubbering
+Lonesome
+Melancholic
+Downbeat
+Down in the mouth|down at the mouth
+Low spirited|in low spirits|down in spirits
+At a low ebb
+Subdued
+Pining
+Brooding
+Mirthless
+Hurting
+Suffering
+Abject
+In bits|in pieces|gone to pieces
+In my feels|in my feelings|in the feels|in his feels|in her feels
+Emo
+Dowie
+Disheartening
+Dispiriting
+Gut wrenching
+Heart wrenching
+Traumatic
+Shameful
+Disgraceful

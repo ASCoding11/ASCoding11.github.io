@@ -4,3 +4,11 @@ prompt: 811 | Name a five-letter word that starts with V
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+vapid
+vouch
+vaunt
+vireo
+voila
+vroom
+venal
+vetch

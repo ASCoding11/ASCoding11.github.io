@@ -613,7 +613,7 @@ Blue's Big Musical Movie|blues big musical movie|blues clues movie
 Wildwood
 Chicken Run: Dawn of the Nugget|chicken run 2|dawn of the nugget|chicken run dawn of the nugget|chicken run two
 Wallace & Gromit: Vengeance Most Fowl|vengeance most fowl|wallace and gromit vengeance most fowl
-Shaun the Sheep Movie|shaun the sheep the movie
+Shaun the Sheep Movie|shaun the sheep the movie|shaun the sheep
 A Shaun the Sheep Movie: Farmageddon|farmageddon|shaun the sheep farmageddon|shaun the sheep movie farmageddon|shaun the sheep 2|shaun the sheep movie 2
 Shaun the Sheep: The Beast of Mossy Bottom|the beast of mossy bottom|beast of mossy bottom|shaun the sheep the beast of mossy bottom|shaun the sheep 3
 # ---- Fox, Universal and Amblin
@@ -1199,5 +1199,6 @@ Katyń
 Alexander Nevsky
 # The bank ran Shaun the Sheep into the Were-Rabbit film as a spelling: it is a film of its own (added above).
 the curse of the were-rabbit|shaun the sheep
+the curse of the were-rabbit|curse of the were rabbshaun the sheep movie
 
 [show]

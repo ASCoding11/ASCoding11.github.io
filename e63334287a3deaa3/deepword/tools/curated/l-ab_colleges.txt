@@ -50,7 +50,6 @@ northwestern
 johns hopkins
 university of chicago
 vanderbilt
-caltech
 carnegie mellon
 georgia tech
 boston university
@@ -192,7 +191,7 @@ gonzaga
 rice
 howard
 tufts
-harvey mudd
+caltech
 
 [gem]
 # Real, findable, and a small joy to think of: the university for deaf students, the two-year college on a cattle
@@ -213,6 +212,7 @@ middlebury
 bowdoin
 carleton
 claremont mckenna
+harvey mudd
 haverford
 davidson
 bryn mawr
@@ -328,7 +328,7 @@ colorado|university of colorado boulder|cu boulder|colorado boulder|cu|boulder|u
 utah|university of utah|u of utah|the u utah
 byu|brigham young|b y u|brigham young provo
 iowa|university of iowa|u of iowa|uiowa
-iowa state|isu|iowa st
+iowa state|iowa st|isu ames|iowa state cyclones university
 kansas|ku|u of kansas|kansas jayhawks university
 kansas state|k state|ksu|kansas st|k-state
 nebraska|university of nebraska|unl|university of nebraska lincoln|nebraska lincoln|u of nebraska
@@ -375,6 +375,8 @@ parsons|parsons school of design|parsons the new school|parsons new school
 pratt|pratt brooklyn
 fit|fashion institute of technology|fashion institute|f i t
 deep springs|deep springs college california
+webb institute|webb|webb institute of naval architecture
+unity|unity environmental university|unity college maine
 st. john's college|st johns college|st johns college annapolis|st johns annapolis|st johns santa fe|saint johns college
 sarah lawrence|sara lawrence
 evergreen state|evergreen|the evergreen state college|evergreen state college olympia
@@ -409,7 +411,7 @@ wyoming|university of wyoming|u of wyoming|uwyo
 montana|university of montana|u of montana|um missoula
 montana state|msu bozeman|montana st
 idaho|university of idaho|u of idaho|uidaho
-boise state|bsu|boise st|boise
+boise state|boise st|boise|bsu boise
 alaska fairbanks|university of alaska fairbanks|uaf|university of alaska|alaska|u of alaska
 hawaii|university of hawaii|university of hawaii at manoa|hawaii manoa|uh manoa|u of hawaii|university of hawaii manoa
 vermont|university of vermont|uvm|u of vermont
@@ -475,7 +477,6 @@ bucknell|bucknell u
 lafayette|lafayette college pennsylvania
 richmond|u of richmond|ur
 uc davis|uc davis california
-texas tech|x
 # ---- data answers that are the same school as a hand-written one: see [drop]. Their names become spellings here.
 miami|university of miami
 georgia|university of georgia
@@ -489,7 +490,6 @@ colorado|university of colorado
 # ---- more spellings for the data's own answers
 Michigan State University|michigan state|msu|michigan st|michigan state u|msu east lansing
 George Washington University|george washington|gw|gwu|g w
-George Mason University|george mason|gmu|mason
 American University|american|american u|au dc
 Ball State University|ball state|bsu muncie|ball st
 Yeshiva University|yeshiva|yu
@@ -504,7 +504,6 @@ St. John's University|st johns university|st johns|saint johns university|st joh
 University of Denver|denver|du|u of denver
 Marshall University|marshall
 Northern Illinois University|northern illinois|niu
-Florida Atlantic University|florida atlantic|fau
 Utah State University|utah state|usu|utah st
 San Francisco State University|san francisco state|sf state|sfsu|san francisco st
 University of San Francisco|usfca|u of san francisco|san francisco|usf california
@@ -513,7 +512,6 @@ Illinois State University|illinois state|illinois st|isu normal
 Rochester Institute of Technology|rit|rochester institute of tech|rochester tech
 Illinois Institute of Technology|iit|illinois tech|illinois institute of tech
 Ohio Wesleyan University|ohio wesleyan|owu
-Michigan Technological University|michigan tech|mtu
 Portland State University|portland state|psu portland|portland st
 Seattle University|seattle u|seattle
 University of Texas at San Antonio|utsa|ut san antonio|texas san antonio|university of texas san antonio
@@ -521,14 +519,11 @@ University of Louisiana at Lafayette|louisiana lafayette|ull|ul lafayette|louisi
 New York Institute of Technology|nyit|new york tech|ny tech
 University of Texas at Dallas|utd|ut dallas|texas dallas|university of texas dallas
 Saint Louis University|slu|st louis university|saint louis|st louis u
-California State University, Los Angeles|cal state la|csula|cal state los angeles|california state university los angeles
 University of Guam|guam|uog
 Suffolk University|suffolk
-Pennsylvania Academy of the Fine Arts|pafa|pennsylvania academy of fine arts
 University of Hartford|hartford|uhart
 Fuller Theological Seminary|fuller seminary|fuller
 American Film Institute|afi|afi conservatory
-American Academy of Dramatic Arts|aada
 Albert Einstein College of Medicine|einstein college of medicine|albert einstein
 University of the People|uopeople
 # ---- the big football and basketball schools the list was missing
@@ -540,14 +535,14 @@ UCF|university of central florida|central florida|u c f
 West Virginia|west virginia university|wvu|university of west virginia|w v u
 Oregon State|oregon state university|oregon st|osu corvallis|osu oregon
 Washington State|washington state university|wsu|wazzu|washington st|wsu pullman
-Colorado State|colorado state university|csu|colorado st|csu fort collins
+Colorado State|colorado state university|colorado st|csu fort collins
 San Diego State|san diego state university|sdsu|san diego st|sd state california
 Fresno State|fresno state university|california state university fresno|cal state fresno|csu fresno|fresno
 San Jose State|san jose state university|sjsu|san jose st|san josé state
 Texas State|texas state university|txst|texas state san marcos|southwest texas state
 Nevada|university of nevada|unr|university of nevada reno|nevada reno
 Memphis|university of memphis|u of memphis|memphis state|memphis state university
-South Florida|university of south florida|usf|usf tampa|u of south florida
+South Florida|university of south florida|usf tampa|u of south florida|south florida university
 Charlotte|unc charlotte|university of north carolina at charlotte|uncc|university of north carolina charlotte|charlotte 49ers university
 East Carolina|east carolina university|ecu|e c u
 North Texas|university of north texas|unt|u of north texas
@@ -590,7 +585,7 @@ St. Bonaventure|st bonaventure university|saint bonaventure|bonaventure|st bonav
 Saint Joseph's|saint josephs university|st josephs university|st josephs|saint josephs|st joes|sju philadelphia|saint joes
 VCU|virginia commonwealth university|virginia commonwealth|v c u
 Loyola Maryland|loyola university maryland|loyola college in maryland|loyola baltimore|loyola md
-Saint Mary's College of California|saint marys|st marys college of california|saint marys college|st marys california|st marys moraga|st marys
+Saint Mary's College of California|saint marys|st marys college of california|st marys california|st marys moraga|st marys|saint marys california|smc moraga
 Portland|university of portland|u of portland|up portland
 Pacific|university of the pacific|uop|pacific university stockton|u of the pacific
 Belmont|belmont university|belmont u
@@ -630,7 +625,7 @@ Eastern Washington|eastern washington university|ewu
 Idaho State|idaho state university|idaho st
 Northern Arizona|northern arizona university|nau|n a u
 Northern Colorado|university of northern colorado|unco|unc greeley
-Sacramento State|sac state|california state university sacramento|cal state sacramento|csus|sacramento state university
+Sacramento State|sac state|california state university sacramento|cal state sacramento|sacramento state university|csu sacramento
 Weber State|weber state university|weber st
 Cal State Bakersfield|csu bakersfield|csub|california state university bakersfield|bakersfield
 Cal State Fullerton|csuf|california state university fullerton|fullerton|csu fullerton|cal state fullerton university
@@ -854,16 +849,13 @@ Bank Street|bank street college of education|bank street college
 Teachers College|teachers college columbia|tc columbia
 Jewish Theological Seminary|jts
 Union Theological Seminary|union seminary
-Wagner Graduate School
 LIM College|lim
 Monroe University|monroe college
-Berkeley College
 Vaughn College|vaughn college of aeronautics
-Webb Institute of Naval Architecture
 Dominican University New York|dominican college
 St. Thomas Aquinas College|stac
 Mount Saint Mary College|mount saint mary newburgh
-Siena Heights
+Siena Heights|siena heights university
 Paul Smith's College|paul smiths
 Hilbert College|hilbert
 Keuka College|keuka
@@ -923,7 +915,6 @@ Wentworth|wentworth institute of technology|wit
 Boston Conservatory|boston conservatory at berklee
 UMass Boston|university of massachusetts boston|umb
 UMass Dartmouth|university of massachusetts dartmouth|umassd
-Tufts Medical
 Regis College|regis massachusetts
 Lasell|lasell university
 Nichols College|nichols
@@ -931,7 +922,6 @@ Dean College|dean
 Massachusetts College of Liberal Arts|mcla
 Bunker Hill Community College|bunker hill|bhcc
 Holyoke Community College|hcc holyoke
-Fairfield Prep
 Southern Connecticut|southern connecticut state university|scsu connecticut|southern connecticut state
 Eastern Connecticut|eastern connecticut state university|ecsu|eastern connecticut state
 Western Connecticut|western connecticut state university|wcsu|westconn
@@ -947,7 +937,7 @@ Rhode Island College|ric
 Keene State|keene state college|keene
 Plymouth State|plymouth state university
 Saint Anselm|saint anselm college|st anselm|st anselms
-Southern New Hampshire University|snhu|southern new hampshire|new hampshire college
+Southern New Hampshire University|snhu|southern new hampshire
 Franklin Pierce|franklin pierce university
 Colby-Sawyer|colby sawyer college|colby sawyer
 Norwich|norwich university
@@ -962,7 +952,6 @@ Maine Maritime Academy|maine maritime
 University of Southern Maine|usm maine|southern maine
 Maine College of Art|meca
 Thomas College
-Unity Environmental University
 # ---- Pennsylvania, Delaware, Maryland, DC, Virginia, West Virginia
 Scranton|university of scranton|u of scranton
 West Chester|west chester university|wcu pa|west chester university of pennsylvania
@@ -1034,7 +1023,6 @@ Uniformed Services University|usuhs
 Catholic University|catholic university of america|cua|catholic|the catholic university of america
 University of the District of Columbia|udc
 Trinity Washington|trinity washington university|trinity dc
-National Defense University|ndu
 Christopher Newport|christopher newport university|cnu
 Mary Washington|university of mary washington|umw
 Virginia State|virginia state university|vsu
@@ -1132,7 +1120,6 @@ Belhaven|belhaven university
 Rust College|rust
 Lee University|lee
 Meharry|meharry medical college
-Union University
 Carson-Newman|carson newman university|carson newman
 Lane College|lane
 LeMoyne-Owen|lemoyne owen college
@@ -1141,7 +1128,7 @@ Tusculum|tusculum university
 Transylvania|transylvania university|transy
 Kentucky State|kentucky state university|kysu
 Asbury|asbury university
-Georgetown College|georgetown kentucky
+Georgetown College Kentucky|georgetown kentucky|georgetown college ky
 Thomas More|thomas more university
 University of the Cumberlands|cumberlands
 Loyola New Orleans|loyola university new orleans|loyno|loyola of new orleans
@@ -1170,7 +1157,6 @@ Huston-Tillotson|huston tillotson university|huston tillotson
 Wiley|wiley university|wiley college
 Texas A&M-Kingsville|texas a&m kingsville|tamuk
 Texas A&M International|tamiu
-Prairie View A&M
 Sul Ross|sul ross state university|sul ross state
 UT Tyler|university of texas at tyler
 UT Permian Basin|utpb|university of texas permian basin
@@ -1214,7 +1200,6 @@ Aquinas College|aquinas
 Olivet|university of olivet|olivet college
 College for Creative Studies|ccs detroit
 Lansing Community College|lcc
-Wright State Lake
 Denison|denison university
 College of Wooster|wooster|the college of wooster
 Wittenberg|wittenberg university
@@ -1224,7 +1209,6 @@ Capital University|capital
 Central State|central state university
 Ashland|ashland university
 Findlay|university of findlay
-Mount Union|university of mount union
 Baldwin Wallace|baldwin wallace university|bw
 Hiram|hiram college
 Marietta|marietta college
@@ -1245,11 +1229,10 @@ DePauw|depauw university
 Earlham|earlham college
 Taylor|taylor university
 Hanover|hanover college
-Saint Mary's College|saint marys college indiana|st marys college notre dame|saint marys notre dame
+Saint Mary's College Indiana|st marys college notre dame|saint marys notre dame|smc notre dame|st marys college indiana
 Goshen|goshen college
 Indiana Wesleyan|indiana wesleyan university|iwu indiana
 Franklin College|franklin
-Anderson University Indiana
 Ivy Tech|ivy tech community college
 University of Indianapolis|uindy
 Purdue Northwest|pnw
@@ -1271,8 +1254,7 @@ Dominican University|dominican illinois
 Benedictine University|benedictine
 Aurora University|aurora
 North Park|north park university
-Illinois College
-Springfield|university of illinois springfield|uis
+Illinois Springfield|university of illinois springfield|uis
 Governors State|governors state university
 Moody Bible Institute|moody
 College of DuPage|cod
@@ -1359,7 +1341,6 @@ College of Idaho
 Montana Tech|montana technological university
 Carroll College|carroll montana
 New Mexico Tech|new mexico institute of mining and technology|nmt
-Prescott College
 Northern New Mexico College
 Western Washington|western washington university|wwu
 Central Washington|central washington university|cwu
@@ -1403,10 +1384,57 @@ Thunderbird|thunderbird school of global management
 Mayo Clinic College of Medicine|mayo medical school|mayo clinic school of medicine
 San Francisco Conservatory of Music|sfcm
 Colburn School|colburn
-Oberlin Conservatory
 Dallas Theological Seminary|dts
 Naval War College
 Army War College
-Air University
-Defense Language Institute
-Hillsdale College Online
+
+[drop]
+# The data lists these beside the hand-written answer for the same school, so one scored 90 and the other 30.
+# Dropped, the full name is read as the school itself (see [add]).
+University of Miami
+University of Georgia
+Berklee College of Music
+University of Pittsburgh
+University of Massachusetts Amherst
+University of Tennessee
+University of Oklahoma
+Curtis Institute of Music
+University of Colorado
+# a school inside Penn, now a spelling of Penn
+Wharton School
+# wrong spellings: these are other schools (Arkansas State, The College of New Jersey, Miami University in Ohio,
+# Washington University in St. Louis, Cornell College in Iowa, King's College in Pennsylvania, Georgia College,
+# Washington College, Wheaton and Trinity elsewhere) or are too loose to mean the school they point at
+arizona state|arkansas state university
+arizona state|a state
+arizona state|astateedu
+arizona state|arkansas state university jonesboro
+princeton|college of new jersey
+miami|miami university
+miami|miami college
+washington|washington university
+washington|washington college
+cornell|cornell college
+columbia|kings college
+columbia|kings college of new york
+georgia|georgia college
+colgate|madison university
+colgate|madison college
+tulane|university of louisiana
+colorado|colorado college
+University of California, Merced|university of california
+
+[show]
+miami|University of Miami
+washington|University of Washington
+georgia|University of Georgia
+texas|University of Texas
+florida|University of Florida
+berkeley|UC Berkeley
+penn|Penn (University of Pennsylvania)
+virginia|University of Virginia
+north carolina|UNC (North Carolina)
+colorado|University of Colorado
+trinity|Trinity College
+union|Union College
+smith|Smith College

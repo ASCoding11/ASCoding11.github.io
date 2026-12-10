@@ -1,0 +1,446 @@
+list: measuring
+# Curated answers for the list "measuring" (bank file l-measuring.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   476 | Name an instrument or tool that measures something
+# The hand-written list (126, all weight 3 or more) mixed kitchen-drawer answers with specialist ones, so this file
+# ranks the everyday ones and marks the specialist ones deep. The data added 200 laboratory and historic
+# instruments. The adds are the common tools both missed: workshop gauges and squares, lab glassware, weather and
+# water instruments, medical and electrical testers, cockpit dials, old ways of telling the time.
+# The hand-written list counts detectors, scanners and clocks as measuring, so their relatives count too.
+# Then: node tools/curate.js check measuring
+
+[said]
+# Most said first: the pencil case and the kitchen, then the car dashboard and the weather.
+ruler
+thermometer
+scale
+--- 3
+tape measure
+clock
+stopwatch
+measuring cup
+speedometer
+protractor
+barometer
+--- 10
+compass
+measuring spoon
+odometer
+calendar
+rain gauge
+spirit level
+caliper
+pedometer
+voltmeter
+altimeter
+multimeter
+blood pressure monitor
+heart rate monitor
+hourglass
+sundial
+pressure gauge
+fuel gauge
+beaker
+yard stick
+calculator
+--- 30
+# Past here an answer scores 70: tools most people know, but few say first.
+microscope
+telescope
+gps
+micrometer
+ammeter
+stethoscope
+radar
+weather vane
+metronome
+smart watch
+thermostat
+speed camera
+breathalyser
+ph meter
+light meter
+sound meter
+tachometer
+pipette
+set square
+smoke detector
+metal detector
+sonar
+electricity meter
+parking meter
+lie detector
+ecg
+x ray
+mri
+ultrasound
+glucose meter
+body thermometer
+meat thermometer
+dipstick
+atomic clock
+pendulum clock
+laser measure
+gauge
+gram scale
+triple beam balance
+tally counter
+stop clock
+pocket watch
+wind sock
+weather station
+weather balloon
+tuner
+eye chart
+height chart
+radar gun
+syringe
+accelerometer
+gyroscope
+sensor
+torque wrench
+moisture meter
+carpenter's square
+infrared thermometer
+thermal camera
+lidar
+ct scanner
+data logger
+strain gauge
+flow meter
+stud finder
+air quality monitor
+chess clock
+dial indicator
+
+[lure]
+# The instruments with a science-fair name: lots of people reach for one of these to sound clever.
+sextant
+geiger counter
+anemometer
+seismograph
+theodolite
+astrolabe
+oscilloscope
+hygrometer
+
+[gem]
+# Real, and a pleasure to know: steps down to the Nile that measured its flood, a card of blues for measuring the
+# sky, the metal foot gauge in every shoe shop, a white disc lowered into a lake, a glass ball that burns the
+# day's sunshine onto a card, a candle with hour marks, the balance that now defines the kilogram, and the
+# pointer that measures the area of any shape you trace.
+nilometer
+cyanometer
+brannock device
+secchi disk
+sunshine recorder
+candle clock
+kibble balance
+planimeter
+
+[deep]
+# Hand-written with weight 3, but only a specialist says them: real depth.
+clinometer
+quadrant
+chronometer
+fathometer
+pitot tube
+airspeed indicator
+ceilometer
+pyranometer
+rain radar
+seismoscope
+tiltmeter
+gravimeter
+magnetometer
+interferometer
+photometer
+refractometer
+viscometer
+wattmeter
+galvanometer
+frequency counter
+signal meter
+dosimeter
+calorimeter
+taximeter
+peak flow meter
+water clock
+hydrometer
+burette
+dividers
+plumb line
+trundle wheel
+spectrometer
+map scale
+number line
+candy thermometer
+depth gauge
+eeg
+ohmmeter
+newton meter
+
+[add]
+# ---- more spellings for answers the list already has
+ruler|rulers|foot ruler|metre rule|meter rule|measuring stick|straightedge|folding rule|folding ruler|carpenters rule|12 inch ruler|steel rule|rular
+thermometer|thermometre|mercury thermometer|digital thermometer|temperature gauge|themomiter
+scale|weighing scales|weighing machine|balance scale|pan balance|beam balance|digital scale|baby scale|luggage scale|postal scale|jewellers scale|analytical balance|electronic balance|top pan balance|weight scale|smart scale|scales of justice
+clock|alarm clock|wall clock|digital clock|watches|clocks|quartz clock|timepiece
+tape measure|tape measurer|tailors tape|sewing tape|retractable tape measure|tapemeasure
+stopwatch|stop watch|kitchen timer|timers|oven timer|countdown timer
+speedometer|speedo|speed gauge|speedometre
+compass|magnetic compass|compasses
+measuring cup|measuring cups|measuring beaker|pyrex jug|measuring glass|liquid measuring cup
+protractor|protracter|angle measurer
+calendar|calender|diary
+barometer|aneroid barometer|mercury barometer|barometre
+microscope|electron microscope|light microscope
+calculator|calculators
+odometer|mileometer|mile counter|trip meter|odometre
+fuel gauge|fuel meter|petrol meter|fuel level gauge
+rain gauge|rain gage|udometer|pluviometer|ombrometer|rain meter
+anemometer|cup anemometer|wind speed meter|anemometre|wind meter
+seismograph|seismograf|earthquake detector|earthquake meter
+geiger counter|gieger counter|radiation detector|radiation meter|geiger|radiation counter
+voltmeter|volt meter|voltage meter
+ammeter|amp meter|ampmeter|ammetre
+multimeter|multi meter|multitester|avometer|volt ohm meter
+pedometer|step tracker|pedometre
+heart rate monitor|heart rate sensor|heartbeat monitor|pulse meter
+blood pressure monitor|bp monitor|blood pressure machine|bp cuff|blood pressure gauge
+altimeter|altitude meter|altimetre
+sundial|sun dial|sun clock
+hourglass|hour glass|sandglass|sand clock|sand glass
+spirit level|leveler|leveller|carpenters level|torpedo level|levels
+caliper|vernier|vernier scale|dial caliper|digital caliper|callipers|digital calipers
+micrometer|micrometer screw gauge|screw gauge|micrometre screw gauge
+measuring spoon|spoon measure|measuring scoop
+speed camera|speed trap|traffic camera
+breathalyser|breath test|breath tester|alcohol tester
+ph meter|ph probe|litmus|ph strips|ph test strips|ph indicator|indicator paper|ph tester
+light meter|exposure meter|photographic light meter
+sound meter|noise meter|db meter|decibel reader|decibel counter
+gps|global positioning system|gps tracker|gps device
+tachometer|rpm counter
+pressure gauge|tire pressure gauge|tyre pressure gauge|oil pressure gauge|u tube manometer|air pressure gauge|psi gauge
+hygrometer|humidity gauge|humidity sensor|hygrometre
+hydrometer|battery hydrometer|antifreeze tester
+smart watch|apple watch|activity tracker|garmin|fitness watch|fitness band
+pipette|pipet|micropipette|dropper pipette
+burette|buret
+theodolite|theodolyte
+plumb line|plummet|plum line|plumb
+newton meter|newtonmeter|force gauge|newton metre
+thermostat|thermostats
+smoke detector|smoke alarm|fire alarm|co detector
+radar|radar system
+oscilloscope|oscillascope|oscilloscopes
+spectrometer|nmr spectrometer|nmr|spectrometre
+calorimeter|bomb calorimeter|coffee cup calorimeter
+dosimeter|film badge|radiation badge
+electricity meter|power meter|kilowatt hour meter|plug in power meter|energy monitor|utility meter
+lie detector|polygraph test|polygraph machine
+ecg|electrocardiograph|ecg machine|ekg machine
+eeg|electroencephalogram|electroencephalograph
+mri|mri machine|magnetic resonance imaging
+x ray|x-ray machine|xray machine
+ultrasound|ultrasound scanner|sonogram|ultrasound machine
+glucose meter|blood glucose meter|blood glucose monitor|continuous glucose monitor|cgm|blood sugar meter|glucose monitor|blood sugar tester
+eye chart|snellen chart|eye test|vision chart|sight chart
+height chart|growth chart|height measure|height rod|height measurer
+body thermometer|medical thermometer|clinical thermometer|oral thermometer|fever thermometer
+meat thermometer|food thermometer|probe thermometer|kitchen thermometer|cooking thermometer
+candy thermometer|sugar thermometer|jam thermometer
+dipstick|dip stick|oil dipstick
+clinometer|angle meter
+atomic clock|caesium clock|cesium clock
+pendulum clock|pendulum
+water clock|water timer
+laser measure|laser tape measure|laser distance meter|laser tape|laser measurer|laser ruler|range finder|laser distance measurer
+yard stick|yard rule
+tally counter|hand tally|people counter|click counter|tally clicker|lap counter
+wind sock|wind cone|wind sleeve
+weather station|home weather station
+tuner|chromatic tuner|pitch tuner|tuning app
+magnetometer|gaussmeter|teslameter|gauss meter
+weather vane|wind direction indicator|wind pointer
+metronome|metronom
+stethoscope|stethascope
+accelerometer|g meter|g-meter
+gyroscope|gyro|gyroscopes
+cyclocomputer|bike computer|bike speedometer
+sounding lead|lead line|sounding rod|sounding weight
+chip log|log line|ships log|knot log
+opisometer|map wheel
+plicometer|skinfold calipers|fat calipers
+dynamometer|dyno|grip strength tester|hand dynamometer|grip dynamometer
+radiometer|crookes radiometer|light mill
+carbon dioxide sensor|co2 monitor|co2 meter|co2 sensor|carbon dioxide monitor
+staff gauge|stream gauge|depth marker|flood gauge
+nilometer|nile meter
+indicator|dial test gauge|clock gauge
+# ---- kitchen, workshop and sewing box
+Beaker|beakers|glass beaker|lab beaker
+Syringe|syringes|measuring syringe|oral syringe
+Jigger|bar measure|spirit measure|shot measure|cocktail jigger|optic
+Spaghetti measure|pasta measure|spaghetti measurer
+Volumetric flask|graduated flask|measuring flask
+Carpenter's square|try square|speed square|framing square|combination square|square|steel square|engineers square|carpenters square|builders square
+T-square|t square|tee square
+Sliding bevel|bevel gauge|bevel|t bevel
+Angle finder|angle gauge|digital protractor|angle measure
+Marking gauge|mortise gauge
+Laser level|rotary laser level|laser line
+Stud finder|stud detector|stud sensor|pipe detector
+Moisture meter|damp meter|wood moisture meter|grain moisture meter|damp detector
+Torque wrench|torque spanner
+Feeler gauge|feeler gauges|thickness gauge
+Height gauge|vernier height gauge
+Gauge blocks|gage blocks|johansson blocks|jo blocks|slip gauges
+Tread depth gauge|tyre tread gauge|tire tread gauge|tread gauge
+Ring sizer|ring gauge|ring size gauge|finger sizer|ring mandrel
+Brannock device|foot measurer|shoe size measurer|shoe sizer|foot gauge|foot measuring device|shoe measurer|foot measure
+Wire gauge|wire gauge tool|swg gauge
+Go/no-go gauge|go no go gauge|plug gauge|snap gauge
+Bore gauge|telescoping gauge|hole gauge
+Compression tester|compression gauge
+Weighbridge|truck scale|weigh bridge|weigh station
+Steelyard|steelyard balance|roman balance
+Ranging rod|ranging pole|range pole
+Plane table|alidade|plane table and alidade
+Abney level
+Autocollimator
+# ---- thermometers
+Infrared thermometer|thermometer gun|temperature gun|laser thermometer|ir thermometer|non contact thermometer|thermal gun
+Thermal camera|thermal imaging camera|infrared camera|thermal imager|heat camera|thermographic camera
+Thermocouple|thermocouples
+Thermistor|thermistors
+Pyrometer|optical pyrometer
+Maximum minimum thermometer|max min thermometer|six's thermometer|sixs thermometer|min max thermometer|maximum and minimum thermometer
+Galileo thermometer|galilean thermometer
+# ---- weather and water
+Psychrometer|wet and dry bulb thermometer|sling psychrometer|wet bulb thermometer|whirling hygrometer
+Sunshine recorder|campbell stokes recorder|campbell-stokes recorder|campbell stokes sunshine recorder|heliograph recorder
+Snow gauge|snow stake|snow board|snow pillow
+Evaporation pan|evaporimeter|atmometer|pan evaporimeter
+Thermograph
+Radiosonde|rawinsonde|dropsonde
+Lightning detector|lightning sensor
+Disdrometer
+Transmissometer|visibility sensor|visibility meter
+Nephoscope
+UV meter|uv index meter|uv sensor|ultraviolet meter
+Storm glass|weather glass|fitzroy storm glass
+Tide gauge|tide pole|tide staff|mareograph
+Secchi disk|secchi disc|secchi
+Dissolved oxygen meter|do meter|oxygen meter
+Turbidity meter|turbidimeter|turbidity tube
+Pool test kit|chlorine test kit|water test kit|test strips|pool test strips|water testing kit
+Soil test kit|soil ph meter|soil tester|soil probe
+Lysimeter
+Pyrheliometer
+Actinometer
+Air quality monitor|air quality sensor|air quality meter|pm2.5 monitor|pollution monitor|air monitor
+Radon detector|radon monitor|radon test kit
+Particle counter|dust monitor
+Gas detector|gas leak detector|gas sniffer|combustible gas detector
+# ---- science lab
+Data logger|datalogger|data recorder
+Light gate|light gates|photogate|photo gate
+Ticker timer|ticker tape timer|ticker tape
+Joulemeter|joule meter
+Gas syringe
+Travelling microscope|traveling microscope
+Spectrograph
+Fluorometer|fluorimeter
+Chromatograph|gas chromatograph|hplc|chromatography machine|gc ms
+Atomic force microscope|afm|scanning probe microscope
+Ellipsometer
+Hemocytometer|haemocytometer|counting chamber
+Coulter counter|cell counter
+Flow cytometer
+Ionization chamber|ionisation chamber|ion chamber
+Strain gauge|strain gage
+Load cell|load cells
+Durometer|shore durometer
+Hardness tester|rockwell hardness tester|rockwell tester|brinell tester|vickers tester
+Extensometer
+Stroboscope|strobe|strobe tachometer
+Lactometer|milk tester
+Alcoholmeter|alcohol meter|alcoholometer|proof and tralles hydrometer
+Kibble balance|watt balance
+Wheatstone bridge|wheatstone's bridge|resistance bridge
+LIGO|gravitational wave detector|gravitational wave observatory
+Vacuum gauge|vacuum meter
+Bourdon gauge|bourdon tube
+Hall probe|hall effect sensor|hall sensor
+# ---- electrical testers
+Clamp meter|current clamp|clamp ammeter|amp clamp
+Megger|megohmmeter|insulation tester|insulation resistance tester
+LCR meter|inductance meter
+Battery tester|battery checker
+Voltage tester|test light|circuit tester|voltage detector|continuity tester|tester screwdriver|mains tester
+EMF meter|emf detector|emf reader
+# ---- medicine and sport
+CT scanner|ct scan|cat scan|cat scanner|computed tomography
+PET scanner|pet scan
+Bone density scanner|dexa scan|dexa scanner|dxa
+EMG|electromyograph|electromyogram
+Phoropter|eye test machine|optometrist lens machine
+Radar gun|speed gun|radar speed gun|speed radar|lidar gun
+Chess clock|chess timer
+Dive computer|diving computer
+# ---- cars, planes and ships
+digital tachograph|tachograph|lorry tachograph
+Engine temperature gauge|coolant gauge|coolant temperature gauge|car temperature gauge
+Variometer|vertical speed indicator|rate of climb indicator|vsi
+Attitude indicator|artificial horizon|gyro horizon
+Machmeter|mach meter
+Octant|hadley's quadrant|hadleys quadrant
+Backstaff|davis quadrant|back staff
+Kamal
+Armillary sphere|armillary|spherical astrolabe
+Gnomon
+Nocturnal|nocturlabe|star clock
+Meridian circle|transit circle
+Radio telescope|radio dish|radio antenna telescope
+LIDAR|lidar scanner|laser scanner|light detection and ranging
+# ---- trees and land
+Hypsometer
+Dendrometer
+Increment borer|tree borer|tree corer|increment corer
+Diameter tape|d tape|girth tape|tree tape
+# ---- old ways of telling the time
+Incense clock|incense timer
+Merkhet
+Astronomical clock|orloj
+chronometer|marine chronometer|ships chronometer|longitude clock
+
+[drop]
+# Not an instrument: labels for whole families of equipment, a kind of testing, a record on paper, an experiment,
+# a toy, a circuit board, a telescope camera, a wheel-nut tag, a plating test cell, a buoy network, a transformer,
+# and a few stray entries that are not measuring tools at all.
+automatic test equipment
+scientific instrument
+electronic test equipment
+meteorological instrumentation
+navigational instrument
+mechanical testing
+anemogram
+foucault's measurements of the speed of light
+cartesian diver
+red pitaya
+gamma-ray burst optical/near-infrared detector
+loose wheel nut indicator
+hull cell
+ocean data acquisition system
+instrument transformer
+limb
+mudd
+kaliber
+field-map
+sa
+hypnoscope
+
+[show]
+indicator|Dial indicator

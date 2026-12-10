@@ -4,3 +4,11 @@ prompt: 178 | Name a word that starts with K
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+kumquat
+kestrel
+keepsake
+keystone
+krypton
+kinkajou
+kudos
+katydid

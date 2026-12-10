@@ -2,29 +2,177 @@ list: rhbear
 # Curated answers for the list "rhbear" (bank file l-rhbear.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   200 | Name a word that rhymes with BEAR
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhbear prints them).
 # Then: node tools/curate.js check rhbear
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the short -air and -are words, then where, there and their, then
+# the everyday longer words.
+hair
+chair
+care
+--- 3
+air
+share
+stare
+fair
+pair
+where
+there
+--- 10
+wear
+pear
+square
+their
+tear
+dare
+bare
+rare
+scare
+spare
+stair
+swear
+hare
+mare
+glare
+flare
+prayer
+aware
+beware
+repair
+--- 30
+# Past here an answer scores 70: words everyone knows, but few say first.
+fare
+lair
+heir
+flair
+snare
+blare
+compare
+prepare
+declare
+despair
+affair
+unfair
+somewhere
+anywhere
+nowhere
+elsewhere
+polar bear
+wheelchair
+armchair
+software
+hardware
+silverware
+welfare
+warfare
+airfare
+daycare
+healthcare
+they're
+ware
+pare
+impair
+unaware
+footwear
+grizzly bear
+panda bear
+gummy bear
+highchair
+mohair
+fanfare
+eclair
+ere
+err
+threadbare
+midair
+malware
+medicare
+swimwear
+childcare
+skincare
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+millionaire
+billionaire
+questionnaire
+solitaire
+nightmare
+underwear
+everywhere
+teddy bear
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on.
+debonair
+extraordinaire
+camembert
+thoroughfare
+corsair
+bugbear
+tupperware
+legionnaire
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+laissez faire|laissez-faire|laisser faire
+selfcare|self care
+funfair|fun fair
+underwear|under wear
+# ---- one-syllable rhymes the list missed
+they're|theyre|they are
+tare
+# ---- bear
+polar bear
+grizzly bear|grizzly
+panda bear
+black bear
+brown bear
+koala bear
+gummy bear|gummi bear
+sun bear
+water bear
+# ---- chair, care, wear, ware, share, pair, tear, dare, rare, flare, fair
+rocking chair
+lawn chair
+eldercare|elder care
+take care
+menswear|mens wear
+womenswear|womens wear
+streetwear|street wear
+tupperware
+ransomware
+middleware
+adware
+houseware|housewares
+self aware|selfaware
+timeshare|time share
+rideshare|ride share
+au pair
+prickly pear
+wear and tear
+truth or dare
+medium rare
+solar flare
+science fair
+fair and square
+# ---- from French
+camembert
+gruyere
+trillionaire
+savoir faire
+au contraire
+pied a terre
+parterre
+nom de guerre
+mal de mer
+plein air|en plein air
+compere
+# ---- other
+hectare
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

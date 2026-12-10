@@ -4,3 +4,11 @@ prompt: 819 | Name a word with a J in it
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+cajole
+mojo
+rajah
+lumberjack
+majordomo
+fajita
+jacaranda
+rejoinder

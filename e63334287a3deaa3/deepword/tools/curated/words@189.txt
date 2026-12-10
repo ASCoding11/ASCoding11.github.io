@@ -4,3 +4,11 @@ prompt: 189 | Name a word containing OU
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+bivouac
+cantaloupe
+cantankerous
+denouement
+sourdough
+potpourri
+rambunctious
+caribou

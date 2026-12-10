@@ -1,0 +1,615 @@
+list: spacecraft
+# Curated answers for the list "spacecraft" (bank file l-spacecraft.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   445 | Name a spacecraft, rocket, space telescope or space mission
+# The data already brought hundreds of missions (every Shuttle flight, most Soyuz and Shenzhou flights). This file
+# ranks what people really say, adds the well-known craft, rockets, satellites and station parts the data missed,
+# adds what has flown up to December 2026 (checked online: Artemis II flew round the Moon in April 2026, the Roman
+# telescope went up in August, Japan's MMX left for Mars's moons in October, Shenzhou 24 flew in November), and
+# drops entries that are not space hardware or missions at all, plus wrong number mix-ups in the data's spellings.
+# Then: node tools/curate.js check spacecraft
+
+[said]
+# Most said first: the Moon landing, the Shuttle, the telescope everybody knows.
+apollo 11
+space shuttle
+hubble space telescope
+--- 3
+international space station
+james webb
+voyager 1
+sputnik
+apollo 13
+falcon 9
+starship
+--- 10
+challenger
+apollo
+saturn v
+curiosity
+perseverance
+artemis
+columbia
+voyager 2
+discovery
+crew dragon
+soyuz
+falcon heavy
+opportunity
+atlantis
+endeavour
+new horizons
+cassini
+mir
+skylab
+juno
+--- 30
+# Past here an answer scores 70: craft most space fans know, but few say first.
+space launch system
+starlink
+kepler
+parker solar probe
+spirit
+ingenuity
+sojourner
+viking 1
+galileo
+mariner
+tiangong
+gemini
+mercury
+apollo 8
+apollo 17
+orion
+chandrayaan
+rosetta
+apollo 1
+new shepard
+starliner
+dart
+osiris rex
+europa clipper
+tess
+insight
+lunar module
+explorer 1
+chandra
+spitzer
+pioneer 11
+viking 2
+apollo 12
+apollo 10
+apollo 14
+apollo 15
+apollo 16
+apollo 7
+apollo 9
+spaceshiptwo
+shenzhou
+hayabusa
+messenger
+magellan
+venera
+luna 2
+lunar reconnaissance orbiter
+mars reconnaissance orbiter
+maven
+phoenix
+lucy
+psyche
+juice
+gaia
+salyut
+ariane 5
+long march
+zhurong
+change
+yutu
+philae
+huygens
+dawn
+stardust
+deep impact
+mangalyaan
+hope probe
+surveyor
+freedom 7
+vikram
+pragyan
+mars express
+new glenn
+atlas v
+delta iv
+vulcan
+electron
+inspiration4
+polaris dawn
+odysseus
+command module
+euclid
+soho
+blue ghost
+nancy grace roman space telescope
+gps
+v 2
+x 37b
+apollo soyuz
+sputnik 2
+tesla roadster
+titan ii
+proton
+mars odyssey
+wmap
+cobe
+planck
+bepicolombo
+
+[lure]
+# The "clever" picks lots of people reach for: the Shuttle that never reached space, Gagarin's capsule, the
+# lander's own name, Glenn's capsule, the Soviet shuttle, the first dog in orbit, the far-travelling plaque
+# carrier and the first TV satellite.
+enterprise
+vostok 1
+eagle
+friendship 7
+buran
+laika
+pioneer 10
+telstar
+
+[gem]
+# The lunar module still circling the Sun, the Mars lander lost for eleven years, the Soviet Moon car, the solar
+# sail kite, the oldest satellite still in orbit, the first private crewed spaceship, the probe lost to a units
+# mix-up and the capsule that sank.
+snoopy
+beagle 2
+lunokhod
+ikaros
+vanguard 1
+spaceshipone
+mars climate orbiter
+liberty bell 7
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+apollo 11|apollo eleven|first moon landing|apollo11|moon landing mission|apolo 11
+hubble space telescope|hubble scope|hst|hubbel|huble|hubble space|hubbel telescope
+international space station|the iss|i s s|international space center|issy
+space shuttle|shuttle program|space shuttle program|space transportation system|nasa shuttle|space shuttles|shuttle orbiter
+voyager 1|voyager i|voyager1|voyager probe|voyager program|voyager mission|voyager probes|voyager spacecraft
+voyager 2|voyager ii|voyager2
+sputnik|sputnick|sputnic|sputnik one|sputnik i|sputnk|sputnik satellite
+apollo 13|apollo thirteen|apollo13|apolo 13
+james webb|james web|webb|james webb space|j w s t|jwt|james webb scope
+curiosity|mars curiosity|curiosity mars rover|msl curiosity
+perseverance|perserverance|perseverence|mars 2020 rover|perseverance mars rover
+apollo|apollo mission|project apollo|apollo spacecraft|apollo rocket|apolo
+artemis|artemis mission|artemis i|artemis missions|artemis moon mission|artemis two|artemis one
+falcon 9|falcon nine|falcon9|spacex falcon 9|falcon 9 rocket|falcon|spacex falcon|spacex rocket|falcon rocket
+starship|spacex starship|super heavy|starship super heavy|star ship|bfr|big falcon rocket|starship rocket|super heavy booster
+saturn v|saturn v rocket|saturn 5 rocket|saturn five rocket|saturn 5 moon rocket
+challenger|space shuttle challenger|challenger shuttle|ov 099
+columbia|space shuttle columbia|columbia shuttle|ov 102
+discovery|space shuttle discovery|discovery shuttle|ov 103
+atlantis|space shuttle atlantis|atlantis shuttle|ov 104
+endeavour|space shuttle endeavour|space shuttle endeavor|endevour|ov 105|crew dragon endeavour
+opportunity|mer b|mars exploration rover opportunity|opportunity mars rover
+spirit|mer a|mars exploration rover spirit|spirit mars rover
+sojourner|sojourner rover|mars pathfinder rover|sojurner
+ingenuity|ginny|mars copter|ingenuity mars helicopter
+cassini|cassini probe|cassini spacecraft|cassini orbiter|cassini mission
+juno|juno probe|juno spacecraft|juno orbiter|juno mission
+new horizons|new horizon|new horizons probe|pluto probe|new horizons spacecraft
+galileo|galileo spacecraft|galileo orbiter|galileo jupiter probe
+pioneer 10|pioneer ten|pioneer program|pioneer probe|pioneer spacecraft
+viking 1|viking one|viking i|viking program|viking mission|viking probe|viking landers
+mariner|mariner program|mariner probe|mariner 5|mariner 6|mariner 7|mariner missions
+kepler|kepler telescope|kepler mission|k2 mission|kepler spacecraft
+skylab|sky lab|skylab space station|skylab 1|skylab station
+mir|mir space station|mir station|mir core module
+tiangong|tiangong 1|tiangong 2|chinese space station|china space station|heavenly palace|tianhe|tianhe core module|wentian|tiangong station
+vostok 1|vostok one|vostok i|vostok program|gagarins capsule|gagarins flight|vostok spacecraft|vostok capsule
+soyuz|soyuz capsule|soyuz spacecraft|soyuz rocket|soyuz program|soyuz 2|soyuz ms spacecraft
+gemini|gemini program|gemini capsule|gemini spacecraft|gemini missions
+mercury|mercury capsule|mercury seven|mercury spacecraft|mercury mission|mercury missions
+apollo 8|apollo eight
+apollo 17|apollo seventeen|last moon landing
+crew dragon|dragon 2|dragon spacecraft|spacex crew dragon|cargo dragon|dragon 1|spacex capsule|crew dragon capsule
+orion|orion crew capsule|orion mpcv|orion crew vehicle|integrity|orion integrity|orion multi purpose crew vehicle
+falcon heavy|falcon heavy rocket|spacex falcon heavy
+space launch system|sls rocket|artemis rocket|sls block 1
+starlink|starlink satellites|starlink satellite|star link|starlink constellation
+chandrayaan|chandrayan|chandrayaan mission|chandrayan 3|chandrayaan three
+rosetta|rosetta probe|rosetta mission|rosetta spacecraft|rosetta orbiter
+parker solar probe|parker probe|parker|solar probe plus|solar probe|parker solar
+enterprise|space shuttle enterprise|ov 101|shuttle enterprise
+pioneer 11|pioneer eleven|pioneer saturn
+viking 2|viking two|viking ii
+chandra|chandra telescope|chandra observatory|chandra x ray telescope
+spitzer|spitzer telescope|spitzer observatory
+friendship 7|john glenns capsule|friendship seven|glenns capsule
+apollo 1|apollo one|as 204|apollo 204
+apollo 7|apollo seven
+apollo 9|apollo nine
+apollo 10|apollo ten
+apollo 12|apollo twelve
+apollo 14|apollo fourteen
+apollo 15|apollo fifteen
+apollo 16|apollo sixteen
+eagle|eagle lander|apollo 11 lunar module|lm 5|eagle lunar module|lm eagle
+new shepard|new shepherd|blue origin new shepard|blue origin|blue origin rocket|new sheppard
+spaceshiptwo|vss unity|virgin galactic|vss enterprise|unity 22|space ship two|virgin galactic spaceshiptwo
+starliner|cst 100|cst 100 starliner|starliner calypso|star liner
+mangalyaan|mangalyan|mom orbiter
+change|chang e|change 3|change 6|change 1|change 2|change program|chinese lunar exploration program|change probe
+yutu|yutu 2|yutu rover|jade rabbit rover
+zhurong|zhurong rover
+shenzhou|shenzhou program|shenzhou spacecraft|shenzhou 1|shenzhou capsule
+hayabusa|hayabusa 1|hayabusa probe|hayabusa mission
+osiris rex|osirisrex|osiris rex probe|osiris|osiris rex mission
+dart|dart mission|dart probe|dart spacecraft|dart impactor
+philae|philae lander|rosetta lander
+messenger|messenger probe|mercury messenger|messenger spacecraft
+magellan|magellan probe|magellan spacecraft|venus radar mapper
+venera|venera program|venera probe|venera 14|venera 8|venera 11|venera 12|venera 15|venera 5|venera 6|venera 3|venera 1|venera 2|venera lander|venera missions
+luna 2|luna|lunik 2|luna probe|lunik|luna 11|luna 12|luna 13|luna missions
+lunokhod|lunokhod 2|lunokhod rover|lunokhod program|moonwalker|lunakhod
+surveyor|surveyor program|surveyor 3|surveyor 7|surveyor 5|surveyor 6|surveyor lander|surveyor 2|surveyor 4
+lunar reconnaissance orbiter|lunar recon orbiter
+mars reconnaissance orbiter|mars recon orbiter
+maven|mars atmosphere and volatile evolution|maven orbiter
+mars express|mars express orbiter
+phoenix|phoenix mars lander|mars phoenix
+insight|mars insight|insight mars lander
+hope probe|al amal|emirates hope
+dawn|dawn spacecraft|dawn probe|dawn mission
+stardust|stardust probe|stardust next|stardust spacecraft
+deep impact|deep impact probe|deep impact mission
+lucy|lucy spacecraft|lucy probe|lucy mission
+psyche|psyche spacecraft|psyche probe|psyche mission
+europa clipper|clipper|europa clipper mission
+juice|jupiter icy moons explorer|juice probe
+gaia|gaia telescope|gaia spacecraft|gaia mission|gaia observatory
+tess|transiting exoplanet survey satellite|tess telescope
+explorer 1|explorer one|explorer i|explorer program
+telstar|telstar 1|telstar satellite
+salyut|salyut 7|salyut 6|salyut program|salyut 2|salyut 3|salyut 4|salyut 5|almaz|dos 1|salyut station
+buran|buran shuttle|soviet shuttle|buran orbiter|soviet space shuttle
+ariane 5|ariane 4|ariane 1|ariane rocket|ariane 64|ariane 62|ariane 2|ariane 3|ariane v|ariane five
+long march|long march rocket|long march 2f|long march 3b|long march 7|long march 10|long march 9|chang zheng|long march 1|long march 2|long march 3|long march 4|long march 6|long march 8|long march 11|long march 12|long march 5b|long march 10b
+freedom 7|alan shepards capsule|freedom seven|shepards capsule
+pragyan|pragyaan
+huygens|huygens probe|huygens lander|titan lander
+beagle 2|beagle two|beagle2|beagle 2 lander|beagle ii
+giotto|giotto probe|giotto mission
+bepicolombo|bepi columbo|mercury planetary orbiter
+ranger|ranger program|ranger 9|ranger probe
+lunar prospector|prospector
+clementine|clementine probe
+mars odyssey|odyssey orbiter|mars odyssey orbiter
+mars global surveyor|mgs
+exomars|exomars trace gas orbiter|tgo|exo mars
+tianwen 1|tian wen 1|tianwen one
+near shoemaker|near probe
+solar orbiter|solo
+soho|soho spacecraft|soho observatory
+ulysses|ulysses probe
+genesis|genesis probe|genesis sample return
+planck|planck satellite|planck telescope|planck observatory
+cobe|cobe satellite
+swift|swift telescope|swift observatory|swift satellite
+fermi|fermi telescope|fermi gamma ray telescope
+compton|compton telescope|compton gamma ray telescope
+herschel|herschel telescope|herschel space telescope
+euclid|euclid space telescope|euclid mission
+wise|wise telescope
+cheops|cheops telescope
+hipparcos|hipparcos satellite
+nustar|nuclear spectroscopic telescope array|nu star
+xmm newton|newton telescope
+vanguard 1|vanguard i|vanguard one|vanguard satellite|vanguard rocket
+landsat|landsat 1|landsat 8|landsat 9|landsat 7|landsat program|erts
+x 15|x15|north american x 15|x 15 rocket plane
+atlas v|atlas 5|atlas|atlas agena|atlas centaur|atlas d|mercury atlas|atlas ii|atlas iii
+delta iv|delta 4|delta|delta 2|delta 3|thor delta|delta iii
+titan ii|titan iii|titan iv|titan 2|titan 3|titan 4|titan iiie|titan 34d|gemini titan|titan iiic|titan
+proton|proton m|proton k|ur 500
+n1|n 1|n1 rocket|soviet moon rocket|n1 l3
+energia|energiya|energia rocket
+electron|rocket lab electron|rocketlab electron
+vulcan|ula vulcan|vulcan rocket
+new glenn|blue origin new glenn|new glen
+falcon 1|falcon one|spacex falcon 1
+cygnus|cygnus spacecraft|cygnus cargo|cygnus xl
+schiaparelli|schiaparelli lander|schiaparelli edm
+slim|smart lander for investigating moon|moon sniper|slim lander
+odysseus|odie|nova c|intuitive machines odysseus|im1
+beresheet|beresheet lander|bereshit
+lunar gateway|gateway station|artemis gateway
+inspiration4|inspiration four
+polaris dawn|polaris program
+liberty bell 7|liberty bell|grissoms capsule|liberty bell seven
+aurora 7|aurora seven
+sigma 7|sigma seven
+faith 7|faith seven
+voskhod|voskhod program|voskhod spacecraft
+zond|zond 5|zond program|zond 3|zond 6|zond 7|zond 8|zond 1|zond 4
+mars 3|mars 3 lander
+kaguya|selene probe|kaguya orbiter
+akatsuki|venus climate orbiter|planet c
+ikaros|ikaros solar sail|ikarus
+deep space 1|ds1|deep space one
+pioneer venus|pioneer venus orbiter|pioneer 12|pioneer venus 1
+lunar module|apollo lunar module|lunar excursion module|moon lander|apollo lander
+command module|apollo command module|command and service module|csm|apollo csm|service module|apollo capsule|command service module
+gemini 3|molly brown
+mars climate orbiter|mco
+nancy grace roman space telescope|roman telescope|nancy grace roman|roman|wfirst|nancy roman telescope|roman space
+martian moons exploration|mmx|mmx probe
+hera|hera mission|hera probe
+sphereX|spherex telescope
+escapade|escapade probes|blue and gold
+pandora|pandora smallsat|pandora telescope
+# ---- the Apollo years and before
+Apollo-Soyuz|apollo soyuz|apollo soyuz test project|astp|soyuz apollo|apollo soyuz mission
+Apollo 4
+Apollo 5
+Apollo 6
+Snoopy|apollo 10 lunar module|lunar module snoopy|lm 4
+Charlie Brown|apollo 10 command module|command module charlie brown
+Aquarius|lunar module aquarius|apollo 13 lunar module|lm 7
+Odyssey|command module odyssey|apollo 13 command module
+Gumdrop|apollo 9 command module
+Spider|apollo 9 lunar module|lm 3
+Yankee Clipper|apollo 12 command module
+Intrepid|apollo 12 lunar module
+Kitty Hawk|apollo 14 command module
+Casper|apollo 16 command module
+Lunar Roving Vehicle|lunar rover|moon buggy|lrv|apollo lunar rover|moon rover|lunar buggy
+Redstone|redstone rocket|mercury redstone|pgm 11 redstone
+Juno I|juno 1|jupiter c|juno i rocket
+Saturn IB|saturn 1b|saturn ib rocket
+Mercury-Redstone 2|mr 2|hams flight|mercury redstone 2
+Manned Maneuvering Unit|mmu|jetpack|astronaut jetpack|jet pack
+Spacelab|spacelab module
+Spacehab
+Canadarm|canadarm2|canadarm 2|shuttle remote manipulator system|canada arm|dextre|canadarm 1
+Solid rocket booster|srb|space shuttle srb|shuttle booster|solid rocket boosters
+Centaur|centaur upper stage|centaur stage
+Agena|agena target vehicle|agena upper stage|gemini agena target vehicle
+V-2|v2|v 2 rocket|v2 rocket|a4 rocket|aggregat 4|v 2 missile
+Bumper|bumper wac|wac corporal|bumper rocket
+Aerobee|aerobee rocket
+Nell|goddards rocket|goddard rocket|first liquid fueled rocket
+Thor|thor rocket|thor able|thor agena
+Constellation program|project constellation|ares i|ares v|ares rocket|ares 1|ares i x|ares 1 x
+Shuttle-Mir|shuttle mir|shuttle mir program
+Orion EFT-1|exploration flight test 1|eft 1
+STS-110
+STS-112
+STS-113
+# ---- Soviet and Russian
+Sputnik 2|sputnik two|sputnik ii|laikas spacecraft
+Sputnik 3|sputnik three|sputnik iii
+Sputnik 5|korabl sputnik 2|belka and strelkas flight
+Soyuz 1|soyuz one|komarovs flight
+Soyuz 33
+Soyuz TMA-1|soyuz tma 1
+Soyuz TMA-2|soyuz tma 2
+Progress|progress spacecraft|progress cargo ship|progress ms|progress m|progress freighter
+Zarya|zarya module
+Zvezda|zvezda module|zvezda service module
+Nauka|nauka module
+Kvant-2|kvant 2
+Kristall|kristall module
+Spektr|spektr module
+Priroda|priroda module
+Polyus|polyus spacecraft|skif dm
+Fobos-Grunt|phobos grunt|fobos grunt
+Vega|vega 1|vega 2|vega probe|vega program|vega rocket|vega c|vega probes
+Luna 3|lunik 3|luna three
+Luna 10
+Luna 24
+Luna 25|luna glob
+Mars 1|mars 1 probe
+Kosmos|kosmos satellite|cosmos satellite|kosmos program|kosmos 954|cosmos 954
+R-7|r 7|r7|semyorka|r 7 semyorka|sputnik rocket|vostok rocket|voskhod rocket|r7 rocket
+Zenit|zenit rocket|zenit 2|zenit 3sl
+Angara|angara a5|angara rocket
+Tsyklon|tsyklon rocket|cyclone rocket
+# ---- China
+Dong Fang Hong 1|dongfanghong 1|dfh 1|dong fang hong|east is red satellite|china 1
+Tianzhou|tianzhou cargo ship|tianzhou 1|tianzhou 10|tianzhou spacecraft
+Shenzhou 8
+Shenzhou 22
+Shenzhou 24
+Queqiao|queqiao relay satellite|magpie bridge|queqiao 2
+Micius|quess|quantum experiments at space scale|mozi satellite
+BeiDou|beidou satellite|beidou navigation system|beidou satellites
+Mengzhou|mengzhou spacecraft|next generation crewed spacecraft
+Zhuque|zhuque 2|zhuque 3|landspace zhuque
+Kuaizhou|kuaizhou rocket|kuaizhou 1a
+Ceres-1|ceres 1|ceres 1 rocket
+# ---- India
+Aditya-L1|aditya l1|aditya
+Aryabhata|aryabhatta|aryabhata satellite
+PSLV|polar satellite launch vehicle
+GSLV|geosynchronous satellite launch vehicle|gslv mk ii
+LVM3|gslv mk iii|gslv mark 3|lvm 3|launch vehicle mark 3
+SSLV|small satellite launch vehicle
+SLV-3|slv 3|rohini satellite|rohini
+Gaganyaan|gaganyaan mission|gaganyaan capsule
+NISAR|nasa isro synthetic aperture radar
+Vikram-1|vikram 1|skyroot vikram
+# ---- Japan and South Korea
+Hiten|muses a
+Sakigake
+Suisei
+Hitomi|astro h
+XRISM|x ray imaging and spectroscopy mission
+Ohsumi|osumi|ohsumi satellite
+H-IIA|h2a|h iia|h 2a|h iib|h2b|h ii rocket
+H3|h3 rocket|h 3
+Epsilon|epsilon rocket
+Kibo|kibo module|japanese experiment module
+HTV|kounotori|h ii transfer vehicle|htv x|htv x1
+Hakuto-R|hakuto r|hakuto|ispace lander|hakuto r mission 1|hakuto r mission 2|resilience lander
+SORA-Q|sora q|lev 2
+MINERVA-II|minerva ii|minerva rovers|minerva
+MASCOT|mascot lander
+Himawari|himawari 8|himawari 9|himawari satellite
+Nuri|kslv ii|nuri rocket|kslv 2
+Naro|naro 1|kslv i|naro rocket
+Danuri|kplo|korea pathfinder lunar orbiter
+# ---- Europe, Canada and others
+SMART-1|smart 1
+Venus Express|vex
+Cluster|cluster ii|cluster mission
+CoRoT|corot telescope
+LISA Pathfinder
+Envisat
+ERS-1|ers 1|ers 2|european remote sensing satellite
+Meteosat|meteosat satellite
+Sentinel satellites|sentinel 1|sentinel 2|sentinel 3|sentinel 6|copernicus sentinel|sentinel 6b
+ATV|automated transfer vehicle|jules verne atv|jules verne
+Columbus|columbus module|columbus laboratory
+Cupola|cupola module
+Europa rocket|europa launcher|europa 1 rocket|eldo europa
+Diamant|diamant rocket
+Asterix|astérix|asterix satellite
+Black Arrow|black arrow rocket
+Prospero|prospero satellite|prospero x 3
+Ariel 1|ariel 1 satellite|uk 1
+Skylark|skylark rocket
+Blue Streak|blue streak rocket
+Galileo satellites|galileo navigation|galileo gnss|galileo satellite navigation
+EarthCARE|earth care
+Aeolus|aeolus satellite
+GOCE
+CryoSat|cryosat 2
+SMILE|smile satellite|smile mission
+Spectrum|isar spectrum|spectrum rocket
+Alouette 1|alouette
+Anik|anik a1|anik satellite
+Radarsat|radarsat 1|radarsat 2
+Black Brant|black brant rocket
+Shavit|shavit rocket
+Ofeq|ofek|ofeq 1
+Safir|safir rocket
+Omid|omid satellite
+Simorgh|simorgh rocket
+Unha|unha 3|unha rocket
+# ---- American rockets and space planes
+Pegasus|pegasus rocket|pegasus xl
+Minotaur|minotaur rocket|minotaur iv|minotaur i|minotaur v
+Antares|antares rocket|apollo 14 lunar module|antares 230
+Taurus|taurus rocket|taurus xl|minotaur c
+Athena|athena lander|im 2|im2|intuitive machines athena|athena rocket
+Firefly Alpha|firefly|alpha rocket
+Terran 1|relativity terran 1
+Astra|rocket 3|astra rocket
+DC-X|delta clipper|dc x|delta clipper experimental
+Starhopper|star hopper
+SpaceShipOne|space ship one|spaceship one|ss1|tier one
+X-37B|x 37b|x37b|x 37|boeing x 37|orbital test vehicle|x37
+# ---- crewed flights and capsules of the 2020s
+Resilience|crew dragon resilience|dragon resilience
+Endurance|crew dragon endurance|dragon endurance
+Crew Dragon Freedom|dragon freedom
+Crew Dragon Grace|dragon grace
+SpaceX Crew-1|crew 1|uscv 1|spacex crew 1
+Crew Dragon Demo-1|demo 1|spacex demo 1|dm 1
+Fram2|fram 2
+Blue Origin NS-31|ns 31
+Tesla Roadster|starman|elon musks tesla|spacex roadster|elon musks car|tesla
+# ---- Moon and planet probes the data missed
+Blue Ghost|blue ghost lander|blue ghost mission 1|firefly blue ghost
+Peregrine|peregrine lander|peregrine mission one|astrobotic peregrine
+CAPSTONE|capstone cubesat
+Lunar Trailblazer
+LADEE|lunar atmosphere and dust environment explorer
+Lunar Orbiter 3|lunar orbiter program|lunar orbiter
+Pioneer 4
+Deep Space 2
+Mars Exploration Rover|mars exploration rovers|mer mission
+CLPS|commercial lunar payload services
+# ---- Sun, Earth and sky watchers
+Solar Dynamics Observatory|sdo
+DSCOVR|deep space climate observatory
+WIND|wind spacecraft
+IBEX|interstellar boundary explorer
+IMAP|interstellar mapping and acceleration probe
+MMS|magnetospheric multiscale|magnetospheric multiscale mission
+TRACE|transition region and coronal explorer
+GALEX|galaxy evolution explorer
+NICER|neutron star interior composition explorer
+OAO-2|orbiting astronomical observatory 2|orbiting astronomical observatory
+Copernicus|oao 3|copernicus satellite
+ICESat|icesat 2
+Terra|terra satellite
+Aqua|aqua satellite
+Aura|aura satellite
+Jason|jason 1|jason 2|jason 3
+TOPEX/Poseidon|topex poseidon|topex
+SWOT|surface water and ocean topography
+PACE|pace satellite
+GOES|goes 16|goes r|goes satellite|goes 19|geostationary operational environmental satellite
+TIROS-1|tiros 1|tiros|tiros satellite
+Nimbus|nimbus satellite|nimbus 7
+JPSS|noaa 20|joint polar satellite system|suomi npp
+# ---- satellites that changed things
+Echo 1|echo satellite|echo 1a|project echo|echo balloon
+Syncom|syncom 3|syncom 2
+Intelsat I|early bird|early bird satellite|intelsat 1|intelsat
+SCORE|project score
+Transit|transit satellite|navsat
+GPS|navstar|navstar gps|gps satellite|gps satellites|global positioning system
+GLONASS
+Iridium|iridium satellite|iridium next|iridium constellation
+OneWeb|one web
+Project Kuiper|kuiper|amazon kuiper|amazon leo|kuiper satellites
+TDRS|tracking and data relay satellite
+Corona|corona satellite|corona spy satellite|discoverer program|discoverer 14
+KH-11|kh 11|keyhole|kennen
+Vela|vela satellite|vela satellites
+LAGEOS|lageos 1
+LightSail|lightsail 2|light sail|lightsail 1
+NanoSail-D|nanosail d
+# ---- pieces of the space stations
+Unity|unity module|node 1
+Destiny|destiny module|destiny lab|us lab
+Harmony|harmony module|node 2
+Tranquility|tranquility module|node 3
+Quest|quest airlock
+BEAM|bigelow expandable activity module
+Bigelow Genesis|genesis i|genesis ii|genesis 1 module
+
+[drop]
+# Not spacecraft, space rockets or missions: two air-launched missiles, a small aircraft rocket of the 1940s, a
+# photo atlas of the sky, and four pages about ideas or launch sites rather than a named craft.
+blue steel
+alas
+r4m
+digitized sky survey
+solid-fuel space launch vehicle
+big dumb booster
+soyuz at the guiana space centre
+space adventures crew dragon mission
+# Number mix-ups in the data's spellings: each wrong number is a different flight, added above under its own name.
+sts-133|sts-113
+sts-122|sts-112
+sts-100|sts-110
+sts-100|enter some aliases
+soyuz 11|soyuz 1
+soyuz 3|soyuz 33
+soyuz tma-11|soyuz tma-1
+soyuz tma-22|soyuz tma-2
+soyuz tm-3|soyuz tm-33
+soyuz tm-2|soyuz tm-22
+sts-45|atlas 1
+# "Coronas" was a second spelling of a Russian Sun satellite; it would swallow the American Corona spy satellites.
+koronas-foton|coronas
+
+[show]

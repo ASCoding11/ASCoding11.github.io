@@ -4,3 +4,11 @@ prompt: 815 | Name a seven-letter word that starts with S
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+shallot
+sapling
+shellac
+sidecar
+sinuous
+souffle
+sundial
+squelch

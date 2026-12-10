@@ -4,3 +4,11 @@ prompt: 188 | Name a word that ends in -sh
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+gibberish
+cuttlefish
+horseradish
+squeamish
+vanquish
+skittish
+whiplash
+calabash

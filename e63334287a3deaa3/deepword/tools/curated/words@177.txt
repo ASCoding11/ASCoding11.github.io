@@ -4,3 +4,11 @@ prompt: 177 | Name a word that contains an X
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+axolotl
+xylophone
+sextant
+ambidextrous
+juxtapose
+taxidermy
+foxglove
+jinx

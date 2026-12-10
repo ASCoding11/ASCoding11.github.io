@@ -1,0 +1,231 @@
+list: cellparts
+# Curated answers for the list "cellparts" (bank file l-cellparts.js), in our own words. How this file works is at
+# the top of tools/curate.js. Prompts that use the list:
+#   479 | Name a part of a cell
+# Open-ended: the organelles of animal, plant and bacterial cells, what is inside each (cristae, grana, cisternae),
+# the membrane and its proteins, the nucleus and chromosomes, the skeleton and the parts that appear when a cell
+# divides, single-celled creatures, and the special parts of nerve and muscle cells.
+# Then: node tools/curate.js check cellparts
+
+[said]
+# What people actually say, most said first: the labelled diagram from a biology lesson.
+nucleus
+mitochondria
+cell membrane
+--- 3
+cell wall
+cytoplasm
+ribosome
+chloroplast
+vacuole
+dna
+golgi apparatus
+--- 10
+endoplasmic reticulum
+lysosome
+nucleolus
+organelle
+flagellum
+cilia
+protein
+gene
+chlorophyll
+centriole
+cytoskeleton
+nuclear membrane
+vesicle
+rna
+enzyme
+atp
+capsule
+cell sap
+nuclear pore
+axon
+--- 30
+# Past here an answer scores 70.
+dendrite
+cell body
+x chromosome
+y chromosome
+lipid
+receptor
+spindle
+pili
+matrix
+stroma
+grana
+plastid
+microvilli
+pseudopod
+synapse
+yolk
+
+[lure]
+# The answers people reach for to show they remember more than the diagram.
+peroxisome
+plasmid
+chromatin
+cytosol
+microtubule
+thylakoid
+cristae
+phospholipid bilayer
+
+[gem]
+# Real parts few people think of: the channels between plant cells, the membrane round the vacuole, the caps on the
+# ends of chromosomes, where the spindle grips a chromosome, the cell's protein shredder, the pump that bails water
+# out of an amoeba, the DNA region of a bacterium, and the spools DNA is wound on.
+plasmodesmata
+tonoplast
+telomere
+kinetochore
+proteasome
+contractile vacuole
+nucleoid
+histone
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+nucleus|nucleous|nuclius|nucleas
+cell membrane|cell surface membrane|plasmalemma|cellular membrane|cytoplasmic membrane|membranes|cell membrain
+cytoplasm|cytoplasim|cytoplasam|protoplasm|cyto plasm
+mitochondria|mitochondrias|mitocondrion|mitochondria powerhouse|powerhouse|mitochondrium
+cell wall|cellwall|cell walls|plant cell wall|cellulose wall|cellulose
+chloroplast|cloroplast
+vacuole|vacuoles|vacuol|central vacuole|large central vacuole|permanent vacuole|sap vacuole|vacoule
+ribosome|ribsome|free ribosome|free ribosomes|bound ribosome|polysome|polyribosome|ribosomal subunit
+dna|deoxyribonucleic acid|genetic material|genome|dna strand|double helix
+golgi apparatus|golgi bodies|golgi aparatus|dictyosome|golgi stack|golgi cisternae
+endoplasmic reticulum|er|endoplasmic reticulem|endoplasmic recticulum|endoplasmic|cisternae
+lysosome|lisosome|lysozome
+nucleolus|nucleoli|nucleolis
+flagellum|flagelum|flagellas|whip
+cilia|cilias|hairs|hair like structures
+chlorophyll|chlorophyl|clorophyll
+gene|alleles|allele
+protein|membrane protein|membrane proteins
+organelle|organell|organells|cell organelle
+cytoskeleton|cyto skeleton|cell skeleton
+centriole|centrosomes|centriol
+nuclear membrane|nuclear membrain|nucleus membrane|nuclear lamina
+vesicle|transport vesicle|transport vesicles|secretory vesicle|secretory vesicles|golgi vesicle
+chromatin|heterochromatin|euchromatin
+plasmid|plasmids
+capsule|slime capsule|slime layer|bacterial capsule
+cytosol|cell fluid|intracellular fluid|cytoplasmic matrix
+rna|mrna|messenger rna|trna|transfer rna|rrna|ribosomal rna|ribonucleic acid
+enzyme|digestive enzymes
+atp|adenosine triphosphate
+nuclear pore|nuclear pore complex|pores
+microtubule|micro tubule|micro tubules|tubulin
+peroxisome|peroxisomes
+pili|fimbriae|fimbria
+nucleoid|nucleoid region
+thylakoid|thylakoids|thylakoid membrane|lamellae
+grana|granum stack
+cristae|crista
+matrix|mitochondrial matrix
+plasmodesmata|plasmodesma|plasmodesmas
+amyloplast|amyloplasts
+tonoplast|vacuole membrane|vacuolar membrane
+microfilament|microfilaments|actin filament|actin filaments
+spindle|spindle fiber|spindle fibre|mitotic spindle fibers
+phospholipid bilayer|bilayer|phospholipids|phospholipid|lipid membrane|phospholipid membrane
+microvilli|microvillus|brush border
+pseudopod|pseudopods|false foot|pseudopodium
+contractile vacuole|contractile vacuoles
+eyespot|eye spot|stigma
+leucoplast|leucoplasts|leukoplast
+chromoplast|chromoplasts
+plastid|plastids
+# ---- the membrane
+Channel protein|protein channel|ion channel|channel proteins|protein channels
+Carrier protein|carrier proteins|transport protein|transport proteins|protein pump|pump|sodium potassium pump
+Receptor|receptor protein|receptors|receptor proteins|cell receptor
+Glycoprotein|glycoproteins
+Glycolipid|glycolipids
+Cholesterol
+Aquaporin|aquaporins|water channel
+Glycocalyx|cell coat|sugar coat
+Lipid raft|lipid rafts
+Tight junction|tight junctions
+Gap junction|gap junctions
+Desmosome|desmosomes
+Cell junction|cell junctions|junction
+Cell cortex
+Caveola|caveolae
+Coated pit|clathrin
+# ---- the nucleus and the genes
+Nucleoplasm|nuclear sap|karyoplasm
+Histone|histones
+Nucleosome|nucleosomes
+Telomere|telomeres
+Centromere|centromeres
+Nuclear matrix
+Mitochondrial dna|mtdna
+# ---- the skeleton and division
+Intermediate filament|intermediate filaments|keratin filament
+Basal body|basal bodies|kinetosome
+Cell plate
+Cleavage furrow
+Contractile ring
+Midbody
+Motor protein|kinesin|dynein|motor proteins
+Myosin
+# ---- organelles and their insides
+Inner membrane|inner mitochondrial membrane
+Intermembrane space
+Lumen|er lumen
+Proteasome|proteasomes
+Food vacuole|food vacuoles|digestive vacuole
+Gas vacuole|gas vesicle|gas vacuoles
+Secretory granule|secretory granules|granule|granules|zymogen granule
+Glycogen granule|glycogen granules|glycogen
+Oil droplet|oil droplets|fat droplet|fat droplets
+Inclusion|inclusions|inclusion body|inclusion bodies
+Pigment granule|pigment|pigment granules
+Middle lamella
+Primary cell wall|primary wall
+Secondary cell wall|secondary wall
+Pit|pits|pit membrane
+Protoplast
+Carboxysome
+Chromatophore
+Peptidoglycan|murein|peptidoglycan wall
+Periplasm|periplasmic space
+# ---- single-celled creatures
+Pellicle
+Oral groove
+Gullet|cytostome|cell mouth
+Cytoproct
+Cytopharynx
+Ectoplasm
+Endoplasm
+Axostyle
+Kinetoplast
+Frustule
+# ---- nerve, muscle and other special cells
+Axon|axons|nerve fibre|nerve fiber
+Dendrite|dendrites
+Cell body|soma
+Myelin sheath|myelin
+Synapse|synaptic terminal|axon terminal|synaptic knob
+Node of Ranvier|nodes of ranvier
+Axon hillock
+Sarcomere|sarcomeres
+Sarcolemma
+Sarcoplasm
+T tubule|t tubules|transverse tubule
+Nissl body|nissl bodies
+Root hair
+Yolk|egg yolk
+Zona pellucida|jelly coat|jelly layer
+# ---- what a cell is made of
+Lipid|lipids|fats
+Carbohydrate|carbohydrates
+
+[drop]
+# A liposome is a man-made bubble of fat, not a part of a cell.
+liposome

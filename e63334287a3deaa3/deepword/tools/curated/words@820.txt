@@ -4,3 +4,11 @@ prompt: 820 | Name a word with a double Z
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+gizzard
+mozzarella
+pizzeria
+quizzical
+sizzle
+pizzicato
+palazzo
+huzzah

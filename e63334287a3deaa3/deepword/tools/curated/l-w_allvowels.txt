@@ -159,6 +159,28 @@ quatrefoils|quatrefoil
 # ---- the other spelling of words the list has one way only
 regularization|regularisation
 conceptualization|conceptualisation
+# ---- forms the bank left out: build.js folded each into its plural or singular twin, which a word prompt (exact
+# spelling only) then never accepts. Worked out with the game's own rule code. Each is a spelling of its twin.
+packinghouses|packinghouse
+audiometries|audiometry
+aneuploidies|aneuploidy
+incommensurabilities|incommensurability
+hallucinogens|hallucinogen
+commensurabilities|commensurability
+popularizers|popularizer
+conceptualities|conceptuality
+conceptualists|conceptualist
+unmentionable|unmentionables
+counterirritants|counterirritant
+crematorium|crematoriums
+overstimulates|overstimulate
+consequentialities|consequentiality
+questionaries|questionary
+equivocators|equivocator
+uncongenialities|uncongeniality
+propaedeutic|propaedeutics
+supernormalities|supernormality
+# ---- end of the folded forms
 
 [drop]
 

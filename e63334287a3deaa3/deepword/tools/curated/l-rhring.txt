@@ -2,29 +2,143 @@ list: rhring
 # Curated answers for the list "rhring" (bank file l-rhring.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   197 | Name a word that rhymes with RING
-# One answer per line, in any spelling the list accepts (node tools/curate.js show rhring prints them).
 # Then: node tools/curate.js check rhring
+# True rhymes for RING are few: about twenty short words and their compounds. The hand list also takes some nouns
+# with a weak -ing (morning, wedding, duckling): they are ranked here so they never score as deep finds, and no
+# more of that kind are added (verb forms such as "running" are not rhymes).
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: the short -ing words, then the weak -ing nouns the list takes, then
+# the common compounds.
+sing
+king
+thing
+--- 3
+wing
+bring
+swing
+spring
+sting
+string
+ding
+--- 10
+fling
+cling
+sling
+ping
+bling
+zing
+wring
+ting
+ling
+bing
+ceiling
+bowling
+building
+pudding
+clothing
+icing
+darling
+dumpling
+duckling
+sibling
+--- 30
+# Past here an answer scores 70.
+viking
+starling
+sapling
+seedling
+offspring
+shoestring
+plaything
+upswing
+key ring
+wedding ring
+nose ring
+onion ring
+diamond ring
+chicken wing
+left wing
+right wing
+hot spring
+bee sting
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The long ones people reach for to look clever.
+everything
+anything
+something
+nothing
+earring
+morning
+evening
+wedding
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and fun to land on.
+lapwing
+waxwing
+wellspring
+wingding
+heartstring
+bullring
+mainspring
+ka ching
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+everything|every thing
+something|some thing
+anything|any thing
+nothing|no thing
+earring|ear ring|earing
+shoestring|shoe string
+offspring|off spring
+plaything|play thing
+bling|bling bling
+heartstring|heartstrings|heart string
+drawstring|draw string
+hamstring|ham string
+handspring|hand spring
+# ---- one-syllable rhymes the list missed
+bing
+ka ching|kaching|cha ching|chaching|ching|ker ching
+# ---- ring
+key ring|keyring
+wedding ring
+engagement ring
+diamond ring
+signet ring
+onion ring
+o ring
+toe ring
+mood ring
+class ring
+napkin ring
+teething ring
+boxing ring
+fairy ring
+tree ring
+smoke ring
+# ---- wing, swing, spring, string, sting, sing
+right wing|rightwing
+chicken wing
+hindwing|hind wing
+bluewing
+wingding|wing ding
+ting a ling|tingaling
+tire swing|tyre swing
+porch swing
+mood swing
+hot spring
+box spring|boxspring
+dayspring
+first string
+bee sting|beesting
+outsing
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

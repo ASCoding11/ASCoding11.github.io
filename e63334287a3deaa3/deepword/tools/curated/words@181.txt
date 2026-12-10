@@ -4,3 +4,11 @@ prompt: 181 | Name a word with a double L
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+armadillo
+gazelle
+vellum
+alliteration
+mellifluous
+gullible
+dollop
+wallaby

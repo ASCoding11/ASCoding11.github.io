@@ -1,0 +1,447 @@
+list: footwear
+# Curated answers for the list "footwear" (bank file l-footwear.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   322 | Name a kind of shoe
+# What counts: any kind of thing worn on the foot to walk, work, dance or play in: everyday shoes, boots, sandals,
+# heels, slippers, sports and dance shoes, work and safety shoes, shoes from other countries and other centuries,
+# and the brand names people use as the word (Converse, Crocs, Nikes). The hand-written list has slides and
+# sliders as two answers, so both are ranked.
+# Then: node tools/curate.js check footwear
+
+[said]
+# What a class says first: what is on their feet, then the hall cupboard, then sport.
+sneakers
+boots
+sandals
+--- 3
+high heels
+flip flops
+slippers
+crocs
+cleats
+loafers
+dress shoes
+--- 10
+flats
+slides
+jordans
+converse
+nikes
+vans
+hiking boots
+cowboy boots
+rain boots
+snow boots
+uggs
+basketball shoes
+clogs
+work boots
+ballet slippers
+wedges
+platforms
+moccasins
+combat boots
+high top
+--- 30
+# Past here an answer scores 70: shoes everyone knows but few say first.
+stilettos
+pumps
+oxfords
+doc martens
+birkenstocks
+ice skates
+roller skates
+soccer cleats
+football cleats
+steel toe boots
+boat shoes
+ankle boots
+mules
+tap shoes
+bowling shoes
+golf shoes
+ski boots
+water shoes
+slip-ons
+sliders
+adidas
+mary janes
+socks
+booties
+jellies
+knee high boots
+skate shoes
+chelsea boots
+pointe shoes
+galoshes
+gladiator sandals
+kitten heels
+brogues
+wingtips
+saddle shoes
+walking shoes
+school shoes
+leather shoes
+casual shoes
+light up shoes
+velcro shoes
+dance shoes
+timberlands
+yeezys
+air force ones
+track spike
+baseball cleats
+hiking shoes
+cross trainers
+riding boots
+cycling shoes
+climbing shoes
+thigh high boots
+new balance
+skechers
+reeboks
+pumas
+baby shoes
+rollerblades
+canvas shoe
+plimsolls
+block heels
+low-tops
+penny loafers
+desert boots
+snowboard boots
+wrestling shoes
+lace ups
+
+[lure]
+# The "clever" picks lots of people reach for: the joke shoes, the fairy-tale one and the ones that are not for walking.
+clown shoes
+horseshoes
+glass slippers
+snowshoes
+heelys
+wooden shoes
+flippers
+elf shoes
+
+[gem]
+# Real shoes with good names that a few players will be pleased to remember.
+winklepickers
+geta
+mukluks
+huaraches
+go-go boots
+moon boots
+monk straps
+espadrilles
+
+[deep]
+
+[add]
+# ---- more spellings for answers the list already has
+sneakers|sneaker|runners|joggers|jogger|gym shoes|kicks|trainer|running shoe|tennis shoe|athletic shoes|sport shoes|sports shoes|running trainers|marathon shoes|designer sneakers|sneeks|tennies|gym trainers|jogging shoes
+boots|boot|leather boots
+sandals|sandal|open toed sandals|jesus sandals|summer sandals
+flip flops|flipflops|flip flop|jandals|chanclas|chancla|pluggers|beach sandals|shower shoes|shower sandals|toe post sandals|toe posts|havaianas|reefs|rainbow sandals
+high heels|high heel|heeled shoes|heel
+slippers|slipper|house slippers|bedroom slippers|house shoes|house shoe|carpet slippers|fuzzy slippers|bunny slippers|fluffy slippers|hotel slippers|spa slippers
+crocs|croc|crocks
+loafers|loafer|horsebit loafers
+cleats|studs|studded boots|sports cleats
+rain boots|rubber boots|rubber boot|gumboots|gum boots|wellington boots|rainboots|hunters|welly boots|puddle boots|muck boots|welly
+flats|flat shoes|ballerina flats|ballet pumps|dolly shoes
+cowboy boots|western boots|cowgirl boots|ropers|cowboy boot
+hiking boots|walking boots|trekking boots|hikers|hiking boot
+slides|pool slides|pool slide|slide sandals|adidas slides|adilettes|shower slides|nike slides
+snow boots|winter boots|snowboots|sorels|pac boots
+clogs|clog|danskos
+moccasins|moccasin|mocs|minnetonkas|mocassins|moccassins
+oxfords|oxford shoes|balmorals|cap toes|oxford
+dress shoes|formal shoes|smart shoes|church shoes|sunday shoes|dressy shoes|good shoes|party shoes|dress shoe
+converse|chucks|chuck taylors|all stars|converse all stars|chuck taylor
+uggs|ugg boots|sheepskin boots|ugg|fuzzy boots
+combat boots|army boots|military boots|tactical boots|jump boots|jungle boots|paratrooper boots|duty boots|police boots
+work boots|construction boots|workboots|work boot
+platforms|platform shoes|platform heels|platform sandals
+wedges|wedge heels|wedge sandals|wedge shoes|wedge
+stilettos|stiletto heels|spike heels|spike heel|stiletto
+pumps|pump
+doc martens|dr martens|doc marten|dms|dr martins|doc martins
+birkenstocks|birks|cork sandals|birkenstock
+jordans|air jordans|jordan|retro jordans|js
+ice skates|figure skates|hockey skates|speed skates|ice skate
+vans|old skools|checkerboard vans
+mules|mule
+espadrilles|espadrille|alpargatas
+boat shoes|deck shoes|top siders|sperrys|topsiders|sperry
+chelsea boots|blundstones|dealer boots|elastic sided boots|chelsea boot
+ankle boots|ankle boot|shoe boots
+knee high boots|knee boot|knee boots|tall boots
+thigh high boots|thigh boots|thigh highs|over the knee boots
+skate shoes|skateboarding shoes|skater shoes|skateboard shoes
+ballet slippers|ballet shoes|ballet shoe|ballet slipper
+pointe shoes|pointes|point shoes
+tap shoes|taps|tap shoe
+bowling shoes|bowling shoe|rental shoes
+golf shoes|golf spikes|golf cleats
+cycling shoes|bike shoes|clipless shoes|spd shoes|biking shoes
+climbing shoes|rock climbing shoes|rock shoes|bouldering shoes
+ski boots|ski boot|cross country ski boots
+roller skates|quad skates|roller skate|rollerskates
+water shoes|aqua shoes|swim shoes|pool shoes|reef shoes|aqua socks|beach shoes|river shoes
+galoshes|overshoes|rubbers|gumshoes|rain shoes|galosh
+mary janes|mary jane shoes|mary jane|maryjanes
+brogues|brogue shoe|brogue shoes|brogue
+derbies|derby shoes|bluchers|gibsons|derby
+monk straps|monk shoes|double monks|monkstraps|monk strap shoes
+desert boots|desert boot
+chukkas|chukka boots|chukka
+wingtips|wing tips|wingtip shoes
+huaraches|huarache|huarache sandals
+geta|japanese clogs|geta sandals
+zori|zoris
+wooden shoes|klompen|dutch clogs|sabot|sabots|wooden clogs|wooden shoe
+flippers|swim fins|diving fins|fins
+gladiator sandals|gladiators|roman sandals
+jellies|jelly shoes|jelly sandals|jelly shoe
+kitten heels|kitten heel
+slingbacks|sling backs|slingback heels|slingback
+peep toes|peep toe heels|open toe shoes|open toed shoes|open toe heels|peep toe shoes
+booties|bootie
+mukluks|mukluk
+waders|wading boots|hip boots|hip waders|thigh waders|fishing waders
+go-go boots|gogo boots|go go boot
+spectators|spectator shoes|two tone shoes
+toe shoes|five fingers|vibram five fingers|fivefingers|finger shoes
+leather shoes|leather shoe
+walking shoes|walking shoe|comfort shoes
+basketball shoes|basketball sneakers|hoop shoes|basketball shoe|lebrons|kobes|kds|kyries
+creepers|creeper shoes|crepe soled shoes
+casual shoes|everyday shoes
+hiking shoes|hiking shoe|trail shoes
+steel toe boots|steel toed boots|steel toes|safety boots|steel toe caps|steel cap boots|safety shoes|steel toe shoes|steel toed shoes
+cross trainers|training shoes|cross training shoes|trainers for the gym
+riding boots|equestrian boots|jodhpur boots|paddock boots|horse riding boots
+slip-ons|slip on shoes|slipons|laceless shoes|slip on sneakers|slip on
+dance shoes|dancing shoes|dance sneakers
+high top|high tops|high top sneakers|hi tops|hightops|high top shoes
+soccer cleats|football boots|soccer boots|soccer shoes|footy boots|soccer cleat
+football cleats|football shoes
+canvas shoe|canvas shoes|canvas sneakers|canvas trainers
+hunting boots|hunting boot|snake boots
+moon boots|moonboots
+low heels|low heel
+motorcycle boots|biker boots|moto boots|motorbike boots|motocross boots|dirt bike boots
+penny loafers|penny loafer|weejuns
+strappy sandals|strappy heels|heeled sandals
+bridal shoes|wedding shoes
+school shoes|school shoe|uniform shoes
+orthopedic shoes|orthopaedic shoes|diabetic shoes
+baseball cleats|softball cleats|baseball spikes
+court shoes|indoor court shoes|squash shoes|badminton shoes|tennis court shoes
+patent leather shoes|patent shoes|tuxedo shoes|patent leather
+snowboard boots|snowboarding boots
+duck boots|bean boots
+low-tops|low tops|low top sneakers
+dad shoes|chunky sneakers|chunky shoes|chunky trainers
+platform sneakers|platform trainers
+block heels|block heel|chunky heel|chunky heels
+trail runners|trail running shoes
+wrestling shoes|wrestling boots
+boxing shoes|boxing boots
+elf shoes|jester shoes|curly toed shoes|pointy elf shoes|genie shoes|aladdin shoes
+Poulaine|poulaines|crakows|crakow
+driving shoes|driving moccasins|driving mocs|driving loafers
+tassel loafers|tasselled loafers
+jazz shoes|jazz shoe
+turf shoes|astro turf trainers|astros|turf trainers
+Minimalist shoe|barefoot shoes|minimalist shoes|zero drop shoes
+weightlifting shoes|lifters|squat shoes|lifting shoes
+logger boots|lumberjack boots
+track spike|track spikes|spikes|running spikes|sprint spikes|cross country spikes|track shoes
+Bast shoe|bast shoes|lapti
+engineer boots|engineer boot
+Dress boot|dress boots
+pixie boots|pixie boot
+t-straps|t strap shoes|t bar shoes|t bars|t strap sandals
+ghillies|irish dance shoes|gillies
+suede shoes|blue suede shoes|suede boots
+flat sandals|flat sandal
+lace-up boots|lace up boot|laced boots
+pointed flats|pointy flats
+stacked heel|stacked heels
+# ---- brand names people use as the word
+Nikes|nike|nike shoes|air max|air maxes|nike dunks|dunks|nike air
+Adidas|adidas shoes|stan smiths|superstars|sambas|adidas sambas|gazelles
+Air Force Ones|air force 1s|af1s|air forces|air force 1|af1
+Yeezys|yeezy|yeezies
+Timberlands|timbs|tims|timberland boots|timberland
+New Balance|new balances
+Skechers|sketchers
+Reeboks|reebok
+Pumas|puma shoes|puma
+Hey Dudes|hey dude|heydudes
+Toms
+Keds
+Hokas|hoka
+Louboutins|red bottoms|christian louboutins
+Jimmy Choos|jimmy choo
+Clarks|clarks shoes
+Kickers|kicker boots
+Wallabees|wallabies|clarks wallabees
+Hush Puppies
+On Clouds|on cloud|cloud shoes
+Asics
+Brooks
+Filas|fila
+Saucony|sauconys
+Salomons|salomon
+Merrells|merrell
+Allbirds
+K Swiss|kswiss
+Under Armour|under armour shoes
+Heelys|wheelies|wheel shoes|roller shoes|wheely shoes|heelies|shoes with wheels
+# ---- sneakers and school shoes
+Light up shoes|light up sneakers|led shoes|flashing shoes|light up trainers|shoes that light up|twinkle toes|la lights
+Velcro shoes|velcro sneakers|velcro trainers|velcros
+Plimsolls|plimsoles|plimsoll|daps|sandshoes
+Lace ups|lace up shoes|laced shoes
+Sock shoes|sock sneakers|sock boots
+Baby shoes|crib shoes|pram shoes|first walkers|baby booties|first shoes
+# ---- sport
+Rollerblades|inline skates|roller blades|in line skates
+Rugby boots|rugby cleats
+Cricket shoes|cricket spikes|cricket boots
+Volleyball shoes
+Fencing shoes
+Gymnastics shoes|gymnastic slippers|beam shoes
+Cheer shoes|cheerleading shoes
+Approach shoes
+Mountaineering boots|climbing boots|alpine boots
+Sport sandals|hiking sandals|tevas|chacos|trekking sandals
+Dive boots|wetsuit boots|neoprene booties|surf booties|reef boots
+Snowshoes|snow shoes|snowshoe
+Curling shoes
+Racing flats
+Racing shoes|racing boots|karting boots|karting shoes
+Indoor soccer shoes|futsal shoes|indoor football shoes|indoor shoes
+Bounce shoes|moon shoes|kangoo jumps|jumping shoes|bouncy shoes
+# ---- dance and the stage
+Character shoes
+Ballroom shoes|ballroom dance shoes|latin shoes|tango shoes
+Flamenco shoes
+Irish hard shoes|hard shoes|jig shoes|heavy shoes
+Half soles|lyrical shoes|turners|foot undies
+Clown shoes|clown shoe
+Glass slippers|glass slipper
+# ---- boots
+Slouch boots|slouchy boots
+Hessian boots|hessians
+Jackboots|jackboot
+Cavalier boots|pirate boots|bucket boots|musketeer boots
+Firefighter boots|fire boots|bunker boots
+Hobnail boots|hobnailed boots|hobnails
+Beatle boots|cuban heel boots
+Valenki|felt boots
+Space boots|astronaut boots
+Flight boots|pilot boots|aviator boots
+Granny boots|button boots|victorian boots|button up boots
+Sneaker boots|sneakerboots
+Brogans|brogan
+# ---- heels and smart shoes
+Winklepickers|winkle pickers|winklepicker
+Ankle strap heels|ankle straps
+Clear heels|lucite heels|perspex heels
+Dorsay pumps|d orsay|dorsay
+Smoking slippers|velvet slippers|prince albert slippers
+Bucks|white bucks|nubucks|buck shoes
+Wholecuts|wholecut shoes
+Elevator shoes|lifts|height increasing shoes
+Flatforms|flatform
+Sneaker wedges|wedge sneakers
+Caged heels|cage heels
+Earth shoes|negative heel shoes
+Rocker shoes|rocker bottom shoes|toning shoes|shape ups
+# ---- sandals and slippers
+Fisherman sandals
+Slipper socks|gripper socks|grippy socks
+Slipper boots|bootie slippers|down booties
+Dress up shoes|princess shoes|play heels
+# ---- work shoes
+Garden clogs|gardening shoes|garden shoes
+Walking boot|medical boot|orthopedic boot|surgical boot|cast shoe
+Nursing shoes|nurse shoes|nursing clogs
+Non slip shoes|slip resistant shoes|chef shoes|kitchen shoes|work shoes|chef clogs
+# ---- shoes from around the world and from history
+Tabi|tabi boots|jika tabi|tabi shoes|split toe shoes
+Waraji|straw sandals
+Kung fu shoes|tai chi shoes|chinese slippers|cotton shoes|martial arts shoes
+Chappals|chappal|kolhapuri chappals|kolhapuris
+Juttis|jutti|mojari|mojaris|khussa
+Babouches|babouche|moroccan slippers
+Paduka|padukas
+Opanci|opanak|opanke
+Chopines|chopine
+Pattens|patten
+Buskins|buskin
+Caligae|roman military sandals|caliga
+Gomusin|korean rubber shoes
+Tsarouchia|tsarouchi|pom pom shoes
+Veldskoen|vellies|veldskoens
+# ---- not for people
+Horseshoes|horseshoe|horse shoes
+
+[drop]
+# Not a kind of shoe: the word itself, and two toe shapes.
+shoes
+round toe
+square toe
+# The same shoe as another answer: each is now a spelling of that answer (see [add]).
+runners
+jogger
+gym shoes
+kicks
+gladiators
+house slippers
+rubber boot
+ballet shoes
+bedroom slippers
+swim fins
+safety boots
+formal shoes
+steel-toed boots
+wooden clogs
+tactical boots
+wedge heels
+jelly shoes
+thigh boots
+strappy heels
+thigh highs
+Mary Jane shoes
+canvas sneakers
+deck shoes
+chunky shoes
+pool slide
+spike heel
+construction boots
+designer sneakers
+wedge sandals
+knee boot
+house shoe
+bike shoes
+chunky heel
+derby shoes
+marathon shoes
+Brogue shoe
+peep toe heels
+aqua socks
+chanclas
+sabot
+
+[show]
+high top|High tops
+canvas shoe|Canvas shoes
+track spike|Track spikes
+Minimalist shoe|Barefoot shoes
+Bast shoe|Bast shoes
+Dress boot|Dress boots

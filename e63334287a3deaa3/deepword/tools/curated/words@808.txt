@@ -4,3 +4,11 @@ prompt: 808 | Name a five-letter word that starts with K
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+kanji
+karat
+ketch
+krill
+kudos
+kapok
+karst
+knell

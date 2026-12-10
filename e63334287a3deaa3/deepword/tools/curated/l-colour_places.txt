@@ -2,29 +2,325 @@ list: colour_places
 # Curated answers for the list "colour_places" (bank file l-colour_places.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   417 | Name a place with a colour in its name
-# One answer per line, in any spelling the list accepts (node tools/curate.js show colour_places prints them).
+#
+# WHAT COUNTS. A real place whose name holds a colour word: in English (Red Sea, Greenwich, Blackpool), or in
+# another language when the word really is the colour (Montenegro "black mountain", Casablanca "white house",
+# Belarus "White Rus", Argentina "silvery", Vermont "green mountain"). Gold, silver, emerald, azure, amber, ivory,
+# maroon, auburn, magenta and burgundy count as colours, as the hand-written list already had it. Left out: names
+# where the word is not the colour (Redondo is "round", Isle of Wight is not "white") and things that are only
+# colourful (Painted Desert, Rainbow Bridge, Coral Sea).
+#
+# HOW THE SCORES WORK HERE. [said] is what a class of 100 brings up. The foreign-language ones that feel clever
+# and that many people reach for are lures (30). Small towns, London greens and translations nobody thinks of are
+# deep (90): the [deep] lines for the hand-written ones, and every [add] that no said line names.
 # Then: node tools/curate.js check colour_places
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# The three everybody says.
+greenland
+red sea
+black sea
+--- 3
+yellowstone
+orange county
+white house
+green bay
+blackpool
+black forest
+yellow sea
+--- 10
+gold coast
+golden gate bridge
+red square
+greenwich
+greenville
+greensboro
+blue ridge mountains
+blue mountains
+yellow river
+white sea
+red river
+orange
+yellowknife
+whitehorse
+black hills
+white mountains
+green mountains
+redwood national park
+white sands
+blue lagoon
+--- 30
+# Known to many, said by few.
+blue mosque
+silver spring
+blue nile
+white nile
+red rock
+redmond
+redding
+brownsville
+white plains
+greenwich village
+whitechapel
+whitehall
+blackburn
+bowling green
+roseville
+rose bowl
+greenfield
+greenwood
+green river
+silver lake
+golden
+silverstone
+white cliffs of dover
+evergreen
+blacksburg
+red deer
+white city
+green park
+silver city
+whitefish
+emerald isle
+black mountain
+black canyon
+white river
+black river
+cote dazur
+costa blanca
+golden triangle
+red hook
+bethnal green
+west orange
+orange river
+blue hole
+rio negro
+# Added answers that are common enough to be said.
+colorado springs
+redwood city
+mesa verde
+emerald city
+golden temple
+moulin rouge
+el dorado
+auburn hills
+orange beach
+orange bowl
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks: a colour hiding in Spanish, French, Portuguese or Italian. Lots of players reach for these.
+montenegro
+casablanca
+colorado
+ivory coast
+cape verde
+amarillo
+mont blanc
+baton rouge
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Argentina is "the silvery land", Vermont "green mountain", Belarus "White Rus" and Belgrade "white city".
+# Magenta is the town in Italy the colour was named after. Auburn (Alabama, Washington and more) is a hair colour.
+# Maroon Bells are the twin peaks near Aspen. Gretna Green is the Scottish village famous for runaway weddings.
+argentina
+vermont
+belarus
+belgrade
+magenta
+auburn
+maroon bells
+gretna green
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
+# Hand-written answers that few players reach (90): small towns, London greens, far-off bays.
+gray
+east orange
+port orange
+blue springs
+whitehaven
+greenock
+greenpoint
+bluefield
+blue earth
+bluewater
+blue grotto
+golden horn
+silverton
+grey lynn
+greymouth
+greystones
+brownsburg
+brown county
+pink sands beach
+pink lake
+rio colorado
+verde valley
+blanc sablon
+emerald coast
+azure window
+black country
+redcar
+redditch
+redruth
+blackheath
+turnham green
+parsons green
+yellow springs
+yellowhead pass
+greeneville
+red lodge
+red cloud
+orangeburg
+orangeville
+silver bay
+lavender bay
+violet town
+whitewater
+wood green
+white bear lake
+blue bell
+white rock
+blue island
+green valley
+black rock desert
+golden valley
+golders green
+red bluff
+red oak
+redhill
+goldfield
+purple mountain
+blackwater
+red bank
+blue ash
+red wing
+blackfriars
+orange free state
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# Every line was checked: the place is real and the colour word is really in its name. Foreign words: rouge
+# and rosso red, verde and vert green, blanca, branco, weiss and bel- white, preto black, plata and argent-
+# silver, dorada, d'or and ouro gold. Amber Fort is the palace above Jaipur, Emerald a town in Queensland, Pink
+# a town in Oklahoma, Violet a town in Louisiana, Emerald City the nickname Seattle gave itself.
+Redwood City
+Redlands
+Red Fort
+Red Centre|red center
+Red Lion
+Redfern
+Redbridge
+Redcliffe
+Redford
+Red Bay
+Moulin Rouge
+Rouge River|river rouge
+Colorado Springs
+Maroon Bells
+Vermilion Cliffs
+Vermillion|vermilion
+Magenta
+Burgundy
+Turquoise Coast
+Turquoise Bay
+Violet
+Lavender Hill
+Pink
+Orange Beach
+Orange Walk
+Orange Bowl
+Amber Fort|amer fort|amber
+Yellow Mountains|huangshan|yellow mountain
+Golden Temple
+Gold Beach
+Goldsboro
+Golden Sands
+Golden Pavilion|kinkakuji|temple of the golden pavilion
+Silver Pavilion|ginkakuji
+Golden Circle
+Golden Rock
+Gold Reef City
+El Dorado|eldorado
+Ouro Preto
+Costa Dorada|costa daurada
+Cote d'Or|cote dor
+Greenbelt
+Greendale
+Greensburg
+Greenacres
+Greenport
+Green Gables
+Greenford
+Gretna Green
+Green Bank
+Kensal Green
+Newington Green
+Mesa Verde
+Palos Verdes
+Isla Verde
+Laguna Verde
+Vermont
+Monteverde
+Emerald
+Emerald Bay
+Emerald Lake
+Emerald City
+Blue Ridge Parkway
+Blue Hills
+Blue Point
+Blue Hill
+Blue River
+Blue Diamond
+Blue Temple
+Black Mesa
+Blackfoot
+Black Hawk|blackhawk
+Blackwall
+Blackwood
+Blacktown
+Black Isle
+Blackstone
+Black Diamond
+Black Sand Beach|black sands beach|black beach
+Belarus
+Belgrade
+Bahia Blanca
+Sierra Blanca
+Cordillera Blanca
+Rio Branco
+Weisshorn
+Monterosso
+Rothenburg
+Eritrea
+Rio Tinto
+Laguna Colorada
+Brownwood
+Brownfield
+Brownhills
+Auburn
+Auburn Hills
+Silverdale
+Silverado
+Silver Dollar City
+Silverthorne
+Silver Pagoda
+Silver Strand
+Argentina
+Rio de la Plata|river plate|la plata river
+La Plata
+Mar del Plata
+Puerto Plata
+Greytown
+Grays Harbor
+Graubunden|grisons
+Whitefield
+Whiteville
+White Sulphur Springs
+White Hart Lane
+White Pass
+Whitecourt
+Whiteface Mountain|whiteface
+White Temple
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

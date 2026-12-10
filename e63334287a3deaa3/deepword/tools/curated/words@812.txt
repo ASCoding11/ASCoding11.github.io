@@ -4,3 +4,11 @@ prompt: 812 | Name a three-letter word with O in the middle
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+eon
+fob
+fop
+jot
+wok
+poi
+roc
+vox

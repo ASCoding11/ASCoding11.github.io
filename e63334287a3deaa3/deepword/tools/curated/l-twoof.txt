@@ -154,7 +154,7 @@ Eustachian tubes|eustachian tube|ear tubes
 Ovaries|ovary
 Fallopian tubes|fallopian tube|oviducts
 Ureters|ureter
-Bronchi|main bronchi|bronchus|bronchial tubes|primary bronchi
+Main bronchi|bronchi|bronchus|bronchial tubes|primary bronchi
 Vocal cords|vocal cord|vocal chords|vocal folds|vocal chord
 Brain hemispheres|hemispheres|halves of the brain|cerebral hemispheres|sides of the brain|brain halves|left and right brain|hemisphere
 Atria|atrium|atriums|upper chambers of the heart|heart atria

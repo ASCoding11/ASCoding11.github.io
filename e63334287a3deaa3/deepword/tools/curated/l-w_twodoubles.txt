@@ -1,0 +1,256 @@
+list: w_twodoubles
+# Curated answers for the list "w_twodoubles" (bank file l-w_twodoubles.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   705 | Name a word with two different double letters (like BALLOON)
+# The list is worked out from the word list by rule (two or more double letters), so it is complete: this file ranks
+# it, names the lures and the gems, and adds the famous place names and a few everyday words the word list lacks.
+# Every add was checked to hold two double letters.
+# Then: node tools/curate.js check w_twodoubles
+
+[said]
+# What people actually say, most said first: the example, then the school spelling-test words.
+balloon
+coffee
+committee
+--- 3
+football
+mississippi
+address
+success
+happiness
+tattoo
+classroom
+--- 10
+raccoon
+volleyball
+roommate
+toffee
+cookbook
+access
+successful
+embarrassed
+accommodate
+possess
+goodness
+illness
+mattress
+goddess
+succeed
+assess
+unnecessary
+occurrence
+aggressive
+embarrass
+--- 30
+# Past here an answer scores 70: ordinary words that come later.
+embarrassing
+embarrassment
+accidentally
+occasionally
+suppress
+cassette
+millennium
+mozzarella
+cappuccino
+grasshopper
+doorbell
+dumbbell
+ballroom
+sweetness
+bitterness
+wellness
+stiffness
+cannonball
+bassoon
+buffoon
+voodoo
+needless
+speechless
+sleepless
+toothless
+eggshell
+bittersweet
+beekeeper
+misspelled
+misspell
+tattoos
+wheelbarrow
+successfully
+committed
+addressed
+possessed
+possession
+assessment
+commission
+accessible
+accessory
+occurred
+accommodation
+unsuccessful
+guerrilla
+woolly
+teepee
+boohoo
+bulletproof
+foolproof
+coffeehouse
+bollywood
+scooby doo
+# The plurals of words ranked above: a different answer in the word list, and no deeper than the word itself.
+balloons
+coffees
+committees
+addresses
+successes
+classrooms
+raccoons
+roommates
+cookbooks
+accesses
+accommodates
+possesses
+illnesses
+mattresses
+goddesses
+succeeds
+assesses
+occurrences
+embarrassments
+suppresses
+cassettes
+grasshoppers
+bassoons
+beekeepers
+possessions
+assessments
+commissions
+accessories
+accommodations
+guerrillas
+coffeehouses
+
+[lure]
+# The "clever" picks lots of people reach for: the three-doubles-in-a-row word and the famous place names.
+bookkeeper
+bookkeeping
+tennessee
+massachusetts
+hollywood
+halloween
+
+[gem]
+# Real, findable, and a small joy to think of.
+razzmatazz
+pizzazz
+kookaburra
+whippoorwill
+hullabaloo
+peekaboo
+puppeteer
+flibbertigibbet
+
+[deep]
+
+[add]
+# ---- plurals and two-word spellings of words the list has (a word prompt takes only the exact spelling)
+toffee|toffees
+football|footballs
+volleyball|volleyballs
+dillydally|dilly dally
+pellmell|pell mell
+riffraff|riff raff
+peekaboo|peek a boo
+boohoo|boo hoo
+muumuu|muu muu
+# ---- everyday words the word list lacks
+Appaloosa|appaloosa
+boondoggles|boondoggle
+barrettes|barrette
+villanelles|villanelle
+wallaroos|wallaroo
+crossbills|crossbill
+Moonroof|moonroof|moon roof
+Buzzkill|buzzkill
+Butterball|butterball
+Staffroom|staffroom|staff room
+Footwell|footwell
+Free fall|freefall|free fall
+Teeter-totter|teetertotter|teeter totter
+Willy-nilly|willynilly|willy nilly
+Fuddy-duddy|fuddyduddy|fuddy duddy
+Heebie-jeebies|heebiejeebies|heebie jeebies
+Yoo-hoo|yoohoo|yoo hoo
+# ---- places
+Mississippi|mississippi
+Tennessee|tennessee
+Massachusetts|massachusetts
+Hollywood|hollywood
+Bollywood|bollywood
+Tallahassee|tallahassee
+Chattanooga|chattanooga
+Kissimmee|kissimmee
+Okeechobee|okeechobee
+Chattahoochee|chattahoochee
+Piccadilly|piccadilly
+Tallinn|tallinn
+Valletta|valletta
+Brazzaville|brazzaville
+Ulaanbaatar|ulaanbaatar
+Barranquilla|barranquilla
+Mississauga|mississauga
+Woolloomooloo|woolloomooloo
+# ---- names, characters and the holiday
+Halloween|halloween
+Scooby-Doo|scooby doo|scoobydoo
+Pollyanna|pollyanna
+Greensleeves|greensleeves
+Botticelli|botticelli
+Kellogg|kellogg
+Gillette|gillette
+Doolittle|doolittle
+Goodall|goodall
+Russell|russell
+Bennett|bennett
+Elliott|elliott
+Emmett|emmett
+Garrett|garrett
+Barrett|barrett
+Darrell|darrell
+Carroll|carroll
+Annabelle|annabelle
+Annette|annette
+Jeannette|jeannette
+# ---- forms the bank left out: build.js folded each into its plural or singular twin, which a word prompt (exact
+# spelling only) then never accepts. Worked out with the game's own rule code. Each is a spelling of its twin.
+enrollees|enrollee
+gooseberry|gooseberries
+halloos|halloo
+accessaries|accessary
+gibberellin|gibberellins
+bookstalls|bookstall
+tessellations|tessellation
+freebooters|freebooter
+audiocassettes|audiocassette
+schoolbooks|schoolbook
+dissymmetries|dissymmetry
+immortelle|immortelles
+puttees|puttee
+peccadillo|peccadillos
+whippersnappers|whippersnapper
+buffoonery|buffooneries
+readdresses|readdress
+dessertspoons|dessertspoon
+stockkeepers|stockkeeper
+woolly|woollies
+accommodators|accommodator
+recommissions|recommission
+greenskeepers|greenskeeper
+bootees|bootee
+nonnecessities|nonnecessity
+dessertspoonful|dessertspoonfuls
+bellbottoms|bellbottom
+# ---- end of the folded forms
+
+[drop]
+
+[show]
