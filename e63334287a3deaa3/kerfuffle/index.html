@@ -764,7 +764,8 @@ function knockOut(f){
   f.stocks--;f.falls++;
   const by=f.lastHitBy&&frameNo-f.lastHitT<600?f.lastHitBy:null;
   koFx(f,side,by);
-  if(netOn())Net.send({type:'ko',v:f.id,by,x:Math.round(f.x),y:Math.round(f.y),sd:side});
+  // The credit goes in k: Net.send stamps every event's by with the sender, which would make every knockout a fall.
+  if(netOn())Net.send({type:'ko',v:f.id,k:by,x:Math.round(f.x),y:Math.round(f.y),sd:side});
   f.vx=f.vy=0;f.dmg=0;f.trail.length=0;
   if(f.stocks<=0){setState(f,'dead');f.outT=matchT}else setState(f,'ko');
 }
@@ -1541,7 +1542,9 @@ const Net={
   fresh(uid){if(uid===this.uid)return true;const v=this.others.get(uid);return !!v&&this.now()-v.ts<FRESH},
   humans(){const a=[{uid:this.uid,n:myName||'Guest',ch:myChar,j:this.j}];for(const [k,v] of this.others)if(this.now()-v.ts<FRESH)a.push({uid:k,n:v.n,ch:v.ch,j:v.j});return a.sort((p,q)=>p.j-q.j||(p.uid<q.uid?-1:1))},
   stateOf(){
-    const o={n:myName||'Guest',ch:myChar,j:this.j,ts:Math.round(this.now()),x:0,z:0};
+    // The shared rooms rules only accept a player node that has n, c, x, z, h and ts (c a colour, x z h numbers, 0 here):
+    // without c and h every write is refused, so nobody could get into a room.
+    const o={n:myName||'Guest',c:CHARS[myChar].col,x:0,z:0,h:0,ts:Math.round(this.now()),ch:myChar,j:this.j};
     if(this.amHost&&this.myHs)o.hs=this.myHs;
     if(matchId&&phase!=='menu'){const a=[];for(const f of fighters)if(!f.remote)a.push(pack(f));if(a.length){o.f=a;o.fm=matchId}}
     return o;
@@ -1651,7 +1654,7 @@ function onEvent(e){
   }else if(e.type==='x'){for(const p of projs)if(p.id===e.id)p.life=0}
   else if(e.type==='ko'){
     const f=fById(String(e.v));if(!f||!f.remote)return;
-    const sx=f.x,sy=f.y;f.x=+e.x||0;f.y=+e.y||0;koFx(f,clamp(e.sd|0,0,3),e.by?String(e.by):null);f.x=sx;f.y=sy;
+    const sx=f.x,sy=f.y;f.x=+e.x||0;f.y=+e.y||0;koFx(f,clamp(e.sd|0,0,3),e.k?String(e.k):null);f.x=sx;f.y=sy;
   }
 }
 // ---------------- The host runs the room ----------------
