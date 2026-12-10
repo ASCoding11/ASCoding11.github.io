@@ -1,0 +1,22 @@
+prompt: 131 | Name a green vegetable
+# List "vegetables", filter ^(broccoli|lettuce|cucumber|spinach|peas|green beans|zucchini|asparagus|kale|cabbage|brussels sprouts|artichoke|leek|okra|bok choy|chard|arugula|collard greens|celery|snap peas|snow peas|edamame|romaine|iceberg lettuce|watercress|endive|fennel|broccolini|rapini|green onion|chives|avocado|jalapeno|bean sprouts|seaweed|nori|romanesco|sorrel|purslane|fiddleheads|ramps|nettles|pepper|savoy cabbage|napa cabbage|frisee|mustard greens|dandelion greens|lima beans|chayote|bitter melon)$. A line must pass the filter as it is written ("puma" under "starts with P", even
+# where the list calls the animal a cougar). This prompt's own lines come before the list's.
+
+[said]
+# Most said first, with "--- 3", "--- 10", "--- 30" after the 3rd, 10th and 30th answer.
+
+[lure]
+
+[deep]
+# Hand-written answers that are deep in this prompt (see the list file).
+
+[gem]
+# 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+
+[add]
+# Answers that count for THIS prompt whatever its filter says.
+# One a line: an answer the list has, in any spelling of it; or one it does not have, as Shown Name|spelling|spelling
+# (that one joins the list as well). An answer here may be named under [said], [lure], [gem] and [deep] above.
+
+[drop]
+# Answers the filter lets through that are wrong for THIS prompt (they still count for the list's other prompts).

@@ -1,0 +1,32 @@
+list: vegetables
+# Curated answers for the list "vegetables" (bank file l-vegetables.js), in our own words. How this file works is at the
+# top of tools/curate.js. Prompts that use the list:
+#   110 | Name a vegetable
+#   131 | Name a green vegetable   (filter ^(broccoli|lettuce|cucumber|spinach|peas|green beans|zucchini|asparagus|kale|cabbage|brussels sprouts|artichoke|leek|okra|bok choy|chard|arugula|collard greens|celery|snap peas|snow peas|edamame|romaine|iceberg lettuce|watercress|endive|fennel|broccolini|rapini|green onion|chives|avocado|jalapeno|bean sprouts|seaweed|nori|romanesco|sorrel|purslane|fiddleheads|ramps|nettles|pepper|savoy cabbage|napa cabbage|frisee|mustard greens|dandelion greens|lima beans|chayote|bitter melon)$)
+#   132 | Name a root vegetable   (filter ^(carrot|potato|sweet potato|beet|radish|turnip|parsnip|rutabaga|onion|garlic|ginger|yam|cassava|taro|daikon|shallot|celeriac|salsify|jicama|horseradish|kohlrabi|lotus root|water chestnut)$)
+# One answer per line, in any spelling the list accepts (node tools/curate.js show vegetables prints them).
+# Then: node tools/curate.js check vegetables
+
+[said]
+# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
+# 10th and 30th answer.
+
+[lure]
+# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+
+[gem]
+# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+
+[deep]
+# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
+# above names goes on the said list after your lines, by weight, and scores 70 or less.
+
+[add]
+# Real answers the list is missing:   Shown Name|other spelling|other spelling
+# or one more spelling for an answer: existing answer|new spelling
+
+[drop]
+# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
+
+[show]
+# A better name to show for an answer: answer|Shown Name
