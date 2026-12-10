@@ -113,6 +113,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.51', title: 'The Back Room: a new look, with game tabs', kind: 'feature',
+     cover: 'A whole new look', tags: ['Back Room'], items: [
+      'The Back Room now looks like the home page: black and white, with maroon and orange, and blue and white for the holidays.',
+      'Game types are tabs now: pick Cars, Shooters, Parkour, Party, Puzzles or Arcade instead of scrolling through every game. A search still looks through all of them.',
+      'Every game card has a new cover, with the game\'s name across its picture.',
+      'The Online panel is one slim row until you open it. Show everyone lists everybody here, and it stays the way you left it.',
+      'The holiday look has a deeper blue and more snow.',
+      'The partner banner matches the page in dark, light and the holiday look.']},
     {date: '2026-12-10', version: '2.50', title: 'Deepword: a pixel-art dive, best answers at the end', kind: 'feature',
      cover: 'All new pixel look', tags: ['Deepword'], items: [
       'Deepword is pixel art now: the screens, the letters, the ocean and the Blowfish Brawl fish.',
