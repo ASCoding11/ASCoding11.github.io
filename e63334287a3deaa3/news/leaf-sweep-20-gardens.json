@@ -1,0 +1,23 @@
+{
+  "kind": "feature",
+  "title": "Leaf Sweep: four new stories, 20 new gardens",
+  "cover": "20 new levels!",
+  "tags": ["Leaf Sweep"],
+  "items": [
+    "Four new stories with five gardens each, picked from the Stories button on the title.",
+    "Hollow Farm is the gentlest: a farmhouse garden, a barnyard, raised beds, a paddock and a pond meadow.",
+    "Ferry Street Allotments is busier: bean rows, sheds, pumpkins and beds for the leaves to catch on.",
+    "Hollin College has stone courts where leaves slide far, a cloister full of pillars and a big deer lawn.",
+    "Ashcombe Castle is the hardest: thick leaves, a knot garden with no chutes and the keep terrace."
+  ],
+  "es": {
+    "Leaf Sweep: four new stories, 20 new gardens": "Leaf Sweep: cuatro historias nuevas, 20 jardines nuevos",
+    "20 new levels!": "¡20 niveles nuevos!",
+    "Leaf Sweep": "Leaf Sweep",
+    "Four new stories with five gardens each, picked from the Stories button on the title.": "Cuatro historias nuevas con cinco jardines cada una, que eliges con el botón Historias en la portada.",
+    "Hollow Farm is the gentlest: a farmhouse garden, a barnyard, raised beds, a paddock and a pond meadow.": "La Granja Hondonada es la más tranquila: el jardín de la casa, un corral, canteros elevados, un potrero y un prado con estanque.",
+    "Ferry Street Allotments is busier: bean rows, sheds, pumpkins and beds for the leaves to catch on.": "Los huertos de la calle Ferry tienen más cosas: hileras de frijoles, casetas, calabazas y canteros donde se atoran las hojas.",
+    "Hollin College has stone courts where leaves slide far, a cloister full of pillars and a big deer lawn.": "El Colegio Hollin tiene patios de piedra donde las hojas se deslizan lejos, un claustro lleno de columnas y un gran prado de ciervos.",
+    "Ashcombe Castle is the hardest: thick leaves, a knot garden with no chutes and the keep terrace.": "El Castillo de Ashcombe es el más difícil: hojas espesas, un jardín de nudos sin rejillas y la terraza de la torre."
+  }
+}
