@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Badges: a new Toilet Attendant badge": "Insignias: nueva insignia de Toilet Attendant",
+    "New crew badge": "Nueva insignia de tripulación",
+    "Badges": "Insignias",
+    "A new crew badge, Toilet Attendant, given by the Captains. It sits below Economy, whatever your miles.": "Una nueva insignia de tripulación, Toilet Attendant, que otorgan los Captains. Está por debajo de Economy, tengas las millas que tengas.",
+    "Cooper is no longer Vice Captain. He's now the site's first Toilet Attendant.": "Cooper ya no es Vice Captain. Ahora es el primer Toilet Attendant del sitio.",
     "The Back Room: clearer puzzles, and tabs on the phone page and Daily Puzzles": "The Back Room: puzles más claros, y pestañas en la página para celular y en Puzles diarios",
     "Fewer, clearer puzzles": "Menos puzles, más claros",
     "Back Room": "Back Room",

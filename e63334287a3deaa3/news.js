@@ -113,6 +113,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.56', title: 'Badges: a new Toilet Attendant badge', kind: 'feature',
+     cover: 'New crew badge', tags: ['Badges'], items: [
+      'A new crew badge, Toilet Attendant, given by the Captains. It sits below Economy, whatever your miles.',
+      'Cooper is no longer Vice Captain. He\'s now the site\'s first Toilet Attendant.']},
     {date: '2026-12-10', version: '2.55', title: 'The Back Room: clearer puzzles, and tabs on the phone page and Daily Puzzles', kind: 'feature',
      cover: 'Fewer, clearer puzzles', tags: ['Back Room', 'Daily Puzzles', 'Phone page'], items: [
       'Today\'s puzzles are big covers now: each one shows the game itself, with its name across the picture and one line on what it is.',
