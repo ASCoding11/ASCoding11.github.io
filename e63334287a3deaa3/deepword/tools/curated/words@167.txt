@@ -4,3 +4,11 @@ prompt: 167 | Name a six-letter word that starts with C
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+cicada
+calico
+carafe
+cygnet
+crocus
+cajole
+cravat
+cyborg

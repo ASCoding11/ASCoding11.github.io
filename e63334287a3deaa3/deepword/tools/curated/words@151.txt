@@ -4,3 +4,11 @@ prompt: 151 | Name a five-letter word that starts with B
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+bezel
+balmy
+batik
+beryl
+blurb
+briar
+balsa
+biome

@@ -4,3 +4,11 @@ prompt: 804 | Name a word that starts with Y
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+yarrow
+yew
+yesteryear
+yore
+yuletide
+yardarm
+yttrium
+yearn

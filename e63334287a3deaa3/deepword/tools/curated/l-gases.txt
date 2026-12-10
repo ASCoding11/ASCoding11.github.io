@@ -14,8 +14,9 @@ list: gases
 #   - NOT liquids that only smell like gas: petrol ("gas" in America), ether, chloroform, bromine by itself.
 # The data listed several gases twice ("oxygen gas" and "O2" beside oxygen, "CS gas" beside tear gas). The
 # duplicates are dropped and their names kept as spellings, so nothing a player typed before is refused now.
-# Formulas of three characters or more are taken as spellings (co2, ch4, nh3, h2s, so2, n2o, sf6); the data's
-# "o2" and "n2" are kept, and no other two-character spelling is added.
+# Formulas of three characters or more are taken as spellings (co2, ch4, nh3, h2s, so2, n2o, sf6). The data's
+# "o2" and "n2" are kept and "h2" joins them: without it the game read a typed "h2" as a short "h2s". No other
+# two-character spelling is added.
 # 77 answers was thin for a question this open: there are 180 now.
 #
 # HOW THE SCORES WORK HERE. [said] is what a class of 100 says, in order: 45 answers. The hand-written answers of
@@ -107,7 +108,7 @@ oxygen|oxygen gas|o2|dioxygen|oxygene|oxagen|oxogen
 nitrogen|nitrogen gas|n2|dinitrogen|nitrogan|nitogen
 chlorine|chlorine gas|cholrine
 ammonia|ammonia gas|nh3|amonia|ammonia vapor
-hydrogen|hydrogen gas|dihydrogen|hydrogan|hyrdogen
+hydrogen|hydrogen gas|h2|dihydrogen|hydrogan|hyrdogen
 helium|helium gas|balloon gas|hellium|helim
 carbon dioxide|c02|carbonic acid gas|carbon dioxyde|carbon dixoide|carbondioxide
 carbon monoxide|carbon monoxyde|carbon monooxide|carbonmonoxide
@@ -123,7 +124,7 @@ fluorine|fluorine gas|flurine
 ozone|trioxygen|ozone gas|ozon
 propane|propane gas|lp gas
 butane|butane gas|lighter gas
-nitrous oxide|n2o|nitrous|dinitrogen monoxide|happy gas|nos
+nitrous oxide|n2o|nitrous|dinitrogen monoxide|happy gas
 exhaust|exhaust gas|exhaust gases|car fumes|tailpipe exhaust|diesel exhaust|diesel fumes
 greenhouse gas|ghg|greenhouse gasses
 sulfur dioxide|so2|sulfer dioxide
@@ -276,7 +277,8 @@ Fart|flatulence|flatus|passing gas|intestinal gas
 Burp|belch
 
 [drop]
-# The same gas twice: each of these is now a spelling of the hand-written answer (see [add]).
+# The same gas twice: each of these is now a spelling of the answer it belongs to (see [add]): oxygen, nitrogen,
+# chlorine and ammonia, hydrogen cyanide, tear gas, and nerve gas for its two best-known kinds.
 nitrogen gas
 chlorine gas
 ammonia gas

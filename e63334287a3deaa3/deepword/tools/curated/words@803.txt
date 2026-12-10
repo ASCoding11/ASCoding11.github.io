@@ -4,3 +4,11 @@ prompt: 803 | Name a word that starts with V
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+vellum
+vole
+vagabond
+valedictorian
+vermilion
+vignette
+vixen
+vizier

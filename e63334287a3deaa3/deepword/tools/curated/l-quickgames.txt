@@ -143,7 +143,7 @@ sprouts
 tic tac toe|tictactoe|tick tack toe|tic tac toes|x and o|xs and os game|tick tac toe|ticktacktoe|x o|xox|tic tack toe
 rock paper scissors|rps|rock paper scissors shoot|rock scissors paper|ro sham bo|rochambeau|janken|jan ken pon|rock paper sissors
 uno|uno!|uno cards|uno card game
-connect four|connect four game|four in a row|4 in a row|connect4|connect fore
+connect four|connect four game|four in a row|4 in a row|connect4|connect fore|giant connect four|giant connect 4
 hangman|hang man|hangmans|hang the man|snowman
 snap|snap cards|animal snap
 go fish|gofish|fish|go fish cards
@@ -309,7 +309,7 @@ cut the rope|cut the rope 2|cut rope
 plants vs zombies|pvz|plants versus zombies|plants vs zombies level|plants vs zombies 2|pvz 2
 jetpack joyride|jet pack joyride|jetpack joy ride
 hill climb racing|hill climb|hill climb racing 2|hillclimb racing
-stick figure games|stick man|stickman games|stickman fight|stick fight|stickman hook|stick war
+stick figure games|stick man|stickman games|stickman fight|stickman hook|stick war
 # ---- the playground and the yard
 Freeze Tag|frozen tag|stuck in the mud|ice tag|freeze|tunnel tag|toilet tag|sticky tag
 Dodgeball|dodge ball|dodgeball round|a round of dodgeball|doctor dodgeball|prison ball|medic dodgeball|dodgeball game
@@ -353,14 +353,14 @@ Home Run Derby|homerun derby|home run contest
 Keepy Uppy|keepie uppie|kick ups|keepy uppies|keep ups|juggling a soccer ball|keepie uppies|kickups|keepy ups|soccer juggling|ball juggling
 Crossbar Challenge|cross bar challenge|hit the crossbar|crossbar
 Heads and Volleys|headers and volleys|heads n volleys
-World Cup Playground|wembley|wembley singles|world cup soccer game|cuppies|knockout soccer|world cup doubles|wembley doubles
+Wembley|wembley singles|wembley doubles|world cup soccer game|world cup playground|cuppies|knockout soccer|world cup doubles|world cup
 Rondo|piggy soccer|soccer keep away|monkey soccer
 Hacky Sack|hackysack|footbag|hackey sack|hacky
 Spikeball|spike ball|roundnet|round net
 Pickleball|pickle ball|pickleball game|a pickleball game
 Badminton|badminton game|a game of badminton|shuttlecock
 Tennis Tiebreak|tiebreak|tie break|tie breaker|tennis tiebreaker|one game of tennis|a tennis game|touch tennis|mini tennis|short tennis
-Volleyball Rally|pepper volleyball|one set of volleyball|keep it up volleyball|newcomb
+Volleyball Set|one set of volleyball|pepper volleyball|newcomb|volleyball rally
 Frisbee Toss|frisbee|frisbee catch|kan jam|kanjam|frisbee golf hole
 Hot Lava|the floor is lava|floor is lava|lava game|lava monster|ground is lava|the ground is lava|dont touch the floor|lava tag|grounders|grounder
 Follow the Leader|follow the leader game|copycat
@@ -378,22 +378,20 @@ Around the World Math|around the world flash cards|math around the world|flashca
 Spelling Bee|spelling bee game|nyt spelling bee|spelling contest
 Quizlet Live|quizlet|quizlet match|quizlet gravity|quizlet blast
 Quizizz|quizzizz|quiziz|wayground|quizizz game
-Jeopardy|classroom jeopardy|jeopardy round|jeopardy game|final jeopardy
 Hot Seat|hotseat|back to the board|backs to the board
 Two Truths and a Lie|2 truths and a lie|two truths one lie|2 truths 1 lie|two truths and a lie game|truths and a lie
 Truth or Dare|truth or dare game|dare|dares|truth and dare
 Telephone|chinese whispers|whisper down the lane|broken telephone|telephone game|whispers|operator|whisper game|pass the message|grapevine
 Wink Murder|wink wink murder|murder wink|winking murder|killer wink|wink assassin|murder in the dark|wink
-Mafia|werewolf|one night werewolf|one night ultimate werewolf|mafia game|town of salem|werewolves|ultimate werewolf|are you a werewolf
+One Night Ultimate Werewolf|one night werewolf|werewolf|one night|mafia|mafia game|werewolves|ultimate werewolf
 Zip Zap Zop|zip zap boing|zip zap|zip zap zoom|zip zop zap
-Splat|splat game|bang game|bang|cowboy game|quick draw|draw cowboy|wah
+Splat|splat game|bang game|bang|cowboy game|draw cowboy|wah
 Ninja|ninja game|ninja hand game|ninja slap|ultimate ninja
 Human Knot|human knot game|the human knot
 Fruit Salad|fruit basket|fruit bowl game|upset the fruit basket|fruit basket upset
 Captain's Coming|captains coming|captains orders|ship shore|port starboard|captain on deck|ship to shore|shipwreck game|captains calling|ships and sailors
 Museum|night at the museum game|statues game|museum guard|wax museum
 Pass the Clap|clap game|pass the pulse|electricity game|pulse
-Beanbag Game|bean bag game|pass the beanbag
 Pin the Tail on the Donkey|pin the tail|pin tail on donkey|pin the tail on a donkey
 Pinata|piñata game|hit the pinata|pinata bash
 Bobbing for Apples|apple bobbing|bobbing apples|bob for apples|apple bob|duck apple
@@ -406,11 +404,8 @@ Scavenger Hunt|treasure hunt|scavenger hunts|egg hunt|easter egg hunt|mini scave
 Hot and Cold|hot or cold|hotter colder|warmer colder|hot cold|hunt the thimble|hide the thimble|huckle buckle beanstalk
 Bottle Flip|water bottle flip|bottle flipping|flip the bottle|bottle flip challenge|water bottle flipping
 Minute to Win It|minute to win it games|minute to win it game|cookie face|junk in the trunk
-Chubby Bunny
 Donut on a String|doughnut on a string|apple on a string|donut eating game
-Limbo Rock
-Freeze Game|freeze frame game|statue game|frozen statues
-Simon Game|simon electronic game|simon memory game|simon
+Simon|simon electronic game|simon memory game|simon game
 Doggy Doggy Wheres Your Bone|doggy doggy|doggie doggie wheres your bone|whos got the bone
 Button Button Whos Got the Button|button button|whos got the button
 Drop the Handkerchief|drop the hanky|a tisket a tasket
@@ -422,27 +417,24 @@ Twenty One Counting Game|21 counting game|21 game|count to 21|dont say 21|count 
 Alphabet Game|abc game|alphabet car game|a to z game|alphabet categories|alphabet hunt
 License Plate Game|licence plate game|license plates|number plate game
 Punch Buggy|slug bug|punch bug|punch buggy no punch backs|yellow car|spotto|padiddle
-Sweet and Sour|car wave game|cow counting|counting cows|car bingo|travel bingo|road trip bingo
+Car Bingo|travel bingo|road trip bingo
+Counting Cows|cow counting|cows game|my cows
 Word Association|word association game|association
 Word Chain|shiritori|last letter game|last letter first letter|word snake|geography game|chain game|grab on behind
-Ghost Word Game|ghost spelling game|superghost
+Ghost|ghost word game|ghost spelling game|superghost
 Rhyme Game|rhyming game|rhyme time|rhyme battle
 Story Chain|one word story|one word at a time|story game|fortunately unfortunately|add a sentence
 Guess the Number|number guessing game|higher or lower|higher lower|guess my number|im thinking of a number|pick a number|hi lo|number guess
-Who Am I Game|guess the person|celebrity game|celebrity|post it note game|rizla game|famous people game
+Celebrity|celebrity game|guess the person|post it note game|famous people game
 Password|password game|secret word|password word game
 Odd One Out|which one doesnt belong|odd man out
 Odds and Evens|odds or evens|odd or even|evens and odds|morra|odds on|even odd
 Quiet Game|silent game|the quiet game|the silent game|who can stay quiet longest|silence game|no talking game
 Jinx|jinx game|jinx you owe me a soda
 Dont Laugh|try not to laugh|try not to laugh challenge|you laugh you lose|no laughing game|make me laugh|dont smile|poker face game|honey i love you|honey if you love me smile
-Dont Blink Game
-Sticks Finger Game|finger chess|split finger game
 Chopsticks|chopsticks hand game|chopsticks finger game|chop sticks|finger game|fingers|calculator hand game|swords finger game
-Slaps Counting|coin snatch|quarter snatch
 Mercy|mercy game|uncle|say uncle|knuckles mercy
 Leg Wrestling|leg wrestle|indian leg wrestling|toe wars|toe wrestling|pinky wrestling|finger wrestling|foot war
-Shoot Thumb Game|thumbs game|thumbs|thumb chug|fives hand game|numbers thumbs|ching chong cha
 Rock Paper Scissors Lizard Spock|rock paper scissors spock lizard|rpsls|lizard spock
 Bubble Gum Bubble Gum|eeny meeny miny moe|eenie meenie miney mo|one potato two potato|one potato|ip dip|counting out game|ink a bink
 Coin Spin|coin spinning|spin a coin|penny spin|quarter spin
@@ -453,7 +445,6 @@ Eraser Tag|eraser game|eraser head|eraser flick|rubber flick
 Tiddlywinks|tiddly winks|tiddledywinks|winks
 Pogs|pog|milk caps|slammers|tazos
 Conkers|conker|conker fight
-Yo Yo Contest
 # ---- pencil and paper
 Ultimate Tic Tac Toe|super tic tac toe|mega tic tac toe|tic tac toe squared|3d tic tac toe|nested tic tac toe
 Gomoku|five in a row|5 in a row|connect five|connect 5|gobang|pente|renju
@@ -463,21 +454,20 @@ Bulls and Cows|cows and bulls|mastermind paper|pigs and bulls
 Squiggle Game|scribble game|squiggle drawing|scribble challenge|finish the drawing
 Exquisite Corpse|consequences|fold over drawing|picture consequences|head body legs|combination man|fold and draw|heads bodies legs
 Maze|mazes|a maze|paper maze|maze puzzle
-Dot to Dot Race|connect the dots|dot to dot
 Kakuro|kenken|ken ken|nonogram|picross|hitori|futoshiki|kakurasu
 Word Ladder|word ladders|doublets|laddergram
 Word Scramble|anagrams|anagram|jumble|unscramble|word jumble|scrambled words|text twist|texttwist
 Cryptogram|cryptoquote|cryptoquip|code breaker puzzle
-Tic Tac Toe 4x4|four by four tic tac toe|order and chaos|notakto|wild tic tac toe
+Order and Chaos|notakto|wild tic tac toe|four by four tic tac toe
 Hex|hex game|y game
-Obstruction|col game|domineering|cram
-Race to 100|100 game|pig dice paper|race to twenty
+Obstruction|domineering|cram
+Race to 100|100 game|race to twenty|race to 20
 # ---- cards
 Egyptian Rat Screw|egyptian ratscrew|ers|egyptian rat slap|egyptian war|rat screw|ratscrew|egyptian rats|egyptian slap|rat slap
-Beggar My Neighbour|beggar my neighbor|beggar thy neighbour|strip jack naked|beat your neighbour|beat your neighbor out of doors
+Beggar My Neighbour|beggar my neighbor|beggar thy neighbour|beat your neighbour|beat your neighbor out of doors
 Cheat|bs|i doubt it|bluff|b s|bologna|baloney|bull|cheat card game|liar card game|i doubt it card game
 President|presidents|scum|president card game|capitalism|kings and peasants
-Gin Rummy|rummy|gin|rummy 500|a hand of rummy|rummikub|rummy cube
+Gin Rummy|rummy|gin|rummy 500|a hand of rummy
 Blackjack|black jack|twenty one cards|pontoon|21 card game|vingt et un|21 cards
 Garbage|trash card game|garbage card game|ten card game|trash cards
 Golf Card Game|golf cards|six card golf|9 card golf|four card golf
@@ -494,22 +484,17 @@ Set|set card game|set game|set!
 Blink|blink card game
 Pit|pit card game
 Slamwich|slamwich card game
-Skull|skull and roses|skulls and roses|skull card game
-No Thanks|no thanks!|no thanks card game
-Six Nimmt|6 nimmt|take 5|take five|6 nimmt!
 Pokemon Battle|pokemon card battle|pokemon tcg|pokemon tcg pocket|pokemon pocket|pokemon cards|pokemon card game|pokemon showdown|pokemon trading card game|tcg pocket
 Marvel Snap|marvelsnap|snap marvel
-Higher or Lower Cards|hi lo cards|acey deucey|in between|red or black|high card|high card draw|cut the deck|high card wins|pick a card
-James Bond Card Game|james bond cards|chicago card game|atlantis card game
-Stress Card Game|stress|ninety nine card game|99 card game|ninety nine
+High Card|high card draw|high card wins|cut the deck|hi lo cards|acey deucey|in between|red or black
+James Bond Card Game|james bond cards|james bond
+Ninety-Nine|99 card game|ninety nine card game|99
 Thirty One|31 card game|scat|blitz card game|cadillac
 Palace|shed|palace card game|castle card game|karma|three card palace|shed card game
-Pig Card Game Tongue|tongue card game|animals card game
-Go Boom|go bang|rolling stone card game|sevens|fan tan|card dominoes
-Concentration Cards
-Mau Mau|mao|mau|tschau sepp|pesten
-Phase 10 Round|skip bo|skipbo|flinch
-Poker Hand|poker|a hand of poker|five card draw|texas hold em hand|three card poker
+Go Boom|go boom card game
+Sevens|fan tan|card dominoes|parliament card game
+Mau Mau|mau|tschau sepp|pesten
+Mao|mao card game
 # ---- dice and tiles
 Shut the Box|shut the box game|canoga|batten down the hatches
 Pass the Pigs|pig mania|pigmania|pass the pig
@@ -520,7 +505,9 @@ Tenzi|tenzies|tenzi dice
 Liar's Dice|liars dice|perudo|dudo|bluff dice
 Zombie Dice|zombie dice game
 Bunco|bunko|bunco round
-Dice Roll|roll the dice|dice|dice game|high roll|highest roll|roll off|dice roll off|knock out dice|beetle|beetle drive|going to boston|ship captain crew|chicago dice|yacht
+Dice|dice game|roll the dice|dice roll|high roll|highest roll|roll off
+Beetle|beetle drive|beetle dice game
+Ship Captain Crew|going to boston|chicago dice
 Bananagrams|banana grams|bananagram|speed scrabble|take two
 Rubik's Cube|rubiks cube|rubix cube|rubik cube|speedcubing|speed cubing|rubics cube|2x2 cube|pyraminx|rubiks
 # ---- the quick board games
@@ -537,14 +524,9 @@ Don't Spill the Beans|dont spill the beans|spill the beans
 Pie Face|pie face game|pie in the face
 Mastermind|master mind|mastermind game|code breaker
 Othello|reversi|othello game
-Chinese Checkers Mini|halma
-Quoridor|quoridor game
 Quarto|quarto game
 Pentago|pentago game
-Hive|hive pocket|hive game
 Onitama|onitama game
-Santorini|santorini game
-Kingdomino|king domino
 Nine Men's Morris|nine mens morris|mill game|mills|merels|morris|six mens morris|three mens morris
 Fox and Geese|fox and hounds|fox and geese game
 Tapple|tapple game
@@ -552,30 +534,22 @@ Anomia|anomia game
 Speak Out|speak out game|mouthguard game|watch ya mouth
 Catch Phrase|catchphrase|catch phrase game
 Telestrations|telestration|telephone pictionary
-Hedbanz Act Up
 Zingo|zingo game
 Yeti in My Spaghetti|yeti in my spaghetti game
-Shark Bite Game|shark bite|shark attack game
+Shark Bite|shark bite game|shark attack game
 Hot Wheels Race|hot wheels|toy car race|car race|marble run race|marble race|marble races
-Mouse Trap Race
 Elefun|elefun game|butterfly catching game
-Tic Tac Toss
 Guess in 10|guess in ten
-Sequence Dice
 Suspend|suspend game|balancing game
 Rhino Hero|rhino hero game|animal upon animal|stack the animals
 Connect 4 Shots|connect four shots|connect 4 blast
-Boop|boop game
-Sequence for Kids
 Tumblin Monkeys|tumbling monkeys|monkeys game
 Thin Ice|thin ice game
 Mr Mouth|mr mouth game|feed the frog
 Bed Bugs|bed bugs game
 Gator Golf|gator golf game
-Hungry Pelican
 Looping Louie|loopin louie|loopin chewie|looping louie game
 Fibber|fibber game
-Whoonu
 # ---- the daily puzzles and quizzes
 Strands|nyt strands|strands puzzle
 Letter Boxed|letterboxed|nyt letter boxed
@@ -588,17 +562,16 @@ Heardle|heardle game|bandle|songless
 Framed|framed game|movie to movie|moviedle|box office game
 Contexto|contexto game
 Waffle|waffle game|waffle word game
-Squaredle|squardle|word hunt game|word hunt imessage|anagrams imessage|anagrams game pigeon
+Squaredle|squardle
 Absurdle|hurdle|hello wordl|wordle archive|antiwordle|survivle
 Immaculate Grid|immaculate grid game|grid game
 Poeltl|poeltl game|weddle|stat muse game
 GeoGuessr|geoguesser|geo guesser|geoguessr round|geo guessr|geoguess
 Sporcle|sporcle quiz|jetpunk|jetpunk quiz|a sporcle quiz|online quiz
-QuizUp|quiz up|quiz|quick quiz|trivia|trivia game|pop quiz|a quiz|trivia round|quiz game|pub quiz round
+Trivia Quiz|quiz|quick quiz|trivia|trivia game|pop quiz|a quiz|trivia round|quiz game|quizup|quiz up
 Typing Race|nitro type|nitrotype|typeracer|type racer|typing test|monkeytype|monkey type|typing game|nitro type race|typing club race
-Duolingo Lesson|duolingo|a duolingo lesson
 Prodigy Battle|prodigy|prodigy math|prodigy math battle
-Deepword|deep word|back room game
+Deepword|deep word
 # ---- the arcade
 Breakout|brick breaker|arkanoid|brickbreaker|atari breakout|brick break|block breaker|breakout game
 Centipede|millipede|centipede arcade
@@ -612,17 +585,20 @@ Arcade Basketball|pop a shot|hoop shot|basketball arcade|basketball machine|hoop
 Claw Machine|crane game|claw game|the claw|ufo catcher|grabber machine|claw crane
 Dance Dance Revolution|ddr|dance dance|dance machine|pump it up|dance rush
 Guitar Hero|guitar hero song|rock band|rock band song|clone hero|fortnite festival|festival song
-Racing Arcade|cruisn usa|cruisin usa|daytona usa|arcade racer|mario kart arcade|outrun|pole position
-Time Crisis|house of the dead|light gun game|arcade shooter|duck hunt|point blank
-Street Fighter|street fighter match|street fighter 2|street fighter 6|tekken|tekken match|fighting game|a fighting game match|mortal kombat|mk|injustice|soul calibur|dragon ball fighterz
+Arcade Racing Game|cruisn usa|cruisin usa|daytona usa|arcade racer|mario kart arcade|outrun|pole position|racing arcade
+Duck Hunt|duck hunt game|light gun game|time crisis|house of the dead|point blank|arcade shooter
+Street Fighter|street fighter match|street fighter 2|street fighter 6|tekken|tekken match|fighting game|a fighting game match|injustice|soul calibur|dragon ball fighterz
 Punch Out|punch out!!|mike tysons punch out|punch out wii
-Coin Pusher|penny pusher|coin dozer|2p machine|penny falls
-Stacker Arcade|stacker machine|key master
 Down the Clown|ball toss arcade|milk jug toss|bottle toss
-Skee Bowling|mini bowling|arcade bowling
-Rampage|paperboy|pitfall|pitfall!|excitebike|ice climber|balloon fight|dr mario|puyo puyo|puyo puyo tetris|bubble bobble|puzzle bobble|bust a move|bubble shooter|bubble pop
+Mini Bowling|arcade bowling
+Dr. Mario|doctor mario
+Puyo Puyo|puyo puyo tetris|puyo pop
+Bubble Bobble|puzzle bobble|bust a move|bubble shooter|bubble pop
+Excitebike|excite bike
+Ice Climber|balloon fight
+Paperboy|paper boy
+Pitfall|pitfall!
 Bomberman|bomber man|super bomberman|bomberman match|playing with fire
-Duck Hunt Game
 # ---- the phone
 Helix Jump|helix|helix jump game
 Color Switch|colour switch|color switch game
@@ -636,43 +612,34 @@ Smash Hit|smash hit game
 Hole.io|hole io|holeio|hole game
 Aquapark.io|aquapark io|aquapark|water slide game
 Crowd City|crowd city game|count masters
-Stack Ball Game
 Dumb Ways to Die|dumb ways 2 die|dumb ways to die game
 Bloons|bloons td|bloons td 6|btd6|bloons tower defense|bloons td battles|btd battles|balloons tower defense|btd
 Clash of Clans Attack|clash of clans|coc|coc attack|clan war attack
 Pokemon Go Raid|pokemon go|pokemon go battle|raid battle|pokemon go gym battle
-Game Pigeon|gamepigeon|imessage games|game pigeon games|cup pong|imessage cup pong|sea battle imessage|word hunt game pigeon|archery game pigeon|darts game pigeon|mini golf game pigeon|basketball game pigeon|knockout game pigeon|filler|four in a row game pigeon|tanks game pigeon|crazy 8 game pigeon
-Words With Friends Turn
+Game Pigeon|gamepigeon|imessage games|game pigeon games|filler|sea battle imessage|word hunt imessage|anagrams imessage
 Block Blast|blockblast|block blast!|woodoku|block puzzle game|1010|1010!
 Royal Match|royal match level|toon blast|homescapes level|gardenscapes level|bejeweled|bejeweled blitz|match 3|match three game|toy blast|cookie jam
 Water Sort|water sort puzzle|ball sort|ball sort puzzle|color sort|screw puzzle|nut sort
 Mob Control|count master|bridge race|going balls|tall man run|join clash
 Head Soccer|head ball|head ball 2|head football|sports heads|sports heads soccer|big head soccer|head basketball|sports heads football
-Score Hero|score! hero|dream league soccer|dls|efootball|efootball match|pes|fc mobile|fifa mobile|mini football|soccer stars
-8 Ball Pool App
+Dream League Soccer|dls|score hero|score! hero|efootball|efootball match|pes|fc mobile|fifa mobile|mini football|soccer stars
 Golf Clash|golf battle|golf clash match|mini golf king
 Bowmasters|bow masters|bowmasters game
 Squad Busters|squad busters match
 Pokemon Unite|pokemon unite match|unite
 Mini Militia|mini militia match|doodle army
 Zooba|zooba match
-Hay Day Harvest
-Trivia Royale|hq trivia|hq|kahoot at home
+HQ Trivia|hq|trivia royale
 Draw Something|draw something game|draw it
-Mini Metro Round
-Monument Valley Level
-Infinity Loop
 Ludo King|ludo king match|ludo star|ludo club|parchis
 Carrom|carrom pool|carom|carrom board|carrom disc pool
-Stick Cricket|stick cricket game|cricket super over|super over|hand cricket|book cricket|pencil cricket|odd even cricket
+Stick Cricket|stick cricket game|cricket super over|super over
+Hand Cricket|book cricket|pencil cricket|odd even cricket
 Wordscapes|wordscapes level|word cookies|word connect|wordscape
 Flow Free|flow|flow free level|pipe game|pipes
 Brain Test|brain out|brain test level|brain it on
-Sandwich Runner|run race 3d|fun race 3d|race 3d
-Crossy Road Castle
-Pou Minigame|pou|talking tom minigame|my talking tom|talking tom gold run
-Jelly Jump|bounce|bounce nokia|bounce tales|red ball|red ball 4
-Vector Run
+Fun Race 3D|run race 3d|race 3d
+Red Ball|red ball 4|bounce|bounce nokia|bounce tales
 Traffic Rider|traffic racer|highway racer|traffic rider mission
 Asphalt Race|asphalt 9|asphalt 8|asphalt|asphalt legends|csr racing|csr 2|drag race game|drag racing|real racing 3
 Zombie Tsunami|zombie tsunami game
@@ -709,39 +676,28 @@ Wormate.io|wormate|worms zone|wormszone|worm io|little big snake|snake io game
 Hexar.io|hexar|splix io|splix
 Mope.io|mope io|mope|evoworld|fly or die
 Deeeep.io|deeeep io|deeep io
-Starve.io|taming io|moomoo io|moomoo|moo moo io
 Territorial.io|territorial io|territorial
 Gulper.io|gulper
 Stabfish.io|stabfish
-Cookie Clicker Speedrun
-Poki Games|poki|coolmath games|cool math games|coolmath|unblocked games|a coolmath game|crazy games|crazygames|friv|y8|miniclip
 Bloxorz|bloxors|bloxorz level
 World's Hardest Game|worlds hardest game|the worlds hardest game|hardest game ever|worlds hardest game 2
-Papa's Sprint
 Fancy Pants|fancy pants adventure|fancy pants adventures|fancy pants man
 Electric Man|electricman 2|electric man 2
 Bob the Robber|bob the robber 2|bob the robber level
 Snail Bob|snail bob 2|snail bob level
 Wheely|wheely level|wheely 2
-Red Ball Level
 Cubefield|cube field|cube runner|cubeform
-Line Rider|linerider|line rider track
 Curve Fever|curvefever|achtung die kurve|curve fever pro|zatacka
 Powerline.io|powerline io|powerline
 Parking Fury|parking fury 3d|parking game|park the car
 Crazy Taxi|crazy taxi game
 There Is No Game|there is no game jam edition
-Idle Breakout|idle breakout game
-Chess vs Computer
 Awesome Tanks|awesome tanks 2
 Jelly Truck|jellytruck
 Big Tower Tiny Square|big tower tiny square 2|big neon tower tiny square|tiny square
-Jacksmith
-Crossy Chicken
 Stickman Golf|super stickman golf
 Eggy Car|eggy car game
 Time Shooter|time shooter 2|time shooter 3 swat
-Paper Minecraft|eaglercraft|minecraft classic
 Google Doodle Games|google doodle|google doodle game|doodle cricket|google cricket|doodle baseball|google baseball|halloween doodle|magic cat academy|google pac man|google solitaire|google minesweeper|google tic tac toe|champion island games|great ghoul duel|doodle champion island
 Quick Draw|quick draw!|google quick draw|quickdraw
 Akinator|akinator game|the genie game
@@ -756,11 +712,10 @@ Spleef|tnt run|minecraft spleef|tnt tag|minecraft minigame|minecraft minigames|h
 Call of Duty|cod|team deathmatch|tdm|gunfight|cod match|call of duty match|a cod match|cod mobile|codm|call of duty mobile|warzone resurgence|resurgence|rebirth island|free for all|search and destroy round|domination cod|nuketown
 Overwatch|overwatch 2|overwatch match|quick play overwatch|ow2|overwatch quick play
 Splatoon|splatoon 3|turf war|splatoon match|splatoon 2|splatoon turf war|a turf war
-Apex Legends|apex|apex match|apex legends match
 Valorant Spike Rush|spike rush|swiftplay|valorant deathmatch|valorant swiftplay|valorant team deathmatch|escalation valorant
-Counter-Strike Round|cs2 deathmatch|wingman cs|arms race cs|csgo deathmatch
+Counter-Strike Deathmatch|cs2 deathmatch|csgo deathmatch|wingman cs|arms race cs
 Halo|halo match|halo infinite|halo slayer|slayer|halo swat|grifball
-Pubg Mobile|pubg|bgmi|free fire|freefire|garena free fire|free fire match|clash squad
+Free Fire|freefire|garena free fire|free fire match|clash squad
 Mario Party Minigame|mario party|mario party mini game|mario party minigames|a mario party minigame|superstars minigame|jamboree minigame
 WarioWare|wario ware|warioware microgame|microgames|warioware move it|wario ware smooth moves|microgame
 Mario Tennis|mario tennis aces|mario tennis match|mario tennis fever
@@ -773,14 +728,10 @@ Pokemon Stadium Minigame|pokemon stadium|pokemon stadium minigames
 Tetris Attack|panel de pon|puzzle league|pokemon puzzle league
 F-Zero 99|f zero 99|f zero|fzero 99|f zero race
 Super Mario Bros 35|mario 35|super mario 35
-Splatoon Salmon Run
 NBA 2K|2k|nba 2k park|2k game|nba 2k25|nba 2k26|a 2k game|play now 2k|nba jam|nba street|nba 2k blacktop|blacktop
-Madden|madden nfl|madden game|madden ultimate team|superstar ko|madden 26|college football 26|ncaa football
-MLB The Show|mlb the show game|home run derby game|wii sports baseball game|backyard baseball|backyard baseball inning
-NHL Threes|nhl|nhl game|nhl 26|ea nhl|nhl hitz
-Tony Hawk Run|tony hawks pro skater|tony hawk|thps|tony hawk pro skater|a tony hawk run|skate 3|skate|skate game
+Tony Hawk's Pro Skater|tony hawk|thps|tony hawk pro skater|a tony hawk run
 Trackmania|trackmania track|track mania|trackmania nations
-Forza Race|forza|forza horizon race|forza horizon|gran turismo race|gran turismo|need for speed race|need for speed|a forza race|f1 game race|burnout|burnout paradise|the crew race|nascar game race
+Forza|forza race|forza horizon race|forza horizon|gran turismo race|gran turismo|need for speed race|need for speed|f1 game race|burnout|burnout paradise
 Rocket Racing|rocket racing fortnite|lego fortnite race
 Gang Beasts|gangbeasts|gang beasts round
 Boomerang Fu|boomerang fu round
@@ -792,63 +743,43 @@ Brawlhalla|brawlhalla match|brawlhala|brawhalla
 MultiVersus|multiversus match|rivals of aether|nickelodeon all star brawl
 Tricky Towers|tricky towers match
 Overcooked|overcooked level|overcooked 2|overcooked 2 level|over cooked|plate up|plateup
-Moving Out Level
 Jackbox|jackbox games|jackbox party pack|quiplash|quiplash round|drawful|drawful 2|fibbage|tee ko|champd up|trivia murder party|job job|jackbox game
 Pummel Party|pummel party minigame
 Party Animals|party animals round|party animals game
 Crab Game|crabgame|crab game round
-Lethal Company Run
 Golf With Your Friends|golf with friends|golf it|golf with your friends hole
 Ultimate Chicken Horse|ultimate chicken horse round|uch
-Human Fall Flat Level
-Getting Over It
-Super Meat Boy Level|super meat boy|meat boy|celeste level|celeste|n++|n game|i wanna be the guy
-Vampire Survivors Run
-Balatro Round
-Slay the Spire Fight
-Hades Run
-Spelunky Run|spelunky|spelunky 2|spelunky daily
-Binding of Isaac Run
-Minecraft Speedrun|minecraft|minecraft pvp|minecraft duel|minecraft duels|bridge duel|the bridge minecraft|sumo minecraft|hypixel duels|uhc duel|minecraft 1v1
+Super Meat Boy|meat boy|super meat boy level
+Spelunky|spelunky 2|spelunky daily|spelunky run
+Minecraft Duel|minecraft duels|minecraft pvp|bridge duel|the bridge minecraft|sumo minecraft|hypixel duels|uhc duel|minecraft 1v1
 Geometry Wars|geometry wars retro evolved|super stardust
 Peggle|peggle level|peggle 2|peggle blast
-Bejeweled Classic
 Plinko|plinko game|pachinko
 Zuma|zuma deluxe|zumas revenge|zuma game|marble shooter
-Chuzzle|insaniquarium|feeding frenzy|diner dash|diner dash level|cake mania|cooking mama|cooking mama recipe|cooking fever|cooking fever level
-Hearts Hand|hearts|a hand of hearts|spades hand|euchre hand
+Diner Dash|diner dash level|cake mania|cooking mama|cooking mama recipe|cooking fever|cooking fever level
 Mahjong Solitaire|mahjong|mah jong|mahjong tiles|shanghai solitaire|mahjong titans|mahjongg
 Purble Place|purble pairs|comfy cakes|purble shop
-Chip's Challenge Level|chips challenge|skifree|ski free|jezzball|rodent's revenge|rodents revenge
-Line Rider Game
-League Aram|aram|tft hyper roll|hyper roll|teamfight tactics hyper roll|wild rift aram
-Among Us Hide and Seek
-Lichess Puzzle|puzzle rush|puzzle storm|chess puzzle rush|puzzle battle
-Speedrun|a speedrun|speed run|speedrunning|any percent
-Pokemon Showdown Battle
+SkiFree|ski free|ski free game
+Puzzle Rush|puzzle storm|chess puzzle rush|puzzle battle|lichess puzzle
 Rhythm Heaven|rhythm heaven minigame|rhythm heaven fever|rhythm tengoku
 Taiko no Tatsujin|taiko|taiko drum game|taiko song
 osu!|osu|osu map|osu song
-Fortnite Festival Song
 Dance Central|dance central song|zumba game
 Mario and Sonic at the Olympic Games|mario and sonic olympics|mario and sonic|olympic games minigame|track and field arcade|track and field
-Punch-Out Fight
-Wii Tanks
 Bowling|a game of bowling|ten pin bowling|tenpin bowling|bowling game|candlepin bowling|duckpin bowling|bowling frame
-Mini Golf Hole|mini golf|putt putt|minigolf|crazy golf|putting contest|putting game|putt putt golf|a hole of mini golf|closest to the pin|longest drive|chipping contest
+Putting Contest|putting game|closest to the pin|longest drive|chipping contest|a hole of mini golf
 # ---- the garden, the pub table and the fair
 Bocce|bocce ball|boules|petanque|bocci|lawn bowls|bocce game
 Horseshoes|horse shoes|horseshoe toss|horseshoe game
 Ladder Toss|ladder golf|ladder ball|hillbilly golf|bolo toss
 Washers|washer toss|washers game
 Lawn Darts|jarts|yard darts
-Croquet Hoop
-Giant Connect Four
 Shuffleboard|shuffle board|table shuffleboard|deck shuffleboard|shove board
 Table Hockey|bubble hockey|rod hockey|knock hockey|nok hockey|box hockey
 Subbuteo|table soccer flick|flick football game|button football
 Bar Skittles|skittles|table skittles|nine pins|ninepins
-Beer Pong Water|cup pong game|water pong|trick shot|trick shots|ping pong ball bounce|ping pong toss
+Cup Pong|water pong|imessage cup pong|cup pong game
+Trick Shots|trick shot|ping pong trick shots|ping pong ball bounce|ping pong toss
 Coconut Shy|coconut toss|coconut shy game
 Hook a Duck|duck pond game|hook the duck|lucky duck game|pick a duck
 Balloon Darts|balloon dart game|pop the balloons with darts|balloon bust
@@ -857,7 +788,6 @@ Tin Can Alley|can knockdown|knock down the cans|can toss|tin can toss|milk bottl
 Goldfish Toss|ping pong goldfish game|fish bowl toss|fishbowl toss
 Basketball Toss|carnival basketball|hoop toss game
 Water Gun Race|water race game|water gun game|squirt gun race|shoot the clown
-Ring the Bottle
 Duck Shoot|shooting gallery|duck shooting game|shooting range game
 Guess the Weight|guess how many jelly beans|guess the jelly beans|jelly bean count|how many sweets in the jar
 Cake Walk|cakewalk
@@ -865,9 +795,3 @@ Dunk Tank|dunking booth|soak the teacher|sponge throw|wet sponge throw
 Welly Wanging|welly throwing|boot toss|shoe toss|shoe kick
 Egg Rolling|egg roll|egg tapping|egg jarping|egg knocking
 Splat the Rat|whack the rat|bat the rat
-Lucky Dip|grab bag|bran tub
-Raffle|tombola|raffle draw|door prize
-Sumo Wrestling|sumo|sumo bout|sumo match
-Boxing Round|a boxing round|sparring round|shadow boxing
-Wrestling Match|wrestling|a wrestling match|play wrestling
-Fencing Bout|fencing|a fencing bout|sword fight|stick sword fight|pool noodle fight

@@ -4,3 +4,11 @@ prompt: 157 | Name a five-letter word that starts with L
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+levee
+lithe
+liege
+lanky
+latte
+lurch
+lapis
+leery

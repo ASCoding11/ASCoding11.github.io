@@ -4,3 +4,11 @@ prompt: 170 | Name a word that starts with CH
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+chrysalis
+chimera
+chalice
+chinchilla
+chiaroscuro
+checkmate
+chutney
+changeling

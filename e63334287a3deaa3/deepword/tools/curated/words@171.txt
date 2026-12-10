@@ -4,3 +4,11 @@ prompt: 171 | Name a word that starts with SH
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+shenanigans
+shallot
+shellac
+shipwright
+sheepish
+shackle
+shibboleth
+shrivel

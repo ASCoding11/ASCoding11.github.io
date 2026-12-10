@@ -2,29 +2,293 @@ list: ~529
 # Curated answers for the list "~529" (bank file p529.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   529 | Name a sour food or drink
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~529 prints them).
+# Open-ended: citrus and tart fruit, vinegar and pickles, cultured milk, sour sweets, souring agents, sour soups
+# and the sour ferments of every kitchen. No alcohol.
 # Then: node tools/curate.js check ~529
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What people actually say, most said first: lemons and limes, sour sweets, then the fridge door and the fruit bowl.
+lemon
+lime
+sour sweets
+--- 3
+vinegar
+grapefruit
+pickle
+sour cream
+lemonade
+yogurt
+green apple
+--- 10
+sour skittles
+rhubarb
+cranberry
+salt and vinegar crisps
+sourdough
+orange
+cherry
+kiwi
+pineapple
+raspberry
+sweet tarts
+sherbet
+buttermilk
+grapes
+passion fruit
+pomegranate
+plum
+tomato
+green mango
+balsamic vinegar
+--- 30
+tom yum
+lemon curd
+mustard
+cranberry sauce
+lemon water
+unripe banana
+spoiled milk
+fizzy sweets
+tzatziki
+lassi
+ceviche
+chamoy
+rye bread
+crab apple jelly
+citrus fruit
+lemon ice
+hot sauce
+vinaigrette
+pickle juice
+apricot
+lime chips
+sour gum
+achar
+nerds
+tartar sauce
+worcestershire sauce
+chutney
+borscht
+adobo
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The "clever" picks lots of people reach for.
+tamarind
+sauerkraut
+kombucha
+kimchi
+gooseberry
+citric acid
+star fruit
+kumquat
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real, findable, and a small joy to think of.
+sumac
+sorrel
+verjuice
+sea buckthorn
+ponzu
+preserved lemon
+sourgrass
+shrub
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+lemon|lemon slice|lemon wedge|fresh lemon|raw lemon|lemon peel|lemon zest|meyer lemon|bottled lemon juice|jif lemon|lemon concentrate
+lime|lime wedge|key lime|key limes|lime slice|finger lime|kaffir lime|makrut lime|persian lime|limon|limao|limon sutil|rangpur|rangpur lime
+vinegar|vinegars|distilled vinegar|spirit vinegar|pickling vinegar|sarsons|chip shop vinegar|vinegar on chips|suka|spiced vinegar|sinamak|pinakurat|sawsawan|toyomansi
+sour sweets|sour candies|sour sweet|sour lollies|sour patch watermelon|warhead|warheads extreme|toxic waste candy|super sour candy|sour drops|sour lollipop|sour lolly|sour chews|extreme sour|mega sours|mega sour|sour bombs|sour apple candy|sour powder|sour dust|sour keys|sour starburst|sour apple jolly rancher|green apple jolly rancher|altoids sours|sour altoids|sour nerds candy|sour mix sweets|sour pick and mix
+grapefruit|grapefruits|pink grapefruit|grapefruit juice|pomelo|white grapefruit|ruby red grapefruit
+pickle|dill pickle|dill pickles|gherkins|cornichon|cornichons|sour pickles|kosher dill|half sour|full sour pickle|pickled gherkin|pickle spear|pickle chips|pickle slices|ogorki kiszone|kiszone ogorki|sour cucumber|lacto fermented pickles
+sour cream|soured cream|smetana|crema|sour cream and onion|sour cream dip|sour cream and chive|sour cream and onion chips
+lemonade|lemonades|sour lemonade|fresh lemonade|pink lemonade|cloudy lemonade|limonada|limonade|citron presse|nimbu pani|shikanji|lemon soda|limonata|san pellegrino limonata|fanta lemon|lemon fanta|limca|kas limon|sparkling lemonade|strawberry lemonade|raspberry lemonade|cherry limeade|arnold palmer|lemon shake up|frozen lemonade|lemon slush|still lemonade|homemade lemonade|old fashioned lemonade|sicilian lemonade|limonana|mint lemonade|brazilian lemonade|limonada suica|papelon con limon|aguapanela con limon
+yogurt|yogurts|yoghurts|curd|dahi|unsweetened yogurt|sour yogurt|frozen yogurt|froyo|tart frozen yogurt|yogurt drink|drinking yogurt|suan nai|beijing yogurt|chinese yogurt|sua chua|da ua|vietnamese yogurt|yaourt
+green apple|green apples|granny smiths|granny smith apple|bramley|bramley apple|cooking apple|cooking apples|crabapple|crab apples|tart apple|unripe apple|apples
+rhubarb|rhubarb stalk|raw rhubarb|rhubarb pie|rhubarb and custard|rhubarb tart|strawberry rhubarb pie|rhubarb jam|rhubarb compote|rhubarb juice|rhubarb cordial|khoresh rivas|rhubarb stew
+cranberry|cranberrys|dried cranberries|craisins|fresh cranberries|raw cranberries|unsweetened cranberry juice|mors|cranberry mors|klyukva|sugared cranberries
+sauerkraut|sauer kraut|kraut|sour cabbage|choucroute|kiszona kapusta|kapusta kiszona|zuurkool|fermented cabbage|kiseli kupus
+kimchi|kimchee|kim chi|ripe kimchi|sour kimchi|old kimchi|mukeunji|kimchi jjigae|kimchi stew|dongchimi|water kimchi|baek kimchi|nabak kimchi|kkakdugi
+tamarind|tamarind paste|tamarindo|tamarind juice|tamarind candy|tamarind pulp|imli|agua de tamarindo|tamarind balls|tamarind water|sampalok|asam jawa|ma kham|tamarind drink|tamarind pod|ukwaju|tsamiya
+sourdough|sour dough|sourdough loaf|sourdough toast|san francisco sourdough|sourdough pizza|sourdough crackers|sourdough pancakes|sourdough pretzels
+salt and vinegar crisps|salt n vinegar|salt and vinegar pringles|salt and vinegar lays|vinegar chips|vinegar crisps|sea salt and vinegar|salt and vinegar kettle chips|salt vinegar chips|chipsticks|salt and vinegar chipsticks|discos|salt and vinegar squares|salt and vinegar peanuts|salt and vinegar almonds|salt and vinegar popcorn|pickled onion monster munch|pickled onion crisps|dill pickle crisps
+sour skittles|sour gummy bears|sour bears|trolli|sour brite crawlers|sour brite|sour neon worms|sour dummies|sour snakes|sour cola bottles|sour peaches|peach rings|sour peach rings|sour watermelon|sour watermelon slices|sour rings|sour cherries haribo|sour apple rings|apfelringe|saure pommes|saure zungen|sour tongues|sour ropes|sour laces|sour cables|sour spaghetti|sour power|sour power belts|sour punch straws|sour punch bites|sour jacks|zours|sour mike and ike
+buttermilk|amasi|maas|mursik|maziwa lala|lala|nunu|fermented milk|soured milk|filmjolk|viili|matsoni|ryazhenka|prostokvasha|clabber|clabbered milk
+cherry|cherries|tart cherries|tart cherry|montmorency cherry|montmorency|tart cherry juice|sour cherry juice|cherry juice|visne|vishnya|amarena|acerola|acerola cherry|barbados cherry|surinam cherry|pitanga|cornelian cherry
+gooseberry|goose berry|green gooseberry|cape gooseberry|physalis|golden berry|goldenberries|goldenberry|ground cherry|aguaymanto|uchuva|uvilla
+kiwi|kiwis|kiwifruit|golden kiwi|kiwi berries|unripe kiwi
+pineapple|pineapples|pineapple juice|fresh pineapple|unripe pineapple
+orange|oranges|oj|tangerine|clementine|mandarin|satsuma|navel orange
+raspberry|blackberry|redcurrant|red currant|red currants|blackcurrant|black currants|white currants|boysenberry|loganberry|tayberry|mulberry|mulberries|unripe blackberries|blueberries|blueberry|elderberries|elderberry|bilberry|wild berries|berries|mixed berries|mora|jugo de mora|andean blackberry
+plum|plums|greengage|greengages|mirabelle|damsons|sloes|ume|umeboshi plum|pickled plum|sour plums|davidson plum|kakadu plum|qing mei
+passion fruit|passion fruits|maracuya|maracuja|granadilla|lilikoi|passion fruit juice|parcha|chinola|curuba|tumbo|banana passionfruit|taxo
+pomegranate|pomegranates|pomegranate juice|pomegranate seeds|anar|pom juice
+green mango|green mangoes|kacha aam|kairi|keri|kaccha aam|mangga muda|manggang hilaw|green mango with bagoong|green mango salad|mangoes|raw mangoes|sour mango|indian mango|green mango shake|mango biche|mango viche|mango verde
+star fruit|star fruits|kamrakh|balimbing|five finger
+kumquat|kumquats|calamondin|kalamansi|yuzu juice|limequat|kabosu|shikuwasa|dalandan|dayap|calamansi juice|kalamansi juice|yuzu tea|yuja cha|yuja tea|citron tea
+grapes|grape|sour grape|concord grapes|white grapes|wild grapes|muscadine
+unripe banana|strawberry|unripe strawberries|green strawberries|unripe peach|unripe pear|green banana|unripe fruits|underripe fruit
+tomato|green tomato|fried green tomatoes|tomatillos|cherry tomatoes|tomato juice|unripe tomato
+sorrel|agua de jamaica|jamaica|bissap|zobo|karkade|karkadeh|roselle|roselle juice|rosella|hibiscus juice|flor de jamaica|sobolo
+sherbet|sherbet dip|dip dab|dib dab|sherbet fountain|double dip|flying saucers|sherbet pips|rainbow dust|sherbet straws|sherbert|kali|sherbet powder|fun dip|lik m aid|pixy stix|pixie sticks|love hearts
+sweet tarts|sweet tart|center shock|centershock|center shocks|slime licker|slime lickers|toxic waste slime licker|sour slime licker|cry baby tears|face twisters|juicy drop pop|juicy drop
+lemon curd|lemon pie|lemon drizzle cake|lemon drizzle|lemon posset|lemon mousse|lemon cheesecake|lemon cookies|lemon pudding|lemon squares|lime pie|lemon tarts|tarte au citron|lemon ice cream|lemon gelato|lemon pound cake|lemon loaf|lemon yogurt|lime curd|passion fruit curd|lemon jelly|lemon jello|lime jello|lime jelly
+citric acid|ascorbic acid|sour salt|malic acid|tartaric acid|cream of tartar|emergen c|berocca|lemon salt|limon tuzu|nimbu sat|tatri|citric acid powder
+balsamic vinegar|white wine vinegar|red wine vinegar|sherry vinegar|black vinegar|chinkiang vinegar|coconut vinegar|cane vinegar|acv|wine vinegar|champagne vinegar|balsamic glaze
+mustard|yellow mustard|dijon|dijon mustard|french mustard|american mustard|pickled beets|pickled okra|pickled garlic|pickled mushrooms|pickled tomatoes|pickled green beans|dilly beans|pickled asparagus|pickled cauliflower|pickled walnuts|pickled red cabbage|pickled shallots|pickled mussels|pickled cockles|cockles in vinegar|pickled quail eggs|pickled pigs feet|pickled sausage|pickled watermelon rind|pickled egg|pickled beet|caper|caperberries|green olives
+kombucha|kombucha tea|booch|jun|water kefir|rejuvelac|fermented tea
+tom yum|sweet and sour pork|sweet and sour chicken|sweet n sour|hot and sour|suan la tang|tom yam|tom yum soup|tom yum goong|sinigang na baboy|sinigang soup|canh chua ca|sour soup|tom som|samlor machu|sayur asem|sayur asam|suan la fen|sour and spicy noodles|sweet and sour ribs|sweet and sour fish|guo bao rou|tang cu pai gu|tang cu li ji|squirrel fish|garang asem|asem asem|pindang
+ceviche|cebiche|kinilaw|kilawin|aguachile|leche de tigre|tiradito|kokoda|ota ika|oka|poisson cru|ika mata|kelaguen|chicken kelaguen|hinava|umai
+tzatziki|mast o khiar|cacik|jajik|maast|mast o musir|yogurt dip|tsatsiki|haydari|borani|laban bi khiar|garlic yogurt|yogurt dressing|boondi raita|cucumber raita|bryndza|brynza|sirene|brined cheese|tvorog|twarog|farmers cheese|curd cheese|handkase|harzer|chevre
+lassi|chaas|chhaas|mattha|moru|majjiga|neer mor|sambaram|salted lassi|tan|spiced buttermilk
+injera|injera bread|ethiopian bread|teff injera|dosai|idly|uttapam|appam|kisra|lahoh|canjeero|anjero
+sumac|sumach|sumaq|ground sumac|sumac berries|sumac lemonade|sumac onions|zaatar|za atar|amchur powder|mango powder|kokam|anardana powder|dried pomegranate seeds
+chamoy|chamoy sauce|chamoy candy|tajin clasico|tajin seasoning|lucas|pelon pelo rico|rebanaditas|vero mango|chamoyada|mangonada|pica fresa|limon y sal|limon con sal|lime and salt|lime with salt|lemon and salt|lemon with salt|chile limon|miguelito
+crab apple jelly|seville marmalade|orange marmalade|lemon marmalade|lime marmalade|grapefruit marmalade|crabapple jelly
+cranberry sauce|cranberry jelly|cranberry relish|gooseberry pie|gooseberry crumble|gooseberry jam|stewed gooseberries|sour cherry pie|tart cherry pie|sour cherry jam|rhubarb fool|stewed plums|plum crumble|redcurrant jelly|red currant jelly|blackcurrant jam|damson jam|applesauce|stewed apple|bramley apple sauce
+rye bread|rye|dark rye|german rye|sour rye|rugbrod|roggenbrot|borodinsky|borodinsky bread|black bread|russian black bread|schwarzbrot|vollkornbrot|rye sourdough|danish rye|ruisleipa|hapanleipa|finnish rye
+verjuice|verjus|ab ghooreh|abghooreh|husroum|hosrum|sour grape juice|agraz|koruk suyu|bitter oranges|bigarade|narenj|naranj|sour oranges|seville oranges
+sea buckthorn|sea buckthorn juice|sanddorn|seaberry|lingonberry juice|lingonberry jam|cloudberry|rowan|rowan berries|rowanberry|aronia juice|chokeberries|haskap berries|honeyberry
+bilimbi|belimbing wuluh|belimbing|cucumber tree|tree sorrel|iba|karmay|grosella|star gooseberry|madan|ma dan|mayom|ma yom|makok|golden apple|pommecythere|pomme cythere
+unripe grapes|ghoreh|ghure|koruk|sour green grapes|unripe grape|green almonds|chagaleh badoom|green almond|green apricots|unripe apricots|can erik|yesil erik|green plum|gojeh sabz|janerik|sour green plums
+lemon water|water with lemon|hot lemon water|lemon tea|lemon and honey|lemon barley water|lemon cordial|lime juice cordial|roses lime|lime soda|fresh lime soda|lime rickey|lemon ginger tea|lemon and ginger tea|honey lemon|hachimitsu lemon|cc lemon|iced lemon tea|hong kong lemon tea|dong ling cha|vita lemon tea|lemon coke|nam manao|manao|thai limeade|cha manao|thai lime tea|limau kasturi|limau nipis|jeruk nipis|es jeruk|teh o limau|teh limau|limau ais|air limau|swank|lime squash|lime wash
+shrub|drinking vinegar|fruit shrub|sekanjabin|oxymel|posca|hongcho|kurozu
+spoiled milk|bad milk|rotten milk|old milk|milk gone bad|out of date milk|spoilt milk|curdled milk|turned milk|rancid milk|gone off juice|off orange juice
+fizzy sweets|fizzy belts|fizzy strawberry laces|fizzy bubblegum bottles|fizzy dummies|fizzy blue bottles|fizzy peaches|fizzy rainbow belts|fizzy watermelon|fizzy snakes|fizzy fish|fizzy fangs|fizzy pencils|fizzy cables|fizzy sour sweets|fizzy cola|pop rocks|space dust|fizz wiz
+# ---- fruit, leaves and souring agents
+Citrus fruit|citrus|citrus fruits
+Apricot|apricots|dried apricots|sour apricot|apricot leather|amardeen|qamar al din
+Quince|raw quince|quinces|sour quince|ayva|quince fruit
+Tamarillo|tree tomato|tomate de arbol|sachatomate
+Naranjilla|lulo|lulada|jugo de lulo
+Feijoa|pineapple guava|guavasteen
+Guava|green guava|unripe guava|guava with salt|sour guava|bayabas
+Camu camu
+Santol|cotton fruit|kecapi
+Salak|snake fruit
+Jamun|java plum|black plum|jambul|duhat|jambolan
+Ber|indian jujube|bor|kul|boroi|ber fruit|sour jujube|suan zao|wild jujube|suan zao gao
+Elephant apple|chalta|chulta|ou tenga|wood apple|kath bel|kothbel|kaitha
+Phalsa|falsa|falsa juice|falsa sharbat
+Hawthorn|haw flakes|shan zha|shanzha|hawthorn candy|haw rolls|hawthorn berries|candied hawthorn|tanghulu|shan zha gao|haw jelly|guo dan pi|tejocote|tejocotes
+Yangmei|yang mei|bayberry|waxberry|chinese bayberry|yamamomo|yumberry
+Omija|omija tea|omija cha|omijacha|five flavor berry|schisandra|schisandra berry|wu wei zi
+Baobab|baobab fruit|baobab powder|bouye|jus de bouye|ubuyu|mabuyu|baobab juice|monkey bread fruit
+Agbalumo|african star apple|udara|alasa|african cherry
+Velvet tamarind|awin|icheku|yooyi|black velvet tamarind
+Jocote|jocotes|siniguelas|spanish plum|red mombin|ciruela|purple mombin
+Mamoncillo|quenepa|quenepas|spanish lime|limoncillo|guinep|genip|mamon|kenep|chenet
+Umbu|imbu|umbuzada|caja|yellow mombin|cambuci|uvaia|araca|cupuacu
+Sau|sau dam|nuoc sau|dracontomelon|sau fruit|canh sau|o mai|xi muoi|o mai sau|o mai mo
+Nopales|nopal|nopalitos|cactus paddles|cactus|xoconostle|sour prickly pear
+Sorrel leaves|garden sorrel|sorrel herb|french sorrel|common sorrel|sheep sorrel|sour dock|dock leaves|shchavel|szczaw|oseille|sauerampfer
+Sourgrass|wood sorrel|sour grass|oxalis|sourweed|sour clover|bermuda buttercup|yellow sorrel|khatti buti|changeri
+Gongura|gongura pachadi|gongura pappu|gongura pickle|ambadi|pulicha keerai|roselle leaves|chukka koora|khatta palak|chin baung|chin baung kyaw|sour leaf
+Black lime|dried lime|loomi|limoo amani|limu omani|noomi basra|omani lime|dried lemon
+Asam gelugur|asam keping|goraka|malabar tamarind|kudampuli|garcinia|garcinia cambogia|batuan|batwan|asam kandis
+Pomegranate molasses|pomegranate syrup|narsharab|nar eksisi|dibs rumman|rob e anar
+Tkemali|georgian plum sauce|tkemali sauce|alucha|alycha|cherry plum
+# ---- vinegar, pickles and sauces
+Vinaigrette|salad dressing|italian dressing|french dressing|oil and vinegar|lemon vinaigrette|balsamic vinaigrette|vinegar dressing
+Pickle juice|pickle brine|pickle shot|pickle water|sauerkraut juice
+Achar|achaar|lime pickle|mango pickle|lemon pickle|indian pickle|pickled lemon|pickled lime|pickled mango|nimbu ka achar|aam ka achar|atchar|mango atchar
+Torshi|tursu|turshi|pickled vegetables|pickled veg|mixed pickles|giardiniera|piccalilli|chow chow|tsukemono|shibazuke|shiba zuke|suguki|nukazuke|rakkyo|rakkyozuke|beni shoga|gari|senmaizuke|jangajji
+Pickled radish|danmuji|takuan|pickled daikon|do chua|pickled carrots|pickled turnip|pickled turnips|chicken mu|ssam mu|musaengchae|pickled radish cubes
+Suan cai|pao cai|zha cai|pickled mustard greens|chinese pickled vegetables|sour mustard greens|dua chua|dua cai chua|suan dou jiao|pickled long beans|sour long beans|ca phao|pickled eggplant|dua gia|dua mon|pickled bean sprouts
+Pickled peppers|pepperoncini|pickled jalapenos|banana peppers|pickled chillies|guindillas|pao jiao|suan la jiao
+Atchara|achara|atsara|pickled papaya|pickled green papaya|acar|acar timun|acar kuning|acar awak|nyonya achar
+Preserved lemon|preserved lemons|salted lemon|moroccan preserved lemon|chanh muoi|salted lime|salted lime soda|ham ling chat
+Curtido|pikliz|encurtido|vinegar slaw|vinegar coleslaw|pickled red onions|cebolla encurtida|pickled slaw
+Fermented vegetables|fermented food|fermented foods|ferments|lacto fermented vegetables
+Fermented bamboo shoots|sour bamboo shoots|pickled bamboo shoots|naw mai dong|mesu|soibum|khorisa|bas tenga|tama
+Gundruk|sinki|gundruk ko jhol|fermented greens|gundruk achar
+Chutney|tamarind chutney|imli chutney|mango chutney|green chutney|relish|branston pickle
+Worcestershire sauce|worcester sauce|brown sauce|hp sauce|a1 sauce|steak sauce
+Hot sauce|tabasco|louisiana hot sauce|franks red hot|buffalo sauce|vinegar hot sauce
+Tartar sauce|tartare sauce|salad cream|miracle whip|remoulade
+Ponzu|ponzu sauce|yuzu ponzu
+Nuoc cham|nuoc mam cham|vietnamese dipping sauce
+Carolina vinegar sauce|vinegar bbq sauce|carolina bbq sauce|eastern carolina sauce|mop sauce|vinegar barbecue sauce|pepper vinegar
+Tucupi|tacaca|pato no tucupi
+# ---- sour sweets and snacks
+Nerds|sour nerds|nerds rope|nerds gummy clusters
+Sour gum|sour bubblegum|sour bubble gum|tear jerkers|sour gumballs|cry baby gum
+Soor plooms|soor ploom|sour plooms
+Super lemon|nobel super lemon|super lemon candy|shigekix
+Dried ume|karikari ume|hoshi ume|ume candy|umeboshi candy|otoko ume|ume kombu|su kombu|sukonbu|miyako kombu
+Li hing mui|saladitos|preserved plum|hua mei|suanmei|salted plum|crack seed|dried sour plum|chan pui mui|li hing|kiamoy|champoy
+Limon 7|salt lemon candy|saladito lime|pica limon|limon siete
+Titaura|lapsi|lapsi candy|paun|nepali titaura
+Hajmola|churan|imli goli|chatmola|fatafat|digestive candy|anardana goli|khatti meethi goli
+Aam papad|amawat|mango leather|aamsotto|mamidi tandra
+Lavashak|sour fruit leather|tklapi|pestil|fruit leather|bastegh|tursh lavash
+Lemon ice|lemon italian ice|lemon ice lolly|lemon popsicle|lime popsicle|lemonade popsicle|sour ice pop|sour popsicle|sour slush|sour slushie|sour apple slush|lime sorbet|sour ice lolly
+Lime chips|hint of lime tostitos|hint of lime|limon chips|lays limon|chili lime chips|takis|takis fuego|limon lays|sabritas limon
+Vinegar pie|buttermilk pie|sour cream pie|sour cream raisin pie|lemon chess pie|lemon icebox pie
+# ---- sour drinks
+Grapefruit soda|squirt|fresca|ting|jarritos toronja|pompelmo
+Suanmeitang|sour plum drink|sour plum juice|smoked plum drink|maesil cha|plum tea|ume juice
+Asam boi|limau asam boi|sng buay|lime sour plum juice|kat chai suen mui|calamansi sour plum
+Aam panna|aam ka panna|raw mango drink|kairi panha|panha
+Kokum sharbat|kokum juice|kokum sherbet|amrut kokum
+Kanji|kaanji|gajar kanji|black carrot kanji
+Kissel|kisel|cranberry kissel|kisiel
+# ---- cultured milk and sour grains
+Kashk|kishk|qurut|kurt|jameed|aaruul|dried yogurt|dried curd|chortan|kashk bademjan
+Dhokla|khaman|khaman dhokla|khatta dhokla|handvo|khandvi
+Kenkey|banku|ga kenkey|fante kenkey|fermented corn dough|dokono|komi
+Ogi|pap|akamu|koko|sour porridge|uji|mahewu|mageu|togwa|motoho|fermented porridge
+Garri|attieke|chikwangue|kwanga|bobolo|placali|fermented cassava|agbelima
+Panta bhat|pakhala|pakhala bhata|poita bhat|pazhaya sadam|fermented rice|panta ilish|chaddannam|torani
+Curd rice|thayir sadam|yogurt rice|dahi vada|dahi bhalla|dahi puri
+# ---- sour dishes
+Adobo|filipino adobo|chicken adobo|pork adobo|paksiw|paksiw na isda
+Borscht|borsch|borsht
+Green borscht|schav|szczawiowa|shchav|sorrel borscht
+Shchi|sour shchi|kapusniak|kapustnyak|kapustnica|sour cabbage soup|bigos
+Solyanka|rassolnik|ogorkowa|zupa ogorkowa
+Zurek|sour rye soup|white borscht|zur|bialy barszcz
+Ciorba|ciorba de burta|chorba|corba|romanian sour soup|bors|ciorba de perisoare
+Okroshka|tarator|chlodnik|holodnik|saltibarsciai|cold borscht
+Avgolemono|egg lemon soup|greek lemon soup|egg and lemon soup
+Sopa de lima|yucatan lime soup
+Sauerbraten|sour roast|rheinischer sauerbraten
+Rollmops|rollmop|soused herring|bismarck herring|pickled fish|escabeche|escovitch fish|boquerones|boquerones en vinagre|anchovies in vinegar|shime saba|vinegared mackerel|nanbanzuke|narezushi|funazushi|cape malay pickled fish
+Surstromming|sour herring|swedish fermented herring
+Sunomono|namasu|cucumber sunomono|vinegared cucumber|japanese cucumber salad|cucumber vinegar salad
+Naengmyeon|mul naengmyeon|naengmyun|korean cold noodles|dongchimi guksu|cold buckwheat noodles
+Suan cai yu|sauerkraut fish|fish with pickled mustard greens|suan tang yu|sour soup fish|guizhou sour soup|kaili sour soup|suan tang
+West lake vinegar fish|xi hu cu yu|west lake fish|vinegar fish|cu liu yu
+Hot and sour potato|suan la tu dou si|vinegar potato|shredded potato with vinegar|tu dou si|vinegar peanuts|lao cu hua sheng|old vinegar peanuts|vinegar cabbage|cu liu bai cai|hot and sour cabbage|laba garlic|smashed cucumber|pai huang gua
+Som tam|som tum|papaya salad|green papaya salad|thai salad|yum woon sen|larb|nam jim
+Sour curry|gaeng som|kaeng som|thai sour curry
+Steamed fish with lime|pla nueng manao|pla kapong neung manao|steamed lime fish|thai steamed fish with lime
+Assam laksa|asam laksa|asam pedas|assam fish|asam|assam|penang laksa
+Asinan|asinan bogor|asinan betawi|rujak|rujak buah|rojak|rujak cuka|fruit rojak
+Tempoyak|sambal tempoyak|fermented durian
+Nem chua|naem|nham|som moo|sour pork|fermented pork|isaan sausage|sai krok isan|sour sausage
+Pla som|som pa|pa som|pekasam|ikan pekasam|burong isda|sour fermented fish
+Rasam|tamarind rasam|sambar|sambhar|pulusu|puli kuzhambu|kuzhambu|vatha kuzhambu
+Kadhi|gujarati kadhi|kadhi pakora|mor kuzhambu|moru curry|kadi|punjabi kadhi|sol kadhi|solkadhi
+Tamarind rice|puliyogare|puliyodarai|pulihora|puliyodharai|lemon rice|chitranna
+Pani puri|golgappa|gol gappa|puchka|pani puri water|imli pani|jaljeera|jal jeera
+Chaat|bhel puri|sev puri|papdi chaat|chaat masala|fruit chaat
+Khatti dal|khatti meethi dal|gujarati dal|amti|ambat varan|hyderabadi khatti dal
+Masor tenga|tenga|fish tenga|assamese sour fish curry|tenga curry
+Ambul thiyal|sour fish curry|fish ambul thiyal|malu ambul thiyal
+Fattoush|fattoush salad|fatoush
+Tabbouleh|tabouli|tabbouli|tabouleh
+Shirazi salad|salad shirazi|kachumber|kachumbari|israeli salad|shepherd salad|coban salatasi
+Fesenjan|fesenjoon|khoresh fesenjan|pomegranate walnut stew
+Ghormeh sabzi|qormeh sabzi|khoresh ghormeh sabzi
+Kabab torsh|sour kebab|morgh e torsh|morgh torsh|torshe tareh|torsh tareh|anar bij|ash e anar|zeytoon parvardeh
+Ash e doogh|aash e doogh|dovga|dovgha|yayla corbasi|spas|tanabour|ash e mast|ayran asi
+Mansaf|jameed mansaf|shakriyeh|laban immo|kibbeh labanieh|kibbeh bi laban|shish barak
+Chow|mango chow|trini chow|pineapple chow|pommecythere chow
+Souse|pudding and souse|bajan souse|chicken foot souse|pig foot souse|pickled pork
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 
 [show]
-# A better name to show for an answer: answer|Shown Name

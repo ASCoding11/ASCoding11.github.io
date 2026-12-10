@@ -1,30 +1,271 @@
 list: ~139
-# Curated answers for the list "~139" (bank file p139.js), in our own words. How this file works is at the
-# top of tools/curate.js. Prompts that use the list:
+# Coffee drinks. One prompt uses the list:
 #   139 | Name a kind of coffee drink
-# One answer per line, in any spelling the list accepts (node tools/curate.js show ~139 prints them).
-# Then: node tools/curate.js check ~139
+# Espresso drinks, milk drinks, cold and blended drinks, the cafe drinks of other countries, coffee cocktails and
+# the ways of brewing a cup (which the list already counted). Sizes, syrups and milks are spellings, but a
+# flavoured drink with its own menu name is its own answer.
 
 [said]
-# What people actually say, most said first. Put the lines "--- 3", "--- 10" and "--- 30" right after the 3rd,
-# 10th and 30th answer.
+# What a class would say, most said first.
+latte
+cappuccino
+espresso
+--- 3
+mocha
+frappuccino
+iced coffee
+americano
+macchiato
+black coffee
+cold brew
+--- 10
+caramel macchiato
+pumpkin spice latte
+decaf
+iced latte
+flat white
+chai latte
+vanilla latte
+cafe au lait
+irish coffee
+instant coffee
+white chocolate mocha
+matcha latte
+caramel latte
+french press
+nitro cold brew
+dalgona
+turkish coffee
+vietnamese coffee
+cafe con leche
+frozen coffee
+--- 30
+pour over
+milk coffee
+peppermint mocha
+espresso martini
+hazelnut latte
+shaken espresso
+dirty chai
+bulletproof coffee
+double double
+pod coffee
+moka pot
+cafe cubano
+canned coffee
+aeropress
+latte macchiato
+mushroom coffee
+protein coffee
+sweet cream cold brew
+greek frappe
+cafe de olla
+iced capp
+percolator coffee
 
 [lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
+# The answers people reach for to sound like a barista: the small Spanish one, the ice cream one, the short
+# shot, the long shot, the double, the half-and-half one, the drip with a shot in it and Australia's americano.
+cortado
+affogato
+ristretto
+lungo
+doppio
+breve
+red eye
+long black
 
 [gem]
-# 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
+# Real and findable: Hanoi's whipped egg yolk coffee, Hong Kong's coffee mixed with milk tea, the old cold
+# coffee with lemon, Spain's layered condensed milk espresso, Turin's layered chocolate and coffee glass,
+# Vienna's cream-topped glass, Finland's coffee poured over squeaky cheese and Senegal's peppery coffee.
+egg coffee
+yuanyang
+mazagran
+cafe bombon
+bicerin
+einspanner
+kaffeost
+cafe touba
 
 [deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
-# Real answers the list is missing:   Shown Name|other spelling|other spelling
-# or one more spelling for an answer: existing answer|new spelling
+# ---- more spellings for answers the list already has
+latte|lattes|latte coffee|caffe latte coffee|oat milk latte|oat latte|almond milk latte|soy latte|skinny latte|hot latte|coffee latte|plain latte|late|latté|whole milk latte|kaffee verkehrt|grande latte
+cappuccino|cappuccinos|capuccino|cappucino|capucino|cappuchino|cappacino|dry cappuccino|wet cappuccino|iced cappuccino|capp|cappuccino coffee|capachino
+espresso|expresso|espresso shot|shot of espresso|single shot|solo espresso|single espresso|espresso coffee|espreso|expresso shot|caffe espresso|cafe express|blonde espresso|short espresso
+americano|iced americano|americano coffee|americana|hot americano|ah ah|caffè americano|long americano|americano misto
+mocha|mochaccino|mocaccino|mocha latte|iced mocha|caffe mocha latte|mocha coffee|caramel mocha|moka latte|mocca|moccha|chocolate latte|chocolate coffee|dark chocolate mocha|white mocha latte|mochachino coffee
+macchiato|espresso macchiato|machiato|macciato|machiatto|macchiatto|maciato|iced macchiato|caffè macchiato|macchiato coffee
+frappuccino|frappucino|frapuccino|frappachino|frap|frapp|frappes|caramel frappuccino|mocha frappuccino|java chip frappuccino|java chip|caramel frappe|mocha frappe|blended coffee|ice blended|blended iced coffee|coffee frappuccino|mocha cookie crumble|frapachino|frappacino|vanilla bean frappuccino
+cold brew|coldbrew|cold brewed coffee|cold brew iced coffee|iced cold brew|cold brews|vanilla cold brew|cold bru
+iced coffee|iced coffees|cold coffee|coffee on ice|iced black coffee|iced coffee with milk|ice cold coffee|dunkin iced coffee|iced vanilla coffee|ice coffe
+flat white|flatwhite|flat whites|flat white coffee|oat flat white|flatt white
+cortado|cortados|cortado coffee|cortardo
+black coffee|black|plain coffee|regular coffee|hot coffee|cup of coffee|cup of joe|joe|java|drip|coffee black|house coffee|diner coffee|batch brew|plain black coffee|straight coffee|a coffee|dark roast|light roast|medium roast
+affogato|affogato al caffe|afogato|affagato|affogato coffee|espresso over ice cream|ice cream and espresso|coffee float|affogatto
+irish coffee|irish coffe|irish cream coffee|baileys coffee|coffee with baileys|irish whiskey coffee|baileys and coffee|irish coffee cocktail
+turkish coffee|turk kahvesi|türk kahvesi|greek coffee|armenian coffee|bosnian coffee|cypriot coffee|cezve coffee|ibrik coffee|turkish coffe|ellinikos kafes|bosanska kafa|turkish
+vietnamese coffee|ca phe sua da|cà phê sữa đá|ca phe sua|viet coffee|vietnamese drip coffee|phin coffee|ca phe den|ca phe da|vietnamese coffee with condensed milk|ca phe sua nong
+cafe au lait|café au lait|au lait|caffe misto|cafe misto|misto|cafe o lay|coffee au lait|cafe olay|milchkaffee|cafe au lait new orleans
+ristretto|ristretto shot|ristreto|cafe serre|café serré|short shot|restretto
+lungo|caffe lungo|long shot|lungo espresso|long espresso|cafe allonge|café allongé|allonge
+doppio|double espresso|double shot|double shot espresso|dopio|doppio shot|two shots of espresso|double shot of espresso|triple espresso|quad shot|triple shot
+red eye|redeye|red eye coffee|black eye|dead eye|shot in the dark|black eye coffee|depth charge|hammerhead|green eye
+breve|cafe breve|caffe breve|breve latte|latte breve|half and half latte|breve coffee
+cafe con leche|café con leche|coffee with milk spanish|cafe con leche cubano|cafe con leche coffee|cafecito con leche
+dalgona|dalgona coffee|whipped coffee|dalgona whipped coffee|tiktok coffee|beaten coffee|phenti hui coffee|dalgona latte|frothy coffee|indian cappuccino
+pumpkin spice latte|pumpkin spice|pumpkin latte|pumpkin spiced latte|pumpkin spice coffee|iced pumpkin spice latte|pumpkin cream cold brew|pumpkin spice late|pumkin spice latte|ps latte
+chai latte|chai|chai tea latte|iced chai latte|iced chai|vanilla chai latte|chai late|masala chai latte|chai tea
+matcha latte|matcha|iced matcha latte|iced matcha|matcha green tea latte|green tea latte|matcha late|macha latte
+caramel macchiato|iced caramel macchiato|caramel machiato|carmel macchiato|caramel macciato|caramel macchiatto|carmel machiato|caramel mach|caramel macchiato latte
+white chocolate mocha|white mocha|iced white mocha|white chocolate mocha latte|white choc mocha|iced white chocolate mocha|white chocolate latte|toasted white chocolate mocha|white mocha frappuccino
+nitro cold brew|nitro|nitro coffee|nitro cold brew coffee|nitro brew|nitrogen coffee|nitro coldbrew
+espresso tonic|coffee tonic|espresso and tonic|tonic espresso|cold brew tonic|espresso soda tonic
+cafe bombon|café bombón|cafe bombón|bombon|bombon coffee|cafe bonbon|cafe biberon
+cafe cubano|café cubano|cuban coffee|cafecito|cubano|cafecito cubano|cuban cafecito|cuban shot
+greek frappe|frappe greek|nescafe frappe|greek iced coffee|greek frappé
+freddo|freddo espresso|freddo cappuccino|caffe freddo|fredo espresso|fredo cappuccino|freddo coffee
+bulletproof coffee|bulletproof|butter coffee|keto coffee|bullet proof coffee|coffee with butter|mct coffee|bullet coffee
+decaf|decaf coffee|decaffeinated|decaffeinated coffee|decaff|de caf|decaf latte|decaf americano|decafe|unleaded
+instant coffee|instant|nescafe|nescafé|folgers instant|instant coffe|3 in 1 coffee|three in one coffee|coffee sachet|coffee mix|maxim coffee|freeze dried coffee
+pour over|pourover|chemex|v60|hario v60|hand drip|hand drip coffee|kalita|pour-over|manual drip|drip pour over
+french press|french press coffee|press pot|cafetiere|cafetière|plunger coffee|coffee press|frenchpress|coffee plunger|bodum
+aeropress|aero press|aeropress coffee|airpress
+moka pot|moka|moka pot coffee|stovetop espresso|bialetti|moka coffee|stove top espresso|mokapot|caffe moka|greca coffee|cafetera coffee|macchinetta
+cold drip|cold drip coffee|kyoto drip|kyoto cold brew|slow drip coffee|ice drip coffee|kyoto coffee|dutch cold brew
+latte macchiato|latte machiato|latte macchiatto|leche manchada|layered latte|latte macciato
+piccolo|piccolo latte|piccolo coffee|picolo|picolo latte
+long black|longblack|long black coffee|iced long black
+short black|shortblack|short black coffee
+magic|magic coffee|melbourne magic|a magic
+gibraltar|gibralter|gibraltar coffee
+mazagran|coffee lemonade|espresso lemonade|portuguese iced coffee with lemon|mazagran coffee|lemon coffee|cafe del tiempo|café del tiempo
+eiskaffee|eis kaffee|german iced coffee|eiscafe|ice cream coffee german
+yuanyang|yuen yeung|yin yeung|yin yang coffee|yinyeung|hong kong coffee milk tea|coffee milk tea|kopi cham|cham|yuan yang|yuenyang
+kopi|kopi c|kopi kosong|kopi gao|kopi peng|kopi o kosong|kopitiam coffee|nanyang coffee|singapore coffee|kopi siew dai|malaysian coffee
+cafe de olla|café de olla|mexican coffee|cafe de la olla|mexican spiced coffee|cafe olla|cinnamon coffee mexican
+cafe touba|café touba|touba coffee|senegalese coffee|touba
+egg coffee|ca phe trung|cà phê trứng|vietnamese egg coffee|hanoi egg coffee|swedish egg coffee|norwegian egg coffee|cafe trung
+mushroom coffee|mushroom|lions mane coffee|chaga coffee|reishi coffee|ryze|four sigmatic
+protein coffee|proffee|protein shake coffee|coffee protein shake|protein latte|profee
+# ---- more spellings for answers that came from the data
+Arabic coffee|qahwa|arab coffee|saudi coffee|khaleeji coffee|qahwa arabiya|cardamom coffee|gulf coffee|arabian coffee|kahwa arabic
+White coffee|white|coffee white
+Milk coffee|milky coffee|coffee and milk|cafe com leite|kaffee mit milch
+Bica|uma bica|portuguese espresso|cimbalino
+Indian filter coffee|filter kaapi|south indian filter coffee|degree coffee|kumbakonam degree coffee|madras coffee|filter kapi|south indian coffee|mysore coffee|kapi
+Espresso con panna|con panna|espresso with whipped cream|cafe con panna|espresso panna
+Caffè crema|caffe crema|cafe creme swiss|schumli|schümli|kaffee creme|schumli kaffee
+franziskaner|cafe viennois coffee
+Einspänner|einspanner|einspaenner|vienna coffee|viennese coffee|einspanner coffee|einspanner latte|vienna latte|wiener einspanner
+Wiener Melange|melange|vienna melange|viennese melange|wiener melange coffee
+Oliang|thai iced coffee|oleang|olieng|thai coffee|kafae yen|oliang coffee|gafae yen
+Kopi tubruk|tubruk|indonesian mud coffee|kopi tubruk coffee
+Galão|galao|portuguese latte|galao coffee
+Ube latte|iced ube latte|ube coffee|purple yam latte
+Ipoh white coffee|ipoh coffee|malaysian white coffee|old town white coffee|ipoh white
+Canned coffee|can coffee|coffee in a can|boss coffee|canned latte|bottled coffee|bottled frappuccino|georgia coffee|ucc coffee|ready to drink coffee
+Raf coffee|raf kofe|russian raf|lavender raf
+Marocchino|marocchino coffee|marochino|espresso marocchino
+Bicerin|bicerin di torino|bicerin torinese|turin coffee chocolate drink
+Dandelion coffee|dandelion root coffee|dandelion
+Mırra|mirra|murra|mirra coffee
+café glacé|cafe glace|french iced coffee
+Espressino|espressino freddo|espressino coffee
+# ---- cafe menu drinks the list is missing
+Iced latte|iced lattes|ice latte|iced caffe latte|iced oat milk latte|iced oat latte|iced milk coffee latte|cold latte
+Vanilla latte|iced vanilla latte|french vanilla latte|vanilla bean latte|vanila latte|french vanilla|french vanilla coffee|vanilla coffee|blonde vanilla latte|sugar free vanilla latte
+Caramel latte|iced caramel latte|salted caramel latte|carmel latte|caramel coffee|caramel iced coffee|caramel brulee latte|salted caramel mocha|caramel swirl
+Hazelnut latte|hazelnut coffee|iced hazelnut latte|hazelnut|hazelnut iced coffee|toasted hazelnut latte|hazelnut macchiato|noisette latte
+Peppermint mocha|peppermint mocha latte|iced peppermint mocha|peppermint latte|mint mocha|peppermint white mocha|peppermint mocha frappuccino
+Gingerbread latte|gingerbread coffee|iced gingerbread latte|gingerbread oat latte|ginger bread latte
+Eggnog latte|egg nog latte|eggnog coffee|iced eggnog latte
+Chestnut praline latte|chestnut latte|chestnut praline|praline latte
+Cinnamon dolce latte|cinnamon latte|cinnamon dolce|iced cinnamon dolce latte|cinnamon coffee|cinnamon roll latte
+Pistachio latte|iced pistachio latte|pistachio coffee|pistachio cream cold brew
+Lavender latte|iced lavender latte|lavender coffee|lavender oat latte|honey lavender latte
+Honey latte|cafe miel|café miel|miel|miel latte|honey cinnamon latte|honey coffee|honey almond milk flat white
+Spanish latte|iced spanish latte|condensed milk latte|spanish latte coffee
+Shaken espresso|iced shaken espresso|brown sugar shaken espresso|brown sugar oatmilk shaken espresso|brown sugar oat milk shaken espresso|iced brown sugar shaken espresso|shakerato|caffe shakerato|espresso shakerato|shaken iced espresso
+Sweet cream cold brew|vanilla sweet cream cold brew|cold foam cold brew|salted caramel cream cold brew|cold brew with cold foam|sweet cream nitro|cold foam|chocolate cream cold brew
+Frozen coffee|coolatta|coffee coolatta|frozen latte|frozen cappuccino|dunkin frozen coffee|coffee slush|coffee slushie|frozen mocha|coffee granita|granita di caffe|granita al caffe|mcdonalds frappe
+Iced capp|iced cap|ice capp|tim hortons iced capp|iced capps
+Double double|double double coffee|tim hortons double double|a double double|dbl dbl|triple triple
+Dirty chai|dirty chai latte|iced dirty chai|chai with espresso|dirty chai tea latte|chai charger
+Dirty matcha|dirty matcha latte|matcha espresso|matcha with espresso|iced dirty matcha|matcha espresso fusion
+Horchata latte|dirty horchata|horchata coffee|iced horchata latte|horchata cold brew|horchata frappuccino
+Zebra mocha|tuxedo mocha|penguin mocha|marble mocha|black and white mocha|tuxedo latte
+Mexican mocha|mexican mocha latte|spicy mocha|mayan mocha|aztec mocha|chili mocha
+Cafe Borgia|caffe borgia|orange mocha|mocha with orange
+Espresso romano|caffe romano|espresso with lemon|cafe romano|romano
+Undertow|undertow coffee|the undertow
+Bumble coffee|orange espresso|espresso orange juice|bumblebee coffee|orange juice coffee|orange juice espresso|sunrise espresso
+Coffee soda|espresso soda|manhattan special|coffee cola|sparkling coffee|coffee spritzer
+Coffee milk|rhode island coffee milk|autocrat coffee milk|coffee syrup milk
+Coffee milkshake|coffee cabinet|coffee frappe milkshake|coffee shake|espresso milkshake|coffee awful awful|mocha milkshake|coffee thickshake
+Chicory coffee|new orleans coffee|cafe du monde coffee|coffee and chicory|new orleans iced coffee|chicory|nola iced coffee|chicory cafe au lait
+Half caff|half caf|half decaf|half and half coffee|split shot|half caff coffee
+Pod coffee|k cup|k cups|keurig|keurig coffee|nespresso|capsule coffee|coffee pod|k cup coffee|nespresso pod|single serve coffee
+Percolator coffee|percolator|percolated coffee|perked coffee|stovetop percolator coffee|perc coffee
+Siphon coffee|syphon coffee|vacuum pot coffee|siphon|syphon|vac pot|vacuum coffee|siphon brew
+Cowboy coffee|campfire coffee|boiled coffee|kokekaffe|kokkaffe|camp coffee|pot boiled coffee
+# ---- coffee with a kick
+Espresso martini|espresso martinis|expresso martini|coffee martini|vodka espresso|espresso martini cocktail
+Carajillo|carajillo coffee|licor 43 coffee|carajillo 43|carajillos
+Caffe corretto|caffè corretto|corretto|espresso corretto|coffee with grappa|corrected coffee
+Spanish coffee|flaming spanish coffee|hubers spanish coffee
+Cafe brulot|café brûlot|cafe brulot diabolique|brulot|flaming coffee new orleans
+Pharisaer|pharisäer|pharisaer kaffee|pharisee coffee|rum coffee german
+Rudesheimer Kaffee|rüdesheimer kaffee|rudesheimer coffee|ruedesheimer kaffee|asbach coffee
+Karsk|kask|kaffegok|kaffegök|kaffekask|norwegian moonshine coffee
+Barraquito|barraquito coffee|zaperoco|canarian coffee|barraquito canario
+Asiatico|café asiático|cafe asiatico|asiatico coffee|cartagena coffee
+Fiaker|fiaker coffee|fiaker kaffee
+Maria Theresia|maria theresia coffee|kaffee maria theresia|orange liqueur coffee
+# ---- more of Europe
+Cafe creme|café crème|cafe creme|creme coffee|un creme|grand creme|petit creme
+Noisette|cafe noisette|café noisette|une noisette
+Cafe liegeois|café liégeois|liegeois|cafe liegeois dessert
+Verlangerter|verlängerter|verlaengerter|verlangerter coffee
+Brauner|kleiner brauner|grosser brauner|großer brauner|kleiner brauner coffee
+Cafe solo|café solo|solo|cafe solo coffee|un solo
+Meia de leite|meia de leite coffee|portuguese milk coffee
+Garoto|garoto coffee|pingo
+Abatanado|abatanado coffee|portuguese americano
+Caffe d orzo|caffè d orzo|orzo coffee|barley coffee|caffe orzo|orzo espresso
+Ginseng coffee|caffe al ginseng|caffè al ginseng|ginseng espresso|caffe ginseng
+Caffe leccese|caffè leccese|caffe in ghiaccio|caffe in ghiaccio con latte di mandorla|iced almond coffee|espresso with almond syrup
+Kaffeost|kaffe ost|juustoleipa coffee|leipajuusto coffee
+# ---- Latin America, Africa and the Middle East
+Cortadito|cortadito cubano|cuban cortado|cortaditos
+Colada|cuban colada|colada coffee|colada cubana
+Tinto|tintico|colombian tinto|tinto coffee|un tinto
+Cafe lagrima|café lágrima|lagrima|lagrima coffee
+Guayoyo|guayoyo coffee|venezuelan black coffee
+Cafe marron|café marrón|marron|marron claro|marron oscuro
+Cafezinho|cafezinho brasileiro|brazilian coffee|cafe zinho|cafesinho
+Pingado|cafe pingado|pingado coffee|brazilian pingado
+Buna|ethiopian coffee|jebena coffee|ethiopian coffee ceremony|jebena buna|bunna|eritrean coffee
+Qishr|qishr coffee|gishr|yemeni husk coffee|coffee husk drink|qishr yemeni
+# ---- Asia
+Salt coffee|ca phe muoi|cà phê muối|sea salt coffee|salted coffee|sea salt latte|salted cream coffee|hue salt coffee
+Coconut coffee|ca phe cot dua|cà phê cốt dừa|vietnamese coconut coffee|coconut iced coffee|coconut latte|coconut cold brew
+Bac xiu|bạc xỉu|bac siu|saigon white coffee|bac xiu coffee
+Kopi susu|es kopi susu|kopi susu gula aren|indonesian milk coffee|iced kopi susu|kopi susu coffee
+Kopi joss|kopi jos|charcoal coffee|jogja charcoal coffee|kopi joss coffee
+Antoccino|antoccino coffee|antocino
+Cafe Zorro|café zorro|zorro|zorro coffee
+Guillermo|guillermo coffee|espresso over lime|espresso with lime
+Black tie|black tie coffee|thai tea with espresso|thai tea espresso
+Cafe Medici|caffe medici|medici|medici coffee
+Palazzo|palazzo coffee|iced palazzo
+Botz|cafe botz|kafe botz|mud coffee|israeli mud coffee|kafe turki
+Cafe hafuch|kafe hafuch|hafuch|upside down coffee|israeli latte
+Pocillo|pocillo coffee|cafe pocillo
+Liqueur coffee|kahlua coffee|coffee with kahlua|jamaican coffee|calypso coffee|french coffee|coffee with liqueur|amaretto coffee|coffee liqueur drink|boozy coffee|spiked coffee
 
 [drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# The same drink as a hand-written answer: the name moves there as a spelling.
+Nitro cold brew coffee

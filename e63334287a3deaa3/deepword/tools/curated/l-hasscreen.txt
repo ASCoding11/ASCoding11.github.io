@@ -97,6 +97,21 @@ stereo
 exercise bike
 peloton
 face
+dvd player
+landline phone
+cctv
+cable box
+air conditioner
+digital photo frame
+menu board
+stadium
+bowling alley
+classroom
+airport
+elevator
+stopwatch
+fax machine
+freezer
 
 [lure]
 # The "clever" picks lots of people reach for: the screens that are not electronic, and the toy everyone remembers.
@@ -139,7 +154,7 @@ tv|smart tv|flat screen|flatscreen|flat screen tv|flatscreen tv|plasma tv|oled t
 computer|imac|mac|desktop computer|desktop pc|gaming pc|personal computer|computers|computer screen
 laptop|chromebook|macbook|notebook computer|laptop computer|chrome book|mac book
 tablet|kids tablet|amazon fire|fire tablet|samsung tablet|android tablet|surface pro|drawing tablet|graphics tablet
-watch|garmin|sports watch|wristwatch|wrist watch
+watch|garmin|sports watch|wristwatch|wrist watch|calculator watch|casio
 cinema|imax|movie screen|cinema screen|the movies|the cinema|multiplex|picture house
 console|games console|game console|handheld console|handheld|wii u|ps vita|playstation vita|game gear|playdate
 calculator|graphing calculator|scientific calculator|ti 84
@@ -243,6 +258,7 @@ metal detector|security scanner
 telescope|smart telescope
 dashboard|car dashboard|dash|instrument cluster|digital dash
 sewing machine|embroidery machine
+sieve|strainer|colander|sifter|flour sifter
 pager|beeper
 cash register|register|cash till
 bus|bus screen|bus stop display
@@ -274,13 +290,7 @@ Smart mirror|magic mirror
 Weather station|home weather station
 Kitchen timer|timer|egg timer|digital timer
 Stopwatch|stop watch
-Router|wifi router|modem
-Electric toothbrush|smart toothbrush
 Label maker|label printer
-Light switch|smart switch|smart light switch|dimmer
-Electric blanket|heated blanket controller
-Garage door opener|garage keypad
-Clock|wall clock|digital clock face|world clock
 # ---- fitness and health
 Elliptical|cross trainer|elliptical trainer|elliptical machine
 Stair climber|stairmaster|stair master|stepper|step machine
@@ -289,17 +299,13 @@ Blood pressure monitor|blood pressure machine|blood pressure cuff
 Glucose meter|glucometer|blood sugar monitor|blood glucose meter|glucose monitor
 Pulse oximeter|oximeter|pulse ox
 Insulin pump
-Pregnancy test|digital pregnancy test
-Covid test|lateral flow test
 Defibrillator|aed
 Ventilator|life support machine
 IV pump|infusion pump|drip machine
 MRI machine|mri scanner|mri|ct scanner|cat scan
-Hearing test machine|audiometer
 Dialysis machine
 Golf simulator|golf launch monitor|launch monitor
 Rangefinder|golf rangefinder|laser rangefinder
-Smart ring|oura ring
 # ---- getting around
 Backup camera|reversing camera|rear view camera|rearview camera|reverse camera|rear view mirror|parking camera
 Taxi meter|taximeter|taxi|cab
@@ -322,8 +328,7 @@ Passport gate|e gate|passport control|passport scanner
 Flight simulator|driving simulator|simulator|racing simulator
 Truck|lorry|semi truck
 Golf cart|golf buggy
-Lawn mower|robot mower|ride on mower
-Crosswalk signal|pedestrian crossing|walk signal|crosswalk|traffic light
+Robot mower|robot lawn mower|robotic mower
 # ---- shops, school and work
 Price checker|price scanner
 Barcode scanner|handheld scanner|scanner gun|zebra scanner
@@ -343,17 +348,11 @@ Money counter|cash counting machine|coin counter|coin machine|coinstar
 CNC machine|laser cutter|cricut
 Control room|mission control|control panel|control center
 TV studio|television studio|film set|movie set|green screen|film studio|newsroom
-Server|server rack
-Video phone|conference phone|video conferencing system
-Cash drawer display|customer display|pole display
-Whiteboard animation tablet|light box|lightbox|tracing pad
-Library self checkout|library kiosk
-Hand dryer|hand sanitizer station
+Video phone|videophone
+Light box|lightbox|tracing pad|light pad
 Planetarium
 Museum exhibit|interactive exhibit|museum display
-Escape room
-Laser tag vest|laser tag
-Gas detector|carbon monoxide detector|smoke detector|co detector
+Carbon monoxide detector|co detector|gas detector|carbon monoxide alarm
 # ---- science and the outdoors
 Geiger counter
 Night vision goggles|night vision|night vision scope
@@ -363,7 +362,7 @@ Spectrometer|spectrophotometer
 Seismograph|seismometer
 Lab scale|lab balance|digital balance
 pH meter|ph tester
-Trail camera|game camera|trail cam
+Trail camera|trail cam
 Handheld GPS|hiking gps|gps tracker|garmin gps
 Dive computer|diving computer
 Avalanche beacon|avalanche transceiver
@@ -374,8 +373,6 @@ Metronome|digital metronome
 Digital piano|electric keyboard|keyboard|synthesizer|synth
 DJ controller|dj deck|mixing desk|mixer|dj decks
 International Space Station|space station|iss
-Space suit|spacesuit
-Robot|robot dog
 # ---- toys and old gadgets
 LeapPad|leapfrog|leap pad|vtech|toy laptop|kids laptop
 Speak and Spell|speak & spell
@@ -383,17 +380,13 @@ Game and Watch|game & watch|lcd game|handheld game|tiger handheld
 Pokedex
 Pokewalker|pokemon go plus
 Virtual Boy
-Toy phone|toy cash register|toy tablet
-Typewriter|word processor|electronic typewriter
-Slide projector|slide viewer|view master|viewmaster
+Word processor|electronic typewriter
 Portable TV|pocket tv|handheld tv
 Minidisc player|minidisc
 Electronic dictionary|translator|pocket translator
-Electronic organizer|digital diary|filofax
+Electronic organizer|digital diary
 VCR|video recorder|vhs player
 Cable box|set top box|sky box|roku|apple tv|fire stick|chromecast
-Car phone
-Digital watch calculator|calculator watch|casio
 # ---- the other kind of screen: mesh, shields and partitions
 Confessional|confession box|confession booth
 Tent|screen tent|screen house|screened gazebo|gazebo
@@ -401,31 +394,8 @@ Terrarium|reptile tank|vivarium|reptile enclosure
 Church|cathedral|rood screen|choir screen
 Cricket ground|cricket pitch|cricket field|sight screen
 Screen printer|screen printing|silkscreen|silk screen|screen printing press
-Vent|air vent|vent cover
-Gutter|gutter guard
-Chimney|chimney cap
 Faucet|tap|faucet aerator|aerator
-Pool|pool enclosure|screened pool|pool cage
-Doctor's office|doctors office|exam room|hospital
-Taxi partition|limo|limousine
+Pool enclosure|screened pool|pool cage
+Limousine|limo
 Bank counter|bank teller window|ticket window|box office
-Ice hockey rink|hockey rink|ice rink
-Dugout
-Catcher's mask|catchers mask|fencing mask|hockey mask|goalie mask
-Beekeeper suit|bee suit|beekeeper veil|beekeeper hat
-Colander|strainer
-Tea strainer|tea infuser
-Rain barrel|water butt
-Sifter|flour sifter|gold pan|sluice box
-Chicken coop|rabbit hutch|bird cage|aviary
-Stroller|pram|pushchair|buggy
-Hair dryer|hairdryer|blow dryer
-Microwave door|microwave window
-Speaker grille|microphone|mic|pop filter
-Fan|desk fan|electric fan
-Greenhouse|shade house
-Japanese house|shoji|shoji screen|tea house
-Polling station|polling place
-
-[show]
-plane seat|Plane seat screen
+Japanese tea house|tea house|japanese house

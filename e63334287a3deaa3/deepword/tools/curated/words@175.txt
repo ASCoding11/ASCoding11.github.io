@@ -4,3 +4,11 @@ prompt: 175 | Name a word that starts with PL
 
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
+plinth
+plummet
+plucky
+placate
+plantain
+pliant
+plesiosaur
+plutocracy
