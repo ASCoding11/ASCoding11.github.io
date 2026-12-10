@@ -243,7 +243,7 @@ body.touch .t-menu .btn.sel::after{display:none}
 body.touch .t-keys{display:none}
 .card-wrap{align-items:center;justify-content:center;background:rgba(5,7,9,.74);padding:20px}
 .card{width:min(460px,100%);max-height:100%;overflow:auto;border:1px solid var(--line);border-left:3px solid var(--brass);background:var(--solid);padding:24px 28px 22px}
-.card.wide{width:min(600px,100%)}
+.card.wide{width:min(600px,100%)}#story .card.wide{width:min(720px,100%)}
 .ms{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);background:none;color:var(--ink)}
 .ms:hover:not(:disabled){background:rgba(232,227,214,.07)}.ms:disabled{opacity:.45;cursor:default}.ms.cur{background:rgba(217,173,78,.12)}
 .ms .n{font-family:var(--f-num);font-weight:600;font-size:36px;line-height:1;color:var(--brass);text-align:center}.ms .t{display:block;font-family:var(--f-ui);font-weight:500;font-size:17px;letter-spacing:.14em;text-transform:uppercase}
@@ -268,6 +268,26 @@ body.touch .t-keys{display:none}
 #intro b{display:none}
 #intro span{display:block;font-family:var(--f-ui);font-weight:500;font-size:clamp(14px,1.5vw,17px);letter-spacing:.28em;color:var(--ink);text-transform:uppercase;text-shadow:var(--shadow)}
 @keyframes intro{0%{opacity:0;transform:translateX(-12px)}14%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
+/* the film before a mission (cine.js): two black bars, the place and time typed under the top one, what is said on a plate over the bottom one, Skip in the corner */
+#cine{position:absolute;inset:0;z-index:18;display:none;pointer-events:none;--cb:11vh}#cine.on{display:block}
+#cine .bar{position:absolute;left:0;right:0;height:var(--cb);background:#000}#cine .bar.t{top:0}#cine .bar.b{bottom:0}
+#c-map{position:absolute;inset:0;width:100%;height:100%;display:none}#c-map.on{display:block}
+#c-black{position:absolute;inset:0;background:#000;opacity:0}
+#c-slug{position:absolute;left:calc(var(--gl) + clamp(8px,4vw,56px));top:calc(var(--cb) + 18px);border-left:3px solid var(--brass);padding-left:12px;font-family:var(--f-ui);font-weight:500;font-size:clamp(14px,1.4vw,17px);letter-spacing:.26em;color:var(--ink);text-transform:uppercase;text-shadow:var(--shadow);opacity:0}
+#c-slug.on{animation:cslug 7s ease forwards}@keyframes cslug{0%{opacity:0;transform:translateX(-12px)}8%{opacity:1;transform:none}84%{opacity:1}100%{opacity:0}}
+#c-cap{position:absolute;left:50%;bottom:calc(var(--cb) + 16px);transform:translate(-50%,6px);width:max-content;max-width:min(760px,86vw);padding:8px 16px 9px;background:var(--plate);text-align:center;opacity:0;transition:opacity .35s ease,transform .35s ease}
+#c-cap.on{opacity:1;transform:translate(-50%,0)}
+#c-cap b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
+#c-cap span{font-family:var(--f-text);font-weight:500;font-size:clamp(16px,1.75vw,21px);line-height:1.35;color:var(--ink)}
+#c-skip{position:absolute;right:var(--gr);bottom:max(var(--gb),calc(var(--cb) / 2 - 24px));min-height:48px;padding:0 14px;display:flex;align-items:center;gap:10px;pointer-events:auto;background:none;border:0;color:var(--dim);font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:color .15s}
+#c-skip:hover,#c-skip.arm{color:var(--brass-hot)}#c-skip kbd{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}body.touch #c-skip kbd{display:none}
+@media (max-height:460px){#cine{--cb:9vh}#c-cap{padding:5px 12px 6px}#c-cap span{font-size:15px}}
+/* the Story screen: a chapter a mission */
+#y-list{max-height:min(58vh,520px);overflow-y:auto;margin:10px 0 4px;padding-right:8px;-webkit-overflow-scrolling:touch}
+@media (max-height:460px){#y-list{max-height:calc(100vh - 190px)}}
+.ch{border-left:3px solid var(--line);padding:2px 0 4px 14px;margin:0 0 16px}.ch.cur{border-left-color:var(--brass)}.ch.lock{opacity:.45}
+.ch h3{margin:0 0 4px;font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.ch h3 b{color:var(--brass);font-weight:600;margin-right:10px}
+.ch p{margin:0;font-family:var(--f-text);font-weight:500;font-size:17px;line-height:1.45;color:rgba(232,227,214,.82)}
 #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:15}#fade.on{opacity:1}
 @media (max-width:640px){
   .t-btns{gap:8px}.t-foot{display:none}
@@ -347,6 +367,13 @@ body.touch .t-keys{display:none}
     <button class="tb" id="t-pause" data-no-ad-refresh aria-label="Pause">II</button>
   </div>
 
+  <div id="cine" aria-live="polite">
+    <canvas id="c-map" aria-hidden="true"></canvas><div id="c-black"></div><i class="bar t"></i><i class="bar b"></i>
+    <div id="c-slug" data-noi18n></div>
+    <div id="c-cap" data-noi18n><b id="c-who"></b><span id="c-txt"></span></div>
+    <button id="c-skip" data-no-ad-refresh><kbd>Space</kbd><span>Skip</span></button>
+  </div>
+
   <div class="screen" id="intro"><div><b id="i-a"></b><span id="i-b"></span></div></div>
 
   <div class="screen" id="title">
@@ -355,7 +382,7 @@ body.touch .t-keys{display:none}
     <div class="t-col">
       <h1 class="t-logo grit" id="logo">Midnight Ops</h1>
       <div class="t-tag"><b id="t-num">M1</b><span id="t-title"></span><span id="t-place"></span></div>
-      <nav class="t-menu" id="t-menu"><button class="btn sel" id="b-deploy">Deploy</button><button class="btn" id="b-missions">Missions</button><button class="btn" id="b-settings">Settings</button><button class="btn" id="b-controls">Controls</button><a class="btn" id="b-back" href="/e63334287a3deaa3/">Back</a></nav>
+      <nav class="t-menu" id="t-menu"><button class="btn sel" id="b-deploy">Deploy</button><button class="btn" id="b-missions">Missions</button><button class="btn" id="b-story">Story</button><button class="btn" id="b-settings">Settings</button><button class="btn" id="b-controls">Controls</button><a class="btn" id="b-back" href="/e63334287a3deaa3/">Back</a></nav>
       <p class="t-line" id="t-line"></p><p class="t-desc" id="t-desc" hidden data-noi18n></p>
     </div>
     <div class="t-keys" id="t-keys"></div>
@@ -366,6 +393,12 @@ body.touch .t-keys{display:none}
     <h2>Missions</h2>
     <div id="m-list"></div>
     <div class="t-btns"><button class="btn" id="b-mclose">Back</button></div>
+  </div></div>
+
+  <div class="screen card-wrap" id="story"><div class="card wide">
+    <h2>The story so far</h2>
+    <div id="y-list" data-noi18n></div>
+    <div class="t-btns"><button class="btn go" id="b-ywatch">Play this mission from its opening</button><button class="btn" id="b-yclose">Back</button></div>
   </div></div>
 
   <div class="screen" id="note">
@@ -440,7 +473,7 @@ if (window.IV_LOCKED) { document.getElementById('app').remove(); document.getEle
 else {
   // play time for the Back Room Leaderboards (stats.js) and the site's own page counts, only once the game is public
   if (!window.IV_PREVIEW) document.write('<script src="/e63334287a3deaa3/stats.js" data-game="ironveil" defer><\/script><script src="/analytics/tracker.js" data-site="ironveil" defer><\/script>');
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/gear.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/mission.js', 'js/main.js'];
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/gear.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
