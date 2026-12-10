@@ -1,0 +1,24 @@
+{
+  "kind": "game",
+  "title": "New game: Fairwild",
+  "games": ["Fairwild"],
+  "img": "m/thumbs/fairwild.jpg",
+  "tags": ["Fairwild", "Golf"],
+  "items": [
+    "Real golf, full length: drives, irons, wedges and putts on three 18-hole courses.",
+    "Play by the sea at Saltmere Links, among the pines at Pinecrown or in the desert at Redrock Canyon.",
+    "Time your swing with a three-press meter. Miss the line and the ball hooks or slices.",
+    "Wind, rough, bunkers, water, spin and sloping greens all change your shot, so par is hard to make.",
+    "Play 3, 9 or 18 holes. Your round saves after every shot, so you can stop and come back later."
+  ],
+  "es": {
+    "New game: Fairwild": "Juego nuevo: Fairwild",
+    "Fairwild": "Fairwild",
+    "Golf": "Golf",
+    "Real golf, full length: drives, irons, wedges and putts on three 18-hole courses.": "Golf de verdad y a distancia completa: salidas, hierros, wedges y putts en tres campos de 18 hoyos.",
+    "Play by the sea at Saltmere Links, among the pines at Pinecrown or in the desert at Redrock Canyon.": "Juega junto al mar en Saltmere Links, entre pinos en Pinecrown o en el desierto de Redrock Canyon.",
+    "Time your swing with a three-press meter. Miss the line and the ball hooks or slices.": "Calcula tu swing con un medidor de tres toques. Si fallas la línea, la bola se va en gancho o en slice.",
+    "Wind, rough, bunkers, water, spin and sloping greens all change your shot, so par is hard to make.": "El viento, el rough, los búnkeres, el agua, el efecto y los greens con pendiente cambian tu golpe, así que hacer par cuesta.",
+    "Play 3, 9 or 18 holes. Your round saves after every shot, so you can stop and come back later.": "Juega 3, 9 o 18 hoyos. Tu ronda se guarda después de cada golpe, así que puedes parar y volver más tarde."
+  }
+}
