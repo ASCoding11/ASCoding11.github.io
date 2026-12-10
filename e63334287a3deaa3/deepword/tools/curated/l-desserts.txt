@@ -255,6 +255,8 @@ Candy
 Baumkuchen|tree cake
 Rock cake|rock cakes|rock bun
 Chiffon cake
+Panettone|panetone
+Pandoro
 Dalgona|dalgona candy|honeycomb toffee|honeycomb
 # Spellings people type
 german chocolate cake|german chocolate

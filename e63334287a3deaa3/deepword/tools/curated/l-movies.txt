@@ -310,7 +310,6 @@ Minions and Monsters|minions 3
 The Super Mario Galaxy Movie|super mario galaxy movie|mario galaxy movie
 Sing
 Sing 2
-The Secret Life of Pets
 Hotel Transylvania
 Cloudy with a Chance of Meatballs
 Rio
@@ -324,7 +323,6 @@ Spirit Stallion of the Cimarron|spirit
 The Land Before Time
 An American Tail
 All Dogs Go to Heaven
-The Iron Giant
 Rango
 Corpse Bride
 Fantastic Mr. Fox|fantastic mr fox
@@ -368,14 +366,12 @@ Joker
 Joker Folie a Deux|joker 2
 Batman v Superman|batman vs superman|batman v superman dawn of justice
 Suicide Squad
-The Suicide Squad
 Birds of Prey
 Blue Beetle
 Madame Web
 Kraven the Hunter
 Watchmen
 Blade
-Kick-Ass
 The Fantastic Four First Steps|fantastic four first steps
 Supergirl
 # Action, thriller and science fiction.
@@ -415,7 +411,6 @@ Tron Ares
 Casino Royale
 Gladiator
 Gladiator II|gladiator 2
-Mission Impossible The Final Reckoning
 The Matrix Reloaded
 Memento
 Bullet Train
@@ -427,14 +422,12 @@ Deep Blue Sea
 Meg 2 The Trench|meg 2
 The Mandalorian and Grogu
 The Odyssey
-Project Hail Mary
 Street Fighter
 Mortal Kombat II|mortal kombat 2
 Masters of the Universe
 Godzilla Minus One
 Godzilla x Kong|godzilla x kong the new empire
 F1 The Movie|f1 movie
-Jurassic World Rebirth
 Avatar Fire and Ash|avatar 3
 Disclosure Day
 # Horror.
@@ -492,7 +485,6 @@ Paul Blart Mall Cop
 Hot Rod
 Diary of a Wimpy Kid
 Freakier Friday|freaky friday 2
-The Naked Gun
 Karate Kid Legends
 13 Going on 30|thirteen going on thirty
 Bring It On
@@ -520,7 +512,6 @@ The Devil Wears Prada 2
 The Cat in the Hat
 Paddington in Peru|paddington 3
 Wuthering Heights
-Michael
 Annie
 Cats
 Dreamgirls
@@ -624,7 +615,6 @@ One Battle After Another
 Marty Supreme
 Hamnet
 Bugonia
-Frankenstein
 The Running Man
 The Life of Chuck
 The Housemaid
