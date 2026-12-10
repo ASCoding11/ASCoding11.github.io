@@ -55,6 +55,26 @@
     'You win!': '¡Ganaste!', 'The bot wins': 'Gana el bot', '{p} wins!': '¡Gana {p}!', 'First win against {l}!': '¡Primera victoria contra {l}!',
     '{n} wins in a row': '{n} victorias seguidas',
     'Rounds won': 'Rondas ganadas', 'Shots fired': 'Disparos', 'Hits': 'Impactos', 'Bank shots': 'Impactos de rebote', 'Hit yourself': 'Te diste a ti', 'Pickups used': 'Objetos usados',
-    'Rematch': 'Revancha', 'Turn your phone sideways for a bigger arena': 'Gira el teléfono de lado para ver la arena más grande'
+    'Rematch': 'Revancha', 'Turn your phone sideways for a bigger arena': 'Gira el teléfono de lado para ver la arena más grande',
+    // online
+    'Two tanks, one arena, shells that bounce. Take on a bot, a friend on the same keyboard, or a friend online.': 'Dos tanques, una arena y proyectiles que rebotan. Enfréntate a un bot, a un amigo en el mismo teclado o a un amigo en línea.',
+    'Online': 'En línea', 'Play a friend on another device: make a room and send them the link.': 'Juega contra un amigo en otro dispositivo: crea una sala y mándale el enlace.',
+    'Play online': 'Jugar en línea',
+    'One on one with a friend on another computer or phone. Pick a room code (or leave it blank for a new one), then send them the invite link.':
+      'Uno contra uno con un amigo en otra computadora o teléfono. Elige un código de sala (o déjalo vacío para una nueva) y mándale el enlace de invitación.',
+    'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Play in room': 'Jugar en la sala',
+    'Room': 'Sala', 'Start match': 'Empezar partida', 'Copy invite link': 'Copiar enlace de invitación', 'Leave room': 'Salir de la sala',
+    'host': 'anfitrión', 'you': 'tú', 'Waiting for a friend to join…': 'Esperando a que entre un amigo…', 'Opponent': 'Rival',
+    'First to {n}': 'Gana quien llegue a {n}', 'Pickups on': 'Con objetos', 'Pickups off': 'Sin objetos',
+    'Send a friend the invite link. You can change the arena while you wait.': 'Mándale a un amigo el enlace de invitación. Puedes cambiar la arena mientras esperas.',
+    '{p} is here. Start when you’re ready.': '{p} ya está. Empieza cuando quieras.', 'Waiting for {p} to start the match.': 'Esperando a que {p} empiece la partida.',
+    'Invite link copied: {l}': 'Enlace de invitación copiado: {l}', 'Joining td-{c}…': 'Entrando en td-{c}…',
+    'You were invited to room td-{c}. Press Play in room to join.': 'Te invitaron a la sala td-{c}. Pulsa Jugar en la sala para entrar.',
+    'That room already has two players. Try another code.': 'Esa sala ya tiene dos jugadores. Prueba con otro código.',
+    'Your opponent left the room.': 'Tu rival salió de la sala.', 'Waiting for the host…': 'Esperando al anfitrión…',
+    'Couldn’t reach the game server. A school or work network may be blocking it: try another network, or play the bot.':
+      'No se pudo conectar con el servidor del juego. Puede que una red de escuela o de trabajo lo bloquee: prueba otra red o juega contra el bot.',
+    'Signing in to the game server timed out. Check your connection, or play the bot.': 'Se agotó el tiempo para entrar al servidor del juego. Revisa tu conexión o juega contra el bot.',
+    'The game server turned the room down ({e}).': 'El servidor del juego rechazó la sala ({e}).'
   });
 })();

@@ -119,7 +119,7 @@ body.touch .touchonly{display:revert!important}
 .logo .o{color:var(--ball)}
 .logo svg{width:.78em;height:.78em;margin:0 .02em;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
 .tag{margin:6px 0 14px;color:var(--ink-2);font-size:15.5px;font-weight:700}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .mode{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px 12px 12px;border-radius:18px;border:1px solid var(--line);
   background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));text-align:left}
 .mode .go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:none;padding:0;text-align:left;width:100%}
@@ -129,11 +129,34 @@ body.touch .touchonly{display:revert!important}
 .mode.bot .t{color:var(--ball-2)}
 .mode.two .t{color:var(--p2)}
 .mode.pr .t{color:var(--good)}
+.mode.net .t{color:var(--gold)}
 .rec{font-size:12.5px;color:var(--ink-3);font-weight:800;min-height:1.2em}
 .opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:12px 0 0}
 .opt{display:inline-flex;align-items:center;gap:7px;font:800 13.5px var(--f-u);color:var(--ink-2)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:12px}
 .hint{margin:8px 0 0;font-size:13px;color:var(--ink-3);font-weight:700}
+
+/* Online: joining a room and the room's lobby */
+#netOv .panel,#lobby .panel{width:min(520px,100%)}
+.fld{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;text-align:left;font:800 13.5px var(--f-u);color:var(--ink-2)}
+.txt{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--ink);font:800 16px var(--f-u);padding:9px 12px;user-select:text;-webkit-user-select:text}
+.txt:focus{outline:2px solid var(--gold);outline-offset:1px}
+.pre{display:flex;align-items:center;gap:6px}
+.pre b{font:400 18px var(--f-d);color:var(--ink-3)}
+.msg{min-height:1.3em;margin:4px 0 0!important;font-size:14px!important;font-weight:800;color:var(--ink-2)!important}
+.msg.err{color:#ff8f7a!important}
+.seats{display:grid;gap:6px;margin:6px 0 10px}
+.seat{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.2);text-align:left;min-height:46px}
+.seat.s0{border-color:rgba(255,93,58,.55)}
+.seat.s1{border-color:rgba(53,194,255,.55)}
+.seat .nm{font:400 19px/1.1 var(--f-d);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat .tg{font-size:12.5px;color:var(--ink-3);font-weight:800}
+.seat .rd{margin-left:auto;font:900 12px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.seat .rd.on{color:var(--good)}
+.lpick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 8px}
+.lpick button{border:2px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);padding:6px 4px;font:400 16px var(--f-d);letter-spacing:.03em;color:var(--ink)}
+.lpick button.on{border-color:var(--gold);background:rgba(255,210,74,.16)}
+.lpick button small{display:block;font:900 10px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 
 /* Character select */
 #sel .panel{width:min(880px,100%);padding:16px 18px 14px}
@@ -238,6 +261,7 @@ body.touch.playing #touch{display:block}
   .mode .go{flex:1 1 200px}
   .mode .play{margin:0;flex:none;width:auto;padding:10px 18px}
   .mode .seg,.mode .rec{flex:1 1 100%}
+  .lpick button small{display:none}
   .grid{grid-template-columns:repeat(4,1fr);gap:6px}
   .card .bars{display:none}
   .logo{font-size:46px}
@@ -285,6 +309,15 @@ body.touch.playing #touch{display:block}
   .win{font-size:30px}
   .final{font-size:40px}
   .box th,.box td{padding:2px 6px}
+  #lobby .panel h2{font-size:22px;margin-bottom:4px}
+  .seats{grid-template-columns:1fr 1fr;margin:4px 0 6px}
+  .seat{min-height:0;padding:4px 10px}
+  .seat .nm{font-size:16px}
+  .lpick{grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:4px}
+  .lpick button{padding:5px 2px;font-size:13px}
+  .lpick button small{display:none}
+  #lobby .hint{margin:2px 0}
+  .fld{margin-bottom:6px}
 }
 
 /* Controls panel (../keybinds.js) */
@@ -294,6 +327,8 @@ body.touch.playing #touch{display:block}
   --kb-backdrop:rgba(9,10,22,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="rimshot" defer></script>
+<script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
 <div id="app">
@@ -327,7 +362,7 @@ body.touch.playing #touch{display:block}
   <div class="ov" id="menu">
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
       <h1 class="logo" id="logoT" data-noi18n>RIMSH<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff7a1a" stroke="#2a1405" stroke-width="2.5"/><path d="M2 20h36M20 2v36M8 7c6 6 6 20 0 26M32 7c-6 6-6 20 0 26" fill="none" stroke="#2a1405" stroke-width="2.2"/></svg>T</h1>
-      <p class="tag">One hoop, one minute, one-on-one streetball. Play a bot or a friend on the same keyboard.</p>
+      <p class="tag">One hoop, one minute, one-on-one streetball. Play a bot, a friend on the same keyboard, or a friend online.</p>
       <div class="modes">
         <div class="mode bot">
           <button class="go" id="botGo" type="button"><span class="t">Vs Bot</span><span class="s">Four levels, from a warm-up to a wall.</span></button>
@@ -345,6 +380,10 @@ body.touch.playing #touch{display:block}
           <div class="rec" id="prRec" data-noi18n></div>
           <button class="cta play" id="prPlay" type="button">Play</button>
         </div>
+        <div class="mode net">
+          <button class="go" id="netGo" type="button"><span class="t">Online</span><span class="s">One on one with a friend on another device. Make a room and send the link.</span></button>
+          <button class="cta play" id="netPlay" type="button">Play</button>
+        </div>
       </div>
       <div class="opts">
         <span class="opt"><span>Length</span><span class="seg" id="lenSeg" role="group" aria-label="Length"><button type="button" data-v="45">45 s</button><button type="button" data-v="60">60 s</button><button type="button" data-v="90">90 s</button></span></span>
@@ -360,6 +399,29 @@ body.touch.playing #touch{display:block}
         <button class="ghost small kbonly" id="keysBtn" type="button">Change keys</button>
         <div data-lang-toggle></div>
       </div>
+    </div>
+  </div>
+
+  <div class="ov" id="netOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="netT">
+      <h2 id="netT">Play online</h2>
+      <p>Leave the code empty to make a new room, then send your friend the link. Or type the code they sent you. Two players to a room.</p>
+      <label class="fld"><span>Your name</span><input class="txt" id="name" maxlength="14" autocomplete="off" spellcheck="false"></label>
+      <label class="fld"><span>Room code</span><span class="pre"><b data-noi18n>rs-</b><input class="txt" id="room" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Room code"></span></label>
+      <p class="msg" id="netMsg" aria-live="polite"></p>
+      <div class="btns"><button class="cta" id="joinRoom" type="button">Play in room</button><button class="ghost" id="netBack" type="button">Back</button></div>
+    </div>
+  </div>
+
+  <div class="ov" id="lobby" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="lobT">
+      <h2 id="lobT"><span>Room</span> <span id="lobRoom" data-noi18n></span></h2>
+      <button class="ghost small" id="copyLink" type="button">Copy invite link</button>
+      <div class="seats"><div class="seat s0" id="seat0"></div><div class="seat s1" id="seat1"></div></div>
+      <p class="hint" id="lobSet" data-noi18n></p>
+      <div class="lpick" id="lpick"></div>
+      <p class="msg" id="lobMsg" aria-live="polite"></p>
+      <div class="btns"><button class="cta" id="readyBtn" type="button">Ready</button><button class="ghost" id="leaveBtn" type="button">Leave room</button></div>
     </div>
   </div>
 
@@ -381,7 +443,7 @@ body.touch.playing #touch{display:block}
       <h2 id="helpT">How to play</h2>
       <ul>
         <li>Score more than the other player before the clock runs out. Inside the arc is <b>2</b>, from behind it <b>3</b>.</li>
-        <li><b>Hold Shoot to jump, let go at the top.</b> The meter turns green at the top of your jump: a green release goes in unless a hand is in your face.</li>
+        <li><b>Hold Shoot to jump, let go at the top.</b> The green band on the meter is thin: let go inside it and the shot nearly always drops. Early or late comes up short, and a hand in your face or a long shot makes any release harder.</li>
         <li>Run at the rim and press Shoot to <b>lay it up</b>, or <b>dunk</b> from further out when you are moving fast. Good jumpers dunk from further away.</li>
         <li>On defence, <b>jump to block</b> while the ball is still rising. Touch it on the way down over the rim and the basket counts.</li>
         <li><b>Steal</b> swipes at the ball: time it while the ball is down by the floor, away from their hand. With the ball, the same key is a <b>pump fake</b>.</li>
@@ -437,6 +499,7 @@ body.touch.playing #touch{display:block}
   </div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../netsmooth.js"></script>
 <script id="core">
 /* Rimshot core: the whole match (court, ball physics, rules and the bots) as plain functions on plain objects, with no
    DOM, no clocks and no Math.random, so the page draws it and node can run it headless for bot-vs-bot balance runs.
@@ -462,6 +525,12 @@ body.touch.playing #touch{display:block}
   var GB = 9.8;               // gravity on the ball
   var SHOT_CLOCK = 12;
   var CHECK_T = 1.35, MADE_T = 1.15, DEAD_T = 1.0;
+  // Jump-shot accuracy (releaseShot): the launch speed is off by a share of base + spread × a (a = how many green
+  // windows from the top it was let go, up to 7), pulled short by pull × (a − 0.6) up to pullMax, plus contest × how
+  // closely it was guarded; all times the distance factor. GOOD: a Good release is within this many green windows.
+  // Layups: lay + layCon × contest. Tuned with a headless run of thousands of shots (see README).
+  var GOOD = 2.2;
+  var SHOT = { base: 0.0024, spread: 0.003, pull: 0.009, pullMax: 0.04, contest: 0.03, lay: 0.09, layCon: 0.3 };
 
   // Eight original ballers. st: speed, jump (and dunk range), shooting (green window), handles (steal resistance),
   // defence (reach, blocks, contests), 1 to 5. h: height in metres, which also counts (reach, blocks, dunk height), so
@@ -478,10 +547,10 @@ body.touch.playing #touch{display:block}
   ];
 
   var BOTS = {
-    easy:   { react: 0.5,  rel: 0.12,  bite: 0.75, contest: 0.25, block: 0.15, stealP: 0.1,  stealSkill: 0.05, gap: 1.55, sag: 0.9,  spd: 0.78, think: 0.65, open: 2.2,  fake: 0.03, special: 0.15, crash: 0.15, dashP: 0.05, gw: 0.5,  mistake: 0.35, drive: 0.6 },
-    normal: { react: 0.28, rel: 0.065, bite: 0.5,  contest: 0.6,  block: 0.45, stealP: 0.3,  stealSkill: 0.4,  gap: 1.15, sag: 0.5,  spd: 0.92, think: 0.36, open: 1.7,  fake: 0.12, special: 0.55, crash: 0.35, dashP: 0.22, gw: 0.8,  mistake: 0.12, drive: 0.9 },
-    hard:   { react: 0.19, rel: 0.04,  bite: 0.3,  contest: 0.82, block: 0.68, stealP: 0.45, stealSkill: 0.7,  gap: 1.0,  sag: 0.25, spd: 0.98, think: 0.26, open: 1.5,  fake: 0.2,  special: 0.85, crash: 0.5,  dashP: 0.4,  gw: 0.95, mistake: 0.04, drive: 1 },
-    expert: { react: 0.11, rel: 0.017, bite: 0.1,  contest: 1,    block: 0.95, stealP: 0.6,  stealSkill: 0.95, gap: 0.9,  sag: 0.05, spd: 1.03, think: 0.16, open: 1.75, fake: 0.3,  special: 1,    crash: 0.7,  dashP: 0.55, gw: 1.08, mistake: 0, drive: 1 }
+    easy:   { react: 0.5,  rel: 0.06,  bite: 0.75, contest: 0.25, block: 0.15, stealP: 0.1,  stealSkill: 0.05, gap: 1.55, sag: 0.9,  spd: 0.78, think: 0.65, open: 2.2,  fake: 0.03, special: 0.15, crash: 0.15, dashP: 0.05, gw: 0.5,  mistake: 0.35, drive: 0.6 },
+    normal: { react: 0.28, rel: 0.035, bite: 0.5,  contest: 0.6,  block: 0.45, stealP: 0.3,  stealSkill: 0.4,  gap: 1.15, sag: 0.5,  spd: 0.92, think: 0.36, open: 1.7,  fake: 0.12, special: 0.55, crash: 0.35, dashP: 0.22, gw: 0.8,  mistake: 0.12, drive: 0.9 },
+    hard:   { react: 0.19, rel: 0.022, bite: 0.3,  contest: 0.82, block: 0.68, stealP: 0.45, stealSkill: 0.7,  gap: 1.0,  sag: 0.25, spd: 0.98, think: 0.26, open: 1.5,  fake: 0.2,  special: 0.85, crash: 0.5,  dashP: 0.4,  gw: 0.95, mistake: 0.04, drive: 1 },
+    expert: { react: 0.11, rel: 0.014, bite: 0.1,  contest: 1,    block: 0.95, stealP: 0.6,  stealSkill: 0.95, gap: 0.9,  sag: 0.05, spd: 1.03, think: 0.16, open: 1.75, fake: 0.3,  special: 1,    crash: 0.7,  dashP: 0.55, gw: 1.08, mistake: 0, drive: 1 }
   };
 
   // ---------- small helpers ----------
@@ -511,8 +580,8 @@ body.touch.playing #touch{display:block}
       acc: 27 * (0.85 + 0.075 * s.spd),  // how quickly you get going
       dcd: 0.86 - 0.05 * s.spd,          // dash cooldown
       jv: 5.2 + 0.18 * s.jmp,            // jump speed: apex 0.93 .. 1.2 m
-      dunkR: 1.9 + 0.25 * s.jmp,         // how far from the rim a dunk can start
-      gw: 0.03 + 0.006 * s.sht,          // half the green window, seconds
+      dunkR: 1.7 + 0.22 * s.jmp,         // how far from the rim a dunk can start (2.36 .. 2.8 m)
+      gw: 0.013 + 0.0025 * s.sht,        // half the green window, seconds (18 .. 25.5 ms either side of the top)
       heat: 0, hot: 0,                   // heat meter 0..1; hot: seconds of an easy (heated) shot left
       dashT: 0, dashCd: 0, rec: 0, stunT: 0, bump: 0,
       clr: false,                        // must take the ball back behind the line first
@@ -864,21 +933,27 @@ body.touch.playing #touch{display:block}
     b.x = x0; b.y = y0; b.py = y0; b.vx = s * v * c; b.vy = v * Math.sin(th);
   }
 
+  // The release decides the shot. a: how far from the top of the jump it was let go, in green windows. Both the
+  // spread and the pull (short when early, long when late) grow with it, so a green release is close to automatic, a
+  // Good one goes in about half the time and a clearly early or late one mostly rims out or misses the rim.
   function releaseShot(S, p, o, forced) {
     var b = S.ball, s = p.sh;
     var apex = s.v0 / GP, e = p.t - apex;
     var gw = p.gw * p.gwMul * (s.hot ? 2.8 : 1);
-    var q = forced ? 0 : Math.abs(e) <= gw ? 2 : Math.abs(e) <= gw * 2.6 ? 1 : 0;
+    var a = forced ? 9 : Math.abs(e) / gw;
+    var q = a <= 1 ? 2 : a <= GOOD ? 1 : 0;
     var hx = p.x + p.face * 0.12, hy = p.y + p.h * 1.13;
     var dist = Math.abs(C.rimX - hx), df = 0.55 + dist / 7;
-    var sT = q === 2 ? 0 : q === 1 ? 0.0075 * df : 0.014 * df;
-    var bias = q === 2 ? 0 : (e < 0 ? -1 : 1) * (q === 1 ? 0.005 : 0.012) * df;
-    if (forced) bias = 0.01 * df;
+    var sT = df * (SHOT.base + SHOT.spread * Math.min(a, 7));
+    // early or late, the shot comes up short; a late one (on the way down) is also flatter, so it has less rim to drop
+    // into. (A pull long would bank in off this side-on board, so a late release would hardly be punished.)
+    var bias = -df * Math.min(SHOT.pullMax, SHOT.pull * Math.max(0, a - 0.6));
     var con = contest(S, p, o);
-    var sC = 0.019 * con * (1.25 - 0.08 * p.ch.st.sht) * df;
+    var sC = SHOT.contest * con * (1.25 - 0.08 * p.ch.st.sht) * df;
     var err = bias + Math.sqrt(sT * sT + sC * sC) * gauss(S);
-    var th = (dist < 2 ? 58 : dist < 4.5 ? 54 : 50) * Math.PI / 180;
-    launch(S, b, hx, hy, C.rimX + 0.01, C.rimY, th, err);
+    var flat = forced || e > 0 ? Math.min(9, 1.6 * Math.max(0, a - 0.6)) : 0;
+    var th = ((dist < 2 ? 58 : dist < 4.5 ? 54 : 50) - flat) * Math.PI / 180;
+    launch(S, b, hx, hy, C.rimX + 0.06, C.rimY, th, err);
     shotBall(S, p, s.three ? 3 : 2, 'jump', q);
     b.hot = s.hot; if (s.hot) p.hot = 0;
     p.relT = S.t; p.relQ = q; p.sh = null;
@@ -912,7 +987,7 @@ body.touch.playing #touch{display:block}
       if (p.t >= p.jv * 0.95 / GP * 0.92) {
         L.rel = true; p.face = 1;
         var con = contest(S, p, o);
-        var err = (0.006 + 0.05 * con) * gauss(S) - 0.01 * con;
+        var err = (SHOT.lay + SHOT.layCon * con) * gauss(S) - 0.012 * con;
         var hx = p.x + 0.22, hy = p.y + p.h * 1.1;
         launch(S, b, hx, hy, C.rimX + 0.02, C.rimY, 64 * Math.PI / 180, err);
         shotBall(S, p, 2, 'layup', -1);
@@ -1397,7 +1472,7 @@ body.touch.playing #touch{display:block}
 
   // ---------- exports ----------
   root.RSCore = {
-    DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T,
+    DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
     newMatch: newMatch, step: step, contest: contest, blockBox: blockBox, behind: behind, stunned: stunned, rnd: rnd, reachOf: reachOf
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -2262,16 +2337,23 @@ function shadow(x, y, w) {
 function apexOf(p) { return p.jv * 0.9 / R.GP; }
 function drawMeter(p, i) {
   var an = AN[i], m = an.meter, live = p.st === 'shoot' && p.sh;
-  if (!live && !(m && m.t < 0.65)) return;
-  var apex = apexOf(p), u, gw;
-  if (live) { gw = p.gw * p.gwMul * (p.sh.hot ? 2.8 : 1) / apex; u = p.t / apex; an.gwF = gw; }
-  else { gw = m.gw; u = m.u; }
+  var apex = apexOf(p), u, gw, lm = isNet() && G.me === 1 && i === 1 ? NET.lm : null;
+  if (lm || (isNet() && G.me === 1 && i === 1)) {
+    // online guest: the meter runs on this player's own keys (the host's snapshots arrive too late to time a release)
+    if (!lm || (!lm.on && lm.t >= 0.65)) return;
+    live = lm.on; gw = p.gw * (lm.hot ? 2.8 : 1) / apex; u = live ? (G.T - lm.t0) / apex : lm.u;
+    m = { t: lm.t, u: u, q: Math.abs(u - 1) <= gw ? 2 : Math.abs(u - 1) <= gw * R.GOOD ? 1 : 0 };
+  } else {
+    if (!live && !(m && m.t < 0.65)) return;
+    if (live) { gw = p.gw * p.gwMul * (p.sh.hot ? 2.8 : 1) / apex; u = p.t / apex; an.gwF = gw; }
+    else { gw = m.gw; u = m.u; }
+  }
   var s = V.s, full = 1.55, x = X(p.x - p.face * 0.52), y1 = Y(p.y + p.h * 0.92), y0 = Y(p.y + p.h * 1.62), H = y1 - y0, w = Math.max(7, 0.12 * s);
   var a = live ? 1 : Math.max(0, 1 - m.t / 0.65);
   g.save(); g.globalAlpha = a;
   g.fillStyle = 'rgba(10,12,26,.8)'; rr(g, x - w / 2 - 2.5, y0 - 2.5, w + 5, H + 5, w / 2 + 2.5); g.fill();
   var zc = y1 - H / full;
-  g.fillStyle = 'rgba(255,210,74,.28)'; g.fillRect(x - w / 2, zc - H * 2.6 * gw / full, w, H * 5.2 * gw / full);
+  g.fillStyle = 'rgba(255,210,74,.28)'; g.fillRect(x - w / 2, zc - H * R.GOOD * gw / full, w, H * 2 * R.GOOD * gw / full);
   g.fillStyle = 'rgba(110,240,160,.6)'; g.fillRect(x - w / 2, zc - H * gw / full, w, H * 2 * gw / full);
   var fill = clamp(u / full, 0, 1), d = Math.abs(u - 1);
   var col = live ? (d <= gw ? '#6ef0a0' : u < 1 ? '#fff6e8' : '#ff6f5a') : m.q === 2 ? '#6ef0a0' : m.q === 1 ? '#ffd24a' : '#ff6f5a';
@@ -2281,7 +2363,7 @@ function drawMeter(p, i) {
 }
 function drawTag(p, i) {
   var bot = G.cfg.mode === 'bot';
-  var txt = bot ? (i === 0 ? TX('YOU') : TX('BOT')) : 'P' + (i + 1), col = bot && i === 1 ? LVC[G.cfg.lvl] : SEAT[i];
+  var txt = bot ? (i === 0 ? TX('YOU') : TX('BOT')) : G.cfg.mode === 'online' ? (i === G.me ? TX('YOU') : G.cfg.names[i].toUpperCase()) : 'P' + (i + 1), col = bot && i === 1 ? LVC[G.cfg.lvl] : SEAT[i];
   var top = p.st === 'down' ? 0.75 : p.st === 'getup' ? 1.2 : p.h * 1.03 + 0.3;
   var x = X(p.x), y = Y(p.y + top), fs = clamp(Math.round(0.15 * V.s), 10, 15);
   g.font = '900 ' + fs + 'px Nunito,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -2366,16 +2448,16 @@ function hud() {
     else if (c < 10) txt = c.toFixed(1);
     else { var sec = Math.ceil(c); txt = Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
     setT('clock', txt); setC('clock', 'low', !S.sudden && c < 10 && c > 0);
-    var sub = S.sudden ? TX('Sudden death') : S.gold ? TX('Gold ball ×2') : G.cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[G.cfg.lvl]) }) : TX('2 Players');
+    var sub = S.sudden ? TX('Sudden death') : S.gold ? TX('Gold ball ×2') : G.cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[G.cfg.lvl]) }) : G.cfg.mode === 'online' ? TX('Online') : TX('2 Players');
     setT('sub', sub); setC('sub', 'gold', S.gold && !S.sudden); setC('sub', 'sd', S.sudden);
     for (var i = 0; i < 2; i++) { var p = S.P[i]; setW(i ? 'htB' : 'htA', Math.round(p.heat * 100) + '%'); setC(i ? 'tmB' : 'tmA', 'hot', p.heat >= 1 || p.hot > 0); }
     var tick = Math.ceil(c);
     if (S.phase === 'live' && !S.sudden && c > 0 && tick <= 5 && tick !== G.lastTick) { G.lastTick = tick; sfx('tick'); }
   }
   if (isTouch() && G.cfg.mode !== '2p') {
-    var b = S.ball, off = b.mode === 'hold' && b.hold === 0;
+    var b = S.ball, me = G.cfg.mode === 'online' ? G.me : 0, off = b.mode === 'hold' && b.hold === me;
     setT('tShoot', off ? TX('SHOOT') : TX('JUMP')); setT('tSteal', off ? TX('FAKE') : TX('STEAL'));
-    setC('tHeat', 'ready', S.P[0].heat >= 1);
+    setC('tHeat', 'ready', S.P[me].heat >= 1);
   }
 }
 function flash(i) { var el = $(i ? 'tmB' : 'tmA'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
@@ -2507,6 +2589,7 @@ function press(s, act) {
 }
 addEventListener('keydown', function (e) {
   if (KB.busy()) return;
+  if (e.target && e.target.classList && e.target.classList.contains('txt')) { if (e.code === 'Escape') onEsc(); return; }   // typing a name or a room code
   var code = e.code, game = false;
   for (var s = 0; s < 2; s++) for (var a = 0; a < ACTS.length; a++) if (KB.is('p' + (s + 1) + ACTS[a], code)) { game = true; if (!e.repeat) press(s, ACTS[a]); }
   if (game) {
@@ -2533,6 +2616,7 @@ function inputFor(pi) {
   var S = G.S, P = S.P[pi];
   if (P.bot || P.off) return null;
   var I;
+  if (G.cfg.mode === 'online' && pi !== G.me) return null;
   if (G.cfg.mode === '2p') I = seatIn(pi);
   else {
     I = seatIn(0); var J = seatIn(1);
@@ -2570,7 +2654,7 @@ function pollPads() {
 }
 function padA() {
   if (G.mode === 'menu') openSel(save.lastMode || 'bot');
-  else if (G.mode === 'over') startMatch(G.cfg);
+  else if (G.mode === 'over') { if (isNet()) netAgain(); else startMatch(G.cfg); }
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
 }
@@ -2607,11 +2691,12 @@ $('pauseBtn').addEventListener('click', function () { togglePause(); });
 $('muteBtn').addEventListener('click', function () { audio(); setMute(!muted); });
 
 // ---------------------------------------------------------------- screens
-var OVS = ['menu', 'sel', 'helpOv', 'pauseOv', 'over'];
+var OVS = ['menu', 'sel', 'helpOv', 'pauseOv', 'over', 'netOv', 'lobby'];
 function showOnly(id) { OVS.forEach(function (k) { $(k).hidden = k !== id; }); }
 function bodyMode(menu, playing) { document.body.classList.toggle('inmenu', menu); document.body.classList.toggle('playing', playing); }
 function showMenu() {
-  G.mode = 'menu'; showOnly('menu'); bodyMode(true, false);
+  if (NET.refs) netLeave();
+  G.mode = 'menu'; showOnly('menu'); bodyMode(true, false); $('pRestart').hidden = false;
   refreshMenu(); newDemo();
 }
 function newDemo() {
@@ -2645,7 +2730,7 @@ function startMatch(cfg) {
   else toast(TX('Hold {k}, let go at the top of the jump', { k: KB.short('p1shoot') }), 2600);
 }
 function togglePause() { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
-function pause() { if (G.mode !== 'play') return; G.mode = 'pause'; showOnly('pauseOv'); keys = {}; TCH.l = TCH.r = TCH.sh = 0; touchOff(); }
+function pause() { if (G.mode !== 'play') return; G.mode = 'pause'; showOnly('pauseOv'); keys = {}; TCH.l = TCH.r = TCH.sh = 0; touchOff(); }   // online, the match runs on
 function resume() { if (G.mode !== 'pause') return; G.mode = 'play'; showOnly(null); clearEdges(); }
 var helpBack = null;
 function openHelp(after) { helpBack = { mode: G.mode, after: after || null }; G.mode = 'help'; showOnly('helpOv'); }
@@ -2659,11 +2744,11 @@ function onEsc() {
   if (G.mode === 'play') pause();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
-  else if (G.mode === 'sel' || G.mode === 'over') showMenu();
+  else if (G.mode === 'sel' || G.mode === 'net' || (G.mode === 'over' && !isNet())) showMenu();
 }
 function onEnter() {
   if (G.mode === 'sel') selGo();
-  else if (G.mode === 'over') startMatch(G.cfg);
+  else if (G.mode === 'over') { if (isNet()) netAgain(); else startMatch(G.cfg); }
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
 }
@@ -2674,6 +2759,7 @@ function showOver() {
   G.mode = 'over'; bodyMode(false, false); touchOff();
   var t = $('winT');
   if (cfg.mode === 'bot') { t.textContent = w === 0 ? TX('You win!') : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : LVC[cfg.lvl]; }
+  else if (cfg.mode === 'online') { t.textContent = w === G.me ? TX('You win!') : TX('{p} wins!', { p: cfg.names[w] }); t.style.color = SEAT[w]; }
   else { t.textContent = TX('{p} wins!', { p: 'P' + (w + 1) + ' · ' + P[w].ch.n }); t.style.color = SEAT[w]; }
   $('fA').textContent = S.score[0]; $('fB').textContent = S.score[1];
   $('fA').style.color = SEAT[0]; $('fB').style.color = cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[1];
@@ -2688,7 +2774,7 @@ function showOver() {
     ['Blocks', function (p) { return p.blk; }], ['Steals', function (p) { return p.stl; }], ['Rebounds', function (p) { return p.reb; }], ['Green releases', function (p) { return p.perf; }]];
   var tb = $('boxT'); tb.textContent = '';
   var hr = document.createElement('tr'); hr.appendChild(document.createElement('th'));
-  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = (cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : 'P' + (i + 1)) + ' · ' + P[i].ch.n; th.style.color = i && cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[i]; hr.appendChild(th); }
+  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = (cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : cfg.mode === 'online' ? cfg.names[i] : 'P' + (i + 1)) + ' · ' + P[i].ch.n; th.style.color = i && cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[i]; hr.appendChild(th); }
   tb.appendChild(hr);
   rows.forEach(function (row) {
     var tr = document.createElement('tr'), td = document.createElement('td'); td.textContent = TX(row[0]); tr.appendChild(td);
@@ -2728,12 +2814,12 @@ $('keysBtn').addEventListener('click', function () { KB.open(); });
 $('pKeys').addEventListener('click', function () { KB.open(); });
 $('resumeBtn').addEventListener('click', resume);
 $('pRestart').addEventListener('click', function () { startMatch(G.cfg); });
-$('pMenu').addEventListener('click', showMenu);
+$('pMenu').addEventListener('click', function () { if (isNet()) netQuit(); else showMenu(); });
 $('pHelp').addEventListener('click', function () { openHelp(); });
 $('pMute').addEventListener('click', function () { audio(); setMute(!muted); });
-$('againBtn').addEventListener('click', function () { startMatch(G.cfg); });
-$('oPick').addEventListener('click', function () { openSel(G.cfg.mode); });
-$('oMenu').addEventListener('click', showMenu);
+$('againBtn').addEventListener('click', function () { if (isNet()) netAgain(); else startMatch(G.cfg); });
+$('oPick').addEventListener('click', function () { if (isNet()) { G.S = null; G.cfg = null; openLobby(); } else openSel(G.cfg.mode); });
+$('oMenu').addEventListener('click', function () { if (isNet()) netQuit(); else showMenu(); });
 
 // ---------------------------------------------------------------- picking ballers
 var SEL = { mode: 'bot', pick: [0, -1], ready: [false, false], act: 0 }, cards = [];
@@ -2832,6 +2918,323 @@ document.addEventListener('backroom:lang', function () {
 });
 KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
 
+// ---------------------------------------------------------------- online (Firebase Realtime Database, rooms/rs-<code>)
+// Two players to a room. The player who has been in the room longest is the host: their browser runs the whole match
+// (RSCore: ball physics, scoring, the clock) with its own keys for seat 0 and the guest's keys for seat 1, so the
+// score can never disagree. Each player writes only their own node rooms/rs-<code>/players/<uid>:
+//   n, c, x, z, h, ts   what the shared rules require (n name, c seat colour, x z h always 0, ts server time)
+//   j   join time        ch  their baller        rd  1 when ready in the lobby
+//   host only: cf { len, court, gold, clear } (the room's settings, from the host's menu); m, the match being played
+//     ({ id, seed, c: [baller, baller], len, court, gold, clear, gu: the guest's uid }); while it runs g, a snapshot
+//     of the match (about 16 a second), and e, what happened in the last 1.5 s (for sounds and words on screen)
+//   guest only: i (their key changes in the last 1.5 s, each [seq, time, bits]) and mi (the match they are in)
+// The host plays the guest's key changes back on its own clock through a NetSmooth.lag, so the gap between pressing
+// and letting go of Shoot stays as the guest pressed it; the guest draws everything from the snapshots, smoothed by a
+// second lag, and runs its own shot meter from its own keys.
+var FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM',
+  authDomain: 'rumblekarts.firebaseapp.com',
+  databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com',
+  projectId: 'rumblekarts',
+  storageBucket: 'rumblekarts.firebasestorage.app',
+  messagingSenderId: '910009166464',
+  appId: '1:910009166464:web:cb0f8872c8f06749fc9465'
+};
+var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+var NAME_KEY = 'rimshot:name', SEND_MS = 60, FRESH = 8000, KEEP_MS = 1500;
+var NET_BLOCKED = 'Couldn’t reach the game server. If you’re on a school or work network it may be blocking it; try another network, or play the bot.';
+var ST_C = ['stand', 'air', 'shoot', 'fake', 'swipe', 'lock', 'cross', 'dunk', 'hang', 'layup', 'down', 'getup', 'stumble'];
+var BM_C = ['hold', 'pass', 'shot', 'loose', 'dead'], PH_C = ['check', 'live', 'made', 'dead', 'over'], DK_C = ['one', 'two', 'wind', 'pump'];
+var STATS = ['pts', 'fga', 'fgm', 'tpa', 'tpm', 'dunks', 'stl', 'blk', 'reb', 'perf', 'tov'];
+var NET = { ready: false, uid: null, db: null, offset: 0, room: '', refs: null, j: 0, others: {}, host: null, amHost: false, pubT: 0, tickT: 0, rd: 0, m: null, mid: 0 };
+function netNow() { return Date.now() + NET.offset; }
+function isNet() { return !!(G.cfg && G.cfg.mode === 'online' && G.S && !G.demo); }
+function loadScript(src) { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = function () { rej(new Error(NET_BLOCKED)); }; document.head.appendChild(sc); }); }
+function withTimeout(p, ms, msg) { var t; return Promise.race([p, new Promise(function (_, rej) { t = setTimeout(function () { rej(new Error(msg)); }, ms); })]).finally(function () { clearTimeout(t); }); }
+function cleanName(n) { n = String(n || '').replace(/[^\w \-.'!?]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); return window.NameFilter ? NameFilter.clean(n) : n; }
+function cleanRoom(s) { return String(s || '').toLowerCase().replace(/^rs-/, '').replace(/[^a-z0-9-]/g, '').replace(/^-+/, '').slice(0, 17); }
+function myName() { return cleanName($('name').value) || 'Baller'; }
+function netMsg(id, t, err, v) { var m = $(id); m.textContent = t ? TX(t, v) : ''; m.classList.toggle('err', !!err); }
+function r2(v) { return Math.round((+v || 0) * 100) / 100; }
+function r3(v) { return Math.round((+v || 0) * 1000) / 1000; }
+function arr(v) { return v ? (Array.isArray(v) ? v : Object.values(v)) : []; }
+
+function netInit() {
+  if (NET.ready) return Promise.resolve();
+  var load = window.firebase && firebase.database ? Promise.resolve() :
+    loadScript(FIREBASE_SDK + 'firebase-app-compat.js').then(function () { return loadScript(FIREBASE_SDK + 'firebase-auth-compat.js'); }).then(function () { return loadScript(FIREBASE_SDK + 'firebase-database-compat.js'); });
+  return load.then(function () {
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    var a = firebase.auth();
+    return withTimeout(new Promise(function (r) { var un = a.onAuthStateChanged(function () { un(); r(); }); }).then(function () { return a.currentUser || a.signInAnonymously(); }), 25000, NET_BLOCKED);
+  }).then(function () {
+    NET.uid = firebase.auth().currentUser.uid; NET.db = firebase.database();
+    return new Promise(function (res) { setTimeout(res, 3000); NET.db.ref('.info/serverTimeOffset').once('value', function (sn) { NET.offset = sn.val() || 0; res(); }); });
+  }).then(function () { NET.ready = true; NET.db.ref('.info/serverTimeOffset').on('value', function (sn) { NET.offset = sn.val() || 0; }); });
+}
+function fresh(v) { return !!v && netNow() - (+v.ts || 0) < FRESH; }
+// the people in the room now, host (longest in the room) first
+function people() {
+  var a = [{ uid: NET.uid, j: NET.j, n: myName(), ch: save.c1, rd: NET.rd, me: true }];
+  for (var k in NET.others) { var v = NET.others[k]; if (fresh(v)) a.push({ uid: k, j: +v.j || +v.ts, n: cleanName(v.n) || 'Baller', ch: clamp(v.ch | 0, 0, CH.length - 1), rd: v.rd ? 1 : 0, v: v }); }
+  return a.sort(function (p, q) { return p.j - q.j || (p.uid < q.uid ? -1 : 1); }).slice(0, 2);
+}
+function nodeOf() {
+  var o = { n: myName(), c: SEAT[NET.amHost ? 0 : 1], x: 0, z: 0, h: 0, ts: Math.round(netNow()), j: NET.j, ch: save.c1, rd: NET.rd };
+  var on = isNet();
+  if (NET.amHost) {
+    o.cf = { len: save.len, court: save.court, gold: save.gold ? 1 : 0, clear: save.clear ? 1 : 0 };
+    if (NET.m) o.m = NET.m;
+    if (on && G.me === 0) {
+      o.g = packSnap(G.S);
+      var t0 = netNow() - KEEP_MS; NET.out = NET.out.filter(function (e) { return e.w >= t0; });
+      if (NET.out.length) o.e = NET.out;
+    }
+  } else if (on && G.me === 1) {
+    var t1 = netNow() - KEEP_MS; NET.myIn = NET.myIn.filter(function (e) { return e[1] >= t1; });
+    o.mi = NET.mid; if (NET.myIn.length) o.i = NET.myIn;
+  }
+  return o;
+}
+function netPublish() { if (NET.refs) NET.refs.me.set(nodeOf()).catch(function () {}); }
+
+function joinRoom() {
+  audio();
+  var code = cleanRoom($('room').value) || (['hoops', 'swish', 'brick', 'board', 'glass', 'court', 'rim'][(Math.random() * 7) | 0] + '-' + (100 + ((Math.random() * 900) | 0)));
+  $('room').value = code;
+  var nm = cleanName($('name').value); if (!nm) { nm = 'Baller' + (100 + ((Math.random() * 900) | 0)); } $('name').value = nm;
+  try { localStorage.setItem(NAME_KEY, nm); } catch (e) {}
+  netLeave();
+  $('joinRoom').disabled = true; netMsg('netMsg', 'Joining rs-{c}…', false, { c: code });
+  var room = 'rs-' + code;
+  netInit().then(function () {
+    return withTimeout(NET.db.ref('rooms/' + room + '/players').once('value'), 10000, NET_BLOCKED);
+  }).then(function (sn) {
+    var n = 0; sn.forEach(function (c) { if (c.key !== NET.uid && fresh(c.val())) n++; });
+    if (n >= 2) throw new Error(TX('That room already has two players. Try another code.'));
+    var ref = NET.db.ref('rooms/' + room);
+    NET.room = room; NET.others = {}; NET.amHost = false; NET.host = null; NET.rd = 0; NET.m = null; NET.mid = 0; NET.j = Math.round(netNow());
+    NET.refs = { players: ref.child('players'), me: ref.child('players/' + NET.uid) };
+    return withTimeout(NET.refs.me.set(nodeOf()), 10000, NET_BLOCKED).catch(function (e) {
+      NET.refs = null; throw e.message === NET_BLOCKED ? e : new Error(TX('The game server turned the room down ({e}).', { e: e.code || e.message }));
+    });
+  }).then(function () {
+    var r = NET.refs; r.me.onDisconnect().remove();
+    var up = function (sn) { if (sn.key !== NET.uid) onNode(sn.key, sn.val()); };
+    r.players.on('child_added', up); r.players.on('child_changed', up);
+    r.players.on('child_removed', function (sn) { delete NET.others[sn.key]; });
+    NET.pubT = setInterval(netPublish, SEND_MS);
+    NET.tickT = setInterval(netTick, 250);
+    try { history.replaceState(null, '', '#' + NET.room); } catch (e) {}
+    netMsg('netMsg', ''); openLobby(); netTick();
+  }).catch(function (err) { netLeave(); netMsg('netMsg', err && err.message || String(err), true); })
+    .then(function () { $('joinRoom').disabled = false; });
+}
+function netLeave() {
+  clearInterval(NET.pubT); clearInterval(NET.tickT);
+  if (NET.refs) { var r = NET.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+  NET.refs = null; NET.room = ''; NET.others = {}; NET.amHost = false; NET.host = null; NET.m = null; NET.rd = 0;
+  try { if (/^#rs-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+}
+function onNode(uid, v) {
+  if (!v || typeof v !== 'object') return;
+  NET.others[uid] = v;
+  var on = isNet();
+  // the guest: snapshots and events from the host
+  if (on && G.me === 1 && uid === NET.host && v.g && v.g.id === NET.mid) {
+    var ts = +v.ts || netNow();
+    if (NET.lagV.note(ts, netNow())) { NET.snaps.push(unpackSnap(v.g, ts)); if (NET.snaps.length > 40) NET.snaps.shift(); }
+    arr(v.e).forEach(function (e) { if (e && e.m === NET.mid && e.n > NET.evSeq) { NET.evSeq = e.n; NET.evQ.push(e); } });
+  }
+  // the host: the guest's keys
+  if (on && G.me === 0 && uid === NET.guest && v.mi === NET.mid) {
+    NET.lagIn.note(+v.ts || netNow(), netNow());
+    arr(v.i).forEach(function (e) { if (Array.isArray(e) && e[0] > NET.inSeq) { NET.inSeq = e[0]; NET.inQ.push(e); } });
+  }
+  // the guest: the host has started a match with us in it
+  if (uid === NET.host && !NET.amHost && v.m && v.m.gu === NET.uid && v.m.id !== NET.mid && (G.mode === 'lobby' || G.mode === 'over')) netBegin(v.m, 1);
+}
+function netTick() {
+  if (!NET.refs) return;
+  var pp = people(), wasHost = NET.amHost;
+  NET.host = pp[0].uid; NET.amHost = NET.host === NET.uid;
+  var opp = pp.length > 1 ? (pp[0].me ? pp[1] : pp[0]) : null;
+  if (isNet() && (G.mode === 'play' || G.mode === 'pause') && !G.S.over && (!opp || (G.me === 0 ? opp.uid !== NET.guest : NET.amHost !== wasHost || NET.amHost))) {
+    netEnd('Your opponent left the room.');
+    return;
+  }
+  if (NET.amHost && G.mode === 'lobby' && opp && opp.rd && NET.rd) {
+    NET.m = { id: Math.round(netNow()) % 1e9, seed: (Math.random() * 4294967296) >>> 0, c: [save.c1, opp.ch], len: save.len, court: save.court, gold: save.gold ? 1 : 0, clear: save.clear ? 1 : 0, gu: opp.uid };
+    netBegin(NET.m, 0);
+  }
+  if (G.mode === 'lobby') drawLobby(pp);
+}
+function netEnd(msg) { G.S = null; G.cfg = null; touchOff(); openLobby(); netMsg('lobMsg', msg, true); }
+
+// ---------- joining and the lobby ----------
+function openNet(msg, v) { G.mode = 'net'; showOnly('netOv'); bodyMode(true, false); netMsg('netMsg', msg || '', false, v); }
+function openLobby() {
+  if (!G.S || !G.demo) newDemo();
+  G.mode = 'lobby'; showOnly('lobby'); bodyMode(true, false); $('pRestart').hidden = false;
+  $('lobRoom').textContent = NET.room;
+  netMsg('lobMsg', ''); drawLobby(people());
+}
+function drawLobby(pp) {
+  for (var s = 0; s < 2; s++) {
+    var el = $('seat' + s), p = pp[s];
+    el.textContent = '';
+    var nm = document.createElement('span'), box = document.createElement('span'), rd = document.createElement('span');
+    nm.className = 'nm'; rd.className = 'rd'; box.style.minWidth = '0';
+    if (p) {
+      nm.textContent = p.n + (p.me ? ' (' + TX('you') + ')' : ''); nm.setAttribute('data-noi18n', '');
+      var tg = document.createElement('span'); tg.className = 'tg'; tg.textContent = CH[p.ch].n + ' · ' + TX(CH[p.ch].tag);
+      box.appendChild(nm); box.appendChild(document.createElement('br')); box.appendChild(tg);
+      rd.textContent = p.rd ? TX('Ready!') : TX('Picking…'); rd.classList.toggle('on', !!p.rd);
+    } else { nm.textContent = TX('Waiting for a player…'); box.appendChild(nm); }
+    el.appendChild(box); el.appendChild(rd);
+  }
+  var h = pp[0].me ? null : pp[0].v, cf = NET.amHost ? { len: save.len, court: save.court, gold: save.gold, clear: save.clear } : (h && h.cf) || null;
+  $('lobSet').textContent = cf ? [TX('{s} seconds', { s: cf.len | 0 }), TX(['Rooftop', 'Park', 'Gym'][clamp(cf.court | 0, 0, 2)]), TX(cf.gold ? 'Gold ball on' : 'Gold ball off'), TX(cf.clear ? 'Take it back on' : 'Take it back off')].join(' · ') + (NET.amHost ? ' ' + TX('(from your menu)') : '') : '';
+  [].forEach.call($('lpick').children, function (bt, i) { bt.classList.toggle('on', i === save.c1); });
+  $('readyBtn').textContent = NET.rd ? TX('Not ready') : TX('Ready');
+  if ($('lobMsg').classList.contains('err')) return;
+  if (pp.length < 2) netMsg('lobMsg', 'Send your friend the invite link, or the code {c}.', false, { c: NET.room });
+  else netMsg('lobMsg', NET.rd && !pp[pp[0].me ? 1 : 0].rd ? 'Waiting for the other player to be ready.' : NET.rd ? '' : 'Pick your baller, then press Ready.');
+}
+(function () {
+  var box = $('lpick');
+  CH.forEach(function (ch, i) {
+    var bt = document.createElement('button'); bt.type = 'button';
+    var b = document.createElement('span'); b.textContent = ch.n; b.setAttribute('data-noi18n', ''); bt.appendChild(b);
+    var sm = document.createElement('small'); sm.textContent = TX(ch.tag); bt.appendChild(sm);
+    bt.addEventListener('click', function () { audio(); save.c1 = i; store(); NET.rd = 0; netPublish(); drawLobby(people()); });
+    box.appendChild(bt);
+  });
+})();
+$('netGo').addEventListener('click', function () { openNet(); });
+$('netPlay').addEventListener('click', function () { openNet(); });
+$('netBack').addEventListener('click', showMenu);
+$('joinRoom').addEventListener('click', joinRoom);
+['name', 'room'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); joinRoom(); } }); });
+$('readyBtn').addEventListener('click', function () { audio(); NET.rd = NET.rd ? 0 : 1; netMsg('lobMsg', ''); netPublish(); netTick(); drawLobby(people()); });
+$('leaveBtn').addEventListener('click', function () { netLeave(); showMenu(); });
+$('copyLink').addEventListener('click', function () {
+  var u = location.origin + '/#' + NET.room;
+  var ok = function () { netMsg('lobMsg', 'Invite link copied.'); }, no = function () { netMsg('lobMsg', 'Invite link: {u}', false, { u: u }); };
+  try { navigator.clipboard.writeText(u).then(ok, no); } catch (e) { no(); }
+});
+try { $('name').value = cleanName(localStorage.getItem(NAME_KEY) || ''); } catch (e) {}
+
+// ---------- starting a match ----------
+function netBegin(m, me) {
+  var k0 = clamp(m.c[0] | 0, 0, CH.length - 1), k1 = clamp(m.c[1] | 0, 0, CH.length - 1), c0 = CH[k0], c1 = CH[k1];
+  if (k0 === k1) c1 = away(c1);
+  var pp = people(), opp = pp.filter(function (p) { return !p.me; })[0];
+  var names = me === 0 ? [myName(), opp ? opp.n : 'P2'] : [opp ? opp.n : 'P1', myName()];
+  G.cfg = { mode: 'online', len: [45, 60, 90].indexOf(m.len | 0) >= 0 ? m.len | 0 : 60, court: clamp(m.court | 0, 0, 2), gold: !!m.gold, clear: !!m.clear, c: [k0, k1], names: names };
+  G.demo = false; G.me = me;
+  G.S = R.newMatch({ chars: [c0, c1], len: G.cfg.len, gold: G.cfg.gold, clear: G.cfg.clear, bots: [null, null], seed: m.seed >>> 0 });
+  NET.mid = m.id; NET.rd = 0; NET.guest = me === 0 ? m.gu : null;
+  NET.out = []; NET.seq = 0; NET.inQ = []; NET.inSeq = 0; NET.gIn = 0; NET.lagIn = NetSmooth.lag();
+  NET.snaps = []; NET.lagV = NetSmooth.lag(); NET.evQ = []; NET.evSeq = 0; NET.myIn = []; NET.mySeq = 0; NET.lastBits = -1; NET.lm = null;
+  resetScene(); G.pr = { streak: 0, open: false }; G.lastTick = -1; G.res = null;
+  G.mode = 'play'; showOnly(null); bodyMode(false, true);
+  $('hud').hidden = false; $('prac').hidden = true; $('pRestart').hidden = true;
+  setT('nmA', c0.n); setT('nmB', c1.n);
+  G.intro = 1.7;
+  banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + SEAT[1] + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(TX('Online: {a} vs {b}', { a: names[0], b: names[1] })) + '</div>');
+  sfx('pass'); netPublish();
+}
+
+// ---------- the host: snapshots out, the guest's keys in ----------
+function packP(p) {
+  return [r3(p.x), r3(p.y), r2(p.vx), r2(p.vy), p.face < 0 ? -1 : 1, ST_C.indexOf(p.st), r3(p.t), p.gr ? 1 : 0, r3(p.heat), r2(p.hot), r3(p.relT), p.relQ | 0,
+    p.landT === undefined ? -1 : r3(p.landT), p.sh ? (p.sh.hot ? 2 : 1) : 0, p.dk ? DK_C.indexOf(p.dk.style) : -1, p.dk ? r3(p.dk.T) : 0, p.clr ? 1 : 0, p.dashT > 0 ? 1 : 0]
+    .concat(STATS.map(function (k) { return p[k] | 0; }));
+}
+function packSnap(S) {
+  var b = S.ball, lm = S.lastMade;
+  return { id: NET.mid, s: [r3(S.t), PH_C.indexOf(S.phase), r2(S.clock), r2(S.sc), S.score[0], S.score[1], (S.gold ? 1 : 0) | (S.sudden ? 2 : 0) | (S.buzz ? 4 : 0) | (S.over ? 8 : 0), S.winner, r2(S.slow), r2(S.rimShake || 0), S.poss,
+    lm ? lm.i : -1, lm ? lm.pts : 0, lm ? r3(lm.t) : 0],
+    p: [packP(S.P[0]), packP(S.P[1])],
+    b: [r3(b.x), r3(b.y), r2(b.vx), r2(b.vy), r2(b.rot % 6.2832), BM_C.indexOf(b.mode), b.hold, b.dr ? 1 : 0, b.hot ? 1 : 0, r2(b.net), b.by, b.made ? 1 : 0, b.floor ? 1 : 0, b.gold ? 1 : 0, r3(b.ph), b.side < 0 ? -1 : 1] };
+}
+function hostEvents(evs) {
+  var w = Math.round(netNow());
+  for (var k = 0; k < evs.length; k++) {
+    var e = {}, s = evs[k];
+    for (var q in s) if (s[q] != null && typeof s[q] !== 'object' && !(typeof s[q] === 'number' && !isFinite(s[q]))) e[q] = typeof s[q] === 'number' ? r3(s[q]) : s[q];
+    e.n = ++NET.seq; e.w = w; e.m = NET.mid; NET.out.push(e);
+  }
+}
+// the guest's keys for one host step, played back at playT on the guest's clock
+function guestIn(playT) {
+  var I = { l: 0, r: 0, sh: 0, shP: 0, stP: 0, spP: 0, dash: 0 }, bits = NET.gIn;
+  while (NET.inQ.length && NET.inQ[0][1] <= playT) {
+    var x = NET.inQ.shift()[2] | 0;
+    if (x & 8) I.shP = 1; if (x & 16) I.stP = 1; if (x & 32) I.spP = 1;
+    if (x & 64) I.dash = -1; if (x & 128) I.dash = 1;
+    bits = x & 7;
+  }
+  NET.gIn = bits;
+  I.l = bits & 1; I.r = (bits >> 1) & 1; I.sh = (bits >> 2) & 1;
+  if (I.shP) I.sh = 1;
+  if (I.l && I.r) I.l = I.r = 0;
+  return I;
+}
+
+// ---------- the guest: keys out, snapshots in ----------
+function guestKeys(dt) {
+  var P = G.S.P[1], I = inputFor(1); clearEdges();
+  var bits = (I.l ? 1 : 0) | (I.r ? 2 : 0) | (I.sh ? 4 : 0) | (I.shP ? 8 : 0) | (I.stP ? 16 : 0) | (I.spP ? 32 : 0) | (I.dash < 0 ? 64 : I.dash > 0 ? 128 : 0);
+  if (bits !== NET.lastBits) { NET.myIn.push([++NET.mySeq, Math.round(netNow()), bits]); NET.lastBits = bits & 7; }
+  // the guest's own shot meter runs on its own keys, so it shows the timing the host will use
+  var b = G.S.ball, lm = NET.lm;
+  if (I.shP && b.mode === 'hold' && b.hold === 1 && P.gr && P.st === 'stand' && !(lm && lm.on)) {
+    var toRim = C.rimX - P.x, ad = Math.abs(toRim), mv = Math.abs(P.vx) > 2.3 && (P.vx > 0) === (toRim > 0);
+    if (!(ad < 1.6 || P.x > C.rimX - 0.2 || (mv && ad <= P.dunkR + (P.dashT > 0 ? 0.6 : 0)) || (mv && ad < 2.7)))
+      NET.lm = { on: true, t0: G.T, hot: P.hot > 0, u: 0, t: 0 };
+  } else if (lm && lm.on && (!I.sh || G.T - lm.t0 > 1.2)) { lm.on = false; lm.u = (G.T - lm.t0) / apexOf(P); lm.t = 0; }
+  if (NET.lm && !NET.lm.on) NET.lm.t += dt;
+}
+function unpackSnap(g, ts) {
+  var o = { t: ts, s: arr(g.s), p: arr(g.p).map(arr), b: arr(g.b) };
+  if (o.p.length < 2) o.p = [[], []];
+  o.ax = +o.p[0][0] || 0; o.ay = +o.p[0][1] || 0; o.bx = +o.p[1][0] || 0; o.by = +o.p[1][1] || 0; o.kx = +o.b[0] || 0; o.ky = +o.b[1] || 0;
+  return o;
+}
+var VSAMP = {};
+function guestView() {
+  var S = G.S, L = NET.snaps, now = netNow();
+  var rt = L.length ? NET.lagV.time(now) : now, due = [];
+  // what happened, when its moment comes on the guest's (delayed) timeline
+  while (NET.evQ.length && (NET.evQ[0].w <= rt + 20 || NET.evQ[0].w < now - 3000)) due.push(NET.evQ.shift());
+  if (!L.length) { if (due.length) onEvents(due); return; }
+  NetSmooth.sample(L, rt, VSAMP, ['ax', 'ay', 'bx', 'by', 'kx', 'ky'], null, 150);
+  var s0 = L[0]; for (var i = 0; i < L.length; i++) if (L[i].t <= rt) s0 = L[i]; else break;
+  var a = s0.s, el = Math.max(0, Math.min(0.3, (rt - s0.t) / 1000)) * (a[8] > 0 ? 0.32 : 1);
+  S.t = (+a[0] || 0) + el; S.phase = PH_C[a[1]] || 'live'; S.clock = +a[2] || 0; S.sc = +a[3] || 0; S.score[0] = a[4] | 0; S.score[1] = a[5] | 0;
+  var fl = a[6] | 0; S.gold = !!(fl & 1); S.sudden = !!(fl & 2); S.buzz = !!(fl & 4); S.over = !!(fl & 8); S.winner = a[7] == null ? -1 : a[7] | 0;
+  S.slow = +a[8] || 0; S.rimShake = +a[9] || 0; S.poss = a[10] | 0;
+  S.lastMade = a[11] >= 0 ? { i: a[11] | 0, pts: a[12] | 0, t: +a[13] || 0 } : null;
+  for (var k = 0; k < 2; k++) {
+    var p = S.P[k], q = s0.p[k] || [];
+    p.x = k ? VSAMP.bx : VSAMP.ax; p.y = Math.max(0, k ? VSAMP.by : VSAMP.ay);
+    p.vx = +q[2] || 0; p.vy = +q[3] || 0; p.face = q[4] < 0 ? -1 : 1; p.st = ST_C[q[5]] || 'stand'; p.t = (+q[6] || 0) + el; p.gr = !!q[7];
+    p.heat = +q[8] || 0; p.hot = +q[9] || 0; p.relT = q[10] == null ? -1 : +q[10]; p.relQ = q[11] | 0; p.landT = q[12] < 0 || q[12] == null ? undefined : (+q[12] || 0) + el;
+    p.sh = q[13] ? { hot: q[13] === 2 } : null; p.dk = q[14] >= 0 ? { style: DK_C[q[14]], T: +q[15] || 0.7 } : null; p.clr = !!q[16]; p.dashT = q[17] ? 0.1 : 0;
+    for (var z = 0; z < STATS.length; z++) p[STATS[z]] = q[18 + z] | 0;
+  }
+  var b = S.ball, w = s0.b;
+  b.x = VSAMP.kx; b.y = VSAMP.ky; b.vx = +w[2] || 0; b.vy = +w[3] || 0; b.rot = +w[4] || 0; b.mode = BM_C[w[5]] || 'hold'; b.hold = w[6] | 0;
+  b.dr = !!w[7]; b.hot = !!w[8]; b.net = +w[9] || 0; b.by = w[10] == null ? -1 : w[10] | 0; b.made = !!w[11]; b.floor = !!w[12]; b.gold = !!w[13]; b.ph = +w[14] || 0; b.side = w[15] < 0 ? -1 : 1;
+  if (b.mode === 'hold' && (b.hold < 0 || b.hold > 1)) b.mode = 'loose';
+  if (due.length) onEvents(due);
+}
+// a rematch (back to the room, ready) and leaving, from the results or the pause menu
+function netAgain() { G.S = null; G.cfg = null; NET.rd = 1; openLobby(); netPublish(); netTick(); }
+function netQuit() { netLeave(); showMenu(); }
+
 // ---------------------------------------------------------------- the loop
 var lastNow = 0, slowT = 0, slowN = 0;
 function frame(now) {
@@ -2839,15 +3242,24 @@ function frame(now) {
   var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
   G.T += dt;
   pollPads();
-  var S = G.S, run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo);
-  if (run && G.intro > 0) { G.intro -= dt; run = false; }
+  var S = G.S, net = isNet(), run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || (net && G.mode === 'pause'));
+  if (run && G.intro > 0) { G.intro -= dt; run = false; if (net && G.me === 1) guestKeys(dt); }
   var rate = S && S.slow > 0 ? 0.32 : 1;
-  if (run) {
-    G.acc += dt * rate; var n = 0;
-    while (G.acc >= DT && n < 40) {
-      var i0 = G.demo ? null : inputFor(0), i1 = G.demo ? null : inputFor(1);
+  if (run && net && G.me === 1) {
+    // online guest: the host runs the match; draw it from the host's snapshots and send our keys
+    guestKeys(dt); guestView();
+    animUpdate(dt);
+    if (S.over) { G.overT += dt; if (G.mode === 'play' && G.overT > 2.1) showOver(); }
+  } else if (run) {
+    G.acc += dt * rate; var n = 0, nS = Math.min(40, Math.floor(G.acc / DT + 1e-9));
+    // online host: the guest's keys are played back on their own clock, step by step (see guestIn)
+    var playT = net && NET.lagIn ? NET.lagIn.time(netNow()) : 0;
+    while (n < nS) {
+      var i0, i1;
+      if (net) { var gi = guestIn(playT - (nS - 1 - n) * DT / rate * 1000), mine = G.mode === 'play' ? inputFor(0) : null; i0 = mine; i1 = gi; }
+      else { i0 = G.demo ? null : inputFor(0); i1 = G.demo ? null : inputFor(1); }
       R.step(S, i0, i1); clearEdges();
-      if (S.ev.length) { onEvents(S.ev); S.ev.length = 0; }
+      if (S.ev.length) { if (net) hostEvents(S.ev); onEvents(S.ev); S.ev.length = 0; }
       G.acc -= DT; n++;
     }
     if (n >= 40) G.acc = 0;
@@ -2872,12 +3284,17 @@ addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestA
 
 // a test hook for automated checks and screenshots (only under webdriver)
 if (TEST) window.__rs = { G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
-  ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; } };
+  NET: NET, ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; } };
 
 layout();
 buildGrid();
 setMute(muted);
 showMenu();
+// An invite (or a party launch) opens this page with #rs-<code>: fill in the room and point at the button.
+(function () {
+  var inv = /^#rs-([a-z0-9-]{1,17})$/.exec(location.hash);
+  if (inv) { $('room').value = inv[1]; openNet('You were invited to room rs-{c}. Press Play in room to join.', { c: inv[1] }); }
+})();
 requestAnimationFrame(frame);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { portraits(); });
 })();

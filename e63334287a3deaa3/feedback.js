@@ -29,7 +29,11 @@
  * on the Back Room and phone pages) scrolls to the box and puts the cursor in it; so does
  * window.BackRoomFeedback.open().
  *
- * Loaded with data-list-only (as the admin page does), it only shares the game list.
+ * Any element with data-bring-back (the end of the games on the Back Room and phone pages) gets the small "Ask for a
+ * game back" form: pick an archived game (ARCHIVED below), optionally say what to change, and it's sent as an ordinary
+ * note with kind 'idea', game = the archived folder and the sealed message starting "Bring back: " (see mountBack).
+ *
+ * Loaded with data-list-only (as the admin page does), it only shares the game lists.
  */
 (function () {
   var CFG = { apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM', authDomain: 'rumblekarts.firebaseapp.com', projectId: 'rumblekarts' };
@@ -44,8 +48,25 @@
     ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Coil'], ['trivium', 'Trivium'],
     ['showdown', 'Showdown'], ['chromaflage', 'Chromaflage'], ['spire', 'Spire'], ['turbo-trail', 'Turbo Trail'],
     ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Odd One Out'], ['tumble-trials', 'Tumble Trials'],
-    ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Lanternhold'], ['hush-pools', 'Blackwade'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putterby'], ['kerfuffle', 'Kerfuffle'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
+    ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Lanternhold'], ['hush-pools', 'Blackwade'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putterby'], ['kerfuffle', 'Kerfuffle'], ['fairwild', 'Fairwild'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
   ];
+  // Archived Back Room games (README: Archived Back Room games), by folder, with 'p' on the daily puzzles. The "Ask for a
+  // game back" form at the end of the games (any element with data-bring-back) lists them, and the admin page names
+  // notes about them from here. They're kept out of GAMES, so the admin page's stats are unchanged. When a game comes
+  // back, take its row out of here (and add it to GAMES if it's a game, not a daily puzzle).
+  var ARCHIVED = [
+    ['abyssal', 'Abyssal'], ['flickerwood', 'Flickerwood'], ['hail-mary', 'Hail Mary'], ['halfsky', 'Halfsky'],
+    ['kartwheel', 'Kartwheel'], ['patchwork-tower', 'Patchwork Tower'], ['quarry', 'Quarry'], ['starhop', 'Starhop'],
+    ['tidewick', 'Tidewick'],
+    ['back-four', 'Back Four', 'p'], ['crossbar', 'Crossbar', 'p'], ['crosslet', 'Crosslet', 'p'], ['deadline-day', 'Deadline Day', 'p'],
+    ['forkful', 'Forkful', 'p'], ['fourcast', 'Fourcast', 'p'], ['journeyman', 'Journeyman', 'p'], ['outline', 'Outline', 'p'],
+    ['overland', 'Overland', 'p'], ['poopdle', 'Poopdle', 'p'], ['quartets', 'Quartets', 'p'], ['scout-report', 'Scout Report', 'p'],
+    ['sleight', 'Sleight', 'p'], ['stat-duel', 'Stat Duel', 'p'], ['teamsheet', 'Teamsheet', 'p'], ['top-bins', 'Top Bins', 'p'],
+    ['unfurl', 'Unfurl', 'p'], ['warmer', 'Warmer', 'p']
+  ];
+  // A request from that form is an ordinary note (kind 'idea', game = the archived folder) whose sealed message starts
+  // with this, so the admin page can mark and filter it.
+  var BACK = 'Bring back: ';
   var KINDS = [['idea', 'Idea or change'], ['bug', 'Bug'], ['other', 'Something else']];
   var MAX = { msg: 1000, name: 40, contact: 80, page: 200 };
   var GAP = 60e3, PER_DAY = 5;
@@ -62,11 +83,18 @@
       'Suggestions aren\'t switched on yet. They still have to be turned on, so nothing was sent. Your message is kept here; try again another day.':
         'Las sugerencias todavía no están activadas. Todavía hay que activarlas, así que no se envió nada. Tu mensaje queda guardado aquí; inténtalo otro día.',
       'Too many people are signing in right now. Wait a minute and try again.': 'Hay demasiada gente iniciando sesión ahora. Espera un minuto y vuelve a intentarlo.',
-      'Couldn\'t send it. Check your connection and try again.': 'No se pudo enviar. Revisa tu conexión y vuelve a intentarlo.'
+      'Couldn\'t send it. Check your connection and try again.': 'No se pudo enviar. Revisa tu conexión y vuelve a intentarlo.',
+      'Ask for a game back': 'Pedir que vuelva un juego', 'Miss a game we took away? Ask for it back': '¿Extrañas un juego que quitamos? Pide que vuelva',
+      'Pick a game': 'Elige un juego', 'Games': 'Juegos', 'Daily puzzles': 'Puzles diarios', 'Ask for it back': 'Pedir que vuelva',
+      'Anything you\'d change in it? (optional)': '¿Algo que le cambiarías? (opcional)', 'Pick a game first.': 'Primero elige un juego.',
+      'Ask for another': 'Pedir otro'
     });
   })(0);
 
-  window.BackRoomFeedback = { games: GAMES.map(function (g) { return g.slice(); }), kinds: KINDS.map(function (k) { return k.slice(); }) };
+  window.BackRoomFeedback = {
+    games: GAMES.map(function (g) { return g.slice(); }), kinds: KINDS.map(function (k) { return k.slice(); }),
+    archived: ARCHIVED.map(function (g) { return g.slice(); }), backPrefix: BACK
+  };
   var me = document.currentScript;
   var BASE = (me && me.src ? new URL(me.src, location.href).pathname : '/e63334287a3deaa3/feedback.js').replace(/[^/]*$/, '');
   if (me && me.hasAttribute('data-list-only')) return;
@@ -89,6 +117,19 @@
     var a = sentTimes(); a.push(Date.now()); memSent = a.slice(-PER_DAY);
     store('fbk:sent', JSON.stringify(memSent));
   }
+  // The manners check shared by the box, the bring-back form and send(): '' when a note may go now, else why not.
+  function tooSoon() {
+    var t = sentTimes(), now = Date.now();
+    if (t.length >= PER_DAY) return 'That\'s ' + PER_DAY + ' notes from this browser today. Thanks! Try again tomorrow.';
+    if (t.length && now - t[t.length - 1] < GAP) return 'You just sent one. Wait ' + Math.ceil((GAP - (now - t[t.length - 1])) / 1000) + ' seconds and try again.';
+    return '';
+  }
+  function failText(err) {
+    var c = (err && err.code) || '';
+    if (c === 'denied') return 'Suggestions aren\'t switched on yet. They still have to be turned on, so nothing was sent. Your message is kept here; try again another day.';
+    if (c === 'busy') return 'Too many people are signing in right now. Wait a minute and try again.';
+    return 'Couldn\'t send it. Check your connection and try again.';
+  }
   function cut(s, n) {
     s = String(s || '').replace(/\r\n?/g, '\n').trim();
     if (s.length > n) { s = s.slice(0, n); if (/[\ud800-\udbff]$/.test(s)) s = s.slice(0, -1); s = s.trim(); }
@@ -96,6 +137,7 @@
   }
 
   function start() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bring-back]'), mountBack);
     if (document.getElementById('fbk')) return;
     var host = document.getElementById('home') || document.querySelector('.wrap');
     if (!host) return;
@@ -180,9 +222,8 @@
       if (send.disabled) return;
       var text = cut(ta.value, MAX.msg);
       if (!text || (preset && text === cut(preset, MAX.msg))) { say('Write a few words first.', true); ta.value = ''; count(); ta.focus(); show(); return; }
-      var t = sentTimes(), now = Date.now();
-      if (t.length >= PER_DAY) { say('That\'s ' + PER_DAY + ' notes from this browser today. Thanks! Try again tomorrow.', true); show(); return; }
-      if (t.length && now - t[t.length - 1] < GAP) { say('You just sent one. Wait ' + Math.ceil((GAP - (now - t[t.length - 1])) / 1000) + ' seconds and try again.', true); show(); return; }
+      var soon = tooSoon();
+      if (soon) { say(soon, true); show(); return; }
       var doc = { msg: text, game: 'other', kind: 'other', name: '', contact: '', page: String(location.pathname || '/').slice(0, MAX.page) };
       send.disabled = true; send.textContent = 'Sending…'; say('');
       submit(doc).then(function () {
@@ -190,10 +231,7 @@
         ta.value = ''; count();
         form.hidden = true; done.hidden = false; done.querySelector('.fbk-again').focus({ preventScroll: true });
       }, function (err) {
-        var c = (err && err.code) || '';
-        if (c === 'denied') say('Suggestions aren\'t switched on yet. They still have to be turned on, so nothing was sent. Your message is kept here; try again another day.', true);
-        else if (c === 'busy') say('Too many people are signing in right now. Wait a minute and try again.', true);
-        else say('Couldn\'t send it. Check your connection and try again.', true);
+        say(failText(err), true);
       }).then(function () { send.disabled = false; send.textContent = 'Send'; show(); });
     });
 
@@ -274,15 +312,103 @@
     throw fail(r.status === 403 ? 'denied' : r.status === 429 ? 'busy' : 'net');
   }
 
-  // For other scripts (school.js's "Add your school"): send one note the same way the box does, with the same limits.
-  // Resolves when it's saved; rejects with err.code 'limit' (too many notes), 'denied', 'busy' or 'net'.
-  window.BackRoomFeedback.send = function (text) {
-    var msg = cut(text, MAX.msg), t = sentTimes(), now = Date.now();
+  // For other scripts (school.js's "Add your school", the shop, the bring-back form): send one note the same way the
+  // box does, with the same limits. send('text') files it under game and kind 'other'; send({ game, kind, msg }) files
+  // it under a game folder from GAMES or ARCHIVED and a kind from KINDS (anything else becomes 'other').
+  // Resolves when it's saved; rejects with err.code 'empty', 'limit' (too many notes), 'denied', 'busy' or 'net'.
+  function known(list, v) { return list.some(function (x) { return x[0] === v; }); }
+  window.BackRoomFeedback.send = function (note) {
+    var o = note && typeof note === 'object' ? note : { msg: note };
+    var msg = cut(o.msg, MAX.msg);
     if (!msg) return Promise.reject(fail('empty'));
-    if (t.length >= PER_DAY || (t.length && now - t[t.length - 1] < GAP)) return Promise.reject(fail('limit'));
-    return submit({ msg: msg, game: 'other', kind: 'other', name: '', contact: '', page: String(location.pathname || '/').slice(0, MAX.page) })
+    if (tooSoon()) return Promise.reject(fail('limit'));
+    var game = known(GAMES, o.game) || known(ARCHIVED, o.game) ? o.game : 'other';
+    var kind = known(KINDS, o.kind) ? o.kind : 'other';
+    return submit({ msg: msg, game: game, kind: kind, name: '', contact: '', page: String(location.pathname || '/').slice(0, MAX.page) })
       .then(function () { noteSent(); });
   };
+
+  // ---- "Ask for a game back": a small form in any element with data-bring-back (the end of the games on the Back
+  // Room and phone pages, inside their "Want more games?" note, so Edit layout moves them together). Pick an archived
+  // game, optionally say what to change, and it goes as one note through send(): kind 'idea', game = the folder, and the
+  // sealed message "Bring back: <name>", plus "Changes: ..." on the next line. Same limits as the box.
+  function mountBack(host) {
+    if (!host || host.hasAttribute('data-bb-ready')) return;
+    host.setAttribute('data-bb-ready', '');
+    if (!document.getElementById('brb-css')) {
+      var css = document.createElement('style'); css.id = 'brb-css';
+      css.textContent =
+        '.brb{flex:1 0 100%;min-width:0;margin-top:2px;padding-top:12px;border-top:1px solid var(--line,#d3dad2);color:var(--ink,#16201b);font-family:var(--body,system-ui,sans-serif);font-size:14px;line-height:1.45}' +
+        '.brb *{box-sizing:border-box}.brb [hidden]{display:none!important}' +
+        '.brb form{display:grid;gap:8px;margin:0}' +
+        '.brb-lab{margin:0;font-family:var(--mono,monospace);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#4a5751)}' +
+        '.brb-row{display:flex;flex-wrap:wrap;gap:8px}' +
+        '.brb select{flex:1 1 200px;min-width:0;min-height:40px;font:inherit;font-size:16px;color:var(--ink,#16201b);background:var(--panel,#fff);border:1px solid var(--line,#d3dad2);border-radius:999px;padding:6px 14px}' +
+        '.brb textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.4;color:var(--ink,#16201b);background:var(--panel,#fff);border:1px solid var(--line,#d3dad2);border-radius:12px;padding:8px 12px;height:64px;resize:vertical}' +
+        '.brb textarea::placeholder{color:var(--ink-2,#4a5751);opacity:.75}' +
+        '.brb select:focus-visible,.brb textarea:focus{outline:2px solid var(--accent,#1d6a4b);outline-offset:0;border-color:transparent}' +
+        '.brb button{flex:0 0 auto;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line,#d3dad2);background:transparent;color:var(--ink,#16201b);font:600 14px/1 var(--body,system-ui,sans-serif);cursor:pointer}' +
+        '.brb button:hover{border-color:var(--ink-3,#7a857f)}.brb button[disabled]{opacity:.6;cursor:default}' +
+        '.brb-msg{margin:0;font-size:13px;color:var(--ink-2,#4a5751);overflow-wrap:anywhere}.brb-msg:empty{display:none}.brb-msg.err{color:var(--down,#b42318)}' +
+        '.brb-done{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.brb-done p{margin:0;flex:1 1 220px;color:var(--ink-2,#4a5751)}.brb-done b{color:var(--accent,#1d6a4b)}' +
+        '@media (max-width:560px){.brb button{flex:1 1 100%}}';
+      document.head.appendChild(css);
+    }
+    // Inside the flex "Want more games?" note, the form takes a line of its own under it.
+    if (host.parentNode && host.parentNode.nodeType === 1 && /flex/.test(getComputedStyle(host.parentNode).display)) host.parentNode.style.flexWrap = 'wrap';
+    host.classList.add('brb');
+    host.setAttribute('role', 'region'); host.setAttribute('aria-label', 'Ask for a game back');
+    var T = function (en) { return window.BackRoomLang ? BackRoomLang.t(en) : en; };
+    var opts = function (p) {
+      return ARCHIVED.filter(function (g) { return !!g[2] === p; }).map(function (g) { return '<option value="' + g[0] + '">' + g[1] + '</option>'; }).join('');
+    };
+    host.innerHTML =
+      '<form novalidate>' +
+        '<label class="brb-lab" for="brb-g">Miss a game we took away? Ask for it back</label>' +
+        '<div class="brb-row"><select id="brb-g" name="game" data-noi18n><option value="">Pick a game</option>' +
+          '<optgroup data-l="Games">' + opts(false) + '</optgroup><optgroup data-l="Daily puzzles">' + opts(true) + '</optgroup></select>' +
+          '<button type="submit" class="brb-send" data-noi18n>Ask for it back</button></div>' +
+        '<textarea name="msg" rows="2" maxlength="' + (MAX.msg - 60) + '" placeholder="Anything you\'d change in it? (optional)" hidden></textarea>' +
+        '<p class="brb-msg" role="status" aria-live="polite" data-noi18n></p>' +
+      '</form>' +
+      '<div class="brb-done" hidden><p><b>Thanks!</b> We\'ll read it.</p><button type="button" class="brb-again">Ask for another</button></div>';
+    var form = host.querySelector('form'), done = host.querySelector('.brb-done');
+    var sel = form.elements.game, ta = form.elements.msg, send = host.querySelector('.brb-send'), msg = host.querySelector('.brb-msg');
+    // The game names are left alone (data-noi18n on the menu); its few words, the button and the messages are put in
+    // the player's language here, again when they switch it.
+    var first = sel.options[0], groups = sel.querySelectorAll('optgroup'), last = null;
+    function words() {
+      first.textContent = T('Pick a game'); send.textContent = send.disabled ? T('Sending…') : T('Ask for it back');
+      Array.prototype.forEach.call(groups, function (g) { g.label = T(g.getAttribute('data-l')); });
+      if (last) msg.textContent = T(last);
+    }
+    function say(t, err) { last = t || null; msg.textContent = t ? T(t) : ''; msg.classList.toggle('err', !!err); }
+    words(); document.addEventListener('backroom:lang', words);
+    // An unsent request is kept (localStorage fbk:back) like the box's draft.
+    try { var d = JSON.parse(store('fbk:back') || 'null'); if (d && known(ARCHIVED, d.g)) { sel.value = d.g; ta.value = String(d.m || '').slice(0, MAX.msg - 60); } } catch (e) {}
+    function keep() { store('fbk:back', sel.value || ta.value ? JSON.stringify({ g: sel.value, m: ta.value.slice(0, MAX.msg - 60) }) : null); }
+    function showTa() { ta.hidden = !sel.value && !ta.value; }
+    showTa();
+    sel.addEventListener('change', function () { keep(); showTa(); say(''); });
+    ta.addEventListener('input', function () { keep(); if (msg.classList.contains('err')) say(''); });
+    host.querySelector('.brb-again').addEventListener('click', function () { done.hidden = true; form.hidden = false; say(''); sel.focus(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (send.disabled) return;
+      var g = ARCHIVED.filter(function (x) { return x[0] === sel.value; })[0];
+      if (!g) { say('Pick a game first.', true); sel.focus(); return; }
+      var soon = tooSoon(); if (soon) { say(soon, true); return; }
+      var more = cut(ta.value, MAX.msg - 60);
+      send.disabled = true; words(); say('');
+      window.BackRoomFeedback.send({ game: g[0], kind: 'idea', msg: BACK + g[1] + (more ? '\nChanges: ' + more : '') }).then(function () {
+        sel.value = ''; ta.value = ''; store('fbk:back', null); showTa();
+        form.hidden = true; done.hidden = false; done.querySelector('.brb-again').focus({ preventScroll: true });
+      }, function (err) {
+        say(err && err.code === 'limit' ? (tooSoon() || failText(err)) : failText(err), true);
+      }).then(function () { send.disabled = false; words(); });
+    });
+  }
+  window.BackRoomFeedback.mountBack = mountBack;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

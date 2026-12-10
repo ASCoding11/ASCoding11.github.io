@@ -137,6 +137,7 @@ tr.prow .bra-tier{margin-left:6px;vertical-align:1px}
 .act i.t{outline:1px solid var(--ink)}
 .actl{display:flex;justify-content:space-between;max-width:480px;font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-top:4px}
 .badge.ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.badge.back{color:var(--ink);border-color:var(--ink)}
 .text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:15px;line-height:1.5;max-height:24em;overflow:auto}
 .from{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;gap:4px 12px}
 .from b{color:var(--ink);font-weight:600}
@@ -360,9 +361,13 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   var GAME={},KIND={};
   info.games.forEach(function(g){GAME[g[0]]=g[1]});
   info.kinds.forEach(function(k){KIND[k[0]]=k[1]});
-  // Feedback notes name their game by folder; the archived games keep their names here.
+  // Feedback notes name their game by folder; the archived games keep their names here (feedback.js's archived list).
   var SITE=Object.assign({'starhop':'Starhop','quarry':'Quarry','kartwheel':'Kartwheel','abyssal':'Abyssal','hail-mary':'Hail Mary','spire':'Spire'},GAME);
+  (info.archived||[]).forEach(function(g){if(!SITE[g[0]])SITE[g[0]]=g[1]});
   delete SITE.other;
+  // Requests from the "Ask for a game back" form start their sealed message with this; they get a Bring back badge and a Kind filter.
+  var BACK=info.backPrefix||'Bring back: ';
+  function isBack(r){return typeof r.msg==='string'&&r.msg.indexOf(BACK)===0}
 
   // ---------- Helpers ----------
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -1528,9 +1533,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     g.textContent='';k.textContent='';
     opt(g,'all','All games');
     var seen={};info.games.forEach(function(x){seen[x[0]]=1;opt(g,x[0],x[1])});
-    F.rows.forEach(function(r){if(!seen[r.game]){seen[r.game]=1;opt(g,r.game,r.game)}});
-    opt(k,'all','All kinds');info.kinds.forEach(function(x){opt(k,x[0],x[1])});
-    g.value=seen[gv]?gv:'all';k.value=KIND[kv]?kv:'all';
+    F.rows.forEach(function(r){if(!seen[r.game]){seen[r.game]=1;opt(g,r.game,SITE[r.game]||r.game)}});
+    opt(k,'all','All kinds');info.kinds.forEach(function(x){opt(k,x[0],x[1])});opt(k,'back','Bring back requests');
+    g.value=seen[gv]?gv:'all';k.value=KIND[kv]||kv==='back'?kv:'all';
   }
   function renderFb(){
     var gv=$('fGame').value,kv=$('fKind').value,showDone=$('fDone').checked,list=$('fList');
@@ -1539,7 +1544,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     $('fSum').textContent=F.rows.length?(open+' open · '+(F.rows.length-open)+' done'+(F.rows.length>=FB_CAP?' (newest '+FB_CAP+')':'')+(hiddenRows?' · '+hiddenRows+' hidden':'')):'';
     $('fUnhide').hidden=!nh;$('fUnhide').textContent='Show hidden senders ('+nh+')';
     var shown=F.rows.filter(function(r){
-      return !(r.uid&&hiddenSenders[r.uid])&&(gv==='all'||r.game===gv)&&(kv==='all'||r.kind===kv)&&(showDone||!r.done);
+      return !(r.uid&&hiddenSenders[r.uid])&&(gv==='all'||r.game===gv)&&(kv==='all'||(kv==='back'?isBack(r):r.kind===kv))&&(showDone||!r.done);
     }).sort(function(a,b){return (a.done-b.done)||((b.ts||0)-(a.ts||0))});
     list.textContent='';
     if(!shown.length){list.appendChild(el('li','empty-l',F.rows.length?(open||showDone?'Nothing matches these filters.':'All done. Nothing open.'):'No feedback yet.'));return}
@@ -1550,6 +1555,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
       var meta=el('div','meta');
       meta.appendChild(el('span','badge '+(KIND[r.kind]?r.kind:''),KIND[r.kind]||r.kind));
       meta.appendChild(el('b',null,GAME[r.game]||SITE[r.game]||r.game));
+      if(isBack(r))meta.appendChild(el('span','badge back','Bring back'));
       meta.appendChild(timeEl(r.ts));
       if(r.done)meta.appendChild(el('span','badge ok','Done'));
       if(!r.sealed){var ns=el('span','badge','Not sealed');ns.title='Sent before notes were sealed: anyone signed in can read this one.';meta.appendChild(ns)}

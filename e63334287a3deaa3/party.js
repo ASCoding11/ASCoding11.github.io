@@ -161,7 +161,12 @@
     { k: 'dw', n: 'Deepword', d: 'deepword', max: 12, nk: 'deepword-name' },
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', max: 12, nk: 'pufferparty:name' },
     { k: 'qg', n: 'Putterby', d: 'putterby', max: 8, nk: 'putterby:name' },
-    { k: 'kf', n: 'Kerfuffle', d: 'kerfuffle', max: 4, nk: 'kerfuffle:name' }
+    { k: 'kf', n: 'Kerfuffle', d: 'kerfuffle', max: 4, nk: 'kerfuffle:name' },
+    { k: 'gk', n: 'Glidepuck', d: 'glidepuck', max: 2, nk: 'glidepuck:name' },
+    { k: 'td', n: 'Tread Duel', d: 'tread-duel', max: 2, nk: 'tread-duel:name' },
+    { k: 'rg', n: 'Ringout', d: 'ringout', max: 2, nk: 'ringout:name' },
+    { k: 'vb', n: 'Sandspike', d: 'sandspike', max: 2, nk: 'sandspike:name' },
+    { k: 'rs', n: 'Rimshot', d: 'rimshot', max: 2, nk: 'rimshot:name' }
   ];
   var COLORS = ['#1D6A4B', '#C0562F', '#3E5BA9', '#9A3F8F', '#B07A12', '#2A8A8A', '#B42318', '#5B6B2E'];
 

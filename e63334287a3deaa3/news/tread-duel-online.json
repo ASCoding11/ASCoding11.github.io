@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Tread Duel: play a friend online",
+  "cover": "Play online now",
+  "tags": ["Tread Duel"],
+  "items": [
+    "Tread Duel has an Online mode: make a room, send a friend the invite link and duel one on one from two computers or phones.",
+    "The host picks the arena, the rounds to win and whether pickups are on, and can start a rematch straight from the results.",
+    "Your keys, controllers and the phone stick and Fire button all work online, and the bot and 2 Players modes are just as before."
+  ],
+  "es": {
+    "Tread Duel: play a friend online": "Tread Duel: juega en línea contra un amigo",
+    "Play online now": "Ya se juega en línea",
+    "Tread Duel": "Tread Duel",
+    "Tread Duel has an Online mode: make a room, send a friend the invite link and duel one on one from two computers or phones.": "Tread Duel tiene modo En línea: crea una sala, mándale a un amigo el enlace de invitación y enfréntense uno contra uno desde dos computadoras o teléfonos.",
+    "The host picks the arena, the rounds to win and whether pickups are on, and can start a rematch straight from the results.": "El anfitrión elige la arena, las rondas para ganar y si hay objetos, y puede empezar la revancha desde los resultados.",
+    "Your keys, controllers and the phone stick and Fire button all work online, and the bot and 2 Players modes are just as before.": "Tus teclas, los mandos y la palanca y el botón de disparo del teléfono funcionan en línea, y los modos contra el bot y 2 jugadores siguen igual."
+  }
+}

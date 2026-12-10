@@ -1,0 +1,22 @@
+{
+  "kind": "feature",
+  "title": "Rimshot: play online, and shots that need good timing",
+  "cover": "Play online now",
+  "tags": ["Rimshot", "Online 1v1"],
+  "items": [
+    "Play Rimshot one on one with a friend online: make a room and send them the link, on a computer or a phone.",
+    "The green band on the shot meter is much thinner, and only a release inside it is close to a sure thing.",
+    "Let go early or late and the shot usually comes up short; long shots and a hand in your face make it harder still.",
+    "Layups can miss now too, and the bots shoot by the same rules, so every level is still a fair game."
+  ],
+  "es": {
+    "Rimshot: play online, and shots that need good timing": "Rimshot: juega en línea, y tiros que piden buen tiempo",
+    "Play online now": "Ya se juega en línea",
+    "Rimshot": "Rimshot",
+    "Online 1v1": "En línea 1 contra 1",
+    "Play Rimshot one on one with a friend online: make a room and send them the link, on a computer or a phone.": "Juega Rimshot uno contra uno con un amigo en línea: crea una sala y mándale el enlace, en computadora o en celular.",
+    "The green band on the shot meter is much thinner, and only a release inside it is close to a sure thing.": "La franja verde del medidor de tiro es mucho más finita, y solo un lanzamiento dentro de ella es casi seguro.",
+    "Let go early or late and the shot usually comes up short; long shots and a hand in your face make it harder still.": "Si sueltas antes o después de tiempo, el tiro suele quedarse corto; los tiros de lejos y una mano en la cara lo complican todavía más.",
+    "Layups can miss now too, and the bots shoot by the same rules, so every level is still a fair game.": "Ahora las bandejas también pueden fallar, y los bots tiran con las mismas reglas, así que cada nivel sigue siendo un partido justo."
+  }
+}
