@@ -1,0 +1,143 @@
+# Slickwater: design and code contract
+
+Slickwater is an original open-world driving and getaway game set in an invented port city of the same name. It is
+in the genre of open-city crime games, and it must stay its own thing: its own name, city, map, characters, vehicles,
+police force (the Harbor Patrol), HUD design and words. Nothing from any existing game is copied: no names, no map
+shapes, no star meter, no fonts, no sounds. Vehicles carry no real maker names or badges. The tone is light: chases,
+deliveries and getaways. Nobody dies on screen: people who are hit tumble, get up and run; the player is "knocked
+out" or "caught", never killed. No gore, no real-world symbols.
+
+This file is the contract between the game's files. `js/core.js`, `js/city.js`, `js/render.js`, `js/input.js` and
+`js/main.js` are the skeleton: read them before writing anything, they are short and their comments are the API.
+
+## Stack and rules
+
+- three.js r187 with the site's r128 compatibility layer (`/lib/three/README.md`), one global `THREE`, plain
+  `<script>` files, no modules, no build step, no other library. Write three.js the r128 way: `SW.lin(hex)` for
+  every colour (colours are authored in sRGB in `SW.PAL` and used in linear light), `outputEncoding`, no
+  `colorSpace`, no `three/addons`.
+- Everything is made in code. No model, texture or sound files.
+- One namespace, `window.SW`. Each file is one IIFE that adds its part (`SW.vehicles`, `SW.traffic`, ...) and
+  registers a system with `SW.system({ name, order, init, reset, step, frame })`.
+- Every feel number lives in `SW.TUNING` with its unit in a comment. A file adds its own block
+  (`SW.TUNING.vehicle = {...}`) at load; the shared blocks are in `core.js`.
+- Colours come only from `SW.PAL`. Add a key there if one is missing (say so in your report), never a bare hex.
+- No allocation in `step` or `frame`: reuse vectors and arrays, pool anything that comes and goes.
+- Never change the number of lights at run time. Shadows come from the one sun (`SW.R.sun`).
+- Few materials: `SW.R.mat('palKey')` gives a shared flat-shaded material; `SW.R.vc` is the shared vertex-coloured
+  material for merged geometry. Repeated things use `THREE.InstancedMesh`.
+- Each system must work with any other system missing (`?only=stream,player`): check `SW.vehicles && ...` before
+  using another system, and talk through events where you can.
+- Gameplay never reads rendered meshes. Collision, sight and navigation come from `SW.city`.
+
+## Coordinates
+
+Metres, Y up, flat ground at y = 0. The world is the square (0, 0) to (`SW.city.W`, `SW.city.W`), 976 m a side.
+Heading `yaw`: 0 faces +Z and the forward vector is `(sin yaw, 0, cos yaw)`; an `Object3D` with `rotation.y = yaw`
+has local +Z forward. The right-hand side of a heading is `(-cos yaw, 0, sin yaw)`. Build models facing +Z.
+
+## Frame budget (60 fps on a school laptop, 16.6 ms a frame; aim for 12 ms)
+
+| System | Budget a frame | Hard caps |
+|---|---|---|
+| Rendering | 7 ms, at most 200 draw calls and 250k triangles in view | fog hides the load edge |
+| City streaming | 1.5 ms of building work a frame | load 2 chunks out, keep 3 |
+| Vehicles | 1 ms | 18 live cars (10 on Low), 7 with full physics |
+| Traffic and people | 1.5 ms | 28 people (14 on Low) |
+| Heat and patrol | 0.5 ms | 4 patrol cars |
+| HUD | 0.5 ms; DOM writes only when a value changes; minimap redrawn at most 10 times a second | |
+
+These are targets to be replaced by measurements once the game runs on real hardware.
+
+## Shared state and who owns it
+
+| State | Owner | Shape |
+|---|---|---|
+| `SW.state`, `SW.time`, `SW.game` | main.js | `'boot' 'title' 'play' 'pause' 'caught' 'down'`; `SW.game.start() pause() resume() quit() end(why) respawn()` |
+| `SW.city` | city.js | data and queries: see that file |
+| `SW.R` | render.js | `renderer, scene, camera, sun, mat(), vc, follow(x, z), draw()` |
+| `SW.input` | input.js | `axis() held() pressed() look() set() addLook()` |
+| `SW.player` | player.js | `{ pos: Vector3, yaw, vel: Vector3, mode: 'foot' or 'car', vehicle: veh or null, health, cash, camYaw, camPitch }` |
+| `SW.vehicles` | vehicle.js | `{ TYPES, list, spawn(), remove(), enter(), exit(), nearest() }` |
+| `SW.traffic` | traffic.js | `{ count, density }` |
+| `SW.peds` | peds.js | `{ list, nearby(x, z, r, out), witnesses(x, z, r, out) }` |
+| `SW.heat` | heat.js | `{ level, state, zone: {x, z, r}, seen, units, suppress(on), add(n, x, z), clear() }` |
+| `SW.missions`, `SW.mission` | mission.js | `SW.missions.register(def)`, `SW.mission.{ active, objective: {text, x, z, r} or null, start(id), fail(why), list }` |
+| `SW.hud` | hud.js | `{ toast(text, secs), prompt(text or null), banner(title, sub) }` |
+| `SW.audio` | audio.js | `{ play(name, opts) }` |
+
+### The camera
+
+`SW.R.camera` is moved in `frame()` by player.js when `SW.player.mode === 'foot'` and by vehicle.js when it is
+`'car'`. `SW.player.camYaw` and `camPitch` are shared so the view does not jump at the handover. Whoever owns the
+camera also calls `SW.R.follow(x, z)` for the sun's shadow. Camera moves use `SW.damp`, never linear steps.
+
+### Vehicles (vehicle.js)
+
+A vehicle is `{ id, type, spec, pos: Vector3, yaw, vel: Vector3, speed, ctrl: { throttle, steer, brake, handbrake },
+driver, sim, mesh, radius, length, width, health, siren, parked, owner }`.
+
+- `speed` is the signed forward speed in m/s. `ctrl.throttle` -1..1 (negative reverses), `steer` -1..1 (positive
+  turns right), `brake` 0..1, `handbrake` boolean.
+- `driver`: `'player'`, `'ai'` (traffic), `'patrol'` (police) or `null` (empty).
+- `sim`: `'full'` (vehicle.js integrates it from `ctrl`), `'rail'` (its owner sets `pos`, `yaw` and `speed` every
+  step and vehicle.js only draws it and treats it as a moving obstacle) or `'parked'` (still, an obstacle).
+- `SW.vehicles.spawn(typeId, x, z, yaw, { driver, sim, colour, owner })` returns the vehicle; `remove(veh)` frees
+  it (pooled meshes). `TYPES` is the handling table; ids used elsewhere: `hatch, sedan, coupe, pickup, van, cruiser`.
+- `SW.vehicles.enter(veh)` puts the player in (emits `player:enter`), `exit()` puts them out beside the door
+  (`player:exit`). player.js decides when (the `use` action near a door); vehicle.js does the handover.
+- vehicle.js owns all vehicle collision: against the city (`SW.city.resolveCircle` on circles along the car),
+  against other vehicles, and against people (it emits, it does not move people).
+
+### Events (`SW.on`, `SW.emit`)
+
+| Event | Arguments | Emitted by |
+|---|---|---|
+| `state` | new, old | main.js |
+| `game:start`, `respawn` | (why) | main.js |
+| `player:enter`, `player:exit` | veh | vehicle.js |
+| `veh:crash` | veh, other vehicle or null for a wall, closing speed m/s | vehicle.js |
+| `veh:hitped` | veh, ped, speed m/s | vehicle.js |
+| `crime` | `{ type, x, z, severity }`; types `carjack` (1), `hitcar` (1), `hitped` (2), `hitpatrol` (2), `reckless` (1) | whoever sees it happen: vehicle.js for crashes by the player, player.js for taking a car with a driver |
+| `ped:report` | ped, crime | peds.js, when a witness finishes calling it in |
+| `heat:change` | level, old | heat.js |
+| `heat:lost`, `heat:spotted` | | heat.js |
+| `mission:start`, `mission:objective`, `mission:done`, `mission:fail` | mission, (detail) | mission.js |
+| `cash` | amount, total | mission.js |
+
+### Crime, witnesses and heat
+
+A crime does not raise heat by itself. Somebody has to see it and call it in: a person within
+`TUNING.peds.witnessR` with a clear line (`SW.city.sees`), who then takes `reportTime` seconds (the player can get
+away or scare them off first), or a patrol unit that sees it, which counts at once. heat.js listens for `crime`,
+asks `SW.peds.witnesses(...)`, and raises `SW.heat.level` on `ped:report` or a patrol sighting. If peds.js is
+missing, every crime counts as seen.
+
+Heat has levels 0 to 5; this milestone builds 1 and 2 (`TUNING.heat.built`). The search zone is a circle fixed where
+the player was last seen, radius `TUNING.heat.zoneR[level]`; it re-centres whenever a unit sees the player. Heat
+clears after the player has been outside the zone and unseen for `TUNING.heat.lose` seconds. Level 1: patrol cars
+follow and box in. Level 2: they ram. A unit that holds the player near standstill for `bustTime` ends it:
+`SW.game.end('caught')`. Patrol cars spawn out of view, on a road, and never in the camera's sight.
+`SW.heat.suppress(true)` stops crimes counting (missions use it for scripted moments).
+
+The heat meter is Slickwater's own: a row of five signal-flag chevrons that fill and flash, labelled HEAT. Not stars.
+
+### Missions
+
+`SW.missions.register({ id, title, giver, brief, start: placeName, reward, setup(ctx), step(dt, ctx), cleanup(ctx) })`.
+A mission is started from its marker in the world (walk or drive into it). `ctx` gives helpers:
+`ctx.objective(text, x, z, r)`, `ctx.done()`, `ctx.fail(why)`, `ctx.spawnCar(type, x, z, yaw, opts)` (removed at
+cleanup), `ctx.say(who, line)`, `ctx.timer(secs)`. Crimes that are part of the mission's script do not raise heat;
+anything else the player does still can. A mission has more than one way through where it can.
+
+## Test hooks
+
+`?test` exposes `window.__sw` (main.js): `step(n)` advances n fixed steps and draws, `start()`, `tp(x, z, yaw)`,
+`press(action, value)`, `snapshot()`. `?test&manual` stops the game running by itself so a script steps it.
+`?autostart` skips the title. `?low` forces Low quality. `?only=a,b` loads only those systems. The preview gate
+needs `localStorage 'slickwater:preview' = '1'`. Headless Chromium draws about a frame a second with the software
+renderer, so tests advance with `__sw.step(n)` and never measure speed.
+
+Serve the repo root (`python3 -m http.server <port>`) and use Playwright from `/opt/node-tools/node_modules/playwright`
+with `chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })`.
+`tests/` holds the checks; `/tmp/boot.js` in the build session is the smallest example.
