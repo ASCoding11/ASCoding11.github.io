@@ -32,6 +32,8 @@
  * Any element with data-bring-back (the end of the games on the Back Room and phone pages) gets the small "Ask for a
  * game back" form: pick an archived game (ARCHIVED below), optionally say what to change, and it's sent as an ordinary
  * note with kind 'idea', game = the archived folder and the sealed message starting "Bring back: " (see mountBack).
+ * Above it, the same element gets a one-line "What game do you want us to make?" box, sent as a note with kind 'idea',
+ * game 'other' and the sealed message starting "New game idea: " (see mountNew).
  *
  * Loaded with data-list-only (as the admin page does), it only shares the game lists.
  */
@@ -67,6 +69,7 @@
   // A request from that form is an ordinary note (kind 'idea', game = the archived folder) whose sealed message starts
   // with this, so the admin page can mark and filter it.
   var BACK = 'Bring back: ';
+  var NEWG = 'New game idea: ';   // the start of a note from the new-game idea box (mountBack), so the admin page can tell them apart
   var KINDS = [['idea', 'Idea or change'], ['bug', 'Bug'], ['other', 'Something else']];
   var MAX = { msg: 1000, name: 40, contact: 80, page: 200 };
   var GAP = 60e3, PER_DAY = 5;
@@ -87,13 +90,15 @@
       'Ask for a game back': 'Pedir que vuelva un juego', 'Miss a game we took away? Ask for it back': '¿Extrañas un juego que quitamos? Pide que vuelva',
       'Pick a game': 'Elige un juego', 'Games': 'Juegos', 'Daily puzzles': 'Puzles diarios', 'Ask for it back': 'Pedir que vuelva',
       'Anything you\'d change in it? (optional)': '¿Algo que le cambiarías? (opcional)', 'Pick a game first.': 'Primero elige un juego.',
-      'Ask for another': 'Pedir otro'
+      'Ask for another': 'Pedir otro',
+      'What game do you want us to make?': '¿Qué juego quieres que hagamos?', 'Send idea': 'Enviar idea', 'Suggest another': 'Sugerir otro',
+      'e.g. a tennis game you can play with friends': 'p. ej. un juego de tenis para jugar con amigos', 'Type the game you want first.': 'Primero escribe el juego que quieres.'
     });
   })(0);
 
   window.BackRoomFeedback = {
     games: GAMES.map(function (g) { return g.slice(); }), kinds: KINDS.map(function (k) { return k.slice(); }),
-    archived: ARCHIVED.map(function (g) { return g.slice(); }), backPrefix: BACK
+    archived: ARCHIVED.map(function (g) { return g.slice(); }), backPrefix: BACK, newPrefix: NEWG
   };
   var me = document.currentScript;
   var BASE = (me && me.src ? new URL(me.src, location.href).pathname : '/e63334287a3deaa3/feedback.js').replace(/[^/]*$/, '');
@@ -346,6 +351,9 @@
         '.brb form{display:grid;gap:8px;margin:0}' +
         '.brb-lab{margin:0;font-family:var(--mono,monospace);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#4a5751)}' +
         '.brb-row{display:flex;flex-wrap:wrap;gap:8px}' +
+        '.brb-new{margin-bottom:14px}' +
+        '.brb input[type=text]{flex:1 1 200px;min-width:0;min-height:40px;font:inherit;font-size:16px;color:var(--ink,#16201b);background:var(--panel,#fff);border:1px solid var(--line,#d3dad2);border-radius:999px;padding:6px 14px}' +
+        '.brb input[type=text]::placeholder{color:var(--ink-2,#4a5751);opacity:.75}.brb input[type=text]:focus{outline:2px solid var(--accent,#1d6a4b);outline-offset:0;border-color:transparent}' +
         '.brb select{flex:1 1 200px;min-width:0;min-height:40px;font:inherit;font-size:16px;color:var(--ink,#16201b);background:var(--panel,#fff);border:1px solid var(--line,#d3dad2);border-radius:999px;padding:6px 14px}' +
         '.brb textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.4;color:var(--ink,#16201b);background:var(--panel,#fff);border:1px solid var(--line,#d3dad2);border-radius:12px;padding:8px 12px;height:64px;resize:vertical}' +
         '.brb textarea::placeholder{color:var(--ink-2,#4a5751);opacity:.75}' +
@@ -366,7 +374,15 @@
       return ARCHIVED.filter(function (g) { return !!g[2] === p; }).map(function (g) { return '<option value="' + g[0] + '">' + g[1] + '</option>'; }).join('');
     };
     host.innerHTML =
-      '<form novalidate>' +
+      // Ideas for a new game: one line of text, sent as an ordinary note (kind 'idea', game 'other', "New game idea: ...").
+      '<div class="brb-new"><form novalidate>' +
+        '<label class="brb-lab" for="brb-n">What game do you want us to make?</label>' +
+        '<div class="brb-row"><input type="text" id="brb-n" name="idea" maxlength="' + (MAX.msg - 60) + '" autocomplete="off" data-noi18n>' +
+          '<button type="submit" class="brb-nsend" data-noi18n>Send idea</button></div>' +
+        '<p class="brb-msg" role="status" aria-live="polite" data-noi18n></p>' +
+      '</form>' +
+      '<div class="brb-done" hidden><p><b>Thanks!</b> We\'ll read it.</p><button type="button" class="brb-nagain">Suggest another</button></div></div>' +
+      '<form class="brb-back" novalidate>' +
         '<label class="brb-lab" for="brb-g">Miss a game we took away? Ask for it back</label>' +
         '<div class="brb-row"><select id="brb-g" name="game" data-noi18n><option value="">Pick a game</option>' +
           '<optgroup data-l="Games">' + opts(false) + '</optgroup><optgroup data-l="Daily puzzles">' + opts(true) + '</optgroup></select>' +
@@ -374,9 +390,10 @@
         '<textarea name="msg" rows="2" maxlength="' + (MAX.msg - 60) + '" placeholder="Anything you\'d change in it? (optional)" hidden></textarea>' +
         '<p class="brb-msg" role="status" aria-live="polite" data-noi18n></p>' +
       '</form>' +
-      '<div class="brb-done" hidden><p><b>Thanks!</b> We\'ll read it.</p><button type="button" class="brb-again">Ask for another</button></div>';
-    var form = host.querySelector('form'), done = host.querySelector('.brb-done');
-    var sel = form.elements.game, ta = form.elements.msg, send = host.querySelector('.brb-send'), msg = host.querySelector('.brb-msg');
+      '<div class="brb-done brb-bdone" hidden><p><b>Thanks!</b> We\'ll read it.</p><button type="button" class="brb-again">Ask for another</button></div>';
+    var form = host.querySelector('form.brb-back'), done = host.querySelector('.brb-bdone');
+    var sel = form.elements.game, ta = form.elements.msg, send = form.querySelector('.brb-send'), msg = form.querySelector('.brb-msg');
+    mountNew(host.querySelector('.brb-new'));
     // The game names are left alone (data-noi18n on the menu); its few words, the button and the messages are put in
     // the player's language here, again when they switch it.
     var first = sel.options[0], groups = sel.querySelectorAll('optgroup'), last = null;
@@ -406,6 +423,37 @@
       window.BackRoomFeedback.send({ game: g[0], kind: 'idea', msg: BACK + g[1] + (more ? '\nChanges: ' + more : '') }).then(function () {
         sel.value = ''; ta.value = ''; store('fbk:back', null); showTa();
         form.hidden = true; done.hidden = false; done.querySelector('.brb-again').focus({ preventScroll: true });
+      }, function (err) {
+        say(err && err.code === 'limit' ? (tooSoon() || failText(err)) : failText(err), true);
+      }).then(function () { send.disabled = false; words(); });
+    });
+  }
+  // The new-game idea box at the top of the same note: type the game you want, Send idea. Kept as a draft in
+  // localStorage fbk:idea until it's sent, like the other forms; same limits as the box.
+  function mountNew(box) {
+    var T = function (en) { return window.BackRoomLang ? BackRoomLang.t(en) : en; };
+    var form = box.querySelector('form'), done = box.querySelector('.brb-done'), inp = form.elements.idea;
+    var send = form.querySelector('.brb-nsend'), msg = form.querySelector('.brb-msg'), last = null;
+    function words() {
+      inp.placeholder = T('e.g. a tennis game you can play with friends');
+      send.textContent = send.disabled ? T('Sending…') : T('Send idea');
+      if (last) msg.textContent = T(last);
+    }
+    function say(t, err) { last = t || null; msg.textContent = t ? T(t) : ''; msg.classList.toggle('err', !!err); }
+    words(); document.addEventListener('backroom:lang', words);
+    inp.value = String(store('fbk:idea') || '').slice(0, MAX.msg - 60);
+    inp.addEventListener('input', function () { store('fbk:idea', inp.value ? inp.value.slice(0, MAX.msg - 60) : null); if (msg.classList.contains('err')) say(''); });
+    box.querySelector('.brb-nagain').addEventListener('click', function () { done.hidden = true; form.hidden = false; say(''); inp.focus(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (send.disabled) return;
+      var idea = cut(inp.value, MAX.msg - 60);
+      if (!idea || idea.length < 3) { say('Type the game you want first.', true); inp.focus(); return; }
+      var soon = tooSoon(); if (soon) { say(soon, true); return; }
+      send.disabled = true; words(); say('');
+      window.BackRoomFeedback.send({ game: 'other', kind: 'idea', msg: NEWG + idea }).then(function () {
+        inp.value = ''; store('fbk:idea', null);
+        form.hidden = true; done.hidden = false; done.querySelector('.brb-nagain').focus({ preventScroll: true });
       }, function (err) {
         say(err && err.code === 'limit' ? (tooSoon() || failText(err)) : failText(err), true);
       }).then(function () { send.disabled = false; words(); });
