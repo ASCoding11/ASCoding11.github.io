@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rank tags fit their card in the Online list": "Las etiquetas de puesto caben en su tarjeta en la lista En línea",
+    "Opening Show everyone no longer lets \"#1 this week\" and \"#2 all time\" spill out of a player's card. Where there isn't room they shrink to just \"#1\".": "Al abrir Ver a todos, \"#1 esta semana\" y \"#2 histórico\" ya no se salen de la tarjeta del jugador. Donde no hay espacio, se acortan a solo \"#1\".",
+    "The Online list is back above the games": "La lista En línea vuelve a estar arriba de los juegos",
+    "On big screens the Online, Party and Playing now panels were squeezed into a column on the side. They're full width above the games again, on every screen.": "En pantallas grandes, los paneles En línea, Fiesta y Jugando ahora quedaban apretados en una columna al costado. Ahora vuelven a ocupar todo el ancho arriba de los juegos, en cualquier pantalla.",
     "Tread Duel: play a friend online": "Tread Duel: juega en línea contra un amigo",
     "Play online now": "Ya se juega en línea",
     "Tread Duel": "Tread Duel",

@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.69.2', title: 'Rank tags fit their card in the Online list', kind: 'fix',
+     items: [
+      'Opening Show everyone no longer lets "#1 this week" and "#2 all time" spill out of a player\'s card. Where there isn\'t room they shrink to just "#1".']},
+    {date: '2026-12-10', version: '2.69.1', title: 'The Online list is back above the games', kind: 'fix',
+     items: [
+      'On big screens the Online, Party and Playing now panels were squeezed into a column on the side. They\'re full width above the games again, on every screen.']},
     {date: '2026-12-10', version: '2.69', title: 'Tread Duel: play a friend online', kind: 'feature',
      cover: 'Play online now', tags: ['Tread Duel'], items: [
       'Tread Duel has an Online mode: make a room, send a friend the invite link and duel one on one from two computers or phones.',
