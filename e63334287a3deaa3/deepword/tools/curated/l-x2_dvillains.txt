@@ -1,0 +1,45 @@
+list: x2_dvillains
+# Curated answers for the list "x2_dvillains" (bank file l-x2_dvillains.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Disney villain
+
+[said]
+Scar
+Ursula
+Maleficent
+--- 3
+Cruella de Vil
+Jafar
+Captain Hook
+Evil Queen
+Gaston
+Hades
+Queen of Hearts
+--- 10
+Mother Gothel
+Dr. Facilier
+Lady Tremaine
+Hans
+Yzma
+Shere Khan
+Hopper
+Syndrome
+Lotso
+Sid
+Randall
+Ernesto de la Cruz
+Zurg
+Shan Yu
+Frollo
+Te Ka
+Governor Ratcliffe
+Stromboli
+Clayton
+Chernabog
+--- 30
+
+[gem]
+Madam Mim
+Horned King
+Alameda Slim
+Percival McLeach
+Amos Slade

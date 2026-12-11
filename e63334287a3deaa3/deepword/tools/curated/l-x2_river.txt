@@ -1,0 +1,46 @@
+list: x2_river
+# Curated answers for the list "x2_river" (bank file l-x2_river.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an animal that lives in a river, a lake or a pond
+
+[said]
+Fish
+Frog
+Duck
+--- 3
+Beaver
+Otter
+Crocodile
+Alligator
+Turtle
+Hippo
+Salmon
+--- 10
+Trout
+Swan
+Tadpole
+Newt
+Platypus
+Heron
+Dragonfly
+Catfish
+Piranha
+Crayfish
+Toad
+Goose
+Snake
+Kingfisher
+Muskrat
+Capybara
+Pike
+Eel
+Water vole
+River dolphin
+--- 30
+
+[gem]
+Desman
+Water spider
+Hellbender
+Sitatunga
+Baikal seal
+Gharial

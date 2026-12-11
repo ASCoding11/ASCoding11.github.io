@@ -1,0 +1,46 @@
+list: x2_seuss
+# Curated answers for the list "x2_seuss" (bank file l-x2_seuss.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Dr. Seuss book or character
+
+[said]
+The Cat in the Hat
+The Grinch
+The Lorax
+--- 3
+Green Eggs and Ham
+Horton
+Thing 1 and Thing 2
+Sam-I-Am
+One Fish, Two Fish, Red Fish, Blue Fish
+Oh, the Places You'll Go!
+Hop on Pop
+--- 10
+Cindy Lou Who
+Fox in Socks
+Max
+The Whos
+Yertle the Turtle
+The Sneetches
+Horton Hatches the Egg
+The Once-ler
+Dr. Seuss's ABC
+The Foot Book
+Mr. Brown Can Moo! Can You?
+There's a Wocket in My Pocket!
+The Cat in the Hat Comes Back
+Ten Apples Up on Top!
+Bartholomew Cubbins
+If I Ran the Zoo
+And to Think That I Saw It on Mulberry Street
+The Butter Battle Book
+Go, Dog. Go!
+Are You My Mother?
+--- 30
+
+[gem]
+The Zax
+Thidwick the Big-Hearted Moose
+Gertrude McFuzz
+Sylvester McMonkey McBean
+McElligot's Pool
+Zizzer-Zazzer-Zuzz

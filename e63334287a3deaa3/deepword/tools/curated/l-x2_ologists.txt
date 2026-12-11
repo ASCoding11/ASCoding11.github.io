@@ -1,0 +1,46 @@
+list: x2_ologists
+# Curated answers for the list "x2_ologists" (bank file l-x2_ologists.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of scientist (like "biologist")
+
+[said]
+Biologist
+Chemist
+Physicist
+--- 3
+Astronomer
+Geologist
+Marine biologist
+Zoologist
+Paleontologist
+Archaeologist
+Meteorologist
+--- 10
+Botanist
+Astronaut
+Psychologist
+Doctor
+Engineer
+Mathematician
+Astrophysicist
+Ecologist
+Computer scientist
+Microbiologist
+Geneticist
+Neuroscientist
+Volcanologist
+Entomologist
+Oceanographer
+Anthropologist
+Rocket scientist
+Mad scientist
+Epidemiologist
+Forensic scientist
+--- 30
+
+[gem]
+Tribologist
+Myrmecologist
+Taphonomist
+Dendrochronologist
+Selenologist
+Palynologist

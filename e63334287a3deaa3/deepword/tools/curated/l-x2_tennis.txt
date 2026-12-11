@@ -1,0 +1,46 @@
+list: x2_tennis
+# Curated answers for the list "x2_tennis" (bank file l-x2_tennis.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a tennis word
+
+[said]
+Serve
+Love
+Racket
+--- 3
+Ace
+Deuce
+Net
+Set
+Match
+Forehand
+Backhand
+--- 10
+Volley
+Court
+Ball
+Advantage
+Fault
+Double fault
+Game
+Rally
+Baseline
+Tiebreak
+Match point
+Let
+Lob
+Grand Slam
+Umpire
+Smash
+Break point
+Slice
+Topspin
+Doubles
+--- 30
+Singles
+
+[gem]
+Bagel
+Foot fault
+Tramlines
+Golden set
+Half volley

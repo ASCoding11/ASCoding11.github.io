@@ -1,0 +1,39 @@
+list: x2_chairs
+# Curated answers for the list "x2_chairs" (bank file l-x2_chairs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name something you sit on
+
+[said]
+Chair
+Couch
+Bench
+--- 3
+Stool
+Bed
+Floor
+Toilet
+Bean bag
+Swing
+Throne
+--- 10
+Recliner
+Rocking chair
+Bike
+Car seat
+Horse
+Armchair
+Grass
+Lap
+Desk chair
+Bleachers
+Cushion
+Steps
+High chair
+Wheelchair
+
+[gem]
+Tuffet
+Papasan
+Whoopee cushion
+Chaise longue
+Pew
+Adirondack chair

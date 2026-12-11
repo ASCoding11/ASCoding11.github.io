@@ -1,0 +1,46 @@
+list: x2_mountain
+# Curated answers for the list "x2_mountain" (bank file l-x2_mountain.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an animal that lives high in the mountains
+
+[said]
+Mountain goat
+Snow leopard
+Mountain lion
+--- 3
+Eagle
+Bear
+Yak
+Llama
+Bighorn sheep
+Goat
+Alpaca
+--- 10
+Ibex
+Marmot
+Condor
+Wolf
+Giant panda
+Red panda
+Pika
+Chamois
+Mountain gorilla
+Elk
+Sheep
+Lynx
+Vicuna
+Chinchilla
+Yeti
+Markhor
+Mule deer
+Guanaco
+Wolverine
+Hawk
+--- 30
+
+[gem]
+Takin
+Himalayan jumping spider
+Wallcreeper
+Gelada
+Ice worm
+Bharal

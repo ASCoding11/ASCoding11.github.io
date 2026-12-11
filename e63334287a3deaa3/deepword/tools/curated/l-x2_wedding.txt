@@ -1,0 +1,40 @@
+list: x2_wedding
+# Curated answers for the list "x2_wedding" (bank file l-x2_wedding.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name something you see at a wedding
+
+[said]
+Bride
+Cake
+Groom
+--- 3
+Dress
+Rings
+Flowers
+Bridesmaids
+Dancing
+Priest
+Veil
+--- 10
+Guests
+Tuxedo
+Best man
+Flower girl
+Kiss
+Photographer
+DJ
+Champagne
+Aisle
+Church
+Ring bearer
+Groomsmen
+Vows
+Gifts
+Food
+
+[gem]
+Chuppah
+Boutonniere
+Mandap
+Unity candle
+Receiving line
+Garter

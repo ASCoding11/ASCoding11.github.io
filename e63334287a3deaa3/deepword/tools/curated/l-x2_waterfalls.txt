@@ -1,0 +1,44 @@
+list: x2_waterfalls
+# Curated answers for the list "x2_waterfalls" (bank file l-x2_waterfalls.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous waterfall
+
+[said]
+Niagara Falls
+Victoria Falls
+Angel Falls
+--- 3
+Iguazu Falls
+Yosemite Falls
+Multnomah Falls
+Havasu Falls
+Bridalveil Fall
+Gullfoss
+American Falls
+--- 10
+Skogafoss
+Seljalandsfoss
+Snoqualmie Falls
+Plitvice Falls
+Kaieteur Falls
+Rhine Falls
+Shoshone Falls
+Dettifoss
+Tugela Falls
+Sutherland Falls
+Akaka Falls
+Wailua Falls
+Yellowstone Falls
+Ruby Falls
+Cumberland Falls
+Burney Falls
+Ban Gioc Falls
+Kuang Si Falls
+Jog Falls
+Dunn's River Falls
+--- 30
+
+[gem]
+Reichenbach Falls
+Gocta Falls
+Vinnufossen
+Khone Falls

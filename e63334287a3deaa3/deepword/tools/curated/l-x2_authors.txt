@@ -1,0 +1,46 @@
+list: x2_authors
+# Curated answers for the list "x2_authors" (bank file l-x2_authors.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous author or poet
+
+[said]
+J.K. Rowling
+Dr. Seuss
+William Shakespeare
+--- 3
+Roald Dahl
+Stephen King
+Mark Twain
+Charles Dickens
+Rick Riordan
+J.R.R. Tolkien
+Jane Austen
+--- 10
+Edgar Allan Poe
+Jeff Kinney
+Dav Pilkey
+Agatha Christie
+Ernest Hemingway
+George Orwell
+Suzanne Collins
+C.S. Lewis
+Harper Lee
+Maya Angelou
+R.L. Stine
+F. Scott Fitzgerald
+John Green
+Shel Silverstein
+Judy Blume
+Eric Carle
+Beverly Cleary
+Robert Frost
+Emily Dickinson
+Homer
+--- 30
+
+[gem]
+Basho
+Li Bai
+Sappho
+Zora Neale Hurston
+Tui T. Sutherland
+Astrid Lindgren

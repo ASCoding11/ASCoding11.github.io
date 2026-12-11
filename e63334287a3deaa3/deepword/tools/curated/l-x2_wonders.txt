@@ -1,0 +1,48 @@
+list: x2_wonders
+# Curated answers for the list "x2_wonders" (bank file l-x2_wonders.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a wonder of the world (ancient, modern or natural)
+
+[said]
+Great Pyramid of Giza
+Great Wall of China
+Taj Mahal
+--- 3
+Colosseum
+Machu Picchu
+Grand Canyon
+Christ the Redeemer
+Hanging Gardens of Babylon
+Petra
+Chichen Itza
+--- 10
+Mount Everest
+Great Barrier Reef
+Eiffel Tower
+Stonehenge
+Statue of Liberty
+Colossus of Rhodes
+Niagara Falls
+Northern Lights
+Victoria Falls
+Lighthouse of Alexandria
+Statue of Zeus at Olympia
+Temple of Artemis
+Mausoleum at Halicarnassus
+Amazon Rainforest
+Golden Gate Bridge
+Empire State Building
+Leaning Tower of Pisa
+Panama Canal
+Angkor Wat
+Sydney Opera House
+--- 30
+
+[lure]
+Great Sphinx
+
+[gem]
+Paricutin
+Porcelain Tower of Nanjing
+Delta Works
+Itaipu Dam
+Puerto Princesa Underground River

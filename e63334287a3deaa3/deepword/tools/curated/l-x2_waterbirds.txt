@@ -1,0 +1,46 @@
+list: x2_waterbirds
+# Curated answers for the list "x2_waterbirds" (bank file l-x2_waterbirds.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a bird that lives on or beside water
+
+[said]
+Duck
+Swan
+Goose
+--- 3
+Seagull
+Pelican
+Flamingo
+Penguin
+Heron
+Mallard
+Stork
+--- 10
+Puffin
+Kingfisher
+Crane
+Albatross
+Canada goose
+Loon
+Cormorant
+Egret
+Sandpiper
+Tern
+Coot
+Ibis
+Spoonbill
+Moorhen
+Grebe
+Mute swan
+Wood duck
+Osprey
+Oystercatcher
+Plover
+--- 30
+
+[gem]
+Shoebill
+Hamerkop
+Smew
+Jacana
+Phalarope
+Sunbittern

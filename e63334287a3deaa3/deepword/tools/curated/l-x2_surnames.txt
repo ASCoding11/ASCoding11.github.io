@@ -1,0 +1,46 @@
+list: x2_surnames
+# Curated answers for the list "x2_surnames" (bank file l-x2_surnames.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a common last name
+
+[said]
+Smith
+Johnson
+Williams
+--- 3
+Brown
+Jones
+Garcia
+Miller
+Davis
+Rodriguez
+Martinez
+--- 10
+Lee
+Wilson
+Anderson
+Taylor
+Thomas
+Jackson
+Lopez
+Hernandez
+Moore
+Martin
+White
+Gonzalez
+Clark
+Nguyen
+Kim
+Patel
+Walker
+Harris
+Lewis
+Robinson
+--- 30
+
+[gem]
+Ivanov
+Sato
+Rossi
+Muller
+Tanaka
+Das

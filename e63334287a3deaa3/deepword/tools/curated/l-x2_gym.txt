@@ -1,0 +1,40 @@
+list: x2_gym
+# Curated answers for the list "x2_gym" (bank file l-x2_gym.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a gymnastics move or event
+
+[said]
+Cartwheel
+Backflip
+Handstand
+--- 3
+Balance beam
+Vault
+Floor
+Somersault
+Uneven bars
+Splits
+Rings
+--- 10
+Back handspring
+Round-off
+Pommel horse
+Front flip
+High bar
+Parallel bars
+Backbend
+Handspring
+Trampoline
+Tumbling
+Twist
+Walkover
+Bridge
+Tuck
+Dismount
+
+[gem]
+Yurchenko
+Iron cross
+Produnova
+Planche
+Biles
+Kip

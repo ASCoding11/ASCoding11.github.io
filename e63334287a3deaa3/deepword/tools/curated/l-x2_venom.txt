@@ -1,0 +1,46 @@
+list: x2_venom
+# Curated answers for the list "x2_venom" (bank file l-x2_venom.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a venomous or poisonous animal
+
+[said]
+Snake
+Spider
+Scorpion
+--- 3
+Rattlesnake
+Black widow
+Cobra
+Jellyfish
+Bee
+Poison dart frog
+Wasp
+--- 10
+Pufferfish
+Tarantula
+Box jellyfish
+Stingray
+Black mamba
+Brown recluse
+Viper
+Hornet
+Lionfish
+Komodo dragon
+Platypus
+Copperhead
+Blue-ringed octopus
+Gila monster
+Centipede
+Coral snake
+Fire ant
+Stonefish
+Cottonmouth
+Portuguese man o' war
+--- 30
+
+[gem]
+Hooded pitohui
+Solenodon
+Slow loris
+Cone snail
+Spur-winged goose
+Lonomia

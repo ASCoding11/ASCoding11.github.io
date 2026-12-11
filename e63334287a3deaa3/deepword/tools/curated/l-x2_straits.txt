@@ -1,0 +1,45 @@
+list: x2_straits
+# Curated answers for the list "x2_straits" (bank file l-x2_straits.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a strait, channel or canal
+
+[said]
+Panama Canal
+Suez Canal
+English Channel
+--- 3
+Strait of Gibraltar
+Erie Canal
+Bering Strait
+Grand Canal
+Strait of Hormuz
+Bosphorus
+Strait of Magellan
+--- 10
+Strait of Dover
+Strait of Malacca
+Drake Passage
+Northwest Passage
+Kiel Canal
+Bass Strait
+Cook Strait
+Taiwan Strait
+Florida Straits
+Mozambique Channel
+Dardanelles
+Strait of Messina
+Torres Strait
+Korea Strait
+Davis Strait
+Corinth Canal
+Mackinac Straits
+Juan de Fuca Strait
+Welland Canal
+Chesapeake and Ohio Canal
+--- 30
+
+[gem]
+Bab-el-Mandeb
+Beagle Channel
+Kerch Strait
+Canal du Midi
+Menai Strait

@@ -1,0 +1,33 @@
+list: x2_canada
+# Curated answers for the list "x2_canada" (bank file l-x2_canada.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Canadian province, territory or one of their capital cities
+
+[said]
+Ontario
+Quebec
+British Columbia
+--- 3
+Alberta
+Toronto
+Manitoba
+Saskatchewan
+Nova Scotia
+Yukon
+Newfoundland and Labrador
+--- 10
+Quebec City
+New Brunswick
+Prince Edward Island
+Edmonton
+Winnipeg
+Victoria
+Halifax
+Nunavut
+Northwest Territories
+Regina
+
+[gem]
+Iqaluit
+Fredericton
+Charlottetown
+Yellowknife

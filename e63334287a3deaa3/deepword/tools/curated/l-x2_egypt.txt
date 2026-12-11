@@ -1,0 +1,46 @@
+list: x2_egypt
+# Curated answers for the list "x2_egypt" (bank file l-x2_egypt.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an Egyptian god, pharaoh or famous thing from ancient Egypt
+
+[said]
+Tutankhamun
+Cleopatra
+Ra
+--- 3
+Anubis
+Pyramids
+Sphinx
+Mummy
+Osiris
+Isis
+Horus
+--- 10
+Pharaoh
+Nile
+Hieroglyphics
+Ramses
+Set
+Nefertiti
+Bastet
+Thoth
+Sarcophagus
+Ankh
+Scarab
+Papyrus
+Rosetta Stone
+Valley of the Kings
+Hathor
+Sobek
+Eye of Horus
+Khufu
+Hatshepsut
+Akhenaten
+--- 30
+
+[gem]
+Ammit
+Bennu
+Sobekneferu
+Senet
+Taweret
+Nilometer

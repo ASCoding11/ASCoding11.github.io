@@ -1,0 +1,46 @@
+list: x2_mushrooms
+# Curated answers for the list "x2_mushrooms" (bank file l-x2_mushrooms.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of mushroom or fungus
+
+[said]
+Portobello
+Button mushroom
+Shiitake
+--- 3
+Truffle
+Toadstool
+Magic mushroom
+Oyster mushroom
+Morel
+Chanterelle
+Cremini
+--- 10
+Porcini
+Enoki
+Fly agaric
+Mold
+Yeast
+Death cap
+Puffball
+Lion's mane
+Mildew
+King oyster
+Maitake
+Chicken of the woods
+Reishi
+Field mushroom
+Ink cap
+Penicillin
+Stinkhorn
+Bracket fungus
+Turkey tail
+Cordyceps
+--- 30
+
+[gem]
+Bleeding tooth fungus
+Huitlacoche
+Amethyst deceiver
+King Alfred's cakes
+Veiled lady
+Dead man's fingers

@@ -1,0 +1,46 @@
+list: x2_homophones
+# Curated answers for the list "x2_homophones" (bank file l-x2_homophones.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a word that sounds the same as another word (a homophone, like "pair")
+
+[said]
+There
+To
+Bear
+--- 3
+Pair
+Sea
+Here
+Flower
+Know
+Night
+Sun
+--- 10
+Right
+Your
+Eye
+Ate
+Hair
+Deer
+Meet
+Tail
+Sail
+Hole
+Won
+Be
+Buy
+Blue
+Four
+Red
+Week
+Weather
+Peace
+Break
+--- 30
+
+[gem]
+Colonel
+Choir
+Gneiss
+Phlox
+Knew
+Ring

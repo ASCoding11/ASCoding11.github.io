@@ -1,0 +1,50 @@
+list: x2_petnames
+# Curated answers for the list "x2_petnames" (bank file l-x2_petnames.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a popular name for a pet
+
+[said]
+Max
+Bella
+Buddy
+--- 3
+Luna
+Charlie
+Spot
+Fluffy
+Rex
+Lucy
+Daisy
+--- 10
+Rocky
+Coco
+Milo
+Fido
+Bailey
+Shadow
+Oreo
+Whiskers
+Cooper
+Duke
+Lola
+Molly
+Teddy
+Bear
+Simba
+Lucky
+Ginger
+Buster
+Rover
+Princess
+--- 30
+Tiger
+Jack
+Mittens
+Nala
+
+[gem]
+Hachi
+Pickles
+Waffles
+Benji
+Ziggy
+Otis

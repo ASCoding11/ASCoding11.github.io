@@ -1,0 +1,46 @@
+list: x2_chinese
+# Curated answers for the list "x2_chinese" (bank file l-x2_chinese.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Chinese dish or a Chinese takeout favourite
+
+[said]
+Fried rice
+Orange chicken
+Dumplings
+--- 3
+Egg roll
+Lo mein
+General Tso's chicken
+Sweet and sour chicken
+Chow mein
+Spring roll
+Kung pao chicken
+--- 10
+Wonton soup
+Fortune cookie
+Peking duck
+Sesame chicken
+Beef and broccoli
+Egg drop soup
+Hot and sour soup
+Dim sum
+Mongolian beef
+Bao
+Crab rangoon
+Mapo tofu
+Noodles
+Chop suey
+Hot pot
+Moo shu pork
+Lemon chicken
+Soup dumplings
+Char siu
+Cashew chicken
+--- 30
+
+[gem]
+Buddha jumps over the wall
+Squirrel fish
+Guo bao rou
+Di san xian
+Roujiamo
+Da pan ji

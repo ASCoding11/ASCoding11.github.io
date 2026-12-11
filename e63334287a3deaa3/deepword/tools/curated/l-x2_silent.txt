@@ -1,0 +1,46 @@
+list: x2_silent
+# Curated answers for the list "x2_silent" (bank file l-x2_silent.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a word with a silent letter (like "knee")
+
+[said]
+Knee
+Knife
+Know
+--- 3
+Knight
+Write
+Lamb
+Island
+Climb
+Hour
+Thumb
+--- 10
+Castle
+Listen
+Wrong
+Knock
+Ghost
+Comb
+Honest
+Sword
+Wednesday
+Walk
+Talk
+Wrist
+Half
+Gnome
+Knot
+Answer
+Doubt
+Autumn
+Pterodactyl
+Psychology
+--- 30
+
+[gem]
+Ptarmigan
+Phlegm
+Victual
+Indict
+Viscount
+Chthonic

@@ -1,0 +1,44 @@
+list: x2_hair
+# Curated answers for the list "x2_hair" (bank file l-x2_hair.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a hairstyle or haircut
+
+[said]
+Ponytail
+Braids
+Bun
+--- 3
+Mullet
+Bob
+Pigtails
+Buzz cut
+Mohawk
+Afro
+Bangs
+--- 10
+Fade
+Perm
+Dreadlocks
+Cornrows
+Crew cut
+Pixie cut
+Curls
+Man bun
+Messy bun
+Bald
+Layers
+Undercut
+Bowl cut
+French braid
+Comb-over
+Pompadour
+Mop top
+Beehive
+Top knot
+
+[gem]
+Tonsure
+Victory rolls
+Chignon
+Liberty spikes
+Bantu knots
+Pageboy
