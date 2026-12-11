@@ -1,0 +1,11 @@
+{
+  "kind": "feature",
+  "title": "Tell us what game to make next",
+  "items": [
+    "Under the games there's now a box to type the game you want us to make. Send it in one tap."
+  ],
+  "es": {
+    "Tell us what game to make next": "Dinos qué juego hacer después",
+    "Under the games there's now a box to type the game you want us to make. Send it in one tap.": "Debajo de los juegos ahora hay un cuadro para escribir el juego que quieres que hagamos. Envíalo con un toque."
+  }
+}
