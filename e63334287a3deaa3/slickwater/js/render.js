@@ -18,7 +18,7 @@
     r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
     r.shadowMap.enabled = !SW.low; r.shadowMap.type = THREE.PCFSoftShadowMap;
     const sc = R.scene = new THREE.Scene();
-    sc.background = SW.lin(SW.PAL.sky); sc.fog = new THREE.FogExp2(SW.lin(SW.PAL.haze).getHex(), SW.TUNING.stream.fog);
+    sc.background = SW.lin(SW.PAL.sky); sc.fog = new THREE.FogExp2(SW.lin(SW.PAL.sky).getHex()   /* the sky's own colour, so far things fade into it with no seam at the horizon */, SW.TUNING.stream.fog);
     R.camera = new THREE.PerspectiveCamera(SW.TUNING.cam.fov, 1, 0.15, 900); R.camera.position.set(SW.city.start.x, 30, SW.city.start.z - 40);
     sc.add(new THREE.HemisphereLight(SW.lin(SW.PAL.fill).getHex(), SW.lin(SW.PAL.sand).getHex(), 0.62));
     const sun = R.sun = new THREE.DirectionalLight(SW.lin(SW.PAL.sun).getHex(), 0.95);

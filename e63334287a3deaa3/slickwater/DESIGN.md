@@ -141,3 +141,41 @@ renderer, so tests advance with `__sw.step(n)` and never measure speed.
 Serve the repo root (`python3 -m http.server <port>`) and use Playwright from `/opt/node-tools/node_modules/playwright`
 with `chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })`.
 `tests/` holds the checks; `/tmp/boot.js` in the build session is the smallest example.
+
+## Additions made while the first milestone was built
+
+These came out of building the systems and are part of the contract now.
+
+- **Ground heights.** Gameplay is flat at y = 0. stream.js draws sidewalks and lots 4 cm up with a 15 cm lip along
+  the carriageway; nothing in gameplay steps up a curb. Building parts above 2.5 m (awnings, eaves, tower shafts)
+  may leave the collision box; at ground level every building is exactly on its box.
+- **`SW.stream`** is `{ loaded, pending, ready(x, z), prime(x, z), stats }`. Call `prime` after any teleport.
+  `game:start` and `respawn` are primed already.
+- **`SW.vehicles`** also has `fullCount`. `veh.bumped` is the closing speed in m/s of the last hit on a rail car
+  (its owner clears it) and `veh.bumpedAt` the time; `veh.slip` is 0..1; `veh.removed` is true on a freed vehicle.
+  `spawn` may downgrade `sim: 'full'` when the full-physics budget is used up, and `veh:sim (veh, 'rail')` is
+  emitted when a car is demoted later: owners must handle both. A driverless `full` car parks itself when it stops.
+  `nearest()` measures to the body's side, not its centre.
+- **`SW.traffic`** is `{ count, parked, density, cars, parkedList, clearNear(x, z, r) }`. **`SW.peds`** also has
+  `density, TYPES, add(x, z, type), eject(x, z)`.
+- **`SW.hud`** also has `say(who, line)`, `toggleMap()` and `screen()`; `banner` takes an optional third argument
+  in seconds. mission.js calls `banner` on start, done and fail; hud.js ignores banners while its result card shows.
+- **`SW.mission`**: an objective with `x: null` has no place to mark ("Lose the Harbor Patrol"). Definitions may
+  carry `on: { eventName(ctx, a, b, c) }`, forwarded only while that mission is active. A finished mission cannot
+  be replayed.
+- **More events:** `player:enter (veh, previousDriver)`, `player:down (x, z)`, `step (x, z, running)`,
+  `horn (veh)`, `veh:sim (veh, sim)`, `mission:phase (def, name)`, `mission:say (who, line)`,
+  `settings (key, value)`, and for tests `traffic:spawn`, `traffic:despawn`, `peds:spawn`, `peds:despawn`.
+  `ped:report` carries peds.js's own copy of the crime, with `.src` the original object.
+- **The map key** is handled by hud.js on the key itself, because `SW.input.pressed` is cleared by the fixed step
+  before `frame` runs. Anything that must react to a press in `frame` has the same problem.
+- **Per-file tuning blocks:** `TUNING.vehicle`, `.foot`, `.stream2`, `.audio`, `.mission`, `.missions`, and the
+  patrol block in heat.js.
+
+## Checks
+
+From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
+e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
+`mission`, `hud` and `audio`. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
+after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

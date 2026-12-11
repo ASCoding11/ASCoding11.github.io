@@ -30,10 +30,12 @@
     parkedCap: 10, parkedCapLow: 5, parkedFill: 0.25, parkedFillLow: 0.12, parkedGap: 2.6, parkedRange: 2,   // cars, cars, share of spots, share, m, chunks
     abandonedFar: 80,                            // m: a car the player left is cleared beyond this, out of view
     honkAfter: 2, honkEvery: 3.5, passAfter: 4.5, passLat: 3.1, passClear: 60, latRate: 1.4,   // s, s, s, m to the left, m of empty road needed, m/s sideways
+    passMin: 24, passHurry: 3, passPerson: 9, passCreep: 1.6, passSide: 0.45,   // m of empty road a driver settles for in the end; m given up per s of waiting; s before going round a person; m/s pulling out; m/s sideways at least
+    claimAfter: 1.5, claimHold: 0.5, kick: 0.45, // s waiting for a crossroads before an approach claims the next turn; s a claim lasts unrenewed; share of the closing speed a hard hit gives the car
     hitStop: 1.2, hitStopVar: 1.4, hardHit: 6, stun: 1, fleeTime: 15, fleeMul: 1.75,       // s, s, m/s closing speed, s, s, times cruise
     sirenR: 34, sirenLat: 1.5, sirenSlow: 0.35,  // m behind, m to the right, share of speed
     stuckOff: 20, stuckOn: 12, reverse: 1.6, reverseSpeed: 1.8,   // s still out of view before removal; s still in view before trying something; s; m/s
-    blendK: 0.15, yawK: 10, maxBlend: 8          // 1/m: how fast a shoved car eases back to its lane; 1/s; m: farther off the road than this and the driver walks
+    blendK: 0.15, yawK: 10, maxBlend: 14         // 1/m: how fast a shoved car eases back to its lane; 1/s; m: farther off the road than this and the driver walks
   };
   const TR = SW.traffic = { count: 0, parked: 0, density: 1, cars: [], parkedList: [] };
   const HB = WT.road / 2, LANE = WT.lane, N = C.N, CH = C.CH;
@@ -46,14 +48,15 @@
   const spawnOpts = { driver: 'ai', sim: 'rail', colour: null, color: null, owner: 'traffic' };
   const hornOpts = { x: 0, z: 0, vol: 0.6 };
   const DEF_COLS = ['carA', 'carB', 'carC', 'carD', 'carE', 'carF'];
-  const resvEdge = new Int16Array(C.nodes.length).fill(-1), resvCnt = new Uint8Array(C.nodes.length);
+  const resvEdge = new Int16Array(C.nodes.length).fill(-1), resvCnt = new Uint8Array(C.nodes.length), resvOpp = new Uint8Array(C.nodes.length), resvX = new Uint8Array(C.nodes.length);
+  const claimEdge = new Int16Array(C.nodes.length).fill(-1), claimT = new Float64Array(C.nodes.length).fill(-9);
   const spotUsed = new Map();
   let spawnT = 0, houseT = 0, pc = 0, ps = 0;
 
   function rec() {
     return { veh: null, parked: false, abandoned: false, key: -1, e: null, n: null, s: 0, turn: false, u: 0, kind: 0, R: 0, L: 16, sg: 1, cx: 0, cz: 0, vt: 99,
       lat: 0, v: 0, pace: 1, st: DRIVE, t: 0, fleeT: 0, fleeAfter: false, hold: -1, offT: 0, stillT: 0, blockT: 0, honkT: 0, pass: false, passT: 0, passCool: 0,
-      ox: 0, oz: 0, hitCool: 0, bump: 0, rev: 0, wait: W_NONE, hl: 2.1, hw: 0.9, oi: -1 };
+      ox: 0, oz: 0, hitCool: 0, nodeT: 0, holdE: -1, holdX: false, rev: 0, wait: W_NONE, hl: 2.1, hw: 0.9, oi: -1 };
   }
 
   // ---- the camera's view and the point traffic is centred on
@@ -197,23 +200,40 @@
     }
     return true;
   }
+  /* Who may be in a crossroads. One approach at a time, up to A.platoon cars of it, and with them the approach
+     facing it as long as nobody in the box is turning left or round (straight on and right turns from the two never
+     cross). An approach kept waiting claims the next go (claimEdge), so a busy one cannot starve the one facing it. */
   function grant(c) {
-    const nd = c.e.b;
-    if (resvCnt[nd] === 0 || (resvEdge[nd] === c.e.id && resvCnt[nd] < A.platoon)) { resvCnt[nd]++; resvEdge[nd] = c.e.id; c.hold = nd; return true; }
-    return false;
+    const nd = c.e.b, cl = claimEdge[nd], x = c.kind >= 2;
+    if (cl >= 0 && cl !== c.e.id && SW.time - claimT[nd] < A.claimHold && SW.time >= claimT[nd]) return false;     // another approach has waited its turn
+    let opp = false;
+    if (resvCnt[nd] > 0) {
+      const pe = C.edges[resvEdge[nd]];
+      if (pe.id === c.e.id) { if (resvCnt[nd] - resvOpp[nd] >= A.platoon || (x && resvOpp[nd] > 0)) return false; }
+      else if (pe.dx === -c.e.dx && pe.dz === -c.e.dz) { if (x || resvX[nd] > 0 || resvOpp[nd] >= A.platoon) return false; opp = true; }
+      else return false;
+    } else resvEdge[nd] = c.e.id;
+    resvCnt[nd]++; if (opp) resvOpp[nd]++; if (x) resvX[nd]++;
+    c.hold = nd; c.holdE = c.e.id; c.holdX = x; c.nodeT = 0; if (cl === c.e.id) claimEdge[nd] = -1;
+    return true;
   }
   function release(c) {
     if (c.hold < 0) return;
-    if (resvCnt[c.hold] > 0) resvCnt[c.hold]--;
-    if (resvCnt[c.hold] === 0) resvEdge[c.hold] = -1;
+    const nd = c.hold;
+    if (resvCnt[nd] > 0) { resvCnt[nd]--; if (c.holdE !== resvEdge[nd] && resvOpp[nd] > 0) resvOpp[nd]--; if (c.holdX && resvX[nd] > 0) resvX[nd]--; }
+    if (resvCnt[nd] === 0) { resvEdge[nd] = -1; resvOpp[nd] = 0; resvX[nd] = 0; }
     c.hold = -1;
   }
   function recount() {                                   // a safety net: rebuild the reservations from the cars that hold them
-    resvCnt.fill(0); resvEdge.fill(-1);
-    for (let i = 0; i < cars.length; i++) { const c = cars[i]; if (c.hold >= 0) { resvCnt[c.hold]++; resvEdge[c.hold] = c.turn || c.e.b === c.hold ? c.e.id : resvEdge[c.hold]; } }
-    for (let i = 0; i < cars.length; i++) { const c = cars[i]; if (c.hold >= 0 && resvEdge[c.hold] < 0) resvEdge[c.hold] = c.e.id; }
+    resvCnt.fill(0); resvOpp.fill(0); resvX.fill(0); resvEdge.fill(-1);
+    for (let i = 0; i < cars.length; i++) { const c = cars[i]; if (c.hold >= 0) { if (resvCnt[c.hold]++ === 0) resvEdge[c.hold] = c.holdE; if (c.holdX) resvX[c.hold]++; } }
+    for (let i = 0; i < cars.length; i++) { const c = cars[i]; if (c.hold >= 0 && c.holdE !== resvEdge[c.hold]) resvOpp[c.hold]++; }
   }
 
+  function amberLeft(e) {                                // s of amber left for the approach along e (the cycle is in city.js, C.light)
+    const n = C.nodes[e.b]; let p = (SW.time + n.phase) % 24; if (e.dz === 0) p = (p + 12) % 24;
+    return 11 - p;
+  }
   function yieldTo(c) {                                  // a siren close behind, going my way
     if (c.oi < 0) return false;
     const v = c.veh, fx = obFx[c.oi], fz = obFz[c.oi];
@@ -239,11 +259,11 @@
     const v = c.veh;
     if (c.hitCool > 0) c.hitCool -= dt;
     if (c.passCool > 0) c.passCool -= dt;
-    if (v.bumped > c.bump) { c.bump = v.bumped; onHit(c, 0); }           // vehicle.js stamps the time something touched a rail car
+    if (v.bumped > 0) { const sp = v.bumped; v.bumped = 0; onHit(c, sp, null); }   // vehicle.js leaves the closing speed (m/s) when a physics car touches a rail car; this file clears it
     if (c.st === STUN) {                                 // vehicle.js physics has the car; the driver has let go
       const k = v.ctrl; if (k) { k.throttle = 0; k.steer = 0; k.brake = 0; k.handbrake = false; }
       c.t -= dt; c.stillT = 0;
-      if (c.t <= 0 || v.sim !== 'full') { reanchor(c); if (c.st === STUN) { c.st = DRIVE; c.fleeT = A.fleeTime; } }   // time is up, or vehicle.js needed the physics slot back
+      if (c.t <= 0 || v.sim !== 'full') endStun(c);     // time is up, or vehicle.js needed the physics slot back ('veh:sim')
       return;
     }
     let e = c.e, vmax = e.speed * c.pace, latT = 0, wait = W_NONE;
@@ -257,11 +277,16 @@
       const dStop = stopS - c.s;
       if (c.kind !== 0) vmax = Math.min(vmax, Math.sqrt(c.vt * c.vt + 2 * A.decel * Math.max(0, end - c.s)));
       const light = flee ? 'green' : C.light(e, SW.time);
-      if (c.hold >= 0 && ((light === 'red' && dStop > 0 && dStop > c.v * c.v / (2 * A.brakeMax)) || (light === 'amber' && dStop > Math.max(0.3, c.v * c.v / (2 * A.decel) - 1)))) release(c);   // the light changed and there is room to stop
+      const late = light === 'amber' && dStop > c.v * (amberLeft(e) - 0.15);      // will not reach the line before the red
+      if (c.hold >= 0 && ((light === 'red' && dStop > 0 && dStop > c.v * c.v / (2 * A.brakeMax)) || (light === 'amber' && (dStop > Math.max(0.3, c.v * c.v / (2 * A.decel) - 1) || (late && dStop > c.v * c.v / (2 * A.brakeMax)))))) release(c);   // the light changed and there is room to stop
       if (c.hold < 0 && dStop < 16 + c.v) {
-        if (!(light === 'green' || (light === 'amber' && dStop < c.v * c.v / (2 * A.decel) - 1))) wait = W_LIGHT;
+        if (!(light === 'green' || (light === 'amber' && !late && dStop < c.v * c.v / (2 * A.decel) - 1))) wait = W_LIGHT;
         else if (!exitClear(c)) wait = W_EXIT;
-        else if (!grant(c)) wait = W_NODE;
+        else if (!grant(c)) {
+          wait = W_NODE; c.nodeT += dt;
+          const nd = e.b;                                  // opposing approaches share a green: the one kept waiting claims the next go
+          if (c.nodeT > A.claimAfter && (claimEdge[nd] < 0 || claimEdge[nd] === e.id || SW.time - claimT[nd] >= A.claimHold || SW.time < claimT[nd])) { claimEdge[nd] = e.id; claimT[nd] = SW.time; }
+        }
       }
       if (c.hold < 0) vmax = Math.min(vmax, dStop <= 0.1 ? 0 : Math.sqrt(2 * A.decel * dStop));
       if (c.s > e.len - 30) { c.pass = false; if (latT > 0) latT = 0; }
@@ -272,7 +297,7 @@
       c.rev -= dt;
       if (c.turn || c.s < HB + 5 || !clearBehind(c)) c.rev = 0;
       else {
-        c.v = -A.reverseSpeed; c.s += c.v * dt; c.pass = false; c.blockT = 0; c.stillT = 0;
+        c.v = -A.reverseSpeed; c.s += c.v * dt; c.pass = false; c.stillT = 0;
         c.lat += SW.clamp(-c.lat, -0.5 * dt, 0.5 * dt);
         place(c, dt, c.v * dt); c.wait = W_BLOCK; return;
       }
@@ -290,13 +315,15 @@
       else {
         wait = W_BLOCK; c.blockT += dt; c.honkT -= dt;
         if (c.blockT > A.honkAfter && c.honkT <= 0) { honk(c); c.honkT = A.honkEvery; }
-        if (c.blockT > A.passAfter && !c.pass && !c.turn && c.passCool <= 0 && ref && ref.pos && ref.spec !== undefined && c.s > HB + 4 && c.s < e.len - 40) {
-          if (scanPath(c, -A.passLat, A.passClear, 3) >= A.passClear) { c.pass = true; c.passT = 0; } else c.passCool = 1;
+        if (c.blockT > (ref && ref.spec !== undefined ? A.passAfter : A.passPerson) && !c.pass && !c.turn && c.passCool <= 0 && ref && ref.pos && c.s > HB + 4 && c.s < e.len - 40) {
+          const need = Math.max(A.passMin, A.passClear - (c.blockT - A.passAfter) * A.passHurry);       // the longer the wait, the smaller the gap a driver takes
+          if (scanPath(c, -A.passLat, need, 3) >= need) { c.pass = true; c.passT = 0; } else c.passCool = 1;
         }
       }
-    } else if (c.v > 1) { c.blockT = 0; c.honkT = 0; }
+    } else if (c.v > 3) { c.blockT = 0; c.honkT = 0; }
     if (c.pass) {
       latT = -A.passLat; c.passT += dt;
+      if (c.lat > -A.passLat + 0.4 && g > 1.2 && c.st === DRIVE) vmax = Math.max(vmax, Math.min(A.passCreep, e.speed));   // nose out while steering round
       if (c.passT > 1.5 && scanPath(c, 0, 10, c.hl * 2 + 3) >= 10) { c.pass = false; c.passCool = 4; c.blockT = 0; }
       else if (c.passT > 6 && c.v < 0.3) { c.pass = false; c.passCool = 6; c.rev = A.reverse; }     // met someone coming the other way: back off
     }
@@ -307,7 +334,10 @@
     c.wait = wait;
 
     // sideways, speed, distance
-    if (!c.turn) { const lr = Math.min(A.latRate, 0.4 * c.v) * dt; c.lat += SW.clamp(latT - c.lat, -lr, lr); }
+    if (!c.turn && latT !== c.lat) {
+      const out = c.pass || c.lat < -0.05, lr = (out ? Math.max(A.passSide, Math.min(A.latRate, 0.9 * c.v)) : Math.min(A.latRate, 0.4 * c.v)) * dt, to = c.lat + SW.clamp(latT - c.lat, -lr, lr);
+      if (!out || scanPath(c, to, 3, c.hl + 2.5) > 0.5) c.lat = to;       // out of its lane a car only moves across into room that is empty alongside
+    }
     if (c.v < 0) c.v = 0;
     if (c.v < vmax) c.v = Math.min(vmax, c.v + A.accel * (flee ? 1.6 : 1) * dt); else c.v = Math.max(vmax, c.v - A.brakeMax * dt);
     let ds = c.v * dt;
@@ -344,14 +374,26 @@
     else for (let i = 0; i < V.list.length; i++) if (V.list[i].sim === 'full') n++;
     return n < B.fullSim;
   }
-  function onHit(c, sp) {
+  /* sp is the closing speed in m/s; by is the vehicle that did it when that is known. A light touch: the driver
+     stops for a moment. A hard one: the car is vehicle.js's for A.stun seconds (when there is a physics slot left),
+     knocked the way it was hit, and after that the driver flees. */
+  function onHit(c, sp, by) {
     if (c.parked || c.hitCool > 0 || c.st === STUN) return;
     const v = c.veh; c.hitCool = 0.8; c.pass = false; c.rev = 0;
     if (sp >= A.hardHit) {
       release(c);
-      if (fullOk()) { v.sim = 'full'; v.driver = 'ai'; c.st = STUN; c.t = A.stun; const k = v.ctrl; if (k) { k.throttle = 0; k.steer = 0; k.brake = 0; k.handbrake = false; } }
-      else { c.st = HALT; c.t = A.stun; c.fleeAfter = true; }
+      if (v.sim === 'rail' && v.vel && v.ctrl && fullOk()) {
+        v.sim = 'full'; v.driver = 'ai'; c.st = STUN; c.t = A.stun; c.fleeAfter = false;
+        const k = v.ctrl; k.throttle = 0; k.steer = 0; k.brake = 0; k.handbrake = false;
+        v.vel.x = Math.sin(v.yaw) * c.v; v.vel.z = Math.cos(v.yaw) * c.v;
+        if (by && by.pos) { const dx = v.pos.x - by.pos.x, dz = v.pos.z - by.pos.z, d = Math.sqrt(dx * dx + dz * dz); if (d > 0.1) { const j = Math.min(sp, 20) * A.kick / d; v.vel.x += dx * j; v.vel.z += dz * j; } }
+      } else { c.st = HALT; c.t = A.stun; c.fleeAfter = true; }
     } else if (c.st !== HALT) { c.st = HALT; c.t = A.hitStop + rnd() * A.hitStopVar; }
+  }
+  function endStun(c) {
+    if (c.st !== STUN) return;
+    reanchor(c);
+    if (c.st === STUN) { c.st = DRIVE; c.t = 0; if (!c.parked) c.fleeT = A.fleeTime; }
   }
   function nearest(x, z) {                               // C.nearestEdge, kept away from the one corner where it has no road to give
     x = SW.clamp(x, 0, C.W - 0.01); z = SW.clamp(z, 0, C.W - 0.01);
@@ -366,7 +408,7 @@
     s = SW.clamp(s, HB + 1, e.len - A.stopLine - c.hl - 0.5);
     C.lanePos(e, s, tmp);
     const ox = v.pos.x - tmp.x, oz = v.pos.z - tmp.z;
-    if (ox * ox + oz * oz > A.maxBlend * A.maxBlend) {   // shoved well off the road: the driver gets out and runs
+    if (ox * ox + oz * oz > A.maxBlend * A.maxBlend || !C.sees(v.pos.x, v.pos.z, tmp.x, tmp.z)) {   // shoved well off the road, or round a corner from it: the driver gets out and runs
       v.driver = null; if (v.sim !== 'parked') v.sim = 'parked'; v.speed = 0; if (v.vel) { v.vel.x = 0; v.vel.z = 0; }
       take(cars, c); c.parked = true; c.abandoned = true; c.key = -1; c.offT = 0; parked.push(c);
       if (SW.peds && SW.peds.eject) SW.peds.eject(v.pos.x + Math.cos(v.yaw) * 1.7, v.pos.z - Math.sin(v.yaw) * 1.7);
@@ -416,10 +458,11 @@
     spawnOpts.sim = sim; spawnOpts.driver = driver; spawnOpts.colour = spawnOpts.color = pickColour(type, r);
     const v = SW.vehicles.spawn(type, x, z, yaw, spawnOpts);
     if (!v) return null;
+    if (v.mesh && v.mesh.visible === false) v.mesh.visible = true;       // vehicle.js hands out a body it has just built still hidden (its pool only shows the ones it reuses)
     const c = pool.pop();
     c.veh = v; v._tr = c; c.hl = (v.length || 4.2) / 2; c.hw = (v.width || 1.8) / 2;
     c.parked = sim === 'parked'; c.abandoned = false; c.key = -1; c.offT = 0; c.stillT = 0; c.hold = -1; c.st = DRIVE; c.t = 0; c.fleeT = 0; c.fleeAfter = false;
-    c.blockT = 0; c.honkT = 0; c.pass = false; c.passT = 0; c.passCool = 0; c.ox = c.oz = 0; c.hitCool = 0; c.bump = +v.bumped || 0; c.rev = 0; c.wait = W_NONE; c.lat = 0; c.turn = false; c.u = 0; c.oi = -1;
+    c.blockT = 0; c.honkT = 0; c.pass = false; c.passT = 0; c.passCool = 0; c.ox = c.oz = 0; c.hitCool = 0; c.nodeT = 0; v.bumped = 0; c.rev = 0; c.wait = W_NONE; c.lat = 0; c.turn = false; c.u = 0; c.oi = -1;
     return c;
   }
   function target() {
@@ -496,8 +539,9 @@
   SW.on('veh:crash', (a, b, sp) => {
     const ca = a && a._tr, cb = b && b._tr;
     if (ca && cb && !ca.parked && !cb.parked && a.sim === 'rail' && b.sim === 'rail') return;      // two of ours brushing: not a crash
-    if (ca) onHit(ca, +sp || 0); if (cb) onHit(cb, +sp || 0);
+    if (ca) onHit(ca, +sp || 0, b); if (cb) onHit(cb, +sp || 0, a);
   });
+  SW.on('veh:sim', (v, sim) => { const c = v && v._tr; if (c && !c.parked && sim === 'rail') endStun(c); });      // vehicle.js took the physics slot back
   SW.on('player:enter', (v) => {                         // the player takes one of ours: let go of it
     const c = v && v._tr; if (!c) return;
     const hadDriver = !c.parked;
@@ -508,7 +552,7 @@
   });
   SW.on('player:exit', (v) => {                          // and a car of ours the player leaves is ours to clear away later
     if (!v || v._tr || v.owner !== 'traffic' || !pool.length || !SW.vehicles || SW.vehicles.list.indexOf(v) < 0) return;
-    const c = pool.pop(); c.veh = v; v._tr = c; c.parked = true; c.abandoned = true; c.key = -1; c.offT = 0; c.stillT = 0; c.hold = -1; c.st = DRIVE; c.bump = +v.bumped || 0; parked.push(c);
+    const c = pool.pop(); c.veh = v; v._tr = c; c.parked = true; c.abandoned = true; c.key = -1; c.offT = 0; c.stillT = 0; c.hold = -1; c.st = DRIVE; parked.push(c);
   });
 
   function reset() {
@@ -516,7 +560,7 @@
       const L = SW.vehicles.list;
       for (let a = 0; a < 2; a++) { const arr = a ? parked : cars; for (let i = arr.length - 1; i >= 0; i--) { const c = arr[i]; drop(c, 'reset', L.indexOf(c.veh) < 0); } }
     }
-    resvCnt.fill(0); resvEdge.fill(-1); spotUsed.clear(); spawnT = 0; houseT = 0; pc = ps = 0; view.has = false; view.vx = view.vz = 0;
+    resvCnt.fill(0); resvOpp.fill(0); resvX.fill(0); resvEdge.fill(-1); claimEdge.fill(-1); claimT.fill(-9); spotUsed.clear(); spawnT = 0; houseT = 0; pc = ps = 0; view.has = false; view.vx = view.vz = 0;
     TR.count = 0; TR.parked = 0; filled = false; age = 0;
   }
   let filled = false, age = 0;

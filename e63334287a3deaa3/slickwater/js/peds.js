@@ -16,7 +16,8 @@
 
    Spawning follows the same rule as traffic (far when the spot is in view, near and hidden when it is not; out of
    view for `grace` seconds before removal). 'peds:spawn' and 'peds:despawn' (ped, info) report each one for tests.
-   Drawing is one InstancedMesh of boxes for every body part of everybody, plus one for the reporters' markers. */
+   Drawing is one InstancedMesh of boxes for every body part of everybody (and the phone a reporter holds up), plus
+   one for the reporters' markers. */
 (function () {
   'use strict';
   const SW = window.SW, C = SW.city, TP = SW.TUNING.peds, B = SW.TUNING.budget;
@@ -26,9 +27,9 @@
     avoidR: 1.3, avoidPlayerR: 1.5,              // m: steer round other people, and the player
     asideR: 0.85, asideTime: 1.2, asideCool: 3,  // m, s, s: step out of the player's way and look
     pTurn: 0.5, pStraight: 0.32,                 // at a corner: chance to turn it, to cross straight on (the rest cross to the side)
-    crossMul: 1.25, waitMax: 12, carNear: 24,    // times walk speed on a crossing; s at the kerb before giving up; m: a moving car this close means wait
+    crossMul: 1.25, waitMax: 12, waitLights: 26, carNear: 24,    // times walk speed on a crossing; s at the kerb before giving up (and at traffic lights, a whole cycle); m: a moving car this close means wait
     brisk: 1.5, briskTime: 8,                    // times walk speed after calling it in, s
-    viewMargin: 0.14, spawnBand: 14, spawnEvery: 0.08, spawnTries: 3, spawnGap: 2.5, fill: 300, spare: 6,   // radians, m, s, tries, m, tries at reset, extra slots for ejected drivers
+    viewMargin: 0.14, spawnBand: 14, spawnEvery: 0.08, spawnTries: 3, spawnGap: 2.5, fill: 300,   // radians, m, s, tries, m, tries at reset
     dodgeAhead: 5, dodgeTime: 0.7, dodgeFlee: 2.5, dodgeSpeed: 3,     // m in front of a car (more at speed), s sideways, s running, m/s the car must be doing
     crashR: 9, crashMin: 4, crashFlee: 3,        // m, m/s closing speed, s
     sirenR: 13, sirenHeat: 2,                    // m, heat level from which a siren scatters people
@@ -36,7 +37,7 @@
     hitSpeed: 1.5, throw: 0.55, throwMax: 9, hop: 2.2, hopPerSpeed: 0.1, hopMax: 4.5, gravity: 14,   // m/s to knock down; share of the car's speed kept; m/s; m/s up; per m/s; m/s; m/s2
     lie: 2, lieVar: 1, getUp: 0.7, afterHit: 5,  // s lying, s extra at random, s to rise, s running afterwards
     ejectFlee: 6,                                // s a thrown-out driver runs
-    stuck: 4                                     // s without progress before turning back
+    stuck: 4, stuckOff: 1.2, detour: 6           // s without progress before turning back; s, off the sidewalk, before going round; m
   };
   /* The kinds of people. speed is times TUNING.peds.walk; top and legs are clothing palette keys; sleeves is the
      chance the arms take the top's colour (else bare). District pedMix weights name these ids. */
@@ -209,7 +210,11 @@
     const sl = Math.sqrt(sx * sx + sz * sz), v = p.base * (p.brisk > 0 ? A.brisk : 1);
     if (sl > 1) { sx /= sl; sz /= sl; }
     const moved = move(p, sx * v, sz * v, dt, p.rejoin ? 0 : 1, true);
-    if (moved < v * dt * 0.25) { p.stuckT += dt; if (p.stuckT > A.stuck) { p.stuckT = 0; if (p.rejoin) rejoin(p); else turnBack(p); } } else if (p.stuckT > 0) p.stuckT = Math.max(0, p.stuckT - dt * 0.5);
+    if (moved < v * dt * 0.25) {
+      p.stuckT += dt;
+      if (p.rejoin && p.stuckT > A.stuckOff) { const sd = rnd() < 0.5 ? 1 : -1; p.stuckT = 0; p.ax = p.pos.x - dz * sd * A.detour; p.az = p.pos.z + dx * sd * A.detour; }   // a wall in the way back to the sidewalk: go along it a little and look again
+      else if (p.stuckT > A.stuck) { p.stuckT = 0; turnBack(p); }
+    } else if (p.stuckT > 0) p.stuckT = Math.max(0, p.stuckT - dt * 0.5);
   }
   function atCorner(p) {
     const k = p.k, sx = (k === 1 || k === 2) ? 1 : -1, sz = k >= 2 ? 1 : -1, r = rnd();
@@ -231,7 +236,7 @@
     const nd = C.nodes[p.node], need = 13 / (p.base * A.crossMul) + 0.5;
     if (nd.lights) {                                     // the light for the traffic on the road being crossed is red, with time to get over
       let ph = (SW.time + nd.phase) % 24; if (p.axis === 1) ph = (ph + 12) % 24;
-      if (ph >= 11 && ph + need <= 24.5) return true;
+      return ph >= 11 && ph + need <= 24.5;              // and never against the lights: the queue there is about to move
     }
     const mx = (p.pos.x + p.cx) / 2, mz = (p.pos.z + p.cz) / 2;
     for (let k = 0; k < vN; k++) { if (vSp[k] < 1 && vSp[k] > -1) continue; const dx = vX[k] - mx, dz = vZ[k] - mz; if (dx * dx + dz * dz < A.carNear * A.carNear) return false; }
@@ -240,7 +245,7 @@
   function wait(p, dt) {
     stand(p); faceTo(p, p.cx, p.cz, dt); p.t += dt; p.chk -= dt;
     if (p.chk <= 0) { p.chk = 0.25; if (canCross(p)) { p.state = 'cross'; return; } }
-    if (p.t > A.waitMax) { p.state = 'walk'; p.k = (p.k + p.dir + 4) % 4; }
+    if (p.t > (C.nodes[p.node].lights ? A.waitLights : A.waitMax)) { p.state = 'walk'; p.k = (p.k + p.dir + 4) % 4; }
   }
   function cross(p, dt) {
     let dx = p.cx - p.pos.x, dz = p.cz - p.pos.z; const d = Math.sqrt(dx * dx + dz * dz);
@@ -333,7 +338,9 @@
             return;
           }
         } else {                                         // a slow or parked car: slide out of it sideways
-          const s = ll < 0 ? -1 : 1, push = hw + p.radius - al; p.pos.x += -fz * s * push; p.pos.z += fx * s * push; C.resolveCircle(p.pos, p.radius);
+          const s = ll < 0 ? -1 : 1, push = hw + p.radius - al; p.pos.x += -fz * s * push; p.pos.z += fx * s * push;
+          if (p.state === 'cross' || p.state === 'walk') { const e = lf > -hl * 0.4 ? 1 : -1, w = p.base * 1.3 * dt; p.pos.x += fx * e * w; p.pos.z += fz * e * w; }   // and walk round its nearer end rather than push at its side
+          C.resolveCircle(p.pos, p.radius);
         }
       } else if (!up && sp > A.dodgeSpeed && lf > hl && lf < hl + Math.max(A.dodgeAhead, sp) && al < hw + 0.8 && p.state !== 'flee') {
         const s = ll < 0 ? -1 : (ll > 0 ? 1 : p.side);  // a car bearing down: jump clear to the side, then run
@@ -398,6 +405,19 @@
     p.crime = null; p.pending = null; p.threat = null; pool.push(p); colDirty = true;
   }
   function cap() { return SW.low ? B.pedsLow : B.peds; }
+  /* Room for one more who has to appear (a thrown-out driver, a mission extra) when the streets are full: the
+     farthest person the camera cannot see makes way. False when everybody is on screen. */
+  function room() {
+    if (list.length < cap()) return true;
+    let best = null, bd = -1;
+    for (let i = 0; i < list.length; i++) {
+      const p = list[i]; if (p.state === 'report' || p.pending || inView(p.pos.x, p.pos.z)) continue;
+      const d = SW.dist2(p.pos.x, p.pos.z, view.x, view.z) + (p.offT >= TP.grace ? 1e6 : 0);        // first those out of view long enough
+      if (d > bd) { bd = d; best = p; }
+    }
+    if (!best) return false;
+    remove(best, 'room'); return true;
+  }
   function target() {
     const D = SW.DISTRICTS[C.district(Math.floor((view.px - 8) / CH), Math.floor((view.pz - 8) / CH))];
     return Math.min(cap(), Math.round(cap() * (D ? D.peds : 1) * SW.sat(PD.density)));
@@ -443,11 +463,11 @@
     return out;
   };
   /* Put a person at (x, z): a mission extra, or a test. They join the nearest sidewalk. Returns the person or null. */
-  PD.add = (x, z, type) => { const p = create(x, z, type || 'local'); if (p) { rejoin(p); note('peds:spawn', p, 'add'); } return p; };
+  PD.add = (x, z, type) => { const p = room() ? create(x, z, type || 'local') : null; if (p) { rejoin(p); note('peds:spawn', p, 'add'); } return p; };
   /* A driver thrown out of a car at (x, z): runs from the player, then walks off. */
   PD.eject = (x, z) => {
     const ch = C.chunkAt(SW.clamp(x, 0, C.W - 1), SW.clamp(z, 0, C.W - 1)), D = ch && SW.DISTRICTS[ch.district];
-    const p = create(x, z, D ? pickType(D.pedMix, rnd()) : 'local'); if (!p) return null;
+    const p = room() ? create(x, z, D ? pickType(D.pedMix, rnd()) : 'local') : null; if (!p) return null;
     if (p.T.run) { p.type = 'local'; p.T = TYPES.local; p.base = TP.walk; }
     const P = SW.player; rejoin(p);
     startFlee(p, P && P.pos ? P.pos.x : x + 1, P && P.pos ? P.pos.z : z, A.ejectFlee, null); p.free = 2.5;
@@ -470,6 +490,7 @@
     let a = null, b = null, da = 1e9, db = 1e9;
     for (let i = 0; i < wit.length; i++) {
       const p = wit[i]; if (p.state === 'report' || p.crime || p.pending) continue;
+      if (p.rejoin && C.surface(p.pos.x, p.pos.z) !== 'walk') continue;       // on the way back to the sidewalk: nobody stops in the road to make a call
       const d = SW.dist2(p.pos.x, p.pos.z, cr.x, cr.z);
       if (d < da) { b = a; db = da; a = p; da = d; } else if (d < db) { b = p; db = d; }
     }
@@ -483,8 +504,8 @@
     }
   });
 
-  // ---- drawing: seven boxes a person, all in one InstancedMesh
-  const PARTS = 7, HIP = 0.88, PHONE = -2.6;
+  // ---- drawing: seven boxes a person and an eighth for the phone, all in one InstancedMesh
+  const PARTS = 8, HIP = 0.88, PHONE = -2.6;
   let mesh = null, mark = null, maxN = 0;
   const mRoot = new THREE.Matrix4(), mPart = new THREE.Matrix4(), mOut = new THREE.Matrix4(), qRoot = new THREE.Quaternion(), eul = new THREE.Euler(0, 0, 0, 'YXZ'), vPos = new THREE.Vector3(), vOne = new THREE.Vector3(1, 1, 1), vScl = new THREE.Vector3();
   function part(idx, jx, jy, jz, a, cy, w, h, d) {       // a box hung from the joint (jx, jy, jz), swung by a about X, its centre cy along its own Y
@@ -517,7 +538,8 @@
       part(o + 4, -0.26, 0.55, 0, aR, -0.29, 0.11, 0.58, 0.13);      // right arm: the phone arm
       part(o + 5, 0.1, 0, 0, lL, -0.44, 0.16, 0.88, 0.18);
       part(o + 6, -0.1, 0, 0, lR, -0.44, 0.16, 0.88, 0.18);
-      if (colDirty) { mesh.setColorAt(o, p.cTop); mesh.setColorAt(o + 1, p.cSkin); mesh.setColorAt(o + 2, p.cHair); mesh.setColorAt(o + 3, p.cArm); mesh.setColorAt(o + 4, p.cArm); mesh.setColorAt(o + 5, p.cLegs); mesh.setColorAt(o + 6, p.cLegs); }
+      if (arm > 0.3 && st === 'report') part(o + 7, -0.26, 0.55, 0, aR, -0.66, 0.09, 0.17, 0.03); else part(o + 7, 0, 0, 0, 0, 0, 0, 0, 0);     // the phone, held up at the crime
+      if (colDirty) { mesh.setColorAt(o, p.cTop); mesh.setColorAt(o + 1, p.cSkin); mesh.setColorAt(o + 2, p.cHair); mesh.setColorAt(o + 3, p.cArm); mesh.setColorAt(o + 4, p.cArm); mesh.setColorAt(o + 5, p.cLegs); mesh.setColorAt(o + 6, p.cLegs); mesh.setColorAt(o + 7, COL.ink); }
       if (st === 'report' && nm < mark.instanceMatrix.count) {       // the marker over somebody calling it in
         const s = 0.3 + 0.05 * Math.sin(SW.time * 9 + p.id);
         vPos.set(x, 2.22 + 0.06 * Math.sin(SW.time * 5 + p.id), z); vScl.set(s, s, s); mOut.compose(vPos, SW.R.camera.quaternion, vScl); mark.setMatrixAt(nm++, mOut);
@@ -529,7 +551,7 @@
   }
 
   function init() {
-    maxN = B.peds + A.spare;
+    maxN = B.peds;
     for (let i = 0; i < maxN; i++) pool.push(ped());
     for (let i = 0; i < 8; i++) crimes.push({ type: '', x: 0, z: 0, severity: 0, time: 0, reported: false, src: null });
     const keys = SKIN.concat(HAIR); for (const t in TYPES) { TYPES[t].top.forEach((k) => keys.push(k)); TYPES[t].legs.forEach((k) => keys.push(k)); }

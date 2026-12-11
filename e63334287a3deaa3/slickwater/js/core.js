@@ -77,9 +77,9 @@
   SW.time = 0;                  // s of play simulated (main.js)
   SW.low = false;               // low quality: phones and ?low (render.js)
 
-  // ---- settings and save. localStorage 'slickwater:save' = { v: 1, settings: {quality, sens, vol, invertY}, missions: {id: {done, best}}, cash }
+  // ---- settings and save. localStorage 'slickwater:save' = { v: 1, settings: {quality, sens, vol, invertY, reduceMotion}, missions: {id: {done, best}}, cash }
   const KEY = 'slickwater:save';
-  const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false };
+  const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false, reduceMotion: false };
   const S = SW.save = { v: 1, settings: Object.assign({}, DEF), missions: {}, cash: 0 };
   try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.cash = j.cash | 0; } } catch (e) {}
   SW.settings = S.settings;

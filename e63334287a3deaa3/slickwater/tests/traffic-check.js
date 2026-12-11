@@ -8,7 +8,9 @@
       overlap (oriented boxes); nobody passes a stop line on red; cars face along their lane; traffic keeps moving
       (mean speed, crossroads passed, nobody still for 30 s).
    2. Reactions: bumped, hit hard (physics for a second, then fleeing), a siren behind, a blocker in the lane, the
-      player taking a car (with vehicle.js), clearNear, the Low cap. */
+      player taking a car (with vehicle.js), clearNear, the Low cap. With the real vehicle.js the bump and the hard
+      hits are also done for real: a physics car is driven into a rail car from behind and from the side.
+   A reaction check that prints "no car found" never ran: the scene did not offer a car to try it on. */
 const { open } = require('./traffic-lib.js');
 const SECS = +(process.env.SECS || 180);
 const fails = [];
@@ -121,10 +123,12 @@ function monitor() {                                    // runs in the page
   console.log('\nreactions');
   const setup = () => page.evaluate(() => { M.on = false; T.view(0); __sw.start(); M.reset(); for (let k = 0; k < 240; k++) T.step(); });
   /* a car in plain view, early on its lane, at speed, coming toward the camera (so it stays around) */
-  const pickCar = `(() => { const cam = SW.R.camera.position; for (const c of SW.traffic.cars) { const v = c.veh, d = Math.hypot(v.pos.x - cam.x, v.pos.z - cam.z); if (c.turn || c.st !== 0 || c.s < 12 || c.s > 26 || v.speed < 6 || d > 110 || d < 25 || !M.inView(v.pos.x, v.pos.z) || (v.pos.x - cam.x) * c.e.dx + (v.pos.z - cam.z) * c.e.dz > 0) continue; return c; } return null; })()`;
+  const pickCar = `(() => { const cam = SW.R.camera.position; for (const c of SW.traffic.cars) { const v = c.veh, d = Math.hypot(v.pos.x - cam.x, v.pos.z - cam.z); if (c.turn || c.st !== 0 || c.fleeT > 0 || c.s < 12 || c.s > 30 || v.speed < 5 || d > 118 || d < 20 || !M.inView(v.pos.x, v.pos.z) || (v.pos.x - cam.x) * c.e.dx + (v.pos.z - cam.z) * c.e.dz > 0) continue; return c; } return null; })()`;
+  const WAIT = 4800;                                     // steps to wait for such a car: more than three rounds of the lights
+  const show = (r) => (r ? JSON.stringify(r) : 'no car found');
   const until = (expr, steps) => page.evaluate(([e, n]) => { const f = new Function('return (' + e + ')'); for (let k = 0; k < n; k++) { if (f()) return k; T.step(); } return f() ? n : -1; }, [expr, steps]);
 
-  await setup(); await until(pickCar, 1200);
+  await setup(); await until(pickCar, WAIT);
   let r = await page.evaluate((pick) => {
     const c = eval(pick); if (!c) return null; const v = window.car = c.veh; window.rec = c;
     SW.emit('veh:crash', { pos: { x: 0, z: 0 }, yaw: 0, sim: 'full', driver: 'player' }, v, 3);
@@ -132,9 +136,9 @@ function monitor() {                                    // runs in the page
     for (let k = 0; k < 600; k++) { T.step(); if (stopped < 0 && v.speed < 0.05) stopped = k; if (stopped >= 0 && again < 0 && v.speed > 4) again = k; }
     return { stopped, again, sim: v.sim };
   }, pickCar);
-  ok(r && r.stopped >= 0 && r.stopped < 120 && r.again > r.stopped + 60, 'a bump stops the driver for a moment, then they drive on ' + JSON.stringify(r));
+  ok(r && r.stopped >= 0 && r.stopped < 120 && r.again > r.stopped + 60, 'a bump stops the driver for a moment, then they drive on ' + show(r));
 
-  await setup(); await until(pickCar, 1200);
+  await setup(); await until(pickCar, WAIT);
   r = await page.evaluate((pick) => {
     const c = eval(pick); if (!c) return null; const v = c.veh, cruise = c.e.speed * c.pace;
     SW.emit('veh:crash', { pos: { x: 0, z: 0 }, yaw: 0, sim: 'full', driver: 'player' }, v, 11);
@@ -142,11 +146,11 @@ function monitor() {                                    // runs in the page
     for (let k = 0; k < 600; k++) { const x = v.pos.x, z = v.pos.z; T.step(); if (v.removed) break; jump = Math.max(jump, Math.hypot(v.pos.x - x, v.pos.z - z)); if (backAt < 0 && v.sim === 'rail') { backAt = k; fleeT = c.fleeT; } if (backAt >= 0) top = Math.max(top, v.speed); }
     return { simAfter, st, backAt, top, cruise, fleeT, jump, removed: !!v.removed };
   }, pickCar);
-  ok(r && r.simAfter === 'full' && r.st === 2 && r.backAt >= 50 && r.backAt <= 70, 'a hard hit hands the car to physics for about a second ' + JSON.stringify(r));
+  ok(r && r.simAfter === 'full' && r.st === 2 && r.backAt >= 50 && r.backAt <= 70, 'a hard hit hands the car to physics for about a second ' + show(r));
   ok(r && r.fleeT > 14 && r.top > r.cruise * 1.3, 'then the driver flees fast (top ' + (r && r.top.toFixed(1)) + ' m/s against a cruise of ' + (r && r.cruise.toFixed(1)) + ')');
   ok(r && r.jump < 1, 'with no jump when the rails take over again (largest step ' + (r && r.jump.toFixed(2)) + ' m)');
 
-  await setup(); await until(pickCar, 1200);
+  await setup(); await until(pickCar, WAIT);
   r = await page.evaluate((pick) => {
     const c = eval(pick); if (!c) return null; const v = c.veh, before = v.speed;
     const pat = SW.vehicles.spawn('cruiser', v.pos.x - Math.sin(v.yaw) * 14, v.pos.z - Math.cos(v.yaw) * 14, v.yaw, { driver: 'patrol', sim: 'rail', owner: 'test' });
@@ -155,38 +159,107 @@ function monitor() {                                    // runs in the page
     SW.vehicles.remove(pat);
     return { before, lat, low, surface: SW.city.surface(v.pos.x, v.pos.z) };
   }, pickCar);
-  ok(r && r.lat > 1.2 && r.low < r.before * 0.6 && r.surface === 'road', 'a siren close behind: pulls to the right and slows ' + JSON.stringify(r));
+  ok(r && r.lat > 1.2 && r.low < r.before * 0.6 && r.surface === 'road', 'a siren close behind: pulls to the right and slows ' + show(r));
 
-  await setup(); await until(pickCar, 1200);
+  await setup(); await until(pickCar, WAIT);
   r = await page.evaluate((pick) => {
     const c = eval(pick); if (!c) return null; const v = c.veh, e = c.e, bs = c.s + 26, p = SW.city.lanePos(e, bs, {});
     for (const o of SW.traffic.cars.slice()) if (o !== c && Math.hypot(o.veh.pos.x - p.x, o.veh.pos.z - p.z) < 12) SW.traffic.clearNear(o.veh.pos.x, o.veh.pos.z, 1);
     const blk = SW.vehicles.spawn('sedan', p.x, p.z, e.yaw, { driver: null, sim: 'parked', owner: 'test' });
-    let stoppedAt = -1, minGap = 99, passedAt = -1, honk = false, maxLat = 0;
-    for (let k = 0; k < 2400 && !v.removed; k++) {
-      T.step();
+    T.playerFollows = false; if (SW.player && SW.player.pos) { SW.player.pos.x = T.x; SW.player.pos.z = T.z + 6.5; }      // the viewer's player stands in the middle of the road: put them on the sidewalk
+    let stoppedAt = -1, minGap = 99, passedAt = -1, honk = false, maxLat = 0, touch = 99, backLat = -9;
+    const clear = () => {                                 // how far apart the two boxes are along the lane or across it (whichever is larger)
+      const dx = v.pos.x - blk.pos.x, dz = v.pos.z - blk.pos.z, al = Math.abs(dx * e.dx + dz * e.dz) - v.length / 2 - blk.length / 2, lt = Math.abs(dx * e.rx + dz * e.rz) - v.width / 2 - blk.width / 2;
+      return Math.max(al, lt);
+    };
+    for (let k = 0; k < 3600 && !v.removed; k++) {
+      T.step(); touch = Math.min(touch, clear());
       if (c.e === e && !c.turn) { minGap = Math.min(minGap, bs - c.s - v.length / 2 - blk.length / 2); maxLat = Math.min(maxLat, c.lat); }
       if (stoppedAt < 0 && v.speed < 0.05) stoppedAt = k;
       if (v.honk > 0) honk = true;
       if (c.e !== e || c.s > bs + 8) { passedAt = k; break; }
     }
-    const res = { stoppedAt, minGap: Math.abs(maxLat) > 1 ? 'passing' : minGap, passedAt, honk, maxLat, removed: !!v.removed };
-    SW.vehicles.remove(blk); return res;
+    for (let k = 0; k < 360 && !v.removed && passedAt >= 0 && c.e === e && !c.turn; k++) { T.step(); touch = Math.min(touch, clear()); backLat = c.lat; if (c.lat > -0.05) break; }
+    if (c.e !== e || c.turn) backLat = 0;
+    const res = { stoppedAt, minGap: Math.abs(maxLat) > 1 ? 'passing' : minGap, passedAt, honk, maxLat, backLat, touch, surface: SW.city.surface(v.pos.x, v.pos.z), removed: !!v.removed };
+    SW.vehicles.remove(blk); T.playerFollows = true; return res;
   }, pickCar);
-  ok(r && r.stoppedAt >= 0 && r.honk, 'a blocker in the lane: stops short of it and honks ' + JSON.stringify(r));
+  ok(r && r.stoppedAt >= 0 && r.honk, 'a blocker in the lane: stops short of it and honks ' + show(r));
   ok(r && r.passedAt > 0 && r.maxLat < -2.5, 'then pulls round it (after ' + (r && (r.passedAt / 60).toFixed(1)) + ' s)');
+  ok(r && r.backLat > -0.3 && r.touch > 0.2 && r.surface === 'road', 'and comes back to its own lane without touching it (lane offset ' + (r && r.backLat.toFixed(2)) + ' m, nearest ' + (r && r.touch.toFixed(2)) + ' m)');
 
   await setup();
   r = await page.evaluate(() => { const n = SW.traffic.count + SW.traffic.parked, c = SW.traffic.cars[0].veh; SW.traffic.clearNear(c.pos.x, c.pos.z, 30); return { before: n, after: SW.traffic.count + SW.traffic.parked, listed: SW.vehicles.list.filter((v) => v._tr).length }; });
   ok(r.after < r.before && r.after === r.listed, 'clearNear removes our cars near a point ' + JSON.stringify(r));
 
   if (!fake) {
-    await setup(); await until(pickCar, 1200);
+    /* The same again with real collisions: a physics car (vehicle.js integrates it) is put behind or beside the rail
+       car with a speed of its own. kind 'rear' closes at dv m/s from behind; 'side' comes from the car's left. */
+    const ram = (kind, dv) => page.evaluate(([pick, kind, dv]) => {
+      const c = eval(pick); if (!c) return null; const v = c.veh, e = c.e, cruise = e.speed * c.pace, fx = Math.sin(v.yaw), fz = Math.cos(v.yaw);
+      for (const o of SW.traffic.cars.slice()) if (o !== c && Math.hypot(o.veh.pos.x - v.pos.x, o.veh.pos.z - v.pos.z) < 14) SW.traffic.clearNear(o.veh.pos.x, o.veh.pos.z, 1);
+      T.playerFollows = false; if (SW.player && SW.player.pos) { SW.player.pos.x = T.x; SW.player.pos.z = T.z + 6.5; }
+      const lx = Math.cos(v.yaw), lz = -Math.sin(v.yaw); let rm, side = 5.5;      // the car's left, and how far out the side-on rammer starts
+      if (kind === 'rear') { const back = v.length / 2 + 2.25 + (dv < 4 ? 0.7 : 2.5); rm = SW.vehicles.spawn('sedan', v.pos.x - fx * back, v.pos.z - fz * back, v.yaw, { driver: 'test', sim: 'full', owner: 'test' }); rm.vel.set(fx * (v.speed + dv), 0, fz * (v.speed + dv)); rm.ctrl.throttle = 0.6; }
+      else { rm = SW.vehicles.spawn('sedan', v.pos.x + lx * side, v.pos.z + lz * side, Math.atan2(-lx, -lz), { driver: 'test', sim: 'full', owner: 'test' }); rm.vel.set(-lx * dv, 0, -lz * dv); }
+      rm.speed = Math.hypot(rm.vel.x, rm.vel.z);
+      const out = { ramSim: rm.sim, cruise, crash: 0, hitAt: -1, st: -1, simAfter: '', stopped: -1, again: -1, backAt: -1, top: 0, fleeT: 0, jump: 0, off: 0, bumpedLeft: 0, abandoned: false, removed: false };
+      const onCrash = (a, b, sp) => { if (a === v || b === v) out.crash = Math.max(out.crash, sp); };
+      SW.on('veh:crash', onCrash);
+      for (let k = 0; k < 720; k++) {
+        if (kind === 'side' && rm && out.hitAt < 0 && side > 3.4) {      // keep it square on to the car's middle until just before they meet, however the driver brakes
+          side -= dv / 60; rm.pos.x = v.pos.x + lx * side; rm.pos.z = v.pos.z + lz * side; rm.vel.set(-lx * dv + Math.sin(v.yaw) * v.speed, 0, -lz * dv + Math.cos(v.yaw) * v.speed);
+        }
+        const x = v.pos.x, z = v.pos.z, was = c.st; T.step(); if (v.removed) { out.removed = true; break; }
+        out.jump = Math.max(out.jump, Math.hypot(v.pos.x - x, v.pos.z - z)); out.bumpedLeft = Math.max(out.bumpedLeft, v.bumped);
+        if (out.hitAt < 0 && c.st !== 0) { out.hitAt = k; out.st = c.st; out.simAfter = v.sim; if (rm) { SW.vehicles.remove(rm); rm = null; } }
+        if (out.hitAt < 0) continue;
+        if (v.sim === 'full') { const ne = SW.city.nearestEdge(v.pos.x, v.pos.z), lp = SW.city.lanePos(ne.edge, ne.s, {}); out.off = Math.max(out.off, Math.hypot(v.pos.x - lp.x, v.pos.z - lp.z)); }
+        if (out.stopped < 0 && Math.abs(v.speed) < 0.05) out.stopped = k - out.hitAt;
+        if (out.stopped >= 0 && out.again < 0 && v.speed > 4) out.again = k - out.hitAt;
+        if (out.backAt < 0 && out.st === 2 && v.sim !== 'full') { out.backAt = k - out.hitAt; out.fleeT = c.fleeT; out.abandoned = !!c.abandoned; }
+        if (out.backAt >= 0 && v.sim === 'rail') out.top = Math.max(out.top, v.speed);
+      }
+      if (rm) SW.vehicles.remove(rm);
+      out.endSim = v.sim; out.endOff = Math.hypot(c.ox, c.oz); out.surface = SW.city.surface(v.pos.x, v.pos.z); out.full = SW.vehicles.fullCount; out.errors = SW.errors.slice();
+      T.playerFollows = true; return out;
+    }, [pickCar, kind, dv]);
+    await setup(); await until(pickCar, WAIT); r = await ram('rear', 2);
+    ok(r && r.ramSim === 'full' && r.hitAt >= 0 && r.st === 1 && r.simAfter === 'rail' && r.stopped >= 0 && r.stopped < 150 && r.again > r.stopped + 40 && r.bumpedLeft <= 3, 'real collision, a nudge from behind at about 2 m/s: veh.bumped is read and cleared, the driver stops, then drives on ' + show(r));
+    await setup(); await until(pickCar, WAIT); r = await ram('rear', 10);
+    ok(r && r.crash >= 6 && r.st === 2 && r.simAfter === 'full' && r.backAt >= 50 && r.backAt <= 70, 'real collision, rammed from behind at 10 m/s: physics has the car for about a second ' + show(r));
+    ok(r && (r.abandoned || (r.fleeT > 14 && r.top > r.cruise * 1.3)) && r.jump < 1 && r.full === 0, 'then it flees, with no jump at the hand-back (largest step ' + (r && r.jump.toFixed(2)) + ' m, ' + (r && r.off.toFixed(1)) + ' m off its lane at most)');
+    await setup(); await until(pickCar, WAIT); r = await ram('side', 11);
+    ok(r && r.crash >= 6 && r.st === 2 && r.backAt >= 0 && r.backAt <= 70 && r.jump < 1, 'real collision, hit in the side at 11 m/s: shoved off its lane, taken back with no jump ' + show(r));
+    ok(r && (r.abandoned ? r.endSim === 'parked' : (r.endSim === 'rail' && r.endOff < 0.5 && r.surface === 'road')), 'and it ends up back on its lane, or left where it stopped with the driver out');
+    r = await page.evaluate(() => {                        // no physics slot left: the hard hit is still a stop and a flee
+      const c = SW.traffic.cars.find((q) => q.st === 0 && !q.turn && q.fleeT <= 0 && q.veh.sim === 'rail'); if (!c) return null; const v = c.veh, extra = [];
+      for (let k = 0; k < SW.TUNING.budget.fullSim; k++) { const x = SW.vehicles.spawn('hatch', 20 + k * 8, 20, 0, { driver: 'test', sim: 'full', owner: 'test' }); if (x) extra.push(x); }
+      const full = SW.vehicles.fullCount;
+      SW.emit('veh:crash', { pos: { x: v.pos.x - 3, z: v.pos.z }, yaw: 0, sim: 'full', driver: 'player' }, v, 11);
+      const out = { full, sim: v.sim, st: c.st, fleeT: 0, over: 0 };
+      for (let k = 0; k < 120; k++) { T.step(); out.over = Math.max(out.over, SW.vehicles.fullCount); out.fleeT = Math.max(out.fleeT, c.fleeT); }
+      extra.forEach((x) => SW.vehicles.remove(x)); return out;
+    });
+    ok(r && r.full === 7 && r.sim === 'rail' && r.st === 1 && r.fleeT > 13 && r.over <= 7, 'with every physics slot taken a hard hit keeps the car on its rail: stop, then flee ' + show(r));
+    await setup(); await until(pickCar, WAIT);
+    r = await page.evaluate((pick) => {                    // vehicle.js takes the slot back in the middle of the second ('veh:sim')
+      const c = eval(pick); if (!c) return null; const v = c.veh;
+      SW.emit('veh:crash', { pos: { x: v.pos.x - Math.sin(v.yaw) * 4, z: v.pos.z - Math.cos(v.yaw) * 4 }, yaw: v.yaw, sim: 'full', driver: 'player' }, v, 9);
+      for (let k = 0; k < 20; k++) T.step();
+      const before = v.sim; v.sim = 'rail'; SW.emit('veh:sim', v, 'rail');
+      const out = { before, st: c.st, sim: v.sim, fleeT: c.fleeT, jump: 0 };
+      for (let k = 0; k < 120 && !v.removed; k++) { const x = v.pos.x, z = v.pos.z; T.step(); out.jump = Math.max(out.jump, Math.hypot(v.pos.x - x, v.pos.z - z)); }
+      out.speed = v.speed; return out;
+    }, pickCar);
+    ok(r && r.before === 'full' && r.st === 0 && r.sim === 'rail' && r.fleeT > 14 && r.jump < 1 && r.speed > 4, "'veh:sim' in the middle of it: straight back on the rails and away " + show(r));
+
+    await setup(); await until(pickCar, WAIT);
     r = await page.evaluate((pick) => {
-      const c = eval(pick); if (!c || !SW.player) return null; const v = c.veh, n = SW.traffic.count, peds = SW.peds.list.length;
+      const c = eval(pick); if (!c || !SW.player) return null; const v = c.veh, n = SW.traffic.count; let ejected = 0; SW.on('peds:spawn', (p, i) => { if (i.why === 'eject') ejected++; });
       T.playerFollows = false; SW.player.pos.x = v.pos.x + 2; SW.player.pos.z = v.pos.z + 2; SW.player.mode = 'foot';
       const entered = SW.vehicles.enter(v);
-      const out = { entered, released: !v._tr, driver: v.driver, sim: v.sim, count: SW.traffic.count, before: n, pedsAdded: SW.peds.list.length - peds, pedState: SW.peds.list.length ? SW.peds.list[SW.peds.list.length - 1].state : null };
+      const out = { entered, released: !v._tr, driver: v.driver, sim: v.sim, count: SW.traffic.count, before: n, pedsAdded: ejected, pedCount: SW.peds.list.length, pedState: SW.peds.list.length ? SW.peds.list[SW.peds.list.length - 1].state : null };
       SW.input.set('brake', 1); for (let k = 0; k < 240; k++) T.step(); SW.input.set('brake', 0);
       out.stillThere = SW.vehicles.list.indexOf(v) >= 0; out.errors = SW.errors.slice();
       out.exited = SW.vehicles.exit(); out.adopted = !!(v._tr && v._tr.abandoned);

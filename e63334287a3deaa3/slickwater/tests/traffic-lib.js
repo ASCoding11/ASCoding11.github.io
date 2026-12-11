@@ -16,8 +16,9 @@ async function open(opts) {
   const errs = [];
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('pageerror', (e) => errs.push(String(e)));
+  page.setDefaultTimeout(300000);
   await page.addInitScript(() => { try { localStorage.setItem('slickwater:preview', '1'); } catch (e) {} });
-  await page.goto(BASE + '/e63334287a3deaa3/slickwater/?test&manual&only=' + sys.join(',') + (opts.low ? '&low' : ''));
+  await page.goto(BASE + '/e63334287a3deaa3/slickwater/?test&manual' + (opts.all ? '' : '&only=' + sys.join(',')) + (opts.low ? '&low' : ''));      // opts.all: every system, as the game runs
   await page.waitForFunction('window.__ready', null, { timeout: 30000 });
   await page.evaluate((fake) => {
     const SW = window.SW, C = SW.city;

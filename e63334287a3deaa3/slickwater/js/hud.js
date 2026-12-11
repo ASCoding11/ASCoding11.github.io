@@ -213,7 +213,7 @@
       '</div><div class="menu row">' + btn('back', 'Done', true) + '</div></div>', 'sub');
 
     mk('pause', '<div class="panel"><h2>' + T('Paused') + '</h2><div class="menu">' + btn('resume', 'Resume', true) + btn('howto', 'How to play') + btn('settings', 'Settings') + btn('quit', 'Quit to title') + '</div></div>');
-    mk('caught', '<div class="panel alert"><span class="kicker">' + T('Busted at the waterline') + '</span><h2>' + T('Caught by the Harbor Patrol') + '</h2>' +
+    mk('caught', '<div class="panel alert"><span class="kicker">' + T('Run to ground') + '</span><h2>' + T('Caught by the Harbor Patrol') + '</h2>' +
       '<p>' + T('They write you a fine, take it out of your cash and let you go from the Patrol Depot with a warning.') + '</p>' +
       '<div class="menu row">' + btn('respawn', 'Continue', true) + '</div></div>');
     mk('down', '<div class="panel alert"><span class="kicker">' + T('Out cold') + '</span><h2>' + T('Knocked out') + '</h2>' +

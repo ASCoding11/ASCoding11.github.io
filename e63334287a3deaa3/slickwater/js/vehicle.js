@@ -371,7 +371,7 @@
     for (let i = MAXV - 1; i >= 0; i--) freeSlots.push(i);
     // warm the pools so the first spawns of a game do not build anything
     const warm = { hatch: 4, sedan: 5, coupe: 3, pickup: 3, van: 3, cruiser: T.budget.police };
-    for (const id in warm) { const made = []; for (let k = 0; k < warm[id]; k++) made.push(takeMesh(id)); made.forEach((g) => pools[id].push(g)); }
+    for (const id in warm) { const made = []; for (let k = 0; k < warm[id]; k++) made.push(takeMesh(id)); made.forEach((g) => { g.visible = false; pools[id].push(g); }); }
   }
 
   function takeMesh(id) {
@@ -380,7 +380,7 @@
     const paint = new THREE.Mesh(m.paint, SW.R.mat(TYPES[id].colours[0])), det = new THREE.Mesh(m.detail, SW.R.vc);
     paint.castShadow = true; paint.receiveShadow = true; det.receiveShadow = true;
     paint.matrixAutoUpdate = false; det.matrixAutoUpdate = false; g.matrixAutoUpdate = false;
-    g.rotation.order = 'YXZ'; g.add(paint); g.add(det); g.userData.paint = paint; g.visible = false;
+    g.rotation.order = 'YXZ'; g.add(paint); g.add(det); g.userData.paint = paint;   /* returned visible: a body built past the warm pool must draw; the warm-up hides its own before pooling */
     SW.R.scene.add(g);
     return g;
   }
