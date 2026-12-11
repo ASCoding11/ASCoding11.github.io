@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Play any game ranked or unranked": "Juega cualquier juego con o sin ranking",
+    "Every game now has a Ranked | Unranked switch right next to its Leaderboard button.": "Cada juego ahora tiene un interruptor Con ranking | Sin ranking justo al lado de su botón de Tabla de posiciones.",
+    "Ranked counts your scores, records and rating on the Leaderboards, just like before.": "Con ranking, tus puntajes, récords y puntaje de ranking cuentan en las Tablas de posiciones, como antes.",
+    "Unranked is for practice: try things out without touching your rating or your records. Play time still counts.": "Sin ranking es para practicar: prueba cosas sin tocar tu puntaje de ranking ni tus récords. El tiempo de juego sigue contando.",
     "Tell us what game to make next": "Dinos qué juego hacer después",
     "Under the games there's now a box to type the game you want us to make. Send it in one tap.": "Debajo de los juegos ahora hay un cuadro para escribir el juego que quieres que hagamos. Envíalo con un toque.",
     "The \"Want more games?\" note reads normally again": "La nota \"¿Quieres más juegos?\" se lee bien otra vez",
