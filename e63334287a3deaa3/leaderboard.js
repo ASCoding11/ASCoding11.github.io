@@ -397,6 +397,19 @@
       { k: 'streak', l: 'Most wins in a row against bots', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
       { k: 'kills', l: 'Spike winners against bots (all time)', chip: 'Spike winners', f: 'n', u: 'spike winner', rate: 0.25 },
       { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
+    // Blitzline counts only games against the computer. The shortest game (3 drives a side) takes well over three minutes,
+    // hence a win per 180 s played at most; a touchdown takes at least a few seconds of play, and beat is the hardest level beaten.
+    { d: 'blitzline', n: 'Blitzline', st: [
+      { k: 'wins', l: 'Wins against the computer', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 180 },
+      { k: 'tds', l: 'Touchdowns (all time)', chip: 'Touchdowns', f: 'n', u: 'touchdown', rate: 1 / 8 },
+      { k: 'beat', l: 'Toughest level beaten (1 Rookie to 3 All-Star)', f: 'n', lo: 1, hi: 3, hide: true }] },
+    // Fastbreak: a game is four quarters of at least a minute each, hence a win per 240 s played at most; threes and dunks
+    // are counted for your team against the computer.
+    { d: 'fastbreak', n: 'Fastbreak', st: [
+      { k: 'wins', l: 'Wins against the computer', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 240 },
+      { k: 'threes', l: 'Threes made (all time)', chip: 'Threes', f: 'n', u: 'three', rate: 1 / 4 },
+      { k: 'dunks', l: 'Dunks (all time)', chip: 'Dunks', f: 'n', u: 'dunk', rate: 1 / 4 },
+      { k: 'beat', l: 'Toughest level beaten (1 Rookie to 3 All-Star)', f: 'n', lo: 1, hi: 3, hide: true }] },
     // Stringwatch: night is the furthest night survived (1 to 5, 6 for the Encore); a night takes 4.5 minutes of play, hence
     // a survived night per 270 seconds played at most.
     { d: 'stringwatch', n: 'Stringwatch', st: [
