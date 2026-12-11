@@ -1,0 +1,40 @@
+list: x2_spins
+# Curated answers for the list "x2_spins" (bank file l-x2_spins.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name something that spins
+
+[said]
+Top
+Wheel
+Fan
+--- 3
+Earth
+Fidget spinner
+Merry-go-round
+Tornado
+Washing machine
+Ballerina
+Record
+--- 10
+Propeller
+Dryer
+Windmill
+Ferris wheel
+Helicopter
+Drill
+Tire
+Blender
+Yo-yo
+Pinwheel
+Dreidel
+Beyblade
+Clock hands
+Roulette wheel
+Ball
+
+[gem]
+Anemometer
+Pulsar
+Lazy Susan
+Dervish
+Centrifuge
+Lathe

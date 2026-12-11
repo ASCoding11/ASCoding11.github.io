@@ -1,0 +1,46 @@
+list: x2_dairy
+# Curated answers for the list "x2_dairy" (bank file l-x2_dairy.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name something made from milk
+
+[said]
+Cheese
+Butter
+Yogurt
+--- 3
+Ice cream
+Cream
+Milkshake
+Whipped cream
+Chocolate milk
+Cream cheese
+Sour cream
+--- 10
+Cottage cheese
+Custard
+Buttermilk
+Milk chocolate
+Pudding
+Mozzarella
+Cheddar
+Frozen yogurt
+Condensed milk
+Half-and-half
+Kefir
+Ghee
+Whey
+Gelato
+Latte
+Evaporated milk
+Cheesecake
+Parmesan
+Skim milk
+Powdered milk
+--- 30
+
+[gem]
+Aaruul
+Brunost
+Junket
+Ryazhenka
+Chhurpi
+Syllabub

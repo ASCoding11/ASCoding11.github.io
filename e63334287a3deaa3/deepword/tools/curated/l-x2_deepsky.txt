@@ -1,0 +1,46 @@
+list: x2_deepsky
+# Curated answers for the list "x2_deepsky" (bank file l-x2_deepsky.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a galaxy, nebula, black hole or other object far out in space
+
+[said]
+Milky Way
+Andromeda
+Black hole
+--- 3
+Orion Nebula
+Crab Nebula
+Sagittarius A*
+Pillars of Creation
+Supernova
+Large Magellanic Cloud
+Whirlpool Galaxy
+--- 10
+Horsehead Nebula
+Sombrero Galaxy
+Triangulum Galaxy
+Quasar
+Pulsar
+Pleiades
+Small Magellanic Cloud
+Neutron star
+Helix Nebula
+Ring Nebula
+M87
+Carina Nebula
+Cat's Eye Nebula
+Cartwheel Galaxy
+Wormhole
+White dwarf
+Red giant
+Nebula
+Galaxy
+Cygnus X-1
+--- 30
+
+[gem]
+Hoag's Object
+Hanny's Voorwerp
+Bootes Void
+Boomerang Nebula
+TON 618
+Great Attractor

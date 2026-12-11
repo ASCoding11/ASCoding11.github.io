@@ -1,0 +1,46 @@
+list: x2_rice
+# Curated answers for the list "x2_rice" (bank file l-x2_rice.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a dish made with rice
+
+[said]
+Fried rice
+Sushi
+Risotto
+--- 3
+Paella
+Rice pudding
+Burrito
+Rice and beans
+Chicken and rice
+Curry
+Rice Krispies treats
+--- 10
+Jambalaya
+Biryani
+Pilaf
+Spanish rice
+Rice cake
+Stir-fry
+Onigiri
+Sticky rice
+Poke bowl
+Congee
+Bibimbap
+Gumbo
+Jollof rice
+Arroz con pollo
+Stuffed peppers
+Dirty rice
+Teriyaki bowl
+Horchata
+Mochi
+Egg fried rice
+--- 30
+
+[gem]
+Tahdig
+Thieboudienne
+Calas
+Maqluba
+Waakye
+Tacu tacu

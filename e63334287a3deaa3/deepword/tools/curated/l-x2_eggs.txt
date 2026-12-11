@@ -1,0 +1,46 @@
+list: x2_eggs
+# Curated answers for the list "x2_eggs" (bank file l-x2_eggs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a way to cook eggs, or a dish that is mostly egg
+
+[said]
+Scrambled
+Fried
+Omelette
+--- 3
+Boiled
+Poached
+Sunny side up
+Over easy
+Eggs Benedict
+Deviled eggs
+Soft-boiled
+--- 10
+Egg salad
+Quiche
+Frittata
+French toast
+Over medium
+Over hard
+Egg sandwich
+Scotch egg
+Egg drop soup
+Meringue
+Huevos rancheros
+Souffle
+Custard
+Egg fried rice
+Shakshuka
+Breakfast burrito
+Egg in a hole
+Egg roll
+Egg tart
+Pickled eggs
+--- 30
+
+[gem]
+Cilbir
+Matzo brei
+Eggs Goldenrod
+Kuku
+Onsen tamago
+Egg banjo

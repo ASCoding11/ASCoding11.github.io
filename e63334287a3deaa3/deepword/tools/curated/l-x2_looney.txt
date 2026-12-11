@@ -1,0 +1,46 @@
+list: x2_looney
+# Curated answers for the list "x2_looney" (bank file l-x2_looney.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Looney Tunes or Hanna-Barbera cartoon character
+
+[said]
+Bugs Bunny
+Daffy Duck
+Tweety
+--- 3
+Scooby-Doo
+Porky Pig
+Sylvester
+Road Runner
+Wile E. Coyote
+Tom
+Jerry
+--- 10
+Taz
+Elmer Fudd
+Shaggy
+Fred Flintstone
+Yogi Bear
+Lola Bunny
+Marvin the Martian
+Speedy Gonzales
+Yosemite Sam
+Foghorn Leghorn
+Pepe Le Pew
+Velma
+Daphne
+Barney Rubble
+Wilma Flintstone
+George Jetson
+Boo-Boo
+Scrappy-Doo
+Granny
+Dino
+--- 30
+
+[gem]
+Michigan J. Frog
+Gossamer
+Hippety Hopper
+Touché Turtle
+Squiddly Diddly
+Blacque Jacque Shellacque

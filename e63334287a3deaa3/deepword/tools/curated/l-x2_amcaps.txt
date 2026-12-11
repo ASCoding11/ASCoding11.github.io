@@ -1,0 +1,39 @@
+list: x2_amcaps
+# Curated answers for the list "x2_amcaps" (bank file l-x2_amcaps.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a capital city in North, Central or South America
+
+[said]
+Washington, D.C.
+Mexico City
+Ottawa
+--- 3
+Buenos Aires
+Lima
+Havana
+Bogota
+Brasilia
+Santiago
+Caracas
+--- 10
+Quito
+Panama City
+Kingston
+San Jose
+Montevideo
+La Paz
+Nassau
+Port-au-Prince
+Santo Domingo
+San Juan
+Guatemala City
+San Salvador
+Asuncion
+Managua
+Tegucigalpa
+
+[gem]
+Paramaribo
+Belmopan
+Basseterre
+Roseau
+Sucre

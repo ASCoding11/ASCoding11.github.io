@@ -1,0 +1,46 @@
+list: x2_frenchfood
+# Curated answers for the list "x2_frenchfood" (bank file l-x2_frenchfood.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a French food or dish
+
+[said]
+Croissant
+Baguette
+Crepe
+--- 3
+French fries
+Macaron
+Escargot
+French toast
+Creme brulee
+Brie
+Quiche
+--- 10
+Ratatouille
+Eclair
+French onion soup
+Souffle
+Frog legs
+Camembert
+Pain au chocolat
+Cheese
+Brioche
+Crepe Suzette
+Coq au vin
+Mousse
+Foie gras
+Croque monsieur
+Wine
+Beef bourguignon
+Bouillabaisse
+Madeleine
+Profiterole
+Steak frites
+--- 30
+
+[gem]
+Kouign-amann
+Far Breton
+Pissaladiere
+Garbure
+Calisson
+Socca

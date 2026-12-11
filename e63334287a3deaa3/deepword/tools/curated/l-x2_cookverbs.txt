@@ -1,0 +1,46 @@
+list: x2_cookverbs
+# Curated answers for the list "x2_cookverbs" (bank file l-x2_cookverbs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a way of cooking or preparing food (a verb, like "boil")
+
+[said]
+Bake
+Fry
+Boil
+--- 3
+Grill
+Roast
+Microwave
+Steam
+Chop
+Saute
+Stir
+--- 10
+Toast
+Barbecue
+Mix
+Simmer
+Broil
+Deep-fry
+Slice
+Poach
+Whisk
+Smoke
+Air fry
+Sear
+Mash
+Blend
+Dice
+Peel
+Grate
+Marinate
+Melt
+Scramble
+--- 30
+
+[gem]
+Spatchcock
+Chiffonade
+Nixtamalize
+Macerate
+Dock
+Brunoise

@@ -1,0 +1,37 @@
+list: x2_bags
+# Curated answers for the list "x2_bags" (bank file l-x2_bags.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a type of bag
+
+[said]
+Backpack
+Purse
+Tote
+--- 3
+Plastic bag
+Paper bag
+Suitcase
+Duffel bag
+Lunch bag
+Trash bag
+Fanny pack
+--- 10
+Gym bag
+Sleeping bag
+Shopping bag
+Messenger bag
+Briefcase
+Clutch
+Ziploc
+Crossbody
+Diaper bag
+Tea bag
+Punching bag
+Bean bag
+
+[gem]
+Bindle
+Minaudiere
+Pannier
+Toiletry bag
+Carpet bag
+Haversack

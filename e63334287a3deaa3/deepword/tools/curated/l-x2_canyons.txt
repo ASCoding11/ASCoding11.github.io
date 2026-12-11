@@ -1,0 +1,57 @@
+list: x2_canyons
+# Curated answers for the list "x2_canyons" (bank file l-x2_canyons.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous canyon, gorge or cave
+
+[said]
+Grand Canyon
+Mammoth Cave
+Carlsbad Caverns
+--- 3
+Antelope Canyon
+Bryce Canyon
+Zion Canyon
+Luray Caverns
+Royal Gorge
+Black Canyon of the Gunnison
+Hells Canyon
+--- 10
+Fingal's Cave
+Lascaux
+Glen Canyon
+Waimea Canyon
+Canyon de Chelly
+Copper Canyon
+Blue Grotto
+Waitomo Caves
+Fish River Canyon
+Kings Canyon
+Columbia River Gorge
+Red Rock Canyon
+Palo Duro Canyon
+Wind Cave
+Jewel Cave
+Three Gorges
+Tiger Leaping Gorge
+Colca Canyon
+Verdon Gorge
+Cheddar Gorge
+--- 30
+Olduvai Gorge
+Bat Cave
+Horseshoe Bend
+Monument Valley
+Niagara Gorge
+New River Gorge
+Ruby Falls
+Meramec Caverns
+Howe Caverns
+Natural Bridge Caverns
+
+[gem]
+Cave of the Crystals
+Krubera Cave
+Eisriesenwelt
+Tara River Canyon
+Cave of Hands
+Fjadrargljufur
+Mulu Caves

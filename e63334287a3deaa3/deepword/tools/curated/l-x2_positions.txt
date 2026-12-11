@@ -1,0 +1,47 @@
+list: x2_positions
+# Curated answers for the list "x2_positions" (bank file l-x2_positions.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a position on a sports team
+
+[said]
+Quarterback
+Goalie
+Pitcher
+--- 3
+Point guard
+Catcher
+Striker
+Center
+Defender
+Shortstop
+Midfielder
+--- 10
+Forward
+Linebacker
+Wide receiver
+First base
+Running back
+Captain
+Small forward
+Power forward
+Shooting guard
+Outfielder
+Kicker
+Second base
+Third base
+Winger
+Tight end
+Guard
+Safety
+Left field
+Right field
+Center field
+--- 30
+Cornerback
+
+[gem]
+Libero
+Coxswain
+Long snapper
+Scrum-half
+Skip
+Wicketkeeper

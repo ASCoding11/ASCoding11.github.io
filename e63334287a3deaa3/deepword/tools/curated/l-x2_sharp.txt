@@ -1,0 +1,38 @@
+list: x2_sharp
+# Curated answers for the list "x2_sharp" (bank file l-x2_sharp.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name something sharp
+
+[said]
+Knife
+Scissors
+Needle
+--- 3
+Sword
+Razor
+Glass
+Pencil
+Thorn
+Teeth
+Pin
+--- 10
+Nail
+Blade
+Claws
+Axe
+Cactus
+Tack
+Saw
+Spear
+Arrow
+Dagger
+Fork
+Spike
+Cheese
+
+[gem]
+Obsidian
+Awl
+Sea urchin
+Shuriken
+Mind
+Can lid

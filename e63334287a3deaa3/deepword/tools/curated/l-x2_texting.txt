@@ -1,0 +1,46 @@
+list: x2_texting
+# Curated answers for the list "x2_texting" (bank file l-x2_texting.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a texting or internet abbreviation (like "LOL")
+
+[said]
+LOL
+OMG
+BRB
+--- 3
+IDK
+BTW
+TBH
+LMAO
+BFF
+TTYL
+SMH
+--- 10
+IMO
+JK
+ILY
+FYI
+NVM
+OMW
+ROFL
+IDC
+WYD
+GTG
+IKR
+THX
+NP
+TMI
+RN
+FR
+GG
+AFK
+DM
+IRL
+--- 30
+
+[gem]
+TANSTAAFL
+LYLAS
+TTFN
+YMMV
+SWAK
+GMTA

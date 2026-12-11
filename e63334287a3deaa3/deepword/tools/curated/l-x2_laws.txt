@@ -1,0 +1,46 @@
+list: x2_laws
+# Curated answers for the list "x2_laws" (bank file l-x2_laws.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous law, theory or equation in science
+
+[said]
+Gravity
+E=mc2
+Theory of relativity
+--- 3
+Evolution
+Newton's laws of motion
+Big Bang
+Pythagorean theorem
+F=ma
+Newton's third law
+Quantum mechanics
+--- 10
+String theory
+Atomic theory
+Plate tectonics
+Cell theory
+Germ theory
+Laws of thermodynamics
+Conservation of energy
+Conservation of mass
+Ohm's law
+Murphy's law
+Heliocentrism
+Chaos theory
+Boyle's law
+Periodic law
+Archimedes' principle
+Schrodinger's cat
+Law of inertia
+Hooke's law
+Kepler's laws
+Heisenberg's uncertainty principle
+--- 30
+
+[gem]
+Stigler's law
+Titius-Bode law
+Red Queen hypothesis
+Noether's theorem
+Bergmann's rule
+Olbers' paradox

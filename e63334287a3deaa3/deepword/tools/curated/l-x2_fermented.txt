@@ -1,0 +1,46 @@
+list: x2_fermented
+# Curated answers for the list "x2_fermented" (bank file l-x2_fermented.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a pickled or fermented food or drink
+
+[said]
+Pickles
+Sauerkraut
+Kimchi
+--- 3
+Yogurt
+Cheese
+Kombucha
+Soy sauce
+Vinegar
+Bread
+Beer
+--- 10
+Wine
+Olives
+Pickled onions
+Miso
+Kefir
+Pickled eggs
+Relish
+Jalapenos
+Pickled beets
+Hot sauce
+Salami
+Tempeh
+Cider
+Pickled ginger
+Capers
+Giardiniera
+Pickled herring
+Chocolate
+Worcestershire sauce
+Fish sauce
+--- 30
+
+[gem]
+Gundruk
+Funazushi
+Kiviak
+Tepache
+Smreka
+Katsuobushi
