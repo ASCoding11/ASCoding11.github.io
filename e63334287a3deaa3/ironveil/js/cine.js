@@ -46,7 +46,7 @@
       for (const a of this.actors) { const c = a.cine; let tx = a.x, tz = a.z, sp = 0, face = c.face;
         if (c.pts && c.i < c.pts.length) { const p = c.pts[c.i]; tx = p[0]; tz = p[1]; const d = Math.hypot(tx - a.x, tz - a.z); if (d < 0.35) { c.i++; if (c.i >= c.pts.length) { if (c.endFace !== undefined) c.face = c.endFace; if (c.endCrouch !== undefined) c.crouch = c.endCrouch; } } else { sp = c.sp; face = Math.atan2(tx - a.x, tz - a.z); c.face = face; } }
         EN.drive(a, dt, tx, tz, sp, face, false, c.crouch && sp < 0.1, 0); }
-      for (const f of MO.squad.list) if (f.group && f.group.visible) EN.drive(f, dt, f.x, f.z, 0, f.h, false, false, 0); }
+      for (const f of MO.squad.list) if (f.alive && f.group && f.group.visible) EN.drive(f, dt, f.x, f.z, 0, f.h, false, false, 0); }
     drop(list) { for (const a of list) { const i = this.actors.indexOf(a); if (i >= 0) { this.actors.splice(i, 1); try { a.remove(); } catch (e) {} } } }
     squad(on) { for (const f of MO.squad.list) if (f.group) f.group.visible = on; }      // the men who start the mission beside you: out of the picture until a shot wants them
     clear() { this.squad(true); for (const a of this.actors) { try { a.remove(); } catch (e) {} } this.actors.length = 0;

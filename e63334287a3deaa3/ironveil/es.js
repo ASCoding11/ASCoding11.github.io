@@ -119,7 +119,7 @@
     'More coming up the south-west street, and the sergeant from the café!': '¡Vienen más por la calle del suroeste, y el sargento del café!',
     'From the east end of the main street! Keep them off him!': '¡Desde el este de la calle mayor! ¡Que no lleguen a él!',
     'Two more up the south-west street, behind him! Clear them!': '¡Dos más por la calle del suroeste, detrás de él! ¡Quítalos de en medio!',
-    'He is hit! Keep them off him!': '¡Le han dado! ¡Que no lleguen a él!', 'Marcel is down!': '¡Marcel ha caído!',
+    'He is hit! Keep them off him!': '¡Le han dado! ¡Que no lleguen a él!', 'Marcel is down!': '¡Marcel ha caído!', '{name} is down': '{name} ha caído',
     'He is out of the square. The plans are away.': 'Ha salido de la plaza. Los planos ya van de camino.',
     'Mortars! They know where the shots came from. Get down those stairs, now!': '¡Morteros! Saben de dónde salían los disparos. ¡Baja esas escaleras, ya!',
     'Out the north door. Hale and Marsh are in the back street. Through the bakery, out the back, and the truck is in the orchard lane.': 'Sal por la puerta norte. Hale y Marsh están en la calle de atrás. Cruza la panadería, sal por detrás, y el camión está en el camino de los huertos.',

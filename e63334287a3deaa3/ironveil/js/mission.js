@@ -18,7 +18,8 @@
     if (l < 0.7 || !MO.phys.ray(x, ey, z, dx / l, dy / l, dz / l, l - 0.6, RH, true)) return true;
     const b = RH.box; return !!b && (b === t.box || (t.x > b.minX - 0.05 && t.x < b.maxX + 0.05 && t.z > b.minZ - 0.05 && t.z < b.maxZ + 0.05 && ty > b.minY && ty < b.maxY)); };
 
-  M.say = (who, text, dur) => MO.hud.say(T(who), T(text), dur);
+  M.say = (who, text, dur) => { for (const f of MO.squad.list) if (!f.alive && who.indexOf(f.name) >= 0) return;      // a man who is down says nothing over the radio
+    MO.hud.say(T(who), T(text), dur); };
   M.openExit = () => { exitOn = true; setObjective(); };
   M.exitOpen = () => exitOn;
   M.state_ = () => st;
