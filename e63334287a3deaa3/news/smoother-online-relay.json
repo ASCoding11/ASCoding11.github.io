@@ -1,22 +1,17 @@
 {
   "kind": "fix",
   "title": "Online games: less delay on other players",
-  "tags": ["Spire", "Turbo Trail", "Escapade", "Chromaflage", "Updraft", "Tumble Trials", "Sky Duel", "Kartwheel"],
+  "tags": [
+    "Online games"
+  ],
   "items": [
     "Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel and Kartwheel now send your position 20 times a second instead of 10, so you see other players closer to where they really are.",
     "Every online game on the game server does less work for each update it receives, which helps most in full rooms on slow laptops."
   ],
   "es": {
     "Online games: less delay on other players": "Juegos en línea: menos retraso en los demás jugadores",
-    "Spire": "Spire",
-    "Turbo Trail": "Turbo Trail",
-    "Escapade": "Escapade",
-    "Chromaflage": "Chromaflage",
-    "Updraft": "Updraft",
-    "Tumble Trials": "Tumble Trials",
-    "Sky Duel": "Sky Duel",
-    "Kartwheel": "Kartwheel",
     "Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel and Kartwheel now send your position 20 times a second instead of 10, so you see other players closer to where they really are.": "Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel y Kartwheel ahora envían tu posición 20 veces por segundo en lugar de 10, así ves a los demás jugadores más cerca de donde están de verdad.",
-    "Every online game on the game server does less work for each update it receives, which helps most in full rooms on slow laptops.": "Todos los juegos en línea del servidor de juegos hacen menos trabajo con cada actualización que reciben, lo que más ayuda en salas llenas y en portátiles lentos."
+    "Every online game on the game server does less work for each update it receives, which helps most in full rooms on slow laptops.": "Todos los juegos en línea del servidor de juegos hacen menos trabajo con cada actualización que reciben, lo que más ayuda en salas llenas y en portátiles lentos.",
+    "Online games": "Juegos en línea"
   }
 }
