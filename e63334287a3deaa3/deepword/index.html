@@ -2131,9 +2131,10 @@ const seaFrac=d=>clamp(yOf(Math.min(FLOOR,Math.max(0,d)))/yOf(FLOOR),0,1);
 function paintLegends(){
   document.querySelectorAll('[data-legend]').forEach(box=>{
     box.textContent='';
+    const PTS=[10,30,50,70,90,100]; // what an answer in each tier scores (TIERS[].min is where the tier starts)
     TIERS.forEach((t,i)=>{
       const d=document.createElement('div'),c=document.createElement('i'),s=document.createElement('span'),m=document.createElement('small');
-      c.className='catch';setCatch(c,i);m.textContent='+'+pointsFor(t.min||10);m.style.setProperty('--tc',t.c);
+      c.className='catch';setCatch(c,i);m.textContent='+'+PTS[i];m.style.setProperty('--tc',t.c);
       s.textContent=TR(t.n);s.appendChild(m);d.append(c,s);box.appendChild(d);
     });
   });
