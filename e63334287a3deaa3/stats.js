@@ -533,14 +533,22 @@
   });
 
   // ---------------- The node ----------------
+  // Unranked play (see "Ranked or unranked" below) must not reach the boards through what the game saves either. While the
+  // game is unranked, any value READ finds that is new (better than the board's) is noted in 'ranked:skip' instead of
+  // kept; back in ranked play that exact value is still passed over, and only a value set after it (a new best) counts.
   function readGame(o) {
     var f = READ[GAME]; if (!f) return;
     var r = {}; try { r = f() || {}; } catch (e) {}
+    var all = json(ls(SKIP_KEY)), sk = obj(all) && obj(all[GAME]) ? all[GAME] : {}, ranked = rankedOn(), noted = false;
     Object.keys(r).forEach(function (k) {
       var v = clean(k, r[k]); if (!(v > 0)) return;
+      var had = o.b[GAME] && o.b[GAME][k];
+      if (!ranked) { if (better(k, had, v) !== had && sk[k] !== v) { sk[k] = v; noted = true; } return; }
+      if (sk[k] === v) return;
       var g = o.b[GAME]; if (!g) { if (Object.keys(o.b).length >= MAX_GAMES) return; g = o.b[GAME] = {}; }
       if (g[k] != null || Object.keys(g).length < MAX_STATS) g[k] = better(k, g[k], v);
     });
+    if (noted) { all = obj(all) ? all : {}; all[GAME] = sk; ls(SKIP_KEY, JSON.stringify(all)); }
   }
   // The node after this publish, from the node as it stands (cur, which may be null or from the older version).
   // x: { uid, dev, batch, b (bests), hw (watermark), v1, abs: [{ uid, node }] to merge in, keep: [uids] already merged, n, u, now, av }
@@ -848,8 +856,8 @@
       if (document.querySelector('canvas')) return !document.pointerLockElement && Date.now() - lastPlay > 8000;
       return true;
     }
-    var pin = null;
-    function tick() { var w = want(); if ((b.style.display !== 'none') !== w) b.style.display = w ? 'inline-flex' : 'none'; if (pin) pin(); }
+    var pin = null, shell = b, sw = rankSwitch();
+    function tick() { var w = want(); if ((shell.style.display !== 'none') !== w) shell.style.display = w ? 'inline-flex' : 'none'; if (pin) pin(); }
     function script(src, attrs) {
       return new Promise(function (res, rej) {
         var s = document.createElement('script'); s.src = src; Object.keys(attrs || {}).forEach(function (k) { s.setAttribute(k, attrs[k]); });
@@ -876,18 +884,22 @@
       var p = document.createElement('button'), seen = true, laid = false;
       p.type = 'button'; p.id = 'brlb-pin'; p.setAttribute('aria-haspopup', 'dialog'); p.setAttribute('data-no-ad-refresh', '');
       p.innerHTML = ICON + '<span>Leaderboard</span>';
-      p.style.cssText = 'position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:2147481000;display:none;' + LOOK + 'padding:9px 16px 9px 13px;min-height:38px';
+      p.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:9px 16px 9px 13px;min-height:38px';
+      // pinned together with a copy of the Ranked | Unranked switch
+      var pw = document.createElement('div');
+      pw.style.cssText = 'position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:2147481000;display:none;align-items:center;gap:8px;flex-direction:row-reverse;margin:0;padding:0';
+      pw.appendChild(p); pw.appendChild(rankSwitch());
       p.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); b.click(); });
       function shown() {
         if (open || seen || !laid) return false;
         try { if (b.checkVisibility && !b.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch (e) {}
         return true;
       }
-      pin = function () { var w = shown(); if ((p.style.display !== 'none') !== w) p.style.display = w ? 'inline-flex' : 'none'; };
+      pin = function () { var w = shown(); if ((pw.style.display !== 'none') !== w) pw.style.display = w ? 'inline-flex' : 'none'; };
       new IntersectionObserver(function (es) {
         var e = es[es.length - 1]; seen = e.intersectionRatio >= 0.6; laid = e.boundingClientRect.width > 0; pin();
       }, { threshold: [0, 0.6] }).observe(b);
-      (document.body || document.documentElement).appendChild(p);
+      (document.body || document.documentElement).appendChild(pw);
       setInterval(pin, 500);
     }
     function mount() {
@@ -908,19 +920,23 @@
       if (host) {
         fixed = false;
         var row = document.createElement('div');
-        row.style.cssText = 'display:flex;justify-content:center;flex:none;grid-column:1/-1;width:100%;margin:' + (tail ? '22px 0 26px' : '14px 0 2px') + ';padding:0;box-sizing:border-box';
+        row.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;flex:none;grid-column:1/-1;width:100%;margin:' + (tail ? '22px 0 26px' : '14px 0 2px') + ';padding:0;box-sizing:border-box';
         b.innerHTML = ICON + '<span>Leaderboard</span>';
         b.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:9px 16px 9px 13px;min-height:38px';
-        row.appendChild(b); host.appendChild(row);
+        row.appendChild(b); row.appendChild(sw); host.appendChild(row);
         if (!tail) pill();
       } else {
         var v = where.charAt(0) === 't' ? 'top' : 'bottom', h = where.charAt(1) === 'r' ? 'right' : 'left';
         var pos = 'position:fixed;' + v + ':calc(10px + env(safe-area-inset-' + v + ',0px));' + h + ':calc(10px + env(safe-area-inset-' + h + ',0px));z-index:2147481000;display:none;';
-        if (where) { b.innerHTML = ICON + '<span>Leaderboard</span>'; b.style.cssText = pos + LOOK + 'padding:8px 13px 8px 10px;min-height:34px'; }
-        else { b.innerHTML = ICON; b.setAttribute('aria-label', 'Leaderboard'); b.title = 'Leaderboard'; b.style.cssText = pos + LOOK + 'padding:0;width:40px;height:40px;min-width:40px'; }
+        // the button and the Ranked | Unranked switch side by side in the corner, shown and hidden together
+        shell = document.createElement('div');
+        shell.style.cssText = pos + 'align-items:center;gap:8px;flex-direction:' + (h === 'right' ? 'row-reverse' : 'row') + ';margin:0;padding:0';
+        if (where) { b.innerHTML = ICON + '<span>Leaderboard</span>'; b.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:8px 13px 8px 10px;min-height:34px'; }
+        else { b.innerHTML = ICON; b.setAttribute('aria-label', 'Leaderboard'); b.title = 'Leaderboard'; b.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:0;width:40px;height:40px;min-width:40px'; }
+        shell.appendChild(b); shell.appendChild(sw);
         document.addEventListener('keydown', function (e) { if (!field(e.target)) lastPlay = Date.now(); }, true);
-        document.addEventListener('pointerdown', function (e) { if (e.target !== b && !b.contains(e.target) && !(e.target.closest && e.target.closest('.lbd-modal'))) lastPlay = Date.now(); }, true);
-        (document.body || document.documentElement).appendChild(b);
+        document.addEventListener('pointerdown', function (e) { if (e.target !== b && !shell.contains(e.target) && !(e.target.closest && e.target.closest('.lbd-modal'))) lastPlay = Date.now(); }, true);
+        (document.body || document.documentElement).appendChild(shell);
         setInterval(tick, 500);
       }
       tick();
@@ -928,12 +944,105 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
   }
 
+  // ---------------- Ranked or unranked ----------------
+  // Every game with this file can be played ranked (the default) or unranked, chosen with the Ranked | Unranked switch
+  // next to its Leaderboard button and remembered per game in this browser: localStorage 'ranked:v1' = { <folder>: 0 }
+  // for the games set to unranked (a game not listed is ranked). Unranked play still counts play time (time played, not
+  // how well), but nothing else: BackRoomStats.add/min/max do nothing, bests the game saves are passed over (readGame,
+  // 'ranked:skip'), elo.js leaves the rating alone, and Shell Crackers and Sky Duel check it for their own ratings.
+  // window.BackRoomRanked = { game, on(), set(true | false) }; a 'backroom:ranked' event on document carries { game, ranked }.
+  var RANK_KEY = 'ranked:v1', SKIP_KEY = 'ranked:skip';
+  function rankedOn() {
+    if (!GAME) return true;
+    var o = json(ls(RANK_KEY));
+    return !(obj(o) && o[GAME] === 0);
+  }
+  var rankUi = [];
+  function setRanked(on) {
+    on = !!on; if (!GAME || on === rankedOn()) return;
+    try { change(readGame); } catch (e) {}           // what was earned so far counts under the mode it was earned in
+    var o = json(ls(RANK_KEY)); o = obj(o) ? o : {};
+    if (on) delete o[GAME]; else o[GAME] = 0;
+    ls(RANK_KEY, JSON.stringify(o));
+    rankChanged(true);
+  }
+  function rankedT(s) { try { return window.BackRoomLang ? window.BackRoomLang.t(s) : s; } catch (e) { return s; } }
+  function rankChanged(mine) {
+    var on = rankedOn();
+    rankUi.forEach(function (f) { try { f(on); } catch (e) {} });
+    try { document.dispatchEvent(new CustomEvent('backroom:ranked', { detail: { game: GAME, ranked: on } })); } catch (e) {}
+    if (mine) rankToast(on);
+  }
+  if (!LIB && GAME) {
+    window.addEventListener('storage', function (e) { if (e.key === RANK_KEY) rankChanged(false); });
+    try {
+      if (window.BackRoomLang) window.BackRoomLang.add({
+        'Ranked': 'Con ranking', 'Unranked': 'Sin ranking', 'Match type': 'Tipo de partida',
+        'Ranked: your scores, records and rating count on the Leaderboards': 'Con ranking: tus puntajes, récords y puntaje de ranking cuentan en las Tablas de posiciones',
+        'Unranked: just for practice, nothing counts on the Leaderboards except play time': 'Sin ranking: solo para practicar, nada cuenta en las Tablas de posiciones salvo el tiempo de juego',
+        'Ranked: counts on the Leaderboards': 'Con ranking: cuenta en las Tablas de posiciones',
+        'Unranked: practice, scores and rating are not saved to the Leaderboards': 'Sin ranking: práctica, ni puntajes ni ranking se guardan en las Tablas de posiciones'
+      });
+    } catch (e) {}
+  }
+  // A short note at the top of the screen after the switch is flipped.
+  var toastEl = null, toastT = 0;
+  function rankToast(on) {
+    try {
+      if (!toastEl) {
+        toastEl = document.createElement('div'); toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
+        toastEl.style.cssText = 'position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-12px);z-index:2147483000;' +
+          'max-width:min(92vw,460px);box-sizing:border-box;padding:10px 16px;border-radius:14px;background:rgba(10,14,28,.94);color:#fff;' +
+          'font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);' +
+          'border:1px solid rgba(255,255,255,.16);pointer-events:none;opacity:0;transition:opacity .22s ease-out,transform .22s ease-out';
+        (document.body || document.documentElement).appendChild(toastEl);
+      }
+      toastEl.style.borderColor = on ? 'rgba(255,214,107,.7)' : 'rgba(255,255,255,.16)';
+      toastEl.textContent = rankedT(on ? 'Ranked: counts on the Leaderboards' : 'Unranked: practice, scores and rating are not saved to the Leaderboards');
+      requestAnimationFrame(function () { toastEl.style.opacity = '1'; toastEl.style.transform = 'translate(-50%,0)'; });
+      clearTimeout(toastT);
+      toastT = setTimeout(function () { toastEl.style.opacity = '0'; toastEl.style.transform = 'translate(-50%,-12px)'; }, 3800);
+    } catch (e) {}
+  }
+  // The Ranked | Unranked switch (a two-button radio group), built to sit beside the Leaderboard button.
+  function rankSwitch() {
+    var box = document.createElement('div'), btns = [];
+    if (!document.getElementById('brlb-ranked')) box.id = 'brlb-ranked'; box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-label', 'Match type'); box.setAttribute('data-no-ad-refresh', '');
+    box.style.cssText = 'display:inline-flex;align-items:center;gap:2px;padding:3px;margin:0;box-sizing:border-box;min-height:38px;border-radius:999px;' +
+      'background:rgba(255,255,255,.96);border:1px solid rgba(0,0,0,.22);box-shadow:0 2px 10px rgba(0,0,0,.18);flex:none;width:auto;height:auto';
+    [['Ranked', true], ['Unranked', false]].forEach(function (d) {
+      var x = document.createElement('button');
+      x.type = 'button'; x.setAttribute('role', 'radio'); x.setAttribute('data-no-ad-refresh', ''); x.textContent = d[0];
+      x.title = d[1] ? 'Ranked: your scores, records and rating count on the Leaderboards' : 'Unranked: just for practice, nothing counts on the Leaderboards except play time';
+      x.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;margin:0;min-width:0;width:auto;height:auto;min-height:30px;padding:6px 12px;' +
+        'border:0;border-radius:999px;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;' +
+        'box-shadow:none;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease-out,color .15s ease-out';
+      x.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); setRanked(d[1]); });
+      x.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          e.preventDefault(); e.stopPropagation(); setRanked(!rankedOn()); var t = btns[rankedOn() ? 0 : 1]; if (t) t.focus();
+        }
+      });
+      btns.push(x); box.appendChild(x);
+    });
+    function paint(on) {
+      btns.forEach(function (x, i) {
+        var sel = (i === 0) === on;
+        x.setAttribute('aria-checked', sel ? 'true' : 'false'); x.tabIndex = sel ? 0 : -1;
+        x.style.background = sel ? (i === 0 ? '#1c1b19' : '#4a5163') : 'transparent';
+        x.style.color = sel ? (i === 0 ? '#ffd66b' : '#fff') : '#3d3b37';
+      });
+    }
+    paint(rankedOn()); rankUi.push(paint);
+    return box;
+  }
+
   // ---------------- API ----------------
   if (LIB) {
     window.BackRoomStatsLib = { link: link, apply: apply, PATH: PATH, seasons: SEASON };
   } else {
     var bump = function (k, v, how) {
-      if (!okKey(k) || k === 's') return;
+      if (!okKey(k) || k === 's' || !rankedOn()) return;   // unranked play adds nothing to the boards
       k = seasonKey(GAME, k);                           // a record of a game with seasons: stored under this season's name
       if (!okKey(k) || retired(GAME, k)) return;
       v = num(v); if (!(v > 0)) return;
@@ -950,9 +1059,11 @@
       add: function (k, n) { bump(k, n == null ? 1 : n, 'add'); },
       min: function (k, v) { bump(k, v, 'min'); },
       max: function (k, v) { bump(k, v, 'max'); },
+      ranked: function () { return rankedOn(); },
       // The same signed-in connection this file publishes with ({ db, uid(), now() }), for the in-game leaderboard.
       conn: function () { return getConn(); }
     };
+    window.BackRoomRanked = { game: GAME, on: rankedOn, set: setRanked };
     boardButton();
   }
   // Test hook for the automated checks; harmless in normal play.
