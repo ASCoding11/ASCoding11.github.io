@@ -353,6 +353,11 @@
       { k: 'fastest', l: 'Fastest escape (Normal or Hard)', chip: 'Fastest escape', f: 'time', lo: 45, hi: 36000 },
       { k: 'escapes', l: 'Escapes (all time)', chip: 'Escapes', f: 'n', u: 'escape', rate: 1 / 60 },
       { k: 'revives', l: 'Teammates pulled out (all time)', chip: 'Rescues', f: 'n', u: 'rescue', rate: 1 / 8 }] },
+    // Bunkfall: a match takes several minutes, so a win per 2 minutes played at most; beds and final knockouts are capped generously.
+    { d: 'bunkfall', n: 'Bunkfall', st: [
+      { k: 'wins', l: 'Matches won (all time)', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 120 },
+      { k: 'beds', l: 'Beds broken (all time)', chip: 'Beds broken', f: 'n', u: 'bed', rate: 1 / 20 },
+      { k: 'finals', l: 'Final knockouts (all time)', chip: 'Final KOs', f: 'n', u: 'final knockout', rate: 1 / 10 }] },
     { d: 'lanternhold', n: 'Lanternhold', st: [{ k: 'wave', l: 'Most waves held', f: 'n', u: 'wave', hi: 1000 },
       { k: 'bosses', l: 'Gloomwardens beaten (all time)', chip: 'Gloomwardens', f: 'n', u: 'Gloomwarden', rate: 1 / 60 }] },
     // Rimshot counts only games against the bot: in a 2-player game two people share one browser, so a result isn't one account's.
