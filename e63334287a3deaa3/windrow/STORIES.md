@@ -39,12 +39,13 @@ stand still · 7 Ground types and moving water · 8 The light (look) and changin
 written as `WR.PLANS.<id> = WR.storyKit.plan({ ... })` (`js/story-kit.js`): it adds the rake start, `wallList` (a list
 of `['x', z, from, to, [gaps], height]` / `['z', x, ...]`, height `'low'` or a number), `ring` (trees and hills beyond
 the walls) and a `tick` that opens the next gate when every open area is clear and the gate costs more than the player
-has. `js/story-farm.js` is the shortest example.
+has. `js/story-farm.js` is the shortest example. `js/story-weekly.js` (Weekly Garden) builds its whole plan from the
+week's number at load time, so its layout changes every Monday (00:00 UTC) with no hand-made level.
 
 ## 2. Loading and choosing a story
 
 Script order in `index.html`: `lang.js`, `es.js` (head) ... `three.min.js`, `../autores.js`, `../keybinds.js`,
-`js/story-main.js`, `js/story-gull.js`, `js/story-brook.js`, `js/story-lantern.js`, `js/story-kit.js`, `js/story-farm.js`,
+`js/story-main.js`, `js/story-kit.js`, `js/story-weekly.js`, `js/story-gull.js`, `js/story-brook.js`, `js/story-lantern.js`, `js/story-farm.js`,
 `js/story-allot.js`, `js/story-college.js`, `js/story-castle.js`, then `world.js`, `leaves.js`,
 `audio.js`, `models.js`, `game.js`. A story file runs before the engine, after `lang.js` (so `BackRoomLang.add` works).
 
