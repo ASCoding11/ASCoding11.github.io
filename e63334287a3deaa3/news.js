@@ -117,6 +117,17 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-11', version: '2.74', title: 'A new Horror tab for the scary games', kind: 'feature',
+     items: [
+      'Blackwade, Stringwatch and Backrooms Escape now sit together in their own Horror tab, on computers and phones.']},
+    {date: '2026-12-11', version: '2.73', title: 'Deepword: 125 new questions and a creature for every tier', kind: 'feature',
+     cover: 'New questions and creatures', tags: ['Deepword'], items: [
+      '125 new questions across all eight categories, from Disney villains and skateboard tricks to phobias and sound words.',
+      'About 15,000 new answers, each ranked by how many people would say it.',
+      'Every tier now has its own pixel creature: reel in a shell, a reef fish, a turtle, an octopus, a jellyfish or a treasure chest.',
+      'The results show a dive log that charts how deep each answer took you.',
+      'Each question shows an icon for its category.',
+      'The Daily Dive draws from the bigger question bank from now on.']},
     {date: '2026-12-11', version: '2.72', title: 'Bunkfall: a new team bed battle on sky islands', kind: 'game',
      games: ['Bunkfall'], img: '/e63334287a3deaa3/m/thumbs/bunkfall.jpg', items: [
       'Four pajama crews on four floating islands. Guard your bed: while it stands, you wake up at home.',
