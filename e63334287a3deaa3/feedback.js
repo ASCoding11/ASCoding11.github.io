@@ -50,7 +50,7 @@
     ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Coil'], ['trivium', 'Trivium'],
     ['showdown', 'Showdown'], ['chromaflage', 'Chromaflage'], ['spire', 'Spire'], ['turbo-trail', 'Turbo Trail'],
     ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Odd One Out'], ['tumble-trials', 'Tumble Trials'],
-    ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Lanternhold'], ['hush-pools', 'Blackwade'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putterby'], ['kerfuffle', 'Kerfuffle'], ['fairwild', 'Fairwild'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
+    ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Lanternhold'], ['bunkfall', 'Bunkfall'], ['hush-pools', 'Blackwade'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putterby'], ['kerfuffle', 'Kerfuffle'], ['fairwild', 'Fairwild'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
   ];
   // Archived Back Room games (README: Archived Back Room games), by folder, with 'p' on the daily puzzles. The "Ask for a
   // game back" form at the end of the games (any element with data-bring-back) lists them, and the admin page names

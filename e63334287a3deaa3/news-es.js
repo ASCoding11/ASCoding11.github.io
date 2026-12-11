@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bunkfall: a new team bed battle on sky islands": "Bunkfall: una nueva batalla de camas por equipos en islas del cielo",
+    "Bunkfall": "Bunkfall",
+    "Four pajama crews on four floating islands. Guard your bed: while it stands, you wake up at home.": "Cuatro equipos en pijama en cuatro islas flotantes. Protege tu cama: mientras siga en pie, despiertas en casa.",
+    "Collect copper, silver and moonstone, shop at your stall, and bridge across the sky block by block.": "Junta cobre, plata y piedra lunar, compra en tu puesto y cruza el cielo bloque a bloque.",
+    "Break the other beds and knock everyone into the clouds. Last team standing wins.": "Rompe las otras camas y tira a todos a las nubes. Gana el último equipo en pie.",
+    "Solos or Duos against bots, or online rooms for up to 8 with an invite link.": "Solos o Dúos contra bots, o salas en línea de hasta 8 con un enlace de invitación.",
+    "Plays on phones too, with a stick and Hit, Place and Jump buttons.": "También se juega en el móvil, con un joystick y botones de Golpear, Poner y Saltar.",
+    "Play any game ranked or unranked": "Juega cualquier juego con o sin ranking",
+    "Every game now has a Ranked | Unranked switch right next to its Leaderboard button.": "Cada juego ahora tiene un interruptor Con ranking | Sin ranking justo al lado de su botón de Tabla de posiciones.",
+    "Ranked counts your scores, records and rating on the Leaderboards, just like before.": "Con ranking, tus puntajes, récords y puntaje de ranking cuentan en las Tablas de posiciones, como antes.",
+    "Unranked is for practice: try things out without touching your rating or your records. Play time still counts.": "Sin ranking es para practicar: prueba cosas sin tocar tu puntaje de ranking ni tus récords. El tiempo de juego sigue contando.",
     "Tell us what game to make next": "Dinos qué juego hacer después",
     "Under the games there's now a box to type the game you want us to make. Send it in one tap.": "Debajo de los juegos ahora hay un cuadro para escribir el juego que quieres que hagamos. Envíalo con un toque.",
     "The \"Want more games?\" note reads normally again": "La nota \"¿Quieres más juegos?\" se lee bien otra vez",
