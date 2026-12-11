@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-10', version: '2.70', title: 'Tell us what game to make next', kind: 'feature',
+     items: [
+      'Under the games there\'s now a box to type the game you want us to make. Send it in one tap.']},
+    {date: '2026-12-10', version: '2.69.3', title: 'The "Want more games?" note reads normally again', kind: 'fix',
+     items: [
+      'Under the games, the note\'s words were squeezed into a column one word wide. They\'re back on one line, with Ask for it back on its own row below.']},
     {date: '2026-12-10', version: '2.69.2', title: 'Rank tags fit their card in the Online list', kind: 'fix',
      items: [
       'Opening Show everyone no longer lets "#1 this week" and "#2 all time" spill out of a player\'s card. Where there isn\'t room they shrink to just "#1".']},

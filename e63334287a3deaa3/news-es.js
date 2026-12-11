@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tell us what game to make next": "Dinos qué juego hacer después",
+    "Under the games there's now a box to type the game you want us to make. Send it in one tap.": "Debajo de los juegos ahora hay un cuadro para escribir el juego que quieres que hagamos. Envíalo con un toque.",
+    "The \"Want more games?\" note reads normally again": "La nota \"¿Quieres más juegos?\" se lee bien otra vez",
+    "Under the games, the note's words were squeezed into a column one word wide. They're back on one line, with Ask for it back on its own row below.": "Debajo de los juegos, el texto de la nota quedaba apretado en una columna de una palabra de ancho. Ahora vuelve a estar en una línea, con Pedir que vuelva en su propia fila debajo.",
     "Rank tags fit their card in the Online list": "Las etiquetas de puesto caben en su tarjeta en la lista En línea",
     "Opening Show everyone no longer lets \"#1 this week\" and \"#2 all time\" spill out of a player's card. Where there isn't room they shrink to just \"#1\".": "Al abrir Ver a todos, \"#1 esta semana\" y \"#2 histórico\" ya no se salen de la tarjeta del jugador. Donde no hay espacio, se acortan a solo \"#1\".",
     "The Online list is back above the games": "La lista En línea vuelve a estar arriba de los juegos",
