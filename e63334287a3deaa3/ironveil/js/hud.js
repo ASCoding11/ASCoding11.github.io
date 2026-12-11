@@ -212,7 +212,7 @@
   }
   function radar(dt) {
     const now = MO.time; for (const s of MO.enemies.list) { const f = s.flinch || 0; if (f > (s.rdF || 0) + 0.01) s.rdT = now + 2.6; s.rdF = f; if (s.alive && s.state === 'combat' && s.los) s.rdT = Math.max(s.rdT || 0, now + 0.6); }      // who shows (above)
-    for (const f of MO.squad.list) if (f.target && f.target.alive) f.target.rdT = Math.max(f.target.rdT || 0, now + 0.6);
+    for (const f of MO.squad.list) if (f.alive && f.target && f.target.alive) f.target.rdT = Math.max(f.target.rdT || 0, now + 0.6);
     if ((rd.chk -= dt) <= 0) { rd.chk = 1; let dead = 0; for (const b of MO.phys.boxes) if (b.dead) dead++; const sig = MO.phys.boxes.length + ':' + dead; if (sig !== rd.sig) { rd.sig = sig; radarBase(); } }      // (a wall came down: bake the plan again)
     if ((rd.t -= dt) <= 0) { rd.t = 1 / 15; radarDraw(); }
   }
@@ -269,7 +269,8 @@
     // the squad: a name over each of ours when he is near and in view, so you know who not to worry about
     const sq = MO.squad.list; if (tags.length !== sq.length) { tags.forEach((d) => d.remove()); tags = sq.map((f) => { const d = document.createElement('div'); d.className = 'h-tag'; d.textContent = f.name; el.marks.appendChild(d); return d; }); }
     for (let i = 0; i < sq.length; i++) { const f = sq[i], d = tags[i], dist = Math.hypot(f.x - P.pos.x, f.z - P.pos.z); v.set(f.x, f.y + 2.02 - f.crouch * 0.45, f.z).project(cam);
-      if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist > 30) { d.style.display = 'none'; continue; }
+      if (!f.alive || v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist > 30) { d.style.display = 'none'; continue; }
+      const hurt = f.hp < MO.TUNE.squad.hp * MO.TUNE.squad.hurt; if (d.hurt !== hurt) { d.hurt = hurt; d.classList.toggle('hurt', hurt); }      // amber when he is badly hurt
       d.style.display = ''; d.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 12).toFixed(1) + 'px)'; d.style.opacity = MO.clamp(1.2 - dist / 28, 0.3, 0.85) * (1 - 0.6 * P.aimK); }
     // a live enemy grenade close by: which way, how far
     let ng = null, nd = 12; for (const n of MO.actions.nades || []) if (n.on && n.foe) { const q = Math.hypot(n.p.x - P.pos.x, n.p.z - P.pos.z); if (q < nd) { nd = q; ng = n; } }

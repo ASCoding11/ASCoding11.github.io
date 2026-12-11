@@ -141,6 +141,7 @@
     for (const s of MO.enemies.list) { if (!s.alive) continue; const d = Math.hypot(s.x - x, s.z - z); if (d > 7) continue;
       if (!MO.phys.los(x, y + 0.3, z, s.x, 1.0, s.z)) continue; const F = MO.TUNE.enemy.fall.blast; s.hit(Math.round((260 * Math.pow(1 - d / 7, 1.2) + 10) * (n.foe ? 0.5 : 1)), false, s.x - x, s.z - z, false, { x: x, y: y, z: z, f: F[0] + F[1] * Math.pow(1 - d / 7, 1.2), kind: 'blast' }); }
     const dp = Math.hypot(P.pos.x - x, P.pos.z - z); if (dp < 6 && MO.phys.los(x, y + 0.3, z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(Math.round(95 * (1 - dp / 6)), x, z);
+    if (n.foe && MO.squad) MO.squad.blast(x, y, z, 6, 95);      // his grenades reach the squad too (yours never do)
     MO.emit('shot', x, z); MO.enemies.shout(x, z, 35, P.pos.x, P.pos.z);
   }
   AC.update = (dt) => {

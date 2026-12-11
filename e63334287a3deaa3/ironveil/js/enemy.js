@@ -20,7 +20,12 @@
    In a fight a soldier looks for low cover: a spot close by where he is hidden from you ducked right down and can
    see you standing (behind sandbags, a low wall, crates). He goes there, ducks out of sight (the `duck` pose: lower
    than kneeling, bent over his weapon), and comes up to shoot, over and over, until you close in or move round him. And when you drop out of his sight while he still knows where you
-   are, he may throw a grenade there: one in the air at a time for the whole force, most carry one. */
+   are, he may throw a grenade there: one in the air at a time for the whole force, most carry one.
+   The squad (squad.js) can be shot too, once the fight is on (a man who has not noticed you takes no notice of them, so
+   they never give you away). A few times a second a fighting soldier finds his `mark`: the nearest of ours he can see.
+   He fires at the mark and not at you when he cannot see you, when the mark is much nearer than you, or when he is one
+   of the share who pick the squad for the next few seconds (`mate` in the numbers below). Those rounds go through
+   shootAt(), the same cover-checked shot a hunter fires, and need no token: they are not aimed at you. */
 (function () {
   'use strict';
   const MO = window.MO, EN = MO.enemies = { list: [], tokens: 0, queue: [], alerted: false, kills: 0, nadeAt: 0 };
@@ -43,6 +48,7 @@
     losHold: 0.35,                                          // seconds one glimpse of you keeps him on you in a fight (no gun raised and lowered at a corner)
     reacquire: 0.15,                                        // seconds, after losing you for longer, before his first shot once his aim is back on you
     tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted); the Difficulty setting's MO.diffTokens takes its place: 2, 2 and 3
+    mate: { range: 45, share: 0.4, near: 0.5, again: [3, 3] },      // the squad (squad.js) as targets in a fight: how far he sees one of ours (metres); the share of his men who pick one of ours over you while both are in sight; one of ours nearer than this share of your distance is shot at first; seconds before he chooses again (at least, plus up to)
     hunt: { notice: 20, range: 75, react: [0.6, 0.6] },     // a soldier sent after someone else (a `focus`, such as mission 5's courier): he notices you only this close (metres), sees his man this far, and takes this long (at least, plus up to) before his first shot each time he sees him again
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] },      // how hard the killing hit shoves the body (js/ragdoll.js, which reads 6 as a light round and 22 as a rifle round): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
     flinch: { k: 1, aim: 0.4, wild: 0.45, acc: 0.35, step: 0.6 },      // a hit that does not kill: how hard it moves him (1 as tuned), his aim knocked down to this (0 to 1, 0.8 to fire), for this many seconds his rounds go wild, at this much of his chance to hit; how fast it shoves him a step (metres a second, for a Thompson round)
@@ -365,7 +371,7 @@
   const hit = {}, tmp = { x: 0, z: 0 }, HV = new THREE.Vector3(), HIT0 = {}, AIMPT = { x: 0, y: 0, z: 0 };
   /* the hit reactions' springs (Soldier.rx): stiffness and damping of each (trunk pitch, roll, turn; head pitch, roll, turn; hips
      pitch, roll; weapon pitch, turn; hips dropped). About a third of a second to settle, with a little overshoot. */
-  const RK = [170, 170, 150, 230, 230, 200, 190, 190, 140, 140, 110], RC = [15, 15, 14, 16, 16, 16, 16, 16, 12, 12, 12];
+  const RK = EN.RK = [170, 170, 150, 230, 230, 200, 190, 190, 140, 140, 110], RC = EN.RC = [15, 15, 14, 16, 16, 16, 16, 16, 12, 12, 12];
   /* where on the player a soldier looks and shoots, as heights below your eye (less when you lie flat): he sees your
      face; a round goes to your chest, else your head. Only these, so you are never hit where your own view is blocked. */
   const SIGHT = [0.15], ROUND = [0.35, 0.1];
@@ -387,6 +393,7 @@
          turns, looks and fights, but never walks. focus: someone else he is sent to kill (an object with x, y, z, ay (where to
          aim), live, hit(by, weapon) and shotAt(by), and optionally from(soldier): false where he may not shoot at it from): while it
          lives he hunts it, not you, unless you come close or hurt him. */
+      this.mk = null; this.mkT = 0; this.mkPick = false;      // one of ours he may shoot at instead of you (see the top of this file)
       this.perch = o.perch; this.focus = o.focus || null; this.fLos = false; this.hunting = false; if (o.perch !== undefined) this.nade = 0;
       /* how a hit moves him (react(), added in pose()): rx holds twelve damped springs, angle then speed (trunk pitch, roll, turn;
          head pitch, roll, turn; hips pitch, roll; weapon pitch, turn; hips dropped, in metres; spare); sv a shove (metres a second, the
@@ -476,6 +483,13 @@
           if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
         else if (this.state !== 'combat') this.aware = Math.max(0, this.aware - 0.05);
         if (this.state !== 'combat' && P.noise > 0.8 && d < 9 && P.alive) this.alert(px, pz, false);
+        // --- his mark: the nearest of ours in his sight (and, for a man on a machine gun, in his arc), while he is in a fight
+        this.mk = null;
+        if (this.state === 'combat' && MO.squad && MO.mission.state === 'play') { let bd = T.mate.range; const ey = this.y + 1.55 - this.crouch * 0.5 - this.low();
+          for (const f of MO.squad.list) { if (!f.alive || (f.group && !f.group.visible)) continue; const md = Math.hypot(f.x - this.x, f.z - this.z); if (md >= bd) continue;
+            if (this.hold && Math.abs(MO.angDiff(this.post.face, Math.atan2(f.x - this.x, f.z - this.z))) > this.arc) continue;
+            if (MO.phys.los(this.x, ey, this.z, f.x, f.fo.ay, f.z)) { bd = md; this.mk = f; } }
+          if (MO.time > this.mkT) { this.mkT = MO.time + T.mate.again[0] + Math.random() * T.mate.again[1]; this.mkPick = Math.random() < T.mate.share; } }
       }
       this.noLosT = this.los ? 0 : this.noLosT + dt;
       // --- decide where to go
@@ -526,9 +540,15 @@
       // --- on the ground with his legs shot from under him: he stays there, turns to you and, once he is sitting up, fights on
       if (this.downT >= 0) { this.downT += dt; this.path = null; this.cover = null; run = false; this.wantCrouch = this.wantDuck = false;
         if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : Math.atan2(dx, dz); wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
+      // --- one of ours to shoot at instead of you (his mark): he stands, turns to him and aims
+      let mk = this.mk, md = 0;
+      if (mk && mk.alive && this.state === 'combat' && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
+      const stand = !!mk && !this.los;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards)
+      if (mk) { wantAim = true; face = Math.atan2(mk.x - this.x, mk.z - this.z); }
       // --- walk the path
       let sp = 0; const ox = this.x, oz = this.z;
-      if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
+      if (stand) { /* stays where he is */ }
+      else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
       else if (this.path) this.path = null;
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
@@ -553,12 +573,16 @@
       if (this.downT >= 0) this.h += MO.clamp(MO.angDiff(this.h, face), -T.down.turn * dt, T.down.turn * dt);      // (sitting, he shuffles round)
       else this.h += MO.angDiff(this.h, face) * Math.min(1, dt * (wantAim ? 9 : 5));
       this.aim = MO.damp(this.aim, wantAim ? 1 : 0, 7, dt); this.crouch = MO.damp(this.crouch, this.wantCrouch ? 1 : 0, 7, dt); this.duck = MO.damp(this.duck, this.wantDuck ? 1 : 0, 8, dt);
-      this.pitch = MO.damp(this.pitch, !wantAim ? 0 : hunt ? Math.atan2(Fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, fd)) : Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, d)), 8, dt);
+      this.pitch = MO.damp(this.pitch, !wantAim ? 0 : mk ? Math.atan2(mk.fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, md)) : hunt ? Math.atan2(Fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, fd)) : Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, d)), 8, dt);
       // --- shoot
       if (hunt) { if (this.tok) { this.tok = false; EN.tokens--; }
         if (this.fLos && this.aim > 0.8) { this.fireT -= dt;
           if (this.fireT <= 0) { if (this.burst <= 0) this.burst = this.kind === 's' ? T.burst.s : 1;
             this.shootAt(Fo, fd); this.burst--; if (this.burst > 0) this.fireT = T.cyclic.s; else { const g = T.again[wk(this)]; this.fireT = (g[0] + Math.random() * g[1]) * (this.downT >= 0 ? T.down.again : 1); } } } }
+      else if (mk) { if (this.tok) { this.tok = false; EN.tokens--; }
+        if (this.aim > 0.8) { this.fireT -= dt;
+          if (this.fireT <= 0) { if (this.burst <= 0) this.burst = this.mg ? T.burst.mg[0] + ((Math.random() * T.burst.mg[1]) | 0) : this.kind === 's' ? T.burst.s : 1;
+            this.shootAt(mk.fo, md); this.burst--; if (this.burst > 0) this.fireT = T.cyclic[this.mg ? 'mg' : 's']; else { const g = T.again[wk(this)]; this.fireT = (g[0] + Math.random() * g[1]) * (this.downT >= 0 ? T.down.again : 1); } } } }
       else if (this.state === 'combat' && this.los && this.aim > 0.8 && P.alive) { this.fireT -= dt;
         if (this.fireT <= 0) { if (!this.tok && (EN.tokens < (MO.diffTokens || T.tokens) || this.mg)) { this.tok = true; EN.tokens++; this.burst = this.mg ? T.burst.mg[0] + ((Math.random() * T.burst.mg[1]) | 0) : this.kind === 's' ? T.burst.s : 1; }
           if (this.tok) { this.shoot(d); this.burst--; if (this.burst > 0) this.fireT = T.cyclic[this.mg ? 'mg' : 's']; else { const g = T.again[wk(this)]; this.tok = false; EN.tokens--; this.fireT = (g[0] + Math.random() * g[1]) * (this.downT >= 0 ? T.down.again : 1); } }
@@ -608,7 +632,7 @@
       else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); } }
       if (F.shotAt) F.shotAt(this);
-      A && A.play(this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1 });
+      A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
       MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
     }
     pose(dt, sp, d) {

@@ -113,6 +113,7 @@
     MO.fx.explosion(q.x, 0, q.z, 1.0); A.play('explosion', { x: q.x, y: 1, z: q.z, vol: 0.9, pitch: 1.1 });
     for (const s of MO.enemies.list) { const ds = Math.hypot(s.x - q.x, s.z - q.z); if (s.alive && ds < 4) s.hit(200, false, s.x - q.x, s.z - q.z, false, { x: q.x, y: 0.5, z: q.z, f: 5 + 4 * (1 - ds / 4), kind: 'blast' }); }
     const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 10 && MO.phys.los(q.x, 0.6, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(55 * (1 - d / 10), q.x, q.z);
+    MO.squad.blast(q.x, 0.3, q.z, 10, 55);      // the squad too
   }
   function tankOne(M, st) {
     st.phase = 'tank1'; st.t = 0; M.checkpoint(CP.bar); tank(1).tank.go(); M.objective(); MO.hud.wave(MO.T('Tank!'));
