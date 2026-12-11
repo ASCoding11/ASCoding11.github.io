@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-11', version: '2.77.1', title: 'Online games: less delay on other players', kind: 'fix',
+     tags: ['Online games'], items: [
+      'Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel and Kartwheel now send your position 20 times a second instead of 10, so you see other players closer to where they really are.',
+      'Every online game on the game server does less work for each update it receives, which helps most in full rooms on slow laptops.']},
     {date: '2026-12-11', version: '2.77', title: 'Leaf Sweep: a new garden every week', kind: 'feature',
      cover: 'New garden every week', tags: ['Leaf Sweep'], items: [
       'Weekly Garden is a new story in Leaf Sweep: five walled areas, a cottage and a pond, laid out fresh every Monday.',
