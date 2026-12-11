@@ -168,7 +168,7 @@
 .br-games .gc-info .note{margin:12px 0 0;font-size:13px;color:var(--ink-3)}
 
 /* ---------- "Want more games?" ---------- */
-.gs-ask{display:flex;align-items:center;gap:14px;margin-top:40px;padding:16px 18px;border-radius:var(--gc-r);border:1px dashed var(--ink-3);background:transparent}
+.gs-ask{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:40px;padding:16px 18px;border-radius:var(--gc-r);border:1px dashed var(--ink-3);background:transparent}
 .gs-ask-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);font:500 20px/1 var(--head)}
 .gs-ask p{margin:0;flex:1;min-width:0;color:var(--ink-2);font-size:15px;line-height:1.45}
 .gs-ask b{color:var(--ink);font-weight:600}

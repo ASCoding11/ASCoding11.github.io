@@ -338,6 +338,9 @@
     if (!document.getElementById('brb-css')) {
       var css = document.createElement('style'); css.id = 'brb-css';
       css.textContent =
+        // In a flex note, the form takes a line of its own even if the note's own styles load after this runs (the home
+        // page's copy of the Back Room loads games.css late, so the check below can miss it).
+        ':has(> .brb){flex-wrap:wrap}' +
         '.brb{flex:1 0 100%;min-width:0;margin-top:2px;padding-top:12px;border-top:1px solid var(--line,#d3dad2);color:var(--ink,#16201b);font-family:var(--body,system-ui,sans-serif);font-size:14px;line-height:1.45}' +
         '.brb *{box-sizing:border-box}.brb [hidden]{display:none!important}' +
         '.brb form{display:grid;gap:8px;margin:0}' +
