@@ -85,8 +85,8 @@
     '.br-games .gc .gc-fav.pop svg{animation:gc-fav-pop .35s cubic-bezier(.3,1.5,.5,1)}' +
     '@keyframes gc-fav-pop{0%{transform:scale(.6)}100%{transform:scale(1)}}' +
     '.br-games .gc .gc-genre{max-width:calc(100% - 94px)}' +
-    // seven tabs with Favorites: the counts in the bar make way for the names until the window is very wide
-    '@media (min-width:561px){.br-games .gs-nav:has(.gs-favs){grid-template-columns:repeat(7,auto);justify-content:space-between}' +
+    // every tab (--gs-n on the bar, eight with Favorites and Horror): the counts in the bar make way for the names until the window is very wide
+    '@media (min-width:561px){.br-games .gs-nav:has(.gs-favs){grid-template-columns:repeat(var(--gs-n,7),auto);justify-content:space-between}' +
       '.br-games .gs-nav:has(.gs-favs) .gs-nb small{display:none}' +
       '.br-games .gs-nav:has(.gs-favs) .gs-nb{padding:0 12px;gap:7px}}' +
     // a wide card has its picture on the left: the star sits by the "i", at the picture's top right (like games.css)

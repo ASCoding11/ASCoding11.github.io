@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261210c"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
+<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261211h"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
 <script src="/e63334287a3deaa3/feedback.js" defer></script>
 <script src="/e63334287a3deaa3/news.js?v=20261210b" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
@@ -201,7 +201,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   // puzzle tile what it is in plain words (shown under its cover, which carries the name), and 1 if that tile
   // is a game of its own (Deepword, Trivium) and so counts towards the number of games].
   // daily (Daily Puzzles), the last puzzle tile, is the dashboard for every daily puzzle and the streak.
-  var MODES={cars:['Cars','Racing, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],arcade:['Arcade','Snakes, sword duels, sports and more.']};
+  var MODES={cars:['Cars','Racing, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],arcade:['Arcade','Snakes, sword duels, sports and more.'],horror:['Horror','Sneak, hide and make it to morning.']};
   var GROUPS=[
     ['Racing and car games',[
       ['slipstream','Slipstream','22-car open-wheel races. Draft, brake late, pass.',1],
@@ -225,8 +225,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['spire','Spire','Race up a random tower. Every landing saves your place, so mind the red.',1],
       ['asteroid-run','Asteroid Run','Run tile tunnels in space. Take a wall and the tunnel turns.',0],
       ['rollaway','Overdrop','Plunge a chrome ball down a neon skyway and dodge everything at speed.',0],
-      ['escapade','Escapade','World after world of escape rooms. Find the key, crack the code.',1],
-      ['hush-pools','Blackwade','A co-op horror obby for up to 4. Cross the flooded halls quietly: it hears every splash.',1]
+      ['escapade','Escapade','World after world of escape rooms. Find the key, crack the code.',1]
     ],'parkour'],
     ['Hide, bluff and shout',[
       ['chromaflage','Chromaflage','Paint yourself to match the room, then hide. Or hunt the painted.',1],
@@ -268,11 +267,14 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['ringout','Ringout','Push the other wrestler out of the ring: shove, brace and sidestep.',0],
       ['glidepuck','Glidepuck','Air hockey against a bot, a friend online, or two on one screen laid flat.',0],
       ['sandspike','Sandspike','One-on-one beach volleyball against a bot or a friend online: bump, set, spike and dive.',1],
-      ['backrooms-escape','Backrooms Escape','Find five tapes in the endless yellow rooms, then the exit. Don\'t let it see you.',0],
-      ['stringwatch','Stringwatch','Night watch in a haunted puppet theatre: cameras, shutters and one battery until 6 AM.',1],
       ['fairwild','Fairwild','Full-length golf on three wild courses: drives, irons, wedges and greens you have to read.',0],
       ['hype-cycle-exchange','Hype Cycle Exchange','A stock market game: trade the rumors, beat the index.',0,'/hype-cycle-exchange/']
-    ],'arcade']
+    ],'arcade'],
+    ['Scares in the dark',[
+      ['hush-pools','Blackwade','A co-op horror obby for up to 4. Cross the flooded halls quietly: it hears every splash.',1],
+      ['stringwatch','Stringwatch','Night watch in a haunted puppet theatre: cameras, shutters and one battery until 6 AM.',1],
+      ['backrooms-escape','Backrooms Escape','Find five tapes in the endless yellow rooms, then the exit. Don\'t let it see you.',0]
+    ],'horror']
   ];
   var byId={},total=0;
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -371,7 +373,8 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     parkour:'<circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/>',
     partygames:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/>',
     puzzles:'<path d="M6 11h3V8a2 2 0 1 1 4 0v3h3v3a2 2 0 1 0 0 4v2H6v-3a2 2 0 1 0 0-4z"/>',
-    arcade:'<path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/>'};
+    arcade:'<path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/>',
+    horror:'<path d="M5 21V10a7 7 0 0 1 14 0v11l-2.4-1.7-2.3 1.7-2.3-1.7-2.3 1.7-2.3-1.7z"/><circle cx="9.5" cy="10.5" r=".9"/><circle cx="14.5" cy="10.5" r=".9"/>'};
   var gnav=document.createElement('nav');gnav.className='gnav gs-nav';gnav.setAttribute('role','tablist');gnav.setAttribute('aria-label','Game types');
   gnav.style.setProperty('--gs-n',modeOrder.length);
   var bub=document.createElement('span');bub.className='gs-bub';bub.setAttribute('aria-hidden','true');gnav.append(bub);
