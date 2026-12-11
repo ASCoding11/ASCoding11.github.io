@@ -153,7 +153,7 @@ body.touch .touchonly{display:revert!important}
 .seat .tg{font-size:12.5px;color:var(--ink-3);font-weight:800}
 .seat .rd{margin-left:auto;font:900 12px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
 .seat .rd.on{color:var(--good)}
-.lpick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 8px}
+.lpick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:2px 0 8px}
 .lpick button{border:2px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);padding:6px 4px;font:400 16px var(--f-d);letter-spacing:.03em;color:var(--ink)}
 .lpick button.on{border-color:var(--gold);background:rgba(255,210,74,.16)}
 .lpick button small{display:block;font:900 10px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
@@ -172,7 +172,7 @@ body.touch .touchonly{display:revert!important}
 .slot .tg{font-size:12.5px;color:var(--ink-3);font-weight:800}
 .slot .rd{margin-left:auto;font:900 12px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .slot .rd.on{color:var(--good)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 8px;border-radius:15px;border:2px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
 .card:hover{background:rgba(255,255,255,.12)}
 .card canvas{width:100%;height:auto;aspect-ratio:3/2;display:block}
@@ -262,7 +262,7 @@ body.touch.playing #touch{display:block}
   .mode .play{margin:0;flex:none;width:auto;padding:10px 18px}
   .mode .seg,.mode .rec{flex:1 1 100%}
   .lpick button small{display:none}
-  .grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .grid{grid-template-columns:repeat(5,1fr);gap:6px}
   .card .bars{display:none}
   .logo{font-size:46px}
 }
@@ -532,18 +532,22 @@ body.touch.playing #touch{display:block}
   var GOOD = 2.2;
   var SHOT = { base: 0.0024, spread: 0.003, pull: 0.009, pullMax: 0.04, contest: 0.03, lay: 0.09, layCon: 0.3 };
 
-  // Eight original ballers. st: speed, jump (and dunk range), shooting (green window), handles (steal resistance),
-  // defence (reach, blocks, contests), 1 to 5. h: height in metres, which also counts (reach, blocks, dunk height), so
-  // the totals differ (15 to 18): they were tuned in bot-vs-bot round robins, not by adding up (see README).
+  // Nine original ballers. st: speed, jump (and dunk range), shooting (green window), handles (steal resistance),
+  // defence (reach, blocks, contests), physicality (body contact: driving into a set defender, or holding your ground
+  // against a drive), 1 to 5. h: height in metres, which also counts (reach, blocks, dunk height), so the totals differ
+  // (15 to 18): the first eight were tuned in bot-vs-bot round robins, not by adding up (see README), and all have
+  // physicality 3, which is how body contact worked before it was a stat. Nav is the joke pick: 1 in everything but a
+  // 5 in physicality. bulk: how wide the body is drawn (1 if missing).
   var CHARS = [
-    { id: 'juno', n: 'Juno', tag: 'Jet', h: 1.84, skin: '#8a5a3b', hair: 'puffs', hc: '#20140f', jersey: '#ff5b3a', trim: '#ffd166', shorts: '#1f2a44', shoe: '#ffffff', sole: '#ff5b3a', num: 3, st: { spd: 5, jmp: 3, sht: 3, hnd: 3, def: 2 } },
-    { id: 'otis', n: 'Otis', tag: 'The Wall', h: 2.08, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#f2f2f2', jersey: '#2f4f9e', trim: '#f2f2f2', shorts: '#2f4f9e', shoe: '#1d1d1f', sole: '#f2f2f2', num: 44, st: { spd: 2, jmp: 4, sht: 2, hnd: 3, def: 5 } },
-    { id: 'mara', n: 'Mara', tag: 'Splash', h: 1.88, skin: '#f1c7a5', hair: 'pony', hc: '#c9772f', jersey: '#11a39a', trim: '#e9fffb', shorts: '#0b5f5a', shoe: '#f7f2e9', sole: '#11a39a', num: 11, st: { spd: 3, jmp: 3, sht: 5, hnd: 4, def: 3 } },
-    { id: 'dez', n: 'Dez', tag: 'Hops', h: 1.96, skin: '#7a4b31', hair: 'flat', hc: '#17100c', jersey: '#7b3fe4', trim: '#ffcf4a', shorts: '#7b3fe4', shoe: '#ffcf4a', sole: '#3b1d73', num: 23, st: { spd: 3, jmp: 5, sht: 2, hnd: 3, def: 3 } },
-    { id: 'kai', n: 'Kai', tag: 'Handles', h: 1.82, skin: '#d9a27a', hair: 'cap', hc: '#1a1a1a', cap: '#e8483b', jersey: '#ffc531', trim: '#1c1c1c', shorts: '#1c1c1c', shoe: '#e8483b', sole: '#ffffff', num: 1, st: { spd: 4, jmp: 3, sht: 4, hnd: 5, def: 2 } },
-    { id: 'rosa', n: 'Rosa', tag: 'Glue', h: 1.9, skin: '#c58b62', hair: 'bun', hc: '#2b1710', jersey: '#3aa655', trim: '#ffffff', shorts: '#ffffff', shoe: '#3aa655', sole: '#ffffff', num: 8, st: { spd: 3, jmp: 3, sht: 4, hnd: 4, def: 4 } },
-    { id: 'bo', n: 'Bo', tag: 'Bulldozer', h: 2.02, skin: '#e9b98f', hair: 'buzz', hc: '#5a3b22', jersey: '#d63a6b', trim: '#ffe3ec', shorts: '#5c1430', shoe: '#ffffff', sole: '#d63a6b', num: 50, st: { spd: 3, jmp: 3, sht: 2, hnd: 3, def: 4 } },
-    { id: 'pip', n: 'Pip', tag: 'Spark', h: 1.76, skin: '#f3d2b5', hair: 'mohawk', hc: '#2ec4ff', jersey: '#151515', trim: '#2ec4ff', shorts: '#151515', shoe: '#2ec4ff', sole: '#151515', num: 0, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 3 } }
+    { id: 'juno', n: 'Juno', tag: 'Jet', h: 1.84, skin: '#8a5a3b', hair: 'puffs', hc: '#20140f', jersey: '#ff5b3a', trim: '#ffd166', shorts: '#1f2a44', shoe: '#ffffff', sole: '#ff5b3a', num: 3, st: { spd: 5, jmp: 3, sht: 3, hnd: 3, def: 2, phy: 3 } },
+    { id: 'otis', n: 'Otis', tag: 'The Wall', h: 2.08, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#f2f2f2', jersey: '#2f4f9e', trim: '#f2f2f2', shorts: '#2f4f9e', shoe: '#1d1d1f', sole: '#f2f2f2', num: 44, st: { spd: 2, jmp: 4, sht: 2, hnd: 3, def: 5, phy: 3 } },
+    { id: 'mara', n: 'Mara', tag: 'Splash', h: 1.88, skin: '#f1c7a5', hair: 'pony', hc: '#c9772f', jersey: '#11a39a', trim: '#e9fffb', shorts: '#0b5f5a', shoe: '#f7f2e9', sole: '#11a39a', num: 11, st: { spd: 3, jmp: 3, sht: 5, hnd: 4, def: 3, phy: 3 } },
+    { id: 'dez', n: 'Dez', tag: 'Hops', h: 1.96, skin: '#7a4b31', hair: 'flat', hc: '#17100c', jersey: '#7b3fe4', trim: '#ffcf4a', shorts: '#7b3fe4', shoe: '#ffcf4a', sole: '#3b1d73', num: 23, st: { spd: 3, jmp: 5, sht: 2, hnd: 3, def: 3, phy: 3 } },
+    { id: 'kai', n: 'Kai', tag: 'Handles', h: 1.82, skin: '#d9a27a', hair: 'cap', hc: '#1a1a1a', cap: '#e8483b', jersey: '#ffc531', trim: '#1c1c1c', shorts: '#1c1c1c', shoe: '#e8483b', sole: '#ffffff', num: 1, st: { spd: 4, jmp: 3, sht: 4, hnd: 5, def: 2, phy: 3 } },
+    { id: 'rosa', n: 'Rosa', tag: 'Glue', h: 1.9, skin: '#c58b62', hair: 'bun', hc: '#2b1710', jersey: '#3aa655', trim: '#ffffff', shorts: '#ffffff', shoe: '#3aa655', sole: '#ffffff', num: 8, st: { spd: 3, jmp: 3, sht: 4, hnd: 4, def: 4, phy: 3 } },
+    { id: 'bo', n: 'Bo', tag: 'Bulldozer', h: 2.02, skin: '#e9b98f', hair: 'buzz', hc: '#5a3b22', jersey: '#d63a6b', trim: '#ffe3ec', shorts: '#5c1430', shoe: '#ffffff', sole: '#d63a6b', num: 50, st: { spd: 3, jmp: 3, sht: 2, hnd: 3, def: 4, phy: 3 } },
+    { id: 'pip', n: 'Pip', tag: 'Spark', h: 1.76, skin: '#f3d2b5', hair: 'mohawk', hc: '#2ec4ff', jersey: '#151515', trim: '#2ec4ff', shorts: '#151515', shoe: '#2ec4ff', sole: '#151515', num: 0, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 3, phy: 3 } },
+    { id: 'nav', n: 'Nav', tag: 'Big Body', h: 1.94, bulk: 1.3, skin: '#a8714f', hair: 'flat', hc: '#1a120d', jersey: '#5b6472', trim: '#ff9a2e', shorts: '#2c313a', shoe: '#2c313a', sole: '#ff9a2e', num: 99, st: { spd: 1, jmp: 1, sht: 1, hnd: 1, def: 1, phy: 5 } }
   ];
 
   var BOTS = {
@@ -828,12 +832,14 @@ body.touch.playing #touch{display:block}
     var acc;
     if (p.dashT > 0 && p.gr) { tv = p.vx; acc = 0; }
     else acc = p.gr ? (tv === 0 ? 36 : p.acc) : 6;
-    // body contact: running into a set defender slows you down and pushes them back a little
+    // body contact: running into a set defender slows you down and pushes them back a little; the gap in physicality
+    // (3 against 3 is the old, even contact) decides how much
     p.bump = 0;
     if (hold && p.gr && p.dashT <= 0 && oDef && o.gr && !stunned(o) && o.st !== 'swipe' && o.st !== 'lock' && tv !== 0 &&
         Math.abs(o.x - p.x) < 0.5 && sgn(o.x - p.x) === sgn(tv)) {
-      tv = sgn(tv) * 1.3; p.bump = 1;
-      o.x = clamp(o.x + sgn(o.x - p.x) * 0.5 * DT, C.pmin, C.pmax);
+      var pd = (p.ch.st.phy || 3) - (o.ch.st.phy || 3);
+      tv = sgn(tv) * Math.max(0.6, 1.3 + 0.35 * pd); p.bump = 1;
+      o.x = clamp(o.x + sgn(o.x - p.x) * Math.max(0.1, 0.5 + 0.3 * pd) * DT, C.pmin, C.pmax);
       if (p.vx * sgn(tv) > 1.6) p.vx = sgn(tv) * 1.6;
     }
     body(p, tv, acc);
@@ -2041,7 +2047,7 @@ function ik(ax, ay, tx, ty, l1, l2, bend) {
 function ln(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
 function dot(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
 function arm(c, s, e, col, h, lw) {
-  var w1 = 0.05 * h, w2 = 0.042 * h, hr = 0.03 * h;
+  var w1 = 0.05 * h * BULK, w2 = 0.042 * h * BULK, hr = 0.03 * h;
   c.strokeStyle = OL; c.lineWidth = w1 + 2 * lw; ln(c, s[0], s[1], e[0], e[1]);
   c.lineWidth = w2 + 2 * lw; ln(c, e[0], e[1], e[2], e[3]);
   c.fillStyle = OL; dot(c, e[2], e[3], hr + lw);
@@ -2050,7 +2056,7 @@ function arm(c, s, e, col, h, lw) {
   c.fillStyle = col; dot(c, e[2], e[3], hr);
 }
 function leg(c, hp, k, ft, skin, shorts, trim, shoe, sole, h, lw, toe) {
-  var ank = 0.03 * h, w1 = 0.09 * h, w2 = 0.058 * h;
+  var ank = 0.03 * h, w1 = 0.09 * h * BULK, w2 = 0.058 * h * BULK;
   var mx = hp[0] + (k[0] - hp[0]) * 0.86, my = hp[1] + (k[1] - hp[1]) * 0.86;
   c.strokeStyle = OL; c.lineWidth = w2 + 2 * lw; ln(c, k[0], k[1], k[2], k[3]);
   c.lineWidth = w1 + 2 * lw; ln(c, hp[0], hp[1], mx, my);
@@ -2128,8 +2134,10 @@ function headDraw(c, x, y, r, ch, J, an, lw) {
 }
 // draws one baller with the feet at screen point (sx, sy) and sc pixels per metre; mid() runs between the head and the
 // near arm, so a held ball sits under the hand.
+var BULK = 1;                         // how wide the baller being drawn is (ch.bulk), read by arm() and leg()
 function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   var J = poseOf(p, i, S, T), ch = p.ch, h = p.h, f = p.face, an = AN[i] || AN[0];
+  BULK = ch.bulk || 1;
   var lw = Math.max(1.3 / sc, 0.016);
   var skin = ch.skin, skinD = sh(skin, 0.8);
   var hy = J.hy, ca = Math.cos(J.lean), sa = Math.sin(J.lean);
@@ -2147,7 +2155,7 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   // neck, then the jersey over it
   c.strokeStyle = OL; c.lineWidth = 0.055 * h + 2 * lw; ln(c, shx, shy - 0.02 * h, hdx, hdy);
   c.strokeStyle = skinD; c.lineWidth = 0.055 * h; ln(c, shx, shy - 0.02 * h, hdx, hdy);
-  var tw = 0.16 * h, t0x = sa * 0.03 * h, t0y = hy + ca * 0.03 * h, t1x = shx - sa * 0.015 * h, t1y = shy - ca * 0.015 * h;
+  var tw = 0.16 * h * BULK, t0x = sa * 0.03 * h, t0y = hy + ca * 0.03 * h, t1x = shx - sa * 0.015 * h, t1y = shy - ca * 0.015 * h;
   c.strokeStyle = OL; c.lineWidth = tw + 2 * lw; ln(c, t0x, t0y, t1x, t1y);
   c.strokeStyle = ch.jersey; c.lineWidth = tw; ln(c, t0x, t0y, t1x, t1y);
   c.strokeStyle = sh(ch.jersey, 0.8); c.lineWidth = tw * 0.32; ln(c, t0x - ca * tw * 0.33, t0y + sa * tw * 0.33, t1x - ca * tw * 0.33, t1y + sa * tw * 0.33);
@@ -2163,13 +2171,13 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
     c.fillStyle = ch.trim; c.fillText(String(ch.num), 0, 0); c.restore();
   }
   // shorts waist
-  c.strokeStyle = OL; c.lineWidth = 0.175 * h + 2 * lw; ln(c, sa * 0.05 * h, hy + 0.05 * h, -sa * 0.02 * h, hy - 0.025 * h);
-  c.strokeStyle = ch.shorts; c.lineWidth = 0.175 * h; ln(c, sa * 0.05 * h, hy + 0.05 * h, -sa * 0.02 * h, hy - 0.025 * h);
+  c.strokeStyle = OL; c.lineWidth = 0.175 * h * BULK + 2 * lw; ln(c, sa * 0.05 * h, hy + 0.05 * h, -sa * 0.02 * h, hy - 0.025 * h);
+  c.strokeStyle = ch.shorts; c.lineWidth = 0.175 * h * BULK; ln(c, sa * 0.05 * h, hy + 0.05 * h, -sa * 0.02 * h, hy - 0.025 * h);
   leg(c, hipF, knF, J.fF, skin, ch.shorts, ch.trim, ch.shoe, ch.sole, h, lw, J.toeF);
   headDraw(c, hdx, hdy, hr, ch, J, an, lw);
   if (mid) { c.restore(); mid(); c.save(); frame(); }
   arm(c, shF, elF, skin, h, lw);
-  c.restore();
+  c.restore(); BULK = 1;
   return J;
 }
 
@@ -2823,7 +2831,7 @@ $('oMenu').addEventListener('click', function () { if (isNet()) netQuit(); else 
 
 // ---------------------------------------------------------------- picking ballers
 var SEL = { mode: 'bot', pick: [0, -1], ready: [false, false], act: 0 }, cards = [];
-var STATN = [['spd', 'SPD'], ['jmp', 'JMP'], ['sht', 'SHT'], ['hnd', 'HND'], ['def', 'DEF']];
+var STATN = [['spd', 'SPD'], ['jmp', 'JMP'], ['sht', 'SHT'], ['hnd', 'HND'], ['def', 'DEF'], ['phy', 'PHY']];
 function buildGrid() {
   var grid = $('grid'); grid.textContent = ''; cards = [];
   CH.forEach(function (ch, i) {
@@ -2913,7 +2921,7 @@ $('selBack').addEventListener('click', showMenu);
 $('selGo').addEventListener('click', selGo);
 document.addEventListener('backroom:lang', function () {
   HC = {}; refreshMenu(); setMute(muted);
-  cards.forEach(function (cd, i) { cd.tg.textContent = TX(CH[i].tag); var ls = cd.bars.children; for (var k = 0; k < 5; k++) ls[k * 2].textContent = TX(STATN[k][1]); });
+  cards.forEach(function (cd, i) { cd.tg.textContent = TX(CH[i].tag); var ls = cd.bars.children; for (var k = 0; k < STATN.length; k++) ls[k * 2].textContent = TX(STATN[k][1]); });
   if (G.mode === 'sel') selDraw();
 });
 KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
