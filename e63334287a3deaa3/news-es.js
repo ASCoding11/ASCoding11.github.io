@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New games: Blitzline and Fastbreak": "Juegos nuevos: Blitzline y Fastbreak",
+    "Blitzline": "Blitzline",
+    "Fastbreak": "Fastbreak",
+    "Football": "Fútbol americano",
+    "Basketball": "Baloncesto",
+    "Blitzline: eight-on-eight football under the lights. Call the play, snap it and hit the receiver who breaks open.": "Blitzline: fútbol americano de ocho contra ocho bajo los focos. Elige la jugada, saca el balón y encuentra al receptor que se desmarca.",
+    "Juke tacklers, kick field goals with a meter, and pick Man, Zone or Blitz on defense.": "Esquiva placajes, patea goles de campo con un medidor y elige Hombre, Zona o Blitz en defensa.",
+    "Fastbreak: three-on-three basketball on a full court. Hold to rise, let go at the top.": "Fastbreak: baloncesto de tres contra tres en cancha completa. Mantén para saltar y suelta arriba del todo.",
+    "Every shot really flies, so misses bounce off the rim and everyone crashes the boards.": "Cada tiro vuela de verdad, así que los fallos rebotan en el aro y todos van a por el rebote.",
+    "Six made-up teams in each, three difficulty levels, and touch controls on phones.": "Seis equipos inventados en cada uno, tres niveles de dificultad y controles táctiles en el móvil.",
     "A new Horror tab for the scary games": "Una nueva pestaña de Terror para los juegos de miedo",
     "Blackwade, Stringwatch and Backrooms Escape now sit together in their own Horror tab, on computers and phones.": "Blackwade, Stringwatch y Backrooms Escape ahora están juntos en su propia pestaña de Terror, en computadoras y celulares.",
     "Deepword: 125 new questions and a creature for every tier": "Deepword: 125 preguntas nuevas y una criatura para cada nivel",

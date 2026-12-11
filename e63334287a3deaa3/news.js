@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-11', version: '2.75', title: 'New games: Blitzline and Fastbreak', kind: 'game',
+     games: ['Blitzline', 'Fastbreak'], img: ['m/thumbs/blitzline.jpg', 'm/thumbs/fastbreak.jpg'], tags: ['Blitzline', 'Fastbreak', 'Football', 'Basketball'], items: [
+      'Blitzline: eight-on-eight football under the lights. Call the play, snap it and hit the receiver who breaks open.',
+      'Juke tacklers, kick field goals with a meter, and pick Man, Zone or Blitz on defense.',
+      'Fastbreak: three-on-three basketball on a full court. Hold to rise, let go at the top.',
+      'Every shot really flies, so misses bounce off the rim and everyone crashes the boards.',
+      'Six made-up teams in each, three difficulty levels, and touch controls on phones.']},
     {date: '2026-12-11', version: '2.74', title: 'A new Horror tab for the scary games', kind: 'feature',
      items: [
       'Blackwade, Stringwatch and Backrooms Escape now sit together in their own Horror tab, on computers and phones.']},
