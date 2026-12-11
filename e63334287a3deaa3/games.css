@@ -14,7 +14,7 @@
  * the phone page and the Daily Puzzles page share. Everything below the page-level part is scoped to .br-games.
  */
 @import url("/pages.css");
-@import url("/e63334287a3deaa3/kit.css?v=20261210c");   /* the accents, the bar of tabs and the covers (shared with the phone and Daily Puzzles pages) */
+@import url("/e63334287a3deaa3/kit.css?v=20261211h");   /* the accents, the bar of tabs and the covers (shared with the phone and Daily Puzzles pages) */
 
 ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparent)}
 

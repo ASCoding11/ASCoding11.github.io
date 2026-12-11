@@ -53,22 +53,23 @@
   </header>
   <section aria-label="Games" class="br-games">
     <!-- Card styles live in games.css, linked here (not in <head>) so the home page's reveal(), which copies this section, gets them too. -->
-    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261211b">
+    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261211h">
     <!-- The game types as tabs, most played type first (see README: play-time order): one section shows at a time.
          layout.js switches them with tabs.js (the bar shared with the phone and Daily Puzzles pages): it slides the
          bubble to the picked one, fills in each tab's count, remembers the pick between visits (localStorage br:tab)
          and opens the tab a link names (#tab=puzzles); while the game search has text in it every section shows.
          Favorites comes first: favorites.js fills its section with the games starred on their cards, and layout.js
          opens it first whenever there are any. -->
-    <nav class="gs-nav" aria-label="Game types" role="tablist" style="--gs-n:7">
+    <nav class="gs-nav" aria-label="Game types" role="tablist" style="--gs-n:8">
       <span class="gs-bub" aria-hidden="true"></span>
       <button type="button" role="tab" class="gs-nb gs-favs" data-go="gs-favs" data-tone="b" aria-controls="gs-favs-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b>Favorites</b><small>0</small></button>
       <button type="button" role="tab" class="gs-nb gs-cars" data-go="gs-cars" aria-controls="gs-cars-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg><b>Cars</b><small>6</small></button>
       <button type="button" role="tab" class="gs-nb gs-shooters" data-go="gs-shooters" aria-controls="gs-shooters-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/></svg><b>Shooters</b><small>5</small></button>
-      <button type="button" role="tab" class="gs-nb gs-parkour" data-go="gs-parkour" aria-controls="gs-parkour-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg><b>Parkour</b><small>8</small></button>
+      <button type="button" role="tab" class="gs-nb gs-parkour" data-go="gs-parkour" aria-controls="gs-parkour-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg><b>Parkour</b><small>7</small></button>
       <button type="button" role="tab" class="gs-nb gs-partygames" data-go="gs-partygames" aria-controls="gs-partygames-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/></svg><b>Party</b><small>6</small></button>
       <button type="button" role="tab" class="gs-nb gs-puzzles" data-go="gs-puzzles" aria-controls="gs-puzzles-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h3V8a2 2 0 1 1 4 0v3h3v3a2 2 0 1 0 0 4v2H6v-3a2 2 0 1 0 0-4z"/></svg><b>Puzzles</b><small>13</small></button>
       <button type="button" role="tab" class="gs-nb gs-arcade" data-go="gs-arcade" aria-controls="gs-arcade-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg><b>Arcade</b><small>13</small></button>
+      <button type="button" role="tab" class="gs-nb gs-horror" data-go="gs-horror" aria-controls="gs-horror-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.4-1.7-2.3 1.7-2.3-1.7-2.3 1.7-2.3-1.7z"/><circle cx="9.5" cy="10.5" r=".9"/><circle cx="14.5" cy="10.5" r=".9"/></svg><b>Horror</b><small>3</small></button>
     </nav>
     <section class="gs gs-favs is-off" id="gs-favs-sec" role="tabpanel" aria-labelledby="gs-favs">
       <div class="gs-head">
@@ -438,7 +439,7 @@
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg></span>
         <div class="gs-tt"><h2 id="gs-parkour">Parkour</h2><p>Obbies, towers, climbs and runs. Race friends or chase your best time.</p></div>
-        <span class="gs-n">8 games</span>
+        <span class="gs-n">7 games</span>
       </div>
       <div class="gc-grid">
       <article class="project gc wide">
@@ -643,36 +644,6 @@
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/escapade/" data-invite="er">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/hush-pools/" aria-label="Open Blackwade" tabindex="-1">
-          <img src="/e63334287a3deaa3/hush-pools/preview.jpg" alt="Blackwade in play: a dark, flooded pool hall left to rot, where one ceiling light still works and throws a shaft of light through the mist onto grimy, cracked tiles floating on the murky water. A swimmer in a blue cap stands on a tile, two teammates named Maya and Jordan wait on tiles further on, a Pebble label marks where a pebble hit the water, and a tall, thin, hunched figure wades in the water nearby inside a spreading ring. The room name and goal are at the top left, the timer and coins at the top right, the noise meter at the bottom left and five item slots along the bottom." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#1d9e94;color:#fff;font-weight:700">New</b>Horror obby</span>
-          <span class="gc-cover" aria-hidden="true">Blackwade</span>
-        </a>
-        <div class="body">
-          <h3>Blackwade</h3>
-          <p class="gc-blurb">Cross the flooded pool halls without a splash. It hears you.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online co-op · up to 4</li><li>Solo</li><li style="color:color-mix(in srgb,#1d9e94 70%,var(--ink));background:color-mix(in srgb,#1d9e94 13%,var(--panel));border-color:color-mix(in srgb,#1d9e94 42%,transparent)">New · Horror obby</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Blackwade"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A co-op horror obby (formerly Hush Pools) in huge, misty, flooded pool halls that were shut and left in the dark for decades. Hop from tile to tile across nine halls while something tall and blind hunts you through the mist. It can't see you, but it hears everything: a landing on a tile's rim, every running step and every splash sends rings across the water, and when it hears you it comes, very fast. Stand still and quiet and it walks right past. Throw a pebble the other way and it follows the sound. The water is only knee deep, so you can wade and climb back out, but wading is slow and loud. Find your way through the mist to the far wall of each hall: there are three doors, and only one of them is open.</p>
-              <ul class="feats">
-                <li>Nine rooms: Pillar Hall, Broken Walkway, Sinking Tiles, Turning Bridge, Moving Tiles, Currents, Memory Bridge, Crushing Walls and the Maintenance Lock, where two loud valves raise the water, a keypad needs four numbers from the pillars, and the door out opens</li>
-                <li>Online rooms for 1 to 4 players with an invite link, or Quick match. If you go down, a teammate holds E next to you or throws a rope; if everyone goes down, the party goes back to the last checkpoint</li>
-                <li>Five things to throw: pebbles (free, and they skip on the water), bottles, wind-up toys, flares that stun it, and rescue ropes</li>
-                <li>Coins for every room you clear, for equipment and six upgrades in the lobby. Saved in your browser, no real money</li>
-                <li>Easy, Normal and Hard (beat Normal twice to open it): the harder it gets, the faster it is, the better it hears and the more coins you earn</li>
-                <li>Ping wheel and chat for people near you, a gentler scare in Settings, and Elo, fastest escape, escapes and rescues on the Leaderboards</li>
-              </ul>
-              <p class="note">Mouse and keyboard (WASD, Space to jump, Shift to run, Ctrl or C to creep, E to use, hold the mouse to aim and throw), or touch on a phone: a stick to move, drag to look, and buttons to jump, use and throw.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/hush-pools/" data-invite="hp">▶ Play</a>
           </div>
         </div>
       </article>
@@ -1021,8 +992,8 @@
     <section class="gs gs-arcade is-off" id="gs-arcade-sec" role="tabpanel" aria-labelledby="gs-arcade">
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8 1.4A4 4 0 0 1 2 13v-1a5 5 0 0 1 5-5z"/><path d="M7 10v3M5.5 11.5h3"/><circle cx="16" cy="10.6" r=".9"/><circle cx="18" cy="12.6" r=".9"/></svg></span>
-        <div class="gs-tt"><h2 id="gs-arcade">Arcade</h2><p>Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey, beach volleyball, a platform fighter, a Backrooms escape, a night watch in a haunted puppet theatre and full-length golf on three wild courses.</p></div>
-        <span class="gs-n">15 games</span>
+        <div class="gs-tt"><h2 id="gs-arcade">Arcade</h2><p>Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey, beach volleyball, a platform fighter and full-length golf on three wild courses.</p></div>
+        <span class="gs-n">13 games</span>
       </div>
       <div class="gc-grid">
       <article class="project gc wide pw">
@@ -1391,36 +1362,6 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/stringwatch/" aria-label="Open Stringwatch" tabindex="-1">
-          <img src="/e63334287a3deaa3/stringwatch/preview.jpg" alt="Stringwatch at night in the old projection booth of a theatre: a tall marionette in a top hat and red tailcoat stands in the lit left doorway with its arms reaching out, strings rising into the dark, while a jester puppet peers through the vent above the desk, where a desk lamp, a fan and a green monitor glow." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Horror</span>
-          <span class="gc-cover" aria-hidden="true">Stringwatch</span>
-        </a>
-        <div class="body">
-          <h3>Stringwatch</h3>
-          <p class="gc-blurb">Night watch in a puppet theatre. Last until 6 AM.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>6 nights</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Horror</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Stringwatch"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">The Halloway Marionette Theatre closed in 1962, but its puppets never left. Sit in the old projection booth from midnight to six, flip through the security cameras, light the doorways and drop the steel shutters when something is standing there, all on one battery that never lasts long enough.</p>
-              <ul class="feats">
-                <li>Four puppets, each with its own way in: Ringmaster Vell, Pirouette, Gully and the Prompter</li>
-                <li>Eight security cameras with a grainy night-vision feed, from the stage to the fly loft</li>
-                <li>Shutters, hall lights and a vent cover that all drain the battery, plus a hand crank that recharges it but makes noise</li>
-                <li>Five nights that get harder, and an Encore for anyone who survives the week</li>
-                <li>Sounds you have to listen for: footsteps, bells in the ceiling and something dragging under the stage</li>
-                <li>Your furthest night on the Leaderboards</li>
-              </ul>
-              <p class="note">Spooky but not gory. A Calm mode turns off the shaking and the sudden lunges. On a phone, drag to look around and use the buttons along the bottom. Your progress saves in this browser.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/stringwatch/">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/fairwild/" aria-label="Open Fairwild" tabindex="-1">
           <img src="/e63334287a3deaa3/fairwild/preview.jpg" alt="Fairwild on the tee of a long par 5 at Pinecrown: a golfer in a blue jacket and cap addresses the ball between two tee markers, and the striped fairway runs away between dark pines and sand bunkers to a red flag, under grey mountains and a blue sky with soft clouds. The hole card, wind arrow and a map of the hole sit at the top, with the club, swing meter and spin ball along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2f7a43;color:#fff;font-weight:700">New</b>Golf</span>
@@ -1447,6 +1388,75 @@
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/fairwild/">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="gs gs-horror is-off" id="gs-horror-sec" role="tabpanel" aria-labelledby="gs-horror">
+      <div class="gs-head">
+        <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V10a7 7 0 0 1 14 0v11l-2.4-1.7-2.3 1.7-2.3-1.7-2.3 1.7-2.3-1.7z"/><circle cx="9.5" cy="10.5" r=".9"/><circle cx="14.5" cy="10.5" r=".9"/></svg></span>
+        <div class="gs-tt"><h2 id="gs-horror">Horror</h2><p>Lights low, sound up: sneak, hide and make it to morning. Alone, or with friends.</p></div>
+        <span class="gs-n">3 games</span>
+      </div>
+      <div class="gc-grid">
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/hush-pools/" aria-label="Open Blackwade" tabindex="-1">
+          <img src="/e63334287a3deaa3/hush-pools/preview.jpg" alt="Blackwade in play: a dark, flooded pool hall left to rot, where one ceiling light still works and throws a shaft of light through the mist onto grimy, cracked tiles floating on the murky water. A swimmer in a blue cap stands on a tile, two teammates named Maya and Jordan wait on tiles further on, a Pebble label marks where a pebble hit the water, and a tall, thin, hunched figure wades in the water nearby inside a spreading ring. The room name and goal are at the top left, the timer and coins at the top right, the noise meter at the bottom left and five item slots along the bottom." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#1d9e94;color:#fff;font-weight:700">New</b>Horror obby</span>
+          <span class="gc-cover" aria-hidden="true">Blackwade</span>
+        </a>
+        <div class="body">
+          <h3>Blackwade</h3>
+          <p class="gc-blurb">Cross the flooded pool halls without a splash. It hears you.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online co-op · up to 4</li><li>Solo</li><li style="color:color-mix(in srgb,#1d9e94 70%,var(--ink));background:color-mix(in srgb,#1d9e94 13%,var(--panel));border-color:color-mix(in srgb,#1d9e94 42%,transparent)">New · Horror obby</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Blackwade"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A co-op horror obby (formerly Hush Pools) in huge, misty, flooded pool halls that were shut and left in the dark for decades. Hop from tile to tile across nine halls while something tall and blind hunts you through the mist. It can't see you, but it hears everything: a landing on a tile's rim, every running step and every splash sends rings across the water, and when it hears you it comes, very fast. Stand still and quiet and it walks right past. Throw a pebble the other way and it follows the sound. The water is only knee deep, so you can wade and climb back out, but wading is slow and loud. Find your way through the mist to the far wall of each hall: there are three doors, and only one of them is open.</p>
+              <ul class="feats">
+                <li>Nine rooms: Pillar Hall, Broken Walkway, Sinking Tiles, Turning Bridge, Moving Tiles, Currents, Memory Bridge, Crushing Walls and the Maintenance Lock, where two loud valves raise the water, a keypad needs four numbers from the pillars, and the door out opens</li>
+                <li>Online rooms for 1 to 4 players with an invite link, or Quick match. If you go down, a teammate holds E next to you or throws a rope; if everyone goes down, the party goes back to the last checkpoint</li>
+                <li>Five things to throw: pebbles (free, and they skip on the water), bottles, wind-up toys, flares that stun it, and rescue ropes</li>
+                <li>Coins for every room you clear, for equipment and six upgrades in the lobby. Saved in your browser, no real money</li>
+                <li>Easy, Normal and Hard (beat Normal twice to open it): the harder it gets, the faster it is, the better it hears and the more coins you earn</li>
+                <li>Ping wheel and chat for people near you, a gentler scare in Settings, and Elo, fastest escape, escapes and rescues on the Leaderboards</li>
+              </ul>
+              <p class="note">Mouse and keyboard (WASD, Space to jump, Shift to run, Ctrl or C to creep, E to use, hold the mouse to aim and throw), or touch on a phone: a stick to move, drag to look, and buttons to jump, use and throw.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/hush-pools/" data-invite="hp">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/stringwatch/" aria-label="Open Stringwatch" tabindex="-1">
+          <img src="/e63334287a3deaa3/stringwatch/preview.jpg" alt="Stringwatch at night in the old projection booth of a theatre: a tall marionette in a top hat and red tailcoat stands in the lit left doorway with its arms reaching out, strings rising into the dark, while a jester puppet peers through the vent above the desk, where a desk lamp, a fan and a green monitor glow." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Horror</span>
+          <span class="gc-cover" aria-hidden="true">Stringwatch</span>
+        </a>
+        <div class="body">
+          <h3>Stringwatch</h3>
+          <p class="gc-blurb">Night watch in a puppet theatre. Last until 6 AM.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>6 nights</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Horror</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Stringwatch"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">The Halloway Marionette Theatre closed in 1962, but its puppets never left. Sit in the old projection booth from midnight to six, flip through the security cameras, light the doorways and drop the steel shutters when something is standing there, all on one battery that never lasts long enough.</p>
+              <ul class="feats">
+                <li>Four puppets, each with its own way in: Ringmaster Vell, Pirouette, Gully and the Prompter</li>
+                <li>Eight security cameras with a grainy night-vision feed, from the stage to the fly loft</li>
+                <li>Shutters, hall lights and a vent cover that all drain the battery, plus a hand crank that recharges it but makes noise</li>
+                <li>Five nights that get harder, and an Encore for anyone who survives the week</li>
+                <li>Sounds you have to listen for: footsteps, bells in the ceiling and something dragging under the stage</li>
+                <li>Your furthest night on the Leaderboards</li>
+              </ul>
+              <p class="note">Spooky but not gory. A Calm mode turns off the shaking and the sudden lunges. On a phone, drag to look around and use the buttons along the bottom. Your progress saves in this browser.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/stringwatch/">▶ Play</a>
           </div>
         </div>
       </article>
