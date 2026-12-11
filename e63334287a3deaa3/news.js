@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-11', version: '2.76', title: 'Rimshot: meet Nav', kind: 'feature',
+     cover: 'New baller: Nav', tags: ['Rimshot'], items: [
+      'Nav joins the roster: the lowest speed, jump, shooting, handles and defence in the game, but the most physicality.',
+      'New PHY stat on every card: Nav bulldozes through defenders on a drive and barely moves when you drive into him.']},
     {date: '2026-12-11', version: '2.75', title: 'New games: Blitzline and Fastbreak', kind: 'game',
      games: ['Blitzline', 'Fastbreak'], img: ['m/thumbs/blitzline.jpg', 'm/thumbs/fastbreak.jpg'], tags: ['Blitzline', 'Fastbreak', 'Football', 'Basketball'], items: [
       'Blitzline: eight-on-eight football under the lights. Call the play, snap it and hit the receiver who breaks open.',

@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: meet Nav": "Rimshot: conoce a Nav",
+    "New baller: Nav": "Nuevo jugador: Nav",
+    "Rimshot": "Rimshot",
+    "Nav joins the roster: the lowest speed, jump, shooting, handles and defence in the game, but the most physicality.": "Nav se une al equipo: la velocidad, el salto, el tiro, el manejo y la defensa más bajos del juego, pero el físico más fuerte.",
+    "New PHY stat on every card: Nav bulldozes through defenders on a drive and barely moves when you drive into him.": "Nueva estadística FÍS en cada tarjeta: Nav arrolla a los defensores cuando penetra y casi no se mueve cuando penetras contra él.",
     "New games: Blitzline and Fastbreak": "Juegos nuevos: Blitzline y Fastbreak",
     "Blitzline": "Blitzline",
     "Fastbreak": "Fastbreak",
