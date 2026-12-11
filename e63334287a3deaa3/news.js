@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-11', version: '2.71', title: 'Play any game ranked or unranked', kind: 'feature',
+     items: [
+      'Every game now has a Ranked | Unranked switch right next to its Leaderboard button.',
+      'Ranked counts your scores, records and rating on the Leaderboards, just like before.',
+      'Unranked is for practice: try things out without touching your rating or your records. Play time still counts.']},
     {date: '2026-12-10', version: '2.70', title: 'Tell us what game to make next', kind: 'feature',
      items: [
       'Under the games there\'s now a box to type the game you want us to make. Send it in one tap.']},

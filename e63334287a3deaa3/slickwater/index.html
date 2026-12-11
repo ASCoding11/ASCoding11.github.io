@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While SW_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'slickwater:preview' = '1', set by the "Slickwater (preview)" button on
+   the admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it
+   to false to open the game to everyone. This is page-only gating, like the site's other hidden features: anyone who
+   reads the source can set the flag. It is not security. */
+window.SW_PREVIEW = true;
+(function () {
+  if (!window.SW_PREVIEW) return;
+  var ok = false;
+  try { ok = sessionStorage.getItem('slickwater:preview') === '1' || localStorage.getItem('slickwater:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('slickwater:preview', '1'); } catch (e) {} return; }
+  window.SW_LOCKED = true;
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Slickwater</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<script>if (!window.SW_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="hud.css">');</script>
+<style>
+/* Slickwater. A full-bleed 3D view; hud.js builds the HUD and the menus inside #hud and #screens and styles them in
+   hud.css. The style brief is at the top of js/core.js. */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#14202a;color:#f6f1e4}
+body{font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+#view{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+#hud,#screens,#touch{position:absolute;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" tabindex="0"></canvas>
+  <div id="hud"></div>
+  <div id="touch"></div>
+  <div id="screens"></div>
+</div>
+<div id="locked" style="display:none;position:fixed;inset:0;z-index:99;background:#14202a;color:#f6f1e4;font:17px/1.5 system-ui,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px">
+  <div><p style="font-size:26px;font-weight:700;margin:0 0 10px">Not available yet</p><p style="margin:0 0 18px;opacity:.75">This game is still being made.</p><a href="/e63334287a3deaa3/" style="color:#ff7a59">Back to the Back Room</a></div>
+</div>
+<script>
+if (window.SW_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
+else {
+  /* Load order matters: core, the city data and the renderer first, then each system, then main.js, which boots.
+     ?only=stream,player loads just those systems (core, city, render, input and main always load): each system must
+     work with any of the others missing, so one can be tested alone. */
+  var sys = ['stream', 'player', 'vehicle', 'traffic', 'peds', 'heat', 'mission', 'missions/first', 'audio', 'hud'];
+  var only = new URLSearchParams(location.search).get('only');
+  if (only !== null) { only = only.split(','); sys = sys.filter(function (s) { return only.indexOf(s) >= 0 || only.indexOf(s.split('/')[0]) >= 0; }); }
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/city.js', 'js/render.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['js/main.js']);
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
+}
+</script>
+</body>
+</html>
