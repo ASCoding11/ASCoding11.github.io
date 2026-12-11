@@ -431,7 +431,7 @@
       w.appendChild(k === 'slipstream' ? awardTag(k, 'Leads ' + led + ' Slipstream tracks') : k === 'shellcrackers' ? awardTag(k, 'Most Shell Crackers kills: ' + fmt(cr)) : awardTag(k));
     });
     if (mi.length) w.appendChild(miniGroup(mi));
-    fitSoon(w);
+    fitSoon(w); fitWatch(w);
     return w;
   }
   // The awards a result's player holds: AWARDS lists their uid, or the uid of another account of the same person. The
@@ -529,7 +529,7 @@
   // Mini badges (bra-mn) go first, one at a time from the end into the "+N" chip, down to one shield and the chip, then the
   // steps above; after the tags' words, the last shield goes too (just "+N"), before the tier's name.
   function fit(w) {
-    if (!w.isConnected) return;
+    if (!w.isConnected || !w.getClientRects().length) return;   // hidden (a closed list): judged once it shows (fitRO)
     w.classList.remove('bra-tw-s', 'bra-tw-a', 'bra-tw-p');
     var kids = w.firstChild ? w.firstChild.children : [];
     var mg = w.querySelector('.bra-mn'), mn = mg ? mg.querySelectorAll('.bra-mini').length : 0;
@@ -593,6 +593,13 @@
     fitQ.push(w);
     if (!fitT) fitT = window.requestAnimationFrame ? requestAnimationFrame(fitRun) : setTimeout(fitRun, 0);
   }
+  // A badge drawn while hidden (the Online list before Show everyone, a closed drawer) has no size to judge, so it is
+  // checked again when its size changes: when it shows, and when the row around it is resized. The check settles in
+  // one or two rounds (the same room always gives the same result). Badges taken off the page stop being watched.
+  var fitRO = window.ResizeObserver ? new ResizeObserver(function (es) {
+    es.forEach(function (e) { var w = e.target; if (!w.isConnected) { fitRO.unobserve(w); return; } if (e.contentRect.width) fitSoon(w); });
+  }) : null;
+  function fitWatch(w) { if (fitRO) try { fitRO.observe(w); } catch (e) {} }
   function fitAll() { try { Array.prototype.forEach.call(document.querySelectorAll('.bra-tw'), fitSoon); } catch (e) {} }
   var fitR = 0;
   window.addEventListener('resize', function () { clearTimeout(fitR); fitR = setTimeout(fitAll, 120); });

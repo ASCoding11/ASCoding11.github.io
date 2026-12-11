@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "The Online list is back above the games",
+  "items": [
+    "On big screens the Online, Party and Playing now panels were squeezed into a column on the side. They're full width above the games again, on every screen."
+  ],
+  "es": {
+    "The Online list is back above the games": "La lista En línea vuelve a estar arriba de los juegos",
+    "On big screens the Online, Party and Playing now panels were squeezed into a column on the side. They're full width above the games again, on every screen.": "En pantallas grandes, los paneles En línea, Fiesta y Jugando ahora quedaban apretados en una columna al costado. Ahora vuelven a ocupar todo el ancho arriba de los juegos, en cualquier pantalla."
+  }
+}
