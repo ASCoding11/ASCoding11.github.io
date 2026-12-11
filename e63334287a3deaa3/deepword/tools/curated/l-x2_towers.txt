@@ -1,0 +1,48 @@
+list: x2_towers
+# Curated answers for the list "x2_towers" (bank file l-x2_towers.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous skyscraper or tower
+
+[said]
+Empire State Building
+Eiffel Tower
+Burj Khalifa
+--- 3
+Leaning Tower of Pisa
+Willis Tower
+One World Trade Center
+CN Tower
+Space Needle
+Chrysler Building
+Big Ben
+--- 10
+The Shard
+Tokyo Tower
+Petronas Towers
+Taipei 101
+Shanghai Tower
+Tokyo Skytree
+Trump Tower
+John Hancock Center
+Rockefeller Center
+Stratosphere
+Gateway Arch
+Tower of London
+Burj Al Arab
+Flatiron Building
+Marina Bay Sands
+Oriental Pearl Tower
+Transamerica Pyramid
+The Gherkin
+Tower Bridge
+Washington Monument
+--- 30
+Sydney Tower
+Tower of Babel
+
+[gem]
+Minaret of Jam
+Home Insurance Building
+Turning Torso
+Asinelli Tower
+Ostankino Tower
+Milad Tower

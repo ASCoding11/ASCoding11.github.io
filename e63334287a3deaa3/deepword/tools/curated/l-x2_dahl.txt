@@ -1,0 +1,46 @@
+list: x2_dahl
+# Curated answers for the list "x2_dahl" (bank file l-x2_dahl.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Roald Dahl book or character
+
+[said]
+Charlie and the Chocolate Factory
+Willy Wonka
+The BFG
+--- 3
+Matilda
+James and the Giant Peach
+Fantastic Mr Fox
+The Witches
+Charlie Bucket
+Oompa-Loompas
+The Twits
+--- 10
+Augustus Gloop
+Veruca Salt
+Violet Beauregarde
+Mike Teavee
+Grandpa Joe
+Miss Trunchbull
+George's Marvellous Medicine
+Sophie
+The Enormous Crocodile
+Danny the Champion of the World
+Miss Honey
+Charlie and the Great Glass Elevator
+Esio Trot
+The Grand High Witch
+The Giraffe and the Pelly and Me
+Revolting Rhymes
+The Magic Finger
+Boy
+Aunt Sponge
+Bruce Bogtrotter
+--- 30
+
+[gem]
+The Vicar of Nibbleswicke
+Roly-Poly Bird
+Vermicious Knids
+Fleshlumpeater
+Muggle-Wump
+Frobscottle

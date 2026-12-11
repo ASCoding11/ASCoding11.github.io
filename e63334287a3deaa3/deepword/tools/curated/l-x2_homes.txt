@@ -1,0 +1,46 @@
+list: x2_homes
+# Curated answers for the list "x2_homes" (bank file l-x2_homes.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name the word for an animal's home (like "nest")
+
+[said]
+Nest
+Den
+Burrow
+--- 3
+Cave
+Hive
+Web
+Hole
+Kennel
+Barn
+Stable
+--- 10
+Coop
+Shell
+Dam
+Lodge
+Tree
+Pond
+Cage
+Aquarium
+Lair
+Anthill
+Warren
+Hutch
+Sty
+Zoo
+Pen
+Birdhouse
+Mound
+Tunnel
+Reef
+Roost
+--- 30
+
+[gem]
+Drey
+Holt
+Hibernaculum
+Redd
+Formicary
+Bower

@@ -1,0 +1,45 @@
+list: x2_desert
+# Curated answers for the list "x2_desert" (bank file l-x2_desert.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an animal that lives in a desert
+
+[said]
+Camel
+Snake
+Scorpion
+--- 3
+Lizard
+Rattlesnake
+Coyote
+Roadrunner
+Fennec fox
+Meerkat
+Tortoise
+--- 10
+Vulture
+Gila monster
+Tarantula
+Jackrabbit
+Armadillo
+Kangaroo rat
+Sidewinder
+Horned lizard
+Javelina
+Oryx
+Addax
+Jerboa
+Dingo
+Thorny devil
+Bighorn sheep
+Bobcat
+Ostrich
+Hyena
+Gazelle
+Kit fox
+--- 30
+
+[gem]
+Sandfish
+Darkling beetle
+Marsupial mole
+Water-holding frog
+Kowari

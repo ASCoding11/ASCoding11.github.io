@@ -1,0 +1,45 @@
+list: x2_xmasmovies
+# Curated answers for the list "x2_xmasmovies" (bank file l-x2_xmasmovies.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Christmas or holiday movie
+
+[said]
+Home Alone
+Elf
+The Grinch
+--- 3
+The Polar Express
+A Christmas Story
+Rudolph the Red-Nosed Reindeer
+Frosty the Snowman
+The Nightmare Before Christmas
+Home Alone 2
+A Charlie Brown Christmas
+--- 10
+It's a Wonderful Life
+The Santa Clause
+A Christmas Carol
+Miracle on 34th Street
+National Lampoon's Christmas Vacation
+Klaus
+Die Hard
+Jingle All the Way
+The Muppet Christmas Carol
+Arthur Christmas
+Love Actually
+Christmas with the Kranks
+Fred Claus
+Scrooged
+White Christmas
+The Christmas Chronicles
+Four Christmases
+Santa Claus Is Comin' to Town
+Mickey's Christmas Carol
+The Holiday
+--- 30
+
+[gem]
+Emmet Otter's Jug-Band Christmas
+Rare Exports
+Tokyo Godfathers
+Nestor, the Long-Eared Christmas Donkey
+The Shop Around the Corner

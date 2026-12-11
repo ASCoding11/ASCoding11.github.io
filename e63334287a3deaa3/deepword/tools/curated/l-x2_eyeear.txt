@@ -1,0 +1,46 @@
+list: x2_eyeear
+# Curated answers for the list "x2_eyeear" (bank file l-x2_eyeear.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a part of the eye, the ear, the nose or the mouth
+
+[said]
+Pupil
+Tongue
+Teeth
+--- 3
+Iris
+Eardrum
+Retina
+Lens
+Cornea
+Eyelid
+Eyelash
+--- 10
+Nostril
+Lips
+Earlobe
+Gums
+Optic nerve
+Taste buds
+Cochlea
+Ear canal
+Eyebrow
+Uvula
+Molar
+Tonsils
+Canine
+Tear duct
+Sclera
+Bridge
+Incisor
+Roof of the mouth
+Septum
+Jaw
+--- 30
+
+[gem]
+Philtrum
+Tapetum lucidum
+Organ of Corti
+Tragus
+Otoliths
+Vomer

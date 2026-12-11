@@ -1,0 +1,46 @@
+list: x2_keys
+# Curated answers for the list "x2_keys" (bank file l-x2_keys.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a key on a computer keyboard
+
+[said]
+Enter
+Space bar
+Shift
+--- 3
+Backspace
+Caps Lock
+Delete
+Tab
+Escape
+Control
+Alt
+--- 10
+Arrow keys
+Windows key
+Command
+F1
+Home
+End
+Function
+Page Up
+Page Down
+Print Screen
+Insert
+Num Lock
+F5
+F12
+F11
+F4
+A
+W
+Q
+E
+--- 30
+
+[gem]
+SysRq
+Scroll Lock
+Compose
+Muhenkan
+Alt Gr
+Any key

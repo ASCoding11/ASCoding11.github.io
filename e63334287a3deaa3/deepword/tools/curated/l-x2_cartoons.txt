@@ -1,0 +1,46 @@
+list: x2_cartoons
+# Curated answers for the list "x2_cartoons" (bank file l-x2_cartoons.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a cartoon TV series
+
+[said]
+SpongeBob SquarePants
+The Simpsons
+Tom and Jerry
+--- 3
+Scooby-Doo
+Looney Tunes
+Bluey
+Phineas and Ferb
+Family Guy
+Peppa Pig
+Paw Patrol
+--- 10
+Pokemon
+Avatar The Last Airbender
+Gravity Falls
+Adventure Time
+Teen Titans Go!
+The Amazing World of Gumball
+Rick and Morty
+Regular Show
+The Fairly OddParents
+Mickey Mouse Clubhouse
+Dora the Explorer
+The Flintstones
+Rugrats
+Arthur
+Steven Universe
+The Powerpuff Girls
+Dragon Ball Z
+Naruto
+The Loud House
+Kim Possible
+--- 30
+
+[gem]
+Over the Garden Wall
+Infinity Train
+Pepper Ann
+Hilda
+ChalkZone
+Top Cat

@@ -1,0 +1,41 @@
+list: x2_swim
+# Curated answers for the list "x2_swim" (bank file l-x2_swim.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a swimming or diving word
+
+[said]
+Freestyle
+Backstroke
+Breaststroke
+--- 3
+Butterfly
+Dive
+Lane
+Goggles
+Pool
+Lap
+Stroke
+--- 10
+Kick
+Relay
+Cannonball
+Belly flop
+Medley
+Float
+Swim cap
+Diving board
+Lifeguard
+Doggy paddle
+Flip turn
+Kickboard
+Treading water
+Deep end
+Shallow end
+Platform
+Starting block
+
+[gem]
+Rip entry
+Armstand
+Sculling
+Pull buoy
+Sidestroke

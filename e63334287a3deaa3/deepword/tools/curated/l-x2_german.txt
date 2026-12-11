@@ -1,0 +1,46 @@
+list: x2_german
+# Curated answers for the list "x2_german" (bank file l-x2_german.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an English word that came from German or Yiddish (like "kindergarten")
+
+[said]
+Kindergarten
+Hamburger
+Pretzel
+--- 3
+Bagel
+Frankfurter
+Angst
+Poltergeist
+Doppelganger
+Wanderlust
+Rucksack
+--- 10
+Gesundheit
+Schnitzel
+Sauerkraut
+Bratwurst
+Noodle
+Delicatessen
+Waltz
+Uber
+Kaput
+Glitch
+Klutz
+Schmooze
+Oy vey
+Zeitgeist
+Schadenfreude
+Dachshund
+Poodle
+Blitz
+Lager
+Fest
+--- 30
+
+[gem]
+Zugzwang
+Katzenjammer
+Kaffeeklatsch
+Meerschaum
+Weltschmerz
+Carabiner

@@ -1,0 +1,44 @@
+list: x2_french
+# Curated answers for the list "x2_french" (bank file l-x2_french.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an English word that came from French (like "ballet")
+
+[said]
+Ballet
+Cafe
+Croissant
+--- 3
+Restaurant
+Bouquet
+Fiance
+Chef
+Deja vu
+Baguette
+Menu
+--- 10
+Rendezvous
+Chauffeur
+Cliche
+Souvenir
+Boutique
+Entrepreneur
+Cuisine
+Dessert
+Buffet
+Garage
+Bon voyage
+Encore
+Resume
+RSVP
+Debut
+Petite
+Critique
+Genre
+Faux pas
+
+[gem]
+Denouement
+Curfew
+Dandelion
+Mayday
+Raconteur
+Mortgage

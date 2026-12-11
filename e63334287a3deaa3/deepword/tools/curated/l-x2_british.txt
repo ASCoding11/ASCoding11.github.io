@@ -1,0 +1,46 @@
+list: x2_british
+# Curated answers for the list "x2_british" (bank file l-x2_british.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a British word that Americans say differently (like "lorry")
+
+[said]
+Lorry
+Biscuit
+Chips
+--- 3
+Crisps
+Lift
+Flat
+Football
+Rubbish
+Loo
+Boot
+--- 10
+Trousers
+Queue
+Mum
+Petrol
+Jumper
+Nappy
+Holiday
+Sweets
+Bin
+Mate
+Trainers
+Pavement
+Torch
+Bonnet
+Cheers
+Bloody
+Fortnight
+Autumn
+Rubber
+Telly
+--- 30
+
+[gem]
+Plimsolls
+Cagoule
+Ironmonger
+Lay-by
+Chinwag
+Skirting board

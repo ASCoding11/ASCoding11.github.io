@@ -1,0 +1,39 @@
+list: x2_tricks
+# Curated answers for the list "x2_tricks" (bank file l-x2_tricks.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a skateboard or snowboard trick
+
+[said]
+Ollie
+Kickflip
+Grind
+--- 3
+360
+Heelflip
+Backflip
+Wheelie
+Rail slide
+Flip
+Shove-it
+--- 10
+900
+Half-pipe
+Grab
+720
+540
+180
+Tre flip
+Nollie
+Frontflip
+Jump
+McTwist
+Drop in
+1080
+Indy
+Fakie
+
+[gem]
+Stalefish
+Benihana
+Darkslide
+No comply
+Christ air

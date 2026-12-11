@@ -1,0 +1,46 @@
+list: x2_lit
+# Curated answers for the list "x2_lit" (bank file l-x2_lit.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a figure of speech or a writing technique (like "simile")
+
+[said]
+Simile
+Metaphor
+Alliteration
+--- 3
+Onomatopoeia
+Personification
+Hyperbole
+Rhyme
+Irony
+Idiom
+Pun
+--- 10
+Foreshadowing
+Oxymoron
+Imagery
+Symbolism
+Repetition
+Flashback
+Sarcasm
+Rhetorical question
+Analogy
+Allusion
+Theme
+Cliche
+Assonance
+Satire
+Euphemism
+Paradox
+Dialogue
+Rhythm
+Tone
+Mood
+--- 30
+
+[gem]
+Zeugma
+Paraprosdokian
+Tmesis
+Kenning
+Chiasmus
+Aposiopesis

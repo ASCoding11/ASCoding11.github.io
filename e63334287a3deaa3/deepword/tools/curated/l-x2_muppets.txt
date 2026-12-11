@@ -1,0 +1,46 @@
+list: x2_muppets
+# Curated answers for the list "x2_muppets" (bank file l-x2_muppets.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a character from Sesame Street or The Muppets
+
+[said]
+Elmo
+Kermit the Frog
+Big Bird
+--- 3
+Cookie Monster
+Miss Piggy
+Oscar the Grouch
+Bert
+Ernie
+Grover
+Fozzie Bear
+--- 10
+Count von Count
+Gonzo
+Animal
+Abby Cadabby
+Snuffleupagus
+Swedish Chef
+Beaker
+Zoe
+Rowlf
+Statler and Waldorf
+Rosita
+Telly
+Scooter
+Rizzo the Rat
+Dr. Bunsen Honeydew
+Prairie Dawn
+Pepe the King Prawn
+Sam the Eagle
+Julia
+Dr. Teeth
+--- 30
+
+[gem]
+Lew Zealand
+Uncle Deadly
+Marvin Suggs
+Roosevelt Franklin
+Sherlock Hemlock
+Don Music

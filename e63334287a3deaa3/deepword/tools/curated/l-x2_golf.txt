@@ -1,0 +1,46 @@
+list: x2_golf
+# Curated answers for the list "x2_golf" (bank file l-x2_golf.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a golf word
+
+[said]
+Hole
+Birdie
+Par
+--- 3
+Putt
+Club
+Tee
+Bogey
+Eagle
+Green
+Caddie
+--- 10
+Hole in one
+Fairway
+Driver
+Fore
+Bunker
+Swing
+Putter
+Iron
+Rough
+Handicap
+Golf cart
+Flag
+Ball
+Albatross
+Wedge
+Drive
+Chip
+Mulligan
+Course
+Hazard
+--- 30
+
+[gem]
+Condor
+Dogleg
+Yips
+Shank
+Gimme
+Divot

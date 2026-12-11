@@ -1,0 +1,47 @@
+list: x2_extinct
+# Curated answers for the list "x2_extinct" (bank file l-x2_extinct.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an extinct animal that was not a dinosaur
+
+[said]
+Dodo
+Woolly mammoth
+Saber-toothed tiger
+--- 3
+Megalodon
+Mastodon
+Tasmanian tiger
+Passenger pigeon
+Pterodactyl
+Giant sloth
+Great auk
+--- 10
+Woolly rhino
+Moa
+Quagga
+Neanderthal
+Trilobite
+Dire wolf
+Irish elk
+Plesiosaur
+Ichthyosaur
+Mosasaur
+Steller's sea cow
+Cave bear
+Aurochs
+Carolina parakeet
+Elephant bird
+Golden toad
+Western black rhino
+Pyrenean ibex
+Baiji
+Ammonite
+--- 30
+
+[gem]
+Huia
+Bluebuck
+Xerces blue
+Helicoprion
+Chalicothere
+Falkland Islands wolf
+Stephens Island wren

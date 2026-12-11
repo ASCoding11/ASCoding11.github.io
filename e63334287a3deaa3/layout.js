@@ -39,7 +39,7 @@
  *   Back Room page and the home page's copy: party (the Party panel, party.js), online (the Online panel,
  *   social.js), daily (a Daily Puzzles card, .gc-daily, if the page has one: it hasn't since every puzzle got a
  *   tile, and an old saved order that names it still loads), one per genre section (<section class="gs gs-<name>"> inside
- *   section.br-games, so a new section is picked up by itself: cars, shooters, parkour, partygames, puzzles, arcade) and
+ *   section.br-games, so a new section is picked up by itself: cars, shooters, parkour, partygames, puzzles, arcade, horror) and
  *   leaderboards (leaderboard.js).
  *   Phone page: party, online, every GROUPS row (its <h3> and tile grid; id "m-" + the row's name in lowercase
  *   with dashes, "daily" for a row that is only the Daily Puzzles tile, which the page no longer has) and leaderboards. A mode heading (Puzzles, Parkour…) is shown

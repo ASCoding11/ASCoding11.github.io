@@ -171,3 +171,4 @@ superpowers | jinx | jinxes | Bad Luck / spells
 incastle | gold plate | gold plates | Silverware / Plates
 madeofwood | spindle | spindles | Spinning wheel / banister
 ab_ships | olympia | olympias | Olympia / Olympias
+x2_smallwords | beside | besides | Beside / Besides (two different prepositions)

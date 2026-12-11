@@ -1,0 +1,60 @@
+list: x2_ski
+# Curated answers for the list "x2_ski" (bank file l-x2_ski.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a ski resort or a famous ski town
+
+[said]
+Aspen
+Vail
+Whistler
+--- 3
+Park City
+Breckenridge
+Lake Tahoe
+Jackson Hole
+Zermatt
+St. Moritz
+Chamonix
+--- 10
+Telluride
+Mammoth
+Killington
+Steamboat
+Big Sky
+Sun Valley
+Stowe
+Banff
+Keystone
+Copper Mountain
+Heavenly
+Deer Valley
+Beaver Creek
+Palisades Tahoe
+Snowbird
+Courchevel
+Val d'Isere
+Kitzbuhel
+St. Anton
+Cortina d'Ampezzo
+--- 30
+Verbier
+Davos
+Niseko
+Lake Placid
+Big Bear
+Winter Park
+Crested Butte
+Snowmass
+Taos
+Alta
+Mont Tremblant
+Lake Louise
+Sugarloaf
+Okemo
+Stratton
+
+[gem]
+Portillo
+Gulmarg
+Mad River Glen
+Are
+Bansko

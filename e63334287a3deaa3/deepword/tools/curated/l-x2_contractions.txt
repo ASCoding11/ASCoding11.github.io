@@ -1,0 +1,46 @@
+list: x2_contractions
+# Curated answers for the list "x2_contractions" (bank file l-x2_contractions.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a contraction (like "can't") or a shortened word
+
+[said]
+Can't
+Don't
+Won't
+--- 3
+I'm
+It's
+Isn't
+You're
+Didn't
+I'll
+They're
+--- 10
+Doesn't
+Couldn't
+Wouldn't
+Shouldn't
+We're
+He's
+She's
+That's
+Ain't
+Let's
+I've
+Aren't
+Wasn't
+Haven't
+What's
+You'll
+We'll
+I'd
+There's
+Y'all
+--- 30
+
+[gem]
+Fo'c'sle
+Shan't
+'Twas
+Bo's'n
+Amn't
+Daren't

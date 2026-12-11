@@ -1,0 +1,42 @@
+list: x2_boats
+# Curated answers for the list "x2_boats" (bank file l-x2_boats.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a type of boat or ship
+
+[said]
+Sailboat
+Yacht
+Canoe
+--- 3
+Cruise ship
+Speedboat
+Kayak
+Rowboat
+Submarine
+Ferry
+Pirate ship
+--- 10
+Tugboat
+Battleship
+Fishing boat
+Raft
+Jet ski
+Pontoon
+Cargo ship
+Aircraft carrier
+Lifeboat
+Dinghy
+Catamaran
+Gondola
+Titanic
+Houseboat
+Paddle boat
+Tanker
+Barge
+
+[gem]
+Coracle
+Felucca
+Trireme
+Umiak
+Sampan
+Dhow

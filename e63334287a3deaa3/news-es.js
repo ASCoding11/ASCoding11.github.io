@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "A new Horror tab for the scary games": "Una nueva pestaña de Terror para los juegos de miedo",
+    "Blackwade, Stringwatch and Backrooms Escape now sit together in their own Horror tab, on computers and phones.": "Blackwade, Stringwatch y Backrooms Escape ahora están juntos en su propia pestaña de Terror, en computadoras y celulares.",
+    "Deepword: 125 new questions and a creature for every tier": "Deepword: 125 preguntas nuevas y una criatura para cada nivel",
+    "New questions and creatures": "Nuevas preguntas y criaturas",
+    "Deepword": "Deepword",
+    "125 new questions across all eight categories, from Disney villains and skateboard tricks to phobias and sound words.": "125 preguntas nuevas en las ocho categorías, desde villanos de Disney y trucos de skate hasta fobias y onomatopeyas.",
+    "About 15,000 new answers, each ranked by how many people would say it.": "Unas 15.000 respuestas nuevas, cada una ordenada según cuánta gente la diría.",
+    "Every tier now has its own pixel creature: reel in a shell, a reef fish, a turtle, an octopus, a jellyfish or a treasure chest.": "Cada nivel tiene ahora su propia criatura en píxeles: pesca una concha, un pez de arrecife, una tortuga, un pulpo, una medusa o un cofre del tesoro.",
+    "The results show a dive log that charts how deep each answer took you.": "Los resultados muestran un registro de buceo con la profundidad que te dio cada respuesta.",
+    "Each question shows an icon for its category.": "Cada pregunta muestra un icono de su categoría.",
+    "The Daily Dive draws from the bigger question bank from now on.": "El Buceo diario usa desde ahora el banco de preguntas ampliado.",
     "Bunkfall: a new team bed battle on sky islands": "Bunkfall: una nueva batalla de camas por equipos en islas del cielo",
     "Bunkfall": "Bunkfall",
     "Four pajama crews on four floating islands. Guard your bed: while it stands, you wake up at home.": "Cuatro equipos en pijama en cuatro islas flotantes. Protege tu cama: mientras siga en pie, despiertas en casa.",

@@ -1,0 +1,46 @@
+list: x2_raptors
+# Curated answers for the list "x2_raptors" (bank file l-x2_raptors.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a bird of prey (owls count)
+
+[said]
+Bald eagle
+Hawk
+Owl
+--- 3
+Falcon
+Eagle
+Vulture
+Peregrine falcon
+Golden eagle
+Barn owl
+Snowy owl
+--- 10
+Red-tailed hawk
+Osprey
+Condor
+Great horned owl
+Kestrel
+Buzzard
+Kite
+Harpy eagle
+Barred owl
+Screech owl
+Turkey vulture
+Cooper's hawk
+Harrier
+Secretary bird
+Goshawk
+Sparrowhawk
+Merlin
+Burrowing owl
+Tawny owl
+Eagle owl
+--- 30
+
+[gem]
+Lammergeier
+Bateleur
+Shikra
+Morepork
+Gyrfalcon
+Caracara

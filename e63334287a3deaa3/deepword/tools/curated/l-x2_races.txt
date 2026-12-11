@@ -1,0 +1,38 @@
+list: x2_races
+# Curated answers for the list "x2_races" (bank file l-x2_races.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous race or sporting event
+
+[said]
+Olympics
+Super Bowl
+World Cup
+--- 3
+Tour de France
+Indy 500
+Boston Marathon
+Kentucky Derby
+Daytona 500
+Wimbledon
+World Series
+--- 10
+Monaco Grand Prix
+NBA Finals
+Stanley Cup
+New York Marathon
+March Madness
+The Masters
+Winter Olympics
+Le Mans
+Iditarod
+US Open
+Ironman
+London Marathon
+Champions League
+100 metres
+
+[gem]
+Palio
+Paris-Roubaix
+Marathon des Sables
+Baja 1000
+Isle of Man TT

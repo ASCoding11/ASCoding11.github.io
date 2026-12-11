@@ -1,0 +1,46 @@
+list: x2_software
+# Curated answers for the list "x2_software" (bank file l-x2_software.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a computer program, an operating system or a web browser
+
+[said]
+Google Chrome
+Windows
+Microsoft Word
+--- 3
+Safari
+macOS
+Minecraft
+Firefox
+Google
+Microsoft Edge
+Excel
+--- 10
+PowerPoint
+Linux
+Android
+iOS
+Photoshop
+Internet Explorer
+Google Docs
+Zoom
+Roblox
+Fortnite
+Discord
+Spotify
+ChromeOS
+Scratch
+YouTube
+Steam
+Paint
+Notepad
+Opera
+ChatGPT
+--- 30
+
+[gem]
+TempleOS
+HyperCard
+Kid Pix
+BeOS
+Lotus 1-2-3
+Mosaic

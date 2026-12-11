@@ -1,0 +1,46 @@
+list: x2_grammar
+# Curated answers for the list "x2_grammar" (bank file l-x2_grammar.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a grammar word (like "noun")
+
+[said]
+Noun
+Verb
+Adjective
+--- 3
+Adverb
+Pronoun
+Sentence
+Preposition
+Conjunction
+Subject
+Plural
+--- 10
+Tense
+Vowel
+Consonant
+Comma
+Paragraph
+Capital letter
+Syllable
+Predicate
+Proper noun
+Period
+Article
+Interjection
+Singular
+Prefix
+Suffix
+Object
+Clause
+Phrase
+Synonym
+Antonym
+--- 30
+
+[gem]
+Fronted adverbial
+Schwa
+Gerundive
+Aorist
+Clitic
+Linking verb

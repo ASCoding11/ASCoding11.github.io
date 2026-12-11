@@ -1,0 +1,46 @@
+list: x2_italian
+# Curated answers for the list "x2_italian" (bank file l-x2_italian.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an English word that came from Italian (like "pizza")
+
+[said]
+Pizza
+Pasta
+Spaghetti
+--- 3
+Piano
+Opera
+Ciao
+Cappuccino
+Espresso
+Lasagna
+Gelato
+--- 10
+Paparazzi
+Volcano
+Bravo
+Mafia
+Ravioli
+Latte
+Broccoli
+Graffiti
+Solo
+Stiletto
+Zucchini
+Confetti
+Finale
+Macaroni
+Umbrella
+Balcony
+Studio
+Villa
+Fiasco
+Ghetto
+--- 30
+
+[gem]
+Quarantine
+Sprezzatura
+Imbroglio
+Chiaroscuro
+Segue
+Zany

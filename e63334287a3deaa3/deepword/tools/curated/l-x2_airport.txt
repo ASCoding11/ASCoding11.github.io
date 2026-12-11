@@ -1,0 +1,38 @@
+list: x2_airport
+# Curated answers for the list "x2_airport" (bank file l-x2_airport.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name something you see at an airport
+
+[said]
+Plane
+Luggage
+Security
+--- 3
+Pilot
+Gate
+Passport
+Runway
+Ticket
+Baggage claim
+Flight attendant
+--- 10
+Departures board
+Check-in
+Metal detector
+Terminal
+Control tower
+Escalator
+Customs
+Duty free
+Line
+Restaurant
+Passengers
+Shops
+Taxi
+
+[gem]
+Windsock
+Jet bridge
+De-icer
+Tug
+Marshal
+Pet relief area

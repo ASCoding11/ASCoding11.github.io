@@ -1,0 +1,45 @@
+list: x2_poisonplants
+# Curated answers for the list "x2_poisonplants" (bank file l-x2_poisonplants.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a poisonous or dangerous plant
+
+[said]
+Poison ivy
+Venus flytrap
+Poison oak
+--- 3
+Cactus
+Deadly nightshade
+Stinging nettle
+Hemlock
+Poison sumac
+Foxglove
+Mistletoe
+--- 10
+Oleander
+Holly
+Poinsettia
+Death cap
+Wolfsbane
+Giant hogweed
+Rhubarb leaves
+Thorn bush
+Lily of the valley
+Castor bean
+Ivy
+Yew
+Tobacco
+Daffodil
+Manchineel
+Mushroom
+Fly agaric
+Azalea
+Hydrangea
+Lily
+--- 30
+
+[gem]
+Gympie-gympie
+Sandbox tree
+Hemlock water-dropwort
+Upas tree
+Calabar bean

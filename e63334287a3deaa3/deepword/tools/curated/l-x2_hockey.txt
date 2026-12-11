@@ -1,0 +1,43 @@
+list: x2_hockey
+# Curated answers for the list "x2_hockey" (bank file l-x2_hockey.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an ice hockey word
+
+[said]
+Puck
+Stick
+Goal
+--- 3
+Goalie
+Penalty box
+Ice
+Skates
+Rink
+Check
+Power play
+--- 10
+Slap shot
+Zamboni
+Hat trick
+Icing
+Face-off
+Fight
+Offside
+Net
+Stanley Cup
+Assist
+Period
+Helmet
+Blue line
+Penalty
+Defenseman
+Center
+Winger
+Overtime
+Shootout
+
+[gem]
+Five-hole
+Deke
+One-timer
+Top shelf
+Poke check
