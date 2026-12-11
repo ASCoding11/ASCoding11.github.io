@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: a new garden every week": "Leaf Sweep: un jardín nuevo cada semana",
+    "New garden every week": "Jardín nuevo cada semana",
+    "Leaf Sweep": "Leaf Sweep",
+    "Weekly Garden is a new story in Leaf Sweep: five walled areas, a cottage and a pond, laid out fresh every Monday.": "Jardín de la semana es una historia nueva en Leaf Sweep: cinco zonas amuralladas, una casita y un estanque, con un trazado nuevo cada lunes.",
+    "Everyone gets the same garden that week, so you can compare how fast you cleared it.": "Todos reciben el mismo jardín esa semana, así que pueden comparar qué tan rápido lo limpiaron.",
+    "Your time shows on the screen, along with how long until the next garden arrives.": "Tu tiempo aparece en la pantalla, junto con cuánto falta para el próximo jardín.",
     "Rimshot: meet Nav": "Rimshot: conoce a Nav",
     "New baller: Nav": "Nuevo jugador: Nav",
     "Rimshot": "Rimshot",

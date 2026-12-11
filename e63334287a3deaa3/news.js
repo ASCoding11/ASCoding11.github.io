@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-11', version: '2.77', title: 'Leaf Sweep: a new garden every week', kind: 'feature',
+     cover: 'New garden every week', tags: ['Leaf Sweep'], items: [
+      'Weekly Garden is a new story in Leaf Sweep: five walled areas, a cottage and a pond, laid out fresh every Monday.',
+      'Everyone gets the same garden that week, so you can compare how fast you cleared it.',
+      'Your time shows on the screen, along with how long until the next garden arrives.']},
     {date: '2026-12-11', version: '2.76', title: 'Rimshot: meet Nav', kind: 'feature',
      cover: 'New baller: Nav', tags: ['Rimshot'], items: [
       'Nav joins the roster: the lowest speed, jump, shooting, handles and defence in the game, but the most physicality.',
