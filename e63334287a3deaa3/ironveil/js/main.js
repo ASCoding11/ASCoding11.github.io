@@ -8,10 +8,12 @@
   const MAIN = { title: 'b-deploy', note: 'b-accept', pause: 'b-resume', dead: 'b-retry', done: 'b-next', settings: 'b-sclose', controls: 'b-cclose', missions: 'b-mclose', story: 'b-yclose' };
   /* Every menu works from the keyboard: when one opens its main button takes the focus (Enter presses it, Tab moves on),
      and when play starts nothing keeps the focus, so Space and Enter go to the game and not to a button left behind. */
-  function show(name) { screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = name;
+  function show(name) { const lobby = MO.mp && name === 'title'; if (lobby) name = '';      // Versus (mp.js) has a lobby where the campaign has its title
+    screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = lobby ? 'title' : name;
     let b = $(MAIN[name]); if (b && b.hidden) b = $('b-again');
     if (b && !MO.touch) setTimeout(() => { if (MO.screen === name) b.focus({ preventScroll: true }); }, 60);
-    else if (!name && document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur(); }
+    else if (!name && document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
+    if (MO.mp) MO.mp.screen(lobby ? 'lobby' : name); }
   const bootStep = (p, t) => { $('boot-bar').style.width = (p * 100) + '%'; if (t) $('boot-sub').textContent = MO.T(t); };
   const later = (fn) => new Promise((res) => setTimeout(() => { fn(); res(); }, 30));
 
@@ -19,7 +21,7 @@
     try {
       $('logo').textContent = MO.GAME_NAME; document.title = MO.GAME_NAME;
       const canvas = $('view');
-      const def = MO.missions.pick(); MO.save.last = def.id; MO.store(); titleText(def);
+      const def = MO.missions.pick(); if (!MO.mp) { MO.save.last = def.id; MO.store(); } titleText(def);
       await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
       await later(() => { MO.fx.init(); MO.fx.setDry(MO.props.dry); MO.weapon.init(); MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.95, 'Checking the weapon'); });
@@ -50,9 +52,15 @@
       else start();
       MO.audio.pause(false); MO.audio.setRain(1); MO.audio.setMusic(true); $('fade').classList.remove('on'); }, 650);
   }
-  function pause(on) { if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }
+  function pause(on) {
+    if (MO.mp) {      // Versus: the fight goes on behind the menu (nobody can stop it for the others); your soldier stands where he is
+      if (on) { if (M.state !== 'play' || MO.mp.menu) return; MO.mp.menu = true; MO.input.active = false; MO.input.reset(); MO.input.unlock(); $('p-obj').textContent = MO.T('The fight goes on while this menu is open.'); $('b-restart').hidden = true; show('pause'); }
+      else { MO.mp.menu = false; show(''); if (M.state === 'play') { MO.input.active = true; MO.input.lock(); } last = performance.now(); }
+      return; }
+    if (on) { if (M.state !== 'play' && M.state !== 'intro') return; M.prev = M.state; M.state = 'pause'; MO.input.active = false; MO.input.unlock(); MO.audio.pause(true); $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); show('pause'); }
     else { M.state = M.prev || 'play'; show(''); MO.input.active = true; MO.input.lock(); MO.audio.pause(false); last = performance.now(); } }
-  function toTitle() { if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
+  function toTitle() { if (MO.mp) MO.mp.leaveMatch();
+    if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
     if (MO.cine && MO.cine.on) { M.state = 'title'; MO.cine.stop(true); }
     M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
   MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.unlock(); show(s); });
@@ -141,6 +149,7 @@
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); $('s-blood').addEventListener('change', (e) => { S.blood = e.target.checked; });
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); });
+    if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
   }
 
@@ -153,13 +162,15 @@
     MO.time += dt;
     if (st === 'play' || st === 'intro' || st === 'dead' || st === 'done') {
       I.poll(dt); if (st === 'intro') { I.fire = false; }
-      if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); return; }
+      if (MO.mp && MO.mp.menu) { if (I.pauseP) pause(false); I.mx = I.my = I.lx = I.ly = 0; I.fire = I.aim = I.sprint = I.use = false; }      // (Versus: its menu is open, the world is not stopped)
+      else if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); if (!MO.mp) return; }
       if (st === 'done') { I.mx = I.my = 0; I.fire = false; }
-      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); MO.squad.update(dt); M.update(dt); if (st === 'play' || st === 'intro') MO.hud.update(dt);
+      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); if (MO.mp) MO.mp.update(dt); else { MO.squad.update(dt); M.update(dt); } if (st === 'play' || st === 'intro') MO.hud.update(dt);
       I.endFrame();
     } else if (st === 'cine') {      // the film before a mission: the world runs (nobody sees you), the film moves the camera
       MO.cine.update(dt); if (M.state === 'cine') MO.enemies.update(dt); I.endFrame();
     } else {      // title: a slow drift past three views of the hamlet
+      if (MO.mp) MO.mp.update(dt);
       const TV = MO.missions.current.views; tvt += dt; if (tvt > 14) { tvt = 0; tvi = (tvi + 1) % TV.length; } const v = TV[tvi % TV.length], k = tvt / 14;
       R.camera.position.set(v[0] + k * 1.6, v[1] + k * 0.1, v[2] - k * 1.2); R.camera.lookAt(v[3], v[4], v[5]); P.pos.set(v[0], 0, v[2]);
       if (R.camera.fov !== 60) { R.camera.fov = 60; R.camera.updateProjectionMatrix(); }

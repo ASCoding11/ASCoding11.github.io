@@ -9,6 +9,7 @@
   C.rec = (id) => MO.save.missions[id] || {};
   C.unlocked = (def) => { if (def.num <= 1 || MO.params.has('unlock')) return true; const prev = C.list.find((d) => d.num === def.num - 1); return !prev || !!C.rec(prev.id).done; };
   C.pick = () => {
+    if (MO.mp) return (C.current = MO.mp.def());      // Versus (mp.js): its own map, never a campaign mission
     const want = C.byId[MO.params.get('m')] || C.byId[MO.save.last];
     if (want && C.unlocked(want)) return (C.current = want);
     const next = C.list.filter((d) => C.unlocked(d) && !C.rec(d.id).done)[0];
