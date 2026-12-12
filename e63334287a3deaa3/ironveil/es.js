@@ -343,9 +343,10 @@
     'NORMANDY': 'NORMANDÍA',
     'BELGIUM': 'BÉLGICA',
     'THE ARDENNES': 'LAS ARDENAS',
-    // ---- Versus (js/mp.js)
-    'Versus': 'Versus', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
-    'Team Deathmatch, four against four, in the hamlet of Night Drop. A preview: play it with friends.': 'Duelo por equipos, cuatro contra cuatro, en la aldea de Salto nocturno. Es una versión de prueba: juégala con amigos.',
+    // ---- Warzone (js/mp.js)
+    'Warzone': 'Warzone', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
+    'Team Deathmatch in the hamlet, from one against one to four against four. A preview: play it with friends.': 'Duelo por equipos en la aldea, desde uno contra uno hasta cuatro contra cuatro. Es una versión de prueba: juégala con amigos.',
+    '{n} against {n}. First to {k}.': '{n} contra {n}. Gana quien llegue a {k}.',
     'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Blank for a new room': 'Vacío para una sala nueva', 'Enter the room': 'Entrar en la sala', 'Join the room': 'Unirse a la sala',
     'Room': 'Sala', 'Copy invite link': 'Copiar enlace de invitación', 'Copied': 'Copiado', 'Copy failed': 'No se pudo copiar',
     'Start the match': 'Empezar la partida', 'Join the fight': 'Unirse al combate', 'Switch sides': 'Cambiar de bando', 'Leave': 'Salir', 'Back to the room': 'Volver a la sala',
@@ -357,7 +358,7 @@
     'Killed by {n}': 'Te abatió {n}', 'You went down': 'Has caído', 'Back in {s}': 'Vuelves en {s}', 'You got {n}': 'Abatiste a {n}', '{n} joined': '{n} ha entrado', '{n} left': '{n} se ha ido',
     'A match is going on in this room.': 'Hay una partida en curso en esta sala.',
     'You can start alone to look round the map. Send the link to bring friends in.': 'Puedes empezar tú solo para ver el mapa. Envía el enlace para que entren tus amigos.',
-    'A side has too many players: someone must switch.': 'Un bando tiene demasiados jugadores: alguien debe cambiar.',
+    'A side has too many players for this size: someone must switch, or pick a bigger match.': 'Un bando tiene demasiados jugadores para este tamaño: alguien debe cambiar, o elige una partida más grande.',
     'Everyone here goes in when you start.': 'Todos los que están aquí entran cuando empieces.', 'Waiting for {n} to start the match.': 'Esperando a que {n} empiece la partida.',
     'That room is full. Try another code.': 'Esa sala está llena. Prueba otro código.', 'Connecting...': 'Conectando...',
     'The fight goes on while this menu is open.': 'El combate sigue mientras este menú está abierto.',

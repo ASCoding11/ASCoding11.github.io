@@ -10,15 +10,16 @@
    7 December 2026 and went back to preview for a last play-through. This is page-only gating, like the site's other
    hidden features: anyone who reads the source can set the flag. It is not security. */
 window.IV_PREVIEW = true;
-/* VERSUS (team multiplayer, a preview: js/mp.js). The page opens in it with ?mp in the address (the admin page's "Midnight
-   Ops Versus (preview)" button) or with an invite link (#mo-<room code>). In Versus the campaign's menu is not shown. */
-window.IV_MP = /[?&]mp\b/.test(location.search) || /^#mo-[a-z0-9]{3,8}$/i.test(location.hash);
+/* WARZONE (team multiplayer, a preview: js/mp.js) is this page opened by ../warzone/index.html, which writes it out
+   under its own address with window.IV_WZ set. The campaign's menu is not shown there, and the name is Warzone. An
+   invite link is /warzone/#mo-<room code>. */
+window.IV_MP = window.IV_WZ === true;
 (function () {
   if (!window.IV_PREVIEW) return;
   var ok = false;
   try { ok = sessionStorage.getItem('ironveil:preview') === '1' || localStorage.getItem('ironveil:preview') === '1'; } catch (e) {}
   if (ok) { try { sessionStorage.setItem('ironveil:preview', '1'); } catch (e) {} return; }
-  if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a Versus room (below): the friend it was sent to gets the lobby, and nothing else of the game
+  if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
   window.IV_LOCKED = true;
 })();
 </script>
@@ -26,6 +27,7 @@ window.IV_MP = /[?&]mp\b/.test(location.search) || /^#mo-[a-z0-9]{3,8}$/i.test(l
 <script>if (!window.IV_LOCKED) document.write('<script src="es.js"><\/script>');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Midnight Ops</title>
+<script>if (window.IV_MP) document.title = 'Warzone';</script>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <script>if (!window.IV_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&family=Teko:wght@500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap">');</script>
@@ -480,7 +482,8 @@ else {
   // play time for the Back Room Leaderboards (stats.js) and the site's own page counts, only once the game is public
   if (!window.IV_PREVIEW) document.write('<script src="/e63334287a3deaa3/stats.js" data-game="ironveil" defer><\/script><script src="/analytics/tracker.js" data-site="ironveil" defer><\/script>');
   var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/gear.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
-  // Versus: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
+  if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'Warzone'; }
+  // Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js');
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');

@@ -1,16 +1,18 @@
-/* Midnight Ops: Versus. Team Deathmatch for up to eight players, four a side, on Night Drop's hamlet. A preview.
+/* Warzone (once "Midnight Ops Versus"). Team Deathmatch for two to eight players, one to four a side (the host picks
+   1v1, 2v2, 3v3 or 4v4 in the room), on Night Drop's hamlet. A preview. Its own game, at ../warzone/ (see that page).
    Style brief: the campaign's own (dark, wet, brass on night; angular; physically based; realistic; Black Ops One and
    Oswald). Nothing new is drawn for it: the players are the campaign's soldiers, guns, sounds and HUD.
 
    HOW IT IS BUILT
-   - The page opens in Versus with ?mp or an invite link (index.html); MO.mp then exists, and the few places in the
+   - ../warzone/index.html opens this page as Warzone (window.IV_WZ, index.html); MO.mp then exists, and the few places in the
      campaign's code that must behave differently ask for it (main.js: the lobby in place of the title, the menu that
      does not stop the world; mission.js: no death screen; actions.js: whose grenade it was).
    - The map is mission 1's, built by its own file with nothing changed (def() below); none of its soldiers are put out.
    - Rooms go through the site's game relay like the other online games (netrelay.js; rooms/mo-<code>), signed in with
-     the site's Firebase project anonymously. players/<uid> holds who you are (n name, tm team, j when you joined) and,
+     the site's Firebase project anonymously. players/<uid> holds who you are (n name, tm team, j when you joined; the
+     host's also has sz, how many a side, which everyone else follows) and,
      twenty times a second in a match, where you are (s, below). round is the match (id, st lobby | play | over, t0,
-     sc the two scores). ev is a short list of things that happen once: a hit (h), a kill (k), a grenade thrown (g).
+     sc the two scores, lim the kills that win it). ev is a short list of things that happen once: a hit (h), a kill (k), a grenade thrown (g).
    - Other players are the campaign's Soldier (enemy.js) with its thinking replaced (puppet(), below). Your side wears
      our uniform and goes in MO.squad.list, so the HUD already names them and puts them on the radar and your rounds
      pass them by; the other side wears the enemy's and goes in MO.enemies.list, so the gun, the rifle butt and the
@@ -26,9 +28,11 @@
   'use strict';
   const MO = window.MO; if (!window.IV_MP || !MO) return;
   const T = (s, v) => MO.T(s, v), $ = (id) => document.getElementById(id), clamp = MO.clamp, r2 = (v) => Math.round(v * 100) / 100, r3 = (v) => Math.round(v * 1000) / 1000;
+  MO.GAME_NAME = 'Warzone';      // (main.js puts it in the tab's title)
   const MP = MO.mp = { menu: false, state: 'boot' };      // state: boot, join (the form), lobby (in a room), match, over
   const TV = (MO.TUNE = MO.TUNE || {}).versus = {
-    perTeam: 4,                 // players a side
+    perTeam: 4,                 // players a side, at most (the host picks 1 to this in the room: size below)
+    limits: [0, 15, 20, 25, 30],      // kills that win it, by players a side (`limit` is the fallback)
     limit: 30,                  // kills that win
     time: 480,                  // seconds a match lasts
     respawn: 5,                 // seconds down before you are back
@@ -41,13 +45,13 @@
     blast: 1.6,                 // a grenade against the campaign's (95 at its middle, nothing at 6 m): here it kills a whole man within about 2 m
     maxHit: 200                 // no single hit takes more than this, whatever the message says
   };
-  const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/ironveil/';
+  const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/warzone/';
   let UI = null, def = null;
 
   /* ------------------------------------------------------------------ the map: Night Drop's hamlet, nobody in it */
   MP.def = () => {
     if (def) return def; const base = MO.missions.byId.nightdrop;
-    def = Object.assign({}, base, { id: 'versus', num: 0, title: 'Versus', line: 'Team Deathmatch in the hamlet.', exitHold: true,
+    def = Object.assign({}, base, { id: 'versus', num: 0, title: 'Warzone', line: 'Team Deathmatch in the hamlet.', exitHold: true,
       build: (b, L, rnd) => { base.build(b, L, rnd); L.posts = []; },      // its guns and nests stay as cover; its soldiers are never put out
       objective: () => ({ title: 'Team Deathmatch' }), marks: () => [], update: null, onBegin: null, onBlow: null, intro: null });
     return def;
@@ -98,24 +102,25 @@
     live(o) { return !!o && this.now() - o.ts < TV.live; },
     async join(code) {
       const room = PREFIX + '-' + code, ref = this.db.ref('rooms/' + room);
-      const snap = await timeout(ref.child('players').once('value'), 10000, BLOCKED); let n = 0, tm = [0, 0];
-      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && this.now() - (+v.ts || 0) < TV.live) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; } });
-      if (n >= TV.perTeam * 2) throw new Error(T('That room is full. Try another code.'));
+      const snap = await timeout(ref.child('players').once('value'), 10000, BLOCKED); let n = 0, tm = [0, 0], hj = Infinity, hs = 0;
+      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && this.now() - (+v.ts || 0) < TV.live) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; } } });
+      if (n) size = clamp(hs || TV.perTeam, 1, TV.perTeam);      // (an empty room: yours, at the size you last chose)
+      if (n >= size * 2) throw new Error(T('That room is full. Try another code.'));
       this.room = room; this.code = code; this.others.clear(); this.j = Math.round(this.now()); me.tm = tm[1] < tm[0] ? 1 : 0;
       this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: ref.child('round'), ev: ref.child('ev') };
-      await timeout(this.refs.me.set({ n: me.name, j: this.j, tm: me.tm, ts: Math.round(this.now()) }), 10000, BLOCKED);
+      await timeout(this.refs.me.set({ n: me.name, j: this.j, tm: me.tm, sz: size, ts: Math.round(this.now()) }), 10000, BLOCKED);
       this.refs.me.onDisconnect().remove();
       const up = (s) => { if (s.key !== this.uid) onNode(s.key, s.val()); };
       this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
       this.refs.players.on('child_removed', (s) => { if (s.key !== this.uid) onGone(s.key); });
       this.refs.round.on('value', (s) => onRound(s.val()));
       const t0 = this.now() - 4000; this.refs.ev.on('child_added', (s) => { const v = s.val(); if (v && v.from !== this.uid && (+v.ts || 0) > t0) onEv(v); });
-      try { history.replaceState(null, '', location.pathname + '?mp#' + room); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname + '#' + room); } catch (e) {}
     },
     leave() {
       if (this.refs) { const r = this.refs; try { r.players.off(); r.round.off(); r.ev.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
       this.refs = null; this.room = null; this.others.clear();
-      try { history.replaceState(null, '', location.pathname + '?mp'); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
     },
     upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.sentAt = performance.now(); this.refs.me.update(o).catch(() => {}); },
     ev(o) { if (!this.refs) return; o.from = this.uid; o.ts = Math.round(this.now()); const r = this.refs.ev.push(); r.set(o).catch(() => {}); setTimeout(() => r.remove().catch(() => {}), 6000); },
@@ -128,6 +133,8 @@
   /* ------------------------------------------------------------------ you, the others, the match */
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem('ironveil:mp' + k); localStorage.setItem('ironveil:mp' + k, v); } catch (e) {} return null; };
   const me = MP.me = { name: cleanName(store('name')) || 'Para' + Math.floor(100 + Math.random() * 900), tm: 0, k: 0, d: 0, life: 0 };
+  let size = clamp(parseInt(store('size'), 10) || TV.perTeam, 1, TV.perTeam);      // players a side: the host's choice, followed by the rest
+  const limit = () => (round && +round.lim) || TV.limits[size] || TV.limit;
   let clockT = 0;      // the real clock, seconds (the game's own runs slow under 20 frames a second; these waits must not)
   let round = null, sc = [0, 0], feed = [], respawnT = 0, protectT = 0, lastBy = null, shotSeen = 0, corpses = [], endSent = false, deadBy = '', sendT = 0, hudKey = '', boardKey = '', introT = 0;
   const others = Net.others;      // uid -> { n, tm, j, ts, k, d, rid, s: the newest state, pup: his soldier here, snaps, lag, sn, life }
@@ -138,7 +145,7 @@
   function onNode(uid, v) {
     if (!v || typeof v !== 'object') return;
     const o = others.get(uid) || { snaps: [], lag: NetSmooth.lag(), sn: -1, life: -1, pup: null }; const was = o.tm;
-    o.n = cleanName(v.n) || 'Para'; o.j = +v.j || 0; o.tm = v.tm === 1 ? 1 : 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || '';
+    o.n = cleanName(v.n) || 'Para'; o.j = +v.j || 0; o.tm = v.tm === 1 ? 1 : 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam);
     if (!others.has(uid)) { others.set(uid, o); if (MP.state === 'match') say(T('{n} joined', { n: o.n })); }
     if (was !== undefined && was !== o.tm && o.pup) dropPup(o);      // (changed sides: he is made again in the other uniform)
     const s = Array.isArray(v.s) && v.s.length >= 13 ? v.s : null;
@@ -152,7 +159,7 @@
   }
   function onGone(uid) { const o = others.get(uid); if (!o) return; if (o.pup) dropPup(o); others.delete(uid); if (MP.state === 'match') say(T('{n} left', { n: o.n })); if (MP.state === 'lobby') lobby(); }
   function onRound(v) {
-    const was = round; round = v && typeof v === 'object' && v.id ? { id: String(v.id), st: v.st, t0: +v.t0 || 0, sc: Array.isArray(v.sc) ? [v.sc[0] | 0, v.sc[1] | 0] : [0, 0] } : null;
+    const was = round; round = v && typeof v === 'object' && v.id ? { id: String(v.id), st: v.st, t0: +v.t0 || 0, sc: Array.isArray(v.sc) ? [v.sc[0] | 0, v.sc[1] | 0] : [0, 0], lim: clamp(v.lim | 0, 0, 99) } : null;
     if (round && was && was.id === round.id) { sc[0] = Math.max(sc[0], round.sc[0]); sc[1] = Math.max(sc[1], round.sc[1]); } else if (round) sc = round.sc.slice();
     if (round && round.st === 'play' && MP.state === 'lobby' && (!was || was.id !== round.id || was.st !== 'play') && Net.now() - round.t0 < 8000) enter();      // the host has started it: everyone in the lobby goes in
     else if (round && round.st === 'over' && MP.state === 'match') over();
@@ -259,7 +266,7 @@
       comeIn(); M.state = 'play'; M.time = 0; MO.R.warm();
       MO.hud.show(true); MO.hud.setMarks([]); MO.hud.objective('', T('Team Deathmatch'), 0, 0, ''); MO.hud.escort(''); MO.input.active = true; MO.input.lock();
       A.pause(false); A.setRain(1); A.setMusic(true); A.setIntensity(0.45); A.play('mission_start', { vol: 0.8 });
-      $('i-a').textContent = T('Team Deathmatch'); $('i-b').textContent = T('{a} against {b}. First to {n}.', { a: T(TEAMS[me.tm]), b: T(TEAMS[1 - me.tm]), n: TV.limit }); const s = $('intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); introT = 3.6;
+      $('i-a').textContent = T('Team Deathmatch'); $('i-b').textContent = T('{a} against {b}. First to {n}.', { a: T(TEAMS[me.tm]), b: T(TEAMS[1 - me.tm]), n: limit() }); const s = $('intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); introT = 3.6;
       send(true); $('fade').classList.remove('on'); }, 650);
   }
   /* it is over: the scores, then back to the lobby */
@@ -288,7 +295,7 @@
     send(false);
     // the clock and the score; the host ends it
     const left = round ? TV.time - (Net.now() - round.t0) / 1000 : 0;
-    if (Net.host() && round && round.st === 'play' && !endSent && (left <= 0 || sc[0] >= TV.limit || sc[1] >= TV.limit)) { endSent = true; Net.setRound({ id: round.id, st: 'over', t0: round.t0, sc: sc }); }
+    if (Net.host() && round && round.st === 'play' && !endSent && (left <= 0 || sc[0] >= limit() || sc[1] >= limit())) { endSent = true; Net.setRound({ id: round.id, st: 'over', t0: round.t0, sc: sc, lim: limit() }); }
     if (def && MO.missions.byId.nightdrop.ambient) { try { MO.missions.byId.nightdrop.ambient(MO.mission, dt, {}); } catch (e) {} }      // the battery still fires at the sky over you
     hud(left);
   };
@@ -301,7 +308,7 @@
     while (feed.length && feed[0].t < MO.time) { feed.shift(); hudKey = ''; }
     const key = sc[0] + ':' + sc[1] + ':' + feed.length + ':' + (feed.length ? feed[feed.length - 1].t : 0) + ':' + me.tm;
     if (key !== hudKey) { hudKey = key; const s = $('mp-score'); s.textContent = '';
-      s.appendChild(el('b', 'f', T('You') + ' ' + sc[me.tm])); s.appendChild(el('i', '', String(TV.limit))); s.appendChild(el('b', 'e', sc[1 - me.tm] + ' ' + T('Them')));
+      s.appendChild(el('b', 'f', T('You') + ' ' + sc[me.tm])); s.appendChild(el('i', '', String(limit()))); s.appendChild(el('b', 'e', sc[1 - me.tm] + ' ' + T('Them')));
       const fd = $('mp-feed'); fd.textContent = ''; for (const f of feed) { const r = el('div');
         if (f.a) { r.appendChild(el('b', teamOf(f.a) === me.tm ? 'f' : 'e', nameOf(f.a))); r.appendChild(el('i', '', T(f.how === 'head' ? 'headshot' : f.how === 'grenade' ? 'grenade' : f.how === 'melee' ? 'rifle butt' : f.how === 'smg' ? 'Thompson' : 'rifle'))); }
         r.appendChild(el('b', teamOf(f.b) === me.tm ? 'f' : 'e', nameOf(f.b))); if (!f.a) r.appendChild(el('i', '', T('down'))); fd.appendChild(r); } }
@@ -325,19 +332,24 @@
   /* main.js tells us which of its screens is up; 'lobby' is ours (it stands where the campaign has its title) */
   MP.screen = (name) => { if (name === 'lobby') { if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };
   MP.ui = (u) => { UI = u; build(); findSpawns(); };
-  const link = () => location.origin + PATH + '?mp#' + Net.room;
+  const link = () => location.origin + PATH + '#' + Net.room;
   function lobby() {
     MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) return;
     const host = Net.hostId(), list = [{ uid: Net.uid, n: me.name, tm: me.tm, j: Net.j, me: true }]; for (const [uid, o] of others) if (Net.live(o)) list.push({ uid: uid, n: o.n, tm: o.tm, j: o.j, in: inMatch(o) && round && round.st === 'play' });
-    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0)).join() + host + (round ? round.id + round.st : ''); if (key === MP.lk) return; MP.lk = key;
+    const isHost = host === Net.uid, ho = others.get(host);
+    if (!isHost && ho && ho.sz && ho.sz !== size) size = ho.sz;      // the host's size is the room's
+    if (isHost && MP.sent !== size) { MP.sent = size; Net.upd({ sz: size }); }      // (also when the host left and it fell to you)
+    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0)).join() + host + size + (round ? round.id + round.st : ''); if (key === MP.lk) return; MP.lk = key;
     $('mp-code-l').textContent = Net.code;
     for (let t = 0; t < 2; t++) { const c = $('mp-t' + t); c.textContent = ''; c.className = 'mp-col ' + (t === me.tm ? 'f' : 'e'); c.appendChild(el('h3', '', T(TEAMS[t]) + (t === me.tm ? '  ·  ' + T('your side') : '')));
       const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
-      for (let i = ps.length; i < TV.perTeam; i++) c.appendChild(el('div', 'mp-r open', T('Open'))); }
-    const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), going = !!round && round.st === 'play' && TV.time - (Net.now() - round.t0) / 1000 > 5, isHost = host === Net.uid;
-    $('mp-start').hidden = going || !isHost; $('mp-fight').hidden = !going; $('mp-swap').disabled = n[1 - me.tm] >= TV.perTeam;
-    $('mp-wait').textContent = going ? T('A match is going on in this room.') : isHost ? (list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : n[0] > TV.perTeam || n[1] > TV.perTeam ? T('A side has too many players: someone must switch.') : T('Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
-    $('mp-start').disabled = n[0] > TV.perTeam || n[1] > TV.perTeam;
+      for (let i = ps.length; i < size; i++) c.appendChild(el('div', 'mp-r open', T('Open'))); }
+    const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), going = !!round && round.st === 'play' && TV.time - (Net.now() - round.t0) / 1000 > 5, over = n[0] > size || n[1] > size;
+    $('mp-size-l').textContent = T('{n} against {n}. First to {k}.', { n: size, k: TV.limits[size] || TV.limit });
+    for (let i = 1; i <= TV.perTeam; i++) { const b = $('mp-sz' + i); b.hidden = !isHost || going; b.classList.toggle('sel', i === size); }
+    $('mp-start').hidden = going || !isHost; $('mp-fight').hidden = !going; $('mp-swap').disabled = n[1 - me.tm] >= size;
+    $('mp-wait').textContent = going ? T('A match is going on in this room.') : isHost ? (list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T('Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
+    $('mp-start').disabled = over;
   }
   const err = (t) => { $('mp-err').textContent = t || ''; };
   async function join() {
@@ -356,7 +368,8 @@
 #mp-err{min-height:1.4em;color:var(--brass-hot);margin:12px 0 0}
 .mp-code{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 12px;font-family:var(--f-ui);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .mp-code b{font-family:var(--f-num);font-weight:600;font-size:34px;line-height:1;letter-spacing:.12em;color:var(--brass-hot)}
-.mp-code .btn{min-height:34px;padding:0 14px;font-size:12px}
+.mp-code .btn,.mp-size .btn{min-height:34px;padding:0 14px;font-size:12px}
+.mp-size{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}.mp-size span{flex:1;min-width:150px;font-family:var(--f-ui);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}.mp-size .btn{padding:0 12px;letter-spacing:.08em}.mp-size .btn.sel{background:var(--lit);color:#0c0d0e;text-shadow:none}
 .mp-teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mp-col{border-top:3px solid var(--faint);padding-top:8px;min-width:0}.mp-col.f{border-top-color:#8fc8ff}.mp-col.e{border-top-color:#ff8a70}
 .mp-col h3{font-family:var(--f-ui);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -381,12 +394,12 @@ body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}
 body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touch.mp .h-clock{top:calc(var(--gt) + 66px)}body.touch #mp-feed{right:calc(var(--gr) + 104px);top:var(--gt)}body.touch #mp-feed div{font-size:13px}
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}}
-@media (max-height:460px){#mp-lobby .card>p{display:none}#mp-lobby .card h2{font-size:26px;margin-bottom:6px}.mp-code{margin-bottom:8px}.mp-code b{font-size:26px}.mp-r{min-height:24px;font-size:14px}#mp-wait{margin-top:8px}#mp-lobby .t-btns,#mp-over .t-btns{margin-top:10px}#mp-lobby .row{padding:6px 0}}
+@media (max-height:460px){#mp-lobby .card>p{display:none}.mp-size{margin-bottom:6px}.mp-size .btn,.mp-code .btn{min-height:28px}#mp-lobby .card{padding-top:10px;padding-bottom:10px}#mp-lobby .t-btns .btn{min-height:36px}#mp-lobby .card h2{font-size:26px;margin-bottom:6px}.mp-code{margin-bottom:8px}.mp-code b{font-size:26px}.mp-r{min-height:24px;font-size:14px}#mp-wait{margin-top:8px}#mp-lobby .t-btns,#mp-over .t-btns{margin-top:10px}#mp-lobby .row{padding:6px 0}}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
     document.head.appendChild(css); document.body.classList.add('mp');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-lobby"><div class="card">
-      <h2>Versus</h2><p>Team Deathmatch, four against four, in the hamlet of Night Drop. A preview: play it with friends.</p>
+      <h2>Warzone</h2><p>Team Deathmatch in the hamlet, from one against one to four against four. A preview: play it with friends.</p>
       <div id="mp-join">
         <label class="row"><span>Your name</span><input class="mp-in" id="mp-name" maxlength="14" autocomplete="off" spellcheck="false" data-noi18n></label>
         <label class="row"><span>Room code</span><input class="mp-in" id="mp-code" maxlength="11" autocomplete="off" spellcheck="false" placeholder="Blank for a new room"></label>
@@ -395,6 +408,7 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
       </div>
       <div id="mp-room" hidden>
         <div class="mp-code"><span>Room</span><b id="mp-code-l" data-noi18n></b><button class="btn" id="mp-copy">Copy invite link</button></div>
+        <div class="mp-size"><span id="mp-size-l" data-noi18n></span><button class="btn" id="mp-sz1" data-noi18n>1v1</button><button class="btn" id="mp-sz2" data-noi18n>2v2</button><button class="btn" id="mp-sz3" data-noi18n>3v3</button><button class="btn" id="mp-sz4" data-noi18n>4v4</button></div>
         <div class="mp-teams" data-noi18n><div id="mp-t0"></div><div id="mp-t1"></div></div>
         <p id="mp-wait" aria-live="polite" data-noi18n></p>
         <div class="t-btns"><button class="btn go" id="mp-start">Start the match</button><button class="btn go" id="mp-fight" hidden>Join the fight</button><button class="btn" id="mp-swap">Switch sides</button><button class="btn" id="mp-set2">Settings</button><button class="btn" id="mp-ctl2">Controls</button><button class="btn" id="mp-leave">Leave</button></div>
@@ -409,10 +423,11 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
     on('mp-go', join); $('mp-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); }); $('mp-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
     ['mp-set1', 'mp-set2'].forEach((id) => on(id, () => $('b-settings').click())); ['mp-ctl1', 'mp-ctl2'].forEach((id) => on(id, () => $('b-controls').click()));
     on('mp-leave', () => { click(); Net.leave(); round = null; MP.state = 'join'; lobby(); });
+    for (let i = 1; i <= TV.perTeam; i++) on('mp-sz' + i, () => { if (!Net.host() || size === i) return; click(); size = i; store('size', String(i)); MP.lk = ''; lobby(); });
     on('mp-swap', () => { click(); me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); MP.lk = ''; lobby(); });
     on('mp-copy', () => { const b = $('mp-copy'), done = (ok) => { b.textContent = T(ok ? 'Copied' : 'Copy failed'); setTimeout(() => { b.textContent = T('Copy invite link'); }, 1600); };
       try { navigator.clipboard.writeText(link()).then(() => done(true), () => done(false)); } catch (e) { done(false); } });
-    on('mp-start', () => { if (!Net.host()) return; for (const o of others.values()) o.rid = ''; Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0] }); });
+    on('mp-start', () => { if (!Net.host()) return; for (const o of others.values()) o.rid = ''; Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: TV.limits[size] || TV.limit }); });
     on('mp-fight', () => { if (round && round.st === 'play') enter(); });
     on('mp-back', () => { click(); UI.toTitle(); });
     addEventListener('pagehide', () => { try { if (Net.refs) Net.refs.me.remove(); } catch (e) {} });

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Midnight Ops Versus (js/mp.js): the checks that stand in for three people playing. Run from the repo root with the
+/* Warzone (../warzone/, js/mp.js): the checks that stand in for three people playing. Run from the repo root with the
    site served and a local game relay running (the game-server repo):
 
      python3 -m http.server 8765 &
@@ -16,7 +16,7 @@
    fight; the match ends for everyone when a side reaches the limit; and a second match starts clean.
    Frame rate cannot be judged here (there is no graphics card): a full room of eight was measured by hand for the pull request that added this. */
 const { chromium } = require(process.env.PLAYWRIGHT || '/opt/node-tools/node_modules/playwright');
-const BASE = process.env.BASE || 'http://localhost:8765', RELAY = process.env.RELAY || 'ws://localhost:2567', URL = BASE + '/e63334287a3deaa3/ironveil/?mp';
+const BASE = process.env.BASE || 'http://localhost:8765', RELAY = process.env.RELAY || 'ws://localhost:2567', URL = BASE + '/e63334287a3deaa3/warzone/';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  FAIL ') + what); if (!ok) failed++; };
 
@@ -42,15 +42,26 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const free = (p) => p.evaluate(() => clearInterval(window.__h));
   const hurts = (p) => p.evaluate(() => { const h = window.__hurts || []; window.__hurts = []; return h; });
 
-  console.log('Versus');
+  console.log('Warzone');
   for (const p of pages) { await p.goto(URL); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); }
   check(await a.evaluate(() => document.getElementById('mp-lobby').classList.contains('on') && !document.getElementById('title').classList.contains('on')), 'the page opens on the lobby, not the campaign title');
   check((await a.evaluate(() => MO.mp._.SP.map((s) => s.length))).every((n) => n >= 8), 'each side has at least eight places to come in');
-  for (let i = 0; i < 3; i++) { const p = pages[i]; await p.fill('#mp-name', names[i]); await p.fill('#mp-code', code); await p.click('#mp-go'); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 60000 }); await sleep(600); }
+  const enter = async (p, i) => { await p.fill('#mp-name', names[i]); await p.fill('#mp-code', code); await p.click('#mp-go'); };
+  const inLobby = (p) => p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 60000 });
+  check(await a.evaluate(() => document.title === 'Warzone' && location.pathname.endsWith('/warzone/')), 'it is its own game: named Warzone, at its own address');
+  // --- match sizes: the host picks 1v1, a second player fills the room, a third is turned away; back to 4v4 and he is let in
+  await enter(a, 0); await inLobby(a); await a.click('#mp-sz1'); await sleep(800);
+  await enter(b, 1); await inLobby(b); await sleep(1200);
+  check(await b.evaluate(() => /^1 /.test(document.getElementById('mp-size-l').textContent) && document.getElementById('mp-sz1').hidden && document.querySelectorAll('#mp-t0 .mp-r, #mp-t1 .mp-r').length === 2), 'the host picks 1v1 and the other player sees a two-player room');
+  await enter(c, 2); await c.waitForFunction(() => /full/i.test(document.getElementById('mp-err').textContent), null, { timeout: 30000 }).catch(() => {});
+  check(await c.evaluate(() => MO.mp.state === 'join' && /full/i.test(document.getElementById('mp-err').textContent)), 'a third player is told a 1v1 room is full');
+  await a.click('#mp-sz4'); await sleep(1200); await enter(c, 2); await inLobby(c); await sleep(600);
+  check(await c.evaluate(() => /^4 /.test(document.getElementById('mp-size-l').textContent)), 'at 4v4 he gets in');
   await sleep(1500);
   const tm = await all(() => MO.mp.me.tm); check(tm.join('') === '010', 'three join one room: sides ' + tm.join(', ') + ' (0 Able, 1 Baker)');
   check(await a.evaluate(() => !document.getElementById('mp-start').hidden) && await b.evaluate(() => document.getElementById('mp-start').hidden), 'only the first in the room can start the match');
   await a.click('#mp-start'); await inPlay(); await sleep(2500);
+  check((await all(() => MO.mp._.round().lim)).join() === '30,30,30', 'a 4v4 match is first to 30');
   await all(() => { window.__hurts = []; MO.on('hurt', (n) => window.__hurts.push(Math.round(n))); });
   // --- who sees whom: A and C (Able) on the lane, B (Baker) beyond C from A
   await hold(a, 0, 68, 0); await hold(c, 0.9, 65, 0.4); await hold(b, 0, 60, Math.PI); await sleep(4000);
@@ -83,7 +94,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const t0 = await c.evaluate(() => MO.time); await sleep(1500); const m = await c.evaluate(() => [MO.mp.menu, document.getElementById('pause').classList.contains('on'), MO.mission.state, MO.time]);
   check(m[0] && m[1] && m[2] === 'play' && m[3] > t0, 'Esc opens the menu and the fight goes on behind it'); await c.click('#b-resume'); await sleep(400);
   // --- the end, and again
-  await a.evaluate(() => { MO.mp._.sc()[0] = MO.mp._.TV.limit; }); await sleep(3500);
+  await a.evaluate(() => { MO.mp._.sc()[0] = MO.mp._.round().lim; }); await sleep(3500);
   const end = await all(() => [MO.mp.state, document.getElementById('mp-over').classList.contains('on'), document.getElementById('mp-oh').textContent]);
   check(end.every((e) => e[0] === 'over' && e[1]) && end[0][2] === 'Victory' && end[1][2] === 'Defeat', 'the match ends for everyone at the limit: ' + end.map((e) => e[2]).join(', '));
   for (const p of pages) await p.click('#mp-back'); await sleep(2500);
