@@ -76,7 +76,11 @@
     { id: 'avenues', name: 'Avenues', place: 'New York', suggest: true,   // suggest: shown before any search
       alt: ['Avenues The World School', 'Avenues New York'] },
     { id: 'standrews', name: 'St. Andrew’s Scots School', place: 'Buenos Aires',
-      alt: ['Saint Andrew’s Scots School', 'St Andrews Scots School', 'SASS', 'Scots School Olivos'] }
+      alt: ['Saint Andrew’s Scots School', 'St Andrews Scots School', 'SASS', 'Scots School Olivos'] },
+    { id: 'aiglon', name: 'Aiglon College', place: 'Villars, Switzerland',
+      alt: ['Aiglon', 'Aiglon College Switzerland', 'Chesieres Villars'] },
+    { id: 'ps87', name: 'P.S. 87 William T. Sherman', place: 'New York',
+      alt: ['PS 87', 'PS87', 'P S 87', 'Public School 87', 'William T Sherman School', 'William Sherman School'] }
   ];
   var OTHER = { id: 'other', name: 'Not listed', place: 'My school isn’t here yet' };
   // The university list, next to this script (it's loaded from three different pages).
