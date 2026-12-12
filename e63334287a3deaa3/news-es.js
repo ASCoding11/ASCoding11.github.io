@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Your school: Aiglon College and P.S. 87 added": "Tu escuela: se agregaron Aiglon College y P.S. 87",
+    "Aiglon College (Switzerland) and P.S. 87 (New York) are now in the Your school list.": "Aiglon College (Suiza) y P.S. 87 (Nueva York) ya están en la lista de Tu escuela.",
     "Online games: less delay on other players": "Juegos en línea: menos retraso en los demás jugadores",
     "Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel and Kartwheel now send your position 20 times a second instead of 10, so you see other players closer to where they really are.": "Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel y Kartwheel ahora envían tu posición 20 veces por segundo en lugar de 10, así ves a los demás jugadores más cerca de donde están de verdad.",
     "Every online game on the game server does less work for each update it receives, which helps most in full rooms on slow laptops.": "Todos los juegos en línea del servidor de juegos hacen menos trabajo con cada actualización que reciben, lo que más ayuda en salas llenas y en portátiles lentos.",

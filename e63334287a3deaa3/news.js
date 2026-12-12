@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-12', version: '2.77.2', title: 'Your school: Aiglon College and P.S. 87 added', kind: 'fix',
+     items: [
+      'Aiglon College (Switzerland) and P.S. 87 (New York) are now in the Your school list.']},
     {date: '2026-12-11', version: '2.77.1', title: 'Online games: less delay on other players', kind: 'fix',
      tags: ['Online games'], items: [
       'Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel and Kartwheel now send your position 20 times a second instead of 10, so you see other players closer to where they really are.',
