@@ -113,7 +113,8 @@
     const next = MO.missions.list.find((d) => d.num === def.num + 1); $('b-next').hidden = !next; if (next) $('b-next').textContent = T('Next: {t}', { t: T(next.title) });
     MO.audio.play('mission_done', { vol: 0.9 }); MO.audio.setIntensity(0); MO.emit('state', 'done');
   };
-  MO.on('dead', () => { if (M.state !== 'play' && M.state !== 'intro') return; M.state = 'dead'; MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
+  MO.on('dead', () => { if (MO.mp || (M.state !== 'play' && M.state !== 'intro')) return;      // (Versus has its own: you come back in a few seconds, mp.js)
+    M.state = 'dead'; MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
     const def = D(); document.getElementById('d-line').textContent = failLine ? T(failLine) + ' ' : '';
     document.getElementById('d-line').textContent += cp ? T(def.cpLine) : T(def.startLine); setTimeout(() => { if (M.state === 'dead') MO.emit('state', 'dead'); }, 1500); });      // (only if you are still down: never put the death screen over a mission that has started again)
   M.hasCp = () => !!cp;

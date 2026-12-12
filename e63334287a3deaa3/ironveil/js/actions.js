@@ -85,7 +85,7 @@
   /* put a grenade in the air: where from, its velocity, seconds to the bang, foe = thrown by the enemy. Returns it, or null if all are in use. */
   AC.launch = (x, y, z, vx, vy, vz, fuse, foe) => {
     const n = pool.find((q) => !q.on); if (!n) return null;
-    n.on = true; n.foe = !!foe; n.t = fuse; n.bounces = 0; n.p.set(x, y, z); n.v.set(vx, vy, vz); n.w.set(Math.random() * 12 - 6, Math.random() * 12 - 6, Math.random() * 12 - 6);
+    n.on = true; n.foe = !!foe; n.by = null; n.t = fuse; n.bounces = 0; n.p.set(x, y, z); n.v.set(vx, vy, vz); n.w.set(Math.random() * 12 - 6, Math.random() * 12 - 6, Math.random() * 12 - 6);
     n.g.position.copy(n.p); n.g.visible = true; return n;
   };
   function stopThrow() { AC.throwT = -1; MO.weapon.stowK = 0; if (V) V.root.visible = false; }
@@ -106,7 +106,8 @@
     const W = MO.weapon, P = MO.player, A = MO.audio, cam = MO.R.camera, e = cam.matrixWorld.elements; cam.getWorldDirection(v); const up = MO.clamp(0.25 - v.y * 0.3, 0.05, 0.35);
     let ox = cam.position.x + v.x * 0.5 + e[0] * 0.12, oy = cam.position.y + v.y * 0.5 - 0.04, oz = cam.position.z + v.z * 0.5 + e[2] * 0.12;
     if (!MO.phys.los(cam.position.x, cam.position.y, cam.position.z, ox, oy, oz)) { ox = cam.position.x + v.x * 0.2; oy = cam.position.y - 0.08; oz = cam.position.z + v.z * 0.2; }      // (your shoulder against a wall: from in front of your face instead)
-    if (!AC.launch(ox, oy, oz, v.x * 13 + P.vel.x, v.y * 13 + P.vel.y + 13 * up, v.z * 13 + P.vel.z, FUSE, false)) return;
+    const n = AC.launch(ox, oy, oz, v.x * 13 + P.vel.x, v.y * 13 + P.vel.y + 13 * up, v.z * 13 + P.vel.z, FUSE, false); if (!n) return;
+    MO.emit('nade', n);      // (Versus, mp.js: the others are sent the same throw)
     W.nades--; W.throwKick(); P.kickP += 0.018; P.kickY -= 0.012; A && A.play('swing', { vol: 0.55, pitch: 1.25 }); A && A.play('nade_lever', { vol: 0.8 });
   }
   function stepThrow(dt) {
@@ -140,7 +141,8 @@
     MO.fx.explosion(x, y - 0.3, z, 0.8); MO.audio && MO.audio.play('explosion', { x: x, y: y, z: z, vol: 1 });
     for (const s of MO.enemies.list) { if (!s.alive) continue; const d = Math.hypot(s.x - x, s.z - z); if (d > 7) continue;
       if (!MO.phys.los(x, y + 0.3, z, s.x, 1.0, s.z)) continue; const F = MO.TUNE.enemy.fall.blast; s.hit(Math.round((260 * Math.pow(1 - d / 7, 1.2) + 10) * (n.foe ? 0.5 : 1)), false, s.x - x, s.z - z, false, { x: x, y: y, z: z, f: F[0] + F[1] * Math.pow(1 - d / 7, 1.2), kind: 'blast' }); }
-    const dp = Math.hypot(P.pos.x - x, P.pos.z - z); if (dp < 6 && MO.phys.los(x, y + 0.3, z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(Math.round(95 * (1 - dp / 6)), x, z);
+    const dp = Math.hypot(P.pos.x - x, P.pos.z - z), mk = dp < 6 && MO.mp ? MO.mp.blast(n) : 1;      // (Versus, mp.js: your own and the other side's hurt you, your side's do not (0), and harder than the campaign's; it notes whose it was)
+    if (dp < 6 && mk > 0 && MO.phys.los(x, y + 0.3, z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(Math.round(95 * (1 - dp / 6) * mk), x, z);
     if (n.foe && MO.squad) MO.squad.blast(x, y, z, 6, 95);      // his grenades reach the squad too (yours never do)
     MO.emit('shot', x, z); MO.enemies.shout(x, z, 35, P.pos.x, P.pos.z);
   }

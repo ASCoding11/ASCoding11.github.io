@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Warzone</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<style>html,body{height:100%;margin:0;background:#07090b;color:#e8e3d6;font-family:system-ui,sans-serif}p{margin:0;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}a{color:#d0a84c}</style>
+</head>
+<body>
+<p id="wz-msg"></p>
+<script>
+/* Warzone: team battles for two to eight players (1v1 to 4v4), its own game with its own address. It is built from
+   Midnight Ops' soldiers, guns, map and page, so nothing is kept twice: this page fetches Midnight Ops' page
+   (../ironveil/index.html) and writes it here with two things put in front, a <base> so that every file it asks for
+   still comes from the ironveil folder, and window.IV_WZ, which tells that page to open as Warzone (the lobby in place
+   of the campaign's menu, the name, js/mp.js). The address stays /warzone/, and an invite link is /warzone/#mo-<code>.
+   While Midnight Ops is a preview so is this (the same gate, in that page: the admin page's "Warzone (preview)"
+   button, or an invite link, which opens the lobby and nothing else). See README.md. */
+(function () {
+  var DIR = '/e63334287a3deaa3/ironveil/';
+  function fail() { document.getElementById('wz-msg').innerHTML = 'Warzone could not load. Check the connection and <a href="">try again</a>, or go <a href="/e63334287a3deaa3/">back to the Back Room</a>.'; }
+  fetch(DIR + 'index.html', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+    var at = html.indexOf('<head>'); if (at < 0) throw 0;
+    html = html.slice(0, at + 6) + '<base href="' + DIR + '"><script>window.IV_WZ = true;<\/script>' + html.slice(at + 6);
+    document.open(); document.write(html); document.close();
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>
