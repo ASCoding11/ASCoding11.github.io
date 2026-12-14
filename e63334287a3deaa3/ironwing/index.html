@@ -45,7 +45,6 @@ body{font-family:var(--f-ui);-webkit-font-smoothing:antialiased;user-select:none
 #hudc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-#cloudfog{position:absolute;inset:0;pointer-events:none;background:#dfe6ea;opacity:0}
 #dmg{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(140,20,0,.5) 85%,rgba(90,0,0,.75) 100%)}
 #fade{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0;transition:opacity .6s}
 
@@ -172,7 +171,6 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
 <body>
 <div id="app">
   <canvas id="view"></canvas>
-  <div id="cloudfog"></div>
   <canvas id="hudc"></canvas>
   <div id="dmg"></div>
   <div id="hud" hidden>
@@ -332,12 +330,12 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
 
 <script>
 /* the game's scripts, in order (dynamic scripts with async=false run in insertion order). Not loaded at all while the
-   preview gate is closed; play-time counting (stats.js) only once the game is public. The post stack is Midnight Ops'
-   own (../ironveil/env/, shared, not copied): texgen.js and core.js give it the quality table it reads. */
+   preview gate is closed; play-time counting (stats.js) only once the game is public. The picture is the game's own
+   (js/world.js and the files it names: sky, clouds, ocean, terrain, render). */
 (function () {
   if (window.IW_LOCKED) { document.getElementById('iwLocked').style.display = 'grid'; document.getElementById('app').hidden = true; return; }
-  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', '../ironveil/assets/lib/meshopt_decoder.js', '../ironveil/env/texgen.js', '../ironveil/env/core.js', '../ironveil/env/post.js',
-    'js/core.js', 'js/audio.js', 'js/input.js', 'js/world.js', 'js/art.js', 'js/fx.js', 'js/flight.js', 'js/combat.js', 'js/units.js', 'js/mission.js',
+  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', '../ironveil/assets/lib/meshopt_decoder.js',
+    'js/core.js', 'js/audio.js', 'js/input.js', 'js/world.js', 'js/sky.js', 'js/clouds.js', 'js/ocean.js', 'js/terrain.js', 'js/render.js', 'js/art.js', 'js/fx.js', 'js/flight.js', 'js/combat.js', 'js/units.js', 'js/mission.js',
     'js/missions/school.js', 'js/missions/dawnstrike.js', 'js/missions/atoll.js', 'js/missions/fleetshield.js', 'js/missions/reefraid.js',
     'js/hud.js', 'js/touch.js', 'js/menus.js', 'js/main.js', '/analytics/tracker.js'];
   if (!window.IW_PREVIEW) L.unshift('/e63334287a3deaa3/stats.js');

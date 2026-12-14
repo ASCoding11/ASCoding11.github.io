@@ -1,0 +1,333 @@
+/* Ironwing islands. An island is a height field: a shape function (by type: 'isle' the rounded tropical island,
+   'atoll' a ring of reef and sand round a lagoon, 'volcano' a cone with a crater, 'range' ridged mountains that a
+   fjord can be cut through) evaluated ONCE into a grid when the mission loads. Everything then reads that grid:
+   W.landAt (crashes, bombs, where a structure stands), the drawn mesh, the textures baked from it (normals, what
+   grows where, the shade in its folds, the shadow its own hills cast under this mission's sun) and the sea's depth
+   round its shore. So what you hit is what you see, and a height costs one lookup instead of layers of noise.
+   A spec: { x, z, r (m), h (m), seed, type, flats: [{ x, z, hx, hz, rot, y, blend }] (levelled ground: airfields),
+   fjord: { pts: [[x, z], ...], w, floor } (a channel cut through, below sea level so the sea fills it),
+   sand / grass / jungle / rock (colours), snow (m: the snow line), veg: false for bare rock }. */
+(function () {
+  'use strict';
+  const W = IW.world, T = IW.terrain = {}, lin = IW.lin, V3 = THREE.Vector3;
+  W.islands = []; W.vegChunks = [];
+  W.landAt = function (x, z) {   // terrain height (can be below 0 under the sea), -50 where there is no island
+    let h = -50; for (const I of W.islands) { const v = I.height(x, z); if (v > h) h = v; }
+    return h;
+  };
+  W.groundAt = (x, z) => Math.max(W.landAt(x, z), W.waveAt(x, z));
+  T.reset = function () { W.islands = []; W.vegChunks = []; IW.ocean.clearIslands(); };
+
+  // ---------------------------------------------------------------- shapes
+  const fbm = IW.fbm, sstep = IW.sstep, lerp = IW.lerp, clamp = IW.clamp;
+  // ridged noise: sharp crests where plain noise crosses its middle (0..1), each finer layer weighted by the one above
+  // it, so ridges carry detail and valleys stay smooth (the look of ground cut by water)
+  function ridged(x, z, s, oct) { let t = 0, a = 0.5, w = 1, n = 0; for (let o = 0; o < oct; o++) { let v = 1 - Math.abs(IW.noise(x, z, s + o * 29) * 2 - 1); v *= v * w; w = clamp(v * 1.7, 0, 1); t += v * a; n += a; a *= 0.5; x *= 2.03; z *= 2.03; } return t / n; }
+  function flatten(spec, x, z, h) {
+    for (const f of (spec.flats || [])) {
+      const c = Math.cos(f.rot || 0), s = Math.sin(f.rot || 0), lx = (x - f.x) * c - (z - f.z) * s, lz = (x - f.x) * s + (z - f.z) * c;
+      const k = 1 - sstep(0, f.blend || 60, Math.max(Math.abs(lx) - f.hx, Math.abs(lz) - f.hz, 0));
+      if (k > 0) h = lerp(h, f.y, k);
+    }
+    return h;
+  }
+  const flatAt = (spec, x, z, pad) => (spec.flats || []).reduce((m, f) => { const c = Math.cos(f.rot || 0), s = Math.sin(f.rot || 0), lx = (x - f.x) * c - (z - f.z) * s, lz = (x - f.x) * s + (z - f.z) * c; return Math.max(m, 1 - sstep(0, pad, Math.max(Math.abs(lx) - f.hx, Math.abs(lz) - f.hz, 0))); }, 0);
+  function segDist(px, pz, pts) { let best = 1e9; for (let i = 0; i < pts.length - 1; i++) { const ax = pts[i][0], az = pts[i][1], bx = pts[i + 1][0] - ax, bz = pts[i + 1][1] - az, t = clamp(((px - ax) * bx + (pz - az) * bz) / (bx * bx + bz * bz), 0, 1), d = Math.hypot(px - ax - bx * t, pz - az - bz * t); if (d < best) best = d; } return best; }
+  const SHAPES = {
+    // the rounded tropical island: a beach all round, hills that sharpen into ridges toward the middle
+    isle(spec) {
+      const { x: X, z: Z, r, h: H, seed } = spec;
+      return (x, z) => {
+        const dx = x - X, dz = z - Z, d = Math.hypot(dx, dz), warp = 0.72 + 0.55 * fbm(dx / r * 1.6 + 7, dz / r * 1.6, seed, 3);
+        const e = 1 - d / (r * warp); let h;
+        if (e > 0) {
+          const hills = 0.5 + 0.62 * fbm(x / 420, z / 420, seed + 3, 4), rd = ridged(x / 520 + 3, z / 520, seed + 11, 4);
+          h = Math.pow(e, 1.25) * H * (hills * 0.78 + rd * 0.75 * sstep(0.12, 0.6, e));
+          h += (fbm(x / 64, z / 64, seed + 17, 3) - 0.5) * 9 * sstep(5, 40, h);
+          h += (5 + 9 * fbm(x / 260 + 9, z / 260, seed + 23, 2)) * sstep(0.015, 0.075, e);      // the land steps up behind a narrow beach
+        } else h = e * 160;
+        return h + e * 18 - 6;
+      };
+    },
+    // a ring of reef round a lagoon: low sand islets where the ring rises, shallow turquoise inside, a steep drop outside
+    atoll(spec) {
+      const { x: X, z: Z, r, h: H, seed } = spec;
+      return (x, z) => {
+        const dx = x - X, dz = z - Z, d = Math.hypot(dx, dz), a = Math.atan2(dz, dx), ring = r * (0.66 + 0.1 * fbm(Math.cos(a) * 1.3 + 5, Math.sin(a) * 1.3, seed, 3));
+        const w = r * (0.13 + 0.2 * fbm(Math.cos(a) * 2.1, Math.sin(a) * 2.1 + 9, seed + 5, 3)), k = Math.abs(d - ring) / w;      // the ring is wide in places, a thread in others
+        const land = sstep(0.42, 0.62, fbm(Math.cos(a) * 2.6 + 2, Math.sin(a) * 2.6, seed + 9, 2));                      // and breaks the surface only along parts of it
+        let h = d < ring ? -5 - 5 * fbm(x / 300, z / 300, seed + 13, 3) : -6 - (d - ring) * 0.2;                              // lagoon floor; the open sea side falls away
+        const top = (H * (0.35 + 0.65 * fbm(x / 240, z / 240, seed + 21, 3)) * land + 1.5 * land - 2.2 * (1 - land));
+        h = lerp(top, h, sstep(0.25, 1, k));
+        return h;
+      };
+    },
+    // a volcano: a cone cut by gullies, a crater in its top
+    volcano(spec) {
+      const { x: X, z: Z, r, h: H, seed } = spec;
+      return (x, z) => {
+        const dx = x - X, dz = z - Z, d = Math.hypot(dx, dz), a = Math.atan2(dz, dx), warp = 0.8 + 0.4 * fbm(dx / r * 1.4 + 3, dz / r * 1.4, seed, 3), e = 1 - d / (r * warp); let h;
+        if (e > 0) {
+          const gully = ridged(Math.cos(a) * 3.2 + 11, Math.sin(a) * 3.2 + d / r * 1.2, seed + 7, 3);
+          h = H * Math.pow(e, 1.7) * (0.8 + 0.4 * gully) + H * 0.12 * e * fbm(x / 300, z / 300, seed + 3, 4);
+          const cr = r * 0.11; if (d < cr * 2) h -= H * 0.3 * (1 - sstep(cr * 0.5, cr * 2, d));
+        } else h = e * 180;
+        return h + e * 20 - 6;
+      };
+    },
+    // ridged mountains rising straight from the sea
+    range(spec) {
+      const { x: X, z: Z, r, h: H, seed } = spec, ax = spec.stretch || 1, rot = spec.rot || 0, c = Math.cos(rot), s = Math.sin(rot);
+      return (x, z) => {
+        const dx0 = x - X, dz0 = z - Z, dx = (dx0 * c - dz0 * s) / ax, dz = dx0 * s + dz0 * c, d = Math.hypot(dx, dz), warp = 0.75 + 0.5 * fbm(dx0 / r * 1.5 + 7, dz0 / r * 1.5, seed, 3), e = 1 - d / (r * warp); let h;
+        if (e > 0) {
+          const rd = ridged(x / 900 + 5, z / 900, seed + 11, 5), big = fbm(x / 1500, z / 1500, seed + 3, 3);
+          h = H * Math.pow(sstep(0, 0.5, e), 0.8) * (0.2 + 0.95 * rd * (0.45 + 0.75 * big)) + (fbm(x / 90, z / 90, seed + 17, 3) - 0.5) * 22 * sstep(0.05, 0.3, e);
+        } else h = e * 220;
+        return h + e * 30 - 8;
+      };
+    }
+  };
+  function shape(spec) {
+    const base = (SHAPES[spec.type] || SHAPES.isle)(spec), fj = spec.fjord;
+    return (x, z) => {
+      let h = base(x, z);
+      if (fj) {      // a channel with steep sides: the floor near its middle, the land's own height beyond its banks
+        const d = segDist(x, z, fj.pts), w = fj.w * (0.8 + 0.4 * fbm(x / 500, z / 500, spec.seed + 41, 2));
+        if (d < w * 1.6) h = Math.min(h, lerp(fj.floor - 4 * (1 - d / (w * 1.6)), h, Math.pow(sstep(w * 0.42, w * 1.6, d), 1.6)));
+      }
+      return flatten(spec, x, z, h);
+    };
+  }
+
+  // ---------------------------------------------------------------- an island
+  W.addIsland = function (spec) {
+    const q = W.Q, r = spec.r, size = r * (spec.size || 2.5), N = q.field, x0 = spec.x - size / 2, z0 = spec.z - size / 2, cell = size / (N - 1);
+    const fn = shape(spec), H = new Float32Array(N * N); let hmax = -1e9;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const h = fn(x0 + i * cell, z0 + j * cell); H[j * N + i] = h; if (h > hmax) hmax = h; }
+    const I = { x: spec.x, z: spec.z, r, size, N, H, x0, z0, cell, hmax, spec };
+    I.height = function (x, z) {
+      const u = (x - x0) / cell, v = (z - z0) / cell; if (u < 0 || v < 0 || u >= N - 1 || v >= N - 1) return -50;
+      const i = u | 0, j = v | 0, fx = u - i, fy = v - j, o = j * N + i, a = H[o], b = H[o + 1], c = H[o + N], d = H[o + N + 1];
+      return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+    };
+    I.slope = function (x, z, e) { e = e || cell; return Math.hypot(I.height(x + e, z) - I.height(x - e, z), I.height(x, z + e) - I.height(x, z - e)) / (2 * e); };
+    I.cover = cover(I);
+    W.islands.push(I);
+    IW.ocean.setIsland(W.islands.length - 1, spec.x, spec.z, size, I.height);
+    T.bake(I); T.build(I);
+    if (spec.veg !== false) vegetate(I);
+    return I;
+  };
+
+  // ---------------------------------------------------------------- what covers the ground
+  /* cover(x, z) -> [sand, grass, forest, rock] (shares that sum to 1 at most; what is left over is bare earth: the
+     cleared ground of an airfield). One rule for the textures and for where trees are planted. */
+  function cover(I) {
+    const spec = I.spec, type = spec.type || 'isle', seed = spec.seed || 1, out = [0, 0, 0, 0];
+    const wood = spec.forest == null ? (type === 'isle' ? 0.52 : type === 'volcano' ? 0.4 : type === 'atoll' ? 0.3 : 0.22) : spec.forest;
+    const tree = spec.tree == null ? (type === 'range' ? 260 : type === 'volcano' ? I.hmax * 0.5 : 1e9) : spec.tree;      // the height trees stop at
+    return function (x, z) {
+      const h = I.height(x, z), sl = I.slope(x, z, I.cell), n1 = IW.noise(x / 55, z / 55, seed + 4), n2 = fbm(x / 230, z / 230, seed + 51, 3), fl = flatAt(spec, x, z, 130);
+      const beach = 1 - sstep(1.6 + n1 * 1.6, 3.6 + n1 * 2.6, h);
+      let rock = sstep(0.5, 0.85, sl + (n1 - 0.5) * 0.25); if (h > tree) rock = Math.max(rock, sstep(tree, tree * 1.35 + 40, h + (n2 - 0.5) * 120));
+      if (type === 'volcano') rock = Math.max(rock, sstep(I.hmax * 0.45, I.hmax * 0.8, h + (n2 - 0.5) * 60));
+      rock *= 1 - beach * 0.7;
+      let forest = sstep(1 - wood - 0.12, 1 - wood + 0.12, n2 * 0.75 + n1 * 0.25 + 0.12) * sstep(4, 9, h) * (1 - sstep(tree * 0.75, tree, h)) * (1 - sstep(0.45, 0.75, sl));
+      let sand = beach, grass = 1;
+      const land = 1 - sand; rock = Math.min(rock, 1) * land; forest *= land * (1 - rock); grass = Math.max(0, land - rock - forest);
+      const clear = 1 - sstep(0, 0.75, fl), fk = sstep(0.55, 1, fl); out[0] = sand * (1 - fk * 0.6); out[1] = (grass + rock * (1 - clear)) * (1 - fk * 0.55); out[2] = forest * clear; out[3] = rock * clear;
+      return out;
+    };
+  }
+
+  // ---------------------------------------------------------------- the island's own textures
+  /* Two small pictures of the whole island, worked out once from its height field (T.bake):
+       macro  r g the ground's normal (x, z), b how open to the sky a spot is (the shade in folds and gullies),
+              a the shadow the island's own hills cast under this mission's sun (soft-edged)
+       splat  what covers the ground: r sand, g grass, b forest, a rock
+     and two tiling detail pictures shared by every island (detail): grain, blotches, a forest canopy seen from above
+     (crowns with dark gaps between them, and their slopes for the light) and cracked rock. */
+  let DET = null;
+  function detail() {
+    if (DET) return DET;
+    const N = 256, a = new Uint8Array(N * N * 4), b = new Uint8Array(N * N * 4), rnd = IW.rng(909);
+    const pn = (x, y, P, s) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, h = (i, j) => IW.hash(((i % P) + P) % P, ((j % P) + P) % P, s);
+      const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy), p = h(xi, yi), q = h(xi + 1, yi), c = h(xi, yi + 1), e = h(xi + 1, yi + 1); return p + (q - p) * ux + (c - p) * uy + (p - q - c + e) * ux * uy; };
+    const pf = (u, v, P, s, oct) => { let n = 0, w = 0.5, t = 0; for (let o = 0; o < oct; o++) { n += w * pn(u * P, v * P, P, s + o * 17); t += w; w *= 0.5; P *= 2; } return n / t; };
+    // tree crowns: one dome per cell of a jittered grid, each its own size and height; the tallest at a point shows
+    const C = 6, cx = new Float32Array(C * C), cy = new Float32Array(C * C), cr = new Float32Array(C * C), chh = new Float32Array(C * C);
+    for (let i = 0; i < C * C; i++) { cx[i] = 0.15 + 0.7 * rnd(); cy[i] = 0.15 + 0.7 * rnd(); cr[i] = 0.62 + 0.4 * rnd(); chh[i] = 0.6 + 0.4 * rnd(); }
+    const canopy = (u, v) => { const px = u * C, py = v * C, ix = Math.floor(px), iy = Math.floor(py); let best = 0;
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const gx = ix + i, gy = iy + j, k = (((gy % C) + C) % C) * C + ((gx % C) + C) % C, dx = gx + cx[k] - px, dy = gy + cy[k] - py, d2 = (dx * dx + dy * dy) / (cr[k] * cr[k]);
+        if (d2 < 1) best = Math.max(best, Math.pow(1 - d2, 0.55) * chh[k]); }
+      return IW.clamp(best * (0.82 + 0.36 * pf(u, v, 24, 301, 2)), 0, 1); };
+    const rockH = (u, v) => { let t = 0, w = 0.5, n = 0, P = 5; for (let o = 0; o < 4; o++) { let r = 1 - Math.abs(pn(u * P, v * P, P, 401 + o * 13) * 2 - 1); t += r * r * w; n += w; w *= 0.5; P *= 2; } return t / n; };
+    const ch = new Float32Array(N * N), rh = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { ch[y * N + x] = canopy(x / N, y / N); rh[y * N + x] = rockH(x / N, y / N); }
+    const at = (f, x, y) => f[(((y % N) + N) % N) * N + ((x % N) + N) % N];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = (y * N + x) * 4, u = x / N, v = y / N;
+      a[i] = pf(u, v, 32, 101, 3) * 255; a[i + 1] = pf(u, v, 4, 151, 4) * 255; a[i + 2] = ch[y * N + x] * 255; a[i + 3] = rh[y * N + x] * 255;
+      b[i] = IW.clamp(0.5 - (at(ch, x + 1, y) - at(ch, x - 1, y)) * 2.2, 0, 1) * 255; b[i + 1] = IW.clamp(0.5 - (at(ch, x, y + 1) - at(ch, x, y - 1)) * 2.2, 0, 1) * 255;
+      b[i + 2] = IW.clamp(0.5 - (at(rh, x + 1, y) - at(rh, x - 1, y)) * 4, 0, 1) * 255; b[i + 3] = IW.clamp(0.5 - (at(rh, x, y + 1) - at(rh, x, y - 1)) * 4, 0, 1) * 255;
+    }
+    const tex = d => { const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = W.Q.name === 'low' ? 2 : 8; t.needsUpdate = true; return t; };
+    return DET = { a: tex(a), b: tex(b) };
+  }
+  T.bake = function (I) {
+    const N = W.Q.tex, size = I.size, st = size / (N - 1), macro = new Uint8Array(N * N * 4), splat = new Uint8Array(N * N * 4), sun = W.sunDir || new V3(0.4, 0.8, 0.4);
+    const sh = Math.hypot(sun.x, sun.z) || 1e-6, sx = sun.x / sh, sz = sun.z / sh, rise = sun.y / sh;      // per metre along the ground toward the sun, the ray climbs `rise`
+    const DIRS = [[1, 0], [0.707, 0.707], [0, 1], [-0.707, 0.707], [-1, 0], [-0.707, -0.707], [0, -1], [0.707, -0.707]];
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const x = I.x0 + i * st, z = I.z0 + j * st, o = (j * N + i) * 4, h = I.height(Math.min(x, I.x0 + size - 0.01), Math.min(z, I.z0 + size - 0.01));
+      const e = Math.max(st, I.cell), gx = (I.height(x + e, z) - I.height(x - e, z)) / (2 * e), gz = (I.height(x, z + e) - I.height(x, z - e)) / (2 * e), l = Math.hypot(gx, 1, gz);
+      macro[o] = IW.clamp(0.5 - gx / l * 0.5, 0, 1) * 255; macro[o + 1] = IW.clamp(0.5 - gz / l * 0.5, 0, 1) * 255;
+      let ao = 1, shd = 1;
+      if (h > -3) {
+        // how open to the sky: the steepest rise toward higher ground nearby, in eight directions
+        let occ = 0; for (const d of DIRS) { let m = 0; for (const rr of [18, 55, 150]) { const hh = I.height(x + d[0] * rr, z + d[1] * rr); if (hh > -40) m = Math.max(m, (hh - h) / rr); } occ += Math.min(1, m * 1.4); }
+        ao = 1 - occ / 8 * 0.85;
+        // the island's own shadow: walk toward the sun; if ground stands above the ray, this spot is in shade
+        if (sun.y > 0.02) { let t = Math.max(6, st * 0.8), step = Math.max(6, st * 0.8), k = 1;
+          for (let n = 0; n < 90 && k > 0.01; n++) { const y = h + 1.2 + t * rise; if (y > I.hmax) break; const g = I.height(x + sx * t, z + sz * t); if (g < -49) break;
+            k = Math.min(k, (y - g) / (t * 0.05 + 2)); t += step; step *= 1.07; }
+          shd = IW.clamp(k, 0, 1); }
+      }
+      macro[o + 2] = ao * 255; macro[o + 3] = shd * 255;
+      const c = I.cover(x, z); splat[o] = c[0] * 255; splat[o + 1] = c[1] * 255; splat[o + 2] = c[2] * 255; splat[o + 3] = c[3] * 255;
+    }
+    const tex = d => { const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
+    I.macro = tex(macro); I.splat = tex(splat);
+  };
+
+  // ---------------------------------------------------------------- the drawn island
+  T.build = function (I) {
+    const n = W.Q.mesh, size = I.size, pos = new Float32Array((n + 1) * (n + 1) * 3), nor = new Float32Array((n + 1) * (n + 1) * 3), idx = [];
+    const st = size / n;
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
+      const k = j * (n + 1) + i, x = I.x0 + i * st, z = I.z0 + j * st, h = I.height(Math.min(x, I.x0 + size - 0.01), Math.min(z, I.z0 + size - 0.01));
+      pos[k * 3] = x - I.x; pos[k * 3 + 1] = h; pos[k * 3 + 2] = z - I.z;
+      const e = st, gx = (I.height(x + e, z) - I.height(x - e, z)) / (2 * e), gz = (I.height(x, z + e) - I.height(x, z - e)) / (2 * e), l = Math.hypot(gx, 1, gz);
+      nor[k * 3] = -gx / l; nor[k * 3 + 1] = 1 / l; nor[k * 3 + 2] = -gz / l;
+    }
+    // only what can show: triangles wholly under the deepest trough are left out (the sea is drawn over them anyway)
+    const low = -5;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const a = j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1;
+      if (pos[a * 3 + 1] < low && pos[b * 3 + 1] < low && pos[c * 3 + 1] < low && pos[d * 3 + 1] < low) continue;
+      idx.push(a, c, b, b, c, d);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    g.setIndex(idx); g.computeBoundingSphere(); g.computeBoundingBox();
+    const mesh = new THREE.Mesh(g, T.material(I)); mesh.position.set(I.x, 0, I.z); mesh.receiveShadow = true;
+    mesh.userData.dispose = () => { I.macro.dispose(); I.splat.dispose(); mesh.material.dispose(); };
+    I.mesh = mesh; W.world.add(mesh);
+  };
+  /* three's own standard material (so the island takes the sun, the sky's light, shadows, haze and cloud exactly as the
+     ships and aircraft do), with its colour, roughness and normal worked out from the island's textures instead of
+     fixed numbers. */
+  const TER_PARS = `
+    uniform sampler2D tSplat, tMacro, tDetA, tDetB; uniform vec4 uIslP, uTer; uniform vec3 uSand, uGrass, uJungle, uRock, uDirt;
+    vec3 iwNw; float iwAo, iwRough;`;
+  const TER_COLOR = `
+    {
+      vec2 iuv = (vIwW.xz - uIslP.xy) * uIslP.z + 0.5, wq = vIwW.xz;
+      vec4 sp = texture2D(tSplat, iuv), mc = texture2D(tMacro, iuv);
+      float dist = distance(cameraPosition, vIwW), nearK = 1.0 - smoothstep(250.0, 1500.0, dist);
+      vec4 d1 = texture2D(tDetA, wq / 11.0), d2 = texture2D(tDetA, wq / 73.0), d3 = texture2D(tDetA, wq / 470.0);
+      vec2 cq = (wq + (d3.rg - 0.5) * 90.0 + (d2.gr - 0.5) * 14.0) / 41.0;      // the canopy tile, pulled about so its repeats never line up
+      vec4 cA = texture2D(tDetA, cq), cN = texture2D(tDetB, cq), rN = texture2D(tDetB, wq / 31.0);
+      float dirtW = max(0.0, 1.0 - sp.r - sp.g - sp.b - sp.a), crown = cA.b * (0.62 + 0.76 * d2.g);
+      vec3 sand = uSand * (0.84 + 0.3 * (d1.r - 0.5) * nearK + 0.2 * (d3.g - 0.5));
+      vec3 grass = mix(uGrass, uGrass * vec3(1.3, 1.14, 0.66), smoothstep(0.38, 0.72, d3.g)) * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
+      vec3 forest = mix(uJungle, uJungle * vec3(1.5, 1.3, 0.8), smoothstep(0.42, 0.7, d3.g) * 0.7) * (0.36 + 1.05 * crown) * (0.75 + 0.5 * d2.r);
+      float strata = 0.84 + 0.16 * sin(vIwW.y * 0.42 + d2.r * 5.0);
+      vec3 rock = uRock * (0.6 + 0.6 * d2.a) * strata * (0.85 + 0.3 * (d1.a - 0.5) * nearK);
+      vec3 dirt = uDirt * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
+      vec3 al = sand * sp.r + grass * sp.g + forest * sp.b + rock * sp.a + dirt * dirtW;
+      vec3 nw = vec3(mc.r * 2.0 - 1.0, 0.0, mc.g * 2.0 - 1.0); nw.y = sqrt(max(0.04, 1.0 - dot(nw.xz, nw.xz)));
+      // snow above the line, where the ground is not too steep to hold it
+      float snow = uTer.x > 0.0 ? smoothstep(uTer.x - 40.0, uTer.x + 60.0, vIwW.y + (d3.g - 0.5) * 160.0) * smoothstep(0.5, 0.78, nw.y + (d2.a - 0.5) * 0.25) : 0.0;
+      al = mix(al, vec3(0.84, 0.88, 0.93), snow);
+      // wet sand where the sea has just been
+      float wet = (1.0 - smoothstep(0.3, 1.7, vIwW.y)) * sp.r;
+      diffuseColor.rgb = al * (1.0 - 0.42 * wet);
+      iwRough = mix(mix(0.95, 0.62, snow), 0.22, wet);
+      vec2 bump = ((cN.rg - 0.5) * 2.4 * sp.b + (rN.ba - 0.5) * 1.5 * sp.a * (1.0 - snow * 0.7)) * (1.0 - smoothstep(1800.0, 6000.0, dist));
+      iwNw = normalize(nw + vec3(bump.x, 0.0, bump.y));
+      iwAo = mix(1.0, mc.b, 0.9) * (1.0 - 0.4 * sp.b * (1.0 - crown));      // and the gaps between the crowns are dark
+      iwSunK = mc.a * (1.0 - 0.5 * sp.b * (1.0 - smoothstep(0.1, 0.5, crown)));
+    }`;
+  T.material = function (I) {
+    const spec = I.spec, D = detail(), type = spec.type || 'isle';
+    const U = { tSplat: { value: I.splat }, tMacro: { value: I.macro }, tDetA: { value: D.a }, tDetB: { value: D.b }, uIslP: { value: new THREE.Vector4(I.x, I.z, 1 / I.size, 0) },
+      uTer: { value: new THREE.Vector4(spec.snow || 0, 0, 0, 0) },
+      uSand: { value: lin(spec.sand || (type === 'volcano' ? '#57514a' : type === 'range' ? '#8d8878' : '#d8c9a2')) }, uGrass: { value: lin(spec.grass || (type === 'range' ? '#59683f' : '#58703c')) },
+      uJungle: { value: lin(spec.jungle || (type === 'range' ? '#2c4530' : '#2f4b2a')) }, uRock: { value: lin(spec.rock || (type === 'volcano' ? '#4a4541' : '#77736a')) }, uDirt: { value: lin(spec.dirt || '#8b7a58') } };
+    const m = new THREE.MeshStandardMaterial({ roughness: 0.93, metalness: 0, envMapIntensity: 0.55 }); m.userData.linear = true;
+    m.onBeforeCompile = function (sh) {
+      THREE.Material.prototype.onBeforeCompile.call(this, sh); Object.assign(sh.uniforms, U);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', '#include <lights_pars_begin>\n' + TER_PARS)
+        .replace('#include <map_fragment>', TER_COLOR)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = iwRough;')
+        .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(iwNw, 0.0)).xyz);')
+        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= iwAo; reflectedLight.indirectSpecular *= iwAo;');
+    };
+    m.customProgramCacheKey = () => 'iw-terrain';
+    return m;
+  };
+
+  // ---------------------------------------------------------------- trees
+  /* palms near the shore and on the flats' edges, broadleaf trees and bushes inland. Instances are grouped in 900 m
+     chunks, each with one variant per kind (so a chunk is at most six instanced draws), and a chunk is hidden past
+     the quality's draw distance, where a 10 m tree would be a couple of pixels. */
+  function vegetate(I) {
+    const V = IW.art.veg && IW.art.veg(); if (!V) return;
+    const spec = I.spec, rnd = IW.rng(spec.seed * 7 + 3), q = W.Q.veg, r = I.r, k = (r / 1200) * (spec.vegK || 1), half = I.size / 2 - 5;
+    const inFlat = (x, z) => flatAt(spec, x, z, 25) > 0.01;
+    const want = { palm: Math.round(220 * q * k), tree: Math.round(200 * q * k), bush: Math.round(150 * q * k) };
+    const variants = {}; for (const v of V) (variants[v.kind] = variants[v.kind] || []).includes(v.name) || variants[v.kind].push(v.name);
+    const C = 900, chunks = new Map(), o = new THREE.Object3D();
+    for (const kind of ['palm', 'tree', 'bush']) {
+      const names = variants[kind]; let n = 0; if (!names) continue;
+      for (let t = 0; t < want[kind] * 8 && n < want[kind]; t++) {
+        const x = I.x + (rnd() * 2 - 1) * Math.min(r * 1.15, half), z = I.z + (rnd() * 2 - 1) * Math.min(r * 1.15, half), h = I.height(x, z);
+        if (h < 2.5 || inFlat(x, z) || I.slope(x, z, 6) > 0.75) continue;
+        const cv = I.cover(x, z);
+        if (kind === 'palm' ? (h > 26 || cv[3] > 0.3 || (cv[0] < 0.08 && cv[2] < 0.5 && rnd() > 0.25)) : (cv[2] < (kind === 'bush' ? 0.25 : 0.55))) continue;
+        const cx = Math.floor(x / C), cz = Math.floor(z / C), key = kind + ':' + cx + ':' + cz;
+        // the chunk's variant comes from its cell, so neighbouring chunks differ but each chunk is one draw per material
+        if (!chunks.has(key)) chunks.set(key, { name: names[Math.abs(cx * 7 + cz * 13 + spec.seed) % names.length], list: [] });
+        chunks.get(key).list.push([x, h - 0.2, z, (kind === 'bush' ? 0.8 : 0.85) + rnd() * 0.45, rnd() * 6.28]); n++;
+      }
+    }
+    for (const { name, list } of chunks.values()) {
+      let cx = 0, cz = 0, cy = 0; for (const p of list) { cx += p[0]; cz += p[2]; cy += p[1]; } cx /= list.length; cz /= list.length; cy /= list.length;
+      const grp = new THREE.Group(); grp.position.set(cx, cy, cz);
+      for (const v of V) {
+        if (v.name !== name) continue;
+        // a geometry that shares the template's buffers but has bounds covering this chunk's instances
+        const g = new THREE.BufferGeometry(); g.setIndex(v.geometry.index); for (const a in v.geometry.attributes) g.setAttribute(a, v.geometry.attributes[a]);
+        g.boundingSphere = new THREE.Sphere(new V3(0, 10, 0), 720); g.userData.shared = true;
+        const im = new THREE.InstancedMesh(g, v.material, list.length);
+        list.forEach((p, i) => { o.position.set(p[0] - cx, p[1] - cy, p[2] - cz); o.rotation.set(0, p[4], 0); o.scale.setScalar(p[3]); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+        im.castShadow = !!W.Q.vegShadow; im.receiveShadow = false; im.userData.n = list.length; grp.add(im);
+      }
+      W.world.add(grp); W.vegChunks.push(grp);
+    }
+  }
+  const VEG_FAR = [2200, 3000, 3600];
+  // instances are in random order, so drawing only the first part of the list thins a far chunk evenly
+  T.frame = function (dt, cam) {
+    const far = VEG_FAR[W.QUALITY.indexOf(W.Q)] || 3400, f2 = (far + 450) * (far + 450), sh = !!W.Q.vegShadow;
+    for (const g of W.vegChunks) {
+      const dx = g.position.x - cam.x, dz = g.position.z - cam.z, d2 = dx * dx + dz * dz;
+      g.visible = d2 < f2; if (!g.visible) continue;
+      const frac = d2 < 1100 * 1100 ? 1 : d2 < 2000 * 2000 ? 0.4 : 0.15;
+      if (g.userData.frac === frac) continue; g.userData.frac = frac;
+      for (const im of g.children) { im.count = Math.max(1, Math.ceil(im.userData.n * frac)); im.castShadow = sh && frac === 1; }
+    }
+  };
+})();

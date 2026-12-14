@@ -38,33 +38,42 @@
       this.aP = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4); this.aC = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4); this.aM = new THREE.InstancedBufferAttribute(new Float32Array(N * 2), 2);
       [this.aP, this.aC, this.aM].forEach(a => a.setUsage(THREE.DynamicDrawUsage));
       g.setAttribute('aP', this.aP); g.setAttribute('aC', this.aC); g.setAttribute('aM', this.aM); g.instanceCount = 0;
-      const U = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { tA: { value: tex } }]);
+      /* Smoke and spray are lit: each puff is shaded as a ball (bright toward the sun, sky-lit in its shade, dimmer
+         under a cloud), so a column of smoke has a lit side. Fire gives its own light. Both fade out where they meet
+         a surface (the scene's depth, from render.js), into the haze with distance, and into cloud. */
+      const G = W.GLSL;
       const m = new THREE.ShaderMaterial({
-        uniforms: U, transparent: true, depthWrite: false, fog: true, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
-        vertexShader: `attribute vec4 aP, aC; attribute vec2 aM; varying vec2 vUv; varying vec4 vC;
-          #include <fog_pars_vertex>
+        uniforms: W.shared({ tA: { value: tex } }), transparent: true, depthWrite: false, fog: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+        vertexShader: `attribute vec4 aP, aC; attribute vec2 aM; varying vec2 vUv, vQ, vZ; varying vec4 vC; varying vec3 vW, vSun; varying float vVis;
+          uniform vec3 uSunDir;
+          ${G.shadow}
           void main(){
             float r = aM.y; vec2 p = position.xy; p = vec2(p.x * cos(r) - p.y * sin(r), p.x * sin(r) + p.y * cos(r));
             vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]), up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
             vec3 w = aP.xyz + (right * p.x + up * p.y) * aP.w;
-            vUv = (uv + vec2(mod(aM.x, 4.0), 1.0 - floor(aM.x / 4.0))) * vec2(0.25, 0.5); vC = aC;   // canvas row 0 is the top (v = 1)
+            vUv = (uv + vec2(mod(aM.x, 4.0), 1.0 - floor(aM.x / 4.0))) * vec2(0.25, 0.5); vC = aC; vQ = p * 2.0;   // canvas row 0 is the top (v = 1)
             float d = distance(cameraPosition, aP.xyz); vC.a *= smoothstep(aP.w * 0.3, aP.w * 1.2, d);
-            vec4 mvPosition = viewMatrix * vec4(w, 1.0); gl_Position = projectionMatrix * mvPosition;
-            #include <fog_vertex>
+            vec4 mv = viewMatrix * vec4(w, 1.0); gl_Position = projectionMatrix * mv;
+            vW = w; vZ = vec2(-mv.z, max(aP.w * 0.3, 0.5));
+            vSun = vec3(dot(uSunDir, right), dot(uSunDir, up), dot(uSunDir, cross(right, up)));                    // the sun as the camera sees it
+            vVis = ${additive ? '1.0' : 'iwCloudShadow(aP.xyz)'};
           }`,
-        fragmentShader: `uniform sampler2D tA; varying vec2 vUv; varying vec4 vC;
-          #include <fog_pars_fragment>
+        fragmentShader: `uniform sampler2D tA; uniform vec3 uZen, uHor; uniform float uEmis; varying vec2 vUv, vQ, vZ; varying vec4 vC; varying vec3 vW, vSun; varying float vVis;
+          ${G.atmo}
+          ${G.over}
+          ${G.depth}
           void main(){
             vec4 t = texture2D(tA, vUv); float a = t.a * vC.a; if (a < 0.004) discard;
-            gl_FragColor = vec4(vC.rgb * t.r, a);
-            ${additive ? 'gl_FragColor.rgb *= a; gl_FragColor.a = 1.0;' : ''}
-            #include <tonemapping_fragment>
-            #include <encodings_fragment>
-            ${additive ? '#ifdef FOG_EXP2\n float fd = fogDepth; float ff = 1.0 - exp(-fogDensity * fogDensity * fd * fd); gl_FragColor.rgb *= 1.0 - ff;\n #endif' : '#include <fog_fragment>'}
+            a *= clamp((iwSceneZ(gl_FragCoord.xy * uView.xy) - vZ.x) / vZ.y, 0.0, 1.0);
+            float dist = distance(cameraPosition, vW);
+            ${additive ? `gl_FragColor = vec4(vC.rgb * t.r * (a * uEmis * iwHazeT(cameraPosition, vW) * iwCloudFront(dist).a), 1.0);` : `
+            vec3 n = vec3(vQ, sqrt(max(0.0, 1.0 - dot(vQ, vQ))));
+            vec3 light = uSunCol * (clamp(dot(n, vSun) * 0.6 + 0.4, 0.0, 1.0) * vVis * 0.9) + (uZen * 0.55 + uHor * 0.45) * (0.78 + 0.22 * n.y);
+            gl_FragColor = vec4(iwCloudOver(iwHaze(vC.rgb * t.r * light, cameraPosition, vW), dist), a);`}
           }`
       });
       m.userData.linear = true;
-      this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = additive ? 7 : 6;
+      this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = additive ? 7 : 6; this.mesh.layers.set(1);
       this.geo = g;
     }
     spawn(o) {
@@ -108,9 +117,9 @@
       this.aS.setUsage(THREE.DynamicDrawUsage); this.aD.setUsage(THREE.DynamicDrawUsage);
       g.setAttribute('aS', this.aS); g.setAttribute('aD', this.aD); g.instanceCount = 0; this.geo = g;
       const m = new THREE.ShaderMaterial({
-        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-        uniforms: { uRed: { value: new THREE.Color(4.5, 1.2, 0.5) }, uBlue: { value: new THREE.Color(4.2, 3.0, 1.2) } },
-        vertexShader: `attribute vec4 aS, aD; uniform vec3 uRed, uBlue; varying vec3 vC; varying float vX;
+        transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending,
+        uniforms: W.shared({ uRed: { value: new THREE.Color(4.5, 1.2, 0.5) }, uBlue: { value: new THREE.Color(4.2, 3.0, 1.2) } }),
+        vertexShader: `attribute vec4 aS, aD; uniform vec3 uRed, uBlue; varying vec3 vC, vW; varying float vX;
           void main(){
             vec3 p0 = aS.xyz, p1 = aS.xyz - aD.xyz * aD.w;
             vec3 p = mix(p0, p1, position.y);
@@ -118,15 +127,15 @@
             vec3 side = normalize(cross(aD.xyz, view));
             float d = distance(cameraPosition, p); float w = max(0.12, d * 0.0016);
             p += side * position.x * w;
-            vX = position.x * 2.0; vC = (aS.w > 0.5 ? uRed : uBlue) * (1.0 - position.y * 0.85) * clamp(1.6 - d / 2500.0, 0.35, 1.0);
+            vX = position.x * 2.0; vC = (aS.w > 0.5 ? uRed : uBlue) * (1.0 - position.y * 0.85) * clamp(1.6 - d / 2500.0, 0.35, 1.0); vW = p;
             gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
           }`,
-        fragmentShader: `varying vec3 vC; varying float vX; void main(){ float a = 1.0 - vX * vX; gl_FragColor = vec4(vC * a, 1.0);
-          #include <tonemapping_fragment>
-          #include <encodings_fragment>
-        }`
+        fragmentShader: `uniform float uEmis; varying vec3 vC, vW; varying float vX;
+          ${W.GLSL.atmo}
+          ${W.GLSL.over}
+          void main(){ float a = 1.0 - vX * vX; gl_FragColor = vec4(vC * (a * uEmis * iwHazeT(cameraPosition, vW) * iwCloudFront(distance(cameraPosition, vW)).a), 1.0); }`
       });
-      m.userData.linear = true; this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 8;
+      m.userData.linear = true; this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 8; this.mesh.layers.set(1);
     }
     set(list) {
       const S = this.aS.array, D = this.aD.array; let n = 0;
@@ -167,13 +176,13 @@
         }`,
       fragmentShader: `uniform sampler2D tF; uniform vec3 uTint; varying vec2 vUv; varying float vA;
         #include <fog_pars_fragment>
+        ${W.GLSL.light}
+        ${W.GLSL.shadow}
         void main(){ float a = texture2D(tF, vUv).a, b = texture2D(tF, vUv * vec2(0.6, 0.31) + vec2(0.37, 0.11)).a;
           float e = smoothstep(0.0, 0.3, min(vUv.x, 1.0 - vUv.x));            // feathered sides
           float thr = (1.0 - vA) * 0.75;                                        // as it fades the foam breaks into patches
           a = smoothstep(thr, thr + 0.3, clamp(a * 0.65 + b * 0.6, 0.0, 1.0)) * vA * e; if (a < 0.004) discard;
-          gl_FragColor = vec4(uTint, a);
-        #include <tonemapping_fragment>
-        #include <encodings_fragment>
+          gl_FragColor = vec4(uTint * iwFlatLight(iwCloudShadow(vIwW)), a);
         #include <fog_fragment>
         }`
     });
@@ -266,9 +275,9 @@
           }`,
         fragmentShader: `uniform sampler2D tF; uniform vec3 uTint; varying vec2 vUv; varying float vA;
           #include <fog_pars_fragment>
-          void main(){ float a = texture2D(tF, vUv).a * vA; if (a < 0.004) discard; gl_FragColor = vec4(uTint, a);
-            #include <tonemapping_fragment>
-            #include <encodings_fragment>
+          ${W.GLSL.light}
+          ${W.GLSL.shadow}
+          void main(){ float a = texture2D(tF, vUv).a * vA; if (a < 0.004) discard; gl_FragColor = vec4(uTint * iwFlatLight(iwCloudShadow(vIwW)), a);
             #include <fog_fragment>
           }`
       });
@@ -408,7 +417,7 @@
     for (let i = 0; i < n; i++) debris.add(p, { x: (v ? v.x * 0.5 : 0) + R() * 22 * size, y: (v ? v.y * 0.5 : 0) + R() * 14 * size + 10, z: (v ? v.z * 0.5 : 0) + R() * 22 * size }, (0.35 + Math.random() * 0.9) * size, c, kind !== 'ground');
   };
   const R = () => Math.random() * 2 - 1;
-  const smokeCol = k => { const s = W.mood ? 0.55 + 0.45 * Math.max(0, W.sunDir.y * 2) : 1; return [k * s, k * s, k * s * 1.02]; };
+  const smokeCol = k => [k, k, k * 1.02];      // how dark the smoke itself is: the shader lights it
   F.muzzle = function (p, v) { fire.spawn({ x: p.x, y: p.y, z: p.z, vx: v.x, vy: v.y, vz: v.z, life: 0.05, s0: 0.9, s1: 1.4, c: [3, 2, 1], tile: 2 }); };
   F.spark = function (p, n) { for (let i = 0; i < (n || 5); i++) fire.spawn({ x: p.x, y: p.y, z: p.z, vx: R() * 30, vy: R() * 30, vz: R() * 30, life: 0.25 + Math.random() * 0.2, s0: 0.5, s1: 0.2, c: [4, 2.6, 1.2], tile: 2, drag: 3 }); };
   F.smokePuff = function (p, v, size, dark, life) { const c = smokeCol(dark ? 0.12 : 0.6); smoke.spawn({ x: p.x, y: p.y, z: p.z, vx: v ? v.x * 0.2 + R() : R(), vy: v ? v.y * 0.2 + 1 : 1, vz: v ? v.z * 0.2 + R() : R(), life: life || 3, s0: size, s1: size * 3.5, c, a: dark ? 0.75 : 0.5, drag: 0.6, tile: 0, rv: R() * 0.4 }); };
@@ -450,15 +459,9 @@
     F.foam(p, 4 * size, 15 * size, 26 + 8 * size, 0.95);
     if (!quiet) IW.audio.splash(p);
   };
-  // spray and foam take the scene's light: the sun's colour and the sky's, dimmer when the sun is low
-  const tintC = new THREE.Color(), tA = new THREE.Color();
-  F.tint = function () {
-    const m = W.mood; if (!m) return tintC.setRGB(0.84, 0.89, 0.91);
-    const sc = W.U.uSunCol.value, hz = W.U.uHor.value, k = 0.5 + 0.45 * IW.clamp(W.sunDir.y * 1.6, 0, 1);
-    const ms = Math.max(sc.r, sc.g, sc.b, 1e-3), mh = Math.max(hz.r, hz.g, hz.b, 1e-3);
-    tA.setRGB(sc.r / ms, sc.g / ms, sc.b / ms).multiplyScalar(0.5).add(tintC.setRGB(hz.r / mh, hz.g / mh, hz.b / mh).multiplyScalar(0.5));
-    return tintC.setRGB(1, 1, 1).lerp(tA, 0.22).multiplyScalar(0.92 * k);   // white water, with a little of the light's colour
-  };
+  // white water's own colour (spray, foam, wakes): the shaders light it with the sun and the sky
+  const tintC = new THREE.Color(0.88, 0.91, 0.93);
+  F.tint = () => tintC;
   // an explosion in layers: a flash; a fireball of hot cores cooling from yellow-white to deep orange; smoke billows lit
   // orange from inside at first, then dark, drifting downwind; burning fragments arcing out; on the ground or a ship a
   // shock ring, a tall column of smoke and, for big blasts, a few late secondary bursts

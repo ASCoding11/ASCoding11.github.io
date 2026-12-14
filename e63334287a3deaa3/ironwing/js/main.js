@@ -158,7 +158,7 @@
       kill(tag) { for (const e of U.targets.slice()) if (e.alive && !e.isPlayer && e.team === 'red' && (!tag || e.tag === tag)) { e.damage(1e6, P, 'bomb', e.pos); } },
       god(on) { P._god = on; },
       teleport(x, y, z, dx, dy, dz, sp) { P.place({ pos: new V3(x, y, z), dir: new V3(dx, dy, dz), speed: sp }); },
-      info() { const r = W.renderer.info; const si = window.IVEnv && IVEnv.sceneInfo; return { calls: si ? si.calls : r.render.calls, tris: si ? si.triangles : r.render.triangles, geos: r.memory.geometries, tex: r.memory.textures, planes: U.planes.length, ships: U.ships.length, bullets: IW.combat.bullets.length, smoke: IW.fx.smoke.n, fire: IW.fx.fire.n }; },
+      info() { const r = W.renderer.info, si = IW.R.sceneInfo; return { calls: si.calls, tris: si.triangles, geos: r.memory.geometries, tex: r.memory.textures, planes: U.planes.length, ships: U.ships.length, bullets: IW.combat.bullets.length, smoke: IW.fx.smoke.n, fire: IW.fx.fire.n }; },
       snapshot() {
         return { state, mission: M.def && M.def.id, time: +M.time.toFixed(1), cp: M.cp,
           p: { x: +P.pos.x.toFixed(1), y: +P.pos.y.toFixed(1), z: +P.pos.z.toFixed(1), speed: +(P.speed * 3.6).toFixed(0), hp: Math.round(P.hp), state: P.state, grounded: P.grounded, gear: P.gear, thr: +P.throttle.toFixed(2), aoa: +(P.aoa / IW.deg).toFixed(1), alive: P.alive, bombs: P.bombs, rockets: P.rockets, ammo: P.ammo },

@@ -12,7 +12,7 @@
     if (!cv) return; dpr = Math.min(2, devicePixelRatio || 1); Wd = innerWidth; Ht = innerHeight;
     cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25);
   };
-  H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; $('cloudfog').style.opacity = 0; } };
+  H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; } };
   H.reset = function () { target = null; hitT = killT = hurtK = 0; $('feed').innerHTML = ''; $('sub').hidden = true; $('prompt').hidden = true; $('toast').className = ''; };
   H.toast = function (t) { const e = $('toast'); e.textContent = IW.t(t); e.className = 'on'; toastT = 1.8; };
   H.say = function (who, text, dur) { $('subWho').textContent = who; $('subTx').textContent = IW.t(text); $('sub').hidden = false; subT = dur || Math.max(3.5, text.length * 0.065); IW.audio.radio(); };
@@ -61,7 +61,6 @@
     toastT -= dt; if (toastT <= 0) $('toast').className = '';
     if (subT > 0 && (subT -= dt) <= 0) $('sub').hidden = true;
     hurtK = Math.max(0, hurtK - dt * 1.2); $('dmg').style.opacity = Math.min(0.9, hurtK + (P.alive && P.hp < 30 ? 0.25 + Math.sin(IW.time * 5) * 0.1 : 0));
-    $('cloudfog').style.opacity = (W.cloudAt(W.camera.position) * 0.85).toFixed(3);
     if (!P.alive && P.state === 'dead') { prompt(null); return; }
     shadow(true);
     markers(P, M);
