@@ -90,9 +90,19 @@ function build() {
   const TS = tctx.TycoonShop && tctx.TycoonShop.CATALOG;
   if (!TS) throw new Error('tycoon-shop.js did not load');
   if (TS.MPE !== W.MANGOS_PER_EMERALD) throw new Error('tycoon-shop.js MPE ' + TS.MPE + ' is not wallet.js MANGOS_PER_EMERALD ' + W.MANGOS_PER_EMERALD);
+  // Every price is set in dollars and converted the same way in wallet.js, cosmetics.js and tycoon-shop.js.
+  [0.01, 0.15, 0.29, 0.49, 0.5, 0.59, 0.89, 0.98, 0.99, 1, 1.29, 1.49, 2.79, 2.99, 4.99, 7.99, 19.99, 99.99].forEach(u => {
+    const w = W.usdToMangos(u);
+    if (C.usdToMangos(u) !== w) throw new Error('cosmetics.js usdToMangos(' + u + ') is not wallet.js\'s ' + w);
+    if (TS.usdToMangos(u) !== w) throw new Error('tycoon-shop.js usdToMangos(' + u + ') is not wallet.js\'s ' + w);
+  });
+  Object.keys(C.PRICE_USD).forEach(r => { if (C.PRICE[r] !== W.usdToMangos(C.PRICE_USD[r])) throw new Error('cosmetics.js PRICE.' + r + ' is not its PRICE_USD'); });
+  if (C.CHEST_PRICE !== W.usdToMangos(C.CHEST_USD)) throw new Error('cosmetics.js CHEST_PRICE is not CHEST_USD');
   const okId = s => /^[a-z][a-z0-9]{0,15}$/.test(s);
   // An item is priced in whole emeralds (em) or whole mangos (mg), never both.
   const price = (o, where) => {
+    if (!(typeof o.usd === 'number' && o.usd > 0 && o.usd <= 200)) throw new Error('tycoon-shop.js ' + where + ': every price is set in dollars (usd)');
+    if ((o.mg != null ? o.mg : o.em * TS.MPE) !== W.usdToMangos(o.usd)) throw new Error('tycoon-shop.js ' + where + ': its em/mg is not usdToMangos(usd)');
     if (o.mg != null) {
       if (o.em != null) throw new Error('tycoon-shop.js ' + where + ': give em or mg, not both');
       if (!(Number.isInteger(o.mg) && o.mg >= 1 && o.mg <= 17000)) throw new Error('tycoon-shop.js ' + where + ': mg must be a whole number of mangos, 1 to 17000');
