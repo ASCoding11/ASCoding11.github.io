@@ -272,6 +272,8 @@
     // the clouds' own light: sky from above, the sea's and the horizon's from below
     U.uCloudTop.value.copy(cB).lerp(U.uZen.value, 0.5); U.uCloudBot.value.copy(U.uHor.value).multiplyScalar(0.45).add(cC.copy(U.uGround.value).multiplyScalar(0.8));
     IW.R.grade(m.grade);
+    // fire and tracers keep their own brightness: a mood that opens the exposure up (night) must not blow them out with it
+    U.uEmis.value = 2.6 / Math.pow(m.grade.exp, 0.72);
   };
   // what metal and glass reflect and what lights the shade: the baked sky above (greyed by the cloud cover), the sea below
   let envRT = null, envScene = null, envMat = null;

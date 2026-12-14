@@ -115,10 +115,11 @@
   };
 
   // ---------------------------------------------------------------- point light pool
+  // power: what a white card a few metres away reads, on the scene's scale (full sun is about 2.7); it fades to nothing at range
   W.flash = function (pos, color, power, dur, range) {
     let best = W.lights[0]; for (const L of W.lights) { if (L.t >= L.T) { best = L; break; } if (L.T - L.t < best.T - best.t) best = L; }
     if (!best) return;
-    best.l.position.copy(pos); best.l.color.copy(color); best.l.distance = range || 220; best.i0 = power; best.t = 0; best.T = dur;
+    best.l.position.copy(pos); best.l.color.copy(color); best.l.distance = range || 220; best.i0 = power * W.U.uEmis.value / 2.6; best.t = 0; best.T = dur;
   };
 
   // ---------------------------------------------------------------- per frame

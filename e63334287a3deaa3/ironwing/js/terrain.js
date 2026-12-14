@@ -317,7 +317,7 @@
         if (v.name !== name) continue;
         // a geometry that shares the template's buffers but has bounds covering this chunk's instances
         const g = new THREE.BufferGeometry(); g.setIndex(v.geometry.index); for (const a in v.geometry.attributes) g.setAttribute(a, v.geometry.attributes[a]);
-        g.boundingSphere = new THREE.Sphere(new V3(0, 0, 0), 9000); g.userData.shared = true;      // in the geometry's own packed units: far bigger than any chunk, so it is the chunk's distance test that hides it
+        g.boundingSphere = new THREE.Sphere(new V3(0, 0, 0), 9000);      // in the geometry's own packed units: far bigger than any chunk, so it is the chunk's distance test that hides it (the wrapper is thrown away with the mission; the buffers it borrows are simply sent again when next drawn)
         const im = new THREE.InstancedMesh(g, v.material, list.length);
         list.forEach((p, i) => { o.position.set(p[0] - cx, p[1] - cy, p[2] - cz); o.rotation.set(0, p[4], 0); o.scale.setScalar(p[3]); o.updateMatrix(); im.setMatrixAt(i, M4.multiplyMatrices(o.matrix, v.matrix)); });
         im.castShadow = !!W.Q.vegShadow; im.receiveShadow = false; im.userData.n = list.length; grp.add(im);
