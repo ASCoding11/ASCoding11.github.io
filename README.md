@@ -133,11 +133,11 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
   - **Files.**
     - `index.html`: markup, styles, HUD, panels and touch controls.
     - `es.js`: its Spanish, through `BackRoomLang.add`.
-    - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 56 tests of the economy with no browser, including a pacing bot that buys every helper; add `--pace` to print its timeline, each helper's purchase time and price.
+    - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 59 tests of the economy with no browser, including the helper caps, Extra Hands and Mega Profits, and a pacing bot that buys every helper; add `--pace` to print its timeline, each helper's purchase time and price.
     - Plain scripts in `js/`, loaded in this order:
       - `data.js`: every number and list. 7 rarities, 16 cars, 10 jobs, 34 pads, 8 kinds of helper (`STAFF`, with training costs), `TRAIN`, `PAYROLL`, `STAGE_PAY`, `CHANGE`, `CASHIER`, `DETAIL`, `SLACK`, `FOREMAN`, `OFFLINE`, upgrades, restoration stages, customization, 2 races, contracts, 7 Founder upgrades, 37 objectives with rewards, 22 achievements, and the rush settings `COMBO`, `LUCKY` and `GIFT`. Adding a car or pad needs no other change; a new pad also wants a place in `world.js`'s `PADPOS`.
       - `core.js`: the whole business as plain JavaScript, node-loadable, with no three.js (`GH.makeCore(saved, {now, random})`).
-      - `models.js`: toon materials, low-poly cars built from a side profile per body type, people (each helper has its own look: the cashier's green cap, the valet's red vest, the detailer's pink cap and yellow rag, the foreman's hard hat, hi-vis vest and clipboard), slacking poses (`M.posePerson`: sit, nap, phone, coffee, lean), props and canvas labels.
+      - `models.js`: toon materials, low-poly cars built from a side profile per body type, rounded toy people (capsule body, arms and legs, mitten hands, a round head with shiny eyes, a smile and pink cheeks, and hair, a cap or a hard hat; buyers and visitors get random hair; each helper has its own look: the cashier's green cap, the valet's red vest, the detailer's pink cap and yellow rag, the foreman's hard hat, hi-vis vest and clipboard), slacking poses (`M.posePerson`: sit, nap, phone, coffee, lean), props and canvas labels.
       - `world.js`: the town. It has the lot, roads, the garage rebuilt at each stage, a building per pad with its colliders, the Ridge Circuit oval, sea, houses and trees. It also draws the neon pads with bouncing price cards, beams and arrows, bunting, balloons, the coin pile and price tag on the register, gift boxes, the chevron trail, sparkles, confetti, and the bouncy pop-in of new buildings.
       - `cars.js`: arcade car physics with grip, handbrake drift, body roll and gears. Customer cars drive in, wait, get worked on and leave, give way to your parked car and carry a gold LUCKY tag when lucky. It also runs every helper on the lot (mechanics, cashier, valet, detailer, restorers, salespeople, foreman, factory workers), buyers and visitors, and their slacking: `life.helperAt(key)` gives where a helper stands by its core key (`mechanic:0`).
       - `race.js`: checkpoint time trials with a countdown, gates and a ghost of your best lap.
@@ -147,7 +147,7 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
     - The renderer has no sRGB output and no tone mapping, so the colours in the code reach the screen as written. Both had washed the palette out to pastel.
     - Most surfaces use `MeshToonMaterial` with a 3-step gradient (`M.toon`/`M.std`). Metal, glass and car paint stay standard materials, with a little emissive so paint pops.
     - Lighting is a warm sun plus a sky/grass hemisphere. The sky runs deep blue to cyan to a warm horizon.
-    - The lot is peach tiles. Roads are plum with yellow dashes. Buildings, houses, trees (some pink blossom), signs and cars use a saturated candy palette.
+    - The lot is peach tiles. Roads are plum with yellow dashes. Both use `polygonOffset`, so they never flicker into the grass beneath on a coarse depth buffer. Buildings, houses, trees (some pink blossom), signs and cars use a saturated candy palette.
   - **Play.**
     - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look).
     - Hold E at a bay with a customer car to do the job; the money goes straight to cash. Staff takings go to the cash register, which you walk onto to collect.
@@ -171,19 +171,23 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
     - **New buildings** wait a beat while the camera swings round to watch (1.6 s, or 2.4 s for big ones). Then they spring up with an elastic overshoot, confetti, sparkles and a fanfare; big ones also get a "New building!" banner.
     - **Level-ups** get a banner, confetti and a fanfare.
   - **Helpers and slacking.**
-    - Every helper is bought, never free. Pads hire the first of each: Hire a mechanic, Hire a cashier, Hire a second mechanic, Hire a valet, Hire a detailer and Hire a foreman; the Break room is a pad too. More come from the Staff panel (`H`, or the Staff button) as buildings open slots (`core.staffCap`).
+    - Every helper is bought, never free. Pads hire the first of each: Hire a mechanic, Hire a cashier, Hire a second mechanic, Hire a valet, Hire a detailer and Hire a foreman; the Break room is a pad too. More come from the Staff panel (`H`, or the Staff button) as buildings open slots.
+    - **Caps.** Each role has a normal max from the buildings (`core.staffBase(role)`), and `core.staffCap(role)` adds 1 for each Extra Hands pass owned (`crew1`–`crew3`, `core.crewExtra()`), so up to +3. A role at its cap shows "Max", and `core.hire` refuses past it. While the shop is open to the player, one "Need more people?" row at the top of the Staff panel offers the next Extra Hands pass ("+1 🥭 71", `TycoonShop.open('crew')`). Staff are never taken away: a save with more helpers than the cap (or one that loses a pass) keeps them all. Mechanics past the number of bays are assistants, each adding 25% to the bays' work (`core.mechAssist`), and every foreman counts.
     - Mechanics work bays. The cashier empties the register every 8 s. The valet brings the next car into a free bay at once (without one a bay stands empty 3 s between cars) and runs to it. The detailer polishes each finished car for 30% more, into the register. Restorers can buy wrecks (up to 20% of cash) and finish them for the showroom by themselves (auto-restore, on by default). The foreman buys the cheapest upgrade or training within 10/25/50% of your cash every 5 s (on/off), and wakes slackers. Each walks where they work.
     - Training (Staff panel, `core.train`): +12% speed a level, doubled at levels 10, 25 and 40 (the max).
     - Slacking (`D.SLACK`, runtime only, never saved): every 60–120 s of play each helper may nap ("Zzz"), play on their phone or lean on a car for up to 20 s, and their work stops. The first one comes 40–55 s after the first hire. A bubble shows over them, or a pink arrow at the screen edge when they are out of view. Walking within 2.4 m or tapping/clicking them wakes them: a pop, "Back to work! x2", a chime, a buzz on phones, and 8 s at double speed. The break room makes slacking 2.5x rarer and breaks at most 8 s (helpers near it sit on its bench, the rest have a coffee); the foreman wakes anyone after 4 s (less when trained); the Speed Pass halves it. Nobody slacks while you are away or in `skipTime`.
     - Objectives walk through it (hire the cashier, wake a slacker, train a helper, build the break room...), and the "Full crew" and "Rise and shine" awards count it.
   - **Easy start and the HUD.**
     - A glowing chevron trail on the ground, plus the arrow chip on computers, leads to whatever the objective needs. If the objective needs nothing in particular, it leads to the next pad you can afford or to a gift box.
-    - Top centre:
-      - A "Next: Tool rack 72%" bar for the next pad, filling with your cash; it glows when the pad is affordable.
-      - "Built X / 34", "Cars Y / 15" and "Crew A / B" meters (the crew meter turns pink with 💤 while someone slacks).
-      - The objective checklist: the current objective plus the next two on computers, one on phones. A done objective ticks, flashes and flies its reward coins into the cash.
+    - The HUD is kept small so the next action is obvious:
+      - Top left, one cash card: the cash, `+$/s` under it, and the reputation level and name with its bar (the name and bar hide on phones held sideways). The shop's "+" sits inside it.
+      - Top centre, one "Next step" card with only the current objective (`7 / 37`). A done objective ticks, flashes and flies its reward coins into the cash. After all 37, the card becomes a "Next: <pad> 72%" bar for the next pad, filling with your cash. Built, Cars and Crew counts are in the Business panel instead.
+      - Top right, one row: the "2x for 1 h" ad, the 2x boost, the Shop gem, Business, Staff and Menu. Staff gets a dot when a hire is affordable or someone is slacking, Menu when a contract is waiting to be picked. Cars, Dealer, Contracts, Awards and Settings are panel tabs behind Menu.
+      - Panel tabs appear only once they mean something: Dealer once the showroom or stock exists, Restore and Customize once their buildings are up, Contracts after 5 serviced cars, Founder once a company is worth founding. Awards and Settings are small icon tabs at the end.
+      - At most 2 toasts at once, never the same text twice; staff "+$" pops only show near the player and with fewer than 5 on screen; sale toasts only for your own sales.
+      - The leaderboard and Ranked switch from `stats.js` sit on the title card (`data-board-in="#title .mini"`), not in a corner during play.
   - **Numbers** (in `data.js`).
-    - Job pay = `pay x 1.25^(rep level-1) x pricing upgrade x (1+0.15 x Founder service level) x 2.5 for a VIP x combo (your own cars) x 2 with the x2 pass x boosts`. Base pay runs from $15 for a 2 s wash to $9,000 for a 12 s hypercar job.
+    - Job pay = `pay x 1.25^(rep level-1) x pricing upgrade x (1+0.15 x Founder service level) x 2.5 for a VIP x combo (your own cars) x 2 with 2x Profits x 2 more with Mega Profits x boosts` (sales get the same two passes). Base pay runs from $15 for a 2 s wash to $9,000 for a 12 s hypercar job.
     - Customers arrive at `1/5 per second x 1.4 (sign) x 1.3 (parking) x 1.5 (Harbor Row) x ads upgrade x (1+0.12 x (rep level-1))`.
     - Pad costs run $15, $45, $100, $250, $400, $650, $1K ... $45K for the showroom, $220M for the hypercar pavilion and $25B for the marina.
     - Every helper is bought: the first mechanic, the cashier, the second mechanic, the valet, the detailer and the foreman with their pads ($100, $500, $900, $4.8K, $14K, $60K), the rest in the Staff panel at `base x g^n x 1.18^(helpers you have) x 2.6^(stage - 1)`, so each one costs more of your income than the last as the business grows. Training costs `train x 1.55^level`.
@@ -224,7 +228,7 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
   - **Graphics:** Low / Medium / High in Settings (phones start on Low, computers on Medium), plus `autores.js`. Low also halves the sparkle and confetti pools.
   - **Touch.**
     - `body.touch` is set on the first touch. It shows a left stick and Use/Jump on foot, and Gas/Brake/Drift/Reset/Exit when driving.
-    - The menu collapses into one button on narrow screens and on phones held sideways; the Shop gem, 2x and "2x for 1 h" ad buttons stay beside it.
+    - On phones Business folds into Menu; Staff and Menu stay. Upright, the top-right buttons stack in a column (Menu, then Staff, then the shop and ad buttons) so nothing covers the Next step card.
     - Upright, the goal bar and objective sit above the controls, and higher while driving.
     - Tapping a slacking helper (or their bubble) wakes them, like walking up to them.
     - Checked at 390 x 844 upright and 844 x 390 sideways with nothing overlapping, on foot and driving (the Reset button sits a little higher so it clears Gas).
@@ -235,7 +239,7 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
   - **Dev tools:** `?dev=1` only on localhost/127.0.0.1 or in an automated browser (`navigator.webdriver`) adds `Gearhead.dev` (cash, rep, late, skip, run (plays N seconds at once, slacking included), player, cam, drive, car, race, press...).
   - **Shop.**
     - The Shop button (`#mShop`, a green gem with a shine, in the top bar; `#tShop` among the panel tabs) and two shortcuts carry `data-tycoon-shop` and stay hidden until payments are on (see "Tycoon perks" under `cosmetics.js`). The shortcuts are a "+" inside the cash chip (`cash`) and a glowing orange "2x" button with the boost's time left (`boost`).
-    - A "Get cash" button appears under a pad's prompt when you can't afford it. It opens `TycoonShop.open('cash')` and shows only while `TycoonShop.available()` is true, which the page tracks through the `tycoon:shopstate` event (`body.shop`).
+    - **Instant buy.** Under a pad's prompt you can't afford, while `TycoonShop.available()` is true (tracked through `tycoon:shopstate`, `body.shop`), a button says "Buy now 🥭 18" when `TycoonShop.quickOffer(short)` has a cash pack that covers it: `TycoonShop.quickBuy(short, label, done)` buys it and `done` builds the pad. With no offer (the shortfall is bigger than the biggest pack) it says "Get cash" and opens `TycoonShop.open('cash')`; the "You need $X more" toast is skipped when Buy now is showing. In the Staff and Business panels, buy buttons you can't afford are dimmed but tappable: tapping one puts a single "Buy now 🥭 N" on that row only (hire, train or upgrade), which buys the pack, completes the purchase and reopens the panel.
     - The shop sees the core through a wrapper whose `setPerks` is `Gearhead.setPerks`, so the VIP tag (now with a gold sparkle trail) and Founder 01 (which sparkles too) appear at once. Opening the shop closes the game's panel.
   - **Rewarded ads** (`../tycoon-ads.js`, attached with the same wrapper core right after the shop). The file shows and hides the buttons and keeps the daily limits; on localhost and in automated browsers it plays a 5 s practice ad.
     - "📺 2x for 1 h AD" (`#mAd`, `data-tycoon-ad="boost"`, with the ads left today) beside the 2x button: `addBoost('ad', 2, 3600)`.
@@ -243,8 +247,9 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
     - "Watch ad: double it" on the welcome-back card (`TycoonAds.watch('away', ...)` grants the away pay again with `core.grant`), then it hides.
     - Closing an ad early gives nothing. While an ad plays (`tycoon:ad`) the game pauses, the sound and engine go quiet and keys are ignored (`TycoonAds.isOpen()`). All ad buttons carry `data-no-ad-refresh`.
   - **Perk hooks** (covered in `test.js`). None of these is saved; the store sets them on each load.
-    - `core.setPerks({x2, auto, speed, vip, offline, car})`:
-      - x2 doubles service and sale revenue.
+    - `core.setPerks({x2, auto, speed, vip, offline, car, mega, crew1, crew2, crew3})` (other keys are ignored):
+      - x2 doubles service and sale revenue; mega doubles it again (x4 with both, `core.perkMult`).
+      - crew1–crew3 each raise every helper cap by 1.
       - auto collects the register by itself.
       - speed makes staff 50% faster and halves slacking.
       - vip makes 1 customer in 5 a VIP who pays 2.5x (gold tag), and puts a gold VIP tag and plate on the player.

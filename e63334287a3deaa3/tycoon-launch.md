@@ -177,7 +177,7 @@ Back Room card:
 ```html
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/gearhead/" aria-label="Open Gearhead" tabindex="-1">
-          <img src="/e63334287a3deaa3/gearhead/preview.jpg" alt="Gearhead in play, third person, on a sunny lot of peach tiles: a blocky character in a red shirt and yellow cap stands near a blue cash register with a gold $491 price tag and two balloons, beside a green sports car with a rear wing and a brown estate car, while a pink gift box glows in a beam of light by the open service center where a mechanic works. Bunting, a turquoise car wash with a pink SUDS &amp; SHINE sign, a purple studio and candy-coloured houses on green hills fill the background under a blue sky. The HUD shows $2.53M cash, a x1.4 combo, Elite reputation level 8 and the register on the left, and at the top a full Next: Glass luxury showroom bar with Built 17/28 and Cars 4/15 over a checklist of objectives." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/gearhead/preview.jpg" alt="Gearhead in play, third person, on a sunny lot of peach tiles: a round-headed character in a red shirt and yellow cap stands in front of the open Gearhead Service Center under its big blue sign, where mechanics in red caps and white shirts work the bays and a customer with pink hair walks by. Yellow chevrons on the ground point the way, a purple car with a blue roof waits on the right, and candy-coloured houses, bunting and green hills fill the background under a blue sky. The HUD shows $2.44M cash with +$180/s and reputation level 4, Known in town, a Next step card (fix cars back to back for a x1.5 combo, 7 of 37), and the 2x ad, Business, Staff and Menu buttons." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c99a2e;color:#fff;font-weight:700">New</b>Car tycoon</span>
           <span class="gc-cover" aria-hidden="true">Gearhead</span>
         </a>
@@ -192,8 +192,8 @@ Back Room card:
               <ul class="feats">
                 <li>34 things to build, from a tool rack to a hypercar pavilion and a private marina, each springing up with confetti and a fanfare</li>
                 <li>Combos for fixing cars back to back, golden lucky customers who tip big, and gift boxes that drop on the lot</li>
-                <li>A glowing trail to your next goal, a "Next" bar that fills as you earn, and 37 objectives that pay out as you tick them off</li>
-                <li>Hire and train eight kinds of helper you can watch at work, and catch them napping, on their phones or leaning on a car: walk up or tap them to get them back to work, twice as fast</li>
+                <li>One clear next step at a time, a glowing trail to it, and 37 objectives that pay out as you tick them off</li>
+                <li>Hire and train eight kinds of helper you can watch at work, up to a max for each, and catch them napping, on their phones or leaning on a car: walk up or tap them to get them back to work, twice as fast</li>
                 <li>Buy wrecks and restore them in five stages, sell cars from your showroom, or keep them in a collection book of 15 cars in seven rarities</li>
                 <li>Paint, tune and drive any car you own, and race the Town Sprint and the Ridge Circuit against your own ghost for gold</li>
                 <li>Contracts, 22 achievements, Founder Points when you start a new company, and your staff keep earning (at half speed) while you're away, for up to 3 hours</li>
