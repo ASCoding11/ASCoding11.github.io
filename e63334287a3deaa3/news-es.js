@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Your school: The Stony Brook School added": "Tu escuela: se agregó The Stony Brook School",
+    "The Stony Brook School (Long Island, New York) is now in the Your school list.": "The Stony Brook School (Long Island, Nueva York) ya está en la lista de Tu escuela.",
     "Your school: Aiglon College and P.S. 87 added": "Tu escuela: se agregaron Aiglon College y P.S. 87",
     "Aiglon College (Switzerland) and P.S. 87 (New York) are now in the Your school list.": "Aiglon College (Suiza) y P.S. 87 (Nueva York) ya están en la lista de Tu escuela.",
     "Online games: less delay on other players": "Juegos en línea: menos retraso en los demás jugadores",

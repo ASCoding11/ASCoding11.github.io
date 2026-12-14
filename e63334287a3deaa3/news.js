@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-13', version: '2.77.3', title: 'Your school: The Stony Brook School added', kind: 'fix',
+     items: [
+      'The Stony Brook School (Long Island, New York) is now in the Your school list.']},
     {date: '2026-12-12', version: '2.77.2', title: 'Your school: Aiglon College and P.S. 87 added', kind: 'fix',
      items: [
       'Aiglon College (Switzerland) and P.S. 87 (New York) are now in the Your school list.']},
