@@ -246,7 +246,7 @@
     { k: 'hp', n: 'Blackwade', d: 'hush-pools', room: ROOM },
     { k: 'vq', n: 'Sky Duel', d: 'sky-duel', room: ROOM },
     { k: 'qg', n: 'Putterby', d: 'putterby', room: ROOM },
-    { k: 'kf', n: 'Kerfuffle', d: 'kerfuffle', room: ROOM },
+    { k: 'kf', n: 'Smash Dudes', d: 'kerfuffle', room: ROOM },
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', room: ROOM },
     { k: 'td', n: 'Tread Duel', d: 'tread-duel', room: ROOM },
     { k: 'rg', n: 'Ringout', d: 'ringout', room: ROOM },

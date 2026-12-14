@@ -201,7 +201,7 @@
       { k: 'deaths', l: 'Deaths', f: 'n', u: 'death', rate: 0.5, hide: true },
       { k: 'kd', l: 'K/D (all time)', chip: 'K/D', f: 'kd', kd: ['kdkills', 'deaths'], min: 20, hi: 100 },
       { k: 'wins', l: 'Online match wins', f: 'n', u: 'win', rate: 1 / 60 }] },
-    { d: 'kerfuffle', n: 'Kerfuffle', st: [{ k: 'wins', l: 'Online match wins', f: 'n', u: 'win', rate: 1 / 60 },
+    { d: 'kerfuffle', n: 'Smash Dudes', st: [{ k: 'wins', l: 'Online match wins', f: 'n', u: 'win', rate: 1 / 60 },
       { k: 'mkos', l: 'Most knockouts in a match', chip: 'Best match', f: 'n', u: 'knockout', hi: 15, le: 'kos' },
       { k: 'kos', l: 'Knockouts (all time)', chip: 'Knockouts', f: 'n', u: 'knockout', rate: 0.5 }] },
     { d: 'putterby', n: 'Putterby', st: [

@@ -162,7 +162,7 @@
     { k: 'dw', n: 'Deepword', d: 'deepword', max: 12, nk: 'deepword-name' },
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', max: 12, nk: 'pufferparty:name' },
     { k: 'qg', n: 'Putterby', d: 'putterby', max: 8, nk: 'putterby:name' },
-    { k: 'kf', n: 'Kerfuffle', d: 'kerfuffle', max: 4, nk: 'kerfuffle:name' },
+    { k: 'kf', n: 'Smash Dudes', d: 'kerfuffle', max: 4, nk: 'kerfuffle:name' },
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', max: 2, nk: 'glidepuck:name' },
     { k: 'td', n: 'Tread Duel', d: 'tread-duel', max: 2, nk: 'tread-duel:name' },
     { k: 'rg', n: 'Ringout', d: 'ringout', max: 2, nk: 'ringout:name' },
