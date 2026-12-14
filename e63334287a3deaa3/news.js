@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-13', version: '2.78', title: 'Backrooms Escape: the monster has a face now', kind: 'feature',
+     cover: 'New monster face', tags: ['Backrooms Escape', 'Horror'], items: [
+      'Shine your flashlight on it: dead grey skin, sunken weeping eyes, split cheeks and a mouth full of fangs.',
+      'Its jaw hangs open, and it gapes wide when it hunts you.',
+      'When it spots you, it stops dead and stares before it comes.',
+      'Get close and you can hear it breathing and its jaw clicking. Static creeps over your screen as it nears.',
+      'Getting caught means its face, right in yours. Gentler scare still keeps that calm.']},
     {date: '2026-12-13', version: '2.77.3', title: 'Your school: The Stony Brook School added', kind: 'fix',
      items: [
       'The Stony Brook School (Long Island, New York) is now in the Your school list.']},
