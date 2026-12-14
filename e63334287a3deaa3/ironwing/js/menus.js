@@ -1,7 +1,7 @@
-/* Ironwing menus: content note, title (the mission you are on, Deploy), flight plan (the ten missions: done, ready or
+/* WWII: Ironwing menus: content note, title (the mission you are on, Deploy), flight plan (the ten missions: done, ready or
    locked, with medals), briefing, the story so far (with Reset the story), pause, settings, controls, results (with the
    story's next paragraph) and failure screens. Screens are plain DOM panels over the live 3D scene. The campaign's
-   order, locks and story follow Midnight Ops. */
+   order, locks and story follow WWII: Frontline. */
 (function () {
   'use strict';
   const $ = IW.$, UI = IW.menus = { cur: null, back: 'title' };

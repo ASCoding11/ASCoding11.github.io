@@ -1,4 +1,4 @@
-/* Midnight Ops: the loading screen and the title menu (December 2026, after Call of Duty: Ghosts). Both are dark, with
+/* WWII: Frontline: the loading screen and the title menu (December 2026, after Call of Duty: Ghosts). Both are dark, with
    a big masked soldier on the right and the menu on the left as a stack of thin bars, the chosen one lit, with a line
    under it saying what it does. Everything here is made in code as the page opens:
    - the soldier (paint): a close three-quarter bust of a special-forces operator in the soldiers' modern kit (gear.js),

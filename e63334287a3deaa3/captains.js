@@ -7,7 +7,7 @@
  *                                                             data-switches the account is never looked up
  *
  * The site has cosmetics that are finished but not open to players: the shop and wallet (cosmetics.js, wallet.js,
- * shop/), Driftfall's Locker, Boostball's extra bodies and Kit, and Slipstream's Garage. Each has its own one-line
+ * shop/), Battle Royale's Locker, Boostball's extra bodies and Kit, and Slipstream's Garage. Each has its own one-line
  * switch that opens it to everyone (ENABLED in cosmetics.js, LOCKER_PUBLIC in drop-zone/, GARAGE_PUBLIC in boostball/).
  * Until a switch is flipped, this file is the only other way in:
  *

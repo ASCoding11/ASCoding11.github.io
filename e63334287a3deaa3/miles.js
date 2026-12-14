@@ -61,8 +61,8 @@
  * Miles = 100 per hour played (the hours leaderboard.js accepts: at most 24 a day since the boards began, across all games)
  * + points for success in each game, each kind capped so no single game can carry someone:
  *   running counts:  wins 40 each (Rumble Karts, Backrooms, Boostball; cap 4,000), kills 2 (Shell Crackers, Backrooms; 2,000),
- *                    wrecks 2 (2,000), goals 10 (2,000), Coil cut-offs 5 (2,000), Chromaflage hiders found 10 (2,000) and rounds
- *                    hidden 20 (2,000), Odd One Out props found 5 (2,000) and rounds won 20 (2,000), Tumble crowns 50 (4,000) and
+ *                    wrecks 2 (2,000), goals 10 (2,000), Slither Snake cut-offs 5 (2,000), Chromaflage hiders found 10 (2,000) and rounds
+ *                    hidden 20 (2,000), Props vs Hunters props found 5 (2,000) and rounds won 20 (2,000), Tumble crowns 50 (4,000) and
  *                    shows 5 (1,000), Spire towers 20 (2,000), Trivium streak 30 a day (1,500), Showdown hands 2 (1,000),
  *                    Gridpop lines 2 (1,000), Stackfall lines 5 (1,000), watermelons 50 (1,500),
  *                    Puffer Party online wins 20 (2,000) and answers 1 (1,000), daily puzzles finished 5 each (2,000) and
@@ -72,7 +72,7 @@
  *                    at 10 min); Updraft height ÷ 2 (500 at the summit); a Slipstream lap within 2.5× the track's quickest possible
  *                    lap: up to 200 a track (2,000 for all tracks), 100 a course record held (1,000); 2048 tile: 500 at 2048, 1,000
  *                    at 4096, 1,500 at 8192+ and best score ÷ 100 (500); Gridpop score ÷ 50 (1,000); Stackfall Classic and Sand
- *                    ÷ 200 (1,000 each); Melon Merge score ÷ 10 (1,500); Coil longest snake ÷ 10 (1,500); Trivium best Daily ÷ 10
+ *                    ÷ 200 (1,000 each); Melon Merge score ÷ 10 (1,500); Slither Snake longest snake ÷ 10 (1,500); Trivium best Daily ÷ 10
  *                    (1,500); Showdown biggest pot ÷ 200 (500)
  * Tiers: Economy under 2,000 · Business Class 2,000–9,999 · First Class 10,000–39,999 · Private Jet 40,000+.
  * Awards (AWARDS below) are honours the owners hand out by account uid, beside the tier and nothing to do with miles.
@@ -81,7 +81,7 @@
  * Captain isn't on the miles scale at all: it's the OWNERS list below, whatever their miles; Vice Captain is the
  * VICE_CAPTAINS list the same way.
  * So an hour a day for three weeks is Business; First takes about 100 hours, or 50 with a lot of winning; Private Jet is a year.
- * (Tuned against the live boards a week in: the score rules were halved or quartered after one good Stackfall or Coil
+ * (Tuned against the live boards a week in: the score rules were halved or quartered after one good Stackfall or Slither Snake
  * sitting alone was putting people in Business Class.)
  */
 (function () {

@@ -1,4 +1,4 @@
-/* Ironwing films. Each mission opens with a short film, as in Midnight Ops: the chart of the Kalder Sea with the leg you
+/* WWII: Ironwing films. Each mission opens with a short film, as in WWII: Frontline: the chart of the Kalder Sea with the leg you
    are about to fly, then shots of the mission's own world, between two black bars, with the narrator's
    lines under the picture and the place and time over it. The world in a film is alive but its clock is stopped: ships
    sail, aircraft fly and your own aircraft holds its deck or flies straight on, while the mission's script waits

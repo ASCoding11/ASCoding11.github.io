@@ -1,4 +1,4 @@
-/* Midnight Ops: the squad. One or two paratroopers who go where you go and fight beside you, in the manner of a
+/* WWII: Frontline: the squad. One or two paratroopers who go where you go and fight beside you, in the manner of a
    campaign shooter's allies: your own bullets and grenades pass them by, and they are not in your way (you can walk
    through them). The enemy can hurt them (December 2026; until then nothing could): in a fight some of his men pick one of
    ours they can see instead of you (enemy.js, "mark"), his grenades, mortar bombs and tank shells reach them, and a man

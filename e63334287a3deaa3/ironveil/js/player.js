@@ -1,4 +1,4 @@
-/* Midnight Ops: the player. Walk 3.8 m/s, sprint 6.4, crouch 1.9, aiming 2.4. Health 100: after three seconds
+/* WWII: Frontline: the player. Walk 3.8 m/s, sprint 6.4, crouch 1.9, aiming 2.4. Health 100: after three seconds
    without a hit it comes back at 30 a second, to a cap that drops a tenth with each wound (worn down, below) (Difficulty adds a moment after each hit and one save from a killing hit). The camera adds a head bob tied to distance walked, a lean into
    strafes, a dip on landing and the gun's recoil kick. */
 (function () {

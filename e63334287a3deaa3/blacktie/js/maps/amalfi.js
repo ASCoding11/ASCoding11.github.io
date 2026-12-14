@@ -176,12 +176,11 @@
   COAST.bridge = [ptIndex(852), ptIndex(908)];
 
   // ------------------------------------------------------------------ palettes (sRGB, from photos of the coast)
-  var WALLS = K.WALLS, SHUTTERS = K.SHUTTERS;
+  var SHUTTERS = K.SHUTTERS;
   var LAND = null, rnd = null;
 
   // ------------------------------------------------------------------ the build
   function build() {
-    var R = RP.R;
     rnd = M.rng(1977);
     Math.random = rnd;   // the map is the same on every visit (restored at the end)
     RP.MapTex.build();
@@ -236,7 +235,6 @@
   }
 
   // tint (1 = plain rock/scrub) and vegetation amount for the terrain textures and the far ring
-  var _ln = new T.Vector3();
   function landColour(x, z, h, slope, out, outer) {
     var r = 1, g = 1, b = 1, veg = 0.85, built = 0;   // built: steep faces here are dry-stone walls (towns, terraces)
     if (outer) { out[0] = 0.98; out[1] = 1; out[2] = 1.02; out[3] = h < 1 ? 0 : 0.9; return; }
@@ -787,22 +785,22 @@
     for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) K.tree('lemon', X0 + (X1 - X0) * (a * 2 + 1) / 6, Z0 + (Z1 - Z0) * (b * 2 + 1) / 6, 20);
     for (a = 0; a < 4; a++) {
       var px3 = X0 + (X1 - X0) * a / 3;
-      B.box('bark', px3, 22.4, (Z0 + Z1) / 2, 0.08, 0.08, Z1 - Z0 + 0.4, 0, { col: pc, cls: 'detail', ao: 0 });
-      [Z0, (Z0 + Z1) / 2, Z1].forEach(function (pz3) { if (a < 3 || pz3 < Z1) B.geo('bark', B.geos.cyl6, px3, 20, pz3, 0, 0.12, 2.48, 0.12, C('#6d5a45'), { cls: 'detail' }); });
+      B.box('bark', px3, 22.9, (Z0 + Z1) / 2, 0.08, 0.08, Z1 - Z0 + 0.4, 0, { col: pc, cls: 'detail', ao: 0 });
+      [Z0, (Z0 + Z1) / 2, Z1].forEach(function (pz3) { if (a < 3 || pz3 < Z1) B.geo('bark', B.geos.cyl6, px3, 20, pz3, 0, 0.12, 2.98, 0.12, C('#6d5a45'), { cls: 'detail' }); });
     }
-    for (a = 0; a < 5; a++) B.box('bark', (X0 + X1) / 2, 22.48, Z0 + (Z1 - Z0) * a / 4, X1 - X0 + 0.4, 0.06, 0.06, 0, { col: pc, cls: 'detail', ao: 0 });
+    for (a = 0; a < 5; a++) B.box('bark', (X0 + X1) / 2, 22.98, Z0 + (Z1 - Z0) * a / 4, X1 - X0 + 0.4, 0.06, 0.06, 0, { col: pc, cls: 'detail', ao: 0 });
     // the lower terrace (16.5 m), by the stair path
     (function (p) {
       for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) {
         var lx = p[0] - 6 + a * 6, lz = p[1] - 5 + b * 5;
         K.tree('lemon', lx, lz, p[2]);
-        B.geo('bark', B.geos.cyl6, lx + 2.5, p[2], lz + 2.2, 0, 0.12, 2.4, 0.12, C('#6d5a45'), { cls: 'detail' });
+        B.geo('bark', B.geos.cyl6, lx + 2.5, p[2], lz + 2.2, 0, 0.12, 3.08, 0.12, C('#6d5a45'), { cls: 'detail' });
       }
       K.wall(p[0] - 12, p[1] + 9, p[0] + 12, p[1] + 9, p[2] - 3, 3.1, 0.7, '#b9ac96', { mat: 'rubble', cmat: 'stone', uvs: 2 });
-      for (a = 0; a < 4; a++) B.box('bark', p[0] - 9 + a * 6, p[2] + 2.4, p[1], 0.08, 0.08, 14, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
-      for (a = 0; a < 5; a++) B.box('bark', p[0], p[2] + 2.48, p[1] - 6 + a * 3, 18, 0.06, 0.06, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
+      for (a = 0; a < 4; a++) B.box('bark', p[0] - 9 + a * 6, p[2] + 3.0, p[1], 0.08, 0.08, 14, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
+      for (a = 0; a < 5; a++) B.box('bark', p[0], p[2] + 3.08, p[1] - 6 + a * 3, 18, 0.06, 0.06, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
     })([-150, -10, 16.5]);
-    // steps from the villa down to its private landing (phase 2 boat dock)
+    // steps from the villa down to its private landing
     K.stair(-178, 64, y, -178, 80, 3, 2.2, { base: 0, sideMat: 'rubble', cls: 'shell' });   // starts flush with the terrace's edge (half a metre out left a gap to fall into at the top)
     B.box('concrete', -178, 0, 84, 8, 3, 8, 0, { col: C('#c8bdab'), collide: 'stone', kind: 'dock', cls: 'shell', uvs: 3, deck: true });
     K.bollard(-175.2, 87, 3, 'iron'); K.bollard(-180.8, 87, 3, 'iron');

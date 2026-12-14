@@ -1,4 +1,4 @@
-/* Gearhead races: time trials through checkpoint gates. The page drives; core.js checks the order and pays.
+/* Idle Garage Tycoon races: time trials through checkpoint gates. The page drives; core.js checks the order and pays.
    A run: drive into the start arch, press E, 3-2-1, then every gate in order (the next one glows gold, the rest are
    hidden), laps as the race says, and the finish. The best run is saved as a ghost (x, z, yaw ten times a second)
    and replayed as a see-through car next time. */

@@ -30,6 +30,7 @@
 <script src="/e63334287a3deaa3/miles.js" defer></script>
 <script src="/e63334287a3deaa3/tabs.js?v=20261210c" defer></script> <!-- the bar of tabs (layout.js opens the game types with it) -->
 <script src="/e63334287a3deaa3/favorites.js" defer></script> <!-- the stars on the games and the Favorites tab (before layout.js, which runs the tabs) -->
+<script src="/e63334287a3deaa3/newest.js" defer></script> <!-- the New tab: the ten newest games, from What's new (newest.js) -->
 <script src="/e63334287a3deaa3/layout.js?v=20261210c" defer></script>
 <script src="/e63334287a3deaa3/gamesearch.js" defer></script>
 <script src="/e63334287a3deaa3/school.js" defer></script>
@@ -45,7 +46,7 @@
     <p class="intro">Forty-seven games and nine daily puzzles that aren't on the main site.</p>
     <p class="intro"><a href="/e63334287a3deaa3/m/" data-direct>On a phone? Open the phone version →</a> Every game, made for touch, and you can add it to your home screen.</p>
     <!-- My replays (replays/, kept on this device by replay.js). In the header so the home page's reveal() gets it too; it opens there in the game layer. -->
-    <p class="intro"><a href="/e63334287a3deaa3/replays/">🎬 My replays →</a> Your latest clips from Slipstream, Boostball and Driftfall, kept on this device.</p>
+    <p class="intro"><a href="/e63334287a3deaa3/replays/">🎬 My replays →</a> Your latest clips from Slipstream, Boostball and Battle Royale, kept on this device.</p>
     <!-- The one Turkey Week switch for every game (events.js fills it in and shows it only during the event; see README). -->
     <button type="button" data-turkey-switch hidden></button>
     <!-- Your school (school.js fills it in; see README). In the header so the home page's reveal(), which copies the header, gets it too. -->
@@ -61,10 +62,11 @@
          bubble to the picked one, fills in each tab's count, remembers the pick between visits (localStorage br:tab)
          and opens the tab a link names (#tab=puzzles); while the game search has text in it every section shows.
          Favorites comes first: favorites.js fills its section with the games starred on their cards, and layout.js
-         opens it first whenever there are any. -->
-    <nav class="gs-nav" aria-label="Game types" role="tablist" style="--gs-n:8">
+         opens it first whenever there are any. New comes next: newest.js fills it with the ten newest games. -->
+    <nav class="gs-nav" aria-label="Game types" role="tablist" style="--gs-n:9">
       <span class="gs-bub" aria-hidden="true"></span>
       <button type="button" role="tab" class="gs-nb gs-favs" data-go="gs-favs" data-tone="b" aria-controls="gs-favs-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b>Favorites</b><small>0</small></button>
+      <button type="button" role="tab" class="gs-nb gs-new" data-go="gs-new" data-tone="a" aria-controls="gs-new-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg><b>New</b><small>0</small></button>
       <button type="button" role="tab" class="gs-nb gs-cars" data-go="gs-cars" aria-controls="gs-cars-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg><b>Cars</b><small>6</small></button>
       <button type="button" role="tab" class="gs-nb gs-shooters" data-go="gs-shooters" aria-controls="gs-shooters-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/></svg><b>Shooters</b><small>5</small></button>
       <button type="button" role="tab" class="gs-nb gs-parkour" data-go="gs-parkour" aria-controls="gs-parkour-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg><b>Parkour</b><small>7</small></button>
@@ -76,6 +78,16 @@
     <section class="gs gs-favs is-off" id="gs-favs-sec" role="tabpanel" aria-labelledby="gs-favs">
       <div class="gs-head">
         <div class="gs-tt"><h2 id="gs-favs">Favorites</h2><p>Your favorite games, a tap away.</p></div>
+      </div>
+      <div class="gc-grid"></div>
+    </section>
+    <!-- New: the ten newest games, newest first. newest.js fills the grid with copies of their cards, working out which
+         games from What's new (news.js), so nothing here needs changing when a game is added. -->
+    <section class="gs gs-new is-off" id="gs-new-sec" role="tabpanel" aria-labelledby="gs-new">
+      <div class="gs-head">
+        <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg></span>
+        <div class="gs-tt"><h2 id="gs-new">New games</h2><p>The ten newest games, latest first.</p></div>
+        <span class="gs-n">10 games</span>
       </div>
       <div class="gc-grid"></div>
     </section>
@@ -182,17 +194,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/flipline/" aria-label="Open Chromeline" tabindex="-1">
-          <img src="/e63334287a3deaa3/flipline/preview.jpg" srcset="/e63334287a3deaa3/flipline/preview-640.webp 640w, /e63334287a3deaa3/flipline/preview-1280.webp 1280w, /e63334287a3deaa3/flipline/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Chromeline in play in a neon city at night: a rider in a white helmet with a glowing visor rides an electric bike with lit cyan wheel rims round the inside of a glowing loop-the-loop, gold coins hang at the top of the loop, and lit towers, holographic signs and a ringed moon fill the sky above a dark circuit-panel track. Distance, score and coins sit along the top." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/flipline/" aria-label="Open Flip Rider" tabindex="-1">
+          <img src="/e63334287a3deaa3/flipline/preview.jpg" srcset="/e63334287a3deaa3/flipline/preview-640.webp 640w, /e63334287a3deaa3/flipline/preview-1280.webp 1280w, /e63334287a3deaa3/flipline/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Flip Rider in play in a neon city at night: a rider in a white helmet with a glowing visor rides an electric bike with lit cyan wheel rims round the inside of a glowing loop-the-loop, gold coins hang at the top of the loop, and lit towers, holographic signs and a ringed moon fill the sky above a dark circuit-panel track. Distance, score and coins sit along the top." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Stunt bike</span>
-          <span class="gc-cover" aria-hidden="true">Chromeline</span>
+          <span class="gc-cover" aria-hidden="true">Flip Rider</span>
         </a>
         <div class="body">
-          <h3>Chromeline</h3>
+          <h3>Flip Rider</h3>
           <p class="gc-blurb">Hold to ride, hold in the air to flip, ride the loops for gems.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>24 levels</li><li>Endless</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Chromeline"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Flip Rider"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A side-on stunt bike game in a neon city at night (formerly Flipline). One button: hold to ride, hold in the air to flip backwards, and let go in time to land on your wheels. Carry your speed round loop-the-loops and out of half-pipes, hit boost strips into long launches, and land clean to build a combo while the swinging mace, spikes, saws, crushers and laser gates try to stop you.</p>
               <ul class="feats">
@@ -344,17 +356,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/drop-zone/" aria-label="Open Driftfall" tabindex="-1">
-          <img src="/e63334287a3deaa3/drop-zone/preview.jpg" srcset="/e63334287a3deaa3/drop-zone/preview-640.webp 640w, /e63334287a3deaa3/drop-zone/preview-1280.webp 1280w, /e63334287a3deaa3/drop-zone/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Driftfall in play: a player in a yellow jacket stands on a grassy hillside with a rifle, looking down at the Pinecone Plaza mall and its parked cars, a wooden wall-and-ramp build and a bot below, with Signal Point's tower on its hill and the dam in its valley beyond, the island minimap with its hills and the storm circle top right and health, shield and item slots along the bottom." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/drop-zone/" aria-label="Open Battle Royale" tabindex="-1">
+          <img src="/e63334287a3deaa3/drop-zone/preview.jpg" srcset="/e63334287a3deaa3/drop-zone/preview-640.webp 640w, /e63334287a3deaa3/drop-zone/preview-1280.webp 1280w, /e63334287a3deaa3/drop-zone/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Battle Royale in play: a player in a yellow jacket stands on a grassy hillside with a rifle, looking down at the Pinecone Plaza mall and its parked cars, a wooden wall-and-ramp build and a bot below, with Signal Point's tower on its hill and the dam in its valley beyond, the island minimap with its hills and the storm circle top right and health, shield and item slots along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Battle royale</span>
-          <span class="gc-cover" aria-hidden="true">Driftfall</span>
+          <span class="gc-cover" aria-hidden="true">Battle Royale</span>
         </a>
         <div class="body">
-          <h3>Driftfall</h3>
+          <h3>Battle Royale</h3>
           <p class="gc-blurb">Jump from the Drifter, glide down, loot, build and outlast the storm.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 30</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Battle royale</li><li>Build</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Driftfall"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Battle Royale"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A third-person battle royale on Gullrock Isle, a small island built for quick matches. Everyone rides the Drifter across the island, jumps when they like and glides down to land anywhere. Open chests for weapons and heals, build walls, floors and ramps from the scrap you gather, and be the last one standing as the storm closes in.</p>
               <ul class="feats">
@@ -475,7 +487,7 @@
       </article>
       <article class="project gc wide">
         <a class="shot" href="/e63334287a3deaa3/tumble-trials/" aria-label="Open Tumble Trials" tabindex="-1">
-          <img src="/e63334287a3deaa3/tumble-trials/preview.jpg" srcset="/e63334287a3deaa3/tumble-trials/preview-640.webp 640w, /e63334287a3deaa3/tumble-trials/preview-1280.webp 1280w, /e63334287a3deaa3/tumble-trials/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tumble Trials on Sink or Skip: round, colourful beans with name tags hop along a line of patterned stepping stones over a turquoise sea of slime toward a checkpoint deck, more stones and a glowing FINISH arch, with soft hills on the horizon." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/tumble-trials/preview.jpg" srcset="/e63334287a3deaa3/tumble-trials/preview-640.webp 640w, /e63334287a3deaa3/tumble-trials/preview-1280.webp 1280w, /e63334287a3deaa3/tumble-trials/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tumble Trials on Sink or Skip: round, colourful beans with name tags hop along a line of patterned stepping stones over a calm teal sea of slime that fades into the haze, toward a checkpoint deck, more stones and a glowing FINISH arch, with soft hills on the horizon." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Party show</span>
           <span class="gc-cover" aria-hidden="true">Tumble Trials</span>
         </a>
@@ -592,17 +604,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/rollaway/" aria-label="Open Overdrop" tabindex="-1">
-          <img src="/e63334287a3deaa3/rollaway/preview.jpg" srcset="/e63334287a3deaa3/rollaway/preview-640.webp 640w, /e63334287a3deaa3/rollaway/preview-1280.webp 1280w, /e63334287a3deaa3/rollaway/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Overdrop in play at 342 m and 142 km/h: a blue chrome ball drops down a steep skyway of dark violet panels with glowing cyan edges and circuit traces, toward hammers swinging under magenta-lit gantries. Dark skyscrapers with lit windows stand from far below on both sides, columns of pink and cyan lights hang plumb beside the track, and a magenta horizon with a city skyline sits at the top; the distance and speed are top left, the multiplier, score and shards top right." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/rollaway/" aria-label="Open Sloped" tabindex="-1">
+          <img src="/e63334287a3deaa3/rollaway/preview.jpg" srcset="/e63334287a3deaa3/rollaway/preview-640.webp 640w, /e63334287a3deaa3/rollaway/preview-1280.webp 1280w, /e63334287a3deaa3/rollaway/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sloped in play at 342 m and 142 km/h: a blue chrome ball drops down a steep skyway of dark violet panels with glowing cyan edges and circuit traces, toward hammers swinging under magenta-lit gantries. Dark skyscrapers with lit windows stand from far below on both sides, columns of pink and cyan lights hang plumb beside the track, and a magenta horizon with a city skyline sits at the top; the distance and speed are top left, the multiplier, score and shards top right." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Downhill runner</span>
-          <span class="gc-cover" aria-hidden="true">Overdrop</span>
+          <span class="gc-cover" aria-hidden="true">Sloped</span>
         </a>
         <div class="body">
-          <h3>Overdrop</h3>
+          <h3>Sloped</h3>
           <p class="gc-blurb">Plunge a chrome ball down a neon skyway and dodge everything at speed.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>Endless</li><li>Daily run</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Overdrop"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Sloped"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">Formerly Rollaway. A chrome ball drops on its own down a steep skyway of dark panels and glowing edges, plunging through a city at night, and the steeper the deck the faster it goes. You only steer, and it has weight: it drifts, curves pull it outward and landings bounce. Go over a cyan edge or touch anything striped in amber and the run is over.</p>
               <ul class="feats">
@@ -690,17 +702,17 @@
         </div>
       </article>
       <article class="project gc wide">
-        <a class="shot" href="/e63334287a3deaa3/odd-one-out/" aria-label="Open Odd One Out" tabindex="-1">
-          <img src="/e63334287a3deaa3/odd-one-out/preview.jpg" srcset="/e63334287a3deaa3/odd-one-out/preview-640.webp 640w, /e63334287a3deaa3/odd-one-out/preview-1280.webp 1280w, /e63334287a3deaa3/odd-one-out/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Odd One Out in the shopping mall's food court: a hunter in an orange vest takes aim across rows of teal plastic chairs and round tables, and a tracer streaks toward one of the chairs, which is really a player in disguise. The clock, the props and hunters left, and the hunter's health and ammo are on screen." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/odd-one-out/" aria-label="Open Props vs Hunters" tabindex="-1">
+          <img src="/e63334287a3deaa3/odd-one-out/preview.jpg" srcset="/e63334287a3deaa3/odd-one-out/preview-640.webp 640w, /e63334287a3deaa3/odd-one-out/preview-1280.webp 1280w, /e63334287a3deaa3/odd-one-out/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Props vs Hunters in the shopping mall's food court: a hunter in an orange vest takes aim across rows of teal plastic chairs and round tables, and a tracer streaks toward one of the chairs, which is really a player in disguise. The clock, the props and hunters left, and the hunter's health and ammo are on screen." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Prop hunt</span>
-          <span class="gc-cover" aria-hidden="true">Odd One Out</span>
+          <span class="gc-cover" aria-hidden="true">Props vs Hunters</span>
         </a>
         <div class="body">
-          <h3>Odd One Out</h3>
+          <h3>Props vs Hunters</h3>
           <p class="gc-blurb">Props vs Hunters: become anything and keep very still.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 16</li><li>Bots</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Odd One Out"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Props vs Hunters"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">Props vs Hunters. Props aim at anything in the room and turn into an exact copy of it: a cardboard box, an office chair, a garden gnome. Then they park beside the real ones and keep still. Hunters get a rifle and a few minutes, and every shot at a real object costs them health.</p>
               <ul class="feats">
@@ -781,17 +793,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/putterby/" aria-label="Open Putterby" tabindex="-1">
-          <img src="/e63334287a3deaa3/putterby/preview.jpg" srcset="/e63334287a3deaa3/putterby/preview-640.webp 640w, /e63334287a3deaa3/putterby/preview-1280.webp 1280w, /e63334287a3deaa3/putterby/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Putterby in play: a mini golf hole of green felt with cream rails on a brick base, a purple spinning bar in a wide square green, red bumpers in its corners and a sand strip before the flag. Coloured golf balls from four players sit on the green with their name tags, and an aiming arrow points from the player's ball toward the spinner, with the power bar filling at the bottom." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/putterby/" aria-label="Open Putt Putt" tabindex="-1">
+          <img src="/e63334287a3deaa3/putterby/preview.jpg" srcset="/e63334287a3deaa3/putterby/preview-640.webp 640w, /e63334287a3deaa3/putterby/preview-1280.webp 1280w, /e63334287a3deaa3/putterby/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Putt Putt in play: a mini golf hole of green felt with cream rails on a brick base, a purple spinning bar in a wide square green, red bumpers in its corners and a sand strip before the flag. Coloured golf balls from four players sit on the green with their name tags, and an aiming arrow points from the player's ball toward the spinner, with the power bar filling at the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Mini golf</span>
-          <span class="gc-cover" aria-hidden="true">Putterby</span>
+          <span class="gc-cover" aria-hidden="true">Putt Putt</span>
         </a>
         <div class="body">
-          <h3>Putterby</h3>
+          <h3>Putt Putt</h3>
           <p class="gc-blurb">Nine holes of loops, ramps, gates and ponds. Lowest card wins.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Daily hole</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Putterby"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Putt Putt"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A toy-town mini golf course in 3D. Drag back from your ball and let go to putt: the ball rolls, banks off rails, climbs ramps, flies off ledges, goes round loops and drops into the cup only if it's slow enough. Water and going out of bounds cost a stroke.</p>
               <ul class="feats">
@@ -809,17 +821,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/sketchy/" aria-label="Open Sketchy" tabindex="-1">
-          <img src="/e63334287a3deaa3/sketchy/preview.jpg" srcset="/e63334287a3deaa3/sketchy/preview-640.webp 640w, /e63334287a3deaa3/sketchy/preview-1280.webp 1280w, /e63334287a3deaa3/sketchy/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sketchy in play: a hand-drawn red and white lighthouse with yellow beams of light stands on a bright blue sea with white waves and two black birds in the sky. The word to guess at the top is ten blanks, the players are listed on the left with their round cartoon faces, and the chat on the right shows guesses of tower and castle, with lighthous marked as close." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/sketchy/" aria-label="Open Scribble Live" tabindex="-1">
+          <img src="/e63334287a3deaa3/sketchy/preview.jpg" srcset="/e63334287a3deaa3/sketchy/preview-640.webp 640w, /e63334287a3deaa3/sketchy/preview-1280.webp 1280w, /e63334287a3deaa3/sketchy/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Scribble Live in play: a hand-drawn red and white lighthouse with yellow beams of light stands on a bright blue sea with white waves and two black birds in the sky. The word to guess at the top is ten blanks, the players are listed on the left with their round cartoon faces, and the chat on the right shows guesses of tower and castle, with lighthous marked as close." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2536b8;color:#fff;font-weight:700">New</b>Drawing</span>
-          <span class="gc-cover" aria-hidden="true">Sketchy</span>
+          <span class="gc-cover" aria-hidden="true">Scribble Live</span>
         </a>
         <div class="body">
-          <h3>Sketchy</h3>
+          <h3>Scribble Live</h3>
           <p class="gc-blurb">Draw the word, guess everyone else's drawings in the chat.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 2 to 12</li><li>Pick topics</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Sketchy"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Scribble Live"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">Take turns being the artist: pick one of a few words and draw it while everyone else types guesses into the chat. Wrong guesses cost nothing, you're told when you're close, and letters show up as hints as time runs out. Guess fast for more points; the artist scores for everyone who gets it.</p>
               <ul class="feats">
@@ -999,17 +1011,17 @@
       </div>
       <div class="gc-grid">
       <article class="project gc wide pw">
-        <a class="shot" href="/e63334287a3deaa3/coil/" aria-label="Open Coil" tabindex="-1">
-          <img src="/e63334287a3deaa3/coil/preview.jpg" srcset="/e63334287a3deaa3/coil/preview-640.webp 640w, /e63334287a3deaa3/coil/preview-1280.webp 1280w, /e63334287a3deaa3/coil/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Coil in play: a glowing mint snake boosts diagonally across a dark hexagon-tiled arena scattered with coloured pellets, a striped green snake curls nearby, and the leaderboard, length counter and round minimap sit in the corners." width="1920" height="1200" loading="lazy" style="object-position:50% 45%">
+        <a class="shot" href="/e63334287a3deaa3/coil/" aria-label="Open Slither Snake" tabindex="-1">
+          <img src="/e63334287a3deaa3/coil/preview.jpg" srcset="/e63334287a3deaa3/coil/preview-640.webp 640w, /e63334287a3deaa3/coil/preview-1280.webp 1280w, /e63334287a3deaa3/coil/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Slither Snake in play: a glowing mint snake boosts diagonally across a dark hexagon-tiled arena scattered with coloured pellets, a striped green snake curls nearby, and the leaderboard, length counter and round minimap sit in the corners." width="1920" height="1200" loading="lazy" style="object-position:50% 45%">
           <span class="gc-genre">Arcade</span>
-          <span class="gc-cover" aria-hidden="true">Coil</span>
+          <span class="gc-cover" aria-hidden="true">Slither Snake</span>
         </a>
         <div class="body">
-          <h3>Coil</h3>
+          <h3>Slither Snake</h3>
           <p class="gc-blurb">Grow your snake and cut off the bigger ones.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 10</li><li>Bots</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Coil"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Slither Snake"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">An online snake arena. Eat glowing pellets to grow, boost to slip in front of other snakes, and when they run into your body their whole length spills out as food for you. Stay inside the red ring.</p>
               <ul class="feats">
@@ -1093,17 +1105,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/beatvault/" aria-label="Open Pulsebox" tabindex="-1">
-          <img src="/e63334287a3deaa3/beatvault/preview.jpg" srcset="/e63334287a3deaa3/beatvault/preview-640.webp 640w, /e63334287a3deaa3/beatvault/preview-1280.webp 1280w, /e63334287a3deaa3/beatvault/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Pulsebox in play on a black disco stage: a glowing white square with a cyan edge and a trail of fading outlines hops over a red-orange spiky spark on a dance floor of dark tiles lit by a bright cyan line, with a skyline of equaliser bars, a grid running to the horizon and a row of stage lamps above. Along the top, the attempt count and percent in pixel letters, a progress bar, and a pause button." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/beatvault/" aria-label="Open Geometry Run" tabindex="-1">
+          <img src="/e63334287a3deaa3/beatvault/preview.jpg" srcset="/e63334287a3deaa3/beatvault/preview-640.webp 640w, /e63334287a3deaa3/beatvault/preview-1280.webp 1280w, /e63334287a3deaa3/beatvault/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Geometry Run in play on a black disco stage: a glowing white square with a cyan edge and a trail of fading outlines hops over a red-orange spiky spark on a dance floor of dark tiles lit by a bright cyan line, with a skyline of equaliser bars, a grid running to the horizon and a row of stage lamps above. Along the top, the attempt count and percent in pixel letters, a progress bar, and a pause button." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Rhythm</span>
-          <span class="gc-cover" aria-hidden="true">Pulsebox</span>
+          <span class="gc-cover" aria-hidden="true">Geometry Run</span>
         </a>
         <div class="body">
-          <h3>Pulsebox</h3>
+          <h3>Geometry Run</h3>
           <p class="gc-blurb">One button, and every jump lands on the beat.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Rhythm</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Pulsebox"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Geometry Run"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A one-button rhythm runner on a neon disco stage (formerly Beatvault). A glowing square runs on its own through six stages, each built on its own song: hop, float, flip and zigzag on the beat, and if you touch a spark you're straight back at the start. Grab the three gold discs hidden off the safe path and reach the exit at the end.</p>
               <ul class="feats">
@@ -1121,17 +1133,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/lanternhold/" aria-label="Open Lanternhold" tabindex="-1">
-          <img src="/e63334287a3deaa3/lanternhold/preview.jpg" srcset="/e63334287a3deaa3/lanternhold/preview-640.webp 640w, /e63334287a3deaa3/lanternhold/preview-1280.webp 1280w, /e63334287a3deaa3/lanternhold/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Lanternhold in play: a low-poly floating island seen from above at an angle, with two sandy roads coming out of purple stone gates on the left and meeting on the way to a glowing lantern on the right. Wooden bolt towers, grey cannons, icy bells, coiled spark towers and golden sun lenses line the roads while orange beetles and pink moths come in, with lives, wave and gold at the top, the next wave's enemies in a box at the top middle and six tower buttons along the bottom." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/lanternhold/" aria-label="Open Tower Defense" tabindex="-1">
+          <img src="/e63334287a3deaa3/lanternhold/preview.jpg" srcset="/e63334287a3deaa3/lanternhold/preview-640.webp 640w, /e63334287a3deaa3/lanternhold/preview-1280.webp 1280w, /e63334287a3deaa3/lanternhold/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tower Defense in play: a low-poly floating island seen from above at an angle, with two sandy roads coming out of purple stone gates on the left and meeting on the way to a glowing lantern on the right. Wooden bolt towers, grey cannons, icy bells, coiled spark towers and golden sun lenses line the roads while orange beetles and pink moths come in, with lives, wave and gold at the top, the next wave's enemies in a box at the top middle and six tower buttons along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Tower defense</span>
-          <span class="gc-cover" aria-hidden="true">Lanternhold</span>
+          <span class="gc-cover" aria-hidden="true">Tower Defense</span>
         </a>
         <div class="body">
-          <h3>Lanternhold</h3>
+          <h3>Tower Defense</h3>
           <p class="gc-blurb">Build towers together and keep the lantern lit.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online co-op · up to 4</li><li>Solo</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Tower defense</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Lanternhold"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Tower Defense"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A co-op tower defense game on a little floating island. The Gloom walks the road to your lantern, and every one that gets there dims it. Build towers on the grass, upgrade them, pick what they aim at, and sell them when the plan changes. Hold 30 waves to win, then keep going in endless mode.</p>
               <ul class="feats">
@@ -1151,17 +1163,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/bunkfall/" aria-label="Open Bunkfall" tabindex="-1">
-          <img src="/e63334287a3deaa3/bunkfall/preview.jpg" srcset="/e63334287a3deaa3/bunkfall/preview-640.webp 640w, /e63334287a3deaa3/bunkfall/preview-1280.webp 1280w, /e63334287a3deaa3/bunkfall/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Bunkfall in play, first person, on a grassy floating island at dusk: a round sleeper in red-and-white striped pajamas and a red nightcap holds a blade beside a bed with a striped red quilt. Ahead, a teal felt bridge reaches across the clouds to the middle island, where a sleeper in teal polka-dot pajamas is crossing toward the bed. Pink blossom trees, more floating islands and a peach sunset fill the background, with the four teams' beds and the clock at the top and health and the hotbar at the bottom." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/bunkfall/" aria-label="Open Bed Battles" tabindex="-1">
+          <img src="/e63334287a3deaa3/bunkfall/preview.jpg" srcset="/e63334287a3deaa3/bunkfall/preview-640.webp 640w, /e63334287a3deaa3/bunkfall/preview-1280.webp 1280w, /e63334287a3deaa3/bunkfall/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Bed Battles in play, first person, on a grassy floating island at dusk: a round sleeper in red-and-white striped pajamas and a red nightcap holds a blade beside a bed with a striped red quilt. Ahead, a teal felt bridge reaches across the clouds to the middle island, where a sleeper in teal polka-dot pajamas is crossing toward the bed. Pink blossom trees, more floating islands and a peach sunset fill the background, with the four teams' beds and the clock at the top and health and the hotbar at the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Team battle</span>
-          <span class="gc-cover" aria-hidden="true">Bunkfall</span>
+          <span class="gc-cover" aria-hidden="true">Bed Battles</span>
         </a>
         <div class="body">
-          <h3>Bunkfall</h3>
+          <h3>Bed Battles</h3>
           <p class="gc-blurb">Guard your bed, break theirs, and don't fall into the clouds.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Bots</li><li style="color:color-mix(in srgb,#d9663a 70%,var(--ink));background:color-mix(in srgb,#d9663a 13%,var(--panel));border-color:color-mix(in srgb,#d9663a 42%,transparent)">New · Team battle</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Bunkfall"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Bed Battles"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">Four pajama crews, four floating islands, four beds. While your bed stands you wake up at home every time you're knocked out; once it's broken, the next knockout is final. Collect copper and silver at your forge and moonstone on the middle islands, shop at your stall, bridge across the sky block by block, and break the other beds. Last team standing wins.</p>
               <ul class="feats">
@@ -1274,17 +1286,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/tread-duel/" aria-label="Open Tread Duel" tabindex="-1">
-          <img src="/e63334287a3deaa3/tread-duel/preview.jpg" srcset="/e63334287a3deaa3/tread-duel/preview-640.webp 640w, /e63334287a3deaa3/tread-duel/preview-1280.webp 1280w, /e63334287a3deaa3/tread-duel/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tread Duel in play on the Dust Depot arena, seen from above: an orange tank and a blue tank trade shells across a sandy yard walled in by stacked shipping containers in red, teal, mustard and slate, with wooden crates, tread marks in the dust and bright shells streaking between them. The score bar at the top shows the round, the arena name and each tank's round wins." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/tread-duel/" aria-label="Open Tank Duel" tabindex="-1">
+          <img src="/e63334287a3deaa3/tread-duel/preview.jpg" srcset="/e63334287a3deaa3/tread-duel/preview-640.webp 640w, /e63334287a3deaa3/tread-duel/preview-1280.webp 1280w, /e63334287a3deaa3/tread-duel/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tank Duel in play on the Dust Depot arena, seen from above: an orange tank and a blue tank trade shells across a sandy yard walled in by stacked shipping containers in red, teal, mustard and slate, with wooden crates, tread marks in the dust and bright shells streaking between them. The score bar at the top shows the round, the arena name and each tank's round wins." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Tanks</span>
-          <span class="gc-cover" aria-hidden="true">Tread Duel</span>
+          <span class="gc-cover" aria-hidden="true">Tank Duel</span>
         </a>
         <div class="body">
-          <h3>Tread Duel</h3>
+          <h3>Tank Duel</h3>
           <p class="gc-blurb">A top-down tank duel with shells that bounce.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Tanks</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Tread Duel"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Tank Duel"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">Two tanks, one walled arena, seen from above. Turn, drive and fire: your gun points the way your tank faces, and shells bounce off walls twice before they burst, so you can bank a shot round a corner. One hit knocks a tank out and wins the round, and your own shells can hit you too. Take on a bot, a friend on the same keyboard, or a friend online in a room of your own, first to five rounds.</p>
               <ul class="feats">
@@ -1303,17 +1315,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/ringout/" aria-label="Open Ringout" tabindex="-1">
-          <img src="/e63334287a3deaa3/ringout/preview.jpg" srcset="/e63334287a3deaa3/ringout/preview-640.webp 640w, /e63334287a3deaa3/ringout/preview-1280.webp 1280w, /e63334287a3deaa3/ringout/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Ringout in play on the rooftop ring at night, seen from above: an otter in an orange belt teeters at the left edge of a glowing cyan ring under a Push Back! warning and a balance meter, while a grey rhino in a yellow belt winds up a shove at it, with a yellow exclamation mark over its head and a pointer on the floor aimed at the otter. String lights and lit city blocks surround the roof, and the score at the top reads Kip 0, Rhubarb 1 in bout 2." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/ringout/" aria-label="Open Sumo Duel" tabindex="-1">
+          <img src="/e63334287a3deaa3/ringout/preview.jpg" srcset="/e63334287a3deaa3/ringout/preview-640.webp 640w, /e63334287a3deaa3/ringout/preview-1280.webp 1280w, /e63334287a3deaa3/ringout/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sumo Duel in play on the rooftop ring at night, seen from above: an otter in an orange belt teeters at the left edge of a glowing cyan ring under a Push Back! warning and a balance meter, while a grey rhino in a yellow belt winds up a shove at it, with a yellow exclamation mark over its head and a pointer on the floor aimed at the otter. String lights and lit city blocks surround the roof, and the score at the top reads Kip 0, Rhubarb 1 in bout 2." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Wrestling</span>
-          <span class="gc-cover" aria-hidden="true">Ringout</span>
+          <span class="gc-cover" aria-hidden="true">Sumo Duel</span>
         </a>
         <div class="body">
-          <h3>Ringout</h3>
+          <h3>Sumo Duel</h3>
           <p class="gc-blurb">Shove, brace and sidestep: push them out of the ring.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 1v1</li><li>Bots</li><li style="color:color-mix(in srgb,#c4561c 70%,var(--ink));background:color-mix(in srgb,#c4561c 13%,var(--panel));border-color:color-mix(in srgb,#c4561c 42%,transparent)">New · Wrestling</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Ringout"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Sumo Duel"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">Two heavyweights, one round ring, seen from above. Pick a wrestler, then take on a bot, a friend on the same keyboard, or a friend online. Wind up a shove to send them flying, brace your feet so their shove bounces off, or hop aside and let them rush past you toward the edge. Near the edge you teeter: push back fast to stay in. Win three bouts, or two in a quick match.</p>
               <ul class="feats">
@@ -1455,17 +1467,17 @@
         </div>
       </article>
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/fairwild/" aria-label="Open Fairwild" tabindex="-1">
-          <img src="/e63334287a3deaa3/fairwild/preview.jpg" srcset="/e63334287a3deaa3/fairwild/preview-640.webp 640w, /e63334287a3deaa3/fairwild/preview-1280.webp 1280w, /e63334287a3deaa3/fairwild/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Fairwild on the tee of a long par 5 at Pinecrown: a golfer in a blue jacket and cap addresses the ball between two tee markers, and the striped fairway runs away between dark pines and sand bunkers to a red flag, under grey mountains and a blue sky with soft clouds. The hole card, wind arrow and a map of the hole sit at the top, with the club, swing meter and spin ball along the bottom." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/fairwild/" aria-label="Open Golf Tour" tabindex="-1">
+          <img src="/e63334287a3deaa3/fairwild/preview.jpg" srcset="/e63334287a3deaa3/fairwild/preview-640.webp 640w, /e63334287a3deaa3/fairwild/preview-1280.webp 1280w, /e63334287a3deaa3/fairwild/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Golf Tour on the tee of a long par 5 at Pinecrown: a golfer in a blue jacket and cap addresses the ball between two tee markers, and the striped fairway runs away between dark pines and sand bunkers to a red flag, under grey mountains and a blue sky with soft clouds. The hole card, wind arrow and a map of the hole sit at the top, with the club, swing meter and spin ball along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2f7a43;color:#fff;font-weight:700">New</b>Golf</span>
-          <span class="gc-cover" aria-hidden="true">Fairwild</span>
+          <span class="gc-cover" aria-hidden="true">Golf Tour</span>
         </a>
         <div class="body">
-          <h3>Fairwild</h3>
+          <h3>Golf Tour</h3>
           <p class="gc-blurb">Real golf on three wild courses. Par is earned.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>3 courses</li><li style="color:color-mix(in srgb,#2f7a43 70%,var(--ink));background:color-mix(in srgb,#2f7a43 13%,var(--panel));border-color:color-mix(in srgb,#2f7a43 42%,transparent)">New · Golf</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Fairwild"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Golf Tour"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">Full-distance golf, not mini golf. Pick a course and play a quick 3, a front or back 9, or all 18 holes. You hit drives, irons, wedges and putts with a three-press swing meter, and a mistimed press hooks or slices the ball. Wind, the lie, spin and sloping greens all change where it ends up.</p>
               <ul class="feats">
@@ -1494,17 +1506,17 @@
       </div>
       <div class="gc-grid">
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/hush-pools/" aria-label="Open Blackwade" tabindex="-1">
-          <img src="/e63334287a3deaa3/hush-pools/preview.jpg" srcset="/e63334287a3deaa3/hush-pools/preview-640.webp 640w, /e63334287a3deaa3/hush-pools/preview-1280.webp 1280w, /e63334287a3deaa3/hush-pools/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Blackwade in play: a dark, flooded pool hall left to rot, where one ceiling light still works and throws a shaft of light through the mist onto grimy, cracked tiles floating on the murky water. A swimmer in a blue cap stands on a tile, two teammates named Maya and Jordan wait on tiles further on, a Pebble label marks where a pebble hit the water, and a tall, thin, hunched figure wades in the water nearby inside a spreading ring. The room name and goal are at the top left, the timer and coins at the top right, the noise meter at the bottom left and five item slots along the bottom." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/hush-pools/" aria-label="Open Dark Splash" tabindex="-1">
+          <img src="/e63334287a3deaa3/hush-pools/preview.jpg" srcset="/e63334287a3deaa3/hush-pools/preview-640.webp 640w, /e63334287a3deaa3/hush-pools/preview-1280.webp 1280w, /e63334287a3deaa3/hush-pools/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Dark Splash in play: a dark, flooded pool hall left to rot, where one ceiling light still works and throws a shaft of light through the mist onto grimy, cracked tiles floating on the murky water. A swimmer in a blue cap stands on a tile, two teammates named Maya and Jordan wait on tiles further on, a Pebble label marks where a pebble hit the water, and a tall, thin, hunched figure wades in the water nearby inside a spreading ring. The room name and goal are at the top left, the timer and coins at the top right, the noise meter at the bottom left and five item slots along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#1d9e94;color:#fff;font-weight:700">New</b>Horror obby</span>
-          <span class="gc-cover" aria-hidden="true">Blackwade</span>
+          <span class="gc-cover" aria-hidden="true">Dark Splash</span>
         </a>
         <div class="body">
-          <h3>Blackwade</h3>
+          <h3>Dark Splash</h3>
           <p class="gc-blurb">Cross the flooded pool halls without a splash. It hears you.</p>
           <ul class="gc-chips" aria-label="At a glance"><li class="on">Online co-op · up to 4</li><li>Solo</li><li style="color:color-mix(in srgb,#1d9e94 70%,var(--ink));background:color-mix(in srgb,#1d9e94 13%,var(--panel));border-color:color-mix(in srgb,#1d9e94 42%,transparent)">New · Horror obby</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Blackwade"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Dark Splash"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A co-op horror obby (formerly Hush Pools) in huge, misty, flooded pool halls that were shut and left in the dark for decades. Hop from tile to tile across nine halls while something tall and blind hunts you through the mist. It can't see you, but it hears everything: a landing on a tile's rim, every running step and every splash sends rings across the water, and when it hears you it comes, very fast. Stand still and quiet and it walks right past. Throw a pebble the other way and it follows the sound. The water is only knee deep, so you can wade and climb back out, but wading is slow and loud. Find your way through the mist to the far wall of each hall: there are three doors, and only one of them is open.</p>
               <ul class="feats">

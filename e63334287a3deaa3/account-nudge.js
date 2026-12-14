@@ -133,7 +133,7 @@
     // Boostball
     'boostball-name', 'boostball-accent', 'boostball-body', 'boostball-ballcam', 'boostball-bots', 'boostball-diff', 'boostball-gfx',
     'boostball-marker', 'boostball-shake', 'boostball-size', 'boostball-teams', 'boostball-vol',
-    // Coil
+    // Slither Snake
     'coil:name', 'coil:best', 'coil:diff', 'coil:muted', 'coil:skin',
     // Showdown
     'sd:name', 'sd:av', 'sd:coach', 'sd:four', 'sd:muted', 'sd:prefs', 'sd:pstats',
@@ -146,7 +146,7 @@
     // Updraft
     'updraft:name', 'updraft:color', 'updraft:best', 'updraft:gfx', 'updraft:sens', 'updraft:inv', 'updraft:vol', 'updraft:mus',
     'updraft:zoom', 'updraft:view',
-    // Odd One Out
+    // Props vs Hunters
     'oddone-name', 'oddone-color', 'oddone-diff', 'oddone-gfx', 'oddone-sens', 'oddone-invY', 'oddone-vol', 'oddone-volFx',
     'oddone-volMu', 'oddone-pmap', 'oddone-hostset',
     // Tumble Trials

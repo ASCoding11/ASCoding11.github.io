@@ -1,5 +1,5 @@
 /*
- * Motherlode sound: all made in code with Web Audio, nothing downloaded.
+ * Idle Mine Tycoon sound: all made in code with Web Audio, nothing downloaded.
  *   MLAudio.start()            after the first tap or key (browsers block sound before that)
  *   MLAudio.set(sfx, music)    volumes 0..1;  MLAudio.suspend(true/false) mutes everything (while an ad plays)
  *   MLAudio.play(name, x)      pick, chunk, coin, cash, buy, big, milestone, goal, trophy, hire, build, power, whoosh, wake, whistle, yawn,

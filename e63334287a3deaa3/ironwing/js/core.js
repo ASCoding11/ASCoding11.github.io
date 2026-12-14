@@ -1,9 +1,9 @@
-/* Ironwing core: the IW namespace, the one TUNING object (every feel number, with its unit), small maths, an event bus,
-   settings and the versioned save. The air game of the Midnight Ops series; see README (Ironwing). */
+/* WWII: Ironwing core: the IW namespace, the one TUNING object (every feel number, with its unit), small maths, an event bus,
+   settings and the versioned save. The air game of the WWII: Frontline series; see README (WWII: Ironwing). */
 (function () {
   'use strict';
   const IW = window.IW = {};
-  IW.GAME_NAME = 'Ironwing';           // the display name, in one place (the folder keeps the working title)
+  IW.GAME_NAME = 'WWII: Ironwing';           // the display name, in one place (the folder keeps the working title)
   IW.params = new URLSearchParams(location.search);
   IW.test = IW.params.has('test');
   IW.$ = id => document.getElementById(id);
@@ -143,7 +143,7 @@
   // ---------------------------------------------------------------- missions registry
   IW.missions = { list: [], byId: {} };
   IW.missions.register = function (def) { IW.missions.list.push(def); IW.missions.list.sort((a, b) => a.num - b.num); IW.missions.byId[def.id] = def; };
-  // as in Midnight Ops: a mission opens when the one before it is done. Flight School and the first mission are open
+  // as in WWII: Frontline: a mission opens when the one before it is done. Flight School and the first mission are open
   // from the start, a mission you have finished stays open, and ?unlock opens everything (for testing).
   IW.unlocked = function (id) {
     if (IW.params.has('unlock')) return true;

@@ -1,4 +1,4 @@
-/* Midnight Ops: input. Keyboard and mouse (pointer lock) on computers; two thumbs on touch screens: the left half
+/* WWII: Frontline: input. Keyboard and mouse (pointer lock) on computers; two thumbs on touch screens: the left half
    of the screen is a floating move stick, the right half looks, and the buttons sit in the corners. Arrow keys also
    look, for browsers that refuse pointer lock.
    Two key layouts (Settings): 'mac' (the default on Macs, for trackpads): hold Left Shift to aim, hold Left Control

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script>
 /* PREVIEW GATE. While IW_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'ironwing:preview' = '1', set by the "Ironwing (preview)" button on the
+   preview flag (sessionStorage or localStorage 'ironwing:preview' = '1', set by the "WWII: Ironwing (preview)" button on the
    admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it to
    false to open the game to everyone (then add its card, phone row and What's new entry). This is page-only gating,
-   like Midnight Ops': anyone who reads the source can set the flag. It is not security. */
+   like WWII: Frontline': anyone who reads the source can set the flag. It is not security. */
 window.IW_PREVIEW = true;
 (function () {
   if (!window.IW_PREVIEW) return;
@@ -18,12 +18,12 @@ window.IW_PREVIEW = true;
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ironwing</title>
+<title>WWII: Ironwing</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <script>if (!window.IW_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800&family=Special+Elite&family=Barlow+Condensed:wght@400;500;600;700&display=swap">');</script>
 <style>
-/* Ironwing (folder ironwing/; the display name lives in IW.GAME_NAME in js/core.js). The air entry in the Midnight Ops
+/* WWII: Ironwing (folder ironwing/; the display name lives in IW.GAME_NAME in js/core.js). The air entry in the WWII: Frontline
    war series: the same type, brass accent and panel style, moved from olive to a naval slate. Full-bleed WebGL; the
    HUD is a canvas (instruments, reticles, markers) plus a few DOM lines (objectives, radio, prompts).
    Style brief (keep to it when adding anything):
@@ -302,7 +302,7 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
 
   <div id="title" class="screen dim" hidden>
     <div class="col">
-      <div><h1 class="logo" id="logo"></h1><p class="tag">Carrier fighters, the open sea and the islands. A Midnight Ops story.</p></div>
+      <div><h1 class="logo" id="logo"></h1><p class="tag">Carrier fighters, the open sea and the islands. A WWII: Frontline story.</p></div>
       <div class="now"><div class="k" id="tNowK"></div><div class="t" id="tNowT"></div><div class="l" id="tNowL"></div><div class="pips" id="tPips" aria-hidden="true"></div></div>
       <div class="menu">
         <button class="mi pri" id="mContinue"><span id="mContinueLb">Deploy</span> <small id="mContinueTx"></small></button>

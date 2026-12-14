@@ -1,8 +1,8 @@
-/* Midnight Ops: core. The MO namespace, maths, seeded random and noise, events, settings and the save.
+/* WWII: Frontline: core. The MO namespace, maths, seeded random and noise, events, settings and the save.
    Everything in the game (models, textures, sound) is made in code at start-up; nothing is downloaded but three.js. */
 (function () {
   'use strict';
-  const MO = window.MO = { GAME_NAME: 'Midnight Ops' };
+  const MO = window.MO = { GAME_NAME: 'WWII: Frontline' };
   const P = MO.params = new URLSearchParams(location.search);
 
   // ---- maths

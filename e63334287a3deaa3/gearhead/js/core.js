@@ -1,4 +1,4 @@
-/* Gearhead: the business, with no page and no three.js, so node can run it (test.js and the balance bot).
+/* Idle Garage Tycoon: the business, with no page and no three.js, so node can run it (test.js and the balance bot).
      const core = GH.makeCore(savedObjectOrNull)     in the page (window.GH, after ../tycoon.js and data.js)
      const { makeCore } = require('./core.js')       in node
    core.S is the whole saved state (plain JSON). core.step(dt) runs the business for dt seconds; the page calls it on
@@ -17,12 +17,15 @@
    now and then a golden "lucky" customer pays several times the job plus a tip; gift boxes drop on the lot (the page
    draws core.gift at L.GIFTS[core.gift.spot]) and pay out when walked into (core.openGift). None of it runs while away.
 
-   HOOKS for the site wallet (no shop here; the site sets these): setPerks({x2, auto, speed, vip, offline, car}) (not
-   saved, set on every load), addBoost(id, mult, seconds) (saved, real-time expiry), cashFor(seconds), grant(cash),
+   HOOKS for the site wallet (no shop here; the site sets these): setPerks({x2, auto, speed, vip, offline, car, mega,
+   crew1, crew2, crew3}) (not saved, set on every load; mega: another x2 on service and sales pay; crew1-3: each lets
+   one more of every helper be hired past the normal max, core.crewExtra()), addBoost(id, mult, seconds) (saved, real-time expiry), cashFor(seconds), grant(cash),
    skipTime(seconds), redeem(id, fn) with redeemed (saved, last 200). See README.
 
    HELPERS (D.STAFF): every one is bought, the first of most on a pad and the rest in the Staff panel, each dearer than
-   the last; training (core.train) makes a role faster. Mechanics work bays, the cashier empties the register, the
+   the last; training (core.train) makes a role faster. Each role has a normal max from the buildings (core.staffBase), and
+   the Extra Hands passes add one each to every role that is open (core.staffCap); mechanics past the number of bays
+   are assistants who make the staffed bays work +25% faster each (core.mechAssist). Mechanics work bays, the cashier empties the register, the
    valet cuts the gap between cars in a bay, the detailer adds a bonus per finished car, restorers work (and with
    Auto-restore, run) the restoration bay, salespeople close sales, the foreman wakes slackers and spends a share of
    cash on the cheapest upgrade or training. SLACKING (D.SLACK): now and then a helper stops working until the player
@@ -102,7 +105,7 @@
   function makeCore(saved, opts) {
     opts = opts || {};
     var S = sanitize(saved);
-    var core = { S: S, D: D, T: T, ev: [], perks: { x2: false, auto: false, speed: false, vip: false, offline: false, car: false }, rate: 0 };
+    var core = { S: S, D: D, T: T, ev: [], perks: { x2: false, auto: false, speed: false, vip: false, offline: false, car: false, mega: false, crew1: false, crew2: false, crew3: false }, rate: 0 };
     var now = opts.now || function () { return Date.now(); };
     core.now = now;
     var rnd = opts.random || Math.random;
@@ -130,9 +133,10 @@
     var clock = null;   // a virtual clock while running offline time
     function tnow() { return clock == null ? now() : clock; }
     core.payMult = function (vip) {
-      return Math.pow(1.25, core.repLevel() - 1) * upMult('pricing') * (1 + 0.15 * fpl('service')) * (vip ? 2.5 : 1) * (core.perks.x2 ? 2 : 1) * core.boostMult(tnow());
+      return Math.pow(1.25, core.repLevel() - 1) * upMult('pricing') * (1 + 0.15 * fpl('service')) * (vip ? 2.5 : 1) * core.perkMult() * core.boostMult(tnow());
     };
-    core.saleMult = function () { return (has('hq') ? 1.1 : 1) * (core.perks.x2 ? 2 : 1) * core.boostMult(tnow()); };
+    core.perkMult = function () { return (core.perks.x2 ? 2 : 1) * (core.perks.mega ? 2 : 1); };
+    core.saleMult = function () { return (has('hq') ? 1.1 : 1) * core.perkMult() * core.boostMult(tnow()); };
     core.repMult = function () { return 1 + 0.1 * fpl('repute'); };
     core.padCost = function (id) { return Math.round(PAD[id].cost * (1 - 0.05 * fpl('build'))); };
 
@@ -300,7 +304,7 @@
       }
       // the foreman: every few seconds, the cheapest upgrade or training within the budget
       if (S.staff.foreman > 0 && S.auto.foreman) {
-        foreT += dt * core.trainMult('foreman');
+        foreT += dt * core.trainMult('foreman') * S.staff.foreman;
         if (foreT >= D.FOREMAN.every) { foreT = 0; foremanBuy(); }
       }
     }
@@ -362,7 +366,7 @@
         } else if (c.st === 'bay') {
           if (c.bay >= n) { c.st = 'wait'; continue; }
           if (c.bay < mech && c.t > 1.2) {   // a mechanic walks over, then works (not while they slack off)
-            c.work += dt * D.STAFF[0].speed * core.workMult() * core.staffMult() * core.trainMult('mechanic') * hm('mechanic:' + c.bay);
+            c.work += dt * D.STAFF[0].speed * core.workMult() * core.staffMult() * core.trainMult('mechanic') * core.mechAssist() * hm('mechanic:' + c.bay);
             if (c.work >= JOB[c.job].work) finishJob(c, false);
           }
         } else if (c.st === 'pay' && c.t >= 1.5) { c.st = 'leave'; c.t = 0; }
@@ -609,7 +613,12 @@
     };
 
     // ---------- staff and upgrades
-    core.staffCap = function (role) {
+    // the normal max of a role from the buildings; the Extra Hands passes add one each to every open role
+    core.crewExtra = function () { return (core.perks.crew1 ? 1 : 0) + (core.perks.crew2 ? 1 : 0) + (core.perks.crew3 ? 1 : 0); };
+    core.staffCap = function (role) { var b = core.staffBase(role); return b > 0 ? b + core.crewExtra() : 0; };
+    // mechanics past the number of bays help the staffed bays: +25% work each
+    core.mechAssist = function () { return 1 + 0.25 * Math.max(0, S.staff.mechanic - core.bays()); };
+    core.staffBase = function (role) {
       if (role === 'mechanic') return has('staff') ? core.bays() : has('mech2') ? Math.min(2, core.bays()) : has('mech1') ? 1 : 0;
       if (role === 'cashier') return has('cashier') ? 1 : 0;
       if (role === 'valet') return has('valet') ? 1 + (has('bay6') ? 1 : 0) + (has('coast') ? 1 : 0) : 0;
@@ -848,7 +857,7 @@
     // ---------- hooks for the site wallet (see the top of this file and README)
     core.setPerks = function (p) {
       p = p || {};
-      ['x2', 'auto', 'speed', 'vip', 'offline', 'car'].forEach(function (k) { core.perks[k] = !!p[k]; });
+      ['x2', 'auto', 'speed', 'vip', 'offline', 'car', 'mega', 'crew1', 'crew2', 'crew3'].forEach(function (k) { core.perks[k] = !!p[k]; });
       if (core.perks.auto && S.till > 0) { S.cash += S.till; S.till = 0; }
       emit({ t: 'perks' });
     };

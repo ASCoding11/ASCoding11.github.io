@@ -1,4 +1,4 @@
-/* Midnight Ops: renderer and post-processing.
+/* WWII: Frontline: renderer and post-processing.
    The scene is drawn into a floating-point (HDR) target, then: the gun is drawn over it with its own camera (so it
    never pokes through walls and keeps one size at any field of view), bloom is built from a chain of smaller copies,
    and one last pass does exposure, the filmic tone curve, a cool-shadow / warm-highlight grade, vignette, grain, a

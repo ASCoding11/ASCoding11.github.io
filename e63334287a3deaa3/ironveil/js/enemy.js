@@ -1,4 +1,4 @@
-/* Midnight Ops: enemy soldiers. The figure is a rig declared in code: named bones, rigid pieces of geometry each
+/* WWII: Frontline: enemy soldiers. The figure is a rig declared in code: named bones, rigid pieces of geometry each
    bound to one bone (trunk, head, hands, kit, weapon; the trunk is then widened into a sturdier build: see "build"
    in rig()), and skins for what bends: each sleeve, each trouser leg and each boot is one continuous surface shared
    between two bones round the elbow, knee or ankle (see skin() in rig()). There are no animation clips: the
