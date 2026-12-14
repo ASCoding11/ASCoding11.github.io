@@ -18,7 +18,7 @@
   const SHAPE = 5200;            // m, one repeat of the noise block for the shapes
   const DETAIL = 6.3;            // the block again, this many times smaller, for the edges
   const FAR = 60000;             // m, how far the layer is drawn
-  let WN = 512, weather = null, wtex = null, NN = 64, noise = null, mat = null, soft = null, target = null, targetB = null, wx = 0, wz = 0;
+  let WN = 512, weather = null, wtex = null, ctex = null, NN = 64, noise = null, mat = null, soft = null, target = null, targetB = null, wx = 0, wz = 0;
 
   // ---------------------------------------------------------------- shader text shared with the rest of the picture
   W.GLSL.cloudU = `uniform sampler2D tWeather; uniform vec4 uCloudA, uCloudB, uCloudC;`;
@@ -56,23 +56,46 @@
     precision highp sampler3D;
     uniform sampler3D tNoise;
     float iwRemap(float v, float a, float b){ return clamp((v - a) / (b - a), 0.0, 1.0); }
-    float iwProfile(float h, float type){ float top = mix(0.3, 1.0, type); return smoothstep(0.0, 0.05 + 0.05 * type, h) * (1.0 - smoothstep(top * 0.4, top, h)); }
+    vec3 iwNudge = vec3(0.5);      // set per pixel by the march
+    // how the cloud is spread over the layer's height at a spot: a flat base, and a top that stands tall in the middle of a cloud (high cover) and low at its rim, so each one is a dome
+    float iwProfile(float h, float type, float cov){ float top = mix(0.22, 1.0, type) * (0.3 + 0.7 * smoothstep(0.1, 1.0, cov)); return smoothstep(0.0, 0.04 + 0.04 * type, h) * (1.0 - smoothstep(top * 0.55, top, h)); }
+    /* the weather map at a point. Near the camera (lod under 1) one texel of it is tens of pixels wide, and read the
+       ordinary way every texel shows as a flat-sided column of cloud: there it is read as a smooth curve through
+       the texels instead (a cubic B-spline: four taps), fading back to the ordinary read by lod 1 */
+    vec4 iwWeather(vec2 uv, float lod, float smooth_){
+      vec4 w = textureLod(tWeather, uv, lod);
+      if (smooth_ < 0.5 || lod >= 1.0 || w.r + uCloudC.x < 0.02) return w;
+      vec2 st = uv * ${WN}.0 - 0.5, i = floor(st), f = st - i, f2 = f * f, f3 = f2 * f;
+      vec2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0, w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0, w3 = f3 / 6.0, g0 = w0 + w1, g1 = 1.0 - g0;
+      vec2 h0 = (w1 / g0 - 0.5 + i) / ${WN}.0, h1 = (w3 / g1 + 1.5 + i) / ${WN}.0;
+      vec4 a = textureLod(tWeather, h0, lod), b = textureLod(tWeather, vec2(h1.x, h0.y), lod), c = textureLod(tWeather, vec2(h0.x, h1.y), lod), d = textureLod(tWeather, h1, lod);
+      return mix(mix(mix(d, c, g0.x), mix(b, a, g0.x), g0.y), w, lod);
+    }
     /* how much cloud at p (0..1). span: the stretch of the ray this sample stands for (m): the maps are read at the
        level of detail that averages over it, so a long step sees the cloud's average, not one lucky or unlucky point.
-       fine: 1 = let the small noise eat the edges */
-    float iwCloud(vec3 p, float span, float fine){
+       view: 1 = a sample along the view ray (the smooth reads), 0 = a cheap one (toward the sun, or feeling for an edge).
+       erode: 1 = let the small noise eat into the surface (the cauliflower) */
+    float iwCloud(vec3 p, float span, float view, float erode){
       float h = (p.y - uCloudA.x) / (uCloudA.y - uCloudA.x);
       if (h <= 0.0 || h >= 1.0) return 0.0;
-      vec4 w = textureLod(tWeather, (p.xz - uCloudB.xy) * uCloudA.z + 0.5, log2(max(span * ${(WN / TILE).toFixed(6)}, 1.0)));
+      vec4 w = iwWeather((p.xz - uCloudB.xy) * uCloudA.z + 0.5, log2(max(span * ${(WN / TILE).toFixed(6)}, 1.0)), view);
       float cov = clamp(w.r + uCloudC.x, 0.0, 1.0); if (cov < 0.02) return 0.0;
-      float prof = iwProfile(h, w.g); if (prof < 0.01) return 0.0;
+      float top = mix(0.22, 1.0, w.g) * (0.3 + 0.7 * smoothstep(0.1, 1.0, cov));
+      if (h > top * 1.4) return 0.0;
       vec3 q = vec3(p.x - uCloudB.x * 1.25, p.y, p.z - uCloudB.y * 1.25) * uCloudB.z;      // the shapes drift a little faster than the weather, so they churn
-      vec4 n = textureLod(tNoise, q, log2(max(span * ${(NN / SHAPE).toFixed(6)}, 1.0)));
+      float lod = log2(max(span * ${(NN / SHAPE).toFixed(6)}, 1.0));
+      /* a view sample reads the block from a spot nudged by up to half a texel each way, a different nudge for each
+         pixel of the 4 x 4 pattern: averaged by the soften pass that is a smooth curve through the texels, where a
+         plain read shows every layer of the block as a terrace round the cloud */
+      if (view > 0.5) q += (iwNudge - 0.5) * (exp2(lod) / ${NN}.0);
+      vec4 n = textureLod(tNoise, q, lod);
       float fbm = n.g * 0.625 + n.b * 0.25 + n.a * 0.125;
+      top *= 0.55 + 0.85 * n.r;                                                              // lumpy tops
+      float prof = smoothstep(0.0, 0.04 + 0.04 * w.g, h) * (1.0 - smoothstep(top * 0.55, top, h)); if (prof < 0.01) return 0.0;
       float d = iwRemap(n.r, fbm - 1.0, 1.0);
-      d = iwRemap(d * prof, 1.0 - cov, 1.0) * cov;
-      if (fine < 0.5 || d <= 0.0 || d > 0.5) return d;
-      vec4 e = textureLod(tNoise, q * ${DETAIL.toFixed(1)}, 0.0);
+      d = iwRemap(d * prof, 1.0 - cov * 0.84, 1.0) * cov;
+      if (erode < 0.5 || d <= 0.0 || d > 0.6) return d;
+      vec4 e = textureLod(tNoise, q * ${DETAIL.toFixed(1)}, log2(max(span * ${(DETAIL * NN / SHAPE).toFixed(6)}, 1.0)));
       float ef = e.g * 0.625 + e.b * 0.25 + e.a * 0.125;
       return iwRemap(d, mix(ef, 1.0 - ef, clamp(h * 5.0, 0.0, 1.0)) * uCloudB.w, 1.0);      // wispy at the base, billowing higher up
     }`;
@@ -127,14 +150,15 @@
      metres: inside r the map is pulled to the cell's own numbers, fading out over the last third) */
   function makeWeather(c) {
     const N = WN, f = new Float32Array(N * N), seed = (c.seed || 1) * 131;
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N, v = y / N; f[y * N + x] = pfbm(u, v, 7, seed, 5) * 0.72 + pfbm(u, v, 3, seed + 7, 2) * 0.28; }
+    const oct = N >= 1024 ? 5 : N >= 512 ? 4 : 3;      // nothing in the map finer than about nine texels: finer than that belongs to the noise block
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N, v = y / N; f[y * N + x] = pfbm(u, v, 7, seed, oct) * 0.72 + pfbm(u, v, 3, seed + 7, 2) * 0.28; }
     // the cut that gives the cover asked for: the (1 - cover) point of the field's own spread
     const s = Array.from({ length: 4096 }, (_, i) => f[(i * 2654435761 >>> 0) % f.length]).sort((a, b) => a - b), th = s[Math.min(4095, Math.round((1 - c.cover) * 4095))];
     const d = weather = new Uint8Array(N * N * 4), soft = 0.05 + 0.1 * (1 - c.cover);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const u = x / N, v = y / N, n = f[y * N + x], o = (y * N + x) * 4;
-      let cov = IW.sstep(th - soft * 0.4, th + soft, n) * (0.62 + 0.38 * IW.sstep(th, th + 0.22, n)) * (0.7 + 0.3 * c.cover);
-      let type = IW.clamp(c.type * (0.5 + 1.0 * pfbm(u, v, 5, seed + 31, 3)) * (0.55 + 0.45 * IW.sstep(th, th + 0.18, n)), 0, 1);
+      let cov = IW.sstep(th - soft * 0.4, th + soft, n) * (0.6 + 0.4 * IW.sstep(th, th + 0.2, n)) * (0.8 + 0.2 * c.cover);
+      let type = IW.clamp(c.type * (0.55 + 1.0 * pfbm(u, v, 5, seed + 31, 3)), 0, 1);
       let rain = c.rain ? IW.sstep(th + 0.08, th + 0.2, n) * c.rain : 0;
       for (const k of (c.cells || [])) {
         let dx = (u - 0.5) * TILE - k.x, dz = (v - 0.5) * TILE - k.z; dx -= Math.round(dx / TILE) * TILE; dz -= Math.round(dz / TILE) * TILE;
@@ -147,6 +171,28 @@
     if (!wtex) { wtex = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); wtex.wrapS = wtex.wrapT = THREE.RepeatWrapping; wtex.minFilter = THREE.LinearMipmapLinearFilter; wtex.magFilter = THREE.LinearFilter; wtex.generateMipmaps = true; W.U.tWeather.value = wtex; }
     else wtex.image.data = d;
     wtex.needsUpdate = true;
+    makeCover();
+  }
+  /* The march's map of where cloud can be at all: the most cover and the tallest type in each patch of the weather
+     map, at half its size, and then level after level each texel the most of the thirty-six below it (its own four and
+     its neighbours'). A blurred read of it at the level that matches a stretch of ray therefore never says
+     "empty" where a cloud is, so the march can cross clear air in long strides without stepping over one. */
+  function makeCover() {
+    const pool = (src, sn, a, b) => {
+      const n = sn >> 1, dst = new Uint8Array(n * n * 4), m = sn - 1;
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        let r = 0, g = 0;
+        for (let j = -2; j <= 3; j++) { const row = ((2 * y + j) & m) * sn; for (let i = -2; i <= 3; i++) { const o = (row + ((2 * x + i) & m)) * 4, p = src[o + a], q = src[o + b]; if (p > r) r = p; if (q > g) g = q; } }
+        const o = (y * n + x) * 4; dst[o] = r; dst[o + 1] = g; dst[o + 3] = 255;
+      }
+      return dst;
+    };
+    const mips = []; let src = weather, n = WN;
+    while (n > 1) { src = pool(src, n, 0, 1); n >>= 1; mips.push({ data: src, width: n, height: n }); }
+    if (!ctex) { ctex = new THREE.DataTexture(mips[0].data, mips[0].width, mips[0].height, THREE.RGBAFormat); ctex.wrapS = ctex.wrapT = THREE.RepeatWrapping; ctex.minFilter = THREE.LinearMipmapLinearFilter; ctex.magFilter = THREE.LinearFilter; ctex.generateMipmaps = false; }
+    else ctex.image.data = mips[0].data;
+    ctex.mipmaps = mips; ctex.needsUpdate = true;
+    if (mat) mat.uniforms.tCover.value = ctex;
   }
   const wAt = (x, z, c) => {      // the weather map at a world point, one channel, 0..1 (bilinear, wrapping)
     let u = ((x - wx) / TILE + 0.5), v = ((z - wz) / TILE + 0.5); u = (u - Math.floor(u)) * WN - 0.5; v = (v - Math.floor(v)) * WN - 0.5;
@@ -159,74 +205,105 @@
   W.cloudAt = function (p) {
     if (!weather) return 0; const A = W.U.uCloudA.value, h = (p.y - A.x) / (A.y - A.x); if (h <= 0 || h >= 1) return 0;
     const cov = IW.clamp(wAt(p.x, p.z, 0) + W.U.uCloudC.value.x, 0, 1); if (cov < 0.02) return 0;
-    const type = wAt(p.x, p.z, 1), top = 0.3 + 0.7 * type, prof = IW.sstep(0, 0.05 + 0.05 * type, h) * (1 - IW.sstep(top * 0.4, top, h)); if (prof < 0.01) return 0;
-    const qx = (p.x - wx * 1.25) / SHAPE, qy = p.y / SHAPE, qz = (p.z - wz * 1.25) / SHAPE;
+    const type = wAt(p.x, p.z, 1); let top = (0.22 + 0.78 * type) * (0.3 + 0.7 * IW.sstep(0.1, 1, cov)); if (h > top * 1.4) return 0;
+    const qx = (p.x - wx * 1.25) / SHAPE, qy = p.y / SHAPE, qz = (p.z - wz * 1.25) / SHAPE, nr = tri(noise, NN, qx, qy, qz, 0);
+    top *= 0.55 + 0.85 * nr; const prof = IW.sstep(0, 0.04 + 0.04 * type, h) * (1 - IW.sstep(top * 0.55, top, h)); if (prof < 0.01) return 0;
     const fb = tri(noise, NN, qx, qy, qz, 1) * 0.625 + tri(noise, NN, qx, qy, qz, 2) * 0.25 + tri(noise, NN, qx, qy, qz, 3) * 0.125;
-    return rm(rm(tri(noise, NN, qx, qy, qz, 0), fb - 1, 1) * prof, 1 - cov, 1) * cov;
+    return rm(rm(nr, fb - 1, 1) * prof, 1 - cov * 0.84, 1) * cov;
   };
   W.rainAt = (x, z) => weather ? wAt(x, z, 2) : 0;      // 0..1: is it raining on the sea here
 
   // ---------------------------------------------------------------- the march
-  /* Steps lengthen with distance so that the count the tier allows just reaches the far end of the ray's stretch of
-     the layer (short stretch: fine steps; from inside the layer to the horizon: long ones). Each pixel starts its
-     ray at one of sixteen offsets laid out in a 4 x 4 pattern, and the pass after it (soften) averages each 4 x 4
-     block: together that samples every ray sixteen times as finely as one pixel's march does, for the cost of a
-     four-tap blur. Near cloud (short steps) is left sharp. */
+  /* Each ray crosses the layer in two gaits. Through clear air it strides: one cheap look at the cover map says
+     whether a long stretch ahead can hold cloud at all; if not it is crossed in one go, and if so the stretch is
+     halved and looked at again until it is short. Where there is cloud it walks in short steps (a few per cent of the
+     distance), so a cloud bank ten kilometres off still gets a dozen samples and keeps its billows. A count of what
+     is left of the tier's budget lengthens both gaits just enough that the far end of the layer is always reached.
+     Each pixel takes its sample at one of sixteen depths inside the step, laid out in a 4 x 4 pattern, and the pass
+     after this one (soften) averages each 4 x 4 block: sixteen times finer than one pixel's march, for a four-tap blur. */
   function marchMat(q) {
-    const c = q.cloud;
+    const c = q.cloud, FINE = c.steps >= 60 ? 0.035 : c.steps >= 40 ? 0.05 : 0.075, COARSE = 0.42;
     return new THREE.ShaderMaterial({
       glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, fog: false,
       uniforms: W.shared({ uCamR: { value: new V3() }, uCamU: { value: new V3() }, uCamF: { value: new V3() }, uCamPos: { value: new V3() },
-        uMarch: { value: new V4(c.res < 0.3 ? 60 : 40, 0, FAR, 0) } }),
+        tCover: { value: ctex }, uMarch: { value: new V4(c.res < 0.3 ? 60 : 40, 0, FAR, 0) } }),
       vertexShader: 'out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader: `#define STEPS ${c.steps}
         #define LSTEPS ${c.light}
+        #define FINE ${FINE.toFixed(3)}
+        #define COARSE ${COARSE.toFixed(3)}
         layout(location = 0) out highp vec4 oCol; layout(location = 1) out highp vec4 oInfo;
         in vec2 vUv;
         uniform vec3 uCamR, uCamU, uCamF, uCamPos; uniform vec4 uMarch;      // uMarch: shortest step (m), -, how far (m), -
         uniform vec3 uCloudLit, uCloudTop, uCloudBot, uBoltCol; uniform vec4 uBolt; uniform float uTime;
+        uniform sampler2D tCover;
         ${W.GLSL.atmo}
         ${W.GLSL.cloudU}
         ${density()}
         const float B4[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
+        // can a stretch of the ray (centre p, len long, climbing ry per metre) hold any cloud?
+        bool iwAny(vec3 p, float len, float ry){
+          float H = uCloudA.y - uCloudA.x, h = (p.y - uCloudA.x) / H, hr = abs(ry) * len * 0.5 / H;
+          if (h + hr <= 0.0 || h - hr >= 1.0) return false;
+          vec4 m = textureLod(tCover, (p.xz - uCloudB.xy) * uCloudA.z + 0.5, log2(max(len * ${(WN / 2 / TILE).toFixed(6)}, 1.0)));
+          return m.r + uCloudC.x > 0.03 && h - hr < mix(0.22, 1.0, m.g) * 1.4;
+        }
         // how much cloud lies between p and the sun
         float sunOD(vec3 p){
           float od = 0.0, s = ${c.light < 3 ? '70.0' : '45.0'}, t = 0.0;
-          for (int j = 0; j < LSTEPS; j++) { od += iwCloud(p + uSunDir * (t + 0.5 * s), s * 0.5, 0.0) * s; t += s; s *= ${c.light < 3 ? '2.6' : '2.1'}; }
+          for (int j = 0; j < LSTEPS; j++) { od += iwCloud(p + uSunDir * (t + 0.5 * s), s * 0.5, 0.0, j < 2 ? 1.0 : 0.0) * s; t += s; s *= ${c.light < 3 ? '2.6' : '2.1'}; }
           vec3 q = p + uSunDir * (t + 700.0); float h = (q.y - uCloudA.x) / (uCloudA.y - uCloudA.x);      // and, far off, the weather alone: a bank standing in front of a low sun
-          if (h > 0.0 && h < 1.0) { vec4 w = textureLod(tWeather, (q.xz - uCloudB.xy) * uCloudA.z + 0.5, 3.0); od += max(0.0, w.r + uCloudC.x - 0.4) * iwProfile(h, w.g) * 900.0; }
+          if (h > 0.0 && h < 1.0) { vec4 w = textureLod(tWeather, (q.xz - uCloudB.xy) * uCloudA.z + 0.5, 3.0); float cv = clamp(w.r + uCloudC.x, 0.0, 1.0); od += max(0.0, cv - 0.4) * iwProfile(h, w.g, cv) * 900.0; }
           return od * uCloudA.w;
         }
         void main(){
           vec3 rd = normalize(uCamF + uCamR * (vUv.x * 2.0 - 1.0) + uCamU * (vUv.y * 2.0 - 1.0)), ro = uCamPos;
           oCol = vec4(0.0, 0.0, 0.0, 1.0); oInfo = vec4(0.0);
           float ry = abs(rd.y) < 1e-4 ? 1e-4 : rd.y, ta = (uCloudA.x - ro.y) / ry, tb = (uCloudA.y - ro.y) / ry;
-          float t = max(min(ta, tb), 0.0), t1 = min(max(ta, tb), uMarch.z);
+          float t = max(max(min(ta, tb), 0.0), 30.0), t1 = min(max(ta, tb), uMarch.z);
           if (t1 <= t) return;
-          float t0 = max(t, 30.0), grow = exp(log(max(t1 / t0, 1.0002)) / float(STEPS)) - 1.0;
           float mu = dot(rd, uSunDir), m6 = pow(max(mu, 0.0), 6.0);
           float phA = 0.62 + 1.9 * m6 + 5.0 * m6 * m6 * m6 * m6 * m6, phB = 0.62 + 0.25 * max(mu, 0.0);      // toward the sun the edges light up (the silver lining)
-          ivec2 px = ivec2(gl_FragCoord.xy) & 3; float jit = (B4[px.y * 4 + px.x] + 0.5) / 16.0;
-          t += jit * max(uMarch.x, t0 * grow);
-          vec3 L = vec3(0.0); float T = 1.0, wS = 0.0, dS = 0.0, d2S = 0.0, tau = 0.0; int lit = 0;
-          for (int i = 0; i < STEPS + 1; i++) {
+          ivec2 px = ivec2(gl_FragCoord.xy) & 3; float bi = B4[px.y * 4 + px.x], jit = (bi + 0.5) / 16.0;
+          iwNudge = fract(vec3(bi * 0.4375 + 0.03, bi * 0.6875 + 0.53, bi * 0.8125 + 0.28));      // three orders of the same sixteen steps
+          vec3 L = vec3(0.0); float T = 1.0, wS = 0.0, dS = 0.0, d2S = 0.0, tau = 0.0, stride = COARSE, tc = t; int lit = 0, clear = 2, found = 0; bool inside = false;
+          for (int i = 0; i < STEPS; i++) {
             if (t >= t1) break;
-            float ds = min(max(uMarch.x, t * grow), t1 - t + 1.0), span = ds * 0.125;
-            vec3 p = ro + rd * (t + 0.5 * ds);
-            float d = iwCloud(p, span, (span < 70.0 && T > 0.25) ? 1.0 : 0.0);
-            d *= 1.0 - smoothstep(uMarch.z * 0.72, uMarch.z, t);                                  // the layer thins out before the march's far end, instead of stopping at a line
+            float left = float(STEPS - i), need = exp(log(max(t1 / t, 1.0002)) / left) - 1.0;      // the step that would just reach the end with what is left
+            if (clear >= 2) {
+              float cs = min(max(uMarch.x * 2.0, t * max(stride, need)), t1 - t + 1.0);
+              if (!iwAny(ro + rd * (t + 0.5 * cs), cs, rd.y)) { t += cs; tc = t; stride = min(COARSE, stride * 2.0); continue; }
+              if (stride > FINE * 2.5 && cs > uMarch.x * 2.5 && left > 6.0 && need < stride) { stride *= 0.5; continue; }
+              clear = 0;
+            }
+            float ds = min(max(uMarch.x, t * max(FINE, need)), t1 - t + 1.0), span = ds * 0.25, ts = t + jit * ds, fine = (span < 400.0 && T > 0.2) ? 1.0 : 0.0;
+            float d = iwCloud(ro + rd * ts, span, 1.0, fine);
+            if (d > 0.002 && !inside && found < 3) {
+              /* coming into a cloud: find where it begins between the last clear spot and here (four halvings), and
+                 start this step there. Every pixel then meets the cloud's face at the start of a step, so the
+                 depth its sample is taken at depends only on its place in the 4 x 4 pattern, and the soften pass
+                 averages the same sixteen depths everywhere: without this the steps show as rings round the cloud. */
+              float a = tc, b = ts;
+              for (int k = 0; k < 4; k++) { float m = 0.5 * (a + b); if (iwCloud(ro + rd * m, span, 0.0, fine) > 0.002) b = m; else a = m; }
+              t = a; ts = t + jit * ds; d = iwCloud(ro + rd * ts, span, 1.0, fine); found++;
+            }
+            d *= 1.0 - smoothstep(uMarch.z * 0.72, uMarch.z, ts);                                 // the layer thins out before the march's far end, instead of stopping at a line
             if (d > 0.002) {
-              float hh = (p.y - uCloudA.x) / (uCloudA.y - uCloudA.x), sig = d * uCloudA.w;
+              float sig = d * uCloudA.w, Tr = exp(-sig * ds);
+              // light it where the eye sees into this step: near its front when the step is thick, anywhere in it when it is thin
+              float tl = t + min(ds, -log(1.0 - jit * (1.0 - Tr)) / sig);
+              vec3 p = ro + rd * tl; float hh = clamp((p.y - uCloudA.x) / (uCloudA.y - uCloudA.x), 0.0, 1.0);
               ${c.light < 4 ? 'if ((lit & 1) == 0) tau = sunOD(p); lit++;' : 'tau = sunOD(p);'}
               vec3 S = uSunCol * uCloudLit * (exp(-tau) * phA + exp(-tau * 0.14) * 0.3 * phB);       // straight from the sun, and what found its way in by many paths
-              vec3 amb = mix(uCloudBot, uCloudTop, hh) * (0.42 + 0.5 * exp(-d * 5.0));
+              vec3 amb = mix(uCloudBot, uCloudTop, hh) * (0.42 + 0.5 * exp(-d * 5.0)) * (0.6 + 0.4 * smoothstep(0.0, 0.5, hh));
               amb *= mix(1.0, 0.3 + 0.7 * hh, uCloudC.y);                                          // storms: a dark belly
               S += amb;
               if (uBolt.w > 0.001) { vec3 b = p - uBolt.xyz; S += uBoltCol * (uBolt.w * 9.0e5 / (9.0e4 + dot(b, b))); }
-              float Tr = exp(-sig * ds), w = T * (1.0 - Tr), tk = (t + 0.5 * ds) * 0.001;
+              float w = T * (1.0 - Tr), tk = tl * 0.001;
               L += w * S; wS += w; dS += w * tk; d2S += w * tk * tk; T *= Tr;
               if (T < 0.02) { T = 0.0; break; }
-            }
+              clear = 0; inside = true;
+            } else { clear++; inside = false; tc = ts; }
             t += ds;
           }
           if (wS > 0.0005) {
@@ -247,9 +324,9 @@
       fragmentShader: `layout(location = 0) out highp vec4 oCol; layout(location = 1) out highp vec4 oInfo;
         in vec2 vUv; uniform sampler2D tA, tB; uniform vec2 uPx;
         void main(){
-          vec2 a = vUv + uPx * vec2(-0.5, -0.5), b = vUv + uPx * vec2(1.5, -0.5), c = vUv + uPx * vec2(-0.5, 1.5), d = vUv + uPx * vec2(1.5, 1.5);
-          oCol = 0.25 * (texture(tA, a) + texture(tA, b) + texture(tA, c) + texture(tA, d));
-          oInfo = 0.25 * (texture(tB, a) + texture(tB, b) + texture(tB, c) + texture(tB, d));
+          ivec2 c = ivec2(gl_FragCoord.xy), mx = textureSize(tA, 0) - 1; vec4 A = vec4(0.0), B = vec4(0.0);
+          for (int j = -1; j <= 2; j++) for (int i = -1; i <= 2; i++) { ivec2 q = clamp(c + ivec2(i, j), ivec2(0), mx); A += texelFetch(tA, q, 0); B += texelFetch(tB, q, 0); }
+          oCol = A / 16.0; oInfo = B / 16.0;
         }`
     });
   }
