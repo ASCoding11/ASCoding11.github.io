@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Blackwade</title>
+<title>Dark Splash</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070b0a">
@@ -15,7 +15,7 @@
 <script src="/e63334287a3deaa3/elo.js" data-game="hush-pools" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
-/* Blackwade (first released as Hush Pools; the folder, room prefix and storage keys keep that name). Layout: a full-screen WebGL view (#view) with the HUD hugging the edges: room and objective top left,
+/* Dark Splash (first released as Hush Pools; the folder, room prefix and storage keys keep that name). Layout: a full-screen WebGL view (#view) with the HUD hugging the edges: room and objective top left,
    clock and coins top right, the team down the left, the noise meter bottom left, the hotbar bottom centre, the E
    prompt under the crosshair. Panels (menu, party, shop, keypad, settings, results) sit centred over a dimmed view.
    Touch screens get the stick and buttons in #touch, and the HUD moves up out of their way. */
@@ -145,7 +145,8 @@ input,select{font:inherit}
 #menu .panel{width:min(560px,100%)}
 /* The wordmark: the word stands in black water up to its waist, bone-pale above the line and drowned below it,
    with a dim, broken reflection under it. One colour (the bone) still reads at favicon size. */
-.logo{margin:0 0 8px;font:900 clamp(42px,10.5vw,70px)/.92 var(--f-d);letter-spacing:.07em}
+.logo{margin:0 0 8px;font:900 clamp(28px,8.4vw,46px)/.92 var(--f-d);letter-spacing:.06em}
+.logo .wm{white-space:nowrap}
 .logo .wm{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#efeadb 0%,#cfc8b2 40%,#9a9886 56%,#3a4a40 57.5%,#16211c 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 rgba(0,0,0,.65))}
 .logo .wm::before{content:"";position:absolute;left:-4%;right:-4%;top:56.5%;height:2px;background:linear-gradient(90deg,transparent,rgba(170,215,195,.55) 20%,rgba(170,215,195,.25) 70%,transparent)}
 .logo .wm::after{content:attr(data-t);position:absolute;left:0;top:100%;color:rgba(150,180,165,.13);transform:scaleY(-.42);transform-origin:50% 0;filter:blur(1.2px);pointer-events:none}
@@ -266,7 +267,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 </style>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Blackwade"></canvas>
+<canvas id="view" tabindex="0" aria-label="Dark Splash"></canvas>
 <div id="tags" aria-hidden="true"><div id="mkTag" class="mk" hidden></div></div>
 <div id="dim"></div><div id="vig"></div>
 <div id="hud" hidden>
@@ -300,7 +301,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 
 <div id="menu" class="scrim">
   <div class="panel">
-    <h1 class="logo"><span class="wm" data-t="BLACKWADE">BLACKWADE</span><span class="tag">IT HEARS THE WATER</span></h1>
+    <h1 class="logo"><span class="wm" data-t="DARK SPLASH">DARK SPLASH</span><span class="tag">IT HEARS THE WATER</span></h1>
     <p class="sub">The pool halls were shut and left to rot. Hop across them with up to three friends while something tall and blind wades the black water. It can't see you, but it hears every splash.</p>
     <label class="f">Your name<input id="name" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Swimmer"></label>
     <div class="row" style="margin-bottom:10px"><button class="btn primary wide" id="solo" type="button">Play solo</button><button class="btn wide" id="quick" type="button">Quick match</button></div>
@@ -490,7 +491,7 @@ const runCoins = (df, rooms, escaped) => rooms * roomCoins(df) + (escaped ? esca
 const hardUnlocked = s => s.nw >= 2;
 function upgradeOpen(s, k) { const u = UPGRADES.find(x => x.k === k); return !!u && (!u.need || !!s.ever[u.need]); }
 function upgradeCost(s, k) { const l = s.up[k]; return l >= 3 ? null : UP_COST[l]; }
-// The shop is open: equipment and upgrades are how you get further in Blackwade, so buying stays on (it was shut for a day in 1.65.1).
+// The shop is open: equipment and upgrades are how you get further in Dark Splash, so buying stays on (it was shut for a day in 1.65.1).
 // Setting this to false closes it again: nothing can be bought, and what a save owns is kept.
 const SHOP_OPEN = true;
 const SHOP_CLOSED_MSG = 'The shop is closed for now. Coming soon.';
@@ -1875,7 +1876,7 @@ function buildLevel(W) {
   pad.position.set(L.pad.x, L.pad.y + 0.01, L.pad.z); G.add(pad); LV.pad = pad;
   const ps = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('TOUCH TO CREATE A PARTY|Stand in the ring · Tab opens it too'), color: 0xb5b2a6 })));
   ps.position.set(0, 3.2, -1.2); ps.rotation.y = Math.PI; G.add(ps);
-  const ls = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('BLACKWADE|Don\'t splash. Escape together.'), color: 0xb5b2a6 })));
+  const ls = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('DARK SPLASH|Don\'t splash. Escape together.'), color: 0xb5b2a6 })));
   ls.position.set(0, 3.4, -25.9); G.add(ls);
   return LV;
 }
@@ -1981,7 +1982,7 @@ function dropSwimmer(S) { scene.remove(S.g); scene.remove(S.blob); S.g.traverse(
 // The monster: very tall, starved and hunched, dark wet skin like something that's been in the water too long, milky
 // blind eyes, long black hair stuck to it, a mouth that splits back to where ears would be, arms long enough to trail
 // in the water, and knees that bend the wrong way.
-// (Blackwade: lit by the working lamps too, with a cold rim so its silhouette still reads against the dark halls)
+// (Dark Splash: lit by the working lamps too, with a cold rim so its silhouette still reads against the dark halls)
 const MON_MAT = lampPatch(new THREE.MeshPhongMaterial({ color: 0x4c5650, specular: 0x6c7f7a, shininess: 90, emissive: 0x050706 }), 0x55716b);
 const MON_EYE = new THREE.MeshPhongMaterial({ color: 0xc9d3cc, specular: 0x9aa6a0, shininess: 40, emissive: 0x3a4440 });
 const MON_HAIR = new THREE.MeshPhongMaterial({ color: 0x070808, specular: 0x5c6a68, shininess: 120, side: THREE.DoubleSide });

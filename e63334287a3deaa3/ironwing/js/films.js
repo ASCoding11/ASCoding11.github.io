@@ -1,4 +1,4 @@
-/* Ironwing: the opening film of each mission (js/cine.js plays them and describes a shot). Each one is the chart of
+/* WWII: Ironwing: the opening film of each mission (js/cine.js plays them and describes a shot). Each one is the chart of
    the Kalder Sea with the leg ahead, one or two shots of what you are going to meet, and a last shot that ends behind
    your own aircraft. Camera places are [right, up, ahead] in metres from what the shot is about, in its own heading.
    The words are the narrator's, in our own words, and say nothing the story (js/story.js) does not. */

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Midnight Ops: the checks that stand in for a person playing. Run from the repo root with the site served:
+/* WWII: Frontline: the checks that stand in for a person playing. Run from the repo root with the site served:
 
      python3 -m http.server 8765 &
      node e63334287a3deaa3/ironveil/tests/play.js                 every mission, both checks

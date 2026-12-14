@@ -1,5 +1,5 @@
 /*
- * Coil's Wardrobe (Back Room; captains only for now, see README "Coil"). Fetched by index.html only when something needs
+ * Slither Snake's Wardrobe (Back Room; captains only for now, see README "Slither Snake"). Fetched by index.html only when something needs
  * it: the Wardrobe is open to this player (wardrobeOn), or a snake in the room wears something. Until then nothing here
  * runs and the game draws exactly as before.
  *

@@ -1,4 +1,4 @@
-/* Midnight Ops: geometry. Everything is built from a "part list": make a primitive, bake its transform and a vertex
+/* WWII: Frontline: geometry. Everything is built from a "part list": make a primitive, bake its transform and a vertex
    colour into it, drop it in a bucket per material, and merge each bucket into one mesh at the end, so draw calls
    follow the number of materials, not the number of objects. UVs are projected in metres after the transform, so
    texel density is the same on every part and textures line up across parts. */

@@ -1,4 +1,4 @@
-/* Midnight Ops: effects, on fixed budgets. Background effects (rain) run entirely in a vertex shader with no state
+/* WWII: Frontline: effects, on fixed budgets. Background effects (rain) run entirely in a vertex shader with no state
    on the CPU. Gameplay effects (sparks, smoke, tracers, splashes, fire, chips) are pools of instanced quads simulated
    on the CPU: one additive, one lit and alpha-blended (smoke and dust, and solid chips and splinters that fall and
    bounce). Plus a ring of bullet holes and scorch marks, bouncing brass, three point lights shared by every flash, and

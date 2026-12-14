@@ -1,4 +1,4 @@
-// Motherlode in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
+// Idle Mine Tycoon in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
 // The mines and ores are translated too; the game's name stays as it is.
 (function () {
   if (!window.BackRoomLang) return;
@@ -48,7 +48,7 @@
     'Watch ad: double it': 'Mira un anuncio: duplícalo',
     'Goal done!': '¡Meta cumplida!', 'Trophy: {n}': 'Trofeo: {n}', '+2% income for good': '+2% de ingresos para siempre',
     'Not enough cash': 'Falta dinero', 'You need {c} more.': 'Te faltan {c}.',
-    'Welcome to Motherlode!': '¡Bienvenido a Motherlode!', 'Tap the miner to dig. Every tap pays!': 'Toca al minero para cavar. ¡Cada toque paga!',
+    'Welcome to Idle Mine Tycoon!': '¡Bienvenido a Idle Mine Tycoon!', 'Tap the miner to dig. Every tap pays!': 'Toca al minero para cavar. ¡Cada toque paga!',
     // panel
     '{o} · {d} m deep': '{o} · {d} m de profundidad', 'Brings ore up from every shaft': 'Sube el mineral de todos los pozos', 'Runs ore to the truck on the rails and sells it': 'Lleva el mineral por los rieles hasta el camión y lo vende',
     'Level {n}': 'Nivel {n}', 'Level {n}:': 'Nivel {n}:', 'output x2': 'producción x2', 'load x2': 'carga x2', 'Top level': 'Nivel máximo', 'Max': 'Máx',
@@ -111,6 +111,12 @@
     'Away earnings are 50% of what your managed mine makes, up to 3 hours. Only parts with a manager earn.': 'Las ganancias en ausencia son el 50% de lo que hace tu mina con gerentes, hasta 3 horas. Solo ganan las partes con gerente.',
     'Welcome back! Your managers kept the mine going:': '¡Bienvenido de nuevo! Tus gerentes mantuvieron la mina en marcha:',
     'Counted: {t} ({h} h max).': 'Contado: {t} ({h} h como máximo).',
-    'Collect!': '¡Cobrar!'
+    'Collect!': '¡Cobrar!',
+    // the menu, hired hands and instant buy
+    'Menu': 'Menú', 'Menu: Stars, Trophies, Settings': 'Menú: estrellas, trofeos, ajustes', 'Ready: cash in for {n} Stars': 'Listo: canjea por {n} estrellas',
+    'Each Star: +10% income for good': 'Cada estrella: +10% de ingresos para siempre', 'Each trophy: +2% income for good': 'Cada trofeo: +2% de ingresos para siempre',
+    '{n} of {t} open': '{n} de {t} abiertas', 'Sound, graphics, language, save code': 'Sonido, gráficos, idioma, código de guardado',
+    'Buy now': 'Comprar ya', '{n}: level {l}': '{n}: nivel {l}', '+1 slot': '+1 puesto',
+    'Hired hands {n}/{m}': 'Ayudantes {n}/{m}', 'Extra miners: +{p}% output each.': 'Mineros extra: +{p}% de producción cada uno.', 'Now +{p}%.': 'Ahora +{p}%.'
   });
 })();

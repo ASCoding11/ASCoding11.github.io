@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script>
 /* PREVIEW GATE. While HL_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'hemlock:preview' = '1', set by the "Hemlock (preview)" button on the
+   preview flag (sessionStorage or localStorage 'hemlock:preview' = '1', set by the "Hunger Trials (preview)" button on the
    admin page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
    loads. Set it to false to open the game to everyone (then add its Back Room card, phone row, typed address and
-   What's new entry; see README). Page-only gating like Black Tie's: it is not security. */
+   What's new entry; see README). Page-only gating like Agent 00X's: it is not security. */
 window.HL_PREVIEW = true;
 (function () {
   if (!window.HL_PREVIEW) return;
@@ -21,8 +21,8 @@ window.HL_PREVIEW = true;
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
-<script src="js/es.js"></script> <!-- Hemlock's Spanish words -->
-<title>Hemlock</title>
+<script src="js/es.js"></script> <!-- Hunger Trials's Spanish words -->
+<title>Hunger Trials</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#11160f">
@@ -344,7 +344,7 @@ body.touch #feed{display:none}
 @media (prefers-reduced-motion:reduce){ #logbook{transition:none} #sleep{transition:none} #hazLine.bad{animation:none} }
 </style>
 
-<canvas id="gl" tabindex="0" aria-label="Hemlock game view"></canvas>
+<canvas id="gl" tabindex="0" aria-label="Hunger Trials game view"></canvas>
 <div id="vig"></div><div id="fogv"></div>
 <div id="sleep"><div><b>Asleep</b><span id="sleepT" data-noi18n>Resting…</span></div></div>
 
@@ -404,7 +404,7 @@ body.touch #feed{display:none}
 
 <div id="menu" class="screen" hidden>
   <div class="card">
-    <h1>Hemlock</h1>
+    <h1>Hunger Trials</h1>
     <p class="tagline">Twelve walk into the forest. One walks out.</p>
     <div class="field"><label for="name">Your name</label><input type="text" id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Contender"></div>
     <div class="rowb"><button class="btn go" id="btnSolo">Play solo against bots</button></div>
@@ -471,7 +471,7 @@ body.touch #feed{display:none}
   </div>
 </div>
 
-<div id="loading">Hemlock<small id="loadT">Growing the forest…</small></div>
+<div id="loading">Hunger Trials<small id="loadT">Growing the forest…</small></div>
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>

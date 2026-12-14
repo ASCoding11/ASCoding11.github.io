@@ -1,5 +1,5 @@
 /*
- * Hemlock: the arena. One height function builds the land (the same in every browser), then trees, rocks, bushes,
+ * Hunger Trials: the arena. One height function builds the land (the same in every browser), then trees, rocks, bushes,
  * ponds and the stone ring in the middle are placed on it from a fixed seed.
  *
  * Gameplay never reads the drawn meshes: movement, climbing, arrows and the camera all use the data made here

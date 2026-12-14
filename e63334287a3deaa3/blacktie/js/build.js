@@ -89,8 +89,6 @@
     return (B.handles[hk] = { b: b, mt: def.id, tint: def.tint || null, dbl: !!def.dbl });
   }
   B.bucket = bucket;
-  // run fn with a different default detail class
-  B.as = function (cls, fn) { var o = B.cls; B.cls = cls; try { return fn(); } finally { B.cls = o; } };
 
   // a quad from 4 corners (counter-clockwise seen from the front), UVs given per corner, colour per corner
   var _a = new T.Vector3(), _b = new T.Vector3(), _n = new T.Vector3();
@@ -263,17 +261,6 @@
     if (Math.abs(y - W.terrainH(x, z)) < 0.3) { W.terrainN(x, z, _sn); _sq2.setFromUnitVectors(_sup, _sn); _sq.premultiply(_sq2); }
     _sm.compose(_sp.set(x, y + 0.035, z), _sq, _ss.set(rx * 2, 1, (rz == null ? rx : rz) * 2));
     for (var i = 0; i < 16; i++) l.m.push(_sm.elements[i]);
-  };
-  // other instanced props (kept for maps that want their own): B.inst(geometry, material, matrices[])
-  B.inst = function (geo, mat, mats, opts) {
-    if (!mats.length) return null;
-    var im = new T.InstancedMesh(geo, mat, mats.length);
-    for (var i = 0; i < mats.length; i++) im.setMatrixAt(i, mats[i]);
-    im.castShadow = !(opts && opts.noShadow); im.receiveShadow = true;
-    im.computeBoundingSphere();
-    B.instanced.push(im); RP.R.scene.add(im);
-    B.tris += (geo.index ? geo.index.count : geo.attributes.position.count) / 3 * mats.length;
-    return im;
   };
 
   // ------------------------------------------------------------------ finish: buckets -> meshes, per chunk

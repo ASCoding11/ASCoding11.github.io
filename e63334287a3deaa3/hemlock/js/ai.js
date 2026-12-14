@@ -1,5 +1,5 @@
 /*
- * Hemlock: bots and animals.
+ * Hunger Trials: bots and animals.
  *
  * A bot is an ordinary character driven by this file instead of a keyboard: each step it fills in the same input
  * object a player does (HK.newInput), so it obeys every rule a player does (stamina, windups, blocks, hunger).

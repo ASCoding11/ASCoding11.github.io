@@ -1,6 +1,6 @@
-/* Ironwing input: keys and mouse buttons become named actions; mouse movement is gathered for the camera. Look never
+/* WWII: Ironwing input: keys and mouse buttons become named actions; mouse movement is gathered for the camera. Look never
    depends on the pointer lock: without it (refused, or a school browser) moving the mouse over the game still turns
-   the aim, as in Midnight Ops. `pressed(action)` is true for one simulation step after the key went down. */
+   the aim, as in WWII: Frontline. `pressed(action)` is true for one simulation step after the key went down. */
 (function () {
   'use strict';
   const I = IW.input = { dx: 0, dy: 0, mdx: 0, mdy: 0, locked: false };

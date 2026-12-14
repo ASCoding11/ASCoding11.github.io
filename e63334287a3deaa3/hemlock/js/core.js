@@ -1,5 +1,5 @@
 /*
- * Hemlock: core. One namespace (window.HK), one tuning table, and the small maths every other file uses.
+ * Hunger Trials: core. One namespace (window.HK), one tuning table, and the small maths every other file uses.
  * Every "feel" number lives in HK.TUNING with its unit, so balance changes are one-line edits here.
  * Nothing in this file touches the page or three.js scene; it only needs THREE for vectors and the one small noise
  * texture the shaders share (HK.noise3), and adds the closing fog to three.js's own fog (HK.zoneFog).
@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   const HK = window.HK = {
-    GAME_NAME: 'Hemlock',      // the display name, in one place (the folder and storage keys keep "hemlock")
+    GAME_NAME: 'Hunger Trials',      // the display name, in one place (the folder and storage keys keep "hemlock")
     VERSION: '0.1 draft',
     ROOM_PREFIX: 'hk',         // online rooms live under rooms/hk-<code>
     MAX_PLAYERS: 12

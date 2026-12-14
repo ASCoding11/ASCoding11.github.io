@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
-<script src="es.js"></script> <!-- Driftfall's own Spanish words -->
+<script src="es.js"></script> <!-- Battle Royale's own Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Driftfall</title>
+<title>Battle Royale</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0c2233">
@@ -509,7 +509,7 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
   <section id="menu" class="overlay menu">
     <div class="menu-inner"><div class="m-head">
       <div class="kicker">Gullrock Isle · up to 30 players</div>
-      <h1 class="title">DRIFT<span>FALL</span></h1>
+      <h1 class="title">BATTLE <span>ROYALE</span></h1>
       <p class="lede">Ride the Drifter, a big blue cargo plane, over the island, jump off its ramp and glide down wherever you like. Grab what the chests hold, build cover, and be the last one standing as the storm closes in.</p>
       <div class="field">
         <label class="label" for="name">Your name</label>
@@ -678,7 +678,7 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
 <script>
 (function(){
 'use strict';
-// Spanish (../lang.js; Driftfall's words are in es.js): T('English {x}', {x}) gives the player's language. lang.js translates
+// Spanish (../lang.js; Battle Royale's words are in es.js): T('English {x}', {x}) gives the player's language. lang.js translates
 // the menus by itself; the HUD, banner and kill feed are data-noi18n (they change many times a second) and use T() here,
 // as does text with a player's name in it (names are never translated). Translated words are never sent to anyone.
 // T() looks the exact English up in es.js's list first (one property read, so it's cheap enough for every frame), then lang.js's.
@@ -812,7 +812,7 @@ const randSeed=()=>Math.floor(Math.random()*2e9);
 // three.js r187 (/lib/three/r187, with its r128 layer). Every edit this page (and locker-extra.js) makes to a built-in
 // shader goes through shRep: r187 renamed or removed some of the text these edits search for, and a search that finds
 // nothing would quietly leave the effect out, so a miss is reported in the console with the place it came from.
-const shRep=(site,src,find,put)=>{if(src.includes(find))return src.replace(find,put);console.error('Driftfall: shader patch not found ('+site+'): '+find.slice(0,48));return src};
+const shRep=(site,src,find,put)=>{if(src.includes(find))return src.replace(find,put);console.error('Battle Royale: shader patch not found ('+site+'): '+find.slice(0,48));return src};
 const shEd=(site,sh)=>({v(f,p){sh.vertexShader=shRep(site,sh.vertexShader,f,p);return this},f(f,p){sh.fragmentShader=shRep(site,sh.fragmentShader,f,p);return this}});   // shEd('where',sh).v(find,put).f(find,put)
 // r187 draws a see-through double-sided material twice (back faces, then front); r128 drew it once. Once again here, for
 // the same picture and no extra draw calls (the storm wall, the plane's haze and glows, grass tufts and the like).
@@ -2007,7 +2007,7 @@ function finishWorld(){
 }
 
 /* ---------- Pretty graphics: sky, sun, real shadows, a shinier sea, a colour grade ---------- */
-// Driftfall is a shooter, so the frame rate comes first. The look has three levels and fxWatch() moves between them:
+// Battle Royale is a shooter, so the frame rate comes first. The look has three levels and fxWatch() moves between them:
 //   0  the plain look (always on touch screens and when Graphics is Fast)
 //   1  surface grain, real shadows near you, the sky and a sea that catches the sun
 //   2  level 1 plus a light colour grade
@@ -2511,7 +2511,7 @@ function specValid(s){
   if(pieces.has(pieceKey(s))||!landOk(s)||(arenaOn&&!arenaBuildOk(s)))return false;
   return !hitsStatic(pieceBox(s),s.kind==='ramp'?0:.13);
 }
-// ---- Editing, as in Backrooms 1v1–4v4 (its ED_N, edRects and pieceShape, on Driftfall's hash and land). A piece is a
+// ---- Editing, as in Backrooms 1v1–4v4 (its ED_N, edRects and pieceShape, on Battle Royale's hash and land). A piece is a
 // grid of tiles, and its edit (ed) has one bit for each tile cut out; 0 is the whole piece. A wall is 3 x 3 (u along the
 // wall towards +x or +z, v up), a floor 2 x 2 (u along x, v along z) and a ramp 2 x 2 (u up the slope, v across it towards
 // +z or +x); tile (u,v) is bit v*n+u. The tiles left are joined into as few rectangles as it takes (edRects), and each
@@ -5265,8 +5265,8 @@ function playerBuildSpec(type){
   }
   return landFit({kind:'ramp',x:ax,z:az,L:Math.round(p.y/4),dir},p.y<=terrainH(p.x,p.z)+.06);
 }
-/* ---------- editing builds (Backrooms' edit, on Driftfall's pieces) ----------
-   Aim at a build of yours (Driftfall has no teams, so "yours" is the ones you placed) from within EDIT_RANGE and press
+/* ---------- editing builds (Backrooms' edit, on Battle Royale's pieces) ----------
+   Aim at a build of yours (Battle Royale has no teams, so "yours" is the ones you placed) from within EDIT_RANGE and press
    Edit: the piece turns into its grid of tiles. With Edit on release (a setting, on unless the player turns it off) you
    hold Edit, the tiles the crosshair sweeps across are picked (Fire held does the same), and letting go of Edit confirms.
    Off, or after a quick tap of Edit: Fire opens or closes the tile under the crosshair (hold and sweep for several) and
@@ -5996,7 +5996,7 @@ let practiceT=0;
 function practiceTick(dt){practiceT-=dt;if(practiceT>0)return;practiceT=.25;hostDuties();followMS()}
 
 /* ---------- Modes: Creative, Box Fights and Zone Wars (November 2026) ----------
-   Three more ways to play with friends, made of Driftfall's own land, builds, weapons and bots. The host of a room picks
+   Three more ways to play with friends, made of Battle Royale's own land, builds, weapons and bots. The host of a room picks
    the mode in the lobby (Classic is the battle royale, unchanged); offline, Practice plays the mode picked in the menu.
    A mode is played on its own arena, which takes the island's place in the world while it is on (setArena): its own
    height grid (so terrainH, walking, shots, builds, bots' paths and the maps all follow it without knowing), its own

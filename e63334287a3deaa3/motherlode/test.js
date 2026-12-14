@@ -1,4 +1,4 @@
-// Motherlode economy tests. Run: node e63334287a3deaa3/motherlode/test.js   (no packages needed)
+// Idle Mine Tycoon economy tests. Run: node e63334287a3deaa3/motherlode/test.js   (no packages needed)
 'use strict';
 const T = require('../tycoon.js');
 const D = require('./js/data.js');
@@ -401,6 +401,28 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(company.every(ts => { const g = gapsOf(ts); const later = g.slice(1); return ts.length >= 4 && later.reduce((a, b) => a + b, 0) / later.length > g[0] && g[g.length - 1] > g[0]; }),
     'Foreman and Supervisor levels come further apart (gaps ' + company.map(ts => gapsOf(ts).map(g => (g / 60).toFixed(1)).join('/') + ' min').join('; ') + ')');
   ok(helpers.length >= 4 && helpers[0][0] > 120, 'helpers are bought, never free, and the first one takes a few minutes to afford (' + f(helpers[0] && helpers[0][0]) + ')');
+}
+
+// ---- hired hands: a cap from play, one more slot per Extra Hands pass, old saves keep theirs; Mega Profits
+{
+  const c = fresh(); c.S.cash = 1e12;
+  const r0 = c.rate(0, 0), cost0 = c.handCost(0, 0);
+  ok(near(cost0, D.HANDS.c0) && c.handMax() === D.HANDS.max, 'the first hand costs $' + D.HANDS.c0 + ' and a shaft can hire ' + D.HANDS.max);
+  ok(c.hireHand(0, 0) && near(c.rate(0, 0), r0 * (1 + D.HANDS.bonus)), 'a hired hand adds ' + D.HANDS.bonus * 100 + '% to the shaft');
+  ok(near(c.handCost(0, 0), D.HANDS.c0 * D.HANDS.g), 'each hand costs more than the last');
+  ok(c.hireHand(0, 0) && !c.hireHand(0, 0) && c.S.mines[0].shafts[0].x === D.HANDS.max, 'no more than the cap from play');
+  c.setPerks({ crew1: true }); ok(c.handMax() === D.HANDS.max + 1 && c.hireHand(0, 0) && !c.hireHand(0, 0), 'Extra Hands I adds one more slot');
+  c.setPerks({ crew1: true, crew2: true, crew3: true }); ok(c.handMax() === D.HANDS.max + 3, 'all three passes: three more');
+  c.setPerks({}); ok(c.S.mines[0].shafts[0].x === D.HANDS.max + 1 && !c.hireHand(0, 0), 'losing a pass keeps the hands already hired, but no more can be hired');
+  const sv = MLCore.create(JSON.parse(JSON.stringify(c.save()))); ok(sv.S.mines[0].shafts[0].x === D.HANDS.max + 1, 'hands are saved, even past the cap');
+  const old = MLCore.create({ v: 2, mines: [{ open: true, shafts: [{ L: 7, mgr: true }] }] }); ok(old.S.mines[0].shafts[0].x === 0 && near(old.rate(0, 0), old.rateAt(0, 0, 7)), 'old saves start with no hands');
+  ok(near(c.handCost(0, 1) || 0, 0) && (c.build(0), near(c.handCost(0, 1), D.HANDS.c0 * D.SHAFT.PG)), 'deeper shafts\' hands cost more');
+  // ore is still conserved with hands
+  const k = fresh(); managed(k, [12, 8], 20, 20); k.S.mines[0].shafts[0].x = 2; k.S.mines[0].shafts[1].x = 1;
+  run(k, 120); ok(near(k.S.stats.mined, k.inventory() + k.S.stats.sold, 1e-6), 'ore is conserved with hired hands');
+  const mg = fresh(); const m0 = mg.saleMult(); mg.setPerks({ mega: true }); ok(near(mg.saleMult(), m0 * 2), 'Mega Profits doubles sales');
+  mg.setPerks({ mega: true, x2: true }); ok(near(mg.saleMult(), m0 * 4), 'with 2x Profits it is 4x');
+  mg.setPerks({ x2: true, nonsense: true }); ok(near(mg.saleMult(), m0 * 2) && !('nonsense' in mg.perks), 'unknown perks are ignored');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

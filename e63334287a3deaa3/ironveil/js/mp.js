@@ -1,10 +1,10 @@
-/* Warzone (once "Midnight Ops Versus"). Team Deathmatch for two to eight players, one to four a side (the host picks
+/* WWII Frontline: Warzone (once "WWII: Frontline Versus"). Team Deathmatch for two to eight players, one to four a side (the host picks
    1v1, 2v2, 3v3 or 4v4 in the room), on Night Drop's hamlet. A preview. Its own game, at ../warzone/ (see that page).
    Style brief: the campaign's own (dark, wet, brass on night; angular; physically based; realistic; Black Ops One and
    Oswald). Nothing new is drawn for it: the players are the campaign's soldiers, guns, sounds and HUD.
 
    HOW IT IS BUILT
-   - ../warzone/index.html opens this page as Warzone (window.IV_WZ, index.html); MO.mp then exists, and the few places in the
+   - ../warzone/index.html opens this page as WWII Frontline: Warzone (window.IV_WZ, index.html); MO.mp then exists, and the few places in the
      campaign's code that must behave differently ask for it (main.js: the lobby in place of the title, the menu that
      does not stop the world; mission.js: no death screen; actions.js: whose grenade it was).
    - The map is mission 1's, built by its own file with nothing changed (def() below); none of its soldiers are put out.
@@ -28,7 +28,7 @@
   'use strict';
   const MO = window.MO; if (!window.IV_MP || !MO) return;
   const T = (s, v) => MO.T(s, v), $ = (id) => document.getElementById(id), clamp = MO.clamp, r2 = (v) => Math.round(v * 100) / 100, r3 = (v) => Math.round(v * 1000) / 1000;
-  MO.GAME_NAME = 'Warzone';      // (main.js puts it in the tab's title)
+  MO.GAME_NAME = 'WWII Frontline: Warzone';      // (main.js puts it in the tab's title)
   const MP = MO.mp = { menu: false, state: 'boot' };      // state: boot, join (the form), lobby (in a room), match, over
   const TV = (MO.TUNE = MO.TUNE || {}).versus = {
     perTeam: 4,                 // players a side, at most (the host picks 1 to this in the room: size below)
@@ -51,7 +51,7 @@
   /* ------------------------------------------------------------------ the map: Night Drop's hamlet, nobody in it */
   MP.def = () => {
     if (def) return def; const base = MO.missions.byId.nightdrop;
-    def = Object.assign({}, base, { id: 'versus', num: 0, title: 'Warzone', line: 'Team Deathmatch in the hamlet.', exitHold: true,
+    def = Object.assign({}, base, { id: 'versus', num: 0, title: 'WWII Frontline: Warzone', line: 'Team Deathmatch in the hamlet.', exitHold: true,
       build: (b, L, rnd) => { base.build(b, L, rnd); L.posts = []; },      // its guns and nests stay as cover; its soldiers are never put out
       objective: () => ({ title: 'Team Deathmatch' }), marks: () => [], update: null, onBegin: null, onBlow: null, intro: null });
     return def;
@@ -399,7 +399,7 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
     document.head.appendChild(css); document.body.classList.add('mp');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-lobby"><div class="card">
-      <h2>Warzone</h2><p>Team Deathmatch in the hamlet, from one against one to four against four. A preview: play it with friends.</p>
+      <h2>WWII Frontline: Warzone</h2><p>Team Deathmatch in the hamlet, from one against one to four against four. A preview: play it with friends.</p>
       <div id="mp-join">
         <label class="row"><span>Your name</span><input class="mp-in" id="mp-name" maxlength="14" autocomplete="off" spellcheck="false" data-noi18n></label>
         <label class="row"><span>Room code</span><input class="mp-in" id="mp-code" maxlength="11" autocomplete="off" spellcheck="false" placeholder="Blank for a new room"></label>

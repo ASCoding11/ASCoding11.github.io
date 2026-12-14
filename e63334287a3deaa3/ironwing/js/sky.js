@@ -1,4 +1,4 @@
-/* Ironwing sky and air. A mood is a time of day and its weather: where the sun (or the moon) stands and how strong it
+/* WWII: Ironwing sky and air. A mood is a time of day and its weather: where the sun (or the moon) stands and how strong it
    is, how clear the air is, the sea's colours and wind, the cloud layer, and the final grade. Setting a mood:
      1. bakes the sky into a small texture on the graphics card (bake): sunlight scattered once by air and haze along
         each direction (Rayleigh and Mie, ozone for the blue of twilight), so a low sun gives a real sunset on its own.

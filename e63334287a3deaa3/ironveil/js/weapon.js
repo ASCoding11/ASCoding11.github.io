@@ -1,4 +1,4 @@
-/* Midnight Ops: the weapons. Two guns, one in the hands and one slung: 1 and 2 pick, Q or the mouse wheel swaps (on
+/* WWII: Frontline: the weapons. Two guns, one in the hands and one slung: 1 and 2 pick, Q or the mouse wheel swaps (on
    a touch screen, tap the ammunition count). The mission chooses which two (`guns` in its file, by their place in
    GUNS; the Thompson and the M1 when it says nothing; ?guns=2,0 in the address overrides it, for testing).
    - M1A1 Thompson: 30 rounds, about 700 a minute, 26 damage a round (three quarters of that past 60 m), wide from

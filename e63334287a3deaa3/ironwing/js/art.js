@@ -1,10 +1,10 @@
-/* Ironwing art: every aircraft, ship, building and munition is made here in code (the series' "stand-in behind an
+/* WWII: Ironwing art: every aircraft, ship, building and munition is made here in code (the series' "stand-in behind an
    interface": a later Blender pipeline in tools/vehicles/ can return GLBs with the same named parts and nothing else
    changes). Gameplay never reads these meshes: hit spheres, decks and colliders live in units.js.
    Named parts (the series contract): aircraft `_body`, `_prop` (spin pivot), `_aileronL`/`_aileronR`, `_elevator`,
    `_rudder`, `_flaps`, `_gear`, `_gunL0..`/`_gunR0..`, `_cockpitEye`; ships `_hull`, `_turret0..`, `_aa0..`, `_funnel0..`,
    `_wakeStern`, `_bridgeEye`. Each body is one merged mesh with vertex colours (one draw call), plus glass and props.
-   No national symbols: the blue side wears a plain yellow band, the red side a plain white chevron, as in Midnight Ops. */
+   No national symbols: the blue side wears a plain yellow band, the red side a plain white chevron, as in WWII: Frontline. */
 (function () {
   'use strict';
   const A = IW.art = {}, lin = IW.lin, V3 = THREE.Vector3;
@@ -510,9 +510,9 @@
     const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
     const files = [['aircraft', 'air'], ['ships', 'ship'], ['ground', 'ground'], ['campaign', 'mixed']]; let done = 0;      // (campaign: the later missions' aircraft and the tanker)
     return Promise.all(files.map(([f, group]) => new Promise((res, rej) => L.load('assets/' + f + '.glb', g => {
-      for (const o of g.scene.children.slice()) { if (A.T[o.name]) console.warn('Ironwing: two models are named ' + o.name + '; root names must be unique across the files'); prep(o, group === 'mixed' ? (SHIP[o.name] ? 'ship' : 'air') : group); A.T[o.name] = o; }
+      for (const o of g.scene.children.slice()) { if (A.T[o.name]) console.warn('WWII: Ironwing: two models are named ' + o.name + '; root names must be unique across the files'); prep(o, group === 'mixed' ? (SHIP[o.name] ? 'ship' : 'air') : group); A.T[o.name] = o; }
       if (onProgress) onProgress(++done / files.length); res();
-    }, undefined, rej)))).then(() => { A.ready = true; return true; }).catch(e => { console.warn('Ironwing models did not load; using the code-made stand-ins', e); A.T = {}; A.ready = false; return false; });
+    }, undefined, rej)))).then(() => { A.ready = true; return true; }).catch(e => { console.warn('WWII: Ironwing models did not load; using the code-made stand-ins', e); A.T = {}; A.ready = false; return false; });
   };
   const clone = name => (A.ready && A.T[name] ? A.T[name].clone(true) : null);
 

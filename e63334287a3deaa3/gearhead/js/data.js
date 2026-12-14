@@ -1,4 +1,4 @@
-/* Gearhead: every number and list in the game, as data. core.js runs the business from it; models.js and world.js
+/* Idle Garage Tycoon: every number and list in the game, as data. core.js runs the business from it; models.js and world.js
    draw it. Prices are in dollars, times in seconds. Changing a price or adding a car or pad needs no other change
    (a new pad also needs a place in world.js's LAYOUT, or it is drawn at the lot's gate). */
 (function (root) {
