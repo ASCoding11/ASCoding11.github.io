@@ -79,7 +79,7 @@
  *   unlimited()          true for a captain while the cosmetics are on: format() shows '∞' and spend() takes nothing
  *   gift(what, to, toName, note)   send a pack, chest or 'item:<id>' as a gift (see "Rewards and gifts"); a promise
  *   giftPeople()         a promise for the people a gift can go to; scan(force) the read that claims gifts and rewards
- *   MANGOS_PER_EMERALD, EMERALD_PACKS, EARN, PAYMENTS
+ *   MANGOS_PER_EMERALD, usdToMangos(usd), EMERALD_PACKS, EARN, PAYMENTS
  * Fires 'backroom:wallet' on document ({ detail: { balance, change, why } }) whenever the balance changes, here or in
  * another tab of this browser or from another device through the sync.
  */
@@ -88,6 +88,16 @@
   if (window.BackRoomWallet) return;
 
   var MANGOS_PER_EMERALD = 17;
+  // Every price on the site is set in US dollars and turned into mangos here (the owners' rule, Dec 2026), at the
+  // smallest emerald pack's rate: 7 emeralds (119 mangos) for $0.99. From $0.99 up a price rounds to whole emeralds,
+  // so it reads cleanly ("21 emeralds"); below that it rounds to whole mangos (at least 1).
+  //   $0.15 -> 18 mangos   $0.49 -> 59 mangos   $0.99 -> 7 emeralds   $2.99 -> 21 emeralds   $7.99 -> 56 emeralds
+  // wallet.js, cosmetics.js and tycoon-shop.js each carry this same function; server-data.js checks they agree.
+  function usdToMangos(usd) {
+    if (!(usd > 0)) return 0;
+    if (usd >= 0.99) return Math.round(usd * 7 / 0.99) * 17;
+    return Math.max(1, Math.round(usd * 119 / 0.99));
+  }
   var KEY = 'wallet:v1', LOG_KEY = 'wallet:log', DEV_KEY = 'wallet:dev', LOG_MAX = 200, MERGE_MS = 60000;
   var MAX_GRANT = 17 * 2000;                 // the most one earn() can add (a pack refund or a gift; games pay far less)
   var MAX_BAL = 1e12;                        // far above anything real, still a safe integer
@@ -827,7 +837,7 @@
     unlimited: unlimited, gift: gift, giftPeople: giftPeople, scan: scan, NOTE_MAX: NOTE_MAX, GIFT_MAX: GS_MAX,
     // The welcome gift (once per browser), given by the shop page the first time it opens.
     welcome: function () { if (!on() || server() || !(WELCOME > 0)) return false; var w = load(); if (w.gift) return false; w.gift = 1; save(w); return change(WELCOME, 'Welcome gift'); },
-    MANGOS_PER_EMERALD: MANGOS_PER_EMERALD, EMERALD_PACKS: EMERALD_PACKS, EARN: EARN, PLAY_PAYS: PLAY_PAYS, PAYMENTS: PAYMENTS
+    MANGOS_PER_EMERALD: MANGOS_PER_EMERALD, usdToMangos: usdToMangos, EMERALD_PACKS: EMERALD_PACKS, EARN: EARN, PLAY_PAYS: PLAY_PAYS, PAYMENTS: PAYMENTS
   };
   if (navigator.webdriver) window.__wallet = {
     load: load, onStat: onStat, hookStats: hookStats, cleanW: cleanW, sync: sync, setDay: function (d) { testDay = d; },

@@ -17,8 +17,12 @@
     'glidepuck gridpop hotspot hunch hush-pools kerfuffle lanternhold leaf-sweep lokop lunge-line mainstream melon-merge nearword ' +
     'ninefold sudoku odd-one-out overdrop puffer-party pulsebox putterby quizstream rampline rimshot ringout rollaway rumble-karts ' +
     'sandspike shell-crackers showdown sketchy sky-duel slipstream smash-dudes spire stackfall stringwatch thereabouts tread-duel trivium tumble-trials turbo-trail ' +
-    'updraft windrow yardstick').split(' ');
+    'updraft windrow yardstick ' +
+    'scribble-live dark-splash slither-snake geometry-run tower-defense bed-battles tank-duel sumo-duel golf-tour props-vs-hunters putt-putt sloped battle-royale flip-rider').split(' ');
   var m = /^\/([A-Za-z0-9-]{1,40})\/?$/.exec(location.pathname), w = m && m[1].toLowerCase();
+  // Old names of renamed games (December 2026) go to their folder, so typed addresses people already know keep working.
+  var OLD = { blackwade: 'hush-pools', pulsebox: 'beatvault', overdrop: 'rollaway', driftfall: 'drop-zone', chromeline: 'flipline' };
+  if (w && OLD[w]) w = OLD[w];
   if (w && GO.indexOf(w) >= 0) {
     document.documentElement.style.visibility = 'hidden';
     location.replace('/' + (/^#[a-z0-9-]{1,20}$/.test(location.hash) ? location.hash : '#play=' + w));

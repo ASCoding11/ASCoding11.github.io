@@ -1,4 +1,4 @@
-/* Ironwing effects: two pooled particle systems (one alpha-blended for smoke, spray and dust, one additive for fire,
+/* WWII: Ironwing effects: two pooled particle systems (one alpha-blended for smoke, spray and dust, one additive for fire,
    flashes and sparks), each ONE instanced draw call; tracers as camera-facing streaks in one more; ship wakes as foam
    ribbons. Everything exists (hidden) when warmShaders runs, so the first explosion does not stall. Effects never
    touch gameplay: hits and damage are decided in combat.js before anything is drawn. */

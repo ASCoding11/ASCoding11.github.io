@@ -1,4 +1,4 @@
-/* Midnight Ops: the first-person view models. An M1A1 Thompson held by two gloved hands in olive wool sleeves, all
+/* WWII: Frontline: the first-person view models. An M1A1 Thompson held by two gloved hands in olive wool sleeves, all
    built from code; an M1 rifle and a scoped bolt-action rifle built round the same two hands (buildRifle and
    buildSniper, further down). Metres, real size (0.81 m long). Origin at the centre of the receiver above the pistol grip; the
    barrel points down -Z, up is +Y, the gun's right side is +X. Everything is on layer 1 (the weapon camera).

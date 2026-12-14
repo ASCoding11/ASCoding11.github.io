@@ -1,4 +1,4 @@
-/* Ironwing HUD: one 2D canvas drawn every frame (gun cross, mouse-aim circle, lead marker, bomb impact ring, target
+/* WWII: Ironwing HUD: one 2D canvas drawn every frame (gun cross, mouse-aim circle, lead marker, bomb impact ring, target
    brackets, objective markers with edge arrows, compass tape, radar, instruments, weapons, landing aid, warnings)
    plus a few DOM lines (objectives, radio subtitles, kill feed, toasts, prompts). Colour is never the only cue:
    enemies are brackets with a letter, friends are dots, objectives are diamonds. */

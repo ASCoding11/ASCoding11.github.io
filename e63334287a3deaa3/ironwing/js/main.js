@@ -1,4 +1,4 @@
-/* Ironwing main: boot, the fixed-timestep loop with interpolation (60 Hz, at most 6 steps a frame, dt capped at 0.1 s),
+/* WWII: Ironwing main: boot, the fixed-timestep loop with interpolation (60 Hz, at most 6 steps a frame, dt capped at 0.1 s),
    the app state (menu / loading / film / play / paused / results), the title backdrop and the test hooks
    (window.__IW__ with ?test). In 'film' the mission's world runs with its clock stopped while js/cine.js holds the
    camera: ships sail and aircraft fly, but the mission's script does not move on. */

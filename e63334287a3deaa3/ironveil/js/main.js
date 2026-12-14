@@ -1,4 +1,4 @@
-/* Midnight Ops: start-up, the frame loop, and the menus. States: boot, title, cine (the film before a mission: cine.js), intro, play, pause, dead, done. */
+/* WWII: Frontline: start-up, the frame loop, and the menus. States: boot, title, cine (the film before a mission: cine.js), intro, play, pause, dead, done. */
 (function () {
   'use strict';
   const MO = window.MO, $ = (id) => document.getElementById(id), M = MO.mission;

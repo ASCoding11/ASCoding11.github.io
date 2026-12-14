@@ -1,5 +1,5 @@
 /*
- * Tycoon kit: the economy helpers shared by the Back Room's tycoon games (Heartwood, Motherlode, Gearhead).
+ * Tycoon kit: the economy helpers shared by the Back Room's tycoon games (Idle Woodshop Tycoon, Idle Mine Tycoon, Idle Garage Tycoon).
  *
  *   <script src="../tycoon.js"></script>        before the game's own scripts; gives window.Tycoon
  *   const T = require('../tycoon.js')           the same object in node, for the games' tests

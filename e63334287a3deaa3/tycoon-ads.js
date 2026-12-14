@@ -1,5 +1,5 @@
 /*
- * Tycoon rewarded ads: "watch a short ad, get something" for the tycoon games (Heartwood, Motherlode, Gearhead).
+ * Tycoon rewarded ads: "watch a short ad, get something" for the tycoon games (Idle Woodshop Tycoon, Idle Mine Tycoon, Idle Garage Tycoon).
  * The player chooses to watch (it is never forced), and only gets the reward if they watch to the end.
  *
  * REWARDS (per game, per day, counted in this browser; the day turns over at local midnight):

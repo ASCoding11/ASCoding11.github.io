@@ -1,4 +1,4 @@
-/* Ironwing touch controls (touch screens only): a flight stick on the left (let go and the wings level), a throttle
+/* WWII: Ironwing touch controls (touch screens only): a flight stick on the left (let go and the wings level), a throttle
    bar above it, Fire (hold), Bomb, Rocket, Gear and Land (hold) on the right, drag anywhere else on the right to look
    around. Played sideways; upright phones get a "turn your phone" card while flying (with a way to play anyway). */
 (function () {

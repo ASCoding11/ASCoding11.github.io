@@ -1,5 +1,5 @@
 /*
- * Hemlock: fighting.
+ * Hunger Trials: fighting.
  *
  * A swing has three parts: windup, the cut itself, and recovery. During the cut the game sweeps the weapon's real
  * position (the same one that is drawn) through the air and checks it against each body's limbs. Nothing is hit unless

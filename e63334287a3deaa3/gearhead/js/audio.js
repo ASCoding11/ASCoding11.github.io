@@ -1,4 +1,4 @@
-/* Gearhead sound, all made in code with Web Audio (no sound files). Nothing plays until the first key, click or
+/* Idle Garage Tycoon sound, all made in code with Web Audio (no sound files). Nothing plays until the first key, click or
    touch (browsers require that). GH.Audio.start() on first input; engine(on, rpm, load) every frame while driving;
    sfx(name) for one-off sounds; music runs a short upbeat loop (bass, chords, hats) generated from note lists. */
 (function () {

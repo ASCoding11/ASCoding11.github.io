@@ -1,4 +1,4 @@
-/* Midnight Ops: the story. The campaign's words (the Story screen on the title: MO.story) and the film that opens each
+/* WWII: Frontline: the story. The campaign's words (the Story screen on the title: MO.story) and the film that opens each
    mission (cine.js plays them: MO.cine.film). All of it is this game's own invention: the section, its people, the
    operation's name and the places are made up; only the dates and the two regions are history.
 

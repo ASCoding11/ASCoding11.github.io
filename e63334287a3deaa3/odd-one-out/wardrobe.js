@@ -1,12 +1,12 @@
 /*
- * Odd One Out Wardrobe: hunter outfits and tools, prop taunts and catch poofs. HIDDEN (captains only for now).
+ * Props vs Hunters Wardrobe: hunter outfits and tools, prop taunts and catch poofs. HIDDEN (captains only for now).
  *
  * index.html fetches this file only when something needs it: the Wardrobe is switched on in this browser (wardOn() there:
  * a captain's account, ODD_PUBLIC, or ?wardrobe=1 on localhost or in an automated browser), or another player arrives
  * wearing something (their node's cz). Everyone else never loads it. The page calls window.OddWardrobe(A) once, where A is
  * the short list of things it lends (WDAPI in index.html), and gets back the hooks it calls.
  *
- * What a player wears is four item numbers: outfit, tool, taunt and poof, the `no` of Odd One Out's items in
+ * What a player wears is four item numbers: outfit, tool, taunt and poof, the `no` of Props vs Hunters's items in
  * ../cosmetics.js (GAME_ITEMS), which also holds their names and rarity. What a number LOOKS or SOUNDS like is decided here:
  * OUTFITS, TOOLS, TAUNTS and POOFS below are in number order. A number this file doesn't know draws the usual hunter, the
  * usual rifle, no taunt and the usual burst, so an older copy of this file copes with newer items. Never reorder a list:

@@ -1,6 +1,6 @@
-# Ironwing models: how to rebuild `assets/aircraft.glb`, `ships.glb`, `ground.glb` and `campaign.glb`
+# WWII: Ironwing models: how to rebuild `assets/aircraft.glb`, `ships.glb`, `ground.glb` and `campaign.glb`
 
-Every aircraft, ship, building, tree and munition in Ironwing is modelled by these scripts in Blender, and the two hero
+Every aircraft, ship, building, tree and munition in WWII: Ironwing is modelled by these scripts in Blender, and the two hero
 models (the player's fighter and the carrier) are also textured here. Nothing is downloaded and no outside models or
 textures are used. The site has no build step; these files are only for changing the models later.
 
@@ -8,7 +8,7 @@ textures are used. The site has no build step; these files are only for changing
 
 - Blender as a Python module: `pip install bpy numpy pillow` (built and tested with bpy 5.3 on Python 3.13).
 - Node 18 or newer with `npm i @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer sharp`.
-- Nothing else: the shape helpers (`geo.py`, first written for Midnight Ops' weapons) live in this folder.
+- Nothing else: the shape helpers (`geo.py`, first written for WWII: Frontline's weapons) live in this folder.
 
 ## Rebuild
 
@@ -46,7 +46,7 @@ set the camera, `&lod` shows the far mesh, `&dead` the wrecked building).
 - `ground.py`: hangars, fuel tanks, AA and flak sites, radar mast, control tower, barracks, bunker, depot and the
   practice raft (each intact, wrecked, and a decimated copy of both), palms, broadleaf trees, a bush, and the bomb,
   rocket and torpedo.
-- `texbake.py`: the texture sets of the hero models, the same way as Midnight Ops' weapons
+- `texbake.py`: the texture sets of the hero models, the same way as WWII: Frontline's weapons
   (`../../../ironveil/tools/weapons/build.py`): every part of the model is unwrapped into one atlas (`atlas` UVs), then
   Cycles bakes what the surface is (the paint scheme, position, normal, which material, convex edges and occlusion)
   and numpy paints what happened to it: panel lines with rows of rivets, access hatches, chipped paint on edges, the
@@ -70,7 +70,7 @@ set the camera, `&lod` shows the far mesh, `&dead` the wrecked building).
   fighter but its glass), `tex_carrier` (the carrier's hull and island) and `tex_deck` (the flight deck) carry their
   textures and `js/art.js` keeps them (the carrier still gets its team tint). Their far copies (`_lod1`) stay
   vertex-coloured.
-- Node names are the contract listed in the Ironwing section of the repo `README.md`. Moving parts are separate nodes
+- Node names are the contract listed in the WWII: Ironwing section of the repo `README.md`. Moving parts are separate nodes
   with their origin on the hinge: besides the gear, props and control surfaces, every aircraft has `<kind>_wingOut`
   (its left wing's outer panel, which breaks off when it is shot down), the fighter `fighter_canopy` (the hood, which
   slides back along -Z), the jets `<kind>_gearN` (the nose leg, folding forward), the level bomber `bomber_bayL` / `bomber_bayR` (bomb-bay doors, hinged on their outer edges)

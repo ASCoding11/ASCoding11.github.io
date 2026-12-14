@@ -1040,7 +1040,8 @@
     // starred a game, and on the first game type while they haven't (an empty tab is no way to start).
     var favTab = btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-favs'; })[0], favN = 0;
     try { var fv = JSON.parse(localStorage.getItem('br:favs') || '[]'); favN = Array.isArray(fv) ? fv.length : 0; } catch (e) {}
-    var first = favTab && !favN ? btns.filter(function (b) { return b !== favTab; })[0] : btns[0];
+    // New (newest.js) comes next but isn't where the page starts: it opens on the first game type, as before.
+    var first = favTab && favN ? favTab : btns.filter(function (b) { return b !== favTab && b.getAttribute('data-go') !== 'gs-new'; })[0] || btns[0];
     if (favTab && favN) { kept = 'favs'; try { localStorage.setItem(TAB_KEY, kept); } catch (e) {} }
     else if (favTab && kept === 'favs') { kept = ''; try { localStorage.removeItem(TAB_KEY); } catch (e) {} }
     show(btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-' + kept; })[0] || first);

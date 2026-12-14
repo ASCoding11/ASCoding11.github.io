@@ -1,4 +1,4 @@
-/* Midnight Ops: collision, ray casts and paths. The world is flat ground plus axis-aligned boxes written by hand
+/* WWII: Frontline: collision, ray casts and paths. The world is flat ground plus axis-aligned boxes written by hand
    next to each prop. The same boxes stop the player and soldiers, stop bullets and sight lines, and mark the cells
    of the path grid as blocked. */
 (function () {

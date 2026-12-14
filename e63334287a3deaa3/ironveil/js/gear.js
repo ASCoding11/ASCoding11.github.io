@@ -1,4 +1,4 @@
-/* Midnight Ops: what the soldiers wear. The figure itself (bones, skin, limbs) is built in enemy.js (rig()); this file
+/* WWII: Frontline: what the soldiers wear. The figure itself (bones, skin, limbs) is built in enemy.js (rig()); this file
    dresses it: the loadouts each side picks from, the soldier-only textures and materials, and the kit, every piece a
    part on one bone (or shared between two, see `bl`), merged per material with the rest of the figure.
    The look is a modern special-forces kit on a Second World War battlefield: a plate carrier or a chest rig with

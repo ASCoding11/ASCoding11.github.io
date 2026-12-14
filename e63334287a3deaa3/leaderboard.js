@@ -204,7 +204,7 @@
     { d: 'kerfuffle', n: 'Smash Dudes', st: [{ k: 'wins', l: 'Online match wins', f: 'n', u: 'win', rate: 1 / 60 },
       { k: 'mkos', l: 'Most knockouts in a match', chip: 'Best match', f: 'n', u: 'knockout', hi: 15, le: 'kos' },
       { k: 'kos', l: 'Knockouts (all time)', chip: 'Knockouts', f: 'n', u: 'knockout', rate: 0.5 }] },
-    { d: 'putterby', n: 'Putterby', st: [
+    { d: 'putterby', n: 'Putt Putt', st: [
       { k: 'card9', l: 'Best 9-hole card (fewest strokes)', chip: 'Best card', f: 'n', u: 'stroke', low: 1, lo: 9, hi: 72 },
       { k: 'aces', l: 'Holes in one', f: 'n', u: 'ace', rate: 0.25 },
       { k: 'holes', l: 'Holes played', f: 'n', u: 'hole', rate: 0.3 },
@@ -217,7 +217,7 @@
       { k: 'deaths', l: 'Deaths', f: 'n', u: 'death', rate: 0.5, hide: true },
       { k: 'kd', l: 'K/D (all time)', chip: 'K/D', f: 'kd', kd: ['kdkills', 'deaths'], min: 20, hi: 100 },
       { k: 'wins', l: 'Match wins', f: 'n', u: 'win', rate: 1 / 20 }] },
-    { d: 'drop-zone', n: 'Driftfall', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
+    { d: 'drop-zone', n: 'Battle Royale', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
       { k: 'wins', l: 'Wins', f: 'n', u: 'win', rate: 1 / 120 },
       { k: 'kills', l: 'Most knockouts in a match', f: 'n', u: 'knockout', hi: 29 },
       { k: 'place', l: 'Best placing', chip: 'Best placing', f: 'n', lo: 1, hi: 30, low: 1 },
@@ -231,7 +231,7 @@
       { k: 'mgoals', l: 'Most goals in a match', f: 'n', u: 'goal', hi: 40, le: 'goals' },
       { k: 'goals', l: 'Goals (all time)', f: 'n', u: 'goal', rate: 0.2 },
       { k: 'wins', l: 'Match wins', f: 'n', u: 'win', rate: 1 / 30 }] },
-    { d: 'coil', n: 'Coil', st: [{ k: 'best', l: 'Longest snake', f: 'n', hi: 100000 }, { k: 'kills', l: 'Cut-offs (all time)', f: 'n', u: 'cut-off', rate: 0.5 }] },
+    { d: 'coil', n: 'Slither Snake', st: [{ k: 'best', l: 'Longest snake', f: 'n', hi: 100000 }, { k: 'kills', l: 'Cut-offs (all time)', f: 'n', u: 'cut-off', rate: 0.5 }] },
     { d: 'trivium', n: 'Trivium', st: [{ k: 'daily', l: 'Best Daily score', f: 'n', u: 'pt', hi: 20000 }, { k: 'streak', l: 'Best Daily streak', f: 'days', hi: 3650 }] },
     { d: 'showdown', n: 'Showdown', st: [{ k: 'pot', l: 'Biggest pot (practice)', f: 'chips', hi: 1e7 }, { k: 'hands', l: 'Hands played (practice)', f: 'n', u: 'hand', hi: 1e7, sum: 1 }] },
     { d: 'chromaflage', n: 'Chromaflage', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
@@ -271,9 +271,9 @@
       { k: 'levels', l: 'Levels cleared (of 57)', chip: 'Levels', f: 'n', u: 'level', hi: 57 },
       { k: 'crystals', l: 'Power crystals collected', chip: 'Crystals', f: 'n', u: 'crystal', hi: 100000, sum: 1 },
       { k: 'runs', l: 'Runs (all time)', chip: 'Runs', f: 'n', u: 'run', rate: 1 / 8 }] },
-    // Overdrop (formerly Rollaway; folder and stat names unchanged): od-distance and od-score are the steep, fast track
+    // Sloped (formerly Rollaway; folder and stat names unchanged): od-distance and od-score are the steep, fast track
     // from November 2026; distance and score stay as the classic Rollaway boards, no longer raised
-    { d: 'rollaway', n: 'Overdrop', st: [
+    { d: 'rollaway', n: 'Sloped', st: [
       { k: 'od-distance', l: 'Longest run', chip: 'Distance', f: 'm', hi: 100000 },
       { k: 'od-score', l: 'Best score', chip: 'Score', f: 'n', u: 'pt', hi: 1e7 },
       { k: 'runs', l: 'Runs (all time)', chip: 'Runs', f: 'n', u: 'run', rate: 1 / 5 },
@@ -312,19 +312,19 @@
       { k: 'r2-freefall', l: '28. Freefall', chip: 'Freefall', f: 'time', lo: 38.7, hi: 3600 },
       { k: 'r2-afterburner', l: '29. Afterburner', chip: 'Afterburner', f: 'time', lo: 29.9, hi: 3600 },
       { k: 'r2-final-exam', l: '30. Final Exam', chip: 'Final Exam', f: 'time', lo: 34.8, hi: 3600 }] },
-    { d: 'flipline', n: 'Chromeline', st: [
+    { d: 'flipline', n: 'Flip Rider', st: [
       { k: 'distance', l: 'Longest Endless run', chip: 'Endless', f: 'm', hi: 100000 },
       { k: 'score', l: 'Best Endless score', chip: 'Score', f: 'n', u: 'pt', hi: 1e7 },
       { k: 'medals', l: 'Medals (of 72)', chip: 'Medals', f: 'n', u: 'medal', hi: 72 },
       { k: 'runs', l: 'Runs (all time)', chip: 'Runs', f: 'n', u: 'run', rate: 1 / 8 }] },
     { d: 'tidewick', n: 'Tidewick', gone: 1, st: [{ k: 'score', l: 'Best score', f: 'n', u: 'pt', hi: 999999 }] },
-    { d: 'beatvault', n: 'Pulsebox', st: [{ k: 'levels', l: 'Levels cleared (of 6)', chip: 'Levels', f: 'n', u: 'level', hi: 6 },
+    { d: 'beatvault', n: 'Geometry Run', st: [{ k: 'levels', l: 'Levels cleared (of 6)', chip: 'Levels', f: 'n', u: 'level', hi: 6 },
       { k: 'keys', l: 'Gold discs (of 18)', chip: 'Discs', f: 'n', u: 'disc', hi: 18 },
       { k: 'clears', l: 'Clears (all time)', chip: 'Clears', f: 'n', u: 'clear', rate: 1 / 60 }] },
     { d: 'halfsky', n: 'Halfsky', gone: 1, st: [{ k: 'levels', l: 'Levels cleared (of 6)', chip: 'Levels', f: 'n', u: 'level', hi: 6 },
       { k: 'endless', l: 'Longest Endless run', chip: 'Endless', f: 'm', hi: 100000 },
       { k: 'clears', l: 'Clears (all time)', chip: 'Clears', f: 'n', u: 'clear', rate: 1 / 60 }] },
-    { d: 'odd-one-out', n: 'Odd One Out', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
+    { d: 'odd-one-out', n: 'Props vs Hunters', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
       { k: 'rfound', l: 'Most props found in a round', f: 'n', u: 'prop', hi: 15, le: 'found' },
       { k: 'survive', l: 'Longest survival as a prop', f: 'dur', hi: 900 },
       { k: 'found', l: 'Props found (all time)', f: 'n', u: 'prop', rate: 0.5 },
@@ -349,16 +349,16 @@
     { d: 'melon-merge', n: 'Melon Merge', st: [{ k: 'score', l: 'Best score', f: 'n', u: 'pt', hi: 1e7 }, { k: 'melons', l: 'Watermelons grown (all time)', chip: 'Watermelons', f: 'n', u: 'watermelon', rate: 0.05 }] },
     { d: 'patchwork-tower', n: 'Patchwork Tower', gone: 1, st: [{ k: 'score', l: 'Best score', f: 'n', u: 'pt', hi: 9999999 }] },
     { d: 'flickerwood', n: 'Flickerwood', gone: 1, st: [{ k: 'score', l: 'Best score', f: 'n', u: 'pt', hi: 9999999 }] },
-    { d: 'hush-pools', n: 'Blackwade', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
+    { d: 'hush-pools', n: 'Dark Splash', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
       { k: 'fastest', l: 'Fastest escape (Normal or Hard)', chip: 'Fastest escape', f: 'time', lo: 45, hi: 36000 },
       { k: 'escapes', l: 'Escapes (all time)', chip: 'Escapes', f: 'n', u: 'escape', rate: 1 / 60 },
       { k: 'revives', l: 'Teammates pulled out (all time)', chip: 'Rescues', f: 'n', u: 'rescue', rate: 1 / 8 }] },
-    // Bunkfall: a match takes several minutes, so a win per 2 minutes played at most; beds and final knockouts are capped generously.
-    { d: 'bunkfall', n: 'Bunkfall', st: [
+    // Bed Battles: a match takes several minutes, so a win per 2 minutes played at most; beds and final knockouts are capped generously.
+    { d: 'bunkfall', n: 'Bed Battles', st: [
       { k: 'wins', l: 'Matches won (all time)', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 120 },
       { k: 'beds', l: 'Beds broken (all time)', chip: 'Beds broken', f: 'n', u: 'bed', rate: 1 / 20 },
       { k: 'finals', l: 'Final knockouts (all time)', chip: 'Final KOs', f: 'n', u: 'final knockout', rate: 1 / 10 }] },
-    { d: 'lanternhold', n: 'Lanternhold', st: [{ k: 'wave', l: 'Most waves held', f: 'n', u: 'wave', hi: 1000 },
+    { d: 'lanternhold', n: 'Tower Defense', st: [{ k: 'wave', l: 'Most waves held', f: 'n', u: 'wave', hi: 1000 },
       { k: 'bosses', l: 'Gloomwardens beaten (all time)', chip: 'Gloomwardens', f: 'n', u: 'Gloomwarden', rate: 1 / 60 }] },
     // Rimshot counts only games against the bot: in a 2-player game two people share one browser, so a result isn't one account's.
     // A match lasts a minute or more, hence a win per 45 seconds played at most; beat is the hardest bot level beaten.
@@ -367,17 +367,17 @@
       { k: 'dunks', l: 'Dunks against bots (all time)', chip: 'Dunks', f: 'n', u: 'dunk', rate: 0.5 },
       { k: 'streak', l: 'Most shots in a row (practice)', chip: 'Practice streak', f: 'n', u: 'shot', hi: 1000 },
       { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
-    // Tread Duel also counts only games against the bot (two people share one browser in 2 Players). A match is at least
+    // Tank Duel also counts only games against the bot (two people share one browser in 2 Players). A match is at least
     // three rounds of 3.5 s or more each, hence a win per 10 seconds played at most; kos are tanks knocked out (one per
     // round at most); streak is the longest run of match wins against Normal or harder.
-    { d: 'tread-duel', n: 'Tread Duel', st: [
+    { d: 'tread-duel', n: 'Tank Duel', st: [
       { k: 'wins', l: 'Wins against bots', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 10 },
       { k: 'streak', l: 'Most wins in a row against bots (Normal or harder)', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
       { k: 'kos', l: 'Tanks knocked out against bots (all time)', chip: 'Knockouts', f: 'n', u: 'knockout', rate: 0.3 },
       { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
-    // Ringout counts only games against the bot, for the same reason. The quickest possible match (first to 2, two instant
+    // Sumo Duel counts only games against the bot, for the same reason. The quickest possible match (first to 2, two instant
     // ringouts) still takes about 10 seconds and a bout about 4, hence the rates; streak only counts Normal or harder.
-    { d: 'ringout', n: 'Ringout', st: [
+    { d: 'ringout', n: 'Sumo Duel', st: [
       { k: 'wins', l: 'Wins against bots', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 8 },
       { k: 'bouts', l: 'Bouts won against bots (all time)', chip: 'Bouts won', f: 'n', u: 'bout', rate: 1 / 3 },
       { k: 'streak', l: 'Most wins in a row (Normal or harder)', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
@@ -415,9 +415,9 @@
     { d: 'stringwatch', n: 'Stringwatch', st: [
       { k: 'night', l: 'Furthest night survived', chip: 'Furthest night', f: 'n', u: 'night', lo: 1, hi: 6 },
       { k: 'nights', l: 'Nights survived (all time)', chip: 'Nights survived', f: 'n', u: 'night', rate: 1 / 270 }] },
-    // Fairwild: birdies counts holes finished under par (with skips the quickest hole takes about 30 seconds); rounds counts
+    // Golf Tour: birdies counts holes finished under par (with skips the quickest hole takes about 30 seconds); rounds counts
     // finished rounds of any length, and the shortest (Quick 3) takes at least a minute and a half.
-    { d: 'fairwild', n: 'Fairwild', st: [
+    { d: 'fairwild', n: 'Golf Tour', st: [
       { k: 'birdies', l: 'Birdies or better (all time)', chip: 'Birdies', f: 'n', u: 'birdie', rate: 1 / 30 },
       { k: 'rounds', l: 'Rounds finished (all time)', chip: 'Rounds', f: 'n', u: 'round', rate: 1 / 90 }] },
     // Daily Puzzles: grp puts them in their own group in the Board menu. The hub's `done` (one per puzzle finished, counted
@@ -1054,7 +1054,7 @@
   var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
     rampline: 5, flipline: 200, tidewick: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
     'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3 };
-  // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putterby card at most 36 strokes,
+  // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putt Putt card at most 36 strokes,
   // par (27) plus one a hole.
   var TOP_MAX = { spire: 600, putterby: 36 };
   var TOP_STREAK = 3;             // a daily streak: 3 days in a row or more

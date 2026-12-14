@@ -117,6 +117,35 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-14', version: '2.82', title: 'A New tab with the ten newest games', kind: 'feature',
+     items: [
+      'A New tab sits right after Favorites: the ten newest games, the latest first.',
+      'It updates by itself whenever a new game comes out, on computers and on the phone page.',
+      'Star a game or press Play right from the tab, just like in the other tabs.']},
+    {date: '2026-12-14', version: '2.81', title: 'Tumble Trials: a cleaner look', kind: 'feature',
+     cover: 'A cleaner look', tags: ['Tumble Trials'], items: [
+      'The slime under every course is now a calm, deeper colour that fades softly into the horizon, instead of a bright, busy sheet.',
+      'Softer lighting keeps bright floors and beans from washing out to flat white.',
+      'Fewer floating props in the sky, and the far ones blend into the haze.',
+      'Name tags fade out with distance, so a crowd of beans is easier to read.']},
+    {date: '2026-12-14', version: '2.80', title: 'New names for fourteen games', kind: 'feature',
+     cover: 'New game names', tags: ['Back Room', 'Names'], items: [
+      'Fourteen games have new names that say what they are. Your saved progress, skins, scores and invite links all carry over.',
+      'Sketchy is now called Scribble Live.',
+      'Driftfall is now called Battle Royale.',
+      'Odd One Out is now called Props vs Hunters.',
+      'Blackwade is now called Dark Splash.',
+      'Coil is now called Slither Snake.',
+      'Pulsebox is now called Geometry Run.',
+      'Lanternhold is now called Tower Defense.',
+      'Bunkfall is now called Bed Battles.',
+      'Tread Duel is now called Tank Duel.',
+      'Ringout is now called Sumo Duel.',
+      'Fairwild is now called Golf Tour.',
+      'Putterby is now called Putt Putt.',
+      'Overdrop is now called Sloped.',
+      'Chromeline is now called Flip Rider.',
+      'Typing the old name after ascoding11.com/ still opens the game.']},
     {date: '2026-12-14', version: '2.79.1', title: 'Faster loading across the Back Room', kind: 'fix',
      items: [
       'Game pictures on the Back Room and What\'s new load in a fraction of the bytes, with the same sharpness.',
@@ -1425,7 +1454,8 @@
   var list = NEWS.filter(function (e) {
     return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && typeof e.title === 'string' && Array.isArray(e.items) && e.date <= today;
   }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-  window.BackRoomNews = { entries: list.map(function (e) { return { date: e.date, version: e.version, title: e.title, kind: e.kind, games: gamesOf(e).map(function (g) { return g.n; }), items: e.items.slice(), img: imgsOf(e), tags: tagsOf(e), cover: coverOf(e) }; }) };
+  // (dirs: each game's folder, in the order of games; newest.js finds the New tab's cards by it)
+  window.BackRoomNews = { entries: list.map(function (e) { return { date: e.date, version: e.version, title: e.title, kind: e.kind, games: gamesOf(e).map(function (g) { return g.n; }), dirs: gamesOf(e).map(function (g) { return g.d; }), items: e.items.slice(), img: imgsOf(e), tags: tagsOf(e), cover: coverOf(e) }; }) };
   if (!list.length) return;
 
   function store(k, v) {

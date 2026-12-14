@@ -1,4 +1,4 @@
-/* Ironwing clouds: one layer of real volume between a base and a top height, marched on the graphics card.
+/* WWII: Ironwing clouds: one layer of real volume between a base and a top height, marched on the graphics card.
    Where the cloud is comes from two things made once in JS (so the game can ask the same question the picture does):
      the weather map  a tiling picture of the sky from above, 38.4 km across: r how much cloud, g how tall it grows
                       (0 a flat sheet .. 1 towers through the whole layer), b rain under it. A mood sets its cover;

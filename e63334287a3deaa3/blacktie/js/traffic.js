@@ -151,7 +151,6 @@
   };
 
   // ------------------------------------------------------------------ driving (called by RP.Vehicles.update)
-  var _f = { x: 0, z: 0 };
   function ahead(v, t, look) {
     // the nearest thing in this car's lane ahead: returns the gap in metres (Infinity when clear)
     var c = Math.cos(v.yaw), s = Math.sin(v.yaw), fx = Math.sin(v.yaw), fz = Math.cos(v.yaw), half = v.ty.len / 2, gap = Infinity, who = null;

@@ -1,4 +1,4 @@
-/* Midnight Ops: how a soldier falls (rebuilt December 2026).
+/* WWII: Frontline: how a soldier falls (rebuilt December 2026).
    A death has two parts. First a short directed fall (a quarter to two thirds of a second), chosen from where the killing
    hit landed, the way it was travelling, what it was and what he was doing (plan()): a head shot drops him where he stands,
    knees first, the head knocked the way the round went; a round in the chest from the front knocks him back a step with

@@ -1,4 +1,4 @@
-/* Gearhead world: the town, the garage lot and everything the pads build, drawn from what core.S says.
+/* Idle Garage Tycoon world: the town, the garage lot and everything the pads build, drawn from what core.S says.
    Units are metres; x runs east, z south, y up; the ground is flat (hills are scenery at the edges).
      Maple Street lot: x -72..72, z -48..38, with the main road along z = 48 (Town Sprint loop around the block).
      Ridge Circuit: an oval north of town (opened by the grandstand pad). Harbor Row: east past the gate at x = 128.
@@ -93,12 +93,13 @@
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
     LOTS.forEach(function (l) {
       var w = l[2] - l[0], d = l[3] - l[1], tx = concTex.clone(); tx.needsUpdate = true; tx.repeat.set(w / 8, d / 8);
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.toon({ map: tx }));
+      // polygon offset as well as the 2 cm lift: on GPUs with a coarse depth buffer the lot flickered to grass far off
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.toon({ map: tx, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.02, (l[1] + l[3]) / 2); m.receiveShadow = true; root.add(m);
     });
     ROADS.forEach(function (r, i) {
       var w = r[2] - r[0], d = r[3] - r[1], along = w > d, len = Math.max(w, d), wide = Math.min(w, d);
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.toon({ map: roadTex(len, wide, i < 5) }));
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.toon({ map: roadTex(len, wide, i < 5), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
       m.rotation.x = -Math.PI / 2; if (along) m.rotation.z = Math.PI / 2;
       m.position.set((r[0] + r[2]) / 2, 0.04 + i * 0.002, (r[1] + r[3]) / 2); m.receiveShadow = true; root.add(m);
     });
