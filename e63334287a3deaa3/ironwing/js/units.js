@@ -337,7 +337,7 @@
       Object.assign(this, { team: 'red', speed: 10, heading: 0, turn: 1.2 * deg }, o);
       this.isShip = true; this.alive = true; this.sinking = false; this.sinkT = 0;
       this.art = IW.art.ship(o.kind, this.team); this.model = this.art.root; IW.world.world.add(this.model);
-      if (o.kind === 'carrier') this.model.add(IW.art.deckMarks(this.art));
+      if (o.kind === 'carrier') this.model.add(this.marks = IW.art.deckMarks(this.art));
       this.len = this.art.len; this.beam = this.art.beam; this.deckY = this.art.deckY; this.radius = this.len / 2;
       this.maxHp = this.hp = o.hp || (o.kind === 'carrier' ? 3000 : o.kind === 'cruiser' ? 1500 : o.kind === 'tanker' ? 900 : 650);
       this.pos = o.pos.clone(); this.pos.y = 0; this.dir = new V3(Math.sin(this.heading), 0, Math.cos(this.heading)); this.vel = this.dir.clone().multiplyScalar(this.speed);
@@ -433,7 +433,7 @@
       this.wake.update(dt, this.art.stern.getWorldPosition(tA), this.dir, this.speed);
       if (!this.sinking && this.art.funnels.length && (this.smokeF = (this.smokeF || 0) - dt) <= 0) { this.smokeF = 0.4; for (const f of this.art.funnels) { const w = this.toWorld(f.x, f.y + this.pos.y, f.z); IW.fx.smokePuff(w, this.vel, 3, false, 6); } }
     }
-    remove() { this.model.parent && this.model.parent.remove(this.model); this.wake.mesh.parent && this.wake.mesh.parent.remove(this.wake.mesh); }
+    remove() { this.model.parent && this.model.parent.remove(this.model); this.wake.mesh.parent && this.wake.mesh.parent.remove(this.wake.mesh); this.wake.dispose(); if (this.marks) { this.marks.userData.dispose(); this.marks = null; } }
   }
   U.decks = function () { return U.decks.list; };
   U.decks.list = [];

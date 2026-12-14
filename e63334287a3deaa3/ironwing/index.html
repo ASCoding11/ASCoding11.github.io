@@ -25,7 +25,19 @@ window.IW_PREVIEW = true;
 <style>
 /* Ironwing (folder ironwing/; the display name lives in IW.GAME_NAME in js/core.js). The air entry in the Midnight Ops
    war series: the same type, brass accent and panel style, moved from olive to a naval slate. Full-bleed WebGL; the
-   HUD is a canvas (instruments, reticles, markers) plus a few DOM lines (objectives, radio, prompts). */
+   HUD is a canvas (instruments, reticles, markers) plus a few DOM lines (objectives, radio, prompts).
+   Style brief (keep to it when adding anything):
+   1. Mood: vast, salt-bright, tense.
+   2. Palette: the variables below. Slate for every panel and backdrop, the ink of the text as the dominant, brass
+      as the one accent (well under a tenth of the screen), red for danger. Ally blue and foe orange never stand
+      alone: a circle or a triangle on the radar, a bracket or a chevron in the view. The HUD canvas (js/hud.js) and
+      the film chart (js/cine.js) repeat the same values.
+   3. Shape language: angular. Square-cornered panels, diamonds for places and objectives, chevrons; round only for
+      what is round (medals, the radar, the touch buttons).
+   4. Lighting: physically based under one sun or moon, with a baked sky every surface fades into (js/sky.js).
+   5. Realism: realistic, to the series' render standard (js/world.js); frame rate comes before any of it.
+   6. Type: Big Shoulders Stencil Display for titles, Barlow Condensed for everything read in a hurry, Special Elite
+      for typed orders, the radio and the narrator. */
 :root{
   --ink:#e4e0d2; --ink-dim:rgba(228,224,210,.6);
   --slate:#1c2731; --slate-d:#0e151b;

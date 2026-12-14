@@ -344,7 +344,9 @@
       P.state = 'fly'; P.grounded = false; P.vel.copy(d.dirToWorld(new V3(0, -0.04, 1).normalize())).multiplyScalar(A.v).add(d.vel);
       P.pos.y = d.y + F.gearH - 0.05; P.q.setFromEuler(new THREE.Euler(-3 * deg, yaw, 0, 'YXZ'));
       contact(dt, { yaw: 0 }); P.throttle = 0;
-      if (!d.wires) P.throttle = 0;
+      /* a touch throttle bar follows at once. Left for the next frame to notice, a second step inside this frame would
+         take the approach's power back from the bar, and a runway has no wire to hold you. */
+      if (IW.touchUI) IW.touchUI.syncThrottle();
     }
   }
 

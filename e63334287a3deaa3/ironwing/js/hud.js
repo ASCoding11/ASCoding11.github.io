@@ -5,17 +5,31 @@
 (function () {
   'use strict';
   const H = IW.hud = {}, $ = IW.$, V3 = THREE.Vector3, deg = IW.deg;
-  let cv, g, Wd = 0, Ht = 0, k = 1, dpr = 1, hitT = 0, hitBig = false, killT = 0, hurtK = 0, toastT = 0, subT = 0, target = null, tgtLock = 0;
+  let cv, g, Wd = 0, Ht = 0, k = 1, dpr = 1, band = null, hitT = 0, hitBig = false, killT = 0, hurtK = 0, toastT = 0, subT = 0, target = null, tgtLock = 0;
   const COL = { ink: '#e4e0d2', dim: 'rgba(228,224,210,.55)', brass: '#d8ac4e', foe: '#ff8a5c', ally: '#7fc4ff', warn: '#f0c84a', danger: '#e2553e', good: '#9fdc8a' };
   H.init = function () { cv = $('hudc'); g = cv.getContext('2d'); H.resize(); };
   H.resize = function () {
     if (!cv) return; dpr = Math.min(2, devicePixelRatio || 1); Wd = innerWidth; Ht = innerHeight;
-    cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25);
+    cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25); band = null;
   };
   H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; } };
-  H.reset = function () { target = null; hitT = killT = hurtK = 0; $('feed').innerHTML = ''; $('sub').hidden = true; $('prompt').hidden = true; $('toast').className = ''; };
-  H.toast = function (t) { const e = $('toast'); e.textContent = IW.t(t); e.className = 'on'; toastT = 1.8; };
-  H.say = function (who, text, dur) { $('subWho').textContent = who; $('subTx').textContent = IW.t(text); $('sub').hidden = false; subT = dur || Math.max(3.5, text.length * 0.065); IW.audio.radio(); };
+  H.reset = function () { target = null; hitT = killT = hurtK = toastT = 0; $('feed').innerHTML = ''; $('sub').hidden = true; $('prompt').hidden = true; $('toast').className = ''; keepClear(); };
+  H.toast = function (t) { const e = $('toast'); e.textContent = IW.t(t); e.className = 'on'; toastT = 1.8; keepClear(); };
+  H.say = function (who, text, dur) { $('subWho').textContent = who; $('subTx').textContent = IW.t(text); $('sub').hidden = false; subT = dur || Math.max(3.5, text.length * 0.065); IW.audio.radio(); keepClear(); };
+  /* the radio line, the toast, (on a touch screen, where it sits up there too) the prompt and the flashing warnings
+     never lie over each other: each stays at its own place unless the one above reaches down into it, and then it sits
+     just under that one. Worked out when one of them appears, changes or goes, never once a frame; clearY is where the
+     lowest of them ends, for the warnings drawn on the canvas. */
+  let clearY = 0;
+  function keepClear() {
+    const s = $('sub'); let b = s.hidden ? 0 : s.getBoundingClientRect().bottom + 6;
+    for (const id of IW.touch ? ['toast', 'prompt'] : ['toast']) {
+      const e = $(id); if (id === 'toast' ? e.className !== 'on' : e.hidden) continue;   // (a toast that is fading out stays where it is)
+      e.style.top = ''; const r = e.getBoundingClientRect();
+      if (r.top < b) { e.style.top = Math.round(b - (e.offsetParent ? e.offsetParent.getBoundingClientRect().top : 0)) + 'px'; b += r.height + 4; } else b = r.bottom + 4;
+    }
+    clearY = b;
+  }
   H.feed = function (text, ally) { const f = $('feed'), d = document.createElement('div'); d.textContent = text; if (ally) d.className = 'ally'; f.prepend(d); while (f.children.length > 5) f.lastChild.remove(); setTimeout(() => d.remove(), 6000); };
   H.hitMarker = function (big) { hitT = big ? 0.35 : 0.14; hitBig = !!big; };
   H.killMark = function () { killT = 0.6; };
@@ -31,12 +45,12 @@
     for (const o of M.objs) {
       if (o.state === 'done' && !o.optional && M.objs.filter(x => x.state === 'done').indexOf(o) < M.objs.filter(x => x.state === 'done').length - 2) continue;
       const d = document.createElement('div'); d.className = 'o' + (o.state === 'done' ? ' done' : o.state === 'failed' ? ' failed' : '') + (o.optional ? ' opt' : '') + (o.isNew ? ' new' : '');
-      d.innerHTML = '<i></i><span></span>'; d.lastChild.textContent = IW.t(o.text) + (o.count && o.state === 'active' ? '  ' + o.count() : '') + (o.optional ? '  (bonus)' : '');
+      d.innerHTML = '<i></i><span></span>'; d.lastChild.textContent = IW.t(o.text) + (o.count && o.state === 'active' ? ' · ' + o.count() : '') + (o.optional ? ' (bonus)' : '');
       o.isNew = false; o._el = d; list.appendChild(d);
     }
   };
   let objT = 0;
-  function refreshCounts() { for (const o of IW.mission.objs) if (o._el && o.count && o.state === 'active') o._el.lastChild.textContent = IW.t(o.text) + '  ' + o.count() + (o.optional ? '  (bonus)' : ''); }
+  function refreshCounts() { for (const o of IW.mission.objs) if (o._el && o.count && o.state === 'active') o._el.lastChild.textContent = IW.t(o.text) + ' · ' + o.count() + (o.optional ? ' (bonus)' : ''); }
 
   // ---------------------------------------------------------------- projection
   const pv = new V3();
@@ -49,7 +63,8 @@
     const t = Math.min(rx / Math.abs(c || 1e-6), ry / Math.abs(s || 1e-6));
     return { x: cx + c * t, y: Math.max(cy + s * t, 70 * k), ang };
   }
-  const txt = (t, x, y, size, col, align, bold) => { g.font = `${bold ? 700 : 600} ${Math.round(size * k)}px "Barlow Condensed", "Arial Narrow", sans-serif`; g.textAlign = align || 'left'; g.fillStyle = col; g.fillText(t, x, y); };
+  const px = size => Math.max(10, Math.round(size * k));   // no smaller than 10 px: a phone's HUD is drawn at 0.62 of a computer's
+  const txt = (t, x, y, size, col, align, bold) => { g.font = `${bold ? 700 : 600} ${px(size)}px "Barlow Condensed", "Arial Narrow", sans-serif`; g.textAlign = align || 'left'; g.fillStyle = col; g.fillText(t, x, y); };
   const shadow = on => { g.shadowColor = on ? 'rgba(0,0,0,.7)' : 'transparent'; g.shadowBlur = on ? 4 : 0; };
   const fmtD = d => d >= 1000 ? (d / 1000).toFixed(d < 10000 ? 1 : 0) + ' km' : Math.round(d) + ' m';
 
@@ -58,8 +73,8 @@
     const P = IW.player, M = IW.mission, W = IW.world;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wd, Ht);
     if ((objT -= dt) <= 0) { objT = 0.3; refreshCounts(); }
-    toastT -= dt; if (toastT <= 0) $('toast').className = '';
-    if (subT > 0 && (subT -= dt) <= 0) $('sub').hidden = true;
+    if (toastT > 0 && (toastT -= dt) <= 0) { $('toast').className = ''; keepClear(); }
+    if (subT > 0 && (subT -= dt) <= 0) { $('sub').hidden = true; keepClear(); }
     hurtK = Math.max(0, hurtK - dt * 1.2); $('dmg').style.opacity = Math.min(0.9, hurtK + (P.alive && P.hp < 30 ? 0.25 + Math.sin(IW.time * 5) * 0.1 : 0));
     if (!P.alive && P.state === 'dead') { prompt(null); return; }
     shadow(true);
@@ -180,23 +195,38 @@
       else { const bw = 58 * k, bx = x + w - 10 * k - bw; g.fillStyle = 'rgba(228,224,210,.15)'; g.fillRect(bx, y - 8 * k, bw, 6 * k); g.fillStyle = h > 0.5 ? COL.good : h > 0.25 ? COL.warn : COL.danger; g.fillRect(bx, y - 8 * k, bw * h, 6 * k); }
     });
   }
+  /* on a touch screen the two panels sit side by side at the bottom, in the room between the throttle and the bomb
+     button: in the middle of the screen when that fits, else moved over, and squeezed on a narrow phone (where the
+     speed used to sit under the throttle). The room is measured once and again after a resize. */
+  function dash() {
+    if (!band) { const a = $('tThr').getBoundingClientRect(), b = $('tBomb').getBoundingClientRect(); if (a.width && b.width) band = [a.right + 4, b.left - 4]; }
+    const L = band ? band[0] : 0, R = band ? band[1] : Wd, gap = 8 * k; let wi = 190 * k, ww = 170 * k;
+    if (wi + gap + ww > R - L) { ww = Math.max(84, R - L - gap - wi); wi = Math.max(96, Math.min(wi, R - L - gap - ww)); }
+    const x = IW.clamp(Wd / 2 - wi - gap / 2, L, Math.max(L, R - wi - gap - ww));
+    return { xi: x, wi, xw: x + wi + gap, ww };
+  }
   function instruments(P) {
-    const touch = IW.touch, w = 190 * k, h = 112 * k;
-    const x = touch ? Wd / 2 - w - 4 * k : 22 * k, y = touch ? Ht - h - 10 * k : Ht - h - 22 * k;
+    const touch = IW.touch, D = touch && dash(), w = touch ? D.wi : 190 * k, h = 112 * k, tight = w < 189 * k;
+    const x = touch ? D.xi : 22 * k, y = touch ? Ht - h - 10 * k : Ht - h - 22 * k, x2 = x + w * 100 / 190;
     panel(x, y, w, h);
     const sp = Math.round(P.speed * 3.6), alt = Math.max(0, Math.round(P.pos.y - Math.max(0, W().landAt(P.pos.x, P.pos.z)))), vs = P.vel.y;
     txt('SPD', x + 10 * k, y + 18 * k, 12, COL.dim); txt(sp + '', x + 10 * k, y + 48 * k, 30, P.speed < 45 ? COL.warn : COL.ink, 'left', true); txt('km/h', x + 10 * k, y + 62 * k, 11, COL.dim);
-    txt('ALT', x + 100 * k, y + 18 * k, 12, COL.dim); txt(alt + '', x + 100 * k, y + 48 * k, 30, alt < 100 && vs < -10 ? COL.warn : COL.ink, 'left', true); txt('m  ' + (vs >= 0 ? '+' : '') + vs.toFixed(0), x + 100 * k, y + 62 * k, 11, COL.dim);
+    txt('ALT', x2, y + 18 * k, 12, COL.dim); txt(alt + '', x2, y + 48 * k, 30, alt < 100 && vs < -10 ? COL.warn : COL.ink, 'left', true); txt('m  ' + (vs >= 0 ? '+' : '') + vs.toFixed(0), x2, y + 62 * k, 11, COL.dim);
     // throttle bar
     const by = y + 74 * k, bw = w - 20 * k; g.fillStyle = 'rgba(228,224,210,.15)'; g.fillRect(x + 10 * k, by, bw, 6 * k); g.fillStyle = COL.brass; g.fillRect(x + 10 * k, by, bw * P.throttle, 6 * k);
-    txt('THR ' + Math.round(P.throttle * 100) + '%', x + 10 * k, by + 22 * k, 12, COL.dim);
-    txt((P.gear > 0.5 ? 'GEAR ' + (P.gear < 1 ? '…' : 'DN') : 'GEAR UP'), x + 76 * k, by + 22 * k, 12, P.gear > 0.5 ? COL.good : COL.dim);
-    txt('FLP ' + Math.round(P.flaps * 100), x + 140 * k, by + 22 * k, 12, P.flaps > 0.05 ? COL.good : COL.dim);
+    const gear = P.gear > 0.5 ? 'GEAR ' + (P.gear < 1 ? '…' : 'DN') : 'GEAR UP', flap = 'FLP ' + Math.round(P.flaps * 100);
+    if (tight) {   // a squeezed panel has no room for the throttle in figures: the bar above and the slider say it
+      txt(gear, x + 10 * k, by + 22 * k, 12, P.gear > 0.5 ? COL.good : COL.dim); txt(flap, x + w - 10 * k, by + 22 * k, 12, P.flaps > 0.05 ? COL.good : COL.dim, 'right');
+    } else {
+      txt('THR ' + Math.round(P.throttle * 100) + '%', x + 10 * k, by + 22 * k, 12, COL.dim);
+      txt(gear, x + 76 * k, by + 22 * k, 12, P.gear > 0.5 ? COL.good : COL.dim);
+      txt(flap, x + 140 * k, by + 22 * k, 12, P.flaps > 0.05 ? COL.good : COL.dim);
+    }
     if (!touch) txt(P.gload.toFixed(1) + ' G', x + w - 10 * k, y + 18 * k, 12, P.gload > 6 ? COL.warn : COL.dim, 'right');
   }
   function weapons(P) {
-    const touch = IW.touch, w = 170 * k, h = 96 * k;
-    const x = touch ? Wd / 2 + 4 * k : Wd - w - 22 * k, y = touch ? Ht - 112 * k - 10 * k : Ht - h - 22 * k;
+    const touch = IW.touch, D = touch && dash(), w = touch ? D.ww : 170 * k, h = 96 * k;
+    const x = touch ? D.xw : Wd - w - 22 * k, y = touch ? Ht - 112 * k - 10 * k : Ht - h - 22 * k;
     panel(x, y, w, h);
     txt('GUNS', x + 10 * k, y + 20 * k, 12, COL.dim); txt(P.ammo + '', x + w - 10 * k, y + 22 * k, 20, P.ammo < 200 ? COL.warn : COL.ink, 'right', true);
     txt('BOMBS', x + 10 * k, y + 42 * k, 12, COL.dim); for (let i = 0; i < P.loadout.bombs; i++) { g.fillStyle = i < P.bombs ? COL.ink : 'rgba(228,224,210,.2)'; g.beginPath(); g.ellipse(x + w - 16 * k - i * 16 * k, y + 37 * k, 5 * k, 3.5 * k, 0, 0, 7); g.fill(); }
@@ -259,13 +289,16 @@
     if (!P.grounded && P.vel.y < -12 && h / -P.vel.y < 5 && P.state === 'fly' && !(P.gear > 0.5 && h < 60)) msgs.push(['PULL UP', COL.danger]);
     if (P.alive && P.hp < 30) msgs.push(['DAMAGED', COL.warn]);
     if (P.alive && IW.mission.alert) msgs.push([IW.mission.alert, COL.warn]);      // a mission's own warning (the radar ceiling in the Narrows)
-    msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(m, Wd / 2, Ht * 0.36 + i * 24 * k, 22, c, 'center', true); });
+    const y0 = Math.max(Ht * 0.36, clearY + 2 + px(22));   // under the radio line and what hangs below it, on a short screen
+    msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(m, Wd / 2, y0 + i * Math.max(24 * k, px(22) + 3), 22, c, 'center', true); });
   }
   let rearmBar = false;
   function prompt(key, text, bar) {
     const e = $('prompt');
-    if (!text) { e.hidden = true; return; }
+    if (!text) { if (!e.hidden) { e.hidden = true; if (IW.touch) keepClear(); } return; }
+    const fresh = e.hidden || e._text !== text; e._text = text;
     e.hidden = false; $('promptKey').hidden = !key; $('promptKey').textContent = key || ''; $('promptTx').textContent = IW.t(text);
+    if (fresh && IW.touch) keepClear();
     $('promptBar').hidden = bar == null; if (bar != null) $('promptBar').firstChild.style.width = Math.round(bar * 100) + '%';
   }
   function prompts(P) {

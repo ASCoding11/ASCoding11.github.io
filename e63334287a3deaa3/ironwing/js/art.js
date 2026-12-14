@@ -371,6 +371,7 @@
     const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding;
     const m = new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }); m.userData.linear = true;
     const p = new THREE.Mesh(new THREE.PlaneGeometry(34, 232), m); p.rotation.x = -Math.PI / 2; p.position.y = ship.deckY + 0.02; p.receiveShadow = true;
+    p.userData.dispose = () => { t.dispose(); m.dispose(); p.geometry.dispose(); };
     return p;
   };
 

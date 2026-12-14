@@ -257,6 +257,7 @@
     const tan = Math.tan(19.5 * IW.deg);
     return {
       mesh: group,
+      dispose() { for (const m of [trail, bow]) { m.geometry.dispose(); m.material.dispose(); } },   // a ship takes its wake with it (it has left the world before the world is cleared)
       update(dt, p, dir, speed) {
         t += dt;
         // the track behind the stern: churned and narrow at first, spreading and fading over half a minute

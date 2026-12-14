@@ -6,7 +6,8 @@
    round its shore. So what you hit is what you see, and a height costs one lookup instead of layers of noise.
    A spec: { x, z, r (m), h (m), seed, type, flats: [{ x, z, hx, hz, rot, y, blend }] (levelled ground: airfields),
    fjord: { pts: [[x, z], ...], w, floor } (a channel cut through, below sea level so the sea fills it),
-   sand / grass / jungle / rock (colours), snow (m: the snow line), veg: false for bare rock }. */
+   sand / grass / jungle / rock (colours), snow (m: the snow line; an island with one grows no palms),
+   palms: false for none anyway, veg: false for bare rock }. */
 (function () {
   'use strict';
   const W = IW.world, T = IW.terrain = {}, lin = IW.lin, V3 = THREE.Vector3;
@@ -243,14 +244,20 @@
       vec4 d1 = texture2D(tDetA, wq / 11.0), d2 = texture2D(tDetA, wq / 73.0), d3 = texture2D(tDetA, wq / 470.0);
       // the canopy: two layers of crowns at different sizes and angles, the taller showing, so the tile's repeats never line up
       vec2 cq = wq / 41.0 + (d2.gr - 0.5) * 0.1, cq2 = vec2(wq.x * 0.829 - wq.y * 0.559, wq.x * 0.559 + wq.y * 0.829) / 59.0 + 0.37;
-      vec4 cA = texture2D(tDetA, cq), cB = texture2D(tDetA, cq2), rN = texture2D(tDetB, wq / 31.0);
+      vec4 cA = texture2D(tDetA, cq), cB = texture2D(tDetA, cq2);
+      // rock far away: a bigger copy of the tile, turned, takes over from the small one, so a distant face shows the
+      // rock's big breaks and never the small tile's repeats as a weave
+      vec2 wr = vec2(wq.x * 0.777 - wq.y * 0.629, wq.x * 0.629 + wq.y * 0.777); float farK = smoothstep(350.0, 1800.0, dist);
+      vec4 rN = mix(texture2D(tDetB, wq / 31.0), texture2D(tDetB, wr / 149.0 + 0.31), farK);
+      float rA = mix(d2.a, texture2D(tDetA, wr / 263.0 + 0.17).a, farK * 0.8);
       float pick = step(cB.b * 0.92, cA.b); vec4 cN = mix(texture2D(tDetB, cq2), texture2D(tDetB, cq), pick);
       float dirtW = max(0.0, 1.0 - sp.r - sp.g - sp.b - sp.a), crown = max(cA.b, cB.b * 0.92) * (0.62 + 0.76 * d2.g);
       vec3 sand = uSand * (0.84 + 0.3 * (d1.r - 0.5) * nearK + 0.2 * (d3.g - 0.5));
       vec3 grass = mix(uGrass, uGrass * vec3(1.3, 1.14, 0.66), smoothstep(0.38, 0.72, d3.g)) * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
       vec3 forest = mix(uJungle, uJungle * vec3(1.5, 1.3, 0.8), smoothstep(0.42, 0.7, d3.g) * 0.7) * (0.36 + 1.05 * crown) * (0.75 + 0.5 * d2.r);
-      float strata = 0.84 + 0.16 * sin(vIwW.y * 0.42 + d2.r * 5.0);
-      vec3 rock = uRock * (0.6 + 0.6 * d2.a) * strata * (0.85 + 0.3 * (d1.a - 0.5) * nearK);
+      // rock in layers, which fade out before they would be thinner than a pixel (or a far cliff turns to moire)
+      float sph = vIwW.y * 0.42 + d2.r * 5.0 + d3.a * 3.0, strata = 0.84 + 0.16 * sin(sph) * (1.0 - smoothstep(0.5, 1.6, fwidth(sph)));
+      vec3 rock = uRock * (0.6 + 0.6 * rA) * strata * (0.85 + 0.3 * (d1.a - 0.5) * nearK);
       vec3 dirt = uDirt * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
       vec3 al = sand * sp.r + grass * sp.g + forest * sp.b + rock * sp.a + dirt * dirtW;
       vec3 nw = vec3(mc.r * 2.0 - 1.0, 0.0, mc.g * 2.0 - 1.0); nw.y = sqrt(max(0.04, 1.0 - dot(nw.xz, nw.xz)));
@@ -289,12 +296,13 @@
   /* palms near the shore and on the flats' edges, broadleaf trees and bushes inland. Instances are grouped in 900 m
      chunks, each with one variant per kind (so a chunk is at most six instanced draws), and a chunk is hidden past
      the quality's draw distance, where a 10 m tree would be a couple of pixels. */
+  const palms = spec => spec.palms !== false && !spec.snow;   // no palms under a snow line (the northern islands): their shores stay bare
   function vegetate(I) {
     const V = IW.art.veg && IW.art.veg(); if (!V) return;
     standInit(V);
     const spec = I.spec, rnd = IW.rng(spec.seed * 7 + 3), q = W.Q.veg, r = I.r, k = (r / 1200) * (spec.vegK || 1), half = I.size / 2 - 5;
     const inFlat = (x, z) => flatAt(spec, x, z, 25) > 0.01;
-    const want = { palm: Math.round(220 * q * k), tree: Math.round(200 * q * k), bush: Math.round(150 * q * k) };
+    const want = { palm: palms(spec) ? Math.round(220 * q * k) : 0, tree: Math.round(200 * q * k), bush: Math.round(150 * q * k) };
     const variants = {}; for (const v of V) (variants[v.kind] = variants[v.kind] || []).includes(v.name) || variants[v.kind].push(v.name);
     const C = 900, chunks = new Map(), o = new THREE.Object3D(), M4 = new THREE.Matrix4();
     for (const kind of ['palm', 'tree', 'bush']) {
@@ -444,7 +452,7 @@
       if (r > wood + palm + bush || rock > 0.5) continue;
       const h = I.height(x, z); if (h < 2.4 || cleared(spec, x, z)) continue;
       let kind;
-      if (r < wood) kind = (IW.hash(gx, gz, 74) * 3) | 0; else if (r < wood + palm) { if (h > 24) continue; kind = 3 + ((IW.hash(gx, gz, 74) * 2) | 0); } else kind = 5;
+      if (r < wood) kind = (IW.hash(gx, gz, 74) * 3) | 0; else if (r < wood + palm) { if (h > 24 || !palms(spec)) continue; kind = 3 + ((IW.hash(gx, gz, 74) * 2) | 0); } else kind = 5;
       out.push(x, h - 0.25, z, 0.8 + 0.6 * IW.hash(gx, gz, 75), kind, IW.hash(gx, gz, 76) * 6.283, 0.8 + 0.4 * IW.hash(gx, gz, 77));
     }
     return out.length ? new Float32Array(out) : EMPTY;
