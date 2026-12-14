@@ -1,0 +1,45 @@
+list: x2_horses
+# Curated answers for the list "x2_horses" (bank file l-x2_horses.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a horse or pony breed
+
+[said]
+Arabian
+Thoroughbred
+Clydesdale
+--- 3
+Mustang
+Shetland pony
+Quarter Horse
+Appaloosa
+Palomino
+Stallion
+Shire
+--- 10
+Pinto
+Friesian
+Morgan
+Lipizzaner
+Andalusian
+Paint Horse
+Percheron
+Belgian
+Welsh pony
+Tennessee Walking Horse
+Miniature horse
+Icelandic horse
+Przewalski's horse
+Hanoverian
+Haflinger
+Standardbred
+Saddlebred
+Akhal-Teke
+Lusitano
+Connemara pony
+--- 30
+
+[gem]
+Marwari
+Knabstrupper
+Suffolk Punch
+Konik
+Kladruber

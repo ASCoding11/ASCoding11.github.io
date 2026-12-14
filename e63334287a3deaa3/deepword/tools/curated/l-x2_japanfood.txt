@@ -1,0 +1,46 @@
+list: x2_japanfood
+# Curated answers for the list "x2_japanfood" (bank file l-x2_japanfood.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Japanese food or dish
+
+[said]
+Sushi
+Ramen
+Tempura
+--- 3
+Teriyaki
+Sashimi
+Miso soup
+Udon
+Edamame
+Mochi
+Rice
+--- 10
+Gyoza
+Wasabi
+California roll
+Onigiri
+Bento
+Katsu
+Matcha
+Soba
+Tofu
+Yakitori
+Hibachi
+Takoyaki
+Wagyu
+Seaweed
+Pocky
+Okonomiyaki
+Japanese curry
+Dango
+Soy sauce
+Yakisoba
+--- 30
+
+[gem]
+Kiritanpo
+Monjayaki
+Goya champuru
+Ozoni
+Hoto
+Warabi mochi

@@ -1,0 +1,46 @@
+list: x2_freshfish
+# Curated answers for the list "x2_freshfish" (bank file l-x2_freshfish.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a fish that lives in fresh water or in a home aquarium
+
+[said]
+Goldfish
+Trout
+Salmon
+--- 3
+Catfish
+Bass
+Betta
+Guppy
+Piranha
+Carp
+Koi
+--- 10
+Angelfish
+Pike
+Clownfish
+Perch
+Tetra
+Bluegill
+Tilapia
+Eel
+Minnow
+Walleye
+Sturgeon
+Crappie
+Sunfish
+Molly
+Pufferfish
+Seahorse
+Oscar
+Pleco
+Tang
+Zebrafish
+--- 30
+
+[gem]
+Bichir
+Taimen
+Arapaima
+Huchen
+Kribensis
+Bitterling

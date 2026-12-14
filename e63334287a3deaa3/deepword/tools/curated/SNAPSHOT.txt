@@ -7106,3 +7106,1003 @@ lures: Tilt-A-Whirl, Zipper, Gravitron, Scrambler
 at 70: 474
 gems: Tucker 48, Hudson Hornet, Peel P50, Isetta, Volkswagen Karmann Ghia, Plymouth Superbird, Chevrolet Corvair, Lancia Stratos
 lures: DeLorean, AMC Gremlin, Ford Pinto, Pontiac Aztek, Yugo
+
+== 866 | x2_oceania | Name a country or territory in Oceania
+1-3: Australia, New Zealand, Fiji
+4-10: Papua New Guinea, Samoa, Tonga, Hawaii, Tahiti, Guam, Vanuatu
+11-30: Solomon Islands, New Caledonia, French Polynesia, Micronesia, Palau, Kiribati, Tuvalu, Nauru, Marshall Islands, Cook Islands, American Samoa, Easter Island, Bora Bora, Tasmania, Northern Mariana Islands
+at 70: 0
+gems: Niue, Tokelau, Pitcairn Islands, Wallis and Futuna
+lures: 
+
+== 867 | x2_canada | Name a Canadian province, territory or one of their capital cities
+1-3: Ontario, Quebec, British Columbia
+4-10: Alberta, Toronto, Manitoba, Saskatchewan, Nova Scotia, Yukon, Newfoundland and Labrador
+11-30: Quebec City, New Brunswick, Prince Edward Island, Edmonton, Winnipeg, Victoria, Halifax, Nunavut, Northwest Territories, Regina
+at 70: 0
+gems: Iqaluit, Fredericton, Charlottetown, Yellowknife
+lures: 
+
+== 868 | x2_amcaps | Name a capital city in North, Central or South America
+1-3: Washington, D.C., Mexico City, Ottawa
+4-10: Buenos Aires, Lima, Havana, Bogota, Brasilia, Santiago, Caracas
+11-30: Quito, Panama City, Kingston, San Jose, Montevideo, La Paz, Nassau, Port-au-Prince, Santo Domingo, San Juan, Guatemala City, San Salvador, Asuncion, Managua, Tegucigalpa
+at 70: 0
+gems: Paramaribo, Belmopan, Basseterre, Roseau, Sucre
+lures: 
+
+== 869 | x2_waterfalls | Name a famous waterfall
+1-3: Niagara Falls, Victoria Falls, Angel Falls
+4-10: Iguazu Falls, Yosemite Falls, Multnomah Falls, Havasu Falls, Bridalveil Fall, Gullfoss, American Falls
+11-30: Skogafoss, Seljalandsfoss, Snoqualmie Falls, Plitvice Falls, Kaieteur Falls, Rhine Falls, Shoshone Falls, Dettifoss, Tugela Falls, Sutherland Falls, Akaka Falls, Wailua Falls, Yellowstone Falls, Ruby Falls, Cumberland Falls, Burney Falls, Ban Gioc Falls, Kuang Si Falls, Jog Falls, Dunn's River Falls
+at 70: 0
+gems: Reichenbach Falls, Gocta Falls, Vinnufossen, Khone Falls
+lures: 
+
+== 870 | x2_castles | Name a famous castle or palace
+1-3: Buckingham Palace, Windsor Castle, Palace of Versailles
+4-10: Neuschwanstein Castle, Edinburgh Castle, Cinderella Castle, Tower of London, Hogwarts, Kensington Palace, Forbidden City
+11-30: Alhambra, Kremlin, Taj Mahal, Balmoral Castle, Bran Castle, Sleeping Beauty Castle, Hampton Court Palace, Prague Castle, Schonbrunn Palace, Warwick Castle, Blenheim Palace, Himeji Castle, Winter Palace, Topkapi Palace, Leeds Castle, Stirling Castle, Mont-Saint-Michel, Alnwick Castle, Chateau de Chambord, Potala Palace
+at 70: 14
+gems: Predjama Castle, Krak des Chevaliers, Kronborg, Iolani Palace, Eltz Castle, Corvin Castle
+lures: 
+
+== 871 | x2_airports | Name a big international airport
+1-3: JFK, LAX, Heathrow
+4-10: O'Hare, Hartsfield-Jackson, Dubai, Charles de Gaulle, LaGuardia, Dallas/Fort Worth, Newark
+11-30: Denver, Gatwick, Changi, Miami, San Francisco, Schiphol, Frankfurt, Haneda, Narita, Hong Kong, Orlando, Seattle-Tacoma, Logan, Dulles, Reagan National, Toronto Pearson, Las Vegas, Sydney, Incheon, Doha
+at 70: 10
+gems: Suvarnabhumi, Soekarno-Hatta, Kansai, Ninoy Aquino, O.R. Tambo, Ben Gurion
+lures: 
+
+== 872 | x2_london | Name a famous sight or landmark in London
+1-3: Big Ben, Buckingham Palace, London Eye
+4-10: Tower Bridge, Tower of London, London Bridge, Westminster Abbey, Trafalgar Square, Houses of Parliament, St Paul's Cathedral
+11-30: The Shard, Hyde Park, Piccadilly Circus, British Museum, Wembley Stadium, Natural History Museum, Kensington Palace, Covent Garden, Madame Tussauds, Harrods, The Gherkin, Oxford Street, 10 Downing Street, Globe Theatre, Tate Modern, Camden Market, King's Cross Station, Nelson's Column, Science Museum, Regent's Park
+at 70: 20
+gems: Cleopatra's Needle, Thames Barrier, Highgate Cemetery, Leadenhall Market, Speakers' Corner, Little Venice
+lures: 
+
+== 873 | x2_paris | Name a famous sight or landmark in Paris
+1-3: Eiffel Tower, Louvre, Notre-Dame
+4-10: Arc de Triomphe, Champs-Elysees, Disneyland Paris, Palace of Versailles, River Seine, Sacre-Coeur, Moulin Rouge
+11-30: Montmartre, Louvre Pyramid, Catacombs, Musee d'Orsay, Luxembourg Gardens, Pantheon, Centre Pompidou, Latin Quarter, Sainte-Chapelle, Tuileries, Place de la Concorde, Opera Garnier, Galeries Lafayette, Pont Neuf, Le Marais, Pere Lachaise, Les Invalides, Trocadero, La Defense, Shakespeare and Company
+at 70: 0
+gems: Buttes-Chaumont, Conciergerie, Canal Saint-Martin, Place des Vosges, Pont Alexandre III
+lures: 
+
+== 874 | x2_wonders | Name a wonder of the world (ancient, modern or natural)
+1-3: Great Pyramid of Giza, Great Wall of China, Taj Mahal
+4-10: Colosseum, Machu Picchu, Grand Canyon, Christ the Redeemer, Hanging Gardens of Babylon, Petra, Chichen Itza
+11-30: Mount Everest, Great Barrier Reef, Eiffel Tower, Stonehenge, Statue of Liberty, Colossus of Rhodes, Niagara Falls, Northern Lights, Victoria Falls, Lighthouse of Alexandria, Statue of Zeus at Olympia, Temple of Artemis, Mausoleum at Halicarnassus, Amazon Rainforest, Golden Gate Bridge, Empire State Building, Leaning Tower of Pisa, Panama Canal, Angkor Wat, Sydney Opera House
+at 70: 0
+gems: Paricutin, Porcelain Tower of Nanjing, Delta Works, Itaipu Dam, Puerto Princesa Underground River
+lures: Great Sphinx
+
+== 875 | x2_straits | Name a strait, channel or canal
+1-3: Panama Canal, Suez Canal, English Channel
+4-10: Strait of Gibraltar, Erie Canal, Bering Strait, Grand Canal, Strait of Hormuz, Bosphorus, Strait of Magellan
+11-30: Strait of Dover, Strait of Malacca, Drake Passage, Northwest Passage, Kiel Canal, Bass Strait, Cook Strait, Taiwan Strait, Florida Straits, Mozambique Channel, Dardanelles, Strait of Messina, Torres Strait, Korea Strait, Davis Strait, Corinth Canal, Mackinac Straits, Juan de Fuca Strait, Welland Canal, Chesapeake and Ohio Canal
+at 70: 0
+gems: Bab-el-Mandeb, Beagle Channel, Kerch Strait, Canal du Midi, Menai Strait
+lures: 
+
+== 876 | x2_bays | Name a gulf or a bay
+1-3: Gulf of Mexico, San Francisco Bay, Hudson Bay
+4-10: Chesapeake Bay, Persian Gulf, Bay of Bengal, Tampa Bay, Bay of Biscay, Gulf of Alaska, Gulf of California
+11-30: Bay of Fundy, Monterey Bay, Bay of Pigs, Botany Bay, Guantanamo Bay, Green Bay, Gulf of Aden, Gulf of Oman, Gulf of Thailand, Tokyo Bay, Galveston Bay, Cape Cod Bay, Massachusetts Bay, Biscayne Bay, Puget Sound, Gulf of St. Lawrence, Delaware Bay, Baffin Bay, James Bay, Bay of Naples
+at 70: 10
+gems: Bay of Kotor, Gulf of Carpentaria, Shark Bay, Ungava Bay, Gulf of Sidra, Bay of Plenty
+lures: 
+
+== 877 | x2_peninsulas | Name a peninsula or a cape
+1-3: Florida, Cape Cod, Italy
+4-10: Baja California, Cape of Good Hope, Yucatan, Cape Horn, Korea, Iberia, Arabian Peninsula
+11-30: Cape Canaveral, Scandinavia, Alaska Peninsula, Crimea, Cape Hatteras, Sinai, Balkans, Upper Peninsula, Cape May, Cape Town, Kamchatka, Cape Fear, Delmarva, Olympic Peninsula, Cornwall, Malay Peninsula, Indochina, Jutland, Peloponnese, Cape York
+at 70: 11
+gems: Cape Disappointment, Wilsons Promontory, Cape Guardafui, Cape Chelyuskin, Mount Athos
+lures: 
+
+== 878 | x2_ski | Name a ski resort or a famous ski town
+1-3: Aspen, Vail, Whistler
+4-10: Park City, Breckenridge, Lake Tahoe, Jackson Hole, Zermatt, St. Moritz, Chamonix
+11-30: Telluride, Mammoth, Killington, Steamboat, Big Sky, Sun Valley, Stowe, Banff, Keystone, Copper Mountain, Heavenly, Deer Valley, Beaver Creek, Palisades Tahoe, Snowbird, Courchevel, Val d'Isere, Kitzbuhel, St. Anton, Cortina d'Ampezzo
+at 70: 15
+gems: Portillo, Gulmarg, Mad River Glen, Are, Bansko
+lures: 
+
+== 879 | x2_towers | Name a famous skyscraper or tower
+1-3: Empire State Building, Eiffel Tower, Burj Khalifa
+4-10: Leaning Tower of Pisa, Willis Tower, One World Trade Center, CN Tower, Space Needle, Chrysler Building, Big Ben
+11-30: The Shard, Tokyo Tower, Petronas Towers, Taipei 101, Shanghai Tower, Tokyo Skytree, Trump Tower, John Hancock Center, Rockefeller Center, Stratosphere, Gateway Arch, Tower of London, Burj Al Arab, Flatiron Building, Marina Bay Sands, Oriental Pearl Tower, Transamerica Pyramid, The Gherkin, Tower Bridge, Washington Monument
+at 70: 2
+gems: Minaret of Jam, Home Insurance Building, Turning Torso, Asinelli Tower, Ostankino Tower, Milad Tower
+lures: 
+
+== 880 | x2_routes | Name a famous road, trail or route
+1-3: Route 66, Silk Road, Appalachian Trail
+4-10: Oregon Trail, Pacific Coast Highway, Yellow Brick Road, Broadway, Autobahn, Pacific Crest Trail, Trail of Tears
+11-30: Abbey Road, Wall Street, Champs-Elysees, Lombard Street, Santa Fe Trail, Las Vegas Strip, Fifth Avenue, Hollywood Boulevard, Inca Trail, Camino de Santiago, Blue Ridge Parkway, Trans-Canada Highway, Pan-American Highway, Route 1, Interstate 95, Great Ocean Road, Sunset Boulevard, Bourbon Street, Appian Way, Underground Railroad
+at 70: 10
+gems: Transfagarasan, Karakoram Highway, Kokoda Track, Carretera Austral, Watling Street, Nakasendo
+lures: 
+
+== 881 | x2_canyons | Name a famous canyon, gorge or cave
+1-3: Grand Canyon, Mammoth Cave, Carlsbad Caverns
+4-10: Antelope Canyon, Bryce Canyon, Zion Canyon, Luray Caverns, Royal Gorge, Black Canyon of the Gunnison, Hells Canyon
+11-30: Fingal's Cave, Lascaux, Glen Canyon, Waimea Canyon, Canyon de Chelly, Copper Canyon, Blue Grotto, Waitomo Caves, Fish River Canyon, Kings Canyon, Columbia River Gorge, Red Rock Canyon, Palo Duro Canyon, Wind Cave, Jewel Cave, Three Gorges, Tiger Leaping Gorge, Colca Canyon, Verdon Gorge, Cheddar Gorge
+at 70: 10
+gems: Cave of the Crystals, Krubera Cave, Eisriesenwelt, Tara River Canyon, Cave of Hands, Fjadrargljufur, Mulu Caves
+lures: 
+
+== 882 | x2_horses | Name a horse or pony breed
+1-3: Arabian, Thoroughbred, Clydesdale
+4-10: Mustang, Shetland pony, Quarter Horse, Appaloosa, Palomino, Stallion, Shire
+11-30: Pinto, Friesian, Morgan, Lipizzaner, Andalusian, Paint Horse, Percheron, Belgian, Welsh pony, Tennessee Walking Horse, Miniature horse, Icelandic horse, Przewalski's horse, Hanoverian, Haflinger, Standardbred, Saddlebred, Akhal-Teke, Lusitano, Connemara pony
+at 70: 0
+gems: Marwari, Knabstrupper, Suffolk Punch, Konik, Kladruber
+lures: 
+
+== 883 | x2_raptors | Name a bird of prey (owls count)
+1-3: Bald eagle, Hawk, Owl
+4-10: Falcon, Eagle, Vulture, Peregrine falcon, Golden eagle, Barn owl, Snowy owl
+11-30: Red-tailed hawk, Osprey, Condor, Great horned owl, Kestrel, Buzzard, Kite, Harpy eagle, Barred owl, Screech owl, Turkey vulture, Cooper's hawk, Harrier, Secretary bird, Goshawk, Sparrowhawk, Merlin, Burrowing owl, Tawny owl, Eagle owl
+at 70: 0
+gems: Lammergeier, Bateleur, Shikra, Morepork, Gyrfalcon, Caracara
+lures: 
+
+== 884 | x2_waterbirds | Name a bird that lives on or beside water
+1-3: Duck, Swan, Goose
+4-10: Seagull, Pelican, Flamingo, Penguin, Heron, Mallard, Stork
+11-30: Puffin, Kingfisher, Crane, Albatross, Canada goose, Loon, Cormorant, Egret, Sandpiper, Tern, Coot, Ibis, Spoonbill, Moorhen, Grebe, Mute swan, Wood duck, Osprey, Oystercatcher, Plover
+at 70: 0
+gems: Shoebill, Hamerkop, Smew, Jacana, Phalarope, Sunbittern
+lures: 
+
+== 885 | x2_penguins | Name a kind of penguin, or another bird that lives in the far south
+1-3: Emperor penguin, King penguin, Rockhopper penguin
+4-10: Adelie penguin, Macaroni penguin, Little penguin, Chinstrap penguin, Gentoo penguin, African penguin, Galapagos penguin
+11-30: Albatross, Humboldt penguin, Magellanic penguin, Yellow-eyed penguin, Skua, Royal penguin, Petrel
+at 70: 0
+gems: Sheathbill, Snares penguin, Erect-crested penguin, Prion, Fiordland penguin
+lures: 
+
+== 886 | x2_petbirds | Name a parrot or a bird people keep as a pet
+1-3: Parrot, Parakeet, Cockatiel
+4-10: Macaw, Cockatoo, Canary, African grey, Lovebird, Finch, Chicken
+11-30: Dove, Pigeon, Scarlet macaw, Conure, Amazon parrot, Blue-and-yellow macaw, Duck, Lorikeet, Toucan, Mynah, Quail, Parrotlet, Eclectus, Kea, Kakapo, Rosella, Quaker parrot, Hyacinth macaw, Galah, Sulphur-crested cockatoo
+at 70: 0
+gems: Kakariki, Vasa parrot, Spix's macaw, Carolina parakeet, Caique, Night parrot
+lures: 
+
+== 887 | x2_freshfish | Name a fish that lives in fresh water or in a home aquarium
+1-3: Goldfish, Trout, Salmon
+4-10: Catfish, Bass, Betta, Guppy, Piranha, Carp, Koi
+11-30: Angelfish, Pike, Clownfish, Perch, Tetra, Bluegill, Tilapia, Eel, Minnow, Walleye, Sturgeon, Crappie, Sunfish, Molly, Pufferfish, Seahorse, Oscar, Pleco, Tang, Zebrafish
+at 70: 0
+gems: Bichir, Taimen, Arapaima, Huchen, Kribensis, Bitterling
+lures: 
+
+== 888 | x2_extinct | Name an extinct animal that was not a dinosaur
+1-3: Dodo, Woolly mammoth, Saber-toothed tiger
+4-10: Megalodon, Mastodon, Tasmanian tiger, Passenger pigeon, Pterodactyl, Giant sloth, Great auk
+11-30: Woolly rhino, Moa, Quagga, Neanderthal, Trilobite, Dire wolf, Irish elk, Plesiosaur, Ichthyosaur, Mosasaur, Steller's sea cow, Cave bear, Aurochs, Carolina parakeet, Elephant bird, Golden toad, Western black rhino, Pyrenean ibex, Baiji, Ammonite
+at 70: 0
+gems: Huia, Bluebuck, Xerces blue, Helicoprion, Chalicothere, Falkland Islands wolf, Stephens Island wren
+lures: 
+
+== 889 | x2_venom | Name a venomous or poisonous animal
+1-3: Snake, Spider, Scorpion
+4-10: Rattlesnake, Black widow, Cobra, Jellyfish, Bee, Poison dart frog, Wasp
+11-30: Pufferfish, Tarantula, Box jellyfish, Stingray, Black mamba, Brown recluse, Viper, Hornet, Lionfish, Komodo dragon, Platypus, Copperhead, Blue-ringed octopus, Gila monster, Centipede, Coral snake, Fire ant, Stonefish, Cottonmouth, Portuguese man o' war
+at 70: 0
+gems: Hooded pitohui, Solenodon, Slow loris, Cone snail, Spur-winged goose, Lonomia
+lures: 
+
+== 890 | x2_flyers | Name an animal that flies or glides but is not a bird
+1-3: Bat, Butterfly, Bee
+4-10: Fly, Mosquito, Dragonfly, Flying squirrel, Wasp, Moth, Ladybug
+11-30: Flying fish, Fruit bat, Firefly, Beetle, Grasshopper, Locust, Hornet, Pterodactyl, Flying lemur, Sugar glider, Gnat, Cicada, Bumblebee, Vampire bat, Damselfly, Mayfly, Flying ant, Cockroach, Flying snake, Praying mantis
+at 70: 0
+gems: Anomalure, Draco lizard, Flying squid, Mobula ray, Feathertail glider
+lures: 
+
+== 891 | x2_desert | Name an animal that lives in a desert
+1-3: Camel, Snake, Scorpion
+4-10: Lizard, Rattlesnake, Coyote, Roadrunner, Fennec fox, Meerkat, Tortoise
+11-30: Vulture, Gila monster, Tarantula, Jackrabbit, Armadillo, Kangaroo rat, Sidewinder, Horned lizard, Javelina, Oryx, Addax, Jerboa, Dingo, Thorny devil, Bighorn sheep, Bobcat, Ostrich, Hyena, Gazelle, Kit fox
+at 70: 0
+gems: Sandfish, Darkling beetle, Marsupial mole, Water-holding frog, Kowari
+lures: 
+
+== 892 | x2_river | Name an animal that lives in a river, a lake or a pond
+1-3: Fish, Frog, Duck
+4-10: Beaver, Otter, Crocodile, Alligator, Turtle, Hippo, Salmon
+11-30: Trout, Swan, Tadpole, Newt, Platypus, Heron, Dragonfly, Catfish, Piranha, Crayfish, Toad, Goose, Snake, Kingfisher, Muskrat, Capybara, Pike, Eel, Water vole, River dolphin
+at 70: 0
+gems: Desman, Water spider, Hellbender, Sitatunga, Baikal seal, Gharial
+lures: 
+
+== 893 | x2_deer | Name a kind of deer or antelope
+1-3: Reindeer, Moose, White-tailed deer
+4-10: Gazelle, Red deer, Impala, Wildebeest, Mule deer, Springbok, Antelope
+11-30: Roe deer, Fallow deer, Kudu, Oryx, Eland, Pronghorn, Bambi, Sika deer, Muntjac, Blackbuck, Dik-dik, Thomson's gazelle, Waterbuck, Bongo, Stag, Sable antelope, Nilgai, Hartebeest, Addax
+at 70: 0
+gems: Pudu, Saiga, Gerenuk, Hirola, Dibatag, Père David's deer
+lures: 
+
+== 894 | x2_frogs | Name a kind of frog, toad, newt or salamander
+1-3: Bullfrog, Tree frog, Poison dart frog
+4-10: Toad, Tadpole, Red-eyed tree frog, Newt, Salamander, Cane toad, Axolotl
+11-30: Leopard frog, Kermit, Spring peeper, Green frog, Glass frog, Common frog, Goliath frog, Pacman frog, African clawed frog, Fire-bellied toad, Wood frog, American toad, Green tree frog, Fire salamander, Tiger salamander, Hellbender, Mudpuppy, Pickerel frog, Great crested newt, Natterjack toad
+at 70: 0
+gems: Olm, Coqui, Purple frog, Hairy frog, Caecilian, Paradoxical frog
+lures: 
+
+== 895 | x2_gender | Name the word for a male or a female animal (like "stallion")
+1-3: Bull, Cow, Rooster
+4-10: Hen, Stallion, Mare, Buck, Doe, Lioness, Ram
+11-30: Ewe, Sow, Boar, Queen, Tom, Drake, Stag, Gander, Billy, Nanny, Tigress, Vixen, Peacock, Peahen, Gelding, Dog, Jack, Jenny, Drone
+at 70: 0
+gems: Tiercel, Reeve, Greyhen, Gilt, Wether, Musket
+lures: 
+
+== 896 | x2_homes | Name the word for an animal's home (like "nest")
+1-3: Nest, Den, Burrow
+4-10: Cave, Hive, Web, Hole, Kennel, Barn, Stable
+11-30: Coop, Shell, Dam, Lodge, Tree, Pond, Cage, Aquarium, Lair, Anthill, Warren, Hutch, Sty, Zoo, Pen, Birdhouse, Mound, Tunnel, Reef, Roost
+at 70: 0
+gems: Drey, Holt, Hibernaculum, Redd, Formicary, Bower
+lures: 
+
+== 897 | x2_mountain | Name an animal that lives high in the mountains
+1-3: Mountain goat, Snow leopard, Mountain lion
+4-10: Eagle, Bear, Yak, Llama, Bighorn sheep, Goat, Alpaca
+11-30: Ibex, Marmot, Condor, Wolf, Giant panda, Red panda, Pika, Chamois, Mountain gorilla, Elk, Sheep, Lynx, Vicuna, Chinchilla, Yeti, Markhor, Mule deer, Guanaco, Wolverine, Hawk
+at 70: 0
+gems: Takin, Himalayan jumping spider, Wallcreeper, Gelada, Ice worm, Bharal
+lures: 
+
+== 898 | x2_apples | Name a variety of apple
+1-3: Granny Smith, Red Delicious, Honeycrisp
+4-10: Gala, Fuji, Golden Delicious, Pink Lady, McIntosh, Braeburn, Crab apple
+11-30: Jazz, Cosmic Crisp, Ambrosia, Empire, Cortland, Envy, Jonagold, Bramley, Cox, Opal, SweeTango, Jonathan, Rome, Macoun, Winesap, Northern Spy, Gravenstein, Pippin, Zestar, Honeygold
+at 70: 0
+gems: Arkansas Black, Esopus Spitzenburg, Knobby Russet, Pink Pearl, Bloody Ploughman, Pitmaston Pineapple
+lures: 
+
+== 899 | x2_potato | Name a food made from potatoes
+1-3: French fries, Mashed potatoes, Potato chips
+4-10: Baked potato, Hash browns, Tater tots, Potato salad, Roast potatoes, Potato wedges, Curly fries
+11-30: Gnocchi, Latkes, Scalloped potatoes, Potato skins, Waffle fries, Sweet potato fries, Potato soup, Home fries, Poutine, Vodka, Shepherd's pie, Twice-baked potatoes, Pierogi, Samosa, Rosti, Croquettes, Hasselback potatoes, Steak fries, Fish and chips, Potato bread
+at 70: 0
+gems: Aligot, Rumbledethumps, Cepelinai, Papas arrugadas, Llapingachos, Pommes souffles
+lures: 
+
+== 900 | x2_eggs | Name a way to cook eggs, or a dish that is mostly egg
+1-3: Scrambled, Fried, Omelette
+4-10: Boiled, Poached, Sunny side up, Over easy, Eggs Benedict, Deviled eggs, Soft-boiled
+11-30: Egg salad, Quiche, Frittata, French toast, Over medium, Over hard, Egg sandwich, Scotch egg, Egg drop soup, Meringue, Huevos rancheros, Souffle, Custard, Egg fried rice, Shakshuka, Breakfast burrito, Egg in a hole, Egg roll, Egg tart, Pickled eggs
+at 70: 0
+gems: Cilbir, Matzo brei, Eggs Goldenrod, Kuku, Onsen tamago, Egg banjo
+lures: 
+
+== 901 | x2_rice | Name a dish made with rice
+1-3: Fried rice, Sushi, Risotto
+4-10: Paella, Rice pudding, Burrito, Rice and beans, Chicken and rice, Curry, Rice Krispies treats
+11-30: Jambalaya, Biryani, Pilaf, Spanish rice, Rice cake, Stir-fry, Onigiri, Sticky rice, Poke bowl, Congee, Bibimbap, Gumbo, Jollof rice, Arroz con pollo, Stuffed peppers, Dirty rice, Teriyaki bowl, Horchata, Mochi, Egg fried rice
+at 70: 0
+gems: Tahdig, Thieboudienne, Calas, Maqluba, Waakye, Tacu tacu
+lures: 
+
+== 902 | x2_noodles | Name a noodle dish or a noodle soup
+1-3: Ramen, Spaghetti, Mac and cheese
+4-10: Chicken noodle soup, Pad Thai, Lo mein, Pho, Chow mein, Lasagna, Udon
+11-30: Instant noodles, Fettuccine Alfredo, Stir-fry noodles, Carbonara, Beef stroganoff, Soba, Dan dan noodles, Singapore noodles, Yakisoba, Pasta salad, Laksa, Drunken noodles, Japchae, Buttered noodles, Tuna noodle casserole, Wonton noodle soup, Pad see ew, Sesame noodles, Chow fun, Kugel
+at 70: 0
+gems: Ash reshteh, Yakamein, Mohinga, Cao lau, Laghman, Saimin
+lures: 
+
+== 903 | x2_indian | Name an Indian dish or food
+1-3: Curry, Naan, Butter chicken
+4-10: Chicken tikka masala, Samosa, Biryani, Tandoori chicken, Dal, Roti, Mango lassi
+11-30: Paneer, Chai, Vindaloo, Korma, Pakora, Chutney, Dosa, Poppadom, Basmati rice, Aloo gobi, Chana masala, Gulab jamun, Raita, Paratha, Rogan josh, Idli, Saag, Tikka, Kebab, Jalebi
+at 70: 0
+gems: Litti chokha, Undhiyu, Mishti doi, Pesarattu, Sorpotel, Khandvi
+lures: 
+
+== 904 | x2_chinese | Name a Chinese dish or a Chinese takeout favourite
+1-3: Fried rice, Orange chicken, Dumplings
+4-10: Egg roll, Lo mein, General Tso's chicken, Sweet and sour chicken, Chow mein, Spring roll, Kung pao chicken
+11-30: Wonton soup, Fortune cookie, Peking duck, Sesame chicken, Beef and broccoli, Egg drop soup, Hot and sour soup, Dim sum, Mongolian beef, Bao, Crab rangoon, Mapo tofu, Noodles, Chop suey, Hot pot, Moo shu pork, Lemon chicken, Soup dumplings, Char siu, Cashew chicken
+at 70: 0
+gems: Buddha jumps over the wall, Squirrel fish, Guo bao rou, Di san xian, Roujiamo, Da pan ji
+lures: 
+
+== 905 | x2_japanfood | Name a Japanese food or dish
+1-3: Sushi, Ramen, Tempura
+4-10: Teriyaki, Sashimi, Miso soup, Udon, Edamame, Mochi, Rice
+11-30: Gyoza, Wasabi, California roll, Onigiri, Bento, Katsu, Matcha, Soba, Tofu, Yakitori, Hibachi, Takoyaki, Wagyu, Seaweed, Pocky, Okonomiyaki, Japanese curry, Dango, Soy sauce, Yakisoba
+at 70: 0
+gems: Kiritanpo, Monjayaki, Goya champuru, Ozoni, Hoto, Warabi mochi
+lures: 
+
+== 906 | x2_frenchfood | Name a French food or dish
+1-3: Croissant, Baguette, Crepe
+4-10: French fries, Macaron, Escargot, French toast, Creme brulee, Brie, Quiche
+11-30: Ratatouille, Eclair, French onion soup, Souffle, Frog legs, Camembert, Pain au chocolat, Cheese, Brioche, Crepe Suzette, Coq au vin, Mousse, Foie gras, Croque monsieur, Wine, Beef bourguignon, Bouillabaisse, Madeleine, Profiterole, Steak frites
+at 70: 0
+gems: Kouign-amann, Far Breton, Pissaladiere, Garbure, Calisson, Socca
+lures: 
+
+== 907 | x2_mideast | Name a Greek, Turkish or Middle Eastern food
+1-3: Hummus, Gyro, Falafel
+4-10: Pita, Kebab, Baklava, Greek salad, Feta, Tzatziki, Shawarma
+11-30: Olives, Souvlaki, Tabbouleh, Greek yogurt, Moussaka, Baba ganoush, Spanakopita, Dolma, Couscous, Turkish delight, Halloumi, Tahini, Shakshuka, Kofta, Halva, Lamb, Turkish coffee, Labneh, Fattoush, Tagine
+at 70: 0
+gems: Masgouf, Fesenjan, Saltah, Jachnun, Musakhan, Trahana
+lures: 
+
+== 908 | x2_sausage | Name a kind of sausage or cured meat
+1-3: Hot dog, Pepperoni, Bacon
+4-10: Salami, Bratwurst, Ham, Chorizo, Italian sausage, Bologna, Breakfast sausage
+11-30: Prosciutto, Kielbasa, Pastrami, Beef jerky, Andouille, Pancetta, Corned beef, Spam, Mortadella, Blood sausage, Vienna sausage, Liverwurst, Summer sausage, Slim Jim, Knockwurst, Pork sausage, Capicola, Turkey bacon, Canadian bacon, Cumberland sausage
+at 70: 0
+gems: 'Nduja, Goetta, Mustamakkara, Droewors, Finocchiona, Sai ua
+lures: 
+
+== 909 | x2_seafood | Name a fish or seafood that people eat
+1-3: Salmon, Shrimp, Tuna
+4-10: Lobster, Crab, Cod, Tilapia, Fish sticks, Oyster, Clam
+11-30: Calamari, Scallop, Catfish, Trout, Sushi, Mussel, Halibut, Sardine, Crawfish, Mahi-mahi, Anchovy, Haddock, Octopus, Swordfish, Sea bass, Caviar, Flounder, Eel, Snapper, Mackerel
+at 70: 0
+gems: Barnacle, Geoduck, Bombay duck, Opah, Bottarga, Hilsa
+lures: 
+
+== 910 | x2_cookverbs | Name a way of cooking or preparing food (a verb, like "boil")
+1-3: Bake, Fry, Boil
+4-10: Grill, Roast, Microwave, Steam, Chop, Saute, Stir
+11-30: Toast, Barbecue, Mix, Simmer, Broil, Deep-fry, Slice, Poach, Whisk, Smoke, Air fry, Sear, Mash, Blend, Dice, Peel, Grate, Marinate, Melt, Scramble
+at 70: 0
+gems: Spatchcock, Chiffonade, Nixtamalize, Macerate, Dock, Brunoise
+lures: 
+
+== 911 | x2_mushrooms | Name a kind of mushroom or fungus
+1-3: Portobello, Button mushroom, Shiitake
+4-10: Truffle, Toadstool, Magic mushroom, Oyster mushroom, Morel, Chanterelle, Cremini
+11-30: Porcini, Enoki, Fly agaric, Mold, Yeast, Death cap, Puffball, Lion's mane, Mildew, King oyster, Maitake, Chicken of the woods, Reishi, Field mushroom, Ink cap, Penicillin, Stinkhorn, Bracket fungus, Turkey tail, Cordyceps
+at 70: 0
+gems: Bleeding tooth fungus, Huitlacoche, Amethyst deceiver, King Alfred's cakes, Veiled lady, Dead man's fingers
+lures: 
+
+== 912 | x2_peppers | Name a kind of pepper, chili or hot sauce
+1-3: Jalapeno, Bell pepper, Habanero
+4-10: Ghost pepper, Carolina Reaper, Tabasco, Sriracha, Cayenne, Black pepper, Chili pepper
+11-30: Banana pepper, Serrano, Poblano, Frank's RedHot, Scotch bonnet, Chipotle, Paprika, Cholula, Pepperoncini, Red pepper flakes, Texas Pete, Anaheim, Tapatio, Thai chili, Buffalo sauce, Louisiana Hot Sauce, Shishito, Hatch chile, Trinidad Scorpion, Pimento
+at 70: 0
+gems: Urfa biber, Datil, Fatalii, Chiltepin, Madame Jeanette, Espelette
+lures: 
+
+== 913 | x2_citrus | Name a citrus fruit, a melon or a squash
+1-3: Orange, Lemon, Lime
+4-10: Watermelon, Grapefruit, Pumpkin, Cantaloupe, Tangerine, Clementine, Honeydew
+11-30: Zucchini, Butternut squash, Mandarin, Blood orange, Cucumber, Spaghetti squash, Acorn squash, Kumquat, Pomelo, Satsuma, Navel orange, Key lime, Yellow squash, Yuzu, Gourd, Meyer lemon, Tangelo, Bitter melon, Galia melon, Kabocha
+at 70: 0
+gems: Buddha's hand, Horned melon, Tromboncino, Rangpur, Cushaw, Etrog
+lures: 
+
+== 914 | x2_dumplings | Name a kind of dumpling or stuffed, wrapped food
+1-3: Dumpling, Ravioli, Potsticker
+4-10: Burrito, Egg roll, Taco, Spring roll, Wonton, Gyoza, Pierogi
+11-30: Empanada, Calzone, Tortellini, Samosa, Tamale, Hot Pocket, Bao, Pizza roll, Quesadilla, Soup dumpling, Sushi roll, Stuffed pepper, Enchilada, Gnocchi, Wrap, Dim sum, Pasty, Chicken and dumplings, Crab rangoon, Momo
+at 70: 0
+gems: Culurgiones, Khinkali, Cepelinai, Yomari, Tlacoyo, Kroppkakor
+lures: 
+
+== 915 | x2_dairy | Name something made from milk
+1-3: Cheese, Butter, Yogurt
+4-10: Ice cream, Cream, Milkshake, Whipped cream, Chocolate milk, Cream cheese, Sour cream
+11-30: Cottage cheese, Custard, Buttermilk, Milk chocolate, Pudding, Mozzarella, Cheddar, Frozen yogurt, Condensed milk, Half-and-half, Kefir, Ghee, Whey, Gelato, Latte, Evaporated milk, Cheesecake, Parmesan, Skim milk, Powdered milk
+at 70: 0
+gems: Aaruul, Brunost, Junket, Ryazhenka, Chhurpi, Syllabub
+lures: 
+
+== 916 | x2_fermented | Name a pickled or fermented food or drink
+1-3: Pickles, Sauerkraut, Kimchi
+4-10: Yogurt, Cheese, Kombucha, Soy sauce, Vinegar, Bread, Beer
+11-30: Wine, Olives, Pickled onions, Miso, Kefir, Pickled eggs, Relish, Jalapenos, Pickled beets, Hot sauce, Salami, Tempeh, Cider, Pickled ginger, Capers, Giardiniera, Pickled herring, Chocolate, Worcestershire sauce, Fish sauce
+at 70: 0
+gems: Gundruk, Funazushi, Kiviak, Tepache, Smreka, Katsuobushi
+lures: 
+
+== 917 | x2_donuts | Name a kind of doughnut or sweet fried dough
+1-3: Glazed, Jelly donut, Chocolate
+4-10: Sprinkles, Donut holes, Boston cream, Powdered, Churro, Funnel cake, Old-fashioned
+11-30: Maple bar, Apple fritter, Cruller, Beignet, Cinnamon sugar, Bear claw, Cake donut, Long John, Strawberry frosted, Krispy Kreme, Cronut, Elephant ear, Cider donut, Cinnamon twist, Fried Oreo, Blueberry, Zeppole, Custard-filled, Bavarian cream, Maple bacon
+at 70: 0
+gems: Picarones, Koeksister, Sata andagi, Sfenj, Touton, Fasnacht
+lures: 
+
+== 918 | x2_sounds | Name a sound word (onomatopoeia), like "buzz"
+1-3: Boom, Bang, Buzz
+4-10: Pop, Splash, Crash, Woof, Meow, Moo, Pow
+11-30: Zoom, Beep, Hiss, Click, Quack, Oink, Sizzle, Thud, Whoosh, Ding, Crunch, Zap, Clang, Roar, Tick tock, Drip, Snap, Honk, Smack, Vroom
+at 70: 0
+gems: Kerplunk, Squelch, Thwack, Twang, Clip-clop, Plink
+lures: 
+
+== 919 | x2_french | Name an English word that came from French (like "ballet")
+1-3: Ballet, Cafe, Croissant
+4-10: Restaurant, Bouquet, Fiance, Chef, Deja vu, Baguette, Menu
+11-30: Rendezvous, Chauffeur, Cliche, Souvenir, Boutique, Entrepreneur, Cuisine, Dessert, Buffet, Garage, Bon voyage, Encore, Resume, RSVP, Debut, Petite, Critique, Genre, Faux pas
+at 70: 0
+gems: Denouement, Curfew, Dandelion, Mayday, Raconteur, Mortgage
+lures: 
+
+== 920 | x2_spanish | Name an English word that came from Spanish (like "plaza")
+1-3: Taco, Burrito, Fiesta
+4-10: Siesta, Tornado, Salsa, Patio, Mosquito, Plaza, Tortilla
+11-30: Adios, Amigo, Pinata, Guitar, Canyon, Rodeo, Nacho, Chocolate, Tomato, Avocado, Guacamole, Vanilla, Hola, Quesadilla, Jalapeno, Cafeteria, Mucho, Hurricane, Alligator, Cilantro
+at 70: 0
+gems: Hoosegow, Vamoose, Peccadillo, Lariat, Stampede, Buckaroo
+lures: 
+
+== 921 | x2_japanese | Name an English word that came from Japanese (like "karaoke")
+1-3: Sushi, Karate, Anime
+4-10: Ninja, Karaoke, Emoji, Samurai, Tsunami, Manga, Origami
+11-30: Ramen, Kimono, Sudoku, Tofu, Sensei, Haiku, Judo, Wasabi, Teriyaki, Sumo, Tycoon, Futon, Kawaii, Bonsai, Sake, Zen, Katana, Tempura, Geisha, Otaku
+at 70: 0
+gems: Skosh, Honcho, Tsundoku, Bokeh, Kintsugi, Rickshaw
+lures: 
+
+== 922 | x2_german | Name an English word that came from German or Yiddish (like "kindergarten")
+1-3: Kindergarten, Hamburger, Pretzel
+4-10: Bagel, Frankfurter, Angst, Poltergeist, Doppelganger, Wanderlust, Rucksack
+11-30: Gesundheit, Schnitzel, Sauerkraut, Bratwurst, Noodle, Delicatessen, Waltz, Uber, Kaput, Glitch, Klutz, Schmooze, Oy vey, Zeitgeist, Schadenfreude, Dachshund, Poodle, Blitz, Lager, Fest
+at 70: 0
+gems: Zugzwang, Katzenjammer, Kaffeeklatsch, Meerschaum, Weltschmerz, Carabiner
+lures: 
+
+== 923 | x2_italian | Name an English word that came from Italian (like "pizza")
+1-3: Pizza, Pasta, Spaghetti
+4-10: Piano, Opera, Ciao, Cappuccino, Espresso, Lasagna, Gelato
+11-30: Paparazzi, Volcano, Bravo, Mafia, Ravioli, Latte, Broccoli, Graffiti, Solo, Stiletto, Zucchini, Confetti, Finale, Macaroni, Umbrella, Balcony, Studio, Villa, Fiasco, Ghetto
+at 70: 0
+gems: Quarantine, Sprezzatura, Imbroglio, Chiaroscuro, Segue, Zany
+lures: 
+
+== 924 | x2_contractions | Name a contraction (like "can't") or a shortened word
+1-3: Can't, Don't, Won't
+4-10: I'm, It's, Isn't, You're, Didn't, I'll, They're
+11-30: Doesn't, Couldn't, Wouldn't, Shouldn't, We're, He's, She's, That's, Ain't, Let's, I've, Aren't, Wasn't, Haven't, What's, You'll, We'll, I'd, There's, Y'all
+at 70: 0
+gems: Fo'c'sle, Shan't, 'Twas, Bo's'n, Amn't, Daren't
+lures: 
+
+== 925 | x2_smallwords | Name a preposition or a conjunction (a small joining word like "under" or "because")
+1-3: And, But, Or
+4-10: In, On, Under, Because, At, To, With
+11-30: Of, For, Over, By, From, So, If, Above, Behind, Between, After, Before, Through, Into, Up, Down, Around, Beside, Near, About
+at 70: 0
+gems: Betwixt, Athwart, Lest, Albeit, Notwithstanding, Abaft
+lures: 
+
+== 926 | x2_homophones | Name a word that sounds the same as another word (a homophone, like "pair")
+1-3: There, To, Bear
+4-10: Pair, Sea, Here, Flower, Know, Night, Sun
+11-30: Right, Your, Eye, Ate, Hair, Deer, Meet, Tail, Sail, Hole, Won, Be, Buy, Blue, Four, Red, Week, Weather, Peace, Break
+at 70: 0
+gems: Colonel, Choir, Gneiss, Phlox, Knew, Ring
+lures: 
+
+== 927 | x2_acronyms | Name an acronym or abbreviation people say all the time (like "NASA")
+1-3: LOL, NASA, USA
+4-10: FBI, ASAP, TV, DIY, OMG, CIA, UFO
+11-30: FYI, BRB, DNA, ATM, PIN, GPS, VIP, RIP, IDK, BFF, PE, AI, UK, WiFi, CEO, NFL, NBA, PDF, IQ, TBH
+at 70: 0
+gems: SNAFU, QUANGO, CAPTCHA, NIMBY, TASER, MODEM
+lures: 
+
+== 928 | x2_punct | Name a punctuation mark or a keyboard symbol
+1-3: Period, Comma, Question mark
+4-10: Exclamation mark, Apostrophe, Colon, Semicolon, Quotation marks, Hyphen, Hashtag
+11-30: At sign, Dollar sign, Parentheses, Dash, Ampersand, Asterisk, Slash, Percent sign, Plus sign, Equals sign, Underscore, Ellipsis, Backslash, Caret, Tilde, Square brackets, Curly brackets, Bullet point, Minus sign, Greater than
+at 70: 0
+gems: Interrobang, Pilcrow, Manicule, Asterism, Guillemets
+lures: 
+
+== 929 | x2_lit | Name a figure of speech or a writing technique (like "simile")
+1-3: Simile, Metaphor, Alliteration
+4-10: Onomatopoeia, Personification, Hyperbole, Rhyme, Irony, Idiom, Pun
+11-30: Foreshadowing, Oxymoron, Imagery, Symbolism, Repetition, Flashback, Sarcasm, Rhetorical question, Analogy, Allusion, Theme, Cliche, Assonance, Satire, Euphemism, Paradox, Dialogue, Rhythm, Tone, Mood
+at 70: 0
+gems: Zeugma, Paraprosdokian, Tmesis, Kenning, Chiasmus, Aposiopesis
+lures: 
+
+== 930 | x2_grammar | Name a grammar word (like "noun")
+1-3: Noun, Verb, Adjective
+4-10: Adverb, Pronoun, Sentence, Preposition, Conjunction, Subject, Plural
+11-30: Tense, Vowel, Consonant, Comma, Paragraph, Capital letter, Syllable, Predicate, Proper noun, Period, Article, Interjection, Singular, Prefix, Suffix, Object, Clause, Phrase, Synonym, Antonym
+at 70: 0
+gems: Fronted adverbial, Schwa, Gerundive, Aorist, Clitic, Linking verb
+lures: 
+
+== 931 | x2_portmanteau | Name a blended word (a portmanteau, like "brunch")
+1-3: Brunch, Smog, Spork
+4-10: Motel, Hangry, Emoji, Podcast, Internet, Blog, Pokemon
+11-30: Frenemy, Labradoodle, Staycation, Email, Glamping, Chillax, Mockumentary, Sitcom, Bromance, Webinar, Cheeseburger, Jeggings, Cronut, Brexit, Ginormous, Cosplay, Guesstimate, Infomercial, Turducken, Cockapoo
+at 70: 0
+gems: Mizzle, Slithy, Chortle, Gerrymander, Stagflation, Knork
+lures: 
+
+== 932 | x2_silent | Name a word with a silent letter (like "knee")
+1-3: Knee, Knife, Know
+4-10: Knight, Write, Lamb, Island, Climb, Hour, Thumb
+11-30: Castle, Listen, Wrong, Knock, Ghost, Comb, Honest, Sword, Wednesday, Walk, Talk, Wrist, Half, Gnome, Knot, Answer, Doubt, Autumn, Pterodactyl, Psychology
+at 70: 0
+gems: Ptarmigan, Phlegm, Victual, Indict, Viscount, Chthonic
+lures: 
+
+== 933 | x2_british | Name a British word that Americans say differently (like "lorry")
+1-3: Lorry, Biscuit, Chips
+4-10: Crisps, Lift, Flat, Football, Rubbish, Loo, Boot
+11-30: Trousers, Queue, Mum, Petrol, Jumper, Nappy, Holiday, Sweets, Bin, Mate, Trainers, Pavement, Torch, Bonnet, Cheers, Bloody, Fortnight, Autumn, Rubber, Telly
+at 70: 0
+gems: Plimsolls, Cagoule, Ironmonger, Lay-by, Chinwag, Skirting board
+lures: 
+
+== 934 | x2_texting | Name a texting or internet abbreviation (like "LOL")
+1-3: LOL, OMG, BRB
+4-10: IDK, BTW, TBH, LMAO, BFF, TTYL, SMH
+11-30: IMO, JK, ILY, FYI, NVM, OMW, ROFL, IDC, WYD, GTG, IKR, THX, NP, TMI, RN, FR, GG, AFK, DM, IRL
+at 70: 0
+gems: TANSTAAFL, LYLAS, TTFN, YMMV, SWAK, GMTA
+lures: 
+
+== 935 | x2_dvillains | Name a Disney villain
+1-3: Scar, Ursula, Maleficent
+4-10: Cruella de Vil, Jafar, Captain Hook, Evil Queen, Gaston, Hades, Queen of Hearts
+11-30: Mother Gothel, Dr. Facilier, Lady Tremaine, Hans, Yzma, Shere Khan, Hopper, Syndrome, Lotso, Sid, Randall, Ernesto de la Cruz, Zurg, Shan Yu, Frollo, Te Ka, Governor Ratcliffe, Stromboli, Clayton, Chernabog
+at 70: 0
+gems: Madam Mim, Horned King, Alameda Slim, Percival McLeach, Amos Slade
+lures: 
+
+== 936 | x2_dprincess | Name a Disney princess or a Disney heroine
+1-3: Cinderella, Ariel, Belle
+4-10: Elsa, Snow White, Moana, Rapunzel, Jasmine, Mulan, Tiana
+11-30: Aurora, Anna, Pocahontas, Merida, Raya, Mirabel, Tinker Bell, Alice, Minnie Mouse, Nala, Esmeralda, Megara, Wendy, Lilo, Jane, Vanellope, Elena, Sofia, Kida, Asha
+at 70: 0
+gems: Eilonwy, Olivia Flaversham, Captain Amelia, Nakoma, Faline
+lures: 
+
+== 937 | x2_cartoons | Name a cartoon TV series
+1-3: SpongeBob SquarePants, The Simpsons, Tom and Jerry
+4-10: Scooby-Doo, Looney Tunes, Bluey, Phineas and Ferb, Family Guy, Peppa Pig, Paw Patrol
+11-30: Pokemon, Avatar The Last Airbender, Gravity Falls, Adventure Time, Teen Titans Go!, The Amazing World of Gumball, Rick and Morty, Regular Show, The Fairly OddParents, Mickey Mouse Clubhouse, Dora the Explorer, The Flintstones, Rugrats, Arthur, Steven Universe, The Powerpuff Girls, Dragon Ball Z, Naruto, The Loud House, Kim Possible
+at 70: 0
+gems: Over the Garden Wall, Infinity Train, Pepper Ann, Hilda, ChalkZone, Top Cat
+lures: 
+
+== 938 | x2_kidsbooks | Name a famous children's book or picture book
+1-3: The Cat in the Hat, The Very Hungry Caterpillar, Green Eggs and Ham
+4-10: Where the Wild Things Are, Goodnight Moon, Charlotte's Web, Harry Potter, Diary of a Wimpy Kid, The Giving Tree, Winnie-the-Pooh
+11-30: If You Give a Mouse a Cookie, Brown Bear, Brown Bear, What Do You See?, The Lorax, Magic Tree House, Dog Man, Captain Underpants, Charlie and the Chocolate Factory, The Gruffalo, Matilda, Where the Sidewalk Ends, Curious George, Chicka Chicka Boom Boom, The Rainbow Fish, Alice in Wonderland, Peter Rabbit, The Polar Express, Junie B. Jones, Corduroy, The BFG, Oh, the Places You'll Go!
+at 70: 0
+gems: Stig of the Dump, Millions of Cats, Caps for Sale, Handa's Surprise, The Hundred Dresses, Esio Trot
+lures: 
+
+== 939 | x2_authors | Name a famous author or poet
+1-3: J.K. Rowling, Dr. Seuss, William Shakespeare
+4-10: Roald Dahl, Stephen King, Mark Twain, Charles Dickens, Rick Riordan, J.R.R. Tolkien, Jane Austen
+11-30: Edgar Allan Poe, Jeff Kinney, Dav Pilkey, Agatha Christie, Ernest Hemingway, George Orwell, Suzanne Collins, C.S. Lewis, Harper Lee, Maya Angelou, R.L. Stine, F. Scott Fitzgerald, John Green, Shel Silverstein, Judy Blume, Eric Carle, Beverly Cleary, Robert Frost, Emily Dickinson, Homer
+at 70: 0
+gems: Basho, Li Bai, Sappho, Zora Neale Hurston, Tui T. Sutherland, Astrid Lindgren
+lures: 
+
+== 940 | x2_nursery | Name a nursery rhyme or a children's song
+1-3: Twinkle, Twinkle, Little Star, Humpty Dumpty, Old MacDonald Had a Farm
+4-10: Mary Had a Little Lamb, Baa, Baa, Black Sheep, The Wheels on the Bus, Itsy Bitsy Spider, Row, Row, Row Your Boat, Jack and Jill, Ring Around the Rosie
+11-30: London Bridge Is Falling Down, Baby Shark, Hickory Dickory Dock, Head, Shoulders, Knees and Toes, If You're Happy and You Know It, ABC Song, Three Blind Mice, Little Miss Muffet, Rock-a-bye Baby, Hey Diddle Diddle, Five Little Monkeys, Pat-a-Cake, This Little Piggy, Happy Birthday, B-I-N-G-O, Yankee Doodle, Pop Goes the Weasel, Little Bo-Peep, I'm a Little Teapot, The Hokey Pokey
+at 70: 0
+gems: Solomon Grundy, Bobby Shafto, I Had a Little Nut Tree, For Want of a Nail, Wee Willie Winkie, Diddle Diddle Dumpling
+lures: 
+
+== 941 | x2_xmassongs | Name a Christmas song or carol
+1-3: Jingle Bells, Rudolph the Red-Nosed Reindeer, All I Want for Christmas Is You
+4-10: Silent Night, Frosty the Snowman, Santa Claus Is Comin' to Town, Deck the Halls, We Wish You a Merry Christmas, Last Christmas, Feliz Navidad
+11-30: Jingle Bell Rock, White Christmas, Let It Snow, Rockin' Around the Christmas Tree, The Twelve Days of Christmas, Joy to the World, It's Beginning to Look a Lot Like Christmas, Winter Wonderland, O Holy Night, Little Drummer Boy, Santa Baby, Have Yourself a Merry Little Christmas, The Christmas Song, O Christmas Tree, Away in a Manger, It's the Most Wonderful Time of the Year, Hark! The Herald Angels Sing, You're a Mean One, Mr. Grinch, I Saw Mommy Kissing Santa Claus, Sleigh Ride
+at 70: 0
+gems: Gaudete, Huron Carol, Riu Riu Chiu, Personent Hodie, Coventry Carol, Suzy Snowflake
+lures: 
+
+== 942 | x2_xmasmovies | Name a Christmas or holiday movie
+1-3: Home Alone, Elf, The Grinch
+4-10: The Polar Express, A Christmas Story, Rudolph the Red-Nosed Reindeer, Frosty the Snowman, The Nightmare Before Christmas, Home Alone 2, A Charlie Brown Christmas
+11-30: It's a Wonderful Life, The Santa Clause, A Christmas Carol, Miracle on 34th Street, National Lampoon's Christmas Vacation, Klaus, Die Hard, Jingle All the Way, The Muppet Christmas Carol, Arthur Christmas, Love Actually, Christmas with the Kranks, Fred Claus, Scrooged, White Christmas, The Christmas Chronicles, Four Christmases, Santa Claus Is Comin' to Town, Mickey's Christmas Carol, The Holiday
+at 70: 0
+gems: Emmet Otter's Jug-Band Christmas, Rare Exports, Tokyo Godfathers, Nestor, the Long-Eared Christmas Donkey, The Shop Around the Corner
+lures: 
+
+== 943 | x2_seuss | Name a Dr. Seuss book or character
+1-3: The Cat in the Hat, The Grinch, The Lorax
+4-10: Green Eggs and Ham, Horton, Thing 1 and Thing 2, Sam-I-Am, One Fish, Two Fish, Red Fish, Blue Fish, Oh, the Places You'll Go!, Hop on Pop
+11-30: Cindy Lou Who, Fox in Socks, Max, The Whos, Yertle the Turtle, The Sneetches, Horton Hatches the Egg, The Once-ler, Dr. Seuss's ABC, The Foot Book, Mr. Brown Can Moo! Can You?, There's a Wocket in My Pocket!, The Cat in the Hat Comes Back, Ten Apples Up on Top!, Bartholomew Cubbins, If I Ran the Zoo, And to Think That I Saw It on Mulberry Street, The Butter Battle Book, Go, Dog. Go!, Are You My Mother?
+at 70: 0
+gems: The Zax, Thidwick the Big-Hearted Moose, Gertrude McFuzz, Sylvester McMonkey McBean, McElligot's Pool, Zizzer-Zazzer-Zuzz
+lures: 
+
+== 944 | x2_dahl | Name a Roald Dahl book or character
+1-3: Charlie and the Chocolate Factory, Willy Wonka, The BFG
+4-10: Matilda, James and the Giant Peach, Fantastic Mr Fox, The Witches, Charlie Bucket, Oompa-Loompas, The Twits
+11-30: Augustus Gloop, Veruca Salt, Violet Beauregarde, Mike Teavee, Grandpa Joe, Miss Trunchbull, George's Marvellous Medicine, Sophie, The Enormous Crocodile, Danny the Champion of the World, Miss Honey, Charlie and the Great Glass Elevator, Esio Trot, The Grand High Witch, The Giraffe and the Pelly and Me, Revolting Rhymes, The Magic Finger, Boy, Aunt Sponge, Bruce Bogtrotter
+at 70: 0
+gems: The Vicar of Nibbleswicke, Roly-Poly Bird, Vermicious Knids, Fleshlumpeater, Muggle-Wump, Frobscottle
+lures: 
+
+== 945 | x2_muppets | Name a character from Sesame Street or The Muppets
+1-3: Elmo, Kermit the Frog, Big Bird
+4-10: Cookie Monster, Miss Piggy, Oscar the Grouch, Bert, Ernie, Grover, Fozzie Bear
+11-30: Count von Count, Gonzo, Animal, Abby Cadabby, Snuffleupagus, Swedish Chef, Beaker, Zoe, Rowlf, Statler and Waldorf, Rosita, Telly, Scooter, Rizzo the Rat, Dr. Bunsen Honeydew, Prairie Dawn, Pepe the King Prawn, Sam the Eagle, Julia, Dr. Teeth
+at 70: 0
+gems: Lew Zealand, Uncle Deadly, Marvin Suggs, Roosevelt Franklin, Sherlock Hemlock, Don Music
+lures: 
+
+== 946 | x2_looney | Name a Looney Tunes or Hanna-Barbera cartoon character
+1-3: Bugs Bunny, Daffy Duck, Tweety
+4-10: Scooby-Doo, Porky Pig, Sylvester, Road Runner, Wile E. Coyote, Tom, Jerry
+11-30: Taz, Elmer Fudd, Shaggy, Fred Flintstone, Yogi Bear, Lola Bunny, Marvin the Martian, Speedy Gonzales, Yosemite Sam, Foghorn Leghorn, Pepe Le Pew, Velma, Daphne, Barney Rubble, Wilma Flintstone, George Jetson, Boo-Boo, Scrappy-Doo, Granny, Dino
+at 70: 0
+gems: Michigan J. Frog, Gossamer, Hippety Hopper, Touché Turtle, Squiddly Diddly, Blacque Jacque Shellacque
+lures: 
+
+== 947 | x2_norse | Name a god, creature or place from Norse mythology
+1-3: Thor, Loki, Odin
+4-10: Valhalla, Asgard, Freya, Hela, Valkyrie, Mjolnir, Fenrir
+11-30: Ragnarok, Heimdall, Yggdrasil, Balder, Frigg, Tyr, Midgard, Jormungandr, Bifrost, Sif, Giants, Dwarves, Elves, Sleipnir, Freyr, Jotunheim, Troll, Kraken, Njord, Vikings
+at 70: 0
+gems: Ratatoskr, Naglfar, Gullinbursti, Audhumla, Gleipnir, Hlidskjalf
+lures: 
+
+== 948 | x2_egypt | Name an Egyptian god, pharaoh or famous thing from ancient Egypt
+1-3: Tutankhamun, Cleopatra, Ra
+4-10: Anubis, Pyramids, Sphinx, Mummy, Osiris, Isis, Horus
+11-30: Pharaoh, Nile, Hieroglyphics, Ramses, Set, Nefertiti, Bastet, Thoth, Sarcophagus, Ankh, Scarab, Papyrus, Rosetta Stone, Valley of the Kings, Hathor, Sobek, Eye of Horus, Khufu, Hatshepsut, Akhenaten
+at 70: 0
+gems: Ammit, Bennu, Sobekneferu, Senet, Taweret, Nilometer
+lures: 
+
+== 949 | x2_robots | Name a famous robot, android or computer from a movie, show or game
+1-3: WALL-E, R2-D2, C-3PO
+4-10: Optimus Prime, Terminator, Baymax, Bumblebee, BB-8, EVE, Iron Giant
+11-30: Megatron, Ultron, Jarvis, Vision, Bender, Rosie the Robot, Mega Man, Robocop, HAL 9000, Data, Siri, Alexa, M3GAN, Cyborg, Sonny, Chappie, GLaDOS, Roz, Plankton's Karen, Astro Boy
+at 70: 0
+gems: Tik-Tok, Maria, Gort, GERTY, Marvin the Paranoid Android, Orac
+lures: 
+
+== 950 | x2_pets | Name a famous dog or cat from a cartoon, movie, book or game
+1-3: Scooby-Doo, Snoopy, Garfield
+4-10: Bluey, Clifford, Pluto, Tom, Goofy, Hello Kitty, Lassie
+11-30: Cat in the Hat, Brian Griffin, Odie, Sylvester, Puss in Boots, Marshall, Chase, Bolt, Toto, Cheshire Cat, Beethoven, Air Bud, Lady, Tramp, Bingo, Santa's Little Helper, Simba, Dug, Courage, Marie
+at 70: 0
+gems: Asta, Scarface Claw, Dogmatix, Bagpuss, Wishbone, Jonesy
+lures: 
+
+== 951 | x2_singers | Name a famous solo singer or rapper
+1-3: Taylor Swift, Beyonce, Drake
+4-10: Michael Jackson, Ariana Grande, Justin Bieber, Billie Eilish, Ed Sheeran, Rihanna, Eminem
+11-30: Elvis Presley, Olivia Rodrigo, Bruno Mars, Lady Gaga, Adele, Kendrick Lamar, The Weeknd, Harry Styles, Sabrina Carpenter, Kanye West, Travis Scott, Dua Lipa, Katy Perry, Shakira, Post Malone, Selena Gomez, Bad Bunny, Madonna, Whitney Houston, Miley Cyrus
+at 70: 0
+gems: Lata Mangeshkar, Celia Cruz, Enya, Sam Cooke, Roy Orbison, Arijit Singh
+lures: 
+
+== 952 | x2_phobias | Name a phobia (the fear or its fancy name)
+1-3: Arachnophobia, Claustrophobia, Heights
+4-10: The dark, Snakes, Clowns, Agoraphobia, Germs, Flying, Needles
+11-30: Holes, Water, Xenophobia, Homophobia, Thunder, Dogs, Blood, Public speaking, Death, Social phobia, Dentists, Insects, The ocean, Being alone, Vomiting, The number 13, Technophobia, Long words, Ghosts, Fire
+at 70: 0
+gems: Arachibutyrophobia, Koumpounophobia, Anatidaephobia, Xanthophobia, Gephyrophobia, Turophobia
+lures: 
+
+== 953 | x2_ologists | Name a kind of scientist (like "biologist")
+1-3: Biologist, Chemist, Physicist
+4-10: Astronomer, Geologist, Marine biologist, Zoologist, Paleontologist, Archaeologist, Meteorologist
+11-30: Botanist, Astronaut, Psychologist, Doctor, Engineer, Mathematician, Astrophysicist, Ecologist, Computer scientist, Microbiologist, Geneticist, Neuroscientist, Volcanologist, Entomologist, Oceanographer, Anthropologist, Rocket scientist, Mad scientist, Epidemiologist, Forensic scientist
+at 70: 0
+gems: Tribologist, Myrmecologist, Taphonomist, Dendrochronologist, Selenologist, Palynologist
+lures: 
+
+== 954 | x2_particles | Name a tiny particle or something found inside an atom
+1-3: Electron, Proton, Neutron
+4-10: Atom, Nucleus, Molecule, Quark, Photon, Neutrino, Ion
+11-30: Higgs boson, Positron, Antimatter, Boson, Gluon, Electron shell, Isotope, Muon, Alpha particle, Beta particle, Up quark, Down quark, Lepton, Hadron, Electron cloud, Gamma ray, Tachyon, Graviton, Dark matter, Cell
+at 70: 0
+gems: Strangelet, Glueball, Pentaquark, Skyrmion, Magnon, Dropleton
+lures: 
+
+== 955 | x2_laws | Name a famous law, theory or equation in science
+1-3: Gravity, E=mc2, Theory of relativity
+4-10: Evolution, Newton's laws of motion, Big Bang, Pythagorean theorem, F=ma, Newton's third law, Quantum mechanics
+11-30: String theory, Atomic theory, Plate tectonics, Cell theory, Germ theory, Laws of thermodynamics, Conservation of energy, Conservation of mass, Ohm's law, Murphy's law, Heliocentrism, Chaos theory, Boyle's law, Periodic law, Archimedes' principle, Schrodinger's cat, Law of inertia, Hooke's law, Kepler's laws, Heisenberg's uncertainty principle
+at 70: 0
+gems: Stigler's law, Titius-Bode law, Red Queen hypothesis, Noether's theorem, Bergmann's rule, Olbers' paradox
+lures: 
+
+== 956 | x2_deepsky | Name a galaxy, nebula, black hole or other object far out in space
+1-3: Milky Way, Andromeda, Black hole
+4-10: Orion Nebula, Crab Nebula, Sagittarius A*, Pillars of Creation, Supernova, Large Magellanic Cloud, Whirlpool Galaxy
+11-30: Horsehead Nebula, Sombrero Galaxy, Triangulum Galaxy, Quasar, Pulsar, Pleiades, Small Magellanic Cloud, Neutron star, Helix Nebula, Ring Nebula, M87, Carina Nebula, Cat's Eye Nebula, Cartwheel Galaxy, Wormhole, White dwarf, Red giant, Nebula, Galaxy, Cygnus X-1
+at 70: 0
+gems: Hoag's Object, Hanny's Voorwerp, Bootes Void, Boomerang Nebula, TON 618, Great Attractor
+lures: 
+
+== 957 | x2_comets | Name a comet, an asteroid, a meteor shower or a dwarf planet
+1-3: Halley's Comet, Pluto, Ceres
+4-10: Perseids, Hale-Bopp, Eris, Leonids, Vesta, Geminids, Oumuamua
+11-30: Bennu, Apophis, Makemake, Haumea, Chicxulub, Asteroid belt, Shoemaker-Levy 9, NEOWISE, Orionids, Kuiper Belt, Lyrids, Sedna, Quadrantids, Pallas, Eros, Tunguska, Comet Hyakutake, Ryugu, Psyche, Encke's Comet
+at 70: 0
+gems: Cruithne, Kamo'oalewa, Arrokoth, Dinkinesh, Chariklo, Hoba meteorite
+lures: 
+
+== 958 | x2_eyeear | Name a part of the eye, the ear, the nose or the mouth
+1-3: Pupil, Tongue, Teeth
+4-10: Iris, Eardrum, Retina, Lens, Cornea, Eyelid, Eyelash
+11-30: Nostril, Lips, Earlobe, Gums, Optic nerve, Taste buds, Cochlea, Ear canal, Eyebrow, Uvula, Molar, Tonsils, Canine, Tear duct, Sclera, Bridge, Incisor, Roof of the mouth, Septum, Jaw
+at 70: 0
+gems: Philtrum, Tapetum lucidum, Organ of Corti, Tragus, Otoliths, Vomer
+lures: 
+
+== 959 | x2_houseplants | Name a houseplant or a succulent
+1-3: Cactus, Aloe vera, Succulent
+4-10: Fern, Spider plant, Snake plant, Orchid, Monstera, Venus flytrap, Bonsai
+11-30: Ivy, Pothos, Peace lily, Bamboo, Jade plant, Fiddle-leaf fig, Rubber plant, Poinsettia, African violet, Air plant, Palm, Philodendron, Basil, ZZ plant, Christmas cactus, Money tree, Lavender, Hens and chicks, Echeveria
+at 70: 0
+gems: Lithops, Terrarium moss, Kokedama, Sensitive plant, String of dolphins, Staghorn fern
+lures: 
+
+== 960 | x2_poisonplants | Name a poisonous or dangerous plant
+1-3: Poison ivy, Venus flytrap, Poison oak
+4-10: Cactus, Deadly nightshade, Stinging nettle, Hemlock, Poison sumac, Foxglove, Mistletoe
+11-30: Oleander, Holly, Poinsettia, Death cap, Wolfsbane, Giant hogweed, Rhubarb leaves, Thorn bush, Lily of the valley, Castor bean, Ivy, Yew, Tobacco, Daffodil, Manchineel, Mushroom, Fly agaric, Azalea, Hydrangea, Lily
+at 70: 0
+gems: Gympie-gympie, Sandbox tree, Hemlock water-dropwort, Upas tree, Calabar bean
+lures: 
+
+== 961 | x2_crops | Name a crop that farmers grow
+1-3: Corn, Wheat, Rice
+4-10: Potatoes, Soybeans, Cotton, Tomatoes, Carrots, Apples, Barley
+11-30: Sugarcane, Oats, Pumpkins, Lettuce, Hay, Strawberries, Beans, Coffee, Sunflowers, Onions, Grapes, Peanuts, Tobacco, Cabbage, Oranges, Bananas, Tea, Cocoa, Rye, Alfalfa
+at 70: 0
+gems: Enset, Fonio, Mangelwurzel, Ulluco, Henequen, Einkorn
+lures: 
+
+== 962 | x2_keys | Name a key on a computer keyboard
+1-3: Enter, Space bar, Shift
+4-10: Backspace, Caps Lock, Delete, Tab, Escape, Control, Alt
+11-30: Arrow keys, Windows key, Command, F1, Home, End, Function, Page Up, Page Down, Print Screen, Insert, Num Lock, F5, F12, F11, F4, A, W, Q, E
+at 70: 0
+gems: SysRq, Scroll Lock, Compose, Muhenkan, Alt Gr, Any key
+lures: 
+
+== 963 | x2_filetypes | Name a kind of computer file or file extension (like PDF)
+1-3: PDF, JPEG, PNG
+4-10: MP3, MP4, GIF, Word document, ZIP, TXT, EXE
+11-30: HTML, PowerPoint, Excel, MOV, WAV, CSV, SVG, Google Doc, JS, PY, CSS, WEBP, APK, ISO, AVI, RAR, PSD, JSON, XML, BMP
+at 70: 0
+gems: DJVU, NFO, TGA, AMR, PCX, DIZ
+lures: 
+
+== 964 | x2_coding | Name a word from computer programming (like "loop")
+1-3: Loop, Variable, Function
+4-10: Code, Bug, If statement, String, Array, Algorithm, Debug
+11-30: Boolean, Integer, Class, Object, Python, Java, Syntax, While loop, For loop, Print, Input, Output, Compile, HTML, Binary, Data, Program, Error, Comment, Database
+at 70: 0
+gems: Heisenbug, Quine, Nybble, Thunk, Shebang, Yak shaving
+lures: 
+
+== 965 | x2_software | Name a computer program, an operating system or a web browser
+1-3: Google Chrome, Windows, Microsoft Word
+4-10: Safari, macOS, Minecraft, Firefox, Google, Microsoft Edge, Excel
+11-30: PowerPoint, Linux, Android, iOS, Photoshop, Internet Explorer, Google Docs, Zoom, Roblox, Fortnite, Discord, Spotify, ChromeOS, Scratch, YouTube, Steam, Paint, Notepad, Opera, ChatGPT
+at 70: 0
+gems: TempleOS, HyperCard, Kid Pix, BeOS, Lotus 1-2-3, Mosaic
+lures: 
+
+== 966 | x2_engines | Name a kind of engine, motor or power station
+1-3: Car engine, Jet engine, Steam engine
+4-10: Electric motor, Rocket engine, Diesel engine, V8, Nuclear power plant, Wind turbine, Solar panel
+11-30: Hydroelectric dam, Coal power plant, Turbine, V6, Hybrid, Turbo, Battery, Generator, Lawnmower engine, Four-stroke, Natural gas power plant, Geothermal, Search engine, Outboard motor, Rotary engine, V12, Hydrogen fuel cell, Tidal power, Train engine, Fire engine
+at 70: 0
+gems: Deltic, Pelton wheel, Hit-and-miss engine, Aerospike, Newcomen engine, Hot bulb engine
+lures: 
+
+== 967 | x2_tennis | Name a tennis word
+1-3: Serve, Love, Racket
+4-10: Ace, Deuce, Net, Set, Match, Forehand, Backhand
+11-30: Volley, Court, Ball, Advantage, Fault, Double fault, Game, Rally, Baseline, Tiebreak, Match point, Let, Lob, Grand Slam, Umpire, Smash, Break point, Slice, Topspin, Doubles
+at 70: 1
+gems: Bagel, Foot fault, Tramlines, Golden set, Half volley
+lures: 
+
+== 968 | x2_golf | Name a golf word
+1-3: Hole, Birdie, Par
+4-10: Putt, Club, Tee, Bogey, Eagle, Green, Caddie
+11-30: Hole in one, Fairway, Driver, Fore, Bunker, Swing, Putter, Iron, Rough, Handicap, Golf cart, Flag, Ball, Albatross, Wedge, Drive, Chip, Mulligan, Course, Hazard
+at 70: 0
+gems: Condor, Dogleg, Yips, Shank, Gimme, Divot
+lures: 
+
+== 969 | x2_football | Name an American football word
+1-3: Touchdown, Quarterback, Field goal
+4-10: Tackle, Fumble, Interception, Punt, End zone, First down, Sack
+11-30: Huddle, Kickoff, Down, Pass, Hail Mary, Safety, Blitz, Snap, Linebacker, Wide receiver, Running back, Offside, Holding, Super Bowl, Yard, Helmet, Extra point, Line of scrimmage, Two-point conversion, Penalty
+at 70: 2
+gems: Flea flicker, Intentional grounding, Encroachment, Audible, Touchback
+lures: 
+
+== 970 | x2_hockey | Name an ice hockey word
+1-3: Puck, Stick, Goal
+4-10: Goalie, Penalty box, Ice, Skates, Rink, Check, Power play
+11-30: Slap shot, Zamboni, Hat trick, Icing, Face-off, Fight, Offside, Net, Stanley Cup, Assist, Period, Helmet, Blue line, Penalty, Defenseman, Center, Winger, Overtime, Shootout
+at 70: 0
+gems: Five-hole, Deke, One-timer, Top shelf, Poke check
+lures: 
+
+== 971 | x2_gym | Name a gymnastics move or event
+1-3: Cartwheel, Backflip, Handstand
+4-10: Balance beam, Vault, Floor, Somersault, Uneven bars, Splits, Rings
+11-30: Back handspring, Round-off, Pommel horse, Front flip, High bar, Parallel bars, Backbend, Handspring, Trampoline, Tumbling, Twist, Walkover, Bridge, Tuck, Dismount
+at 70: 0
+gems: Yurchenko, Iron cross, Produnova, Planche, Biles, Kip
+lures: 
+
+== 972 | x2_tricks | Name a skateboard or snowboard trick
+1-3: Ollie, Kickflip, Grind
+4-10: 360, Heelflip, Backflip, Wheelie, Rail slide, Flip, Shove-it
+11-30: 900, Half-pipe, Grab, 720, 540, 180, Tre flip, Nollie, Frontflip, Jump, McTwist, Drop in, 1080, Indy, Fakie
+at 70: 0
+gems: Stalefish, Benihana, Darkslide, No comply, Christ air
+lures: 
+
+== 973 | x2_swim | Name a swimming or diving word
+1-3: Freestyle, Backstroke, Breaststroke
+4-10: Butterfly, Dive, Lane, Goggles, Pool, Lap, Stroke
+11-30: Kick, Relay, Cannonball, Belly flop, Medley, Float, Swim cap, Diving board, Lifeguard, Doggy paddle, Flip turn, Kickboard, Treading water, Deep end, Shallow end, Platform, Starting block
+at 70: 0
+gems: Rip entry, Armstand, Sculling, Pull buoy, Sidestroke
+lures: 
+
+== 974 | x2_races | Name a famous race or sporting event
+1-3: Olympics, Super Bowl, World Cup
+4-10: Tour de France, Indy 500, Boston Marathon, Kentucky Derby, Daytona 500, Wimbledon, World Series
+11-30: Monaco Grand Prix, NBA Finals, Stanley Cup, New York Marathon, March Madness, The Masters, Winter Olympics, Le Mans, Iditarod, US Open, Ironman, London Marathon, Champions League, 100 metres
+at 70: 0
+gems: Palio, Paris-Roubaix, Marathon des Sables, Baja 1000, Isle of Man TT
+lures: 
+
+== 975 | x2_positions | Name a position on a sports team
+1-3: Quarterback, Goalie, Pitcher
+4-10: Point guard, Catcher, Striker, Center, Defender, Shortstop, Midfielder
+11-30: Forward, Linebacker, Wide receiver, First base, Running back, Captain, Small forward, Power forward, Shooting guard, Outfielder, Kicker, Second base, Third base, Winger, Tight end, Guard, Safety, Left field, Right field, Center field
+at 70: 1
+gems: Libero, Coxswain, Long snapper, Scrum-half, Skip, Wicketkeeper
+lures: 
+
+== 976 | x2_chess | Name a chess or checkers word
+1-3: Checkmate, King, Queen
+4-10: Pawn, Check, Knight, Bishop, Rook, Board, Stalemate
+11-30: King me, Jump, Draw, Move, Capture, Opening, Grandmaster, Promotion, En passant, Gambit, Piece, Square, White, Black, Resign, Clock, Blunder
+at 70: 0
+gems: Zugzwang, Zwischenzug, Fianchetto, Smothered mate, Touch-move
+lures: 
+
+== 977 | x2_fabric | Name a fabric or material clothes are made from
+1-3: Cotton, Silk, Wool
+4-10: Polyester, Denim, Leather, Nylon, Linen, Velvet, Satin
+11-30: Spandex, Cashmere, Fleece, Lace, Suede, Flannel, Rayon, Corduroy, Fur, Tweed, Canvas
+at 70: 0
+gems: Seersucker, Gabardine, Boucle, Organza, Chambray, Chenille
+lures: 
+
+== 978 | x2_bags | Name a type of bag
+1-3: Backpack, Purse, Tote
+4-10: Plastic bag, Paper bag, Suitcase, Duffel bag, Lunch bag, Trash bag, Fanny pack
+11-30: Gym bag, Sleeping bag, Shopping bag, Messenger bag, Briefcase, Clutch, Ziploc, Crossbody, Diaper bag, Tea bag, Punching bag, Bean bag
+at 70: 0
+gems: Bindle, Minaudiere, Pannier, Toiletry bag, Carpet bag, Haversack
+lures: 
+
+== 979 | x2_jewelry | Name a piece of jewelry
+1-3: Necklace, Ring, Bracelet
+4-10: Earrings, Watch, Anklet, Pendant, Chain, Brooch, Nose ring
+11-30: Tiara, Engagement ring, Wedding ring, Choker, Charm bracelet, Locket, Crown, Bangle, Cufflinks, Hoops, Studs, Toe ring
+at 70: 0
+gems: Torc, Chatelaine, Claddagh ring, Lariat, Cameo, Maang tikka
+lures: 
+
+== 980 | x2_hair | Name a hairstyle or haircut
+1-3: Ponytail, Braids, Bun
+4-10: Mullet, Bob, Pigtails, Buzz cut, Mohawk, Afro, Bangs
+11-30: Fade, Perm, Dreadlocks, Cornrows, Crew cut, Pixie cut, Curls, Man bun, Messy bun, Bald, Layers, Undercut, Bowl cut, French braid, Comb-over, Pompadour, Mop top, Beehive, Top knot
+at 70: 0
+gems: Tonsure, Victory rolls, Chignon, Liberty spikes, Bantu knots, Pageboy
+lures: 
+
+== 981 | x2_patterns | Name a pattern you'd see on clothes or wallpaper
+1-3: Stripes, Polka dots, Plaid
+4-10: Floral, Checkered, Camouflage, Paisley, Leopard print, Zigzag, Tie-dye
+11-30: Zebra print, Argyle, Houndstooth, Gingham, Pinstripe, Hearts, Stars
+at 70: 0
+gems: Quatrefoil, Tattersall, Toile, Ikat, Greek key, Fair Isle
+lures: 
+
+== 982 | x2_airport | Name something you see at an airport
+1-3: Plane, Luggage, Security
+4-10: Pilot, Gate, Passport, Runway, Ticket, Baggage claim, Flight attendant
+11-30: Departures board, Check-in, Metal detector, Terminal, Control tower, Escalator, Customs, Duty free, Line, Restaurant, Passengers, Shops, Taxi
+at 70: 0
+gems: Windsock, Jet bridge, De-icer, Tug, Marshal, Pet relief area
+lures: 
+
+== 983 | x2_wedding | Name something you see at a wedding
+1-3: Bride, Cake, Groom
+4-10: Dress, Rings, Flowers, Bridesmaids, Dancing, Priest, Veil
+11-30: Guests, Tuxedo, Best man, Flower girl, Kiss, Photographer, DJ, Champagne, Aisle, Church, Ring bearer, Groomsmen, Vows, Gifts, Food
+at 70: 0
+gems: Chuppah, Boutonniere, Mandap, Unity candle, Receiving line, Garter
+lures: 
+
+== 984 | x2_sharp | Name something sharp
+1-3: Knife, Scissors, Needle
+4-10: Sword, Razor, Glass, Pencil, Thorn, Teeth, Pin
+11-30: Nail, Blade, Claws, Axe, Cactus, Tack, Saw, Spear, Arrow, Dagger, Fork, Spike, Cheese
+at 70: 0
+gems: Obsidian, Awl, Sea urchin, Shuriken, Mind, Can lid
+lures: 
+
+== 985 | x2_spins | Name something that spins
+1-3: Top, Wheel, Fan
+4-10: Earth, Fidget spinner, Merry-go-round, Tornado, Washing machine, Ballerina, Record
+11-30: Propeller, Dryer, Windmill, Ferris wheel, Helicopter, Drill, Tire, Blender, Yo-yo, Pinwheel, Dreidel, Beyblade, Clock hands, Roulette wheel, Ball
+at 70: 0
+gems: Anemometer, Pulsar, Lazy Susan, Dervish, Centrifuge, Lathe
+lures: 
+
+== 986 | x2_collect | Name something people collect
+1-3: Stamps, Coins, Cards
+4-10: Rocks, Shells, Comics, Dolls, Shoes, Books, Toys
+11-30: Stickers, Art, Records, Cars, Antiques, Funko Pops, Magnets, Figurines, Bottle caps, Legos, Postcards, Keychains, Autographs, Watches, Mugs, Hot Wheels, Pins, Snow globes, Butterflies, Stuffed animals
+at 70: 1
+gems: Thimbles, Pez dispensers, Sea glass, Sugar packets, Meteorites, Matchbooks
+lures: 
+
+== 987 | x2_surnames | Name a common last name
+1-3: Smith, Johnson, Williams
+4-10: Brown, Jones, Garcia, Miller, Davis, Rodriguez, Martinez
+11-30: Lee, Wilson, Anderson, Taylor, Thomas, Jackson, Lopez, Hernandez, Moore, Martin, White, Gonzalez, Clark, Nguyen, Kim, Patel, Walker, Harris, Lewis, Robinson
+at 70: 0
+gems: Ivanov, Sato, Rossi, Muller, Tanaka, Das
+lures: 
+
+== 988 | x2_petnames | Name a popular name for a pet
+1-3: Max, Bella, Buddy
+4-10: Luna, Charlie, Spot, Fluffy, Rex, Lucy, Daisy
+11-30: Rocky, Coco, Milo, Fido, Bailey, Shadow, Oreo, Whiskers, Cooper, Duke, Lola, Molly, Teddy, Bear, Simba, Lucky, Ginger, Buster, Rover, Princess
+at 70: 4
+gems: Hachi, Pickles, Waffles, Benji, Ziggy, Otis
+lures: 
+
+== 989 | x2_boats | Name a type of boat or ship
+1-3: Sailboat, Yacht, Canoe
+4-10: Cruise ship, Speedboat, Kayak, Rowboat, Submarine, Ferry, Pirate ship
+11-30: Tugboat, Battleship, Fishing boat, Raft, Jet ski, Pontoon, Cargo ship, Aircraft carrier, Lifeboat, Dinghy, Catamaran, Gondola, Titanic, Houseboat, Paddle boat, Tanker, Barge
+at 70: 0
+gems: Coracle, Felucca, Trireme, Umiak, Sampan, Dhow
+lures: 
+
+== 990 | x2_chairs | Name something you sit on
+1-3: Chair, Couch, Bench
+4-10: Stool, Bed, Floor, Toilet, Bean bag, Swing, Throne
+11-30: Recliner, Rocking chair, Bike, Car seat, Horse, Armchair, Grass, Lap, Desk chair, Bleachers, Cushion, Steps, High chair, Wheelchair
+at 70: 0
+gems: Tuffet, Papasan, Whoopee cushion, Chaise longue, Pew, Adirondack chair
+lures: 

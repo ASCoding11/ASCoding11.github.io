@@ -1,0 +1,46 @@
+list: x2_acronyms
+# Curated answers for the list "x2_acronyms" (bank file l-x2_acronyms.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an acronym or abbreviation people say all the time (like "NASA")
+
+[said]
+LOL
+NASA
+USA
+--- 3
+FBI
+ASAP
+TV
+DIY
+OMG
+CIA
+UFO
+--- 10
+FYI
+BRB
+DNA
+ATM
+PIN
+GPS
+VIP
+RIP
+IDK
+BFF
+PE
+AI
+UK
+WiFi
+CEO
+NFL
+NBA
+PDF
+IQ
+TBH
+--- 30
+
+[gem]
+SNAFU
+QUANGO
+CAPTCHA
+NIMBY
+TASER
+MODEM

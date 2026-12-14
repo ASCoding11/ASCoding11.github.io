@@ -1,0 +1,46 @@
+list: x2_nursery
+# Curated answers for the list "x2_nursery" (bank file l-x2_nursery.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a nursery rhyme or a children's song
+
+[said]
+Twinkle, Twinkle, Little Star
+Humpty Dumpty
+Old MacDonald Had a Farm
+--- 3
+Mary Had a Little Lamb
+Baa, Baa, Black Sheep
+The Wheels on the Bus
+Itsy Bitsy Spider
+Row, Row, Row Your Boat
+Jack and Jill
+Ring Around the Rosie
+--- 10
+London Bridge Is Falling Down
+Baby Shark
+Hickory Dickory Dock
+Head, Shoulders, Knees and Toes
+If You're Happy and You Know It
+ABC Song
+Three Blind Mice
+Little Miss Muffet
+Rock-a-bye Baby
+Hey Diddle Diddle
+Five Little Monkeys
+Pat-a-Cake
+This Little Piggy
+Happy Birthday
+B-I-N-G-O
+Yankee Doodle
+Pop Goes the Weasel
+Little Bo-Peep
+I'm a Little Teapot
+The Hokey Pokey
+--- 30
+
+[gem]
+Solomon Grundy
+Bobby Shafto
+I Had a Little Nut Tree
+For Want of a Nail
+Wee Willie Winkie
+Diddle Diddle Dumpling

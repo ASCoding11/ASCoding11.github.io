@@ -1,0 +1,44 @@
+list: x2_deer
+# Curated answers for the list "x2_deer" (bank file l-x2_deer.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of deer or antelope
+
+[said]
+Reindeer
+Moose
+White-tailed deer
+--- 3
+Gazelle
+Red deer
+Impala
+Wildebeest
+Mule deer
+Springbok
+Antelope
+--- 10
+Roe deer
+Fallow deer
+Kudu
+Oryx
+Eland
+Pronghorn
+Bambi
+Sika deer
+Muntjac
+Blackbuck
+Dik-dik
+Thomson's gazelle
+Waterbuck
+Bongo
+Stag
+Sable antelope
+Nilgai
+Hartebeest
+Addax
+
+[gem]
+Pudu
+Saiga
+Gerenuk
+Hirola
+Dibatag
+Père David's deer

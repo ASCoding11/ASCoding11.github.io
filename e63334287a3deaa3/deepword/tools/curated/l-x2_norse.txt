@@ -1,0 +1,46 @@
+list: x2_norse
+# Curated answers for the list "x2_norse" (bank file l-x2_norse.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a god, creature or place from Norse mythology
+
+[said]
+Thor
+Loki
+Odin
+--- 3
+Valhalla
+Asgard
+Freya
+Hela
+Valkyrie
+Mjolnir
+Fenrir
+--- 10
+Ragnarok
+Heimdall
+Yggdrasil
+Balder
+Frigg
+Tyr
+Midgard
+Jormungandr
+Bifrost
+Sif
+Giants
+Dwarves
+Elves
+Sleipnir
+Freyr
+Jotunheim
+Troll
+Kraken
+Njord
+Vikings
+--- 30
+
+[gem]
+Ratatoskr
+Naglfar
+Gullinbursti
+Audhumla
+Gleipnir
+Hlidskjalf

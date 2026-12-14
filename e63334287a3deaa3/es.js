@@ -642,6 +642,11 @@
     "Tell us ↑": "Cuéntanos ↑",
     "Snakes, sword duels, sports and more.": "Serpientes, duelos de espadas, deportes y más.",
     "Snakes, duels and sports": "Serpientes, duelos y deportes",
+    // the Horror section (computer and phone)
+    "Lights low, sound up: sneak, hide and make it to morning. Alone, or with friends.": "Luces bajas, volumen alto: escápate, escóndete y llega a la mañana. Solo o con amigos.",
+    "Sneak, hide and make it to morning.": "Escápate, escóndete y llega a la mañana.",
+    "Scares in the dark": "Sustos en la oscuridad",
+    "Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey, beach volleyball, a platform fighter and full-length golf on three wild courses.": "Juegos rápidos con sensación de joystick: serpientes, duelos de espadas, un corredor al ritmo de la música, defensa de torres en equipo, un jardín que barrer, una inundación que despejar, básquet uno contra uno, un duelo de tanques, un duelo de lucha para sacar al otro del círculo, hockey de aire, vóley de playa, un juego de lucha de plataformas y golf completo en tres campos salvajes.",
     "A rainy-harbour platformer: stomp, jump, and get past the Tollkeeper.": "Un plataformas en un puerto lluvioso: aplasta, salta y supera al Tollkeeper.",
     "One button, every jump on the beat. Six songs and a level editor.": "Un botón, cada salto al ritmo. Seis canciones y un editor de niveles.",
     "Two runners, two thumbs: the sun below, the moon upside down above.": "Dos corredores, dos pulgares: el sol abajo y la luna cabeza abajo arriba.",

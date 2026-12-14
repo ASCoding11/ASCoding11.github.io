@@ -1,0 +1,31 @@
+list: x2_penguins
+# Curated answers for the list "x2_penguins" (bank file l-x2_penguins.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of penguin, or another bird that lives in the far south
+
+[said]
+Emperor penguin
+King penguin
+Rockhopper penguin
+--- 3
+Adelie penguin
+Macaroni penguin
+Little penguin
+Chinstrap penguin
+Gentoo penguin
+African penguin
+Galapagos penguin
+--- 10
+Albatross
+Humboldt penguin
+Magellanic penguin
+Yellow-eyed penguin
+Skua
+Royal penguin
+Petrel
+
+[gem]
+Sheathbill
+Snares penguin
+Erect-crested penguin
+Prion
+Fiordland penguin

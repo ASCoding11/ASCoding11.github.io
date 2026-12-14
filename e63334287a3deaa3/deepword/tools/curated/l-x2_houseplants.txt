@@ -1,0 +1,44 @@
+list: x2_houseplants
+# Curated answers for the list "x2_houseplants" (bank file l-x2_houseplants.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a houseplant or a succulent
+
+[said]
+Cactus
+Aloe vera
+Succulent
+--- 3
+Fern
+Spider plant
+Snake plant
+Orchid
+Monstera
+Venus flytrap
+Bonsai
+--- 10
+Ivy
+Pothos
+Peace lily
+Bamboo
+Jade plant
+Fiddle-leaf fig
+Rubber plant
+Poinsettia
+African violet
+Air plant
+Palm
+Philodendron
+Basil
+ZZ plant
+Christmas cactus
+Money tree
+Lavender
+Hens and chicks
+Echeveria
+
+[gem]
+Lithops
+Terrarium moss
+Kokedama
+Sensitive plant
+String of dolphins
+Staghorn fern

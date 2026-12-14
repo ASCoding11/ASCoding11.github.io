@@ -1,0 +1,45 @@
+list: x2_paris
+# Curated answers for the list "x2_paris" (bank file l-x2_paris.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous sight or landmark in Paris
+
+[said]
+Eiffel Tower
+Louvre
+Notre-Dame
+--- 3
+Arc de Triomphe
+Champs-Elysees
+Disneyland Paris
+Palace of Versailles
+River Seine
+Sacre-Coeur
+Moulin Rouge
+--- 10
+Montmartre
+Louvre Pyramid
+Catacombs
+Musee d'Orsay
+Luxembourg Gardens
+Pantheon
+Centre Pompidou
+Latin Quarter
+Sainte-Chapelle
+Tuileries
+Place de la Concorde
+Opera Garnier
+Galeries Lafayette
+Pont Neuf
+Le Marais
+Pere Lachaise
+Les Invalides
+Trocadero
+La Defense
+Shakespeare and Company
+--- 30
+
+[gem]
+Buttes-Chaumont
+Conciergerie
+Canal Saint-Martin
+Place des Vosges
+Pont Alexandre III

@@ -1,0 +1,56 @@
+list: x2_airports
+# Curated answers for the list "x2_airports" (bank file l-x2_airports.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a big international airport
+
+[said]
+JFK
+LAX
+Heathrow
+--- 3
+O'Hare
+Hartsfield-Jackson
+Dubai
+Charles de Gaulle
+LaGuardia
+Dallas/Fort Worth
+Newark
+--- 10
+Denver
+Gatwick
+Changi
+Miami
+San Francisco
+Schiphol
+Frankfurt
+Haneda
+Narita
+Hong Kong
+Orlando
+Seattle-Tacoma
+Logan
+Dulles
+Reagan National
+Toronto Pearson
+Las Vegas
+Sydney
+Incheon
+Doha
+--- 30
+Istanbul
+Midway
+Phoenix Sky Harbor
+Houston
+Madrid Barajas
+Munich
+Barcelona El Prat
+Rome Fiumicino
+Beijing Capital
+Stansted
+
+[gem]
+Suvarnabhumi
+Soekarno-Hatta
+Kansai
+Ninoy Aquino
+O.R. Tambo
+Ben Gurion

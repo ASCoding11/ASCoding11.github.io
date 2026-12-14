@@ -1,0 +1,46 @@
+list: x2_portmanteau
+# Curated answers for the list "x2_portmanteau" (bank file l-x2_portmanteau.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a blended word (a portmanteau, like "brunch")
+
+[said]
+Brunch
+Smog
+Spork
+--- 3
+Motel
+Hangry
+Emoji
+Podcast
+Internet
+Blog
+Pokemon
+--- 10
+Frenemy
+Labradoodle
+Staycation
+Email
+Glamping
+Chillax
+Mockumentary
+Sitcom
+Bromance
+Webinar
+Cheeseburger
+Jeggings
+Cronut
+Brexit
+Ginormous
+Cosplay
+Guesstimate
+Infomercial
+Turducken
+Cockapoo
+--- 30
+
+[gem]
+Mizzle
+Slithy
+Chortle
+Gerrymander
+Stagflation
+Knork

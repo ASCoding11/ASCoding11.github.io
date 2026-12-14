@@ -1,0 +1,46 @@
+list: x2_smallwords
+# Curated answers for the list "x2_smallwords" (bank file l-x2_smallwords.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a preposition or a conjunction (a small joining word like "under" or "because")
+
+[said]
+And
+But
+Or
+--- 3
+In
+On
+Under
+Because
+At
+To
+With
+--- 10
+Of
+For
+Over
+By
+From
+So
+If
+Above
+Behind
+Between
+After
+Before
+Through
+Into
+Up
+Down
+Around
+Beside
+Near
+About
+--- 30
+
+[gem]
+Betwixt
+Athwart
+Lest
+Albeit
+Notwithstanding
+Abaft

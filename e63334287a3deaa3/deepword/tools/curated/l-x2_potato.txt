@@ -1,0 +1,46 @@
+list: x2_potato
+# Curated answers for the list "x2_potato" (bank file l-x2_potato.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a food made from potatoes
+
+[said]
+French fries
+Mashed potatoes
+Potato chips
+--- 3
+Baked potato
+Hash browns
+Tater tots
+Potato salad
+Roast potatoes
+Potato wedges
+Curly fries
+--- 10
+Gnocchi
+Latkes
+Scalloped potatoes
+Potato skins
+Waffle fries
+Sweet potato fries
+Potato soup
+Home fries
+Poutine
+Vodka
+Shepherd's pie
+Twice-baked potatoes
+Pierogi
+Samosa
+Rosti
+Croquettes
+Hasselback potatoes
+Steak fries
+Fish and chips
+Potato bread
+--- 30
+
+[gem]
+Aligot
+Rumbledethumps
+Cepelinai
+Papas arrugadas
+Llapingachos
+Pommes souffles

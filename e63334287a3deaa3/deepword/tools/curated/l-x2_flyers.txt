@@ -1,0 +1,45 @@
+list: x2_flyers
+# Curated answers for the list "x2_flyers" (bank file l-x2_flyers.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an animal that flies or glides but is not a bird
+
+[said]
+Bat
+Butterfly
+Bee
+--- 3
+Fly
+Mosquito
+Dragonfly
+Flying squirrel
+Wasp
+Moth
+Ladybug
+--- 10
+Flying fish
+Fruit bat
+Firefly
+Beetle
+Grasshopper
+Locust
+Hornet
+Pterodactyl
+Flying lemur
+Sugar glider
+Gnat
+Cicada
+Bumblebee
+Vampire bat
+Damselfly
+Mayfly
+Flying ant
+Cockroach
+Flying snake
+Praying mantis
+--- 30
+
+[gem]
+Anomalure
+Draco lizard
+Flying squid
+Mobula ray
+Feathertail glider

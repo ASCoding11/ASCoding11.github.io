@@ -1,0 +1,47 @@
+list: x2_collect
+# Curated answers for the list "x2_collect" (bank file l-x2_collect.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name something people collect
+
+[said]
+Stamps
+Coins
+Cards
+--- 3
+Rocks
+Shells
+Comics
+Dolls
+Shoes
+Books
+Toys
+--- 10
+Stickers
+Art
+Records
+Cars
+Antiques
+Funko Pops
+Magnets
+Figurines
+Bottle caps
+Legos
+Postcards
+Keychains
+Autographs
+Watches
+Mugs
+Hot Wheels
+Pins
+Snow globes
+Butterflies
+Stuffed animals
+--- 30
+Beanie Babies
+
+[gem]
+Thimbles
+Pez dispensers
+Sea glass
+Sugar packets
+Meteorites
+Matchbooks

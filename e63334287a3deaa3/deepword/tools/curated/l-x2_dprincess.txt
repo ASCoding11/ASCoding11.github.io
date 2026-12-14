@@ -1,0 +1,45 @@
+list: x2_dprincess
+# Curated answers for the list "x2_dprincess" (bank file l-x2_dprincess.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Disney princess or a Disney heroine
+
+[said]
+Cinderella
+Ariel
+Belle
+--- 3
+Elsa
+Snow White
+Moana
+Rapunzel
+Jasmine
+Mulan
+Tiana
+--- 10
+Aurora
+Anna
+Pocahontas
+Merida
+Raya
+Mirabel
+Tinker Bell
+Alice
+Minnie Mouse
+Nala
+Esmeralda
+Megara
+Wendy
+Lilo
+Jane
+Vanellope
+Elena
+Sofia
+Kida
+Asha
+--- 30
+
+[gem]
+Eilonwy
+Olivia Flaversham
+Captain Amelia
+Nakoma
+Faline

@@ -1,0 +1,45 @@
+list: x2_punct
+# Curated answers for the list "x2_punct" (bank file l-x2_punct.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a punctuation mark or a keyboard symbol
+
+[said]
+Period
+Comma
+Question mark
+--- 3
+Exclamation mark
+Apostrophe
+Colon
+Semicolon
+Quotation marks
+Hyphen
+Hashtag
+--- 10
+At sign
+Dollar sign
+Parentheses
+Dash
+Ampersand
+Asterisk
+Slash
+Percent sign
+Plus sign
+Equals sign
+Underscore
+Ellipsis
+Backslash
+Caret
+Tilde
+Square brackets
+Curly brackets
+Bullet point
+Minus sign
+Greater than
+--- 30
+
+[gem]
+Interrobang
+Pilcrow
+Manicule
+Asterism
+Guillemets

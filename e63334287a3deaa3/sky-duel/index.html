@@ -782,7 +782,7 @@ let CLOUD_Y0=1e9,CLOUD_Y1=-1e9;   // the lowest and highest any cloud reaches
 const G={mode:'menu',phase:'menu',online:false,paused:false,noRender:false,time:0,rs:null,matchId:0,ents:new Map(),me:null,
   tgt:null,tgtManual:false,spec:null,missiles:[],flares:[],incoming:0,shake:0,cfg:null,ended:false,countedEnd:0,board:false,hurtFlash:0,white:0,killsAtStart:0};
 const T1=new V3(),T2=new V3(),T3=new V3(),T4=new V3();
-const ROLL_T=.8,LIVE_MS=7000,NETV=1,SEND_MS=100;
+const ROLL_T=.8,LIVE_MS=7000,NETV=1,SEND_MS=(window.NetRelay&&NetRelay.enabled)?50:100; // 20 updates a second on the game relay, 10 on Firebase
 function dirOf(h,p,o){const c=Math.cos(p);return o.set(Math.sin(h)*c,Math.sin(p),Math.cos(h)*c)}
 const netNow=()=>G.online?Net.now():Date.now();
 const simLive=()=>G.phase==='play'||G.mode==='menu';

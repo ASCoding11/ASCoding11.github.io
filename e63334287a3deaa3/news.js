@@ -117,6 +117,50 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-13', version: '2.77.3', title: 'Your school: The Stony Brook School added', kind: 'fix',
+     items: [
+      'The Stony Brook School (Long Island, New York) is now in the Your school list.']},
+    {date: '2026-12-12', version: '2.77.2', title: 'Your school: Aiglon College and P.S. 87 added', kind: 'fix',
+     items: [
+      'Aiglon College (Switzerland) and P.S. 87 (New York) are now in the Your school list.']},
+    {date: '2026-12-11', version: '2.77.1', title: 'Online games: less delay on other players', kind: 'fix',
+     tags: ['Online games'], items: [
+      'Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel and Kartwheel now send your position 20 times a second instead of 10, so you see other players closer to where they really are.',
+      'Every online game on the game server does less work for each update it receives, which helps most in full rooms on slow laptops.']},
+    {date: '2026-12-11', version: '2.77', title: 'Leaf Sweep: a new garden every week', kind: 'feature',
+     cover: 'New garden every week', tags: ['Leaf Sweep'], items: [
+      'Weekly Garden is a new story in Leaf Sweep: five walled areas, a cottage and a pond, laid out fresh every Monday.',
+      'Everyone gets the same garden that week, so you can compare how fast you cleared it.',
+      'Your time shows on the screen, along with how long until the next garden arrives.']},
+    {date: '2026-12-11', version: '2.76', title: 'Rimshot: meet Nav', kind: 'feature',
+     cover: 'New baller: Nav', tags: ['Rimshot'], items: [
+      'Nav joins the roster: the lowest speed, jump, shooting, handles and defence in the game, but the most physicality.',
+      'New PHY stat on every card: Nav bulldozes through defenders on a drive and barely moves when you drive into him.']},
+    {date: '2026-12-11', version: '2.75', title: 'New games: Blitzline and Fastbreak', kind: 'game',
+     games: ['Blitzline', 'Fastbreak'], img: ['m/thumbs/blitzline.jpg', 'm/thumbs/fastbreak.jpg'], tags: ['Blitzline', 'Fastbreak', 'Football', 'Basketball'], items: [
+      'Blitzline: eight-on-eight football under the lights. Call the play, snap it and hit the receiver who breaks open.',
+      'Juke tacklers, kick field goals with a meter, and pick Man, Zone or Blitz on defense.',
+      'Fastbreak: three-on-three basketball on a full court. Hold to rise, let go at the top.',
+      'Every shot really flies, so misses bounce off the rim and everyone crashes the boards.',
+      'Six made-up teams in each, three difficulty levels, and touch controls on phones.']},
+    {date: '2026-12-11', version: '2.74', title: 'A new Horror tab for the scary games', kind: 'feature',
+     items: [
+      'Blackwade, Stringwatch and Backrooms Escape now sit together in their own Horror tab, on computers and phones.']},
+    {date: '2026-12-11', version: '2.73', title: 'Deepword: 125 new questions and a creature for every tier', kind: 'feature',
+     cover: 'New questions and creatures', tags: ['Deepword'], items: [
+      '125 new questions across all eight categories, from Disney villains and skateboard tricks to phobias and sound words.',
+      'About 15,000 new answers, each ranked by how many people would say it.',
+      'Every tier now has its own pixel creature: reel in a shell, a reef fish, a turtle, an octopus, a jellyfish or a treasure chest.',
+      'The results show a dive log that charts how deep each answer took you.',
+      'Each question shows an icon for its category.',
+      'The Daily Dive draws from the bigger question bank from now on.']},
+    {date: '2026-12-11', version: '2.72', title: 'Bunkfall: a new team bed battle on sky islands', kind: 'game',
+     games: ['Bunkfall'], img: '/e63334287a3deaa3/m/thumbs/bunkfall.jpg', items: [
+      'Four pajama crews on four floating islands. Guard your bed: while it stands, you wake up at home.',
+      'Collect copper, silver and moonstone, shop at your stall, and bridge across the sky block by block.',
+      'Break the other beds and knock everyone into the clouds. Last team standing wins.',
+      'Solos or Duos against bots, or online rooms for up to 8 with an invite link.',
+      'Plays on phones too, with a stick and Hit, Place and Jump buttons.']},
     {date: '2026-12-11', version: '2.71', title: 'Play any game ranked or unranked', kind: 'feature',
      items: [
       'Every game now has a Ranked | Unranked switch right next to its Leaderboard button.',

@@ -1,0 +1,46 @@
+list: x2_robots
+# Curated answers for the list "x2_robots" (bank file l-x2_robots.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous robot, android or computer from a movie, show or game
+
+[said]
+WALL-E
+R2-D2
+C-3PO
+--- 3
+Optimus Prime
+Terminator
+Baymax
+Bumblebee
+BB-8
+EVE
+Iron Giant
+--- 10
+Megatron
+Ultron
+Jarvis
+Vision
+Bender
+Rosie the Robot
+Mega Man
+Robocop
+HAL 9000
+Data
+Siri
+Alexa
+M3GAN
+Cyborg
+Sonny
+Chappie
+GLaDOS
+Roz
+Plankton's Karen
+Astro Boy
+--- 30
+
+[gem]
+Tik-Tok
+Maria
+Gort
+GERTY
+Marvin the Paranoid Android
+Orac

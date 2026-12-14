@@ -1,0 +1,46 @@
+list: x2_filetypes
+# Curated answers for the list "x2_filetypes" (bank file l-x2_filetypes.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of computer file or file extension (like PDF)
+
+[said]
+PDF
+JPEG
+PNG
+--- 3
+MP3
+MP4
+GIF
+Word document
+ZIP
+TXT
+EXE
+--- 10
+HTML
+PowerPoint
+Excel
+MOV
+WAV
+CSV
+SVG
+Google Doc
+JS
+PY
+CSS
+WEBP
+APK
+ISO
+AVI
+RAR
+PSD
+JSON
+XML
+BMP
+--- 30
+
+[gem]
+DJVU
+NFO
+TGA
+AMR
+PCX
+DIZ

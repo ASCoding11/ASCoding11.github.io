@@ -1,0 +1,56 @@
+list: x2_bays
+# Curated answers for the list "x2_bays" (bank file l-x2_bays.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a gulf or a bay
+
+[said]
+Gulf of Mexico
+San Francisco Bay
+Hudson Bay
+--- 3
+Chesapeake Bay
+Persian Gulf
+Bay of Bengal
+Tampa Bay
+Bay of Biscay
+Gulf of Alaska
+Gulf of California
+--- 10
+Bay of Fundy
+Monterey Bay
+Bay of Pigs
+Botany Bay
+Guantanamo Bay
+Green Bay
+Gulf of Aden
+Gulf of Oman
+Gulf of Thailand
+Tokyo Bay
+Galveston Bay
+Cape Cod Bay
+Massachusetts Bay
+Biscayne Bay
+Puget Sound
+Gulf of St. Lawrence
+Delaware Bay
+Baffin Bay
+James Bay
+Bay of Naples
+--- 30
+Table Bay
+Gulf of Guinea
+Great Australian Bight
+Gulf of Finland
+Gulf of Bothnia
+Ha Long Bay
+Montego Bay
+Glacier Bay
+Mobile Bay
+Narragansett Bay
+
+[gem]
+Bay of Kotor
+Gulf of Carpentaria
+Shark Bay
+Ungava Bay
+Gulf of Sidra
+Bay of Plenty

@@ -1,0 +1,38 @@
+list: x2_oceania
+# Curated answers for the list "x2_oceania" (bank file l-x2_oceania.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a country or territory in Oceania
+
+[said]
+Australia
+New Zealand
+Fiji
+--- 3
+Papua New Guinea
+Samoa
+Tonga
+Hawaii
+Tahiti
+Guam
+Vanuatu
+--- 10
+Solomon Islands
+New Caledonia
+French Polynesia
+Micronesia
+Palau
+Kiribati
+Tuvalu
+Nauru
+Marshall Islands
+Cook Islands
+American Samoa
+Easter Island
+Bora Bora
+Tasmania
+Northern Mariana Islands
+
+[gem]
+Niue
+Tokelau
+Pitcairn Islands
+Wallis and Futuna

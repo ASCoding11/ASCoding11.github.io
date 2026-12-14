@@ -1,6 +1,6 @@
 # Working on this repo
 
-This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by Arjun and ngcoding10, who have equal say. Either owner can decide on changes and merge pull requests on their own; don't ask one owner for the other's approval. When an owner asks Claude to merge, or has said Claude may merge automatically, Claude merges once the change is tested. Other contributors work in a fork and send pull requests for an owner to review. Read `README.md` first: it describes every page and game, and how each one stores its data.
+This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by Arjun and ngcoding10, who have equal say. Either owner can decide on changes and merge pull requests on their own; don't ask one owner for the other's approval. When an owner asks Claude to merge, or has said Claude may merge automatically, Claude merges once the change is tested. Standing instruction from an owner: for every change they ask for, Claude tests it, opens the pull request and merges it automatically, without asking whether to merge; ask first only when that owner says so for a specific change. Other contributors work in a fork and send pull requests for an owner to review. Read `README.md` first: it describes every page and game, and how each one stores its data.
 
 ## How the site is built
 
@@ -32,7 +32,7 @@ When adding a game:
 
 ## Skills
 
-`.claude/skills/` has this repo's own skills (game-graphics, game-performance, war-game-series) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
+`.claude/skills/` has this repo's own skills (game-graphics, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
 
 ## Rules
 

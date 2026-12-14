@@ -1,0 +1,60 @@
+list: x2_castles
+# Curated answers for the list "x2_castles" (bank file l-x2_castles.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous castle or palace
+
+[said]
+Buckingham Palace
+Windsor Castle
+Palace of Versailles
+--- 3
+Neuschwanstein Castle
+Edinburgh Castle
+Cinderella Castle
+Tower of London
+Hogwarts
+Kensington Palace
+Forbidden City
+--- 10
+Alhambra
+Kremlin
+Taj Mahal
+Balmoral Castle
+Bran Castle
+Sleeping Beauty Castle
+Hampton Court Palace
+Prague Castle
+Schonbrunn Palace
+Warwick Castle
+Blenheim Palace
+Himeji Castle
+Winter Palace
+Topkapi Palace
+Leeds Castle
+Stirling Castle
+Mont-Saint-Michel
+Alnwick Castle
+Chateau de Chambord
+Potala Palace
+--- 30
+Hearst Castle
+Biltmore
+Osaka Castle
+Dover Castle
+Caernarfon Castle
+Alcazar of Seville
+Pena Palace
+Doge's Palace
+Blarney Castle
+Highclere Castle
+Holyrood Palace
+Sandringham
+Grand Palace
+Summer Palace
+
+[gem]
+Predjama Castle
+Krak des Chevaliers
+Kronborg
+Iolani Palace
+Eltz Castle
+Corvin Castle

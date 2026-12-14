@@ -1,0 +1,37 @@
+list: x2_jewelry
+# Curated answers for the list "x2_jewelry" (bank file l-x2_jewelry.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a piece of jewelry
+
+[said]
+Necklace
+Ring
+Bracelet
+--- 3
+Earrings
+Watch
+Anklet
+Pendant
+Chain
+Brooch
+Nose ring
+--- 10
+Tiara
+Engagement ring
+Wedding ring
+Choker
+Charm bracelet
+Locket
+Crown
+Bangle
+Cufflinks
+Hoops
+Studs
+Toe ring
+
+[gem]
+Torc
+Chatelaine
+Claddagh ring
+Lariat
+Cameo
+Maang tikka

@@ -1,0 +1,46 @@
+list: x2_particles
+# Curated answers for the list "x2_particles" (bank file l-x2_particles.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a tiny particle or something found inside an atom
+
+[said]
+Electron
+Proton
+Neutron
+--- 3
+Atom
+Nucleus
+Molecule
+Quark
+Photon
+Neutrino
+Ion
+--- 10
+Higgs boson
+Positron
+Antimatter
+Boson
+Gluon
+Electron shell
+Isotope
+Muon
+Alpha particle
+Beta particle
+Up quark
+Down quark
+Lepton
+Hadron
+Electron cloud
+Gamma ray
+Tachyon
+Graviton
+Dark matter
+Cell
+--- 30
+
+[gem]
+Strangelet
+Glueball
+Pentaquark
+Skyrmion
+Magnon
+Dropleton

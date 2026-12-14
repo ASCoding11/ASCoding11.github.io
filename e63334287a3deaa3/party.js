@@ -155,6 +155,7 @@
     { k: 'dz', n: 'Driftfall', d: 'drop-zone', max: 30, nk: 'driftfall:name' },
     { k: 'bs', n: 'Blockstorm', d: 'blockstorm', max: 12, nk: 'blockstorm:name' },
     { k: 'lh', n: 'Lanternhold', d: 'lanternhold', max: 4, nk: 'lanternhold:name' },
+    { k: 'bf', n: 'Bunkfall', d: 'bunkfall', max: 8, nk: 'bunkfall:name', ids: { name: 'iName', room: 'iRoom', join: 'bJoin' } },
     { k: 'hp', n: 'Blackwade', d: 'hush-pools', max: 4, nk: 'hushpools:name' },
     { k: 'vq', n: 'Sky Duel', d: 'sky-duel', max: 8, nk: 'skyduel-name' },
     { k: 'gd', n: 'Lokop', d: 'lunge-line', max: 8, nk: 'lungeline:name' },

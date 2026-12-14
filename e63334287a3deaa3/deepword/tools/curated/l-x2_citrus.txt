@@ -1,0 +1,46 @@
+list: x2_citrus
+# Curated answers for the list "x2_citrus" (bank file l-x2_citrus.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a citrus fruit, a melon or a squash
+
+[said]
+Orange
+Lemon
+Lime
+--- 3
+Watermelon
+Grapefruit
+Pumpkin
+Cantaloupe
+Tangerine
+Clementine
+Honeydew
+--- 10
+Zucchini
+Butternut squash
+Mandarin
+Blood orange
+Cucumber
+Spaghetti squash
+Acorn squash
+Kumquat
+Pomelo
+Satsuma
+Navel orange
+Key lime
+Yellow squash
+Yuzu
+Gourd
+Meyer lemon
+Tangelo
+Bitter melon
+Galia melon
+Kabocha
+--- 30
+
+[gem]
+Buddha's hand
+Horned melon
+Tromboncino
+Rangpur
+Cushaw
+Etrog

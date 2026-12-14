@@ -1,0 +1,44 @@
+list: x2_gender
+# Curated answers for the list "x2_gender" (bank file l-x2_gender.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name the word for a male or a female animal (like "stallion")
+
+[said]
+Bull
+Cow
+Rooster
+--- 3
+Hen
+Stallion
+Mare
+Buck
+Doe
+Lioness
+Ram
+--- 10
+Ewe
+Sow
+Boar
+Queen
+Tom
+Drake
+Stag
+Gander
+Billy
+Nanny
+Tigress
+Vixen
+Peacock
+Peahen
+Gelding
+Dog
+Jack
+Jenny
+Drone
+
+[gem]
+Tiercel
+Reeve
+Greyhen
+Gilt
+Wether
+Musket

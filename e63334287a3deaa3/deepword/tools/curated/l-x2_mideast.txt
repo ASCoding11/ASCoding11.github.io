@@ -1,0 +1,46 @@
+list: x2_mideast
+# Curated answers for the list "x2_mideast" (bank file l-x2_mideast.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Greek, Turkish or Middle Eastern food
+
+[said]
+Hummus
+Gyro
+Falafel
+--- 3
+Pita
+Kebab
+Baklava
+Greek salad
+Feta
+Tzatziki
+Shawarma
+--- 10
+Olives
+Souvlaki
+Tabbouleh
+Greek yogurt
+Moussaka
+Baba ganoush
+Spanakopita
+Dolma
+Couscous
+Turkish delight
+Halloumi
+Tahini
+Shakshuka
+Kofta
+Halva
+Lamb
+Turkish coffee
+Labneh
+Fattoush
+Tagine
+--- 30
+
+[gem]
+Masgouf
+Fesenjan
+Saltah
+Jachnun
+Musakhan
+Trahana

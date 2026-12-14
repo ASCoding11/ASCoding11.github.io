@@ -1,0 +1,47 @@
+list: x2_football
+# Curated answers for the list "x2_football" (bank file l-x2_football.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an American football word
+
+[said]
+Touchdown
+Quarterback
+Field goal
+--- 3
+Tackle
+Fumble
+Interception
+Punt
+End zone
+First down
+Sack
+--- 10
+Huddle
+Kickoff
+Down
+Pass
+Hail Mary
+Safety
+Blitz
+Snap
+Linebacker
+Wide receiver
+Running back
+Offside
+Holding
+Super Bowl
+Yard
+Helmet
+Extra point
+Line of scrimmage
+Two-point conversion
+Penalty
+--- 30
+Kicker
+Tight end
+
+[gem]
+Flea flicker
+Intentional grounding
+Encroachment
+Audible
+Touchback

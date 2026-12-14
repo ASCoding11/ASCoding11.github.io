@@ -1,0 +1,46 @@
+list: x2_crops
+# Curated answers for the list "x2_crops" (bank file l-x2_crops.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a crop that farmers grow
+
+[said]
+Corn
+Wheat
+Rice
+--- 3
+Potatoes
+Soybeans
+Cotton
+Tomatoes
+Carrots
+Apples
+Barley
+--- 10
+Sugarcane
+Oats
+Pumpkins
+Lettuce
+Hay
+Strawberries
+Beans
+Coffee
+Sunflowers
+Onions
+Grapes
+Peanuts
+Tobacco
+Cabbage
+Oranges
+Bananas
+Tea
+Cocoa
+Rye
+Alfalfa
+--- 30
+
+[gem]
+Enset
+Fonio
+Mangelwurzel
+Ulluco
+Henequen
+Einkorn

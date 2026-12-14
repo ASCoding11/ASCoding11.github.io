@@ -1,0 +1,46 @@
+list: x2_pets
+# Curated answers for the list "x2_pets" (bank file l-x2_pets.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous dog or cat from a cartoon, movie, book or game
+
+[said]
+Scooby-Doo
+Snoopy
+Garfield
+--- 3
+Bluey
+Clifford
+Pluto
+Tom
+Goofy
+Hello Kitty
+Lassie
+--- 10
+Cat in the Hat
+Brian Griffin
+Odie
+Sylvester
+Puss in Boots
+Marshall
+Chase
+Bolt
+Toto
+Cheshire Cat
+Beethoven
+Air Bud
+Lady
+Tramp
+Bingo
+Santa's Little Helper
+Simba
+Dug
+Courage
+Marie
+--- 30
+
+[gem]
+Asta
+Scarface Claw
+Dogmatix
+Bagpuss
+Wishbone
+Jonesy

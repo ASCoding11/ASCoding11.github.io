@@ -1,0 +1,46 @@
+list: x2_coding
+# Curated answers for the list "x2_coding" (bank file l-x2_coding.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a word from computer programming (like "loop")
+
+[said]
+Loop
+Variable
+Function
+--- 3
+Code
+Bug
+If statement
+String
+Array
+Algorithm
+Debug
+--- 10
+Boolean
+Integer
+Class
+Object
+Python
+Java
+Syntax
+While loop
+For loop
+Print
+Input
+Output
+Compile
+HTML
+Binary
+Data
+Program
+Error
+Comment
+Database
+--- 30
+
+[gem]
+Heisenbug
+Quine
+Nybble
+Thunk
+Shebang
+Yak shaving

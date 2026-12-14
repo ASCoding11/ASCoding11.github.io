@@ -1,0 +1,36 @@
+list: x2_fabric
+# Curated answers for the list "x2_fabric" (bank file l-x2_fabric.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a fabric or material clothes are made from
+
+[said]
+Cotton
+Silk
+Wool
+--- 3
+Polyester
+Denim
+Leather
+Nylon
+Linen
+Velvet
+Satin
+--- 10
+Spandex
+Cashmere
+Fleece
+Lace
+Suede
+Flannel
+Rayon
+Corduroy
+Fur
+Tweed
+Canvas
+
+[gem]
+Seersucker
+Gabardine
+Boucle
+Organza
+Chambray
+Chenille
