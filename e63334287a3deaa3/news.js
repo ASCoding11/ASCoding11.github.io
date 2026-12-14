@@ -117,6 +117,28 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-14', version: '2.83.2', title: 'Rampline: no more getting caught on the track', kind: 'fix',
+     cover: 'No more glitches', tags: ['Rampline'], items: [
+      'Rampline: the lip of a kicker, a big ramp or a gap no longer catches a fast car and stops it dead, or kicks it up as it takes off.',
+      'Land a little short and you land on the road instead of bouncing back off its edge.',
+      'Come out of a loop, a wall ride or a gap close to the edge and the start of the barrier ahead nudges you back onto the road, instead of stopping you or throwing you across it.',
+      'Your car keeps its grip at the edge of a road with no barriers while its wheels are still on it, and a slow car slides down a loop\'s wall instead of hanging there.',
+      'Your best times, ghosts and the boards all still count: runs from before replay exactly as they were driven.']},
+    {date: '2026-12-14', version: '2.83.1', title: 'Scribble Live: smoother drawing on phones', kind: 'fix',
+     cover: 'Smoother on phones', tags: ['Scribble Live'], items: [
+      'Drawing with your phone held sideways, undo and clear no longer hide under the chat: the tools now sit in a column next to the picture.',
+      'Quick taps on the colours and tools always count on an iPhone, instead of being taken as a zoom.',
+      'If the artist leaves mid-turn, everyone still sees what the word was.',
+      'Rejoin after guessing the word and you still know it.',
+      'A message held back for being too fast stays in the box, so you can send it again.',
+      'Invite links now go through the home page, like the other games.']},
+    {date: '2026-12-14', version: '2.83', title: 'Puffer Party joins Deepword', kind: 'feature',
+     cover: 'Hundreds of new categories', tags: ['Puffer Party', 'Deepword'], items: [
+      'Puffer Party now uses Deepword\'s questions: hundreds of new categories, from word puzzles to topics you\'ve seen in Deepword.',
+      'Answers are checked the way Deepword checks them, with the same spellings and near misses.',
+      'Every answer you give shows how deep it is, from Shallows to Abyss, and the results show each player\'s deepest answer.',
+      'A new pixel-art look to match Deepword, with pixel fish for every player and an air bar for the timer.',
+      'Deepword\'s menu has a Puffer Party button, and Back takes you straight back to Deepword.']},
     {date: '2026-12-14', version: '2.82', title: 'A New tab with the ten newest games', kind: 'feature',
      items: [
       'A New tab sits right after Favorites: the ten newest games, the latest first.',
