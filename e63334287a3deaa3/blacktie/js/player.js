@@ -734,7 +734,6 @@
       inv.mag += take; inv.reserve -= take; p.reload = null;
     }
   }
-  P.reloadFrac = function (p) { var r = p.reload; if (!r) return 0; return r.type === 'shell' ? r.t / r.per : r.t / r.dur; };
 
   // ---- melee: combos with fists, swings with weapons, gun butt with firearms
   function startMelee(p, withGun) {
