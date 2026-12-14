@@ -1,0 +1,46 @@
+list: x2_petbirds
+# Curated answers for the list "x2_petbirds" (bank file l-x2_petbirds.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a parrot or a bird people keep as a pet
+
+[said]
+Parrot
+Parakeet
+Cockatiel
+--- 3
+Macaw
+Cockatoo
+Canary
+African grey
+Lovebird
+Finch
+Chicken
+--- 10
+Dove
+Pigeon
+Scarlet macaw
+Conure
+Amazon parrot
+Blue-and-yellow macaw
+Duck
+Lorikeet
+Toucan
+Mynah
+Quail
+Parrotlet
+Eclectus
+Kea
+Kakapo
+Rosella
+Quaker parrot
+Hyacinth macaw
+Galah
+Sulphur-crested cockatoo
+--- 30
+
+[gem]
+Kakariki
+Vasa parrot
+Spix's macaw
+Carolina parakeet
+Caique
+Night parrot

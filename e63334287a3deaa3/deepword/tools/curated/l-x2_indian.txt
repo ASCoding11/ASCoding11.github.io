@@ -1,0 +1,46 @@
+list: x2_indian
+# Curated answers for the list "x2_indian" (bank file l-x2_indian.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an Indian dish or food
+
+[said]
+Curry
+Naan
+Butter chicken
+--- 3
+Chicken tikka masala
+Samosa
+Biryani
+Tandoori chicken
+Dal
+Roti
+Mango lassi
+--- 10
+Paneer
+Chai
+Vindaloo
+Korma
+Pakora
+Chutney
+Dosa
+Poppadom
+Basmati rice
+Aloo gobi
+Chana masala
+Gulab jamun
+Raita
+Paratha
+Rogan josh
+Idli
+Saag
+Tikka
+Kebab
+Jalebi
+--- 30
+
+[gem]
+Litti chokha
+Undhiyu
+Mishti doi
+Pesarattu
+Sorpotel
+Khandvi

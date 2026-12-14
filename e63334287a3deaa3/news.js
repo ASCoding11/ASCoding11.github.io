@@ -9,7 +9,8 @@
  * it, or use the arrows or the ← → keys).
  *
  * Only the big news gets a cover: a new game, an update to a game (a 'feature' about a game with a card on the
- * page) or a teaser ('soon'). A cover is mostly picture: the game's own preview.jpg (the screenshot on its card),
+ * page), a new theme or look for the site (a 'feature' with theme: true) or a teaser ('soon'). Everything else goes
+ * In brief on the last slide. A cover is mostly picture: the game's own preview.jpg (the screenshot on its card),
  * zoomed in and printed like a poster (a wash of the cover's colour, a light leak, halftone dots, grain), with the
  * masthead and issue line on top, a "New game!" sticker on a launch, and at the foot the kicker (All new, Update ·
  * <game>, Coming soon), the headline sized to fill the width (a new game's name, or the entry's short `cover`
@@ -46,7 +47,8 @@
  *   kind     'game'    a new game: a cover, "All new"                                  "New game 1.7" in the list
  *            'feature' a new feature or big update: a cover when it's about a game with a card on the page (named
  *                      in tags or as "Game name:" at the start of the title), else a line In brief     "Update 1.7"
- *            'fix'     bug fixes and small tweaks: a line In brief, never a cover          "Bug fix 1.7.1"
+ *            'fix'     bug fixes and small tweaks, to a game or the site: a line In brief, never a cover
+ *                                                                                       "Bug fix 1.7.1"
  *            'soon'    a teaser for something on its way: a cover with "Coming soon" on dark violet, showing its img
  *                      or else a drawing of a curtained stage. Its version is kept for the dot but not shown. Tease,
  *                      never tell: no names, no dates. Take the entry out again when the real news goes in.
@@ -61,6 +63,8 @@
  *   title    a few words that say plainly what changed: the line In brief, the card's title in the list, and the
  *            subhead under a cover line in the story (left out when the two share a word). With no `cover`, the
  *            cover's headline too (a leading "Game name:" then moves up into the kicker).
+ *   theme    optional, true on a 'feature' for a new theme or look for the site (a seasonal look, a new colour
+ *            theme): it gets a cover of its own with the kicker "New look", its img or else a drawing.
  *   cover    the headline on the cover: 2–4 simple words that say what's new at a glance, smooth and upbeat, never a
  *            sentence and never a pun to puzzle out ('New levels added!', 'Redesigned characters', 'Harder than
  *            ever', not 'Driftfall characters get real builds'). Give one to every 'feature' about a game and every
@@ -113,6 +117,125 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-13', version: '2.78', title: 'Backrooms Escape: the monster has a face now', kind: 'feature',
+     cover: 'New monster face', tags: ['Backrooms Escape', 'Horror'], items: [
+      'Shine your flashlight on it: dead grey skin, sunken weeping eyes, split cheeks and a mouth full of fangs.',
+      'Its jaw hangs open, and it gapes wide when it hunts you.',
+      'When it spots you, it stops dead and stares before it comes.',
+      'Get close and you can hear it breathing and its jaw clicking. Static creeps over your screen as it nears.',
+      'Getting caught means its face, right in yours. Gentler scare still keeps that calm.']},
+    {date: '2026-12-13', version: '2.77.3', title: 'Your school: The Stony Brook School added', kind: 'fix',
+     items: [
+      'The Stony Brook School (Long Island, New York) is now in the Your school list.']},
+    {date: '2026-12-12', version: '2.77.2', title: 'Your school: Aiglon College and P.S. 87 added', kind: 'fix',
+     items: [
+      'Aiglon College (Switzerland) and P.S. 87 (New York) are now in the Your school list.']},
+    {date: '2026-12-11', version: '2.77.1', title: 'Online games: less delay on other players', kind: 'fix',
+     tags: ['Online games'], items: [
+      'Spire, Turbo Trail, Escapade, Chromaflage, Updraft, Tumble Trials, Sky Duel and Kartwheel now send your position 20 times a second instead of 10, so you see other players closer to where they really are.',
+      'Every online game on the game server does less work for each update it receives, which helps most in full rooms on slow laptops.']},
+    {date: '2026-12-11', version: '2.77', title: 'Leaf Sweep: a new garden every week', kind: 'feature',
+     cover: 'New garden every week', tags: ['Leaf Sweep'], items: [
+      'Weekly Garden is a new story in Leaf Sweep: five walled areas, a cottage and a pond, laid out fresh every Monday.',
+      'Everyone gets the same garden that week, so you can compare how fast you cleared it.',
+      'Your time shows on the screen, along with how long until the next garden arrives.']},
+    {date: '2026-12-11', version: '2.76', title: 'Rimshot: meet Nav', kind: 'feature',
+     cover: 'New baller: Nav', tags: ['Rimshot'], items: [
+      'Nav joins the roster: the lowest speed, jump, shooting, handles and defence in the game, but the most physicality.',
+      'New PHY stat on every card: Nav bulldozes through defenders on a drive and barely moves when you drive into him.']},
+    {date: '2026-12-11', version: '2.75', title: 'New games: Blitzline and Fastbreak', kind: 'game',
+     games: ['Blitzline', 'Fastbreak'], img: ['m/thumbs/blitzline.jpg', 'm/thumbs/fastbreak.jpg'], tags: ['Blitzline', 'Fastbreak', 'Football', 'Basketball'], items: [
+      'Blitzline: eight-on-eight football under the lights. Call the play, snap it and hit the receiver who breaks open.',
+      'Juke tacklers, kick field goals with a meter, and pick Man, Zone or Blitz on defense.',
+      'Fastbreak: three-on-three basketball on a full court. Hold to rise, let go at the top.',
+      'Every shot really flies, so misses bounce off the rim and everyone crashes the boards.',
+      'Six made-up teams in each, three difficulty levels, and touch controls on phones.']},
+    {date: '2026-12-11', version: '2.74', title: 'A new Horror tab for the scary games', kind: 'feature',
+     items: [
+      'Blackwade, Stringwatch and Backrooms Escape now sit together in their own Horror tab, on computers and phones.']},
+    {date: '2026-12-11', version: '2.73', title: 'Deepword: 125 new questions and a creature for every tier', kind: 'feature',
+     cover: 'New questions and creatures', tags: ['Deepword'], items: [
+      '125 new questions across all eight categories, from Disney villains and skateboard tricks to phobias and sound words.',
+      'About 15,000 new answers, each ranked by how many people would say it.',
+      'Every tier now has its own pixel creature: reel in a shell, a reef fish, a turtle, an octopus, a jellyfish or a treasure chest.',
+      'The results show a dive log that charts how deep each answer took you.',
+      'Each question shows an icon for its category.',
+      'The Daily Dive draws from the bigger question bank from now on.']},
+    {date: '2026-12-11', version: '2.72', title: 'Bunkfall: a new team bed battle on sky islands', kind: 'game',
+     games: ['Bunkfall'], img: '/e63334287a3deaa3/m/thumbs/bunkfall.jpg', items: [
+      'Four pajama crews on four floating islands. Guard your bed: while it stands, you wake up at home.',
+      'Collect copper, silver and moonstone, shop at your stall, and bridge across the sky block by block.',
+      'Break the other beds and knock everyone into the clouds. Last team standing wins.',
+      'Solos or Duos against bots, or online rooms for up to 8 with an invite link.',
+      'Plays on phones too, with a stick and Hit, Place and Jump buttons.']},
+    {date: '2026-12-11', version: '2.71', title: 'Play any game ranked or unranked', kind: 'feature',
+     items: [
+      'Every game now has a Ranked | Unranked switch right next to its Leaderboard button.',
+      'Ranked counts your scores, records and rating on the Leaderboards, just like before.',
+      'Unranked is for practice: try things out without touching your rating or your records. Play time still counts.']},
+    {date: '2026-12-10', version: '2.70', title: 'Tell us what game to make next', kind: 'feature',
+     items: [
+      'Under the games there\'s now a box to type the game you want us to make. Send it in one tap.']},
+    {date: '2026-12-10', version: '2.69.3', title: 'The "Want more games?" note reads normally again', kind: 'fix',
+     items: [
+      'Under the games, the note\'s words were squeezed into a column one word wide. They\'re back on one line, with Ask for it back on its own row below.']},
+    {date: '2026-12-10', version: '2.69.2', title: 'Rank tags fit their card in the Online list', kind: 'fix',
+     items: [
+      'Opening Show everyone no longer lets "#1 this week" and "#2 all time" spill out of a player\'s card. Where there isn\'t room they shrink to just "#1".']},
+    {date: '2026-12-10', version: '2.69.1', title: 'The Online list is back above the games', kind: 'fix',
+     items: [
+      'On big screens the Online, Party and Playing now panels were squeezed into a column on the side. They\'re full width above the games again, on every screen.']},
+    {date: '2026-12-10', version: '2.69', title: 'Tread Duel: play a friend online', kind: 'feature',
+     cover: 'Play online now', tags: ['Tread Duel'], items: [
+      'Tread Duel has an Online mode: make a room, send a friend the invite link and duel one on one from two computers or phones.',
+      'The host picks the arena, the rounds to win and whether pickups are on, and can start a rematch straight from the results.',
+      'Your keys, controllers and the phone stick and Fire button all work online, and the bot and 2 Players modes are just as before.']},
+    {date: '2026-12-10', version: '2.68', title: 'Sandspike: play a friend online', kind: 'feature',
+     cover: 'Play online now', tags: ['Sandspike'], items: [
+      'New Online 1v1 mode: make a room and send a friend the invite link or the code.',
+      'Pick your player, and the host picks the match length and the beach.',
+      'Works on phones too, with the same touch buttons as against the bot.',
+      'Ask for a rematch when the match is over, or go back to the room to change players.']},
+    {date: '2026-12-10', version: '2.67', title: 'Ringout: play a friend online, and a tougher bot', kind: 'feature',
+     cover: 'Online and tougher', tags: ['Ringout'], items: [
+      'New Online mode: make a room, send a friend the link, and wrestle 1 v 1 from anywhere, on a computer or a phone.',
+      'The bot is smarter on Normal, Hard and Expert: it keeps out of reach, reads your shoves, braces at the edge and stops walking itself out of the ring.',
+      'Easy plays just like before, for anyone new.']},
+    {date: '2026-12-10', version: '2.66', title: 'Rimshot: play online, and shots that need good timing', kind: 'feature',
+     cover: 'Play online now', tags: ['Rimshot', 'Online 1v1'], items: [
+      'Play Rimshot one on one with a friend online: make a room and send them the link, on a computer or a phone.',
+      'The green band on the shot meter is much thinner, and only a release inside it is close to a sure thing.',
+      'Let go early or late and the shot usually comes up short; long shots and a hand in your face make it harder still.',
+      'Layups can miss now too, and the bots shoot by the same rules, so every level is still a fair game.']},
+    {date: '2026-12-10', version: '2.65.1', title: 'Kerfuffle: online rooms work again', kind: 'fix',
+     cover: 'Online fixed', tags: ['Kerfuffle'], items: [
+      'Quick match, room codes and invite links get you into a room again instead of showing an error.',
+      'Knocking out another player online now counts as your knockout, for everyone and on the Leaderboards.']},
+    {date: '2026-12-10', version: '2.65', title: 'Glidepuck: a slower puck and online play', kind: 'feature',
+     cover: 'Slower puck, online play', tags: ['Glidepuck'], items: [
+      'The puck moves slower, so rallies are easier to follow and every save feels earned.',
+      'The bots were tuned to the slower puck, so each level is still a fair fight.',
+      'New Online 1v1: pick a room code, send a friend the invite link and play on two devices.',
+      'Online, you always defend the bottom of your own screen.']},
+    {date: '2026-12-10', version: '2.64', title: 'New game: Fairwild', kind: 'game',
+     games: ['Fairwild'], img: 'm/thumbs/fairwild.jpg', tags: ['Fairwild', 'Golf'], items: [
+      'Real golf, full length: drives, irons, wedges and putts on three 18-hole courses.',
+      'Play by the sea at Saltmere Links, among the pines at Pinecrown or in the desert at Redrock Canyon.',
+      'Time your swing with a three-press meter. Miss the line and the ball hooks or slices.',
+      'Wind, rough, bunkers, water, spin and sloping greens all change your shot, so par is hard to make.',
+      'Play 3, 9 or 18 holes. Your round saves after every shot, so you can stop and come back later.']},
+    {date: '2026-12-10', version: '2.63', title: 'Backrooms Escape: a much scarier Level 0', kind: 'feature',
+     cover: 'Scarier than ever', tags: ['Backrooms Escape', 'Horror'], items: [
+      'The thing down there is taller, thinner and hunched under the ceiling, and it moves in sudden jerks.',
+      'Lights die around it and flicker harder as it gets close, while the hum warps and your heartbeat grows louder.',
+      'Sometimes you glimpse it at the end of a hallway, and then it\'s gone.',
+      'Lights go out down corridors, doors slam somewhere, and whispers pass from ear to ear.',
+      'Getting caught is far worse now. Gentler scare still turns that off.']},
+    {date: '2026-12-10', version: '2.62', title: 'Ask for a game back', kind: 'feature',
+     tags: ['Feedback'], items: [
+      'Miss a game we took away? At the end of the games, pick it from the list and ask for it back.',
+      'You can also say what you\'d change in it.',
+      'It\'s at the bottom of the games on the phone page too.']},
     {date: '2026-12-10', version: '2.61', title: 'Favorites: star the games you love', kind: 'feature',
      cover: 'Star your favorites', tags: ['Favorites'], items: [
       'Every game now has a star in its corner: tap it to make the game a favorite.',
@@ -1222,7 +1345,7 @@
     if (!window.BackRoomLang) { if (n < 100) setTimeout(function () { es(n + 1); }, 100); return; }
     BackRoomLang.add({
       'What\'s new': 'Novedades', ' (new)': ' (nuevo)', 'New game': 'Juego nuevo', 'Update': 'Actualización', 'Bug fix': 'Arreglos',
-      'Coming soon': 'Muy pronto', 'Today': 'Hoy', 'Yesterday': 'Ayer', 'New game!': '¡Juego nuevo!', 'New games!': '¡Juegos nuevos!', 'New games': 'Juegos nuevos',
+      'Coming soon': 'Muy pronto', 'New look': 'Nuevo look', 'Today': 'Hoy', 'Yesterday': 'Ayer', 'New game!': '¡Juego nuevo!', 'New games!': '¡Juegos nuevos!', 'New games': 'Juegos nuevos',
       'Show older': 'Ver anteriores', 'Show older (1 more day)': 'Ver anteriores (1 día más)', 'Show older ({n} more days)': 'Ver anteriores ({n} días más)',
       'At a glance': 'De un vistazo', 'All updates': 'Ver todas', 'Next update': 'Siguiente novedad', 'Latest updates': 'Últimas novedades',
       'Update {i} of {n}': 'Novedad {i} de {n}', 'Hide this': 'Ocultar', 'Open': 'Abrir', 'Read more': 'Leer más', 'Latest': 'Lo último', 'Learn more': 'Más info',
@@ -1919,8 +2042,8 @@
     }
 
     // ---- The stories: what gets a cover ----
-    // Only the big news gets a cover: a new game, a teaser ('soon'), or an update to a game (a 'feature' about a game
-    // that has a card here). Everything else, bug fixes, small tweaks and site-wide changes, goes in the briefs on
+    // Only the big news gets a cover: a new game, a teaser ('soon'), a new theme (a 'feature' with theme: true), or an
+    // update to a game (a 'feature' about a game that has a card here). Everything else, bug fixes, small tweaks and site-wide changes, goes in the briefs on
     // the last slide. One cover per game: its other updates (and its launch) join its story as "Also new", so a busy
     // week for one game doesn't fill the rack. An update about several games (Replay clips) is a story of its own.
     var stories = [], byId = {}, inStory = {};
@@ -1928,6 +2051,7 @@
       var kd = kindOf(e), gs = gamesOf(e), id, all = [];
       if (kd === 'fix') return;
       if (kd === 'soon') id = 'soon';
+      else if (e.theme === true) id = 't:' + key(e);   // a new theme or look for the site: a cover of its own
       else {
         all = gs.length ? gs.map(function (g) { return { n: g.n, d: g.d }; }) : gamesIn(e);
         if (!all.length) return;   // about no game: a brief
@@ -1980,6 +2104,7 @@
     function kickOf(s) {
       if (s.spot) return s.spot.kicker;
       if (s.kind === 'game') return s.gs.length > 1 ? 'New games' : 'All new';
+      if (s.e.theme === true) return 'New look';
       return s.kind === 'soon' ? 'Coming soon' : 'Update';
     }
     // The headline, in the page's language: a new game's name; else the entry's cover line (`cover`, "New levels

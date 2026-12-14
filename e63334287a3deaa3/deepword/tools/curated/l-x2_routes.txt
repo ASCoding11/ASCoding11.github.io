@@ -1,0 +1,56 @@
+list: x2_routes
+# Curated answers for the list "x2_routes" (bank file l-x2_routes.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous road, trail or route
+
+[said]
+Route 66
+Silk Road
+Appalachian Trail
+--- 3
+Oregon Trail
+Pacific Coast Highway
+Yellow Brick Road
+Broadway
+Autobahn
+Pacific Crest Trail
+Trail of Tears
+--- 10
+Abbey Road
+Wall Street
+Champs-Elysees
+Lombard Street
+Santa Fe Trail
+Las Vegas Strip
+Fifth Avenue
+Hollywood Boulevard
+Inca Trail
+Camino de Santiago
+Blue Ridge Parkway
+Trans-Canada Highway
+Pan-American Highway
+Route 1
+Interstate 95
+Great Ocean Road
+Sunset Boulevard
+Bourbon Street
+Appian Way
+Underground Railroad
+--- 30
+Lewis and Clark Trail
+Pennsylvania Avenue
+Rodeo Drive
+Overseas Highway
+Going-to-the-Sun Road
+Natchez Trace
+Continental Divide Trail
+Chisholm Trail
+Mulholland Drive
+Royal Mile
+
+[gem]
+Transfagarasan
+Karakoram Highway
+Kokoda Track
+Carretera Austral
+Watling Street
+Nakasendo

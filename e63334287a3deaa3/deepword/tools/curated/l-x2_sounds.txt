@@ -1,0 +1,46 @@
+list: x2_sounds
+# Curated answers for the list "x2_sounds" (bank file l-x2_sounds.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a sound word (onomatopoeia), like "buzz"
+
+[said]
+Boom
+Bang
+Buzz
+--- 3
+Pop
+Splash
+Crash
+Woof
+Meow
+Moo
+Pow
+--- 10
+Zoom
+Beep
+Hiss
+Click
+Quack
+Oink
+Sizzle
+Thud
+Whoosh
+Ding
+Crunch
+Zap
+Clang
+Roar
+Tick tock
+Drip
+Snap
+Honk
+Smack
+Vroom
+--- 30
+
+[gem]
+Kerplunk
+Squelch
+Thwack
+Twang
+Clip-clop
+Plink

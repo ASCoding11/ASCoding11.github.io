@@ -9,7 +9,7 @@
     'Back to the Back Room': 'Volver al Back Room', 'Back': 'Volver', 'Pause': 'Pausa', 'Pause (Esc)': 'Pausa (Esc)', 'Sound (M)': 'Sonido (M)', 'Sound on or off': 'Sonido sí o no',
     'SHOVE': 'EMPUJA', 'BRACE': 'FIRME', 'STEP': 'SALTO',
     // menu
-    'Two heavyweights, one round ring. Push the other one out. Play a bot or a friend on the same keyboard.': 'Dos pesos pesados, un círculo. Saca al otro. Juega contra un bot o contra un amigo en el mismo teclado.',
+    'Two heavyweights, one round ring. Push the other one out. Play a bot, a friend on the same keyboard, or a friend online.': 'Dos pesos pesados, un círculo. Saca al otro. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.',
     'Vs Bot': 'Contra un bot', 'Four levels, from a pushover to a brick wall.': 'Cuatro niveles, desde un blandito hasta una pared de ladrillos.',
     'Bot level': 'Nivel del bot', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil', 'Expert': 'Experto', 'Play': 'Jugar',
     '2 Players': '2 jugadores', 'Same keyboard (WASD against the arrows), or two controllers.': 'El mismo teclado (WASD contra las flechas) o dos mandos.',
@@ -59,6 +59,19 @@
     'PUSH!': '¡A EMPUJAR!', 'ROUND THE SIDE!': '¡POR EL COSTADO!', 'BOUNCED!': '¡REBOTÓ!', 'CLASH!': '¡CHOQUE!', 'DODGED!': '¡ESQUIVADO!',
     'SAVED!': '¡SALVADO!', 'RINGOUT!': '¡FUERA!', 'TIME!': '¡TIEMPO!', 'PUSH BACK!': '¡EMPUJA AL CENTRO!',
     'Push the stick toward the middle!': '¡Inclina el joystick hacia el centro!', 'The ring is closing in!': '¡El círculo se cierra!',
+    // online
+    'Online': 'En línea', '1 v 1 with a friend anywhere: make a room and share its code.': '1 contra 1 con un amigo donde sea: crea una sala y comparte su código.',
+    'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Play in room': 'Jugar en la sala', 'Online room': 'Sala en línea', 'Invite link': 'Enlace de invitación',
+    'Copy link': 'Copiar enlace', 'Invite link copied': 'Enlace copiado', 'Previous wrestler': 'Luchador anterior', 'Next wrestler': 'Luchador siguiente',
+    'Ready': 'Listo', 'Not ready': 'No estoy listo', 'Leave room': 'Salir de la sala', 'Room {r}': 'Sala {r}', 'you': 'tú', 'Waiting…': 'Esperando…',
+    'Send them the link or the room code': 'Mándale el enlace o el código de la sala', 'Ring: {r} · First to {n}': 'Círculo: {r} · Al mejor de {n}',
+    'you pick these on the menu, as the host': 'los eliges tú en el menú, porque abriste la sala', 'the host picks these': 'los elige quien abrió la sala',
+    'Nobody else here yet. Send a friend the link, or the code {r}.': 'Todavía no hay nadie más. Mándale a un amigo el enlace o el código {r}.',
+    'Waiting for {n} to be ready…': 'Esperando a que {n} esté listo…', 'Joining room {r}…': 'Entrando a la sala {r}…',
+    'You were invited to room {r}. Press Play in room to join.': 'Te invitaron a la sala {r}. Pulsa Jugar en la sala para entrar.',
+    'Your opponent left the room.': 'Tu rival salió de la sala.', 'You are {p}': 'Eres {p}', 'Rematch (ready)': 'Revancha (listo)', 'Still playing': 'La partida sigue',
+    'Couldn\u2019t reach the game server. A school or work network may be blocking it; try another network, or play the bot.': 'No se pudo conectar con el servidor del juego. Puede que la red de la escuela o del trabajo lo bloquee; prueba otra red o juega contra el bot.',
+    'That room already has two wrestlers in it. Try another code.': 'Esa sala ya tiene dos luchadores. Prueba otro código.',
     // controls panel (../keybinds.js)
     'Player 1, and you when playing alone': 'Jugador 1, y tú cuando juegas solo', 'Player 2, and you when playing alone': 'Jugador 2, y tú cuando juegas solo',
     'Up': 'Arriba', 'Left': 'Izquierda', 'Down': 'Abajo', 'Right': 'Derecha', 'Sound on / off': 'Sonido sí / no'

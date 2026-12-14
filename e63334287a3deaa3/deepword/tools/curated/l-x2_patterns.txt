@@ -1,0 +1,32 @@
+list: x2_patterns
+# Curated answers for the list "x2_patterns" (bank file l-x2_patterns.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a pattern you'd see on clothes or wallpaper
+
+[said]
+Stripes
+Polka dots
+Plaid
+--- 3
+Floral
+Checkered
+Camouflage
+Paisley
+Leopard print
+Zigzag
+Tie-dye
+--- 10
+Zebra print
+Argyle
+Houndstooth
+Gingham
+Pinstripe
+Hearts
+Stars
+
+[gem]
+Quatrefoil
+Tattersall
+Toile
+Ikat
+Greek key
+Fair Isle

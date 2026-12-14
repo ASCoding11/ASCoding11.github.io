@@ -1,0 +1,46 @@
+list: x2_singers
+# Curated answers for the list "x2_singers" (bank file l-x2_singers.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous solo singer or rapper
+
+[said]
+Taylor Swift
+Beyonce
+Drake
+--- 3
+Michael Jackson
+Ariana Grande
+Justin Bieber
+Billie Eilish
+Ed Sheeran
+Rihanna
+Eminem
+--- 10
+Elvis Presley
+Olivia Rodrigo
+Bruno Mars
+Lady Gaga
+Adele
+Kendrick Lamar
+The Weeknd
+Harry Styles
+Sabrina Carpenter
+Kanye West
+Travis Scott
+Dua Lipa
+Katy Perry
+Shakira
+Post Malone
+Selena Gomez
+Bad Bunny
+Madonna
+Whitney Houston
+Miley Cyrus
+--- 30
+
+[gem]
+Lata Mangeshkar
+Celia Cruz
+Enya
+Sam Cooke
+Roy Orbison
+Arijit Singh

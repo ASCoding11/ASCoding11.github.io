@@ -1,0 +1,91 @@
+/* Slickwater: core. The SW namespace, maths, seeded random, events, the systems list, TUNING and the save.
+   Read DESIGN.md in this folder first: it is the contract every file here follows.
+
+   STYLE BRIEF (game-art-direction)
+   1. Mood: salt-bright, sun-bleached, breezy. A small port city on a clear afternoon.
+   2. Palette: SW.PAL below. Background family warm sand and pale sky; dominant teal (sea, glass, signs); accent coral
+      (the player's markers, objectives); danger signal red-orange (heat, police lights). No hex values outside SW.PAL.
+   3. Shape language: blocky with chamfered corners. Buildings, cars, people and HUD plates all use flat faces and
+      small bevels; HUD corners are cut at 45 degrees, never rounded.
+   4. Lighting: one warm sun with a soft shadow, a cool sky fill, light distance haze. Flat-shaded low-poly surfaces.
+   5. Realism level: polished-stylized. Real-world sizes in metres, simple forms, no photo textures.
+   6. Type: Archivo Black for titles and numbers, Archivo for everything else. */
+(function () {
+  'use strict';
+  const SW = window.SW = { GAME_NAME: 'Slickwater', CITY_NAME: 'Slickwater' };
+  const P = SW.params = new URLSearchParams(location.search);
+
+  // ---- maths
+  SW.clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  SW.sat = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  SW.lerp = (a, b, t) => a + (b - a) * t;
+  SW.damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));          // frame-rate independent ease
+  SW.angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
+  SW.dampAng = (a, b, k, dt) => a + SW.angDiff(a, b) * (1 - Math.exp(-k * dt));
+  SW.rng = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  SW.hash2 = (x, y) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  SW.dist2 = (ax, az, bx, bz) => { const dx = ax - bx, dz = az - bz; return dx * dx + dz * dz; };
+  /* Headings: yaw 0 faces +Z, and the forward vector of yaw is (sin yaw, 0, cos yaw). An Object3D with
+     rotation.y = yaw has its local +Z pointing forward. Every file uses this. */
+  SW.fwdX = (yaw) => Math.sin(yaw); SW.fwdZ = (yaw) => Math.cos(yaw);
+  SW.yawTo = (dx, dz) => Math.atan2(dx, dz);
+
+  // ---- the palette (sRGB hex; SW.lin turns one into the linear colour three.js lights with)
+  SW.PAL = {
+    sky: '#bfe3f2', haze: '#dcebe8', sun: '#fff1d6', fill: '#9fc4dc',
+    sea: '#2f8f95', seaDeep: '#1f6b78',
+    road: '#4a4e52', roadLine: '#e9e2c8', walk: '#b9b3a4', curb: '#8f8a7e', lot: '#a9a48f', grass: '#7fae6a', sand: '#e2d3a6',
+    wallA: '#e8dcc0', wallB: '#d9b99a', wallC: '#c9d4cf', wallD: '#e3a88a', wallE: '#9fb7c4', wallF: '#f1ece0', brick: '#b5694f', steel: '#7d8b92',
+    roof: '#6f6a63', glass: '#3f7f8c', glassLit: '#8fd0d6', awning: '#2f8f95',
+    carA: '#d8563f', carB: '#2f8f95', carC: '#f1ece0', carD: '#3b4046', carE: '#e2b23e', carF: '#5d7fb0', tyre: '#1e2022',
+    patrol: '#f1ece0', patrolBand: '#234a6b', lightRed: '#ff5a36', lightBlue: '#3f8cff',
+    skinA: '#e9c3a0', skinB: '#b9825c', skinC: '#7a5238', clothA: '#d8563f', clothB: '#2f6f8f', clothC: '#e2b23e', clothD: '#4c5a50', clothE: '#f1ece0', clothF: '#3b4046',
+    accent: '#ff7a59', danger: '#ff4a26', ok: '#58c08a', ink: '#14202a', paper: '#f6f1e4', plate: 'rgba(16,26,34,.72)'
+  };
+  SW.lin = (hex, mul) => { const c = new THREE.Color(hex), f = (v) => Math.pow(v, 2.2) * (mul || 1); return new THREE.Color(f(c.r), f(c.g), f(c.b)); };
+
+  // ---- events
+  const subs = {};
+  SW.on = (n, f) => { (subs[n] = subs[n] || []).push(f); };
+  SW.emit = (n, a, b, c) => { const l = subs[n]; if (l) for (let i = 0; i < l.length; i++) l[i](a, b, c); };
+
+  // ---- systems: SW.system({ name, order, init(), reset(), step(dt), frame(dt, alpha) }). main.js runs them by order.
+  SW.systems = [];
+  SW.system = (s) => { SW.systems.push(s); SW.systems.sort((a, b) => (a.order || 0) - (b.order || 0)); return s; };
+
+  // ---- words (English in the code; a Spanish file can come later through the Back Room's lang.js)
+  SW.T = (en, vars) => (window.BackRoomLang ? BackRoomLang.t(en, vars) : en.replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m)));
+
+  /* ---- TUNING: every feel number, with its unit. Systems read these; none of them keeps a magic number.
+     A file may add its own block (SW.TUNING.vehicle = {...}) at load, but the shared ones are fixed here. */
+  SW.TUNING = {
+    step: 1 / 60,                       // s, the fixed simulation step
+    world: { chunk: 96, road: 16, walk: 3, lane: 2.5, n: 10 },      // m: chunk size, road width curb to curb plus both sidewalks, sidewalk width, lane centre offset from the road centre; n chunks a side
+    stream: { load: 2, keep: 3, msPerFrame: 1.5, fog: 0.0042 },     // chunks (Chebyshev) built around the player; chunks kept before unloading (hysteresis); build budget ms a frame; FogExp2 density
+    player: { walk: 2.2, run: 5.6, accel: 22, radius: 0.35, height: 1.75, health: 100, useRange: 3.2 },      // m/s, m/s, m/s2, m, m, points, m to a car door
+    cam: { footDist: 4.6, footHeight: 1.9, carDist: 7.4, carHeight: 2.7, fov: 62, fovSpeed: 12, sens: 0.0024 },   // m, m, m, m, degrees, extra degrees at top speed, radians a pixel
+    budget: { cars: 18, carsLow: 10, fullSim: 7, peds: 28, pedsLow: 14, police: 4, drawCalls: 200 },             // hard caps on live things
+    /* Spawning (after Obbe Vermeij's account of GTA 3: far when the spot is on screen, near when it is not; a thing
+       must be off screen for a grace time before it may be removed). Distances in m from the camera. */
+    traffic: { spawnSeen: 95, spawnUnseen: 32, despawnSeen: 125, despawnUnseen: 48, grace: 2, fullSimR: 28, cruise: 11, gap: 9 },   // cruise m/s, following gap m
+    peds: { spawnSeen: 60, spawnUnseen: 18, despawnSeen: 80, despawnUnseen: 30, grace: 2, walk: 1.3, flee: 4.6, witnessR: 40, reportTime: 3.5 },   // witnessR m, reportTime s from seeing a crime to heat going up
+    heat: { max: 5, built: 2, zoneR: [0, 140, 200, 260, 320, 380], lose: 6, seeR: 60, bustSpeed: 1.5, bustTime: 2.5 }   // zone radius m per level; s out of the zone and unseen to clear; m a unit can see; caught when slower than m/s for s beside a unit
+  };
+
+  // ---- shared state every system may read. The owner of each is named in DESIGN.md.
+  SW.state = 'boot';            // boot, title, play, pause, caught, down (main.js)
+  SW.time = 0;                  // s of play simulated (main.js)
+  SW.low = false;               // low quality: phones and ?low (render.js)
+
+  // ---- settings and save. localStorage 'slickwater:save' = { v: 1, settings: {quality, sens, vol, invertY, reduceMotion}, missions: {id: {done, best}}, cash }
+  const KEY = 'slickwater:save';
+  const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false, reduceMotion: false };
+  const S = SW.save = { v: 1, settings: Object.assign({}, DEF), missions: {}, cash: 0 };
+  try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.cash = j.cash | 0; } } catch (e) {}
+  SW.settings = S.settings;
+  SW.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  SW.touch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch');
+  SW.test = P.has('test');
+  SW.errors = [];
+  window.addEventListener('error', (e) => { SW.errors.push(String(e.message || e)); });
+})();

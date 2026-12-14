@@ -26,6 +26,9 @@
  * not cheat-proof. Nothing here can break a game: every entry point swallows its own errors, and a game that can't reach
  * the database still gets a rating from the opponents it could read.
  *
+ * A game the player has set to Unranked (the Ranked | Unranked switch from stats.js) is never rated: report() gives null
+ * and the pill says "Unranked match · rating unchanged" instead (BackRoomElo.ranked() tells a game which it is).
+ *
  * BackRoomElo.get() gives { r, g, wn, pk }; a 'backroom:elo' event on document carries { game, before, after, delta }.
  * After a rated match a small pill at the top of the page shows the new rating for a few seconds (BackRoomElo.quiet = true
  * turns that off for a game that shows it itself). Then flex.js is loaded to offer a share card when the match took the
@@ -151,6 +154,24 @@
     } catch (e) {}
   }
 
+  // ---------------- Ranked or unranked ----------------
+  // The Ranked | Unranked switch beside the game's Leaderboard button (stats.js, BackRoomRanked) is remembered in
+  // localStorage 'ranked:v1' ({ <folder>: 0 } when unranked). An unranked match is never rated: report() gives null.
+  function rankedNow() {
+    try { if (window.BackRoomRanked && window.BackRoomRanked.game === GAME) return !!window.BackRoomRanked.on(); } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem('ranked:v1') || 'null'); return !(o && o[GAME] === 0); } catch (e) { return true; }
+  }
+  function unrankedPill() {
+    if (api.quiet) return;
+    try {
+      show(0, 0, 0);                       // builds the pill, then the text is replaced
+      var L = window.BackRoomLang, t = function (s) { try { return L ? L.t(s) : s; } catch (e) { return s; } };
+      pill.textContent = t('Unranked match · rating unchanged');
+      pill.title = t('Unranked match · rating unchanged');
+    } catch (e) {}
+  }
+  try { window.BackRoomLang && window.BackRoomLang.add({ 'Unranked match · rating unchanged': 'Partida sin ranking · tu puntaje queda igual' }); } catch (e) {}
+
   // ---------------- Reporting a match ----------------
   var lastId = null; try { lastId = sessionStorage.getItem('elo:last:' + GAME); } catch (e) {}
   var busy = false;
@@ -168,6 +189,12 @@
       opp = opp.filter(function (x) { return !x.u || x.u !== mine; });
       var humans = opp.filter(function (x) { return x.u; });
       if (!humans.length) return Promise.resolve(null);                 // nobody real to be rated against
+      if (!rankedNow()) {                                              // the player chose Unranked for this game: no change
+        if (id !== null) { lastId = id; try { sessionStorage.setItem('elo:last:' + GAME, id); } catch (e) {} }
+        unrankedPill();
+        try { document.dispatchEvent(new CustomEvent('backroom:elo', { detail: { game: GAME, unranked: true } })); } catch (e) {}
+        return Promise.resolve(null);
+      }
       busy = true;
       if (id !== null) { lastId = id; try { sessionStorage.setItem('elo:last:' + GAME, id); } catch (e) {} }
       var reads = humans.map(function (x) {
@@ -193,6 +220,6 @@
     } catch (e) { busy = false; return Promise.resolve(null); }
   }
 
-  var api = { game: GAME, quiet: false, report: report, get: function () { return { r: Math.round(rank.r), g: rank.g, wn: rank.wn, pk: Math.round(rank.pk) }; }, START: START };
+  var api = { game: GAME, quiet: false, report: report, ranked: rankedNow, get: function () { return { r: Math.round(rank.r), g: rank.g, wn: rank.wn, pk: Math.round(rank.pk) }; }, START: START };
   window.BackRoomElo = api;
 })();

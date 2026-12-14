@@ -130,6 +130,7 @@
     '{t} team wins': 'Ganó el equipo {t}',
     'Capture the flag on {map}: {a} {x} – {y} {b}.': 'Captura la bandera en {map}: {a} {x} – {y} {b}.',
     'You called The Big Fry on {map}.': 'Llamaste a The Big Fry en {map}.', '{w} called The Big Fry on {map}.': '{w} llamó a The Big Fry en {map}.',
+    'You played unranked: your rating stays as it was.': 'Jugaste sin ranking: tu puntaje queda igual.',
     'Unranked': 'Sin ranking', 'Capture the flag is unranked': 'Captura la bandera no cuenta para el ranking', '{m} is unranked': '{m} no cuenta para el ranking',
     'Unranked until another real player joins': 'Sin ranking hasta que entre otro jugador real',
     'Ranked {x} · {n} real player': 'Con ranking {x} · {n} jugador real', 'Ranked {x} · {n} real players': 'Con ranking {x} · {n} jugadores reales', 'Ranked {x} · bots only': 'Con ranking {x} · solo bots',

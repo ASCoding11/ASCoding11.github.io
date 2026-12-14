@@ -22,7 +22,7 @@ const NEWS_JS = 'e63334287a3deaa3/news.js';
 const NEWS_ES = 'e63334287a3deaa3/news-es.js';
 const TZ = process.env.NEWS_TZ || 'America/New_York';
 const KINDS = ['game', 'feature', 'fix', 'soon'];
-const FIELDS = ['kind', 'title', 'cover', 'items', 'games', 'img', 'tags', 'link', 'date', 'noVersion', 'es'];
+const FIELDS = ['kind', 'title', 'cover', 'items', 'games', 'img', 'tags', 'link', 'date', 'noVersion', 'theme', 'es'];
 
 const abs = (p) => path.join(ROOT, p);
 
@@ -52,6 +52,7 @@ function read(file) {
   if (e.link !== undefined && !(e.link && isStr(e.link.text) && /^\/(?!\/)/.test(e.link.href || ''))) errors.push('"link" must be {"text": "...", "href": "/a-page-on-this-site/"}');
   if (e.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) errors.push('"date" must be YYYY-MM-DD (leave it out to use the merge day)');
   if (e.noVersion !== undefined && e.noVersion !== true) errors.push('"noVersion" can only be true');
+  if (e.theme !== undefined && !(e.theme === true && e.kind === 'feature')) errors.push('"theme" can only be true, on a "feature" entry for a new theme or look');
   if (e.es !== undefined && !(e.es && typeof e.es === 'object' && !Array.isArray(e.es) && Object.values(e.es).every(isStr))) errors.push('"es" must be {"English line": "Spanish line", ...}');
   if (!errors.length) {
     const es = e.es || {};
@@ -99,6 +100,7 @@ function render(e, date, version) {
   if (e.img) extra.push(`img: ${Array.isArray(e.img) ? list(e.img) : q(e.img)}`);
   if (e.tags) extra.push(`tags: ${list(e.tags)}`);
   if (e.link) extra.push(`link: {text: ${q(e.link.text)}, href: ${q(e.link.href)}}`);
+  if (e.theme === true) extra.push('theme: true');
   extra.push('items: [');
   const items = e.items.map((s) => '      ' + q(s)).join(',\n');
   return `    ${head}\n     ${extra.join(', ')}\n${items}]},\n`;

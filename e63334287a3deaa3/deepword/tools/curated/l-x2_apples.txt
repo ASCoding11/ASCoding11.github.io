@@ -1,0 +1,46 @@
+list: x2_apples
+# Curated answers for the list "x2_apples" (bank file l-x2_apples.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a variety of apple
+
+[said]
+Granny Smith
+Red Delicious
+Honeycrisp
+--- 3
+Gala
+Fuji
+Golden Delicious
+Pink Lady
+McIntosh
+Braeburn
+Crab apple
+--- 10
+Jazz
+Cosmic Crisp
+Ambrosia
+Empire
+Cortland
+Envy
+Jonagold
+Bramley
+Cox
+Opal
+SweeTango
+Jonathan
+Rome
+Macoun
+Winesap
+Northern Spy
+Gravenstein
+Pippin
+Zestar
+Honeygold
+--- 30
+
+[gem]
+Arkansas Black
+Esopus Spitzenburg
+Knobby Russet
+Pink Pearl
+Bloody Ploughman
+Pitmaston Pineapple

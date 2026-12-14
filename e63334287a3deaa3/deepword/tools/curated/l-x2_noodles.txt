@@ -1,0 +1,46 @@
+list: x2_noodles
+# Curated answers for the list "x2_noodles" (bank file l-x2_noodles.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a noodle dish or a noodle soup
+
+[said]
+Ramen
+Spaghetti
+Mac and cheese
+--- 3
+Chicken noodle soup
+Pad Thai
+Lo mein
+Pho
+Chow mein
+Lasagna
+Udon
+--- 10
+Instant noodles
+Fettuccine Alfredo
+Stir-fry noodles
+Carbonara
+Beef stroganoff
+Soba
+Dan dan noodles
+Singapore noodles
+Yakisoba
+Pasta salad
+Laksa
+Drunken noodles
+Japchae
+Buttered noodles
+Tuna noodle casserole
+Wonton noodle soup
+Pad see ew
+Sesame noodles
+Chow fun
+Kugel
+--- 30
+
+[gem]
+Ash reshteh
+Yakamein
+Mohinga
+Cao lau
+Laghman
+Saimin

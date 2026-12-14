@@ -1,0 +1,46 @@
+list: x2_frogs
+# Curated answers for the list "x2_frogs" (bank file l-x2_frogs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of frog, toad, newt or salamander
+
+[said]
+Bullfrog
+Tree frog
+Poison dart frog
+--- 3
+Toad
+Tadpole
+Red-eyed tree frog
+Newt
+Salamander
+Cane toad
+Axolotl
+--- 10
+Leopard frog
+Kermit
+Spring peeper
+Green frog
+Glass frog
+Common frog
+Goliath frog
+Pacman frog
+African clawed frog
+Fire-bellied toad
+Wood frog
+American toad
+Green tree frog
+Fire salamander
+Tiger salamander
+Hellbender
+Mudpuppy
+Pickerel frog
+Great crested newt
+Natterjack toad
+--- 30
+
+[gem]
+Olm
+Coqui
+Purple frog
+Hairy frog
+Caecilian
+Paradoxical frog

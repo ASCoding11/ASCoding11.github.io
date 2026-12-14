@@ -1,0 +1,46 @@
+list: x2_xmassongs
+# Curated answers for the list "x2_xmassongs" (bank file l-x2_xmassongs.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a Christmas song or carol
+
+[said]
+Jingle Bells
+Rudolph the Red-Nosed Reindeer
+All I Want for Christmas Is You
+--- 3
+Silent Night
+Frosty the Snowman
+Santa Claus Is Comin' to Town
+Deck the Halls
+We Wish You a Merry Christmas
+Last Christmas
+Feliz Navidad
+--- 10
+Jingle Bell Rock
+White Christmas
+Let It Snow
+Rockin' Around the Christmas Tree
+The Twelve Days of Christmas
+Joy to the World
+It's Beginning to Look a Lot Like Christmas
+Winter Wonderland
+O Holy Night
+Little Drummer Boy
+Santa Baby
+Have Yourself a Merry Little Christmas
+The Christmas Song
+O Christmas Tree
+Away in a Manger
+It's the Most Wonderful Time of the Year
+Hark! The Herald Angels Sing
+You're a Mean One, Mr. Grinch
+I Saw Mommy Kissing Santa Claus
+Sleigh Ride
+--- 30
+
+[gem]
+Gaudete
+Huron Carol
+Riu Riu Chiu
+Personent Hodie
+Coventry Carol
+Suzy Snowflake

@@ -1,0 +1,66 @@
+list: x2_london
+# Curated answers for the list "x2_london" (bank file l-x2_london.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous sight or landmark in London
+
+[said]
+Big Ben
+Buckingham Palace
+London Eye
+--- 3
+Tower Bridge
+Tower of London
+London Bridge
+Westminster Abbey
+Trafalgar Square
+Houses of Parliament
+St Paul's Cathedral
+--- 10
+The Shard
+Hyde Park
+Piccadilly Circus
+British Museum
+Wembley Stadium
+Natural History Museum
+Kensington Palace
+Covent Garden
+Madame Tussauds
+Harrods
+The Gherkin
+Oxford Street
+10 Downing Street
+Globe Theatre
+Tate Modern
+Camden Market
+King's Cross Station
+Nelson's Column
+Science Museum
+Regent's Park
+--- 30
+Greenwich
+Leicester Square
+Abbey Road
+River Thames
+The O2
+Notting Hill
+Kew Gardens
+National Gallery
+London Zoo
+Hampton Court Palace
+Borough Market
+Royal Albert Hall
+Canary Wharf
+Soho
+Victoria and Albert Museum
+The Mall
+Wimbledon
+Cutty Sark
+Marble Arch
+Portobello Road
+
+[gem]
+Cleopatra's Needle
+Thames Barrier
+Highgate Cemetery
+Leadenhall Market
+Speakers' Corner
+Little Venice

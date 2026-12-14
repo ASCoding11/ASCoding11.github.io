@@ -1,0 +1,46 @@
+list: x2_seafood
+# Curated answers for the list "x2_seafood" (bank file l-x2_seafood.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a fish or seafood that people eat
+
+[said]
+Salmon
+Shrimp
+Tuna
+--- 3
+Lobster
+Crab
+Cod
+Tilapia
+Fish sticks
+Oyster
+Clam
+--- 10
+Calamari
+Scallop
+Catfish
+Trout
+Sushi
+Mussel
+Halibut
+Sardine
+Crawfish
+Mahi-mahi
+Anchovy
+Haddock
+Octopus
+Swordfish
+Sea bass
+Caviar
+Flounder
+Eel
+Snapper
+Mackerel
+--- 30
+
+[gem]
+Barnacle
+Geoduck
+Bombay duck
+Opah
+Bottarga
+Hilsa

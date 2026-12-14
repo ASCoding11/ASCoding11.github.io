@@ -1,0 +1,46 @@
+list: x2_dumplings
+# Curated answers for the list "x2_dumplings" (bank file l-x2_dumplings.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of dumpling or stuffed, wrapped food
+
+[said]
+Dumpling
+Ravioli
+Potsticker
+--- 3
+Burrito
+Egg roll
+Taco
+Spring roll
+Wonton
+Gyoza
+Pierogi
+--- 10
+Empanada
+Calzone
+Tortellini
+Samosa
+Tamale
+Hot Pocket
+Bao
+Pizza roll
+Quesadilla
+Soup dumpling
+Sushi roll
+Stuffed pepper
+Enchilada
+Gnocchi
+Wrap
+Dim sum
+Pasty
+Chicken and dumplings
+Crab rangoon
+Momo
+--- 30
+
+[gem]
+Culurgiones
+Khinkali
+Cepelinai
+Yomari
+Tlacoyo
+Kroppkakor

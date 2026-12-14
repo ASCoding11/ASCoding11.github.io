@@ -22,7 +22,15 @@
    Look: Deepword's own pixel art. The ocean is drawn at about a third of the screen's resolution and shown
    with hard pixels, and the cards follow the same grid: one UI pixel is --p (3 CSS px), every border is one
    pixel, corners are notched, shadows are hard and nothing is blurred. Type: Jersey 15 for text, Silkscreen
-   for small capitals, Press Start 2P for the title, the final depth and the zone banner. */
+   for small capitals, Press Start 2P for the title, the final depth and the zone banner.
+   Style brief (December 2026, the catch update):
+   1 Mood: bright, curious, deep. 2 Palette: navy panels over the sea's own blues; aqua is the accent, coral the
+   Brawl's, red the danger colour; the six tier colours and five zone colours are the only other hues (all named
+   below or in TIERS and ZCOL). 3 Shape: blocky, one UI pixel (--p), notched corners. 4 Lighting: flat, a lit top
+   row and a shaded bottom row. 5 Realism: stylized pixel art. 6 Type: Jersey 15, Silkscreen, Press Start 2P.
+   The catch: each tier has its own small creature (CATCH in the script, 12 by 12 sprite pixels, shown at one or
+   two UI pixels per sprite pixel), each category an icon, and the results open with the dive log: eight columns
+   sinking through the zones, each with its catch at the tip. All of it is Deepword's own art, drawn in code. */
 :root{
   --ink:#f1f7ff;
   --ink-2:rgba(241,247,255,.7);
@@ -74,7 +82,7 @@ input{user-select:text;-webkit-user-select:text}
     0 calc(var(--p)*-1) 0 0 var(--fc),0 var(--p) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc),
     0 0 0 var(--p) var(--edge),0 calc(var(--p)*-2) 0 0 var(--edge),0 calc(var(--p)*2) 0 0 var(--edge),calc(var(--p)*-2) 0 0 0 var(--edge),calc(var(--p)*2) 0 0 0 var(--edge),
     0 calc(var(--p)*3) 0 0 var(--sh),calc(var(--p)*-2) var(--p) 0 0 var(--sh),calc(var(--p)*2) var(--p) 0 0 var(--sh),0 var(--p) 0 var(--p) var(--sh)}
-.pill,.text,.ans,.prefix,.sel select,.stats3>div,.plist li,.zoneTag,.rTier,.pcat,.chip,.rhead,.rbody,.hint .sugg,.air,#gauge .gline,.squares i,.chk input,.lng-opts,.pips,.brev span.r{
+.pill,.text,.ans,.prefix,.sel select,.stats3>div,.plist li,.zoneTag,.rTier,.pcat,.chip,.rhead,.rbody,.hint .sugg,.air,#gauge .gline,.chk input,.lng-opts,.pips,.brev span.r{
   --fc:var(--edge);--hi:transparent;--lo:transparent;
   box-shadow:inset 0 var(--p) 0 0 var(--hi),inset 0 calc(var(--p)*-1) 0 0 var(--lo),
     0 calc(var(--p)*-1) 0 0 var(--fc),0 var(--p) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc)}
@@ -248,6 +256,40 @@ details.how b{color:var(--ink)}
 .rRare{margin:8px 0 0;font:18px/1.25 var(--f-u);color:var(--ink-3)}
 .reveal .ghost{margin-top:16px}
 
+/* ---- the catch: a creature per tier (the script makes the pictures), a rarity ladder, category icons, the dive log */
+.catch{display:inline-block;flex:none;width:calc(var(--p)*12);height:calc(var(--p)*12);background:center/100% 100% no-repeat;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated;vertical-align:middle}
+.catch.big{width:calc(var(--p)*24);height:calc(var(--p)*24)}
+#rCatch{display:block;margin:0 auto 6px;animation:popin .3s steps(4),bob 1.2s .3s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(calc(var(--p)*-1))}}
+.ladder{display:flex;justify-content:center;gap:var(--p);margin:10px 0 0}
+.ladder i{width:calc(var(--p)*5);height:calc(var(--p)*2);background:var(--well);box-shadow:0 0 0 var(--p) var(--edge)}
+.ladder i.on{background:var(--c)}
+.ladder i.at{height:calc(var(--p)*3);margin-top:calc(var(--p)*-1)}
+.cicon{display:inline-block;width:calc(var(--p)*7);height:calc(var(--p)*7);margin:0 6px 0 var(--p);vertical-align:middle;background:center/100% 100% no-repeat;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
+.cicon+.pcat{vertical-align:middle;margin-left:0}
+/* the dive log: eight columns, one per prompt, each as deep as the dive was after it; --dh is the height of the
+   whole sea (0 to 10,935 m on the ocean's own scale, so the zone bands sit where the gauge's do) */
+.dlog{--dh:132px;position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--p);height:calc(var(--dh) + 42px);margin:8px var(--p) 16px;padding:18px 6px 24px;background:var(--well);--fc:var(--edge);
+  box-shadow:0 calc(var(--p)*-1) 0 0 var(--fc),0 var(--p) 0 0 var(--fc),calc(var(--p)*-1) 0 0 0 var(--fc),var(--p) 0 0 0 var(--fc)}
+.dlog::before{content:'';position:absolute;left:0;right:0;top:18px;height:var(--dh);opacity:.2;pointer-events:none;
+  background:linear-gradient(180deg,#7df5dc 0 12.8%,#4fe3c1 12.8% 30.8%,#5aa9ff 30.8% 56.4%,#b48bff 56.4% 74.4%,#ffd166 74.4%)}
+.dlog::after{content:'';position:absolute;left:0;right:0;top:calc(18px - var(--p));height:var(--p);background:#eaf8ff;opacity:.7}
+.dcol{position:relative;min-width:0}
+.dcol b{position:absolute;left:50%;top:0;width:calc(var(--p)*4);margin-left:calc(var(--p)*-2);height:calc(var(--dh)*var(--f));
+  background:linear-gradient(180deg,#7df5dc 0 12.8%,#4fe3c1 12.8% 30.8%,#5aa9ff 30.8% 56.4%,#b48bff 56.4% 74.4%,#ffd166 74.4%) top/100% var(--dh) no-repeat;
+  box-shadow:calc(var(--p)*-1) 0 0 0 var(--edge),var(--p) 0 0 0 var(--edge);animation:sink .5s both steps(8);animation-delay:calc(var(--i)*70ms)}
+@keyframes sink{from{height:0}}
+.dcol .catch,.dcol .none{position:absolute;left:50%;top:calc(var(--dh)*var(--f));transform:translate(-50%,-50%);animation:popin .24s both steps(3);animation-delay:calc(var(--i)*70ms + .4s)}
+.dcol .none{width:calc(var(--p)*4);height:calc(var(--p)*4);background:var(--panel-2);box-shadow:0 0 0 var(--p) var(--edge)}
+/* the tiers and their creatures, in How to play */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:12px 0 4px}
+.legend div{display:flex;align-items:center;gap:8px;min-width:0;font:17px/1.1 var(--f-u);color:var(--ink)}
+.legend small{display:block;font:10px/1.2 var(--f-s);letter-spacing:.04em;text-transform:uppercase;color:var(--tc)}
+.rme .catch{margin:-8px 0 -6px}
+@media (prefers-reduced-motion:reduce){#rCatch,.dcol b,.dcol .catch,.dcol .none{animation:none}}
+@media (max-width:600px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.rme .tg{display:none}.dlog{padding-left:2px;padding-right:2px}}
+@media (max-height:460px){#rCatch{display:none}.ladder{margin-top:6px}}
+
 /* depth gauge: the zones in bands; the part not yet reached is shaded over (the fill's shadow) */
 #gauge{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:34px;height:min(52vh,420px);display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;z-index:4}
 #gauge .gline{flex:1;width:12px;position:relative;overflow:hidden;
@@ -261,10 +303,6 @@ details.how b{color:var(--ink)}
 .big{margin:8px 0 2px;font:clamp(44px,9vw,64px)/1 var(--f-d);letter-spacing:.01em;font-variant-numeric:tabular-nums}
 #rDepth{margin:14px 0 10px;font:40px/1.1 var(--f-t);word-spacing:-.5em;color:transparent;background:linear-gradient(180deg,#fff 0 .5em,var(--zone) .5em);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 var(--p) 0 var(--edge)) drop-shadow(0 var(--p) 0 rgba(2,8,20,.6))}
 .zoneTag{--fc:var(--zone);display:inline-block;font:12px/1 var(--f-s);letter-spacing:.06em;text-transform:uppercase;color:var(--zone);background:rgba(2,8,20,.35);padding:6px 9px 5px;margin:6px var(--p) 14px}
-/* the eight prompts as pixel tiles in their tiers' colours (the share text keeps the emoji squares) */
-.squares{display:flex;flex-wrap:wrap;gap:9px;margin:6px var(--p) 18px}
-.squares i{--hi:rgba(255,255,255,.35);--lo:rgba(0,0,0,.25);width:24px;height:24px;background:var(--c,#1a2742)}
-.squares i.miss{--hi:transparent;--lo:transparent;background:var(--well)}
 .rhelp{margin:0 0 12px}
 /* each prompt is a row: the prompt, then your answer, its tier and points. Press it for the best answers. */
 .dlist{list-style:none;margin:0;padding:0 var(--p);display:flex;flex-direction:column;gap:12px}
@@ -499,6 +537,7 @@ li.open>.rhead{background:#1a3460}
             <li data-i18n-html data-noi18n><b>Blowfish Brawl:</b> same prompt for everyone in the room, 10 seconds that shrink to 6. An answer nobody else sent first keeps you safe; a blank, an invalid answer or a duplicate puffs you up. Three puffs and you pop. Last one swimming wins.</li>
             <li data-i18n-html data-noi18n><b>Keys:</b> Enter sends, Esc pauses in Practice, M mutes.</li>
           </ul>
+          <div class="legend" data-legend></div>
         </details>
       </div>
 
@@ -517,7 +556,7 @@ li.open>.rhead{background:#1a3460}
     <div class="hud"><div class="pill" id="dProg">1 / 8</div><div class="pill"><b id="dPts">0</b> pts</div></div>
     <div class="pwrap">
       <div class="pcard" id="pcard">
-        <span class="pcat" id="pcat">Geography</span><span id="pEn"></span>
+        <i class="cicon" id="pIc" aria-hidden="true"></i><span class="pcat" id="pcat">Geography</span><span id="pEn"></span>
         <h2 class="pq" id="pq" data-noi18n>Name a country in Africa</h2>
         <div class="air"><i id="airBar"></i></div>
         <div id="askBox">
@@ -528,8 +567,10 @@ li.open>.rhead{background:#1a3460}
           <div class="hint" id="ansHint" data-noi18n></div>
         </div>
         <div class="reveal" id="reveal" hidden>
+          <i class="catch big" id="rCatch" aria-hidden="true" hidden></i>
           <div class="rAns" id="rAns" data-noi18n></div>
           <div class="rTier" id="rTier" hidden></div>
+          <div class="ladder" id="rLad" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="rPct" id="rPct"></div>
           <div class="rPts" id="rPts"></div>
           <div class="rRare" id="rRare"></div>
@@ -548,7 +589,7 @@ li.open>.rhead{background:#1a3460}
       <span class="zoneTag" id="rZone">Sunlit zone</span>
       <p class="mark" id="rMark"></p>
       <p class="mark rank" id="rRank" hidden></p>
-      <div class="squares" id="rSq" aria-label="Your dive, prompt by prompt"></div>
+      <div class="dlog" id="rSq" role="img" aria-label="Your dive, prompt by prompt"></div>
       <p class="msg rhelp" id="rHelp">Open a prompt to see its best answers.</p>
       <ol class="dlist" id="rList"></ol>
       <div class="stats3">
@@ -643,6 +684,7 @@ li.open>.rhead{background:#1a3460}
         <li data-i18n-html data-noi18n><b style="color:var(--ink)">Brawl:</b> one prompt for the whole room, 10 seconds down to 6. Duplicates go to whoever sent first; blank, invalid or duplicate puffs you. Three puffs and you pop.</li>
         <li data-i18n-html data-noi18n><b style="color:var(--ink)">Keys:</b> Enter sends, Esc pauses in Practice, M toggles sound.</li>
       </ul>
+      <div class="legend" data-legend></div>
       <div class="row" style="margin-top:16px"><button class="cta" id="helpClose" type="button">Got it</button></div>
     </div>
   </section>
@@ -2043,6 +2085,62 @@ function renderCal(days){
 }
 
 // =====================================================================
+//  The catch: Deepword's own creature for each tier, and an icon for each category. Each is a few rows of letters
+//  (one letter a sprite pixel, '.' clear) painted once onto a tiny canvas and used as a background picture, so
+//  they cost nothing per frame. Creatures get a one-pixel navy outline (12 by 12 with it); icons are one colour.
+// =====================================================================
+const CATCH_PAL={a:'#eaf8ff',b:'#bfe9ff',c:'#7fb9dd',y:'#ffd166',o:'#f09a3a',l:'#fff1b8',w:'#ffffff',k:'#0e1730',
+  g:'#5ef08f',d:'#2f9e5c',s:'#c8f7a0',u:'#5aa9ff',n:'#2f6fd0',i:'#a9d2ff',v:'#b48bff',p:'#e3d2ff',m:'#7c53d6',f:'#ff9f5a',r:'#a8552a',e:'#5a2c12'};
+const CATCH=[ // in TIERS' order: a scallop shell, a reef fish, a turtle, an octopus, a jellyfish, a treasure chest
+  ['...aaaa...','.aabbbbaa.','abbcbbcbba','abcbbcbbcb','bbcbbcbbcb','.bcbccbcb.','.bbcbbcbb.','..bbccbb..','...cbbc...','..cccccc..'],
+  ['....oo....','...yyyy...','o.yylyyyy.','ooyyyoywky','oyyyyoyyyy','oyyyyoyyyy','ooyyyoyyy.','o.yyyyyy..','...yyyy...','....oo....'],
+  ['..........','...dddd...','..dggggd..','.dgdggdgd.','.dggdggdss','sddddddssk','.ssssssss.','..ss..ss..','.ss....ss.','..........'],
+  ['...uuuu...','..uiuuuu..','.uiuuuuuu.','.uuuuuuuu.','.uwkuuwku.','.uuuuuuuu.','.uunuunuu.','u.u.uu.u.u','u.n.uu.n.u','.n..nn..n.'],
+  ['...vvvv...','..vppvvv..','.vpvvvvvv.','.vvvvvvvv.','vvwvvwvvwv','.mvmvvmvm.','..v.vv.v..','.v..v.v.v.','..v.v..v..','.v...v..v.'],
+  ['.......w..','..rrrrwyw.','.rffffrwr.','rffffffffr','ryyyyyyyyr','rfffyeyffr','rfffyyyffr','rffffffffr','rrrrrrrrrr','..........']
+];
+const CAT_ICON={
+  geo:['..###..','.#.#.#.','#######','#..#..#','#######','.#.#.#.','..###..'],
+  animals:['..#.#..','#.#.#.#','#.....#','..###..','.#####.','.#####.','..#.#..'],
+  food:['....#..','...#...','.##.##.','#######','#######','.#####.','..#.#..'],
+  words:['..###..','.#...#.','.#...#.','.#####.','.#...#.','.#...#.','.......'],
+  pop:['...#...','...#...','#######','.#####.','..###..','.##.##.','.#...#.'],
+  science:['..###..','..#.#..','..#.#..','.#...#.','.#####.','#######','#######'],
+  sports:['#######','#.###.#','.#####.','..###..','...#...','..###..','.#####.'],
+  life:['...#...','..###..','.#####.','#######','.#####.','.##.##.','.##.##.']
+};
+const artURL=new Map();
+function catchURL(ti){
+  const k='c'+ti;if(artURL.has(k))return artURL.get(k);
+  const rows=CATCH[ti]||CATCH[0],G=pxGrid(12,12);
+  for(let y=0;y<10;y++)for(let x=0;x<10;x++){const c=CATCH_PAL[rows[y][x]];if(c)G[y+1][x+1]=c}
+  pxEdge(G,'#050a1c');
+  const u=pxURL(12,12,1,()=>G);artURL.set(k,u);return u;
+}
+function catIconURL(cat){
+  const k='i'+cat;if(artURL.has(k))return artURL.get(k);
+  const rows=CAT_ICON[cat];if(!rows){artURL.set(k,'');return''}
+  const G=pxGrid(7,7);for(let y=0;y<7;y++)for(let x=0;x<7;x++)if(rows[y][x]==='#')G[y][x]='#4fe3c1';
+  const u=pxURL(7,7,1,()=>G);artURL.set(k,u);return u;
+}
+function setCatch(el,ti){const u=ti>=0?catchURL(ti):'';el.style.backgroundImage=u?'url('+u+')':'';return el}
+function setCatIcon(el,cat){const u=catIconURL(cat);el.hidden=!u;el.style.backgroundImage=u?'url('+u+')':''}
+// the ocean's own depth scale (yOf: more room for the upper zones), as a fraction of the whole sea
+const seaFrac=d=>clamp(yOf(Math.min(FLOOR,Math.max(0,d)))/yOf(FLOOR),0,1);
+// the tiers and their creatures, in both How to play lists
+function paintLegends(){
+  document.querySelectorAll('[data-legend]').forEach(box=>{
+    box.textContent='';
+    const PTS=[10,30,50,70,90,100]; // what an answer in each tier scores (TIERS[].min is where the tier starts)
+    TIERS.forEach((t,i)=>{
+      const d=document.createElement('div'),c=document.createElement('i'),s=document.createElement('span'),m=document.createElement('small');
+      c.className='catch';setCatch(c,i);m.textContent='+'+PTS[i];m.style.setProperty('--tc',t.c);
+      s.textContent=TR(t.n);s.appendChild(m);d.append(c,s);box.appendChild(d);
+    });
+  });
+}
+
+// =====================================================================
 //  Dive (Daily and Practice)
 // =====================================================================
 const D={on:false,daily:false,day:'',picks:[],i:0,ans:[],pts:[],rs:[],ks:[],ns:[],total:0,state:'ready',deadline:0,left:AIR_MS,room:null,others:null,rare:[],resolving:false,past:'',cat:''};
@@ -2071,7 +2169,7 @@ const fmtN=n=>Math.round(n).toLocaleString(LOC());
 function answerCount(p){const x=extIndex()[p.L];if((EXT[p.L]&&!tailPending(p.L))||!x||p.f)return entriesOf(p).length;return Math.max(entriesOf(p).length,x[1])}
 function askPrompt(){
   const p=curPrompt();
-  setText('dProg',(D.i+1)+' / '+PROMPTS_PER_DIVE);setText('pcat',CATS[p.cat]);setText('pq',p.q);
+  setText('dProg',(D.i+1)+' / '+PROMPTS_PER_DIVE);setText('pcat',CATS[p.cat]);setCatIcon($('pIc'),p.cat);setText('pq',p.q);
   $('askBox').hidden=false;$('reveal').hidden=true;$('airBar').style.transform='scaleX(1)';$('airBar').classList.remove('low');
   const inp=$('ans');inp.value='';inp.className='ans';$('ansHint').className='hint';
   // the clock starts once the prompt's answers are in (a few seconds at most; then it goes on with prompts.js alone)
@@ -2181,6 +2279,10 @@ function reveal(e,raw,pts,ri,k,n,typed){
   const a=$('rAns');a.className='rAns'+(e?'':' miss');a.textContent=e?e.raw:(raw.trim()?raw.trim().slice(0,30):TR('Out of air'));
   const t=tierOf(R),tb=$('rTier');
   tb.hidden=!e;if(e){tb.textContent=t.n;tb.style.setProperty('--tc',t.c);tb.className='rTier t'+TIERS.indexOf(t)}
+  // the catch: the tier's creature, and a ladder of the six tiers lit up to this one
+  const ti=e?TIERS.indexOf(t):-1,rc=$('rCatch'),lad=$('rLad');
+  rc.hidden=!e;lad.hidden=!e;if(e){setCatch(rc,ti);rc.style.animation='none';void rc.offsetWidth;rc.style.animation='';
+    Array.prototype.forEach.call(lad.children,(c,i)=>{c.className=i<=ti?(i===ti?'on at':'on'):'';c.style.setProperty('--c',TIERS[i].c)})}
   const pc=$('rPct');pc.textContent='';
   if(!e)pc.textContent='No points this time.';
   else{
@@ -2218,8 +2320,18 @@ function nextPrompt(){
 // answer. The rows are built once per dive; a later call (a big answer file arriving) only refreshes what they
 // show, so an open row stays open and nothing jumps.
 const RES={key:'',online:false};
-// the share squares on the results screen, as pixel tiles in the tiers' colours (the share text keeps the emoji)
-function paintSq(el,pts,rs){el.textContent='';pts.forEach((p,i)=>{const t=p>0?tierOf(rs[i]!=null?rs[i]:p):null,c=document.createElement('i');if(t){c.style.setProperty('--c',t.c);c.title=t.n}else{c.className='miss';c.title='No points'}el.appendChild(c)})}
+// the dive log on the results screen: a column per prompt, as deep as the dive was after it, with the answer's
+// catch at its tip (the share text keeps the emoji squares)
+function paintSq(el,pts,rs){
+  el.textContent='';let sum=0;
+  pts.forEach((p,i)=>{
+    sum+=p||0;
+    const t=p>0?tierOf(rs[i]!=null?rs[i]:p):null,col=document.createElement('div'),bar=document.createElement('b'),tip=document.createElement('i');
+    col.className='dcol';col.style.setProperty('--f',seaFrac(depthOf(sum)).toFixed(4));col.style.setProperty('--i',i);
+    if(t){tip.className='catch';setCatch(tip,TIERS.indexOf(t));col.title=TR(t.n)+' · '+fmtM(depthOf(sum))}else{tip.className='none';col.title=TR('No points')}
+    col.append(bar,tip);el.appendChild(col);
+  });
+}
 function fillResults(online){
   const ol=$('rList'),key=D.seed+'|'+D.picks.join()+'|'+D.ans.join(';');RES.online=!!online;
   if(RES.key!==key||ol.children.length!==D.picks.length){RES.key=key;ol.textContent='';D.picks.forEach((pi,i)=>ol.appendChild(resultRow(i)))}
@@ -2228,15 +2340,15 @@ function fillResults(online){
 function resultRow(i){
   const li=document.createElement('li'),hd=document.createElement('button'),body=document.createElement('div');
   hd.type='button';hd.className='rhead';hd.setAttribute('aria-expanded','false');hd.setAttribute('aria-controls','rb'+i);
-  hd.innerHTML='<span class="q" data-noi18n></span><span class="rme"><span class="a" data-noi18n></span><span class="tg"></span><span class="pc"></span><span class="p"></span><i class="chev" aria-hidden="true"></i></span>';
+  hd.innerHTML='<span class="q" data-noi18n></span><span class="rme"><span class="a" data-noi18n></span><i class="catch" aria-hidden="true"></i><span class="tg"></span><span class="pc"></span><span class="p"></span><i class="chev" aria-hidden="true"></i></span>';
   body.className='rbody';body.id='rb'+i;body.hidden=true;
   li.append(hd,body);return li;
 }
 function fillRow(li,i){
-  const p=P[D.picks[i]],hd=li.firstChild,q=hd.firstChild,[a,tg,pc,pt]=hd.lastChild.children;
+  const p=P[D.picks[i]],hd=li.firstChild,q=hd.firstChild,[a,ct,tg,pc,pt]=hd.lastChild.children;
   q.textContent=p.q;
   const e=D.ans[i]?byN(p).get(D.ans[i]):null;a.className='a'+(e||D.ans[i]?'':' miss');a.textContent=e?e.raw:(D.ans[i]||'—');
-  const R=D.rs[i]!=null?D.rs[i]:null,t=D.pts[i]>0?tierOf(R!=null?R:D.pts[i]):null;tg.textContent=t?t.n:'';tg.style.color=t?t.c:'';li.style.setProperty('--tc',t?t.c:'');
+  const R=D.rs[i]!=null?D.rs[i]:null,t=D.pts[i]>0?tierOf(R!=null?R:D.pts[i]):null;tg.textContent=t?t.n:'';tg.style.color=t?t.c:'';ct.hidden=!t;setCatch(ct,t?TIERS.indexOf(t):-1);li.style.setProperty('--tc',t?t.c:'');
   const others=RES.online&&D.ans[i]&&D.ns[i]>1;pc.hidden=!others;pc.textContent=others?(D.ks[i]-1)+' other'+(D.ks[i]===2?'':'s'):'';pc.title=others?'Other divers who said this today':'';
   pt.textContent='+'+(D.pts[i]||0);
   if(!li.lastChild.hidden)fillBest(li,i);
@@ -3015,6 +3127,7 @@ if(!P.length){$('dailyMsg').textContent='The prompt bank (prompts.js) didn\'t lo
 // An invite opens this page with #dw-<code>: fill in the room and point at the join button.
 const inv=/^#dw-([a-z0-9-]{1,17})$/.exec(location.hash);
 if(inv&&!/^daily-/.test(inv[1])){$('room').value=inv[1];setMsg('You were invited to room dw-'+inv[1]+'. Press Play in room to join.');$('joinRoom').classList.replace('ghost','cta');$('joinRoom').classList.add('coral');$('quick').classList.replace('cta','ghost');$('quick').classList.remove('coral')}
+paintLegends();
 requestAnimationFrame(frame);
 
 // Test hook: only for automated browsers.

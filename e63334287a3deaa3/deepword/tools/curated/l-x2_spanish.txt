@@ -1,0 +1,46 @@
+list: x2_spanish
+# Curated answers for the list "x2_spanish" (bank file l-x2_spanish.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an English word that came from Spanish (like "plaza")
+
+[said]
+Taco
+Burrito
+Fiesta
+--- 3
+Siesta
+Tornado
+Salsa
+Patio
+Mosquito
+Plaza
+Tortilla
+--- 10
+Adios
+Amigo
+Pinata
+Guitar
+Canyon
+Rodeo
+Nacho
+Chocolate
+Tomato
+Avocado
+Guacamole
+Vanilla
+Hola
+Quesadilla
+Jalapeno
+Cafeteria
+Mucho
+Hurricane
+Alligator
+Cilantro
+--- 30
+
+[gem]
+Hoosegow
+Vamoose
+Peccadillo
+Lariat
+Stampede
+Buckaroo

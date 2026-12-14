@@ -1,6 +1,6 @@
 /* Leaf Sweep: a small shared helper for the plain stories (Hollow Farm, Ferry Street Allotments, Hollin College and
    Ashcombe Castle). Each of those is still one file, js/story-<id>.js, that registers WR.PLANS.<id>; this file only
-   saves them repeating the same few things. It is loaded after story-main.js and before those four, and it changes
+   saves them repeating the same few things. It is loaded after story-main.js and before those four (and Weekly Garden, story-weekly.js, which uses it too), and it changes
    nothing for the stories that do not call it.
 
    WR.storyKit.plan(def) takes a plan (every field as in STORIES.md) and fills in:

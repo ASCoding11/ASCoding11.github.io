@@ -6,13 +6,14 @@
  * <header>, so the home page's reveal(), which copies that header, gets it too; the phone page has one right under
  * its header). Nothing is moved by layout.js, because it isn't one of its blocks.
  *
- * The schools: SCHOOLS below (Avenues, New York, and St. Andrew's Scots School, Olivos, Buenos Aires), added by hand,
+ * The schools: SCHOOLS below (Avenues, New York, St. Andrew's Scots School, Olivos, Buenos Aires, and others), added by hand,
  * plus about 30,000 universities and colleges worldwide from the Research Organization Registry (ROR, CC0), in
  * schools/universities.txt (rebuilt by schools/build.py; see README). That file (about 0.9 MB on the wire) is fetched
  * only when someone starts using the search (focus or typing in the box, or the pencil), never on page load; if it
  * fails to load the hand-added schools and Add my school still work. Only rows with `suggest: true` (Avenues) show
  * before a search; every other school is found by searching, and Add my school asks us to add one that isn't there.
- * Add a hand school by adding a row: { id: short lowercase id that never changes, name, place, alt: [other names] }.
+ * Add a hand school by adding a row: { id: short lowercase id that never changes, name, place, alt: [other names] }
+ * (plus ror: its ROR id if it's also in the university list, so it shows once).
  *
  * Search (find() below): names, other names (acronyms like MIT or UCLA, names in other languages, old names) and the
  * city, accents and punctuation ignored, "of", "the", "de"... skipped. Every word typed has to match a word of the
@@ -76,7 +77,15 @@
     { id: 'avenues', name: 'Avenues', place: 'New York', suggest: true,   // suggest: shown before any search
       alt: ['Avenues The World School', 'Avenues New York'] },
     { id: 'standrews', name: 'St. Andrew’s Scots School', place: 'Buenos Aires',
-      alt: ['Saint Andrew’s Scots School', 'St Andrews Scots School', 'SASS', 'Scots School Olivos'] }
+      alt: ['Saint Andrew’s Scots School', 'St Andrews Scots School', 'SASS', 'Scots School Olivos'] },
+    { id: 'aiglon', name: 'Aiglon College', place: 'Villars, Switzerland',
+      alt: ['Aiglon', 'Aiglon College Switzerland', 'Chesieres Villars'] },
+    { id: 'ps87', name: 'P.S. 87 William T. Sherman', place: 'New York',
+      alt: ['PS 87', 'PS87', 'P S 87', 'Public School 87', 'William T Sherman School', 'William Sherman School'] },
+    // ror: the same school's id in schools/universities.txt, so that row is left out of searches and anyone who
+    // already picked it there gets this row.
+    { id: 'stonybrook', name: 'The Stony Brook School', place: 'Stony Brook, New York', ror: '003wx9n05',
+      alt: ['Stony Brook School', 'Stony Brook', 'SBS', 'Stony Brook Long Island'] }
   ];
   var OTHER = { id: 'other', name: 'Not listed', place: 'My school isn’t here yet' };
   // The university list, next to this script (it's loaded from three different pages).
@@ -105,7 +114,7 @@
   function row(id) {
     if (!id) return null;
     if (id === OTHER.id) return OTHER;
-    for (var i = 0; i < SCHOOLS.length; i++) if (SCHOOLS[i].id === id) return SCHOOLS[i];
+    for (var i = 0; i < SCHOOLS.length; i++) if (SCHOOLS[i].id === id || (SCHOOLS[i].ror && 'ror-' + SCHOOLS[i].ror === id)) return SCHOOLS[i];
     if (id.indexOf('ror-') !== 0) return null;
     var x = U && U.byId[id];
     if (x != null) return uniRow(id, U.name[x], U.city[x], U.cc[x]);
@@ -263,10 +272,11 @@
     if (loading) return loading;
     failed = false;
     loading = fetch(SRC).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (txt) {
-      var lines = txt.split('\n'), recs = handRecs(), u = { byId: Object.create(null), name: [], city: [], cc: [] };
+      var lines = txt.split('\n'), recs = handRecs(), u = { byId: Object.create(null), name: [], city: [], cc: [] }, dup = {};
+      SCHOOLS.forEach(function (s) { if (s.ror) dup[s.ror] = 1; });   // universities that are also a hand-added row
       for (var i = 0; i < lines.length; i++) {
         var l = lines[i]; if (!l || l.charAt(0) === '#') continue;
-        var f = l.split('\t'); if (f.length < 5) continue;
+        var f = l.split('\t'); if (f.length < 5 || dup[f[0]]) continue;
         var id = 'ror-' + f[0], x = u.name.length;
         u.byId[id] = x; u.name.push(f[1]); u.city.push(f[2]); u.cc.push(f[3]);
         recs.push({ id: id, names: [f[1]].concat(f.slice(5)), city: f[2], cc: f[3], w: +f[4] || 0, x: x });

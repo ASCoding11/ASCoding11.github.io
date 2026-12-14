@@ -1,0 +1,56 @@
+list: x2_peninsulas
+# Curated answers for the list "x2_peninsulas" (bank file l-x2_peninsulas.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a peninsula or a cape
+
+[said]
+Florida
+Cape Cod
+Italy
+--- 3
+Baja California
+Cape of Good Hope
+Yucatan
+Cape Horn
+Korea
+Iberia
+Arabian Peninsula
+--- 10
+Cape Canaveral
+Scandinavia
+Alaska Peninsula
+Crimea
+Cape Hatteras
+Sinai
+Balkans
+Upper Peninsula
+Cape May
+Cape Town
+Kamchatka
+Cape Fear
+Delmarva
+Olympic Peninsula
+Cornwall
+Malay Peninsula
+Indochina
+Jutland
+Peloponnese
+Cape York
+--- 30
+Anatolia
+Labrador
+Kenai Peninsula
+Antarctic Peninsula
+Cape Verde
+Nova Scotia
+Brittany
+Monterey Peninsula
+Cape Ann
+Cape Agulhas
+India
+
+[gem]
+Cape Disappointment
+Wilsons Promontory
+Cape Guardafui
+Cape Chelyuskin
+Mount Athos

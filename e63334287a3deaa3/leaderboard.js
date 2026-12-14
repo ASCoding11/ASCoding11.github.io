@@ -353,6 +353,11 @@
       { k: 'fastest', l: 'Fastest escape (Normal or Hard)', chip: 'Fastest escape', f: 'time', lo: 45, hi: 36000 },
       { k: 'escapes', l: 'Escapes (all time)', chip: 'Escapes', f: 'n', u: 'escape', rate: 1 / 60 },
       { k: 'revives', l: 'Teammates pulled out (all time)', chip: 'Rescues', f: 'n', u: 'rescue', rate: 1 / 8 }] },
+    // Bunkfall: a match takes several minutes, so a win per 2 minutes played at most; beds and final knockouts are capped generously.
+    { d: 'bunkfall', n: 'Bunkfall', st: [
+      { k: 'wins', l: 'Matches won (all time)', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 120 },
+      { k: 'beds', l: 'Beds broken (all time)', chip: 'Beds broken', f: 'n', u: 'bed', rate: 1 / 20 },
+      { k: 'finals', l: 'Final knockouts (all time)', chip: 'Final KOs', f: 'n', u: 'final knockout', rate: 1 / 10 }] },
     { d: 'lanternhold', n: 'Lanternhold', st: [{ k: 'wave', l: 'Most waves held', f: 'n', u: 'wave', hi: 1000 },
       { k: 'bosses', l: 'Gloomwardens beaten (all time)', chip: 'Gloomwardens', f: 'n', u: 'Gloomwarden', rate: 1 / 60 }] },
     // Rimshot counts only games against the bot: in a 2-player game two people share one browser, so a result isn't one account's.
@@ -392,11 +397,29 @@
       { k: 'streak', l: 'Most wins in a row against bots', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
       { k: 'kills', l: 'Spike winners against bots (all time)', chip: 'Spike winners', f: 'n', u: 'spike winner', rate: 0.25 },
       { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
+    // Blitzline counts only games against the computer. The shortest game (3 drives a side) takes well over three minutes,
+    // hence a win per 180 s played at most; a touchdown takes at least a few seconds of play, and beat is the hardest level beaten.
+    { d: 'blitzline', n: 'Blitzline', st: [
+      { k: 'wins', l: 'Wins against the computer', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 180 },
+      { k: 'tds', l: 'Touchdowns (all time)', chip: 'Touchdowns', f: 'n', u: 'touchdown', rate: 1 / 8 },
+      { k: 'beat', l: 'Toughest level beaten (1 Rookie to 3 All-Star)', f: 'n', lo: 1, hi: 3, hide: true }] },
+    // Fastbreak: a game is four quarters of at least a minute each, hence a win per 240 s played at most; threes and dunks
+    // are counted for your team against the computer.
+    { d: 'fastbreak', n: 'Fastbreak', st: [
+      { k: 'wins', l: 'Wins against the computer', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 240 },
+      { k: 'threes', l: 'Threes made (all time)', chip: 'Threes', f: 'n', u: 'three', rate: 1 / 4 },
+      { k: 'dunks', l: 'Dunks (all time)', chip: 'Dunks', f: 'n', u: 'dunk', rate: 1 / 4 },
+      { k: 'beat', l: 'Toughest level beaten (1 Rookie to 3 All-Star)', f: 'n', lo: 1, hi: 3, hide: true }] },
     // Stringwatch: night is the furthest night survived (1 to 5, 6 for the Encore); a night takes 4.5 minutes of play, hence
     // a survived night per 270 seconds played at most.
     { d: 'stringwatch', n: 'Stringwatch', st: [
       { k: 'night', l: 'Furthest night survived', chip: 'Furthest night', f: 'n', u: 'night', lo: 1, hi: 6 },
       { k: 'nights', l: 'Nights survived (all time)', chip: 'Nights survived', f: 'n', u: 'night', rate: 1 / 270 }] },
+    // Fairwild: birdies counts holes finished under par (with skips the quickest hole takes about 30 seconds); rounds counts
+    // finished rounds of any length, and the shortest (Quick 3) takes at least a minute and a half.
+    { d: 'fairwild', n: 'Fairwild', st: [
+      { k: 'birdies', l: 'Birdies or better (all time)', chip: 'Birdies', f: 'n', u: 'birdie', rate: 1 / 30 },
+      { k: 'rounds', l: 'Rounds finished (all time)', chip: 'Rounds', f: 'n', u: 'round', rate: 1 / 90 }] },
     // Daily Puzzles: grp puts them in their own group in the Board menu. The hub's `done` (one per puzzle finished, counted
     // on the hub page) is checked against the time played in every daily game together (rateOf), as the hub itself is only
     // open for a few seconds between puzzles.

@@ -1,0 +1,41 @@
+list: x2_chess
+# Curated answers for the list "x2_chess" (bank file l-x2_chess.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a chess or checkers word
+
+[said]
+Checkmate
+King
+Queen
+--- 3
+Pawn
+Check
+Knight
+Bishop
+Rook
+Board
+Stalemate
+--- 10
+King me
+Jump
+Draw
+Move
+Capture
+Opening
+Grandmaster
+Promotion
+En passant
+Gambit
+Piece
+Square
+White
+Black
+Resign
+Clock
+Blunder
+
+[gem]
+Zugzwang
+Zwischenzug
+Fianchetto
+Smothered mate
+Touch-move

@@ -1,0 +1,46 @@
+list: x2_japanese
+# Curated answers for the list "x2_japanese" (bank file l-x2_japanese.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name an English word that came from Japanese (like "karaoke")
+
+[said]
+Sushi
+Karate
+Anime
+--- 3
+Ninja
+Karaoke
+Emoji
+Samurai
+Tsunami
+Manga
+Origami
+--- 10
+Ramen
+Kimono
+Sudoku
+Tofu
+Sensei
+Haiku
+Judo
+Wasabi
+Teriyaki
+Sumo
+Tycoon
+Futon
+Kawaii
+Bonsai
+Sake
+Zen
+Katana
+Tempura
+Geisha
+Otaku
+--- 30
+
+[gem]
+Skosh
+Honcho
+Tsundoku
+Bokeh
+Kintsugi
+Rickshaw

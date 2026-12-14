@@ -4232,6 +4232,8 @@ function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 function cleanName(n){return String(n||'').replace(/[^\w \-.'!?]/g,'').trim().slice(0,14)}
 const others=new Map();
+// Positions go out 20 times a second on the game relay (10 on Firebase), so other players are shown closer to now.
+const NET_DT=(window.NetRelay&&NetRelay.enabled)?.05:.1;
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,hbT:0,last:'',
   now(){return Date.now()+this.offset},
@@ -4353,7 +4355,7 @@ function updateOthers(dt){
     placeShadow(o.sh,e.x,e.y,e.z);
   }
 }
-let netT=0;function netTick(dt){if(!Net.refs)return;netT-=dt;if(netT<=0){netT=.1;Net.pub(false)}}
+let netT=0;function netTick(dt){if(!Net.refs)return;netT-=dt;if(netT<=0){netT=NET_DT;Net.pub(false)}}
 function startSpectate(){const ids=[...others.keys()].filter(k=>others.get(k).live());if(!ids.length)return false;G.spec=ids[0];$('win').hidden=true;requestLock();return true}
 function stopSpectate(){G.spec=null;setHidden('spec',true)}
 function cycleSpec(d){const ids=[...others.keys()].filter(k=>others.get(k).live()).sort();if(!ids.length){stopSpectate();return}let i=ids.indexOf(G.spec);i=((i+d)%ids.length+ids.length)%ids.length;G.spec=ids[i];sfx('ui')}

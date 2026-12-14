@@ -1,0 +1,46 @@
+list: x2_comets
+# Curated answers for the list "x2_comets" (bank file l-x2_comets.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a comet, an asteroid, a meteor shower or a dwarf planet
+
+[said]
+Halley's Comet
+Pluto
+Ceres
+--- 3
+Perseids
+Hale-Bopp
+Eris
+Leonids
+Vesta
+Geminids
+Oumuamua
+--- 10
+Bennu
+Apophis
+Makemake
+Haumea
+Chicxulub
+Asteroid belt
+Shoemaker-Levy 9
+NEOWISE
+Orionids
+Kuiper Belt
+Lyrids
+Sedna
+Quadrantids
+Pallas
+Eros
+Tunguska
+Comet Hyakutake
+Ryugu
+Psyche
+Encke's Comet
+--- 30
+
+[gem]
+Cruithne
+Kamo'oalewa
+Arrokoth
+Dinkinesh
+Chariklo
+Hoba meteorite

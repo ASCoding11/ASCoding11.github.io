@@ -1,0 +1,46 @@
+list: x2_donuts
+# Curated answers for the list "x2_donuts" (bank file l-x2_donuts.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of doughnut or sweet fried dough
+
+[said]
+Glazed
+Jelly donut
+Chocolate
+--- 3
+Sprinkles
+Donut holes
+Boston cream
+Powdered
+Churro
+Funnel cake
+Old-fashioned
+--- 10
+Maple bar
+Apple fritter
+Cruller
+Beignet
+Cinnamon sugar
+Bear claw
+Cake donut
+Long John
+Strawberry frosted
+Krispy Kreme
+Cronut
+Elephant ear
+Cider donut
+Cinnamon twist
+Fried Oreo
+Blueberry
+Zeppole
+Custard-filled
+Bavarian cream
+Maple bacon
+--- 30
+
+[gem]
+Picarones
+Koeksister
+Sata andagi
+Sfenj
+Touton
+Fasnacht

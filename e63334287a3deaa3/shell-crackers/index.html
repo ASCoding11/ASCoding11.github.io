@@ -3311,8 +3311,10 @@ function ratingChange(list,leftEarly){
   const K=rank.g<NEW_GAMES?K_NEW:K_BASE,w=HUMAN_W(humans);
   return{delta:Math.round(K*w*sum/opp.length),humans,w,place:myPos+1,of:list.length};
 }
+// The Ranked | Unranked switch beside the Leaderboard button (../stats.js): Unranked never touches the rating.
+const choseUnranked=()=>{try{return !!(window.BackRoomRanked&&!BackRoomRanked.on())}catch(e){return false}};
 function applyRating(list,leftEarly){
-  if(ratedThis||mode==='training'||mapCtf||RULES!==GMODES[0])return null;   // the training range, capture the flag and the other modes never touch the rating
+  if(ratedThis||mode==='training'||mapCtf||RULES!==GMODES[0]||choseUnranked())return null;   // the training range, capture the flag and the other modes never touch the rating
   const online_=mode==='online',played=clock-matchJoinClock;
   const {humans}=rankedField(list);
   if(online_&&humans<1)return null;                 // alone in a room: nothing to rate
@@ -3328,7 +3330,7 @@ function applyRating(list,leftEarly){
 }
 function startRatedMatch(){matchJoinClock=clock;ratedThis=false}
 function liveRankInfo(){
-  if(mode==='training')return TX('Unranked');
+  if(mode==='training'||choseUnranked())return TX('Unranked');
   if(mapCtf)return TX('Capture the flag is unranked');
   if(RULES!==GMODES[0])return TX('{m} is unranked',{m:TX(RULES.n)});
   const list=standings();const {humans}=rankedField(list);
@@ -3369,7 +3371,7 @@ async function loadLeaderboard(){
 }
 function showEndRank(ch){
   const box=$('endRank');box.textContent='';
-  if(!ch){box.hidden=false;const m=document.createElement('span');m.textContent=mapCtf?TX('Capture the flag is unranked: your rating stays as it was.'):RULES!==GMODES[0]?TX('{m} is unranked: your rating stays as it was.',{m:TX(RULES.n)}):mode==='online'?TX('Unranked: no other real players finished this match.'):TX('Unranked: you joined too late in the match to count.');box.appendChild(m);return}
+  if(!ch){box.hidden=false;const m=document.createElement('span');m.textContent=choseUnranked()?TX('You played unranked: your rating stays as it was.'):mapCtf?TX('Capture the flag is unranked: your rating stays as it was.'):RULES!==GMODES[0]?TX('{m} is unranked: your rating stays as it was.',{m:TX(RULES.n)}):mode==='online'?TX('Unranked: no other real players finished this match.'):TX('Unranked: you joined too late in the match to count.');box.appendChild(m);return}
   box.hidden=false;
   const big=document.createElement('span');big.className='big';big.textContent=ch.before+' → '+ch.after;
   const d=document.createElement('span');d.className=ch.delta>=0?'up':'down';d.textContent=(ch.delta>=0?'+':'')+ch.delta;

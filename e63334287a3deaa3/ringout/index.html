@@ -121,6 +121,26 @@ body.touch .touchonly{display:revert!important}
 .mode .play{margin-top:auto}
 .mode.bot .t{color:var(--acc-2)}
 .mode.two .t{color:var(--p2)}
+.mode.online .t{color:var(--good)}
+.mode.online{grid-column:1/-1;min-width:0;flex-direction:row;flex-wrap:wrap;align-items:center}
+.mode.online .go{flex:1 1 200px}
+.mode.online .play{margin:0;flex:none;width:auto;padding:10px 18px}
+.mode.online .rec{flex:1 1 100%;order:5}
+.onrow{display:flex;gap:6px;flex:2 1 280px}
+.onrow input,.lobinv input{min-width:0;width:0;flex:1;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.25);color:var(--ink);padding:7px 9px;font:800 14px var(--f-u)}
+.onrow input:focus,.lobinv input:focus{outline:2px solid var(--acc);outline-offset:1px}
+#netMsg.err,#lobMsg.err{color:#ff9aa5}
+#netMsg:empty{display:none}
+/* Online lobby */
+#lobby .panel{width:min(560px,100%)}
+.lobinv{display:flex;gap:6px;margin:0 0 10px}
+.lobinv .ghost{width:auto;flex:none;padding:7px 14px;font-size:15px}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px}
+.pick .ghost{width:auto;flex:none;padding:6px 16px}
+.pick canvas{width:72px;height:72px}
+.pick .pn{min-width:120px;font:400 22px/1.1 var(--f-d);letter-spacing:.02em}
+.pick .pn small{display:block;font:800 12.5px var(--f-u);color:var(--ink-3);letter-spacing:0}
+#lobby .btns .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rec{font-size:12.5px;color:var(--ink-3);font-weight:800;min-height:1.2em;margin:0}
 .opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:12px 0 0}
 .opt{display:inline-flex;align-items:center;gap:7px;font:800 13.5px var(--f-u);color:var(--ink-2)}
@@ -294,6 +314,7 @@ body.touch.playing #touch{display:block}
   --kb-backdrop:rgba(10,8,20,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="ringout" defer></script>
+<script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
 <div id="app">
@@ -325,7 +346,7 @@ body.touch.playing #touch{display:block}
   <div class="ov" id="menu">
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
       <h1 class="logo" id="logoT" data-noi18n>RING<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="#c9764a" stroke="#fff5ea" stroke-width="3.2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#a75a34" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="14" cy="20" r="4.2" fill="#ff6a3d" stroke="#2a1405" stroke-width="1.6"/><circle cx="27" cy="20" r="4.2" fill="#3cb4ff" stroke="#2a1405" stroke-width="1.6"/></svg>UT</h1>
-      <p class="tag">Two heavyweights, one round ring. Push the other one out. Play a bot or a friend on the same keyboard.</p>
+      <p class="tag">Two heavyweights, one round ring. Push the other one out. Play a bot, a friend on the same keyboard, or a friend online.</p>
       <div class="modes">
         <div class="mode bot">
           <button class="go" id="botGo" type="button"><span class="t">Vs Bot</span><span class="s">Four levels, from a pushover to a brick wall.</span></button>
@@ -337,6 +358,12 @@ body.touch.playing #touch{display:block}
           <button class="go" id="twoGo" type="button"><span class="t">2 Players</span><span class="s">Same keyboard (WASD against the arrows), or two controllers.</span></button>
           <p class="rec touchonly" id="twoNote">Needs a keyboard or two controllers.</p>
           <button class="cta play" id="twoPlay" type="button">Play</button>
+        </div>
+        <div class="mode online">
+          <button class="go" id="onGo" type="button"><span class="t">Online</span><span class="s">1 v 1 with a friend anywhere: make a room and share its code.</span></button>
+          <div class="onrow"><input id="name" maxlength="14" placeholder="Your name" autocomplete="off" spellcheck="false" aria-label="Your name"><input id="room" maxlength="17" placeholder="Room code" autocomplete="off" spellcheck="false" aria-label="Room code"></div>
+          <p class="rec" id="netMsg" data-noi18n></p>
+          <button class="cta play" id="joinRoom" type="button">Play in room</button>
         </div>
       </div>
       <div class="opts">
@@ -362,6 +389,23 @@ body.touch.playing #touch{display:block}
       <div class="grid" id="grid"></div>
       <p class="selhelp kbonly" id="selKeys"></p>
       <div class="selfoot"><button class="ghost" id="selBack" type="button">Back</button><button class="cta" id="selGo" type="button">Play</button></div>
+    </div>
+  </div>
+
+  <div class="ov" id="lobby" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="lobT">
+      <h2 id="lobT">Online room</h2>
+      <div class="lobinv"><input id="lobLink" readonly aria-label="Invite link" data-noi18n><button class="ghost" id="lobCopy" type="button">Copy link</button></div>
+      <div class="slots">
+        <div class="slot s1"><span class="who">P1</span><span><span class="nm" id="lbn1" data-noi18n></span><br><span class="tg" id="lbc1" data-noi18n></span></span><span class="rd" id="lbr1"></span></div>
+        <div class="slot s2"><span class="who">P2</span><span><span class="nm" id="lbn2" data-noi18n></span><br><span class="tg" id="lbc2" data-noi18n></span></span><span class="rd" id="lbr2"></span></div>
+      </div>
+      <div class="pick"><button class="ghost" id="lobPrev" type="button" aria-label="Previous wrestler">‹</button><canvas id="lobPic" width="144" height="144" aria-hidden="true"></canvas><span class="pn"><span id="lobChN" data-noi18n></span><small id="lobChT"></small></span><button class="ghost" id="lobNext" type="button" aria-label="Next wrestler">›</button></div>
+      <p id="lobMsg" data-noi18n></p>
+      <div class="btns">
+        <button class="cta" id="lobReady" type="button">Ready</button>
+        <button class="ghost" id="lobLeave" type="button">Leave room</button>
+      </div>
     </div>
   </div>
 
@@ -429,6 +473,7 @@ body.touch.playing #touch{display:block}
   </dl>
 </template>
 <script src="../keybinds.js"></script>
+<script src="../netsmooth.js"></script>
 <script id="core">
 /* Ringout core: the whole match (ring, wrestlers, moves, the edge and the bots) as plain functions on plain objects,
    with no DOM, no clocks and no Math.random, so the page draws it and node can run it headless for bot-vs-bot balance
@@ -471,10 +516,10 @@ body.touch.playing #touch{display:block}
   // when you are off balance; flank: chance they go around a brace instead of shoving into it; care: stamina sense;
   // jitter: random wasted moves; spd: their legs.
   var BOTS = {
-    easy:   { react: 0.48, read: 0.12, centre: 0.25, aggr: 0.4,  think: 0.55, care: 0.15, flank: 0.05, punish: 0.15, jitter: 0.35, spd: 0.8,  save: 0.45 },
-    normal: { react: 0.34, read: 0.38, centre: 0.55, aggr: 0.55, think: 0.34, care: 0.5,  flank: 0.3,  punish: 0.45, jitter: 0.15, spd: 0.92, save: 0.75 },
-    hard:   { react: 0.27, read: 0.62, centre: 0.8,  aggr: 0.65, think: 0.22, care: 0.8,  flank: 0.6,  punish: 0.7,  jitter: 0.06, spd: 0.98, save: 0.92 },
-    expert: { react: 0.22, read: 0.85, centre: 1,    aggr: 0.75, think: 0.13, care: 1,    flank: 0.9,  punish: 0.92, jitter: 0,    spd: 1.02, save: 1 }
+    easy:   { react: 0.48, read: 0.12, centre: 0.25, aggr: 0.4,  think: 0.55, care: 0.15, flank: 0.05, punish: 0.15, jitter: 0.35, spd: 0.8,  save: 0.45, iq: 0,    edge: 0 },
+    normal: { react: 0.25, read: 0.5,  centre: 0.65, aggr: 0.55, think: 0.28, care: 0.6,  flank: 0.4,  punish: 0.6,  jitter: 0.1,  spd: 0.95, save: 0.82, iq: 0.5,  edge: 0.45 },
+    hard:   { react: 0.2,  read: 0.7,  centre: 0.85, aggr: 0.65, think: 0.2,  care: 0.85, flank: 0.65, punish: 0.8,  jitter: 0.04, spd: 1,    save: 0.95, iq: 0.7,  edge: 0.7 },
+    expert: { react: 0.14, read: 0.88, centre: 1,    aggr: 0.85, think: 0.12, care: 1,    flank: 0.9,  punish: 0.95, jitter: 0,    spd: 1.03, save: 1,    iq: 1,    edge: 0.9 }
   };
 
   // ---------- small helpers ----------
@@ -791,16 +836,22 @@ body.touch.playing #touch{display:block}
 
   // ---------- bots ----------
   // They press the same buttons a player can and see the other wrestler's moves `react` seconds late.
+  // Easy has iq 0 and plays as it always has; the rest (iq above 0) also keep out of reach while you can shove and step
+  // in to strike first, pull their own wind-up back into a brace when yours will land first, never start a shove into
+  // yours, brace when they are being leaned on at the edge, walk round you rather than into you to get back to the
+  // middle, and skip a shove that would carry them out if you sidestep it.
   function seenSt(o, L) { return o.t >= L.react ? o.st : (o.pst || o.st); }
+  // how far it is from (x, y) to the edge, going along (ux, uy)
+  function rayEdge(S, x, y, ux, uy) { var b = x * ux + y * uy, c = x * x + y * y - S.R * S.R, q = b * b - c; return q > 0 ? -b + Math.sqrt(q) : 0; }
   function botInput(S, p, o) {
-    var L = BOTS[p.bot], m = S.bot[p.i], I = { mx: 0, my: 0, shP: 0, br: 0, ssP: 0 };
+    var L = BOTS[p.bot], m = S.bot[p.i], I = { mx: 0, my: 0, shP: 0, br: 0, ssP: 0 }, iq = L.iq || 0;
     var os = seenSt(o, L), dx = o.x - p.x, dy = o.y - p.y, d = Math.hypot(dx, dy) || 1e-6, ux = dx / d, uy = dy / d;
     var gap = d - p.r - o.r;
     var pd = Math.hypot(p.x, p.y), od = Math.hypot(o.x, o.y), pe = S.R - pd, oe = S.R - od;   // distance to the edge
     var canShove = free(p) && p.cd <= 0, canHop = free(p) && p.hcd <= 0;
     // teetering: push back toward the middle
     if (p.st === 'teeter') {
-      var k = L.save * (m.saveR == null ? (m.saveR = 0.55 + 0.45 * rnd(S)) : m.saveR);
+      var k = L.save * (m.saveR == null ? (m.saveR = 0.55 + 0.45 * iq + 0.45 * (1 - iq) * rnd(S)) : m.saveR);
       I.mx = -p.x / (pd || 1) * k; I.my = -p.y / (pd || 1) * k;
       return I;
     }
@@ -812,18 +863,42 @@ body.touch.playing #touch{display:block}
       m.preT = S.t + 0.5;
       if (rnd(S) < L.read * Math.min(1, (m.mash - 1.2) / 2)) { m.plan = 'brace'; m.planT = S.t + 0.45; }
     }
-    // a shove is coming: answer it once per wind-up
     var aimHit = Math.cos(o.aim) * -ux + Math.sin(o.aim) * -uy;
-    if (os === 'wind' && o.st === 'wind' && m.seen !== o.sid && gap < 1.6) {
+    // a wind-up aimed at me that I have seen
+    var oWind = iq > 0 && o.st === 'wind' && o.t >= L.react && aimHit > 0.5 && gap < 1.5;
+    var offB = os === 'land' || os === 'stag' || os === 'whiff' || os === 'stun';
+    // the gap when a shove started now would burst, if both keep going as they are
+    var gapAt = gap + ((o.vx - p.vx) * ux + (o.vy - p.vy) * uy) * p.wind, reach = 0.45 + 0.35 * staF(p);
+    // a shove of mine that misses carries me on: is the edge that way, and can they still get out of the way?
+    // is a shove worth the stamina? Smarter bots save it for when you're near your edge, unless they're fresh
+    var worth = !iq || offB || os === 'teeter' || oe < 1.2 || (oe < 2.2 && p.sta > 0.2 + 0.3 * iq) || p.sta > 0.85;
+    var risky = iq > 0 && free(o) && o.hcd <= 0 && !offB && os !== 'teeter' && gap > 0.2 && rayEdge(S, p.x, p.y, ux, uy) < 2.6 + p.r;
+    if (iq) {
+      // caught winding up when theirs will land first: pull mine back into a brace
+      if (p.st === 'wind' && oWind && p.t < p.wind * 0.85 && (o.wind - o.t) < (p.wind - p.t) + 0.03 && m.fb !== p.sid) {
+        m.fb = p.sid;
+        if (rnd(S) < L.read) { m.plan = 'brace'; m.planT = S.t + 0.45; m.seen = o.sid; I.br = 1; return I; }
+      }
+      // backed up to the edge with them leaning on me: brace (heavy from the front) until they ease off
+      if ((p.st === 'idle' || p.st === 'brace') && !m.plan && pe < 0.5 + 0.7 * iq && gap < 0.3 && p.sta > 0.3 && S.t >= (m.edgeT || 0)) {
+        var vout = (p.vx * p.x + p.vy * p.y) / (pd || 1), lean = o.mvx * -ux + o.mvy * -uy;
+        if (vout > 0.05 || lean > 0.5) { m.edgeT = S.t + 0.3; m.hold = rnd(S) < L.edge ? S.t + 0.4 : 0; }
+      }
+      if (m.hold > S.t && (p.st === 'idle' || p.st === 'brace') && p.sta > 0.12 && os !== 'brace' && !offB) {
+        I.br = 1; I.mx = -p.x / (pd || 1); I.my = -p.y / (pd || 1); return I;
+      }
+    }
+    // a shove is coming: answer it once per wind-up
+    if (os === 'wind' && o.st === 'wind' && m.seen !== o.sid && gap < 1.6 && (!iq || free(p))) {
       m.seen = o.sid;
       if (aimHit > 0.6 && rnd(S) < L.read) {
-        var braceOk = p.sta > 0.25 && (p.st === 'idle' || p.st === 'brace');
+        var braceOk = p.sta > (iq ? 0.07 : 0.25) && (p.st === 'idle' || p.st === 'brace');
         // back to the edge: a brace is safer than a hop; near the middle either works
-        var hop = !braceOk || (pe > 1.4 && rnd(S) < (m.mash > 1.5 ? 0.15 : 0.5));
+        var hop = !braceOk || (pe > 1.4 + 0.8 * iq && rnd(S) < (m.mash > 1.5 ? 0.15 : 0.5) * (1 - 0.6 * iq));
         if (hop && canHop) { m.plan = 'hop'; m.planT = S.t; }
         else if (braceOk) { m.plan = 'brace'; m.planT = S.t + 0.5; }
       } else if (rnd(S) < L.jitter) { m.plan = rnd(S) < 0.5 ? 'brace' : 'hop'; m.planT = S.t + 0.35; }
-      else if (canShove && rnd(S) < 0.25 * L.aggr) { m.plan = 'shove'; m.planT = S.t; }
+      else if (canShove && !iq && rnd(S) < 0.25 * L.aggr) { m.plan = 'shove'; m.planT = S.t; }
     }
     // a good sidestep waits for the end of the wind-up, when the shove can no longer turn to follow
     if (m.plan === 'hop' && o.st === 'wind' && o.t < o.wind - 0.05) { I.mx = 0; I.my = 0; return I; }
@@ -834,22 +909,37 @@ body.touch.playing #touch{display:block}
       m.plan = '';
     }
     // they're off balance (a whiff, a bounce, a bad landing): chase them and shove, once per stumble
-    var offB = os === 'land' || os === 'stag' || os === 'whiff' || os === 'stun';
     if (offB && m.pun !== o.sid && free(p)) {
       if (gap < 2.4) { m.chase = o.sid; }
-      if (gap < 0.95 && canShove) { m.pun = o.sid; if (rnd(S) < L.punish) { I.shP = 1; I.mx = ux; I.my = uy; return I; } }
+      if (gap < 0.95 && canShove && !(iq && gapAt > reach + 0.1)) { m.pun = o.sid; if (rnd(S) < L.punish) { I.shP = 1; I.mx = ux; I.my = uy; return I; } }
     }
     if (m.chase === o.sid && offB) { I.mx = ux; I.my = uy; return I; }
+    var oBrace = os === 'brace' && (Math.cos(o.a) * -ux + Math.sin(o.a) * -uy) > BRACE_FRONT;
     // the move plan is refreshed every `think` seconds
     if (S.t >= m.next) {
       m.next = S.t + L.think * (0.7 + 0.6 * rnd(S));
       // where to stand: between the other wrestler and the middle, so a shove sends me inward, not out
       var cx = -o.x / (od || 1), cy = -o.y / (od || 1);
       var want = 0.3 + p.r + o.r;
+      // smarter bots stand just out of reach while you could shove, and step in now and then (or when you can't)
+      if (iq) {
+        var threat = free(o) && o.cd < 0.3 && o.sta > 0.12 && os !== 'teeter';
+        m.press = (!threat && p.sta > 0.3) || rnd(S) < L.aggr * (0.35 + 0.5 * Math.max(0, 1.6 - oe)) * (1.2 - 0.4 * iq);
+        if (p.sta < 0.25 + 0.2 * iq) m.press = false;   // tired: hang back and get my breath back
+        if (!m.press) want += 0.55 + 0.25 * iq;
+      }
       var tx = o.x + cx * want * L.centre + (-ux * want) * (1 - L.centre), ty = o.y + cy * want * L.centre + (-uy * want) * (1 - L.centre);
       var mvx = tx - p.x, mvy = ty - p.y;
       // near my own edge: get back toward the middle first
       if (pe < 1.1 + 0.5 * L.centre) { mvx += -p.x / (pd || 1) * 2 * L.centre; mvy += -p.y / (pd || 1) * 2 * L.centre; }
+      // they stand between me and the middle: walk round them, on the side nearer the middle, not into them
+      if (iq && gap < 1.2) {
+        var into = (mvx * ux + mvy * uy) / (Math.hypot(mvx, mvy) || 1);
+        if (into > 0.3) {
+          var sx = -uy, sy = ux; if (sx * -p.x + sy * -p.y < 0) { sx = -sx; sy = -sy; }
+          mvx += sx * 1.6 * iq - ux * 0.5 * iq; mvy += sy * 1.6 * iq - uy * 0.5 * iq;
+        }
+      }
       // close to them and they're near the edge: lean in
       if (gap < 0.3 && oe < 1.5) { mvx += ux * 1.5; mvy += uy * 1.5; }
       var ml = Math.hypot(mvx, mvy);
@@ -860,7 +950,6 @@ body.touch.playing #touch{display:block}
       m.act = '';
       var tired = p.sta < 0.32 * L.care;
       var offBal = os === 'land' || os === 'stag' || os === 'whiff' || os === 'rec' || os === 'stun';
-      var oBrace = os === 'brace' && (Math.cos(o.a) * -ux + Math.sin(o.a) * -uy) > BRACE_FRONT;
       if (gap < 0.75 && canShove && !tired) {
         if (offBal && rnd(S) < L.punish) m.act = 'shove';
         else if (os === 'teeter' && rnd(S) < 0.4 + 0.6 * L.punish) m.act = 'shove';
@@ -870,11 +959,19 @@ body.touch.playing #touch{display:block}
       } else if (gap < 0.9 && os === 'teeter') { m.mvx = ux; m.mvy = uy; }
       if (tired && L.care > 0.3 && gap < 1.2) { m.mvx = -ux * 0.6 + (-p.x / (pd || 1)) * 0.4; m.mvy = -uy * 0.6 + (-p.y / (pd || 1)) * 0.4; }
       if (!m.act && L.jitter && rnd(S) < L.jitter * 0.25) m.act = rnd(S) < 0.5 ? 'hop' : 'shove';
+      if (m.act === 'shove' && iq && ((risky && rnd(S) < iq) || gapAt > reach || (!worth && !offBal))) m.act = '';
       if (m.act === 'flank') { m.flankSide = rnd(S) < 0.5 ? 1 : -1; m.flankT = S.t + 0.9; }
     }
     I.mx = m.mvx; I.my = m.mvy;
+    // never start a shove into one of theirs that will land first
+    if (oWind && m.act === 'shove') m.act = '';
     if (m.act === 'shove' && canShove) { I.shP = 1; m.act = ''; }
     else if (m.act === 'hop' && canHop) { I.ssP = 1; m.act = ''; }
+    // strike first: they walked into reach and can't answer in time
+    else if (iq && canShove && !oWind && !oBrace && gap < 0.6 + 0.22 * iq && os !== 'hop' && os !== 'brace' && gapAt < reach && worth && S.t >= (m.strT || 0)) {
+      m.strT = S.t + L.think * 0.5;
+      if (rnd(S) < L.aggr * (0.6 + 0.4 * iq) && !(risky && rnd(S) < iq)) I.shP = 1;
+    }
     if (m.flankT > S.t) {                                         // walk around a brace, then shove its side
       var tx2 = -uy * m.flankSide, ty2 = ux * m.flankSide;
       I.mx = tx2 + ux * (gap > 0.4 ? 0.6 : -0.2); I.my = ty2 + uy * (gap > 0.4 ? 0.6 : -0.2);
@@ -1543,7 +1640,7 @@ function hud() {
     setW(id, Math.round(p.sta * 100) + '%'); setC(id, 'mid', p.sta <= 0.5 && p.sta > 0.25); setC(id, 'low', p.sta <= 0.25);
   }
   if (touchPlay()) {
-    var P = S.P[0];
+    var P = S.P[G.me || 0];
     setC('tShove', 'cd', P.cd > 0 || !(P.st === 'idle' || P.st === 'brace'));
     setC('tStep', 'cd', P.hcd > 0 || !(P.st === 'idle' || P.st === 'brace'));
   }
@@ -1560,7 +1657,7 @@ function toast(msg, ms) {
 }
 
 // ---------------------------------------------------------------- what happened this step
-function human(i) { return G.cfg && !G.demo && (G.cfg.mode === '2p' || i === 0); }
+function human(i) { return G.cfg && !G.demo && (G.cfg.mode === '2p' || i === (G.cfg.mode === 'online' ? G.me : 0)); }
 function onEvents(evs) {
   var S = G.S;
   for (var k = 0; k < evs.length; k++) {
@@ -1601,7 +1698,7 @@ function onPoint(e) {
   if (G.demo) return;
   sfx('cheer', true); flash(e.w);
   var big = S.score[e.w] >= S.first;
-  pop(e.how === 'time' ? TX('TIME!') : TX('RINGOUT!'), 0, -0.6, seatCol(e.w), 1.5, 1.6, (G.cfg.mode === 'bot' ? (e.w ? TX('Bot') : TX('You')) : 'P' + (e.w + 1)) + ' · ' + W.ch.n);
+  pop(e.how === 'time' ? TX('TIME!') : TX('RINGOUT!'), 0, -0.6, seatCol(e.w), 1.5, 1.6, (G.cfg.mode === 'bot' ? (e.w ? TX('Bot') : TX('You')) : G.cfg.mode === 'online' ? G.cfg.names[e.w] : 'P' + (e.w + 1)) + ' · ' + W.ch.n);
   if (big) fx('conf', W.x, W.y, 50);
   if (G.cfg.mode === 'bot' && e.w === 0) G.boutsWon = (G.boutsWon || 0) + 1;
 }
@@ -1628,6 +1725,10 @@ function press(s, act) {
   audio();
   if (G.mode === 'sel') { selPress(s, act); return; }
   if (G.mode !== 'play') return;
+  if (G.cfg && G.cfg.mode === 'online' && !NET.amHost) {        // the guest counts its presses; the host plays each one once
+    if (act === 'shove') NET.inN[3]++; else if (act === 'step') NET.inN[4]++; else return;
+    guestSendIn(); NET.publish(true); return;
+  }
   if (act === 'shove') EDGE[s].sh = 1;
   else if (act === 'step') EDGE[s].ss = 1;
 }
@@ -1732,7 +1833,7 @@ $('muteBtn').addEventListener('click', function () { audio(); setMute(!muted); }
 
 // ---------------------------------------------------------------- screens
 var G = { mode: 'menu', S: null, cfg: null, demo: false, T: 0, acc: 0, overT: 0, intro: 0, frozen: false, menuView: true };
-var OVS = ['menu', 'sel', 'helpOv', 'pauseOv', 'over'];
+var OVS = ['menu', 'sel', 'lobby', 'helpOv', 'pauseOv', 'over'];
 function showOnly(id) { OVS.forEach(function (k) { $(k).hidden = k !== id; }); }
 function bodyMode(menu, playing) {
   document.body.classList.toggle('inmenu', menu); document.body.classList.toggle('playing', playing);
@@ -1751,7 +1852,7 @@ function newDemo() {
 function resetScene() { AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; G.acc = 0; G.overT = 0; V.shake = 0; HC = {}; G.boutsWon = 0; clearEdges(); }
 function startMatch(cfg) {
   if (!save.help) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
-  G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store();
+  G.cfg = cfg; G.demo = false; G.me = 0; save.lastMode = cfg.mode; store();
   var c0 = CH[cfg.c[0]], c1 = CH[cfg.c[1]];
   G.S = R.newMatch({ chars: [c0, c1], ring: cfg.ring, first: cfg.first, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
   resetScene(); G.res = null;
@@ -1763,7 +1864,11 @@ function startMatch(cfg) {
   banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + c1c + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(sub) + '</div>', 1900);
 }
 function togglePause() { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
-function pause() { if (G.mode !== 'play') return; G.mode = 'pause'; showOnly('pauseOv'); keys = {}; touchOff(); }
+function pause() {
+  if (G.mode !== 'play') return; G.mode = 'pause'; showOnly('pauseOv'); keys = {}; touchOff();
+  var onl = G.cfg && G.cfg.mode === 'online';
+  $('pRestart').hidden = onl; $('pMenu').textContent = TX(onl ? 'Leave room' : 'Menu'); $('pauseT').textContent = TX(onl ? 'Still playing' : 'Paused');
+}
 function resume() { if (G.mode !== 'pause') return; G.mode = 'play'; showOnly(null); clearEdges(); }
 var helpBack = null;
 function openHelp(after) { helpBack = { mode: G.mode, after: after || null }; G.mode = 'help'; showOnly('helpOv'); }
@@ -1785,14 +1890,16 @@ function onEnter() {
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
   else if (G.mode === 'menu') openSel(save.lastMode || 'bot');
+  else if (G.mode === 'lobby') $('lobReady').click();
 }
-document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play') pause(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play' && !(G.cfg && G.cfg.mode === 'online')) pause(); });
 
 function showOver() {
   var S = G.S, cfg = G.cfg, w = S.winner, P = S.P;
   G.mode = 'over'; bodyMode(false, false); touchOff();
   var t = $('winT');
   if (cfg.mode === 'bot') { t.textContent = w === 0 ? TX('You win!') : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : LVC[cfg.lvl]; }
+  else if (cfg.mode === 'online') { t.textContent = w === G.me ? TX('You win!') : TX('{p} wins!', { p: cfg.names[w] }); t.style.color = SEAT[w]; }
   else { t.textContent = TX('{p} wins!', { p: 'P' + (w + 1) + ' · ' + P[w].ch.n }); t.style.color = SEAT[w]; }
   $('fA').textContent = S.score[0]; $('fB').textContent = S.score[1];
   $('fA').style.color = SEAT[0]; $('fB').style.color = seatCol(1);
@@ -1806,7 +1913,7 @@ function showOver() {
     ['Bounced off a brace', function (p) { return p.bounced; }, function (p) { return -p.bounced; }], ['Dodges', function (p) { return p.dodges; }], ['Saved at the edge', function (p) { return p.saves; }]];
   var tb = $('boxT'); tb.textContent = '';
   var hr = document.createElement('tr'); hr.appendChild(document.createElement('th'));
-  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = (cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : 'P' + (i + 1)) + ' · ' + P[i].ch.n; th.style.color = seatCol(i); hr.appendChild(th); }
+  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = (cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : cfg.mode === 'online' ? cfg.names[i] : 'P' + (i + 1)) + ' · ' + P[i].ch.n; th.style.color = seatCol(i); hr.appendChild(th); }
   tb.appendChild(hr);
   rows.forEach(function (row) {
     var tr = document.createElement('tr'), td = document.createElement('td'); td.textContent = TX(row[0]); tr.appendChild(td);
@@ -1815,7 +1922,9 @@ function showOver() {
     tb.appendChild(tr);
   });
   showOnly('over');
-  if (cfg.mode === 'bot') sfx(w === 0 ? 'win' : 'lose'); else sfx('win');
+  if (cfg.mode === 'bot') sfx(w === 0 ? 'win' : 'lose'); else if (cfg.mode === 'online') sfx(w === G.me ? 'win' : 'lose'); else sfx('win');
+  $('againBtn').textContent = TX(cfg.mode === 'online' ? 'Rematch (ready)' : 'Rematch');
+  $('oMenu').textContent = TX(cfg.mode === 'online' ? 'Leave room' : 'Menu');
 }
 
 // ---------------------------------------------------------------- menu
@@ -1842,12 +1951,12 @@ $('keysBtn').addEventListener('click', function () { KB.open(); });
 $('pKeys').addEventListener('click', function () { KB.open(); });
 $('resumeBtn').addEventListener('click', resume);
 $('pRestart').addEventListener('click', function () { startMatch(G.cfg); });
-$('pMenu').addEventListener('click', showMenu);
+$('pMenu').addEventListener('click', function () { if (G.cfg && G.cfg.mode === 'online') leaveOnline(); else showMenu(); });
 $('pHelp').addEventListener('click', function () { openHelp(); });
 $('pMute').addEventListener('click', function () { audio(); setMute(!muted); });
-$('againBtn').addEventListener('click', function () { startMatch(G.cfg); });
-$('oPick').addEventListener('click', function () { openSel(G.cfg.mode); });
-$('oMenu').addEventListener('click', showMenu);
+$('againBtn').addEventListener('click', function () { if (G.cfg.mode === 'online') { NET.rd = 1; NET.publish(true); showLobby(); } else startMatch(G.cfg); });
+$('oPick').addEventListener('click', function () { if (G.cfg.mode === 'online') { NET.rd = 0; showLobby(); } else openSel(G.cfg.mode); });
+$('oMenu').addEventListener('click', function () { if (G.cfg && G.cfg.mode === 'online') leaveOnline(); else showMenu(); });
 
 // ---------------------------------------------------------------- picking wrestlers
 var SEL = { mode: 'bot', pick: [0, -1], ready: [false, false], act: 0 }, cards = [];
@@ -1946,6 +2055,298 @@ document.addEventListener('backroom:lang', function () {
 });
 KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
 
+// ---------------------------------------------------------------- online (1 v 1, Firebase Realtime Database)
+// Rooms live at rooms/rg-<code>/players/<uid>: each browser writes only its own node, which always carries the six
+// fields the shared rules ask for (n, c, x, z, h, ts). The player who has been in the room longest is the host and seat 1
+// (P1); the other is the guest and seat 2. The host's browser runs the whole match with the same core as offline play
+// and sends what happened about 20 times a second; the guest only sends its stick and buttons, so a ring-out can never
+// come out differently on the two screens. See README (Ringout, Online) for the node's fields.
+var FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM',
+  authDomain: 'rumblekarts.firebaseapp.com',
+  databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com',
+  projectId: 'rumblekarts',
+  storageBucket: 'rumblekarts.firebasestorage.app',
+  messagingSenderId: '910009166464',
+  appId: '1:910009166464:web:cb0f8872c8f06749fc9465'
+};
+var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+var NAME_KEY = 'ringout:name', FRESH = 8000, SEND_MS = 50;
+var NET_BLOCKED = 'Couldn’t reach the game server. A school or work network may be blocking it; try another network, or play the bot.';
+var STS = ['idle', 'brace', 'wind', 'burst', 'rec', 'whiff', 'stag', 'stun', 'hop', 'land', 'teeter', 'fall'], PHS = ['ready', 'live', 'point', 'over'];
+function cleanName(n) { n = String(n || '').replace(/[^\w \-.'!?]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); return window.NameFilter ? NameFilter.clean(n) : n; }
+function cleanRoom(s) { return String(s || '').toLowerCase().replace(/^#?rg-/, '').replace(/[^a-z0-9-]/g, '').slice(0, 17); }
+function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('load')); }; document.head.appendChild(s); }); }
+function withTimeout(p, ms, msg) { var t; return Promise.race([p, new Promise(function (_, rej) { t = setTimeout(function () { rej(new Error(msg)); }, ms); })]).finally(function () { clearTimeout(t); }); }
+function r3(v) { return Math.round(v * 1000) / 1000; }
+var myName = ''; try { myName = cleanName(JSON.parse(localStorage.getItem(NAME_KEY) || '""')); } catch (e) {}
+if (!myName) myName = 'Wrestler' + Math.floor(100 + Math.random() * 900);
+
+var NET = {
+  ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, on: false,
+  opp: null, amHost: false, hs: null, mid: 0, rd: 0, inN: [0, 0, 0, 0, 0], lastIn: '', lastSent: 0, pubT: 0, tickT: 0,
+  evq: [], evn: 0, gIn: null, gSeen: [0, 0], pend: [0, 0], snaps: [], lag: null, evIn: [], evLast: 0, oppGoneT: 0,
+  now: function () { return Date.now() + this.offset; },
+  init: function () {
+    var self = this;
+    if (self.ready) return Promise.resolve();
+    var p = window.firebase && firebase.database ? Promise.resolve() :
+      loadScript(FIREBASE_SDK + 'firebase-app-compat.js').then(function () { return loadScript(FIREBASE_SDK + 'firebase-auth-compat.js'); })
+        .then(function () { return loadScript(FIREBASE_SDK + 'firebase-database-compat.js'); }).catch(function () { throw new Error(NET_BLOCKED); });
+    return p.then(function () {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      var a = firebase.auth();
+      return withTimeout(new Promise(function (r) { var s = a.onAuthStateChanged(function () { s(); r(); }); }).then(function () { return a.currentUser || a.signInAnonymously(); }), 25000, NET_BLOCKED);
+    }).then(function () {
+      self.uid = firebase.auth().currentUser.uid;
+      self.db = window.NetRelay && window.RELAY_ROOMS ? NetRelay.database(firebase.database(), window.RELAY_ROOMS) : firebase.database();
+      return new Promise(function (res) { setTimeout(res, 3000); self.db.ref('.info/serverTimeOffset').once('value', function (s) { self.offset = s.val() || 0; res(); }); });
+    }).then(function () {
+      self.db.ref('.info/serverTimeOffset').on('value', function (s) { self.offset = s.val() || 0; });
+      self.ready = true;
+    });
+  },
+  // what this browser writes: the six fields the rules ask for, then this game's own
+  node: function () {
+    var o = { n: myName, c: SEAT[this.amHost ? 0 : 1], x: 0, z: 0, h: 0, ts: Math.round(this.now()), j: this.j, ch: save.c1, rd: this.rd, mid: this.mid };
+    var S = G.S, live = S && G.cfg && G.cfg.mode === 'online' && !G.demo;
+    if (this.amHost) {
+      if (this.hs) o.hs = this.hs;
+      if (live) { o.s = snapOf(S); if (this.evq.length) o.e = this.evq; }
+    } else if (live) o.in = this.inN;
+    return o;
+  },
+  join: function (room) {
+    var self = this;
+    return self.init().then(function () {
+      return withTimeout(self.db.ref('rooms/' + room + '/players').once('value'), 10000, NET_BLOCKED);
+    }).then(function (snap) {
+      var n = 0, t = self.now();
+      snap.forEach(function (c) { var v = c.val(); if (c.key !== self.uid && v && t - (+v.ts || 0) < FRESH) n++; });
+      if (n >= 2) throw new Error('That room already has two wrestlers in it. Try another code.');
+      var ref = self.db.ref('rooms/' + room);
+      self.room = room; self.on = true; self.opp = null; self.amHost = false; self.hs = null; self.mid = 0; self.rd = 0;
+      self.j = self.now(); self.evq = []; self.evn = 0;
+      self.refs = { players: ref.child('players'), me: ref.child('players/' + self.uid) };
+      return withTimeout(self.refs.me.set(self.node()), 10000, NET_BLOCKED).catch(function (e) {
+        self.on = false; self.refs = null;
+        throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The game server turned the room down (' + (e.code || e.message) + ').');
+      });
+    }).then(function () {
+      var r = self.refs;
+      r.me.onDisconnect().remove();
+      var up = function (s) { if (s.key !== self.uid) onNode(s.key, s.val()); };
+      r.players.on('child_added', up); r.players.on('child_changed', up);
+      r.players.on('child_removed', function (s) { if (self.opp && self.opp.uid === s.key) self.opp = null; });
+      clearInterval(self.pubT); clearInterval(self.tickT);
+      self.pubT = setInterval(function () { self.publish(); }, SEND_MS);
+      self.tickT = setInterval(function () { netTick(); }, 250);
+      try { history.replaceState(null, '', location.pathname + location.search + '#' + room); } catch (e) {}
+    });
+  },
+  publish: function (force) {
+    if (!this.on || !this.refs) return;
+    var playing = G.cfg && G.cfg.mode === 'online' && !G.demo && G.S && !G.S.over;
+    var o = this.node(), key = JSON.stringify(o, function (k, v) { return k === 'ts' ? undefined : v; }), t = performance.now();
+    // about 20 a second while a match is on (the host always; the guest when its input changes), else once a second
+    if (!force && t - this.lastSent < (playing && (this.amHost || key !== this.lastKey) ? SEND_MS - 5 : 1000)) return;
+    this.lastKey = key; this.lastSent = t;
+    this.refs.me.set(o).catch(function () {});
+  },
+  leave: function () {
+    clearInterval(this.pubT); clearInterval(this.tickT);
+    if (this.refs) { var r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    this.refs = null; this.room = null; this.on = false; this.opp = null; this.amHost = false; this.hs = null;
+    try { if (/^#rg-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+};
+function onNode(uid, v) {
+  if (!v || typeof v !== 'object') return;
+  var ts = +v.ts || 0, o = NET.opp && NET.opp.uid === uid ? NET.opp : { uid: uid, lag: NetSmooth.lag() };
+  if (NET.opp && NET.opp.uid !== uid && NET.now() - NET.opp.ts < FRESH) return;   // a third browser: not part of this match
+  o.n = cleanName(v.n) || 'Guest'; o.ch = clamp(v.ch | 0, 0, CH.length - 1); o.j = +v.j || ts; o.ts = ts; o.rd = v.rd ? 1 : 0; o.mid = +v.mid || 0;
+  o.hs = v.hs && typeof v.hs === 'object' ? v.hs : null;
+  NET.opp = o;
+  if (NET.amHost && Array.isArray(v.in)) {                  // the guest's stick and buttons
+    var a = v.in;
+    NET.gIn = { mx: clamp(+a[0] || 0, -1, 1), my: clamp(+a[1] || 0, -1, 1), br: a[2] ? 1 : 0 };
+    o.inS = a[3] | 0; o.inS2 = a[4] | 0;
+    if ((a[3] | 0) > NET.gSeen[0]) { NET.pend[0] = 1; NET.gSeen[0] = a[3] | 0; }
+    if ((a[4] | 0) > NET.gSeen[1]) { NET.pend[1] = 1; NET.gSeen[1] = a[4] | 0; }
+  }
+  if (!NET.amHost && Array.isArray(v.s) && o.hs && o.hs.mid === NET.mid && G.cfg && G.cfg.mode === 'online') {
+    if (o.lag.note(ts, NET.now())) {
+      var s = v.s, H = 11, Q = 19;
+      NET.snaps.push({ t: ts, s: s, x0: s[H], y0: s[H + 1], x1: s[H + Q], y1: s[H + Q + 1], a0: s[H + 4], m0: s[H + 5], a1: s[H + Q + 4], m1: s[H + Q + 5] });
+      if (NET.snaps.length > 40) NET.snaps.shift();
+      var ev = Array.isArray(v.e) ? v.e : [];
+      for (var i = 0; i < ev.length; i++) if (ev[i] && ev[i].n > NET.evLast) { NET.evLast = ev[i].n; ev[i].at = ts; NET.evIn.push(ev[i]); }
+    }
+  }
+}
+function oppHere() { return NET.opp && NET.now() - NET.opp.ts < FRESH ? NET.opp : null; }
+// the host's match, as a flat list of numbers
+function snapOf(S) {
+  var a = [PHS.indexOf(S.phase), S.score[0], S.score[1], S.bout, r3(S.R), r3(S.live), S.over ? 1 : 0, S.winner, r3(Math.max(0, S.slow)), r3(S.pt), S.first];
+  for (var i = 0; i < 2; i++) {
+    var p = S.P[i];
+    a.push(r3(p.x), r3(p.y), r3(p.vx), r3(p.vy), r3(p.a), r3(p.aim), STS.indexOf(p.st), r3(p.t), r3(p.sta), r3(p.bal), r3(p.cd), r3(p.hcd), p.out ? 1 : 0,
+      p.bouts, p.shoves, p.landed, p.bounced, p.dodges, p.saves);
+  }
+  return a;
+}
+var SAMP = {};
+// the guest's view: both wrestlers from the host's updates, a moment in the past so the next one has nearly always come
+function guestFrame() {
+  var S = G.S, o = NET.opp; if (!S || !o || !NET.snaps.length) return;
+  var rt = o.lag.time(NET.now());
+  NetSmooth.sample(NET.snaps, rt, SAMP, ['x0', 'y0', 'x1', 'y1'], ['a0', 'm0', 'a1', 'm1']);
+  var sn = NET.snaps[0]; for (var k = 0; k < NET.snaps.length; k++) { if (NET.snaps[k].t <= rt) sn = NET.snaps[k]; else break; }
+  var s = sn.s, H = 11, Q = 19;
+  S.phase = PHS[s[0]] || 'live'; S.score[0] = s[1]; S.score[1] = s[2]; S.bout = s[3]; S.R = s[4]; S.live = s[5]; S.winner = s[7]; S.slow = s[8]; S.pt = s[9];
+  for (var i = 0; i < 2; i++) {
+    var p = S.P[i], b = H + Q * i, st = STS[s[b + 6]] || 'idle';
+    if (st !== p.st) { p.pst = p.st; p.st = st; p.sid++; }
+    p.x = SAMP['x' + i]; p.y = SAMP['y' + i]; p.vx = s[b + 2]; p.vy = s[b + 3]; p.a = SAMP['a' + i]; p.aim = SAMP['m' + i];
+    p.t = s[b + 7]; p.sta = s[b + 8]; p.bal = s[b + 9]; p.cd = s[b + 10]; p.hcd = s[b + 11]; p.out = !!s[b + 12];
+    p.bouts = s[b + 13]; p.shoves = s[b + 14]; p.landed = s[b + 15]; p.bounced = s[b + 16]; p.dodges = s[b + 17]; p.saves = s[b + 18];
+  }
+  // what was heard and seen on the host, when the view reaches it
+  var fire = [];
+  while (NET.evIn.length && NET.evIn[0].at <= rt) fire.push(NET.evIn.shift());
+  if (fire.length) onEvents(fire);
+  if (s[6] && !S.over) S.over = true;
+}
+// the guest's stick and buttons, for the host's next steps
+function hostGuestIn() {
+  var g = NET.gIn || { mx: 0, my: 0, br: 0 };
+  var I = { mx: g.mx, my: g.my, br: g.br, shP: NET.pend[0], ssP: NET.pend[1] };
+  NET.pend[0] = NET.pend[1] = 0;
+  return I;
+}
+function guestSendIn() {
+  var I = inputFor(G.me);
+  NET.inN[0] = Math.round(I.mx * 100) / 100; NET.inN[1] = Math.round(I.my * 100) / 100; NET.inN[2] = I.br ? 1 : 0;
+  NET.publish();
+}
+// the host keeps the room: who's ready, when a match starts, and what happens when someone leaves
+function netTick() {
+  if (!NET.on) return;
+  var o = oppHere(), was = NET.amHost;
+  NET.amHost = !o || NET.j < o.j || (NET.j === o.j && NET.uid < o.uid);
+  var online = G.cfg && G.cfg.mode === 'online' && !G.demo;
+  if (online && !o && (G.mode === 'play' || G.mode === 'pause' || G.mode === 'over')) {
+    toast(TX('Your opponent left the room.'), 3000); NET.rd = 0; showLobby();
+  }
+  if (NET.amHost) {
+    if (!was || !NET.hs) NET.hs = { ph: 'lobby', mid: NET.mid || 0, ring: save.ring, first: save.first };
+    var hs = NET.hs;
+    if (hs.ph === 'lobby') {
+      hs.ring = save.ring; hs.first = save.first;
+      if (o && o.rd && NET.rd && o.mid === hs.mid && G.mode === 'lobby') {
+        hs.ph = 'play'; hs.mid = Math.floor(NET.now() / 100) % 1e9; hs.seed = (Math.random() * 4294967296) >>> 0;
+        hs.ch = [save.c1, o.ch]; hs.n = [myName, o.n]; hs.g = o.uid;
+        beginOnline(hs);
+      }
+    } else if (hs.ph === 'play' && (!online || (G.S && G.S.over) || !o)) hs.ph = 'lobby';
+  } else if (o && o.hs && o.hs.ph === 'play' && o.hs.g === NET.uid && o.hs.mid !== NET.mid && G.mode === 'lobby') beginOnline(o.hs);
+  if (G.mode === 'lobby') drawLobby();
+}
+function beginOnline(hs) {
+  var host = NET.amHost;
+  NET.mid = hs.mid; NET.rd = 0; NET.snaps = []; NET.evIn = []; NET.evLast = 0; NET.evq = []; NET.evn = 0; NET.pend = [0, 0]; NET.gIn = null;
+  if (NET.opp) { NET.opp.lag = NetSmooth.lag(); NET.gSeen = [NET.opp.inS || 0, NET.opp.inS2 || 0]; }
+  NET.inN = [0, 0, 0, NET.inN[3], NET.inN[4]];
+  G.me = host ? 0 : 1;
+  var c = [clamp(hs.ch[0] | 0, 0, CH.length - 1), clamp(hs.ch[1] | 0, 0, CH.length - 1)], names = [cleanName(hs.n && hs.n[0]) || 'P1', cleanName(hs.n && hs.n[1]) || 'P2'];
+  var cfg = { mode: 'online', ring: clamp(hs.ring | 0, 0, RINGS.length - 1), first: hs.first === 2 ? 2 : 3, c: c, names: names };
+  G.cfg = cfg; G.demo = false;
+  G.S = R.newMatch({ chars: [CH[c[0]], CH[c[1]]], ring: cfg.ring, first: cfg.first, bots: [null, null], seed: hs.seed >>> 0 || 1 });
+  resetScene(); G.res = null;
+  G.mode = 'play'; showOnly(null); bodyMode(false, true);
+  setT('nmA', CH[c[0]].n); setT('nmB', CH[c[1]].n);
+  G.intro = 1.5;
+  banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(names[0].toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + SEAT[1] + '">' + esc(names[1].toUpperCase()) + '</span></div><div class="s">' +
+    esc(TX('You are {p}', { p: 'P' + (G.me + 1) + ' · ' + CH[c[G.me]].n }) + ' · ' + TX('First to {n}', { n: cfg.first }) + ' · ' + TX(RINGS[cfg.ring].n)) + '</div>', 2200);
+  NET.publish(true);
+}
+// the host: hand this step's events to the guest (the last few, numbered, so none is missed or played twice)
+function hostEvents(evs) {
+  for (var i = 0; i < evs.length; i++) {
+    var e = {}; for (var k in evs[i]) { var v = evs[i][k]; e[k] = typeof v === 'number' ? r3(v) : v; }
+    e.n = ++NET.evn; NET.evq.push(e);
+  }
+  if (NET.evq.length > 16) NET.evq.splice(0, NET.evq.length - 16);
+}
+// ---- the lobby
+function showLobby() {
+  if (!NET.on) { showMenu(); return; }
+  if (!G.demo) newDemo();
+  G.cfg = null; G.mode = 'lobby'; showOnly('lobby'); bodyMode(true, false); touchOff();
+  $('lobLink').value = location.origin + '/#' + NET.room;
+  drawLobby(true);
+}
+var LOBK = '';
+function drawLobby(force) {
+  var o = oppHere(), host = NET.amHost, hs = host ? NET.hs : o && o.hs;
+  var me = { n: myName, ch: save.c1, rd: NET.rd };
+  var seats = host ? [me, o] : [o, me];
+  var ring = hs ? hs.ring | 0 : save.ring, first = hs && hs.first === 2 ? 2 : 3;
+  var key = JSON.stringify([seats, ring, first, host, LANGK()]);
+  if (!force && key === LOBK) return; LOBK = key;
+  $('lobT').textContent = TX('Room {r}', { r: NET.room });
+  for (var i = 0; i < 2; i++) {
+    var p = seats[i], n = i + 1;
+    $('lbn' + n).textContent = p ? p.n + (p === me ? ' (' + TX('you') + ')' : '') : TX('Waiting…');
+    $('lbc' + n).textContent = p ? CH[p.ch].n + ' · ' + TX(CH[p.ch].tag) : TX('Send them the link or the room code');
+    var rd = $('lbr' + n); rd.textContent = p ? (p.rd ? TX('Ready!') : TX('Picking…')) : ''; rd.classList.toggle('on', !!(p && p.rd));
+  }
+  var ch = CH[save.c1]; $('lobChN').textContent = ch.n; $('lobChT').textContent = TX(ch.tag);
+  var c = $('lobPic').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 72, 72); portrait(c, ch, 72, 72, SEAT[host ? 0 : 1]);
+  var m = TX('Ring: {r} · First to {n}', { r: TX(RINGS[ring].n), n: first }) + ' · ' + (host ? TX('you pick these on the menu, as the host') : TX('the host picks these'));
+  if (!o) m = TX('Nobody else here yet. Send a friend the link, or the code {r}.', { r: NET.room.replace(/^rg-/, '') }) + ' ' + m;
+  else if (me.rd && !o.rd) m = TX('Waiting for {n} to be ready…', { n: o.n }) + ' ' + m;
+  $('lobMsg').textContent = m; $('lobMsg').classList.remove('err');
+  $('lobReady').textContent = NET.rd ? TX('Not ready') : TX('Ready');
+}
+function LANGK() { return document.documentElement.lang || ''; }
+function lobPick(d) { save.c1 = (save.c1 + d + CH.length) % CH.length; store(); NET.rd = 0; NET.publish(true); drawLobby(true); }
+$('lobPrev').addEventListener('click', function () { audio(); lobPick(-1); });
+$('lobNext').addEventListener('click', function () { audio(); lobPick(1); });
+$('lobReady').addEventListener('click', function () { audio(); NET.rd = NET.rd ? 0 : 1; NET.publish(true); drawLobby(true); netTick(); });
+$('lobLeave').addEventListener('click', function () { leaveOnline(); });
+$('lobCopy').addEventListener('click', function () {
+  var v = $('lobLink').value, done = function () { toast(TX('Invite link copied')); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { $('lobLink').select(); });
+  else { $('lobLink').select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+});
+function leaveOnline() { NET.leave(); NET.mid = 0; NET.rd = 0; showMenu(); }
+function setNetMsg(t, err) { var m = $('netMsg'); m.textContent = t; m.classList.toggle('err', !!err); }
+var joining = false;
+function joinOnline() {
+  if (joining) return;
+  audio();
+  myName = cleanName($('name').value) || myName; $('name').value = myName;
+  try { localStorage.setItem(NAME_KEY, JSON.stringify(myName)); } catch (e) {}
+  var code = cleanRoom($('room').value);
+  if (!code) { code = ['sumo', 'shove', 'brace', 'ring', 'mat', 'push', 'heave', 'clinch'][(Math.random() * 8) | 0] + '-' + Math.floor(100 + Math.random() * 900); $('room').value = code; }
+  joining = true; $('joinRoom').disabled = true; setNetMsg(TX('Joining room {r}…', { r: code }));
+  NET.leave();
+  NET.join('rg-' + code).then(function () { setNetMsg(''); netTick(); showLobby(); }, function (err) { NET.leave(); setNetMsg(TX(err && err.message || String(err)), true); })
+    .then(function () { joining = false; $('joinRoom').disabled = false; });
+}
+$('name').value = myName;
+$('joinRoom').addEventListener('click', joinOnline);
+$('onGo').addEventListener('click', function () { $('room').focus(); });
+$('room').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); joinOnline(); } });
+$('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('room').focus(); } });
+addEventListener('pagehide', function () { if (NET.on) NET.leave(); });
+// An invite opens this page with #rg-<code>: fill in the room and point at the join button.
+(function () {
+  var inv = /^#rg-([a-z0-9-]{1,17})$/.exec(location.hash);
+  if (inv) { $('room').value = inv[1]; setNetMsg(TX('You were invited to room {r}. Press Play in room to join.', { r: inv[1] })); }
+})();
+
 // ---------------------------------------------------------------- the loop
 var lastNow = 0, slowT = 0, slowN = 0;
 function frame(now) {
@@ -1953,24 +2354,29 @@ function frame(now) {
   var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
   G.T += dt;
   pollPads();
-  var S = G.S, run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo);
+  // online, the match goes on while the pause screen is up (the other player is still playing)
+  var S = G.S, onl = !G.demo && G.cfg && G.cfg.mode === 'online', run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || (onl && G.mode === 'pause'));
   if (run && G.intro > 0) { G.intro -= dt; run = false; }
   var rate = S && S.slow > 0 ? 0.35 : 1;
-  if (run) {
+  if (onl && !NET.amHost && (G.mode === 'play' || G.mode === 'pause')) guestSendIn();
+  if (run && onl && !NET.amHost) {
+    guestFrame();                                             // the guest draws the host's match
+    animUpdate(dt * rate);
+  } else if (run) {
     G.acc += dt * rate; var n = 0;
     while (G.acc >= DT && n < 40) {
-      var i0 = G.demo ? null : inputFor(0), i1 = G.demo ? null : inputFor(1);
+      var i0 = G.demo ? null : inputFor(0), i1 = G.demo ? null : onl ? hostGuestIn() : inputFor(1);
       R.step(S, i0, i1); clearEdges();
-      if (S.ev.length) { onEvents(S.ev); S.ev.length = 0; }
+      if (S.ev.length) { onEvents(S.ev); if (onl) hostEvents(S.ev); S.ev.length = 0; }
       G.acc -= DT; n++;
     }
     if (n >= 40) G.acc = 0;
     animUpdate(dt * rate);
-    if (S.over) {
-      G.overT += dt;
-      if (G.demo && G.overT > 2) newDemo();
-      else if (!G.demo && G.mode === 'play' && G.overT > 1.4) showOver();
-    }
+  }
+  if (run && S.over) {
+    G.overT += dt;
+    if (G.demo && G.overT > 2) newDemo();
+    else if (!G.demo && (G.mode === 'play' || G.mode === 'pause') && G.overT > 1.4) showOver();
   }
   if (S && G.mode !== 'pause' && !G.frozen) stepFX(run ? dt * rate : dt);
   render(run ? dt * rate : (G.mode === 'pause' ? 0 : dt));
@@ -1984,7 +2390,7 @@ var rz = 0;
 addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(layout); });
 
 // a test hook for automated checks and screenshots (only under webdriver)
-if (TEST) window.__ro = { G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
+if (TEST) window.__ro = { NET: NET, G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
   ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; }, portrait: portrait };
 
 layout();

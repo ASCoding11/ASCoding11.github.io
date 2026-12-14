@@ -782,7 +782,7 @@ let CLOUD_Y0=1e9,CLOUD_Y1=-1e9;   // the lowest and highest any cloud reaches
 const G={mode:'menu',phase:'menu',online:false,paused:false,noRender:false,time:0,rs:null,matchId:0,ents:new Map(),me:null,
   tgt:null,tgtManual:false,spec:null,missiles:[],flares:[],incoming:0,shake:0,cfg:null,ended:false,countedEnd:0,board:false,hurtFlash:0,white:0,killsAtStart:0};
 const T1=new V3(),T2=new V3(),T3=new V3(),T4=new V3();
-const ROLL_T=.8,LIVE_MS=7000,NETV=1,SEND_MS=100;
+const ROLL_T=.8,LIVE_MS=7000,NETV=1,SEND_MS=(window.NetRelay&&NetRelay.enabled)?50:100; // 20 updates a second on the game relay, 10 on Firebase
 function dirOf(h,p,o){const c=Math.cos(p);return o.set(Math.sin(h)*c,Math.sin(p),Math.cos(h)*c)}
 const netNow=()=>G.online?Net.now():Date.now();
 const simLive=()=>G.phase==='play'||G.mode==='menu';
@@ -1686,7 +1686,8 @@ function rateNow(rs,me,won){
   const opp=[...G.ents.values()].filter(e=>e!==me&&!e.out&&enemies(me,e)),humans=opp.filter(e=>!e.bot).length;
   // ended before the clock ran out: someone reached the kill target
   const end=rs.et||netNow(),from=G.flewFrom||end,full=end-rs.t0<rs.tl*1000-500;
-  if(!humans)rankView={why:'Unranked: no other real pilot was flying against you.'};
+  if(window.BackRoomRanked&&!BackRoomRanked.on())rankView={why:'You flew unranked: your rating stays as it was.'};   // the Ranked | Unranked switch (../stats.js)
+  else if(!humans)rankView={why:'Unranked: no other real pilot was flying against you.'};
   else if(end-from<RANK_MIN&&!(full&&from<=rs.t0+5000))rankView={why:'Unranked: you flew less than a minute of this match.'};
   else{
     // the host's verdict on the winner stands even if a score hasn't arrived; everyone else by kills, then losses

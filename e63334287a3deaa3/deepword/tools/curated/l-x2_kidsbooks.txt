@@ -1,0 +1,46 @@
+list: x2_kidsbooks
+# Curated answers for the list "x2_kidsbooks" (bank file l-x2_kidsbooks.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a famous children's book or picture book
+
+[said]
+The Cat in the Hat
+The Very Hungry Caterpillar
+Green Eggs and Ham
+--- 3
+Where the Wild Things Are
+Goodnight Moon
+Charlotte's Web
+Harry Potter
+Diary of a Wimpy Kid
+The Giving Tree
+Winnie-the-Pooh
+--- 10
+If You Give a Mouse a Cookie
+Brown Bear, Brown Bear, What Do You See?
+The Lorax
+Magic Tree House
+Dog Man
+Captain Underpants
+Charlie and the Chocolate Factory
+The Gruffalo
+Matilda
+Where the Sidewalk Ends
+Curious George
+Chicka Chicka Boom Boom
+The Rainbow Fish
+Alice in Wonderland
+Peter Rabbit
+The Polar Express
+Junie B. Jones
+Corduroy
+The BFG
+Oh, the Places You'll Go!
+--- 30
+
+[gem]
+Stig of the Dump
+Millions of Cats
+Caps for Sale
+Handa's Surprise
+The Hundred Dresses
+Esio Trot

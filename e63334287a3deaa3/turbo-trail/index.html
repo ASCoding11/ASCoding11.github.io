@@ -2170,6 +2170,8 @@ const NET_BLOCKED='Couldn\'t reach the game database. If you\'re on a school or 
 const LIVE_MS=12000;
 function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
+// Positions go out 20 times a second on the game relay (10 on Firebase), so other players are shown closer to now.
+const NET_DT=(window.NetRelay&&NetRelay.enabled)?.05:.1;
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',loaded:false,
   now(){return Date.now()+this.offset},
@@ -2710,7 +2712,7 @@ function frame(now){
 function update(dt){
   U.time.value=(performance.now()/1000)%3600;
   if(G.mode==='online'){
-    if(Net.refs){updateRemotes(dt);G.hostT=(G.hostT||0)-dt;if(G.hostT<=0){G.hostT=.25;onlineTick()}G.netT=(G.netT||0)-dt;if(G.netT<=0){G.netT=.1;Net.pubPos()}}
+    if(Net.refs){updateRemotes(dt);G.hostT=(G.hostT||0)-dt;if(G.hostT<=0){G.hostT=.25;onlineTick()}G.netT=(G.netT||0)-dt;if(G.netT<=0){G.netT=NET_DT;Net.pubPos()}}
     if(G.hostDirty&&G.host){G.hostDirty=false;hostTick()}
     if(G.rs){const rs=G.rs,now=Net.now(),left=Math.ceil((rs.t0-now)/1000);
       if(rs.ph==='race'&&now<rs.t0){$('count').hidden=left>3;if(left<=3&&left!==G.countLast){G.countLast=left;$('count').textContent=String(Math.max(1,left));sfx('tick')}}

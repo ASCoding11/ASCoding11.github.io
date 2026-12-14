@@ -1,0 +1,46 @@
+list: x2_engines
+# Curated answers for the list "x2_engines" (bank file l-x2_engines.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of engine, motor or power station
+
+[said]
+Car engine
+Jet engine
+Steam engine
+--- 3
+Electric motor
+Rocket engine
+Diesel engine
+V8
+Nuclear power plant
+Wind turbine
+Solar panel
+--- 10
+Hydroelectric dam
+Coal power plant
+Turbine
+V6
+Hybrid
+Turbo
+Battery
+Generator
+Lawnmower engine
+Four-stroke
+Natural gas power plant
+Geothermal
+Search engine
+Outboard motor
+Rotary engine
+V12
+Hydrogen fuel cell
+Tidal power
+Train engine
+Fire engine
+--- 30
+
+[gem]
+Deltic
+Pelton wheel
+Hit-and-miss engine
+Aerospike
+Newcomen engine
+Hot bulb engine

@@ -2809,6 +2809,8 @@ const LIVE_MS=10000,HOST_QUIET_MS=4000;
 function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 const ST_CODES=['move','dive','slide','recover','tumble','getup'];
+// Positions go out 20 times a second on the game relay (10 on Firebase), so other players are shown closer to now.
+const NET_DT=(window.NetRelay&&NetRelay.enabled)?.05:.1;
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',loaded:false,last:{},
   now(){return Date.now()+this.offset},
@@ -3574,7 +3576,7 @@ setInterval(()=>{if(!Net.refs)return;Net.flushRS();if(performance.now()-Net.hbT>
 function step(dt,bg){
   if(G.mode!=='online'&&!G.paused)G.vt+=dt*1000;
   const L=G.L;
-  if(G.mode==='online'){Net.flushRS();updateRemotes(dt);G.hostT-=dt;if(G.hostT<=0){G.hostT=.2;onlineTick()}G.netT-=dt;if(G.netT<=0){G.netT=ents.size>9?.12:.1;Net.pubPos()}}
+  if(G.mode==='online'){Net.flushRS();updateRemotes(dt);G.hostT-=dt;if(G.hostT<=0){G.hostT=.2;onlineTick()}G.netT-=dt;if(G.netT<=0){G.netT=ents.size>9?NET_DT+.02:NET_DT;Net.pubPos()}}
   else if((G.mode==='solo')&&!G.paused){G.hostT-=dt;if(G.hostT<=0){G.hostT=.2;hostTick()}}
   if(L&&!G.paused){
     const rt=roundT();

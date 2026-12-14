@@ -1,0 +1,46 @@
+list: x2_sausage
+# Curated answers for the list "x2_sausage" (bank file l-x2_sausage.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of sausage or cured meat
+
+[said]
+Hot dog
+Pepperoni
+Bacon
+--- 3
+Salami
+Bratwurst
+Ham
+Chorizo
+Italian sausage
+Bologna
+Breakfast sausage
+--- 10
+Prosciutto
+Kielbasa
+Pastrami
+Beef jerky
+Andouille
+Pancetta
+Corned beef
+Spam
+Mortadella
+Blood sausage
+Vienna sausage
+Liverwurst
+Summer sausage
+Slim Jim
+Knockwurst
+Pork sausage
+Capicola
+Turkey bacon
+Canadian bacon
+Cumberland sausage
+--- 30
+
+[gem]
+'Nduja
+Goetta
+Mustamakkara
+Droewors
+Finocchiona
+Sai ua

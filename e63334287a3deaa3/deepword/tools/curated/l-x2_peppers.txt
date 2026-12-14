@@ -1,0 +1,46 @@
+list: x2_peppers
+# Curated answers for the list "x2_peppers" (bank file l-x2_peppers.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a kind of pepper, chili or hot sauce
+
+[said]
+Jalapeno
+Bell pepper
+Habanero
+--- 3
+Ghost pepper
+Carolina Reaper
+Tabasco
+Sriracha
+Cayenne
+Black pepper
+Chili pepper
+--- 10
+Banana pepper
+Serrano
+Poblano
+Frank's RedHot
+Scotch bonnet
+Chipotle
+Paprika
+Cholula
+Pepperoncini
+Red pepper flakes
+Texas Pete
+Anaheim
+Tapatio
+Thai chili
+Buffalo sauce
+Louisiana Hot Sauce
+Shishito
+Hatch chile
+Trinidad Scorpion
+Pimento
+--- 30
+
+[gem]
+Urfa biber
+Datil
+Fatalii
+Chiltepin
+Madame Jeanette
+Espelette

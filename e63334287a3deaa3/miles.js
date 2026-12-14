@@ -290,11 +290,15 @@
     'flickerwood': { c: '#2E5729', e: '<path d="M7.6 3.4l3.4 4.9H9.1l2 3.4H4.1l2-3.4H4.2z" fill="#C2E8A4"/><circle cx="11.8" cy="4.6" r=".9" fill="#FFE45C"/>' },
     'hush-pools': { c: '#106374', e: '<path d="M8 3.4c1.4 1.9 2 2.9 2 3.8a2 2 0 0 1-4 0c0-.9.6-1.9 2-3.8z" fill="#fff"/><ellipse cx="8" cy="10.6" rx="4" ry="1.4" fill="none" stroke="#9FE6F2" stroke-width="1"/>' },
     'lanternhold': { c: '#5A3A1C', e: '<path d="M6.4 5.4L8 3.6l1.6 1.8" fill="none" stroke="#fff" stroke-width="1"/><rect x="5.6" y="5.4" width="4.8" height="5.4" rx="1" fill="#FFC94A"/><rect x="5.1" y="10.8" width="5.8" height="1.1" fill="#fff"/>' },
+    'blitzline': { c: '#1F5FBF', e: '<ellipse cx="8" cy="8" rx="5" ry="3.1" transform="rotate(-35 8 8)" fill="#A0522D" stroke="#fff" stroke-width=".9"/><path d="M6.4 9.6l3.2-3.2M6.7 7.6l.9.9M7.6 6.7l.9.9M8.5 5.8l.9.9" stroke="#fff" stroke-width=".7" stroke-linecap="round"/>' },
+    'fastbreak': { c: '#0E7C86', e: '<circle cx="8" cy="8" r="4.2" fill="#FF8A3D" stroke="#fff" stroke-width=".9"/><path d="M3.8 8h8.4M8 3.8v8.4M5.1 5c1.4 1.7 1.4 4.3 0 6M10.9 5c-1.4 1.7-1.4 4.3 0 6" fill="none" stroke="#5A2508" stroke-width=".7"/>' },
+    'bunkfall': { c: '#3B2F7A', e: '<rect x="3.4" y="7.3" width="9.2" height="3" rx=".7" fill="#FF6F5E"/><rect x="3.4" y="5.5" width="2.7" height="2.3" rx=".8" fill="#fff"/><path d="M3.9 10.3v1.7M12.1 10.3v1.7" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M8 7.3h4.6" stroke="#fff" stroke-width=".7"/>' },
     'rimshot': { c: '#B04A18', e: '<circle cx="8" cy="7.9" r="3.7" fill="#FF9A4A" stroke="#fff" stroke-width=".9"/><path d="M4.3 7.9h7.4M8 4.2v7.4M5.5 5.1c1.3 1.5 1.3 4.1 0 5.6M10.5 5.1c-1.3 1.5-1.3 4.1 0 5.6" fill="none" stroke="#5A2508" stroke-width=".75"/>' },
     'tread-duel': { c: '#5E6B2E', e: '<rect x="3.6" y="5" width="8.8" height="1.6" rx=".8" fill="#2A2E18"/><rect x="3.6" y="9.4" width="8.8" height="1.6" rx=".8" fill="#2A2E18"/><rect x="4.4" y="6" width="7" height="4" rx="1" fill="#D9E7A0"/><circle cx="7.6" cy="8" r="1.5" fill="#fff"/><path d="M8.6 8h4" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>' },
     'ringout': { c: '#9C4A2A', e: '<ellipse cx="8" cy="8.3" rx="4.7" ry="3.9" fill="#E7A070" stroke="#fff" stroke-width="1"/><circle cx="6.2" cy="8.1" r="1.35" fill="#FF6A3D"/><circle cx="9.9" cy="8.1" r="1.35" fill="#3CB4FF"/>' },
     'glidepuck': { c: '#1F5E8C', e: '<circle cx="8" cy="9" r="3.6" fill="#1B1B22" stroke="#fff" stroke-width=".9"/><circle cx="8" cy="9" r="1.9" fill="none" stroke="#FF9A4A" stroke-width=".8"/><path d="M3.6 4.8l2.4 1.9M12.4 4.8l-2.4 1.9" stroke="#9FD8FF" stroke-width="1" stroke-linecap="round"/>' },
     'sandspike': { c: '#1F7FA6', e: '<path d="M2.8 12.4h10.4" stroke="#FFE2A0" stroke-width="1.4" stroke-linecap="round"/><path d="M8 12.2V6.6" stroke="#fff" stroke-width=".8"/><circle cx="8" cy="5.6" r="2.9" fill="#fff"/><path d="M8 2.7c-1.4 1.3-1.4 4.4 0 5.8M5.2 4.9c1.8.4 3.9.3 5.6-.2" fill="none" stroke="#FFC94A" stroke-width=".8"/>' },
+    'fairwild': { c: '#2F6B3E', e: '<path d="M2.8 12.2c2.6-1.6 7.8-1.6 10.4 0" fill="#7FC46A" stroke="#fff" stroke-width=".6"/><path d="M8.6 11.2V3.6" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><path d="M8.9 3.7l3.4 1.3-3.4 1.3z" fill="#E8463A"/><circle cx="5.4" cy="10.6" r="1.05" fill="#fff"/>' },
     'stringwatch': { c: '#5A1622', e: '<path d="M4.2 4.4h7.6M8 3.4v3.2" stroke="#D9A441" stroke-width="1.2" stroke-linecap="round"/><path d="M5 4.6v3.6M11 4.6v3.6M8 6.6v1" stroke="#fff" stroke-width=".5"/><circle cx="8" cy="9.6" r="2.4" fill="#EFE3CF"/><circle cx="7.1" cy="9.4" r=".45" fill="#1A0D0D"/><circle cx="8.9" cy="9.4" r=".45" fill="#1A0D0D"/><path d="M7.2 10.8h1.6" stroke="#8A1220" stroke-width=".6"/>' },
     'daily': { c: '#3E525C', e: '<rect x="4" y="4.4" width="8" height="7.4" rx="1" fill="#fff"/><rect x="4" y="4.4" width="8" height="2.1" fill="#FF6B5B"/><path d="M5.9 9.1l1.4 1.3 2.8-2.6" fill="none" stroke="#3E525C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>' },
     'hunch': { c: '#5547C9', e: '<path d="M8 3.4a3 3 0 0 1 1.8 5.4v1.3H6.2V8.8A3 3 0 0 1 8 3.4z" fill="#FFE066"/><rect x="6.4" y="10.6" width="3.2" height="1.3" rx=".4" fill="#fff"/>' },
@@ -430,7 +434,7 @@
       w.appendChild(k === 'slipstream' ? awardTag(k, 'Leads ' + led + ' Slipstream tracks') : k === 'shellcrackers' ? awardTag(k, 'Most Shell Crackers kills: ' + fmt(cr)) : awardTag(k));
     });
     if (mi.length) w.appendChild(miniGroup(mi));
-    fitSoon(w);
+    fitSoon(w); fitWatch(w);
     return w;
   }
   // The awards a result's player holds: AWARDS lists their uid, or the uid of another account of the same person. The
@@ -528,7 +532,7 @@
   // Mini badges (bra-mn) go first, one at a time from the end into the "+N" chip, down to one shield and the chip, then the
   // steps above; after the tags' words, the last shield goes too (just "+N"), before the tier's name.
   function fit(w) {
-    if (!w.isConnected) return;
+    if (!w.isConnected || !w.getClientRects().length) return;   // hidden (a closed list): judged once it shows (fitRO)
     w.classList.remove('bra-tw-s', 'bra-tw-a', 'bra-tw-p');
     var kids = w.firstChild ? w.firstChild.children : [];
     var mg = w.querySelector('.bra-mn'), mn = mg ? mg.querySelectorAll('.bra-mini').length : 0;
@@ -592,6 +596,13 @@
     fitQ.push(w);
     if (!fitT) fitT = window.requestAnimationFrame ? requestAnimationFrame(fitRun) : setTimeout(fitRun, 0);
   }
+  // A badge drawn while hidden (the Online list before Show everyone, a closed drawer) has no size to judge, so it is
+  // checked again when its size changes: when it shows, and when the row around it is resized. The check settles in
+  // one or two rounds (the same room always gives the same result). Badges taken off the page stop being watched.
+  var fitRO = window.ResizeObserver ? new ResizeObserver(function (es) {
+    es.forEach(function (e) { var w = e.target; if (!w.isConnected) { fitRO.unobserve(w); return; } if (e.contentRect.width) fitSoon(w); });
+  }) : null;
+  function fitWatch(w) { if (fitRO) try { fitRO.observe(w); } catch (e) {} }
   function fitAll() { try { Array.prototype.forEach.call(document.querySelectorAll('.bra-tw'), fitSoon); } catch (e) {} }
   var fitR = 0;
   window.addEventListener('resize', function () { clearTimeout(fitR); fitR = setTimeout(fitAll, 120); });

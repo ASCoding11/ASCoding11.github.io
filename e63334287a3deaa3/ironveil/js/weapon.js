@@ -197,6 +197,7 @@
     root.updateWorldMatrix(true, false); v2.copy(M.muzzle).applyMatrix4(root.matrixWorld);       // the muzzle in the world, for the tracer and the light
     const ex = eh ? ox + v1.x * eh.t : ox + v1.x * d, ey = eh ? oy + v1.y * eh.t : oy + v1.y * d, ez = eh ? oz + v1.z * eh.t : oz + v1.z * d;
     MO.fx.tracer(v2.x, v2.y, v2.z, ex, ey, ez, true);
+    W.shotN = (W.shotN || 0) + 1; W.shotX = ex; W.shotY = ey; W.shotZ = ez;      // (Versus, mp.js: the others are told where each round went, to draw it)
     // a man struck: wounds.js applies the hit (a headshot always kills; the part struck, where it went in and came out, for
     // his reaction and his fall), the blood and the marks, and takes a rifle round on through him into a man behind; through:
     // it came out of the last man it struck and goes on to the wall or the ground behind him (d)

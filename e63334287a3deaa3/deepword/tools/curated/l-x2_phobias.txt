@@ -1,0 +1,46 @@
+list: x2_phobias
+# Curated answers for the list "x2_phobias" (bank file l-x2_phobias.js), in our own words. How this file works is at the
+# top of tools/curate.js. Its prompt: Name a phobia (the fear or its fancy name)
+
+[said]
+Arachnophobia
+Claustrophobia
+Heights
+--- 3
+The dark
+Snakes
+Clowns
+Agoraphobia
+Germs
+Flying
+Needles
+--- 10
+Holes
+Water
+Xenophobia
+Homophobia
+Thunder
+Dogs
+Blood
+Public speaking
+Death
+Social phobia
+Dentists
+Insects
+The ocean
+Being alone
+Vomiting
+The number 13
+Technophobia
+Long words
+Ghosts
+Fire
+--- 30
+
+[gem]
+Arachibutyrophobia
+Koumpounophobia
+Anatidaephobia
+Xanthophobia
+Gephyrophobia
+Turophobia

@@ -1791,6 +1791,8 @@ function bitsOf(c){
   const lv=dStage(c);
   return (c.boostT>0?1:0)|(c.drift<0?2:0)|(c.drift>0?4:0)|(c.spinT>0||c.stall>0?8:0)|(c.tumbleT>0?16:0)|(c.shieldT>0?32:0)|(c.starT>0?64:0)|(c.fallT>0?128:0)|(c.respT>0?256:0)|(lv*512)|(c.trick?2048:0)|(c.offroad?4096:0);
 }
+// Positions go out 20 times a second on the game relay (10 on Firebase), so other players are shown closer to now.
+const PUB_MS=(window.NetRelay&&NetRelay.enabled)?50:100;
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,
   others:new Map(),round:null,amHost:false,hostAt:0,pubT:0,pubTimer:0,lastRoundId:-1,txBusy:false,evq:[],
@@ -1879,14 +1881,14 @@ const Net={
     r.players.on('child_removed',s=>{if(s.key!==this.uid)onPlayerGone(s.key)});
     r.round.on('value',s=>onRound(s.val()));
     clearInterval(this.pubTimer);
-    this.pubTimer=setInterval(()=>this.publish(),100);
+    this.pubTimer=setInterval(()=>this.publish(),PUB_MS);
     try{if(!isPublic)history.replaceState(null,'','#'+room)}catch(e){}
   },
   publish(force){
     if(!this.refs)return;
     const racing=race&&race.online&&!race.attract&&!race.ended;
     if(racing&&document.hidden)return; // a hidden tab stops sending, so someone else takes over its karts
-    if(!force&&!racing&&++this.pubT%5)return;
+    if(!force&&!racing&&++this.pubT%(PUB_MS<100?10:5))return;
     this.refs.me.set(this.stateOf()).catch(()=>{});
   },
   tick(){

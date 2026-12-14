@@ -32,7 +32,9 @@ const ALLOW = new Set([
   'dick dastardly', 'dick whittington', 'dicks sporting goods', 'emily dickinson', 'dickinson', 'angie dickinson', 'bruce dickinson',
   // everyday words and names
   'hoe', 'hoes', 'tinder', 'weed', 'butt', 'buttocks', 'butt kicks', 'rectum', 'bra', 'joint pain', 'wire stripper', 'trivia crack',
-  'crack the whip', 'honky tonk', 'bing bong', 'isis', 'holocaust', 'analgesic', 'analgesics'
+  'crack the whip', 'honky tonk', 'bing bong', 'isis', 'holocaust', 'analgesic', 'analgesics',
+  // sound words
+  'cock a doodle doo'
 ]);
 // true when a normalised name breaks the rule (and isn't one of the innocent names above)
 const flagged = n => !!n && !ALLOW.has(n) && (on(HARD, n) || look(n));
