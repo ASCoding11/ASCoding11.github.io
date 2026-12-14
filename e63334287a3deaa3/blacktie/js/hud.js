@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, M = RP.M, WP = RP.Weapons;
+  var M = RP.M, WP = RP.Weapons;
   var H = RP.HUD = { fade: 1, lastAction: 0, subs: [], toastT: 0 };
   var $ = function (id) { return document.getElementById(id); };
 
@@ -137,7 +137,10 @@
     // the red edge: what is left of the last hit's pulse, or the standing warning under 40 health, whichever is more
     H.hurtK = Math.max(0, (H.hurtK || 0) - dt * 1.6);
     var low = p.alive ? M.clamp((40 - p.hp) / 40, 0, 1) * (0.62 + 0.14 * Math.sin(RP.G.time * 4.2)) : 0.8;
-    (H.el.hurtEl || (H.el.hurtEl = document.getElementById('hurt'))).style.opacity = Math.max(H.hurtK, low).toFixed(2);
+    // with the HDR frame path the edge is drawn in its final pass (darker, redder and drained of colour near death,
+    // after Midnight Ops); on Low it is this page's red ring
+    if (RP.R.post) { RP.R.hurt = H.hurtK; RP.R.low = low; }
+    else (H.el.hurtEl || (H.el.hurtEl = document.getElementById('hurt'))).style.opacity = Math.max(H.hurtK, low).toFixed(2);
     // crosshair: shown when aiming or firing; gap from the current spread
     var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
     var spread = d.spread ? RP.Player.spreadOf(p, d) : 1;

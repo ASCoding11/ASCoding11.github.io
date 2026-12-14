@@ -1,5 +1,5 @@
 /*
- * Motherlode economy (MLCore): the whole game state and its rules, with no DOM, so node can test it (test.js).
+ * Idle Mine Tycoon economy (MLCore): the whole game state and its rules, with no DOM, so node can test it (test.js).
  *
  *   var core = MLCore.create(savedObjectOrNull)      a fresh game, or a save (cleaned by MLCore.sanitize first)
  *   core.tick(realSeconds)                            runs whole 0.05 s steps (Tycoon.stepper), so any frame rate plays the same
@@ -21,10 +21,14 @@
  * operator, the minecart driver) sits down now and then while you play (D.SLACK) until tapped; never with Auto-Run,
  * and never in away earnings or skipTime (they use the steady rate).
  *
- * MONEY. saleMult = (1 + 0.1 * stars) * (1 + 0.02 * trophies) * (2 with 2x Profits) * boosts. Stars come from cashing
+ * HIRED HANDS (D.HANDS): extra miners a shaft hires (+25% output each), up to handMax() a shaft: 2, plus one for each
+ * Extra Hands pass (perks crew1-3).
+ *
+ * MONEY. saleMult = (1 + 0.1 * stars) * (1 + 0.02 * trophies) * (2 with 2x Profits) * (2 with Mega Profits) * boosts. Stars come from cashing
  * in (prestige: Tycoon.prestige(run earnings)), which resets the mines and keeps stars, trophies, goals and boosts.
  *
- * HOOKS for the shop (tycoon-shop.js): setPerks({x2, auto, speed, storage, offline, lift}) (not saved),
+ * HOOKS for the shop (tycoon-shop.js): setPerks({x2, auto, speed, storage, offline, lift, mega, crew1, crew2, crew3})
+ * (not saved; any other key is ignored),
  * addBoost(id, mult, seconds) (saved; the same id adds time), cashFor(seconds) (what the whole chain would sell in that
  * time with every shaft running), grant(cash, why) (not counted toward stars), skipTime(seconds) (pays what the
  * managed chain makes in that time), redeem(id, fn) / redeemed (each id applied once; the last 200 kept in the save).
@@ -37,7 +41,7 @@
   'use strict';
   var T = root.Tycoon || (typeof require === 'function' ? require('../../tycoon.js') : null);
   var D = root.MLData || (typeof require === 'function' ? require('./data.js') : null);
-  var PERKS = ['x2', 'auto', 'speed', 'storage', 'offline', 'lift'];
+  var PERKS = ['x2', 'auto', 'speed', 'storage', 'offline', 'lift', 'mega', 'crew1', 'crew2', 'crew3'];
   var TRIP = 2 * D.SHAFT.walk + D.SHAFT.dig;
 
   function num(v, d) { return (typeof v === 'number' && isFinite(v)) ? v : (d || 0); }
@@ -46,7 +50,8 @@
 
   // slk: seconds of slacking left (0 = working); nsk: seconds of play until the next slack (-1 = not set yet); sw: how
   // long the current slack has lasted; sk: what they do (0 nap, 1 phone, 2 coffee in a break room). Not kept in saves.
-  function newShaft() { return { L: 1, bin: 0, ph: 'idle', t: 0, load: 0, q: 0, mgr: false, ab: 0, cd: 0, burst: 0, tok: D.SHAFT.nuggetPerSec, slk: 0, nsk: -1, sw: 0, sk: 0 }; }
+  // x: hired hands (extra miners, D.HANDS).
+  function newShaft() { return { L: 1, x: 0, bin: 0, ph: 'idle', t: 0, load: 0, q: 0, mgr: false, ab: 0, cd: 0, burst: 0, tok: D.SHAFT.nuggetPerSec, slk: 0, nsk: -1, sw: 0, sk: 0 }; }
   // q: trips asked for by taps (at most 1 waiting), for a lift or minecart without its manager.
   function newLift() { return { L: 1, y: 0, ph: 'idle', t: 0, cargo: 0, stop: 0, tgt: 0, q: 0, boss: false, ab: 0, cd: 0, burst: 0, slk: 0, nsk: -1, sw: 0, sk: 0 }; }
   // The minecart: ph idle | load | go | sell | back; t: seconds (at speed 1) left in the phase; carry: ore on board.
@@ -57,7 +62,7 @@
     return {
       v: 2, cash: 0, stars: 0, runEarn: 0, totalEarn: 0, cur: 0,
       mines: D.MINES.map(function (_, m) { return newMine(m === 0); }),
-      goal: 0, gid: '', troph: {}, stats: { taps: 0, sold: 0, abil: 0, prest: 0, hired: 0, mined: 0, nug: 0, wakes: 0, autoWakes: 0, slacks: 0, foreBuys: 0 },
+      goal: 0, gid: '', troph: {}, stats: { taps: 0, sold: 0, abil: 0, prest: 0, hired: 0, mined: 0, nug: 0, wakes: 0, autoWakes: 0, slacks: 0, foreBuys: 0, hands: 0 },
       fore: { L: 0, on: true, mode: 'half' }, sup: 0, plan: { L: 0, on: true },
       boosts: [], redeemed: [], lastSeen: 0, set: {}
     };
@@ -101,7 +106,7 @@
       if (!M.open) return;
       M.shafts = (Array.isArray(a.shafts) ? a.shafts : []).slice(0, MD.shafts).map(function (b) {
         var s = newShaft(); if (!b || typeof b !== 'object') return s;
-        s.L = int(b.L, 1, D.MAXL, 1); s.bin = pos(b.bin); s.mgr = !!b.mgr; s.ab = Math.min(D.ABILITY.sec, pos(b.ab)); s.cd = Math.min(D.ABILITY.cd + D.ABILITY.sec, pos(b.cd));
+        s.L = int(b.L, 1, D.MAXL, 1); s.x = int(b.x, 0, D.HANDS.top, 0); s.bin = pos(b.bin); s.mgr = !!b.mgr; s.ab = Math.min(D.ABILITY.sec, pos(b.ab)); s.cd = Math.min(D.ABILITY.cd + D.ABILITY.sec, pos(b.cd));
         return s;                                 // a trip in progress is dropped (it had not dug anything yet)
       });
       if (!M.shafts.length) M.shafts.push(newShaft());
@@ -137,7 +142,9 @@
     // ---------------------------------------------------------------- numbers
     function MD(m) { return D.MINES[m]; }
     function passed(L) { return T.passed(L, D.MS); }
-    function rate(m, i, L) { return MD(m).mult * D.SHAFT.P0 * Math.pow(D.SHAFT.PG, i) * L * Math.pow(2, passed(L)); }
+    // A shaft's hired hands multiply its output (handsMult), whatever level L is asked about.
+    function handsMult(m, i) { var M = S.mines[m], s = M && M.shafts[i]; return 1 + D.HANDS.bonus * (s ? s.x || 0 : 0); }
+    function rate(m, i, L) { return MD(m).mult * D.SHAFT.P0 * Math.pow(D.SHAFT.PG, i) * L * Math.pow(2, passed(L)) * handsMult(m, i); }
     function miners(L) { return T.passed(L, D.SHAFT.miners); }
     function wagons(L) { return T.passed(L, D.YARD.wagons); }
     function shaftSpd(s) { return (perks.speed ? 1.5 : 1) * (s.ab > 0 ? D.ABILITY.mult : 1) * (s.burst > 0 ? D.TAPBURST.mult : 1); }
@@ -162,7 +169,7 @@
     function yardAuto(m) { return perks.auto || S.mines[m].yard.boss; }
     function trophies() { var n = 0; for (var k in S.troph) if (S.troph[k]) n++; return n; }
     function boostMult() { var x = 1; S.boosts.forEach(function (b) { if (b.t > 0) x *= b.m; }); return x; }
-    function saleMult() { return (1 + D.STAR.bonus * S.stars) * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * boostMult(); }
+    function saleMult() { return (1 + D.STAR.bonus * S.stars) * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * boostMult(); }
 
     // Steady rate of one mine's chain, $ of ore a second before saleMult. all: count every part as running (as if it
     // had a manager); otherwise only parts with a manager (or everything with Auto-Run) count.
@@ -444,6 +451,17 @@
       S.cash -= c; if (kind === 'shaft') d.mgr = true; else d.boss = true;
       S.stats.hired++;
       emit({ k: 'hire', m: m, kind: kind, i: i, cost: c });
+      return true;
+    };
+    // Hired hands: handMax() slots a shaft (D.HANDS.max, +1 for each Extra Hands pass), handCost(m, i) the next one.
+    core.handMax = function () { return D.HANDS.max + (perks.crew1 ? 1 : 0) + (perks.crew2 ? 1 : 0) + (perks.crew3 ? 1 : 0); };
+    core.handCost = function (m, i) { var s = dept(m, 'shaft', i); if (!s) return 0; return MD(m).mult * D.HANDS.c0 * Math.pow(D.SHAFT.PG, i) * Math.pow(D.HANDS.g, s.x); };
+    core.handsMult = handsMult;
+    core.hireHand = function (m, i) {
+      var s = dept(m, 'shaft', i); if (!s || s.x >= core.handMax() || s.x >= D.HANDS.top) return false;
+      var c = core.handCost(m, i); if (S.cash < c) return false;
+      S.cash -= c; s.x++; S.stats.hands++;
+      emit({ k: 'hand', m: m, i: i, n: s.x, cost: c });
       return true;
     };
     core.ability = function (m, kind, i) {

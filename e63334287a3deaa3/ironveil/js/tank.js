@@ -1,4 +1,4 @@
-/* Midnight Ops: the enemy tank (mission 7, The Crossroads). A medium tank built in code, in the enemy's dark field grey
+/* WWII: Frontline: the enemy tank (mission 7, The Crossroads). A medium tank built in code, in the enemy's dark field grey
    with a plain white chevron on the turret: a hull with sloped armour, running gear whose road wheels turn and whose
    track links run round the sprocket and idler as it drives (each track at its own speed as it turns), a turret that
    traverses at a limited rate, a gun that elevates, recoils and fires high-explosive shells, and two machine guns (one in

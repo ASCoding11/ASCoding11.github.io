@@ -1,4 +1,4 @@
-# People build scripts (Black Tie)
+# People build scripts (Agent 00X)
 
 Rebuild the MakeHuman-based characters in `../../assets/` (`agent.glb`, more to come). The game never runs these.
 
@@ -10,7 +10,7 @@ Rebuild the MakeHuman-based characters in `../../assets/` (`agent.glb`, more to 
 - The skeleton comes from the old `hero.glb` (UAL bone names and rest orientations, so every clip in `anims.glb`
   plays): `npx gltf-transform copy <old hero.glb> $CHARS_WORK/hero_plain.glb` (it is in git history,
   commit ce86328).
-- `mhlib.py`, `geo.py` are copies of Midnight Ops' helpers; `mhlib.build_human` now also fits clothes and takes
+- `mhlib.py`, `geo.py` are copies of WWII: Frontline's helpers; `mhlib.build_human` now also fits clothes and takes
   `V` (pre-morphed vertices), lashes and eye colour.
 
 ```

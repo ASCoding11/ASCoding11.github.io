@@ -1,4 +1,4 @@
-/* Midnight Ops: the mission runner. The mission file (MO.missions.current) gives the map, the targets and the script
+/* WWII: Frontline: the mission runner. The mission file (MO.missions.current) gives the map, the targets and the script
    hooks; this runs the parts every mission shares: planting charges (stand at a target, look at it, hold E for
    2.4 s, with nothing solid between you and it; the fuse burns 6 s), the blast, checkpoints after each blast, the way out, music intensity, the heartbeat,
    death, failing, and the graded debrief. A target marked `instant` has no fuse or blast: it is done the moment the

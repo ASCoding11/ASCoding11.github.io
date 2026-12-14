@@ -15,7 +15,7 @@
    6. Type: Archivo Black for titles and numbers, Archivo for everything else. */
 (function () {
   'use strict';
-  const SW = window.SW = { GAME_NAME: 'Slickwater', CITY_NAME: 'Slickwater' };
+  const SW = window.SW = { GAME_NAME: 'Grand Burglary', CITY_NAME: 'Slickwater' };
   const P = SW.params = new URLSearchParams(location.search);
 
   // ---- maths

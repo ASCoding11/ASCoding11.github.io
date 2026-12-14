@@ -1,5 +1,5 @@
 /*
- * Heartwood sound, all made in code with Web Audio (no files). Starts on the first click or key (browsers need one).
+ * Idle Woodshop Tycoon sound, all made in code with Web Audio (no files). Starts on the first click or key (browsers need one).
  * Two volumes: sound effects and music. The music is a bouncy loop: a soft pad and a plucked tune on a major pentatonic
  * scale, a new phrase picked each time so it never repeats exactly. Birds and wind play under it.
  * The little pops: pop(n) when something lands on your stack (higher as it grows), drop() when it goes into a machine,

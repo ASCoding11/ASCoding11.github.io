@@ -1,5 +1,5 @@
 /*
- * Motherlode numbers: every price, speed, mine, ore, goal and trophy. core.js reads this; nothing here runs.
+ * Idle Mine Tycoon numbers: every price, speed, mine, ore, goal and trophy. core.js reads this; nothing here runs.
  * Everything that moves through a mine is counted in dollars of ore (as in most idle mining games): a shaft "digs $3",
  * the lift "carries $40", the minecart "sells $25". Income multipliers (stars, trophies, 2x Profits, boosts) are applied at
  * the moment of sale, so ore is conserved in the chain and only multiplied once.
@@ -53,6 +53,11 @@
     pileSec: 60, pileMin: 60,                      // the pile holds this many seconds of selling (x2 with Deep Bins)
     boss: 150                                      // the minecart manager (the driver) costs mult * boss
   };
+  // HIRED HANDS: extra miners a shaft hires on top of the ones its levels bring. Each one adds `bonus` to that shaft's
+  // output. A shaft can hire `max` of them from play; every Extra Hands pass from the shop (TycoonShop.crew(perks), 0-3)
+  // adds one more slot to every shaft. Price of the next one: mine.mult * c0 * SHAFT.PG^i * g^hands. Saves keep any
+  // hands they already have, even past the cap.
+  D.HANDS = { max: 2, c0: 250, g: 8, bonus: 0.25, top: 8 };
   D.TAPBURST = { sec: 2, mult: 2 };                // tapping a moving lift or minecart hurries it (2 s); a tapped shaft digs faster for 1 s
   // Manager abilities: double speed for a while, then a rest.
   D.ABILITY = { sec: 30, cd: 180, mult: 2 };
@@ -107,6 +112,9 @@
              rock: ['#7fb0ff', '#5f8fef', '#4a72d6', '#3a58b8'], tunnel: '#1c2460', tunnel2: '#2c3a88', beam: '#8ff0ff', accent: '#46e6ff' } }
   ];
 
+  // Toasts on screen: one at a time, each this many seconds; at most `queue` wait, and one waiting longer than `stale`
+  // seconds is dropped (so a burst of trophies doesn't fill the sky).
+  D.TOAST = { sec: 2.2, queue: 3, stale: 6 };
   D.OFFLINE = { eff: 0.5, cap: 3 * 3600, perkCap: 6 * 3600 };   // away: 50% for up to 3 h; Idle Pro: 100% for up to 6 h
   D.STAR = { unit: 1e6, bonus: 0.1, min: 3 };      // stars = floor(10 * sqrt(run earnings / unit)); each +10% income
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good

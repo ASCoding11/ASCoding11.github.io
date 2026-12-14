@@ -1,4 +1,4 @@
-/* Ironwing units: AI aircraft, ships, airfields and ground targets, and the gameplay volumes everything is tested
+/* WWII: Ironwing units: AI aircraft, ships, airfields and ground targets, and the gameplay volumes everything is tested
    against (hit spheres for aircraft, oriented boxes for hulls and buildings, deck rectangles for landing).
    AI aircraft fly a kinematic model in the fixed step (they turn toward where they want to go, limited by a g load in
    TUNING.ai, and bank into the turn); the player's aircraft has the full flight model (flight.js).

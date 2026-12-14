@@ -1,13 +1,13 @@
-/* Overdrop (formerly Rollaway) in Spanish: this game's own words for lang.js (see the comment at the top of ../lang.js).
+/* Sloped (formerly Rollaway) in Spanish: this game's own words for lang.js (see the comment at the top of ../lang.js).
    Ball names stay in English as names; everything else is translated. */
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD
-  'Overdrop game view': 'Vista del juego Overdrop', 'Pause': 'Pausa', 'steer': 'girar', 'pause': 'pausa',
+  'Sloped game view': 'Vista del juego Sloped', 'Pause': 'Pausa', 'steer': 'girar', 'pause': 'pausa',
   'Drag left and right to steer': 'Arrastra a izquierda y derecha para girar', 'Hold the left or right side to steer': 'Mantén el lado izquierdo o derecho para girar',
   'shard': 'fragmento', 'Close!': '¡Por poco!', '{m} m': '{m} m', 'Keep dropping': 'Sigue cayendo', 'Faster now': 'Ahora más rápido', 'Boost!': '¡Impulso!',
   'New best!': '¡Nuevo récord!', 'New best': 'Nuevo récord', '{n} unlocked': '{n} desbloqueada', 'Best {d}': 'Récord {d}', 'First run': 'Primera carrera',
   // title
-  'Formerly Rollaway': 'Antes Rollaway',
+  'Formerly Overdrop': 'Antes Overdrop',
   'Plunge a chrome ball down a skyway that falls away under you. Dodge everything. It only gets faster.': 'Lanza una bola de cromo por una autopista aérea que se hunde bajo tus pies. Esquívalo todo. Cada vez va más rápido.',
   'Drop': 'Caer', 'Daily drop': 'Caída del día', 'same course for all': 'el mismo recorrido para todos', 'drop as far as you can': 'cae lo más lejos que puedas',
   'best {d}': 'récord {d}', 'today {d}': 'hoy {d}', 'Score best': 'Mejor puntaje', 'Runs': 'Carreras', 'Shards': 'Fragmentos', 'Ball': 'Bola', 'Pick a ball': 'Elige una bola',

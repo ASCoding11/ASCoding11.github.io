@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Putterby</title>
+<title>Putt Putt</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
@@ -162,7 +162,7 @@ body.touch #hint{font-size:13px}
 </head>
 <body>
 <div id="app">
-  <canvas id="view" aria-label="Putterby game view"></canvas>
+  <canvas id="view" aria-label="Putt Putt game view"></canvas>
   <div id="tags"></div>
   <div id="hud" hidden>
     <div class="pill" id="holeBox"><b id="hName">Hole 1</b><span id="hInfo">Par 2 · Shot <em>1</em></span></div>
@@ -182,7 +182,7 @@ body.touch #hint{font-size:13px}
   <div class="screen" id="menu">
     <div class="card">
       <div class="kicker"><span><b>●</b> Mini golf</span><span>1 to 8 players</span></div>
-      <h1 class="title">Putter<em>by</em></h1>
+      <h1 class="title">Putt <em>Putt</em></h1>
       <p class="lead">Nine toy-town holes of ramps, loops, bumpers, sliding gates, sand and ponds. Drag back from your ball and let go to putt.</p>
       <label class="f" for="name">Your name</label>
       <input class="t" id="name" maxlength="14" autocomplete="nickname" spellcheck="false" placeholder="Name">
@@ -220,7 +220,7 @@ body.touch #hint{font-size:13px}
 
   <div class="screen" id="lobby" hidden>
     <div class="card">
-      <div class="kicker"><span><b>●</b> Putterby online</span><span id="lbRoom"></span></div>
+      <div class="kicker"><span><b>●</b> Putt Putt online</span><span id="lbRoom"></span></div>
       <h2 id="lobbyTitle">Waiting for players</h2>
       <p class="lead" id="lobbyLead">Everyone here plays the same nine holes at the same time.</p>
       <ul id="lobbyList"></ul>
@@ -255,7 +255,7 @@ body.touch #hint{font-size:13px}
 (function(){
 'use strict';
 // =====================================================================
-//  Putterby: online mini golf. One file, no build step.
+//  Putt Putt: online mini golf. One file, no build step.
 //  Sections: helpers, the course (holes as data), physics, drawing,
 //  camera and input, game flow (solo, daily, online), network.
 //  The physics (simStep) only reads the hole data and a shared clock for

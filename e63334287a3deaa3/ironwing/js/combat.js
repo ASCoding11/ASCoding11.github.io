@@ -1,4 +1,4 @@
-/* Ironwing combat: every round is a projectile with gravity and a little drag, stepped in the fixed 60 Hz step and
+/* WWII: Ironwing combat: every round is a projectile with gravity and a little drag, stepped in the fixed 60 Hz step and
    tested as a segment against gameplay hit volumes (spheres for aircraft, boxes for hulls and buildings: units.js),
    never against meshes. Bombs, rockets and torpedoes are projectiles too. Heavy flak is a timed shell: the gun aims
    at where its target will be, the shell bursts there after its flight time and hurts anything inside the burst.

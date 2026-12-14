@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 1: Night Drop. A Norman hamlet written as code with plain coordinates (x east, z south,
+/* WWII: Frontline, mission 1: Night Drop. A Norman hamlet written as code with plain coordinates (x east, z south,
    metres). A cobbled lane runs north from the drop zone between hedgerow banks, past a walled farm (flak gun A),
    through a crossroads with a checkpoint, an orchard to the east (gun B), and on to a shelled church (gun C) and the
    rally point at the wayside cross.

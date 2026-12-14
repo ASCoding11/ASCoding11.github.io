@@ -1,5 +1,5 @@
 /*
- * Hemlock: the arena itself turns on the contenders. Every minute or so something is let loose over part of the
+ * Hunger Trials: the arena itself turns on the contenders. Every minute or so something is let loose over part of the
  * forest: a stormfront whose lightning walks across the ground, scalding vents, a wildfire, a flock of crows, a
  * hunting pack, a gale that brings trees down, or a stampede. Each one is announced a few seconds ahead, marked on the
  * map, and can kill.

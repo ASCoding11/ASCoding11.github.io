@@ -1,5 +1,5 @@
 /*
- * PREVIEW GATE for the tycoon games (Heartwood, Motherlode, Gearhead). Load it as the FIRST script in the game's <head>:
+ * PREVIEW GATE for the tycoon games (Idle Woodshop Tycoon, Idle Mine Tycoon, Idle Garage Tycoon). Load it as the FIRST script in the game's <head>:
  *   <script src="/e63334287a3deaa3/tycoon-gate.js"></script>
  *
  * The tycoon games sell passes and boosts for emeralds (tycoon-shop.js), so they stay hidden until payments are open
@@ -11,7 +11,7 @@
  * TO OPEN THEM: set PREVIEW to false (together with wallet.js PAYMENTS.enabled), then give each game its Back Room
  * card, phone row, 404.html GO entry and What's new file (every text, ready to paste, is in tycoon-launch.md next to this file).
  *
- * Page-only gating like Hemlock's and Black Tie's: anyone who reads the source can set the flag. It is not security.
+ * Page-only gating like Hunger Trials's and Agent 00X's: anyone who reads the source can set the flag. It is not security.
  */
 (function () {
   var PREVIEW = true;

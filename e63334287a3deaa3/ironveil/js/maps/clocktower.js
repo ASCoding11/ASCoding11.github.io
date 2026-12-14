@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 4: The Clocktower. The evening after the rail yard, 8 June 1944, a market town inland. Marcel,
+/* WWII: Frontline, mission 4: The Clocktower. The evening after the rail yard, 8 June 1944, a market town inland. Marcel,
    the driver from the rail yard, has the plans of the coast batteries in his coat and has to cross the town square to
    reach the people who will get them out. Every way across is watched. You go in from the gardens behind the town,
    up through the back street and into the clock tower on the north side of the square, and climb to the belfry. From

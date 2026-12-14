@@ -1,4 +1,4 @@
-/* Midnight Ops (folder ironveil/) in Spanish (lang.js; see README). English -> Spanish, in our own words. Loaded right
+/* WWII: Frontline (folder ironveil/) in Spanish (lang.js; see README). English -> Spanish, in our own words. Loaded right
    after lang.js, before the game's scripts. The game name itself comes from MO.GAME_NAME and is not translated. */
 (function () {
   if (!window.BackRoomLang) return;
@@ -9,7 +9,7 @@
     'Deploy': 'Desplegar', 'Settings': 'Ajustes', 'Controls': 'Controles', 'Back': 'Volver',
     'Every stone, weapon and sound is made in your browser as the game starts. More missions are on the way.': 'Cada piedra, arma y sonido se crea en tu navegador al empezar el juego. Vienen más misiones en camino.',
     'Before you play': 'Antes de jugar',
-    'Midnight Ops is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off in Settings.': 'Midnight Ops es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre en Ajustes.',
+    'WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off in Settings.': 'WWII: Frontline es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre en Ajustes.',
     'I understand, continue': 'Entiendo, continuar',
     'Building the hamlet': 'Construyendo la aldea', 'Raising the storm': 'Levantando la tormenta', 'Checking the weapon': 'Revisando el arma',
     // ---- key hints
@@ -343,8 +343,8 @@
     'NORMANDY': 'NORMANDÍA',
     'BELGIUM': 'BÉLGICA',
     'THE ARDENNES': 'LAS ARDENAS',
-    // ---- Warzone (js/mp.js)
-    'Warzone': 'Warzone', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
+    // ---- WWII Frontline: Warzone (js/mp.js)
+    'WWII Frontline: Warzone': 'WWII Frontline: Warzone', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
     'Team Deathmatch in the hamlet, from one against one to four against four. A preview: play it with friends.': 'Duelo por equipos en la aldea, desde uno contra uno hasta cuatro contra cuatro. Es una versión de prueba: juégala con amigos.',
     '{n} against {n}. First to {k}.': '{n} contra {n}. Gana quien llegue a {k}.',
     'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Blank for a new room': 'Vacío para una sala nueva', 'Enter the room': 'Entrar en la sala', 'Join the room': 'Unirse a la sala',

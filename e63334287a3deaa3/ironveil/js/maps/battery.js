@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 5: The Battery. The night of 9 June 1944, the coast. Marcel's plans (The Clocktower) show a
+/* WWII: Frontline, mission 5: The Battery. The night of 9 June 1944, the coast. Marcel's plans (The Clocktower) show a
    battery of four big guns in casemates along the dunes, still shelling the beach where the supply ships come in. The
    ships come back at first light. You go in through the wire with Dunning, Hale and Marsh, along the trench line to
    the command post at its west end, and down the gallery that runs under the dunes behind the four casemates: a
