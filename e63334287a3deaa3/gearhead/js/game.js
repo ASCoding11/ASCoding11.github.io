@@ -1,0 +1,821 @@
+/* Gearhead game: the page. Loads the save, runs the business on a fixed step, and puts you in the town: walking,
+   working bays, stepping on pads, driving and racing; then the HUD and the panels.
+   SAVE: localStorage 'gearhead:v1' through Tycoon.store (with a :bak backup), every 5 s and when the page hides.
+   Settings live in the save as S.set. OFFLINE: paid once on load (core.welcomeBack sets lastSeen first).
+   HOOKS: window.Gearhead = { core, ... } and a 'tycoon:ready' event on document once the save is loaded (the site
+   sets perks then; the welcome-back is worked out after it, so an offline perk counts). Dev tools only with ?dev=1
+   on localhost or under automation (navigator.webdriver). */
+(function () {
+  'use strict';
+  var GH = window.GH, D = GH.DATA, M = GH.models, T = window.Tycoon;
+  var $ = function (id) { return document.getElementById(id); };
+  var tr = function (s, v) { return window.BackRoomLang ? BackRoomLang.t(s, v) : (v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }) : s); };
+  var money = GH.money = function (n) { return T.money(Math.floor(n)); };
+  var CAR = {}; D.CARS.forEach(function (c) { CAR[c.id] = c; });
+  var PAD = {}; D.PADS.forEach(function (p) { PAD[p.id] = p; });
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // ---------- save and the business
+  var store = T.store('gearhead:v1', GH.VERSION, GH.migrate);
+  var saved = store.load();
+  var core = GH.makeCore(saved);
+  var S = core.S;
+  var touchDev = matchMedia('(pointer:coarse)').matches;
+  var SET = Object.assign({ q: touchDev ? 'low' : 'medium', sfx: 0.8, music: 0.45, sci: false, walk: true, mute: false }, S.set || {});
+  S.set = SET; T.sci = !!SET.sci;
+  var dev = /[?&]dev=1/.test(location.search) && (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || navigator.webdriver);
+  function save() { core.touch(); S.set = SET; store.save(S); }
+
+  // ---------- renderer, scene, light, sky
+  var canvas = $('view');
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: SET.q !== 'low', powerPreference: 'high-performance' });
+  renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  var scene = new THREE.Scene(), SKY = 0xa9dcf5;
+  scene.background = new THREE.Color(SKY); scene.fog = new THREE.Fog(SKY, 140, 520);
+  var camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1600);
+  var hemi = new THREE.HemisphereLight(0xd6ecff, 0x6f8a52, 0.55); scene.add(hemi);
+  var sun = new THREE.DirectionalLight(0xffeccc, 1.25); sun.position.set(60, 90, 40); scene.add(sun); scene.add(sun.target);
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -60; sun.shadow.camera.right = sun.shadow.camera.top = 60; sun.shadow.camera.near = 1; sun.shadow.camera.far = 260; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+  (function sky() {
+    var cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; var x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#4f9fe0'); g.addColorStop(0.42, '#8ccbf0'); g.addColorStop(0.5, '#cdeaf8'); g.addColorStop(1, '#cdeaf8'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+    var tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding;
+    var dome = new THREE.Mesh(new THREE.SphereGeometry(1200, 24, 12), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, fog: false, depthWrite: false }));
+    dome.renderOrder = -1; scene.add(dome); GH.dome = dome;
+    // a few soft clouds
+    var cc = document.createElement('canvas'); cc.width = 128; cc.height = 64; var c2 = cc.getContext('2d');
+    [[40, 36, 22], [64, 30, 28], [88, 38, 20], [60, 42, 24]].forEach(function (p) { var gr = c2.createRadialGradient(p[0], p[1], 2, p[0], p[1], p[2]); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c2.fillStyle = gr; c2.fillRect(0, 0, 128, 64); });
+    var ct = new THREE.CanvasTexture(cc); ct.encoding = THREE.sRGBEncoding;
+    for (var i = 0; i < 14; i++) { var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ct, fog: false, depthWrite: false, transparent: true, opacity: 0.85 })); var a = i / 14 * Math.PI * 2; s.position.set(Math.cos(a) * 700, 160 + (i % 3) * 40, Math.sin(a) * 700); s.scale.set(220, 90, 1); dome.add(s); }
+  })();
+
+  var world = GH.World(scene, SET.q);
+  var life = GH.Cars.Life(world, scene, core);
+  var race = GH.Race(world, scene, core);
+  var Au = GH.Audio;
+  var L = world.L;
+
+  // ---------- the player
+  var P = { x: L.SPAWN.x, z: L.SPAWN.z, y: 0, vy: 0, yaw: Math.atan2(L.BAYS[0].x - L.SPAWN.x, L.BAYS[0].z - L.SPAWN.z), mode: 'walk', ph: 0, moving: 0, work: false };
+  var pg = M.person('player'); scene.add(pg);
+  var vip = M.label(256, 96, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 22); var g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#b8901f'); g.addColorStop(1, '#f2d27a'); x.fillStyle = g; x.fill(); x.fillStyle = '#1d2b44'; x.font = '900 54px Outfit, Nunito, sans-serif'; x.textAlign = 'center'; x.fillText('VIP', w / 2, 66); });
+  vip.scale.set(1.3, 0.48, 1); vip.position.y = 2.65; vip.visible = false; pg.add(vip);
+  var plate = M.mesh(M.box(0.36, 0.2, 0.04), M.std(0xd8b04a, 0.25, 0.9), 0, 1.25, 0.18, false); plate.visible = false; pg.add(plate);
+
+  // ---------- your car out in the world (one at a time)
+  var CARX = null;   // { uid, g, s (driving state), st (stats) }
+  var lastUid = (S.set && S.set.car) || 1;
+  function carStats(uid) {
+    var st = core.driveStats(uid), c = core.findCar(uid) || S.cars[0], b = M.BODIES[CAR[c.id].body] || M.BODIES.sedan;
+    st.len = b.L; st.wid = b.W; return st;
+  }
+  function spawnCar(uid, x, z, yaw) {
+    var c = core.findCar(uid) || S.cars[0];
+    if (CARX) scene.remove(CARX.g);
+    var g = M.car(c.id, c.c); scene.add(g);
+    CARX = { uid: c.uid, id: c.id, g: g, s: GH.Cars.newState(x, z, yaw), st: carStats(c.uid), key: JSON.stringify(c.c) };
+    SET.car = c.uid; place();
+  }
+  function place() { var s = CARX.s; CARX.g.position.set(s.x, 0, s.z); CARX.g.rotation.y = s.yaw; }
+  spawnCar(core.findCar(lastUid) ? lastUid : S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
+  function carCircles() { if (!CARX || P.mode === 'drive') return []; var s = CARX.s, fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), h = CARX.st.len / 2 - 0.9; return [{ x: s.x + fx * h, z: s.z + fz * h, r: 1 }, { x: s.x, z: s.z, r: 1 }, { x: s.x - fx * h, z: s.z - fz * h, r: 1 }]; }
+
+  // ---------- quality
+  function applyQuality() {
+    var q = SET.q;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q === 'high' ? 2 : q === 'medium' ? (touchDev ? 1.25 : 1.5) : 1));
+    renderer.shadowMap.enabled = q !== 'low'; sun.castShadow = q !== 'low';
+    var n = q === 'high' ? 2048 : 1024;
+    if (sun.shadow.mapSize.x !== n) { sun.shadow.mapSize.set(n, n); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+    scene.fog.far = q === 'low' ? 360 : q === 'medium' ? 480 : 620; camera.far = scene.fog.far + 60; camera.updateProjectionMatrix();
+    scene.traverse(function (o) { if (o.material && o.material.needsUpdate !== undefined && o.isMesh) o.material.needsUpdate = true; });
+    resize();
+  }
+  function resize() { var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 74 : 62; camera.updateProjectionMatrix(); }
+  addEventListener('resize', resize);
+  applyQuality();
+
+  // ---------- perks and the hooks for the site wallet
+  window.Gearhead = {
+    core: core, save: save,
+    setPerks: function (p) { core.setPerks(p); applyPerks(); save(); },
+    get state() { return S; }
+  };
+  function applyPerks() {
+    vip.visible = plate.visible = !!core.perks.vip;
+    if (CARX && !core.findCar(CARX.uid)) spawnCar(S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
+    dirtyPanel = true;
+  }
+  document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'gearhead', core: core } }));
+  // Passes bought in the shop (tycoon-shop.js) count before the away pay, so Idle Pro and Auto-Collect apply to it.
+  if (window.TycoonShop) try { core.setPerks(TycoonShop.perksNow('gearhead')); } catch (e) {}
+  applyPerks();
+  var away = core.welcomeBack();   // pays once: lastSeen moves to now first
+  save();
+  // The shop sees the core through a wrapper whose setPerks also updates the scene (VIP tag, Founder 01) and saves.
+  if (window.TycoonShop) {
+    var shopCore = Object.create(core); shopCore.setPerks = function (p) { window.Gearhead.setPerks(p); };
+    TycoonShop.attach({ game: 'gearhead', core: shopCore, toast: function (txt) { toast(txt, 'gold'); } });
+    document.addEventListener('tycoon:shop', function (e) { if (e.detail && e.detail.open) { if (!$('panel').hidden) closePanel(); keys = {}; eHeld = false; } });
+  }
+
+  // ---------- input
+  var keys = {}, mouse = { down: false, x: 0, y: 0, moved: 0 }, cam = { yaw: P.yaw + Math.PI, pitch: 0.42, dist: 10, idle: 0 }, ePressed = false, eHeld = false;
+  var stick = { x: 0, y: 0, id: null }, look = { id: null, x: 0, y: 0 }, tbtn = {};
+  var started = false;
+  function anyOverlay() { return !$('panel').hidden || !$('dlg').hidden || !$('title').hidden; }
+  addEventListener('keydown', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) return;   // the shop panel has the keys
+    var k = e.key.toLowerCase();
+    if (k === 'escape') { if (!$('dlg').hidden) closeDlg(); else if (!$('panel').hidden) closePanel(); else openPanel('set'); return; }
+    if (anyOverlay()) { if (!$('title').hidden && (k === 'enter' || k === ' ')) { e.preventDefault(); begin(); } return; }
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'tab'].indexOf(k) >= 0) e.preventDefault();
+    if (!keys[k]) { if (k === 'e') ePressed = true; if (k === 'f' && P.mode === 'drive') exitCar(); if (k === 'r' && P.mode === 'drive') resetCar(); if (k === 'b') openPanel('biz'); if (k === 'c') openPanel('cars'); if (k === 'm') { SET.mute = !SET.mute; applyVol(); toast(SET.mute ? tr('Sound off') : tr('Sound on')); } if (k === ' ' && P.mode === 'walk') jump(); }
+    keys[k] = true; if (k === 'e') eHeld = true;
+    Au.start();
+  });
+  addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = false; if (k === 'e') eHeld = false; });
+  addEventListener('blur', function () { keys = {}; eHeld = false; });
+  canvas.addEventListener('mousedown', function (e) { mouse.down = true; mouse.x = e.clientX; mouse.y = e.clientY; canvas.classList.add('drag'); Au.start(); });
+  addEventListener('mouseup', function () { mouse.down = false; canvas.classList.remove('drag'); });
+  addEventListener('mousemove', function (e) {
+    if (!mouse.down) return;
+    cam.yaw -= (e.clientX - mouse.x) * 0.006; cam.pitch = Math.max(0.05, Math.min(1.25, cam.pitch + (e.clientY - mouse.y) * 0.004)); cam.idle = 0;
+    mouse.x = e.clientX; mouse.y = e.clientY;
+  });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); cam.dist = Math.max(4, Math.min(22, cam.dist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // touch
+  addEventListener('touchstart', function () { if (!document.body.classList.contains('touch')) document.body.classList.add('touch'); Au.start(); }, { capture: true, passive: true });
+  var stickEl = $('tStick'), knob = $('tKnob');
+  stickEl.addEventListener('touchstart', function (e) { e.preventDefault(); var t = e.changedTouches[0]; stick.id = t.identifier; moveStick(t); }, { passive: false });
+  function moveStick(t) {
+    var r = stickEl.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = t.clientX - cx, dy = t.clientY - cy, m = r.width / 2, d = Math.hypot(dx, dy);
+    if (d > m) { dx *= m / d; dy *= m / d; }
+    stick.x = dx / m; stick.y = dy / m; knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+  }
+  canvas.addEventListener('touchstart', function (e) { e.preventDefault(); var t = e.changedTouches[0]; if (look.id == null) { look.id = t.identifier; look.x = t.clientX; look.y = t.clientY; } }, { passive: false });
+  addEventListener('touchmove', function (e) {
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      if (t.identifier === stick.id) moveStick(t);
+      else if (t.identifier === look.id) { cam.yaw -= (t.clientX - look.x) * 0.008; cam.pitch = Math.max(0.05, Math.min(1.25, cam.pitch + (t.clientY - look.y) * 0.005)); look.x = t.clientX; look.y = t.clientY; cam.idle = 0; }
+    }
+  }, { passive: true });
+  function endTouch(e) {
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      if (t.identifier === stick.id) { stick.id = null; stick.x = stick.y = 0; knob.style.transform = ''; }
+      if (t.identifier === look.id) look.id = null;
+    }
+  }
+  addEventListener('touchend', endTouch); addEventListener('touchcancel', endTouch);
+  ['tAct', 'tJump', 'tGas', 'tBrake', 'tExit', 'tReset', 'tHand'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('touchstart', function (e) { e.preventDefault(); e.stopPropagation(); tbtn[id] = true; el.classList.add('on'); Au.start();
+      if (id === 'tAct') { ePressed = true; eHeld = true; } if (id === 'tJump') jump(); if (id === 'tExit') exitCar(); if (id === 'tReset') resetCar(); }, { passive: false });
+    var up = function (e) { e.preventDefault(); tbtn[id] = false; el.classList.remove('on'); if (id === 'tAct') eHeld = false; };
+    el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
+    el.addEventListener('click', function () { if (id === 'tAct') { ePressed = true; } });
+  });
+
+  // ---------- moving about
+  function jump() { if (P.mode === 'walk' && P.y <= 0.001) { P.vy = 6.2; Au.sfx('jump'); } }
+  function walk(dt) {
+    var fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw), rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw);
+    var ix = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0) + stick.x, iy = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0) - stick.y;
+    var m = Math.hypot(ix, iy); if (m > 1) { ix /= m; iy /= m; m = 1; }
+    var run = keys.shift || Math.hypot(stick.x, stick.y) > 0.9, sp = (run ? 9.5 : 5.5) * m;
+    if (P.work) sp = 0;
+    var vx = (fx * iy + rx * ix) * sp, vz = (fz * iy + rz * ix) * sp;
+    P.x += vx * dt; P.z += vz * dt;
+    var c = world.collide(P.x, P.z, 0.45, life.carCircles().concat(carCircles(), life.peopleCircles().filter(function (q) { return Math.hypot(q.x - P.x, q.z - P.z) > 0.05; })));
+    P.x = c.x; P.z = c.z;
+    if (m > 0.05) { var ty = Math.atan2(vx, vz), dy = ty - P.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; P.yaw += dy * Math.min(1, dt * 12); }
+    P.vy -= 18 * dt; P.y += P.vy * dt; if (P.y < 0) { P.y = 0; P.vy = 0; }
+    P.moving = m; P.ph += dt * (run ? 11 : 8) * (m > 0.05 ? 1 : 0.3);
+    pg.position.set(P.x, P.y, P.z); pg.rotation.y = P.yaw;
+    M.animatePerson(pg, P.ph, m > 0.05 ? Math.min(1, m) : 0, P.work);
+  }
+  function enterCar() {
+    if (!CARX) return;
+    P.mode = 'drive'; pg.visible = false; document.body.classList.add('drive'); Au.sfx('door');
+    cam.yaw = CARX.s.yaw + Math.PI; cam.pitch = 0.3; cam.dist = Math.max(cam.dist, 8 + CARX.st.len * 0.4);
+    S.stats.drove++;
+  }
+  function exitCar() {
+    if (P.mode !== 'drive') return;
+    if (race.run) { race.stop(); $('raceHud').hidden = true; $('count').hidden = true; toast(tr('Race cancelled')); }
+    var s = CARX.s, rx = -Math.cos(s.yaw), rz = Math.sin(s.yaw);
+    P.x = s.x - rx * (CARX.st.wid / 2 + 0.9); P.z = s.z - rz * (CARX.st.wid / 2 + 0.9);
+    var c = world.collide(P.x, P.z, 0.45); P.x = c.x; P.z = c.z; P.y = 0; P.yaw = s.yaw;
+    P.mode = 'walk'; pg.visible = true; document.body.classList.remove('drive'); Au.engine(false); Au.skid(0); Au.sfx('door');
+    s.vx = s.vz = 0; cam.dist = 9;
+  }
+  function resetCar() {
+    if (P.mode !== 'drive') return;
+    if (race.run) { race.stop(); $('raceHud').hidden = true; $('count').hidden = true; }
+    var s = CARX.s, best = null, bd = 1e9;
+    // the nearest point on a road, facing along it
+    for (var a = 0; a < 48; a++) for (var r = 2; r < 80; r += 4) {
+      var x = s.x + Math.cos(a / 48 * Math.PI * 2) * r, z = s.z + Math.sin(a / 48 * Math.PI * 2) * r;
+      if (world.isRoad(x, z) && !world.collide(x, z, 1.4).hit) { if (r < bd) { bd = r; best = { x: x, z: z }; } break; }
+    }
+    if (!best) best = { x: L.HOMECAR.x, z: L.HOMECAR.z };
+    s.x = best.x; s.z = best.z; s.vx = s.vz = 0; s.roll = s.pitch = 0; place(); toast(tr('Car reset'));
+  }
+  var thud = 0;
+  function drive(dt) {
+    var inp = { thr: 0, steer: 0, hand: false };
+    inp.thr = (keys.w || keys.arrowup || tbtn.tGas ? 1 : 0) - (keys.s || keys.arrowdown || tbtn.tBrake ? 1 : 0);
+    if (!tbtn.tGas && !tbtn.tBrake && stick.id != null) inp.thr = Math.abs(stick.y) > 0.3 ? -stick.y : inp.thr;
+    inp.steer = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0) + stick.x;
+    inp.steer = Math.max(-1, Math.min(1, inp.steer));
+    inp.hand = !!(keys[' '] || tbtn.tHand);
+    var s = CARX.s;
+    if (race.run && race.run.phase === 'count') inp = { thr: 0, steer: 0, hand: true };
+    s.extra = life.carCircles();
+    var prev = { x: s.x, z: s.z };
+    GH.Cars.step(s, CARX.st, inp, dt, world);
+    if (s.impact > 4 && thud <= 0) { Au.sfx('thud', s.impact); shake = Math.min(0.6, s.impact * 0.04); thud = 0.3; }
+    thud -= dt;
+    place();
+    var dist = Math.hypot(s.x - prev.x, s.z - prev.z) * (s.speed < 0 ? -1 : 1);
+    M.animateCar(CARX.g, dist, s.steer, s.roll, s.pitch, s.braking);
+    P.x = s.x; P.z = s.z;
+    Au.engine(true, s.rpm, Math.abs(inp.thr), 0.8 + CARX.st.top / 80);
+    Au.skid(s.slip > 3 && Math.abs(s.speed) > 6 ? s.slip : 0);
+    if (s.slip > 4 && Math.abs(s.speed) > 8 && Math.random() < 0.4) world.puff(s.x - Math.sin(s.yaw) * 1.6, 0.2, s.z - Math.cos(s.yaw) * 1.6, 1, 0xdddddd, 1.5);
+  }
+
+  // ---------- the camera
+  var shake = 0, camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+  function updateCam(dt) {
+    var tx, ty, tz;
+    if (P.mode === 'drive') {
+      var s = CARX.s; tx = s.x; ty = 1.4; tz = s.z;
+      cam.idle += dt;
+      if (cam.idle > 1.2 && Math.abs(s.speed) > 1) { var want = s.yaw + (s.speed < -1 ? 0 : Math.PI), dy = want - cam.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; cam.yaw += dy * Math.min(1, dt * 3); cam.pitch += (0.28 - cam.pitch) * Math.min(1, dt * 2); }
+    } else { tx = P.x; ty = P.y + 1.7; tz = P.z; }
+    var d = cam.dist * (P.mode === 'drive' ? 1 + Math.min(0.35, Math.abs(CARX.s.speed) / 120) : 1);
+    var px = tx + Math.sin(cam.yaw) * Math.cos(cam.pitch) * d, py = ty + Math.sin(cam.pitch) * d, pz = tz + Math.cos(cam.yaw) * Math.cos(cam.pitch) * d;
+    // keep the camera out of walls: pull it in until clear
+    for (var k = 0; k < 6; k++) { var c = world.collide(px, pz, 0.3); if (!c.hit) break; px = tx + (px - tx) * 0.75; pz = tz + (pz - tz) * 0.75; py = ty + (py - ty) * 0.85; }
+    camPos.set(px, Math.max(0.8, py), pz);
+    if (shake > 0) { camPos.x += (Math.random() - 0.5) * shake; camPos.y += (Math.random() - 0.5) * shake; shake = Math.max(0, shake - dt * 2); }
+    camera.position.copy(camPos); camLook.set(tx, ty, tz); camera.lookAt(camLook);
+    sun.position.set(tx + 60, 90, tz + 40); sun.target.position.set(tx, 0, tz);
+    GH.dome.position.set(camPos.x, 0, camPos.z);
+  }
+
+  // ---------- interactions: what E does here
+  var act = null, workSfx = 0, padWas = null;
+  function near(x, z, r) { return (P.x - x) * (P.x - x) + (P.z - z) * (P.z - z) < r * r; }
+  function findAction() {
+    if (P.mode === 'drive') {
+      var rid = race.run ? null : race.near(CARX.s.x, CARX.s.z);
+      if (rid) { var rd = D.RACES.filter(function (r) { return r.id === rid; })[0]; if (race.can(rid)) return { kind: 'race', id: rid, text: tr('Start the {r}', { r: tr(rd.name) }) }; return { kind: 'info', text: tr('The {r} opens with the grandstand pad', { r: tr(rd.name) }) }; }
+      return null;
+    }
+    // pads
+    for (var id in world.pads) { var pd = world.pads[id]; if (pd.g.visible && near(pd.x, pd.z, 1.9)) return { kind: 'pad', id: id }; }
+    if (near(L.REGPAD.x, L.REGPAD.z, 1.7)) return { kind: 'till' };
+    // bays
+    var bl = core.bayList();
+    for (var i = 0; i < bl.length; i++) {
+      var b = L.BAYS[i];
+      if (Math.abs(P.x - b.x) < 3.2 && P.z > b.z - 3.4 && P.z < b.z + 7.2) {
+        if (!bl[i].cust || !life.arrived(i)) return { kind: 'info', text: tr('Bay {n}: waiting for a car', { n: i + 1 }) };
+        if (bl[i].staffed) return { kind: 'info', text: tr('A mechanic is on this one') };
+        return { kind: 'work', bay: i, cust: bl[i].cust };
+      }
+    }
+    if (core.has('resto') && near(L.RESTO.x, L.RESTO.z + 2, 5)) {
+      if (S.resto && !core.restoreReady()) return { kind: 'restore' };
+      return { kind: 'panel', tab: 'resto', text: S.resto ? tr('Finish the restoration') : tr('Buy a wreck to restore') };
+    }
+    var buyer = life.buyerNear(P.x, P.z, 2.6);
+    if (buyer && buyer.ready) return { kind: 'sell', buyer: buyer.buyer };
+    if (core.has('custom') && near(L.STUDIO.x, L.STUDIO.z + 3, 5)) return { kind: 'panel', tab: 'cust', text: tr('Customize a car') };
+    if (core.has('show') && near(L.DESK.x, L.DESK.z + 1.5, 2.8)) return { kind: 'panel', tab: 'deal', text: tr('Dealer desk') };
+    if (CARX && near(CARX.s.x, CARX.s.z, 3.4)) return { kind: 'enter', text: tr('Get in the {c}', { c: CAR[CARX.id].name }) };
+    return null;
+  }
+  function jobName(id) { var j = D.JOBS.filter(function (x) { return x.id === id; })[0]; return j ? tr(j.name) : id; }
+  function doActions(dt) {
+    act = findAction();
+    P.work = false;
+    var wasDrive = P.mode === 'drive';
+    var txt = '', prog = -1;
+    var key = document.body.classList.contains('touch') ? '' : '<kbd>E</kbd> ';
+    if (act) {
+      if (act.kind === 'pad') {
+        var p = PAD[act.id], st = core.padState(act.id), cost = core.padCost(act.id);
+        if (st === 'locked') txt = esc(tr(p.name)) + ' · ' + tr('needs reputation level {n}', { n: p.lvl });
+        else txt = key + '<b>' + esc(tr(p.name)) + '</b> ' + money(cost) + ' · ' + esc(tr(p.desc));
+        var entered = padWas !== act.id; padWas = act.id;
+        if (st === 'open' && ((SET.walk && entered && !p.big) || ePressed)) tryBuy(act.id);
+        else if (st === 'open' && SET.walk && entered && p.big && S.cash >= cost) tryBuy(act.id);
+      } else padWas = null;
+      if (act.kind === 'till') { txt = S.till > 0 ? tr('Collecting the register') : tr('Cash register: empty'); if (S.till > 0) collect(); }
+      if (act.kind === 'work') {
+        var c = act.cust, j = D.JOBS.filter(function (x) { return x.id === c.job; })[0];
+        txt = key + (eHeld ? tr('Working: {j}', { j: jobName(c.job) }) : tr('Hold to work: {j}', { j: jobName(c.job) })) + (c.vip ? ' · VIP' : '');
+        prog = c.work / j.work;
+        if (eHeld) {
+          var r = core.work(act.bay, dt); P.work = true; prog = Math.max(0, r);
+          var b = L.BAYS[act.bay]; P.yaw = Math.atan2(b.x - P.x, b.z - P.z);
+          workSfx -= dt; if (workSfx <= 0) { workSfx = c.job === 'wash' || c.job === 'polish' || c.job === 'paint' ? 0.28 : 0.22; Au.sfx(c.job === 'wash' || c.job === 'paint' ? 'spray' : 'wrench'); jobFx(act.bay, c.job); }
+        }
+      }
+      if (act.kind === 'restore') {
+        var need = core.restoreNeed() * D.RESTORE[Math.min(4, S.resto.stage)].work;
+        txt = key + (eHeld ? tr('Restoring: {s}', { s: tr(D.RESTORE[S.resto.stage].name) }) : tr('Hold to restore: {s}', { s: tr(D.RESTORE[S.resto.stage].name) }));
+        if (!S.resto.paid && S.cash < core.stageParts()) txt = tr('Parts for this stage cost {m}', { m: money(core.stageParts()) });
+        prog = S.resto.work / need;
+        if (eHeld) { core.restoreWork(dt); P.work = true; P.yaw = Math.atan2(L.RESTO.x - P.x, L.RESTO.z - P.z); workSfx -= dt; if (workSfx <= 0) { workSfx = 0.25; Au.sfx(S.resto.stage === 3 ? 'spray' : 'wrench'); world.puff(L.RESTO.x, 1, L.RESTO.z, 2, S.resto.stage === 3 ? 0xff7a1a : 0xffd070, 3); } }
+        if (ePressed && !eHeld) openPanel('resto');
+      }
+      if (act.kind === 'sell') { txt = key + tr('Close the deal'); if (ePressed) { var amt = core.sellTo(act.buyer); if (amt) { Au.sfx('cash'); } } }
+      if (act.kind === 'panel') { txt = key + esc(act.text); if (ePressed) openPanel(act.tab); }
+      if (act.kind === 'enter') { txt = key + esc(act.text); if (ePressed) enterCar(); }
+      if (act.kind === 'race') { txt = key + esc(act.text) + (document.body.classList.contains('touch') ? '' : ' · <kbd>F</kbd> ' + tr('get out')); if (ePressed) startRace(act.id); }
+      else if (wasDrive && ePressed) exitCar();
+      if (act.kind === 'info') txt = esc(act.text);
+    } else { padWas = null; if (wasDrive && ePressed) exitCar(); }
+    ePressed = false;
+    var pr = $('prompt');
+    if (txt) { pr.hidden = false; if (pTxtLast !== txt) { $('pTxt').innerHTML = txt; pTxtLast = txt; } $('pBar').hidden = prog < 0; if (prog >= 0) $('pFill').style.width = Math.min(100, prog * 100) + '%'; }
+    else pr.hidden = true;
+    document.body.classList.toggle('canact', !!act && act.kind === 'race');
+  }
+  var pTxtLast = '';
+  function jobFx(bay, job) {
+    var b = L.BAYS[bay], col = { wash: 0xffffff, tire: 0x555555, repair: 0xffb040, polish: 0xfff6c0, body: 0xffb040, paint: 0x5fc3e8, tune: 0xff7a1a, detail: 0xfff6c0, lux: 0xd8b04a, hyper: 0x29d3d0 }[job] || 0xffffff;
+    world.puff(b.x + (Math.random() - 0.5) * 2, 0.8 + Math.random(), b.z + 1.5, 2, col, 2);
+  }
+  function tryBuy(id) {
+    var p = PAD[id], cost = core.padCost(id);
+    if (S.cash < cost) { Au.sfx('deny'); toast(tr('You need {m} more for the {p}', { m: money(cost - S.cash), p: tr(p.name) })); return; }
+    if (p.big) {
+      confirmDlg(tr('Build the {p}?', { p: tr(p.name) }), esc(tr(p.desc)) + '<br><br><b>' + money(cost) + '</b>', tr('Build it'), function () { buyNow(id); });
+      return;
+    }
+    buyNow(id);
+  }
+  function buyNow(id) {
+    var r = core.buy(id);
+    if (!r.ok) { Au.sfx('deny'); toast(tr(r.why)); return; }
+    Au.sfx('build'); world.sync(core, true); shake = 0.25;
+    toast(tr('Built: {p}', { p: tr(PAD[id].name) }), 'gold'); save(); dirtyPanel = true;
+  }
+  function collect() { var a = core.collect(); if (a > 0) { Au.sfx('till'); floatText('+' + money(a), L.REG.x, 2.4, L.REG.z, true); bumpCash(); } }
+
+  // ---------- races
+  function startRace(id) {
+    if (!race.start(id, CARX.s, CARX.id)) { toast(tr('Not open yet')); return; }
+    place(); cam.yaw = CARX.s.yaw + Math.PI; cam.idle = 2;
+    $('raceHud').hidden = false; $('count').hidden = false;
+  }
+  function raceTick(dt) {
+    var ev = race.update(dt, CARX.s); if (race.run && race.run.phase === 'count') place();
+    if (ev) {
+      if (ev.beep) { $('count').textContent = ev.beep; Au.sfx('beep', ev.beep); }
+      if (ev.go) { $('count').textContent = tr('GO!'); Au.sfx('beep', 0); setTimeout(function () { $('count').hidden = true; }, 700); }
+      if (ev.cp) Au.sfx('cp');
+      if (ev.lap) { Au.sfx('cp'); toast(tr('Lap {n}', { n: ev.lap })); }
+      if (ev.done !== undefined) finishRace(ev);
+    }
+    if (race.run && race.run.phase === 'run') {
+      var r = race.run, n = r.c.cps.length;
+      $('rTime').textContent = r.t.toFixed(2);
+      $('rCp').innerHTML = (r.next % n + 1) + '/' + n + (r.def.laps > 1 ? ' <small>' + tr('lap {a}/{b}', { a: r.lap + 1, b: r.def.laps }) + '</small>' : '');
+    }
+  }
+  var MEDAL = [['No medal', '#8d939b'], ['Bronze', '#b0743a'], ['Silver', '#8d9aa8'], ['Gold', '#d8b04a']];
+  function finishRace(ev) {
+    $('raceHud').hidden = true; $('count').hidden = true;
+    var r = ev.done;
+    if (!r) { toast(tr('That run did not count')); return; }
+    Au.sfx(r.medal ? 'win' : 'done');
+    var def = D.RACES.filter(function (x) { return x.id === ev.id; })[0];
+    var html = '<h2>' + esc(tr(def.name)) + '</h2><div class="big">' + r.time.toFixed(2) + ' s</div>' +
+      '<div><span class="medal" style="background:' + MEDAL[r.medal][1] + '">' + tr(MEDAL[r.medal][0]) + '</span> ' + (r.pb ? '<b>' + tr('New best time!') + '</b>' : tr('Best: {t} s', { t: S.races[ev.id].best.toFixed(2) })) + '</div>' +
+      '<p>' + tr('Prize: {m}', { m: money(r.prize) }) + (r.first ? ' (' + tr('first finish x3') + ')' : '') + '</p>' +
+      '<p class="note">' + tr('Gold {g} s · Silver {s} s · Bronze {b} s', { g: def.gold, s: def.silver, b: def.bronze }) + '</p>' +
+      (r.gift ? '<p><b>' + tr('You won the {c}! It is in your Cars.', { c: CAR[r.gift].name }) + '</b></p>' : '') +
+      '<div class="acts"><button class="btn ghost" id="rAgain" type="button">' + tr('Race again') + '</button><button class="btn gold" id="rOk" type="button">' + tr('Nice') + '</button></div>';
+    showDlg(html);
+    $('rOk').onclick = closeDlg; $('rAgain').onclick = function () { closeDlg(); startRace(ev.id); };
+    save();
+  }
+
+  // ---------- toasts, floating money, HUD
+  function toast(msg, cls) {
+    var t = document.createElement('div'); t.className = 'toast' + (cls ? ' ' + cls : ''); t.textContent = msg;
+    var box = $('toasts'); box.appendChild(t); while (box.children.length > 3) box.removeChild(box.firstChild);
+    setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = 0; setTimeout(function () { t.remove(); }, 420); }, 2600);
+  }
+  var floats = [], fv = new THREE.Vector3();
+  function floatText(text, x, y, z, gold) {
+    var el = document.createElement('div'); el.className = 'float' + (gold ? ' gold' : ''); el.textContent = text; $('floats').appendChild(el);
+    floats.push({ el: el, x: x, y: y, z: z, t: 0 }); if (floats.length > 14) { floats[0].el.remove(); floats.shift(); }
+  }
+  function updateFloats(dt) {
+    floats = floats.filter(function (f) {
+      f.t += dt; fv.set(f.x, f.y + f.t * 1.4, f.z).project(camera);
+      if (fv.z > 1 || f.t > 1.4) { f.el.remove(); return false; }
+      f.el.style.left = ((fv.x + 1) / 2 * innerWidth) + 'px'; f.el.style.top = ((1 - fv.y) / 2 * innerHeight) + 'px'; f.el.style.opacity = Math.min(1, (1.4 - f.t) * 2);
+      return true;
+    });
+  }
+  function bumpCash() { var c = $('cash'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+  var hudT = 0, lastObj = -1, guideTarget = null;
+  function hud(dt) {
+    hudT -= dt; if (hudT > 0) return; hudT = 0.12;
+    $('cashN').textContent = T.fmt(Math.floor(S.cash));
+    $('rate').textContent = '+' + money(core.rate) + '/s';
+    var lv = core.repLevel(), a = D.REP_LEVELS[lv - 1], b = D.REP_LEVELS[lv];
+    $('repName').textContent = tr(D.REP_NAMES[lv - 1]); $('repLvl').textContent = tr('Lv {n}', { n: lv });
+    $('repBar').style.width = (b ? Math.min(100, (S.rep - a) / (b - a) * 100) : 100) + '%';
+    var tl = S.till > 0.5 && !core.perks.auto; $('till').hidden = !tl; if (tl) $('tillN').textContent = money(S.till);
+    var bs = core.activeBoosts(), bh = bs.map(function (x) { return '<div class="chip boost">x' + T.fmt(x.mult) + ' <b>' + T.time(x.left) + '</b></div>'; }).join('');
+    if ($('boosts').innerHTML !== bh) $('boosts').innerHTML = bh;
+    $('loc').textContent = tr(world.district(P.x, P.z));
+    // keep the objective card clear of the menu buttons, whatever the language and width
+    var ho = $('hObj'), mr = $('hTR').getBoundingClientRect(), orr = ho.getBoundingClientRect();
+    if (orr.top < mr.bottom && orr.bottom > mr.top) { var mw = Math.max(150, Math.min(460, 2 * (mr.left - 12 - innerWidth / 2))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; }
+    else if (ho.style.maxWidth) ho.style.maxWidth = '';
+    var o = core.objective();
+    if (S.obj !== lastObj) { lastObj = S.obj; $('objX').textContent = o ? tr(o.text) : tr('Everything done. Keep growing, or found a new company.'); $('objR').textContent = o && o.cash ? '+' + money(o.cash) : ''; }
+    guide();
+    // menu dots: something to buy in Business, a contract to pick
+    var canHire = ['mechanic', 'sales', 'restorer', 'factory'].some(function (r) { return S.staff[r] < core.staffCap(r) && S.cash >= core.hireCost(r); });
+    document.querySelectorAll('[data-tab="biz"].mb,#mAll').forEach(function (e) { e.classList.toggle('alert', canHire); });
+    document.querySelector('.mb[data-tab="con"]').classList.toggle('alert', S.contracts.active.length === 0 && S.contracts.offer.length > 0 && S.stats.serve >= 5);
+    if (P.mode === 'drive') { $('speedo').hidden = false; $('spN').textContent = Math.round(Math.abs(CARX.s.speed) * 3.6); $('spG').textContent = tr('KM/H') + ' · ' + (CARX.s.speed < -0.5 ? 'R' : CARX.s.gear); } else $('speedo').hidden = true;
+    if (dirtyPanel && !$('panel').hidden && hudT <= 0.12) renderPanel();
+  }
+  // the guide arrow: points at what the objective needs
+  function guide() {
+    var o = core.objective(), t = null;
+    if (race.run) t = race.target();
+    else if (o) {
+      var pid = { tools: 'tools', bay2: 'bay2', mech1: 'mech1', sign: 'sign', expand: 'expand', resto: 'resto', show: 'show', glass: 'glass', coast: 'coast', hypershow: 'hypershow' }[o.id];
+      if (o.id === 'staff') pid = core.padState('staff') === 'open' ? 'staff' : null;
+      if (pid && world.pads[pid] && world.pads[pid].g.visible) t = world.pads[pid];
+      else if (pid) { var nx = D.PADS.filter(function (p) { return core.padState(p.id) === 'open'; })[0]; if (nx && world.pads[nx.id]) t = world.pads[nx.id]; }
+      if (o.id === 'serve1' || o.id === 'serve5') { var bl = core.bayList().filter(function (b) { return b.cust && !b.staffed; })[0]; if (bl) t = L.BAYS[bl.i]; }
+      if (o.id === 'drive') t = P.mode === 'drive' ? null : CARX.s;
+      if (o.id === 'collect') t = L.REGPAD;
+      if (o.id === 'sprint') t = L.RACES.sprint.start;
+      if (o.id === 'ridge') t = core.has('track') ? L.RACES.ridge.start : world.pads.track;
+      if (o.id === 'custom') t = L.STUDIO; if (o.id === 'sell1') t = L.DESK; if (o.id === 'restore1') t = L.RESTO;
+    }
+    var gEl = $('guide');
+    if (!t) { gEl.hidden = true; return; }
+    var dx = t.x - P.x, dz = t.z - P.z, d = Math.hypot(dx, dz);
+    if (d < 4) { gEl.hidden = true; return; }
+    gEl.hidden = false;
+    var ang = Math.atan2(dx, dz) - (cam.yaw + Math.PI);
+    $('gArr').style.transform = 'rotate(' + (-ang * 180 / Math.PI + 180) + 'deg)';
+    $('gTxt').textContent = Math.round(d) + ' m';
+  }
+
+  // ---------- core events
+  function events() {
+    var ev = core.ev; core.ev = [];
+    ev.forEach(function (e) {
+      if (e.t === 'pay' && e.to === 'hand' && e.where === 'service') { Au.sfx('cash'); bumpCash(); }
+      if (e.t === 'jobdone') { var b = L.BAYS[e.bay]; if (b) floatText('+' + money(e.amt), b.x, 2.8, b.z, !e.me); if (e.me) { Au.sfx('done'); world.puff(b.x, 1, b.z, 8, 0xfff6c0, 3); } }
+      if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
+      if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); dirtyPanel = true; }
+      if (e.t === 'obj') { if (e.cash) toast(tr('Objective done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('done'); }
+      if (e.t === 'ach') { var a = D.ACHIEVEMENTS.filter(function (x) { return x.id === e.id; })[0]; toast(tr('Achievement: {a}', { a: tr(a.name) }), 'gold'); }
+      if (e.t === 'level') { toast(tr('Reputation level {n}: {name}', { n: e.lvl, name: tr(D.REP_NAMES[e.lvl - 1]) }), 'gold'); Au.sfx('level'); world.sync(core); }
+      if (e.t === 'stage') { Au.sfx('done'); dirtyPanel = true; if (e.stage >= D.RESTORE.length) toast(tr('Restoration finished: keep it or sell it'), 'green'); }
+      if (e.t === 'gift') toast(tr('You won the {c}!', { c: CAR[e.id].name }), 'gold');
+      if (e.t === 'hired') dirtyPanel = true;
+      if (e.t === 'boostEnd') toast(tr('A boost ran out'));
+      if (e.t === 'perks') applyPerks();
+    });
+  }
+
+  // ---------- panels
+  var tab = 'biz', dirtyPanel = false, buyMode = 1;
+  var TABS = { biz: renderBiz, cars: renderCars, deal: renderDeal, resto: renderResto, cust: renderCust, con: renderCon, found: renderFound, ach: renderAch, set: renderSet };
+  // switching language redraws the words drawn on canvases and in code
+  document.addEventListener('backroom:lang', function () {
+    lastObj = -1; for (var id in world.pads) { world.pads[id].txt = null; } world.sync(core);
+    if (!$('panel').hidden) renderPanel();
+  });
+  function openPanel(t) { if (!$('title').hidden) return; tab = t || tab; $('panel').hidden = false; renderPanel(); var tb = document.querySelector('#tabs [data-tab="' + tab + '"]'); if (tb && tb.scrollIntoView) tb.scrollIntoView({ block: 'nearest', inline: 'nearest' }); keys = {}; eHeld = false; Au.sfx('click'); }
+  function closePanel() { $('panel').hidden = true; life.studioCar(null); save(); }
+  $('pClose').onclick = closePanel;
+  $('panel').addEventListener('click', function (e) { if (e.target === $('panel')) closePanel(); });
+  document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { openPanel(b.getAttribute('data-tab')); }); });
+  $('mAll').onclick = function () { openPanel(tab); };
+  function renderPanel() {
+    dirtyPanel = false;
+    document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+    var body = $('pBody'), y = body.scrollTop;
+    body.innerHTML = TABS[tab]();
+    body.scrollTop = y;
+    body.querySelectorAll('[data-do]').forEach(function (b) { b.addEventListener('click', function () { doPanel(b.getAttribute('data-do'), b.getAttribute('data-a'), b.getAttribute('data-b')); }); });
+    if (tab === 'set') wireSettings();
+  }
+  function btn(label, act, a, b, cls, dis) { return '<button class="btn ' + (cls || '') + '" type="button" data-do="' + act + '"' + (a != null ? ' data-a="' + esc(a) + '"' : '') + (b != null ? ' data-b="' + esc(b) + '"' : '') + (dis ? ' disabled' : '') + '>' + label + '</button>'; }
+  function silhouette(id, col) {   // a little side view of the car's body for the book
+    var b = M.BODIES[CAR[id].body], s = 90 / b.L, h = function (y) { return 44 - y * s * 1.6; }, X = function (x) { return 50 + x * s; }, c = b.cab;
+    var pts = [[-b.L / 2, b.clr + 0.08], [b.L / 2, b.clr + 0.08], [b.L / 2, b.noseH], [b.L / 2 - b.nose, b.hood], [c[0], b.belt], [c[1], b.roof], [c[2], b.roof], [c[3], b.belt], [-b.L / 2 + b.tail, b.deck], [-b.L / 2, b.tailH]];
+    if (b.open) pts.splice(5, 2);
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + h(p[1]).toFixed(1); }).join(' ') + 'Z';
+    return '<svg viewBox="0 0 100 48"><path d="' + d + '" fill="' + col + '" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="' + X(b.wb[0]) + '" cy="' + h(b.wr) + '" r="' + b.wr * s * 1.3 + '" fill="#1c1f24"/><circle cx="' + X(b.wb[1]) + '" cy="' + h(b.wr) + '" r="' + b.wr * s * 1.3 + '" fill="#1c1f24"/></svg>';
+  }
+  function statBars(id, uid) {
+    var c = CAR[id], s = uid != null ? core.driveStats(uid) : null;
+    var rows = [['Speed', c.top], ['Accel', c.acc], ['Handling', c.hand], ['Brakes', c.brake], ['Grip', c.grip], ['Off-road', c.off]];
+    return '<div class="stats">' + rows.map(function (r) { return '<span>' + tr(r[0]) + '</span><div class="bar"><i style="width:' + r[1] * 10 + '%"></i></div>'; }).join('') + '</div>';
+  }
+  function renderBiz() {
+    var h = '<div class="sec"><h3>' + tr('Your business') + ' <small>' + tr('{b} bays · {q} can wait · {r} customers a minute', { b: core.bays(), q: core.queueCap(), r: (core.arrivalRate() * 60).toFixed(1) }) + '</small></h3>';
+    h += '<div class="row"><div class="grow"><div class="nm">' + tr('Income') + ': ' + money(core.rate) + '/s</div><div class="ds">' + tr('Lifetime earnings') + ': ' + money(S.life) + ' · ' + tr('Cars serviced') + ': ' + T.fmt(S.stats.serve) + '</div></div></div></div>';
+    h += '<div class="sec"><h3>' + tr('Staff') + '</h3>';
+    var any = false;
+    D.STAFF.forEach(function (s) {
+      var cap = core.staffCap(s.id); if (!cap && !S.staff[s.id]) return; any = true;
+      var cost = core.hireCost(s.id), full = S.staff[s.id] >= cap;
+      var desc = { mechanic: 'Works a bay by themselves. Their takings go to the register.', sales: 'Closes car sales in the showroom.', restorer: 'Works on the restoration car.', factory: 'Makes performance kits at the parts works.' }[s.id];
+      h += '<div class="row"><div class="grow"><div class="nm">' + tr(s.name) + ' · ' + S.staff[s.id] + '/' + cap + '</div><div class="ds">' + tr(desc) + '</div></div>' + (full ? '<span class="ds">' + tr('Full') + '</span>' : btn(tr('Hire') + ' ' + money(cost), 'hire', s.id, null, 'green', S.cash < cost)) + '</div>';
+    });
+    if (!any) h += '<p class="note">' + tr('Buy the "Hire a mechanic" pad first. Build the staff room to hire more.') + '</p>';
+    if (core.has('mech1') && !core.has('staff')) h += '<p class="note">' + tr('Build the staff room to hire a mechanic for every bay.') + '</p>';
+    h += '</div><div class="sec"><h3>' + tr('Upgrades') + ' <span class="seg">' + [1, 10, 25, 100, 'next', 'max'].map(function (m) { return '<button type="button" data-do="mode" data-a="' + m + '" class="' + (String(buyMode) === String(m) ? 'on' : '') + '">' + (m === 'next' ? tr('Next') : m === 'max' ? tr('Max') : 'x' + m) + '</button>'; }).join('') + '</span></h3>';
+    D.UPGRADES.forEach(function (u) {
+      var open = !u.need || core.has(u.need), L0 = S.up[u.id] || 0;
+      if (!open) { h += '<div class="row"><div class="grow"><div class="nm">' + tr(u.name) + '</div><div class="ds">' + tr('Opens with the {p}', { p: tr(PAD[u.need].name) }) + '</div></div></div>'; return; }
+      var q = core.upgradeQuote(u.id, buyMode);
+      h += '<div class="row"><div class="grow"><div class="nm">' + tr(u.name) + ' · ' + tr('level {n}', { n: L0 }) + '</div><div class="ds">' + tr(u.what) + ' x' + core.upMult(u.id).toFixed(2) + (q.next ? ' · ' + tr('x2 at level {n}', { n: q.next }) : '') + '</div></div>' + (q.n ? btn('+' + q.n + ' · ' + money(q.cost), 'up', u.id, null, '', S.cash < q.cost) : '<span class="ds">' + tr('Max') + '</span>') + '</div>';
+    });
+    return h + '</div>';
+  }
+  function renderCars() {
+    var owned = {}; core.allCars().forEach(function (c) { (owned[c.id] = owned[c.id] || []).push(c); });
+    var list = D.CARS.filter(function (c) { return !c.perk || core.perks.car; });
+    var h = '<div class="sec"><h3>' + tr('Collection book') + ' <small>' + tr('{n} of {m} owned', { n: core.distinctOwned(), m: D.CARS.filter(function (c) { return !c.perk; }).length }) + '</small></h3>';
+    h += '<p class="note">' + tr('Your cars are yours to drive and keep; they are not shop stock. Pick one to drive and it comes to you.') + '</p><div class="grid">';
+    list.forEach(function (c) {
+      var mine = owned[c.id] || [], seen = S.seen[c.id] || mine.length, R = D.RARITY[c.rar];
+      h += '<div class="cc' + (seen ? '' : ' unk') + '">' + (mine.length ? '<span class="own">x' + mine.length + '</span>' : '');
+      h += '<div class="rar" style="color:' + R.col + '">' + tr(R.name) + '</div><div class="nm">' + (seen ? esc(c.name) : '???') + '</div><div class="ds">' + tr(c.cat) + '</div>';
+      h += '<div class="sw" style="background:linear-gradient(180deg,#f3f5f9,#e3e8ef)">' + silhouette(c.id, seen ? c.col : '#9aa3ad') + '</div>' + statBars(c.id);
+      h += '<div class="ds">' + (c.price ? money(c.price) : '') + (c.get ? ' · ' + tr(c.get) : '') + '</div>';
+      mine.forEach(function (m) {
+        h += '<div class="acts" style="justify-content:flex-start">' + btn(CARX && CARX.uid === m.uid ? tr('Driving') : tr('Drive'), 'drive', m.uid, null, 'green', CARX && CARX.uid === m.uid);
+        if (core.has('gallery') && !m.perk) h += btn(m.gal ? tr('In gallery') : tr('Show'), 'gal', m.uid, null, 'ghost');
+        if (core.has('show') && !c.starter && !m.perk && !m.won) h += btn(tr('Sell'), 'list', m.uid, null, 'ghost');
+        h += '</div>';
+      });
+      if (c.forSale !== false && !c.perk) { var lock = c.rep > core.repLevel(); h += btn(lock ? tr('Needs reputation level {n}', { n: c.rep }) : tr('Buy') + ' ' + money(c.price), 'buycar', c.id, null, 'ghost', lock || S.cash < c.price); }
+      h += '</div>';
+    });
+    return h + '</div></div>';
+  }
+  function renderDeal() {
+    if (!core.has('show')) return '<p class="note">' + tr('Build the small showroom to start selling cars. Until then, your cars stay in your collection.') + '</p>';
+    var h = '<div class="sec"><h3>' + tr('On display') + ' <small>' + tr('{n} of {m} spots · buyers come for tier {t} and below', { n: Math.min(S.stock.length, core.displays()), m: core.displays(), t: core.tierCap() }) + '</small></h3>';
+    if (!S.stock.length) h += '<p class="note">' + tr('No stock. Buy cars below, or send restored cars here.') + '</p>';
+    S.stock.forEach(function (c, i) {
+      var b = S.buyers.filter(function (x) { return x.uid === c.uid; })[0], shown = i < core.displays();
+      h += '<div class="row"><div class="grow"><div class="nm">' + esc(CAR[c.id].name) + ' · ' + money(core.salePrice(c)) + '</div><div class="ds">' + (shown ? (b ? (b.st === 'deal' ? tr('A salesperson is closing the deal') : tr('A buyer is looking: walk up and press E to sell')) : tr('Waiting for a buyer')) : tr('In storage: no free display spot')) + (CAR[c.id].tier > core.tierCap() ? ' · ' + tr('too exclusive for this showroom') : '') + '</div></div>' + btn(tr('Keep'), 'unlist', c.uid, null, 'ghost', !!b) + '</div>';
+    });
+    h += '</div><div class="sec"><h3>' + tr('Buy stock') + ' <small>' + tr('dealer price {p}% of list', { p: Math.round(D.STOCK_PRICE * 100) }) + '</small></h3>';
+    core.catalog().forEach(function (o) {
+      var c = o.car, p = core.stockPrice(c.id);
+      h += '<div class="row"><div class="grow"><div class="nm">' + esc(c.name) + ' <span class="ds">' + tr(c.cat) + '</span></div><div class="ds">' + tr('Sells for {m}', { m: money(c.price * core.saleMult()) }) + (c.tier > core.tierCap() ? ' · ' + tr('needs a bigger showroom') : '') + '</div></div>' + (o.open ? btn(money(p), 'stock', c.id, null, '', S.cash < p) : '<span class="ds">' + tr('Rep {n}', { n: c.rep }) + '</span>') + '</div>';
+    });
+    return h + '</div>';
+  }
+  function renderResto() {
+    if (!core.has('resto')) return '<p class="note">' + tr('Build the restoration bay to buy wrecks and bring them back.') + '</p>';
+    var h = '', r = S.resto;
+    if (r) {
+      h += '<div class="sec"><h3>' + esc(CAR[r.id].name) + ' <small>' + tr('worth {m} when done', { m: money(CAR[r.id].price) }) + '</small></h3>';
+      D.RESTORE.forEach(function (s, i) {
+        var done = r.stage > i, cur = r.stage === i;
+        h += '<div class="row"><div class="grow"><div class="nm">' + (done ? '✓ ' : cur ? '▶ ' : '') + tr(s.name) + '</div><div class="ds">' + (s.parts ? tr('Parts {m}', { m: money(CAR[r.id].price * s.parts) }) : tr('No parts')) + (cur ? ' · ' + Math.round(r.work / (core.restoreNeed() * s.work) * 100) + '%' : '') + '</div></div></div>';
+      });
+      if (core.restoreReady()) h += '<div class="acts">' + btn(tr('Keep it'), 'rkeep', null, null, 'ghost') + btn(core.has('show') ? tr('Send to the showroom') : tr('Build the showroom to sell'), 'rsell', null, null, 'gold', !core.has('show')) + '</div>';
+      else h += '<p class="note">' + tr('Hold E at the restoration bay to work on it, or hire restorers in Business. Each stage buys its parts when it starts.') + '</p>';
+      h += '</div>';
+    } else {
+      h += '<div class="sec"><h3>' + tr('Buy a wreck') + ' <small>' + tr('a wreck costs {p}% of the car', { p: Math.round(D.WRECK_PRICE * 100) }) + '</small></h3>';
+      core.wrecks().forEach(function (c) {
+        var parts = D.RESTORE.reduce(function (s, x) { return s + c.price * x.parts; }, 0), p = core.wreckPrice(c.id);
+        h += '<div class="row"><div class="grow"><div class="nm">' + esc(c.name) + '</div><div class="ds">' + tr('Parts about {m} · sells for {v}', { m: money(parts), v: money(c.price) }) + '</div></div>' + btn(money(p), 'wreck', c.id, null, '', S.cash < p) + '</div>';
+      });
+      h += '</div>';
+    }
+    return h;
+  }
+  var custUid = null;
+  function renderCust() {
+    if (!core.has('custom')) return '<p class="note">' + tr('Build the customization studio to paint, fit wheels and tune your cars.') + '</p>';
+    var cars = S.cars; if (!custUid || !core.findCar(custUid) || core.findCar(custUid).perk) custUid = cars[0].uid;
+    var c = core.findCar(custUid); life.studioCar(c);
+    var h = '<div class="sec"><h3>' + tr('Car') + '</h3><div class="seg">' + cars.map(function (x) { return '<button type="button" data-do="cpick" data-a="' + x.uid + '" class="' + (x.uid === custUid ? 'on' : '') + '">' + esc(CAR[x.id].name) + '</button>'; }).join('') + '</div><p class="note">' + tr('Looks change only how it looks. Performance parts change how it drives (and add 4% each to its sale price). Every car keeps its own setup.') + '</p></div>';
+    h += '<div class="sec"><h3>' + tr('Looks') + '</h3>';
+    h += '<div class="row"><div class="grow"><div class="nm">' + tr('Paint colour') + ' <span class="ds">' + money(core.customCost(custUid, 'paint', 0)) + '</span></div><div class="acts" style="justify-content:flex-start">' + D.PAINTS.map(function (p, i) { return '<button type="button" class="swatch' + (c.c.paint === i ? ' on' : '') + '" style="background:' + p + '" data-do="cset" data-a="paint" data-b="' + i + '" title="' + p + '"></button>'; }).join('') + '</div></div></div>';
+    ['finish', 'wheels', 'tint', 'stripe', 'spoiler'].forEach(function (k) {
+      var p = D.CUSTOM[k];
+      h += '<div class="row"><div class="grow"><div class="nm">' + tr(p.name) + ' <span class="ds">' + money(core.customCost(custUid, k, 1)) + '</span></div><div class="seg">' + p.opts.map(function (o, i) { return '<button type="button" data-do="cset" data-a="' + k + '" data-b="' + i + '" class="' + ((c.c[k] || 0) === i ? 'on' : '') + '">' + tr(o) + '</button>'; }).join('') + '</div></div></div>';
+    });
+    h += '</div><div class="sec"><h3>' + tr('Performance') + '</h3>';
+    var st = core.driveStats(custUid);
+    h += '<p class="note">' + tr('Top speed {t} km/h · 0-100 about {a} s', { t: Math.round(st.top * GH.Cars.SCALE * 3.6), a: (27.8 / st.acc).toFixed(1) }) + '</p>';
+    ['engine', 'brakes', 'tires'].forEach(function (k) {
+      var p = D.CUSTOM[k], lv = c.c[k] || 0, nx = lv + 1;
+      h += '<div class="row"><div class="grow"><div class="nm">' + tr(p.name) + ' · ' + lv + '/3</div><div class="ds">' + tr(p.desc) + '</div></div>' + (lv < 3 ? btn(tr('Level {n}', { n: nx }) + ' · ' + money(core.customCost(custUid, k, nx)), 'cset', k, nx, '', S.cash < core.customCost(custUid, k, nx)) : '<span class="ds">' + tr('Max') + '</span>') + '</div>';
+    });
+    return h + '</div>';
+  }
+  function conText(c) { return tr(c.text, { n: c.goal }); }
+  function renderCon() {
+    var h = '<div class="sec"><h3>' + tr('Active') + ' <small>' + tr('up to 3 at a time') + '</small></h3>';
+    if (!S.contracts.active.length) h += '<p class="note">' + tr('Pick a contract below. Progress counts from when you accept it.') + '</p>';
+    S.contracts.active.forEach(function (a) {
+      var c = D.CONTRACTS.filter(function (x) { return x.id === a.id; })[0], g = core.contractGoal(c);
+      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c)) + '</div><div class="ds">' + a.n + '/' + g + ' · ' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(a.id)), r: c.rep }) + '</div><div class="bar" style="margin-top:4px"><i style="width:' + Math.min(100, a.n / g * 100) + '%"></i></div></div>' + btn(tr('Drop'), 'cdrop', a.id, null, 'ghost') + '</div>';
+    });
+    h += '</div><div class="sec"><h3>' + tr('Offers') + '</h3>';
+    S.contracts.offer.forEach(function (id) {
+      var c = D.CONTRACTS.filter(function (x) { return x.id === id; })[0];
+      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c)) + '</div><div class="ds">' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(id)), r: c.rep }) + '</div></div>' + btn(tr('Accept'), 'cacc', id, null, 'green', S.contracts.active.length >= 3) + '</div>';
+    });
+    return h + '</div><p class="note">' + tr('Contracts done: {n}', { n: S.stats.contracts }) + '</p>';
+  }
+  function renderFound() {
+    var g = core.prestigeGain();
+    var h = '<div class="sec"><h3>' + tr('Founder Points') + ' <small>' + tr('You have {n}', { n: T.fmt(S.fp) }) + '</small></h3>';
+    h += '<div class="row"><div class="grow"><div class="nm">' + tr('Found a new company') + '</div><div class="ds">' + tr('This company has earned {m}. Founding now gives {n} Founder Points (10 for $1M, 100 for $100M).', { m: money(S.cycle), n: g }) + '</div></div>' + btn(tr('Found ({n} FP)', { n: g }), 'prest', null, null, 'gold', g < 10) + '</div>';
+    h += '<div class="keep"><div><b>' + tr('You keep') + '</b><ul><li>' + tr('Every car in your collection') + '</li><li>' + tr('Founder Points and their upgrades') + '</li><li>' + tr('Achievements, best race times and ghosts') + '</li><li>' + tr('The collection book and lifetime stats') + '</li></ul></div><div><b>' + tr('You start over') + '</b><ul><li>' + tr('Cash and the register') + '</li><li>' + tr('Every building and pad') + '</li><li>' + tr('Staff, upgrades and stock') + '</li><li>' + tr('Reputation and contracts') + '</li></ul></div></div></div>';
+    h += '<div class="sec"><h3>' + tr('Founder upgrades') + '</h3>';
+    D.FOUNDER.forEach(function (f) {
+      var lv = S.fpUp[f.id] || 0, c = core.founderCost(f.id);
+      h += '<div class="row"><div class="grow"><div class="nm">' + tr(f.name) + ' · ' + lv + '/' + f.max + '</div><div class="ds">' + tr(f.desc) + '</div></div>' + (lv < f.max ? btn(c + ' FP', 'fbuy', f.id, null, '', S.fp < c) : '<span class="ds">' + tr('Max') + '</span>') + '</div>';
+    });
+    return h + '</div>';
+  }
+  function renderAch() {
+    var h = '<div class="sec"><h3>' + tr('Achievements') + ' <small>' + Object.keys(S.ach).length + '/' + D.ACHIEVEMENTS.length + '</small></h3><div class="grid">';
+    D.ACHIEVEMENTS.forEach(function (a) { var got = S.ach[a.id]; h += '<div class="cc' + (got ? '' : ' unk') + '"><div class="nm">' + (got ? '★ ' : '☆ ') + tr(a.name) + '</div><div class="ds">' + tr(a.text) + '</div></div>'; });
+    h += '</div></div><div class="sec"><h3>' + tr('Records') + '</h3>';
+    D.RACES.forEach(function (r) { var rec = S.races[r.id]; h += '<div class="row"><div class="grow"><div class="nm">' + tr(r.name) + '</div><div class="ds">' + (rec && rec.best ? tr('Best {t} s', { t: rec.best.toFixed(2) }) + ' · ' + tr(MEDAL[rec.medal][0]) : tr('Not raced yet')) + '</div></div></div>'; });
+    h += '<div class="row"><div class="grow"><div class="ds">' + tr('Cars serviced {a} · restored {b} · sold {c} · contracts {d} · companies founded {e}', { a: T.fmt(S.stats.serve), b: S.stats.restore, c: S.stats.sell, d: S.stats.contracts, e: S.stats.prestige }) + '</div></div></div>';
+    return h + '</div>';
+  }
+  function renderSet() {
+    var seg = function (k, opts) { return '<span class="seg">' + opts.map(function (o) { return '<button type="button" data-do="set" data-a="' + k + '" data-b="' + o[0] + '" class="' + (String(SET[k]) === String(o[0]) ? 'on' : '') + '">' + tr(o[1]) + '</button>'; }).join('') + '</span>'; };
+    var h = '<div class="sec"><h3>' + tr('Settings') + '</h3>';
+    h += '<div class="row"><div class="grow nm">' + tr('Graphics') + '</div>' + seg('q', [['low', 'Low'], ['medium', 'Medium'], ['high', 'High']]) + '</div>';
+    h += '<div class="row"><div class="grow nm">' + tr('Sound') + '</div><input type="range" id="sSfx" min="0" max="1" step="0.05" value="' + SET.sfx + '"></div>';
+    h += '<div class="row"><div class="grow nm">' + tr('Music') + '</div><input type="range" id="sMus" min="0" max="1" step="0.05" value="' + SET.music + '"></div>';
+    h += '<div class="row"><div class="grow nm">' + tr('Numbers') + '</div>' + seg('sci', [[false, '1.5M'], [true, '1.5e6']]) + '</div>';
+    h += '<div class="row"><div class="grow"><div class="nm">' + tr('Buy by stepping on pads') + '</div><div class="ds">' + tr('Off: press E on a pad to buy. Big buildings always ask first.') + '</div></div>' + seg('walk', [[true, 'On'], [false, 'Off']]) + '</div>';
+    h += '<div class="row"><div class="grow nm">' + tr('Language') + '</div><div data-lang-toggle></div></div>';
+    h += '</div><div class="sec"><h3>' + tr('Your save') + '</h3><p class="note">' + tr('Saved in this browser. Copy the code to move it to another one.') + '</p>';
+    h += '<textarea id="sCode" spellcheck="false" placeholder="' + tr('Paste a save code here') + '"></textarea><div class="acts" style="margin-top:6px">' + btn(tr('Copy save code'), 'exp', null, null, 'ghost') + btn(tr('Load code'), 'imp', null, null, 'ghost') + btn(tr('Reset everything'), 'reset', null, null, 'red') + '</div></div>';
+    h += '<div class="sec help kbonly"><h3>' + tr('Controls') + '</h3><p class="note"><kbd>W A S D</kbd> ' + tr('walk or drive') + ' · <kbd>Shift</kbd> ' + tr('run') + ' · <kbd>Space</kbd> ' + tr('jump, or drift in a car') + ' · <kbd>E</kbd> ' + tr('use, hold to work') + ' · <kbd>F</kbd> ' + tr('leave a car') + ' · <kbd>R</kbd> ' + tr('reset car') + ' · <kbd>M</kbd> ' + tr('sound') + ' · ' + tr('drag to look, scroll to zoom') + '</p></div>';
+    return h;
+  }
+  function wireSettings() {
+    $('sSfx').oninput = function () { SET.sfx = +this.value; applyVol(); };
+    $('sMus').oninput = function () { SET.music = +this.value; applyVol(); };
+    if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply($('pBody'));
+  }
+  function applyVol() { Au.setVol(SET.mute ? 0 : SET.sfx, SET.mute ? 0 : SET.music); }
+  function doPanel(a, x, y) {
+    var r = null;
+    if (a === 'mode') buyMode = isNaN(+x) ? x : +x;
+    if (a === 'hire') { r = core.hire(x); if (r.ok) { Au.sfx('build'); toast(tr('Hired a {r}', { r: tr(D.STAFF.filter(function (s) { return s.id === x; })[0].name.toLowerCase()) })); } }
+    if (a === 'up') { r = core.upgrade(x, buyMode); if (r.ok) Au.sfx('click'); }
+    if (a === 'drive') { var c = core.findCar(+x); if (c) { if (P.mode === 'drive') exitCar(); var ang = cam.yaw + Math.PI, sx = P.x + Math.sin(ang) * 4, sz = P.z + Math.cos(ang) * 4, cl = world.collide(sx, sz, 2); spawnCar(c.uid, cl.x, cl.z, P.yaw); closePanel(); enterCar(); } }
+    if (a === 'gal') { var g = core.findCar(+x); r = core.setGallery(+x, !g.gal); }
+    if (a === 'list') { r = core.listForSale(+x); if (r.ok) { toast(tr('Sent to the showroom')); if (CARX && CARX.uid === +x) { if (P.mode === 'drive') exitCar(); spawnCar(S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw); } } }
+    if (a === 'buycar') { r = core.buyCar(x); if (r.ok) { Au.sfx('build'); toast(tr('{c} added to your collection', { c: CAR[x].name }), 'gold'); } }
+    if (a === 'unlist') r = core.unlist(+x);
+    if (a === 'stock') { r = core.buyStock(x); if (r.ok) Au.sfx('click'); }
+    if (a === 'wreck') { r = core.buyWreck(x); if (r.ok) { Au.sfx('build'); toast(tr('The wreck is in the restoration bay')); } }
+    if (a === 'rkeep' || a === 'rsell') { r = core.finishRestore(a === 'rkeep'); if (r.ok) Au.sfx('win'); }
+    if (a === 'cpick') custUid = +x;
+    if (a === 'cset') { r = core.customize(custUid, x, +y); if (r.ok) { Au.sfx('spray'); if (CARX && CARX.uid === custUid) refreshCar(); } }
+    if (a === 'cacc') r = core.acceptContract(x);
+    if (a === 'cdrop') core.dropContract(x);
+    if (a === 'fbuy') { r = core.founderBuy(x); if (r.ok) Au.sfx('level'); }
+    if (a === 'prest') return prestigeDlg();
+    if (a === 'set') { SET[x] = y === 'true' ? true : y === 'false' ? false : y; if (x === 'sci') T.sci = SET.sci; if (x === 'q') applyQuality(); }
+    if (a === 'exp') { var code = store.exportText(S); $('sCode').value = code; try { navigator.clipboard.writeText(code); toast(tr('Save code copied')); } catch (e) {} return; }
+    if (a === 'imp') { var o = store.importText($('sCode').value); if (!o) { toast(tr('That code did not work')); return; } confirmDlg(tr('Load this save?'), tr('It replaces the game in this browser.'), tr('Load it'), function () { store.save(GH.sanitize(o)); location.reload(); }); return; }
+    if (a === 'reset') { confirmDlg(tr('Reset everything?'), tr('Your garage, cars, Founder Points and records are deleted from this browser. This cannot be undone.'), tr('Delete my save'), function () { resetting = true; store.wipe(); location.reload(); }, 'red'); return; }
+    if (r && !r.ok && r.why) { Au.sfx('deny'); toast(tr(r.why)); }
+    save(); renderPanel();
+  }
+  var resetting = false;
+  function refreshCar() { var s = CARX.s; var g = M.car(CARX.id, core.findCar(CARX.uid).c); scene.remove(CARX.g); CARX.g = g; scene.add(g); CARX.st = carStats(CARX.uid); place(); }
+  function prestigeDlg() {
+    var g = core.prestigeGain();
+    confirmDlg(tr('Found a new company?'), tr('You get {n} Founder Points. You keep your car collection, Founder upgrades, achievements and race records. Cash, buildings, staff, upgrades, stock and reputation start again.', { n: g }), tr('Found it'), function () {
+      var r = core.prestige(); if (!r.ok) { toast(tr(r.why)); return; }
+      if (P.mode === 'drive') exitCar();
+      race.stop(); world.sync(core); spawnCar(S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
+      P.x = L.SPAWN.x; P.z = L.SPAWN.z; Au.sfx('level'); toast(tr('New company founded: +{n} Founder Points', { n: r.fp }), 'gold'); closePanel(); save();
+      // rebuild the lot from scratch so every building pops back in as you buy it
+      location.reload();
+    }, 'gold');
+  }
+  // ---------- small dialogs
+  function showDlg(html) { $('dlgBody').innerHTML = html; $('dlg').hidden = false; keys = {}; eHeld = false; }
+  function closeDlg() { $('dlg').hidden = true; }
+  function confirmDlg(title, body, yes, fn, cls) {
+    showDlg('<h2>' + esc(title) + '</h2><p>' + body + '</p><div class="acts"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
+    $('dNo').onclick = closeDlg; $('dYes').onclick = function () { closeDlg(); fn(); };
+  }
+  $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) closeDlg(); });
+
+  // ---------- start
+  function begin() {
+    if ($('title').hidden) return;
+    $('title').hidden = true; started = true; Au.start(); applyVol();
+    if (away && away.total > 0) {
+      showDlg('<h2>' + tr('Welcome back') + '</h2><p>' + tr('You were away {t}. Your staff kept the shop running at {p}% and earned:', { t: T.time(away.away), p: Math.round(away.eff * 100) }) + '</p><div class="big" style="color:var(--green)">+' + money(away.total) + '</div>' +
+        '<p class="note">' + tr('Only work your staff and machines do counts while you are away. It is already in your cash.') + '</p><div class="acts"><button class="btn gold" id="wbOk" type="button">' + tr('Back to work') + '</button></div>');
+      $('wbOk').onclick = closeDlg;
+    }
+    away = null;
+  }
+  $('play').onclick = begin;
+  // a first tap switches the page to touch controls, which can shift the card before the click lands
+  $('play').addEventListener('touchend', function (e) { e.preventDefault(); begin(); });
+  if (saved) $('play').textContent = tr('Continue');
+
+  // ---------- autosave
+  var saveT = 0;
+  addEventListener('pagehide', function () { if (!resetting) save(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && !resetting) save(); else if (!document.hidden) { var r = core.welcomeBack(); if (r && r.total > 0) toast(tr('While you were away: +{m}', { m: money(r.total) }), 'green'); save(); } });
+
+  // ---------- dev tools (localhost or automation only, with ?dev=1)
+  if (dev) {
+    window.Gearhead.dev = {
+      cash: function (n) { S.cash += n; },
+      rep: function (n) { S.rep += n; },
+      late: function () {   // a late-game state: built up to the HQ, staffed, cars collected
+        S.cash += 2e7; S.rep = 26000; S.life += 5e7; S.cycle += 5e7;
+        D.PADS.forEach(function (p) { if (['hypershow', 'tower', 'estate', 'marina'].indexOf(p.id) < 0) { S.built[p.id] = 1; } });
+        S.staff.mechanic = core.bays(); S.staff.sales = core.staffCap('sales'); S.staff.restorer = 2; S.staff.factory = 3;
+        ['zest', 'vela', 'regent', 'sovereign', 'vortexa'].forEach(function (id) { core.buyCar(id); });
+        ['meridian', 'ridgeback', 'mudlark', 'sovereign'].forEach(function (id) { if (CAR[id]) core.buyStock(id); });
+        S.cars.slice(1, 4).forEach(function (c) { c.gal = true; });
+        world.sync(core); save();
+      },
+      skip: function (s) { return core.skipTime(s); },
+      player: function (x, z) { if (P.mode === 'drive') exitCar(); P.x = x; P.z = z; },
+      cam: function (yaw, pitch, dist) { cam.yaw = yaw; cam.pitch = pitch; if (dist) cam.dist = dist; cam.idle = -1e9; },
+      drive: function (uid) { var c = core.findCar(uid) || S.cars[0]; spawnCar(c.uid, P.x + 3, P.z, P.yaw); enterCar(); },
+      car: function () { return CARX && CARX.s; },
+      race: function (id) { startRace(id); },
+      press: function (k, on) { keys[k] = on; },
+      P: P, world: world, life: life, race: race
+    };
+  }
+  window.Gearhead.P = P;
+
+  // ---------- the loop
+  var econ = T.stepper(0.1, function (dt) { core.step(dt); });
+  world.sync(core);
+  var last = performance.now(), first = true, padSyncT = 0, t = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var real = Math.max(0, (now - last) / 1000), dt = Math.min(0.25, real); last = now; t += dt;
+    econ(Math.min(0.5, real));
+    events();
+    padSyncT -= dt; if (padSyncT <= 0) { padSyncT = 0.25; world.sync(core); }
+    var paused = !$('panel').hidden || !$('dlg').hidden || !$('title').hidden;
+    // movement in small steps, so a slow frame never lets anything pass through a wall
+    var n = Math.max(1, Math.ceil(dt / (1 / 60))), h = dt / n;
+    if (P.mode === 'walk') { for (var i = 0; i < n; i++) walk(paused ? 0 : h); if (!paused) doActions(dt); }
+    else { for (i = 0; i < n; i++) { drive(h); raceTick(h); } if (!paused) doActions(dt); }
+    if (CARX && P.mode !== 'drive' && CARX.key !== JSON.stringify((core.findCar(CARX.uid) || {}).c)) { CARX.key = JSON.stringify((core.findCar(CARX.uid) || {}).c); refreshCar(); }
+    life.update(dt, t, first); first = false;
+    // staff at work: sparks and sounds from staffed bays now and then
+    core.bayList().forEach(function (b) { if (b.staffed && b.cust && b.cust.t > 1.2 && Math.random() < dt * 2) jobFx(b.i, b.cust.job); });
+    world.focus = P.mode === 'drive' && CARX ? { x: CARX.s.x, z: CARX.s.z } : { x: P.x, z: P.z };
+    world.update(dt, core, camPos);
+    updateCam(dt);
+    hud(dt); updateFloats(dt);
+    renderer.render(scene, camera);
+    saveT += dt; if (saveT > 5) { saveT = 0; save(); }
+  }
+  requestAnimationFrame(frame);
+})();

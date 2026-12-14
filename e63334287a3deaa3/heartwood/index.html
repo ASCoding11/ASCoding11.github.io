@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/e63334287a3deaa3/tycoon-gate.js"></script> <!-- admin-only preview until payments are open (see the file) -->
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="es.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Heartwood</title>
+<meta name="description" content="A forestry tycoon: chop your first pine by hand, then grow a whole timber company with crews, trucks, a sawmill and a workshop.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script src="/e63334287a3deaa3/captains.js"></script> <!-- captains may try the tycoon shop while it is not public (see README) -->
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2c3a2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@600;700;800&display=swap">
+<script src="/e63334287a3deaa3/stats.js" data-game="heartwood" data-board-in="#title .card" defer></script>
+<style>
+/* Heartwood: the forest fills the screen; a paper-and-ink HUD sits over it. The dock at the bottom opens one panel at a
+   time (right side on a computer, a sheet from the bottom on a phone held upright). Touch buttons (#touch) show only
+   once a finger touches the screen (body.touch). Text that changes every frame is in data-noi18n and translated by the game. */
+:root{--paper:#f6ecd4;--paper-2:#eadbb8;--paper-3:#e2cfa6;--ink:#2e2416;--ink-2:#5d4c36;--green:#3f6b52;--green-2:#2c4a3a;--rust:#c4552d;--gold:#e0b53a;--line:rgba(46,36,22,.18);
+  --f-d:'Fraunces',Georgia,serif;--f-b:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--dock:70px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#2c3a2a;color:var(--ink);font-family:var(--f-b);font-weight:700;-webkit-font-smoothing:antialiased}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+#view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#view.point{cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:800}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---- HUD */
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud button,#hud a,#hud input,#panel{pointer-events:auto}
+.chip{display:flex;align-items:center;gap:7px;background:rgba(246,236,212,.92);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.16)}
+#hTop{position:absolute;left:calc(10px + var(--sl));top:calc(10px + var(--st));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#hCash{flex-direction:column;align-items:flex-start;gap:0;border-radius:14px;padding:5px 14px 6px;min-width:150px}
+#cash{font-family:var(--f-d);font-size:26px;line-height:1.05}
+#cash.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.12);color:var(--green)}}
+#inc{font-size:13px;color:var(--ink-2)}
+#boosts{display:flex;flex-direction:column;gap:4px}
+.boost{font-size:13px;padding:3px 10px;gap:6px}
+.boost.paid{background:#fff3c4;border-color:#d9a92a}
+.boost .ring{width:16px;height:16px}
+#hObj{position:absolute;left:50%;top:calc(10px + var(--st));transform:translateX(-50%);max-width:min(520px,calc(100vw - 440px));border-radius:14px;padding:6px 14px;font-size:15px;text-align:center;justify-content:center;flex-wrap:wrap;row-gap:0}
+#hObj .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:rgba(63,107,82,.12);border-radius:6px;padding:1px 6px}
+#hObj small{color:var(--ink-2);font-size:13px}
+#hObj.done{animation:objDone .9s}
+@keyframes objDone{30%{background:#d9f0c8;transform:translateX(-50%) scale(1.06)}}
+#hRight{position:absolute;right:calc(10px + var(--sr));top:calc(10px + var(--st));display:flex;gap:6px;align-items:center}
+.rb{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(246,236,212,.92);display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.16);color:var(--ink);text-decoration:none}
+[data-tycoon-shop][hidden]{display:none!important}
+.rb svg{width:20px;height:20px}
+.rb.off{opacity:.55}
+#bLoc{height:40px;font-weight:800}
+#bLoc svg{width:18px;height:18px}
+#toasts{position:absolute;left:50%;top:calc(64px + var(--st));transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;width:min(440px,92vw)}
+.toast{background:rgba(46,36,22,.88);color:#fff;border-radius:12px;padding:8px 14px;font-size:15px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:tIn .35s;max-width:100%}
+.toast b{color:#ffd98a}
+.toast.gold{background:linear-gradient(90deg,#7a5410,#b98a1e);}
+.toast.out{transition:opacity .4s,transform .4s;opacity:0;transform:translateY(-6px)}
+@keyframes tIn{from{opacity:0;transform:translateY(-8px)}}
+#hint{position:absolute;left:50%;bottom:calc(var(--dock) + 16px + var(--sb));transform:translateX(-50%);width:max-content;max-width:min(88vw,560px);background:rgba(30,24,14,.78);color:#fff;border-radius:999px;padding:8px 18px;font-size:16px;text-align:center}
+#hint:empty{display:none}
+body.panel #hint{left:calc((100vw - 400px) / 2);max-width:calc(100vw - 440px)}
+#floats{position:absolute;inset:0;overflow:hidden}
+.float{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-d);font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 6px rgba(0,0,0,.35);white-space:nowrap;animation:fl 1.3s ease-out forwards}
+.float.money{color:#ffe08a}
+.float.small{font-size:14px}
+@keyframes fl{to{transform:translate(-50%,-190%);opacity:0}}
+#sel{position:absolute;transform:translate(-50%,-100%);background:rgba(246,236,212,.95);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+
+/* ---- dock */
+#dock{position:absolute;left:50%;bottom:calc(10px + var(--sb));transform:translateX(-50%);display:flex;gap:5px;padding:5px;background:rgba(246,236,212,.88);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.22);max-width:calc(100vw - 20px - var(--sl) - var(--sr));overflow-x:auto;scrollbar-width:none;pointer-events:auto;touch-action:pan-x}
+#dock::-webkit-scrollbar{display:none}
+.dk{position:relative;flex:0 0 auto;width:62px;height:56px;border-radius:12px;border:1px solid transparent;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;padding:0;color:var(--ink)}
+.dk svg{width:24px;height:24px}
+.dk:hover{background:rgba(46,36,22,.07)}
+.dk.on{background:var(--paper);border-color:var(--rust);box-shadow:0 0 0 2px rgba(196,85,45,.25)}
+.dk .lv{position:absolute;right:4px;top:2px;font-size:10px;color:var(--ink-2)}
+.dk .dot{position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 2px var(--paper)}
+.dk .dot.go{background:#4f9a3a}
+.dk .dot.buy{background:var(--gold)}
+.dk.locked{opacity:.45}
+.dk.sep{margin-left:6px}
+.dk.sep::before{content:'';position:absolute;left:-6px;top:10px;bottom:10px;width:1px;background:var(--line)}
+
+/* ---- panel */
+#panel{position:absolute;right:calc(10px + var(--sr));top:calc(62px + var(--st));bottom:calc(var(--dock) + 18px + var(--sb));width:380px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.ph h2{font-size:21px;flex:1;line-height:1.1}
+.ph small{display:block;font-family:var(--f-b);font-size:12px;color:var(--ink-2);font-weight:700}
+.ph .x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:20px;line-height:1;padding:0}
+#pBody{overflow-y:auto;padding:10px 14px 16px;flex:1;touch-action:pan-y;user-select:text}
+#pBody p{margin:6px 0;line-height:1.35;color:var(--ink-2);font-size:14px}
+.sec{margin:12px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:14px}
+.kv span:nth-child(2n){text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:8px;background:rgba(46,36,22,.14);overflow:hidden;margin:3px 0 6px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:8px;transition:width .25s}
+.bar.warn i{background:var(--rust)}
+.bar.gold i{background:linear-gradient(90deg,var(--gold),var(--rust))}
+.note{font-size:13px;color:var(--ink-2)}
+.warn{color:var(--rust)}
+.good{color:var(--green)}
+.box{background:rgba(255,255,255,.45);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:8px 0}
+.box.hot{border-color:var(--rust);background:#fbe3d6}
+.modes{display:flex;gap:4px;margin:8px 0}
+.modes button{flex:1;border:1px solid var(--line);background:var(--paper-2);border-radius:8px;padding:5px 0;font-size:13px}
+.modes button.on{background:var(--ink);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:16px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);color:var(--ink)}
+.btn:hover:not(:disabled){filter:brightness(1.05)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.go{background:var(--green);border-color:var(--green-2);color:#fff}
+.btn.buy{background:var(--gold);border-color:#b98e1e}
+.btn.wide{width:100%;flex-direction:column;gap:0;line-height:1.15}
+.btn.wide small{font-size:12px;font-weight:700;opacity:.8}
+.btn.sm{font-size:13px;padding:5px 10px;border-radius:9px}
+.btn.red{background:#e8b4a0;border-color:#c4552d}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ms{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.ms span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:rgba(255,255,255,.4)}
+.ms span.done{background:var(--green);color:#fff;border-color:var(--green-2)}
+.ms span.next{border-color:var(--rust);color:var(--rust)}
+.mgr{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center}
+.face{width:44px;height:44px;border-radius:50%;background:#e8b98f;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid var(--line);position:relative}
+.cd{position:relative;width:46px;height:46px}
+.cd svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.cd button{position:absolute;inset:4px;border-radius:50%;border:none;background:var(--gold);font-size:11px;padding:0;line-height:1.05}
+.cd button:disabled{background:var(--paper-3);opacity:1;color:var(--ink-2)}
+.list .it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.list .it:first-child{border-top:none}
+.list .it b{font-size:15px}
+.list .it small{grid-column:1;font-size:12.5px;color:var(--ink-2)}
+.list .it .btn{grid-row:1/3;grid-column:2}
+.tick{color:var(--green);font-size:20px}
+.jg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.jc{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12px;background:rgba(255,255,255,.4)}
+.jc.no{opacity:.45;filter:grayscale(1)}
+.jc i{display:block;font-style:normal;font-size:22px;line-height:1.2}
+.jc .rr{display:flex;justify-content:center;gap:4px;margin-top:3px}
+.jc .rr em{font-style:normal;font-size:10px;border-radius:6px;padding:0 4px;background:rgba(46,36,22,.1)}
+.jc .rr em.got{background:var(--gold)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl td{padding:4px 2px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.bn td{background:#fbe3d6}
+input[type=range]{width:100%;accent-color:var(--green)}
+textarea{width:100%;height:80px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fffaf0;resize:vertical;user-select:text}
+
+/* ---- cards (title, settings, welcome back) */
+.overlay{position:absolute;inset:0;overflow:auto;padding:max(14px,var(--st)) max(14px,var(--sr)) max(14px,var(--sb)) max(14px,var(--sl));display:flex;background:rgba(30,26,16,.45);touch-action:pan-y;pointer-events:auto}
+.card{margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.4);width:min(470px,100%)}
+.card p{margin:8px 0;line-height:1.4;color:var(--ink-2)}
+.card .head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.card .head h2{flex:1;font-size:24px}
+#title{background:linear-gradient(180deg,rgba(30,26,16,.15),rgba(30,26,16,.55))}
+#title h1{font-size:52px;line-height:1;color:var(--green-2);letter-spacing:-.01em}
+#title .sub{font-family:var(--f-d);font-size:18px;color:var(--ink-2);margin:4px 0 10px}
+.how{margin:8px 0;padding-left:20px;line-height:1.45;color:var(--ink-2);font-size:14.5px}
+.set{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--paper-2);border-radius:8px;padding:6px 0;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.big{font-family:var(--f-d);font-size:34px;color:var(--green-2)}
+
+/* ---- touch */
+#touch{display:none;position:absolute;right:calc(10px + var(--sr));top:calc(60px + var(--st));flex-direction:column;gap:8px}
+body.touch #touch{display:flex}
+.tb{width:46px;height:46px;border-radius:14px;border:2px solid rgba(255,255,255,.6);background:rgba(30,24,14,.5);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;pointer-events:auto;touch-action:none}
+.tb svg{width:22px;height:22px}
+#tChop{position:absolute;right:calc(14px + var(--sr));bottom:calc(var(--dock) + 26px + var(--sb));width:78px;height:78px;border-radius:50%;font-size:13px;letter-spacing:.04em;text-transform:uppercase;flex-direction:column;background:rgba(196,85,45,.8)}
+#tChop svg{width:28px;height:28px}
+body:not(.touch) #tChop{display:none}
+.tonly{display:none}
+body.touch .kbonly{display:none}
+body.touch .tonly{display:inline}
+
+#dev{position:absolute;left:calc(10px + var(--sl));bottom:calc(var(--dock) + 20px + var(--sb));background:rgba(20,20,20,.82);color:#fff;border-radius:10px;padding:8px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;max-width:280px;pointer-events:auto}
+#dev button{font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid #666;background:#333;color:#fff}
+#dev button.on{background:#7a5410}
+
+/* computers: a wide screen has room for everything */
+@media (max-width:1000px){#hObj{max-width:calc(100vw - 380px)}}
+/* phones upright: objective under the top row, panel is a sheet from the bottom */
+@media (orientation:portrait) and (max-width:760px){
+  :root{--dock:64px}
+  #hObj{top:calc(78px + var(--st));max-width:calc(100vw - 24px);font-size:14px}
+  #toasts{top:calc(134px + var(--st))}
+  #bLoc span{display:none}
+  #bLoc{width:40px;padding:0;justify-content:center}
+  #hCash{min-width:0}
+  #cash{font-size:22px}
+  #touch{top:calc(138px + var(--st))}
+  #panel{left:calc(6px + var(--sl));right:calc(6px + var(--sr));width:auto;top:auto;height:min(58vh,520px);bottom:calc(var(--dock) + 12px + var(--sb))}
+  body.panel #touch,body.panel #tChop,body.panel #hint{display:none}
+  .dk{width:54px;height:50px;font-size:10px}
+  .dk svg{width:21px;height:21px}
+  #dock{left:calc(6px + var(--sl));right:calc(6px + var(--sr));transform:none;max-width:none;bottom:calc(6px + var(--sb))}
+  #hint{font-size:14px;padding:7px 14px}
+  .set{grid-template-columns:110px 1fr}
+}
+/* phones sideways: short screen, panel on the right half */
+@media (orientation:landscape) and (max-height:480px){
+  :root{--dock:58px}
+  #hTop{top:calc(6px + var(--st))}
+  #hRight{top:calc(6px + var(--st))}
+  #hObj{top:calc(6px + var(--st));max-width:calc(100vw - 470px);font-size:13px;padding:4px 10px}
+  #cash{font-size:20px}
+  #hCash{padding:3px 10px 4px}
+  #bLoc span{display:none}
+  #bLoc{width:40px;padding:0;justify-content:center}
+  #toasts{top:calc(52px + var(--st))}
+  #touch{top:calc(54px + var(--st));flex-direction:row;flex-wrap:wrap;width:100px;justify-content:flex-end}
+  #touch .tb{width:44px;height:44px}
+  #panel{top:calc(52px + var(--st));bottom:calc(var(--dock) + 10px + var(--sb));width:min(400px,48vw)}
+  body.panel #touch,body.panel #tChop{display:none}
+  .dk{width:52px;height:46px;font-size:10px}
+  .dk svg{width:20px;height:20px}
+  #dock{bottom:calc(4px + var(--sb));padding:3px}
+  #hint{font-size:13px;padding:6px 12px;bottom:calc(var(--dock) + 10px + var(--sb))}
+  body.panel #hint{right:calc(min(400px,48vw) + 20px);left:auto;transform:none}
+  #tChop{width:66px;height:66px;bottom:calc(var(--dock) + 14px + var(--sb))}
+  .card{padding:12px 16px}
+  #title h1{font-size:38px}
+  #title .card{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.toast,.float,#cash.pop,#hObj.done{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="The forest camp"></canvas>
+  <div id="hud">
+    <div id="floats" data-noi18n></div>
+    <div id="hTop">
+      <div class="chip" id="hCash" data-noi18n><b id="cash" class="num">$0</b><small id="inc" class="num">$0.00 a second</small></div>
+      <div id="boosts" data-noi18n></div>
+    </div>
+    <div class="chip" id="hObj" data-noi18n><span class="tag" id="objTag">Next</span><span id="objT"></span><small id="objR"></small></div>
+    <div id="hRight">
+      <button class="chip" id="bLoc" type="button" title="Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span id="locN" data-noi18n>Pinewood Valley</span></button>
+      <button class="rb" id="bShop" data-tycoon-shop hidden type="button" title="Shop" aria-label="Shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg></button>
+      <button class="rb" id="bSound" type="button" title="Sound on or off" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button>
+      <button class="rb" id="bSet" type="button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+      <a class="rb" id="bBack" href="../" title="Back to the Back Room" aria-label="Back to the Back Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    </div>
+    <div id="toasts" data-noi18n></div>
+    <div id="sel" hidden data-noi18n></div>
+    <div id="hint" data-noi18n></div>
+    <nav id="dock" aria-label="Departments"></nav>
+    <aside id="panel" hidden>
+      <div class="ph"><h2 id="pTitle" data-noi18n></h2><button class="x" id="pClose" type="button" aria-label="Close">×</button></div>
+      <div id="pBody" data-noi18n></div>
+    </aside>
+    <div id="touch">
+      <button class="tb" id="tRotL" type="button" aria-label="Turn left" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 108-8H8"/><path d="M10 1L7 4l3 3"/></svg></button>
+      <button class="tb" id="tRotR" type="button" aria-label="Turn right" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 11-8-8h4"/><path d="M14 1l3 3-3 3"/></svg></button>
+      <button class="tb" id="tZin" type="button" aria-label="Zoom in" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="tb" id="tZout" type="button" aria-label="Zoom out" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      <button class="tb" id="tHome" type="button" aria-label="Back to the camp" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+    </div>
+    <button class="tb" id="tChop" type="button" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 4l6 6-3 3-6-6z"/><path d="M12 9L3 18l3 3 9-9"/></svg><span id="tChopL">Chop</span></button>
+    <div id="dev" hidden data-noi18n></div>
+  </div>
+
+  <div class="overlay" id="title">
+    <div class="card">
+      <h1>Heartwood</h1>
+      <div class="sub">A forestry tycoon</div>
+      <p>Start with one axe and one pine tree. Chop it, sell the logs, hire a crew, and grow a timber company that runs itself: lumberjacks, trucks, a sawmill and a workshop, over three forests.</p>
+      <ol class="how">
+        <li><span class="kbonly">Click</span><span class="tonly">Tap</span> a tree to walk over and chop it. Hold to keep chopping.</li>
+        <li>Pick up the logs and take them to the yard to sell them.</li>
+        <li>Spend the money on the dock at the bottom: crews, haulage, the sawmill. The red dot shows what's holding the camp back.</li>
+        <li class="kbonly">Drag to move the camera, right-drag or Q and E to turn it, the wheel to zoom.</li>
+      </ol>
+      <div class="row" style="margin-top:12px"><button class="btn go" id="play" type="button" style="font-size:19px;padding:11px 22px">Start</button><div data-lang-toggle></div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="welcome" hidden>
+    <div class="card">
+      <div class="head"><h2>Welcome back</h2></div>
+      <div id="wBody" data-noi18n></div>
+      <div class="row" style="margin-top:12px"><button class="btn go" id="wOk" type="button">Collect</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="settings" hidden>
+    <div class="card">
+      <div class="head"><h2>Settings</h2><button class="btn sm" id="sClose" type="button">Done</button></div>
+      <div class="set"><span>Graphics</span><div class="seg" id="sQ"><button type="button" data-q="low">Low</button><button type="button" data-q="medium">Medium</button><button type="button" data-q="high">High</button></div></div>
+      <label class="set"><span>Sound effects</span><input id="sSfx" type="range" min="0" max="1" step="0.05"></label>
+      <label class="set"><span>Music</span><input id="sMus" type="range" min="0" max="1" step="0.05"></label>
+      <div class="set"><span>Big numbers</span><div class="seg" id="sNum"><button type="button" data-n="0">1.5M</button><button type="button" data-n="1">1.5e6</button></div></div>
+      <div class="set"><span>Language</span><div data-lang-toggle></div></div>
+      <p class="sec">Save</p>
+      <p class="note">Your camp saves itself every few seconds in this browser. Copy the save text to keep it or move it to another browser.</p>
+      <div class="row"><button class="btn sm" id="sExport" type="button">Copy save text</button><button class="btn sm" id="sImport" type="button">Load save text</button><button class="btn sm" id="sFull" type="button">Full screen</button></div>
+      <textarea id="sText" hidden spellcheck="false" aria-label="Save text"></textarea>
+      <div class="row" id="sImpRow" hidden style="margin-top:6px"><button class="btn sm go" id="sImpGo" type="button">Load this save</button><span class="note" id="sImpMsg" data-noi18n></span></div>
+      <p class="sec">Start over</p>
+      <div class="row"><button class="btn sm red" id="sReset" type="button">Reset everything</button><span class="note" id="sResetMsg" data-noi18n></span></div>
+    </div>
+  </div>
+</div>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="../tycoon.js"></script>
+<script src="../wallet.js"></script>
+<script src="../tycoon-shop.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/models.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

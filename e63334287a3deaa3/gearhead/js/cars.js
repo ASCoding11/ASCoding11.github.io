@@ -1,0 +1,242 @@
+/* Gearhead cars and people: the driving model, and the life of the lot (customer cars, staff, buyers).
+   GH.Cars.step(state, stats, input, dt, world) is plain maths (node can run it to time the race courses):
+     state { x, z, yaw, vx, vz, steer, yawRate, rpm, gear, braking, slip }; forward is (sin yaw, cos yaw).
+     stats come from core.driveStats(uid) (top in m/s before SCALE). input { thr -1..1, steer -1..1 (right +), hand }.
+   GH.Cars.Life(world, scene, core) draws what core.S says: each customer car drives in from the road, waits in the
+   queue, pulls into its bay, and leaves; mechanics stand at their bays and work; buyers look at display cars. */
+(function (root) {
+  'use strict';
+  var GH = root.GH = root.GH || {};
+  var Cars = GH.Cars = {};
+  var SCALE = Cars.SCALE = 0.75;   // driveStats top speed -> world speed (the town is small)
+
+  Cars.newState = function (x, z, yaw) { return { x: x, z: z, yaw: yaw || 0, vx: 0, vz: 0, steer: 0, yawRate: 0, rpm: 0, gear: 1, braking: false, slip: 0, impact: 0, roll: 0, pitch: 0, speed: 0 }; };
+  Cars.step = function (s, st, inp, dt, world) {
+    var fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), rx = -fz, rz = fx;
+    var f = s.vx * fx + s.vz * fz, l = s.vx * rx + s.vz * rz;
+    var road = !world || world.isRoad(s.x, s.z) || world.onLot(s.x, s.z);
+    var top = st.top * SCALE * (road ? 1 : 0.45 + 0.5 * st.off), grip = st.grip * (road ? 1 : 0.8);
+    var thr = inp.thr || 0, f0 = f;
+    s.braking = false;
+    if (thr > 0) {
+      if (f < -0.5) { f = Math.min(0, f + st.brake * thr * dt); s.braking = true; }
+      else { var k = Math.max(0, 1 - (f / top) * (f / top)); f += st.acc * thr * (0.35 + 0.65 * k) * dt * (f < top ? 1 : 0); }
+    } else if (thr < 0) {
+      if (f > 0.5) { f = Math.max(0, f + st.brake * thr * dt); s.braking = true; }
+      else f = Math.max(-top * 0.3, f + st.acc * 0.6 * thr * dt);
+    } else {
+      var drag = (1.0 + 0.004 * f * f) * dt; f = Math.abs(f) <= drag ? 0 : f - Math.sign(f) * drag;
+    }
+    if (f > top) f -= (f - top) * Math.min(1, 2 * dt);
+    if (inp.hand) { var hb = st.brake * 0.45 * dt; f = Math.abs(f) <= hb ? 0 : f - Math.sign(f) * hb; s.braking = true; grip *= 0.32; }
+    s.steer += ((inp.steer || 0) - s.steer) * Math.min(1, dt * 7);
+    var speed = Math.abs(f), maxYaw = 1.75 * st.hand;
+    var yr = -s.steer * maxYaw * Math.min(1, speed / 5) / (1 + speed / (st.top * SCALE) * 0.55) * (f >= 0 ? 1 : -1);
+    // grip limit: past it the car slides (understeer) instead of turning harder
+    var need = Math.abs(f * yr), lim = grip * 15;
+    if (need > lim && !inp.hand) yr *= lim / need;
+    s.yawRate = yr; s.yaw += yr * dt;
+    l *= Math.exp(-grip * 9 * dt);
+    if (inp.hand) l -= f * yr * 0.35 * dt * 4;
+    s.slip = Math.abs(l);
+    fx = Math.sin(s.yaw); fz = Math.cos(s.yaw); rx = -fz; rz = fx;
+    s.vx = fx * f + rx * l; s.vz = fz * f + rz * l;
+    s.x += s.vx * dt; s.z += s.vz * dt;
+    s.impact = 0;
+    if (world) {   // three circles along the car
+      var len = st.len || 4.4, r = (st.wid || 1.9) / 2 + 0.05;
+      for (var i = -1; i <= 1; i++) {
+        var o = i * (len / 2 - r) * 0.95, px = s.x + fx * o, pz = s.z + fz * o;
+        var c = world.collide(px, pz, r, s.extra);
+        if (c.hit) {
+          s.x += c.x - px; s.z += c.z - pz;
+          var vn = s.vx * c.nx + s.vz * c.nz;
+          if (vn < 0) { s.vx -= c.nx * vn * 1.25; s.vz -= c.nz * vn * 1.25; s.impact = Math.max(s.impact, -vn); s.vx *= 0.9; s.vz *= 0.9; }
+        }
+      }
+    }
+    s.speed = s.vx * fx + s.vz * fz;
+    // engine: five gears over the top speed
+    var tf = Math.min(0.999, Math.abs(s.speed) / (st.top * SCALE));
+    s.gear = 1 + Math.floor(tf * 5); s.rpm = 0.22 + 0.78 * ((tf * 5) % 1) * (0.6 + 0.4 * Math.abs(thr));
+    if (Math.abs(s.speed) < 0.5) s.rpm = 0.18 + 0.4 * Math.abs(thr);
+    // body roll and pitch for the look
+    s.roll += ((-s.speed * yr * 0.012) - s.roll) * Math.min(1, dt * 6);
+    s.pitch += (((s.speed - f0) / Math.max(dt, 1e-3) * -0.004) - s.pitch) * Math.min(1, dt * 5);
+    s.roll = Math.max(-0.1, Math.min(0.1, s.roll)); s.pitch = Math.max(-0.06, Math.min(0.06, s.pitch));
+    return s;
+  };
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = Cars; return; }
+
+  // ======================================================================================================
+  // The life of the lot (browser only)
+  var D = GH.DATA, M = GH.models;
+  var ENTRY = [{ x: 64, z: 45 }, { x: 28, z: 45 }, { x: 28, z: 0 }], AISLE = 0, FRONT = -18;
+  Cars.Life = function (world, scene, core) {
+    var L = world.L, LF = {}, vis = {}, leaving = [], people = {}, disp = {}, gal = {}, restoCar = null, restoKey = '', studio = null;
+    var root = new THREE.Group(); scene.add(root);
+    LF.root = root;
+
+    // ---- customer cars
+    function routeTo(v, to, from) {
+      var p = [], x = v.x, z = v.z;
+      if (from === 'road') p = ENTRY.slice();
+      else if (from === 'queue') p.push({ x: x, z: AISLE });
+      else if (from === 'bay') p.push({ x: x, z: FRONT });
+      if (to.kind === 'queue') { if (from !== 'queue' || Math.abs(x - to.x) > 0.5) p.push({ x: to.x, z: AISLE }); p.push({ x: to.x, z: to.z }); }
+      else if (to.kind === 'bay') { if (from !== 'bay') { p.push({ x: 28, z: AISLE }, { x: 28, z: FRONT }); } p.push({ x: to.x, z: FRONT }, { x: to.x, z: to.z }); }
+      else if (to.kind === 'exit') { p.push({ x: 24, z: FRONT }, { x: 24, z: 51 }, { x: -280, z: 51 }); }
+      v.path = p; v.face = to.face;
+    }
+    function targetOf(c, qi) {
+      if (c.st === 'arrive' || c.st === 'wait') { var q = L.QUEUE[Math.min(qi, L.QUEUE.length - 1)]; return { kind: 'queue', x: q.x, z: q.z, face: q.z < 0 ? Math.PI : 0, key: 'q' + qi }; }
+      if (c.st === 'bay' || c.st === 'pay') { var b = L.BAYS[c.bay] || L.BAYS[0]; return { kind: 'bay', x: b.x, z: b.z, face: Math.PI, key: 'b' + c.bay }; }
+      return { kind: 'exit', key: 'x' };
+    }
+    function placeAt(v, t) { v.x = t.x; v.z = t.z; v.yaw = t.face || 0; v.path = []; v.where = t.kind; v.key = t.key || ''; v.dest = t; }
+    LF.sync = function (dt, first) {
+      var S = core.S, qi = 0, seen = {};
+      S.cust.forEach(function (c) {
+        seen[c.id] = 1;
+        var t = targetOf(c, (c.st === 'arrive' || c.st === 'wait') ? qi++ : 0), v = vis[c.id];
+        if (!v) {
+          v = vis[c.id] = { id: c.id, g: M.car(c.model, {}, { colour: c.col }), x: 0, z: 0, yaw: 0, path: [], key: '', where: 'road', spin: 0, sp: 0 };
+          root.add(v.g);
+          if (first || c.st !== 'arrive') placeAt(v, t.kind === 'exit' ? { x: 24, z: FRONT, kind: 'bay' } : t);
+          else { v.x = ENTRY[0].x; v.z = ENTRY[0].z; v.yaw = -Math.PI / 2; v.where = 'road'; }
+          if (c.vip) { var tag = M.label(256, 96, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 20); x.fillStyle = '#d8b04a'; x.fill(); x.fillStyle = '#1d2b44'; x.font = '900 52px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('VIP', w / 2, 66); }); tag.scale.set(1.6, 0.6, 1); tag.position.y = 2.6; v.g.add(tag); }
+        }
+        if (t.key !== v.key) { var from = v.where; v.key = t.key; if (!(from === 'queue' && t.kind === 'queue' && v.path.length === 0 && Math.abs(v.x - t.x) < 0.1 && Math.abs(v.z - t.z) < 0.1)) routeTo(v, t, from); v.where = t.kind === 'exit' ? 'exit' : t.kind; v.dest = t; }
+        v.c = c;
+      });
+      for (var id in vis) if (!seen[id]) { var v = vis[id]; if (v.where !== 'exit') { routeTo(v, { kind: 'exit' }, v.where); v.where = 'exit'; } leaving.push(v); delete vis[id]; }
+      function move(v) {
+        if (v.path.length) {
+          var p = v.path[0], dx = p.x - v.x, dz = p.z - v.z, d = Math.sqrt(dx * dx + dz * dz);
+          var rest = d; for (var i = 1; i < v.path.length; i++) rest += Math.hypot(v.path[i].x - v.path[i - 1].x, v.path[i].z - v.path[i - 1].z);
+          var want = v.where === 'exit' ? 13 : Math.max(7, Math.min(22, rest / 3));
+          if (v.path.length === 1 && v.where !== 'exit') want = Math.min(want, 2 + d * 1.5);
+          v.sp += (want - v.sp) * Math.min(1, dt * 3);
+          var step = Math.min(d, v.sp * dt);
+          if (d > 0.05) { var ty = Math.atan2(dx, dz), dy = ty - v.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; v.yaw += dy * Math.min(1, dt * 7); v.x += dx / d * step; v.z += dz / d * step; v.spin = step; v.steer = Math.max(-1, Math.min(1, dy)); }
+          if (d - step < 0.05) v.path.shift();
+        } else {
+          v.sp = 0; v.spin = 0; v.steer = 0;
+          if (v.dest && v.dest.face != null) { var dy2 = v.dest.face - v.yaw; while (dy2 > Math.PI) dy2 -= Math.PI * 2; while (dy2 < -Math.PI) dy2 += Math.PI * 2; v.yaw += dy2 * Math.min(1, dt * 4); }
+        }
+        v.g.position.set(v.x, v.lift || 0, v.z); v.g.rotation.y = v.yaw;
+        M.animateCar(v.g, v.spin, v.steer || 0, 0, 0, v.path.length && v.sp < 3);
+      }
+      for (id in vis) move(vis[id]);
+      leaving = leaving.filter(function (v) { move(v); if (!v.path.length) { root.remove(v.g); return false; } return true; });
+      // the lift raises the car in bay 0 while it's worked
+      var b0 = core.bayList()[0];
+      for (id in vis) { var vv = vis[id], target = core.has('lift') && vv.c && vv.c.st === 'bay' && vv.c.bay === 0 && !vv.path.length && vv.c.work > 0 ? 0.7 : 0; vv.lift = (vv.lift || 0) + (target - (vv.lift || 0)) * Math.min(1, dt * 2); }
+      void b0;
+    };
+    LF.arrived = function (bay) { for (var id in vis) { var v = vis[id]; if (v.c && v.c.st === 'bay' && v.c.bay === bay) return !v.path.length; } return false; };
+    LF.carCircles = function () { var out = []; for (var id in vis) { var v = vis[id]; out.push({ x: v.x + Math.sin(v.yaw) * 1.1, z: v.z + Math.cos(v.yaw) * 1.1, r: 1.0 }, { x: v.x - Math.sin(v.yaw) * 1.1, z: v.z - Math.cos(v.yaw) * 1.1, r: 1.0 }); } return out; };
+    LF.carOf = function (custId) { return vis[custId]; };
+
+    // ---- people
+    function person(key, kind, seed) {
+      var p = people[key];
+      if (!p) { p = people[key] = { g: M.person(kind, seed), x: 0, z: 0, yaw: 0, ph: Math.random() * 6, tx: null, tz: null, work: false, born: true }; root.add(p.g); }
+      p.used = true; return p;
+    }
+    function walkTo(p, x, z, dt, faceX, faceZ) {
+      if (p.born) { p.x = x; p.z = z; p.born = false; world.puff(x, 0.4, z, 6, 0xffffff, 1.2); }
+      var dx = x - p.x, dz = z - p.z, d = Math.sqrt(dx * dx + dz * dz), sp = 3.5;
+      if (d > 0.1) { var st = Math.min(d, sp * dt); p.x += dx / d * st; p.z += dz / d * st; p.yaw = Math.atan2(dx, dz); p.moving = 1; }
+      else { p.moving = Math.max(0, (p.moving || 0) - dt * 4); if (faceX != null) p.yaw = Math.atan2(faceX - p.x, faceZ - p.z); }
+    }
+    function draw(p, dt) {
+      p.ph += dt * (p.moving > 0.5 ? 9 : p.work ? 6 : 2);
+      p.g.position.set(p.x, 0, p.z); p.g.rotation.y = p.yaw;
+      M.animatePerson(p.g, p.ph, p.moving > 0.5 ? 1 : 0, p.work);
+    }
+    LF.people = function (dt) {
+      var S = core.S, k;
+      for (k in people) people[k].used = false;
+      // mechanics at their bays
+      var bl = core.bayList();
+      bl.forEach(function (b) {
+        if (!b.staffed) return;
+        var p = person('m' + b.i, 'mechanic'), bay = L.BAYS[b.i], working = !!(b.cust && b.cust.t > 1.2 && LF.arrived(b.i));
+        var side = b.cust ? (b.cust.job === 'tire' ? -1.6 : 1.6) : 2.6;
+        walkTo(p, bay.x + side, bay.z + (working ? 1.4 : 4.5), dt, bay.x, bay.z); p.work = working && p.moving < 0.5;
+      });
+      // salespeople by the desk, or with a buyer
+      var deals = S.buyers.filter(function (b) { return b.st === 'deal'; });
+      for (var i = 0; i < S.staff.sales; i++) {
+        var p = person('s' + i, 'sales'), b = deals[i], spot = b ? dispSpot(b.uid) : null;
+        if (spot) walkTo(p, spot.x + 2.2, spot.z + 2, dt, spot.x, spot.z); else walkTo(p, L.DESK.x - 2 + i * 1.5, L.DESK.z + 1.4, dt, L.DESK.x, L.DESK.z + 6);
+        p.work = !!spot && p.moving < 0.5;
+      }
+      // buyers by the cars they like
+      S.buyers.forEach(function (b) {
+        var spot = dispSpot(b.uid); if (!spot) return;
+        var p = person('b' + b.id, 'buyer', b.id); walkTo(p, spot.x - 2.4, spot.z + 2.2, dt, spot.x, spot.z); p.work = false;
+        p.buyer = b.id; p.ready = b.t >= 2;
+      });
+      // restorers round the restoration car
+      if (core.has('resto')) for (i = 0; i < S.staff.restorer; i++) { var r = person('r' + i, 'restorer'), a = i / 4 * Math.PI * 2 + 0.6; walkTo(r, L.RESTO.x + Math.cos(a) * 3, L.RESTO.z + Math.sin(a) * 3.4, dt, L.RESTO.x, L.RESTO.z); r.work = !!S.resto && !core.restoreReady() && r.moving < 0.5; }
+      if (core.has('parts')) for (i = 0; i < S.staff.factory; i++) { var f = person('f' + i, 'factory'); walkTo(f, -150 - 12 + i * 4, -10 + 12.5, dt, -150 - 12 + i * 4, -10); f.work = S.kits < 20; }
+      // gallery visitors
+      var nGal = core.allCars().filter(function (c) { return c.gal; }).length;
+      for (i = 0; i < Math.min(5, nGal); i++) {
+        var v = person('v' + i, 'visitor', i * 37 + 5);
+        if (v.tx == null || Math.hypot(v.tx - v.x, v.tz - v.z) < 0.2) { var gs = L.GAL[Math.floor(Math.random() * Math.min(6, nGal))]; v.tx = gs.x + (Math.random() - 0.5) * 5; v.tz = gs.z + 2.8; v.wait = 2 + Math.random() * 4; }
+        if ((v.wait -= dt) <= 0) walkTo(v, v.tx, v.tz, dt); else walkTo(v, v.x, v.z, dt);
+      }
+      for (k in people) { var q = people[k]; if (!q.used) { world.puff(q.x, 0.4, q.z, 4, 0xffffff, 1); root.remove(q.g); delete people[k]; } else draw(q, dt); }
+    };
+    LF.buyerNear = function (x, z, r) {
+      var best = null, bd = r * r;
+      for (var k in people) { var p = people[k]; if (p.buyer == null) continue; var d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z); if (d < bd) { bd = d; best = p; } }
+      return best;
+    };
+    LF.peopleCircles = function () { var out = []; for (var k in people) out.push({ x: people[k].x, z: people[k].z, r: 0.35 }); return out; };
+
+    // ---- display, gallery and restoration cars
+    function dispSpot(uid) { var i = core.S.stock.findIndex(function (c) { return c.uid === uid; }); return i >= 0 && i < core.displays() ? L.DISP[i] : null; }
+    LF.dispSpot = dispSpot;
+    function keyOf(c) { return c.uid + ':' + c.id + ':' + JSON.stringify(c.c); }
+    LF.statics = function (t) {
+      var S = core.S, want = {};
+      S.stock.slice(0, core.displays()).forEach(function (c, i) {
+        var k = 'd' + i + keyOf(c); want[k] = 1;
+        if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.DISP[i]; g.position.set(p.x, i >= 2 && i < 6 ? 0.3 : 0, p.z); g.rotation.y = i < 2 || i >= 6 ? 0.35 : -0.35; root.add(g); disp[k] = g; world.puff(p.x, 0.5, p.z, 8, 0xffffff, 3); }
+      });
+      core.allCars().filter(function (c) { return c.gal; }).slice(0, core.gallerySpots()).forEach(function (c, i) {
+        var k = 'g' + i + keyOf(c); want[k] = 1;
+        if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.GAL[i]; g.position.set(p.x, (p.y || 0) + 0.3, p.z); g.rotation.y = p.yaw != null ? p.yaw : 0.5; root.add(g); disp[k] = g; }
+      });
+      for (var k in disp) if (!want[k]) { root.remove(disp[k]); delete disp[k]; }
+      for (k in disp) if (k[0] === 'g' && +k.split(':')[0].slice(1) < 6) disp[k].rotation.y = 0.5 + Math.sin(t * 0.3 + k.length) * 0.4;
+      // the car being restored: its look follows the stage
+      var r = S.resto, rk = r ? r.uid + ':' + r.stage : '';
+      if (rk !== restoKey) {
+        if (restoCar) root.remove(restoCar);
+        restoCar = null; restoKey = rk;
+        if (r) {
+          var st = r.stage, cols = ['#6e5640', '#9a6a46', '#a8aeb4', '#a8aeb4'], looks = { finish: st < 4 ? 2 : 0, wheels: st >= 3 ? 1 : 0 };
+          restoCar = M.car(r.id, looks, st < 4 ? { colour: cols[st] } : {});
+          if (st < 3) restoCar.userData.wheels.forEach(function (w) { w.spin.scale.set(1, 0.82, 0.82); w.spin.position.y = -0.05; });
+          if (st === 0) restoCar.userData.body.rotation.z = 0.04;
+          restoCar.position.set(L.RESTO.x, 0.12, L.RESTO.z); restoCar.rotation.y = 0.2; root.add(restoCar);
+          world.puff(L.RESTO.x, 0.8, L.RESTO.z, st ? 14 : 4, st === 4 ? 0xff7a1a : 0xffffff, 4);
+        }
+      }
+      if (studio) studio.rotation.y = t * 0.4;
+    };
+    LF.studioCar = function (c) {
+      if (studio) { root.remove(studio); studio = null; }
+      if (!c) return;
+      studio = M.car(c.id, c.c); studio.position.set(L.STUDIO.x, 0.32, L.STUDIO.z); root.add(studio);
+    };
+    LF.update = function (dt, t, first) { LF.sync(dt, first); LF.people(dt); LF.statics(t); };
+    return LF;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

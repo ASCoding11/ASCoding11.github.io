@@ -1,0 +1,281 @@
+/* Gearhead models: every car, person and prop is built here from simple shapes, in code (no model files).
+   GH.models.car(id, looks)  a car group facing +z, with .wheels (front two steer), .body (rolls), .brake (lights)
+   GH.models.person(kind)    a blocky person with .parts for walking and working animations
+   plus props (tree, lamp, bench, cone, tire stack, toolbox, label sprites). Geometry and materials are cached and
+   shared, so a hundred customer cars cost a few dozen materials. */
+(function () {
+  'use strict';
+  var GH = window.GH, D = GH.DATA;
+  var M = GH.models = {};
+  var geoC = {}, matC = {};
+
+  // ---------- materials (cached by key)
+  function mat(key, make) { return matC[key] || (matC[key] = make()); }
+  function std(col, rough, metal, extra) {
+    var k = 's' + col + '|' + rough + '|' + metal + (extra ? JSON.stringify(extra) : '');
+    return mat(k, function () { var m = new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: rough == null ? 0.7 : rough, metalness: metal || 0 }, extra || {})); return m; });
+  }
+  M.std = std;
+  var FIN = [{ r: 0.28, m: 0.15 }, { r: 0.32, m: 0.55 }, { r: 0.82, m: 0.02 }, { r: 0.2, m: 0.35 }];   // gloss, metallic, matte, pearl
+  function paintMat(col, finish) { var f = FIN[finish || 0] || FIN[0]; return std(col, f.r, f.m, finish === 3 ? { emissive: 0x222018 } : null); }
+  M.paintMat = paintMat;
+  var glass = function (tint) { return mat('glass' + tint, function () { return new THREE.MeshStandardMaterial({ color: [0x2a3d52, 0x1d2a38, 0x0c1118][tint || 0], roughness: 0.08, metalness: 0.6 }); }); };
+  var dark = std(0x1c1f24, 0.85, 0), tire = std(0x18191c, 0.92, 0), chrome = std(0xdfe5ec, 0.18, 0.95), grey = std(0x8d939b, 0.5, 0.6);
+  var lightF = mat('lf', function () { return new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xfff0c0, emissiveIntensity: 0.6 }); });
+  M.tailMat = function () { return new THREE.MeshStandardMaterial({ color: 0x7a1015, emissive: 0xff2020, emissiveIntensity: 0.35 }); };
+
+  // ---------- car bodies: a side outline extruded across the width (x = length, forward +x before turning)
+  /* L length, W width, clr bottom of the body, hood/belt/deck heights, roof height, nose and tail set-backs,
+     cab: [windscreen base x, roof front x, roof back x, rear window base x], wr wheel radius, wb wheel x (front, rear) */
+  var B = {
+    hatch: { L: 3.7, W: 1.68, clr: 0.32, nose: 0.25, noseH: 0.62, hood: 0.92, belt: 0.98, deck: 1.0, tail: 0.05, tailH: 0.55, roof: 1.58, cab: [0.75, 0.15, -1.55, -1.78], wr: 0.3, wb: [1.22, -1.22], old: true },
+    compact: { L: 3.6, W: 1.7, clr: 0.3, nose: 0.45, noseH: 0.55, hood: 0.88, belt: 0.95, deck: 0.98, tail: 0.25, tailH: 0.5, roof: 1.5, cab: [0.85, 0.05, -1.15, -1.6], wr: 0.3, wb: [1.18, -1.18] },
+    pickup: { L: 5.2, W: 1.95, clr: 0.5, nose: 0.2, noseH: 0.95, hood: 1.25, belt: 1.3, deck: 1.25, tail: 0.02, tailH: 0.9, roof: 1.98, cab: [1.05, 0.5, -0.45, -0.6], wr: 0.42, wb: [1.65, -1.55], bed: true },
+    sedan: { L: 4.6, W: 1.8, clr: 0.3, nose: 0.4, noseH: 0.55, hood: 0.9, belt: 0.96, deck: 0.98, tail: 0.3, tailH: 0.55, roof: 1.46, cab: [0.85, 0.1, -1.0, -1.5], wr: 0.32, wb: [1.4, -1.35] },
+    hothatch: { L: 3.95, W: 1.8, clr: 0.24, nose: 0.4, noseH: 0.48, hood: 0.84, belt: 0.9, deck: 0.94, tail: 0.12, tailH: 0.5, roof: 1.4, cab: [0.7, 0.0, -1.3, -1.72], wr: 0.34, wb: [1.28, -1.25], lip: true },
+    suv: { L: 4.5, W: 1.9, clr: 0.48, nose: 0.3, noseH: 0.8, hood: 1.12, belt: 1.18, deck: 1.18, tail: 0.1, tailH: 0.75, roof: 1.78, cab: [0.95, 0.35, -1.7, -1.95], wr: 0.38, wb: [1.4, -1.35], rails: true },
+    coupe: { L: 4.4, W: 1.85, clr: 0.24, nose: 0.55, noseH: 0.42, hood: 0.78, belt: 0.82, deck: 0.86, tail: 0.25, tailH: 0.52, roof: 1.28, cab: [0.55, -0.25, -0.75, -1.65], wr: 0.33, wb: [1.4, -1.32] },
+    muscle: { L: 4.85, W: 1.95, clr: 0.28, nose: 0.15, noseH: 0.7, hood: 0.92, belt: 0.95, deck: 0.98, tail: 0.1, tailH: 0.65, roof: 1.32, cab: [0.15, -0.4, -1.1, -1.75], wr: 0.36, wb: [1.55, -1.45], scoop: true },
+    offroad: { L: 4.3, W: 2.0, clr: 0.62, nose: 0.1, noseH: 1.05, hood: 1.3, belt: 1.32, deck: 1.32, tail: 0.02, tailH: 1.0, roof: 2.0, cab: [0.75, 0.55, -1.75, -1.85], wr: 0.46, wb: [1.4, -1.35], spare: true, lights: true },
+    exec: { L: 5.1, W: 1.95, clr: 0.3, nose: 0.35, noseH: 0.62, hood: 0.96, belt: 1.02, deck: 1.02, tail: 0.3, tailH: 0.6, roof: 1.5, cab: [0.9, 0.15, -1.2, -1.7], wr: 0.35, wb: [1.6, -1.55], chromeLine: true },
+    gt: { L: 4.75, W: 1.95, clr: 0.26, nose: 0.6, noseH: 0.45, hood: 0.82, belt: 0.86, deck: 0.9, tail: 0.3, tailH: 0.55, roof: 1.3, cab: [0.25, -0.5, -1.0, -1.85], wr: 0.35, wb: [1.55, -1.45] },
+    convertible: { L: 4.5, W: 1.9, clr: 0.26, nose: 0.55, noseH: 0.45, hood: 0.82, belt: 0.86, deck: 0.88, tail: 0.3, tailH: 0.55, roof: 1.2, cab: [0.45, 0.2, -0.6, -0.9], wr: 0.34, wb: [1.45, -1.38], open: true },
+    super: { L: 4.5, W: 2.02, clr: 0.2, nose: 0.8, noseH: 0.36, hood: 0.66, belt: 0.72, deck: 0.92, tail: 0.15, tailH: 0.62, roof: 1.15, cab: [0.75, 0.0, -0.9, -1.95], wr: 0.35, wb: [1.45, -1.4], wing: true, intakes: true },
+    hyper: { L: 4.75, W: 2.06, clr: 0.18, nose: 0.95, noseH: 0.32, hood: 0.6, belt: 0.66, deck: 0.86, tail: 0.1, tailH: 0.7, roof: 1.1, cab: [0.85, 0.15, -0.65, -1.9], wr: 0.36, wb: [1.55, -1.45], wing: 2, fin: true, intakes: true },
+    concept: { L: 4.9, W: 2.0, clr: 0.22, nose: 1.1, noseH: 0.3, hood: 0.55, belt: 0.6, deck: 0.7, tail: 0.6, tailH: 0.55, roof: 1.05, cab: [1.1, 0.3, -0.7, -1.95], wr: 0.36, wb: [1.6, -1.5], glow: true, covers: true },
+    founder: { L: 4.8, W: 2.04, clr: 0.22, nose: 0.85, noseH: 0.38, hood: 0.7, belt: 0.74, deck: 0.88, tail: 0.2, tailH: 0.66, roof: 1.18, cab: [0.6, -0.1, -0.85, -1.9], wr: 0.36, wb: [1.55, -1.45], twinFin: true, wing: true }
+  };
+  M.BODIES = B;
+
+  function extrude(points, depth, bevel) {
+    var s = new THREE.Shape();
+    s.moveTo(points[0][0], points[0][1]);
+    for (var i = 1; i < points.length; i++) s.lineTo(points[i][0], points[i][1]);
+    s.closePath();
+    var bv = bevel || 0.06;
+    var g = new THREE.ExtrudeGeometry(s, { depth: depth - bv * 2, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 2, curveSegments: 4 });
+    g.translate(0, 0, -(depth - bv * 2) / 2);
+    g.computeVertexNormals();
+    return g;
+  }
+  function bodyGeo(type) {
+    var k = 'body' + type; if (geoC[k]) return geoC[k];
+    var b = B[type], h = b.L / 2, wf = b.wb[0], wr = b.wb[1], r = b.wr + 0.05;
+    // lower body with two wheel arches cut out as notches
+    var p = [[-h, b.clr + 0.08], [wr - r, b.clr + 0.08], [wr - r * 0.7, b.clr + r * 0.75], [wr, b.clr + r * 0.95], [wr + r * 0.7, b.clr + r * 0.75], [wr + r, b.clr + 0.08],
+      [wf - r, b.clr + 0.08], [wf - r * 0.7, b.clr + r * 0.75], [wf, b.clr + r * 0.95], [wf + r * 0.7, b.clr + r * 0.75], [wf + r, b.clr + 0.08],
+      [h, b.clr + 0.08], [h, b.noseH], [h - b.nose, b.hood], [b.cab[0], b.belt], [b.cab[3], b.belt], [-h + b.tail, b.deck], [-h, b.tailH]];
+    return (geoC[k] = extrude(p, b.W, 0.07));
+  }
+  function cabGeo(type) {
+    var k = 'cab' + type; if (geoC[k]) return geoC[k];
+    var b = B[type], c = b.cab;
+    var p = b.open ? [[c[0], b.belt - 0.02], [c[1], b.roof], [c[1] - 0.08, b.roof], [c[0] - 0.12, b.belt - 0.02]] : [[c[0], b.belt - 0.02], [c[1], b.roof], [c[2], b.roof], [c[3], b.belt - 0.02]];
+    return (geoC[k] = extrude(p, b.open ? b.W * 0.9 : b.W * 0.86, 0.05));
+  }
+  function box(w, h, d) { var k = 'b' + w + ',' + h + ',' + d; return geoC[k] || (geoC[k] = new THREE.BoxGeometry(w, h, d)); }
+  function cyl(r1, r2, h, n) { var k = 'c' + r1 + ',' + r2 + ',' + h + ',' + n; return geoC[k] || (geoC[k] = new THREE.CylinderGeometry(r1, r2, h, n || 14)); }
+  M.box = box; M.cyl = cyl;
+  function mesh(g, m, x, y, z, shadow) { var o = new THREE.Mesh(g, m); o.position.set(x || 0, y || 0, z || 0); if (shadow !== false) o.castShadow = true; return o; }
+  M.mesh = mesh;
+
+  // wheels: tire + one of six rims (customization 'wheels')
+  function wheel(r, style, bodyMat) {
+    var g = new THREE.Group(), w = 0.3;
+    var t = mesh(cyl(r, r, w, 18), tire); t.rotation.z = Math.PI / 2; g.add(t);
+    var rimM = style === 5 ? bodyMat : style === 0 ? grey : chrome;
+    var disc = mesh(cyl(r * 0.68, r * 0.68, w + 0.02, 16), style === 4 ? chrome : style === 0 ? grey : dark); disc.rotation.z = Math.PI / 2; g.add(disc);
+    var n = [0, 5, 10, 7, 6, 0][style] || 0;
+    for (var i = 0; i < n; i++) {
+      var s = mesh(box(0.05, r * 1.25, style === 3 ? 0.09 : 0.06), rimM, 0, 0, 0, false);
+      s.rotation.x = i / n * Math.PI; if (style === 3) s.rotation.y = 0.5; s.position.x = 0.01;
+      var holder = new THREE.Group(); holder.add(s); holder.position.x = w / 2 - 0.02; holder.rotation.x = i / n * Math.PI; g.add(holder);
+    }
+    if (style === 5 || style === 0) { var cap = mesh(cyl(r * 0.6, r * 0.6, 0.04, 16), rimM, w / 2, 0, 0, false); cap.rotation.z = Math.PI / 2; g.add(cap); }
+    return g;
+  }
+
+  /* car(id, looks, opts) -> Group (forward +z). looks: { paint (-1 = the car's own colour), finish, wheels, tint,
+     stripe, spoiler } as saved per car. opts.colour overrides the paint (customer cars), opts.ghost makes it see-through. */
+  M.car = function (id, looks, opts) {
+    var car = (GH.DATA.CARS.filter(function (c) { return c.id === id; })[0]) || D.CARS[0];
+    looks = looks || {}; opts = opts || {};
+    var b = B[car.body] || B.sedan;
+    var col = opts.colour || (looks.paint >= 0 ? D.PAINTS[looks.paint] : car.col);
+    var paint = opts.ghost ? mat('ghost', function () { return new THREE.MeshBasicMaterial({ color: 0x8fe8ff, transparent: true, opacity: 0.35, depthWrite: false }); }) : paintMat(col, looks.finish || 0);
+    var root = new THREE.Group(), body = new THREE.Group(), inner = new THREE.Group();
+    inner.rotation.y = -Math.PI / 2; body.add(inner); root.add(body);
+    var bm = mesh(bodyGeo(car.body), paint); inner.add(bm);
+    var gl = opts.ghost ? paint : glass(looks.tint || 0);
+    inner.add(mesh(cabGeo(car.body), gl));
+    var c = b.cab;
+    if (!b.open) { var roofL = c[1] - c[2] + 0.1, roof = mesh(box(roofL, 0.07, b.W * 0.84), paint, (c[1] + c[2]) / 2, b.roof + 0.01, 0); inner.add(roof); }
+    else { // seats and a windscreen frame
+      inner.add(mesh(box(0.5, 0.5, 0.55), dark, c[2] + 0.1, b.belt + 0.05, 0.42)); inner.add(mesh(box(0.5, 0.5, 0.55), dark, c[2] + 0.1, b.belt + 0.05, -0.42));
+    }
+    var h = b.L / 2;
+    if (!opts.ghost) {
+      // lights, grille, bumpers
+      [-1, 1].forEach(function (s) {
+        inner.add(mesh(box(0.06, 0.12, 0.36), lightF, h - 0.01, b.noseH - 0.05, s * (b.W / 2 - 0.32), false));
+      });
+      var tail = M.tailMat(); root.userData.tail = tail;
+      [-1, 1].forEach(function (s) { inner.add(mesh(box(0.06, 0.12, 0.34), tail, -h + 0.01, b.tailH - 0.06, s * (b.W / 2 - 0.3), false)); });
+      inner.add(mesh(box(0.08, 0.14, b.W * 0.4), dark, h, b.clr + 0.25, 0, false));
+      if (b.old) { inner.add(mesh(box(0.1, 0.1, b.W), chrome, h + 0.04, b.clr + 0.12, 0)); inner.add(mesh(box(0.1, 0.1, b.W), chrome, -h - 0.04, b.clr + 0.12, 0)); }
+      if (b.bed) { // the pickup's open bed
+        inner.add(mesh(box(c[3] + h - 0.05, 0.08, b.W - 0.2), dark, (c[3] - h) / 2, b.belt - 0.08, 0, false));
+      }
+      if (b.scoop) inner.add(mesh(box(0.8, 0.14, 0.5), dark, h - 1.0, b.hood + 0.06, 0));
+      if (b.rails) [-1, 1].forEach(function (s) { inner.add(mesh(box(c[1] - c[2], 0.06, 0.06), grey, (c[1] + c[2]) / 2, b.roof + 0.1, s * b.W * 0.36)); });
+      if (b.lights) inner.add(mesh(box(0.15, 0.12, b.W * 0.7), lightF, c[1] - 0.05, b.roof + 0.12, 0));
+      if (b.spare) { var sp = mesh(cyl(0.38, 0.38, 0.25, 16), tire, -h - 0.15, b.deck - 0.3, 0); sp.rotation.z = Math.PI / 2; inner.add(sp); }
+      if (b.chromeLine) [-1, 1].forEach(function (s) { inner.add(mesh(box(b.L * 0.7, 0.04, 0.02), chrome, 0.1, b.belt - 0.06, s * (b.W / 2 + 0.005), false)); });
+      if (b.intakes) [-1, 1].forEach(function (s) { inner.add(mesh(box(0.6, 0.22, 0.04), dark, -0.6, b.clr + 0.5, s * (b.W / 2 + 0.005), false)); });
+      if (b.fin) inner.add(mesh(box(1.1, 0.3, 0.05), paint, -h + 0.7, b.deck + 0.15, 0));
+      if (b.twinFin) [-1, 1].forEach(function (s) { inner.add(mesh(box(1.4, 0.18, 0.05), dark, h - 1.0, b.hood + 0.06, s * 0.45)); });
+      if (b.glow) { var gm = mat('glow', function () { return new THREE.MeshBasicMaterial({ color: 0x5ff6ff }); }); inner.add(mesh(box(b.L * 0.9, 0.04, 0.03), gm, 0, b.clr + 0.15, b.W / 2 + 0.01, false)); inner.add(mesh(box(b.L * 0.9, 0.04, 0.03), gm, 0, b.clr + 0.15, -b.W / 2 - 0.01, false)); inner.add(mesh(box(0.05, 0.05, b.W * 0.8), gm, h - 0.02, b.noseH, 0, false)); }
+      // the customizable extras
+      var stripeM = std(looks.paint === 7 || col === '#f3efe6' ? 0x2b2f3a : 0xf3efe6, 0.4, 0.1);
+      if (car.id === 'founder') stripeM = std(0x111318, 0.3, 0.3);
+      if (looks.stripe === 1) { inner.add(mesh(box(b.L * 0.98, 0.02, 0.32), stripeM, 0, b.hood + 0.04, 0.2, false)); inner.add(mesh(box(b.L * 0.98, 0.02, 0.32), stripeM, 0, b.hood + 0.04, -0.2, false)); }
+      if (looks.stripe === 2) [-1, 1].forEach(function (s) { inner.add(mesh(box(b.L * 0.75, 0.12, 0.02), stripeM, 0, b.clr + 0.42, s * (b.W / 2 + 0.01), false)); });
+      var sp2 = looks.spoiler || (b.wing ? 2 : b.lip ? 1 : 0);
+      if (sp2 === 1) inner.add(mesh(box(0.1, 0.06, b.W * 0.9), paint, -h + 0.08, b.deck + 0.04, 0));
+      if (sp2 === 2) {
+        var wy = b.deck + (b.wing === 2 ? 0.5 : 0.36);
+        inner.add(mesh(box(0.42, 0.05, b.W * 0.95), b.wing === 2 ? dark : paint, -h + 0.3, wy, 0));
+        [-1, 1].forEach(function (s) { inner.add(mesh(box(0.1, wy - b.deck, 0.05), dark, -h + 0.3, (wy + b.deck) / 2, s * b.W * 0.35)); });
+      }
+    }
+    // wheels: [fl, fr, rl, rr]; front ones sit in a steering pivot
+    var wheels = [], wstyle = looks.wheels || (car.tier >= 5 ? 3 : car.tier >= 3 ? 1 : 0);
+    [[b.wb[0], 1], [b.wb[0], -1], [b.wb[1], 1], [b.wb[1], -1]].forEach(function (p, i) {
+      var piv = new THREE.Group(); piv.position.set(p[1] * (b.W / 2 - 0.12), b.wr, p[0]);
+      var w = opts.ghost ? mesh(cyl(b.wr, b.wr, 0.3, 10), paint) : wheel(b.wr, b.covers && !looks.wheels ? 5 : wstyle, paint);
+      if (w.rotation && opts.ghost) w.rotation.z = Math.PI / 2;
+      if (p[1] < 0) w.rotation.y = Math.PI;
+      var spin = new THREE.Group(); spin.add(w); piv.add(spin);
+      root.add(piv); wheels.push({ piv: piv, spin: spin, front: i < 2 });
+    });
+    root.userData.wheels = wheels; root.userData.body = body; root.userData.def = b; root.userData.car = car;
+    // a soft blob shadow under the car (always; real shadows add to it on higher settings)
+    if (!opts.ghost && !opts.noBlob) root.add(M.blob(b.W + 0.6, b.L + 0.6));
+    return root;
+  };
+  // per-frame: spin wheels by distance, steer the front ones, roll and pitch the body, brake lights
+  M.animateCar = function (g, dist, steer, roll, pitch, braking) {
+    var u = g.userData; if (!u.wheels) return;
+    u.wheels.forEach(function (w) { w.spin.rotation.x += dist / u.def.wr; if (w.front) w.piv.rotation.y = steer * 0.5; });
+    u.body.rotation.z = roll || 0; u.body.rotation.x = pitch || 0;
+    if (u.tail) u.tail.emissiveIntensity = braking ? 2.2 : 0.35;
+  };
+
+  // ---------- blob shadow
+  var blobTex = null;
+  M.blob = function (w, d) {
+    if (!blobTex) {
+      var cv = document.createElement('canvas'); cv.width = cv.height = 64; var x = cv.getContext('2d');
+      var gr = x.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gr; x.fillRect(0, 0, 64, 64); blobTex = new THREE.CanvasTexture(cv);
+    }
+    var m = mat('blob', function () { return new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }); });
+    var p = new THREE.Mesh(geoC.plane || (geoC.plane = new THREE.PlaneGeometry(1, 1)), m);
+    p.rotation.x = -Math.PI / 2; p.scale.set(w, d, 1); p.position.y = 0.03; p.renderOrder = 1; p.userData.blob = true;
+    return p;
+  };
+
+  // ---------- people: blocky, toy-like (our own design: round head, mitten hands, a cap or hair)
+  var KIND = {
+    player: { shirt: 0xe8455b, pants: 0x2b3a55, skin: 0xf1c7a0, hat: 0xf2c230, hair: 0x3a2a1c },
+    mechanic: { shirt: 0x2f6fd6, pants: 0x2f6fd6, skin: 0xd9a57c, hat: 0xe8455b, overalls: true },
+    sales: { shirt: 0x1d2b44, pants: 0x1d2b44, skin: 0xf0c8a8, hair: 0x2a1d14, tie: 0xd8b04a },
+    restorer: { shirt: 0xff7a1a, pants: 0x3a3a3a, skin: 0xc68a62, hat: 0x2b2f3a },
+    factory: { shirt: 0x4f5b66, pants: 0x2b2f3a, skin: 0xe8b896, hat: 0xf2c230, hard: true },
+    buyer: { shirt: 0x9a5ae8, pants: 0x3a3a3a, skin: 0xf1c7a0, hair: 0x6a4a2a },
+    visitor: { shirt: 0x4fb06a, pants: 0x5f7fa8, skin: 0xd9a57c, hair: 0x1c1410 }
+  };
+  var SHIRTS = [0x9a5ae8, 0x4fb06a, 0x29a3d0, 0xf3efe6, 0xe8455b, 0x2b2f3a, 0xd8b04a, 0x3d5ee8], SKINS = [0xf1c7a0, 0xd9a57c, 0xc68a62, 0x8d5a3b, 0xf0c8a8];
+  var faceTex = null;
+  function face() {
+    if (faceTex) return faceTex;
+    var cv = document.createElement('canvas'); cv.width = cv.height = 64; var x = cv.getContext('2d');
+    x.fillStyle = '#2a1d14'; x.beginPath(); x.arc(22, 28, 4, 0, 7); x.arc(42, 28, 4, 0, 7); x.fill();
+    x.strokeStyle = '#2a1d14'; x.lineWidth = 3; x.beginPath(); x.arc(32, 36, 10, 0.3, Math.PI - 0.3); x.stroke();
+    faceTex = new THREE.CanvasTexture(cv); faceTex.encoding = THREE.sRGBEncoding; return faceTex;
+  }
+  M.person = function (kind, seed) {
+    var k = Object.assign({}, KIND[kind] || KIND.visitor);
+    if (seed != null && (kind === 'buyer' || kind === 'visitor')) { k.shirt = SHIRTS[seed % SHIRTS.length]; k.skin = SKINS[(seed >> 3) % SKINS.length]; }
+    var g = new THREE.Group(), P = {};
+    var shirt = std(k.shirt, 0.75), pants = std(k.pants, 0.8), skin = std(k.skin, 0.6);
+    function limb(w, h, d, m, x, y) { var piv = new THREE.Group(); piv.position.set(x, y, 0); var o = mesh(box(w, h, d), m, 0, -h / 2, 0); piv.add(o); g.add(piv); return piv; }
+    P.ll = limb(0.24, 0.72, 0.26, pants, -0.14, 0.74); P.rl = limb(0.24, 0.72, 0.26, pants, 0.14, 0.74);
+    var torso = mesh(box(0.6, 0.66, 0.32), shirt, 0, 1.07, 0); g.add(torso); P.torso = torso;
+    if (k.overalls) torso.add(mesh(box(0.42, 0.3, 0.34), std(0xf3efe6, 0.8), 0, 0.12, 0, false));
+    if (k.tie) torso.add(mesh(box(0.08, 0.4, 0.34), std(k.tie, 0.5, 0.3), 0, 0.05, 0, false));
+    P.la = limb(0.2, 0.62, 0.22, shirt, -0.41, 1.38); P.ra = limb(0.2, 0.62, 0.22, shirt, 0.41, 1.38);
+    P.la.children[0].add(mesh(box(0.2, 0.14, 0.22), skin, 0, -0.36, 0, false)); P.ra.children[0].add(mesh(box(0.2, 0.14, 0.22), skin, 0, -0.36, 0, false));
+    var head = new THREE.Group(); head.position.y = 1.62; g.add(head); P.head = head;
+    head.add(mesh(cyl(0.26, 0.26, 0.48, 16), skin, 0, 0.2, 0));
+    var f = new THREE.Mesh(geoC.face || (geoC.face = new THREE.PlaneGeometry(0.36, 0.36)), mat('face', function () { return new THREE.MeshStandardMaterial({ map: face(), transparent: true, alphaTest: 0.5, roughness: 0.8 }); }));
+    f.position.set(0, 0.2, 0.262); head.add(f);
+    if (k.hat) {
+      var hm = std(k.hat, 0.6);
+      if (k.hard) head.add(mesh(new THREE.SphereGeometry(0.3, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), hm, 0, 0.42, 0));
+      else { head.add(mesh(cyl(0.28, 0.28, 0.14, 16), hm, 0, 0.48, 0)); head.add(mesh(box(0.3, 0.04, 0.24), hm, 0, 0.43, 0.24)); }
+    } else if (k.hair) head.add(mesh(cyl(0.28, 0.28, 0.12, 16), std(k.hair, 0.9), 0, 0.47, -0.02));
+    g.userData.parts = P; g.userData.kind = kind;
+    g.add(M.blob(0.9, 0.9));
+    return g;
+  };
+  // walk cycle (phase in radians, amount 0..1), working (arms forward), idle sway
+  M.animatePerson = function (g, phase, amt, work) {
+    var P = g.userData.parts; if (!P) return;
+    var s = Math.sin(phase) * 0.7 * amt;
+    P.ll.rotation.x = s; P.rl.rotation.x = -s;
+    if (work) { P.la.rotation.x = -1.2 + Math.sin(phase * 2.4) * 0.35; P.ra.rotation.x = -1.0 - Math.sin(phase * 2.4) * 0.35; }
+    else { P.la.rotation.x = -s * 0.9; P.ra.rotation.x = s * 0.9; }
+    P.torso.position.y = 1.07 + Math.abs(Math.cos(phase)) * 0.05 * amt;
+  };
+
+  // ---------- labels drawn on a canvas (pad prices, names over people)
+  M.label = function (w, h, draw) {
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+    sp.userData.redraw = function () { var x = cv.getContext('2d'); x.clearRect(0, 0, w, h); draw(x, w, h); tex.needsUpdate = true; };
+    sp.userData.redraw();
+    return sp;
+  };
+  M.rr = function (x, X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); };
+
+  // ---------- props
+  M.tree = function (s, kind) {
+    var g = new THREE.Group(); s = s || 1;
+    g.add(mesh(cyl(0.18 * s, 0.26 * s, 2.2 * s, 7), std(0x7a5233, 0.9), 0, 1.1 * s, 0));
+    var leaf = std([0x4f9a4a, 0x3f8a55, 0x6aa84a][kind || 0], 0.85);
+    if (kind === 1) { for (var i = 0; i < 3; i++) g.add(mesh(new THREE.ConeGeometry((1.6 - i * 0.4) * s, 1.8 * s, 8), leaf, 0, (2.4 + i * 1.0) * s, 0)); }
+    else { g.add(mesh(new THREE.IcosahedronGeometry(1.5 * s, 0), leaf, 0, 3.2 * s, 0)); g.add(mesh(new THREE.IcosahedronGeometry(1.0 * s, 0), leaf, 0.7 * s, 2.6 * s, 0.4 * s)); }
+    return g;
+  };
+  M.lamp = function () {
+    var g = new THREE.Group(), pole = std(0x3a4048, 0.5, 0.6);
+    g.add(mesh(cyl(0.08, 0.1, 5.5, 8), pole, 0, 2.75, 0));
+    g.add(mesh(box(1.2, 0.08, 0.1), pole, 0.55, 5.45, 0));
+    g.add(mesh(box(0.5, 0.12, 0.3), lightF, 1.05, 5.38, 0, false));
+    return g;
+  };
+  M.bench = function () {
+    var g = new THREE.Group(), w = std(0xb07a45, 0.8), m = std(0x3a4048, 0.5, 0.6);
+    g.add(mesh(box(1.8, 0.08, 0.5), w, 0, 0.48, 0)); g.add(mesh(box(1.8, 0.4, 0.06), w, 0, 0.75, -0.24));
+    [-0.8, 0.8].forEach(function (x) { g.add(mesh(box(0.06, 0.48, 0.5), m, x, 0.24, 0)); });
+    return g;
+  };
+  M.cone = function () { var g = new THREE.Group(); g.add(mesh(new THREE.ConeGeometry(0.22, 0.6, 10), std(0xff7a1a, 0.6), 0, 0.3, 0)); g.add(mesh(box(0.5, 0.05, 0.5), std(0x2b2f3a), 0, 0.025, 0)); return g; };
+  M.tires = function (n) { var g = new THREE.Group(); for (var i = 0; i < (n || 3); i++) { var t = mesh(new THREE.TorusGeometry(0.32, 0.13, 8, 14), tire, 0, 0.13 + i * 0.26, 0); t.rotation.x = Math.PI / 2; g.add(t); } return g; };
+  M.toolbox = function () { var g = new THREE.Group(); g.add(mesh(box(1.0, 1.0, 0.5), std(0xe8455b, 0.4, 0.3), 0, 0.5, 0)); for (var i = 0; i < 4; i++) g.add(mesh(box(0.9, 0.03, 0.02), chrome, 0, 0.2 + i * 0.22, 0.26, false)); return g; };
+  M.crate = function (c) { return mesh(box(1, 1, 1), std(c || 0xb07a45, 0.85), 0, 0.5, 0); };
+  M.flag = function (col) { var g = new THREE.Group(); g.add(mesh(cyl(0.04, 0.04, 4, 6), grey, 0, 2, 0)); var f = mesh(box(0.02, 0.7, 1.1), std(col, 0.7, 0, { side: THREE.DoubleSide }), 0, 3.6, 0.56); g.add(f); g.userData.flag = f; return g; };
+  M.dark = dark; M.chrome = chrome; M.grey = grey; M.glass = glass; M.lightMat = lightF; M.tire = tire;
+})();

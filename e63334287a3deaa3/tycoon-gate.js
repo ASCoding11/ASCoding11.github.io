@@ -9,7 +9,7 @@
  * have no Back Room card, phone row, typed address or What's new entry.
  *
  * TO OPEN THEM: set PREVIEW to false (together with wallet.js PAYMENTS.enabled), then give each game its Back Room
- * card, phone row, 404.html GO entry and What's new file (the texts are in README.md under each game).
+ * card, phone row, 404.html GO entry and What's new file (every text, ready to paste, is in tycoon-launch.md next to this file).
  *
  * Page-only gating like Hemlock's and Black Tie's: anyone who reads the source can set the flag. It is not security.
  */
