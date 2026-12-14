@@ -117,6 +117,24 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-14', version: '2.80', title: 'New names for fourteen games', kind: 'feature',
+     cover: 'New game names', tags: ['Back Room', 'Names'], items: [
+      'Fourteen games have new names that say what they are. Your saved progress, skins, scores and invite links all carry over.',
+      'Sketchy is now called Scribble Live.',
+      'Driftfall is now called Battle Royale.',
+      'Odd One Out is now called Props vs Hunters.',
+      'Blackwade is now called Dark Splash.',
+      'Coil is now called Slither Snake.',
+      'Pulsebox is now called Geometry Run.',
+      'Lanternhold is now called Tower Defense.',
+      'Bunkfall is now called Bed Battles.',
+      'Tread Duel is now called Tank Duel.',
+      'Ringout is now called Sumo Duel.',
+      'Fairwild is now called Golf Tour.',
+      'Putterby is now called Putt Putt.',
+      'Overdrop is now called Sloped.',
+      'Chromeline is now called Flip Rider.',
+      'Typing the old name after ascoding11.com/ still opens the game.']},
     {date: '2026-12-14', version: '2.79.1', title: 'Faster loading across the Back Room', kind: 'fix',
      items: [
       'Game pictures on the Back Room and What\'s new load in a fraction of the bytes, with the same sharpness.',
