@@ -73,6 +73,16 @@
     rearm: 4,                                                // s on the deck to refuel, rearm and repair
     aaVsAI: 0.15                                             // AA damage against AI aircraft (either side), as a fraction
   };
+  /* the jet of the later missions (invented type, "Whistler"): the fighter's numbers with these changed. It is slow off
+     the mark (its engine takes its time), holds its thrust at speed where a propeller fades, tops out near 235 m/s
+     (the Kestrel: 146), and turns wider: fast in, fast out. */
+  IW.TUNING.jet = Object.assign({}, IW.TUNING.fighter, {
+    mass: 4800, wing: 22, thrust: 30000, thrustFade: -0.3, vThrust: 300, cd0: 0.05, k: 0.07,   // thrust GROWS with speed (ram air), drag is high: quick to answer the throttle
+    rate: { pitch: 58, roll: 175, yaw: 22 }, vRef: 85, vStiff: 300, gearH: 1.72, throttleRate: 0.42, rotateSpeed: 54, maxRel: 84, airbrake: 0.045,
+    spool: 0.75,                       // 1/s, how fast the engine follows the throttle (the propeller fighter: 1.6)
+    gLimit: 8,                         // g, the stick eases off above this (the propeller fighter never reaches it for long)
+    sit: 0                             // degrees nose-up on its wheels (a nose wheel sits level; the tail-wheel fighter: 6)
+  });
   IW.DIFF_NAMES = ['Recruit', 'Regular', 'Veteran'];
 
   // ---------------------------------------------------------------- maths

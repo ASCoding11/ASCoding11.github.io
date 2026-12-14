@@ -40,17 +40,19 @@
 
   // ================================================================ aircraft
   const SPHERES = { fighter: [[0, 0, 0, 1.8], [3.6, 0, 0.4, 1.5], [-3.6, 0, 0.4, 1.5], [0, 0, -3.8, 1.3]], raider: [[0, 0, 0, 1.8], [3.4, 0, 0.4, 1.5], [-3.4, 0, 0.4, 1.5], [0, 0, -3.6, 1.3]],
-    bomber: [[0, 0, 2, 2.6], [0, 0, -3, 2.2], [6, 0.2, 0.6, 2.4], [-6, 0.2, 0.6, 2.4], [0, 0.4, -7, 1.8]], torpedo: [[0, 0, 0, 2], [4.2, -0.3, 0.4, 1.7], [-4.2, -0.3, 0.4, 1.7], [0, 0, -4.4, 1.4]], dive: [[0, 0, 0, 2], [3.8, -0.3, 0.4, 1.6], [-3.8, -0.3, 0.4, 1.6], [0, 0, -4.2, 1.4]] };
+    bomber: [[0, 0, 2, 2.6], [0, 0, -3, 2.2], [6, 0.2, 0.6, 2.4], [-6, 0.2, 0.6, 2.4], [0, 0.4, -7, 1.8]], heron: [[0, 0, 2, 2.5], [0, 0, -3, 2.1], [6, 0.8, 0.6, 2.3], [-6, 0.8, 0.6, 2.3], [0, 0.4, -7, 1.7]],
+    jet: [[0, 0, 0.5, 1.8], [3.3, 0, -0.6, 1.4], [-3.3, 0, -0.6, 1.4], [0, 0.2, -4.2, 1.3]], ejet: [[0, 0, 0.5, 1.8], [3.4, -0.2, -0.6, 1.5], [-3.4, -0.2, -0.6, 1.5], [0, 0.2, -4.0, 1.3]], torpedo: [[0, 0, 0, 2], [4.2, -0.3, 0.4, 1.7], [-4.2, -0.3, 0.4, 1.7], [0, 0, -4.4, 1.4]], dive: [[0, 0, 0, 2], [3.8, -0.3, 0.4, 1.6], [-3.8, -0.3, 0.4, 1.6], [0, 0, -4.2, 1.4]] };
   class AIPlane {
     constructor(o) {
       Object.assign(this, { role: 'fighter', team: 'red', skill: 1, hpK: 1 }, o);
       this.kind = o.kind || (this.team === 'blue' ? 'fighter' : 'raider');
       this.isPlane = true; this.alive = true; this.falling = false;
+      this.big = this.kind === 'bomber' || this.kind === 'heron'; this.jet = this.kind === 'jet' || this.kind === 'ejet'; this.sk = this.jet ? 1.5 : 1;      // sk: a jet does everything half as fast again
       this.pos = o.pos.clone(); this.dir = (o.dir || new V3(0, 0, 1)).clone().normalize(); this.speed = o.speed || (this.role === 'fighter' ? A.fighterSpeed : A.bomberSpeed);
       this.vel = this.dir.clone().multiplyScalar(this.speed); this.bank = 0; this.q = new Q(); this.prev = this.pos.clone(); this.prevQ = new Q();
-      this.maxHp = this.hp = this.role === 'drone' ? 22 : (this.role === 'fighter' ? A.fighterHp : this.role === 'bomber' ? A.bomberHp : this.role === 'torpedo' ? A.torpHp : A.diveHp) * this.hpK;
+      this.maxHp = this.hp = this.role === 'drone' ? 22 : (this.role === 'fighter' || this.role === 'ferry' ? A.fighterHp : this.role === 'bomber' ? A.bomberHp : this.role === 'torpedo' ? A.torpHp : A.diveHp) * this.hpK;
       if (this.role === 'drone') this.speed = this.droneSpeed || 85;
-      this.radius = this.kind === 'bomber' ? 12 : 8;
+      this.radius = this.big ? 12 : 8;
       this.model = IW.art.plane(this.kind, this.team, false); IW.world.world.add(this.model.root);
       this.st = 'cruise'; this.stT = 0; this.tgt = null; this.retarget = Math.random(); this.burst = 0; this.pause = Math.random(); this.gunN = 0; this.smokeT = 0;
       this.gunners = (IW.art.TYPES[this.kind].gunners || []).map(g => ({ o: new V3(g[0], g[1], g[2]), cd: Math.random() }));
@@ -68,17 +70,17 @@
     damage(a, from, kind, point) {
       if (!this.alive) return;
       // where the smoke trail starts (visual only): the first hit's spot in the aircraft's own frame, else the engine
-      if (!this.smokeAt) this.smokeAt = point ? point.clone().sub(this.pos).applyQuaternion(tq.copy(this.q).invert()).clampLength(0, this.kind === 'bomber' ? 7 : 4) : new V3(0, 0, 3);
+      if (!this.smokeAt) this.smokeAt = point ? point.clone().sub(this.pos).applyQuaternion(tq.copy(this.q).invert()).clampLength(0, this.big ? 7 : 4) : new V3(0, 0, 3);
       this.hp -= a; this.lastHit = from; if (this.role === 'fighter' && Math.random() < 0.08 * a && this.st !== 'evade') this.evade();
       if (this.hp <= 0) this.die(from);
     }
     die(from) {
       this.alive = false; this.falling = true; this.fallT = 0; this.spin = (Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 2);
-      IW.fx.explode(this.pos, this.kind === 'bomber' ? 1.4 : 0.9, 'air');
-      IW.fx.debris(this.pos, this.vel, this.kind === 'bomber' ? 7 : 4, this.kind === 'bomber' ? 1.2 : 0.8, 'air');
+      IW.fx.explode(this.pos, this.big ? 1.4 : 0.9, 'air');
+      IW.fx.debris(this.pos, this.vel, this.big ? 7 : 4, this.big ? 1.2 : 0.8, 'air');
       // a wing panel may tear off (the model is mirrored for half of these, so it can be either wing); the wreck then
       // rolls toward the missing wing and spirals down. Visual only: the kill has already counted.
-      const br = IW.art.breakup && IW.art.breakup(this.model, this.vel, IW.forceBreak || Math.random() < (this.kind === 'bomber' ? 0.45 : 0.6));
+      const br = IW.art.breakup && IW.art.breakup(this.model, this.vel, IW.forceBreak || Math.random() < (this.big ? 0.45 : 0.6));
       if (br) { this.lostWing = br.side; this.spin = br.side * (2.6 + Math.random() * 1.6); this.smokeAt = br.at; }
       else if (!this.smokeAt) this.smokeAt = new V3(0, 0, 3);
       this.trailSt = {};
@@ -90,6 +92,12 @@
       const R = this.role;
       let want = null, speed = R === 'fighter' ? A.fighterSpeed : R === 'torpedo' ? A.torpSpeed : A.bomberSpeed;
       if (R === 'drone') { const c = this.home, to = this.pos.clone().sub(c); to.y = 0; const r = to.length() || 1; const tang = new V3(-to.z, 0, to.x).multiplyScalar(1 / r); want = tang.addScaledVector(to, -(r - this.ring) / r / 300).normalize(); want.y = IW.clamp((this.alt - this.pos.y) / 200, -0.2, 0.2); want.normalize(); speed = this.droneSpeed || 85; }
+      else if (R === 'ferry') {
+        // a flight being delivered: it flies its route (points with heights) and does nothing else; at the last point it has arrived
+        const w = this.route[0], to = w.clone().sub(this.pos);
+        if (Math.hypot(to.x, to.z) < 600) { if (this.route.length > 1) this.route.shift(); else if (!this.arrived) { this.arrived = true; this.gone = true; IW.emit('arrived', this); } }
+        to.y = IW.clamp(w.y - this.pos.y, -1, 1) * Math.hypot(to.x, to.z) * 0.12; want = to.normalize(); speed = this.cruise || 150;
+      }
       else if (R === 'fighter') { const r = this.fighter(dt); want = r[0]; speed = r[1]; }
       else { const r = this.attacker(dt); want = r[0]; speed = r[1]; }
       // never into the sea or a hill
@@ -109,6 +117,7 @@
         if (this.escort && this.escort.alive && e.pos.distanceTo(this.escort.pos) > 3500) d += 2500;   // escorts stay near their bombers
         if (this.team === 'blue' && e.role && e.role !== 'fighter') d *= 0.7;                          // wingmen go for the bombers first
         if (e.isPlayer && this.team === 'red') d *= 0.8;
+        if (this.hunt && e.tag === this.hunt) d *= 0.3;                                                // sent after one flight (interceptors after the bombers you escort)
         if (d < bd) { bd = d; best = e; }
       }
       this.tgt = best; this.retarget = 1.2 + Math.random();
@@ -118,11 +127,11 @@
       const D = diff();
       if (this.st === 'evade') {
         if (this.stT > this.evDur) this.st = 'attack';
-        return [this.dir.clone().addScaledVector(this.evAxis, 1.6).normalize(), 160];
+        return [this.dir.clone().addScaledVector(this.evAxis, 1.6).normalize(), 160 * this.sk];
       }
       if (this.st === 'extend') {
         if (this.stT > 2.6) this.st = 'attack';
-        return [this.extDir, 165];
+        return [this.extDir, 165 * this.sk];
       }
       const t = this.tgt;
       if (!t) {
@@ -132,11 +141,11 @@
           const slot = L.pos.clone().addScaledVector(side, this.slot[0]).addScaledVector(f, this.slot[2]); slot.y += this.slot[1];
           const to = slot.clone().addScaledVector(f, 120).sub(this.pos); const d = to.length();
           const ls = L.isPlayer ? Math.max(70, IW.player.speed) : L.speed;
-          return [to.normalize(), IW.clamp(ls + (slot.distanceTo(this.pos) > 60 ? 30 : 0) * Math.sign(f.dot(slot.clone().sub(this.pos))), 60, 190)];
+          return [to.normalize(), IW.clamp(ls + (slot.distanceTo(this.pos) > 60 ? 30 : 0) * Math.sign(f.dot(slot.clone().sub(this.pos))), 60, 190 * this.sk)];
         }
-        if (this.escort && this.escort.alive) { const e = this.escort; const p = e.pos.clone().addScaledVector(e.dir, 300); p.y += 250 + this.slotH; return [p.sub(this.pos).normalize(), e.speed + 15]; }
-        if (this.home) { const p = this.home.clone(); p.y = 1200; const to = p.sub(this.pos); if (to.length() < 600) return [this.dir.clone().applyAxisAngle(UPW, 0.35 * dt * 4).setY(0).normalize(), 120]; return [to.normalize(), 130]; }
-        return [this.dir.clone().setY(this.pos.y < 900 ? 0.15 : 0).normalize(), 130];
+        if (this.escort && this.escort.alive) { const e = this.escort; const p = e.pos.clone().addScaledVector(e.dir, 300); p.y += 250 + this.slotH; return [p.sub(this.pos).normalize(), e.speed + (p.distanceTo(this.pos) > 500 ? 40 : 15)]; }
+        if (this.home) { const p = this.home.clone(); p.y = 1200; const to = p.sub(this.pos); if (to.length() < 600) return [this.dir.clone().applyAxisAngle(UPW, 0.35 * dt * 4).setY(0).normalize(), 120 * this.sk]; return [to.normalize(), 130 * this.sk]; }
+        return [this.dir.clone().setY(this.pos.y < 900 ? 0.15 : 0).normalize(), 130 * this.sk];
       }
       // lead pursuit with the guns' flight time
       const rv = t.vel.clone().sub(this.vel), tt = IW.intercept(this.pos, t.pos, rv, T.guns.speed) || 0.5;
@@ -165,7 +174,7 @@
           }
         }
       } else if (this.burst < -1.3) this.burst = 0;
-      const sp = dist > 900 ? 165 : IW.clamp(t.isPlayer ? IW.player.speed + 10 : t.speed + 8, 95, 170);
+      const sp = dist > 900 ? 165 * this.sk : IW.clamp(t.isPlayer ? IW.player.speed + 10 : t.speed + 8, 95, 170 * this.sk);
       return [dirT, sp];
     }
     attacker(dt) {
@@ -236,7 +245,7 @@
         this.dir.copy(this.vel).normalize(); this.orient();
         IW.fx.trail(tA.copy(this.smokeAt).applyQuaternion(this.q).add(this.pos), this.vel, 1, dt, this.trailSt);
         if (this.pos.y < IW.world.groundAt(this.pos.x, this.pos.z) + 1 || this.fallT > 25) {
-          const sea = IW.world.landAt(this.pos.x, this.pos.z) < 0, big = this.kind === 'bomber';
+          const sea = IW.world.landAt(this.pos.x, this.pos.z) < 0, big = this.big;
           IW.fx.explode(this.pos, big ? 1.6 : 1.1, sea ? 'air' : 'ground');
           if (sea) { IW.fx.splash(this.pos, big ? 2 : 1.4); IW.fx.foam(this.pos, 4, big ? 26 : 16, 30, 0.9); }
           else IW.fx.burn(this.pos.clone().setY(IW.world.landAt(this.pos.x, this.pos.z)), big ? 30 : 20, big ? 1.6 : 1);
@@ -249,13 +258,13 @@
       const rate = Math.min(1.6, gmax * T.g / Math.max(45, this.speed));
       const ang = this.dir.angleTo(want), old = tC.copy(this.dir);
       if (ang > 1e-4) { const ax = tA.crossVectors(this.dir, want); if (ax.lengthSq() < 1e-10) ax.set(0, 1, 0); ax.normalize(); this.dir.applyAxisAngle(ax, Math.min(ang, rate * dt)).normalize(); }
-      const acc = (sp - this.speed) * 0.45 - this.dir.y * T.g * 0.55; this.speed = IW.clamp(this.speed + acc * dt, 55, 230);
+      const acc = (sp - this.speed) * 0.45 - this.dir.y * T.g * 0.55; this.speed = IW.clamp(this.speed + acc * dt, 55, 230 * this.sk);
       this.vel.copy(this.dir).multiplyScalar(this.speed); this.pos.addScaledVector(this.vel, dt);
       // bank into the turn (left turn about +up = left bank)
       const w = tA.crossVectors(old, this.dir).multiplyScalar(1 / dt); const up = tB.set(0, 1, 0);
       const wantBank = IW.clamp(-Math.atan(w.dot(up) * this.speed / T.g), -1.4, 1.4);
       this.bank = IW.damp(this.bank, wantBank, 3, dt); this.orient();
-      if (this.role !== 'fighter' && this.role !== 'drone') this.gunnersStep(dt);
+      if (this.role !== 'fighter' && this.role !== 'drone' && this.role !== 'ferry') this.gunnersStep(dt);
       // damage shows: a thin grey trail from about a third down, black smoke past half, fire near the end
       const dk = 1 - this.hp / this.maxHp;
       if (dk > 0.3 && this.smokeAt) IW.fx.trail(tA.copy(this.smokeAt).applyQuaternion(this.q).add(this.pos), this.vel, IW.clamp((dk - 0.3) / 0.6, 0, 1) * 0.85, dt, this.trailSt || (this.trailSt = {}));
@@ -281,11 +290,11 @@
     for (let i = 0; i < n; i++) {
       const row = Math.ceil(i / 2), s = i === 0 ? 0 : (i % 2 ? 1 : -1);
       const p = o.pos.clone().addScaledVector(side, s * row * 70).addScaledVector(dir, -row * 60); p.y += row * 15;
-      out.planes.push(U.spawnPlane({ kind: o.kind, role: o.role, team: 'red', pos: p, dir, target: o.target, alt: o.alt, tag: o.tag, wave: o.wave }));
+      out.planes.push(U.spawnPlane({ kind: o.kind, role: o.role, team: o.team || 'red', pos: p, dir, target: o.target, alt: o.alt, tag: o.tag, wave: o.wave, hpK: o.hpK || 1, name: o.names && o.names[i] }));
     }
     for (let i = 0; i < (o.escort || 0); i++) {
       const p = o.pos.clone().addScaledVector(side, (i % 2 ? 1 : -1) * (180 + i * 50)).addScaledVector(dir, 150); p.y += 300;
-      out.escorts.push(U.spawnPlane({ kind: 'raider', role: 'fighter', team: 'red', pos: p, dir, escort: out.planes[0], slotH: i * 40, tag: o.escortTag || 'escort', wave: o.wave, skill: o.skill || 1 }));
+      out.escorts.push(U.spawnPlane({ kind: o.escortKind || ((o.team || 'red') === 'blue' ? 'fighter' : 'raider'), role: 'fighter', team: o.team || 'red', pos: p, dir, escort: out.planes[0], slotH: i * 40, tag: o.escortTag || 'escort', wave: o.wave, skill: o.skill || 1 }));
     }
     return out;
   };
@@ -478,7 +487,7 @@
 
   // ================================================================ per step / per frame
   U.step = function (dt) {
-    for (let i = U.planes.length - 1; i >= 0; i--) { const p = U.planes[i]; if (p.isPlayer) continue; p.step(dt); if (p.gone) { p.remove(); U.planes.splice(i, 1); U.targets.splice(U.targets.indexOf(p), 1); if (p.alive) IW.emit('escaped', p); } }
+    for (let i = U.planes.length - 1; i >= 0; i--) { const p = U.planes[i]; if (p.isPlayer) continue; p.step(dt); if (p.gone) { p.remove(); U.planes.splice(i, 1); U.targets.splice(U.targets.indexOf(p), 1); if (p.alive && !p.arrived) IW.emit('escaped', p); } }
     for (let i = U.ships.length - 1; i >= 0; i--) { const s = U.ships[i]; s.step(dt); if (s.gone) { s.remove(); U.ships.splice(i, 1); U.targets.splice(U.targets.indexOf(s), 1); } }
     for (const s of U.structures) s.step(dt);
     // aircraft that collide with ships or hills (AI only; the player's own crash checks are in flight.js)

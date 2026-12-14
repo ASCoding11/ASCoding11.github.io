@@ -39,9 +39,20 @@
   A.setMute = function (m) { muted = m; if (master) master.gain.value = muted ? 0 : IW.S.vol; };
 
   // engine: rpm 0..1, throttle 0..1, airspeed m/s, on: running
-  A.engine = function (rpm, thr, speed, on) {
+  // jet: the same three voices retuned (a turbine's whine well above a propeller's beat) under a wider, hissing filter
+  A.engine = function (rpm, thr, speed, on, jet) {
     if (!ctx) return;
-    const t = ctx.currentTime, f = 34 + rpm * 62;
+    const t = ctx.currentTime;
+    if (jet) {
+      const f = 150 + rpm * 520;
+      eng.o1.frequency.setTargetAtTime(f, t, 0.25); eng.o2.frequency.setTargetAtTime(f * 1.503, t, 0.25); eng.o3.frequency.setTargetAtTime(52 + rpm * 40, t, 0.2);
+      eng.lp.frequency.setTargetAtTime(900 + thr * 2600 + rpm * 900, t, 0.2);
+      eng.g.gain.setTargetAtTime(on ? 0.022 + thr * 0.05 : 0, t, 0.2);
+      wind.g.gain.setTargetAtTime(on ? Math.min(0.42, 0.05 + rpm * 0.1 + speed * speed / 150000) : 0, t, 0.2);
+      wind.bp.frequency.setTargetAtTime(420 + rpm * 500 + speed * 4, t, 0.2);
+      return;
+    }
+    const f = 34 + rpm * 62;
     eng.o1.frequency.setTargetAtTime(f, t, 0.08); eng.o2.frequency.setTargetAtTime(f * 1.012, t, 0.08); eng.o3.frequency.setTargetAtTime(f * 0.5, t, 0.08);
     eng.lp.frequency.setTargetAtTime(380 + thr * 1400 + rpm * 300, t, 0.1);
     eng.g.gain.setTargetAtTime(on ? 0.05 + thr * 0.11 : 0, t, 0.15);

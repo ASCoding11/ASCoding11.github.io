@@ -1,14 +1,16 @@
 /* Ironwing flight: the player's aircraft and the camera.
    The flight model runs in the fixed 60 Hz step: lift from angle of attack (with a stall), drag (parasite, induced,
    gear, flaps), side force from sideslip, propeller thrust that fades with speed, and gravity. The stick commands
-   rotation rates scaled by airspeed; the nose weathervanes into the airflow. Every number is in IW.TUNING.fighter.
+   rotation rates scaled by airspeed; the nose weathervanes into the airflow. Every number is in IW.TUNING.fighter
+   (the Kestrel) or IW.TUNING.jet (the Whistler of the last missions): P.create(kind) picks the type.
    Mouse aim (the default on a computer) is an instructor: the camera points where you want to go and the stick is
    flown for you toward it, keeping the wing under TUNING.fighter.aoaLimit. Direct mode and touch fly the stick.
    Decks and runways come from IW.units.decks() (moving with their ship); touching down with the gear down, slowly
    enough and wings level is a landing, anything else a crash. A carrier's wires stop you in its landing zone. */
 (function () {
   'use strict';
-  const T = IW.TUNING, F = T.fighter, V3 = THREE.Vector3, Q = THREE.Quaternion, deg = IW.deg;
+  const T = IW.TUNING, V3 = THREE.Vector3, Q = THREE.Quaternion, deg = IW.deg;
+  let F = T.fighter;      // the numbers of the type being flown (P.create sets it: 'fighter' or 'jet')
   const P = IW.player = {
     pos: new V3(), prev: new V3(), vel: new V3(), q: new Q(), prevQ: new Q(), w: { p: 0, r: 0, y: 0 },
     throttle: 0, rpm: 0, gear: 1, gearWant: 1, flaps: 0, flapsWant: 0, hp: F.hp, alive: true, team: 'blue', kind: 'fighter',
@@ -24,9 +26,13 @@
     return [[P.pos.clone(), 1.7], [P.pos.clone().addScaledVector(r, 3.6).addScaledVector(f, 0.4), 1.5], [P.pos.clone().addScaledVector(r, -3.6).addScaledVector(f, 0.4), 1.5], [P.pos.clone().addScaledVector(f, -3.8), 1.2]];
   };
 
-  P.create = function () {
+  // kind: 'fighter' (the Kestrel) or 'jet' (the Whistler, the later missions): a mission names it as def.aircraft
+  P.create = function (kind) {
+    kind = T[kind] && kind !== 'fighter' ? kind : 'fighter';
+    if (P.model && P.kind === kind) return;
     if (P.model) P.model.root.parent && P.model.root.parent.remove(P.model.root);
-    P.model = IW.art.plane('fighter', 'blue', true);
+    P.kind = kind; F = T[kind]; P.jet = kind === 'jet';
+    P.model = IW.art.plane(kind, 'blue', true);
     IW.world.scene.add(P.model.root);
   };
   // put the aircraft somewhere: spot = { deck, lx, lz, heading } on a deck, or { pos, dir, speed } in the air
@@ -36,7 +42,7 @@
     if (spot.deck) {
       const d = spot.deck; P.deck = d; P.grounded = true; P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 0.5; P.throttle = 0; P.rpm = 0.25;
       P.pos.copy(d.toWorld(spot.lx || 0, d.y + F.gearH, spot.lz)); P.vel.copy(d.vel);
-      P.q.setFromAxisAngle(new V3(0, 1, 0), d.heading + (spot.yaw || 0)); tq.setFromAxisAngle(new V3(1, 0, 0), -6 * deg); P.q.multiply(tq);
+      P.q.setFromAxisAngle(new V3(0, 1, 0), d.heading + (spot.yaw || 0)); tq.setFromAxisAngle(new V3(1, 0, 0), -(F.sit == null ? 6 : F.sit) * deg); P.q.multiply(tq);
     } else {
       P.deck = null; P.grounded = false; P.gear = P.gearWant = 0; P.flaps = P.flapsWant = 0; P.throttle = 0.8; P.rpm = 0.8;
       P.pos.copy(spot.pos); const d = spot.dir.clone().normalize();
@@ -90,7 +96,13 @@
   }
   P.bank = bankAngle;
   function bankAngle() { tU.set(0, 1, 0).applyQuaternion(tq.copy(P.q).invert()); return Math.atan2(tU.x, tU.y); }
-  function aoaLimit(p) { if (p > 0) { const lim = (F.aoaLimit + 2) * deg; if (P.aoa > F.aoaLimit * deg) p = Math.min(p, IW.clamp((lim - P.aoa) / (2 * deg), 0, 1)); } return p; }
+  function aoaLimit(p) {
+    if (p > 0) {
+      const lim = (F.aoaLimit + 2) * deg; if (P.aoa > F.aoaLimit * deg) p = Math.min(p, IW.clamp((lim - P.aoa) / (2 * deg), 0, 1));
+      if (F.gLimit && P.gload > F.gLimit - 1.5) p = Math.min(p, IW.clamp((F.gLimit - P.gload) / 1.5, -0.25, 1));   // the jet eases off the pull at its g limit
+    }
+    return p;
+  }
   // the mouse-aim instructor: fly the stick so the nose follows the aim direction
   function instructor(aim, yawIn) {
     tA.copy(aim).applyQuaternion(tq.copy(P.q).invert());   // aim in the aircraft's own frame
@@ -129,7 +141,7 @@
     // gear and flaps move over time; the engine spools
     P.gear = IW.clamp(P.gear + Math.sign(P.gearWant - P.gear) * dt / F.gearTime, 0, 1); if (Math.abs(P.gear - P.gearWant) < 0.01) P.gear = P.gearWant;
     P.flaps += IW.clamp(P.flapsWant - P.flaps, -dt * 0.5, dt * 0.5);
-    P.rpm = IW.damp(P.rpm, 0.22 + P.throttle * 0.78, 1.6, dt);
+    P.rpm = IW.damp(P.rpm, 0.22 + P.throttle * 0.78, F.spool || 1.6, dt);
     P.ctl.flaps = P.flaps; P.ctl.gear = P.gear;
     physics(dt, c);
     contact(dt, c);
@@ -348,7 +360,7 @@
     P.model.root.position.copy(P.render); P.model.root.quaternion.copy(P.renderQ);
     P.ctl.canopy = P.alive && (P.state === 'rearm' || (P.grounded && P.throttle < 0.5)) ? 1 : 0;   // the hood opens on the deck
     P.model.animate(dt, P.rpm, P.ctl);
-    IW.audio.engine(P.rpm, P.throttle, P.speed, P.alive && IW.playing());
+    IW.audio.engine(P.rpm, P.throttle, P.speed, P.alive && IW.playing(), P.jet);
     IW.audio.stallHorn(P.alive && (P.stalled || (P.aoa > (F.aoaLimit + 1) * deg && P.speed > 20)) && !P.grounded);
   };
 

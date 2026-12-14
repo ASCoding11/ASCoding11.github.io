@@ -1,5 +1,6 @@
 # Ironwing ships, modelled in Blender (frame as lib.py: forward -Y, up +Z, the ship's right (starboard) side is -X).
-# Invented classes in real sizes: the carrier (236 m), a destroyer (112 m) and a cruiser (172 m). Painted in neutral
+# Invented classes in real sizes: the carrier (236 m), a destroyer (112 m), a cruiser (172 m) and a fleet oiler
+# (the `tanker`, 150 m: it ships in assets/campaign.glb with the later missions' aircraft). Painted in neutral
 # greys: the game tints each ship for its side. No hull numbers, flags or ensigns. Node layout (glTF, game frame):
 #   <kind>                 root (waterline at y = 0, centre of the hull)
 #     <kind>_hull          everything that doesn't move (materials: paint, dark, wood, glass)
@@ -201,12 +202,64 @@ def carrier():
     fun = [(ix - 0.3, iy + 6.5, D + 20.5)]
     return root, h, dk, light, heavy, fun, L, D, radars
 
-def build_all(out, tex=0, texdir=None):
+def tanker():
+    """A fleet oiler, 150 m: a long low well deck with a catwalk and pipe runs over the tanks, the bridge amidships,
+    engines, funnel and crew aft, kingposts for the fuelling hoses, and a gun tub at each end."""
+    kind = 'tanker'; L, B, D = 150, 20, 8.5
+    root = empty(kind)
+    parts = [hull(kind + '_h', L, B, D, 8.0, sheer=2.4, transom=0.85, flare=0.04)]
+    dz = D
+    # forecastle, the bridge island amidships, the poop aft
+    parts.append(part(box(kind + '_fc', (0, -L * 0.41, dz + 1.2), (B * 0.7, 16, 2.4), bev=0.2), HULL))
+    my = -L * 0.06
+    parts.append(part(box(kind + '_mb1', (0, my, dz + 2.0), (B * 0.86, 15, 4.0), bev=0.15), HULL))
+    parts.append(part(box(kind + '_mb2', (0, my - 0.5, dz + 5.4), (B * 0.7, 11, 2.8), bev=0.12), HULL))
+    parts.append(windows(kind + '_mw', 0, my - 0.9, dz + 5.9, B * 0.68, 9.5, 0.6))
+    parts.append(part(box(kind + '_mb3', (0, my, dz + 7.9), (B * 0.5, 7, 2.2), bev=0.1), HULL))
+    parts.append(windows(kind + '_mw2', 0, my - 0.4, dz + 8.3, B * 0.48, 6, 0.6))
+    parts += mast(kind + '_fm', 0, my + 1.5, dz + 9.0, 11, yard=B * 0.5, radar=False)
+    ay = L * 0.34
+    parts.append(part(box(kind + '_ab1', (0, ay, dz + 2.2), (B * 0.86, 30, 4.4), bev=0.18), HULL))
+    parts.append(part(box(kind + '_ab2', (0, ay - 2, dz + 5.8), (B * 0.66, 18, 2.8), bev=0.12), HULL))
+    parts.append(windows(kind + '_aw', 0, ay - 2.4, dz + 6.2, B * 0.64, 16.5, 0.55))
+    parts += funnel(kind + '_fun0', 0, ay + 3, dz + 7.0, 2.4, 9.0, rake=6)
+    fun = [(0, ay + 3.9, dz + 16.4)]
+    # the well deck: catwalk on stanchions, pipe runs, tank hatches, hose kingposts
+    for (y0, y1) in ((-L * 0.36, my - 8), (my + 8, ay - 15.5)):
+        yc, ln = (y0 + y1) / 2, y1 - y0
+        parts.append(part(box(kind + '_cat', (0, yc, dz + 2.3), (1.6, ln, 0.18), bev=0.03), DARK, 'dark'))
+        n = max(2, int(ln // 7))
+        for i in range(n + 1):
+            parts.append(part(box(kind + '_cs', (0, y0 + ln * i / n, dz + 1.15), (0.25, 0.25, 2.3), bev=0.02), DARK, 'dark'))
+        for sx in (-3.2, -2.4, 2.4, 3.2):
+            parts.append(part(cyl(kind + '_pipe', 0.22, y0 + 1, y1 - 1, axis='Y', c=(sx, 0, dz + 0.45), n=8), '#6b7177', 'paint'))
+        m = max(2, int(ln // 9))
+        for i in range(m):
+            for sx in (-B * 0.27, B * 0.27):
+                parts.append(part(cyl(kind + '_hatch', 1.1, dz, dz + 0.5, axis='Z', c=(sx, y0 + ln * (i + 0.5) / m, 0), n=12), '#80878d', 'paint'))
+    for y in (-L * 0.24, L * 0.1):
+        for sx in (1, -1):
+            parts.append(part(cyl(kind + '_kp', 0.38, dz, dz + 13, axis='Z', c=(sx * B * 0.3, y, 0), n=10, r1=0.24), HULL))
+            parts.append(part(sweep(kind + '_boom', [(sx * B * 0.3, y, dz + 3), (sx * B * 0.52, y + 9, dz + 10)], dict(w=0.3, h=0.3, e=2), n=6), DARK, 'dark'))
+        parts.append(part(box(kind + '_kx', (0, y, dz + 12.4), (B * 0.6 + 0.6, 0.5, 0.5), bev=0.05), HULL))
+    # boats, anchors, and the guns an oiler in a war zone carries
+    for sx in (1, -1):
+        parts.append(boat(kind + '_boat', sx * B * 0.36, ay + 6, dz + 5.6, 8, 2.2))
+        parts.append(part(box(kind + '_anchor', (sx * B * 0.4, -L * 0.45, D - 1.2), (0.25, 1.4, 1.6), bev=0.05), DARK, 'dark'))
+    light = []
+    for (x, y, z) in ((0, -L * 0.43, dz + 2.4), (0, L * 0.455, dz + 4.4), (B * 0.3, ay - 9, dz + 7.2), (-B * 0.3, ay - 9, dz + 7.2)):
+        parts += aa_mount(kind + '_aa', x, y, z, r=1.25)
+        light.append((x, y, z + 1.0))
+    radars = [p for p in parts if 'radar' in p.keys()]; parts = [p for p in parts if 'radar' not in p.keys()]
+    h = join(parts, kind + '_hull'); h.parent = root
+    return root, h, None, light, [], fun, L, D, radars
+
+def build_all(out, tex=0, texdir=None, kinds=('carrier', 'destroyer', 'cruiser')):
     """tex: texture size for the carrier's baked set (0 = vertex colours only, as the other ships)."""
     import bpy, os, time
-    for kind in ('carrier', 'destroyer', 'cruiser'):
+    for kind in kinds:
         lib.reset(); t = time.time()
-        root, h, deck, light, heavy, fun, L, D, radars = carrier() if kind == 'carrier' else warship(kind)
+        root, h, deck, light, heavy, fun, L, D, radars = carrier() if kind == 'carrier' else tanker() if kind == 'tanker' else warship(kind)
         baked = tex and kind == 'carrier'
         if baked:
             import texbake; texbake.keep_base([h])
@@ -217,7 +270,7 @@ def build_all(out, tex=0, texdir=None):
         for i, r in enumerate(radars):     # radar aerials turn about the game's Y axis
             lib.pivot(r, r['radar'], root); r.name = kind + '_radar' + str(i); r.data.name = r.name
         empty(kind + '_wakeStern', (0, L / 2, 0), root)
-        empty(kind + '_bridgeEye', (0, -L * 0.16, D + 8), root)
+        empty(kind + '_bridgeEye', (0, -L * (0.06 if kind == 'tanker' else 0.16), D + 8), root)
         lo = dup(h, kind + '_lod1'); lo.parent = root
         if deck:
             d2 = dup(deck, 'dk'); lo = join([lo, d2], kind + '_lod1'); lo.parent = root

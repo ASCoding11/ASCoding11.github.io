@@ -1,7 +1,10 @@
 # Ironwing aircraft, modelled in Blender (see lib.py for the frame: forward -Y, up +Z, right side -X, metres).
-# Five invented types, none a copy of a real aircraft: the Kestrel carrier fighter (ours, radial engine), the Shrike
-# fighter (theirs, inline engine), the twin-engine level bomber, the torpedo bomber and the dive bomber. Sizes match
-# the gameplay hit spheres in js/units.js. Node layout (glTF, game frame):
+# Eight invented types, none a copy of a real aircraft: the Kestrel carrier fighter (ours, radial engine), the Shrike
+# fighter (theirs, inline engine), the twin-engine level bomber, the torpedo bomber and the dive bomber; and for the
+# later missions the Whistler jet (ours: nose intake, tip tanks, the player flies it), the Wraith jet (theirs: a
+# pointed nose and an engine pod under each wing) and the Heron bomber (ours). Sizes match the gameplay hit spheres
+# in js/units.js. Jets have no propeller nodes; their main gear and `<kind>_gearN` (the nose leg) fold.
+# Node layout (glTF, game frame):
 #   <kind>                      root
 #     <kind>_body               airframe (materials: paint, dark)
 #     <kind>_glass              canopy and glazing
@@ -195,6 +198,22 @@ TYPES = {
                  tail=dict(x1=2.1, c0=1.3, c1=0.65, le0=4.1, le1=4.5, z=0.15), fin=dict(h=1.95, c0=1.6, c1=0.75, le0=3.9, le1=5.0, z0=0.5),
                  canopy=(-1.3, 2.2, 0.88, 0.6, 0.5), guns=[(0.0, 1.6, 1.1)], spats=(1.9, -1.3, -0.5, -1.95), tailwheel=5.0, bomb=True, brakes=True, chev=[(2.9, 0.0, 1.3, 'fus'), (4.3, 1.55, 1.4, 'wing')],
                  exhaust=(-3.3, -1.3, -0.2)),
+    # the later missions
+    'jet': dict(scheme='blue', fus=[(-5.3, 0.37, -0.37, 0.76, 2.0), (-4.9, 0.5, -0.5, 0.98, 2.0), (-3.6, 0.68, -0.7, 1.16, 2.2), (-2.2, 0.78, -0.8, 1.24, 2.4), (-0.8, 0.8, -0.82, 1.22, 2.4), (0.6, 0.76, -0.78, 1.14, 2.4), (2.0, 0.66, -0.66, 1.0, 2.3), (3.6, 0.52, -0.5, 0.8, 2.2), (5.0, 0.42, -0.36, 0.68, 2.0), (5.6, 0.36, -0.3, 0.62, 2.0)],
+                engine='jet', intake=(-5.3, 0.36), pipe=(5.6, 0.31, 0.03), prop=None, wing=dict(x0=0.6, x1=5.0, c0=2.5, c1=1.25, le0=-1.35, le1=0.2, z=-0.3, di=3, tip=0.25, brk=3.15),
+                tail=dict(x1=1.9, c0=1.2, c1=0.6, le0=4.0, le1=4.75, z=0.82), fin=dict(h=1.95, c0=1.95, c1=0.75, le0=3.25, le1=4.95, z0=0.38),
+                canopy=(-2.7, -0.5, 0.74, 0.62, 0.5), guns=[(0.95, -1.75, -0.3), (1.3, -1.6, -0.3)], gear=(1.6, -0.2, -0.35, -1.7), nosewheel=-3.7, tanks=True,
+                band=(2.5, 2.95), wingtip=4.95, hero=True),
+    'ejet': dict(scheme='red', fus=[(-5.5, 0.05, -0.05, 0.1, 2.0), (-4.9, 0.34, -0.32, 0.58, 2.2), (-3.7, 0.58, -0.58, 0.94, 2.4), (-2.1, 0.72, -0.7, 1.08, 2.5), (-0.6, 0.76, -0.72, 1.08, 2.5), (0.9, 0.7, -0.64, 1.0, 2.4), (2.5, 0.54, -0.5, 0.76, 2.3), (4.0, 0.4, -0.3, 0.5, 2.1), (5.2, 0.3, 0.05, 0.14, 2.0)],
+                 engine='pods', pods=2.05, prop=None, wing=dict(x0=0.55, x1=5.5, c0=2.6, c1=1.1, le0=-1.5, le1=0.7, z=-0.38, di=4, tip=0.35),
+                 tail=dict(x1=1.9, c0=1.15, c1=0.55, le0=4.0, le1=4.75, z=1.0), fin=dict(h=1.85, c0=1.75, c1=0.7, le0=3.45, le1=4.85, z0=0.34),
+                 canopy=(-1.9, 0.1, 0.7, 0.58, 0.5), guns=[(0.2, -4.7, 0.05), (0.2, -4.7, -0.18)], gear=(2.05, -0.1, -0.5, -1.75), nosewheel=-3.5,
+                 chev=[(2.7, 0.05, 1.2, 'fus'), (3.9, 1.7, 1.3, 'wing')]),
+    'heron': dict(scheme='blue', heavy=True, fus=[(-7.9, 0.5, -0.5, 0.8, 2.0), (-7.2, 0.9, -0.9, 1.5, 2.2), (-5.6, 1.1, -1.1, 1.95, 2.5), (-3.0, 1.2, -1.2, 2.15, 2.6), (0.0, 1.2, -1.15, 2.15, 2.6), (3.0, 1.05, -0.95, 1.85, 2.5), (5.6, 0.85, -0.6, 1.3, 2.4), (7.4, 0.62, -0.25, 0.8, 2.2), (8.3, 0.5, 0.05, 0.4, 2.0)],
+                  engine='twin', prop=None, wing=dict(x0=1.0, x1=11.2, c0=4.0, c1=1.5, le0=-2.5, le1=-1.3, z=0.75, di=3, tip=0.8),
+                  tail=dict(x1=4.0, c0=2.0, c1=1.0, le0=6.2, le1=6.8, z=0.5), fin=dict(h=3.0, c0=2.4, c1=1.3, le0=5.9, le1=7.1, z0=0.7),
+                  canopy=(-5.4, -3.4, 1.05, 1.05, 0.5), turret=(2.2, 1.25), tailgun=8.4, nacelles=3.8, nacz=0.62, guns=[(0.0, -7.6, 0.2), (0.0, 8.6, 0.4)],
+                  gear=(3.8, -2.9, 0.1, -2.4), tailwheel=7.4, band=(4.6, 5.2), wingtip=11.0, bay=(-2.2, 1.0, 0.5, -1.15)),
 }
 
 def build(kind):
@@ -215,6 +234,26 @@ def build(kind):
         body += [part(e, '#3a3530', 'dark') for e in exhausts(kind + '_ex', y0 + L - 0.02, -0.3, R * 0.86, 3, dy=0.12, ang=25, r=0.032, l=0.1)]
     elif T['engine'] == 'inline':
         body += [part(e, '#2f2b28', 'dark') for e in exhausts(kind + '_ex', -3.95, 0.22, 0.44, 6, dy=0.2, ang=10, r=0.04, l=0.14)]
+    elif T['engine'] == 'jet':
+        # a jet with its intake in the nose: a lip in the side's colour, the dark duct and a bullet fairing in its mouth; the tailpipe aft
+        iy, ir = T['intake']
+        body.append(part(torus(kind + '_lip', ir * 0.98, 0.05, c=(0, iy + 0.03, 0), axis='Y', n=24, m=8), S['mark']))
+        body.append(part(cyl(kind + '_duct', ir * 0.95, iy - 0.015, iy + 0.02, axis='Y', n=24), '#0b0b0c', 'dark'))
+        body.append(part(lathe(kind + '_bullet', [(0.001, iy - 0.28), (ir * 0.2, iy - 0.2), (ir * 0.36, iy - 0.02), (ir * 0.4, iy + 0.03)], n=16, axis='Y', cap1=True), S['bot']))
+        py, pr, pz = T['pipe']
+        noz = lathe(kind + '_nozzle', [(pr * 1.05, py - 0.3), (pr * 1.0, py + 0.16), (pr * 0.88, py + 0.18), (pr * 0.86, py - 0.12)], n=24, axis='Y'); move(noz, (0, 0, pz)); body.append(part(noz, '#3b3733', 'dark'))
+        body.append(part(cyl(kind + '_pipe', pr * 0.86, py - 0.14, py - 0.12, axis='Y', c=(0, 0, pz), n=24), '#070707', 'dark'))
+    elif T['engine'] == 'pods':
+        # a jet engine in a pod under each wing: a round intake, a long barrel, a dark pipe
+        Wp = T['wing']
+        for s_ in (1, -1):
+            x = s_ * T['pods']; zc = Wp['z'] + (T['pods'] - Wp['x0']) * math.tan(math.radians(Wp['di'])) - 0.36
+            pod = loft_y(kind + '_pod', [dict(y=-2.9, zt=zc + 0.3, zb=zc - 0.3, w=0.6, e=2, x=x), dict(y=-2.4, zt=zc + 0.4, zb=zc - 0.4, w=0.8, e=2, x=x), dict(y=-0.6, zt=zc + 0.42, zb=zc - 0.42, w=0.84, e=2.1, x=x), dict(y=1.2, zt=zc + 0.36, zb=zc - 0.36, w=0.72, e=2, x=x), dict(y=2.1, zt=zc + 0.27, zb=zc - 0.27, w=0.54, e=2, x=x)], n=18)
+            subsurf(pod, 1); part(pod, sfn); body.append(pod)
+            body.append(part(torus(kind + '_plip', 0.29, 0.04, c=(x, -2.9, zc), axis='Y', n=20, m=6), S['mark']))
+            body.append(part(cyl(kind + '_pduct', 0.28, -2.93, -2.9, axis='Y', c=(x, 0, zc), n=20), '#0b0b0c', 'dark'))
+            body.append(part(cyl(kind + '_ppipe', 0.25, 2.1, 2.13, axis='Y', c=(x, 0, zc), n=20), '#070707', 'dark'))
+            body.append(part(torus(kind + '_pnoz', 0.26, 0.03, c=(x, 2.1, zc), axis='Y', n=20, m=6), '#3b3733', 'dark'))
     if T.get('scoop'):
         sc = loft_y(kind + '_scoop', [dict(y=-1.2, zt=-0.6, zb=-0.62, w=0.5, e=2.5), dict(y=-0.7, zt=-0.6, zb=-1.02, w=0.62, e=3), dict(y=0.4, zt=-0.6, zb=-0.95, w=0.58, e=3), dict(y=1.2, zt=-0.58, zb=-0.62, w=0.3, e=2.5)], n=16)
         part(sc, S['bot']); body.append(sc)
@@ -233,6 +272,13 @@ def build(kind):
             win, wout = wst[:i + 1] + [mid], [mid] + wst[i + 1:]; break
     wl = wing(kind + '_wingL', win); wo = wing(kind + '_wingOut', wout)
     part(wr, sfn); part(wl, sfn); part(wo, sfn); body += [wr, wl]
+    if T.get('tanks'):      # a drop tank on each wingtip (the left one goes with the outer panel when the wing breaks)
+        xt = W['x1'] + W.get('tip', 0) * 0.75; zt_ = W['z'] + (xt - W['x0']) * math.tan(math.radians(W['di'])); yt = W['le1'] + W['c1'] * 0.42
+        for s_ in (1, -1):
+            tk = lathe(kind + '_tank', [(0.001, -1.45), (0.12, -1.3), (0.24, -0.8), (0.28, -0.1), (0.26, 0.6), (0.14, 1.3), (0.001, 1.6)], n=14, axis='Y')
+            move(tk, (s_ * xt, yt, zt_)); part(tk, (lambda c, n: S['mark'] if c.y < yt - 1.0 else S['bot']))
+            if s_ > 0: wo = join([wo, tk], kind + '_wingOut')
+            else: body.append(tk)
     # fillets where the wing meets the fuselage
     for s in (1, -1):
         fl = loft_y(kind + '_fillet', [dict(y=W['le0'] + 0.1, zt=W['z'] + 0.05, zb=W['z'] - 0.05, w=0.2, e=2, x=s * W['x0'] * 1.05), dict(y=W['le0'] + W['c0'] * 0.4, zt=W['z'] + 0.22, zb=W['z'] - 0.14, w=0.6, e=2.2, x=s * W['x0'] * 1.1), dict(y=W['le0'] + W['c0'] * 1.05, zt=W['z'] + 0.12, zb=W['z'] - 0.06, w=0.3, e=2, x=s * W['x0'] * 1.0)], n=12)
@@ -307,11 +353,13 @@ def build(kind):
             x = s * nx
             nac = loft_y(kind + '_nac', [dict(y=-3.9, zt=0.82, zb=-0.62, w=1.5, e=2, x=x), dict(y=-2.2, zt=0.9, zb=-0.9, w=1.6, e=2.2, x=x), dict(y=0.5, zt=0.6, zb=-0.95, w=1.3, e=2.3, x=x), dict(y=2.6, zt=0.35, zb=-0.4, w=0.6, e=2.2, x=x)], n=16)
             subsurf(nac, 1); part(nac, sfn); body.append(nac)
-            cowl, eng = radial_cowl(kind + '_n', -3.95, 0.82, 1.2, cyls=9, rows=2); move(cowl, (x, 0, 0.08)); move(eng, (x, 0, 0.08))
+            if T.get('nacz'): move(nac, (0, 0, T['nacz']))
+            nz_ = 0.08 + T.get('nacz', 0)
+            cowl, eng = radial_cowl(kind + '_n', -3.95, 0.82, 1.2, cyls=9, rows=2); move(cowl, (x, 0, nz_)); move(eng, (x, 0, nz_))
             part(cowl, sfn); part(eng, '#3b3c3d', 'dark'); body += [cowl, eng]
             body += [part(e, '#3a3530', 'dark') for e in exhausts(kind + '_nex', -2.5, -0.3, 0.0, 2, ang=0)]
-            pb, sp = prop(kind + '_prop' + ('0' if s > 0 else '1'), 1.85, 3, chord=0.3, spinner=(0.33, 0.7), tip='#1c1c1c', spin=S['spin'])
-            props.append((join(pb, kind + '_prop' + ('0' if s > 0 else '1') + '_mesh'), (x, -4.15, 0.08)))
+            pb, sp = prop(kind + '_prop' + ('0' if s > 0 else '1'), 1.85, 3, chord=0.3, spinner=(0.33, 0.7), tip=('#d9b23a' if T['scheme'] == 'blue' else '#1c1c1c'), spin=S['spin'])
+            props.append((join(pb, kind + '_prop' + ('0' if s > 0 else '1') + '_mesh'), (x, -4.15, nz_)))
     elif T.get('prop'):
         py, R, n = T['prop']
         pb, sp = prop(kind + '_prop0', R, n, chord=0.26, spinner=T.get('spinner', (0.3, 0.7)), tip='#d9b23a' if kind == 'fighter' else '#1c1c1c', spin=S['spin'])
@@ -338,7 +386,8 @@ def build(kind):
     if T.get('gear'):
         gx, gy, gtop, gw = T['gear']
         for s in (1, -1):
-            g = gear_leg(kind + ('_gearL' if s > 0 else '_gearR'), s * gx, gy, W['z'] if kind != 'bomber' else -0.4, gw, R=0.38 if kind != 'bomber' else 0.62, w=0.16 if kind != 'bomber' else 0.28, col=S['bot'])
+            big = kind == 'bomber' or T.get('heavy')
+            g = gear_leg(kind + ('_gearL' if s > 0 else '_gearR'), s * gx, gy, gtop if T.get('heavy') else (W['z'] if not big else -0.4), gw, R=0.38 if not big else 0.62, w=0.16 if not big else 0.28, col=S['bot'])
             gears.append((g, (s * gx, gy, gtop)))
     if T.get('spats'):
         gx, gy, gtop, gw = T['spats']
@@ -347,6 +396,12 @@ def build(kind):
             spat = loft_y(kind + '_spat', [dict(y=gy - 0.75, zt=gw + 0.05, zb=gw - 0.02, w=0.06, e=2, x=s * gx), dict(y=gy - 0.4, zt=gw + 0.35, zb=gw - 0.35, w=0.3, e=2.2, x=s * gx), dict(y=gy + 0.3, zt=gw + 0.4, zb=gw - 0.32, w=0.32, e=2.2, x=s * gx), dict(y=gy + 0.8, zt=gw + 0.12, zb=gw + 0.02, w=0.06, e=2, x=s * gx)], n=14)
             subsurf(spat, 1); part(leg, S['bot']); part(spat, S['bot']); body += [leg, spat]
             body.append(wheel(kind + '_spw', 0.36, 0.14, s * gx, gy, gw - 0.05))
+    if T.get('nosewheel'):      # a jet sits level on a nose leg (`<kind>_gearN`: it folds back about the game's X)
+        ny = T['nosewheel']; nt = -0.45; zw = T['gear'][3] + 0.1
+        ns = cyl(kind + '_nstrut', 0.045, zw + 0.2, nt, axis='Z', c=(0, ny, 0), n=10); part(ns, '#8f9396', 'dark')
+        nw = wheel(kind + '_nwheel', 0.27, 0.13, 0, ny, zw)
+        nd = box(kind + '_ndoor', (0.12, ny, (nt + zw) * 0.5 + 0.1), (0.025, 0.4, (nt - zw) * 0.8), bev=0.008); part(nd, S['bot'])
+        gears.append((join([ns, nw, nd], kind + '_gearN'), (0, ny, nt)))
     if T.get('tailwheel'):
         tw = wheel(kind + '_tw', 0.16, 0.08, 0, T['tailwheel'], T['fus'][-2][2] - 0.25); tl = cyl(kind + '_twl', 0.03, T['fus'][-2][2] - 0.25, T['fus'][-2][2] + 0.1, axis='Z', c=(0, T['tailwheel'] - 0.05, 0), n=6); part(tl, '#555', 'dark')
         body += [tw, tl]

@@ -22,8 +22,8 @@
     M.finished = M.failed = false; M.markers = []; M.cp = cp || 0; M.cpData = data || null;
     M.stats = Object.assign(freshStats(), data && data.stats || {});
     M.killed = new Set(data && data.dead || []);
-    W.setMood(def.mood);
-    if (!IW.player.model) IW.player.create();
+    W.setMood(def.mood, def.sky);        // def.sky: this mission's own changes laid over the mood (sun, cloud, sea)
+    IW.player.create(def.aircraft);      // 'jet' for the Whistler missions; the Kestrel otherwise
     IW.player.loadout = Object.assign({ bombs: 0, rockets: 0 }, def.loadout || {});
     def.build(M, data || {});
     def.setup(M, cp || 0, data || {});
@@ -90,8 +90,8 @@
       const sl = slots[i], start = o && o.pos ? o.pos.clone() : P.pos.clone();
       if (P.grounded) { start.addScaledVector(f, 900 + i * 60); start.y = 380 + i * 20; }
       start.addScaledVector(side, sl[0]);
-      const w = IW.units.spawnPlane({ kind: 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6 });
-      w.speed = 120; out.push(w);
+      const w = IW.units.spawnPlane({ kind: P.jet ? 'jet' : 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6 });
+      w.speed = P.grounded ? 120 : Math.max(120, P.vel.length()); out.push(w);
     }
     return out;
   };
