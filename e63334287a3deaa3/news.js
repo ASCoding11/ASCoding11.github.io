@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-14', version: '2.79.1', title: 'Faster loading across the Back Room', kind: 'fix',
+     items: [
+      'Game pictures on the Back Room and What\'s new load in a fraction of the bytes, with the same sharpness.',
+      'Point at a game\'s Play button and it starts loading before you click.']},
     {date: '2026-12-13', version: '2.79', title: 'Smash Dudes: Kerfuffle rebuilt with new fighters, powers and stages', kind: 'feature',
      cover: 'Bigger, faster, all new', tags: ['Smash Dudes', 'Platform fighter'], items: [
       'Kerfuffle is now Smash Dudes, with snappier controls: no more slow charge when you just want a quick hit.',

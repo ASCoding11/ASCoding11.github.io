@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Faster loading across the Back Room": "Carga más rápida en todo el Back Room",
+    "Game pictures on the Back Room and What's new load in a fraction of the bytes, with the same sharpness.": "Las imágenes de los juegos en el Back Room y en Novedades cargan con una fracción de los bytes, con la misma nitidez.",
+    "Point at a game's Play button and it starts loading before you click.": "Pasa el cursor sobre el botón Jugar de un juego y empieza a cargar antes de que hagas clic.",
     "Smash Dudes: Kerfuffle rebuilt with new fighters, powers and stages": "Smash Dudes: Kerfuffle rehecho con nuevos luchadores, poderes y escenarios",
     "Bigger, faster, all new": "Más grande, más rápido, todo nuevo",
     "Smash Dudes": "Smash Dudes",
