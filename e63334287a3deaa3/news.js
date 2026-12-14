@@ -117,6 +117,17 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-14', version: '2.82', title: 'A New tab with the ten newest games', kind: 'feature',
+     items: [
+      'A New tab sits right after Favorites: the ten newest games, the latest first.',
+      'It updates by itself whenever a new game comes out, on computers and on the phone page.',
+      'Star a game or press Play right from the tab, just like in the other tabs.']},
+    {date: '2026-12-14', version: '2.81', title: 'Tumble Trials: a cleaner look', kind: 'feature',
+     cover: 'A cleaner look', tags: ['Tumble Trials'], items: [
+      'The slime under every course is now a calm, deeper colour that fades softly into the horizon, instead of a bright, busy sheet.',
+      'Softer lighting keeps bright floors and beans from washing out to flat white.',
+      'Fewer floating props in the sky, and the far ones blend into the haze.',
+      'Name tags fade out with distance, so a crowd of beans is easier to read.']},
     {date: '2026-12-14', version: '2.80', title: 'New names for fourteen games', kind: 'feature',
      cover: 'New game names', tags: ['Back Room', 'Names'], items: [
       'Fourteen games have new names that say what they are. Your saved progress, skins, scores and invite links all carry over.',

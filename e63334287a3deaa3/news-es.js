@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "A New tab with the ten newest games": "Una pestaña Nuevo con los diez juegos más nuevos",
+    "A New tab sits right after Favorites: the ten newest games, the latest first.": "Una pestaña Nuevo justo después de Favoritos: los diez juegos más nuevos, el más reciente primero.",
+    "It updates by itself whenever a new game comes out, on computers and on the phone page.": "Se actualiza sola cada vez que sale un juego nuevo, en computadoras y en la página para celulares.",
+    "Star a game or press Play right from the tab, just like in the other tabs.": "Marca un juego con la estrella o toca Jugar desde la pestaña, igual que en las demás.",
+    "Tumble Trials: a cleaner look": "Tumble Trials: un aspecto más limpio",
+    "A cleaner look": "Un aspecto más limpio",
+    "Tumble Trials": "Tumble Trials",
+    "The slime under every course is now a calm, deeper colour that fades softly into the horizon, instead of a bright, busy sheet.": "La baba bajo cada recorrido ahora tiene un color más tranquilo y profundo que se funde suavemente con el horizonte, en lugar de una capa brillante y recargada.",
+    "Softer lighting keeps bright floors and beans from washing out to flat white.": "Una luz más suave evita que los suelos y los frijolitos brillantes se queden en un blanco plano.",
+    "Fewer floating props in the sky, and the far ones blend into the haze.": "Menos adornos flotando en el cielo, y los lejanos se funden con la neblina.",
+    "Name tags fade out with distance, so a crowd of beans is easier to read.": "Los nombres se desvanecen con la distancia, así que es más fácil distinguir a un grupo de frijolitos.",
     "New names for fourteen games": "Nuevos nombres para catorce juegos",
     "New game names": "Nuevos nombres de juegos",
     "Fourteen games have new names that say what they are. Your saved progress, skins, scores and invite links all carry over.": "Catorce juegos tienen nombres nuevos que dicen de qué tratan. Tu progreso, aspectos, puntuaciones y enlaces de invitación se mantienen.",
