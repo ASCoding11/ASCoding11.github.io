@@ -160,24 +160,64 @@
       p.ph += dt * (p.moving > 0.5 ? 9 : p.work ? 6 : 2);
       p.g.position.set(p.x, 0, p.z); p.g.rotation.y = p.yaw;
       M.animatePerson(p.g, p.ph, p.moving > 0.5 ? 1 : 0, p.work);
+      M.posePerson(p.g, p.moving > 0.5 ? null : p.pose, p.ph);
+      if (p.pop > 0) { p.pop -= dt; var k = 1 + Math.sin(Math.max(0, p.pop) / 0.45 * Math.PI) * 0.35; p.g.scale.set(k, k, k); } else p.g.scale.set(1, 1, 1);
+    }
+    // a helper goes about their work (walking to x, z), unless they are slacking: then they nap, play on their phone,
+    // lean on something, or once there is a break room, sit on its bench. p.hk is the helper's key in core.
+    var slackers = {}, benchN = 0, valetJob = null, foremanTo = null;
+    function helper(p, key, x, z, dt, fx, fz) {
+      p.hk = key; var s = slackers[key];
+      if (!s) { p.pose = null; p.slk = false; walkTo(p, x, z, dt, fx, fz); return true; }
+      // a break: helpers close to the break room go and sit on its bench; the rest have a coffee where they are
+      if (!p.slk) { p.slk = true; p.bench = !!L.BREAK && Math.hypot(p.x - L.BREAK.x, p.z - L.BREAK.z) < 16; }
+      if (s.kind === 'break' && !p.bench) { walkTo(p, p.x, p.z, dt); p.pose = 'coffee'; p.work = false; return false; }
+      if (s.kind === 'break' && L.BREAK) {
+        var n = benchN++, bx = L.BREAK.x - 0.6 + (n % 3) * 0.6, bz = L.BREAK.z + (n >= 3 ? 1.6 : 0);
+        walkTo(p, bx, bz, dt, bx, bz + 5); p.pose = n >= 3 ? 'nap' : 'sit';
+      } else { walkTo(p, p.x, p.z, dt); p.pose = s.kind; }
+      p.work = false; return false;
     }
     LF.people = function (dt) {
       var S = core.S, k;
       for (k in people) people[k].used = false;
+      slackers = {}; benchN = 0; core.slackers().forEach(function (x) { slackers[x.key] = x; });
+      // the cashier behind the register, ringing it up while there is money in it
+      for (var ci = 0; ci < (S.staff.cashier || 0); ci++) { var cp = person('c' + ci, 'cashier'); if (helper(cp, 'cashier:' + ci, L.REG.x - 0.8 + ci * 1.6, L.REG.z - 1.3, dt, L.REG.x - 0.8 + ci * 1.6, L.REG.z + 4)) cp.work = S.till > 0 && cp.moving < 0.5; }
+      // the valet waits on the cars' lane and runs to each bay as a waiting car is brought in
+      if (valetJob && (valetJob.t -= dt) <= 0) valetJob = null;
+      for (ci = 0; ci < (S.staff.valet || 0); ci++) {
+        var vp = person('va' + ci, 'valet'), vb = valetJob && ci === 0 ? L.BAYS[valetJob.bay] : null;
+        if (helper(vp, 'valet:' + ci, vb ? vb.x - 2.4 : -4 + ci * 9, vb ? vb.z + 5.5 : -15.5, dt, vb ? vb.x : -4 + ci * 9, vb ? vb.z : -30)) vp.work = false;
+      }
+      // the detailer polishes the car that just finished, then waits by the front of the bays
+      for (ci = 0; ci < (S.staff.detailer || 0); ci++) {
+        var dp = person('d' + ci, 'detailer'), busy = core.detailBusy(ci) > 0 && dp.bay != null ? L.BAYS[dp.bay] : null;
+        if (helper(dp, 'detailer:' + ci, busy ? busy.x + 1.8 : -22 + ci * 14, busy ? busy.z + 2.6 : -15.5, dt, busy ? busy.x : -22 + ci * 14, busy ? busy.z : -30)) dp.work = !!busy && dp.moving < 0.5;
+      }
+      // the foreman walks to whoever is slacking, or to the upgrade they just bought, or patrols the bays
+      if (S.staff.foreman > 0) {
+        var fp = person('fo0', 'foreman'), fs = null;
+        for (k in slackers) { var sp = people[pkey(k)]; if (sp && sp.hk === k) { fs = sp; break; } }
+        if (foremanTo && (foremanTo.t -= dt) <= 0) foremanTo = null;
+        if (!fs && !foremanTo && (fp.tx == null || Math.hypot(fp.tx - fp.x, fp.tz - fp.z) < 0.3)) { var nb = core.bays(), bb = L.BAYS[Math.floor(Math.random() * nb)]; fp.tx = bb.x + 3.2; fp.tz = bb.z + 6; }
+        var ft = fs ? { x: fs.x + 1.2, z: fs.z + 1.2 } : foremanTo || { x: fp.tx, z: fp.tz };
+        fp.hk = 'foreman:0'; fp.pose = null; walkTo(fp, ft.x, ft.z, dt, fs ? fs.x : ft.x, fs ? fs.z : ft.z - 4); fp.work = !!foremanTo && fp.moving < 0.5;
+      }
       // mechanics at their bays
       var bl = core.bayList();
       bl.forEach(function (b) {
         if (!b.staffed) return;
         var p = person('m' + b.i, 'mechanic'), bay = L.BAYS[b.i], working = !!(b.cust && b.cust.t > 1.2 && LF.arrived(b.i));
         var side = b.cust ? (b.cust.job === 'tire' ? -1.6 : 1.6) : 2.6;
-        walkTo(p, bay.x + side, bay.z + (working ? 1.4 : 4.5), dt, bay.x, bay.z); p.work = working && p.moving < 0.5;
+        if (helper(p, 'mechanic:' + b.i, bay.x + side, bay.z + (working ? 1.4 : 4.5), dt, bay.x, bay.z)) p.work = working && p.moving < 0.5;
       });
       // salespeople by the desk, or with a buyer
       var deals = S.buyers.filter(function (b) { return b.st === 'deal'; });
       for (var i = 0; i < S.staff.sales; i++) {
         var p = person('s' + i, 'sales'), b = deals[i], spot = b ? dispSpot(b.uid) : null;
-        if (spot) walkTo(p, spot.x + 2.2, spot.z + 2, dt, spot.x, spot.z); else walkTo(p, L.DESK.x - 2 + i * 1.5, L.DESK.z + 1.4, dt, L.DESK.x, L.DESK.z + 6);
-        p.work = !!spot && p.moving < 0.5;
+        var ok = spot ? helper(p, 'sales:' + i, spot.x + 2.2, spot.z + 2, dt, spot.x, spot.z) : helper(p, 'sales:' + i, L.DESK.x - 2 + i * 1.5, L.DESK.z + 1.4, dt, L.DESK.x, L.DESK.z + 6);
+        if (ok) p.work = !!spot && p.moving < 0.5;
       }
       // buyers by the cars they like
       S.buyers.forEach(function (b) {
@@ -186,7 +226,7 @@
         p.buyer = b.id; p.ready = b.t >= 2;
       });
       // restorers round the restoration car
-      if (core.has('resto')) for (i = 0; i < S.staff.restorer; i++) { var r = person('r' + i, 'restorer'), a = i / 4 * Math.PI * 2 + 0.6; walkTo(r, L.RESTO.x + Math.cos(a) * 3, L.RESTO.z + Math.sin(a) * 3.4, dt, L.RESTO.x, L.RESTO.z); r.work = !!S.resto && !core.restoreReady() && r.moving < 0.5; }
+      if (core.has('resto')) for (i = 0; i < S.staff.restorer; i++) { var r = person('r' + i, 'restorer'), a = i / 4 * Math.PI * 2 + 0.6; if (helper(r, 'restorer:' + i, L.RESTO.x + Math.cos(a) * 3, L.RESTO.z + Math.sin(a) * 3.4, dt, L.RESTO.x, L.RESTO.z)) r.work = !!S.resto && !core.restoreReady() && r.moving < 0.5; }
       if (core.has('parts')) for (i = 0; i < S.staff.factory; i++) { var f = person('f' + i, 'factory'); walkTo(f, -150 - 12 + i * 4, -10 + 12.5, dt, -150 - 12 + i * 4, -10); f.work = S.kits < 20; }
       // gallery visitors
       var nGal = core.allCars().filter(function (c) { return c.gal; }).length;
@@ -197,6 +237,13 @@
       }
       for (k in people) { var q = people[k]; if (!q.used) { world.puff(q.x, 0.4, q.z, 4, 0xffffff, 1); root.remove(q.g); delete people[k]; } else draw(q, dt); }
     };
+    function pkey(hk) { var q = hk.split(':'), m = { mechanic: 'm', sales: 's', restorer: 'r', factory: 'f', cashier: 'c', valet: 'va', detailer: 'd', foreman: 'fo' }; return (m[q[0]] || q[0]) + q[1]; }
+    // where a helper stands now ({ x, z } or null), by their key in core ('mechanic:0')
+    LF.helperAt = function (hk) { var p = people[pkey(hk)]; return p && p.hk === hk ? p : null; };
+    LF.pop = function (hk) { var p = LF.helperAt(hk); if (p) { p.pop = 0.45; p.pose = null; } };
+    LF.valetGo = function (bay) { valetJob = { bay: bay, t: 2.6 }; };
+    LF.detailGo = function (i, bay) { var p = people['d' + i]; if (p) p.bay = bay; };
+    LF.foremanGo = function (x, z) { foremanTo = { x: x, z: z, t: 3 }; };
     LF.buyerNear = function (x, z, r) {
       var best = null, bd = r * r;
       for (var k in people) { var p = people[k]; if (p.buyer == null) continue; var d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z); if (d < bd) { bd = d; best = p; } }

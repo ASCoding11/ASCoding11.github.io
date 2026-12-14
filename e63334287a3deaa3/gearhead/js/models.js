@@ -208,7 +208,11 @@
     restorer: { shirt: 0xff7a1a, pants: 0x3a3f66, skin: 0xc98a5e, hat: 0x2b2f6a },
     factory: { shirt: 0x24b5a0, pants: 0x2b2f5a, skin: 0xedb890, hat: 0xffcc1a, hard: true },
     buyer: { shirt: 0xb04dff, pants: 0x3a3f66, skin: 0xffc99e, hair: 0x6a4a2a },
-    visitor: { shirt: 0x3ddc6a, pants: 0x4d6bff, skin: 0xe0a77a, hair: 0x1c1410 }
+    visitor: { shirt: 0x3ddc6a, pants: 0x4d6bff, skin: 0xe0a77a, hair: 0x1c1410 },
+    cashier: { shirt: 0xffd21f, pants: 0x2a2060, skin: 0xc98a5e, hat: 0x2fd17a },
+    valet: { shirt: 0xf3efe6, pants: 0x1d2b44, skin: 0xf6c9a4, hat: 0xe8455b, vest: 0xe8455b },
+    detailer: { shirt: 0x22e0c0, pants: 0x2b2f5a, skin: 0x8d5a3b, hat: 0xff5ad1, rag: 0xffd21f },
+    foreman: { shirt: 0x2f5bff, pants: 0x3a3f66, skin: 0xffc99e, hat: 0xffffff, hard: true, vest: 0xd8ff3a, clip: true }
   };
   var SHIRTS = [0xb04dff, 0x3ddc6a, 0x1fc8ff, 0xffd21f, 0xff3d6e, 0xff8a1f, 0xff5ad1, 0x4d6bff, 0x22e0c0], SKINS = [0xffc99e, 0xe0a77a, 0xc98a5e, 0x8d5a3b, 0xf6c9a4];
   var faceTex = null;
@@ -228,9 +232,12 @@
     P.ll = limb(0.24, 0.72, 0.26, pants, -0.14, 0.74); P.rl = limb(0.24, 0.72, 0.26, pants, 0.14, 0.74);
     var torso = mesh(box(0.6, 0.66, 0.32), shirt, 0, 1.07, 0); g.add(torso); P.torso = torso;
     if (k.overalls) torso.add(mesh(box(0.42, 0.3, 0.34), std(0xf3efe6, 0.8), 0, 0.12, 0, false));
+    if (k.vest) { torso.add(mesh(box(0.64, 0.56, 0.36), std(k.vest, 0.6), 0, -0.03, 0, false)); torso.add(mesh(box(0.66, 0.06, 0.38), std(0xe8eef6, 0.2, 0.6), 0, -0.12, 0, false)); }
     if (k.tie) torso.add(mesh(box(0.08, 0.4, 0.34), std(k.tie, 0.5, 0.3), 0, 0.05, 0, false));
     P.la = limb(0.2, 0.62, 0.22, shirt, -0.41, 1.38); P.ra = limb(0.2, 0.62, 0.22, shirt, 0.41, 1.38);
     P.la.children[0].add(mesh(box(0.2, 0.14, 0.22), skin, 0, -0.36, 0, false)); P.ra.children[0].add(mesh(box(0.2, 0.14, 0.22), skin, 0, -0.36, 0, false));
+    if (k.clip) { var cb = mesh(box(0.34, 0.44, 0.04), std(0xb07a45, 0.8), 0.05, -0.42, 0.16, false); cb.add(mesh(box(0.28, 0.32, 0.01), std(0xffffff, 0.9), 0, -0.02, 0.025, false)); cb.rotation.x = -0.4; P.la.children[0].add(cb); }
+    if (k.rag) P.ra.children[0].add(mesh(box(0.22, 0.08, 0.3), std(k.rag, 0.9), 0, -0.45, 0.05, false));
     var head = new THREE.Group(); head.position.y = 1.62; g.add(head); P.head = head;
     head.add(mesh(cyl(0.26, 0.26, 0.48, 16), skin, 0, 0.2, 0));
     var f = new THREE.Mesh(geoC.face || (geoC.face = new THREE.PlaneGeometry(0.36, 0.36)), mat('face', function () { return new THREE.MeshStandardMaterial({ map: face(), transparent: true, alphaTest: 0.5, roughness: 0.8 }); }));
@@ -252,6 +259,39 @@
     if (work) { P.la.rotation.x = -1.2 + Math.sin(phase * 2.4) * 0.35; P.ra.rotation.x = -1.0 - Math.sin(phase * 2.4) * 0.35; }
     else { P.la.rotation.x = -s * 0.9; P.ra.rotation.x = s * 0.9; }
     P.torso.position.y = 1.07 + Math.abs(Math.cos(phase)) * 0.05 * amt;
+  };
+
+  // slacking poses, laid over the walk cycle: 'sit' (on a bench), 'nap' (sitting on the ground, head down),
+  // 'phone' (looking down at a phone), 'lean' (arms crossed, leaning), or null to stand normally again
+  var phoneG = null, phoneM = null;
+  function cup(P) {   // a coffee cup in the right hand, made the first time it is needed
+    if (!P.cup) { P.cup = new THREE.Group(); P.cup.add(mesh(cyl(0.09, 0.07, 0.2, 10), std(0xffffff, 0.5), 0, 0, 0, false)); P.cup.add(mesh(cyl(0.085, 0.085, 0.02, 10), std(0x6a3a1a, 0.6), 0, 0.095, 0, false)); P.cup.position.set(0, -0.5, 0.12); P.ra.children[0].add(P.cup); }
+    return P.cup;
+  }
+  M.posePerson = function (g, pose, ph) {
+    var P = g.userData.parts; if (!P) return;
+    P.la.rotation.y = P.la.rotation.z = P.ra.rotation.y = P.ra.rotation.z = 0; P.head.rotation.set(0, 0, 0); g.rotation.z = 0; g.position.y = 0;
+    if (P.phone) P.phone.visible = false; if (P.cup) P.cup.visible = false;
+    if (!pose) return;
+    if (pose === 'sit' || pose === 'nap') {
+      P.ll.rotation.x = P.rl.rotation.x = -1.45; P.la.rotation.x = P.ra.rotation.x = -0.25;
+      g.position.y = pose === 'sit' ? -0.22 : -0.6;
+      if (pose === 'nap') { P.head.rotation.z = 0.5; P.head.rotation.x = 0.35 + Math.sin(ph * 0.5) * 0.05; P.torso.position.y = 1.07 + Math.sin(ph * 0.5) * 0.02; }
+      else { P.head.rotation.x = -0.1; P.ra.rotation.x = -1.6 + Math.sin(ph) * 0.1; cup(P).visible = true; }   // a coffee break
+    } else if (pose === 'phone') {
+      P.ll.rotation.x = P.rl.rotation.x = 0; P.ra.rotation.x = -1.75; P.ra.rotation.z = 0.35; P.la.rotation.x = -0.2; P.head.rotation.x = 0.4;
+      if (!P.phone) {
+        phoneG = phoneG || box(0.13, 0.22, 0.03); phoneM = phoneM || new THREE.MeshBasicMaterial({ color: 0x7fe8ff });
+        P.phone = new THREE.Mesh(phoneG, phoneM); P.phone.position.set(0, -0.5, 0.12); P.phone.rotation.x = 1.2; P.ra.children[0].add(P.phone);
+      }
+      P.phone.visible = true; P.torso.position.y = 1.07;
+    } else if (pose === 'coffee') {
+      P.ll.rotation.x = P.rl.rotation.x = 0; P.la.rotation.x = -0.15; P.ra.rotation.x = -2.0 + Math.max(0, Math.sin(ph * 0.6)) * 0.35; P.ra.rotation.z = 0.45; P.head.rotation.x = -0.12; P.torso.position.y = 1.07;
+      cup(P).visible = true;
+    } else if (pose === 'lean') {
+      P.ll.rotation.x = 0.12; P.rl.rotation.x = -0.05; g.rotation.z = 0.16;
+      P.la.rotation.set(-1.25, 0, 0.75); P.ra.rotation.set(-1.15, 0, -0.75); P.head.rotation.z = -0.12 + Math.sin(ph * 0.4) * 0.05; P.torso.position.y = 1.07;
+    }
   };
 
   // ---------- labels drawn on a canvas (pad prices, names over people)

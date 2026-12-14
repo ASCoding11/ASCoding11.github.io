@@ -182,15 +182,15 @@ Back Room card:
           <details class="gc-more">
             <summary aria-label="More about Gearhead"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">A bright third-person garage tycoon. Fix customers' cars with your own hands, step on glowing pads to build, hire mechanics so the shop runs without you, and grow from a backyard garage to a glass showroom, a collector gallery and a second district on the coast. Your first pad is seconds away and your first mechanic under a minute.</p>
+              <p class="gc-long">A bright third-person garage tycoon. Fix customers' cars with your own hands, step on glowing pads to build, then hire a crew (mechanics, a cashier, a valet, a detailer and a foreman) who run the shop without you, as long as you catch them slacking. Grow from a backyard garage to a glass showroom, a collector gallery and a second district on the coast. Your first pad is seconds away and your first mechanic under a minute.</p>
               <ul class="feats">
-                <li>28 things to build, from a tool rack to a hypercar pavilion and a private marina, each springing up with confetti and a fanfare</li>
+                <li>34 things to build, from a tool rack to a hypercar pavilion and a private marina, each springing up with confetti and a fanfare</li>
                 <li>Combos for fixing cars back to back, golden lucky customers who tip big, and gift boxes that drop on the lot</li>
-                <li>A glowing trail to your next goal, a "Next" bar that fills as you earn, and 29 objectives that pay out as you tick them off</li>
-                <li>Mechanics, salespeople, restorers and factory workers you can watch at work</li>
+                <li>A glowing trail to your next goal, a "Next" bar that fills as you earn, and 37 objectives that pay out as you tick them off</li>
+                <li>Hire and train eight kinds of helper you can watch at work, and catch them napping, on their phones or leaning on a car: walk up or tap them to get them back to work, twice as fast</li>
                 <li>Buy wrecks and restore them in five stages, sell cars from your showroom, or keep them in a collection book of 15 cars in seven rarities</li>
                 <li>Paint, tune and drive any car you own, and race the Town Sprint and the Ridge Circuit against your own ghost for gold</li>
-                <li>Contracts, 20 achievements, Founder Points when you start a new company, and your staff keep earning (at half speed) while you're away, for up to a day</li>
+                <li>Contracts, 22 achievements, Founder Points when you start a new company, and your staff keep earning (at half speed) while you're away, for up to 3 hours</li>
               </ul>
               <p class="note">Keyboard and mouse, or touch on a phone: left thumb walks or steers, buttons for gas, brake, drift and use. Pick Low, Medium or High graphics in Settings.</p>
             </div>
@@ -214,13 +214,19 @@ What's new (`news/gearhead.json`):
 {
   "kind": "game",
   "title": "New game: Gearhead",
-  "games": ["Gearhead"],
+  "games": [
+    "Gearhead"
+  ],
   "img": "m/thumbs/gearhead.jpg",
-  "tags": ["Gearhead", "Tycoon"],
+  "tags": [
+    "Gearhead",
+    "Tycoon"
+  ],
   "items": [
     "Gearhead: start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.",
     "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.",
     "Step on glowing pads to build: your first is seconds away, and every new building springs up with confetti.",
+    "Hire a crew who run the garage without you, and catch them when they nap on the job.",
     "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.",
     "Paint, tune and drive any car you own, race against your own ghost, and play on a phone with touch controls."
   ],
@@ -232,7 +238,8 @@ What's new (`news/gearhead.json`):
     "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.": "Arregla autos con tus propias manos y mira cómo vuelan las monedas. Los trabajos seguidos arman un combo y los clientes de la suerte dorados dejan grandes propinas.",
     "Step on glowing pads to build: your first is seconds away, and every new building springs up with confetti.": "Pisa las placas brillantes para construir: la primera está a segundos y cada edificio nuevo aparece con confeti.",
     "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.": "Restaura chatarras, vende desde tu salón y completa un álbum de 15 autos en siete rarezas.",
-    "Paint, tune and drive any car you own, race against your own ghost, and play on a phone with touch controls.": "Pinta, prepara y maneja cualquier auto tuyo, corre contra tu propio fantasma y juega en el móvil con controles táctiles."
+    "Paint, tune and drive any car you own, race against your own ghost, and play on a phone with touch controls.": "Pinta, prepara y maneja cualquier auto tuyo, corre contra tu propio fantasma y juega en el móvil con controles táctiles.",
+    "Hire a crew who run the garage without you, and catch them when they nap on the job.": "Contrata un equipo que lleve el taller sin ti y atrápalos cuando se duerman en el trabajo."
   }
 }
 ```

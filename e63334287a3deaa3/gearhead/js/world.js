@@ -37,9 +37,12 @@
     show: [30, -9], custom: [50, -22], lot: [31, 16], bay6: [6, -21], lounge: [-40, 12],
     glass: [28, 2], gallery: [-38, 28], fountain: [8, 18], coast: [118, 34],
     track: [8, -112], parts: [-104, -8], hq: [-10, -54],
-    hypershow: [168, 18], tower: [212, -2], estate: [236, -36], marina: [196, 62]
+    hypershow: [168, 18], tower: [212, -2], estate: [236, -36], marina: [196, 62],
+    // helper pads (hiring a cashier, valet, detailer or foreman, and the break room)
+    cashier: [9.5, -24.5], mech2: [-20, -14.5], valet: [0, -14], breakroom: [-46, -19], detailer: [38, -24], foreman: [-54, -14]
   };
   L.PADPOS = PADPOS;
+  L.BREAK = { x: -47.6, z: -24.3 };   // the break-room bench (slacking helpers sit here once it is built)
   // where gift boxes drop (core.gift.spot indexes this): open ground on the lot, clear of buildings and car lanes
   L.GIFTS = [[-12, -13.5], [6, -13.5], [-34, 1], [-10, 28], [-22, 24], [52, 30], [-60, -12], [64, -20]].map(function (p) { return { x: p[0], z: p[1] }; });
 
@@ -258,7 +261,8 @@
     var A = {
       tools: [-27, -36], lift: [-27, -31], wait: [-46, -6], parking: [0, 0], staff: [-46, -34], wash: [38, -35], resto: [-60, -32],
       show: [44, -6], custom: [58, -32], lot: [47, 19], lounge: [-52, 12], glass: [48, -3], gallery: [-54, 29], fountain: [4, 24],
-      coast: [128, 48], track: [0, -124], parts: [-150, -10], hq: [-18, -72], hypershow: [195, 4], tower: [225, -15], estate: [252, -52], marina: [205, 92]
+      coast: [128, 48], track: [0, -124], parts: [-150, -10], hq: [-18, -72], hypershow: [195, 4], tower: [225, -15], estate: [252, -52], marina: [205, 92],
+      breakroom: [-47, -25]
     };
     var STRUCT = {
       tools: function (g) { var tb = M.toolbox(); tb.position.set(-2, 0, 2); g.add(tb); var rack = mesh(box(3, 2.2, 0.15), std(0x2f6bff, 0.6), 1.2, 1.6, 0.4); g.add(rack); for (var i = 0; i < 5; i++) g.add(mesh(box(0.08, 0.6, 0.1), M.chrome, 0.2 + i * 0.5, 1.6, 0.55)); },
@@ -278,6 +282,16 @@
         var cl = walls(g, A.staff[0], A.staff[1], 8, 8, 3.4, std(0x8fe87a, 0.8), null, { side: 's', w: 1.6 });
         roofPlane(g, 8.6, 8.6, 3.5, navy); var s = sign('STAFF', '#2f6bff', '#fff', 3, 0.7); s.position.set(0, 3.0, 4.05); g.add(s);
         return cl;
+      },
+      // the break room: a shaded bench, a coffee machine and a snack fridge. Slacking helpers come here instead of slacking on the job
+      breakroom: function (g) {
+        slab(g, 7, 4.6, 0.1, std(0xd08a4a, 0.7));
+        var b = M.bench(); b.position.set(-0.6, 0, 0.6); g.add(b);
+        g.add(mesh(cyl(0.07, 0.07, 3.2, 6), steel, 0.6, 1.6, 0.6)); var um = mesh(new THREE.ConeGeometry(2.4, 0.8, 8, 1, true), std(0xff5a1f, 0.7), 0.6, 3.3, 0.6); um.material.side = THREE.DoubleSide; g.add(um);
+        var cm = mesh(box(0.9, 1.7, 0.7), std(0x2a2060, 0.4), -2.8, 0.85, -1.3); g.add(cm); g.add(mesh(box(0.5, 0.3, 0.05), new THREE.MeshBasicMaterial({ color: 0xffd21f }), -2.8, 1.3, -0.93, false));
+        var fr = mesh(box(1, 1.9, 0.8), std(0x1fc8ff, 0.4), 2.9, 0.95, -1.3); g.add(fr); g.add(mesh(box(0.7, 1.2, 0.05), std(0xbfe4f2, 0.1), 2.9, 1.1, -0.88, false));
+        var s = sign('BREAK ROOM', '#ff5a1f', '#fff', 3.2, 0.6); s.position.set(0, 2.4, -1.75); g.add(s);
+        return [{ x0: -50.3, z0: -26.7, x1: -49.3, z1: -25.9 }, { x0: -44.6, z0: -26.7, x1: -43.6, z1: -25.9 }];
       },
       wash: function (g) {
         var cl = walls(g, A.wash[0], A.wash[1], 20, 8, 4.4, std(0x7fd8ff, 0.6), null, null);
