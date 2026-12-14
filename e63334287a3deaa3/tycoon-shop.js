@@ -17,6 +17,10 @@
  * WHO SEES THE SHOP. Nobody, until wallet.js PAYMENTS.enabled is true (the one switch for real money on the site), except a
  * captain signed in with Google (captains.js), who sees it as a preview and is never charged (the server's rule). Every
  * element with `data-tycoon-shop` is the shop button: hidden while the shop is shut, opens the panel when clicked.
+ * Its value, if any ('cash', 'boost' or 'passes'), opens the panel at that part. TycoonShop.available() says whether the
+ * shop is open to this player, and document gets a `tycoon:shopstate` event { detail: { available } } whenever that changes,
+ * so a game can show or hide its own shop shortcuts (a "+" by the cash, a 2x boost button). TycoonShop.open(section) opens
+ * it from game code, and does nothing while the shop is shut.
  *
  * A GAME USES IT like this (after loading ../wallet.js and ../tycoon-shop.js; captains.js is already in its <head>):
  *   TycoonShop.perksNow('heartwood')   the passes this browser last saw on the account, for core.setPerks() before the
@@ -36,7 +40,7 @@
   var PASSES = {
     heartwood: [
       { id: 'x2', name: '2x Profits', em: 25, ico: 'x2', desc: 'Every sale pays double, for good.' },
-      { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Logs from trees you chop fly straight to the yard. No carrying.' },
+      { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Cash piles and finished planks fly straight to you. No walking back to collect.' },
       { id: 'speed', name: 'Faster Crews', em: 10, ico: 'speed', desc: 'Every worker, truck and machine works 50% faster.' },
       { id: 'storage', name: 'Bigger Yards', em: 9, ico: 'box', desc: 'Every log pile and store holds twice as much.' },
       { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 48 hours.' },
@@ -203,6 +207,7 @@
     '.ts-tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#e0a63a;color:#231a06;border-radius:6px;padding:2px 7px}' +
     '.ts-h3{margin:14px 2px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#9fb5aa}' +
     '.ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}' +
+    '.ts-hl{animation:tsHl 1.6s ease-out}@keyframes tsHl{0%,40%{box-shadow:0 0 0 3px #ffd34d,0 0 22px rgba(255,211,77,.7)}100%{box-shadow:0 0 0 0 rgba(255,211,77,0)}}' +
     '.ts-it{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px}' +
     '.ts-it .ts-i{width:30px;height:30px;flex:none;color:#7ff0b0;background:rgba(60,220,140,.12);border-radius:9px;padding:5px;box-sizing:border-box}' +
     '.ts-it b{display:block;font-size:15px}.ts-it small{display:block;color:#b9c8c0;font-weight:500;font-size:12.5px;margin:2px 0 7px}.ts-it em{font-style:normal;color:#ffd77a;font-size:12.5px;display:block;margin:-4px 0 6px}' +
@@ -219,8 +224,10 @@
     var el = document.createElement('div'); el.className = 'ts-toast'; el.textContent = t; document.body.appendChild(el);
     setTimeout(function () { el.style.opacity = '0'; }, 2600); setTimeout(function () { el.remove(); }, 3100);
   }
-  function open() {
+  var want = '';
+  function open(section) {
     if (!G) return;
+    want = typeof section === 'string' ? section : '';
     ensureCss();
     if (!ov) {
       ov = document.createElement('div'); ov.className = 'ts-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
@@ -234,8 +241,16 @@
     refresh();
     try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: true } })); } catch (e) {}
   }
+  // open('cash' | 'boost' | 'passes') scrolls that part of the shop into view and makes it glow for a moment.
+  function focusWant() {
+    if (!want || !ov) return;
+    var el = ov.querySelector('[data-sec="' + want + '"]'); if (!el) return;
+    want = '';
+    try { el.scrollIntoView({ block: 'center' }); } catch (e) {}
+    el.classList.add('ts-hl'); setTimeout(function () { el.classList.remove('ts-hl'); }, 1600);
+  }
   function close() { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); sure = ''; try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: false } })); } catch (e) {} }
-  api.open = open; api.close = close; api.isOpen = function () { return !!(ov && ov.parentNode); };
+  api.open = function (section) { if (G && shopOpen()) open(section); }; api.close = close; api.isOpen = function () { return !!(ov && ov.parentNode); };
   // While the panel is open it has the keyboard, wherever focus is (a purchase redraws it, dropping focus to the page):
   // Esc closes it and the game never sees a key, so WASD and the game's own Esc menu don't fire under it.
   window.addEventListener('keydown', function (e) {
@@ -256,7 +271,7 @@
     else if (SV.closed) h += '<div class="ts-gate"><p>' + esc(L('The shop isn’t open yet.')) + '</p></div>';
     else if (SV.error && !SV.balance && !SV.owned.length) h += '<div class="ts-gate"><p>' + esc(SV.error) + '</p><button type="button" class="ts-b alt" data-a="retry">' + esc(L('Try again')) + '</button></div>';
     else {
-      h += '<div class="ts-h3">' + esc(L('Game passes: buy once, keep for good')) + '</div><div class="ts-grid">';
+      h += '<div class="ts-h3" data-sec="passes">' + esc(L('Game passes: buy once, keep for good')) + '</div><div class="ts-grid">';
       (PASSES[game] || []).forEach(function (p) {
         var own = SV.owned.indexOf('ty:' + game + ':' + p.id) >= 0, k = 'pass:' + p.id;
         h += '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' +
@@ -264,10 +279,12 @@
             : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: emStr(p.em) }) : emStr(p.em)) + '</button>') + '</div></div>';
       });
       h += '</div><div class="ts-h3">' + esc(L('Cash and boosts: buy any time')) + '</div><div class="ts-grid">';
+      var secs = {};
       PRODUCTS.forEach(function (p) {
-        var k = 'prod:' + p.id, now = '';
+        var k = 'prod:' + p.id, now = '', sec = p.cash ? 'cash' : 'boost', tag = secs[sec] ? '' : ' data-sec="' + sec + '"';
+        secs[sec] = 1;
         if (p.cash) { var v = 0; try { v = G.core.cashFor(p.cash * 60); } catch (e) {} now = L('Worth {m} right now', { m: money(v) }); }
-        h += '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' + (now ? '<em>' + esc(now) + '</em>' : '') +
+        h += '<div class="ts-it"' + tag + '>' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' + (now ? '<em>' + esc(now) + '</em>' : '') +
           '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: emStr(p.em) }) : emStr(p.em)) + '</button></div></div>';
       });
       h += '</div><div class="ts-msg" id="ts-msg"></div>';
@@ -275,6 +292,7 @@
     }
     h += '</div>';
     ov.innerHTML = h;
+    if (SV.ready) focusWant();
   }
   function msg(t, bad) { var m = ov && ov.querySelector('#ts-msg'); if (!m) return; m.textContent = t || ''; m.className = 'ts-msg' + (bad ? ' bad' : ''); clearTimeout(msgT); if (t) msgT = setTimeout(function () { if (m) m.textContent = ''; }, 6000); }
   function onClick(e) {
@@ -311,14 +329,18 @@
   }
 
   // ---------------------------------------------------------------- buttons and start
+  var lastOn = null;
   function showButtons() {
-    var on = !!G && shopOpen();
+    var on = !!G && !!shopOpen();
     var els = document.querySelectorAll('[data-tycoon-shop]');
     for (var i = 0; i < els.length; i++) els[i].hidden = !on;
+    // Games show their own extra shop buttons (a "+" by the cash, a 2x boost button) only while this is true.
+    if (on !== lastOn) { lastOn = on; try { document.dispatchEvent(new CustomEvent('tycoon:shopstate', { detail: { available: on } })); } catch (e) {} }
   }
+  api.available = function () { return !!G && !!shopOpen(); };
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-tycoon-shop]');
-    if (b && G && shopOpen()) { e.preventDefault(); open(); }
+    if (b && G && shopOpen()) { e.preventDefault(); open(b.getAttribute('data-tycoon-shop') || ''); }
   });
   api.attach = function (opts) {
     if (!opts || !GAMES[opts.game] || !opts.core) return;
@@ -355,7 +377,7 @@
     '2x Boost: 30 minutes': 'Potenciador x2: 30 minutos', '2x Boost: 2 hours': 'Potenciador x2: 2 horas',
     'Every sale pays double, for good.': 'Cada venta paga el doble, para siempre.', 'Every ore sale pays double, for good.': 'Cada venta de mineral paga el doble, para siempre.',
     'Every job and every sale pays double, for good.': 'Cada trabajo y cada venta pagan el doble, para siempre.',
-    'Logs from trees you chop fly straight to the yard. No carrying.': 'Los troncos de los árboles que cortas vuelan directo al patio. Sin cargar.',
+    'Cash piles and finished planks fly straight to you. No walking back to collect.': 'Las pilas de dinero y las tablas terminadas vuelan directo a ti. Sin volver a recogerlas.',
     'Every shaft, the lift and the warehouse run themselves, no manager needed.': 'Cada pozo, el ascensor y el depósito funcionan solos, sin gerente.',
     'Pay from finished jobs and sales goes straight into your cash.': 'El pago de trabajos y ventas va directo a tu dinero.',
     'Every worker, truck and machine works 50% faster.': 'Cada trabajador, camión y máquina trabaja un 50% más rápido.',

@@ -1,0 +1,443 @@
+/*
+ * Motherlode art: everything is drawn in code on a 2D canvas, in a bright cartoon style (thick dark outlines, candy
+ * colours, round shapes). No file is needed, but if these images are in motherlode/img/ they are used instead of the
+ * drawn characters (each a single character on a transparent background, facing right, feet at the bottom centre,
+ * square, 256-512 px):
+ *   img/miner.png  img/operator.png (the lift operator)  img/carrier.png (a warehouse worker)  img/manager.png
+ *   img/ores.png   8 square ore icons in one row, left to right: coal, copper, iron, silver, gold, ruby, emerald, diamond
+ * List the ones that are there in IMAGES below (so nothing is fetched that isn't there); a broken one is skipped.
+ * Characters from images are animated by the same code: a bob while walking, a squash and stretch, a tilt for
+ * each pickaxe swing, and a flip when walking left.
+ *
+ * MLArt.miner(ctx, x, y, o)    feet at (x, y). o: { s: scale, dir: 1 right / -1 left, mode: 'walk'|'dig'|'idle'|'carry',
+ *                              t: seconds (walk cycle), swing: 0..1 (dig), ore: ore colour carried, gold: gold helmet, tint }
+ * MLArt.operator / carrier / manager(ctx, x, y, o)   the same idea
+ * MLArt.ore(ctx, i, x, y, size)                       an ore icon centred at (x, y)
+ * MLArt.rockTile(pal)                                 a 256 px canvas of a mine's rock, for createPattern
+ * plus the buildings, lift, crate, truck, clouds and UI shapes used by game.js.
+ */
+(function () {
+  'use strict';
+  var A = {};
+  var INK = '#2a1840';
+  A.INK = INK;
+
+  // ---------------------------------------------------------------- optional images
+  // IMAGES: the files that are really in img/ (without .png). Add a name here when its image is added, so the game
+  // never asks the server for a file that isn't there.
+  var IMAGES = [];   // any of: 'miner', 'operator', 'carrier', 'manager', 'ores'
+  var IMG = {};
+  IMAGES.forEach(function (n) {
+    var im = new Image();
+    im.onload = function () { IMG[n] = im; A.changed = (A.changed || 0) + 1; };
+    im.onerror = function () {};
+    im.src = 'img/' + n + '.png';
+  });
+  A.has = function (n) { return !!IMG[n]; };
+
+  // ---------------------------------------------------------------- helpers
+  function rr(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  A.rr = rr;
+  function fs(c, fill, lw) { c.fillStyle = fill; c.fill(); if (lw !== 0) { c.lineWidth = lw || 3; c.strokeStyle = INK; c.stroke(); } }
+  function circ(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); }
+  A.circ = circ;
+  function hex(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function mix(a, b, t) { var A1 = hex(a), B1 = hex(b); return 'rgb(' + Math.round(A1[0] + (B1[0] - A1[0]) * t) + ',' + Math.round(A1[1] + (B1[1] - A1[1]) * t) + ',' + Math.round(A1[2] + (B1[2] - A1[2]) * t) + ')'; }
+  A.mix = mix;
+  function shade(c, k) { return k >= 0 ? mix(c, '#ffffff', k) : mix(c, '#000000', -k); }
+  A.shade = shade;
+  function rnd(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
+  A.rnd = rnd;
+  function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+
+  // An image-based character, feet at (0,0) after the caller's transform. h: height in world px.
+  function sprite(c, im, h, o) {
+    var bob = o.mode === 'walk' || o.mode === 'carry' ? Math.abs(Math.sin(o.t * 9)) * 4 : 0;
+    var sq = o.mode === 'dig' ? 1 + 0.08 * Math.sin(o.swing * Math.PI) : 1 + 0.03 * Math.sin(o.t * 4);
+    c.save();
+    c.translate(0, -bob);
+    if (o.mode === 'dig') c.rotate((ease(o.swing) - 0.4) * 0.35);
+    c.scale(1 / Math.sqrt(sq), sq);
+    c.drawImage(im, -h / 2, -h, h, h);
+    c.restore();
+  }
+
+  // ---------------------------------------------------------------- characters
+  // Shared chibi body: big head, round helmet, overalls. col: { shirt, pants, helmet, skin }.
+  function body(c, o, col, t) {
+    var walk = o.mode === 'walk' || o.mode === 'carry';
+    var leg = walk ? Math.sin(t * 12) * 5 : 0;
+    var bob = walk ? Math.abs(Math.cos(t * 12)) * 2.5 : 0;
+    // shadow
+    c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0, 0, 17, 4.5, 0, 0, Math.PI * 2); c.fill();
+    // legs and boots
+    c.lineCap = 'round';
+    [[-5, leg], [5, -leg]].forEach(function (L) {
+      c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(L[0], -16); c.lineTo(L[0] + L[1] * 0.6, -4); c.stroke();
+      c.strokeStyle = col.pants; c.lineWidth = 5; c.beginPath(); c.moveTo(L[0], -16); c.lineTo(L[0] + L[1] * 0.6, -4); c.stroke();
+      rr(c, L[0] + L[1] * 0.6 - 5, -6, 11, 6, 3); fs(c, '#6b3b1f', 2.5);
+    });
+    c.translate(0, -bob);
+    // torso: shirt then overalls with straps
+    rr(c, -13, -40, 26, 27, 9); fs(c, col.shirt, 3);
+    rr(c, -11, -30, 22, 18, 6); fs(c, col.pants, 0);
+    c.strokeStyle = col.pants; c.lineWidth = 3.5; c.beginPath(); c.moveTo(-7, -30); c.lineTo(-8, -39); c.moveTo(7, -30); c.lineTo(8, -39); c.stroke();
+    c.fillStyle = '#ffd21f'; circ(c, -7, -30, 1.8); c.fill(); circ(c, 7, -30, 1.8); c.fill();
+    rr(c, -13, -40, 26, 27, 9); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    // head
+    circ(c, 1, -55, 15); fs(c, col.skin, 3);
+    c.fillStyle = 'rgba(255,110,130,.55)'; circ(c, 10, -50, 3.6); c.fill(); circ(c, -6, -50, 3.2); c.fill();
+    c.fillStyle = INK; circ(c, 7, -56, 2.6); c.fill(); circ(c, -1, -56, 2.4); c.fill();
+    c.fillStyle = '#fff'; circ(c, 7.8, -57, 0.9); c.fill(); circ(c, -0.2, -57, 0.8); c.fill();
+    c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(4, -50, 4, 0.2, Math.PI - 0.4); c.stroke();
+    return bob;
+  }
+  function helmet(c, colr, lamp, gold) {
+    c.beginPath(); c.arc(1, -60, 16, Math.PI, 0); c.lineTo(19, -60); c.lineTo(-17, -60); c.closePath();
+    fs(c, gold ? '#ffd21f' : colr, 3);
+    c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(-4, -69, 6, 3, -0.4, 0, Math.PI * 2); c.fill();
+    rr(c, -18, -62, 39, 5, 2.5); fs(c, shade(gold ? '#ffd21f' : colr, -0.15), 2.5);
+    if (lamp) { circ(c, 13, -66, 4.5); fs(c, '#fffbe0', 2.5); }
+  }
+  function pickaxe(c, ang, len) {
+    c.save(); c.rotate(ang);
+    c.strokeStyle = INK; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -len); c.stroke();
+    c.strokeStyle = '#c47a3a'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -len); c.stroke();
+    c.beginPath(); c.moveTo(-15, -len + 7); c.quadraticCurveTo(0, -len - 8, 17, -len + 4); c.lineTo(15, -len + 9); c.quadraticCurveTo(0, -len - 1, -13, -len + 11); c.closePath();
+    fs(c, '#d9e4f2', 2.5);
+    c.restore();
+  }
+  var SHIRTS = ['#ff5a5a', '#ff8a1f', '#3fb6ff', '#b04dff', '#22c55e', '#ff4f8b'];
+  var SKINS = ['#ffd2a8', '#f1b98a', '#c98a5e', '#8d5a3b', '#ffe0c4', '#e0a070'];
+
+  A.miner = function (c, x, y, o) {
+    var s = o.s || 1, t = o.t || 0, k = o.k || 0;
+    c.save(); c.translate(x, y); c.scale(s * (o.dir || 1), s);
+    if (IMG.miner) { sprite(c, IMG.miner, 84, o); if (o.mode === 'carry' && o.ore) oreLump(c, -2, -50, o.ore); c.restore(); return; }
+    var col = { shirt: SHIRTS[k % SHIRTS.length], pants: '#2f6bff', skin: SKINS[k % SKINS.length] };
+    var dig = o.mode === 'dig';
+    // pickaxe behind or in hands
+    var sw = dig ? ease(o.swing) : 0;
+    var bob = body(c, o, col, t);
+    if (dig) {
+      // swing: raised back (-2.2 rad) down to striking forward (0.5 rad), arms follow
+      var ang = -2.1 + sw * 2.7;
+      c.save(); c.translate(2, -32); pickaxe(c, ang, 40); c.restore();
+      c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round';
+      var hx = 2 + Math.sin(ang) * 14, hy = -32 - Math.cos(ang) * 14;
+      c.beginPath(); c.moveTo(-4, -35); c.lineTo(hx, hy); c.stroke();
+      c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(-4, -35); c.lineTo(hx, hy); c.stroke();
+    } else {
+      var arm = (o.mode === 'walk' || o.mode === 'carry') ? Math.sin(t * 12) * 0.5 : 0;
+      if (o.mode === 'carry') {
+        c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(-2, -36); c.lineTo(-2, -48); c.stroke();
+        c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(-2, -36); c.lineTo(-2, -48); c.stroke();
+      } else {
+        c.save(); c.translate(-6, -34); c.rotate(-2.6 + arm * 0.3); pickaxe(c, 0, 34); c.restore();
+        c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, -35); c.lineTo(6 + arm * 6, -23); c.stroke();
+        c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(0, -35); c.lineTo(6 + arm * 6, -23); c.stroke();
+      }
+    }
+    helmet(c, '#ffd21f', true, o.gold);
+    if (o.mode === 'carry' && o.ore) oreLump(c, -4, -66 + (o.oreBob || 0), o.ore);
+    c.restore();
+  };
+  function oreLump(c, x, y, ore) {
+    c.save(); c.translate(x, y);
+    c.beginPath(); c.moveTo(-14, 6); c.lineTo(-11, -6); c.lineTo(-2, -12); c.lineTo(10, -8); c.lineTo(15, 4); c.lineTo(6, 10); c.lineTo(-8, 10); c.closePath();
+    fs(c, ore.col, 3);
+    c.fillStyle = ore.hi; c.beginPath(); c.moveTo(-8, -3); c.lineTo(-2, -8); c.lineTo(2, -4); c.lineTo(-4, 1); c.closePath(); c.fill();
+    c.restore();
+  }
+  A.oreLump = oreLump;
+
+  A.carrier = function (c, x, y, o) {
+    var s = o.s || 1, t = o.t || 0, k = o.k || 0;
+    c.save(); c.translate(x, y); c.scale(s * (o.dir || 1), s);
+    if (IMG.carrier) { sprite(c, IMG.carrier, 84, o); if (o.load && o.ore) oreLump(c, 14, -44, o.ore); c.restore(); return; }
+    var col = { shirt: ['#22c55e', '#ff8a1f', '#3fb6ff', '#ff4f8b', '#b04dff', '#ffd21f'][k % 6], pants: '#7a4a2c', skin: SKINS[(k + 2) % SKINS.length] };
+    body(c, o, col, t);
+    // arms forward holding a wheelbarrow-ish sack
+    c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(2, -34); c.lineTo(16, -30); c.stroke();
+    c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(2, -34); c.lineTo(16, -30); c.stroke();
+    if (o.load && o.ore) oreLump(c, 18, -40, o.ore);
+    // cap instead of a helmet
+    c.beginPath(); c.arc(1, -60, 15, Math.PI, 0); c.closePath(); fs(c, col.shirt, 3);
+    rr(c, 2, -63, 22, 5, 2.5); fs(c, shade(col.shirt, -0.2), 2.5);
+    c.restore();
+  };
+  A.operator = function (c, x, y, o) {
+    var s = o.s || 1;
+    c.save(); c.translate(x, y); c.scale(s, s);
+    if (IMG.operator) { sprite(c, IMG.operator, 80, o); c.restore(); return; }
+    var col = { shirt: '#3fb6ff', pants: '#2a4a9a', skin: '#ffd2a8' };
+    body(c, { mode: 'idle' }, col, o.t || 0);
+    c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(4, -34); c.lineTo(14, -44); c.stroke();
+    c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(4, -34); c.lineTo(14, -44); c.stroke();
+    helmet(c, '#ff8a1f', false, o.gold);
+    c.restore();
+  };
+  // A manager's portrait in a circle of radius r centred at (x, y). kind: 'shaft' | 'lift' | 'yard'.
+  A.manager = function (c, x, y, r, kind, k) {
+    c.save(); c.translate(x, y);
+    circ(c, 0, 0, r); c.fillStyle = kind === 'lift' ? '#8fe0ff' : kind === 'yard' ? '#b8ffb0' : '#fff2a0'; c.fill();
+    c.save(); circ(c, 0, 0, r - 1); c.clip();
+    var s = r / 30;
+    if (IMG.manager) { c.drawImage(IMG.manager, -r * 1.05, -r * 0.95, r * 2.1, r * 2.1); }
+    else {
+      c.scale(s, s);
+      var skin = SKINS[(k || 0) % SKINS.length];
+      rr(c, -22, 12, 44, 30, 12); fs(c, kind === 'lift' ? '#2f6bff' : kind === 'yard' ? '#16a34a' : '#8b5cf6', 3);
+      c.beginPath(); c.moveTo(-6, 12); c.lineTo(0, 22); c.lineTo(6, 12); c.closePath(); fs(c, '#fff', 2);
+      c.beginPath(); c.moveTo(-2, 15); c.lineTo(2, 15); c.lineTo(3, 28); c.lineTo(0, 31); c.lineTo(-3, 28); c.closePath(); fs(c, '#ff4f5e', 1.5);
+      circ(c, 0, -2, 15); fs(c, skin, 3);
+      c.fillStyle = INK; circ(c, -5, -3, 2.2); c.fill(); circ(c, 5, -3, 2.2); c.fill();
+      c.fillStyle = '#5a3a20'; c.beginPath(); c.ellipse(0, 5, 8, 3, 0, 0, Math.PI * 2); c.fill();
+      // bowler hat
+      c.beginPath(); c.ellipse(0, -14, 18, 4.5, 0, 0, Math.PI * 2); fs(c, '#3a2a4a', 2.5);
+      c.beginPath(); c.arc(0, -15, 11, Math.PI, 0); c.closePath(); fs(c, '#3a2a4a', 2.5);
+      rr(c, -11, -18, 22, 4, 1); c.fillStyle = '#ffd21f'; c.fill();
+    }
+    c.restore();
+    circ(c, 0, 0, r); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.restore();
+  };
+
+  // ---------------------------------------------------------------- ores
+  A.ore = function (c, i, x, y, size, ore) {
+    if (IMG.ores) {
+      var w = IMG.ores.width / 8, h = IMG.ores.height;
+      c.drawImage(IMG.ores, w * i, 0, w, h, x - size / 2, y - size / 2, size, size);
+      return;
+    }
+    c.save(); c.translate(x, y); var k = size / 40; c.scale(k, k);
+    if (i === 0) {   // coal: dark lump
+      c.beginPath(); c.moveTo(-16, 6); c.lineTo(-12, -10); c.lineTo(2, -16); c.lineTo(15, -6); c.lineTo(14, 10); c.lineTo(0, 16); c.lineTo(-12, 13); c.closePath(); fs(c, ore.col, 3);
+      c.fillStyle = ore.hi; c.beginPath(); c.moveTo(-8, -6); c.lineTo(1, -11); c.lineTo(4, -5); c.lineTo(-5, 0); c.closePath(); c.fill();
+    } else if (i <= 4) {   // metals: nugget
+      c.beginPath(); c.moveTo(-17, 4); c.quadraticCurveTo(-16, -12, -2, -14); c.quadraticCurveTo(14, -15, 17, -2); c.quadraticCurveTo(18, 12, 2, 14); c.quadraticCurveTo(-14, 15, -17, 4); c.closePath(); fs(c, ore.col, 3);
+      c.fillStyle = ore.hi; c.beginPath(); c.ellipse(-5, -6, 6, 3.5, -0.5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = shade(ore.col, -0.25); c.beginPath(); c.ellipse(6, 6, 5, 3, 0.3, 0, Math.PI * 2); c.fill();
+    } else {          // gems: faceted
+      c.beginPath(); c.moveTo(-16, -5); c.lineTo(-8, -15); c.lineTo(8, -15); c.lineTo(16, -5); c.lineTo(0, 17); c.closePath(); fs(c, ore.col, 3);
+      c.fillStyle = ore.hi; c.beginPath(); c.moveTo(-8, -15); c.lineTo(-3, -5); c.lineTo(-16, -5); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.moveTo(-3, -5); c.lineTo(3, -5); c.lineTo(0, 17); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(42,24,64,.45)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-16, -5); c.lineTo(16, -5); c.moveTo(-8, -15); c.lineTo(-3, -5); c.lineTo(0, 17); c.lineTo(3, -5); c.lineTo(8, -15); c.stroke();
+    }
+    c.restore();
+  };
+
+  // ---------------------------------------------------------------- rock and scenery
+  var tiles = {};
+  A.rockTile = function (pal, id) {
+    if (tiles[id]) return tiles[id];
+    var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+    var c = cv.getContext('2d'), R = rnd(id.length * 977 + 13);
+    c.fillStyle = pal.rock[0]; c.fillRect(0, 0, 256, 256);
+    // big soft blobs in the other layer colours, drawn wrapped so the tile repeats without seams
+    function wrap(fn) { for (var dx = -256; dx <= 256; dx += 256) for (var dy = -256; dy <= 256; dy += 256) fn(dx, dy); }
+    for (var i = 0; i < 26; i++) {
+      var x = R() * 256, y = R() * 256, r = 14 + R() * 34, col = pal.rock[1 + Math.floor(R() * 3)];
+      wrap(function (dx, dy) { c.fillStyle = col; c.beginPath(); c.ellipse(x + dx, y + dy, r * 1.4, r, R() * 0.4, 0, Math.PI * 2); c.fill(); });
+    }
+    for (i = 0; i < 60; i++) {
+      var px = R() * 256, py = R() * 256, pr = 2 + R() * 6, pc = R() < 0.5 ? shade(pal.rock[0], 0.25) : shade(pal.rock[3], -0.15);
+      wrap(function (dx, dy) {
+        c.fillStyle = pc; c.beginPath(); c.ellipse(px + dx, py + dy, pr * 1.3, pr, 0, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(42,24,64,.35)'; c.lineWidth = 1.5; c.stroke();
+      });
+    }
+    tiles[id] = cv;
+    return cv;
+  };
+  A.cloud = function (c, x, y, s, a) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.globalAlpha = a == null ? 1 : a;
+    c.fillStyle = '#fff';
+    [[0, 0, 26], [26, -10, 30], [56, 0, 24], [28, 8, 26], [-20, 8, 18], [78, 8, 16]].forEach(function (p) { circ(c, p[0], p[1], p[2]); c.fill(); });
+    c.fillStyle = 'rgba(160,190,255,.35)'; c.beginPath(); c.ellipse(28, 20, 56, 8, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  };
+  A.sun = function (c, x, y, r, t) {
+    c.save(); c.translate(x, y);
+    c.rotate(t * 0.15);
+    c.fillStyle = 'rgba(255,240,140,.55)';
+    for (var i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(r * 0.9, -7); c.lineTo(r * 1.65, 0); c.lineTo(r * 0.9, 7); c.closePath(); c.fill(); }
+    c.restore();
+    circ(c, x, y, r); var g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, 2, x, y, r); g.addColorStop(0, '#fffbd0'); g.addColorStop(1, '#ffd21f');
+    c.fillStyle = g; c.fill(); c.lineWidth = 3; c.strokeStyle = '#ffb21f'; c.stroke();
+  };
+  // The headframe over the lift: a steel A-frame with a spinning wheel. x: left of the shaft column, w its width.
+  A.headframe = function (c, x, w, top, ang, col, gold) {
+    var cx = x + w / 2, base = 0;
+    var steel = gold ? '#ffd21f' : col;
+    c.lineCap = 'round';
+    function beam(x1, y1, x2, y2, lw) {
+      c.strokeStyle = INK; c.lineWidth = lw + 5; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+      c.strokeStyle = steel; c.lineWidth = lw; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    }
+    beam(x + 6, base, cx - 8, top + 20, 9); beam(x + w - 6, base, cx + 8, top + 20, 9);
+    for (var k = 1; k < 4; k++) { var yy = base + (top + 20 - base) * k / 4, ww = (w / 2 - 6) * (1 - k / 4) + 8; beam(cx - ww, yy, cx + ww, yy, 5); }
+    // wheel
+    circ(c, cx, top + 14, 24); fs(c, shade(steel, 0.3), 4);
+    c.save(); c.translate(cx, top + 14); c.rotate(ang);
+    c.strokeStyle = INK; c.lineWidth = 3;
+    for (var s = 0; s < 4; s++) { c.rotate(Math.PI / 4); c.beginPath(); c.moveTo(-20, 0); c.lineTo(20, 0); c.stroke(); }
+    c.restore();
+    circ(c, cx, top + 14, 6); fs(c, INK, 0);
+  };
+  // The lift cage: box with the operator inside and the load as a heap. (x, y) top-left; w, h size.
+  A.cage = function (c, x, y, w, h, o) {
+    var frame = o.gold ? '#ffd21f' : o.col || '#ff8a1f';
+    rr(c, x, y, w, h, 10); fs(c, 'rgba(255,255,255,.25)', 3.5);
+    if (o.fill > 0) {
+      var hh = 6 + o.fill * (h * 0.38);
+      c.save(); rr(c, x + 4, y + 4, w - 8, h - 8, 8); c.clip();
+      c.beginPath(); c.moveTo(x + 4, y + h - 4); c.quadraticCurveTo(x + w / 2, y + h - 4 - hh * 2, x + w - 4, y + h - 4); c.closePath();
+      c.fillStyle = o.ore ? o.ore.col : '#c06d36'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = INK; c.stroke();
+      c.restore();
+    }
+    A.operator(c, x + w * 0.36, y + h - 6, { s: 0.72, t: o.t, gold: o.gold });
+    c.lineWidth = 6; c.strokeStyle = INK;
+    rr(c, x, y, w, h, 10); c.stroke();
+    c.lineWidth = 4; c.strokeStyle = frame;
+    rr(c, x, y, w, h, 10); c.stroke();
+    // bars
+    c.strokeStyle = INK; c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(x + w * 0.72, y + 6); c.lineTo(x + w * 0.72, y + h - 6); c.moveTo(x + w - 10, y + 6); c.lineTo(x + w - 10, y + h - 6); c.stroke();
+    rr(c, x - 4, y - 10, w + 8, 12, 5); fs(c, frame, 3);
+    if (o.gold) { c.fillStyle = '#fff'; c.font = '700 11px Fredoka,sans-serif'; c.textAlign = 'center'; c.fillText('★', x + w / 2, y - 0.5); }
+  };
+  A.crate = function (c, x, y, w, h, fill, ore, full) {
+    // wooden crate, the top of the ore heap showing
+    if (fill > 0.02) {
+      var hh = Math.min(1, fill) * 26 + 4;
+      c.beginPath(); c.moveTo(x + 2, y + 4); c.quadraticCurveTo(x + w / 2, y + 4 - hh * 2, x + w - 2, y + 4); c.closePath();
+      c.fillStyle = ore.col; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+      c.fillStyle = ore.hi; circ(c, x + w * 0.4, y + 4 - hh * 0.6, 3.5); c.fill(); circ(c, x + w * 0.62, y + 2 - hh * 0.35, 2.5); c.fill();
+    }
+    rr(c, x, y, w, h, 6); fs(c, '#e8a050', 3.5);
+    c.strokeStyle = '#a8602a'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(x + 4, y + h / 2); c.lineTo(x + w - 4, y + h / 2); c.moveTo(x + 6, y + 5); c.lineTo(x + w - 6, y + h - 5); c.stroke();
+    if (full) { rr(c, x + w / 2 - 22, y - 46, 44, 20, 8); fs(c, '#ff4f5e', 3); c.fillStyle = '#fff'; c.font = '700 13px Fredoka,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(A.L('FULL'), x + w / 2, y - 36); }
+  };
+  A.pile = function (c, x, y, w, fill, ore) {
+    var hh = 8 + Math.min(1, fill) * 46;
+    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + w / 2, y - hh * 2, x + w, y); c.closePath();
+    c.fillStyle = ore.col; c.fill(); c.lineWidth = 3.5; c.strokeStyle = INK; c.stroke();
+    var R = rnd(7);
+    for (var i = 0; i < 6 + fill * 10; i++) {
+      var px = x + 10 + R() * (w - 20), top = y - (1 - Math.pow((px - x - w / 2) / (w / 2), 2)) * hh;
+      var py = top + 6 + R() * Math.max(2, y - top - 10);
+      c.fillStyle = R() < 0.5 ? ore.hi : shade(ore.col, -0.25); circ(c, px, py, 2 + R() * 3); c.fill();
+    }
+  };
+  // The warehouse building (x, y = ground), w wide.
+  A.warehouse = function (c, x, y, w, pal) {
+    var h = 92;
+    rr(c, x, y - h, w, h, 6); fs(c, '#fff4e0', 3.5);
+    c.fillStyle = 'rgba(42,24,64,.08)'; for (var i = 1; i < 6; i++) c.fillRect(x + i * w / 6 - 1, y - h + 4, 2, h - 8);
+    // roof
+    c.beginPath(); c.moveTo(x - 14, y - h + 4); c.lineTo(x + w / 2, y - h - 46); c.lineTo(x + w + 14, y - h + 4); c.closePath(); fs(c, pal.accent, 3.5);
+    c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + 4, y - h - 4); c.lineTo(x + w / 2, y - h - 36); c.stroke();
+    // big door
+    rr(c, x + w / 2 - 30, y - 62, 60, 62, 8); fs(c, '#ffb21f', 3.5);
+    c.strokeStyle = '#c47a00'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + w / 2 - 26, y - 56); c.lineTo(x + w / 2 + 26, y - 4); c.moveTo(x + w / 2 + 26, y - 56); c.lineTo(x + w / 2 - 26, y - 4); c.stroke();
+    // window
+    circ(c, x + w / 2, y - h - 14, 10); fs(c, '#8fe0ff', 3);
+  };
+  // The market truck, ground at y, facing left; bed fill 0..1.
+  A.truck = function (c, x, y, fill, ore, t, bounce) {
+    c.save(); c.translate(x, y - (bounce || 0));
+    rr(c, -40, -54, 54, 34, 6); fs(c, '#ffd21f', 3.5);                     // bed
+    if (fill > 0.02) { c.beginPath(); c.moveTo(-38, -54); c.quadraticCurveTo(-13, -54 - fill * 40, 12, -54); c.closePath(); c.fillStyle = ore.col; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); rr(c, -40, -54, 54, 34, 6); fs(c, '#ffd21f', 3.5); }
+    c.fillStyle = '#ff8a1f'; c.fillRect(-36, -42, 46, 6);
+    rr(c, -70, -48, 34, 30, 8); fs(c, '#ff4f5e', 3.5);                   // cab
+    rr(c, -64, -43, 18, 12, 4); fs(c, '#8fe0ff', 2.5);
+    rr(c, -74, -24, 92, 10, 4); fs(c, '#5a4a6a', 3);
+    [-56, 0].forEach(function (wx) { circ(c, wx, -12, 11); fs(c, '#2a1840', 0); circ(c, wx, -12, 5); fs(c, '#d9e4f2', 2); });
+    c.restore();
+  };
+  // Scenery beside the mine: a round tree, a pine (snowy in the frost mine), a cactus (ruby) and a flower.
+  A.tree = function (c, x, y, s, kind, pal) {
+    c.save(); c.translate(x, y); c.scale(s, s);
+    if (kind === 'cactus') {
+      rr(c, -10, -90, 20, 90, 10); fs(c, '#3fbf5a', 3.5);
+      rr(c, -34, -66, 14, 34, 7); fs(c, '#3fbf5a', 3); rr(c, -26, -40, 18, 12, 6); fs(c, '#3fbf5a', 0);
+      rr(c, 20, -76, 14, 30, 7); fs(c, '#3fbf5a', 3); rr(c, 8, -52, 18, 12, 6); fs(c, '#3fbf5a', 0);
+      c.fillStyle = '#ff4f8b'; circ(c, 0, -94, 6); c.fill();
+    } else if (kind === 'pine') {
+      c.fillStyle = '#7a4a2c'; c.fillRect(-6, -16, 12, 16); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(-6, -16, 12, 16);
+      [[-16, 46], [-46, 38], [-74, 28]].forEach(function (L) { c.beginPath(); c.moveTo(-L[1], L[0]); c.lineTo(0, L[0] - 46); c.lineTo(L[1], L[0]); c.closePath(); fs(c, '#2fae6a', 3.5); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-L[1] * 0.45, L[0] - 25); c.lineTo(0, L[0] - 46); c.lineTo(L[1] * 0.45, L[0] - 25); c.closePath(); c.fill(); });
+    } else {
+      c.fillStyle = '#8a5a34'; c.fillRect(-7, -40, 14, 40); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(-7, -40, 14, 40);
+      [[-22, -58, 26], [20, -60, 24], [0, -80, 30]].forEach(function (b) { circ(c, b[0], b[1], b[2]); fs(c, pal && pal.hill2 || '#36b04a', 3.5); });
+      c.fillStyle = 'rgba(255,255,255,.35)'; circ(c, -8, -92, 8); c.fill();
+      c.fillStyle = '#ff4f5e'; [[-20, -62], [14, -70], [2, -48]].forEach(function (a) { circ(c, a[0], a[1], 4); c.fill(); });
+    }
+    c.restore();
+  };
+  A.flower = function (c, x, y, col) {
+    c.strokeStyle = '#2f9b45'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 12); c.stroke();
+    c.fillStyle = col; for (var i = 0; i < 5; i++) { var a = i * Math.PI * 0.4; circ(c, x + Math.cos(a) * 4, y - 14 + Math.sin(a) * 4, 3.2); c.fill(); }
+    c.fillStyle = '#ffd21f'; circ(c, x, y - 14, 2.4); c.fill();
+  };
+  A.signpost = function (c, x, y, w, h, can) {
+    c.fillStyle = '#7a4a2c'; c.fillRect(x + 14, y + h - 4, 10, 30); c.fillRect(x + w - 24, y + h - 4, 10, 30);
+    c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x + 14, y + h - 4, 10, 30); c.strokeRect(x + w - 24, y + h - 4, 10, 30);
+    rr(c, x, y, w, h, 14); fs(c, can ? '#ffcf6a' : '#e8b878', 4);
+    c.strokeStyle = 'rgba(122,74,44,.4)'; c.lineWidth = 2; for (var i = 1; i < 3; i++) { c.beginPath(); c.moveTo(x + 8, y + i * h / 3); c.lineTo(x + w - 8, y + i * h / 3); c.stroke(); }
+  };
+  // A rounded button in the scene. style: 'up' (green, can buy), 'off' (grey), 'gold', 'pink'
+  var BTN = { up: ['#b6ff7a', '#2fcf4a', '#ffffff'], off: ['#f2eef8', '#c9bedb', INK], gold: ['#fff07a', '#ffb21f', INK], pink: ['#ffb0e0', '#d04dff', '#ffffff'], blue: ['#a8ecff', '#2f9bff', '#ffffff'], red: ['#ffb0a0', '#ff4f5e', '#ffffff'] };
+  A.button = function (c, x, y, w, h, style, press) {
+    var b = BTN[style] || BTN.off, dy = press ? 3 : 0;
+    rr(c, x, y + 5, w, h, h / 2.4); c.fillStyle = INK; c.fill();
+    rr(c, x, y + dy, w, h, h / 2.4);
+    var g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, b[0]); g.addColorStop(1, b[1]);
+    c.fillStyle = g; c.fill(); c.lineWidth = 3.5; c.strokeStyle = INK; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.45)'; rr(c, x + 8, y + dy + 4, w - 16, h * 0.28, h * 0.14); c.fill();
+    return b[2];
+  };
+  A.text = function (c, s, x, y, size, fill, align, weight) {
+    c.font = (weight || 700) + ' ' + size + 'px Fredoka,ui-rounded,system-ui,sans-serif';
+    c.textAlign = align || 'center'; c.textBaseline = 'middle';
+    c.lineJoin = 'round'; c.lineWidth = Math.max(3, size / 5); c.strokeStyle = INK; c.strokeText(s, x, y);
+    c.fillStyle = fill || '#fff'; c.fillText(s, x, y);
+  };
+  A.plainText = function (c, s, x, y, size, fill, align, weight) {
+    c.font = (weight || 700) + ' ' + size + 'px Fredoka,ui-rounded,system-ui,sans-serif';
+    c.textAlign = align || 'center'; c.textBaseline = 'middle'; c.fillStyle = fill || INK; c.fillText(s, x, y);
+  };
+  A.coin = function (c, x, y, r, spin) {
+    var sx = Math.max(0.15, Math.abs(Math.cos(spin || 0)));
+    c.save(); c.translate(x, y); c.scale(sx, 1);
+    circ(c, 0, 0, r); c.fillStyle = '#ffd21f'; c.fill(); c.lineWidth = Math.max(1.5, r * 0.22); c.strokeStyle = '#b86e00'; c.stroke();
+    circ(c, 0, 0, r * 0.62); c.strokeStyle = '#ffb21f'; c.lineWidth = Math.max(1, r * 0.14); c.stroke();
+    c.fillStyle = '#fff7b0'; circ(c, -r * 0.3, -r * 0.3, r * 0.22); c.fill();
+    c.restore();
+  };
+  A.star4 = function (c, x, y, r, col) {
+    c.fillStyle = col || '#fff'; c.beginPath();
+    c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.fill();
+  };
+  // The tutorial hand: a white glove pointing down at (x, y) (fingertip).
+  A.hand = function (c, x, y, s) {
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-0.35);
+    rr(c, -6, 0, 12, 34, 6); fs(c, '#fff', 3);
+    rr(c, -16, 22, 34, 30, 12); fs(c, '#fff', 3);
+    rr(c, -6, 0, 12, 30, 6); c.fillStyle = '#fff'; c.fill();
+    c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(4, 30); c.lineTo(4, 40); c.moveTo(11, 30); c.lineTo(11, 40); c.stroke();
+    rr(c, -14, 50, 30, 10, 4); fs(c, '#ff4f8b', 3);
+    c.restore();
+  };
+  A.L = function (s, v) {
+    try { if (window.BackRoomLang) return BackRoomLang.t(s, v); } catch (e) {}
+    return v ? String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s;
+  };
+
+  window.MLArt = A;
+})();
