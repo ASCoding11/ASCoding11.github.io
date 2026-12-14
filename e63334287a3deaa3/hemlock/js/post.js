@@ -20,9 +20,10 @@
   const ACES_OUT = [1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602];
   const inv = (a) => { const m = new THREE.Matrix3(); m.elements = a.slice(); return Array.from(m.invert().elements); };      // (Matrix3.elements is column-major too)
   const mat3 = (a) => 'mat3(' + a.map(v => v.toFixed(7)).join(', ') + ')';
-  P.EXPOSURE = 1.02;
-  P.SHAFTS = 0.6;
-  P.AO = 0.75;          // how much ambient occlusion darkens (Pretty)      // how strong the sun shafts are      // was renderer.toneMappingExposure
+  P.EXPOSURE = 1.02;      // (was renderer.toneMappingExposure)
+  P.SHAFTS = 0.6;         // how strong the sun shafts are
+  P.AO = 0.75;            // how much ambient occlusion darkens (Pretty)
+  P.GLOW = 1;             // how much far land in the fog takes on the sky's glow round the sun
   const ACES_GLSL = [
     'vec3 hkRRT(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }',
     'vec3 hkACES(vec3 c){ c *= ' + (P.EXPOSURE / 0.6).toFixed(7) + '; c = ' + mat3(ACES_IN) + ' * c; c = hkRRT(c); c = ' + mat3(ACES_OUT) + ' * c; return clamp(c, 0.0, 1.0); }'].join('\n');
@@ -140,13 +141,20 @@
         for (int i = -4; i <= 4; i++) { if (i == 0) continue; vec2 o = texture2D(tA, vUv + uDir * float(i)).rg;
           float k = exp(-float(i * i) * 0.12) * max(0.0, 1.0 - abs(o.g - c.g) / (0.03 * c.g + 0.05)); s += o.r * k; w += k; }
         gl_FragColor = vec4(s / w, c.g, 0.0, 1.0); }`, { tA: { value: null }, uDir: { value: new THREE.Vector2() } });
-    mFinal = pass(ACES_GLSL + `
+    mFinal = pass(ACES_GLSL + DEPTH + `
+      uniform vec3 uGlow; uniform vec3 uSunV; uniform vec2 uFogNF;
       uniform sampler2D tA; uniform sampler2D tB; uniform sampler2D tS; uniform sampler2D tO; uniform float uAO; uniform vec3 uShaft; uniform float uBloom; uniform float uTime; uniform float uSat; uniform float uVig; uniform float uGrain; uniform float uNight;
       float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       void main(){
         if (uAO > 1.5) { gl_FragColor = vec4(vec3(texture2D(tO, vUv).r), 1.0); return; }      // (P.AO = 2: the occlusion alone, for testing)
         vec3 c = texture2D(tA, vUv).rgb;
         if (uAO > 0.0) c *= mix(1.0, texture2D(tO, vUv).r, uAO);
+        // the air toward the sun: far land takes on the glow the sky has round the sun (sky.js), as much as it is in the
+        // fog, so hills and trees fade into the bright haze behind them instead of standing out dark against it
+        if (uGlow.r + uGlow.g + uGlow.b > 0.0 && texture2D(tD, vUv).r < 0.99999) {
+          float z = hkZ(vUv); float s = max(dot(normalize(hkVP(vUv, z)), uSunV), 0.0);
+          c += uGlow * (pow(s, 9.0) * 0.22 + pow(s, 90.0) * 0.5 + pow(s, 3.0) * 0.05) * smoothstep(uFogNF.x, uFogNF.y, -z);
+        }
         c += texture2D(tB, vUv).rgb * uBloom + texture2D(tS, vUv).rgb * uShaft;
         vec3 t = hkACES(c);
         float l = dot(t, vec3(0.2126, 0.7152, 0.0722));
@@ -158,7 +166,7 @@
         t = mix(t * 12.92, pow(max(t, 0.0), vec3(0.41666)) * 1.055 - 0.055, step(0.0031308, t));     // to the screen (sRGB)
         float g = hash(vUv * vec2(1931.0, 1087.0) + fract(uTime * 7.31) * 91.7) - 0.5;      // grain, more in the dark
         t += g * uGrain * (1.4 - l);
-        gl_FragColor = vec4(t, 1.0); }`, { tA: { value: null }, tB: { value: null }, tS: { value: null }, tO: { value: null }, uAO: { value: 0 }, uShaft: { value: new THREE.Vector3() }, uBloom: { value: 0.07 }, uTime: { value: 0 }, uSat: { value: 0.95 }, uVig: { value: 0.28 }, uGrain: { value: 0.012 }, uNight: { value: 0 } });
+        gl_FragColor = vec4(t, 1.0); }`, Object.assign({ tA: { value: null }, tB: { value: null }, tS: { value: null }, tO: { value: null }, uAO: { value: 0 }, uShaft: { value: new THREE.Vector3() }, uBloom: { value: 0.07 }, uTime: { value: 0 }, uSat: { value: 0.95 }, uVig: { value: 0.28 }, uGrain: { value: 0.012 }, uNight: { value: 0 }, uGlow: { value: new THREE.Vector3() }, uSunV: { value: new THREE.Vector3() }, uFogNF: { value: new THREE.Vector2(90, 420) } }, du()));
   }
 
   function targets(w, h) {
@@ -231,6 +239,11 @@
     }
     u.tS.value = sh[0].texture; u.uShaft.value.set(S.sun.color.r, S.sun.color.g, S.sun.color.b).lerp(_one, 0.45).multiplyScalar(k * P.SHAFTS);      // (paler than the sun: it is the air that is lit)
     u.tO.value = Q.ao ? ao[0].texture : null; u.uAO.value = Q.ao ? P.AO : 0;
+    // the glow of the air round the sun (the sky's own, sky.js), toward it, in the fog
+    const pm = camera.projectionMatrix.elements, sc = S && S.domeMat ? S.domeMat.uniforms.sunCol.value : null;
+    u.tD.value = hdr.depthTexture; u.uNear.value = camera.near; u.uFar.value = camera.far; u.uPj.value.set(pm[0], pm[5]);
+    if (sc && f) { u.uGlow.value.set(sc.r, sc.g, sc.b).multiplyScalar(P.GLOW); u.uSunV.value.copy(S.sunDir).transformDirection(camera.matrixWorldInverse); u.uFogNF.value.set(f.near, f.far); }
+    else u.uGlow.value.set(0, 0, 0);
     u.tA.value = hdr.texture; u.tB.value = bl[0].texture; u.uTime.value = time; u.uNight.value = HK.Sky ? HK.Sky.night : 0;
     blit(mFinal, null);
   };
