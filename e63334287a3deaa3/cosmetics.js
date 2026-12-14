@@ -19,7 +19,7 @@
  * captains.js confirms the captain), so the owners can try the whole flow on the live site; everyone else still sees
  * "not open yet", and the server refuses everyone but captains until PAYMENTS.enabled is true. Turn the preview off
  * by setting CAPTAIN_PREVIEW to false (?preview=0 on the shop page also ends it for that tab).
- * Apart from that preview, the site's captains are NOT let in here early. captains.js lets them see the games' own screens (Driftfall's Locker,
+ * Apart from that preview, the site's captains are NOT let in here early. captains.js lets them see the games' own screens (Battle Royale's Locker,
  * Boostball's garage and Kit, Slipstream's Garage), where every item is free to wear while this file is off; the
  * shop, the wallet, earning and buying stay shut for them like everyone else, so on() asks captains.js's open(), which
  * leaves captains out, not may().
@@ -537,7 +537,7 @@
   var GAMES = {
     boostball: { name: 'Boostball', prefix: 'bb', slots: [['decal', 'Decals'], ['trail', 'Boost trails'], ['goal', 'Goal explosions'], ['topper', 'Antenna toppers'], ['hat', 'Roof hats'], ['wheels', 'Wheels'], ['engine', 'Engine sounds']] },
     slipstream: { name: 'Slipstream', prefix: 'ss', slots: [['sponsor', 'Sponsors'], ['livery', 'Liveries'], ['helmet', 'Helmets'], ['effect', 'Boost effects'], ['smoke', 'Tyre smoke'], ['podium', 'Podium celebrations']] },
-    coil: { name: 'Coil', prefix: 'cl', slots: [['color', 'Colours'], ['animal', 'Animal patterns'], ['design', 'Design patterns'], ['object', 'Object snakes'], ['head', 'Heads'], ['trail', 'Trails'], ['burst', 'Death bursts']] },
+    coil: { name: 'Slither Snake', prefix: 'cl', slots: [['color', 'Colours'], ['animal', 'Animal patterns'], ['design', 'Design patterns'], ['object', 'Object snakes'], ['head', 'Heads'], ['trail', 'Trails'], ['burst', 'Death bursts']] },
     updraft: { name: 'Updraft', prefix: 'up', slots: [['skin', 'Skins'], ['pack', 'Backpacks'], ['reward', 'Height rewards'], ['scream', 'Fall screams'], ['trail', 'Plummet trails']] },
     'rumble-karts': { name: 'Rumble Karts', prefix: 'rk', slots: [['driver', 'Drivers'], ['kart', 'Karts'], ['wheels', 'Wheels'], ['horn', 'Horns'], ['wreck', 'Wreck effects']] },
     'tumble-trials': { name: 'Tumble Trials', prefix: 'tt', slots: [['colour', 'Colours'], ['premium', 'Premium colours'], ['pattern', 'Patterns'], ['pants', 'Underpants'], ['hat', 'Hats'], ['face', 'Faces'], ['costume', 'Costumes'], ['dance', 'Victory dances'], ['scream', 'Fall screams'], ['splash', 'Knockout splashes']] },
@@ -545,9 +545,9 @@
     'asteroid-run': { name: 'Asteroid Run', prefix: 'ar', slots: [['alien', 'Aliens'], ['trail', 'Run trails'], ['tunnel', 'Tunnel colours']] },
     rampline: { name: 'Rampline', prefix: 'rl', slots: [['car', 'Cars'], ['paint', 'Paints'], ['wheels', 'Wheels'], ['smoke', 'Tyre smoke'], ['horn', 'Horns']] },
     chromaflage: { name: 'Chromaflage', prefix: 'cf', slots: [['hat', 'Seeker hats'], ['tool', 'Seeker tools'], ['splash', 'Catch splashes'], ['caught', 'Caught animations']] },
-    'odd-one-out': { name: 'Odd One Out', prefix: 'oo', slots: [['outfit', 'Hunter outfits'], ['tool', 'Hunter tools'], ['taunt', 'Prop taunts'], ['poof', 'Catch poofs']] },
-    'drop-zone': { name: 'Driftfall', prefix: 'dz', slots: [['outfit', 'Outfits'], ['pack', 'Backpacks'], ['glider', 'Gliders'], ['trail', 'Glider trails'], ['wrap', 'Gun skins'], ['build', 'Build skins'], ['emote', 'Emotes'], ['victory', 'Victory poses']] },    'backrooms-1v1': { name: 'Backrooms 1v1–4v4', prefix: 'br', slots: [['outfit', 'Outfits'], ['wrap', 'Gun skins'], ['build', 'Build skins'], ['elim', 'Elimination effects'], ['celebrate', 'Round-win celebrations']] },
-    'drop-zone': { name: 'Driftfall', prefix: 'dz', slots: [['outfit', 'Outfits'], ['pack', 'Backpacks'], ['glider', 'Gliders'], ['trail', 'Glider trails'], ['wrap', 'Gun skins'], ['build', 'Build skins'], ['emote', 'Emotes'], ['victory', 'Victory poses'], ['pick', 'Pickaxes']] },
+    'odd-one-out': { name: 'Props vs Hunters', prefix: 'oo', slots: [['outfit', 'Hunter outfits'], ['tool', 'Hunter tools'], ['taunt', 'Prop taunts'], ['poof', 'Catch poofs']] },
+    'drop-zone': { name: 'Battle Royale', prefix: 'dz', slots: [['outfit', 'Outfits'], ['pack', 'Backpacks'], ['glider', 'Gliders'], ['trail', 'Glider trails'], ['wrap', 'Gun skins'], ['build', 'Build skins'], ['emote', 'Emotes'], ['victory', 'Victory poses']] },    'backrooms-1v1': { name: 'Backrooms 1v1–4v4', prefix: 'br', slots: [['outfit', 'Outfits'], ['wrap', 'Gun skins'], ['build', 'Build skins'], ['elim', 'Elimination effects'], ['celebrate', 'Round-win celebrations']] },
+    'drop-zone': { name: 'Battle Royale', prefix: 'dz', slots: [['outfit', 'Outfits'], ['pack', 'Backpacks'], ['glider', 'Gliders'], ['trail', 'Glider trails'], ['wrap', 'Gun skins'], ['build', 'Build skins'], ['emote', 'Emotes'], ['victory', 'Victory poses'], ['pick', 'Pickaxes']] },
     'sky-duel': { name: 'Sky Duel', prefix: 'sd', slots: [['paint', 'Paints'], ['nose', 'Noses'], ['trail', 'Trails'], ['boom', 'Shoot-downs']] },
     blockstorm: { name: 'Blockstorm', prefix: 'bs', slots: [['outfit', 'Outfits'], ['hat', 'Hats'], ['gun', 'Gun skins']] },
     tidewick: { name: 'Tidewick', prefix: 'tw', slots: [['outfit', 'Outfits'], ['hat', 'Hats'], ['face', 'Face pieces'], ['trail', 'Trails']] },
@@ -559,7 +559,7 @@
     gridpop: { name: 'Gridpop', prefix: 'gp', slots: [['blocks', 'Block sets'], ['board', 'Boards']] },
     showdown: { name: 'Showdown', prefix: 'sd', slots: [['seat', 'Seat looks'], ['back', 'Card backs'], ['felt', 'Felts'], ['win', 'Win flourishes']] },
     'puffer-party': { name: 'Puffer Party', prefix: 'pp', slots: [['hat', 'Puffer hats'], ['trail', 'Answer trails'], ['pop', 'Pops'], ['win', 'Victory effects']] },
-    lanternhold: { name: 'Lanternhold', prefix: 'lh', slots: [['banner', 'Tower banners'], ['lantern', 'Lanterns'], ['flame', 'Flame colours'], ['burst', 'Build bursts']] },
+    lanternhold: { name: 'Tower Defense', prefix: 'lh', slots: [['banner', 'Tower banners'], ['lantern', 'Lanterns'], ['flame', 'Flame colours'], ['burst', 'Build bursts']] },
     spire: { name: 'Spire', prefix: 'sp', slots: [['outfit', 'Outfits'], ['cheer', 'Celebrations']] },
     'turbo-trail': { name: 'Turbo Trail', prefix: 'tr', slots: [['outfit', 'Outfits'], ['cheer', 'Celebrations']] },
     escapade: { name: 'Escapade', prefix: 'ec', slots: [['outfit', 'Outfits'], ['cheer', 'Celebrations']] },
@@ -887,8 +887,8 @@
   I('slipstream', 'effect', 11, 'Data Stream', 'epic', '#18C060', '#B0FFD0', 'Lines of green light left hanging behind you.');
   I('slipstream', 'podium', 3, 'Ticker Tape Podium', 'common', '#FFFFFF', '#FFD21F', 'Ticker tape over the results when you finish in the top three.');
   I('slipstream', 'podium', 4, 'Balloons Podium', 'rare', '#FF2A36', '#3FD2FF', 'Balloons float up over the results when you finish in the top three.');
-  // ---- Coil items ----
-  // Coil: colours, patterns (one pattern at a time from animals, designs and object snakes), heads, a trail and death bursts,
+  // ---- Slither Snake items ----
+  // Slither Snake: colours, patterns (one pattern at a time from animals, designs and object snakes), heads, a trail and death bursts,
   // drawn by coil/wardrobe.js by slot and number. Captains wear them free in the game's Wardrobe; none is sold yet.
   I('coil', 'color', 1, 'Cherry', 'common', '#FF4D5E', '#FF4D5E', 'A bright cherry red.');
   I('coil', 'color', 2, 'Tangerine', 'common', '#FF8C2E', '#FF8C2E', 'Orange, like the fruit.');
@@ -1572,7 +1572,7 @@
   I('chromaflage', 'tool', 10, 'Hockey Stick', 'common', '#D9B07A', '#2A2B32', 'Taped at the top and on the blade.');
   I('chromaflage', 'tool', 11, 'Spyglass', 'uncommon', '#D8B04A', '#8A5A34', 'Three brass tubes for spotting a hider across the room.');
   I('chromaflage', 'tool', 12, 'Robot Claw', 'epic', '#C9D0D8', '#3EC8E8', 'Three claw fingers and a glowing ring.');
-  // ---- Odd One Out items ----
+  // ---- Props vs Hunters items ----
   // Drawn and played by odd-one-out/wardrobe.js (by slot and number). Outfits and tools are worn by hunters only (a prop
   // always looks exactly like the real object); a taunt plays only when a prop presses its key; a poof plays where a prop
   // was caught, chosen by the hunter who caught it.
@@ -1639,10 +1639,10 @@
   I('odd-one-out', 'tool', 13, 'Serving Tray', 'uncommon', '#DFE5EC', '#FFB43C', 'A covered dish and a glass of juice. Dinner is served.');
   I('odd-one-out', 'tool', 14, 'Megaphone', 'common', '#FBFBFB', '#E2433A', "The coach's megaphone, for shouting tips.");
   I('odd-one-out', 'tool', 15, 'Robot Claw', 'epic', '#C9D0D8', '#3EC8E8', 'Three claw fingers and a glowing core.');
-  // ---- Driftfall items ----
-  // Driftfall (drop-zone/locker-extra.js draws them by number, the outfits are in drop-zone/index.html): outfits, backpacks, gliders, glider trails, gun skins,
+  // ---- Battle Royale items ----
+  // Battle Royale (drop-zone/locker-extra.js draws them by number, the outfits are in drop-zone/index.html): outfits, backpacks, gliders, glider trails, gun skins,
   // build skins, emotes and victory poses. Hidden: worn from the game's Locker by captains only.
-  // Driftfall outfits: no is the outfit's place in the game's OUTFITS (sent as sk), so the first is 25.
+  // Battle Royale outfits: no is the outfit's place in the game's OUTFITS (sent as sk), so the first is 25.
   I('drop-zone', 'outfit', 25, 'Jet Pilot', 'uncommon', '#F28C28', '#FFFFFF', 'An orange flight suit, a white helmet and a parachute pack.');
   I('drop-zone', 'outfit', 26, 'Lumberjack', 'common', '#E0463A', '#A8382E', 'A plaid shirt, a bobble hat and a frame of logs.');
   I('drop-zone', 'outfit', 27, 'Park Ranger', 'common', '#D9C48A', '#E8742A', 'A wide hat, a star badge and an orange pack.');
@@ -2115,8 +2115,8 @@
   I('puffer-party', 'win', 1, 'Ticker Tape', 'common', '#FF4F8B', '#3FA9F5', 'Streamers fall down both sides of the screen.');
   I('puffer-party', 'win', 2, 'Trophy Lift', 'rare', '#FFC93C', '#6A3A1A', 'Two gold cups rise at the sides in a sparkle.');
   I('puffer-party', 'win', 3, 'Gold Rain', 'legendary', '#FFC93C', '#C98A12', 'Gold coins rain down both sides of the screen.');
-  // ---- Lanternhold items ----
-  // Lanternhold (lanternhold/wardrobe.js draws them by slot and number): a banner on every tower you build (seen by the team),
+  // ---- Tower Defense items ----
+  // Tower Defense (lanternhold/wardrobe.js draws them by slot and number): a banner on every tower you build (seen by the team),
   // the lantern and its flame colour (your own screen only) and the puff when you build. Hidden: worn from the game's
   // Wardrobe by captains only.
   I('lanternhold', 'banner', 1, 'Soccer Pennant', 'common', '#FFFFFF', '#2E9A4A', 'A white flag with a ball and a strip of pitch.');

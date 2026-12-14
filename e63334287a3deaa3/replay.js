@@ -7,7 +7,7 @@
  *   BackRoomReplay.start(canvas)   when a match or race begins (calling it again while recording does nothing),
  *   BackRoomReplay.end()           when it ends (results screen): stops recording and offers the clip,
  *   BackRoomReplay.stop()          when the player leaves without an ending (back to the menu): stops, offers nothing.
- * Used by Slipstream, Boostball and Driftfall (search them for BackRoomReplay).
+ * Used by Slipstream, Boostball and Battle Royale (search them for BackRoomReplay).
  *
  * HOW: canvas.captureStream(30) into a MediaRecorder, restarted every SEG ms so each piece is a complete, playable file;
  * only the last KEEP pieces are kept (memory stays small). At end() the newest pieces adding up to at least CLIP ms
@@ -31,7 +31,7 @@
   if (window.BackRoomReplay) return;
   var sc = document.currentScript, GAME = (sc && sc.getAttribute('data-game')) || '';
   var SEG = 6000, KEEP = 4, CLIP = 15000, CARD = 2500, FPS = 30, OUT_W = 1280;
-  var NAMES = { slipstream: ['Slipstream', 'slipstream'], boostball: ['Boostball', 'boostball'], 'drop-zone': ['Driftfall', 'driftfall'] };
+  var NAMES = { slipstream: ['Slipstream', 'slipstream'], boostball: ['Boostball', 'boostball'], 'drop-zone': ['Battle Royale', 'driftfall'] };
   var info = NAMES[GAME] || [GAME, GAME], URL_TXT = 'ascoding11.com/' + info[1];
   var MAX_CLIPS = 10, MAX_BYTES = 100 * 1024 * 1024, thumb = '';   // My replays: how many clips, and how much, this device keeps
 
@@ -342,7 +342,7 @@
       }
       listMeta().then(function (a) {
         if (!a.length) {
-          wrap.append(note(T('No replays yet. Slipstream, Boostball and Driftfall make a short replay when a race or match ends (practice counts too), and it shows up here.', 'Aún no hay repeticiones. Slipstream, Boostball y Driftfall hacen una repetición corta al terminar una carrera o partida (también en práctica), y aparece aquí.')));
+          wrap.append(note(T('No replays yet. Slipstream, Boostball and Battle Royale make a short replay when a race or match ends (practice counts too), and it shows up here.', 'Aún no hay repeticiones. Slipstream, Boostball y Battle Royale hacen una repetición corta al terminar una carrera o partida (también en práctica), y aparece aquí.')));
           return;
         }
         wrap.append(note(T('Your newest ' + MAX_CLIPS + ' replays, kept only on this device. The oldest goes when a new one comes in.', 'Tus ' + MAX_CLIPS + ' repeticiones más nuevas, guardadas solo en este dispositivo. La más vieja se borra cuando llega una nueva.')));

@@ -1,5 +1,5 @@
 /*
- * Hemlock: bodies and animation. Characters are not model files: each frame Rig.solve() works out where every joint is
+ * Hunger Trials: bodies and animation. Characters are not model files: each frame Rig.solve() works out where every joint is
  * (hips, chest, head, shoulders, elbows, hands, knees, feet) from the character's state, with arms and legs placed by
  * two-bone IK. Each contender's body is one skinned mesh (body.js) bent to those joints; animals, packs and quivers are
  * drawn from instanced balls and tubes.

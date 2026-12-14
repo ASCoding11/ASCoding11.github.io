@@ -1,5 +1,5 @@
 /*
- * Motherlode numbers: every price, speed, mine, ore, goal and trophy. core.js reads this; nothing here runs.
+ * Idle Mine Tycoon numbers: every price, speed, mine, ore, goal and trophy. core.js reads this; nothing here runs.
  * Everything that moves through a mine is counted in dollars of ore (as in most idle mining games): a shaft "digs $3",
  * the lift "carries $40", the minecart "sells $25". Income multipliers (stars, trophies, 2x Profits, boosts) are applied at
  * the moment of sale, so ore is conserved in the chain and only multiplied once.

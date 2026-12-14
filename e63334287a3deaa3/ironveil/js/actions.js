@@ -1,4 +1,4 @@
-/* Midnight Ops: grenades (G) and pings (V).
+/* WWII: Frontline: grenades (G) and pings (V).
    Throwing one is a sequence you watch your own hands do (December 2026; until then it left the middle of the screen
    the moment you pressed G, with nothing holding it): the gun drops on its sling, you look down at the webbing on your
    chest where the grenades hang, your right hand closes on one and pulls it off its strap, brings it up, your left

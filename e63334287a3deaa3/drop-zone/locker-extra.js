@@ -1,5 +1,5 @@
 /*
- * Driftfall: the Locker's extras. HIDDEN (captains only for now, like the Locker itself).
+ * Battle Royale: the Locker's extras. HIDDEN (captains only for now, like the Locker itself).
  *
  * index.html fetches this file only when something needs it: the Locker is on for this player (lockerOn: a captain's
  * account, LOCKER_PUBLIC or the test address), or another player arrives wearing an extra (`lx` in their node). Players
@@ -13,7 +13,7 @@
  *   botLx(i)            what a practice bot wears while the Locker is on (so every item can be seen in a match)
  *
  * What someone wears is one short string (index.html's lxOf): a letter per slot and the item's number, 'g12t3w5b2'.
- * The numbers are the `no` of Driftfall's items in ../cosmetics.js (GAME_ITEMS, game 'drop-zone'), which also holds their
+ * The numbers are the `no` of Battle Royale's items in ../cosmetics.js (GAME_ITEMS, game 'drop-zone'), which also holds their
  * names and descriptions; the lists below are in number order and say what each LOOKS like. A number this file does not
  * know draws the standard look, so an older copy copes with newer items. Never reorder a list: add new ones at the end,
  * and add the item with the same number to cosmetics.js.

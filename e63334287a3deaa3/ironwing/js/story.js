@@ -1,4 +1,4 @@
-/* Ironwing story: the words between the missions, in one place (as js/story.js is in Midnight Ops). The Story screen
+/* WWII: Ironwing story: the words between the missions, in one place (as js/story.js is in WWII: Frontline). The Story screen
    shows the prologue, then each finished mission's `before` and `after`, then the `before` of the one you are on.
    The results screen shows `after`. All of it is invented: no real nation, place, ship or person. */
 (function () {

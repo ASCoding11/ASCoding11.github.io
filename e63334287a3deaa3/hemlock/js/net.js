@@ -1,5 +1,5 @@
 /*
- * Hemlock: online play, up to 12 in a room.
+ * Hunger Trials: online play, up to 12 in a room.
  *
  * Same shape as the site's other online games: a room is rooms/hk-<code> in the shared Firebase Realtime Database and
  * every player writes ONLY their own node, rooms/hk-<code>/players/<uid> (the shared database rules allow just that,

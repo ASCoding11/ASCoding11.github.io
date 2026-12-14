@@ -1,4 +1,4 @@
-// Motherlode in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
+// Idle Mine Tycoon in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
 // The mines and ores are translated too; the game's name stays as it is.
 (function () {
   if (!window.BackRoomLang) return;
@@ -48,7 +48,7 @@
     'Watch ad: double it': 'Mira un anuncio: duplícalo',
     'Goal done!': '¡Meta cumplida!', 'Trophy: {n}': 'Trofeo: {n}', '+2% income for good': '+2% de ingresos para siempre',
     'Not enough cash': 'Falta dinero', 'You need {c} more.': 'Te faltan {c}.',
-    'Welcome to Motherlode!': '¡Bienvenido a Motherlode!', 'Tap the miner to dig. Every tap pays!': 'Toca al minero para cavar. ¡Cada toque paga!',
+    'Welcome to Idle Mine Tycoon!': '¡Bienvenido a Idle Mine Tycoon!', 'Tap the miner to dig. Every tap pays!': 'Toca al minero para cavar. ¡Cada toque paga!',
     // panel
     '{o} · {d} m deep': '{o} · {d} m de profundidad', 'Brings ore up from every shaft': 'Sube el mineral de todos los pozos', 'Runs ore to the truck on the rails and sells it': 'Lleva el mineral por los rieles hasta el camión y lo vende',
     'Level {n}': 'Nivel {n}', 'Level {n}:': 'Nivel {n}:', 'output x2': 'producción x2', 'load x2': 'carga x2', 'Top level': 'Nivel máximo', 'Max': 'Máx',

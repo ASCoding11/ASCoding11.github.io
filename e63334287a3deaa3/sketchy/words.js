@@ -1,4 +1,4 @@
-/* Sketchy's word list: 16 topics, a thousand words (see README: Sketchy). Each topic is {k: key, n: name, e: emoji, w: [words]}.
+/* Scribble Live's word list: 16 topics, a thousand words (see README: Scribble Live). Each topic is {k: key, n: name, e: emoji, w: [words]}.
    The key is what a room's settings store, so never rename one; add new topics at the end. Words are lower case; a word may be
    more than one word ("polar bear") and may have a dash or apostrophe ("t-rex", "s'mores"), which guesses can leave out. */
 window.SKETCHY_TOPICS=[

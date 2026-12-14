@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 6: The Crossroads. Dawn, 11 June 1944. Les Quatre-Chemins, a village where four roads meet,
+/* WWII: Frontline, mission 6: The Crossroads. Dawn, 11 June 1944. Les Quatre-Chemins, a village where four roads meet,
    is the only road north for the enemy's armour on this part of the front, and the men holding it are down to two.
    You come in with Hale and Marsh to hold it with Abbott and Reyes until the relief column comes up the north road.
    The barricade across the south road first: an attack up the street and through the gardens and the orchard, then a

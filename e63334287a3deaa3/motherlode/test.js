@@ -1,4 +1,4 @@
-// Motherlode economy tests. Run: node e63334287a3deaa3/motherlode/test.js   (no packages needed)
+// Idle Mine Tycoon economy tests. Run: node e63334287a3deaa3/motherlode/test.js   (no packages needed)
 'use strict';
 const T = require('../tycoon.js');
 const D = require('./js/data.js');

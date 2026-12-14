@@ -1,5 +1,5 @@
 /*
- * Hemlock: the picture (Balanced and Pretty). Drawn the way Midnight Ops draws (ironveil/js/render.js): the scene goes
+ * Hunger Trials: the picture (Balanced and Pretty). Drawn the way WWII: Frontline draws (ironveil/js/render.js): the scene goes
  * into a high-precision (half-float) target with its own anti-aliasing, so light brighter than white is kept; bloom is
  * built from that by a chain of smaller copies; and one last pass does the exposure, the same filmic curve as before
  * (three's ACES, so the picture keeps its colours), then a grade: a little less saturated, cool in the shadows and warm

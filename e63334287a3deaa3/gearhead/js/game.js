@@ -1,4 +1,4 @@
-/* Gearhead game: the page. Loads the save, runs the business on a fixed step, and puts you in the town: walking,
+/* Idle Garage Tycoon game: the page. Loads the save, runs the business on a fixed step, and puts you in the town: walking,
    working bays, stepping on pads, driving and racing; then the HUD and the panels.
    SAVE: localStorage 'gearhead:v2' through Tycoon.store (with a :bak backup), every 5 s and when the page hides.
    Settings live in the save as S.set. OFFLINE: paid once on load (core.welcomeBack sets lastSeen first).

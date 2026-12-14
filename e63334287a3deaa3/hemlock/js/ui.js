@@ -1,5 +1,5 @@
 /*
- * Hemlock: everything on the page that isn't the 3D view: the HUD (bars, belt, compass, fog-wall line, feed),
+ * Hunger Trials: everything on the page that isn't the 3D view: the HUD (bars, belt, compass, fog-wall line, feed),
  * the logbook, the backpack panel, the menus, and the touch controls.
  * The game tells this file what happened through HK.on(...) events; this file never changes the simulation except
  * through the same calls a key press makes (select a slot, drop, eat).

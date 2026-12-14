@@ -1,4 +1,4 @@
-/* Midnight Ops: the HUD. DOM elements over the canvas, updated only when their value changes. The compass and the
+/* WWII: Frontline: the HUD. DOM elements over the canvas, updated only when their value changes. The compass and the
    radar are small 2D canvases. Objective markers are DOM diamonds placed by projecting their world position. Since
    December 2026 nothing on it names what it is: no "Objective" over the objective, no "Health" over the bar, no mission
    name (the status panel heads with the objective); and the type is Oswald, Teko for the numbers and Barlow Condensed

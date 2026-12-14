@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 8 (the last, and the winter one): The Radio Mast. 22 December 1944, a signals compound in the
+/* WWII: Frontline, mission 8 (the last, and the winter one): The Radio Mast. 22 December 1944, a signals compound in the
    Ardennes woods (until December 2026 this was mission 2, in Normandy three hours after Night Drop). A wire fence around huts, a concrete bunker with the transmitter, a 32 m lattice mast and a generator shed,
    watched by a sweeping searchlight on a wooden tower. Three ways in: the guarded main gate (south), a drainage
    ditch under the west fence, and a collapsed stretch of fence behind the generator (east).

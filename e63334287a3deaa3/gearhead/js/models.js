@@ -1,4 +1,4 @@
-/* Gearhead models: every car, person and prop is built here from simple shapes, in code (no model files).
+/* Idle Garage Tycoon models: every car, person and prop is built here from simple shapes, in code (no model files).
    GH.models.car(id, looks)  a car group facing +z, with .wheels (front two steer), .body (rolls), .brake (lights)
    GH.models.person(kind)    a rounded toy person with .parts for walking and working animations
    plus props (tree, lamp, bench, cone, tire stack, toolbox, label sprites). Geometry and materials are cached and

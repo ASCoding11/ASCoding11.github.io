@@ -1,4 +1,4 @@
-/* Midnight Ops: cutscenes. Each mission opens with a short film of how you came to be standing where it starts
+/* WWII: Frontline: cutscenes. Each mission opens with a short film of how you came to be standing where it starts
    (story.js holds the films and the words; this file plays them). A film is a list of shots, played in the mission's own
    world with the game's own figures, props and effects, between two black bars, with the narrator's lines under the
    picture and the place and time over it. The last shot ends at your own eyes, so the film hands over to play without a cut.

@@ -1,5 +1,5 @@
 /*
- * Motherlode: the screen. Draws the mine side-on on #view (a 560-unit-wide column, scaled to the screen and scrolled
+ * Idle Mine Tycoon: the screen. Draws the mine side-on on #view (a 560-unit-wide column, scaled to the screen and scrolled
  * up and down), the flying coins and confetti on #fx, runs the HUD, the upgrade panel, the menus, input, sound and
  * saving. The rules and numbers are in core.js and data.js; the drawings in art.js.
  *
@@ -1232,7 +1232,7 @@
   updateHud(true);
   q('#loading').hidden = true;
   if (away.cash > 0) welcome(away);
-  else if (!saved) setTimeout(function () { toast(L('Welcome to Motherlode!'), L('Tap the miner to dig. Every tap pays!'), 'gold'); }, 400);
+  else if (!saved) setTimeout(function () { toast(L('Welcome to Idle Mine Tycoon!'), L('Tap the miner to dig. Every tap pays!'), 'gold'); }, 400);
   if (devOK) dev();
   document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'motherlode', core: core } }));
   if (window.TycoonShop) TycoonShop.attach({ game: 'motherlode', core: shopCore, toast: function (txt) { toast(txt, '', 'pink'); } });

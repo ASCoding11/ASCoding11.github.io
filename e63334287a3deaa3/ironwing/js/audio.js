@@ -1,4 +1,4 @@
-/* Ironwing audio: everything synthesised with Web Audio (no sound files). The engine is two detuned saws and a pulse
+/* WWII: Ironwing audio: everything synthesised with Web Audio (no sound files). The engine is two detuned saws and a pulse
    through a low-pass whose pitch follows the propeller; wind is filtered noise that rises with airspeed. One-shots
    (guns, cannon, bombs, flak, splashes, radio clicks) are short noise and tone envelopes, panned and dimmed by distance
    (and delayed by it for anything farther than 300 m: sound travels at 343 m/s). */

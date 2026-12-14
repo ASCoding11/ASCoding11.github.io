@@ -1,5 +1,5 @@
 /*
- * Lanternhold: the Wardrobe. HIDDEN (captains only for now: LH_PUBLIC and wardOn() in index.html).
+ * Tower Defense: the Wardrobe. HIDDEN (captains only for now: LH_PUBLIC and wardOn() in index.html).
  *
  * index.html fetches this file only when something needs it: this player may open the Wardrobe (a captain's account,
  * LH_PUBLIC, or the test address ?wardrobe=1 on localhost or in an automated browser), or a teammate wears something (a
@@ -8,7 +8,7 @@
  * back the hooks it calls: bannerParts() while building a tower's mesh, build() for a tower's build burst, lantern()
  * after the world is built, flame() each frame, and sync() when wardOn() may have changed.
  *
- * Four slots; a kit is four item numbers [banner, lantern, flame, burst], 0 for none: the `no` of Lanternhold's items in
+ * Four slots; a kit is four item numbers [banner, lantern, flame, burst], 0 for none: the `no` of Tower Defense's items in
  * ../cosmetics.js (which also holds their rarity and a line of text). What a number LOOKS like is decided here: the lists
  * below are in number order and their names match cosmetics.js. A number this file doesn't know draws the usual look.
  * Never reorder a list: add new ones at the end.

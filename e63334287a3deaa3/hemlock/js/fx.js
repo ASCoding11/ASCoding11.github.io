@@ -1,5 +1,5 @@
 /*
- * Hemlock: effects. Blood, sparks, spray and wood chips are small instanced particles: drops of blood glossy and
+ * Hunger Trials: effects. Blood, sparks, spray and wood chips are small instanced particles: drops of blood glossy and
  * drawn out along the way they are flying, sparks thin streaks cooling from white-hot to orange. Blood that lands
  * leaves a stain on the ground for a while. With "Blood" off in Settings, hits throw grey dust instead and
  * leave no stains.

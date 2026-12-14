@@ -1,4 +1,4 @@
-/* Midnight Ops: the sky and the light. One shader on a big sphere paints the whole sky: storm cloud from warped
+/* WWII: Frontline: the sky and the light. One shader on a big sphere paints the whole sky: storm cloud from warped
    noise, a break in the cloud around a low moon (or sun) with bright edges, the orange glow of a burning town on the
    horizon, lightning inside the cloud. The same shader (without the disc) is captured once as the environment map,
    so every wet surface reflects the real sky. One directional light (the moon, or the rising sun) casts the shadows.

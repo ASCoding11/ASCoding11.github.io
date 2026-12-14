@@ -1,4 +1,4 @@
-/* Midnight Ops: the wet ground. One flat plane. A mask painted on the CPU (512 x 512 over the level) says, per
+/* WWII: Frontline: the wet ground. One flat plane. A mask painted on the CPU (512 x 512 over the level) says, per
    point: how low the ground is (hollows and wheel ruts fill with water), how much is mud instead of cobbles, how
    much is grass. The shader blends cobble, mud and grass by that mask and by the textures' own heights (mud sits in
    the gaps first), then derives every wet state from one water depth: damp, soaked, standing water. Standing water

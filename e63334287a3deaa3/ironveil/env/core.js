@@ -1,4 +1,4 @@
-/* Midnight Ops environment kit: core. Quality levels, texture generation (Web Workers running texgen.js), the shared
+/* WWII: Frontline environment kit: core. Quality levels, texture generation (Web Workers running texgen.js), the shared
    material shader, shared uniforms (time, wind, pushers, wetness) and small helpers used by the other env/*.js files.
    The public API is documented at the top of env/index.js. Load order: texgen.js, core.js, then the others, index.js last. */
 (function () {

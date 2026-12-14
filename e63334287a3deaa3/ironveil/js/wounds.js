@@ -1,4 +1,4 @@
-/* Midnight Ops: what a round does to a man (December 2026). Every round that strikes a soldier is followed through him, from
+/* WWII: Frontline: what a round does to a man (December 2026). Every round that strikes a soldier is followed through him, from
    his bones as they are posed this frame (zone(): the head, the chest, the belly, an arm, a leg; where it went in, where it
    came out): a little blood puffs back toward the shooter where it went in; out of the far side, the way the round was
    going, comes a spray of drops and a mist (much more from the head), and if a wall is close behind him it is spattered
