@@ -1,0 +1,25 @@
+{
+  "kind": "fix",
+  "title": "Scribble Live: smoother drawing on phones",
+  "cover": "Smoother on phones",
+  "tags": ["Scribble Live"],
+  "items": [
+    "Drawing with your phone held sideways, undo and clear no longer hide under the chat: the tools now sit in a column next to the picture.",
+    "Quick taps on the colours and tools always count on an iPhone, instead of being taken as a zoom.",
+    "If the artist leaves mid-turn, everyone still sees what the word was.",
+    "Rejoin after guessing the word and you still know it.",
+    "A message held back for being too fast stays in the box, so you can send it again.",
+    "Invite links now go through the home page, like the other games."
+  ],
+  "es": {
+    "Scribble Live: smoother drawing on phones": "Scribble Live: dibujar en el móvil va mejor",
+    "Smoother on phones": "Mejor en el móvil",
+    "Scribble Live": "Scribble Live",
+    "Drawing with your phone held sideways, undo and clear no longer hide under the chat: the tools now sit in a column next to the picture.": "Al dibujar con el móvil en horizontal, deshacer y borrar ya no se esconden bajo el chat: las herramientas ahora están en una columna junto al dibujo.",
+    "Quick taps on the colours and tools always count on an iPhone, instead of being taken as a zoom.": "Los toques rápidos en los colores y las herramientas siempre cuentan en un iPhone, en vez de tomarse como un zoom.",
+    "If the artist leaves mid-turn, everyone still sees what the word was.": "Si el artista se va a mitad de turno, todos siguen viendo cuál era la palabra.",
+    "Rejoin after guessing the word and you still know it.": "Si vuelves a entrar después de adivinar la palabra, la sigues sabiendo.",
+    "A message held back for being too fast stays in the box, so you can send it again.": "Un mensaje frenado por ir demasiado rápido se queda en la caja, para que puedas enviarlo otra vez.",
+    "Invite links now go through the home page, like the other games.": "Los enlaces de invitación ahora pasan por la página de inicio, como en los demás juegos."
+  }
+}

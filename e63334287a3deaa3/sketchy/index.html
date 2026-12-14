@@ -42,7 +42,7 @@ window.SK_PREVIEW_INVITES = true;
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 40c10-14 22 14 32 0s22 14 32 0'/%3E%3Cpath d='M150 30l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Ccircle cx='60' cy='150' r='16'/%3E%3Cpath d='M140 130l40 40M180 130l-40 40'/%3E%3Cpath d='M110 200c0-12 18-12 18 0s-18 12-18 0'/%3E%3Cpath d='M20 100l14-14 14 14-14 14z'/%3E%3Cpath d='M170 90q15-25 30 0'/%3E%3C/svg%3E"),radial-gradient(1200px 700px at 50% -10%,#3448d8,transparent 70%)}
 button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation}   /* no double-tap zoom, so quick taps on the tools all count (iOS ignores user-scalable=no) */
 [hidden]{display:none!important}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column}
 
@@ -255,6 +255,13 @@ body.land #curCol{display:none}
 body.land #tools{gap:4px;flex-wrap:nowrap}
 body.land .szG{display:none}
 body.land #sizeBtn{display:grid}
+/* the artist's tools held sideways: the colours under the picture and the tool buttons in a column beside it, so
+   undo and clear never end up under the chat */
+body.land.drw #stageCol{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-template-areas:"stage tg" "pal tg";gap:6px;align-content:start;justify-content:start}
+body.land.drw #tools{display:contents}
+body.land.drw #stageBox{grid-area:stage}
+body.land.drw .palG{grid-area:pal;justify-self:center}
+body.land.drw #tools>.tgrp:last-child{grid-area:tg;flex-direction:column;align-self:start}
 body.land .pl-row{min-height:36px;padding:3px 5px;gap:5px}
 body.land .pl-row canvas{width:24px;height:24px}
 body.land .pl-row .rk,body.land .pl-row .tagI{display:none}
@@ -266,6 +273,7 @@ body.land #chatForm{padding:4px}
 body.land #chatIn{padding:6px 8px}
 body.land #ov h2{font-size:26px;margin-bottom:4px}
 body.land .lob{padding:10px}
+body.land .lob .grid{grid-template-columns:1fr 1fr}   /* four across cuts the choices off on a phone held sideways */
 @media (prefers-reduced-motion:reduce){#ov,#toast{transition:none}}
 </style>
 </head>
@@ -461,8 +469,8 @@ const Censor=(function(){
   function clean(text){
     let s=String(text==null?'':text).replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯﻿]/g,'').replace(/\s+/g,' ').trim().slice(0,100);
     // links, emails, @handles and phone numbers
-    s=s.replace(/\b(?:https?:\/\/|www\.)\S+/gi,'[link]').replace(/\b[\w.-]+\.(?:com|net|org|gg|io|co|me|ly|tv|xyz|app|dev|link|site|online|info|us|uk)\b\S*/gi,'[link]')
-       .replace(/\S+@\S+\.\S+/g,'[email]').replace(/(?:\+?\d[\s().-]*){7,}/g,'[number]');
+    s=s.replace(/\S+@\S+\.\S+/g,'[email]').replace(/\b(?:https?:\/\/|www\.)\S+/gi,'[link]').replace(/\b[\w.-]+\.(?:com|net|org|gg|io|co|me|ly|tv|xyz|app|dev|link|site|online|info|us|uk)\b\S*/gi,'[link]')
+       .replace(/(?:\+?\d[\s().-]*){7,}/g,'[number]');
     const toks=s.split(' ');
     for(let i=0;i<toks.length;i++)if(badTok(norm(toks[i])))toks[i]=star(toks[i]);
     // spelled out a letter at a time: "f u c k", "s h i t"
@@ -860,8 +868,10 @@ function turnWord(rs){
   if(rs.ph==='reveal'&&rs.wr)return rs.wr;
   if(rs.dr===Net.uid&&G.myWord&&G.myWord.tn===rs.tn)return G.myWord.w;
   const n=Net.nodes.get(rs.dr);
-  if(n&&n.wp){const i=n.wp.indexOf('|');if(+n.wp.slice(0,i)===rs.tn){const w=deobf(n.wp.slice(i+1),rs.tn);if(w)return w}}
-  return rs.aw?deobf(rs.aw,rs.tn):'';
+  if(n&&n.wp){const i=n.wp.indexOf('|');if(+n.wp.slice(0,i)===rs.tn){const w=deobf(n.wp.slice(i+1),rs.tn);if(w){G.wordMemo={tn:rs.tn,w};return w}}}
+  if(rs.aw)return deobf(rs.aw,rs.tn);
+  // the artist has gone (their node with it): the word as it was last read this turn
+  return G.wordMemo&&G.wordMemo.tn===rs.tn?G.wordMemo.w:'';
 }
 function gkOf(uid,tn){
   const s=uid===Net.uid?(G.myGuessTn===tn?tn+'.'+G.myGuessMs:''):(Net.nodes.get(uid)||{}).gk;
@@ -900,7 +910,7 @@ function hostTick(){
       for(const p of live){if(p.uid===rs.dr||p.uid in rs.gd)continue;const ms=gkOf(p.uid,rs.tn);if(ms>=0){rs.gd[p.uid]=Math.min(ms,T);ch=true}}
       const others=live.filter(p=>p.uid!==rs.dr);
       const allIn=others.length>0&&others.every(p=>p.uid in rs.gd);
-      if(!liveSet.has(rs.dr)||allIn||now>=rs.ends||live.length<2){endTurn(rs,others,now);ch=true}
+      if(!liveSet.has(rs.dr)||allIn||now>=rs.ends||live.length<2){endTurn(rs,others,now);if(!liveSet.has(rs.dr))rs.msg=2;ch=true}
       break;}
     case'reveal':if(now>=rs.ends){nextTurn(rs,live,now);ch=true}break;
     case'over':if(now>=rs.ends){toLobby(rs,0);ch=true}break;
@@ -927,7 +937,7 @@ function nextTurn(rs,live,now){
   for(const p of live)if(!(p.uid in rs.sc))rs.sc[p.uid]=0;
   // keep the scores small: forget players who've left, beyond the 16 best
   const keys=Object.keys(rs.sc);if(keys.length>16){keys.filter(k=>!liveSet.has(k)).sort((a,b)=>rs.sc[a]-rs.sc[b]).slice(0,keys.length-16).forEach(k=>delete rs.sc[k])}
-  rs.oi=oi;rs.dr=rs.ord[oi];rs.tn++;rs.dk+=rs.set.wc;rs.ph='choose';rs.t0=now;rs.ends=now+CHOOSE_MS;rs.aw='';rs.wr='';rs.gd={};rs.lt={};
+  rs.oi=oi;rs.dr=rs.ord[oi];rs.tn++;rs.dk+=rs.set.wc;rs.ph='choose';rs.msg=0;rs.t0=now;rs.ends=now+CHOOSE_MS;rs.aw='';rs.wr='';rs.gd={};rs.lt={};
 }
 function endTurn(rs,others,now){
   const T=rs.set.t*1000,word=turnWord(rs);
@@ -988,6 +998,8 @@ function applyRS(){
       if(prev)sysLine('<b>'+esc(nameOf(rs.dr))+'</b> is drawing now!','b');
     }
   }
+  if((rs.ph==='over'||rs.ph==='lobby')&&prev&&prev.ph!==rs.ph){Paint.reset();Pen.resetFor()}
+  if(rs.ph==='draw'&&rs.dr!==Net.uid&&G.myGuessTn!==rs.tn&&finN(rs.gd[Net.uid])){G.myGuessTn=rs.tn;G.myGuessMs=rs.gd[Net.uid]}
   if((rs.ph==='draw'||rs.ph==='reveal')&&rs.dr!==Net.uid){const n=Net.nodes.get(rs.dr);if(n&&n.gt===rs.tn)Paint.set(n.g,!prev||prev.tn!==rs.tn)}
   if(!prev||prev.ph!==rs.ph)layout();
   if(prev&&prev.ph!==rs.ph){
@@ -1049,14 +1061,15 @@ function containsWord(text,word){const t=' '+normWords(text)+' ',w=normWords(wor
 function normWords(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['\-]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 $('chatForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const inp=$('chatIn'),raw=inp.value;inp.value='';
-  let text=Censor.clean(raw);if(!text)return;
+  const inp=$('chatIn'),raw=inp.value;
+  let text=Censor.clean(raw);if(!text){inp.value='';return}
   if(!Net.refs||!G.rs)return;
-  // a little rate limit: 4 lines every 4 seconds, and not the same line twice in a row quickly
+  // a little rate limit: 4 lines every 4 seconds, and not the same line twice in a row quickly; a line turned away
+  // stays in the box, so it can be sent a moment later
   const t=performance.now();G.sendRate=G.sendRate.filter(x=>t-x<4000);
   if(G.sendRate.length>=4){toast('Slow down a little!');return}
   if(text===G.lastSent&&t-G.lastSentT<5000){toast('You just said that.');return}
-  G.sendRate.push(t);G.lastSent=text;G.lastSentT=t;
+  inp.value='';G.sendRate.push(t);G.lastSent=text;G.lastSentT=t;
   const rs=G.rs,word=turnWord(rs),drawing=rs.ph==='draw'&&!!word;
   if(drawing&&!knowsWord(rs)){
     const g=guessForm(raw),w=normW(word);
@@ -1175,9 +1188,9 @@ function drawClock(){
 function drawToolsVis(){
   const rs=G.rs,mine=!!rs&&rs.ph==='draw'&&rs.dr===Net.uid;
   const was=!$('tools').hidden;
-  $('tools').hidden=!mine;$('stage').classList.toggle('drawing',mine);
+  $('tools').hidden=!mine;$('stage').classList.toggle('drawing',mine);document.body.classList.toggle('drw',mine);
   if(was!==mine)layout();
-  const canRate=!!rs&&(rs.ph==='draw'||rs.ph==='reveal')&&rs.dr!==Net.uid&&!!rs.dr;
+  const canRate=!!rs&&(rs.ph==='draw'||rs.ph==='reveal')&&rs.dr!==Net.uid&&!!rs.dr&&isLive(rs.dr);
   $('rate').hidden=!canRate;
   $('likeBtn').classList.toggle('on',G.myVt===rs?.tn+':1');$('dislikeBtn').classList.toggle('on',G.myVt===rs?.tn+':-1');
   $('chatIn').placeholder=!rs?'Type here…':rs.ph==='draw'&&rs.dr===Net.uid?'Chat with players who guessed it…':rs.ph==='draw'&&G.myGuessTn===rs.tn?'Chat with players who guessed it…':rs.ph==='draw'?'Type your guess here…':'Say something…';
@@ -1210,10 +1223,10 @@ function drawOverlay(force){
       return;}
     case'draw':setOv('',null);return;
     case'reveal':{
-      const k='rev'+rs.tn+'|'+JSON.stringify(rs.lt);if(ovKey===k)return;
+      const k='rev'+rs.tn+'|'+rs.msg+'|'+JSON.stringify(rs.lt);if(ovKey===k)return;
       const rows=Object.keys(rs.lt).sort((a,b)=>rs.lt[b]-rs.lt[a]).map(u=>'<li><span>'+esc(nameOf(u))+(u===rs.dr?' ✏️':'')+'</span><b class="'+(rs.lt[u]?'':'z')+'">+'+rs.lt[u]+'</b></li>').join('');
-      const nobody=!Object.keys(rs.gd).length;
-      setOv(k,'<div class="reveal"><p class="sub">'+(nobody?'Nobody got it! ':'')+'The word was</p><div class="w">'+esc(rs.wr||'?')+'</div><ul class="pts">'+rows+'</ul></div>');
+      const nobody=!Object.keys(rs.gd).length,gone=rs.msg===2?esc(nameOf(rs.dr))+' left, so the turn ended. ':'';
+      setOv(k,'<div class="reveal"><p class="sub">'+(gone||(nobody?'Nobody got it! ':''))+'The word was</p><div class="w">'+esc(rs.wr||'?')+'</div><ul class="pts">'+rows+'</ul></div>');
       return;}
     case'over':{
       const k='over'+rs.tn+'|'+JSON.stringify(rs.sc);if(ovKey===k)return;
@@ -1305,7 +1318,8 @@ function drawLobby(force){
   if(rs.msg===1&&live.length<2)note='Everyone else left, so the game stopped. '+note;
   $('lobNote').textContent=note;
 }
-function inviteUrl(){return location.origin+location.pathname+'#'+G.room}
+// through the home page, like the other Back Room games, so a shared link doesn't show the Back Room's folder
+function inviteUrl(){return location.origin+'/#'+G.room}
 function copyInvite(){
   const url=inviteUrl();
   const done=ok=>toast(ok?'Invite link copied! Send it to your friends.':url,ok?2200:5000);
@@ -1321,10 +1335,12 @@ function layout(){
   document.body.classList.toggle('tall',mode==='tall');document.body.classList.toggle('land',mode==='land');
   const st=$('stage'),box=$('stageBox');
   if(mode==='land'){
-    const bar=$('bar').offsetHeight,tools=$('tools').hidden?0:$('tools').offsetHeight+6;
-    const ah=h-bar-tools-8-Math.max(6,0),aw=w-128-200-30;
-    const sw=Math.max(200,Math.min(ah*4/3,aw));
-    document.body.style.setProperty('--sw',Math.floor(sw)+'px');
+    // drawing, the colours take a row under the picture and the tool buttons a column beside it (tcol)
+    const drw=!$('tools').hidden,bar=$('bar').offsetHeight,tools=drw?$('pal').parentNode.offsetHeight+6:0,tcol=drw?$('tUndo').parentNode.offsetWidth+6:0;
+    const m=$('main'),cs=getComputedStyle(m),inner=(m.clientWidth||w)-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    const ah=h-bar-tools-14,aw=inner-128-12-200-tcol;
+    const sw=Math.max(drw?Math.max(200,$('pal').parentNode.offsetWidth):200,Math.min(ah*4/3,aw));   // never narrower than the colours under it
+    document.body.style.setProperty('--sw',(Math.floor(sw)+tcol)+'px');
     st.style.width=Math.floor(sw)+'px';st.style.height=Math.floor(sw*.75)+'px';
   }else if(mode==='tall'){
     document.body.style.removeProperty('--sw');
@@ -1383,7 +1399,7 @@ async function goOnline(room,isPublic){
   saveName();if(!store.get('name','')){const n='Artist '+Math.floor(10+Math.random()*90);store.set('name',n);$('name').value=n}
   try{const k=+sessionStorage.getItem('sketchy:kicked:'+room)||0;if(Date.now()-k<15*60000)throw new Error('You were removed from that room. Try another one.')}catch(e){if(e.message&&/removed/.test(e.message))throw e}
   await Net.init();
-  G.room=room;G.isPublic=isPublic;G.host=false;G.he=0;G.rs=null;G.hostUid=null;G.myGuessTn=-1;G.myWord=null;G.seenMsg.clear();G.myMsgs=[];G.mySeq=0;G.myVk='';G.myVt='';G.seenGk.clear();G.seen=null;
+  G.room=room;G.isPublic=isPublic;G.host=false;G.he=0;G.rs=null;G.hostUid=null;G.myGuessTn=-1;G.myWord=null;G.wordMemo=null;G.seenMsg.clear();G.myMsgs=[];G.mySeq=0;G.myVk='';G.myVt='';G.seenGk.clear();G.seen=null;
   ovKey='';$('log').textContent='';$('players').dataset.k='';
   await Net.join(room);
   try{history.replaceState(null,'','#'+room)}catch(e){}
