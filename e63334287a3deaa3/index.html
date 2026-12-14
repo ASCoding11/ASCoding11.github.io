@@ -14,12 +14,14 @@
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room, before the page is drawn (see README) -->
 <script>/* es.js (the Back Room's Spanish words) only when Spanish is on: at once if it already is, else on the first switch to Spanish */(function(){var L=window.BackRoomLang,u='/e63334287a3deaa3/es.js';if(!L)return;if(L.get()==='es'){window.__brEs=1;document.write('<script src="'+u+'"><\/script>')}document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es'&&!window.__brEs){window.__brEs=1;var s=document.createElement('script');s.src=u;document.head.appendChild(s)}})})();</script>
+<script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/pages.css"> <!-- the home page's look: black and white, maroon and orange (games.css brings it into the home page's copy too) -->
 <meta name="theme-color" content="#08090B">
 <script src="/e63334287a3deaa3/feedback.js" defer></script>
 <script src="/e63334287a3deaa3/news.js?v=20261210b" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
+<script src="/prefetch.js" defer></script> <!-- Faster opens: a game or page starts loading when its link is pointed at or touched (see README) -->
 <script src="/e63334287a3deaa3/account-nudge.js" defer></script>
 <script src="/e63334287a3deaa3/avatar.js" defer></script>
 <script src="/e63334287a3deaa3/captains.js" data-switches defer></script>
@@ -87,7 +89,7 @@
       <div class="gc-grid">
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/slipstream/" aria-label="Open Slipstream" tabindex="-1">
-          <img src="/e63334287a3deaa3/slipstream/preview.jpg" alt="Slipstream in play: a pack of open-wheel race cars in team colours brakes into a corner on a desert circuit at dusk, with red and white kerbs, sponsor-style barriers and flat-topped mesas behind, and the timing tower, lap and position box, speed and gear dash and track map on screen." width="1920" height="1200" loading="lazy" style="object-position:50% 55%">
+          <img src="/e63334287a3deaa3/slipstream/preview.jpg" srcset="/e63334287a3deaa3/slipstream/preview-640.webp 640w, /e63334287a3deaa3/slipstream/preview-1280.webp 1280w, /e63334287a3deaa3/slipstream/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Slipstream in play: a pack of open-wheel race cars in team colours brakes into a corner on a desert circuit at dusk, with red and white kerbs, sponsor-style barriers and flat-topped mesas behind, and the timing tower, lap and position box, speed and gear dash and track map on screen." width="1920" height="1200" loading="lazy" style="object-position:50% 55%">
           <span class="gc-genre">Racing</span>
           <span class="gc-cover" aria-hidden="true">Slipstream</span>
         </a>
@@ -121,7 +123,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/boostball/" aria-label="Open Boostball" tabindex="-1">
-          <img src="/e63334287a3deaa3/boostball/preview.jpg" alt="Boostball in play: a blue car boosts up the curved side wall of the arena toward a giant hexagon-panelled ball, with a teammate and an orange car on the turf below, the scoreboard at 0 to 0 and the boost meter at 33." width="1920" height="1200" loading="lazy" style="object-position:45% center">
+          <img src="/e63334287a3deaa3/boostball/preview.jpg" srcset="/e63334287a3deaa3/boostball/preview-640.webp 640w, /e63334287a3deaa3/boostball/preview-1280.webp 1280w, /e63334287a3deaa3/boostball/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Boostball in play: a blue car boosts up the curved side wall of the arena toward a giant hexagon-panelled ball, with a teammate and an orange car on the turf below, the scoreboard at 0 to 0 and the boost meter at 33." width="1920" height="1200" loading="lazy" style="object-position:45% center">
           <span class="gc-genre">Car soccer</span>
           <span class="gc-cover" aria-hidden="true">Boostball</span>
         </a>
@@ -153,7 +155,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/rampline/" aria-label="Open Rampline" tabindex="-1">
-          <img src="/e63334287a3deaa3/rampline/preview.jpg" alt="Rampline in play on Corkscrew Hill: a small red hatchback races between blue and white barriers towards a purple loop, with low-poly trees, green hills and white clouds around it. The timer sits at the top and the speed in the corner." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/rampline/preview.jpg" srcset="/e63334287a3deaa3/rampline/preview-640.webp 640w, /e63334287a3deaa3/rampline/preview-1280.webp 1280w, /e63334287a3deaa3/rampline/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Rampline in play on Corkscrew Hill: a small red hatchback races between blue and white barriers towards a purple loop, with low-poly trees, green hills and white clouds around it. The timer sits at the top and the speed in the corner." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Stunt racing</span>
           <span class="gc-cover" aria-hidden="true">Rampline</span>
         </a>
@@ -181,7 +183,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/flipline/" aria-label="Open Chromeline" tabindex="-1">
-          <img src="/e63334287a3deaa3/flipline/preview.jpg" alt="Chromeline in play in a neon city at night: a rider in a white helmet with a glowing visor rides an electric bike with lit cyan wheel rims round the inside of a glowing loop-the-loop, gold coins hang at the top of the loop, and lit towers, holographic signs and a ringed moon fill the sky above a dark circuit-panel track. Distance, score and coins sit along the top." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/flipline/preview.jpg" srcset="/e63334287a3deaa3/flipline/preview-640.webp 640w, /e63334287a3deaa3/flipline/preview-1280.webp 1280w, /e63334287a3deaa3/flipline/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Chromeline in play in a neon city at night: a rider in a white helmet with a glowing visor rides an electric bike with lit cyan wheel rims round the inside of a glowing loop-the-loop, gold coins hang at the top of the loop, and lit towers, holographic signs and a ringed moon fill the sky above a dark circuit-panel track. Distance, score and coins sit along the top." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Stunt bike</span>
           <span class="gc-cover" aria-hidden="true">Chromeline</span>
         </a>
@@ -210,7 +212,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/rumble-karts/" aria-label="Open Rumble Karts" tabindex="-1">
-          <img src="/e63334287a3deaa3/rumble-karts/preview.jpg" alt="Rumble Karts on the Lava Foundry map: a pink kart with a spike shield drives between two lava pools toward rival karts and smokestacks, with a leaderboard, round timer and minimap on screen." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/rumble-karts/preview.jpg" srcset="/e63334287a3deaa3/rumble-karts/preview-640.webp 640w, /e63334287a3deaa3/rumble-karts/preview-1280.webp 1280w, /e63334287a3deaa3/rumble-karts/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Rumble Karts on the Lava Foundry map: a pink kart with a spike shield drives between two lava pools toward rival karts and smokestacks, with a leaderboard, round timer and minimap on screen." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Kart battle</span>
           <span class="gc-cover" aria-hidden="true">Rumble Karts</span>
         </a>
@@ -242,7 +244,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/quizstream/" aria-label="Open Quizstream" tabindex="-1">
-          <img src="/e63334287a3deaa3/quizstream/preview.jpg" alt="Quizstream in play: an open-wheel race car on a circuit with a question card at the top of the screen, a timer bar, and four numbered answers; the dash at the bottom shows speed, ERS and a purple quiz boost level." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/quizstream/preview.jpg" srcset="/e63334287a3deaa3/quizstream/preview-640.webp 640w, /e63334287a3deaa3/quizstream/preview-1280.webp 1280w, /e63334287a3deaa3/quizstream/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Quizstream in play: an open-wheel race car on a circuit with a question card at the top of the screen, a timer bar, and four numbered answers; the dash at the bottom shows speed, ERS and a purple quiz boost level." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Class quiz racing</span>
           <span class="gc-cover" aria-hidden="true">Quizstream</span>
         </a>
@@ -282,7 +284,7 @@
       <div class="gc-grid">
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/shell-crackers/" aria-label="Open Shell Crackers" tabindex="-1">
-          <img src="/e63334287a3deaa3/shell-crackers/preview.jpg" alt="Shell Crackers in play on Eggsburg: a first-person view down a town street between a brick hotel and parked cars, aiming a rifle at a yellow egg in the road, with shops, trees and rooftops ahead and the timer, crack counts, kill feed, health and ammo on screen." width="1920" height="1200" loading="lazy" style="object-position:50% 55%">
+          <img src="/e63334287a3deaa3/shell-crackers/preview.jpg" srcset="/e63334287a3deaa3/shell-crackers/preview-640.webp 640w, /e63334287a3deaa3/shell-crackers/preview-1280.webp 1280w, /e63334287a3deaa3/shell-crackers/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Shell Crackers in play on Eggsburg: a first-person view down a town street between a brick hotel and parked cars, aiming a rifle at a yellow egg in the road, with shops, trees and rooftops ahead and the timer, crack counts, kill feed, health and ammo on screen." width="1920" height="1200" loading="lazy" style="object-position:50% 55%">
           <span class="gc-genre">Shooter</span>
           <span class="gc-cover" aria-hidden="true">Shell Crackers</span>
         </a>
@@ -313,7 +315,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/backrooms-1v1/" aria-label="Open Backrooms 1v1–4v4" tabindex="-1">
-          <img src="/e63334287a3deaa3/backrooms-1v1/preview.jpg" alt="Backrooms 1v1–4v4 in play: a white hazmat player aims a rifle down a yellow-wallpapered Backrooms corridor at a black-suited opponent with a red visor standing on a wooden ramp, with a 22 damage number, health and shield bars and build slots on screen." width="1920" height="1200" loading="lazy" style="object-position:46% center">
+          <img src="/e63334287a3deaa3/backrooms-1v1/preview.jpg" srcset="/e63334287a3deaa3/backrooms-1v1/preview-640.webp 640w, /e63334287a3deaa3/backrooms-1v1/preview-1280.webp 1280w, /e63334287a3deaa3/backrooms-1v1/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Backrooms 1v1–4v4 in play: a white hazmat player aims a rifle down a yellow-wallpapered Backrooms corridor at a black-suited opponent with a red visor standing on a wooden ramp, with a 22 damage number, health and shield bars and build slots on screen." width="1920" height="1200" loading="lazy" style="object-position:46% center">
           <span class="gc-genre">Build fight</span>
           <span class="gc-cover" aria-hidden="true">Backrooms <span class="gc-nw">1v1–4v4</span></span>
         </a>
@@ -343,7 +345,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/drop-zone/" aria-label="Open Driftfall" tabindex="-1">
-          <img src="/e63334287a3deaa3/drop-zone/preview.jpg" alt="Driftfall in play: a player in a yellow jacket stands on a grassy hillside with a rifle, looking down at the Pinecone Plaza mall and its parked cars, a wooden wall-and-ramp build and a bot below, with Signal Point's tower on its hill and the dam in its valley beyond, the island minimap with its hills and the storm circle top right and health, shield and item slots along the bottom." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/drop-zone/preview.jpg" srcset="/e63334287a3deaa3/drop-zone/preview-640.webp 640w, /e63334287a3deaa3/drop-zone/preview-1280.webp 1280w, /e63334287a3deaa3/drop-zone/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Driftfall in play: a player in a yellow jacket stands on a grassy hillside with a rifle, looking down at the Pinecone Plaza mall and its parked cars, a wooden wall-and-ramp build and a bot below, with Signal Point's tower on its hill and the dam in its valley beyond, the island minimap with its hills and the storm circle top right and health, shield and item slots along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Battle royale</span>
           <span class="gc-cover" aria-hidden="true">Driftfall</span>
         </a>
@@ -374,7 +376,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/blockstorm/" aria-label="Open Blockstorm" tabindex="-1">
-          <img src="/e63334287a3deaa3/blockstorm/preview.jpg" alt="Blockstorm in play: a first-person view across a rain-soaked rooftop at night, firing a grey block rifle at a blocky bot called MazeRunner beside the glass maze bridges, with neon-lit walls, the minimap, clock, scoreboard, health, shield and gun slots on screen." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/blockstorm/preview.jpg" srcset="/e63334287a3deaa3/blockstorm/preview-640.webp 640w, /e63334287a3deaa3/blockstorm/preview-1280.webp 1280w, /e63334287a3deaa3/blockstorm/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Blockstorm in play: a first-person view across a rain-soaked rooftop at night, firing a grey block rifle at a blocky bot called MazeRunner beside the glass maze bridges, with neon-lit walls, the minimap, clock, scoreboard, health, shield and gun slots on screen." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Shooter</span>
           <span class="gc-cover" aria-hidden="true">Blockstorm</span>
         </a>
@@ -404,7 +406,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/sky-duel/" aria-label="Open Sky Duel" tabindex="-1">
-          <img src="/e63334287a3deaa3/sky-duel/preview.jpg" alt="Sky Duel in play: a small teal biplane seen from behind over snowy peaks at golden hour, locking on to a plane ahead through glowing tracer fire while a shot-down plane falls trailing black smoke, with the radar, the kill feed and the hull, boost and gun heat bars on screen." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/sky-duel/preview.jpg" srcset="/e63334287a3deaa3/sky-duel/preview-640.webp 640w, /e63334287a3deaa3/sky-duel/preview-1280.webp 1280w, /e63334287a3deaa3/sky-duel/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sky Duel in play: a small teal biplane seen from behind over snowy peaks at golden hour, locking on to a plane ahead through glowing tracer fire while a shot-down plane falls trailing black smoke, with the radar, the kill feed and the hull, boost and gun heat bars on screen." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Dogfight</span>
           <span class="gc-cover" aria-hidden="true">Sky Duel</span>
         </a>
@@ -444,7 +446,7 @@
       <div class="gc-grid">
       <article class="project gc wide">
         <a class="shot" href="/e63334287a3deaa3/updraft/" aria-label="Open Updraft" tabindex="-1">
-          <img src="/e63334287a3deaa3/updraft/preview.jpg" alt="Updraft: a climber in a cap and backpack walks up a giant pencil leaning into the sky high above a city. Dice, toy blocks, mugs, a desk lamp and plates hung on chains float along the route ahead, and the keyboard they climbed lies below, with the altitude, run clock and height bar on screen." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/updraft/preview.jpg" srcset="/e63334287a3deaa3/updraft/preview-640.webp 640w, /e63334287a3deaa3/updraft/preview-1280.webp 1280w, /e63334287a3deaa3/updraft/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Updraft: a climber in a cap and backpack walks up a giant pencil leaning into the sky high above a city. Dice, toy blocks, mugs, a desk lamp and plates hung on chains float along the route ahead, and the keyboard they climbed lies below, with the altitude, run clock and height bar on screen." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Climbing</span>
           <span class="gc-cover" aria-hidden="true">Updraft</span>
         </a>
@@ -473,7 +475,7 @@
       </article>
       <article class="project gc wide">
         <a class="shot" href="/e63334287a3deaa3/tumble-trials/" aria-label="Open Tumble Trials" tabindex="-1">
-          <img src="/e63334287a3deaa3/tumble-trials/preview.jpg" alt="Tumble Trials on Sink or Skip: round, colourful beans with name tags hop along a line of patterned stepping stones over a turquoise sea of slime toward a checkpoint deck, more stones and a glowing FINISH arch, with soft hills on the horizon." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/tumble-trials/preview.jpg" srcset="/e63334287a3deaa3/tumble-trials/preview-640.webp 640w, /e63334287a3deaa3/tumble-trials/preview-1280.webp 1280w, /e63334287a3deaa3/tumble-trials/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tumble Trials on Sink or Skip: round, colourful beans with name tags hop along a line of patterned stepping stones over a turquoise sea of slime toward a checkpoint deck, more stones and a glowing FINISH arch, with soft hills on the horizon." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Party show</span>
           <span class="gc-cover" aria-hidden="true">Tumble Trials</span>
         </a>
@@ -502,7 +504,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/turbo-trail/" aria-label="Open Turbo Trail" tabindex="-1">
-          <img src="/e63334287a3deaa3/turbo-trail/preview.jpg" alt="Turbo Trail in play on level 1-2, Gumdrop Hop: a blocky runner leaps between mint-green gumdrop stepping stones over a pink candy sea, leaving a curving rainbow trail, with a swirling portal ahead among giant lollipops and sugar cones. The level clock reads 2.62 at the top and a panel on the right lists the gold, silver and bronze times." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/turbo-trail/preview.jpg" srcset="/e63334287a3deaa3/turbo-trail/preview-640.webp 640w, /e63334287a3deaa3/turbo-trail/preview-1280.webp 1280w, /e63334287a3deaa3/turbo-trail/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Turbo Trail in play on level 1-2, Gumdrop Hop: a blocky runner leaps between mint-green gumdrop stepping stones over a pink candy sea, leaving a curving rainbow trail, with a swirling portal ahead among giant lollipops and sugar cones. The level clock reads 2.62 at the top and a panel on the right lists the gold, silver and bronze times." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Speedrun obby</span>
           <span class="gc-cover" aria-hidden="true">Turbo Trail</span>
         </a>
@@ -532,7 +534,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/spire/" aria-label="Open Spire" tabindex="-1">
-          <img src="/e63334287a3deaa3/spire/preview.jpg" alt="Spire mid-climb inside a glass tower: a purple climber in a gold crown stands on a mint checkpoint landing in a shower of confetti, a turquoise launch pad marked with chevrons waits beside it, a climber in a propeller cap stands on the platform it throws you to, another in a top hat slides across pale ice steps below, and one in a wizard hat waits higher up. The clock, the tower name, a coin count and a height bar striped in each section's colour are on screen." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/spire/preview.jpg" srcset="/e63334287a3deaa3/spire/preview-640.webp 640w, /e63334287a3deaa3/spire/preview-1280.webp 1280w, /e63334287a3deaa3/spire/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Spire mid-climb inside a glass tower: a purple climber in a gold crown stands on a mint checkpoint landing in a shower of confetti, a turquoise launch pad marked with chevrons waits beside it, a climber in a propeller cap stands on the platform it throws you to, another in a top hat slides across pale ice steps below, and one in a wizard hat waits higher up. The clock, the tower name, a coin count and a height bar striped in each section's colour are on screen." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Parkour race</span>
           <span class="gc-cover" aria-hidden="true">Spire</span>
         </a>
@@ -562,7 +564,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/asteroid-run/" aria-label="Open Asteroid Run" tabindex="-1">
-          <img src="/e63334287a3deaa3/asteroid-run/preview.jpg" alt="Asteroid Run in play on level 7-5, Afterburner: a pink fluffy runner heads into an eight-sided tunnel of flat orange tiles with a ring of cyan speed strips marked with chevrons, holes showing the starfield, and stepping-stone tiles further on. A pause button, the level name with a progress bar, and a crystal count sit along the top." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/asteroid-run/preview.jpg" srcset="/e63334287a3deaa3/asteroid-run/preview-640.webp 640w, /e63334287a3deaa3/asteroid-run/preview-1280.webp 1280w, /e63334287a3deaa3/asteroid-run/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Asteroid Run in play on level 7-5, Afterburner: a pink fluffy runner heads into an eight-sided tunnel of flat orange tiles with a ring of cyan speed strips marked with chevrons, holes showing the starfield, and stepping-stone tiles further on. A pause button, the level name with a progress bar, and a crystal count sit along the top." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Space runner</span>
           <span class="gc-cover" aria-hidden="true">Asteroid Run</span>
         </a>
@@ -591,7 +593,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/rollaway/" aria-label="Open Overdrop" tabindex="-1">
-          <img src="/e63334287a3deaa3/rollaway/preview.jpg" alt="Overdrop in play at 342 m and 142 km/h: a blue chrome ball drops down a steep skyway of dark violet panels with glowing cyan edges and circuit traces, toward hammers swinging under magenta-lit gantries. Dark skyscrapers with lit windows stand from far below on both sides, columns of pink and cyan lights hang plumb beside the track, and a magenta horizon with a city skyline sits at the top; the distance and speed are top left, the multiplier, score and shards top right." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/rollaway/preview.jpg" srcset="/e63334287a3deaa3/rollaway/preview-640.webp 640w, /e63334287a3deaa3/rollaway/preview-1280.webp 1280w, /e63334287a3deaa3/rollaway/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Overdrop in play at 342 m and 142 km/h: a blue chrome ball drops down a steep skyway of dark violet panels with glowing cyan edges and circuit traces, toward hammers swinging under magenta-lit gantries. Dark skyscrapers with lit windows stand from far below on both sides, columns of pink and cyan lights hang plumb beside the track, and a magenta horizon with a city skyline sits at the top; the distance and speed are top left, the multiplier, score and shards top right." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Downhill runner</span>
           <span class="gc-cover" aria-hidden="true">Overdrop</span>
         </a>
@@ -619,7 +621,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/escapade/" aria-label="Open Escapade" tabindex="-1">
-          <img src="/e63334287a3deaa3/escapade/preview.jpg" alt="Escapade in play: a classroom with mint walls and windows, where the floor between the rows of desks is glowing red lava. A blocky yellow escaper hops from desk to desk toward the teacher's desk and a gold door with a key sign, while other escapers with name tags (Maya, Jordan, Theo) jump across the desks, a blue gem glows on top of a bookshelf, a sign reads &quot;The floor is lava! Hop the desks. Find the key.&quot;, and the timer and level name sit along the top." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/escapade/preview.jpg" srcset="/e63334287a3deaa3/escapade/preview-640.webp 640w, /e63334287a3deaa3/escapade/preview-1280.webp 1280w, /e63334287a3deaa3/escapade/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Escapade in play: a classroom with mint walls and windows, where the floor between the rows of desks is glowing red lava. A blocky yellow escaper hops from desk to desk toward the teacher's desk and a gold door with a key sign, while other escapers with name tags (Maya, Jordan, Theo) jump across the desks, a blue gem glows on top of a bookshelf, a sign reads &quot;The floor is lava! Hop the desks. Find the key.&quot;, and the timer and level name sit along the top." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Escape obby</span>
           <span class="gc-cover" aria-hidden="true">Escapade</span>
         </a>
@@ -658,7 +660,7 @@
       <div class="gc-grid">
       <article class="project gc wide pw">
         <a class="shot" href="/e63334287a3deaa3/chromaflage/" aria-label="Open Chromaflage" tabindex="-1">
-          <img src="/e63334287a3deaa3/chromaflage/preview.jpg" alt="Chromaflage paint studio: a soft, round-headed doll hangs flat on the green damask wallpaper of a country house's grand hall, beside a wall lamp and under a gilt-framed portrait. Its head and chest are painted to match the wallpaper and blend in, while its hips and legs are still plain white. Through a doorway beside it is a terracotta-floored conservatory with palms and evening windows. The paint studio panel with the colour picker, tools, poses and body options is open on the right." width="1920" height="1200" loading="lazy" style="object-position:35% center">
+          <img src="/e63334287a3deaa3/chromaflage/preview.jpg" srcset="/e63334287a3deaa3/chromaflage/preview-640.webp 640w, /e63334287a3deaa3/chromaflage/preview-1280.webp 1280w, /e63334287a3deaa3/chromaflage/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Chromaflage paint studio: a soft, round-headed doll hangs flat on the green damask wallpaper of a country house's grand hall, beside a wall lamp and under a gilt-framed portrait. Its head and chest are painted to match the wallpaper and blend in, while its hips and legs are still plain white. Through a doorway beside it is a terracotta-floored conservatory with palms and evening windows. The paint studio panel with the colour picker, tools, poses and body options is open on the right." width="1920" height="1200" loading="lazy" style="object-position:35% center">
           <span class="gc-genre">Hide and seek</span>
           <span class="gc-cover" aria-hidden="true">Chromaflage</span>
         </a>
@@ -689,7 +691,7 @@
       </article>
       <article class="project gc wide">
         <a class="shot" href="/e63334287a3deaa3/odd-one-out/" aria-label="Open Odd One Out" tabindex="-1">
-          <img src="/e63334287a3deaa3/odd-one-out/preview.jpg" alt="Odd One Out in the shopping mall's food court: a hunter in an orange vest takes aim across rows of teal plastic chairs and round tables, and a tracer streaks toward one of the chairs, which is really a player in disguise. The clock, the props and hunters left, and the hunter's health and ammo are on screen." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/odd-one-out/preview.jpg" srcset="/e63334287a3deaa3/odd-one-out/preview-640.webp 640w, /e63334287a3deaa3/odd-one-out/preview-1280.webp 1280w, /e63334287a3deaa3/odd-one-out/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Odd One Out in the shopping mall's food court: a hunter in an orange vest takes aim across rows of teal plastic chairs and round tables, and a tracer streaks toward one of the chairs, which is really a player in disguise. The clock, the props and hunters left, and the hunter's health and ammo are on screen." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Prop hunt</span>
           <span class="gc-cover" aria-hidden="true">Odd One Out</span>
         </a>
@@ -719,7 +721,7 @@
       </article>
       <article class="project gc wide">
         <a class="shot" href="/e63334287a3deaa3/showdown/" aria-label="Open Showdown" tabindex="-1">
-          <img src="/e63334287a3deaa3/showdown/preview.jpg" alt="Showdown in play: a green stadium-shaped card table with a leather rail and five bots seated around it, the river showing king, nine, two, seven, king, a bet of 140 in front of one player, your pair of sevens at the bottom, and a coach panel giving your win chance against the pot odds." width="1920" height="1200" loading="lazy" style="object-position:50% 50%">
+          <img src="/e63334287a3deaa3/showdown/preview.jpg" srcset="/e63334287a3deaa3/showdown/preview-640.webp 640w, /e63334287a3deaa3/showdown/preview-1280.webp 1280w, /e63334287a3deaa3/showdown/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Showdown in play: a green stadium-shaped card table with a leather rail and five bots seated around it, the river showing king, nine, two, seven, king, a bet of 140 in front of one player, your pair of sevens at the bottom, and a coach panel giving your win chance against the pot odds." width="1920" height="1200" loading="lazy" style="object-position:50% 50%">
           <span class="gc-genre">Poker</span>
           <span class="gc-cover" aria-hidden="true">Showdown</span>
         </a>
@@ -751,7 +753,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/puffer-party/" aria-label="Open Puffer Party" tabindex="-1">
-          <img src="/e63334287a3deaa3/puffer-party/preview.jpg" alt="Puffer Party in play: eight players sit in a ring around a spiky orange pufferfish in deep blue water. The category card at the top says Countries, with Kenya, Norway, Egypt, Canada, Japan and Brazil already said, and Argentina is typed into a green-outlined answer box ticked as fitting. The pufferfish is half puffed up and turned toward the player whose turn it is, whose fuse ring is running out; one player is greyed out." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/puffer-party/preview.jpg" srcset="/e63334287a3deaa3/puffer-party/preview-640.webp 640w, /e63334287a3deaa3/puffer-party/preview-1280.webp 1280w, /e63334287a3deaa3/puffer-party/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Puffer Party in play: eight players sit in a ring around a spiky orange pufferfish in deep blue water. The category card at the top says Countries, with Kenya, Norway, Egypt, Canada, Japan and Brazil already said, and Argentina is typed into a green-outlined answer box ticked as fitting. The pufferfish is half puffed up and turned toward the player whose turn it is, whose fuse ring is running out; one player is greyed out." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Word game</span>
           <span class="gc-cover" aria-hidden="true">Puffer Party</span>
         </a>
@@ -780,7 +782,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/putterby/" aria-label="Open Putterby" tabindex="-1">
-          <img src="/e63334287a3deaa3/putterby/preview.jpg" alt="Putterby in play: a mini golf hole of green felt with cream rails on a brick base, a purple spinning bar in a wide square green, red bumpers in its corners and a sand strip before the flag. Coloured golf balls from four players sit on the green with their name tags, and an aiming arrow points from the player's ball toward the spinner, with the power bar filling at the bottom." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/putterby/preview.jpg" srcset="/e63334287a3deaa3/putterby/preview-640.webp 640w, /e63334287a3deaa3/putterby/preview-1280.webp 1280w, /e63334287a3deaa3/putterby/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Putterby in play: a mini golf hole of green felt with cream rails on a brick base, a purple spinning bar in a wide square green, red bumpers in its corners and a sand strip before the flag. Coloured golf balls from four players sit on the green with their name tags, and an aiming arrow points from the player's ball toward the spinner, with the power bar filling at the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Mini golf</span>
           <span class="gc-cover" aria-hidden="true">Putterby</span>
         </a>
@@ -808,7 +810,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/sketchy/" aria-label="Open Sketchy" tabindex="-1">
-          <img src="/e63334287a3deaa3/sketchy/preview.jpg" alt="Sketchy in play: a hand-drawn red and white lighthouse with yellow beams of light stands on a bright blue sea with white waves and two black birds in the sky. The word to guess at the top is ten blanks, the players are listed on the left with their round cartoon faces, and the chat on the right shows guesses of tower and castle, with lighthous marked as close." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/sketchy/preview.jpg" srcset="/e63334287a3deaa3/sketchy/preview-640.webp 640w, /e63334287a3deaa3/sketchy/preview-1280.webp 1280w, /e63334287a3deaa3/sketchy/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sketchy in play: a hand-drawn red and white lighthouse with yellow beams of light stands on a bright blue sea with white waves and two black birds in the sky. The word to guess at the top is ten blanks, the players are listed on the left with their round cartoon faces, and the chat on the right shows guesses of tower and castle, with lighthous marked as close." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2536b8;color:#fff;font-weight:700">New</b>Drawing</span>
           <span class="gc-cover" aria-hidden="true">Sketchy</span>
         </a>
@@ -867,7 +869,7 @@
       </div>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/stackfall/" aria-label="Open Stackfall" tabindex="-1">
-          <img src="/e63334287a3deaa3/stackfall/preview.jpg" alt="Stackfall in Sand mode: a piece falls toward a mountain of red, yellow, green and blue sand in a dark well, with the score on the left, the next pieces on the right and a dashed red danger line near the top." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/stackfall/preview.jpg" srcset="/e63334287a3deaa3/stackfall/preview-640.webp 640w, /e63334287a3deaa3/stackfall/preview-1280.webp 1280w, /e63334287a3deaa3/stackfall/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Stackfall in Sand mode: a piece falls toward a mountain of red, yellow, green and blue sand in a dark well, with the score on the left, the next pieces on the right and a dashed red danger line near the top." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Puzzle</span>
           <span class="gc-cover" aria-hidden="true">Stackfall</span>
         </a>
@@ -895,7 +897,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/melon-merge/" aria-label="Open Melon Merge" tabindex="-1">
-          <img src="/e63334287a3deaa3/melon-merge/preview.jpg" alt="Melon Merge in play: a tall glass jar on a wooden base, over half full of smiling cartoon fruit (a big netted melon, a pineapple with a spiky crown, a peach, pears, apples, tangerines, persimmons, grapes and cherries), a grape hanging above the opening on its aim line, the red dashed danger line near the top, the score of 2545 and a persimmon as the next fruit on the left, and the 11-fruit evolution guide from cherry to watermelon on the right." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/melon-merge/preview.jpg" srcset="/e63334287a3deaa3/melon-merge/preview-640.webp 640w, /e63334287a3deaa3/melon-merge/preview-1280.webp 1280w, /e63334287a3deaa3/melon-merge/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Melon Merge in play: a tall glass jar on a wooden base, over half full of smiling cartoon fruit (a big netted melon, a pineapple with a spiky crown, a peach, pears, apples, tangerines, persimmons, grapes and cherries), a grape hanging above the opening on its aim line, the red dashed danger line near the top, the score of 2545 and a persimmon as the next fruit on the left, and the 11-fruit evolution guide from cherry to watermelon on the right." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Physics puzzle</span>
           <span class="gc-cover" aria-hidden="true">Melon Merge</span>
         </a>
@@ -924,7 +926,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/2048/" aria-label="Open 2048" tabindex="-1">
-          <img src="/e63334287a3deaa3/2048/preview.jpg" alt="2048 in play: a 4 × 4 tan board of rounded number tiles, cream 2s and 4s, orange 8 to 32, red 64 and 128 and golden 256 to 2048, with a 512 tile just formed in the bottom row." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/2048/preview.jpg" srcset="/e63334287a3deaa3/2048/preview-640.webp 640w, /e63334287a3deaa3/2048/preview-1280.webp 1280w, /e63334287a3deaa3/2048/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="2048 in play: a 4 × 4 tan board of rounded number tiles, cream 2s and 4s, orange 8 to 32, red 64 and 128 and golden 256 to 2048, with a 512 tile just formed in the bottom row." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Puzzle</span>
           <span class="gc-cover" aria-hidden="true">2048</span>
         </a>
@@ -953,7 +955,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/gridpop/" aria-label="Open Gridpop" tabindex="-1">
-          <img src="/e63334287a3deaa3/gridpop/preview.jpg" alt="Gridpop in play: a gold &quot;Amazing!&quot; with &quot;+90&quot; and &quot;Combo ×3&quot; bursts over an 8 × 8 navy board as two rows pop into coloured sparks, with glossy coloured blocks below and two pieces waiting in the tray." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/gridpop/preview.jpg" srcset="/e63334287a3deaa3/gridpop/preview-640.webp 640w, /e63334287a3deaa3/gridpop/preview-1280.webp 1280w, /e63334287a3deaa3/gridpop/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Gridpop in play: a gold &quot;Amazing!&quot; with &quot;+90&quot; and &quot;Combo ×3&quot; bursts over an 8 × 8 navy board as two rows pop into coloured sparks, with glossy coloured blocks below and two pieces waiting in the tray." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Puzzle</span>
           <span class="gc-cover" aria-hidden="true">Gridpop</span>
         </a>
@@ -998,7 +1000,7 @@
       <div class="gc-grid">
       <article class="project gc wide pw">
         <a class="shot" href="/e63334287a3deaa3/coil/" aria-label="Open Coil" tabindex="-1">
-          <img src="/e63334287a3deaa3/coil/preview.jpg" alt="Coil in play: a glowing mint snake boosts diagonally across a dark hexagon-tiled arena scattered with coloured pellets, a striped green snake curls nearby, and the leaderboard, length counter and round minimap sit in the corners." width="1920" height="1200" loading="lazy" style="object-position:50% 45%">
+          <img src="/e63334287a3deaa3/coil/preview.jpg" srcset="/e63334287a3deaa3/coil/preview-640.webp 640w, /e63334287a3deaa3/coil/preview-1280.webp 1280w, /e63334287a3deaa3/coil/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Coil in play: a glowing mint snake boosts diagonally across a dark hexagon-tiled arena scattered with coloured pellets, a striped green snake curls nearby, and the leaderboard, length counter and round minimap sit in the corners." width="1920" height="1200" loading="lazy" style="object-position:50% 45%">
           <span class="gc-genre">Arcade</span>
           <span class="gc-cover" aria-hidden="true">Coil</span>
         </a>
@@ -1028,7 +1030,7 @@
       </article>
       <article class="project gc wide">
         <a class="shot" href="/e63334287a3deaa3/lunge-line/" aria-label="Open Lokop" tabindex="-1">
-          <img src="/e63334287a3deaa3/lunge-line/preview.jpg" alt="Lokop in chunky pixel art at the Lantern Market by night: a flat teal pixel fencer lunges at a rose one on a rooftop, teal and rose paint pooled on the floor and dripping from the stalls, lantern strings in the dark sky, and a row of blocks at the top showing the stages of the line." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/lunge-line/preview.jpg" srcset="/e63334287a3deaa3/lunge-line/preview-640.webp 640w, /e63334287a3deaa3/lunge-line/preview-1280.webp 1280w, /e63334287a3deaa3/lunge-line/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Lokop in chunky pixel art at the Lantern Market by night: a flat teal pixel fencer lunges at a rose one on a rooftop, teal and rose paint pooled on the floor and dripping from the stalls, lantern strings in the dark sky, and a row of blocks at the top showing the stages of the line." width="1920" height="1200" loading="lazy">
           <span class="gc-genre">Sword duel</span>
           <span class="gc-cover" aria-hidden="true">Lokop</span>
         </a>
@@ -1061,7 +1063,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/kerfuffle/" aria-label="Open Smash Dudes" tabindex="-1">
-          <img src="/e63334287a3deaa3/kerfuffle/preview.jpg" alt="Smash Dudes in play on Sky Citadel, a grassy island floating among clouds and far-off sky towers. A red fighter with spiky orange hair flies backwards off the edge, knocked out by a purple-robed mage swinging a glowing staff, while a grey stone giant hurls a boulder from the other side. Along the bottom, each fighter's damage percent and lives." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/kerfuffle/preview.jpg" srcset="/e63334287a3deaa3/kerfuffle/preview-640.webp 640w, /e63334287a3deaa3/kerfuffle/preview-1280.webp 1280w, /e63334287a3deaa3/kerfuffle/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Smash Dudes in play on Sky Citadel, a grassy island floating among clouds and far-off sky towers. A red fighter with spiky orange hair flies backwards off the edge, knocked out by a purple-robed mage swinging a glowing staff, while a grey stone giant hurls a boulder from the other side. Along the bottom, each fighter's damage percent and lives." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c2472f;color:#fff;font-weight:700">New</b>Platform fighter</span>
           <span class="gc-cover" aria-hidden="true">Smash Dudes</span>
         </a>
@@ -1092,7 +1094,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/beatvault/" aria-label="Open Pulsebox" tabindex="-1">
-          <img src="/e63334287a3deaa3/beatvault/preview.jpg" alt="Pulsebox in play on a black disco stage: a glowing white square with a cyan edge and a trail of fading outlines hops over a red-orange spiky spark on a dance floor of dark tiles lit by a bright cyan line, with a skyline of equaliser bars, a grid running to the horizon and a row of stage lamps above. Along the top, the attempt count and percent in pixel letters, a progress bar, and a pause button." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/beatvault/preview.jpg" srcset="/e63334287a3deaa3/beatvault/preview-640.webp 640w, /e63334287a3deaa3/beatvault/preview-1280.webp 1280w, /e63334287a3deaa3/beatvault/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Pulsebox in play on a black disco stage: a glowing white square with a cyan edge and a trail of fading outlines hops over a red-orange spiky spark on a dance floor of dark tiles lit by a bright cyan line, with a skyline of equaliser bars, a grid running to the horizon and a row of stage lamps above. Along the top, the attempt count and percent in pixel letters, a progress bar, and a pause button." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Rhythm</span>
           <span class="gc-cover" aria-hidden="true">Pulsebox</span>
         </a>
@@ -1120,7 +1122,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/lanternhold/" aria-label="Open Lanternhold" tabindex="-1">
-          <img src="/e63334287a3deaa3/lanternhold/preview.jpg" alt="Lanternhold in play: a low-poly floating island seen from above at an angle, with two sandy roads coming out of purple stone gates on the left and meeting on the way to a glowing lantern on the right. Wooden bolt towers, grey cannons, icy bells, coiled spark towers and golden sun lenses line the roads while orange beetles and pink moths come in, with lives, wave and gold at the top, the next wave's enemies in a box at the top middle and six tower buttons along the bottom." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/lanternhold/preview.jpg" srcset="/e63334287a3deaa3/lanternhold/preview-640.webp 640w, /e63334287a3deaa3/lanternhold/preview-1280.webp 1280w, /e63334287a3deaa3/lanternhold/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Lanternhold in play: a low-poly floating island seen from above at an angle, with two sandy roads coming out of purple stone gates on the left and meeting on the way to a glowing lantern on the right. Wooden bolt towers, grey cannons, icy bells, coiled spark towers and golden sun lenses line the roads while orange beetles and pink moths come in, with lives, wave and gold at the top, the next wave's enemies in a box at the top middle and six tower buttons along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Tower defense</span>
           <span class="gc-cover" aria-hidden="true">Lanternhold</span>
         </a>
@@ -1150,7 +1152,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/bunkfall/" aria-label="Open Bunkfall" tabindex="-1">
-          <img src="/e63334287a3deaa3/bunkfall/preview.jpg" alt="Bunkfall in play, first person, on a grassy floating island at dusk: a round sleeper in red-and-white striped pajamas and a red nightcap holds a blade beside a bed with a striped red quilt. Ahead, a teal felt bridge reaches across the clouds to the middle island, where a sleeper in teal polka-dot pajamas is crossing toward the bed. Pink blossom trees, more floating islands and a peach sunset fill the background, with the four teams' beds and the clock at the top and health and the hotbar at the bottom." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/bunkfall/preview.jpg" srcset="/e63334287a3deaa3/bunkfall/preview-640.webp 640w, /e63334287a3deaa3/bunkfall/preview-1280.webp 1280w, /e63334287a3deaa3/bunkfall/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Bunkfall in play, first person, on a grassy floating island at dusk: a round sleeper in red-and-white striped pajamas and a red nightcap holds a blade beside a bed with a striped red quilt. Ahead, a teal felt bridge reaches across the clouds to the middle island, where a sleeper in teal polka-dot pajamas is crossing toward the bed. Pink blossom trees, more floating islands and a peach sunset fill the background, with the four teams' beds and the clock at the top and health and the hotbar at the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Team battle</span>
           <span class="gc-cover" aria-hidden="true">Bunkfall</span>
         </a>
@@ -1180,7 +1182,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/windrow/" aria-label="Open Leaf Sweep" tabindex="-1">
-          <img src="/e63334287a3deaa3/windrow/preview.jpg" alt="Leaf Sweep in play, first person, in a small walled front yard under autumn trees: two gloved hands and a sack half full of leaves reach over a stone path that has just been cleared, with a thick carpet of orange, gold and brown leaves over the lawn on both sides, a brick wall with stone-capped piers, a green garden gate ahead with a bigger leaf-covered garden beyond it, and a slatted wooden compost bin on the right. The acorn count and sack meter are top left and a white ring on the path shows where the hands reach." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/windrow/preview.jpg" srcset="/e63334287a3deaa3/windrow/preview-640.webp 640w, /e63334287a3deaa3/windrow/preview-1280.webp 1280w, /e63334287a3deaa3/windrow/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Leaf Sweep in play, first person, in a small walled front yard under autumn trees: two gloved hands and a sack half full of leaves reach over a stone path that has just been cleared, with a thick carpet of orange, gold and brown leaves over the lawn on both sides, a brick wall with stone-capped piers, a green garden gate ahead with a bigger leaf-covered garden beyond it, and a slatted wooden compost bin on the right. The acorn count and sack meter are top left and a white ring on the path shows where the hands reach." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Garden sim</span>
           <span class="gc-cover" aria-hidden="true">Leaf Sweep</span>
         </a>
@@ -1211,7 +1213,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/ebbwork/" aria-label="Open Flood Crew" tabindex="-1">
-          <img src="/e63334287a3deaa3/ebbwork/preview.jpg" alt="Flood Crew in play, seen through the player's eyes in a flooded back yard in low evening sun: brown flood water lies over the paving with the brick house, its windows and the sky mirrored in it, and a pale line where the water meets the ground. A copper pipe runs along the house wall, autumn trees and a wooden fence stand behind, and a rake is held out in gloved hands. A single bar at the top reads 85% water left, and one line at the bottom says Find the drain under the leaves." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/ebbwork/preview.jpg" srcset="/e63334287a3deaa3/ebbwork/preview-640.webp 640w, /e63334287a3deaa3/ebbwork/preview-1280.webp 1280w, /e63334287a3deaa3/ebbwork/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Flood Crew in play, seen through the player's eyes in a flooded back yard in low evening sun: brown flood water lies over the paving with the brick house, its windows and the sky mirrored in it, and a pale line where the water meets the ground. A copper pipe runs along the house wall, autumn trees and a wooden fence stand behind, and a rake is held out in gloved hands. A single bar at the top reads 85% water left, and one line at the bottom says Find the drain under the leaves." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2f8f9a;color:#fff;font-weight:700">New</b>Flood sim</span>
           <span class="gc-cover" aria-hidden="true">Flood Crew</span>
         </a>
@@ -1242,7 +1244,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/rimshot/" aria-label="Open Rimshot" tabindex="-1">
-          <img src="/e63334287a3deaa3/rimshot/preview.jpg" alt="Rimshot in play on the rooftop court at dusk, seen from the side: two players are in the air under the hoop, the one in purple number 23 rising for a one-handed dunk while the one in blue number 44 jumps with both arms up to stop it. The hoop stands on the right on a red-padded pole with a shot clock reading 10, string lights hang over a chain-link fence and city buildings behind, and the score at the top reads Dez 14, Otis 12 with 44 seconds left." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/rimshot/preview.jpg" srcset="/e63334287a3deaa3/rimshot/preview-640.webp 640w, /e63334287a3deaa3/rimshot/preview-1280.webp 1280w, /e63334287a3deaa3/rimshot/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Rimshot in play on the rooftop court at dusk, seen from the side: two players are in the air under the hoop, the one in purple number 23 rising for a one-handed dunk while the one in blue number 44 jumps with both arms up to stop it. The hoop stands on the right on a red-padded pole with a shot clock reading 10, string lights hang over a chain-link fence and city buildings behind, and the score at the top reads Dez 14, Otis 12 with 44 seconds left." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Basketball</span>
           <span class="gc-cover" aria-hidden="true">Rimshot</span>
         </a>
@@ -1273,7 +1275,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/tread-duel/" aria-label="Open Tread Duel" tabindex="-1">
-          <img src="/e63334287a3deaa3/tread-duel/preview.jpg" alt="Tread Duel in play on the Dust Depot arena, seen from above: an orange tank and a blue tank trade shells across a sandy yard walled in by stacked shipping containers in red, teal, mustard and slate, with wooden crates, tread marks in the dust and bright shells streaking between them. The score bar at the top shows the round, the arena name and each tank's round wins." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/tread-duel/preview.jpg" srcset="/e63334287a3deaa3/tread-duel/preview-640.webp 640w, /e63334287a3deaa3/tread-duel/preview-1280.webp 1280w, /e63334287a3deaa3/tread-duel/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Tread Duel in play on the Dust Depot arena, seen from above: an orange tank and a blue tank trade shells across a sandy yard walled in by stacked shipping containers in red, teal, mustard and slate, with wooden crates, tread marks in the dust and bright shells streaking between them. The score bar at the top shows the round, the arena name and each tank's round wins." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Tanks</span>
           <span class="gc-cover" aria-hidden="true">Tread Duel</span>
         </a>
@@ -1302,7 +1304,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/ringout/" aria-label="Open Ringout" tabindex="-1">
-          <img src="/e63334287a3deaa3/ringout/preview.jpg" alt="Ringout in play on the rooftop ring at night, seen from above: an otter in an orange belt teeters at the left edge of a glowing cyan ring under a Push Back! warning and a balance meter, while a grey rhino in a yellow belt winds up a shove at it, with a yellow exclamation mark over its head and a pointer on the floor aimed at the otter. String lights and lit city blocks surround the roof, and the score at the top reads Kip 0, Rhubarb 1 in bout 2." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/ringout/preview.jpg" srcset="/e63334287a3deaa3/ringout/preview-640.webp 640w, /e63334287a3deaa3/ringout/preview-1280.webp 1280w, /e63334287a3deaa3/ringout/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Ringout in play on the rooftop ring at night, seen from above: an otter in an orange belt teeters at the left edge of a glowing cyan ring under a Push Back! warning and a balance meter, while a grey rhino in a yellow belt winds up a shove at it, with a yellow exclamation mark over its head and a pointer on the floor aimed at the otter. String lights and lit city blocks surround the roof, and the score at the top reads Kip 0, Rhubarb 1 in bout 2." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Wrestling</span>
           <span class="gc-cover" aria-hidden="true">Ringout</span>
         </a>
@@ -1333,7 +1335,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/glidepuck/" aria-label="Open Glidepuck" tabindex="-1">
-          <img src="/e63334287a3deaa3/glidepuck/preview.jpg" alt="Glidepuck in play on the classic table, seen from above and turned on its side: the blue mallet on the right has just struck the puck near the top rail, throwing orange sparks, and the puck slides left toward the red mallet with a short trail behind it. The cream surface is dotted with air holes, with a red centre line, blue rings and a dark goal slot at each end of the wooden rim, and the score, printed faintly on the table and in the bar at the top, reads 5 to 4." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/glidepuck/preview.jpg" srcset="/e63334287a3deaa3/glidepuck/preview-640.webp 640w, /e63334287a3deaa3/glidepuck/preview-1280.webp 1280w, /e63334287a3deaa3/glidepuck/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Glidepuck in play on the classic table, seen from above and turned on its side: the blue mallet on the right has just struck the puck near the top rail, throwing orange sparks, and the puck slides left toward the red mallet with a short trail behind it. The cream surface is dotted with air holes, with a red centre line, blue rings and a dark goal slot at each end of the wooden rim, and the score, printed faintly on the table and in the bar at the top, reads 5 to 4." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Air hockey</span>
           <span class="gc-cover" aria-hidden="true">Glidepuck</span>
         </a>
@@ -1363,7 +1365,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/sandspike/" aria-label="Open Sandspike" tabindex="-1">
-          <img src="/e63334287a3deaa3/sandspike/preview.jpg" alt="Sandspike in play on the beach at sunset, seen from the side: the player in purple leaps at the net with one arm raised to spike the ball, while the player in green waits on the far side of the net, ready to dig it. Umbrellas and a crowd line the sand behind the court, palm trees frame the scene, and the sun sets over the sea." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/sandspike/preview.jpg" srcset="/e63334287a3deaa3/sandspike/preview-640.webp 640w, /e63334287a3deaa3/sandspike/preview-1280.webp 1280w, /e63334287a3deaa3/sandspike/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Sandspike in play on the beach at sunset, seen from the side: the player in purple leaps at the net with one arm raised to spike the ball, while the player in green waits on the far side of the net, ready to dig it. Umbrellas and a crowd line the sand behind the court, palm trees frame the scene, and the sun sets over the sea." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Volleyball</span>
           <span class="gc-cover" aria-hidden="true">Sandspike</span>
         </a>
@@ -1394,7 +1396,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/blitzline/" aria-label="Open Blitzline" tabindex="-1">
-          <img src="/e63334287a3deaa3/blitzline/preview.jpg" alt="Blitzline in play under stadium lights, seen from behind the offense: a pass hangs in the air over the 40-yard line as receivers in teal and white break away from defenders in charcoal and orange, with the yellow first-down line across the field, goal posts and the Forge end zone in the distance and packed stands all around. The scoreboard at the top reads GUL 14, FRG 10, drive 3 of 4, 2nd and 7." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/blitzline/preview.jpg" srcset="/e63334287a3deaa3/blitzline/preview-640.webp 640w, /e63334287a3deaa3/blitzline/preview-1280.webp 1280w, /e63334287a3deaa3/blitzline/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Blitzline in play under stadium lights, seen from behind the offense: a pass hangs in the air over the 40-yard line as receivers in teal and white break away from defenders in charcoal and orange, with the yellow first-down line across the field, goal posts and the Forge end zone in the distance and packed stands all around. The scoreboard at the top reads GUL 14, FRG 10, drive 3 of 4, 2nd and 7." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#1f5fbf;color:#fff;font-weight:700">New</b>Football</span>
           <span class="gc-cover" aria-hidden="true">Blitzline</span>
         </a>
@@ -1424,7 +1426,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/fastbreak/" aria-label="Open Fastbreak" tabindex="-1">
-          <img src="/e63334287a3deaa3/fastbreak/preview.jpg" alt="Fastbreak in play in an indoor arena, seen from the sideline: a jump shot from the top of the arc arcs toward the hoop on the right while three players in orange and three in black jostle in the painted key below. The wooden court has an orange apron and a round RIV badge at center court, with glowing courtside boards and dark stands behind. The scoreboard at the top reads RIV 41, ORC 38, 1:14 in the third quarter, shot clock 20." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/fastbreak/preview.jpg" srcset="/e63334287a3deaa3/fastbreak/preview-640.webp 640w, /e63334287a3deaa3/fastbreak/preview-1280.webp 1280w, /e63334287a3deaa3/fastbreak/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Fastbreak in play in an indoor arena, seen from the sideline: a jump shot from the top of the arc arcs toward the hoop on the right while three players in orange and three in black jostle in the painted key below. The wooden court has an orange apron and a round RIV badge at center court, with glowing courtside boards and dark stands behind. The scoreboard at the top reads RIV 41, ORC 38, 1:14 in the third quarter, shot clock 20." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#1f5fbf;color:#fff;font-weight:700">New</b>Basketball</span>
           <span class="gc-cover" aria-hidden="true">Fastbreak</span>
         </a>
@@ -1454,7 +1456,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/fairwild/" aria-label="Open Fairwild" tabindex="-1">
-          <img src="/e63334287a3deaa3/fairwild/preview.jpg" alt="Fairwild on the tee of a long par 5 at Pinecrown: a golfer in a blue jacket and cap addresses the ball between two tee markers, and the striped fairway runs away between dark pines and sand bunkers to a red flag, under grey mountains and a blue sky with soft clouds. The hole card, wind arrow and a map of the hole sit at the top, with the club, swing meter and spin ball along the bottom." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/fairwild/preview.jpg" srcset="/e63334287a3deaa3/fairwild/preview-640.webp 640w, /e63334287a3deaa3/fairwild/preview-1280.webp 1280w, /e63334287a3deaa3/fairwild/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Fairwild on the tee of a long par 5 at Pinecrown: a golfer in a blue jacket and cap addresses the ball between two tee markers, and the striped fairway runs away between dark pines and sand bunkers to a red flag, under grey mountains and a blue sky with soft clouds. The hole card, wind arrow and a map of the hole sit at the top, with the club, swing meter and spin ball along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#2f7a43;color:#fff;font-weight:700">New</b>Golf</span>
           <span class="gc-cover" aria-hidden="true">Fairwild</span>
         </a>
@@ -1493,7 +1495,7 @@
       <div class="gc-grid">
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/hush-pools/" aria-label="Open Blackwade" tabindex="-1">
-          <img src="/e63334287a3deaa3/hush-pools/preview.jpg" alt="Blackwade in play: a dark, flooded pool hall left to rot, where one ceiling light still works and throws a shaft of light through the mist onto grimy, cracked tiles floating on the murky water. A swimmer in a blue cap stands on a tile, two teammates named Maya and Jordan wait on tiles further on, a Pebble label marks where a pebble hit the water, and a tall, thin, hunched figure wades in the water nearby inside a spreading ring. The room name and goal are at the top left, the timer and coins at the top right, the noise meter at the bottom left and five item slots along the bottom." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/hush-pools/preview.jpg" srcset="/e63334287a3deaa3/hush-pools/preview-640.webp 640w, /e63334287a3deaa3/hush-pools/preview-1280.webp 1280w, /e63334287a3deaa3/hush-pools/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Blackwade in play: a dark, flooded pool hall left to rot, where one ceiling light still works and throws a shaft of light through the mist onto grimy, cracked tiles floating on the murky water. A swimmer in a blue cap stands on a tile, two teammates named Maya and Jordan wait on tiles further on, a Pebble label marks where a pebble hit the water, and a tall, thin, hunched figure wades in the water nearby inside a spreading ring. The room name and goal are at the top left, the timer and coins at the top right, the noise meter at the bottom left and five item slots along the bottom." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#1d9e94;color:#fff;font-weight:700">New</b>Horror obby</span>
           <span class="gc-cover" aria-hidden="true">Blackwade</span>
         </a>
@@ -1523,7 +1525,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/stringwatch/" aria-label="Open Stringwatch" tabindex="-1">
-          <img src="/e63334287a3deaa3/stringwatch/preview.jpg" alt="Stringwatch at night in the old projection booth of a theatre: a tall marionette in a top hat and red tailcoat stands in the lit left doorway with its arms reaching out, strings rising into the dark, while a jester puppet peers through the vent above the desk, where a desk lamp, a fan and a green monitor glow." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/stringwatch/preview.jpg" srcset="/e63334287a3deaa3/stringwatch/preview-640.webp 640w, /e63334287a3deaa3/stringwatch/preview-1280.webp 1280w, /e63334287a3deaa3/stringwatch/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Stringwatch at night in the old projection booth of a theatre: a tall marionette in a top hat and red tailcoat stands in the lit left doorway with its arms reaching out, strings rising into the dark, while a jester puppet peers through the vent above the desk, where a desk lamp, a fan and a green monitor glow." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c4561c;color:#fff;font-weight:700">New</b>Horror</span>
           <span class="gc-cover" aria-hidden="true">Stringwatch</span>
         </a>
@@ -1553,7 +1555,7 @@
       </article>
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/backrooms-escape/" aria-label="Open Backrooms Escape" tabindex="-1">
-          <img src="/e63334287a3deaa3/backrooms-escape/preview.jpg" alt="Backrooms Escape in play, seen first-person: a long corridor of stained mono-yellow wallpaper and damp carpet under a dropped ceiling with one working fluorescent panel. At the far end a tall, thin black figure with pale eyes stands in a doorway, and a red It sees you warning shows at the top. A lost tape glows pale blue on the floor nearby. The tape count is at the top left, the clock at the top right and the stamina, sanity and light bars at the bottom left." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/backrooms-escape/preview.jpg" srcset="/e63334287a3deaa3/backrooms-escape/preview-640.webp 640w, /e63334287a3deaa3/backrooms-escape/preview-1280.webp 1280w, /e63334287a3deaa3/backrooms-escape/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Backrooms Escape in play, seen first-person: a long corridor of stained mono-yellow wallpaper and damp carpet under a dropped ceiling with one working fluorescent panel. At the far end a tall, thin black figure with pale eyes stands in a doorway, and a red It sees you warning shows at the top. A lost tape glows pale blue on the floor nearby. The tape count is at the top left, the clock at the top right and the stamina, sanity and light bars at the bottom left." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#8f7a1f;color:#fff;font-weight:700">New</b>Horror</span>
           <span class="gc-cover" aria-hidden="true">Backrooms Escape</span>
         </a>

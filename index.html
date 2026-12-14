@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script>
 // On ascoding11.com (not ascoding11.github.io) the landing page is the showcase (showcase/). Only a bare visit goes there:
 // anything after the address (#new, invite links like #br-1234, #pt- parties, ?game=) still opens this page.
+// It comes before every other script, so a bare visit doesn't wait for any of them before it moves on.
 if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!location.search)location.replace('/showcase/');
 </script>
+<script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ASCoding – Engineering, Web Applications &amp; Productivity Software</title>
 <meta name="description" content="ASCoding: engineering design, web applications and productivity software, including the Joukowsky Dynamics flying car, the Tideline radar satellite, Hype Cycle Exchange, Boxed and Docket.">
@@ -1364,6 +1366,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 <script src="/account/account.js" defer></script>
 <script src="/install.js" defer></script> <!-- the hero's "Install app" button (see README) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
+<script src="/prefetch.js" defer></script> <!-- Faster opens: a game or page starts loading when its link is pointed at or touched (see README) -->
 <script>
 (function(){
   var f=document.querySelector('footer'),c=f&&f.querySelector('span');if(!c)return;
