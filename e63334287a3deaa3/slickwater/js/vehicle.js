@@ -25,7 +25,7 @@
    COLLISION. Three circles along each car. City: SW.city.resolveCircle on each, velocity resolved along the
    deepest contact normal. Cars: deepest circle pair, positions split by mass, an impulse along the normal.
 
-   DRAWING. Per type: one paint mesh (shared geometry, material SW.R.mat(colour)) and one vertex-coloured detail mesh
+   DRAWING. Per type: one paint mesh (shared geometry, material SW.R.paint(colour)) and one vertex-coloured detail mesh
    (glass, trim, lamps' housings), pooled. All wheels of all cars are one InstancedMesh; all brake lamps and patrol
    roof lamps are another (unlit, coloured per instance, so a lamp lighting up is a colour write, never a new light).
    So a car costs 2 draw calls plus its share of 2.
@@ -37,6 +37,7 @@
   const SW = window.SW, T = SW.TUNING, TC = T.cam;
 
   const TV = T.vehicle = {
+    contactShadow: 0.42,  // 0..1, darkness of the soft patch under every car
     // ---- controls
     steerIn: 4.2,         // 1/s, how fast the front wheels follow the stick toward lock (full lock in 1 / steerIn s)
     steerBack: 7.5,       // 1/s, and back to centre
@@ -132,7 +133,7 @@
   const MAXV = 48;                    // wheel and lamp slots; far above budget.cars so mission cars always fit
   const list = V.list, pools = {}, freeSlots = [];
   let nextId = 1, stub = false, stepNo = 0, enterStamp = -1, lastCrime = -99, hornWas = false, lastAlpha = 0;
-  let wheelMesh = null, lampMesh = null, lampDirty = false, rnd = SW.rng(4471);
+  let wheelMesh = null, lampMesh = null, aoMesh = null, lampDirty = false, rnd = SW.rng(4471);
   let m4 = null, m4b = null, q1 = null, e1 = null, v3a = null, v3b = null, ZERO = null;
   const tp = { x: 0, z: 0 }, pedBuf = [];
   const LAMP = {};                    // lamp colours (linear), made at init
@@ -146,13 +147,16 @@
   // =====================================================================================================
   // geometry: a small builder for flat-faced solids. Points are [x, y, z]; +Z is the front, +X the left side.
   // =====================================================================================================
-  function Geo() { this.p = []; this.c = []; }
+  function Geo() { this.p = []; this.c = []; this.s = []; }
+  const SURF_KEY = { glass: 'glass', tyre: 'rubber', steel: 'metal', sun: 'lamp', roof: 'roof' };
+  const surfOf = (key) => (SW.R && SW.R.SURF && SW.R.SURF[SURF_KEY[key]]) || 0;
   const colCache = {};
   const colOf = (key) => colCache[key] || (colCache[key] = SW.lin(SW.PAL[key]));
   Geo.prototype.tri = function (a, b, c, key) {
     const col = colOf(key || 'carC');
     this.p.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
-    for (let i = 0; i < 3; i++) this.c.push(col.r, col.g, col.b);
+    const sf = surfOf(key);
+    for (let i = 0; i < 3; i++) { this.c.push(col.r, col.g, col.b); this.s.push(sf); }
   };
   /* A quad a-b-c-d wound so that it faces away from the point o. */
   Geo.prototype.quad = function (a, b, c, d, key, o) {
@@ -202,7 +206,7 @@
   Geo.prototype.build = function (withColour) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
-    if (withColour) g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+    if (withColour) { g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('surf', new THREE.BufferAttribute(new Uint8Array(this.s), 1)); }
     g.computeVertexNormals(); g.computeBoundingSphere();
     return g;
   };
@@ -318,6 +322,24 @@
       } })
   };
 
+  /* Contact shadows: a soft dark patch under every car (one InstancedMesh, one per slot), so a car sits on the road
+     even where the sun's shadow is short or off (Low). No texture: an inner rectangle at full alpha and a ring that
+     fades to nothing at its outer edge: a shade per vertex (dark inside, white outside) multiplied onto what is
+     already drawn, so no alpha and no texture. */
+  function contactShadows() {
+    const ins = [0.32, 0.38], P = [], C = [], I = [], dark = 1 - TV.contactShadow;
+    [ins, [0.5, 0.5]].forEach((r, k) => { [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((c) => { P.push(c[0] * r[0], 0, c[1] * r[1]); const v = k ? 1 : dark; C.push(v); }); });
+    I.push(0, 2, 1, 0, 3, 2);
+    for (let a = 0; a < 4; a++) { const b = (a + 1) % 4; I.push(a, b, b + 4, a, b + 4, a + 4); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('shade', new THREE.Float32BufferAttribute(C, 1)); geo.setIndex(I);
+    const mat = new THREE.ShaderMaterial({
+      vertexShader: 'attribute float shade; varying float vS; void main() { vS = shade; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'varying float vS; void main() { gl_FragColor = vec4(vec3(vS), 1.0); }',
+      transparent: true, blending: THREE.MultiplyBlending, premultipliedAlpha: true, toneMapped: false, fog: false, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    const m = new THREE.InstancedMesh(geo, mat, MAXV); m.frustumCulled = false; m.renderOrder = 1; m.castShadow = false; m.receiveShadow = false;
+    for (let i = 0; i < MAXV; i++) m.setMatrixAt(i, ZERO);
+    return m;
+  }
   function wheelGeo() {
     const g = new Geo(), n = 8, o = [0, 0, 0], R = 0.62;
     for (let i = 0; i < n; i++) {
@@ -368,6 +390,7 @@
     lampMesh.frustumCulled = false;
     for (let i = 0; i < MAXV * 4; i++) { wheelMesh.setMatrixAt(i, ZERO); lampMesh.setMatrixAt(i, ZERO); lampMesh.setColorAt(i, LAMP.brakeOff); }
     SW.R.scene.add(wheelMesh); SW.R.scene.add(lampMesh);
+    aoMesh = contactShadows(); SW.R.scene.add(aoMesh);
     for (let i = MAXV - 1; i >= 0; i--) freeSlots.push(i);
     // warm the pools so the first spawns of a game do not build anything
     const warm = { hatch: 4, sedan: 5, coupe: 3, pickup: 3, van: 3, cruiser: T.budget.police };
@@ -377,7 +400,7 @@
   function takeMesh(id) {
     const pool = pools[id]; if (pool.length) { const g = pool.pop(); g.visible = true; return g; }
     const m = TYPES[id].model, g = new THREE.Group();
-    const paint = new THREE.Mesh(m.paint, SW.R.mat(TYPES[id].colours[0])), det = new THREE.Mesh(m.detail, SW.R.vc);
+    const paint = new THREE.Mesh(m.paint, SW.R.paint(TYPES[id].colours[0])), det = new THREE.Mesh(m.detail, SW.R.vc);
     paint.castShadow = true; paint.receiveShadow = true; det.receiveShadow = true;
     paint.matrixAutoUpdate = false; det.matrixAutoUpdate = false; g.matrixAutoUpdate = false;
     g.rotation.order = 'YXZ'; g.add(paint); g.add(det); g.userData.paint = paint;   /* returned visible: a body built past the warm pool must draw; the warm-up hides its own before pooling */
@@ -406,7 +429,7 @@
       slot: freeSlots.length ? freeSlots.pop() : -1, spin: 0, roll: 0, pitch: 0, ax: 0, ay: 0, lampState: -1,
       px: num(x), pz: num(z), pyaw: yaw, cx: num(x), cz: num(z), cyaw: yaw, lastSpeed: 0, lastYaw: yaw
     };
-    v.mesh.userData.paint.material = SW.R.mat(colour);
+    v.mesh.userData.paint.material = SW.R.paint(colour);
     list.push(v); counts();
     place(v, 1);
     return v;
@@ -414,14 +437,14 @@
 
   const desc = (a, b) => b - a;
   /* Only the slots in use are drawn: the instance count is the highest live slot + 1. */
-  function counts() { let hi = -1; for (let i = 0; i < list.length; i++) if (list[i].slot > hi) hi = list[i].slot; wheelMesh.count = lampMesh.count = (hi + 1) * 4; }
+  function counts() { let hi = -1; for (let i = 0; i < list.length; i++) if (list[i].slot > hi) hi = list[i].slot; wheelMesh.count = lampMesh.count = (hi + 1) * 4; if (aoMesh) aoMesh.count = hi + 1; }
   V.remove = function (v) {
     if (!v || v.removed) return;
     const P = SW.player;
     if (P && P.vehicle === v) { P.mode = 'foot'; P.vehicle = null; v.driver = null; cam.on = false; SW.emit('player:exit', v); }
     const i = list.indexOf(v); if (i >= 0) { list[i] = list[list.length - 1]; list.pop(); }
     v.removed = true;
-    if (v.slot >= 0) { for (let k = 0; k < 4; k++) { wheelMesh.setMatrixAt(v.slot * 4 + k, ZERO); lampMesh.setMatrixAt(v.slot * 4 + k, ZERO); } wheelMesh.instanceMatrix.needsUpdate = true; lampMesh.instanceMatrix.needsUpdate = true; freeSlots.push(v.slot); freeSlots.sort(desc); v.slot = -1; counts(); }
+    if (v.slot >= 0) { for (let k = 0; k < 4; k++) { wheelMesh.setMatrixAt(v.slot * 4 + k, ZERO); lampMesh.setMatrixAt(v.slot * 4 + k, ZERO); } if (aoMesh) { aoMesh.setMatrixAt(v.slot, ZERO); aoMesh.instanceMatrix.needsUpdate = true; } wheelMesh.instanceMatrix.needsUpdate = true; lampMesh.instanceMatrix.needsUpdate = true; freeSlots.push(v.slot); freeSlots.sort(desc); v.slot = -1; counts(); }
     if (v.mesh) { v.mesh.visible = false; pools[v.type].push(v.mesh); v.mesh = null; }
   };
 
@@ -733,6 +756,7 @@
       m4.compose(v3a, q1, v3b); wheelMesh.setMatrixAt(base + k, m4);
     }
     for (let k = 0; k < m.lampM.length; k++) { m4.multiplyMatrices(g.matrix, m.lampM[k]); lampMesh.setMatrixAt(base + k, m4); }
+    if (aoMesh) { e1.set(0, iy, 0); q1.setFromEuler(e1); v3a.set(ix, 0.07, iz); v3b.set(v.width * 1.45, 1, v.length * 1.22); m4.compose(v3a, q1, v3b); aoMesh.setMatrixAt(v.slot, m4); }
     // lamps: a state number so colours are only written when something changed
     const flash = v.siren ? 1 + (Math.floor(SW.time * TV.sirenHz * 2) & 1) : 0, st = (v.braking ? 1 : 0) + flash * 2;
     if (st !== v.lampState) {
@@ -758,7 +782,7 @@
       }
       place(v, alpha);
     }
-    wheelMesh.instanceMatrix.needsUpdate = true; lampMesh.instanceMatrix.needsUpdate = true;
+    wheelMesh.instanceMatrix.needsUpdate = true; lampMesh.instanceMatrix.needsUpdate = true; if (aoMesh) aoMesh.instanceMatrix.needsUpdate = true;
     if (lampDirty && lampMesh.instanceColor) { lampMesh.instanceColor.needsUpdate = true; lampDirty = false; }
     const P = SW.player;
     if (P && P.mode === 'car' && P.vehicle && !P.vehicle.removed && SW.state !== 'title' && SW.state !== 'boot') chase(P, P.vehicle, dt, play);

@@ -27,6 +27,9 @@ or "knocked out". No gore, no real-world symbols or brands.
 - Gameplay reads `SW.city` data, never rendered meshes. A visual change must not move a wall.
 - Feel numbers live in `SW.TUNING` with units. Colours come from `SW.PAL` through `SW.lin`.
 - No allocation in `step` or `frame`. Never change the number of lights.
+- Graphics: High and Low looks in `render.js` (see DESIGN.md, "Graphics"). Geometry on `SW.R.vc` carries a `surf`
+  attribute (`SW.R.SURF`) so the detail shader knows asphalt from glass; detail is drawn from world position, not
+  textures.
 - Update order: player 10, vehicles 20, traffic 30, peds 40, heat 50, mission 60, stream 70, hud 80, audio 90.
 - `SW.input.pressed()` is cleared by the fixed step, so anything that reacts to a press must do it in `step`.
 
