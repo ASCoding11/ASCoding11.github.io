@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-13', version: '2.79', title: 'Smash Dudes: Kerfuffle rebuilt with new fighters, powers and stages', kind: 'feature',
+     cover: 'Bigger, faster, all new', tags: ['Smash Dudes', 'Platform fighter'], items: [
+      'Kerfuffle is now Smash Dudes, with snappier controls: no more slow charge when you just want a quick hit.',
+      'Eight redrawn fighters, two of them new: Volt with lightning and Rime with ice.',
+      'Every fighter has quick hits up close, a long-range attack, a dash attack and powers of their own.',
+      'Smash has its own button, and a Super bar fills as you fight for one huge finishing move.',
+      'Grab and throw, parry a hit by shielding at the last moment, and watch the final blow in slow motion.',
+      'Six detailed stages, including Magma Forge with lava geysers and Orbital Station with low gravity.',
+      'Fixed fighters getting stuck inside the stage, and the camera no longer starts too close.']},
     {date: '2026-12-13', version: '2.78', title: 'Backrooms Escape: the monster has a face now', kind: 'feature',
      cover: 'New monster face', tags: ['Backrooms Escape', 'Horror'], items: [
       'Shine your flashlight on it: dead grey skin, sunken weeping eyes, split cheeks and a mouth full of fangs.',
