@@ -43,7 +43,7 @@
       { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Money banks itself, and finished planks fly to you from a few steps away.' },
       { id: 'speed', name: 'Faster Crews', em: 10, ico: 'speed', desc: 'Every worker, truck and machine works 50% faster.' },
       { id: 'storage', name: 'Bigger Yards', em: 9, ico: 'box', desc: 'Carry twice as much, and every pile and helper holds double.' },
-      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 48 hours.' },
+      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
       { id: 'tool', name: 'Golden Axe', em: 15, ico: 'axe', desc: 'Your own axe or saw hits twice as hard, and shines gold.' }
     ],
     motherlode: [
@@ -51,7 +51,7 @@
       { id: 'auto', name: 'Auto-Run', em: 13, ico: 'auto', desc: 'Every shaft, the lift and the warehouse run themselves, no manager needed.' },
       { id: 'speed', name: 'Faster Crews', em: 10, ico: 'speed', desc: 'Miners, haulers and the lift move 50% faster.' },
       { id: 'storage', name: 'Deep Bins', em: 9, ico: 'box', desc: 'Every shaft bin and surface store holds twice as much.' },
-      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 48 hours.' },
+      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
       { id: 'lift', name: 'Express Lift', em: 15, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage.' }
     ],
     gearhead: [
@@ -59,7 +59,7 @@
       { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Pay from finished jobs and sales goes straight into your cash.' },
       { id: 'speed', name: 'Turbo Crew', em: 10, ico: 'speed', desc: 'Every employee works 50% faster.' },
       { id: 'vip', name: 'VIP', em: 30, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, and you get a gold VIP tag.' },
-      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 48 hours.' },
+      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
       { id: 'car', name: 'Founder’s Car', em: 35, ico: 'car', desc: 'An exclusive black-and-gold car of your own to drive. Never sold.' }
     ]
   };
@@ -383,7 +383,7 @@
     'Every worker, truck and machine works 50% faster.': 'Cada trabajador, camión y máquina trabaja un 50% más rápido.',
     'Miners, haulers and the lift move 50% faster.': 'Mineros, cargadores y el ascensor van un 50% más rápido.', 'Every employee works 50% faster.': 'Cada empleado trabaja un 50% más rápido.',
     'Carry twice as much, and every pile and helper holds double.': 'Carga el doble, y cada pila y ayudante guarda el doble.', 'Every shaft bin and surface store holds twice as much.': 'Cada tolva y depósito de superficie guarda el doble.',
-    'Away earnings at 100% instead of 50%, for up to 48 hours.': 'Ganancias mientras no estás al 100% en vez del 50%, hasta 48 horas.',
+    'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.': 'Ganancias mientras no estás al 100% en vez del 50%, hasta 6 horas en vez de 3.',
     'Your own axe or saw hits twice as hard, and shines gold.': 'Tu propia hacha o sierra pega el doble de fuerte y brilla dorada.',
     'The lift carries twice as much, in a gold-trimmed cage.': 'El ascensor lleva el doble, en una jaula con detalles dorados.',
     'VIP customers with bigger jobs start to visit, and you get a gold VIP tag.': 'Empiezan a venir clientes VIP con trabajos más grandes, y tienes una etiqueta VIP dorada.',

@@ -67,19 +67,25 @@
     // Stage 1: the run-down garage
     { id: 'tools', name: 'Tool rack', stage: 1, cost: 15, need: [], desc: 'Work 25% faster. Opens repair jobs.' },
     { id: 'bay2', name: 'Second repair bay', stage: 1, cost: 45, need: ['tools'], desc: 'A second car can be worked on.' },
-    { id: 'mech1', name: 'Hire a mechanic', stage: 1, cost: 100, need: ['bay2'], desc: 'Works the first bay without you.' },
+    { id: 'mech1', name: 'Hire a mechanic', stage: 1, cost: 100, need: ['bay2'], hire: 'mechanic', desc: 'Works the first bay without you.' },
     { id: 'lift', name: 'Vehicle lift', stage: 1, cost: 250, need: ['mech1'], desc: 'Everyone works 30% faster. Opens polishing.' },
     { id: 'sign', name: 'Fresh paint and a sign', stage: 1, cost: 400, need: ['lift'], desc: 'The garage looks cared for: 40% more customers.' },
     { id: 'wait', name: 'Waiting area', stage: 1, cost: 650, need: ['sign'], desc: 'Three more customers can wait.' },
+    { id: 'cashier', name: 'Hire a cashier', stage: 1, cost: 500, need: ['wait'], hire: 'cashier', desc: 'Empties the cash register into your cash, so you never have to.' },
+    { id: 'mech2', name: 'Hire a second mechanic', stage: 1, cost: 900, need: ['cashier'], hire: 'mechanic', n: 2, desc: 'Works the second bay without you.' },
     { id: 'parking', name: 'Customer parking', stage: 1, cost: 1000, need: ['wait'], desc: 'Room for more cars: 30% more customers.' },
     // Stage 2: professional repair shop
     { id: 'expand', name: 'Garage expansion', stage: 2, cost: 2200, need: ['parking'], desc: 'Rebuild the garage with a third bay. Opens bodywork and paint.', big: true },
     { id: 'staff', name: 'Staff room', stage: 2, cost: 3800, need: ['expand'], desc: 'Hire more staff in the Business panel.' },
+    { id: 'valet', name: 'Hire a valet', stage: 2, cost: 4800, need: ['staff'], hire: 'valet', desc: 'Parks the next car the moment a bay is free, and takes finished cars away.' },
     { id: 'bay4', name: 'Fourth bay', stage: 2, cost: 6500, need: ['staff'], desc: 'One more bay.' },
+    { id: 'breakroom', name: 'Break room', stage: 2, cost: 8500, need: ['bay4'], desc: 'Coffee and a bench: helpers slack off far less, and only take short breaks.' },
     { id: 'wash', name: 'Car wash tunnel', stage: 2, cost: 11000, need: ['bay4'], desc: 'Washes cars by itself, all day.' },
+    { id: 'detailer', name: 'Hire a detailer', stage: 2, cost: 14000, need: ['wash'], hire: 'detailer', desc: 'Polishes every finished car for a bonus on top of the job.' },
     { id: 'resto', name: 'Restoration bay', stage: 2, cost: 19000, need: ['wash'], desc: 'Buy wrecks, restore them, keep or sell them.', big: true },
     // Stage 3: small dealership
     { id: 'show', name: 'Small showroom', stage: 3, cost: 45000, need: ['resto'], desc: 'Two display spots. Buyers start coming.', big: true },
+    { id: 'foreman', name: 'Hire a foreman', stage: 3, cost: 60000, need: ['show'], hire: 'foreman', desc: 'Wakes slacking helpers and spends a share of your cash on the cheapest upgrades and training.' },
     { id: 'custom', name: 'Customization studio', stage: 3, cost: 75000, need: ['show'], desc: 'Paint, wheels, spoilers and performance parts. Opens tuning jobs.' },
     { id: 'lot', name: 'Outdoor sales lot', stage: 3, cost: 130000, need: ['custom'], desc: 'Four more display spots.' },
     { id: 'bay6', name: 'Bays five and six', stage: 3, cost: 220000, need: ['lot'], desc: 'Two more bays.' },
@@ -100,15 +106,44 @@
     { id: 'marina', name: 'Private marina', stage: 6, cost: 25000000000, need: ['estate'], district: 'coast', desc: 'A marina and a yacht. Pure showing off.', big: true }
   ];
 
-  /* Staff hired in the Business panel (after the Staff room). Each costs base x growth^(how many you have).
-     mechanic: works one bay; sales: closes car sales; restorer: works the restoration bay; factory: works the
-     parts line. Max is set by the buildings (see core.js staffCap). */
+  /* Helpers. Every one is bought: the first of most is a pad on the lot (hire: in D.PADS), the rest are hired in the
+     Staff panel, each costing base x growth^(how many you have), so each next helper costs more. Max is set by the
+     buildings (core.js staffCap). mechanic: works one bay; cashier: empties the register into your cash every few
+     seconds; valet: parks the next car the moment a bay is free (without one a bay stands empty for D.CHANGE.slow
+     seconds between cars); detailer: polishes finished cars for a bonus; restorer: works the restoration bay (and,
+     with Auto-restore on, buys the next wreck and sends finished cars to the showroom); sales: closes car sales;
+     foreman: wakes slackers and spends a share of your cash on upgrades and training; factory: the parts line.
+     train: what the first training level costs (then x D.TRAIN.g each level); each level makes that role faster. */
   D.STAFF = [
-    { id: 'mechanic', name: 'Mechanic', base: 400, g: 1.9, speed: 0.6 },
-    { id: 'sales', name: 'Salesperson', base: 20000, g: 1.8, speed: 1 },
-    { id: 'restorer', name: 'Restorer', base: 15000, g: 2.2, speed: 0.5 },
-    { id: 'factory', name: 'Factory worker', base: 1500000, g: 1.7, speed: 1 }
+    { id: 'mechanic', name: 'Mechanic', base: 400, g: 2.4, speed: 0.6, train: 300 },
+    { id: 'cashier', name: 'Cashier', base: 500, g: 3, speed: 1, train: 400 },
+    { id: 'valet', name: 'Valet', base: 4800, g: 3.5, speed: 1, train: 2500 },
+    { id: 'detailer', name: 'Detailer', base: 14000, g: 3.5, speed: 1, train: 6000 },
+    { id: 'restorer', name: 'Restorer', base: 15000, g: 2.8, speed: 0.5, train: 8000 },
+    { id: 'sales', name: 'Salesperson', base: 20000, g: 2.6, speed: 1, train: 12000 },
+    { id: 'foreman', name: 'Foreman', base: 60000, g: 4, speed: 1, train: 30000 },
+    { id: 'factory', name: 'Factory worker', base: 40000, g: 2.2, speed: 1, train: 500000 }
   ];
+  // Training: level L costs train x g^L; speed x (1 + per x L), doubled at each milestone level. Max level max.
+  D.TRAIN = { g: 1.55, per: 0.12, max: 40, milestones: [10, 25, 40] };
+  // Bay changeover: seconds a free bay stands empty before the next car pulls in, with and without a valet.
+  // payroll: every helper you already have makes the next one hired in the Staff panel this much dearer
+  D.PAYROLL = 1.18;
+  D.STAGE_PAY = 2.6;
+  D.CHANGE = { slow: 3, valet: 0.8 };
+  // The cashier empties the register every `every` seconds (divided by training). The detailer polishes a finished
+  // car in `secs` seconds and adds share x the job's pay (times training) to the register.
+  D.CASHIER = { every: 8 };
+  D.DETAIL = { secs: 3, share: 0.3 };
+  /* Slacking (only while someone is playing; never while away or in skipTime): each helper drifts off every
+     min..max seconds and stops working until you walk up to them (or tap them), or until `max` seconds pass.
+     Waking one by hand gives them a x2 burst for `burst` seconds. The break room makes it `room` times rarer and
+     at most `roomMax` seconds; the foreman wakes anyone slacking for more than `foreman` seconds. */
+  D.SLACK = { min: 60, max: 120, last: 20, burst: 8, burstMult: 2, room: 2.5, roomMax: 8, foreman: 4, kinds: ['nap', 'phone', 'lean'] };
+  // Away pay: only bought staff and machines earn, at 50% (Founder bonuses add), for at most `cap` seconds; the Idle Pro
+  // pass makes it 100% for at most `perkCap`.
+  D.OFFLINE = { cap: 3 * 3600, perkCap: 6 * 3600 };
+  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5] };
 
   /* Upgrades with levels (bought with x1, x10, x25, x100, next milestone or max). Each level multiplies by
      (1 + per); every milestone doubles it. */
@@ -197,18 +232,26 @@
     { id: 'lift', text: 'Install the vehicle lift', cash: 60 },
     { id: 'combo', text: 'Fix cars back to back for a x1.5 combo', cash: 80 },
     { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 100 },
+    { id: 'cashier', text: 'Hire a cashier to empty the register', cash: 120 },
+    { id: 'mech2', text: 'Hire a second mechanic', cash: 160 },
     { id: 'drive', text: 'Drive your old Kettle (press E next to it)', cash: 100 },
     { id: 'parking', text: 'Build the customer parking', cash: 200 },
+    { id: 'wake', text: 'Wake a slacking helper (walk up to them)', cash: 150 },
     { id: 'gift', text: 'Grab a gift box on the lot', cash: 150 },
     { id: 'sprint', text: 'Finish the Town Sprint (drive to the start arch)', cash: 300 },
     { id: 'expand', text: 'Build the garage expansion', cash: 400 },
-    { id: 'staff', text: 'Hire a second mechanic', cash: 500 },
+    { id: 'staff', text: 'Hire a third mechanic', cash: 500 },
+    { id: 'valet', text: 'Hire a valet', cash: 700 },
+    { id: 'train', text: 'Train a helper (Staff panel)', cash: 600 },
+    { id: 'breakroom', text: 'Build the break room', cash: 1000 },
+    { id: 'detailer', text: 'Hire a detailer', cash: 1500 },
     { id: 'lucky', text: 'Serve a lucky customer (the golden car)', cash: 600 },
     { id: 'contract', text: 'Complete a contract', cash: 800 },
     { id: 'resto', text: 'Build the restoration bay', cash: 1500 },
     { id: 'show', text: 'Build the small showroom', cash: 3000 },
     { id: 'restore1', text: 'Restore your first car', cash: 3000 },
     { id: 'sell1', text: 'Sell a car from the showroom', cash: 4000 },
+    { id: 'foreman', text: 'Hire a foreman', cash: 5000 },
     { id: 'custom', text: 'Customize a car', cash: 6000 },
     { id: 'rep5', text: 'Reach reputation level 5', cash: 12000 },
     { id: 'glass', text: 'Build the glass luxury showroom', cash: 40000 },
@@ -232,6 +275,8 @@
     { id: 'hire', name: 'Boss', text: 'Hire your first employee' },
     { id: 'k1', name: 'Four figures', text: 'Earn $1,000 in total' },
     { id: 'auto', name: 'Runs itself', text: 'Have a mechanic in every bay' },
+    { id: 'crew', name: 'Full crew', text: 'Hire a cashier, a valet, a detailer and a foreman' },
+    { id: 'wake10', name: 'Rise and shine', text: 'Wake 10 slacking helpers' },
     { id: 'race', name: 'Lights out', text: 'Finish a race' },
     { id: 'gold', name: 'Gold standard', text: 'Win a gold medal' },
     { id: 'restore', name: 'Good as new', text: 'Restore a car' },
