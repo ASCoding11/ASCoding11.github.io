@@ -19,7 +19,7 @@ Back Room card:
 ```html
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/motherlode/" aria-label="Open Motherlode" tabindex="-1">
-          <img src="/e63334287a3deaa3/motherlode/preview.jpg" alt="Motherlode in play, a bright cartoon cross-section of a mine: blue sky, green hills, round trees and pines on the surface, an orange headframe over the lift shaft on the left, a warehouse with workers carrying ore to a yellow truck, and below the grass, tunnels in orange rock where miners in yellow hard hats dig at the rock face beside crates of ore. Green level buttons and manager portraits sit on each part, and the cash counter, the current goal and a x2 income timer are at the top." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/motherlode/preview.jpg" alt="Motherlode in play, a bright cartoon cross-section of a mine: blue sky, green hills, round trees and pines on the surface, an orange headframe over the lift shaft on the left, and a little minecart train on rails heading to the warehouse and a yellow truck, with a worker napping in a speech bubble beside it. Below the grass, tunnels in orange rock where miners in yellow hard hats dig beside crates of ore, and one crew sits checking their phones. Green level buttons and manager portraits sit on each part, and the cash counter, the current goal and a x2 income timer are at the top." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Idle tycoon</span>
           <span class="gc-cover" aria-hidden="true">Motherlode</span>
         </a>
@@ -30,13 +30,14 @@ Back Room card:
           <details class="gc-more">
             <summary aria-label="More about Motherlode"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">A bright idle mining tycoon seen as a cross-section of the mine. Miners dig ore into crates, the lift hauls it up and warehouse workers load the truck for cash. Tap to speed things up, upgrade whichever part is too slow and build shafts deeper for richer ore.</p>
+              <p class="gc-long">A bright idle mining tycoon seen as a cross-section of the mine. Miners dig ore into crates, the lift hauls it up and a minecart runs it to the truck for cash. Hire a manager for every part, catch your crew slacking off and wake them up, and build shafts deeper for richer ore.</p>
               <ul class="feats">
                 <li>Three mines, Sunny Hollow, Ruby Ridge and Frostfang Peak, with 10 shafts each and 8 ores from coal to diamond</li>
-                <li>Managers who run a shaft for you, each with a timed power: Dig Rush, Express or Hustle</li>
+                <li>Hire a manager for every shaft, the lift and the minecart, each with a timed power: Dig Rush, Express or Hustle</li>
+                <li>Catch slackers napping or on their phones and tap them back to work, then hire a Foreman, a Supervisor and a break room to keep things running</li>
                 <li>Upgrade x1, x10, x50 or Max; every milestone level doubles output and adds miners</li>
-                <li>Cash in for Stars that raise all income, plus 19 goals and 16 trophies</li>
-                <li>Earns while you're away, at half speed, for up to 24 hours, from every shaft with a manager</li>
+                <li>Cash in for Stars that raise all income, plus 25 goals and 20 trophies</li>
+                <li>Earns while you're away, at half speed, for up to 3 hours, from every part with a manager</li>
                 <li>Saves itself in this browser, with export and import in Settings</li>
               </ul>
               <p class="note">Mouse and keyboard, or touch on a phone: scroll or drag to move through the mine, tap a miner to dig, tap a button to upgrade. Works either way up. Pick Low, Medium or High graphics in Settings.</p>
@@ -61,25 +62,30 @@ What's new (`news/motherlode.json`):
 {
   "kind": "game",
   "title": "New game: Motherlode",
-  "games": ["Motherlode"],
+  "games": [
+    "Motherlode"
+  ],
   "img": "m/thumbs/motherlode.jpg",
-  "tags": ["Motherlode", "Tycoon"],
+  "tags": [
+    "Motherlode",
+    "Tycoon"
+  ],
   "items": [
     "Motherlode: tap a miner and coins start flying, then build a mine ten shafts deep.",
-    "Miners fill the crates, the lift hauls the ore up and the warehouse loads the truck, so upgrade whichever part is too slow.",
-    "Hire managers to dig while you're away, and fire off Dig Rush, Express or Hustle for double speed.",
+    "Miners fill the crates, the lift hauls the ore up and a minecart runs it to the truck, so upgrade whichever part is too slow.",
+    "Hire managers for every part, catch slackers napping on the job and tap them back to work, then hire a Foreman to upgrade for you.",
     "Open Ruby Ridge and Frostfang Peak, dig everything from coal to diamonds and cash in for Stars.",
-    "Bright cartoon art, 19 goals, 16 trophies and touch controls for your phone."
+    "Bright cartoon art, 25 goals, 20 trophies and touch controls for your phone."
   ],
   "es": {
     "New game: Motherlode": "Juego nuevo: Motherlode",
     "Motherlode": "Motherlode",
     "Tycoon": "Magnate",
     "Motherlode: tap a miner and coins start flying, then build a mine ten shafts deep.": "Motherlode: toca a un minero y empiezan a volar monedas; luego construye una mina de diez pozos de profundidad.",
-    "Miners fill the crates, the lift hauls the ore up and the warehouse loads the truck, so upgrade whichever part is too slow.": "Los mineros llenan las cajas, el ascensor sube el mineral y el almacén carga el camión, así que mejora la parte que vaya demasiado lenta.",
-    "Hire managers to dig while you're away, and fire off Dig Rush, Express or Hustle for double speed.": "Contrata gerentes para que caven cuando no estás y lanza Fiebre de cavar, Exprés o A toda prisa para ir al doble de velocidad.",
     "Open Ruby Ridge and Frostfang Peak, dig everything from coal to diamonds and cash in for Stars.": "Abre Cresta Rubí y Pico Colmillo Helado, extrae de todo, del carbón a los diamantes, y canjea por Estrellas.",
-    "Bright cartoon art, 19 goals, 16 trophies and touch controls for your phone.": "Dibujos alegres de colores, 19 objetivos, 16 trofeos y controles táctiles para el móvil."
+    "Miners fill the crates, the lift hauls the ore up and a minecart runs it to the truck, so upgrade whichever part is too slow.": "Los mineros llenan las cajas, el ascensor sube el mineral y una vagoneta lo lleva al camión, así que mejora la parte que vaya demasiado lenta.",
+    "Hire managers for every part, catch slackers napping on the job and tap them back to work, then hire a Foreman to upgrade for you.": "Contrata gerentes para cada parte, pilla a los vagos durmiendo en el trabajo y tócalos para que vuelvan, y luego contrata a un capataz que mejore por ti.",
+    "Bright cartoon art, 25 goals, 20 trophies and touch controls for your phone.": "Dibujos alegres de colores, 25 objetivos, 20 trofeos y controles táctiles para el móvil."
   }
 }
 ```
