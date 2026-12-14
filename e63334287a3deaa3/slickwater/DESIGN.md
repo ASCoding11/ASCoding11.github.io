@@ -172,6 +172,26 @@ These came out of building the systems and are part of the contract now.
 - **Per-file tuning blocks:** `TUNING.vehicle`, `.foot`, `.stream2`, `.audio`, `.mission`, `.missions`, and the
   patrol block in heat.js.
 
+## Graphics (the High look)
+
+`render.js` draws two looks, chosen at boot by `SW.low`. **High** (desktops) uses physically based materials, a sky
+dome with drifting clouds (`R.sky`), an environment map made once from that sky (glass, water and paint reflect it), a
+small saturation grade after tone mapping, and auto quality (`R.adapt`: pixel ratio steps down, then shadows go off,
+when the rolling frame time stays above `TUNING.render.slowMs`; off in tests). **Low** (phones on Auto, `?low`, the
+Low setting) keeps the flat Lambert look with no shadows; only the sky dome is added.
+
+- **Surface kinds.** `R.vc` reads a per-vertex `surf` attribute (`SW.R.SURF`: asphalt, paving, plaster, brick, glass,
+  roof, grass, water, metal, lamp, rubber, marking, leaf, sand, cladding) and draws the detail in its shader from
+  world position: tyre wear and cracks, paving joints, grime at wall bases, brick courses, window mullions and rooms,
+  moving water. stream.js picks the kind from the palette colour passed to `col()` / `mix()` (`ovr` forces one);
+  vehicle.js maps its colour keys (`glass`, `tyre`, `steel`, `sun`, `roof`). **Any new geometry drawn with `R.vc`
+  must carry a `surf` attribute** (zeros are fine), or WebGL reads whatever was last bound.
+- The sky dome writes its colour without tone mapping, like the scene's fog, so the horizon meets the fogged city.
+- Car paint is `R.paint(key)` (glossy on High, `R.mat` on Low). Every car has a soft contact shadow (one
+  InstancedMesh multiplied onto the road, `TUNING.vehicle.contactShadow`).
+- Cost: two extra draw calls (sky, contact shadows) and a heavier pixel shader on High. Not yet timed on a real
+  laptop or phone.
+
 ## Checks
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node

@@ -7,8 +7,11 @@
       (the player's markers, objectives); danger signal red-orange (heat, police lights). No hex values outside SW.PAL.
    3. Shape language: blocky with chamfered corners. Buildings, cars, people and HUD plates all use flat faces and
       small bevels; HUD corners are cut at 45 degrees, never rounded.
-   4. Lighting: one warm sun with a soft shadow, a cool sky fill, light distance haze. Flat-shaded low-poly surfaces.
-   5. Realism level: polished-stylized. Real-world sizes in metres, simple forms, no photo textures.
+   4. Lighting: one warm late-afternoon sun with a soft shadow, a cool sky fill plus reflections of the sky (an
+      environment map made from the sky dome), distance haze. Flat-shaded low-poly forms with physically based
+      surfaces: matte asphalt and plaster, glossy paint, reflective glass and water (render.js, R.SURF).
+   5. Realism level: polished-stylized, leaning realistic in light and material. Real-world sizes in metres, simple
+      forms, surface detail drawn in the shader from world position (no photo textures).
    6. Type: Archivo Black for titles and numbers, Archivo for everything else. */
 (function () {
   'use strict';
@@ -32,7 +35,7 @@
 
   // ---- the palette (sRGB hex; SW.lin turns one into the linear colour three.js lights with)
   SW.PAL = {
-    sky: '#bfe3f2', haze: '#dcebe8', sun: '#fff1d6', fill: '#9fc4dc',
+    sky: '#bfe3f2', skyTop: '#4f97cf', haze: '#dcebe8', cloud: '#fbf8f1', cloudShade: '#b9c6d0', sun: '#ffe9c7', fill: '#9fc4dc',
     sea: '#2f8f95', seaDeep: '#1f6b78',
     road: '#4a4e52', roadLine: '#e9e2c8', walk: '#b9b3a4', curb: '#8f8a7e', lot: '#a9a48f', grass: '#7fae6a', sand: '#e2d3a6',
     wallA: '#e8dcc0', wallB: '#d9b99a', wallC: '#c9d4cf', wallD: '#e3a88a', wallE: '#9fb7c4', wallF: '#f1ece0', brick: '#b5694f', steel: '#7d8b92',

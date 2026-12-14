@@ -75,6 +75,7 @@
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+    g.setAttribute('surf', new THREE.BufferAttribute(new Uint8Array(this.p.length / 3), 1));    // surface kind 0: no detail (render.js)
     g.computeVertexNormals(); g.computeBoundingSphere();
     const m = new THREE.Mesh(g, SW.R.vc); m.castShadow = true; m.receiveShadow = false;
     return m;

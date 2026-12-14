@@ -39,17 +39,31 @@
 
   // ---- palette in linear light, as [r, g, b]
   const K = {};
-  function palette() { for (const k in SW.PAL) { if (SW.PAL[k].charAt(0) !== '#') continue; const c = SW.lin(SW.PAL[k]); K[k] = [c.r, c.g, c.b]; } }
+  function palette() { for (const k in SW.PAL) { if (SW.PAL[k].charAt(0) !== '#') continue; const c = SW.lin(SW.PAL[k]); K[k] = [c.r, c.g, c.b]; } surfaces(); }
+  /* The surface kind (SW.R.SURF) each palette colour stands for, so the detail shader knows asphalt from glass. A
+     colour picks its kind in col(); mix() takes the kind of the colour it is nearer to; ovr forces one (trees, roofs,
+     cladding, lots). */
+  const SM = new Map();
+  let cs = 0, ovr = -1;
+  function surfaces() {
+    const S = SW.R && SW.R.SURF; if (!S) return;
+    const set = (keys, v) => keys.forEach((k) => { if (K[k]) SM.set(K[k], v); });
+    set(['road'], S.asphalt); set(['walk', 'curb', 'lot'], S.paving); set(['wallA', 'wallB', 'wallC', 'wallD', 'wallE', 'wallF'], S.plaster);
+    set(['brick'], S.brick); set(['glass', 'glassLit'], S.glass); set(['roof'], S.roof); set(['grass'], S.grass); set(['sea', 'seaDeep'], S.water);
+    set(['steel'], S.metal); set(['sun'], S.lamp); set(['tyre'], S.rubber); set(['roadLine'], S.marking); set(['sand'], S.sand);
+  }
+  const surfOf = (c) => { const v = SM.get(c); return v === undefined ? 0 : v; };
+  const SF = () => (SW.R && SW.R.SURF) || {};
 
   // ---- the geometry writer: shared scratch buffers, quads and triangles, one current colour, one current transform
-  const MAXV = T2.maxVerts, vp = new Float32Array(MAXV * 3), vn = new Int8Array(MAXV * 3), vcol = new Uint16Array(MAXV * 3), ix = new Uint32Array(MAXV * 2);
+  const MAXV = T2.maxVerts, vp = new Float32Array(MAXV * 3), vn = new Int8Array(MAXV * 3), vcol = new Uint16Array(MAXV * 3), vs = new Uint8Array(MAXV), ix = new Uint32Array(MAXV * 2);
   const q = new Float64Array(12);
   let nv = 0, ni = 0, cr = 1, cg = 1, cb = 1, tx = 0, ty = 0, tz = 0, tc = 1, tsn = 0, tsc = 1, dropped = 0, LOW = false;
-  function begin() { nv = 0; ni = 0; xf0(); }
+  function begin() { nv = 0; ni = 0; ovr = -1; cs = 0; xf0(); }
   function xf(x, y, z, yaw, s) { tx = x; ty = y; tz = z; tc = Math.cos(yaw); tsn = Math.sin(yaw); tsc = s || 1; }   // local +Z faces the heading yaw
   function xf0() { tx = ty = tz = 0; tc = 1; tsn = 0; tsc = 1; }
-  function col(c, m) { if (m === undefined) m = 1; cr = c[0] * m; cg = c[1] * m; cb = c[2] * m; }
-  function mix(a, b, t, m) { if (m === undefined) m = 1; cr = (a[0] + (b[0] - a[0]) * t) * m; cg = (a[1] + (b[1] - a[1]) * t) * m; cb = (a[2] + (b[2] - a[2]) * t) * m; }
+  function col(c, m) { cs = surfOf(c); if (m === undefined) m = 1; cr = c[0] * m; cg = c[1] * m; cb = c[2] * m; }
+  function mix(a, b, t, m) { cs = surfOf(t < 0.5 ? a : b); if (m === undefined) m = 1; cr = (a[0] + (b[0] - a[0]) * t) * m; cg = (a[1] + (b[1] - a[1]) * t) * m; cb = (a[2] + (b[2] - a[2]) * t) * m; }
   const u16 = (v) => (v <= 0 ? 0 : v >= 1 ? 65535 : (v * 65535 + 0.5) | 0);
   function P(k, x, y, z) { k *= 3; q[k] = x; q[k + 1] = y; q[k + 2] = z; }
   /* Emit the n (3 or 4) points in q. (hx, hy, hz) is a hint: the face is wound so its normal points that way. */
@@ -62,8 +76,8 @@
     nx /= len; ny /= len; nz /= len;
     const flip = nx * (hx * tc + hz * tsn) + ny * hy + nz * (-hx * tsn + hz * tc) < 0;
     if (flip) { nx = -nx; ny = -ny; nz = -nz; }
-    const r = u16(cr), g = u16(cg), b = u16(cb), X = Math.round(nx * 127), Y = Math.round(ny * 127), Z = Math.round(nz * 127);
-    for (let k = 0; k < n; k++) { const o = (nv + k) * 3, s = k * 3; vp[o] = q[s]; vp[o + 1] = q[s + 1]; vp[o + 2] = q[s + 2]; vn[o] = X; vn[o + 1] = Y; vn[o + 2] = Z; vcol[o] = r; vcol[o + 1] = g; vcol[o + 2] = b; }
+    const r = u16(cr), g = u16(cg), b = u16(cb), X = Math.round(nx * 127), Y = Math.round(ny * 127), Z = Math.round(nz * 127), sf = ovr >= 0 ? ovr : cs;
+    for (let k = 0; k < n; k++) { const o = (nv + k) * 3, s = k * 3; vs[nv + k] = sf; vp[o] = q[s]; vp[o + 1] = q[s + 1]; vp[o + 2] = q[s + 2]; vn[o] = X; vn[o + 1] = Y; vn[o + 2] = Z; vcol[o] = r; vcol[o + 1] = g; vcol[o + 2] = b; }
     if (flip) { ix[ni++] = nv; ix[ni++] = nv + 2; ix[ni++] = nv + 1; if (n === 4) { ix[ni++] = nv; ix[ni++] = nv + 3; ix[ni++] = nv + 2; } }
     else { ix[ni++] = nv; ix[ni++] = nv + 1; ix[ni++] = nv + 2; if (n === 4) { ix[ni++] = nv; ix[ni++] = nv + 2; ix[ni++] = nv + 3; } }
     nv += n;
@@ -134,7 +148,7 @@
   function RP(k, a, y, c) { if (swap) P(k, c, y, a); else P(k, a, y, c); }
   function RE(n, ha, hy, hc) { if (swap) emit(n, hc, hy, ha); else emit(n, ha, hy, hc); }
   function roof(x0, z0, x1, z1, eave, h, o, alongX, hip, soffit, gableCol, roofCol) {
-    swap = !alongX;
+    swap = !alongX; const ov0 = ovr; ovr = SF().roof;
     const a0 = alongX ? x0 : z0, a1 = alongX ? x1 : z1, c0 = alongX ? z0 : x0, c1 = alongX ? z1 : x1, cm = (c0 + c1) / 2, half = (c1 - c0) / 2;
     const ye = eave - o * (h - eave) / half, ins = hip ? Math.min(half, (a1 - a0 - 1) / 2) : 0;
     col(roofCol);
@@ -151,7 +165,7 @@
       RP(0, a1, eave, c0); RP(1, a1, eave, c1); RP(2, a1, h, cm); RE(3, 1, 0, 0);
     }
     if (soffit) { mix(roofCol, K.ink, 0.35); RP(0, a0 - o, ye, c0 - o); RP(1, a1 + o, ye, c0 - o); RP(2, a1 + o, ye, c1 + o); RP(3, a0 - o, ye, c1 + o); RE(4, 0, -1, 0); }
-    swap = false;
+    swap = false; ovr = ov0;
   }
 
   // ---- looks that the detailed chunk and the backdrop must agree on
@@ -178,6 +192,7 @@
     else if (district === 'heights' || district === 'park') { a = K.grass; c = K.sand; t = district === 'park' ? 0 : 0.12; }
     LC[0] = a[0] + (c[0] - a[0]) * t; LC[1] = a[1] + (c[1] - a[1]) * t; LC[2] = a[2] + (c[2] - a[2]) * t; return LC;
   }
+  function lotSurf(district) { const S = SF(); return district === 'heights' || district === 'park' ? S.grass : district === 'oldtown' ? S.sand : S.paving; }
   const FD = [0, 0, 0, 0];
   function mainFace(x0, z0, x1, z1) {      // the face nearest the street (chunk coordinates); FD holds each face's distance
     FD[0] = z0 - RD; FD[1] = CH - x1; FD[2] = CH - z1; FD[3] = x0 - RD;
@@ -230,6 +245,7 @@
     if (!ch.hasLot) return;
     // the lot: big pavers or lawn in the district's colour
     const lc = lotColour(ch.district), l0 = lc[0], l1 = lc[1], l2 = lc[2], tiles = LOW ? 2 : 4, tl = (CH - RD) / tiles;
+    cs = lotSurf(ch.district);
     for (let a = 0; a < tiles; a++) for (let b = 0; b < tiles; b++) {
       const m = 0.95 + SW.hash2(ch.x + a * 7, ch.z + b * 13) * 0.08; cr = l0 * m; cg = l1 * m; cb = l2 * m;
       top(RD + a * tl, RD + b * tl, RD + (a + 1) * tl, RD + (b + 1) * tl, WY);
@@ -260,6 +276,7 @@
 
   // ---- props
   const TRUNK = [0, 0, 0];
+  function mixL(a, b, t, m) { mix(a, b, t, m); cs = SF().leaf; }
   function lamp(p, ch) {
     const lx = p.x - ch.x, lz = p.z - ch.z;
     const yaw = lx < RD && lz < RD ? SW.yawTo(RD / 2 - lx, RD / 2 - lz) : lx < RD ? (lx < RD / 2 ? Math.PI / 2 : -Math.PI / 2) : (lz < RD / 2 ? 0 : Math.PI);
@@ -282,7 +299,7 @@
       for (let k = 0; k < 6; k++) {
         xf(lx, 0, lz, p.yaw + k * 1.0472, sc);
         for (let side = 0; side < 2; side++) {
-          const hy = side ? -1 : 1; mix(K.grass, K.seaDeep, 0.3 + hh * 0.2, side ? 0.7 : 1.05 - (k & 1) * 0.12);
+          const hy = side ? -1 : 1; mixL(K.grass, K.seaDeep, 0.3 + hh * 0.2, side ? 0.7 : 1.05 - (k & 1) * 0.12);
           Q(-0.45, 5.35, 0.1, 0.45, 5.35, 0.1, 0.42, 6.0, 1.7, -0.42, 6.0, 1.7, 0, hy, 0);
           Q(-0.42, 6.0, 1.7, 0.42, 6.0, 1.7, 0.1, 5.0, 3.2, -0.1, 5.0, 3.2, 0, hy, 0);
         }
@@ -290,9 +307,9 @@
       xf0(); return;
     }
     xf(lx, 0, lz, p.yaw, s); col(TRUNK); box(-0.17, 0, -0.17, 0.17, 2.4, 0.17, NOTOP);
-    mix(K.grass, K.seaDeep, 0.2 + hh * 0.3, 0.92);
+    mixL(K.grass, K.seaDeep, 0.2 + hh * 0.3, 0.92);
     frustum(1.1, 1.9, 2.0, 2.7); frustum(2.0, 2.7, 2.0, 3.9); frustum(2.0, 3.9, 1.3, 4.7); top(-1.3, -1.3, 1.3, 1.3, 4.7); bot(-1.1, -1.1, 1.1, 1.1, 1.9);
-    xf(lx, 0, lz, p.yaw + 0.785, s); mix(K.grass, K.seaDeep, 0.1 + hh * 0.25, 1.06);
+    xf(lx, 0, lz, p.yaw + 0.785, s); mixL(K.grass, K.seaDeep, 0.1 + hh * 0.25, 1.06);
     frustum(1.55, 3.3, 1.55, 5.0); frustum(1.55, 5.0, 0.8, 5.8); top(-0.8, -0.8, 0.8, 0.8, 5.8);
     xf0();
   }
@@ -429,7 +446,7 @@
     for (let k = 0; k < 4; k++) {
       face(k, x0, z0, x1, z1); const ns = Math.max(1, Math.round(flen / sw)), s = flen / ns;
       if (brick) { col(wc, k & 1 ? 0.95 : 1); fr(0, 0.6, flen, eave, 0); }
-      else for (let m = 0; m < ns; m++) { col(wc, (m & 1 ? 1.0 : 0.9) * (k & 1 ? 0.96 : 1)); fr(m * s, 0.6, (m + 1) * s, eave, 0); }                 // sheet cladding
+      else for (let m = 0; m < ns; m++) { col(wc, (m & 1 ? 1.0 : 0.9) * (k & 1 ? 0.96 : 1)); cs = SF().cladding; fr(m * s, 0.6, (m + 1) * s, eave, 0); }                 // sheet cladding
       mix(K.curb, K.lot, 0.4); fr(0, 0, flen, 0.6, 0.04);
       col(stripe, 0.95); fr(0, eave - 1.5, flen, eave - 0.8, DEC - 0.02);
       if (brick && !LOW) frow(eave - 3.6, eave - 2.0, 2, 5, 2.6, DEC, rnd, 0, 0);
@@ -461,7 +478,7 @@
 
   const CCOL = ['carA', 'carB', 'carE', 'carF', 'carC', 'brick'];
   function container(b, x0, z0, x1, z1, h) {
-    const lv = Math.max(1, Math.round(h / 2.6)), lh = h / lv, ns = LOW ? 1 : 6, s = (x1 - x0) / ns;
+    const lv = Math.max(1, Math.round(h / 2.6)), lh = h / lv, ns = LOW ? 1 : 6, s = (x1 - x0) / ns; ovr = SF().cladding;
     for (let l = 0; l < lv; l++) {
       const c = l === 0 ? (K[b.wall] || K.carA) : K[CCOL[(b.seed + l * 3) % CCOL.length]], y0 = l * lh, y1 = y0 + lh;
       for (let k = 0; k < 4; k++) {
@@ -472,6 +489,7 @@
       if (l < lv - 1) { mix(c, K.ink, 0.5); box(x0, y1 - 0.02, z0, x1, y1 + 0.04, z1, NOTOP); }
       else { col(c, 0.92); top(x0, z0, x1, z1, y1); }
     }
+    ovr = -1;
   }
   function building(b, ch) {
     const x0 = b.x0 - ch.x, z0 = b.z0 - ch.z, x1 = b.x1 - ch.x, z1 = b.z1 - ch.z;
@@ -486,6 +504,7 @@
     g.setAttribute('position', new THREE.BufferAttribute(vp.slice(0, nv * 3), 3));
     g.setAttribute('normal', new THREE.BufferAttribute(vn.slice(0, nv * 3), 3, true));
     g.setAttribute('color', new THREE.BufferAttribute(vcol.slice(0, nv * 3), 3, true));
+    g.setAttribute('surf', new THREE.BufferAttribute(vs.slice(0, nv), 1));
     g.setIndex(new THREE.BufferAttribute(nv > 65535 ? ix.slice(0, ni) : new Uint16Array(ix.subarray(0, ni)), 1));
     return g;
   }
@@ -553,7 +572,7 @@
       col(K.road); top(x, z, x + RD, z + RD, FY);
       if (ch.j < N) { col(K.walk, 0.98); top(x, z + RD, x + WK, z + CH, FY); top(x + A, z + RD, x + RD, z + CH, FY); col(K.road, 0.98); top(x + WK, z + RD, x + A, z + CH, FY); }
       if (ch.i < N) { col(K.walk, 0.98); top(x + RD, z, x + CH, z + WK, FY); top(x + RD, z + A, x + CH, z + RD, FY); col(K.road, 0.98); top(x + RD, z + WK, x + CH, z + A, FY); }
-      if (ch.hasLot) { col(lotColour(ch.district)); top(x + RD, z + RD, x + CH, z + CH, FY); }
+      if (ch.hasLot) { col(lotColour(ch.district)); cs = lotSurf(ch.district); top(x + RD, z + RD, x + CH, z + CH, FY); }
     }
     for (let n = 0; n < C.chunks.length; n++) {                                             // far buildings: plain boxes inside the real ones
       const ch = C.chunks[n];
