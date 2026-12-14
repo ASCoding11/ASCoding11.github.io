@@ -1919,8 +1919,12 @@
     '  #ifdef TONE_MAPPING',
     '    if (vAdd < 0.01) c = toneMapping(c);',
     '  #endif',
+    // (HK.Post: what glows is drawn brighter than white, so the last pass's curve keeps it bright and it blooms)
+    '  #ifdef HK_POST',
+    '    if (vAdd >= 0.01) c *= 2.2;',
+    '  #endif',
     '  #ifdef USE_FOG',
-    '    vec3 fc = fogColor;',
+    '    vec3 fc = hkPostFog.w > 0.5 ? hkPostFog.rgb : fogColor;',
     '    #ifdef TONE_MAPPING',
     '      fc = toneMapping(fc);',
     '    #endif',
@@ -1930,7 +1934,7 @@
     '  #include <encodings_fragment>',
     // (past the closing fog's wall: see HK.zoneFog in core.js)
     '  #ifdef USE_FOG',
-    '    gl_FragColor.rgb = mix(gl_FragColor.rgb, hkZoneCol * (1.0 - vAdd), vHkZone);',
+    '    gl_FragColor.rgb = mix(gl_FragColor.rgb, (hkPostZone.w > 0.5 ? hkPostZone.rgb : hkZoneCol) * (1.0 - vAdd), vHkZone);',
     '  #endif',
     // premultiplied, so one mesh can hold both the things that glow (flame, sparks) and the things that cover (smoke)
     '  gl_FragColor = vec4(gl_FragColor.rgb * a, a * (1.0 - vAdd));',
@@ -1962,6 +1966,7 @@
       uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { time: { value: 0 } }]), vertexShader: vs, fragmentShader: FRAG, fog: true, transparent: true, depthWrite: false, side: THREE.DoubleSide,
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor
     });
+    HK.Post.define(mat);
     if (flat) { mat.polygonOffset = true; mat.polygonOffsetFactor = -3; mat.polygonOffsetUnits = -3; }
     const m = new THREE.Mesh(g, mat);
     m.frustumCulled = false; m.visible = false; m.matrixAutoUpdate = false; m.renderOrder = flat ? 2 : 6;
@@ -2003,8 +2008,9 @@
         '  vA = alpha * smoothstep(13.0, 8.0, length(rel.xz)) * (0.35 + 0.65 * iOff.z);',
         '  gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);',
         '}'].join('\n'),
-      fragmentShader: 'uniform vec3 colr; varying float vA; void main(){ gl_FragColor = vec4(colr, vA); }'
+      fragmentShader: HK.Post.UNTONE_GLSL + '\nuniform vec3 colr; varying float vA; void main(){ gl_FragColor = vec4(colr, vA);\n#ifdef HK_POST\n gl_FragColor.rgb = hkUntone(gl_FragColor.rgb);\n#endif\n}'
     }));
+    HK.Post.define(rain.material);
     rain.frustumCulled = false; rain.visible = false; rain.matrixAutoUpdate = false; rain.renderOrder = 7;
     scene.add(rain);
     // the storm from outside: a curtain of rain under a slab of cloud
@@ -2036,29 +2042,35 @@
         '  #include <fog_vertex>',
         '}'].join('\n'),
       fragmentShader: [
+        HK.Post.UNTONE_GLSL,
         '#include <fog_pars_fragment>',
         'uniform float t; uniform float fl; uniform float L; uniform float R; uniform sampler2D uS;',
         'varying vec2 vUv; varying float vY; varying float vA;',
         'void main(){',
         '  float st = texture(uS, vec2(vUv.x * floor(6.2832 * R / 11.0 + 0.5), vY * 1.1 + t * 0.09)).r;',
         '  gl_FragColor = vec4(mix(vec3(0.2, 0.235, 0.29), vec3(0.07, 0.085, 0.115), vY) * L + vec3(0.5, 0.55, 0.7) * fl, vA * (0.8 + 0.4 * st));',
+        '  #ifdef HK_POST', '    gl_FragColor.rgb = hkUntone(gl_FragColor.rgb);', '  #endif',
         '  #include <fog_fragment>',
         '}'].join('\n')
     }));
+    HK.Post.define(curtain.material);
     const lg = new THREE.CircleGeometry(1, 40);
     lg.rotateX(-Math.PI / 2);
     lid = new THREE.Mesh(lg, new THREE.ShaderMaterial({
       transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false, uniforms: su(),
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: [
+        HK.Post.UNTONE_GLSL,
         'uniform float t; uniform float k; uniform float fl; uniform float L; varying vec2 vUv;',
         'void main(){',
         '  vec2 q = vUv - 0.5; float d = length(q) * 2.0;',
         '  float n = 0.5 + 0.25 * sin(q.x * 23.0 + t * 0.21) * sin(q.y * 19.0 - t * 0.17) + 0.25 * sin((q.x + q.y) * 41.0 + t * 0.13);',
         '  float a = smoothstep(1.0, 0.5 + 0.2 * n, d) * k * 0.96;',
         '  gl_FragColor = vec4(vec3(0.07, 0.085, 0.11) * (0.7 + 0.6 * n) * L + vec3(0.55, 0.6, 0.75) * fl, a);',
+        '  #ifdef HK_POST', '    gl_FragColor.rgb = hkUntone(gl_FragColor.rgb);', '  #endif',
         '}'].join('\n')
     }));
+    HK.Post.define(lid.material);
     for (const m of [curtain, lid]) { m.frustumCulled = false; m.visible = false; m.renderOrder = 5; scene.add(m); }
     // Bolts: one strip for each stretch (a row of addBolt's), turned to face the camera in the vertex shader and
     // grown past its ends so it can be rounded off. The fragment shader works out how far each pixel is from the
@@ -2115,8 +2127,11 @@
         '  #endif',
         '  vec3 c = (vec3(1.0, 0.97, 1.0) * 1.8 * core * (1.0 - 0.35 * fg) + (vec3(0.78, 0.78, 1.0) * 0.8 * halo + vec3(0.4, 0.42, 0.9) * 0.85 * glow) * (1.0 - 0.7 * fg)) * vW.z;',
         '  gl_FragColor = vec4(min(c, vec3(1.0)), 1.0);',
+        // (HK.Post: brighter than white, so it blooms)
+        '  #ifdef HK_POST', '    gl_FragColor.rgb = c * 3.0;', '  #endif',
         '}'].join('\n')
     }));
+    HK.Post.define(boltMesh.material);
     boltMesh.frustumCulled = false; boltMesh.visible = false; boltMesh.matrixAutoUpdate = false; boltMesh.renderOrder = 8;
     scene.add(boltMesh);
     // a flash flood's water: one disc over the whole flood, its rings closer together toward the middle (where the

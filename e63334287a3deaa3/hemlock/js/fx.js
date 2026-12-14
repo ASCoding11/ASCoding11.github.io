@@ -96,6 +96,7 @@
     pIM = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ color: 0xffffff }), NP);
     // (sparks keep their own colours: the scene's tone mapping would wash them out to white)
     sIM = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, toneMapped: false }), 220);
+    HK.Post.glow(sIM.material, 2.4);      // (brighter than white through HK.Post's curve, so sparks bloom)
     // drops of blood: rounder (smooth, 80 faces) and glossy, with a small highlight that reads as wet, and a drop
     // drawn out by its speed narrows toward its tail, from where it is going (+y) back, the more the longer it is
     const lm = new THREE.MeshPhongMaterial({ color: 0xffffff, specular: 0x5a5a5a, shininess: 110 });
@@ -173,14 +174,17 @@
         '  #include <fog_vertex>',
         '}'].join('\n'),
       fragmentShader: [
+        HK.Post.UNTONE_GLSL,
         '#include <fog_pars_fragment>',
         'varying vec3 vW; varying vec4 vC;',
         'void main(){',
         // (fading out within a few metres of the camera, worked out here: the corners are metres apart)
         '  gl_FragColor = vec4(vC.rgb, vC.a * smoothstep(0.8, 6.0, length(vW - cameraPosition)));',
+        '  #ifdef HK_POST', '    gl_FragColor.rgb = hkUntone(gl_FragColor.rgb);', '  #endif',
         '  #include <fog_fragment>',
         '}'].join('\n')
     });
+    HK.Post.define(wm);
     wall = FX.wall = new THREE.Mesh(cg, wm);
     wall.frustumCulled = false; wall.renderOrder = 5; wall.matrixAutoUpdate = false;
     scene.add(wall);

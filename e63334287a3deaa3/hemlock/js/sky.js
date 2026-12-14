@@ -29,10 +29,10 @@
     scene.fog = new THREE.Fog(0xffffff, 90, 420);
     const mat = S.domeMat = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: S.sunDir }, sunCol: { value: new THREE.Color() }, disc: { value: 1 }, time: { value: 0 }, cloudCol: { value: new THREE.Color() }, cloudShade: { value: new THREE.Color() }, hkZoneFog: { value: HK.zoneFog }, hkZoneCol: { value: HK.zoneCol } },
+      uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: S.sunDir }, sunCol: { value: new THREE.Color() }, disc: { value: 1 }, time: { value: 0 }, cloudCol: { value: new THREE.Color() }, cloudShade: { value: new THREE.Color() }, hkZoneFog: { value: HK.zoneFog }, hkZoneCol: { value: HK.zoneCol }, hkPostZone: { value: HK.Post.zone } },
       vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',
       fragmentShader: [
-        'uniform vec4 hkZoneFog;', HK.ZONE_SKY_GLSL,
+        'uniform vec4 hkZoneFog; uniform vec4 hkPostZone;', HK.ZONE_SKY_GLSL,
         'uniform vec3 hkZoneCol; uniform vec3 top; uniform vec3 hor; uniform vec3 sunDir; uniform vec3 sunCol; uniform float disc; uniform float time; uniform vec3 cloudCol; uniform vec3 cloudShade; varying vec3 vDir;',
         'float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
         'float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }',
@@ -55,7 +55,7 @@
         '  #include <tonemapping_fragment>',
         '  #include <encodings_fragment>',
         // the closing fog (HK.zoneFog in core.js), by how far this line of sight runs outside the ring below its top
-        '  if (hkZoneFog.w > 0.0) gl_FragColor.rgb = mix(gl_FragColor.rgb, hkZoneCol, hkZoneSky(normalize(vDir)));',
+        '  if (hkZoneFog.w > 0.0) gl_FragColor.rgb = mix(gl_FragColor.rgb, hkPostZone.w > 0.5 ? hkPostZone.rgb : hkZoneCol, hkZoneSky(normalize(vDir)));',
         '}'].join('\n')
     });
     const dome = S.dome = new THREE.Mesh(new THREE.SphereGeometry(560, 28, 14), mat);
