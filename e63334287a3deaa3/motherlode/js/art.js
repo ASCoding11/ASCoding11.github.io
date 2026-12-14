@@ -70,41 +70,67 @@
   }
 
   // ---------------------------------------------------------------- characters
-  // Shared chibi body: big head, round helmet, overalls. col: { shirt, pants, helmet, skin }.
+  // Shared chibi body: big round head, overalls over a shirt, chunky boots. Every crew member shares one uniform
+  // (orange shirt, blue overalls) so the mine reads as one team; col: { shirt, pants, skin, hair }.
+  var BOOT = '#5a3320', GLOVE = '#ffe0a8';
+  function face(c, x, y, r, skin, hair, mood) {
+    // ears, head, hair at the temples, then a friendly face looking a little to the right
+    circ(c, x - r + 1, y + 1, 4); fs(c, skin, 2.5);
+    circ(c, x, y, r); fs(c, skin, 3);
+    c.fillStyle = hair; c.beginPath(); c.moveTo(x - r + 2, y - 6); c.quadraticCurveTo(x - r + 1, y + 4, x - r + 6, y + 6); c.lineTo(x - r + 7, y - 4); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,110,130,.45)'; c.beginPath(); c.ellipse(x + 9, y + 5, 3.6, 2.4, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(x - 5, y + 5, 3, 2.2, 0, 0, Math.PI * 2); c.fill();
+    if (mood === 'shut') { c.strokeStyle = INK; c.lineWidth = 2.2; c.beginPath(); c.arc(x + 6, y - 1, 2.6, 0.15, Math.PI - 0.15); c.moveTo(x - 0.5, y - 1); c.arc(x - 2.6, y - 1, 2.4, 0.15, Math.PI - 0.15); c.stroke(); }
+    else {
+      c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x + 6, y - 1, 3.2, 3.9, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(x - 2.5, y - 1, 3, 3.7, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = INK; circ(c, x + 7, y - 0.5, 2.1); c.fill(); circ(c, x - 1.6, y - 0.5, 2); c.fill();
+      c.fillStyle = '#fff'; circ(c, x + 7.7, y - 1.4, 0.8); c.fill(); circ(c, x - 1, y - 1.4, 0.75); c.fill();
+    }
+    c.strokeStyle = INK; c.lineWidth = 1.8; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x + 3.5, y - 6.5); c.lineTo(x + 8.5, y - 7.2); c.moveTo(x - 4.5, y - 6.2); c.lineTo(x - 0.8, y - 6.8); c.stroke();
+    c.fillStyle = shade(skin, -0.12); circ(c, x + 3, y + 2.6, 1.7); c.fill();
+    c.fillStyle = '#8a2a3a'; c.beginPath(); c.moveTo(x - 0.5, y + 6); c.quadraticCurveTo(x + 3, y + 11, x + 7, y + 6); c.closePath(); c.fill();
+    c.lineWidth = 1.8; c.stroke();
+  }
+  A.face = face;
+  // An arm from the shoulder to (x2, y2): a sleeve in the shirt colour and a round glove.
+  function arm(c, x1, y1, x2, y2, shirt) {
+    c.lineCap = 'round';
+    c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    c.strokeStyle = shirt; c.lineWidth = 5.5; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    circ(c, x2, y2, 4.2); fs(c, GLOVE, 2.5);
+  }
+  A.arm = arm;
   function body(c, o, col, t) {
     var walk = o.mode === 'walk' || o.mode === 'carry';
     var leg = walk ? Math.sin(t * 12) * 5 : 0;
-    var bob = walk ? Math.abs(Math.cos(t * 12)) * 2.5 : 0;
-    // shadow
-    c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0, 0, 17, 4.5, 0, 0, Math.PI * 2); c.fill();
-    // legs and boots
+    var bob = walk ? Math.abs(Math.cos(t * 12)) * 2.5 : Math.sin(t * 3) * 0.6;
+    c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(0, 0, 16, 4, 0, 0, Math.PI * 2); c.fill();
     c.lineCap = 'round';
     [[-5, leg], [5, -leg]].forEach(function (L) {
-      c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(L[0], -16); c.lineTo(L[0] + L[1] * 0.6, -4); c.stroke();
-      c.strokeStyle = col.pants; c.lineWidth = 5; c.beginPath(); c.moveTo(L[0], -16); c.lineTo(L[0] + L[1] * 0.6, -4); c.stroke();
-      rr(c, L[0] + L[1] * 0.6 - 5, -6, 11, 6, 3); fs(c, '#6b3b1f', 2.5);
+      c.strokeStyle = INK; c.lineWidth = 10; c.beginPath(); c.moveTo(L[0], -16); c.lineTo(L[0] + L[1] * 0.6, -5); c.stroke();
+      c.strokeStyle = col.pants; c.lineWidth = 6; c.beginPath(); c.moveTo(L[0], -16); c.lineTo(L[0] + L[1] * 0.6, -5); c.stroke();
+      rr(c, L[0] + L[1] * 0.6 - 5, -7, 12, 7, 3.5); fs(c, BOOT, 2.5);
     });
     c.translate(0, -bob);
-    // torso: shirt then overalls with straps
-    rr(c, -13, -40, 26, 27, 9); fs(c, col.shirt, 3);
-    rr(c, -11, -30, 22, 18, 6); fs(c, col.pants, 0);
-    c.strokeStyle = col.pants; c.lineWidth = 3.5; c.beginPath(); c.moveTo(-7, -30); c.lineTo(-8, -39); c.moveTo(7, -30); c.lineTo(8, -39); c.stroke();
-    c.fillStyle = '#ffd21f'; circ(c, -7, -30, 1.8); c.fill(); circ(c, 7, -30, 1.8); c.fill();
-    rr(c, -13, -40, 26, 27, 9); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
-    // head
-    circ(c, 1, -55, 15); fs(c, col.skin, 3);
-    c.fillStyle = 'rgba(255,110,130,.55)'; circ(c, 10, -50, 3.6); c.fill(); circ(c, -6, -50, 3.2); c.fill();
-    c.fillStyle = INK; circ(c, 7, -56, 2.6); c.fill(); circ(c, -1, -56, 2.4); c.fill();
-    c.fillStyle = '#fff'; circ(c, 7.8, -57, 0.9); c.fill(); circ(c, -0.2, -57, 0.8); c.fill();
-    c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(4, -50, 4, 0.2, Math.PI - 0.4); c.stroke();
+    // shirt, then the overall bib with a pocket and two straps
+    rr(c, -13, -39, 26, 26, 10); fs(c, col.shirt, 3);
+    c.save(); rr(c, -13, -39, 26, 26, 10); c.clip();
+    c.fillStyle = col.pants; c.fillRect(-13, -24, 26, 12); rr(c, -9, -31, 18, 10, 3); c.fill();
+    c.fillStyle = shade(col.pants, -0.2); rr(c, -4, -28, 8, 5, 1.5); c.fill();
+    c.restore();
+    c.strokeStyle = col.pants; c.lineWidth = 3.5; c.beginPath(); c.moveTo(-6, -30); c.lineTo(-8, -38); c.moveTo(6, -30); c.lineTo(8, -38); c.stroke();
+    c.fillStyle = '#ffd21f'; circ(c, -6, -29.5, 1.7); c.fill(); circ(c, 6, -29.5, 1.7); c.fill();
+    rr(c, -13, -39, 26, 26, 10); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    face(c, 1, -54, 15, col.skin, col.hair || '#5a3a20', o.mood);
     return bob;
   }
   function helmet(c, colr, lamp, gold) {
-    c.beginPath(); c.arc(1, -60, 16, Math.PI, 0); c.lineTo(19, -60); c.lineTo(-17, -60); c.closePath();
-    fs(c, gold ? '#ffd21f' : colr, 3);
-    c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(-4, -69, 6, 3, -0.4, 0, Math.PI * 2); c.fill();
-    rr(c, -18, -62, 39, 5, 2.5); fs(c, shade(gold ? '#ffd21f' : colr, -0.15), 2.5);
-    if (lamp) { circ(c, 13, -66, 4.5); fs(c, '#fffbe0', 2.5); }
+    var base = gold ? '#ffd21f' : colr;
+    c.beginPath(); c.arc(1, -61, 16, Math.PI, 0); c.closePath(); fs(c, base, 3);
+    c.strokeStyle = shade(base, -0.18); c.lineWidth = 3; c.beginPath(); c.moveTo(1, -76); c.lineTo(1, -62); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(-6, -69, 5, 2.6, -0.5, 0, Math.PI * 2); c.fill();
+    rr(c, -17, -63, 37, 5, 2.5); fs(c, shade(base, -0.12), 2.5);
+    if (lamp) { circ(c, 13, -67, 4.2); fs(c, '#fffbe0', 2.5); c.fillStyle = 'rgba(255,250,200,.35)'; c.beginPath(); c.moveTo(16, -70); c.lineTo(34, -76); c.lineTo(34, -58); c.lineTo(16, -64); c.closePath(); c.fill(); }
   }
   function pickaxe(c, ang, len) {
     c.save(); c.rotate(ang);
@@ -112,41 +138,38 @@
     c.strokeStyle = '#c47a3a'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -len); c.stroke();
     c.beginPath(); c.moveTo(-15, -len + 7); c.quadraticCurveTo(0, -len - 8, 17, -len + 4); c.lineTo(15, -len + 9); c.quadraticCurveTo(0, -len - 1, -13, -len + 11); c.closePath();
     fs(c, '#d9e4f2', 2.5);
+    c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.moveTo(-9, -len + 4); c.quadraticCurveTo(0, -len - 3, 8, -len + 2); c.lineTo(8, -len + 3.5); c.quadraticCurveTo(0, -len - 1.2, -9, -len + 5.5); c.closePath(); c.fill();
     c.restore();
   }
-  var SHIRTS = ['#ff5a5a', '#ff8a1f', '#3fb6ff', '#b04dff', '#22c55e', '#ff4f8b'];
+  // One uniform for the miners (orange shirt, blue overalls, yellow hard hat); hired hands wear teal and a sky-blue hat.
+  var MINER = { shirt: '#ff8a3d', pants: '#2f6bff' }, HAND = { shirt: '#22c4b4', pants: '#2f6bff', hat: '#8fe0ff' };
+  var SHIRTS = ['#ff8a3d', '#ff8a3d', '#ff8a3d', '#ff8a3d', '#ff8a3d', '#ff8a3d'];
   var SKINS = ['#ffd2a8', '#f1b98a', '#c98a5e', '#8d5a3b', '#ffe0c4', '#e0a070'];
+  var HAIRS = ['#5a3a20', '#2a1a14', '#8a4a20', '#1a1210', '#c0702a', '#3a2418'];
 
   A.miner = function (c, x, y, o) {
     var s = o.s || 1, t = o.t || 0, k = o.k || 0;
     c.save(); c.translate(x, y); c.scale(s * (o.dir || 1), s);
     if (IMG.miner) { sprite(c, IMG.miner, 84, o); if (o.mode === 'carry' && o.ore) oreLump(c, -2, -50, o.ore); c.restore(); return; }
-    var col = { shirt: SHIRTS[k % SHIRTS.length], pants: '#2f6bff', skin: SKINS[k % SKINS.length] };
+    var U = o.hand ? HAND : MINER;
+    var col = { shirt: U.shirt, pants: U.pants, skin: SKINS[k % SKINS.length], hair: HAIRS[(k * 7) % HAIRS.length] };
     var dig = o.mode === 'dig';
-    // pickaxe behind or in hands
     var sw = dig ? ease(o.swing) : 0;
-    var bob = body(c, o, col, t);
+    body(c, o, col, t);
     if (dig) {
-      // swing: raised back (-2.2 rad) down to striking forward (0.5 rad), arms follow
+      // swing: raised back (-2.1 rad) down to striking forward (0.6 rad), the arm follows the handle
       var ang = -2.1 + sw * 2.7;
       c.save(); c.translate(2, -32); pickaxe(c, ang, 40); c.restore();
-      c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round';
-      var hx = 2 + Math.sin(ang) * 14, hy = -32 - Math.cos(ang) * 14;
-      c.beginPath(); c.moveTo(-4, -35); c.lineTo(hx, hy); c.stroke();
-      c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(-4, -35); c.lineTo(hx, hy); c.stroke();
+      arm(c, -3, -35, 2 + Math.sin(ang) * 14, -32 - Math.cos(ang) * 14, col.shirt);
+    } else if (o.mode === 'carry') {
+      arm(c, -6, -35, -12, -70, col.shirt);
     } else {
-      var arm = (o.mode === 'walk' || o.mode === 'carry') ? Math.sin(t * 12) * 0.5 : 0;
-      if (o.mode === 'carry') {
-        c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(-2, -36); c.lineTo(-2, -48); c.stroke();
-        c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(-2, -36); c.lineTo(-2, -48); c.stroke();
-      } else {
-        c.save(); c.translate(-6, -34); c.rotate(-2.6 + arm * 0.3); pickaxe(c, 0, 34); c.restore();
-        c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, -35); c.lineTo(6 + arm * 6, -23); c.stroke();
-        c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(0, -35); c.lineTo(6 + arm * 6, -23); c.stroke();
-      }
+      var sway = o.mode === 'walk' ? Math.sin(t * 12) * 0.5 : 0;
+      c.save(); c.translate(-6, -34); c.rotate(-2.6 + sway * 0.3); pickaxe(c, 0, 34); c.restore();
+      arm(c, 0, -35, 6 + sway * 6, -23, col.shirt);
     }
-    helmet(c, '#ffd21f', true, o.gold);
-    if (o.mode === 'carry' && o.ore) oreLump(c, -4, -66 + (o.oreBob || 0), o.ore);
+    helmet(c, o.hand ? HAND.hat : '#ffd21f', true, o.gold);
+    if (o.mode === 'carry' && o.ore) oreLump(c, -10, -84 + (o.oreBob || 0), o.ore);
     c.restore();
   };
   function oreLump(c, x, y, ore) {
@@ -162,11 +185,9 @@
     var s = o.s || 1, t = o.t || 0, k = o.k || 0;
     c.save(); c.translate(x, y); c.scale(s * (o.dir || 1), s);
     if (IMG.carrier) { sprite(c, IMG.carrier, 84, o); if (o.load && o.ore) oreLump(c, 14, -44, o.ore); c.restore(); return; }
-    var col = { shirt: ['#22c55e', '#ff8a1f', '#3fb6ff', '#ff4f8b', '#b04dff', '#ffd21f'][k % 6], pants: '#7a4a2c', skin: SKINS[(k + 2) % SKINS.length] };
+    var col = { shirt: '#22c55e', pants: '#7a4a2c', skin: SKINS[(k + 2) % SKINS.length], hair: HAIRS[k % HAIRS.length] };
     body(c, o, col, t);
-    // arms forward holding a wheelbarrow-ish sack
-    c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(2, -34); c.lineTo(16, -30); c.stroke();
-    c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(2, -34); c.lineTo(16, -30); c.stroke();
+    arm(c, 2, -34, 16, -30, col.shirt);
     if (o.load && o.ore) oreLump(c, 18, -40, o.ore);
     // cap instead of a helmet
     c.beginPath(); c.arc(1, -60, 15, Math.PI, 0); c.closePath(); fs(c, col.shirt, 3);
@@ -177,10 +198,9 @@
     var s = o.s || 1;
     c.save(); c.translate(x, y); c.scale(s, s);
     if (IMG.operator) { sprite(c, IMG.operator, 80, o); c.restore(); return; }
-    var col = { shirt: '#3fb6ff', pants: '#2a4a9a', skin: '#ffd2a8' };
+    var col = { shirt: '#3fb6ff', pants: '#2a4a9a', skin: '#ffd2a8', hair: '#5a3a20' };
     body(c, { mode: 'idle' }, col, o.t || 0);
-    c.strokeStyle = INK; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(4, -34); c.lineTo(14, -44); c.stroke();
-    c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(4, -34); c.lineTo(14, -44); c.stroke();
+    arm(c, 4, -34, 14, -45, col.shirt);
     helmet(c, '#ff8a1f', false, o.gold);
     c.restore();
   };
@@ -211,7 +231,7 @@
     else { c.fillStyle = INK; circ(c, hx + 7, hy - 1 + (sk === 1 ? 2 : 0), 2.3); c.fill(); circ(c, hx, hy - 1 + (sk === 1 ? 2 : 0), 2.2); c.fill(); c.beginPath(); c.arc(hx + 4, hy + 5, 3, 0.2, Math.PI - 0.4); c.stroke(); }
     // arms and what they hold
     c.lineCap = 'round';
-    function arm(x2, y2) { c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.moveTo(2, -26); c.lineTo(x2, y2); c.stroke(); c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(2, -26); c.lineTo(x2, y2); c.stroke(); }
+    function arm(x2, y2) { A.arm(c, 2, -26, x2, y2, col.shirt); }
     if (sk === 1) {
       arm(14, -36);
       c.save(); c.translate(16, -40); c.rotate(-0.25);
@@ -248,11 +268,16 @@
   A.foreman = function (c, x, y, o) {
     var s = o.s || 1, t = o.t || 0;
     c.save(); c.translate(x, y); c.scale(s * (o.dir || 1), s); if (o.a != null) c.globalAlpha = o.a;
-    var col = { shirt: '#ff8a1f', pants: '#3a3f6a', skin: '#f1b98a' };
+    var col = { shirt: '#ffe14a', pants: '#3a3f6a', skin: '#f1b98a', hair: '#8a8a9a' };
     body(c, o, col, t);
-    c.strokeStyle = '#fff36b'; c.lineWidth = 3; c.beginPath(); c.moveTo(-10, -24); c.lineTo(10, -24); c.stroke();
-    c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.moveTo(3, -34); c.lineTo(14, -30); c.stroke();
-    c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(3, -34); c.lineTo(14, -30); c.stroke();
+    // hi-vis vest: orange with two silver stripes
+    c.save(); rr(c, -13, -39, 26, 26, 10); c.clip();
+    c.fillStyle = '#ff7a1a'; c.fillRect(-13, -39, 9, 26); c.fillRect(4, -39, 9, 26);
+    c.fillStyle = '#eef4ff'; c.fillRect(-13, -27, 9, 3); c.fillRect(4, -27, 9, 3); c.fillRect(-13, -20, 9, 3); c.fillRect(4, -20, 9, 3);
+    c.restore(); rr(c, -13, -39, 26, 26, 10); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    // a grey moustache
+    c.fillStyle = '#8a8a9a'; c.beginPath(); c.ellipse(4, -50, 6, 2.4, 0, 0, Math.PI * 2); c.fill(); c.lineWidth = 1.5; c.stroke();
+    arm(c, 3, -34, 14, -30, '#ff7a1a');
     c.save(); c.translate(16, -36); c.rotate(0.15); rr(c, -6, -10, 14, 18, 3); fs(c, '#c98a4b', 2.5); c.fillStyle = '#fff'; c.fillRect(-4, -6, 10, 12);
     c.strokeStyle = '#8b5cf6'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-2, -3); c.lineTo(4, -3); c.moveTo(-2, 0); c.lineTo(4, 0); c.moveTo(-2, 3); c.lineTo(2, 3); c.stroke(); c.restore();
     helmet(c, '#ffffff', false, false);
@@ -306,9 +331,8 @@
       rr(c, -22, 12, 44, 30, 12); fs(c, kind === 'lift' ? '#2f6bff' : kind === 'yard' ? '#16a34a' : '#8b5cf6', 3);
       c.beginPath(); c.moveTo(-6, 12); c.lineTo(0, 22); c.lineTo(6, 12); c.closePath(); fs(c, '#fff', 2);
       c.beginPath(); c.moveTo(-2, 15); c.lineTo(2, 15); c.lineTo(3, 28); c.lineTo(0, 31); c.lineTo(-3, 28); c.closePath(); fs(c, '#ff4f5e', 1.5);
-      circ(c, 0, -2, 15); fs(c, skin, 3);
-      c.fillStyle = INK; circ(c, -5, -3, 2.2); c.fill(); circ(c, 5, -3, 2.2); c.fill();
-      c.fillStyle = '#5a3a20'; c.beginPath(); c.ellipse(0, 5, 8, 3, 0, 0, Math.PI * 2); c.fill();
+      face(c, -2, -2, 15, skin, HAIRS[(k || 0) % HAIRS.length]);
+      if ((k || 0) % 2) { c.fillStyle = HAIRS[(k || 0) % HAIRS.length]; c.beginPath(); c.ellipse(1, 3.5, 6.5, 2.4, 0, 0, Math.PI * 2); c.fill(); c.lineWidth = 1.5; c.strokeStyle = INK; c.stroke(); }
       // bowler hat
       c.beginPath(); c.ellipse(0, -14, 18, 4.5, 0, 0, Math.PI * 2); fs(c, '#3a2a4a', 2.5);
       c.beginPath(); c.arc(0, -15, 11, Math.PI, 0); c.closePath(); fs(c, '#3a2a4a', 2.5);

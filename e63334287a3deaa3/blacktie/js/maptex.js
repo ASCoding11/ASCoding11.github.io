@@ -37,7 +37,7 @@
   function def(name, layer, rough, metal, o) {
     o = o || {};
     DEF[name] = { id: nId, layer: LAYERS.indexOf(layer), rough: rough, metal: metal || 0, emis: o.emis || 0, flags: o.flags || 0, ns: o.ns == null ? 1 : o.ns,
-      macro: o.macro || 0, tint: o.tint ? (o.tint.isColor ? o.tint : RP.col(o.tint)) : null, cls: o.cls || null, dbl: !!o.dbl, trans: o.trans || 0 };
+      macro: o.macro || 0, thin: !!o.thin, tint: o.tint ? (o.tint.isColor ? o.tint : RP.col(o.tint)) : null, cls: o.cls || null, dbl: !!o.dbl, trans: o.trans || 0 };
     MT[name] = nId++;
   }
   def('stucco', 'stucco', 0.92, 0, { macro: 1, ns: 0.7 });
@@ -53,7 +53,7 @@
   def('majolica', 'majolica', 0.2, 0.05, { ns: 0.4 });
   def('wood', 'wood', 0.75, 0, { ns: 0.8 });
   def('paint', 'white', 0.55, 0, { ns: 0 });
-  def('metal', 'white', 0.35, 0.85, { ns: 0 });
+  def('metal', 'white', 0.35, 0.85, { ns: 0, thin: true });
   def('glass', 'white', 0.05, 0.5, { ns: 0, tint: '#3a4c58', cls: 'flat' });
   def('dark', 'white', 1, 0, { ns: 0, tint: '#16120f', cls: 'flat' });
   def('sand', 'stucco', 0.95, 0, { macro: 1 });
@@ -63,7 +63,7 @@
   def('door', 'door', 0.6, 0, { ns: 0.8, cls: 'flat' });
   def('window', 'window', 0.5, 0, { flags: 2, ns: 0.3, cls: 'flat' });
   def('louvre', 'louvre', 0.6, 0, { ns: 1, cls: 'flat' });
-  def('rail', 'rail', 0.5, 0.5, { flags: 1, ns: 0, cls: 'flat', dbl: true });
+  def('rail', 'rail', 0.5, 0.5, { flags: 1, ns: 0, cls: 'flat', dbl: true, thin: true });
   def('sign', 'signs', 0.6, 0, { ns: 0, cls: 'flat' });
   def('awning', 'awning', 0.9, 0, { ns: 0, dbl: true });
   def('rock', 'rock', 0.95, 0, { macro: 1, ns: 1.5 });
@@ -72,7 +72,7 @@
   def('tiles', 'tiles', 0.28, 0, { ns: 0.3 });
   def('shop', 'shop', 0.4, 0, { flags: 2, ns: 0.3, cls: 'flat' });
   def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat' });
-  def('bark', 'stucco', 0.95, 0, { ns: 1.5 });
+  def('bark', 'stucco', 0.95, 0, { ns: 1.5, thin: true });
   def('foliage', 'canopy', 1, 0, { ns: 1.1, macro: 0.6, trans: 0.8, tint: new T.Color(2.4, 2.4, 2.4) });   // (the tint makes up for the texture's dark hollows)
   def('frond', 'frond', 0.72, 0, { flags: 3, ns: 0, dbl: true, trans: 0.55 });
   def('palm', 'palm', 0.95, 0, { ns: 1.4 });
@@ -557,9 +557,9 @@
       t.needsUpdate = true; return t;
     }
     var tArr = X.tArr = arr(data, N, true), tArrN = ndata ? arr(ndata, NN, false) : null;
-    var props = [], props2 = [];
+    var props = [], props2 = [], thin = new Float32Array(40);
     for (var q = 0; q < 40; q++) { props.push(new T.Vector4(0, 1, 0, 0)); props2.push(new T.Vector4(0, 0, 0, 0)); }
-    for (k in DEF) { d = DEF[k]; props[d.id].set(d.layer, d.rough, d.metal, d.emis); props2[d.id].set(d.flags, d.ns, d.macro, d.trans); }
+    for (k in DEF) { d = DEF[k]; props[d.id].set(d.layer, d.rough, d.metal, d.emis); props2[d.id].set(d.flags, d.ns, d.macro, d.trans); thin[d.id] = d.thin ? 1 : 0; }
 
     // how much more of a texel counts as leaf for a type-3 cut-out: a quarter more per mip level the texture is being
     // read at (worked out from how fast the uv changes across the pixel), so a palm frond keeps its body far away
@@ -567,11 +567,11 @@
     var town = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     if (tArrN) town.defines = Object.assign({}, town.defines, { TOWN_NORMALS: '' });
     town.onBeforeCompile = function (sh) {
-      sh.uniforms.tArr = { value: tArr }; sh.uniforms.tArrN = { value: tArrN }; sh.uniforms.uProps = { value: props }; sh.uniforms.uProps2 = { value: props2 }; sh.uniforms.uGlow = X.glowU;
+      sh.uniforms.tArr = { value: tArr }; sh.uniforms.tArrN = { value: tArrN }; sh.uniforms.uProps = { value: props }; sh.uniforms.uProps2 = { value: props2 }; sh.uniforms.uThin = { value: thin }; sh.uniforms.uGlow = X.glowU;
       sh.vertexShader = 'attribute vec4 aCol; varying vec3 vCol; varying float vMt; varying vec2 vUvm; varying vec3 vWP;\n' + sh.vertexShader
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n vCol = aCol.rgb * aCol.rgb; vMt = aCol.a * 255.0 + 0.5; vUvm = uv; vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = [
-        'uniform highp sampler2DArray tArr; uniform vec4 uProps[40]; uniform vec4 uProps2[40]; uniform float uGlow;',
+        'uniform highp sampler2DArray tArr; uniform vec4 uProps[40]; uniform vec4 uProps2[40]; uniform float uThin[40]; uniform float uGlow;',
         '#ifdef TOWN_NORMALS', 'uniform highp sampler2DArray tArrN;', '#endif',
         'varying vec3 vCol; varying float vMt; varying vec2 vUvm; varying vec3 vWP;',
         'float tHash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
@@ -585,6 +585,9 @@
           'float tCv = tCov(vUvm);',   // (before any discard or branch: derivatives need every pixel of the quad to run them)
           'if (tP2.x == 1.0 && tTx.a < 0.5) discard;',
           'if (tP2.x == 3.0 && tTx.a * (1.0 + tCv) < 0.5) discard;',
+          // thin things (beams, poles, railings, lamp posts) dissolve within a metre of the camera: a third-person camera
+          // that ends up among a pergola's beams sees past them instead of through a screen of brown bars
+          'if (uThin[tMi] > 0.5) ' + RP.NEAR_FADE_GLSL(0.3, 1.1),
           'float tGl = tP2.x == 2.0 ? 1.0 - tTx.a : 0.0;',
           'tRough = mix(tP.y, 0.06, tGl); tMetal = mix(tP.z, 0.9, tGl); tEmis = tP.w;',
           // macro variation: slow drifts of tone across walls and paving so the tiling never reads
@@ -674,6 +677,11 @@
           'float fineD = texture2D(map, vWP.zy * 0.61).g * bw.x + texture2D(map, vWP.xz * 0.61).g * bw.y + texture2D(map, vWP.xy * 0.61).g * bw.z;',
           'vec3 rock = vec3(0.225, 0.212, 0.19) * (0.25 + 2.4 * tri) * (0.86 + 0.28 * bed) * (0.58 + 1.3 * fineD);',   // pale grey limestone
           'rock *= 1.0 - 0.3 * seam * smoothstep(0.42, 0.7, slp);',
+          // weathering across each bed: darker hollows and paler bosses a metre or two across, and grey-green lichen, so a
+          // crag in shade still has a surface instead of reading as one smooth sheet
+          'float lMot = lNoise(vec2(vWP.x + vWP.z, vWP.y * 1.6) * 0.55) * 0.5 + lNoise(vec2(vWP.x - vWP.z, vWP.y * 1.3) * 1.6 + 4.0) * 0.3 + tri.r * 0.4;',
+          'rock *= 0.5 + 0.85 * smoothstep(0.15, 0.95, lMot);',
+          'rock = mix(rock, rock * vec3(0.8, 0.88, 0.74), smoothstep(0.58, 0.8, lNoise(vWP.xz * 0.31 + vWP.y * 0.23 + 19.0)) * 0.6);',
           // close up: a third, finer octave (60 cm) so a cliff you stand against has grit and pits, not a blur
           'float camD = length(vWP - cameraPosition), nearK = 1.0 - smoothstep(6.0, 30.0, camD);',
           LOW ? '' : 'float det = texture2D(map, vWP.zy * 1.7).b * bw.x + texture2D(map, vWP.xz * 1.7).b * bw.y + texture2D(map, vWP.xy * 1.7).b * bw.z;',
@@ -737,14 +745,16 @@
           ' vec3 bwn = pow(abs(lWN), vec3(4.0)); bwn /= (bwn.x+bwn.y+bwn.z);',
           ' vec3 nfA = texture2D(normalMap, vWP.zy*0.61).xyz*2.0-1.0; vec3 nfB = texture2D(normalMap, vWP.xz*0.61).xyz*2.0-1.0; vec3 nfC = texture2D(normalMap, vWP.xy*0.61).xyz*2.0-1.0;',
           ' float nk = 1.0 - smoothstep(8.0, 40.0, length(vWP - cameraPosition));',
-          ' lwn = normalize(lWN + (vec3(0.0, nmA.y, nmA.x)*bwn.x + vec3(nmB.x, 0.0, nmB.y)*bwn.y + vec3(nmC.x, nmC.y, 0.0)*bwn.z) * (0.55 + 0.9 * lVm)',   // scrub is lumpier than rock
+          ' vec3 nmD = texture2D(normalMap, vWP.zy*0.29).xyz*2.0-1.0; vec3 nmE = texture2D(normalMap, vWP.xy*0.29).xyz*2.0-1.0;',
+          ' lwn = normalize(lWN + (vec3(0.0, nmA.y, nmA.x)*bwn.x + vec3(nmB.x, 0.0, nmB.y)*bwn.y + vec3(nmC.x, nmC.y, 0.0)*bwn.z) * (0.8 + 0.65 * lVm)',   // scrub is lumpier than rock
+          '   + (vec3(0.0, nmD.y, nmD.x)*bwn.x + vec3(nmE.x, nmE.y, 0.0)*bwn.z) * 0.7 * lRk',
           '   + (vec3(0.0, nfA.y, nfA.x)*bwn.x + vec3(nfB.x, 0.0, nfB.y)*bwn.y + vec3(nfC.x, nfC.y, 0.0)*bwn.z) * 0.6 * nk);',
           '#endif',
           'lwn = normalize(lwn + vec3(0.0, lRk * (0.55 * smoothstep(0.74, 0.97, lfb) - 0.45 * (1.0 - smoothstep(0.0, 0.2, lfb))), 0.0));',
           'normal = normalize((viewMatrix * vec4(lwn, 0.0)).xyz);'
         ].join('\n'));
     };
-    land.customProgramCacheKey = function () { return 'land7' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'land8' + (LOW ? 'l' : ''); };
     RP.mat.land = land;
   };
 

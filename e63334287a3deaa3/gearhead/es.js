@@ -5,6 +5,10 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // page, title card and HUD
+    'Next step': 'Siguiente paso', 'Buy now': 'Comprar ya', 'Menu: cars, dealer, contracts, awards, settings': 'Menú: autos, concesionario, contratos, premios, ajustes',
+    'Someone slacking? Tap them or walk up to them.': '¿Alguien flojeando? Tócalo o acércate.', 'Someone slacking? Click them or walk up to them.': '¿Alguien flojeando? Haz clic o acércate.',
+    'assistants +{p}%': 'ayudantes +{p}%', 'a {r}': 'un {r}', 'Need more people?': '¿Necesitas más gente?',
+    'Extra Hands: hire 1 more of every helper, past the max.': 'Manos extra: contrata 1 más de cada ayudante, por encima del máximo.', 'You have +{n}.': 'Tienes +{n}.',
     'Idle Garage Tycoon: a 3D garage town': 'Idle Garage Tycoon: un pueblo con taller en 3D',
     'Back to the Back Room': 'Volver al Back Room', 'Back': 'Volver', 'Play': 'Jugar', 'Continue': 'Continuar',
     'Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.': 'Empieza con un taller oxidado de dos puestos y un hatchback viejo. Conviértelo en un imperio de hiperdeportivos.',

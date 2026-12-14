@@ -5,9 +5,9 @@
  *             storage, better offline earnings, and one special per game.
  *   PRODUCTS  bought as often as wanted (a Roblox "developer product"): cash worth some minutes of the player's current
  *             income, and timed 2x boosts.
- * Prices are whole emeralds (`em`, the server charges em x 17 mangos: wallet.js MANGOS_PER_EMERALD) or, for the small
- * things, whole mangos (`mg`). Emeralds sell at 7 for $0.99 (wallet.js EMERALD_PACKS), so 1 emerald is about 14 cents and
- * a mango under 1 cent. Bigger cash products are better value on purpose.
+ * Prices are set in US dollars (`usd`, about half what Roblox tycoons charge for the same thing: see shop/PRICING.md) and
+ * converted at load to whole emeralds (`em`, from $0.99 up) or whole mangos (`mg`, below), at 7 emeralds (119 mangos) for
+ * $0.99, the smallest emerald pack (wallet.js EMERALD_PACKS). Bigger cash products are better value on purpose.
  * Every game also sells the same four SHARED passes: Extra Hands I, II and III (crew1-3: each lets the player hire one
  * more of every helper past the game's normal max, so a game's caps are max + TycoonShop.crew(perks)) and Mega Profits
  * (mega: another 2x on every sale, 4x with 2x Profits).
@@ -48,50 +48,60 @@
   // id: the perk name the game's core.setPerks() reads. ico: a key into ICONS below.
   var PASSES = {
     heartwood: [
-      { id: 'x2', name: '2x Profits', em: 25, ico: 'x2', desc: 'Every sale pays double, for good.' },
-      { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Money banks itself, and finished planks fly to you from a few steps away.' },
-      { id: 'speed', name: 'Faster Crews', em: 10, ico: 'speed', desc: 'Every worker, truck and machine works 50% faster.' },
-      { id: 'storage', name: 'Bigger Yards', em: 9, ico: 'box', desc: 'Carry twice as much, and every pile and helper holds double.' },
-      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
-      { id: 'tool', name: 'Golden Axe', em: 15, ico: 'axe', desc: 'Your own axe or saw hits twice as hard, and shines gold.' }
+      { id: 'x2', name: '2x Profits', usd: 2.79, ico: 'x2', desc: 'Every sale pays double, for good.' },
+      { id: 'auto', name: 'Auto-Collect', usd: 1.89, ico: 'auto', desc: 'Money banks itself, and finished planks fly to you from a few steps away.' },
+      { id: 'speed', name: 'Faster Crews', usd: 1.29, ico: 'speed', desc: 'Every worker, truck and machine works 50% faster.' },
+      { id: 'storage', name: 'Bigger Yards', usd: 0.99, ico: 'box', desc: 'Carry twice as much, and every pile and helper holds double.' },
+      { id: 'offline', name: 'Idle Pro', usd: 1.29, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
+      { id: 'tool', name: 'Golden Axe', usd: 1.59, ico: 'axe', desc: 'Your own axe or saw hits twice as hard, and shines gold.' }
     ],
     motherlode: [
-      { id: 'x2', name: '2x Profits', em: 25, ico: 'x2', desc: 'Every ore sale pays double, for good.' },
-      { id: 'auto', name: 'Auto-Run', em: 13, ico: 'auto', desc: 'Every shaft, the lift and the warehouse run themselves, no manager needed.' },
-      { id: 'speed', name: 'Faster Crews', em: 10, ico: 'speed', desc: 'Miners, haulers and the lift move 50% faster.' },
-      { id: 'storage', name: 'Deep Bins', em: 9, ico: 'box', desc: 'Every shaft bin and surface store holds twice as much.' },
-      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
-      { id: 'lift', name: 'Express Lift', em: 15, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage.' }
+      { id: 'x2', name: '2x Profits', usd: 2.79, ico: 'x2', desc: 'Every ore sale pays double, for good.' },
+      { id: 'auto', name: 'Auto-Run', usd: 1.89, ico: 'auto', desc: 'Every shaft, the lift and the warehouse run themselves, no manager needed.' },
+      { id: 'speed', name: 'Faster Crews', usd: 1.29, ico: 'speed', desc: 'Miners, haulers and the lift move 50% faster.' },
+      { id: 'storage', name: 'Deep Bins', usd: 0.99, ico: 'box', desc: 'Every shaft bin and surface store holds twice as much.' },
+      { id: 'offline', name: 'Idle Pro', usd: 1.29, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
+      { id: 'lift', name: 'Express Lift', usd: 1.59, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage.' }
     ],
     gearhead: [
-      { id: 'x2', name: '2x Profits', em: 25, ico: 'x2', desc: 'Every job and every sale pays double, for good.' },
-      { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Pay from finished jobs and sales goes straight into your cash.' },
-      { id: 'speed', name: 'Turbo Crew', em: 10, ico: 'speed', desc: 'Every employee works 50% faster.' },
-      { id: 'vip', name: 'VIP', em: 30, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, and you get a gold VIP tag.' },
-      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
-      { id: 'car', name: 'Founder’s Car', em: 35, ico: 'car', desc: 'An exclusive black-and-gold car of your own to drive. Never sold.' }
+      { id: 'x2', name: '2x Profits', usd: 2.79, ico: 'x2', desc: 'Every job and every sale pays double, for good.' },
+      { id: 'auto', name: 'Auto-Collect', usd: 1.89, ico: 'auto', desc: 'Pay from finished jobs and sales goes straight into your cash.' },
+      { id: 'speed', name: 'Turbo Crew', usd: 1.29, ico: 'speed', desc: 'Every employee works 50% faster.' },
+      { id: 'vip', name: 'VIP', usd: 2.39, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, and you get a gold VIP tag.' },
+      { id: 'offline', name: 'Idle Pro', usd: 1.29, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
+      { id: 'car', name: 'Founder’s Car', usd: 3.19, ico: 'car', desc: 'An exclusive black-and-gold car of your own to drive. Never sold.' }
     ]
   };
   // The same products in every game. cash: minutes of the player's current income; boost: [multiplier, seconds].
-  // Sold in every game, after its own six. crew1-3 cost mangos: small, so players top up their crew a little at a time.
+  // Sold in every game, after its own six. Extra Hands are cheap, so players top up their crew a little at a time.
   var SHARED = [
-    { id: 'crew1', name: 'Extra Hands I', mg: 60, ico: 'crew', desc: 'Hire 1 more of every helper, past the usual max.' },
-    { id: 'crew2', name: 'Extra Hands II', mg: 120, ico: 'crew', desc: 'Hire 1 more of every helper again.' },
-    { id: 'crew3', name: 'Extra Hands III', mg: 200, ico: 'crew', desc: 'One more of every helper on top of that.' },
-    { id: 'mega', name: 'Mega Profits', em: 40, ico: 'x2', desc: 'Another 2x on every sale. With 2x Profits, that is 4x.' }
+    { id: 'crew1', name: 'Extra Hands I', usd: 0.59, ico: 'crew', desc: 'Hire 1 more of every helper, past the usual max.' },
+    { id: 'crew2', name: 'Extra Hands II', usd: 0.89, ico: 'crew', desc: 'Hire 1 more of every helper again.' },
+    { id: 'crew3', name: 'Extra Hands III', usd: 1.29, ico: 'crew', desc: 'One more of every helper on top of that.' },
+    { id: 'mega', name: 'Mega Profits', usd: 4.99, ico: 'x2', desc: 'Another 2x on every sale. With 2x Profits, that is 4x.' }
   ];
   Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED); });
 
   var PRODUCTS = [
-    { id: 'cash5', name: 'Cash Bag', mg: 8, ico: 'cash', cash: 5, desc: '5 minutes of your income, now.' },
-    { id: 'cash15', name: 'Cash Crate', em: 2, ico: 'cash', cash: 15, desc: '15 minutes of your income, now.' },
-    { id: 'cash60', name: 'Cash Truck', em: 6, ico: 'cash', cash: 60, desc: 'An hour of your income, now.' },
-    { id: 'cash240', name: 'Cash Vault', em: 18, ico: 'cash', cash: 240, desc: 'Four hours of your income, now. The best value.' },
-    { id: 'boost10', name: '2x Boost: 10 minutes', mg: 10, ico: 'bolt', boost: [2, 600], desc: 'All income doubled for 10 minutes.' },
-    { id: 'boost30', name: '2x Boost: 30 minutes', em: 3, ico: 'bolt', boost: [2, 1800], desc: 'All income doubled for 30 minutes. Stacks with 2x Profits.' },
-    { id: 'boost120', name: '2x Boost: 2 hours', em: 9, ico: 'bolt', boost: [2, 7200], desc: 'All income doubled for 2 hours. Stacks with 2x Profits.' }
+    { id: 'cash5', name: 'Cash Bag', usd: 0.15, ico: 'cash', cash: 5, desc: '5 minutes of your income, now.' },
+    { id: 'cash15', name: 'Cash Crate', usd: 0.49, ico: 'cash', cash: 15, desc: '15 minutes of your income, now.' },
+    { id: 'cash60', name: 'Cash Truck', usd: 1.49, ico: 'cash', cash: 60, desc: 'An hour of your income, now.' },
+    { id: 'cash240', name: 'Cash Vault', usd: 3.99, ico: 'cash', cash: 240, desc: 'Four hours of your income, now. The best value.' },
+    { id: 'boost10', name: '2x Boost: 10 minutes', usd: 0.29, ico: 'bolt', boost: [2, 600], desc: 'All income doubled for 10 minutes.' },
+    { id: 'boost30', name: '2x Boost: 30 minutes', usd: 0.59, ico: 'bolt', boost: [2, 1800], desc: 'All income doubled for 30 minutes. Stacks with 2x Profits.' },
+    { id: 'boost120', name: '2x Boost: 2 hours', usd: 1.49, ico: 'bolt', boost: [2, 7200], desc: 'All income doubled for 2 hours. Stacks with 2x Profits.' }
   ];
-  var CATALOG = { MPE: MPE, GAMES: GAMES, PASSES: PASSES, PRODUCTS: PRODUCTS };
+  // Prices are set in US dollars (usd) and turned into mangos the same way as wallet.js and cosmetics.js (see there);
+  // each item then gets em (whole emeralds) or mg (whole mangos, under $0.99) for the server catalogue and the buttons.
+  function usdToMangos(usd) {
+    if (!(usd > 0)) return 0;
+    if (usd >= 0.99) return Math.round(usd * 7 / 0.99) * 17;
+    return Math.max(1, Math.round(usd * 119 / 0.99));
+  }
+  function priced(it) { var m = usdToMangos(it.usd); if (m % MPE === 0 && it.usd >= 0.99) it.em = m / MPE; else it.mg = m; }
+  Object.keys(PASSES).forEach(function (g) { PASSES[g].forEach(priced); });
+  PRODUCTS.forEach(priced);
+  var CATALOG = { usdToMangos: usdToMangos, MPE: MPE, GAMES: GAMES, PASSES: PASSES, PRODUCTS: PRODUCTS };
 
   var api = window.TycoonShop = { CATALOG: CATALOG };
   if (!window.document || !document.createElement || !window.localStorage || /^build$/.test((window.location || {}).hostname)) return;   // server-data.js reads CATALOG only

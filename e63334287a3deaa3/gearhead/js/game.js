@@ -134,8 +134,12 @@
   try { setShop(window.TycoonShop && TycoonShop.available && TycoonShop.available()); } catch (e) {}
   document.addEventListener('tycoon:shopstate', function (e) { setShop(e.detail && e.detail.available); });
   function openShop(section) { try { if (window.TycoonShop && TycoonShop.open) TycoonShop.open(section); } catch (e) {} }
-  $('pCash').addEventListener('click', function () { openShop('cash'); });
-  $('pCash').addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); openShop('cash'); });
+  // the button under the prompt when you stand on a pad you can't afford: Buy now (the cash pack that covers it, then the
+  // pad is built), or Get cash when no pack is big enough
+  var pcPad = null;
+  function pCashGo() { var id = pcPad; if (id && offerFor('pad', id)) quickBuy('pad', id, function () { if (core.padState(id) === 'open') buyNow(id); }); else openShop('cash'); }
+  $('pCash').addEventListener('click', pCashGo);
+  $('pCash').addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); pCashGo(); });
 
   // ---------- input
   var keys = {}, mouse = { down: false, x: 0, y: 0, moved: 0 }, cam = { yaw: P.yaw + Math.PI, pitch: 0.42, dist: 10, idle: 0 }, ePressed = false, eHeld = false;
@@ -378,6 +382,7 @@
     if (txt) { pr.hidden = false; if (pTxtLast !== txt) { $('pTxt').innerHTML = txt; pTxtLast = txt; } $('pBar').hidden = prog < 0; if (prog >= 0) $('pFill').style.width = Math.min(100, prog * 100) + '%'; }
     else pr.hidden = true;
     $('pCash').hidden = !(txt && short && shopOn);
+    if (!$('pCash').hidden) { pcPad = act.id; var po = offerFor('pad', act.id), pl = po ? tr('Buy now') + ' ' + po.price : tr('Get cash'); if ($('pCash').textContent !== pl) $('pCash').textContent = pl; } else pcPad = null;
     $('pAdW').hidden = !(txt && short);   // the Free cash ad button inside shows only while an ad is ready
     document.body.classList.toggle('canact', !!act && act.kind === 'race');
   }
@@ -388,7 +393,7 @@
   }
   function tryBuy(id) {
     var p = PAD[id], cost = core.padCost(id);
-    if (S.cash < cost) { Au.sfx('deny'); toast(tr('You need {m} more for the {p}', { m: money(cost - S.cash), p: tr(p.name) })); return; }
+    if (S.cash < cost) { Au.sfx('deny'); if (!offerFor('pad', id)) toast(tr('You need {m} more for the {p}', { m: money(cost - S.cash), p: tr(p.name) })); return; }   // with Buy now under the prompt, no toast
     if (p.big) {
       confirmDlg(tr('Build the {p}?', { p: tr(p.name) }), esc(tr(p.desc)) + '<br><br><b>' + money(cost) + '</b>', tr('Build it'), function () { buyNow(id); });
       return;
@@ -452,13 +457,16 @@
 
   // ---------- toasts, floating money, HUD
   function toast(msg, cls) {
+    var box = $('toasts');
+    for (var i = 0; i < box.children.length; i++) if (box.children[i].textContent === msg) return;   // the same words already showing
     var t = document.createElement('div'); t.className = 'toast' + (cls ? ' ' + cls : ''); t.textContent = msg;
-    var box = $('toasts'); box.appendChild(t); while (box.children.length > 3) box.removeChild(box.firstChild);
+    box.appendChild(t); while (box.children.length > 2) box.removeChild(box.firstChild);
     setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = 0; setTimeout(function () { t.remove(); }, 420); }, 2600);
   }
   var floats = [], fv = new THREE.Vector3();
   // cls: true or 'gold' for staff/till money, 'big' for your own pay, 'lucky' for a lucky tip
   function floatText(text, x, y, z, cls) {
+    if ((cls === true || cls === 'crew') && (floats.length >= 5 || (P.x - x) * (P.x - x) + (P.z - z) * (P.z - z) > 26 * 26)) return;
     var el = document.createElement('div'); el.className = 'float' + (cls === true ? ' gold' : cls ? ' ' + cls : ''); el.textContent = text; $('floats').appendChild(el);
     var life = cls === 'big' || cls === 'lucky' ? 1.8 : 1.4;
     floats.push({ el: el, x: x, y: y, z: z, t: 0, life: life }); if (floats.length > 14) { floats[0].el.remove(); floats.shift(); }
@@ -514,32 +522,30 @@
     hudT -= dt; if (hudT > 0) return; hudT = 0.12;
     $('rate').textContent = '+' + money(core.rate) + '/s';
     var lv = core.repLevel(), a = D.REP_LEVELS[lv - 1], b = D.REP_LEVELS[lv];
-    $('repName').textContent = tr(D.REP_NAMES[lv - 1]); $('repLvl').textContent = tr('Lv {n}', { n: lv });
+    var rn = tr(D.REP_NAMES[lv - 1]); if ($('repName').textContent !== rn) { $('repName').textContent = rn; $('cash').title = tr('Reputation level {n}: {name}', { n: lv, name: rn }); } $('repLvl').textContent = tr('Lv {n}', { n: lv });
     $('repBar').style.width = (b ? Math.min(100, (S.rep - a) / (b - a) * 100) : 100) + '%';
     var tl = S.till > 0.5 && !core.perks.auto; $('till').hidden = !tl; if (tl) $('tillN').textContent = money(S.till);
     var bs = core.activeBoosts(), bh = bs.map(function (x) { return '<div class="chip boost">x' + T.fmt(x.mult) + ' <b>' + T.time(x.left) + '</b></div>'; }).join('');
     if ($('boosts').innerHTML !== bh) $('boosts').innerHTML = bh;
-    $('loc').textContent = tr(world.district(P.x, P.z));
     // keep the objective card clear of the menu buttons, whatever the language and width
     var ho = $('hObj'), mr = $('hTR').getBoundingClientRect(), orr = ho.getBoundingClientRect();
     if (orr.top < mr.bottom && orr.bottom > mr.top) { var mw = Math.max(150, Math.min(460, 2 * (mr.left - 12 - innerWidth / 2))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; }
     else if (ho.style.maxWidth) ho.style.maxWidth = '';
     if (S.obj !== lastObj && !objBusy) { lastObj = S.obj; drawObjectives(); }
+    // one card up top: the next objective, and once they are all done, the next building to save for
+    var allDone = S.obj >= D.OBJECTIVES.length && !objBusy; $('obj').hidden = allDone; $('goal').hidden = !allDone;
     var g = core.nextGoal(), gt = !g ? tr('Everything built!') : g.open ? tr('Next: {p}', { p: tr(g.name) }) : tr('Next: {p} (reputation level {n})', { p: tr(g.name), n: g.lvl });
     if ($('goalX').textContent !== gt) $('goalX').textContent = gt;
     $('goalP').textContent = Math.floor((g ? g.pct : 1) * 100) + '%'; $('goalBar').style.width = ((g ? g.pct : 1) * 100) + '%';
     $('goal').classList.toggle('full', !!g && g.open && S.cash >= core.padCost(g.id));
-    var mb = tr('Built {a} / {b}', { a: '<b>' + core.builtCount() + '</b>', b: D.PADS.length }), mc = tr('Cars {a} / {b}', { a: '<b>' + core.carCount() + '</b>', b: core.carTotal });
-    if ($('mBuilt').innerHTML !== mb) $('mBuilt').innerHTML = mb; if ($('mCars').innerHTML !== mc) $('mCars').innerHTML = mc;
-    var hn = core.helpers().length, sn = core.slackers().length, mw = hn ? tr('Crew {a} / {b}', { a: '<b>' + (hn - sn) + '</b>', b: hn }) : '';
-    if ($('mCrew').innerHTML !== mw) $('mCrew').innerHTML = mw; $('mCrew').classList.toggle('lazy', sn > 0);
     var x2 = bs.filter(function (x) { return x.mult >= 2; }).reduce(function (m, x) { return Math.max(m, x.left); }, 0), bt = x2 > 0 ? T.time(x2) : '';
     if ($('mBoostT').textContent !== bt) $('mBoostT').textContent = bt;
     guide();
     // menu dots: something to buy in Business, a contract to pick
     var canHire = D.STAFF.some(function (r) { return S.staff[r.id] < core.staffCap(r.id) && S.cash >= core.hireCost(r.id); }) || core.slackers().length > 0;
-    document.querySelectorAll('[data-tab="staff"].mb,#mAll').forEach(function (e) { e.classList.toggle('alert', canHire); });
-    document.querySelector('.mb[data-tab="con"]').classList.toggle('alert', S.contracts.active.length === 0 && S.contracts.offer.length > 0 && S.stats.serve >= 5);
+    var conNew = S.contracts.active.length === 0 && S.contracts.offer.length > 0 && S.stats.serve >= 5;
+    document.querySelector('.mb[data-tab="staff"]').classList.toggle('alert', canHire);
+    $('mAll').classList.toggle('alert', conNew || (canHire && innerWidth <= 700));
     if (P.mode === 'drive') { $('speedo').hidden = false; $('spN').textContent = Math.round(Math.abs(CARX.s.speed) * 3.6); $('spG').textContent = tr('KM/H') + ' · ' + (CARX.s.speed < -0.5 ? 'R' : CARX.s.gear); } else $('speedo').hidden = true;
     if (dirtyPanel && !$('panel').hidden && hudT <= 0.12) renderPanel();
   }
@@ -547,7 +553,7 @@
   var objBusy = false;
   function drawObjectives() {
     var h = '';
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 1; i++) {
       var o = D.OBJECTIVES[S.obj + i]; if (!o) { if (!i) h = '<div class="o"><i>★</i><span>' + esc(tr('Everything done. Keep growing, or found a new company.')) + '</span></div>'; break; }
       h += '<div class="o' + (i ? ' up' : ' cur') + '"><i></i><span>' + esc(tr(o.text)) + '</span>' + (o.cash ? '<b>+' + money(o.cash) + '</b>' : '') + '</div>';
     }
@@ -613,7 +619,7 @@
       }
       if (e.t === 'gift' && !e.id) { world.showGift(e.spot); toast(tr('A gift box dropped on the lot!'), 'pink'); Au.sfx('pop'); }
       if (e.t === 'giftgone') world.showGift(null);
-      if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
+      if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); if (e.me) toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
       if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); coinsFromEl($('toasts'), 10); dirtyPanel = true; }
       if (e.t === 'obj') objDone(e);
       if (e.t === 'ach') { var a = D.ACHIEVEMENTS.filter(function (x) { return x.id === e.id; })[0]; toast(tr('Achievement: {a}', { a: tr(a.name) }), 'gold'); }
@@ -654,8 +660,16 @@
   $('panel').addEventListener('click', function (e) { if (e.target === $('panel')) closePanel(); });
   document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { openPanel(b.getAttribute('data-tab')); }); });
   $('mAll').onclick = function () { openPanel(tab); };
+  // tabs for parts of the business you don't have yet stay out of the way until you build them
+  var TAB_OPEN = {
+    deal: function () { return core.has('show') || S.stock.length > 0; }, resto: function () { return core.has('resto'); }, cust: function () { return core.has('custom'); },
+    con: function () { return S.stats.serve >= 5 || S.contracts.active.length > 0; }, found: function () { return S.fp > 0 || S.stats.prestige > 0 || S.cycle >= 2e5; }
+  };
+  function tabOpen(t) { return !TAB_OPEN[t] || TAB_OPEN[t](); }
   function renderPanel() {
     dirtyPanel = false;
+    document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.hidden = !tabOpen(b.getAttribute('data-tab')); });
+    if (!tabOpen(tab)) tab = 'biz';
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
     var body = $('pBody'), y = body.scrollTop;
     body.innerHTML = TABS[tab]();
@@ -678,7 +692,7 @@
   }
   function renderBiz() {
     var h = '<div class="sec"><h3>' + tr('Your business') + ' <small>' + tr('{b} bays · {q} can wait · {r} customers a minute', { b: core.bays(), q: core.queueCap(), r: (core.arrivalRate() * 60).toFixed(1) }) + '</small></h3>';
-    h += '<div class="row"><div class="grow"><div class="nm">' + tr('Income') + ': ' + money(core.rate) + '/s</div><div class="ds">' + tr('Lifetime earnings') + ': ' + money(S.life) + ' · ' + tr('Cars serviced') + ': ' + T.fmt(S.stats.serve) + '</div></div></div></div>';
+    h += '<div class="row"><div class="grow"><div class="nm">' + tr('Income') + ': ' + money(core.rate) + '/s · ' + tr('Reputation level {n}: {name}', { n: core.repLevel(), name: tr(D.REP_NAMES[core.repLevel() - 1]) }) + '</div><div class="ds">' + tr('Built {a} / {b}', { a: core.builtCount(), b: D.PADS.length }) + ' · ' + tr('Cars {a} / {b}', { a: core.carCount(), b: core.carTotal }) + ' · ' + tr('Cars serviced') + ': ' + T.fmt(S.stats.serve) + ' · ' + tr('Lifetime earnings') + ': ' + money(S.life) + '</div></div></div></div>';
     var crew = core.helpers().length, slk = core.slackers().length;
     h += '<div class="sec"><h3>' + tr('Staff') + ' <small>' + tr('{n} helpers', { n: crew }) + (slk ? ' · <b class="red">' + tr('{n} slacking', { n: slk }) + '</b>' : '') + '</small></h3>';
     h += '<div class="row"><div class="grow"><div class="ds">' + tr('Hire helpers, train them and see what they are doing in the Staff panel.') + '</div></div>' + btn(tr('Staff'), 'tab', 'staff', null, 'green') + '</div>';
@@ -687,7 +701,9 @@
       var open = !u.need || core.has(u.need), L0 = S.up[u.id] || 0;
       if (!open) { h += '<div class="row"><div class="grow"><div class="nm">' + tr(u.name) + '</div><div class="ds">' + tr('Opens with the {p}', { p: tr(PAD[u.need].name) }) + '</div></div></div>'; return; }
       var q = core.upgradeQuote(u.id, buyMode);
-      h += '<div class="row"><div class="grow"><div class="nm">' + tr(u.name) + ' · ' + tr('level {n}', { n: L0 }) + '</div><div class="ds">' + tr(u.what) + ' x' + core.upMult(u.id).toFixed(2) + (q.next ? ' · ' + tr('x2 at level {n}', { n: q.next }) : '') + '</div></div>' + (q.n ? btn('+' + q.n + ' · ' + money(q.cost), 'up', u.id, null, '', S.cash < q.cost) : '<span class="ds">' + tr('Max') + '</span>') + '</div>';
+      var qq = q.n ? q : core.upgradeQuote(u.id, 1), maxed = L0 >= u.max;
+      h += '<div class="row' + (qFocusIs('up', u.id) ? ' focus' : '') + '"><div class="grow"><div class="nm">' + tr(u.name) + ' · ' + tr('level {n}', { n: L0 }) + '</div><div class="ds">' + tr(u.what) + ' x' + core.upMult(u.id).toFixed(2) + (q.next ? ' · ' + tr('x2 at level {n}', { n: q.next }) : '') + '</div></div><div class="acts col">' +
+        (maxed ? '<span class="maxed">' + tr('Max') + '</span>' : q.n ? buyBtn('+' + q.n + ' · ' + money(q.cost), 'up', u.id, '', q.cost) : buyBtn('+1 · ' + money(qq.cost), 'up', u.id, '', qq.cost)) + quickBtn('up', u.id) + '</div></div>';
     });
     return h + '</div>';
   }
@@ -718,10 +734,38 @@
     return t;
   }
   var STAFF_NAME = {}; D.STAFF.forEach(function (s) { STAFF_NAME[s.id] = s.name; });
+  // INSTANT BUY in the panels: tapping a hire, training or upgrade you can't afford yet makes it the focused one, and
+  // (while the shop is open to this player) it gets one small "Buy now" button with the cash pack that covers it.
+  var qFocus = null;
+  function qFocusIs(kind, id) { return !!qFocus && qFocus.kind === kind && qFocus.id === id; }
+  function quoteOf(kind, id) {
+    if (kind === 'hire') return { cost: core.hireCost(id), label: tr('a {r}', { r: tr(STAFF_NAME[id]).toLowerCase() }) };
+    if (kind === 'train') return { cost: core.trainCost(id), label: tr('Train {r}', { r: tr(STAFF_NAME[id]) }) };
+    if (kind === 'up') { var mode = buyMode === 'max' || buyMode === 'next' ? 1 : buyMode, q = core.upgradeQuote(id, mode); return { cost: q.cost, mode: mode, label: tr(D.UPGRADES.filter(function (u) { return u.id === id; })[0].name) }; }
+    if (kind === 'pad') return { cost: core.padCost(id), label: tr(PAD[id].name) };
+    return null;
+  }
+  function offerFor(kind, id) {
+    if (!shopOn || !window.TycoonShop || !TycoonShop.quickOffer) return null;
+    var q = quoteOf(kind, id); if (!q || S.cash >= q.cost) return null;
+    try { return TycoonShop.quickOffer(q.cost - S.cash); } catch (e) { return null; }
+  }
+  // a buy button: dimmed but still tappable when you're short, so a tap can offer Buy now; plain disabled otherwise
+  function buyBtn(label, act, id, cls, cost) { var short = S.cash < cost; return btn(label, act, id, null, (cls || '') + (short ? ' dim' : ''), short && !shopOn); }
+  function quickBtn(kind, id) { if (!qFocusIs(kind, id)) return ''; var o = offerFor(kind, id); return o ? btn(tr('Buy now') + ' ' + o.price, 'qbuy', kind, id, 'buynow') : ''; }
+  function nextCrew() { return ['crew1', 'crew2', 'crew3'].filter(function (k) { return !core.perks[k]; })[0] || null; }
+  function crewBtn() { var k = shopOn && nextCrew(); return k && window.TycoonShop ? btn('+1 ' + TycoonShop.price(k), 'crew', k, null, 'crew') : ''; }
+  function quickBuy(kind, id, done) {
+    var q = quoteOf(kind, id); if (!q || S.cash >= q.cost) { done(); return; }
+    try { if (!TycoonShop.quickBuy(q.cost - S.cash, q.label, done)) openShop('cash'); } catch (e) { openShop('cash'); }
+  }
   function renderStaff() {
     var hs = core.helpers(), sl = core.slackers();
     var h = '<div class="sec"><h3>' + tr('Your crew') + ' <small>' + tr('{n} at work', { n: hs.length - sl.length }) + (sl.length ? ' · <b class="red">' + tr('{n} slacking', { n: sl.length }) + '</b>' : '') + '</small></h3>';
-    h += '<p class="note">' + tr('Helpers slack off now and then: a nap, their phone, a lean on a car. Walk up to them or tap them and they get back to work twice as fast for a few seconds.') + (core.has('breakroom') ? ' ' + tr('The break room keeps breaks short and rare.') : '') + (core.perks.speed ? ' ' + tr('Speed Pass: half as much slacking.') : '') + '</p>';
+    h += '<p class="note">' + tr(touchUI() ? 'Someone slacking? Tap them or walk up to them.' : 'Someone slacking? Click them or walk up to them.') + '</p>';
+    // one offer for more people, once any role is at its max: Extra Hands adds one to every role
+    var anyFull = D.STAFF.some(function (st) { var cp = core.staffCap(st.id); return cp > 0 && (S.staff[st.id] || 0) >= cp; });
+    if (anyFull && crewBtn()) h += '<div class="row staff extra"><div class="ic">👥</div><div class="grow"><div class="nm">' + tr('Need more people?') + '</div><div class="ds">' + tr('Extra Hands: hire 1 more of every helper, past the max.') + (core.crewExtra() ? ' ' + tr('You have +{n}.', { n: core.crewExtra() }) : '') + '</div></div><div class="acts col">' + crewBtn() + '</div></div>';
     D.STAFF.forEach(function (st) {
       var id = st.id, cap = core.staffCap(id), n = S.staff[id] || 0, pad = PAD[ROLE_PAD[id]];
       if (!cap && !n) {
@@ -729,10 +773,14 @@
         return;
       }
       var cost = core.hireCost(id), full = n >= cap, L0 = core.trainLevel(id), tc = core.trainCost(id), maxed = L0 >= D.TRAIN.max;
-      h += '<div class="row staff"><div class="ic">' + ROLE_ICON[id] + '</div><div class="grow"><div class="nm">' + tr(st.name) + ' · ' + n + '/' + cap + (L0 ? ' <span class="lv">' + tr('Lv {n}', { n: L0 }) + ' · x' + core.trainMult(id).toFixed(2) + '</span>' : '') + '</div>' +
-        '<div class="ds">' + tr(ROLE_DESC[id]) + '</div><div class="ds doing">' + roleDoing(id) + '</div></div><div class="acts">' +
-        (full ? '<span class="ds">' + tr('Full') + '</span>' : btn(tr('Hire') + ' ' + money(cost), 'hire', id, null, 'green', S.cash < cost)) +
-        (n ? (maxed ? '<span class="ds">' + tr('Max') + '</span>' : btn(tr('Train') + ' ' + money(tc), 'train', id, null, '', S.cash < tc)) : '') + '</div></div>';
+      var doing = n ? roleDoing(id) : tr(ROLE_DESC[id]);
+      if (id === 'mechanic' && core.mechAssist() > 1) doing += ' · ' + tr('assistants +{p}%', { p: Math.round((core.mechAssist() - 1) * 100) });
+      h += '<div class="row staff' + (qFocusIs('hire', id) || qFocusIs('train', id) ? ' focus' : '') + '"><div class="ic">' + ROLE_ICON[id] + '</div><div class="grow"><div class="nm">' + tr(st.name) + ' <span class="cnt">' + n + '/' + cap + '</span>' + (L0 ? ' <span class="lv">' + tr('Lv {n}', { n: L0 }) + '</span>' : '') + '</div>' +
+        '<div class="ds doing">' + doing + '</div></div><div class="acts col">';
+      if (!full) h += buyBtn(tr('Hire') + ' ' + money(cost), 'hire', id, 'green', cost);
+      else h += '<span class="maxed">' + tr('Max') + '</span>';
+      if (n) h += maxed ? '' : buyBtn(tr('Train') + ' ' + money(tc), 'train', id, '', tc);
+      h += quickBtn('hire', id) + quickBtn('train', id) + '</div></div>';
     });
     if (S.staff.foreman > 0 || S.staff.restorer > 0) {
       h += '</div><div class="sec"><h3>' + tr('Automation') + '</h3>';
@@ -883,7 +931,9 @@
     var r = null;
     if (a === 'mode') buyMode = isNaN(+x) ? x : +x;
     if (a === 'hire') { r = core.hire(x); if (r.ok) { Au.sfx('build'); toast(tr('Hired a {r}', { r: tr(D.STAFF.filter(function (s) { return s.id === x; })[0].name.toLowerCase()) })); } }
-    if (a === 'up') { r = core.upgrade(x, buyMode); if (r.ok) Au.sfx('click'); }
+    if (a === 'up') { r = core.upgrade(x, core.upgradeQuote(x, buyMode).n ? buyMode : 1); if (r.ok) Au.sfx('click'); }   // Max with too little cash: try one level
+    if (a === 'qbuy') { var kd = x, idd = y; quickBuy(kd, idd, function () { qFocus = null; doPanel(kd, idd); if ($('panel').hidden) openPanel(tab); }); return; }
+    if (a === 'crew') { openShop('crew'); return; }
     if (a === 'tab') { tab = x; Au.sfx('click'); }
     if (a === 'train') { r = core.train(x); if (r.ok) { Au.sfx('done'); toast(tr('{r} trained to level {n}', { r: tr(STAFF_NAME[x]), n: core.trainLevel(x) }), 'green'); } }
     if (a === 'auto') core.setAuto(x, x === 'budget' ? +y : y === 'true');
@@ -905,7 +955,11 @@
     if (a === 'exp') { var code = store.exportText(S); $('sCode').value = code; try { navigator.clipboard.writeText(code); toast(tr('Save code copied')); } catch (e) {} return; }
     if (a === 'imp') { var o = store.importText($('sCode').value); if (!o) { toast(tr('That code did not work')); return; } confirmDlg(tr('Load this save?'), tr('It replaces the game in this browser.'), tr('Load it'), function () { store.save(GH.sanitize(o)); location.reload(); }); return; }
     if (a === 'reset') { confirmDlg(tr('Reset everything?'), tr('Your garage, cars, Founder Points and records are deleted from this browser. This cannot be undone.'), tr('Delete my save'), function () { resetting = true; store.wipe(); location.reload(); }, 'red'); return; }
-    if (r && !r.ok && r.why) { Au.sfx('deny'); toast(tr(r.why)); }
+    if (r && !r.ok && r.why) {
+      Au.sfx('deny');
+      if (r.why === 'Not enough cash' && (a === 'hire' || a === 'train' || a === 'up') && offerFor(a, x)) qFocus = { kind: a, id: x };   // offer Buy now on this one
+      else toast(tr(r.why));
+    } else if (r && r.ok) qFocus = null;
     save(); renderPanel();
   }
   var resetting = false;

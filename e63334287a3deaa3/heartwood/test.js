@@ -437,7 +437,8 @@ test('an older save (no tips, no stats.woken, old pad levels) loads with the new
   const c = fresh(); bot(c, 300); const o = JSON.parse(JSON.stringify(c.save()));
   delete o.tips; delete o.stats.woken; o.pads.jack1 = [9, 0];
   const d = fresh(); assert.ok(d.load(o));
-  assert.strictEqual(d.S.tips, 0); assert.strictEqual(d.S.stats.woken, 0); assert.strictEqual(d.padLv('jack1'), 3, 'clamped to the new max');
+  assert.strictEqual(d.S.tips, 0); assert.strictEqual(d.S.stats.woken, 0); assert.strictEqual(d.padLv('jack1'), 3 + D.EXTRA, 'clamped to the max with every Extra Hands pass');
+  assert.ok(!d.padVisible(d.PAD.jack1), 'and nothing more to hire');
   const s1 = JSON.stringify(d.save()), e = fresh(); e.load(JSON.parse(s1)); assert.strictEqual(JSON.stringify(e.save()), s1);
 });
 
@@ -564,6 +565,30 @@ test('passes: 2x Profits, Bigger Yards, Faster Crews, Golden Axe, Auto-Collect',
   c.S.sts.saw.out = [1, 1, 1]; put(c, D.STATIONS.saw.out[0], D.STATIONS.saw.out[1] + 3.5); run(c, 1);
   assert.strictEqual(c.S.p.stack.length, 3);
   c.setPerks({}); assert.ok(!c.perks.x2 && !c.perks.auto);
+});
+
+test('Mega Profits: another 2x on sales, 4x with 2x Profits; unknown perks are harmless', () => {
+  const c = fresh(), it = ['plank', 2], v0 = c.saleValue(it);
+  c.setPerks({ mega: true }); near(c.saleValue(it), v0 * 2);
+  c.setPerks({ mega: true, x2: true, nope: true, crew9: 5 }); near(c.saleValue(it), v0 * 4);
+  assert.strictEqual(c.perks.nope, undefined, 'no new keys from the shop');
+});
+
+test('helper caps: a normal max per hire, +1 for each Extra Hands pass; single posts stay one; never taken away', () => {
+  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry', 'forest', 'workshop']);
+  ['jack1', 'carry', 'fork', 'foreman'].forEach(id => { assert.strictEqual(c.padMax(id), c.PAD[id].max, id); assert.ok(c.canExtra(id), id); });
+  ['cashier', 'sawyer', 'crafter', 'saw', 'pack'].forEach(id => assert.ok(!c.canExtra(id), id));
+  c.S.pads.carry = { lv: c.PAD.carry.max, paid: 0 }; c.load(c.save());
+  assert.ok(!c.padVisible(c.PAD.carry), 'at the normal max: no more to hire'); assert.strictEqual(c.padCost('carry'), Infinity);
+  c.setPerks({ crew1: true }); assert.strictEqual(c.padMax('carry'), c.PAD.carry.max + 1); assert.strictEqual(c.crewExtra(), 1);
+  assert.ok(c.padVisible(c.PAD.carry) && isFinite(c.padCost('carry')), 'one more slot');
+  c.S.cash = 1e9; assert.ok(c.buyPad('carry')); assert.strictEqual(c.H.filter(h => h.role === 'carry').length, c.PAD.carry.max + 1);
+  assert.ok(!c.padVisible(c.PAD.carry), 'full again');
+  c.setPerks({ crew1: true, crew2: true, crew3: true }); assert.strictEqual(c.padMax('carry'), c.PAD.carry.max + 3); assert.strictEqual(c.padMax('cashier'), 1);
+  // losing the passes (another browser, signed out) never removes a helper
+  const o = c.save(), d = fresh(); d.load(o); d.setPerks({});
+  assert.strictEqual(d.padLv('carry'), c.PAD.carry.max + 1); assert.strictEqual(d.H.filter(h => h.role === 'carry').length, c.PAD.carry.max + 1);
+  assert.ok(!d.padVisible(d.PAD.carry));
 });
 
 test('hooks: addBoost, cashFor, grant, skipTime, redeem', () => {

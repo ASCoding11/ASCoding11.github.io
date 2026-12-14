@@ -13,20 +13,9 @@
   G.ents = []; G.guards = []; G.civilians = [];
 
   // ------------------------------------------------------------------ the mission runner
-  var Run = RP.Run = { stats: { takedowns: 0 }, pickups: [], interact: null };
+  var Run = RP.Run = { stats: { takedowns: 0 }, interact: null };
   Run.time = function () { var s = Math.round(G.time); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
   Run.pickup = function (kind, x, z, y) { return RP.Items.pickup(kind, x, z, y); };
-  Run._oldPickup = function (kind, x, z, y) {
-    y = y == null ? W.ground(x, z, 200).y : y;
-    var col = { health: '#d64b3c', armour: '#3c7bd6', ammo: '#c9a34a' }[kind];
-    var g = new T.Group();
-    var box = new T.Mesh(new T.BoxGeometry(0.42, 0.26, 0.3), new T.MeshStandardMaterial({ color: RP.col(kind === 'armour' ? '#26303c' : kind === 'health' ? '#f2efe6' : '#3f4a36'), roughness: 0.6 }));
-    box.position.y = 0.13; box.castShadow = true; g.add(box);
-    var mark = new T.Mesh(new T.BoxGeometry(0.2, 0.03, 0.2), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(3) })); mark.position.y = 0.28; g.add(mark);
-    var ring = new T.Mesh(new T.RingGeometry(0.42, 0.5, 24), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(2), transparent: true, opacity: 0.6, side: T.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; g.add(ring);
-    g.position.set(x, y, z); R.scene.add(g);
-    Run.pickups.push({ kind: kind, g: g, p: new T.Vector3(x, y, z), taken: false });
-  };
   Run.interactable = function (label, at, r, fn) { Run.interact = { label: label, p: new T.Vector3(at.x, at.y, at.z), r: r, fn: fn }; };
   // Things that happen a moment later (a grenade leaving the hand, the reload after the last round, the end of a
   // mission) run on the game's own clock: they wait while the game is paused or slowed, and a mission that starts
@@ -38,7 +27,7 @@
     later.length = 0;
     G.ents.forEach(function (e) { if (e.actor) e.actor.dispose(); });
     G.ents = []; G.guards = []; G.civilians = []; G.player = null;
-    Run.pickups.forEach(function (p) { R.scene.remove(p.g); }); Run.pickups = []; Run.interact = null; RP.Items.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
+    Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
     RP.Combat.projs.forEach(function (p) { R.scene.remove(p.m); }); RP.Combat.projs = []; RP.Combat.noises = [];
     RP.Rag.list = []; RP.FX.smokes = [];
   }
@@ -269,7 +258,7 @@
   }
   function tick(dt) {
     RP.In.update(dt);
-    RP.In._edges();
+    RP.In.edges();
     menuPad(dt);
     var p = G.player;
     if (G.running && p) {
@@ -354,7 +343,6 @@
     RP.Rag.update(dt);
     RP.Alert.step(dt);
     stepMission(dt);
-    RP.In.consumeAll && RP.In.consumeAll();
   }
   // frame-time readout (?fps) and the numbers the tests read
   var pf = { n: 0, t: 0, worst: 0 };
@@ -427,7 +415,7 @@
       origUpdate(dt);
       var f = RP._fake || {};
       // keep "pressed" edges working: merge into the action state
-      for (var k in f) if (f[k]) RP.In._now[k] = true;
+      for (var k in f) if (f[k]) RP.In.now[k] = true;
       if (RP._fakeMove) { RP.In.move.x = RP._fakeMove.x; RP.In.move.y = RP._fakeMove.y; }
     };
   }

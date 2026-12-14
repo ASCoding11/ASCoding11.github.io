@@ -101,6 +101,8 @@
     'Serving customers': 'Atendiendo clientes', 'Waiting: the shelf is full': 'Esperando: el estante está lleno',
 
     // rewarded ads (tycoon-ads.js)
+    'Collect!': '¡Recoge!', 'Level {l}!': '¡Nivel {l}!', '+1 helper': '+1 ayudante', 'Buy now': 'Comprar ya',
+    'YOUR GEAR': 'TUS HERRAMIENTAS', 'SHOP': 'TIENDA', 'CREW': 'CUADRILLA',
     'Free cash': 'Dinero gratis', '2x for 1 h': '2x por 1 h', 'AD': 'ANUNCIO', 'Watch ad: double it': 'Ver anuncio: duplícalo',
     'Watch an ad for free cash': 'Ver un anuncio para dinero gratis', 'Watch an ad: 2x for 1 hour': 'Ver un anuncio: 2x por 1 hora'
   });

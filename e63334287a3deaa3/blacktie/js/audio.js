@@ -201,7 +201,6 @@
     else if (kind === 'alert') { tone(d, t, 0.12, 600, 900, 'sawtooth', 0.12); }
     else if (kind === 'objective') { tone(d, t, 0.15, 523, 523, 'sine', 0.3); tone(d, t + 0.12, 0.15, 659, 659, 'sine', 0.3); tone(d, t + 0.24, 0.3, 784, 784, 'sine', 0.3); }
   };
-  A.heart = function (k) { if (!A.ok || k < 0.05) return; var t = ctx.currentTime, d = out(null, 0.5 * k); tone(d, t, 0.12, 60, 40, 'sine', 1); tone(d, t + 0.2, 0.12, 55, 38, 'sine', 0.8); };
   // ------------------------------------------------------------------ ambience: the sea, wind, cicadas by day
   var amb = {};
   function ambience() {

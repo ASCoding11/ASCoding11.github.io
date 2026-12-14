@@ -63,7 +63,9 @@
       var len = Math.hypot(x2 - x1, z2 - z1), p = new THREE.Mesh(new THREE.PlaneGeometry(len + w, w), pathM);
       p.rotation.x = -Math.PI / 2; p.rotation.z = Math.atan2(z2 - z1, x2 - x1) * -1; p.position.set((x1 + x2) / 2, 0.008, (z1 + z2) / 2); p.receiveShadow = true; scene.add(p);
     }
-    path(-1.5, -3, 5.5, -3, 2.4); path(5.5, -3, 7.5, 2.6, 2.2); path(7.5, 2.6, 7.5, 7.2, 2.2); path(0, 5.5, 7.5, 7.2, 1.6); path(-3.5, 1, -1.5, -3, 1.6); path(0, 10, 0, 5.5, 1.4);
+    // the loop: trees -> sawmill (in, then out) -> the counter -> the cash, and the customers' road up from the bridge
+    path(-1.5, -3, 5.5, -3, 2.4); path(5.5, -3, 7.5, 2.6, 2.2); path(7.5, 2.6, 7.5, 7.2, 2.2); path(-4.6, 0.6, -1.5, -3, 1.6);
+    path(D.SHOP.spawn[0], 12.6, D.SHOP.road[0], D.SHOP.road[1], 1.5); path(-1.1, 2.6, 5.4, 2.6, 1.2);
     path(7, -3, 24, 2, 1.8); path(-12, 2, -24, 2, 1.6); path(-1.5, -6, -1.5, -24, 1.8);
 
     // scattered flowers, bushes, rocks (instanced; kept off the places you walk to)
@@ -73,6 +75,7 @@
     for (var sk in D.STATIONS) { var sd = D.STATIONS[sk]; keep.push([sd.in[0], sd.in[1], 2], [sd.out[0], sd.out[1], 2]); var bb = sd.body; keep.push([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 3.4]); }
     keep.push([D.MARKET.sell[0], D.MARKET.sell[1], 2], [D.MARKET.cash[0], D.MARKET.cash[1], 2], [10.6, 4.9, 3.8], [D.LEGACY.stone[0], D.LEGACY.stone[1], 2], [D.LEGACY.zone[0], D.LEGACY.zone[1], 2], [D.PLAYER.start[0], D.PLAYER.start[1], 2], [D.SPOTS.stand[0], D.SPOTS.stand[1], 2], [D.SHOP.counter[0], D.SHOP.counter[1], 2], [D.SHOP.stockAt[0], D.SHOP.stockAt[1], 1.4], [D.SPOTS.bench[0] + 0.9, D.SPOTS.bench[1] + 0.6, 2.4]);
     D.SHOP.slots.forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
+    for (var rz = 4; rz < 13; rz += 1.5) keep.push([D.SHOP.road[0], rz, 1.1]);
     function free(x, z) { for (var i = 0; i < keep.length; i++) { var k = keep[i]; if ((x - k[0]) * (x - k[0]) + (z - k[1]) * (z - k[1]) < k[2] * k[2]) return false; } return Math.abs(z - 14.6) > 2.3; }
     function scatter(geo, mat, n, seed, colors, sMin, sMax, y, area) {
       var r = rng(seed), m = new THREE.InstancedMesh(geo, mat, n), o = new THREE.Object3D(), c = new THREE.Color(), k = 0, tries = 0;
@@ -141,6 +144,31 @@
     });
 
     // ---------------------------------------------------------------- pads
+    // pads that belong together (grp in data.js: your gear, the shop's upgrades, the crew's) stand on a light plaza with
+    // its name painted on the ground, shown once one of its pads is there
+    var GRP_NAME = { gear: 'YOUR GEAR', shop: 'SHOP', crew: 'CREW' }, GRP = {};
+    function tr(en) { try { return window.BackRoomLang ? BackRoomLang.t(en) : en; } catch (e) { return en; } }
+    function wordTex(txt) {
+      var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; var x = cv.getContext('2d');
+      x.font = '700 64px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+      x.lineWidth = 14; x.strokeStyle = 'rgba(31,42,68,.55)'; x.strokeText(txt, 256, 50); x.fillStyle = '#ffffff'; x.fillText(txt, 256, 50);
+      var t = new THREE.CanvasTexture(cv); if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding; return t;
+    }
+    D.PADS.forEach(function (p) { if (!p.grp) return; var b = GRP[p.grp] || (GRP[p.grp] = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9, pads: [] }); b.pads.push(p); b.x0 = Math.min(b.x0, p.x); b.x1 = Math.max(b.x1, p.x); b.z0 = Math.min(b.z0, p.z); b.z1 = Math.max(b.z1, p.z); });
+    Object.keys(GRP).forEach(function (k) {
+      // the word sits where the pads' own price labels can't cover it: below the rows along the fence, and above the crew row
+      // (the gear row's labels would cover the gap between the two)
+      var up = k === 'crew', b = GRP[k], w = b.x1 - b.x0 + 2 * D.PADR + 0.9, cx = (b.x0 + b.x1) / 2;
+      var wz = up ? b.z0 - D.PADR - 1.95 : b.z1 + D.PADR + 0.42, top = Math.min(b.z0 - D.PADR - 0.45, wz - 0.45), bot = Math.max(b.z1 + D.PADR + 0.45, wz + 0.4);
+      var d = bot - top, cz = (top + bot) / 2;
+      var g = new THREE.Group();
+      var plaza = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.basic('#ffffff', { transparent: true, opacity: 0.28, depthWrite: false }));
+      plaza.rotation.x = -Math.PI / 2; plaza.position.set(cx, 0.012, cz); g.add(plaza);
+      var word = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 0.58), new THREE.MeshBasicMaterial({ map: wordTex(tr(GRP_NAME[k])), transparent: true, depthWrite: false }));
+      word.rotation.x = -Math.PI / 2; word.position.set(cx, 0.03, wz); g.add(word);
+      g.visible = false; scene.add(g); b.g = g; b.word = word; b.pop = 0;
+    });
+    document.addEventListener('backroom:lang', function () { Object.keys(GRP).forEach(function (k) { var m = GRP[k].word.material; if (m.map) m.map.dispose(); m.map = wordTex(tr(GRP_NAME[k])); m.needsUpdate = true; }); });
     var PD = {};
     D.PADS.forEach(function (p) {
       var g = M.padMesh(D.PADR); g.position.set(p.x, 0, p.z); g.visible = false; scene.add(g);
@@ -149,7 +177,7 @@
 
     // ---------------------------------------------------------------- people
     var LOOK = {
-      player: { shirt: '#e8453c', stripe: '#a82620', pants: '#3c6fd8', hat: '#ffb21f', cuff: '#ffffff' },
+      player: { shirt: '#e8453c', stripe: '#3a1414', pants: '#3c6fd8', hat: '#ffb21f', cuff: '#ffffff' },
       jack: { shirt: '#36c46b', stripe: '#1f8a49', pants: '#6a4a2c', hat: '#ffd23f', hatKind: 'hard', beard: '#3b2a1a', skin: '#e0a679' },
       carry: { shirt: '#3f8cff', stripe: '#2a62c4', pants: '#2b2d42', hat: '#ff9f1c', hatKind: 'cap', beard: '', skin: '#f6c9a0', axe: false },
       cashier: { shirt: '#b28dff', plaid: false, apron: '#ffffff', pants: '#2b2d42', hat: '#ff5d8f', hatKind: 'cap', beard: '', skin: '#c98d62', axe: false },
@@ -248,7 +276,8 @@
       scene.traverse(function (o) { if (o.material) o.material.needsUpdate = true; });
     };
     W.setGold = setGold;
-    var camW = 1, camH = 1, portrait = false;
+    var camW = 1, camH = 1, portrait = false, zoomK = 1;
+    W.setZoom = function (k) { zoomK = Math.max(0.15, Math.min(2, +k || 1)); };   // dev tools and close-up pictures
     W.resize = function (w, h) { camW = w; camH = h; portrait = h > w * 1.05; camera.aspect = w / h; camera.fov = portrait ? 46 : 38; camera.updateProjectionMatrix(); };
     var shakeA = 0;
     W.shake = function (a) { shakeA = Math.min(0.6, shakeA + a); };
@@ -381,9 +410,11 @@
         if (!live[id] && !cm.leaving) cm.leaving = true;   // left some other way (a reload)
         if (cm.leaving) {
           // walk back to the road with what they bought, then go
-          cm.t += dt; var to = D.SHOP.spawn, dx = to[0] + 1.5 - cm.x, dz = to[1] - cm.z, d = Math.hypot(dx, dz);
+          // back to the road first, then down it to the bridge
+          cm.t += dt; if (cm.z < D.SHOP.road[1] - 0.2 && !cm.onRoad) { var rdx = D.SHOP.road[0] + 0.6 - cm.x, rdz = D.SHOP.road[1] - cm.z; if (Math.hypot(rdx, rdz) < 0.3) cm.onRoad = true; }
+          var to = cm.onRoad || cm.z >= D.SHOP.road[1] - 0.2 ? [D.SHOP.spawn[0] + 0.6, D.SHOP.spawn[1]] : [D.SHOP.road[0] + 0.6, D.SHOP.road[1]], dx = to[0] - cm.x, dz = to[1] - cm.z, d = Math.hypot(dx, dz);
           if (cm.t > 0.35 && d > 0.2) { var sp = Math.min(d, 2.8 * dt); cm.x += dx / d * sp; cm.z += dz / d * sp; cm.walk = true; cm.wantYaw = Math.atan2(dx, dz); } else cm.walk = cm.t <= 0.35 ? false : cm.walk;
-          if (d < 0.3 || cm.t > 12) { scene.remove(cm.m); delete custs[id]; continue; }
+          if ((d < 0.3 && cm.z > 10) || cm.t > 14) { scene.remove(cm.m); delete custs[id]; continue; }
         } else {
           var ddx = cm.tx - cm.x, ddz = cm.tz - cm.z; cm.x = cm.tx; cm.z = cm.tz;
           cm.wantYaw = Math.hypot(ddx, ddz) > 1e-4 ? Math.atan2(ddx, ddz) : Math.PI / 2;   // in line they face the counter (+x)
@@ -570,6 +601,11 @@
       zStone.userData.fill.material.opacity = 0.25 + (core.legacyGain() >= 1 ? 0.35 * (0.5 + 0.5 * Math.sin(t * 5)) : 0);
 
       // pads
+      Object.keys(GRP).forEach(function (k) {
+        var b = GRP[k], on = b.pads.some(function (p) { return core.padVisible(p); });
+        if (on && !b.g.visible) b.pop = 0;
+        b.g.visible = on; if (on && b.pop < 1) { b.pop = Math.min(1, b.pop + dt * 2); b.g.children.forEach(function (c) { c.material.opacity = (c === b.word ? 1 : 0.28) * b.pop; }); }
+      });
       D.PADS.forEach(function (p) {
         var pd = PD[p.id], vis = core.padVisible(p);
         if (vis && !pd.vis) { pd.pop = 0; }
@@ -638,7 +674,7 @@
 
       // camera: above and behind you, a little further on a tall phone screen
       var zk = portrait ? 1 : Math.max(0.8, Math.min(1, camH / 600));   // a phone held sideways: come in closer
-      var cy = (portrait ? 25 : 20.5) * zk, cz = (portrait ? 19 : 17) * zk;
+      var cy = (portrait ? 25 : 20.5) * zk * zoomK, cz = (portrait ? 19 : 17) * zk * zoomK;
       var tx = pv.x, tz = pv.z - (portrait ? 0.5 : 1);
       camera.position.x += (tx - camera.position.x) * Math.min(1, dt * 6);
       camera.position.z += (tz + cz - camera.position.z) * Math.min(1, dt * 6);

@@ -43,58 +43,110 @@
   function rbox(w, h, d, c, x, y, z) { var m = mesh(G.box, mat(c), x, y, z); m.scale.set(w, h, d); return m; }
 
   // ---------------------------------------------------------------- people
-  // a chunky lumberjack. look: { shirt, pants, hat, skin, beard, hatKind: 'beanie' | 'cap' | 'hard' }
+  // a friendly, toy-like lumberjack: a big round head with clear eyes, rosy cheeks and a smile (or a tidy beard and
+  // moustache), a flannel shirt, jeans and round boots. look: { shirt, stripe (the plaid's dark lines; plaid: false for a
+  // plain shirt), pants, hat, cuff, skin, beard, hair, bun, apron, hatKind: 'beanie' | 'cap' | 'hard' | 'none', axe,
+  // clip, pack, noPack }. The pivots (hips, shoulders, head, the back where a stack sits) are what world.js animates.
+  var PLAID = {};
+  function plaidMat(base, line) {
+    var key = base + line;
+    if (PLAID[key]) return PLAID[key];
+    var cv = document.createElement('canvas'); cv.width = cv.height = 32; var x = cv.getContext('2d');
+    x.fillStyle = base; x.fillRect(0, 0, 32, 32);
+    x.globalAlpha = 0.55; x.fillStyle = line; x.fillRect(0, 10, 32, 7); x.fillRect(10, 0, 7, 32);
+    x.globalAlpha = 0.35; x.fillStyle = '#ffffff'; x.fillRect(0, 26, 32, 1.5); x.fillRect(26, 0, 1.5, 32);
+    var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); t.magFilter = THREE.NearestFilter;
+    if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding;
+    return (PLAID[key] = new THREE.MeshToonMaterial({ map: t, gradientMap: grad }));
+  }
+  var GP = { smile: new THREE.TorusGeometry(1, 0.26, 6, 14, Math.PI).rotateZ(Math.PI) }, CAPS = {};
+  // a capsule of radius r and straight length len (cached per size, so its round ends stay round)
+  function capsule(m, r, len, x, y, z) {
+    var k = r + ':' + len, geo = CAPS[k] || (CAPS[k] = THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(r, len, 4, 10) : new THREE.CylinderGeometry(r, r, len + 2 * r, 10));
+    return mesh(geo, m, x, y, z);
+  }
+  function darker(c, k) { var col = new THREE.Color(c); col.multiplyScalar(k); return '#' + col.getHexString(); }
   function person(look) {
     look = look || {};
     var g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    var shirt = look.shirt || '#e8453c', pants = look.pants || '#3c6fd8', skin = look.skin || '#f6c9a0', beard = look.beard || '#8a4b25';
-    // legs (pivot at the hip)
-    function leg(x) { var p = new THREE.Group(); p.position.set(x, 0.62, 0); var l = mesh(G.box, mat(pants), 0, -0.3, 0); l.scale.set(0.24, 0.6, 0.28); p.add(l); var b = mesh(G.box, mat('#5b3a22'), 0, -0.56, 0.05); b.scale.set(0.27, 0.16, 0.38); p.add(b); body.add(p); return p; }
-    var legL = leg(-0.15), legR = leg(0.15);
-    // torso, belly, belt, straps
-    var torso = mesh(G.sphLo, mat(shirt), 0, 1.02, 0); torso.scale.set(0.42, 0.46, 0.34); body.add(torso);
-    var belt = mesh(G.cyl8, mat('#4a2f1a'), 0, 0.74, 0); belt.scale.set(0.4, 0.09, 0.32); body.add(belt);
-    if (look.plaid !== false) { var st = mat(look.stripe || '#a82620'); [-0.16, 0.16].forEach(function (x) { var s = mesh(G.box, st, x, 1.05, 0.29); s.scale.set(0.06, 0.6, 0.06); body.add(s); }); }
-    if (look.apron) { var ap = mesh(G.box, mat(look.apron), 0, 0.95, 0.27); ap.scale.set(0.5, 0.55, 0.08); body.add(ap); }
-    // head
-    var head = new THREE.Group(); head.position.set(0, 1.62, 0); body.add(head);
-    var skull = mesh(G.sph, mat(skin), 0, 0, 0); skull.scale.set(0.34, 0.33, 0.32); head.add(skull);
-    var nose = mesh(G.sphLo, mat('#f0a87e'), 0, -0.02, 0.31); nose.scale.setScalar(0.08); head.add(nose);
-    var eyeM = basic('#26201a'); [-0.12, 0.12].forEach(function (x) { var e = mesh(G.sph, eyeM, x, 0.06, 0.29, false); e.scale.set(0.045, 0.06, 0.03); head.add(e); });
-    if (beard) { var bd = mesh(G.sphLo, mat(beard), 0, -0.17, 0.12); bd.scale.set(0.3, 0.22, 0.24); head.add(bd); }
+    var shirt = look.shirt || '#e8453c', pants = look.pants || '#3c6fd8', skin = look.skin || '#f6c9a0', beard = look.beard == null ? '#7a4524' : look.beard;
+    var shirtM = look.plaid === false ? mat(shirt) : plaidMat(shirt, look.stripe || '#2b1a1a'), pantsM = mat(pants), skinM = mat(skin), bootM = mat('#6b4426');
+    // legs (pivot at the hip): a rounded leg and a round boot
+    function leg(x) {
+      var p = new THREE.Group(); p.position.set(x, 0.62, 0);
+      p.add(capsule(pantsM, 0.125, 0.3, 0, -0.27, 0));
+      var b = mesh(G.sph, bootM, 0, -0.55, 0.05); b.scale.set(0.15, 0.11, 0.2); p.add(b);
+      body.add(p); return p;
+    }
+    var legL = leg(-0.14), legR = leg(0.14);
+    var hips = mesh(G.sph, pantsM, 0, 0.68, 0); hips.scale.set(0.3, 0.16, 0.24); body.add(hips);
+    // torso: a smooth rounded shirt, a belt with a buckle
+    var torso = mesh(G.sph, shirtM, 0, 1.0, 0); torso.scale.set(0.37, 0.4, 0.29); body.add(torso);
+    var belt = mesh(G.cyl, mat('#4a2f1a'), 0, 0.74, 0); belt.scale.set(0.335, 0.07, 0.265); body.add(belt);
+    var buckle = mesh(G.box, mat('#ffd23f'), 0, 0.74, 0.262, false); buckle.scale.set(0.09, 0.07, 0.02); body.add(buckle);
+    if (look.apron) { var ap = mesh(G.box, mat(look.apron), 0, 0.93, 0.25); ap.scale.set(0.42, 0.48, 0.06); body.add(ap); }
+    // head: big and round, so faces read from the camera up above
+    var head = new THREE.Group(); head.position.set(0, 1.66, 0); body.add(head);
+    var skull = mesh(G.sph, skinM, 0, 0, 0); skull.scale.set(0.36, 0.35, 0.34); head.add(skull);
+    [-1, 1].forEach(function (sx) { var ear = mesh(G.sph, skinM, sx * 0.34, -0.02, 0); ear.scale.set(0.06, 0.08, 0.05); head.add(ear); });
+    var white = basic('#ffffff'), dark = basic('#2a2230');
+    [-0.125, 0.125].forEach(function (x) {
+      var e = mesh(G.sph, white, x, 0.025, 0.3, false); e.scale.set(0.075, 0.085, 0.035); head.add(e);
+      var pu = mesh(G.sph, dark, x, 0.015, 0.325, false); pu.scale.set(0.048, 0.058, 0.02); head.add(pu);
+      var hl = mesh(G.sph, white, x + 0.018, 0.043, 0.342, false); hl.scale.setScalar(0.016); head.add(hl);
+      var br = mesh(G.box, mat(look.hair || (beard || '#4a2f1a')), x, 0.115, 0.318, false); br.scale.set(0.09, 0.022, 0.02); br.rotation.z = x < 0 ? 0.12 : -0.12; head.add(br);
+    });
+    var nose = mesh(G.sph, mat(darker(skin, 0.9)), 0, -0.05, 0.335, false); nose.scale.set(0.06, 0.05, 0.05); head.add(nose);
+    var blush = basic('#ff8f9e', { transparent: true, opacity: 0.55 });
+    [-0.2, 0.2].forEach(function (x) { var ch = mesh(G.sph, blush, x, -0.08, 0.27, false); ch.scale.set(0.065, 0.04, 0.02); head.add(ch); });
+    if (beard) {
+      // a tidy beard along the jaw and a moustache: friendly, not a mask
+      var bd = mesh(G.sph, mat(beard), 0, -0.22, 0.11); bd.scale.set(0.3, 0.17, 0.23); head.add(bd);
+      [-1, 1].forEach(function (sx) { var mu = mesh(G.sph, mat(beard), sx * 0.06, -0.115, 0.315, false); mu.scale.set(0.075, 0.032, 0.035); mu.rotation.z = sx * -0.25; head.add(mu); });
+    } else {
+      var smile = mesh(GP.smile, dark, 0, -0.13, 0.322, false); smile.scale.set(0.065, 0.065, 0.05); head.add(smile);
+    }
     var hatC = look.hat || '#e8453c';
     if (look.hatKind === 'cap') {
-      var cap = mesh(G.sph, mat(hatC), 0, 0.14, 0); cap.scale.set(0.35, 0.22, 0.34); head.add(cap);
-      var bill = mesh(G.cyl, mat(hatC), 0, 0.12, 0.28); bill.scale.set(0.2, 0.03, 0.16); head.add(bill);
+      var cap = mesh(G.sph, mat(hatC), 0, 0.16, -0.01); cap.scale.set(0.37, 0.25, 0.36); head.add(cap);
+      var bill = mesh(G.cyl, mat(hatC), 0, 0.15, 0.27); bill.scale.set(0.22, 0.03, 0.18); head.add(bill);
     } else if (look.hatKind === 'hard') {
-      var hh = mesh(G.sph, mat(hatC), 0, 0.16, 0); hh.scale.set(0.37, 0.24, 0.37); head.add(hh);
-      var brim = mesh(G.cyl, mat(hatC), 0, 0.12, 0); brim.scale.set(0.42, 0.03, 0.42); head.add(brim);
+      var hh = mesh(G.sph, mat(hatC), 0, 0.17, 0); hh.scale.set(0.38, 0.27, 0.38); head.add(hh);
+      var brim = mesh(G.cyl, mat(hatC), 0, 0.15, 0.02); brim.scale.set(0.44, 0.03, 0.44); head.add(brim);
     } else if (look.hatKind === 'none') {
-      var hair = mesh(G.sph, mat(look.hair || '#4a2f1a'), 0, 0.1, -0.04); hair.scale.set(0.36, 0.28, 0.34); head.add(hair);
-      if (look.bun) { var bun = mesh(G.sphLo, mat(look.hair || '#4a2f1a'), 0, 0.3, -0.18); bun.scale.setScalar(0.14); head.add(bun); }
+      var hair = mesh(G.sph, mat(look.hair || '#4a2f1a'), 0, 0.12, -0.05); hair.scale.set(0.375, 0.29, 0.35); head.add(hair);
+      if (look.bun) { var bun = mesh(G.sph, mat(look.hair || '#4a2f1a'), 0, 0.33, -0.2); bun.scale.setScalar(0.13); head.add(bun); }
     } else {
-      var bn = mesh(G.sph, mat(hatC), 0, 0.15, 0); bn.scale.set(0.36, 0.25, 0.35); head.add(bn);
-      var cuff = mesh(G.cyl, mat(look.cuff || '#ffffff'), 0, 0.08, 0); cuff.scale.set(0.355, 0.08, 0.345); head.add(cuff);
-      var pom = mesh(G.sphLo, mat(look.cuff || '#ffffff'), 0, 0.42, 0); pom.scale.setScalar(0.09); head.add(pom);
+      var bn = mesh(G.sph, mat(hatC), 0, 0.2, -0.03); bn.scale.set(0.37, 0.25, 0.36); head.add(bn);
+      var cuff = mesh(G.cyl, mat(look.cuff || '#ffffff'), 0, 0.175, -0.01); cuff.scale.set(0.365, 0.08, 0.35); head.add(cuff);
+      var pom = mesh(G.sph, mat(look.cuff || '#ffffff'), 0, 0.46, -0.05); pom.scale.setScalar(0.09); head.add(pom);
     }
-    // arms (pivot at the shoulder)
-    function arm(x) { var p = new THREE.Group(); p.position.set(x, 1.24, 0); var a = mesh(G.box, mat(shirt), 0, -0.24, 0); a.scale.set(0.17, 0.5, 0.2); p.add(a); var h = mesh(G.sphLo, mat(skin), 0, -0.52, 0); h.scale.setScalar(0.1); p.add(h); body.add(p); return p; }
-    var armL = arm(-0.5), armR = arm(0.5);
+    // arms (pivot at the shoulder): rounded sleeves and round hands
+    function arm(x) {
+      var p = new THREE.Group(); p.position.set(x, 1.24, 0);
+      p.add(capsule(shirtM, 0.1, 0.28, 0, -0.22, 0));
+      var h = mesh(G.sph, skinM, 0, -0.48, 0); h.scale.setScalar(0.105); p.add(h);
+      body.add(p); return p;
+    }
+    var armL = arm(-0.43), armR = arm(0.43);
     // the axe, held in the right hand
-    var axe = new THREE.Group(); axe.position.set(0, -0.5, 0.05); axe.rotation.x = -1.4; armR.add(axe);
-    var handle = mesh(G.cyl8, mat('#b77b44'), 0, 0.32, 0); handle.scale.set(0.04, 0.75, 0.04); axe.add(handle);
+    var axe = new THREE.Group(); axe.position.set(0, -0.48, 0.05); axe.rotation.x = -1.4; armR.add(axe);
+    var handle = mesh(G.cyl8, mat('#c98b4b'), 0, 0.32, 0); handle.scale.set(0.035, 0.75, 0.035); axe.add(handle);
     var blade = mesh(G.box, mat('#cfd8e3'), 0.1, 0.62, 0); blade.scale.set(0.24, 0.2, 0.05); axe.add(blade);
+    var edge = mesh(G.box, mat('#e8453c'), -0.01, 0.62, 0, false); edge.scale.set(0.04, 0.21, 0.055); axe.add(edge);
     axe.visible = look.axe !== false;
     // a phone, for helpers caught scrolling instead of working (shown by the world when they slack)
-    var phone = mesh(G.box, mat('#2b2d42'), 0, -0.62, 0.1, false); phone.scale.set(0.16, 0.24, 0.04); phone.rotation.x = 0.4; armL.add(phone);
-    var screen = mesh(G.box, basic('#7fe3ff'), 0, -0.62, 0.125, false); screen.scale.set(0.12, 0.19, 0.01); screen.rotation.x = 0.4; armL.add(screen);
+    var phone = mesh(G.box, mat('#2b2d42'), 0, -0.6, 0.1, false); phone.scale.set(0.16, 0.24, 0.04); phone.rotation.x = 0.4; armL.add(phone);
+    var screen = mesh(G.box, basic('#7fe3ff'), 0, -0.6, 0.125, false); screen.scale.set(0.12, 0.19, 0.01); screen.rotation.x = 0.4; armL.add(screen);
     phone.visible = screen.visible = false;
     // a clipboard for the foreman
-    if (look.clip) { var clip = mesh(G.box, mat('#c98b4b'), 0, -0.55, 0.14); clip.scale.set(0.34, 0.42, 0.04); clip.rotation.x = 0.9; armL.add(clip); var pap = mesh(G.box, mat('#ffffff'), 0, -0.55, 0.165, false); pap.scale.set(0.28, 0.34, 0.01); pap.rotation.x = 0.9; armL.add(pap); }
-    // the stack sits here
-    var back = new THREE.Group(); back.position.set(0, 0.9, -0.42); body.add(back);
-    var pack = mesh(G.box, mat(look.pack || '#6b4426'), 0, 0.05, 0.12); pack.scale.set(0.5, 0.5, 0.2); back.add(pack);
-    if (look.noPack) { pack.visible = false; back.position.set(0, 0.55, 0.42); }   // customers carry what they buy in their arms
+    if (look.clip) { var clip = mesh(G.box, mat('#c98b4b'), 0, -0.53, 0.14); clip.scale.set(0.34, 0.42, 0.04); clip.rotation.x = 0.9; armL.add(clip); var pap = mesh(G.box, mat('#ffffff'), 0, -0.53, 0.165, false); pap.scale.set(0.28, 0.34, 0.01); pap.rotation.x = 0.9; armL.add(pap); }
+    // the stack sits here: a small rounded backpack with straps over the shoulders
+    var back = new THREE.Group(); back.position.set(0, 0.9, -0.38); body.add(back);
+    var pack = mesh(G.sph, mat(look.pack || '#8a5a32'), 0, 0.08, 0.1); pack.scale.set(0.27, 0.27, 0.13); back.add(pack);
+    var straps = [];
+    [-0.17, 0.17].forEach(function (x) { var st = mesh(G.box, mat('#5b3a22'), x, 1.12, 0.03, false); st.scale.set(0.06, 0.5, 0.6); body.add(st); straps.push(st); });
+    if (look.noPack) { pack.visible = false; straps.forEach(function (s2) { s2.visible = false; }); back.position.set(0, 0.55, 0.42); }   // customers carry what they buy in their arms
     g.userData = { body: body, legL: legL, legR: legR, armL: armL, armR: armR, head: head, axe: axe, blade: blade, back: back, phone: [phone, screen], phase: Math.random() * 6 };
     return g;
   }
@@ -184,11 +236,16 @@
       u.body.rotation.x = lean; u.body.rotation.y = twist;
       u.legL.rotation.x = 0.32; u.legR.rotation.x = -0.32;
       u.body.position.y = -0.04 - Math.max(0, lean) * 0.12; u.body.rotation.z = 0;
+      u.body.scale.y = 1; u.head.rotation.y = 0; u.head.rotation.z = 0;
       return;
     }
-    u.body.rotation.x = 0; u.armL.rotation.z = 0; u.armR.rotation.z = 0;
-    if (false) {
-    } else if (carry) {
+    u.body.rotation.x = 0; u.body.rotation.y = 0;
+    // standing still: breathing, a little arm sway and a slow look around, so nobody stands frozen
+    var idle = Math.max(0, 1 - moving * 4), br = Math.sin(u.phase * 0.45);
+    u.armL.rotation.z = 0.06 * idle * (1 + br * 0.5); u.armR.rotation.z = -0.06 * idle * (1 + br * 0.5);
+    u.head.rotation.y = Math.sin(u.phase * 0.17) * 0.18 * idle; u.head.rotation.z = br * 0.03 * idle;
+    u.body.scale.y = 1 + br * 0.018 * idle;
+    if (carry) {
       u.armR.rotation.x = -0.5 + s * a * 0.2; u.armL.rotation.x = -0.5 - s * a * 0.2;
     } else {
       u.armR.rotation.x = -s * a * 0.8; u.armL.rotation.x = s * a * 0.8;

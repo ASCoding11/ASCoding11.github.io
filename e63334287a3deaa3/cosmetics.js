@@ -32,8 +32,8 @@
  *   ACCESSORIES  59 extras (24-59 added 19 Nov 2026), each in one SLOT (hat, glasses, cape, trail, aura, pet): one per slot can be worn with any skin.
  *                Each also has `three`, a small description a 3D game can build it from (see "For 3D games" below).
  *   Prices       By rarity, the same for skins, accessories and game items (PRICE, whole mangos; 17 mangos = 1 emerald):
- *                common 60 ($0.50), uncommon 119 (7 emeralds, $0.99), rare 420 ($3.49), epic 600 ($4.99), legendary 1,200
- *                ($9.99). Every item can
+ *                set in dollars (PRICE_USD) and converted: common $0.49 (59 mangos),
+ *                uncommon $0.99 (7 emeralds), rare $2.99 (21), epic $4.99 (35), legendary $7.99 (56). Every item can
  *                be bought on its own (buy('item:<id>')), and packs cost the sum of their items' prices.
  *   Chests       (the internal names still say draw: pack ids draw-1/5/10, kind 'draws', draw(), got.draws.) A chest costs
  *                CHEST_PRICE mangos (7 emeralds) and gives one skin at the RARITY odds: common 60%, uncommon 20%, rare 12.5%,
@@ -85,10 +85,22 @@
   var HUB = !!(me0 && me0.hasAttribute('data-hub'));
   var KEY = 'cosmetics:v1';
   var MPE = 17;                          // mangos per emerald (wallet.js)
-  // Prices by rarity, in whole mangos, for skins, accessories and game items alike (the owners' table, 19 Nov 2026):
-  // $0.50, $0.99, $3.49, $4.99, $9.99 at 7 emeralds (119 mangos) for $0.99.
-  var PRICE = { common: 60, uncommon: 119, rare: 420, epic: 600, legendary: 1200 };
-  var CHEST_PRICE = 7 * MPE;             // 119 mangos (7 emeralds) for one chest
+  // Every price on the site is set in US dollars and turned into mangos here (the owners' rule, Dec 2026), at the
+  // smallest emerald pack's rate: 7 emeralds (119 mangos) for $0.99. From $0.99 up a price rounds to whole emeralds,
+  // so it reads cleanly ("21 emeralds"); below that it rounds to whole mangos (at least 1).
+  //   $0.15 -> 18 mangos   $0.49 -> 59 mangos   $0.99 -> 7 emeralds   $2.99 -> 21 emeralds   $7.99 -> 56 emeralds
+  // wallet.js, cosmetics.js and tycoon-shop.js each carry this same function; server-data.js checks they agree.
+  function usdToMangos(usd) {
+    if (!(usd > 0)) return 0;
+    if (usd >= 0.99) return Math.round(usd * 7 / 0.99) * 17;
+    return Math.max(1, Math.round(usd * 119 / 0.99));
+  }
+  // Prices by rarity, set in US dollars, for skins, accessories and game items alike (Dec 2026: about half what big games
+  // charge, see shop/PRICING.md). PRICE is the same in whole mangos: 59, 119 (7 emeralds), 357 (21), 595 (35), 952 (56).
+  var PRICE_USD = { common: 0.49, uncommon: 0.99, rare: 2.99, epic: 4.99, legendary: 7.99 };
+  var PRICE = {}; Object.keys(PRICE_USD).forEach(function (r) { PRICE[r] = usdToMangos(PRICE_USD[r]); });
+  var CHEST_USD = 0.99;
+  var CHEST_PRICE = usdToMangos(CHEST_USD);   // 119 mangos (7 emeralds) for one chest
   var DUP_REFUND = Math.round(CHEST_PRICE * 40 / 100);   // 48 mangos: 40% of a chest, back for a skin (or pack item) already owned
   var SLOTS = ['hat', 'glasses', 'cape', 'trail', 'aura', 'pet'];
   var SLOT_NAMES = { hat: 'Hat', glasses: 'Glasses', cape: 'Cape', trail: 'Trail', aura: 'Aura', pet: 'Pet' };
@@ -3260,7 +3272,7 @@
     previewing: function () { return previewOn() && !payments() && !api.ENABLED; },
     SKINS: SKINS, ACCESSORIES: ACCESSORIES, SKINS_BY_ID: SKINS_BY_ID, ACCESSORIES_BY_ID: ACC_BY_ID, SLOTS: SLOTS, SLOT_NAMES: SLOT_NAMES,
     RARITY: RARITY, RARITY_BY_ID: RARITY_BY_ID, RARITY_TOTAL: RARITY_TOTAL, PACKS: PACKS, PACKS_BY_ID: PACKS_BY_ID,
-    PRICE: PRICE, CHEST_PRICE: CHEST_PRICE, DUP_REFUND: DUP_REFUND, pack: pack,
+    PRICE: PRICE, PRICE_USD: PRICE_USD, CHEST_USD: CHEST_USD, usdToMangos: usdToMangos, CHEST_PRICE: CHEST_PRICE, DUP_REFUND: DUP_REFUND, pack: pack,
     roll: roll, seeded: seeded, below: below,
     owned: function () { if (!on()) return { skins: [], accessories: [], items: [] }; var L = load(); return { skins: L.s.slice(), accessories: L.a.slice(), items: L.g.slice() }; },
     GAMES: GAMES, GAME_ITEMS: GAME_ITEMS, GAME_ITEMS_BY_ID: ITEM_BY_ID, ITEM_PRICE: PRICE, gameItems: gameItems, gameEquipped: gameEquipped, itemSvg: itemSvg,

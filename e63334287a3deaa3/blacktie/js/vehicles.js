@@ -56,21 +56,6 @@
     for (var i = 0; i < 5; i++) { var sp = new T.Mesh(new T.BoxGeometry(wdt * 1.06, R * 0.52, R * 0.1), M0.dark); sp.rotation.x = i / 5 * Math.PI * 2; sp.position.set(0, Math.cos(i / 5 * Math.PI * 2) * R * 0.36, Math.sin(i / 5 * Math.PI * 2) * R * 0.36); g.add(sp); }
     return g;
   }
-  // the lower body's outline (clockwise from the rear bumper, over the top, back along the sills) with the two
-  // wheel arches cut into the sill line, so the extrusion has real wheel wells
-  function bodyShape(top, f, r, b0, R, wb) {
-    var sh = new T.Shape(), Ra = R + 0.075, zf = wb / 2, zr = -wb / 2;
-    sh.moveTo(top[0][0], top[0][1]);
-    for (var i = 1; i < top.length; i++) { var p = top[i]; if (p.length === 4) sh.quadraticCurveTo(p[0], p[1], p[2], p[3]); else sh.lineTo(p[0], p[1]); }
-    sh.lineTo(f - 0.14, b0); sh.lineTo(zf + Ra, b0); sh.lineTo(zf + Ra, R); sh.absarc(zf, R, Ra, 0, Math.PI, false);
-    sh.lineTo(zf - Ra, b0); sh.lineTo(zr + Ra, b0); sh.lineTo(zr + Ra, R); sh.absarc(zr, R, Ra, 0, Math.PI, false);
-    sh.lineTo(zr - Ra, b0); sh.lineTo(r + 0.12, b0); sh.closePath();
-    return sh;
-  }
-  function extrude(sh, width, bevel) {
-    var g = new T.ExtrudeGeometry(sh, { depth: Math.max(0.01, width - 2 * bevel), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * 0.6, bevelSegments: 3, curveSegments: 12 });
-    g.rotateY(-Math.PI / 2); g.translate((width - 2 * bevel) / 2, 0, 0); return g;
-  }
   // ------------------------------------------------------------------ lofted car bodies
   // A car body is one smooth surface lofted through cross-sections along its length (front toward +Z):
   //   plan:  the half-width at each station follows a superellipse, so the corners are rounded seen from above;
