@@ -58,7 +58,7 @@
   }
   // which piece of clothing a corner is on (Builder.gm, kept per corner; the shader's cloth.w): its folds, seams and
   // stitching are worked out from where it is in the bind pose (CLOTH_GLSL)
-  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11, G_PACK = 12, G_GUARD = 13;
+  const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11, G_PACK = 12, G_GUARD = 13, G_POUCH = 14;
   // colour regions
   const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17, MARK = 18, WEAR = 19;
 
@@ -343,10 +343,15 @@
     // (wide enough for the thighs as well as the hips: on a slim build with strong legs they would show through its sides)
     const thighX = y => y >= 0.96 ? 0 : 0.095 + G * TK * (y > 0.89 ? lerp(0.088, 0.07, (y - 0.89) / 0.07) : 0.088);
     const H = (y, o, reg, cut, tint) => { const t = torsoAt(Math.max(y, 0.93), g); hem.push([[0, y, 0], [Math.max(t[0] + o, thighX(y) + 0.005 + o * 0.35), 0, 0], [0, 0, t[1] + o], reg, wHem, cut, tint]); };
-    H(1.0, 0.004, TUNIC, false, 0.8); H(0.95, 0.012, TUNIC, false, 0.9); H(0.9, 0.021, TUNIC); H(0.842, 0.03, TUNIC);
-    H(0.84, 0.031, TRIM, true, 1.25); H(0.802, 0.037, TRIM, false, 1.25); H(0.798, 0.033, TRIM, false, 0.8); H(0.82, 0.014, TRIM, false, 0.5);
+    // (closer rings under the belt, where a thigh swung up pushes the skirt out: THIGH_GLSL)
+    H(1.0, 0.004, TUNIC, false, 0.8); H(0.975, 0.008, TUNIC, false, 0.85); H(0.95, 0.012, TUNIC, false, 0.9); H(0.925, 0.0165, TUNIC, false, 0.95); H(0.9, 0.021, TUNIC); H(0.842, 0.03, TUNIC);
+    H(0.842, 0.03, TRIM, true, 1.25); H(0.802, 0.037, TRIM, false, 1.25); H(0.798, 0.033, TRIM, false, 0.8); H(0.82, 0.014, TRIM, false, 0.5);
     b.gm = G_SKIRT;
-    b.tube(hem, N, 2.4);
+    // (the border's inner fold marked apart, G_SKIRT + 0.1, for THIGH_MAIN to leave where it is: moved out over the
+    // thighs or the seat with the rest it would come out through the border; only ever moved out, the border stays
+    // over it)
+    const hr = b.tube(hem, N, 2.4);
+    for (let i = hr[hr.length - 1]; i < hr[hr.length - 1] + N; i++) b.gar[i] = G_SKIRT + 0.1;
     // ---- belt and buckle, pouch
     const bt = y => torsoAt(y, g);
     b.gm = G_BELT;
@@ -359,10 +364,12 @@
         [[0, 1.009, zb + 0.002], [0.014, 0, 0], [0, 0.016, 0], BELT, wTorso(1.0), false, 0.6]], 8, 3.2);
     }
     if (L.pouch) {
+      b.gm = G_POUCH;           // (kept outside the thigh with the skirt: THIGH_GLSL)
       const px = 0.118 * g, pz = bt(0.96)[1] * 0.74 + 0.03, n = q ? 8 : 6;
       const S = (y, rx, rz, cut, tint) => [[px, y, pz], [rx, 0, rz * 0.5], [-rz * 0.35, 0, rz], BELT, wHem, cut, tint];
       const pr = b.tube([S(0.992, 0.03, 0.017, false, 1.12), S(0.955, 0.034, 0.02, false, 1.12), S(0.953, 0.036, 0.022, true, 0.8), S(0.915, 0.036, 0.024, false, 0.86), S(0.9, 0.03, 0.02, false, 0.7)], n, 3.4);
       b.cap(pr[pr.length - 1], n, BELT, wHem, [px, 0.95, pz], 0.004, 0.7); b.cap(pr[0], n, BELT, wHem, [px, 0.95, pz], 0.003, 1.12);
+      b.gm = 0;
     }
     // ---- a strap from the right shoulder to the left hip
     if (L.strap) {
@@ -1709,6 +1716,11 @@
     m.userData.hood = { value: new THREE.Vector2() };
     // how far the tunic's hem has swung (swingHem), across the hips in their own frame (x their left, z forward)
     m.userData.hem = { value: new THREE.Vector4() };
+    // the legs' girth and the slight build's fuller tops of the thighs, for keeping the skirt outside them (THIGH_GLSL)
+    m.userData.leg = { value: new THREE.Vector2(1, 0) };
+    // the torso's sections at 0.8, 0.86, 0.93 and 1.0 (half width, half depth, how far forward), as this contender's build
+    // and girth make them, for keeping the skirt outside the hips (THIGH_GLSL)
+    m.userData.hipT = { value: [0, 1, 2, 3].map(i => new THREE.Vector3(TORSO[i][1], TORSO[i][2], TORSO[i][3])) };
     m.onBeforeCompile = sh => {
       sh.uniforms.uRim = B.rim;
       if (wrapChunk == null && THREE.ShaderChunk && THREE.ShaderChunk.lights_lambert_pars_fragment) {
@@ -1717,9 +1729,10 @@
       }
       sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band; sh.uniforms.uBend = m.userData.bend; sh.uniforms.uClothOn = B.clothU; sh.uniforms.uHit = m.userData.hit;
       sh.uniforms.uWnd = m.userData.wnd; sh.uniforms.uWndN = m.userData.wndN; sh.uniforms.uBlood = B.bloodU;
-      sh.uniforms.uHood = m.userData.hood; sh.uniforms.uHoodE = { value: HOOD_E }; sh.uniforms.uHem = m.userData.hem;
+      sh.uniforms.uHood = m.userData.hood; sh.uniforms.uHoodE = { value: HOOD_E }; sh.uniforms.uHem = m.userData.hem; sh.uniforms.uLeg = m.userData.leg; sh.uniforms.uHipT = m.userData.hipT;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nattribute float wnd;\nuniform vec4 uHem;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;\nvarying float vWnd;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth; vWnd = wnd;\n' + HEM_GLSL);
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth; vWnd = wnd;\n' + HEM_GLSL)
+        .replace('#include <skinning_pars_vertex>', '#include <skinning_pars_vertex>\n#ifdef USE_SKINNING\n' + THIGH_GLSL + '\n#endif').replace('#include <skinning_vertex>', '#include <skinning_vertex>\n' + THIGH_MAIN);
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
       // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
       // highlight above reads); then the soaking darkens dirt and all
@@ -1767,6 +1780,8 @@
     const skel = new THREE.Skeleton(bones, inv), mat = material(), sd = look.seed || 0;
     mat.userData.dirtO.value.set(sd * 0.731 % 1, sd * 0.377 % 1, sd * 0.519 % 1);
     mat.userData.hood.value.set(look.hood ? 1 : 0, hoodSk(look));
+    mat.userData.leg.value.set(look.leg || 1, look.body === 1 ? 0.07 : 0);
+    { const T = look.body === 1 ? TORSO_F : TORSO, g = look.girth || 1; mat.userData.hipT.value.forEach((v, i) => v.set(T[i][1] * g, T[i][2] * g, T[i][3])); }
     // the skin moves with the bones, not the mesh, so each mesh carries a bounding ball (kept at the chest by rig.js)
     // for the renderer to skip bodies that are off screen or outside the shadow map
     const sphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.7);
@@ -2142,6 +2157,92 @@
     '  transformed.xz += uHem.xz * hw;',
     '  transformed.y += hw * hl * hl * 2.6;',
     '}'].join('\n');
+  // ---- the skirt kept outside the thighs. It follows each thigh only part of the way (wHem, least near the belt), so a
+  // thigh swung well forward (a long stride, a crouch) would come out through it below the belt. After skinning, each
+  // corner of the skirt, and of the pouch on it, is taken into each thigh's own frame, where the trouser leg below the
+  // hip joint is still the tapered tube it was built as (its sections' widths, depths and how far forward, times the
+  // leg's girth, uLeg.x, and the slight build's fuller tops, uLeg.y); a corner inside it, or less than 7 mm out, is
+  // moved straight out across the thigh to that, and its normal turned toward the thigh's there, so the cloth lies over
+  // the thigh. Narrower just below the joint, where the trousers are still partly on the hips.
+  const THIGH_GLSL = [
+    'uniform vec2 uLeg;',
+    'float thighOut(inout vec3 p, inout vec3 nw, float bi, float sg) {',
+    '  mat4 B = getBoneMatrix(bi);',
+    '  mat3 R = mat3(B);',
+    '  vec3 q = transpose(R) * (p - B[3].xyz);',
+    '  float t = 0.89 - q.y;',
+    '  if (t < 0.0 || t > 0.45) return 0.0;',
+    '  vec3 s = t < 0.1 ? mix(vec3(0.088, 0.1, 0.0), vec3(0.088, 0.097, 0.004), t / 0.1) : t < 0.25 ? mix(vec3(0.088, 0.097, 0.004), vec3(0.079, 0.087, 0.008), (t - 0.1) / 0.15) : mix(vec3(0.079, 0.087, 0.008), vec3(0.063, 0.067, 0.004), min(1.0, (t - 0.25) / 0.13));',
+    '  float tk = 1.0 + uLeg.y * (1.0 - smoothstep(0.04, 0.42, t));',
+    '  vec2 r = vec2(s.x * tk, s.y * (1.0 + 0.5 * (tk - 1.0))) * uLeg.x * mix(0.7, 1.0, smoothstep(0.0, 0.08, t)) + 0.007;',
+    '  vec2 c = vec2(sg * 0.095, s.z), d = q.xz - c;',
+    '  float e = length(d / r);',
+    '  if (e >= 1.0) return 0.0;',
+    '  if (e < 0.001) { d = vec2(sg * 0.001, 0.0); e = length(d / r); }',
+    '  vec2 o = d / e - d;',
+    '  p += R * vec3(o.x, 0.0, o.y);',
+    '  nw += R * vec3(d.x / (r.x * r.x), 0.0, d.y / (r.y * r.y));',
+    '  return 1.0 - e;',
+    '}',
+    // (the tops of the trouser legs, from just above the hip joints to just below them, stay with the hips: the skirt is
+    // kept outside them too, on the hips' frame)
+    'float legTop(inout vec3 p, inout vec3 nw, float sg) {',
+    '  mat4 B = getBoneMatrix(0.0);',
+    '  mat3 R = mat3(B);',
+    '  vec3 q = transpose(R) * (p - B[3].xyz);',
+    '  float t = 0.89 - q.y;',
+    '  if (t < -0.07 || t > 0.04) return 0.0;',
+    '  vec2 r = mix(vec2(0.07, 0.085), vec2(0.088, 0.1), clamp((t + 0.07) / 0.07, 0.0, 1.0)) * vec2(1.0 + uLeg.y, 1.0 + 0.5 * uLeg.y) * uLeg.x * (1.0 - 0.3 * smoothstep(0.0, 0.04, t)) + 0.005;',
+    '  vec2 d = q.xz - vec2(sg * 0.095, 0.0);',
+    '  float e = length(d / r);',
+    '  if (e >= 1.0) return 0.0;',
+    '  if (e < 0.001) { d = vec2(sg * 0.001, 0.0); e = length(d / r); }',
+    '  vec2 o = d / e - d;',
+    '  p += R * vec3(o.x, 0.0, o.y);',
+    '  nw += R * vec3(d.x / (r.x * r.x), 0.0, d.y / (r.y * r.y));',
+    '  return 1.0 - e;',
+    '}',
+    // (and the skirt kept round the hips, on their frame: its upper part never in closer to them than it was made, since
+    // following the thighs a little its front would go in under the belt as a thigh came up; and all of it at least 4 mm
+    // outside the hips and the seat of the trousers, the torso's sections from 0.8 to 1.0, uHipT, as wide and deep as
+    // this contender's: the back of the skirt, drawn forward as the other thigh swings up, would go into the seat. Taken
+    // as wide as they get within 3 cm above or below the corner, below 0.9, since the skirt is straight from one ring to
+    // the next, 6 cm apart there, and the seat is widest between them, at 0.86)
+    'uniform vec3 uHipT[4];',
+    'vec3 hipS(float y) { y = clamp(y, 0.8, 1.0); return y < 0.86 ? mix(uHipT[0], uHipT[1], (y - 0.8) / 0.06) : y < 0.93 ? mix(uHipT[1], uHipT[2], (y - 0.86) / 0.07) : mix(uHipT[2], uHipT[3], (y - 0.93) / 0.07); }',
+    'void hipsOut(inout vec3 p) {',
+    '  float yb = position.y;',
+    '  mat4 B = getBoneMatrix(0.0);',
+    '  mat3 R = mat3(B);',
+    '  vec3 q = transpose(R) * (p - B[3].xyz);',
+    '  if (yb > 0.86) {',
+    '    float r = length(q.xz), rm = length(position.xz) - (0.004 + (1.0 - min(yb, 1.0)) * 0.17) + 0.003 - 0.03 * (1.0 - smoothstep(0.86, 0.9, yb));',
+    '    if (r < rm && r > 0.0001) { vec2 o = q.xz * (rm / r - 1.0); q.xz += o; p += R * vec3(o.x, 0.0, o.y); }',
+    '  }',
+    '  if (q.y < 0.77 || q.y > 1.0) return;',
+    '  float h = 0.03 * (1.0 - smoothstep(0.9, 0.93, q.y));',
+    '  vec3 s = max(hipS(q.y - h), hipS(q.y + h));',
+    '  if (abs(q.y - 0.86) < h) s = max(s, uHipT[1]);',
+    '  if (abs(q.y - 0.93) < h) s = max(s, uHipT[2]);',
+    '  s.z = hipS(q.y).z;',
+    '  vec2 d = vec2(q.x, q.z - s.z);',
+    '  float l = length(d);',
+    '  if (l < 0.0001) return;',
+    '  float ls = l / pow(pow(abs(d.x) / s.x, 2.5) + pow(abs(d.y) / s.y, 2.5), 0.4) + 0.004;',
+    '  if (l >= ls) return;',
+    '  vec2 o = d * (ls / l - 1.0);',
+    '  p += R * vec3(o.x, 0.0, o.y);',
+    '}'].join('\n');
+  const THIGH_MAIN = ['#ifdef USE_SKINNING',
+    'if (abs(cloth.w - 2.0) < 0.05 || abs(cloth.w - 14.0) < 0.3) {',
+    '  vec3 tn = vec3(0.0);',
+    '  float tp = thighOut(transformed, tn, 9.0, -1.0) + thighOut(transformed, tn, 12.0, 1.0) + legTop(transformed, tn, -1.0) + legTop(transformed, tn, 1.0);',
+    '  if (abs(cloth.w - 2.0) < 0.05) hipsOut(transformed);',
+    '#ifndef FLAT_SHADED',
+    '  if (tp > 0.0) vNormal = normalize(mix(vNormal, normalMatrix * normalize(tn), min(1.0, tp * 5.0) * 0.6));',
+    '#endif',
+    '}',
+    '#endif'].join('\n');
   const HM = V(), HV = V(), HA = V(), HU = V(), HY = V();
   function swingHem(body, H, still) {
     const S = body.hem || (body.hem = { u: V(), uv: V(), r: V(), vr: V(), af: V(), n: 0, f: -9 }), P = B.HEM, dt = _dt, h = body.mat.userData.hem.value, e = H.elements;
