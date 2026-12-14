@@ -1,5 +1,5 @@
 /*
- * Hemlock: what a contender looks like.
+ * Hunger Trials: what a contender looks like.
  *
  * Each contender is a skinned mesh modelled here in code (no model files): a body lofted from cross-sections (torso,
  * round shoulders, arms, hands with jointed fingers, legs, boots), a sculpted head with eyes, lashes, brows, nose, lips and ears, one of ten

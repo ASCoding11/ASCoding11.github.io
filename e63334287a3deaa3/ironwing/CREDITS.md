@@ -1,6 +1,6 @@
-# Ironwing credits
+# WWII: Ironwing credits
 
-Ironwing uses no downloaded art, models, textures or sounds. Every aircraft, ship, building, tree and munition was
+WWII: Ironwing uses no downloaded art, models, textures or sounds. Every aircraft, ship, building, tree and munition was
 modelled for this game in Blender by the scripts in `tools/vehicles/` and ships as `assets/*.glb`; the sky, clouds,
 sea, islands, weather and effects are worked out in code and on the graphics card (`js/sky.js`, `js/clouds.js`,
 `js/ocean.js`, `js/terrain.js`, `js/weather.js`, `js/render.js`, `js/fx.js`), and every sound is synthesised with
@@ -11,9 +11,9 @@ Web Audio (`js/audio.js`). The story, briefings, radio lines and film captions a
 | What | Source | Licence |
 |---|---|---|
 | three.js r187 with the r128 compatibility layer (`three.min.js`, and `GLTFLoader` in `three-addons.min.js`) | The site's own copy in `/lib/three/r187/`, not copied here | MIT (three.js authors) |
-| `meshopt_decoder.js` | meshoptimizer, loaded from Midnight Ops' `../ironveil/assets/lib/`, not copied | MIT (Arseny Kapoulkine) |
-| Shape helpers for the model scripts (`tools/vehicles/geo.py`) | First written for Midnight Ops' weapon pipeline; this folder has its own copy | This site's own code |
-| The picture: sky, clouds, sea, islands, weather, the frame and its grade | Written for this game. Nothing is loaded from Midnight Ops' `env/` kit any more. | This site's own code |
+| `meshopt_decoder.js` | meshoptimizer, loaded from WWII: Frontline's `../ironveil/assets/lib/`, not copied | MIT (Arseny Kapoulkine) |
+| Shape helpers for the model scripts (`tools/vehicles/geo.py`) | First written for WWII: Frontline's weapon pipeline; this folder has its own copy | This site's own code |
+| The picture: sky, clouds, sea, islands, weather, the frame and its grade | Written for this game. Nothing is loaded from WWII: Frontline's `env/` kit any more. | This site's own code |
 
 ## Read for technique, nothing copied
 
@@ -29,7 +29,7 @@ height fields with maps baked from them. All of the code here was written from s
 
 | What | Source | Licence |
 |---|---|---|
-| Big Shoulders Stencil Display, Special Elite, Barlow Condensed | Google Fonts, the same three Midnight Ops uses | SIL Open Font License 1.1 |
+| Big Shoulders Stencil Display, Special Elite, Barlow Condensed | Google Fonts, the same three WWII: Frontline uses | SIL Open Font License 1.1 |
 
 No real aircraft type, ship, unit, place or person is modelled or named: the Kestrel, the Whistler, the Wraith, the
 Heron, the Resolute, the Hadrun and the Kalder Sea with its islands are invented. No national, political or hate

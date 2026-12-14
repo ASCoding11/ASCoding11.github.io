@@ -1,4 +1,4 @@
-/* Gearhead world: the town, the garage lot and everything the pads build, drawn from what core.S says.
+/* Idle Garage Tycoon world: the town, the garage lot and everything the pads build, drawn from what core.S says.
    Units are metres; x runs east, z south, y up; the ground is flat (hills are scenery at the edges).
      Maple Street lot: x -72..72, z -48..38, with the main road along z = 48 (Town Sprint loop around the block).
      Ridge Circuit: an oval north of town (opened by the grandstand pad). Harbor Row: east past the gate at x = 128.

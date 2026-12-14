@@ -1,5 +1,5 @@
 /*
- * Heartwood economy and world rules. No drawing here, so node runs it for the tests (test.js).
+ * Idle Woodshop Tycoon economy and world rules. No drawing here, so node runs it for the tests (test.js).
  *
  * The camp is a little world on the x/z plane (map and numbers in data.js). core.step(dt, input) moves your lumberjack
  * (input = { mx, mz }, a direction of length 0..1) and does everything that happens by standing somewhere:

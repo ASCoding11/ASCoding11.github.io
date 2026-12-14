@@ -1,4 +1,4 @@
-/* Ironwing islands. An island is a height field: a shape function (by type: 'isle' the rounded tropical island,
+/* WWII: Ironwing islands. An island is a height field: a shape function (by type: 'isle' the rounded tropical island,
    'atoll' a ring of reef and sand round a lagoon, 'volcano' a cone with a crater, 'range' ridged mountains that a
    fjord can be cut through) evaluated ONCE into a grid when the mission loads. Everything then reads that grid:
    W.landAt (crashes, bombs, where a structure stands), the drawn mesh, the textures baked from it (normals, what

@@ -1,5 +1,5 @@
 /*
- * Hemlock: sound. Everything is synthesised with Web Audio (no sound files): blade whooshes, the clang of a block,
+ * Hunger Trials: sound. Everything is synthesised with Web Audio (no sound files): blade whooshes, the clang of a block,
  * the ring of a parry, a thud for a hit, the bell that tolls when a contender falls, wolves, and a quiet bed of wind,
  * birds by day, crickets at night, rain under a stormfront, and the roar of a flash flood's whirlpool. Sounds with a position get quieter with distance and pan left or right.
  * Nothing plays until the player clicks or taps (browsers require that); Sfx.unlock() is called from the menu.

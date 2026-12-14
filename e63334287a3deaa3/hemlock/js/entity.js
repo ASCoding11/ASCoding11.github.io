@@ -1,5 +1,5 @@
 /*
- * Hemlock: a contender (you, another player, or a bot). One class for all three:
+ * Hunger Trials: a contender (you, another player, or a bot). One class for all three:
  *   - "owned" characters are simulated in this browser from an input object (your keys, or a bot's brain): movement,
  *     stamina, hunger, rest, climbing, swimming, sleeping, eating, the backpack.
  *   - the rest are "ghosts": other players' (and the host's bots') characters, shown from the updates they send.

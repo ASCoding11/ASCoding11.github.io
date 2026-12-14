@@ -1,4 +1,4 @@
-/* Ironwing weather that moves: rain streaming past the camera, and lightning.
+/* WWII: Ironwing weather that moves: rain streaming past the camera, and lightning.
    Rain is one instanced draw of thin streaks that live entirely on the graphics card: each drop has a fixed place in
    a box that wraps round the camera, falls with the wind, and is smeared along the way it moves past the camera (so at
    speed it comes at you almost level, as it does through a windscreen). How hard it rains is read from the weather

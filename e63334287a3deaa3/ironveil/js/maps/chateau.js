@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 7: The Château. Night, 13 June 1944. The armour you stopped at the crossroads came on orders
+/* WWII: Frontline, mission 7: The Château. Night, 13 June 1944. The armour you stopped at the crossroads came on orders
    from a corps headquarters in the Château de Mérival, a few kilometres behind their line. Marcel, who drove supplies
    to the house before the war, brings you, Hale and Marsh to the woods north of its park (Dunning talks you through it
    on the radio). In through a breach in the park wall, across the lawn and in by the kitchen door; along the house to

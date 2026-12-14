@@ -1,4 +1,4 @@
-/* Midnight Ops: materials. Every texture is baked once on the graphics card from a small GLSL function, surf(uv),
+/* WWII: Frontline: materials. Every texture is baked once on the graphics card from a small GLSL function, surf(uv),
    written on a shared library of tiling noise. Each family bakes three maps:
      albedo  (rgb, square-root encoded; alpha = how much of the material's own colour tints it, so one "paint"
               texture gives any paint colour while rust and dirt keep theirs)

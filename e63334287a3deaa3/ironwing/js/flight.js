@@ -1,4 +1,4 @@
-/* Ironwing flight: the player's aircraft and the camera.
+/* WWII: Ironwing flight: the player's aircraft and the camera.
    The flight model runs in the fixed 60 Hz step: lift from angle of attack (with a stall), drag (parasite, induced,
    gear, flaps), side force from sideslip, propeller thrust that fades with speed, and gravity. The stick commands
    rotation rates scaled by airspeed; the nose weathervanes into the airflow. Every number is in IW.TUNING.fighter

@@ -1,5 +1,5 @@
 /*
- * Heartwood: the page. Starts the economy (core.js) and the forest (world.js), reads the keys / mouse / touch stick,
+ * Idle Woodshop Tycoon: the page. Starts the economy (core.js) and the forest (world.js), reads the keys / mouse / touch stick,
  * runs the HUD (cash, the next goal, the labels over the pads), saving, away earnings, settings and the sound.
  * The economy steps on a fixed 1/30 s clock (Tycoon.stepper), so the money is the same at any frame rate.
  *

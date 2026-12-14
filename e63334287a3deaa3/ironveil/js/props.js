@@ -1,4 +1,4 @@
-/* Midnight Ops: props. Each function adds parts to a Builder (see geo.js) and writes its colliders by hand. Nothing
+/* WWII: Frontline: props. Each function adds parts to a Builder (see geo.js) and writes its colliders by hand. Nothing
    here is a file: a Norman hamlet of stone walls, hedgerow banks, trees, houses, a barn, sandbags, a truck, the flak
    guns and the small clutter around them, all from boxes, lathes, extrusions and tubes with seeded variation. */
 (function () {

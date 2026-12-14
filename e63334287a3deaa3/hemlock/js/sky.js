@@ -1,5 +1,5 @@
 /*
- * Hemlock: sky, sun and moon, fog, and the day and night clock.
+ * Hunger Trials: sky, sun and moon, fog, and the day and night clock.
  * Sky.update(t) takes seconds since play began: a long day (TUNING.DAY_LEN), then a shorter night (TUNING.NIGHT_LEN).
  * Sky.night is 0 by day and 1 in the dark; other systems read it (wolves hunt, sleep restores more, you see less far).
  */

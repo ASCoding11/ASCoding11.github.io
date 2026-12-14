@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script>
 /* PREVIEW GATE. While BT_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'blacktie:preview' = '1', set by the "Black Tie (preview)" button on the
+   preview flag (sessionStorage or localStorage 'blacktie:preview' = '1', set by the "Agent 00X (preview)" button on the
    admin page), or on localhost (development and tests). Without the flag the page shows "Not available yet" and loads
    none of the game's scripts. Set it to false to open the game to everyone (then add its Back Room card, phone row and
-   What's new entry; see README). Page-only gating like Midnight Ops': it is not security. */
+   What's new entry; see README). Page-only gating like WWII: Frontline': it is not security. */
 window.BT_PREVIEW = true;
 (function () {
   if (!window.BT_PREVIEW) return;
@@ -19,14 +19,14 @@ window.BT_PREVIEW = true;
 </script>
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Black Tie</title>
+<title>Agent 00X</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
-/* Black Tie (folder blacktie/; display name in RP.GAME_NAME, js/core.js). Full-bleed WebGL scene. Menus are cream
+/* Agent 00X (folder blacktie/; display name in RP.GAME_NAME, js/core.js). Full-bleed WebGL scene. Menus are cream
    cards with a serif title over the live town; the HUD is thin white type with soft shadows and keeps to the corners:
    minimap + health bottom left, weapon bottom right, objective top left, alert pips top right. Accent: Amalfi lemon gold. */
 :root{
@@ -264,17 +264,17 @@ body.touch #prompt{bottom:auto;top:30%} body.touch #subs{bottom:auto;top:38%;fon
 <div id="fps" hidden></div>
 
 <div id="btLocked" style="display:none;position:fixed;inset:0;z-index:99;place-items:center;background:#0d1220;color:#f6f1e7;font:600 18px system-ui,sans-serif;text-align:center;padding:24px"><div>Not available yet.<br><a href="/" style="color:#e8c46a;font-weight:500;font-size:15px">Back to the site</a></div></div>
-<div id="loading"><div class="in"><h1>Black Tie</h1><p id="loadText">Loading</p><div class="lbar"><div id="loadBar"></div></div></div></div>
+<div id="loading"><div class="in"><h1>Agent 00X</h1><p id="loadText">Loading</p><div class="lbar"><div id="loadBar"></div></div></div></div>
 
 <div class="screen" id="note" hidden><div class="card">
   <h2>Before you play</h2>
-  <p>Black Tie is a spy action game. You fight armed guards of an invented criminal company with guns, fists and explosives; people fall down when they are hit, without blood or gore (a Blood setting exists and is off). Bystanders can't be hurt: they run for cover.</p>
+  <p>Agent 00X is a spy action game. You fight armed guards of an invented criminal company with guns, fists and explosives; people fall down when they are hit, without blood or gore (a Blood setting exists and is off). Bystanders can't be hurt: they run for cover.</p>
   <p>Places are real (Amalfi, on Italy's coast), rebuilt by hand. Every person, company, weapon and name in the story is made up.</p>
   <div class="row"><button class="btn primary" id="noteOk">Got it</button></div>
 </div></div>
 
 <div class="screen" id="title" hidden><div class="title">
-  <h1><em>A Lantern Bureau file</em>Black<br>Tie</h1>
+  <h1><em>A Lantern Bureau file</em>Agent<br>00X</h1>
   <p>Amalfi, late summer. A fixer for the Halcyon Group is laundering money through a villa above the sea. Get in, get the ledger, get out.</p>
   <div class="menu">
     <button class="btn primary" id="btnPlay">Story missions</button>

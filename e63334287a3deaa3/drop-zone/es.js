@@ -1,4 +1,4 @@
-/* Driftfall's Spanish words for ../lang.js (English → Spanish, our own wording; see lang.js's comment for how it works).
+/* Battle Royale's Spanish words for ../lang.js (English → Spanish, our own wording; see lang.js's comment for how it works).
    The menus, lobby, pause, results, Creative tools, Face and Locker screens are translated by lang.js as they appear;
    the HUD, banner and kill feed are data-noi18n and put their words through T() in index.html (they change many times a
    second). Player names, room codes and place names are never translated. Nothing here is sent to other players. */
@@ -140,7 +140,7 @@
     'Sign-in failed': 'No se pudo iniciar sesión', 'Connecting…': 'Conectando…', 'Finding a room…': 'Buscando una sala…',
     'That room is full ({n} players). Pick another code.': 'Esa sala está llena ({n} jugadores). Elige otro código.',
 
-    // ---- controls panel (Change keys): Driftfall's own actions ----
+    // ---- controls panel (Change keys): Battle Royale's own actions ----
     'Move forward': 'Avanzar', 'Move back': 'Retroceder', 'Move left': 'Ir a la izquierda', 'Move right': 'Ir a la derecha',
     'Jump, drop, open the glider': 'Saltar, tirarte, abrir el planeador', 'Shoot / place build / use': 'Disparar / colocar / usar',
     'Aim / scope': 'Apuntar / mira', 'Hold. Aim keys on the keyboard also leave build mode': 'Mantén. Las teclas de apuntar también salen del modo construcción',

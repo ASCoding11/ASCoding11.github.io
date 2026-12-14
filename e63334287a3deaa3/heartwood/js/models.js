@@ -1,5 +1,5 @@
 /*
- * Heartwood models, all built from simple three.js shapes (no files): the lumberjacks, trees, logs, planks, chairs, the
+ * Idle Woodshop Tycoon models, all built from simple three.js shapes (no files): the lumberjacks, trees, logs, planks, chairs, the
  * sawmill, workshop, market truck, pads and the little things around the camp. Bright, toy-like colours with toon
  * shading (three flat steps of light), so everything reads clearly from the camera up above.
  * Written the r128 way (see /lib/three/README.md): colours go through lin() and the page draws in sRGB.

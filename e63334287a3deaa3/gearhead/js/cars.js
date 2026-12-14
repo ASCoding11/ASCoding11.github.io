@@ -1,4 +1,4 @@
-/* Gearhead cars and people: the driving model, and the life of the lot (customer cars, staff, buyers).
+/* Idle Garage Tycoon cars and people: the driving model, and the life of the lot (customer cars, staff, buyers).
    GH.Cars.step(state, stats, input, dt, world) is plain maths (node can run it to time the race courses):
      state { x, z, yaw, vx, vz, steer, yawRate, rpm, gear, braking, slip }; forward is (sin yaw, cos yaw).
      stats come from core.driveStats(uid) (top in m/s before SCALE). input { thr -1..1, steer -1..1 (right +), hand }.

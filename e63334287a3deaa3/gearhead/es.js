@@ -1,4 +1,4 @@
-// Gearhead in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
+// Idle Garage Tycoon in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
 // Car names (Kettle, Vela, Apex Nova...) and place names (Maple Street, Harbor Row) are invented and stay as they are.
 // Words drawn on canvases (pad prices, signs) and HUD text are translated in game.js with BackRoomLang.t().
 (function () {
@@ -9,7 +9,7 @@
     'Someone slacking? Tap them or walk up to them.': '¿Alguien flojeando? Tócalo o acércate.', 'Someone slacking? Click them or walk up to them.': '¿Alguien flojeando? Haz clic o acércate.',
     'assistants +{p}%': 'ayudantes +{p}%', 'a {r}': 'un {r}', 'Need more people?': '¿Necesitas más gente?',
     'Extra Hands: hire 1 more of every helper, past the max.': 'Manos extra: contrata 1 más de cada ayudante, por encima del máximo.', 'You have +{n}.': 'Tienes +{n}.',
-    'Gearhead: a 3D garage town': 'Gearhead: un pueblo con taller en 3D',
+    'Idle Garage Tycoon: a 3D garage town': 'Idle Garage Tycoon: un pueblo con taller en 3D',
     'Back to the Back Room': 'Volver al Back Room', 'Back': 'Volver', 'Play': 'Jugar', 'Continue': 'Continuar',
     'Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.': 'Empieza con un taller oxidado de dos puestos y un hatchback viejo. Conviértelo en un imperio de hiperdeportivos.',
     "Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.": 'Arregla los autos de los clientes, pisa las placas brillantes para construir, contrata personal para que el taller funcione sin ti y después colecciona, personaliza y corre con tus autos.',

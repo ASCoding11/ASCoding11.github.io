@@ -1,5 +1,5 @@
 /*
- * Hemlock: ground cover. Grass, wild flowers and ferns, drawn only in a patch around the camera.
+ * Hunger Trials: ground cover. Grass, wild flowers and ferns, drawn only in a patch around the camera.
  *
  * Each kind is one instanced mesh with a fixed number of slots laid out as a grid of cells. As the camera moves, the
  * slots that fall off one edge of the patch are reused for the cells that come into view on the other, so only a row
