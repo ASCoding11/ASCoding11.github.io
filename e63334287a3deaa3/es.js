@@ -644,6 +644,9 @@
     "Tell us ↑": "Cuéntanos ↑",
     "Snakes, sword duels, sports and more.": "Serpientes, duelos de espadas, deportes y más.",
     "Snakes, duels and sports": "Serpientes, duelos y deportes",
+    // the New tab: the ten newest games (newest.js; computer and phone). The tab itself is "New" ("Nuevo", above).
+    "New games": "Juegos nuevos", "The ten newest games, latest first.": "Los diez juegos más nuevos, el más reciente primero.",
+    "New games show up here as soon as they come out.": "Los juegos nuevos aparecen aquí apenas salen.", "Just added": "Recién agregados",
     // the Horror section (computer and phone)
     "Lights low, sound up: sneak, hide and make it to morning. Alone, or with friends.": "Luces bajas, volumen alto: escápate, escóndete y llega a la mañana. Solo o con amigos.",
     "Sneak, hide and make it to morning.": "Escápate, escóndete y llega a la mañana.",

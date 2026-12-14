@@ -1,0 +1,15 @@
+{
+  "kind": "feature",
+  "title": "A New tab with the ten newest games",
+  "items": [
+    "A New tab sits right after Favorites: the ten newest games, the latest first.",
+    "It updates by itself whenever a new game comes out, on computers and on the phone page.",
+    "Star a game or press Play right from the tab, just like in the other tabs."
+  ],
+  "es": {
+    "A New tab with the ten newest games": "Una pestaña Nuevo con los diez juegos más nuevos",
+    "A New tab sits right after Favorites: the ten newest games, the latest first.": "Una pestaña Nuevo justo después de Favoritos: los diez juegos más nuevos, el más reciente primero.",
+    "It updates by itself whenever a new game comes out, on computers and on the phone page.": "Se actualiza sola cada vez que sale un juego nuevo, en computadoras y en la página para celulares.",
+    "Star a game or press Play right from the tab, just like in the other tabs.": "Marca un juego con la estrella o toca Jugar desde la pestaña, igual que en las demás."
+  }
+}

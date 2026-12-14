@@ -1443,7 +1443,8 @@
   var list = NEWS.filter(function (e) {
     return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && typeof e.title === 'string' && Array.isArray(e.items) && e.date <= today;
   }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-  window.BackRoomNews = { entries: list.map(function (e) { return { date: e.date, version: e.version, title: e.title, kind: e.kind, games: gamesOf(e).map(function (g) { return g.n; }), items: e.items.slice(), img: imgsOf(e), tags: tagsOf(e), cover: coverOf(e) }; }) };
+  // (dirs: each game's folder, in the order of games; newest.js finds the New tab's cards by it)
+  window.BackRoomNews = { entries: list.map(function (e) { return { date: e.date, version: e.version, title: e.title, kind: e.kind, games: gamesOf(e).map(function (g) { return g.n; }), dirs: gamesOf(e).map(function (g) { return g.d; }), items: e.items.slice(), img: imgsOf(e), tags: tagsOf(e), cover: coverOf(e) }; }) };
   if (!list.length) return;
 
   function store(k, v) {
