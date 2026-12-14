@@ -25,7 +25,19 @@ window.IW_PREVIEW = true;
 <style>
 /* Ironwing (folder ironwing/; the display name lives in IW.GAME_NAME in js/core.js). The air entry in the Midnight Ops
    war series: the same type, brass accent and panel style, moved from olive to a naval slate. Full-bleed WebGL; the
-   HUD is a canvas (instruments, reticles, markers) plus a few DOM lines (objectives, radio, prompts). */
+   HUD is a canvas (instruments, reticles, markers) plus a few DOM lines (objectives, radio, prompts).
+   Style brief (keep to it when adding anything):
+   1. Mood: vast, salt-bright, tense.
+   2. Palette: the variables below. Slate for every panel and backdrop, the ink of the text as the dominant, brass
+      as the one accent (well under a tenth of the screen), red for danger. Ally blue and foe orange never stand
+      alone: a circle or a triangle on the radar, a bracket or a chevron in the view. The HUD canvas (js/hud.js) and
+      the film chart (js/cine.js) repeat the same values.
+   3. Shape language: angular. Square-cornered panels, diamonds for places and objectives, chevrons; round only for
+      what is round (medals, the radar, the touch buttons).
+   4. Lighting: physically based under one sun or moon, with a baked sky every surface fades into (js/sky.js).
+   5. Realism: realistic, to the series' render standard (js/world.js); frame rate comes before any of it.
+   6. Type: Big Shoulders Stencil Display for titles, Barlow Condensed for everything read in a hurry, Special Elite
+      for typed orders, the radio and the narrator. */
 :root{
   --ink:#e4e0d2; --ink-dim:rgba(228,224,210,.6);
   --slate:#1c2731; --slate-d:#0e151b;
@@ -45,14 +57,13 @@ body{font-family:var(--f-ui);-webkit-font-smoothing:antialiased;user-select:none
 #hudc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-#cloudfog{position:absolute;inset:0;pointer-events:none;background:#dfe6ea;opacity:0}
 #dmg{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(140,20,0,.5) 85%,rgba(90,0,0,.75) 100%)}
 #fade{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0;transition:opacity .6s}
 
 /* ---------------- HUD (DOM parts) ---------------- */
 #hud{position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
 #hud .pad{position:absolute;inset:calc(14px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
-#obj{position:absolute;left:0;top:0;max-width:min(380px,40vw);display:flex;flex-direction:column;gap:6px}
+#obj{position:absolute;left:0;top:0;max-width:min(380px,calc(50vw - min(280px,23vw) - 26px));display:flex;flex-direction:column;gap:6px}   /* (it stops short of the radio line in the middle) */
 #obj .head{font-family:var(--f-stencil);font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--brass);text-transform:uppercase}
 #obj .o{display:flex;gap:8px;align-items:flex-start;font-size:17px;line-height:1.15;text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.6)}
 #obj .o i{flex:0 0 12px;height:12px;margin-top:3px;border:1.5px solid var(--ink);transform:rotate(45deg) scale(.8)}
@@ -82,13 +93,26 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .dimc{background:rgba(6,10,14,.72)}
 .logo{font-family:var(--f-stencil);font-weight:800;font-size:clamp(56px,11vw,128px);line-height:.85;letter-spacing:.06em;color:var(--khaki);text-shadow:0 2px 0 #2b3138,0 6px 24px rgba(0,0,0,.6);margin:0}
 .tag{font-family:var(--f-type);font-size:clamp(15px,2vw,19px);color:var(--ink-dim);margin:10px 0 0;letter-spacing:.04em}
-#title{justify-content:flex-start}
-#title .col{width:min(440px,100%);margin-left:clamp(0px,6vw,90px);display:flex;flex-direction:column;gap:22px}
+#title{justify-content:flex-start;align-items:flex-start}
+#title .col{width:min(440px,100%);margin:auto 0 auto clamp(0px,6vw,90px);display:flex;flex-direction:column;gap:22px}   /* (auto margins: centred when there is room, from the top when there is not) */
 .menu{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .mi{display:flex;align-items:baseline;gap:12px;background:none;border:0;border-left:3px solid transparent;text-align:left;padding:9px 14px;font-size:24px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .mi small{font-size:15px;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--ink-dim)}
 .mi:hover,.mi:focus-visible{background:linear-gradient(90deg,rgba(216,172,78,.18),transparent);border-left-color:var(--brass);padding-left:20px;outline:none}
 .mi:disabled{opacity:.42;cursor:default}
+.mi.pri{border-left-color:var(--brass);color:var(--brass);background:linear-gradient(90deg,rgba(216,172,78,.14),transparent)}
+.mi.pri small{color:var(--ink)}
+.mi.pri:hover,.mi.pri:focus-visible{background:linear-gradient(90deg,rgba(216,172,78,.3),transparent)}
+/* the title's "where you are": the mission you are on, and a pip for each of the ten */
+.now{border-left:3px solid var(--line);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:3px}
+.now .k{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.now .t{font-family:var(--f-stencil);font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:.08em;line-height:1;text-transform:uppercase;color:var(--ink)}
+.now .l{font-size:16px;color:var(--ink-dim);max-width:400px}
+.pips{display:flex;gap:9px;margin-top:8px}
+.pips i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid rgba(228,224,210,.28)}
+.pips i.done{background:var(--ink);border-color:var(--ink)}
+.pips i.gold{background:#d8ac4e;border-color:#e7c56a}.pips i.silver{background:#b8bec4;border-color:#d6dade}.pips i.bronze{background:#a8642e;border-color:#c98a56}
+.pips i.cur{border-color:var(--brass);box-shadow:0 0 0 2px rgba(216,172,78,.25)}
 .foot{font-size:13px;color:var(--ink-dim);letter-spacing:.04em;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .foot a{color:var(--ink-dim)}
 .panel{background:var(--panel);border:1px solid var(--line);padding:22px 24px;width:min(780px,100%);max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -102,9 +126,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .btn.ghost{border-color:transparent;color:var(--ink-dim)}
 .btn.sel{border-color:var(--brass);color:var(--brass)}
 .missions{display:flex;flex-direction:column;gap:6px;margin:6px 0 16px}
-.ms{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:rgba(228,224,210,.03);border:1px solid var(--line);padding:10px 14px;color:var(--ink)}
+.ms{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:rgba(228,224,210,.03);border:1px solid var(--line);padding:7px 14px;color:var(--ink);flex:0 0 auto}
 .ms:not(:disabled):hover{border-color:var(--brass);background:rgba(216,172,78,.09)}
 .ms:disabled{opacity:.45;cursor:default}
+.ms.cur{border-left:3px solid var(--brass)}
+/* a tall panel (flight plan, briefing, story, results) keeps its heading and its buttons in view: only its middle
+   (.scroll) scrolls, so Launch or Next is never below the fold on a phone held sideways */
+.panel.fx{display:flex;flex-direction:column;overflow:hidden}
+.panel.fx>*{flex:0 0 auto}
+.panel.fx>.scroll{flex:1 1 auto;min-height:84px;overflow:auto;padding-right:6px;margin-bottom:14px;scrollbar-width:thin;scrollbar-color:rgba(228,224,210,.3) transparent}
+.panel.fx>.scroll>:last-child{margin-bottom:0}
+.ms .st{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.ms.cur .st{color:var(--brass)}
+.ms .lock{width:20px;height:20px;opacity:.7}
 .ms .n{font-family:var(--f-stencil);font-size:26px;font-weight:800;color:var(--khaki);text-align:center}
 .ms .t{font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .ms .l{font-size:15px;color:var(--ink-dim)}
@@ -116,6 +150,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .brief{font-family:var(--f-type);font-size:17px;line-height:1.5;background:#e8ddc3;color:#26231a;padding:18px 22px;margin:0 0 16px;box-shadow:inset 0 0 40px rgba(120,90,40,.25)}
 .brief p{margin:0 0 10px}
 .brief .stamp{display:inline-block;border:2px solid #8f2b1d;color:#8f2b1d;padding:2px 10px;font-family:var(--f-stencil);font-weight:800;letter-spacing:.2em;transform:rotate(-3deg);margin-bottom:10px}
+.story{margin:0 0 16px}
+.story h3{font:600 13px var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:18px 0 6px}
+.story h3:first-child{margin-top:0}
+.story p{font-family:var(--f-type);font-size:17px;line-height:1.5;margin:0 0 8px;color:#ece7d6}
+.story p.then{color:var(--khaki)}
+.story .here{font:600 13px var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.btn.danger{color:var(--danger)}
+.btn.danger.arm{border-color:var(--danger)}
 .crit{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:6px}
 .crit li{display:flex;gap:10px;align-items:center;font-size:17px}
 .crit li i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink-dim);flex:0 0 14px}
@@ -139,6 +181,47 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #loading .bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
 #loading p{font-family:var(--f-type);color:var(--ink-dim);margin:0}
 #gate .panel{width:min(560px,100%)}
+
+/* ---------------- Films (js/cine.js): two black bars, the place and time, the narrator's line, Skip ---------------- */
+#cine{position:absolute;inset:0;z-index:18;display:none;pointer-events:none;--cb:11vh}
+#cine.on{display:block}
+#cine .bar{position:absolute;left:0;right:0;height:var(--cb);background:#000}
+#cine .bar.t{top:0}#cine .bar.b{bottom:0}
+#cChart{position:absolute;inset:0;width:100%;height:100%;display:none}
+#cChart.on{display:block}
+#cBlack{position:absolute;inset:0;background:#000;opacity:0}
+#cSlug{position:absolute;left:calc(clamp(14px,4vw,56px) + env(safe-area-inset-left,0px));top:calc(var(--cb) + 18px);border-left:3px solid var(--brass);padding-left:12px;font-weight:500;font-size:clamp(14px,1.4vw,17px);letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.6);opacity:0}
+#cSlug.on{animation:cslug 7s ease forwards}
+@keyframes cslug{0%{opacity:0;transform:translateX(-12px)}8%{opacity:1;transform:none}84%{opacity:1}100%{opacity:0}}
+#cCap{position:absolute;left:50%;bottom:calc(var(--cb) + 16px);transform:translate(-50%,6px);width:max-content;max-width:min(780px,86vw);padding:8px 16px 9px;background:rgba(8,12,16,.72);text-align:center;opacity:0;transition:opacity .35s ease,transform .35s ease;font-family:var(--f-type);font-size:clamp(16px,1.75vw,21px);line-height:1.35;color:#f1ecdc}
+#cCap.on{opacity:1;transform:translate(-50%,0)}
+#cCap b{font:600 13px var(--f-ui);letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
+#cSkip{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:max(calc(6px + env(safe-area-inset-bottom,0px)),calc(var(--cb) / 2 - 24px));min-height:48px;padding:0 14px;display:flex;align-items:center;gap:10px;pointer-events:auto;background:none;border:0;color:var(--ink-dim);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+#cSkip:hover,#cSkip.arm{color:var(--brass)}
+#cSkip kbd{font:600 11px var(--f-ui);letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}
+body.touch #cSkip kbd{display:none}
+@media (max-height:460px){#cine{--cb:9vh}#cCap{padding:5px 12px 6px;font-size:15px}#cSlug{top:calc(var(--cb) + 10px)}}
+/* a short screen (a phone held sideways): the title in less height, panels with less padding */
+@media (max-height:460px){
+  .screen{padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+  #title .col{gap:10px;width:min(480px,100%)}
+  #title .logo{font-size:clamp(40px,8vw,62px)}
+  #title .tag,.now .l{display:none}
+  .now .t{font-size:24px}
+  #title .menu{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+  #title .mi{font-size:19px;padding:7px 12px}
+  #title .mi.pri{grid-column:1/-1}
+  .panel{padding:12px 14px}
+  .panel h2{font-size:22px}
+  .panel .sub{margin-bottom:8px;font-size:14px}
+  #campaign .sub{display:none}
+  .ms{padding:5px 12px}.ms .n{font-size:21px}.ms .t{font-size:17px}.ms .l{font-size:13px}
+  .btn{padding:7px 14px;font-size:16px}
+  .brief{font-size:15px;padding:12px 14px}
+  .story p{font-size:15px}
+  .big-medal{margin:4px 0 10px}.big-medal .m{width:44px;height:44px}
+  .crit li{font-size:15px}
+}
 #err{position:absolute;left:12px;right:12px;bottom:12px;background:#3a0f0a;color:#ffd9cf;padding:10px 14px;font:14px/1.4 monospace;white-space:pre-wrap;z-index:50}
 
 /* ---------------- Touch ---------------- */
@@ -158,7 +241,7 @@ body.touch.playing #touch{display:block}
 #tGear{right:calc(126px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:12px}
 #tLand{right:calc(190px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:12px}
 #tPause{right:calc(12px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:18px}
-body.touch #obj{max-width:min(300px,44vw)}
+body.touch #obj{max-width:min(300px,calc(28vw - 26px))}
 body.touch #obj .o{font-size:14px}
 body.touch #sub{top:calc(58px + env(safe-area-inset-top,0px));font-size:14px;max-width:44vw}
 body.touch #feed{top:60px;font-size:12px}
@@ -166,13 +249,12 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
 #portrait{flex-direction:column;gap:14px;background:rgba(6,10,14,.94);text-align:center;z-index:40}
 #portrait svg{width:64px;height:64px;animation:rot 2.4s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@media (prefers-reduced-motion:reduce){#portrait svg{animation:none}#obj .o.new{animation:none}}
+@media (prefers-reduced-motion:reduce){#portrait svg{animation:none}#obj .o.new{animation:none}#cSlug.on{animation:none;opacity:1}#cCap{transition:none}}
 </style>
 </head>
 <body>
 <div id="app">
   <canvas id="view"></canvas>
-  <div id="cloudfog"></div>
   <canvas id="hudc"></canvas>
   <div id="dmg"></div>
   <div id="hud" hidden>
@@ -196,6 +278,13 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
     <button class="b" id="tPause" data-no-ad-refresh aria-label="Pause">II</button>
   </div>
   <div id="fade"></div>
+  <!-- an opening film (js/cine.js): the chart or the world between two bars, with its place, its words and Skip -->
+  <div id="cine" aria-live="polite">
+    <canvas id="cChart" aria-hidden="true"></canvas><div id="cBlack"></div><i class="bar t"></i><i class="bar b"></i>
+    <div id="cSlug"></div>
+    <div id="cCap"><b id="cWho"></b><span id="cTx"></span></div>
+    <button id="cSkip" data-no-ad-refresh><kbd>Space</kbd><span>Skip</span></button>
+  </div>
 
   <!-- Content note, shown before the title until accepted (localStorage ironwing:terms) -->
   <div id="gate" class="screen dimc" hidden>
@@ -214,9 +303,11 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
   <div id="title" class="screen dim" hidden>
     <div class="col">
       <div><h1 class="logo" id="logo"></h1><p class="tag">Carrier fighters, the open sea and the islands. A Midnight Ops story.</p></div>
+      <div class="now"><div class="k" id="tNowK"></div><div class="t" id="tNowT"></div><div class="l" id="tNowL"></div><div class="pips" id="tPips" aria-hidden="true"></div></div>
       <div class="menu">
-        <button class="mi" id="mContinue">Continue <small id="mContinueTx"></small></button>
+        <button class="mi pri" id="mContinue"><span id="mContinueLb">Deploy</span> <small id="mContinueTx"></small></button>
         <button class="mi" data-go="campaign">Missions</button>
+        <button class="mi" data-go="story">Story</button>
         <button class="mi" data-go="settings">Settings</button>
         <button class="mi" data-go="controls">Controls</button>
       </div>
@@ -225,10 +316,10 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
   </div>
 
   <div id="campaign" class="screen dimc" hidden>
-    <div class="panel">
+    <div class="panel fx">
       <h2>Flight plan</h2>
-      <p class="sub">Each mission unlocks the next. Medals: meet all three goals for gold, two for silver, one for bronze.</p>
-      <div class="missions" id="missionList"></div>
+      <p class="sub">One story, ten missions: each one opens the next. Medals: meet all three goals for gold, two for silver, one for bronze.</p>
+      <div class="missions scroll" id="missionList"></div>
       <div class="row"><span style="font-size:16px;color:var(--ink-dim)">Difficulty</span>
         <button class="btn" data-diff="0">Recruit</button><button class="btn" data-diff="1">Regular</button><button class="btn" data-diff="2">Veteran</button>
         <span style="flex:1"></span><button class="btn ghost" data-go="title">Back</button></div>
@@ -236,12 +327,21 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
   </div>
 
   <div id="briefing" class="screen dimc" hidden>
-    <div class="panel">
+    <div class="panel fx">
       <h2 id="bTitle"></h2>
       <p class="sub" id="bLine"></p>
-      <div class="brief" id="bText"></div>
-      <ul class="crit" id="bCrit"></ul>
-      <div class="row"><button class="btn cta" id="bGo">Launch</button><button class="btn" id="bCp" hidden>From checkpoint</button><button class="btn ghost" data-go="campaign">Back</button></div>
+      <div class="scroll"><div class="brief" id="bText"></div>
+      <ul class="crit" id="bCrit"></ul></div>
+      <div class="row"><button class="btn cta" id="bGo">Launch</button><button class="btn" id="bCp" hidden>From checkpoint</button><button class="btn" id="bFilm" hidden>Watch the film</button><button class="btn ghost" data-go="campaign">Back</button></div>
+    </div>
+  </div>
+
+  <div id="story" class="screen dimc" hidden>
+    <div class="panel fx">
+      <h2>The story so far</h2>
+      <p class="sub" id="stSub"></p>
+      <div class="story scroll" id="stText"></div>
+      <div class="row"><button class="btn cta" data-go="title">Back</button><span style="flex:1"></span><button class="btn ghost danger" id="stReset">Reset the story</button></div>
     </div>
   </div>
 
@@ -302,11 +402,12 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
   </div>
 
   <div id="results" class="screen dimc" hidden>
-    <div class="panel">
+    <div class="panel fx">
       <h2 id="rTitle">Mission complete</h2>
       <div class="big-medal"><div class="m" id="rMedal"></div><div><div id="rMedalTx" style="font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase"></div><div id="rDiff" style="color:var(--ink-dim)"></div></div></div>
+      <div class="scroll"><div class="brief" id="rStory" hidden></div>
       <ul class="crit" id="rCrit"></ul>
-      <div class="res" id="rStats"></div>
+      <div class="res" id="rStats"></div></div>
       <div class="row"><button class="btn cta" id="rNext">Continue</button><button class="btn" id="rRetry">Replay</button><button class="btn ghost" data-go="campaign">Flight plan</button></div>
     </div>
   </div>
@@ -332,13 +433,15 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
 
 <script>
 /* the game's scripts, in order (dynamic scripts with async=false run in insertion order). Not loaded at all while the
-   preview gate is closed; play-time counting (stats.js) only once the game is public. The post stack is Midnight Ops'
-   own (../ironveil/env/, shared, not copied): texgen.js and core.js give it the quality table it reads. */
+   preview gate is closed; play-time counting (stats.js) only once the game is public. The picture is the game's own
+   (js/world.js and the files it names: sky, clouds, ocean, terrain, render). */
 (function () {
   if (window.IW_LOCKED) { document.getElementById('iwLocked').style.display = 'grid'; document.getElementById('app').hidden = true; return; }
-  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', '../ironveil/assets/lib/meshopt_decoder.js', '../ironveil/env/texgen.js', '../ironveil/env/core.js', '../ironveil/env/post.js',
-    'js/core.js', 'js/audio.js', 'js/input.js', 'js/world.js', 'js/art.js', 'js/fx.js', 'js/flight.js', 'js/combat.js', 'js/units.js', 'js/mission.js',
-    'js/missions/school.js', 'js/missions/dawnstrike.js', 'js/missions/atoll.js', 'js/missions/fleetshield.js', 'js/missions/reefraid.js',
+  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', '../ironveil/assets/lib/meshopt_decoder.js',
+    'js/core.js', 'js/audio.js', 'js/input.js', 'js/world.js', 'js/sky.js', 'js/clouds.js', 'js/ocean.js', 'js/terrain.js', 'js/render.js', 'js/art.js', 'js/fx.js', 'js/weather.js', 'js/flight.js', 'js/combat.js', 'js/units.js', 'js/mission.js',
+    'js/missions/school.js', 'js/missions/dawnstrike.js', 'js/missions/atoll.js', 'js/missions/longreach.js', 'js/missions/fleetshield.js', 'js/missions/reefraid.js',
+    'js/missions/blackwater.js', 'js/missions/thunderhead.js', 'js/missions/narrows.js', 'js/missions/lastlight.js',
+    'js/story.js', 'js/cine.js', 'js/films.js',
     'js/hud.js', 'js/touch.js', 'js/menus.js', 'js/main.js', '/analytics/tracker.js'];
   if (!window.IW_PREVIEW) L.unshift('/e63334287a3deaa3/stats.js');
   L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; if (/stats\.js$/.test(src)) s.setAttribute('data-game', 'ironwing'); document.body.appendChild(s); });

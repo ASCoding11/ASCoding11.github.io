@@ -1,17 +1,17 @@
-/* Mission 1: Dawn Strike (carrier strike). Launch at first light and hit an enemy flotilla steaming west: two
+/* Mission 1: Dawn Strike (carrier strike). Launch at first light and hit an enemy flotilla steaming east: two
    destroyers (the job) and a cruiser (the bonus), with fighters overhead. Land to rearm and go again if you need to.
    Checkpoint when the first destroyer goes down. */
 (function () {
   'use strict';
   const V3 = THREE.Vector3;
-  const FLOT = new V3(2600, 0, 11500), FH = -Math.PI / 2, FS = 8;   // where the flotilla starts, its heading (west), speed m/s
+  const FLOT = new V3(2600, 0, 11500), FH = -Math.PI / 2, FS = 8;   // where the flotilla starts, its heading (east: +X is west here), speed m/s
   let G = null;
   const flotAt = t => FLOT.clone().add(new V3(Math.sin(FH), 0, Math.cos(FH)).multiplyScalar(FS * t));
   IW.missions.register({
     id: 'dawnstrike', num: 1, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
-    line: 'Two destroyers and a cruiser, steaming west. Sink the destroyers.',
+    line: 'Two destroyers and a cruiser, steaming east. Sink the destroyers.',
     briefing: [
-      'A scout found an enemy flotilla at first light, about twelve kilometres north of us and heading west to shell our landing beaches. Two destroyers screen a cruiser.',
+      'A scout found an enemy flotilla at first light, about twelve kilometres north of us and heading east to shell our landing beaches. Two destroyers screen a cruiser.',
       'Your flight launches with two bombs and six rockets each. A bomb on a destroyer\'s deck sinks it; a near miss only shakes it. Rockets and guns wear a ship down.',
       'Expect fighters over the flotilla and a lot of flak. Weave on the way in, drop level and low, and get out over the water.',
       'If you run dry, come back aboard: the deck crew will rearm you and you can launch again.'
@@ -54,7 +54,7 @@
       else M.when(() => !P.grounded && P.pos.y > 50, () => { M.done('takeoff'); mainObjs(); });
       // their fighters wake up when you come near; a second flight scrambles when a destroyer goes down
       M.when(() => { const s = U.byTag('ca')[0] || U.byTag('dd')[0]; return s && P.pos.distanceTo(s.pos) < 6500; }, () => { M.say('Strike lead', 'Bandits high, over the flotilla! Watch the flak.'); cap(2, 1800); });
-      M.when(() => U.alive('dd') < 2 && !M.flags.scramble, () => { M.flags.scramble = 1; M.after(20, () => { M.say('Resolute', 'More fighters inbound from the west.'); for (let i = 0; i < 3; i++) U.spawnPlane({ kind: 'raider', team: 'red', role: 'fighter', pos: P.pos.clone().add(new V3(-7000, 1400 + i * 80, (i - 1) * 300)), dir: new V3(1, 0, 0), tag: 'cap', skill: 1.1 }); }); });
+      M.when(() => U.alive('dd') < 2 && !M.flags.scramble, () => { M.flags.scramble = 1; M.after(20, () => { M.say('Resolute', 'More fighters inbound from the east.'); for (let i = 0; i < 3; i++) U.spawnPlane({ kind: 'raider', team: 'red', role: 'fighter', pos: P.pos.clone().add(new V3(-7000, 1400 + i * 80, (i - 1) * 300)), dir: new V3(1, 0, 0), tag: 'cap', skill: 1.1 }); }); });
       M.when(() => !G.carrier.alive, () => M.fail('The Resolute was sunk.'));
     }
   });

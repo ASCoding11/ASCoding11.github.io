@@ -166,6 +166,10 @@
       tail: { s0: 0.2, s1: 2.1, c0: 1.3, c1: 0.65, le0: -4.1, le1: -4.5, t: 0.1, y: 0.1 }, fin: { s0: 0.45, s1: 2.2, c0: 1.6, c1: 0.75, le0: -3.9, le1: -5.0, t: 0.1 },
       canopy: [0, 0.85, -0.4, 0.44, 0.44, 2.2], props: [[0, 0, 4.45, 1.65, 3]], guns: [[0, 0.95, -2.3]], gear: [[1.9, 1.3], [-1.9, 1.3]], spats: true, chevron: -3.0, gunners: [[0, 0.95, -2.3]] }
   };
+  // the later missions' types (their real models are in assets/campaign.glb): as stand-ins they borrow the nearest
+  // of the five above; the gunners' places are read from here whichever model is drawn
+  TYPES.jet = Object.assign({}, TYPES.fighter, { props: [] }); TYPES.ejet = Object.assign({}, TYPES.raider, { props: [] });
+  TYPES.heron = Object.assign({}, TYPES.bomber, { gunners: [[0, 1.3, -2.2], [0, 0.4, -8.2]] });
   A.TYPES = TYPES;
   const planeCache = {};
   function planeBody(kind, scheme) {
@@ -367,6 +371,7 @@
     const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding;
     const m = new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }); m.userData.linear = true;
     const p = new THREE.Mesh(new THREE.PlaneGeometry(34, 232), m); p.rotation.x = -Math.PI / 2; p.position.y = ship.deckY + 0.02; p.receiveShadow = true;
+    p.userData.dispose = () => { t.dispose(); m.dispose(); p.geometry.dispose(); };
     return p;
   };
 
@@ -448,7 +453,7 @@
   const SA = {}; ['plane', 'ship', 'structure', 'bombMesh', 'rocketMesh', 'torpedoMesh'].forEach(k => { SA[k] = A[k]; });
   A.standin = SA; A.T = {}; A.ready = false;
   const PROP_R = { fighter: 1.6, raider: 1.5, bomber: 1.85, torpedo: 1.75, dive: 1.65 };
-  const SHIP = { carrier: { deckY: 17.1, len: 232, beam: 34, island: { x: -15.5, z: 16, hx: 3.4, hz: 17, top: 41 } }, destroyer: { deckY: 7, len: 112, beam: 11.5 }, cruiser: { deckY: 9, len: 172, beam: 18 } };
+  const SHIP = { carrier: { deckY: 17.1, len: 232, beam: 34, island: { x: -15.5, z: 16, hx: 3.4, hz: 17, top: 41 } }, destroyer: { deckY: 7, len: 112, beam: 11.5 }, cruiser: { deckY: 9, len: 172, beam: 18 }, tanker: { deckY: 8.5, len: 150, beam: 20 } };
   const ratio = (a, b) => { const x = lin(a), y = lin(b); return new THREE.Color(x.r / y.r, x.g / y.g, x.b / y.b); };   // our side's and their side's grey, over the neutral grey the ships are painted in
   const TINT = { blue: ratio('#8693a0', '#9aa2a9'), red: ratio('#6d7566', '#9aa2a9') };
   const GROUND_TINT = { blue: new THREE.Color(0.95, 1.0, 1.05), red: new THREE.Color(1.03, 1.0, 0.92) };
@@ -503,9 +508,9 @@
   A.load = function (onProgress) {
     if (IW.params.has('standin') || !THREE.GLTFLoader) return Promise.resolve(false);
     const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
-    const files = [['aircraft', 'air'], ['ships', 'ship'], ['ground', 'ground']]; let done = 0;
+    const files = [['aircraft', 'air'], ['ships', 'ship'], ['ground', 'ground'], ['campaign', 'mixed']]; let done = 0;      // (campaign: the later missions' aircraft and the tanker)
     return Promise.all(files.map(([f, group]) => new Promise((res, rej) => L.load('assets/' + f + '.glb', g => {
-      for (const o of g.scene.children.slice()) { if (A.T[o.name]) console.warn('Ironwing: two models are named ' + o.name + '; root names must be unique across the files'); prep(o, group); A.T[o.name] = o; }
+      for (const o of g.scene.children.slice()) { if (A.T[o.name]) console.warn('Ironwing: two models are named ' + o.name + '; root names must be unique across the files'); prep(o, group === 'mixed' ? (SHIP[o.name] ? 'ship' : 'air') : group); A.T[o.name] = o; }
       if (onProgress) onProgress(++done / files.length); res();
     }, undefined, rej)))).then(() => { A.ready = true; return true; }).catch(e => { console.warn('Ironwing models did not load; using the code-made stand-ins', e); A.T = {}; A.ready = false; return false; });
   };
@@ -524,6 +529,7 @@
     root.children.filter(o => /_gun[LR]\d+$/.test(o.name)).sort((a, b) => +a.name.match(/\d+$/)[0] - +b.name.match(/\d+$/)[0]).forEach(g => parts.guns.push(g));
     parts.cockpitEye = get('_cockpitEye');
     for (const side of ['L', 'R']) { const g = get('_gear' + side); if (g) parts.legs.push({ piv: g, side: Math.sign(g.position.x) || 1 }); }
+    parts.nose = get('_gearN');      // a jet's nose leg: it folds back
     // moving parts that only some types have: the sliding hood (the player's type) and the bomb-bay doors
     parts.canopy = get('_canopy'); parts.bays = [get('_bayL'), get('_bayR')].filter(Boolean);
     const cz0 = parts.canopy ? parts.canopy.position.z : 0, cy0 = parts.canopy ? parts.canopy.position.y : 0;
@@ -569,6 +575,7 @@
         gearK = ctl && ctl.ai ? IW.clamp(gearK + Math.sign(want - gearK) * dt / 2.4, 0, 1) : want;
         const e = ease(IW.clamp(gearK, 0, 1));
         for (const L of parts.legs) { L.piv.visible = e > 0.015; L.piv.rotation.z = -(1 - e) * L.side * Math.PI / 2 * 0.97; }
+        if (parts.nose) { parts.nose.visible = e > 0.015; parts.nose.rotation.x = (1 - e) * Math.PI / 2 * 0.97; }
         // the hood slides back on the deck and closes for flight; the bay doors swing open for a bombing run
         if (parts.canopy) { hoodK = IW.clamp(hoodK + Math.sign((ctl && ctl.canopy ? 1 : 0) - hoodK) * dt / 1.4, 0, 1); const h = ease(hoodK); parts.canopy.position.z = cz0 - h * 0.62; parts.canopy.position.y = cy0 + h * 0.03; }
         if (parts.bays.length) { bayK = IW.clamp(bayK + Math.sign((ctl && ctl.bay ? 1 : 0) - bayK) * dt / 1.6, 0, 1); const b = ease(bayK) * 1.45; parts.bays[0].rotation.z = b; if (parts.bays[1]) parts.bays[1].rotation.z = -b; }
@@ -592,7 +599,7 @@
     return { side: mir ? 1 : -1, at };
   };
   A.ship = function (kind, team) {
-    const root = clone(kind); if (!root) return SA.ship(kind, team);
+    const root = clone(kind); if (!root) { const st = SA.ship(kind === 'tanker' ? 'cruiser' : kind, team); if (kind === 'tanker') { st.len = SHIP.tanker.len; st.beam = SHIP.tanker.beam; } return st; }
     root.traverse(o => { if (o.isMesh) o.material = tinted(o.material, team === 'blue' ? 'blue' : 'red', TINT); });
     const get = n => root.getObjectByName(kind + n), C = SHIP[kind];
     const out = { root, aa: [], funnels: [], deckY: C.deckY, len: C.len, beam: C.beam, stern: get('_wakeStern') };
@@ -666,13 +673,16 @@
   }
   const mun = (name, fb) => function () { const r = clone(name); if (!r) return SA[fb](); r.traverse(o => { if (o.isMesh) o.castShadow = true; }); return r; };
   A.bombMesh = mun('mun_bomb', 'bombMesh'); A.rocketMesh = mun('mun_rocket', 'rocketMesh'); A.torpedoMesh = mun('mun_torpedo', 'torpedoMesh');
-  // vegetation for the islands: [{ geometry, material, kind }] per variant, or null for the stand-ins
+  /* vegetation for the islands: [{ geometry, material, kind, name, matrix }] per variant, or null for the stand-ins.
+     matrix is the mesh's own place inside its model: the files store positions packed into whole numbers, and it is
+     this matrix that unpacks them into metres, so whoever draws the geometry directly has to apply it. */
   A.veg = function () {
     if (!A.ready) return null;
-    const out = [];
+    const out = [], inv = new THREE.Matrix4();
     for (const [name, kind] of [['palm0', 'palm'], ['palm1', 'palm'], ['tree0', 'tree'], ['tree1', 'tree'], ['tree2', 'tree'], ['bush0', 'bush']]) {
       const r = A.T[name]; if (!r) return null;
-      r.traverse(o => { if (o.isMesh) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) out.push({ geometry: o.geometry, material: m, kind, name }); });
+      r.updateMatrixWorld(true); inv.copy(r.matrixWorld).invert();
+      r.traverse(o => { if (o.isMesh) { const matrix = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld); for (const m of (Array.isArray(o.material) ? o.material : [o.material])) out.push({ geometry: o.geometry, material: m, kind, name, matrix }); } });
     }
     return out;
   };

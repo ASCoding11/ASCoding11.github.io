@@ -8,7 +8,8 @@ description: Build or extend a game in Arjun's realistic war-game series (Midnig
 > **Midnight Ops was rebuilt from scratch.** It no longer uses model files, the `IVEnv` environment kit, the Blender
 > tools in `ironveil/tools/` or the old `IV.*` modules described below: everything is generated in code on a
 > `window.MO` namespace (see its README entry for the files). Where this skill names an old Midnight Ops file or
-> pipeline, treat it as history; Ironwing still uses `ironveil/env/core.js`, `post.js` and `texgen.js`.
+> pipeline, treat it as history. Ironwing no longer loads `ironveil/env/` either: it has its own render stack (see
+> Aircraft below).
 
 Midnight Ops (`e63334287a3deaa3/ironveil/`) is the reference game for the series. Every new entry (a tank
 game, a dogfight game, a naval game, more Midnight Ops missions) should feel like part of the same family: the same
@@ -233,13 +234,20 @@ gravity and wind, and stealth light from game data. Missions 2 to 8 are already 
 - Aim assist stays on the series' difficulty scale.
 
 **Ironwing (`ironwing/`) is the aircraft entry** and the reference for the next vehicle game: the flight model and
-mouse-aim instructor (`js/flight.js`), decks and runways as moving frames you land on (`IW.units.decks()`), AI aircraft
-on a kinematic model with roles (`js/units.js`), one wave function shared by the ocean shader and ship buoyancy
-(`js/world.js`), projectile combat against gameplay volumes (`js/combat.js`), and missions as data with checkpoints
-that remember what was destroyed (`js/mission.js`). It loads only `texgen.js`, `core.js` and `post.js` from
-`ironveil/env/` (for the post stack and its quality table) and added the `sea` and `sunset` grades there. The kit has
-not moved to a shared folder yet: do that, in its own commit, when a game needs more of it than the post stack. A
-chase camera did fine with a 3 m near plane and a 36 km far plane, no logarithmic depth buffer.
+mouse-aim instructor (`js/flight.js`; two aircraft from one model, `IW.TUNING.fighter` and `IW.TUNING.jet`), decks and
+runways as moving frames you land on (`IW.units.decks()`), AI aircraft on a kinematic model with roles
+(`js/units.js`), projectile combat against gameplay volumes (`js/combat.js`), missions as data with checkpoints that
+remember what was destroyed (`js/mission.js`), and Midnight Ops' progression: one story, a mission locked until the one
+before is done, an opening film each (`js/story.js`, `js/cine.js`, `js/films.js`).
+
+Its picture is its own render stack on r187, not the old `IVEnv` kit, and it loads nothing from `ironveil/env/`:
+a sky baked by scattering sunlight once per mood (`js/sky.js`), one marched cloud layer that every later surface sinks
+into (`js/clouds.js`), an ocean whose wave function is written twice with the same numbers, in JS for ships and
+splashes and in GLSL for the drawn mesh (`js/ocean.js`), height-field islands whose one grid feeds the mesh, the
+textures and `W.landAt` (`js/terrain.js`), and one half-float frame path for every tier (`js/render.js`).
+`js/world.js` is the hub and holds the Low/Medium/High table. The bullets above (impostor-sprite clouds, the IVEnv
+ground below 300 m) were the plan before that stack existed: where they differ, follow Ironwing's code and its README
+entry. A chase camera did fine with a 3 m near plane and a 40 km far plane, no logarithmic depth buffer.
 
 **Naval.**
 - Ocean from `Water.js` (r128) plus a sea HDRI or `Sky.js`.

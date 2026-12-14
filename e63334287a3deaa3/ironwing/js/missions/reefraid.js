@@ -1,6 +1,7 @@
-/* Mission 4: Fire on Kalder Reef (base attack). At sunset, strike the enemy airfield on Kalder Reef: burn its fuel,
+/* Mission 5: Fire on Kalder Reef (base attack). At sunset, strike the enemy airfield on Kalder Reef: burn its fuel,
    blind its radar and silence its flak, while its fighters scramble from the runway. Then get home and land.
-   Checkpoints when the fuel is burning and when the defences are down. */
+   On the way out two Wraith jets make one fast pass and leave: the first anyone has seen of them (the story picks
+   this up). Checkpoints when the fuel is burning and when the defences are down. */
 (function () {
   'use strict';
   const V3 = THREE.Vector3;
@@ -17,11 +18,11 @@
   ];
   let G = null;
   IW.missions.register({
-    id: 'reefraid', num: 4, title: 'Fire on Kalder Reef', kind: 'Base attack', mood: 'sunset',
+    id: 'reefraid', num: 5, title: 'Fire on Kalder Reef', kind: 'Base attack', mood: 'sunset',
     line: 'Burn the fuel, blind the radar, silence the flak. Then come home.',
     briefing: [
       'Kalder Reef is the airfield their raids fly from. Tonight we hit it before they can refuel for tomorrow.',
-      'Three fuel tanks sit at the north end of the runway. The radar mast is east of them, and three heavy flak guns ring the field. Light guns are everywhere.',
+      'Three fuel tanks sit on the north side of the runway. The radar mast stands across the runway from them, near its western end, and three heavy flak guns ring the field. Light guns are everywhere.',
       'You carry two bombs and eight rockets. Bombs for the fuel, rockets and guns for the guns and the mast. Their fighters will scramble from the runway when they see you: catching them low and slow is the easy way.',
       'When the jobs are done, fly south to the Resolute and land. The sun will be down soon.'
     ],
@@ -53,6 +54,19 @@
       cap(cp ? 2 : 3, 1500);
       M.obj('takeoff', 'Take off', {}); if (cp) M.done('takeoff');
       const left = tag => U.alive(tag);
+      // the first Wraiths: two jets come down out of the north-east as you turn for home, make their pass and are gone
+      // again inside a minute, faster than a Kestrel can follow. They can be shot down, but nothing asks you to.
+      const wraiths = () => {
+        if (M.flags.wraiths) return; M.flags.wraiths = 1;
+        M.after(14, () => {
+          if (P.grounded) return;
+          const from = P.pos.clone().add(new V3(-5200, 0, 3600)); from.y = Math.max(900, P.pos.y + 700);
+          const js = M.bandits({ n: 2, kind: 'ejet', pos: from, toward: P.pos, tag: 'wraith', skill: 1.1 });
+          M.say('Strike lead', 'Fast movers, north-east, high! What are those? They have no propellers!');
+          M.after(9, () => M.say('Hale', 'Don\'t run from them, you can\'t. Turn hard and make them miss.'));
+          M.after(46, () => { let n = 0; for (const j of js) if (j.alive) { j.quit = new V3(-0.8, 0, 0.6).normalize(); n++; } if (n) M.say('Strike lead', 'They\'re breaking off. Nothing we have could catch them. Home, all of you.'); });
+        });
+      };
       const jobs = () => {
         if (cp < 1) M.obj('fuel', 'Destroy the fuel tanks', { count: () => (3 - left('fuel')) + '/3', marker: () => U.byTag('fuel').filter(e => e.alive) });
         else { M.obj('fuel', 'Destroy the fuel tanks', {}); M.done('fuel'); }
@@ -69,11 +83,12 @@
           M.say('Resolute', 'Strike reports targets destroyed. Come home, Kestrel. Deck lights are on.');
           M.obj('land', 'Land on the Resolute', { marker: () => G.carrier.toWorld(0, G.carrier.deckY + 20, -60) });
           M.when(() => P.state === 'rearm' && !left('fuel') && !left('radar') && !left('flak'), () => { M.done('land'); M.after(2.5, () => M.complete()); });
+          wraiths();
         });
       };
       if (cp) jobs(); else M.when(() => !P.grounded && P.pos.y > 50, () => { M.done('takeoff'); jobs(); M.say('Strike lead', 'Kalder Reef bears north, eleven kilometres. Stay low until the last minute.'); });
       M.when(() => P.pos.distanceTo(isl) < 5200, () => scramble(3));
-      M.when(() => M.isDone('fuel') && !M.flags.second, () => { M.flags.second = 1; M.after(30, () => { M.say('Resolute', 'More fighters coming in from the north-west. They want revenge.'); for (let i = 0; i < 3; i++) U.spawnPlane({ kind: 'raider', team: 'red', role: 'fighter', pos: isl.clone().add(new V3(-6000, 1600 + i * 90, 3000 + i * 100)), dir: new V3(1, 0, -0.5).normalize(), tag: 'cap', skill: 1.1 }); }); });
+      M.when(() => M.isDone('fuel') && !M.flags.second, () => { M.flags.second = 1; M.after(30, () => { M.say('Resolute', 'More fighters coming in from the north-east. They want revenge.'); for (let i = 0; i < 3; i++) U.spawnPlane({ kind: 'raider', team: 'red', role: 'fighter', pos: isl.clone().add(new V3(-6000, 1600 + i * 90, 3000 + i * 100)), dir: new V3(1, 0, -0.5).normalize(), tag: 'cap', skill: 1.1 }); }); });
       M.when(() => !G.carrier.alive, () => M.fail('The Resolute was sunk.'));
     }
   });

@@ -17,6 +17,7 @@
   };
   // ---------------------------------------------------------------- bullets
   C.shoot = function (o, dir, owner, speed, dmg, tracer, life) {
+    if (IW.cine && IW.cine.on) return;      // nobody fires while an opening film is playing: the mission has not begun
     const b = pool.pop() || {};
     const base = owner.vel || tA.set(0, 0, 0);
     b.x = o.x; b.y = o.y; b.z = o.z; b.vx = dir.x * speed + base.x; b.vy = dir.y * speed + base.y; b.vz = dir.z * speed + base.z;
@@ -200,6 +201,7 @@
 
   // ---------------------------------------------------------------- heavy flak
   C.flak = function (from, target, err, owner) {
+    if (IW.cine && IW.cine.on) return;
     const F = T.flak, d = from.distanceTo(target.pos), t = d / F.speed;
     const aim = target.pos.clone().addScaledVector(target.vel, t);
     aim.x += (Math.random() - 0.5) * err * d * 0.06; aim.y += (Math.random() - 0.5) * err * d * 0.05; aim.z += (Math.random() - 0.5) * err * d * 0.06;

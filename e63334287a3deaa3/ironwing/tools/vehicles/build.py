@@ -1,4 +1,4 @@
-# Ironwing vehicles: build driver.  python build.py OUTDIR [what ...]   (what: fighter raider bomber torpedo dive | ships | ground | all)
+# Ironwing vehicles: build driver.  python build.py OUTDIR [what ...]   (what: fighter raider bomber torpedo dive jet ejet heron | ships | tanker | ground | all)
 # Writes one GLB per group into OUTDIR; pack.mjs then compresses and merges them into ../../assets/.
 # TEX=2048 (the default; TEX=0 for vertex colours only) bakes the texture sets of the two hero models, the fighter and
 # the carrier (texbake.py), into OUTDIR/tex. THREADS (default 2) limits Cycles.
@@ -37,12 +37,14 @@ def aircraft(kind, out):
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     what = sys.argv[2:] or ['all']
-    kinds = ['fighter', 'raider', 'bomber', 'torpedo', 'dive']
+    kinds = ['fighter', 'raider', 'bomber', 'torpedo', 'dive', 'jet', 'ejet', 'heron']
     for w in what:
         if w in kinds or w in ('all', 'aircraft'):
             for k in (kinds if w in ('all', 'aircraft') else [w]):
                 aircraft(k, out)
         if w in ('ships', 'all'):
             import ships; ships.build_all(out, TEX, os.path.join(out, 'tex'))
+        if w in ('tanker', 'all'):
+            import ships; ships.build_all(out, 0, None, kinds=('tanker',))
         if w in ('ground', 'all'):
             import ground; ground.build_all(out)

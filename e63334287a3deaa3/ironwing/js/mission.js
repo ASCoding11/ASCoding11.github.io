@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const V3 = THREE.Vector3;
-  const M = IW.mission = { diff: 1, objs: [], def: null, time: 0, finished: false, failed: false, flags: {}, stats: null, killed: new Set(), markers: [] };
+  const M = IW.mission = { diff: 1, objs: [], def: null, time: 0, finished: false, failed: false, flags: {}, stats: null, killed: new Set(), markers: [], wards: [] };
   function freshStats() { return { time: 0, kills: 0, killsBy: {}, shots: 0, hits: 0, damage: 0, bombs: 0, bombHits: 0, rockets: 0, rocketHits: 0, landedByHand: 0, autolands: 0, wingLost: 0, sunk: 0, destroyed: 0 }; }
   M.stats = freshStats();
   let timers = [], conds = [];
@@ -19,14 +19,16 @@
     const W = IW.world, U = IW.units;
     U.remove(); IW.combat.clear(); IW.fx.clear(); W.reset();
     M.def = def; M.objs = []; timers = []; conds = []; M.flags = Object.assign({}, data && data.flags || {}); M.time = data && data.time || 0;
-    M.finished = M.failed = false; M.markers = []; M.cp = cp || 0; M.cpData = data || null;
+    M.finished = M.failed = false; M.markers = []; M.wards = []; M.alert = null; M.cp = cp || 0; M.cpData = data || null;
     M.stats = Object.assign(freshStats(), data && data.stats || {});
     M.killed = new Set(data && data.dead || []);
-    W.setMood(def.mood);
-    if (!IW.player.model) IW.player.create();
+    M.opening = null; M.loading = true;  // a radio line said while the mission is being set up waits for play to begin (main.js says it)
+    W.setMood(def.mood, def.sky);        // def.sky: this mission's own changes laid over the mood (sun, cloud, sea)
+    IW.player.create(def.aircraft);      // 'jet' for the Whistler missions; the Kestrel otherwise
     IW.player.loadout = Object.assign({ bombs: 0, rockets: 0 }, def.loadout || {});
     def.build(M, data || {});
     def.setup(M, cp || 0, data || {});
+    M.loading = false;
     IW.hud.objectives();
   };
   // ---------------------------------------------------------------- script API
@@ -41,7 +43,7 @@
   M.isDone = id => { const o = M.objs.find(x => x.id === id); return !!o && o.state === 'done'; };
   M.when = function (cond, fn) { conds.push({ cond, fn }); };
   M.after = function (sec, fn) { timers.push({ t: M.time + sec, fn }); };
-  M.say = function (who, text, dur) { IW.hud.say(who, text, dur); };
+  M.say = function (who, text, dur) { if (M.loading) { M.opening = [who, text, dur]; return; } IW.hud.say(who, text, dur); };
   M.checkpoint = function (n, data) {
     if (n <= M.cp) return;   // never step back to an earlier checkpoint
     M.cp = n;
@@ -67,6 +69,8 @@
     IW.emit('missionComplete', { crit, medal, stats: s });
   };
   // markers for the HUD: objective points and entities
+  // the aircraft this mission asks you to keep alive: the HUD lists each with its state (M.wards = [] clears it)
+  M.ward = function (list, title) { M.wards = list || []; M.wardTitle = title || 'Escort'; };
   M.mark = function (id, target, label) { M.markers = M.markers.filter(m => m.id !== id); if (target) M.markers.push({ id, target, label }); };
 
   // ---------------------------------------------------------------- shared setups
@@ -90,8 +94,19 @@
       const sl = slots[i], start = o && o.pos ? o.pos.clone() : P.pos.clone();
       if (P.grounded) { start.addScaledVector(f, 900 + i * 60); start.y = 380 + i * 20; }
       start.addScaledVector(side, sl[0]);
-      const w = IW.units.spawnPlane({ kind: 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6 });
-      w.speed = 120; out.push(w);
+      const w = IW.units.spawnPlane({ kind: P.jet ? 'jet' : 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6 });
+      w.speed = P.grounded ? 120 : Math.max(120, P.vel.length()); out.push(w);
+    }
+    return out;
+  };
+
+  // a flight of enemy fighters in a loose vic: { n, pos, toward | dir, kind ('raider' or 'ejet'), tag, hunt (the tag
+  // they go for first: the bombers or jets you are escorting), skill, home, hpK }
+  M.bandits = function (o) {
+    const out = [], dir = (o.dir || (o.toward ? o.toward.clone().sub(o.pos).setY(0) : new V3(0, 0, 1))).clone().normalize(), side = new V3().crossVectors(dir, new V3(0, 1, 0)).normalize();
+    for (let i = 0; i < o.n; i++) {
+      const row = Math.ceil(i / 2), s = i === 0 ? 0 : (i % 2 ? 1 : -1), p = o.pos.clone().addScaledVector(side, s * row * 90).addScaledVector(dir, -row * 70); p.y = Math.max(140, p.y + row * 25);
+      out.push(IW.units.spawnPlane({ kind: o.kind || 'raider', team: 'red', role: 'fighter', pos: p, dir, tag: o.tag || 'bandit', skill: o.skill || 1, home: o.home, hpK: o.hpK || 1, hunt: o.hunt, speed: o.kind === 'ejet' ? 200 : 0 }));
     }
     return out;
   };
@@ -105,7 +120,7 @@
     if (M.def.step) M.def.step(M, dt);
   };
   // ---------------------------------------------------------------- shared events
-  const NAMES = { raider: 'fighter', bomber: 'bomber', torpedo: 'torpedo bomber', dive: 'dive bomber', fighter: 'fighter', destroyer: 'destroyer', cruiser: 'cruiser', carrier: 'carrier' };
+  const NAMES = { raider: 'fighter', bomber: 'bomber', torpedo: 'torpedo bomber', dive: 'dive bomber', fighter: 'fighter', ejet: 'Wraith jet', jet: 'jet', heron: 'Heron', destroyer: 'destroyer', cruiser: 'cruiser', carrier: 'carrier', tanker: 'tanker' };
   IW.on('kill', (v, k) => {
     if (!M.def) return;
     if (v.uid) M.killed.add(v.uid);
@@ -114,10 +129,11 @@
       if (v.tag === 'wing') { M.stats.wingLost++; IW.hud.feed(v.name + ' is down', true); M.say(v.name, 'I\'m hit, I\'m going in!'); }
       else if (v.isShip) IW.hud.feed('We lost a ' + what, true);
       else if (v.isGround) IW.hud.feed('Base hit: ' + v.kind, true);
+      else if (v.isPlane && v.name) IW.hud.feed(v.name + ' is down', true);      // one of the aircraft you are escorting
       return;
     }
     if (k && k.isPlayer) {
-      if (v.isPlane) { M.stats.kills++; M.stats.killsBy[v.role] = (M.stats.killsBy[v.role] || 0) + 1; }
+      if (v.isPlane) { M.stats.kills++; M.stats.killsBy[v.role] = (M.stats.killsBy[v.role] || 0) + 1; if (v.kind === 'ejet') M.flags.wraith = (M.flags.wraith || 0) + 1; }   // flags.wraith: enemy jets you shot down yourself
       if (v.isShip) M.stats.sunk++; if (v.isGround) M.stats.destroyed++;
       IW.hud.feed('You ' + (v.isShip ? 'sank a ' : v.isGround ? 'destroyed a ' : 'shot down a ') + what);
       IW.hud.killMark();
