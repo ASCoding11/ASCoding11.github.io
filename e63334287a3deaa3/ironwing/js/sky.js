@@ -54,8 +54,8 @@
     // a line of thunderstorms: a low dark base, towers through the top of the layer, rain, a heavy sea
     storm: { sun: [30, 150, '#dfe6ee', 0.8], air: { mie: 3, sky: 0.55, grey: 0.9, dim: 0.75 }, fog: { d: 1.0e-4, h: 1500, glow: 0.03, k: [0.97, 1, 1.05] },
       sea: { deep: '#143642', scatter: '#2c666c', shallow: '#52a49c', wind: 1.8, dir: -0.9, foam: 0.9 }, hemi: 0.5,
-      clouds: { cover: 0.9, type: 0.95, base: 700, top: 4200, seed: 33, wind: [14, 5], cirrus: 0, sigma: 0.06, dark: 0.6, rain: 1 },
-      grade: { exp: 1.5, con: 1.06, sat: 0.78, lo: [0.95, 1.0, 1.05], hi: [1.0, 1.0, 1.02], vig: 0.42, bloom: 0.06 } },
+      clouds: { cover: 0.9, type: 0.95, base: 700, top: 4200, seed: 33, wind: [14, 5], cirrus: 0, sigma: 0.06, dark: 0.6, rain: 1, bolts: 0.16 },
+      grade: { exp: 1.3, con: 1.06, sat: 0.78, lo: [0.95, 1.0, 1.05], hi: [1.0, 1.0, 1.02], vig: 0.42, bloom: 0.06 } },
     // cold, clear northern air over grey rock and snow (the fjord)
     north: { sun: [21, 212, '#ffe9cc', 2.5], air: { mie: 0.7, sky: 1.05, grey: 0, dim: 1 }, fog: { d: 3.4e-5, h: 1100, glow: 0.35, k: [0.8, 1, 1.28] },
       sea: { deep: '#0a3146', scatter: '#1c6470', shallow: '#48aaa8', wind: 0.75, dir: 2.6, foam: 0.2 }, hemi: 0.3,
@@ -95,8 +95,8 @@
     float iwHazeT(vec3 ro, vec3 p){ vec3 v = p - ro; float t = length(v); return exp(-iwHazeOD(ro.y, v.y / max(t, 0.001), t)); }`;
   // the light on something white, matt and facing up (foam, spray): sun (vis: 0 in shadow .. 1) and sky
   W.GLSL.light = `
-    uniform vec3 uZen, uHor;
-    vec3 iwFlatLight(float vis){ return uSunCol * ((max(uSunDir.y, 0.0) * 0.8 + 0.08) * vis) + uZen * 0.8 + uHor * 0.5; }`;
+    uniform vec3 uZen, uHor, uAmb;
+    vec3 iwFlatLight(float vis){ return uSunCol * ((max(uSunDir.y, 0.0) * 0.8 + 0.08) * vis) + uAmb; }`;
 
   // ---------------------------------------------------------------- baking the sky
   const BAKE = `precision highp float; varying vec2 vUv;
@@ -271,6 +271,14 @@
     ring(0.5, cB); W.hemi.color.copy(cB); W.hemi.groundColor.copy(U.uGround.value).multiplyScalar(1.6); W.hemi.intensity = m.hemi;
     // the clouds' own light: sky from above, the sea's and the horizon's from below
     U.uCloudTop.value.copy(cB).lerp(U.uZen.value, 0.5); U.uCloudBot.value.copy(U.uHor.value).multiplyScalar(0.45).add(cC.copy(U.uGround.value).multiplyScalar(0.8));
+    /* what the sky gives a matte surface facing up, so that things lit by hand (the woods' cards, foam) sit in the same
+       light as the island under them: the fill light, plus the reflection map's share (S.env: the baked sky, greyed by
+       the cloud cover), each height of sky counted by how squarely it faces the ground */
+    { const cov = IW.clamp((m.clouds.cover - 0.45) * 1.8, 0, 0.95), A = U.uAmb.value.setRGB(0, 0, 0); let ws = 0;
+      for (const h of [0.15, 0.4, 0.65, 0.9]) { ring(h, cA); A.r += cA.r * h; A.g += cA.g * h; A.b += cA.b * h; ws += h; }
+      A.multiplyScalar((1 - cov) / ws);
+      cA.copy(U.uCloudBot.value).add(U.uCloudTop.value).multiplyScalar(0.55 * cov); A.add(cA); cA.copy(U.uSunCol.value).multiplyScalar(0.1 * (1 - cov) * cov); A.add(cA);
+      cA.copy(W.hemi.color).multiplyScalar(W.hemi.intensity); A.add(cA); }
     IW.R.grade(m.grade);
     // fire and tracers keep their own brightness: a mood that opens the exposure up (night) must not blow them out with it
     U.uEmis.value = 2.6 / Math.pow(m.grade.exp, 0.72);

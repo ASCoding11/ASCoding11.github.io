@@ -150,11 +150,14 @@
           // white water: caps when the wind is up (small flecks, longer across the wind than along it, each trailing
           // a patch of old foam), surf where the sea meets the sand
           float foamTex = r2.a * 0.6 + texture2D(tRip, q / 7.3 + vec2(uTime * 0.03, 0.0)).a * 0.4 * near + 0.4 * (1.0 - near) * r1.a;
-          vec2 qc = q / vec2(47.0, 113.0) - vec2(uTime * 0.04, 0.0), qd = mat2(0.891, 0.454, -0.454, 0.891) * q / vec2(29.0, 71.0) - vec2(uTime * 0.055, 0.31);
+          vec2 qc = q / vec2(27.0, 66.0) - vec2(uTime * 0.07, 0.0), qd = mat2(0.891, 0.454, -0.454, 0.891) * q / vec2(17.0, 41.0) - vec2(uTime * 0.09, 0.31);
           float gustP = texture2D(tRip, q / 1310.0 + vec2(0.13, uTime * 0.0011)).b + texture2D(tRip, q / 367.0 - vec2(uTime * 0.004, 0.4)).b - 1.0;      // they come in patches, where the gusts are
           float capN = texture2D(tRip, qc).b * 0.5 + texture2D(tRip, qd).b * 0.5 + (crest - 0.5) * 0.2 + gustP * 0.45;
           float thr = max(0.66, 0.84 - uSea.y * 0.24);
-          float caps = smoothstep(thr, thr + 0.05, capN) * smoothstep(0.15, 0.6, foamTex + 0.2) + smoothstep(thr - 0.09, thr + 0.02, capN) * smoothstep(0.35, 0.8, foamTex) * 0.3;
+          // how much of a breaking crest is here is a soft patch; the fine foam pattern fills it in from its brightest
+          // cells outward, so a cap's edge is lace, not an outline (a hard cut through the big slow patterns shows their texels)
+          float capM = smoothstep(thr - 0.07, thr + 0.09, capN), lo = 0.95 - capM * 0.45;
+          float caps = pow(capM, 0.7) * smoothstep(lo, lo + 0.3, foamTex + 0.25) + smoothstep(thr - 0.2, thr - 0.03, capN) * smoothstep(0.55, 0.95, foamTex) * 0.2;
           caps = mix(caps, uSea.y * 0.12, smoothstep(2500.0, 9000.0, dist));                       // far off they run together into a paler sea
           float surf = 0.0;
           if (bed > -12.0) {
@@ -164,7 +167,7 @@
           }
           float foam = clamp(max(caps, surf), 0.0, 1.0);
           vec3 white = vec3(0.9, 0.93, 0.95) * iwFlatLight(sunVis);
-          col = mix(col, white, foam * 0.9);
+          col = mix(col, white, foam * (0.6 + 0.3 * foamTex));
           // far out, the same plain sea the sky draws beyond this mesh, so there is no seam at its edge
           vec3 flat3 = mix(uGround, iwSky(normalize(vec3(-v.x, abs(v.y) + 0.02, -v.z))), (0.02 + 0.98 * pow(1.0 - max(v.y, 0.0), 5.0)) * 0.85);
           col = mix(col, flat3, smoothstep(${(R * 0.62).toFixed(1)}, ${(R * 0.97).toFixed(1)}, vDist));

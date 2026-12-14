@@ -24,7 +24,7 @@
   W.GLSL.cloudU = `uniform sampler2D tWeather; uniform vec4 uCloudA, uCloudB, uCloudC;`;
   // uCloudA: base (m), top (m), 1 / weather tile, thickness (per metre at full density)
   // uCloudB: the layer's drift x, z (m), 1 / shape tile, how much the small noise eats
-  // uCloudC: extra cover (-1..1), darkness of deep cloud (storms), rain, unused
+  // uCloudC: extra cover (-1..1), darkness of deep cloud (storms), rain, how much of the sky the layer covers (0 broken cloud .. 1 a deck)
   W.GLSL.shadow = W.GLSL.cloudU + `
     float iwCloudShadow(vec3 p){
       float base = uCloudA.x, top = uCloudA.y, yA = max(mix(base, top, 0.22), p.y);
@@ -212,6 +212,7 @@
     return rm(rm(nr, fb - 1, 1) * prof, 1 - cov * 0.84, 1) * cov;
   };
   W.rainAt = (x, z) => weather ? wAt(x, z, 2) : 0;      // 0..1: is it raining on the sea here
+  W.coverAt = (x, z) => weather ? wAt(x, z, 0) : 0;     // 0..1: how much cloud stands over this spot
 
   // ---------------------------------------------------------------- the march
   /* Each ray crosses the layer in two gaits. Through clear air it strides: one cheap look at the cover map says
@@ -235,7 +236,7 @@
         layout(location = 0) out highp vec4 oCol; layout(location = 1) out highp vec4 oInfo;
         in vec2 vUv;
         uniform vec3 uCamR, uCamU, uCamF, uCamPos; uniform vec4 uMarch;      // uMarch: shortest step (m), -, how far (m), -
-        uniform vec3 uCloudLit, uCloudTop, uCloudBot, uBoltCol; uniform vec4 uBolt; uniform float uTime;
+        uniform vec3 uCloudLit, uCloudTop, uCloudBot, uCloudUnder, uBoltCol; uniform vec4 uBolt; uniform float uTime;
         uniform sampler2D tCover;
         ${W.GLSL.atmo}
         ${W.GLSL.cloudU}
@@ -297,6 +298,15 @@
               vec3 S = uSunCol * uCloudLit * (exp(-tau) * phA + exp(-tau * 0.14) * 0.3 * phB);       // straight from the sun, and what found its way in by many paths
               vec3 amb = mix(uCloudBot, uCloudTop, hh) * (0.42 + 0.5 * exp(-d * 5.0)) * (0.6 + 0.4 * smoothstep(0.0, 0.5, hh));
               amb *= mix(1.0, 0.3 + 0.7 * hh, uCloudC.y);                                          // storms: a dark belly
+              { // and darker under a tall cloud than under a thin one: the base of a tower is slate, the edge of the sheet pale
+                vec4 wv = textureLod(tWeather, (p.xz - uCloudB.xy) * uCloudA.z + 0.5, 1.0); float cvv = clamp(wv.r + uCloudC.x, 0.0, 1.0);
+                float above = max(mix(0.22, 1.0, wv.g) * (0.3 + 0.7 * smoothstep(0.1, 1.0, cvv)) - hh, 0.0);
+                amb *= mix(1.0, exp(-above * 2.4), 0.35 + 0.65 * uCloudC.y);
+                /* under a deck that covers the sky, its base is what lights the world below, so it reads about what a
+                   white card on the ground does (uCloudUnder): and a storm's is never one flat grey, but pale where the
+                   deck is thin and light leaks down and slate under the cores, in lobes a kilometre or so across */
+                if (uCloudC.w > 0.01) { float lobe = textureLod(tNoise, vec3(p.x - uCloudB.x, 0.0, p.z - uCloudB.y) * (uCloudB.z * 1.7) + vec3(0.0, 0.37, 0.0), 1.0).r;
+                  amb = mix(amb, uCloudUnder * mix(1.0, 0.36 + 1.6 * lobe * lobe * lobe, clamp(uCloudC.y * 1.7, 0.0, 1.0)), uCloudC.w * (1.0 - smoothstep(0.0, 0.3, hh))); } }
               S += amb;
               if (uBolt.w > 0.001) { vec3 b = p - uBolt.xyz; S += uBoltCol * (uBolt.w * 9.0e5 / (9.0e4 + dot(b, b))); }
               float w = T * (1.0 - Tr), tk = tl * 0.001;
@@ -341,7 +351,8 @@
   CL.set = function (m) {
     const c = CL.spec = m.clouds, U = W.U;
     U.uCloudA.value.set(c.base, c.top, 1 / TILE, c.sigma || 0.045);
-    U.uCloudB.value.w = c.erode == null ? 0.32 : c.erode; U.uCloudC.value.set(0, c.dark || 0, c.rain || 0, 0);
+    U.uCloudB.value.w = c.erode == null ? 0.32 : c.erode; U.uCloudC.value.set(0, c.dark || 0, c.rain || 0, IW.clamp((c.cover - 0.45) * 1.8, 0, 0.95));
+    U.uCloudUnder.value.copy(U.uAmb.value).multiplyScalar(0.85);
     U.uCloudLit.value.setRGB(1, 1, 1);
     wx = wz = 0; U.uCloudB.value.x = U.uCloudB.value.y = 0;
     makeWeather(c);

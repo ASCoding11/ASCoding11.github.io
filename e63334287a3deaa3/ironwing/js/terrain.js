@@ -415,11 +415,13 @@
         }`,
       fragmentShader: `uniform sampler2D tAtlas; varying vec2 vUv; varying vec3 vK;
         #include <fog_pars_fragment>
-        ${W.GLSL.light}
+        uniform vec3 uAmb;
         void main(){
           vec4 t = texture2D(tAtlas, vUv); if (vK.z < 0.02) discard;
           float al = clamp((t.a - 0.42) / max(fwidth(t.a), 0.0001) + 0.5, 0.0, 1.0); if (al < 0.5 ${msaa ? '&& t.a < 0.25' : ''}) discard;
-          gl_FragColor = vec4(t.rgb * t.rgb * vK.x * iwFlatLight(vK.y), al);
+          // lit like the canopy they stand in: the sun by its height, and the whole sky's light on a surface facing up
+          vec3 light = uSunCol * ((max(uSunDir.y, 0.0) * 0.8 + 0.06) * vK.y) + uAmb;
+          gl_FragColor = vec4(t.rgb * t.rgb * (1.2 * vK.x) * light + uAmb * 0.02, al);      // (the last: leaves shine a little with the sky, so a wood in poor light is dark green, not a black cut-out)
           #include <fog_fragment>
         }`
     });

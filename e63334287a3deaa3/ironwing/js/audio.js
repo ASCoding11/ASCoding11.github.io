@@ -49,7 +49,7 @@
     wind.bp.frequency.setTargetAtTime(300 + speed * 6, t, 0.2);
   };
   A.stallHorn = function (on) { if (warn) warn.g.gain.setTargetAtTime(on && (ctx.currentTime * 4 | 0) % 2 ? 0.035 : 0, ctx.currentTime, 0.01); };
-  A.silence = function () { if (!ctx) return; const t = ctx.currentTime; eng.g.gain.setTargetAtTime(0, t, 0.2); wind.g.gain.setTargetAtTime(0, t, 0.2); warn.g.gain.setTargetAtTime(0, t, 0.02); };
+  A.silence = function () { if (!ctx) return; const t = ctx.currentTime; eng.g.gain.setTargetAtTime(0, t, 0.2); wind.g.gain.setTargetAtTime(0, t, 0.2); warn.g.gain.setTargetAtTime(0, t, 0.02); if (A.rain) A.rain(0); };
 
   // distance, pan and delay for a sound at world position p
   function place(p) {
@@ -95,5 +95,21 @@
   A.whoosh = function (p) { if (!ctx) return; const o = out(p, 0.6); noise(o.node, o.t, 0.7, 600, 3200, 'bandpass', 1.4, 0.4); };
   A.clunk = function () { if (!ctx) return; const t = ctx.currentTime; noise(sfx, t, 0.18, 600, 120, 'lowpass', 1, 0.5); tone(sfx, t, 0.12, 120, 60, 'square', 0.12); };
   A.radio = function () { if (!ctx) return; const t = ctx.currentTime; noise(sfx, t, 0.08, 3000, 2500, 'bandpass', 4, 0.12); tone(sfx, t + 0.02, 0.05, 1400, 1400, 'sine', 0.04); };
+  // thunder: a crack if it is near, then the long roll, arriving as late as the distance makes it
+  A.thunder = function (p) {
+    if (!ctx) return; const pl = place(p); if (pl.d > 14000) return;
+    const g = ctx.createGain(); g.gain.value = 1.5 / (1 + pl.d / 1800); g.connect(sfx);
+    const t = ctx.currentTime + pl.d / 343, far = IW.clamp(pl.d / 5000, 0, 1);
+    if (far < 0.8) noise(g, t, 0.3, 3200 * (1 - far), 180, 'lowpass', 0.7, 0.9 * (1 - far));
+    for (let i = 0; i < 4; i++) noise(g, t + 0.08 + i * 0.4 + Math.random() * 0.25, 1.5 + Math.random() * 1.2, 240 - i * 35, 32, 'lowpass', 0.8, 0.85 - i * 0.16);
+    tone(g, t, 2.0, 52, 24, 'sine', 0.55);
+  };
+  // rain on the airframe: k 0..1
+  let rainN = null;
+  A.rain = function (k) {
+    if (!ctx) return;
+    if (!rainN) { if (k < 0.01) return; const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2600; const g = ctx.createGain(); g.gain.value = 0; s.connect(f); f.connect(g); g.connect(sfx); s.start(); rainN = g; }
+    rainN.gain.setTargetAtTime(IW.playing && IW.playing() ? k * 0.1 : 0, ctx.currentTime, 0.3);
+  };
   A.click = function () { if (!ctx) return; tone(sfx, ctx.currentTime, 0.03, 900, 700, 'square', 0.05); };
 })();

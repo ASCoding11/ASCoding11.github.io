@@ -5,6 +5,7 @@
      clouds.js   the cloud layer: a weather map and a block of noise, marched on the graphics card, mirrored in JS
      ocean.js    the sea: ONE wave function written twice (JS waveAt and GLSL), so ships float on what is drawn
      terrain.js  islands: baked height fields, their textures, trees
+     weather.js  rain past the camera, lightning
      render.js   the frame: scene -> clouds -> effects -> bloom -> the one tone-map and grade
    Colours are authored in sRGB and converted once with IW.lin (the page runs three.js without colour management);
    every material made here is marked userData.linear. Light is on one scale everywhere: a white card in full sun
@@ -30,11 +31,12 @@
     uTime: { value: 0 }, uWaveK: { value: 0.6 },
     uSunDir: { value: new V3(0, 1, 0) }, uSunCol: { value: new C(1, 1, 1) },          // the light's direction and what a white card facing it reads
     uZen: { value: new C() }, uHor: { value: new C() }, uGround: { value: new C() },   // the sky overhead, at the horizon, and the sea's far colour (read from the baked sky)
+    uAmb: { value: new C() },                                                          // what the whole sky gives a matte surface facing up (the fill light plus the reflection map's share): trees and foam are lit by it
     tSky: { value: null }, uSkyP: { value: new V4(0, 1, 0, 0) },                       // sky.js
     uFogP: { value: new V4(3e-5, 1 / 1500, 0.2, 0) }, uFogK: { value: new V3(0.85, 1, 1.2) },
     tWeather: { value: null }, tNoise: { value: null },                                // clouds.js
     uCloudA: { value: new V4(900, 2600, 1 / 38400, 0.04) }, uCloudB: { value: new V4(0, 0, 1 / 5200, 0.3) },
-    uCloudC: { value: new V4(0, 0, 0, 1) }, uCloudLit: { value: new C(1, 1, 1) }, uCloudTop: { value: new C() }, uCloudBot: { value: new C() },
+    uCloudC: { value: new V4(0, 0, 0, 1) }, uCloudLit: { value: new C(1, 1, 1) }, uCloudTop: { value: new C() }, uCloudBot: { value: new C() }, uCloudUnder: { value: new C() },
     uBolt: { value: new V4(0, 0, 0, 0) }, uBoltCol: { value: new C(0.75, 0.82, 1) },
     tCloud: { value: null }, tCloudI: { value: null },                                 // render.js: this frame's marched cloud (its light and what shows through; how far away it lies)
     uView: { value: new V4(1, 1, 0, 0) },                                              // xy: 1 / the picture's width and height; zw: the cloud picture's offset (z 0: no cloud layer)
@@ -65,6 +67,7 @@
     installChunks();
     IW.sky.init(); IW.clouds.init(); IW.ocean.init();
     W.world = new THREE.Group(); W.scene.add(W.world);
+    IW.weather.init();
     addEventListener('resize', W.resize); W.resize();
   };
   /* The haze, the cloud and the clouds' shadows go into three's own materials through its shader chunks, once, before
@@ -85,7 +88,7 @@
         '\nfloat iwSunK = 1.0;\nfloat iwSunVis(){ return iwSunK * iwCloudShadow(cameraPosition + transpose(mat3(viewMatrix)) * (-vViewPosition)); }\n#else\nfloat iwSunVis(){ return 1.0; }\n#endif\n' +
         K.lights_pars_begin.replace(a, 'light.color = directionalLight.color * PI * iwSunVis();');
     } else console.warn('Ironwing: cloud shadows on models are off (three changed its light code)');
-    const names = ['tSky', 'uSkyP', 'uFogP', 'uFogK', 'uSunDir', 'uSunCol', 'tWeather', 'uCloudA', 'uCloudB', 'uCloudC', 'tCloud', 'tCloudI', 'uView', 'uZen', 'uHor'];
+    const names = ['tSky', 'uSkyP', 'uFogP', 'uFogK', 'uSunDir', 'uSunCol', 'tWeather', 'uCloudA', 'uCloudB', 'uCloudC', 'tCloud', 'tCloudI', 'uView', 'uZen', 'uHor', 'uAmb'];
     THREE.Material.prototype.onBeforeCompile = function (sh) { for (const n of names) if (!sh.uniforms[n]) sh.uniforms[n] = W.U[n]; };
   }
   W.resize = function () {
@@ -100,6 +103,7 @@
     const m = W.mood = over ? IW.sky.merge(base, over) : base; W.moodName = name;
     IW.sky.set(m);          // sun, sky, haze, lights, the grade
     IW.clouds.set(m, name); // the weather
+    IW.weather.set(m);      // rain and lightning
     IW.ocean.set(m);
     IW.sky.env();           // what metal and glass reflect: the sky, the sea and the cloud cover, baked once per mood
   };
@@ -133,7 +137,7 @@
       const f = focus.clone(); f.x = Math.round(f.x / px) * px; f.z = Math.round(f.z / px) * px;
       W.sun.target.position.copy(f); W.sun.position.copy(f).addScaledVector(W.sunDir, 400);
     }
-    IW.sky.frame(dt, cam); IW.clouds.frame(dt, cam); IW.ocean.frame(dt, cam); IW.terrain.frame(dt, cam);
+    IW.sky.frame(dt, cam); IW.clouds.frame(dt, cam); IW.ocean.frame(dt, cam); IW.terrain.frame(dt, cam); IW.weather.frame(dt, cam);
   };
   W.draw = function (dt) { IW.R.render(dt); };
   // build every shader the mission can need now (behind the loading screen), not as a hitch on the first explosion

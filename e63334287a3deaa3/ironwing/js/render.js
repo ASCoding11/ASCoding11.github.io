@@ -120,7 +120,7 @@
     cam.layers.set(1); r.setRenderTarget(hdr); r.render(W.scene, cam); cam.layers.set(0);
     R.sceneInfo.calls = r.info.render.calls - passes; R.sceneInfo.triangles = r.info.render.triangles - passes;
     // 5. bloom
-    const g = G || { exp: 1, con: 1, sat: 1, lo: [1, 1, 1], hi: [1, 1, 1], vig: 0.3, bloom: 0.08 }, ex = EXPOSE * g.exp * R.bright;
+    const g = G || { exp: 1, con: 1, sat: 1, lo: [1, 1, 1], hi: [1, 1, 1], vig: 0.3, bloom: 0.08 }, ex = EXPOSE * g.exp * R.bright * (1 + (R.flash || 0));      // (flash: a near lightning strike, weather.js)
     preMat.uniforms.tMap.value = hdr.texture; preMat.uniforms.uPx.value.set(1 / R.w, 1 / R.h); preMat.uniforms.uExp.value = ex;
     R.blit(preMat, chain[0]);
     for (let i = 1; i < chain.length; i++) { downMat.uniforms.tMap.value = chain[i - 1].texture; downMat.uniforms.uPx.value.set(1 / chain[i - 1].width, 1 / chain[i - 1].height); R.blit(downMat, chain[i]); }
