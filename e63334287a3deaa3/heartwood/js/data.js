@@ -1,136 +1,94 @@
 /*
- * Heartwood: everything that is a number or a name lives here, as plain data (HW.DATA). core.js runs the economy from
- * it; world.js and models.js draw it. Change a price, a species or a region here, not in the engine.
- * Prices and values are our own game numbers, tuned with the bot in the README; they are not real timber prices.
+ * Heartwood numbers and map. Everything the economy (core.js) and the forest (world.js) read lives here, so balancing is
+ * one file. Ground is the x/z plane (x to the right, z towards the camera); 1 unit is about a metre.
+ *
+ * THE LOOP. Trees drop logs (LOG value = species v). The sawmill turns a log into a plank (x3), the workshop a plank into
+ * furniture (x3 again). The market buys planks and furniture; the money lands on its counter for you to pick up.
+ * PADS are the dashed squares on the ground: stand on one and your cash runs into it; full, it builds what it names.
+ * A pad with max > 1 is an upgrade that comes back with the next level's price (cost = c x g^level).
+ * req: pads that must be finished first (any level), or '@sold' (after your first sale).
  */
 (function (root) {
   'use strict';
   var D = {};
 
-  // ---- tree species. hp: hits of damage to fell; yield: logs per tree; grow: seconds from stump to mature at
-  // forestry level 0; value: $ per raw log; tier: the lowest tool tier that can cut it; w: how often it regrows.
   D.SPECIES = {
-    pine:      { name: 'Pine',      hp: 6,    yield: 3,  grow: 40,  value: 3,    tier: 1, w: 0.5,  product: 'Crates',           look: 'pine' },
-    birch:     { name: 'Birch',     hp: 9,    yield: 3,  grow: 50,  value: 5,    tier: 1, w: 0.33, product: 'Flooring',         look: 'birch' },
-    oak:       { name: 'Oak',       hp: 18,   yield: 4,  grow: 80,  value: 12,   tier: 2, w: 0.17, product: 'Furniture',        look: 'oak' },
-    maple:     { name: 'Maple',     hp: 50,   yield: 4,  grow: 90,  value: 25,   tier: 3, w: 0.5,  product: 'Fine furniture',   look: 'maple' },
-    cedar:     { name: 'Cedar',     hp: 80,   yield: 5,  grow: 110, value: 45,   tier: 3, w: 0.33, product: 'Shingles',         look: 'cedar' },
-    walnut:    { name: 'Walnut',    hp: 150,  yield: 5,  grow: 140, value: 80,   tier: 4, w: 0.17, product: 'Cabinets',         look: 'walnut' },
-    redwood:   { name: 'Redwood',   hp: 1400, yield: 12, grow: 220, value: 300,  tier: 5, w: 0.5,  product: 'Beams',            look: 'redwood' },
-    ironbark:  { name: 'Ironbark',  hp: 3200, yield: 10, grow: 260, value: 700,  tier: 6, w: 0.33, product: 'Engineered timber', look: 'ironbark' },
-    elderwood: { name: 'Elderwood', hp: 6500, yield: 12, grow: 320, value: 1500, tier: 7, w: 0.17, product: 'Heirloom pieces',  look: 'elderwood' }
+    pine:    { name: 'Pine',    hp: 3,   logs: 3, v: 1,   regrow: 5,  r: 0.45 },
+    oak:     { name: 'Oak',     hp: 9,   logs: 3, v: 5,   regrow: 9,  r: 0.55 },
+    maple:   { name: 'Maple',   hp: 24,  logs: 4, v: 30,  regrow: 11, r: 0.55 },
+    redwood: { name: 'Redwood', hp: 70,  logs: 6, v: 200, regrow: 14, r: 0.8 }
   };
+  // what each kind of item is worth, times its log's value
+  D.KINDS = { log: { name: 'Logs', mult: 1 }, plank: { name: 'Planks', mult: 3 }, furn: { name: 'Furniture', mult: 9 } };
 
-  // rare finds: when a tree regrows it may come back as one of these (odds shown in the Journal). A rare tree pays a
-  // bonus sale of mult x its normal logs the moment it falls, on top of its ordinary logs.
-  D.RARE = [
-    { id: 'golden',  name: 'Golden-bark', odds: 40,  mult: 5 },
-    { id: 'ancient', name: 'Ancient',     odds: 160, mult: 15 }
+  // walkable areas; the meadow is open from the start, the rest open with their pad
+  D.AREAS = [
+    { id: 'meadow',   name: 'Sunny Meadow',   rect: [-12, 12, -10, 12] },
+    { id: 'forest',   name: 'Oak Forest',     rect: [12, 34, -12, 12],  pad: 'forest' },
+    { id: 'hills',    name: 'Autumn Hills',   rect: [-34, -12, -12, 12], pad: 'hills' },
+    { id: 'redwoods', name: 'Giant Redwoods', rect: [-16, 16, -38, -10], pad: 'redwoods' }
   ];
 
-  // ---- tools. The player's own tool, and the kit the crews are issued (crews hit at CREW_DPS x the tool's rate).
-  // dmg per strike every `every` seconds. kind: axe (swing), saw (chainsaw, continuous), rig (a harvester you drive).
-  D.TOOLS = [
-    { name: 'Basic axe',              kind: 'axe', dmg: 1,    every: 0.6,  cost: 0 },
-    { name: 'Reinforced axe',         kind: 'axe', dmg: 2,    every: 0.55, cost: 20 },
-    { name: 'Steel axe',              kind: 'axe', dmg: 4,    every: 0.5,  cost: 250 },
-    { name: 'Logging axe',            kind: 'axe', dmg: 8,    every: 0.45, cost: 2500 },
-    { name: 'Chainsaw',               kind: 'saw', dmg: 6,    every: 0.15, cost: 20000 },
-    { name: 'Industrial chainsaw',    kind: 'saw', dmg: 16,   every: 0.15, cost: 150000 },
-    { name: 'Racing chainsaw',        kind: 'saw', dmg: 45,   every: 0.15, cost: 1.2e6 },
-    { name: 'Compact harvester',      kind: 'rig', dmg: 300,  every: 0.25, cost: 1e7 },
-    { name: 'Forestry harvester',     kind: 'rig', dmg: 900,  every: 0.25, cost: 8e7 },
-    { name: 'Autonomous harvester',   kind: 'rig', dmg: 3000, every: 0.25, cost: 6e8 }
+  // every tree spot. req: the pad that plants it (the area's own pad is implied by `a`)
+  D.TREES = [
+    // the meadow: four pines to start, four more with "More trees"
+    { a: 'meadow', sp: 'pine', x: -4.5, z: 2.5 }, { a: 'meadow', sp: 'pine', x: -6.8, z: 0.8 },
+    { a: 'meadow', sp: 'pine', x: -4.2, z: -0.8 }, { a: 'meadow', sp: 'pine', x: -7.2, z: 3.8 },
+    { a: 'meadow', sp: 'pine', x: -9, z: -1.6, req: 'trees1' }, { a: 'meadow', sp: 'pine', x: -6.2, z: -3.4, req: 'trees1' },
+    { a: 'meadow', sp: 'pine', x: -9.2, z: -5, req: 'trees1' }, { a: 'meadow', sp: 'pine', x: -4.6, z: -4.8, req: 'trees1' },
+    // the oak forest
+    { a: 'forest', sp: 'oak', x: 17, z: -5 }, { a: 'forest', sp: 'oak', x: 20, z: -8.5 }, { a: 'forest', sp: 'oak', x: 23, z: -4 },
+    { a: 'forest', sp: 'oak', x: 26.5, z: -8.5 }, { a: 'forest', sp: 'oak', x: 29.5, z: -4.5 }, { a: 'forest', sp: 'oak', x: 21, z: -1 },
+    { a: 'forest', sp: 'oak', x: 31, z: -9.5 }, { a: 'forest', sp: 'oak', x: 27, z: -0.5 },
+    // the autumn hills
+    { a: 'hills', sp: 'maple', x: -16.5, z: -6 }, { a: 'hills', sp: 'maple', x: -19.5, z: -2.5 }, { a: 'hills', sp: 'maple', x: -22.5, z: -7 },
+    { a: 'hills', sp: 'maple', x: -25.5, z: -2 }, { a: 'hills', sp: 'maple', x: -28.5, z: -6.5 }, { a: 'hills', sp: 'maple', x: -18.5, z: 2.5 },
+    { a: 'hills', sp: 'maple', x: -24.5, z: 4 }, { a: 'hills', sp: 'maple', x: -30.5, z: 1 },
+    // the giant redwoods
+    { a: 'redwoods', sp: 'redwood', x: -8, z: -18 }, { a: 'redwoods', sp: 'redwood', x: -1.5, z: -22.5 }, { a: 'redwoods', sp: 'redwood', x: 6, z: -18.5 },
+    { a: 'redwoods', sp: 'redwood', x: 10, z: -25 }, { a: 'redwoods', sp: 'redwood', x: -7, z: -28.5 }, { a: 'redwoods', sp: 'redwood', x: 2.5, z: -31 }
   ];
-  D.CREW_DPS = 0.6;
 
-  // ---- departments. Each has a level L (0 = not started). Cost of the next level = c0 x g^(L-1) x the region's
-  // cost multiplier (Tycoon.cost). rate(L) = p0 x h^(L-1) x 2^(milestones passed) x bonuses.
-  D.MILESTONES = [10, 25, 50, 100, 200, 400, 800];
-  D.DEPTS = [
-    { id: 'forestry',  name: 'Forestry',  icon: 'sprout', c0: 60,    g: 1.12, h: 1.05, unit: 'growth',
-      what: 'Planters and a nursery: trees grow back faster, more of them, and each gives more logs.' },
-    { id: 'harvest',   name: 'Lumberjacks', icon: 'axe', c0: 30,    g: 1.13, h: 1.07, unit: 'trees',
-      what: 'Lumberjacks walk to ripe trees and fell them. More levels: harder hits, faster walking, more crew.' },
-    { id: 'transport', name: 'Haulage',   icon: 'truck', c0: 45,    g: 1.12, h: 1.10, unit: 'logs',
-      what: 'Moves logs from the forest pile to the mill and the yard. Wheelbarrow, cart, pickup, logging truck.' },
-    { id: 'sawmill',   name: 'Sawmill',   icon: 'saw',   c0: 500,   g: 1.13, h: 1.10, unit: 'logs',
-      what: 'Saws logs into planks: two planks per log, each worth as much as the log, so sawn wood sells for twice as much.' },
-    { id: 'factory',   name: 'Workshop',  icon: 'chair', c0: 18000, g: 1.14, h: 1.10, unit: 'planks',
-      what: 'Turns four planks into one finished piece: crates, flooring, furniture. Twice the planks’ value.' },
-    { id: 'sales',     name: 'Lumber yard', icon: 'coin', c0: 25,   g: 1.12, h: 1.10, unit: 'loads',
-      what: 'Sells what reaches the yard: raw logs, planks and goods. Capacity is in log loads a second.' }
-  ];
-  // the tier names drawn for each department as its level rises (also the vehicle/machine shown)
-  D.STAGES = {
-    transport: [[1, 'Wheelbarrow'], [10, 'Handcart'], [25, 'Pickup truck'], [50, 'Logging truck'], [100, 'Log trailer rig'], [200, 'Freight train']],
-    sales:     [[1, 'Roadside stand'], [10, 'Lumber store'], [25, 'Warehouse'], [50, 'Distribution depot'], [100, 'Export terminal']],
-    sawmill:   [[1, 'Bench saw'], [25, 'Twin saw line'], [100, 'Automated mill']],
-    factory:   [[1, 'Workshop'], [25, 'Furniture factory'], [100, 'Design studio']],
-    harvest:   [[1, 'Lumberjack'], [25, 'Logging crew'], [100, 'Harvester crew']],
-    forestry:  [[1, 'Planter'], [25, 'Nursery'], [100, 'Tree farm']]
+  // machines. in / out: where you drop and pick up (zone radius ZONE). body: the building [x0, x1, z0, z1], solid.
+  // t: seconds per item at level 0. cap: how many items wait at the input; outCap: how many fit on the output pile.
+  D.STATIONS = {
+    saw:  { name: 'Sawmill',  from: 'log',   to: 'plank', in: [-1.5, -3], out: [5.5, -3], body: [0.2, 3.8, -7.6, -4.6], t: 0.45, cap: 24, outCap: 30, area: 'meadow', spd: 'saw' },
+    shop: { name: 'Workshop', from: 'plank', to: 'furn',  in: [15.5, 4], out: [22.5, 4],  body: [17.2, 20.8, 5.2, 8.4],  t: 1.1, cap: 24, outCap: 30, area: 'forest', req: 'workshop', spd: 'shopspd' }
   };
+  D.MARKET = { name: 'Market', sell: [7.5, 2.6], cash: [7.5, 7.2], body: [9.2, 12, 1.6, 8.2], take: ['furn', 'plank'] };
+  D.ZONE = 1.45;          // radius of a drop / pick-up / cash zone
+  D.PADR = 1.15;          // half the side of a pad square
 
-  // ---- one-off builds in each region (cost x region multiplier). Each does something real (fx), and draws a building.
-  D.BUILDS = [
-    { id: 'shed',     name: 'Tool shed',      cost: 120,    fx: 'Tools cost 10% less',               need: null },
-    { id: 'yard',     name: 'Storage yard',   cost: 350,    fx: 'Every log pile and stack holds twice as much', need: null },
-    { id: 'road',     name: 'Dirt road',      cost: 500,    fx: 'Haulage trips 25% faster',           need: { dept: 'transport', level: 1 } },
-    { id: 'bunk',     name: 'Bunkhouse',      cost: 1800,   fx: 'One more lumberjack on the crew',    need: { dept: 'harvest', level: 5 } },
-    { id: 'green',    name: 'Greenhouse',     cost: 6000,   fx: 'Trees grow back 50% faster',         need: { dept: 'forestry', level: 5 } },
-    { id: 'gravel',   name: 'Gravel road',    cost: 40000,  fx: 'Haulage trips 50% faster again',     need: { build: 'road' } },
-    { id: 'office',   name: 'Company office', cost: 150000, fx: 'Everything sells for 10% more',      need: { dept: 'sales', level: 25 } },
-    { id: 'rail',     name: 'Rail siding',    cost: 2.5e6,  fx: 'The yard can sell twice as much',    need: { dept: 'sales', level: 50 } }
+  // pads: id, what it is, where, the area it sits in, what it needs, its price (c, growth g, max levels)
+  D.PADS = [
+    { id: 'trees1',   kind: 'trees',  name: 'More trees',          x: -6.6, z: -2.4, a: 'meadow',   req: ['@sold'],    c: 12 },
+    { id: 'pack',     kind: 'pack',   name: 'Backpack',     x: -4.4, z: 10.2,   a: 'meadow',   req: ['@sold'],    c: 20,    g: 1.55, max: 20 },
+    { id: 'axe',      kind: 'axe',    name: 'Axe',         x: -0.9,  z: 10.2,   a: 'meadow',   req: ['jack1'],    c: 30,    g: 1.75, max: 15 },
+    { id: 'boots',    kind: 'boots',  name: 'Boots',        x: 2.6,    z: 10.2,   a: 'meadow',   req: ['jack1'],    c: 40,    g: 1.65, max: 12 },
+    { id: 'jack1',    kind: 'jack',   name: 'Hire a lumberjack',   x: -2.4, z: 1.2,  a: 'meadow',   req: ['trees1'],   c: 35,    g: 10,   max: 2, grove: 'meadow' },
+    { id: 'saw',      kind: 'spd',    name: 'Saw speed',          x: 2,    z: -1.3, a: 'meadow',   req: ['jack1'],    c: 60,    g: 1.7,  max: 25, st: 'saw' },
+    { id: 'carry',    kind: 'carry',  name: 'Hire a carrier',      x: 5.6,  z: 0,    a: 'meadow',   req: ['jack1'],    c: 120,   g: 7,    max: 4 },
+    { id: 'cashier',  kind: 'cashier', name: 'Hire a cashier',     x: 4.6,  z: 6.4,  a: 'meadow',   req: ['carry'],    c: 200},
+    { id: 'price',    kind: 'price',  name: 'Prices',       x: 9.8, z: 10.2,   a: 'meadow',   req: ['jack1'],    c: 50,   g: 2, max: 25 },
+    { id: 'crew',     kind: 'crew',   name: 'Crew training',      x: 6.1,  z: 10.2,   a: 'meadow',   req: ['carry'],    c: 400,   g: 1.9,  max: 15 },
+    { id: 'forest',   kind: 'area',   name: 'Open the Oak Forest', x: 10.4, z: -5,   a: 'meadow',   req: ['jack1'],    c: 400,   area: 'forest' },
+    { id: 'workshop', kind: 'build',  name: 'Build the workshop',  x: 19,   z: 6.8,  a: 'forest',   req: ['forest'],   c: 1500,  st: 'shop' },
+    { id: 'jack2',    kind: 'jack',   name: 'Hire a lumberjack',   x: 15,   z: -1.8, a: 'forest',   req: ['forest'],   c: 1200,  g: 10,   max: 2, grove: 'forest' },
+    { id: 'shopspd',  kind: 'spd',    name: 'Workshop speed',     x: 19,   z: 1.4,  a: 'forest',   req: ['workshop'], c: 4000,  g: 1.6,  max: 25, st: 'shop' },
+    { id: 'hills',    kind: 'area',   name: 'Open the Autumn Hills', x: -10.4, z: 7.6, a: 'meadow', req: ['workshop'], c: 8000, area: 'hills' },
+    { id: 'jack3',    kind: 'jack',   name: 'Hire a lumberjack',   x: -15,  z: 8,    a: 'hills',    req: ['hills'],    c: 20000, g: 10,   max: 2, grove: 'hills' },
+    { id: 'redwoods', kind: 'area',   name: 'Open the Giant Redwoods', x: -2.4, z: -8.4, a: 'meadow', req: ['hills'], c: 100000, area: 'redwoods' },
+    { id: 'jack4',    kind: 'jack',   name: 'Hire a lumberjack',   x: 4.6,  z: -12.5, a: 'redwoods', req: ['redwoods'], c: 250000,  g: 10,   max: 2, grove: 'redwoods' }
   ];
 
-  // ---- managers: one per department per region. Hiring one means the department keeps working while you are away
-  // (offline earnings), adds a passive +10%, and gives an ability with a cooldown. The Accountant is company-wide.
-  D.MANAGERS = {
-    harvest:   { name: 'The Forester',        cost: 400,   ability: 'Double felling speed',     mult: 2, dur: 30, cd: 180 },
-    forestry:  { name: 'The Botanist',        cost: 900,   ability: 'Trees grow 4× as fast', mult: 4, dur: 60, cd: 240 },
-    transport: { name: 'The Logistics Chief', cost: 700,   ability: 'Triple haulage',           mult: 3, dur: 30, cd: 180 },
-    sawmill:   { name: 'The Mill Master',     cost: 6000,  ability: 'Double sawing speed',      mult: 2, dur: 45, cd: 200 },
-    factory:   { name: 'The Industrial Engineer', cost: 90000, ability: 'Double workshop output', mult: 2, dur: 45, cd: 240, passive: 0.25 },
-    sales:     { name: 'The Sales Director',  cost: 1500,  ability: 'Prices +50%',              mult: 1.5, dur: 40, cd: 240 }
-  };
-  D.ACCOUNTANT = { name: 'The Accountant', cost: 5000, ability: 'Upgrades 40% off', mult: 0.6, dur: 60, cd: 300 };
-
-  // ---- regions. cost: to open it (paid once, kept until Legacy). mult: price multiplier for everything bought there.
-  // twist: what is different about working there (read by core.js).
-  D.REGIONS = [
-    { id: 'valley', name: 'Pinewood Valley', cost: 0, mult: 1, species: ['pine', 'birch', 'oak'], spots: 24,
-      blurb: 'A sunny valley of pine, birch and oak. Where it all starts.', twist: '' },
-    { id: 'amber', name: 'Amberfall Hills', cost: 40000, mult: 9, species: ['maple', 'cedar', 'walnut'], spots: 24,
-      blurb: 'Autumn hills of maple, cedar and walnut. Steep tracks slow every haul: build the flume.', twist: 'hills' },
-    { id: 'giant', name: 'Giantwood Reach', cost: 6e6, mult: 140, species: ['redwood', 'ironbark', 'elderwood'], spots: 16,
-      blurb: 'Misty giants hundreds of years old. Chainsaws only, and they grow back slowly: forestry is everything.', twist: 'giants' }
-  ];
-  // Amberfall's extra build: the flume floats logs down the stream
-  D.FLUME = { id: 'flume', name: 'Log flume', cost: 3000, fx: 'Logs float down to the mill: haulage twice as fast', need: null };
-
-  // ---- Legacy (prestige): points = floor(10 x sqrt(this run's earnings / $1M)).
-  D.LEGACY_UNIT = 1e6;
-  D.LEGACY = [
-    { id: 'growth',  name: 'Deep roots',      fx: 'Trees grow 20% faster',             cost: 2,  g: 1.6, max: 20 },
-    { id: 'yield',   name: 'Heartwood seed',  fx: 'Every tree gives 10% more logs',    cost: 3,  g: 1.6, max: 20 },
-    { id: 'price',   name: 'Good name',       fx: 'Everything sells for 10% more',     cost: 3,  g: 1.6, max: 25 },
-    { id: 'haul',    name: 'Old roads',       fx: 'Haulage 15% faster',                cost: 2,  g: 1.6, max: 20 },
-    { id: 'tool',    name: 'Family tools',    fx: 'Start with the next tool already bought', cost: 5, g: 2.2, max: 6 },
-    { id: 'crew',    name: 'Loyal crews',     fx: 'Each region opens with Lumberjacks, Haulage and Yard at +5 levels', cost: 4, g: 1.9, max: 8 },
-    { id: 'offline', name: 'Night shift',     fx: 'Offline earnings +10% efficiency',  cost: 4,  g: 1.9, max: 5 },
-    { id: 'thrift',  name: 'Thrift',          fx: 'Department upgrades 4% cheaper',    cost: 5,  g: 2.0, max: 5 },
-    { id: 'chiefs',  name: 'Seasoned chiefs', fx: 'Manager abilities last 25% longer', cost: 4,  g: 1.9, max: 4 },
-    { id: 'banner',  name: 'Company colours', fx: 'Green and gold banners and roofs at every camp', cost: 6, g: 1, max: 1 }
-  ];
-
-  // ---- contracts: sell N of something (raw logs, planks or goods of a species). Reward = N x value x REWARD.
-  D.CONTRACT_REWARD = 1.2;
-  D.CLIENTS = ['Harbour Builders', 'Millbrook Joinery', 'North Rail Co.', 'Linden Homes', 'Brightwater School', 'Copperleaf Hotel', 'Fernside Farm Co-op', 'Old Quarry Theatre'];
-
-  // ---- offline
+  D.PLAYER = { speed: 6, cap: 6, capPer: 2, dmg: 1, axeMult: 1.45, swing: 0.42, reach: 1.75, xfer: 0.07, bootsPer: 0.08, start: [0, 5.5] };
+  D.HELPER = { speed: 3.6, cap: 4, chop: 2.6, crewSpeed: 0.12 };
+  D.UPG = { spd: 0.25, price: 0.5 };                     // per level: machine speed +25%, market prices +50%
+  D.PAY = { delay: 0.3, time: 0.9, min: 4 };             // pads: wait before paying, seconds to fill an affordable pad, min $/s
   D.OFFLINE = { eff: 0.5, cap: 86400 };
+  D.LEGACY = { unit: 1e6, per: 0.1, stone: [-9.8, 9.6], zone: [-7.3, 10.3] };  // points = floor(10 sqrt(run / unit)); each +10% income
+  D.SPOTS = { carrierIdle: [3.5, 1.5], cashier: [9, 7.2] };
 
-  root.HW = root.HW || {};
-  root.HW.DATA = D;
   if (typeof module !== 'undefined' && module.exports) module.exports = D;
+  else { root.HW = root.HW || {}; root.HW.DATA = D; }
 })(typeof window !== 'undefined' ? window : globalThis);
