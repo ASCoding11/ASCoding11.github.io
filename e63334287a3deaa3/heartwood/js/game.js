@@ -319,9 +319,10 @@
     var need = core.shopNeed(), ICON = { plank: '🪵', furn: '🪑' };
     if (need && need.ok) {
       var fc = core.C[0], fp = W.customerPos(fc.id) || fc, nothing = need.have === 0;
-      // a swatch of the wood they want (none once they'll take any wood) and how many
+      // a swatch of the wood they want (none once they'll take any wood); no count: they buy whatever you have of it,
+      // up to their (hidden) order, and leave happy
       var wsp = need.any ? '' : '<i class="wd ' + need.k + '" style="background:' + D.SPECIES[need.sp].plank + '"></i>';
-      label('order', 'obub' + (nothing ? ' think' : ''), ICON[need.k] + wsp + '<b>×' + need.q + '</b>', fp.x, 2.35, fp.z, 1.1);
+      label('order', 'obub' + (nothing ? ' think' : ''), ICON[need.k] + wsp, fp.x, 2.35, fp.z, 1.1);
       if (need.who !== -2 && !nothing) label('sring', 'sring', '<i style="--p:' + Math.round(Math.min(1, need.sv) * 100) + '"></i>', D.SHOP.counter[0], 1.6, D.SHOP.counter[1], 2);
       else hideLabel('sring');
     } else { hideLabel('order'); hideLabel('sring'); }
