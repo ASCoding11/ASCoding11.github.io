@@ -57,9 +57,9 @@ test('service: pay only when the job is finished, to the player\'s hand', () => 
   let p = c.work(0, 1);
   assert.ok(p > 0 && p < 1); assert.strictEqual(c.S.cash, 0); assert.strictEqual(c.S.life, 0);
   while ((p = c.work(0, 0.5)) < 1 && p >= 0);
-  assert.strictEqual(c.S.cash, 9); assert.strictEqual(c.S.stats.serve, 1);
+  assert.strictEqual(c.S.cash, 15); assert.strictEqual(c.S.stats.serve, 1);
   assert.strictEqual(c.work(0, 1), -1, 'the paid car leaves the bay; no double pay');
-  assert.strictEqual(c.S.cash, 9);
+  assert.strictEqual(c.S.cash, 15);
 });
 test('service: first payment within 30 seconds of play', () => {
   const c = mk(); let t = 0;
@@ -80,9 +80,9 @@ test('pads: cost, requirements, atomic, no double buy', () => {
   const c = mk();
   assert.strictEqual(c.padState('bay2'), 'hidden');
   assert.strictEqual(c.buy('bay2').ok, false);
-  c.S.cash = 24; assert.strictEqual(c.buy('tools').ok, false); assert.strictEqual(c.S.cash, 24, 'nothing taken');
-  c.S.cash = 200; assert.strictEqual(c.buy('tools').ok, true); assert.strictEqual(c.S.cash, 175);
-  assert.strictEqual(c.buy('tools').ok, false); assert.strictEqual(c.S.cash, 175, 'no double buy');
+  c.S.cash = 14; assert.strictEqual(c.buy('tools').ok, false); assert.strictEqual(c.S.cash, 14, 'nothing taken');
+  c.S.cash = 200; assert.strictEqual(c.buy('tools').ok, true); assert.strictEqual(c.S.cash, 185);
+  assert.strictEqual(c.buy('tools').ok, false); assert.strictEqual(c.S.cash, 185, 'no double buy');
   assert.strictEqual(c.padState('bay2'), 'open'); assert.strictEqual(c.bays(), 1);
   c.buy('bay2'); assert.strictEqual(c.bays(), 2);
 });
@@ -112,7 +112,8 @@ test('upgrades: bulk price is the sum of single prices, milestones double', () =
   const c = mk(); buildAll(c, 'lift'); c.S.cash = 1e9;
   const q = c.upgradeQuote('gear', 10);
   assert.strictEqual(c.upgradeQuote('gear', 'next').n, 10);
-  let s = 0; for (let L = 1; L <= 10; L++) s += T.cost(60, 1.2, L);
+  const G = D.UPGRADES.find(u => u.id === 'gear');
+  let s = 0; for (let L = 1; L <= 10; L++) s += T.cost(G.c0, G.g, L);
   near(q.cost, Math.ceil(s), 1e-9);
   const before = c.S.cash; c.upgrade('gear', 10); assert.strictEqual(before - c.S.cash, q.cost);
   near(c.upMult('gear'), (1 + 0.05 * 10) * 2);
@@ -289,9 +290,9 @@ test('save: round trip, migration, invalid data', () => {
 test('save: the store keeps a backup and loads it when the main save is broken', () => {
   const mem = {}; global.localStorage = { getItem: k => mem[k] || null, setItem: (k, v) => { mem[k] = v; }, removeItem: k => { delete mem[k]; } };
   const T2 = require('../tycoon.js');   // reads localStorage lazily
-  const st = T2.store('gearhead:v1', VERSION, require('./js/core.js').migrate);
+  const st = T2.store('gearhead:v2', VERSION, require('./js/core.js').migrate);
   const c = mk(); c.S.cash = 50; st.save(c.S); c.S.cash = 60; st.save(c.S);
-  mem['gearhead:v1'] = '{broken';
+  mem['gearhead:v2'] = '{broken';
   assert.strictEqual(st.load().cash, 50);
   delete global.localStorage;
 });
@@ -375,15 +376,106 @@ test('perks are not saved', () => {
   assert.strictEqual(makeCore(JSON.parse(s)).perks.x2, false);
 });
 
-// ---------- pacing (the balance bot's targets, short form)
-test('pacing: a busy player buys the first pad within 2 minutes and a mechanic within 4', () => {
-  const c = mk(); let t = 0, pad = 0, mech = 0;
-  while (t < 300 && !mech) {
-    const bl = c.bayList(); bl.forEach(b => { if (b.cust && !b.staffed) c.work(b.i, 0.1); });
-    c.step(0.1); t += 0.1; c.collect();
-    for (const id of ['tools', 'bay2', 'mech1']) if (c.padState(id) === 'open' && c.S.cash >= c.padCost(id)) { c.buy(id); if (id === 'tools') pad = t; if (id === 'mech1') mech = t; }
+// ---------- the rush: combos, lucky customers, gift boxes, progress meters
+function park(c, job, extra) { c.S.cust = c.S.cust.filter(x => !(x.st === 'bay' && x.bay === 0)); const cu = Object.assign({ id: ++c.S.uidN, job: job || 'wash', vip: false, st: 'bay', t: 5, bay: 0, work: 0, model: 'sprig', col: '#fff', by: 'staff' }, extra || {}); c.S.cust.push(cu); return cu; }
+function finish(c) { let p; while ((p = c.work(0, 0.1)) < 1 && p >= 0); }
+test('combo: back-to-back fixes raise pay, a pause resets it', () => {
+  const c = mk(); finish(c); const p0 = c.S.cash;
+  assert.strictEqual(c.combo.n, 0);
+  park(c); c.step(1); const b1 = c.S.cash; finish(c); const p1 = c.S.cash - b1;
+  assert.strictEqual(c.combo.n, 1); near(p1, p0 * (1 + D.COMBO.per));
+  for (let i = 0; i < 20; i++) { park(c); c.step(0.5); finish(c); }
+  assert.strictEqual(c.combo.n, D.COMBO.max, 'capped'); near(c.comboMult(), 1 + D.COMBO.per * D.COMBO.max);
+  run(c, D.COMBO.gap + 1); park(c); finish(c); assert.strictEqual(c.combo.n, 0, 'reset after a pause');
+  assert.ok(c.combo.best >= 5);
+});
+test('combo: staff work never builds or uses the combo', () => {
+  const c = mk(); c.S.cash = 1e4; buildAll(c, 'mech1'); c.combo.n = 5;
+  const till = c.S.till; c.S.cust = []; park(c, 'wash'); run(c, 20);
+  assert.ok(c.S.till > till); assert.strictEqual(c.combo.n, 5, 'untouched by staff');
+});
+test('lucky customers: one turns up within D.LUCKY.max s, pays mult x the job plus a tip', () => {
+  const c = mk(); let seen = null;
+  for (let t = 0; t < D.LUCKY.max + 5 && !seen; t += 0.1) { c.work(0, 0.1); c.step(0.1); seen = c.S.cust.find(x => x.lucky) || null; }
+  assert.ok(seen, 'a lucky customer arrived'); assert.strictEqual(seen.col, '#ffc928');
+  const d = mk(); d.S.cust = []; park(d, 'wash', { lucky: true }); const before = d.S.cash; finish(d);
+  assert.ok(d.S.cash - before >= 15 * D.LUCKY.mult + 50 - 1e-6); assert.strictEqual(d.S.stats.lucky, 1);
+  assert.strictEqual(JSON.parse(JSON.stringify(d.S)).stats.lucky, 1);
+});
+test('gift boxes: drop after a few jobs, pay once, expire; never while away', () => {
+  const c = mk(); for (let i = 0; i < 3; i++) { park(c); finish(c); }
+  let t = 0; while (!c.gift && t < 200) { c.step(0.1); t += 0.1; }
+  assert.ok(c.gift, 'a box appeared'); assert.ok(c.gift.spot >= 0 && c.gift.spot < D.GIFT.spots);
+  const amt = c.gift.amt, cash = c.S.cash, cy = c.S.cycle;
+  assert.ok(amt >= D.GIFT.least); assert.strictEqual(c.openGift(), amt); near(c.S.cash, cash + amt);
+  assert.ok(c.S.cycle > cy, 'counts as earned'); assert.strictEqual(c.openGift(), 0, 'once');
+  t = 0; while (!c.gift && t < 200) { c.step(0.1); t += 0.1; }
+  run(c, D.GIFT.life + 1); assert.strictEqual(c.gift, null, 'expired');
+  const d = mk(); d.S.cash = 1e5; buildAll(d, 'mech1'); d.S.stats.serve = 10; d.touch(); d.clock.t += 3600e3; d.welcomeBack();
+  assert.strictEqual(d.gift, null); assert.ok(!d.S.cust.some(x => x.lucky), 'no gifts or lucky customers while away');
+});
+test('progress: pads built, cars collected, the next pad filling with cash', () => {
+  const c = mk(); assert.strictEqual(c.builtCount(), 0); assert.strictEqual(c.carCount(), 1); assert.strictEqual(c.carTotal, 15);
+  let g = c.nextGoal(); assert.strictEqual(g.id, 'tools'); assert.strictEqual(g.pct, 0); assert.strictEqual(g.open, true);
+  c.S.cash = D.PADS[0].cost / 2; near(c.nextGoal().pct, 0.5);
+  c.S.cash = 1e5; c.buy('tools'); c.buy('bay2'); c.S.cash = 0;
+  g = c.nextGoal(); assert.strictEqual(g.id, 'mech1'); assert.strictEqual(c.builtCount(), 2);
+  c.S.cash = 1e9; buildAll(c, 'show'); c.S.cash = 0; g = c.nextGoal(); assert.ok(g && !c.has(g.id));
+  c.S.cash = 1e15; c.S.rep = 1e9; buildAll(c); assert.strictEqual(c.nextGoal(), null); assert.strictEqual(c.builtCount(), D.PADS.length);
+});
+
+// ---------- pacing: a scripted busy player (one bay at a time, cars take 2.5 s to drive in, walking takes time)
+function bot(limit) {
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  let clock = 1e12; const c = makeCore(null, { now: () => clock, random: rnd });
+  const S = c.S, at = {}, mark = (k, t) => { if (at[k] == null) at[k] = t; };
+  let t = 0, busy = 0, bay = -1, collectT = 0;
+  const order = D.PADS.map(p => p.id);
+  while (t < limit) {
+    const dt = t < 900 ? 0.1 : 0.5;
+    if (busy > 0) busy -= dt;
+    else {
+      const bl = c.bayList(), ok = b => b.cust && !b.staffed && (b.cust.t > 2.5 || b.cust.id <= 11);
+      const pick = bl.find(b => b.i === bay && ok(b)) || bl.find(ok);
+      if (pick) { if (pick.i !== bay) { bay = pick.i; busy = 1.5; } else c.work(pick.i, dt); }
+    }
+    c.step(dt); clock += dt * 1000; t += dt;
+    if (S.cash > 0) mark('pay', t);
+    if (S.staff.mechanic >= 1) mark('mech', t);
+    if ((collectT += dt) > 25 && S.till > 0) { c.collect(); collectT = 0; busy = Math.max(busy, 4); }
+    if (c.gift && c.gift.t > 6) { c.openGift(); busy = Math.max(busy, 4); }
+    const next = order.find(id => c.padState(id) === 'open');
+    if (next && S.cash >= c.padCost(next)) { c.buy(next); busy = Math.max(busy, 3); mark(next, t); mark('pads' + c.builtCount(), t); }
+    const ref = next ? c.padCost(next) : 1e15;
+    for (const r of ['mechanic', 'sales', 'factory', 'restorer']) if (S.staff[r] < c.staffCap(r) && c.hireCost(r) < S.cash * 0.6 && c.hireCost(r) < ref * 0.6) c.hire(r);
+    for (const u of D.UPGRADES) { if (u.need && !c.has(u.need)) continue; const q = c.upgradeQuote(u.id, 1); if (q.n && q.cost < S.cash * 0.3 && q.cost < ref * 0.15) c.upgrade(u.id, 1); }
+    if (c.has('show')) {
+      const cap = c.tierCap(), lvl = c.repLevel();
+      while (S.stock.length < c.displays()) {
+        const opts = D.CARS.filter(x => x.forSale !== false && !x.perk && x.rep <= lvl && x.tier <= cap && c.stockPrice(x.id) < S.cash * 0.25);
+        if (!opts.length) break; c.buyStock(opts[opts.length - 1].id);
+      }
+    }
+    if (t > 120) S.contracts.offer.slice().forEach(id => c.acceptContract(id));
+    if (at.marina) break;
   }
-  assert.ok(pad > 0 && pad < 120, 'tools at ' + pad); assert.ok(mech > 0 && mech < 240, 'mechanic at ' + mech);
+  return at;
+}
+test('pacing: a fast, easy start, then slower and slower', () => {
+  const at = bot(5 * 3600), m = s => (s / 60).toFixed(1) + ' min';
+  if (process.argv.includes('--pace')) console.log(Object.keys(at).filter(k => !/^pads/.test(k) || k === 'pads5').map(k => k + ' ' + (at[k] < 120 ? at[k].toFixed(0) + ' s' : m(at[k]))).join(' · '));
+  assert.ok(at.pay < 5, 'first pay at ' + at.pay);
+  assert.ok(at.tools < 15, 'first pad at ' + at.tools);
+  assert.ok(at.pads5 < 90, 'five pads at ' + at.pads5);
+  assert.ok(at.mech < 90, 'first mechanic at ' + at.mech);
+  // the first six pads come about one every 10 to 20 seconds
+  const gaps = ['tools', 'bay2', 'mech1', 'lift', 'sign', 'wait'].map((id, i, a) => i ? at[id] - at[a[i - 1]] : at[id]);
+  assert.ok(gaps.every(g => g < 32), 'gaps ' + gaps.map(g => g.toFixed(0)));
+  assert.ok(at.show > 8 * 60 && at.show < 15 * 60, 'showroom at ' + m(at.show));
+  assert.ok(at.hypershow > 45 * 60 && at.hypershow < 60 * 60, 'hypercar pavilion at ' + m(at.hypershow));
+  assert.ok(at.marina > 2 * 3600, 'marina at ' + m(at.marina || 0) + ' (hours)');
+  // and it slows down: each stretch of the climb takes longer than the one before
+  assert.ok(at.expand < at.show - at.expand && at.show - at.expand < at.coast - at.show && at.coast - at.show < at.hypershow - at.coast);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

@@ -195,6 +195,17 @@
     'reset car': 'reubicar el auto', 'run': 'correr', 'sound': 'sonido', 'too exclusive for this showroom': 'demasiado exclusivo para este salón', 'up to 3 at a time': 'hasta 3 a la vez',
     'use, hold to work': 'usar, mantener para trabajar', 'walk or drive': 'caminar o manejar', 'worth {m} when done': 'vale {m} al terminar', 'x2 at level {n}': 'x2 en el nivel {n}',
     '{b} bays · {q} can wait · {r} customers a minute': '{b} puestos · {q} pueden esperar · {r} clientes por minuto', '{c} added to your collection': '{c} se sumó a tu colección',
-    '{n} of {m} owned': '{n} de {m} en tu poder', '{n} of {m} spots · buyers come for tier {t} and below': '{n} de {m} lugares · vienen compradores para nivel {t} o menos'
+    '{n} of {m} owned': '{n} de {m} en tu poder', '{n} of {m} spots · buyers come for tier {t} and below': '{n} de {m} lugares · vienen compradores para nivel {t} o menos',
+    // the rush: objectives, the goal bar, combos, lucky customers, gift boxes, banners and the shop shortcuts
+    'Fix your first car (hold E at the bay)': 'Arregla tu primer auto (mantén E en el puesto)', 'Collect the coins in the cash register': 'Recoge las monedas de la caja',
+    'Fix 10 cars': 'Arregla 10 autos', 'Install the vehicle lift': 'Instala el elevador de autos', 'Fix cars back to back for a x1.5 combo': 'Arregla autos seguidos para un combo x1.5',
+    'Build the customer parking': 'Construye el estacionamiento de clientes', 'Grab a gift box on the lot': 'Agarra una caja de regalo en el terreno',
+    'Serve a lucky customer (the golden car)': 'Atiende a un cliente de la suerte (el auto dorado)',
+    'Objectives': 'Objetivos', 'Get cash': 'Conseguir dinero', 'Double your income': 'Duplica tus ingresos', 'Combo': 'Combo', 'LUCKY': 'SUERTE',
+    'Next: {p}': 'Siguiente: {p}', 'Next: {p} (reputation level {n})': 'Siguiente: {p} (nivel de reputación {n})', 'Everything built!': '¡Todo construido!',
+    'Built {a} / {b}': 'Construido {a} / {b}', 'Cars {a} / {b}': 'Autos {a} / {b}', 'New building!': '¡Nuevo edificio!',
+    'Combo x{n}!': '¡Combo x{n}!', 'Keep fixing cars back to back': 'Sigue arreglando autos sin parar', 'Lucky customer!': '¡Cliente de la suerte!', 'Big tip: +{m}': 'Gran propina: +{m}',
+    'A gift box dropped on the lot!': '¡Cayó una caja de regalo en el terreno!', 'Gift box: +{m}': 'Caja de regalo: +{m}', 'Level up!': '¡Subiste de nivel!',
+    'Welcome back!': '¡Bienvenido de vuelta!', 'Collect': 'Cobrar'
   });
 })();

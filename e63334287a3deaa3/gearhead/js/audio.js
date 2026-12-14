@@ -50,6 +50,15 @@
       case 'level': [392, 523, 659, 784, 1046].forEach(function (f, i) { tone(f, 'sawtooth', t + i * 0.06, 0.01, 0.1, 0.4); }); break;
       case 'step': noise(t, 0.05, 0.05, 900, 1.5); break;
       case 'jump': tone(300, 'sine', t, 0.01, 0.12, 0.15, null, 600); break;
+      // the rush: a coin that rises in pitch with the combo (x = 0, 1, 2 ...), a fanfare for new buildings
+      case 'coin': var cf = 988 * Math.pow(2, Math.min(14, x || 0) / 12); tone(cf, 'square', t, 0.003, 0.09, 0.06); tone(cf * 1.335, 'square', t + 0.06, 0.003, 0.1, 0.22); break;
+      case 'tink': tone(1568 * (1 + Math.random() * 0.25), 'triangle', t, 0.002, 0.07, 0.08); break;
+      case 'fanfare': [[523, 0], [659, 0.1], [784, 0.2], [1046, 0.32], [784, 0.46], [1046, 0.56]].forEach(function (n) { tone(n[0], 'square', t + n[1], 0.01, 0.08, n[1] > 0.5 ? 0.7 : 0.16); tone(n[0] / 2, 'triangle', t + n[1], 0.01, 0.18, n[1] > 0.5 ? 0.7 : 0.16); }); noise(t + 0.56, 0.5, 0.18, 7000, 0.5, null, 'highpass'); break;
+      case 'pop': tone(420, 'sine', t, 0.005, 0.3, 0.12, null, 900); break;
+      case 'gift': [784, 988, 1175, 1568, 1976].forEach(function (f, i) { tone(f, 'triangle', t + i * 0.045, 0.004, 0.18, 0.2); }); noise(t, 0.2, 0.15, 6000, 1); break;
+      case 'lucky': [1046, 1318, 1568, 2093, 1568, 2093, 2637].forEach(function (f, i) { tone(f, 'triangle', t + i * 0.06, 0.004, 0.18, 0.25); }); break;
+      case 'tick': tone(1318, 'triangle', t, 0.003, 0.2, 0.1); tone(1976, 'triangle', t + 0.08, 0.003, 0.22, 0.3); break;
+      case 'whoosh': noise(t, 0.4, 0.2, 900, 0.6, null, 'bandpass'); break;
     }
   };
   // the engine: two detuned saws through a low-pass, pitch and brightness follow the revs

@@ -2,7 +2,10 @@
    GH.models.car(id, looks)  a car group facing +z, with .wheels (front two steer), .body (rolls), .brake (lights)
    GH.models.person(kind)    a blocky person with .parts for walking and working animations
    plus props (tree, lamp, bench, cone, tire stack, toolbox, label sprites). Geometry and materials are cached and
-   shared, so a hundred customer cars cost a few dozen materials. */
+   shared, so a hundred customer cars cost a few dozen materials.
+   THE LOOK: bright toy town. Colours are used as written (the renderer's output is linear, textures too), and matte
+   things use toon shading (M.std: three tones, no specular), so colours stay saturated in light and shade; metal,
+   chrome, glass and car paint keep standard shading (M.pbr) for their shine. */
 (function () {
   'use strict';
   var GH = window.GH, D = GH.DATA;
@@ -11,16 +14,28 @@
 
   // ---------- materials (cached by key)
   function mat(key, make) { return matC[key] || (matC[key] = make()); }
-  function std(col, rough, metal, extra) {
+  function pbr(col, rough, metal, extra) {
     var k = 's' + col + '|' + rough + '|' + metal + (extra ? JSON.stringify(extra) : '');
     return mat(k, function () { var m = new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: rough == null ? 0.7 : rough, metalness: metal || 0 }, extra || {})); return m; });
   }
-  M.std = std;
+  // three soft tones: shade, half, lit (sampled by the light's angle)
+  var grad = (function () {
+    var d = new Uint8Array([118, 118, 118, 255, 196, 196, 196, 255, 255, 255, 255, 255]);
+    var t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t;
+  })();
+  M.grad = grad;
+  M.toon = function (opts) { return new THREE.MeshToonMaterial(Object.assign({ gradientMap: grad }, opts || {})); };
+  function std(col, rough, metal, extra) {
+    if ((metal || 0) >= 0.5) return pbr(col, rough, metal, extra);
+    var k = 't' + col + (extra ? JSON.stringify(extra) : '');
+    return mat(k, function () { return M.toon(Object.assign({ color: col }, extra || {})); });
+  }
+  M.std = std; M.pbr = pbr;
   var FIN = [{ r: 0.28, m: 0.15 }, { r: 0.32, m: 0.55 }, { r: 0.82, m: 0.02 }, { r: 0.2, m: 0.35 }];   // gloss, metallic, matte, pearl
-  function paintMat(col, finish) { var f = FIN[finish || 0] || FIN[0]; return std(col, f.r, f.m, finish === 3 ? { emissive: 0x222018 } : null); }
+  function paintMat(col, finish) { var f = FIN[finish || 0] || FIN[0]; return pbr(col, f.r, f.m, { emissive: col, emissiveIntensity: finish === 3 ? 0.22 : 0.14 }); }
   M.paintMat = paintMat;
-  var glass = function (tint) { return mat('glass' + tint, function () { return new THREE.MeshStandardMaterial({ color: [0x2a3d52, 0x1d2a38, 0x0c1118][tint || 0], roughness: 0.08, metalness: 0.6 }); }); };
-  var dark = std(0x1c1f24, 0.85, 0), tire = std(0x18191c, 0.92, 0), chrome = std(0xdfe5ec, 0.18, 0.95), grey = std(0x8d939b, 0.5, 0.6);
+  var glass = function (tint) { return mat('glass' + tint, function () { return new THREE.MeshStandardMaterial({ color: [0x5fb6e8, 0x2f5f9a, 0x14203a][tint || 0], roughness: 0.08, metalness: 0.5, emissive: [0x1a4a7a, 0x0c2240, 0x04080f][tint || 0] }); }); };
+  var dark = std(0x23263a, 0.85, 0), tire = std(0x1c1d26, 0.92, 0), chrome = pbr(0xf2f6ff, 0.15, 0.95, { emissive: 0x202838 }), grey = pbr(0xb8c2d0, 0.4, 0.6, { emissive: 0x181c24 });
   var lightF = mat('lf', function () { return new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xfff0c0, emissiveIntensity: 0.6 }); });
   M.tailMat = function () { return new THREE.MeshStandardMaterial({ color: 0x7a1015, emissive: 0xff2020, emissiveIntensity: 0.35 }); };
 
@@ -187,22 +202,22 @@
 
   // ---------- people: blocky, toy-like (our own design: round head, mitten hands, a cap or hair)
   var KIND = {
-    player: { shirt: 0xe8455b, pants: 0x2b3a55, skin: 0xf1c7a0, hat: 0xf2c230, hair: 0x3a2a1c },
-    mechanic: { shirt: 0x2f6fd6, pants: 0x2f6fd6, skin: 0xd9a57c, hat: 0xe8455b, overalls: true },
-    sales: { shirt: 0x1d2b44, pants: 0x1d2b44, skin: 0xf0c8a8, hair: 0x2a1d14, tie: 0xd8b04a },
-    restorer: { shirt: 0xff7a1a, pants: 0x3a3a3a, skin: 0xc68a62, hat: 0x2b2f3a },
-    factory: { shirt: 0x4f5b66, pants: 0x2b2f3a, skin: 0xe8b896, hat: 0xf2c230, hard: true },
-    buyer: { shirt: 0x9a5ae8, pants: 0x3a3a3a, skin: 0xf1c7a0, hair: 0x6a4a2a },
-    visitor: { shirt: 0x4fb06a, pants: 0x5f7fa8, skin: 0xd9a57c, hair: 0x1c1410 }
+    player: { shirt: 0xff2f5b, pants: 0x2848c8, skin: 0xffc99e, hat: 0xffcc1a, hair: 0x3a2a1c },
+    mechanic: { shirt: 0x1f8bff, pants: 0x1f8bff, skin: 0xe0a77a, hat: 0xff3d3d, overalls: true },
+    sales: { shirt: 0x2238a8, pants: 0x2238a8, skin: 0xf6c9a4, hair: 0x2a1d14, tie: 0xffc21f },
+    restorer: { shirt: 0xff7a1a, pants: 0x3a3f66, skin: 0xc98a5e, hat: 0x2b2f6a },
+    factory: { shirt: 0x24b5a0, pants: 0x2b2f5a, skin: 0xedb890, hat: 0xffcc1a, hard: true },
+    buyer: { shirt: 0xb04dff, pants: 0x3a3f66, skin: 0xffc99e, hair: 0x6a4a2a },
+    visitor: { shirt: 0x3ddc6a, pants: 0x4d6bff, skin: 0xe0a77a, hair: 0x1c1410 }
   };
-  var SHIRTS = [0x9a5ae8, 0x4fb06a, 0x29a3d0, 0xf3efe6, 0xe8455b, 0x2b2f3a, 0xd8b04a, 0x3d5ee8], SKINS = [0xf1c7a0, 0xd9a57c, 0xc68a62, 0x8d5a3b, 0xf0c8a8];
+  var SHIRTS = [0xb04dff, 0x3ddc6a, 0x1fc8ff, 0xffd21f, 0xff3d6e, 0xff8a1f, 0xff5ad1, 0x4d6bff, 0x22e0c0], SKINS = [0xffc99e, 0xe0a77a, 0xc98a5e, 0x8d5a3b, 0xf6c9a4];
   var faceTex = null;
   function face() {
     if (faceTex) return faceTex;
     var cv = document.createElement('canvas'); cv.width = cv.height = 64; var x = cv.getContext('2d');
     x.fillStyle = '#2a1d14'; x.beginPath(); x.arc(22, 28, 4, 0, 7); x.arc(42, 28, 4, 0, 7); x.fill();
     x.strokeStyle = '#2a1d14'; x.lineWidth = 3; x.beginPath(); x.arc(32, 36, 10, 0.3, Math.PI - 0.3); x.stroke();
-    faceTex = new THREE.CanvasTexture(cv); faceTex.encoding = THREE.sRGBEncoding; return faceTex;
+    faceTex = new THREE.CanvasTexture(cv); return faceTex;
   }
   M.person = function (kind, seed) {
     var k = Object.assign({}, KIND[kind] || KIND.visitor);
@@ -242,7 +257,7 @@
   // ---------- labels drawn on a canvas (pad prices, names over people)
   M.label = function (w, h, draw) {
     var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    var tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    var tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
     sp.userData.redraw = function () { var x = cv.getContext('2d'); x.clearRect(0, 0, w, h); draw(x, w, h); tex.needsUpdate = true; };
     sp.userData.redraw();
@@ -253,21 +268,21 @@
   // ---------- props
   M.tree = function (s, kind) {
     var g = new THREE.Group(); s = s || 1;
-    g.add(mesh(cyl(0.18 * s, 0.26 * s, 2.2 * s, 7), std(0x7a5233, 0.9), 0, 1.1 * s, 0));
-    var leaf = std([0x4f9a4a, 0x3f8a55, 0x6aa84a][kind || 0], 0.85);
+    g.add(mesh(cyl(0.18 * s, 0.26 * s, 2.2 * s, 7), std(0xa0623a, 0.9), 0, 1.1 * s, 0));
+    var leaf = std([0x3fcf5a, 0x2fb070, 0x7ad94a, 0xff8fc8][kind || 0], 0.85);
     if (kind === 1) { for (var i = 0; i < 3; i++) g.add(mesh(new THREE.ConeGeometry((1.6 - i * 0.4) * s, 1.8 * s, 8), leaf, 0, (2.4 + i * 1.0) * s, 0)); }
     else { g.add(mesh(new THREE.IcosahedronGeometry(1.5 * s, 0), leaf, 0, 3.2 * s, 0)); g.add(mesh(new THREE.IcosahedronGeometry(1.0 * s, 0), leaf, 0.7 * s, 2.6 * s, 0.4 * s)); }
     return g;
   };
   M.lamp = function () {
-    var g = new THREE.Group(), pole = std(0x3a4048, 0.5, 0.6);
+    var g = new THREE.Group(), pole = std(0x2a3a8a, 0.5, 0.2);
     g.add(mesh(cyl(0.08, 0.1, 5.5, 8), pole, 0, 2.75, 0));
     g.add(mesh(box(1.2, 0.08, 0.1), pole, 0.55, 5.45, 0));
     g.add(mesh(box(0.5, 0.12, 0.3), lightF, 1.05, 5.38, 0, false));
     return g;
   };
   M.bench = function () {
-    var g = new THREE.Group(), w = std(0xb07a45, 0.8), m = std(0x3a4048, 0.5, 0.6);
+    var g = new THREE.Group(), w = std(0xff8a3d, 0.8), m = std(0x2a3a8a, 0.5, 0.2);
     g.add(mesh(box(1.8, 0.08, 0.5), w, 0, 0.48, 0)); g.add(mesh(box(1.8, 0.4, 0.06), w, 0, 0.75, -0.24));
     [-0.8, 0.8].forEach(function (x) { g.add(mesh(box(0.06, 0.48, 0.5), m, x, 0.24, 0)); });
     return g;

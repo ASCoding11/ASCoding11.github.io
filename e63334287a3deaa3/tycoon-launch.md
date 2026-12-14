@@ -171,26 +171,26 @@ Back Room card:
 ```html
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/gearhead/" aria-label="Open Gearhead" tabindex="-1">
-          <img src="/e63334287a3deaa3/gearhead/preview.jpg" alt="Gearhead in play, third person, on a big asphalt lot in front of a long white service center with a navy sign reading GEARHEAD SERVICE CENTER: a blocky character in a pink shirt and yellow cap stands beside a gold sports car with a rear wing and black roof, while mechanics in blue overalls work on customer cars in the open bays behind and a green coupe waits in the lot. A glass tower rises behind the garage under a blue sky. The HUD shows $16.2M cash, income per second, Legendary reputation level 9, the cash register and Maple Street garage on the left, the objective Build the hypercar pavilion at the top, and Business, Cars, Dealer, Contracts and Settings buttons top right." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/gearhead/preview.jpg" alt="Gearhead in play, third person, on a sunny lot of peach tiles: a blocky character in a red shirt and yellow cap stands near a blue cash register with a gold $491 price tag and two balloons, beside a green sports car with a rear wing and a brown estate car, while a pink gift box glows in a beam of light by the open service center where a mechanic works. Bunting, a turquoise car wash with a pink SUDS &amp; SHINE sign, a purple studio and candy-coloured houses on green hills fill the background under a blue sky. The HUD shows $2.53M cash, a x1.4 combo, Elite reputation level 8 and the register on the left, and at the top a full Next: Glass luxury showroom bar with Built 17/28 and Cars 4/15 over a checklist of objectives." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c99a2e;color:#fff;font-weight:700">New</b>Car tycoon</span>
           <span class="gc-cover" aria-hidden="true">Gearhead</span>
         </a>
         <div class="body">
           <h3>Gearhead</h3>
-          <p class="gc-blurb">Turn a rusty two-bay garage into a hypercar empire, then drive and race the cars you collect.</p>
+          <p class="gc-blurb">Fix cars in a shower of coins and build a rusty two-bay garage into a hypercar empire, then drive and race the cars you collect.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>15 cars</li><li>Tycoon</li><li>Saves itself</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Gearhead"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">A third-person garage tycoon. Fix customers' cars with your own hands, step on glowing pads to build, hire mechanics so the shop runs without you, and grow from a backyard garage to a glass showroom, a collector gallery and a second district on the coast.</p>
+              <p class="gc-long">A bright third-person garage tycoon. Fix customers' cars with your own hands, step on glowing pads to build, hire mechanics so the shop runs without you, and grow from a backyard garage to a glass showroom, a collector gallery and a second district on the coast. Your first pad is seconds away and your first mechanic under a minute.</p>
               <ul class="feats">
-                <li>28 things to build, from a tool rack to a hypercar pavilion and a private marina, and the garage itself is rebuilt as it grows</li>
+                <li>28 things to build, from a tool rack to a hypercar pavilion and a private marina, each springing up with confetti and a fanfare</li>
+                <li>Combos for fixing cars back to back, golden lucky customers who tip big, and gift boxes that drop on the lot</li>
+                <li>A glowing trail to your next goal, a "Next" bar that fills as you earn, and 29 objectives that pay out as you tick them off</li>
                 <li>Mechanics, salespeople, restorers and factory workers you can watch at work</li>
-                <li>Buy wrecks and restore them in five stages, sell cars from your showroom, or keep them</li>
-                <li>A collection book of 15 cars in seven rarities, each with its own paint, wheels, spoiler and performance parts</li>
-                <li>Drive any car you own around town, and race the Town Sprint and the Ridge Circuit against your own ghost for gold</li>
-                <li>Contracts, 24 objectives, 20 achievements, and Founder Points when you start a new company</li>
-                <li>Your staff keep earning (at half speed) while you're away, for up to a day</li>
+                <li>Buy wrecks and restore them in five stages, sell cars from your showroom, or keep them in a collection book of 15 cars in seven rarities</li>
+                <li>Paint, tune and drive any car you own, and race the Town Sprint and the Ridge Circuit against your own ghost for gold</li>
+                <li>Contracts, 20 achievements, Founder Points when you start a new company, and your staff keep earning (at half speed) while you're away, for up to a day</li>
               </ul>
               <p class="note">Keyboard and mouse, or touch on a phone: left thumb walks or steers, buttons for gas, brake, drift and use. Pick Low, Medium or High graphics in Settings.</p>
             </div>
@@ -205,7 +205,7 @@ Back Room card:
 Phone row:
 
 ```js
-      ['gearhead','Gearhead','Build a rusty garage into a hypercar empire, then drive and race the cars you collect.',1],
+      ['gearhead','Gearhead','Fix cars for showers of coins and build a rusty garage into a hypercar empire.',1],
 ```
 
 What's new (`news/gearhead.json`):
@@ -219,20 +219,20 @@ What's new (`news/gearhead.json`):
   "tags": ["Gearhead", "Tycoon"],
   "items": [
     "Gearhead: start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.",
-    "Fix cars with your own hands, step on glowing pads to build, and hire mechanics so the shop runs without you.",
+    "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.",
+    "Step on glowing pads to build: your first is seconds away, and every new building springs up with confetti.",
     "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.",
-    "Paint, tune and drive any car you own, and race the Town Sprint and the Ridge Circuit against your own ghost.",
-    "Open Harbor Row on the coast, found new companies for Founder Points, and play on a phone with touch controls."
+    "Paint, tune and drive any car you own, race against your own ghost, and play on a phone with touch controls."
   ],
   "es": {
     "New game: Gearhead": "Juego nuevo: Gearhead",
     "Gearhead": "Gearhead",
     "Tycoon": "Magnate",
     "Gearhead: start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.": "Gearhead: empieza con un taller oxidado de dos puestos y un hatchback viejo, y conviértelo en un imperio de hiperdeportivos.",
-    "Fix cars with your own hands, step on glowing pads to build, and hire mechanics so the shop runs without you.": "Arregla autos con tus propias manos, pisa las placas brillantes para construir y contrata mecánicos para que el taller funcione sin ti.",
+    "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.": "Arregla autos con tus propias manos y mira cómo vuelan las monedas. Los trabajos seguidos arman un combo y los clientes de la suerte dorados dejan grandes propinas.",
+    "Step on glowing pads to build: your first is seconds away, and every new building springs up with confetti.": "Pisa las placas brillantes para construir: la primera está a segundos y cada edificio nuevo aparece con confeti.",
     "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.": "Restaura chatarras, vende desde tu salón y completa un álbum de 15 autos en siete rarezas.",
-    "Paint, tune and drive any car you own, and race the Town Sprint and the Ridge Circuit against your own ghost.": "Pinta, prepara y maneja cualquier auto tuyo, y corre el Sprint del pueblo y el Circuito Ridge contra tu propio fantasma.",
-    "Open Harbor Row on the coast, found new companies for Founder Points, and play on a phone with touch controls.": "Abre Harbor Row en la costa, funda empresas nuevas para ganar puntos de fundador y juega en el móvil con controles táctiles."
+    "Paint, tune and drive any car you own, race against your own ghost, and play on a phone with touch controls.": "Pinta, prepara y maneja cualquier auto tuyo, corre contra tu propio fantasma y juega en el móvil con controles táctiles."
   }
 }
 ```
