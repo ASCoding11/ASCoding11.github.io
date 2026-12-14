@@ -12,12 +12,19 @@
   'use strict';
   var D = {};
 
+  // WOODS, cheapest first. Each sells for about 5x the one before (v: a log's value; planks x3, furniture x9). Harder
+  // woods take more hits (hp: so the Axe matters) and longer in the machines (saw: time per item x this).
+  // bark / plank: the colours of its logs and planks. An item's wood is read from its value (core.spOf), so saves keep
+  // the plain [kind, value] format: values only ever grow x1.5 at a machine with an operator, never up to the next wood.
   D.SPECIES = {
-    pine:    { name: 'Pine',    hp: 3,   logs: 3, v: 1,   regrow: 5,  r: 0.45 },
-    oak:     { name: 'Oak',     hp: 9,   logs: 3, v: 5,   regrow: 9,  r: 0.55 },
-    maple:   { name: 'Maple',   hp: 24,  logs: 4, v: 30,  regrow: 11, r: 0.55 },
-    redwood: { name: 'Redwood', hp: 70,  logs: 6, v: 200, regrow: 14, r: 0.8 }
+    pine:    { name: 'Pine',    hp: 3,   logs: 3, v: 1,    regrow: 5,  r: 0.45, saw: 1,   bark: '#a8652f', plank: '#f2c77e' },
+    oak:     { name: 'Oak',     hp: 9,   logs: 3, v: 5,    regrow: 9,  r: 0.55, saw: 1.2, bark: '#6e4423', plank: '#c98b4b' },
+    maple:   { name: 'Maple',   hp: 24,  logs: 4, v: 30,   regrow: 11, r: 0.55, saw: 1.5, bark: '#8b3a1e', plank: '#f3a96b' },
+    cherry:  { name: 'Cherry',  hp: 50,  logs: 4, v: 150,  regrow: 12, r: 0.55, saw: 1.8, bark: '#5e2b2b', plank: '#f08aa6' },
+    redwood: { name: 'Redwood', hp: 110, logs: 6, v: 800,  regrow: 14, r: 0.8,  saw: 2.2, bark: '#b8562e', plank: '#c8553d' },
+    golden:  { name: 'Golden',  hp: 260, logs: 3, v: 4500, regrow: 25, r: 0.6,  saw: 3,   bark: '#8a6a12', plank: '#ffd23f' }
   };
+  D.WOODS = ['pine', 'oak', 'maple', 'cherry', 'redwood', 'golden'];
   // what each kind of item is worth, times its log's value
   D.KINDS = { log: { name: 'Logs', mult: 1 }, plank: { name: 'Planks', mult: 3 }, furn: { name: 'Furniture', mult: 9 } };
 
@@ -46,7 +53,12 @@
     { a: 'hills', sp: 'maple', x: -24.5, z: 4 }, { a: 'hills', sp: 'maple', x: -30.5, z: 1 },
     // the giant redwoods
     { a: 'redwoods', sp: 'redwood', x: -8, z: -18 }, { a: 'redwoods', sp: 'redwood', x: -1.5, z: -22.5 }, { a: 'redwoods', sp: 'redwood', x: 6, z: -18.5 },
-    { a: 'redwoods', sp: 'redwood', x: 10, z: -25 }, { a: 'redwoods', sp: 'redwood', x: -7, z: -28.5 }, { a: 'redwoods', sp: 'redwood', x: 2.5, z: -31 }
+    { a: 'redwoods', sp: 'redwood', x: 10, z: -25 }, { a: 'redwoods', sp: 'redwood', x: -7, z: -28.5 }, { a: 'redwoods', sp: 'redwood', x: 2.5, z: -31 },
+    // cherry trees in the oak forest, planted with their pad
+    { a: 'forest', sp: 'cherry', x: 29.5, z: 2.8, req: 'cherry' }, { a: 'forest', sp: 'cherry', x: 31.5, z: 6.5, req: 'cherry' },
+    { a: 'forest', sp: 'cherry', x: 30.5, z: 10.2, req: 'cherry' }, { a: 'forest', sp: 'cherry', x: 25.5, z: 2.2, req: 'cherry' },
+    // two rare golden trees among the redwoods
+    { a: 'redwoods', sp: 'golden', x: -12.5, z: -24, req: 'golden' }, { a: 'redwoods', sp: 'golden', x: 12.5, z: -33, req: 'golden' }
   ];
 
   // machines. in / out: where you drop and pick up (zone radius ZONE). body: the building [x0, x1, z0, z1], solid.
@@ -65,29 +77,64 @@
     { id: 'pack',     kind: 'pack',   name: 'Backpack',     x: -4.4, z: 10.2,   a: 'meadow',   req: ['@sold'],    c: 20,    g: 1.55, max: 20 },
     { id: 'axe',      kind: 'axe',    name: 'Axe',         x: -0.9,  z: 10.2,   a: 'meadow',   req: ['jack1'],    c: 30,    g: 1.75, max: 15 },
     { id: 'boots',    kind: 'boots',  name: 'Boots',        x: 2.6,    z: 10.2,   a: 'meadow',   req: ['jack1'],    c: 40,    g: 1.65, max: 12 },
-    { id: 'jack1',    kind: 'jack',   name: 'Hire a lumberjack',   x: -2.4, z: 1.2,  a: 'meadow',   req: ['trees1'],   c: 35,    g: 10,   max: 2, grove: 'meadow' },
+    { id: 'jack1',    kind: 'jack',   name: 'Hire a lumberjack',   x: -2.4, z: 1.2,  a: 'meadow',   req: ['trees1'],   c: 35,    g: 12,    max: 3, grove: 'meadow' },
     { id: 'saw',      kind: 'spd',    name: 'Saw speed',          x: 2,    z: -1.3, a: 'meadow',   req: ['jack1'],    c: 60,    g: 1.7,  max: 25, st: 'saw' },
-    { id: 'carry',    kind: 'carry',  name: 'Hire a carrier',      x: 5.6,  z: 0,    a: 'meadow',   req: ['jack1'],    c: 120,   g: 7,    max: 4 },
-    { id: 'cashier',  kind: 'cashier', name: 'Hire a cashier',     x: 4.6,  z: 6.4,  a: 'meadow',   req: ['carry'],    c: 200},
-    { id: 'price',    kind: 'price',  name: 'Prices',       x: 9.8, z: 10.2,   a: 'meadow',   req: ['jack1'],    c: 50,   g: 2, max: 25 },
+    { id: 'carry',    kind: 'carry',  name: 'Hire a carrier',      x: 5.6,  z: 0,    a: 'meadow',   req: ['jack1'],    c: 120,   g: 9,    max: 6 },
+    { id: 'cashier',  kind: 'cashier', name: 'Hire a cashier',     x: 4.6,  z: 6.4,  a: 'meadow',   req: ['forest'],   c: 2500 },
+    { id: 'till',     kind: 'till',   name: 'Serving speed',      x: 0.4,  z: 3.3,    a: 'meadow',   req: ['@sold'],    c: 60,    g: 1.8,  max: 15 },
+    { id: 'sign',     kind: 'sign',   name: 'Bigger sign',        x: -3.4, z: 6.8,    a: 'meadow',   req: ['carry'],    c: 300,   g: 3,    max: 4 },
+    { id: 'price',    kind: 'price',  name: 'Prices',       x: 9.8, z: 10.2,   a: 'meadow',   req: ['jack1'],    c: 50,   g: 2.4, max: 25 },
     { id: 'crew',     kind: 'crew',   name: 'Crew training',      x: 6.1,  z: 10.2,   a: 'meadow',   req: ['carry'],    c: 400,   g: 1.9,  max: 15 },
+    { id: 'bags',     kind: 'bags',   name: 'Crew backpacks',     x: 1.0,  z: 6.8,    a: 'meadow',   req: ['carry'],    c: 250,   g: 2.1,  max: 15 },
+    { id: 'sawyer',   kind: 'op',     name: 'Hire a sawyer',      x: 6.8,  z: -7.8,   a: 'meadow',   req: ['carry'],    c: 450,   st: 'saw' },
+    { id: 'coffee',   kind: 'coffee', name: 'Coffee stand',       x: -9.8, z: 3.4,    a: 'meadow',   req: ['cashier'],  c: 900,   g: 12,    max: 3 },
+    { id: 'fork',     kind: 'fork',   name: 'Hire a forklift driver', x: 10.4, z: -1.4, a: 'meadow', req: ['hills'],    c: 200000, g: 14,    max: 3 },
     { id: 'forest',   kind: 'area',   name: 'Open the Oak Forest', x: 10.4, z: -5,   a: 'meadow',   req: ['jack1'],    c: 400,   area: 'forest' },
     { id: 'workshop', kind: 'build',  name: 'Build the workshop',  x: 19,   z: 6.8,  a: 'forest',   req: ['forest'],   c: 1500,  st: 'shop' },
-    { id: 'jack2',    kind: 'jack',   name: 'Hire a lumberjack',   x: 15,   z: -1.8, a: 'forest',   req: ['forest'],   c: 1200,  g: 10,   max: 2, grove: 'forest' },
+    { id: 'jack2',    kind: 'jack',   name: 'Hire a lumberjack',   x: 15,   z: -1.8, a: 'forest',   req: ['forest'],   c: 1200,  g: 14,    max: 3, grove: 'forest' },
+    { id: 'crafter',  kind: 'op',     name: 'Hire a carpenter',   x: 14.6, z: 8.8,  a: 'forest',   req: ['workshop'], c: 8000,  st: 'shop' },
+    { id: 'foreman',  kind: 'boss',   name: 'Hire a foreman',     x: 26.5, z: 6.5,  a: 'forest',   req: ['workshop'], c: 20000,  g: 25,   max: 2 },
+    { id: 'ads',      kind: 'ads',    name: 'Advertising',        x: 17.6, z: 10.8, a: 'forest',   req: ['forest'],   c: 3000,  g: 2.4,  max: 10 },
     { id: 'shopspd',  kind: 'spd',    name: 'Workshop speed',     x: 19,   z: 1.4,  a: 'forest',   req: ['workshop'], c: 4000,  g: 1.6,  max: 25, st: 'shop' },
-    { id: 'hills',    kind: 'area',   name: 'Open the Autumn Hills', x: -10.4, z: 7.6, a: 'meadow', req: ['workshop'], c: 8000, area: 'hills' },
-    { id: 'jack3',    kind: 'jack',   name: 'Hire a lumberjack',   x: -15,  z: 8,    a: 'hills',    req: ['hills'],    c: 20000, g: 10,   max: 2, grove: 'hills' },
-    { id: 'redwoods', kind: 'area',   name: 'Open the Giant Redwoods', x: -2.4, z: -8.4, a: 'meadow', req: ['hills'], c: 100000, area: 'redwoods' },
-    { id: 'jack4',    kind: 'jack',   name: 'Hire a lumberjack',   x: 4.6,  z: -12.5, a: 'redwoods', req: ['redwoods'], c: 250000,  g: 10,   max: 2, grove: 'redwoods' }
+    { id: 'hills',    kind: 'area',   name: 'Open the Autumn Hills', x: -10.4, z: 7.6, a: 'meadow', req: ['workshop'], c: 20000, area: 'hills' },
+    { id: 'jack3',    kind: 'jack',   name: 'Hire a lumberjack',   x: -15,  z: 8,    a: 'hills',    req: ['hills'],    c: 150000, g: 12,    max: 3, grove: 'hills' },
+    { id: 'redwoods', kind: 'area',   name: 'Open the Giant Redwoods', x: -2.4, z: -8.4, a: 'meadow', req: ['hills'], c: 4e6, area: 'redwoods' },
+    { id: 'cherry',   kind: 'wood',   name: 'Plant cherry trees', x: 23.6, z: 10.4, a: 'forest',   req: ['hills'],    c: 600000 },
+    { id: 'golden',   kind: 'wood',   name: 'Plant golden trees', x: -5.0, z: -13.2, a: 'redwoods', req: ['redwoods'], c: 4e7 },
+    { id: 'jack4',    kind: 'jack',   name: 'Hire a lumberjack',   x: 4.6,  z: -12.5, a: 'redwoods', req: ['redwoods'], c: 3e7,  g: 12,    max: 3, grove: 'redwoods' }
   ];
 
   D.PLAYER = { speed: 6, cap: 6, capPer: 2, dmg: 1, axeMult: 1.45, swing: 0.42, reach: 1.75, xfer: 0.07, bootsPer: 0.08, start: [0, 5.5] };
-  D.HELPER = { speed: 3.6, cap: 4, chop: 2.6, crewSpeed: 0.12 };
+  D.HELPER = { speed: 3.6, cap: 4, chop: 2.6, crewSpeed: 0.12, bagsPer: 2, forkCap: 4, forkSpeed: 0.85, bossSpeed: 4.6 };
+  // operators (sawyer, carpenter) stand at their machine: while they work it runs faster and what it makes is worth more
+  D.OP = { speed: 1.5, value: 1.5 };
+  // SLACKING. Every helper (not the foreman) now and then stops to nap, play on their phone or lean on their axe: their
+  // work stops until you walk up to them (wakeR) or `dur` seconds pass. Woken, they hurry at x2 for `burst` seconds.
+  // A helper slacks once every `every` seconds of play (a random time between the two), times (1 + Coffee stand level),
+  // times 2 with Faster Crews, times (crew size / 2) once there are more than two (so a big camp sees about one
+  // slacker every half minute to a minute, not a constant stream). With a Coffee stand, `brk` of the slacks are a proper coffee break instead: they walk
+  // to the stand, sit for `brkT` seconds and go back by themselves. A foreman walks over and wakes slackers.
+  // Never while you are away or in skipTime: away pay counts every helper as working.
+  D.SLACK = { every: [60, 120], first: [40, 80], dur: 20, wakeR: 1.8, burst: 6, burstMult: 2, brk: 0.5, brkT: 7 };
   D.UPG = { spd: 0.25, price: 0.5 };                     // per level: machine speed +25%, market prices +50%
   D.PAY = { delay: 0.3, time: 0.9, min: 4 };             // pads: wait before paying, seconds to fill an affordable pad, min $/s
-  D.OFFLINE = { eff: 0.5, cap: 86400 };
+  D.OFFLINE = { eff: 0.5, cap: 10800, pro: 21600 };   // away pay: 50% for up to 3 h; Idle Pro 100% for up to 6 h
   D.LEGACY = { unit: 1e6, per: 0.1, stone: [-9.8, 9.6], zone: [-7.3, 10.3] };  // points = floor(10 sqrt(run / unit)); each +10% income
-  D.SPOTS = { carrierIdle: [3.5, 1.5], cashier: [9, 7.2] };
+  // THE COUNTER. Customers walk in from the road and queue at the counter (west of the Sell spot). Stand on the Sell spot
+  // to serve them one at a time (`serve` s each, the ring over the counter): each buys an order of planks (`plank`
+  // range) or furniture (`furn`), taken from your stack first, then the stock shelf (where carriers drop what they
+  // bring). The money lands on the counter's cash pile. A hired cashier serves when you're not there, slower
+  // (`cashServe` s). Arrivals: one every `every` s, faster with Bigger sign (+`signPer` each), Advertising (+`adsPer`)
+  // and each extra open area (+`areaPer`); the line holds `line` + Bigger sign level + extra areas, up to `lineMax`.
+  // Orders grow with Advertising (+`adsOrder` each) and areas (+`areaOrder`). Serving speed: x`tillPer` each level.
+  // Each customer asks for one wood they can see growing (fancier woods are asked for less often); with none of it on
+  // hand they settle for any wood after `woodWait` s, and for the other kind of thing after `patience` s.
+  // Away, the line keeps coming and only a cashier serves it (no cashier: nothing is sold while away).
+  D.SHOP = { serve: 1.0, cashServe: 1.4, tillPer: 0.9, every: 2.4, line: 4, lineMax: 8, signPer: 0.15, adsPer: 0.25, adsOrder: 0.3,
+    areaPer: 0.25, areaOrder: 1.5, plank: [3, 7], furn: [2, 3], furnShare: 0.4, stock: 60, walk: 2.6, patience: 12, woodWait: 4, start: 2,
+    spawn: [2.8, 15.5], counter: [6.3, 2.2], stockAt: [8.5, 4.3],
+    slots: [[5.25, 2.6], [4.4, 2.6], [3.55, 2.9], [2.85, 3.6], [2.8, 4.5], [2.8, 5.4], [2.8, 6.3], [2.8, 7.2]] };
+  D.SPOTS = { carrierIdle: [3.8, 0.4], cashier: [7.0, 1.1], forkIdle: [8.6, -3.2], bossIdle: [1.2, -0.2], bench: [-8.75, 5.95], stand: [-11, 5.4] };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = D;
   else { root.HW = root.HW || {}; root.HW.DATA = D; }

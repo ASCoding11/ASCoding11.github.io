@@ -36,7 +36,7 @@
     'Build the workshop': 'Construir el taller', 'Workshop speed': 'Taller rápido', 'Open the Autumn Hills': 'Abrir las Colinas de Otoño',
     'Open the Giant Redwoods': 'Abrir las Secuoyas Gigantes',
     'Sunny Meadow': 'Prado Soleado', 'Oak Forest': 'Bosque de Robles', 'Autumn Hills': 'Colinas de Otoño', 'Giant Redwoods': 'Secuoyas Gigantes',
-    'Pine': 'Pino', 'Oak': 'Roble', 'Maple': 'Arce', 'Redwood': 'Secuoya', 'Logs': 'Troncos',
+    'Pine': 'Pino', 'Oak': 'Roble', 'Maple': 'Arce', 'Redwood': 'Secuoya', 'Cherry': 'Cerezo', 'Golden': 'Dorado', 'Plant cherry trees': 'Planta cerezos', 'Plant golden trees': 'Planta árboles dorados', 'New wood: {w}! It sells for more': '¡Madera nueva: {w}! Se vende más cara', 'Logs': 'Troncos',
     'Sawmill': 'Aserradero', 'Workshop': 'Taller', 'Market': 'Mercado',
 
     // toasts
@@ -70,6 +70,38 @@
     'Save text copied': 'Texto de la partida copiado', 'That save text could not be read.': 'No se pudo leer ese texto de partida.',
     'Start over': 'Empezar de cero', 'Reset everything': 'Borrar todo',
     'This deletes your whole camp, Legacy too. Click again to confirm.': 'Esto borra todo tu campamento, también el Legado. Haz clic otra vez para confirmar.',
-    'Full screen': 'Pantalla completa'
+    'Full screen': 'Pantalla completa',
+
+    // helpers, slacking and the Crew panel
+    'Crew backpacks': 'Mochilas del equipo', 'Hire a sawyer': 'Contratar aserrador', 'Coffee stand': 'Puesto de café',
+    'Hire a forklift driver': 'Contratar montacarguista', 'Hire a carpenter': 'Contratar carpintero', 'Hire a foreman': 'Contratar capataz',
+    'A sawyer joined your camp: the sawmill runs faster!': '¡Un aserrador se sumó a tu campamento: el aserradero va más rápido!',
+    'A carpenter joined your camp: the workshop runs faster!': '¡Un carpintero se sumó a tu campamento: el taller va más rápido!',
+    'A forklift driver joined your camp!': '¡Un montacarguista se sumó a tu campamento!',
+    'A foreman joined your camp: no more slacking!': '¡Un capataz se sumó a tu campamento: se acabó la flojera!',
+    'Coffee stand open: helpers take proper breaks now': 'Puesto de café abierto: ahora los ayudantes toman descansos de verdad',
+    'A helper is slacking! Walk next to them to wake them up.': '¡Un ayudante está flojeando! Camina a su lado para despertarlo.',
+    'Back to work!': '¡A trabajar!',
+    'Crew': 'Equipo', 'Crew (C)': 'Equipo (C)', 'Your crew': 'Tu equipo', 'Hire': 'Contratar', 'Upgrade': 'Mejorar', 'Build': 'Construir',
+    'Lumberjack': 'Leñador', 'Carrier': 'Cargador', 'Forklift driver': 'Montacarguista', 'Cashier': 'Cajero', 'Foreman': 'Capataz',
+    'Sawyer': 'Aserrador', 'Carpenter': 'Carpintero',
+    'Napping': 'Durmiendo la siesta', 'On the phone': 'Con el celular', 'Leaning on the axe': 'Apoyado en el hacha', 'Coffee break': 'Pausa para el café',
+    'Keeping an eye out': 'Vigilando', 'Waking someone up': 'Despertando a alguien', 'At the register': 'En la caja',
+    'Running the machine': 'Manejando la máquina', 'Walking': 'Caminando', 'Chopping': 'Talando', 'Carrying': 'Cargando', 'Waiting for work': 'Esperando trabajo',
+    '{n} slacking! Walk next to them to wake them up.': '¡{n} flojeando! Camina a su lado para despertarlos.',
+    'Everyone is working. Hire more helpers on the yellow pads, or here.': 'Todos están trabajando. Contrata más ayudantes en las placas amarillas, o aquí.',
+    'No helpers yet. Hire your first lumberjack on a yellow pad.': 'Todavía no hay ayudantes. Contrata a tu primer leñador en una placa amarilla.',
+    'Helpers slack off now and then: walk next to them to wake them up. A coffee stand makes it rarer, and a foreman wakes them for you. Slacking never cuts what you earn while away.':
+      'De vez en cuando los ayudantes flojean: camina a su lado para despertarlos. Un puesto de café lo hace más raro, y un capataz los despierta por ti. La flojera nunca baja lo que ganas mientras no estás.',
+    'Counted: {t} ({h} h max).': 'Contado: {t} (máx. {h} h).',
+
+    // the counter and its customers
+    'Stand at the counter to serve customers': 'Párate en el mostrador para atender a los clientes', 'Serve customers': 'Atiende clientes',
+    'Serve': 'Atender', 'TIMBER!': '¡ÁRBOL VA!', 'Stock {n}': 'Stock {n}', 'Serving speed': 'Atención rápida', 'Bigger sign': 'Letrero más grande', 'Advertising': 'Publicidad',
+    'Serving customers': 'Atendiendo clientes', 'Waiting: the shelf is full': 'Esperando: el estante está lleno',
+
+    // rewarded ads (tycoon-ads.js)
+    'Free cash': 'Dinero gratis', '2x for 1 h': '2x por 1 h', 'AD': 'ANUNCIO', 'Watch ad: double it': 'Ver anuncio: duplícalo',
+    'Watch an ad for free cash': 'Ver un anuncio para dinero gratis', 'Watch an ad: 2x for 1 hour': 'Ver un anuncio: 2x por 1 hora'
   });
 })();

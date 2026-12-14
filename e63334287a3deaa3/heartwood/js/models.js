@@ -69,6 +69,9 @@
     } else if (look.hatKind === 'hard') {
       var hh = mesh(G.sph, mat(hatC), 0, 0.16, 0); hh.scale.set(0.37, 0.24, 0.37); head.add(hh);
       var brim = mesh(G.cyl, mat(hatC), 0, 0.12, 0); brim.scale.set(0.42, 0.03, 0.42); head.add(brim);
+    } else if (look.hatKind === 'none') {
+      var hair = mesh(G.sph, mat(look.hair || '#4a2f1a'), 0, 0.1, -0.04); hair.scale.set(0.36, 0.28, 0.34); head.add(hair);
+      if (look.bun) { var bun = mesh(G.sphLo, mat(look.hair || '#4a2f1a'), 0, 0.3, -0.18); bun.scale.setScalar(0.14); head.add(bun); }
     } else {
       var bn = mesh(G.sph, mat(hatC), 0, 0.15, 0); bn.scale.set(0.36, 0.25, 0.35); head.add(bn);
       var cuff = mesh(G.cyl, mat(look.cuff || '#ffffff'), 0, 0.08, 0); cuff.scale.set(0.355, 0.08, 0.345); head.add(cuff);
@@ -82,10 +85,84 @@
     var handle = mesh(G.cyl8, mat('#b77b44'), 0, 0.32, 0); handle.scale.set(0.04, 0.75, 0.04); axe.add(handle);
     var blade = mesh(G.box, mat('#cfd8e3'), 0.1, 0.62, 0); blade.scale.set(0.24, 0.2, 0.05); axe.add(blade);
     axe.visible = look.axe !== false;
+    // a phone, for helpers caught scrolling instead of working (shown by the world when they slack)
+    var phone = mesh(G.box, mat('#2b2d42'), 0, -0.62, 0.1, false); phone.scale.set(0.16, 0.24, 0.04); phone.rotation.x = 0.4; armL.add(phone);
+    var screen = mesh(G.box, basic('#7fe3ff'), 0, -0.62, 0.125, false); screen.scale.set(0.12, 0.19, 0.01); screen.rotation.x = 0.4; armL.add(screen);
+    phone.visible = screen.visible = false;
+    // a clipboard for the foreman
+    if (look.clip) { var clip = mesh(G.box, mat('#c98b4b'), 0, -0.55, 0.14); clip.scale.set(0.34, 0.42, 0.04); clip.rotation.x = 0.9; armL.add(clip); var pap = mesh(G.box, mat('#ffffff'), 0, -0.55, 0.165, false); pap.scale.set(0.28, 0.34, 0.01); pap.rotation.x = 0.9; armL.add(pap); }
     // the stack sits here
     var back = new THREE.Group(); back.position.set(0, 0.9, -0.42); body.add(back);
     var pack = mesh(G.box, mat(look.pack || '#6b4426'), 0, 0.05, 0.12); pack.scale.set(0.5, 0.5, 0.2); back.add(pack);
-    g.userData = { body: body, legL: legL, legR: legR, armL: armL, armR: armR, head: head, axe: axe, blade: blade, back: back, phase: Math.random() * 6 };
+    if (look.noPack) { pack.visible = false; back.position.set(0, 0.55, 0.42); }   // customers carry what they buy in their arms
+    g.userData = { body: body, legL: legL, legR: legR, armL: armL, armR: armR, head: head, axe: axe, blade: blade, back: back, phone: [phone, screen], phase: Math.random() * 6 };
+    return g;
+  }
+  // a pose on top of animPerson: 'nap' (sat down, head on one side), 'sit' (on a bench), 'phone' (scrolling),
+  // 'lean' (on the axe), 'run' (working a machine: arms busy), '' (none). k: 0..1, a time for breathing and bobbing
+  function posePerson(p, pose, k) {
+    var u = p.userData, sit = pose === 'nap' || pose === 'sit';
+    u.head.rotation.set(0, 0, 0);
+    u.phone[0].visible = u.phone[1].visible = pose === 'phone';
+    if (sit) {
+      u.body.position.y = -0.36; u.legL.rotation.x = u.legR.rotation.x = -1.45; u.body.rotation.z = 0;
+      u.armL.rotation.x = u.armR.rotation.x = -0.35;
+      if (pose === 'nap') { u.head.rotation.z = 0.42; u.head.rotation.x = 0.25; u.body.scale.y = 1 + 0.03 * Math.sin(k * 2.2); }
+    } else u.body.scale.y = 1;
+    if (pose === 'phone') { u.armL.rotation.x = -1.25; u.armR.rotation.x = -0.9; u.head.rotation.x = 0.45; u.head.rotation.y = Math.sin(k * 0.7) * 0.08; }
+    if (pose === 'lean') { u.body.rotation.z = 0.16; u.armR.rotation.x = -0.25; u.head.rotation.z = 0.2; u.head.rotation.x = 0.15; u.body.scale.y = 1 + 0.02 * Math.sin(k * 2); }
+    if (pose === 'run') { u.armR.rotation.x = -1.0 + Math.sin(k * 9) * 0.35; u.armL.rotation.x = -1.0 - Math.sin(k * 9) * 0.35; }
+  }
+  // the counter customers queue at: a wooden stall with a striped roof and a sign. Faces -x (the line) at rotation 0
+  function counter() {
+    var g = new THREE.Group();
+    g.add(rbox(0.9, 0.95, 2.6, '#c98b4b', 0, 0.48, 0));
+    g.add(rbox(1.05, 0.1, 2.75, '#fff3d6', 0, 1.0, 0));
+    g.add(rbox(0.06, 0.7, 2.5, '#ff9f1c', -0.47, 0.5, 0));
+    [[0.4, -1.25], [0.4, 1.25]].forEach(function (q) { g.add(rbox(0.09, 1.5, 0.09, '#ffffff', q[0], 1.75, q[1])); });
+    var roof = mesh(G.box, new THREE.MeshToonMaterial({ map: stripes('#ffffff', '#ff5d8f', 7), gradientMap: grad }), 0.1, 2.55, 0); roof.scale.set(1.5, 0.12, 2.9); roof.rotation.z = 0.28; g.add(roof);
+    var sign = rbox(0.08, 0.55, 1.5, '#ffd23f', 0.42, 2.95, 0); g.add(sign);
+    var signT = rbox(0.1, 0.3, 1.1, '#ff5d8f', 0.42, 2.95, 0); g.add(signT);
+    return g;
+  }
+  // a little yellow forklift; a seated driver goes in userData.seat, its load on the forks (userData.back)
+  function forklift() {
+    var g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+    body.add(rbox(1.1, 0.55, 1.5, '#ffc21f', 0, 0.55, -0.15));
+    body.add(rbox(1.12, 0.3, 0.5, '#2b2d42', 0, 0.55, -0.85));          // the counterweight
+    var cage = mat('#2b2d42');
+    [[-0.48, -0.55], [0.48, -0.55], [-0.48, 0.3], [0.48, 0.3]].forEach(function (q) { var m = mesh(G.box, cage, q[0], 1.45, q[1]); m.scale.set(0.07, 1.2, 0.07); body.add(m); });
+    body.add(rbox(1.1, 0.08, 1.0, '#ff9f1c', 0, 2.05, -0.12));
+    [[-0.56, 0.35], [0.56, 0.35], [-0.56, -0.6], [0.56, -0.6]].forEach(function (q) { var w = mesh(G.cyl, mat('#2b2d42'), q[0], 0.3, q[1]); w.scale.set(0.3, 0.2, 0.3); w.rotation.z = Math.PI / 2; body.add(w); });
+    // the mast and forks at the front
+    [-0.35, 0.35].forEach(function (x) { var m = mesh(G.box, mat('#5d6b82'), x, 1.1, 0.72); m.scale.set(0.1, 2.0, 0.1); body.add(m); });
+    var back = new THREE.Group(); back.position.set(0, 0.05, 1.15); body.add(back);
+    [-0.25, 0.25].forEach(function (x) { var f = mesh(G.box, mat('#5d6b82'), x, 0.05, 0); f.scale.set(0.1, 0.06, 0.9); back.add(f); });
+    back.rotation.y = Math.PI;   // the stack's "back" faces forward on the forks
+    var seat = new THREE.Group(); seat.position.set(0, 0.55, -0.2); body.add(seat);
+    var light = mesh(G.sph, basic('#ff9f1c'), 0, 2.15, -0.3, false); light.scale.setScalar(0.09); body.add(light);
+    g.userData = { body: body, back: back, seat: seat, light: light, phase: 0 };
+    return g;
+  }
+  // the coffee stand and its benches (helpers take their breaks here)
+  function coffeeStand() {
+    var g = new THREE.Group();
+    g.add(rbox(1.6, 1.0, 1.0, '#8b5530', 0, 0.5, 0));
+    g.add(rbox(1.7, 0.1, 1.1, '#ffffff', 0, 1.05, 0));
+    var aw = mesh(G.box, new THREE.MeshToonMaterial({ map: stripes('#ffffff', '#2ec46b', 6), gradientMap: grad }), 0, 2.1, 0.1); aw.scale.set(1.9, 0.12, 1.3); aw.rotation.x = 0.25; g.add(aw);
+    [[-0.75, -0.4], [0.75, -0.4], [-0.75, 0.45], [0.75, 0.45]].forEach(function (q) { g.add(rbox(0.08, 1.0, 0.08, '#ffffff', q[0], 1.55, q[1])); });
+    // a big mug sign
+    var mug = mesh(G.cyl, mat('#ff5d8f'), 0, 2.6, 0); mug.scale.set(0.32, 0.45, 0.32); g.add(mug);
+    var top = mesh(G.cyl, mat('#6b3e1f'), 0, 2.83, 0, false); top.scale.set(0.28, 0.02, 0.28); g.add(top);
+    var cup = mesh(G.cyl, mat('#ffffff'), 0.4, 1.2, 0.2); cup.scale.set(0.1, 0.18, 0.1); g.add(cup);
+    g.userData = { mug: mug };
+    return g;
+  }
+  function bench() {
+    var g = new THREE.Group();
+    g.add(rbox(2.3, 0.1, 0.5, '#c98b4b', 0, 0.5, 0));
+    g.add(rbox(2.3, 0.4, 0.08, '#c98b4b', 0, 0.8, -0.24));
+    [-1.0, 1.0].forEach(function (x) { g.add(rbox(0.1, 0.5, 0.45, '#8b5530', x, 0.25, 0)); });
     return g;
   }
   // walk / chop animation. moving: 0..1 of full speed; chop: 0..1 through a swing (-1 none); carry: arms forward
@@ -96,9 +173,21 @@
     u.body.position.y = Math.abs(Math.cos(u.phase)) * 0.12 * moving;
     u.body.rotation.z = Math.sin(u.phase) * 0.05 * moving;
     if (chop >= 0) {
-      // wind up, then a quick strike
-      var k = chop < 0.55 ? -1.9 * (chop / 0.55) : -1.9 + 3.0 * Math.min(1, (chop - 0.55) / 0.2);
-      u.armR.rotation.x = k; u.armL.rotation.x = k * 0.6; u.body.rotation.y = 0;
+      // a real swing. The hit lands at chop = 1, so: 0-0.18 follow-through after the last hit and settle, 0.18-0.8 the
+      // wind-up (axe up and back, leaning back, a little twist), 0.8-1 the strike (fast, easing in to the contact).
+      // Feet stay planted in a wide stance.
+      var k, lean, twist;
+      if (chop < 0.18) { var f = chop / 0.18, e = 1 - (1 - f) * (1 - f); k = 1.15 - 1.15 * e; lean = 0.32 - 0.32 * e; twist = 0; }
+      else if (chop < 0.8) { var w = (chop - 0.18) / 0.62, ew = w * w * (3 - 2 * w); k = -2.5 * ew; lean = -0.14 * ew; twist = 0.28 * ew; }
+      else { var st = (chop - 0.8) / 0.2, es = st * st; k = -2.5 + 3.65 * es; lean = -0.14 + 0.46 * es; twist = 0.28 - 0.28 * es; }
+      u.armR.rotation.x = k; u.armL.rotation.x = k * 0.85; u.armL.rotation.z = 0.25; u.armR.rotation.z = -0.25;
+      u.body.rotation.x = lean; u.body.rotation.y = twist;
+      u.legL.rotation.x = 0.32; u.legR.rotation.x = -0.32;
+      u.body.position.y = -0.04 - Math.max(0, lean) * 0.12; u.body.rotation.z = 0;
+      return;
+    }
+    u.body.rotation.x = 0; u.armL.rotation.z = 0; u.armR.rotation.z = 0;
+    if (false) {
     } else if (carry) {
       u.armR.rotation.x = -0.5 + s * a * 0.2; u.armL.rotation.x = -0.5 - s * a * 0.2;
     } else {
@@ -111,7 +200,9 @@
     pine: { trunk: '#9a5b2e', crowns: ['#3fcf5a', '#5be36f', '#2fb64c'], h: 1 },
     oak: { trunk: '#8b5530', crowns: ['#86d93a', '#a6ec4c', '#6cc22c'], h: 1.15 },
     maple: { trunk: '#7d4a2b', crowns: ['#ff7a45', '#ff5d8f', '#ffb13b', '#ff8fb4'], h: 1.25 },
-    redwood: { trunk: '#b8562e', crowns: ['#27b673', '#3ad08a', '#1f9e62'], h: 2.2 }
+    redwood: { trunk: '#b8562e', crowns: ['#27b673', '#3ad08a', '#1f9e62'], h: 2.2 },
+    cherry: { trunk: '#5e2b2b', crowns: ['#ff8fb4', '#ffb3c9', '#ff6fa0'], h: 1.15 },
+    golden: { trunk: '#5a4210', crowns: ['#ffd23f', '#ffe066', '#ffbf1f'], h: 1.35 }
   };
   function tree(sp, seed) {
     var L = TREE_LOOK[sp], g = new THREE.Group(), r = seed || 0;
@@ -134,8 +225,13 @@
     }
     var stump = mesh(G.cyl8, mat(L.trunk), 0, 0.15, 0); stump.scale.set(sp === 'redwood' ? 0.6 : 0.28, 0.3, sp === 'redwood' ? 0.6 : 0.28); g.add(stump);
     var top = mesh(G.cyl8, mat('#f3c98b'), 0, 0.31, 0, false); top.scale.set(stump.scale.x * 0.85, 0.02, stump.scale.z * 0.85); g.add(top);
+    // the notch the axe cuts: a pale wedge on the side facing whoever chops, growing with each hit (world.js turns it)
+    var rad = sp === 'redwood' ? 0.55 : sp === 'pine' ? 0.22 : 0.26, ny = sp === 'redwood' ? 0.95 : 0.55;
+    var notch = new THREE.Group(); notch.position.y = ny; fell.add(notch);
+    var nm = mesh(G.box, mat('#f3c98b'), 0, 0, rad * 0.88, false); nm.scale.set(rad * 1.3, 0.2, 0.12); nm.visible = false; notch.add(nm);
+    var nd = mesh(G.box, mat('#6b3e1f'), 0, 0, rad * 0.8, false); nd.scale.set(rad * 0.9, 0.08, 0.1); nd.visible = false; notch.add(nd);
     g.rotation.y = rnd() * 6.28;
-    g.userData = { fell: fell, crown: crown, stump: stump, stumpTop: top, size: sp === 'redwood' ? 2.2 : sp === 'pine' ? 1 : 1.2, color: col };
+    g.userData = { fell: fell, crown: crown, stump: stump, stumpTop: top, size: sp === 'redwood' ? 2.2 : sp === 'pine' ? 1 : 1.2, color: col, notch: notch, notchM: [nm, nd], rad: rad, ny: ny, trunkH: trunkH };
     return g;
   }
 
@@ -145,17 +241,20 @@
     plank: { h: 0.12 },
     furn: { h: 0.5 }
   };
-  function item(kind) {
-    var g = new THREE.Group();
+  // an item in the wood it's made of (sp: a key of HW.DATA.SPECIES; its bark and plank colours). Golden glints.
+  function item(kind, sp) {
+    var g = new THREE.Group(), W = (HW.DATA && HW.DATA.SPECIES[sp || 'pine']) || { bark: '#a8652f', plank: '#f2c77e' };
+    var glow = sp === 'golden' ? { emissive: '#6b4a00' } : null;
+    var pc = new THREE.Color(W.plank).multiplyScalar(0.86).getStyle();
     if (kind === 'log') {
-      var b = mesh(G.cyl8, mat('#a8652f'), 0, 0.16, 0); b.scale.set(0.16, 0.86, 0.16); b.rotation.z = Math.PI / 2; g.add(b);
-      [-0.43, 0.43].forEach(function (x) { var e = mesh(G.cyl8, mat('#f5cf8e'), x, 0.16, 0, false); e.scale.set(0.135, 0.02, 0.135); e.rotation.z = Math.PI / 2; g.add(e); });
+      var b = mesh(G.cyl8, mat(W.bark, glow), 0, 0.16, 0); b.scale.set(0.16, 0.86, 0.16); b.rotation.z = Math.PI / 2; g.add(b);
+      [-0.43, 0.43].forEach(function (x) { var e = mesh(G.cyl8, mat(W.plank, glow), x, 0.16, 0, false); e.scale.set(0.135, 0.02, 0.135); e.rotation.z = Math.PI / 2; g.add(e); });
     } else if (kind === 'plank') {
-      var p = mesh(G.box, mat('#f2c77e'), 0, 0.06, 0); p.scale.set(0.95, 0.1, 0.32); g.add(p);
-      var s = mesh(G.box, mat('#e0ad62'), 0, 0.112, 0, false); s.scale.set(0.9, 0.005, 0.04); g.add(s);
+      var p = mesh(G.box, mat(W.plank, glow), 0, 0.06, 0); p.scale.set(0.95, 0.1, 0.32); g.add(p);
+      var s = mesh(G.box, mat(pc), 0, 0.112, 0, false); s.scale.set(0.9, 0.005, 0.04); g.add(s);
     } else {
-      // a little red chair
-      var c = mat('#ff5a5f'), w = mat('#f2c77e');
+      // a little chair: a red frame and a seat in its wood
+      var c = mat('#ff5a5f'), w = mat(W.plank, glow);
       var seat = mesh(G.box, w, 0, 0.24, 0); seat.scale.set(0.42, 0.07, 0.4); g.add(seat);
       var bk = mesh(G.box, c, 0, 0.42, -0.18); bk.scale.set(0.42, 0.34, 0.06); g.add(bk);
       [[-0.17, -0.16], [0.17, -0.16], [-0.17, 0.16], [0.17, 0.16]].forEach(function (q) { var l = mesh(G.box, c, q[0], 0.1, q[1]); l.scale.set(0.06, 0.22, 0.06); g.add(l); });
@@ -297,7 +396,7 @@
 
   HW.Models = {
     lin: lin, mat: mat, basic: basic, mesh: mesh, G: G, grad: grad,
-    person: person, animPerson: animPerson, tree: tree, TREE_LOOK: TREE_LOOK, item: item, ITEM: ITEM,
+    person: person, animPerson: animPerson, posePerson: posePerson, counter: counter, forklift: forklift, coffeeStand: coffeeStand, bench: bench, tree: tree, TREE_LOOK: TREE_LOOK, item: item, ITEM: ITEM,
     sawmill: sawmill, workshop: workshop, market: market, zone: zone, padMesh: padMesh, iconTex: iconTex,
     fence: fence, coin: coin, bills: bills, stone: stone, rbox: rbox
   };

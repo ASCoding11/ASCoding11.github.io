@@ -114,7 +114,7 @@ test('a full stack stops the axe and says so', () => {
   assert.strictEqual(hit, 0); assert.ok(full >= 1);
 });
 
-test('logs into the sawmill come out as planks; the market sells them onto the counter; the cash zone banks it', () => {
+test('logs into the sawmill come out as planks; customers at the counter buy them; the cash zone banks it', () => {
   const c = fresh(), sd = D.STATIONS.saw; c.S.tut = 1; // as if the first tree was just chopped
   for (let i = 0; i < 4; i++) c.S.p.stack.push(['log', 1]);
   put(c, sd.in[0], sd.in[1]); run(c, 1);
@@ -123,11 +123,16 @@ test('logs into the sawmill come out as planks; the market sells them onto the c
   assert.strictEqual(c.S.sts.saw.out.length, 4);
   put(c, sd.out[0], sd.out[1]); run(c, 1);
   assert.deepStrictEqual(c.S.p.stack.map(i => i[0]), ['plank', 'plank', 'plank', 'plank']);
-  put(c, D.MARKET.sell[0], D.MARKET.sell[1]); run(c, 1);
-  near(c.S.counter, 4 * 1 * D.KINDS.plank.mult, 1e-9, 'counter'); assert.strictEqual(c.S.cash, 0);
+  // two customers are waiting from the start; serving takes a moment each
+  assert.ok(c.C.length >= 2 && c.C[0].ok, 'customers in line');
+  put(c, D.MARKET.sell[0], D.MARKET.sell[1]); run(c, c.serveTime(-1) * 0.6);
+  assert.strictEqual(c.S.p.stack.length, 4, 'not instant'); assert.strictEqual(c.S.counter, 0);
+  run(c, c.serveTime(-1) * 2 + 0.3);
+  const sold = 4 - c.S.p.stack.length; assert.ok(sold >= 3, 'sold ' + sold);
+  near(c.S.counter, sold * 1 * D.KINDS.plank.mult, 1e-9, 'counter'); assert.strictEqual(c.S.cash, 0);
   put(c, D.MARKET.cash[0], D.MARKET.cash[1]); run(c, 0.3);
-  near(c.S.cash, 12); assert.strictEqual(c.S.counter, 0); assert.strictEqual(c.S.tut, 5, 'the tutorial followed along');
-  near(c.S.run, 12); near(c.S.life, 12);
+  near(c.S.cash, sold * 3); assert.strictEqual(c.S.counter, 0); assert.strictEqual(c.S.tut, 5, 'the tutorial followed along');
+  near(c.S.run, sold * 3); near(c.S.life, sold * 3);
 });
 
 test('the sawmill stops when its output pile is full, and logs wait at a full input', () => {
@@ -182,7 +187,7 @@ test('upgrade pads level up once per visit and grow in price', () => {
 test('pads appear in order: @sold, then what they need', () => {
   const c = fresh();
   assert.deepStrictEqual(c.visiblePads().map(p => p.id), []);
-  c.S.stats.sold = 1; assert.deepStrictEqual(c.visiblePads().map(p => p.id).sort(), ['pack', 'trees1']);
+  c.S.stats.sold = 1; assert.deepStrictEqual(c.visiblePads().map(p => p.id).sort(), ['pack', 'till', 'trees1']);
   open(c, ['trees1']); assert.ok(c.visiblePads().some(p => p.id === 'jack1'));
   assert.ok(!c.padVisible(c.PAD.workshop), 'the workshop pad is in the closed forest');
 });
@@ -194,9 +199,10 @@ test('a lumberjack chops and fills the sawmill on their own; a carrier takes pla
   put(c, 0, 11); run(c, 60);
   assert.ok(c.S.sts.saw.out.length + c.S.sts.saw.inq.length > 6, 'logs reached the sawmill: ' + c.S.sts.saw.out.length);
   open(c, ['carry']); run(c, 60);
-  assert.ok(c.S.counter > 0, 'the carrier sold planks: ' + c.S.counter);
-  open(c, ['cashier']); run(c, 3);
-  assert.strictEqual(c.S.counter, 0); assert.ok(c.S.cash > 0, 'the cashier banked it');
+  assert.ok(c.S.mk.stock.length > 0, 'the carrier stocked the counter: ' + c.S.mk.stock.length);
+  assert.strictEqual(c.S.counter, 0, 'nobody served yet'); assert.strictEqual(c.C.length, c.lineMax(), 'the line filled up');
+  open(c, ['cashier']); run(c, 30);
+  assert.ok(c.S.stats.served > 3, 'the cashier served the line: ' + c.S.stats.served); assert.ok(c.S.cash > 0, 'and banked it');
   assert.deepStrictEqual(c.H.map(h => h.role).sort(), ['carry', 'cashier', 'jack']);
 });
 
@@ -208,25 +214,270 @@ test('with the workshop, carriers feed it planks and sell the furniture', () => 
   assert.ok(furn > 5, 'furniture sold: ' + furn);
 });
 
+// ---------------------------------------------------------------- the counter: a line of customers
+test('customers arrive at a steady rate up to a longest line; Bigger sign and Advertising bring more, and bigger orders', () => {
+  const c = fresh(); put(c, -2, 11);
+  assert.strictEqual(c.C.length, D.SHOP.start);
+  run(c, c.arriveEvery() * 1.5); assert.strictEqual(c.C.length, D.SHOP.start + 1, 'one more after one interval');
+  run(c, 120); assert.strictEqual(c.C.length, D.SHOP.line, 'the line stops at its longest: ' + c.C.length);
+  c.C.forEach((cu, i) => { near(cu.x, D.SHOP.slots[i][0]); near(cu.z, D.SHOP.slots[i][1]); assert.ok(cu.ok); assert.strictEqual(cu.k, 'plank'); assert.ok(cu.q >= D.SHOP.plank[0] && cu.q <= D.SHOP.plank[1]); });
+  const e0 = c.arriveEvery(), l0 = c.lineMax();
+  open(c, ['trees1', 'jack1', 'carry', 'sign']); assert.strictEqual(c.lineMax(), l0 + 1); assert.ok(c.arriveEvery() < e0);
+  open(c, ['forest', 'workshop', 'ads']); assert.ok(c.lineMax() > l0 + 1, 'a bigger camp, a longer line'); assert.ok(c.lineMax() <= D.SHOP.lineMax);
+  run(c, 400); assert.ok(c.C.some(cu => cu.k === 'furn'), 'furniture buyers once the workshop is open');
+  assert.ok(Math.max(...c.C.filter(cu => cu.k === 'plank').map(cu => cu.q)) > D.SHOP.plank[1], 'bigger orders in a bigger camp');
+});
+
+test('serving: one customer at a time, only while you stand on the spot; they wait for what they want', () => {
+  const c = fresh(); put(c, -2, 11); run(c, 60);
+  const n0 = c.C.length, want = c.C[0].q;
+  for (let i = 0; i < 20; i++) c.S.p.stack.push(['plank', 1]);
+  put(c, D.MARKET.sell[0], D.MARKET.sell[1]);
+  let served = []; for (let i = 0; i < Math.round(c.serveTime(-1) * 10 * 4.2); i++) { c.step(0.1, null); c.ev.forEach(e => { if (e.e === 'served') served.push([e, c.S.playTime]); }); c.ev.length = 0; }
+  assert.strictEqual(served.length, 3, 'three served in 4.2 serving times (the next steps up in between): ' + served.length);
+  assert.strictEqual(served[0][0].n, want, 'the first bought exactly their order');
+  assert.ok(served[1][1] - served[0][1] >= c.serveTime(-1) - 0.11, 'one at a time');
+  assert.strictEqual(c.S.stats.served, 3);
+  // stepping off pauses
+  const left = c.S.p.stack.length, sv = c.S.mk.sv; put(c, -2, 11); run(c, 5);
+  assert.strictEqual(c.S.p.stack.length, left); near(c.S.mk.sv, sv);
+  // nothing they want: they wait; sell the stack empty and the front one waits
+  c.S.p.stack.length = 0; put(c, D.MARKET.sell[0], D.MARKET.sell[1]); run(c, 3);
+  const st = c.shopNeed(); assert.ok(st && st.have === 0, 'nothing to give'); assert.ok(c.C.length > 0);
+  const before = c.S.stats.served; run(c, 3); assert.strictEqual(c.S.stats.served, before, 'they wait');
+  // the stock shelf counts too
+  c.S.mk.stock.push(['plank', 2], ['plank', 2], ['plank', 2], ['plank', 2], ['plank', 2], ['plank', 2], ['plank', 2]); run(c, c.serveTime(-1) + 0.2);
+  assert.strictEqual(c.S.stats.served, before + 1, 'served from the stock');
+  // Serving speed makes it quicker
+  const t0 = c.serveTime(-1); open(c, ['till']); assert.ok(c.serveTime(-1) < t0);
+});
+
+test('the cashier serves the line for you, slower than you, faster with upgrades; carriers stock the counter', () => {
+  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry', 'forest', 'cashier']); put(c, -2, 11);
+  assert.ok(c.serveTime(c.H.findIndex(h => h.role === 'cashier')) > c.serveTime(-1), 'the cashier starts slower than you');
+  const ci = c.H.findIndex(h => h.role === 'cashier'), t0 = c.serveTime(ci);
+  for (let i = 0; i < 30; i++) c.S.mk.stock.push(['plank', 1]);
+  run(c, 20);
+  assert.ok(c.S.stats.served >= 3, 'served by the cashier: ' + c.S.stats.served);
+  assert.ok(c.S.cash > 0 && c.S.counter < 1e-9 + c.S.counter, 'banked');
+  open(c, ['till', 'crew']); assert.ok(c.serveTime(ci) < t0 * 0.85, 'Serving speed and Crew training speed them up');
+  // a full stock shelf makes carriers wait
+  c.S.mk.stock.length = 0; for (let i = 0; i < c.stockCap(); i++) c.S.mk.stock.push(['plank', 1]);
+  c.H.forEach((h, i) => { if (h.role === 'cashier') { h.slack = 999; h.mode = 'nap'; } });
+  run(c, 60); assert.strictEqual(c.S.mk.stock.length, c.stockCap(), 'no room on the shelf');
+});
+
+test('away: only a cashier sells, at the line\'s pace; capped at 3 h', () => {
+  const now = 1e12, a = fresh(); a.S.stats.sold = 1; open(a, ['trees1', 'jack1', 'carry']); put(a, -2, 11); run(a, 30);
+  a.touch(now); assert.strictEqual(a.offline(now + 3600e3).paid, 0, 'no cashier, nothing sold while away');
+  const b = fresh(); b.S.stats.sold = 1; open(b, ['trees1', 'jack1', 'carry', 'forest', 'cashier']); put(b, -2, 11); run(b, 30);
+  const base = b.save(); b.touch(now); const r1 = b.offline(now + 3600e3);
+  assert.ok(r1.paid > 0, 'the cashier sold while away');
+  const d = fresh(); d.load(base); d.touch(now); const r2 = d.offline(now + 2 * 3600e3);
+  near(r2.paid / r1.paid, 2, 0.15, 'twice the time, about twice the pay');
+  const e = fresh(); e.load(base); e.touch(now); const r3 = e.offline(now + 10 * 3600e3);
+  assert.strictEqual(r3.away, 3 * 3600); near(r3.paid / r1.paid, 3, 0.15, 'capped at 3 h');
+  // the line's pace caps it: no more than one order per arrival
+  const most = 3600 / b.arriveEvery() * D.SHOP.plank[1] * b.orderMax() * 3 * b.priceMult() * 0.5;
+  assert.ok(r1.paid <= most * 1.01, 'no more than the line can buy: ' + r1.paid + ' vs ' + most);
+});
+
+test('the line saves and loads as the same people wanting the same things', () => {
+  const c = fresh(); put(c, -2, 11); run(c, 30);
+  const s1 = JSON.stringify(c.save()), d = fresh(); d.load(JSON.parse(s1));
+  assert.deepStrictEqual(d.C.map(x => [x.id, x.k, x.q]), c.C.map(x => [x.id, x.k, x.q]));
+  assert.strictEqual(JSON.stringify(d.save()), s1);
+});
+
+// ---------------------------------------------------------------- woods
+test('woods: each sells for about 4-6x the last, takes more hits and longer at the saw; an item\'s wood comes from its value', () => {
+  for (let i = 1; i < D.WOODS.length; i++) {
+    const a = D.SPECIES[D.WOODS[i - 1]], b = D.SPECIES[D.WOODS[i]];
+    assert.ok(b.v / a.v >= 4 && b.v / a.v <= 6.7, D.WOODS[i] + ' value step ' + (b.v / a.v));
+    assert.ok(b.hp > a.hp && b.saw > a.saw, D.WOODS[i] + ' is harder');
+    assert.ok(a.plank !== b.plank && a.bark !== b.bark, 'its own colours');
+  }
+  const c = fresh();
+  D.WOODS.forEach(w => { const v = D.SPECIES[w].v; assert.strictEqual(c.spOf(v), w); assert.strictEqual(c.spOf(v * 1.5), w); assert.strictEqual(c.spOf(v * 2.25), w, 'two operators still the same wood'); });
+  // an oak plank takes 1.2x as long at the saw as a pine one
+  const sd = D.STATIONS.saw; c.S.sts.saw.inq.push(1, 1, 1, 1, 1); run(c, 5 / c.stRate('saw') + 0.05); const pine = c.S.sts.saw.out.length;
+  const d = fresh(); d.S.sts.saw.inq.push(5, 5, 5, 5, 5); run(d, 5 / d.stRate('saw') + 0.05); const oak = d.S.sts.saw.out.length;
+  assert.strictEqual(pine, 5); assert.ok(oak < 5, 'oak is slower: ' + oak); void sd;
+});
+
+test('woods: cherry and golden trees are planted with their pads; the Axe matters more for hard wood', () => {
+  const c = fresh(); c.S.stats.sold = 1;
+  const cherry = D.TREES.map((t, i) => i).filter(i => D.TREES[i].sp === 'cherry'), gold = D.TREES.map((t, i) => i).filter(i => D.TREES[i].sp === 'golden');
+  assert.ok(cherry.length >= 3 && gold.length >= 1);
+  open(c, ['trees1', 'jack1', 'forest', 'workshop', 'hills']); assert.ok(!c.treeOn(cherry[0]));
+  assert.ok(c.padVisible(c.PAD.cherry));
+  open(c, ['cherry']); assert.ok(cherry.every(i => c.treeOn(i)));
+  assert.ok(!c.padVisible(c.PAD.golden)); open(c, ['redwoods']); assert.ok(c.padVisible(c.PAD.golden)); open(c, ['golden']); assert.ok(gold.every(i => c.treeOn(i)));
+  const hits = sp => Math.ceil(D.SPECIES[sp].hp / c.dmg());
+  assert.ok(hits('cherry') >= 10 * hits('pine'), 'cherry needs many more hits');
+  c.S.pads.axe = { lv: 8, paid: 0 }; assert.ok(hits('cherry') <= 3 * hits('pine') + 1, 'a good axe makes it quick');
+});
+
+test('woods: customers ask for a wood they can see growing, pay its price, and settle for another wood after a moment', () => {
+  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'forest']); put(c, -2, 11); run(c, 240);
+  const woods = new Set(c.C.map(x => x.sp)); assert.ok([...woods].every(w => w === 'pine' || w === 'oak'), [...woods].join());
+  let f = c.C[0]; const want = f.sp;
+  for (let i = 0; i < 30; i++) c.S.p.stack.push(['plank', D.SPECIES[want].v]);
+  put(c, D.MARKET.sell[0], D.MARKET.sell[1]); const r0 = c.S.counter; run(c, c.serveTime(-1) + 0.2);
+  near(c.S.counter - r0, f.q * D.SPECIES[want].v * 3 * c.priceMult() * c.paidMult(), 1e-6, 'paid for ' + want);
+  // now only the other wood on hand: the next one waits, then settles
+  c.S.p.stack.length = 0; const other = want === 'oak' ? 'pine' : 'oak';
+  run(c, 1); f = c.C[0];
+  if (f.sp !== other) {
+    for (let i = 0; i < 30; i++) c.S.p.stack.push(['plank', D.SPECIES[other].v]);
+    const n0 = c.S.stats.served; run(c, 2); assert.strictEqual(c.S.stats.served, n0, 'waits for ' + f.sp);
+    run(c, D.SHOP.woodWait + c.serveTime(-1) + 0.5); assert.ok(c.S.stats.served > n0, 'settles for ' + other);
+  }
+});
+
+// ---------------------------------------------------------------- helpers and slacking
+function slackSecs(c, secs) { let n = 0, sl = 0, brk = 0; for (let i = 0, k = Math.round(secs / 0.1); i < k; i++) { c.step(0.1, null); c.ev.forEach(e => { if (e.e === 'slack') { n++; if (e.mode === 'break') brk++; } }); c.ev.length = 0; c.H.forEach(h => { if (c.slacking(h) && h.mode !== 'break') sl += 0.1; }); } return { n, sl, brk }; }
+
+test('helpers run the whole chain with nobody at the controls: chop, saw, carry, sell, bank', () => {
+  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry', 'cashier', 'sawyer']);
+  put(c, -2, 11); const x0 = c.S.p.x, z0 = c.S.p.z;
+  run(c, 600);
+  assert.strictEqual(c.S.p.x, x0); assert.strictEqual(c.S.p.z, z0);
+  assert.ok(c.S.cash > 200, 'the camp earned on its own: ' + c.S.cash);
+  assert.deepStrictEqual(c.H.map(h => h.role).sort(), ['carry', 'cashier', 'jack', 'op']);
+  // the sawyer stands at the saw, which then runs faster
+  const op = c.H.find(h => h.role === 'op'); assert.ok(op.at || c.slacking(op), 'the sawyer is at the machine');
+  if (c.opWorking('saw')) near(c.stRate('saw') / fresh().stRate('saw'), D.OP.speed, 1e-9);
+});
+
+test('slacking: work stops, walking next to them wakes them with a short ×2 burst, or it ends by itself', () => {
+  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry']);
+  put(c, -2, 11); run(c, 5);
+  const ci = c.H.findIndex(h => h.role === 'carry'), h = c.H[ci];
+  assert.ok(c.slackNow(ci)); c.step(0.1, null); c.ev.length = 0;
+  assert.ok(c.slacking(h), 'slacking'); assert.ok(/^(nap|phone)$/.test(c.helperStatus(h)), c.helperStatus(h));
+  const x = h.x, z = h.z, carry = JSON.stringify(h.carry); run(c, 10);
+  assert.strictEqual(h.x, x); assert.strictEqual(h.z, z); assert.strictEqual(JSON.stringify(h.carry), carry, 'no work while slacking');
+  assert.deepStrictEqual(c.slackers(), [ci]);
+  // the arrow points at them
+  const g = c.goal(); assert.strictEqual(g.kind, 'wake'); assert.strictEqual(g.h, ci);
+  put(c, h.x + 1, h.z); c.step(0.1, null);
+  const w = c.ev.find(e => e.e === 'wake'); c.ev.length = 0;
+  assert.ok(w && w.by === 'you' && w.h === ci, 'woken by you');
+  assert.ok(!c.slacking(h) && h.burst > 0, 'back to work with a burst'); assert.strictEqual(c.S.stats.woken, 1);
+  // the burst doubles their speed for a few seconds
+  const sp = [], step = () => { const a = [h.x, h.z]; c.step(0.1, null); c.ev.length = 0; return Math.hypot(h.x - a[0], h.z - a[1]); };
+  put(c, -2, 11); for (let i = 0; i < 20; i++) sp.push(step());
+  run(c, D.SLACK.burst); assert.strictEqual(h.burst, 0, 'the burst runs out');
+  assert.ok(Math.max(...sp) > c.helperSpeed() * 0.1 * 1.6, 'faster during the burst: ' + Math.max(...sp).toFixed(3));
+  // left alone, a slack ends after D.SLACK.dur
+  c.slackNow(ci); c.step(0.1, null); c.ev.length = 0; assert.ok(c.slacking(h));
+  let ended = false; for (let i = 0; i < D.SLACK.dur * 10 + 5; i++) { c.step(0.1, null); if (c.ev.some(e => e.e === 'slackEnd')) ended = true; c.ev.length = 0; }
+  assert.ok(ended && !c.slacking(h), 'the slack ran out by itself');
+});
+
+test('slacking comes every 1–2 minutes; the Coffee stand makes it rarer and some are bench breaks; Faster Crews halves it', () => {
+  const base = fresh(); base.S.stats.sold = 1; open(base, ['trees1', 'jack1', 'carry', 'cashier']); put(base, -2, 11);
+  const plain = fresh(); plain.load(base.save()); put(plain, -2, 11); const a = slackSecs(plain, 1800);
+  // 3 helpers, each every 90–180 s (1–2 min × 3/2 for a crew of 3, plus 20 s of slacking): about 20–40 in half an hour
+  assert.ok(a.n >= 18 && a.n <= 42, 'slacks in 30 min: ' + a.n); assert.strictEqual(a.brk, 0);
+  const cof = fresh(); cof.load(base.save()); cof.S.pads.coffee = { lv: 1, paid: 0 }; cof.load(cof.save()); put(cof, -2, 11); const b = slackSecs(cof, 1800);
+  assert.ok(b.n < a.n * 0.7, 'rarer with coffee: ' + b.n + ' vs ' + a.n); assert.ok(b.brk > 0, 'some proper breaks: ' + b.brk);
+  assert.ok(b.sl < a.sl * 0.5, 'far less time lost: ' + b.sl.toFixed(0) + ' s vs ' + a.sl.toFixed(0) + ' s');
+  const sp = fresh(); sp.load(base.save()); sp.setPerks({ speed: true }); put(sp, -2, 11); const d = slackSecs(sp, 1800);
+  assert.ok(d.n < a.n * 0.75, 'Faster Crews: half as often: ' + d.n + ' vs ' + a.n);
+  // a break sends them to the bench and ends on its own
+  const br = fresh(); br.load(cof.save()); put(br, -2, 11); let ends = 0, sat = false;
+  for (let i = 0; i < 6000 && !ends; i++) { br.step(0.1, null); br.H.forEach(h => { if (h.mode === 'break' && h.bench) sat = true; }); br.ev.forEach(e => { if (e.e === 'breakEnd') ends++; }); br.ev.length = 0; }
+  assert.ok(sat && ends > 0, 'sat on the bench and got back to work');
+});
+
+test('the foreman walks over and wakes slackers', () => {
+  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry', 'cashier', 'forest', 'workshop', 'foreman']); put(c, -2, 11);
+  const ci = c.H.findIndex(h => h.role === 'carry'); assert.ok(c.H.some(h => h.role === 'boss'));
+  c.slackNow(ci); c.step(0.1, null); c.ev.length = 0; assert.ok(c.slacking(c.H[ci]));
+  let by = null; for (let i = 0; i < 300 && !by; i++) { c.step(0.1, null); c.ev.forEach(e => { if (e.e === 'wake' && e.h === ci) by = e.by; }); c.ev.length = 0; }
+  assert.strictEqual(by, 'boss', 'woken by the foreman');
+  // the foreman never slacks, and with one the camp loses far less time
+  const a = fresh(); a.S.stats.sold = 1; open(a, ['trees1', 'jack1', 'carry', 'cashier', 'forest', 'workshop']); put(a, -2, 11);
+  const b = fresh(); b.load(c.save()); put(b, -2, 11);
+  const ra = slackSecs(a, 1200), rb = slackSecs(b, 1200);
+  assert.ok(rb.sl < ra.sl * 0.5, 'slacking time with a foreman: ' + rb.sl.toFixed(0) + ' s vs ' + ra.sl.toFixed(0) + ' s');
+  assert.ok(!b.H.some(h => h.role === 'boss' && c.slacking(h)));
+});
+
+test('slacking never touches away pay or Skip time', () => {
+  const now = 1e12, a = fresh(); a.S.stats.sold = 1; open(a, ['trees1', 'jack1', 'carry', 'cashier', 'sawyer']); put(a, -2, 11); run(a, 30);
+  const base = a.save();
+  const calm = fresh(); calm.load(base); calm.touch(now); const r0 = calm.offline(now + 2 * 3600e3);
+  const lazy = fresh(); lazy.load(base); lazy.H.forEach((h, i) => lazy.slackNow(i)); lazy.step(0.1, null); lazy.ev.length = 0;
+  assert.ok(lazy.slackers().length >= 3, 'everyone slacking');
+  lazy.load(base); lazy.H.forEach((h, i) => { h.slack = 999; h.mode = 'nap'; }); lazy.touch(now); const r1 = lazy.offline(now + 2 * 3600e3);
+  assert.strictEqual(r1.paid, r0.paid, 'the same pay with everyone asleep');
+  const s0 = fresh(); s0.load(base); const k0 = s0.skipTime(3600);
+  const s1 = fresh(); s1.load(base); s1.H.forEach(h => { h.slack = 999; h.mode = 'phone'; }); const k1 = s1.skipTime(3600);
+  assert.strictEqual(k1.paid, k0.paid, 'Skip time pays the same'); near(k0.eff, 1);
+});
+
+test('every helper and helper upgrade is bought, with climbing prices; the Crew panel buys at the pad price', () => {
+  const c = fresh();
+  D.PADS.filter(p => c.HIRE[p.kind] || /^(crew|bags|coffee)$/.test(p.id)).forEach(p => {
+    let last = 0;
+    for (let lv = 0; lv < (p.max || 1); lv++) { c.S.pads[p.id] = { lv, paid: 0 }; const k = c.padCost(p.id); assert.ok(k > last && isFinite(k), p.id + ' lv ' + lv + ': ' + k); last = k; }
+  });
+  assert.strictEqual(fresh().H.length, 0, 'no free helpers in a new camp');
+  const d = fresh(); d.S.stats.sold = 1; open(d, ['trees1']);
+  assert.strictEqual(d.buyPad('jack1'), false, 'no money, no hire'); assert.strictEqual(d.H.length, 0);
+  d.S.cash = 1000; const cost = d.padLeft('jack1');
+  assert.ok(d.buyPad('jack1')); near(d.S.cash, 1000 - cost); assert.strictEqual(d.H.length, 1); assert.strictEqual(d.padLv('jack1'), 1);
+  assert.strictEqual(d.buyPad('redwoods'), false, 'a hidden pad cannot be bought');
+});
+
+test('an older save (no tips, no stats.woken, old pad levels) loads with the new fields', () => {
+  const c = fresh(); bot(c, 300); const o = JSON.parse(JSON.stringify(c.save()));
+  delete o.tips; delete o.stats.woken; o.pads.jack1 = [9, 0];
+  const d = fresh(); assert.ok(d.load(o));
+  assert.strictEqual(d.S.tips, 0); assert.strictEqual(d.S.stats.woken, 0); assert.strictEqual(d.padLv('jack1'), 3, 'clamped to the new max');
+  const s1 = JSON.stringify(d.save()), e = fresh(); e.load(JSON.parse(s1)); assert.strictEqual(JSON.stringify(e.save()), s1);
+});
+
 // ---------------------------------------------------------------- pacing
-test('pacing: money in seconds, a pad in under 40 s, a helper in under 150 s, then slower', () => {
-  const c = fresh(), first = {};
-  bot(c, 3000, (e, t) => {
+test('pacing (100 min): money in seconds, a pad in under 40 s, a helper in under 150 s, then slower', () => {
+  const c = fresh(), first = {}, hires = [], secs = [], woods = {};
+  bot(c, 6000, (e, t) => {
     if (e.e === 'bank' && first.money == null) first.money = t;
     if (e.e === 'unlock') { if (first.pad == null) first.pad = t; if (first.helper == null && /^(jack|carry)/.test(e.pad)) first.helper = t; }
     if (e.e === 'unlock' && e.pad === 'forest') first.forest = t;
     if (e.e === 'unlock' && e.pad === 'workshop') first.workshop = t;
     if (e.e === 'unlock' && e.pad === 'hills') first.hills = t;
+    if (e.e === 'hire') hires.push([t, e.role]);
+    if (e.e === 'take' && e.tree != null && woods[D.TREES[e.tree].sp] == null) woods[D.TREES[e.tree].sp] = t;
+    if (first.run50 == null && t >= 3000) first.run50 = c.S.run;
+    if (e.e === 'unlock' && c.HIRE[c.PAD[e.pad].kind]) { const p = c.PAD[e.pad]; secs.push(Math.ceil(p.c * Math.pow(p.g || 1, c.padLv(p.id) - 1)) / Math.max(0.5, c.income())); }
   });
+  // every helper is a purchase, and the gaps between them grow
+  console.log('     helpers bought at ' + hires.map(h => (h[0] / 60).toFixed(1) + 'm ' + h[1]).join(', '));
+  const gaps = hires.slice(1).map((h, i) => h[0] - hires[i][0]);
+  console.log('     gaps (s) ' + gaps.map(g => g.toFixed(0)).join(' ') + '; each hire costs this many seconds of income: ' + secs.map(x => x.toFixed(0)).join(' '));
+  assert.ok(hires.length >= 10, 'helpers hired in 100 min: ' + hires.length);
+  const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const h1 = hires.filter(h => h[0] < 3000).length, h2 = hires.length - h1;
+  assert.ok(h2 < h1 * 0.75, 'later hires come more slowly: ' + h1 + ' in the first 50 min, ' + h2 + ' in the next 50');
+  assert.ok(avg(gaps.slice(-5)) > avg(gaps.slice(0, 5)), 'the gaps between hires grow');
+
   console.log('     first money ' + first.money.toFixed(1) + ' s, first pad ' + first.pad.toFixed(1) + ' s, first helper ' + first.helper.toFixed(1) + ' s, forest ' + (first.forest / 60).toFixed(1) + ' min, workshop ' + (first.workshop / 60).toFixed(1) + ' min, hills ' + (first.hills / 60).toFixed(1) + ' min');
+  console.log('     woods reached: ' + D.WOODS.filter(w => woods[w] != null).map(w => w + ' ' + (woods[w] / 60).toFixed(1) + 'm').join(', '));
+  assert.ok(woods.oak != null && woods.maple != null, 'oak and maple within 100 minutes');
+  assert.ok(woods.maple - woods.oak > woods.oak, 'each new wood takes longer to reach than the last');
+  if (woods.cherry != null) assert.ok(woods.cherry - woods.maple > (woods.maple - woods.oak) * 0.8, 'cherry comes later still');
   assert.ok(first.money < 20, 'first money ' + first.money);
   assert.ok(first.pad < 40, 'first pad ' + first.pad);
   assert.ok(first.helper < 150, 'first helper ' + first.helper);
-  assert.ok(first.forest < 12 * 60 && first.workshop < 18 * 60 && first.hills < 30 * 60, 'the big unlocks come within the first half hour');
+  assert.ok(first.forest < 14 * 60 && first.workshop < 24 * 60 && first.hills < 48 * 60, 'the big unlocks come within the first 48 minutes');
   // the gaps between big unlocks grow: the start is quick and then it slows down
   const early = first.helper - first.pad, late = first.hills - first.workshop;
   assert.ok(late > early * 3, 'later unlocks take longer: ' + early.toFixed(0) + ' s vs ' + late.toFixed(0) + ' s');
-  assert.ok(c.S.run > 2e5, 'a camp after 50 minutes earns: ' + c.S.run);
+  assert.ok(first.run50 > 2e5, 'a camp after 50 minutes earns: ' + first.run50);
 });
 
 test('the same inputs give the same camp (no randomness in the economy)', () => {
@@ -246,18 +497,18 @@ test('away: nothing without helpers; helpers earn at 50%, paid once; under a min
   const again = c.offline(now + 3600e3); assert.strictEqual(again, null, 'paid once: lastSeen moved');
 });
 
-test('away: capped at 24 h, or 100% for 48 h with Idle Pro', () => {
-  const c = fresh(), now = 1e12; open(c, ['trees1', 'jack1', 'carry']); c.S.stats.sold = 1;
+test('away: capped at 3 h, or 100% for 6 h with Idle Pro', () => {
+  const c = fresh(), now = 1e12; open(c, ['trees1', 'jack1', 'carry', 'cashier']); c.S.stats.sold = 1;
   const base = c.save();
   c.touch(now); const r1 = c.offline(now + 72 * 3600e3);
-  assert.strictEqual(r1.away, 86400);
+  assert.strictEqual(r1.away, 3 * 3600); assert.strictEqual(r1.cap, 3 * 3600);
   const d = fresh(); d.load(base); d.setPerks({ offline: true }); d.touch(now); const r2 = d.offline(now + 72 * 3600e3);
-  assert.strictEqual(r2.away, 172800); near(r2.eff, 1);
+  assert.strictEqual(r2.away, 6 * 3600); near(r2.eff, 1); assert.strictEqual(r2.cap, 6 * 3600);
   assert.ok(r2.paid > r1.paid * 3, 'twice the time at twice the rate');
 });
 
 test('away: a timed boost counts only for the time it had left', () => {
-  const now = 1e12, a = fresh(); open(a, ['trees1', 'jack1', 'carry']); a.S.stats.sold = 1; const base = a.save();
+  const now = 1e12, a = fresh(); open(a, ['trees1', 'jack1', 'carry', 'cashier']); a.S.stats.sold = 1; const base = a.save();
   a.touch(now); const r0 = a.offline(now + 7200e3);
   const b = fresh(); b.load(base); b.addBoost('b', 2, 3600); b.touch(now); const r1 = b.offline(now + 7200e3);
   assert.ok(r1.paid > r0.paid * 1.3 && r1.paid < r0.paid * 1.7, 'about half the time doubled: ' + (r1.paid / r0.paid).toFixed(2));

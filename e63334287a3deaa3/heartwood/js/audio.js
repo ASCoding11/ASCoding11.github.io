@@ -88,6 +88,10 @@
     jingle: function (n) { if (!ctx) return; var t = now(), f = 1046 * Math.pow(2, Math.min(18, n || 0) / 12); tone(sfx, t, f, 0.12, 'triangle', 0.1); tone(sfx, t + 0.04, f * 1.5, 0.16, 'sine', 0.07); },
     whoosh: function () { if (!ctx) return; var t = now(), f = noise(sfx, t, 0.22, 'bandpass', 600, 1.5, 0.12, 0.05); f.frequency.exponentialRampToValueAtTime(2400, t + 0.2); },
     tada: function () { if (!ctx) return; var t = now(); [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(sfx, t + i * 0.07, f, 0.4, 'triangle', 0.15); tone(sfx, t + i * 0.07, f * 2, 0.25, 'sine', 0.04); }); noise(sfx, t + 0.3, 0.5, 'highpass', 5000, 0.5, 0.06, 0.01); },
+    // a helper woken up: a bright two-note "hup!" and a little sparkle
+    wake: function () { if (!ctx) return; var t = now(); tone(sfx, t, 587, 0.08, 'square', 0.07); tone(sfx, t + 0.07, 880, 0.18, 'triangle', 0.16); tone(sfx, t + 0.14, 1318, 0.2, 'sine', 0.08); },
+    // a helper dozing off: a slow falling snore
+    snore: function () { if (!ctx) return; var t = now(); tone(sfx, t, 140, 0.5, 'sawtooth', 0.025, 0.15, 95); noise(sfx, t, 0.45, 'lowpass', 500, 1, 0.04, 0.15); },
     full: function () { if (!ctx) return; var t = now(); tone(sfx, t, 392, 0.09, 'square', 0.05); tone(sfx, t + 0.1, 330, 0.12, 'square', 0.05); },
     suspend: function (off) { if (!ctx) return; if (off) ctx.suspend(); else ctx.resume(); }
   };

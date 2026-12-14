@@ -65,20 +65,31 @@
   // ---------------------------------------------------------------- input
   var keys = {}, stick = null, mouse = null, started = false, everMoved = false;
   var KEYMAP = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
-  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || shopIsOpen(); }
+  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || !$('crew').hidden || shopIsOpen() || adOpen(); }
   function shopIsOpen() { return !!(window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()); }
+  function adOpen() { return !!(window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()); }
   addEventListener('keydown', function (e) {
     if (shopIsOpen()) return;   // the shop panel has the keys
+    if (adOpen()) return;       // so does a rewarded ad (tycoon-ads.js)
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     var k = KEYMAP[e.code];
     if (k) { keys[k] = true; e.preventDefault(); }
-    if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) $('legacy').hidden = true; }
+    if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) $('legacy').hidden = true; else if (!$('crew').hidden) closeCrew(); }
+    if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden) { if ($('crew').hidden) openCrew(); else closeCrew(); }
     if ((e.code === 'Enter' || e.code === 'Space') && !$('title').hidden) { e.preventDefault(); startGame(); }
     A.init();
   });
   addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = false; });
   addEventListener('blur', function () { keys = {}; stick = null; mouse = null; $('joy').hidden = true; });
   document.addEventListener('tycoon:shop', function () { keys = {}; stick = null; mouse = null; $('joy').hidden = true; });
+  // a rewarded ad (tycoon-ads.js) pauses the camp and its sound while it plays
+  var adPlaying = false;
+  document.addEventListener('tycoon:ad', function (e) {
+    adPlaying = !!(e.detail && e.detail.playing);
+    keys = {}; stick = null; mouse = null; $('joy').hidden = true;
+    A.suspend(adPlaying || document.hidden);
+    if (!adPlaying) { last = performance.now(); save(); }
+  });
   canvas.addEventListener('pointerdown', function (e) {
     A.init();
     if (overlayOpen()) return;
@@ -138,6 +149,9 @@
     var p = W.toScreen(x, y, z); if (!p.on) return;
     var el = document.createElement('div'); el.className = 'float ' + (cls || ''); el.textContent = text;
     el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; $('floats').appendChild(el);
+    // labels under a popup fade out while it rises (see declutter); it rises about 50 px
+    // (its whole path: it pops up from just below the point, grows to 1.15x and rises 2.3 heights)
+    var w = el.offsetWidth * 0.6, h = el.offsetHeight; floatRects.push({ l: p.x - w, r: p.x + w, t: p.y - 2.4 * h, b: p.y + 0.4 * h, until: performance.now() + 1150 });
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1150);
   }
   function coinShower(v) {
@@ -157,7 +171,7 @@
   function padName(p) { return t(p.name); }
   function padTitle(p) {
     var lv = core.padLv(p.id), max = p.max || 1;
-    if (max > 1 && (p.kind !== 'jack' && p.kind !== 'carry')) return padName(p) + ' ' + t('Lv {n}', { n: lv + 1 });
+    if (max > 1 && !/^(jack|carry|fork|boss)$/.test(p.kind)) return padName(p) + ' ' + t('Lv {n}', { n: lv + 1 });
     if (lv > 0) return padName(p) + ' #' + (lv + 1);
     return padName(p);
   }
@@ -167,7 +181,7 @@
     { ico: '🌲', txt: 'Walk up to a tree' },
     { ico: '🪚', txt: 'Bring the logs to the sawmill' },
     { ico: '🪵', txt: 'Pick up the planks' },
-    { ico: '🚚', txt: 'Sell the planks at the market' },
+    { ico: '🛒', txt: 'Stand at the counter to serve customers' },
     { ico: '💰', txt: 'Collect your money' },
     { ico: '⭐', txt: 'Stand on a yellow pad to build' }
   ];
@@ -203,48 +217,224 @@
   }
 
   // labels over the pads, the zones and your stack
-  var labelEls = {}, labelKeys = {};
-  function label(id, cls, html, x, y, z) {
+  // pri: lower wins when two labels overlap on screen (see declutter); by default the nearer one to the player wins
+  var labelEls = {}, labelKeys = {}, labelMeas = {}, shown = [], floatRects = [];
+  function label(id, cls, html, x, y, z, pri) {
     var el = labelEls[id];
     if (!el) { el = labelEls[id] = document.createElement('div'); $('labels').appendChild(el); }
     var p = W.toScreen(x, y, z);
     if (!p.on) { el.hidden = true; return; }
     el.hidden = false;
-    if (labelKeys[id] !== cls + html) { labelKeys[id] = cls + html; el.className = cls; el.innerHTML = html; }
-    el.style.left = Math.round(p.x) + 'px'; el.style.top = Math.round(p.y) + 'px';
+    if (labelKeys[id] !== cls + html) {
+      // measure again only when its size may have changed (a new class or a different length of text)
+      var mk = cls + '|' + html.length;
+      if (!labelMeas[id] || labelMeas[id].key !== mk) labelMeas[id] = { key: mk };
+      labelKeys[id] = cls + html; el.className = cls; el.innerHTML = html;
+    }
+    var sx = Math.round(p.x), sy = Math.round(p.y);
+    el.style.left = sx + 'px'; el.style.top = sy + 'px';
+    if (pri == null) { var pp = S().p; pri = 10 + Math.hypot(x - pp.x, z - pp.z); }
+    if (pri >= 0) shown.push({ id: id, el: el, x: sx, y: sy, pri: pri });   // pri -1: always shown, blocks nothing
+    else el.style.opacity = '';
+  }
+  // hide labels that would sit on top of a more important one: your stack, the order and slacker bubbles and the pad
+  // the goal arrow points at always show;
+  // then the money popups and the HUD boxes, the HP and serve rings, the next goal's pad, then whatever is nearest you. Faded, not removed, so they come back smoothly.
+  var hudRects = [], hudN = 0;
+  function declutter() {
+    var now = performance.now(), i, j, e, m, r, placed = [], pinned = [];
+    floatRects = floatRects.filter(function (f) { return f.until > now; });
+    for (i = 0; i < floatRects.length; i++) placed.push(floatRects[i]);
+    // the HUD boxes (goal pill, corner buttons, the key hint) block labels too; they rarely move, so read them now and then
+    if (hudN-- <= 0) {
+      hudN = 20; hudRects = [];
+      ['goal', 'hTL', 'hTR', 'hAds', 'keys'].forEach(function (k) { var h = $(k); if (!h || h.hidden) return; var b = h.getBoundingClientRect(); if (b.width) hudRects.push({ l: b.left, t: b.top, r: b.right, b: b.bottom }); });
+    }
+    for (i = 0; i < hudRects.length; i++) placed.push(hudRects[i]);
+    for (i = 0; i < shown.length; i++) {
+      e = shown[i]; m = labelMeas[e.id];
+      if (m && m.w == null) { r = e.el.getBoundingClientRect(); m.dx = r.left - e.x; m.dy = r.top - e.y; m.w = r.width; m.h = r.height; }
+    }
+    shown.sort(function (a, b) { return a.pri - b.pri; });
+    for (i = 0; i < shown.length; i++) {
+      e = shown[i]; m = labelMeas[e.id];
+      var R = { l: e.x + m.dx + 1, t: e.y + m.dy + 1, r: e.x + m.dx + m.w - 1, b: e.y + m.dy + m.h - 1 }, hit = false;
+      if (e.pri < 2) {
+        // always-shown labels slide back inside the screen instead of being cut off at its side
+        var sh = R.l < 4 ? 4 - R.l : R.r > innerWidth - 4 ? innerWidth - 4 - R.r : 0;
+        if (sh) { R.l += sh; R.r += sh; e.el.style.left = (e.x + sh) + 'px'; }
+        // and one that would cover another always-shown label moves up just above it
+        var up = 0;
+        for (var pass = 0; pass < 3; pass++) {
+          var moved = false;
+          for (j = 0; j < pinned.length; j++) { var pq = pinned[j]; if (R.l < pq.r && R.r > pq.l && R.t < pq.b && R.b > pq.t) { var dy = pq.t - R.b - 6; R.t += dy; R.b += dy; up += dy; moved = true; } }
+          if (!moved) break;
+        }
+        if (up) e.el.style.top = (e.y + up) + 'px';
+        pinned.push(R);
+      }
+      // under 2 (your stack, the order and slacker bubbles) always shows; the rest also hide when cut by the screen edge
+      if (e.pri >= 2) hit = R.l < 0 || R.t < 0 || R.r > innerWidth || R.b > innerHeight;
+      if (e.pri >= 2) for (j = 0; j < placed.length && !hit; j++) { var q = placed[j]; hit = R.l < q.r && R.r > q.l && R.t < q.b && R.b > q.t; }
+      e.el.style.opacity = hit ? '0' : '';
+      if (!hit) placed.push(R);
+    }
+    shown.length = 0;
   }
   function hideLabel(id) { if (labelEls[id]) labelEls[id].hidden = true; }
   var ZONES = [
     { id: 'z-saw-in', txt: 'Logs in', st: 'saw', w: 'in' }, { id: 'z-saw-out', txt: 'Planks', st: 'saw', w: 'out' },
     { id: 'z-shop-in', txt: 'Planks in', st: 'shop', w: 'in' }, { id: 'z-shop-out', txt: 'Furniture', st: 'shop', w: 'out' }
   ];
+  var PAD_NEAR = 7, PAD_FAR = 15;
   function updateLabels() {
-    var s = S();
+    var s = S(), np = core.nextPad(false), gl = W.goal, gid = np ? np.id : gl && gl.kind === 'pad' ? gl.id : null;
+    // the bouncing goal arrow sits on top of the goal pad's label (part of it), so the two never cover each other
+    var arrowPad = gl && !gl.here && gl.kind === 'pad' ? gl.id : null;
     D.PADS.forEach(function (p) {
       if (!core.padVisible(p)) { hideLabel('pad-' + p.id); return; }
-      var left = core.padLeft(p.id), can = s.cash >= left;
-      label('pad-' + p.id, 'plab' + (can ? ' can' : ''), '<span class="nm">' + esc(padTitle(p)) + '</span><span class="pr"><span class="coinI">$</span>' + esc(money(left)) + '</span>', p.x, 0.3, p.z - 0.6);
+      // near pads (and the next goal) show their name and price; further ones just a price chip; far ones nothing
+      var d = Math.hypot(p.x - s.p.x, p.z - s.p.z), arrow = p.id === arrowPad, goal = p.id === gid || arrow;
+      if (!goal && d > PAD_FAR) { hideLabel('pad-' + p.id); return; }
+      var left = core.padLeft(p.id), can = s.cash >= left, near = goal || d <= PAD_NEAR;
+      label('pad-' + p.id, 'plab' + (can ? ' can' : '') + (near ? '' : ' far'), (arrow ? '<span class="beacon"><i></i></span>' : '') + (near ? '<span class="nm">' + esc(padTitle(p)) + '</span>' : '') + '<span class="pr"><span class="coinI">$</span>' + esc(money(left)) + '</span>', p.x, 0.3, p.z - 0.6, arrow && d > 4 ? 1.3 : goal ? 3 : 10 + d);
     });
     ZONES.forEach(function (z) {
       if (!core.stOpen(z.st)) { hideLabel(z.id); return; }
       var pt = D.STATIONS[z.st][z.w];
       label(z.id, 'zlab', esc(t(z.txt)), pt[0], 0.1, pt[1] + 1.55);
     });
-    label('z-sell', 'zlab', esc(t('Sell')), D.MARKET.sell[0], 0.1, D.MARKET.sell[1] + 1.55);
+    // the tree you're chopping: a ring that fills with each hit
+    if (s.p.chop >= 0) {
+      var ct = D.TREES[s.p.chop], chp = s.trees[s.p.chop].hp / D.SPECIES[ct.sp].hp;
+      label('thp', 'sring hp', '<i style="--p:' + Math.round((1 - chp) * 100) + '"></i>', ct.x, W.treeTop(s.p.chop) * 0.55, ct.z, 2);
+    } else hideLabel('thp');
+    label('z-sell', 'zlab', esc(t('Serve')), D.MARKET.sell[0], 0.1, D.MARKET.sell[1] + 1.55);
+    // the counter: the ring fills while a customer is served; the front customer's order (a thought bubble when you
+    // have none of it); how much stock waits on the shelf
+    var need = core.shopNeed(), ICON = { plank: '🪵', furn: '🪑' };
+    if (need && need.ok) {
+      var fc = core.C[0], fp = W.customerPos(fc.id) || fc, nothing = need.have === 0;
+      // a swatch of the wood they want (none once they'll take any wood), and the price they pay a piece
+      var wsp = need.any ? '' : '<i class="wd ' + need.k + '" style="background:' + D.SPECIES[need.sp].plank + '"></i>';
+      label('order', 'obub' + (nothing ? ' think' : ''), ICON[need.k] + wsp + '<b>×' + need.q + '</b>', fp.x, 2.35, fp.z, 1.1);
+      if (need.who !== -2 && !nothing) label('sring', 'sring', '<i style="--p:' + Math.round(Math.min(1, need.sv) * 100) + '"></i>', D.SHOP.counter[0], 1.6, D.SHOP.counter[1], 2);
+      else hideLabel('sring');
+    } else { hideLabel('order'); hideLabel('sring'); }
+    var nst = s.mk.stock.length;
+    if (nst) label('stock', 'zlab', esc(t('Stock {n}', { n: nst })), D.SHOP.stockAt[0], 1.4, D.SHOP.stockAt[1] + 0.9); else hideLabel('stock');
     label('z-cash', 'zlab', esc(s.counter > 0 ? money(s.counter) : t('Cash')), D.MARKET.cash[0], 0.1, D.MARKET.cash[1] - 1.6);
     var lg = core.legacyGain();
     label('z-legacy', 'zlab', esc(lg >= 1 ? t('Legacy: +{n}', { n: lg }) : t('Legacy')), D.LEGACY.zone[0], 0.1, D.LEGACY.zone[1] + 1.55);
     // the bouncing arrow over where to go next
-    var gl = W.goal;
-    if (gl && !gl.here && gl.kind !== 'wait') {
-      var by = gl.kind === 'tree' ? W.treeTop(gl.tree) : gl.kind === 'pad' ? 1.2 : 1.6;
-      label('beacon', 'beacon', '<i></i>', gl.x, by, gl.z);
+    if (gl && !gl.here && gl.kind !== 'wait' && gl.kind !== 'pad') {
+      var by = gl.kind === 'tree' ? W.treeTop(gl.tree) : gl.kind === 'pad' ? 1.2 : gl.kind === 'wake' ? 3.1 : 1.6;
+      label('beacon', 'beacon', '<i></i>', gl.x, by, gl.z, -1);
     } else hideLabel('beacon');
     // your stack
     var n = s.p.stack.length, cap = core.stackCap(), hp = W.headPos();
-    if (n > 0 || fullFlash > 0) label('stack', 'slab' + (n >= cap ? ' max' : ''), n >= cap ? t('MAX') : n + '/' + cap, hp.x, hp.y + 0.2, hp.z);
+    if (n > 0 || fullFlash > 0) {
+      // the wood on top of your stack and what one piece of it sells for (logs aren't sold, so no price)
+      var top = s.p.stack[n - 1], wl = '';
+      if (top) { var tsp = core.spOf(top[1]); wl = '<small><i class="wd" style="background:' + D.SPECIES[tsp].plank + '"></i>' + esc(t(D.SPECIES[tsp].name)) + (top[0] === 'log' ? '' : ' ' + esc(money(core.saleValue(top)))) + '</small>'; }
+      label('stack', 'slab' + (n >= cap ? ' max' : ''), wl + '<b>' + esc(n >= cap ? t('MAX') : n + '/' + cap) + '</b>', hp.x, hp.y + 0.2, hp.z, 1);
+    }
     else hideLabel('stack');
+    updateCrewBits();
+    declutter();
   }
+
+  // ---------------------------------------------------------------- helpers: bubbles over slackers, arrows to them
+  var BUB = { nap: '💤', phone: '📱', lean: '😪', 'break': '☕' };
+  var edgeEls = [], slackN = -1;
+  function updateCrewBits() {
+    var H = core.H, ei = 0, cw = innerWidth, ch = innerHeight, m = 30;
+    for (var i = 0; i < H.length; i++) {
+      var h = H[i], st = core.helperStatus(h), b = BUB[st];
+      if (!b) { hideLabel('hb-' + i); continue; }
+      var hy = h.role === 'fork' ? 3.0 : 2.4;
+      label('hb-' + i, 'hbub ' + st, b, h.x, hy, h.z, 1.2);
+      if (st === 'break') continue;
+      // a slacker you can't see: an arrow on the edge of the screen points the way
+      var p = W.toScreen(h.x, 1, h.z);
+      if (p.x > m && p.x < cw - m && p.y > m + 50 && p.y < ch - m) continue;
+      var el = edgeEls[ei];
+      if (!el) { el = edgeEls[ei] = document.createElement('div'); el.className = 'edgeA'; el.innerHTML = '<i></i><span>💤</span>'; $('labels').appendChild(el); }
+      var cx = cw / 2, cy = ch / 2, dx = p.x - cx, dy = p.y - cy, k = Math.min((cw / 2 - m) / Math.max(1, Math.abs(dx)), (ch / 2 - m - 26) / Math.max(1, Math.abs(dy)));
+      el.hidden = false; el.style.left = Math.round(cx + dx * k) + 'px'; el.style.top = Math.round(cy + dy * k) + 'px';
+      el.firstChild.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+      ei++;
+    }
+    for (var j = ei; j < edgeEls.length; j++) edgeEls[j].hidden = true;
+    for (j = H.length; labelEls['hb-' + j]; j++) hideLabel('hb-' + j);
+    var sn = core.slackers().length;
+    if (sn !== slackN) { slackN = sn; $('crewN').textContent = sn ? '💤 ' + sn : ''; $('crewN').hidden = !sn; $('bCrew').classList.toggle('alert', sn > 0); }
+    $('bCrew').hidden = !H.length;
+    if (!$('crew').hidden) renderCrew();
+  }
+
+  // ---------------------------------------------------------------- the Crew panel
+  var ROLE = { jack: ['🪓', 'Lumberjack'], carry: ['📦', 'Carrier'], fork: ['🚜', 'Forklift driver'], cashier: ['💰', 'Cashier'], boss: ['📋', 'Foreman'], saw: ['🪚', 'Sawyer'], shop: ['🔨', 'Carpenter'] };
+  var STAT = {
+    nap: 'Napping', phone: 'On the phone', lean: 'Leaning on the axe', 'break': 'Coffee break', boss: 'Keeping an eye out', 'boss-go': 'Waking someone up',
+    bank: 'At the register', serve: 'Serving customers', full: 'Waiting: the shelf is full', run: 'Running the machine', walk: 'Walking', chop: 'Chopping', carry: 'Carrying', wait: 'Waiting for work'
+  };
+  var UPG = ['crew', 'bags', 'coffee'];
+  function crewRows() {
+    var out = {}, s = S();
+    D.AREAS.forEach(function (a) { out[a.id] = { name: t(a.name), rows: [] }; });
+    function padRow(p) {
+      var lv = core.padLv(p.id), max = p.max || 1, left = core.padLeft(p.id), done = lv >= max;
+      return { pad: p.id, name: padName(p), lv: lv, max: max, cost: done ? '' : money(left), can: !done && s.cash >= left, vis: core.padVisible(p), done: done };
+    }
+    D.PADS.forEach(function (p) {
+      var hire = core.HIRE[p.kind] && p.kind !== 'coffee', up = UPG.indexOf(p.id) >= 0;
+      if (!hire && !up) return;
+      var r = padRow(p); if (!r.vis && !r.lv) return;
+      r.helpers = [];
+      if (hire) core.H.forEach(function (h, i) { if (core.helperPad(h) === p) r.helpers.push(i); });
+      out[p.a].rows.push(r);
+    });
+    return out;
+  }
+  var crewKey = '';
+  function renderCrew() {
+    var areas = crewRows(), parts = [], key = [lang(), T.sci];
+    for (var a in areas) {
+      if (!areas[a].rows.length) continue;
+      var h = '<div class="cArea"><h3>' + esc(areas[a].name) + '</h3>';
+      areas[a].rows.forEach(function (r) {
+        var isHire = !!core.HIRE[core.PAD[r.pad].kind] && core.PAD[r.pad].kind !== 'coffee';
+        var lvTxt = r.max > 1 ? (isHire ? '👷 ' + r.lv : t('Lv {n}', { n: r.lv })) + '/' + r.max : r.lv ? '✓' : '';
+        h += '<div class="cPad"><div class="cTop"><b>' + esc(r.name) + '</b><span class="cLv">' + esc(lvTxt) + '</span>' +
+          (r.done ? '<span class="cMax">' + esc(t('MAX')) + '</span>' : '<button class="btn cBuy' + (r.can ? ' can' : '') + '" type="button" data-buy="' + r.pad + '"' + (r.can && r.vis ? '' : ' disabled') + '>' + esc(isHire ? t('Hire') : r.lv ? t('Upgrade') : t('Build')) + ' · ' + esc(r.cost) + '</button>') + '</div>';
+        key.push(r.pad, r.lv, r.can, r.vis, r.cost);
+        r.helpers.forEach(function (i) {
+          var hh = core.H[i], st = core.helperStatus(hh), ro = ROLE[hh.role === 'op' ? hh.st0 : hh.role] || ROLE.carry, slack = !!BUB[st] && st !== 'break';
+          h += '<div class="cHelp' + (slack ? ' slack' : '') + '"><span class="cIco">' + ro[0] + '</span><span>' + esc(t(ro[1])) + ' #' + (hh.n + 1) + '</span><span class="cSt">' + (BUB[st] || '') + ' ' + esc(t(STAT[st] || 'Walking')) + '</span></div>';
+          key.push(i, st);
+        });
+        h += '</div>';
+      });
+      parts.push(h + '</div>');
+    }
+    var sl = core.slackers().length;
+    key.push(sl, crewLv());
+    var k = key.join('|');
+    if (k === crewKey) return; crewKey = k;
+    $('crewTip').textContent = sl ? t('{n} slacking! Walk next to them to wake them up.', { n: sl }) : t('Everyone is working. Hire more helpers on the yellow pads, or here.');
+    $('crewTip').classList.toggle('alert', sl > 0);
+    $('crewBody').innerHTML = parts.join('') || '<p class="note">' + esc(t('No helpers yet. Hire your first lumberjack on a yellow pad.')) + '</p>';
+  }
+  function crewLv() { return core.padLv('crew') + ',' + core.padLv('bags'); }
+  function openCrew() { A.init(); A.ui(); crewKey = ''; $('crew').hidden = false; renderCrew(); keys = {}; }
+  function closeCrew() { $('crew').hidden = true; }
+  $('bCrew').addEventListener('click', openCrew);
+  $('crClose').addEventListener('click', closeCrew);
+  $('crewBody').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-buy]'); if (!b || b.disabled) return;
+    if (core.buyPad(b.dataset.buy)) { crewKey = ''; renderCrew(); } else A.ui();
+  });
 
   // ---------------------------------------------------------------- the shop's buttons in the game
   function shopAvail() {
@@ -305,13 +495,32 @@
         else if (p.kind === 'jack') toast(esc(t('A lumberjack joined your camp!')), true);
         else if (p.kind === 'carry') toast(esc(t('A carrier joined your camp!')), true);
         else if (p.kind === 'cashier') toast(esc(t('A cashier joined your camp!')), true);
+        else if (p.kind === 'op') toast(esc(t(p.st === 'saw' ? 'A sawyer joined your camp: the sawmill runs faster!' : 'A carpenter joined your camp: the workshop runs faster!')), true);
+        else if (p.kind === 'fork') toast(esc(t('A forklift driver joined your camp!')), true);
+        else if (p.kind === 'boss') toast(esc(t('A foreman joined your camp: no more slacking!')), true);
+        else if (p.kind === 'wood') toast(esc(t('New wood: {w}! It sells for more', { w: t(D.SPECIES[p.id].name) })), true);
+        else if (p.kind === 'coffee' && e.lv === 1) toast(esc(t('Coffee stand open: helpers take proper breaks now')), true);
         else if ((p.max || 1) > 1) toast(esc(t('{n}: level {l}', { n: padName(p), l: e.lv })), false);
         else toast(esc(t('{n}: done!', { n: padName(p) })), true);
         buzz(40); save();
         break;
-      case 'fell': if (e.by < 0) buzz(15); break;
+      case 'fell':
+        if (e.by < 0) { buzz(15); var ft = D.TREES[e.tree]; float(t('TIMBER!'), ft.x, W.treeTop(e.tree) * 0.8, ft.z, 'timber'); }
+        break;
       case 'full': A.full(); fullFlash = 1.2; break;
       case 'boost': toast(esc(t('2x sales boost on!')), true); break;
+      case 'slack':
+        var sh = core.H[e.h]; if (!sh) break;
+        var near = Math.hypot(sh.x - S().p.x, sh.z - S().p.z) < 12;
+        if (e.mode === 'nap' && near) A.snore();
+        if (e.mode !== 'break' && !(S().tips & 1)) { S().tips |= 1; toast(esc(t('A helper is slacking! Walk next to them to wake them up.')), true); }
+        break;
+      case 'wake':
+        var wh = core.H[e.h]; if (!wh) break;
+        float(t('Back to work!'), wh.x, wh.role === 'fork' ? 3.0 : 2.4, wh.z, 'wake');
+        if (e.by === 'you') { A.wake(); buzz(30); }
+        else if (Math.hypot(wh.x - S().p.x, wh.z - S().p.z) < 12) A.wake();
+        break;
       case 'grant': if (e.cash > 0) { coinShower(e.cash); float('+' + money(e.cash), W.headPos().x, W.headPos().y + 0.6, W.headPos().z, 'money big'); } break;
       case 'legacy': toast(esc(t('A new camp, with +{n} Legacy!', { n: e.gain })), true); break;
     }
@@ -319,7 +528,7 @@
   function flushSells(dt) {
     sellT -= dt;
     if (sellAcc > 0 && sellT <= 0) {
-      float('+' + money(sellAcc), D.MARKET.sell[0] + 1.5, 2.6, D.MARKET.sell[1] - 0.5, 'money');
+      float('+' + money(sellAcc), D.SHOP.counter[0], 2.8, D.SHOP.counter[1], 'money');
       sellAcc = 0; sellT = 0.35;
     }
   }
@@ -331,6 +540,7 @@
     requestAnimationFrame(frame);
     var real = Math.min(0.25, (now - last) / 1000); last = now;
     if (document.hidden) return;
+    if (adPlaying) { W.render(); return; }   // paused while a rewarded ad plays
     readInput();
     tick(real);
     clock += real;
@@ -359,13 +569,27 @@
     if (offlineResult && offlineResult.paid > 0) showWelcome(offlineResult);
   }
   $('play').addEventListener('click', startGame);
+  var welcomeR = null, adDoubled = false;
   function showWelcome(r) {
-    $('wBody').innerHTML = '<p>' + esc(t('You were away for {t}.', { t: T.time(r.away) })) + '</p>' +
+    var real = r.real != null ? r.real : r.away, capH = Math.round((r.cap || core.offlineCap()) / 3600);
+    welcomeR = r; adDoubled = false;
+    $('wBody').innerHTML = '<p>' + esc(t('You were away for {t}.', { t: T.time(real) })) + '</p>' +
       '<div class="bigm">+' + esc(money(r.paid)) + '</div>' +
-      '<p>' + esc(t('Your helpers kept the camp going at {p}%.', { p: Math.round(r.eff * 100) })) + '</p>';
+      '<p>' + esc(t('Your helpers kept the camp going at {p}%.', { p: Math.round(r.eff * 100) })) + '</p>' +
+      '<p class="note">' + esc(t('Counted: {t} ({h} h max).', { t: T.time(r.away), h: capH })) + '</p>';
+    $('wAd').hidden = !(window.TycoonAds && TycoonAds.ready && TycoonAds.ready('away') && r.paid > 0);
     $('welcome').hidden = false;
   }
-  $('wOk').addEventListener('click', function () { $('welcome').hidden = true; if (offlineResult) coinShower(offlineResult.paid); offlineResult = null; A.tada(); });
+  $('wAd').addEventListener('click', function () {
+    var r = welcomeR; if (!r || adDoubled || !window.TycoonAds) return;
+    TycoonAds.watch('away', function () {
+      if (adDoubled) return; adDoubled = true;
+      core.grant(r.paid, 'ad'); save();
+      $('wAd').hidden = true;
+      $('wBody').querySelector('.bigm').textContent = '+' + money(r.paid * 2);
+    });
+  });
+  $('wOk').addEventListener('click', function () { $('welcome').hidden = true; $('wAd').hidden = true; if (offlineResult) coinShower(offlineResult.paid); offlineResult = null; welcomeR = null; A.tada(); });
   function openLegacy() {
     var g = core.legacyGain(), s = S();
     if (g < 1) { toast(esc(t('Earn {m} in one camp to plant a Legacy forest', { m: money(D.LEGACY.unit) }))); return; }
@@ -420,7 +644,7 @@
     resetArmed = false; var set = S().set; store.wipe(); core.reset(false); S().set = set; W.resetPeople(); W.snap(); save(); closeSettings(); toast(esc(t('A fresh start')));
   });
   $('sFull').addEventListener('click', function () { var el = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(function () {}); });
-  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; syncSettings(); });
+  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; syncSettings(); });
 
   // ---------------------------------------------------------------- saving and coming back
   document.addEventListener('visibilitychange', function () {
@@ -439,7 +663,8 @@
   function lateGame() {
     // a big running camp, for testing and the preview picture
     var s = S();
-    ['trees1', 'forest', 'workshop', 'cashier', 'hills'].forEach(function (id) { s.pads[id] = { lv: 1, paid: 0 }; });
+    ['trees1', 'forest', 'workshop', 'cashier', 'hills', 'cherry', 'sawyer', 'crafter', 'coffee', 'foreman', 'fork', 'sign'].forEach(function (id) { s.pads[id] = { lv: 1, paid: 0 }; });
+    s.pads.bags = { lv: 3, paid: 0 };
     s.pads.jack1 = { lv: 2, paid: 0 }; s.pads.jack2 = { lv: 1, paid: 0 }; s.pads.jack3 = { lv: 1, paid: 0 }; s.pads.carry = { lv: 3, paid: 0 };
     s.pads.pack = { lv: 6, paid: 0 }; s.pads.axe = { lv: 6, paid: 0 }; s.pads.boots = { lv: 4, paid: 0 }; s.pads.saw = { lv: 6, paid: 0 }; s.pads.shopspd = { lv: 3, paid: 0 }; s.pads.price = { lv: 5, paid: 0 }; s.pads.crew = { lv: 3, paid: 0 };
     s.trees.forEach(function (tr, i) { if (core.treeOn(i)) { tr.st = 0; tr.hp = D.SPECIES[D.TREES[i].sp].hp; } });
@@ -453,7 +678,8 @@
     var perks = {};
     var btns = [
       ['+$1K', function () { core.dev(1e3); }], ['+$1M', function () { core.dev(1e6); }], ['+$1B', function () { core.dev(1e9); }],
-      ['Skip 1h', function () { var r = core.skipTime(3600); showWelcome(r); }], ['Late game', lateGame], ['Boost ×2 60s', function () { core.addBoost('dev', 2, 60); }]
+      ['Skip 1h', function () { var r = core.skipTime(3600); showWelcome(r); }], ['Late game', lateGame],
+      ['Slack', function () { for (var i = 0; i < core.H.length; i++) if (core.slackNow(i)) break; }], ['Boost ×2 60s', function () { core.addBoost('dev', 2, 60); }]
     ];
     ['x2', 'auto', 'speed', 'storage', 'offline', 'tool'].forEach(function (k) { btns.push(['perk ' + k, function (b) { perks[k] = !perks[k]; window.Heartwood.setPerks(perks); b.classList.toggle('on', perks[k]); }]); });
     btns.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x[0]; b.addEventListener('click', function () { x[1](b); }); devEl.appendChild(b); });
@@ -466,7 +692,7 @@
     addBoost: core.addBoost, cashFor: core.cashFor, grant: core.grant, redeem: core.redeem,
     skipTime: function (s) { var r = core.skipTime(s); save(); return r; },
     input: inp, start: startGame,
-    dev: DEV ? { lateGame: lateGame, step: function (n) { for (var i = 0; i < n; i++) core.step(0.1, null); } } : null
+    dev: DEV ? { lateGame: lateGame, showWelcome: showWelcome, slackNow: core.slackNow, step: function (n) { for (var i = 0; i < n; i++) core.step(0.1, null); } } : null
   };
   syncSettings();
   A.setSfx(S().set.sfx); A.setMusic(S().set.mus);
@@ -475,6 +701,8 @@
   if (window.TycoonShop) {
     var shopCore = Object.create(core); shopCore.setPerks = function (p) { var r = window.Heartwood.setPerks(p); save(); return r; };
     TycoonShop.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
+    // rewarded ads (watch a short ad: 2x for 1 hour, free cash, double the welcome-back pay)
+    if (window.TycoonAds) TycoonAds.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
   }
   requestAnimationFrame(frame);
 })();

@@ -84,6 +84,7 @@ h1,h2{font-family:var(--f-d);margin:0;font-weight:700}
 .slab.max{color:var(--rose);animation:maxp .5s infinite alternate;font-size:20px}
 @keyframes maxp{to{transform:translate(-50%,-100%) scale(1.15)}}
 .beacon{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
+.plab .beacon{position:static;transform:none;margin-bottom:4px}
 .beacon i{display:block;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:24px solid var(--sun);filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink));animation:bcn .6s infinite alternate ease-in-out}
 @keyframes bcn{to{transform:translateY(-12px)}}
 .zlab{position:absolute;transform:translate(-50%,-50%);font:700 14px var(--f-d);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;white-space:nowrap;opacity:.95}
@@ -137,6 +138,61 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 #wBody .bigm{font:700 40px var(--f-d);color:var(--leaf-2);text-align:center;margin:6px 0}
 #lgBody .bigm{font:700 34px var(--f-d);color:var(--violet);text-align:center;margin:6px 0}
 
+/* ---- helpers: bubbles over slackers, arrows at the edge, the Crew button and panel, rewarded-ad buttons */
+.hbub{position:absolute;transform:translate(-50%,-100%);font-size:22px;line-height:1;background:#fff;border:3px solid var(--ink);border-radius:14px 14px 14px 4px;padding:3px 6px;box-shadow:0 3px 0 var(--ink);animation:hb 1.2s infinite ease-in-out;pointer-events:none}
+.hbub.break{background:#e9fff0;animation:none;font-size:18px}
+@keyframes hb{50%{transform:translate(-50%,-115%) rotate(-4deg)}}
+.edgeA{position:absolute;width:0;height:0;pointer-events:none}
+.edgeA i{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;background:var(--rose);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.edgeA i::after{content:'';position:absolute;right:-13px;top:9px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid var(--ink)}
+.edgeA span{position:absolute;left:-12px;top:-13px;font-size:20px;line-height:1;animation:hb2 .8s infinite alternate}
+@keyframes hb2{to{transform:scale(1.15)}}
+.crewb{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:12px;border:3px solid var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink);font:700 16px var(--f-d)}
+.crewb small{font:800 12px var(--f-b);background:var(--rose);color:#fff;border-radius:999px;padding:1px 7px;border:2px solid var(--ink)}
+.crewb.alert{animation:glowR 1.2s infinite}
+@keyframes glowR{50%{box-shadow:0 3px 0 var(--ink),0 0 14px 3px rgba(255,93,143,.85)}}
+.crewb:active,.adb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.adb{display:flex;align-items:center;gap:6px;height:38px;padding:0 10px;border-radius:12px;border:3px solid var(--ink);background:linear-gradient(160deg,#7ee8ff,#3f8cff);color:#fff;box-shadow:0 3px 0 var(--ink);font:700 15px var(--f-d);white-space:nowrap}
+.adb .tv{font-size:18px}
+.adb .adt{font:900 10px var(--f-b);background:var(--ink);color:#fff;border-radius:5px;padding:1px 4px;letter-spacing:.06em}
+.adb small[data-ad-left]{font:800 11px var(--f-b);opacity:.92}
+.adb small[data-ad-left]:empty{display:none}
+#hAds{position:absolute;right:calc(10px + var(--sr));top:calc(66px + var(--st));display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.float.wake{color:var(--sun);font-size:26px}
+.card.wide{width:min(520px,100%)}
+#crewTip{font-size:14px;margin-top:0}
+#crewTip.alert{color:#d6336c}
+.cArea h3{font:700 17px var(--f-d);margin:12px 0 6px;color:var(--leaf-2)}
+.cPad{border:2px solid #dfe6f1;border-radius:14px;padding:7px 9px;margin:6px 0;background:#f8fbff}
+.cTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cTop b{flex:1;min-width:120px;font:700 15px var(--f-d)}
+.cLv{font-size:13px;color:var(--ink-2)}
+.cMax{font:700 13px var(--f-d);color:var(--leaf-2)}
+.cBuy{font-size:14px;padding:4px 10px}
+.cBuy.can{background:#d6ffe2}
+.cBuy:disabled{opacity:.5;cursor:default}
+.cHelp{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 2px;color:var(--ink)}
+.cHelp .cIco{width:22px;text-align:center}
+.cHelp .cSt{margin-left:auto;color:var(--ink-2);white-space:nowrap}
+.cHelp.slack .cSt{color:#d6336c}
+#wAd{margin-right:4px}
+.obub{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:3px;font-size:16px;line-height:1;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:2px 6px;box-shadow:0 3px 0 var(--ink);pointer-events:none;white-space:nowrap}
+.obub b{font:700 14px var(--f-d)}
+.wd{display:inline-block;width:11px;height:11px;border-radius:3px;border:2px solid var(--ink);vertical-align:-1px;margin-right:3px}
+.obub .wd.plank{width:20px;height:8px;border-radius:2px;margin:0 1px}
+.slab b{display:block;text-align:center}
+.slab small{display:block;margin:0 auto 3px;width:max-content;font:700 11px var(--f-d);color:var(--ink);-webkit-text-stroke:0;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 6px 1px 3px}
+#labels>div{transition:opacity .15s}
+.plab.far .pr{font-size:13px;padding:0 7px 0 3px;border-width:2px;opacity:.9}
+.plab.far .pr .coinI{width:15px;height:15px;font-size:8px}
+.obub.think{border-style:dashed;background:#f3f6fb;animation:hb 1.4s infinite ease-in-out}
+.obub.think::after{content:'';position:absolute;left:12px;bottom:-12px;width:9px;height:9px;border-radius:50%;background:#f3f6fb;border:2px solid var(--ink)}
+.sring{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.sring.hp i{width:34px;height:34px;background:radial-gradient(circle,#fff 0 46%,transparent 47%),conic-gradient(var(--sun-2) calc(var(--p) * 1%),rgba(255,255,255,.75) 0)}
+.float.timber{color:var(--sun);font-size:38px;-webkit-text-stroke:5px var(--ink);animation:tim 1.3s ease-out forwards}
+@keyframes tim{0%{transform:translate(-50%,-60%) scale(.3) rotate(-12deg)}18%{transform:translate(-50%,-110%) scale(1.3) rotate(4deg)}30%{transform:translate(-50%,-110%) scale(1) rotate(0)}100%{transform:translate(-50%,-190%) scale(1);opacity:0}}
+.sring i{display:block;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle,#fff 0 46%,transparent 47%),conic-gradient(var(--leaf) calc(var(--p) * 1%),rgba(255,255,255,.75) 0);box-shadow:0 3px 0 var(--ink)}
+
 /* phones */
 @media (max-width:720px),(max-height:520px){
   #goal{max-width:calc(100vw - 20px);min-width:0;top:auto;bottom:calc(12px + var(--sb));padding:5px 12px 6px}
@@ -144,6 +200,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
   #toasts{top:calc(70px + var(--st))}
   #keys{bottom:calc(92px + var(--sb))}
   #getCash{bottom:calc(84px + var(--sb))}
+  .crewb,.adb{height:34px;font-size:14px;padding:0 8px}
   #title h1{font-size:42px}
   .card{padding:14px 16px}
 }
@@ -160,7 +217,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
   .plab .pr .coinI{width:16px;height:16px;font-size:8px}
   .zlab{font-size:12px}
 }
-@media (prefers-reduced-motion:reduce){.toast,.float,#cash.pop,#goal.done,.plab.can .pr,.slab.max,.card,#bBoost{animation:none}}
+@media (prefers-reduced-motion:reduce){.hbub,.edgeA span,.crewb.alert,.toast,.float,#cash.pop,#goal.done,.plab.can .pr,.slab.max,.card,#bBoost{animation:none}}
 </style>
 </head>
 <body>
@@ -174,6 +231,8 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
       <div class="chunk" id="cashBox" data-noi18n><span class="coinI">$</span><b id="cash" class="num">$0</b><button class="plus" id="bCashPlus" type="button" hidden title="Get cash" aria-label="Get cash" data-no-ad-refresh>+</button></div>
       <div id="inc" class="num" data-noi18n>$0/s</div>
       <div id="boosts" data-noi18n></div>
+      <button class="adb" data-tycoon-ad="cash" hidden type="button" title="Watch an ad for free cash" aria-label="Watch an ad for free cash" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>Free cash</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
+      <button class="crewb" id="bCrew" type="button" hidden title="Crew (C)" aria-label="Crew" data-no-ad-refresh><span aria-hidden="true">👷</span><span>Crew</span><small id="crewN" hidden data-noi18n></small></button>
     </div>
     <div class="chunk" id="goal" data-noi18n><div id="gTop"><span id="gIco"></span><span id="gTxt"></span></div><div id="gBar"><i></i></div><small id="gSub"></small></div>
     <div id="hTR">
@@ -183,6 +242,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
       <button class="rb" id="bSet" type="button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
       <a class="rb" id="bBack" href="../" title="Back to the Back Room" aria-label="Back to the Back Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     </div>
+    <div id="hAds"><button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x for 1 hour" aria-label="Watch an ad: 2x for 1 hour" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 1 h</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button></div>
     <div id="toasts" data-noi18n></div>
     <div id="keys" hidden><span class="kbonly kc"><span>W</span><span>A</span><span>S</span><span>D</span></span><span class="kbonly">or the arrow keys to walk</span><span class="tonly">Drag anywhere to walk</span></div>
     <button class="bigb sun" id="getCash" type="button" hidden data-no-ad-refresh><span class="coinI">$</span><span>Get cash</span></button>
@@ -197,7 +257,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
       <div class="steps">
         <div><b style="background:#7be38f">🌲</b>Walk up to a tree</div>
         <div><b style="background:#8fd0ff">🪚</b>Take logs to the sawmill</div>
-        <div><b style="background:#ffd23f">🚚</b>Sell the planks</div>
+        <div><b style="background:#ffd23f">🛒</b>Serve customers</div>
         <div><b style="background:#ffb3c9">⭐</b>Build your camp</div>
       </div>
       <p>Your axe swings by itself. Stand on the yellow pads to build things and hire helpers who keep the camp going, even while you're away.</p>
@@ -210,7 +270,16 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
     <div class="card">
       <div class="head"><h2>Welcome back!</h2></div>
       <div id="wBody" data-noi18n></div>
-      <div class="row" style="justify-content:center;margin-top:12px"><button class="bigb" id="wOk" type="button">Collect</button></div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="bigb sun" id="wAd" type="button" hidden data-no-ad-refresh><span aria-hidden="true">📺</span><span>Watch ad: double it</span></button><button class="bigb" id="wOk" type="button">Collect</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="crew" hidden>
+    <div class="card wide">
+      <div class="head"><h2>Your crew</h2><button class="btn" id="crClose" type="button">Close</button></div>
+      <p class="note" id="crewTip" data-noi18n></p>
+      <div id="crewBody" data-noi18n></div>
+      <p class="note">Helpers slack off now and then: walk next to them to wake them up. A coffee stand makes it rarer, and a foreman wakes them for you. Slacking never cuts what you earn while away.</p>
     </div>
   </div>
 
@@ -246,6 +315,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 <script src="../tycoon.js"></script>
 <script src="../wallet.js"></script>
 <script src="../tycoon-shop.js"></script>
+<script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
 <script src="js/core.js"></script>
 <script src="js/models.js"></script>
