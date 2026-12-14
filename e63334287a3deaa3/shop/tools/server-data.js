@@ -91,7 +91,16 @@ function build() {
   if (!TS) throw new Error('tycoon-shop.js did not load');
   if (TS.MPE !== W.MANGOS_PER_EMERALD) throw new Error('tycoon-shop.js MPE ' + TS.MPE + ' is not wallet.js MANGOS_PER_EMERALD ' + W.MANGOS_PER_EMERALD);
   const okId = s => /^[a-z][a-z0-9]{0,15}$/.test(s);
-  const price = (o, where) => { if (!(Number.isInteger(o.em) && o.em >= 1 && o.em <= 1000)) throw new Error('tycoon-shop.js ' + where + ': em must be a whole number of emeralds, 1 to 1000'); return o.em * TS.MPE; };
+  // An item is priced in whole emeralds (em) or whole mangos (mg), never both.
+  const price = (o, where) => {
+    if (o.mg != null) {
+      if (o.em != null) throw new Error('tycoon-shop.js ' + where + ': give em or mg, not both');
+      if (!(Number.isInteger(o.mg) && o.mg >= 1 && o.mg <= 17000)) throw new Error('tycoon-shop.js ' + where + ': mg must be a whole number of mangos, 1 to 17000');
+      return o.mg;
+    }
+    if (!(Number.isInteger(o.em) && o.em >= 1 && o.em <= 1000)) throw new Error('tycoon-shop.js ' + where + ': em must be a whole number of emeralds, 1 to 1000');
+    return o.em * TS.MPE;
+  };
   const tycoon = { GAMES: {}, PASSES: {}, PRODUCTS: {} };
   Object.keys(TS.GAMES).forEach(g => {
     if (!okId(g)) throw new Error('tycoon-shop.js: bad game id ' + g);
