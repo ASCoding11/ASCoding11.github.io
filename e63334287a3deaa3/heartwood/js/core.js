@@ -9,8 +9,14 @@
  *   the market         planks and furniture are sold; the money lands on the counter
  *   the cash zone      the counter's money goes into your cash
  *   a pad              your cash runs into it; full, it builds what it names (or levels it up)
- * Helpers (hired on pads) do the same jobs on their own: lumberjacks chop and carry logs to the sawmill, carriers move
- * planks and furniture on, a cashier banks the counter. They are what earns while you are away.
+ * Helpers (each one bought on a pad, at a price that climbs with every hire) do the same jobs on their own: lumberjacks
+ * chop and carry logs to the sawmill, a sawyer and a carpenter run the machines faster and make what comes out worth
+ * more, carriers and forklift drivers move planks and furniture on, a cashier banks the counter, a foreman wakes up
+ * slackers. They are what earns while you are away.
+ * SLACKING (data.js D.SLACK): now and then a helper stops to nap, play on their phone or lean on their axe, and their
+ * work stops until you walk up to them (they hurry at x2 for a few seconds) or they get up by themselves. A Coffee stand
+ * makes it rarer and turns some of it into short coffee breaks; a foreman wakes slackers for you. Slacking only happens
+ * while you play: away earnings and skipTime count every helper as working.
  * Everything runs on a fixed 0.1 s step (game.js uses Tycoon.stepper), so it is the same at any frame rate.
  * Things that happen are pushed to core.ev ({ e: 'fell', ... }) for the drawing and the sound, which empty it.
  *
@@ -21,7 +27,7 @@
  * SHOP HOOKS (tycoon-shop.js):
  *   setPerks({x2, auto, speed, storage, offline, tool})  not saved; set on each load. x2: sales x2. auto: the counter
  *       banks itself and output piles fly to you from further away. speed: helpers, machines and your axe 1.5x, your
- *       boots 1.2x. storage: your stack, helpers' loads and every pile x2. offline: away pay at 100% for up to 48 h.
+ *       boots 1.2x. storage: your stack, helpers' loads and every pile x2. offline: away pay at 100% for up to 6 h (else 50% for up to 3 h).
  *       tool: the Golden Axe, hits x2.
  *   addBoost(id, mult, seconds)   a timed sales boost (saved, ticks in real time and while away; same id extends).
  *   cashFor(seconds)              seconds x max(real income/s, 0.5 + lifetime earnings / 3000).
@@ -39,12 +45,15 @@
   function dist(ax, az, bx, bz) { var dx = ax - bx, dz = az - bz; return Math.sqrt(dx * dx + dz * dz); }
   var PAD = {}; D.PADS.forEach(function (p) { PAD[p.id] = p; });
   var AREA = {}; D.AREAS.forEach(function (a) { AREA[a.id] = a; });
+  // the wood an item is made of, from its value: the dearest wood whose log value is not above it
+  function spOf(v) { var w = D.WOODS[0]; for (var i = 0; i < D.WOODS.length; i++) if (D.SPECIES[D.WOODS[i]].v <= v * 1.0001) w = D.WOODS[i]; return w; }
 
   function makeCore() {
     var core = { D: D, T: T, DT: DT, PAD: PAD, AREA: AREA };
     var S, H = [], ev = [], perks = { x2: false, auto: false, speed: false, storage: false, offline: false, tool: false };
     var offlineMode = false, offTally = 0, offBase = 0, revBuckets = [], revAcc = 0, revT = 0, autoT = 0;
     core.ev = ev;
+    core.spOf = spOf;
     core.H = H;
 
     // ------------------------------------------------------------------ state
@@ -54,8 +63,9 @@
         p: { x: D.PLAYER.start[0], z: D.PLAYER.start[1], vx: 0, vz: 0, fx: 0, fz: 1, stack: [], sw: 0, xt: 0, pad: '', padT: 0, chop: -1 },
         trees: D.TREES.map(function (t) { return { st: 0, hp: D.SPECIES[t.sp].hp, left: 0, t: 0 }; }),
         pads: {}, sts: {}, boosts: {},
-        stats: { sold: 0, felled: 0, logs: 0, pads: 0, banked: 0 },
-        tut: 0, lastSeen: 0, redeemed: [], playTime: 0,
+        stats: { sold: 0, felled: 0, logs: 0, pads: 0, banked: 0, woken: 0, served: 0 },
+        tut: 0, lastSeen: 0, redeemed: [], playTime: 0, tips: 0,
+        mk: { stock: [], n: 0, line: D.SHOP.start, t: 0, sv: 0 },
         set: { q: '', sfx: 0.8, mus: 0.45, sci: false }
       };
       for (var k in D.STATIONS) s.sts[k] = { inq: [], out: [], t: 0 };
@@ -64,9 +74,9 @@
     core.reset = function (keepLegacy) {
       var old = S;
       S = fresh();
-      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'set', 'redeemed', 'boosts', 'playTime', 'tut'].forEach(function (k) { S[k] = old[k]; });
+      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips'].forEach(function (k) { S[k] = old[k]; });
       core.S = S;
-      H.length = 0; syncHelpers(true);
+      H.length = 0; syncHelpers(true); lineUp();
       return S;
     };
 
@@ -83,8 +93,8 @@
     core.load = function (o) {
       var f = fresh();
       if (!o || typeof o !== 'object') { core.reset(false); return false; }
-      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'tut', 'lastSeen', 'playTime'].forEach(function (k) { f[k] = num(o[k], f[k]); });
-      f.legacy = Math.floor(f.legacy); f.tut = Math.floor(f.tut);
+      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'tut', 'lastSeen', 'playTime', 'tips'].forEach(function (k) { f[k] = num(o[k], f[k]); });
+      f.legacy = Math.floor(f.legacy); f.tut = Math.floor(f.tut); f.tips = Math.floor(f.tips) & 255;
       if (o.stats && typeof o.stats === 'object') for (var j in f.stats) f.stats[j] = num(o.stats[j], 0);
       if (o.set && typeof o.set === 'object') { f.set.q = /^(low|medium|high)$/.test(o.set.q) ? o.set.q : ''; f.set.sfx = Math.min(1, num(o.set.sfx, 0.8)); f.set.mus = Math.min(1, num(o.set.mus, 0.45)); f.set.sci = !!o.set.sci; }
       if (o.boosts && typeof o.boosts === 'object') for (var b in o.boosts) { var x = o.boosts[b]; if (x && num(x.t, 0) > 0 && num(x.mult, 0) > 0) f.boosts[b] = { mult: x.mult, t: x.t }; }
@@ -114,16 +124,21 @@
         f.sts[k] = { inq: items((so.inq || []).map(function (v) { return [sd.from, v]; }), stCap(k)).map(function (it) { return it[1]; }),
                      out: items((so.out || []).map(function (v) { return [sd.to, v]; }), stOutCap(k)).map(function (it) { return it[1]; }), t: 0 };
       }
-      H.length = 0; syncHelpers(true);
+      if (o.mk && typeof o.mk === 'object') {
+        f.mk.n = Math.max(0, Math.floor(num(o.mk.n, 0))); f.mk.line = Math.max(0, Math.min(D.SHOP.lineMax, Math.floor(num(o.mk.line, D.SHOP.start))));
+        f.mk.sv = Math.max(0, Math.min(0.99, num(o.mk.sv, 0))); f.mk.stock = items(o.mk.stock, D.SHOP.stock * 2);
+      }
+      H.length = 0; syncHelpers(true); lineUp();
       return true;
     };
     core.save = function () {
       var o = {};
-      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'tut', 'lastSeen', 'playTime', 'stats', 'set', 'boosts', 'redeemed'].forEach(function (k) { o[k] = S[k]; });
+      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed'].forEach(function (k) { o[k] = S[k]; });
       o.p = { x: +S.p.x.toFixed(2), z: +S.p.z.toFixed(2), stack: S.p.stack.map(function (it) { return [it[0], it[1]]; }) };
       o.trees = S.trees.map(function (t) { return [t.st, +t.hp.toFixed(2), t.left, +t.t.toFixed(1)]; });
       o.pads = {}; D.PADS.forEach(function (p) { var v = S.pads[p.id]; if (v) o.pads[p.id] = [v.lv, v.paid]; });
       o.sts = {}; for (var k in S.sts) o.sts[k] = { inq: S.sts[k].inq.slice(), out: S.sts[k].out.slice() };
+      o.mk = { stock: S.mk.stock.map(function (it) { return [it[0], it[1]]; }), n: S.mk.n, line: C.length, sv: +S.mk.sv.toFixed(2) };
       return JSON.parse(JSON.stringify(o));
     };
 
@@ -144,13 +159,18 @@
     function stackCap() { return (D.PLAYER.cap + D.PLAYER.capPer * padLv('pack')) * storeMult(); }
     function stCap(k) { return D.STATIONS[k].cap * storeMult(); }
     function stOutCap(k) { return D.STATIONS[k].outCap * storeMult(); }
-    function stRate(k) { var sd = D.STATIONS[k]; return (1 + D.UPG.spd * padLv(sd.spd)) * spdPerk() / sd.t; }   // items a second
+    function stRate(k) { var sd = D.STATIONS[k]; return (1 + D.UPG.spd * padLv(sd.spd)) * spdPerk() * (opWorking(k) ? D.OP.speed : 1) / sd.t; }   // items a second
     function moveSpeed() { return D.PLAYER.speed * (1 + D.PLAYER.bootsPer * padLv('boots')) * (perks.speed ? 1.2 : 1); }
     function dmg() { return D.PLAYER.dmg * Math.pow(D.PLAYER.axeMult, padLv('axe')) * (perks.tool ? 2 : 1); }
     function swingTime() { return D.PLAYER.swing / spdPerk(); }
     function crewLv() { return padLv('crew'); }
     function helperSpeed() { return D.HELPER.speed * (1 + D.HELPER.crewSpeed * crewLv()) * spdPerk(); }
-    function helperCap() { return (D.HELPER.cap + crewLv()) * storeMult(); }
+    function helperCap() { return (D.HELPER.cap + crewLv() + D.HELPER.bagsPer * padLv('bags')) * storeMult(); }
+    // a helper who is slacking right now (never while away: away pay counts everyone as working)
+    function slacking(h) { return !offlineMode && h.slack > 0; }
+    function hurry(h) { return !offlineMode && h.burst > 0 ? D.SLACK.burstMult : 1; }
+    function opWorking(k) { for (var i = 0; i < H.length; i++) { var h = H[i]; if (h.role === 'op' && h.st === k) return !!h.at && !slacking(h); } return false; }
+    core.opWorking = opWorking; core.slacking = slacking;
     function legacyMult() { return 1 + D.LEGACY.per * S.legacy; }
     function paidMult() { var m = 1; for (var k in S.boosts) m *= S.boosts[k].mult; return m; }
     function priceMult() { return (1 + D.UPG.price * padLv('price')) * legacyMult() * (perks.x2 ? 2 : 1); }
@@ -220,20 +240,42 @@
     }
 
     // ------------------------------------------------------------------ helpers (hired on pads)
-    function spawnAt(role, grove) {
-      if (role === 'jack') { var g = D.PADS.filter(function (p) { return p.kind === 'jack' && p.grove === grove; })[0]; return [g.x, g.z]; }
-      if (role === 'cashier') return D.SPOTS.cashier.slice();
+    function spawnAt(w) {
+      if (w.role === 'jack') { var g = D.PADS.filter(function (p) { return p.kind === 'jack' && p.grove === w.grove; })[0]; return [g.x, g.z]; }
+      if (w.role === 'cashier') return D.SPOTS.cashier.slice();
+      if (w.pad) return [PAD[w.pad].x, PAD[w.pad].z];
       return [PAD.carry.x, PAD.carry.z];
     }
+    // the same "random" every time for the same helper and slack number, without touching the save (no randomness in
+    // the economy: the same play gives the same camp)
+    function hrand(h, salt) {
+      var str = h.role + h.grove + h.st0 + h.n + ':' + h.k + ':' + salt, a = 2166136261;
+      for (var i = 0; i < str.length; i++) { a ^= str.charCodeAt(i); a = Math.imul(a, 16777619); }
+      a ^= a >>> 13; a = Math.imul(a, 0x5bd1e995); a ^= a >>> 15;
+      return (a >>> 0) / 4294967296;
+    }
+    // gentle: with one or two helpers each slacks every 1–2 minutes; a bigger crew spreads it out so the camp as a
+    // whole sees about one slacker every half minute to a minute, never a constant stream
+    function slackEvery() {
+      var n = 0; for (var i = 0; i < H.length; i++) if (H[i].role !== 'boss') n++;
+      return (1 + padLv('coffee')) * (perks.speed ? 2 : 1) * Math.max(1, n / 2);
+    }
+    function nextSlack(h, first) { var r = first ? D.SLACK.first : D.SLACK.every; return (r[0] + (r[1] - r[0]) * hrand(h, 'every')) * slackEvery(); }
     function syncHelpers(quiet) {
       var want = [];
       D.PADS.forEach(function (p) { if (p.kind === 'jack') for (var i = 0; i < padLv(p.id); i++) want.push({ role: 'jack', grove: p.grove, n: i }); });
+      if (padDone('sawyer')) want.push({ role: 'op', st: 'saw', n: 0, pad: 'sawyer' });
+      if (padDone('crafter')) want.push({ role: 'op', st: 'shop', n: 0, pad: 'crafter' });
       for (var c = 0; c < padLv('carry'); c++) want.push({ role: 'carry', n: c });
+      for (c = 0; c < padLv('fork'); c++) want.push({ role: 'fork', n: c, pad: 'fork' });
       if (padDone('cashier')) want.push({ role: 'cashier', n: 0 });
+      for (c = 0; c < padLv('foreman'); c++) want.push({ role: 'boss', n: c, pad: 'foreman' });
       want.forEach(function (w) {
-        for (var i = 0; i < H.length; i++) if (H[i].role === w.role && H[i].grove === (w.grove || '') && H[i].n === w.n) return;
-        var at = spawnAt(w.role, w.grove);
-        var h = { role: w.role, grove: w.grove || '', n: w.n, x: at[0] + (w.n ? 0.8 : 0), z: at[1], fx: 0, fz: 1, st: 'find', tgt: -1, t: 0, carry: [], sw: 0, moving: false };
+        for (var i = 0; i < H.length; i++) if (H[i].role === w.role && H[i].grove === (w.grove || '') && H[i].st0 === (w.st || '') && H[i].n === w.n) return;
+        var at = spawnAt(w);
+        var h = { role: w.role, grove: w.grove || '', st0: w.st || '', n: w.n, x: at[0] + (w.n ? 0.8 : 0), z: at[1], fx: 0, fz: 1, st: w.st || 'find', tgt: -1, t: 0, carry: [], sw: 0, moving: false,
+          k: 0, slack: 0, mode: '', burst: 0, slackT: 0, at: false };
+        h.slackT = nextSlack(h, true);
         H.push(h);
         if (!quiet) ev.push({ e: 'hire', h: H.length - 1, role: w.role });
       });
@@ -242,7 +284,7 @@
     // ------------------------------------------------------------------ trees
     function fell(i, by) {
       var tr = S.trees[i], sp = D.SPECIES[D.TREES[i].sp];
-      tr.st = 1; tr.hp = 0; tr.left = sp.logs; tr.t = 0.45;   // the logs can be picked up once it has fallen
+      tr.st = 1; tr.hp = 0; tr.left = sp.logs; tr.t = 0.85;   // the logs can be picked up once it has fallen, bounced and popped
       S.stats.felled++;
       ev.push({ e: 'fell', tree: i, by: by });
     }
@@ -273,22 +315,24 @@
     function stepStations(dt) {
       for (var k in D.STATIONS) {
         if (!stOpen(k)) continue;
-        var s = S.sts[k], per = 1 / stRate(k);
+        var s = S.sts[k], base = 1 / stRate(k), per = base * (s.inq.length ? D.SPECIES[spOf(s.inq[0])].saw : 1);
         if (!s.inq.length || s.out.length >= stOutCap(k)) { s.t = Math.min(s.t, per); continue; }
         s.t += dt;
+        var vm = opWorking(k) ? D.OP.value : 1;
         while (s.t >= per && s.inq.length && s.out.length < stOutCap(k)) {
-          s.t -= per; s.out.push(s.inq.shift());
+          s.t -= per; s.out.push(s.inq.shift() * vm);
+          per = base * (s.inq.length ? D.SPECIES[spOf(s.inq[0])].saw : 1);
           if (!offlineMode) ev.push({ e: 'proc', st: k });
         }
       }
     }
-    function sell(it, who) {
+    function sell(it, who, info) {
       var v = saleValue(it);
       if (offlineMode) { offTally += v; offBase += v / paidMult(); }
       else S.counter += v;
       S.run += v; S.life += v; S.stats.sold++;
       revAcc += v;
-      if (!offlineMode) ev.push({ e: 'sell', v: v, k: it[0], who: who });
+      if (!offlineMode) { var e = { e: 'sell', v: v, k: it[0], who: who }; e.sp = spOf(it[1]); if (info) { e.c = info.c; e.from = info.from; e.n = info.n; } ev.push(e); }
       return v;
     }
     function bank(by) {
@@ -297,6 +341,97 @@
       if (!offlineMode) ev.push({ e: 'bank', v: v, by: by });
       return v;
     }
+    // ------------------------------------------------------------------ the counter: a line of customers (see D.SHOP)
+    // C: the customers in line, front first: { id, k (what they want), q (how many), x, z, ok (reached their place),
+    // wait }. Not saved beyond how many there are (S.mk.line); each one's order comes from their number (S.mk.n), so a
+    // reloaded line is the same people wanting the same things.
+    var C = [];
+    core.C = C;
+    function extraAreas() { var n = 0; D.AREAS.forEach(function (a) { if (a.pad && areaOpen(a.id)) n++; }); return n; }
+    function lineMax() { return Math.min(D.SHOP.lineMax, D.SHOP.line + padLv('sign') + extraAreas()); }
+    function arriveEvery() { return D.SHOP.every / ((1 + D.SHOP.signPer * padLv('sign')) * (1 + D.SHOP.adsPer * padLv('ads')) * (1 + D.SHOP.areaPer * extraAreas())); }
+    function orderMult() { return (1 + D.SHOP.areaOrder * extraAreas()) * (1 + D.SHOP.adsOrder * padLv('ads')); }
+    function serveTime(who) {
+      var t = Math.pow(D.SHOP.tillPer, padLv('till')) / spdPerk();
+      if (who < 0) return D.SHOP.serve * t;
+      return D.SHOP.cashServe * t / (1 + D.HELPER.crewSpeed * crewLv()) / hurry(H[who]);
+    }
+    function crand(id, salt) { var a = 2166136261, str = 'c' + id + salt; for (var i = 0; i < str.length; i++) { a ^= str.charCodeAt(i); a = Math.imul(a, 16777619); } a ^= a >>> 13; a = Math.imul(a, 0x5bd1e995); a ^= a >>> 15; return (a >>> 0) / 4294967296; }
+    // the woods you can grow right now; customers ask for one of them (the fancier, the rarer the ask)
+    function woodsOn() { var o = []; D.WOODS.forEach(function (w) { for (var i = 0; i < D.TREES.length; i++) if (D.TREES[i].sp === w && treeOn(i)) { o.push(w); return; } }); return o.length ? o : [D.WOODS[0]]; }
+    function pickWood(id) {
+      var ws = woodsOn(), tot = 0, i; for (i = 0; i < ws.length; i++) tot += 1 / (1 + i * 0.5);
+      var r = crand(id, 'w') * tot; for (i = 0; i < ws.length; i++) { r -= 1 / (1 + i * 0.5); if (r <= 0) return ws[i]; }
+      return ws[ws.length - 1];
+    }
+    function customer(id, slot) {
+      var furn = stOpen('shop') && crand(id, 'k') < D.SHOP.furnShare, r = furn ? D.SHOP.furn : D.SHOP.plank;
+      var q = Math.max(1, Math.round((r[0] + (r[1] - r[0]) * crand(id, 'q')) * orderMult()));
+      var at = slot == null ? D.SHOP.spawn : D.SHOP.slots[slot];
+      return { id: id, k: furn ? 'furn' : 'plank', sp: pickWood(id), any: false, q: q, x: at[0] + (slot == null ? (crand(id, 'x') - 0.5) * 3 : 0), z: at[1], ok: slot != null, wait: 0, look: Math.floor(crand(id, 'l') * 1e6) };
+    }
+    // (re)build the line from the save: the last S.mk.line customers, standing in their places
+    function lineUp() {
+      C.length = 0;
+      var n = Math.min(S.mk.line, D.SHOP.lineMax), first = Math.max(0, S.mk.n - n);
+      if (S.mk.n < n) S.mk.n = n;
+      for (var i = 0; i < n; i++) C.push(customer(first + i, i));
+    }
+    function stockCap() { return D.SHOP.stock * storeMult(); }
+    function fits(it, k, sp) { return it[0] === k && (!sp || spOf(it[1]) === sp); }
+    function countKind(list, k, sp) { var n = 0; for (var i = 0; i < list.length; i++) if (fits(list[i], k, sp)) n++; return n; }
+    function findTop(list, k, sp) { for (var i = list.length - 1; i >= 0; i--) if (fits(list[i], k, sp)) return i; return -1; }
+    // what the server can hand over of kind k (of wood sp, or any wood): your stack (when you serve) and the stock shelf
+    function haveFor(k, who, sp) { return (who < 0 ? countKind(S.p.stack, k, sp) : 0) + countKind(S.mk.stock, k, sp); }
+    function wantSp(f) { return f.any ? null : f.sp; }
+    // who serves right now: you on the Sell spot, else a cashier at their post (not slacking); -2 = nobody
+    function server() {
+      if (!offlineMode && inZone(S.p, D.MARKET.sell)) return -1;
+      for (var i = 0; i < H.length; i++) { var h = H[i]; if (h.role === 'cashier' && h.at && !slacking(h)) return i; }
+      return -2;
+    }
+    function stepShop(dt) {
+      var mk = S.mk, sp = D.SHOP.walk;
+      // arrivals
+      if (C.length < lineMax()) {
+        mk.t += dt;
+        if (mk.t >= arriveEvery()) { mk.t = 0; C.push(customer(mk.n++)); if (!offlineMode) ev.push({ e: 'arrive', c: C[C.length - 1].id }); }
+      } else mk.t = Math.min(mk.t, arriveEvery());
+      // everyone walks up to their place in line
+      for (var i = 0; i < C.length; i++) {
+        var c = C[i], to = D.SHOP.slots[i], dx = to[0] - c.x, dz = to[1] - c.z, d = Math.sqrt(dx * dx + dz * dz);
+        if (d <= sp * dt) { c.x = to[0]; c.z = to[1]; c.ok = true; } else { c.x += dx / d * sp * dt; c.z += dz / d * sp * dt; if (i === 0) c.ok = false; }
+      }
+      var f = C[0], who = server();
+      if (!f || !f.ok || who === -2) return;
+      var have = haveFor(f.k, who, wantSp(f));
+      if (!have) {
+        // nothing they want: they wait (a thought bubble shows what); after a moment they settle for another wood,
+        // after a while longer for the other thing
+        f.wait += dt;
+        var other = f.k === 'furn' ? 'plank' : 'furn';
+        if (!f.any && f.wait > D.SHOP.woodWait && haveFor(f.k, who, null)) { f.any = true; f.wait = 0; return; }
+        if (f.wait > D.SHOP.patience && haveFor(other, who, null)) { f.any = true; var r = other === 'furn' ? D.SHOP.furn : D.SHOP.plank; f.k = other; f.q = Math.max(1, Math.round((r[0] + (r[1] - r[0]) * crand(f.id, 'q')) * orderMult())); f.wait = 0; }
+        return;
+      }
+      mk.sv += dt / serveTime(who);
+      if (mk.sv < 1) return;
+      mk.sv = 0;
+      var n = Math.min(f.q, have), v = 0, got = 0;
+      for (var j = 0; j < n; j++) {
+        var it = null, from = 'stock';
+        if (who < 0) { var si = findTop(S.p.stack, f.k, wantSp(f)); if (si >= 0) { it = S.p.stack.splice(si, 1)[0]; from = 'stack'; } }
+        if (!it) { var ki = findTop(mk.stock, f.k, wantSp(f)); if (ki >= 0) it = mk.stock.splice(ki, 1)[0]; }
+        if (!it) break;
+        v += sell(it, who, { c: f.id, from: from, n: got++ });
+      }
+      C.shift(); S.stats.served++;
+      if (who < 0 && S.tut === 3) S.tut = 4;
+      if (!offlineMode) ev.push({ e: 'served', c: f.id, k: f.k, sp: f.sp, n: got, v: v, by: who, x: f.x, z: f.z, look: f.look });
+    }
+    core.lineMax = lineMax; core.arriveEvery = arriveEvery; core.orderMax = orderMult; core.serveTime = serveTime; core.stockCap = stockCap; core.server = server;
+    core.shopNeed = function () { var f = C[0]; if (!f) return null; var w = server(); return { k: f.k, sp: f.sp, any: f.any, q: f.q, ok: f.ok, have: haveFor(f.k, w === -2 ? -1 : w, wantSp(f)), who: w, sv: S.mk.sv }; };
+
     // the first item in a stack (from the top) that a place accepts
     function topIndex(stack, kinds) { for (var i = stack.length - 1; i >= 0; i--) if (kinds.indexOf(stack[i][0]) >= 0) return i; return -1; }
     function dropInto(k, it) { var s = S.sts[k]; if (s.inq.length >= stCap(k)) return false; s.inq.push(it[1]); return true; }
@@ -373,7 +508,7 @@
             busy = true;
             while (P.xt >= xfer && ii >= 0 && S.sts[z.st].inq.length < stCap(z.st)) {
               P.xt -= xfer; var it = P.stack.splice(ii, 1)[0]; dropInto(z.st, it);
-              ev.push({ e: 'drop', st: z.st, k: it[0], who: -1 }); ii = topIndex(P.stack, [D.STATIONS[z.st].from]);
+              ev.push({ e: 'drop', st: z.st, k: it[0], sp: spOf(it[1]), who: -1 }); ii = topIndex(P.stack, [D.STATIONS[z.st].from]);
               if (S.tut === 1) S.tut = 2;
             }
           }
@@ -382,19 +517,13 @@
             busy = true;
             while (P.xt >= xfer && S.sts[z.st].out.length && P.stack.length < cap) {
               P.xt -= xfer; P.stack.push([D.STATIONS[z.st].to, S.sts[z.st].out.pop()]);
-              ev.push({ e: 'take', from: z.st, k: D.STATIONS[z.st].to, who: -1 });
+              ev.push({ e: 'take', from: z.st, k: D.STATIONS[z.st].to, sp: spOf(P.stack[P.stack.length - 1][1]), who: -1 });
               if (S.tut === 2) S.tut = 3;
             }
           }
         } else if (z.kind === 'sell') {
-          var si = topIndex(P.stack, D.MARKET.take);
-          if (si >= 0) {
-            busy = true;
-            while (P.xt >= xfer && si >= 0) {
-              P.xt -= xfer; sell(P.stack.splice(si, 1)[0], -1); si = topIndex(P.stack, D.MARKET.take);
-              if (S.tut === 3) S.tut = 4;
-            }
-          }
+          // serving the line happens in stepShop; standing here keeps you busy while someone is waiting
+          if (C.length) busy = true;
         } else if (z.kind === 'cash' && S.counter > 0) {
           busy = true; bank('you');
           if (S.tut === 4) S.tut = 5;
@@ -407,7 +536,7 @@
           var o = D.STATIONS[sk].out;
           if (dist(P.x, P.z, o[0], o[1]) < 6) {
             busy = true;
-            while (P.xt >= xfer && S.sts[sk].out.length && P.stack.length < cap) { P.xt -= xfer; P.stack.push([D.STATIONS[sk].to, S.sts[sk].out.pop()]); ev.push({ e: 'take', from: sk, k: D.STATIONS[sk].to, who: -1, far: true }); }
+            while (P.xt >= xfer && S.sts[sk].out.length && P.stack.length < cap) { P.xt -= xfer; P.stack.push([D.STATIONS[sk].to, S.sts[sk].out.pop()]); ev.push({ e: 'take', from: sk, k: D.STATIONS[sk].to, sp: spOf(P.stack[P.stack.length - 1][1]), who: -1, far: true }); }
             break;
           }
         }
@@ -445,7 +574,7 @@
     }
     function unlocked(p) {
       ev.push({ e: 'unlock', pad: p.id, lv: padLv(p.id) });
-      if (p.kind === 'trees' || p.kind === 'area') {
+      if (p.kind === 'trees' || p.kind === 'wood' || p.kind === 'area') {
         var area = p.kind === 'area' ? p.area : null, n = 0;
         D.TREES.forEach(function (t, i) {
           if ((area && t.a === area && !t.req) || (!area && t.req === p.id)) { S.trees[i] = { st: 2, hp: 0, left: 0, t: 0.3 + 0.15 * n++ }; }
@@ -457,7 +586,7 @@
 
     // ------------------------------------------------------------------ helpers' work
     function stepJack(h, dt, i) {
-      var sp = helperSpeed(), cap = helperCap(), tr, t;
+      var sp = helperSpeed() * hurry(h), cap = helperCap(), tr, t;
       h.moving = false; h.t -= dt;
       if (h.st === 'find') {
         // a stump with logs left first, then the nearest tree nobody else is on
@@ -491,7 +620,7 @@
       if (h.st === 'chop') {
         tr = S.trees[h.tgt];
         if (tr.st !== 0) { h.st = tr.st === 1 && tr.left > 0 ? 'take' : 'find'; return; }
-        var rate = spdPerk() * (1 + D.HELPER.crewSpeed * crewLv());
+        var rate = spdPerk() * (1 + D.HELPER.crewSpeed * crewLv()) * hurry(h);
         h.sw += dt * rate; h.ct -= dt * rate;
         if (h.sw >= 0.5) { h.sw -= 0.5; if (!offlineMode) ev.push({ e: 'hit', tree: h.tgt, who: i, soft: true }); }
         if (h.ct <= 0) { fell(h.tgt, i); h.st = 'take'; h.t = 0.45; }
@@ -514,7 +643,7 @@
         if (moveToward(h, to[0] - 0.4, to[1] - 0.2, sp, dt)) {
           if (h.t > 0) return;
           if (!h.carry.length) { h.st = 'find'; return; }
-          if (dropInto('saw', h.carry[h.carry.length - 1])) { var it = h.carry.pop(); h.t = 0.12; if (!offlineMode) ev.push({ e: 'drop', st: 'saw', k: it[0], who: i }); }
+          if (dropInto('saw', h.carry[h.carry.length - 1])) { var it = h.carry.pop(); h.t = 0.12; if (!offlineMode) ev.push({ e: 'drop', st: 'saw', k: it[0], sp: spOf(it[1]), who: i }); }
           else h.t = 0.4;
         }
       }
@@ -529,14 +658,14 @@
       return jobs[0] || null;
     }
     function stepCarrier(h, dt, i) {
-      var sp = helperSpeed(), cap = helperCap();
+      var fork = h.role === 'fork', sp = helperSpeed() * hurry(h) * (fork ? D.HELPER.forkSpeed : 1), cap = helperCap() * (fork ? D.HELPER.forkCap : 1);
       h.moving = false; h.t -= dt;
       if (h.st === 'find' || h.st === 'wait') {
         if (h.carry.length) { h.st = 'deliver'; if (!h.job) h.job = { to: h.carry[0][0] === 'log' ? 'saw' : 'sell' }; }
         else {
           var j = carrierJob();
           if (j) { h.job = j; h.st = 'go'; }
-          else { moveToward(h, D.SPOTS.carrierIdle[0] + h.n * 1.2, D.SPOTS.carrierIdle[1], sp, dt); h.st = 'wait'; return; }
+          else { var idle = fork ? D.SPOTS.forkIdle : D.SPOTS.carrierIdle; moveToward(h, idle[0] + h.n * 1.2, idle[1], sp, dt); h.st = 'wait'; return; }
         }
       }
       if (h.st === 'go') {
@@ -544,7 +673,7 @@
         if (moveToward(h, o[0] + 0.3 * h.n, o[1] + 0.5, sp, dt)) {
           if (h.t > 0) return;
           var s = S.sts[h.job.from];
-          if (s.out.length && h.carry.length < cap) { h.carry.push([D.STATIONS[h.job.from].to, s.out.pop()]); h.t = 0.1; if (!offlineMode) ev.push({ e: 'take', from: h.job.from, k: D.STATIONS[h.job.from].to, who: i }); }
+          if (s.out.length && h.carry.length < cap) { h.carry.push([D.STATIONS[h.job.from].to, s.out.pop()]); h.t = 0.1; if (!offlineMode) ev.push({ e: 'take', from: h.job.from, k: D.STATIONS[h.job.from].to, sp: spOf(h.carry[h.carry.length - 1][1]), who: i }); }
           else if (h.carry.length) h.st = 'deliver';
           else h.st = 'find';
         }
@@ -558,26 +687,124 @@
         if (moveToward(h, pt[0] + 0.3 * h.n, pt[1] - 0.4, sp, dt)) {
           if (h.t > 0) return;
           var it = h.carry[h.carry.length - 1];
-          if (to === 'sell') { h.carry.pop(); sell(it, i); h.t = 0.1; }
-          else if (dropInto(to, it)) { h.carry.pop(); h.t = 0.1; if (!offlineMode) ev.push({ e: 'drop', st: to, k: it[0], who: i }); }
+          if (to === 'sell') { if (S.mk.stock.length < stockCap()) { h.carry.pop(); S.mk.stock.push(it); h.t = 0.1; h.full = false; if (!offlineMode) ev.push({ e: 'stock', k: it[0], sp: spOf(it[1]), who: i }); } else { h.t = 0.5; h.full = true; } }
+          else if (dropInto(to, it)) { h.carry.pop(); h.t = 0.1; if (!offlineMode) ev.push({ e: 'drop', st: to, k: it[0], sp: spOf(it[1]), who: i }); }
           else { h.job = { to: 'sell' }; }
         }
       }
     }
     function stepCashier(h, dt, i) {
       h.moving = false;
-      moveToward(h, D.SPOTS.cashier[0], D.SPOTS.cashier[1], helperSpeed(), dt);
+      h.at = moveToward(h, D.SPOTS.cashier[0], D.SPOTS.cashier[1], helperSpeed() * hurry(h), dt);
+      if (h.at) { h.fx = -1; h.fz = 0; }
       h.t -= dt;
       if (h.t <= 0) { h.t = 0.8; if (S.counter > 0) bank(i); }
+    }
+    // the sawyer / carpenter: walks to their machine and works it (see opWorking)
+    function opSpot(h) { var sd = D.STATIONS[h.st]; return [(sd.in[0] + sd.out[0]) / 2, sd.in[1] + 0.1]; }
+    function stepOp(h, dt) {
+      h.moving = false;
+      if (!stOpen(h.st)) { h.at = false; return; }
+      var sp = opSpot(h);
+      h.at = moveToward(h, sp[0], sp[1], helperSpeed() * hurry(h), dt);
+      if (h.at) { h.fx = 0; h.fz = -1; h.sw = (h.sw + dt * 1.6) % 1; }
+    }
+    // the foreman: walks to the nearest slacker and wakes them
+    function stepBoss(h, dt, i) {
+      h.moving = false;
+      var best = -1, bd = 1e9;
+      for (var j = 0; j < H.length; j++) {
+        var o = H[j]; if (o === h || !slacking(o) || o.mode === 'break') continue;
+        var taken = false; for (var q = 0; q < H.length; q++) if (H[q] !== h && H[q].role === 'boss' && H[q].tgt === j) taken = true;
+        if (taken) continue;
+        var d = dist(h.x, h.z, o.x, o.z); if (d < bd) { bd = d; best = j; }
+      }
+      h.tgt = best;
+      var sp = D.HELPER.bossSpeed * (1 + D.HELPER.crewSpeed * crewLv()) * spdPerk();
+      if (best >= 0) {
+        var t = H[best];
+        if (dist(h.x, h.z, t.x, t.z) <= 1.2) { wake(t, best, 'boss'); h.tgt = -1; h.st = 'shout'; h.t = 0.8; return; }
+        moveToward(h, t.x, t.z, sp, dt); return;
+      }
+      if (h.t > 0) { h.t -= dt; return; }
+      moveToward(h, D.SPOTS.bossIdle[0] + h.n * 1.4, D.SPOTS.bossIdle[1], sp * 0.6, dt);
+    }
+    function wake(h, i, by) {
+      h.slack = 0; h.mode = ''; h.burst = D.SLACK.burst; h.k++; h.slackT = nextSlack(h, false);
+      S.stats.woken++;
+      ev.push({ e: 'wake', h: i, by: by });
+    }
+    // dev / tests: make helper i start slacking on the next step (returns false if it can't)
+    core.slackNow = function (i) { var h = H[i]; if (!h || h.role === 'boss' || slacking(h)) return false; h.slackT = 1e-6; return true; };
+    core.wake = function (i) { var h = H[i]; if (h && slacking(h)) wake(h, i, 'you'); };
+    // start slacking (or, with a Coffee stand, sometimes a proper coffee break)
+    function startSlack(h, i) {
+      var r = hrand(h, 'mode');
+      if (padDone('coffee') && hrand(h, 'brk') < D.SLACK.brk) {
+        h.mode = 'break'; h.slack = D.SLACK.brkT; h.bench = false;
+        if (h.role === 'jack') { h.st = 'find'; h.tgt = -1; }
+      } else {
+        h.mode = h.role === 'jack' ? (r < 0.5 ? 'nap' : 'lean') : h.role === 'cashier' || h.role === 'op' ? (r < 0.7 ? 'phone' : 'nap') : (r < 0.5 ? 'nap' : 'phone');
+        h.slack = D.SLACK.dur;
+      }
+      ev.push({ e: 'slack', h: i, mode: h.mode, role: h.role });
+    }
+    function benchSpot(h, i) { var b = D.SPOTS.bench; return [b[0] + (i % 4) * 0.62, b[1] + (Math.floor(i / 4) % 2) * 1.3]; }
+    // true while slacking or on a break (the helper does no work this step)
+    function stepSlack(h, dt, i) {
+      if (offlineMode || h.role === 'boss') return false;
+      if (h.burst > 0) h.burst = Math.max(0, h.burst - dt);
+      if (h.slack > 0) {
+        h.moving = false;
+        if (h.mode === 'break') {
+          if (!h.bench) { var b = benchSpot(h, i); if (moveToward(h, b[0], b[1], helperSpeed(), dt)) { h.bench = true; h.fx = 0; h.fz = 1; } return true; }
+          h.slack -= dt;
+          if (h.slack <= 0) { h.slack = 0; h.mode = ''; h.k++; h.slackT = nextSlack(h, false); ev.push({ e: 'breakEnd', h: i }); }
+          return true;
+        }
+        if (dist(S.p.x, S.p.z, h.x, h.z) <= D.SLACK.wakeR) { wake(h, i, 'you'); return false; }
+        h.slack -= dt;
+        if (h.slack <= 0) { h.slack = 0; h.mode = ''; h.k++; h.slackT = nextSlack(h, false); ev.push({ e: 'slackEnd', h: i }); }
+        return true;
+      }
+      h.slackT -= dt;
+      if (h.slackT <= 0) { startSlack(h, i); return true; }
+      return false;
     }
     function stepHelpers(dt) {
       for (var i = 0; i < H.length; i++) {
         var h = H[i];
+        if (stepSlack(h, dt, i)) continue;
         if (h.role === 'jack') stepJack(h, dt, i);
-        else if (h.role === 'carry') stepCarrier(h, dt, i);
+        else if (h.role === 'carry' || h.role === 'fork') stepCarrier(h, dt, i);
         else if (h.role === 'cashier') stepCashier(h, dt, i);
+        else if (h.role === 'op') stepOp(h, dt, i);
+        else if (h.role === 'boss') stepBoss(h, dt, i);
       }
     }
+    // what each helper is doing, for the Crew panel and the bubbles over their heads
+    core.helperStatus = function (h) {
+      if (slacking(h)) return h.mode === 'break' ? 'break' : h.mode;
+      if (h.role === 'boss') return h.tgt >= 0 ? 'boss-go' : 'boss';
+      if (h.role === 'cashier') return server() === H.indexOf(h) && C.length && C[0].ok ? 'serve' : 'bank';
+      if (h.role === 'op') return h.at && stOpen(h.st) ? 'run' : 'walk';
+      if (h.role === 'jack') return h.st === 'chop' ? 'chop' : h.st === 'deliver' || h.carry.length ? 'carry' : h.st === 'wait' ? 'wait' : 'walk';
+      return h.carry.length ? (h.full ? 'full' : 'carry') : h.st === 'wait' ? 'wait' : 'walk';
+    };
+    core.slackers = function () { var o = []; for (var i = 0; i < H.length; i++) if (slacking(H[i]) && H[i].mode !== 'break') o.push(i); return o; };
+    // the pad a helper was hired on
+    core.helperPad = function (h) {
+      if (h.role === 'jack') return D.PADS.filter(function (p) { return p.kind === 'jack' && p.grove === h.grove; })[0];
+      if (h.role === 'op') return h.st0 === 'saw' ? PAD.sawyer : PAD.crafter;
+      return PAD[{ carry: 'carry', fork: 'fork', cashier: 'cashier', boss: 'foreman' }[h.role]];
+    };
+    // buy a pad straight from the Crew panel (the same price as standing on it)
+    core.buyPad = function (id) {
+      var p = PAD[id]; if (!p || !padVisible(p)) return false;
+      var left = core.padLeft(id); if (!(S.cash >= left) || !isFinite(left)) return false;
+      S.cash -= left; S.pads[id] = { lv: padLv(id) + 1, paid: 0 }; S.stats.pads++; unlocked(p);
+      return true;
+    };
 
     // ------------------------------------------------------------------ one step
     function tickTimers(dt) {
@@ -589,6 +816,7 @@
       stepHelpers(dt);
       stepTrees(dt);
       stepStations(dt);
+      stepShop(dt);
       if (perks.auto && !padDone('cashier') && S.counter > 0 && !offlineMode) { autoT -= dt; if (autoT <= 0) { autoT = 0.5; bank('auto'); } }
       tickTimers(dt);
       // income: money from sales in one-second buckets, the last 60 kept
@@ -632,12 +860,16 @@
       if (z) {
         if (z.kind === 'in' && topIndex(P.stack, [D.STATIONS[z.st].from]) >= 0 && S.sts[z.st].inq.length < stCap(z.st)) return { kind: 'in', st: z.st, x: P.x, z: P.z, here: true };
         if (z.kind === 'out' && free > 0 && (S.sts[z.st].out.length || (S.sts[z.st].inq.length && n < cap))) return { kind: 'out', st: z.st, x: P.x, z: P.z, here: true };
-        if (z.kind === 'sell' && topIndex(P.stack, D.MARKET.take) >= 0) return { kind: 'sell', x: P.x, z: P.z, here: true };
+        if (z.kind === 'sell' && C.length && (haveFor(C[0].k, -1, null) || (!C[0].ok && (topIndex(P.stack, D.MARKET.take) >= 0 || S.mk.stock.length)))) return { kind: 'sell', x: P.x, z: P.z, here: true };
       }
       var here = padAt(P);
       if (here && S.cash > 0 && P.padLock !== here.id && P.paying > 0) return { kind: 'pad', id: here.id, x: here.x, z: here.z, here: true };
       // money on the counter
       if (S.counter > 0 && !autoBank()) return { kind: 'cash', x: D.MARKET.cash[0], z: D.MARKET.cash[1] };
+      // a helper slacking (and no foreman on the way): go and wake them
+      var sl = core.slackers(), sb = null, sd = 1e9;
+      sl.forEach(function (i) { var h = H[i], on = false; H.forEach(function (o) { if (o.role === 'boss' && o.tgt === i) on = true; }); if (on) return; var d = dist(P.x, P.z, h.x, h.z); if (d < sd) { sd = d; sb = { kind: 'wake', h: i, x: h.x, z: h.z }; } });
+      if (sb) return sb;
       // a pad you can finish now (the cheapest)
       // (builds, helpers and new areas first; an upgrade only while it is cheap next to the next of those)
       var best = core.nextPad(true);
@@ -655,6 +887,8 @@
           if (cnt >= Math.min(free, 3) || (nearO && cnt + s.inq.length > 0)) { if (!pile || cnt > pile.n) pile = { kind: 'out', st: k, x: o[0], z: o[1], n: cnt }; }
         }
         if (pile) return pile;
+        // a line building up at the counter and stock to sell, with no cashier: go and serve
+        if (!padDone('cashier') && S.mk.stock.length && C.length >= Math.min(3, lineMax()) && C[0].ok && haveFor(C[0].k, -1, null)) return { kind: 'sell', x: D.MARKET.sell[0], z: D.MARKET.sell[1] };
         g = bestTree(P);
         if (g) return g;
       }
@@ -663,7 +897,9 @@
     };
 
     // key pads build something new (a level-0 helper, a machine, an area); the rest are upgrades
-    function isKey(p) { return !p.max || p.max === 1 || (p.kind === 'jack' || p.kind === 'carry') && padLv(p.id) === 0; }
+    var HIRE = { jack: 1, carry: 1, fork: 1, boss: 1, op: 1, cashier: 1, coffee: 1 };
+    function isKey(p) { return !p.max || p.max === 1 || HIRE[p.kind] && padLv(p.id) === 0; }
+    core.HIRE = HIRE;
     core.isKey = isKey;
     // the pad to point at: with afford, one you can pay off now (else null); without, the next key pad to save for
     core.nextPad = function (afford) {
@@ -696,7 +932,7 @@
     // with every pile and cap as in play; the rest is paid at the rate of the last 5 simulated minutes, with timed
     // boosts counted only for the seconds they still had. Then x efficiency (50%, or 100% with Idle Pro).
     core.offlineEff = function () { return perks.offline ? 1 : D.OFFLINE.eff; };
-    core.offlineCap = function () { return perks.offline ? 172800 : D.OFFLINE.cap; };
+    core.offlineCap = function () { return perks.offline ? D.OFFLINE.pro : D.OFFLINE.cap; };
     function away(seconds, eff) {
       seconds = Math.max(0, seconds);
       var simT = Math.min(seconds, 600), step = 0.25, steps = Math.round(simT / step), tailStart = Math.max(0, steps - 1200);
@@ -730,13 +966,14 @@
       }
       var gross = simGross + extra, paid = T.safe(gross * eff);
       S.cash += paid; S.run += paid; S.life += paid;
-      return { away: seconds, gross: gross, eff: eff, paid: paid, items: S.stats.sold - soldB, helpers: H.length };
+      return { away: seconds, gross: gross, eff: eff, paid: paid, items: S.stats.sold - soldB, helpers: H.length, cap: core.offlineCap() };
     }
     core.offline = function (now) {
-      var secs = T.away(S.lastSeen, now, core.offlineCap());
+      var secs = T.away(S.lastSeen, now, core.offlineCap()), real = S.lastSeen > 0 ? Math.max(secs, (now - S.lastSeen) / 1000) : secs;
       S.lastSeen = now;
       if (secs < 60) return null;
       var r = away(secs, core.offlineEff());
+      r.real = real;   // how long you were really gone (r.away is what was counted, up to r.cap)
       ev.push({ e: 'offline', r: r });
       return r;
     };

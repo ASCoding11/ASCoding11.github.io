@@ -101,25 +101,25 @@ Back Room card:
 ```html
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/heartwood/" aria-label="Open Heartwood" tabindex="-1">
-          <img src="/e63334287a3deaa3/heartwood/preview.jpg" alt="Heartwood in play, a bright low-poly lumber camp on green grass seen from above: a lumberjack in a yellow beanie and red shirt walks with a tall stack of logs on his back, helpers in yellow hard hats chop pine trees and carry logs to a red sawmill with a yellow roof, a spinning blade and a pile of planks, a cashier stands at a yellow market truck with a striped awning, and dashed yellow pads on the ground show prices for upgrades like Backpack, Axe, Boots and Hire a carrier. The cash, $63.4K, is in the top corner." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/heartwood/preview.jpg" alt="Heartwood in play, a bright low-poly lumber camp on green grass seen from above: helpers in yellow hard hats chop pine trees and carry tall stacks of logs to a red sawmill, one lumberjack naps under a sleepy speech bubble, a line of colourful customers waits at a striped market counter where a cashier serves them, with a thought bubble showing the wood the front customer wants, a forklift and a coffee stand with benches, and dashed yellow pads on the ground show prices for Hire a lumberjack, Bigger sign, Crew backpacks and Serving speed. The cash, $128K, is in the top corner." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#3f6b52;color:#fff;font-weight:700">New</b>Idle arcade</span>
           <span class="gc-cover" aria-hidden="true">Heartwood</span>
         </a>
         <div class="body">
           <h3>Heartwood</h3>
-          <p class="gc-blurb">Walk up to a tree and your axe does the rest. Chop, carry, sell and grow a lumber camp.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>4 areas</li><li>Idle arcade</li><li>Saves itself</li></ul>
+          <p class="gc-blurb">Chop, saw and serve a line of customers, then hire a crew to run your lumber camp. Just keep them awake.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>6 woods</li><li>Idle arcade</li><li>Saves itself</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Heartwood"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">Stand next to a tree and you chop it by yourself: it tips over and the logs jump onto the stack on your back. Drop them at the sawmill, pick up the planks, sell them at the market truck and scoop up the cash. Stand on the yellow pads to build bigger backpacks, sharper axes, a workshop and new areas, and hire helpers who keep the whole camp running.</p>
+              <p class="gc-long">Stand next to a tree and you chop it by yourself: it wobbles with every hit, crashes down and its logs hop onto the stack on your back. Saw them into planks and serve the customers lining up at your counter, each one asking for their favourite wood. Stand on the yellow pads to hire lumberjacks, carriers, a cashier and more, plant pricier woods and open new areas. Your helpers sometimes nap on the job, so walk over and wake them up, or hire a foreman.</p>
               <ul class="feats">
-                <li>Auto-chop: just walk up to a tree, then watch it shake, tip over and regrow</li>
-                <li>A sawmill that turns logs into planks, and a workshop that turns planks into furniture worth three times as much</li>
-                <li>Lumberjacks, carriers and a cashier who chop, haul and bank for you</li>
-                <li>Four areas to open: Sunny Meadow, Oak Forest, Autumn Hills and the Giant Redwoods</li>
-                <li>A Legacy restart that makes every sale pay more, for good</li>
-                <li>Your helpers earn at half speed while you're away, for up to 24 hours</li>
+                <li>Auto-chop with a real swing: every hit wobbles the tree, and the last one sends it crashing down</li>
+                <li>A line of customers at your counter, each asking for a wood and paying more for the fancy ones</li>
+                <li>Six woods to grow, from pine to cherry and golden trees, each worth far more than the last</li>
+                <li>Hire lumberjacks, carriers, a cashier, a forklift driver and a foreman, each one bought on its own pad</li>
+                <li>Helpers who nap or play on their phones: walk over to wake them for a burst of speed</li>
+                <li>Your helpers keep earning at half speed while you're away, for up to 3 hours</li>
               </ul>
               <p class="note">WASD or the arrow keys to walk, or hold the mouse button and point. On a phone, drag anywhere for a joystick. Works either way up. Pick Low, Medium or High graphics in Settings.</p>
             </div>
@@ -134,7 +134,7 @@ Back Room card:
 Phone row:
 
 ```js
-      ['heartwood','Heartwood','Walk up to a tree to chop it, carry the logs, sell the planks and grow a lumber camp.',0],
+      ['heartwood','Heartwood','Chop trees, serve a line of customers and hire a lumber crew. Just keep them awake.',0],
 ```
 
 What's new (`news/heartwood.json`):
@@ -147,20 +147,20 @@ What's new (`news/heartwood.json`):
   "img": "m/thumbs/heartwood.jpg",
   "tags": ["Heartwood", "Idle arcade"],
   "items": [
-    "Heartwood: walk up to a tree and your axe chops it by itself, then the logs jump onto your back.",
-    "Take the logs to the sawmill, sell the planks at the market truck and scoop up the cash.",
-    "Stand on the yellow pads to build: a bigger backpack, a sharper axe, a workshop for furniture and new areas up to the Giant Redwoods.",
-    "Hire lumberjacks, carriers and a cashier who keep the camp earning, even while you're away.",
+    "Heartwood: walk up to a tree and your axe chops it by itself. Every hit wobbles it, then TIMBER!",
+    "Saw the logs into planks and serve the line of customers at your counter.",
+    "Grow six woods, from pine to cherry and golden trees, each worth far more than the last.",
+    "Hire lumberjacks, carriers, a cashier and a foreman, and wake up anyone napping on the job.",
     "Play with WASD, the mouse or a joystick on your phone."
   ],
   "es": {
     "New game: Heartwood": "Juego nuevo: Heartwood",
     "Heartwood": "Heartwood",
     "Idle arcade": "Arcade idle",
-    "Heartwood: walk up to a tree and your axe chops it by itself, then the logs jump onto your back.": "Heartwood: acércate a un árbol y tu hacha lo tala sola, y los troncos saltan a tu espalda.",
-    "Take the logs to the sawmill, sell the planks at the market truck and scoop up the cash.": "Lleva los troncos al aserradero, vende los tablones en el camión del mercado y junta el dinero.",
-    "Stand on the yellow pads to build: a bigger backpack, a sharper axe, a workshop for furniture and new areas up to the Giant Redwoods.": "Párate en las placas amarillas para construir: una mochila más grande, un hacha más filosa, un taller de muebles y nuevas zonas hasta las Secuoyas Gigantes.",
-    "Hire lumberjacks, carriers and a cashier who keep the camp earning, even while you're away.": "Contrata leñadores, cargadores y un cajero que mantienen el campamento ganando, incluso cuando no estás.",
+    "Heartwood: walk up to a tree and your axe chops it by itself. Every hit wobbles it, then TIMBER!": "Heartwood: acércate a un árbol y tu hacha lo tala sola. Cada golpe lo sacude y luego ¡ÁRBOL VA!",
+    "Saw the logs into planks and serve the line of customers at your counter.": "Corta los troncos en tablones y atiende la fila de clientes en tu mostrador.",
+    "Grow six woods, from pine to cherry and golden trees, each worth far more than the last.": "Cultiva seis maderas, del pino a los cerezos y los árboles dorados, cada una vale mucho más que la anterior.",
+    "Hire lumberjacks, carriers, a cashier and a foreman, and wake up anyone napping on the job.": "Contrata leñadores, cargadores, un cajero y un capataz, y despierta a quien se duerma en el trabajo.",
     "Play with WASD, the mouse or a joystick on your phone.": "Juega con WASD, el mouse o un joystick en el teléfono."
   }
 }
