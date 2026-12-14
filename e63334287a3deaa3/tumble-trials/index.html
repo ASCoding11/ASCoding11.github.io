@@ -683,29 +683,31 @@ addEventListener('resize',resize);resize();
 //    hemi: sky light, ground light, strength · sun: colour, strength, direction · slime: base, light, dark · glow: how much the slime shines
 // ---------------------------------------------------------------------
 const THEMES={
-  day:{sky:['#1b63d8','#4fa8ff','#a6dcff'],fog:'#a6dcff',orb:[.2,.2,'#fff6c8',15],cloud:'#ffffff',hill:'#5f86d8',hemi:['#e4f2ff','#a787dc',.6],sun:['#fff1dc',.8,[18,40,12]],slime:['#9440e6','#c878ff','#6e26c0'],glow:.2},
-  lagoon:{sky:['#0c7fb0','#3cc4d4','#b4f0e0'],fog:'#b4f0e0',orb:[.3,.17,'#fffbe0',14],cloud:'#f4fffb',hill:'#2f9a9a',hemi:['#e8fff8','#58c4b4',.6],sun:['#fff3c8',.82,[22,38,6]],slime:['#0f9a9c','#4cd0c4','#0a7480'],glow:.08,
+  day:{sky:['#1b63d8','#4fa8ff','#a6dcff'],fog:'#a6dcff',orb:[.2,.2,'#fff6c8',15],cloud:'#ffffff',hill:'#5f86d8',hemi:['#e4f2ff','#a787dc',.6],sun:['#fff1dc',.8,[18,40,12]],slime:['#6c4fb4','#8e76cc','#523a96'],glow:.1},
+  lagoon:{sky:['#0c7fb0','#3cc4d4','#b4f0e0'],fog:'#b4f0e0',orb:[.3,.17,'#fffbe0',14],cloud:'#f4fffb',hill:'#2f9a9a',hemi:['#e8fff8','#58c4b4',.6],sun:['#fff3c8',.82,[22,38,6]],slime:['#1f7c88','#45a0a6','#155e6a'],glow:.05,
     pad:{'#43c9ff':'#ffe2a0','#9a6bff':'#ff9a7a'}},
-  candy:{sky:['#f0609c','#ff9fc4','#ffd9cc'],fog:'#ffd6cc',orb:[.7,.24,'#fffbe8',13],cloud:'#fff6f0',hill:'#e0709c',hemi:['#fff0f4','#ff9ab8',.62],sun:['#fff6e0',.72,[-14,40,14]],slime:['#e03c7c','#ff80ac','#b0205c'],glow:.2,
+  candy:{sky:['#f0609c','#ff9fc4','#ffd9cc'],fog:'#ffd6cc',orb:[.7,.24,'#fffbe8',13],cloud:'#fff6f0',hill:'#e0709c',hemi:['#fff0f4','#ff9ab8',.62],sun:['#fff6e0',.72,[-14,40,14]],slime:['#b24c7c','#cc7298','#8c3660'],glow:.1,
     pad:{'#43c9ff':'#8fe3ff','#9a6bff':'#c79aff'}},
-  skyhigh:{sky:['#143cc0','#3f8cff','#bcd8ff'],fog:'#c4dcff',orb:[.8,.14,'#ffffff',12],cloud:'#ffffff',hill:'#8fa8f0',hemi:['#f0f6ff','#c0c8ff',.66],sun:['#fff4e0',.72,[10,44,16]],slime:['#aab8ff','#dfe6ff','#8896ee'],glow:.25},
-  sunset:{sky:['#33246e','#d8548c','#ffae6a'],fog:'#ffa873',orb:[.5,.455,'#fff0b0',17],cloud:'#ffd2a8',hill:'#7a3078',hemi:['#ffe2c8','#a860a8',.66],sun:['#ffc088',.8,[6,20,-34]],slime:['#84309a','#c25cb8','#581c6e'],glow:.24,
+  skyhigh:{sky:['#143cc0','#3f8cff','#bcd8ff'],fog:'#c4dcff',orb:[.8,.14,'#ffffff',12],cloud:'#ffffff',hill:'#8fa8f0',hemi:['#f0f6ff','#c0c8ff',.66],sun:['#fff4e0',.72,[10,44,16]],slime:['#8c98d6','#b2bbe6','#727ec2'],glow:.12},
+  sunset:{sky:['#33246e','#d8548c','#ffae6a'],fog:'#ffa873',orb:[.5,.455,'#fff0b0',17],cloud:'#ffd2a8',hill:'#7a3078',hemi:['#ffe2c8','#a860a8',.66],sun:['#ffc088',.8,[6,20,-34]],slime:['#6c3a88','#8c5aa4','#4e2668'],glow:.12,
     pad:{'#43c9ff':'#ff9a6b','#9a6bff':'#b05cc8','#ffd23f':'#ffd27a'}},
-  morning:{sky:['#2f96d0','#92dcdc','#fff0c0'],fog:'#f8ecc4',orb:[.25,.4,'#fffdf0',15],cloud:'#fffaf0',hill:'#5fae9a',hemi:['#fffbe8','#7ad090',.6],sun:['#fff0c0',.8,[-26,24,10]],slime:['#50c070','#98e8a0','#2f9a58'],glow:.18},
-  neon:{sky:['#07061e','#1f1656','#56288c'],fog:'#48247c',stars:1,orb:[.72,.2,'#e8e6ff',9],cloud:'#6a4ab0',hill:'#241050',hemi:['#e4e0ff','#c88ad8',.7],sun:['#eef0ff',.66,[-16,40,10]],slime:['#d81b9c','#ff62d2','#8a0f78'],glow:.5,
+  morning:{sky:['#2f96d0','#92dcdc','#fff0c0'],fog:'#f8ecc4',orb:[.25,.4,'#fffdf0',15],cloud:'#fffaf0',hill:'#5fae9a',hemi:['#fffbe8','#7ad090',.6],sun:['#fff0c0',.8,[-26,24,10]],slime:['#4c9a76','#72b892','#387c5e'],glow:.08},
+  neon:{sky:['#07061e','#1f1656','#56288c'],fog:'#48247c',stars:1,orb:[.72,.2,'#e8e6ff',9],cloud:'#6a4ab0',hill:'#241050',hemi:['#e4e0ff','#c88ad8',.7],sun:['#eef0ff',.66,[-16,40,10]],slime:['#6e2c86','#8c4aa4','#4c1c62'],glow:.22,
     pad:{'#43c9ff':'#4455d8','#9a6bff':'#7038d0','#ffd23f':'#ffb22e'}},
-  honey:{sky:['#e07c12','#ffb840','#ffe6a0'],fog:'#ffe0a0',orb:[.5,.3,'#fffbe0',16],cloud:'#fff6d8',hill:'#d88a20',hemi:['#fff3d0','#f0b040',.62],sun:['#fff0c0',.8,[14,36,-12]],slime:['#d88412','#f2b23a','#aa620a'],glow:.1},
-  dusk:{sky:['#100c34','#442684','#cc4c88'],fog:'#a8447c',stars:1,orb:[.3,.44,'#ffd0a0',14],cloud:'#b060a8',hill:'#3a1860',hemi:['#e6dcff','#9a78e0',.68],sun:['#ffd2b8',.76,[-20,18,-28]],slime:['#5c2cd4','#9060ff','#3a1890'],glow:.4,
+  honey:{sky:['#e07c12','#ffb840','#ffe6a0'],fog:'#ffe0a0',orb:[.5,.3,'#fffbe0',16],cloud:'#fff6d8',hill:'#d88a20',hemi:['#fff3d0','#f0b040',.62],sun:['#fff0c0',.8,[14,36,-12]],slime:['#c48630','#daa452','#9e681e'],glow:.06},
+  dusk:{sky:['#100c34','#442684','#cc4c88'],fog:'#a8447c',stars:1,orb:[.3,.44,'#ffd0a0',14],cloud:'#b060a8',hill:'#3a1860',hemi:['#e6dcff','#9a78e0',.68],sun:['#ffd2b8',.76,[-20,18,-28]],slime:['#4c36a6','#6c58c4','#33227a'],glow:.26,
     pad:{'#43c9ff':'#6f7cf0','#9a6bff':'#8a4fd8'}},
-  works:{sky:['#24667e','#74b8bc','#e4dcb4'],fog:'#dcd8b4',orb:[.65,.36,'#fffbe0',13],cloud:'#f4f0d8',hill:'#4f8088',hemi:['#f0f4e0','#90c860',.6],sun:['#fff0d0',.82,[24,30,8]],slime:['#5cae26','#96d84c','#3c8414'],glow:.16,
+  works:{sky:['#24667e','#74b8bc','#e4dcb4'],fog:'#dcd8b4',orb:[.65,.36,'#fffbe0',13],cloud:'#f4f0d8',hill:'#4f8088',hemi:['#f0f4e0','#90c860',.6],sun:['#fff0d0',.82,[24,30,8]],slime:['#58904a','#7aae64','#3e7034'],glow:.08,
     pad:{'#43c9ff':'#8fb4c8','#9a6bff':'#5f7c98','#ffd23f':'#ffb347'}},
-  forest:{sky:['#1f8470','#84d4a0','#e6f6c4'],fog:'#dcf2c0',orb:[.35,.25,'#fffbe0',14],cloud:'#f8fff0',hill:'#2f8a5a',hemi:['#f0ffe8','#6fb0e0',.6],sun:['#fff6d0',.8,[-18,38,12]],slime:['#2f8ce0','#70c2ff','#1f5cb0'],glow:.2,
+  forest:{sky:['#1f8470','#84d4a0','#e6f6c4'],fog:'#dcf2c0',orb:[.35,.25,'#fffbe0',14],cloud:'#f8fff0',hill:'#2f8a5a',hemi:['#f0ffe8','#6fb0e0',.6],sun:['#fff6d0',.8,[-18,38,12]],slime:['#2f6c98','#4e8cb6','#205076'],glow:.08,
     pad:{'#9a6bff':'#c98a4b','#7be05a':'#8cd860'}},
-  storm:{sky:['#222f4c','#506684','#9cb0c2'],fog:'#98acbe',cloud:'#5c6c84',clouds:44,hill:'#3c506c',hemi:['#d0dcec','#4f9aa0',.64],sun:['#e8f0ff',.62,[12,40,18]],slime:['#1f888c','#50c2c2','#0f5a66'],glow:.2,
+  storm:{sky:['#222f4c','#506684','#9cb0c2'],fog:'#98acbe',cloud:'#5c6c84',clouds:44,hill:'#3c506c',hemi:['#d0dcec','#4f9aa0',.64],sun:['#e8f0ff',.62,[12,40,18]],slime:['#2a6c76','#4a8a92','#1a5058'],glow:.1,
     pad:{'#43c9ff':'#86b0d0','#9a6bff':'#5c6f9a','#ffd23f':'#e8d48a'}},
-  disco:{sky:['#08061c','#1a124c','#38288c'],fog:'#2e2278',stars:1,orb:[.2,.22,'#ffffff',8],cloud:'#4a3aa0',hill:'#150c40',hemi:['#e6e6ff','#9484f0',.72],sun:['#ffffff',.66,[10,40,14]],slime:['#4a30e0','#7c70ff','#2a1aa0'],glow:.45},
+  disco:{sky:['#08061c','#1a124c','#38288c'],fog:'#2e2278',stars:1,orb:[.2,.22,'#ffffff',8],cloud:'#4a3aa0',hill:'#150c40',hemi:['#e6e6ff','#9484f0',.72],sun:['#ffffff',.66,[10,40,14]],slime:['#4436a6','#6458c4','#2a2078'],glow:.28},
 };
 let THEME=THEMES.day;
+// every mood's sky light and sun are scaled by these, so lit tops sit just under full white instead of clipping flat
+const LIGHT_K=[.78,.9];
 function mixc(a,b,t){const p=parseInt(a.slice(1),16),q=parseInt(b.slice(1),16),f=sh=>Math.round(lerp(p>>sh&255,q>>sh&255,t));return'#'+[f(16),f(8),f(0)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 // the sky dome, the far hills and the slime are each painted on one canvas, repainted when the mood changes
 const skyCv=document.createElement('canvas');skyCv.width=1024;skyCv.height=512;
@@ -738,14 +740,15 @@ function paintHills(th){
   hillTex.needsUpdate=true;
 }
 function paintSlime(th){
+  // a calm, low-contrast surface: broad soft swells and a few glints, so it reads as liquid without busy blotches
   const x=slimeCv.getContext('2d'),w=256,r=rng(3),[base,light,dark]=th.slime;x.globalAlpha=1;x.fillStyle=base;x.fillRect(0,0,w,w);
-  const blob=(col,al,n,s0,s1)=>{for(let i=0;i<n;i++){const cx=r()*w,cy=r()*w,s=s0+r()*(s1-s0);for(const ox of [-w,0,w])for(const oy of [-w,0,w]){const g=x.createRadialGradient(cx+ox,cy+oy,0,cx+ox,cy+oy,s);g.addColorStop(0,col);g.addColorStop(.6,col);g.addColorStop(1,col+'00');x.globalAlpha=al;x.fillStyle=g;x.fillRect(cx+ox-s,cy+oy-s,s*2,s*2)}}};
-  blob(dark,.5,16,24,60);blob(light,.42,22,10,34);blob('#ffffff',.5,14,2,5);x.globalAlpha=1;
+  const blob=(col,al,n,s0,s1)=>{for(let i=0;i<n;i++){const cx=r()*w,cy=r()*w,s=s0+r()*(s1-s0);for(const ox of [-w,0,w])for(const oy of [-w,0,w]){const g=x.createRadialGradient(cx+ox,cy+oy,0,cx+ox,cy+oy,s);g.addColorStop(0,col);g.addColorStop(.5,col);g.addColorStop(1,col+'00');x.globalAlpha=al;x.fillStyle=g;x.fillRect(cx+ox-s,cy+oy-s,s*2,s*2)}}};
+  blob(dark,.28,12,40,80);blob(light,.22,14,18,44);blob('#ffffff',.22,8,1.5,3.5);x.globalAlpha=1;
 }
 function applyTheme(name){
   const th=THEMES[name]||THEMES.day;THEME=th;paintSky(th);paintHills(th);paintSlime(th);
   scene.fog.color.set(th.fog);scene.fog.near=th.stars?55:70;scene.fog.far=th.stars?220:250;
-  hemi.color.set(th.hemi[0]);hemi.groundColor.set(th.hemi[1]);hemi.intensity=th.hemi[2];sun.color.set(th.sun[0]);sun.intensity=th.sun[1];
+  hemi.color.set(th.hemi[0]);hemi.groundColor.set(th.hemi[1]);hemi.intensity=th.hemi[2]*LIGHT_K[0];sun.color.set(th.sun[0]);sun.intensity=th.sun[1]*LIGHT_K[1];
 }
 
 // =====================================================================
@@ -1293,19 +1296,26 @@ function checkpoint(idx,z0,z1,x0,x1,y,spawns,lite){
   if(!lite)for(const x of [x0+.4,x1-.4]){B.cyl({p:[x,y+1.4,Math.max(z0,z1)-.5],r:.12,h:2.8,c:C.white,col:false});const f=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.7),new THREE.MeshLambertMaterial({color:C.lime,side:THREE.DoubleSide}));f.userData.own=true;f.position.set(x+(x<0?.55:-.55),y+2.4,Math.max(z0,z1)-.5);B.add(f);Lvl.anims.push(t=>{f.rotation.y=Math.sin(t*3+x)*.25})}
 }
 function slime(y,fn){
-  const th=THEME,t=new THREE.CanvasTexture(slimeCv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.repeat.set(96,96);
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.MeshLambertMaterial({map:t,emissive:th.slime[0],emissiveIntensity:th.glow}));m.userData.own=true;
-  m.rotation.x=-Math.PI/2;m.position.y=y;B.add(m);m.castShadow=false;Lvl.anims.push(tt=>{t.offset.set(tt*.004,tt*.007);m.position.y=(fn?fn(tt):y)+Math.sin(tt*.8)*.08});
+  const th=THEME,t=new THREE.CanvasTexture(slimeCv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.repeat.set(40,40);
+  const sm=new THREE.MeshLambertMaterial({map:t,emissive:th.slime[0],emissiveIntensity:th.glow});
+  // The slime fades into the haze well before the horizon (its own fade, nearer than the scene's fog), so the courses
+  // sit over a calm sea that melts into the sky instead of a bright sheet with a hard edge. Looks only.
+  const hz={value:new THREE.Color(th.fog)};
+  sm.onBeforeCompile=sh=>{sh.uniforms.slHz=hz;
+    sh.vertexShader='varying vec3 vSlW;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvSlW=(modelMatrix*vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader='varying vec3 vSlW;\nuniform vec3 slHz;\n'+sh.fragmentShader.replace('#include <fog_fragment>','{float sd=length(vSlW.xz-cameraPosition.xz);gl_FragColor.rgb=mix(gl_FragColor.rgb,slHz,smoothstep(14.0,150.0,sd)*.92);}\n#include <fog_fragment>')};
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),sm);m.userData.own=true;
+  m.rotation.x=-Math.PI/2;m.position.y=y;B.add(m);m.castShadow=false;Lvl.anims.push(tt=>{t.offset.set(tt*.003,tt*.005);m.position.y=(fn?fn(tt):y)+Math.sin(tt*.8)*.08});
   return m;
 }
 function scenery(seed,cx,cz,spread){
   const r=rng(seed);
   for(let i=0;i<14;i++){
-    const a=r()*Math.PI*2,d=spread+20+r()*60,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d,s=3+r()*7,y=-4+r()*22,col=mixc(pick2(r,[C.pink,C.cyan,C.yel,C.lime,C.vio,C.org]),THEME.fog,.3);
-    const isl=new THREE.Mesh(new THREE.CylinderGeometry(s,s*.35,s*.9,7),mat(shade(col,-.12)));isl.position.set(x,y,z);B.add(isl);const cap=new THREE.Mesh(new THREE.CylinderGeometry(s*1.04,s*1.04,s*.18,7),mat(mixc(r()<.5?'#8fe36b':'#fff3c4',THEME.fog,.25)));cap.position.set(x,y+s*.5,z);B.add(cap);
-    if(r()<.5){const ball=new THREE.Mesh(new THREE.SphereGeometry(s*.42,14,10),mat(mixc(r()<.5?C.pink:C.yel,THEME.fog,.25)));ball.position.set(x,y+s*.95,z);B.add(ball)}
+    const a=r()*Math.PI*2,d=spread+20+r()*60,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d,s=3+r()*7,y=-4+r()*22,col=mixc(pick2(r,[C.pink,C.cyan,C.yel,C.lime,C.vio,C.org]),THEME.fog,.5);
+    const isl=new THREE.Mesh(new THREE.CylinderGeometry(s,s*.35,s*.9,7),mat(shade(col,-.12)));isl.position.set(x,y,z);B.add(isl);const cap=new THREE.Mesh(new THREE.CylinderGeometry(s*1.04,s*1.04,s*.18,7),mat(mixc(r()<.5?'#8fe36b':'#fff3c4',THEME.fog,.4)));cap.position.set(x,y+s*.5,z);B.add(cap);
+    if(r()<.5){const ball=new THREE.Mesh(new THREE.SphereGeometry(s*.42,14,10),mat(mixc(r()<.5?C.pink:C.yel,THEME.fog,.45)));ball.position.set(x,y+s*.95,z);B.add(ball)}
   }
-  for(let i=0;i<6;i++){const a=r()*Math.PI*2,d=spread+30+r()*50,ring=new THREE.Mesh(new THREE.TorusGeometry(5+r()*4,.8,10,28),mat(mixc(pick2(r,[C.pink,C.yel,C.cyan]),THEME.fog,.3)));ring.position.set(cx+Math.cos(a)*d,10+r()*14,cz+Math.sin(a)*d);ring.rotation.set(r()*.6,r()*3,0);B.add(ring);const sp=.2+r()*.3;Lvl.anims.push(t=>{ring.rotation.y+=.004*sp})}
+  // (the floating hoops that used to hang here were dropped: they cluttered the sky and cost a draw call each)
 }
 function pick2(r,a){return a[Math.floor(r()*a.length)]}
 // path node helper: [x,y,z], options
@@ -3600,7 +3610,7 @@ function step(dt,bg){
     e.bean.update(b,dt,{turn,grab:e.isMe?!!b.grabbing:false,grabbed:e.isMe&&!!G.grabbedBy,cheer});if(e.bean.kit)CL.tick(e,dt,cheer);
     // with 16 on the course, a bean a long way off is drawn without its hands and feet (they are a few pixels there)
     {const far=camera.position.distanceToSquared(b.pos)>1150;if(e.bean.far!==far){e.bean.far=far;for(const g of e.bean.arms)g.visible=!far;for(const g of e.bean.legs)g.visible=!far}}
-    if(e.bean.tag){const d=camera.position.distanceTo(b.pos),k=clamp(d*.03,.26,.62);e.bean.tag.visible=!e.isMe&&G.mode!=='menu'&&d<40&&d>1.5;e.bean.tag.scale.set(k*4,k,1);e.bean.tag.position.y=1.55+k*.4+(e.bean.crown?.35:0)}
+    if(e.bean.tag){const d=camera.position.distanceTo(b.pos),k=clamp(d*.026,.24,.5),far=e.bot?24:38,op=Math.min(clamp((d-1.5)/2.5,0,1),clamp((far-d)/8,0,1));e.bean.tag.visible=!e.isMe&&G.mode!=='menu'&&op>.02;e.bean.tag.material.opacity=op;e.bean.tag.scale.set(k*4,k,1);e.bean.tag.position.y=1.55+k*.4+(e.bean.crown?.35:0)}
     if(gfx!=='high'||!e.bean.body.castShadow)e.bean.place(groundBelow(b.pos.x,b.pos.y+.5,b.pos.z,30),true);else e.bean.shadow.visible=false;
   }
   whooshes(dt);
