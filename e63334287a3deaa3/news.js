@@ -117,13 +117,6 @@
  */
 (function () {
   var NEWS = [
-    {date: '2026-12-14', version: '2.80', title: 'New game: Motherlode', kind: 'game',
-     games: ['Motherlode'], img: 'm/thumbs/motherlode.jpg', tags: ['Motherlode', 'Tycoon'], items: [
-      'Motherlode: run a mine seen in cut-away, from one shaft and a pickaxe to fifteen shafts of robot drills.',
-      'Miners fill the bins, the lift hauls the ore up and the warehouse sells it, so upgrade whichever part is slowing the rest.',
-      'Hire managers to keep it running while you\'re away, and use their abilities to blast the face or rush an order.',
-      'Open Golden Canyon and Frostpeak, find 35 ores and hunt for rare specimens.',
-      'Research, redevelop mines for a Charter of lasting bonuses, and play on a phone with touch controls.']},
     {date: '2026-12-13', version: '2.79', title: 'Smash Dudes: Kerfuffle rebuilt with new fighters, powers and stages', kind: 'feature',
      cover: 'Bigger, faster, all new', tags: ['Smash Dudes', 'Platform fighter'], items: [
       'Kerfuffle is now Smash Dudes, with snappier controls: no more slow charge when you just want a quick hit.',
