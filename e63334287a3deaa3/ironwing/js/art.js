@@ -666,13 +666,16 @@
   }
   const mun = (name, fb) => function () { const r = clone(name); if (!r) return SA[fb](); r.traverse(o => { if (o.isMesh) o.castShadow = true; }); return r; };
   A.bombMesh = mun('mun_bomb', 'bombMesh'); A.rocketMesh = mun('mun_rocket', 'rocketMesh'); A.torpedoMesh = mun('mun_torpedo', 'torpedoMesh');
-  // vegetation for the islands: [{ geometry, material, kind }] per variant, or null for the stand-ins
+  /* vegetation for the islands: [{ geometry, material, kind, name, matrix }] per variant, or null for the stand-ins.
+     matrix is the mesh's own place inside its model: the files store positions packed into whole numbers, and it is
+     this matrix that unpacks them into metres, so whoever draws the geometry directly has to apply it. */
   A.veg = function () {
     if (!A.ready) return null;
-    const out = [];
+    const out = [], inv = new THREE.Matrix4();
     for (const [name, kind] of [['palm0', 'palm'], ['palm1', 'palm'], ['tree0', 'tree'], ['tree1', 'tree'], ['tree2', 'tree'], ['bush0', 'bush']]) {
       const r = A.T[name]; if (!r) return null;
-      r.traverse(o => { if (o.isMesh) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) out.push({ geometry: o.geometry, material: m, kind, name }); });
+      r.updateMatrixWorld(true); inv.copy(r.matrixWorld).invert();
+      r.traverse(o => { if (o.isMesh) { const matrix = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld); for (const m of (Array.isArray(o.material) ? o.material : [o.material])) out.push({ geometry: o.geometry, material: m, kind, name, matrix }); } });
     }
     return out;
   };

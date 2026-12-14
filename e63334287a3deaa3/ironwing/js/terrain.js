@@ -16,7 +16,7 @@
     return h;
   };
   W.groundAt = (x, z) => Math.max(W.landAt(x, z), W.waveAt(x, z));
-  T.reset = function () { W.islands = []; W.vegChunks = []; IW.ocean.clearIslands(); };
+  T.reset = function () { W.islands = []; W.vegChunks = []; IW.ocean.clearIslands(); if (stand) { stand.cache.clear(); stand.key = ''; stand.mesh.visible = false; } };
 
   // ---------------------------------------------------------------- shapes
   const fbm = IW.fbm, sstep = IW.sstep, lerp = IW.lerp, clamp = IW.clamp;
@@ -31,6 +31,9 @@
     }
     return h;
   }
+  // is a spot on an airfield's cleared ground: the flat itself and a margin, or the lanes off both ends of its long side (the approaches)
+  const cleared = (spec, x, z) => (spec.flats || []).some(f => { const c = Math.cos(f.rot || 0), s = Math.sin(f.rot || 0), lx = Math.abs((x - f.x) * c - (z - f.z) * s), lz = Math.abs((x - f.x) * s + (z - f.z) * c);
+    return (lx < f.hx + 45 && lz < f.hz + 45) || (f.hz > f.hx ? lx < 120 && lz < f.hz + 700 : lz < 120 && lx < f.hx + 700); });
   const flatAt = (spec, x, z, pad) => (spec.flats || []).reduce((m, f) => { const c = Math.cos(f.rot || 0), s = Math.sin(f.rot || 0), lx = (x - f.x) * c - (z - f.z) * s, lz = (x - f.x) * s + (z - f.z) * c; return Math.max(m, 1 - sstep(0, pad, Math.max(Math.abs(lx) - f.hx, Math.abs(lz) - f.hz, 0))); }, 0);
   function segDist(px, pz, pts) { let best = 1e9; for (let i = 0; i < pts.length - 1; i++) { const ax = pts[i][0], az = pts[i][1], bx = pts[i + 1][0] - ax, bz = pts[i + 1][1] - az, t = clamp(((px - ax) * bx + (pz - az) * bz) / (bx * bx + bz * bz), 0, 1), d = Math.hypot(px - ax - bx * t, pz - az - bz * t); if (d < best) best = d; } return best; }
   const SHAPES = {
@@ -136,6 +139,7 @@
       let forest = sstep(1 - wood - 0.12, 1 - wood + 0.12, n2 * 0.75 + n1 * 0.25 + 0.12) * sstep(4, 9, h) * (1 - sstep(tree * 0.75, tree, h)) * (1 - sstep(0.45, 0.75, sl));
       let sand = beach, grass = 1;
       const land = 1 - sand; rock = Math.min(rock, 1) * land; forest *= land * (1 - rock); grass = Math.max(0, land - rock - forest);
+      if (cleared(spec, x, z)) { grass += forest * 0.85; forest *= 0.15; }      // the approaches are kept cut
       const clear = 1 - sstep(0, 0.75, fl), fk = sstep(0.55, 1, fl); out[0] = sand * (1 - fk * 0.6); out[1] = (grass + rock * (1 - clear)) * (1 - fk * 0.55); out[2] = forest * clear; out[3] = rock * clear;
       return out;
     };
@@ -198,7 +202,7 @@
       const c = I.cover(x, z); splat[o] = c[0] * 255; splat[o + 1] = c[1] * 255; splat[o + 2] = c[2] * 255; splat[o + 3] = c[3] * 255;
     }
     const tex = d => { const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
-    I.macro = tex(macro); I.splat = tex(splat);
+    I.macro = tex(macro); I.splat = tex(splat); I.splatData = splat; I.splatN = N;
   };
 
   // ---------------------------------------------------------------- the drawn island
@@ -237,9 +241,11 @@
       vec4 sp = texture2D(tSplat, iuv), mc = texture2D(tMacro, iuv);
       float dist = distance(cameraPosition, vIwW), nearK = 1.0 - smoothstep(250.0, 1500.0, dist);
       vec4 d1 = texture2D(tDetA, wq / 11.0), d2 = texture2D(tDetA, wq / 73.0), d3 = texture2D(tDetA, wq / 470.0);
-      vec2 cq = (wq + (d3.rg - 0.5) * 90.0 + (d2.gr - 0.5) * 14.0) / 41.0;      // the canopy tile, pulled about so its repeats never line up
-      vec4 cA = texture2D(tDetA, cq), cN = texture2D(tDetB, cq), rN = texture2D(tDetB, wq / 31.0);
-      float dirtW = max(0.0, 1.0 - sp.r - sp.g - sp.b - sp.a), crown = cA.b * (0.62 + 0.76 * d2.g);
+      // the canopy: two layers of crowns at different sizes and angles, the taller showing, so the tile's repeats never line up
+      vec2 cq = wq / 41.0 + (d2.gr - 0.5) * 0.1, cq2 = vec2(wq.x * 0.829 - wq.y * 0.559, wq.x * 0.559 + wq.y * 0.829) / 59.0 + 0.37;
+      vec4 cA = texture2D(tDetA, cq), cB = texture2D(tDetA, cq2), rN = texture2D(tDetB, wq / 31.0);
+      float pick = step(cB.b * 0.92, cA.b); vec4 cN = mix(texture2D(tDetB, cq2), texture2D(tDetB, cq), pick);
+      float dirtW = max(0.0, 1.0 - sp.r - sp.g - sp.b - sp.a), crown = max(cA.b, cB.b * 0.92) * (0.62 + 0.76 * d2.g);
       vec3 sand = uSand * (0.84 + 0.3 * (d1.r - 0.5) * nearK + 0.2 * (d3.g - 0.5));
       vec3 grass = mix(uGrass, uGrass * vec3(1.3, 1.14, 0.66), smoothstep(0.38, 0.72, d3.g)) * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
       vec3 forest = mix(uJungle, uJungle * vec3(1.5, 1.3, 0.8), smoothstep(0.42, 0.7, d3.g) * 0.7) * (0.36 + 1.05 * crown) * (0.75 + 0.5 * d2.r);
@@ -285,16 +291,17 @@
      the quality's draw distance, where a 10 m tree would be a couple of pixels. */
   function vegetate(I) {
     const V = IW.art.veg && IW.art.veg(); if (!V) return;
+    standInit(V);
     const spec = I.spec, rnd = IW.rng(spec.seed * 7 + 3), q = W.Q.veg, r = I.r, k = (r / 1200) * (spec.vegK || 1), half = I.size / 2 - 5;
     const inFlat = (x, z) => flatAt(spec, x, z, 25) > 0.01;
     const want = { palm: Math.round(220 * q * k), tree: Math.round(200 * q * k), bush: Math.round(150 * q * k) };
     const variants = {}; for (const v of V) (variants[v.kind] = variants[v.kind] || []).includes(v.name) || variants[v.kind].push(v.name);
-    const C = 900, chunks = new Map(), o = new THREE.Object3D();
+    const C = 900, chunks = new Map(), o = new THREE.Object3D(), M4 = new THREE.Matrix4();
     for (const kind of ['palm', 'tree', 'bush']) {
       const names = variants[kind]; let n = 0; if (!names) continue;
       for (let t = 0; t < want[kind] * 8 && n < want[kind]; t++) {
         const x = I.x + (rnd() * 2 - 1) * Math.min(r * 1.15, half), z = I.z + (rnd() * 2 - 1) * Math.min(r * 1.15, half), h = I.height(x, z);
-        if (h < 2.5 || inFlat(x, z) || I.slope(x, z, 6) > 0.75) continue;
+        if (h < 2.5 || inFlat(x, z) || cleared(spec, x, z) || I.slope(x, z, 6) > 0.75) continue;
         const cv = I.cover(x, z);
         if (kind === 'palm' ? (h > 26 || cv[3] > 0.3 || (cv[0] < 0.08 && cv[2] < 0.5 && rnd() > 0.25)) : (cv[2] < (kind === 'bush' ? 0.25 : 0.55))) continue;
         const cx = Math.floor(x / C), cz = Math.floor(z / C), key = kind + ':' + cx + ':' + cz;
@@ -310,9 +317,9 @@
         if (v.name !== name) continue;
         // a geometry that shares the template's buffers but has bounds covering this chunk's instances
         const g = new THREE.BufferGeometry(); g.setIndex(v.geometry.index); for (const a in v.geometry.attributes) g.setAttribute(a, v.geometry.attributes[a]);
-        g.boundingSphere = new THREE.Sphere(new V3(0, 10, 0), 720); g.userData.shared = true;
+        g.boundingSphere = new THREE.Sphere(new V3(0, 0, 0), 9000); g.userData.shared = true;      // in the geometry's own packed units: far bigger than any chunk, so it is the chunk's distance test that hides it
         const im = new THREE.InstancedMesh(g, v.material, list.length);
-        list.forEach((p, i) => { o.position.set(p[0] - cx, p[1] - cy, p[2] - cz); o.rotation.set(0, p[4], 0); o.scale.setScalar(p[3]); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+        list.forEach((p, i) => { o.position.set(p[0] - cx, p[1] - cy, p[2] - cz); o.rotation.set(0, p[4], 0); o.scale.setScalar(p[3]); o.updateMatrix(); im.setMatrixAt(i, M4.multiplyMatrices(o.matrix, v.matrix)); });
         im.castShadow = !!W.Q.vegShadow; im.receiveShadow = false; im.userData.n = list.length; grp.add(im);
       }
       W.world.add(grp); W.vegChunks.push(grp);
@@ -329,5 +336,130 @@
       if (g.userData.frac === frac) continue; g.userData.frac = frac;
       for (const im of g.children) { im.count = Math.max(1, Math.ceil(im.userData.n * frac)); im.castShadow = sh && frac === 1; }
     }
+    standFrame(cam);
   };
+
+  // ---------------------------------------------------------------- the woods up close
+  /* From the air a forest is its canopy, and the ground texture carries that. Down at tree-top height it has to
+     stand up: so round the camera every wooded spot gets a tree, thousands of them, each drawn as three flat cards
+     (two crossed upright ones and one lying at crown height for the view from above) cut from pictures of the real
+     tree models taken once at start-up. The trees come from a fixed grid over the world (one candidate per 14 m
+     cell, kept or not by the island's cover picture: woods get broadleaf trees, sand and low ground palms, grass
+     the odd bush), so the same tree stands in the same place whenever the camera comes back. The grid is worked
+     out in 112 m blocks as the camera nears them; the nearest blocks fill one instanced mesh: one draw call. */
+  const STAND = { cell: 14, n: 8, R: [300, 460, 640], cap: [2600, 5200, 9000], top: 1500 }, EMPTY = new Float32Array(0), SNAMES = ['tree0', 'tree1', 'tree2', 'palm0', 'palm1', 'bush0'];
+  let stand = null;
+  function standInit(V) {
+    if (stand || !IW.R || !IW.R.ok) return;
+    const R = IW.R.renderer, CW = W.Q.name === 'low' ? 128 : 256, NV = SNAMES.length;
+    const rt = new THREE.WebGLRenderTarget(CW * NV, CW * 2, { depthBuffer: true, samples: 4, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true });
+    const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400), sz = [], box = new THREE.Box3(), bb = new THREE.Box3();
+    // the pictures: each model's own colours with a little shape shading (lighter above, darker below), stored as square roots so dark greens keep their steps
+    const uY = new THREE.Vector2(0, 1), imp = (col, vc) => new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexColors: vc, uniforms: { uC: { value: col }, uY: { value: uY } },
+      vertexShader: 'uniform vec2 uY; varying vec3 vN, vC; varying float vH; void main(){ vN = normalize(mat3(modelMatrix) * normal); vC = vec3(1.0);\n#ifdef USE_COLOR\n vC = color.rgb;\n#endif\n vec4 wp = modelMatrix * vec4(position, 1.0); vH = (wp.y - uY.x) / uY.y; gl_Position = projectionMatrix * viewMatrix * wp; }',
+      // lit mostly by how high up the tree a spot is (soft, hides the models' flat facets), a little by which way it faces; greens pulled toward the ground texture's
+      fragmentShader: 'uniform vec3 uC; varying vec3 vN, vC; varying float vH; void main(){ vec3 n = normalize(vN), c = uC * vC; c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 0.72) * 0.62; gl_FragColor = vec4(sqrt(c * (0.5 + 0.34 * clamp(vH, 0.0, 1.0) + 0.16 * (n.y * 0.5 + 0.5)) * (0.94 + 0.06 * n.x)), 1.0); }' });
+    const oldT = R.getRenderTarget(), oldC = new THREE.Color(), oldA = R.getClearAlpha(); R.getClearColor(oldC);
+    rt.scissorTest = true;
+    SNAMES.forEach((name, i) => {
+      const grp = new THREE.Group(), leaf = new THREE.Color(0.045, 0.1, 0.03); box.makeEmpty();
+      for (const v of V) if (v.name === name) {
+        const m = new THREE.Mesh(v.geometry, imp(v.material.color, !!v.geometry.attributes.color)); m.matrixAutoUpdate = false; m.matrix.copy(v.matrix); grp.add(m);
+        if (!v.geometry.boundingBox) v.geometry.computeBoundingBox(); box.union(bb.copy(v.geometry.boundingBox).applyMatrix4(v.matrix));
+      }
+      scene.add(grp); grp.updateMatrixWorld(true);
+      const w = Math.max(-box.min.x, box.max.x, -box.min.z, box.max.z) * 2.08, y0 = box.min.y, h = (box.max.y - y0) * 1.03, kind = name.startsWith('palm') ? 0.9 : name.startsWith('bush') ? 0.62 : 0.7;
+      sz.push(new THREE.Vector4(w, h, y0, kind)); uY.set(y0, h);
+      R.setClearColor(leaf.clone().set(Math.sqrt(leaf.r), Math.sqrt(leaf.g), Math.sqrt(leaf.b)), 0);
+      // from the side
+      cam.left = -w / 2; cam.right = w / 2; cam.bottom = -h / 2; cam.top = h / 2; cam.up.set(0, 1, 0); cam.position.set(0, y0 + h / 2, 200); cam.lookAt(0, y0 + h / 2, 0); cam.updateProjectionMatrix();
+      rt.viewport.set(i * CW, 0, CW, CW); rt.scissor.set(i * CW, 0, CW, CW); R.setRenderTarget(rt); R.clear(); R.render(scene, cam);
+      // from above
+      cam.bottom = -w / 2; cam.top = w / 2; cam.up.set(0, 0, -1); cam.position.set(0, y0 + h + 100, 0); cam.lookAt(0, y0, 0); cam.updateProjectionMatrix();
+      rt.viewport.set(i * CW, CW, CW, CW); rt.scissor.set(i * CW, CW, CW, CW); R.setRenderTarget(rt); R.clear(); R.render(scene, cam);
+      scene.remove(grp); grp.children.forEach(m => m.material.dispose());
+    });
+    R.setRenderTarget(oldT); R.setClearColor(oldC, oldA);
+    // the cards: x across (-0.5..0.5), y up (0..1), z which card (0, 1 upright; 2 lying flat, y then runs across it too)
+    const g = new THREE.InstancedBufferGeometry(), P = [], UV = [], IX = [];
+    for (let c = 0; c < 3; c++) { const o = c * 4; P.push(-0.5, 0, c, 0.5, 0, c, 0.5, 1, c, -0.5, 1, c); UV.push(0, 0, 1, 0, 1, 1, 0, 1); IX.push(o, o + 1, o + 2, o, o + 2, o + 3); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(IX);
+    const cap = STAND.cap[STAND.cap.length - 1], aP = new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4), aQ = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3), 3);
+    aP.setUsage(THREE.DynamicDrawUsage); aQ.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aP', aP); g.setAttribute('aQ', aQ); g.instanceCount = 0;
+    const msaa = W.Q.msaa > 0;
+    const mat = new THREE.ShaderMaterial({
+      side: THREE.DoubleSide, fog: true, alphaToCoverage: msaa,
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {}]),
+      vertexShader: `attribute vec4 aP; attribute vec3 aQ; uniform vec4 uSz[${NV}]; uniform vec2 uStand; uniform vec3 uSunDir;
+        varying vec2 vUv; varying vec3 vK;
+        #include <fog_pars_vertex>
+        ${W.GLSL.shadow}
+        void main(){
+          int v = int(aQ.x + 0.5); vec4 sz = uSz[v]; float sc = aP.w, a = aQ.y; vec3 lp; float shade;
+          if (position.z < 1.5) {
+            float q = a + position.z * 1.5708; vec2 dir = vec2(cos(q), sin(q));
+            lp = vec3(dir.x * position.x * sz.x, sz.z + position.y * sz.y, dir.y * position.x * sz.x);
+            vUv = vec2((aQ.x + uv.x) / ${NV}.0, uv.y * 0.5);
+            shade = mix(0.7, 1.06, position.y) * (1.0 + 0.5 * dot(normalize(uSunDir.xz + 1e-4), dir) * position.x * (1.0 - uSunDir.y));      // darker at the foot; the sunward half lighter
+          } else {
+            vec2 c = vec2(position.x, position.y - 0.5) * sz.x * 0.96, r = vec2(cos(a), sin(a));
+            lp = vec3(c.x * r.x - c.y * r.y, sz.z + sz.y * sz.w, c.x * r.y + c.y * r.x);
+            vUv = vec2((aQ.x + uv.x) / ${NV}.0, 0.5 + uv.y * 0.5);
+            shade = 1.1;
+          }
+          float d = distance(aP.xz, cameraPosition.xz), k = 1.0 - smoothstep(uStand.x * 0.78, uStand.x, d);      // far ones sink into the canopy instead of popping
+          vec3 wp = aP.xyz + lp * sc * vec3(1.0, k, 1.0);
+          vK = vec3(shade * aQ.z, iwCloudShadow(aP.xyz + vec3(0.0, 6.0, 0.0)), k);
+          vec4 mvPosition = viewMatrix * vec4(wp, 1.0); gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `uniform sampler2D tAtlas; varying vec2 vUv; varying vec3 vK;
+        #include <fog_pars_fragment>
+        ${W.GLSL.light}
+        void main(){
+          vec4 t = texture2D(tAtlas, vUv); if (vK.z < 0.02) discard;
+          float al = clamp((t.a - 0.42) / max(fwidth(t.a), 0.0001) + 0.5, 0.0, 1.0); if (al < 0.5 ${msaa ? '&& t.a < 0.25' : ''}) discard;
+          gl_FragColor = vec4(t.rgb * t.rgb * vK.x * iwFlatLight(vK.y), al);
+          #include <fog_fragment>
+        }`
+    });
+    mat.uniforms.tAtlas = { value: rt.texture }; mat.uniforms.uSz = { value: sz }; mat.uniforms.uStand = { value: new THREE.Vector2(600, 0) };
+    mat.userData.linear = true;
+    const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.visible = false; mesh.userData.warm = true; W.scene.add(mesh);
+    const order = []; for (let dz = -8; dz <= 8; dz++) for (let dx = -8; dx <= 8; dx++) order.push([dx, dz, Math.hypot(dx, dz)]); order.sort((a, b) => a[2] - b[2]);
+    stand = { mesh, aP, aQ, cache: new Map(), key: '', order, rt };
+  }
+  function standChunk(cx, cz) {
+    const n = STAND.n, C = STAND.cell, S = C * n, mx = cx * S + S / 2, mz = cz * S + S / 2; let I = null;
+    for (const k of W.islands) if (k.splatData && Math.abs(mx - k.x) < k.size / 2 + S && Math.abs(mz - k.z) < k.size / 2 + S) { I = k; break; }
+    if (!I) return EMPTY;
+    const out = [], N = I.splatN, st = I.size / (N - 1), sp = I.splatData, spec = I.spec;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const gx = cx * n + i, gz = cz * n + j, x = (gx + 0.15 + 0.7 * IW.hash(gx, gz, 71)) * C, z = (gz + 0.15 + 0.7 * IW.hash(gx, gz, 72)) * C;
+      const u = Math.round((x - I.x0) / st), v = Math.round((z - I.z0) / st); if (u < 0 || v < 0 || u >= N || v >= N) continue;
+      const o = (v * N + u) * 4, sand = sp[o] / 255, grass = sp[o + 1] / 255, forest = sp[o + 2] / 255, rock = sp[o + 3] / 255, r = IW.hash(gx, gz, 73);
+      const wood = forest * forest * 1.15, palm = sand * 0.5 + 0.06 * grass, bush = 0.08 * grass + 0.05 * forest;
+      if (r > wood + palm + bush || rock > 0.5) continue;
+      const h = I.height(x, z); if (h < 2.4 || cleared(spec, x, z)) continue;
+      let kind;
+      if (r < wood) kind = (IW.hash(gx, gz, 74) * 3) | 0; else if (r < wood + palm) { if (h > 24) continue; kind = 3 + ((IW.hash(gx, gz, 74) * 2) | 0); } else kind = 5;
+      out.push(x, h - 0.25, z, 0.8 + 0.6 * IW.hash(gx, gz, 75), kind, IW.hash(gx, gz, 76) * 6.283, 0.8 + 0.4 * IW.hash(gx, gz, 77));
+    }
+    return out.length ? new Float32Array(out) : EMPTY;
+  }
+  function standFrame(cam) {
+    const s = stand; if (!s) return;
+    if (!W.islands.length || cam.y > STAND.top) { s.mesh.visible = false; s.key = ''; return; }
+    const qi = Math.max(0, W.QUALITY.indexOf(W.Q)), R = STAND.R[qi], cap = STAND.cap[qi], S = STAND.cell * STAND.n, ccx = Math.floor(cam.x / S), ccz = Math.floor(cam.z / S), key = ccx + ':' + ccz;
+    if (key === s.key) return; s.key = key;
+    const A = s.aP.array, B = s.aQ.array, lim = R / S + 0.75; let n = 0;
+    for (const [dx, dz, d] of s.order) {
+      if (d > lim) break;
+      const k = (ccx + dx) + ':' + (ccz + dz); let c = s.cache.get(k); if (c === undefined) { c = standChunk(ccx + dx, ccz + dz); s.cache.set(k, c); }
+      for (let i = 0; i < c.length && n < cap; i += 7, n++) { A[n * 4] = c[i]; A[n * 4 + 1] = c[i + 1]; A[n * 4 + 2] = c[i + 2]; A[n * 4 + 3] = c[i + 3]; B[n * 3] = c[i + 4]; B[n * 3 + 1] = c[i + 5]; B[n * 3 + 2] = c[i + 6]; }
+      if (n >= cap) break;
+    }
+    s.mesh.geometry.instanceCount = n; s.mesh.visible = n > 0; s.aP.needsUpdate = true; s.aQ.needsUpdate = true; s.mesh.material.uniforms.uStand.value.x = R;
+    if (s.cache.size > 1400) for (const k of s.cache.keys()) { const [x, z] = k.split(':'); if (Math.abs(x - ccx) > 16 || Math.abs(z - ccz) > 16) s.cache.delete(k); }
+  }
 })();
