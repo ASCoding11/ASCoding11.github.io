@@ -185,7 +185,7 @@
       fork: { shirt: '#ffd23f', stripe: '#d9a90a', pants: '#2b2d42', hat: '#3f8cff', hatKind: 'cap', beard: '#5a3a1e', skin: '#d79a6b', axe: false },
       boss: { shirt: '#ffffff', plaid: false, pants: '#3c4b6b', hat: '#e8453c', hatKind: 'hard', beard: '#8a8a8a', skin: '#efb88a', axe: false, clip: true }
     };
-    var player = M.person(LOOK.player); player.scale.setScalar(1.25); scene.add(player);
+    var player = M.person(LOOK.player); scene.add(player); // same size as helpers and customers
     var people = [];   // helpers, by index in core.H
     function helperMesh(i) {
       if (people[i]) return people[i];
@@ -397,7 +397,7 @@
       var L = c.look, pick = function (a, k) { return a[Math.floor(L / k) % a.length]; };
       var hat = L % 3 === 0;
       var m = M.person({ shirt: pick(CUST_SHIRT, 1), plaid: false, pants: pick(CUST_PANTS, 7), skin: pick(CUST_SKIN, 31), hair: pick(CUST_HAIR, 101), hat: pick(CUST_SHIRT, 13), hatKind: hat ? 'cap' : 'none', bun: L % 5 === 1, beard: L % 7 === 2 ? '#4a2f1a' : '', axe: false, noPack: true });
-      m.scale.setScalar(0.82); m.position.set(c.x, 0, c.z); scene.add(m);
+      m.position.set(c.x, 0, c.z); scene.add(m);
       return (custs[id] = { m: m, x: c.x, z: c.z, yaw: Math.PI / 2, got: [], inbound: 0, leaving: false, t: 0, happy: 0, pop: 0 });
     }
     function custArms(cm) { cm.m.updateMatrixWorld(true); var h = 0; for (var i = 0; i < cm.got.length - cm.inbound; i++) h += M.ITEM[cm.got[i][0]].h; return cm.m.userData.back.localToWorld(new THREE.Vector3(0, 0.25 + h, 0)); }
@@ -422,7 +422,7 @@
         var dy = ((cm.wantYaw - cm.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; cm.yaw += dy * Math.min(1, dt * 10);
         if (cm.pop < 1) { cm.pop = Math.min(1, cm.pop + dt * 3); }
         cm.happy = Math.max(0, cm.happy - dt * 1.5);
-        cm.m.position.set(cm.x, Math.sin(cm.happy * Math.PI) * 0.35, cm.z); cm.m.rotation.y = cm.yaw; cm.m.scale.setScalar(0.82 * back(cm.pop));
+        cm.m.position.set(cm.x, Math.sin(cm.happy * Math.PI) * 0.35, cm.z); cm.m.rotation.y = cm.yaw; cm.m.scale.setScalar(back(cm.pop));
         M.animPerson(cm.m, dt, cm.walk ? 0.7 : 0, -1, cm.got.length > 0);
         if (!cm.walk && !cm.got.length) { var u = cm.m.userData; u.body.position.y = Math.abs(Math.sin(t * 2 + cm.x)) * 0.02; }
         cm.m.updateMatrixWorld(true);
