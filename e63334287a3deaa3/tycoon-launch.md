@@ -34,7 +34,7 @@ Back Room card:
               <ul class="feats">
                 <li>Three mines, Sunny Hollow, Ruby Ridge and Frostfang Peak, with 10 shafts each and 8 ores from coal to diamond</li>
                 <li>Hire a manager for every shaft, the lift and the minecart, each with a timed power: Dig Rush, Express or Hustle</li>
-                <li>Catch slackers napping or on their phones and tap them back to work, then hire a Foreman, a Supervisor and a break room to keep things running</li>
+                <li>Catch slackers napping or on their phones and tap them back to work, hire extra hands for every shaft, then a Foreman, a Supervisor and a break room to keep things running</li>
                 <li>Upgrade x1, x10, x50 or Max; every milestone level doubles output and adds miners</li>
                 <li>Cash in for Stars that raise all income, plus 25 goals and 20 trophies</li>
                 <li>Earns while you're away, at half speed, for up to 3 hours, from every part with a manager</li>
@@ -73,7 +73,7 @@ What's new (`news/motherlode.json`):
   "items": [
     "Motherlode: tap a miner and coins start flying, then build a mine ten shafts deep.",
     "Miners fill the crates, the lift hauls the ore up and a minecart runs it to the truck, so upgrade whichever part is too slow.",
-    "Hire managers for every part, catch slackers napping on the job and tap them back to work, then hire a Foreman to upgrade for you.",
+    "Hire managers for every part and extra hands for every shaft, catch slackers napping on the job and tap them back to work, then hire a Foreman to upgrade for you.",
     "Open Ruby Ridge and Frostfang Peak, dig everything from coal to diamonds and cash in for Stars.",
     "Bright cartoon art, 25 goals, 20 trophies and touch controls for your phone."
   ],
@@ -84,7 +84,7 @@ What's new (`news/motherlode.json`):
     "Motherlode: tap a miner and coins start flying, then build a mine ten shafts deep.": "Motherlode: toca a un minero y empiezan a volar monedas; luego construye una mina de diez pozos de profundidad.",
     "Open Ruby Ridge and Frostfang Peak, dig everything from coal to diamonds and cash in for Stars.": "Abre Cresta Rubí y Pico Colmillo Helado, extrae de todo, del carbón a los diamantes, y canjea por Estrellas.",
     "Miners fill the crates, the lift hauls the ore up and a minecart runs it to the truck, so upgrade whichever part is too slow.": "Los mineros llenan las cajas, el ascensor sube el mineral y una vagoneta lo lleva al camión, así que mejora la parte que vaya demasiado lenta.",
-    "Hire managers for every part, catch slackers napping on the job and tap them back to work, then hire a Foreman to upgrade for you.": "Contrata gerentes para cada parte, pilla a los vagos durmiendo en el trabajo y tócalos para que vuelvan, y luego contrata a un capataz que mejore por ti.",
+    "Hire managers for every part and extra hands for every shaft, catch slackers napping on the job and tap them back to work, then hire a Foreman to upgrade for you.": "Contrata gerentes para cada parte y ayudantes extra para cada pozo, pilla a los vagos durmiendo en el trabajo y tócalos para que vuelvan, y luego contrata a un capataz que mejore por ti.",
     "Bright cartoon art, 25 goals, 20 trophies and touch controls for your phone.": "Dibujos alegres de colores, 25 objetivos, 20 trofeos y controles táctiles para el móvil."
   }
 }
