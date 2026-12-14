@@ -696,10 +696,24 @@ test('attack: junk counts, ids and recipients are refused and cost nothing', asy
 
 // ---------- Tycoon perks (tycoon-shop.js; POST /api/wallet/tycoon) ----------
 const TYP = (g, id) => CATALOG.TYCOON.PASSES[g][id].price, TYQ = (id) => CATALOG.TYCOON.PRODUCTS[id].price;
-test('tycoon: the catalogue matches tycoon-shop.js, in whole emeralds', async () => {
+test('tycoon: the catalogue matches tycoon-shop.js, in whole emeralds or whole mangos', async () => {
   assert.deepEqual(Object.keys(CATALOG.TYCOON.GAMES), ['heartwood', 'motherlode', 'gearhead']);
   assert.equal(TYP('heartwood', 'x2'), 25 * 17); assert.equal(TYQ('cash60'), 6 * 17);
-  for (const g of Object.keys(CATALOG.TYCOON.PASSES)) for (const p of Object.values(CATALOG.TYCOON.PASSES[g])) assert.equal(p.price % 17, 0);
+  assert.equal(TYP('motherlode', 'crew1'), 60); assert.equal(TYQ('cash5'), 8);     // the small things are priced in mangos
+  for (const g of Object.keys(CATALOG.TYCOON.PASSES)) for (const [id, p] of Object.entries(CATALOG.TYCOON.PASSES[g])) {
+    assert.ok(Number.isInteger(p.price) && p.price > 0);
+    if (!/^crew/.test(id)) assert.equal(p.price % 17, 0, g + ':' + id);
+  }
+});
+test('tycoon: a mango-priced pass charges exactly its mangos', async () => {
+  world(); CATALOG.PUBLIC = true;
+  seed(ALICE, { balance: 100 });
+  const a = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'gearhead', what: 'crew1', req: 'reqmango0001' } });
+  assert.equal(a.status, 200); assert.equal(a.data.spent, 60); assert.equal(bal(ALICE), 40);
+  assert.ok(a.data.state.owned.includes('ty:gearhead:crew1'));
+  const b = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'gearhead', what: 'crew2', req: 'reqmango0002' } });
+  assert.equal(b.status, 402); assert.equal(bal(ALICE), 40);
+  CATALOG.PUBLIC = false;
 });
 test('tycoon: a pass is charged once, owned, and refused the second time; shut while closed', async () => {
   world(); CATALOG.PUBLIC = false;

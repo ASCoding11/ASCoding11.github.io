@@ -5,8 +5,12 @@
  *             storage, better offline earnings, and one special per game.
  *   PRODUCTS  bought as often as wanted (a Roblox "developer product"): cash worth some minutes of the player's current
  *             income, and timed 2x boosts.
- * Prices are whole emeralds (`em`); the server charges em x 17 mangos (wallet.js MANGOS_PER_EMERALD). Emeralds sell at
- * 7 for $0.99 (wallet.js EMERALD_PACKS), so 1 emerald is about 14 cents. Bigger cash products are better value on purpose.
+ * Prices are whole emeralds (`em`, the server charges em x 17 mangos: wallet.js MANGOS_PER_EMERALD) or, for the small
+ * things, whole mangos (`mg`). Emeralds sell at 7 for $0.99 (wallet.js EMERALD_PACKS), so 1 emerald is about 14 cents and
+ * a mango under 1 cent. Bigger cash products are better value on purpose.
+ * Every game also sells the same four SHARED passes: Extra Hands I, II and III (crew1-3: each lets the player hire one
+ * more of every helper past the game's normal max, so a game's caps are max + TycoonShop.crew(perks)) and Mega Profits
+ * (mega: another 2x on every sale, 4x with 2x Profits).
  *
  * THE SERVER IS THE TRUTH. After changing anything in CATALOG below, run  node e63334287a3deaa3/shop/tools/server-data.js
  * and commit functions/_catalog.js (CATALOG.TYCOON): the server only sells what it lists there, at its own price.
@@ -20,7 +24,12 @@
  * Its value, if any ('cash', 'boost' or 'passes'), opens the panel at that part. TycoonShop.available() says whether the
  * shop is open to this player, and document gets a `tycoon:shopstate` event { detail: { available } } whenever that changes,
  * so a game can show or hide its own shop shortcuts (a "+" by the cash, a 2x boost button). TycoonShop.open(section) opens
- * it from game code, and does nothing while the shop is shut.
+ * it from game code, and does nothing while the shop is shut; a pass id ('crew1', 'mega', or 'crew' for the next Extra Hands
+ * not owned yet) opens it at that pass.
+ * INSTANT BUY. When the player is short of cash for something in the game, TycoonShop.quickOffer(short) gives the smallest
+ * cash product that covers it ({ id, name, cash, price } with price like '\uD83E\uDD6D 8', or null), and
+ * TycoonShop.quickBuy(short, label, done) asks "Buy a Cash Bag for 8 mangos and get <label> now?", buys it, pays the cash
+ * in and then calls done() so the game finishes the purchase. TycoonShop.price(id) is any pass or product's price label.
  *
  * A GAME USES IT like this (after loading ../wallet.js and ../tycoon-shop.js; captains.js is already in its <head>):
  *   TycoonShop.perksNow('heartwood')   the passes this browser last saw on the account, for core.setPerks() before the
@@ -64,10 +73,21 @@
     ]
   };
   // The same products in every game. cash: minutes of the player's current income; boost: [multiplier, seconds].
+  // Sold in every game, after its own six. crew1-3 cost mangos: small, so players top up their crew a little at a time.
+  var SHARED = [
+    { id: 'crew1', name: 'Extra Hands I', mg: 60, ico: 'crew', desc: 'Hire 1 more of every helper, past the usual max.' },
+    { id: 'crew2', name: 'Extra Hands II', mg: 120, ico: 'crew', desc: 'Hire 1 more of every helper again.' },
+    { id: 'crew3', name: 'Extra Hands III', mg: 200, ico: 'crew', desc: 'One more of every helper on top of that.' },
+    { id: 'mega', name: 'Mega Profits', em: 40, ico: 'x2', desc: 'Another 2x on every sale. With 2x Profits, that is 4x.' }
+  ];
+  Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED); });
+
   var PRODUCTS = [
+    { id: 'cash5', name: 'Cash Bag', mg: 8, ico: 'cash', cash: 5, desc: '5 minutes of your income, now.' },
     { id: 'cash15', name: 'Cash Crate', em: 2, ico: 'cash', cash: 15, desc: '15 minutes of your income, now.' },
     { id: 'cash60', name: 'Cash Truck', em: 6, ico: 'cash', cash: 60, desc: 'An hour of your income, now.' },
     { id: 'cash240', name: 'Cash Vault', em: 18, ico: 'cash', cash: 240, desc: 'Four hours of your income, now. The best value.' },
+    { id: 'boost10', name: '2x Boost: 10 minutes', mg: 10, ico: 'bolt', boost: [2, 600], desc: 'All income doubled for 10 minutes.' },
     { id: 'boost30', name: '2x Boost: 30 minutes', em: 3, ico: 'bolt', boost: [2, 1800], desc: 'All income doubled for 30 minutes. Stacks with 2x Profits.' },
     { id: 'boost120', name: '2x Boost: 2 hours', em: 9, ico: 'bolt', boost: [2, 7200], desc: 'All income doubled for 2 hours. Stacks with 2x Profits.' }
   ];
@@ -184,6 +204,7 @@
     moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     axe: '<path d="M14 4l6 6-3 3-6-6z"/><path d="M12 9L4 20"/>',
     lift: '<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>',
+    crew: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8v6M14 11h6"/>',
     crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
     car: '<path d="M4 16v-3l2-4.5A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.8 1.5L20 13v3"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/>',
     cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9v.01M17.5 15v.01"/>',
@@ -193,6 +214,11 @@
   function svg(k, cls) { return '<svg class="' + (cls || 'ts-i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || '') + '</svg>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function emStr(n) { return L(n === 1 ? '{n} emerald' : '{n} emeralds', { n: n }); }
+  // An item's price: in mangos for the server, as words for the confirm step, and as a short chip for buttons.
+  var GEM = '\uD83D\uDC8E', MANGO = '\uD83E\uDD6D';
+  function mangosOf(it) { return it.mg ? it.mg : it.em * MPE; }
+  function priceWords(it) { return it.mg ? L(it.mg === 1 ? '{n} mango' : '{n} mangos', { n: it.mg }) : emStr(it.em); }
+  function priceChip(it) { return it.mg ? MANGO + ' ' + it.mg : GEM + ' ' + it.em; }
   function balStr(m) {
     if (SV.captain) return L('Captain: free');
     var e = Math.floor(m / MPE), r = m - e * MPE;
@@ -216,8 +242,9 @@
     '.ts-ft{margin:12px 2px 0;color:#8ea398;font-weight:500;font-size:12px}.ts-ft a{color:#7ff0b0}' +
     '.ts-gate{padding:22px 6px;text-align:center}.ts-gate p{margin:0 0 12px;color:#c9d6cf;font-weight:500}' +
     '.ts-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483001;background:#12301f;color:#bfffd9;border:1px solid rgba(60,220,140,.5);border-radius:999px;padding:8px 16px;font:700 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .4s}' +
+    '.ts-small{width:min(400px,100%)}.ts-q{padding:4px 2px 2px}.ts-q p{margin:0 0 12px;color:#dfe9e3;font-weight:600;font-size:15px}.ts-q .ts-it{margin-bottom:12px}.ts-row{display:flex;gap:8px;flex-wrap:wrap}.ts-row .ts-b{flex:1;min-height:42px;font-size:15px}' +
     '@media (max-width:520px){.ts-card{padding:12px}.ts-grid{grid-template-columns:1fr}.ts-hd h2{font-size:18px}}';
-  var ov = null, msgT = 0, sure = '', sureT = 0;
+  var ov = null, msgT = 0, sure = '', sureT = 0, qb = null;
   function ensureCss() { if (document.getElementById('ts-css')) return; var s = document.createElement('style'); s.id = 'ts-css'; s.textContent = CSS; document.head.appendChild(s); }
   function toastEl(t) {
     ensureCss();
@@ -244,13 +271,14 @@
   // open('cash' | 'boost' | 'passes') scrolls that part of the shop into view and makes it glow for a moment.
   function focusWant() {
     if (!want || !ov) return;
+    if (want === 'crew') { var c = (PASSES[G.game] || []).filter(function (p) { return /^crew/.test(p.id) && SV.owned.indexOf('ty:' + G.game + ':' + p.id) < 0; })[0]; want = c ? c.id : 'crew1'; }
     var el = ov.querySelector('[data-sec="' + want + '"]'); if (!el) return;
     want = '';
     try { el.scrollIntoView({ block: 'center' }); } catch (e) {}
     el.classList.add('ts-hl'); setTimeout(function () { el.classList.remove('ts-hl'); }, 1600);
   }
-  function close() { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); sure = ''; try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: false } })); } catch (e) {} }
-  api.open = function (section) { if (G && shopOpen()) open(section); }; api.close = close; api.isOpen = function () { return !!(ov && ov.parentNode); };
+  function close() { qb = null; if (ov && ov.parentNode) ov.parentNode.removeChild(ov); sure = ''; try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: false } })); } catch (e) {} }
+  api.open = function (section) { if (G && shopOpen()) { qb = null; open(section); } }; api.close = close; api.isOpen = function () { return !!(ov && ov.parentNode); };
   // While the panel is open it has the keyboard, wherever focus is (a purchase redraws it, dropping focus to the page):
   // Esc closes it and the game never sees a key, so WASD and the game's own Esc menu don't fire under it.
   window.addEventListener('keydown', function (e) {
@@ -262,7 +290,7 @@
   function render() {
     if (!ov || !ov.parentNode || !G) return;
     var game = G.game, h = '';
-    h += '<div class="ts-card"><div class="ts-hd"><h2>' + esc(L('{g} Shop', { g: GAMES[game] })) + '</h2>';
+    h += '<div class="ts-card' + (qb ? ' ts-small' : '') + '"><div class="ts-hd"><h2>' + esc(qb ? L('Buy now') : L('{g} Shop', { g: GAMES[game] })) + '</h2>';
     if (SV.signedIn && !SV.closed) h += '<span class="ts-bal">' + svg('gem') + esc(balStr(SV.balance)) + '</span>';
     if (SV.test) h += '<span class="ts-tag">' + esc(L('Test mode')) + '</span>';
     h += '<button type="button" class="ts-x" data-a="close" aria-label="' + esc(L('Close')) + '">&times;</button></div>';
@@ -270,25 +298,28 @@
     else if (SV.signedIn === false) h += '<div class="ts-gate"><p>' + esc(L('Passes and boosts belong to your Google account, so they work on every device you sign in on.')) + '</p><button type="button" class="ts-b" data-a="signin">' + esc(L('Sign in with Google')) + '</button></div>';
     else if (SV.closed) h += '<div class="ts-gate"><p>' + esc(L('The shop isn’t open yet.')) + '</p></div>';
     else if (SV.error && !SV.balance && !SV.owned.length) h += '<div class="ts-gate"><p>' + esc(SV.error) + '</p><button type="button" class="ts-b alt" data-a="retry">' + esc(L('Try again')) + '</button></div>';
+    else if (qb) h += quickHtml();
     else {
-      h += '<div class="ts-h3" data-sec="passes">' + esc(L('Game passes: buy once, keep for good')) + '</div><div class="ts-grid">';
-      (PASSES[game] || []).forEach(function (p) {
+      var passHtml = function (p) {
         var own = SV.owned.indexOf('ty:' + game + ':' + p.id) >= 0, k = 'pass:' + p.id;
-        h += '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' +
+        return '<div class="ts-it" data-sec="' + p.id + '">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' +
           (own ? '<button type="button" class="ts-b own" disabled>' + esc(L('Owned')) + '</button>'
-            : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: emStr(p.em) }) : emStr(p.em)) + '</button>') + '</div></div>';
-      });
-      h += '</div><div class="ts-h3">' + esc(L('Cash and boosts: buy any time')) + '</div><div class="ts-grid">';
+            : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: priceWords(p) }) : priceChip(p)) + '</button>') + '</div></div>';
+      };
+      var mine = (PASSES[game] || []).filter(function (p) { return !/^crew/.test(p.id); }), crew = (PASSES[game] || []).filter(function (p) { return /^crew/.test(p.id); });
+      h += '<div class="ts-h3" data-sec="passes">' + esc(L('Game passes: buy once, keep for good')) + '</div><div class="ts-grid">' + mine.map(passHtml).join('') + '</div>';
+      if (crew.length) h += '<div class="ts-h3">' + esc(L('More helpers: past the usual max')) + '</div><div class="ts-grid">' + crew.map(passHtml).join('') + '</div>';
+      h += '<div class="ts-h3">' + esc(L('Cash and boosts: buy any time')) + '</div><div class="ts-grid">';
       var secs = {};
       PRODUCTS.forEach(function (p) {
         var k = 'prod:' + p.id, now = '', sec = p.cash ? 'cash' : 'boost', tag = secs[sec] ? '' : ' data-sec="' + sec + '"';
         secs[sec] = 1;
         if (p.cash) { var v = 0; try { v = G.core.cashFor(p.cash * 60); } catch (e) {} now = L('Worth {m} right now', { m: money(v) }); }
         h += '<div class="ts-it"' + tag + '>' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' + (now ? '<em>' + esc(now) + '</em>' : '') +
-          '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: emStr(p.em) }) : emStr(p.em)) + '</button></div></div>';
+          '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: priceWords(p) }) : priceChip(p)) + '</button></div></div>';
       });
       h += '</div><div class="ts-msg" id="ts-msg"></div>';
-      h += '<div class="ts-ft">' + esc(L('Prices are in emeralds (7 for $0.99). Tap a price, then tap again to confirm.')) + ' <a href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a></div>';
+      h += '<div class="ts-ft">' + esc(L('Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.')) + ' <a href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a></div>';
     }
     h += '</div>';
     ov.innerHTML = h;
@@ -300,6 +331,8 @@
     var a = b.getAttribute('data-a');
     if (a === 'close') return close();
     if (a === 'retry') { SV.ready = false; render(); return refresh(); }
+    if (a === 'full') { qb = null; want = 'cash'; render(); return; }
+    if (a === 'qbuy') { var o = qb && quickOffer(qb.short); if (o) buy('prod:' + o.id, qb); return; }
     if (a === 'signin') {
       store().then(function (St) { if (!St || !St.signIn) throw new Error('no'); return St.signIn(); }).then(function () { SV.ready = false; render(); return refresh(); }, function () { SV.error = L('Couldn’t sign in. Try again.'); render(); });
       return;
@@ -310,7 +343,7 @@
       sure = ''; buy(k);
     }
   }
-  function buy(k) {
+  function buy(k, q) {
     if (busy || !G) return;
     var parts = k.split(':'), what = parts[1], isPass = parts[0] === 'pass', item = isPass ? passOf(G.game, what) : prodOf(what);
     if (!item) return;
@@ -319,14 +352,45 @@
       busy = false;
       if (d.state) adopt(d.state);                       // passes switch on and the grant is applied and claimed in adopt()
       if (isPass) say(L('{n} is yours', { n: L(item.name) }));
+      if (q) { close(); try { q.fn && q.fn(); } catch (e) {} return; }   // instant buy: the cash is in, so the game finishes the purchase
       msg(L('Done. Thanks for supporting the site!'));
     }, function (e) {
       busy = false; render();
-      if (e.reason === 'funds') msg(L('You need {n} more. Get emeralds below.', { n: balStr((e.data && e.data.need) || 0) }), true);
+      if (e.reason === 'funds') msg(L(q ? 'You need {n} more.' : 'You need {n} more. Get emeralds below.', { n: balStr((e.data && e.data.need) || 0) }), true);
       else if (e.reason === 'signin') { SV.signedIn = false; render(); }
       else msg(e.message, true);
     });
   }
+
+  // ---------------------------------------------------------------- instant buy
+  // The smallest cash product that covers a shortfall right now (its cash follows the player's income), or null.
+  function quickOffer(short) {
+    if (!G || !(short > 0)) return null;
+    var best = null;
+    PRODUCTS.forEach(function (p) {
+      if (!p.cash || best) return;
+      var v = 0; try { v = +G.core.cashFor(p.cash * 60) || 0; } catch (e) {}
+      if (v >= short) best = { id: p.id, name: L(p.name), cash: v, price: priceChip(p), words: priceWords(p) };
+    });
+    return best;
+  }
+  function quickHtml() {
+    var o = quickOffer(qb.short), p = o && prodOf(o.id);
+    if (!o) return '<div class="ts-q"><p>' + esc(L('That costs more than our biggest cash pack right now.')) + '</p><div class="ts-row"><button type="button" class="ts-b alt" data-a="full">' + esc(L('See the shop')) + '</button></div></div>';
+    return '<div class="ts-q"><p>' + esc(L('You are {m} short for {l}.', { m: money(qb.short), l: qb.label })) + '</p>' +
+      '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(o.name) + ': +' + esc(money(o.cash)) + '</b><small>' + esc(L('Buy it and {l} is yours straight away.', { l: qb.label })) + '</small></div></div>' +
+      '<div class="ts-row"><button type="button" class="ts-b" data-a="qbuy"' + (busy ? ' disabled' : '') + '>' + esc(L('Buy for {p}', { p: o.words })) + '</button>' +
+      '<button type="button" class="ts-b alt" data-a="full">' + esc(L('More options')) + '</button></div><div class="ts-msg" id="ts-msg"></div></div>';
+  }
+  api.quickOffer = function (short) { return api.available() ? quickOffer(short) : null; };
+  api.quickBuy = function (short, label, done) {
+    if (!api.available() || !(short > 0)) return false;
+    qb = { short: short, label: String(label || ''), fn: done }; open('');
+    return true;
+  };
+  api.price = function (id) { var it = (G && passOf(G.game, id)) || prodOf(id); return it ? priceChip(it) : ''; };
+  // How many Extra Hands passes the perks hold (0-3): the extra helpers a game allows past its normal max.
+  api.crew = function (perks) { return perks ? (perks.crew1 ? 1 : 0) + (perks.crew2 ? 1 : 0) + (perks.crew3 ? 1 : 0) : 0; };
 
   // ---------------------------------------------------------------- buttons and start
   var lastOn = null;
@@ -340,7 +404,7 @@
   api.available = function () { return !!G && !!shopOpen(); };
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-tycoon-shop]');
-    if (b && G && shopOpen()) { e.preventDefault(); open(b.getAttribute('data-tycoon-shop') || ''); }
+    if (b && G && shopOpen()) { e.preventDefault(); qb = null; open(b.getAttribute('data-tycoon-shop') || ''); }
   });
   api.attach = function (opts) {
     if (!opts || !GAMES[opts.game] || !opts.core) return;
@@ -392,6 +456,16 @@
     'Four hours of your income, now. The best value.': 'Cuatro horas de tus ingresos, ya. El mejor precio.',
     'All income doubled for 30 minutes. Stacks with 2x Profits.': 'Todos los ingresos al doble por 30 minutos. Se suma a Ganancias x2.',
     'All income doubled for 2 hours. Stacks with 2x Profits.': 'Todos los ingresos al doble por 2 horas. Se suma a Ganancias x2.',
-    'Shop': 'Tienda'
+    'Shop': 'Tienda', '{n} mango': '{n} mango', '{n} mangos': '{n} mangos',
+    'Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.': 'Los precios están en esmeraldas (7 por US$0,99) y mangos (17 hacen una esmeralda). Toca un precio y vuelve a tocarlo para confirmar.',
+    'More helpers: past the usual max': 'Más ayudantes: por encima del máximo', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
+    'Mega Profits': 'Megaganancias', 'Hire 1 more of every helper, past the usual max.': 'Contrata 1 más de cada ayudante, por encima del máximo normal.',
+    'Hire 1 more of every helper again.': 'Contrata otra vez 1 más de cada ayudante.', 'One more of every helper on top of that.': 'Uno más de cada ayudante, además de eso.',
+    'Another 2x on every sale. With 2x Profits, that is 4x.': 'Otro x2 en cada venta. Con Ganancias x2, es x4.',
+    'Cash Bag': 'Bolsa de dinero', '5 minutes of your income, now.': '5 minutos de tus ingresos, ya.',
+    '2x Boost: 10 minutes': 'Potenciador x2: 10 minutos', 'All income doubled for 10 minutes.': 'Todos los ingresos al doble por 10 minutos.',
+    'Buy now': 'Comprar ya', 'You need {n} more.': 'Te faltan {n}.', 'That costs more than our biggest cash pack right now.': 'Eso cuesta más que nuestro paquete de dinero más grande por ahora.',
+    'See the shop': 'Ver la tienda', 'You are {m} short for {l}.': 'Te faltan {m} para {l}.', 'Buy it and {l} is yours straight away.': 'Cómpralo y {l} es tuyo al instante.',
+    'Buy for {p}': 'Comprar por {p}', 'More options': 'Más opciones'
   });
 })();
