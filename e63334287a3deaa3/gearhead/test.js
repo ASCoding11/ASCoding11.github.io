@@ -305,6 +305,35 @@ test('perks: x2 doubles service, sale and restoration-sale pay, once', () => {
   c.setPerks({ x2: true }); near(c.payMult(false), 4 * m, 1e-9, 'setting again does not stack');
   c.setPerks({}); near(c.payMult(false), 2 * m);
 });
+test('perks: mega is another x2, x4 with x2; unknown keys are harmless', () => {
+  const c = mk(); const m = c.payMult(false), s = c.saleMult();
+  c.setPerks({ mega: true }); near(c.payMult(false), 2 * m); near(c.saleMult(), 2 * s);
+  c.setPerks({ mega: true, x2: true, nonsense: true, crew9: 1 }); near(c.payMult(false), 4 * m); near(c.saleMult(), 4 * s);
+  assert.strictEqual(c.perks.nonsense, undefined);
+});
+test('staff caps: a normal max from the buildings, +1 per Extra Hands pass', () => {
+  const c = mk(); c.S.cash = 1e15; buildAll(c, 'foreman');
+  const base = {}; D.STAFF.forEach(st => { base[st.id] = c.staffCap(st.id); assert.strictEqual(base[st.id], c.staffBase(st.id)); });
+  assert.ok(base.cashier === 1 && base.foreman === 1);
+  // fill the cashier to the cap: the next hire is refused
+  while (c.S.staff.cashier < base.cashier) assert.ok(c.hire('cashier').ok);
+  assert.strictEqual(c.hire('cashier').ok, false);
+  c.setPerks({ crew1: true }); assert.strictEqual(c.crewExtra(), 1); assert.strictEqual(c.staffCap('cashier'), base.cashier + 1);
+  assert.ok(c.hire('cashier').ok); assert.strictEqual(c.hire('cashier').ok, false);
+  c.setPerks({ crew1: true, crew2: true, crew3: true }); assert.strictEqual(c.staffCap('foreman'), base.foreman + 3);
+  // a role that is not open yet stays shut, whatever the passes
+  const shut = D.STAFF.filter(st => !c.staffBase(st.id))[0]; if (shut) assert.strictEqual(c.staffCap(shut.id), 0);
+  // losing the passes never fires anyone, it only stops new hires
+  c.setPerks({}); assert.strictEqual(c.S.staff.cashier, base.cashier + 1); assert.strictEqual(c.hire('cashier').ok, false);
+  const again = makeCore(JSON.parse(JSON.stringify(c.S))); assert.strictEqual(again.S.staff.cashier, base.cashier + 1, 'the save keeps them');
+});
+test('staff caps: mechanics past the bays are assistants (+25% work each)', () => {
+  const c = mk(); c.S.cash = 1e15; buildAll(c, 'staff');
+  while (c.S.staff.mechanic < c.staffCap('mechanic')) assert.ok(c.hire('mechanic').ok);
+  near(c.mechAssist(), 1); assert.strictEqual(c.S.staff.mechanic, c.bays());
+  c.setPerks({ crew1: true, crew2: true }); assert.ok(c.hire('mechanic').ok); assert.ok(c.hire('mechanic').ok);
+  near(c.mechAssist(), 1.5); assert.strictEqual(c.helpers().filter(h => h.role === 'mechanic').length, c.bays(), 'assistants never slack');
+});
 test('perks: auto-collect sends staff takings straight to cash', () => {
   const c = mk(); c.S.cash = 1e4; buildAll(c, 'mech1');
   run(c, 30); assert.ok(c.S.till > 0);

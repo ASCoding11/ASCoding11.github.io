@@ -1,6 +1,6 @@
 /* Gearhead models: every car, person and prop is built here from simple shapes, in code (no model files).
    GH.models.car(id, looks)  a car group facing +z, with .wheels (front two steer), .body (rolls), .brake (lights)
-   GH.models.person(kind)    a blocky person with .parts for walking and working animations
+   GH.models.person(kind)    a rounded toy person with .parts for walking and working animations
    plus props (tree, lamp, bench, cone, tire stack, toolbox, label sprites). Geometry and materials are cached and
    shared, so a hundred customer cars cost a few dozen materials.
    THE LOOK: bright toy town. Colours are used as written (the renderer's output is linear, textures too), and matte
@@ -200,10 +200,10 @@
     return p;
   };
 
-  // ---------- people: blocky, toy-like (our own design: round head, mitten hands, a cap or hair)
+  // ---------- people: toy-like (our own design: round head, mitten hands, a cap or hair)
   var KIND = {
     player: { shirt: 0xff2f5b, pants: 0x2848c8, skin: 0xffc99e, hat: 0xffcc1a, hair: 0x3a2a1c },
-    mechanic: { shirt: 0x1f8bff, pants: 0x1f8bff, skin: 0xe0a77a, hat: 0xff3d3d, overalls: true },
+    mechanic: { shirt: 0xeaf3ff, pants: 0x1f8bff, skin: 0xe0a77a, hat: 0xff3d3d, hair: 0x2a1d14, overalls: true },
     sales: { shirt: 0x2238a8, pants: 0x2238a8, skin: 0xf6c9a4, hair: 0x2a1d14, tie: 0xffc21f },
     restorer: { shirt: 0xff7a1a, pants: 0x3a3f66, skin: 0xc98a5e, hat: 0x2b2f6a },
     factory: { shirt: 0x24b5a0, pants: 0x2b2f5a, skin: 0xedb890, hat: 0xffcc1a, hard: true },
@@ -214,39 +214,64 @@
     detailer: { shirt: 0x22e0c0, pants: 0x2b2f5a, skin: 0x8d5a3b, hat: 0xff5ad1, rag: 0xffd21f },
     foreman: { shirt: 0x2f5bff, pants: 0x3a3f66, skin: 0xffc99e, hat: 0xffffff, hard: true, vest: 0xd8ff3a, clip: true }
   };
+  var HAIRS = [0x3a2a1c, 0x1c1410, 0x8a4a1f, 0xe0b050, 0x6a4a2a];
+  var FACE = {};
+  Object.defineProperty(FACE, 'eye', { get: function () { return mat('faceEye', function () { return new THREE.MeshBasicMaterial({ color: 0x1d1a24 }); }); } });
+  Object.defineProperty(FACE, 'shine', { get: function () { return mat('faceShine', function () { return new THREE.MeshBasicMaterial({ color: 0xffffff }); }); } });
+  Object.defineProperty(FACE, 'cheek', { get: function () { return mat('faceCheek', function () { return new THREE.MeshBasicMaterial({ color: 0xff8fa8, transparent: true, opacity: 0.7 }); }); } });
   var SHIRTS = [0xb04dff, 0x3ddc6a, 0x1fc8ff, 0xffd21f, 0xff3d6e, 0xff8a1f, 0xff5ad1, 0x4d6bff, 0x22e0c0], SKINS = [0xffc99e, 0xe0a77a, 0xc98a5e, 0x8d5a3b, 0xf6c9a4];
-  var faceTex = null;
-  function face() {
-    if (faceTex) return faceTex;
-    var cv = document.createElement('canvas'); cv.width = cv.height = 64; var x = cv.getContext('2d');
-    x.fillStyle = '#2a1d14'; x.beginPath(); x.arc(22, 28, 4, 0, 7); x.arc(42, 28, 4, 0, 7); x.fill();
-    x.strokeStyle = '#2a1d14'; x.lineWidth = 3; x.beginPath(); x.arc(32, 36, 10, 0.3, Math.PI - 0.3); x.stroke();
-    faceTex = new THREE.CanvasTexture(cv); return faceTex;
-  }
+  // Rounded toy people: a big round head with dot eyes, a smile and rosy cheeks, a soft capsule body, mitten hands and
+  // chunky shoes. Proportions stay those of the old blocky people (hips 0.74, shoulders 1.38, head 1.62) so every
+  // pose, label and bubble lines up. Geometry and materials are shared, so a crowd costs little.
+  var dark2 = null;
+  function cap(r, len) { var k = 'cap' + r + ',' + len; return geoC[k] || (geoC[k] = new THREE.CapsuleGeometry(r, len, 4, 10)); }
+  function sph(r, ws, hs, ts, tl) { var k = 's' + r + ',' + ws + ',' + (ts || 0) + ',' + (tl || 0); return geoC[k] || (geoC[k] = new THREE.SphereGeometry(r, ws, hs, 0, Math.PI * 2, ts || 0, tl || Math.PI)); }
   M.person = function (kind, seed) {
     var k = Object.assign({}, KIND[kind] || KIND.visitor);
-    if (seed != null && (kind === 'buyer' || kind === 'visitor')) { k.shirt = SHIRTS[seed % SHIRTS.length]; k.skin = SKINS[(seed >> 3) % SKINS.length]; }
+    if (seed != null && (kind === 'buyer' || kind === 'visitor')) { k.shirt = SHIRTS[seed % SHIRTS.length]; k.skin = SKINS[(seed >> 3) % SKINS.length]; k.hair = HAIRS[(seed >> 1) % HAIRS.length]; }
     var g = new THREE.Group(), P = {};
-    var shirt = std(k.shirt, 0.75), pants = std(k.pants, 0.8), skin = std(k.skin, 0.6);
-    function limb(w, h, d, m, x, y) { var piv = new THREE.Group(); piv.position.set(x, y, 0); var o = mesh(box(w, h, d), m, 0, -h / 2, 0); piv.add(o); g.add(piv); return piv; }
-    P.ll = limb(0.24, 0.72, 0.26, pants, -0.14, 0.74); P.rl = limb(0.24, 0.72, 0.26, pants, 0.14, 0.74);
-    var torso = mesh(box(0.6, 0.66, 0.32), shirt, 0, 1.07, 0); g.add(torso); P.torso = torso;
-    if (k.overalls) torso.add(mesh(box(0.42, 0.3, 0.34), std(0xf3efe6, 0.8), 0, 0.12, 0, false));
-    if (k.vest) { torso.add(mesh(box(0.64, 0.56, 0.36), std(k.vest, 0.6), 0, -0.03, 0, false)); torso.add(mesh(box(0.66, 0.06, 0.38), std(0xe8eef6, 0.2, 0.6), 0, -0.12, 0, false)); }
-    if (k.tie) torso.add(mesh(box(0.08, 0.4, 0.34), std(k.tie, 0.5, 0.3), 0, 0.05, 0, false));
-    P.la = limb(0.2, 0.62, 0.22, shirt, -0.41, 1.38); P.ra = limb(0.2, 0.62, 0.22, shirt, 0.41, 1.38);
-    P.la.children[0].add(mesh(box(0.2, 0.14, 0.22), skin, 0, -0.36, 0, false)); P.ra.children[0].add(mesh(box(0.2, 0.14, 0.22), skin, 0, -0.36, 0, false));
+    var shirt = std(k.shirt, 0.75), pants = std(k.pants, 0.8), skin = std(k.skin, 0.6), shoe = dark2 || (dark2 = std(0x2b2f3a, 0.7));
+    function limb(r, h, m, x, y) { var piv = new THREE.Group(); piv.position.set(x, y, 0); var o = mesh(cap(r, h - 2 * r), m, 0, -h / 2, 0); piv.add(o); g.add(piv); return piv; }
+    P.ll = limb(0.13, 0.72, pants, -0.14, 0.74); P.rl = limb(0.13, 0.72, pants, 0.14, 0.74);
+    [P.ll, P.rl].forEach(function (l) { var sh = mesh(sph(0.15, 10, 6, 0, Math.PI / 2), shoe, 0, -0.36, 0.05, false); sh.scale.set(1, 0.9, 1.45); l.children[0].add(sh); });
+    var torso = new THREE.Group(); torso.position.y = 1.07; g.add(torso); P.torso = torso;
+    var body = mesh(cap(0.28, 0.16), shirt, 0, 0, 0); body.scale.set(1.05, 1, 0.74); torso.add(body);
+    if (k.overalls) {   // a bib and straps in the trouser colour over the shirt
+      torso.add(mesh(box(0.34, 0.3, 0.05), pants, 0, -0.06, 0.205, false));
+      [-0.12, 0.12].forEach(function (x) { torso.add(mesh(box(0.06, 0.34, 0.04), pants, x, 0.16, 0.2, false)); });
+    }
+    if (k.vest) {   // an open hi-vis vest: two front panels and a reflective band
+      var vm = std(k.vest, 0.6);
+      [-0.16, 0.16].forEach(function (x) { torso.add(mesh(box(0.2, 0.5, 0.05), vm, x, 0, 0.2, false)); torso.add(mesh(box(0.2, 0.05, 0.06), std(0xe8eef6, 0.2, 0.6), x, -0.12, 0.205, false)); });
+    }
+    if (k.tie) torso.add(mesh(box(0.08, 0.36, 0.03), std(k.tie, 0.5, 0.3), 0, 0.02, 0.215, false));
+    P.la = limb(0.1, 0.62, shirt, -0.36, 1.36); P.ra = limb(0.1, 0.62, shirt, 0.36, 1.36);
+    P.la.children[0].add(mesh(sph(0.115, 10, 8), skin, 0, -0.33, 0, false)); P.ra.children[0].add(mesh(sph(0.115, 10, 8), skin, 0, -0.33, 0, false));
     if (k.clip) { var cb = mesh(box(0.34, 0.44, 0.04), std(0xb07a45, 0.8), 0.05, -0.42, 0.16, false); cb.add(mesh(box(0.28, 0.32, 0.01), std(0xffffff, 0.9), 0, -0.02, 0.025, false)); cb.rotation.x = -0.4; P.la.children[0].add(cb); }
     if (k.rag) P.ra.children[0].add(mesh(box(0.22, 0.08, 0.3), std(k.rag, 0.9), 0, -0.45, 0.05, false));
     var head = new THREE.Group(); head.position.y = 1.62; g.add(head); P.head = head;
-    head.add(mesh(cyl(0.26, 0.26, 0.48, 16), skin, 0, 0.2, 0));
-    var f = new THREE.Mesh(geoC.face || (geoC.face = new THREE.PlaneGeometry(0.36, 0.36)), mat('face', function () { return new THREE.MeshStandardMaterial({ map: face(), transparent: true, alphaTest: 0.5, roughness: 0.8 }); }));
-    f.position.set(0, 0.2, 0.262); head.add(f);
+    head.add(mesh(cyl(0.1, 0.12, 0.16, 8), skin, 0, -0.04, 0, false));            // neck
+    head.add(mesh(sph(0.33, 16, 12), skin, 0, 0.26, 0));                       // head
+    [-1, 1].forEach(function (sx) {
+      head.add(mesh(sph(0.075, 8, 6), skin, sx * 0.32, 0.24, 0, false));       // ears
+      var eye = mesh(sph(0.052, 8, 6), FACE.eye, sx * 0.115, 0.29, 0.29, false); eye.scale.z = 0.6; head.add(eye);
+      head.add(mesh(sph(0.018, 6, 4), FACE.shine, sx * 0.115 + 0.018, 0.31, 0.322, false));
+      var ch = mesh(sph(0.06, 8, 6), FACE.cheek, sx * 0.19, 0.19, 0.25, false); ch.scale.set(1, 0.6, 0.35); head.add(ch);
+    });
+    var smile = mesh(geoC.smile || (geoC.smile = new THREE.TorusGeometry(0.075, 0.017, 6, 12, Math.PI)), FACE.eye, 0, 0.19, 0.305, false); smile.rotation.z = Math.PI; head.add(smile);
     if (k.hat) {
       var hm = std(k.hat, 0.6);
-      if (k.hard) head.add(mesh(new THREE.SphereGeometry(0.3, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), hm, 0, 0.42, 0));
-      else { head.add(mesh(cyl(0.28, 0.28, 0.14, 16), hm, 0, 0.48, 0)); head.add(mesh(box(0.3, 0.04, 0.24), hm, 0, 0.43, 0.24)); }
-    } else if (k.hair) head.add(mesh(cyl(0.28, 0.28, 0.12, 16), std(k.hair, 0.9), 0, 0.47, -0.02));
+      if (k.hard) { head.add(mesh(sph(0.37, 16, 8, 0, Math.PI / 2), hm, 0, 0.32, 0)); var rim = mesh(cyl(0.42, 0.42, 0.04, 16), hm, 0, 0.33, 0.02); head.add(rim); }
+      else {   // a cap: a dome and a peak
+        head.add(mesh(sph(0.345, 16, 8, 0, Math.PI / 2.15), hm, 0, 0.3, -0.01));
+        var peak = mesh(cyl(0.2, 0.2, 0.035, 14, 1), hm, 0, 0.34, 0.27); peak.scale.set(1, 1, 0.75); head.add(peak);
+        if (k.hair) head.add(mesh(sph(0.335, 14, 6, Math.PI / 2.4, 0.5), std(k.hair, 0.9), 0, 0.27, -0.03, false));
+      }
+    } else if (k.hair) {   // a soft hair cap with a little fringe
+      var hr = std(k.hair, 0.9);
+      head.add(mesh(sph(0.35, 16, 8, 0, Math.PI / 2.1), hr, 0, 0.29, -0.03));
+      var fr = mesh(box(0.42, 0.08, 0.12), hr, 0, 0.5, 0.24, false); fr.rotation.x = -0.5; head.add(fr);
+    }
     g.userData.parts = P; g.userData.kind = kind;
     g.add(M.blob(0.9, 0.9));
     return g;
