@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Puffer Party: a new picture on its card": "Puffer Party: una imagen nueva en su tarjeta",
+    "Puffer Party": "Puffer Party",
+    "Puffer Party's card now shows its new Deepword pixel look: the big pixel pufferfish, the pixel fish around it and a Sea creatures round.": "La tarjeta de Puffer Party ahora muestra su nuevo estilo pixelado de Deepword: el gran pez globo pixelado, los peces pixelados a su alrededor y una ronda de Criaturas marinas.",
     "Rampline: no more getting caught on the track": "Rampline: el coche ya no se queda enganchado en la pista",
     "No more glitches": "Adiós a los fallos",
     "Rampline": "Rampline",

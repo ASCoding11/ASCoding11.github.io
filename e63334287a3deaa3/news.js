@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-14', version: '2.83.3', title: 'Puffer Party: a new picture on its card', kind: 'fix',
+     img: 'm/thumbs/puffer-party.jpg', tags: ['Puffer Party'], items: [
+      'Puffer Party\'s card now shows its new Deepword pixel look: the big pixel pufferfish, the pixel fish around it and a Sea creatures round.']},
     {date: '2026-12-14', version: '2.83.2', title: 'Rampline: no more getting caught on the track', kind: 'fix',
      cover: 'No more glitches', tags: ['Rampline'], items: [
       'Rampline: the lip of a kicker, a big ramp or a gap no longer catches a fast car and stops it dead, or kicks it up as it takes off.',
