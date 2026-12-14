@@ -11,6 +11,7 @@
  *                        address), else null. On success the item can take a few seconds to show up in owned():
  *                        Store.waitFor(sku) polls for it.
  *   Store.user()       → Promise of the signed-in Google user, or null
+ *   Store.signIn()     → asks the player to sign in with Google (call it straight from a click) → Promise of the user, or null
  *
  * Buying always needs a Google account (guest and anonymous game sign-ins can't buy), and an item belongs to that
  * account on every device and on both of the site's addresses. Sign-in uses the page's own Google sign-in
@@ -70,6 +71,7 @@
 
   var Store = {
     user: user,
+    signIn: signIn,
     owned: function () { return user().then(function (u) { return u ? call('owned', u).then(function (d) { return d.items || {}; }) : {}; }); },
     has: function (sku) { return Store.owned().then(function (o) { return !!o[sku]; }); },
     // Call straight from a click, so the sign-in window isn't blocked.

@@ -1,0 +1,368 @@
+/*
+ * Tycoon shop: what the tycoon games (Heartwood, Motherlode, Gearhead) sell for the Back Room wallet's emeralds, and the
+ * shop panel they open. Modelled on how Roblox tycoons sell things:
+ *   PASSES    bought once and kept for good (a Roblox "game pass"): 2x profits, auto-collect, faster crews, bigger
+ *             storage, better offline earnings, and one special per game.
+ *   PRODUCTS  bought as often as wanted (a Roblox "developer product"): cash worth some minutes of the player's current
+ *             income, and timed 2x boosts.
+ * Prices are whole emeralds (`em`); the server charges em x 17 mangos (wallet.js MANGOS_PER_EMERALD). Emeralds sell at
+ * 7 for $0.99 (wallet.js EMERALD_PACKS), so 1 emerald is about 14 cents. Bigger cash products are better value on purpose.
+ *
+ * THE SERVER IS THE TRUTH. After changing anything in CATALOG below, run  node e63334287a3deaa3/shop/tools/server-data.js
+ * and commit functions/_catalog.js (CATALOG.TYCOON): the server only sells what it lists there, at its own price.
+ * Buying is POST /api/wallet/tycoon (functions/_wallet.js, "Tycoon perks"). Passes come back in the wallet's `owned` as
+ * 'ty:<game>:<id>'; a product comes back as a grant { id, g, k } that the game applies once (core.redeem(id, fn), kept in
+ * the game's own save) and then claims, so a purchase is never applied twice or lost to a closed tab.
+ *
+ * WHO SEES THE SHOP. Nobody, until wallet.js PAYMENTS.enabled is true (the one switch for real money on the site), except a
+ * captain signed in with Google (captains.js), who sees it as a preview and is never charged (the server's rule). Every
+ * element with `data-tycoon-shop` is the shop button: hidden while the shop is shut, opens the panel when clicked.
+ *
+ * A GAME USES IT like this (after loading ../wallet.js and ../tycoon-shop.js; captains.js is already in its <head>):
+ *   TycoonShop.perksNow('heartwood')   the passes this browser last saw on the account, for core.setPerks() before the
+ *                                      save's offline earnings are worked out (the server answer follows a moment later)
+ *   TycoonShop.attach({ game: 'heartwood', core, toast: fn(text) })   once the save is loaded. core must have
+ *                                      setPerks(perks), addBoost(id, mult, seconds), cashFor(seconds), grant(cash, why),
+ *                                      redeem(id, fn). toast is the game's own one-line message (optional).
+ * Perks from passes are never saved in the game: they follow the Google account, on every device.
+ */
+(function () {
+  'use strict';
+  if (window.TycoonShop) return;
+
+  var MPE = 17;
+  var GAMES = { heartwood: 'Heartwood', motherlode: 'Motherlode', gearhead: 'Gearhead' };
+  // id: the perk name the game's core.setPerks() reads. ico: a key into ICONS below.
+  var PASSES = {
+    heartwood: [
+      { id: 'x2', name: '2x Profits', em: 25, ico: 'x2', desc: 'Every sale pays double, for good.' },
+      { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Logs from trees you chop fly straight to the yard. No carrying.' },
+      { id: 'speed', name: 'Faster Crews', em: 10, ico: 'speed', desc: 'Every worker, truck and machine works 50% faster.' },
+      { id: 'storage', name: 'Bigger Yards', em: 9, ico: 'box', desc: 'Every log pile and store holds twice as much.' },
+      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 48 hours.' },
+      { id: 'tool', name: 'Golden Axe', em: 15, ico: 'axe', desc: 'Your own axe or saw hits twice as hard, and shines gold.' }
+    ],
+    motherlode: [
+      { id: 'x2', name: '2x Profits', em: 25, ico: 'x2', desc: 'Every ore sale pays double, for good.' },
+      { id: 'auto', name: 'Auto-Run', em: 13, ico: 'auto', desc: 'Every shaft, the lift and the warehouse run themselves, no manager needed.' },
+      { id: 'speed', name: 'Faster Crews', em: 10, ico: 'speed', desc: 'Miners, haulers and the lift move 50% faster.' },
+      { id: 'storage', name: 'Deep Bins', em: 9, ico: 'box', desc: 'Every shaft bin and surface store holds twice as much.' },
+      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 48 hours.' },
+      { id: 'lift', name: 'Express Lift', em: 15, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage.' }
+    ],
+    gearhead: [
+      { id: 'x2', name: '2x Profits', em: 25, ico: 'x2', desc: 'Every job and every sale pays double, for good.' },
+      { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Pay from finished jobs and sales goes straight into your cash.' },
+      { id: 'speed', name: 'Turbo Crew', em: 10, ico: 'speed', desc: 'Every employee works 50% faster.' },
+      { id: 'vip', name: 'VIP', em: 30, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, and you get a gold VIP tag.' },
+      { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 48 hours.' },
+      { id: 'car', name: 'Founder’s Car', em: 35, ico: 'car', desc: 'An exclusive black-and-gold car of your own to drive. Never sold.' }
+    ]
+  };
+  // The same products in every game. cash: minutes of the player's current income; boost: [multiplier, seconds].
+  var PRODUCTS = [
+    { id: 'cash15', name: 'Cash Crate', em: 2, ico: 'cash', cash: 15, desc: '15 minutes of your income, now.' },
+    { id: 'cash60', name: 'Cash Truck', em: 6, ico: 'cash', cash: 60, desc: 'An hour of your income, now.' },
+    { id: 'cash240', name: 'Cash Vault', em: 18, ico: 'cash', cash: 240, desc: 'Four hours of your income, now. The best value.' },
+    { id: 'boost30', name: '2x Boost: 30 minutes', em: 3, ico: 'bolt', boost: [2, 1800], desc: 'All income doubled for 30 minutes. Stacks with 2x Profits.' },
+    { id: 'boost120', name: '2x Boost: 2 hours', em: 9, ico: 'bolt', boost: [2, 7200], desc: 'All income doubled for 2 hours. Stacks with 2x Profits.' }
+  ];
+  var CATALOG = { MPE: MPE, GAMES: GAMES, PASSES: PASSES, PRODUCTS: PRODUCTS };
+
+  var api = window.TycoonShop = { CATALOG: CATALOG };
+  if (!window.document || !document.createElement || !window.localStorage || /^build$/.test((window.location || {}).hostname)) return;   // server-data.js reads CATALOG only
+
+  // ---------------------------------------------------------------- state
+  var API = /(^|\.)ascoding11\.com$/.test(location.hostname) ? '/api/' : 'https://ascoding11.com/api/';
+  var CACHE = 'tycoonshop:v1';
+  var G = null;                // { game, core, toast }
+  var SV = { ready: false, signedIn: null, closed: false, error: '', balance: 0, owned: [], grants: [], captain: false, test: false };
+  var busy = false;
+  function L(s, v) { try { return window.BackRoomLang ? BackRoomLang.t(s, v) : fill(s, v); } catch (e) { return fill(s, v); } }
+  function fill(s, v) { return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s; }
+  function lsGet() { try { var o = JSON.parse(localStorage.getItem(CACHE) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function lsSet(o) { try { localStorage.setItem(CACHE, JSON.stringify(o)); } catch (e) {} }
+  function rid() { var s = '', a = new Uint8Array(16); try { crypto.getRandomValues(a); } catch (e) { for (var j = 0; j < 16; j++) a[j] = Math.random() * 256; } for (var i = 0; i < 16; i++) s += 'abcdefghijklmnopqrstuvwxyz0123456789'.charAt(a[i] % 36); return s; }
+  function passOf(game, id) { return (PASSES[game] || []).filter(function (p) { return p.id === id; })[0] || null; }
+  function prodOf(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0] || null; }
+
+  function payOpen() { try { var w = window.BackRoomWallet; return !!(w && w.PAYMENTS && w.PAYMENTS.enabled); } catch (e) { return false; } }
+  function captain() { try { var c = window.BackRoomCaptains; return !!(c && c.captain && c.captain()); } catch (e) { return false; } }
+  function shopOpen() { return payOpen() || captain() || (SV.signedIn && !SV.closed && SV.ready && SV.captain); }
+
+  // The passes this browser last saw on the account (localStorage), as core.setPerks() wants them.
+  function perksFrom(owned, game) {
+    var out = {};
+    (PASSES[game] || []).forEach(function (p) { out[p.id] = owned.indexOf('ty:' + game + ':' + p.id) >= 0; });
+    return out;
+  }
+  api.perksNow = function (game) { var c = lsGet(); return perksFrom(Array.isArray(c.owned) ? c.owned : [], game); };
+
+  // ---------------------------------------------------------------- the server
+  var storeP = null;
+  function store() {
+    if (window.Store) return Promise.resolve(window.Store);
+    if (!storeP) {
+      storeP = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = '/store.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
+        .then(function () { return window.Store || null; });
+      storeP.catch(function () { storeP = null; });
+    }
+    return storeP;
+  }
+  function call(path, body, user) {
+    return (user ? Promise.resolve(user) : store().then(function (St) { return St ? St.user() : null; })).then(function (u) {
+      if (!u) { var e = new Error(L('Sign in with Google to use the shop.')); e.reason = 'signin'; throw e; }
+      return u.getIdToken().then(function (t) {
+        var h = { Authorization: 'Bearer ' + t }; if (body) h['Content-Type'] = 'application/json';
+        return fetch(API + path, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined });
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) { var e = new Error(d.error || L('Something went wrong. Try again in a minute.')); e.reason = d.reason || (r.status === 401 ? 'signin' : 'server'); e.data = d; throw e; }
+        return d;
+      });
+    });
+  }
+  function adopt(st) {
+    if (!st || typeof st.balance !== 'number') return;
+    SV.ready = true; SV.signedIn = true; SV.closed = false; SV.error = '';
+    SV.balance = st.balance; SV.captain = !!st.captain; SV.test = !!st.test;
+    SV.owned = Array.isArray(st.owned) ? st.owned.filter(function (x) { return typeof x === 'string' && x.indexOf('ty:') === 0; }) : [];
+    SV.grants = Array.isArray(st.grants) ? st.grants.filter(function (g) { return g && typeof g.id === 'string'; }) : [];
+    lsSet({ owned: SV.owned, at: Date.now() });
+    applyPerks();
+    deliver();
+    render();
+  }
+  function refresh() {
+    if (!G) return Promise.resolve();
+    return call('wallet').then(adopt, function (e) {
+      SV.ready = true;
+      if (e.reason === 'signin') { SV.signedIn = false; SV.owned = []; SV.grants = []; lsSet({ owned: [], at: Date.now() }); applyPerks(); }
+      else if (e.reason === 'closed') { SV.signedIn = true; SV.closed = true; }
+      else SV.error = e.message;
+      render();
+    }).then(showButtons);
+  }
+
+  // ---------------------------------------------------------------- applying
+  function applyPerks() { if (G && G.core && G.core.setPerks) try { G.core.setPerks(perksFrom(SV.owned, G.game)); } catch (e) {} }
+  function applyProduct(k) {
+    var p = prodOf(k), c = G.core; if (!p) return '';
+    if (p.cash) { var amt = Math.max(0, +c.cashFor(p.cash * 60) || 0); c.grant(amt, p.name); return L('{n}: +{m}', { n: L(p.name), m: money(amt) }); }
+    if (p.boost) { c.addBoost('paid2x', p.boost[0], p.boost[1]); return L('{n} is on', { n: L(p.name) }); }
+    return '';
+  }
+  var claiming = false;
+  function deliver() {
+    if (!G || claiming) return;
+    var mine = SV.grants.filter(function (g) { return g.g === G.game; });
+    if (!mine.length) return;
+    var ids = [];
+    mine.forEach(function (g) {
+      var msg = '';
+      try { G.core.redeem(g.id, function () { msg = applyProduct(g.k); }); } catch (e) {}
+      if (msg) say(msg);
+      ids.push(g.id);
+    });
+    claiming = true;
+    call('wallet/tycoon', { game: G.game, claim: ids }).then(function (d) { if (d.state) { claiming = false; adopt(d.state); } }, function () {}).then(function () { claiming = false; });
+  }
+  function money(n) { return window.Tycoon ? Tycoon.money(n) : '$' + Math.round(n); }
+  function say(t) { if (G && G.toast) try { G.toast(t); return; } catch (e) {} toastEl(t); }
+
+  // ---------------------------------------------------------------- the panel
+  var ICONS = {
+    x2: '<path d="M4 7l6 10M10 7L4 17"/><path d="M14 9.5a3 3 0 0 1 6 0c0 2.5-6 4-6 7.5h6"/>',
+    auto: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/>',
+    speed: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    axe: '<path d="M14 4l6 6-3 3-6-6z"/><path d="M12 9L4 20"/>',
+    lift: '<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>',
+    crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+    car: '<path d="M4 16v-3l2-4.5A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.8 1.5L20 13v3"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/>',
+    cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9v.01M17.5 15v.01"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    gem: '<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/>'
+  };
+  function svg(k, cls) { return '<svg class="' + (cls || 'ts-i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || '') + '</svg>'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function emStr(n) { return L(n === 1 ? '{n} emerald' : '{n} emeralds', { n: n }); }
+  function balStr(m) {
+    if (SV.captain) return L('Captain: free');
+    var e = Math.floor(m / MPE), r = m - e * MPE;
+    return r ? L('{e} emeralds {m} mangos', { e: e, m: r }) : emStr(e);
+  }
+
+  var CSS = '.ts-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef2ef;user-select:none;-webkit-user-select:none}' +
+    '.ts-card{width:min(760px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,#16201b,#101714);border:1px solid rgba(80,220,150,.28);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:16px 16px 14px;position:relative;-webkit-overflow-scrolling:touch;touch-action:pan-y}' +
+    '.ts-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-right:44px}.ts-hd h2{margin:0;font-size:21px;font-weight:800;letter-spacing:.01em;flex:1;min-width:140px}' +
+    '.ts-bal{display:flex;align-items:center;gap:6px;background:rgba(40,200,120,.14);border:1px solid rgba(60,220,140,.35);border-radius:999px;padding:5px 11px;color:#7ff0b0;white-space:nowrap}.ts-bal .ts-i{width:17px;height:17px}' +
+    '.ts-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}' +
+    '.ts-tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#e0a63a;color:#231a06;border-radius:6px;padding:2px 7px}' +
+    '.ts-h3{margin:14px 2px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#9fb5aa}' +
+    '.ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}' +
+    '.ts-it{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px}' +
+    '.ts-it .ts-i{width:30px;height:30px;flex:none;color:#7ff0b0;background:rgba(60,220,140,.12);border-radius:9px;padding:5px;box-sizing:border-box}' +
+    '.ts-it b{display:block;font-size:15px}.ts-it small{display:block;color:#b9c8c0;font-weight:500;font-size:12.5px;margin:2px 0 7px}.ts-it em{font-style:normal;color:#ffd77a;font-size:12.5px;display:block;margin:-4px 0 6px}' +
+    '.ts-b{border:0;border-radius:9px;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer;background:#2fd384;color:#06210f;min-height:34px}.ts-b[disabled]{opacity:.5;cursor:default}.ts-b.sure{background:#ffcf4a;color:#2a1c00}.ts-b.own{background:transparent;color:#7ff0b0;border:1px solid rgba(60,220,140,.4)}' +
+    '.ts-b.alt{background:rgba(255,255,255,.1);color:#fff}.ts-msg{margin:8px 2px 0;min-height:18px;color:#ffd77a}.ts-msg.bad{color:#ff9a8a}' +
+    '.ts-ft{margin:12px 2px 0;color:#8ea398;font-weight:500;font-size:12px}.ts-ft a{color:#7ff0b0}' +
+    '.ts-gate{padding:22px 6px;text-align:center}.ts-gate p{margin:0 0 12px;color:#c9d6cf;font-weight:500}' +
+    '.ts-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483001;background:#12301f;color:#bfffd9;border:1px solid rgba(60,220,140,.5);border-radius:999px;padding:8px 16px;font:700 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .4s}' +
+    '@media (max-width:520px){.ts-card{padding:12px}.ts-grid{grid-template-columns:1fr}.ts-hd h2{font-size:18px}}';
+  var ov = null, msgT = 0, sure = '', sureT = 0;
+  function ensureCss() { if (document.getElementById('ts-css')) return; var s = document.createElement('style'); s.id = 'ts-css'; s.textContent = CSS; document.head.appendChild(s); }
+  function toastEl(t) {
+    ensureCss();
+    var el = document.createElement('div'); el.className = 'ts-toast'; el.textContent = t; document.body.appendChild(el);
+    setTimeout(function () { el.style.opacity = '0'; }, 2600); setTimeout(function () { el.remove(); }, 3100);
+  }
+  function open() {
+    if (!G) return;
+    ensureCss();
+    if (!ov) {
+      ov = document.createElement('div'); ov.className = 'ts-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+      ov.setAttribute('data-no-ad-refresh', '');
+      ov.addEventListener('pointerdown', function (e) { e.stopPropagation(); if (e.target === ov) close(); });
+      ['keydown', 'keyup', 'wheel', 'touchstart', 'touchmove', 'mousedown', 'contextmenu'].forEach(function (t) { ov.addEventListener(t, function (e) { e.stopPropagation(); if (t === 'keydown' && e.key === 'Escape') close(); }, { passive: t !== 'contextmenu' && t !== 'keydown' ? true : false }); });
+      ov.addEventListener('click', onClick);
+    }
+    document.body.appendChild(ov);
+    render();
+    refresh();
+    try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: true } })); } catch (e) {}
+  }
+  function close() { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); sure = ''; try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: false } })); } catch (e) {} }
+  api.open = open; api.close = close; api.isOpen = function () { return !!(ov && ov.parentNode); };
+
+  function render() {
+    if (!ov || !ov.parentNode || !G) return;
+    var game = G.game, h = '';
+    h += '<div class="ts-card"><div class="ts-hd"><h2>' + esc(L('{g} Shop', { g: GAMES[game] })) + '</h2>';
+    if (SV.signedIn && !SV.closed) h += '<span class="ts-bal">' + svg('gem') + esc(balStr(SV.balance)) + '</span>';
+    if (SV.test) h += '<span class="ts-tag">' + esc(L('Test mode')) + '</span>';
+    h += '<button type="button" class="ts-x" data-a="close" aria-label="' + esc(L('Close')) + '">&times;</button></div>';
+    if (!SV.ready) h += '<div class="ts-gate"><p>' + esc(L('Opening your wallet…')) + '</p></div>';
+    else if (SV.signedIn === false) h += '<div class="ts-gate"><p>' + esc(L('Passes and boosts belong to your Google account, so they work on every device you sign in on.')) + '</p><button type="button" class="ts-b" data-a="signin">' + esc(L('Sign in with Google')) + '</button></div>';
+    else if (SV.closed) h += '<div class="ts-gate"><p>' + esc(L('The shop isn’t open yet.')) + '</p></div>';
+    else if (SV.error && !SV.balance && !SV.owned.length) h += '<div class="ts-gate"><p>' + esc(SV.error) + '</p><button type="button" class="ts-b alt" data-a="retry">' + esc(L('Try again')) + '</button></div>';
+    else {
+      h += '<div class="ts-h3">' + esc(L('Game passes: buy once, keep for good')) + '</div><div class="ts-grid">';
+      (PASSES[game] || []).forEach(function (p) {
+        var own = SV.owned.indexOf('ty:' + game + ':' + p.id) >= 0, k = 'pass:' + p.id;
+        h += '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' +
+          (own ? '<button type="button" class="ts-b own" disabled>' + esc(L('Owned')) + '</button>'
+            : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: emStr(p.em) }) : emStr(p.em)) + '</button>') + '</div></div>';
+      });
+      h += '</div><div class="ts-h3">' + esc(L('Cash and boosts: buy any time')) + '</div><div class="ts-grid">';
+      PRODUCTS.forEach(function (p) {
+        var k = 'prod:' + p.id, now = '';
+        if (p.cash) { var v = 0; try { v = G.core.cashFor(p.cash * 60); } catch (e) {} now = L('Worth {m} right now', { m: money(v) }); }
+        h += '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' + (now ? '<em>' + esc(now) + '</em>' : '') +
+          '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: emStr(p.em) }) : emStr(p.em)) + '</button></div></div>';
+      });
+      h += '</div><div class="ts-msg" id="ts-msg"></div>';
+      h += '<div class="ts-ft">' + esc(L('Prices are in emeralds (7 for $0.99). Tap a price, then tap again to confirm.')) + ' <a href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a></div>';
+    }
+    h += '</div>';
+    ov.innerHTML = h;
+  }
+  function msg(t, bad) { var m = ov && ov.querySelector('#ts-msg'); if (!m) return; m.textContent = t || ''; m.className = 'ts-msg' + (bad ? ' bad' : ''); clearTimeout(msgT); if (t) msgT = setTimeout(function () { if (m) m.textContent = ''; }, 6000); }
+  function onClick(e) {
+    var b = e.target.closest && e.target.closest('[data-a]'); if (!b) return;
+    var a = b.getAttribute('data-a');
+    if (a === 'close') return close();
+    if (a === 'retry') { SV.ready = false; render(); return refresh(); }
+    if (a === 'signin') {
+      store().then(function (St) { if (!St || !St.signIn) throw new Error('no'); return St.signIn(); }).then(function () { SV.ready = false; render(); return refresh(); }, function () { SV.error = L('Couldn’t sign in. Try again.'); render(); });
+      return;
+    }
+    if (a === 'buy') {
+      var k = b.getAttribute('data-k');
+      if (sure !== k) { sure = k; clearTimeout(sureT); sureT = setTimeout(function () { sure = ''; render(); }, 4000); render(); return; }
+      sure = ''; buy(k);
+    }
+  }
+  function buy(k) {
+    if (busy || !G) return;
+    var parts = k.split(':'), what = parts[1], isPass = parts[0] === 'pass', item = isPass ? passOf(G.game, what) : prodOf(what);
+    if (!item) return;
+    busy = true; render(); msg(L('Buying…'));
+    call('wallet/tycoon', { game: G.game, what: what, req: rid() }).then(function (d) {
+      busy = false;
+      if (d.state) adopt(d.state);                       // passes switch on and the grant is applied and claimed in adopt()
+      if (isPass) say(L('{n} is yours', { n: L(item.name) }));
+      msg(L('Done. Thanks for supporting the site!'));
+    }, function (e) {
+      busy = false; render();
+      if (e.reason === 'funds') msg(L('You need {n} more. Get emeralds below.', { n: balStr((e.data && e.data.need) || 0) }), true);
+      else if (e.reason === 'signin') { SV.signedIn = false; render(); }
+      else msg(e.message, true);
+    });
+  }
+
+  // ---------------------------------------------------------------- buttons and start
+  function showButtons() {
+    var on = !!G && shopOpen();
+    var els = document.querySelectorAll('[data-tycoon-shop]');
+    for (var i = 0; i < els.length; i++) els[i].hidden = !on;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('[data-tycoon-shop]');
+    if (b && G && shopOpen()) { e.preventDefault(); open(); }
+  });
+  api.attach = function (opts) {
+    if (!opts || !GAMES[opts.game] || !opts.core) return;
+    G = { game: opts.game, core: opts.core, toast: opts.toast || null };
+    var c = lsGet(); SV.owned = Array.isArray(c.owned) ? c.owned : []; applyPerks();
+    showButtons();
+    // Only ask the server when the shop could be open: the payments switch is on, or this may be a captain.
+    function go() { if (payOpen() || captain()) refresh(); else showButtons(); }
+    try { if (window.BackRoomCaptains && BackRoomCaptains.onChange) BackRoomCaptains.onChange(function () { go(); }); } catch (e) {}
+    if (document.readyState === 'complete') setTimeout(go, 400); else addEventListener('load', function () { setTimeout(go, 400); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && SV.signedIn) refresh(); });
+    // Coming back from buying emeralds on the shop page in another tab.
+    addEventListener('focus', function () { if (SV.signedIn && api.isOpen()) refresh(); });
+  };
+  api.state = function () { return SV; };
+  if (navigator.webdriver) api._test = { adopt: adopt, deliver: deliver, perksFrom: perksFrom, sv: SV, setG: function (g) { G = g; } };
+
+  // ---------------------------------------------------------------- Spanish
+  if (window.BackRoomLang) BackRoomLang.add({
+    '{g} Shop': 'Tienda de {g}', 'Close': 'Cerrar', 'Test mode': 'Modo de prueba', 'Captain: free': 'Capitán: gratis',
+    '{n} emerald': '{n} esmeralda', '{n} emeralds': '{n} esmeraldas', '{e} emeralds {m} mangos': '{e} esmeraldas {m} mangos',
+    'Opening your wallet…': 'Abriendo tu billetera…', 'Sign in with Google': 'Iniciar sesión con Google', 'Try again': 'Reintentar',
+    'Passes and boosts belong to your Google account, so they work on every device you sign in on.': 'Los pases y potenciadores son de tu cuenta de Google, así que funcionan en cualquier dispositivo donde inicies sesión.',
+    'The shop isn’t open yet.': 'La tienda todavía no está abierta.', 'Sign in with Google to use the shop.': 'Inicia sesión con Google para usar la tienda.',
+    'Game passes: buy once, keep for good': 'Pases: se compran una vez y son para siempre', 'Cash and boosts: buy any time': 'Dinero y potenciadores: cómpralos cuando quieras',
+    'Owned': 'Tuyo', 'Confirm: {p}': 'Confirmar: {p}', 'Worth {m} right now': 'Vale {m} ahora mismo', 'Buying…': 'Comprando…',
+    'Done. Thanks for supporting the site!': 'Listo. ¡Gracias por apoyar el sitio!', '{n} is yours': '{n} ya es tuyo', '{n} is on': '{n} está activo', '{n}: +{m}': '{n}: +{m}',
+    'You need {n} more. Get emeralds below.': 'Te faltan {n}. Consigue esmeraldas abajo.', 'Get emeralds': 'Conseguir esmeraldas',
+    'Couldn’t sign in. Try again.': 'No se pudo iniciar sesión. Inténtalo de nuevo.', 'Something went wrong. Try again in a minute.': 'Algo salió mal. Inténtalo en un minuto.',
+    'Prices are in emeralds (7 for $0.99). Tap a price, then tap again to confirm.': 'Los precios están en esmeraldas (7 por US$0,99). Toca un precio y vuelve a tocarlo para confirmar.',
+    '2x Profits': 'Ganancias x2', 'Auto-Collect': 'Recogida automática', 'Auto-Run': 'Marcha automática', 'Faster Crews': 'Equipos más rápidos', 'Turbo Crew': 'Equipo turbo',
+    'Bigger Yards': 'Patios más grandes', 'Deep Bins': 'Tolvas profundas', 'Idle Pro': 'Inactivo pro', 'Golden Axe': 'Hacha dorada', 'Express Lift': 'Ascensor exprés',
+    'VIP': 'VIP', 'Founder’s Car': 'Auto del fundador', 'Cash Crate': 'Caja de dinero', 'Cash Truck': 'Camión de dinero', 'Cash Vault': 'Bóveda de dinero',
+    '2x Boost: 30 minutes': 'Potenciador x2: 30 minutos', '2x Boost: 2 hours': 'Potenciador x2: 2 horas',
+    'Every sale pays double, for good.': 'Cada venta paga el doble, para siempre.', 'Every ore sale pays double, for good.': 'Cada venta de mineral paga el doble, para siempre.',
+    'Every job and every sale pays double, for good.': 'Cada trabajo y cada venta pagan el doble, para siempre.',
+    'Logs from trees you chop fly straight to the yard. No carrying.': 'Los troncos de los árboles que cortas vuelan directo al patio. Sin cargar.',
+    'Every shaft, the lift and the warehouse run themselves, no manager needed.': 'Cada pozo, el ascensor y el depósito funcionan solos, sin gerente.',
+    'Pay from finished jobs and sales goes straight into your cash.': 'El pago de trabajos y ventas va directo a tu dinero.',
+    'Every worker, truck and machine works 50% faster.': 'Cada trabajador, camión y máquina trabaja un 50% más rápido.',
+    'Miners, haulers and the lift move 50% faster.': 'Mineros, cargadores y el ascensor van un 50% más rápido.', 'Every employee works 50% faster.': 'Cada empleado trabaja un 50% más rápido.',
+    'Every log pile and store holds twice as much.': 'Cada pila de troncos y depósito guarda el doble.', 'Every shaft bin and surface store holds twice as much.': 'Cada tolva y depósito de superficie guarda el doble.',
+    'Away earnings at 100% instead of 50%, for up to 48 hours.': 'Ganancias mientras no estás al 100% en vez del 50%, hasta 48 horas.',
+    'Your own axe or saw hits twice as hard, and shines gold.': 'Tu propia hacha o sierra pega el doble de fuerte y brilla dorada.',
+    'The lift carries twice as much, in a gold-trimmed cage.': 'El ascensor lleva el doble, en una jaula con detalles dorados.',
+    'VIP customers with bigger jobs start to visit, and you get a gold VIP tag.': 'Empiezan a venir clientes VIP con trabajos más grandes, y tienes una etiqueta VIP dorada.',
+    'An exclusive black-and-gold car of your own to drive. Never sold.': 'Un auto exclusivo negro y dorado para manejar. Nunca se vende.',
+    '15 minutes of your income, now.': '15 minutos de tus ingresos, ya.', 'An hour of your income, now.': 'Una hora de tus ingresos, ya.',
+    'Four hours of your income, now. The best value.': 'Cuatro horas de tus ingresos, ya. El mejor precio.',
+    'All income doubled for 30 minutes. Stacks with 2x Profits.': 'Todos los ingresos al doble por 30 minutos. Se suma a Ganancias x2.',
+    'All income doubled for 2 hours. Stacks with 2x Profits.': 'Todos los ingresos al doble por 2 horas. Se suma a Ganancias x2.',
+    'Shop': 'Tienda'
+  });
+})();

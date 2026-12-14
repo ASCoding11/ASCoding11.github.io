@@ -12,6 +12,7 @@
  *                  server only serves captains)
  *   /namefilter.js the rude-word lists (WORDS, WORST, SAFE, LEET), kept in ROT13 as there, for the server's check of
  *                  gift notes (functions/_wallet.js cleanNote, a copy of NameFilter.clean)
+ *   tycoon-shop.js the tycoon games' passes and products and their prices in emeralds (CATALOG.TYCOON, in mangos)
  *   miles.js       OWNERS (captains: never charged, own everything, never paid rewards). Vice Captains are not included,
  *                  the same as captains.js.
  * The browser files are run in a sandbox the way a page runs them (no libraries); nothing else is read.
@@ -83,6 +84,25 @@ function build() {
     if (!/^[a-z][a-z0-9_]{0,39}$/.test(sku)) throw new Error('bad emerald pack id ' + e.id);
     emeralds[sku] = { name: e.name, emeralds: e.emeralds, cents: Math.round(e.usd * 100), currency: 'usd' };
   });
+  // The tycoon games' passes and products (tycoon-shop.js), priced in whole mangos for the server.
+  const tctx = sandbox();
+  run(tctx, 'tycoon-shop.js');
+  const TS = tctx.TycoonShop && tctx.TycoonShop.CATALOG;
+  if (!TS) throw new Error('tycoon-shop.js did not load');
+  if (TS.MPE !== W.MANGOS_PER_EMERALD) throw new Error('tycoon-shop.js MPE ' + TS.MPE + ' is not wallet.js MANGOS_PER_EMERALD ' + W.MANGOS_PER_EMERALD);
+  const okId = s => /^[a-z][a-z0-9]{0,15}$/.test(s);
+  const price = (o, where) => { if (!(Number.isInteger(o.em) && o.em >= 1 && o.em <= 1000)) throw new Error('tycoon-shop.js ' + where + ': em must be a whole number of emeralds, 1 to 1000'); return o.em * TS.MPE; };
+  const tycoon = { GAMES: {}, PASSES: {}, PRODUCTS: {} };
+  Object.keys(TS.GAMES).forEach(g => {
+    if (!okId(g)) throw new Error('tycoon-shop.js: bad game id ' + g);
+    tycoon.GAMES[g] = TS.GAMES[g]; tycoon.PASSES[g] = {};
+    (TS.PASSES[g] || []).forEach(p => { if (!okId(p.id) || tycoon.PASSES[g][p.id]) throw new Error('tycoon-shop.js: bad or repeated pass ' + g + ':' + p.id); tycoon.PASSES[g][p.id] = { name: p.name, price: price(p, g + ':' + p.id) }; });
+  });
+  TS.PRODUCTS.forEach(p => {
+    if (!okId(p.id) || tycoon.PRODUCTS[p.id]) throw new Error('tycoon-shop.js: bad or repeated product ' + p.id);
+    Object.keys(tycoon.PASSES).forEach(g => { if (tycoon.PASSES[g][p.id]) throw new Error('tycoon-shop.js: ' + p.id + ' is both a pass and a product'); });
+    tycoon.PRODUCTS[p.id] = { name: p.name, price: price(p, p.id) };
+  });
   const cat = {
     PUBLIC: !!(W.PAYMENTS && W.PAYMENTS.enabled),
     MANGOS_PER_EMERALD: W.MANGOS_PER_EMERALD,
@@ -94,7 +114,8 @@ function build() {
     NOTE_MAX: W.NOTE_MAX,
     ITEMS: items,
     PACKS: packs,
-    EMERALDS: emeralds
+    EMERALDS: emeralds,
+    TYCOON: tycoon
   };
   C.RARITY.forEach(r => { if (!C.SKINS.some(s => s.rarity === r.id)) throw new Error('no skin is ' + r.id + ': a chest roll could not be paid out'); });
   // No purchase may pay back as much as it costs, or a loop of buys and gifts would make mangos from nothing: a
