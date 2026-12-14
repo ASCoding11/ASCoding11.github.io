@@ -1,5 +1,5 @@
-/* Mission 3: Fleet Shield (fleet defence). A grey, rough morning: torpedo bombers skim in low from the west, dive
-   bombers come down from the clouds in the east, then both at once. Keep the Resolute afloat. Checkpoint after each
+/* Mission 4: Fleet Shield (fleet defence). A grey, rough morning: torpedo bombers skim in low from the east, dive
+   bombers come down from the clouds in the west, then both at once. Keep the Resolute afloat. Checkpoint after each
    wave. */
 (function () {
   'use strict';
@@ -7,7 +7,7 @@
   let G = null;
   IW.on('torpedoHit', s => { const M = IW.mission; if (G && s === G.carrier && M.def && M.def.id === 'fleetshield') { M.flags.torpHit = 1; M.say('Resolute', 'Torpedo hit! We\'re still making way.'); } });
   IW.missions.register({
-    id: 'fleetshield', num: 3, title: 'Fleet Shield', kind: 'Fleet defence', mood: 'overcast',
+    id: 'fleetshield', num: 4, title: 'Fleet Shield', kind: 'Fleet defence', mood: 'overcast',
     line: 'Torpedo and dive bombers are coming for the Resolute. Stop them.',
     briefing: [
       'The enemy has found the task force. Their carriers are out of reach, but their aircraft are not, and every one of them wants the Resolute.',
@@ -32,9 +32,9 @@
       let wave = cp;
       const at = (a, d, h) => cv.pos.clone().add(new V3(Math.sin(a) * d, h, Math.cos(a) * d));
       const WAVES = [
-        () => go([{ role: 'torpedo', kind: 'torpedo', n: 4, a: -1.35, alt: 500 }], 2, 'Torpedo bombers, low on the water, bearing 280!'),
-        () => go([{ role: 'dive', kind: 'dive', n: 4, a: 1.6, alt: 2400 }], 3, 'Dive bombers high in the east, coming out of the clouds!'),
-        () => go([{ role: 'torpedo', kind: 'torpedo', n: 3, a: -2.4, alt: 500 }, { role: 'dive', kind: 'dive', n: 3, a: 0.6, alt: 2500 }], 4, 'Two groups: torpedoes from the south-west, dive bombers from the north-east!')
+        () => go([{ role: 'torpedo', kind: 'torpedo', n: 4, a: -1.35, alt: 500 }], 2, 'Torpedo bombers, low on the water, bearing 080!'),
+        () => go([{ role: 'dive', kind: 'dive', n: 4, a: 1.6, alt: 2400 }], 3, 'Dive bombers high in the west, coming out of the clouds!'),
+        () => go([{ role: 'torpedo', kind: 'torpedo', n: 3, a: -2.4, alt: 500 }, { role: 'dive', kind: 'dive', n: 3, a: 0.6, alt: 2500 }], 4, 'Two groups: torpedoes from the south-east, dive bombers from the north-west!')
       ];
       function go(groups, esc, call) {
         const tag = 'w' + wave;
@@ -50,7 +50,7 @@
           M.after(22, WAVES[wave]);
         });
       }
-      if (cp === 0) { M.launch(G.deck); M.wingmen(2); M.obj('takeoff', 'Launch', {}); M.say('Resolute', 'Launch all fighters! Bogeys on radar to the west.'); M.when(() => !P.grounded && P.pos.y > 50, () => M.done('takeoff')); M.after(4, WAVES[0]); }
+      if (cp === 0) { M.launch(G.deck); M.wingmen(2); M.obj('takeoff', 'Launch', {}); M.say('Resolute', 'Launch all fighters! Bogeys on radar to the east.'); M.when(() => !P.grounded && P.pos.y > 50, () => M.done('takeoff')); M.after(4, WAVES[0]); }
       else { M.airStart(cv.toWorld(0, 800, 1500), cv.dir.clone(), 125); M.wingmen(2); for (let i = 0; i < cp; i++) { M.obj('wave' + i, 'Stop attack ' + (i + 1) + ' of 3', {}); M.done('wave' + i); } M.after(10, WAVES[cp]); }
       M.obj('cv', 'Keep the Resolute afloat', { count: () => Math.max(0, Math.round(cv.hp / cv.maxHp * 100)) + '%', marker: null });
       M.when(() => !cv.alive, () => M.fail('The Resolute was sunk.'));

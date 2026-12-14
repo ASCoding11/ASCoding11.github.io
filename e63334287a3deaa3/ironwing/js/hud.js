@@ -64,6 +64,7 @@
     if (!P.alive && P.state === 'dead') { prompt(null); return; }
     shadow(true);
     markers(P, M);
+    wards(M);
     reticles(P);
     instruments(P);
     weapons(P);
@@ -126,7 +127,7 @@
     g.save(); g.translate(e.x, e.y); g.rotate(e.ang); g.fillStyle = col; g.beginPath(); g.moveTo(10 * k, 0); g.lineTo(-6 * k, -7 * k); g.lineTo(-3 * k, 0); g.lineTo(-6 * k, 7 * k); g.closePath(); g.fill(); g.restore();
     if (label) txt(label, e.x - Math.cos(e.ang) * 22 * k, e.y - Math.sin(e.ang) * 22 * k + 4, 12, col, 'center');
   }
-  const LETTER = { raider: 'F', fighter: 'F', bomber: 'B', torpedo: 'T', dive: 'D', destroyer: 'DD', cruiser: 'CA', carrier: 'CV' };
+  const LETTER = { raider: 'F', fighter: 'F', bomber: 'B', torpedo: 'T', dive: 'D', jet: 'J', destroyer: 'DD', cruiser: 'CA', carrier: 'CV', tanker: 'AO' };
   function markers(P, M) {
     const cam = W().camera.position, objs = new Set();
     // objective markers
@@ -147,7 +148,7 @@
       const d = e.pos.distanceTo(cam); const foe = e.team !== 'blue';
       if (d > (foe ? 7000 : 3500)) continue;
       const p = proj(e.pos); if (!p.on) { if (foe && d < 1200 && e.tgt === P) arrow(edge(e.pos, 30 * k), COL.foe, ''); continue; }
-      if (foe) { const s = IW.clamp(2600 / d, 6, 18) * k; bracket(p.x, p.y, s, e === target ? COL.foe : 'rgba(255,138,92,.75)', d < 2500 || e === target ? LETTER[e.role === 'fighter' ? 'raider' : e.role] || '' : '', e === target ? 2.2 : 1.4); if (e === target) txt(fmtD(d), p.x, p.y + 26 * k, 12, COL.foe, 'center'); }
+      if (foe) { const s = IW.clamp(2600 / d, 6, 18) * k; bracket(p.x, p.y, s, e === target ? COL.foe : 'rgba(255,138,92,.75)', d < 2500 || e === target ? LETTER[e.jet ? 'jet' : e.role === 'fighter' ? 'raider' : e.role] || '' : '', e === target ? 2.2 : 1.4); if (e === target) txt(fmtD(d), p.x, p.y + 26 * k, 12, COL.foe, 'center'); }
       else { g.fillStyle = COL.ally; g.beginPath(); g.arc(p.x, p.y, 3 * k, 0, 7); g.fill(); if (d < 1500 && e.name) txt(e.name, p.x, p.y - 8 * k, 11, COL.ally, 'center'); }
     }
     for (const s of IW.units.ships) {
@@ -157,6 +158,28 @@
     }
   }
   function panel(x, y, w, h) { g.fillStyle = 'rgba(8,12,16,.42)'; g.fillRect(x, y, w, h); }
+  // the aircraft this mission asks you to keep alive (M.ward): a row each with its airframe on a computer, a row of
+  // pips beside the compass on a phone. State is written out, never colour alone.
+  function wards(M) {
+    const L = M.wards; if (!L || !L.length) return;
+    const title = (M.wardTitle || 'Escort').toUpperCase();
+    if (IW.touch) {
+      const x0 = Wd / 2 + 170 * k, y = 22 * k; txt(title, x0, y + 4 * k, 11, COL.dim);
+      const tw = g.measureText(title).width + 8 * k;
+      L.forEach((e, i) => { const up = e.alive && !e.falling, h = up ? Math.max(0, e.hp / e.maxHp) : 0, x = x0 + tw + i * 13 * k; g.fillStyle = e.arrived ? COL.good : !up ? 'rgba(226,85,62,.6)' : h > 0.5 ? COL.ally : COL.warn; if (up || e.arrived) g.fillRect(x, y - 7 * k, 9 * k, 13 * k); else { g.fillRect(x, y - 1 * k, 9 * k, 2 * k); } });
+      return;
+    }
+    const x = 22 * k, y0 = Ht * 0.4, w = 176 * k, rh = 20 * k;
+    panel(x, y0 - 22 * k, w, 28 * k + L.length * rh);
+    txt(title, x + 10 * k, y0 - 5 * k, 12, COL.brass, 'left', true);
+    L.forEach((e, i) => {
+      const y = y0 + 16 * k + i * rh, up = e.alive && !e.falling, h = up ? Math.max(0, e.hp / e.maxHp) : 0;
+      txt(e.name || 'Aircraft', x + 10 * k, y, 14, e.arrived ? COL.good : up ? COL.ink : COL.dim);
+      if (e.arrived) txt('LANDED', x + w - 10 * k, y, 11, COL.good, 'right', true);
+      else if (!up) txt('LOST', x + w - 10 * k, y, 11, COL.danger, 'right', true);
+      else { const bw = 58 * k, bx = x + w - 10 * k - bw; g.fillStyle = 'rgba(228,224,210,.15)'; g.fillRect(bx, y - 8 * k, bw, 6 * k); g.fillStyle = h > 0.5 ? COL.good : h > 0.25 ? COL.warn : COL.danger; g.fillRect(bx, y - 8 * k, bw * h, 6 * k); }
+    });
+  }
   function instruments(P) {
     const touch = IW.touch, w = 190 * k, h = 112 * k;
     const x = touch ? Wd / 2 - w - 4 * k : 22 * k, y = touch ? Ht - h - 10 * k : Ht - h - 22 * k;
@@ -232,6 +255,7 @@
     const ground = Math.max(0, W().landAt(P.pos.x, P.pos.z)), h = P.pos.y - ground;
     if (!P.grounded && P.vel.y < -12 && h / -P.vel.y < 5 && P.state === 'fly' && !(P.gear > 0.5 && h < 60)) msgs.push(['PULL UP', COL.danger]);
     if (P.alive && P.hp < 30) msgs.push(['DAMAGED', COL.warn]);
+    if (P.alive && IW.mission.alert) msgs.push([IW.mission.alert, COL.warn]);      // a mission's own warning (the radar ceiling in the Narrows)
     msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(m, Wd / 2, Ht * 0.36 + i * 24 * k, 22, c, 'center', true); });
   }
   let rearmBar = false;

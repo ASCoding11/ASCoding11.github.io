@@ -18,7 +18,7 @@
     id: 'atoll', num: 2, title: 'Hold the Atoll', kind: 'Base defence', mood: 'noon',
     line: 'Three raids are coming for Kestrel Field. Break them up.',
     briefing: [
-      'Kestrel Field is the only airstrip between the enemy and our fleet anchorage. Radar has a raid forming to the north-east, and it will not be the last.',
+      'Kestrel Field is the only airstrip between the enemy and our fleet anchorage. Radar has a raid forming to the north-west, and it will not be the last.',
       'You scramble from the field with two wingmen. Get your height first: bombers fly high, and their escorts will try to drag you away from them. Ignore the escorts if you can and go for the bombers.',
       'The field\'s own guns will help, but they cannot stop a raid alone. If the base falls under a third of its strength we lose it.',
       'Land back on the runway at any time to refuel, rearm and patch up.'
@@ -57,7 +57,7 @@
           const r = U.raid({ pos, dir: new V3(-Math.sin(a), 0, -Math.cos(a)), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: pick(0), tag, escort: gi === 0 ? esc : 0, escortTag: tag, wave });
           r.planes.forEach((p, i) => p.target = pick(i));
         });
-        const bearing = Math.round(((groups[0].from / IW.deg) % 360 + 360) % 360);
+        const bearing = Math.round(((-groups[0].from / IW.deg) % 360 + 360) % 360);   // a compass bearing: +X is west, so the angle runs the other way
         M.say('Radar', 'Raid ' + (wave + 1) + ' inbound, bearing ' + String(bearing).padStart(3, '0') + ', ten kilometres, ' + (groups[0].role === 'dive' ? 'high' : 'angels two') + '.');
         const left = () => U.byTag(tag).filter(b => b.alive && b.role !== 'fighter' && b.st !== 'egress').length;
         M.obj('wave' + wave, 'Stop raid ' + (wave + 1) + ' of 3', { count: () => left() + ' bombers', marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });

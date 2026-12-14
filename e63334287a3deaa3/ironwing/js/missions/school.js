@@ -46,7 +46,7 @@
       const startDrones = () => {
         for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: DRONES.c.clone().add(new V3(Math.cos(a) * DRONES.ring, DRONES.alt + i * 30, Math.sin(a) * DRONES.ring)), dir: new V3(-Math.sin(a), 0, Math.cos(a)), home: DRONES.c, ring: DRONES.ring, alt: DRONES.alt + i * 30, droneSpeed: 70 + i * 6, tag: 'drone' }); }
         M.obj('drones', 'Shoot down the target drones', { count: () => (4 - U.alive('drone')) + '/4', marker: () => U.byTag('drone').filter(d => d.alive) });
-        M.when(() => U.alive('drone') === 0, () => { M.done('drones'); M.say('Instructor', 'Clean shooting. Now the raft to the west of you: one bomb, dropped level.'); M.checkpoint(2); raft(); });
+        M.when(() => U.alive('drone') === 0, () => { M.done('drones'); M.say('Instructor', 'Clean shooting. Now the raft to the east of you: one bomb, dropped level.'); M.checkpoint(2); raft(); });
       };
       const raft = () => {
         M.obj('raft', 'Bomb the practice raft', { marker: () => RAFT });

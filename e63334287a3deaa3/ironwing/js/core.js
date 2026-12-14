@@ -119,16 +119,20 @@
   IW.emit = (k, a, b) => { (subs[k] || []).forEach(f => { try { f(a, b); } catch (e) { console.error(e); } }); };
 
   // ---------------------------------------------------------------- save
-  // localStorage 'ironwing:save' = { v: 1, diff, missions: { id: { done, medal, best } }, settings: {...}, cp: { mission, diff, idx, data } }
+  // localStorage 'ironwing:save' = { v: 2, diff, missions: { id: { done, medal, best, diff } }, settings: {...},
+  //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started) }
   const KEY = 'ironwing:save';
   const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, motion: false, mute: false };
-  function fresh() { return { v: 1, diff: 1, missions: {}, settings: Object.assign({}, DEFAULT_SETTINGS), cp: null }; }
+  function fresh() { return { v: 2, diff: 1, missions: {}, settings: Object.assign({}, DEFAULT_SETTINGS), cp: null, seen: {}, last: null }; }
   function load() {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
-    if (!s || typeof s !== 'object' || s.v !== 1) s = fresh();   // v1 is the first shape: migrate here when it changes
+    if (!s || typeof s !== 'object' || (s.v !== 1 && s.v !== 2)) s = fresh();
+    // v1 (five missions, no films) becomes v2 as it stands: the mission ids did not change, so medals, the checkpoint
+    // and the settings all carry over; it only gains the two new fields
+    if (s.v === 1) s.v = 2;
     s.settings = Object.assign({}, DEFAULT_SETTINGS, s.settings || {});
-    s.missions = s.missions || {};
+    s.missions = s.missions || {}; s.seen = s.seen || {}; s.last = s.last || null;
     return s;
   }
   IW.save = load();
@@ -139,11 +143,26 @@
   // ---------------------------------------------------------------- missions registry
   IW.missions = { list: [], byId: {} };
   IW.missions.register = function (def) { IW.missions.list.push(def); IW.missions.list.sort((a, b) => a.num - b.num); IW.missions.byId[def.id] = def; };
+  // as in Midnight Ops: a mission opens when the one before it is done. Flight School and the first mission are open
+  // from the start, a mission you have finished stays open, and ?unlock opens everything (for testing).
   IW.unlocked = function (id) {
-    if (IW.params.has('unlock') || window.IW_PREVIEW) return true;   // the admin preview opens every mission for testing
-    const L = IW.missions.list, i = L.findIndex(d => d.id === id);
-    return i <= 0 || !!(IW.save.missions[L[i - 1].id] || {}).done;
+    if (IW.params.has('unlock')) return true;
+    const L = IW.missions.list, i = L.findIndex(d => d.id === id), done = k => !!(IW.save.missions[L[k].id] || {}).done;
+    return i <= 1 || done(i) || done(i - 1);
   };
+  // the mission the title screen offers: the one with a checkpoint, else the one last started if it is still to do,
+  // else the one after the furthest you have finished (Flight School for a new pilot), else the last one
+  IW.missions.pick = function () {
+    const L = IW.missions.list, by = IW.missions.byId, S = IW.save, done = d => !!(S.missions[d.id] || {}).done;
+    if (IW.params.get('m') && by[IW.params.get('m')]) return by[IW.params.get('m')];
+    if (S.cp && by[S.cp.mission]) return by[S.cp.mission];
+    if (S.last && by[S.last] && IW.unlocked(S.last) && !done(by[S.last])) return by[S.last];
+    let far = -1; L.forEach((d, i) => { if (done(d)) far = i; });
+    const next = L[far + 1];
+    return (next && IW.unlocked(next.id) ? next : null) || L.find(d => IW.unlocked(d.id) && !done(d)) || L[L.length - 1];
+  };
+  // "Reset the story": progress, films and the checkpoint go; settings and difficulty stay
+  IW.resetStory = function () { IW.save.missions = {}; IW.save.seen = {}; IW.save.cp = null; IW.save.last = null; IW.persist(); };
 
   IW.applyName = function () {
     document.title = IW.GAME_NAME;

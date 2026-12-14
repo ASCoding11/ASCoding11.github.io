@@ -336,7 +336,8 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
   if (window.IW_LOCKED) { document.getElementById('iwLocked').style.display = 'grid'; document.getElementById('app').hidden = true; return; }
   var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', '../ironveil/assets/lib/meshopt_decoder.js',
     'js/core.js', 'js/audio.js', 'js/input.js', 'js/world.js', 'js/sky.js', 'js/clouds.js', 'js/ocean.js', 'js/terrain.js', 'js/render.js', 'js/art.js', 'js/fx.js', 'js/weather.js', 'js/flight.js', 'js/combat.js', 'js/units.js', 'js/mission.js',
-    'js/missions/school.js', 'js/missions/dawnstrike.js', 'js/missions/atoll.js', 'js/missions/fleetshield.js', 'js/missions/reefraid.js',
+    'js/missions/school.js', 'js/missions/dawnstrike.js', 'js/missions/atoll.js', 'js/missions/longreach.js', 'js/missions/fleetshield.js', 'js/missions/reefraid.js',
+    'js/missions/blackwater.js', 'js/missions/thunderhead.js', 'js/missions/narrows.js', 'js/missions/lastlight.js',
     'js/hud.js', 'js/touch.js', 'js/menus.js', 'js/main.js', '/analytics/tracker.js'];
   if (!window.IW_PREVIEW) L.unshift('/e63334287a3deaa3/stats.js');
   L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; if (/stats\.js$/.test(src)) s.setAttribute('data-game', 'ironwing'); document.body.appendChild(s); });
