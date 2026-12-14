@@ -11,12 +11,14 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- captains may try the tycoon shop while it is not public (see README) -->
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#1d2b44">
+<meta name="theme-color" content="#2f8cff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-/* Gearhead: a full-screen 3D town with a clean white-and-gold HUD over it. Panels are white cards on a dimmed view.
+/* Gearhead: a full-screen 3D candy-coloured town with a bright, bouncy HUD over it (sunny yellow cash, green rate,
+   a "Next:" goal bar and an objective checklist up top, combo chip, coin flights and banners for the big moments).
+   Panels are white cards on a dimmed view.
    Touch controls (#touch) only show once a finger touches the screen (body.touch); keyboard and mouse are unchanged. */
 :root{--ink:#1d2b44;--ink-2:#5a6780;--card:#ffffff;--card-2:#f3f5f9;--line:rgba(29,43,68,.13);--gold:#d8b04a;--gold-2:#b8901f;--green:#2f8a4a;--green-2:#4fb06a;--red:#e8455b;--blue:#29a3d0;
   --f-d:'Outfit',system-ui,sans-serif;--f-b:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -80,7 +82,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 #raceHud .chip{font:900 20px var(--f-d);padding:6px 14px}
 #raceHud small{font:700 12px var(--f-b);color:var(--ink-2)}
 #count{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 120px var(--f-d);color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.4);pointer-events:none}
-#toasts{position:absolute;left:50%;top:calc(120px + var(--st));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(420px,90vw)}
+#toasts{position:absolute;left:50%;top:calc(262px + var(--st));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(420px,90vw)}
 .toast{background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:tin .25s ease-out;text-align:center}
 .toast.gold{background:linear-gradient(90deg,#b8901f,#d8b04a);color:#fff}
 .toast.green{background:var(--green)}
@@ -172,9 +174,98 @@ body.touch #prompt{bottom:calc(160px + var(--sb))}
 body.touch #speedo{bottom:auto;top:calc(150px + var(--st));right:calc(12px + var(--sr))}
 body.touch #speedo b{font-size:32px}
 
+
+/* ---------- the rush: candy HUD, combo, goal bar, checklist, coins, banners, shop shortcuts */
+.chip{border:2px solid rgba(255,255,255,.9);box-shadow:0 5px 0 rgba(29,43,68,.12),0 8px 18px rgba(20,30,50,.18)}
+#cash{background:linear-gradient(180deg,#fff27a,#ffc928);border-color:#fff;color:#5a3300;gap:4px;position:relative;transform-origin:left center}
+#cash .c{color:#1f9e4a}
+#cash.pop{animation:cashpop .38s cubic-bezier(.3,1.8,.5,1)}
+@keyframes cashpop{30%{transform:scale(1.16) rotate(-2deg)}}
+#cash .plus{margin-left:6px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:linear-gradient(180deg,#3ce07a,#17a84f);color:#fff;font:900 19px/1 var(--f-d);display:inline-flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+#rate{background:#e9ffe9;color:#17a84f}
+#rep .bar i{background:linear-gradient(90deg,#ff5ad1,#ffb31f,#3ce07a)}
+#combo{background:linear-gradient(90deg,#ff5ad1,#9a4dff);color:#fff;border-color:#fff;gap:6px;padding:4px 12px;flex-wrap:wrap;max-width:190px;animation:cpop .3s cubic-bezier(.3,1.8,.5,1)}
+#combo b{font:900 20px var(--f-d)}
+#combo span{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+#combo .bar{width:100%;height:5px;background:rgba(255,255,255,.35)}
+#combo .bar i{background:#fff;transition:none}
+#combo.bump{animation:cpop .3s cubic-bezier(.3,1.8,.5,1)}
+@keyframes cpop{0%{transform:scale(.7)}60%{transform:scale(1.15)}}
+#till{background:linear-gradient(180deg,#fff6c4,#ffe27a);border-color:#fff;animation:tillp 1.2s ease-in-out infinite}
+@keyframes tillp{50%{transform:scale(1.05)}}
+#goal{flex-direction:column;align-items:stretch;gap:3px;padding:6px 12px 6px;min-width:250px;border-radius:16px;background:linear-gradient(180deg,#ffffff,#eef9ff)}
+#goal .gt{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:900}
+#goal .gt b{color:#2f8cff}
+#goal .bar{height:10px;background:#dfeaf5}
+#goal .bar i{background:linear-gradient(90deg,#3cc8ff,#2f8cff 60%,#9a4dff);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+#goal.full .bar i{background:linear-gradient(90deg,#3ce07a,#ffd21f);animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.25)}}
+#goal .meters{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink-2)}
+#goal .meters span b{color:var(--ink)}
+#obj{gap:3px;min-width:250px}
+#obj .k{color:#9a4dff}
+#objList{display:flex;flex-direction:column;gap:3px;width:100%}
+#objList .o{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25}
+#objList .o i{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid #c9d2e0;background:#fff;display:inline-flex;align-items:center;justify-content:center;font:900 12px/1 var(--f-b);font-style:normal;color:#fff}
+#objList .o span{flex:1;min-width:0}
+#objList .o b{flex:none;color:#17a84f;font-size:13px}
+#objList .o.up{opacity:.55;font-size:12.5px}
+#objList .o.done i{background:#17a84f;border-color:#17a84f;animation:tick .45s cubic-bezier(.3,1.8,.5,1)}
+#objList .o.done{color:#17a84f}
+#objList .o.done span{text-decoration:line-through}
+@keyframes tick{0%{transform:scale(.2)}60%{transform:scale(1.4)}}
+#obj.flash{animation:oflash .7s}
+@keyframes oflash{20%{background:#d9ffe2;transform:scale(1.05)}}
+#guide{background:#fff27a}
+.mb.boost2{background:linear-gradient(180deg,#ffb31f,#ff7a1a);border:2px solid #fff;color:#fff;font:900 15px var(--f-d);animation:bglow 1.6s ease-in-out infinite}
+.mb.boost2 b{font-size:17px}
+.mb.boost2 span{font:800 12px var(--f-b)}
+@keyframes bglow{50%{box-shadow:0 0 0 4px rgba(255,179,31,.35),0 0 22px rgba(255,122,26,.75)}}
+.mb.gem{position:relative;overflow:hidden;background:linear-gradient(180deg,#3cf0a0,#14b870);border:2px solid #fff;color:#fff}
+.mb.gem svg path{stroke:#fff}
+.mb.gem::after{content:'';position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{60%,100%{left:130%}}
+#prompt .getcash{pointer-events:auto;border:2px solid #fff;border-radius:14px;background:linear-gradient(180deg,#3ce07a,#17a84f);color:#fff;font:900 14px var(--f-b);padding:7px 14px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+#prompt .chip{background:#fff;display:block;text-align:center}
+.float{font-size:22px;color:#17a84f;text-shadow:0 2px 0 #fff,0 0 10px rgba(255,255,255,.95);-webkit-text-stroke:0}
+.float.big{font-size:34px;color:#ffb31f;text-shadow:0 3px 0 #7a3a00,0 0 14px rgba(255,255,255,.9);animation:fpop .35s cubic-bezier(.3,1.8,.5,1)}
+.float.lucky{font-size:42px;color:#fff27a;text-shadow:0 3px 0 #b8600f,0 0 16px rgba(255,200,40,.9)}
+.float.gold{color:#ffb31f}
+@keyframes fpop{0%{transform:translate(-50%,-50%) scale(.3)}}
+#coins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.coin{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9c4,#ffd21f 45%,#e39a00);border:2px solid #fff3a0;box-shadow:0 2px 4px rgba(0,0,0,.25);will-change:transform}
+.coin::after{content:'$';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 13px/1 var(--f-d);color:#a86200}
+#banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(640px,94vw)}
+#banner .b1{font:900 54px/1.02 var(--f-d);color:#fff;-webkit-text-stroke:2px #7a3aff;text-shadow:0 5px 0 #7a3aff,0 10px 26px rgba(80,20,160,.45);letter-spacing:-.01em}
+#banner .b2{margin-top:8px;display:inline-block;font:900 18px var(--f-b);color:#7a3aff;background:#fff;border-radius:99px;padding:6px 16px;box-shadow:0 4px 0 rgba(122,58,255,.3)}
+#banner.gold .b1{-webkit-text-stroke-color:#c96a00;text-shadow:0 5px 0 #c96a00,0 10px 26px rgba(200,110,0,.45);color:#fff27a}
+#banner.gold .b2{color:#c96a00}
+#banner.green .b1{-webkit-text-stroke-color:#118a3e;text-shadow:0 5px 0 #118a3e,0 10px 26px rgba(17,138,62,.4)}
+#banner.green .b2{color:#118a3e}
+#banner.in{animation:bin .55s cubic-bezier(.3,1.7,.5,1)}
+#banner.out{animation:bout .35s ease-in forwards}
+@keyframes bin{0%{transform:translate(-50%,-50%) scale(.2) rotate(-6deg);opacity:0}}
+@keyframes bout{to{transform:translate(-50%,-80%) scale(.9);opacity:0}}
+.toast{border:2px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.12),0 8px 18px rgba(0,0,0,.2);font-weight:900}
+.toast{background:linear-gradient(180deg,#5a6cff,#3d4ee0)}
+.toast.gold{background:linear-gradient(180deg,#ffc928,#ff9a1f);color:#fff;text-shadow:0 1px 0 rgba(150,70,0,.5)}
+.toast.green{background:linear-gradient(180deg,#3ce07a,#17a84f)}
+.toast.pink{background:linear-gradient(180deg,#ff6ad5,#d13fb5)}
+#title .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2f8cff,#9a4dff 55%,#ff5ad1);padding:26px 20px 20px}
+#title .hero h1{font-size:54px;text-shadow:0 4px 0 rgba(60,20,140,.45);position:relative}
+#title .hero p{color:#fff;position:relative}
+#title .hero .burst{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 12deg,transparent 12deg 24deg);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#play{background:linear-gradient(180deg,#3ce07a,#17a84f)!important;border:2px solid #fff;box-shadow:0 5px 0 #0f7a38;font-size:20px!important;padding:13px 34px!important;animation:bglow 1.6s ease-in-out infinite}
+.btn.gold{background:linear-gradient(180deg,#ffc928,#ff9a1f)}
+.btn.green{background:linear-gradient(180deg,#3ce07a,#17a84f)}
+.wb-big{font:900 44px var(--f-d);color:#17a84f;text-align:center}
 @media (max-width:1000px){.mb .l{display:none}.mb{padding:0 9px}}
 @media (max-width:700px){
-  #hTR .mb:not(#mAll){display:none}
+  #hTR .mb:not(#mAll):not(#mShop):not(#mBoost){display:none}
+  #objList .o.up{display:none}
+  #goal,#obj{min-width:0}
+  #banner .b1{font-size:40px}
   #mAll{display:inline-flex}
   #hObj{top:calc(54px + var(--st));max-width:calc(100vw - 24px - var(--sl) - var(--sr))}
   #hTL{max-width:62vw}
@@ -186,10 +277,15 @@ body.touch #speedo b{font-size:32px}
 }
 /* phone upright: objective below the money; phone sideways: everything small */
 @media (orientation:portrait) and (max-width:700px){
-  #hObj{top:auto;bottom:calc(178px + var(--sb))}
+  #hObj{top:auto;bottom:calc(160px + var(--sb));width:calc(100vw - 24px - var(--sl) - var(--sr));max-width:420px}
+  #hObj #goal,#hObj #obj{width:100%}
+  #guide{display:none!important}
+  #loc{display:none}
   body:not(.touch) #hObj{bottom:calc(84px + var(--sb))}
-  body.touch #prompt{bottom:calc(262px + var(--sb))}
-  #toasts{top:calc(170px + var(--st))}
+  body.touch.drive #hObj{bottom:calc(192px + var(--sb))}
+  body.touch #prompt{bottom:calc(300px + var(--sb))}
+  body:not(.touch) #prompt{bottom:calc(224px + var(--sb))}
+  #toasts{top:36%}
   #raceHud{top:calc(150px + var(--st))}
   body.touch #speedo{top:calc(186px + var(--st))}
 }
@@ -198,10 +294,23 @@ body.touch #speedo b{font-size:32px}
   .chip{padding:3px 9px;font-size:12.5px}
   #rep{min-width:120px}
   #loc,#rate{display:none}
-  #hObj{max-width:40vw}
-  #obj .x{font-size:13px}
+  #hTR .mb:not(#mAll):not(#mShop):not(#mBoost){display:none}
+  #mAll{display:inline-flex}
+  #hObj{max-width:40vw;gap:4px}
   #obj{padding:4px 10px 5px}
-  #toasts{top:calc(70px + var(--st))}
+  #obj .k{display:none}
+  #objList .o{font-size:12.5px}
+  #objList .o.up{display:none}
+  #goal{padding:3px 10px;min-width:0}
+  #goal .gt{font-size:12px}
+  #goal .bar{height:7px}
+  #goal .meters{display:none}
+  #guide{display:none!important}
+  #combo b{font-size:16px}
+  #toasts{top:calc(118px + var(--st))}
+  #banner .b1{font-size:34px}
+  #banner .b2{font-size:14px}
+  #title .hero h1{font-size:38px}
   .mb{height:32px}
   #tStick{width:104px;height:104px;bottom:calc(12px + var(--sb))}
   #tAct{width:72px;height:72px;bottom:calc(14px + var(--sb))}
@@ -218,7 +327,7 @@ body.touch #speedo b{font-size:32px}
   #raceHud .chip{font-size:16px}
   #count{font-size:80px}
 }
-@media (prefers-reduced-motion:reduce){.toast{animation:none}#cash.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.toast,#cash.pop,#till,.mb.boost2,.mb.gem::after,#banner.in,#combo,#play,#title .hero .burst{animation:none}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="gearhead" defer></script>
 </head>
@@ -229,15 +338,17 @@ body.touch #speedo b{font-size:32px}
   <div id="hud">
     <div id="hTL">
       <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room">‹ <span>Back</span></a>
-      <div class="chip" id="cash" data-noi18n><span class="c">$</span><span id="cashN">0</span></div>
+      <div class="chip" id="cash" data-noi18n><span class="c">$</span><span id="cashN">0</span><button id="cashPlus" class="plus" data-tycoon-shop="cash" hidden type="button" title="Get cash" aria-label="Get cash">+</button></div>
       <div class="chip" id="rate" data-noi18n>+$0/s</div>
+      <div class="chip" id="combo" hidden data-noi18n><b id="comboN">x1.1</b><span id="comboL">Combo</span><div class="bar"><i id="comboBar"></i></div></div>
       <div class="chip" id="rep"><div class="t"><span id="repName" data-noi18n>Backyard</span><b id="repLvl" data-noi18n>Lv 1</b></div><div class="bar"><i id="repBar"></i></div></div>
       <div class="chip" id="till" hidden><span>Register</span> <b id="tillN" data-noi18n>$0</b></div>
       <div id="boosts" data-noi18n></div>
       <div class="chip" id="loc" data-noi18n>Maple Street</div>
     </div>
     <div id="hObj">
-      <div class="chip" id="obj"><div class="k"><span>Objective</span><span id="objR" data-noi18n></span></div><div class="x" id="objX" data-noi18n>…</div></div>
+      <div class="chip" id="goal" data-noi18n><div class="gt"><span id="goalX"></span><b id="goalP">0%</b></div><div class="bar"><i id="goalBar"></i></div><div class="meters"><span id="mBuilt"></span><span id="mCars"></span></div></div>
+      <div class="chip" id="obj"><div class="k"><span>Objectives</span><span id="objN" data-noi18n></span></div><div id="objList" data-noi18n></div></div>
       <div class="chip" id="guide" hidden data-noi18n><svg viewBox="0 0 24 24" id="gArr"><path d="M12 2l7 18-7-4-7 4z" fill="#1d2b44"/></svg><span id="gTxt"></span></div>
     </div>
     <div id="hTR">
@@ -246,13 +357,16 @@ body.touch #speedo b{font-size:32px}
       <button class="mb" data-tab="cars" type="button" title="Cars (C)"><svg viewBox="0 0 24 24"><path d="M4 15l2-6h12l2 6v4H4z" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="18" r="2" fill="#1d2b44"/><circle cx="16" cy="18" r="2" fill="#1d2b44"/></svg><span class="l">Cars</span></button>
       <button class="mb" data-tab="deal" type="button" title="Dealership"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h7v7l-9 9z" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="8" r="1.6" fill="#1d2b44"/></svg><span class="l">Dealer</span></button>
       <button class="mb" data-tab="con" type="button" title="Contracts"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="#1d2b44" stroke-width="2"/><path d="M9 9h6M9 13h6M9 17h4" stroke="#1d2b44" stroke-width="2"/></svg><span class="l">Contracts</span><span class="dot"></span></button>
-      <button class="mb" id="mShop" data-tycoon-shop hidden type="button" title="Shop"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/></svg><span class="l">Shop</span></button>
+      <button class="mb boost2" id="mBoost" data-tycoon-shop="boost" hidden type="button" title="Double your income"><b>2x</b><span id="mBoostT" data-noi18n></span></button>
+      <button class="mb gem" id="mShop" data-tycoon-shop hidden type="button" title="Shop"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/></svg><span class="l">Shop</span></button>
       <button class="mb" data-tab="set" type="button" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#1d2b44" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="#1d2b44" stroke-width="2" stroke-linecap="round"/></svg><span class="l">Settings</span></button>
     </div>
     <div id="raceHud" hidden data-noi18n><div class="chip" id="rTime">0.00</div><div class="chip" id="rCp">1/6</div></div>
     <div id="count" hidden data-noi18n></div>
     <div id="toasts"></div>
-    <div id="prompt" hidden><div class="chip" id="pTxt" data-noi18n></div><div class="bar" id="pBar" hidden><i id="pFill"></i></div></div>
+    <div id="prompt" hidden><div class="chip" id="pTxt" data-noi18n></div><button class="getcash" id="pCash" hidden type="button" data-no-ad-refresh>Get cash</button><div class="bar" id="pBar" hidden><i id="pFill"></i></div></div>
+    <div id="banner" hidden data-noi18n><div class="b1" id="bnT"></div><div class="b2" id="bnS"></div></div>
+    <div id="coins"></div>
     <div id="speedo" hidden data-noi18n><b id="spN">0</b><span id="spG">KM/H · 1</span></div>
     <div id="floats"></div>
   </div>
@@ -291,7 +405,7 @@ body.touch #speedo b{font-size:32px}
 
   <div class="overlay" id="title">
     <div class="card">
-      <div class="hero"><h1>Gearhead</h1><p>Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
+      <div class="hero"><div class="burst"></div><h1>Gearhead</h1><p>Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
       <div class="mini">
         <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · drag the mouse to look · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
         <p>Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.</p>

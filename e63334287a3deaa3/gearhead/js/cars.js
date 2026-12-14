@@ -106,6 +106,7 @@
           if (first || c.st !== 'arrive') placeAt(v, t.kind === 'exit' ? { x: 24, z: FRONT, kind: 'bay' } : t);
           else { v.x = ENTRY[0].x; v.z = ENTRY[0].z; v.yaw = -Math.PI / 2; v.where = 'road'; }
           if (c.vip) { var tag = M.label(256, 96, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 20); x.fillStyle = '#d8b04a'; x.fill(); x.fillStyle = '#1d2b44'; x.font = '900 52px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('VIP', w / 2, 66); }); tag.scale.set(1.6, 0.6, 1); tag.position.y = 2.6; v.g.add(tag); }
+          if (c.lucky) { var lt = M.label(320, 110, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 26); var g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#ffb31f'); g.addColorStop(0.5, '#fff27a'); g.addColorStop(1, '#ffb31f'); x.fillStyle = g; x.fill(); x.lineWidth = 6; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#8a3a00'; x.font = '900 56px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('★ ' + (window.BackRoomLang ? BackRoomLang.t('LUCKY') : 'LUCKY') + ' ★', w / 2, 74, w - 30); }); lt.scale.set(2.4, 0.82, 1); lt.position.y = c.vip ? 3.3 : 2.7; v.g.add(lt); v.luckyTag = lt; }
         }
         if (t.key !== v.key) { var from = v.where; v.key = t.key; if (!(from === 'queue' && t.kind === 'queue' && v.path.length === 0 && Math.abs(v.x - t.x) < 0.1 && Math.abs(v.z - t.z) < 0.1)) routeTo(v, t, from); v.where = t.kind === 'exit' ? 'exit' : t.kind; v.dest = t; }
         v.c = c;
@@ -118,6 +119,9 @@
           var want = v.where === 'exit' ? 13 : Math.max(7, Math.min(22, rest / 3));
           if (v.path.length === 1 && v.where !== 'exit') want = Math.min(want, 2 + d * 1.5);
           v.sp += (want - v.sp) * Math.min(1, dt * 3);
+          // give way to your car if it is parked (or stopped) in the way; after a few seconds squeeze past
+          var B = LF.block;
+          if (B && d > 0.05) { var ax = v.x + dx / d * 3.2, az = v.z + dz / d * 3.2; if (Math.hypot(ax - B.x, az - B.z) < 2.6 && (v.blocked = (v.blocked || 0) + dt) < 3) { v.sp = 0; } else if (Math.hypot(ax - B.x, az - B.z) >= 2.6) v.blocked = 0; }
           var step = Math.min(d, v.sp * dt);
           if (d > 0.05) { var ty = Math.atan2(dx, dz), dy = ty - v.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; v.yaw += dy * Math.min(1, dt * 7); v.x += dx / d * step; v.z += dz / d * step; v.spin = step; v.steer = Math.max(-1, Math.min(1, dy)); }
           if (d - step < 0.05) v.path.shift();
@@ -129,6 +133,7 @@
         M.animateCar(v.g, v.spin, v.steer || 0, 0, 0, v.path.length && v.sp < 3);
       }
       for (id in vis) move(vis[id]);
+      for (id in vis) { var lv = vis[id]; if (lv.c && lv.c.lucky && Math.random() < dt * 6) world.sparkle(lv.x + (Math.random() - 0.5) * 2, 1.4, lv.z + (Math.random() - 0.5) * 2, 1, [0xffd21f, 0xfff27a, 0xffffff], 0.4); if (lv.luckyTag) lv.luckyTag.position.y = (lv.c.vip ? 3.3 : 2.7) + Math.abs(Math.sin(Date.now() / 250)) * 0.2; }
       leaving = leaving.filter(function (v) { move(v); if (!v.path.length) { root.remove(v.g); return false; } return true; });
       // the lift raises the car in bay 0 while it's worked
       var b0 = core.bayList()[0];

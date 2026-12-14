@@ -1,6 +1,6 @@
 /* Gearhead game: the page. Loads the save, runs the business on a fixed step, and puts you in the town: walking,
    working bays, stepping on pads, driving and racing; then the HUD and the panels.
-   SAVE: localStorage 'gearhead:v1' through Tycoon.store (with a :bak backup), every 5 s and when the page hides.
+   SAVE: localStorage 'gearhead:v2' through Tycoon.store (with a :bak backup), every 5 s and when the page hides.
    Settings live in the save as S.set. OFFLINE: paid once on load (core.welcomeBack sets lastSeen first).
    HOOKS: window.Gearhead = { core, ... } and a 'tycoon:ready' event on document once the save is loaded (the site
    sets perks then; the welcome-back is worked out after it, so an offline perk counts). Dev tools only with ?dev=1
@@ -16,7 +16,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   // ---------- save and the business
-  var store = T.store('gearhead:v1', GH.VERSION, GH.migrate);
+  var store = T.store('gearhead:v2', GH.VERSION, GH.migrate);
   var saved = store.load();
   var core = GH.makeCore(saved);
   var S = core.S;
@@ -29,24 +29,27 @@
   // ---------- renderer, scene, light, sky
   var canvas = $('view');
   var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: SET.q !== 'low', powerPreference: 'high-performance' });
-  renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+  // THE LOOK: colours go to the screen exactly as written (no sRGB curve, no filmic tone mapping, which both washed
+  // the candy palette out to pastel); toon materials (models.js) give the flat bright shading; light is a warm sun
+  // and a sky/grass hemisphere that tints the shadows blue-green instead of grey.
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  var scene = new THREE.Scene(), SKY = 0xa9dcf5;
-  scene.background = new THREE.Color(SKY); scene.fog = new THREE.Fog(SKY, 140, 520);
+  var scene = new THREE.Scene(), SKY = 0x9fe2ff;
+  scene.background = new THREE.Color(SKY); scene.fog = new THREE.Fog(SKY, 160, 560);
   var camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1600);
-  var hemi = new THREE.HemisphereLight(0xd6ecff, 0x6f8a52, 0.55); scene.add(hemi);
-  var sun = new THREE.DirectionalLight(0xffeccc, 1.25); sun.position.set(60, 90, 40); scene.add(sun); scene.add(sun.target);
+  var hemi = new THREE.HemisphereLight(0xd8f0ff, 0x9ad07a, 0.55); scene.add(hemi);
+  var sun = new THREE.DirectionalLight(0xfff0d2, 0.6); sun.position.set(60, 90, 40); scene.add(sun); scene.add(sun.target);
   sun.shadow.camera.left = sun.shadow.camera.bottom = -60; sun.shadow.camera.right = sun.shadow.camera.top = 60; sun.shadow.camera.near = 1; sun.shadow.camera.far = 260; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   (function sky() {
     var cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; var x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
-    g.addColorStop(0, '#4f9fe0'); g.addColorStop(0.42, '#8ccbf0'); g.addColorStop(0.5, '#cdeaf8'); g.addColorStop(1, '#cdeaf8'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
-    var tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding;
+    g.addColorStop(0, '#2f8cff'); g.addColorStop(0.3, '#4fb4ff'); g.addColorStop(0.46, '#9fe2ff'); g.addColorStop(0.5, '#ffe9c2'); g.addColorStop(1, '#ffe9c2'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+    var tx = new THREE.CanvasTexture(cv);
     var dome = new THREE.Mesh(new THREE.SphereGeometry(1200, 24, 12), new THREE.MeshBasicMaterial({ map: tx, side: THREE.BackSide, fog: false, depthWrite: false }));
     dome.renderOrder = -1; scene.add(dome); GH.dome = dome;
     // a few soft clouds
     var cc = document.createElement('canvas'); cc.width = 128; cc.height = 64; var c2 = cc.getContext('2d');
     [[40, 36, 22], [64, 30, 28], [88, 38, 20], [60, 42, 24]].forEach(function (p) { var gr = c2.createRadialGradient(p[0], p[1], 2, p[0], p[1], p[2]); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c2.fillStyle = gr; c2.fillRect(0, 0, 128, 64); });
-    var ct = new THREE.CanvasTexture(cc); ct.encoding = THREE.sRGBEncoding;
+    var ct = new THREE.CanvasTexture(cc);
     for (var i = 0; i < 14; i++) { var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ct, fog: false, depthWrite: false, transparent: true, opacity: 0.85 })); var a = i / 14 * Math.PI * 2; s.position.set(Math.cos(a) * 700, 160 + (i % 3) * 40, Math.sin(a) * 700); s.scale.set(220, 90, 1); dome.add(s); }
   })();
 
@@ -119,6 +122,14 @@
     TycoonShop.attach({ game: 'gearhead', core: shopCore, toast: function (txt) { toast(txt, 'gold'); } });
     document.addEventListener('tycoon:shop', function (e) { if (e.detail && e.detail.open) { if (!$('panel').hidden) closePanel(); keys = {}; eHeld = false; } });
   }
+  // the shop shortcuts (the "+" by the cash, 2x, Get cash) only show while the shop is open to this player
+  var shopOn = false;
+  function setShop(on) { shopOn = !!on; document.body.classList.toggle('shop', shopOn); }
+  try { setShop(window.TycoonShop && TycoonShop.available && TycoonShop.available()); } catch (e) {}
+  document.addEventListener('tycoon:shopstate', function (e) { setShop(e.detail && e.detail.available); });
+  function openShop(section) { try { if (window.TycoonShop && TycoonShop.open) TycoonShop.open(section); } catch (e) {} }
+  $('pCash').addEventListener('click', function () { openShop('cash'); });
+  $('pCash').addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); openShop('cash'); });
 
   // ---------- input
   var keys = {}, mouse = { down: false, x: 0, y: 0, moved: 0 }, cam = { yaw: P.yaw + Math.PI, pitch: 0.42, dist: 10, idle: 0 }, ePressed = false, eHeld = false;
@@ -251,7 +262,7 @@
   }
 
   // ---------- the camera
-  var shake = 0, camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+  var shake = 0, camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), swoop = null, swPos = new THREE.Vector3(), swLook = new THREE.Vector3();
   function updateCam(dt) {
     var tx, ty, tz;
     if (P.mode === 'drive') {
@@ -265,7 +276,16 @@
     for (var k = 0; k < 6; k++) { var c = world.collide(px, pz, 0.3); if (!c.hit) break; px = tx + (px - tx) * 0.75; pz = tz + (pz - tz) * 0.75; py = ty + (py - ty) * 0.85; }
     camPos.set(px, Math.max(0.8, py), pz);
     if (shake > 0) { camPos.x += (Math.random() - 0.5) * shake; camPos.y += (Math.random() - 0.5) * shake; shake = Math.max(0, shake - dt * 2); }
-    camera.position.copy(camPos); camLook.set(tx, ty, tz); camera.lookAt(camLook);
+    camLook.set(tx, ty, tz);
+    // a new building: swing round to watch it spring up, then ease back
+    if (swoop) {
+      swoop.t += dt; var k = swoop.t / swoop.dur, w = k < 0.25 ? k / 0.25 : k > 0.75 ? (1 - k) / 0.25 : 1; w = w * w * (3 - 2 * w);
+      var ang = Math.atan2(camPos.x - swoop.x, camPos.z - swoop.z) + (k - 0.5) * 0.5;
+      swPos.set(swoop.x + Math.sin(ang) * swoop.d, swoop.h + swoop.d * 0.45, swoop.z + Math.cos(ang) * swoop.d); swLook.set(swoop.x, swoop.h * 0.6, swoop.z);
+      camPos.lerp(swPos, w); camLook.lerp(swLook, w);
+      if (k >= 1) swoop = null;
+    }
+    camera.position.copy(camPos); camera.lookAt(camLook);
     sun.position.set(tx + 60, 90, tz + 40); sun.target.position.set(tx, 0, tz);
     GH.dome.position.set(camPos.x, 0, camPos.z);
   }
@@ -308,11 +328,12 @@
     act = findAction();
     P.work = false;
     var wasDrive = P.mode === 'drive';
-    var txt = '', prog = -1;
+    var txt = '', prog = -1, short = false;
     var key = document.body.classList.contains('touch') ? '' : '<kbd>E</kbd> ';
     if (act) {
       if (act.kind === 'pad') {
         var p = PAD[act.id], st = core.padState(act.id), cost = core.padCost(act.id);
+        short = st === 'open' && S.cash < cost;
         if (st === 'locked') txt = esc(tr(p.name)) + ' · ' + tr('needs reputation level {n}', { n: p.lvl });
         else txt = key + '<b>' + esc(tr(p.name)) + '</b> ' + money(cost) + ' · ' + esc(tr(p.desc));
         var entered = padWas !== act.id; padWas = act.id;
@@ -349,6 +370,7 @@
     var pr = $('prompt');
     if (txt) { pr.hidden = false; if (pTxtLast !== txt) { $('pTxt').innerHTML = txt; pTxtLast = txt; } $('pBar').hidden = prog < 0; if (prog >= 0) $('pFill').style.width = Math.min(100, prog * 100) + '%'; }
     else pr.hidden = true;
+    $('pCash').hidden = !(txt && short && shopOn);
     document.body.classList.toggle('canact', !!act && act.kind === 'race');
   }
   var pTxtLast = '';
@@ -368,10 +390,18 @@
   function buyNow(id) {
     var r = core.buy(id);
     if (!r.ok) { Au.sfx('deny'); toast(tr(r.why)); return; }
-    Au.sfx('build'); world.sync(core, true); shake = 0.25;
-    toast(tr('Built: {p}', { p: tr(PAD[id].name) }), 'gold'); save(); dirtyPanel = true;
+    // the party: the building springs up after a beat while the camera swoops round to watch, confetti, fanfare
+    world.lastBuilt = null; world.sync(core, 0.45);
+    var pd = world.pads[id], at = world.lastBuilt ? new THREE.Box3().setFromObject(world.lastBuilt.g) : null, c = at ? at.getCenter(new THREE.Vector3()) : null;
+    var fx = c ? c.x : pd ? pd.x : P.x, fz = c ? c.z : pd ? pd.z : P.z, size = at ? Math.max(4, Math.min(30, Math.max(at.max.x - at.min.x, at.max.z - at.min.z))) : 4;
+    Au.sfx('pop'); setTimeout(function () { Au.sfx('fanfare'); }, 380);
+    world.confetti(fx, 3, fz, 60, 4); world.sparkle(fx, 1.5, fz, 24, null, 1.4);
+    if (P.mode === 'walk' && !anyOverlay()) swoop = { t: 0, dur: PAD[id].big ? 2.4 : 1.6, x: fx, z: fz, h: Math.max(2, size * 0.35), d: Math.max(9, size * 1.25) };
+    shake = 0.2; buzz([20, 40, 60]);
+    if (PAD[id].big) banner(tr('New building!'), tr(PAD[id].name), 'gold'); else toast(tr('Built: {p}', { p: tr(PAD[id].name) }), 'gold');
+    save(); dirtyPanel = true;
   }
-  function collect() { var a = core.collect(); if (a > 0) { Au.sfx('till'); floatText('+' + money(a), L.REG.x, 2.4, L.REG.z, true); bumpCash(); } }
+  function collect() { var a = core.collect(); if (a > 0) { Au.sfx('till'); floatText('+' + money(a), L.REG.x, 2.6, L.REG.z, 'big'); coinsFrom3D(L.REG.x, 1.4, L.REG.z, Math.min(16, 5 + Math.round(Math.log(1 + a))), 0); world.sparkle(L.REG.x, 1.6, L.REG.z, 14); buzz(25); } }
 
   // ---------- races
   function startRace(id) {
@@ -419,23 +449,61 @@
     setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = 0; setTimeout(function () { t.remove(); }, 420); }, 2600);
   }
   var floats = [], fv = new THREE.Vector3();
-  function floatText(text, x, y, z, gold) {
-    var el = document.createElement('div'); el.className = 'float' + (gold ? ' gold' : ''); el.textContent = text; $('floats').appendChild(el);
-    floats.push({ el: el, x: x, y: y, z: z, t: 0 }); if (floats.length > 14) { floats[0].el.remove(); floats.shift(); }
+  // cls: true or 'gold' for staff/till money, 'big' for your own pay, 'lucky' for a lucky tip
+  function floatText(text, x, y, z, cls) {
+    var el = document.createElement('div'); el.className = 'float' + (cls === true ? ' gold' : cls ? ' ' + cls : ''); el.textContent = text; $('floats').appendChild(el);
+    var life = cls === 'big' || cls === 'lucky' ? 1.8 : 1.4;
+    floats.push({ el: el, x: x, y: y, z: z, t: 0, life: life }); if (floats.length > 14) { floats[0].el.remove(); floats.shift(); }
   }
   function updateFloats(dt) {
     floats = floats.filter(function (f) {
-      f.t += dt; fv.set(f.x, f.y + f.t * 1.4, f.z).project(camera);
-      if (fv.z > 1 || f.t > 1.4) { f.el.remove(); return false; }
-      f.el.style.left = ((fv.x + 1) / 2 * innerWidth) + 'px'; f.el.style.top = ((1 - fv.y) / 2 * innerHeight) + 'px'; f.el.style.opacity = Math.min(1, (1.4 - f.t) * 2);
+      f.t += dt; fv.set(f.x, f.y + Math.min(f.t, 0.5) * 2.2 + f.t * 0.6, f.z).project(camera);
+      if (fv.z > 1 || f.t > f.life) { f.el.remove(); return false; }
+      f.el.style.left = ((fv.x + 1) / 2 * innerWidth) + 'px'; f.el.style.top = ((1 - fv.y) / 2 * innerHeight) + 'px'; f.el.style.opacity = Math.min(1, (f.life - f.t) * 2.5);
       return true;
     });
   }
   function bumpCash() { var c = $('cash'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+  // a little buzz on phones for the good moments
+  function buzz(p) { if (!document.body.classList.contains('touch') || !navigator.vibrate) return; try { navigator.vibrate(p); } catch (e) {} }
+  // coins that burst out of a spot on screen and fly into the cash counter, ticking it up as they land
+  var coinN = 0, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function coinsFrom(sx, sy, n, pitch) {
+    var r = $('cash').getBoundingClientRect(), tx = r.left + 26, ty = r.top + r.height / 2, layer = $('coins');
+    n = Math.min(n, 18 - coinN); if (reduced) n = Math.min(n, 1);
+    for (var i = 0; i < n; i++) (function (i) {
+      var el = document.createElement('div'); el.className = 'coin'; layer.appendChild(el); coinN++;
+      var a = Math.random() * Math.PI * 2, burst = 30 + Math.random() * 50, bx = sx + Math.cos(a) * burst, by = sy + Math.sin(a) * burst - 30, dur = 520 + i * 45 + Math.random() * 120;
+      var an = el.animate([
+        { transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.4)' },
+        { transform: 'translate(' + bx + 'px,' + by + 'px) scale(1.15)', offset: 0.32 },
+        { transform: 'translate(' + (tx + (bx - tx) * 0.35) + 'px,' + (Math.min(by, ty) - 30) + 'px) scale(1)', offset: 0.7 },
+        { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(.7)' }
+      ], { duration: dur, easing: 'cubic-bezier(.45,.05,.6,1)', fill: 'forwards' });
+      an.onfinish = function () { el.remove(); coinN--; bumpCash(); if (i % 2 === 0) Au.sfx('tink'); };
+    })(i);
+  }
+  var cv3 = new THREE.Vector3();
+  function coinsFrom3D(x, y, z, n, pitch) { cv3.set(x, y, z).project(camera); if (cv3.z > 1) { bumpCash(); return; } coinsFrom((cv3.x + 1) / 2 * innerWidth, (1 - cv3.y) / 2 * innerHeight, n, pitch); }
+  function coinsFromEl(el, n) { var r = el.getBoundingClientRect(); coinsFrom(r.left + r.width / 2, r.top + r.height / 2, n); }
+  // big words in the middle of the screen for level-ups, new buildings and lucky customers
+  var bnT = null, bnQ = [];
+  function banner(big, small, cls) {
+    if (bnT) { bnQ.push([big, small, cls]); return; }
+    var b = $('banner'); $('bnT').textContent = big; $('bnS').textContent = small || ''; $('bnS').hidden = !small;
+    b.className = (cls || '') + ' in'; b.hidden = false;
+    bnT = setTimeout(function () { b.className = (cls || '') + ' out'; bnT = setTimeout(function () { b.hidden = true; bnT = null; if (bnQ.length) banner.apply(null, bnQ.shift()); }, 360); }, 1900);
+  }
+  // the cash counter rolls up to the real number instead of jumping
+  var shownCash = S.cash, cashTxt = '', wbHold = false;
+  function rollCash(dt) {
+    if (wbHold && !$('dlg').hidden) return;   // the welcome-back money rolls in when you press Collect
+    var d = S.cash - shownCash; shownCash = Math.abs(d) < 1 || d < 0 ? S.cash : shownCash + d * Math.min(1, dt * 7) + Math.sign(d) * 0.5;
+    var tx = T.fmt(Math.floor(shownCash)); if (tx !== cashTxt) { cashTxt = tx; $('cashN').textContent = tx; }
+  }
   var hudT = 0, lastObj = -1, guideTarget = null;
   function hud(dt) {
     hudT -= dt; if (hudT > 0) return; hudT = 0.12;
-    $('cashN').textContent = T.fmt(Math.floor(S.cash));
     $('rate').textContent = '+' + money(core.rate) + '/s';
     var lv = core.repLevel(), a = D.REP_LEVELS[lv - 1], b = D.REP_LEVELS[lv];
     $('repName').textContent = tr(D.REP_NAMES[lv - 1]); $('repLvl').textContent = tr('Lv {n}', { n: lv });
@@ -448,8 +516,15 @@
     var ho = $('hObj'), mr = $('hTR').getBoundingClientRect(), orr = ho.getBoundingClientRect();
     if (orr.top < mr.bottom && orr.bottom > mr.top) { var mw = Math.max(150, Math.min(460, 2 * (mr.left - 12 - innerWidth / 2))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; }
     else if (ho.style.maxWidth) ho.style.maxWidth = '';
-    var o = core.objective();
-    if (S.obj !== lastObj) { lastObj = S.obj; $('objX').textContent = o ? tr(o.text) : tr('Everything done. Keep growing, or found a new company.'); $('objR').textContent = o && o.cash ? '+' + money(o.cash) : ''; }
+    if (S.obj !== lastObj && !objBusy) { lastObj = S.obj; drawObjectives(); }
+    var g = core.nextGoal(), gt = !g ? tr('Everything built!') : g.open ? tr('Next: {p}', { p: tr(g.name) }) : tr('Next: {p} (reputation level {n})', { p: tr(g.name), n: g.lvl });
+    if ($('goalX').textContent !== gt) $('goalX').textContent = gt;
+    $('goalP').textContent = Math.floor((g ? g.pct : 1) * 100) + '%'; $('goalBar').style.width = ((g ? g.pct : 1) * 100) + '%';
+    $('goal').classList.toggle('full', !!g && g.open && S.cash >= core.padCost(g.id));
+    var mb = tr('Built {a} / {b}', { a: '<b>' + core.builtCount() + '</b>', b: D.PADS.length }), mc = tr('Cars {a} / {b}', { a: '<b>' + core.carCount() + '</b>', b: core.carTotal });
+    if ($('mBuilt').innerHTML !== mb) $('mBuilt').innerHTML = mb; if ($('mCars').innerHTML !== mc) $('mCars').innerHTML = mc;
+    var x2 = bs.filter(function (x) { return x.mult >= 2; }).reduce(function (m, x) { return Math.max(m, x.left); }, 0), bt = x2 > 0 ? T.time(x2) : '';
+    if ($('mBoostT').textContent !== bt) $('mBoostT').textContent = bt;
     guide();
     // menu dots: something to buy in Business, a contract to pick
     var canHire = ['mechanic', 'sales', 'restorer', 'factory'].some(function (r) { return S.staff[r] < core.staffCap(r) && S.cash >= core.hireCost(r); });
@@ -458,22 +533,48 @@
     if (P.mode === 'drive') { $('speedo').hidden = false; $('spN').textContent = Math.round(Math.abs(CARX.s.speed) * 3.6); $('spG').textContent = tr('KM/H') + ' · ' + (CARX.s.speed < -0.5 ? 'R' : CARX.s.gear); } else $('speedo').hidden = true;
     if (dirtyPanel && !$('panel').hidden && hudT <= 0.12) renderPanel();
   }
-  // the guide arrow: points at what the objective needs
+  // the objective checklist: the current one and the two after it; a done one ticks, pays its coins, then slides on
+  var objBusy = false;
+  function drawObjectives() {
+    var h = '';
+    for (var i = 0; i < 3; i++) {
+      var o = D.OBJECTIVES[S.obj + i]; if (!o) { if (!i) h = '<div class="o"><i>★</i><span>' + esc(tr('Everything done. Keep growing, or found a new company.')) + '</span></div>'; break; }
+      h += '<div class="o' + (i ? ' up' : ' cur') + '"><i></i><span>' + esc(tr(o.text)) + '</span>' + (o.cash ? '<b>+' + money(o.cash) + '</b>' : '') + '</div>';
+    }
+    $('objList').innerHTML = h; $('objN').textContent = Math.min(S.obj, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
+  }
+  function objDone(e) {
+    var row = $('objList').querySelector('.o.cur');
+    Au.sfx('tick'); buzz(30);
+    if (row) { row.classList.add('done'); row.querySelector('i').textContent = '✓'; }
+    $('obj').classList.remove('flash'); void $('obj').offsetWidth; $('obj').classList.add('flash');
+    if (e.cash) { coinsFromEl(row || $('obj'), Math.min(12, 4 + Math.round(Math.log(1 + e.cash)))); }
+    objBusy = true; setTimeout(function () { objBusy = false; lastObj = -1; }, 900);
+  }
+  // the guide arrow and the glowing trail on the ground: point at what the objective needs, or the next pad you can buy
   function guide() {
     var o = core.objective(), t = null;
     if (race.run) t = race.target();
     else if (o) {
-      var pid = { tools: 'tools', bay2: 'bay2', mech1: 'mech1', sign: 'sign', expand: 'expand', resto: 'resto', show: 'show', glass: 'glass', coast: 'coast', hypershow: 'hypershow' }[o.id];
+      var pid = PAD[o.id] ? o.id : null;
       if (o.id === 'staff') pid = core.padState('staff') === 'open' ? 'staff' : null;
+      if (o.id === 'restore1' && !core.has('resto')) pid = 'resto';
       if (pid && world.pads[pid] && world.pads[pid].g.visible) t = world.pads[pid];
       else if (pid) { var nx = D.PADS.filter(function (p) { return core.padState(p.id) === 'open'; })[0]; if (nx && world.pads[nx.id]) t = world.pads[nx.id]; }
-      if (o.id === 'serve1' || o.id === 'serve5') { var bl = core.bayList().filter(function (b) { return b.cust && !b.staffed; })[0]; if (bl) t = L.BAYS[bl.i]; }
+      if (o.id === 'serve1' || o.id === 'serve10' || o.id === 'combo' || o.id === 'lucky') { var bl = core.bayList().filter(function (b) { return b.cust && !b.staffed && (o.id !== 'lucky' || b.cust.lucky); })[0] || core.bayList().filter(function (b) { return b.cust && !b.staffed; })[0]; if (bl) t = L.BAYS[bl.i]; }
+      if (o.id === 'gift') t = core.gift && world.giftAt ? world.giftAt : null;
       if (o.id === 'drive') t = P.mode === 'drive' ? null : CARX.s;
       if (o.id === 'collect') t = L.REGPAD;
       if (o.id === 'sprint') t = L.RACES.sprint.start;
       if (o.id === 'ridge') t = core.has('track') ? L.RACES.ridge.start : world.pads.track;
       if (o.id === 'custom') t = L.STUDIO; if (o.id === 'sell1') t = L.DESK; if (o.id === 'restore1') t = L.RESTO;
     }
+    // nothing to point at: the next pad you can afford, or a gift box
+    if (!t && !race.run && P.mode === 'walk') {
+      var aff = D.PADS.filter(function (p) { return core.padState(p.id) === 'open' && S.cash >= core.padCost(p.id) && world.pads[p.id] && world.pads[p.id].g.visible; })[0];
+      if (aff) t = world.pads[aff.id]; else if (core.gift && world.giftAt) t = world.giftAt;
+    }
+    guideTarget = t && P.mode === 'walk' ? t : null;
     var gEl = $('guide');
     if (!t) { gEl.hidden = true; return; }
     var dx = t.x - P.x, dz = t.z - P.z, d = Math.hypot(dx, dz);
@@ -488,13 +589,24 @@
   function events() {
     var ev = core.ev; core.ev = [];
     ev.forEach(function (e) {
-      if (e.t === 'pay' && e.to === 'hand' && e.where === 'service') { Au.sfx('cash'); bumpCash(); }
-      if (e.t === 'jobdone') { var b = L.BAYS[e.bay]; if (b) floatText('+' + money(e.amt), b.x, 2.8, b.z, !e.me); if (e.me) { Au.sfx('done'); world.puff(b.x, 1, b.z, 8, 0xfff6c0, 3); } }
+      if (e.t === 'pay' && e.to === 'hand' && e.where === 'service') bumpCash();
+      if (e.t === 'jobdone') {
+        var b = L.BAYS[e.bay];
+        if (b && e.me) {
+          floatText('+' + money(e.amt), b.x, 2.8, b.z, e.lucky ? 'lucky' : 'big'); Au.sfx('coin', e.combo); world.sparkle(b.x, 1.4, b.z, 14 + e.combo * 2); world.puff(b.x, 1, b.z, 8, 0xffffff, 3);
+          coinsFrom3D(b.x, 1.6, b.z, Math.min(12, 4 + e.combo), e.combo); buzz(15);
+          if (e.combo > 0) { var cb = $('combo'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
+          if (e.combo === 5 || e.combo === 10) banner(tr('Combo x{n}!', { n: core.comboMult().toFixed(1) }), tr('Keep fixing cars back to back'), '');
+        } else if (b) floatText('+' + money(e.amt), b.x, 2.8, b.z, true);
+        if (b && e.lucky) { Au.sfx('lucky'); world.confetti(b.x, 2.5, b.z, 50, 3); banner(tr('Lucky customer!'), tr('Big tip: +{m}', { m: money(e.tip) }), 'gold'); buzz([30, 40, 30, 40, 60]); }
+      }
+      if (e.t === 'gift') { world.showGift(e.spot); toast(tr('A gift box dropped on the lot!'), 'pink'); Au.sfx('pop'); }
+      if (e.t === 'giftgone') world.showGift(null);
       if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
-      if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); dirtyPanel = true; }
-      if (e.t === 'obj') { if (e.cash) toast(tr('Objective done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('done'); }
+      if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); coinsFromEl($('toasts'), 10); dirtyPanel = true; }
+      if (e.t === 'obj') objDone(e);
       if (e.t === 'ach') { var a = D.ACHIEVEMENTS.filter(function (x) { return x.id === e.id; })[0]; toast(tr('Achievement: {a}', { a: tr(a.name) }), 'gold'); }
-      if (e.t === 'level') { toast(tr('Reputation level {n}: {name}', { n: e.lvl, name: tr(D.REP_NAMES[e.lvl - 1]) }), 'gold'); Au.sfx('level'); world.sync(core); }
+      if (e.t === 'level') { banner(tr('Level up!'), tr('Reputation level {n}: {name}', { n: e.lvl, name: tr(D.REP_NAMES[e.lvl - 1]) }), 'green'); Au.sfx('fanfare'); world.confetti(P.x, 3, P.z, 70, 3); buzz([30, 50, 80]); world.sync(core); }
       if (e.t === 'stage') { Au.sfx('done'); dirtyPanel = true; if (e.stage >= D.RESTORE.length) toast(tr('Restoration finished: keep it or sell it'), 'green'); }
       if (e.t === 'gift') toast(tr('You won the {c}!', { c: CAR[e.id].name }), 'gold');
       if (e.t === 'hired') dirtyPanel = true;
@@ -749,9 +861,13 @@
     if ($('title').hidden) return;
     $('title').hidden = true; started = true; Au.start(); applyVol();
     if (away && away.total > 0) {
-      showDlg('<h2>' + tr('Welcome back') + '</h2><p>' + tr('You were away {t}. Your staff kept the shop running at {p}% and earned:', { t: T.time(away.away), p: Math.round(away.eff * 100) }) + '</p><div class="big" style="color:var(--green)">+' + money(away.total) + '</div>' +
-        '<p class="note">' + tr('Only work your staff and machines do counts while you are away. It is already in your cash.') + '</p><div class="acts"><button class="btn gold" id="wbOk" type="button">' + tr('Back to work') + '</button></div>');
-      $('wbOk').onclick = closeDlg;
+      showDlg('<h2>' + tr('Welcome back!') + '</h2><p>' + tr('You were away {t}. Your staff kept the shop running at {p}% and earned:', { t: T.time(away.away), p: Math.round(away.eff * 100) }) + '</p><div class="wb-big" id="wbN">+$0</div>' +
+        '<p class="note">' + tr('Only work your staff and machines do counts while you are away. It is already in your cash.') + '</p><div class="acts"><button class="btn gold" id="wbOk" type="button">' + tr('Collect') + '</button></div>');
+      var wbTotal = away.total, wbT0 = performance.now();
+      (function count() { if (!$('wbN')) return; var k = Math.min(1, (performance.now() - wbT0) / 1400); $('wbN').textContent = '+' + money(wbTotal * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(count); })();
+      Au.sfx('lucky'); var shower = setInterval(function () { coinsFrom(Math.random() * innerWidth, -20, 2); }, 90); setTimeout(function () { clearInterval(shower); }, 1300);
+      shownCash = S.cash - wbTotal; wbHold = true;
+      $('wbOk').onclick = function () { var r = $('wbN').getBoundingClientRect(); wbHold = false; closeDlg(); coinsFrom(r.left + r.width / 2, r.top + r.height / 2, 16); Au.sfx('till'); world.confetti(P.x, 3, P.z, 50, 3); };
     }
     away = null;
   }
@@ -791,9 +907,32 @@
   }
   window.Gearhead.P = P;
 
+  // ---------- the rush, every frame: gift boxes, the trail, the combo timer, VIP sparkle
+  var sparkT = 0;
+  function rush(dt) {
+    world.showGift(core.gift ? core.gift.spot : null);
+    if (core.gift && world.giftAt && P.mode === 'walk' && near(world.giftAt.x, world.giftAt.z, 1.8)) {
+      var gx = world.giftAt.x, gz = world.giftAt.z, amt = core.openGift();
+      if (amt > 0) { Au.sfx('gift'); world.confetti(gx, 1.5, gz, 60, 3); world.sparkle(gx, 1, gz, 24); floatText('+' + money(amt), gx, 2.2, gz, 'big'); coinsFrom3D(gx, 1, gz, 10, 4); toast(tr('Gift box: +{m}', { m: money(amt) }), 'pink'); buzz([20, 30, 40]); }
+      world.showGift(null);
+    }
+    var tg = guideTarget && !anyOverlay() && !swoop ? guideTarget : null;
+    world.trail(P.x, P.z, tg ? tg.x : P.x, tg ? tg.z : P.z, t);
+    var c = core.combo, left = c.n > 0 ? 1 - (S.time - c.t) / D.COMBO.gap : 0;
+    $('combo').hidden = !(left > 0);
+    if (left > 0) { $('comboN').textContent = 'x' + core.comboMult().toFixed(1); $('comboL').textContent = tr('Combo'); $('comboBar').style.width = (left * 100) + '%'; }
+    // VIP and the Founder 01: a trail of gold sparkles
+    sparkT -= dt;
+    if (sparkT <= 0) {
+      sparkT = 0.12;
+      if (core.perks.vip && P.mode === 'walk') world.sparkle(P.x + (Math.random() - 0.5) * 0.8, 1 + Math.random() * 1.4, P.z + (Math.random() - 0.5) * 0.8, 1, [0xffd21f, 0xfff27a, 0xffffff], 0.35);
+      if (CARX && CARX.id === 'founder') world.sparkle(CARX.s.x + (Math.random() - 0.5) * 3, 0.8 + Math.random(), CARX.s.z + (Math.random() - 0.5) * 3, 2, [0xffd21f, 0xfff27a, 0xffffff], 0.4);
+    }
+  }
+
   // ---------- the loop
   var econ = T.stepper(0.1, function (dt) { core.step(dt); });
-  world.sync(core);
+  world.sync(core); drawObjectives(); lastObj = S.obj;
   var last = performance.now(), first = true, padSyncT = 0, t = 0;
   function frame(now) {
     requestAnimationFrame(frame);
@@ -807,13 +946,14 @@
     if (P.mode === 'walk') { for (var i = 0; i < n; i++) walk(paused ? 0 : h); if (!paused) doActions(dt); }
     else { for (i = 0; i < n; i++) { drive(h); raceTick(h); } if (!paused) doActions(dt); }
     if (CARX && P.mode !== 'drive' && CARX.key !== JSON.stringify((core.findCar(CARX.uid) || {}).c)) { CARX.key = JSON.stringify((core.findCar(CARX.uid) || {}).c); refreshCar(); }
+    life.block = CARX && (P.mode !== 'drive' || Math.abs(CARX.s.speed) < 2) ? { x: CARX.s.x, z: CARX.s.z } : null;
     life.update(dt, t, first); first = false;
     // staff at work: sparks and sounds from staffed bays now and then
     core.bayList().forEach(function (b) { if (b.staffed && b.cust && b.cust.t > 1.2 && Math.random() < dt * 2) jobFx(b.i, b.cust.job); });
     world.focus = P.mode === 'drive' && CARX ? { x: CARX.s.x, z: CARX.s.z } : { x: P.x, z: P.z };
     world.update(dt, core, camPos);
     updateCam(dt);
-    hud(dt); updateFloats(dt);
+    hud(dt); updateFloats(dt); rollCash(dt); rush(dt);
     renderer.render(scene, camera);
     saveT += dt; if (saveT > 5) { saveT = 0; save(); }
   }

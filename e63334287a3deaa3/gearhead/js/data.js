@@ -21,39 +21,39 @@
      brake, grip, off (off-road). body names the shape in models.js. starter: can never be sold or lost.
      forSale false: can't be bought, only earned. */
   D.CARS = [
-    { id: 'kettle', name: 'Kettle', cat: 'Old hatchback', tier: 1, rar: 0, price: 800, rep: 1, body: 'hatch', top: 3, acc: 3, hand: 4, brake: 3, grip: 4, off: 3, col: '#c9a66b', starter: true, forSale: false, get: 'Your first car' },
-    { id: 'sprig', name: 'Sprig', cat: 'Compact', tier: 1, rar: 0, price: 3000, rep: 1, body: 'compact', top: 4, acc: 4, hand: 6, brake: 4, grip: 5, off: 3, col: '#7fc3e8' },
-    { id: 'haulwell', name: 'Haulwell', cat: 'Work pickup', tier: 1, rar: 0, price: 5000, rep: 1, body: 'pickup', top: 4, acc: 4, hand: 3, brake: 4, grip: 5, off: 7, col: '#d9583b' },
-    { id: 'meridian', name: 'Meridian', cat: 'Family sedan', tier: 2, rar: 1, price: 12000, rep: 2, body: 'sedan', top: 5, acc: 5, hand: 5, brake: 5, grip: 5, off: 3, col: '#5f7fa8' },
-    { id: 'zest', name: 'Zest', cat: 'Sport hatch', tier: 2, rar: 1, price: 22000, rep: 2, body: 'hothatch', top: 6, acc: 7, hand: 7, brake: 6, grip: 6, off: 3, col: '#f2c230' },
-    { id: 'ridgeback', name: 'Ridgeback', cat: 'Small SUV', tier: 2, rar: 1, price: 35000, rep: 3, body: 'suv', top: 5, acc: 5, hand: 4, brake: 5, grip: 6, off: 8, col: '#3f8f6b' },
-    { id: 'vela', name: 'Vela', cat: 'Sports coupe', tier: 3, rar: 2, price: 60000, rep: 3, body: 'coupe', top: 7, acc: 7, hand: 8, brake: 7, grip: 7, off: 2, col: '#e8455b' },
-    { id: 'brawler', name: 'Brawler', cat: 'Muscle car', tier: 3, rar: 2, price: 90000, rep: 4, body: 'muscle', top: 8, acc: 8, hand: 5, brake: 5, grip: 5, off: 2, col: '#2b2f3a', get: 'Gold on the Town Sprint' },
-    { id: 'mudlark', name: 'Mudlark', cat: 'Off-roader', tier: 3, rar: 2, price: 120000, rep: 4, body: 'offroad', top: 6, acc: 6, hand: 5, brake: 6, grip: 8, off: 10, col: '#b97b3c' },
-    { id: 'regent', name: 'Regent', cat: 'Executive sedan', tier: 4, rar: 3, price: 250000, rep: 5, body: 'exec', top: 7, acc: 6, hand: 6, brake: 7, grip: 7, off: 3, col: '#1d2b44' },
-    { id: 'sovereign', name: 'Sovereign', cat: 'Grand tourer', tier: 4, rar: 3, price: 450000, rep: 6, body: 'gt', top: 8, acc: 7, hand: 7, brake: 8, grip: 7, off: 2, col: '#6a1f2e' },
-    { id: 'halcyon', name: 'Halcyon', cat: 'Convertible', tier: 4, rar: 3, price: 700000, rep: 6, body: 'convertible', top: 8, acc: 8, hand: 8, brake: 7, grip: 7, off: 2, col: '#f3efe6', get: 'Gold on the Ridge Circuit' },
+    { id: 'kettle', name: 'Kettle', cat: 'Old hatchback', tier: 1, rar: 0, price: 800, rep: 1, body: 'hatch', top: 3, acc: 3, hand: 4, brake: 3, grip: 4, off: 3, col: '#f2a03d', starter: true, forSale: false, get: 'Your first car' },
+    { id: 'sprig', name: 'Sprig', cat: 'Compact', tier: 1, rar: 0, price: 3000, rep: 1, body: 'compact', top: 4, acc: 4, hand: 6, brake: 4, grip: 5, off: 3, col: '#3ecbff' },
+    { id: 'haulwell', name: 'Haulwell', cat: 'Work pickup', tier: 1, rar: 0, price: 5000, rep: 1, body: 'pickup', top: 4, acc: 4, hand: 3, brake: 4, grip: 5, off: 7, col: '#ff5a36' },
+    { id: 'meridian', name: 'Meridian', cat: 'Family sedan', tier: 2, rar: 1, price: 12000, rep: 2, body: 'sedan', top: 5, acc: 5, hand: 5, brake: 5, grip: 5, off: 3, col: '#4d7dff' },
+    { id: 'zest', name: 'Zest', cat: 'Sport hatch', tier: 2, rar: 1, price: 22000, rep: 2, body: 'hothatch', top: 6, acc: 7, hand: 7, brake: 6, grip: 6, off: 3, col: '#ffd21f' },
+    { id: 'ridgeback', name: 'Ridgeback', cat: 'Small SUV', tier: 2, rar: 1, price: 35000, rep: 3, body: 'suv', top: 5, acc: 5, hand: 4, brake: 5, grip: 6, off: 8, col: '#2fd17a' },
+    { id: 'vela', name: 'Vela', cat: 'Sports coupe', tier: 3, rar: 2, price: 60000, rep: 3, body: 'coupe', top: 7, acc: 7, hand: 8, brake: 7, grip: 7, off: 2, col: '#ff3d5e' },
+    { id: 'brawler', name: 'Brawler', cat: 'Muscle car', tier: 3, rar: 2, price: 90000, rep: 4, body: 'muscle', top: 8, acc: 8, hand: 5, brake: 5, grip: 5, off: 2, col: '#6a2dd6', get: 'Gold on the Town Sprint' },
+    { id: 'mudlark', name: 'Mudlark', cat: 'Off-roader', tier: 3, rar: 2, price: 120000, rep: 4, body: 'offroad', top: 6, acc: 6, hand: 5, brake: 6, grip: 8, off: 10, col: '#ff9a2e' },
+    { id: 'regent', name: 'Regent', cat: 'Executive sedan', tier: 4, rar: 3, price: 250000, rep: 5, body: 'exec', top: 7, acc: 6, hand: 6, brake: 7, grip: 7, off: 3, col: '#2346c8' },
+    { id: 'sovereign', name: 'Sovereign', cat: 'Grand tourer', tier: 4, rar: 3, price: 450000, rep: 6, body: 'gt', top: 8, acc: 7, hand: 7, brake: 8, grip: 7, off: 2, col: '#d61f5a' },
+    { id: 'halcyon', name: 'Halcyon', cat: 'Convertible', tier: 4, rar: 3, price: 700000, rep: 6, body: 'convertible', top: 8, acc: 8, hand: 8, brake: 7, grip: 7, off: 2, col: '#fff4e0', get: 'Gold on the Ridge Circuit' },
     { id: 'vortexa', name: 'Vortexa', cat: 'Supercar', tier: 5, rar: 4, price: 2500000, rep: 7, body: 'super', top: 9, acc: 9, hand: 9, brake: 9, grip: 9, off: 1, col: '#ff7a1a' },
-    { id: 'apex', name: 'Apex Nova', cat: 'Hypercar', tier: 6, rar: 5, price: 12000000, rep: 9, body: 'hyper', top: 10, acc: 10, hand: 9, brake: 10, grip: 10, off: 1, col: '#e8eef5' },
-    { id: 'aurora', name: 'Aurora Zero', cat: 'Experimental', tier: 7, rar: 6, price: 40000000, rep: 10, body: 'concept', top: 10, acc: 10, hand: 10, brake: 10, grip: 10, off: 2, col: '#9ff3ff', forSale: false, get: 'Own 12 different cars and found a company once' },
+    { id: 'apex', name: 'Apex Nova', cat: 'Hypercar', tier: 6, rar: 5, price: 12000000, rep: 9, body: 'hyper', top: 10, acc: 10, hand: 9, brake: 10, grip: 10, off: 1, col: '#f0f6ff' },
+    { id: 'aurora', name: 'Aurora Zero', cat: 'Experimental', tier: 7, rar: 6, price: 40000000, rep: 10, body: 'concept', top: 10, acc: 10, hand: 10, brake: 10, grip: 10, off: 2, col: '#7ff3ff', forSale: false, get: 'Own 12 different cars and found a company once' },
     // The Founder's Car: only while the `car` perk is on (core.setPerks); never sold, never counted in the book.
-    { id: 'founder', name: 'Founder 01', cat: 'Founder edition', tier: 6, rar: 6, price: 0, rep: 1, body: 'founder', top: 9, acc: 10, hand: 9, brake: 9, grip: 9, off: 4, col: '#d8b04a', forSale: false, perk: true, get: 'Founder perk' }
+    { id: 'founder', name: 'Founder 01', cat: 'Founder edition', tier: 6, rar: 6, price: 0, rep: 1, body: 'founder', top: 9, acc: 10, hand: 9, brake: 9, grip: 9, off: 4, col: '#ffc828', forSale: false, perk: true, get: 'Founder perk' }
   ];
 
   /* Service jobs. work: seconds of work at speed 1 (the player, before tools); pay before multipliers; rep: rep
      points; need: a pad that must be built; lvl: reputation level. A customer asks for one of the jobs open to the
      business, newer (better paid) ones more often. */
   D.JOBS = [
-    { id: 'wash', name: 'Car wash', work: 4, pay: 9, rep: 1, lvl: 1 },
-    { id: 'tire', name: 'Tire swap', work: 5.5, pay: 16, rep: 1, lvl: 1 },
-    { id: 'repair', name: 'General repair', work: 7, pay: 30, rep: 2, lvl: 1, need: 'tools' },
-    { id: 'polish', name: 'Polish', work: 6, pay: 34, rep: 2, lvl: 2, need: 'lift' },
-    { id: 'body', name: 'Bodywork', work: 9, pay: 80, rep: 3, lvl: 3, need: 'expand' },
-    { id: 'paint', name: 'Paint restoration', work: 11, pay: 170, rep: 4, lvl: 4, need: 'expand' },
-    { id: 'tune', name: 'Performance tuning', work: 12, pay: 420, rep: 6, lvl: 5, need: 'custom' },
-    { id: 'detail', name: 'Premium detailing', work: 12, pay: 900, rep: 8, lvl: 6, need: 'lounge' },
-    { id: 'lux', name: 'Luxury customization', work: 15, pay: 2600, rep: 12, lvl: 7, need: 'glass' },
-    { id: 'hyper', name: 'Hypercar service', work: 18, pay: 9000, rep: 20, lvl: 9, need: 'coast' }
+    { id: 'wash', name: 'Car wash', work: 2, pay: 15, rep: 1, lvl: 1 },
+    { id: 'tire', name: 'Tire swap', work: 2.6, pay: 22, rep: 1, lvl: 1 },
+    { id: 'repair', name: 'General repair', work: 3.2, pay: 36, rep: 2, lvl: 1, need: 'tools' },
+    { id: 'polish', name: 'Polish', work: 3.6, pay: 45, rep: 2, lvl: 2, need: 'lift' },
+    { id: 'body', name: 'Bodywork', work: 5, pay: 90, rep: 3, lvl: 3, need: 'expand' },
+    { id: 'paint', name: 'Paint restoration', work: 6, pay: 180, rep: 4, lvl: 4, need: 'expand' },
+    { id: 'tune', name: 'Performance tuning', work: 7, pay: 420, rep: 6, lvl: 5, need: 'custom' },
+    { id: 'detail', name: 'Premium detailing', work: 8, pay: 900, rep: 8, lvl: 6, need: 'lounge' },
+    { id: 'lux', name: 'Luxury customization', work: 10, pay: 2600, rep: 12, lvl: 7, need: 'glass' },
+    { id: 'hyper', name: 'Hypercar service', work: 12, pay: 9000, rep: 20, lvl: 9, need: 'coast' }
   ];
 
   // Reputation levels: points needed for each level (level 1 at 0). Each level also multiplies service pay.
@@ -65,46 +65,46 @@
      district: where it stands (home = Maple Street, coast = Harbor Row). */
   D.PADS = [
     // Stage 1: the run-down garage
-    { id: 'tools', name: 'Tool rack', stage: 1, cost: 25, need: [], desc: 'Work 25% faster. Opens repair jobs.' },
-    { id: 'bay2', name: 'Second repair bay', stage: 1, cost: 90, need: ['tools'], desc: 'A second car can be worked on.' },
-    { id: 'mech1', name: 'Hire a mechanic', stage: 1, cost: 220, need: ['bay2'], desc: 'Works the first bay without you.' },
-    { id: 'lift', name: 'Vehicle lift', stage: 1, cost: 360, need: ['mech1'], desc: 'Everyone works 30% faster. Opens polishing.' },
-    { id: 'sign', name: 'Fresh paint and a sign', stage: 1, cost: 500, need: ['lift'], desc: 'The garage looks cared for: 40% more customers.' },
-    { id: 'wait', name: 'Waiting area', stage: 1, cost: 800, need: ['sign'], desc: 'Three more customers can wait.' },
-    { id: 'parking', name: 'Customer parking', stage: 1, cost: 1300, need: ['wait'], desc: 'Room for more cars: 30% more customers.' },
+    { id: 'tools', name: 'Tool rack', stage: 1, cost: 15, need: [], desc: 'Work 25% faster. Opens repair jobs.' },
+    { id: 'bay2', name: 'Second repair bay', stage: 1, cost: 45, need: ['tools'], desc: 'A second car can be worked on.' },
+    { id: 'mech1', name: 'Hire a mechanic', stage: 1, cost: 100, need: ['bay2'], desc: 'Works the first bay without you.' },
+    { id: 'lift', name: 'Vehicle lift', stage: 1, cost: 250, need: ['mech1'], desc: 'Everyone works 30% faster. Opens polishing.' },
+    { id: 'sign', name: 'Fresh paint and a sign', stage: 1, cost: 400, need: ['lift'], desc: 'The garage looks cared for: 40% more customers.' },
+    { id: 'wait', name: 'Waiting area', stage: 1, cost: 650, need: ['sign'], desc: 'Three more customers can wait.' },
+    { id: 'parking', name: 'Customer parking', stage: 1, cost: 1000, need: ['wait'], desc: 'Room for more cars: 30% more customers.' },
     // Stage 2: professional repair shop
-    { id: 'expand', name: 'Garage expansion', stage: 2, cost: 2500, need: ['parking'], desc: 'Rebuild the garage with a third bay. Opens bodywork and paint.', big: true },
-    { id: 'staff', name: 'Staff room', stage: 2, cost: 3500, need: ['expand'], desc: 'Hire more staff in the Business panel.' },
-    { id: 'bay4', name: 'Fourth bay', stage: 2, cost: 6000, need: ['staff'], desc: 'One more bay.' },
-    { id: 'wash', name: 'Car wash tunnel', stage: 2, cost: 9000, need: ['bay4'], desc: 'Washes cars by itself, all day.' },
-    { id: 'resto', name: 'Restoration bay', stage: 2, cost: 12000, need: ['wash'], desc: 'Buy wrecks, restore them, keep or sell them.', big: true },
+    { id: 'expand', name: 'Garage expansion', stage: 2, cost: 2200, need: ['parking'], desc: 'Rebuild the garage with a third bay. Opens bodywork and paint.', big: true },
+    { id: 'staff', name: 'Staff room', stage: 2, cost: 3800, need: ['expand'], desc: 'Hire more staff in the Business panel.' },
+    { id: 'bay4', name: 'Fourth bay', stage: 2, cost: 6500, need: ['staff'], desc: 'One more bay.' },
+    { id: 'wash', name: 'Car wash tunnel', stage: 2, cost: 11000, need: ['bay4'], desc: 'Washes cars by itself, all day.' },
+    { id: 'resto', name: 'Restoration bay', stage: 2, cost: 19000, need: ['wash'], desc: 'Buy wrecks, restore them, keep or sell them.', big: true },
     // Stage 3: small dealership
-    { id: 'show', name: 'Small showroom', stage: 3, cost: 25000, need: ['resto'], desc: 'Two display spots. Buyers start coming.', big: true },
-    { id: 'custom', name: 'Customization studio', stage: 3, cost: 40000, need: ['show'], desc: 'Paint, wheels, spoilers and performance parts. Opens tuning jobs.' },
-    { id: 'lot', name: 'Outdoor sales lot', stage: 3, cost: 65000, need: ['custom'], desc: 'Four more display spots.' },
-    { id: 'bay6', name: 'Bays five and six', stage: 3, cost: 90000, need: ['lot'], desc: 'Two more bays.' },
-    { id: 'lounge', name: 'Customer lounge', stage: 3, cost: 140000, need: ['bay6'], desc: 'Premium customers: opens detailing. 20% more buyers.' },
+    { id: 'show', name: 'Small showroom', stage: 3, cost: 45000, need: ['resto'], desc: 'Two display spots. Buyers start coming.', big: true },
+    { id: 'custom', name: 'Customization studio', stage: 3, cost: 75000, need: ['show'], desc: 'Paint, wheels, spoilers and performance parts. Opens tuning jobs.' },
+    { id: 'lot', name: 'Outdoor sales lot', stage: 3, cost: 130000, need: ['custom'], desc: 'Four more display spots.' },
+    { id: 'bay6', name: 'Bays five and six', stage: 3, cost: 220000, need: ['lot'], desc: 'Two more bays.' },
+    { id: 'lounge', name: 'Customer lounge', stage: 3, cost: 380000, need: ['bay6'], desc: 'Premium customers: opens detailing. 20% more buyers.' },
     // Stage 4: luxury dealership
-    { id: 'glass', name: 'Glass luxury showroom', stage: 4, cost: 350000, need: ['lounge'], lvl: 5, desc: 'A two-floor glass showroom: four more spots, luxury buyers.', big: true },
-    { id: 'gallery', name: 'Collector gallery', stage: 4, cost: 600000, need: ['glass'], desc: 'Show cars from your collection. Visitors pay to see them.' },
-    { id: 'fountain', name: 'Fountain plaza', stage: 4, cost: 800000, need: ['gallery'], desc: 'Landscaping and a fountain: 15% more buyers.' },
-    { id: 'coast', name: 'Open Harbor Row', stage: 4, cost: 900000, need: ['gallery'], lvl: 6, desc: 'Unlock the coast district: richer customers and a new lot.', big: true },
+    { id: 'glass', name: 'Glass luxury showroom', stage: 4, cost: 900000, need: ['lounge'], lvl: 5, desc: 'A two-floor glass showroom: four more spots, luxury buyers.', big: true },
+    { id: 'gallery', name: 'Collector gallery', stage: 4, cost: 1700000, need: ['glass'], desc: 'Show cars from your collection. Visitors pay to see them.' },
+    { id: 'fountain', name: 'Fountain plaza', stage: 4, cost: 2800000, need: ['gallery'], desc: 'Landscaping and a fountain: 15% more buyers.' },
+    { id: 'coast', name: 'Open Harbor Row', stage: 4, cost: 4500000, need: ['gallery'], lvl: 6, desc: 'Unlock the coast district: richer customers and a new lot.', big: true },
     // Stage 5: automotive corporation
-    { id: 'track', name: 'Ridge Circuit grandstand', stage: 5, cost: 3000000, need: ['coast'], desc: 'Opens the Ridge Circuit race. Race prizes x2.', big: true },
-    { id: 'parts', name: 'Parts works', stage: 5, cost: 6000000, need: ['coast'], desc: 'A factory that makes performance kits and sells them.', big: true },
-    { id: 'hq', name: 'Corporate headquarters', stage: 5, cost: 15000000, need: ['parts'], desc: 'All staff 25% faster. All sales 10% higher.', big: true },
+    { id: 'track', name: 'Ridge Circuit grandstand', stage: 5, cost: 12000000, need: ['coast'], desc: 'Opens the Ridge Circuit race. Race prizes x2.', big: true },
+    { id: 'parts', name: 'Parts works', stage: 5, cost: 25000000, need: ['coast'], desc: 'A factory that makes performance kits and sells them.', big: true },
+    { id: 'hq', name: 'Corporate headquarters', stage: 5, cost: 60000000, need: ['parts'], desc: 'All staff 25% faster. All sales 10% higher.', big: true },
     // Stage 6: hypercar empire (Harbor Row)
-    { id: 'hypershow', name: 'Hypercar pavilion', stage: 6, cost: 50000000, need: ['coast'], lvl: 8, district: 'coast', desc: 'Four display spots for the most expensive cars. Hypercar buyers.', big: true },
-    { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 150000000, need: ['hypershow'], district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
-    { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 400000000, need: ['tower'], district: 'coast', desc: 'Your own house above the sea.', big: true },
-    { id: 'marina', name: 'Private marina', stage: 6, cost: 1000000000, need: ['estate'], district: 'coast', desc: 'A marina and a yacht. Pure showing off.', big: true }
+    { id: 'hypershow', name: 'Hypercar pavilion', stage: 6, cost: 220000000, need: ['coast'], lvl: 8, district: 'coast', desc: 'Four display spots for the most expensive cars. Hypercar buyers.', big: true },
+    { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 1200000000, need: ['hypershow'], district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
+    { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 6000000000, need: ['tower'], district: 'coast', desc: 'Your own house above the sea.', big: true },
+    { id: 'marina', name: 'Private marina', stage: 6, cost: 25000000000, need: ['estate'], district: 'coast', desc: 'A marina and a yacht. Pure showing off.', big: true }
   ];
 
   /* Staff hired in the Business panel (after the Staff room). Each costs base x growth^(how many you have).
      mechanic: works one bay; sales: closes car sales; restorer: works the restoration bay; factory: works the
      parts line. Max is set by the buildings (see core.js staffCap). */
   D.STAFF = [
-    { id: 'mechanic', name: 'Mechanic', base: 120, g: 1.9, speed: 0.55 },
+    { id: 'mechanic', name: 'Mechanic', base: 400, g: 1.9, speed: 0.6 },
     { id: 'sales', name: 'Salesperson', base: 20000, g: 1.8, speed: 1 },
     { id: 'restorer', name: 'Restorer', base: 15000, g: 2.2, speed: 0.5 },
     { id: 'factory', name: 'Factory worker', base: 1500000, g: 1.7, speed: 1 }
@@ -113,9 +113,9 @@
   /* Upgrades with levels (bought with x1, x10, x25, x100, next milestone or max). Each level multiplies by
      (1 + per); every milestone doubles it. */
   D.UPGRADES = [
-    { id: 'gear', name: 'Shop tools', what: 'Work speed', c0: 60, g: 1.2, per: 0.05, need: 'lift', max: 25 },
-    { id: 'ads', name: 'Advertising', what: 'Customers', c0: 150, g: 1.22, per: 0.05, need: 'sign', max: 25 },
-    { id: 'pricing', name: 'Service pricing', what: 'Service pay', c0: 400, g: 1.22, per: 0.05, need: 'expand', max: 400 },
+    { id: 'gear', name: 'Shop tools', what: 'Work speed', c0: 80, g: 1.3, per: 0.05, need: 'lift', max: 25 },
+    { id: 'ads', name: 'Advertising', what: 'Customers', c0: 200, g: 1.3, per: 0.05, need: 'sign', max: 25 },
+    { id: 'pricing', name: 'Service pricing', what: 'Service pay', c0: 600, g: 1.26, per: 0.05, need: 'expand', max: 400 },
     { id: 'pitch', name: 'Sales training', what: 'Sales speed', c0: 30000, g: 1.22, per: 0.05, need: 'show', max: 100 },
     { id: 'resgear', name: 'Restoration gear', what: 'Restoration speed', c0: 15000, g: 1.22, per: 0.05, need: 'resto', max: 100 }
   ];
@@ -135,7 +135,7 @@
 
   /* Customization. Cosmetic (looks only) vs performance (changes how the car drives). cost is a share of the
      car's list price, at least min dollars. */
-  D.PAINTS = ['#e8455b', '#ff7a1a', '#f2c230', '#4fb06a', '#29a3d0', '#3d5ee8', '#8a4fe8', '#f3efe6', '#9aa3ad', '#2b2f3a', '#111318', '#d8b04a'];
+  D.PAINTS = ['#ff3d5e', '#ff7a1a', '#ffd21f', '#2fd17a', '#1fc8ff', '#3d5eff', '#9a4dff', '#fff4e0', '#b8c2d0', '#2b2f4a', '#14161f', '#ffc828'];
   D.CUSTOM = {
     paint: { name: 'Paint colour', kind: 'look', cost: 0.02, min: 40 },
     finish: { name: 'Finish', kind: 'look', cost: 0.03, min: 60, opts: ['Gloss', 'Metallic', 'Matte', 'Pearl'] },
@@ -185,24 +185,30 @@
     { id: 'garage', name: 'Better starting garage', desc: 'Start with the tool rack and second bay already built', base: 6, max: 1 }
   ];
 
-  // Objectives, one at a time. Checked by core.js (see OBJ_CHECK there); cash is the reward.
+  /* Objectives: a checklist, one at a time (the HUD shows it with the next two). Checked by core.js (OBJ there);
+     cash is the reward, paid the moment it is ticked. The early ones come every few seconds on purpose. */
   D.OBJECTIVES = [
-    { id: 'serve1', text: 'Fix your first customer\'s car', cash: 5 },
-    { id: 'tools', text: 'Buy the tool rack (step on its pad)', cash: 10 },
-    { id: 'serve5', text: 'Service 5 cars', cash: 25 },
-    { id: 'bay2', text: 'Build a second repair bay', cash: 20 },
+    { id: 'serve1', text: 'Fix your first car (hold E at the bay)', cash: 10 },
+    { id: 'tools', text: 'Buy the tool rack (step on its pad)', cash: 15 },
+    { id: 'bay2', text: 'Build a second repair bay', cash: 25 },
     { id: 'mech1', text: 'Hire your first mechanic', cash: 40 },
-    { id: 'drive', text: 'Drive your old Kettle (press E next to it)', cash: 50 },
-    { id: 'collect', text: 'Collect the money in the cash register', cash: 30 },
-    { id: 'sprint', text: 'Finish the Town Sprint (drive to the start arch)', cash: 120 },
+    { id: 'collect', text: 'Collect the coins in the cash register', cash: 30 },
+    { id: 'serve10', text: 'Fix 10 cars', cash: 60 },
+    { id: 'lift', text: 'Install the vehicle lift', cash: 60 },
+    { id: 'combo', text: 'Fix cars back to back for a x1.5 combo', cash: 80 },
     { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 100 },
+    { id: 'drive', text: 'Drive your old Kettle (press E next to it)', cash: 100 },
+    { id: 'parking', text: 'Build the customer parking', cash: 200 },
+    { id: 'gift', text: 'Grab a gift box on the lot', cash: 150 },
+    { id: 'sprint', text: 'Finish the Town Sprint (drive to the start arch)', cash: 300 },
     { id: 'expand', text: 'Build the garage expansion', cash: 400 },
     { id: 'staff', text: 'Hire a second mechanic', cash: 500 },
-    { id: 'contract', text: 'Complete a contract', cash: 600 },
+    { id: 'lucky', text: 'Serve a lucky customer (the golden car)', cash: 600 },
+    { id: 'contract', text: 'Complete a contract', cash: 800 },
     { id: 'resto', text: 'Build the restoration bay', cash: 1500 },
-    { id: 'restore1', text: 'Restore your first car', cash: 2500 },
-    { id: 'show', text: 'Build the small showroom', cash: 4000 },
-    { id: 'sell1', text: 'Sell a car from the showroom', cash: 5000 },
+    { id: 'show', text: 'Build the small showroom', cash: 3000 },
+    { id: 'restore1', text: 'Restore your first car', cash: 3000 },
+    { id: 'sell1', text: 'Sell a car from the showroom', cash: 4000 },
     { id: 'custom', text: 'Customize a car', cash: 6000 },
     { id: 'rep5', text: 'Reach reputation level 5', cash: 12000 },
     { id: 'glass', text: 'Build the glass luxury showroom', cash: 40000 },
@@ -212,6 +218,14 @@
     { id: 'prestige', text: 'Found a new company (Founder Points)', cash: 0 },
     { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 }
   ];
+
+  /* The rush: what makes quick play pay more. COMBO: each car you finish yourself within COMBO.gap seconds of the
+     last adds a step (up to max); pay x (1 + per x steps). LUCKY: a golden customer every min..max seconds pays
+     mult x the job and a tip worth tip seconds of income. GIFT: a gift box drops on the lot every min..max seconds,
+     stays life seconds, and holds secs seconds of income (at least least). */
+  D.COMBO = { gap: 9, per: 0.1, max: 10 };
+  D.LUCKY = { min: 70, max: 130, mult: 4, tip: 20 };
+  D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8 };
 
   D.ACHIEVEMENTS = [
     { id: 'first', name: 'First dollar', text: 'Get paid for a job' },
