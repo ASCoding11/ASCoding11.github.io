@@ -34,6 +34,7 @@
 <script src="/e63334287a3deaa3/miles.js" defer></script>
 <script src="/e63334287a3deaa3/layout.js?v=20261210c" defer></script>
 <script src="/e63334287a3deaa3/gamesearch.js" defer></script>
+<script src="/e63334287a3deaa3/newest.js" defer></script> <!-- which games go in the New tab, from What's new (newest.js) -->
 <script src="/e63334287a3deaa3/door.js" defer></script> <!-- the secret door to the admin page (see door.js) -->
 <style>
 /* The phone version of the Back Room: every game as a cover, one game type at a time in tabs like the Back Room page,
@@ -116,10 +117,11 @@ h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;margin:22px 0 10px}
 .tile .fv.on{color:#FFC93C}.tile .fv.on svg{fill:currentColor}
 .tile .fv:active{transform:scale(.88)}
 .tile:has(.fv) .hot-badge{right:42px}
-@media (min-width:561px){.gnav:has(.gs-favs){grid-template-columns:repeat(7,auto);justify-content:space-between}.gnav:has(.gs-favs) .gs-nb small{display:none}.gnav:has(.gs-favs) .gs-nb{padding:0 12px;gap:7px}}   /* seven tabs with Favorites: each as wide as its name */
+@media (min-width:561px){.gnav:has(.gs-favs){grid-template-columns:repeat(var(--gs-n,9),auto);justify-content:space-between}.gnav:has(.gs-favs) .gs-nb small{display:none}.gnav:has(.gs-favs) .gs-nb{padding:0 12px;gap:7px}}   /* every tab with Favorites and New (--gs-n, set by the script): each as wide as its name */
+@media (min-width:561px) and (max-width:960px){.gnav:has(.gs-favs) .gs-nb{padding:0 4px;gap:6px}}   /* nine tabs on a phone turned sideways: a little less room around each name, so they fit on one line */
 .fav-empty{margin:14px 0 0;padding:20px 16px;border:1px dashed var(--ink-3);border-radius:16px;color:var(--ink-2);font-size:14.5px;line-height:1.45;text-align:center}
 .fav-empty[hidden],.grid[hidden]{display:none!important}
-.wrap:has(.gsearch input:not(:placeholder-shown)) [data-mode="favs"]{display:none!important}   /* the search looks through the game types, not these copies */
+.wrap:has(.gsearch input:not(:placeholder-shown)) :is([data-mode="favs"],[data-mode="new"]){display:none!important}   /* the search looks through the game types, not these copies */
 .tile .hot-badge{top:8px;right:8px;font:600 10.5px/1.2 var(--body);background:rgba(8,9,11,.62);border:1px solid rgba(255,255,255,.14);box-shadow:none}
 /* today's puzzles: what each puzzle is, in plain words, under its cover */
 .grid.pz .tile .ln{font-size:13px;font-weight:500;line-height:1.3;color:var(--ink)}
@@ -365,12 +367,35 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     modeOrder.unshift('favs');MODES.favs=['Favorites',''];
     drawFavs();
   })();
+  // New: the ten newest games, newest first, right after Favorites. newest.js works out which from What's new (news.js,
+  // which loads after this script) and fires `backroom:newest` once it can; the tiles are copies, like Favorites'.
+  var newGrid=null,newN=null;
+  (function(){
+    var mh=document.createElement('div');mh.className='mode new gs-new';mh.setAttribute('data-mode','new');
+    var mt=document.createElement('div');var h=document.createElement('h2');h.textContent='New games';var mp=document.createElement('p');mp.textContent='The ten newest games, latest first.';mt.append(h,mp);
+    newN=document.createElement('span');newN.className='n';mh.append(mt,newN);
+    var k=document.createElement('h3');k.textContent='Just added';k.setAttribute('data-mode','new');
+    newGrid=document.createElement('div');newGrid.className='grid gs-new new';newGrid.setAttribute('data-mode','new');
+    favGrid.after(mh,k,newGrid);
+    modeOrder.splice(1,0,'new');MODES.new=['New',''];
+  })();
+  function drawNew(){
+    if(!window.BackRoomNewest||!BackRoomNewest.ready)return;
+    var names={};Object.keys(byId).forEach(function(id){names[byId[id].name.toLowerCase()]=id});
+    // a game tile, not a daily puzzle's (the computer version's New has only game cards too)
+    function ok(id){return byId[id]&&id!=='daily'&&!document.querySelector('.grid.pz:not(.new) img[src="thumbs/'+id+'.jpg"]')?id:''}
+    var a=BackRoomNewest.pick(ok,function(n){return ok(names[n.trim().toLowerCase()])});
+    newGrid.textContent='';a.forEach(function(id){newGrid.append(tile(byId[id]))});
+    newN.textContent=a.length+(a.length===1?' game':' games');
+    var sm=document.querySelector('#mt-new small');if(sm)sm.textContent=String(a.length);
+  }
+  document.addEventListener('backroom:newest',drawNew);
   addEventListener('storage',function(e){if(e.key===FAV_KEY)drawFavs()});
   $('count').textContent=total+' games · made for touch';
   // The game types as tabs, most played first, like the Back Room page: one bar (kit.css, tabs.js) with the type's
   // icon, name and number of games. One type shows at a time; the pick is remembered between visits (localStorage
   // m:tab) and #tab=<type> opens a type straight away (#tab=puzzles). The list (#lists) is the tab panel.
-  var ICON={favs:'<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/>',cars:'<path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/>',
+  var ICON={favs:'<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/>',new:'<path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',cars:'<path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/>',
     shooters:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/>',
     parkour:'<circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/>',
     partygames:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 13.6c2.9-.3 5.2 1.7 5.2 4.6"/>',
@@ -385,7 +410,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     nb.setAttribute('role','tab');nb.setAttribute('data-tab',m);nb.setAttribute('aria-controls','lists');nb.setAttribute('aria-selected','false');
     nb.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[m]||'')+'</svg>';
     var nm=document.createElement('b');nm.textContent=m==='partygames'?'Party':(MODES[m]||[m])[0];
-    var nc=document.createElement('small');nc.setAttribute('data-noi18n','');nc.textContent=String(m==='favs'?favGrid.children.length:modeTotal[m]||0);if(m==='favs')nb.setAttribute('data-tone','b');
+    var nc=document.createElement('small');nc.setAttribute('data-noi18n','');nc.textContent=String(m==='favs'?favGrid.children.length:m==='new'?newGrid.children.length:modeTotal[m]||0);if(m==='favs')nb.setAttribute('data-tone','b');if(m==='new')nb.setAttribute('data-tone','a');
     nb.append(nm,nc);gnav.append(nb);
   });
   $('lists').parentNode.insertBefore(gnav,$('lists'));
@@ -395,7 +420,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     $('lists').setAttribute('aria-labelledby','mt-'+m);
   }
   // Favorites first whenever the player has some; with none, the first game type (an empty tab is no way to start)
-  var startMode=favGrid.children.length?'favs':modeOrder[1];
+  var startMode=favGrid.children.length?'favs':modeOrder.filter(function(m){return m!=='favs'&&m!=='new'})[0];   // New isn't where the page starts
   if(startMode==='favs')store.set('m:tab','favs');else if(store.get('m:tab')==='favs')try{localStorage.removeItem('m:tab')}catch(e){}
   var tabs=window.BRTabs?BRTabs.init(gnav,{key:'m:tab',hash:true,def:startMode,show:showMode}):null;
   if(!tabs)showMode(startMode);

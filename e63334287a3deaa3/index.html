@@ -30,6 +30,7 @@
 <script src="/e63334287a3deaa3/miles.js" defer></script>
 <script src="/e63334287a3deaa3/tabs.js?v=20261210c" defer></script> <!-- the bar of tabs (layout.js opens the game types with it) -->
 <script src="/e63334287a3deaa3/favorites.js" defer></script> <!-- the stars on the games and the Favorites tab (before layout.js, which runs the tabs) -->
+<script src="/e63334287a3deaa3/newest.js" defer></script> <!-- the New tab: the ten newest games, from What's new (newest.js) -->
 <script src="/e63334287a3deaa3/layout.js?v=20261210c" defer></script>
 <script src="/e63334287a3deaa3/gamesearch.js" defer></script>
 <script src="/e63334287a3deaa3/school.js" defer></script>
@@ -61,10 +62,11 @@
          bubble to the picked one, fills in each tab's count, remembers the pick between visits (localStorage br:tab)
          and opens the tab a link names (#tab=puzzles); while the game search has text in it every section shows.
          Favorites comes first: favorites.js fills its section with the games starred on their cards, and layout.js
-         opens it first whenever there are any. -->
-    <nav class="gs-nav" aria-label="Game types" role="tablist" style="--gs-n:8">
+         opens it first whenever there are any. New comes next: newest.js fills it with the ten newest games. -->
+    <nav class="gs-nav" aria-label="Game types" role="tablist" style="--gs-n:9">
       <span class="gs-bub" aria-hidden="true"></span>
       <button type="button" role="tab" class="gs-nb gs-favs" data-go="gs-favs" data-tone="b" aria-controls="gs-favs-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b>Favorites</b><small>0</small></button>
+      <button type="button" role="tab" class="gs-nb gs-new" data-go="gs-new" data-tone="a" aria-controls="gs-new-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg><b>New</b><small>0</small></button>
       <button type="button" role="tab" class="gs-nb gs-cars" data-go="gs-cars" aria-controls="gs-cars-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg><b>Cars</b><small>6</small></button>
       <button type="button" role="tab" class="gs-nb gs-shooters" data-go="gs-shooters" aria-controls="gs-shooters-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/></svg><b>Shooters</b><small>5</small></button>
       <button type="button" role="tab" class="gs-nb gs-parkour" data-go="gs-parkour" aria-controls="gs-parkour-sec" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/></svg><b>Parkour</b><small>7</small></button>
@@ -76,6 +78,16 @@
     <section class="gs gs-favs is-off" id="gs-favs-sec" role="tabpanel" aria-labelledby="gs-favs">
       <div class="gs-head">
         <div class="gs-tt"><h2 id="gs-favs">Favorites</h2><p>Your favorite games, a tap away.</p></div>
+      </div>
+      <div class="gc-grid"></div>
+    </section>
+    <!-- New: the ten newest games, newest first. newest.js fills the grid with copies of their cards, working out which
+         games from What's new (news.js), so nothing here needs changing when a game is added. -->
+    <section class="gs gs-new is-off" id="gs-new-sec" role="tabpanel" aria-labelledby="gs-new">
+      <div class="gs-head">
+        <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg></span>
+        <div class="gs-tt"><h2 id="gs-new">New games</h2><p>The ten newest games, latest first.</p></div>
+        <span class="gs-n">10 games</span>
       </div>
       <div class="gc-grid"></div>
     </section>
