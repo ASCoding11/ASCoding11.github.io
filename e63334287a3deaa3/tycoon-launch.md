@@ -101,7 +101,7 @@ Back Room card:
 ```html
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/heartwood/" aria-label="Open Heartwood" tabindex="-1">
-          <img src="/e63334287a3deaa3/heartwood/preview.jpg" alt="Heartwood in play, a bright low-poly lumber camp on green grass seen from above: helpers in yellow hard hats chop pine trees and carry tall stacks of logs to a red sawmill, one lumberjack naps under a sleepy speech bubble, a line of colourful customers waits at a striped market counter where a cashier serves them, with a thought bubble showing the wood the front customer wants, a forklift and a coffee stand with benches, and dashed yellow pads on the ground show prices for Hire a lumberjack, Bigger sign, Crew backpacks and Serving speed. The cash, $128K, is in the top corner." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/heartwood/preview.jpg" alt="Heartwood in play, a bright low-poly lumber camp on green grass seen from above: the lumberjack in a red plaid shirt and yellow hard hat stands by the sawmill with planks on his back, helpers carry tall stacks of logs from the pine trees, one naps under a sleepy speech bubble, a straight line of colourful customers waits at a striped counter where a cashier serves them, coins fly to the cash pile, and dashed yellow upgrade pads stand in groups with YOUR GEAR, CREW and SHOP painted on the ground. The cash, $148K, is in the top corner." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#3f6b52;color:#fff;font-weight:700">New</b>Idle arcade</span>
           <span class="gc-cover" aria-hidden="true">Heartwood</span>
         </a>
