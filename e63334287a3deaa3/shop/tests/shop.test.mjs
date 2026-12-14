@@ -154,22 +154,23 @@ for (const [sz, vp] of SIZES) {
     // buy one item from the Locker
     await page.click('.tabs button[data-tab="locker"]');
     await twoTap(page, `button.ibuy[data-pack="item:${RARE}"]`);
-    await page.waitForFunction(() => window.BackRoomWallet.balance() === 1580, null, { timeout: 8000 });
-    assert.equal(bal(ALICE), 1580);
+    const left = 2000 - CATALOG.PRICE.rare;   // prices are set in dollars in cosmetics.js
+    await page.waitForFunction(n => window.BackRoomWallet.balance() === n, left, { timeout: 8000 });
+    assert.equal(bal(ALICE), left);
     assert.equal(await page.$eval(`.item[data-item="${RARE}"]`, e => e.classList.contains('locked')), false, 'now owned in the locker');
     await shot(page, sz + '-locker');
     // a chest
     await page.click('.tabs button[data-tab="packs"]');
     await twoTap(page, '#drawbtns button[data-pack="draw-1"]');
     await page.waitForSelector('#reveal .card', { timeout: 8000 });
-    const after = bal(ALICE); assert.ok(after === 1580 - 119 || after === 1580 - 119 + 48);
+    const after = bal(ALICE); assert.ok(after === left - 119 || after === left - 119 + 48);
     await page.click('#reveal .done');
     // a gift
     await page.evaluate(() => { window.BackRoomWallet.giftPeople = () => Promise.resolve([{ uid: 'bobBBBBBBBBBBBBBBBBBBBBBBBB2', n: 'Bob', from: 'online' }]); });
     await page.evaluate(() => window.__shop.giftDialog('item:pom-beanie'));
     await page.click('#giftdlg button[data-to]'); await page.click('#gyes');
     await page.waitForSelector('#giftdlg', { state: 'detached', timeout: 8000 });
-    assert.equal(bal(ALICE), after - 60);
+    assert.equal(bal(ALICE), after - CATALOG.PRICE.common);
     // emeralds: Checkout, then Stripe's webhook, then back to the shop
     await page.click('button[data-emerald="emeralds-39"]');
     await page.waitForURL(/checkout\.stripe\.com/, { timeout: 8000 });
@@ -180,7 +181,7 @@ for (const [sz, vp] of SIZES) {
     const wr = await webhook.onRequestPost({ request: new Request('https://ascoding11.com/api/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': await stripeSig(raw, FAKE_WH) }, body: raw }), env });
     assert.equal(wr.status, 200);
     await page.goto(s.params.success_url.replace('{CHECKOUT_SESSION_ID}', s.id));
-    await page.waitForFunction(n => window.BackRoomWallet.balance() === n, after - 60 + 39 * 17, { timeout: 8000 });
+    await page.waitForFunction(n => window.BackRoomWallet.balance() === n, after - CATALOG.PRICE.common + 39 * 17, { timeout: 8000 });
     await page.waitForFunction(() => /Added 39 emeralds/.test(document.getElementById('toast').textContent), null, { timeout: 8000 });
     assert.equal(new URL(page.url()).search, '', 'the return address is tidied');
     await shot(page, sz + '-back-from-stripe');
