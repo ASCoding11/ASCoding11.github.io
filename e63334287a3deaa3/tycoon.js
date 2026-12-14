@@ -48,13 +48,15 @@
   }
   function safe(n) { return (typeof n === 'number' && isFinite(n) && n > 0) ? n : 0; }
   T.safe = safe;
+  // Drop trailing zeros after a decimal point only: '1.50' -> '1.5', '2.00' -> '2', but '140' stays '140'.
+  function trim(s) { return s.indexOf('.') >= 0 ? s.replace(/\.?0+$/, '') : s; }
 
   T.fmt = function (n, digits) {
     if (typeof n !== 'number' || !isFinite(n)) return '0';
     var neg = n < 0; n = Math.abs(n);
     var s;
     if (n < 1000) {
-      s = n >= 100 || n === Math.floor(n) ? String(Math.floor(n)) : n >= 10 ? n.toFixed(1).replace(/\.0$/, '') : n.toFixed(2).replace(/\.?0+$/, '');
+      s = n >= 100 || n === Math.floor(n) ? String(Math.floor(n)) : n >= 10 ? n.toFixed(1).replace(/\.0$/, '') : trim(n.toFixed(2));
     } else if (T.sci && n >= 1e6) {
       var e = Math.floor(Math.log10(n)), m = n / Math.pow(10, e);
       if (m >= 9.995) { m = 1; e++; }
@@ -64,7 +66,7 @@
       if (v >= 999.5) { v = v / 1000; k++; }
       var suf = k < SUF.length ? SUF[k] : letters(k - SUF.length);
       var d = digits == null ? (v >= 100 ? 0 : v >= 10 ? 1 : 2) : digits;
-      s = v.toFixed(d).replace(/\.?0+$/, '') + suf;
+      s = trim(v.toFixed(d)) + suf;
     }
     return (neg ? '-' : '') + s;
   };

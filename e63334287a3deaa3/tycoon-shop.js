@@ -236,6 +236,13 @@
   }
   function close() { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); sure = ''; try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: false } })); } catch (e) {} }
   api.open = open; api.close = close; api.isOpen = function () { return !!(ov && ov.parentNode); };
+  // While the panel is open it has the keyboard, wherever focus is (a purchase redraws it, dropping focus to the page):
+  // Esc closes it and the game never sees a key, so WASD and the game's own Esc menu don't fire under it.
+  window.addEventListener('keydown', function (e) {
+    if (!api.isOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    e.stopImmediatePropagation();
+  }, true);
 
   function render() {
     if (!ov || !ov.parentNode || !G) return;
