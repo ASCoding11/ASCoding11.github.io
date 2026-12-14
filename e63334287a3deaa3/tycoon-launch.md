@@ -95,27 +95,27 @@ Back Room card:
 ```html
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/heartwood/" aria-label="Open Heartwood" tabindex="-1">
-          <img src="/e63334287a3deaa3/heartwood/preview.jpg" alt="Heartwood in play, a low-poly logging camp seen from above on a sunny day: lumberjacks in hard hats carry logs out of a fenced clearing at the edge of a pine, birch and oak forest, an orange and a blue logging truck loaded with logs drive down a grey gravel road, a red-roofed open sawmill with a spinning blade and planks on its conveyor stands beside a dark-roofed red workshop with stacks of planks, a cabin, a tool shed, a bunkhouse, a white company office with a red flag, a big grey warehouse and a buyer's truck pulling away with '+$1.84K' floating over it. A greenhouse and a nursery bed sit by the trees. The cash ($2.09M, $2.01K a second), the next goal and a dock of department buttons frame the view." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#3f6b52;color:#fff;font-weight:700">New</b>Tycoon</span>
+          <img src="/e63334287a3deaa3/heartwood/preview.jpg" alt="Heartwood in play, a bright low-poly lumber camp on green grass seen from above: a lumberjack in a yellow beanie and red shirt walks with a tall stack of logs on his back, helpers in yellow hard hats chop pine trees and carry logs to a red sawmill with a yellow roof, a spinning blade and a pile of planks, a cashier stands at a yellow market truck with a striped awning, and dashed yellow pads on the ground show prices for upgrades like Backpack, Axe, Boots and Hire a carrier. The cash, $63.4K, is in the top corner." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#3f6b52;color:#fff;font-weight:700">New</b>Idle arcade</span>
           <span class="gc-cover" aria-hidden="true">Heartwood</span>
         </a>
         <div class="body">
           <h3>Heartwood</h3>
-          <p class="gc-blurb">Start with one axe and one pine. Build a timber company that runs itself.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>3 forests</li><li>Idle tycoon</li><li>Saves itself</li></ul>
+          <p class="gc-blurb">Walk up to a tree and your axe does the rest. Chop, carry, sell and grow a lumber camp.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>4 areas</li><li>Idle arcade</li><li>Saves itself</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Heartwood"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
-              <p class="gc-long">Chop your first tree by hand, carry the logs to a roadside stand and sell them. Then hire lumberjacks, haulers and managers until the whole camp runs without you: crews walk to ripe trees and fell them, trucks haul the logs, the sawmill cuts planks and the workshop turns them into furniture, and it keeps earning while you're away.</p>
+              <p class="gc-long">Stand next to a tree and you chop it by yourself: it tips over and the logs jump onto the stack on your back. Drop them at the sawmill, pick up the planks, sell them at the market truck and scoop up the cash. Stand on the yellow pads to build bigger backpacks, sharper axes, a workshop and new areas, and hire helpers who keep the whole camp running.</p>
               <ul class="feats">
-                <li>Six departments to upgrade, from one lumberjack and a wheelbarrow to logging crews, trucks, a twin saw line and a furniture factory, with milestones that double their speed</li>
-                <li>Ten tools, from a basic axe to an autonomous harvester; the crew gets the same kit</li>
-                <li>Three forests that all keep working: Pinewood Valley, the autumn Amberfall Hills (build a log flume) and Giantwood Reach, with redwoods hundreds of years old</li>
-                <li>Managers with abilities on a timer, one-off builds, customer contracts and a red dot that shows what's holding the camp back</li>
-                <li>Rare golden-bark and ancient trees (odds shown in the journal), 20 achievements and a Legacy restart that makes every run faster</li>
-                <li>Earns at half speed while you're away (managed departments only, up to 24 hours)</li>
+                <li>Auto-chop: just walk up to a tree, then watch it shake, tip over and regrow</li>
+                <li>A sawmill that turns logs into planks, and a workshop that turns planks into furniture worth three times as much</li>
+                <li>Lumberjacks, carriers and a cashier who chop, haul and bank for you</li>
+                <li>Four areas to open: Sunny Meadow, Oak Forest, Autumn Hills and the Giant Redwoods</li>
+                <li>A Legacy restart that makes every sale pay more, for good</li>
+                <li>Your helpers earn at half speed while you're away, for up to 24 hours</li>
               </ul>
-              <p class="note">Mouse and keyboard (click a tree to chop, drag to move, Q and E to turn, wheel to zoom, Space for the next step), or touch on a phone: tap to chop, drag and pinch, with turn and zoom buttons. Works either way up. Pick Low, Medium or High graphics in Settings.</p>
+              <p class="note">WASD or the arrow keys to walk, or hold the mouse button and point. On a phone, drag anywhere for a joystick. Works either way up. Pick Low, Medium or High graphics in Settings.</p>
             </div>
           </details>
           <div class="actions">
@@ -128,7 +128,7 @@ Back Room card:
 Phone row:
 
 ```js
-      ['heartwood','Heartwood','Start with one axe and one pine, and grow a timber company that runs itself.',0],
+      ['heartwood','Heartwood','Walk up to a tree to chop it, carry the logs, sell the planks and grow a lumber camp.',0],
 ```
 
 What's new (`news/heartwood.json`):
@@ -139,23 +139,23 @@ What's new (`news/heartwood.json`):
   "title": "New game: Heartwood",
   "games": ["Heartwood"],
   "img": "m/thumbs/heartwood.jpg",
-  "tags": ["Heartwood", "Tycoon"],
+  "tags": ["Heartwood", "Idle arcade"],
   "items": [
-    "Heartwood: start with one axe and one pine tree and grow a timber company that runs itself.",
-    "Lumberjacks fell the trees, trucks haul the logs, the sawmill cuts planks and the workshop makes furniture, so upgrade whichever part is slowing the rest.",
-    "Hire managers to keep the camp earning while you're away, and use their abilities for a short boost.",
-    "Open Amberfall Hills and Giantwood Reach, unlock ten tools and hunt for rare golden-bark and ancient trees.",
-    "Take on contracts, restart for Legacy bonuses, and play on a phone with touch controls."
+    "Heartwood: walk up to a tree and your axe chops it by itself, then the logs jump onto your back.",
+    "Take the logs to the sawmill, sell the planks at the market truck and scoop up the cash.",
+    "Stand on the yellow pads to build: a bigger backpack, a sharper axe, a workshop for furniture and new areas up to the Giant Redwoods.",
+    "Hire lumberjacks, carriers and a cashier who keep the camp earning, even while you're away.",
+    "Play with WASD, the mouse or a joystick on your phone."
   ],
   "es": {
     "New game: Heartwood": "Juego nuevo: Heartwood",
     "Heartwood": "Heartwood",
-    "Tycoon": "Magnate",
-    "Heartwood: start with one axe and one pine tree and grow a timber company that runs itself.": "Heartwood: empieza con un hacha y un pino y haz crecer una maderera que funciona sola.",
-    "Lumberjacks fell the trees, trucks haul the logs, the sawmill cuts planks and the workshop makes furniture, so upgrade whichever part is slowing the rest.": "Los leñadores talan los árboles, los camiones llevan los troncos, el aserradero corta tablones y el taller hace muebles, así que mejora la parte que frena a las demás.",
-    "Hire managers to keep the camp earning while you're away, and use their abilities for a short boost.": "Contrata gerentes para que el campamento siga ganando cuando no estás y usa sus habilidades para un impulso corto.",
-    "Open Amberfall Hills and Giantwood Reach, unlock ten tools and hunt for rare golden-bark and ancient trees.": "Abre las Colinas de Ámbar y el Bosque de Gigantes, desbloquea diez herramientas y busca árboles raros de corteza dorada y ancestrales.",
-    "Take on contracts, restart for Legacy bonuses, and play on a phone with touch controls.": "Cumple contratos, vuelve a empezar para ganar bonos de Legado y juega en el móvil con controles táctiles."
+    "Idle arcade": "Arcade idle",
+    "Heartwood: walk up to a tree and your axe chops it by itself, then the logs jump onto your back.": "Heartwood: acércate a un árbol y tu hacha lo tala sola, y los troncos saltan a tu espalda.",
+    "Take the logs to the sawmill, sell the planks at the market truck and scoop up the cash.": "Lleva los troncos al aserradero, vende los tablones en el camión del mercado y junta el dinero.",
+    "Stand on the yellow pads to build: a bigger backpack, a sharper axe, a workshop for furniture and new areas up to the Giant Redwoods.": "Párate en las placas amarillas para construir: una mochila más grande, un hacha más filosa, un taller de muebles y nuevas zonas hasta las Secuoyas Gigantes.",
+    "Hire lumberjacks, carriers and a cashier who keep the camp earning, even while you're away.": "Contrata leñadores, cargadores y un cajero que mantienen el campamento ganando, incluso cuando no estás.",
+    "Play with WASD, the mouse or a joystick on your phone.": "Juega con WASD, el mouse o un joystick en el teléfono."
   }
 }
 ```

@@ -1,7 +1,9 @@
 /*
  * Heartwood sound, all made in code with Web Audio (no files). Starts on the first click or key (browsers need one).
- * Two volumes: sound effects and music. The music is a slow, gentle loop: a soft pad and a plucked tune on a pentatonic
+ * Two volumes: sound effects and music. The music is a bouncy loop: a soft pad and a plucked tune on a major pentatonic
  * scale, a new phrase picked each time so it never repeats exactly. Birds and wind play under it.
+ * The little pops: pop(n) when something lands on your stack (higher as it grows), drop() when it goes into a machine,
+ * jingle(n) for each coin of a payout (climbing), whoosh() for things flying, tada() when a pad builds something.
  */
 (function () {
   'use strict';
@@ -81,6 +83,12 @@
     build: function () { if (!ctx) return; var t = now(); for (var i = 0; i < 4; i++) { tone(sfx, t + i * 0.12, 160 + i * 10, 0.08, 'triangle', 0.3, 0.002, 90); noise(sfx, t + i * 0.12, 0.06, 'bandpass', 1500, 2, 0.15); } },
     ui: function () { if (!ctx) return; tone(sfx, now(), 660, 0.05, 'sine', 0.06); },
     rare: function () { if (!ctx) return; var t = now(); [784, 988, 1175, 1568, 1976].forEach(function (f, i) { tone(sfx, t + i * 0.07, f, 0.5, 'sine', 0.12); }); },
+    pop: function (n) { if (!ctx) return; var t = now(), f = 420 * Math.pow(2, Math.min(24, n || 0) / 24); tone(sfx, t, f, 0.07, 'triangle', 0.16, 0.002, f * 1.5); },
+    drop: function () { if (!ctx) return; var t = now(); tone(sfx, t, 300, 0.06, 'triangle', 0.14, 0.002, 180); noise(sfx, t, 0.04, 'bandpass', 1200, 2, 0.08); },
+    jingle: function (n) { if (!ctx) return; var t = now(), f = 1046 * Math.pow(2, Math.min(18, n || 0) / 12); tone(sfx, t, f, 0.12, 'triangle', 0.1); tone(sfx, t + 0.04, f * 1.5, 0.16, 'sine', 0.07); },
+    whoosh: function () { if (!ctx) return; var t = now(), f = noise(sfx, t, 0.22, 'bandpass', 600, 1.5, 0.12, 0.05); f.frequency.exponentialRampToValueAtTime(2400, t + 0.2); },
+    tada: function () { if (!ctx) return; var t = now(); [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(sfx, t + i * 0.07, f, 0.4, 'triangle', 0.15); tone(sfx, t + i * 0.07, f * 2, 0.25, 'sine', 0.04); }); noise(sfx, t + 0.3, 0.5, 'highpass', 5000, 0.5, 0.06, 0.01); },
+    full: function () { if (!ctx) return; var t = now(); tone(sfx, t, 392, 0.09, 'square', 0.05); tone(sfx, t + 0.1, 330, 0.12, 'square', 0.05); },
     suspend: function (off) { if (!ctx) return; if (off) ctx.suspend(); else ctx.resume(); }
   };
 
@@ -89,12 +97,12 @@
   var CHORDS = [[0, 4, 7], [-3, 0, 4], [5, 9, 12], [7, 11, 14]];
   function midi(n) { return 220 * Math.pow(2, (n - 57 + 60 - 60) / 12); }
   function startMusic() {
-    var bar = 0, next = now() + 0.5, beat = 0.75;
+    var bar = 0, next = now() + 0.5, beat = 0.42;
     function pad(t, chord, dur) {
       chord.forEach(function (n) {
         var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
         o.type = 'triangle'; o.frequency.value = midi(48 + n); o.detune.value = (Math.random() - 0.5) * 8;
-        f.type = 'lowpass'; f.frequency.value = 700;
+        f.type = 'lowpass'; f.frequency.value = 1100;
         g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 1.2); g.gain.setValueAtTime(0.05, t + dur - 1.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         o.connect(f); f.connect(g); g.connect(mus); o.start(t); o.stop(t + dur + 0.1);
       });
@@ -112,7 +120,7 @@
         // a phrase: a few notes on the beat, some rests
         var pos = Math.floor(Math.random() * 4);
         for (var b = 0; b < 8; b++) {
-          if (Math.random() < (b % 2 ? 0.3 : 0.55)) { pos = Math.max(0, Math.min(SCALE.length - 1, pos + Math.floor(Math.random() * 5) - 2)); pluck(next + b * beat + (Math.random() < 0.2 ? beat / 2 : 0), SCALE[pos] + (ch[0] > 4 ? -5 : 0), 0.06 + Math.random() * 0.03); }
+          if (Math.random() < (b % 2 ? 0.4 : 0.75)) { pos = Math.max(0, Math.min(SCALE.length - 1, pos + Math.floor(Math.random() * 5) - 2)); pluck(next + b * beat + (Math.random() < 0.2 ? beat / 2 : 0), SCALE[pos] + (ch[0] > 4 ? -5 : 0), 0.06 + Math.random() * 0.03); }
         }
         next += beat * 8; bar++;
       }

@@ -40,9 +40,9 @@
   var PASSES = {
     heartwood: [
       { id: 'x2', name: '2x Profits', em: 25, ico: 'x2', desc: 'Every sale pays double, for good.' },
-      { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Cash piles and finished planks fly straight to you. No walking back to collect.' },
+      { id: 'auto', name: 'Auto-Collect', em: 13, ico: 'auto', desc: 'Money banks itself, and finished planks fly to you from a few steps away.' },
       { id: 'speed', name: 'Faster Crews', em: 10, ico: 'speed', desc: 'Every worker, truck and machine works 50% faster.' },
-      { id: 'storage', name: 'Bigger Yards', em: 9, ico: 'box', desc: 'Every log pile and store holds twice as much.' },
+      { id: 'storage', name: 'Bigger Yards', em: 9, ico: 'box', desc: 'Carry twice as much, and every pile and helper holds double.' },
       { id: 'offline', name: 'Idle Pro', em: 13, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 48 hours.' },
       { id: 'tool', name: 'Golden Axe', em: 15, ico: 'axe', desc: 'Your own axe or saw hits twice as hard, and shines gold.' }
     ],
@@ -377,12 +377,12 @@
     '2x Boost: 30 minutes': 'Potenciador x2: 30 minutos', '2x Boost: 2 hours': 'Potenciador x2: 2 horas',
     'Every sale pays double, for good.': 'Cada venta paga el doble, para siempre.', 'Every ore sale pays double, for good.': 'Cada venta de mineral paga el doble, para siempre.',
     'Every job and every sale pays double, for good.': 'Cada trabajo y cada venta pagan el doble, para siempre.',
-    'Cash piles and finished planks fly straight to you. No walking back to collect.': 'Las pilas de dinero y las tablas terminadas vuelan directo a ti. Sin volver a recogerlas.',
+    'Money banks itself, and finished planks fly to you from a few steps away.': 'El dinero se guarda solo y las tablas terminadas vuelan hacia ti desde unos pasos.',
     'Every shaft, the lift and the warehouse run themselves, no manager needed.': 'Cada pozo, el ascensor y el depósito funcionan solos, sin gerente.',
     'Pay from finished jobs and sales goes straight into your cash.': 'El pago de trabajos y ventas va directo a tu dinero.',
     'Every worker, truck and machine works 50% faster.': 'Cada trabajador, camión y máquina trabaja un 50% más rápido.',
     'Miners, haulers and the lift move 50% faster.': 'Mineros, cargadores y el ascensor van un 50% más rápido.', 'Every employee works 50% faster.': 'Cada empleado trabaja un 50% más rápido.',
-    'Every log pile and store holds twice as much.': 'Cada pila de troncos y depósito guarda el doble.', 'Every shaft bin and surface store holds twice as much.': 'Cada tolva y depósito de superficie guarda el doble.',
+    'Carry twice as much, and every pile and helper holds double.': 'Carga el doble, y cada pila y ayudante guarda el doble.', 'Every shaft bin and surface store holds twice as much.': 'Cada tolva y depósito de superficie guarda el doble.',
     'Away earnings at 100% instead of 50%, for up to 48 hours.': 'Ganancias mientras no estás al 100% en vez del 50%, hasta 48 horas.',
     'Your own axe or saw hits twice as hard, and shines gold.': 'Tu propia hacha o sierra pega el doble de fuerte y brilla dorada.',
     'The lift carries twice as much, in a gold-trimmed cage.': 'El ascensor lleva el doble, en una jaula con detalles dorados.',
