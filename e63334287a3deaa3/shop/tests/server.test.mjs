@@ -16,6 +16,7 @@ import * as buy from '../../../functions/api/wallet/buy.js';
 import * as chest from '../../../functions/api/wallet/chest.js';
 import * as gift from '../../../functions/api/wallet/gift.js';
 import * as seen from '../../../functions/api/wallet/seen.js';
+import * as tycoon from '../../../functions/api/wallet/tycoon.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const keys = await makeKeys();
@@ -307,17 +308,17 @@ test('chest odds over 1,000,000 server rolls are within 0.2 points', async () =>
   for (const k of Object.keys(want)) assert.ok(Math.abs(c[k] * 100 / n - want[k]) < 0.2, k + ' ' + (c[k] * 100 / n).toFixed(3) + '%');
   console.log('    odds: ' + Object.keys(want).map(k => k + ' ' + (c[k] * 100 / n).toFixed(2) + '%').join(', '));
 });
-test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles.js or the generated file changes', async () => {
+test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles.js, tycoon-shop.js or the generated file changes', async () => {
   execFileSync('node', [path.join(ROOT, 'e63334287a3deaa3/shop/tools/server-data.js'), '--check'], { stdio: 'pipe' });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wallet-check-'));
   const copy = (f) => { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f)); };
-  ['e63334287a3deaa3/cosmetics.js', 'e63334287a3deaa3/wallet.js', 'e63334287a3deaa3/miles.js', 'namefilter.js', 'e63334287a3deaa3/shop/tools/server-data.js', 'functions/_catalog.js', 'functions/_captains.js', 'functions/_namefilter.js'].forEach(copy);
+  ['e63334287a3deaa3/cosmetics.js', 'e63334287a3deaa3/wallet.js', 'e63334287a3deaa3/miles.js', 'e63334287a3deaa3/tycoon-shop.js', 'namefilter.js', 'e63334287a3deaa3/shop/tools/server-data.js', 'functions/_catalog.js', 'functions/_captains.js', 'functions/_namefilter.js'].forEach(copy);
   const run = () => { try { execFileSync('node', [path.join(tmp, 'e63334287a3deaa3/shop/tools/server-data.js'), '--check'], { stdio: 'pipe' }); return true; } catch (e) { return false; } };
   assert.equal(run(), true);
   const edits = [['e63334287a3deaa3/cosmetics.js', 'common: 60,', 'common: 61,'], ['e63334287a3deaa3/wallet.js', 'emeralds: 39, usd: 4.99', 'emeralds: 40, usd: 4.99'],
     ['e63334287a3deaa3/wallet.js', 'enabled: false,', 'enabled: true,'], ['e63334287a3deaa3/miles.js', "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1',", "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1', 'someoneElse12345',"],
     ['functions/_catalog.js', '"CHEST_PRICE": 119', '"CHEST_PRICE": 1'], ['namefilter.js', "'shx'].map(rot)", "'shx', 'tbbsl'].map(rot)"],
-    ['functions/_namefilter.js', '"shpx",', '']];
+    ['functions/_namefilter.js', '"shpx",', ''], ['e63334287a3deaa3/tycoon-shop.js', "name: 'Auto-Run', em: 13", "name: 'Auto-Run', em: 12"]];
   for (const [f, a, b] of edits) {
     const p = path.join(tmp, f), was = fs.readFileSync(p, 'utf8');
     assert.ok(was.includes(a), f + ' has ' + a);
@@ -689,6 +690,74 @@ test('attack: junk counts, ids and recipients are refused and cost nothing', asy
   assert.equal((await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: [1, 2] })).status, 400);
   assert.equal((await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: 'item:' + ITEM_RARE, req: 'BAD REQ!' } })).status, 400);
   assert.equal(bal(ALICE), 5000); assert.equal(ledger(ALICE).length, 0);
+  CATALOG.PUBLIC = false;
+});
+
+
+// ---------- Tycoon perks (tycoon-shop.js; POST /api/wallet/tycoon) ----------
+const TYP = (g, id) => CATALOG.TYCOON.PASSES[g][id].price, TYQ = (id) => CATALOG.TYCOON.PRODUCTS[id].price;
+test('tycoon: the catalogue matches tycoon-shop.js, in whole emeralds', async () => {
+  assert.deepEqual(Object.keys(CATALOG.TYCOON.GAMES), ['heartwood', 'motherlode', 'gearhead']);
+  assert.equal(TYP('heartwood', 'x2'), 25 * 17); assert.equal(TYQ('cash60'), 6 * 17);
+  for (const g of Object.keys(CATALOG.TYCOON.PASSES)) for (const p of Object.values(CATALOG.TYCOON.PASSES[g])) assert.equal(p.price % 17, 0);
+});
+test('tycoon: a pass is charged once, owned, and refused the second time; shut while closed', async () => {
+  world(); CATALOG.PUBLIC = false;
+  seed(ALICE, { balance: 1000 });
+  assert.equal((await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'heartwood', what: 'x2' } })).status, 403);
+  CATALOG.PUBLIC = true;
+  const a = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'heartwood', what: 'x2', req: 'reqaaaaaaaa1' } });
+  assert.equal(a.status, 200); assert.equal(a.data.kind, 'pass'); assert.equal(a.data.spent, TYP('heartwood', 'x2'));
+  assert.ok(a.data.state.owned.includes('ty:heartwood:x2'));
+  assert.equal(bal(ALICE), 1000 - TYP('heartwood', 'x2'));
+  const again = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'heartwood', what: 'x2', req: 'reqaaaaaaaa2' } });
+  assert.equal(again.status, 409); assert.equal(again.data.reason, 'owned');
+  const dup = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'heartwood', what: 'auto', req: 'reqaaaaaaaa1' } });
+  assert.equal(dup.status, 409); assert.equal(dup.data.reason, 'duplicate');
+  const other = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'motherlode', what: 'x2' } });
+  assert.equal(other.status, 200, 'the same pass in another game is its own purchase');
+  assert.equal(bal(ALICE), 1000 - TYP('heartwood', 'x2') - TYP('motherlode', 'x2'));
+  assert.equal(ledger(ALICE).filter(l => l.kind === 'buy').length, 2);
+  CATALOG.PUBLIC = false;
+});
+test('tycoon: products make grants, claiming removes them once, other games untouched', async () => {
+  world(); CATALOG.PUBLIC = true;
+  seed(ALICE, { balance: 500 });
+  const a = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'gearhead', what: 'cash60' } });
+  const b = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'gearhead', what: 'boost30' } });
+  const c = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'heartwood', what: 'cash15' } });
+  assert.equal(a.status, 200); assert.equal(a.data.kind, 'product'); assert.match(a.data.grant.id, /^[a-z0-9]{8,40}$/);
+  assert.equal(bal(ALICE), 500 - TYQ('cash60') - TYQ('boost30') - TYQ('cash15'));
+  assert.equal(c.data.state.grants.length, 3);
+  const cl = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'gearhead', claim: [a.data.grant.id, b.data.grant.id, c.data.grant.id] } });
+  assert.equal(cl.status, 200); assert.equal(cl.data.claimed, 2, 'a claim only touches its own game');
+  assert.deepEqual(cl.data.state.grants.map(g => g.k), ['cash15']);
+  const cl2 = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'gearhead', claim: [a.data.grant.id] } });
+  assert.equal(cl2.data.claimed, 0);
+  const g = await call(wallet, 'GET', 'wallet', { as: ALICE });
+  assert.deepEqual(g.data.grants.map(x => x.k), ['cash15'], 'grants survive other wallet reads and writes');
+  await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: 'item:' + ITEM_COMMON } }).catch(() => {});
+  assert.equal(doc('wallets/' + ALICE).grants.length, 1, 'a cosmetics purchase keeps the grants');
+  CATALOG.PUBLIC = false;
+});
+test('tycoon: not enough emeralds, a backlog of grants, captains free, junk refused', async () => {
+  world(); CATALOG.PUBLIC = true;
+  seed(ALICE, { balance: 10 });
+  const poor = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'heartwood', what: 'x2' } });
+  assert.equal(poor.status, 402); assert.equal(poor.data.need, TYP('heartwood', 'x2') - 10); assert.equal(bal(ALICE), 10);
+  seed(BOB, { balance: 100000, grants: Array.from({ length: 20 }, (_, i) => ({ id: 'waiting' + String(i).padStart(4, '0'), g: 'motherlode', k: 'cash15', t: Date.now() })) });
+  const full = await call(tycoon, 'POST', 'wallet/tycoon', { as: BOB, body: { game: 'motherlode', what: 'cash15' } });
+  assert.equal(full.status, 409); assert.equal(full.data.reason, 'backlog');
+  assert.equal((await call(tycoon, 'POST', 'wallet/tycoon', { as: BOB, body: { game: 'heartwood', what: 'cash15' } })).status, 200, 'the backlog is per game');
+  seed(CAP, { balance: 0 });
+  const free = await call(tycoon, 'POST', 'wallet/tycoon', { as: CAP, body: { game: 'gearhead', what: 'car' } });
+  assert.equal(free.status, 200); assert.equal(free.data.spent, 0); assert.ok(free.data.state.owned.includes('ty:gearhead:car'));
+  for (const body of [{ game: 'nope', what: 'x2' }, { game: 'heartwood', what: 'nope' }, { game: 'heartwood', what: '__proto__' }, { game: '__proto__', what: 'x2' },
+    { game: 'heartwood', what: 'lift' }, { game: 'heartwood', claim: [] }, { game: 'heartwood', claim: 'x' }, { game: 'heartwood', claim: ['BAD ID'] }, { game: { a: 1 }, what: 'x2' }]) {
+    const r = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body });
+    assert.equal(r.status, 400, JSON.stringify(body));
+  }
+  assert.equal(bal(ALICE), 10);
   CATALOG.PUBLIC = false;
 });
 

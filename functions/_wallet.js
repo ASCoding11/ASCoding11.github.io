@@ -120,7 +120,7 @@ export function fill(owned, p, next, now) {
 }
 
 // ---------- The wallet document ----------
-function blank(now) { return { balance: 0, owned: {}, recent: [], notices: [], reqs: {}, lim: {}, created: now, updated: now }; }
+function blank(now) { return { balance: 0, owned: {}, recent: [], notices: [], grants: [], reqs: {}, lim: {}, created: now, updated: now }; }
 // Counts one more against a limit kept in w.lim[key] (per span of time); refuses with 429 once max is reached.
 function limit(w, key, now, span, max, reason, message) {
   const slot = Math.floor(now / span), c = w.lim[key], n = c && c[0] === slot ? c[1] : 0;
@@ -144,6 +144,7 @@ function clean(d, now) {
   if (Array.isArray(d.recent)) w.recent = d.recent.filter(x => x && int(x.t)).slice(-RECENT_MAX);
   if (Array.isArray(d.notices)) w.notices = d.notices.filter(x => x && typeof x.id === 'string').slice(-NOTICE_MAX);
   if (d.reqs && typeof d.reqs === 'object') for (const k of Object.keys(d.reqs)) if (REQ_RE.test(k) && int(d.reqs[k])) w.reqs[k] = d.reqs[k];
+  if (Array.isArray(d.grants)) w.grants = d.grants.filter(okGrant).slice(-GRANTS_MAX);
   if (int(d.created)) w.created = d.created;
   return w;
 }
@@ -205,7 +206,7 @@ function seenReq(w, req, now) {
 // What the page is told: never reqs, never anything about another player.
 export function view(w, uid, env) {
   w = w || blank(Date.now());
-  return { balance: w.balance, captain: isCaptain(uid), owned: Object.keys(w.owned), notices: w.notices,
+  return { balance: w.balance, captain: isCaptain(uid), owned: Object.keys(w.owned), notices: w.notices, grants: w.grants || [],
     recent: w.recent.map(l => [l.t, l.d, l.b, l.w, l.r]), mangosPerEmerald: MPE, test: testMode(env), public: !!CATALOG.PUBLIC };
 }
 
@@ -423,6 +424,72 @@ export async function reverseEmeralds(env, ev, at, fetchFn) {
     if (m) order.status = disputed ? 'disputed' : share >= m ? 'refunded' : share > 0 ? 'partly-refunded' : 'credited';
     writes.unshift(put(op, order));
     return { writes, result: { clawed: share, change: -delta } };
+  });
+}
+
+// ---------- Tycoon perks (Heartwood, Motherlode, Gearhead) ----------
+// The tycoon games sell two kinds of thing for mangos (numbers in e63334287a3deaa3/tycoon-shop.js, copied into
+// CATALOG.TYCOON by server-data.js):
+//   passes    bought once and kept, like a Roblox game pass: owned['ty:<game>:<id>'] = time bought.
+//   products  bought as often as wanted, like a Roblox developer product (cash, timed boosts): each purchase adds a
+//             grant { id, g: game, k: product id, t } to wallets/{uid}.grants. The game applies a grant once (it keeps the
+//             ids it has applied in its own save) and then claims it, which removes it here. Until claimed it stays, so
+//             a purchase made just before a tab closed is still delivered next time. At most GRANTS_PER_GAME waiting
+//             per game; a buy past that is refused until the game has claimed them.
+// Captains are never charged (the same as everywhere in the wallet), but get exactly what they buy, so the games can be
+// tried out as players will see them.
+const TY = CATALOG.TYCOON || { GAMES: {}, PASSES: {}, PRODUCTS: {} };
+const GRANTS_MAX = 60, GRANTS_PER_GAME = 20, GRANT_ID_RE = /^[a-z0-9]{8,40}$/;
+function okGrant(x) { return !!(x && typeof x === 'object' && typeof x.id === 'string' && GRANT_ID_RE.test(x.id) && has(TY.GAMES, x.g) && typeof x.k === 'string' && int(x.t)); }
+export function tycoonItem(game, what) {
+  game = String(game || ''); what = String(what || '');
+  if (!has(TY.GAMES, game)) return null;
+  const passes = has(TY.PASSES, game) ? TY.PASSES[game] : {};
+  const pass = has(passes, what) ? passes[what] : null;
+  if (pass && int(pass.price) && pass.price >= 0) return { kind: 'pass', game, id: what, key: 'ty:' + game + ':' + what, name: TY.GAMES[game] + ': ' + pass.name, price: pass.price };
+  const prod = has(TY.PRODUCTS, what) ? TY.PRODUCTS[what] : null;
+  if (prod && int(prod.price) && prod.price >= 0) return { kind: 'product', game, id: what, key: 'ty:' + game + ':' + what, name: TY.GAMES[game] + ': ' + prod.name, price: prod.price };
+  return null;
+}
+// POST /api/wallet/tycoon  { game, what, req }  buys a pass or product; { game, claim: [grant ids] } claims grants.
+export async function walletTycoon(env, user, body) {
+  const game = String(body.game || '');
+  if (!has(TY.GAMES, game)) throw new WErr(400, 'unknown', 'Unknown game.');
+  if (body.claim !== undefined) {
+    const ids = Array.isArray(body.claim) ? body.claim.filter(x => typeof x === 'string' && GRANT_ID_RE.test(x)).slice(0, GRANTS_MAX) : null;
+    if (!ids || !ids.length) throw new WErr(400, 'bad', 'Bad request.');
+    return transact(env, async get => {
+      const now = Date.now();
+      const w = clean(await get(docPath('wallets', user.uid)), now);
+      if (!w) return { writes: [], result: { ok: true, claimed: 0, state: view(null, user.uid, env) } };
+      const before = w.grants.length;
+      w.grants = w.grants.filter(x => !(x.g === game && ids.indexOf(x.id) >= 0));
+      const claimed = before - w.grants.length;
+      if (!claimed) return { writes: [], result: { ok: true, claimed: 0, state: view(w, user.uid, env) } };
+      w.updated = now;
+      return { writes: [put(docPath('wallets', user.uid), w)], result: { ok: true, claimed, state: view(w, user.uid, env) } };
+    });
+  }
+  const it = tycoonItem(game, body.what);
+  if (!it) throw new WErr(400, 'unknown', 'Unknown item.');
+  const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
+  return transact(env, async get => {
+    const now = Date.now(), writes = [];
+    const w = clean(await get(docPath('wallets', user.uid)), now) || blank(now);
+    seenReq(w, req, now);
+    busy(w, now); notNegative(w);
+    if (it.kind === 'pass' && w.owned[it.key]) throw new WErr(409, 'owned', 'You already own this.');
+    if (it.kind === 'product' && w.grants.filter(x => x.g === game).length >= GRANTS_PER_GAME) throw new WErr(409, 'backlog', 'Open the game to collect what you already bought first.');
+    const price = cap ? 0 : it.price;
+    if (w.balance < price) throw new WErr(402, 'funds', 'Not enough emeralds yet.', { need: price - w.balance, balance: w.balance });
+    w.balance -= price;
+    let grant = null;
+    if (it.kind === 'pass') w.owned[it.key] = now;
+    else { grant = { id: newId(), g: game, k: it.id, t: now }; w.grants.push(grant); w.grants = w.grants.slice(-GRANTS_MAX); }
+    line(w, user.uid, now, -price, (cap ? 'Free (captain): ' : 'Bought ') + it.name, it.key, 'buy', writes);
+    w.updated = now;
+    writes.unshift(put(docPath('wallets', user.uid), w));
+    return { writes, result: { ok: true, what: it.id, kind: it.kind, spent: price, grant, balance: w.balance, state: view(w, user.uid, env) } };
   });
 }
 
