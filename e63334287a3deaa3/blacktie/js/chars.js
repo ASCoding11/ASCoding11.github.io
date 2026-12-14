@@ -45,7 +45,6 @@
     civf1:    { file: 'civf1', meshes: ['CivF1', 'CivF1Hair', 'CivF1Eyes'], lod: ['CivF1LOD1', 'CivF1LOD2'], h: 1.64, real: true, civ: true },
     civf2:    { file: 'civf2', meshes: ['CivF2', 'CivF2Hair', 'CivF2Eyes'], lod: ['CivF2LOD1', 'CivF2LOD2'], h: 1.56, real: true, civ: true }
   };
-  var GUEST_COLS = [['#efe8d8', '#ddd3bf'], ['#a9c4dd', '#94adc4'], ['#e8b4a0', '#d29f8b'], ['#f4f1ea', '#e3ded4'], ['#c8d6b0', '#b3c19c'], ['#2f3f5a', '#25324a'], ['#d9d2c4', '#c4bcae']];
 
   // ------------------------------------------------------------------ loading
   function addScript(src) {
@@ -410,7 +409,6 @@
 
   // ------------------------------------------------------------------ locomotion graph nodes
   var DIRS = [['F', 0], ['FL', 45], ['L', 90], ['BL', 135], ['B', 180], ['BR', -135], ['R', -90], ['FR', -45]];
-  var GAITS = ['walk', 'jog', 'crouch'];
   function stride(name) { var m = META[name]; return m && m.stride ? m.stride : 1.6; }
 
   // ------------------------------------------------------------------ the actor
@@ -508,9 +506,6 @@
     if (fade === 0) e.w = 1;
     return this.cs.C[name].duration / (o.speed || 1);
   };
-  AP.stopUpper = function (name, fade) {
-    for (var i = 0; i < this.upper.length; i++) { var u = this.upper[i]; if (u.once && (!name || u.name === name)) { u.target = 0; u.rate = 1 / (fade || 0.15); } }
-  };
   AP.playFull = function (name, o) {
     o = o || {}; if (!this.cs.C[name]) return 0;
     var a = this.mixer.clipAction(this.cs.C[name]);
@@ -529,7 +524,6 @@
     for (i = 0; i < this.fulls.length; i++) { var f = this.fulls[i]; if (f.action === a && !f.hold) { f.target = 0; f.rate = 1 / f.outFade; if (this.fullName === f.name) this.fullName = null; } }
     if (this.onFinished) this.onFinished(a.getClip().name.replace(/#.$/, ''));
   };
-  AP.isFull = function (name) { return this.fullName === name; };
 
   // code-authored moves: a.move('jab') -> {t, dur, def}; several can run (they add)
   AP.move = function (name, o) {
@@ -582,7 +576,6 @@
   };
   AP.setVisible = function (v) { this.root.visible = v; this.visibleFlag = v; };
 
-  var _cam = new T.Vector3();
   AP.update = function (dt) {
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     var st = this.st, i, k;

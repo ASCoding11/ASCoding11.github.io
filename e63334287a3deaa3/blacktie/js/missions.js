@@ -4,7 +4,7 @@
  *   false: locked), reinforce, spawns, setup(m) (place guards, guests, pickups), steps: [{ text, sub, at (objective
  *   position), check(m, dt) -> true when done, enter(m) }], checkpoints (step indexes to restart from), rate(m).
  * The mission runner (RP.Run) handles objectives, checkpoints, failure and the results screen.
- * Mission 3 (the chase down the coast road) comes with vehicles in phase 2.
+ * Free roam is registered here too (free: true): its one step counts the guards placed at the start.
  */
 (function () {
   'use strict';
