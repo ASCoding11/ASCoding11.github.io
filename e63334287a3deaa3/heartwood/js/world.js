@@ -1,5 +1,5 @@
 /*
- * Heartwood forest: the three.js scene. It draws what core.js says is there (trees, piles, people, pads) and plays the
+ * Idle Woodshop Tycoon forest: the three.js scene. It draws what core.js says is there (trees, piles, people, pads) and plays the
  * little shows when something happens (core.ev events passed to handle()): a tree shaking and falling, logs hopping
  * onto a back, planks flying into the truck, confetti when a pad builds something. Nothing here changes the economy.
  *

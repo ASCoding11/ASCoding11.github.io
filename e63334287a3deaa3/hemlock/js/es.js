@@ -1,4 +1,4 @@
-/* Hemlock in Spanish (the Back Room's lang.js: see its notes). English → Spanish, in our own words. Loaded in the
+/* Hunger Trials in Spanish (the Back Room's lang.js: see its notes). English → Spanish, in our own words. Loaded in the
    <head> right after lang.js, before the game's own scripts. Fixed page text is switched by lang.js itself; words the
    game puts together (the HUD, messages, the feed, the logbook, the map) go through HK.t() in core.js, which uses this
    list and fills in the {name} parts. Bot names, player names and the game's name stay as they are. Spanish is "tú",
@@ -199,7 +199,7 @@
     'Fully rested. Move to get up.': 'Descansaste por completo. Muévete para levantarte.',
     'Still standing': 'Siguen en pie', 'Tap a name to follow them': 'Toca un nombre para seguir a esa persona',
     'Click to switch, or press their number': 'Haz clic para cambiar, o pulsa su número',
-    'Asleep': 'Durmiendo', 'Resting…': 'Descansando…', 'Hemlock game view': 'Vista del juego Hemlock',
+    'Asleep': 'Durmiendo', 'Resting…': 'Descansando…', 'Hunger Trials game view': 'Vista del juego Hunger Trials',
     'Picked up {what}.': 'Recogiste: {what}.', 'You already carry a backpack.': 'Ya llevas una mochila.',
     'No room for the {item}. Drop something first (Q).': 'No hay lugar para: {item}. Suelta algo primero (Q).',
     'No room for the {item}. Drop something first.': 'No hay lugar para: {item}. Suelta algo primero.',

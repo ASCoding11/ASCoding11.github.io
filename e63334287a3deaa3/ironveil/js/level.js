@@ -1,4 +1,4 @@
-/* Midnight Ops: the level loader. A mission (see missions.js and maps/) gives a ground paint function and a build
+/* WWII: Frontline: the level loader. A mission (see missions.js and maps/) gives a ground paint function and a build
    function that adds its static world to a Builder; this file builds it, merges it into chunks, makes the
    objective targets, the light pool and the grass, and builds the path grid. */
 (function () {

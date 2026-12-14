@@ -1,4 +1,4 @@
-/* Gearhead: the business, with no page and no three.js, so node can run it (test.js and the balance bot).
+/* Idle Garage Tycoon: the business, with no page and no three.js, so node can run it (test.js and the balance bot).
      const core = GH.makeCore(savedObjectOrNull)     in the page (window.GH, after ../tycoon.js and data.js)
      const { makeCore } = require('./core.js')       in node
    core.S is the whole saved state (plain JSON). core.step(dt) runs the business for dt seconds; the page calls it on

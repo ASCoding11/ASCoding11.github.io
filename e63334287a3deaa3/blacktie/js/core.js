@@ -1,5 +1,5 @@
 /*
- * Black Tie: core namespace (window.RP), tuning numbers, settings, save data, small maths helpers and the
+ * Agent 00X: core namespace (window.RP), tuning numbers, settings, save data, small maths helpers and the
  * registries for maps and missions. Every other file adds itself to RP.
  *
  * Load order (index.html): three r187 global build, ../autores.js, three-addons, then core, audio, input, render,
@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var RP = window.RP = {};
-  RP.GAME_NAME = 'Black Tie';
+  RP.GAME_NAME = 'Agent 00X';
   RP.VERSION = '1';
   RP.SLUG = 'blacktie';
 

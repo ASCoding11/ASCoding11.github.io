@@ -1,7 +1,7 @@
 /*
  * Characters (RP.Chars): loads the rigged people and the animation clips, and drives them.
  *
- * Assets (assets/, copied unchanged from Midnight Ops' build; licences in CREDITS.md): hero.glb (the agent's body),
+ * Assets (assets/, copied unchanged from WWII: Frontline's build; licences in CREDITS.md): hero.glb (the agent's body),
  * enemy.glb (four outfits on one body, used for the guards and, recoloured, for guests), anims.glb (71 clips on the
  * shared skeleton) and anims.json (stride and speed of the motion-capture loops). The clothes are recoloured in the
  * shader (skin, eyes and hair keep their colours), so the agent wears dark navy, the guards black or grey, the guests

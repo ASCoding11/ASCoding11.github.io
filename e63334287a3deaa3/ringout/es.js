@@ -1,11 +1,11 @@
-// Ringout in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
+// Sumo Duel in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
 // The wrestlers' names (Moss, Rhubarb, ...) are invented and stay as they are. The help text is split around its bold
 // words, so each piece is translated to read right when the pieces are put back together.
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // page and top bar
-    'Ringout: a round ring seen from above with two wrestlers': 'Ringout: un círculo visto desde arriba con dos luchadores',
+    'Sumo Duel: a round ring seen from above with two wrestlers': 'Sumo Duel: un círculo visto desde arriba con dos luchadores',
     'Back to the Back Room': 'Volver al Back Room', 'Back': 'Volver', 'Pause': 'Pausa', 'Pause (Esc)': 'Pausa (Esc)', 'Sound (M)': 'Sonido (M)', 'Sound on or off': 'Sonido sí o no',
     'SHOVE': 'EMPUJA', 'BRACE': 'FIRME', 'STEP': 'SALTO',
     // menu

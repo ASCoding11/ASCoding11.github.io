@@ -1,6 +1,6 @@
 # Opening the tycoon games
 
-Heartwood, Motherlode and Gearhead are admin-only previews until payments are open to everyone (see `tycoon-gate.js`).
+Idle Woodshop Tycoon, Idle Mine Tycoon and Idle Garage Tycoon are admin-only previews until payments are open to everyone (see `tycoon-gate.js`).
 Everything they need to go public is written here, ready to paste. **To open them:**
 
 1. In `wallet.js` set `PAYMENTS.enabled` to `true`, and in `tycoon-gate.js` set `PREVIEW` to `false`.
@@ -8,7 +8,7 @@ Everything they need to go public is written here, ready to paste. **To open the
 3. In `README.md`, take "preview, admin page only" out of each game's section, and remove the admin page's preview buttons for them.
 4. Each game in its own pull request, or all three in one, either is fine.
 
-## Motherlode
+## Idle Mine Tycoon
 
 - Back Room section: Arcade (`gs-arcade`; add 1 to its tab count and its "N games", and add "an idle mining tycoon" to its blurb).
 - Phone page: in the `'arcade'` group of `GROUPS`.
@@ -18,17 +18,17 @@ Back Room card:
 
 ```html
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/motherlode/" aria-label="Open Motherlode" tabindex="-1">
-          <img src="/e63334287a3deaa3/motherlode/preview.jpg" alt="Motherlode in play, a bright cartoon cross-section of a mine: blue sky, green hills, round trees and pines on the surface, an orange headframe over the lift shaft on the left, and a little minecart train on rails heading to the warehouse and a yellow truck, with a worker napping in a speech bubble beside it. Below the grass, tunnels in orange rock where miners in yellow hard hats dig beside crates of ore, and one crew sits checking their phones. Green level buttons and manager portraits sit on each part, and the cash counter, the current goal and a x2 income timer are at the top." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/motherlode/" aria-label="Open Idle Mine Tycoon" tabindex="-1">
+          <img src="/e63334287a3deaa3/motherlode/preview.jpg" alt="Idle Mine Tycoon in play: a bright cartoon mine on a sunny day. An orange lift tower stands over the shaft on the left, a mine cart train runs to a little warehouse and a yellow truck on the grass above, and underground three lit tunnels each have a manager in a bowler hat, a team of miners in yellow hard hats swinging picks, a crate of ore and green level-up buttons (LV 60, LV 52, LV 44). The cash ($2.1B) is top left with the next goal, Open Ruby Ridge." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Idle tycoon</span>
-          <span class="gc-cover" aria-hidden="true">Motherlode</span>
+          <span class="gc-cover" aria-hidden="true">Idle Mine Tycoon</span>
         </a>
         <div class="body">
-          <h3>Motherlode</h3>
+          <h3>Idle Mine Tycoon</h3>
           <p class="gc-blurb">Tap to dig, hire managers and stack shafts deeper until three mines pour out coins.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>3 mines</li><li>Idle</li><li>Saves itself</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Motherlode"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Idle Mine Tycoon"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A bright idle mining tycoon seen as a cross-section of the mine. Miners dig ore into crates, the lift hauls it up and a minecart runs it to the truck for cash. Hire a manager for every part, catch your crew slacking off and wake them up, and build shafts deeper for richer ore.</p>
               <ul class="feats">
@@ -53,7 +53,7 @@ Back Room card:
 Phone row:
 
 ```js
-      ['motherlode','Motherlode','Tap to dig, hire managers and stack shafts deeper until three mines pour out coins.',0],
+      ['motherlode','Idle Mine Tycoon','Tap to dig, hire managers and stack shafts deeper until three mines pour out coins.',0],
 ```
 
 What's new (`news/motherlode.json`):
@@ -61,27 +61,27 @@ What's new (`news/motherlode.json`):
 ```json
 {
   "kind": "game",
-  "title": "New game: Motherlode",
+  "title": "New game: Idle Mine Tycoon",
   "games": [
-    "Motherlode"
+    "Idle Mine Tycoon"
   ],
   "img": "m/thumbs/motherlode.jpg",
   "tags": [
-    "Motherlode",
+    "Idle Mine Tycoon",
     "Tycoon"
   ],
   "items": [
-    "Motherlode: tap a miner and coins start flying, then build a mine ten shafts deep.",
+    "Idle Mine Tycoon: tap a miner and coins start flying, then build a mine ten shafts deep.",
     "Miners fill the crates, the lift hauls the ore up and a minecart runs it to the truck, so upgrade whichever part is too slow.",
     "Hire managers for every part, catch slackers napping on the job and tap them back to work, then hire a Foreman to upgrade for you.",
     "Open Ruby Ridge and Frostfang Peak, dig everything from coal to diamonds and cash in for Stars.",
     "Bright cartoon art, 25 goals, 20 trophies and touch controls for your phone."
   ],
   "es": {
-    "New game: Motherlode": "Juego nuevo: Motherlode",
-    "Motherlode": "Motherlode",
+    "New game: Idle Mine Tycoon": "Juego nuevo: Idle Mine Tycoon",
+    "Idle Mine Tycoon": "Idle Mine Tycoon",
     "Tycoon": "Magnate",
-    "Motherlode: tap a miner and coins start flying, then build a mine ten shafts deep.": "Motherlode: toca a un minero y empiezan a volar monedas; luego construye una mina de diez pozos de profundidad.",
+    "Idle Mine Tycoon: tap a miner and coins start flying, then build a mine ten shafts deep.": "Idle Mine Tycoon: toca a un minero y empiezan a volar monedas; luego construye una mina de diez pozos de profundidad.",
     "Open Ruby Ridge and Frostfang Peak, dig everything from coal to diamonds and cash in for Stars.": "Abre Cresta Rubí y Pico Colmillo Helado, extrae de todo, del carbón a los diamantes, y canjea por Estrellas.",
     "Miners fill the crates, the lift hauls the ore up and a minecart runs it to the truck, so upgrade whichever part is too slow.": "Los mineros llenan las cajas, el ascensor sube el mineral y una vagoneta lo lleva al camión, así que mejora la parte que vaya demasiado lenta.",
     "Hire managers for every part, catch slackers napping on the job and tap them back to work, then hire a Foreman to upgrade for you.": "Contrata gerentes para cada parte, pilla a los vagos durmiendo en el trabajo y tócalos para que vuelvan, y luego contrata a un capataz que mejore por ti.",
@@ -90,7 +90,7 @@ What's new (`news/motherlode.json`):
 }
 ```
 
-## Heartwood
+## Idle Woodshop Tycoon
 
 - Back Room section: Arcade (`gs-arcade`; add 1 to its tab count and its "N games", and add "a forestry tycoon" to its blurb).
 - Phone page: in the `'arcade'` group of `GROUPS`.
@@ -100,17 +100,17 @@ Back Room card:
 
 ```html
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/heartwood/" aria-label="Open Heartwood" tabindex="-1">
-          <img src="/e63334287a3deaa3/heartwood/preview.jpg" alt="Heartwood in play, a bright low-poly lumber camp on green grass seen from above: helpers in yellow hard hats chop pine trees and carry tall stacks of logs to a red sawmill, one lumberjack naps under a sleepy speech bubble, a line of colourful customers waits at a striped market counter where a cashier serves them, with a thought bubble showing the wood the front customer wants, a forklift and a coffee stand with benches, and dashed yellow pads on the ground show prices for Hire a lumberjack, Bigger sign, Crew backpacks and Serving speed. The cash, $128K, is in the top corner." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/heartwood/" aria-label="Open Idle Woodshop Tycoon" tabindex="-1">
+          <img src="/e63334287a3deaa3/heartwood/preview.jpg" alt="Idle Woodshop Tycoon in play, a bright low-poly lumber camp seen from above: the lumberjack in a yellow hard hat and red shirt stands among dashed build pads with prices (Axe, Boots, Backpack, Bigger sign), crew members carry logs from the pine trees to a red sawmill, and a line of customers waits at the striped counter beside a yellow and red truck. The cash ($109K, $1.16K a second) and the next goal, Open the Giant Redwoods, are at the top." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#3f6b52;color:#fff;font-weight:700">New</b>Idle arcade</span>
-          <span class="gc-cover" aria-hidden="true">Heartwood</span>
+          <span class="gc-cover" aria-hidden="true">Idle Woodshop Tycoon</span>
         </a>
         <div class="body">
-          <h3>Heartwood</h3>
+          <h3>Idle Woodshop Tycoon</h3>
           <p class="gc-blurb">Chop, saw and serve a line of customers, then hire a crew to run your lumber camp. Just keep them awake.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>6 woods</li><li>Idle arcade</li><li>Saves itself</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Heartwood"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Idle Woodshop Tycoon"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">Stand next to a tree and you chop it by yourself: it wobbles with every hit, crashes down and its logs hop onto the stack on your back. Saw them into planks and serve the customers lining up at your counter, each one asking for their favourite wood. Stand on the yellow pads to hire lumberjacks, carriers, a cashier and more, plant pricier woods and open new areas. Your helpers sometimes nap on the job, so walk over and wake them up, or hire a foreman.</p>
               <ul class="feats">
@@ -134,7 +134,7 @@ Back Room card:
 Phone row:
 
 ```js
-      ['heartwood','Heartwood','Chop trees, serve a line of customers and hire a lumber crew. Just keep them awake.',0],
+      ['heartwood','Idle Woodshop Tycoon','Chop trees, serve a line of customers and hire a lumber crew. Just keep them awake.',0],
 ```
 
 What's new (`news/heartwood.json`):
@@ -142,22 +142,22 @@ What's new (`news/heartwood.json`):
 ```json
 {
   "kind": "game",
-  "title": "New game: Heartwood",
-  "games": ["Heartwood"],
+  "title": "New game: Idle Woodshop Tycoon",
+  "games": ["Idle Woodshop Tycoon"],
   "img": "m/thumbs/heartwood.jpg",
-  "tags": ["Heartwood", "Idle arcade"],
+  "tags": ["Idle Woodshop Tycoon", "Idle arcade"],
   "items": [
-    "Heartwood: walk up to a tree and your axe chops it by itself. Every hit wobbles it, then TIMBER!",
+    "Idle Woodshop Tycoon: walk up to a tree and your axe chops it by itself. Every hit wobbles it, then TIMBER!",
     "Saw the logs into planks and serve the line of customers at your counter.",
     "Grow six woods, from pine to cherry and golden trees, each worth far more than the last.",
     "Hire lumberjacks, carriers, a cashier and a foreman, and wake up anyone napping on the job.",
     "Play with WASD, the mouse or a joystick on your phone."
   ],
   "es": {
-    "New game: Heartwood": "Juego nuevo: Heartwood",
-    "Heartwood": "Heartwood",
+    "New game: Idle Woodshop Tycoon": "Juego nuevo: Idle Woodshop Tycoon",
+    "Idle Woodshop Tycoon": "Idle Woodshop Tycoon",
     "Idle arcade": "Arcade idle",
-    "Heartwood: walk up to a tree and your axe chops it by itself. Every hit wobbles it, then TIMBER!": "Heartwood: acércate a un árbol y tu hacha lo tala sola. Cada golpe lo sacude y luego ¡ÁRBOL VA!",
+    "Idle Woodshop Tycoon: walk up to a tree and your axe chops it by itself. Every hit wobbles it, then TIMBER!": "Idle Woodshop Tycoon: acércate a un árbol y tu hacha lo tala sola. Cada golpe lo sacude y luego ¡ÁRBOL VA!",
     "Saw the logs into planks and serve the line of customers at your counter.": "Corta los troncos en tablones y atiende la fila de clientes en tu mostrador.",
     "Grow six woods, from pine to cherry and golden trees, each worth far more than the last.": "Cultiva seis maderas, del pino a los cerezos y los árboles dorados, cada una vale mucho más que la anterior.",
     "Hire lumberjacks, carriers, a cashier and a foreman, and wake up anyone napping on the job.": "Contrata leñadores, cargadores, un cajero y un capataz, y despierta a quien se duerma en el trabajo.",
@@ -166,7 +166,7 @@ What's new (`news/heartwood.json`):
 }
 ```
 
-## Gearhead
+## Idle Garage Tycoon
 
 - Back Room section: Cars (`gs-cars`; add 1 to its tab count and its "N games").
 - Phone page: in the `'cars'` group of `GROUPS`.
@@ -176,17 +176,17 @@ Back Room card:
 
 ```html
       <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/gearhead/" aria-label="Open Gearhead" tabindex="-1">
-          <img src="/e63334287a3deaa3/gearhead/preview.jpg" alt="Gearhead in play, third person, on a sunny lot of peach tiles: a blocky character in a red shirt and yellow cap stands near a blue cash register with a gold $491 price tag and two balloons, beside a green sports car with a rear wing and a brown estate car, while a pink gift box glows in a beam of light by the open service center where a mechanic works. Bunting, a turquoise car wash with a pink SUDS &amp; SHINE sign, a purple studio and candy-coloured houses on green hills fill the background under a blue sky. The HUD shows $2.53M cash, a x1.4 combo, Elite reputation level 8 and the register on the left, and at the top a full Next: Glass luxury showroom bar with Built 17/28 and Cars 4/15 over a checklist of objectives." width="1920" height="1200" loading="lazy">
+        <a class="shot" href="/e63334287a3deaa3/gearhead/" aria-label="Open Idle Garage Tycoon" tabindex="-1">
+          <img src="/e63334287a3deaa3/gearhead/preview.jpg" alt="Idle Garage Tycoon in play, third person, on a sunny peach-coloured lot in front of a long service center with a big blue sign: the player, a blocky character in a red shirt and yellow hair, stands on the lot while mechanics in blue overalls work in the open bays and a customer in a teal shirt walks by, with a restoration shed and a break room behind. The HUD shows $16M cash, Legendary reputation level 9, the register, the next build (Hypercar pavilion) and the objectives." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#c99a2e;color:#fff;font-weight:700">New</b>Car tycoon</span>
-          <span class="gc-cover" aria-hidden="true">Gearhead</span>
+          <span class="gc-cover" aria-hidden="true">Idle Garage Tycoon</span>
         </a>
         <div class="body">
-          <h3>Gearhead</h3>
+          <h3>Idle Garage Tycoon</h3>
           <p class="gc-blurb">Fix cars in a shower of coins and build a rusty two-bay garage into a hypercar empire, then drive and race the cars you collect.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>15 cars</li><li>Tycoon</li><li>Saves itself</li></ul>
           <details class="gc-more">
-            <summary aria-label="More about Gearhead"><span aria-hidden="true"></span></summary>
+            <summary aria-label="More about Idle Garage Tycoon"><span aria-hidden="true"></span></summary>
             <div class="gc-info">
               <p class="gc-long">A bright third-person garage tycoon. Fix customers' cars with your own hands, step on glowing pads to build, then hire a crew (mechanics, a cashier, a valet, a detailer and a foreman) who run the shop without you, as long as you catch them slacking. Grow from a backyard garage to a glass showroom, a collector gallery and a second district on the coast. Your first pad is seconds away and your first mechanic under a minute.</p>
               <ul class="feats">
@@ -211,7 +211,7 @@ Back Room card:
 Phone row:
 
 ```js
-      ['gearhead','Gearhead','Fix cars for showers of coins and build a rusty garage into a hypercar empire.',1],
+      ['gearhead','Idle Garage Tycoon','Fix cars for showers of coins and build a rusty garage into a hypercar empire.',1],
 ```
 
 What's new (`news/gearhead.json`):
@@ -219,17 +219,17 @@ What's new (`news/gearhead.json`):
 ```json
 {
   "kind": "game",
-  "title": "New game: Gearhead",
+  "title": "New game: Idle Garage Tycoon",
   "games": [
-    "Gearhead"
+    "Idle Garage Tycoon"
   ],
   "img": "m/thumbs/gearhead.jpg",
   "tags": [
-    "Gearhead",
+    "Idle Garage Tycoon",
     "Tycoon"
   ],
   "items": [
-    "Gearhead: start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.",
+    "Idle Garage Tycoon: start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.",
     "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.",
     "Step on glowing pads to build: your first is seconds away, and every new building springs up with confetti.",
     "Hire a crew who run the garage without you, and catch them when they nap on the job.",
@@ -237,10 +237,10 @@ What's new (`news/gearhead.json`):
     "Paint, tune and drive any car you own, race against your own ghost, and play on a phone with touch controls."
   ],
   "es": {
-    "New game: Gearhead": "Juego nuevo: Gearhead",
-    "Gearhead": "Gearhead",
+    "New game: Idle Garage Tycoon": "Juego nuevo: Idle Garage Tycoon",
+    "Idle Garage Tycoon": "Idle Garage Tycoon",
     "Tycoon": "Magnate",
-    "Gearhead: start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.": "Gearhead: empieza con un taller oxidado de dos puestos y un hatchback viejo, y conviértelo en un imperio de hiperdeportivos.",
+    "Idle Garage Tycoon: start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.": "Idle Garage Tycoon: empieza con un taller oxidado de dos puestos y un hatchback viejo, y conviértelo en un imperio de hiperdeportivos.",
     "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.": "Arregla autos con tus propias manos y mira cómo vuelan las monedas. Los trabajos seguidos arman un combo y los clientes de la suerte dorados dejan grandes propinas.",
     "Step on glowing pads to build: your first is seconds away, and every new building springs up with confetti.": "Pisa las placas brillantes para construir: la primera está a segundos y cada edificio nuevo aparece con confeti.",
     "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.": "Restaura chatarras, vende desde tu salón y completa un álbum de 15 autos en siete rarezas.",

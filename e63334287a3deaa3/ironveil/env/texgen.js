@@ -1,4 +1,4 @@
-/* Midnight Ops environment: texture generator. Plain JavaScript with no three.js, so the same file runs on the page and
+/* WWII: Frontline environment: texture generator. Plain JavaScript with no three.js, so the same file runs on the page and
    inside Web Workers (see IVEnv.load in core.js). Every material is made HEIGHT FIRST: a height field in 0..1 is built
    per brick / stone / board / tile, then the normal map, roughness and baked cavity are derived from it.
    Output per material, two RGBA8 images of S x S, tileable, row 0 = v 0:

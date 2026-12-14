@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 3: Rail Yard. The next night, 7 June 1944, a rail yard on the edge of a town inland. Eight tracks
+/* WWII: Frontline, mission 3: Rail Yard. The next night, 7 June 1944, a rail yard on the edge of a town inland. Eight tracks
    run east to west between a wall on the south (the road and the town behind it) and a wall on the north, the rows of
    parked wagons making lanes three metres wide. On the fourth track stands a fuel train with steam up: six tank wagons
    behind a locomotive, bound for the panzer divisions. An engine shed and a water tower are in the north-west corner.

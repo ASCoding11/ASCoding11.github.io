@@ -1,5 +1,5 @@
 /*
- * Hemlock: geometry helpers. Everything in the game is modelled in code from simple shapes, coloured per corner
+ * Hunger Trials: geometry helpers. Everything in the game is modelled in code from simple shapes, coloured per corner
  * (no texture files), then merged so each kind of thing is one draw call.
  */
 (function () {

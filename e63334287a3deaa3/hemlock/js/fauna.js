@@ -1,5 +1,5 @@
 /*
- * Hemlock: the animals (wolves, boars, deer and the hunting pack's hounds).
+ * Hunger Trials: the animals (wolves, boars, deer and the hunting pack's hounds).
  *
  * Like the contenders (body.js), each animal is a skinned mesh modelled here in code, with no model files: a body
  * lofted from cross-sections (a deep chest, a tucked-up waist, haunches; a boar's high shoulders and bristle crest), a

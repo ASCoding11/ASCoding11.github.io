@@ -47,10 +47,10 @@
   var GAMES = [
     ['site', 'The website, not a game'],
     ['rumble-karts', 'Rumble Karts'], ['shell-crackers', 'Shell Crackers'], ['backrooms-1v1', 'Backrooms 1v1–4v4'],
-    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Coil'], ['trivium', 'Trivium'],
+    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Slither Snake'], ['trivium', 'Trivium'],
     ['showdown', 'Showdown'], ['chromaflage', 'Chromaflage'], ['spire', 'Spire'], ['turbo-trail', 'Turbo Trail'],
-    ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Odd One Out'], ['tumble-trials', 'Tumble Trials'],
-    ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Lanternhold'], ['bunkfall', 'Bunkfall'], ['hush-pools', 'Blackwade'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putterby'], ['kerfuffle', 'Smash Dudes'], ['fairwild', 'Fairwild'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
+    ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Props vs Hunters'], ['tumble-trials', 'Tumble Trials'],
+    ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Tower Defense'], ['bunkfall', 'Bed Battles'], ['hush-pools', 'Dark Splash'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putt Putt'], ['kerfuffle', 'Smash Dudes'], ['fairwild', 'Golf Tour'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
   ];
   // Archived Back Room games (README: Archived Back Room games), by folder, with 'p' on the daily puzzles. The "Ask for a
   // game back" form at the end of the games (any element with data-bring-back) lists them, and the admin page names

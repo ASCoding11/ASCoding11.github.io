@@ -1,4 +1,4 @@
-/* Ironwing sea. The surface's height comes from ONE wave function, written twice with the same numbers: W.waveAt in
+/* WWII: Ironwing sea. The surface's height comes from ONE wave function, written twice with the same numbers: W.waveAt in
    JS (ships, wakes, splashes, crashes) and iwWave in the shader (the drawn mesh), so everything floats on the water
    that is drawn. Six swells, set round the mood's wind direction and scaled by its wind strength.
    The mesh is rings round the camera, close together underfoot and stretched to 30 km. The colour is worked out per

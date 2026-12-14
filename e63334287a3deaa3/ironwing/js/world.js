@@ -1,4 +1,4 @@
-/* Ironwing world: the hub the rest of the picture hangs from. It owns the quality tiers (the series' numbers), the
+/* WWII: Ironwing world: the hub the rest of the picture hangs from. It owns the quality tiers (the series' numbers), the
    uniforms every shader shares (W.U), the scene, camera, sun and fill light, a fixed pool of point lights, and the
    mission's own root (W.world). The parts live in their own files and add themselves to W:
      sky.js      the moods (time of day and weather), the baked sky, the haze every surface fades into
@@ -87,7 +87,7 @@
       K.lights_pars_begin = '#if defined( STANDARD ) && defined( USE_FOG )\n' + G.shadow +
         '\nfloat iwSunK = 1.0;\nfloat iwSunVis(){ return iwSunK * iwCloudShadow(cameraPosition + transpose(mat3(viewMatrix)) * (-vViewPosition)); }\n#else\nfloat iwSunVis(){ return 1.0; }\n#endif\n' +
         K.lights_pars_begin.replace(a, 'light.color = directionalLight.color * PI * iwSunVis();');
-    } else console.warn('Ironwing: cloud shadows on models are off (three changed its light code)');
+    } else console.warn('WWII: Ironwing: cloud shadows on models are off (three changed its light code)');
     const names = ['tSky', 'uSkyP', 'uFogP', 'uFogK', 'uSunDir', 'uSunCol', 'tWeather', 'uCloudA', 'uCloudB', 'uCloudC', 'tCloud', 'tCloudI', 'uView', 'uZen', 'uHor', 'uAmb'];
     THREE.Material.prototype.onBeforeCompile = function (sh) { for (const n of names) if (!sh.uniforms[n]) sh.uniforms[n] = W.U[n]; };
   }

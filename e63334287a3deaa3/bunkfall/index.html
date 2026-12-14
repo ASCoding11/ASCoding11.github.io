@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bunkfall</title>
+<title>Bed Battles</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1f2257">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-/* Bunkfall. Layout: a full-screen WebGL view in first person. The HUD hugs the edges: the four teams' beds and the
+/* Bed Battles. Layout: a full-screen WebGL view in first person. The HUD hugs the edges: the four teams' beds and the
    clock top centre, the kill feed top right, resources bottom left, health and the hotbar bottom centre. On touch
    screens a stick sits bottom left and the Hit / Place / Jump buttons bottom right; the hotbar sits between them
    (sideways) or in a row above them (upright). Menus are cream cards over the dusk sky. */
@@ -209,7 +209,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Bunkfall game view"></canvas>
+<canvas id="view" tabindex="0" aria-label="Bed Battles game view"></canvas>
 <div id="tags"></div>
 <div id="hurt"></div>
 
@@ -246,7 +246,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <!-- title -->
 <div class="scr" id="sMenu">
   <div class="card">
-    <h1 class="logo">Bunk<span>fall</span></h1>
+    <h1 class="logo">Bed <span>Battles</span></h1>
     <p class="sub">Guard your bed. Break theirs. Don't fall.</p>
     <label class="lbl" for="iName">Your name</label>
     <input type="text" id="iName" maxlength="14" autocomplete="off" spellcheck="false">
@@ -364,7 +364,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <script src="../netrelay-config.js"></script>
 <script>
 /* =====================================================================================================================
- * Bunkfall: an original team bed-defence game on floating sky islands.
+ * Bed Battles: an original team bed-defence game on floating sky islands.
  *
  * STYLE BRIEF
  * 1. Mood: breezy, playful, dusky.
@@ -509,7 +509,7 @@ function buildWorld() {
 const canvas = $('view');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
-catch (e) { document.body.innerHTML = '<p style="color:#fff;font:700 18px system-ui;padding:30px">Bunkfall needs WebGL, which this browser has turned off.</p>'; return; }
+catch (e) { document.body.innerHTML = '<p style="color:#fff;font:700 18px system-ui;padding:30px">Bed Battles needs WebGL, which this browser has turned off.</p>'; return; }
 renderer.autoClear = false;
 const scene = new THREE.Scene();
 const fpScene = new THREE.Scene();       // the first-person hand, drawn on top
@@ -901,7 +901,7 @@ window.__BF = { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS
 
 </script>
 <script>
-/* Bunkfall part 2: players, physics, items, shop, combat, bots, rounds, online rooms, input, HUD and the frame loop. */
+/* Bed Battles part 2: players, physics, items, shop, combat, bots, rounds, online rooms, input, HUD and the frame loop. */
 (function () {
 'use strict';
 const BF = window.__BF; if (!BF) return;

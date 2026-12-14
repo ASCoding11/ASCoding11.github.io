@@ -1,5 +1,5 @@
 /*
- * Hemlock: one match. Who is in it, the countdown on the starting stones, the closing fog wall, picking things up,
+ * Hunger Trials: one match. Who is in it, the countdown on the starting stones, the closing fog wall, picking things up,
  * deaths and the winner. Solo and online use the same code: online, the "host" (whoever has been in the room longest)
  * runs the bots and animals and settles who picked up what, and everything else is each player's own browser
  * simulating their own character (see net.js).

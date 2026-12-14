@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <script>
 /* PREVIEW GATE. While IV_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', set by the "Midnight Ops (preview)" button on
+   preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', set by the "WWII: Frontline (preview)" button on
    the admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it
    to false to open the game to everyone (the play-time counting below then loads too). It was open for an hour on
    7 December 2026 and went back to preview for a last play-through. This is page-only gating, like the site's other
    hidden features: anyone who reads the source can set the flag. It is not security. */
 window.IV_PREVIEW = true;
 /* WARZONE (team multiplayer, a preview: js/mp.js) is this page opened by ../warzone/index.html, which writes it out
-   under its own address with window.IV_WZ set. The campaign's menu is not shown there, and the name is Warzone. An
+   under its own address with window.IV_WZ set. The campaign's menu is not shown there, and the name is WWII Frontline: Warzone. An
    invite link is /warzone/#mo-<room code>. */
 window.IV_MP = window.IV_WZ === true;
 (function () {
@@ -19,20 +19,20 @@ window.IV_MP = window.IV_WZ === true;
   var ok = false;
   try { ok = sessionStorage.getItem('ironveil:preview') === '1' || localStorage.getItem('ironveil:preview') === '1'; } catch (e) {}
   if (ok) { try { sessionStorage.setItem('ironveil:preview', '1'); } catch (e) {} return; }
-  if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
+  if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a WWII Frontline: Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
   window.IV_LOCKED = true;
 })();
 </script>
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script>if (!window.IV_LOCKED) document.write('<script src="es.js"><\/script>');</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Midnight Ops</title>
-<script>if (window.IV_MP) document.title = 'Warzone';</script>
+<title>WWII: Frontline</title>
+<script>if (window.IV_MP) document.title = 'WWII Frontline: Warzone';</script>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <script>if (!window.IV_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&family=Teko:wght@500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap">');</script>
 <style>
-/* Midnight Ops. A full-bleed 3D view; the HUD keeps to the corners (objective top left, compass top centre, ammunition
+/* WWII: Frontline. A full-bleed 3D view; the HUD keeps to the corners (objective top left, compass top centre, ammunition
    bottom right, the radar with health over it bottom left; on touch screens the radar sits under the objective) so the
    middle stays clear. Type (December 2026, after Call of Duty): Black Ops One, a heavy stencil chipped by --grit
    (js/title.js), for big titles; Oswald, a rugged condensed sans, for the interface; Teko for big numbers; Barlow
@@ -388,7 +388,7 @@ body.touch .t-keys{display:none}
     <canvas class="poster" id="t-art" aria-hidden="true"></canvas>
     <div class="smoke t-haze" aria-hidden="true"></div>
     <div class="t-col">
-      <h1 class="t-logo grit" id="logo">Midnight Ops</h1>
+      <h1 class="t-logo grit" id="logo">WWII: Frontline</h1>
       <div class="t-tag"><b id="t-num">M1</b><span id="t-title"></span><span id="t-place"></span></div>
       <nav class="t-menu" id="t-menu"><button class="btn sel" id="b-deploy">Deploy</button><button class="btn" id="b-missions">Missions</button><button class="btn" id="b-story">Story</button><button class="btn" id="b-settings">Settings</button><button class="btn" id="b-controls">Controls</button><a class="btn" id="b-back" href="/e63334287a3deaa3/">Back</a></nav>
       <p class="t-line" id="t-line"></p><p class="t-desc" id="t-desc" hidden data-noi18n></p>
@@ -414,7 +414,7 @@ body.touch .t-keys{display:none}
     <div class="smoke t-haze" aria-hidden="true"></div>
     <div class="t-col">
       <h2 class="t-logo n-head grit">Before you play</h2>
-      <p class="t-line">Midnight Ops is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off in Settings.</p>
+      <p class="t-line">WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off in Settings.</p>
       <nav class="t-menu" id="n-menu"><button class="btn sel" id="b-accept">I understand, continue</button><a class="btn" href="/e63334287a3deaa3/">Back</a></nav>
     </div>
   </div>
@@ -468,7 +468,7 @@ body.touch .t-keys{display:none}
   <div id="boot">
     <div class="smoke"></div>
     <canvas class="poster" id="boot-art" aria-hidden="true"></canvas>
-    <div class="b-col"><div class="boot-mark grit">Midnight Ops</div><div class="b-tag" id="boot-tag" data-noi18n></div></div>
+    <div class="b-col"><div class="boot-mark grit">WWII: Frontline</div><div class="b-tag" id="boot-tag" data-noi18n></div></div>
     <div class="b-foot"><div class="boot-sub" id="boot-sub">Building the hamlet</div><div class="boot-bar"><i id="boot-bar"></i></div><p class="b-tip" id="boot-tip" data-noi18n></p></div>
   </div>
 </div>
@@ -482,8 +482,8 @@ else {
   // play time for the Back Room Leaderboards (stats.js) and the site's own page counts, only once the game is public
   if (!window.IV_PREVIEW) document.write('<script src="/e63334287a3deaa3/stats.js" data-game="ironveil" defer><\/script><script src="/analytics/tracker.js" data-site="ironveil" defer><\/script>');
   var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/gear.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
-  if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'Warzone'; }
-  // Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
+  if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'WWII Frontline: Warzone'; }
+  // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js');
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');

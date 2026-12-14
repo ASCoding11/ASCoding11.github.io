@@ -1,5 +1,5 @@
 /*
- * Heartwood numbers and map. Everything the economy (core.js) and the forest (world.js) read lives here, so balancing is
+ * Idle Woodshop Tycoon numbers and map. Everything the economy (core.js) and the forest (world.js) read lives here, so balancing is
  * one file. Ground is the x/z plane (x to the right, z towards the camera); 1 unit is about a metre.
  *
  * THE LOOP. Trees drop logs (LOG value = species v). The sawmill turns a log into a plank (x3), the workshop a plank into

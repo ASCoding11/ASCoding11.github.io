@@ -169,7 +169,7 @@
 
     mk('title', '<div class="title-band"><div class="title-in">' +
       '<span class="tag">' + T('Preview build') + '</span>' +
-      '<h1 class="wordmark"><span class="wm-a">' + T('Slick') + '</span><span class="wm-b">' + T('water') + '</span></h1>' +
+      '<h1 class="wordmark"><span class="wm-a">' + T('Grand') + ' </span><span class="wm-b">' + T('Burglary') + '</span></h1>' +
       '<div class="wake" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<p class="pitch">' + T('A sunlit harbor town, a ring of borrowed keys, and a Harbor Patrol that never takes the afternoon off.') + '</p>' +
       '<div class="menu">' + btn('play', 'Play', true) + btn('howto', 'How to play') + btn('settings', 'Settings') + '</div>' +
@@ -233,7 +233,7 @@
 
     // rotate card (portrait phones)
     S.rotate = el('section', 'sw-rotate', scrRoot);
-    S.rotate.innerHTML = '<div class="rot-in">' + icon('phone', 'rot-ph') + icon('turn', 'rot-turn') + '<h2>' + T('Turn your phone sideways') + '</h2><p>' + T('Slickwater plays in landscape.') + '</p></div>';
+    S.rotate.innerHTML = '<div class="rot-in">' + icon('phone', 'rot-ph') + icon('turn', 'rot-turn') + '<h2>' + T('Turn your phone sideways') + '</h2><p>' + T('Grand Burglary plays in landscape.') + '</p></div>';
 
     scrRoot.addEventListener('click', onScreenClick);
     scrRoot.addEventListener('input', onSetting);

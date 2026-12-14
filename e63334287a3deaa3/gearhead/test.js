@@ -1,4 +1,4 @@
-/* Gearhead core tests:  node e63334287a3deaa3/gearhead/test.js
+/* Idle Garage Tycoon core tests:  node e63334287a3deaa3/gearhead/test.js
    They run the business (js/core.js) with no page: costs, pads, services, staff, restoration, the dealership,
    customization, races, contracts, reputation, offline earnings, prestige, saves and the site-wallet hooks. */
 'use strict';

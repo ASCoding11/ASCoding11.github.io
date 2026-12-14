@@ -1,4 +1,4 @@
-/* Ironwing frame. One path for every quality tier, in light that is still unclamped (half-float targets), with the
+/* WWII: Ironwing frame. One path for every quality tier, in light that is still unclamped (half-float targets), with the
    tone map and the grade applied once, at the very end:
      1. clouds     the cloud layer marched for this camera into its own small target (clouds.js)
      2. the world  sky, sea, islands, ships and aircraft into the scene target (anti-aliased by tier). Every surface

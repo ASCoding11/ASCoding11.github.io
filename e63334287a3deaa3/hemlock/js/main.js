@@ -1,5 +1,5 @@
 /*
- * Hemlock: the page's main loop. Sets up three.js, reads the keyboard, mouse and touch controls into the local
+ * Hunger Trials: the page's main loop. Sets up three.js, reads the keyboard, mouse and touch controls into the local
  * player's input object, steps the simulation at a fixed 60 times a second (so fights play the same at any frame
  * rate), moves the over-the-shoulder camera, and draws.
  *

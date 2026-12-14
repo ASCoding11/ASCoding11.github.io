@@ -1,4 +1,4 @@
-/* Midnight Ops: the weather and the air (December 2026). What falls, drifts and burns on its own, on fixed budgets:
+/* WWII: Frontline: the weather and the air (December 2026). What falls, drifts and burns on its own, on fixed budgets:
    - snow, in a snowy mood (sky.js: snowfall): flakes in a box that wraps round the camera, all worked out in the vertex
      shader from a seed, the time and how far the wind has carried them (W.drift, integrated here so a gust never makes
      them jump); a gusting wind drives them, each flutters on its own, and the lamps of the light pool light the ones near

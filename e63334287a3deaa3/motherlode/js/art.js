@@ -1,5 +1,5 @@
 /*
- * Motherlode art: everything is drawn in code on a 2D canvas, in a bright cartoon style (thick dark outlines, candy
+ * Idle Mine Tycoon art: everything is drawn in code on a 2D canvas, in a bright cartoon style (thick dark outlines, candy
  * colours, round shapes). No file is needed, but if these images are in motherlode/img/ they are used instead of the
  * drawn characters (each a single character on a transparent background, facing right, feet at the bottom centre,
  * square, 256-512 px):

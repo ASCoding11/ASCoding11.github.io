@@ -1,5 +1,5 @@
 /*
- * Hemlock: things you can pick up. Their stats, their shapes (modelled in code), the loot placed on the map, and a small
+ * Hunger Trials: things you can pick up. Their stats, their shapes (modelled in code), the loot placed on the map, and a small
  * rigid-body simulation so nothing floats: a dropped or thrown item falls, bounces, tumbles and comes to rest on the
  * ground, and walking into a loose item knocks it along.
  *

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* PREVIEW GATE, off since Sketchy was released (December 2026). Set SK_PREVIEW back to true to make it a private preview
+/* PREVIEW GATE, off since Scribble Live was released (December 2026). Set SK_PREVIEW back to true to make it a private preview
    again: then it opens only in a browser holding the flag (sessionStorage or localStorage 'sketchy:preview' = '1'), on
    localhost, or, while SK_PREVIEW_INVITES is true, from an invite link (#sk-<room>); anyone else is sent to the Back Room.
    Page-only gating like Hemlock's: it is not security. */
@@ -22,7 +22,7 @@ window.SK_PREVIEW_INVITES = true;
 </script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Sketchy</title>
+<title>Scribble Live</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2536b8">
@@ -31,7 +31,7 @@ window.SK_PREVIEW_INVITES = true;
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@600;700;800;900&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="sketchy" data-board="off" defer></script> <!-- play time for the Back Room (see README); no Leaderboards entry yet -->
 <style>
-/* Sketchy: draw a word, everyone else guesses it in the chat (see README: Sketchy). One page, plus words.js. */
+/* Scribble Live: draw a word, everyone else guesses it in the chat (see README: Scribble Live). One page, plus words.js. */
 :root{
   --bg:#2536b8;--bg2:#1b288f;--ink:#1d2140;--ink2:#5a5f80;--ink3:#9095b0;--paper:#fff;--line:#e3e5f0;
   --yel:#ffd43b;--grn:#2fbf71;--grnBg:#dcf7e8;--blu:#3a6bff;--org:#ff8a1f;--red:#ff4d5e;--pur:#8b5cf6;
@@ -49,8 +49,8 @@ button{cursor:pointer}
 /* ---------- menu ---------- */
 #menu{overflow-y:auto;align-items:center;padding:max(18px,env(safe-area-inset-top)) 14px 30px}
 .menuIn{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.logo{font-family:var(--hand);font-weight:400;color:#fff;font-size:clamp(64px,17vw,92px);line-height:.9;margin:6px 0 0;letter-spacing:.01em;text-shadow:0 5px 0 rgba(10,16,70,.45);display:flex;align-items:center;gap:6px}
-.logo .y{color:var(--yel)}
+.logo{font-family:var(--hand);font-weight:400;color:#fff;font-size:clamp(46px,12.6vw,84px);line-height:.9;margin:6px 0 0;letter-spacing:.01em;text-shadow:0 5px 0 rgba(10,16,70,.45);display:flex;align-items:center;gap:6px}
+.logo .y{color:var(--yel);margin-left:.22em}
 .logo svg{width:.62em;height:.62em;transform:rotate(-8deg) translateY(-4px)}
 .tag{color:#dfe4ff;margin:-6px 0 4px;font-weight:800;font-size:16px;text-align:center}
 .pre{background:rgba(255,212,59,.18);color:var(--yel);border:1px dashed rgba(255,212,59,.6);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
@@ -273,7 +273,7 @@ body.land .lob{padding:10px}
 
 <div id="menu" class="screen">
   <div class="menuIn">
-    <h1 class="logo">Sketch<span class="y">y</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32l3-9L27 7l6 6-16 16z" fill="#ffd43b" stroke="#1d2140" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 23l6 6M8 32l5-1-4-4z" fill="#1d2140" stroke="#1d2140" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 10l6 6" stroke="#1d2140" stroke-width="2.5"/></svg></h1>
+    <h1 class="logo">Scribble <span class="y">Live</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32l3-9L27 7l6 6-16 16z" fill="#ffd43b" stroke="#1d2140" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 23l6 6M8 32l5-1-4-4z" fill="#1d2140" stroke="#1d2140" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 10l6 6" stroke="#1d2140" stroke-width="2.5"/></svg></h1>
     <p class="tag">Draw it. Guess it. Laugh about it.</p>
     <div class="panel">
       <input id="name" maxlength="16" placeholder="Your name" autocomplete="off" spellcheck="false" aria-label="Your name">
@@ -353,7 +353,7 @@ if(window.SK_LOCKED)return;
 // =====================================================================
 //  Firebase: the site's existing project and Realtime Database rules (the same as Rumble Karts and every other room
 //  game). A room lives under rooms/sk-<code>; each player writes only their own node, players/<uid>, with the n, c,
-//  x, z, h, ts the shared rules expect, so nothing in the rules or the config changes. See README: Sketchy.
+//  x, z, h, ts the shared rules expect, so nothing in the rules or the config changes. See README: Scribble Live.
 // =====================================================================
 const FIREBASE_CONFIG={
   apiKey:"AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM",

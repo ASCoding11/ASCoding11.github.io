@@ -1,4 +1,4 @@
-/* Ironwing mission runner. A mission is data plus a few functions, registered with IW.missions.register({ id, num,
+/* WWII: Ironwing mission runner. A mission is data plus a few functions, registered with IW.missions.register({ id, num,
    title, kind, line, mood, briefing: [...], loadout: { bombs, rockets }, build(M), setup(M, cp, data), step?(M, dt),
    medals: [{ text, ok(stats, M) }] x3 }). `build` lays out the world (islands, airfields, ships, targets); `setup`
    places the player for a checkpoint and starts the script. The script uses M.obj(id, text, { optional, marker,

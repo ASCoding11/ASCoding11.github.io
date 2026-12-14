@@ -1,4 +1,4 @@
-// Heartwood economy tests: node e63334287a3deaa3/heartwood/test.js  (no browser, no packages)
+// Idle Woodshop Tycoon economy tests: node e63334287a3deaa3/heartwood/test.js  (no browser, no packages)
 // The pacing test walks a bot around the camp the way the arrow on the ground tells a player to, and checks how soon
 // the first money, the first pad and the first helper come, and that later unlocks come more slowly.
 'use strict';

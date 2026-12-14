@@ -1,11 +1,11 @@
-// Heartwood in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
+// Idle Woodshop Tycoon in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
 // Text that changes every frame (the goal pill, labels over the camp, toasts) is put together by js/game.js with
 // BackRoomLang.t(), so every one of those strings is here too.
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // title card
-    'Heartwood': 'Heartwood', 'The lumber camp': 'El aserradero del bosque', 'Chop. Carry. Cash in.': 'Tala. Carga. Cobra.',
+    'Idle Woodshop Tycoon': 'Idle Woodshop Tycoon', 'The lumber camp': 'El aserradero del bosque', 'Chop. Carry. Cash in.': 'Tala. Carga. Cobra.',
     'Walk up to a tree': 'Acércate a un árbol', 'Take logs to the sawmill': 'Lleva los troncos al aserradero',
     'Sell the planks': 'Vende los tablones', 'Build your camp': 'Arma tu campamento',
     "Your axe swings by itself. Stand on the yellow pads to build things and hire helpers who keep the camp going, even while you're away.":

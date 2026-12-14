@@ -1,5 +1,5 @@
 /*
- * Motherlode economy (MLCore): the whole game state and its rules, with no DOM, so node can test it (test.js).
+ * Idle Mine Tycoon economy (MLCore): the whole game state and its rules, with no DOM, so node can test it (test.js).
  *
  *   var core = MLCore.create(savedObjectOrNull)      a fresh game, or a save (cleaned by MLCore.sanitize first)
  *   core.tick(realSeconds)                            runs whole 0.05 s steps (Tycoon.stepper), so any frame rate plays the same

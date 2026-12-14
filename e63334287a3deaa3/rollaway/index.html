@@ -5,7 +5,7 @@
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Overdrop</title>
+<title>Sloped</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b0820">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap">
 <style>
-/* Overdrop (formerly Rollaway; the folder and saved data keep the old name): a full-bleed WebGL view of a skyway
+/* Sloped (formerly Rollaway; the folder and saved data keep the old name): a full-bleed WebGL view of a skyway
    plunging through a night city. Menus are dark glass cards with neon edges over it (a demo ball keeps dropping behind
    them); in a run the HUD is the distance and speed top left and the multiplier top right. */
 :root{
@@ -156,7 +156,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 </head>
 <body>
 <div id="app">
-  <canvas id="view" aria-label="Overdrop game view"></canvas>
+  <canvas id="view" aria-label="Sloped game view"></canvas>
   <div id="flash"></div>
   <div id="hud" hidden>
     <div class="pill" id="dist" data-noi18n><b id="dNum">0 m</b><small id="dSub"></small><span id="spd"><i></i><span id="sNum">0 km/h</span></span></div>
@@ -171,8 +171,8 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
   <section id="menu" class="overlay">
     <div class="card">
       <div class="col1">
-        <h1 class="wordmark" data-noi18n aria-label="Overdrop"><span class="wm-over">OVER</span><span class="wm-drop"><i>D</i><i>R</i><i>O</i><i>P</i></span></h1>
-        <p class="formerly">Formerly Rollaway</p>
+        <h1 class="wordmark" data-noi18n aria-label="Sloped"><span class="wm-over">SLO</span><span class="wm-drop"><i>P</i><i>E</i><i>D</i></span></h1>
+        <p class="formerly">Formerly Overdrop</p>
         <p class="tag">Plunge a chrome ball down a skyway that falls away under you. Dodge everything. It only gets faster.</p>
         <div class="play">
           <button class="btn gold big" id="runBtn" type="button">Drop<small id="runSub">best –</small></button>
@@ -268,7 +268,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 <script>
 'use strict';
 // ==CORE==
-// Overdrop's rules (formerly Rollaway), with no DOM or three.js, so a test can run them on their own (see README): tuning
+// Sloped's rules (formerly Rollaway), with no DOM or three.js, so a test can run them on their own (see README): tuning
 // (P), the seeded track generator with its modules (MODS), the speed each track's own slope gives (Track.V, Track.TT), the
 // fixed-step physics (step), the look-ahead bot (botPlan), the passability check (validate) and the sight check (sight).
 var RA = (function () {
@@ -1169,7 +1169,7 @@ const BALLS = [
   { id: 'nightfall', name: 'Nightfall', at: 4000, kind: 'stars', a: '#14163d', b: '#7f8cff', c: '#fff4c4', glow: '#8f7dff' },
   { id: 'pearl', name: 'Prism', at: 5000, kind: 'pearl', a: '#f3eee6', b: '#c8b6ef', c: '#9fe0e8', glow: '#ff7ad8' }
 ];
-// The save keeps Rollaway's format (v 1) and adds `od`, the bests on Overdrop's steep, fast track: best/bestD stay as
+// The save keeps Rollaway's format (v 1) and adds `od`, the bests on Sloped's steep, fast track: best/bestD stay as
 // they were, the bests from the old slow track ("classic"), shown on the title but no longer raised. A daily best is
 // marked g: 2 when it was set on the new track; an older one from the same day is kept aside (dailyC), not erased.
 function loadSave() {

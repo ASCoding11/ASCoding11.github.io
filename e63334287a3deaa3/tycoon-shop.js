@@ -1,5 +1,5 @@
 /*
- * Tycoon shop: what the tycoon games (Heartwood, Motherlode, Gearhead) sell for the Back Room wallet's emeralds, and the
+ * Tycoon shop: what the tycoon games (Idle Woodshop Tycoon, Idle Mine Tycoon, Idle Garage Tycoon) sell for the Back Room wallet's emeralds, and the
  * shop panel they open. Modelled on how Roblox tycoons sell things:
  *   PASSES    bought once and kept for good (a Roblox "game pass"): 2x profits, auto-collect, faster crews, bigger
  *             storage, better offline earnings, and one special per game.
@@ -44,7 +44,7 @@
   if (window.TycoonShop) return;
 
   var MPE = 17;
-  var GAMES = { heartwood: 'Heartwood', motherlode: 'Motherlode', gearhead: 'Gearhead' };
+  var GAMES = { heartwood: 'Idle Woodshop Tycoon', motherlode: 'Idle Mine Tycoon', gearhead: 'Idle Garage Tycoon' };
   // id: the perk name the game's core.setPerks() reads. ico: a key into ICONS below.
   var PASSES = {
     heartwood: [
