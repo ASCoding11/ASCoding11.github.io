@@ -59,6 +59,7 @@
       .replace(b, '  gl_FragColor.rgb = mix( gl_FragColor.rgb, hkPostZone.w > 0.5 ? hkPostZone.rgb : hkZoneCol, vHkZone );');
   })();
   // a material that writes screen colours: compiled with HK_POST while the picture is on (see P.set)
+  P.pre = [];      // functions (renderer, scene, camera, width, height) that draw what the scene needs before it is drawn
   const posted = P.posted = [];
   P.define = function (m) { posted.push(m); if (P.on) { m.defines = m.defines || {}; m.defines.HK_POST = ''; m.needsUpdate = true; } return m; };
   // things that should glow: their colour is multiplied by this while the picture is on (sparks, P.glow)
@@ -207,6 +208,7 @@
     R.getDrawingBufferSize(size);
     const w = Math.max(2, Math.floor(size.x)), h = Math.max(2, Math.floor(size.y));
     if (w !== W || h !== H) targets(w, h);      // (autores.js changes the drawing size on its own)
+    for (let i = 0; i < P.pre.length; i++) P.pre[i](R, scene, camera, w, h);      // (drawn first: the ponds' mirror, W.reflect)
     R.setRenderTarget(hdr); R.clear(true, true, false);
     R.render(scene, camera);
     const ri = R.info.render; P.stats.calls = ri.calls; P.stats.triangles = ri.triangles; P.stats.points = ri.points; P.stats.lines = ri.lines; P.stats.frame = ri.frame;      // (the scene's own, for the test hooks)

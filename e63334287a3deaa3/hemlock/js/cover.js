@@ -182,4 +182,5 @@
   C.clear = function (scene) { for (const l of layers) { scene.remove(l.im); l.im.geometry.dispose(); l.im.material.dispose(); } layers.length = 0; };
   C.update = function (cam, t) { uTime.value = t; for (const l of layers) l.update(cam); };
   C.count = () => layers.reduce((n, l) => n + l.im.count, 0);
+  C.meshes = () => layers.map(l => l.im);      // (left out of the ponds' mirror: W.reflect)
 })();

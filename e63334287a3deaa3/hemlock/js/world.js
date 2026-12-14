@@ -1183,6 +1183,7 @@
     '}'].join('\n');
   W.WATER_GLSL = [
     'uniform vec3 uSkyTop; uniform vec3 uSkyHor; uniform vec3 uSkyGnd; uniform vec2 uRip2; uniform float uRipFine;',
+    '#ifdef HK_REFL', '  uniform sampler2D uRefl; uniform mat4 uReflM; uniform float uReflOn; vec4 hkReflC = vec4(0.0);', '#endif',
     'vec4 hkWater(vec3 body, vec3 glint, float depth, vec3 n, vec3 m, vec3 v, vec3 up, float dist) {',
     '  float d = max(depth - 0.04, 0.0), edge = smoothstep(0.0, 0.1, d);',
     '  vec3 nr = normalize(mix(m, n, 0.3 * (1.0 - smoothstep(10.0, 60.0, dist))));',
@@ -1191,6 +1192,7 @@
     '  float F = (0.02 + 0.98 * pow(1.0 - cv, 5.0)) * edge;',
     '  float ry = max(dot(reflect(-v, nr), up), 0.0);',
     '  vec3 sky = mix(mix(uSkyHor, uSkyTop, sqrt(ry)), uSkyGnd, 0.6 * (1.0 - smoothstep(0.0, 0.3, ry)));',
+    '#ifdef HK_REFL', '  sky = mix(sky, hkReflC.rgb, hkReflC.a);', '#endif',
     '  float a = 1.0 - T * (1.0 - F);',
     '  vec3 c = body * (1.0 - T) * (1.0 - F) + sky * F + glint * edge;',
     '  return vec4(min(c / max(a, 0.002), vec3(6.0)), a);',
@@ -1207,18 +1209,23 @@
     const u = W.waterU = { uDepth: { value: tex }, uDepthMap: { value: new THREE.Vector4(s, s, o, o) } };
     const m = new THREE.MeshPhongMaterial({ color: W.waterCol, specular: col(0xcfe0e8), shininess: 110, transparent: true, depthWrite: false, normalMap: W.ripple, normalScale: new THREE.Vector2(0.2, 0.2) });
     m.onBeforeCompile = sh => {
-      Object.assign(sh.uniforms, u, W.skyU);
+      Object.assign(sh.uniforms, u, W.skyU, W.reflU);
       sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = 'uniform sampler2D uDepth; uniform vec4 uDepthMap; varying vec3 vWPos;\n' + sh.fragmentShader
         .replace('#include <common>', '#include <common>\n' + W.WATER_GLSL)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + W.WATER_FINE)
         .replace('#include <opaque_fragment>', [
           'float wd = texture2D(uDepth, vWPos.xz * uDepthMap.xy + uDepthMap.zw).r * 4.0 - 1.0;',
+          // (the mirrored scene, W.reflect: where this point is in it, nudged by the ripples, fading out far off)
+          '#ifdef HK_REFL',
+          '  if (uReflOn > 0.5) { vec4 rp = uReflM * vec4(vWPos, 1.0); vec2 ruv = rp.xy / rp.w + (normal - nonPerturbedNormal).xy * 0.022 * (1.0 - 0.7 * smoothstep(8.0, 50.0, length(vViewPosition)));',
+          '    hkReflC = vec4(texture2D(uRefl, ruv).rgb, 1.0 - smoothstep(110.0, 170.0, length(vViewPosition))); }',
+          '#endif',
           'vec3 wUp = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);',
           'gl_FragColor = hkWater(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, reflectedLight.directSpecular, wd, normal, nonPerturbedNormal, normalize(vViewPosition), wUp, length(vViewPosition));'].join('\n'));
     };
     m.customProgramCacheKey = () => 'hk-water';
-    m.defines = { HK_ZONE_PX: '' };       // (the closing fog at each pixel, not each corner: see HK.zoneFog in core.js)
+    m.defines = { HK_ZONE_PX: '', HK_REFL: '' };       // (the closing fog at each pixel, not each corner: see HK.zoneFog in core.js; HK_REFL: W.reflect)
     return m;
   }
   // (past 316 m the square's ground is under the ring of hills, rimRing: it sinks away a few metres beneath it)
@@ -2662,6 +2669,58 @@
     water.rotation.x = -Math.PI / 2; water.position.y = W.WATER_Y; water.renderOrder = 2;
     root.add(water);
   };
+  // Reflections in the ponds (Pretty, W.setReflections): before the scene is drawn (HK.Post.pre), it is drawn once more
+  // at half size from under the water, as a mirror would show it (the camera reflected in the water's level, its near
+  // plane tilted to lie on the water so nothing below it gets in), into W.refl.rt. The water then shows that, at its own
+  // place in the mirrored picture nudged by the ripples, in place of the sky's colours (W.WATER_GLSL), so trees, hills,
+  // clouds and contenders stand upside down in the ponds. Only while a pond is within 170 m and in view, and the eye is
+  // above the water; the shadows are not worked out again for it.
+  const refl = W.refl = { on: false, rt: null, cam: new THREE.PerspectiveCamera(), m: new THREE.Matrix4(), fr: new THREE.Frustum(), pm: new THREE.Matrix4(), sp: new THREE.Sphere(), v: new THREE.Vector3(), t: new THREE.Vector3(), up: new THREE.Vector3(), rot: new THREE.Matrix4(), pl: new THREE.Plane(), q: new THREE.Vector4(), c: new THREE.Vector4(), n: new THREE.Vector3(0, 1, 0), hide: [], vis: [] };
+  W.reflU = { uRefl: { value: null }, uReflM: { value: refl.m }, uReflOn: { value: 0 } };
+  W.setReflections = function (on) {
+    refl.on = !!on; if (!on) { W.reflU.uReflOn.value = 0; if (refl.rt) { refl.rt.dispose(); refl.rt = null; } }
+  };
+  W.reflect = function (R, scene, camera, w, h) {
+    const u = W.reflU; u.uReflOn.value = 0;
+    if (!refl.on || !W.water) return;
+    const Y = W.WATER_Y, cp = camera.position;
+    if (cp.y < Y + 0.05) return;
+    refl.pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); refl.fr.setFromProjectionMatrix(refl.pm);
+    let any = false;
+    for (const p of ponds) { if (Math.hypot(p.x - cp.x, p.z - cp.z) - p.r > 170) continue; refl.sp.center.set(p.x, Y, p.z); refl.sp.radius = p.r; if (refl.fr.intersectsSphere(refl.sp)) { any = true; break; } }
+    if (!any) return;
+    const rw = Math.max(2, w >> 1), rh = Math.max(2, h >> 1);
+    if (!refl.rt || refl.rt.width !== rw || refl.rt.height !== rh) {
+      if (refl.rt) refl.rt.dispose();
+      refl.rt = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    }
+    // the mirror camera (as three's Reflector works it out), for a level mirror at Y right under the eye
+    const vc = refl.cam, n = refl.n, at = refl.t.set(cp.x, Y, cp.z);
+    refl.rot.extractRotation(camera.matrixWorld);
+    const look = refl.v.set(0, 0, -1).applyMatrix4(refl.rot).add(cp);
+    vc.position.set(cp.x, 2 * Y - cp.y, cp.z);
+    look.y = 2 * Y - look.y;
+    vc.up.set(0, 1, 0).applyMatrix4(refl.rot); vc.up.y = -vc.up.y;
+    vc.lookAt(look); vc.far = camera.far; vc.near = camera.near; vc.updateMatrixWorld(); vc.matrixWorldInverse.copy(vc.matrixWorld).invert();
+    vc.projectionMatrix.copy(camera.projectionMatrix); vc.layers.mask = camera.layers.mask;
+    refl.m.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse);
+    // tilt the near plane onto the water (an oblique near plane), so what is under the water is left out
+    refl.pl.setFromNormalAndCoplanarPoint(n, at).applyMatrix4(vc.matrixWorldInverse);
+    const c = refl.c.set(refl.pl.normal.x, refl.pl.normal.y, refl.pl.normal.z, refl.pl.constant), e = vc.projectionMatrix.elements, q = refl.q;
+    q.x = (Math.sign(c.x) + e[8]) / e[0]; q.y = (Math.sign(c.y) + e[9]) / e[5]; q.z = -1; q.w = (1 + e[10]) / e[14];
+    c.multiplyScalar(2 / c.dot(q));
+    e[2] = c.x; e[6] = c.y; e[10] = c.z + 1 - 0.003; e[14] = c.w;
+    vc.projectionMatrixInverse.copy(vc.projectionMatrix).invert();
+    // (left out: the water itself, and the grass, flowers and ferns, which cost as much as the rest and hardly show)
+    const hide = refl.hide; hide.length = 0; hide.push(W.water); if (HK.Cover && HK.Cover.meshes) hide.push(...HK.Cover.meshes());
+    const vis = refl.vis; for (let i = 0; i < hide.length; i++) { vis[i] = hide[i].visible; hide[i].visible = false; }
+    const su = R.shadowMap.autoUpdate, sn = R.shadowMap.needsUpdate; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = false;
+    R.setRenderTarget(refl.rt); R.clear(true, true, false); R.render(scene, vc);
+    for (let i = 0; i < hide.length; i++) hide[i].visible = vis[i];
+    R.shadowMap.autoUpdate = su; R.shadowMap.needsUpdate = sn;
+    u.uRefl.value = refl.rt.texture; u.uReflOn.value = 1;
+  };
+  if (HK.Post) HK.Post.pre.push(W.reflect);
   // A small picture of the whole arena (north up) for the map: water, meadow, forest, high ground, the rim.
   W.mapImage = function (size) {
     const cv = document.createElement('canvas');

@@ -32,13 +32,14 @@
     let q = HK.settings.quality;
     if (q === 'auto') q = autoQ();
     // post: HK.Post's picture (anti-aliasing samples, bloom levels); none on Fast, which draws straight to the screen
-    return { low: { pr: 0.85, aa: false, shadow: 0, post: null }, medium: { pr: 1, aa: true, shadow: 1024, post: { msaa: 4, bloom: 5 } }, high: { pr: 1.5, aa: true, shadow: 2048, post: { msaa: 4, bloom: 6, ao: true } } }[q] || { pr: 1, aa: true, shadow: 1024, post: { msaa: 4, bloom: 5 } };
+    return { low: { pr: 0.85, aa: false, shadow: 0, post: null }, medium: { pr: 1, aa: true, shadow: 1024, post: { msaa: 4, bloom: 5 } }, high: { pr: 1.5, aa: true, shadow: 2048, post: { msaa: 4, bloom: 6, ao: true, refl: true } } }[q] || { pr: 1, aa: true, shadow: 1024, post: { msaa: 4, bloom: 5 } };
   }
   G.applyQuality = function () {
     const q = quality(), sun = HK.Sky.sun;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * q.pr > 1.5 ? 1.5 : Math.min(window.devicePixelRatio || 1, 2) * q.pr);
     renderer.shadowMap.enabled = q.shadow > 0;
     HK.Post.set(renderer, q.post);
+    W.setReflections(!!(q.post && q.post.refl));      // (mirrors in the ponds: Pretty)
     sun.castShadow = q.shadow > 0; W.shadows = q.shadow > 0;
     if (q.shadow && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow, q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
     scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
