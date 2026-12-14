@@ -9,21 +9,21 @@
 if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!location.search)location.replace('/showcase/');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ASCoding – Engineering, Web Applications &amp; Productivity Software</title>
-<meta name="description" content="ASCoding: engineering design, web applications and productivity software, including the Joukowsky Dynamics flying car, the Tideline radar satellite, Hype Cycle Exchange, Boxed and Docket.">
+<title>ASCoding – Free Browser Games, Web Apps &amp; Engineering</title>
+<meta name="description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
 <link rel="canonical" href="https://ascoding11.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
-<meta property="og:title" content="ASCoding – Engineering, Web Applications &amp; Productivity Software">
-<meta property="og:description" content="ASCoding: engineering design, web applications and productivity software, including the Joukowsky Dynamics flying car, the Tideline radar satellite, Hype Cycle Exchange, Boxed and Docket.">
+<meta property="og:title" content="ASCoding – Free Browser Games, Web Apps &amp; Engineering">
+<meta property="og:description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
 <meta property="og:url" content="https://ascoding11.github.io/">
 <meta property="og:image" content="https://ascoding11.github.io/hype-cycle-exchange/preview.png">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ASCoding – Engineering, Web Applications &amp; Productivity Software">
-<meta name="twitter:description" content="ASCoding: engineering design, web applications and productivity software, including the Joukowsky Dynamics flying car, the Tideline radar satellite, Hype Cycle Exchange, Boxed and Docket.">
+<meta name="twitter:title" content="ASCoding – Free Browser Games, Web Apps &amp; Engineering">
+<meta name="twitter:description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
 <meta name="twitter:image" content="https://ascoding11.github.io/hype-cycle-exchange/preview.png">
 <script type="application/ld+json">
 {
@@ -31,7 +31,7 @@ if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!locatio
  "@type": "WebSite",
  "name": "ASCoding",
  "url": "https://ascoding11.github.io/",
- "description": "ASCoding: engineering design, web applications and productivity software, including the Joukowsky Dynamics flying car, the Tideline radar satellite, Hype Cycle Exchange, Boxed and Docket.",
+ "description": "ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.",
  "publisher": { "@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/" },
  "hasPart": [
   { "@type": "CollectionPage", "name": "Web Development Projects", "url": "https://ascoding11.github.io/projects/" },
@@ -372,7 +372,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="./">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="projects/">Web Development Projects</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a><a href="marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Development Projects</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a><a href="marketplace/">Marketplace</a></nav>
   </div>
   <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
        (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
@@ -510,11 +510,12 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 
   <!-- The games, at the bottom. The button opens the Back Room here without the code (the last script below), like the
        code does; the code (triple-click the © in the footer) still works too. It is a button, not a link, on purpose:
-       the Back Room's address is never written in this page's markup. -->
+       the Back Room's address is never written in this page's markup. The "browse all games" link goes to the public
+       Games pages (play/), which link to each game's typed address, not the Back Room folder. -->
   <div class="br-door rise">
     <div>
       <h2>Games</h2>
-      <p>Looking for the games? They're through here.</p>
+      <p>Looking for the games? They're through here. Or <a href="play/">browse all 40 games</a> with how to play, controls and tips for each.</p>
     </div>
     <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
   </div>

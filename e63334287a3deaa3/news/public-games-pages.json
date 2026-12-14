@@ -1,0 +1,13 @@
+{
+  "kind": "feature",
+  "title": "New Games pages for 40 of our games",
+  "items": [
+    "ascoding11.com/play lists 40 games, each with how to play, controls and tips.",
+    "Share a game's page with a friend and they can start playing from there."
+  ],
+  "es": {
+    "New Games pages for 40 of our games": "Nuevas páginas de Juegos para 40 de nuestros juegos",
+    "ascoding11.com/play lists 40 games, each with how to play, controls and tips.": "ascoding11.com/play muestra 40 juegos, cada uno con cómo jugar, controles y consejos.",
+    "Share a game's page with a friend and they can start playing from there.": "Comparte la página de un juego con un amigo y podrá empezar a jugar desde ahí."
+  }
+}

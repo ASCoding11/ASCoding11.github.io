@@ -13,7 +13,8 @@ This site (ascoding11.github.io, also served at ascoding11.com) is co-owned by A
 There are two places a game can live:
 
 - **Public games** (Hype Cycle Exchange, Boxed) have their own folder at the site root, a full card in `projects/index.html`, and an entry in `sitemap.xml`.
-- **Back Room games** live in `e63334287a3deaa3/<game>/` and get a card in `e63334287a3deaa3/index.html`. The Back Room is kept out of search engines: every page there has `<meta name="robots" content="noindex,nofollow,noarchive">`, isn't in the sitemap, and isn't linked from the public pages. Keep it that way. New games go in the Back Room unless an owner says otherwise.
+- **Public Games pages** (`play/`): a public, indexed write-up page for each original Back Room game, generated from `play/games.json` (see `play/` in `README.md`). They link to each game's typed address, never the Back Room folder. Owner decision, December 2026, to get the site approved for ads.
+- **Back Room games** live in `e63334287a3deaa3/<game>/` and get a card in `e63334287a3deaa3/index.html`. The Back Room is kept out of search engines: every page there has `<meta name="robots" content="noindex,nofollow,noarchive">`, isn't in the sitemap, and isn't linked from the public pages (the `play/` pages link to typed game addresses instead). Keep it that way. New games go in the Back Room unless an owner says otherwise.
 
 When editing a game, read its section in `README.md` first and keep its existing storage paths, room prefixes and saved-data formats working, so players' saved progress and ratings carry over. Keep its touch controls working too, and keep the keyboard-and-mouse version unchanged on computers.
 
