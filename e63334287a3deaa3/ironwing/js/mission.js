@@ -22,11 +22,13 @@
     M.finished = M.failed = false; M.markers = []; M.wards = []; M.alert = null; M.cp = cp || 0; M.cpData = data || null;
     M.stats = Object.assign(freshStats(), data && data.stats || {});
     M.killed = new Set(data && data.dead || []);
+    M.opening = null; M.loading = true;  // a radio line said while the mission is being set up waits for play to begin (main.js says it)
     W.setMood(def.mood, def.sky);        // def.sky: this mission's own changes laid over the mood (sun, cloud, sea)
     IW.player.create(def.aircraft);      // 'jet' for the Whistler missions; the Kestrel otherwise
     IW.player.loadout = Object.assign({ bombs: 0, rockets: 0 }, def.loadout || {});
     def.build(M, data || {});
     def.setup(M, cp || 0, data || {});
+    M.loading = false;
     IW.hud.objectives();
   };
   // ---------------------------------------------------------------- script API
@@ -41,7 +43,7 @@
   M.isDone = id => { const o = M.objs.find(x => x.id === id); return !!o && o.state === 'done'; };
   M.when = function (cond, fn) { conds.push({ cond, fn }); };
   M.after = function (sec, fn) { timers.push({ t: M.time + sec, fn }); };
-  M.say = function (who, text, dur) { IW.hud.say(who, text, dur); };
+  M.say = function (who, text, dur) { if (M.loading) { M.opening = [who, text, dur]; return; } IW.hud.say(who, text, dur); };
   M.checkpoint = function (n, data) {
     if (n <= M.cp) return;   // never step back to an earlier checkpoint
     M.cp = n;

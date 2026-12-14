@@ -1,6 +1,7 @@
 /* Ironwing main: boot, the fixed-timestep loop with interpolation (60 Hz, at most 6 steps a frame, dt capped at 0.1 s),
-   the app state (menu / loading / play / paused / results), the title backdrop and the test hooks (window.__IW__ with
-   ?test). */
+   the app state (menu / loading / film / play / paused / results), the title backdrop and the test hooks
+   (window.__IW__ with ?test). In 'film' the mission's world runs with its clock stopped while js/cine.js holds the
+   camera: ships sail and aircraft fly, but the mission's script does not move on. */
 (function () {
   'use strict';
   const $ = IW.$, W = IW.world, T = IW.TUNING, UI = IW.menus, M = IW.mission, P = IW.player, U = IW.units, V3 = THREE.Vector3;
@@ -49,7 +50,7 @@
 
   // ---------------------------------------------------------------- app control
   const app = IW.app = {};
-  app.start = async function (id, cp, fromSave) {
+  app.start = async function (id, cp, fromSave, o) {
     const def = IW.missions.byId[id]; if (!def) return;
     if (!IW.unlocked(id)) { UI.campaign(); return; }
     state = 'loading'; UI.show('loading'); IW.hud.show(false); progress(0.1, 'Briefing the squadron…'); await frameWait();
@@ -63,19 +64,24 @@
     progress(0.85, 'Starting engines…'); await frameWait();
     IW.camera.frame(1 / 60); W.frame(0, P.render); IW.fx.warm(); W.warmShaders();
     progress(1);
-    play();
+    IW.save.last = id; IW.persist();
+    // the opening film: the first time a mission is started from its beginning, or when asked for (Watch the film)
+    const film = !cp && IW.cine.wanted(def, o && o.film);
+    if (film) { UI.hideAll(); IW.input.clear(); acc = 0; state = 'film'; IW.cine.play(film, () => play()); }
+    else play();
   };
   app.continueGame = function () {
     const cp = IW.save.cp;
     if (cp && IW.missions.byId[cp.mission]) { app.start(cp.mission, cp.idx, true); return; }
-    const next = IW.missions.list.find(d => !(IW.save.missions[d.id] || {}).done);
-    if (next) UI.briefing(next); else UI.campaign();
+    // no checkpoint: the briefing of the mission you are on (core.js picks it), or the flight plan once all are flown
+    if (IW.missions.list.every(d => (IW.save.missions[d.id] || {}).done)) UI.campaign(); else UI.briefing(IW.missions.pick());
   };
   app.retry = function (fromCp) { const d = M.def; if (!d) return UI.campaign(); app.start(d.id, fromCp ? M.cp : 0, false); };
   function play() {
     UI.hideAll(); IW.hud.reset(); IW.hud.show(true); IW.hud.objectives();
     state = 'play'; document.body.classList.add('playing'); IW.input.clear(); acc = 0; IW.touchUI.reset();
     $('fade').style.opacity = 0;
+    if (M.opening) { const s = M.opening; M.opening = null; IW.hud.say(s[0], s[1], s[2]); }      // the line said while the mission was being set up
     if (!IW.touch) IW.input.requestLock();
   }
   app.pause = function () {
@@ -88,16 +94,17 @@
   app.resume = function () { if (state !== 'paused') return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (!IW.touch) IW.input.requestLock(); };
   app.quit = function () { state = 'menu'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); UI.campaign(); };
   IW.on('escape', () => {
+    if (state === 'film') { IW.cine.key(); return; }
     if (state === 'play') app.pause();
     else if (state === 'paused' && UI.cur === 'pause') app.resume();
     else if (UI.cur === 'settings' || UI.cur === 'controls') UI.show(UI.back || 'title');
     else if (UI.cur === 'briefing') UI.show('campaign');
-    else if (UI.cur === 'campaign') UI.show('title');
+    else if (UI.cur === 'campaign' || UI.cur === 'story') UI.show('title');
   });
   IW.on('lostlock', () => { if (state === 'play' && !IW.touch && !IW.test) app.pause(); });
   IW.on('missionComplete', r => { setTimeout(() => { if (!M.finished || state !== 'play') return; state = 'results'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); UI.results(r); }, 1500); });
   IW.on('missionFailed', why => { setTimeout(() => { if (!M.failed || state !== 'play') return; state = 'results'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); UI.failed(why); }, 2200); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !IW.test) app.pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !IW.test) app.pause(); if (document.hidden && state === 'film') IW.audio.silence(); });
 
   // ---------------------------------------------------------------- the loop
   const STEP = T.step;
@@ -125,6 +132,15 @@
     IW.touchUI.frame();
     W.draw(dt);
   }
+  // a film: the world moves (ships, aircraft, your own aircraft holding its deck or its course), the mission's clock and
+  // script do not, and the camera is the film's
+  function filmStep(dt) { IW.time += dt; P.step(dt); U.step(dt); IW.combat.step(dt); }
+  function filmRender(dt) {
+    P.frame(alpha, dt); U.frame(alpha, dt);
+    IW.cine.update(dt);
+    if (state !== 'film' || !IW.cine.world()) return;      // the film ended in that call (play has begun: the next frame is the game's), or the chart covers the picture
+    IW.combat.frame(); IW.fx.frame(dt); W.frame(dt, W.camera.position); W.draw(dt);
+  }
   function frame(now) {
     requestAnimationFrame(frame);
     if (loopPaused) return;
@@ -135,6 +151,13 @@
       if (n === 6) acc = 0;
       alpha = acc / STEP;
       render(dt);
+    } else if (state === 'film') {
+      acc += dt; let n = 0;
+      if (!IW.cine.world()) acc = 0;      // the chart is up: the world waits
+      while (acc >= STEP && n < 6) { filmStep(STEP); acc -= STEP; n++; }
+      if (n === 6) acc = 0;
+      alpha = acc / STEP;
+      filmRender(dt);
     } else if (state === 'menu' || state === 'results' || state === 'paused') {
       if (state !== 'paused') { IW.time += dt; U.step(Math.min(dt, 0.05)); IW.combat.step(Math.min(dt, 0.05)); }
       U.frame(1, dt);
@@ -154,7 +177,8 @@
       press(a, on) { IW.input.sim(a, on); },
       stick(x, y) { IW.input.stick.x = x; IW.input.stick.y = y; IW.input.stick.active = !!(x || y); },
       aim(x, y, z) { IW.camera.aim.set(x, y, z).normalize(); },
-      start: (id, cp) => app.start(id, cp || 0),
+      start: (id, cp, o) => app.start(id, cp || 0, false, o),
+      film: { step(n) { for (let i = 0; i < (n || 1); i++) { if (state !== 'film') break; filmStep(STEP); } alpha = 1; }, render(dt) { if (state === 'film') filmRender(dt == null ? STEP : dt); }, shot: () => IW.cine.shot() },
       kill(tag) { for (const e of U.targets.slice()) if (e.alive && !e.isPlayer && e.team === 'red' && (!tag || e.tag === tag)) { e.damage(1e6, P, 'bomb', e.pos); } },
       god(on) { P._god = on; },
       teleport(x, y, z, dx, dy, dz, sp) { P.place({ pos: new V3(x, y, z), dir: new V3(dx, dy, dz), speed: sp }); },

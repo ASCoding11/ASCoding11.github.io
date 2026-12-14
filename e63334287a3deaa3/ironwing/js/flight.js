@@ -60,6 +60,14 @@
   let mouseStick = { x: 0, y: 0 }, landHold = 0;
   function controls(dt) {
     const S = IW.S, k = (a) => I.held(a) ? 1 : 0;
+    /* P.hold (a direction, with P.holdY the height to keep): an opening film is playing, and the aircraft flies itself
+       straight and level until play begins. The nose is aimed above the horizon by the wing's own angle, a little more
+       or less for any drift, so play starts at the height the mission chose. */
+    if (P.hold) {
+      I.mdx = I.mdy = 0; if (P.grounded) return { pitch: 0, roll: 0, yaw: 0 };
+      tF.copy(P.hold).setY(0).normalize(); tF.y = Math.tan(IW.clamp(P.aoa + ((P.holdY == null ? P.pos.y : P.holdY) - P.pos.y) * 0.003 - P.vel.y * 0.006, -0.2, 0.2));
+      return instructor(tF.normalize(), 0);
+    }
     // throttle
     if (I.throttle != null) P.throttle = I.throttle;
     else P.throttle = IW.clamp(P.throttle + (k('thrUp') - k('thrDown')) * F.throttleRate * dt, 0, 1);

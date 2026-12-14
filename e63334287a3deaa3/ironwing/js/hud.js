@@ -226,7 +226,10 @@
     g.fillStyle = 'rgba(8,12,16,.45)'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill(); g.strokeStyle = 'rgba(228,224,210,.25)'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.arc(cx, cy, R / 2, 0, 7); g.stroke();
     const f = P.fwd(), yaw = Math.atan2(f.x, f.z);
     const map = p => { const dx = p.x - P.pos.x, dz = p.z - P.pos.z, c = Math.cos(yaw), s = Math.sin(yaw); const lx = dx * c - dz * s, lz = dx * s + dz * c; const d = Math.hypot(lx, lz); const kk = Math.min(1, d / range) * R / Math.max(1, d); return [cx - lx * kk, cy - lz * kk, d > range]; };
-    for (const I of W().islands) { const [x, y] = map(I); g.fillStyle = 'rgba(160,170,120,.35)'; g.beginPath(); g.arc(x, y, Math.max(2, I.r / range * R), 0, 7); g.fill(); }
+    // islands at their true place and size, cut off at the rim (a big island beyond range shows only the shore that is inside it)
+    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip(); g.fillStyle = 'rgba(160,170,120,.35)';
+    { const c = Math.cos(yaw), s = Math.sin(yaw), q = R / range; for (const I of W().islands) { const dx = I.x - P.pos.x, dz = I.z - P.pos.z, r = I.r * q; if (Math.hypot(dx, dz) * q > R + r) continue; g.beginPath(); g.arc(cx - (dx * c - dz * s) * q, cy - (dx * s + dz * c) * q, Math.max(2, r), 0, 7); g.fill(); } }
+    g.restore();
     for (const s of IW.units.ships) { if (!s.alive) continue; const [x, y, out] = map(s.pos); g.fillStyle = s.team === 'blue' ? COL.ally : COL.foe; g.globalAlpha = out ? 0.5 : 1; g.fillRect(x - 3 * k, y - 2 * k, 6 * k, 4 * k); g.globalAlpha = 1; }
     for (const e of IW.units.planes) { if (e.isPlayer || !e.alive) continue; const [x, y, out] = map(e.pos); if (out) continue; g.fillStyle = e.team === 'blue' ? COL.ally : COL.foe; g.beginPath(); if (e.team === 'blue') g.arc(x, y, 2.2 * k, 0, 7); else { g.moveTo(x, y - 3 * k); g.lineTo(x + 3 * k, y + 3 * k); g.lineTo(x - 3 * k, y + 3 * k); } g.fill(); }
     for (const o of IW.mission.objs) { if (o.state !== 'active' || !o.marker) continue; let m = o.marker(); if (!m) continue; if (!Array.isArray(m)) m = [m]; for (const t of m) { const [x, y] = map(t.pos || t); diamond(x, y, 3.5 * k, COL.brass); } }
