@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Motherlode": "Juego nuevo: Motherlode",
+    "Motherlode": "Motherlode",
+    "Tycoon": "Magnate",
+    "Motherlode: run a mine seen in cut-away, from one shaft and a pickaxe to fifteen shafts of robot drills.": "Motherlode: dirige una mina vista en corte, desde un pozo y un pico hasta quince pozos con taladros robóticos.",
+    "Miners fill the bins, the lift hauls the ore up and the warehouse sells it, so upgrade whichever part is slowing the rest.": "Los mineros llenan los contenedores, el ascensor sube el mineral y el almacén lo vende, así que mejora la parte que frena a las demás.",
+    "Hire managers to keep it running while you're away, and use their abilities to blast the face or rush an order.": "Contrata gerentes para que todo siga funcionando cuando no estás y usa sus habilidades para volar el frente o acelerar un pedido.",
+    "Open Golden Canyon and Frostpeak, find 35 ores and hunt for rare specimens.": "Abre Cañón Dorado y Picohelado, encuentra 35 minerales y busca ejemplares raros.",
+    "Research, redevelop mines for a Charter of lasting bonuses, and play on a phone with touch controls.": "Investiga, reurbaniza minas para conseguir una Carta de bonos permanentes y juega en el móvil con controles táctiles.",
     "Smash Dudes: Kerfuffle rebuilt with new fighters, powers and stages": "Smash Dudes: Kerfuffle rehecho con nuevos luchadores, poderes y escenarios",
     "Bigger, faster, all new": "Más grande, más rápido, todo nuevo",
     "Smash Dudes": "Smash Dudes",
