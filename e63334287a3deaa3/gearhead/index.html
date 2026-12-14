@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/e63334287a3deaa3/tycoon-gate.js"></script> <!-- admin-only preview until payments are open (see the file) -->
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="es.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Gearhead</title>
+<meta name="description" content="A 3D garage tycoon: fix cars, build your shop up pad by pad into a hypercar dealership, collect and drive 15 cars, and race the clock.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script src="/e63334287a3deaa3/captains.js"></script> <!-- captains may try the tycoon shop while it is not public (see README) -->
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d2b44">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Gearhead: a full-screen 3D town with a clean white-and-gold HUD over it. Panels are white cards on a dimmed view.
+   Touch controls (#touch) only show once a finger touches the screen (body.touch); keyboard and mouse are unchanged. */
+:root{--ink:#1d2b44;--ink-2:#5a6780;--card:#ffffff;--card-2:#f3f5f9;--line:rgba(29,43,68,.13);--gold:#d8b04a;--gold-2:#b8901f;--green:#2f8a4a;--green-2:#4fb06a;--red:#e8455b;--blue:#29a3d0;
+  --f-d:'Outfit',system-ui,sans-serif;--f-b:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#9fd3ef;color:var(--ink);font-family:var(--f-b);font-weight:700;-webkit-font-smoothing:antialiased}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+#view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#view.drag{cursor:grabbing}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
+
+/* HUD */
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud a,#hud button{pointer-events:auto}
+.chip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:5px 12px;font-size:14px;box-shadow:0 4px 14px rgba(20,30,50,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#hTL{position:absolute;left:calc(10px + var(--sl));top:calc(10px + var(--st));display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:46vw}
+#back{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 9px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none;font:800 14px var(--f-b);box-shadow:0 4px 14px rgba(20,30,50,.16)}
+#cash{font:900 26px var(--f-d);padding:4px 14px 4px 12px;color:var(--ink)}
+#cash .c{color:var(--green);margin-right:1px}
+#cash.pop{animation:pop .3s}
+@keyframes pop{40%{transform:scale(1.08)}}
+#rate{color:var(--green);font-size:13px}
+#rep{flex-direction:column;align-items:stretch;gap:3px;min-width:170px}
+#rep .t{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+#rep .t b{color:var(--gold-2)}
+.bar{height:6px;border-radius:99px;background:#e6e9ef;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f2d27a);border-radius:99px;transition:width .3s}
+#till{background:#fff6dc;border-color:rgba(216,176,74,.5)}
+#till b{color:var(--gold-2)}
+#boosts{display:flex;flex-wrap:wrap;gap:5px}
+.boost{background:linear-gradient(90deg,#fff6dc,#fff);border-color:rgba(216,176,74,.6);font-size:12.5px;padding:3px 10px}
+.boost b{color:var(--gold-2)}
+#loc{font-size:12.5px;color:var(--ink-2)}
+#hObj{position:absolute;left:50%;transform:translateX(-50%);top:calc(10px + var(--st));display:flex;flex-direction:column;align-items:center;gap:6px;max-width:min(460px,52vw)}
+#obj{flex-direction:column;gap:1px;align-items:flex-start;padding:7px 14px 8px;border-radius:16px}
+#obj .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);display:flex;gap:8px;width:100%;justify-content:space-between}
+#obj .x{font-size:15px;line-height:1.25}
+#guide{font-size:13px;padding:3px 10px;gap:6px}
+#guide svg{width:18px;height:18px;transition:transform .1s}
+#hTR{position:absolute;right:calc(10px + var(--sr));top:calc(10px + var(--st));display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:44vw}
+.mb{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(20,30,50,.16);font-size:13.5px}
+.mb svg{width:19px;height:19px;flex:none}
+.mb:hover{background:#fff}
+[data-tycoon-shop][hidden]{display:none!important}
+.mb .dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:none}
+.mb.alert .dot{display:block}
+#mAll{display:none}
+#prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + var(--sb));display:flex;flex-direction:column;align-items:center;gap:6px;max-width:92vw}
+#prompt .chip{font-size:15px;padding:8px 16px;border-radius:16px}
+#prompt kbd{font:900 13px var(--f-b);background:var(--ink);color:#fff;border-radius:7px;padding:2px 8px}
+#pBar{width:230px;height:9px}
+#pBar i{background:linear-gradient(90deg,var(--green-2),#9be07a)}
+#speedo{position:absolute;right:calc(16px + var(--sr));bottom:calc(18px + var(--sb));display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+#speedo b{font:900 44px/1 var(--f-d)}
+#speedo span{font-size:13px;letter-spacing:.06em}
+#raceHud{position:absolute;left:50%;top:calc(86px + var(--st));transform:translateX(-50%);display:flex;gap:8px}
+#raceHud .chip{font:900 20px var(--f-d);padding:6px 14px}
+#raceHud small{font:700 12px var(--f-b);color:var(--ink-2)}
+#count{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 120px var(--f-d);color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.4);pointer-events:none}
+#toasts{position:absolute;left:50%;top:calc(120px + var(--st));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(420px,90vw)}
+.toast{background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:tin .25s ease-out;text-align:center}
+.toast.gold{background:linear-gradient(90deg,#b8901f,#d8b04a);color:#fff}
+.toast.green{background:var(--green)}
+@keyframes tin{from{transform:translateY(-8px);opacity:0}}
+.float{position:absolute;font:900 18px var(--f-d);color:var(--green);text-shadow:0 1px 0 #fff,0 0 8px rgba(255,255,255,.9);pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%)}
+.float.gold{color:var(--gold-2)}
+#vipTag{display:none}
+
+/* panels */
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,22,38,.42);padding:max(12px,var(--st)) max(12px,var(--sr)) max(12px,var(--sb)) max(12px,var(--sl));touch-action:pan-y;z-index:5}
+.card{background:var(--card);border-radius:22px;box-shadow:0 24px 60px rgba(10,20,40,.35);width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.card.sm{width:min(430px,100%)}
+#tabs{display:flex;gap:4px;padding:10px 10px 0;overflow-x:auto;flex:none;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{border:0;background:transparent;border-radius:12px 12px 0 0;padding:9px 12px;font-size:14px;color:var(--ink-2);white-space:nowrap;display:flex;gap:6px;align-items:center}
+#tabs button svg{width:17px;height:17px}
+#tabs button.on{background:var(--card-2);color:var(--ink)}
+#tabs button[disabled]{opacity:.35;cursor:default}
+#pClose{margin-left:auto;position:sticky;right:0;background:#fff!important;box-shadow:-10px 0 10px #fff;border-radius:12px 12px 0 0!important}
+@media (min-width:701px) and (min-height:501px){#tabs{flex-wrap:wrap;overflow:visible;row-gap:0}#tabs button{padding:9px 11px}}
+#pBody{padding:14px 16px 18px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--card-2);flex:1}
+.sec{margin:0 0 14px}
+.sec>h3{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sec>h3 small{font:700 12.5px var(--f-b);color:var(--ink-2)}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 11px;margin-bottom:6px}
+.row .grow{flex:1;min-width:0}
+.row .nm{font-weight:900;font-size:14.5px}
+.row .ds{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.btn{border:0;border-radius:12px;padding:8px 13px;background:var(--ink);color:#fff;font-weight:900;font-size:13.5px;white-space:nowrap;min-height:38px}
+.btn.gold{background:linear-gradient(180deg,#e2bf5c,#c9a03a);color:#fff}
+.btn.green{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn[disabled]{opacity:.4;cursor:default}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 10px;font-size:13px;min-height:32px}
+.seg button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:4px;position:relative}
+.cc .rar{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:900}
+.cc .sw{height:46px;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.cc .sw svg{width:92%;height:40px}
+.cc.unk{opacity:.6}
+.cc .own{position:absolute;right:8px;top:8px;font-size:12px;background:var(--ink);color:#fff;border-radius:99px;padding:1px 8px}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;font-size:11px;color:var(--ink-2);align-items:center}
+.stats .bar{height:5px}
+.stats .bar i{background:var(--blue)}
+.swatch{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0}
+.swatch.on{box-shadow:0 0 0 3px var(--ink)}
+.note{font-size:12.5px;color:var(--ink-2);margin:4px 2px 10px;line-height:1.4}
+.big{font:900 30px var(--f-d)}
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.keep div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px}
+.keep b{display:block;margin-bottom:4px}
+.keep ul{margin:0;padding-left:18px;line-height:1.5}
+.mini{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.mini h2{font-size:24px}
+.mini p{margin:0;color:var(--ink-2);line-height:1.45}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+textarea{width:100%;min-height:70px;border-radius:12px;border:1px solid var(--line);padding:8px;font:12px monospace}
+input[type=range]{width:160px;accent-color:var(--ink)}
+#title .card{width:min(480px,100%)}
+#title .hero{background:linear-gradient(135deg,#1d2b44,#2d4a76 60%,#d8b04a);color:#fff;padding:22px 20px 18px}
+#title .hero h1{font-size:46px;line-height:1}
+#title .hero p{margin:6px 0 0;color:#dfe8f5}
+#title .keys{font-size:13px;color:var(--ink-2);line-height:1.6}
+#title kbd,.help kbd{font:900 11.5px var(--f-b);background:var(--card-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.medal{font:900 15px var(--f-d);padding:4px 12px;border-radius:99px;color:#fff;display:inline-block}
+
+/* touch controls: hidden until a finger touches the screen */
+#touch{display:none;position:absolute;inset:0;pointer-events:none}
+body.touch #touch{display:block}
+body.touch .kbonly{display:none!important}
+#tStick{position:absolute;left:calc(18px + var(--sl));bottom:calc(22px + var(--sb));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);pointer-events:auto;touch-action:none}
+#tKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(29,43,68,.55);color:#fff;font:900 12px var(--f-b);display:flex;align-items:center;justify-content:center;padding:0;text-transform:uppercase;letter-spacing:.04em}
+.tb.on{background:rgba(216,176,74,.85)}
+#tAct{right:calc(20px + var(--sr));bottom:calc(30px + var(--sb));width:86px;height:86px;background:rgba(47,138,74,.8);font-size:13px}
+#tJump{right:calc(116px + var(--sr));bottom:calc(18px + var(--sb));width:62px;height:62px}
+#tGas{right:calc(20px + var(--sr));bottom:calc(26px + var(--sb));width:82px;height:82px;background:rgba(47,138,74,.8)}
+#tBrake{right:calc(112px + var(--sr));bottom:calc(18px + var(--sb));width:66px;height:66px;background:rgba(232,69,91,.75)}
+#tExit{right:calc(24px + var(--sr));bottom:calc(122px + var(--sb));width:54px;height:54px}
+#tReset{right:calc(88px + var(--sr));bottom:calc(98px + var(--sb));width:48px;height:48px;font-size:10px}
+#tHand{right:calc(150px + var(--sr));bottom:calc(92px + var(--sb));width:50px;height:50px;font-size:10px}
+body.drive #tAct,body.drive #tJump{display:none}
+body:not(.drive) #tGas,body:not(.drive) #tBrake,body:not(.drive) #tExit,body:not(.drive) #tReset,body:not(.drive) #tHand{display:none}
+body.drive.canact #tAct{display:flex;right:calc(20px + var(--sr));bottom:calc(186px + var(--sb));width:64px;height:64px}
+body.touch #prompt{bottom:calc(160px + var(--sb))}
+body.touch #speedo{bottom:auto;top:calc(150px + var(--st));right:calc(12px + var(--sr))}
+body.touch #speedo b{font-size:32px}
+
+@media (max-width:1000px){.mb .l{display:none}.mb{padding:0 9px}}
+@media (max-width:700px){
+  #hTR .mb:not(#mAll){display:none}
+  #mAll{display:inline-flex}
+  #hObj{top:calc(54px + var(--st));max-width:calc(100vw - 24px - var(--sl) - var(--sr))}
+  #hTL{max-width:62vw}
+  #cash{font-size:22px}
+  #rep{min-width:140px}
+  #toasts{top:calc(190px + var(--st))}
+  #raceHud{top:calc(130px + var(--st))}
+  .keep{grid-template-columns:1fr}
+}
+/* phone upright: objective below the money; phone sideways: everything small */
+@media (orientation:portrait) and (max-width:700px){
+  #hObj{top:auto;bottom:calc(178px + var(--sb))}
+  body:not(.touch) #hObj{bottom:calc(84px + var(--sb))}
+  body.touch #prompt{bottom:calc(262px + var(--sb))}
+  #toasts{top:calc(170px + var(--st))}
+  #raceHud{top:calc(150px + var(--st))}
+  body.touch #speedo{top:calc(186px + var(--st))}
+}
+@media (max-height:500px){
+  #cash{font-size:19px;padding:2px 10px}
+  .chip{padding:3px 9px;font-size:12.5px}
+  #rep{min-width:120px}
+  #loc,#rate{display:none}
+  #hObj{max-width:40vw}
+  #obj .x{font-size:13px}
+  #obj{padding:4px 10px 5px}
+  #toasts{top:calc(70px + var(--st))}
+  .mb{height:32px}
+  #tStick{width:104px;height:104px;bottom:calc(12px + var(--sb))}
+  #tAct{width:72px;height:72px;bottom:calc(14px + var(--sb))}
+  #tJump{right:calc(100px + var(--sr));bottom:calc(10px + var(--sb));width:52px;height:52px}
+  #tGas{width:70px;height:70px;bottom:calc(14px + var(--sb))}
+  #tBrake{right:calc(98px + var(--sr));bottom:calc(10px + var(--sb));width:56px;height:56px}
+  #tExit{bottom:calc(96px + var(--sb));width:46px;height:46px}
+  #tReset{right:calc(78px + var(--sr));bottom:calc(76px + var(--sb));width:42px;height:42px}
+  #tHand{right:calc(134px + var(--sr));bottom:calc(68px + var(--sb));width:44px;height:44px}
+  body.drive.canact #tAct{bottom:calc(150px + var(--sb));width:54px;height:54px}
+  body.touch #prompt{bottom:calc(84px + var(--sb))}
+  body.touch #speedo{top:calc(56px + var(--st))}
+  #raceHud{top:calc(56px + var(--st))}
+  #raceHud .chip{font-size:16px}
+  #count{font-size:80px}
+}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}#cash.pop{animation:none}}
+</style>
+<script src="/e63334287a3deaa3/stats.js" data-game="gearhead" defer></script>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="Gearhead: a 3D garage town"></canvas>
+
+  <div id="hud">
+    <div id="hTL">
+      <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room">‹ <span>Back</span></a>
+      <div class="chip" id="cash" data-noi18n><span class="c">$</span><span id="cashN">0</span></div>
+      <div class="chip" id="rate" data-noi18n>+$0/s</div>
+      <div class="chip" id="rep"><div class="t"><span id="repName" data-noi18n>Backyard</span><b id="repLvl" data-noi18n>Lv 1</b></div><div class="bar"><i id="repBar"></i></div></div>
+      <div class="chip" id="till" hidden><span>Register</span> <b id="tillN" data-noi18n>$0</b></div>
+      <div id="boosts" data-noi18n></div>
+      <div class="chip" id="loc" data-noi18n>Maple Street</div>
+    </div>
+    <div id="hObj">
+      <div class="chip" id="obj"><div class="k"><span>Objective</span><span id="objR" data-noi18n></span></div><div class="x" id="objX" data-noi18n>…</div></div>
+      <div class="chip" id="guide" hidden data-noi18n><svg viewBox="0 0 24 24" id="gArr"><path d="M12 2l7 18-7-4-7 4z" fill="#1d2b44"/></svg><span id="gTxt"></span></div>
+    </div>
+    <div id="hTR">
+      <button class="mb" id="mAll" type="button" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#1d2b44" stroke-width="2.4" stroke-linecap="round"/></svg><span class="dot"></span></button>
+      <button class="mb" data-tab="biz" type="button" title="Business (B)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="#1d2b44" stroke-width="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" fill="none" stroke="#1d2b44" stroke-width="2"/></svg><span class="l">Business</span><span class="dot"></span></button>
+      <button class="mb" data-tab="cars" type="button" title="Cars (C)"><svg viewBox="0 0 24 24"><path d="M4 15l2-6h12l2 6v4H4z" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="18" r="2" fill="#1d2b44"/><circle cx="16" cy="18" r="2" fill="#1d2b44"/></svg><span class="l">Cars</span></button>
+      <button class="mb" data-tab="deal" type="button" title="Dealership"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h7v7l-9 9z" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="8" r="1.6" fill="#1d2b44"/></svg><span class="l">Dealer</span></button>
+      <button class="mb" data-tab="con" type="button" title="Contracts"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="#1d2b44" stroke-width="2"/><path d="M9 9h6M9 13h6M9 17h4" stroke="#1d2b44" stroke-width="2"/></svg><span class="l">Contracts</span><span class="dot"></span></button>
+      <button class="mb" id="mShop" data-tycoon-shop hidden type="button" title="Shop"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/></svg><span class="l">Shop</span></button>
+      <button class="mb" data-tab="set" type="button" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#1d2b44" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="#1d2b44" stroke-width="2" stroke-linecap="round"/></svg><span class="l">Settings</span></button>
+    </div>
+    <div id="raceHud" hidden data-noi18n><div class="chip" id="rTime">0.00</div><div class="chip" id="rCp">1/6</div></div>
+    <div id="count" hidden data-noi18n></div>
+    <div id="toasts"></div>
+    <div id="prompt" hidden><div class="chip" id="pTxt" data-noi18n></div><div class="bar" id="pBar" hidden><i id="pFill"></i></div></div>
+    <div id="speedo" hidden data-noi18n><b id="spN">0</b><span id="spG">KM/H · 1</span></div>
+    <div id="floats"></div>
+  </div>
+
+  <div id="touch">
+    <div id="tStick"><div id="tKnob"></div></div>
+    <button class="tb" id="tAct" type="button">Use</button>
+    <button class="tb" id="tJump" type="button">Jump</button>
+    <button class="tb" id="tGas" type="button">Gas</button>
+    <button class="tb" id="tBrake" type="button">Brake</button>
+    <button class="tb" id="tHand" type="button">Drift</button>
+    <button class="tb" id="tExit" type="button">Exit</button>
+    <button class="tb" id="tReset" type="button">Reset</button>
+  </div>
+
+  <div class="overlay" id="panel" hidden>
+    <div class="card" role="dialog" aria-label="Menu">
+      <div id="tabs">
+        <button data-tab="biz" type="button">Business</button>
+        <button data-tab="cars" type="button">Cars</button>
+        <button data-tab="deal" type="button">Dealer</button>
+        <button data-tab="resto" type="button">Restore</button>
+        <button data-tab="cust" type="button">Customize</button>
+        <button data-tab="con" type="button">Contracts</button>
+        <button data-tab="found" type="button">Founder</button>
+        <button data-tab="ach" type="button">Awards</button>
+        <button id="tShop" data-tycoon-shop hidden type="button">Shop</button>
+        <button data-tab="set" type="button">Settings</button>
+        <button id="pClose" type="button" title="Close (Esc)">✕</button>
+      </div>
+      <div id="pBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="dlg" hidden><div class="card sm"><div class="mini" id="dlgBody"></div></div></div>
+
+  <div class="overlay" id="title">
+    <div class="card">
+      <div class="hero"><h1>Gearhead</h1><p>Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
+      <div class="mini">
+        <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · drag the mouse to look · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
+        <p>Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.</p>
+        <div class="acts"><button class="btn gold" id="play" type="button" style="font-size:17px;padding:12px 26px">Play</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="../tycoon.js"></script>
+<script src="../wallet.js"></script>
+<script src="../tycoon-shop.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/models.js"></script>
+<script src="js/world.js"></script>
+<script src="js/cars.js"></script>
+<script src="js/race.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
