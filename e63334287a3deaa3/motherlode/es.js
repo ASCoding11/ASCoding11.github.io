@@ -111,6 +111,12 @@
     'Away earnings are 50% of what your managed mine makes, up to 3 hours. Only parts with a manager earn.': 'Las ganancias en ausencia son el 50% de lo que hace tu mina con gerentes, hasta 3 horas. Solo ganan las partes con gerente.',
     'Welcome back! Your managers kept the mine going:': '¡Bienvenido de nuevo! Tus gerentes mantuvieron la mina en marcha:',
     'Counted: {t} ({h} h max).': 'Contado: {t} ({h} h como máximo).',
-    'Collect!': '¡Cobrar!'
+    'Collect!': '¡Cobrar!',
+    // the menu, hired hands and instant buy
+    'Menu': 'Menú', 'Menu: Stars, Trophies, Settings': 'Menú: estrellas, trofeos, ajustes', 'Ready: cash in for {n} Stars': 'Listo: canjea por {n} estrellas',
+    'Each Star: +10% income for good': 'Cada estrella: +10% de ingresos para siempre', 'Each trophy: +2% income for good': 'Cada trofeo: +2% de ingresos para siempre',
+    '{n} of {t} open': '{n} de {t} abiertas', 'Sound, graphics, language, save code': 'Sonido, gráficos, idioma, código de guardado',
+    'Buy now': 'Comprar ya', '{n}: level {l}': '{n}: nivel {l}', '+1 slot': '+1 puesto',
+    'Hired hands {n}/{m}': 'Ayudantes {n}/{m}', 'Extra miners: +{p}% output each.': 'Mineros extra: +{p}% de producción cada uno.', 'Now +{p}%.': 'Ahora +{p}%.'
   });
 })();
