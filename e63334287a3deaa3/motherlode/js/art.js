@@ -9,6 +9,9 @@
  * Characters from images are animated by the same code: a bob while walking, a squash and stretch, a tilt for
  * each pickaxe swing, and a flip when walking left.
  *
+ * MLArt.slacker(ctx, x, y, o)  someone sitting down on the job (o.sk: 0 napping, 1 on the phone, 2 coffee), o.hat
+ * MLArt.bubble(ctx, x, y, sk, t) the thought bubble over a slacker; MLArt.foreman(ctx, x, y, o) the Foreman with his clipboard
+ * MLArt.rails / minecart(ctx, x, y, o)  the surface railway and the minecart train (o.wagons, o.fill, o.driver)
  * MLArt.miner(ctx, x, y, o)    feet at (x, y). o: { s: scale, dir: 1 right / -1 left, mode: 'walk'|'dig'|'idle'|'carry',
  *                              t: seconds (walk cycle), swing: 0..1 (dig), ore: ore colour carried, gold: gold helmet, tint }
  * MLArt.operator / carrier / manager(ctx, x, y, o)   the same idea
@@ -181,6 +184,115 @@
     helmet(c, '#ff8a1f', false, o.gold);
     c.restore();
   };
+  // Someone sitting down on the job, feet at (x, y), facing right. o: { s, t, sk: 0 nap | 1 phone | 2 coffee, hat, shirt, k }.
+  A.slacker = function (c, x, y, o) {
+    var s = o.s || 1, t = o.t || 0, k = o.k || 0, sk = o.sk || 0;
+    var col = { shirt: o.shirt || SHIRTS[k % SHIRTS.length], pants: o.pants || '#2f6bff', skin: SKINS[k % SKINS.length] };
+    var br = sk === 0 ? Math.sin(t * 2.2) * 1.2 : 0;
+    c.save(); c.translate(x, y); c.scale(s, s);
+    c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(4, 0, 22, 4.5, 0, 0, Math.PI * 2); c.fill();
+    // legs straight out in front, boots up
+    c.lineCap = 'round';
+    [[-2, -6], [3, -3]].forEach(function (L) {
+      c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(L[0], L[1] - 4); c.lineTo(L[0] + 18, L[1] - 2); c.stroke();
+      c.strokeStyle = col.pants; c.lineWidth = 5; c.beginPath(); c.moveTo(L[0], L[1] - 4); c.lineTo(L[0] + 18, L[1] - 2); c.stroke();
+      rr(c, L[0] + 18, L[1] - 9, 6, 11, 3); fs(c, '#6b3b1f', 2.5);
+    });
+    c.translate(-4, br);
+    if (sk === 0) c.rotate(-0.12);
+    rr(c, -12, -32, 24, 26, 9); fs(c, col.shirt, 3);
+    rr(c, -10, -22, 20, 16, 6); fs(c, col.pants, 0);
+    rr(c, -12, -32, 24, 26, 9); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    var hx = sk === 0 ? 4 : 1, hy = sk === 0 ? -44 : -47;
+    circ(c, hx, hy, 14); fs(c, col.skin, 3);
+    c.fillStyle = 'rgba(255,110,130,.55)'; circ(c, hx + 8, hy + 5, 3.2); c.fill();
+    c.strokeStyle = INK; c.lineWidth = 2.2;
+    if (sk === 0) { c.beginPath(); c.arc(hx + 6, hy - 1, 2.5, 0.2, Math.PI - 0.2); c.moveTo(hx - 1.5, hy - 1); c.arc(hx - 1, hy - 1, 2.3, 0.2, Math.PI - 0.2); c.stroke(); c.beginPath(); c.arc(hx + 3, hy + 6, 2.2 + Math.max(0, br), 0, Math.PI * 2); c.stroke(); }
+    else { c.fillStyle = INK; circ(c, hx + 7, hy - 1 + (sk === 1 ? 2 : 0), 2.3); c.fill(); circ(c, hx, hy - 1 + (sk === 1 ? 2 : 0), 2.2); c.fill(); c.beginPath(); c.arc(hx + 4, hy + 5, 3, 0.2, Math.PI - 0.4); c.stroke(); }
+    // arms and what they hold
+    c.lineCap = 'round';
+    function arm(x2, y2) { c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.moveTo(2, -26); c.lineTo(x2, y2); c.stroke(); c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(2, -26); c.lineTo(x2, y2); c.stroke(); }
+    if (sk === 1) {
+      arm(14, -36);
+      c.save(); c.translate(16, -40); c.rotate(-0.25);
+      rr(c, -4, -9, 9, 15, 2.5); fs(c, '#3a2a4a', 2);
+      c.fillStyle = 0.5 + 0.5 * Math.sin(t * 7) > 0.3 ? '#8fe0ff' : '#c8f2ff'; c.fillRect(-2, -7, 5, 10);
+      c.restore();
+    } else if (sk === 2) {
+      arm(14, -28);
+      rr(c, 11, -36, 11, 12, 3); fs(c, '#fff', 2.5);
+      c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(23, -30, 3.5, -Math.PI / 2, Math.PI / 2); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2.5; var ph = (t * 0.9) % 1; c.globalAlpha = 1 - ph;
+      c.beginPath(); c.moveTo(16, -40 - ph * 10); c.quadraticCurveTo(12, -45 - ph * 10, 16, -50 - ph * 10); c.stroke(); c.globalAlpha = 1;
+    } else arm(14, -10);
+    // hat
+    c.beginPath(); c.arc(hx, hy - 4, 15, Math.PI, 0); c.closePath(); fs(c, o.hat || '#ffd21f', 3);
+    rr(c, hx - 17, hy - 6, 36, 5, 2.5); fs(c, shade(o.hat || '#ffd21f', -0.15), 2.5);
+    c.restore();
+  };
+  // The thought bubble over a slacker at (x, y) (its tail tip). sk: 0 Zzz, 1 phone, 2 coffee.
+  A.bubble = function (c, x, y, sk, t, s) {
+    s = s || 1; var bob = Math.sin(t * 3) * 3;
+    c.save(); c.translate(x, y + bob); c.scale(s, s);
+    c.beginPath(); c.moveTo(-6, -14); c.lineTo(0, 0); c.lineTo(8, -14); c.closePath(); fs(c, '#fff', 3);
+    rr(c, -28, -52, 56, 40, 16); fs(c, '#fff', 3.5);
+    c.fillStyle = '#fff'; c.fillRect(-5, -16, 12, 5);
+    if (sk === 0) {
+      c.font = '700 15px Fredoka,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      for (var i = 0; i < 3; i++) { var ph = (t * 0.9 + i / 3) % 1; c.globalAlpha = Math.min(1, 1.6 - ph * 1.4); c.fillStyle = '#6b5bff'; c.font = '700 ' + (10 + i * 4) + 'px Fredoka,sans-serif'; c.fillText('Z', -14 + i * 12, -24 - i * 4 - ph * 3); }
+      c.globalAlpha = 1;
+    } else { c.font = '22px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(sk === 1 ? '\uD83D\uDCF1' : '\u2615', 0, -31); }
+    c.restore();
+  };
+  // The Foreman: hard hat, hi-vis vest, clipboard. o: { s, dir, mode: 'walk'|'idle', t, a: alpha }.
+  A.foreman = function (c, x, y, o) {
+    var s = o.s || 1, t = o.t || 0;
+    c.save(); c.translate(x, y); c.scale(s * (o.dir || 1), s); if (o.a != null) c.globalAlpha = o.a;
+    var col = { shirt: '#ff8a1f', pants: '#3a3f6a', skin: '#f1b98a' };
+    body(c, o, col, t);
+    c.strokeStyle = '#fff36b'; c.lineWidth = 3; c.beginPath(); c.moveTo(-10, -24); c.lineTo(10, -24); c.stroke();
+    c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.moveTo(3, -34); c.lineTo(14, -30); c.stroke();
+    c.strokeStyle = col.skin; c.lineWidth = 4.5; c.beginPath(); c.moveTo(3, -34); c.lineTo(14, -30); c.stroke();
+    c.save(); c.translate(16, -36); c.rotate(0.15); rr(c, -6, -10, 14, 18, 3); fs(c, '#c98a4b', 2.5); c.fillStyle = '#fff'; c.fillRect(-4, -6, 10, 12);
+    c.strokeStyle = '#8b5cf6'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-2, -3); c.lineTo(4, -3); c.moveTo(-2, 0); c.lineTo(4, 0); c.moveTo(-2, 3); c.lineTo(2, 3); c.stroke(); c.restore();
+    helmet(c, '#ffffff', false, false);
+    c.restore();
+  };
+  // The railway on the surface from x0 to x1, rail top at y.
+  A.rails = function (c, x0, x1, y) {
+    c.fillStyle = '#8a6a4a'; c.fillRect(x0, y + 4, x1 - x0, 6);
+    for (var x = x0 + 4; x < x1; x += 15) { rr(c, x, y + 2, 9, 7, 2); fs(c, '#7a4a2c', 2); }
+    rr(c, x0, y - 1, x1 - x0, 5, 2); fs(c, '#c7d6ee', 2.5);
+  };
+  A.WAGON = 40;                                                     // a wagon's length; the engine is 44
+  A.trainLen = function (n, ww) { return 44 + n * ((ww || A.WAGON) + 4); };
+  // The minecart train, left end at x, rail top at y, engine at the right. o: { wagons, ww (wagon length), fill 0..1,
+  // ore, t, run (wheels turn and the chimney puffs), driver (true: someone drives), sk (slacking driver), gold }.
+  A.minecart = function (c, x, y, o) {
+    var n = o.wagons || 1, ww = o.ww || A.WAGON, t = o.t || 0, spin = o.run ? t * 14 : 0;
+    function wheel(wx) { circ(c, wx, y - 5, 6.5); fs(c, '#3a2a4a', 2); c.save(); c.translate(wx, y - 5); c.rotate(spin); c.strokeStyle = '#d9e4f2'; c.lineWidth = 2; c.beginPath(); c.moveTo(-4, 0); c.lineTo(4, 0); c.stroke(); c.restore(); }
+    for (var i = 0; i < n; i++) {
+      var wx = x + i * (ww + 4), top = y - 34;
+      if (i) { c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(wx - 5, y - 14); c.lineTo(wx + 1, y - 14); c.stroke(); }
+      if (o.fill > 0.02 && o.ore) { var hh = 6 + Math.min(1, o.fill) * 16; c.beginPath(); c.moveTo(wx + 4, top + 3); c.quadraticCurveTo(wx + ww / 2, top + 3 - hh * 2, wx + ww - 4, top + 3); c.closePath(); c.fillStyle = o.ore.col; c.fill(); c.lineWidth = 2.5; c.strokeStyle = INK; c.stroke(); c.fillStyle = o.ore.hi; circ(c, wx + ww * 0.42, top - hh * 0.4, 2.6); c.fill(); }
+      c.beginPath(); c.moveTo(wx, top); c.lineTo(wx + ww, top); c.lineTo(wx + ww - 5, y - 8); c.lineTo(wx + 5, y - 8); c.closePath(); fs(c, o.gold ? '#ffd21f' : '#9aa6c0', 3);
+      rr(c, wx - 2, top - 3, ww + 4, 6, 3); fs(c, o.gold ? '#ffb21f' : '#6c7894', 2.5);
+      c.fillStyle = 'rgba(42,24,64,.25)'; c.fillRect(wx + 8, top + 8, ww - 16, 3);
+      wheel(wx + 10); wheel(wx + ww - 10);
+    }
+    var ex = x + n * (ww + 4), et = y - 40;
+    c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(ex - 5, y - 14); c.lineTo(ex + 1, y - 14); c.stroke();
+    rr(c, ex, y - 30, 44, 22, 6); fs(c, '#ff4f5e', 3);                           // boiler
+    rr(c, ex + 2, et - 8, 20, 22, 4); fs(c, '#ffd21f', 3);                        // cab
+    rr(c, ex + 5, et - 4, 14, 9, 3); fs(c, '#8fe0ff', 2);
+    rr(c, ex + 32, y - 44, 8, 15, 2); fs(c, '#3a2a4a', 2.5);                     // chimney
+    if (o.run) for (var p = 0; p < 3; p++) { var ph = (t * 1.6 + p / 3) % 1; c.globalAlpha = 0.8 * (1 - ph); circ(c, ex + 36 - ph * 18, y - 50 - ph * 22, 4 + ph * 6); fs(c, '#fff', 0); }
+    c.globalAlpha = 1;
+    wheel(ex + 10); wheel(ex + 34);
+    if (o.sk != null && o.sk >= 0) { /* the driver is sitting by the track (drawn by the caller) */ }
+    else if (o.driver) { circ(c, ex + 12, et - 13, 8); fs(c, '#ffd2a8', 2.5); c.beginPath(); c.arc(ex + 12, et - 16, 9, Math.PI, 0); c.closePath(); fs(c, '#22c55e', 2.5); c.fillStyle = INK; circ(c, ex + 15, et - 13, 1.6); c.fill(); }
+  };
+
   // A manager's portrait in a circle of radius r centred at (x, y). kind: 'shaft' | 'lift' | 'yard'.
   A.manager = function (c, x, y, r, kind, k) {
     c.save(); c.translate(x, y);
@@ -300,7 +412,8 @@
       c.fillStyle = o.ore ? o.ore.col : '#c06d36'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = INK; c.stroke();
       c.restore();
     }
-    A.operator(c, x + w * 0.36, y + h - 6, { s: 0.72, t: o.t, gold: o.gold });
+    if (o.sk != null && o.sk >= 0) A.slacker(c, x + w * 0.36, y + h - 6, { s: 0.66, t: o.t, sk: o.sk, hat: '#ff8a1f', shirt: '#3fb6ff' });
+    else if (o.op !== false) A.operator(c, x + w * 0.36, y + h - 6, { s: 0.72, t: o.t, gold: o.gold });
     c.lineWidth = 6; c.strokeStyle = INK;
     rr(c, x, y, w, h, 10); c.stroke();
     c.lineWidth = 4; c.strokeStyle = frame;
@@ -348,6 +461,15 @@
     c.strokeStyle = '#c47a00'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + w / 2 - 26, y - 56); c.lineTo(x + w / 2 + 26, y - 4); c.moveTo(x + w / 2 + 26, y - 56); c.lineTo(x + w / 2 - 26, y - 4); c.stroke();
     // window
     circ(c, x + w / 2, y - h - 14, 10); fs(c, '#8fe0ff', 3);
+  };
+  // The break room sign on the warehouse (level 1-3), with a steaming cup.
+  A.breakSign = function (c, x, y, level, t) {
+    rr(c, x - 38, y - 15, 76, 30, 10); fs(c, '#fff', 3);
+    c.font = '20px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText('\u2615', x - 20, y + 1);
+    for (var i = 0; i < 3; i++) A.star4(c, x + 2 + i * 12, y, 5.5, i < level ? '#ffd21f' : '#e4dcef');
+    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 3; c.lineCap = 'round';
+    for (var k = 0; k < 2; k++) { var ph = (t * 0.8 + k * 0.5) % 1; c.globalAlpha = 1 - ph; c.beginPath(); c.moveTo(x - 22 + k * 6, y - 16 - ph * 18); c.quadraticCurveTo(x - 28 + k * 6, y - 24 - ph * 18, x - 22 + k * 6, y - 32 - ph * 18); c.stroke(); }
+    c.globalAlpha = 1;
   };
   // The market truck, ground at y, facing left; bed fill 0..1.
   A.truck = function (c, x, y, fill, ore, t, bounce) {

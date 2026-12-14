@@ -1,8 +1,8 @@
 /*
  * Motherlode sound: all made in code with Web Audio, nothing downloaded.
  *   MLAudio.start()            after the first tap or key (browsers block sound before that)
- *   MLAudio.set(sfx, music)    volumes 0..1
- *   MLAudio.play(name, x)      pick, chunk, coin, cash, buy, big, milestone, goal, trophy, hire, build, power, whoosh,
+ *   MLAudio.set(sfx, music)    volumes 0..1;  MLAudio.suspend(true/false) mutes everything (while an ad plays)
+ *   MLAudio.play(name, x)      pick, chunk, coin, cash, buy, big, milestone, goal, trophy, hire, build, power, whoosh, wake, whistle, yawn,
  *                              click, error, welcome; x (0..1) nudges the pitch so repeats don't sound the same
  * Music: a bouncy loop of marimba-like plucks on a major pentatonic scale over a soft bass, quiet under the effects.
  */
@@ -17,7 +17,11 @@
     sfxBus.gain.setTargetAtTime(curve(sfx), ctx.currentTime, 0.05);
     musBus.gain.setTargetAtTime(curve(music) * 0.45, ctx.currentTime, 0.2);
   };
+  // A rewarded ad (tycoon-ads.js) mutes everything while it plays: suspend(true), then suspend(false).
+  var held = false;
+  A.suspend = function (on) { held = !!on; if (!ctx) return; try { if (held) ctx.suspend(); else ctx.resume(); } catch (e) {} };
   A.start = function () {
+    if (held) return;
     if (started) { if (ctx && ctx.state === 'suspended') ctx.resume(); return; }
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { ctx = new AC(); } catch (e) { return; }
@@ -71,6 +75,9 @@
       case 'power': tone('sawtooth', 300, now, 0.35, 0.1, null, 1200); tone('square', hz(19), now + 0.25, 0.25, 0.06); break;
       case 'whoosh': noise(now, 0.3, 0.2, 900 + x * 600, 0.7); break;
       case 'click': tone('triangle', 900, now, 0.04, 0.12); break;
+      case 'wake': [7, 12, 19].forEach(function (s, i) { tone('triangle', hz(s), now + i * 0.06, 0.22, 0.18); tone('sine', hz(s + 12), now + i * 0.06, 0.3, 0.06); }); tone('square', hz(24), now + 0.2, 0.18, 0.05); break;
+      case 'whistle': tone('sine', 2100, now, 0.12, 0.08, null, 2500); tone('sine', 2300, now + 0.14, 0.18, 0.08, null, 1900); break;
+      case 'yawn': tone('sine', 420, now, 0.5, 0.08, null, 220); break;
       case 'error': tone('square', 220, now, 0.12, 0.08); tone('square', 180, now + 0.1, 0.16, 0.08); break;
       case 'welcome': [0, 4, 7, 11, 12, 16, 19, 24].forEach(function (s, i) { tone('triangle', hz(s), now + i * 0.06, 0.25, 0.14); }); break;
     }

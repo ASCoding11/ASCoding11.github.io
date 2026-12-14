@@ -6,14 +6,20 @@
  *   core.on(fn)                                       fn(event) for the screen's juice: {k:'dump'|'load'|'unload'|'sale'|...}
  *
  * THE CHAIN (per mine; every open mine runs at once and shares one cash pile). Amounts are dollars of ore.
- *   Shaft i: miners walk to the rock, dig, walk back and drop rate*2 s of ore in the crate (a 2 s trip at normal speed).
+ *   Shaft i: miners walk to the rock, dig, walk back and drop rate*1.7 s of ore in the crate (a 1.7 s trip at normal speed).
  *            Without a manager (or the Auto-Run pass) a trip only starts when the shaft is tapped (one more can be queued).
  *            Every tap also chips a nugget (D.SHAFT.nugget seconds of output, at least $1) that is sold on the spot.
- *   Lift:    always running (the starting crew): goes down stopping at each crate with ore until the cage is full, comes
- *            up and tips the load on the pile; waits at the top while the pile is full.
- *   Yard:    1-6 workers take loads from the pile to the market truck and sell them there: cash += load * saleMult().
- *   Ore is conserved: every dollar mined is in a crate, the cage, the pile, a worker's arms or sold (test.js checks it).
- *   A lift or warehouse boss adds +50% load; any manager has a power (double speed 30 s, rest 3 min).
+ *   Lift:    goes down stopping at each crate with ore until the cage is full, comes up and tips the load on the pile;
+ *            waits at the top while the pile is full. Without its manager (the operator) it makes one trip per tap.
+ *   Yard:    the minecart (1-6 wagons) runs on rails from the pile to the market truck and sells its load there:
+ *            cash += load * saleMult(). Without its manager (the driver) it makes one run per tap.
+ *   Ore is conserved: every dollar mined is in a crate, the cage, the pile, the minecart or sold (test.js checks it).
+ *   Any manager has a power (double speed 30 s, rest 3 min). The Auto-Run pass runs every part without managers.
+ *
+ * HELPERS (all bought, see D.HELP): the Foreman buys upgrades, the Supervisor wakes slackers, the Power Planner fires
+ * powers, a break room per mine makes slacking rarer. SLACKING: a part that runs on its own (a managed shaft, the lift
+ * operator, the minecart driver) sits down now and then while you play (D.SLACK) until tapped; never with Auto-Run,
+ * and never in away earnings or skipTime (they use the steady rate).
  *
  * MONEY. saleMult = (1 + 0.1 * stars) * (1 + 0.02 * trophies) * (2 with 2x Profits) * boosts. Stars come from cashing
  * in (prestige: Tycoon.prestige(run earnings)), which resets the mines and keeps stars, trophies, goals and boosts.
@@ -23,8 +29,9 @@
  * time with every shaft running), grant(cash, why) (not counted toward stars), skipTime(seconds) (pays what the
  * managed chain makes in that time), redeem(id, fn) / redeemed (each id applied once; the last 200 kept in the save).
  *
- * OFFLINE: offline(now) pays the managed chain's steady rate for the time away (Tycoon.away, 24 h cap, 48 h with Idle
- * Pro) at 50% (100% with Idle Pro), once: it moves lastSeen to now.
+ * OFFLINE: offline(now) pays the managed chain's steady rate for the time away (Tycoon.away, 3 h cap, 6 h with Idle
+ * Pro) at 50% (100% with Idle Pro), once: it moves lastSeen to now. Only parts with a manager count (a shaft, the lift and
+ * the minecart all need one for a mine to earn while you're away), or every part with Auto-Run.
  */
 (function (root) {
   'use strict';
@@ -32,24 +39,40 @@
   var D = root.MLData || (typeof require === 'function' ? require('./data.js') : null);
   var PERKS = ['x2', 'auto', 'speed', 'storage', 'offline', 'lift'];
   var TRIP = 2 * D.SHAFT.walk + D.SHAFT.dig;
-  var NW = D.YARD.workers.length;
 
   function num(v, d) { return (typeof v === 'number' && isFinite(v)) ? v : (d || 0); }
   function pos(v) { v = num(v); return v > 0 ? v : 0; }
   function int(v, lo, hi, d) { v = Math.floor(num(v, d)); return Math.max(lo, Math.min(hi, v)); }
 
-  function newShaft() { return { L: 1, bin: 0, ph: 'idle', t: 0, load: 0, q: 0, mgr: false, ab: 0, cd: 0, burst: 0, tok: D.SHAFT.nuggetPerSec }; }
-  function newLift() { return { L: 1, y: 0, ph: 'idle', t: 0, cargo: 0, stop: 0, tgt: 0, boss: false, ab: 0, cd: 0, burst: 0 }; }
-  function newWorker() { return { ph: 'idle', t: 0, carry: 0 }; }
-  function newYard() { var w = []; for (var i = 0; i < NW; i++) w.push(newWorker()); return { L: 1, pile: 0, w: w, gap: 0, boss: false, ab: 0, cd: 0, burst: 0 }; }
-  function newMine(open) { return { open: !!open, shafts: open ? [newShaft()] : [], lift: newLift(), yard: newYard() }; }
+  // slk: seconds of slacking left (0 = working); nsk: seconds of play until the next slack (-1 = not set yet); sw: how
+  // long the current slack has lasted; sk: what they do (0 nap, 1 phone, 2 coffee in a break room). Not kept in saves.
+  function newShaft() { return { L: 1, bin: 0, ph: 'idle', t: 0, load: 0, q: 0, mgr: false, ab: 0, cd: 0, burst: 0, tok: D.SHAFT.nuggetPerSec, slk: 0, nsk: -1, sw: 0, sk: 0 }; }
+  // q: trips asked for by taps (at most 1 waiting), for a lift or minecart without its manager.
+  function newLift() { return { L: 1, y: 0, ph: 'idle', t: 0, cargo: 0, stop: 0, tgt: 0, q: 0, boss: false, ab: 0, cd: 0, burst: 0, slk: 0, nsk: -1, sw: 0, sk: 0 }; }
+  // The minecart: ph idle | load | go | sell | back; t: seconds (at speed 1) left in the phase; carry: ore on board.
+  function newYard() { return { L: 1, pile: 0, ph: 'idle', t: 0, carry: 0, q: 0, boss: false, ab: 0, cd: 0, burst: 0, slk: 0, nsk: -1, sw: 0, sk: 0 }; }
+  function newMine(open) { return { open: !!open, shafts: open ? [newShaft()] : [], lift: newLift(), yard: newYard(), brk: 0 }; }
+  var MODES = ['half', 'all', 'save'];
   function fresh() {
     return {
-      v: 1, cash: 0, stars: 0, runEarn: 0, totalEarn: 0, cur: 0,
+      v: 2, cash: 0, stars: 0, runEarn: 0, totalEarn: 0, cur: 0,
       mines: D.MINES.map(function (_, m) { return newMine(m === 0); }),
-      goal: 0, troph: {}, stats: { taps: 0, sold: 0, abil: 0, prest: 0, hired: 0, mined: 0, nug: 0 },
+      goal: 0, gid: '', troph: {}, stats: { taps: 0, sold: 0, abil: 0, prest: 0, hired: 0, mined: 0, nug: 0, wakes: 0, autoWakes: 0, slacks: 0, foreBuys: 0 },
+      fore: { L: 0, on: true, mode: 'half' }, sup: 0, plan: { L: 0, on: true },
       boosts: [], redeemed: [], lastSeen: 0, set: {}
     };
+  }
+
+  // Goals are saved by index and id (gid). Old saves (no gid) used OLD_GOALS, so their index is mapped through the id.
+  var OLD_GOALS = ['tap', 'sell', 'up1', 'lv5', 'mgr', 'lift', 'yard', 'lv10', 's2', 'mgr2', 'e5k', 's3', 'abil', 'l25', 's4', 'e1m', 's5', 'mine2', 'star'];
+  function goalIndex(o) {
+    var ids = D.GOALS.map(function (g) { return g.id; });
+    var at = typeof o.gid === 'string' && o.gid ? ids.indexOf(o.gid) : -1;
+    if (at >= 0) return at;
+    var g = int(o.goal, 0, 1e6, 0);
+    if (typeof o.gid === 'string') return o.gid ? g : Math.max(g, D.GOALS.length);   // '' = past the list
+    if (g >= OLD_GOALS.length) return D.GOALS.length + (g - OLD_GOALS.length);
+    return Math.max(0, ids.indexOf(OLD_GOALS[g]));
   }
 
   // A saved object from anywhere (localStorage, an import code) made safe: wrong types become defaults, numbers are
@@ -59,7 +82,7 @@
     if (!o || typeof o !== 'object') return S;
     S.cash = pos(o.cash); S.stars = int(o.stars, 0, 1e9, 0); S.runEarn = pos(o.runEarn); S.totalEarn = Math.max(pos(o.totalEarn), S.runEarn);
     S.cur = int(o.cur, 0, D.MINES.length - 1, 0);
-    S.goal = int(o.goal, 0, 1e6, 0);
+    S.goal = goalIndex(o);
     S.lastSeen = pos(o.lastSeen);
     if (o.troph && typeof o.troph === 'object') D.TROPHIES.forEach(function (t) { if (o.troph[t.id]) S.troph[t.id] = 1; });
     if (o.stats && typeof o.stats === 'object') for (var k in S.stats) S.stats[k] = pos(o.stats[k]);
@@ -67,6 +90,10 @@
       .slice(0, 8).map(function (b) { return { id: b.id.slice(0, 24), m: Math.min(10, pos(b.m)), t: Math.min(7 * 86400, pos(b.t)) }; });
     if (Array.isArray(o.redeemed)) S.redeemed = o.redeemed.filter(function (x) { return typeof x === 'string'; }).slice(-200);
     if (o.set && typeof o.set === 'object') S.set = JSON.parse(JSON.stringify(o.set));
+    var H = D.HELP;
+    if (o.fore && typeof o.fore === 'object') { S.fore.L = int(o.fore.L, 0, H.fore.max, 0); S.fore.on = o.fore.on !== false; S.fore.mode = MODES.indexOf(o.fore.mode) >= 0 ? o.fore.mode : 'half'; }
+    S.sup = int(o.sup, 0, H.sup.max, 0);
+    if (o.plan && typeof o.plan === 'object') { S.plan.L = int(o.plan.L, 0, H.plan.max, 0); S.plan.on = o.plan.on !== false; }
     if (Array.isArray(o.mines)) D.MINES.forEach(function (MD, m) {
       var a = o.mines[m]; if (!a || typeof a !== 'object') return;
       var M = S.mines[m];
@@ -78,17 +105,26 @@
         return s;                                 // a trip in progress is dropped (it had not dug anything yet)
       });
       if (!M.shafts.length) M.shafts.push(newShaft());
+      M.brk = int(a.brk, 0, D.HELP.brk.max, 0);
       var l = a.lift || {}; M.lift.L = int(l.L, 1, D.MAXL, 1); M.lift.boss = !!l.boss; M.lift.ab = Math.min(D.ABILITY.sec, pos(l.ab)); M.lift.cd = Math.min(D.ABILITY.cd + D.ABILITY.sec, pos(l.cd));
       M.lift.cargo = pos(l.cargo);                // the cage comes back to the top with what it held
       var y = a.yard || {}; M.yard.L = int(y.L, 1, D.MAXL, 1); M.yard.boss = !!y.boss; M.yard.ab = Math.min(D.ABILITY.sec, pos(y.ab)); M.yard.cd = Math.min(D.ABILITY.cd + D.ABILITY.sec, pos(y.cd));
-      var carried = 0; if (Array.isArray(y.w)) y.w.forEach(function (w) { if (w && typeof w === 'object') carried += pos(w.carry); });
-      M.yard.pile = pos(y.pile) + carried;        // workers' loads go back on the pile
+      var carried = pos(y.carry); if (Array.isArray(y.w)) y.w.forEach(function (w) { if (w && typeof w === 'object') carried += pos(w.carry); });
+      M.yard.pile = pos(y.pile) + carried;        // what the minecart (or, in v1 saves, the carriers) held goes back on the pile
+      // v1 saves ran the lift and the warehouse for free; a mine that already had a shaft manager keeps them running.
+      if (!(o.v >= 2) && M.shafts.some(function (s) { return s.mgr; })) { M.lift.boss = true; M.yard.boss = true; }
     });
+    S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
     return S;
   }
 
-  function create(saved) {
+  // opts: { random: fn() → [0,1) (default Math.random), slack: false to switch slacking off (used by some tests) }
+  function create(saved, opts) {
+    opts = opts || {};
     var S = sanitize(saved);
+    var rnd = typeof opts.random === 'function' ? opts.random : Math.random;
+    var slackOn = opts.slack !== false;
+    var foreT = 0, planT = 0;
     var perks = {}; PERKS.forEach(function (k) { perks[k] = false; });
     var subs = [];
     var ring = [], ringT = 0, ringAcc = 0;        // income in the last 10 seconds, for the "$/s" on the counter
@@ -103,30 +139,43 @@
     function passed(L) { return T.passed(L, D.MS); }
     function rate(m, i, L) { return MD(m).mult * D.SHAFT.P0 * Math.pow(D.SHAFT.PG, i) * L * Math.pow(2, passed(L)); }
     function miners(L) { return T.passed(L, D.SHAFT.miners); }
-    function workers(L) { return T.passed(L, D.YARD.workers); }
+    function wagons(L) { return T.passed(L, D.YARD.wagons); }
     function shaftSpd(s) { return (perks.speed ? 1.5 : 1) * (s.ab > 0 ? D.ABILITY.mult : 1) * (s.burst > 0 ? D.TAPBURST.mult : 1); }
     function crateCap(m, i) { var s = S.mines[m].shafts[i]; return rate(m, i, s.L) * D.SHAFT.crateSec * (perks.storage ? 2 : 1); }
-    function liftCap(m) { var l = S.mines[m].lift; return MD(m).mult * D.LIFT.cap0 * Math.pow(D.LIFT.capG, l.L - 1) * Math.pow(D.LIFT.msMult, passed(l.L)) * (l.boss ? D.BOSS.mult : 1) * (perks.lift ? 2 : 1); }
-    function liftBaseSpd(L) { return Math.min(D.LIFT.spdMax, 1 + D.LIFT.spdPerL * (L - 1)); }
+    function liftCapAt(m, L) { return MD(m).mult * D.LIFT.cap0 * Math.pow(D.LIFT.capG, L - 1) * Math.pow(D.LIFT.msMult, passed(L)) * (perks.lift ? 2 : 1); }
+    function liftCap(m) { return liftCapAt(m, S.mines[m].lift.L); }
+    function liftBaseSpd(L) { return Math.min(D.LIFT.spdMax, D.LIFT.spd0 * Math.pow(D.LIFT.spdG, L - 1)); }
     function liftSpd(m) { var l = S.mines[m].lift; return liftBaseSpd(l.L) * (perks.speed ? 1.5 : 1) * (l.ab > 0 ? D.ABILITY.mult : 1) * (l.burst > 0 ? D.TAPBURST.mult : 1); }
-    function wCap(m) { var y = S.mines[m].yard; return MD(m).mult * D.YARD.cap0 * Math.pow(D.YARD.capG, y.L - 1) * Math.pow(D.YARD.msMult, passed(y.L)) * (y.boss ? D.BOSS.mult : 1); }
-    function yardSpd(m) { var y = S.mines[m].yard; return (perks.speed ? 1.5 : 1) * (y.ab > 0 ? D.ABILITY.mult : 1) * (y.burst > 0 ? D.TAPBURST.mult : 1); }
-    function yardRate(m, spd) { var y = S.mines[m].yard; return workers(y.L) * wCap(m) * spd / (2 * D.YARD.walk + 2 * D.YARD.load); }
+    function wCapAt(m, L) { return MD(m).mult * D.YARD.cap0 * Math.pow(D.YARD.capG, L - 1) * Math.pow(D.YARD.msMult, passed(L)); }
+    function wCap(m) { return wCapAt(m, S.mines[m].yard.L); }                 // one wagon's load
+    function cartCapAt(m, L) { return wCapAt(m, L) * wagons(L); }
+    function cartCap(m) { return cartCapAt(m, S.mines[m].yard.L); }            // the whole train's load
+    function cartBaseSpd(L) { return Math.min(D.YARD.spdMax, D.YARD.spd0 * Math.pow(D.YARD.spdG, L - 1)); }
+    function yardSpd(m) { var y = S.mines[m].yard; return cartBaseSpd(y.L) * (perks.speed ? 1.5 : 1) * (y.ab > 0 ? D.ABILITY.mult : 1) * (y.burst > 0 ? D.TAPBURST.mult : 1); }
+    function cartRateAt(m, L, sp) { return cartCapAt(m, L) * cartBaseSpd(L) * sp / (2 * D.YARD.run + 2 * D.YARD.load); }
+    function yardRate(m, sp) { return cartRateAt(m, S.mines[m].yard.L, sp); }
+    // A lift round trip to shaft `deep` with `stops` loading stops, in seconds at its base speed for level L.
+    function liftRateAt(m, L, deep, stops, sp) { var trip = (2 * deep * D.LIFT.row + (stops + 1) * D.LIFT.load) / (liftBaseSpd(L) * sp); return liftCapAt(m, L) / trip; }
     function pileCap(m) { return Math.max(D.YARD.pileMin * MD(m).mult, yardRate(m, 1) * D.YARD.pileSec) * (perks.storage ? 2 : 1); }
     function isAuto(s) { return perks.auto || s.mgr; }
+    function liftAuto(m) { return perks.auto || S.mines[m].lift.boss; }
+    function yardAuto(m) { return perks.auto || S.mines[m].yard.boss; }
     function trophies() { var n = 0; for (var k in S.troph) if (S.troph[k]) n++; return n; }
     function boostMult() { var x = 1; S.boosts.forEach(function (b) { if (b.t > 0) x *= b.m; }); return x; }
     function saleMult() { return (1 + D.STAR.bonus * S.stars) * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * boostMult(); }
 
-    // Steady rate of one mine's chain, $ of ore a second before saleMult. all: count every shaft as running.
+    // Steady rate of one mine's chain, $ of ore a second before saleMult. all: count every part as running (as if it
+    // had a manager); otherwise only parts with a manager (or everything with Auto-Run) count.
     function flowOf(m, all) {
       var M = S.mines[m]; if (!M.open) return { shafts: 0, lift: 0, yard: 0, rate: 0, neck: '' };
       var sh = 0, deep = 0, stops = 0, sp = perks.speed ? 1.5 : 1;
-      M.shafts.forEach(function (s, i) { if (all || isAuto(s)) { sh += rate(m, i, s.L) * sp; deep = i + 1; stops++; } });
+      M.shafts.forEach(function (s, i) {
+        if (all || isAuto(s)) { sh += rate(m, i, s.L) * sp; deep = i + 1; stops++; }
+      });
       var lift = 0;
-      if (stops) { var trip = (2 * deep * D.LIFT.row + (stops + 1) * D.LIFT.load) / (liftBaseSpd(M.lift.L) * sp); lift = liftCap(m) / trip; }
-      var yard = yardRate(m, sp);
-      var r = Math.min(sh, lift || Infinity, yard);
+      if (stops && (all || liftAuto(m))) lift = liftRateAt(m, M.lift.L, deep, stops, sp);
+      var yard = all || yardAuto(m) ? yardRate(m, sp) : 0;
+      var r = Math.min(sh, lift, yard);
       if (!stops) r = 0;
       var neck = !stops ? '' : r === sh ? 'shafts' : r === lift ? 'lift' : 'yard';
       return { shafts: sh, lift: lift, yard: yard, rate: r, neck: neck };
@@ -140,6 +189,85 @@
       return cash;
     }
 
+    // ---------------------------------------------------------------- slacking
+    // u: a shaft, the lift or the minecart. can: they run on their own right now. boss: their part has a manager.
+    function slackLen(m) { var M = S.mines[m]; return M.brk ? D.HELP.brk.dur[M.brk - 1] : D.SLACK.dur; }
+    function arm(u, m, boss) {
+      var M = S.mines[m], k = (boss ? D.SLACK.mgr : 1) * (M.brk ? D.HELP.brk.mult[M.brk - 1] : 1);
+      u.nsk = (D.SLACK.min + rnd() * (D.SLACK.max - D.SLACK.min)) * k;
+    }
+    function slackTick(u, dt, m, kind, i, w, can, boss) {
+      if (!slackOn || perks.auto) { if (u.slk > 0) { u.slk = 0; arm(u, m, boss); } return false; }
+      if (u.slk > 0) {
+        u.slk -= dt; u.sw += dt;
+        if (S.sup > 0 && u.sw >= D.HELP.sup.delay[S.sup - 1]) { wake(m, kind, i, w, true); return false; }
+        if (u.slk <= 0) { u.slk = 0; arm(u, m, boss); emit({ k: 'slackEnd', m: m, kind: kind, i: i, w: w }); return false; }
+        return true;
+      }
+      if (!can) return false;
+      if (u.nsk < 0) { arm(u, m, boss); u.nsk = Math.max(u.nsk, D.SLACK.first); }
+      u.nsk -= dt;
+      if (u.nsk > 0) return false;
+      u.slk = slackLen(m); u.sw = 0; u.sk = S.mines[m].brk ? 2 : (rnd() < 0.5 ? 0 : 1);
+      S.stats.slacks++;
+      emit({ k: 'slack', m: m, kind: kind, i: i, w: w, sk: u.sk, first: S.stats.slacks === 1 });
+      return true;
+    }
+    function unit(m, kind, i, w) { var M = S.mines[m]; if (!M || !M.open) return null; return kind === 'shaft' ? M.shafts[i] || null : kind === 'lift' ? M.lift : kind === 'yard' ? M.yard : null; }
+    function wake(m, kind, i, w, auto) {
+      var u = unit(m, kind, i, w); if (!u || !(u.slk > 0)) return false;
+      var M = S.mines[m], boss = kind === 'shaft' ? u.mgr : kind === 'lift' ? M.lift.boss : M.yard.boss;
+      u.slk = 0; u.sw = 0; arm(u, m, boss);
+      u.burst = Math.max(u.burst, D.SLACK.wakeBurst);
+      if (auto) S.stats.autoWakes++; else S.stats.wakes++;
+      emit({ k: 'wake', m: m, kind: kind, i: i, w: w, auto: !!auto });
+      return true;
+    }
+    core.wake = function (m, kind, i, w) { return wake(m, kind, i || 0, w == null ? -1 : w, false); };
+    // Everyone sitting down in mine m: [{ kind, i, w, left, sk }].
+    core.slackers = function (m) {
+      var M = S.mines[m], out = []; if (!M || !M.open) return out;
+      M.shafts.forEach(function (s, i) { if (s.slk > 0) out.push({ kind: 'shaft', i: i, w: -1, left: s.slk, sk: s.sk }); });
+      if (M.lift.slk > 0) out.push({ kind: 'lift', i: 0, w: -1, left: M.lift.slk, sk: M.lift.sk });
+      if (M.yard.slk > 0) out.push({ kind: 'yard', i: 0, w: -1, left: M.yard.slk, sk: M.yard.sk });
+      return out;
+    };
+    // Make someone sit down now (dev tools and tests).
+    core.forceSlack = function (m, kind, i) { var u = unit(m, kind, i || 0, -1); if (!u || u.slk > 0) return false; u.nsk = 1e-9; u.sk = S.mines[m].brk ? 2 : 0; return true; };
+
+    // ---------------------------------------------------------------- the foreman and the power planner
+    function budgetOk(cost, m) {
+      var mode = S.fore.mode;
+      if (mode === 'all') return cost <= S.cash;
+      if (mode === 'save') { var res = core.buildCost(m); if (!res) for (var k = 0; k < S.mines.length; k++) if (!S.mines[k].open) { res = MD(k).cost; break; } return cost <= S.cash - res; }
+      return cost <= S.cash * 0.5;
+    }
+    function foremanAct() {
+      var order = [S.cur]; S.mines.forEach(function (M, m) { if (m !== S.cur && M.open) order.push(m); });
+      var left = D.HELP.fore.buys[S.fore.L - 1];
+      for (var o = 0; o < order.length && left > 0; o++) {
+        var m = order[o], M = S.mines[m]; if (!M.open) continue;
+        var last = null, n = 0;
+        while (left > 0) {
+          var f = flowOf(m, true);
+          var opts = f.neck === 'lift' || f.neck === 'yard' ? [[f.neck, 0]] : M.shafts.map(function (s, i) { return ['shaft', i]; });
+          var best = null, bc = Infinity;
+          opts.forEach(function (x) { var inf = core.upInfo(m, x[0], x[1], 1); if (inf && inf.n && inf.cost < bc) { bc = inf.cost; best = x; } });
+          if (!best || !budgetOk(bc, m) || !core.buyUp(m, best[0], best[1], 1)) break;
+          left--; n++; last = best; S.stats.foreBuys++;
+        }
+        if (n) { emit({ k: 'foreman', m: m, kind: last[0], i: last[1], n: n }); return; }
+      }
+    }
+    function plannerAct() {
+      S.mines.forEach(function (M, m) {
+        if (!M.open) return;
+        M.shafts.forEach(function (s, i) { if (s.mgr && s.cd <= 0) core.ability(m, 'shaft', i); });
+        if (M.lift.boss && M.lift.cd <= 0) core.ability(m, 'lift');
+        if (M.yard.boss && M.yard.cd <= 0) core.ability(m, 'yard');
+      });
+    }
+
     // ---------------------------------------------------------------- the step
     function stepShaft(m, i, dt) {
       var s = S.mines[m].shafts[i];
@@ -147,6 +275,7 @@
       if (s.ab > 0) s.ab = Math.max(0, s.ab - dt);
       if (s.cd > 0) s.cd = Math.max(0, s.cd - dt);
       if (s.burst > 0) s.burst = Math.max(0, s.burst - dt);
+      if (slackTick(s, dt, m, 'shaft', i, -1, isAuto(s), s.mgr)) return;   // sitting down: everything waits
       var sp = shaftSpd(s);
       if (s.ph === 'idle') {
         if (s.bin < crateCap(m, i) && (isAuto(s) || s.q > 0)) { if (!isAuto(s)) s.q--; s.ph = 'go'; s.t = D.SHAFT.walk; }
@@ -168,11 +297,13 @@
       if (l.ab > 0) l.ab = Math.max(0, l.ab - dt);
       if (l.cd > 0) l.cd = Math.max(0, l.cd - dt);
       if (l.burst > 0) l.burst = Math.max(0, l.burst - dt);
+      var auto = liftAuto(m);
+      if (slackTick(l, dt, m, 'lift', 0, -1, auto, l.boss)) return;
       var sp = liftSpd(m), v = sp / D.LIFT.row;
       if (l.ph === 'idle') {
         if (l.cargo > 0) { l.ph = 'unload'; l.t = D.LIFT.load; return; }
         var st = nextStop(M, 0);
-        if (st && M.yard.pile < pileCap(m)) { l.ph = 'down'; l.tgt = st; }
+        if (st && M.yard.pile < pileCap(m) && (auto || l.q > 0)) { if (!auto) l.q--; l.ph = 'down'; l.tgt = st; }
         return;
       }
       if (l.ph === 'down') { l.y = Math.min(l.tgt, l.y + v * dt); if (l.y >= l.tgt) { l.ph = 'load'; l.t = D.LIFT.load; l.stop = l.tgt; } return; }
@@ -201,28 +332,25 @@
       if (y.ab > 0) y.ab = Math.max(0, y.ab - dt);
       if (y.cd > 0) y.cd = Math.max(0, y.cd - dt);
       if (y.burst > 0) y.burst = Math.max(0, y.burst - dt);
-      if (y.gap > 0) y.gap -= dt;
-      var sp = yardSpd(m), n = workers(y.L), cap = wCap(m);
-      for (var k = 0; k < NW; k++) {
-        var w = y.w[k];
-        if (w.ph === 'idle') {
-          if (k < n && y.pile > 0 && y.gap <= 0) { w.ph = 'pick'; w.t = D.YARD.load; y.gap = 0.3 / sp; }
-          continue;
-        }
-        w.t -= dt * sp;
-        if (w.t > 0) continue;
-        if (w.ph === 'pick') {
-          var take = Math.min(y.pile, cap); y.pile -= take; if (y.pile < 1e-9 * cap) { take += y.pile; y.pile = 0; }
-          w.carry = take;
-          if (take > 0) { w.ph = 'go'; w.t += D.YARD.walk; } else { w.ph = 'idle'; w.t = 0; }
-        } else if (w.ph === 'go') { w.ph = 'sell'; w.t += D.YARD.load; }
-        else if (w.ph === 'sell') {
-          var amt = w.carry; w.carry = 0; S.stats.sold += amt;
-          var got = earn(amt * saleMult(), m, 'sale');
-          emit({ k: 'sale', m: m, w: k, amt: amt, cash: got });
-          w.ph = 'back'; w.t += D.YARD.walk;
-        } else if (w.ph === 'back') { w.ph = 'idle'; w.t = 0; }
+      var auto = yardAuto(m);
+      if (slackTick(y, dt, m, 'yard', 0, -1, auto, y.boss)) return;
+      if (y.ph === 'idle') {
+        if (y.pile > 0 && (auto || y.q > 0)) { if (!auto) y.q--; y.ph = 'load'; y.t = D.YARD.load; }
+        return;
       }
+      y.t -= dt * yardSpd(m);
+      if (y.t > 0) return;
+      if (y.ph === 'load') {
+        var cap = cartCap(m), take = Math.min(y.pile, cap); y.pile -= take; if (y.pile < 1e-9 * cap) { take += y.pile; y.pile = 0; }
+        y.carry = take;
+        if (take > 0) { y.ph = 'go'; y.t += D.YARD.run; emit({ k: 'cart', m: m, amt: take }); } else { y.ph = 'idle'; y.t = 0; }
+      } else if (y.ph === 'go') { y.ph = 'sell'; y.t += D.YARD.load; }
+      else if (y.ph === 'sell') {
+        var amt = y.carry; y.carry = 0; S.stats.sold += amt;
+        var got = earn(amt * saleMult(), m, 'sale');
+        emit({ k: 'sale', m: m, amt: amt, cash: got });
+        y.ph = 'back'; y.t += D.YARD.run;
+      } else if (y.ph === 'back') { y.ph = 'idle'; y.t = 0; }
     }
     function step(dt) {
       dt = dt || D.STEP;
@@ -231,6 +359,8 @@
         for (var i = 0; i < M.shafts.length; i++) stepShaft(m, i, dt);
         stepLift(m, dt); stepYard(m, dt);
       }
+      if (S.fore.L > 0 && S.fore.on) { foreT += dt; if (foreT >= D.HELP.fore.every[S.fore.L - 1]) { foreT = 0; foremanAct(); } }
+      if (S.plan.L > 0 && S.plan.on) { planT += dt; if (planT >= 0.5) { planT = 0; plannerAct(); } }
       for (var b = S.boosts.length - 1; b >= 0; b--) { S.boosts[b].t -= dt; if (S.boosts[b].t <= 0) { var gone = S.boosts.splice(b, 1)[0]; emit({ k: 'boostEnd', id: gone.id }); } }
       ringT += dt;
       if (ringT >= 1) { ring.push(ringAcc); ringAcc = 0; ringT -= 1; if (ring.length > 10) ring.shift(); }
@@ -246,6 +376,7 @@
       var M = S.mines[m]; if (!M || !M.open || !M.shafts[i]) return 0;
       var s = M.shafts[i];
       S.stats.taps++;
+      if (s.slk > 0) { wake(m, 'shaft', i, -1, false); return 0; }
       s.burst = 1;
       if (!isAuto(s)) { if (s.ph === 'idle' && s.q < 1) s.q = 1; else if (s.q < 1) s.q = 1; }
       var got = 0;
@@ -258,8 +389,20 @@
       }
       return got;
     };
-    core.tapLift = function (m) { var M = S.mines[m]; if (!M || !M.open) return; M.lift.burst = D.TAPBURST.sec; S.stats.taps++; };
-    core.tapYard = function (m) { var M = S.mines[m]; if (!M || !M.open) return; M.yard.burst = D.TAPBURST.sec; S.stats.taps++; };
+    // Tapping the lift or the minecart wakes whoever is slacking there ('wake'). Without its manager a tap sends it on
+    // one trip ('send'; one more can be queued while it runs); a moving one is also hurried ('hurry').
+    function tapMover(m, kind) {
+      var M = S.mines[m]; if (!M || !M.open) return '';
+      var d = kind === 'lift' ? M.lift : M.yard, auto = kind === 'lift' ? liftAuto(m) : yardAuto(m);
+      S.stats.taps++;
+      if (d.slk > 0) { wake(m, kind, 0, -1, false); return 'wake'; }
+      var res = d.ph === 'idle' ? 'send' : 'hurry';
+      if (!auto && d.q < 1) d.q = 1;
+      if (d.ph !== 'idle') d.burst = Math.max(d.burst, D.TAPBURST.sec);
+      return auto && res === 'send' ? 'hurry' : res;
+    }
+    core.tapLift = function (m) { return tapMover(m, 'lift'); };
+    core.tapYard = function (m) { return tapMover(m, 'yard'); };
 
     // ---------------------------------------------------------------- buying
     function c0(m, kind, i) {
@@ -309,6 +452,37 @@
       emit({ k: 'ability', m: m, kind: kind, i: i });
       return true;
     };
+    // ---------------------------------------------------------------- helpers (all bought; each level costs more)
+    // type: 'fore', 'sup', 'plan', 'brk' (m). helpLevel: 0 = not hired. helpCost: the next level's price (0 at the top).
+    core.helpLevel = function (type, m, i) {
+      var M = S.mines[m];
+      if (type === 'brk') return M ? M.brk : 0;
+      if (type === 'fore') return S.fore.L;
+      if (type === 'sup') return S.sup;
+      if (type === 'plan') return S.plan.L;
+      return 0;
+    };
+    core.helpCost = function (type, m, i) {
+      var H = D.HELP[type]; if (!H) return 0;
+      var L = core.helpLevel(type, m, i); if (L >= H.max) return 0;
+      var M = S.mines[m];
+      if (type === 'brk') { if (!M || !M.open) return 0; return T.cost(MD(m).mult * H.c0, H.g, L + 1); }
+      return T.cost(H.c0, H.g, L + 1);
+    };
+    core.buyHelp = function (type, m, i) {
+      var c = core.helpCost(type, m, i); if (!c || S.cash < c) return false;
+      S.cash -= c;
+      var M = S.mines[m], L;
+      if (type === 'brk') L = ++M.brk;
+      else if (type === 'fore') L = ++S.fore.L;
+      else if (type === 'sup') L = ++S.sup;
+      else if (type === 'plan') L = ++S.plan.L;
+      emit({ k: 'helper', type: type, m: m, i: i || 0, L: L, cost: c });
+      return true;
+    };
+    core.setForeman = function (o) { o = o || {}; if (o.on != null) S.fore.on = !!o.on; if (MODES.indexOf(o.mode) >= 0) S.fore.mode = o.mode; foreT = 0; return S.fore; };
+    core.setPlanner = function (on) { S.plan.on = !!on; return S.plan; };
+
     core.openMine = function (m) {
       var M = S.mines[m]; if (!M || M.open) return false;
       if (m > 0 && !S.mines[m - 1].open) return false;
@@ -340,6 +514,15 @@
         case 'abil': return S.stats.abil;
         case 'prest': return S.stats.prest;
         case 'mgrs': return S.stats.hired;
+        case 'wakes': return S.stats.wakes;
+        case 'wakesG': return perks.auto ? 1e9 : S.stats.wakes + S.stats.autoWakes;   // with Auto-Run nobody slacks, so the goal is done
+        case 'fore': return S.fore.L;
+        case 'sup': return S.sup;
+        case 'plan': return S.plan.L;
+        case 'brk': S.mines.forEach(function (M) { if (M.open) best = Math.max(best, M.brk); }); return best;
+        case 'lboss': S.mines.forEach(function (M) { if (M.open && M.lift.boss) best = 1; }); return perks.auto ? 1 : best;
+        case 'yboss': S.mines.forEach(function (M) { if (M.open && M.yard.boss) best = 1; }); return perks.auto ? 1 : best;
+        case 'fullcrew': S.mines.forEach(function (M) { if (M.open && M.lift.boss && M.yard.boss && M.shafts.length >= 3 && M.shafts.every(function (s) { return s.mgr; })) best = 1; }); return best;
         case 'mines': return S.mines.filter(function (M) { return M.open; }).length;
         case 'shafts': S.mines.forEach(function (M) { if (M.open) best = Math.max(best, M.shafts.length); }); return best;
         case 'shaftL': S.mines.forEach(function (M) { if (M.open && M.shafts[i]) best = Math.max(best, M.shafts[i].L); }); return best;
@@ -363,7 +546,7 @@
         var g = core.goal();
         if (count(g.kind, g.i) < g.n) return;
         var r = core.goalReward(g);
-        S.cash += r; S.goal++;
+        S.cash += r; S.goal++; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
         emit({ k: 'goal', g: g, cash: r });
       }
     }
@@ -375,9 +558,14 @@
     // ---------------------------------------------------------------- reading
     core.rate = function (m, i) { var s = S.mines[m].shafts[i]; return rate(m, i, s.L); };
     core.rateAt = rate;
-    core.miners = miners; core.workers = workers; core.passed = passed;
-    core.crateCap = crateCap; core.liftCap = liftCap; core.liftSpd = liftSpd; core.liftBaseSpd = liftBaseSpd; core.wCap = wCap; core.pileCap = pileCap;
+    core.miners = miners; core.wagons = wagons; core.passed = passed;
+    core.crateCap = crateCap; core.liftCap = liftCap; core.liftCapAt = liftCapAt; core.liftSpd = liftSpd; core.liftBaseSpd = liftBaseSpd;
+    core.wCap = wCap; core.cartCap = cartCap; core.cartCapAt = cartCapAt; core.cartBaseSpd = cartBaseSpd; core.yardSpd = yardSpd; core.pileCap = pileCap;
     core.yardRate = function (m) { return yardRate(m, perks.speed ? 1.5 : 1); };
+    core.liftAuto = liftAuto; core.yardAuto = yardAuto;
+    // Before/after numbers for the panel: what one more level (or n levels) of the lift or minecart gives.
+    core.liftStats = function (m, L) { L = L || S.mines[m].lift.L; return { L: L, spd: liftBaseSpd(L), cap: liftCapAt(m, L) }; };
+    core.cartStats = function (m, L) { L = L || S.mines[m].yard.L; return { L: L, spd: cartBaseSpd(L), cap: cartCapAt(m, L), wagons: wagons(L), rate: cartRateAt(m, L, 1) }; };
     core.flow = flowOf;
     core.isAuto = function (m, i) { var s = S.mines[m].shafts[i]; return !!s && isAuto(s); };
     core.saleMult = saleMult; core.boostMult = boostMult; core.trophies = trophies;
@@ -388,7 +576,7 @@
       var t = 0;
       S.mines.forEach(function (M) {
         M.shafts.forEach(function (s) { t += s.bin; });
-        t += M.lift.cargo + M.yard.pile; M.yard.w.forEach(function (w) { t += w.carry; });
+        t += M.lift.cargo + M.yard.pile + M.yard.carry;
       });
       return t;
     };
@@ -399,11 +587,12 @@
     core.offline = function (now) {
       var sec = T.away(S.lastSeen, now, core.offlineCap());
       S.lastSeen = now || S.lastSeen;
-      if (!(sec >= 60)) return { sec: 0, cash: 0 };
+      var cap = core.offlineCap();
+      if (!(sec >= 60)) return { sec: 0, cash: 0, cap: cap };
       var cash = core.idleRate() * sec * core.offlineEff();
       cash = earn(cash, -1, 'away');
-      emit({ k: 'away', sec: sec, cash: cash });
-      return { sec: sec, cash: cash };
+      emit({ k: 'away', sec: sec, cash: cash, cap: cap, capped: sec >= cap - 1 });
+      return { sec: sec, cash: cash, cap: cap, capped: sec >= cap - 1 };
     };
     core.touch = function (now) { S.lastSeen = now; };
     core.setPerks = function (p) { p = p || {}; PERKS.forEach(function (k) { perks[k] = !!p[k]; }); emit({ k: 'perks', perks: perks }); return perks; };
@@ -436,7 +625,7 @@
       return true;
     };
     Object.defineProperty(core, 'redeemed', { get: function () { return S.redeemed.slice(); } });
-    core.save = function () { return S; };
+    core.save = function () { S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : ''; return S; };
     return core;
   }
 

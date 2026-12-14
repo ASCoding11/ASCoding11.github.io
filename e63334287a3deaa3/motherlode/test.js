@@ -7,14 +7,15 @@ const MLCore = require('./js/core.js');
 let pass = 0, fail = 0;
 function ok(cond, name) { if (cond) pass++; else { fail++; console.log('FAIL', name); } }
 function near(a, b, tol) { return Math.abs(a - b) <= (tol || 1e-9) * Math.max(1, Math.abs(a), Math.abs(b)); }
-const fresh = () => MLCore.create(null);
+const fresh = () => MLCore.create(null, { slack: false });   // slacking has its own tests below
 const run = (c, sec) => { const n = Math.round(sec / c.STEP); for (let i = 0; i < n; i++) c.step(c.STEP); };
-function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each with a manager
+function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each with a manager, and a managed lift and minecart
   const M = c.S.mines[0]; M.shafts = [];
   levels.forEach(L => { const s = MLCore.fresh().mines[0].shafts[0]; s.L = L; s.mgr = true; M.shafts.push(s); });
-  M.lift.L = lift || 1; M.yard.L = yard || 1;
+  M.lift.L = lift || 1; M.yard.L = yard || 1; M.lift.boss = true; M.yard.boss = true;
   return M;
 }
+function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 'shaft', 0); c.hire(m || 0, 'lift'); c.hire(m || 0, 'yard'); c.S.cash = cash; }
 
 // ---- costs, bulk buying and milestones
 {
@@ -31,9 +32,9 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
   ok(n === 10 && c.S.mines[0].shafts[0].L === 11 && near(before - c.S.cash, T.bulk(4, D.SHAFT.G, 1, 10)), 'buyUp adds levels and charges exactly');
   ok(near(c.rateAt(0, 0, 9), 9) && near(c.rateAt(0, 0, 10), 20) && near(c.rateAt(0, 0, 25), 100), 'output is level x 2^milestones (10 and 25 double)');
   ok(near(c.rateAt(0, 1, 1), D.SHAFT.PG) && near(c.rateAt(1, 0, 1), D.MINES[1].mult), 'deeper shafts and later mines are worth more');
-  ok(c.miners(1) === 1 && c.miners(10) === 2 && c.miners(200) === 6 && c.workers(25) === 3, 'miners and workers join at their levels');
+  ok(c.miners(1) === 1 && c.miners(10) === 2 && c.miners(200) === 6 && c.wagons(25) === 3, 'miners and wagons join at their levels');
   const L0 = c.S.mines[0].lift.L; c.buyUp(0, 'lift', 0, 1); c.buyUp(0, 'yard', 0, 1);
-  ok(c.S.mines[0].lift.L === L0 + 1 && c.S.mines[0].yard.L === 2, 'lift and warehouse level up');
+  ok(c.S.mines[0].lift.L === L0 + 1 && c.S.mines[0].yard.L === 2, 'lift and minecart level up');
   let msEv = null; c.on(e => { if (e.k === 'up' && e.ms) msEv = e; });
   c.S.mines[0].shafts[0].L = 24; c.buyUp(0, 'shaft', 0, 1);
   ok(msEv && msEv.ms === 1 && msEv.L === 25, 'crossing a milestone is reported');
@@ -52,8 +53,9 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
   ok(!d.hire(0, 'shaft', 0), 'no manager without cash');
   d.S.cash = 1e6; ok(d.hire(0, 'shaft', 0) && d.hired(0, 'shaft', 0) && near(d.S.cash, 1e6 - D.SHAFT.mgr0), 'hiring a shaft manager');
   ok(!d.hire(0, 'shaft', 0), 'only one manager per shaft');
-  ok(d.hire(0, 'lift') && d.hire(0, 'yard') && d.S.stats.hired === 3, 'lift and warehouse bosses');
-  const cap0 = d.liftCap(0); d.S.mines[0].lift.boss = false; ok(near(cap0, d.liftCap(0) * D.BOSS.mult), 'a lift boss adds 50% load'); d.S.mines[0].lift.boss = true;
+  ok(near(d.hireCost(0, 'shaft', 1), D.SHAFT.mgr0 * D.SHAFT.mgrG) && d.hireCost(0, 'shaft', 2) > d.hireCost(0, 'shaft', 1), 'each deeper shaft\'s manager costs more');
+  const cash0 = d.S.cash; ok(d.hire(0, 'lift') && d.hire(0, 'yard') && d.S.stats.hired === 3 && near(cash0 - d.S.cash, D.LIFT.boss + D.YARD.boss), 'a lift operator and a minecart driver are bought');
+  const cap0 = d.liftCap(0); d.S.mines[0].lift.boss = false; ok(near(cap0, d.liftCap(0)), 'a manager doesn\'t change the load (upgrades do)'); d.S.mines[0].lift.boss = true;
   ok(d.ability(0, 'shaft', 0) && d.S.mines[0].shafts[0].ab === D.ABILITY.sec, 'a power runs');
   ok(!d.ability(0, 'shaft', 0), 'a power rests before it can run again');
   run(d, D.ABILITY.sec + D.ABILITY.cd + 0.2);
@@ -61,20 +63,31 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
   ok(!fresh().ability(0, 'shaft', 0), 'no power without a manager');
 }
 
-// ---- taps, nuggets and the first sale
+// ---- taps, nuggets and the first sale; without managers the lift and minecart run one trip per tap
 {
-  const c = fresh(); let sale = null, nug = 0;
-  c.on(e => { if (e.k === 'sale' && sale == null) sale = t; if (e.k === 'nugget') nug++; });
-  let t = 0;
+  const c = fresh(); let sale = null, t = 0;
+  c.on(e => { if (e.k === 'sale' && sale == null) sale = t; });
   run(c, 5); ok(c.S.mines[0].shafts[0].ph === 'idle' && c.S.stats.mined === 0, 'an unmanaged shaft waits for a tap');
   const got = c.tapShaft(0, 0);
   ok(got >= 1 && c.S.cash >= 1, 'a tap chips a nugget of at least $1 straight away');
-  for (t = 0; t < 4 && sale == null; t += c.STEP) c.step(c.STEP);
-  ok(sale != null && sale < 3, 'the first crate is sold less than 3 s after the first tap (' + (sale && sale.toFixed(2)) + ' s)');
+  run(c, 4); const M = c.S.mines[0];
+  ok(M.shafts[0].bin > 0 && M.lift.ph === 'idle' && M.lift.y === 0, 'ore in the crate: the unmanaged lift waits for a tap');
+  ok(c.tapLift(0) === 'send', 'a tap sends the lift');
+  run(c, 6); ok(M.shafts[0].bin === 0 && M.yard.pile > 0 && M.lift.ph === 'idle', 'it makes one trip and stops');
+  ok(M.yard.ph === 'idle' && sale == null, 'ore on the pile: the unmanaged minecart waits for a tap');
+  ok(c.tapYard(0) === 'send', 'a tap sends the minecart');
+  for (t = 0; t < 12 && sale == null; t += c.STEP) c.step(c.STEP);
+  ok(sale != null && c.S.stats.sold > 0 && M.yard.pile === 0, 'the minecart sells its load (' + (sale && sale.toFixed(2)) + ' s run)');
+  run(c, 10); ok(M.yard.ph === 'idle', 'and comes back and waits');
+  // the fastest first sale: tap the miner, then the lift and the minecart as soon as there is ore for them
+  const q = fresh(); let first = null; t = 0; q.on(e => { if (e.k === 'sale' && first == null) first = t; });
+  q.tapShaft(0, 0);
+  for (; t < 30 && first == null; t += q.STEP) { const N = q.S.mines[0]; if (N.shafts[0].bin > 0 && N.lift.ph === 'idle') q.tapLift(0); if (N.yard.pile > 0 && N.yard.ph === 'idle') q.tapYard(0); q.step(q.STEP); }
+  ok(first != null && first < 8, 'tapping along, the first sale comes under 8 s after the first tap (' + (first && first.toFixed(2)) + ' s)');
   const d = fresh(); let n = 0; for (let k = 0; k < 30; k++) if (d.tapShaft(0, 0) > 0) n++;
   ok(n <= D.SHAFT.nuggetPerSec, 'nuggets are limited to 8 a second (' + n + ' from 30 quick taps)');
-  const e = fresh(); e.tapLift(0); e.tapYard(0);
-  ok(e.S.mines[0].lift.burst > 0 && e.S.mines[0].yard.burst > 0, 'tapping the lift or the warehouse hurries it');
+  const e = fresh(); e.S.mines[0].shafts[0].bin = 5; e.tapLift(0); e.step(e.STEP); ok(e.tapLift(0) === 'hurry' && e.S.mines[0].lift.burst > 0, 'tapping a moving lift hurries it');
+  const a = fresh(); a.setPerks({ auto: true }); run(a, 20); ok(a.S.stats.sold > 0 && a.S.stats.taps === 0, 'Auto-Run runs the shaft, lift and minecart without managers');
 }
 
 // ---- ore is conserved, and the slowest part is found
@@ -82,9 +95,9 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
   const c = fresh(); managed(c, [30, 20, 12], 8, 6);
   run(c, 300);
   const S = c.S, inv = c.inventory();
-  ok(S.stats.mined > 0 && near(S.stats.mined, inv + S.stats.sold, 1e-9), 'every dollar mined is in a crate, the cage, the pile, a worker\'s arms or sold');
-  ok(c.flow(0, true).neck === 'lift' || c.flow(0, true).neck === 'yard', 'big shafts with a level-8 lift: the lift or warehouse is the bottleneck');
-  const d = fresh(); managed(d, [1], 60, 60); ok(d.flow(0, true).neck === 'shafts', 'a small shaft with a big lift and warehouse: the shafts are the bottleneck');
+  ok(S.stats.mined > 0 && near(S.stats.mined, inv + S.stats.sold, 1e-9), 'every dollar mined is in a crate, the cage, the pile, the minecart or sold');
+  ok(c.flow(0, true).neck === 'lift' || c.flow(0, true).neck === 'yard', 'big shafts with a level-8 lift: the lift or minecart is the bottleneck');
+  const d = fresh(); managed(d, [1], 60, 60); ok(d.flow(0, true).neck === 'shafts', 'a small shaft with a big lift and minecart: the shafts are the bottleneck');
   // the measured rate matches the steady estimate when the shafts are the bottleneck
   run(d, 60); const sold0 = d.S.stats.sold; run(d, 120);
   const measured = (d.S.stats.sold - sold0) / 120, est = d.flow(0, true).rate;
@@ -98,10 +111,12 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
 // ---- managers keep a mine going on its own; every mine runs at once
 {
   const c = fresh(); c.S.cash = 1e6; c.hire(0, 'shaft', 0);
-  run(c, 30); ok(c.S.stats.sold > 0, 'a managed shaft sells without taps');
+  run(c, 30); ok(c.S.stats.mined > 0 && c.S.stats.sold === 0 && c.flow(0, false).rate === 0, 'a managed shaft digs, but nothing sells until the lift and minecart run');
+  c.hire(0, 'lift'); run(c, 15); ok(c.S.mines[0].yard.pile > 0 && c.S.stats.sold === 0, 'the lift operator brings ore up; it waits on the pile');
+  c.hire(0, 'yard'); run(c, 20); ok(c.S.stats.sold > 0 && c.flow(0, false).rate > 0, 'with the driver too, the mine sells on its own');
   c.S.cash = D.MINES[1].cost; ok(c.openMine(1) && c.S.mines[1].open && c.S.cur === 1, 'opening the second mine');
   ok(!c.openMine(2), 'the third mine needs the cash');
-  c.S.cash = 1e6; c.hire(1, 'shaft', 0);
+  c.S.cash = 1e6; crew(c, 1);
   const sold = c.S.stats.sold; run(c, 20); ok(c.S.stats.sold > sold, 'both mines sell while one is on screen');
   ok(c.view(0) && c.S.cur === 0 && !c.view(2), 'switching the view to an open mine only');
 }
@@ -109,16 +124,19 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
 // ---- away earnings
 {
   const now = 1.8e12;
-  const c = fresh(); c.S.cash = 1e9; c.hire(0, 'shaft', 0); c.S.cash = 0; c.S.lastSeen = now - 3600e3;
+  const c = fresh(); crew(c); c.S.lastSeen = now - 3600e3;
   const r = c.idleRate(), a = c.offline(now);
   ok(near(a.sec, 3600) && near(a.cash, r * 3600 * 0.5, 1e-6) && near(c.S.cash, a.cash), 'an hour away pays half the managed rate');
   ok(c.offline(now).cash === 0, 'away earnings are paid once');
-  c.S.lastSeen = now - 100 * 3600e3; ok(near(c.offline(now).sec, 24 * 3600), 'capped at 24 hours');
+  c.S.lastSeen = now - 100 * 3600e3; const cp = c.offline(now); ok(near(cp.sec, 3 * 3600) && cp.cap === 3 * 3600 && cp.capped, 'capped at 3 hours, and it says so');
   c.S.lastSeen = now + 3600e3; ok(c.offline(now).cash === 0, 'a clock set back pays nothing');
   c.S.lastSeen = now - 30e3; ok(c.offline(now).cash === 0, 'under a minute pays nothing');
   const u = fresh(); u.S.lastSeen = now - 3600e3; ok(u.offline(now).cash === 0, 'without a manager nothing is dug while away');
-  const p = fresh(); p.setPerks({ offline: true }); p.S.cash = 1e9; p.hire(0, 'shaft', 0); p.S.lastSeen = now - 100 * 3600e3;
-  const pa = p.offline(now); ok(near(pa.sec, 48 * 3600) && near(pa.cash, p.idleRate() * 48 * 3600, 1e-6), 'Idle Pro: 100% for up to 48 hours');
+  const v = fresh(); v.S.cash = 1e9; v.hire(0, 'shaft', 0); v.hire(0, 'lift'); v.S.lastSeen = now - 3600e3; ok(v.offline(now).cash === 0, 'without a minecart driver nothing sells while away');
+  const w = fresh(); w.S.cash = 1e9; w.hire(0, 'shaft', 0); w.hire(0, 'yard'); w.S.lastSeen = now - 3600e3; ok(w.offline(now).cash === 0, 'without a lift operator nothing sells while away');
+  const p = fresh(); p.setPerks({ offline: true }); crew(p); p.S.lastSeen = now - 100 * 3600e3;
+  const pa = p.offline(now); ok(near(pa.sec, 6 * 3600) && pa.cap === 6 * 3600 && near(pa.cash, p.idleRate() * 6 * 3600, 1e-6), 'Idle Pro: 100% for up to 6 hours');
+  const ar = fresh(); ar.setPerks({ auto: true }); ar.S.lastSeen = now - 3600e3; ok(ar.offline(now).cash > 0, 'Auto-Run earns while away without managers');
 }
 
 // ---- prestige (Stars)
@@ -142,6 +160,12 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
   c.S.goal = D.GOALS.length; ok(c.goal().endless && c.goal().n === 1e7, 'after the list, goals are "Earn $X"');
   c.S.stats.taps = 100; c.checkNow(); ok(trophies.indexOf('tap100') >= 0 && c.trophies() === 1, 'a trophy is won once');
   const m1 = c.saleMult(); c.S.troph.e1k = 1; ok(near(c.saleMult(), m1 * 1.04 / 1.02), 'each trophy is +2% income');
+  // goal saves: by id now; an old save's index is mapped through the old list
+  ok(MLCore.create({ goal: 9 }).goal().id === 'mgr2' && MLCore.create({ goal: 10 }).goal().id === 'e5k', 'an old save keeps its goal (index mapped to the new list)');
+  ok(MLCore.create({ goal: 21 }).goal().endless && MLCore.create({ goal: 21 }).S.goal === D.GOALS.length + 2, 'an old save past the list keeps its "Earn $X" step');
+  const g2 = fresh(); g2.S.goal = 5; const sv = JSON.parse(JSON.stringify(g2.save())); ok(sv.gid === D.GOALS[5].id && MLCore.create(sv).S.goal === 5, 'a new save keeps its goal by id');
+  ok(D.GOALS.some(g => g.kind === 'lboss') && D.GOALS.some(g => g.kind === 'yboss'), 'goals ask for the lift operator and the minecart driver');
+  const ag = fresh(); ag.setPerks({ auto: true }); ok(ag.count('lboss') === 1 && ag.count('yboss') === 1 && ag.count('wakesG') >= 1, 'with Auto-Run the manager and slacker goals can\'t get stuck');
 }
 
 // ---- saving: round trip, junk, backup
@@ -153,7 +177,9 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
   const d = MLCore.create(json);
   ok(d.S.mines[0].shafts[0].L === 17 && d.S.mines[0].shafts.length === 2 && d.S.mines[0].lift.boss && d.S.stars === 3, 'levels, shafts, bosses and Stars come back');
   ok(near(d.S.cash, c.S.cash) && d.S.boosts[0].id === 'paid2x' && d.redeemed[0] === 'g1', 'cash, boosts and redeemed purchases come back');
-  ok(near(d.inventory(), c.inventory(), 1e-9), 'ore in the mine comes back (loads in workers\' arms go back on the pile)');
+  ok(near(d.inventory(), c.inventory(), 1e-9), 'ore in the mine comes back (the minecart\'s load goes back on the pile)');
+  const v1 = MLCore.create({ v: 1, mines: [{ open: true, shafts: [{ L: 5, mgr: true }], lift: { L: 3 }, yard: { L: 2, pile: 4, w: [{ carry: 2 }, { carry: 1 }] } }, { open: true, shafts: [{ L: 2 }] }] });
+  ok(v1.S.mines[0].lift.boss && v1.S.mines[0].yard.boss && !v1.S.mines[1].lift.boss && v1.S.mines[0].yard.pile === 7, 'a v1 save keeps its free lift and warehouse running where a shaft had a manager; carried loads go on the pile');
   const junk = MLCore.create({ cash: 'lots', stars: -5, mines: [{ shafts: [{ L: 1e9 }, null, 'x'], lift: { L: NaN }, yard: { pile: -3 } }, 'bad', { open: true, shafts: Array(50).fill({ L: 2 }) }],
     boosts: [{ id: 'a', m: 999, t: 1e12 }, { id: 5 }], redeemed: [1, 'ok'], troph: { nope: 1, tap100: 1 }, goal: -3, cur: 99 });
   const J = junk.S;
@@ -175,63 +201,206 @@ function managed(c, levels, lift, yard) {      // mine 0 with these shafts, each
 
 // ---- shop hooks
 {
-  const c = fresh(); c.S.cash = 1e9; c.hire(0, 'shaft', 0); c.S.cash = 0;
+  const c = fresh(); c.S.cash = 1e9; c.hire(0, 'shaft', 0); c.S.cash = 1e9;
   ok(['setPerks', 'addBoost', 'cashFor', 'grant', 'skipTime', 'redeem'].every(k => typeof c[k] === 'function') && Array.isArray(c.redeemed), 'the core has every hook the shop uses');
   const m = c.saleMult(); c.setPerks({ x2: true }); ok(near(c.saleMult(), m * 2), '2x Profits doubles every sale');
   c.setPerks({}); ok(near(c.saleMult(), m), 'perks switch off again (they are never saved)');
   const u = fresh(); u.setPerks({ auto: true }); run(u, 10); ok(u.S.stats.mined > 0, 'Auto-Run digs without a manager or taps');
+  c.hire(0, 'lift'); c.hire(0, 'yard');
   const cc = fresh().crateCap(0, 0), sc = fresh(); sc.setPerks({ storage: true }); ok(near(sc.crateCap(0, 0), cc * 2) && near(sc.pileCap(0), fresh().pileCap(0) * 2), 'Deep Bins doubles crates and the pile');
   const lc = fresh().liftCap(0), lf = fresh(); lf.setPerks({ lift: true }); ok(near(lf.liftCap(0), lc * 2), 'Express Lift doubles the cage');
   const sp = fresh(); sp.setPerks({ speed: true }); ok(near(sp.liftSpd(0), fresh().liftSpd(0) * 1.5), 'Faster Crews: 50% faster');
   const b = fresh(); const b0 = b.saleMult(); b.addBoost('paid2x', 2, 60); ok(near(b.saleMult(), b0 * 2), 'a 2x boost doubles sales');
   b.addBoost('paid2x', 2, 60); ok(b.S.boosts.length === 1 && near(b.S.boosts[0].t, 120), 'buying the same boost again adds time');
   run(b, 121); ok(b.S.boosts.length === 0 && near(b.saleMult(), b0), 'a boost runs out');
-  ok(near(c.cashFor(60), c.fullRate() * 60), 'cashFor is the full chain\'s rate times the seconds');
+  ok(near(c.cashFor(60), Math.max(1, c.fullRate()) * 60), 'cashFor is the full chain\'s rate times the seconds');
   ok(fresh().cashFor(900) >= 900, 'cashFor never gives less than $1 a second');
   const g = fresh(); g.grant(500, 'Cash Crate'); ok(g.S.cash === 500 && g.S.runEarn === 0 && g.starsFor() === 0, 'granted cash is not counted toward Stars');
-  const sk = fresh(); sk.S.cash = 1e9; sk.hire(0, 'shaft', 0); sk.S.cash = 0; const want = sk.idleRate() * 3600;
-  ok(near(sk.skipTime(3600), want) && near(sk.S.cash, want), 'skipTime pays the managed rate for the time');
+  const sk = fresh(); crew(sk); const want = sk.idleRate() * 3600;
+  ok(want > 0 && near(sk.skipTime(3600), want) && near(sk.S.cash, want), 'skipTime pays the managed rate for the time');
   const r = fresh(); let calls = 0;
   ok(r.redeem('a', () => calls++) && !r.redeem('a', () => calls++) && calls === 1, 'a purchase is applied once');
   for (let k = 0; k < 250; k++) r.redeem('id' + k);
   ok(r.redeemed.length === 200 && r.redeemed[199] === 'id249', 'the last 200 redeemed ids are kept');
 }
 
-// ---- pacing: a player who taps the shaft 3 times a second and buys sensibly
+// ---- helpers: every one is bought, and each level costs more
 {
-  const c = fresh(), S = c.S, ev = {}; let t = 0, firstTap = null;
+  const c = fresh(), H = D.HELP;
+  ok(c.helpLevel('fore', 0) === 0 && near(c.helpCost('fore', 0), H.fore.c0) && !c.buyHelp('fore', 0), 'the Foreman costs $' + H.fore.c0 + ' and needs the cash');
+  ok(!H.app && c.helpCost('app', 0, 0) === 0, 'there are no free or automatic helpers (no apprentices)');
+  const f = fresh(); f.S.cash = 1e15; const costs = []; while (f.helpCost('fore', 0)) { costs.push(f.helpCost('fore', 0)); f.buyHelp('fore', 0); }
+  ok(costs.length === H.fore.max && costs.every((x, k) => k === 0 || near(x, costs[k - 1] * H.fore.g)), 'Foreman levels climb x' + H.fore.g + ' each, up to ' + H.fore.max);
+  ok(f.helpCost('fore', 0) === 0 && !f.buyHelp('fore', 0), 'nothing past the top Foreman level');
+  c.S.cash = 1e12;
+  ['fore', 'sup', 'brk'].forEach(t => {
+    const a = c.helpCost(t, 0), cash = c.S.cash; ok(a > 0 && c.buyHelp(t, 0) && near(cash - c.S.cash, a) && c.helpCost(t, 0) > a * 3, t + ': bought for its price, and the next level costs far more');
+  });
+  ok(near(c.helpCost('plan', 0), H.plan.c0) && c.buyHelp('plan', 0) && c.helpCost('plan', 0) === 0, 'the Power Planner is one purchase');
+  const r = fresh(); r.S.cash = 1e12; r.openMine(1); ok(near(r.helpCost('brk', 1), D.MINES[1].mult * H.brk.c0), 'a break room in a richer mine costs more');
+}
+
+// ---- the lift and minecart start slow and small; upgrades make them visibly faster and bigger
+{
+  const c = fresh();
+  const l1 = c.liftStats(0, 1), l25 = c.liftStats(0, 25), y1 = c.cartStats(0, 1), y25 = c.cartStats(0, 25);
+  ok(l1.spd < 0.6 && y1.spd < 0.6 && y1.wagons === 1, 'they start slow (lift ' + l1.spd.toFixed(2) + 'x, minecart ' + y1.spd.toFixed(2) + 'x, one wagon)');
+  ok(l25.spd > l1.spd * 2.5 && l25.cap > l1.cap * 10, 'lift level 25: ' + (l25.spd / l1.spd).toFixed(1) + 'x faster, ' + (l25.cap / l1.cap).toFixed(0) + 'x the load');
+  ok(y25.spd > y1.spd * 2.5 && y25.wagons === 3 && y25.rate > y1.rate * 50, 'minecart level 25: faster, 3 wagons, ' + (y25.rate / y1.rate).toFixed(0) + 'x the sales a second');
+  ok(c.liftStats(0, 2).spd > l1.spd && c.liftStats(0, 2).cap > l1.cap && c.cartStats(0, 2).rate > y1.rate, 'every level is faster and bigger (before → after numbers in the panel)');
+  ok(c.liftStats(0, 400).spd === D.LIFT.spdMax && c.cartStats(0, 400).spd === D.YARD.spdMax, 'speed tops out at ' + D.LIFT.spdMax + 'x');
+  const d = fresh(); managed(d, [5], 1, 1); ok(d.flow(0, true).neck !== 'shafts', 'a level-5 shaft already outruns a level-1 lift or minecart (the early bottleneck)');
+  const e = fresh(); managed(e, [5], 12, 12); ok(e.flow(0, true).neck === 'shafts', 'a few lift and minecart levels fix it');
+}
+
+// ---- the foreman buys within its budget and can be switched off
+{
+  const c = fresh(); c.S.cash = 1e9; c.hire(0, 'shaft', 0); c.buyHelp('fore', 0); c.S.cash = 1000;
+  let ev = 0; c.on(e => { if (e.k === 'foreman') ev++; });
+  run(c, 5); ok(ev > 0 && c.S.stats.foreBuys > 0, 'the Foreman buys upgrades by himself');
+  ok(c.S.cash >= 0, 'never below zero');
+  const h = fresh(); h.S.cash = 1e9; h.buyHelp('fore', 0); const up = D.YARD.C0;   // the minecart is the slowest part of a new mine
+  h.S.cash = up * 1.6; run(h, 5);
+  ok(h.S.stats.foreBuys === 0 && h.S.cash === up * 1.6, '"Spend half": a $' + up + ' upgrade with $' + up * 1.6 + ' waits (it would take more than half)');
+  h.S.cash = up * 2.2; run(h, 5); ok(h.S.stats.foreBuys >= 1 && h.S.cash >= up * 1.1 - 1e-9, '…and buys once it is half or less');
+  const a = fresh(); a.S.cash = 1e9; a.buyHelp('fore', 0); a.setForeman({ mode: 'all' }); a.S.cash = up; run(a, 5); ok(a.S.stats.foreBuys === 1 && a.S.cash < 1e-9, '"Spend all" uses everything');
+  const sv = fresh(); sv.S.cash = 1e9; sv.buyHelp('fore', 0); sv.setForeman({ mode: 'save' }); sv.S.cash = sv.buildCost(0) + 3; run(sv, 5);
+  ok(sv.S.stats.foreBuys === 0 && sv.S.cash >= sv.buildCost(0), '"Save for a shaft" keeps the next shaft\'s price');
+  const off = fresh(); off.S.cash = 1e9; off.buyHelp('fore', 0); off.setForeman({ on: false }); run(off, 10); ok(off.S.stats.foreBuys === 0, 'switched off, the Foreman buys nothing');
+}
+
+// ---- the power planner fires powers when they're ready
+{
+  const c = fresh(); c.S.cash = 1e9; c.hire(0, 'shaft', 0); c.hire(0, 'lift');
+  run(c, 2); ok(c.S.stats.abil === 0, 'without the Planner powers wait for you');
+  c.buyHelp('plan', 0); run(c, 1); ok(c.S.stats.abil === 2, 'with the Planner every ready power fires by itself');
+  run(c, D.ABILITY.sec + D.ABILITY.cd + 1); ok(c.S.stats.abil === 4, 'and again after its rest');
+  c.setPlanner(false); run(c, D.ABILITY.sec + D.ABILITY.cd + 1); ok(c.S.stats.abil === 4, 'switched off, it waits');
+}
+
+// ---- slacking: work stops, a tap wakes them, help reduces it, away earnings ignore it
+{
+  let seed = 7; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const c = MLCore.create(null, { random: rng }); c.S.cash = 1e9; c.hire(0, 'shaft', 0); c.S.cash = 0;
+  let sl = null; c.on(e => { if (e.k === 'slack' && !sl) sl = e; });
+  run(c, D.SLACK.first - 1); ok(!sl, 'nobody slacks in the first ' + D.SLACK.first + ' s');
+  run(c, D.SLACK.max * D.SLACK.mgr + 5); ok(sl && sl.first, 'someone sits down within a couple of minutes');
+  const c2 = MLCore.create(null, { random: rng }); crew(c2); run(c2, 10);
+  ok(c2.forceSlack(0, 'shaft', 0), 'force a slack (test helper)'); c2.step(c2.STEP);
+  const s = c2.S.mines[0].shafts[0], ph = s.ph, t = s.t, mined = c2.S.stats.mined;
+  run(c2, 5); ok(s.slk > 0 && s.ph === ph && s.t === t && c2.S.stats.mined === mined, 'a slacking shaft stops dead');
+  ok(c2.slackers(0).length === 1 && c2.slackers(0)[0].kind === 'shaft', 'slackers() lists them');
+  ok(c2.tapShaft(0, 0) === 0 && s.slk === 0 && c2.S.stats.wakes === 1 && s.burst >= D.SLACK.wakeBurst - 1e-9, 'a tap wakes them, with a speed burst');
+  run(c2, 3); ok(c2.S.stats.mined > mined, 'and they get back to work');
+  c2.forceSlack(0, 'shaft', 0); c2.step(c2.STEP); run(c2, D.SLACK.dur + 1); ok(s.slk === 0, 'a slack ends by itself after ' + D.SLACK.dur + ' s');
+  c2.forceSlack(0, 'lift'); c2.step(c2.STEP); const ly = c2.S.mines[0].lift.y; run(c2, 2); ok(c2.S.mines[0].lift.slk > 0 && c2.S.mines[0].lift.y === ly, 'the lift operator can slack too');
+  ok(c2.tapLift(0) === 'wake' && c2.S.mines[0].lift.slk === 0, 'tapping the lift wakes the operator');
+  c2.forceSlack(0, 'yard'); c2.step(c2.STEP); ok(c2.S.mines[0].yard.slk > 0 && c2.tapYard(0) === 'wake' && c2.S.mines[0].yard.slk === 0, 'tapping the minecart wakes the driver');
+  const un = MLCore.create(null, { random: rng }); un.forceSlack(0, 'lift'); un.forceSlack(0, 'shaft', 0); run(un, 300); ok(un.S.stats.slacks === 0, 'parts without a manager never slack (they only move when you tap)');
+  // supervisor
+  c2.S.cash = 1e9; c2.buyHelp('sup', 0); c2.forceSlack(0, 'shaft', 0); c2.step(c2.STEP);
+  run(c2, D.HELP.sup.delay[0] + 0.2); ok(s.slk === 0 && c2.S.stats.autoWakes === 1, 'the Supervisor wakes a slacker after ' + D.HELP.sup.delay[0] + ' s');
+  // break room: fewer, shorter slacks
+  const count = (brk, perk) => { let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const x = MLCore.create(null, { random: r }); x.S.cash = 1e12; for (let k = 0; k < 4; k++) { if (k) x.build(0); x.hire(0, 'shaft', k); } x.hire(0, 'lift'); x.hire(0, 'yard'); for (let b = 0; b < brk; b++) x.buyHelp('brk', 0); if (perk) x.setPerks({ auto: true }); x.S.cash = 0; run(x, 1800); return x.S.stats.slacks; };
+  const n0 = count(0), n1 = count(1), n3 = count(3);
+  ok(n0 > 0 && n1 < n0 * 0.6 && n3 < n1, 'a break room cuts slacking, more with each level (' + n0 + ' → ' + n1 + ' → ' + n3 + ' in 30 min)');
+  ok(count(0, true) === 0, 'Auto-Run: nobody slacks');
+  // away and skipTime use the steady rate, whoever is slacking
+  const a = MLCore.create(null, { random: rng }); crew(a); a.forceSlack(0, 'shaft', 0); a.forceSlack(0, 'lift'); a.step(a.STEP);
+  const r = a.idleRate(), now = 1.8e12; a.S.lastSeen = now - 3600e3;
+  ok(near(a.offline(now).cash, r * 3600 * 0.5, 1e-6), 'away earnings ignore slacking');
+  ok(near(a.skipTime(600), r * 600, 1e-9), 'skipTime ignores slacking');
+  // conservation with slacking, tapping and the foreman all at work
+  const k = MLCore.create(null, { random: rng }); managed(k, [30, 20, 12], 8, 6); k.S.cash = 1e9; k.build(0); k.buyHelp('fore', 0); k.S.cash = 1e4;
+  for (let n = 0; n < 50; n++) { k.tapShaft(0, 3); run(k, 1); }
+  run(k, 900);
+  ok(k.S.stats.slacks > 3 && near(k.S.stats.mined, k.inventory() + k.S.stats.sold, 1e-9),  'ore is still conserved with slacking, taps and the Foreman (' + k.S.stats.slacks + ' slacks)');
+}
+
+// ---- saves: helpers come back; an old save without them loads
+{
+  const c = fresh(); c.S.cash = 1e12; c.buyHelp('fore', 0); c.setForeman({ mode: 'save', on: false }); c.buyHelp('sup', 0); c.buyHelp('plan', 0); c.buyHelp('brk', 0); c.S.stats.wakes = 4;
+  const d = MLCore.create(JSON.parse(JSON.stringify(c.save())));
+  ok(d.S.fore.L === 1 && d.S.fore.mode === 'save' && !d.S.fore.on && d.S.sup === 1 && d.S.plan.L === 1 && d.S.mines[0].brk === 1 && d.S.stats.wakes === 4, 'every helper and setting comes back');
+  const old = JSON.parse(JSON.stringify(fresh().save())); delete old.fore; delete old.sup; delete old.plan; delete old.mines[0].brk; delete old.stats.wakes;
+  const o = MLCore.create(old);
+  ok(o.S.fore.L === 0 && o.S.fore.on && o.S.fore.mode === 'half' && o.S.sup === 0 && o.S.plan.L === 0 && o.S.mines[0].brk === 0 && o.S.stats.wakes === 0, 'a save from before helpers loads with none');
+  const j = MLCore.create({ fore: { L: 99, mode: 'evil' }, sup: -2, plan: 'x', mines: [{ brk: 50, shafts: [{ app: 99, mgr: true }] }] });
+  ok(j.S.fore.L === D.HELP.fore.max && j.S.fore.mode === 'half' && j.S.sup === 0 && j.S.plan.L === 0 && j.S.mines[0].brk === D.HELP.brk.max && !('app' in j.S.mines[0].shafts[0]), 'junk helper values are cleaned');
+  const p = fresh(); p.S.cash = 1e12; p.buyHelp('fore', 0); p.buyHelp('brk', 0); p.hire(0, 'lift'); p.S.runEarn = 4e6; p.prestige();
+  ok(p.S.fore.L === 1 && p.S.mines[0].brk === 0 && !p.S.mines[0].lift.boss, 'cashing in keeps the company\'s Foreman, Supervisor and Planner, and resets each mine\'s managers and break room');
+}
+
+// ---- pacing: a player who taps 4 times a second (the miner, the lift or the minecart, whichever is waiting), wakes
+// slackers quickly and buys sensibly: managers first, then the bottleneck, helpers when they cost under a third of the cash.
+{
+  let seed = 12345; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const c = MLCore.create(null, { random: rng }), S = c.S, ev = {}, helpers = [], necks = {}; let t = 0, firstTap = null;
   const mark = k => { if (ev[k] == null) ev[k] = t; };
-  c.on(e => { if (e.k === 'sale') mark('sale'); if (e.k === 'up') mark('up'); if (e.k === 'hire' && e.kind === 'shaft') mark('mgr'); if (e.k === 'build') mark('s' + (e.i + 1) + 'm' + e.m); if (e.k === 'mine') mark('mine' + e.m); });
-  let tapT = 1 / 3, dT = 0;
+  c.on(e => {
+    if (e.k === 'sale') mark('sale'); if (e.k === 'up') mark('up'); if (e.k === 'up' && e.kind !== 'shaft') mark(e.kind + 'Up');
+    if (e.k === 'hire') mark(e.kind === 'shaft' ? 'mgr' + e.i + 'm' + e.m : e.kind + 'Boss' + e.m);
+    if (e.k === 'build') mark('s' + (e.i + 1) + 'm' + e.m); if (e.k === 'mine') mark('mine' + e.m);
+    if (e.k === 'helper') helpers.push([t, e.type + ' L' + e.L]);
+  });
+  let tapT = 0, dT = 0, nT = 0;
   while (t < 2 * 3600) {
-    if (tapT >= 1 / 3) { tapT = 0; const M = S.mines[0], i = M.shafts.findIndex(s => !s.mgr); if (i >= 0) { c.tapShaft(0, i); if (firstTap == null) firstTap = t; } }
-    c.step(c.STEP); t += c.STEP; tapT += c.STEP; dT += c.STEP;
+    if (tapT >= 0.25) {
+      tapT = 0; const M = S.mines[S.cur], m = S.cur;
+      // one tap: whatever is waiting for a tap, furthest down the chain first (the minecart, the lift, then a miner)
+      if (!c.yardAuto(m) && M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(m);
+      else if (!c.liftAuto(m) && M.lift.ph === 'idle' && M.lift.cargo === 0 && M.shafts.some(s => s.bin > 0)) c.tapLift(m);
+      else { const i = M.shafts.findIndex(s => !s.mgr && s.ph === 'idle'); if (i >= 0) c.tapShaft(m, i); else if (M.shafts.some(s => !s.mgr)) c.tapShaft(m, M.shafts.findIndex(s => !s.mgr)); }
+      if (firstTap == null) firstTap = t;
+    }
+    c.step(c.STEP); t += c.STEP; tapT += c.STEP; dT += c.STEP; nT += c.STEP;
+    if (nT >= 1 && t < 600) { nT = 0; const n = c.flow(0, true).neck; necks[n] = (necks[n] || 0) + 1; }
     if (dT >= 0.5) {
       dT = 0;
+      S.mines.forEach((M, m) => c.slackers(m).forEach(x => { const u = x.kind === 'yard' ? M.yard : x.kind === 'lift' ? M.lift : M.shafts[x.i]; if (u.sw >= 1.5) c.wake(m, x.kind, x.i); }));
+      if (S.stats.abil < 3) S.mines.forEach((M, m) => M.shafts.forEach((s, i) => { if (s.mgr && s.cd <= 0) c.ability(m, 'shaft', i); }));   // tries powers a few times
       for (let m = 1; m < S.mines.length; m++) if (!S.mines[m].open && c.openMine(m)) break;
+      const buyIf = (type, m) => { const h = c.helpCost(type, m); if (h && h <= S.cash / 3) c.buyHelp(type, m); };
+      buyIf('fore', 0); buyIf('sup', 0); buyIf('plan', 0);
       S.mines.forEach((M, m) => {
         if (!M.open) return;
-        M.shafts.forEach((s, i) => { if (!s.mgr) c.hire(m, 'shaft', i); else c.ability(m, 'shaft', i); });
+        buyIf('brk', m);
+        M.shafts.forEach((s, i) => { if (!s.mgr) c.hire(m, 'shaft', i); });
+        if (M.shafts[0].mgr) { c.hire(m, 'lift'); if (M.lift.boss) c.hire(m, 'yard'); }
         c.build(m);
+        const want = !M.shafts[0].mgr ? c.hireCost(m, 'shaft', 0) : !M.lift.boss ? c.hireCost(m, 'lift') : !M.yard.boss ? c.hireCost(m, 'yard') : 0;
+        if (want && S.cash >= want * 0.5) return;                  // nearly there: saving up for the next manager
         for (let k = 0; k < 20; k++) {
           const f = c.flow(m, true); const opts = f.neck === 'shafts' ? M.shafts.map((s, i) => ['shaft', i]) : [[f.neck, 0]];
           let best = null, bc = Infinity; opts.forEach(o => { const inf = c.upInfo(m, o[0], o[1], 1); if (inf && inf.cost < bc) { bc = inf.cost; best = o; } });
           if (!best || !c.buyUp(m, best[0], best[1], 1)) break;
         }
-        if (M.shafts.length >= 3) { c.hire(m, 'lift'); c.hire(m, 'yard'); }
       });
     }
   }
   const f = x => (x == null ? 'never' : x.toFixed(1) + ' s');
-  console.log('pacing: first sale ' + f(ev.sale - firstTap) + ' after the first tap, first upgrade ' + f(ev.up) + ', first manager ' + f(ev.mgr) +
-    ', shaft 2 ' + f(ev.s2m0) + ', 3 ' + f(ev.s3m0) + ', 4 ' + f(ev.s4m0) + ', 5 ' + f(ev.s5m0) + ', 6 ' + f(ev.s6m0) + ', 8 ' + f(ev.s8m0) + ', Ruby Ridge ' + f(ev.mine1) + ', Frostfang ' + f(ev.mine2));
-  ok(ev.sale - firstTap < 3, 'first crate sold under 3 s after the first tap');
-  ok(ev.up < 10, 'first upgrade under 10 s');
-  ok(ev.mgr < 90, 'first manager under 90 s');
+  console.log('pacing: first sale ' + f(ev.sale - firstTap) + ' after the first tap, first upgrade ' + f(ev.up) + ', first lift upgrade ' + f(ev.liftUp) + ', first minecart upgrade ' + f(ev.yardUp) +
+    ', shaft 1 manager ' + f(ev.mgr0m0) + ', lift operator ' + f(ev.liftBoss0) + ', minecart driver ' + f(ev.yardBoss0) + ', shaft 2 manager ' + f(ev.mgr1m0));
+  console.log('pacing: shaft 2 ' + f(ev.s2m0) + ', 3 ' + f(ev.s3m0) + ', 4 ' + f(ev.s4m0) + ', 5 ' + f(ev.s5m0) + ', 6 ' + f(ev.s6m0) + ', 7 ' + f(ev.s7m0) + ', 8 ' + f(ev.s8m0) + ', Ruby Ridge ' + f(ev.mine1) + ', Frostfang ' + f(ev.mine2));
+  console.log('bottleneck in the first 10 minutes (seconds): ' + JSON.stringify(necks));
+  console.log('helpers bought (bot): ' + helpers.map(h => h[1] + ' ' + (h[0] / 60).toFixed(1) + 'm').join(', '));
+  console.log('slacks ' + S.stats.slacks + ', woken by the bot ' + S.stats.wakes + ', by the Supervisor ' + S.stats.autoWakes);
+  ok(ev.sale - firstTap < 8, 'first sale under 8 s after the first tap');
+  ok(ev.up < 15, 'first upgrade under 15 s');
+  ok(ev.mgr0m0 >= 15 && ev.mgr0m0 <= 60, 'the first manager is bought within 15-60 s');
+  ok(ev.liftBoss0 < 180 && ev.yardBoss0 < 240, 'the lift operator and minecart driver come in the first few minutes');
+  ok(ev.yardUp < 30 && ev.liftUp < 60, 'the slow minecart and lift are the first things holding the mine back (their first upgrades come early)');
   ok(ev.s2m0 < 180 && ev.s2m0 > 60, 'shaft 2 between 1 and 3 minutes');
   ok(ev.s6m0 > 20 * 60, 'shaft 6 takes more than 20 minutes');
-  const gaps = [ev.s3m0 - ev.s2m0, ev.s4m0 - ev.s3m0, ev.s5m0 - ev.s4m0];
-  ok(gaps[0] > ev.s2m0 && gaps[2] > gaps[0], 'each new shaft takes longer than the one before (it slows down)');
+  const gaps = [ev.s3m0 - ev.s2m0, ev.s4m0 - ev.s3m0, ev.s5m0 - ev.s4m0, ev.s6m0 - ev.s5m0];
+  ok(gaps.every((g, k) => k === 0 || g >= gaps[k - 1] * 0.95) && gaps[3] > gaps[0] * 2, 'new shafts come further apart as you go (gaps ' + gaps.map(g => (g / 60).toFixed(1) + 'm').join(', ') + ')');
+  const company = ['fore', 'sup'].map(ty => helpers.filter(h => h[1].indexOf(ty + ' ') === 0).map(h => h[0]));
+  // goal rewards and opening Ruby Ridge make some levels come close together, so this checks the trend: the later gaps
+  // are on average longer than the first one, and the last is the longest or near it
+  const gapsOf = ts => ts.slice(1).map((x, k) => x - ts[k]);
+  ok(company.every(ts => { const g = gapsOf(ts); const later = g.slice(1); return ts.length >= 4 && later.reduce((a, b) => a + b, 0) / later.length > g[0] && g[g.length - 1] > g[0]; }),
+    'Foreman and Supervisor levels come further apart (gaps ' + company.map(ts => gapsOf(ts).map(g => (g / 60).toFixed(1)).join('/') + ' min').join('; ') + ')');
+  ok(helpers.length >= 4 && helpers[0][0] > 120, 'helpers are bought, never free, and the first one takes a few minutes to afford (' + f(helpers[0] && helpers[0][0]) + ')');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');
