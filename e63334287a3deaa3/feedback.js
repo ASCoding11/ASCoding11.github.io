@@ -63,7 +63,7 @@
     ['tidewick', 'Tidewick'],
     ['back-four', 'Back Four', 'p'], ['crossbar', 'Crossbar', 'p'], ['crosslet', 'Crosslet', 'p'], ['deadline-day', 'Deadline Day', 'p'],
     ['forkful', 'Forkful', 'p'], ['fourcast', 'Fourcast', 'p'], ['journeyman', 'Journeyman', 'p'], ['outline', 'Outline', 'p'],
-    ['overland', 'Overland', 'p'], ['poopdle', 'Poopdle', 'p'], ['quartets', 'Quartets', 'p'], ['scout-report', 'Scout Report', 'p'],
+    ['overland', 'Overland', 'p'], ['quartets', 'Quartets', 'p'], ['scout-report', 'Scout Report', 'p'],
     ['sleight', 'Sleight', 'p'], ['stat-duel', 'Stat Duel', 'p'], ['teamsheet', 'Teamsheet', 'p'], ['top-bins', 'Top Bins', 'p'],
     ['unfurl', 'Unfurl', 'p'], ['warmer', 'Warmer', 'p']
   ];

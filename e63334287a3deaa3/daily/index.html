@@ -252,19 +252,20 @@ const DAILY_GAMES=[
   {slug:'hotspot',    name:'Hotspot',      icon:'🌍', cat:'geo',    blurb:'Find the mystery country on a globe that glows hotter the closer you get.', ready:true}, // like Globle
   // Logic
   {slug:'ninefold',   name:'Sudoku',       icon:'🔢', cat:'logic',  blurb:'Three new sudokus every day: Easy, Medium and Hard.', ready:true, show:'{score} of 3 solved'}, // sudoku
+  {slug:'poopdle',    name:'Poopdle',      icon:'💩', cat:'logic',  blurb:'Turn today\u2019s word into POOP, one letter at a time.', ready:true, show:'Solved in {tries} moves'}, // a word ladder to POOP (like Weaver)
   {slug:'thereabouts',name:'Thereabouts',  icon:'✉️', cat:'logic',  blurb:'Three numbers to estimate a day. How many times out will you be?', ready:true, show:'Average {score|x100}'}, // estimation questions
   // Estimation
   {slug:'yardstick',  name:'Yardstick',    icon:'📏', cat:'est',    blurb:'Stretch a shape until it looks the right real-life size.', ready:true, show:'{score} / 500'}, // size by eye: five rounds, 100 points each
 ];
 // Daily puzzles taken off the list (the fifteen least played puzzles came off in November 2026, by all-time play
 // time on the Leaderboards, puzzles too new to have any were kept; four more came off in December 2026: Fourcast,
-// Warmer, Poopdle and Forkful). Their folders, saves and boards are kept, so old links still work. They have no cover
-// and don't count toward today's total, but their records still count toward the overall streak, so nobody's streak
-// drops. To bring one back, move its line up into DAILY_GAMES (and give it its covers again: see the README).
+// Warmer, Poopdle and Forkful; Poopdle came back, cleaned up, on 15 Dec 2026). Their folders, saves and boards are
+// kept, so old links still work. They have no cover and don't count toward today's total, but their records still
+// count toward the overall streak, so nobody's streak drops. To bring one back, move its line up into DAILY_GAMES
+// (and give it its covers again: see the README).
 const RETIRED=[
   {slug:'fourcast',   name:'Fourcast',     icon:'🔲', cat:'word',   blurb:'Four words at once, nine guesses.', ready:true},                   // like Quordle
   {slug:'warmer',     name:'Warmer',       icon:'🌡️', cat:'word',   blurb:'Find the secret word by getting warmer.', ready:true},            // like Semantle
-  {slug:'poopdle',    name:'Poopdle',      icon:'💩', cat:'logic',  blurb:'Turn today\u2019s word into POOP, one letter at a time.', ready:true, show:'Solved in {tries} moves'}, // a word ladder to POOP (like Weaver)
   {slug:'forkful',    name:'Forkful',      icon:'♞', cat:'logic',  blurb:'One chess puzzle a day: find the winning move.', ready:true, show:'Solved · {score|slip}', zero:'Spotless'}, // chess puzzles
   {slug:'quartets',   name:'Quartets',     icon:'🟪', cat:'word',   blurb:'Sort sixteen words into four secret groups of four.', ready:true, show:'Solved · {score|mistake}', zero:'Perfect'}, // like Connections
   {slug:'crosslet',   name:'Crosslet',     icon:'✏️', cat:'word',   blurb:'A pocket-sized crossword to fill in a minute or two.', ready:true, show:'Solved in {time}'}, // like the NYT Mini
@@ -369,7 +370,7 @@ function report(doneSlugs,overall){
 // =====================================================================
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const T=(x,v)=>window.BackRoomLang?BackRoomLang.t(x,v):String(x).replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m);
-const EN_ONLY=/^(deepword|trivium|nearword|hunch|mainstream|puffer-party)$/;
+const EN_ONLY=/^(deepword|trivium|nearword|hunch|poopdle|mainstream|puffer-party)$/;
 // A puzzle's cover: its phone thumbnail (or preview.jpg where the cover is big on a sharp screen) with its name across
 // it (kit.css), its line, and today's status (plus its own streak) under it; a "Done" label on the picture once it's
 // finished today.

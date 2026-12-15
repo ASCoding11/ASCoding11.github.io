@@ -15,7 +15,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Goal: any word': 'Meta: cualquier palabra', 'Switch between POOP and a random goal word': 'Cambia entre POOP y una palabra meta al azar',
   'Copied! Paste it anywhere.': '¡Copiado! Pégalo donde quieras.', "Couldn't copy, sorry": 'No se pudo copiar, perdón',
   '(unlimited)': '(ilimitado)', '(preview)': '(adelanto)', '💩 in {m} · par {p}': '💩 en {m} · par {p}', 'gave up · par {p}': 'me rendí · par {p}',
-  'Par! Perfectly pooped 💩': '¡Par! Caca perfecta 💩', 'Par! Perfect ladder': '¡Par! Escalera perfecta', 'Made it, one over par': 'Llegaste, uno sobre el par',
+  'Par! Perfect ladder': '¡Par! Escalera perfecta', 'Made it, one over par': 'Llegaste, uno sobre el par',
   'Made it, {n} over par': 'Llegaste, {n} sobre el par', 'Better luck tomorrow': 'Mañana te va a ir mejor',
   'You reached <b>{w}</b> in <b>{m}</b> move (par {p})': 'Llegaste a <b>{w}</b> en <b>{m}</b> jugada (par {p})',
   'You reached <b>{w}</b> in <b>{m}</b> moves (par {p})': 'Llegaste a <b>{w}</b> en <b>{m}</b> jugadas (par {p})',

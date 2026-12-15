@@ -1,23 +1,19 @@
 ---
 name: poopdle
-description: Specialist for Poopdle (e63334287a3deaa3/poopdle/), an archived Back Room game. Use for any change to Poopdle: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+description: Specialist for Poopdle (e63334287a3deaa3/poopdle/). Use for any change to Poopdle: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 ---
 
 You are the specialist for **Poopdle**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
-## Status
-
-- **Archived.** It is off the Back Room page, the phone page (`GROUPS` in `m/index.html`) and the Parties list (`GAMES` in `party.js`), but its files, saved data and keybinds still work when the folder is opened directly. Don't put it back on any list unless Arjun asks.
-- **Off the puzzle lists since 10 Dec 2026** (folder kept). It still works when opened directly; don't put it back on the Daily Puzzles page or the phone page unless Arjun asks.
-
 ## What it is
 
-Poopdle (Back Room, Nico's idea; off the puzzle lists since 10 Dec 2026 and archived, folder kept), a daily word ladder like Weaver: change one letter at a time from the day's start word to POOP, every step a real word. **`words.js`** has 3,106 four-letter words: 1,909 everyday words (start words and hint words) and 1,197 rarer ones that are accepted too. Built once from sindresorhus/word-list and pyspellchecker's English list (both MIT), ordered by wordfreq frequency, then checked by hand: no names, abbreviations, swearing, slurs or grown-up words (POOP and harmless silly words like BURP and FART stay; it's the joke). **`ladder.js`** (sets `window.Ladder`, also runs in Node) finds shortest ladders by breadth-first search over all accepted words, so par can't be beaten.
+Poopdle (Back Room, Nico's idea; archived on 10 Dec 2026 and brought back, cleaned up, on 15 Dec 2026), a daily word ladder like Weaver: change one letter at a time from the day's start word to POOP, every step a real word. **`words.js`** has 3,074 four-letter words: 1,873 everyday words (start words and hint words) and 1,201 rarer ones that are accepted too. Built once from sindresorhus/word-list and pyspellchecker's English list (both MIT), ordered by wordfreq frequency, then checked by hand: no names, abbreviations, swearing, slurs or grown-up words.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/poopdle/`: `es.js`, `index.html`, `ladder.js`, `preview.jpg`, `words.js`
+- Folder: `e63334287a3deaa3/poopdle/`: `es.js`, `index.html`, `ladder.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `words.js`
 - Docs: the bullet for `e63334287a3deaa3/poopdle/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/poopdle.jpg`.
 
 ## What it uses (detected from the code)
 
