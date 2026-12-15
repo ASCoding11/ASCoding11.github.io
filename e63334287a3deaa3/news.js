@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.99.2', title: 'Bed Battles: smarter bots and a sunrise finish', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Bots no longer freeze when an enemy is across a gap they can\'t bridge.',
+      'Once the beds are gone, bots hunt down the last sleepers instead of wandering.',
+      'Sunrise at 12:00 ends every match: the team with the most sleepers left wins.']},
     {date: '2026-12-15', version: '2.99.1', title: 'Leaf Sweep: no more getting stuck short of acorns', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Cleared every open garden but can\'t afford the next gate? It now opens for you, in every story.',

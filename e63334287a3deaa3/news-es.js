@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: smarter bots and a sunrise finish": "Bed Battles: bots más listos y final al amanecer",
+    "Bed Battles": "Bed Battles",
+    "Bots no longer freeze when an enemy is across a gap they can't bridge.": "Los bots ya no se quedan quietos cuando un rival está al otro lado de un hueco que no pueden cruzar.",
+    "Once the beds are gone, bots hunt down the last sleepers instead of wandering.": "Cuando ya no quedan camas, los bots van a por los últimos dormilones en lugar de dar vueltas.",
+    "Sunrise at 12:00 ends every match: the team with the most sleepers left wins.": "El amanecer a las 12:00 termina cada partida: gana el equipo con más dormilones en pie.",
     "Leaf Sweep: no more getting stuck short of acorns": "Leaf Sweep: ya no te quedas atascado sin bellotas",
     "Leaf Sweep": "Leaf Sweep",
     "Cleared every open garden but can't afford the next gate? It now opens for you, in every story.": "¿Limpiaste todos los jardines abiertos pero no te alcanza para el siguiente portón? Ahora se abre solo, en todas las historias.",
