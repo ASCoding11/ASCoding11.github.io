@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.84.1', title: 'Describe your game idea', kind: 'fix',
+     items: [
+      'When you ask us to make a game, there\'s now a box to describe it: how you play it and what makes it fun.']},
     {date: '2026-12-15', version: '2.84', title: 'Two new looks: Doomsday and Dune Sea', kind: 'feature',
      cover: 'Make your choice', img: 'looks.jpg', tags: ['Doomsday', 'Dune Sea'], theme: true, items: [
       'Pick Doomsday for a storm-lit green citadel, or Dune Sea for drifting sand and a sandworm rising from the dunes.',

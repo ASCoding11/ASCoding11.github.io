@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Describe your game idea": "Describe tu idea de juego",
+    "When you ask us to make a game, there's now a box to describe it: how you play it and what makes it fun.": "Cuando nos pides que hagamos un juego, ahora hay un espacio para describirlo: cómo se juega y qué lo hace divertido.",
     "Two new looks: Doomsday and Dune Sea": "Dos estilos nuevos: Doomsday y Dune Sea",
     "Make your choice": "Elige tu bando",
     "Doomsday": "Doomsday",
