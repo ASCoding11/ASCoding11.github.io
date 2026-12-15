@@ -597,7 +597,7 @@
     for (const sx of [-1, 1]) { b.add(MO.chamferBox(0.07, h + 0.03, d + 0.03, 0.008), mat, m.clone().multiply(xf(sx * (w / 2 - 0.1), 0, 0)), c * 0.8); }
     b.add(MO.chamferBox(w + 0.03, 0.06, d + 0.03, 0.008), mat, m.clone().multiply(xf(0, h / 2 - 0.03, 0)), c * 0.85);
     b.add(new THREE.BoxGeometry(0.1, 0.02, 0.012), 'steel_dark', m.clone().multiply(xf(0, 0.05, d / 2 + 0.02)));
-    const r = Math.max(w, d) * 0.5 * (Math.abs(Math.sin(2 * (ry || 0))) * 0.25 + 1); b.col(x, y + h / 2, z, r * 2 * (w / Math.max(w, d)), h, r * 2 * (d / Math.max(w, d)), 'wood');
+    b.colR(ry || 0, x, y + h / 2, z, w, h, d, 'wood');      // turned with it (until December 2026 a square grown by up to a quarter when turned)
   };
   PR.crates = (b, x, z, ry, n) => { let k = 0; const c = Math.cos(ry), s = Math.sin(ry);
     for (let i = 0; i < n; i++) { const lx = (i % 3 - 1) * 1.0 + jit(0.1), lz = Math.floor(i / 3) * 0.75 + jit(0.08), top = i % 3 === 1 && rnd() < 0.7;
@@ -651,7 +651,10 @@
     const arch = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * PI; arch.push([Math.cos(a) * 1.12, Math.sin(a) * 0.85 + 0.5]); } arch.push([-1.12, 0], [1.12, 0]);
     b.add(MO.extrude(arch.slice(0, 11).concat([[-1.12, 0], [1.12, 0]]), 3.5), 'canvas', xf(0, 1.75, -2.0), 0.9);
     if (o && o.open) b.add(MO.extrude(arch.slice(0, 11).map((p) => [p[0] * 0.9, (p[1] - 0.5) * 0.9 + 0.5]).concat([[-1.0, 0.06], [1.0, 0.06]]), 0.02), 'void', xf(0, 1.75, -3.77));
-    b.col(0, 1.3, 1.6, 2.1, 2.6, 3.2, 'metal'); b.col(0, 1.55, -2.0, 2.3, 3.1, 3.7, 'wood');
+    /* colliders fitted to it (until December 2026 two boxes 2.6 and 3.1 m tall over the whole cab and bonnet, and the
+       bed): the front (wheels, wings, bumper), the bonnet, the cab, the bed to the top of its sides, the canvas in two */
+    b.col(0, 0.57, 2.19, 2.2, 1.14, 1.88, 'metal'); b.col(0, 1.45, 2.08, 1.1, 0.62, 1.78, 'metal'); b.col(0, 1.25, 0.55, 2.1, 2.5, 1.4, 'metal');
+    b.col(0, 0.8875, -2.0, 2.3, 1.775, 3.6, 'wood'); b.col(0, 2.1875, -2.0, 2.24, 0.825, 3.5, 'cloth'); b.col(0, 2.85, -2.0, 1.6, 0.5, 3.5, 'cloth');
     b.at();
   };
   PR.pole = (b, x, z, ry) => {
@@ -682,7 +685,7 @@
   PR.tent = (b, x, z, ry) => { b.at(x, 0, z, ry);
     b.add(MO.extrude([[-1.6, 0], [1.6, 0], [0, 1.9]], 3.6), 'canvas_dark', xf(0, 0, 0), 1.0); b.add(new THREE.BoxGeometry(1.5, 1.3, 0.04), 'void', xf(0, 0.65, 1.81));
     for (const s of [-1, 1]) { b.cyl('planks_dark', 0.03, 0.03, 2.0, 0, 1.0, s * 1.82, { seg: 5 }); PR.wire(b, 0, 1.9, s * 1.8, 0, 0.02, s * 3.2, 0.05); }
-    b.col(0, 0.8, 0, 2.6, 1.6, 3.6, 'cloth'); b.at(); };
+    b.col(0, 0.3, 0, 2.7, 0.6, 3.6, 'cloth'); b.col(0, 0.9, 0, 1.68, 0.6, 3.6, 'cloth'); b.col(0, 1.5, 0, 0.68, 0.6, 3.6, 'cloth'); b.at(); };      // (the ridge in three steps)
   PR.table = (b, x, z, ry) => { b.at(x, 0, z, ry); b.box('planks', 1.6, 0.05, 0.8, 0, 0.78, 0, { ch: 0.012 }); for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box('planks_dark', 0.06, 0.76, 0.06, sx * 0.72, 0.38, sz * 0.33, { ch: 0.01 });
     b.box('paint_olive', 0.42, 0.3, 0.26, -0.3, 0.955, 0.05, { ch: 0.02 }); b.cyl('steel_dark', 0.004, 0.004, 0.7, -0.44, 1.45, 0.05, { seg: 4 }); b.box('paint_dark', 0.2, 0.02, 0.26, -0.3, 1.0, 0.19, { ch: 0.005 });
     b.sph('glow_warm', 0.035, 0.42, 0.95, 0.0, { seg: 6, seg2: 4 }); b.cyl('brass', 0.05, 0.07, 0.12, 0.42, 0.87, 0, { seg: 8 });
@@ -1462,7 +1465,7 @@
   const rim = (b, m, r, wd) => { b.add(MO.lathe([[0, -wd / 2], [r * 0.55, -wd / 2], [r * 0.62, -wd * 0.3], [r * 0.66, wd * 0.3], [r * 0.6, wd / 2], [0, wd / 2]], LOW ? 10 : 14), 'wreck', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.7); };
   /* a lorry burnt out on its frame: the cab a shell with no glass, the bonnet sprung, the canvas gone from its hoops, the
      bed's planks charred through, tyres burnt off the rims, one wheel gone and that corner down. Nose toward local +Z.
-     Its colliders are the truck's. o.fire: still burning; o.mat: what is left of its paint (wreck, wreck_olive) */
+     o.fire: still burning; o.mat: what is left of its paint (wreck, wreck_olive) */
   PR.wreckTruck = (b, x, z, ry, o) => { o = o || {}; const q = own(x, z, 0x6a09e667), M = o.mat || 'wreck', tilt = (q() < 0.5 ? -1 : 1) * (0.05 + q() * 0.06);
     b.at(x, 0, z, ry); const T = (mt, w, h, d, lx, ly, lz, op) => b.box(mt, w, h, d, lx, ly - lx * tilt * 0.5, lz, Object.assign({ ch: 0.02, rz: tilt }, op || {}));
     for (const s of [-1, 1]) T('wreck', 0.1, 0.16, 5.6, s * 0.42, 0.6, -0.2);
@@ -1477,7 +1480,8 @@
     for (let i = 0; i < 4; i++) { if (q() < 0.25) continue; const zz = -3.5 + i * 1.0, bend = (q() - 0.5) * 0.4, p = []; for (let k = 0; k <= 8; k++) { const a = k / 8 * PI; p.push([Math.cos(a) * 1.08, 1.4 + Math.sin(a) * 0.85 + (k === 8 || k === 0 ? 0 : bend * Math.sin(a)), zz]); }
       b.add(MO.tube(p, 0.018, 4), 'steel_dark', xf(0, -tilt * 0.2, 0, 0, 0, tilt)); }      // the canvas's hoops, bare
     for (let i = 0; i < (LOW ? 3 : 6); i++) T(q() < 0.5 ? 'charcoal' : 'wreck', 0.15 + q() * 0.5, 0.04, 0.1 + q() * 0.3, (q() - 0.5) * 4, 0.03 + q() * 0.02 + 0.3, (q() - 0.5) * 7, { ch: 0, ry: q() * 3, rz: 0 });
-    b.col(0, 1.2, 1.6, 2.1, 2.4, 3.2, 'metal'); b.col(0, 0.9, -2.0, 2.3, 1.8, 3.7, 'metal');
+    b.col(0, 0.55, 2.19, 2.2, 1.1, 1.88, 'metal'); b.col(0, 1.36, 2.08, 1.1, 0.52, 1.78, 'metal'); b.col(0, 1.225, 0.55, 2.1, 2.45, 1.4, 'metal');      // the front, the bonnet, the cab
+    b.col(0, 0.605, -2.0, 2.24, 1.21, 3.6, 'metal'); for (const s of [-1, 1]) b.col(s * 1.08, 1.4, -2.0, 0.12, 0.4, 3.5, 'wood');      // the bed and what is left of its sides
     const c = new THREE.Vector3(0, 0, -0.6).applyMatrix4(b.base), f = new THREE.Vector3(0.1, 1.2, o.fire === 'cab' ? 1.2 : -1.4).applyMatrix4(b.base); b.at();
     if (o.fire) PR.blaze(b, f.x, f.y, f.z, o.fs || 1.5, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 3.4);
   };
@@ -1492,7 +1496,10 @@
     T(M, 1.62, 0.06, 1.65, 0, 1.5 - 0.08, -0.2, { ch: 0.02, rx: (q() - 0.5) * 0.15, rz: tilt + (q() - 0.5) * 0.12 });      // the roof, sagging
     T('charcoal', 1.4, 0.35, 0.5, 0, 0.98, -0.3, { ch: 0.04 }); T('charcoal', 1.4, 0.35, 0.5, 0, 0.98, -1.2, { ch: 0.04 });
     T('steel_dark', 1.3, 0.45, 0.05, 0, 0.78, 2.22, { ch: 0.02 }); T('void', 1.5, 0.4, 0.02, 0, 1.22, 0.62, { ch: 0, rx: -0.4 });
-    b.col(0, 0.8, 0, 1.9, 1.6, 4.5, 'metal');
+    /* colliders fitted to it: the body, the bonnet, the seats, the sagging roof on its four pillars, so a round through
+       the empty windows goes through and you can climb onto the bonnet or the roof */
+    b.col(0, 0.45, 0, 1.92, 0.9, 4.4, 'metal'); b.col(0, 0.975, 1.25, 1.6, 0.15, 1.6, 'metal'); b.col(0, 0.99, -0.75, 1.4, 0.18, 1.4, 'cloth');
+    b.col(0, 1.42, -0.2, 1.64, 0.1, 1.68, 'metal'); for (const [px, pz] of [[0.78, 0.55], [-0.78, 0.55], [0.78, -0.95], [-0.78, -0.95]]) b.col(px, 1.15, pz, 0.1, 0.5, 0.1, 'metal');
     const c = new THREE.Vector3(0, 1.0, -0.3).applyMatrix4(b.base); b.at();
     if (o.fire) PR.blaze(b, c.x, c.y, c.z, o.fs || 1.1, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 2.6);
   };
@@ -1509,7 +1516,8 @@
     b.add(MO.lathe([[0, 0], [1.05, 0], [1.1, 0.1], [1.02, 0.62], [0.85, 0.75], [0, 0.75]], LOW ? 10 : 16), M, xf(0.15, 1.78, 0.2, tt, ta, tt * 0.6, 1, 1, 1.15));      // the turret, knocked askew
     { const gx = 0.15 + Math.sin(ta) * 1.1, gz = 0.2 + Math.cos(ta) * 1.1, el = -0.12 - q() * 0.12; b.add(new THREE.CylinderGeometry(0.075, 0.09, 3.2, 10), M, xf(gx + Math.sin(ta) * 1.5 * Math.cos(el), 2.1 + Math.sin(el) * 1.5, gz + Math.cos(ta) * 1.5 * Math.cos(el), PI / 2 - el, ta, 0)); }
     b.box(M, 0.6, 0.06, 0.6, 0.6, 2.62, -0.1, { ch: 0.02, rx: -1.1, ry: ta });      // a hatch blown open
-    b.col(0, 1.0, 0, 3.3, 2.0, 6.2, 'metal');
+    b.col(0, 0.665, 0, 3.16, 1.33, 5.9, 'metal'); b.col(0, 1.0, 3.25, 2.5, 0.9, 0.7, 'metal'); b.col(0, 1.555, -0.3, 3.1, 0.45, 4.2, 'metal');      // the tracks and hull, the glacis, the upper hull
+    b.col(0, 1.89, -2.0, 2.4, 0.22, 1.6, 'metal'); b.col(0.15, 2.21, 0.2, 1.7, 0.86, 1.7, 'metal');      // the engine deck, the turret (until December 2026 one 2 m box: the turret stopped nothing)
     const c = new THREE.Vector3(0.1, 1.9, -0.6).applyMatrix4(b.base); b.at();
     if (o.fire) PR.blaze(b, c.x, c.y, c.z, o.fs || 1.6, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 4);
   };
