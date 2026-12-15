@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.101', title: 'Bed Battles: new pixel-art blocks and gear, every click counts', kind: 'feature',
+     cover: 'Fresh pixel-art look', tags: ['Bed Battles'], items: [
+      'Every block is redrawn as crisp pixel art: grass, soil, stone, bricks, planks, basalt, blossom and team felt with clean edges.',
+      'Swords, picks, axes, shears and the rest are new pixel-art items, held in 3D and shown in the hotbar and shop.',
+      'Fast clicking works: every click swings straight away, even at 15–20 clicks a second.']},
     {date: '2026-12-15', version: '2.100', title: 'Bed Battles: faster fights, bows and a feather pillow', kind: 'feature',
      cover: 'Bows and knockback combos', tags: ['Bed Battles'], items: [
       'Every click swings now: time your hits to land the moment they can be hurt again.',
