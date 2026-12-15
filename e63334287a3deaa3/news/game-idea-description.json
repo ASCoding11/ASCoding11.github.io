@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Describe your game idea",
+  "items": [
+    "When you ask us to make a game, there's now a box to describe it: how you play it and what makes it fun."
+  ],
+  "es": {
+    "Describe your game idea": "Describe tu idea de juego",
+    "When you ask us to make a game, there's now a box to describe it: how you play it and what makes it fun.": "Cuando nos pides que hagamos un juego, ahora hay un espacio para describirlo: cómo se juega y qué lo hace divertido."
+  }
+}
