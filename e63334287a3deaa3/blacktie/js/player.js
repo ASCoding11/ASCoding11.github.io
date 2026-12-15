@@ -857,8 +857,10 @@
   }
   function die(p, info) {
     p.alive = false; p.cover = null; p.melee = null;
-    var imp = info && info.dir ? info.dir.clone().multiplyScalar(info.force || 2) : new T.Vector3();
-    if (!p.actor.rag) { p.actor._vel = p.vel.clone(); RP.Rag.start(p.actor, imp, info && info.point, { dead: true }); }
+    // falls by a death clip (chars.js AP.die); a body already knocked down by the ragdoll stays down where it lies
+    if (p.actor.rag) p.actor.rag.alive = false;
+    else p.actor.die({ dir: info && info.dir, speed: p.speed, cover: p.state === 'cover' || p.stealth, shove: info && (info.explosion || info.car) ? Math.min(2.2, (info.force || 3) * 0.35) : 0 });
+    p.speed = 0; p.vel.set(0, 0, 0);
     setState(p, 'dead');
     RP.emit('playerDead', p);
   }
