@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Bed Battles: new pixel-art blocks and gear, every click counts",
+  "cover": "Fresh pixel-art look",
+  "tags": ["Bed Battles"],
+  "items": [
+    "Every block is redrawn as crisp pixel art: grass, soil, stone, bricks, planks, basalt, blossom and team felt with clean edges.",
+    "Swords, picks, axes, shears and the rest are new pixel-art items, held in 3D and shown in the hotbar and shop.",
+    "Fast clicking works: every click swings straight away, even at 15–20 clicks a second."
+  ],
+  "es": {
+    "Bed Battles: new pixel-art blocks and gear, every click counts": "Bed Battles: nuevos bloques y equipo en pixel art, cada clic cuenta",
+    "Fresh pixel-art look": "Nuevo estilo pixel art",
+    "Bed Battles": "Bed Battles",
+    "Every block is redrawn as crisp pixel art: grass, soil, stone, bricks, planks, basalt, blossom and team felt with clean edges.": "Todos los bloques están redibujados en pixel art nítido: hierba, tierra, piedra, ladrillos, tablones, basalto, flores y fieltro de equipo con bordes limpios.",
+    "Swords, picks, axes, shears and the rest are new pixel-art items, held in 3D and shown in the hotbar and shop.": "Espadas, picos, hachas, tijeras y lo demás son nuevos objetos en pixel art, en 3D en la mano y en la barra y la tienda.",
+    "Fast clicking works: every click swings straight away, even at 15–20 clicks a second.": "Hacer clic rápido funciona: cada clic golpea al instante, incluso a 15–20 clics por segundo."
+  }
+}
