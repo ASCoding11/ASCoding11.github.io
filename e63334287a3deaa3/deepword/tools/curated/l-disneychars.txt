@@ -274,6 +274,8 @@ morph
 # Nothing to write: every hand-written answer of weight 3 or more is famous enough to stay on the said list.
 
 [add]
+# plural spellings that belong to the singular answer
+si|sis
 # ---- more spellings and short names for answers the list already has
 mickey mouse|mickey|micky mouse|mickie mouse|sorcerer mickey|steamboat willie
 minnie mouse|minnie|mini mouse|minny mouse
@@ -865,6 +867,341 @@ Axel|lea
 Xehanort|master xehanort
 Aqua
 Ventus|ven
+mudka
+melvin
+morkubine porcupine
+mildred
+marina del rey
+freckles
+doli
+orddu
+orwen
+orgoch
+dallben
+mr spell
+mrs davis
+buttercup
+chatter telephone
+big baby
+chunk
+twitch
+sparks
+lenny
+etch
+rocky gibraltar
+benson
+harmony
+peas in a pod
+little green men|aliens|the claw aliens
+needleman
+smitty
+george sanderson
+ms flint
+terri and terry
+archie the scare pig|archie
+chum
+sheldon
+dr sherman
+minny
+mama topolino
+miles axlerod
+grem
+acer
+smokey
+miss fritter
+natalie certain
+river scott
+louise nash
+junior moon
+kevin
+ellie
+mordu|mor'du
+maudie
+young macguffin
+lord macguffin
+lord macintosh
+lord dingwall
+wee dingwall
+angus
+riley
+nostalgia
+bloofy
+pouchy
+lance slashblade
+val ortiz
+bree
+coach roberts
+poppa
+momma
+libby
+nash
+ramsey
+thunderclap
+forrest woodbush
+earl
+ernesto de la cruz|ernesto
+mama imelda|imelda
+dante
+pepita
+tia victoria
+chicharron
+frida kahlo
+corey the manticore|corey
+colt bronco
+moonwind
+terry
+jerry
+dorothea williams
+libba gardner
+curley
+dez
+giulia
+massimo
+ercole
+machiavelli
+uncle ugo
+daniela
+lorenzo
+4 town
+sox
+izzy hawthorne
+alisha hawthorne
+mo morrison
+darby steel
+aphie
+tuck and roll|tuck|roll
+major friedkin
+mark beaks
+violet sabrewing
+molly cunningham
+mepps
+gruffi
+zummi
+grammi
+sunni
+tummi
+cubbi
+gusto
+cavin
+calla
+toadie
+waffles
+morgana macawber
+moliarty
+monty monogram
+milly
+mitch
+meap
+moon butterfly
+mina loveberry
+meteora
+miss heinous
+hunter
+kikimora
+lilith clawthorne
+raine whispers
+gus porter
+andrias
+mateo
+migs
+zuzo
+naomi
+isabel
+gabe
+shuriki
+minimus
+baileywick
+wormwood
+miranda
+king roland
+james
+princess vivian
+lucinda
+hildegard
+jade
+ruby
+squeakers
+donny
+poppy
+bridget
+gregoria
+demi
+oxana
+bingo
+hissy
+mr lopart
+marina
+clank
+bobble
+fairy mary
+gruff
+nyx
+lord milori|milori
+minister of summer
+minister of winter
+minister of autumn
+minister of spring
+marty
+murtogg
+mullroy
+mr cotton
+jack the monkey
+angelica
+philip swift
+syrena
+weatherby swann
+henry turner
+carina smyth
+maccus
+mercer
+max dennison
+dani dennison
+allison
+emily binx
+topsy
+mr dawes
+admiral boom
+mrs brill
+mrs corry
+martha cox
+ms darbus
+kelsi nielsen
+jason cross
+zeke baylor
+coach bolton
+mikayla
+robby ray stewart|robby ray
+jackson stewart
+oliver oken
+jake ryan
+mason greyback
+theresa russo
+jerry russo
+professor crumbs
+muriel
+arwin
+carey martin
+bailey pickett
+woody fink
+miranda sanchez
+matt mcguire
+kate sanders
+ethan craft
+lanny
+eddie thomas
+victor baxter
+tanya baxter
+muffy
+mrs dabney
+charlie duncan
+pj duncan
+gabe duncan
+amy duncan
+bob duncan
+jessie prescott
+emma ross
+luke ross
+ravi ross
+zuri ross
+mrs kipling
+bertram
+trish
+farkle
+morpholomew
+ms grotke
+milo kamalani
+moose pruitt
+michael collins
+remy remington
+nancy green
+gloria sato
+benny
+chip whistler
+makini
+mzingo
+mwoga
+cheezi
+chungu
+reirei
+goigoi
+kiburi
+ushari
+anga
+timon's ma|timons mom
+mindy
+gunther
+gabo
+hal
+safi
+dario
+simon
+bazeema
+legend
+max keeble
+merlin jones
+dexter riley
+master gracey
+little leota
+constance hatchaway
+ezra
+phineas the ghost
+gelatoni
+stellalou
+cookieann
+olu mel
+wendell
+liver lips mcgrowl
+teddi barra
+gomer
+shaker
+lester
+stacey
+beret girl
+tank
+mr stork
+miss kitty
+mr mole
+# (merged into si)
+tagalong
+toby turtle
+otto
+shun gon
+hit cat
+peppo
+billy boss
+buster
+lumpjaw
+goosey loosey
+mayor turkey lurkey
+vinnie
+joey
+b dawg
+budderball
+mudbud
+rosebud
+buddha
+chloe the chihuahua
+papi
+delgado
+el diablo
+darwin
+blaster
+juarez
+hurley
+speckles
+mooch
+stan the dog
+underdog
+mrs quail
+lucy goose
+captain the horse
+junior the buffalo
+audrey the hen
+dijon
+buzzie
+flaps
+ziggy
+dizzy
 
 [drop]
 # The same character twice under a longer name: the longer name is now a spelling of the short one (see [add]).

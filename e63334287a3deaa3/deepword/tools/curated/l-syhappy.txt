@@ -91,6 +91,170 @@ gruntled
 [deep]
 
 [add]
+joyed
+glad hearted
+merry hearted
+cheerful hearted
+sunny side up
+pleased as can be
+delightful
+gleesome
+jolly good
+on a roll
+walking on sunshine
+on cloud seven
+starry eyed
+dreamy
+elevated
+inspired
+animated
+lively
+spirited
+zestful
+zippy
+bright eyed
+bright eyed and bushy tailed
+bushy tailed
+full of beans
+full of life
+in clover
+sitting pretty
+in the pink
+in good spirits
+in fine spirits
+high spirited
+good humored
+good humoured
+good natured
+sweet tempered
+even tempered
+at ease
+well content
+triumphal
+victorious
+celebratory
+celebrating
+partying
+whooping
+cheering
+laughing out loud
+chuckling
+giggling
+grinning from ear to ear
+smiling from ear to ear
+bouncing off the walls
+floating
+soaring
+high
+stoked out
+hyped up
+fired up
+revved up
+juiced
+wired
+charged up
+pumped up
+psyched up
+groovy
+peachy
+peachy keen
+hunky dory
+fine and dandy
+dandy
+swell
+grand
+great
+fab
+fabulous
+wonderful
+marvelous
+terrific
+super
+splendid
+brilliant
+ace
+awesome
+amazing
+stellar
+cracking
+like a kid at christmas
+like a kid on christmas morning
+pleased as pie
+pleased as a pig in muck
+gleeful as a child
+tickled to death
+tickled silly
+chuffed to bits
+over the rainbow
+in paradise
+in rapture
+in a good place
+in high feather
+in a merry mood
+in a good frame of mind
+feeling great
+feeling fine
+feeling groovy
+feeling blessed
+feeling lucky
+on top
+riding high
+flying
+lit up
+aglow
+glowy
+shining
+sparkling
+twinkly
+twinkling
+bright faced
+rosy cheeked
+heartwarmed
+warm hearted
+grateful hearted
+rewarded
+jammy
+energized
+energised
+invigorated
+refreshed
+revitalized
+rejuvenated
+hopeful
+enthusiastic
+amused
+playful
+frisky
+frolicsome
+sportive
+coltish
+kittenish
+skittish with joy
+waggish
+jokey
+jocular
+jocose
+gamesome
+larky
+light spirited
+lighthearted and gay
+insouciant
+nonchalant
+devil may care
+free and easy
+footloose
+fancy free
+footloose and fancy free
+free spirited
+unburdened
+unencumbered
+relieved
+reassured
+comforted
+consoled
+soothed
+blissed
+loved up
 # ---- more spellings for answers the list already has
 over the moon|over the moon with joy
 on cloud nine|cloud nine|on cloud 9|cloud 9|on a cloud|floating on a cloud|on cloud seven|sitting on cloud nine

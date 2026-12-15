@@ -189,6 +189,71 @@ rick the door technician
 # Nothing to write: every hand-written answer of weight 3 or more is on the said list.
 
 [add]
+BB-9E|bb9e
+Bobbajo
+Jemboc
+Bolla Ropal
+Bom Vimdin
+Boles Roor
+Aldar Beedo
+Dud Bolt
+Ebe Endocott
+Bozzie Baranta
+Rabe
+Jobal Naberrie
+Ruwee Naberrie
+Sola Naberrie
+Pooja Naberrie
+Ryoo Naberrie
+Tera Sinube
+BoShek|bo shek
+Captain Bewil
+John D Branon
+Bubo
+Labria
+Kabe
+Ickabel G'ont|ickabel
+Rebolt
+Sliro Barsha
+Bevel Lemelisk
+Booster Terrik
+Brejik
+Bendak Starkiller
+Bolook
+Belaya
+Brakiss
+Bollux
+Blue Max
+Bomo Greenbark
+Borvo the Hutt|borvo
+Borga the Hutt|borga
+Darth Baras
+Darth Tenebrous
+Darth Phobos
+Bowdaar
+Broonmark
+Blizz
+Lana Beniko
+Joruus C'baoth|joruus cbaoth|cbaoth
+Deliah Blue
+Robonino
+Brom Titus
+Bric
+Bane Malar
+Boga
+Happabore
+Bogling
+Bothan
+Bith
+Besalisk
+Barabel
+Bad Batch
+Gobi Glie
+Mon Calamari
+Bobbin
+Bariss
+Benthic Two Tubes|benthic
+Edrio Two Tubes|edrio
 # ---- more spellings and short names for answers the list already has
 luke skywalker|luke|master skywalker|luke sky walker
 darth vader|vader|darth vadar|lord vader|darth vador|dark vader

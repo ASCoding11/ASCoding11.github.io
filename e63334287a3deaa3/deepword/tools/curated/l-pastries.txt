@@ -138,6 +138,7 @@ bedfordshire clanger
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
 croissant|butter croissant|plain croissant|croissants au beurre|gipfeli|kruvasan|crescent pastry|ham and cheese croissant|croissant au jambon|chocolate filled croissant|cuernito|croisont|crossaint|croissaint
 donut|glazed donut|glazed doughnut|ring donut|ring doughnut|krispy kreme|sprinkle donut|chocolate donut|sugar donut|old fashioned donut|cake donut|dunkin donut|powdered donut|doughnuts and donuts|dona|apple cider donut|cider donut|chocolate glazed donut|frosted donut|ponchik|ponchiki|gogosi|maple donut
@@ -197,7 +198,7 @@ iced bun|iced buns|iced fingers|finger buns|london bun|swiss bun|sticky finger b
 yum yum|yumyum|yumyums|yum yum doughnut
 spanakopita|spanakopitas|spanikopita|spanokopita|spinach and feta pie|spinach feta pie|spanakopitakia|spinach triangles
 tiropita|tyropita|tiropitakia|tiropites|cheese triangles
-burek|bourek|boureka|bourekas|borek pastry|boreks|burekas|meat burek|cheese burek|pita bosnian
+burek|bourek|boureka|bourekas|borek pastry|boreks|meat burek|cheese burek|pita bosnian
 jamaican patty|jamaican patties|jamaican beef patty|beef patties|jamaican pattie|chicken patty jamaican|haitian patty|pate haitien|haitian pate
 concha|conchas|mexican sweet bread|pan dulce mexicano|concha bread
 mooncake|mooncakes|yue bing|moon cakes chinese|snow skin mooncake
@@ -693,3 +694,356 @@ Savory pastry|savoury pastry|cheese pastry|meat pastry|spinach pastry|ham and ch
 Fruit pastry|fruit pastries|apple pastry|cherry pastry|berry pastry|jam pastry|jam puff
 Nutella pastry|nutella puff|chocolate puff
 Custard pie|custard pies|egg custard pie|coconut custard pie|buttermilk pie|chess pie|sugar cream pie indiana
+Chicken pot pie
+Shepherd's pie
+Cornish pasty
+Bacon turnover
+Cheese twist
+Cinnamon twist
+Chocolate twist
+Cherry danish
+Prune danish
+Almond danish
+Chocolate croissant
+Pain au lait
+Pain aux amandes
+Chausson
+Cream puff
+Choux bun
+Craquelin
+Profiteroles au chocolat
+Gateau St Honore
+Tarte au citron
+Tarte aux framboises
+Galette des rois
+Bichon au citron
+Pain viennois
+Chocolatine
+Bostock
+Choquette
+Tourte
+Chausson aux poires
+Duchesse
+Divorce
+Polonaise
+Conversation
+Apple strudel
+Krautstrudel
+Millirahmstrudel
+Krapfen
+Kipferl
+Vanillekipferl
+Plunderteig
+Bienenstich
+Florentiner
+Bethmannchen
+Eberswalder spritzkuchen
+Prasselkuchen
+Croissant aux framboises
+Mohnkuchen
+Danish pastry
+Kringel
+Birthday kringle
+Saffron bun|lussekatt
+Cinnamon swirl
+Prinsesstarta
+Napoleonbakelse
+Wienerbrod pinwheel
+Karelian pie
+Runeberg torte|runebergintorttu
+Berlinermunkki
+Pasty bun
+Joulutorttu star
+Appelbol
+Speculaasbrokken
+Gevulde speculaas
+Banketstaaf
+Olykoek
+Pao de Deus
+Pastel de nata de Belem
+Bolo de arroz
+Croissant brioche
+Caña de crema
+Bartolillo
+Pantxineta
+Tarta de Santiago
+Pastel cordobes
+Flaó
+Santa Rosa
+Zeppola di San Giuseppe
+Pasticcini
+Diplomatico
+Bomba
+Frittella
+Ventaglio
+Cannoncini
+Treccia
+Sfogliatina
+Strudel di mele
+Bocconotto
+Pardula
+Cuddura
+Buccellato
+Pignolata
+Crema catalana tart
+Chocolate eclair
+Coffee danish
+Cinnamon bun
+Pecan roll
+Honey bun
+Jelly donut
+Boston cream donut
+French cruller
+Maple bar
+Bavarian cream donut
+Cream stick
+Toaster strudel
+Pie pop
+Kouign amann muffin
+Cruffin
+Cruff
+Brownie croissant
+Sourdough croissant
+Bostock brioche
+Pumpkin danish
+Pastry puff
+Cheese straws
+Chicken bake
+Mince and onion pie
+Pork and apple roll
+Vanilla slice
+Custard slice
+Maid of honour
+Cumberland rum nicky
+Jam tart
+Butterscotch tart
+Belgian slice
+Fudge doughnut
+Sugar doughnut
+Iced finger
+Lattice pie
+Fruit tart
+Custard tart
+Egg tart
+Pao doce
+Pastel de choclo
+Pastel de queso
+Pastel de pollo
+Empanada tucumana
+Empanada mendocina
+Cañoncito de dulce de leche
+Pastafrola|pasta frola
+Sacramento
+Bizcochito
+Chilenitos
+Sopaipilla pasada
+Alfajor de maicena
+Pastel de yuca
+Pastelito de carne
+Pan de jamon
+Mallorca bun
+Cuerno
+Marranito|puerquito
+Oreja mexicana
+Empanada de calabaza
+Beso
+Bigote
+Novia
+Garibaldi
+Gorditas de nata
+Pan dulce
+Bunuelos de rodilla
+Turrón de doña pepa
+Alfajor de penca
+Kolach
+Oponki
+Napoleonka krakowska
+Szarlotka
+Babka drozdzowa
+Kremesnita
+Burek sa mesom
+Baklava sarma
+Strukli
+Bureka|burekas
+Rugelach chocolate
+Hamantash
+Babka chocolate
+Knafeh
+Kanafeh nabulsieh
+Sambusa
+Lahm bi ajeen
+Borek
+Su borek
+Pogaca peynirli
+Fistik dolama
+Havuc dilim
+Sarigi burma
+Trilece
+Simit pogaca
+Paçanga boregi
+Nazook armenian
+Shekerbura azeri
+Qutab
+Samsa uzbek
+Pirog
+Ushki
+Vertuta
+Kiflik
+Indiáner
+Linzer
+Buchta
+Rakvička
+Laskonka
+Indianek
+Šáteček|satecek
+Štrúdla
+Mahua twist
+Egg tart hong kong
+Husband cake
+Lotus seed paste bun
+Ham and egg bun
+Taro puff
+Wu gok
+Flaky egg tart
+Lo po beng
+Sun cake taiwanese
+Taro cake pastry
+Shanghai mooncake
+Cantonese mooncake
+Suzhou mooncake
+Egg yolk crisp
+Uguisu pan
+Jam pan
+An butter
+Mont blanc
+Hokkaido cheese tart
+BAKE cheese tart
+Maejakgwa
+Curry puff
+Roti john
+Roti boy
+Mexican bun
+Ensaymada filipina
+Inipit
+Buko tart
+Empanada ilocos
+Egg pie filipino
+Martabak manis
+Pyaaz kachori
+Patti samosa
+Puff pastry samosa
+Veg puff
+Mawa kachori
+Elephant ear
+Palmier biscuit
+Koloocheh
+Qottab yazdi
+Baghlava
+Koolooche
+Chebakia moroccan
+M'hencha|snake pastry
+Briouat with almonds
+Pastilla au poulet
+Dziriate
+Kahk
+Goulash egyptian
+Mandazi swahili
+Kaimati
+Buns nigerian
+Meat pie
+Sausage roll nigerian
+Vetkoek mince
+Vanilla slice australian
+Custard tart australian
+Matchstick|cream matchstick
+Jam doughnut
+Finger bun
+Pasty australian
+Sausage roll australian
+Mince pie australian
+Cheese and bacon roll
+Steak pie
+Peppersteak pie
+Butter chicken pie
+Mussel pie
+Louise slice
+Neenish
+Fruit mince pie
+Pinwheel scone
+Date scone
+Pumpkin scone
+Butter tart canadian
+Nanaimo
+Dutchie
+Babka cinnamon
+Danish ring
+Bear paw
+Kolache sausage
+Sopapilla cheesecake
+Beignets
+Calas
+Zeppoles
+Haupia pie
+Guava cheese danish
+Empanada argentina
+Pastel brasileiro
+Coxinha de frango
+Enroladinho
+Torta de limao
+Pastel de queijo brasileiro
+Carolina
+Bola de berlim portuguesa
+Palmier portuguese
+Travesseiro de Sintra
+Pastel de Chaves
+Croissant brioche portugues
+Merendeira
+Folar
+Empada de galinha
+Pastel de massa tenra
+Chamuça
+Peach cobbler
+Apple crumble pie
+Banoffee pie
+Fig tart
+Mixed berry pie
+Strawberry rhubarb pie
+Sweet potato pie
+Shoofly pie
+Boston cream pie
+Mississippi mud pie
+French silk pie
+Coconut cream pie
+Banana cream pie
+Chocolate cream pie
+Lemon bar
+Pear danish
+Cream cheese croissant
+Spinach and feta pastry
+Spanakopita triangle
+Feta parcel
+Empanada de queso
+Spinach puff
+Gruyere puff
+Cheese danish braid
+Danish braid
+Blueberry croissant
+Raspberry croissant
+Matcha croissant
+Ube croissant
+Bacon croissant
+Croissant aux epinards
+Croissant au fromage
+Spinach croissant
+Hazelnut croissant
+Nutella croissant
+Cinnamon danish
+Peach danish
+Pecan pinwheel
+Choux au craquelin
+Salted caramel eclair
+Vanilla eclair
+Strawberry eclair
+Pistachio eclair
+Raspberry eclair
+Lemon eclair

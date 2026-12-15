@@ -122,3 +122,152 @@ barbados gooseberry
 # Two tropical fruits the list did not have.
 Ice cream bean|inga|ice cream beans
 Mamoncillo|spanish lime|genip|quenepa
+# More tropical fruits: named mango, banana, pineapple, papaya and guava varieties, and fruits of Southeast Asia, India, Africa, the Amazon and the Caribbean.
+Alphonso mango|alphonso|hapus mango
+Ataulfo mango|ataulfo|honey mango|champagne mango
+Kent mango
+Keitt mango
+Tommy Atkins mango|tommy atkins
+Haden mango
+Kesar mango
+Carabao mango|manila mango|philippine mango
+Nam Dok Mai mango
+Chaunsa mango|chausa mango
+Langra mango
+Dasheri mango
+Totapuri mango
+Francis mango
+Julie mango
+Sindhri mango
+Kensington Pride mango|bowen mango
+Banganapalli mango
+Himsagar mango
+Irwin mango
+Palmer mango
+Neelum mango
+Mallika mango
+Amrapali mango
+Anwar Ratol mango
+Green mango|unripe mango
+Gros Michel banana|gros michel
+Manzano banana|apple banana
+Burro banana
+Saba banana
+Lakatan banana|lakatan
+Latundan banana
+Senorita banana
+Praying hands banana
+Pisang raja
+Nendran banana
+Goldfinger banana
+Mysore banana
+Ney poovan
+Thai banana|kluai namwa
+Fehi banana
+Pink banana
+Horn plantain
+Green plantain
+Smooth cayenne pineapple|smooth cayenne
+Queen pineapple
+Red Spanish pineapple
+Sugarloaf pineapple|kona sugarloaf
+White pineapple
+Pink pineapple
+Pernambuco pineapple
+Solo papaya
+Maradol papaya
+Red lady papaya
+Babaco
+Mountain papaya
+King coconut
+Young coconut|green coconut|thai coconut
+Macapuno
+Pink guava
+White guava
+Thai guava
+Lemon guava
+Arazá|araza
+Cas guava|costa rican guava
+Yellow passion fruit
+Purple passion fruit
+Sweet granadilla
+Giant granadilla|badea
+Sweet calabash
+Yellow dragon fruit|yellow pitaya
+Red dragon fruit
+White dragon fruit
+Mammee apple|mamey apple|mamee apple
+Green sapote
+South American sapote|chupa chupa
+Pond apple
+Mountain soursop
+Soncoya
+Guamuchil|manila tamarind|madras thorn
+Jamaica cherry|panama berry|aratiles|strawberry tree of the tropics
+Governors plum|batoko plum
+Rukam
+Lovi lovi
+Kokum
+Button mangosteen
+Achachairu|achacha
+Charichuelo
+Bakupari
+Lemon drop mangosteen
+Marian plum|gandaria|plum mango|maprang
+Kuini|kuweni
+Bambangan
+Binjai
+Horse mango
+African mango|bush mango|ogbono
+African star apple|agbalumo|udara
+Sugar palm fruit|kaong|attap chee
+Ice apple|toddy palm fruit|palmyra fruit|nungu|tadgola
+Nipa palm fruit
+Cocoplum|coco plum
+Sea grape
+Guavaberry
+Otaheite apple|malay apple|pomerac
+Jocote|red mombin|siriguela|sineguelas
+Umbu
+Kepel apple|kepel
+Mata kucing
+Pitomba
+Uvaia
+Cambuca
+Cambuci
+Mangaba
+Murici
+Tucuma
+Bacaba
+Pataua
+Uxi
+Mapati|amazon tree grape
+Macambo
+Cocona
+Star gooseberry|otaheite gooseberry|country gooseberry
+Karonda|karanda|bengal currant
+Phalsa|falsa
+Wood apple|kaitha|elephant apple fruit
+Elephant apple|dillenia
+Indian jujube|ber|chinese date of india
+Khirni
+Monthong durian
+Musang King durian|musang king
+Red durian
+Longkong
+Dalandan
+Dayap
+Tahiti lime
+Sweet lime|mosambi|mousambi
+African breadfruit|ukwa
+Saba senegalensis|madd fruit
+Gingerbread plum
+Shea fruit
+Jackalberry
+Polynesian plum
+Vi apple|otaheite plum
+Tropical almond fruit|indian almond fruit
+Malabar plum|rose apple of malabar
+Florida avocado|slimcado
+Choquette avocado
+Bullocks heart|bullock heart|annona reticulata|reticulated custard apple

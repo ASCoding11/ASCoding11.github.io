@@ -31,3 +31,10 @@ Iqaluit
 Fredericton
 Charlottetown
 Yellowknife
+
+[add]
+# Other names and spellings people type.
+quebec|province of quebec
+quebec city|ville de quebec
+newfoundland and labrador|newfoundland & labrador|nfld
+northwest territories|north west territories|northwest territory

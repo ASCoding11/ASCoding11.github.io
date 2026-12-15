@@ -131,6 +131,48 @@ leap
 clowder
 
 [add]
+# ---- more answers (batch 62)
+maelstrom|maelstrom of salamanders
+consortium|consortium of crabs
+chorus|chorus of frogs
+hurtle|hurtle of sheep
+nye|nide|nide of pheasants
+wreck|wreck of seabirds
+chirm|chirm of finches
+dout|dout of wildcats
+dowt|dowt of wildcats
+hermitage|hermitage of thrushes
+prattle|prattle of parrots
+chattering|chatter of budgerigars
+badling|badling of ducks
+safe|safe of ducks
+rush|rush of pochards
+knob|knob of teal
+ubiquity|ubiquity of sparrows
+flotilla|flotilla of swordfish
+galaxy|galaxy of starfish
+dule|dole
+glide|glide of flying fish
+loomery|loomery of guillemots
+gannetry
+heronry
+gullery
+ternery
+swannery
+aviary
+apiary
+cattery
+remuda|remuda of horses
+flange|flange of baboons
+pitying|piteousness of doves
+cote|cote of doves
+crowd
+gathering
+throng
+multitude
+assembly
+pageant|pageant of peacocks
+pod of hippos
 # ---- the whole phrase, for answers the list already has
 herd|herd of cows|herd of cattle|herd of elephants|herd of deer|herd of horses|herd of buffalo|herd of sheep|herd of goats|herd of zebras
 flock|flock of sheep|flock of birds|flock of geese|flock of seagulls|flock of pigeons
@@ -336,7 +378,7 @@ Farrow|farrow of piglets|farrow of pigs
 Rangale|rangale of deer
 Den|den of snakes|den of foxes|den of wolves
 Roost|roost of bats|roost of birds
-Pair|couple|pair of horses
+Pair|couple|pair of horses|couple of hounds
 Brace|brace of ducks|brace of pheasants|brace of grouse
 Menagerie
 Livestock

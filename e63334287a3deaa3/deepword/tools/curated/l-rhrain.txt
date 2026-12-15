@@ -186,6 +186,104 @@ bus lane
 slow lane
 inclined plane
 paper chain
+Hussein
+Duquesne
+Coltrane
+Fontaine
+Jermaine|germaine
+Charmaine
+Payne
+Caine
+Montaigne
+Touraine
+Cockaigne
+Bain
+Raine
+Mary Jane
+Lois Lane
+Penny Lane
+Lovers Lane
+Calamity Jane
+Citizen Kane
+Michael Caine
+Spanish Main
+Frankfurt am Main
+Ichabod Crane
+Frasier Crane
+Lions mane
+Weight gain
+Capital gain
+Growing pain
+Back pain
+Chest pain
+Fighter plane
+Astral plane
+Model plane
+Coastal plain
+Abyssal plain
+Water main
+Varicose vein
+Jugular vein
+Portal vein
+Public domain
+Eminent domain
+Cell membrane
+All terrain
+Night train
+Ghost train
+Soul train
+Commuter train
+Express train
+Model train
+Runaway train
+Goods train
+Mail train
+Electric train
+Subway train
+Bike chain
+Gold chain
+Mountain chain
+Door chain
+Anchor chain
+Tower crane
+Paper crane
+Gantry crane
+Country lane
+Passing lane
+Turn lane
+Walking cane
+Coffee stain
+Ink stain
+Wine stain
+Check rein
+Down the drain
+Muscle strain
+Ankle sprain
+Big brain
+Cross country train
+Choo choo train
+Love train
+Holy grain
+Ancient grain
+Cereal grain
+Domaine
+Lorain
+Tamerlane
+Fast train
+High speed train
+Mule train
+Peace train
+Crazy train
+Midnight train
+Last train
+Long train
+Air lane
+Shipping lane
+Inside lane
+Outside lane
+Memory drain
+Brain strain
+Pain train
 
 [drop]
 # Data answers that do not end in the sound of "rain": both end in a weak "sun".

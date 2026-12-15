@@ -135,6 +135,179 @@ open flame
 claim to fame
 # ---- spellings
 inflame|enflame
+Trade name
+Street name
+Band name
+Team name
+Host name|hostname
+Path name|pathname
+Class name
+Company name
+Business name
+Product name
+Project name
+Display name
+Account name
+Full name
+Legal name
+Real name
+Christian name
+Baptismal name
+Married name
+Proper name
+Common name
+Scientific name
+Latin name
+Generic name
+Species name
+Ring name
+Call name
+Good name
+Clan name
+House name
+Baby name
+Boy name
+Girl name
+Dog name
+Cat name
+Name and shame
+In name only
+Big game
+Dice game
+Team game
+Title game
+Bowl game
+Championship game
+Playoff game
+All-star game
+Opening game
+Final game
+Numbers game
+Name game
+Head game
+Love game
+Computer game
+Mobile game
+Online game
+Arcade game
+Puzzle game
+Memory game
+Finger game
+Pickup game|pick-up game
+Long game
+Short game
+Tie game
+Practice game
+Zero-sum game
+Money game
+Con game
+Dating game
+Losing game
+Winning game
+Power game
+Lawn game
+Field game
+Outdoor game
+Indoor game
+Parlor game|parlour game
+Carnival game
+Kids game
+Children's game
+Playground game
+Trivia game
+Quiz game
+Minigame|mini game
+Metagame
+Midgame
+Same game
+Next game
+Last game
+First game
+Season game
+Road game
+Night game
+Day game
+Cup game
+League game
+Exhibition game
+Friendly game
+Rivalry game
+Bike frame
+Bicycle frame
+Car frame
+Steel frame
+Timber frame
+Glasses frame
+Eyeglass frame
+Spectacle frame
+Mirror frame
+Cold frame
+Keyframe|key frame
+Still frame
+Video frame
+Data frame
+Iframe
+Wireframe
+Embroidery frame
+Quilting frame
+Weaving frame
+Walking frame
+Zimmer frame
+Roof frame
+Wall frame
+House frame
+Poster frame
+Digital frame
+Space frame|spaceframe
+Body frame
+Olympic flame
+Candle flame
+Gas flame
+Blue flame
+Twin flame
+Pilot flame
+Burning flame
+Torch flame
+Insurance claim
+Land claim
+False claim
+Injury claim
+Legal claim
+Prior claim
+Rival claim
+Stake a claim
+Mining claim
+Baggage claim
+Warranty claim
+Tax claim
+Rise to fame
+Walk of fame
+Fifteen minutes of fame
+Ill fame
+Instant fame
+Overnight fame
+World fame
+For shame
+What a shame
+Crying shame
+Walk of shame
+Hall of shame
+Put to shame
+Take aim
+Main aim
+Common aim
+The same
+All the same
+Just the same
+Much the same
+Self-blame
+Shift the blame
+Take the blame
+Notre Dame
+Grande dame|grand dame
+Pantomime dame
+Mame
+Name of the game
 
 [drop]
 # Not words people use, or nonsense formed by a prefix.

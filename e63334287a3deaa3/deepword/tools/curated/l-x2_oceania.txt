@@ -36,3 +36,108 @@ Niue
 Tokelau
 Pitcairn Islands
 Wallis and Futuna
+
+[add]
+# Territories, states, island groups and well-known islands of Oceania (the list already takes Bora Bora,
+# Tasmania and Easter Island, so single islands count).
+Australian Capital Territory|act
+Northern Territory
+Queensland
+New South Wales
+Victoria
+Western Australia
+South Australia
+North Island
+South Island
+Stewart Island
+Kermadec Islands
+Auckland Islands
+Campbell Island
+Antipodes Islands
+Bounty Islands
+Snares Islands
+Macquarie Island
+Ashmore and Cartier Islands
+Coral Sea Islands
+Heard Island and McDonald Islands|heard island
+Torres Strait Islands
+Wake Island
+Midway Atoll|midway islands|midway
+Johnston Atoll
+Baker Island
+Howland Island
+Jarvis Island
+Kingman Reef
+Palmyra Atoll
+New Guinea
+West Papua|papua province
+New Britain
+New Ireland
+Manus Island|manus
+Bismarck Archipelago
+Yap
+Chuuk|truk
+Pohnpei
+Kosrae
+Tinian
+Rota
+Marquesas Islands|marquesas
+Tuamotu Islands|tuamotus|tuamotu
+Society Islands
+Austral Islands
+Gambier Islands
+Moorea
+Raiatea
+Huahine
+Loyalty Islands
+Isle of Pines
+Rarotonga
+Aitutaki
+Rotuma
+Viti Levu
+Vanua Levu
+Taveuni
+Lau Islands
+Yasawa Islands
+Kadavu
+Gilbert Islands
+Phoenix Islands
+Line Islands
+Kiritimati
+Tarawa
+Funafuti
+Majuro
+Kwajalein
+Bikini Atoll
+Enewetak
+Espiritu Santo
+Efate
+Tanna
+Guadalcanal
+Malaita
+Henderson Island
+Upolu
+Savaii
+Tutuila
+Tongatapu
+Vavau
+Maui
+Oahu
+Kauai
+Molokai
+Lanai
+Big Island
+Niihau
+Bougainville Island
+Banaba
+Wallis Island|uvea
+Futuna
+Swains Island
+Ducie Island
+Oeno Island
+Fraser Island|kgari
+Kangaroo Island
+Tiwi Islands
+Rottnest Island
+Great Barrier Island
+Waiheke Island

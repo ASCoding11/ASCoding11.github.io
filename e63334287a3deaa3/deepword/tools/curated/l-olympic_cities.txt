@@ -116,6 +116,7 @@ London|Londres
 Vancouver|Vancouver-Whistler
 Atlanta|ATL
 Pyeongchang|Pyongchang
+Pyeongchang|pyeong chang
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

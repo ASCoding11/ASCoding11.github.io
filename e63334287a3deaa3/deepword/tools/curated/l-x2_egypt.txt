@@ -44,3 +44,691 @@ Sobekneferu
 Senet
 Taweret
 Nilometer
+
+[add]
+# Batch: more real answers, broad on purpose
+Wesekh collar|usekh collar|broad collar
+Heart amulet
+Djed pillar
+Ankh amulet
+Hu and sia
+Bubastis temple
+Temple of bastet
+Temple of ptah
+Temple of mut
+Temple of khonsu
+Temple of montu
+Temple of sobek
+Temple of satet
+Temple of seti i at abydos
+Temple of ramesses ii at abydos
+Temple of derr
+Temple of gerf hussein
+Temple of wadi es-sebua
+Qasr ibrim
+Buhen
+Semna
+Mirgissa
+Uronarti
+Nubian fortresses
+Walls of the ruler
+Way of horus
+Faiyum oasis
+Crocodilopolis
+Leontopolis
+Mendes
+Athribis
+Busiris
+Letopolis
+Lycopolis
+Cynopolis
+Oxyrhynchus
+Antinoopolis
+Ptolemais
+Naukratis
+Canopus
+Heracleion|thonis
+Pompey's pillar
+Alexandria catacombs
+Tomb of alexander
+Soma
+Mouseion
+Bent pyramid of sneferu
+Dream of thutmose iv
+Sphinx stele
+Hatshepsut's obelisk
+Punt reliefs
+Battle of kadesh reliefs
+Poem of pentaur
+Kadesh inscriptions
+Merneptah's victory
+Israel stele
+Sea peoples reliefs
+Harris papyrus
+Harem conspiracy
+Tomb robbery papyri
+Strike at deir el-medina
+# Batch: more real answers, broad on purpose
+Amun-Ra|amon ra
+Amaunet
+Aker
+Am-heh
+Andjety
+Anhur|onuris
+Arensnuphis
+Ash
+Astarte
+Anat
+Baal
+Babi
+Banebdjedet
+Bat
+Buchis
+Dedun
+Denwen
+Ennead
+Ogdoad
+Hapy
+Hedjhotep
+Heh
+Hauhet
+Hemsut
+Heqet
+Hesat
+Horus the elder|haroeris
+Harpocrates
+Harsiese
+Hu
+Iah
+Ihy
+Imentet
+Imsety
+Duamutef
+Qebehsenuef
+Four sons of horus
+Iusaaset
+Kauket
+Kek
+Khenti-amentiu
+Kherty
+Maahes
+Mafdet
+Mandulis
+Mehen
+Mehet-weret
+Menhit
+Meretseger
+Meskhenet
+Mnevis
+Naunet
+Nehebkau
+Nefertem
+Nemty
+Nu|nun
+Pakhet
+Petbe
+Qetesh
+Raet-tawy
+Renenutet
+Renpet
+Reshep
+Sah
+Satis
+Sepa
+Shai
+Shed
+Shezmu
+Sia
+Sopdet
+Sopdu
+Sokar
+Ptah-sokar-osiris
+Tatenen
+Tayet
+Tjenenet
+Wadj-wer
+Wepwawet
+Werethekau
+Weneg
+Wosret
+Yam
+Unut
+Hathor-sekhmet
+Neper
+Amenhotep i
+Amenhotep ii
+Amenhotep iv
+Thutmose i
+Thutmose ii
+Thutmose iv
+Tutankhaten
+Ramesses i
+Ramesses ii|ramses the great
+Ramesses iv
+Ramesses v
+Ramesses vi
+Ramesses ix
+Ramesses xi
+Seti ii
+Siptah
+Tausret|twosret
+Amenmesse
+Setnakhte
+Ahmose i
+Ahmose-nefertari
+Kamose
+Seqenenre tao
+Sobekhotep
+Neferhotep
+Mentuhotep ii
+Mentuhotep iii
+Amenemhat i
+Amenemhat ii
+Amenemhat iii
+Senusret i
+Senusret ii
+Senusret iii
+Hor
+Khendjer
+Apepi
+Khyan
+Salitis
+Djedefre
+Shepseskaf
+Userkaf
+Sahure
+Neferirkare
+Nyuserre
+Unas
+Teti
+Pepi i
+Merenre
+Nitocris
+Khasekhemwy
+Peribsen
+Den
+Djer
+Djet
+Aha|hor-aha
+Merneith
+Qa'a
+Anedjib
+Semerkhet
+Scorpion king
+Iry-hor
+Huni
+Sekhemkhet
+Khaba
+Sanakht
+Nebka
+Piye
+Shabaka
+Shebitku
+Taharqa
+Tantamani
+Necho i
+Necho ii
+Psamtik i
+Psamtik ii
+Psamtik iii
+Apries
+Amasis ii
+Nectanebo i
+Nectanebo ii
+Teos
+Hakor
+Nepherites
+Cambyses
+Darius i
+Alexander the great
+Ptolemy i soter
+Ptolemy ii philadelphus
+Ptolemy iii
+Ptolemy iv
+Ptolemy v
+Ptolemy xii
+Ptolemy xiii
+Ptolemy xiv
+Caesarion|ptolemy xv
+Arsinoe ii
+Arsinoe iv
+Berenice ii
+Cleopatra selene
+Mark antony
+Shoshenq i
+Osorkon
+Takelot
+Pinedjem
+Herihor
+Smendes
+Psusennes i
+Amenemope
+Siamun
+Neferneferuaten
+Meritaten
+Kiya
+Mutnedjmet
+Ahhotep
+Hetepheres
+Khentkaus
+Meresankh
+Isetnofret
+Meritamen
+Bintanath
+Senenmut
+Amenhotep son of hapu
+Ptahhotep
+Kagemni
+Sinuhe
+Wenamun
+Ineni
+Rekhmire
+Nakht
+Menna
+Sennedjem
+Kha
+Maya
+Yuya
+Thuya
+Ankhesenpaaten
+Great pyramid of giza
+Pyramid of khafre
+Pyramid of menkaure
+Pyramid of unas
+Pyramid of teti
+Pyramid of meidum|meidum pyramid
+Black pyramid
+White pyramid
+Layer pyramid
+Buried pyramid
+Pyramid of sahure
+Pyramid of userkaf
+Pyramid of amenemhat iii
+Queens' pyramids
+Great sphinx of giza
+Sphinx of memphis
+Avenue of sphinxes
+Temple of karnak
+Hypostyle hall
+Precinct of amun-re
+Temple of hatshepsut|djeser-djeseru
+Ramesseum
+Medinet habu
+Temple of seti i
+Abydos
+Osireion
+Temple of horus at edfu
+Temple of hathor at dendera
+Dendera zodiac
+Temple of kom ombo
+Temple of esna
+Temple of khnum
+Kalabsha
+Temple of dendur
+Temple of debod
+Temple of taffeh
+Temple of ellesyia
+Wadi es-sebua
+Amada
+Beit el-wali
+Speos artemidos
+Deir el-medina
+Malkata
+Tell el-amarna|akhetaten
+Tanis
+Bubastis
+Sais
+Avaris
+Pi-ramesses
+Per-ramesses
+Herakleopolis
+Hermopolis
+Elephantine
+Aswan
+Kom el-shoqafa
+Hawara
+Labyrinth of egypt
+Lahun
+Fayum
+Lake moeris
+Faiyum mummy portraits
+Siwa oasis
+Oracle of amun
+Kharga oasis
+Dakhla oasis
+Bahariya oasis
+Valley of the golden mummies
+Serapeum of saqqara
+Serapeum
+Mastaba of mereruka
+Mastaba of ti
+Tomb of nefertari
+KV5
+KV55
+KV17
+KV7
+Tomb of seti i
+Tomb of ramesses vi
+Tomb of horemheb
+Tomb of ay
+Tomb of rekhmire
+Tombs of the nobles
+Workmen's village
+Pyramid builders' village
+Unfinished obelisk
+Cleopatra's needle
+Luxor obelisk
+Lateran obelisk
+Obelisk of hatshepsut
+Narmer palette
+Palermo stone
+Merneptah stele
+Victory stele
+Amarna letters
+Dream stele
+Famine stele
+Edwin smith papyrus
+Ebers papyrus
+Rhind papyrus|rhind mathematical papyrus
+Moscow papyrus
+Westcar papyrus
+Turin papyrus
+Turin king list
+Abydos king list
+Karnak king list
+Saqqara king list
+Pyramid texts
+Coffin texts
+Amduat
+Book of gates
+Book of caverns
+Book of the heavens
+Book of breathing
+Tale of sinuhe
+Tale of the shipwrecked sailor
+Eloquent peasant
+Instructions of ptahhotep
+Instruction of amenemope
+Great hymn to the aten
+Mask of tutankhamun|tutankhamun's mask|death mask of tutankhamun
+Nefertiti bust
+Seated scribe
+Statue of khafre
+Menkaure triad
+Ka statue
+Colossus of ramesses ii
+Younger memnon
+Gayer-anderson cat
+Hippo figurine|william the hippo
+Tutankhamun's throne
+Tutankhamun's dagger|meteorite dagger
+Tutankhamun's chariot
+Tutankhamun's trumpets
+Golden shrine
+Coffinette
+Canopic chest
+Anubis shrine
+Pectoral
+Menat
+Sistrum
+Ka door
+False door
+Offering table
+Stele|stela
+Pylon
+Hypostyle
+Naos
+Mammisi
+Sacred lake
+Pyramidion
+Benben
+Casing stones
+Causeway
+Mortuary temple
+Valley temple
+Funerary temple
+Rock cut tomb
+Hypogeum
+Mummy wrappings|linen bandages
+Mummification
+Embalming
+Opening of the mouth ceremony
+Heart scarab
+Eye of ra
+Wedjat
+Tyet
+Ib heart
+Akh
+Ren
+Sheut
+Khat
+Shabti figures
+Tomb model
+Boat model
+Soul house
+Funerary cone
+Mummy portrait
+Cat mummy
+Animal mummies
+Ibis mummy
+Sacred bull
+Mummy mask
+Anthropoid coffin
+Rishi coffin
+Cartonnage
+Book of the dead papyrus
+Papyrus of ani
+Hunefer papyrus
+Judgment of osiris
+Feather of maat
+Hall of two truths
+Forty two judges
+Sekhet-aaru
+Akhet
+Peret
+Shemu
+Inundation
+Nile flood
+Deshret
+Hedjet|white crown
+Khepresh|blue crown
+Atef crown
+Hemhem crown
+Vulture crown
+Modius
+False beard
+Khat headdress
+Heka sceptre
+Nekhakha|flail
+Khopesh
+Composite bow
+War chariot
+Medjay
+Nubian archers
+Felucca
+Reed boat
+Papyrus boat
+Barque
+Ship of millions of years
+Determinative
+Rebus
+Coptic
+Egyptian language
+Middle egyptian
+Late egyptian
+Old kingdom
+Middle kingdom
+New kingdom
+First intermediate period
+Second intermediate period
+Third intermediate period
+Late period
+Ptolemaic kingdom|ptolemaic period
+Roman egypt
+Early dynastic period
+Predynastic egypt
+Naqada
+Badarian
+Amarna period
+Ramesside period
+Eighteenth dynasty|18th dynasty
+Nineteenth dynasty
+Twentieth dynasty
+Twenty fifth dynasty
+Kushite dynasty|black pharaohs
+Libyan dynasty
+Saite dynasty
+Thirty first dynasty
+Unification of egypt
+Two lands
+Sema tawy
+Heb sed|sed festival
+Opet festival
+Beautiful festival of the valley
+Wag festival
+Festival of drunkenness
+Feast of the valley
+Corvée labour
+Pyramid builders
+Shadoof
+Basin irrigation
+Bread and beer
+Emmer wheat
+Papyrus reed
+Egyptian blue
+Electrum
+Gold of the gods
+Natron salt
+Kyphi
+Galena
+Senet board
+Mehen game
+Hounds and jackals
+Twenty squares
+Knucklebones
+Hieratic script
+Demotic script
+Scribe palette
+Reed pen
+Ostracon|ostraca
+Writing board
+Papyrus scroll
+House of life
+High priest of amun
+God's wife of amun
+Divine adoratrice
+Lector priest
+Sem priest
+Wab priest
+Royal scribe
+Royal wife
+Great royal wife
+King's son of kush
+Viceroy of kush
+Nomes
+Ma'at principle
+Isfet
+Heka magic
+Apotropaic wand
+Execration texts
+Egyptian calendar
+Civil calendar
+Decans
+Sirius rising
+Water clock|clepsydra
+Shadow clock
+Merkhet
+Cubit
+Royal cubit
+Cubit rod
+Egyptian fractions
+Eye of horus fractions
+Egyptian numerals
+Hemiunu
+Bek
+Maya treasurer
+Sennefer
+Djedi
+Weni
+Harkhuf
+Hapuseneb
+Hatnefer
+Ramose
+Userhat
+Huy
+Paser
+Nebamun
+Nebamun hunting in the marshes
+Geese of meidum
+Rahotep and nofret
+Sheikh el-beled
+Narmer macehead
+Scorpion macehead
+Battlefield palette
+Hunters palette
+Gebel el-arak knife
+Tomb u-j
+Hierakonpolis
+Nekhen
+Nekheb
+Buto
+Coptos
+Akhmim
+Asyut
+Beni hasan
+Meir
+Deir el-bersha
+Abusir
+Dahshur
+Meidum
+Abu rawash
+Zawyet el-aryan
+Lisht
+Mazghuna
+El-kab
+Gebel silsila
+Wadi hammamat
+Wadi maghara
+Serabit el-khadim
+Sinai turquoise mines
+Punt|land of punt
+Expedition to punt
+Battle of megiddo
+Battle of djahy
+Battle of the delta
+Siege of avaris
+Egyptian-hittite peace treaty|treaty of kadesh
+Kingdom of kush
+Napata
+Meroe
+Kerma
+Gebel barkal
+Herodotus
+Manetho
+Champollion|jean-francois champollion
+Giovanni belzoni
+Flinders petrie
+Auguste mariette
+Gaston maspero
+Lord carnarvon
+Nile crocodile
+Sacred ibis
+Egyptian vulture
+Egyptian cobra
+Asp
+Horned viper
+Hamadryas baboon
+Lotus flower
+Blue lotus
+Papyrus plant
+Sycamore fig
+Persea tree
+Ished tree
+Nile delta
+Upper nile
+Cataracts of the nile
+First cataract
+Second cataract
+Western desert
+Eastern desert
+Valley of the nile

@@ -62,6 +62,13 @@ tuvalu
 # already. With the three gems that is 9 of the 43, about a fifth of the set.
 
 [add]
+kuwait|state of kuwait
+qatar|state of qatar
+bahamas|the bahamas|commonwealth of the bahamas
+papua new guinea|independent state of papua new guinea
+malaysia|federation of malaysia
+brunei|nation of brunei
+tonga|friendly islands
 # Other names for a monarchy the list has: the parts of the United Kingdom (each is a country with the same king),
 # full official names ("Kingdom of ..."), older and local names, short forms, and the usual slips in the names of
 # the deep ones (a slip in a well-known name is forgiven by the game itself).

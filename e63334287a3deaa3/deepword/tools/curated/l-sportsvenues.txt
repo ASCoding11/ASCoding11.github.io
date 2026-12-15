@@ -211,6 +211,499 @@ cresta run
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+short track
+health club
+athletic club
+all weather pitch
+indoor track
+bowl
+big wall
+ice wall
+frozen waterfall
+sea cliff
+gorge
+slalom course
+dragon boat course
+bay
+fjord
+surf beach
+beach break
+footgolf course
+quidditch pitch
+kabaddi court
+kho kho ground
+sepak takraw court
+real tennis court
+rackets court
+fives court
+skittle alley
+archery field
+clay pigeon range|trap range|skeet range
+equestrian center
+polo ground|polo grounds
+gallops
+harness track|trotting track
+steeplechase course
+rodeo grounds
+slot car track
+rc track
+drone racing course
+esports stadium
+muay thai camp
+kwoon
+fencing strip
+cycle track
+bike park
+bmx park
+cyclocross course
+fell
+moor
+orienteering course
+triathlon course
+transition area
+running path
+jogging trail
+towpath
+cinder track
+high jump pit
+pole vault box
+javelin runway
+water jump
+vicente calderon
+allianz stadium
+stadio diego armando maradona|san paolo
+stadio artemio franchi
+gewiss stadium
+veltins arena
+red bull arena
+deutsche bank park
+volksparkstadion
+bayarena
+philips stadion
+estadio do dragao
+estadio jose alvalade
+rams park
+sukru saracoglu
+vodafone park
+luzhniki
+krestovsky stadium
+puskas arena
+national stadium warsaw|stadion narodowy
+friends arena
+parken
+ullevaal
+king baudouin stadium|heysel
+stade louis ii
+groupama stadium
+stade geoffroy guichard
+reale arena|anoeta
+ramon sanchez pizjuan
+benito villamarin
+estadio de la ceramica
+balaidos
+riazor
+goodison park
+molineux
+turf moor
+bramall lane
+hillsborough
+carrow road
+portman road
+st marys stadium
+amex stadium
+gtech community stadium
+vitality stadium
+city ground
+king power stadium
+stadium of light
+riverside stadium
+ewood park
+deepdale
+the hawthorns
+pride park
+highbury
+white hart lane
+maine road
+upton park|boleyn ground
+the den
+loftus road
+the valley
+fratton park
+ashton gate
+home park
+kenilworth road
+vicarage road
+pittodrie
+tynecastle
+easter road
+windsor park
+dalymount park
+morumbi
+mineirao
+arena corinthians
+allianz parque
+estadio nacional
+el campin
+estadio atanasio girardot
+estadio hernando siles
+el cilindro
+estadio mario kempes
+gran parque central
+estadio akron
+estadio bbva
+estadio universitario|el volcan
+estadio jalisco
+estadio olimpico universitario
+providence park
+bmo field
+audi field
+childrens mercy park
+q2 stadium
+chase stadium
+bmo stadium
+dignity health sports park
+saitama stadium
+nissan stadium
+seoul world cup stadium
+workers stadium
+king fahd stadium
+khalifa international stadium
+al bayt stadium
+stadium 974
+bukit jalil
+gelora bung karno
+rajamangala stadium
+jawaharlal nehru stadium
+cairo international stadium
+moses mabhida stadium
+cape town stadium
+loftus versfeld
+kings park
+marvel stadium|docklands
+aami park
+suncorp stadium|lang park
+allianz stadium sydney|sydney football stadium
+waca
+bellerive oval
+manuka oval
+sky stadium|westpac stadium
+forsyth barr stadium
+hagley oval
+sophia gardens
+chepauk|ma chidambaram stadium
+chinnaswamy stadium
+arun jaitley stadium|feroz shah kotla
+gaddafi stadium
+national stadium karachi
+sharjah cricket stadium
+dubai international stadium
+r premadasa stadium
+galle international stadium
+shere bangla stadium
+wanderers stadium
+supersport park
+kingsmead
+basin reserve
+queens park oval
+sabina park
+ford field
+lucas oil stadium
+nrg stadium
+raymond james stadium
+bank of america stadium
+state farm stadium
+highmark stadium
+m and t bank stadium
+huntington bank field|cleveland browns stadium
+paycor stadium
+us bank stadium
+northwest stadium|fedexfield
+oakland coliseum
+candlestick park
+qualcomm stadium
+giants stadium
+shea stadium
+veterans stadium
+three rivers stadium
+riverfront stadium
+texas stadium
+orange bowl
+kingdome
+metrodome
+sanford stadium
+the swamp|ben hill griffin stadium
+darrell k royal stadium
+kyle field
+jordan hare stadium
+doak campbell stadium
+autzen stadium
+husky stadium
+camp randall
+kinnick stadium
+spartan stadium
+williams brice stadium
+lane stadium
+rice eccles stadium
+folsom field
+michie stadium
+harvard stadium
+truist park
+chase field
+globe life field
+daikin park|minute maid park
+t mobile park
+angel stadium
+target field
+rate field|guaranteed rate field
+comerica park
+progressive field
+great american ball park
+american family field|miller park
+nationals park
+citizens bank park
+loandepot park
+tropicana field
+# (merged into polo ground)
+ebbets field
+comiskey park
+forbes field
+crosley field
+sportsmans park
+rickwood field
+ball arena
+kaseya center
+state farm arena
+spectrum center
+little caesars arena
+gainbridge fieldhouse
+fiserv forum
+target center
+paycom center
+footprint center
+moda center
+golden 1 center
+delta center
+frost bank center
+toyota center
+american airlines center
+fedexforum
+smoothie king center
+kia center|amway center
+capital one arena
+wells fargo center
+rocket arena
+climate pledge arena
+t mobile arena
+rogers place
+rogers arena
+scotiabank saddledome
+canada life centre
+canadian tire centre
+enterprise center
+ppg paints arena
+nationwide arena
+amalie arena
+bridgestone arena
+xcel energy center
+ubs arena
+prudential center
+keybank center
+honda center
+sap center
+maple leaf gardens
+chicago stadium
+montreal forum
+kia forum|the forum
+the spectrum
+joe louis arena
+nassau coliseum
+assembly hall
+mackey arena
+kohl center
+breslin center
+jma wireless dome|carrier dome
+gampel pavilion
+hilton coliseum
+the pit
+louis armstrong stadium
+foro italico
+caja magica
+the o2|o2 arena
+hurlingham
+royal troon
+royal liverpool|hoylake
+royal st georges
+royal portrush
+turnberry
+merion
+shinnecock hills
+winged foot
+baltusrol
+oak hill
+valhalla
+kiawah island
+riviera country club
+bay hill
+muirfield village
+harbour town
+cypress point
+pine valley
+medinah
+hazeltine
+olympic club
+quail hollow
+east lake
+le golf national
+valderrama
+the belfry
+wentworth
+gleneagles
+celtic manor
+royal melbourne
+kingsbarns
+ballybunion
+lahinch
+royal county down
+bandon dunes
+chambers bay
+erin hills
+southern hills
+watkins glen
+road america
+sebring
+long beach street circuit
+phoenix raceway
+martinsville
+darlington
+richmond raceway
+charlotte motor speedway
+atlanta motor speedway
+texas motor speedway
+las vegas motor speedway
+pocono
+michigan international speedway
+kansas speedway
+dover motor speedway
+homestead miami speedway
+sonoma raceway
+hockenheim
+hungaroring
+zandvoort
+red bull ring
+circuit de barcelona catalunya
+jerez
+estoril
+paul ricard
+magny cours
+mugello
+misano
+assen
+phillip island
+albert park
+marina bay
+yas marina
+bahrain international circuit
+jeddah corniche circuit
+losail
+baku city circuit
+shanghai international circuit
+sepang
+fuji speedway
+circuit gilles villeneuve
+autodromo hermanos rodriguez
+las vegas strip circuit
+miami international autodrome
+kyalami
+pikes peak
+newmarket
+goodwood
+york racecourse
+doncaster racecourse
+sandown park
+kempton park
+haydock park
+leopardstown
+the curragh
+punchestown
+galway racecourse
+del mar
+keeneland
+oaklawn park
+gulfstream park
+aqueduct
+woodbine
+randwick
+caulfield
+moonee valley
+sha tin
+happy valley
+tokyo racecourse
+nakayama
+chantilly
+deauville
+auteuil
+lillehammer
+garmisch partenkirchen
+wengen
+val d isere
+cortina d ampezzo
+sapporo
+planica
+oberstdorf
+palisades tahoe
+sun valley
+jackson hole
+park city
+mammoth mountain
+killington
+lake louise
+verbier
+st anton
+uluwatu
+cloudbreak
+snapper rocks
+trestles
+malibu
+rincon
+hossegor
+puerto escondido
+supertubes
+half dome
+red river gorge
+joshua tree
+fontainebleau
+kalymnos
+squamish
+smith rock
+eiger
+matterhorn
+col du tourmalet
+stelvio pass
+mur de huy
+koppenberg
+arenberg forest
+wembley arena
+kingdom arena
+eton dorney|dorney lake
+the solent
+bislett stadium
+letzigrund
+crystal palace national sports centre
+lakeside country club
+semple stadium
+pairc ui chaoimh
+fitzgerald stadium
+kardinia park
+jingu stadium
+kyocera dome
+paypay dome|fukuoka dome
+palau blaugrana
+wizink center
+zalgiris arena
+oaka
+mediolanum forum
+olympic park
 # ---- more spellings for answers the list already has
 stadium|stadiums|sports stadium|stadia|ground|sports ground|grounds
 court|courts|ball court floor|hardwood

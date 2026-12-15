@@ -184,6 +184,7 @@ stracciatella
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
 vanilla|plain vanilla|old fashioned vanilla|vanella|vannila|vanilla ice cream|homemade vanilla|mexican vanilla|vaniglia|vanille|vainilla|vinila
 chocolate|chocolate ice cream|dutch chocolate|chocolate chocolate|choco|chocolet|chocalate|chocklate|rich chocolate|classic chocolate|schokolade|chocolatte
@@ -280,7 +281,7 @@ caramel popcorn|buttered popcorn|popcorn ice cream|caramel corn|kettle corn|crac
 butterbeer|butter beer|harry potter butterbeer
 turtle|turtles|turtle sundae|turtle ice cream|caramel pecan
 mississippi mud|mud pie|mississippi mud pie|mudslide
-mixed berry|berries|mixed berries|wildberry|wild berry|triple berry|very berry|summer berries|berry swirl|frutti di bosco
+mixed berry|berries|mixed berries|wildberry|wild berry|triple berry|very berry|berry swirl|frutti di bosco
 strawberries and cream|fresas con crema|strawberry milk|strawberry milkshake
 tangerine|clementine|satsuma|mandarin orange|mikan
 plum|damson|greengage|ume
@@ -488,6 +489,565 @@ Ranch|hidden valley ranch|ranch dressing
 Mac and cheese|macaroni and cheese|kraft mac and cheese|mac n cheese
 Everything bagel|bagel
 Potato chip|chocolate covered potato chip|potato chips
+vanilla bean
+chocolate chip cookie dough
+mint chip
+mint
+spearmint
+chocolate brownie
+double chocolate
+chocolate chocolate chip
+belgian chocolate
+swiss chocolate
+malted vanilla
+chocolate fudge
+fudge ripple
+chocolate ripple
+raspberry ripple
+strawberry ripple
+caramel swirl
+salted caramel
+caramel crunch
+caramel brownie
+caramel cashew
+caramel macchiato
+coffee toffee
+coffee almond fudge
+coffee heath bar
+coffee chip
+latte
+cookies n cream|cookies 'n cream
+oreo
+chips ahoy
+nutter butter
+peanut butter cup
+peanut butter cookie dough
+peanut brittle
+butter toffee
+english toffee
+toffee crunch
+butter almond
+butter crunch
+butter pecan praline
+pecan praline
+praline pecan
+pralines
+maple syrup
+rocky road fudge
+marshmallow
+fluffernutter
+campfire smores
+toasted marshmallow
+graham cracker crunch
+cheesecake brownie
+cookie crumble
+cone crunch
+cake batter
+birthday cake batter
+funfetti
+confetti
+red velvet cake
+chocolate cake
+lemon cake
+lemon meringue pie
+lemon ricotta
+lemon sorbet
+lemon ice
+lime sorbet
+key lime
+coconut lime
+coconut mango
+pina colada sorbet
+mango sorbet
+mango lassi
+mango chili
+mango habanero
+spicy mango
+peaches and cream
+cherry vanilla
+black cherry
+cherry amaretto
+amaretto
+amaretto cherry
+cherry limeade
+pink lemonade
+cantaloupe
+honeydew
+green apple
+caramel apple crisp
+apple crumble
+apple strudel
+blackberry sorbet
+blueberry muffin
+blueberry lavender
+raspberry chocolate chip
+strawberry swirl
+berry blast
+summer berry|summer berries
+cranberry orange
+orange cream
+orange dream
+orange pineapple
+pineapple coconut
+pineapple sherbet
+tropical
+tropical fruit
+guava sorbet
+chocolate sorbet
+raspberry sherbet
+cherry sherbet
+pineapple sorbet
+mixed fruit
+fruit cocktail
+fig and honey
+honey fig
+honey almond
+honey graham
+honey ginger
+ginger snap
+gingersnap
+candied ginger
+cinnamon roll
+cinnamon sugar
+snickerdoodle cookie
+oatmeal cookie
+cookie crunch
+cookies and caramel
+butter cookie
+shortbread
+lemon shortbread
+teddy graham
+golden oreo
+mint oreo cookie
+peppermint stick
+candy cane
+spearmint chip
+mint brownie
+mint julep
+mojito
+margarita
+bourbon
+bourbon vanilla
+bourbon pecan
+whiskey
+irish cream
+baileys
+kahlua
+eggnog rum
+champagne
+prosecco
+rose wine
+mulled wine
+sangria
+guinness
+stout
+orange soda
+dr pepper
+mountain dew
+coca cola
+sprite
+grape soda
+birch beer
+bubblegum pink
+blue bubblegum
+cotton candy blue
+blue moon superman
+cookie monster blue
+unicorn magic
+rainbow
+rainbow sprinkle
+sour patch
+skittles
+starburst
+nerds
+gummy worms
+swedish fish
+jolly rancher
+airheads
+laffy taffy
+tootsie roll
+almond roca
+heath
+crunch bar
+peanut m and ms
+3 musketeers
+baby ruth
+payday
+pecan turtle
+caramel turtle
+chocolate turtle
+pretzel
+chocolate pretzel
+salty pretzel
+popcorn
+peanut butter pretzel
+potato chip crunch
+salt and vinegar
+salted chocolate
+sea salt chocolate
+sea salt
+salted butterscotch
+brown sugar
+brown sugar cinnamon
+molasses
+treacle
+golden syrup
+honeycomb crunch
+hokey pokey
+dalgona
+whipped cream
+cream and cookies
+milk
+milk and cookies
+banana milk
+melon milk
+condensed milk coffee
+frozen custard
+vanilla custard
+creme anglaise
+flan
+horchata
+champurrado
+tamarindo
+nance
+rompope
+pine nut honey
+fresa
+nuez
+platano
+zarzamora
+pepino
+limon
+chamoy
+pistachio cardamom
+kesar pista
+malai
+paan
+chikki
+gulkand
+coconut jaggery
+alphonso mango
+anjeer badam
+chocolate cookie
+choco lava
+matcha
+genmaicha
+sencha
+jasmine tea
+earl grey lavender
+lavender honey
+rose petal
+rosewater
+violet
+elderflower lemon
+lemon basil
+basil lime
+mint basil
+quince
+loquat
+starfruit
+rambutan
+mangosteen
+longan
+pomelo
+kumquat
+blood orange sorbet
+mandarin
+meyer lemon
+finger lime
+kaffir lime
+lemongrass ginger
+ginger lime
+chili chocolate
+spicy chocolate
+cayenne
+habanero
+sriracha
+pepper
+pink peppercorn
+olive
+fig balsamic
+goat cheese honey
+cream cheese frosting
+carrot cake frosting
+pumpkin spice
+pumpkin pecan
+pecan pie a la mode
+apple pie a la mode
+sweet potato casserole
+cranberry sauce
+cornbread
+honey butter
+brown butter pecan
+browned butter
+burnt sugar
+burnt caramel
+caramelized banana
+banana bread
+banana caramel
+chunky banana
+hummingbird cake
+coconut cake
+italian cream
+opera cake
+sachertorte
+linzer
+stollen
+lebkuchen
+panettone
+pandoro
+gianduja
+gianduia
+bacio
+fior di latte
+crema catalana
+nata
+pastel de nata
+pistachio di bronte
+amarena cherry
+cherry stracciatella
+mint stracciatella
+cappuccino crunch
+mocha chip
+mocha almond fudge
+jamoca
+jamoca almond fudge
+chocolate chip mint
+mint chocolate
+mint cookie
+mint cookies and cream
+york peppermint
+cookies and mint
+peanut butter chocolate
+peanut butter banana
+peanut butter honey
+nutella
+chocolate hazelnut swirl
+hazelnut praline
+almond praline
+almond butter
+cashew caramel
+macadamia nut
+white chocolate macadamia
+white chocolate strawberry
+white chocolate pistachio
+cookies and cream cheesecake
+oreo cheesecake
+cheesecake chunk
+cherry cheesecake swirl
+lemon cheesecake
+mango cheesecake
+ube cheesecake
+buko pandan
+calamansi sorbet
+mais con queso
+cheese ice cream
+avocado sorbet
+durian sorbet
+soursop sorbet
+taro boba
+milk tea boba
+thai iced tea
+taiwanese milk tea
+hong kong milk tea
+yuenyeung
+black sugar
+sesame
+roasted sesame
+peanut butter sesame
+red bean paste
+green tea red bean
+sakura mochi
+yuzu sorbet
+shiso
+soy milk
+tofu
+grilled corn
+purple sweet potato
+roasted sweet potato
+chestnut cream
+marron glace
+roasted chestnut
+birch
+juniper
+sea buckthorn sorbet
+lingonberry sorbet
+salmiakki
+salty licorice
+anise seed
+fennel
+dill
+cucumber mint
+cucumber lime
+tomato basil
+beetroot
+celery
+pea
+sweet pea
+asparagus
+olive oil sea salt
+bacon maple
+bacon caramel
+candied bacon
+beer
+cheddar
+parmesan honey
+brie
+mozzarella
+feta
+ricotta fig
+honey ricotta
+milk honey
+rice pudding
+sticky rice
+coconut rice
+mango rice
+oatmeal
+granola
+cocoa puffs
+cookie crisp
+honey nut cheerios
+rice krispie
+rice krispies treat
+cereal
+waffle
+belgian waffle
+pancakes and syrup
+maple pancake
+blueberry pancake
+crepe
+nutella crepe
+donut glaze
+glazed donut
+jelly donut
+eclair
+profiterole
+cream puff
+churros con chocolate
+sopapilla
+funnel cake
+beignet
+king cake
+pecan sticky bun
+sticky bun
+cinnamon twist
+apple fritter
+pie crust
+key lime pie crust
+fruit tart
+cherry tart
+plum tart
+victoria sponge
+jam roly poly
+treacle tart
+banoffee pie
+mince pie
+yule log
+eggnog spice
+peppermint mocha
+gingerbread cookie
+gingerbread man
+spiced apple
+spiced pear
+pear ginger
+poached pear
+pear and almond
+pear sorbet
+plum wine
+apricot almond
+amaretti
+biscotti
+cantucci
+ladyfinger
+crostata
+greek yogurt
+honey yogurt
+strawberry yogurt
+blueberry yogurt
+peach yogurt
+kefir
+skyr
+labneh
+lassi
+rose lassi
+pistachio lassi
+mishti
+sandesh
+rasgulla
+jalebi
+kaju katli
+coconut barfi
+chikoo sapota
+custard apple
+sitafal
+jackfruit sorbet
+pineapple ginger
+watermelon mint
+melon mint
+mint lemonade
+lemon mint
+lime mint
+lemon lime
+sour lemon
+sour grape
+sour watermelon
+sour blue raspberry
+vanilla cola
+cola lime
+vanilla coke
+moon mist
+cookie butter crunch
+speculoos
+digestive biscuit
+rich tea
+custard cream
+bourbon biscuit
+hobnob
+caramac
+flake
+cadbury
+dairy milk
+aero
+aero mint
+wispa
+galaxy chocolate
+yorkie
+fudge brownie
+brownie fudge
+chocolate brownie fudge
+death by chocolate
+chocolate obsession
+chocolate explosion
+chocolate fudge ripple
+chocolate pudding
+chocolate mousse
+chocolate peppermint
+chocolate chili
+chocolate chip cookie dough fudge
+cookie dough brownie
+brownie batter swirl
+cake batter swirl
+vanilla caramel
+vanilla raspberry
+vanilla strawberry
+vanilla orange
+vanilla almond
+vanilla cherry
+vanilla honey
+vanilla cinnamon
+vanilla latte
+vanilla chai
+dirty chai
+chai latte
+thai coffee
+cuban coffee
+coffee caramel
+coffee chocolate chip
+coffee fudge
+coffee and donuts
+coffee cake
+irish coffee
+tiramisu gelato
 
 [drop]
 

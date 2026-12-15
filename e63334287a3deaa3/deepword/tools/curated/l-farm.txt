@@ -193,6 +193,56 @@ Shrimp|prawn|farmed shrimp
 Oyster|pearl oyster
 Mussel
 Crayfish|crawfish|crawdad|yabby
+Alligator|farmed alligator
+Crocodile|farmed crocodile
+Bullfrog|frog
+Turtle|softshell turtle
+Black soldier fly
+Lac insect
+Locust
+Clam
+Scallop
+Abalone
+Sea cucumber
+Crab|mud crab
+Eel
+Ferret
+Nutria|coypu
+Yearling
+Weanling
+Stag
+Barrow
+Jack|jack donkey
+Buck|buck rabbit
+Doe|doe rabbit
+Kit|baby rabbit
+Kitten|barn kitten
+Shearling
+Freemartin
+Molly mule|molly
+John mule
+Poularde|poulard
+Jake|jake turkey
+Peachick
+Fowl|barnyard fowl
+fish|trout|rainbow trout|barramundi|pangasius|basa|milkfish|yellowtail|sea bass|sea bream|halibut|koi|perch|arctic char|cod
+cow|red angus|gelbvieh|chianina|piedmontese|normande|montbeliarde|kerry cow|lincoln red|devon cattle|sussex cattle|welsh black|british white|white park|murray grey|santa gertrudis|brangus|beefmaster|senepol|corriente|pineywoods|randall lineback|milking shorthorn|dutch belted|lakenvelder|gir|sahiwal|red sindhi|tharparkar|ongole|kankrej|hanwoo|mini cow|miniature cow|dairy heifer
+pig|red wattle|large black|british lop|ossabaw|meishan|guinea hog|hereford hog|spotted pig|chester white|poland china|american yorkshire|middle white|welsh pig|oxford sandy and black|vietnamese pot bellied pig
+chicken|sussex chicken|light sussex|speckled sussex|faverolles|polish chicken|frizzle|sebright|serama|turken|dominique|new hampshire red|delaware chicken|barnevelder|welsummer|cream legbar|andalusian chicken|minorca chicken|ancona chicken|hamburg chicken|langshan|malay chicken|aseel|shamo|onagadori|ayam cemani|lavender orpington|black copper marans|golden comet|red star|black star|olive egger|dorking|houdan|la fleche|crevecoeur|campine|cornish chicken|backyard chicken
+sheep|lincoln sheep|leicester longwool|wensleydale sheep|corriedale|columbia sheep|hampshire sheep|shropshire sheep|oxford sheep|polwarth|east friesian sheep|lacaune|awassi|soay sheep|manx loaghtan|navajo churro|gulf coast native sheep|st croix sheep|barbados blackbelly|hair sheep|finnsheep|romanov sheep|zwartbles|ryeland|kerry hill|black welsh mountain|welsh mountain sheep|north country cheviot|bluefaced leicester
+goat|oberhasli|nigora|golden guernsey goat|anglo nubian|spanish goat|savanna goat|kinder goat|san clemente goat|arapawa goat|damascus goat|shami goat|jamnapari|beetal|black bengal goat|kalahari red goat
+horse|friesian horse|fjord horse|norwegian fjord|icelandic horse|paint horse|pinto|tennessee walker|tennessee walking horse|standardbred|american saddlebred|andalusian horse|lipizzaner|hanoverian|warmblood|cob|welsh cob|vanner horse|irish draught|ardennes horse|brabant
+pony|dales pony|highland pony|new forest pony|eriskay pony
+donkey|mammoth donkey|mammoth jack|poitou donkey|sicilian donkey
+duck|mallard|blue swedish duck|swedish duck|buff duck|welsh harlequin|magpie duck|saxony duck|silver appleyard|crested duck|mulard|moulard
+goose|african goose|pilgrim goose|sebastopol goose|roman goose|american buff goose
+turkey|narragansett turkey|royal palm turkey|black spanish turkey|norfolk black turkey|slate turkey|beltsville small white|heritage turkey
+rabbit|californian rabbit|dutch rabbit|holland lop|mini rex|lionhead rabbit|lop eared rabbit|silver fox rabbit|meat rabbit
+bee|honeybee|honey bee|worker bee|queen bee|italian bee|carniolan bee|buckfast bee
+dog|sheepdog|australian shepherd|kelpie|blue heeler|red heeler|heeler|great pyrenees|anatolian shepherd|maremma|akbash|kangal|corgi|old english sheepdog|australian cattle dog|catahoula|farm collie
+cat|barn cat|farm kitty|ratter
+camel|bactrian
+llama|llamas
 
 [drop]
 

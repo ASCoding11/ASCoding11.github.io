@@ -133,6 +133,400 @@ chigger|red bug
 Water mite
 Gall mite
 Tasmanian cave spider
+Mexican redknee tarantula
+Brazilian black and white tarantula
+Brazilian red and white tarantula
+Chaco golden knee|chaco golden knee tarantula
+Brazilian giant whiteknee|giant white knee
+Gooty sapphire tarantula|gooty sapphire ornamental|peacock tarantula
+Venezuelan suntiger
+Avicularia
+Togo starburst baboon
+Feather leg baboon
+Usambara orange baboon
+Cameroon red baboon
+Horned baboon
+Socotra island blue baboon
+Thai black tarantula|cambodian black
+Vietnamese blue tarantula
+Malaysian earth tiger
+Indonesian blue tarantula|indonesian bird eater
+Colombian lesserblack tarantula
+Colombian giant redleg
+Brazilian blue tarantula
+Rose hair tarantula|rosehair
+Arizona blonde tarantula
+Oklahoma brown tarantula
+Aphonopelma
+Grammostola
+Brachypelma
+Poecilotheria
+Theraphosa
+Salmon pink birdeater
+Pumpkin patch tarantula
+Mexican fire leg|mexican fireleg
+Mexican rustleg tarantula
+Mexican golden red rump
+Honduran curly hair
+Costa Rican tiger rump
+Guatemalan tiger rump
+Peruvian pinktoe
+Amazon sapphire pink toe
+Trinidad olive tarantula
+Ornamental tarantula
+Asian bird eater
+Sri Lankan ornamental tarantula
+Fringed ornamental
+Ivory ornamental
+Giant black bird eating spider
+Goliath pinkfoot
+Western desert tarantula
+Hairy desert scorpion|giant desert hairy scorpion
+Giant forest scorpion
+Israeli gold scorpion|israeli deathstalker
+Yellow deathstalker
+Black fat tailed scorpion|black fattail
+Brown fat tailed scorpion
+Indian red scorpion
+Red claw scorpion
+Tanzanian red clawed scorpion
+Dictator scorpion
+Giant whip scorpion
+Striped scorpion
+Devil scorpion
+Stripe tailed scorpion
+Florida scorpion
+Brazilian yellow scorpion
+Chinese golden scorpion
+Lesser brown scorpion
+Wood scorpion
+Rock scorpion
+Thick-tailed scorpion|thicktail scorpion
+Burrowing scorpion
+Yellow-legged creeping scorpion
+Tityus
+Androctonus
+Leiurus
+Centruroides
+Hadrurus
+Pandinus
+Heterometrus
+Parabuthus
+Buthus
+Mesobuthus
+Euscorpius
+Southern black widow
+Mediterranean black widow|malmignatte
+Steatoda
+Noble false widow
+Cupboard spider
+Rabbit hutch spider
+Common house spider
+American house spider
+Barn funnel weaver
+Domestic house spider
+Giant European house spider
+Woodlouse hunter
+Mothercare spider
+Six-eyed spider
+Violin spider
+Fiddleback spider
+Chilean recluse
+Texas recluse
+Golden silk orb weaver|golden silk spider|nephila
+Writing spider
+Black and yellow garden spider
+Yellow garden spider
+Corn spider
+European garden spider
+Diadem spider
+Pumpkin spider
+Marbled orb weaver
+Spotted orb weaver
+Shamrock spider
+Furrow orb weaver
+Bridge spider
+Silver garden spider
+Orchard spider|orchard orbweaver
+Basilica spider
+Crablike spiny orb weaver
+Kite spider
+Tent web spider
+Tetragnathid|long jaw spider
+Venusta orchard spider
+Scorpion spider
+Wrap-around spider
+Twig spider
+Ogre-faced spider|ogre faced spider
+Gladiator spider
+Uloborus
+Lace sheet weaver
+Bowl and doily spider
+Filmy dome
+Hammock spider
+Sheet weaver
+Dwarf spider
+Cave orb weaver
+Cave spider
+Pholcid|daddy long legs spider
+Short-bodied cellar spider
+Dark fishing spider
+Raft spider
+Pisaura
+Thin-legged wolf spider
+Desertas wolf spider
+Giant wolf spider
+Hogna
+Pardosa
+Rabidosa
+Brown huntsman
+Badge huntsman
+Green huntsman
+Golden wheel spider
+Flattie|flat spider
+Giant crab spider
+Lichen huntsman
+Sparassid
+Avondale huntsman
+Goldenrod crab spider
+White crab spider
+Thomisid
+Running crab spider
+Flower spider
+Green jumping spider
+Two-striped jumping spider
+Daring jumping spider
+Regal jumping spider
+Bold jumping spider
+Tan jumping spider
+Zebra jumper
+Ant-mimicking jumping spider
+Maratus
+Sparklemuffin
+Mopsus
+Northern jumping spider
+Portia labiata
+Striped lynx spider
+Sac spider yellow|yellow sac spider
+Black-footed yellow sac spider
+Clubionid
+Parson spider
+Red-headed mouse spider
+Blue mountains funnel web
+Northern tree funnel web
+Darling downs funnel web
+Atrax
+Hadronyche
+Cork-lid trapdoor spider
+Wishbone spider
+Brush-footed trapdoor spider
+Atypus
+Ummidia
+Bombardier spider
+Golden trapdoor spider
+Australian tarantula|whistling spider|barking spider
+Bird spider
+Goliath spider
+Mygalomorph
+Araneomorph
+Sicarius
+Ant-eating spider
+Dew drop spider|dewdrop spider
+Gladiator net-casting spider
+Long-jawed spider
+Hersilia|two-tailed spider
+Wall spider
+Spiny leg spider
+Crevice weaver spider
+Grey house spider
+Window spider
+Mesh web spider
+Harvest spider
+Opilionid|opiliones
+Cosmetid harvestman
+Laniatores
+Phalangium
+Leiobunum
+Chernetid
+Whip scorpion
+Microwhip scorpion|palpigrade
+Schizomid
+Hooded tickspider|ricinulei|ricinuleid
+Trigonotarbid
+Uraraneida
+Chimerarachne
+Black-legged tick|blacklegged tick
+Wood tick
+Cattle tick
+Bush tick
+Paralysis tick
+Soft tick
+Hard tick
+Bat tick
+Pigeon tick
+Fowl tick
+Camel tick
+Asian longhorned tick
+Cayenne tick
+Taiga tick
+Dermacentor
+Ixodes
+Amblyomma
+Hyalomma
+Argasid
+Moose tick|winter tick
+Spinose ear tick
+Relapsing fever tick
+Red spider mite|red spider
+Velvet mite
+Giant red velvet mite
+Rainbow mite
+Bulb mite
+Cheese mite
+Grain mite
+Mange mite
+Demodex|demodex mite|eyelash mite
+Rat mite
+Mouse mite
+Cat fur mite
+Rust mite
+Broad mite
+Cyclamen mite
+Tarsonemid mite
+Soil mite
+Oribatid mite|moss mite
+Feather mite
+Nasal mite
+Honeybee tracheal mite|tracheal mite
+Tropilaelaps mite
+Straw itch mite
+Oak leaf gall mite
+Eriophyid mite
+Plum mite
+Blue-ringed octopus
+Giant Pacific octopus
+Common octopus
+Mimic octopus
+Dumbo octopus
+Coconut octopus|veined octopus
+Caribbean reef octopus
+Day octopus
+Seven-arm octopus
+Blanket octopus
+Wunderpus
+Glass octopus
+Argonaut|paper nautilus
+Giant sea spider
+Book scorpion
+Harvestman
+Eurypterid|sea scorpion
+Phytoseiid mite
+Phoneutria
+Banana bunch spider
+Hentz jumping spider
+Canopy jumping spider
+Peppered jumping spider
+Thin-spined jumping spider
+Fuzzy jumping spider
+Habronattus
+Phidippus
+Salticid
+Lyssomanes
+Gold-striped jumping spider
+Cape button spider
+Black button spider
+Six-spotted orb weaver
+Leaf-curling spider
+Christmas spider
+Red-legged golden orb weaver
+Hairy field spider
+St Andrew's cross
+Ladybird mimic spider
+Bark spider
+Caerostris
+Tetragnatha
+Leucauge
+Cyclosa
+Trashline orb weaver
+Araneus
+Neoscona
+Argiope
+Gasteracantha
+Micrathena
+Larinioides
+Zygiella|missing sector orb weaver
+Metellina
+Nesticid
+Theridion
+Latrodectus
+Loxosceles
+Lycosa
+Tegenaria
+Eratigena
+Agelenopsis
+Agelenid|funnel weaver
+Grass funnel weaver
+Desert funnel weaver
+Ctenid
+Tiger wandering spider
+Pholcus
+Smeringopus
+Oonopid
+Caponiid
+Dysdera
+Segestria
+Ariadna
+Filistatid
+Southern crevice spider
+Diguetid|coneweb
+Plectreurid
+Ochyroceratid
+Theraphosid
+Nemesiid
+Barychelid
+Idiopid
+Ctenizid
+Dipluridae|curtain web spider
+Euagrus
+Liphistius|segmented trapdoor spider
+Heptathela
+Ancylometes
+Dolomedes
+Oligolophus
+Nemastoma
+Trogulid|hooded harvestman
+Ischyropsalis
+Galeodes
+Ammotrechid
+Eremobatid
+Thelyphonid
+Mastigoproctus
+Phrynus
+Charinus
+Garypus
+Chelifer
+Neobisium
+Trombidium
+Dinothrombium
+Hydrachna
+Tetranychus
+Panonychus
+Ornithonyssus
+Dermanyssus
+Psoroptes
+Sarcoptes
+Otodectes
+Cheyletiella
+Acarus
+Tyrophagus
+Pyemotes
+Ornithodoros
+Rhipicephalus
+Boophilus
+Haemaphysalis
+Argas
+Damon diadema
+Grey widow spider
 
 [drop]
 # Not a creature name.

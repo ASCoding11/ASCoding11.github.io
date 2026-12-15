@@ -44,3 +44,384 @@ Sata andagi
 Sfenj
 Touton
 Fasnacht
+
+[add]
+Glazed donut|glazed doughnut
+Honey glazed
+Chocolate glazed
+Chocolate frosted
+Vanilla frosted
+Pink frosted
+Sprinkled donut
+Rainbow sprinkle
+Chocolate sprinkle
+Strawberry sprinkle
+Frosted donut
+Iced donut
+Sugar donut|sugared donut
+Sugar raised
+Powdered sugar donut
+Cinnamon donut
+Cinnamon roll donut
+Cinnamon sugar donut
+Plain donut
+Plain cake donut
+Chocolate cake donut
+Devil's food donut
+Blueberry cake donut
+Lemon cake donut
+Pumpkin cake donut
+Apple cider donut
+Sour cream old fashioned
+Chocolate old fashioned
+Glazed old fashioned
+Buttermilk donut
+Yeast donut|raised donut
+Ring donut
+Filled donut
+Cream filled donut|cream donut
+Custard donut
+Vanilla cream donut
+Chocolate cream donut
+Jam donut|jam doughnut
+Jelly filled
+Strawberry jelly donut
+Grape jelly donut
+Apple filled donut
+Cherry filled donut
+Blackberry filled
+Lemon curd donut
+Key lime donut
+Boston kreme
+Bavarian kreme
+Eclair donut
+Chocolate long john
+Maple long john
+Custard long john
+Maple glazed
+Maple frosted
+Maple bacon bar
+Bacon donut
+Chocolate bar donut
+Cream stick
+Sugar twist
+Glazed twist
+Cinnamon roll
+Honey bun
+Apple turnover
+Apple fritter rings
+Blueberry fritter
+Cherry fritter
+Peach fritter
+Banana fritter
+Pineapple fritter
+Fritter
+Glazed cruller
+French cruller
+Chocolate cruller
+Plain cruller
+Cruller twist
+Coffee roll
+Bow tie donut
+Butterfly donut
+Dunkin munchkins|munchkins
+Timbits
+Cake donut holes
+Glazed donut holes
+Mini donuts
+Baked donut
+Gluten free donut
+Keto donut
+Brioche donut
+Sourdough donut
+Croissant donut
+Doughssant
+Crodough
+Square donut
+Donut sandwich
+Donut burger|luther burger
+Ice cream donut
+Cookies and cream donut
+Oreo donut
+Boston cream pie donut
+S'mores donut
+Cookie dough donut
+Birthday cake donut
+Funfetti donut
+Cotton candy donut
+Bubblegum donut
+Fruity pebbles donut
+Cereal donut
+Cinnamon toast crunch donut
+Salted caramel donut
+Caramel donut
+Toffee donut
+Butterscotch donut
+Dulce de leche donut
+Chocolate peanut butter donut
+Peanut butter donut
+Nutella donut
+Hazelnut donut
+Pistachio donut
+Almond donut
+Coconut donut
+Toasted coconut
+Chocolate coconut
+Matcha donut
+Ube donut
+Black sesame donut
+Taro donut
+Mango donut
+Lychee donut
+Yuzu donut
+Lemon glazed
+Lemon poppy seed donut
+Orange donut
+Raspberry donut
+Strawberry donut
+Strawberry shortcake donut
+Banana cream donut
+Banana split donut
+Cherry donut
+Pineapple donut
+Passion fruit donut
+Guava donut
+Apple pie donut
+Pumpkin donut
+Sweet potato donut
+Gingerbread donut
+Eggnog donut
+Peppermint donut
+Candy cane donut
+Hot chocolate donut
+Mocha donut
+Coffee donut
+Tiramisu donut
+Creme brulee donut
+Cheesecake donut
+Red velvet cake donut
+Carrot cake donut
+German chocolate donut
+Black forest donut
+Lavender donut
+Rose donut
+Earl grey donut
+Chai donut
+Honey lavender donut
+Honey dip donut
+Sugar glazed
+Brown butter donut
+Vanilla bean donut
+Chocolate chip donut
+Triple chocolate donut
+Chocolate frosted sprinkle
+Fudge frosted
+Marble frosted
+Toasted almond
+Peanut donut
+Crumb donut
+Crumb cake donut
+Coffee cake donut
+Streusel donut
+Glazed chocolate
+Chocolate iced custard
+Jelly stick
+Bismarck
+Persian donut
+Fritter bar
+Cinnamon bun
+Sticky bun
+Krapfen
+Kreppel
+Pfannkuchen
+Fastnachtskuchle|fasnachtskuechli
+Muzen
+Schneeball
+Spritzkuchen
+Quarkbällchen|quarkballchen
+Mutzen
+Kniekuchle|knieküchle
+Auszogne
+Schmalznudel
+Hasenöhrl|hasenohrl
+Faschingskrapfen
+Krafne
+Pączki|paczek
+Chrusciki|angel wings
+Chruściki
+Oponki
+Pampushky
+Pyshki
+Ponchiki
+Khvorost
+Gogosi
+Papanasi
+Langos
+Fánk
+Uštipci|ustipci
+Mekitsa
+Lokumades|loukoumas
+Bimuelos|buñuelos
+Churros con chocolate
+Churro bites
+Porra
+Rosquilla
+Rosquillas de anís
+Pestiño
+Flores de carnaval|flores
+Orejas
+Filloas
+Sopaipilla
+Sopaipillas pasadas
+Calzones rotos
+Buñuelos de yuca
+Rosca
+Malassada
+Malasadas
+Sonhos
+Bolinho de chuva
+Fartura
+Filhós
+Coscoroes
+Sfince
+Sfinge
+Zeppole di San Giuseppe
+Graffe
+Bombolone
+Ciambella
+Frappe
+Cenci
+Galani
+Crostoli
+Sfrappole
+Bugie
+Frittelle di carnevale
+Cicerchiata
+Pignolata
+Pettole
+Fritole
+Beignets soufflés
+Pets de nonne
+Merveilles
+Bugnes
+Oreillettes
+Croustillon
+Smoutebollen
+Oliebollen
+Appelflappen
+Appelbeignet
+Ebelskiver|aebleskiver
+Æbleskiver
+Klejner
+Kleinur
+Fattigmann
+Hjortetakk
+Munkar
+Berlinare
+Munkki
+Possumunkki
+Tippaleipä|tippaleipa
+Koeksisters
+Koesister
+Maandazi
+Shfenj
+Zlabia
+Sufganiyot
+Awameh
+Balah el sham
+Tulumba tatlısı
+Halka tatlısı
+Bamiyeh
+Zoolbia
+Gosh-e fil
+Jilapi
+Kala jamun
+Badusha
+Makhan bada
+Malpua
+Gujiya
+Karanji
+Shankarpali
+Chhena jalebi
+Unniyappam
+Neyyappam
+Achappam
+Adhirasam
+Sel roti
+Pitha
+Jin dui|sesame ball
+Ma hua
+Mahua
+Sachima
+Shuang bao tai
+Ham chim peng
+Chinese donut
+Andonatsu|an donatsu
+Kare pan
+Karinto
+Chapssal donut
+Yakgwa
+Banh ran
+Banh chuoi chien
+You char kway
+Cekodok pisang
+Kuih cucur
+Odading
+Bichu
+Pilipit
+Bicho bicho
+Buchi
+Turon
+Maruya
+Binangkal
+Frybread
+Beaver tail
+Beavertails
+Toutons
+Pets de soeur
+Elephant ears
+Doughboys
+Zeppoli
+Fritters
+Funnel cakes
+Sopapillas
+Navajo fry bread
+Fried twinkie
+Deep fried oreos
+Churro donut
+Churro ice cream sandwich
+Cronut holes
+Malasada puffs
+Hawaiian malasada
+Spudnut
+Potato donut
+Fasnacht donut
+Amish donut
+Apple cider donut holes
+Cider mill donut
+Pumpkin spice donut
+Krispy kreme original glazed|original glazed
+Dunkin donut
+Tim hortons donut
+Voodoo donut
+Bacon maple bar
+Maple bacon long john
+Texas donut
+Giant donut
+Jumbo donut
+Glazed honey bun
+Beignet holes
+Sopaipilla cheesecake
+Bunuelo de viento
+Fritelle
+Rosettes
+Rosette cookie
+Funnel cake fries
+Apple fritter bites
+Fried apple pie
+Fried peach pie
+Berliner pfannkuchen
+Bola de berlim
+Bolas de berlim
+Torta frita
+Tortas fritas

@@ -521,6 +521,614 @@ Pirogue
 Umiak
 Spaceplane|space plane|rocket plane
 Traction engine
+# More kinds of vehicle: work trucks and emergency vehicles, buses and shared taxis around the world, rail cars, aircraft and spacecraft, boats and ships of every kind and age, military vehicles, building and farm machines, bikes, carriages and sleds.
+compact suv
+full size suv
+fifth wheel trailer
+pop up camper
+teardrop trailer
+boat trailer
+cargo van
+step van
+concrete pump truck
+garbage compactor
+recycling truck
+boom truck
+haul truck|mining truck
+articulated dump truck
+water truck
+septic truck
+vacuum truck
+refrigerated truck|reefer truck
+bread truck
+beer truck
+armored van
+SWAT truck|swat van
+police motorcycle
+police helicopter
+police boat
+unmarked police car
+fire tender
+brush truck
+airport fire truck|crash tender
+rescue truck
+paramedic motorcycle
+ambulance boat
+air ambulance helicopter
+search and rescue helicopter
+pilot boat
+school van
+prison bus
+tram train
+cog railway|rack railway
+mountain railway
+narrow gauge train
+toy train
+miniature railway
+shunter|switcher
+railbus
+rail bike
+hyperloop pod
+t bar lift
+rope tow
+air taxi
+evtol
+racing drone
+cargo drone
+weather balloon
+gas balloon
+hydrogen balloon
+motor glider
+bush plane
+regional jet
+widebody jet
+narrowbody jet
+supersonic jet
+aerial refueling tanker
+airborne early warning aircraft|awacs
+reconnaissance aircraft
+stealth fighter
+interceptor
+ground attack aircraft
+trainer aircraft
+tiltwing
+seaplane tender
+heavy lift helicopter
+transport helicopter
+utility helicopter
+coaxial helicopter
+tandem rotor helicopter
+space probe
+lander
+orbiter
+crew capsule
+space tug
+starship
+rocket sled
+jet pack|jetpack
+rocket belt
+flying platform
+hover bike
+water scooter
+banana boat
+deck boat
+bowrider
+cuddy cabin
+sportfishing boat
+center console boat
+jon boat
+drift boat
+ship tender
+keelboat
+flatboat
+scow
+roro ship|roll on roll off ship
+racing yacht
+dinghy sailboat
+windsurfer|sailboard
+paddleboard|stand up paddleboard
+canal barge
+bateau mouche
+dahabiya
+qayaq
+baidarka
+sea kayak
+whitewater raft
+bamboo raft
+reed boat
+balsa raft
+catboat
+dory
+banks dory
+drifter
+seiner|purse seiner
+longliner
+whale boat|whaleboat
+pearling lugger
+lugger
+xebec
+polacca
+pinnace
+shallop
+bugeye
+skipjack
+sharpie
+scow schooner
+square rigger
+full rigged ship
+windjammer
+east indiaman
+merchantman
+privateer
+corsair ship
+cog
+hoy
+fluyt
+galleass
+dromon
+quinquereme
+penteconter
+drakkar
+war canoe
+waka
+proa
+jangada
+balsa
+caique
+gulet
+trabaccolo
+bragozzo
+sandolo
+tartane
+baghlah
+sambuk
+boom ship
+ghanja
+djong
+pinisi
+lorcha
+kettuvallam
+shikara
+masula
+vallam
+bangka
+paraw
+vinta
+wupan
+yawl boat
+tjalk
+botter
+skutsje
+koff
+galjoot
+currach
+curragh
+single scull
+ice yacht|iceboat
+guided missile destroyer
+guided missile cruiser
+heavy cruiser
+light cruiser
+pocket battleship
+pre dreadnought
+river gunboat
+sloop of war
+ship of the line
+bomb ketch
+submarine chaser
+mine layer|minelayer
+mine countermeasures vessel
+tender ship
+submarine tender
+destroyer tender
+repair ship
+replenishment oiler
+supply ship
+ammunition ship
+amphibious transport dock
+dock landing ship
+tank landing ship
+hovercraft landing craft
+attack submarine
+ballistic missile submarine
+diesel submarine
+human torpedo
+deep submergence vehicle
+rov|remotely operated vehicle
+underwater glider
+autonomous underwater vehicle
+narco submarine
+helicopter carrier
+seaplane carrier
+escort carrier
+light carrier
+command ship
+survey ship
+polar research vessel
+salvage tug
+pusher tug
+towboat
+pilot cutter
+lightvessel
+chemical tanker
+lng carrier
+lpg carrier
+ore carrier
+reefer ship
+livestock carrier
+car carrier ship
+heavy lift vessel
+pipe layer
+crane vessel
+jack up rig
+semi submersible
+fpso
+supply vessel
+crew boat
+hopper barge
+deck barge
+split hopper barge
+lash barge
+tank barge
+coal barge
+grain barge
+river barge
+mud boat
+gold dredge
+main battle tank
+light tank
+heavy tank
+medium tank
+tankette
+amphibious tank
+flame tank
+assault gun
+howitzer
+rocket launcher truck
+multiple rocket launcher
+missile launcher
+infantry fighting vehicle
+armored fighting vehicle
+scout car
+reconnaissance vehicle
+armored recovery vehicle
+bridge layer
+armored bulldozer
+mine clearing vehicle
+command vehicle
+staff car
+deuce and a half
+weapons carrier
+light utility vehicle
+gun truck
+armored train car
+dukw
+tracked vehicle
+crawler tractor
+compact track loader
+long reach excavator
+dragline
+bucket wheel excavator
+power shovel
+steam shovel
+trencher
+pile driver
+paver
+asphalt paver
+reach stacker
+container handler
+pallet jack
+aircraft tug
+fuel bowser
+catering truck
+air stairs truck
+deicing truck
+tower crane
+crawler crane
+rough terrain crane
+all terrain crane
+truck mounted crane
+gantry crane
+aerial work platform
+scissor lift
+compact tractor
+walking tractor|two wheel tractor
+power tiller
+forage harvester
+cotton picker
+sugarcane harvester
+grape harvester
+potato harvester
+baler
+sprayer
+manure spreader
+seed drill
+hay wagon
+grain cart
+grain truck
+farm truck
+zero turn mower
+utility vehicle
+three wheeler
+bemo
+songthaew
+matatu
+dala dala
+marshrutka
+colectivo
+dolmus
+chiva bus
+tap tap
+pesero
+share taxi
+town car
+funeral coach
+popemobile
+presidential limousine
+mobile home
+tiny house on wheels
+bookmobile
+bloodmobile
+mobile clinic
+food cart
+hot dog cart
+coffee van
+toy hauler
+cattle trailer
+lumber truck
+rollback tow truck
+flatbed tow truck
+heavy wrecker
+snow blower
+snow plow truck
+dog sled
+reindeer sled
+horse drawn sleigh
+troika
+kibitka
+cutter sleigh
+skeleton sled
+snow bike
+snowscoot
+fat bike
+gravel bike
+touring bike
+hybrid bike
+city bike
+cruiser bike|beach cruiser
+cargo bike
+bakfiets
+folding bike
+fixed gear bike|fixie
+track bike
+time trial bike
+triplet bicycle
+handcycle
+hand bike
+ice skates
+electric unicycle
+onewheel
+pedal car
+soap box racer
+kiddie car
+ride on toy
+jogging stroller
+double stroller
+bike trailer
+knee scooter
+howdah
+travois
+dog cart
+tonga
+ekka
+calesa
+caleche|calash
+victoria carriage
+gig carriage
+dogcart
+spider phaeton
+curricle
+chaise
+post chaise
+mail coach
+horse drawn tram
+diligence
+berlin carriage
+coupe carriage
+fiacre
+droshky
+tarantass
+charabanc
+wagonette
+brake carriage
+freight wagon
+dray
+milk wagon
+ice wagon
+hay cart
+caisson
+gun carriage
+limber
+war wagon
+quadriga
+biga
+carpentum
+cisium
+plaustrum
+brass era car
+horseless carriage
+cyclecar
+three wheeled car
+microvan
+minicar
+shooting brake
+crossover utility vehicle
+four wheel drive
+all wheel drive car
+rock crawler
+trophy truck
+baja bug
+sand rail
+sandrail
+swamp buggy
+marsh buggy
+pro stock car
+sprint car
+demolition derby car
+drift car
+rally raid truck
+superkart
+shifter kart
+formula e car
+formula ford
+le mans prototype
+sports prototype
+land speed record car
+jet car
+rocket car
+streamliner
+electric bus
+hydrogen bus
+open top bus
+cable tram
+guided bus
+bus rapid transit
+sightseeing bus
+intercity bus
+sleeper bus
+skoolie
+camper bus
+chicken bus
+cruiser motorcycle
+touring motorcycle
+standard motorcycle
+cafe racer
+bobber
+scrambler
+trials bike
+supermoto
+adventure bike
+dual sport
+electric motorcycle
+sidecar rig
+three wheeled motorcycle
+motor tricycle
+velocar
+dandy horse
+ordinary bicycle
+safety bicycle
+quadricycle
+tricar
+amphicar
+duck tour bus
+wing in ground craft
+rigid airship
+racing hydroplane
+offshore powerboat
+cigarette boat
+go fast boat
+ski boat
+wakeboard boat
+long tail boat
+bamboo boat
+basket boat
+birchbark canoe
+voyaging canoe
+sailing canoe
+catamaran ferry
+fast ferry
+hydrofoil ferry
+jetfoil
+air cushion ferry
+cable ferry
+chain ferry
+reaction ferry
+train ferry
+paddle wheeler
+steam launch
+steam yacht
+royal yacht
+pleasure boat
+excursion boat
+tour boat
+glass bottom boat
+party boat
+hotel barge
+cruise ferry
+expedition ship
+polar cruise ship
+river cruise ship
+sail training ship
+schoolship
+lighthouse tender
+buoy tender
+research submarine
+diver propulsion vehicle
+mini excavator
+parade float
+pony trap
+whitehall boat
+monitor warship
+technical truck
+fishing smack
+lighter barge
+late model stock car
+pulling tractor
+wheel tractor scraper
+# More vehicles starting with S.
+sailing barge
+salvage ship
+shuttle van
+sidewheeler|side wheeler
+sky crane helicopter|skycrane
+sleeper cab truck
+solar boat
+solar plane
+sounding rocket
+speedster
+spider crane
+spray truck
+stake truck
+steam tram
+steam wagon|steam lorry
+steam bus
+steam carriage
+stealth ship
+stern trawler
+stock trailer
+street rod
+street bike
+strike fighter
+stunt plane
+subway car
+supply truck
+surf ski|surfski
+survey boat
+swift boat
+sailing dinghy
+sand dredger
+scout helicopter
+sea sled
+search plane
+sedan delivery
+self propelled barge
+single seater
+slingshot dragster
+snow coach
+sound truck
+speedway bike
+squad truck
+stage wagon
+steam tug
+steam frigate
+stunt bike
+supersonic transport|sst
+surface effect ship
+sand cat
+shuttlecraft
+ski plane
+street luge
+suction dredger
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

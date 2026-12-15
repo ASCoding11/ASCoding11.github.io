@@ -152,6 +152,8 @@ singing bowl
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+jingle bell|jingle bells
 # ---- more spellings for answers the list already has
 piano|pianos|grand piano|upright piano|baby grand|baby grand piano|pianoforte piano|acoustic piano|steinway|the piano|paino
 guitar|guitars|six string|gutar|guitare|gitar|the guitar|classical guitar|spanish guitar|nylon string guitar|flamenco guitar|twelve string guitar|12 string guitar|guiter
@@ -230,7 +232,7 @@ theremin|theramin|thereminvox|etherphone
 melodica|melodicas|blow organ|pianica|melodion|key flute
 spoons|musical spoons|spoon
 gong|gongs|tam tam|chau gong|wind gong|tamtam
-bells|bell|hand bells|hand bell|jingle bell|church bells|church bell|desk bells
+bells|bell|hand bells|hand bell|jingle bell|church bells|church bell
 chimes|wind chimes|wind chime|bar chimes|mark tree|chime tree|chime
 fiddle|fiddles|country fiddle|folk fiddle
 keytar|key tar
@@ -508,7 +510,6 @@ Tenori on|tenori-on
 # ---- percussion: drums
 Hi-hat|hi hat|hihat|high hat|hi hats|hihats|high hats|sock cymbal
 Tom-tom|tom tom|tom|toms|tomtom|rack tom|tom toms|quad toms
-Timbales|timbale|pailas
 Taiko|taiko drum|taiko drums|japanese drum|odaiko|wadaiko
 Talking drum|dondo|tama|kalangu|gangan
 Dundun|dun dun|dunun|djun djun|sangban|kenkeni
@@ -614,6 +615,110 @@ Contrabass saxophone|contrabass sax
 Contrabass flute
 Clapsticks|clap sticks|bilma
 Tingsha|tingshas
+gong drum
+shime daiko
+slenthem
+demung
+peking
+agung
+gandingan
+babendil
+pat waing
+saung
+hsaing waing
+dhol
+nagara
+nakkara
+khol
+pung
+naal
+duggi
+chande
+edakka
+urumi
+pambai
+kartal
+chimta
+jhanjh
+thali
+khomus
+kubing
+zanze
+sanza
+array mbira
+rav vast
+gubal
+bougarabou
+sabar
+atumpan
+kidi
+sogo
+kagan
+timbal|timbales|timbale|pailas
+conga drum|tumbadora
+quinto
+guayo
+cajon de tapeo
+caja
+wancara
+tinya
+cascabeles
+# (merged into jingle bell)
+tubular chimes
+temple bell
+nail violin
+desk bell|desk bells
+nakers
+tef
+dayereh
+dap
+buben
+tupan
+tapan
+kos
+qairaq
+dabakan
+rebana
+kundu
+garamut
+pu ili
+kala au
+ili ili
+calabash
+mbila
+marimba grande
+toy xylophone
+chromatic button accordion
+schrammel harmonika
+cajun accordion
+irish accordion
+street organ
+steam organ
+combo organ
+vox continental
+clavinova
+analog synthesizer
+digital synthesizer
+groovebox
+tr 909|909
+dx7|yamaha dx7
+juno 106
+prophet 5
+oberheim
+arp odyssey
+korg ms 20
+terpsitone
+eigenharp
+organistrum
+symphonium
+orchestrina
+euphone
+kempli
+cengceng
+rindik
+jegog
+tingklik
+calung
 
 [drop]
 # Words for kinds of instrument, gear, sounds and stray things the data picked up: not an instrument.

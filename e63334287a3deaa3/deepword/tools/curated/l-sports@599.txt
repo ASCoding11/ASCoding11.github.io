@@ -73,5 +73,67 @@ ski ballet
 cheer
 kitesurfing
 wakeboarding
+trampoline
+synchronized skating
+high diving
+acrobatic gymnastics
+freestyle football
+flyboarding
+base jumping
+wingsuit flying
+indoor skydiving
+flyball
+eventing
+ballet
+double dutch
+jump rope
+pole vault
+sepak takraw
+bossaball
+slacklining
+Double Mini Trampoline
+Synchronised Trampoline
+Power Tumbling
+Tumbling Track
+Teamgym
+Artistic Gymnastics
+Synchronised Diving
+Acrobatics
+Acro Dance
+Trapeze
+Aerial Silks
+Aerial Hoop
+Circus Arts
+Dirt Jumping
+Flatland BMX
+Street BMX
+Vert BMX
+Vert Skating
+Park Skating
+Street Skateboarding
+Freestyle Skateboarding
+Aggressive Inline Skating
+Slopestyle Mountain Biking
+Wakeskating
+Cable Wakeboarding
+Kite Foiling
+Ski Flying
+Freestyle Skating
+Pairs Skating
+Singles Skating
+Highlining
+Tricklining
+Rabbit Show Jumping
+Hunter Jumper
+Show Hunter
+Frog Jumping
+Bridge Swinging
+Rope Jumping
+Freeflying
+Skysurfing
+Formation Skydiving
+Parachuting
+Canopy Piloting
+Ninja Warrior
 
 [drop]

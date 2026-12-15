@@ -153,6 +153,13 @@ Stade Français
 CA Paris|club athletique de paris
 Club Français
 Hyères|hyeres fc
+# batch 16: more old top-division clubs: Angouleme 1969-71, AS Aix 1967-68, Beziers in the late 1950s, Lyon OU
+# in the 1940s and 1950s, AS Troyes-Savinienne (Troyes's club before ESTAC) in the 1950s and 1960s.
+Angoulême|as angouleme|angouleme
+AS Aix|aix|aix-en-provence|aix en provence
+Béziers|as beziers|beziers
+Lyon OU|lyon olympique universitaire
+AS Troyes-Savinienne|troyes-savinienne|troyes savinienne
 
 [drop]
 # None: every answer is hand-written.

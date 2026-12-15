@@ -172,6 +172,11 @@ dry bag
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+camp chair|camp chairs
+lawn chair|lawn chairs
+enamel mug|enamel mugs
+tennis ball|tennis balls
 # ---- more spellings for answers the list already has
 tent|tents|pop up tent|dome tent|pup tent|two man tent|family tent|bell tent|teepee|tipi|backpacking tent
 sleeping bag|sleeping bags|bedroll|bed roll|sleep sack|mummy bag|sleepingbag
@@ -301,7 +306,7 @@ Newspaper|old newspaper|newspapers|paper
 Charcoal|coal|briquettes|charcoal briquettes
 Fire extinguisher
 Bucket|pail|water bucket|bucket of water|collapsible bucket
-Oven mitts|fire gloves|heat resistant gloves|oven gloves|pot holders|potholder|oven mitt
+Oven mitts|fire gloves|heat resistant gloves|oven gloves|potholder|oven mitt
 Fire poker|poker|fire tongs|log tongs
 Saw|folding saw|hand saw|bow saw|camp saw
 Machete
@@ -465,7 +470,7 @@ Lock|padlock|bike lock|cable lock
 # ---- safety and health
 Band aids|bandages|plasters|bandaids|bandage|band aid|plaster|gauze
 Moleskin|blister plasters|blister pads|blister patches
-Medicine|medication|meds|painkillers|ibuprofen|tylenol|aspirin|pills|prescriptions|allergy medicine|antihistamines|benadryl|pain relievers|advil|paracetamol|tablets
+Medicine|medication|meds|painkillers|ibuprofen|tylenol|aspirin|pills|prescriptions|allergy medicine|benadryl|pain relievers|advil|paracetamol|tablets
 EpiPen|epi pen|inhaler
 Antiseptic|antiseptic wipes|antibiotic ointment|neosporin|alcohol wipes|antiseptic cream|rubbing alcohol|hydrogen peroxide
 Tweezers|tick remover|tick key|tick tweezers|tick twister
@@ -530,6 +535,525 @@ Dog|dogs|pet|pets|puppy|the dog|my dog
 Leash|dog leash|lead|dog lead|tie out|collar|harness
 Pet food|kibble|pet bowl|dog biscuits|poop bags
 Camping gear|gear|supplies|equipment|camping equipment|camping supplies|camping kit
+Instant tent
+Cabin tent
+Teepee tent
+Rooftop tent
+Ultralight tent
+Tent bag
+Tent light
+Tent carpet
+Tent peg remover
+Stake puller
+Hatchet
+Splitting maul
+Camp knife
+Fixed blade knife
+Storm matches
+Fire starter cubes
+Fatwood
+Cotton balls
+Vaseline cotton balls
+Birch bark
+Butane lighter
+Torch lighter
+Fire blower
+Bellows
+Fire grate
+Campfire grill grate
+Tripod grill
+Gas grill
+Blackstone griddle
+Camp griddle
+Camp kitchen
+Camp oven
+Pocket rocket|msr pocket rocket
+Butane stove
+Alcohol stove
+Wood stove
+Rocket stove
+Twig stove
+Esbit stove
+Coleman stove
+Isobutane
+Fuel bottle
+Coleman lantern
+Solar lantern
+Lantern hanger
+Lantern pole
+Candle lantern
+Citronella torches
+Picaridin
+Permethrin
+Bug jacket
+Snake bite kit
+Antihistamine|antihistamines
+Burn cream
+Medical tape
+Ace bandage
+Splint
+Blister kit
+Moleskin pads
+Electrolytes
+Electrolyte tablets
+Oral rehydration salts
+Salt tablets
+Sunblock
+Wide brim hat
+Visor
+Balaclava
+Liner gloves
+Down vest
+Sock liners
+Convertible pants
+Zip off pants
+Cargo shorts
+Trail runners
+Slippers
+Waterproof boots
+Snow boots
+Microspikes
+Crampons
+Snowshoes
+Ice axe
+Gaiters for snow
+Rain suit
+Rain hat
+Hardshell
+Softshell
+Packing cubes
+Zippered bags
+Bear hang kit
+Odor proof bag
+Ursack
+Food bag
+Food storage
+Cooler bag
+Soft cooler
+Yeti cooler
+Dry ice
+Block ice
+Water cooler
+Collapsible water container
+Water pump
+Water filter pump
+Sawyer squeeze
+Gravity filter
+Steripen
+Dish bin
+Dish rack
+Drying rack
+Scouring pad
+Plastic utensils
+# (merged into enamel mug)
+Tin cups
+Tin plates
+Stock pot
+Wok
+Pot holder|pot holders
+Grill gloves
+Fireproof gloves
+Kebab skewers
+Grill brush
+Meat thermometer
+Whisk
+Peeler
+Grater
+Colander
+Strainer
+Measuring cups
+Mixing bowl
+Chef's knife
+Paring knife
+Knife block
+Kitchen shears
+Wine opener
+Can opener manual
+Pot scrubber
+Salad bowl
+Serving tray
+Plate holders
+Chopsticks
+Titanium spork
+Long handled spoon
+Pour over
+Aeropress
+Camp coffee
+Insulated bottle
+Yeti tumbler
+Water flask
+Iced tea
+Energy drinks
+Tang
+Sparkling water
+Apple cider
+Reese's cups
+Jumbo marshmallows
+Kielbasa
+Fish
+Fresh fish
+Salmon
+Shrimp
+Hobo packs
+Dutch oven cobbler
+Cobbler
+Campfire cones
+Banana boats
+Pudgy pies
+Mountain pies
+Walking tacos
+Breakfast burritos
+Bacon and eggs
+Sausage links
+Hash browns
+Muffins
+Pita
+English muffins
+Pb and j
+Salami
+Pepperoni
+Summer sausage
+Cheese sticks
+Babybel
+Hard cheese
+Hummus
+Dip
+Salsa
+Guacamole
+Tortilla chips
+Goldfish
+Cheez its
+Pringles
+Almonds
+Sunflower seeds
+Pumpkin seeds
+Fruit snacks
+Fig newtons
+Pop tarts
+Grits
+Shelf stable milk
+Sugar packets
+Mayonnaise
+Bbq sauce
+Flour
+Pancake syrup
+Instant mashed potatoes
+Rice packets
+Couscous
+Vienna sausages
+Tuna packets
+Sardines
+Canned fruit
+Applesauce
+Celery
+Lettuce
+Tomatoes
+Avocados
+Lemons
+Limes
+Garlic
+Backpacker meals
+Emergency food
+Camp meals
+Picnic basket
+Picnic table cover
+Camp kitchen table
+Prep table
+# (merged into camp chair)
+# (merged into lawn chair)
+Zero gravity chair
+Rocking camp chair
+Hammock stand
+Hammock tarp
+Underquilt
+Top quilt
+Camping quilt
+Electric blanket
+Heated blanket
+Camping pillow
+Closed cell foam pad
+Self inflating pad
+Inflatable sleeping pad
+Camping mattress
+Folding cot
+Emergency bivy
+Hammock tent
+Sun shade
+Shade sail
+Beach umbrella
+Rv awning
+Camper
+Fifth wheel
+Truck camper
+Atv
+Dirt bike
+Motorcycle
+E bike
+Bike rack
+Hitch
+Tow strap
+Spare tire
+Tire pump
+Air compressor
+Car battery
+Jump starter
+Portable power station
+Inverter
+Car charger
+Usb cable
+Rechargeable batteries
+Headlamp batteries
+Flashlight batteries
+Space heater
+Catalytic heater
+Wood burning stove
+Hot tent
+Stove jack
+Carbon monoxide detector
+Smoke alarm
+Fire blanket
+Sand bucket
+Fire bucket
+Shovel for fire
+Poop trowel
+Toilet trowel
+Wag bag
+Porta potti
+Privacy tent
+Face wash
+Biodegradable wipes
+Contact solution
+Prescription glasses
+Retainer
+Mouthwash
+Nail clippers
+Sunscreen stick
+Insect repellent wipes
+Feminine products
+Menstrual cup
+Vitamins
+Glucose tabs
+Hearing aids
+Cpap
+Sleeping pills
+Melatonin
+Pillowcase
+Lovey
+Blankie
+Baby carrier
+Pack n play
+Sippy cup
+Formula
+Baby food
+Pacifier
+Potty seat
+Kids toys
+Beach toys
+Pool noodles
+Inflatable raft
+Snorkel gear
+Wetsuit
+Rash guard
+Cover up
+Beach chair
+Beach bag
+Boogie board
+Surfboard
+Kayak paddle
+Canoe paddle
+Throw rope
+Boat anchor
+Fishing rod
+Fishing reel
+Fishing hooks
+Minnows
+Fish finder
+Fillet knife
+Fish scaler
+Stringer
+Waders
+Hunting gear
+Bow
+Crossbow
+Slingshot
+Hunting license
+Trail camera
+Game camera
+Scope
+Spotting scope
+Rangefinder
+Mushroom guide
+Night sky app
+Red flashlight
+Red light headlamp
+Uv flashlight
+Spotlight
+Floodlight
+Led lights
+Lantern lights
+Glow bracelets
+Glow necklaces
+Reflective tape
+Reflective vest
+Hi vis vest
+Whistle lanyard
+Garmin inreach
+Ham radio
+Emergency radio
+Camera tripod
+Dslr
+Film camera
+Disposable camera
+Instant camera
+Selfie stick
+Sd cards
+Projector
+Outdoor movie screen
+Watercolors
+Sticky notes
+Postcards
+Cribbage board
+Chess
+Backgammon
+Jenga
+Giant jenga
+Connect four
+Boggle
+Trivia game
+Mad libs
+Crossword puzzles
+Jigsaw puzzle
+Rubik's cube
+Ladder golf
+Bocce ball
+Kubb
+Volleyball net
+Softball
+Kickball
+# (merged into tennis ball)
+Frisbee golf discs
+Disc golf
+Ultimate frisbee
+Paddle ball
+Paddleball
+Pickleball paddles
+Ping pong
+Tetherball
+Jump rope
+Hula hoop
+Yo yo
+Kendama
+Slackline
+Skateboard
+Scooter
+Roller skates
+Rollerblades
+Bike helmet
+Helmet
+Knee pads
+Binocular strap
+Leaf press
+Critter cage
+Insect net
+Pond net
+Microscope
+Hand lens
+Rock hammer
+Gold pan
+Sifting pan
+Map case
+Compass and map
+Altimeter
+Barometer
+Thermometer
+Weather app
+Watch with gps
+Fitness tracker
+Pedometer
+Trekking pole tips
+Water reservoir
+Daypack rain cover
+Frame pack
+External frame backpack
+Internal frame backpack
+Kids backpack
+Child carrier
+Tote bag
+Grocery bags
+Reusable bags
+Camp broom
+Hand broom
+Tent rug
+Outdoor carpet
+Tarp clips
+Gear loft
+Gear hammock
+Hanging organizer
+Chuck box
+Camp box
+Gear box
+Allen keys
+Socket set
+Box cutter
+Nylon rope
+Tow rope
+Cam straps
+Velcro straps
+Gear ties
+Super glue
+Tenacious tape
+Air horn
+Bear horn
+Noisemaker
+Lock box
+Campground reservation
+Reservation confirmation
+Parks pass
+National park pass
+Fire permit
+Wilderness permit
+Emergency contacts
+Insurance card
+Vehicle registration
+Pet bed
+Dog bed
+Dog bowl
+Water bowl
+Dog food
+Dog crate
+Tie out stake
+Long leash
+Dog collar
+Dog tags
+Dog toys
+Dog treats
+Dog life jacket
+Dog boots
+Dog jacket
+Pet first aid kit
+Flea and tick treatment
+Scouts
+Boy scouts
+Girl scouts
+Cub scouts
+Song sheet
+Harmonica songs
+Banjo
+Mandolin
+Drum
+Bongos
+Hand drum
+Tambourine
+Maracas
+Kazoo
+Recorder
+Flute
+Violin
+Fiddle
+Accordion
+Guitar picks
+Capo
+Tuner
 
 [drop]
 

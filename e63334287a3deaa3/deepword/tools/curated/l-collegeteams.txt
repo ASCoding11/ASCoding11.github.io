@@ -193,6 +193,490 @@ north dakota state
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
+Brandeis
+Georgetown College
+Vassar
+Smith College
+Wellesley
+Bryn Mawr
+Barnard
+Skidmore
+Hobart
+Ithaca College
+Cortland|suny cortland
+Brockport
+Geneseo
+Oswego State
+Plattsburgh
+Springfield College
+Westfield State
+Endicott
+Salisbury
+Christopher Newport
+Mary Washington
+Roanoke College
+Bridgewater
+Shenandoah
+Muhlenberg
+Ursinus
+Franklin and Marshall
+Gettysburg
+Dickinson College
+Widener
+Susquehanna
+Juniata
+Lycoming
+Allegheny
+Wooster
+Denison
+Ohio Wesleyan
+Wittenberg
+Capital University
+Otterbein
+Baldwin Wallace
+Heidelberg
+Marietta
+Muskingum
+Ohio Northern
+Trine
+Albion
+Alma
+Kalamazoo
+Olivet
+Adrian
+Illinois Wesleyan
+Millikin
+Elmhurst
+Carthage
+Lake Forest
+Knox College
+Monmouth College
+Coe College
+Cornell College
+Grinnell
+Luther College
+Wartburg
+Central College
+Simpson College
+Loras
+Dubuque
+St Johns Minnesota
+Gustavus Adolphus
+St Olaf
+Carleton
+Macalester
+Bethel
+Hamline
+Concordia Moorhead
+Saint Marys Minnesota
+Augsburg
+UW Oshkosh
+UW La Crosse
+UW Platteville
+UW Stevens Point
+UW Eau Claire
+UW River Falls
+Ripon
+Lawrence University
+Beloit
+Saint Norbert|st norbert
+Trinity University
+Southwestern University
+Austin College
+Hardin Simmons
+Howard Payne
+East Texas Baptist
+Sul Ross
+Whitman
+Puget Sound
+Pacific Lutheran
+Willamette
+Lewis and Clark
+George Fox
+Redlands
+Chapman
+Cal Lutheran
+La Verne
+Whittier
+Colorado Mesa
+Colorado School of Mines|mines
+Western Colorado
+Fort Lewis
+Adams State
+Colorado State Pueblo
+Chadron State
+Nebraska Kearney
+Wayne State Nebraska
+Washburn
+Emporia State
+Fort Hays State
+Missouri Western
+Missouri Southern
+Northeastern State
+Central Oklahoma
+East Central
+Southeastern Oklahoma State
+Southwestern Oklahoma State
+Ouachita Baptist
+Harding
+Henderson State
+Arkansas Tech
+Southern Arkansas
+Delta State
+Mississippi College
+West Alabama
+North Georgia
+West Georgia
+Columbus State
+Young Harris
+Lenoir Rhyne
+Catawba
+Wingate
+Tusculum
+Carson Newman
+Mars Hill
+Newberry
+Limestone
+Anderson University
+Lander
+Erskine
+Coker
+Embry Riddle
+Florida Tech
+Lynn University
+Palm Beach Atlantic
+Saint Thomas Aquinas
+Mercy
+Pace
+Molloy
+Queens College
+Hunter College
+Baruch
+CCNY|city college of new york
+NYIT
+Felician
+Bloomfield
+Caldwell
+Georgian Court
+Kutztown
+Millersville
+West Chester
+East Stroudsburg
+Bloomsburg
+Shippensburg
+Indiana University of Pennsylvania|iup
+California University of Pennsylvania
+Edinboro
+Clarion
+Lock Haven
+Mansfield
+Gannon
+Seton Hill
+Saint Vincent
+Washington and Jefferson
+Waynesburg
+Grove City
+Thiel
+Westminster College
+Bethany
+Fairmont State
+Shepherd
+Concord
+Glenville State
+West Liberty
+Wheeling
+Charleston WV|university of charleston
+Davis and Elkins
+Alderson Broaddus
+Notre Dame College
+Walsh
+Malone
+Tiffin
+Findlay
+Lake Erie
+Saginaw Valley State
+Wayne State
+Northwood
+Davenport
+Upper Iowa
+Winona State
+Southwest Minnesota State
+Northern State
+Minot State
+University of Mary
+Sioux Falls
+Dakota State
+Black Hills State
+South Dakota Mines
+Montana State Billings
+Montana Tech
+Carroll College
+Rocky Mountain College
+Providence Montana
+Montana Western
+College of Idaho
+Lewis Clark State
+Northwest Nazarene
+Saint Martins
+Simon Fraser
+Western Oregon
+Southern Oregon
+Oregon Tech
+Eastern Oregon
+Hawaii Pacific
+Hawaii Hilo
+BYU Hawaii
+Point Loma
+Azusa Pacific
+Biola
+Westmont
+Vanguard
+Concordia Irvine
+Fresno Pacific
+Stanislaus State
+Cal State East Bay
+Cal State Dominguez Hills
+Cal State San Marcos
+Cal State Monterey Bay
+Humboldt|cal poly humboldt
+Westminster Utah
+Regis
+Metro State Denver|msu denver
+Wagner
+Radford
+Northern Arizona
+Southern Utah
+Utah Tech
+Utah Valley
+UT Arlington
+UT Rio Grande Valley|utrgv
+Tarleton State
+Texas A and M Corpus Christi
+Texas A and M Commerce|east texas a and m
+Lamar
+Houston Christian
+Incarnate Word
+Northwestern State
+Nicholls
+Southeastern Louisiana
+New Orleans|uno
+Central Arkansas
+Little Rock|arkansas little rock|ualr
+Southeast Missouri State|semo
+Tennessee Tech
+UT Martin|tennessee martin
+Austin Peay
+Eastern Kentucky
+Morehead State
+Eastern Illinois
+Western Illinois
+SIU Edwardsville|siue
+Lindenwood
+Southern Indiana
+Northern Kentucky
+Wright State
+Cleveland State
+Detroit Mercy
+Green Bay|wisconsin green bay
+Milwaukee|wisconsin milwaukee|uw milwaukee
+IUPUI|iu indianapolis
+Purdue Fort Wayne
+Robert Morris
+Saint Francis|st francis pa
+Merrimack
+Sacred Heart
+Central Connecticut
+LIU|long island university
+Mount St Marys
+Stonehill
+Le Moyne
+Chicago State
+Fairfield
+Manhattan
+Marist
+Niagara
+Canisius
+Rider
+Monmouth
+Elon
+Campbell
+Stony Brook
+Albany|ualbany
+Binghamton
+NJIT
+Bryant
+American University|american
+Hartford
+High Point
+Longwood
+Presbyterian
+Gardner Webb
+Charleston Southern
+UNC Asheville
+UNC Greensboro
+Western Carolina
+Samford
+Queens
+North Florida|unf
+Jacksonville
+Stetson
+Lipscomb
+Bellarmine
+North Alabama
+Portland State
+Idaho State
+Northern Colorado
+Cal Baptist|california baptist
+Cal State Northridge|csun
+Cal State Bakersfield
+UC Riverside
+Omaha|nebraska omaha
+Kansas City|umkc
+Texas A and M Kingsville
+Morehouse
+Tuskegee
+Grand Valley State
+Mount Union
+Ferris State
+Northwest Missouri State
+Valdosta State
+Pittsburg State
+Slippery Rock
+Bentley
+Chaminade
+Kentucky Wesleyan
+Wisconsin Whitewater|uw whitewater
+Mary Hardin Baylor
+North Central College
+St Thomas|st thomas minnesota
+Williams
+Amherst
+Middlebury
+Tufts
+Bowdoin
+Wesleyan
+Emory
+Washington University in St Louis|washu
+University of Chicago|uchicago
+MIT
+Caltech
+Carnegie Mellon
+Case Western
+NYU
+Rochester
+Babson
+Hamilton
+Trinity College
+Colby
+Bates
+Swarthmore
+Haverford
+Kenyon
+Oberlin
+Wabash
+DePauw
+Hope College
+Calvin
+Augustana
+Wheaton
+John Carroll
+Whitworth
+Linfield
+Pomona
+Claremont McKenna
+Occidental
+Sewanee
+Centre
+Rhodes
+Hampden Sydney
+Randolph Macon
+Washington and Lee
+Coast Guard
+Merchant Marine Academy
+Norwich
+Texas Wesleyan
+Lubbock Christian
+West Texas A and M
+Angelo State
+Central Missouri
+Augusta
+Tampa
+Nova Southeastern
+Barry
+Rollins
+Florida Southern
+Saint Leo
+Saint Anselm
+Assumption
+Southern New Hampshire|snhu
+Adelphi
+UC Merced
+Cal State LA
+Cal Poly Pomona
+Chico State
+Sonoma State
+San Francisco State
+Cal State San Bernardino
+Seattle Pacific
+Western Washington
+Central Washington
+Alaska|alaska fairbanks
+Alaska Anchorage
+Bemidji State
+Northern Michigan
+Lake Superior State
+Mercyhurst
+RIT|rochester institute of technology
+Union College
+Rensselaer|rpi
+St Lawrence
+Wisconsin Stout
+Concordia
+Hillsdale
+Ashland
+Loyola New Orleans
+Xavier of Louisiana
+Dillard
+Clark Atlanta
+Fisk
+Winston Salem State
+Fayetteville State
+Elizabeth City State
+Virginia State
+Virginia Union
+Bowie State
+Lincoln University
+Cheyney
+Benedict
+Claflin
+Albany State
+Fort Valley State
+Savannah State
+Miles College
+Stillman
+Lane College
+Kentucky State
+West Virginia State
+Johnson C Smith
+Livingstone
+Shaw University
+Saint Augustines
+Paine
+Edward Waters
+Langston
+Texas College
+Wiley
+Jarvis Christian
+Huston Tillotson
+Paul Quinn
+Talladega
+Tougaloo
+Rust College
+Philander Smith
+Harris Stowe
+Lincoln Missouri
+Central State
+Wilberforce
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 # Full names, short forms and "school + nickname" for the schools prompts.js has, biggest first.

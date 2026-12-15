@@ -107,6 +107,7 @@ the six swans
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # English folk tale and pantomime (now allowed in check-safe.js)
 Dick Whittington
 # ---- the titles people really use for tales the list already has
@@ -525,7 +526,7 @@ The Legend of the Pineapple|alamat ng pinya
 Malin Kundang
 Timun Mas|golden cucumber
 Bawang Merah Bawang Putih|bawang putih bawang merah|shallot and garlic
-Sang Kancil|the mouse deer and the crocodiles|kancil
+Sang Kancil|kancil
 Keloglan|keloglan and the giant
 # ---- Africa and the Americas
 Anansi the Spider|anansi|anancy|kwaku anansi|anansi and the pot of wisdom|how anansi got his stories|ananse
@@ -565,7 +566,6 @@ The White Bride and the Black Bride|the white bride and the black one
 The Iron Stove
 The Lazy Spinner
 The Old Woman in the Wood|the old woman in the forest
-The Drummer
 The Poor Miller's Boy and the Cat|the poor millers boy and the kitten
 The Two Travelers|the two travellers
 The Three Army Surgeons
@@ -584,17 +584,12 @@ The Poor Man and the Rich Man|the rich man and the poor man
 The Wonderful Musician|the strange musician
 The Louse and the Flea|little louse and little flea
 The Twelve Idle Servants
-The Moon
 The Three Apprentices
 The Bright Sun Brings It to Light
 The Lambkin and the Little Fish
-The Owl
-The Sole
 The Wedding of Mrs Fox|the wedding of mistress fox
 The Cunning Little Tailor|the clever little tailor
 The Twelve Apostles
-The Shroud
-The Nail
 The Peasant in Heaven
 The Giant and the Tailor
 The Thief and His Master
@@ -864,6 +859,165 @@ The Princess and the Goblin
 The Reluctant Dragon|reluctant dragon
 The Three Questions
 How Much Land Does a Man Need
+The Fox and the Geese
+The Ear of Corn
+The Grave Mound
+The Little Peasant
+The Three Little Birds
+Old Hildebrand
+The Jew Among Thorns
+The Flail from Heaven
+The Duration of Life
+Death's Messengers
+Going a-Travelling
+The Stolen Farthings
+The Sparrow and His Four Children
+The Tale of the Land of Cockaigne
+The Boots of Buffalo Leather
+The Goblins
+Sharing Joy and Sorrow
+The Bittern and the Hoopoe
+The Ungrateful Son
+The Peasant and the Devil
+The Wise Servant
+The Rabbit's Bride
+The Poor Boy in the Grave
+The True Bride
+The Old Beggar-Woman
+The Three Sluggards
+The Shepherd Boy
+The Stubborn Child
+The Golden Mountain
+At the Back of the North Wind
+The Velveteen Rabbit
+Master of All Masters
+The Cat and the Mouse
+Assipattle and the Mester Stoorworm
+The Tale of Peter Rabbit
+The Tale of Squirrel Nutkin
+The Tale of Benjamin Bunny
+The Tale of Jemima Puddle-Duck
+The Tale of Mrs Tiggy-Winkle
+The Tailor of Gloucester
+The Story of Doctor Dolittle
+How the First Letter Was Written
+The Crab That Played with the Sea
+The Sing-Song of Old Man Kangaroo
+Rikki-Tikki-Tavi
+The White Seal
+Toomai of the Elephants
+Mowgli's Brothers
+The Cat and the Fox
+The Shepherd's Boy
+The Lion and the Shepherd
+The Horse and the Donkey
+The Cat the Weasel and the Little Rabbit
+The Rat and the Elephant
+The Hare and the Frogs
+The Acorn and the Pumpkin
+The Cunning Hare
+The Hermit and the Mouse
+Panchatantra
+Jataka tales
+The Monkey King and the Mango Tree
+The Hare in the Moon
+Tenali Raman
+Akbar and Birbal
+Vikram and Betaal
+The Golden Mongoose
+The Clever Crow
+The Story of Prince Ahmed
+Ali Baba and the Forty Thieves
+The Barber's Tale
+The Porter and the Three Ladies
+Arabian Nights
+One Thousand and One Nights
+The Tale of the Three Apples
+Abu Kir and Abu Sir
+The Talking Bird
+Finist the Bright Falcon
+Sivko-Burko
+By the Pike's Command
+At the Pike's Bidding
+The Tale of the Dead Princess
+The Tale of the Priest and of His Workman Balda
+The Malachite Box
+Sadko the Merchant
+Zayushkina Izbushka
+The Wolf and the Fox Russian
+Prince Ivan and the Firebird
+Vasilisa the Wise
+The Golden Spinning Wheel
+Rumcajs
+The Fern Flower
+The Golden Duck
+Krakatuk
+The Pied Piper of Hamelin
+Till Eulenspiegel
+Baron Munchausen
+Boots and the Troll
+Ashlad
+The Mastermaid
+The Three Princesses in the Blue Mountain
+The Polar Bear King
+Sampo
+The Old Man Who Made Dead Trees Blossom
+Princess Kaguya
+The Story of Urashima Taro
+The White Snake Chinese
+The Fool Who Moved Mountains
+The Old Man Who Moved Mountains
+The Sun and the Moon Korean
+The Tiger and the Persimmon
+The Legend of Son Tinh and Thuy Tinh
+The Mouse Deer and the Crocodile|mouse deer and the crocodiles
+Sangkuriang
+Anansi and the Moss-Covered Rock
+The Talking Skull
+The Lion and the Jackal
+The Wonderful Tar-Baby Story
+How the Tortoise Got Its Shell
+How the Tortoise Cracked His Shell
+The Legend of the Indian Paintbrush
+Tikki Tikki Tembo
+The Legend of Sleepy Hollow
+Br'er Fox and Br'er Rabbit
+Pedro Urdemales
+The Lazy Lad
+Grisélidis
+The Benevolent Frog
+The Golden Branch
+The Wonderful Sheep
+Fortunatus
+Gracieuse and Percinet
+The Orange Tree and the Bee
+The Dolphin
+Fairer-than-a-Fairy
+Princess Mayblossom
+The Happy Family
+The Collar
+The Leap-Frog
+The Old Street Lamp
+The Neighbouring Families
+The Elderbush
+Little Tuk
+The Puppet-Show Man
+The Philosopher's Stone
+The Wind's Tale
+Holger Danske
+Ib and Little Christina
+Jack the Dullard
+In the Duck Yard
+The Pen and Inkstand
+Twelve by the Mail
+The Thorny Road of Honour
+The Child in the Grave
+The Old Bachelor's Nightcap
+The Dryad
+Soup on a Sausage-Peg
+The Gardener and the Noble Family
+The Psyche
+Mrs Fox's Wedding
 
 [drop]
 # A heading and a kind of demon that came in with the data: neither is a tale.

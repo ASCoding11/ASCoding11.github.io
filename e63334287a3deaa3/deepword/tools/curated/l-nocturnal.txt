@@ -358,6 +358,665 @@ Death's-head hawkmoth|deaths head hawkmoth|deaths head moth
 Tiger moth
 Velvet worm
 Woodlouse|pill bug|roly poly|pillbug
+Great grey owl|great gray owl
+Northern saw whet owl|saw whet owl
+Spotted owl
+Little owl
+Scops owl
+Western screech owl
+Flammulated owl
+Boreal owl
+Tengmalm's owl
+Fish owl
+Blakiston's fish owl
+Pel's fishing owl
+Spectacled owl
+Masked owl
+Sooty owl
+Grass owl
+Powerful owl
+Barking owl
+Rufous owl
+Ural owl
+Brown wood owl
+Mottled owl
+Crested owl
+Striped owl
+Stygian owl
+Verreaux's eagle owl
+Spotted eagle owl
+Owlet
+Big brown bat
+Horseshoe bat
+Noctule
+Long eared bat
+Free tailed bat
+Mexican free tailed bat
+Hoary bat
+Red bat
+Silver haired bat
+Pallid bat
+Ghost bat
+Spotted bat
+Leaf nosed bat
+Fishing bat|bulldog bat
+Tube nosed bat
+Honduran white bat
+Hammer headed bat
+Egyptian fruit bat
+Bumblebee bat
+Indiana bat
+Gray bat
+Serotine
+Barbastelle
+Daubenton's bat
+Natterer's bat
+Myotis
+Mastiff bat
+Sheath tailed bat
+Slit faced bat
+False vampire bat
+Disc winged bat
+Short tailed bat
+Mouse eared bat
+Golden crowned flying fox
+Grey headed flying fox
+Rousette
+Epauletted fruit bat
+Tent making bat
+Hairy legged vampire bat
+Grasshopper mouse
+Spiny mouse
+Hopping mouse
+Roof rat
+Rice rat
+Kangaroo mouse
+Desert hedgehog
+Long eared hedgehog
+African pygmy hedgehog
+Gymnure
+Dwarf hamster
+Roborovski hamster
+Chinese hamster
+Edible dormouse
+Garden dormouse
+Fat tailed gerbil
+Cane rat
+North American porcupine
+Brush tailed porcupine
+Tree porcupine
+Coendou
+Pacarana
+Desert pocket mouse
+Northern flying squirrel
+Southern flying squirrel
+Giant flying squirrel
+Scaly tailed squirrel
+Sugar glider possum
+Mahogany glider
+Yellow bellied glider
+Honey possum
+Leadbeater's possum
+Striped possum
+Spotted cuscus
+Mouse opossum
+Woolly opossum
+Water opossum|yapok
+Short tailed opossum
+Monito del monte
+Kowari
+Mulgara
+Ningaui
+Planigale
+Spotted tailed quoll
+Eastern quoll
+Northern quoll
+Western quoll|chuditch
+Greater bilby
+Rabbit eared bandicoot
+Long nosed bandicoot
+Southern brown bandicoot
+Rat kangaroo
+Rufous bettong
+Woylie
+Brush tailed bettong
+Hare wallaby
+Nail tailed wallaby
+Rock wallaby
+Pademelon
+Wallaroo
+Euro
+Hairy nosed wombat
+Common wombat
+Long beaked echidna
+Marsupial mouse
+Silky anteater
+Nine banded armadillo
+Pink fairy armadillo
+Giant armadillo
+Tree pangolin
+Ground pangolin
+Sunda pangolin
+Chinese pangolin
+Giant pangolin
+Raccoon dog
+Crab eating raccoon
+Swift fox
+Corsac fox
+Pale fox
+Ruppell's fox
+Blanford's fox
+Cape fox
+Crab eating fox
+Hoary fox
+Golden jackal
+Black backed jackal
+Side striped jackal
+European wildcat
+Leopard cat
+Rusty spotted cat
+Flat headed cat
+Oncilla
+Kodkod
+Geoffroy's cat
+Iberian lynx
+Sunda clouded leopard
+Amur leopard
+Bengal tiger
+Siberian tiger
+Sumatran tiger
+African lion
+Tomcat
+Common genet
+Large spotted genet
+African civet
+Palm civet
+Masked palm civet
+Otter civet
+Banded palm civet
+Malagasy civet
+Falanouc
+Marsh mongoose
+White tailed mongoose
+Banded linsang
+African palm civet
+Asian palm civet|luwak
+Binturong bearcat|bearcat
+Hooded skunk
+Hog nosed skunk
+Stink badger
+European badger
+American badger
+Ferret badger
+Stone marten
+Sable
+Long tailed weasel
+Steppe polecat
+European polecat
+Marbled polecat
+Zorilla|striped polecat
+American mink
+European mink
+River otter
+Eurasian otter
+Northern raccoon
+Pygmy raccoon
+Sun bear
+Fork marked lemur
+Woolly lemur
+Avahi
+Giant mouse lemur
+Lepilemur
+Hairy eared dwarf lemur
+Grey mouse lemur
+Pygmy mouse lemur
+Greater galago
+Lesser galago
+Senegal bushbaby
+Thick tailed bushbaby
+Demidoff's galago
+Pygmy slow loris
+Bengal slow loris
+Javan slow loris
+Sunda slow loris
+Grey slender loris
+Red slender loris
+Golden potto
+Spectral tarsier
+Philippine tarsier
+Western tarsier
+Bornean tarsier
+Pygmy tarsier
+Malayan tapir
+Baird's tapir
+Lowland tapir
+Common hippo
+Bushpig
+Red river hog
+Giant forest hog
+Water chevrotain
+Common duiker
+Bongo
+Sitatunga
+Bushbuck
+Musk deer
+Sambar
+Red wolf
+Lesser hedgehog tenrec
+Streaked tenrec
+Common tenrec
+Otter shrew
+Golden mole
+Desman
+Hutia
+Bushy tailed woodrat
+Dusky footed woodrat
+Desert woodrat
+Mountain beaver
+Jumping mouse
+Birch mouse
+Pygmy jerboa
+Long eared jerboa
+Fat tailed jerboa
+Spiny rat
+Bandicoot rat
+Cloud rat
+Mosaic tailed rat
+Stick nest rat
+Water rat|rakali
+Plains rat
+Bush rat
+Great spotted kiwi
+Little spotted kiwi
+Rowi
+Tokoeka
+Yellow crowned night heron
+Eurasian woodcock
+American woodcock
+Beach stone curlew
+Water thick knee
+Spotted thick knee
+Owlet frogmouth
+Papuan frogmouth
+Common potoo
+Great potoo
+European nightjar
+Common nightjar
+Lesser nighthawk
+Common nighthawk
+Standard winged nightjar
+Pennant winged nightjar
+Lyre tailed nightjar
+Eared nightjar
+Manx shearwater
+Leach's storm petrel
+Gargoyle gecko
+Leaf tailed gecko
+Satanic leaf tailed gecko
+Fat tailed gecko
+African fat tailed gecko
+Banded gecko
+Western banded gecko
+Mediterranean gecko
+Flying gecko
+Frog eyed gecko
+Knob tailed gecko
+Velvet gecko
+Barking gecko
+Helmeted gecko
+Tree gecko
+Moorish gecko
+Common house gecko
+Asian house gecko
+Leachianus gecko
+Chahoua
+Pictus gecko
+Viper gecko
+Wonder gecko
+Mexican beaded lizard|beaded lizard
+Banded krait
+Many banded krait
+Blue krait
+Common krait
+Death adder
+Western diamondback rattlesnake
+Timber rattlesnake
+Prairie rattlesnake
+Mojave rattlesnake
+Speckled rattlesnake
+Tiger rattlesnake
+Cottonmouth|water moccasin
+Russell's viper
+Saw scaled viper
+Horned viper
+Desert horned viper
+Puff adder
+Rhinoceros viper
+Bush viper
+Eyelash viper
+Jumping viper
+Lancehead
+Jararaca
+Temple pit viper
+Malayan pit viper
+Green pit viper
+Habu
+Mamushi
+Rainbow boa
+Rubber boa
+Rosy boa
+Sand boa
+Dumeril's boa
+Tree boa
+Amazon tree boa
+Annulated boa
+Royal python
+Carpet python
+Children's python
+Spotted python
+Woma
+Blood python
+Diamond python
+Olive python
+Amethystine python
+Scrub python
+Water python
+Scarlet kingsnake
+Gray banded kingsnake
+Trans pecos rat snake
+Long nosed snake
+Ground snake
+Shovel nosed snake
+Lyre snake
+Wolf snake
+Bridal snake
+Blind snake
+Thread snake
+Worm snake
+Sunbeam snake
+Mangrove snake
+Dog toothed cat snake
+Egg eating snake
+Brown house snake
+House snake
+File snake
+Wart snake
+Nile crocodile
+Saltwater crocodile
+American crocodile
+Spectacled caiman
+Black caiman
+Dwarf caiman
+Smooth fronted caiman
+Chinese alligator
+American alligator
+Musk turtle
+Common snapping turtle
+Horned frog
+Pacman frog
+Gray tree frog|grey tree frog
+White's tree frog|dumpy tree frog
+Barking tree frog
+Squirrel tree frog
+Cuban tree frog
+Pine barrens tree frog
+Wallace's flying frog
+Flying frog
+Leopard frog
+Wood frog
+Green frog
+Pickerel frog
+Chorus frog
+Cricket frog
+Common frog
+Marsh frog
+Edible frog
+Pool frog
+Natterjack toad
+Common toad
+American toad
+Fowler's toad
+Woodhouse's toad
+Great plains toad
+Colorado river toad|sonoran desert toad
+Couch's spadefoot
+Plains spadefoot
+Eastern spadefoot
+Midwife toad
+Goliath frog
+Tomato frog
+Budgett's frog
+Rain frog
+Desert rain frog
+Shovel nosed frog
+Burrowing frog
+Turtle frog
+Banjo frog|pobblebonk
+Water holding frog
+Ornate burrowing frog
+Marine toad
+Spotted salamander
+Marbled salamander
+Jefferson salamander
+Blue spotted salamander
+Red backed salamander
+Slimy salamander
+Dusky salamander
+Two lined salamander
+Long tailed salamander
+Spring salamander
+Red salamander
+Mud salamander
+Cave salamander
+Arboreal salamander
+Ensatina
+Giant salamander
+Japanese giant salamander
+Chinese giant salamander
+Pacific giant salamander
+Siren
+Greater siren
+Lesser siren
+Amphiuma
+Newt
+Smooth newt
+Great crested newt
+Palmate newt
+American eel
+European eel
+Snake eel
+Channel catfish
+Blue catfish
+Flathead catfish
+Bullhead
+Wels catfish
+Upside down catfish
+Bristlenose pleco
+Black ghost knifefish
+Elephantnose fish
+Bichir
+Ropefish|reedfish
+Burbot
+Sauger
+Zander
+Bigeye
+Glasseye snapper
+Sweeper
+Big eyed squirrelfish
+Blackbar soldierfish
+Pinecone fish
+Lanternfish
+Swell shark
+Horn shark
+Wobbegong
+Epaulette shark
+Bamboo shark
+Whitetip reef shark
+Cat shark
+Dogfish
+Port Jackson shark
+Green moray
+Zebra moray
+Spotted moray
+Giant moray
+Snowflake moray
+Giant pacific octopus
+Rock lobster
+Slipper lobster
+American lobster
+Land crab
+Brittle star
+Basket star
+Crown of thorns starfish
+Roman snail
+Giant african land snail
+Bobbit worm
+Giant huntsman spider
+Funnel web spider
+Sydney funnel web spider
+Redback spider
+Brown widow
+Hobo spider
+Giant house spider
+Barn spider
+Net casting spider|ogre faced spider
+Bolas spider
+Spitting spider
+Woodlouse spider
+Sac spider
+Yellow sac spider
+Ground spider
+Wandering spider
+Brazilian wandering spider
+Goliath birdeater
+Mexican redknee tarantula
+Chilean rose tarantula
+Pinktoe tarantula
+Baboon spider
+Wishbone spider
+Fishing spider
+Tailless whip scorpion|whip spider|amblypygi
+Deathstalker scorpion
+Arizona bark scorpion
+Desert hairy scorpion
+Fat tailed scorpion
+Striped bark scorpion
+Forest scorpion
+Harvestman
+Giant centipede
+Stone centipede
+Giant african millipede
+Sowbug
+American cockroach
+German cockroach
+Oriental cockroach
+Madagascar hissing cockroach|hissing cockroach
+Dubia roach
+Death's head cockroach
+Field cricket
+House cricket
+Camel cricket|cave cricket
+Jerusalem cricket|potato bug
+Tree cricket
+Snowy tree cricket
+Parktown prawn
+King cricket
+Cave weta
+Tree weta
+Conehead katydid
+Leaf katydid
+Culex mosquito
+Sandfly
+Moth fly
+Crane fly
+Caddisfly
+Antlion
+Dobsonfly
+Fishfly
+Hercules beetle
+Atlas beetle
+Burying beetle
+Railroad worm
+Darkling beetle
+Mealworm beetle
+Bombardier beetle
+Giant water bug|toe biter
+Firebrat
+European hornet
+Owlet moth
+Underwing moth
+Cecropia moth
+Polyphemus moth
+Io moth
+Promethea moth
+Royal walnut moth
+Regal moth
+Imperial moth
+Rosy maple moth
+Emperor gum moth
+Comet moth
+Madagascan moon moth
+Indian moon moth
+Hercules moth
+White witch moth
+Cynthia moth
+Ailanthus silkmoth
+Codling moth
+Pantry moth
+Indian meal moth
+Wax moth
+Corn earworm moth
+Armyworm moth
+Cutworm moth
+Miller moth
+Peppered moth
+Garden tiger moth
+Isabella tiger moth
+Woolly bear moth
+Ermine moth
+Leopard moth
+Puss moth
+Lobster moth
+Buff tip moth
+Elephant hawk moth
+Privet hawk moth
+Poplar hawk moth
+Lime hawk moth
+Pine hawk moth
+Tobacco hornworm moth|carolina sphinx
+Tomato hornworm moth|five spotted hawk moth
+White lined sphinx
+Pandora sphinx
+Oleander hawk moth
+Convolvulus hawk moth
+Bogong moth
+Swift moth
+Ghost moth
+Goat moth
+Carpenter moth
+Plume moth
+Lappet moth
+Drinker moth
+Tent caterpillar moth
+Owl moth
+Black witch moth
+Vampire moth
+Rosy footman
+Yellow underwing
+Red underwing
+Herald moth
+Angle shades
+Silver Y
+Old lady moth
+New Zealand glowworm
+Giant prickly stick insect
+Leaf insect
+Lesser bushbaby
+Tree hyrax
+Headlight beetle
+Anopheles mosquito
+Antbear
+Lesser mouse deer
 
 [drop]
 

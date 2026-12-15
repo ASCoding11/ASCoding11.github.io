@@ -97,6 +97,225 @@ mustique
 sint eustatius
 bequia
 isla de mona
+st martin
+saint kitts and nevis|st kitts and nevis
+antigua and barbuda
+trinidad and tobago
+saint vincent and the grenadines|st vincent and the grenadines
+st lucia
+st john
+the bahamas
+grand turk
+caicos
+cuba island
+isla de pinos|isle of youth
+hispaniola island
+jamaica island
+puerto rico island
+isla saona
+isla catalina
+isla beata
+cayo arena
+cayo levantado island
+isla cabra
+ile de la tortue
+great exuma
+little exuma
+little abaco
+north andros
+south andros
+long island bahamas
+rum cay
+san salvador
+mayaguana island
+inagua island
+grand bahama island
+new providence island
+eleuthera island
+spanish wells
+russell island
+current island
+man o war cay
+great guana cay
+treasure cay
+bimini islands|north bimini|south bimini
+gun cay
+chub cay
+whale cay
+little whale cay
+compass cay
+big majors cay|big major cay
+warderick wells
+hawksbill cay
+shroud cay
+little farmers cay
+great harbour cay island
+cayo coco island
+cayo romano
+cayo largo
+cayo santa maria island
+cayo las brujas
+cayo ensenachos
+cayo jutia
+cayo blanco
+cayo iguana
+cayo piedra
+cayo granma
+jardines de la reina
+isla turiguano
+cayo cruz
+cayo largo del sur island
+providencia
+santa catalina colombia
+san andres island
+isla fuerte
+isla mucura
+isla tintipan
+isla grande colombia
+islas del rosario
+isla baru colombia
+cayo bolivar
+johnny cay
+haynes cay
+corn islands|big corn|little corn
+pearl cays nicaragua
+miskito cays
+bay islands
+utila island
+guanaja
+cayos cochinos islands
+swan island
+caye caulker island
+ambergris caye island
+turneffe islands
+lighthouse reef atoll
+glovers reef atoll
+south water caye
+tobacco caye
+laughing bird caye island
+ranguana caye
+isla contoy
+isla holbox island
+banco chinchorro island
+cayo centro
+isla de cozumel
+bocas del toro
+isla colon
+isla bastimentos
+isla solarte
+isla carenero
+isla popa
+escudo de veraguas
+san blas
+guna yala islands
+isla coche
+isla cubagua
+los roques
+la tortuga venezuela
+la orchila
+la blanquilla
+los testigos
+los frailes
+isla de aves venezuela
+los monjes
+las aves
+gran roque island
+isla de patos
+aruba island
+curacao island
+klein curacao
+klein bonaire island
+trinidad island
+chacachacare island
+monos island
+gaspar grande island
+little tobago island
+goat island tobago
+grenada island
+carriacou island
+petite martinique island
+ronde island grenada
+isle de ronde
+mustique island
+canouan island
+mayreau island
+union island svg
+palm island
+petit st vincent
+tobago cays islands
+young island
+balliceaux
+barbados island
+pigeon island st lucia
+martinique island
+rocher du diamant
+guadeloupe island
+grande terre
+basse terre
+marie galante island
+les saintes
+terre de haut
+terre de bas
+la desirade island
+petite terre
+dominica island
+antigua island
+sombrero island
+scrub island anguilla
+dog island anguilla
+prickly pear cays anguilla
+st barths
+saint barts island
+ile fourchue island
+anegada island
+norman island bvi
+peter island
+cooper island bvi
+salt island bvi
+ginger island bvi
+beef island bvi
+great camanoe island
+marina cay
+guana island bvi
+necker island bvi
+mosquito island bvi
+great tobago
+little thatch
+great thatch island
+sandy cay
+sandy spit
+saint croix island
+water island usvi
+hassel island usvi
+buck island usvi
+lovango cay
+thatch cay
+great saint james island
+little saint james island
+mona island
+desecheo
+caja de muertos
+icacos island
+palomino island
+culebrita
+isla verde
+cayman brac island
+little cayman island
+pedro cays
+morant cays jamaica
+lime cay
+providenciales island
+north caicos island
+middle caicos island
+east caicos island
+south caicos island
+west caicos island
+pine cay island
+parrot cay island
+salt cay island
+grand turk island tci
+little water cay
+french cay
 
 [drop]
 # Bermuda is out in the Atlantic, about 1,500 km north of the Caribbean.
@@ -105,6 +324,4 @@ bermuda
 # They come in through the data feed for this prompt; the lines at the end drop them.
 # (curate.js can now drop names a data feed adds to this prompt)
 isle of man
-new caledonia
-peter i island
 caribbean

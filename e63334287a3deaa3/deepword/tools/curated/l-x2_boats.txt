@@ -40,3 +40,682 @@ Trireme
 Umiak
 Sampan
 Dhow
+
+[add]
+Ship's boat
+Picket boat
+Steam pinnace
+Admiral's barge
+Royal barge
+State barge
+Rowbarge
+Pink|pinque
+Bilander
+Dogger
+Chaland
+Gabare
+Fembøring|femboring
+Åfjordsbåt|afjord boat
+Oselvar
+Nordlandsjekt|jekt
+Lodje
+Karbas
+Chaika
+Belyana
+Kadirga
+Saic
+Martingana
+Paranza
+Gozzo
+Mascareta
+Caorlina
+Pupparin
+Pahi
+Tepukei
+Wa'a kaulua
+Tongiaki
+Kalia
+Vaka moana
+Lakatoi
+Orembai
+Pencalang
+Tongkang
+Penjajap
+Lancang
+Basnig
+Ghanjah
+Sanbuq
+Abra|abra water taxi
+Huri
+Machwa
+Phatemari
+Walla walla boat
+Takasebune
+Sanpan Japanese
+Clinker built boat|clinker boat
+Lapstrake boat
+Strip-built canoe
+Cedar strip canoe
+Inflatable kayak
+Tandem kayak
+Touring kayak
+Whitewater kayak
+Creek boat
+Playboat
+Slalom kayak
+Racing kayak
+Sprint kayak
+Polo kayak
+Surf kayak
+Recreational kayak
+Squirt boat
+Waka ama
+Outrigger sailing canoe
+Sailing canoe
+Bamboo boat
+Hydrocycle
+Personal watercraft|pwc
+Waverunner
+Sea-Doo|seadoo
+Foiling catamaran
+AC75
+America's Cup yacht
+IMOCA 60|imoca
+Class40
+Volvo Open 70
+Ocean racer
+Mini Transat
+Figaro
+TP52
+Maxi trimaran
+Ultime trimaran
+SailGP F50|f50
+Contessa 32
+Albin Vega
+Hallberg-Rassy
+J-class yacht|j class
+Twelve metre|12 metre
+Six metre
+Eight metre
+Dragon keelboat
+Squib
+Sonar keelboat
+Ideal 18
+2.4 metre
+Hansa dinghy
+Access dinghy
+RS Feva
+RS Aero
+Laser Radial
+Laser Pico|pico
+Laser Bahia
+Laser 2000
+Laser Vago
+Fireball dinghy
+Merlin Rocket
+National 12
+Firefly dinghy
+Graduate dinghy
+Heron dinghy
+Cadet dinghy
+Mirror 16
+420 dinghy|420
+470 dinghy|470
+505 dinghy|505
+Vaurien
+Zoom 8
+Byte dinghy
+Aero dinghy
+Butterfly scow
+MC scow
+E scow
+C scow
+A scow
+Lightning class
+Interlake
+Highlander dinghy
+Rhodes 19
+Hampton One Design
+Herreshoff 12 1/2
+Beetle cat
+Marshall catboat
+Cape Cod catboat
+Barnegat cat
+Delaware ducker
+Rangeley boat
+St. Lawrence skiff
+Grand Laker
+Chestnut canoe
+Peterborough canoe
+Prospector canoe
+Solo canoe
+Tandem canoe
+Decked canoe
+Sailing dory
+Gloucester gull
+Bevins skiff
+Melonseed skiff
+Chamberlain dory skiff
+Banks dory skiff
+Lobster smack
+Quoddy boat
+Hampton boat
+Block Island cowhorn
+Noank sloop
+Muscongus Bay sloop
+Crotch Island pinky
+Chebacco boat
+Dogbody
+Bankers schooner
+Fredonia schooner
+Knockabout schooner
+Pilot schooner
+Hudson River sloop
+Scow schooner
+Monterey clipper
+Columbia River gillnetter
+Bristol Bay double ender
+Alaska limit seiner
+Halibut schooner
+Tuna seiner
+Albacore troller
+Salmon troller
+Canal packet
+Snag boat
+Horse ferry|team boat
+Treadwheel boat
+Sea sled
+Hickman sea sled
+Gar Wood runabout
+Riva|riva aquarama
+Grand Banks trawler
+Nordhavn
+Kadey-Krogen
+Selene trawler
+Hinckley picnic boat
+Sailing dinghy
+Laser|laser dinghy|ilca
+Optimist|optimist dinghy|oppie
+Sunfish
+Hobie Cat|hobie
+Finn dinghy|finn
+Star boat|star class
+Snipe
+Flying Dutchman
+Mirror dinghy
+Topper
+Wayfarer dinghy
+GP14
+Enterprise dinghy
+49er
+Nacra
+Moth|foiling moth
+International 14
+J/24|j24
+Etchells
+Soling
+Tornado catamaran
+Thistle
+Lightning sailboat
+Flying Scot
+Day sailer|daysailer|daysailor
+Catboat|cat boat
+Sharpie
+Scow
+Inland scow
+Pram|pram dinghy
+Cruising yacht|cruiser yacht
+Racing yacht
+Maxi yacht
+Bluewater cruiser
+Motorsailer|motor sailer
+Gaff cutter
+Brigantine
+Barque|bark
+Barquentine
+Full-rigged ship|ship rigged
+Snow|snow brig
+Polacre
+Xebec
+Tartane
+Baghlah
+Sambuk
+Boom dhow
+Jalibut
+Lorcha
+Wupan
+Proa|prau|prahu
+Pinisi|phinisi
+Lepa
+Vinta
+Balangay|balanghai
+Paraw
+Bangka|banca
+Jukung
+Perahu
+Kora kora
+Djong|jong
+Waka
+Waka taua
+Drua
+Va'a
+Outrigger canoe
+Shikara
+Kettuvallam|kerala houseboat
+Snake boat|chundan vallam
+Vallam
+Dunga
+Bajra
+Masula boat
+Kotia
+Batil
+Pattamar
+Thoni
+Kattumaram
+Cog|cogge
+Hulk
+Knarr|knorr
+Karve
+Snekkja|snekke
+Drakkar
+Skeid
+Faering
+Byrding
+Galleass
+Galliot|galiot
+Fusta
+Bireme
+Quadrireme
+Quinquereme
+Penteconter
+Hemiolia
+Liburna|liburnian
+Dromon
+Nef
+Balinger
+Fluyt|flute ship
+Pinnace
+Hoy
+Buss|herring buss
+Bomb ketch|bomb vessel
+Fireship|fire ship
+Privateer
+Sloop of war
+Ship of the line
+East Indiaman
+Packet ship|packet boat|packet
+Tea clipper
+Baltimore clipper
+Whaleboat
+Longboat
+Jolly boat
+Gig
+Launch
+Bumboat
+Lighter
+Keelboat
+Flatboat
+Broadhorn
+Bateau|batteau
+Durham boat
+York boat
+Mackinaw boat
+Voyageur canoe|canot du maitre
+Birchbark canoe|birch bark canoe
+Dugout canoe|dugout
+Pirogue
+Cayuco
+Panga
+Jangada
+Caique|kaiki
+Gulet
+Trabaccolo
+Bragozzo
+Sandolo
+Vaporetto
+Traghetto
+Luzzu
+Dghajsa
+Llaut
+Pointu
+Bisquine
+Chasse-maree
+Thonier
+Fishing smack|smack
+Bawley
+Thames sailing barge|spritsail barge
+Norfolk wherry
+Humber keel|keel
+Coble
+Pilot cutter
+Zulu boat|zulu
+Fifie
+Scaffie
+Sixareen
+Curragh|currach
+Nobby
+Cornish pilot gig|pilot gig
+Thames skiff
+Butty
+Widebeam
+Dutch barge
+Tjalk
+Botter
+Boeier
+Skutsje
+Lemsteraak
+Peniche
+Colin Archer
+Nordland boat|nordlandsbat
+Folkboat|nordic folkboat
+Koster boat
+Hardanger jakt|jakt
+Koch
+Lodya
+Ushkuy
+Iceboat|ice boat|ice yacht
+Skipjack
+Bugeye
+Chesapeake Bay log canoe|log canoe
+Deadrise
+Pungy
+Friendship sloop
+Pinky schooner|pinky
+Gloucester schooner|fishing schooner
+Banks dory
+Swampscott dory
+Peapod
+Whitehall
+Adirondack guideboat|guideboat
+Sneakbox|barnegat bay sneakbox
+Duck boat
+Layout boat
+Garvey
+Sea skiff
+Lobster boat
+Crab boat|crabber
+Shrimp boat|shrimper
+Oyster boat
+Scalloper|scallop dragger
+Dragger
+Purse seiner|seiner
+Longliner|long liner
+Gillnetter
+Troller
+Sportfisher|sport fisherman|sportfishing boat
+Center console
+Walkaround
+Express cruiser
+Flybridge cruiser|sedan bridge
+Trawler yacht
+Deck boat
+Tritoon
+Ski boat
+Wakeboard boat|wake boat
+Cigarette boat|go fast boat|offshore powerboat
+Runabout
+Cuddy cabin|cuddy
+Flats boat
+Bay boat
+Mud boat
+Drift boat|mckenzie river drift boat
+Whitewater raft
+Packraft
+Cataraft
+Sea kayak
+Sit-on-top kayak
+Fishing kayak
+Folding kayak|folding boat
+Pedalo|pedal boat
+Swan boat
+Bumper boat
+Surfski
+Racing shell|rowing shell
+Single scull|scull
+Double scull
+Quad scull
+Rowing eight|eight
+Coxless four
+Canadian canoe
+War canoe
+Freighter canoe
+Cajun pirogue
+Baidarka
+Qajaq
+Tule boat
+Reed boat
+Caballito de totora|totora reed boat
+Balsa raft
+Trajinera
+Chalupa
+Lancha
+Piragua
+Steamship|steamer
+Paddle steamer|paddlewheeler|paddle wheeler
+Sternwheeler|stern wheeler
+Sidewheeler|side wheeler
+Riverboat
+Mail boat|mailboat
+Ironclad
+Monitor
+Pre-dreadnought|predreadnought
+Dreadnought
+Battlecruiser|battle cruiser
+Heavy cruiser
+Light cruiser
+Armored cruiser
+Protected cruiser
+Torpedo boat
+Destroyer escort
+Littoral combat ship
+Patrol boat
+PT boat|motor torpedo boat
+E-boat|schnellboot
+Motor gunboat
+Fast attack craft
+Missile boat
+River gunboat
+Minelayer
+Minehunter|mine countermeasures vessel
+Amphibious assault ship
+Landing ship tank|lst
+Landing craft
+Higgins boat|lcvp
+LCAC
+Landing platform dock|dock landing ship
+Helicopter carrier
+Escort carrier
+Light carrier
+Supercarrier
+Seaplane tender
+Submarine tender
+Destroyer tender
+Ammunition ship
+Hospital ship
+Troopship|troop ship|troop transport
+Command ship
+Q-ship
+Armed merchant cruiser
+Commerce raider
+Fleet oiler|replenishment oiler
+Supply ship
+Repair ship
+Cable ship|cable layer
+Survey ship
+Spy ship|intelligence ship
+Weather ship
+Lightship|lightvessel|light vessel
+Training ship
+Sail training ship
+Coast guard cutter
+Revenue cutter
+Nuclear submarine
+Ballistic missile submarine|boomer
+Attack submarine
+Diesel submarine
+Submersible
+Bathyscaphe
+Deep submergence vehicle
+Container ship|containership
+Bulk carrier|bulker
+Ore carrier
+Oil tanker
+Supertanker
+VLCC
+ULCC
+Chemical tanker
+LNG carrier
+LPG carrier
+Product tanker
+Car carrier
+Ro-ro|roll on roll off|roro
+Reefer ship|refrigerated ship
+Heavy lift ship
+Livestock carrier
+General cargo ship
+Freighter
+Tramp steamer
+Coaster
+Collier
+Timber carrier
+Cement carrier
+Barge carrier|lash ship
+Feeder ship
+Lake freighter|laker
+Whaleback
+Liberty ship
+Victory ship
+Towboat|pusher
+Harbor tug
+Salvage tug|ocean tug
+Anchor handling tug
+Platform supply vessel|offshore supply vessel
+Crew boat
+Drillship
+FPSO
+Pipe laying ship|pipelayer
+Crane vessel
+Jack up barge
+Dredger|dredge
+Hopper barge
+Garbage scow
+Police boat
+Patrol vessel
+Ambulance boat
+Rescue boat
+RIB|rigid inflatable boat
+Zodiac
+Life raft|liferaft
+Car ferry
+Ro-pax
+Train ferry
+Chain ferry|cable ferry
+Fast ferry
+Jetfoil
+Water bus
+Bateau mouche
+Tour boat|sightseeing boat
+Party boat
+Dinner cruise boat
+Glass bottom boat
+Expedition ship
+River cruise ship
+Megayacht|mega yacht
+Gigayacht
+Motor yacht
+Sailing yacht
+Explorer yacht
+Day boat
+Steam launch
+Electric boat
+Solar boat
+Longtail boat|long tail boat
+Bamboo raft
+Prison hulk
+Canal boat
+Party barge
+Oceanographic ship
+Polar research vessel
+Fishery protection vessel
+Factory ship|factory trawler
+Whaling ship
+Sealer
+Beam trawler
+Stern trawler
+Drifter
+Tuna clipper
+Charter boat
+Head boat
+Ekranoplan|wing in ground craft
+SWATH ship
+Wave piercer
+Rotor ship|flettner ship
+Bull boat
+Quffa|guffa
+Papyrus boat
+Solar barque|sun boat
+Turtle ship|geobukseon
+Panokseon
+Atakebune
+Sekibune
+Kobaya
+Red seal ship
+Bezaisen|kitamaebune
+Yakatabune
+Tub boat|taraibune
+Sabani
+Tanka boat
+Flower boat
+Treasure ship
+Shachuan
+Fuchuan
+Kolek
+Padewakang
+Lanong
+Garay
+Karakoa
+Ghurab|grab
+Gallivat
+Dhoni
+Mokoro|makoro
+Mtepe
+Ngalawa
+Jahazi
+Mashoof
+Kalak|kelek
+Casemate ironclad
+Turret ship
+Ram ship|ram
+Paddle frigate
+Screw sloop
+Brig sloop
+Razee
+Post ship
+First rate
+Sixth rate
+Two decker
+Three decker
+Floating battery
+Panamax
+Neopanamax|new panamax
+Suezmax
+Aframax
+Capesize
+Handysize
+Handymax
+Chinamax
+Seawaymax
+Malaccamax
+Toy boat
+Model boat
+RC boat|remote control boat
+Pleasure boat
+Motorboat|motor boat|powerboat
+Rowing boat
+Sailing ship
+Fishing vessel
+Merchant ship|merchantman
+Warship|war ship
+Naval ship
+Workboat|work boat
+Excursion boat

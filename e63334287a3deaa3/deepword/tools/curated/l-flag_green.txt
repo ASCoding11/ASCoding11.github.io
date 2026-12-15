@@ -155,6 +155,29 @@ comoros|comoro islands|comoros islands|comores|komoros|comorros|camoros
 equatorial guinea|equitorial guinea|equatorial guinee|guinea ecuatorial
 guinea bissau|guinea bisau|guinea bisseau|guine bissau
 central african republic|central african rep
+Afghanistan|afganistan|afghanastan
+Moldova|moldovia|republic of moldova
+Fiji|fiji islands
+mexico|mejico|united mexican states
+nigeria|naija
+bolivia|bolivia plurinational state
+hungary|magyarorszag
+bulgaria|bulgeria
+ethiopia|ethopia|abyssinia
+kenya|kenia
+algeria|algerie
+lebanon|lebanan
+kuwait|kuweit
+turkmenistan|turkmenia
+uzbekistan|uzbekestan
+lithuania|lithuenia
+mauritania|mauretania
+grenada|granada
+iraq|irak
+syria|syrian arab republic
+morocco|marocco
+senegal|senegale
+ghana|gold coast
 
 [drop]
 

@@ -257,5 +257,858 @@ kwini
 bachang
 bambangan
 kasturi
+Honeycrisp apple|Honeycrisp
+Gala apple|Gala
+Red Delicious apple|Red Delicious
+Golden Delicious apple|Golden Delicious
+McIntosh apple|McIntosh
+Pink Lady apple|Pink Lady|Cripps Pink
+Braeburn apple|Braeburn
+Jonagold apple|Jonagold
+Jonathan apple|Jonathan
+Empire apple|Empire
+Cortland apple|Cortland
+Rome apple|Rome Beauty
+Northern Spy apple|Northern Spy
+Winesap apple|Winesap
+Stayman apple|Stayman
+Macoun apple|Macoun
+SweeTango apple|SweeTango
+Cosmic Crisp apple|Cosmic Crisp
+Envy apple|Envy
+Jazz apple|Jazz
+Ambrosia apple|Ambrosia
+Opal apple|Opal
+Zestar apple|Zestar
+Paula Red apple|Paula Red
+Gravenstein apple|Gravenstein
+Baldwin apple|Baldwin
+Newtown Pippin apple|Newtown Pippin
+Bramley apple|Bramley
+Cox's Orange Pippin|Cox's Orange Pippin
+Egremont Russet apple|Egremont Russet
+Russet apple
+Discovery apple
+Worcester Pearmain apple
+Spartan apple|Spartan
+Mutsu apple|Mutsu|Crispin
+Arkansas Black apple|Arkansas Black
+Ginger Gold apple|Ginger Gold
+Honeygold apple
+Haralson apple|Haralson
+Wealthy apple
+Duchess of Oldenburg apple
+Yellow Transparent apple
+Lady apple
+Snow apple|Fameuse
+Calville Blanc apple
+Belle de Boskoop apple
+Elstar apple|Elstar
+Antonovka apple|Antonovka
+Sundowner apple
+Kanzi apple
+Sekai Ichi apple
+Liberty apple
+Enterprise apple
+Pristine apple
+Dolgo crabapple
+Wild apple
+Siberian crabapple
+Sweet crabapple
+Comice pear|Comice
+Seckel pear|Seckel
+Forelle pear|Forelle
+Red Anjou pear
+Starkrimson pear
+Kieffer pear
+Moonglow pear
+Packham pear|Packham
+Concorde pear
+Rocha pear
+Callery pear
+Ussurian pear
+Perry pear
+Bing cherry|Bing
+Rainier cherry|Rainier
+Lambert cherry
+Lapins cherry|Lapins
+Stella cherry|Stella
+Montmorency cherry|Montmorency
+Morello cherry|Morello
+Black Tartarian cherry
+Royal Ann cherry|Royal Ann
+Napoleon cherry
+Chelan cherry
+Skeena cherry
+Sweetheart cherry
+Van cherry
+Nanking cherry
+Western sand cherry
+Pin cherry
+Capulin cherry
+Maraschino cherry|Marasca cherry
+Elberta peach|Elberta
+Redhaven peach|Redhaven
+Donut peach|Saturn peach
+White peach
+Yellow peach
+Clingstone peach
+Freestone peach
+Indian blood peach
+Contender peach
+O'Henry peach
+Babcock peach
+Peento peach
+Santa Rosa plum|Santa Rosa
+Satsuma plum
+Methley plum
+Stanley plum|Stanley
+Italian plum
+Prune plum
+French prune
+Victoria plum|Victoria
+Elephant Heart plum
+Burbank plum
+Shiro plum
+Bullace
+Blenheim apricot
+Moorpark apricot
+Tilton apricot
+Black apricot
+Plumcot
+Aprium
+Peacotum
+Nectaplum
+Bitter almond
+Sweet almond
+Nonpareil almond
+Mission almond
+Moro orange|Moro
+Tarocco orange|Tarocco
+Cara Cara orange|Cara Cara
+Hamlin orange
+Jaffa orange|Shamouti
+Pineapple orange
+Honey tangerine|Murcott
+Dancy tangerine
+Ponkan
+Kinnow
+Tangelo
+Minneola|Minneola tangelo
+Ugli fruit|Ugli
+Tangor
+Ortanique
+Temple orange
+Dekopon|Sumo citrus|Shiranui
+Meyer lemon
+Eureka lemon
+Lisbon lemon
+Ponderosa lemon
+Variegated pink lemon
+Rough lemon
+Kaffir lime|Makrut lime
+Rangpur lime|Rangpur
+Limequat
+Sweet lime|Mosambi
+Australian lime
+Ruby Red grapefruit
+Oroblanco
+Melogold
+Sweetie
+Sudachi
+Kabosu
+Hassaku
+Iyokan
+Amanatsu
+Natsumikan
+Chinotto
+Trifoliate orange
+Mandarinquat
+Orangequat
+Haden mango
+Tommy Atkins mango
+Kent mango
+Keitt mango
+Ataulfo mango|Honey mango
+Kesar mango
+Langra mango
+Dasheri mango
+Chaunsa mango
+Carabao mango
+Nam Dok Mai mango
+Kensington Pride mango
+Francis mango
+Hass avocado
+Fuerte avocado
+Bacon avocado
+Reed avocado
+Pinkerton avocado
+Zutano avocado
+Lamb Hass avocado
+Gwen avocado
+Mexicola avocado
+Choquette avocado
+Lula avocado
+Mission fig
+Black Mission fig
+Brown Turkey fig
+Kadota fig
+Calimyrna fig|Smyrna fig
+Celeste fig
+Chicago Hardy fig
+Adriatic fig
+Panache fig|Tiger fig
+Fuyu persimmon|Fuyu
+Hachiya persimmon|Hachiya
+Chocolate persimmon
+Medjool date|Medjool
+Deglet Noor date|Deglet Noor
+Barhi date
+Halawi date
+Khadrawy date
+Zahidi date
+Thoory date
+Ajwa date
+Mission olive
+Manzanilla olive
+Kalamata olive|Kalamata
+Arbequina olive|Arbequina
+Picual olive
+Koroneiki olive
+Frantoio olive
+Leccino olive
+Castelvetrano olive
+Picholine olive
+Wonderful pomegranate
+Pineapple quince
+Chinese quince
+Flowering quince
+English walnut|Persian walnut
+Carpathian walnut
+Arizona walnut
+California black walnut
+Hican
+Pignut hickory
+Bitternut hickory
+Beaked hazel
+Turkish hazel
+Corylus avellana|Common hazel
+Allegheny chinkapin
+Golden chinkapin
+Chilgoza pine
+Siberian pine
+Singleleaf pinyon
+Colorado pinyon
+Mexican pinyon
+Sugar pine
+Gray pine
+Coulter pine
+Torreya
+California nutmeg
+Ginkgo nut
+Paradise nut|Sapucaia
+Monkey pot tree
+White sapote
+Green sapote
+South American sapote|Chupa chupa
+Yellow sapote
+Abiu
+Lucmo
+Jaboticaba tree
+Grumichama
+Cherry of the Rio Grande
+Uvaia
+Cambuci
+Araza
+Pitomba
+Cupuacu
+Bacuri
+Camu camu
+Cashew fruit
+Umbu
+Caja
+Mombin
+Yellow mombin
+Red mombin|Jocote
+Ambarella|June plum
+Imbe
+Spanish lime|Mamoncillo|Quenepa
+Genip
+Pulasan
+Korlan
+Mata kucing
+Marang
+Terap
+Cempedak
+Chempedak
+Kluwak
+Kuini
+Kemang
+Button mangosteen
+Lemondrop mangosteen
+Achachairu
+Bacupari
+Garcinia
+Kokum
+Gamboge
+Malabar tamarind
+Rambai
+Belimbing
+Bilimbi
+Syzygium
+Lilly pilly
+Riberry
+Davidson's plum
+Illawarra plum
+Burdekin plum
+Lemon aspen
+Bush tomato
+Macadamia integrifolia
+Wild orange
+Native cherry
+Kei apple
+Natal plum
+Carissa
+Karonda
+Monkey orange
+Mobola plum
+Kaffir plum
+Safou|African pear|Bush butter tree
+Bush mango|Ogbono
+African star apple
+Agbalumo
+Miracle fruit
+Mesquite tree
+Velvet tamarind
+Jackfruit tree
+Champedak tree
+Marang tree
+Monkey jack
+Lakoocha
+Red mulberry tree
+Himalayan mulberry
+Pakistan mulberry
+Che
+Chinese mulberry
+Osage
+Sycamore fig
+Moreton Bay chestnut
+Malabar chestnut
+Guiana chestnut|Money tree
+Pachira
+Water chestnut tree
+Horse plum
+Indian jujube|Ber
+Chinese jujube|Chinese date|Red date
+Lote tree
+Christmas berry
+Elaeagnus
+Autumn olive
+Russian olive
+Silverberry
+Sea buckthorn
+Goumi
+Buffaloberry
+Serviceberry tree
+Azarole
+Chinese hawthorn
+Mexican hawthorn
+Tejocote
+Whitebeam
+Wild service tree
+Sorb tree
+Aronia
+Blue elderberry
+Hackberry tree
+Sugarberry
+Asimina
+Bullock's heart
+Atemoya
+Ilama
+Soncoya
+Biriba|Rollinia
+Mountain soursop
+Pond apple
+Strawberry guava|Cattley guava
+Lemon guava
+Pink guava
+Chilean guava
+Japanese loquat
+Lime tree
+Pinyon tree
+Peach palm tree
+Acai tree
+Moriche palm
+Palmyra palm
+Nipa palm
+Chilean wine palm|Coquito palm
+Coco de mer
+Betel nut palm
+Sago palm
+Oil palm
+Babassu palm
+Tucuma
+Pejibaye
+Monkeypod
+Mangaba
+Coffee tree
+Allspice tree|Pimento tree
+Clove tree
+Mace
+Bay laurel
+Cinnamon tree
+Curry tree
+Neem tree
+Otaheite gooseberry|Star gooseberry
+Ceylon gooseberry
+Bignay
+Antidesma
+Phalsa
+Lovi lovi
+Governor's plum
+Batoko plum
+Rukam
+Kepel
+Kepel apple
+Black sapote tree|Chocolate pudding fruit
+Mexican plum
+Hog plum tree
+Spondias
+Pulasan tree
+Snake fruit tree
+Pepino tree
+Naranjilla
+Carambola tree
+Mountain papaya
+Babaco
+Banana passionfruit
+Kiwi tree
+Mountain apple tree
+Wampee
+Wampi
+Jamaica cherry|Panama berry|Strawberry tree Muntingia
+Calabura
+Strawberry tree Arbutus
+Madrone
+Manzanita
+Cornelian cherry dogwood
+Kousa dogwood
+Bladdernut
+American persimmon tree
+Date plum tree
+Lotus persimmon
+Black walnut tree
+Shagbark
+Kingnut
+Beechnut
+American beech
+European beech
+Copper beech
+Oak acorn
+Bur oak
+White oak
+Holm oak
+Cork oak
+Valonia oak
+Emory oak
+Chinquapin oak
+Swamp chestnut oak
+Coast live oak
+Tanoak
+Mastic tree
+Terebinth
+Atlantic pistachio
+Tung tree
+Pili tree
+Canarium
+Kenari nut
+Galip nut
+Okari nut
+Tahitian chestnut|Polynesian chestnut
+Malabar almond
+Cuddapah almond
+Chironji|Charoli
+Cashew nut tree
+Marcona almond
+Jordan almond
+Ashmead's Kernel apple
+Roxbury Russet apple
+Esopus Spitzenberg apple
+Golden Russet apple
+Black Twig apple
+York apple
+Ida Red apple|Idared
+Jonamac apple
+Melrose apple
+Akane apple
+Gold Rush apple|GoldRush
+Pinova apple
+Rubinette apple
+Topaz apple
+Red Prince apple
+Autumn Glory apple
+Snapdragon apple
+Rave apple
+Evercrisp apple
+Lucy Glo apple
+Smitten apple
+Sonya apple
+Salish apple
+Pazazz apple
+Kiku apple
+Shinano Gold apple
+Orin apple
+Hokuto apple
+Tsugaru apple
+Beacon apple
+Sweet Sixteen apple
+Honeycrunch apple
+Chestnut crabapple
+Whitney crabapple
+Kerr apple
+Centennial crabapple
+Hewe's crab apple
+Pitmaston Pineapple apple
+Blenheim Orange apple
+Ribston Pippin apple
+James Grieve apple
+Laxton's Superb apple
+Sunset apple
+Lord Lambourne apple
+Howgate Wonder apple
+Annurca apple
+Renette apple|Reinette
+Boskoop
+Jonagored apple
+Red Boskoop apple
+Glockenapfel
+Gloster apple
+Red Haven
+Belle of Georgia peach
+Georgia Belle peach
+Rio Oso Gem peach
+Suncrest peach
+Reliance peach
+Madison peach
+Cresthaven peach
+Glohaven peach
+Loring peach
+July Elberta peach
+Frost peach
+Avalon Pride peach
+Arctic Supreme peach
+Fantasia nectarine
+Arctic Rose nectarine
+Snow Queen nectarine
+Mericrest nectarine
+Red Gold nectarine
+Harko nectarine
+Goldmine nectarine
+Flavortop nectarine
+Dapple Dandy pluot
+Flavor King pluot
+Flavor Supreme pluot
+Emerald Drop pluot
+Mariposa plum
+Beauty plum
+Methley
+Superior plum
+Toka plum
+Alderman plum
+Waneta plum
+Underwood plum
+Reine Claude
+Opal plum
+Czar plum
+Marjorie's Seedling plum
+Damson plum
+Shropshire damson
+President plum
+Castleton plum
+Mount Royal plum
+Fellenberg plum
+Empress plum
+Black Amber plum
+Friar plum
+Angeleno plum
+Red Beaut plum
+Purple plum
+Cherry plum Myrobalan
+Black Republican cherry
+Black Gold cherry
+White Gold cherry
+Coral Champagne cherry
+Tulare cherry
+Brooks cherry
+Bing cherry tree
+Sweet cherry Royal Ann
+English Morello cherry
+North Star cherry
+Meteor cherry
+Evans cherry
+Carmine Jewel cherry
+Juliet cherry
+Romeo cherry
+Crimson Passion cherry
+Early Richmond cherry
+Duke cherry
+May Duke cherry
+Nanking
+Goldcot apricot
+Harcot apricot
+Harglow apricot
+Chinese apricot
+Manchurian apricot
+Royal apricot
+Perfection apricot
+Puget Gold apricot
+Hunza apricot
+Siberian apricot
+Tomcot apricot
+Orange Red apricot
+Harvester peach
+Indian peach
+Peento
+Paraguayo peach
+Honeydew mango
+Valencia Pride mango
+Glenn mango
+Nam Doc Mai
+Mallika mango
+Banganapalli mango
+Totapuri mango
+Neelam mango
+Himsagar mango
+Sindhri mango
+Anwar Ratol mango
+Fazli mango
+Julie mango
+Graham mango
+East Indian mango
+Bombay mango
+Manila mango
+Philippine mango
+Irwin mango
+Palmer mango
+Lemon Zest mango
+Pickering mango
+Mahachanok mango
+Sweet Tart mango
+Coconut Cream mango
+R2E2 mango
+Calypso mango
+Thai mango
+Okrong mango
+Sein Ta Lone mango
+Sugar mango
+Lisbon lemon tree
+Femminello lemon
+Verna lemon
+Interdonato lemon
+Villafranca lemon
+Primofiori lemon
+Bush lemon
+Sweet lemon
+Lemonade tree
+Persian lime tree
+Palestine sweet lime
+Ruby grapefruit
+Star Ruby grapefruit
+Rio Red grapefruit
+Marsh grapefruit
+Duncan grapefruit
+Flame grapefruit
+Thompson grapefruit
+Chandler pomelo
+Honey pomelo
+Washington navel
+Lane Late orange
+Trovita orange
+Parson Brown orange
+Midknight orange
+Salustiana orange
+Shamouti orange
+Pera orange
+Sanguinelli orange
+Acidless orange
+Mandarin tree
+Kishu mandarin
+Gold Nugget mandarin
+Tango mandarin
+W Murcott mandarin
+Page mandarin
+Fairchild mandarin
+Pixie mandarin
+Owari satsuma
+Cleopatra mandarin
+Kinnow mandarin
+Nagpur orange
+Mikan
+Unshu mikan
+Kabosu tree
+Nagami kumquat
+Meiwa kumquat
+Marumi kumquat
+Hong Kong kumquat
+Fukushu kumquat
+Australian finger lime tree
+Blood lime
+Round lime
+Sweet granadilla
+Grafted avocado
+Hass avocado tree
+Brogdon avocado
+Monroe avocado
+Hall avocado
+Simmonds avocado
+Russell avocado
+Sharwil avocado
+Ettinger avocado
+Wurtz avocado|Little Cado
+Holiday avocado
+Stewart avocado
+Carmen avocado
+Jim Bacon avocado
+Mexican avocado
+Guatemalan avocado
+West Indian avocado
+Black Jack fig
+Violette de Bordeaux fig
+LSU Purple fig
+Magnolia fig
+Texas Everbearing fig
+Desert King fig
+Osborne Prolific fig
+White Genoa fig
+Marseilles fig
+Excel fig
+Conadria fig
+Ischia fig
+Petite Negra fig
+Little Miss Figgy fig
+Olympian fig
+Hardy Chicago fig
+Jiro persimmon
+Izu persimmon
+Saijo persimmon
+Tamopan persimmon
+Giant Fuyu persimmon
+Nikita's Gift persimmon
+Prok persimmon
+Meader persimmon
+Rojo Brillante persimmon
+Triumph persimmon
+Angeleno pomegranate
+Parfianka pomegranate
+Eversweet pomegranate
+Granada pomegranate
+Salavatski pomegranate
+Russian pomegranate
+Hicks mulberry
+Illinois Everbearing mulberry
+Dwarf Everbearing mulberry
+Pakistan mulberry tree
+Shangri-La mulberry
+Persian mulberry
+Weeping mulberry
+Smyrna quince
+Champion quince
+Orange quince
+Portugal quince
+Vranja quince
+Aromatnaya quince
+Nottingham medlar
+Dutch medlar
+Royal medlar
+Breda medlar
+Champion pear
+Clapp's Favorite pear
+Harrow Delight pear
+Warren pear
+Magness pear
+Doyenne du Comice
+Beurre Hardy pear
+Beurre Bosc
+Louise Bonne pear
+Durondeau pear
+Onward pear
+Concorde
+Hosui pear
+Shinseiki pear
+Nijisseiki pear|20th Century pear
+Kosui pear
+Chojuro pear
+Shinko pear
+Korean Giant pear
+Olympic pear
+Ya pear
+Fragrant pear|Korla pear
+Ussuri pear
+Pineapple pear
+Orient pear
+Ayers pear
+Moonglow
+Starking Delicious pear
+Abate Fetel pear
+Coscia pear
+Nonpareil
+Carmel almond
+Butte almond
+Padre almond
+All-in-One almond
+Hall's Hardy almond
+Garden Prince almond
+Kerman pistachio
+Golden Hills pistachio
+Lost Hills pistachio
+Peters pistachio
+Chandler walnut
+Hartley walnut
+Franquette walnut
+Howard walnut
+Tulare walnut
+Serr walnut
+Thomas black walnut
+Desirable pecan
+Pawnee pecan
+Stuart pecan
+Elliott pecan
+Cape Fear pecan
+Kanza pecan
+Native pecan
+Barcelona hazelnut
+Jefferson hazelnut
+Ennis hazelnut
+Tonda di Giffoni hazelnut
+Colossal chestnut
+Bouche de Betizac chestnut
+Marron
+Dunstan chestnut
+Qing chestnut
+Hybrid chestnut
+Ozark chinquapin
+Bunya Bunya
+Araucaria nut
+Pehuen
+Monkey puzzle nut
+Macadamia nut tree
+Bush nut
+Hawaii nut
+Beaumont macadamia
+Coconut palm Malayan dwarf|Malayan Dwarf coconut
+King coconut
+Green coconut
+Dwarf coconut
+Medjool date palm
+Khalas date
+Sukkari date
+Mazafati date
+Sagai date
+Safawi date
+Kimia date
+Dayri date
+Hayani date
+Amber date
+Majhool
 
 [drop]

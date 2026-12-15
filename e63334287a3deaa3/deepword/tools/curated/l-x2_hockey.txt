@@ -41,3 +41,1014 @@ Deke
 One-timer
 Top shelf
 Poke check
+
+[add]
+# plural spellings that belong to the singular answer
+Slap pass
+Saucer
+Spin move
+Toe drag move
+Lacrosse move
+Forsberg move
+Datsyuk dangle
+Stickhandle
+Puck protection
+Body position
+Net front presence
+Net drive
+Crash the net
+Screen the goalie
+Tip drill
+Rebound control
+Second chance
+Garbage
+Wrap around
+Behind the net
+Below the goal line
+Half wall
+Wall
+# (merged into corner)
+Corner|corners
+Goal mouth
+Doorstep
+Back door
+Back post
+Cross crease pass
+Royal road
+Seam pass
+Lane
+Gap control
+Angling
+Pinch
+Pinching
+Activate
+Jump in the play
+Rover
+Fourth forward
+Defensive pair
+Seventh defenseman
+Extra skater
+Healthy scratch
+Scratch
+Lineup
+Line combination
+Line blender
+Power play unit
+PP1
+Second unit
+Penalty kill unit
+Kill
+Penalty killing
+Shorthanded
+Short handed breakaway
+Clear the zone
+Ice the puck
+Icing call
+Faceoff win percentage
+Faceoff specialist
+Faceoff man
+Winning the draw
+Losing the draw
+Tie up
+Cheat on the draw
+Face off circle
+Defensive zone faceoff
+Offensive zone faceoff
+Neutral zone faceoff
+Hockey analytics
+Expected goals|xG
+High danger chances
+Scoring chance
+Shot quality
+Shot volume
+PDO
+Time on ice|TOI
+Ice time
+Average ice time
+Shift length
+Goals for
+Goals against
+Goal differential
+Shooting percentage
+Points per game
+Hat trick game
+Five goal game
+Four point night
+Game puck
+First star
+Second star
+Third star
+Three stars
+Player of the game
+Hardest shot
+Fastest skater
+Accuracy shooting
+Breakaway challenge
+Skills challenge
+Rookie of the year
+MVP
+Scoring title
+Scoring leader
+Goal scoring race
+Fifty goals|50 goals
+Fifty in fifty
+Hundred point season
+Milestone
+First NHL goal
+Career high
+Franchise record
+Team record
+League record
+Retired number
+Jersey retirement
+Rafters
+Banner raising
+Captain's C
+Leadership group
+Locker room
+Dressing room
+Pregame skate
+Morning skate
+Warm ups
+Optional skate
+Practice
+Scrimmage
+Drills
+Suicides
+Bag skate
+Battle drill
+Line rush
+Two on oh
+Three on oh
+Odd man
+Outnumbered
+Trailer
+Late man
+Fifth attacker
+Pull
+Goalie change
+Goalie controversy
+Goalie tandem
+Hot goalie
+Third string goalie
+Emergency backup goalie|EBUG
+Goalie coach
+Video coach
+Skills coach
+Skating coach
+Scout
+Scouting
+Combine
+Draft lottery
+Lottery pick
+Entry level contract
+Two way contract
+One way contract
+Contract extension
+Restricted free agent|RFA
+Unrestricted free agent|UFA
+Offer sheet
+Arbitration
+Buyout
+LTIR|long term injured reserve
+Injured reserve
+Upper body injury
+Lower body injury
+Concussion protocol
+Day to day
+Game time decision
+Return to play
+Comeback
+Holdout
+No trade clause
+No movement clause
+Trade bait
+Rental
+Deadline deal
+Blockbuster trade
+Hockey trade
+Team captain
+Franchise player
+Face of the franchise
+Generational talent
+Superstar
+Phenom
+Can't miss prospect
+Bust
+Journeyman
+Fourth liner
+Depth player
+Role player
+Specialist
+Utility player
+Swingman
+Two way player
+Sniper shot
+Playmaking
+Vision
+Hockey sense|hockey IQ
+Compete level
+Grit
+Sandpaper
+Truculence
+Size
+Speed
+Skill
+Physicality
+Heavy game
+Heavy hockey
+Puck moving defenseman
+Hockey stats
+Box score
+Game sheet
+Scoresheet
+Game report
+Highlight
+Top ten plays
+Goal of the year
+Save of the year
+Hit of the year
+Hockey highlights
+Hockey broadcast
+Play by play
+Color commentator
+Between the benches
+Ice level
+Intermission report
+Coach's corner
+Hockey Night
+Saturday night hockey
+Rivalry night
+Rivalry
+Battle of Alberta
+Battle of Ontario
+Battle of Pennsylvania
+Original Six rivalry
+Grudge match
+Statement game
+Must win game
+Elimination game
+Game five
+Series clincher
+Clinching game
+Handshake
+Cup final
+# (merged into conference final)
+Second round
+First round
+Bracket
+Seed
+Home ice advantage
+Home ice
+Road trip
+Back to back
+Road game
+Home game
+Sellout
+Season ticket
+Fan|fans
+# (merged into fan)
+Hockey town
+Hockeytown
+Rink side
+Glass seats
+Hockey jersey
+Third jersey
+Retro jersey
+Reverse retro
+Jersey number
+Nameplate
+Crest
+Logo
+Mascot
+Organist
+Goal song
+Siren
+Horn
+Anthem
+National anthem
+Chuck a puck
+Teddy bear toss
+Hats on the ice
+Rats on the ice
+Plastic rats
+Catfish
+Hockey superstition
+Hockey tradition
+Hockey culture
+Hockey family
+Hockey Canada
+USA Hockey
+Team Canada
+Team USA
+Tre Kronor
+Red Army
+Hockey world championship
+Olympic gold
+Gold medal game
+Bronze medal game
+Medal round
+Group stage
+Quarterfinal
+Semifinal
+Golden goal win
+Overtime thriller
+Double overtime
+Triple overtime
+Quadruple overtime
+Marathon game
+Shootout round
+Shootout attempt
+Skater|skaters
+# (merged into skater)
+Shooter
+Shot blocker
+Puck mover
+Hitter
+Checker forward
+Shadow
+Shadowing
+Man to man
+Zone defense
+Box plus one
+Diamond penalty kill
+Wedge plus one
+Aggressive forecheck
+Passive forecheck
+1-2-2
+2-1-2
+Torpedo system
+Swedish torpedo
+Dump in and change
+Regroup
+Reverse
+D to D pass
+Rim
+Rim the puck
+Bank off the boards
+Chip and chase
+Indirect pass
+Board pass
+Area pass
+Headman
+Long bomb
+Home run pass
+Hockey assist
+Plus player
+Minus player
+Puck hog
+Ice hog
+Floater
+Cherry picker
+Cherry picking
+Hanging around the blue line
+Sleeper
+Stretch man
+Bench boss
+Behind the bench
+Timeout
+Coach's timeout
+Line matching
+Last change
+Matchups
+Shutdown line
+Scoring line
+Energy line
+Third line
+Second line
+Top six
+Bottom six
+Top four
+Bottom pair
+Third pair
+Starting lineup
+Starting six
+Lineup card
+Dressed
+Suit up
+Gear up
+Equipment check
+Stick measurement
+Illegal stick
+Curve measurement
+Broken stick
+Playing without a stick
+Lost stick
+Stick on puck
+Stick lift
+Stick check
+Sweep check
+Poke check
+Hook check
+Body positioning
+Rub out
+Pin
+Pin against the boards
+Scrum
+Pile up
+Netfront battle
+Crease scramble
+Goalmouth scramble
+Mad scramble
+Whistle stop
+Freeze the puck
+Covered puck
+Pucks deep
+Puck management
+Puck retrieval
+Puck support
+Hockey stick
+Hockey puck
+Ice hockey
+Hockey
+Shot
+Wrist shot|wrister
+Snap shot
+Backhand shot
+Slapper
+Clapper
+Deflection
+Tip in|tip
+Redirect
+Screen
+Screen shot
+Wraparound
+Between the legs
+Michigan|lacrosse goal
+Spin-o-rama|spinorama
+Dangle
+Toe drag
+Stickhandling|stick handling
+Snipe
+Sniper
+Bar down
+Bardown
+Post
+Crossbar
+Pipe
+Goalpost
+Goal line
+Goal judge
+Goal light
+Goal horn
+Red light
+Lamp
+Light the lamp
+Biscuit
+Apple
+Celly
+Celebration
+Dump and chase
+Dump in
+Chip in
+Clear
+Clearing
+Breakout
+Forecheck
+Backcheck
+Neutral zone
+Neutral zone trap
+Offensive zone
+Defensive zone
+Attacking zone
+Zone entry
+Zone exit
+Faceoff circle
+Faceoff dot
+Faceoff spot
+Hash marks
+Faceoff win
+Draw
+Centre ice|center ice
+Centre line|center line
+Goal crease
+Trapezoid
+Point|points
+Blueliner
+Defender
+Defense
+Defence
+D-man|d man
+Forward
+Left wing
+Right wing
+Centreman|centerman
+Two way forward
+Power forward
+Playmaker
+Grinder
+Checker
+Pest
+Agitator
+Goon
+Tough guy
+Fourth line
+First line
+Top line
+Checking line
+Line
+Line mate|linemate
+Pairing
+Top pair
+Shift
+Double shift
+Changing on the fly
+Bench minor
+Too many men
+Delay of game
+Delayed penalty
+Interference
+Holding
+Holding the stick
+Elbowing
+Kneeing
+Charging
+Spearing
+Head butting
+Clipping
+Checking from behind
+Illegal check to the head
+Unsportsmanlike conduct
+Embellishment
+Diving
+Goaltender interference
+Instigator
+Aggressor
+Fighting major
+Misconduct
+Game misconduct
+Match penalty
+Penalty shot
+Double minor
+Coincidental penalties
+Five on three
+Four on four
+Three on three
+Five on five
+Even strength
+Man advantage
+Power play goal
+Shorthanded goal|shortie
+Penalty killer
+PK
+PP
+Odd man rush
+Two on one
+Three on two
+One on one
+Breakaway goal
+Rush
+Cycle
+Board battle
+Puck battle
+Puck carrier
+Loose puck
+Puck possession
+Possession
+Turnover
+Giveaway
+Takeaway
+Hit
+Body check|bodycheck
+Shoulder check
+Open ice hit
+Bone crushing hit
+Finish the check
+Clean hit
+Dirty hit
+Hit from behind
+Blocked shot
+Shot block
+Shots on goal|shots on net
+Shot attempt
+Corsi
+Fenwick
+Plus minus
+# (merged into point)
+Goals against average|GAA
+Save percentage
+Goalie stick
+Goalie mask
+Goalie pads|leg pads
+Trapper|catcher
+Catching glove
+Butterfly
+Butterfly save
+Stand up goalie
+Kick save
+Glove save
+Blocker save
+Pad save
+Stick save
+Desperation save
+Paddle
+Poke
+Puck handling goalie
+Goalie pull|pull the goalie
+Extra attacker
+Sixth attacker
+Backup goalie
+Starting goalie|starter
+Netminder
+Goaltender
+Tender
+Keeper
+Stand
+Crease
+Blue paint
+Five hole
+Short side
+Far side
+Glove side
+Blocker side
+Low blocker
+High glove
+Top corner
+Top cheese
+Wheelhouse
+Slot area
+High slot
+Low slot
+Home plate
+Office
+Gretzky's office
+Point shot
+Shooting lane
+Rebound goal
+Garbage goal
+Empty netter|empty net goal
+Game winner|game winning goal
+Overtime winner
+Sudden death
+Shootout goal
+Golden goal
+Hat trick
+Natural hat trick
+Gordie Howe hat trick
+Brace
+Assists
+Primary assist
+Secondary assist
+Helper
+Point streak
+Shutout
+Clean sheet
+Penalty minutes|PIM
+Sin bin
+Box
+Bin
+Hockey fight
+Gloves off
+Drop the gloves
+Dropping the gloves
+Fisticuffs
+Line brawl
+Bench clearing brawl
+Enforcer
+Heavyweight
+Code
+Hockey code
+Stick tap
+Handshake line
+Playoff beard
+Octopus
+Hat toss
+Rally towel
+Chirp
+Chirping
+Barn
+Sauce
+Saucer pass
+Pass
+Drop pass
+Stretch pass
+Outlet pass
+Cross ice pass
+Bank pass
+Tape to tape
+Tape
+Stick tape
+Hockey tape
+Blade
+Curve
+Lie
+Flex
+Shaft
+Knob
+Toe
+Heel
+Composite stick
+Wooden stick
+Lumber
+Twig
+Skate
+Skate blade
+Skate sharpening
+Edges
+Hollow
+Skate guard
+Tongue
+Laces
+Visor
+Cage
+Full cage
+Fishbowl
+Chin strap
+Mouthguard
+Shoulder pads
+Elbow pads
+Shin guards|shin pads
+Hockey gloves
+Hockey pants|breezers
+Girdle
+Jock|cup
+Neck guard
+Jersey|sweater
+Socks
+Hockey socks
+Garter belt
+Hockey bag
+Equipment manager
+Trainer
+Stick boy
+Coach
+Head coach
+Assistant coach
+General manager|GM
+Captain
+Alternate captain|assistant captain
+Rookie
+Veteran
+Prospect
+Draft
+NHL draft
+Draft pick
+First overall pick
+Free agent
+Trade
+Trade deadline
+Waivers
+Salary cap
+Call up
+Sent down
+Farm team
+Minor league
+Junior hockey
+Major junior
+CHL
+OHL
+WHL
+QMJHL
+USHL
+NCAA hockey
+College hockey
+Frozen Four
+Beanpot
+AHL
+ECHL
+KHL
+SHL
+Liiga
+NHL
+PWHL
+IIHF
+World Juniors
+World Junior Championship
+Spengler Cup
+Memorial Cup
+Calder Cup
+Clarkson Cup
+Allan Cup
+Olympic hockey
+Miracle on Ice
+Summit Series
+Canada Cup
+World Cup of Hockey
+4 Nations Face-Off
+Stanley Cup Final
+Stanley Cup playoffs
+Playoffs
+Conference final|conference finals
+Presidents' Trophy|Presidents Trophy
+Hart Trophy
+Vezina Trophy
+Norris Trophy
+Calder Trophy
+Conn Smythe Trophy|Conn Smythe
+Art Ross Trophy
+Rocket Richard Trophy
+Ted Lindsay Award
+Selke Trophy
+Lady Byng Trophy
+Jack Adams Award
+Masterton Trophy
+King Clancy Trophy
+Jennings Trophy
+Prince of Wales Trophy
+Clarence Campbell Bowl
+Hobey Baker Award
+Original Six
+Winter Classic
+Stadium Series
+Heritage Classic
+Outdoor game
+All-Star Game
+Skills competition
+Hockey Night in Canada
+Hockey Hall of Fame
+Hall of Famer
+Montreal Canadiens|Habs
+Toronto Maple Leafs|Leafs
+Boston Bruins|Bruins
+Chicago Blackhawks|Blackhawks
+Detroit Red Wings|Red Wings
+New York Rangers|Rangers
+New York Islanders|Islanders
+New Jersey Devils|Devils
+Philadelphia Flyers|Flyers
+Pittsburgh Penguins|Penguins
+Washington Capitals|Capitals|Caps
+Carolina Hurricanes|Hurricanes|Canes
+Columbus Blue Jackets|Blue Jackets
+Florida Panthers|Panthers
+Tampa Bay Lightning|Lightning
+Buffalo Sabres|Sabres
+Ottawa Senators|Senators|Sens
+Winnipeg Jets|Jets
+Calgary Flames|Flames
+Edmonton Oilers|Oilers
+Vancouver Canucks|Canucks
+Seattle Kraken|Kraken
+Los Angeles Kings|LA Kings|Kings
+Anaheim Ducks|Ducks
+San Jose Sharks|Sharks
+Vegas Golden Knights|Golden Knights
+Colorado Avalanche|Avalanche|Avs
+Dallas Stars|Stars
+Minnesota Wild|Wild
+Nashville Predators|Predators|Preds
+St. Louis Blues|St Louis Blues|Blues
+Utah Mammoth
+Arizona Coyotes|Coyotes
+Quebec Nordiques|Nordiques
+Hartford Whalers|Whalers
+Minnesota North Stars|North Stars
+Atlanta Thrashers|Thrashers
+Stanley Cup|Lord Stanley|Lord Stanleys Cup
+Cup run
+Banner
+Championship ring
+Arena
+Hockey arena
+Ice rink
+Ice surface
+Sheet of ice
+Ice resurfacer
+Rink rat
+Rink boards
+Dasher boards
+Glass
+Plexiglass
+Netting
+Penalty bench
+Players bench
+Scorekeeper
+Timekeeper
+Scoreboard
+Jumbotron
+Penalty clock
+Game clock
+Intermission
+First period
+Second period
+Third period
+Long change
+Regulation
+Three on three overtime
+Overtime loss
+Loser point
+Standings
+Points percentage
+Wild card
+Division
+Conference
+Series
+Game seven|game 7
+Sweep
+Upset
+Dynasty
+Puck drop
+Opening faceoff
+Ceremonial puck drop
+Face off violation
+Hand pass
+High stick
+Kicked in goal|kicking motion
+Distinct kicking motion
+Coach's challenge
+Video review
+Goal review
+No goal
+Waved off
+Whistle
+Stoppage
+Frozen puck
+Puck over glass
+Two line pass
+Tag up
+Offside review
+Hybrid icing
+Touch icing
+No-touch icing
+Washout
+Arm up
+Linesmen
+Referees
+Ref
+Zebra
+Stripes
+Official
+Pond hockey
+Shinny
+Street hockey
+Ball hockey
+Roller hockey
+Inline hockey
+Sledge hockey|sled hockey|para ice hockey
+Floor hockey
+Air hockey
+Table hockey
+Bubble hockey
+Beer league
+Rec league
+Pick up hockey
+Learn to skate
+Power skating
+Crossovers
+Hockey stop
+Snow shower
+Backskating|skating backwards
+Pivot
+Tight turn
+Stride
+Edge work
+Mohawk
+Dryland training
+Stickhandling drills
+Hockey camp
+Hockey parent
+Hockey mom
+Hockey dad
+Mite
+Squirt
+Peewee
+Bantam
+Atom
+Novice
+Travel hockey
+AAA hockey
+Tryouts
+Bauer
+CCM
+Warrior
+Sherwood
+Easton
+Koho
+Zamboni driver
+Hockey hair
+Flow
+Lettuce
+Salad
+Duster
+Plug
+Dangler
+Plumber
+Mucker
+Sieve
+Brick wall
+Standing on his head
+Robbery
+Highlight reel
+Coast to coast
+End to end
+Defense pairing
+Shutdown defenseman
+Stay at home defenseman
+Offensive defenseman
+Quarterback
+Power play quarterback
+Umbrella
+Overload
+One three one|1-3-1
+Left wing lock
+Trap
+Neutral zone forecheck
+Puck luck
+Bounce
+Hockey gods
+Puck drop time
+Hockey card
+Hockey fan
+Hockey season
+Preseason
+Regular season

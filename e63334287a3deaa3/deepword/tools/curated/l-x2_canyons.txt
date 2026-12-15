@@ -55,3 +55,920 @@ Tara River Canyon
 Cave of Hands
 Fjadrargljufur
 Mulu Caves
+
+[add]
+# More canyons, gorges, slot canyons, ravines, caves, caverns, grottoes and lava tubes from around the world.
+Little Colorado River Gorge
+yellowstone canyon|grand canyon of the yellowstone
+pine creek gorge|grand canyon of pennsylvania|pine creek canyon
+Labyrinth Canyon
+Westwater Canyon
+Ruby Canyon
+Buckskin Gulch
+Wire Pass
+Peekaboo Gulch
+Spooky Gulch
+Zebra Slot Canyon
+Little Wild Horse Canyon
+The Subway|zion subway
+Orderville Canyon
+Capitol Gorge
+Grand Wash
+Escalante Canyons
+Upper Antelope Canyon
+Lower Antelope Canyon
+Canyon X
+Water Holes Canyon
+Mystical Antelope Canyon
+Havasu Canyon|havasupai
+Bright Angel Canyon
+West Clear Creek
+Salt River Canyon
+Aravaipa Canyon
+Sabino Canyon
+Madera Canyon
+Ramsey Canyon
+Cave Creek Canyon
+Fish Creek Canyon
+Snow Canyon
+Logan Canyon
+Provo Canyon
+American Fork Canyon
+Little Cottonwood Canyon
+Big Cottonwood Canyon
+Emigration Canyon
+Ogden Canyon
+Weber Canyon
+Spanish Fork Canyon
+Price Canyon
+Nine Mile Canyon
+Lodore Canyon|gates of lodore
+Split Mountain
+Yampa Canyon
+Boulder Canyon
+Clear Creek Canyon
+Eldorado Canyon
+Waterton Canyon
+Cheyenne Canyon|cheyenne canon
+Unaweep Canyon
+Ouray Box Canyon
+Animas Canyon
+rio grande gorge|taos gorge
+Chama Canyon
+Jemez Canyon
+Sandia Canyon
+Slaughter Canyon
+McKittrick Canyon
+Boquillas Canyon
+Mariscal Canyon
+Colorado Canyon
+Caprock Canyons
+Seminole Canyon
+Devils River
+Tule Canyon
+Blanco Canyon
+Mosaic Canyon
+Golden Canyon
+Titus Canyon
+Afton Canyon
+Andreas Canyon
+Borrego Palm Canyon
+Topanga Canyon
+Malibu Canyon
+Laurel Canyon
+Coldwater Canyon
+Benedict Canyon
+Mandeville Canyon
+Big Tujunga Canyon
+Santa Anita Canyon
+Eaton Canyon
+San Gabriel Canyon
+Bouquet Canyon
+Soledad Canyon
+Silverado Canyon
+Trabuco Canyon
+Black Star Canyon
+Holy Jim Canyon
+Mission Gorge
+Tehipite Valley
+Feather River Canyon
+American River Canyon
+Tuolumne River Canyon
+Grand Canyon of the Tuolumne
+Merced River Canyon
+Kern River Canyon
+Owens Gorge
+Klamath River Canyon
+Crooked River Gorge
+Deschutes River Canyon
+Owyhee Canyon
+Leslie Gulch
+Oneonta Gorge
+Klickitat Gorge
+Bruneau Canyon
+Malad Gorge
+Box Canyon Idaho
+Salmon River Canyon|river of no return
+Grand Ronde Canyon
+Joseph Canyon
+Imnaha Canyon
+Palouse Canyon
+Tumwater Canyon
+Skagit Gorge
+Diablo Canyon
+Gates of the Mountains
+Bighorn Canyon
+Shoshone Canyon
+Wind River Canyon
+Sinks Canyon
+Fremont Canyon
+Spearfish Canyon
+Old Mans Cave|old man's cave
+Ash Cave
+Conkles Hollow
+Cantwell Cliffs
+Clifton Gorge
+Brandywine Gorge
+Taughannock Gorge
+Enfield Glen
+Fillmore Glen
+Cascadilla Gorge
+Fall Creek Gorge
+Genesee River Gorge
+Kaaterskill Clove
+Plattekill Clove
+Bash Bish Gorge
+Purgatory Chasm
+Flume Gorge
+Lost River Gorge
+Polar Caves
+Huntington Gorge
+Gulf Hagas
+Delaware Water Gap
+Lehigh Gorge
+Youghiogheny Gorge
+Cheat River Canyon
+Blackwater Canyon
+Gauley River Canyon
+Smoke Hole Canyon
+Bluestone Gorge
+Breaks Canyon|breaks interstate park
+Mather Gorge
+Potomac Gorge
+Jocassee Gorges
+Nantahala Gorge
+Hiwassee Gorge
+Ocoee Gorge
+Tennessee River Gorge
+Obed Gorge
+Cane Creek Gorge
+Savage Gulf
+Sitton Gulch
+Dismals Canyon
+Grand Gulf
+Dells of the Wisconsin|wisconsin dells
+Temperance River Gorge
+Maquoketa Caves
+Kaumana Caves
+Kazumura Cave
+Hana Lava Tube
+Mendenhall Ice Caves
+Keystone Canyon
+Atigun Gorge
+Nenana Canyon
+Grand Canyon of the Stikine|stikine canyon
+Maligne Canyon
+Mistaya Canyon
+Johnston Canyon
+Marble Canyon Kootenay
+Sinclair Canyon
+Horseshoe Canyon Alberta
+Fraser Canyon
+Hells Gate Fraser
+Lynn Canyon
+Capilano Canyon
+Cheakamus Canyon
+Kicking Horse Canyon
+Grand Canyon of the Liard
+Ouimet Canyon
+Agawa Canyon
+Elora Gorge
+Bonnechere Caves
+Warsaw Caves
+Scenic Caves
+Bruce Peninsula Grotto|the grotto
+Canyon Sainte-Anne
+Hautes Gorges
+Coaticook Gorge
+Grand Falls Gorge
+copper canyon|barranca del cobre|copper canyon mexico
+Urique Canyon
+Batopilas Canyon
+Sinforosa Canyon
+Candameña Canyon
+sumidero canyon|canon del sumidero
+Huasteca Canyon
+Matacanes
+Cañón del Pato
+Grutas de Cacahuamilpa|cacahuamilpa
+Grutas de Garcia
+Grutas de Tolantongo|tolantongo
+Grutas de Loltun|loltun cave
+Sotano de las Golondrinas|cave of swallows
+Dos Ojos
+Sistema Ox Bel Ha
+Sistema Huautla
+Cueva de Villa Luz
+Cueva de los Tayos
+Candelaria Caves
+Lanquin Caves
+Barton Creek Cave
+Ben Loman Cave
+Chiquibul Cave
+Somoto Canyon
+Venado Caves
+Harrison's Cave
+Green Grotto
+Windsor Cave
+Cueva del Indio
+Cueva de las Maravillas
+Tres Ojos
+Cueva Ventana
+Bellamar Caves
+Saturno Cave
+Cueva del Guacharo
+Angel Falls Canyon|devils canyon venezuela
+Cañon del Chicamocha|chicamocha canyon
+Cañon del Rio Claro|rio claro
+Cueva del Esplendor
+Cueva de los Guacharos
+Cañon del Pastaza
+Sotano de la Huasteca
+Apurimac Canyon
+Urubamba Canyon
+Cueva de las Lechuzas
+Umajalanta Cave
+Quebrada de Humahuaca
+Quebrada de las Conchas|quebrada de cafayate
+Talampaya Canyon
+cave of hands|cueva de las manos
+Cueva del Milodon|milodon cave
+marble caves|capillas de marmol|marble cathedral
+Cajón del Maipo
+Fortaleza Canyon
+Guartelá Canyon
+Xingo Canyon
+Furnas Canyons
+Gruta do Lago Azul
+Gruta da Lapinha
+Gruta de Maquiné
+Lapa Doce
+Toca da Boa Vista
+Caverna do Diabo
+Stuðlagil|studlagil
+Kolugljúfur|kolugljufur
+Jökulsárgljúfur|jokulsargljufur
+Múlagljúfur
+Nauthúsagil
+Gjáin
+Raufarhólshellir|raufarholshellir
+Vatnshellir
+Víðgelmir|vidgelmir
+Lofthellir
+Leiðarendi
+Grjótagjá|grjotagja
+Thrihnukagigur
+Katla Ice Cave
+Crystal Ice Cave
+Vatnajokull Ice Caves
+Grønligrotta|gronligrotta
+Setergrotta
+Lummelunda Cave
+Kevo Canyon
+Korouoma Canyon
+Julma Ölkky
+Abisko Canyon
+Raven Gorge
+Cheddar Caves|gough's cave|goughs cave
+Dan yr Ogof
+Porth yr Ogof
+Ogof Ffynnon Ddu
+Peak Cavern
+Blue John Cavern
+Speedwell Cavern
+Treak Cliff Cavern
+Poole's Cavern|pooles cavern
+Thor's Cave|thors cave
+Creswell Crags
+White Scar Cave
+Stump Cross Caverns
+Ingleborough Cave
+Gordale Scar
+How Stean Gorge
+Lydford Gorge
+Merlin's Cave|merlins cave
+Beer Quarry Caves
+Clearwell Caves
+Chislehurst Caves
+Hellfire Caves
+Royston Cave
+Margate Shell Grotto|shell grotto
+Ebbor Gorge
+Burrington Combe
+Fairy Glen
+Corrieshalloch Gorge
+Devil's Pulpit|devils pulpit
+Finnich Glen
+Black Rock Gorge
+Smoo Cave
+Uamh an Ard Achadh
+Spar Cave
+Mitchelstown Cave
+Dunmore Cave
+Crag Cave
+Doolin Cave
+aillwee cave|ailwee caves
+Devil's Glen|devils glen
+verdon gorge|gorges du verdon|grand canyon du verdon
+Gorges de l'Ardèche|ardeche gorge
+Gorges de la Jonte
+Gorges du Cians
+Gorges du Daluis
+Gorges de Kakuetta
+Gorges du Fier
+Gorges de la Diosaz
+Gorges de l'Areuse
+Gorge de la Restonica
+Gorges de Pennafort
+Gorges d'Héric
+Gorges du Loup
+Gorges de la Nesque
+Gorges du Doubs
+Gorges de la Bourne
+Gouffre de Padirac|padirac
+Gouffre de Proumeyssac
+Gouffre Berger
+Grotte de Niaux|niaux
+Grotte Cosquer|cosquer cave
+Grotte de Font-de-Gaume|font de gaume
+Grotte de Rouffignac|rouffignac
+Grotte de Pech Merle|pech merle
+Grotte des Combarelles
+Grotte de Gargas
+Grotte de Lascaux II
+Aven Armand
+Aven d'Orgnac|orgnac
+Grotte des Demoiselles
+Grotte de Clamouse
+Grotte de Choranche
+Grotte de la Cocalière
+Grottes de Bétharram|betharram
+Grotte du Mas d'Azil
+Grottes de Han|han caves
+Grottes de Remouchamps
+Grotte de Dinant la Merveilleuse
+Gouffre de la Pierre Saint-Martin|pierre saint martin
+Réseau Jean-Bernard
+Ordesa Canyon
+Añisclo Canyon
+Garganta del Chorro|caminito del rey|el chorro
+Garganta de los Infiernos
+Garganta del Cares|cares gorge
+Desfiladero de la Hermida
+Desfiladero de Despeñaperros
+Barranco del Infierno
+Barranco de Masca|masca gorge
+Torrent de Pareis
+Mont-rebei Gorge|congost de mont-rebei
+Hoces del Duratón
+Cañón del Río Lobos
+Cañón del Sil
+Cuevas del Drach|drach caves
+Cuevas dels Hams
+Cuevas de Artà
+Cueva de Nerja|nerja caves
+Cueva de El Castillo
+Cueva de Tito Bustillo
+Cueva de Valporquero
+Cueva de los Verdes
+Jameos del Agua
+Cueva del Viento
+Cuevas de Sorbas
+Grutas de las Maravillas
+Gruta de Mira de Aire
+Algar de Benagil|benagil cave
+Grutas de Santo António
+Algar do Carvão
+Gruta do Natal
+Grotta Gigante
+Grotta di Frasassi|frasassi caves
+Grotte di Castellana|castellana caves
+Grotta di Nettuno|neptunes grotto
+Grotta Azzurra
+Grotta dello Smeraldo|emerald grotto
+Grotta del Bue Marino
+Grotte di Toirano
+Grotta del Cavallone
+Grotta di Pertosa
+Grotte di Stiffe
+Su Gorropu|gola di gorropu|gorropu gorge
+Gole dell'Alcantara|alcantara gorge
+Orrido di Bellano
+Orrido di Sant'Anna
+Gola del Furlo
+Forra del Lupo
+Gole del Raganello
+Gravina di Matera
+Gravina in Puglia
+aare gorge|aareschlucht
+Rhine Gorge
+Ruinaulta|rhine canyon
+Viamala
+Tamina Gorge
+Gorner Gorge
+Gletscherschlucht Grindelwald|glacier gorge
+Areuse Gorge
+Taubenlochschlucht
+Rosenlaui Gorge
+Beatus Caves|st beatus caves
+Hölloch|holloch
+Höllentalklamm
+Breitachklamm
+partnach gorge|partnachklamm
+Wutachschlucht
+Liechtensteinklamm
+Wolfsschlucht
+Kitzlochklamm
+Seisenbergklamm
+Rappenlochschlucht
+Wimbachklamm
+Bärenschützklamm
+Lammerklamm
+Gilfenklamm
+Rastenbachklamm
+Tscheppaschlucht
+Garnitzenklamm
+Rosengartenschlucht
+Dachstein Ice Cave|dachstein giant ice cave
+Lurgrotte
+Hermannshöhle
+Atta Cave|attahohle
+Dechenhöhle
+Wiehler Tropfsteinhöhle
+Barbarossa Cave
+Bärenhöhle
+Nebelhöhle
+Charlottenhöhle
+Saalfeld Fairy Grottoes|feengrotten
+Bode Gorge|bodetal
+Weltenburg Narrows
+Edmundsklamm|edmund gorge
+Macocha Abyss|macocha
+Punkva Caves
+Koněprusy Caves
+Bozkov Dolomite Caves
+Dobšiná Ice Cave
+Domica Cave
+Demänovská Ice Cave
+Demänovská Cave of Liberty
+Ochtinská Aragonite Cave
+Suchá Belá
+Prielom Hornádu
+Dunajec Gorge
+Jaskinia Raj
+Jaskinia Wielka Śnieżna|wielka sniezna
+Baradla Cave|aggtelek caves
+Lake Cave Tapolca
+Pálvölgyi Cave
+Bicaz Gorge
+Turda Gorge
+Scărișoara Ice Cave|scarisoara
+Bears' Cave|bears cave romania
+Peștera Muierilor
+Cheile Nerei
+Cheile Bicazului
+Cheile Turzii
+Cheile Sugăului
+Djerdap Gorge
+Resava Cave
+Zlotska Cave
+Uvac Canyon
+Morača Canyon
+Nevidio Canyon
+Piva Canyon
+Lipa Cave
+Rakov Škocjan
+Križna Cave
+Soča Gorge|soca gorge
+Tolmin Gorge
+Kozjak Gorge
+Pekel Gorge
+Cetina Canyon
+Biševo Blue Cave|blue cave bisevo
+Vrelo Cave
+Matka Canyon
+Rugova Gorge
+Gadime Cave
+Osumi Canyon
+Langarica Canyon
+Pellumbas Cave
+Imbros Gorge
+Kotsifou Gorge
+Kourtaliotiko Gorge
+Ha Gorge
+Aradena Gorge
+Melissani Cave
+Drogarati Cave
+Diros Caves
+Perama Cave
+Petralona Cave
+Dikteon Cave|psychro cave|cave of zeus
+Idaean Cave
+Cave of the Apocalypse
+Cave of the Lakes
+Koutouki Cave
+Neda Gorge
+Enipeas Gorge
+Lousios Gorge
+Trigrad Gorge
+Devil's Throat Cave|devils throat
+Yagodina Cave
+Magura Cave
+Ledenika Cave
+Prohodna Cave|eyes of god
+Saeva Dupka
+Kresna Gorge
+Iskar Gorge
+Emen Canyon
+Erma Gorge
+Saklıkent Gorge|saklikent
+Köprülü Canyon
+Tazı Canyon
+Ulubey Canyon
+Valla Canyon
+Horma Canyon
+Karanlık Kanyon
+Damlataş Cave
+Karain Cave
+Dim Cave
+Zeytintaşı Cave
+Insuyu Cave
+Cennet and Cehennem|heaven and hell caves
+Martvili Canyon
+Okatse Canyon
+Prometheus Cave
+New Athos Cave
+krubera cave|krubera-voronya|voronya cave
+Sarma Cave
+Dashbashi Canyon
+Noravank Canyon
+Garni Gorge
+Areni Cave
+Aksu Canyon
+Turgen Gorge
+Jeti-Oguz
+Skazka Canyon
+Konorchek Canyon
+Barskoon Gorge
+Ala Archa
+Varzob Gorge
+Teshik Tash
+Amir Timur Cave
+Kow Ata
+Yangikala Canyon
+Kapova Cave
+Kungur Ice Cave
+Sablinsky Caves
+Divya Cave
+Orda Cave
+Sulak Canyon
+Chegem Gorge
+Cherek Gorge
+Vorontsov Cave
+Botovskaya Cave
+Wadi Mujib
+Wadi Ghuweir
+Wadi Dana
+Wadi Hasa
+Wadi Qelt
+Nahal David
+Nahal Arugot
+Nahal Amud
+Red Canyon Eilat
+Soreq Cave|avshalom cave
+Beit Guvrin Caves
+Cave of the Patriarchs
+Qumran Caves
+Baatara Gorge
+Afqa Grotto
+Wadi Shab
+Wadi Bani Khalid
+Wadi Ghul|grand canyon of arabia
+Al Hoota Cave
+Majlis al Jinn
+Tawi Attair
+Wadi Darbat
+Kahf Al Qarah
+Wadi Lajab
+Ali-Sadr Cave
+Katale Khor
+Kharbas Cave
+Shapour Cave
+Chal Nakhjir
+Rag-e Jan Canyon
+Chahkooh Canyon
+Indus Gorge
+Khewra Salt Mine
+Gandikota|grand canyon of india
+Marble Rocks Bhedaghat|bhedaghat
+Belum Caves
+Borra Caves
+Mawsmai Cave
+Krem Liat Prah
+Mawmluh Cave
+Siju Cave
+Bhimbetka
+Udayagiri Caves
+Badami Cave Temples|badami caves
+Karla Caves
+Bhaja Caves
+Kanheri Caves
+Pandavleni
+Barabar Caves
+Amarnath Cave
+Vaishno Devi Cave
+Guptadham
+Kotumsar Cave
+Patal Bhuvaneshwar
+Robbers Cave Dehradun|guchhupani
+Edakkal Caves
+Varaha Cave
+Zanskar Gorge
+Mahendra Cave
+Gupteshwor Cave
+Seti Gorge
+Dambulla Cave Temple|dambulla caves
+Ravana Cave
+son doong|hang son doong|son doong cave
+Paradise Cave|thien duong cave
+Dark Cave
+Tu Lan Caves
+Sung Sot Cave|surprise cave
+Thien Cung Cave
+Dau Go Cave
+Puong Cave
+Nguom Ngao Cave
+Tham Kong Lor|kong lor cave
+Tham Pha Nya
+Tham Chang
+Tham Poukham|blue lagoon cave
+Pak Ou Caves
+Vieng Xai Caves
+Tham Luang|tham luang cave
+Tham Lod
+Phraya Nakhon Cave
+Khao Luang Cave
+Tham Chiang Dao|chiang dao cave
+Emerald Cave Koh Mook
+Ob Luang Canyon
+Deer Cave
+Clearwater Cave
+Wind Cave Mulu
+Lang's Cave|langs cave
+Niah Caves
+Sarawak Chamber
+Fairy Cave
+Gomantong Caves
+Gua Tempurung
+Gua Kelam
+Gua Charas
+Dark Cave Batu
+Ramayana Cave
+Kek Lok Tong
+Perak Tong
+Sam Poh Tong
+Gua Musang
+Puerto Princesa Underground River|puerto princesa subterranean river
+Sumaguing Cave
+Lumiang Burial Cave
+Callao Cave
+Hinagdanan Cave
+Bukilat Cave
+Sohoton Caves
+Capisaan Cave
+Jomblang Cave
+Gong Cave
+Tabuhan Cave
+Gua Maharani
+Rammang-Rammang
+Leang-Leang
+Lubang Jeriji Saleh
+Liang Bua
+Sangiran
+Gua Batu Cermin
+Rangko Cave
+Taihang Grand Canyon
+Enshi Grand Canyon
+Nujiang Grand Canyon
+Jinsha River Gorge
+Jinsha Canyon
+Qutang Gorge
+Wu Gorge
+Xiling Gorge
+Lesser Three Gorges
+Shennong Stream
+Golden Whip Stream
+Furong Cave
+Tianmen Cave|heavens gate
+Yellow Dragon Cave
+Silver Cave
+Crown Cave
+reed flute cave|ludi yan
+Seven Star Cave
+Zhijin Cave
+Dragon Palace Cave
+Shuanghe Cave
+Swallow Cave
+Jiuxiang Cave
+Xiaozhai Tiankeng
+Dashiwei Tiankeng
+Zhoukoudian|peking man cave
+Yungang Grottoes
+Longmen Grottoes
+Maijishan Grottoes
+Bezeklik Caves
+Kizil Caves
+yarlung tsangpo grand canyon|tsangpo gorge|grand canyon of the yarlung tsangpo|yarlung zangbo grand canyon
+Kuqa Grand Canyon
+Tianshan Grand Canyon
+Kurobe Gorge
+Takachiho Gorge
+Oboke Gorge
+Koboke
+Iya Valley
+Sandankyo Gorge
+Geibikei Gorge
+Gembikei Gorge
+Dakigaeri Gorge
+Kiyotsu Gorge
+Nakatsu Gorge
+Hachiman Cave
+Akiyoshido Cave
+Ryusendo Cave
+Gyokusendo
+Abukuma Cave
+Narusawa Ice Cave
+Fugaku Wind Cave
+Nippara Limestone Cave
+Tenryu Gorge
+Dorokyo Gorge
+Sounkyo Gorge
+Manjanggul|manjang cave
+Hwanseongul Cave
+Gosu Cave
+Gossi Cave
+Ondal Cave
+Dongdaecheon
+Swallow Grotto|yanzikou
+Blue Grotto Taiwan
+Hpo Win Daung Caves
+Pindaya Caves
+Saddar Cave
+Kaw Gon Cave
+Sadan Cave
+Yathaypyan Cave
+Phnom Chhnork
+Phnom Sorsia
+Sesriem Canyon
+Kuiseb Canyon
+Dragon's Breath Cave|dragons breath
+Arnhem Cave
+Oribi Gorge
+Meiringspoort
+Seweweekspoort
+Sudwala Caves
+Echo Caves
+Wonderwerk Cave
+Blombos Cave
+Klasies River Caves
+Border Cave
+Rising Star Cave
+Makapansgat
+Tugela Gorge
+Batoka Gorge
+Victoria Falls Gorge
+Chinhoyi Caves
+Murchison Falls Gorge
+Hell's Gate Gorge|hells gate kenya|ol njorowa gorge
+Kitum Cave
+Shimoni Caves
+Leviathan Cave
+Amboni Caves
+Blue Nile Gorge
+Tekeze Gorge
+Sof Omar Caves
+todra gorge|todgha gorge
+Dades Gorge|dades valley
+Ziz Gorges
+Hercules Caves|caves of hercules
+Friouato Cave
+Rhoufi Canyon
+Constantine Gorge|rhumel gorge
+Chiffa Gorges
+Kherrata Gorge
+Selja Gorges
+Mides Canyon
+Wadi Degla
+Diosso Gorge
+Dimba Cave
+Isalo Canyon
+Andrafiabe Cave
+Standley Chasm
+Ormiston Gorge
+Glen Helen Gorge
+Simpsons Gap
+Redbank Gorge
+Serpentine Gorge
+Ellery Creek Big Hole
+Trephina Gorge
+N'Dhala Gorge
+katherine gorge|nitmiluk gorge|nitmiluk
+Twin Falls Gorge
+Echidna Chasm
+Cathedral Gorge
+Piccaninny Gorge
+Windjana Gorge
+Tunnel Creek
+Geikie Gorge
+Bell Gorge
+Manning Gorge
+Emma Gorge
+Hancock Gorge
+Weano Gorge
+Dales Gorge
+Kalamina Gorge
+Joffre Gorge
+Knox Gorge
+Red Gorge
+Kalbarri Gorge|murchison gorge
+Ngilgi Cave
+Lake Cave
+Yanchep Caves
+Cocklebiddy Cave
+Murrawijinie Caves
+Naracoorte Caves
+Tantanoola Cave
+Princess Margaret Rose Cave
+Brachina Gorge
+Alligator Gorge
+Buchan Caves
+Wombeyan Caves
+Abercrombie Caves
+Yarrangobilly Caves
+Wellington Caves
+Wee Jasper Caves
+Bungonia Gorge
+Carnarvon Gorge
+Lawn Hill Gorge|boodjamulla
+Porcupine Gorge
+Cobbold Gorge
+Undara Lava Tubes
+Chillagoe Caves
+Capricorn Caves
+Mossman Gorge
+Barron Gorge
+Mount Etna Caves
+Cataract Gorge
+Hastings Caves
+Marakoopa Cave
+King Solomons Cave
+Gunns Plains Cave
+Exit Cave
+Junee Cave
+Franklin Gorge
+Ngarua Caves
+Te Anau Glowworm Caves
+Ruakuri Cave
+Aranui Cave
+waitomo caves|waitomo glowworm caves
+Waipu Caves
+Harwood's Hole
+Nettlebed Cave
+Bulmer Cavern
+Honeycomb Hill Caves
+Cave Stream
+Manawatu Gorge
+Karangahake Gorge
+Skippers Canyon
+Kawarau Gorge
+Cromwell Gorge
+Buller Gorge
+Hokitika Gorge
+Otira Gorge
+Rakaia Gorge
+Waimakariri Gorge
+Ahuriri
+Sawa-i-Lau Caves|sawa i lau
+Naihehe Cave
+Piula Cave Pool
+Millennium Cave

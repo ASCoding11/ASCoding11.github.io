@@ -163,6 +163,389 @@ parade float
 # (every hand-written answer of weight 3 to 5 is on the said list or a lure)
 
 [add]
+Lorry
+Tanker truck|tanker
+Fuel tanker
+Car transporter|car carrier
+Cattle truck
+Livestock trailer
+Fifth wheel
+Pop up camper
+Teardrop trailer
+Campervan
+Camper van
+Conversion van
+Bread van
+Crew cab
+Roadster
+Grand tourer
+Crossover
+Compact car
+Microcar
+Bubble car
+Kei car
+Smart car
+Hybrid car
+Robotaxi
+Cybertruck
+Volkswagen Beetle|vw beetle|beetle
+Land Rover
+Range Rover
+Rolls Royce
+Bentley
+Aston Martin
+DeLorean
+Herbie
+Mater|tow mater
+KITT
+General Lee
+Ecto 1|ectomobile
+Chitty Chitty Bang Bang
+Knight Rider car
+Sojourner
+Landing gear
+Light aircraft
+Drift car
+Funny car
+Top fuel dragster
+Sprint car
+Banger|banger racing car
+Demolition derby car
+Land speed record car
+Solar car
+Soap box car
+Pedal go kart
+Sit on mower
+Garden trolley
+Hose cart
+Pressure washer
+Generator
+Air compressor
+Welder cart
+Concrete pump
+Telehandler
+Crane truck
+Mobile crane
+Dumper
+Site dumper
+Paver|asphalt paver
+Compactor
+Trencher
+Fire tender
+Water tender
+Crash tender
+Rescue truck
+Paramedic car
+Riot van
+Prison van
+Bank van
+Half track
+Armoured personnel carrier|apc
+Infantry fighting vehicle
+Troop carrier
+Artillery piece
+Limber
+Gatling gun
+Missile launcher
+Rocket launcher truck
+Buggy
+Gig
+Cart
+Hand cart
+Bullock cart
+Pony cart
+Goat cart
+Apple cart
+Flower cart
+Street food cart
+Fruit cart
+Market barrow
+Costermonger barrow
+Sack truck
+Platform trolley
+Warehouse trolley
+Cage trolley
+Roll cage
+Shopping basket on wheels
+Hospital trolley
+Medication cart
+Meal trolley
+Room service cart
+Housekeeping cart
+Janitor cart|cleaning cart
+Mop bucket
+Laptop cart
+Mail cart
+Mechanic's trolley
+Engine hoist
+Trolley jack|floor jack
+Wheeled suitcase
+Rolling duffel
+Dumpster
+Desk chair
+Swivel chair
+Tea cart
+Kitchen island cart
+Microwave cart
+Serving trolley
+Rolling kitchen cart
+Rolling shelf
+Plant caddy
+Plant stand on wheels
+Rolling stool
+Dentist chair
+Doctor stool
+Rolling whiteboard
+Rolling clothes rack|clothes rail
+Garment rack
+Laundry hamper
+Wheeled cooler
+Rolling bin
+Bed frame on castors
+Hospital crib
+Bassinet on wheels
+Pushchair
+Double stroller
+Twin pram
+Travel system
+Doll's pram|doll stroller
+Toy pram
+Toy bus
+Toy fire engine
+Pull back car
+Walker wagon
+Freeline skates
+Drift trike
+Recumbent trike
+Stunt scooter
+Gravel bike
+Cyclocross bike
+Hybrid bike
+Touring bike
+Cargo bike
+Bakfiets
+Delivery bike
+Ice cream bike
+Chopper bike
+Mountain unicycle
+Triplet bike
+Draisine
+Tag along bike|trailer bike
+Bike trailer
+Child bike seat trailer
+Training wheels|stabilisers
+Bajaj
+Becak
+Bicycle taxi
+Velomobile
+Handcycle
+Hand bike
+Racing wheelchair
+Walking frame on wheels
+Hospital bed on wheels
+Patient trolley
+Wheeled stretcher
+Incubator
+Portable x ray machine
+Patient lift
+Scooter for disabled
+Enduro bike
+Trials bike
+Sportbike
+Cruiser motorcycle
+Chopper motorcycle
+Lambretta
+Pocket bike
+Monkey bike
+Trike motorbike
+Can am spyder
+Sand rail
+Baja bug
+Swamp buggy
+Mud truck
+Rock crawler
+Off roader
+Four by four|4x4
+Land cruiser
+Safari truck
+Expedition vehicle
+Overlander
+Open top bus
+Sightseeing bus
+Night bus
+Electric bus
+Guided bus
+Rail replacement bus
+Airport bus
+Airport shuttle
+Hotel shuttle
+Jitney
+Marshrutka
+Tro tro
+Dala dala
+Songthaew
+Chiva bus
+Chicken bus
+Express train
+TGV
+Eurostar
+Maglev
+Goods wagon
+Flatcar
+Tank car
+Hopper car
+Gondola car
+Coal wagon
+Passenger car
+Dining car
+Sleeper car
+Observation car
+Guard's van
+Railbus
+Diesel locomotive
+Electric locomotive
+Shunter
+Switcher
+Narrow gauge train
+Miniature railway train
+Tourist train|road train
+Land train
+Dotto train
+Kiddie train
+Roller coaster car
+Rollercoaster train
+Cable car tram
+Tramcar
+Heritage tram
+Horse tram
+Inclined railway car
+Rack railway train
+Mine train
+Coal tub
+Ore cart
+Tipper truck
+Hay cart
+Muck spreader
+Seed drill
+Mower conditioner
+Forage harvester
+Potato harvester
+Grape harvester
+Cotton picker
+Crop sprayer
+Irrigation pivot
+Manure spreader
+Quad trailer
+Farm trailer
+Grain cart
+Tiller
+Rotavator
+Wheel cultivator
+Line marker|line painter
+Floor scrubber
+Floor polisher
+Upright vacuum
+Canister vacuum|cylinder vacuum
+Henry hoover
+Carpet cleaner
+Steam cleaner
+Ride on floor scrubber
+Golf buggy
+Caddie car
+Electric golf trolley
+Push trolley
+Tennis ball machine
+Ball cart
+Pitching machine
+Wheeled goal
+Portable basketball hoop
+Rolling ladder
+Library ladder
+Scaffold tower
+Mobile stairs|airstairs
+Jet bridge
+Pushback tractor
+Catering truck
+Fuel truck
+De icing truck
+Tug
+Follow me car
+Airport fire truck
+Hand dolly|furniture dolly
+Piano dolly
+Skateboard dolly
+Camera crane
+Jib crane
+Crab dolly
+Film camera cart
+Outside broadcast van
+Satellite truck
+TV truck
+Mobile stage
+Mobile library
+Bookmobile
+Mobile home
+Static caravan
+Tiny house on wheels
+Horse box lorry
+Coffee van
+Fish and chip van
+Mobile shop
+Ice cream van
+Mr Whippy van
+Rag and bone cart
+Vardo|romani wagon
+Showman's wagon
+Circus wagon
+Wagon train
+Pioneer wagon
+Mail coach
+Royal coach
+Gold State Coach
+Cinderella's carriage
+Pumpkin carriage
+Pastry wheel
+Tracing wheel
+Pattern wheel
+Measuring wheel|trundle wheel
+Ab wheel|ab roller
+Exercise wheel
+Spinning bike
+Rowing machine
+Office trolley
+Shredder bin
+Overbed table
+Rolling TV stand
+Flight case
+Road case
+Rolling backpack bag
+Wheeled school bag
+Kids suitcase|trunki
+Golf travel bag
+Wheeled duffel
+Rolling tote
+Shopping trolley bag|granny cart
+Folding trolley
+Beach cart
+Garden wagon
+Rocking horse on wheels
+Toy dump truck
+Toy digger
+Toy ambulance
+Toy police car
+Toy racecar
+Toy plane
+Model railway
+Hot Wheels car
+Rover robot
+Bomb disposal robot
+Delivery robot
+Warehouse robot
+Robotic lawn mower
+BB-8 droid
+Wheelie bin
+Minecart
+Kart
 # One more name for an answer the list has. A brand or a plain variety of a common answer is a spelling of it
 # ("Radio Flyer" and "covered wagon" score as wagon does, "Lamborghini" as sports car). A kind that players name on
 # its own (dirt bike, garbage truck, food truck) is its own answer on the said list, as prompts.js already does

@@ -153,6 +153,56 @@ Dromornis|mihirung|stirton's thunder bird
 Bullockornis|demon duck of doom
 Genyornis
 Hesperornis
+Cuban giant owl|ornimegalonyx
+Sylviornis
+Viti Levu giant pigeon|natunaornis
+Kumimanu
+Anthropornis
+Palaeeudyptes
+Icadyptes
+Inkayacu
+Pachydyptes
+Mancalla
+Chendytes|law's diving goose
+New Zealand goose|cnemiornis
+Chatham duck
+Finsch's duck
+Hodgson's waterhen|hodgens waterhen
+North Island takahe
+Tokoeka
+Haast tokoeka
+Rowi
+Buff weka
+North Island weka
+Western weka
+Stewart Island weka
+Bar winged rail
+New Caledonian rail
+Samoan moorhen
+North Island adzebill
+South Island adzebill
+Puna rhea
+Lesser rhea
+Common ostrich
+Red necked ostrich
+Mullerornis
+Dodo bird|raphus
+Brahma chicken
+Cochin chicken
+Orpington chicken|buff orpington
+Jersey giant chicken
+Cornish cross chicken|cornish cross|broiler
+Broad breasted white turkey|broad breasted white
+Broad breasted bronze turkey|broad breasted bronze
+Aylesbury duck
+Rouen duck
+Saxony duck
+Embden goose
+Toulouse goose
+African goose
+Sebastopol goose
+Domestic goose
+Domestic duck
 
 [drop]
 

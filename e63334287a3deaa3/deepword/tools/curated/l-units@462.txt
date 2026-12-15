@@ -44,6 +44,50 @@ planck length
 verst
 
 [add]
+Palm
+Cable length
+Shackle
+Mickey
+Microinch
+Survey foot
+Statute mile
+Light nanosecond
+Earth radius
+Gunter's chain
+Engineer's chain
+Thou
+Pace
+Roman pace
+Megameter
+Em
+En
+Micrometre
+Centimetre
+Millimetre
+Kilometre
+Hubble length
+Beard second
+Barn megaparsec
+Cun
+German mile
+Swedish mile
+Norwegian mil|norwegian mile
+Royal cubit
+Irish mile
+Scots mile|scottish mile
+Scots ell
+English ell
+Flemish ell
+Rhineland rod
+Roman foot
+French foot|pied du roi
+French inch
+French league|lieue
+Braccio
+Palmo
+Legua
+Khet
+Remen
 # Lengths the hand-written filter misses, each a real unit of length.
 smoot
 barleycorn
@@ -73,7 +117,6 @@ decametre
 hectometre
 picometre
 femtometre
-megametre
 gigametre
 lunar distance
 solar radius

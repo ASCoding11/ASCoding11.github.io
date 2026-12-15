@@ -37,3 +37,488 @@ Whoopee cushion
 Chaise longue
 Pew
 Adirondack chair
+
+[add]
+Sofa
+Settee
+Divan
+Chesterfield
+Sectional|sectional sofa
+Sofa bed
+Daybed
+Chaise
+Fainting couch
+Davenport
+Love seat
+Banquette
+Window seat
+Bay window seat
+Park bench
+Picnic bench
+Picnic table
+Garden bench
+Church pew
+Bleacher seats|grandstand
+Stadium seat
+Theater seat|cinema seat|movie theater seat
+Auditorium seat
+Folding chair
+Lawn chair
+Camping chair|camp chair
+Beach chair
+Patio chair
+Garden chair
+Plastic chair|monobloc chair
+Stacking chair
+Dining chair
+Kitchen chair
+Side chair
+Accent chair
+Club chair
+Slipper chair
+Barrel chair
+Tub chair
+Bucket seat
+Saucer chair
+Moon chair
+Butterfly chair
+Bean bag chair
+Floor cushion
+Pouf|pouffe
+Footstool
+Hassock
+Tuffet stool
+Step stool
+Bar stool
+Counter stool
+Drafting stool
+Saddle stool
+Kneeling chair
+Ergonomic chair
+Office chair
+Task chair
+Executive chair
+Swivel chair
+Computer chair
+Racing seat
+Massage chair
+Lift chair
+Glider|glider chair
+Nursing chair
+Rocker
+Porch swing
+Glider bench
+Swing seat|swing set
+Tire swing
+Hammock chair
+Egg swing
+Hanging chair
+Rattan chair
+Wicker chair
+Peacock chair
+Windsor chair
+Ladderback chair
+Shaker chair
+Bentwood chair
+Thonet chair
+Eames chair|eames lounge chair
+Barcelona chair
+Wassily chair
+Panton chair
+Tulip chair
+Ghost chair
+Womb chair
+Ball chair
+Ant chair
+Swan chair
+Morris chair
+Bergere
+Fauteuil
+Wing chair
+Captains chair
+Smoking chair
+Corner chair
+Throne chair
+Iron throne
+Royal throne
+Bishops chair|cathedra
+Pulpit chair
+Sedan chair
+Palanquin
+Litter
+Rickshaw
+Pedicab
+Wheelchair seat
+Mobility scooter
+Walker seat|rollator
+Shower chair
+Shower bench
+Bath seat
+Toilet seat
+Commode
+Potty chair
+Training potty
+Changing table
+Baby bouncer|bouncer
+Baby walker
+Pram|stroller|buggy
+Car booster
+Bumbo
+Rocking horse
+Hobby horse
+Toy car
+Ride on toy|ride on car
+Tricycle
+Bicycle|bicycle seat|bike seat
+Saddle
+Bike saddle
+Unicycle
+Tandem bike
+Motorbike
+Dirt bike
+Quad bike|atv|four wheeler
+Golf cart
+Go kart
+Snowmobile
+Jet ski
+Kayak
+Canoe
+Rowboat|rowing boat
+Paddleboard
+Surfboard
+Boogie board
+Inner tube
+Pool float|pool lounger
+Pool noodle
+Lilo|air mattress
+Raft
+Life raft
+Boat seat|boat
+Sailboat
+Yacht
+Gondola
+Ferry seat
+Ship deck
+Car|car seats
+Back seat
+Front seat|passenger seat
+Drivers seat|driver's seat
+Taxi seat
+Bus
+Train
+Subway seat
+Tram seat
+Airplane seat|aeroplane seat
+Window seat plane
+Aisle seat
+Cockpit seat|pilot seat
+Ejection seat
+Roller coaster seat|roller coaster
+Ferris wheel seat|ferris wheel
+Carousel horse
+Merry go round
+Teacups ride
+Bumper car
+Log flume
+Chairlift|chair lift
+Gondola lift
+Cable car
+Zip line seat
+Truck
+Tractor seat
+Forklift
+Bulldozer
+Digger
+Combine
+Wagon
+Hay wagon|hayride
+Cart
+Horse and cart
+Carriage
+Stagecoach
+Chariot
+Sleigh
+Toboggan
+Bobsled|bobsleigh
+Luge
+Saucer sled
+Snow tube
+Pony
+Mule
+Ox
+Yak
+Llama
+Ostrich
+Zebra
+Bull
+Mechanical bull
+Pogo stick
+Space hopper
+Exercise bike seat|exercise bike
+Rowing machine
+Weight bench
+Workout bench
+Yoga ball|stability ball|swiss ball
+Yoga mat
+Meditation cushion|zafu
+Prayer mat|prayer rug
+Tatami|tatami mat
+Zabuton
+Futon mattress
+Mattress
+Bunk bed
+Top bunk
+Air bed
+Sleeping bag
+Picnic blanket
+Beach towel
+Sand
+Dune
+Lawn
+Hill
+Hillside
+Field
+Meadow
+Mountain top|summit
+Boulder
+Fallen tree
+Tree branch|branch
+Tree stump
+Tree house
+Treehouse
+Riverbank|river bank
+Pier
+Jetty
+Wharf
+Seawall
+Breakwater
+Rooftop|roof
+Balcony
+Deck
+Patio
+Terrace
+Stoop
+Front steps
+Stairs|staircase
+Doorstep
+Ledge
+Bannister|banister
+Railing
+Fence
+Stone wall
+Bollard
+Fire hydrant
+Kerb|curb
+Sidewalk|pavement
+Parking block|wheel stop
+Planter
+Fountain edge
+Edge of a pool|pool edge
+Hot tub|jacuzzi
+Sauna bench
+Bathtub|bath
+Kitchen counter|countertop
+Kitchen island
+Bar
+Stage
+Edge of the bed
+Armrest
+Arm of the couch|sofa arm
+Coffee table
+End table
+Dresser
+Chest|toy chest|hope chest
+Trunk|storage trunk
+Footlocker
+Ottoman bench|storage ottoman
+Bench seat
+Piano bench|piano stool
+Organ bench
+Drum throne
+Drum stool
+Guitar stool
+Milking stool
+Three legged stool
+Camp stool
+Shooting stick
+Fishing chair
+Fishing stool
+Cooler|cool box
+Bucket stool
+Milk crate
+Pallet
+Box
+Cardboard box
+Barrel
+Keg
+Hay bales|haystack
+Sack|feed sack
+Sandbag
+Tire|tyre
+Spare tire
+Car hood|bonnet
+Car roof
+Truck bed
+Tailgate truck
+Bumper
+Tractor tire
+Pile of leaves
+Snow bank|snowbank
+Ice block
+Igloo bench
+Log bench
+Rock ledge
+Driftwood
+Stepping stone
+Bale
+Concrete block|cinder block
+Brick wall
+Garden wall
+Low wall
+Monkey bars
+Slide
+Jungle gym|climbing frame
+Spring rider
+Teeter totter
+Merry go round playground
+Sandbox|sandpit edge
+Grandmas lap|santas lap|santa's lap
+Someones lap
+Piggyback|piggy back
+Shoulder ride
+Knee
+Heels
+Haunches|squat
+Bottom step
+Classroom chair|school chair
+School desk
+Desk with attached chair
+Lecture hall seat
+Bench press bench
+Locker room bench
+Team bench|dugout
+Dugout bench
+Bullpen bench
+Penalty box
+Sin bin
+Judges bench
+Witness stand|witness box
+Jury chair
+Speaker's chair
+Electric chair
+Barber chair
+Salon chair
+Hairdresser chair
+Dentist chair|dental chair
+Doctors table|exam table|examination table
+Hospital bed
+Gurney|stretcher
+Massage table
+Tattoo chair
+Pedicure chair
+Nail salon chair
+Shoe shine chair
+Lifeguard chair
+Umpire chair|tennis umpire chair
+Referee chair
+Directors chair
+Makeup chair
+High stool
+Booth seat
+Diner booth
+Bar booth
+Restaurant booth
+Lunch table
+Cafeteria bench
+Picnic rug
+Camp bed|cot
+Bed roll
+Pew cushion
+Kneeler
+Choir stall
+Bus stop bench
+Train station bench
+Waiting room chair
+Airport seat
+Stadium bleachers
+Lawn seat
+Hill seat
+Blanket on the grass
+Swing bench
+Gazebo bench
+Garden swing
+Arbor bench
+Stone bench
+Concrete bench
+Memorial bench
+Tree bench
+Rocking bench
+Hanging egg chair
+Pod chair
+Recliner chair|la z boy|lazy boy
+Power recliner
+Theater recliner
+Chaise lounge
+Sun lounger chair|sunbed
+Pool chair
+Deckchair
+Adirondack
+Muskoka chair
+Rocking horse toy
+Kids chair
+Toddler chair
+Child seat
+Bike child seat
+Booster cushion
+Infant car seat
+Baby seat
+Bean bag sofa
+Gaming bean bag
+Floor chair
+Gaming rocker
+Video rocker
+Bleacher bench
+Spectator stand
+Camel saddle
+Elephant howdah|howdah
+Horseback|horse saddle
+Sidesaddle
+Pillion|pillion seat
+Sidecar
+Crossbar
+Top tube
+Balance bike
+Scooter seat
+Moped
+Vespa
+Segway
+Hoverboard
+Electric scooter
+Skateboard
+Longboard
+Sledge
+Snowboard
+Skis
+Ski bench
+Gym bench
+Sauna
+Steam room bench
+Locker bench
+Changing room bench
+Fitting room stool
+Library chair
+Reading chair
+Reading nook
+Window ledge
+Fireplace hearth|hearth
+Mantel
+Radiator
+Washing machine top
+Dryer top
+Kitchen stool
+Island stool
+Breakfast bar stool
+Pub stool
+Cocktail stool
+Barstools
+Hot seat

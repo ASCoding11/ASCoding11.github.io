@@ -186,6 +186,151 @@ madam puddifoot
 # Nothing to write: every hand-written answer of weight 3 or more is on the said list.
 
 [add]
+# ---- batch 16: Quidditch World Cup players, minor book characters, the games, Fantastic Beasts, Chocolate Frog cards
+Poliakoff
+Dimitrov
+Ivanova
+Zograf
+Levski
+Vulchanov
+Volkov
+Connolly
+Troy
+Mullet
+Quigley
+Bozo
+Otto Bagman
+Willy Widdershins
+Madam Edgecombe
+Mr Mason
+Mrs Mason
+Mrs Roberts
+Mr Payne
+Basil
+Archie
+Dot
+Martha (the orphanage helper)|martha
+Mark Evans
+Mr Prentice
+Doris Purkiss
+Leanne
+Tiberius McLaggen
+Ivor Dillonsby
+Gordon
+Malcolm
+Karkus
+Tenebrus
+Chinese Fireball
+Swedish Short-Snout|swedish short snout
+Common Welsh Green
+Langdon Shaw
+Mr Bingley
+Red (the goblin)|red the goblin
+Melusine
+Laurena Kama
+Gormlaith Gaunt
+Chadwick Boot
+Webster Boot
+James Steward
+Martha Steward
+Asha
+Altheda
+Amata
+Cassandra Vablatsky
+Inigo Imago
+Lucan Brattleby
+Arthur Plummer
+Nora Treadwell
+Samantha Dale
+Cressida Blume
+Adelaide Oakes
+Zenobia Noke
+Constance Dagworth
+Duncan Hobhouse
+Andrew Larson
+Grace Pinch-Smedley|grace pinch smedley
+Nerida Roberts
+Theophilus Harlow
+Miriam Fig
+Gerbold Ollivander
+Sacharissa Tugwood
+Richard Jackdaw
+Nellie Oggspire
+Diego Caplan
+Beatrice Haywood
+Erika Rath
+Cornelius Agrippa|agrippa
+Paracelsus
+Circe
+Ptolemy
+Cliodna
+Hengist of Woodcroft
+Alberic Grunnion
+Elfrida Clagg
+Glanmore Peakes
+Burdock Muldoon
+Andros the Invincible
+Merwyn the Malicious
+Godelot
+Elladora Ketteridge
+Glover Hipworth
+Leopoldina Smethwyck
+Musidora Barkwith
+Yardley Platt
+Xavier Rastrick
+Joscelind Wadcock
+Archibald Alderton
+Thaddeus Thurkell
+Dunbar Oglethorpe
+Fulbert the Fearful
+Oswald Beamish
+Gifford Ollerton
+Beatrix Bloxam
+Dymphna Furmage
+Mirabella Plunkett
+Edgar Stroulger
+Balfour Blane
+Crispin Cronk
+Cyprian Youdle
+Stoddard Withers
+Wilfred Elphick
+Quong Po
+Chauncey Oldridge
+Alberta Toothill
+Norvel Twonk
+Tilly Toke
+Gideon Crumb
+Felix Summerbee
+Bridget Wenlock
+Hesper Starkey
+Montague Knightley
+Laverne de Montmorency
+Gertie Keddle
+Zacharias Mumps
+Goodwin Kneen
+Roddy Pontner
+Gunhilda of Gorsemoor
+Mopsus
+Colonel Fubster
+Mr Paws
+Eric Whalley
+Dragomir Gorgovitch
+Galvin Gudgeon
+Josef Wronski
+Hassan Mostafa
+Ali Bashir
+Herbert Chorley
+Gaspard Shingleton
+Mnemone Radford
+Perpetua Fancourt
+Dorcas Wellbeloved
+Almerick Sawbridge
+Roland Kegg
+Glenda Chittock
+Elfric the Eager
+Sophronia Franklin
+Duncan Ashe
+Ukrainian Ironbelly
 # ---- more spellings and short names for answers the list already has
 harry potter|harry|the boy who lived|boy who lived|the chosen one|chosen one|harry poter|harry james potter|potter
 hermione granger|hermione|hermoine|hermione grainger|hermoine granger|hermione jean granger|hermione weasley|hermiony|granger

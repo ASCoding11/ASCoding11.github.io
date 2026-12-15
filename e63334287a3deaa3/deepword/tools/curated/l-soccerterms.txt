@@ -218,6 +218,701 @@ cruyff turn
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+slider|sliders
+goal net|goal nets
+away day|away days
+the beautiful game
+left midfielder
+right midfielder
+deep lying playmaker
+complete forward
+wide midfielder
+wide forward
+outside left
+outside right
+half back
+wing half
+false winger
+number eight
+destroyer
+enganche
+volante
+carrilero
+journeyman
+loanee
+under 21s
+first team
+matchday squad
+twelfth man
+home crowd
+away end
+home end
+kop
+supporters club
+season ticket holder
+groundhopper
+var check
+on field review
+monitor
+offside line
+semi automated offside
+fourth official board
+six yard line
+eighteen yard line
+crossbar challenge
+goal frame
+stanchion
+side netting
+far stick
+near stick
+back stick
+rippled the net
+live ball
+ball in play
+ball out of play
+mix up
+own goal scorer
+brace scorer
+poker
+goal fest
+cricket score
+whitewash
+demolition
+narrow win
+one nil
+one nil to the arsenal
+score draw
+stalemate
+deadlock
+last minute winner
+injury time winner
+late equalizer|late equaliser
+go ahead goal
+decider
+golden goal winner
+spot kick save
+penalty save
+penalty miss
+stutter step
+run up
+chip penalty
+dinked
+bender
+driven shot
+low drive
+daisy cutter
+piledriver
+howitzer
+thunder strike
+goal of the season
+goal of the month
+goal of the tournament
+tap in goal
+header goal
+looping header
+power header
+stooping header
+headed clearance
+aerial duel
+aerial ability
+fifty fifty
+loose ball
+second ball
+backheel goal
+instep
+inside of the foot
+side foot
+toe ender
+weak foot shot
+wrong foot
+ambidextrous
+first time shot
+first time pass
+one touch
+two touch
+one touch football
+possession football
+pass and move
+lofted pass
+chipped pass
+driven pass
+ground pass
+key pass
+defence splitting pass
+splitting pass
+diagonal ball
+cross field pass
+crossfield ball
+early cross
+low cross
+far post cross
+reverse pass
+backward pass
+sideways pass
+progressive pass
+progressive carry
+carry
+dribbler
+skill move
+elastico move
+hocus pocus
+la boba
+zidane roulette
+ronaldo chop
+lambretta
+double stepover
+drop of the shoulder
+sole roll
+cutback cross
+skill school
+headers and volleys
+three and in
+wembley singles
+headers
+penalty practice
+shooting practice
+passing drill
+small sided game
+eleven a side
+nine a side
+walking football
+powerchair football
+blind football
+amputee football
+para football
+women's football|women's soccer
+youth soccer
+rec league
+travel team
+club soccer
+high school soccer
+college soccer
+pro soccer
+semi pro
+non league
+amateur
+professional
+soccer mom
+soccer dad
+size 5 ball
+training ball
+air pump
+# (merged into goal net)
+pop up goal
+training cones
+agility ladder
+mannequin
+rebounder
+astro boots
+turf shoes
+indoor shoes
+moulded studs
+screw in studs
+alternate kit
+retro kit
+replica shirt
+shirt sponsor
+kit sponsor
+kit manufacturer
+name and number
+shirt swap
+jersey swap
+tracksuit
+training top
+warm up jacket
+bib vest
+sweatband
+headband
+compression shorts
+grip socks
+# (merged into slider)
+ice bath
+water bottle
+energy drink
+team bus
+team news
+press conference
+pundit
+commentator
+co commentator
+match report
+highlights
+match of the day
+replay footage
+analyst
+tactics board
+whiteboard
+formation sheet
+4 1 4 1
+4 1 2 1 2
+4 4 1 1
+3 4 3
+3 4 2 1
+4 5 1
+5 4 1
+4 2 4
+4 3 2 1|christmas tree
+w m formation|wm
+2 3 5|pyramid
+low block defence
+mid block
+press resistance
+pressing trap
+zonal defense
+sweeper system
+offside position
+late flag
+linesman flag
+whistle blown
+half time whistle
+added minutes
+injury break
+cooling break period
+blood injury
+concussion sub
+concussion substitute
+tactical substitution
+yellow card offence
+early bath
+red carded
+yellow carded
+accumulation of yellows
+tribunal
+retrospective action
+writhing
+time waster
+bookable offence
+professional foul tackle
+reckless challenge
+excessive force
+over the ball
+late tackle
+kicking out
+headbutt
+spitting
+grappling
+hand to ball
+deliberate handball
+accidental handball
+hand of god
+ball to hand
+penalty shout
+stonewall penalty
+soft penalty
+clipped heels
+brought down
+taken out
+challenge
+duel
+fair challenge
+clean tackle
+block tackle
+poke tackle
+recovery tackle
+last ditch tackle
+goal saving tackle
+covering
+tracking back
+track back
+recovery run
+underlapping run
+third man run
+blind side run
+decoy run
+run in behind
+in behind
+over the top
+lofted through ball
+chip over the keeper
+rounding the keeper
+round the keeper
+two v one
+breakaway goal
+counter attack goal
+quick transition
+long ball game
+punt upfield
+put it in the mixer
+park the bus tactic
+time wasting tactics
+take it to the corner
+corner flag running down the clock
+run down the clock
+see out the game
+shut up shop
+nervy finish
+grandstand finish
+squeaky bum time
+siege
+backs to the wall
+smash and grab
+daylight robbery
+minnows
+underdogs
+favourites|favorites
+title race
+title challenge
+title decider
+title winners
+league champions
+quadruple
+winning streak
+losing streak
+winless run
+bad form
+purple patch
+goal drought
+dry spell
+slump
+caretaker manager
+interim manager
+player manager
+director of football
+sporting director
+chairman
+takeover
+administration
+points deduction
+relegation battle
+drop zone
+bottom three
+top four
+top six
+european places
+mid table
+great escape
+promotion push
+play off final
+automatic promotion
+yo yo club
+parachute payments
+january window
+summer window
+deadline day deal
+record transfer
+loan move
+loan spell
+sell on clause
+new signing
+marquee signing
+designated player
+homegrown player
+academy graduate
+youth product
+veteran
+one club man
+club captain
+vice captain armband
+the special one
+coach of the year
+player of the year
+young player of the year
+team of the season
+team of the week
+european golden shoe
+fifa best
+the best award
+kopa trophy
+yashin trophy
+ballon d'or feminin
+pfa
+player of the month
+manager of the month
+goal of the century
+hall of fame
+all time top scorer
+record appearances
+call up
+national squad
+world cup squad
+qualifying round
+world cup final
+world cup trophy|jules rimet trophy
+olympic football
+under 17 world cup
+under 20 world cup
+club world cup final
+intercontinental cup
+recopa
+copa sudamericana
+afc champions league
+caf champions league
+concacaf champions cup
+leagues cup
+she believes cup
+arnold clark cup
+women's euro
+women's champions league
+fa women's super league|wsl
+fa trophy
+fa vase
+efl
+league one
+league two
+national league
+scottish premiership
+spl
+scottish cup
+old firm
+north london derby
+merseyside derby
+manchester derby
+madrid derby
+milan derby|derby della madonnina
+der klassiker
+le classique
+superclasico
+el trafico
+cascadia cup
+el tri
+la roja
+la albiceleste|albiceleste
+selecao
+oranje
+die mannschaft
+azzurri
+les bleus
+three lions
+uswnt
+usmnt
+the lionesses
+matildas
+socceroos
+super eagles
+black stars
+indomitable lions
+atlas lions
+bafana bafana
+el tri verde
+la furia roja
+the red devils
+the gunners
+the blues
+the reds
+the toffees
+the magpies
+the hammers
+the spurs
+the citizens
+the foxes
+the saints
+the villans
+the cherries
+the eagles
+the bees
+the seagulls
+the wolves
+the canaries
+the hornets
+the baggies
+the potters
+the owls
+the blades
+the tractor boys
+los blancos
+blaugrana
+los colchoneros
+the old lady
+rossoneri
+nerazzurri
+giallorossi
+i biancocelesti
+bianconeri
+die borussen
+bayern
+real madrid
+barcelona|barca
+atletico madrid
+sevilla
+valencia
+villarreal
+real sociedad
+athletic bilbao
+real betis
+celta vigo
+manchester united|man united|man utd
+manchester city|man city
+liverpool
+arsenal
+chelsea
+tottenham|spurs|tottenham hotspur
+newcastle united|newcastle
+aston villa
+west ham
+everton
+leicester city
+leeds united
+nottingham forest
+brighton
+crystal palace
+wolverhampton|wolves
+fulham
+brentford
+bournemouth
+southampton
+sunderland
+ipswich town
+burnley
+sheffield united
+celtic
+rangers
+juventus|juve
+ac milan|milan
+inter milan|inter
+napoli
+as roma|roma
+lazio
+fiorentina
+atalanta
+bayern munich
+borussia dortmund|dortmund
+bayer leverkusen|leverkusen
+rb leipzig
+schalke
+eintracht frankfurt
+psg|paris saint germain
+marseille
+lyon
+monaco
+lille
+ajax
+psv
+feyenoord
+benfica
+porto
+sporting lisbon|sporting cp
+galatasaray
+fenerbahce
+besiktas
+boca juniors
+river plate
+flamengo
+santos
+corinthians
+palmeiras
+la galaxy
+inter miami
+seattle sounders
+portland timbers
+atlanta united
+lafc
+new york red bulls
+nycfc
+toronto fc
+club america
+chivas
+al hilal
+al nassr
+wembley
+old trafford
+anfield
+camp nou
+santiago bernabeu|bernabeu
+san siro
+allianz arena
+signal iduna park
+maracana
+azteca|estadio azteca
+la bombonera
+celtic park
+stamford bridge
+emirates stadium
+etihad stadium
+st james park
+goodison park
+villa park
+white hart lane
+craven cottage
+parc des princes
+stade de france
+hampden park
+the kop end
+the shed end
+stretford end
+the yellow wall
+home ground
+away ground
+neutral venue
+attendance
+capacity crowd
+gate receipts
+turnstile
+matchday programme|program
+bovril
+half and half scarf
+replica jersey
+ultras group
+casuals
+# (merged into away day)
+travelling fans
+fanbase
+you'll never walk alone
+glory glory
+golazo de
+standing ovation
+tifo display
+pyro
+smoke bomb
+ticker tape
+confetti
+open top bus parade
+trophy parade
+trophy lift
+title medal
+runners up medal
+cup run
+cup tie
+# (merged into replay)
+third round
+fourth round
+fifth round
+round of 32
+last sixteen
+last eight
+last four
+two legged tie
+home leg
+away leg
+extra time period
+penalties shootout
+match fixing
+fifa world ranking
+coefficient
+draw ceremony
+group draw
+host nation
+co hosts
+world cup host
+official ball
+adidas telstar
+jabulani
+brazuca
+golden boot award
+silver boot
+bronze boot
+silver ball
+bronze ball
+best young player
+fair play award
+fair play
+guard of honour|guard of honor
+minute's silence
+minute's applause
+black armband
+captain's band
+kick off time
+early kick off
+late kick off
+evening kick off
+floodlights
+night game
+midweek game
+boxing day game
+derby day
+cup final day
+super sunday
+monday night football
 # ---- more spellings for answers the list already has
 goal|goals|gol|goaaal|gooal|goooal
 penalty|pen|pk|spot kick|penalty kicks|penalties
@@ -532,7 +1227,7 @@ Silver goal
 Away goals|away goal rule|away goals rule|away goal
 Aggregate|agg|aggregate score|on aggregate
 Leg|first leg|second leg|two legs
-Replay|cup replay
+Replay|cup replay|replays
 Cooling break|water break|drinks break|hydration break
 # ---- scores and numbers
 Score|scoring|scored|scoreline

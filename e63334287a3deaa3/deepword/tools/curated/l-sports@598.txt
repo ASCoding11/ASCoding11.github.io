@@ -135,5 +135,82 @@ horseball
 polo cross
 cave diving
 enduro
+trials
+big wave surfing
+bronc riding
+historical fencing
+naginata
+hurling
+shinty
+box lacrosse
+sled hockey
+rugby
+Pond Hockey
+Inline Hockey
+Aggressive Inline Skating
+Downhill Skateboarding
+Vert Skating
+Dirt Jumping
+Slopestyle Mountain Biking
+Cross Country Mountain Biking
+Track Sprint
+Team Pursuit
+Madison Cycling
+Time Trial Cycling
+Criterium Racing
+Hardcourt Bike Polo
+Velodrome Racing
+Stock Car Racing
+Late Model Racing
+Enduro Motorcycling
+Hare Scrambles
+Grass Track Racing
+Long Track Speedway
+Land Speed Racing
+Rally Raid
+Baja Racing
+Drift Racing
+Formula Two
+Formula Three
+Formula Ford
+Le Mans Racing
+Offshore Powerboat Racing
+Jet Ski Racing
+Street Luge
+Natural Track Luge
+Ice Racing
+Horse Polo
+Hunter Jumper
+Cross Country Riding
+Point to Point
+Steeplechase Racing
+Flat Racing
+Thoroughbred Racing
+Endurance Horse Racing
+Chuckwagon Racing
+Four Cross
+Downhill Racing
+Dual Slalom
+Freeride Mountain Biking
+Enduro Mountain Biking
+Speed Flying
+Speed Riding
+Powered Paragliding
+Skysurfing
+Wingsuit Racing
+Hang Gliding Racing
+Freeride Skiing
+Backcountry Skiing
+Heli Skiing
+Creeking
+Squirt Boating
+Freestyle Kayaking
+Hydrospeed
+River Boarding
+Packrafting
+Bandy Rink
+Underwater Ice Hockey
+Para Cycling
+Electric Wheelchair Hockey
 
 [drop]

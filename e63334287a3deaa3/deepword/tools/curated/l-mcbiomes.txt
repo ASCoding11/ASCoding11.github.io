@@ -171,6 +171,27 @@ dripstone caves|dripstone cave
 savanna|savana
 taiga|tiaga
 
+# ---- added in batch 27: the igloo and End gateway, and biomes from older versions (renamed or merged since)
+Igloo|igloos
+End Gateway|end gateway portal|gateway portal
+Bastion Remnant|bastion remnants
+Desert Hills
+Taiga Hills
+Jungle Hills
+Birch Forest Hills
+Dark Forest Hills
+Snowy Mountains|ice mountains
+Snowy Taiga Hills
+Wooded Hills
+Swamp Hills
+Modified Jungle
+Badlands Plateau
+Mushroom Field Shore
+Giant Tree Taiga Hills
+Bamboo Jungle Hills
+Desert Lakes
+Mountain Edge
+Deep Warm Ocean
 [drop]
 
 [show]

@@ -188,6 +188,498 @@ box kite
 test flight
 Shiite
 Vegemite
+albite
+allanite
+alunite
+analcite
+ankerite
+annabergite
+antigorite
+arsenopyrite
+atacamite
+autunite
+axinite
+bastnasite
+bertrandite
+beryllonite
+bismuthinite
+bixbyite
+bornite
+boulangerite
+bournonite
+brochantite
+brucite
+cassiterite
+cerussite
+chalcocite
+chalcopyrite
+chromite
+cobaltite
+colemanite
+columbite
+cordierite
+covellite
+cristobalite
+crocoite
+danburite
+datolite
+dumortierite
+enargite
+erythrite
+fayalite
+ferberite
+forsterite
+gahnite
+galenite
+garnierite
+gibbsite
+glauconite
+goethite
+greenockite
+grossularite
+hausmannite
+hedenbergite
+hemimorphite
+hubnerite
+hydrozincite
+ilmenite
+illite
+jarosite
+kaolinite
+kutnohorite
+lazurite
+lepidolite
+linarite
+lizardite
+manganite
+marialite
+meionite
+melanterite
+mimetite
+molybdenite
+monazite
+montmorillonite
+mordenite
+natrolite
+olivenite
+pectolite
+perovskite
+petalite
+pharmacosiderite
+phenakite
+phillipsite
+prehnite
+proustite
+pyrargyrite
+pyrolusite
+pyromorphite
+pyrophyllite
+pyrrhotite
+rhodochrosite
+rhodonite
+samarskite
+scheelite
+scolecite
+serpentinite
+sillimanite
+smithsonite
+sphalerite
+stannite
+staurolite
+stibnite
+stilbite
+strontianite
+sylvanite
+tantalite
+tennantite
+tetrahedrite
+thomsonite
+titanite
+torbernite
+tremolite
+triphylite
+troilite
+uraninite
+uvarovite
+vanadinite
+variscite
+vesuvianite
+vivianite
+wavellite
+willemite
+wolframite
+wollastonite
+wulfenite
+wurtzite
+zoisite
+rhodolite
+chrysolite
+iolite
+morganite
+kunzite
+hiddenite
+tsavorite
+charoite
+sugilite
+seraphinite
+unakite
+howlite
+apophyllite
+anorthosite
+granodiorite
+komatiite
+latite
+lherzolite
+migmatite
+mylonite
+norite
+peridotite
+phyllite
+porphyrite
+syenite
+tonalite
+troctolite
+eclogite
+amphibolite
+granulite
+oolite
+ignimbrite
+carbonatite
+lamproite
+basanite
+tephrite
+dacite
+trachyandesite
+essexite
+ijolite
+aplite
+melinite
+lyddite
+cheddite
+masonite
+stellite
+cementite
+bainite
+ledeburite
+sorbite
+troostite
+phosphite
+arsenite
+tellurite
+bisulfite
+hyposulfite
+hypochlorite
+hypophosphite
+metabisulfite
+bromite
+belemnite
+graptolite
+coprolite
+stromatolite
+achondrite
+moldavite
+pallasite
+mesosiderite
+howardite
+eucrite
+diogenite
+ureilite
+aubrite
+angrite
+shergottite
+nakhlite
+chassignite
+kamacite
+taenite
+plessite
+schreibersite
+stephanite
+argentite
+acanthite
+chlorargyrite
+calaverite
+krennerite
+petzite
+nagyagite
+diatomite
+helictite
+somite
+sclerite
+tergite
+sternite
+pleurite
+neurite
+catabolite
+ophiolite
+spherulite
+microparasite
+macroparasite
+ectoparasite
+endoparasite
+microsatellite
+minisatellite
+nanosatellite
+quadripartite
+multipartite
+ampholyte
+catholyte
+chondrocyte
+keratinocyte
+cardiomyocyte
+myocyte
+fibrocyte
+enterocyte
+podocyte
+pneumocyte
+cnidocyte
+plasmacyte
+normocyte
+spherocyte
+elliptocyte
+acanthocyte
+schistocyte
+echinocyte
+poikilocyte
+ovalocyte
+stomatocyte
+dacrocyte
+keratocyte
+pericyte
+oncocyte
+sebocyte
+corneocyte
+prolymphocyte
+promyelocyte
+metamyelocyte
+trophocyte
+hyalocyte
+tenocyte
+synoviocyte
+colonocyte
+cholangiocyte
+thyrocyte
+splenocyte
+archaeocyte
+pinacocyte
+sclerocyte
+porocyte
+spermatophyte
+chasmophyte
+cryptophyte
+hemicryptophyte
+therophyte
+helophyte
+tropophyte
+psammophyte
+chlorophyte
+rhodophyte
+phaeophyte
+cyanophyte
+euglenophyte
+pyrrophyte
+xanthophyte
+charophyte
+dinophyte
+haptophyte
+glaucophyte
+cryophyte
+heliophyte
+sciophyte
+nitrophyte
+ectophyte
+holophyte
+protophyte
+Moabite
+Edomite
+Amalekite
+Jebusite
+Amorite
+Hivite
+Perizzite
+Midianite
+Elamite
+Kenite
+Ishmaelite
+Danite
+Gadite
+Reubenite
+Benjamite
+Hussite
+Hutterite
+Maronite
+Ebionite
+Nazarite
+Rechabite
+Hashemite
+Yemenite
+Semite
+Bedlamite
+Adamite
+Gibeonite
+Wycliffite
+Irvingite
+Campbellite
+Josephite
+Puseyite
+Pre-Raphaelite|pre raphaelite
+Trotskyite
+Thatcherite
+Blairite
+Reaganite
+Labourite|laborite
+Brooklynite
+Manhattanite
+Seattleite
+Denverite
+Austinite
+Vancouverite
+exurbanite
+Sunnite
+Aphrodite
+Dwight
+promite
+Lite-Brite|lite brite
+brite
+dust mite
+spider mite
+ear mite
+stunt kite
+red kite
+black kite
+brahminy kite
+snail kite
+swallow-tailed kite
+Mississippi kite
+white-tailed kite
+downlight
+porch light
+strobe light
+fog light
+fairy light
+ring light
+grow light
+night light
+street light
+warning light
+dome light
+reading light
+desk light
+neon light
+laser light
+ultraviolet light
+infrared light
+visible light
+natural light
+ambient light
+house light
+stage light
+landing light
+hazard light
+parking light
+running light
+check engine light
+string light
+speed of light
+bright light
+Saturday night
+Friday night
+opening night
+prom night
+date night
+movie night
+game night
+school night
+starry night
+silent night
+holy night
+bonfire night
+twelfth night
+all night
+one night
+fright night
+day and night
+dead of night
+Guy Fawkes Night
+election night
+quiz night
+pizza night
+taco night
+family night
+open mic night
+karaoke night
+trivia night
+tomorrow night
+every night
+Christmas night
+Walpurgis night
+Burns Night
+Halloween night
+midsummer night
+winter night
+summer night
+stormy night
+dark night
+polar night
+white night
+dark knight
+white knight
+black knight
+Jedi knight
+title fight
+street fight
+cage fight
+fair fight
+knife fight
+play fight
+tickle fight
+water balloon fight
+pie fight
+spider bite
+tick bite
+shark bite
+quick bite
+ant bite
+last bite
+first bite
+off white
+bone white
+pure white
+titanium white
+chalk white
+brilliant white
+boatwright
+housewright
+job site
+building site
+test site
+launch site
+landing site
+dig site
+burial site
+heritage site
+world heritage site
+second sight
+line of sight
+out of sight
+far sight
+hold tight
+sit tight
+star bright
+first flight
+maiden flight
+connecting flight
+direct flight
+nonstop flight
+domestic flight
+charter flight
+solo flight
+night flight
+long haul flight
+zettabyte
+yottabyte
+stage fright
+first light
+red eye flight
 
 [drop]
 # not school-safe, or not real words

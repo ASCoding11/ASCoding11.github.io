@@ -36,3 +36,1000 @@ Paris-Roubaix
 Marathon des Sables
 Baja 1000
 Isle of Man TT
+
+[add]
+Western States 100
+Lavaredo Ultra Trail
+Transgrancanaria
+Javelina Jundred
+Cocodona 250
+Tor des Geants
+Dragon's Back Race
+Montane Spine Race|Spine Race
+Marathon du Medoc
+Great Ethiopian Run
+Lagos Marathon
+Cape Town Marathon
+Run Rome The Marathon
+Vienna City Marathon
+Prague Marathon
+Budapest Marathon
+Warsaw Marathon
+Istanbul Marathon
+Hamburg Marathon
+Rotterdam Marathon
+Seville Marathon
+Barcelona Marathon
+Madrid Marathon
+Lisbon Marathon
+Copenhagen Marathon
+Oslo Marathon
+Helsinki Marathon
+Edinburgh Marathon
+Brighton Marathon
+Manchester Marathon
+Loch Ness Marathon
+Belfast Marathon
+Vancouver Marathon
+Montreal Marathon
+Ottawa Marathon
+Mexico City Marathon
+Buenos Aires Marathon
+Rio Marathon
+Santiago Marathon
+Gold Coast Marathon
+Melbourne Marathon
+Auckland Marathon
+Singapore Marathon
+Hong Kong Marathon
+Shanghai Marathon
+Beijing Marathon
+Osaka Marathon
+Nagoya Marathon
+Fukuoka Marathon
+Lake Biwa Marathon
+Hakone Ekiden
+Ekiden
+Pittsburgh Marathon
+Grandma's Marathon
+Detroit Marathon
+Rock n Roll Marathon
+Walt Disney World Marathon
+Boston 5K
+Carlsbad 5000
+Great Manchester Run
+Great South Run
+Vitality Big Half
+Bupa London 10000
+Bloomsday
+Lilac Bloomsday Run
+Cherry Blossom Ten Miler
+Dipsea Race
+Broad Street Run
+Beach to Beacon
+Manchester Road Race
+Gate River Run
+Crescent City Classic
+Pikes Peak Marathon
+Mount Marathon Race
+Ben Nevis Race
+Bob Graham Round
+Snowdon Race
+Three Peaks Challenge
+Fellsman
+Golden Trail Series
+Zegama Marathon
+Sierre Zinal
+Mont Blanc Marathon
+Broken Arrow Skyrace
+Grand Raid Reunion|Diagonale des Fous
+Everest Base Camp Marathon
+Atacama Crossing
+Gobi March
+Racing the Planet
+Arrowhead 135
+Yukon Arctic Ultra
+Iditarod Trail Invitational
+Self Transcendence 3100
+Spartan Beast
+OCR World Championships
+World's Toughest Mudder
+Rat Race
+Red Bull 400
+Red Bull Wings for Life World Run|Wings for Life
+Terry Fox Run
+Race for Life
+Relay for Life
+Sport Relief Mile
+Santa Run
+Turkey Trot 5K
+Jingle Bell Run
+Mud Run
+Zombie Run
+Foam Run
+Electric Run
+Glow Run
+Bubble Run
+Beer Mile
+Pub crawl run
+Hash run|hash house harriers
+Orienteering
+Rogaining
+Adventure race
+Eco-Challenge
+Raid Gauloises
+Patagonian Expedition Race
+Coast to Coast race
+Godzone
+Speight's Coast to Coast
+Red Bull Dolomitenmann
+Red Bull X-Alps
+Red Bull Hare Scramble
+Red Bull Romaniacs
+Red Bull Flugtag
+Red Bull Neymar Jr's Five
+Red Bull Cerro Abajo
+Red Bull Joyride
+Red Bull Hardline
+Crankworx
+Megavalanche
+Trans-Provence
+Enduro World Series
+Leadville Trail 100 MTB
+Absa Cape Epic
+Tour de Pologne
+Tour de Romandie
+Volta a Catalunya
+Itzulia Basque Country
+Tour of Britain
+Tour of California
+Tour of Utah
+Tour of Oman
+UAE Tour
+Tour of Qatar
+Tour de Langkawi
+Tour of Turkey
+Tour of the Alps
+Deutschland Tour
+Danmark Rundt
+Arctic Race of Norway
+Tour of Guangxi
+Omloop Het Nieuwsblad
+E3 Saxo Classic
+Dwars door Vlaanderen
+Scheldeprijs
+Clasica San Sebastian
+Bretagne Classic
+GP de Quebec
+GP de Montreal
+Eschborn-Frankfurt
+Cyclassics Hamburg
+RideLondon
+Fred Whitton Challenge
+Etape du Tour
+L'Eroica|Eroica
+Marmotte
+Maratona dles Dolomites
+Haute Route
+Paris-Brest-Paris
+London-Edinburgh-London
+Trans Am Bike Race
+Transcontinental Race
+Silk Road Mountain Race
+Dirty Kanza
+Belgian Waffle Ride
+Hour record
+Track World Championships
+Revolution track series
+Six Days of Ghent
+Madison
+Team pursuit
+Individual pursuit
+Team sprint
+Omnium
+Scratch race
+Points race
+Elimination race
+Kilo
+Match sprint
+Japan Keirin Grand Prix
+North West 200
+Ulster Grand Prix
+Macau Motorcycle Grand Prix
+Daytona Supercross
+Anaheim Supercross
+Monster Energy Supercross
+Loretta Lynn's
+Red Bud
+Hangtown
+Paris Supercross
+Bercy Supercross
+Dakar Classic
+Africa Eco Race
+Silk Way Rally
+Abu Dhabi Desert Challenge
+Rallye du Maroc
+Baja Aragon
+Rally Mexico
+Rally Argentina
+Rally Portugal
+Rally Italia Sardegna
+Rally Japan
+Rally New Zealand
+Rally Australia
+Rally GB
+Wales Rally GB
+Rally Germany
+Rally Catalunya
+Tour de Corse
+Rally Croatia
+Rally Estonia
+Rally Poland
+Rally Chile
+Rally Kenya
+Rally Turkey
+Rally de Espana
+Race of Champions Nations Cup
+Masters Historic Racing
+Silverstone Classic
+Le Mans Classic
+Rolex Monterey Motorsports Reunion
+Watkins Glen 6 Hours
+Six Hours of Spa
+Six Hours of Fuji
+1000 Lakes Rally
+Daytona Speedweeks
+Duel at Daytona|Daytona Duels
+Clash at the Coliseum
+Busch Light Clash
+Bank of America Roval 400
+Coke Zero Sugar 400
+Firecracker 400
+GEICO 500
+Winston 500
+Talladega 500
+Southern 500 at Darlington
+Bristol Night Race
+Food City 500
+Martinsville 500
+Phoenix Championship Race
+Championship 4
+NASCAR Chicago Street Race
+Snowball Derby
+Turkey Night Grand Prix
+Little 500
+Belleville Nationals
+Kings Royal
+Knoxville 410 Nationals
+World of Outlaws
+Eldora Dream
+Prelude to the Dream
+Dirt Late Model Dream
+Gatornationals
+Winternationals
+NHRA Finals
+Night of Fire
+Gymkhana
+Formula Drift
+D1 Grand Prix
+Goodwood Hillclimb
+Shelsley Walsh
+Race to the Clouds
+Supercars Championship
+Adelaide 500
+Gold Coast 600
+Clipsal 500
+Sandown 500
+Phillip Island 500
+Australian Motorcycle Grand Prix
+Italian Motorcycle Grand Prix|Mugello
+Dutch TT|Assen
+Spanish Motorcycle Grand Prix|Jerez
+Valencia Grand Prix
+Catalan Motorcycle Grand Prix
+German Motorcycle Grand Prix|Sachsenring
+Le Mans Motorcycle Grand Prix
+British Motorcycle Grand Prix
+Japanese Motorcycle Grand Prix|Motegi
+Qatar Motorcycle Grand Prix
+Americas Motorcycle Grand Prix
+Suzuka 8 Hours
+Bol d'Or
+24 Heures Motos
+Bathurst 12 Hour
+Dubai 24 Hour
+Gulf 12 Hours
+FIA World Endurance Championship
+IMSA
+Petit Le Mans at Road Atlanta
+Grand Prix of Long Beach
+Indianapolis Grand Prix
+Iowa Speedway race
+Texas Motor Speedway race
+Pocono 500
+Michigan 500
+Ontario 500
+California 500
+Marlboro 500
+Carb Day
+Bump Day
+Pole Day
+Indy 500 qualifying
+Crash at Crush
+Gumball Rally
+One Lap of America
+Tour Auto
+Liege-Rome-Liege
+London to Brighton Veteran Car Run
+London to Sydney Marathon
+Round Australia Trial
+East African Safari
+Camel Trophy
+Mongol Derby
+Tevis Cup
+Great American Horse Race
+Golden Globe Race
+Jules Verne Trophy
+Transat Jacques Vabre
+Ostar
+Mini Transat
+Solitaire du Figaro
+Barcolana
+Chicago Yacht Club Race to Mackinac|Race to Mackinac
+Caribbean 600
+Rolex Middle Sea Race
+Giraglia
+Melbourne to Osaka
+Admiral's Cup
+Kiel Week
+Star Sailors League
+Olympic sailing
+Little America's Cup
+Moth Worlds
+Kite foiling
+Head of the River Race
+Royal Canadian Henley
+Dad Vail Regatta
+IRA National Championship
+Eastern Sprints
+Harvard-Yale Regatta
+Cambridge May Bumps|May Bumps
+Torpids
+Summer Eights
+Lent Bumps
+Devizes to Westminster
+Yukon River Quest
+Texas Water Safari
+Au Sable River Canoe Marathon
+General Clinton Canoe Regatta
+Molokai 2 Oahu
+Na Wahine O Ke Kai
+Dragon Boat World Championships
+Outrigger canoe race
+Surf lifesaving championships
+Coolangatta Gold
+Iron Man surf race
+Bondi Ocean Swim
+Midmar Mile
+La Jolla Rough Water Swim
+Alcatraz Sharkfest
+Ironman Frankfurt
+Ironman Nice
+Ironman Lanzarote
+Ironman Coeur d'Alene
+Ironman Lake Placid
+Ironman Wisconsin
+Ironman Arizona
+Ironman Cairns
+Ironman South Africa
+Ironman Florida
+World Triathlon Championship Series
+Super League Triathlon
+T100 Triathlon
+Ultraman
+Celtman
+Swissman
+Embrunman
+Patagonman
+Alpe d'Huez Triathlon
+London Triathlon
+Chicago Triathlon
+Malibu Triathlon
+Hyrox
+Murph Challenge
+CrossFit Open
+Rogue Invitational
+World's Strongest Woman
+Strongman Champions League
+Giants Live
+Arnold Strongman Classic
+Braemar Gathering
+Grasmere Sports
+Cotswold Olimpicks
+Summer Olympics
+Youth Olympics
+Special Olympics
+Invictus Games
+Asian Games
+African Games
+Pacific Games
+World Games
+Universiade|World University Games
+Deaflympics
+Goodwill Games
+Highland Games
+Gay Games
+Arctic Winter Games
+FIFA World Cup
+Womens World Cup|FIFA Womens World Cup
+Club World Cup
+Euro 2024
+European Championship
+Africa Cup of Nations|AFCON
+Asian Cup
+Gold Cup|CONCACAF Gold Cup
+Nations League
+Europa League
+Conference League
+Copa Libertadores
+Copa Sudamericana
+FA Cup
+FA Cup Final
+League Cup|Carabao Cup
+Community Shield
+Premier League
+La Liga
+Serie A
+Bundesliga
+Ligue 1
+MLS Cup
+El Clasico
+Old Firm derby
+Manchester derby
+North London derby
+Merseyside derby
+Superclasico
+Copa del Rey
+DFB Pokal
+Coppa Italia
+Super Cup
+Marathon
+Half marathon
+Ultramarathon
+Comrades Marathon
+Badwater 135|Badwater
+Leadville 100
+Ultra-Trail du Mont-Blanc|UTMB
+Hardrock 100
+Spartathlon
+Barkley Marathons
+Two Oceans Marathon
+Great North Run
+Bay to Breakers
+Peachtree Road Race
+Falmouth Road Race
+Bolder Boulder
+Gasparilla
+Los Angeles Marathon|LA Marathon
+Marine Corps Marathon
+Honolulu Marathon
+Paris Marathon
+Rome Marathon
+Athens Marathon
+Valencia Marathon
+Amsterdam Marathon
+Frankfurt Marathon
+Sydney Marathon
+Big Sur Marathon
+Twin Cities Marathon
+Philadelphia Marathon
+Houston Marathon
+Dubai Marathon
+Seoul Marathon
+Mumbai Marathon
+Stockholm Marathon
+Dublin Marathon
+Toronto Marathon
+Abbott World Marathon Majors|World Marathon Majors
+Disney Marathon
+Mount Everest Marathon
+North Pole Marathon
+Antarctic Ice Marathon
+Great Wall Marathon
+Jungfrau Marathon
+Midnight Sun Marathon
+Mile
+Four minute mile
+Fifth Avenue Mile
+Dream Mile
+Penn Relays
+Drake Relays
+Millrose Games
+Prefontaine Classic
+Diamond League
+World Athletics Championships|World Championships
+Golden Gala
+Weltklasse Zurich
+Bislett Games
+Emsley Carr Mile
+Cross country
+World Cross Country Championships
+Steeplechase
+400 metres
+200 metres
+Mile run
+800 metres
+1500 metres
+5000 metres
+10000 metres
+110 metres hurdles
+400 metres hurdles
+4x100 metres relay
+4x400 metres relay
+Decathlon
+Heptathlon
+Pentathlon
+Modern pentathlon
+Triathlon
+Ironman World Championship|Ironman Hawaii|Kona
+Ironman 70.3
+Escape from Alcatraz
+Norseman
+Challenge Roth
+Aquathlon
+Duathlon
+Spartan Race
+Warrior Dash
+Color Run
+Turkey Trot
+Parkrun
+Relay race
+Sprint
+Hurdles
+Sack race
+Egg and spoon race
+Three legged race
+Wheelbarrow race
+Fun run
+Charity run
+Pancake race
+Cheese rolling|Coopers Hill cheese rolling
+Wife carrying
+Bog snorkelling
+World Gurning Championship
+Man versus Horse Marathon|Man v Horse
+Running of the bulls
+Calcio storico
+Palio di Siena
+Haxey Hood
+Ba game
+Shrovetide football
+Hurling
+All-Ireland Final
+Gaelic football
+Kentucky Oaks
+Breeders Cup
+Breeders Cup Classic
+Pegasus World Cup
+Dubai World Cup
+Saudi Cup
+Japan Cup
+Arima Kinen
+Tenno Sho
+Prix de l'Arc de Triomphe|Arc de Triomphe|Arc
+Epsom Derby|The Derby
+Epsom Oaks
+St Leger
+2000 Guineas
+1000 Guineas
+Cheltenham Festival|Cheltenham
+Cheltenham Gold Cup
+Champion Hurdle
+Queen Mother Champion Chase
+King George VI Chase
+King George VI and Queen Elizabeth Stakes
+Eclipse Stakes
+Sussex Stakes
+Juddmonte International
+Champion Stakes
+Ascot Gold Cup
+Glorious Goodwood|Goodwood
+Irish Derby
+Irish Grand National
+Scottish Grand National
+Welsh Grand National
+Aintree
+Cox Plate
+Caulfield Cup
+Golden Slipper
+Everest|The Everest
+Hong Kong Cup
+Hong Kong Derby
+Travers Stakes
+Santa Anita Handicap
+Haskell
+Hambletonian
+Little Brown Jug
+Prix d'Amerique
+Iroquois Steeplechase
+Maryland Hunt Cup
+Grand Steeple-Chase de Paris
+Velka Pardubicka
+Barrel racing
+Chuckwagon races
+Calgary Stampede
+National Finals Rodeo
+Camel racing
+Ostrich racing
+Pig racing
+Greyhound racing
+English Greyhound Derby
+Dog sled racing|sled dog racing
+Yukon Quest
+Finnmarksløpet
+Pigeon racing
+Snail racing
+Formula One|Formula 1|F1
+Grand Prix
+British Grand Prix|Silverstone
+Italian Grand Prix|Monza
+Belgian Grand Prix|Spa
+Japanese Grand Prix|Suzuka
+Australian Grand Prix
+Canadian Grand Prix
+United States Grand Prix
+Mexican Grand Prix
+Brazilian Grand Prix|Interlagos
+Abu Dhabi Grand Prix
+Singapore Grand Prix
+Las Vegas Grand Prix
+Miami Grand Prix
+Bahrain Grand Prix
+Saudi Arabian Grand Prix
+Spanish Grand Prix
+Hungarian Grand Prix
+Dutch Grand Prix|Zandvoort
+Austrian Grand Prix
+Azerbaijan Grand Prix
+Qatar Grand Prix
+Chinese Grand Prix
+German Grand Prix
+French Grand Prix
+Macau Grand Prix
+24 Hours of Le Mans
+Rolex 24 at Daytona|24 Hours of Daytona
+12 Hours of Sebring|Sebring
+Nurburgring 24 Hours
+Spa 24 Hours
+Bathurst 1000|Bathurst
+Petit Le Mans
+Mille Miglia
+Targa Florio
+Carrera Panamericana
+Pikes Peak International Hill Climb|Pikes Peak
+Goodwood Festival of Speed
+Monte Carlo Rally
+Safari Rally
+Rally Finland
+Rally Sweden
+Acropolis Rally
+World Rally Championship|WRC
+Paris-Dakar|Paris Dakar Rally
+Gumball 3000
+Cannonball Run
+Peking to Paris
+Mint 400
+Baja 500
+King of the Hammers
+Indianapolis 500
+Brickyard 400
+Talladega
+Bristol
+Southern 500
+NASCAR Cup Series|NASCAR
+NASCAR All-Star Race
+Chili Bowl Nationals
+Knoxville Nationals
+Long Beach Grand Prix
+Formula E
+IndyCar
+MotoGP
+Superbike World Championship|World Superbike
+Motocross
+Supercross
+Motocross des Nations
+Daytona 200
+Erzberg Rodeo
+Speedway Grand Prix
+Drag racing
+US Nationals|NHRA US Nationals
+Bonneville Speed Week
+Soap box derby|soapbox derby
+All-American Soap Box Derby
+Red Bull Soapbox Race
+Pinewood Derby
+Red Bull Air Race
+Gordon Bennett Cup
+Hot air balloon race
+Albuquerque Balloon Fiesta
+Giro d'Italia|Giro
+Vuelta a Espana
+Milan-San Remo|Milan San Remo
+Tour of Flanders
+Liege-Bastogne-Liege
+Il Lombardia|Tour of Lombardy
+Paris-Nice
+Tirreno-Adriatico
+Criterium du Dauphine
+Tour de Suisse
+Tour Down Under
+Amstel Gold Race
+Fleche Wallonne
+Strade Bianche
+Gent-Wevelgem
+UCI Road World Championships|cycling world championships
+Race Across America|RAAM
+Tour Divide
+Unbound Gravel
+Cape Epic
+Tour de France Femmes
+Keirin
+Six Day Racing|six-day race
+BMX
+Red Bull Rampage
+Mountain bike world cup
+Cyclocross
+US Open tennis
+Australian Open tennis
+Roland Garros
+Indian Wells
+Miami Open
+Madrid Open
+Italian Open|Rome Masters
+Cincinnati Open
+Canadian Open
+Shanghai Masters
+Paris Masters
+ATP Finals
+WTA Finals
+Davis Cup
+Billie Jean King Cup|Fed Cup
+Laver Cup
+Queen's Club Championships|Queens
+Hopman Cup
+United Cup
+Olympic tennis
+Golden Slam
+Grand Slam
+Calendar Grand Slam
+Battle of the Sexes
+US Open golf
+The Open Championship|British Open
+PGA Championship
+Players Championship
+Solheim Cup
+Presidents Cup
+Walker Cup
+Tour Championship
+FedEx Cup
+Memorial Tournament
+Arnold Palmer Invitational
+Phoenix Open|WM Phoenix Open
+AT&T Pebble Beach Pro-Am
+Genesis Invitational
+US Womens Open
+Womens British Open
+Evian Championship
+Chevron Championship
+NFL Draft
+Pro Bowl
+Army Navy Game
+Iron Bowl
+Red River Showdown
+The Game
+Michigan vs Ohio State
+Orange Bowl
+Sugar Bowl
+Cotton Bowl
+Fiesta Bowl
+Peach Bowl
+College Football Playoff
+National Championship Game
+Heisman Trophy
+Grey Cup
+NBA All-Star Game
+Slam Dunk Contest
+NBA Draft
+WNBA Finals
+Final Four
+NIT
+Elite Eight
+Sweet Sixteen
+EuroLeague Final Four
+FIBA World Cup|Basketball World Cup
+EuroBasket
+World Baseball Classic
+College World Series
+Field of Dreams game
+Opening Day
+Japan Series
+Koshien
+Caribbean Series
+MLB All-Star Game
+Stanley Cup Final
+Winter Classic
+Frozen Four
+World Juniors
+Ice Hockey World Championships
+Olympic hockey
+Spengler Cup
+Memorial Cup
+Rugby League World Cup
+State of Origin
+Super Rugby
+Rugby Championship
+British and Irish Lions tour|Lions tour
+Bledisloe Cup
+Calcutta Cup
+Heineken Champions Cup|Heineken Cup
+Premiership final
+Super League Grand Final
+Challenge Cup
+NRL Grand Final
+AFL Grand Final
+Sevens
+Hong Kong Sevens
+Twenty20 World Cup|T20 World Cup
+Indian Premier League|IPL
+The Hundred
+Big Bash
+County Championship
+Test match
+Boxing Day Test
+Lord's Test
+World Test Championship
+Champions Trophy
+Ranji Trophy
+Varsity Match
+Henley Royal Regatta
+Head of the Charles
+Oxford and Cambridge Boat Race
+World Rowing Championships
+Diamond Sculls
+America's Cup
+Sydney to Hobart|Sydney Hobart Yacht Race
+Fastnet Race
+Vendee Globe
+Volvo Ocean Race|The Ocean Race
+Whitbread Round the World Race
+Route du Rhum
+Transpac
+Newport Bermuda Race
+Clipper Round the World Race
+SailGP
+Cowes Week
+Dragon boat race
+Dragon Boat Festival
+Kayak cross
+Channel swim
+English Channel swim
+Manhattan Island Marathon Swim
+Rottnest Channel Swim
+Swim the Ocean's Seven|Oceans Seven
+Great Swim
+Ice swimming
+World Aquatics Championships
+Pan Pacific Championships
+Tour de Ski
+Vasaloppet
+Birkebeinerrennet
+American Birkebeiner|Birkie
+Engadin Skimarathon
+Hahnenkamm|Hahnenkamm race
+Lauberhorn
+Streif
+Alpine World Ski Championships
+Ski World Cup
+Four Hills Tournament
+Holmenkollen
+Biathlon World Cup
+Winter X Games
+Red Bull Crashed Ice
+Elfstedentocht
+Cresta Run
+Bobsleigh
+Luge
+Skeleton
+Speed skating
+Short track
+World Figure Skating Championships
+Grand Prix of Figure Skating
+Wimbledon final
+Fight of the Century
+Thrilla in Manila
+Rumble in the Jungle
+UFC
+UFC 1
+Royal Rumble
+SummerSlam
+Survivor Series
+King of the Ring
+Golden Gloves
+Olympic boxing
+World Series of Poker
+Chess Olympiad
+World Chess Championship
+Candidates Tournament
+Rubik's Cube World Championship
+Nathan's Hot Dog Eating Contest|hot dog eating contest
+League of Legends World Championship|Worlds
+The International
+Evo
+Fortnite World Cup
+World Darts Championship
+Premier League Darts
+World Snooker Championship
+The Crucible
+UK Championship
+Masters snooker
+Mosconi Cup
+World Series of Darts
+World Bowls
+PBA Tour
+US Open bowling
+Kabaddi World Cup
+Pro Kabaddi
+Sumo tournament|basho
+Hatsu Basho
+Grand Sumo
+Naadam
+Buzkashi
+Tour de Bretagne
+Race of Champions
+Goodwood Revival
+Mount Washington Road Race
+Pikes Peak Ascent
+Empire State Building Run-Up
+Tower running
+Polo
+Royal Windsor Polo
+Badminton Horse Trials
+Burghley Horse Trials
+Kentucky Three-Day Event
+Olympic equestrian
+Show jumping
+Dressage
+Westminster Dog Show
+Crufts
+Great Balloon Race
+Red Bull Cliff Diving
+Pipeline Masters
+Eddie Aikau
+World Surf League
+Mavericks
+Vans Triple Crown
+Lumberjack World Championships
+Strongest Man|World's Strongest Man
+Arnold Classic
+Mr Olympia
+CrossFit Games
+Ninja Warrior
+Olympic trials
+Grand Slam of Darts
+World Matchplay
+Ice Hockey World Cup
+NBA Playoffs
+NFL Playoffs
+Wild Card Weekend
+Divisional round
+Conference Championship
+AFC Championship
+NFC Championship
+ALCS
+NLCS
+Bowl game
+Thanksgiving Day game
+Monday Night Football
+Masters|The Masters|Masters Tournament
+Wimbledon|Wimbledon Championships
+Iditarod|Iditarod Trail Sled Dog Race

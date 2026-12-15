@@ -153,6 +153,674 @@ beluga sturgeon
 giant manta
 
 [add]
+Blue whale
+Eden's whale
+Antarctic minke whale
+Common minke whale
+Arnoux's beaked whale
+Southern bottlenose whale
+Longman's beaked whale
+Blainville's beaked whale
+Sowerby's beaked whale
+Stejneger's beaked whale
+Hector's beaked whale
+True's beaked whale
+Gervais' beaked whale
+Shepherd's beaked whale
+Strap toothed whale
+Spade toothed whale
+Ginkgo toothed beaked whale
+Orca
+Risso's dolphin|rissos dolphin
+Walruses
+Sumatran elephant
+Bornean elephant
+Sri Lankan elephant
+Indian elephant
+Woolly mammoth
+Pygmy mammoth
+Sumatran rhino
+Hippopotamus
+Common hippo
+Northern giraffe
+Southern giraffe
+Rothschild's giraffe
+Musk ox|muskox
+Banteng
+Gayal|mithun
+Kouprey
+Zebu
+Brahman cattle
+Highland cow|highland cattle
+Longhorn|texas longhorn
+Watusi|ankole watusi
+Hereford
+Angus
+Charolais
+Belgian Blue
+Wagyu
+Domestic yak
+Arabian camel
+Wild bactrian camel
+Shire horse
+Moose bull
+Alaska moose
+Kodiak bear
+Brown bear
+Alaskan brown bear
+Water buffalo bull
+Indian gharial
+American alligator
+Reticulated python
+Galapagos tortoise
+Great white shark|great white
+Whale sharks
+Bull shark
+Greenland sleeper shark
+Smooth hammerhead
+Oceanic whitetip shark
+Longfin mako
+Dusky shark
+Common thresher shark
+Bigeye thresher
+Smalltooth sawfish
+Reef manta ray
+Giant devil ray
+Giant guitarfish
+Ocean sunfish
+Pacific bluefin tuna
+Southern bluefin tuna
+Atlantic blue marlin
+Striped marlin
+Mekong giant catfish
+Oarfish
+Giant squid architeuthis
+Tyrannosaurus rex|tyrannosaurus
+Brachiosaurus altithorax
+Argentinosaurus huinculensis
+Bruhathkayosaurus
+Maraapunisaurus
+Amphicoelias
+Diplodocus carnegii
+Apatosaurus louisae
+Brontosaurus excelsus
+Camarasaurus supremus
+Europasaurus
+Ampelosaurus
+Rapetosaurus
+Isisaurus
+Jainosaurus
+Antarctosaurus
+Argyrosaurus
+Notocolossus
+Andesaurus
+Epachthosaurus
+Malawisaurus
+Nemegtosaurus
+Opisthocoelicaudia
+Euhelopus
+Omeisaurus
+Xinjiangtitan
+Qijianglong
+Chuanjiesaurus
+Klamelisaurus
+Bellusaurus
+Datousaurus
+Jobaria
+Atlasaurus
+Vulcanodon
+Barapasaurus
+Kotasaurus
+Isanosaurus
+Lessemsaurus
+Antetonitrus
+Melanorosaurus
+Riojasaurus
+Lufengosaurus
+Massospondylus
+Yunnanosaurus
+Haplocanthosaurus
+Dystylosaurus
+Ultrasaurus
+Ultrasauros
+Brachytrachelopan
+Suuwassea
+Kaatedocus
+Galeamopus
+Tornieria
+Australodocus
+Leinkupal
+Dicraeosaurus hansemanni
+Rebbachisaurus
+Limaysaurus
+Demandasaurus
+Tehuelchesaurus
+Chubutisaurus
+Ligabuesaurus
+Sauroposeidon proteles
+Paluxysaurus
+Cedarosaurus
+Venenosaurus
+Abydosaurus
+Brontomerus
+Mierasaurus
+Moabosaurus
+Wintonotitan
+Diamantinasaurus
+Savannasaurus
+Australotitan
+Austrosaurus
+Rhoetosaurus
+Lusotitan
+Galvesaurus
+Aragosaurus
+Tastavinsaurus
+Losillasaurus
+Pelorosaurus
+Xenoposeidon
+Ornithopsis
+Mansourasaurus
+Aegyptosaurus
+Karongasaurus
+Shingopana
+Rukwatitan
+Mnyamawamtuka
+Elaltitan
+Bonitasaura
+Mendozasaurus
+Muyelensaurus
+Rinconsaurus
+Overosaurus
+Neuquensaurus
+Rocasaurus
+Bonatitan
+Aeolosaurus
+Gondwanatitan
+Maxakalisaurus
+Uberabatitan
+Trigonosaurus
+Baurutitan
+Austroposeidon
+Tapuiasaurus
+Sarmientosaurus
+Dreadnoughtus schrani
+Ninjatitan
+Bajadasaurus
+Lingwulong
+Mamenchisaurus sinocanadorum
+Huanghetitan
+Daxiatitan
+Dongbeititan
+Ruyangosaurus
+Fusuisaurus
+Liubangosaurus
+Yongjinglong
+Gobititan
+Borealosaurus
+Phuwiangosaurus
+Tangvayosaurus
+Carcharodontosaurus saharicus
+Giganotosaurus carolinii
+Mapusaurus roseae
+Tyrannotitan chubutensis
+Meraxes
+Sauroniops
+Shaochilong
+Concavenator
+Eocarcharia
+Veterupristisaurus
+Siamraptor
+Saurophaganax
+Allosaurus fragilis
+Epanterias
+Torvosaurus tanneri
+Afrovenator
+Eustreptospondylus
+Dubreuillosaurus
+Duriavenator
+Magnosaurus
+Piatnitzkysaurus
+Condorraptor
+Marshosaurus
+Sinraptor
+Yangchuanosaurus
+Metriacanthosaurus
+Neovenator
+Australovenator
+Aerosteon
+Orkoraptor
+Murusraptor
+Rapator
+Chilantaisaurus
+Siats
+Spinosaurus aegyptiacus
+Irritator
+Oxalaia
+Ichthyovenator
+Sigilmassasaurus
+Ceratosuchops
+Riparovenator
+Vallibonavenatrix
+Iberospinus
+Baryonyx walkeri
+Suchomimus tenerensis
+Cristatusaurus
+Abelisaurus
+Pycnonemosaurus
+Ekrixinatosaurus
+Skorpiovenator
+Aucasaurus
+Rugops
+Rajasaurus
+Indosaurus
+Indosuchus
+Arcovenator
+Kryptops
+Xenotarsosaurus
+Ilokelesia
+Majungatholus
+Genyodectes
+Elaphrosaurus
+Berberosaurus
+Dilophosaurus wetherilli
+Sinosaurus
+Zupaysaurus
+Ceratosaurus nasicornis
+Tarbosaurus bataar
+Zhuchengtyrannus
+Lythronax
+Teratophoneus
+Bistahieversor
+Thanatotheristes
+Daspletosaurus torosus
+Nanuqsaurus
+Qianzhousaurus
+Alioramus
+Appalachiosaurus
+Dryptosaurus
+Eotyrannus
+Xiongguanlong
+Timurlengia
+Albertosaurus sarcophagus
+Gorgosaurus libratus
+Tyrannosaurids
+Therizinosaurus cheloniformis
+Segnosaurus
+Nothronychus
+Suzhousaurus
+Nanshiungosaurus
+Deinocheirus mirificus
+Gigantoraptor erlianensis
+Anzu
+Beishanlong
+Utahraptor ostrommaysi
+Achillobator
+Dakotaraptor
+Austroraptor
+Megalosaurus bucklandii
+Edmontosaurus annectens
+Edmontosaurus regalis
+Anatotitan
+Shantungosaurus giganteus
+Zhuchengosaurus
+Magnapaulia
+Lambeosaurus lambei
+Hypacrosaurus
+Olorotitan
+Charonosaurus
+Tsintaosaurus
+Amurosaurus
+Sahaliyania
+Velafrons
+Parasaurolophus walkeri
+Corythosaurus casuarius
+Brachylophosaurus
+Gryposaurus
+Kritosaurus
+Prosaurolophus
+Maiasaura peeblesorum
+Probrachylophosaurus
+Acristavus
+Augustynolophus
+Kerberosaurus
+Kundurosaurus
+Wulagasaurus
+Gilmoreosaurus
+Bactrosaurus
+Tanius
+Telmatosaurus
+Eolambia
+Protohadros
+Probactrosaurus
+Altirhinus
+Lurdusaurus
+Iguanodon bernissartensis
+Mantellisaurus
+Barilium
+Hypselospinus
+Camptosaurus
+Uteodon
+Theiophytalia
+Muttaburrasaurus langdoni
+Tenontosaurus tilletti
+Triceratops horridus
+Triceratops prorsus
+Torosaurus latus
+Titanoceratops
+Eotriceratops
+Ojoceratops
+Nedoceratops
+Regaliceratops
+Anchiceratops
+Arrhinoceratops
+Coahuilaceratops
+Agujaceratops
+Utahceratops
+Vagaceratops
+Mojoceratops
+Spiclypeus
+Medusaceratops
+Wendiceratops
+Xenoceratops
+Diabloceratops
+Machairoceratops
+Nasutoceratops
+Avaceratops
+Achelousaurus
+Albertaceratops
+Rubeosaurus
+Styracosaurus albertensis
+Coronosaurus
+Centrosaurus apertus
+Pachyrhinosaurus canadensis
+Stegosaurus stenops
+Hesperosaurus
+Dacentrurus
+Miragaia
+Loricatosaurus
+Lexovisaurus
+Tuojiangosaurus
+Chungkingosaurus
+Chialingosaurus
+Wuerhosaurus
+Gigantspinosaurus
+Huayangosaurus
+Paranthodon
+Ankylosaurus magniventris
+Tarchia
+Saichania
+Talarurus
+Pinacosaurus
+Zuul crurivastator
+Scolosaurus
+Anodontosaurus
+Dyoplosaurus
+Nodocephalosaurus
+Ziapelta
+Akainacephalus
+Shamosaurus
+Crichtonpelta
+Cedarpelta
+Gobisaurus
+Zhongyuansaurus
+Sauropelta edwardsorum
+Panoplosaurus
+Denversaurus
+Pawpawsaurus
+Silvisaurus
+Niobrarasaurus
+Hungarosaurus
+Europelta
+Peloroplites
+Tatankacephalus
+Hylaeosaurus
+Pachycephalosaurus wyomingensis
+Pteranodon longiceps
+Quetzalcoatlus northropi
+Arambourgiania
+Cryodrakon
+Albertonectes
+Thalassomedon
+Styxosaurus
+Hydrotherosaurus
+Futabasaurus
+Mauisaurus
+Aristonectes
+Morturneria
+Kaiwhekea
+Liopleurodon ferox
+Kronosaurus queenslandicus
+Brachauchenius
+Megacephalosaurus
+Polycotylus
+Rhomaleosaurus
+Cryptoclidus
+Muraenosaurus
+Himalayasaurus
+Ichthyotitan
+Temnodontosaurus
+Excalibosaurus
+Eurhinosaurus
+Ophthalmosaurus
+Platypterygius
+Cymbospondylus
+Mosasaurus hoffmannii
+Hainosaurus
+Prognathodon
+Plotosaurus
+Platecarpus
+Globidens
+Thalassotitan
+Dakosaurus
+Machimosaurus
+Steneosaurus
+Rhamphosuchus
+Gryposuchus
+Mourasuchus
+Euthecodon
+Crocodylus thorbjarnarsoni
+Voay
+Crocodylus anthropophagus
+Kaprosuchus
+Laganosuchus
+Aegisuchus
+Postosuchus
+Saurosuchus
+Fasolasuchus
+Prestosuchus
+Erythrosuchus
+Smilosuchus
+Redondasaurus
+Rutiodon
+Mystriosuchus
+Desmatosuchus
+Lisowicia
+Placerias
+Anteosaurus
+Cotylorhynchus
+Prionosuchus
+Mastodonsaurus
+Koolasuchus
+Gigantophis
+Purussaurus brasiliensis
+Megalochelys
+Carbonemys
+Protostega
+Varanus priscus
+Livyatan melvillei
+Megalodon shark|otodus megalodon
+Otodus
+Cretoxyrhina
+Ptychodus
+Squalicorax
+Parotodus
+Carcharocles angustidens
+Cretodus
+Leedsichthys problematicus
+Titanichthys
+Bonnerichthys
+Mawsonia
+Hyneria
+Rhizodus
+Onchopristis
+Edestus
+Basilosaurus cetoides
+Cetotherium
+Perucetus
+Zygorhiza
+Brygmophyseter
+Zygophyseter
+Acrophyseter
+Llanocetus
+Eobalaenoptera
+Hydrodamalis
+Elephant bird|aepyornis
+Vorombe
+Dromornis
+Deinotherium giganteum
+Palaeoloxodon namadicus
+Mammut
+Mammuthus
+Cuvieronius
+Stegomastodon
+Anancus
+Amebelodon
+Barytherium
+Phiomia
+Woolly rhinoceros
+Elasmotherium sibiricum
+Paraceratherium transouralicum
+Juxia
+Urtinotherium
+Embolotherium
+Chalicotherium
+Moropus
+Ancylotherium
+Lestodon
+Megalonyx
+Mylodon
+Glossotherium
+Paramylodon
+Panochthus
+Mixotoxodon
+Trigodon
+Pyrotherium
+Astrapotherium
+Diprotodon optatum
+Zygomaturus
+Palorchestes
+Megistotherium
+Sarkastodon
+Hyaenodon gigas
+Simbakubwa
+Arctotherium
+Arctodus simus
+Cervalces|stag moose
+Bison antiquus
+Pelorovis
+Giant buffalo
+Josephoartigasia monesi
+Hippopotamus gorgops
+Hippopotamus antiquus
+Camelops
+Titanotylopus
+Sivatherium giganteum
+Toxodon platensis
+Macrauchenia patachonica
+Mokele mbembe
+Jormungandr
+Fafnir
+Shelob
+Ancalagon
+Glaurung
+Hungarian Horntail
+Fluffy
+Kong
+King Ghidorah
+Gamera
+Anguirus
+Destoroyah
+Biollante
+Megalon
+Hedorah
+Gigan
+Space Godzilla
+Shin Godzilla
+Cloverfield monster
+Pacific Rim kaiju
+Knifehead
+Otachi
+Leatherback kaiju
+Slattern
+Skull crawler
+Rhedosaurus
+Ymir
+Tremors graboid|graboid
+Sarlacc
+Rancor
+Bantha
+Sando aqua monster
+Exogorth
+Reek
+Acklay
+Opee sea killer
+Zillo beast
+Thanator
+Toruk
+Ikran
+Tulkun
+Palulukan
+Hammerhead titanothere
+Sharptooth
+Grandpa Longneck
+Totoro
+Catbus
+Moby Dick
+Monstro
+Bruce the shark
+Free Willy
+Keiko
+Shamu
+Tilikum
+Babar
+Horton
+Manny the mammoth|manny
+Ellie
+Rudy
+Appa
+Falkor
+Luck dragon
+Elliott
+Pete's dragon
+Haku
+Drogon
+Rhaegal
+Viserion
+Balerion
+Vhagar
+Caraxes
+Sunfyre
+Meleys
+Syrax
+Bahamut
+Ziz
+Simurgh
+Garuda
+Tarasque
+Lambton worm
+Basilisk
+Hydra of Lerna
+Scylla
+Charybdis
+Cetus
+Typhon
+Ladon
+Fenrir
+Ogopogo
+Champ
+Bessie lake monster
+Mothra larva
+Jabberwock
 pteranodon|pterodactyl|pterosaur|pterosaurs
 manatee|sea cow
 Indominus rex|indominus

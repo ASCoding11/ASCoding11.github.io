@@ -149,6 +149,173 @@ coton de tulear
 entlebucher mountain dog
 
 [add]
+abyssinian sand terrier
+adirondack pointing dog
+albanian mountain dog
+albanian wolfdog
+anatolian greyhound
+appalachian sighthound
+argentine pila
+argentine polar dog
+ariege pointer
+ariegeois
+artesien normand
+artois hound
+assyrian mastiff
+auvergne shepherd
+awa ken
+bajan toy terrier
+basset artesien normand
+basset dartois
+berger de crau
+berner niederlaufhund
+black norrlandshund
+black slovakian shepherd
+bohemian spotted dog
+borneo dog
+brazilian bull mastiff
+briquet de provence
+briquet griffon vendeen
+bruno jura hound
+bulgarian hound
+bulgarian scenthound
+burgos pointer
+ca me mallorqui
+ca rater mallorqui
+cantabrian water dog
+cao de gado transmontano
+cao do barrocal algarvio
+capheaton terrier
+carea castellano manchego
+chilean dogo
+chuandong hound
+circassian orloff wolfhound
+colima dog
+colombian fino hound
+cordoba fighting dog
+cyprus poodle
+czech mountain dog
+daito inu
+ecuadorian hairless dog
+egyptian hairless dog
+estonian hound
+friesian windhund
+gascon saintongeois
+glenwherry collie
+grand basset griffon vendeen
+grand fauve de bretagne
+grand gascon saintongeois
+grand griffon vendeen
+grecian greyhound
+greek harehound
+griffon bleu de gascogne
+griffon nivernais
+guatemalan dogo
+gran mastin de borinquen
+hallefors elkhound
+halden hound
+illyrian dog
+istrian coarse haired hound
+istrian shorthaired hound
+iwate inu
+juan fernandez sheepdog
+karadeniz shepherd dog
+kazakh tazy
+kentucky shell heap dog
+kawakami inu
+konigsberger paukenhund
+korean mastiff
+kurdistan greyhound
+laconian
+laconian hound
+laizhou hong
+latvian hound
+liangshan dog
+lithuanian hound
+lucernese hound
+lyme mastiff
+magyar agar
+mantiqueira shepherd
+marquesan dog
+mexican lapdog
+molossus of epirus
+moscow water dog
+norman hound
+normand poitevin
+north country beagle
+paisley terrier
+pampas deerhound
+pastor garafiano
+pastore della lessinia e del lagorai
+patagonian bearded greyhound
+patagonian sheepdog
+perdigueiro galego
+perro pampa argentino
+petit basset griffon vendeen
+petit bleu de gascogne
+petit gascon saintongeois
+philippine forest dog
+philippines islands dog
+piccolo segugio dellappennino
+podenco palmero
+podenco valenciano
+podengo galego
+poitevin
+polish hunting spaniel
+polynesian dog
+pont audemer spaniel
+posavac hound
+prague ratter
+ratonero murciano
+ratonero palmero
+ratonero valenciano
+rize koyun
+romanian raven shepherd dog
+rothbury terrier
+russo european laika
+saint usuge spaniel
+sarabi dog
+savoy sheepdog
+schwyz hound
+schweizer laufhund
+segugio dellappennino
+segugio maremmano
+serbian sheep dog
+serbian tricolour hound
+serbian yellow hound
+sila shepherd
+slovak rough haired pointer
+small me imurje dog
+south african mastiff
+sparta sheepdog
+spino siciliano
+st domingo dog
+st hubert jura hound
+svensk vit alghund
+tatra hound
+terceira mastiff
+transcaucasian mountain dog
+turkmen alabai
+tuvinskaya ovcharka
+tweed water spaniel
+ukrainian sheepdog
+villano de las encartaciones
+villanuco de las encartaciones
+west country harrier
+west greenland dog
+westfal terrier
+wurttemberg pointer
+yakushima inu
+zanzibar greyhound
+zlatiborski ovcar
+cesky fousek
+cesky wire haired pointing griffon
+gonczy polski
+tonya finosu
+sanshu
+taimyr
+barbado da terceira
+burmese spitz dog
 # Place-named breeds the filter's word list misses.
 anatolian shepherd
 kangal shepherd dog

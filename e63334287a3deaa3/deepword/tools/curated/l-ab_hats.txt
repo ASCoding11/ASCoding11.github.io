@@ -190,6 +190,218 @@ calash
 kufi
 
 [add]
+# plural spellings that belong to the singular answer
+topee
+cavalry hat
+kossuth hat
+igbo red cap|okpu
+yoruba fila
+hausa cap
+somali koofiyad|koofiyad
+ottoman turban
+kurdish turban|kurdish jamadani
+janissary hat|bork
+lambskin hat
+sheepskin hat
+chinchilla hat
+sable hat
+fur beret
+ashanti crown
+moroccan fez
+egyptian tarboosh
+sombrero de paja
+volteao
+sombrero de jipijapa
+ladjogahpir
+borsalino
+bigouden coiffe
+irish walking hat
+bulgarian kalpak
+paeraengi
+jeonrip
+torioigasa
+bukharan kippah
+epanokamelavkion
+shaker bonnet
+flight attendant hat|stewardess hat
+milkman hat
+gondolier hat
+square cap
+breton fisherman cap
+commodore cap
+straw fedora
+straw cowboy hat
+stingy brim
+short brim fedora
+hair turban
+towel turban
+peaked hat
+brimmed hat
+round hat
+tall pointed hat
+woven hat
+palm leaf hat
+coconut hat
+banana leaf hat
+pandan hat
+seagrass hat
+wheat straw hat
+cardboard crown
+foil crown
+party crown
+birthday crown
+prom crown
+homecoming crown
+pageant crown
+miss universe crown
+triple crown tiara
+iron crown
+golden crown
+crown of laurels
+holly wreath
+headwreath
+feather headband
+peacock feather hat
+ostrich feather hat
+swashbuckler hat
+buccaneer hat
+admiral bicorne
+napoleon bicorne
+general's cap
+marine cap
+security cap
+flat brim
+curved brim
+cuffed beanie
+docker beanie
+ear warmer|ear warmers
+red beret
+paper chef hat
+vaquero hat
+sinamay hat
+jipijapa hat
+feldmutze
+schirmmutze
+furazhka
+combination cover
+bonnet de police
+kevlar helmet
+pasgt helmet
+postman's cap
+bus driver cap
+sheriff hat
+lifeguard hat
+umpire cap
+butcher hat
+monk's hood
+clown hat
+ringmaster hat
+animal hat
+bear hat
+panda hat
+dinosaur hat
+unicorn hat
+shark hat
+frog hat
+cat ear beanie|cat ear hat
+admiral's hat
+havelock
+foreign legion cap
+waxed hat
+wool cap
+crochet hat
+blaze orange hat
+shearling hat
+gilgiti cap
+tabungaw
+taj
+dopa
+arakhchin
+tudung
+halo
+gibus
+statute cap
+muffin cap
+thrummed cap
+toorie
+hummel bonnet
+six panel
+watch beanie
+skullie
+rancher hat
+telescope crown
+pinch front
+teardrop fedora
+wide brim fedora
+communion veil
+bridal headpiece
+boxing headgear
+wrestling headgear
+headguard
+polo helmet
+bobsled helmet
+cricket helmet
+hurling helmet
+catcher's helmet
+kausia
+bashlyk
+coxcomb
+heart shaped headdress
+dormeuse
+pouf
+spoon bonnet
+capote
+cottage bonnet
+drawn bonnet
+chip hat
+merry widow hat
+bubble hat
+bandeau
+tricorn hat
+solar topee
+squatter hat
+stockman hat
+rabbit felt hat
+crushable hat
+packable hat
+travel hat
+hiking hat
+desert hat
+tropical hat
+tropical helmet
+cork helmet
+stockinette cap
+fleece hat
+fleece beanie
+thermal hat
+plaid hat
+tweed cap
+tweed hat
+corduroy cap
+denim cap
+leather cap
+leather beret
+wool beret
+felt beret
+velvet hat
+velvet beret
+silk turban
+lace cap
+mourning bonnet
+widow's cap
+pinner
+lappet
+cornet
+pudding cap|pudding hat
+padded cap
+toddler hat
+baby hat
+newborn hat
+christening bonnet
+sun bonnet baby
+court jester cap
+beer hat|drinking hat
+foam hat
 # ---- more spellings for answers the list already has
 baseball|ball cap|ballcap|baseball caps|base ball cap|sports cap|mlb cap|ball hat|curved brim cap|six panel cap
 cowboy|ten gallon hat|ten-gallon hat|10 gallon hat|cowgirl hat|western hat|cowboy hats|rodeo hat|cowboys hat
@@ -229,7 +441,7 @@ boater|skimmer|straw boater|boater hats|canotier|sennit hat|barbershop quartet h
 pork pie|pork pie hats|buster keaton hat|heisenberg hat
 cloche|cloche hats|flapper hat|bell hat|1920s hat
 ski mask|ski masks|balaklava|bally|face mask hat|baklava mask|shiesty|robber mask
-earmuffs|ear muffs|earmuff|ear muff|ear warmers|ear defenders
+earmuffs|ear muffs|earmuff|ear muff|ear defenders
 deerstalker|sherlock holmes hat|sherlock hat|deer stalker|detective deerstalker|fore and aft cap|sherlock holmes cap
 fascinator|fascinators|facinator|hatinator|cocktail fascinator
 ushanka|russian hat|ushanka hats|shapka|russian fur hat|soviet hat|shapka ushanka|chapka|russian winter hat|oushanka|treukh

@@ -34,3 +34,769 @@ Boucle
 Organza
 Chambray
 Chenille
+
+[add]
+# More fabrics, fibres and materials clothes are made from.
+Organic cotton
+Egyptian cotton
+Pima cotton|supima
+Sea Island cotton
+Combed cotton
+Brushed cotton
+Cotton lawn|lawn
+Cotton voile
+Cotton sateen|sateen
+Cotton drill|drill
+Cotton duck|duck canvas|duck cloth
+Cotton jersey
+Cotton twill
+Cotton pique|pique
+Cotton gauze|gauze
+Cheesecloth
+Cambric
+Percale
+Broadcloth
+Oxford cloth|oxford
+Pinpoint oxford
+End-on-end
+Madras
+Seersucker cotton
+Ripstop|ripstop nylon
+Ballistic nylon
+Cordura
+Nylon taffeta
+Tricot
+Raschel
+Polar fleece|polarfleece
+Microfleece
+Minky
+Plush
+Faux suede|microsuede|ultrasuede
+Faux leather|vegan leather|imitation leather|leatherette|pu leather
+Vinyl|pvc
+Patent leather
+Nubuck
+Lambskin
+Calfskin
+Cowhide
+Goatskin
+Pigskin
+Deerskin|buckskin
+Sheepskin
+Kidskin
+Ostrich leather
+Crocodile leather|crocodile skin
+Alligator leather|alligator skin
+Snakeskin|python skin
+Lizard skin
+Eel skin
+Stingray leather|shagreen
+Kangaroo leather
+Bison leather
+Elk leather
+Chamois
+Rawhide
+Full-grain leather|full grain leather
+Top-grain leather|top grain leather
+Bonded leather
+Distressed leather
+Mink|mink fur
+Fox fur
+Rabbit fur
+Sable|sable fur
+Chinchilla
+Ermine
+Beaver fur
+Raccoon fur
+Coyote fur
+Astrakhan|karakul|persian lamb
+Muskrat fur
+Lamb's wool|lambswool
+Shetland wool|shetland
+Lopi wool|icelandic wool
+Boiled wool
+Worsted|worsted wool
+Woollen
+Felted wool
+Virgin wool
+Recycled wool
+Loden
+Melton|melton wool
+Camel hair|camel
+Vicuna|vicuna wool
+Guanaco
+Llama wool|llama
+Yak wool|yak
+Qiviut|muskox wool
+Bison wool
+Cashmere wool
+Pashmina
+Shahtoosh
+Possum fur|possum merino
+Rabbit hair
+Horsehair
+Camel wool
+Silk charmeuse|charmeuse
+Silk crepe de chine|crepe de chine
+Habotai|china silk|pongee
+Dupioni|dupion silk|douppioni
+Shantung
+Raw silk|silk noil|noil
+Tussah silk|tussar|wild silk
+Mulberry silk
+Peace silk|ahimsa silk
+Spider silk
+Mikado
+Peau de soie
+Faille
+Grosgrain
+Ottoman
+Moire|moire silk
+Georgette
+Crepe back satin
+Duchess satin|duchesse satin
+Silk satin
+Silk velvet
+Crushed velvet
+Panne velvet
+Devore|burnout velvet|burnout
+Velveteen
+Moleskin
+Needlecord
+Baby cord
+Wide wale corduroy
+Plush velour
+Terry|terrycloth|towelling|toweling
+French terry
+Loopback
+Waffle knit|waffle
+Thermal
+Rib knit|ribbed knit|rib
+Interlock
+Ponte|ponte di roma|ponte roma
+Double knit
+Single jersey
+Pointelle
+Cable knit
+Fair Isle
+Argyle knit
+Aran knit
+Chunky knit
+Jacquard knit
+Intarsia
+Tubular knit
+Sweater knit
+Bouclé knit
+Mohair knit
+Fishnet
+Crochet
+Macrame
+Tatting
+Eyelet|broderie anglaise
+Embroidered fabric|embroidery
+Chantilly lace
+Alencon lace
+Guipure lace|guipure
+Venetian lace
+Battenburg lace
+Bobbin lace
+Needle lace
+Valenciennes lace
+Irish lace
+Lace trim
+Netting|net
+Bobbinet
+Illusion mesh|illusion tulle
+Power mesh|powernet
+Point d'esprit
+Marquisette
+Crinoline
+Buckram
+Interfacing
+Lining
+Canvas interlining
+Horsehair canvas
+Batting|wadding
+Quilted fabric|quilted
+Matelasse
+Cloque
+Seersucker stripe
+Plisse
+Crinkle cotton|crinkle
+Crushed silk
+Charmeuse satin
+Polyester satin
+Stretch satin
+Stretch denim
+Raw denim|selvedge denim|selvage denim
+Indigo denim
+Black denim
+White denim
+Acid-wash denim|acid wash
+Stone-washed denim|stonewash
+Chambray shirt fabric
+Dungaree
+Jean|jean fabric
+Hickory stripe
+Ticking
+Canvas cloth
+Sailcloth
+Oilskin|waxed cotton|waxed canvas
+Tarpaulin
+Rubber
+Neoprene rubber
+Silicone
+Polyurethane|pu
+Polypropylene
+Polyethylene
+Tyvek
+Kevlar fabric
+Nomex
+Dyneema
+Aramid
+Carbon fiber|carbon fibre
+Fiberglass
+Polyolefin
+Polylactic acid|pla fiber
+Polyester fleece
+Recycled polyester|rpet
+Econyl
+Microfibre
+Modacrylic
+Olefin
+Acetate
+Triacetate
+Viscose
+Lyocell
+Cupro|bemberg
+Rayon challis|challis
+Bamboo viscose|bamboo rayon
+Soy fabric|soy silk
+Milk fiber|milk fabric
+Seacell
+Pinatex|pineapple leather
+Pineapple fiber|pina
+Banana fiber|banana silk
+Abaca
+Ramie
+Nettle fabric|nettle
+Flax
+Hemp linen
+Jute fabric
+Sisal
+Coir
+Kapok
+Cork fabric
+Mushroom leather|mylo|mycelium leather
+Apple leather
+Cactus leather
+Grape leather
+Paper fabric|paper
+Tapa cloth|barkcloth|bark cloth
+Raffia
+Straw
+Palm leaves
+Grass skirts|grass
+Seagrass
+Lycra
+Elastane
+Elastic
+Stretch fabric
+Spandex blend
+Coolmax
+Dri-Fit|dri fit
+Climacool
+Polartec
+Thinsulate
+PrimaLoft
+Gore-Tex membrane
+eVent
+Windstopper
+Softshell
+Hardshell
+Taslan
+Supplex
+Tactel
+Sensil
+Lenzing Modal
+Repreve
+Outlast
+Schoeller
+Pertex
+Polartec Power Stretch
+Teflon-coated fabric
+Merino wool
+Down feathers|goose down|duck down
+Feathers
+Synthetic down
+Quilted nylon
+Puffer fabric
+Sherpa fleece
+Teddy fabric|teddy
+Faux sherpa
+Faux shearling
+Faux mink
+Faux snakeskin
+Metallic fabric|lame
+Lurex
+Sequin fabric
+Glitter fabric
+Beaded fabric|beads
+Paillettes
+Rhinestones
+Holographic fabric
+Mirror cloth|shisha embroidery
+Brocade silk
+Kinkhab
+Zari|zardozi
+Banarasi silk|benarasi
+Kanjeevaram silk|kanchipuram silk
+Mysore silk
+Muga silk
+Eri silk
+Tussar silk
+Chanderi
+Maheshwari
+Paithani
+Patola
+Ikat
+Bandhani|bandhej
+Leheriya
+Kalamkari
+Ajrakh
+Block print
+Khadi
+Mulmul
+Kota doria
+Jamdani
+Muslin cotton
+Dhaka muslin
+Batik
+Songket
+Ulos
+Tenun
+Kente
+Mudcloth|bogolan
+Kitenge|chitenge
+Ankara|african wax print|wax print
+Adire
+Aso oke
+Shweshwe
+Kanga|khanga
+Kikoi
+Barkcloth Uganda
+Kuba cloth
+Ndop
+Tartan|plaid
+Harris Tweed
+Donegal tweed
+Herringbone
+Houndstooth|hounds tooth
+Glen check|glen plaid|prince of wales check
+Pinstripe
+Chalk stripe
+Windowpane check
+Tattersall
+Buffalo check|buffalo plaid
+Gingham check
+Shepherd's check
+Birdseye
+Nailhead
+Sharkskin
+Hopsack
+Barathea
+Serge
+Whipcord
+Cavalry twill
+Covert cloth
+Venetian cloth
+Doeskin
+Moleskin cotton
+Bedford cord
+Crepon
+Crepe de laine
+Wool crepe
+Wool gabardine
+Wool flannel
+Cotton flannel
+Viyella
+Brushed flannel
+Plaid flannel
+Wool tweed
+Cheviot
+Saxony
+Fresco
+Tropical wool
+Super 100s wool|super 120s wool|super 150s
+Mohair blend
+Alpaca blend
+Wool blend
+Cotton blend
+Poly-cotton|polycotton|poly cotton
+Tri-blend|triblend
+Linen blend
+Silk blend
+Cashmere blend
+Rayon blend
+Nylon blend
+Organza silk
+Silk organza
+Gazar
+Zibeline
+Silk gazar
+Chiffon silk
+Silk chiffon
+Silk georgette
+Mousseline
+Voile cotton
+Batiste cotton
+Swiss dot|dotted swiss
+Organdy|organdie
+Tarlatan
+Leno
+Gauze cotton
+Double gauze
+Muslin gauze
+Cheesecloth gauze
+Aertex|cellular cotton
+Bird's-eye pique
+Polo pique
+Honeycomb
+Huckaback
+Dimity
+Lawn cotton
+Calico cotton
+Chintz cotton
+Cretonne
+Toile|toile de jouy
+Damask silk
+Brocatelle
+Lampas
+Velvet brocade
+Tapestry
+Gobelin
+Upholstery fabric
+Chenille yarn
+Bouclé wool
+Astrakhan cloth
+Faux astrakhan
+Teddy bear coat fabric
+Mohair coat fabric
+Melton coat fabric
+Duffel|duffle cloth
+Kersey
+Frieze
+Flannelette
+Brushed jersey
+Peached cotton
+Sueded cotton
+Brushed polyester
+Scuba|scuba knit
+Crepe knit
+Matte jersey
+Slinky knit
+Velour knit
+Stretch velvet
+Spacer mesh|spacer fabric
+Air mesh
+Athletic mesh
+Jersey mesh
+Bird's-eye mesh
+Hex mesh
+Tulle netting
+Illusion
+Lace mesh
+Stretch lace
+Raschel lace
+Leavers lace
+Elastic lace
+Embroidered tulle
+Embroidered organza
+Applique
+Patchwork
+Quilting cotton
+Corduroy velvet
+Pinwale
+Bedford
+Velvet ribbon
+Satin ribbon
+Grosgrain ribbon
+Webbing
+Velcro|hook and loop
+Thread
+Yarn
+Wool yarn
+Cotton yarn
+Embroidery floss
+Felt wool
+Acrylic felt
+Wool felt
+Fur felt
+Beaver felt
+Rabbit felt
+Panama straw
+Toquilla straw
+Paper straw
+Sinamay
+Parasisal
+Buntal
+Wheat straw
+Rattan
+Bamboo fabric
+Charcoal fabric
+Copper fabric
+Silver fabric
+Gold thread
+Silver thread
+Metallic thread
+Chainmail
+Plastic
+Rubber latex
+Natural rubber
+Spandex lycra
+Shapewear fabric
+Compression fabric
+Swimwear fabric|swimsuit fabric
+Chlorine-resistant fabric
+Bathing suit lycra
+UV fabric|upf fabric
+Mosquito net fabric
+Insect shield
+Flame-resistant fabric|fire resistant fabric
+Reflective fabric
+Hi-vis fabric
+Camouflage|camo
+Military twill
+Kevlar weave
+Tent fabric
+Parachute silk|parachute nylon
+Spinnaker
+Sailcloth canvas
+Pleather jacket fabric
+Faux croc
+Embossed leather
+Suede leather
+Split leather
+Napa leather|nappa
+Aniline leather
+Vegetable tanned leather
+Chrome tanned leather
+Saffiano leather|saffiano
+Pebbled leather
+Cordovan|shell cordovan
+Morocco leather|maroquin
+Russia leather
+Glove leather
+Mocha leather
+Peccary
+Yak leather
+Fish leather|fish skin
+Salmon leather
+Shark skin
+Seal skin|sealskin
+Reindeer hide
+Walrus hide
+Caribou hide
+Moose hide
+Elk hide
+Gator skin
+Chiffon velvet
+Velvet chiffon
+Crepe satin
+Satin crepe
+Hammered satin
+Silk dupioni
+Silk taffeta
+Polyester taffeta
+Faille silk
+Bengaline
+Poplin cotton
+Pongee silk
+Foulard
+Surah
+Pongé
+Madras plaid
+Liberty print|tana lawn
+Calico print
+Paisley
+Polka dot fabric
+Floral print
+Animal print|leopard print
+Zebra print
+Tie-dye|tie dye
+Shibori
+Indigo dye
+Ombre fabric
+Space dye
+Heather fabric|heathered
+Marled
+Slub cotton|slub
+Bouclé yarn
+Tweed yarn
+Cashmere silk
+Silk cashmere
+Wool silk
+Cotton silk
+Cotton linen
+Linen cotton
+Irish linen
+Belgian linen
+French linen
+Handkerchief linen
+Linen canvas
+Butcher linen
+Linen gauze
+Hemp canvas
+Hemp jersey
+Bamboo jersey
+Bamboo fleece
+Bamboo terry
+Modal jersey
+Tencel denim
+Lyocell twill
+Cupro satin
+Viscose crepe
+Rayon crepe
+Polyester crepe
+Polyester chiffon
+Polyester georgette
+Polyester organza
+Polyester voile
+Polyester mesh
+Polyester jersey
+Polyester twill
+Nylon mesh
+Nylon jersey
+Nylon spandex
+Nylon tulle
+Nylon fleece
+Acrylic knit
+Acrylic fleece
+Acrylic fur
+Wool jersey
+Merino jersey
+Cashmere jersey
+Silk jersey
+Cotton fleece
+Sweatshirt fleece
+Anti-pill fleece
+Berber fleece
+Coral fleece
+Flannel fleece
+Faux fur fleece
+Sateen stripe
+Jaconet
+Nainsook
+Longcloth
+Mull
+Organzine
+Grenadine
+Barege
+Bombazine
+Alpaca crepe
+Challis wool
+Delaine
+Merino crepe
+Albert cloth
+Zephyr
+Sicilienne
+Armure
+Matka silk
+Bhagalpuri silk
+Dupatta net
+Georgette crepe
+Crepe georgette
+Moss crepe
+Marocain
+Crepe chiffon
+Satin back crepe
+Canton crepe
+Flat crepe
+Seersucker plaid
+Velvet corduroy
+Plush velvet
+Mohair velvet
+Utrecht velvet
+Cisele velvet
+Genoa velvet
+Voided velvet
+Cut velvet
+Embossed velvet
+Hammered velvet
+Ice velvet
+Velboa
+Faux pony hair|pony hair
+Calf hair
+Cowhide hair-on
+Rabbit shearling
+Lamb shearling
+Toscana shearling
+Mongolian lamb fur|mongolian fur
+Tibetan lamb
+Curly lamb
+Alpaca fur
+Coney
+Lynx fur
+Wolf fur
+Marten fur
+Squirrel fur
+Opossum fur
+Nutria
+Otter fur
+Seal fur
+Bear fur
+Sheared mink
+Jersey knit cotton
+Supima jersey
+Slub jersey
+Burnout jersey
+Modal rib
+Bamboo rib
+Thermal waffle
+Brushed rib
+Ottoman rib
+Milano rib
+Punto di Roma
+Doubleface wool|double face wool
+Double cloth
+Reversible fabric
+Bonded fabric
+Laminated fabric
+Coated cotton
+Coated nylon
+Wax print cotton
+Rubberized cotton
+Mackintosh cloth|mackintosh
+Ventile
+Grenfell cloth
+Gannex
+Burberry gabardine
+Barbour waxed cotton
+Hessian
+Gunny
+Sackcloth
+Monk's cloth
+Aida cloth
+Osnaburg
+Homespun
+Linsey-woolsey
+Fustian
+Kersey wool
+Broadcloth wool
+Baize
+Swanskin
+Duffel coat wool
+Boiled merino
+Mongolian cashmere
+Baby alpaca
+Baby cashmere
+Royal alpaca
+Suri alpaca
+Kid mohair
+Angora rabbit
+Cashgora
+Camelid fiber
+Musk ox
+Dog hair yarn|chiengora
+Possum wool
+Silk floss

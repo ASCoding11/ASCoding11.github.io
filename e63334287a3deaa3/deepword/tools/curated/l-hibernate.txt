@@ -96,6 +96,512 @@ jumping mouse
 [deep]
 
 [add]
+woodchuck
+whistle pig
+himalayan brown bear
+syrian brown bear
+ussuri brown bear
+kermode bear
+spirit bear
+glacier bear
+cinnamon bear
+amur hedgehog
+long eared hedgehog
+daurian hedgehog
+southern white breasted hedgehog
+northern white breasted hedgehog
+four toed hedgehog
+african pygmy hedgehog
+hedgehog tenrec
+lesser hedgehog tenrec
+greater hedgehog tenrec
+furry eared dwarf lemur
+greater dwarf lemur
+mouse lemur
+gray mouse lemur
+yellow pine chipmunk
+alpine chipmunk
+uinta chipmunk
+colorado chipmunk
+cliff chipmunk
+lodgepole chipmunk
+red tailed chipmunk
+gray collared chipmunk
+hopi chipmunk
+merriams chipmunk
+sonoma chipmunk
+townsends chipmunk
+allens chipmunk
+ground squirrel
+franklins ground squirrel
+uinta ground squirrel
+wyoming ground squirrel
+pipers ground squirrel
+townsends ground squirrel
+spotted ground squirrel
+mexican ground squirrel
+rock squirrel
+california ground squirrel
+cascade golden mantled ground squirrel
+idaho ground squirrel
+washington ground squirrel
+merriams ground squirrel
+long tailed ground squirrel
+daurian ground squirrel
+speckled ground squirrel
+little ground squirrel
+red cheeked ground squirrel
+yellow ground squirrel
+alashan ground squirrel
+anatolian ground squirrel
+taurus ground squirrel
+spermophile
+black tailed prairie dog
+gunnisons prairie dog
+utah prairie dog
+mexican prairie dog
+bobak marmot
+steppe marmot
+tarbagan marmot
+mongolian marmot
+himalayan marmot
+long tailed marmot
+golden marmot
+menzbiers marmot
+gray marmot
+black capped marmot
+forest dormouse
+japanese dormouse
+desert dormouse
+mouse tailed dormouse
+african dormouse
+european dormouse
+pacific jumping mouse
+chinese jumping mouse
+southern birch mouse
+grey dwarf hamster
+pocket mouse
+great basin pocket mouse
+kangaroo mouse
+dark kangaroo mouse
+pale kangaroo mouse
+western pygmy possum
+little pygmy possum
+feathertail glider
+long beaked echidna
+japanese raccoon dog
+spotted skunk
+hooded skunk
+japanese badger
+asian badger
+hog badger
+myotis
+mouse eared bat
+greater mouse eared bat
+lesser mouse eared bat
+southeastern myotis
+eastern small footed bat
+western small footed myotis
+yuma myotis
+fringed myotis
+cave myotis
+keens myotis
+natterers bat
+bechsteins bat
+brandts bat
+whiskered bat
+pond bat
+mediterranean horseshoe bat
+mehelys horseshoe bat
+nathusius pipistrelle
+kuhls pipistrelle
+western pipistrelle
+canyon bat
+leislers bat
+lesser noctule
+serotine bat
+northern bat
+parti coloured bat
+barbastelle
+western barbastelle
+grey long eared bat
+silver haired bat
+evening bat
+pallid bat
+rafinesques big eared bat
+virginia big eared bat
+ozark big eared bat
+spotted bat
+eastern red bat
+red bat
+seminole bat
+mexican free tailed bat
+brazilian free tailed bat
+japanese pipistrelle
+greater tube nosed bat
+lesser short tailed bat
+new zealand long tailed bat
+gould's wattled bat|goulds wattled bat
+chocolate wattled bat
+lesser long eared bat
+eastern bent wing bat
+bent winged bat
+common bent wing bat
+schreibers bat
+little forest bat
+southern forest bat
+eastern false pipistrelle
+greater broad nosed bat
+western rattlesnake
+massasauga
+eastern massasauga
+pygmy rattlesnake
+sidewinder
+mojave rattlesnake
+great basin rattlesnake
+northern pacific rattlesnake
+cottonmouth
+water moccasin
+eastern rat snake
+gray rat snake
+fox snake
+eastern fox snake
+western fox snake
+pine snake
+racer
+black racer
+eastern racer
+coachwhip
+whipsnake
+striped whipsnake
+ribbon snake
+common garter snake
+eastern garter snake
+red sided garter snake
+plains garter snake
+checkered garter snake
+western terrestrial garter snake
+butlers garter snake
+brown snake
+dekays brown snake
+red bellied snake
+ringneck snake
+ring necked snake
+smooth green snake
+rough green snake
+western hognose snake
+eastern milk snake
+eastern kingsnake
+prairie kingsnake
+california kingsnake
+smooth snake
+aesculapian snake
+dice snake
+common european adder
+asp viper
+nose horned viper
+meadow viper
+four lined snake
+ladder snake
+montpellier snake
+mamushi
+japanese rat snake
+rubber boa
+sharp tailed snake
+night snake
+common kingsnake
+western ribbon snake
+queen snake
+mud snake
+worm snake
+three toed box turtle
+european pond turtle
+pond turtle
+western pond turtle
+mud turtle
+eastern mud turtle
+common musk turtle
+alligator snapping turtle
+common snapping turtle
+northern map turtle
+false map turtle
+ouachita map turtle
+yellow bellied slider
+cumberland slider
+river cooter
+eastern river cooter
+florida cooter
+bog turtle
+chicken turtle
+spiny softshell turtle
+smooth softshell turtle
+softshell turtle
+chinese softshell turtle
+reeves turtle
+horsfields tortoise
+marginated tortoise
+desert tortoise
+gopher tortoise
+mojave desert tortoise
+sonoran desert tortoise
+texas tortoise
+bolson tortoise
+sand lizard
+wall lizard
+common wall lizard
+green lizard
+european green lizard
+ocellated lizard
+sagebrush lizard
+side blotched lizard
+alligator lizard
+northern alligator lizard
+southern alligator lizard
+glass lizard
+eastern glass lizard
+common five lined skink
+broad headed skink
+prairie skink
+great plains skink
+western skink
+little brown skink
+ground skink
+shingleback
+shingleback lizard
+eastern bearded dragon
+collared lizard
+short horned lizard
+greater short horned lizard
+desert spiny lizard
+spiny lizard
+whiptail
+six lined racerunner
+eastern american toad
+fowlers toad
+woodhouses toad
+great plains toad
+western toad
+boreal toad
+canadian toad
+european toad
+green toad
+european green toad
+spadefoot toad
+eastern spadefoot
+plains spadefoot
+couchs spadefoot
+great basin spadefoot
+midwife toad
+fire bellied toad
+yellow bellied toad
+oriental fire bellied toad
+european common frog
+moor frog
+agile frog
+edible frog
+pool frog
+marsh frog
+southern leopard frog
+plains leopard frog
+pickerel frog
+mink frog
+carpenter frog
+pig frog
+cascades frog
+columbia spotted frog
+oregon spotted frog
+cricket frog
+northern cricket frog
+blanchards cricket frog
+upland chorus frog
+pacific tree frog
+pacific chorus frog
+copes gray tree frog
+european tree frog
+japanese tree frog
+siberian wood frog
+crawfish frog
+gopher frog
+dusky gopher frog
+tailed frog
+coastal tailed frog
+red spotted newt
+red eft
+rough skinned newt
+california newt
+palmate newt
+alpine newt
+marbled newt
+alpine salamander
+blue spotted salamander
+eastern tiger salamander
+barred tiger salamander
+marbled salamander
+jefferson salamander
+mole salamander
+long toed salamander
+northwestern salamander
+eastern red backed salamander
+redback salamander
+slimy salamander
+northern slimy salamander
+two lined salamander
+northern two lined salamander
+dusky salamander
+northern dusky salamander
+spring salamander
+four toed salamander
+red salamander
+mudpuppy
+hellbender
+ensatina
+siberian salamander
+japanese giant salamander
+european paper wasp
+common wasp
+german wasp
+bald faced hornet
+mason bee
+mining bee
+sweat bee
+carpenter bee
+leafcutter bee
+red mason bee
+harlequin ladybird
+convergent lady beetle
+two spot ladybird
+lacewing
+green lacewing
+compton tortoiseshell
+milberts tortoiseshell
+question mark butterfly
+eastern comma
+green comma
+red admiral
+painted lady
+large tortoiseshell
+grey comma
+anglewing butterfly
+isabella tiger moth
+tent caterpillar
+eastern tent caterpillar
+cabbage white
+brown marmorated stink bug
+western conifer seed bug
+ground beetle
+june bug
+june beetle
+may beetle
+cockchafer
+dung beetle
+spider
+wolf spider
+garden spider
+funnel web spider
+centipede
+millipede
+pill bug
+roly poly
+woodlouse
+sowbug
+earwig
+roman snail
+brown garden snail
+banded snail
+grove snail
+white lipped snail
+land snail
+leopard slug
+garden slug
+grey field slug
+banana slug
+common carp
+carp fish
+crucian carp
+tench
+catfish
+channel catfish
+brown bullhead
+bullhead catfish
+pond fish
+golden orfe
+orfe
+rudd
+shubunkin
+comet goldfish
+mudminnow
+central mudminnow
+arctic char
+crucian
+burbot
+common poorwill bird
+chuck wills widow
+nightjar
+mousebird
+speckled mousebird
+rufous hummingbird
+broad tailed hummingbird
+anna's hummingbird|annas hummingbird
+fat tailed dunnart
+dunnart
+antechinus
+brown antechinus
+striped dunnart
+djungarian hamster
+siberian hamster
+striped hamster
+hazel mouse
+yellow necked mouse
+woodland dormouse
+spiny dormouse
+chinese pygmy dormouse
+desert hedgehog
+brandts hedgehog
+gobi jerboa
+jerboa
+long eared jerboa
+northern three toed jerboa
+great jerboa
+five toed jerboa
+small five toed jerboa
+mongolian five toed jerboa
+madagascan tenrec
+streaked tenrec
+lowland streaked tenrec
+kamchatka brown bear
+gobi bear
+marsican brown bear
+pyrenean brown bear
+carpathian bear
+scandinavian brown bear
+hokkaido brown bear
+american black bear cub
+florida black bear
+louisiana black bear
+glacier black bear
+formosan black bear
+japanese black bear
+tibetan black bear
+pregnant polar bear
+polar bear mother
+eastern box tortoise
+river terrapin
+pond slider
+slider turtle
+mexican mud turtle
+yellow mud turtle
+kinosternon
+spotted pond turtle
+wood tortoise
+european adder snake
+northern viper
+common viper
+crossed viper
+caucasian viper
+siberian pit viper
+ural viper
+halys pit viper
+copperhead snake
 # Bears. Grizzly and Kodiak bears are brown bears.
 brown bear|grizzly bear|kodiak bear|kodiak|alaskan brown bear|eurasian brown bear|european brown bear
 black bear|american black bear

@@ -79,6 +79,15 @@ kosovo|republic of kosovo
 yemen|republic of yemen
 niger|republic of niger
 fiji|republic of fiji
+turkey|turkiye|türkiye|republic of turkey
+# Countries whose own-language name has no A (like Sverige above), added as answers of their own.
+Suomi
+Norge
+Nippon|nihon
+Schweiz|suisse
+Österreich|osterreich|oesterreich
+Éire|eire
+Eesti
 
 [drop]
 # Nothing came from data: all 31 answers were written by hand, and every one is right.

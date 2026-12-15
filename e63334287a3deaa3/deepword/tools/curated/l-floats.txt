@@ -177,6 +177,479 @@ oil slick
 ice cream float
 
 [add]
+# plural spellings that belong to the singular answer
+floating lantern|floating lanterns
+Shoveler
+Goldeneye
+Scaup
+Canvasback
+Redhead duck
+Bufflehead
+Smew
+Scoter
+Harlequin duck
+Ruddy duck
+Pochard
+Gadwall
+Swan goose
+Greylag goose
+Barnacle goose
+Brent goose
+Snow goose
+Trumpeter swan
+Whooper swan
+Bewick's swan
+Little grebe|dabchick
+Great crested grebe
+Common loon
+Phalarope
+Kittiwake
+Storm petrel
+Long-tailed duck
+Steamer duck
+Shelduck
+Whistling duck
+Magpie goose
+Common murre
+Dovekie|little auk
+Northern gannet
+Sea duck
+Dead man's float
+Starfish float|star float
+Back float
+Surfer
+Bodyboarder
+Paddleboarder
+Snorkeler
+Sherbet float
+Coffee float
+Lemonade float
+Ice cream sundae float
+Rubber glove
+Plastic bottle cap
+Cork float
+Buoyant ball
+Swimming noodle
+Tube float
+Raft float
+Spruce
+Fir
+Birch
+Maple wood
+Willow
+Poplar
+Basswood
+Cottonwood
+Teak
+Mahogany
+Ash wood
+Beech
+Cypress
+Redwood
+Larch
+Alder
+Elm
+Paulownia
+Galia melon
+Ugli fruit
+Iceberg lettuce
+Pumpkin seeds
+Sunflower seeds
+Oats
+Bran
+Mute swan
+Mandarin duck
+Wood duck
+Muscovy duck
+Dead fish
+Caribou
+Baseball
+Softball
+Kayak paddle
+Float tube|belly boat
+Inner tube
+Exercise ball|gym ball|swiss ball
+Space hopper
+Swim vest
+Neck float
+Baby float|swim seat
+Thanksgiving Day Parade balloon|macy's balloon
+Toro nagashi
+# (merged into floating lantern)
+Chinampa
+Floating stadium
+Floating pool
+Floating sauna
+Floating nuclear power plant
+FPSO|floating production storage and offloading
+Prison hulk|hulk
+Neoprene
+Foam rubber
+Polypropylene
+Polyethylene
+Expanded polystyrene
+Corkboard
+Bamboo pole
+Plastic spoon
+Wooden block
+Jenga block
+Wooden toy
+Cork coaster
+Balloon bouquet
+Sounding balloon
+Stratospheric balloon
+Solar balloon
+Graf Zeppelin
+Montgolfier balloon
+Ammonia gas
+Champagne bubbles
+Soda bubbles|fizz
+Pelmeni
+Tangyuan
+Beignet
+Churro
+Coconut oil
+Sunflower oil
+Ghee
+Fish oil
+Cod liver oil
+Whale oil
+Bacon grease
+Hallelujah Mountains|floating mountains
+Glinda's bubble
+Flying Dutchman
+Mayflower
+Santa Maria
+Cutty Sark
+Queen Mary
+USS Constitution
+HMS Victory
+Bounty
+Black Pearl
+Jolly Roger
+Rubber raft
+Rafting boat
+Inflatable crocodile
+Inflatable donut
+Inflatable pizza slice
+Inflatable lobster
+Inflatable avocado
+Inflatable watermelon
+Inflatable pineapple
+Inflatable turtle
+Inflatable shark
+Inflatable dragon
+Inflatable dolphin
+Inflatable bed
+Inflatable chair
+Inflatable sofa
+Pool chair
+Pool hammock
+Lounge float
+Cup holder float|drink float
+Floating cooler
+Floating basketball hoop
+Floating volleyball net
+Water bike
+Pedal kayak
+Canoe paddle
+Life ring
+Horseshoe buoy
+Heaving line
+Float suit
+Survival suit|immersion suit
+Buoyancy compensator
+Dead tree
+Fallen log
+Leaf litter
+Coir
+Mangrove propagule
+Ivory soap
+Pine wood|pine
+Cedar
+Oak log
+Driftwood
+Pine needle
+Cork stopper
+Bath toy
+Pool noodle
+Pool float
+Inflatable swan
+Beach ball
+Football
+Tennis ball
+Beach toy
+Kitchen sponge
+Plastic bag
+Plastic bottle
+Yogurt pot
+Balloon animal
+Water balloon
+Paper boat
+Paper plane
+Leaf boat
+Lily
+Fern
+Moss
+Rush|rushes
+Straw bale
+Hay bale
+Shavings
+Paper towel
+Napkin
+Coffee filter
+Coffee grounds
+Peanut
+Pecan
+Acorn cap
+Seed pod
+Maple seed|helicopter seed
+Sycamore seed
+Feather boa
+Wool
+Grass clipping|grass clippings
+Corn husk
+Rice husk
+Rice cereal
+Ice lolly
+Ice shelf
+Growler
+Bergy bit
+Pancake ice
+Slush
+Kerosene
+Wax
+Crayon wax
+Paraffin
+Tallow
+Fat globule
+Cream layer
+Head on beer|beer foam
+Meringue
+Mousse
+Puffed corn
+Corn puff
+Cheese puff|cheese puffs
+Pork crackling
+Tortilla chip
+Apple slice
+Lime slice
+Banana peel
+Pear slice
+Passion fruit
+Lotus pod
+Puffball
+Feather quill
+Seagull feather
+Gosling
+Teal
+Pintail
+Eider
+Merganser
+Fulmar
+Auk
+Guillemot
+Razorbill
+Sea otter
+Narwhal
+Beluga
+Right whale
+Bowhead whale
+Grey whale
+Minke whale
+Leatherback turtle
+Mosquito larva
+Sea butterfly
+Sea angel
+Salp
+Comb jelly
+Siphonophore
+Sea gooseberry
+Box jellyfish
+Lion's mane jellyfish
+Sargassum fish
+Plankton bloom
+Diatom
+Algae bloom
+Seagrass
+Sea lettuce
+Giant kelp
+Rescue board
+Inflatable kayak
+Inflatable island
+Banana boat
+Doughnut ring|towable tube
+Water trampoline
+Water walking ball|zorb
+Pontoon bridge
+Floating island
+Floating garden
+Floating solar farm|floating solar panels
+Floating wind turbine
+Floating airport
+Floating hospital
+Floating oil platform
+Floating crane
+Floating drydock
+Floating breakwater
+Float switch
+Toilet float|ballcock
+Net float
+Lobster pot buoy
+Bell buoy
+Weather buoy
+Sonobuoy
+Tsunami buoy
+Dan buoy
+Reed boat
+Kon-Tiki
+Clipper ship
+Corvette
+Ketch
+Yawl
+Cutter
+Brigantine
+Felucca
+Trireme
+Galley
+Showboat
+Bulk carrier
+Car carrier
+Whaler
+Lobster boat
+Shrimp boat
+Fireboat
+Pilot boat
+Tender
+Water taxi
+Water bus|vaporetto
+Birchbark canoe
+Umiak
+Pirogue
+Bangka
+Longtail boat
+Swan pedalo
+Bumper boat
+Hydrofoil
+Airboat
+Bass boat
+Ski boat
+Cabin cruiser
+Optimist dinghy
+Laser dinghy
+Racing yacht
+Proa
+Junk ship
+Ironclad
+Hospital ship
+Research vessel
+Hydroplane
+Duck tour boat
+Surf mat
+Wakeskate
+War canoe
+Waka
+Remote control boat
+Bath boat
+Tin can boat
+Pop pop boat
+Cork boat
+Walnut boat
+Hot tub floater
+Floating pool light
+Floating speaker
+Floating keychain
+Floating phone case
+Floating sunglasses strap
+Open water swim buoy
+Floating mat
+Lily pad mat
+Foam ball
+Nerf ball
+Stress ball
+Bouncy ball
+Ping-pong
+Whiffle ball
+Wiffle ball
+Dodgeball
+Kickball
+Beach volleyball
+Rubber toy
+Squeaky toy
+Bath crayon
+Bath letter
+Foam letters
+Plastic duck
+Plastic boat
+Plastic fish
+Toy submarine
+Fly fishing fly
+Cereal hoop
+Mini marshmallow
+Matzo ball|matzo balls
+Crouton
+Sponge cake
+Angel food cake
+Doughnut hole
+Popcorn ball
+Rice krispie|rice krispies
+Puffed wheat
+Bran flakes
+Fruit loop
+Honey Nut Cheerio
+Dried fruit
+Volcanic pumice
+Scoria
+Obsidian foam
+Bird bone
+Sea sponge
+Natural sponge
+Bubble bath
+Shaving foam
+Detergent bubbles
+Plastic pellet|nurdle
+Microplastic|microplastics
+Fishing line
+Rubber duck spill|friendly floatees
+Shipping container
+Ice island
+Tabular iceberg
+Floating ice
+Brash ice
+Ice raft
+Cumulus cloud
+Cirrus cloud
+Steam cloud
+Aerosol
+Pollen grain
+Spore cloud
+Seed fluff
+Willow fluff
+Giant bubble
+Zeppelin airship
+Barrage balloon
+Wish lantern
+Parasail
+Air hockey puck
+Magnet levitation|magnetic levitation
+Diamagnetic frog|levitating frog
+Thistle seed
+Maple leaf
+Oak leaf
+Willow leaf
+Rose petal
+Flower petal|flower petals
+Water lily flower
+Water fern
+Azolla
+Frogbit
+Water soldier
+Floating heart
+Bladderwort
+Hornwort
+Watermeal
+Salvinia
+Mosquito fern
 # ---- more spellings for answers the list already has
 boat|boats|vessel|a boat|little boat|wooden boat
 balloon|balloons|helium balloon|party balloon|helium balloons|foil balloon
@@ -223,18 +696,18 @@ kite|kites
 dust|dust particles|dust motes|specks of dust|dust mote|motes|particles
 snowflake|snowflakes|snow flake|snowfall|flurry
 ash|ashes|embers|ember|sparks|soot|cinders
-plastic|plastics|plastic toy|plastic bags|carrier bag|microplastics|plastic waste
+plastic|plastics|plastic toy|plastic bags|carrier bag|plastic waste
 foam|styrofoam cup|foam board|foam block|sponge foam
 pumice|pumice stone|pumice rock|volcanic rock|lava rock|pumice raft
 coconut|coconuts|coconut shell|coconut husk
 orange|oranges|satsuma|clementine|tangerine|mandarin|unpeeled orange
-cereal|cornflakes|rice krispies|lucky charms|froot loops|breakfast cereal|corn flakes|cereals
+cereal|cornflakes|lucky charms|froot loops|breakfast cereal|corn flakes|cereals
 egg|egg in salt water|old egg|stale egg|eggs
 toy boat|foil boat|tin foil boat|toy boats|toy ship|origami boat|toy yacht|model boat|toy sailboat|bath toys
 ping pong ball|table tennis ball|ping pong balls|pingpong ball
 pencil|pencils|wooden pencil|coloured pencil
 paper|piece of paper|sheet of paper|tissue paper|tissue|newspaper|cardboard
-petal|petals|flower petals|blossom|cherry blossom
+petal|petals|blossom|cherry blossom
 ant|ants|fire ants|fire ant raft|ant raft
 frog|frogs|toad
 submarine|submarines|sub
@@ -325,12 +798,12 @@ Flotsam|jetsam|flotsam and jetsam|wreckage|debris|floating debris
 Garbage patch|great pacific garbage patch|pacific garbage patch|trash island
 Ice floe|ice floes|sea ice|pack ice|floe|ice sheet
 Sea foam|seafoam|froth|scum|spume|soap suds|suds|bath foam
-Bamboo|bamboo raft|reeds|reed|rushes|bulrush
+Bamboo|bamboo raft|reeds|reed|bulrush
 Duckweed|pondweed|water hyacinth|water lettuce|pond scum
 Frogspawn|frog spawn|frog eggs|toad spawn
 Plankton|phytoplankton|zooplankton|krill
 Walnut shell|nutshell|walnut|nut shell|half a walnut shell|peanut shell
-Hay|grass|grass clippings|dry grass|chaff
+Hay|grass|dry grass|chaff
 # ---- animals
 Portuguese man o war|man o war|man of war|bluebottle|by the wind sailor|velella|portuguese man of war
 Bird|birds|water bird|waterfowl|sea bird|seabird
@@ -383,9 +856,9 @@ Continents|continent|tectonic plates|earths crust|tectonic plate
 Diet coke can|diet coke|can of diet coke|diet soda can|diet cola can|diet soda
 Can|drinks can|empty can|soda can|tin can|coke can|aluminium can|aluminum can
 Popcorn|popcorn kernels
-Crisps|crisp|chips|potato chips|potato chip|cheese puffs|wotsits|cheetos
+Crisps|crisp|chips|potato chips|potato chip|wotsits|cheetos
 Bread|piece of bread|crust|toast|breadcrumbs|crumbs|slice of bread
-Dumplings|dumpling|gnocchi|ravioli|matzo balls|wonton|wontons|tortellini|pierogi
+Dumplings|dumpling|gnocchi|ravioli|wonton|wontons|tortellini|pierogi
 Doughnut|donut|doughnuts|donuts
 Ice cream|scoop of ice cream|ice cream scoop
 Cream|whipped cream|squirty cream|double cream

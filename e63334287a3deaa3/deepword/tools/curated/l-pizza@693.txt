@@ -152,6 +152,262 @@ melon
 cranberry sauce
 guava paste
 durian
+Yellow peppers
+Mini sweet peppers
+Shishito peppers
+Padron peppers
+Serrano peppers
+Fresno chiles
+# (merged into thai chili)
+Peppadew|peppadew peppers
+Piquillo peppers
+Pickled jalapenos
+Candied jalapenos
+Charred corn
+Sweet corn
+Black olives
+Gaeta olives
+Oil cured olives
+Cherry tomatoes
+Roasted tomatoes
+Green tomatoes
+Fried green tomatoes
+Crushed tomatoes
+Puttanesca
+Vodka tomato sauce
+White onion
+Vidalia onion
+Green onions
+Pickled red onion
+Fried onions
+Roasted garlic
+Bear's garlic
+Button mushrooms
+Portobello mushrooms
+King trumpet mushrooms
+Lion's mane
+Black truffle
+Baby spinach
+Creamed spinach
+Wilted spinach
+Lacinato kale
+Collard greens
+Mustard greens
+Turnip greens
+Beet greens
+Dandelion greens
+Endive
+Frisee
+Spring mix
+Purslane
+Sorrel
+Sunflower sprouts
+Broccoli florets
+Purple cauliflower
+Charred brussels sprouts
+Grilled zucchini
+Summer squash
+Delicata squash
+Spaghetti squash
+Roasted pumpkin
+Grilled eggplant
+Japanese eggplant
+Baba ganoush
+Caponata
+Ratatouille
+Artichoke hearts
+Baby artichokes
+Roasted asparagus
+White asparagus
+Green asparagus
+Fiddleheads
+Okra
+Fried okra
+Snow peas
+Sugar snap peas
+Edamame
+English peas
+Fava beans
+Broad beans
+Pinto beans
+Kidney beans
+Lentils
+Roasted potatoes
+Fingerling potatoes
+Red potatoes
+Baby potatoes
+Purple potatoes
+Yukon gold potatoes
+Potato wedges
+Scalloped potatoes
+Roasted sweet potato
+Yams
+Taro
+Cassava
+Yuca
+Parsnip
+Turnip
+Rutabaga
+Celeriac
+Kohlrabi
+Jicama
+Daikon
+Watermelon radish
+Roasted beets
+Pickled beets
+Shredded carrots
+Rainbow carrots
+Bok choy
+Baby bok choy
+Pickled cabbage
+Curtido
+Pickled peppers
+Pickled garlic
+Relish
+Sweet relish
+Chow chow
+Pepper relish
+Celery root
+Water chestnuts
+Bamboo shoots
+Lotus root
+Seaweed salad
+Nori
+Kelp
+Sea beans
+Samphire
+Leek confit
+Charred leeks
+Ramp pesto
+Basil pesto
+Arugula pesto
+Kale pesto
+Sun dried tomato pesto
+Pesto rosso
+Pistou
+Gremolata
+Mango salsa
+Pineapple salsa
+Corn salsa
+Avocado slices
+Mashed avocado
+Fresh basil
+Thai basil
+Purple basil
+Lemon basil
+Fresh oregano
+Marjoram
+Tarragon
+Chervil
+Lovage
+Curry leaves
+Bay leaf
+Lemongrass
+Flat leaf parsley
+Coriander
+Garlic chives
+Chive blossoms
+Squash blossom
+Nasturtium
+Fig jam
+Sliced pear
+Roasted pear
+Asian pear
+Apple slices
+Granny smith apple
+Caramelized apples
+Green grapes
+Dried cherries
+Peaches
+Pluots
+Persimmon
+Quince
+Quince paste|membrillo
+Mango chutney
+Apple chutney
+Tomato jam
+Onion jam
+Pepper jelly
+Hot pepper jelly
+Fresh cranberries
+Strawberry slices
+Mixed berries
+Berries
+Gooseberries
+Mulberries
+Huckleberries
+Lingonberries
+Elderberries
+Watermelon
+Papaya
+Passion fruit
+Dragon fruit
+Lychee
+Star fruit
+Banana slices
+Grilled pineapple
+Pineapple chunks
+Pineapple tidbits
+Canned pineapple
+Clementine
+Grapefruit
+Kumquat
+Yuzu
+Tamarind
+Sun dried tomatoes in oil
+Roasted red pepper sauce
+Romesco
+Muhammara
+Ajvar
+Peperonata
+Sofrito
+Caramelized shallots
+Crispy garlic
+Garlic chips
+Potato skins
+Sweet potato fries
+Curly fries
+Home fries
+Smashed potatoes
+Creamed corn
+Hominy
+Chickpea
+Black eyed peas
+Refried pinto beans
+Lima beans
+Tomatillo
+Salsa verde cruda
+Red chile sauce
+Enchilada sauce
+Ancho chile
+Guajillo
+Pasilla
+Arbol chiles
+Chile de arbol
+Calabrian peppers
+Sport peppers
+Wax peppers
+Cubanelle
+Italian frying peppers
+Long hot peppers
+Pickled hot peppers
+Pimientos
+Pimento
+Bitter melon
+Chayote
+Spinach leaves
+Fresh herbs
+Garden vegetables
+Veggies|vegetables
+Mixed vegetables
+Grilled vegetables
+Roasted vegetables
+Mediterranean vegetables
+Mushroom duxelles
+Mushroom ragu
+Sauteed mushrooms
+Roasted mushrooms
+Hen of the woods
 
 [drop]
 # Not a vegetable or a fruit: meat and cheese caught by "pepper", "pea" or "corn" inside their names, and oils,
@@ -183,3 +439,26 @@ garlic powder
 pumpkin seeds
 potato chips
 tortilla chips
+# Meat, sauces, seasonings and sweets added to the list that the plant-name filter lets in by mistake.
+Applewood bacon
+Ham and pineapple
+Sliced pepperoni
+Mini pepperoni
+Double pepperoni
+Beef pepperoni
+Chicken pepperoni
+Popcorn chicken
+Honey garlic chicken
+Pesto chicken
+Corn dogs
+Garlic shrimp
+Popcorn shrimp
+Truffle honey
+Cayenne pepper
+Sichuan peppercorns
+Onion powder
+Truffle salt
+Corned beef hash
+Apple pie
+Candy corn
+Peanut brittle

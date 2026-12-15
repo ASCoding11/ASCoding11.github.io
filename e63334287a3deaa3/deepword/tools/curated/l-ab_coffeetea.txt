@@ -127,6 +127,357 @@ bulletproof coffee
 irish coffee
 
 [add]
+builder's brew
+black tea with lemon
+genmaicha latte
+chai latte
+pumpkin chai
+golden milk|turmeric latte
+beetroot latte
+charcoal latte
+blue matcha latte
+butterfly pea latte
+taro latte
+black sesame latte
+chocolate chai
+breve latte
+iced caffe latte
+iced flat white
+iced cortado
+iced macchiato
+iced white mocha
+iced espresso
+espresso on ice
+cold brew latte
+cold foam cold brew
+salted caramel cold brew
+irish cream cold brew
+chocolate cream cold brew
+nitro latte
+cold brew tonic
+espresso lemonade
+vanilla bean frappuccino
+strawberry frappuccino
+coffee frappe
+ice blended coffee
+coffee float
+mocha shake
+magic coffee
+cortado condensada
+cafe de puchero
+caramel mocha
+salted caramel mocha
+mint mocha
+peppermint white mocha
+raspberry mocha
+orange mocha
+dark chocolate mocha
+toasted white mocha
+iced peppermint mocha
+caramel brulee latte
+sugar cookie latte
+iced brown sugar oatmilk shaken espresso
+chocolate almondmilk shaken espresso
+pistachio cream cold brew
+apple crisp macchiato
+oleato golden foam
+coconut milk latte
+caramel cappuccino
+vanilla cappuccino
+french vanilla cappuccino
+hazelnut cappuccino
+cappuccino freddo
+iced coffee with milk
+frappe coffee
+espresso doppio
+triple shot
+quad shot
+long shot
+ristretto bianco
+flat white ristretto
+babyccino
+americano misto
+lungo espresso
+caffe lungo
+caffe ristretto
+caffe latte macchiato
+caffe freddo
+caffe al ginseng
+espresso shakerato
+caffe marocchino
+caffe corto
+caffe doppio
+caffe americano freddo
+cafe liegeois
+cafe glace
+eiscafe
+melange
+mazagran coffee
+turkish coffee with cardamom
+yemeni coffee
+emirati coffee
+lebanese coffee
+cyprus coffee
+cinnamon coffee
+clove coffee
+ginger coffee
+honey coffee
+maple coffee
+pumpkin coffee
+cafe con miel
+champurrado
+cuban coffee
+puerto rican coffee
+dominican coffee
+mexican coffee
+guatemalan coffee
+costa rican coffee
+brazilian coffee
+peruvian coffee
+hawaiian coffee
+kenyan coffee
+tanzanian peaberry
+sidamo
+harrar|harar coffee
+yemen mocha
+mocha java
+sumatran coffee
+sulawesi coffee|toraja coffee
+bali coffee
+papua new guinea coffee
+ca phe sua da
+ca phe den da
+ca phe trung
+weasel coffee
+black ivory coffee
+monsooned malabar
+mysore nuggets
+chikmagalur coffee
+south indian coffee
+madras filter coffee
+dabara coffee
+instant cappuccino
+canned iced coffee
+bottled frappuccino
+cloud coffee
+foam coffee
+ghee coffee
+mct coffee
+collagen coffee
+decaf latte
+swiss water decaf
+light roast coffee
+blonde espresso
+dark roast coffee
+vienna roast
+vacuum coffee
+kalita wave
+clever dripper
+cold brew concentrate
+iced pour over
+toddy cold brew
+cold brew with milk
+iced coffee latte
+coffee milk tea
+hong kong coffee
+kopi peng
+kopi siew dai
+kopi gao
+kopi kosong
+teh peng
+teh o ais
+teh tarik ais
+milo dinosaur
+teh halia tarik
+teh madras
+tea frappuccino
+tea frappe
+spiced chai
+masala chai latte
+gur chai
+desi chai
+haldi doodh
+sulaimani tea
+adeni tea
+touareg tea
+sahrawi tea
+atay
+sudanese tea
+libyan tea
+shaah
+kenyan chai
+chai masala
+rwandan tea
+ceylon black tea
+dimbula
+uva tea
+kandy tea
+nuwara eliya
+yunnan tea
+golden monkey
+jiu qu hong mei
+ying de hong
+georgian tea
+azerbaijani tea
+lahijan tea
+russian samovar tea
+smoky tea
+earl grey creme
+cream earl grey
+french earl grey
+lavender earl grey
+blue lady tea
+dragon pearls
+jasmine silver needle
+osmanthus oolong
+rose oolong
+wuyi oolong
+phoenix oolong
+lishan oolong
+dayuling
+four seasons oolong
+roasted oolong
+oolong milk tea
+oolong latte
+gaba tea
+white peony tea
+moonlight white
+white tea with peach
+silver tip
+golden tips
+pu erh tea
+sheng pu erh|raw pu erh
+shou pu erh|ripe pu erh
+pu erh cake
+liu bao
+fu brick
+hei cha|dark tea
+tibetan tea
+kazakh tea
+kalmyk tea
+salt tea
+lu shan yun wu
+anji white tea
+dragon well
+west lake longjing
+green snail spring
+lu an gua pian
+meng ding huang ya
+huo shan huang ya
+korean green tea
+sejak
+ujeon
+jungjak
+balhyocha
+nokcha
+hwangcha
+gamnip cha
+korean honey citron tea
+gugija cha
+hyeonmi cha
+dunggulle cha
+sungnyung
+usucha
+koicha
+tencha
+konacha
+mecha
+kuki hojicha
+karigane
+fukamushi sencha
+asamushi sencha
+shizuoka tea
+uji tea
+yame tea
+sayama tea
+chiran tea
+kabuse
+sakura sencha
+yuzu green tea
+matcha lemonade iced
+matcha milk tea
+matcha boba
+hojicha milk tea
+black sugar milk tea
+thai tea boba
+cheese tea
+salted cheese tea
+fruit tea boba
+mango green tea
+passion fruit green tea
+peach oolong
+grapefruit green tea
+strawberry green tea
+kumquat lemon tea
+yakult green tea
+yogurt green tea
+coconut milk tea
+almond milk tea
+rose milk tea
+lavender milk tea
+honey milk tea
+caramel milk tea
+pudding milk tea
+grass jelly milk tea
+red bean milk tea
+oreo milk tea
+creme brulee milk tea
+ube milk tea
+avocado milk tea
+pandan milk tea
+pink drink
+dragon drink
+strawberry acai refresher
+mango dragonfruit refresher
+iced passion tango tea
+iced peach green tea
+half and half tea
+iced green tea lemonade
+iced black tea lemonade
+sweet tea lemonade
+cold brew tea
+cold brew green tea
+mizudashi
+mint green tea
+moroccan mint
+chamomile honey tea
+lemon and ginger tea
+ginger lemon honey tea
+ginger turmeric tea
+cinnamon apple tea
+apple ginger tea
+sorrel drink
+red bush tea
+green rooibos
+rooibos chai
+honeybush tea
+mate
+yerba mate tea
+mate con leche
+iced mate
+guayusa tea
+coca tea|mate de coca
+cedron tea
+yerba buena tea
+te de canela
+te de limon
+te de jengibre
+lemongrass ginger tea
+tamarind tea
+sambong tea
+salabat
+banaba tea
+malunggay tea
+tsaa
+pandan leaf tea
+kopi kampung
+teh poci
+wedang uwuh
+bandrek
+bajigur
+lao coffee
+cambodian iced coffee
+burmese tea
 # ---- more spellings for answers the list already has: coffee
 latte|cafe latte|caffe latte|oat milk latte|oat latte|soy latte|almond milk latte|skinny latte|almond latte|coconut latte|late
 cappuccino|capp|cappucino|capuccino|cappuchino

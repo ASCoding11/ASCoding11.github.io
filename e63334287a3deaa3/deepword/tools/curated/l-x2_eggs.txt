@@ -44,3 +44,191 @@ Eggs Goldenrod
 Kuku
 Onsen tamago
 Egg banjo
+
+[add]
+Hard boiled|hard boiled eggs|hardboiled
+Medium boiled
+Jammy eggs|jammy egg
+Sous vide eggs|sous vide egg
+Baked eggs
+Oeufs en cocotte|eggs en cocotte
+Microwaved egg|microwave eggs
+Air fried eggs
+Egg muffin
+Egg McMuffin|mcmuffin
+Bacon and eggs
+Ham and eggs
+Green eggs and ham
+Steak and eggs
+Egg and chips
+Eggs on toast|egg on toast
+Poached eggs on toast
+Gyeran ppang|korean egg bread
+Advocaat|eierlikor
+Rompope
+Sabayon
+Creme anglaise
+Creme caramel
+Pastry cream|creme patissiere
+Custard tart
+Egg tart|pastel de nata|portuguese custard tart|pasteis de nata
+Leche flan
+Quesillo
+Tocino del cielo
+Yemas
+Fios de ovos|angel hair eggs
+Ovos moles
+Kaya
+Italian meringue
+Swiss meringue
+French meringue
+Cheese souffle
+Chocolate souffle
+Souffle omelette
+Floating island|ile flottante|oeufs a la neige
+Bearnaise sauce|bearnaise
+Cheese omelette
+Ham and cheese omelette
+Western omelette
+French omelette
+Mushroom omelette
+Spinach omelette
+Masala omelette|indian omelette
+Crab omelette
+Eggah
+Hangtown fry
+Omelette Arnold Bennett
+Rolex|ugandan rolex
+Akuri
+Egg masala
+Egg roast
+Egg biryani
+Egg paratha
+Mughlai paratha
+Baida roti
+Nargisi kofta
+Green shakshuka
+Ojja
+Brik a l'oeuf|egg brik
+Huevos a la flamenca
+Huevos rotos
+Huevos estrellados
+Huevos motulenos
+Huevos con chorizo
+Huevos a la mexicana
+Huevos ahogados
+Huevos revueltos
+Perico|huevos pericos
+Revuelto
+Piperade
+Oeufs mayonnaise
+Oeufs en meurette|oeufs meurette
+Eggs Sardou
+Eggs Hussarde
+Eggs Blackstone
+Eggs Chesapeake
+Eggs Neptune
+Country benedict
+Eggy bread|pain perdu
+Breakfast taco
+Egg taco
+Fried egg sandwich
+Egg salad sandwich
+Bacon egg and cheese|bec
+Sausage egg and cheese
+Egg and cress sandwich
+Tamago sando|tamago sandwich
+Stracciatella soup|stracciatella
+Avgolemono
+Chawanmushi
+Dashimaki tamago
+Datemaki
+Kinshi tamago
+Ramen egg|ajitsuke tamago|ajitama|soy sauce egg|shoyu egg
+Lu dan|braised egg
+Son in law eggs|khai luk khoei
+Khai dao|thai fried egg
+Half boiled eggs
+Egg tart|hong kong egg tart
+Tomato and egg stir fry|tomato egg|stir fried tomato and egg
+Pickled quail eggs
+Kwek kwek
+Tokneneng
+Manchester egg
+Eggs mimosa|oeufs mimosa
+Stuffed eggs
+Russian eggs
+Eggs in aspic|oeufs en gelee
+Eggs Mornay
+Egg pie
+Bacon and egg pie
+Egg flip
+Tamagozake
+Dippy eggs|dippy egg
+Huevos tibios
+Egg dosa
+Egg appam
+Egg puff
+Egg bonda
+Egg pakora
+Egg kathi roll
+Bombay toast
+Egg kottu
+Trung chien
+Banh mi op la
+Quiche Lorraine
+Spinach quiche
+Crustless quiche
+Breakfast casserole|egg casserole
+Egg bake
+Egg white bites
+Crispy fried egg
+Lace eggs|lacy eggs
+Steam basted eggs
+Soft scrambled eggs
+Scrambled eggs on toast
+Oeufs brouilles
+Oeufs poches
+Beet pickled eggs|red beet eggs
+Smoked eggs
+Roasted eggs
+Huevos haminados|haminados
+Eggs Kejriwal|egg kejriwal
+Quindim
+Cured egg yolk|salt cured egg yolk
+Cacio e uova
+Custard pie
+Chess pie
+Purin|custard pudding|japanese pudding
+Pot de creme
+Crema catalana
+Natillas
+Baked custard
+Egg pudding
+Egg souffle
+Egg drop sandwich
+Prairie oyster
+Egg in a nest
+Eggs in a basket
+Breakfast sandwich
+Egg and bacon roll
+Telur balado
+Telur pindang
+Martabak telur
+Murtabak
+Turkish eggs
+Eggs a la russe
+Kuku|kuku sabzi|persian herb frittata|kookoo
+Tortilla espanola|tortilla de patatas|spanish tortilla
+Egg foo young|egg fu yung|egg foo yong
+Century egg|thousand year egg|pidan|preserved egg
+Salted duck egg
+Egg roll Kolkata|kolkata egg roll
+Anda bhurji
+Anda curry
+Egg chaat
+Egg 65
+Egg fry
+Bull's eye egg|bulls eye
+Half fry
+Full fry

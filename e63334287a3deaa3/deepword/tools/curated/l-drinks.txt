@@ -914,6 +914,224 @@ Lemon lime and bitters|llb
 Just Juice
 Fresh Up
 Raro
+# Teas, coffees and coffee-bar drinks by name, and more drinks that start with C
+Rose tea
+Lavender tea
+Nettle tea
+Fennel tea
+Licorice tea
+Cinnamon tea
+Cardamom tea
+Clove tea
+Turmeric tea
+Sage tea
+Thyme tea
+Rosemary tea
+Lemon balm tea
+Linden tea
+Elderflower tea
+Rosehip tea
+Blackberry leaf tea
+Raspberry leaf tea
+Dandelion tea
+Burdock tea
+Echinacea tea
+Valerian tea
+Passionflower tea
+Lemon verbena tea
+Spearmint tea
+Orange peel tea
+Osmanthus tea
+Goji tea
+Black bean tea
+Mulberry leaf tea
+Guava leaf tea
+Moringa tea
+Soursop leaf tea
+Bay leaf tea
+Sorrel tea
+Honeybush tea
+Coca tea|mate de coca
+Muna tea
+Horsetail tea
+Yarrow tea
+Catnip tea
+Anise tea
+Star anise tea
+Fenugreek tea
+Cumin tea|jeera water
+Ajwain tea
+Tulsi tea
+Ashwagandha tea
+Ginger lemon tea|lemon and ginger tea
+Honey ginger tea
+Apple cinnamon tea
+Spiced tea
+Russian tea
+Samovar tea
+Darjeeling tea
+Keemun tea
+Yunnan tea|dian hong
+Nilgiri tea
+Kenyan tea
+Scottish breakfast tea
+Russian caravan tea
+Prince of Wales tea
+Lady Grey tea
+Orange pekoe tea
+Masala tea
+Ginger milk tea
+Cardamom milk tea
+Sweet milk tea
+Lemongrass ginger tea
+Peach oolong tea
+Milk oolong tea
+Tieguanyin tea
+Silver needle tea
+White peony tea
+Gunpowder tea
+Sencha tea
+Kukicha tea
+Bancha tea
+Gyokuro tea
+Lapsang souchong tea
+Smoked tea
+Chrysanthemum pu erh
+Blooming tea|flowering tea
+Honey tea
+Lemon honey tea
+Cranberry tea
+Blackcurrant tea
+Strawberry tea
+Raspberry tea
+Mango tea
+Vanilla tea
+Caramel tea
+Chocolate tea
+Coconut tea
+Kona coffee
+Blue Mountain coffee|jamaican blue mountain
+Ethiopian coffee
+Colombian coffee
+Sumatra coffee
+Kenyan coffee
+Guatemalan coffee
+Costa Rican coffee
+French roast coffee
+Italian roast coffee
+Dark roast coffee
+Light roast coffee
+White coffee
+Milk coffee
+Sweet coffee
+Hazelnut coffee
+Vanilla coffee
+Caramel coffee
+Cinnamon coffee
+Mocha coffee
+Hazelnut latte
+Honey latte
+Lavender latte
+Gingerbread latte
+Eggnog latte
+Toffee nut latte
+Caramel brulee latte
+Chestnut praline latte
+Maple latte
+Spanish latte
+Rose latte
+Ube latte
+Peppermint hot chocolate
+White hot chocolate
+Salted caramel hot chocolate
+Mint hot chocolate
+Spiced hot chocolate
+Hot malted milk
+Hot lemonade
+Hot cranberry juice
+Hot ginger water
+Hot milk tea
+Hot mocha
+Hot oat milk
+Hot vanilla milk
+Hot honey lemon
+Coffee frappuccino
+Cookies and cream milkshake
+Coffee milkshake
+Citrus soda
+Cran raspberry
+Cantaloupe juice
+Cactus water
+Coconut kefir
+Chia fresca
+Chia water
+Carrot ginger juice
+Cherry lemonade
+Cucumber lemonade
+Chocolate egg cream
+Chocolate phosphate
+Cola float
+Cherry Sprite
+Citrus Punch
+Coke Life
+Coke Vanilla Zero
+Cott
+Cragmont
+Califia Farms
+Calistoga
+Crystal Geyser
+Cascade Ice
+Core water
+Coolatta
+Cold brew tonic|coffee tonic
+Charcoal lemonade
+Chlorophyll water
+Collagen water
+Chocolate Yoo-hoo
+Caramel milk
+Chai smoothie
+Cherry smoothie
+Coconut smoothie
+Chocolate protein shake
+Cucumber mint cooler
+Cold coffee
+Coconut horchata
+Chocolisto
+Ceremonial cacao|cacao drink
+Chocolate oat milk
+Condensed milk tea
+Coca-Cola Blak
+Coca-Cola Cherry Zero
+Coke Lime
+Cola Turka
+Cheribundi
+Cream soda float
+Creamsicle shake
+Cookie butter latte
+Cinnamon dolce latte
+Coconut milk latte
+Cold foam cold brew
+Cappuccino freddo
+Coconut cold brew
+Cherry juice drink
+Cranberry spritzer
+Citrus water
+Chamomile lemonade
+Cherry tea
+Ceylon cinnamon tea
+Cola Light
+Coconut milk tea
+Crystal boba
+Coffee jelly drink
+Coconut jelly drink
+Cendol drink
+Chè ba màu|che ba mau
+Calamansi tea
+Corn milk
+Corn juice
+Cucumber juice
+Coconut punch
+Christmas punch
 
 [drop]
 # Not a drink: a company, and a description from a dictionary.

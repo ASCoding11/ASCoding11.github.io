@@ -119,7 +119,7 @@ berry|berries
 sugar apple|sweetsop
 pomelo|shaddock
 mamey|mamey sapote
-grape|concord grape|cotton candy grapes|champagne grapes|black grapes|purple grapes|white grapes|seedless grapes
+grape|concord grape|black grapes|purple grapes|white grapes
 cherry|bing cherry|rainier cherry|maraschino cherry|black cherry
 strawberry|wild strawberry|alpine strawberry
 orange|valencia orange|cara cara orange|cara cara
@@ -231,6 +231,435 @@ Citron melon
 Green bean|string bean
 Vanilla bean|vanilla pod
 Coffee cherry|coffee berry
+# More fruits: named apple, pear, cherry, plum, peach, grape, citrus, melon, fig, date, olive, tomato and avocado varieties, more berries, Australian bush fruits, squashes and gourds (botanical fruits). Then more spellings.
+Cosmic Crisp apple|cosmic crisp
+SweeTango apple|sweetango
+Opal apple
+Northern Spy apple|northern spy
+Macoun apple|macoun
+Empire apple
+Rome apple|rome beauty
+Winesap apple|winesap
+Stayman apple|stayman winesap
+Gravenstein apple|gravenstein
+Jonathan apple
+Idared apple|idared|ida red
+Pinova apple
+Kanzi apple
+Rubens apple
+Kiku apple
+Snapdragon apple
+Zestar apple
+Paula Red apple
+Arkansas Black apple
+Golden Russet apple
+Egremont Russet apple|egremont russet
+Spartan apple
+Lady apple
+Mutsu apple|crispin apple
+Sugarbee apple
+Evercrisp apple
+Autumn Glory apple
+Cameo apple
+Liberty apple
+Newtown Pippin apple|newtown pippin|pippin apple
+Baldwin apple
+Rhode Island Greening apple
+Discovery apple
+Worcester Pearmain apple
+Russet apple
+Lucy Glo apple
+Smitten apple
+Pink Pearl apple
+Calville Blanc apple
+Ashmeads Kernel apple
+Blenheim Orange apple
+Belle de Boskoop apple|boskoop
+Elstar apple
+Topaz apple
+Melrose apple
+Akane apple
+Ruby Frost apple
+Wolf River apple
+Seckel pear
+Forelle pear
+Red Anjou pear|red pear
+Starkrimson pear
+Concorde pear
+Packham pear
+Taylors Gold pear
+Abate Fetel pear
+Rocha pear
+Kieffer pear
+Warden pear
+Hosui pear
+Shinseiki pear
+Twentieth Century pear|20th century pear
+Ya pear
+Korean pear|shingo pear
+Perry pear
+Lapins cherry
+Skeena cherry
+Sweetheart cherry
+Stella cherry
+Montmorency cherry|tart cherry
+Chelan cherry
+Lambert cherry
+Royal Ann cherry|napoleon cherry|queen anne cherry
+Sweet cherry
+Pin cherry
+Sand cherry
+Nanking cherry
+Capulin cherry
+Cherry of the Rio Grande
+Santa Rosa plum
+Italian prune plum|italian plum
+Stanley plum
+Black plum
+Red plum
+Elephant Heart plum
+Satsuma plum
+Japanese plum
+Ume|japanese apricot|ume plum
+Burbank plum
+Friar plum
+Angeleno plum
+Kelsey plum
+Shiro plum
+Methley plum
+Opal plum
+Czar plum
+Wild plum
+American plum
+Chickasaw plum
+Klamath plum
+Sand plum
+Elberta peach
+Red Haven peach|redhaven peach
+OHenry peach
+Georgia peach
+Clingstone peach
+Freestone peach
+Yellow peach
+Indian blood peach|blood peach
+Babcock peach
+White nectarine
+Flat nectarine|donut nectarine
+Blenheim apricot
+Moorpark apricot
+Tilton apricot
+Black apricot
+Thompson seedless grape|thompson seedless|sultana grape
+Crimson seedless grape
+Flame seedless grape
+Red Globe grape
+Muscat grape|muscat
+Moon Drops grape|moon drop grapes|witch finger grapes
+Shine Muscat grape|shine muscat
+Kyoho grape|kyoho
+Niagara grape
+Catawba grape
+Delaware grape
+Autumn Royal grape
+Scarlet Royal grape
+Ruby Roman grape
+Isabella grape
+Chardonnay grape
+Cabernet Sauvignon grape
+Merlot grape
+Pinot Noir grape
+Riesling grape
+Sauvignon Blanc grape
+Zinfandel grape
+Syrah grape|shiraz grape
+Malbec grape
+Tempranillo grape
+Sangiovese grape
+Grenache grape
+Chenin Blanc grape
+Gewurztraminer grape
+Pinot Grigio grape|pinot gris grape
+Zante currant|corinth raisin
+Ponkan
+Dancy tangerine
+Honey tangerine|murcott
+Moro orange
+Tarocco orange
+Sanguinello orange
+Hamlin orange
+Jaffa orange|shamouti orange
+Pera orange
+Ponderosa lemon
+Eureka lemon
+Lisbon lemon
+Pink lemon|variegated pink lemon
+Chinotto
+Hassaku
+Iyokan
+Amanatsu|natsumikan
+Kiyomi
+Setoka
+Mikan
+Kishu mandarin
+Hyuganatsu
+Tachibana orange
+Shikuwasa|shekwasha|hirami lemon
+Jabara
+Daidai
+Mandarinquat
+Lemonquat
+Ortanique
+Temple orange
+Desert lime
+Round lime
+Volkamer lemon
+Rough lemon
+Lumia
+Trifoliate orange
+Nagami kumquat
+Meiwa kumquat
+Marumi kumquat
+Ichang papeda
+Khasi papeda
+Sweet lemon|limetta
+Palestinian sweet lime
+Highbush cranberry|cranberrybush
+Partridgeberry
+Bunchberry
+White mulberry
+Red mulberry
+Black mulberry
+Musk strawberry|hautbois strawberry
+Beach strawberry
+Virginia strawberry
+Albion strawberry
+Chandler strawberry
+Golden raspberry|yellow raspberry
+Red raspberry
+Purple raspberry
+Chester blackberry
+Triple Crown blackberry
+Himalayan blackberry
+Evergreen blackberry
+Silvanberry
+Kotataberry
+Tummelberry
+Wild blueberry|lowbush blueberry
+Highbush blueberry
+Rabbiteye blueberry
+Pink blueberry|pink lemonade blueberry
+Ohelo berry
+Worcesterberry
+Red gooseberry
+Maqui berry
+Calafate berry
+Buffaloberry
+Soapberry
+Oregon grape
+Silverberry
+Mayapple
+Davidson plum
+Kakadu plum
+Illawarra plum
+Burdekin plum
+Lemon aspen
+Muntries
+Bush tomato
+Midyim berry
+Native currant
+Blue quandong
+Wild orange
+Sugar Baby watermelon
+Crimson Sweet watermelon
+Moon and Stars watermelon
+Yellow watermelon
+Seedless watermelon
+Charleston Gray watermelon
+Densuke watermelon
+Square watermelon
+Ogen melon
+Sprite melon
+Piel de sapo|toad skin melon
+Bailan melon
+Yubari King melon|yubari melon
+Sharlyn melon
+Honey kiss melon
+Tuscan cantaloupe
+Athena melon
+Cucamelon|mouse melon|mexican sour gherkin
+Golden honeydew
+Orange honeydew
+Banana melon
+Snake melon|armenian cucumber
+Gaya melon
+Ananas melon
+Kajari melon
+Japanese melon|crown melon|musk melon of japan
+Black Mission fig|mission fig
+Brown Turkey fig
+Calimyrna fig
+Kadota fig
+Adriatic fig
+Celeste fig
+Sycamore fig
+Deglet Noor date|deglet nour
+Barhi date
+Zahidi date
+Ajwa date
+Khalas date
+Sukkari date
+Halawy date
+Mazafati date
+Dayri date
+Thoory date
+Kalamata olive
+Castelvetrano olive
+Manzanilla olive
+Nicoise olive
+Picholine olive
+Cerignola olive
+Gaeta olive
+Arbequina olive
+Black olive
+Green olive
+Heirloom tomato
+Roma tomato
+Beefsteak tomato
+Grape tomato
+Brandywine tomato
+Cherokee Purple tomato
+San Marzano tomato
+Green Zebra tomato
+Sungold tomato
+Yellow pear tomato
+Black Krim tomato
+Kumato
+Hass avocado|haas avocado
+Fuerte avocado
+Bacon avocado
+Reed avocado
+Pinkerton avocado
+Zutano avocado
+Lamb Hass avocado
+Gwen avocado
+Fuyu persimmon
+Hachiya persimmon
+Chocolate persimmon
+Golden kiwi|sungold kiwi|gold kiwi
+Red kiwi
+Japanese quince|flowering quince
+Service tree fruit|sorb apple
+Chequers|wild service tree fruit|checker tree fruit
+Azarole
+Wonderberry|sunberry
+Garden huckleberry
+Litchi tomato|morelle de balbis
+Barrel cactus fruit
+Pitaya agria
+Wild apple
+Snow apple
+Spaghetti squash
+Acorn squash
+Kabocha|kabocha squash
+Hubbard squash
+Delicata squash
+Pattypan squash
+Bottle gourd|calabash gourd
+Ridge gourd
+Pointed gourd
+Ivy gourd
+Thornless blackberry
+Wild raspberry
+Wild blackberry
+Mountain huckleberry
+Red huckleberry
+Evergreen huckleberry
+Black huckleberry
+Bog blueberry
+Apple berry
+Pluerry
+sapodilla|chico fruit|naseberry|sapodilla plum
+cherimoya|chirimoya
+sugar apple|atis
+langsat|lanzones fruit
+starfruit|belimbing|balimbing
+soursop|guyabano
+jamun|duhat|jambolan
+wax apple|macopa
+cupuacu|cupuassu
+gac|gac melon
+citron|etrog
+cloudberry|bakeapple
+lingonberry|cowberry
+# More apple, pear, stone fruit and table and wine grape varieties.
+Honeycrunch apple
+Fireside apple
+Haralson apple
+Honeygold apple
+Sweet Sixteen apple
+Frostbite apple
+Pristine apple
+Ginger Gold apple
+Gold Rush apple|goldrush apple
+Enterprise apple
+Freedom apple
+Jonamac apple
+Cortland apple
+York apple
+Grimes Golden apple
+Esopus Spitzenburg apple
+Roxbury Russet apple
+Cox Pomona apple
+Bramley Seedling apple
+Laxtons Superb apple
+James Grieve apple
+Beauty of Bath apple
+Red Gravenstein apple
+Antonovka apple
+Golden Supreme apple
+Lodi apple
+Yellow Transparent apple
+Duchess of Oldenburg apple
+Fameuse apple
+Smokehouse apple
+Harrow Sweet pear
+Clapp Favorite pear|clapps favorite pear
+Beurre Hardy pear
+Orient pear
+Ayers pear
+Blushing Gold apple
+Rainier peach
+Saturn nectarine
+Arctic Star nectarine
+Fantasia nectarine
+Zee Lady peach
+Montrose apricot
+Harcot apricot
+Goldcot apricot
+Candy apricot
+Angelcot apricot
+Red Flame grape
+Black Corinth grape
+Sable grape
+Jupiter grape
+Mars grape
+Reliance grape
+Canadice grape
+Himrod grape
+Vanessa grape
+Marquis grape
+Interlaken grape
+Steuben grape
+Valiant grape
+Swenson Red grape
+Bluebell grape
+Edelweiss grape
+Somerset grape
+Frontenac grape
+Marquette grape
+Chambourcin grape
+Norton grape
+Concord seedless grape
 
 [drop]
 

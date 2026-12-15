@@ -44,3 +44,189 @@ Hibernaculum
 Redd
 Formicary
 Bower
+
+[add]
+Aerie|aery
+Beaver lodge
+Beaver dam
+Nide
+Columbarium
+Pigeonhole
+Henhouse|hen house
+Chicken coop
+Pigpen|pig pen|hog pen
+Pigsty|pig sty|pigstye
+Piggery
+Cowshed|cow shed|cowhouse|cattle shed
+Shippon|shippen
+Doghouse|dog house
+Dog run
+Rabbit hutch
+Fox den
+Wolf den
+Bear den
+Grotto
+Cavern
+Gullery
+Ternery
+Swannery
+Gannetry
+Puffinry
+Nest box|nesting box|bird box
+Bat roost
+Beehive|bee hive
+Skep
+Wasp nest|wasps nest
+Hornets nest
+Termite mound|termite hill
+Termitarium|termitary
+Ant nest|ants nest
+Ant farm
+Cobweb
+Spiderweb|spider web
+Snail shell
+Fish tank
+Fishbowl|fish bowl
+Tank
+Paludarium
+Insectarium
+Reptile house
+Menagerie
+Wildlife reserve|nature reserve|game reserve
+Safari park|wildlife park
+Mole tunnel
+Mole hole
+Bank burrow
+Otter holt
+Badger sett|set
+Dray
+Tree hole|tree hollow
+Log
+Sheepfold
+Sheepcote
+Pinfold
+Ranch
+Farm
+Farmyard
+Barnyard
+Stockyard
+Feedlot
+Loose box
+Horse stall
+Chicken run|run
+Hennery
+Poultry house
+Duck house
+Dovecot|doocot
+Pigeon loft
+Cowbarn
+Rabbitry
+Hatchery
+Fish farm
+Stew pond|stew
+Vivary
+Oceanarium
+Dolphinarium
+Habitat
+Territory
+Snow den
+Maternity den|natal den
+Whelping box
+Breeding ground
+Spawning ground
+Covert
+Cover
+Haunt
+Hideout|hideaway
+Deer bed
+Deer yard
+Mud nest
+Bird's nest|birds nest
+Cavity|tree cavity
+Pit
+Case|caddis case
+Tube
+Gall
+Mine|leaf mine
+Gallery
+Cell
+Honeycomb|comb
+Marsupium
+Runway
+Crack
+Rock crevice
+Kraal
+Mews
+Cattle pen
+Sheep pen
+Goat pen
+Goat shed
+Lambing shed
+Horsebox
+Bird cage|birdcage
+Hamster cage
+Fish pond
+Garden pond
+Ocean
+Lake
+River
+Forest
+Jungle
+Swamp
+Coral reef
+Kelp forest
+Tide pool
+Riverbank
+Sand burrow
+Mudflat
+Woodpile
+Hayloft
+Haystack
+Straw bed
+Wombat burrow
+Rabbit burrow
+Prairie dog town|dog town
+Gopher hole
+Groundhog burrow
+Snake pit
+Snake hole
+Mousehole|mouse hole
+Rat hole
+Fox hole|foxhole
+Paper nest
+Weaver nest
+Hanging nest
+Floating nest
+Platform nest
+Leaf nest
+Owl box
+Bat house
+Bee box
+Bumblebee nest
+Ant mound
+Formicarium
+Brood chamber
+Nursery
+Creche
+Pupal case
+Silk tent|tent
+Bagworm case
+Communal nest
+Mound nest
+Incubation mound
+Megapode mound
+Seal rookery
+Haul out|haulout
+Sea cave
+Ice cave
+Snow hole
+Sea lion rookery
+Eagle's nest
+Kennels
+Cat bed
+Dog bed
+Dog crate|crate
+Horse barn
+Pole barn
+Animal shelter
+Rescue center

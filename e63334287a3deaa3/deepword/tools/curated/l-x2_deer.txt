@@ -42,3 +42,306 @@ Gerenuk
 Hirola
 Dibatag
 Père David's deer
+
+[add]
+Elk|wapiti
+Caribou
+Barren ground caribou
+Woodland caribou
+Peary caribou
+Svalbard reindeer
+Forest reindeer
+Doe
+Buck
+Fawn
+Hind
+Hart
+Roe buck
+Mule deer buck
+Sitka deer|sitka black tailed deer
+Columbian black tailed deer
+Coues deer
+Florida key deer
+Virginia deer
+Roosevelt elk
+Rocky mountain elk
+Tule elk
+Manitoban elk
+Altai wapiti|altai maral
+Maral
+Bactrian deer|bukhara deer
+Hangul|kashmir stag
+Yarkand deer
+Barbary stag|atlas deer
+Corsican red deer
+Scottish red deer
+Thorold's deer|white lipped deer|thorolds deer
+Shou|tibetan red deer
+Swamp deer
+Calamian deer
+Bawean deer
+Philippine spotted deer|visayan spotted deer
+Philippine deer|philippine sambar
+Javan rusa|timor deer
+Sunda sambar
+Indian sambar
+Formosan sika
+Japanese sika
+Dybowski's deer|manchurian sika
+Persian fallow deer|mesopotamian fallow deer
+Axis deer
+Spotted deer
+Bawean hog deer
+Indian muntjac|red muntjac|barking deer
+Reeves's muntjac|reeves muntjac|chinese muntjac
+Fea's muntjac
+Black muntjac|hairy fronted muntjac
+Giant muntjac
+Leaf muntjac|leaf deer
+Gongshan muntjac
+Truong son muntjac
+Puhoat muntjac
+Bornean yellow muntjac
+Siberian musk deer
+Alpine musk deer
+Forest musk deer
+Himalayan musk deer
+Black musk deer
+Kashmir musk deer
+Chinese water deer
+Korean water deer
+Siberian roe deer
+European roe deer
+Moose bull|bull moose
+Eurasian elk
+Alaska moose
+Chevrotain
+Java mouse deer|lesser mouse deer
+Greater mouse deer
+Water chevrotain
+Indian spotted chevrotain
+Silver backed chevrotain
+Red brocket
+Gray brocket|grey brocket
+Little red brocket
+Pygmy brocket
+Amazonian brown brocket
+Merida brocket
+Dwarf brocket
+Northern pudu
+Southern pudu
+Taruca|north andean deer
+South andean deer
+Andean deer
+Marsh deer
+Pampas deer
+Gray brocket deer
+White tailed deer buck|whitetail|whitetail deer
+Mule deer doe
+Muntjac deer
+Pere david deer|milu
+Schomburgk's deer|schomburgks deer
+Elk deer
+Megaloceros|giant deer
+Stag moose
+Shiras moose
+Mazama deer
+Roe
+Chamois
+Serow
+Goral
+Gemsbok
+Beisa oryx
+Fringe eared oryx
+Arabian gazelle
+Mountain gazelle|idmi
+Rhim gazelle|slender horned gazelle
+Cuvier's gazelle|cuviers gazelle|edmi
+Speke's gazelle|spekes gazelle
+Red fronted gazelle
+Soemmerring's gazelle|soemmerrings gazelle
+Mongolian gazelle
+Tibetan gazelle|goa
+Przewalski's gazelle|przewalskis gazelle
+Persian gazelle
+Sand gazelle|rhim
+Saudi gazelle
+Queen of sheba's gazelle
+Heuglin's gazelle
+Peter's gazelle
+Mhorr gazelle
+Red gazelle
+Indian gazelle
+Springbuck
+Black wildebeest|white tailed gnu
+Blue wildebeest|brindled gnu
+Gnu
+White bearded wildebeest
+Cookson's wildebeest
+Lichtenstein's hartebeest
+Red hartebeest
+Coke's hartebeest|kongoni
+Hunter's hartebeest|hirola antelope
+Tsessebe
+Sassaby
+Korrigum
+Tiang
+Blesbok
+Common duiker|grey duiker|bush duiker
+Blue duiker
+Red forest duiker|natal duiker
+Yellow backed duiker
+Bay duiker
+Zebra duiker
+Black duiker
+Maxwell's duiker
+Harvey's duiker
+Ogilby's duiker
+Jentink's duiker
+Abbott's duiker
+Peters's duiker
+Weyns's duiker
+Red flanked duiker
+Black fronted duiker
+White bellied duiker
+Aders's duiker
+Walter's duiker
+Ruwenzori duiker
+Gunther's dik dik
+Kirk's dik dik
+Salt's dik dik
+Silver dik dik
+Cavendish's dik dik
+Bates's pygmy antelope|bates pygmy antelope
+Pygmy antelope
+Grey rhebok|gray rhebok
+Mountain reedbuck
+Bohor reedbuck
+Southern reedbuck
+Common reedbuck
+Defassa waterbuck
+Ellipsen waterbuck
+Red lechwe
+Kafue lechwe
+Black lechwe
+Nile lechwe|mrs grays lechwe
+Ugandan kob
+White eared kob
+Buffon's kob
+Greater kudu
+Mountain bongo
+Lowland bongo
+Western sitatunga
+Imbabala|cape bushbuck
+Harnessed bushbuck
+Kewel
+Lord derby's eland|derby eland
+Taurotragus
+Cape eland
+Bluebuck|blue antelope
+Bubal hartebeest
+Giant sable antelope|giant sable
+Sable
+Roan
+Bluebok
+Tora hartebeest
+Swayne's hartebeest
+Klipspringer antelope
+Cape grysbok
+Sharpe's grysbok
+Grysbok
+Steinbok
+Raphicerus
+Zanzibar antelope|suni antelope
+Beira antelope
+Dibatag gazelle|clarkes gazelle
+Long necked gazelle
+Giraffe gazelle
+Tibetan antelope
+Saiga antelope
+Mongolian saiga
+Blackbuck antelope|indian antelope
+Chousingha
+Nilgau|blue bull
+Indian blackbuck
+Chinkara gazelle
+American antelope|prongbuck
+Sonoran pronghorn
+Peninsular pronghorn
+Mohave pronghorn
+Impala ram
+Black faced impala
+Springbok ram
+Royal antelope african
+Dwarf antelope
+Tetracerus
+Bushbuck antelope
+Spiral horned antelope
+Water antelope
+Marsh antelope
+Grant's gazelle
+Thomson gazelle|tommy|tommies
+Gazella
+Dorcas
+Gemsbuck
+Oryx gazella
+Kudus
+Elands
+Bontebuck
+Dikdik
+Muntiacus
+Pseudoryx|saola|vu quang ox
+Four horned deer
+Chital deer
+Barasinga
+Sangai|manipur brow antlered deer
+Thamin|burmese brow antlered deer
+Brow antlered deer
+Siamese elds deer
+Rucervus
+Rusa
+Sambar deer
+Calamian hog deer
+Indochinese hog deer
+Kuhl's deer
+Prince alfred's deer
+Visayan deer
+Cervus
+Wapiti elk
+Moose cow
+Cow elk
+Bull elk
+Spike buck|spike
+Muley
+Blacktail
+Brocket
+Hydropotes
+Moschus
+Tragulus
+Antilope
+Gerenuk antelope
+Addax antelope|screwhorn antelope
+White oryx
+Arabian white oryx
+Scimitar horned oryx
+East african oryx
+Duikerbok
+Kirk dik dik
+Klipbok
+Oribi antelope
+Kongoni hartebeest
+Topi antelope
+Common tsessebe
+Bangweulu tsessebe
+Southern lechwe
+Puku antelope
+Kob antelope
+Lesser kudu antelope
+Nyala antelope
+Mountain nyala antelope
+Bongo antelope
+Eland antelope
+Giant eland antelope
+Sitatunga antelope
+Pronghorn antelope
+Chiru antelope

@@ -71,6 +71,374 @@ Oil wrestling
 # (every hand-written answer of weight 3 to 5 is on the said list)
 
 [add]
+brazilian jiu jitsu|bjj
+japanese jujutsu|jujitsu
+small circle jujitsu
+gracie jiu jitsu
+10th planet jiu jitsu
+no gi grappling
+submission wrestling
+folkstyle wrestling|collegiate wrestling
+scholastic wrestling
+beach wrestling
+pehlwani
+yagli gures
+khuresh
+chidaoba
+gushtigiri
+backhold wrestling|scottish backhold
+lancashire wrestling
+devon wrestling
+gouren
+lutte bretonne
+sumo wrestling
+judo jitsu
+sport jujitsu
+freestyle judo
+kosen judo
+dutch kickboxing
+american kickboxing
+japanese kickboxing
+k 1
+full contact karate
+point fighting
+sport karate
+kyokushin karate
+shotokan karate
+goju ryu karate
+wado ryu karate
+uechi ryu karate
+okinawan karate
+kenpo karate
+american kenpo
+chinese kenpo
+hawaiian kenpo
+shorinji ryu
+chito ryu
+seido juku
+ashihara karate
+enshin karate
+seidokaikan
+budokan karate
+shukokai
+shindo jinen ryu
+ryuei ryu
+motobu ryu
+matsubayashi ryu
+kosho ryu
+daito ryu|daito ryu aiki jujutsu
+hakko ryu
+yoseikan budo
+shintaido
+nippon kempo
+kudo daido juku
+taido
+jukendo
+tankendo
+bajutsu
+sojutsu
+naginatajutsu
+kyujutsu
+battojutsu
+jojutsu
+tessenjutsu
+kusarigamajutsu
+shurikenjutsu
+hojojutsu
+juttejutsu
+itto ryu
+katori shinto ryu
+kashima shinto ryu
+yagyu shinkage ryu
+muso jikiden eishin ryu
+tenshin shoden katori shinto ryu
+bujinkan
+genbukan
+koryu
+gendai budo
+yoshinkan aikido
+ki aikido
+tomiki aikido
+aikikai
+iwama ryu
+kumdo
+gumdo
+tukong moosul
+teukgong moosul
+kyuk too ki
+gongkwon yusul
+hwarangdo
+subak
+yongmudo
+gicheon
+taekkyeon
+itf taekwondo
+wtf taekwondo|world taekwondo
+olympic taekwondo
+soo bahk do
+moo duk kwan
+chung do kwan
+jidokwan
+northern shaolin
+southern shaolin
+shaolin kung fu
+wudang
+wudang tai chi
+yang style tai chi
+chen style tai chi
+wu style tai chi
+sun style tai chi
+hao style tai chi
+tai chi chuan|taijiquan
+qigong
+baji
+piguazhang
+tongbeiquan
+changquan|long fist
+nanquan|southern fist
+tiger crane
+white crane
+fujian white crane
+five ancestors|ngo cho kun
+five animals
+tiger style
+snake style
+leopard style
+dragon style
+monkey style
+mantis style
+northern praying mantis
+southern praying mantis
+hung ga
+lau gar
+mok gar
+li gar
+choy gar
+fut gar
+bak mei
+dragon kung fu|lung ying
+white eyebrow
+wing tsun
+ving tsun
+weng chun
+yong chun
+fujian yongchun
+emei kung fu
+xingyi
+yiquan
+liuhebafa
+taizuquan
+hong quan
+chaquan
+huaquan
+sanshou
+kuoshu
+lei tai
+san da
+modern wushu
+taolu
+kung fu san soo
+jow ga
+pak hok pai
+southern dragon
+hakka kung fu
+tibetan crane
+lama pai
+hop gar
+yau kung mun
+silat melayu
+pencak silat
+silek
+seni gayung fatani
+cimande
+setia hati
+merpati putih
+kuntao
+tarung derajat
+bersilat
+gayong
+arnis
+eskrima|escrima
+kali sikaran
+balintawak
+pekiti tirsia kali
+doce pares
+lameco eskrima
+inosanto kali
+yaw yan
+dumog
+buno
+muay chaiya
+muay korat
+muay lopburi
+muay thasao
+lerdrit
+banshay
+naban
+pradal serey
+tomoi
+musti yuddha
+malla yuddha
+varma kalai
+kuttu varisai
+adimurai
+lathi khela
+mardani khel
+pari khanda
+thoda
+inbuan
+mukna
+huyen langlon
+vajra mushti
+bothati
+binot
+kapap
+lotar
+hisardut
+defendo
+fairbairn system
+combatives
+modern army combatives|mac
+marine corps martial arts program|mcmap
+sport sambo
+freestyle sambo
+buza
+ryabko systema
+rossiyskiy stil
+kadochnikov system
+savate boxe francaise|boxe francaise
+la canne
+chausson
+lutte parisienne
+english boxing
+bare knuckle boxing
+olympic boxing|amateur boxing
+professional boxing
+pugilism
+fisticuffs
+dirty boxing
+cuban boxing
+muay lao
+huka huka
+maculele
+capoeira angola
+capoeira regional
+capoeira contemporanea
+batuque
+knocking and kicking
+susa
+juego del palo canario|juego del palo
+lucha canaria
+lucha leonesa
+aluche
+leonese wrestling
+ranggeln
+hosenlupf
+bökh|bokh
+koshti pahlevani
+zurkhaneh
+var zesh e pahlavani
+pahlevani
+evala
+gidigbo
+nguni stick fighting
+istunka
+donga
+coreeda
+bataireacht irish
+collar and elbow
+irish stick fighting
+sword fighting
+saber fencing|sabre fencing
+foil fencing
+epee fencing
+olympic fencing
+kendo fencing
+sport fencing
+historical fencing
+backsword
+smallsword
+sword and buckler
+rapier fencing
+messer fencing
+ringen
+liechtenauer
+german longsword
+italian longsword
+jieitaikakutojutsu
+mixed martial arts
+cage fighting
+ultimate fighting
+submission grappling
+greco roman
+catch as catch can
+pro wrestling
+arm wrestling
+leg wrestling
+indian wrestling
+belt wrestling
+alysh
+kazakh kures|kazaksha kures
+trinte
+tai boxing
+filipino martial arts
+indonesian martial arts
+korean martial arts
+japanese martial arts
+chinese martial arts
+okinawan kobudo
+ryukyu kobujutsu
+staff fighting
+gun fu
+jailhouse rock|52 blocks
+fifty two hand blocks
+haganah
+kombato
+defence lab
+keysi fighting method
+hybrid martial arts
+tang soo do moo duk kwan
+cuong nhu
+vo co truyen
+binh dinh martial arts
+vietnam vo dao
+qwan ki do
+vo thuat
+nhat nam
+sanuces ryu
+limalama
+lua
+hawaiian lua
+kapu kuialua
+okinawa te
+bugei
+budo taijutsu
+taijutsu
+koppojutsu
+koshijutsu
+gyokko ryu
+togakure ryu
+kukishin ryu
+bujutsu
+ninpo
+ryukyu kempo
+kyusho jitsu
+pressure point fighting
+dim mak
+yaw yan sayaw
+sikaran philippine
+hand to hand combat
+wrestle boxing
+lucha mexicana
+shoot wrestling
+puroresu
+bareknuckle fighting
+power slap
+stick and knife
+knife fighting
+tomahawk fighting
+horseback archery
+mounted archery
 # More names for answers the list has. A kind of an answer is a spelling of it ("bare knuckle boxing" is boxing,
 # "folkstyle" is the wrestling of American schools).
 boxing|bare knuckle boxing|bare knuckle fighting|bareknuckle boxing|olympic boxing|amateur boxing

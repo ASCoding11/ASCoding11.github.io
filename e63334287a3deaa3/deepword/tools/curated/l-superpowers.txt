@@ -127,6 +127,367 @@ super swimming
 digging
 
 [add]
+# plural spellings that belong to the singular answer
+rocket power|rocket powers
+mirror image|mirror images
+cold absorption
+light absorption
+matter absorption
+energy healing
+magic sensing
+life sensing
+death sensing
+spirit sensing
+ghost sensing
+evil sensing
+water sensing
+metal sensing
+mineral sensing
+weather sensing
+earthquake sensing
+direction sensing
+time sensing
+thought projection
+sound mimicry
+ventriloquism
+singing powers
+musical hypnosis
+writing reality
+rune magic
+sigil magic
+bone magic
+fire magic
+earth magic
+lightning magic
+nature magic
+healing magic
+space magic
+gravity magic
+dream magic
+spirit magic
+celestial magic
+star magic
+sun magic
+druid magic
+shamanism
+cursing
+blessing touch
+oath binding
+contract magic
+soul binding
+soul sight
+water travel
+fire travel
+plant travel
+earth travel
+lightning travel
+light travel
+cloud riding
+storm riding
+wave riding
+ice sliding
+blizzard creation
+rain powers
+fog creation
+mist creation
+flood creation
+mountain moving
+continent moving
+planet moving
+star creation
+antimatter
+dark matter powers
+quantum powers
+quantum tunneling
+probability sight
+infinite possibilities
+alternate selves
+summoning alternate selves
+narrative control
+meta awareness
+fourth wall awareness
+item summoning
+mount summoning
+vehicle summoning
+army summoning
+ghost army
+golem creation
+homunculus creation
+clone creation
+breathing life into objects
+toy animation
+statue animation
+shadow animation
+puppet creation
+doll control
+nail growth
+quill shooting
+phoenix tears
+healing blood
+immortal blood
+werecreature
+shapeshifting into animals
+mythical creature form
+titan form
+kaiju form
+god form
+angel form
+demon form
+devil form
+animal companion
+familiar
+dragon riding
+monster taming
+horse whispering
+dog whispering
+pyrokinesis
+cryokinesis
+electrokinesis
+cryomancy
+pyromancy
+hydromancy
+aeromancy
+geomancy
+chronomancy
+biokinesis
+vitakinesis
+necrokinesis
+lumenkinesis
+magnokinesis
+gravikinesis
+astrokinesis
+cosmokinesis
+lithokinesis
+crystallokinesis
+ergokinesis
+dermokinesis
+trichokinesis
+cyberkinesis
+plasma manipulation
+time manipulation
+lightning manipulation
+magnetism manipulation
+friction manipulation
+inertia control
+biological manipulation
+disease manipulation
+gas manipulation
+cloud manipulation
+fog manipulation
+mist manipulation
+steam manipulation
+mud manipulation
+rock manipulation
+thread manipulation
+web creation
+silk generation
+slime generation
+goo manipulation
+oil manipulation
+ash manipulation
+dust manipulation
+salt manipulation
+sugar manipulation
+cake creation
+cooking powers
+cold generation
+fire generation
+ice generation
+water generation
+electricity generation
+wind generation
+sound generation
+heat vision
+freeze breath
+ice breath
+spike projection
+healing factor
+regeneration
+cure any disease
+detox
+cleansing
+precognition
+clairsentience
+telepathy
+empathy powers
+mental link
+mind projection
+dream entering
+dream invasion
+nightmare creation
+hypnosis
+voice command
+glamour
+cloaking
+optical camouflage
+# (merged into mirror image)
+intangibility
+spectral form
+possession of objects
+animating statues
+puppet master powers
+marionette control
+nerve control
+pain inducement
+damage reflection
+energy reflection
+force reflection
+shield creation
+barrier creation
+telepathic immunity
+radiation immunity
+electric immunity
+bulletproof skin
+invulnerability
+nigh invulnerability
+super vision
+telescopic vision
+ultraviolet vision
+360 degree vision
+heat sensing
+danger sense
+sixth sense
+super reflexes
+super dexterity
+stretching
+malleable body
+shadow body
+electric body
+lightning body
+light body
+plasma body
+lava body
+cloud body
+cat form
+bird form
+fish form
+insect form
+swarm form
+ant powers
+bee powers
+bat powers
+cat powers
+shark powers
+lion powers
+gorilla strength
+bear strength
+cheetah speed
+owl vision
+dog smell
+snake powers
+lizard regeneration
+octopus powers
+jellyfish sting
+electric eel powers
+butterfly wings
+dragonfly wings
+demon wings
+flight
+hovering
+# (merged into rocket power)
+super leaping
+wall running
+super swimming speed
+fins
+amphibious
+cold blooded
+never get hungry
+deathlessness
+cheating death
+oracle powers
+reading auras
+reading body language
+lie detecting
+knowing names
+knowing languages
+speaking every language
+talking to spirits
+talking to birds
+talking to insects
+beast mastery
+flower blooming
+tree growing
+vine control
+earthquake creation
+tsunami creation
+storm creation
+tornado creation
+hurricane creation
+lightning summoning
+rain making
+snow making
+day and night control
+starlight powers
+planet creation
+world building
+power stealing
+power copying
+mimicry
+freezing touch
+burning touch
+shocking touch
+turning things to stone
+turning things to ice
+turning invisible
+turning into animals
+turning into objects
+growing giant
+going giant
+shrinking tiny
+mass shifting
+super weight
+super density
+unstoppable force
+super driving
+vehicle control
+electronics control
+computer control
+internet access in your head
+technopathic hacking
+bionic eye
+bionic legs
+mechanical wings
+energy armor
+light saber|lightsaber
+magic wand
+magic staff
+magic sword
+potion making
+conjuration
+evocation
+divination
+abjuration
+enchanting objects
+summoning spirits
+summoning demons
+summoning dragons
+summoning familiars
+opening portals
+creating doors
+blinking
+short range teleportation
+long range teleportation
+teleporting others
+object teleportation
+apporting
+spatial awareness
+super navigation
+perfect direction
+photographic memory
+genius intellect
+super logic
+super creativity
+super art skills
+super dancing
+super beauty
+super luck
+super cooking
+super stealth
+noiselessness
+scentlessness
+undetectability
+anonymity
+forgettable presence
 # ---- more spellings for answers the list already has
 flying|the ability to fly|can fly|to fly|power of flight|being able to fly|flying power|super flight|flight power|flying fast|soaring|fly like superman
 invisibility|go invisible|become invisible|invisibility power|invisable|invisibilty|power of invisibility|turn invisible|being invisable|invisibility cloak|vanish|vanishing|disappearing|disappear

@@ -49,6 +49,151 @@ gauss
 rankine
 
 [add]
+Kilowatt
+Megawatt
+Gigawatt
+Terawatt
+Milliwatt
+Microwatt
+Kilowatt hour
+Megawatt hour
+Gigawatt hour
+Terawatt hour
+Watt hour
+Watt second
+Watt peak
+Kilowatt peak
+Kilovolt
+Millivolt
+Microvolt
+Megavolt
+Volt ampere
+Kilovolt ampere
+Megavolt ampere
+Volt ampere reactive
+Milliamp
+Microamp
+Nanoamp
+Kiloampere
+Ampere hour
+Milliampere hour
+Ampere turn
+Kilojoule
+Megajoule
+Gigajoule
+Terajoule
+Millijoule
+Kilojoule per mole
+Joule per mole
+Joules per kilogram
+Kilonewton
+Meganewton
+Millinewton
+Newton metre
+Newton second
+Newtons per metre
+Kilohertz
+Megahertz
+Gigahertz
+Terahertz
+Millihertz
+Kilopascal
+Gigapascal
+Hectopascal
+Pascal second
+Microfarad
+Nanofarad
+Picofarad
+Millihenry
+Microhenry
+Kilohm
+Megohm
+Milliohm
+Millitesla
+Microtesla
+Nanotesla
+Milligray
+Millisievert
+Microsievert
+Kilobecquerel
+Megabecquerel
+Millikelvin
+Microkelvin
+Nanokelvin
+Millicoulomb
+Microcoulomb
+Kilodalton
+Decibel watt
+Dbm
+Watt per metre kelvin
+Watts per square metre
+Statvolt
+Abvolt
+Abfarad
+Abhenry
+Statfarad
+Stathenry
+Statohm
+Statcoulomb
+Statampere
+Mho
+Daraf
+Gunter's chain
+Thomson
+Mayer
+Bohr magneton
+Nuclear magneton
+Siegbahn
+X unit
+Clark degree|degree clark
+Sabin
+Hounsfield unit
+centimorgan
+Richter scale
+Beaufort scale
+Mohs scale
+Fujita scale
+Enhanced Fujita scale
+Saffir-Simpson scale
+Mercalli scale
+Brinell hardness
+Rockwell hardness
+Vickers hardness
+Knoop hardness
+Shore hardness|shore durometer
+Mooney viscosity
+Saybolt universal second
+Redwood second
+Hazen unit
+Jackson turbidity unit
+Lovibond
+Degree Oechsle|oechsle
+Twaddell
+Haugh unit
+Pauling scale
+Bark scale
+Douglas sea scale
+Apgar score
+Degree Romer
+Degree Delisle
+Kardashev scale
+Torricelli
+Lenz
+Ampere
+Volta
+Kelvin scale
+Celsius scale
+Fahrenheit scale
+Rankine scale
+Julian year
+Violle
+Blondel
+Talbot
+Balling
+Mickey
+Millihelen
+Helen
+Planck energy
 # Named after a person, and let in by hand: each checked against who it honours.
 mach
 rankine
@@ -76,7 +221,6 @@ oersted
 darwin
 franklin
 einstein
-centimorgan
 reaumur scale
 dobson unit
 erlang

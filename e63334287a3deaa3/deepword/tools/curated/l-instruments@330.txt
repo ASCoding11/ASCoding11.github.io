@@ -230,6 +230,128 @@ prepared piano
 tack piano
 electric harp
 synthesizer guitar
+bass guitar
+acoustic bass guitar
+classical guitar
+seven string guitar
+archtop guitar
+jazz guitar
+tenor guitar
+travel guitar
+russian guitar|seven string russian guitar
+jarana
+jarana jarocha
+bandola
+laud
+timple
+braguinha
+machete
+rajao
+viola caipira
+viola braguesa
+viola amarantina
+ukulele bass|u bass
+baritone ukulele
+five string banjo
+plectrum banjo
+banjo mandolin
+guitjo
+banjitar
+mandolute
+irish bouzouki
+cura saz
+tzouras
+lavta
+tar
+vichitra veena
+chitra veena
+gottuvadhyam
+swarmandal
+hammered dulcimer
+mandore
+vihuela de arco
+baroque guitar
+baroque violin
+violino piccolo
+viola pomposa
+arpeggione
+lirone
+lira da braccio
+tagelharpa
+cajun fiddle
+five string violin
+electric viola
+contrabass
+xalam
+gimbri|sintir|guembri
+goje
+inanga
+bolon
+endongo
+kundi
+marovany
+celtic harp
+welsh triple harp|triple harp
+wire strung harp
+paraguayan harp|arpa paraguaya
+arpa llanera
+andean harp
+chang
+angular harp
+kugo
+konghou
+ajaeng
+yatga
+dan nhi
+dan ty ba
+dan day
+qinqin
+byzaanchy
+lyra
+lahuta
+sarinda
+taus
+chikara
+kamaicha
+rababa
+imzad
+torban
+contrabass balalaika
+prim balalaika
+brac
+bisernica
+cuatro venezolano
+cuatro puertorriqueno
+walaycho
+hualaycho
+chillador
+jaran
+barbat
+gambus
+qanbus
+cumbus lute
+waldzither
+hummel
+epinette des vosges
+scheitholt
+fretless zither
+guitar zither
+marxophone
+ukelin
+violin uke
+upright piano
+concert grand
+square piano
+lyre harp
+phorminx
+barbiton
+sambuca
+trigon
+harpejji
+warr guitar
+steel string guitar
+twelve string bass
+bandolim
 
 [drop]
 # A keytar is a keyboard worn like a guitar: it has no strings.

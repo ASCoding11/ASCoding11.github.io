@@ -267,6 +267,334 @@ chick fil a|chick-fil-a|chickfilet|chick fil et
 max|max hamburgers|max premium burgers
 church's chicken|church's texas chicken
 a and w|a&w|a & w|a&w restaurants|a and w restaurants
+# ---- batch 18: more fast food chains, worldwide and from the past
+Freebirds World Burrito|freebirds
+Chronic Tacos
+Taco Mayo
+Taco Tico
+Pollo Regio
+Hot Head Burritos
+Wing Zone
+Buffalo Wings and Rings|wings and rings
+Pluckers
+Epic Wings
+Wing It On
+Dickey's Barbecue Pit|dickeys
+Sonny's BBQ|sonnys bbq
+Famous Dave's|famous daves
+Mission BBQ
+Rudy's BBQ|rudys
+Shane's Rib Shack
+Papaya King
+Pink's Hot Dogs|pinks hot dogs
+Superdawg
+Teddy's Bigger Burgers
+Char-Grill|char grill
+Hopdoddy
+Elevation Burger
+Bareburger
+Steak Escape
+Pizza Patron
+Rocky Rococo
+Pizza Factory
+Peter Piper Pizza
+Mountain Mike's Pizza|mountain mikes
+Straw Hat Pizza
+Garlic Jim's
+Uncle Maddio's
+Pie Five
+Your Pie
+Villa Italian Kitchen|villa pizza
+Noble Roman's|noble romans
+Newk's Eatery|newks
+Cosi
+Planet Sub
+Cheba Hut
+Groucho's Deli
+Snarf's|snarfs
+Jon Smith Subs
+Maryland Fried Chicken
+Grandy's|grandys
+Tastee Freez|tastee freeze
+16 Handles
+Orange Leaf
+Golden Spoon
+Yogen Fruz
+Llaollao|llao llao
+Black Rock Coffee
+Ziggi's Coffee
+PJ's Coffee
+Coffee Beanery
+Tully's Coffee|tullys
+Philz Coffee
+Blue Bottle Coffee|blue bottle
+Cafe Amazon
+Cafe Coffee Day|ccd
+Barista Coffee
+Chaayos
+Chai Point
+Kopi Kenangan
+Janji Jiwa
+Tomoro Coffee
+Zus Coffee
+Tealive
+Yi Fang
+Presotea
+Machi Machi
+Espresso House
+Joe and the Juice|joe & the juice
+Robin's Donuts|robins donuts
+Coffee Time
+Williams Fresh Cafe
+Lick's Homeburgers|licks
+Teriyaki Experience
+Sushi Shop
+Chungchun Rice Dog|chungchun
+Freshii
+Jugo Juice
+Pizza 73
+Panago
+241 Pizza
+Chez Ashton|ashton
+Lafleur
+Benny and Co|benny & co
+Taco Del Mar
+Burrito Boyz
+Cornish Bakery
+Bleecker Burger|bleecker
+Burger and Lobster|burger & lobster
+MEATliquor|meat liquor
+Sam's Chicken
+Favorite Chicken|favorite fried chicken
+Roosters Piri Piri
+Fireaway Pizza
+Pizza GoGo
+Franco Manca
+Boojum
+Four Star Pizza
+Bagelstein
+Columbus Cafe
+Pitaya
+Speed Rabbit Pizza
+La Mie Caline
+Marie Blachere
+Exki
+Panos
+Kwalitaria
+Bram Ladage
+Burgerme
+Peter Pane
+Call a Pizza
+Joey's Pizza
+Kamps
+Holy Cow
+Brezelkonig|brezelkönig
+Cioccolatitaliani
+La Piadineria|piadineria italiana
+Alice Pizza
+Pizzium
+Grom
+Amorino
+Lizarran
+La Tagliatella
+Ginos
+Bocatta
+Granier
+Bafra Kebab
+Da Grasso
+Sticks'n'Sushi|sticks n sushi
+Shokoladnitsa
+Chaynaya Lozhka
+Mu-Mu|mu mu
+Usta Donerci
+Kahve Dunyasi
+Big Chefs
+Goody's Burger House|goodys
+Everest Greece|everest
+Grigoris
+Coffee Island
+Mikel Coffee
+Malak al Tawook
+Kababji
+Roadster Diner
+Allo Beirut
+Buffalo Burger
+Gad
+Zooba
+Burgers Bar
+Moses Burger|moses
+Aroma Espresso Bar|aroma
+Cofix
+Agadir Burger|agadir
+Biryani By Kilo|bbk
+Behrouz Biryani
+Box8
+Bikanervala
+Sagar Ratna
+Saravana Bhavan
+Adyar Ananda Bhavan|a2b
+Kailash Parbat
+Nirula's|nirulas
+La Pino'z|la pinoz
+Oven Story
+Mojo Pizza
+Smokin' Joe's|smokin joes
+Theobroma
+Rolls Mania
+Kathi Junction
+Student Biryani
+Broadway Pizza
+OPTP
+Kababjees
+Yellow Cab Pizza
+Andok's|andoks
+Baliwag Lechon Manok|baliwag
+Army Navy Burger|army navy
+Zark's Burgers|zarks
+Master Siomai
+Hen Lin
+Ministop
+Gusto|gusto restaurant
+Jonathan's|jonathans
+Royal Host
+Yayoiken
+Fuji Soba|fujisoba
+Hamazushi|hama sushi
+Kappa Sushi
+Tenkaippin
+Kourakuen
+Gyoza no Ohsho|ohsho
+Hidakaya
+Origin Bento
+BHC Chicken|bhc
+Goobne
+Pelicana
+Ediya Coffee|ediya
+Mega Coffee
+Compose Coffee
+Paik's Coffee|paiks coffee
+Hong Kong Banjeom
+Sinjeon Tteokbokki|sinjeon
+Yupdduk|dongdaemun yeopgi tteokbokki
+Mr. Pizza|mr pizza
+Pizza School
+Frank Burger
+Myungrang Hot Dog|myeongnang hotdog
+Lao Xiang Ji|laoxiangji
+Xiabu Xiabu
+Ajisen Ramen
+Little Sheep
+Fairwood
+Tsui Wah
+50 Lan|fifty lan
+Chun Shui Tang
+Comebuy
+Hot-Star Large Fried Chicken|hot star
+Killiney Kopitiam|killiney
+4Fingers Crispy Chicken|4fingers
+Mr Bean
+Stuff'd|stuffd
+Encik Tan
+Ramly Burger
+Richiamo Coffee
+SugarBun
+Rotiboy
+PappaRich
+J.Co Donuts|jco
+Bakmi GM
+Solaria
+MK Restaurants|mk suki
+S&P|s and p
+Trung Nguyen Legend|trung nguyen
+Pho 24
+Pho Hoa
+Pizza Capers
+Eagle Boys
+Jesters Pies
+Brumby's Bakery|brumbys
+Bakers Delight
+Michel's Patisserie|michels
+Hudsons Coffee
+Ribs and Burgers
+Sumo Salad
+Soul Origin
+Jamaica Blue
+Zarraffa's Coffee|zarraffas
+Hog's Breath Cafe|hogs breath
+Frango
+Henny's|hennys
+Lenard's|lenards
+Chargrill Charlie's|chargrill charlies
+Hell Pizza
+Sal's Pizza
+Columbus Coffee
+Mexicali Fresh
+St Pierre's Sushi|st pierres
+Georgie Pie
+Ragazzo
+Mania de Churrasco
+Crepes and Waffles
+Presto
+Sandwich Qbano
+Norky's|norkys
+Rokys
+Pollo Granjero
+Pollo Brujo
+El Fogoncito
+Tacos El Califa|el califa
+Dona Tota
+Super Pollo
+Arturo's|arturos
+Tropiburger
+Doggis
+Juan Maestro
+Schopdog
+Cafe Martinez
+Bonafide
+Kentucky Pizza
+Ugi's|ugis
+Royal Castle
+Mother's Jamaica|mothers
+Juici Patties
+Tastee Patties
+Island Grill
+Barcelos
+Pedros
+Captain DoRegos
+Simply Asia
+Wakaberry
+Milky Lane
+Mama Cass
+Tastee Fried Chicken|tfc
+Crunchies
+The Place
+Bukka Hut
+Kenchic Inn|kenchic
+Big Square
+Kazouza
+Burger Chef
+Howard Johnson's|howard johnsons|hojo
+Lums
+Red Barn
+Burger Queen
+Chi-Chi's|chi chis
+Sandy's|sandys
+Henry's Hamburgers
+Wetson's
+Gino's Hamburgers|ginos hamburgers
+Hot 'n Now|hot n now
+G.D. Ritzy's|ritzys
+Druther's|druthers
+D'Lites|dlites
+Minnie Pearl's Chicken
+Chicken George
+Little Tavern
+Hot Shoppes
+Zantigo
+Naugles
+Taco Viva
+Pup 'N' Taco|pup n taco
+El Chico
 
 [drop]
 # Duplicates of chains the list has under another name: their names are now spellings of those chains.

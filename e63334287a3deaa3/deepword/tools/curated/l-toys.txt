@@ -208,6 +208,523 @@ weebles
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+egg shaker|egg shakers
+Stuffed giraffe
+Stuffed lion
+Stuffed tiger
+Stuffed monkey
+Stuffed dinosaur
+Stuffed dolphin
+Stuffed horse
+Stuffed pig
+Stuffed owl
+Stuffed sloth|sloth plush
+Stuffed panda
+Stuffed fox
+Stuffed koala
+Stuffed shark|shark plush
+Stuffed octopus|octopus plush|reversible octopus
+Stuffed frog
+Stuffed turtle|sea turtle plush
+Stuffed whale
+Stuffed duck
+Stormtrooper figure
+Snoopy plush
+SpongeBob toys|spongebob plush
+Scooby-Doo toys|scooby doo plush
+Shrek toys
+Simba plush
+Spyro figure
+Seahorse plush
+Starfish toy
+Squid toy
+Space blaster
+Splash ball|water bomb ball
+Sushi squishy
+Slime egg
+Sticker sheet
+Stacking stones
+Shape blocks
+Spinning globe
+Ship in a bottle
+Model ship
+Stunt plane
+Seaplane toy
+Solar system model
+Skeleton model
+Swan float
+Shark float
+Sand sifter
+Sand rake
+Sand shovel
+Shovel and pail
+Sprinkler mat
+Star Wars Lego
+Spider-Man Lego
+Super Mario Lego
+Shut the box
+Stack Attack
+Snowboard toy
+Shopkins house
+Sound machine toy
+Spinning wheel toy
+Space station playset
+Safari animals
+Sea animals toys
+Sheep plush
+Squeaky ball
+Shooting gallery toy
+Sticker maker
+Snail toy
+Stack and roll cups
+Sky Dancers
+Speak and Math
+Softball
+Sandcastle mould|sandcastle mold|sandcastle kit|sandcastle moulds
+Snorkel set
+Swim ring|inflatable ring
+Stuffed unicorn
+Superman figure
+Spaceship toy|toy spaceship
+Space shuttle toy
+Steam engine toy|toy steam engine|mamod steam engine
+Submarine toy|toy submarine
+Sports car toy
+Steamroller toy
+Skateboard ramp
+Scooter board
+Seesaw|teeter totter
+Spring rider
+Squirt gun
+Spiky ball
+Sensory bottle
+Stacking blocks
+Stamp pad
+Sand art
+String art kit
+Scratch and sniff stickers
+Sculpey
+Silly String
+Stink bomb
+Snap pops|bang snaps|snappers
+Snake in a can
+Squirting flower
+Sonic screwdriver toy
+Secret decoder ring
+Squeeze toy
+Sound book
+Shape puzzle
+Scrabble
+Sorry
+Stratego
+Settlers of Catan|catan
+Sequence
+Scattergories
+Sleeping Queens
+Spot It|dobble
+Sushi Go
+Splendor
+Skip-Bo
+Slapzi
+Stay Alive
+Screwball Scramble
+Shark Bite
+Sneaky Snacky Squirrel
+Steiff bear|steiff
+Sindy|sindy doll
+Starting Lineup figures
+Super Mario figure
+Web shooter|spider-man web shooter
+Squinkies
+Stikbot
+Subbuteo
+Splat ball
+Sticky ball
+Shaving set toy
+Sheriff badge
+Spaceman figure
+Snowball maker
+Snow brick maker
+Stretchy toy
+Stencil set|stencils
+Space Lego
+Stunt bike toy
+Sensory board
+Story cubes
+Sit-and-ride toy|sit on toy
+Spring horse
+Stomp racers
+Steering wheel toy
+Sound puzzle
+Spinning drum
+Sound and light toy
+Smart watch for kids
+Sand wheel
+Seashell collection kit
+Soap bubble wand|bubble wand
+Snowman kit
+Sparkle wand
+Spin and Learn
+Shaker egg|egg shaker
+Soft blocks
+Sit and stand walker
+Stuffed bunny
+Stuffed cat
+Stuffed elephant
+Stuffed penguin
+Snake toy|toy snake|rubber snake
+Shark toy|toy shark
+Spider toy|fake spider|toy spider
+Stegosaurus toy
+Spinosaurus toy
+Saber-tooth tiger toy
+Stunt car|stunt car toy
+Supercar model
+Sega Dreamcast|dreamcast
+Sega Saturn
+Sega Game Gear|game gear
+Sega Master System
+Steam Deck
+Switch Lite
+Sticky wall climber|wacky wallwalker|wall walker
+Shashibo
+Solar robot kit
+Sand table
+Spinning ratchet|ratchet noisemaker
+Snap blocks
+Space Invaders handheld
+Squirrel toy
+Zoids
+M.A.S.K.|mask toys
+Thundercats figures
+Tiny Tears
+Cry Babies
+Reborn doll
+Blythe doll|blythe
+Jem doll
+Holly Hobbie doll|holly hobbie
+Lalaloopsy
+Moxie Girlz
+Fashion doll
+Kokeshi doll|kokeshi
+Daruma doll|daruma
+Worry dolls
+Peg doll
+Kachina doll
+Bisque doll
+Corolle doll
+Our Generation doll
+Uglydoll
+Tsum Tsum
+Pillow Pets
+Gund bear|gund
+Squishable
+Warmies
+Treasure X
+Ooshies
+Bunchems
+Num Noms
+Grossery Gang
+Trash Pack
+Moshi Monsters
+Gormiti
+Battle Beasts
+Mighty Muggs
+Crash Dummies
+Micronauts
+Water Babies
+Teletubbies toys|teletubbies
+Tekno robot dog
+Brio
+Fischertechnik
+Kapla
+Keva planks
+Tegu blocks
+Connetix
+Unit blocks
+Foam blocks
+Wedgits
+Corgi toys|corgi
+Dinky toys|dinky
+Bburago
+Maisto
+Majorette
+Siku
+Bruder trucks|bruder
+Johnny Lightning
+Tyco RC
+Traxxas
+Carrera slot cars|carrera
+Bachmann trains
+Chuggington
+Tayo the little bus|tayo
+Robocar Poli
+Excavator toy|toy excavator
+Crane toy|toy crane
+Police car toy|toy police car
+Ambulance toy|toy ambulance
+Tow truck toy|toy tow truck
+Car transporter toy
+Garbage truck toy|toy garbage truck|toy bin lorry
+Cement mixer toy
+Racing car toy|toy race car
+Toy tank
+Toy jeep
+Pirate ship toy
+Castle playset|toy castle
+Fort playset|toy fort
+Farm set|toy farm
+Toy zoo
+Noah's ark toy|noahs ark
+Toy barn
+Croquet set
+Badminton set
+Lawn darts
+Water slide
+Paddling pool|kiddie pool
+Splash mat
+Giant bubble kit|giant bubbles
+Kickball
+Dodgeball
+Spikeball
+Jumping stilts
+Hopscotch mat
+Climbing frame|jungle gym
+Monkey bars
+Tire swing|tyre swing
+Zip line kit
+Water rocket
+Bottle rocket
+Rocket launcher toy
+Dart gun
+Laser gun toy
+Ray gun toy
+Toy handcuffs
+Toy badge
+Game and Watch
+Kidizoom camera
+Talking doll
+Merlin handheld|merlin
+Mattel Electronic Football|electronic football
+PlayStation 2
+Neo Geo
+Virtual Boy
+Arcade cabinet
+Light box
+Knitting kit
+Watercolor set|paint set
+Finger paint
+Clay kit
+Air dry clay
+Window paint
+Tie dye kit
+Sewing kit
+Pom pom maker
+Rock painting kit
+Diamond painting kit
+3D pen
+LCD writing tablet|doodle board
+Chalkboard
+Easel
+Robot kit
+Ozobot
+Dash robot
+mBot
+Electronics kit
+Potato clock
+Butterfly garden
+Triops
+Bug viewer
+Terrarium kit
+Geode kit
+Fossil kit
+Weather station kit
+Prism
+Mirror cube
+Skewb
+Square-1
+Gear cube
+Rubik's Revenge|4x4 cube
+Professor's cube|5x5 cube
+Rubik's Clock
+Rubik's Magic
+Tower of Hanoi
+Sliding puzzle|15 puzzle
+Burr puzzle
+Wire puzzle
+Pentominoes
+IQ Puzzler
+Kanoodle
+Gravity Maze
+Laser Maze
+Bananagrams
+Boggle
+Yahtzee
+Clue|cluedo
+Mastermind
+Ludo
+Parcheesi|pachisi
+Backgammon
+Mancala
+Othello|reversi
+Chinese checkers
+Go board game
+Risk
+Ticket to Ride
+Pictionary
+Taboo
+Trivial Pursuit
+Game of Life|the game of life
+Don't Wake Daddy
+Gooey Louie
+Doggie Doo
+Hi Ho Cherry-O
+Memory game
+Old Maid
+Happy Families
+Top Trumps
+Exploding Kittens
+Phase 10
+Dutch Blitz
+Pop-up Pirate
+Downfall
+Bath squirters
+Bath crayons
+Push walker
+Pedal tractor
+Peg board
+Hammer bench|pound a peg
+Toy keys
+Toy remote
+Toy laptop
+Toy oven
+Toy fridge
+Toy microwave
+Ice cream cart toy
+Lemonade stand toy
+Play money
+Toy drill
+Toy hammer
+Toy hard hat
+Toy broom
+Toy iron
+Doll crib
+Dollhouse furniture
+Toy farm animals
+Toy horse
+Dragon toy
+Unicorn toy
+Toy bugs
+Knights and castle set
+Pirate figures
+Tutu
+Fairy wings
+Superhero costume
+Pirate hat
+Toy armor
+Treasure chest
+Toy watch
+Toy saxophone
+Toy violin
+Toy accordion
+Toy flute
+Bugle
+Rainstick|rainmaker
+Castanets
+Triangle
+Cymbals
+Bongo drums
+Kalimba
+Ocarina
+Party blower
+Noisemaker
+Clicker
+Boomwhackers
+Pop tube
+Marble mesh|mesh marble
+Monkey noodle
+Water snake|water wiggler
+Magic snake
+Flippy chain
+Spinner ring
+Fidget slug
+Gel ball
+Fidget pad
+Rubber band ball
+Wacky Tracks
+Bubble popper
+Battle tops
+Gyro wheel
+Devil sticks
+Juggling balls
+Poi
+Ball in a cup
+Five stones
+Thaumatrope
+Zoetrope
+Flip book
+Magic lantern
+Stereoscope
+Pinhole camera
+Fortune teller|cootie catcher
+Paper boat
+Paper hat
+Cat's cradle
+Bilboquet
+Helium balloon
+Bouncy castle
+Inflatable dinosaur
+Dive rings
+Dive sticks
+Saucer sled
+Beach bats
+Skimboard
+Joy buzzer|hand buzzer
+Groucho glasses|googly glasses
+Magic rocks
+Grow monster|grow a dinosaur
+Mood ring
+Jumping frog toy
+Executive toy
+Pin art|pinscreen
+Moving sand art
+Wave bottle
+Liquid motion timer
+Ghostbusters toys|proton pack
+Jurassic Park toys
+Batman figure
+Wonder Woman doll
+Iron Man figure
+Hulk hands
+Captain America shield
+Harry Potter wand
+Moana doll
+Skipper doll
+Chelsea doll
+Kirby plush
+Yoshi plush
+Cinnamoroll
+Kuromi
+My Melody
+Pompompurin
+Gudetama
+Totoro plush
+Molang
+Fireman Sam toys
+Gabby's Dollhouse
+Mr Men toys
+Calico Critters
+Puppy Surprise
+Garbage Pail Kids
+Match Attax
+Magic the Gathering cards
+Tech Deck
+Crossfire
+Rubik's Cube keychain
+Etch A Sketch Pocket
+Speak and Read
+Sylvanian Families house
 # ---- more spellings for toys the list already has
 lego|lego bricks|lego set|lego sets|leggo|lego blocks|lego brick|lego city|lego star wars|lego ninjago|ninjago|lego friends
 barbie|barbies|barbie doll|barbie dolls|barby|barbie dreamhouse|barbie car
@@ -411,7 +928,7 @@ coloring books|coloring book|colouring book|colouring books
 sophie the giraffe|sophie la girafe|sophie giraffe
 capsule toy|capsule toys|gacha|gacha toy
 blind box|blind boxes|blind bag|blind bags|mystery box toy
-sand shapes|sandcastle moulds|beach toys|sand castle molds
+sand shapes|beach toys|sand castle molds
 construction set|erector set|meccano|erector sets|mecano
 scalextric|scalectrix|scalextrix
 she-ra|she ra figure
@@ -696,7 +1213,7 @@ Laser tag|lazer tag|laser tag guns|laser tag set
 Karaoke machine|karaoke|toy microphone|karaoke microphone|microphone
 Toy guitar|guitar toy|kids guitar|ukulele|toy ukulele
 Recorder|toy recorder|tin whistle|penny whistle|whistle|slide whistle
-Maracas|maraca|shakers|egg shakers
+Maracas|maraca|shakers
 Talkboy|talk boy|talkgirl
 HitClips|hit clips
 Tiger Electronics handheld|tiger handheld|tiger electronic games|handheld game

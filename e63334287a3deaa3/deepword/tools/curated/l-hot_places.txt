@@ -758,6 +758,497 @@ lake havasu city|havasu
 furnace creek|furnace creak
 mojave|mohave|mohave desert
 sonoran desert|sonoran|sonora desert
+Abu Simbel
+Port Sudan
+Omdurman
+Kassala
+Atbara
+Dongola
+Kufra
+Sabha|sebha
+Benghazi
+Misrata
+Tamanrasset
+Djanet
+Adrar
+Timimoun
+Biskra
+Ghardaia
+Touggourt
+Tozeur
+Douz
+Gabes
+Kairouan
+Tataouine
+Matmata
+Ouarzazate
+Zagora
+Agadir
+Errachidia
+Laayoune
+Dakhla
+Atar
+Tidjikja
+Nema
+Gao
+Mopti
+Djenne
+Zinder
+Maradi
+Tahoua
+Maiduguri
+Sokoto
+Kaduna
+Abeche
+Moundou
+El Fasher
+Nyala
+El Obeid
+Kosti
+Wad Madani
+Gedaref
+Assab
+Dire Dawa
+Semera
+Gode
+Bosaso
+Kismayo
+Garissa
+Lodwar
+Turkana|lake turkana
+Lake Chad
+Lake Assal
+Lake Natron
+Lake Abbe
+Ogaden
+Chalbi Desert
+Malindi
+Lamu
+Dodoma
+Tete
+Beira
+Nampula
+Victoria Falls
+Lake Kariba|kariba
+Okavango Delta|okavango
+Makgadikgadi
+Etosha
+Skeleton Coast
+Sossusvlei
+Upington
+Kruger National Park|kruger
+Durban
+Musina
+Kaolack
+Tambacounda
+Tamale
+Kumasi
+Al Jahra|jahra
+Dammam
+Al Khobar|khobar
+Hofuf|al ahsa
+Tabuk
+Jizan|jazan
+Najran
+Buraidah|al qassim
+Yanbu
+AlUla|al ula
+Fujairah
+Ras al Khaimah
+Ajman
+Umm al Quwain
+Liwa Oasis|liwa
+Salalah
+Nizwa
+Sohar
+Ibri
+Hadramaut|hadhramaut
+Mukalla
+Hodeidah
+Socotra
+Mosul
+Kirkuk
+Najaf
+Karbala
+Nasiriyah
+Amarah
+Fallujah
+Ramadi
+Samarra
+Tikrit
+Deir ez Zor
+Raqqa
+Palmyra
+Damascus
+Masada
+Ein Gedi
+Beersheba
+Gaza
+Amman
+Maan
+Bushehr
+Kish Island
+Qeshm
+Hormuz|strait of hormuz
+Zahedan
+Yazd
+Kerman
+Tabas
+Bam
+Dezful
+Iranshahr
+Chabahar
+Zabol
+Sistan
+Khuzestan
+Persepolis
+Sukkur
+Larkana
+Dadu
+Bahawalpur
+Faisalabad
+Gwadar
+Thatta
+Rohri
+Banda
+Jhansi
+Prayagraj|allahabad
+Lucknow
+Kanpur
+Patna
+Bhubaneswar
+Titlagarh
+Ramagundam
+Vijayawada
+Nellore
+Visakhapatnam|vizag
+Madurai
+Tiruchirappalli|trichy
+Vellore
+Bikaner
+Jaisalmer
+Jodhpur
+Barmer
+Sri Ganganagar
+Kota
+Gwalior
+Akola
+Wardha
+Chandrapur
+Brahmapuri
+Raichur
+Kalaburagi|gulbarga
+Ballari|bellary
+Surat
+Rajkot
+Rann of Kutch|kutch
+Bhuj
+Amritsar
+Ludhiana
+Mathura
+Puri
+Kanyakumari
+Puducherry|pondicherry
+Kochi|cochin
+Thiruvananthapuram|trivandrum
+Andaman Islands
+Lakshadweep
+Chittagong|chattogram
+Khulna
+Rajshahi
+Jaffna
+Trincomalee
+Anuradhapura
+Galle
+Ayutthaya
+Udon Thani
+Khon Kaen
+Hat Yai
+Krabi
+Koh Samui
+Battambang
+Savannakhet
+Pakse
+Bagan
+Naypyidaw
+Magway
+Hue
+Nha Trang
+Can Tho
+Mekong Delta
+Phu Quoc
+Davao
+Zamboanga
+Iloilo
+Palawan
+Boracay
+Surabaya
+Medan
+Makassar
+Lombok
+Semarang
+Palembang
+Pontianak
+Kota Kinabalu
+Kuching
+Sabah
+Sarawak
+Johor Bahru
+Malacca|melaka
+Ipoh
+Langkawi
+Guangzhou
+Shenzhen
+Fuzhou
+Nanchang
+Changsha
+Nanjing
+Xiamen
+Haikou
+Sanya
+Nanning
+Kaohsiung
+Tainan
+Okinawa
+Wyndham
+Kununurra
+Halls Creek
+Port Hedland
+Karratha
+Carnarvon
+Kalgoorlie
+Mount Isa
+Longreach
+Cloncurry
+Townsville
+Rockhampton
+Katherine
+Tennant Creek
+Kakadu
+Arnhem Land
+Kimberley
+Cape York
+Gulf of Carpentaria
+Lake Eyre|kati thanda
+Woomera
+Port Augusta
+Mildura
+Broken Hill
+Bourke
+Moree
+Tibooburra
+Leonora
+Meekatharra
+Daly Waters
+Kingman
+Gila Bend
+Casa Grande
+Glendale
+Goodyear
+Buckeye
+Ajo
+Thermal
+Brawley
+Calexico
+Salton Sea
+Twentynine Palms
+Cathedral City
+Rancho Mirage
+La Quinta
+Victorville
+Lancaster
+Palmdale
+Ridgecrest
+Trona
+North Las Vegas
+Mesquite
+Boulder City
+Lake Mead
+Pahrump
+Big Bend
+Midland
+Odessa
+Lubbock
+Wichita Falls
+Abilene
+Waco
+Del Rio
+Eagle Pass
+Harlingen
+Rio Grande Valley
+Galveston
+Shreveport
+Lafayette
+Lake Charles
+Jackson
+Biloxi
+Mobile
+Montgomery
+Macon
+Augusta
+Columbia
+Myrtle Beach
+Tulsa
+Little Rock
+Naples
+Sarasota
+St Petersburg
+Clearwater
+Daytona Beach
+West Palm Beach
+Boca Raton
+Pensacola
+Gainesville
+Ocala
+Lakeland
+Kona
+San Luis Rio Colorado
+Ciudad Juarez|juarez
+Torreon
+Nuevo Laredo
+Reynosa
+Matamoros
+Tampico
+Villahermosa
+Campeche
+Chetumal
+Culiacan
+Los Mochis
+Guaymas
+La Paz
+San Felipe
+Puerto Escondido
+Huatulco
+Ixtapa
+Zihuatanejo
+Manzanillo
+Tuxtla Gutierrez
+Tapachula
+Altar Desert
+Copper Canyon
+San Pedro Sula
+Roatan
+San Salvador
+Leon
+Guanacaste
+Limon
+Belize City
+Tikal
+Peten
+Darien
+Bocas del Toro
+Santa Marta
+Valledupar
+Cucuta
+Neiva
+Leticia
+Iquitos
+Pucallpa
+Tumbes
+Piura
+Sechura Desert
+Santa Cruz de la Sierra
+Natal
+Joao Pessoa
+Maceio
+Aracaju
+Sao Luis
+Campo Grande
+Goiania
+Porto Velho
+Rio Branco
+Boa Vista
+Macapa
+Santarem
+Pantanal
+Bahia
+Mato Grosso
+Ceara
+Piaui
+Sertao
+Caatinga
+Northeast Brazil
+Filadelfia
+Santiago del Estero
+Rivadavia
+Formosa
+Corrientes
+Posadas
+Iguazu Falls|iguazu
+Resistencia
+Tucuman
+Ciudad Bolivar
+Coro
+Los Llanos|llanos
+Barquisimeto
+Georgetown
+Cayenne
+Negril
+Ocho Rios
+Varadero
+Santiago de Cuba
+Guantanamo
+Puerto Plata
+Granada
+Murcia
+Almeria
+Valencia
+Badajoz
+Toledo
+Zaragoza
+Lisbon
+Evora
+Beja
+Alentejo
+Faro
+Catania
+Sardinia
+Cagliari
+Foggia
+Puglia
+Calabria
+Bari
+Lecce
+Matera
+Florence
+Nicosia
+Valletta
+Gozo
+Mykonos
+Heraklion
+Thessaloniki
+Larissa
+Adana
+Diyarbakir
+Sanliurfa|urfa
+Mardin
+Cizre
+Silopi
+Izmir
+Mersin
+Gaziantep
+Extremadura
+Montoro
+Guadalquivir Valley
+Yellowstone
+Grand Prismatic Spring
+Rotorua
+Beppu
+Kawah Ijen|ijen
+Nyiragongo
+Masaya Volcano
+Mauna Loa
+Mount Etna|etna
+Stromboli
+Vesuvius
+Hydrothermal vent|black smoker|hydrothermal vents
+Door to Hell|darvaza|darvaza gas crater
+Lava lake
+Lava
+Magma chamber
+Geyser
+Hot spring
+Fumarole
 
 [show]
 # The usual name of the place.

@@ -248,6 +248,7 @@ dobos torte
 sachertorte
 
 [add]
+# plural spellings that belong to the singular answer
 # A few common sweets the list was missing.
 Lollipop|lolly|lollipops
 Gummy bears|gummies|gummy bear|gummy worms
@@ -260,6 +261,1042 @@ Dalgona|dalgona candy|honeycomb toffee|honeycomb
 # Spellings people type
 german chocolate cake|german chocolate
 donut|donnut
+Chocolate chip cake
+Pistachio cake
+Raspberry cake
+Blueberry cake
+Peach cake
+Pear cake
+Plum upside down cake
+Cherry upside down cake
+Pumpkin cake
+Sweet potato cake
+Zucchini cake|courgette cake
+Beetroot cake|beet cake
+Parsnip cake
+Olive oil cake
+Polenta cake
+Semolina cake
+Yogurt cake|yoghurt cake
+Sour cream cake
+Buttermilk cake
+Mayonnaise cake
+Cola cake|coca cola cake
+Root beer cake
+Guinness cake|chocolate guinness cake
+Rum cake
+Bourbon cake
+Whiskey cake
+Amaretto cake
+Kahlua cake
+Baileys cake
+Champagne cake
+Prosecco cake
+Pink champagne cake
+Eggnog cake
+Molasses cake
+Maple cake
+Brown sugar cake
+Caramel apple cake
+Salted caramel cake
+Toffee cake
+Sticky toffee cake
+Butterscotch cake
+Dulce de leche cake
+Coffee crunch cake
+Espresso cake
+Cappuccino cake
+Latte cake
+Chai cake
+Green tea cake
+Earl grey cake
+Lavender cake
+Rose cake
+Rosewater cake
+Orange blossom cake
+Elderflower cake
+Hibiscus cake
+Cardamom cake
+Cinnamon cake
+Nutmeg cake
+Saffron cake
+Poppy seed cake
+Lemon poppy seed cake
+Sesame cake
+Chia cake
+Seed cake
+Caraway seed cake
+Madeira cake
+Dundee cake
+Easter cake
+Valentine cake
+Mother's Day cake|mothers day cake
+Baby shower cake
+Gender reveal cake
+Retirement cake
+Christening cake
+Communion cake
+Bar mitzvah cake
+Groom's cake|grooms cake
+Buttercream rose cake
+Number cake
+Letter cake
+Slab cake
+Loaf cake
+Tray bake cake
+Ring cake
+Tube cake
+Jelly roll cake
+Log cake
+Fresh cream cake
+Strawberry cream cake
+Japanese strawberry shortcake
+Fraisier cake
+Charlotte cake
+Charlotte russe cake
+Trifle cake
+Jelly cake
+Jello poke cake
+Pudding cake
+Lemon pudding cake
+Chocolate pudding cake
+Self saucing pudding cake
+Steamed cake
+Steamed sponge cake
+Pandan cake
+Pandan chiffon cake
+Kaya cake
+Coconut pandan cake
+Sarawak layer cake
+Butter mochi cake
+Mochi cake
+Castella cake
+Baumkuchen cake
+Swiss roll cake
+Hokkaido chiffon cake
+Cotton cake|cotton sponge cake
+Jiggly cheesecake
+Souffle cheesecake
+Basque burnt cheesecake
+Chicago cheesecake
+Ricotta cheesecake
+No bake cheesecake
+Baked cheesecake
+Chocolate cheesecake
+Strawberry cheesecake
+Blueberry cheesecake
+Cherry cheesecake
+Raspberry cheesecake
+Lemon cheesecake
+Pumpkin cheesecake
+Oreo cheesecake
+Turtle cheesecake
+Caramel cheesecake
+Key lime cheesecake
+Mango cheesecake
+Matcha cheesecake
+Ube cheesecake
+Tiramisu cheesecake
+Biscoff cheesecake|lotus cheesecake
+White chocolate cheesecake
+Vegan cheesecake
+Quark cake|kasekuchen|käsekuchen
+Tvorog cake
+Polish cheesecake
+German cheesecake
+Italian cheesecake
+Greek yogurt cake
+Tres leches cake|three milk cake
+Cuatro leches cake|cuatro leches
+Pan di stelle cake
+Cassata cake
+Sachertorte cake
+Linzer cake
+Dobos cake
+Zebra cake
+Tiger cake
+Leopard cake
+Polka dot cake
+Ombre cake
+Galaxy cake
+Mirror glaze cake
+Unicorn cake
+Rainbow layer cake
+Pinata cake
+Surprise inside cake
+Hidden heart cake
+Gravity defying cake
+Topsy turvy cake
+Barbie cake|doll cake
+Castle cake
+Train cake
+Caterpillar cake
+Hedgehog cake
+Fault line cake
+Geode cake
+Lambeth cake
+Buttercream flower cake
+Korean bento cake|bento cake|lunchbox cake
+Burn away cake
+Heart cake
+Vintage heart cake
+Brownie cake
+Pie cake|cherpumple
+Doughnut cake|donut cake
+Ice cream sandwich cake
+Baked alaska cake
+Semifreddo cake
+Frozen yogurt cake
+Chocolate mousse cake
+Triple chocolate mousse cake
+White chocolate mousse cake
+Bavarian cream cake|bavarois cake
+Diplomat cake
+Russian cake
+Medovik honey cake
+Ptichye moloko cake
+Bled cream cake
+Tosca cake|toscakaka
+Moka cake|mocha gateau
+Trinidad black cake
+Rum fruitcake
+Bermuda rum cake
+Tortuga rum cake
+Sweet potato pudding cake
+Hummingbird layer cake
+Coca-cola chocolate cake
+Texas chocolate sheet cake
+Mississippi mud cake
+Kentucky butter cake
+Tennessee stack cake
+Appalachian stack cake
+Smith Island cake
+Lane cake
+Lord Baltimore cake
+Robert E Lee cake
+Wellesley fudge cake
+Election cake
+Moravian sugar cake
+Ooey gooey cake
+Watergate cake
+Better than anything cake
+Earthquake cake
+Hot milk cake
+Sock it to me cake
+Harvey Wallbanger cake
+Pistachio pudding cake
+Lemon jello cake
+Seven up cake|7 up cake|7up cake
+Sprite cake
+Mountain dew cake
+Dr pepper cake
+Pepsi cake
+Jell-O cake|jello cake
+War cake
+Hot water chocolate cake
+Wonder cake
+Pig pickin cake|pig pickin' cake
+Mandarin orange cake
+Orange dreamsicle cake|creamsicle cake
+Strawberry jello cake
+Lemon jello poke cake
+Cherry chip cake
+Chocolate chip cookie cake
+Oreo cake
+Cookies and cream cake
+Snickers cake
+Kit kat cake
+Twix cake
+M&M cake|m and m cake
+Reese's cake|reeses cake
+Peanut butter cup cake
+Nutella cake
+Ferrero rocher cake
+Biscoff cake|lotus biscoff cake
+Malteser cake|maltesers cake
+Toblerone cake
+Milky way cake
+Butterfinger cake
+Heath bar cake
+Turtle cake
+Rocky road cake
+S'mores cake|smores cake
+Hot chocolate cake
+Mint chocolate cake
+Peppermint cake
+Andes mint cake
+Grasshopper cake
+Chocolate orange cake
+Chocolate raspberry cake
+Chocolate cherry cake
+Chocolate peanut butter cake
+Chocolate hazelnut cake
+Chocolate mousse layer cake
+Chocolate ganache cake
+Chocolate truffle cake
+Chocolate mud cake|mud cake
+Chocolate sponge cake
+Chocolate zucchini cake
+Chocolate beet cake
+Chocolate stout cake
+Chocolate mayonnaise cake
+Chocolate sour cream cake
+Chocolate buttermilk cake
+Chocolate chiffon cake
+Chocolate angel food cake
+Chocolate pound cake
+Chocolate marble cake
+Chocolate coffee cake
+Chocolate espresso cake
+Chocolate olive oil cake
+Chocolate almond cake
+Chocolate coconut cake
+Chocolate banana cake
+Chocolate pear cake
+Chocolate brownie cake
+Chocolate fondant cake
+Chocolate souffle cake
+Flourless chocolate cake
+White chocolate cake
+White chocolate raspberry cake
+Dark chocolate cake
+Milk chocolate cake
+Ruby chocolate cake
+Triple chocolate cake
+Double chocolate cake
+Death by chocolate cake|death by chocolate
+Chocolate overload cake
+Vanilla bean cake
+Vanilla sponge cake
+French vanilla cake
+Vanilla chiffon cake
+Vanilla layer cake
+Lemon sponge cake
+Lemon chiffon cake
+Lemon pound cake
+Lemon bundt cake
+Lemon blueberry cake
+Lemon raspberry cake
+Lemon meringue cake
+Lemon curd cake
+Lemon olive oil cake
+Lemon ricotta cake
+Lime cake
+Key lime cake
+Grapefruit cake
+Blood orange cake
+Orange almond cake
+Orange polenta cake
+Orange chiffon cake
+Mandarin cake
+Tangerine cake
+Yuzu cake
+Passion fruit cake
+Mango cake
+Mango mousse cake
+Papaya cake
+Guava cake
+Lychee cake
+Pineapple coconut cake
+Coconut layer cake
+Coconut cream cake
+Coconut chiffon cake
+Toasted coconut cake
+Banana split cake
+Banana caramel cake
+Banana pudding cake
+Kiwi cake
+Fig and honey cake
+Date cake
+Sticky date cake
+Prune cake
+Raisin spice cake
+Apricot cake
+Nectarine cake
+Rhubarb cake
+Strawberry rhubarb cake
+Gooseberry cake
+Blackberry cake
+Blackcurrant cake
+Redcurrant cake
+Cranberry cake
+Cranberry orange cake
+Cherry almond cake
+Cherry chocolate cake
+Sour cherry cake
+Quince cake
+Persimmon cake
+Pomegranate cake
+Grape cake
+Watermelon cake
+Melon cake
+Avocado chocolate cake
+Carrot walnut cake
+Carrot pineapple cake
+Pumpkin spice cake
+Pumpkin bundt cake
+Spiced apple cake
+Apple crumb cake
+Apple cinnamon cake
+Apple walnut cake
+Dutch apple cake
+Jewish apple cake
+French apple cake
+Irish apple cake
+Danish apple cake
+Applesauce spice cake
+Pear ginger cake
+Ginger cake
+Sticky ginger cake
+Jamaica ginger cake
+Teacake
+Coffee walnut cake
+Twelfth cake|twelfth night cake
+Christmas pudding cake
+Wedding fruitcake
+Light fruitcake
+Boiled fruitcake
+Irish whiskey cake
+Porter cake
+Guinness chocolate cake
+Tipsy laird cake
+Clootie cake
+Bakewell cake
+Cherry bakewell cake
+Orange drizzle cake
+Lime drizzle cake
+Chocolate drizzle cake
+Ginger drizzle cake
+Lumberjack cake
+Angel layer cake
+Blue velvet cake
+Green velvet cake
+Pink velvet cake
+Purple velvet cake|ube velvet cake
+Black velvet cake
+Ube chiffon cake
+Taro roll cake
+Yema cake
+Rollo de canela cake
+Alfajor cake|torta de alfajor
+Marquise cake
+Ondeh ondeh cake
+Burnt sugar cake
+Hong Kong sponge cake
+Chinese sponge cake
+Paper wrapped cake
+Wife cake
+Sweetheart cake
+Egg yolk mooncake
+Lotus mooncake
+Red bean mooncake
+Teochew mooncake
+Shanghai mooncake
+Cantonese mooncake
+Wuren mooncake
+Jelly mooncake
+Japanese fruit cake
+Fruit cream cake
+Mont blanc cake
+Chestnut cake
+Kabocha cake
+Black sesame cake
+Korean sponge cake|kasutera
+Sweet pumpkin cake
+Dalgona cake
+Milk tea cake
+Boba cake
+Thai tea cake
+Pandan layer cake
+Thai coconut cake
+Burmese semolina cake|sanwin makin
+Rava cake
+Mawa cake
+Kerala plum cake
+Eggless cake
+Atta cake
+Jaggery cake
+Ragi cake
+Tutti frutti cake
+White forest cake
+Rasmalai cake
+Gulab jamun cake
+Kulfi cake
+Mango kulfi cake
+Pista cake
+Kesar cake
+Harissa cake
+Turkish wet cake
+Persian love cake
+Saffron rose cake
+Orange blossom semolina cake
+Lemon semolina cake
+Almond semolina cake
+Coconut semolina cake
+Love cake
+Sri Lankan love cake
+Ethiopian honey cake
+Malva pudding cake
+Nigerian fruit cake
+Rum and raisin cake
+Rum raisin cake
+Coffee rum cake
+Piña colada cake|pina colada cake
+Margarita cake
+Mojito cake
+Strawberry daiquiri cake
+Mimosa cake
+Bellini cake
+Sangria cake
+Red wine chocolate cake
+Wine cake
+Sherry trifle cake
+Brandy cake
+Cognac cake
+Grand marnier cake
+Limoncello cake
+Tequila lime cake
+Irish cream cake
+Butter rum cake
+Fireball cake
+Easter bunny cake
+Easter nest cake
+Snowman cake
+Christmas tree cake
+Gingerbread house cake
+Candy cane cake
+Peppermint bark cake
+Fruit and nut cake
+Nut cake
+Pecan cake
+Pecan praline cake
+Praline cake
+Butter pecan cake
+Walnut coffee cake
+Pine nut cake
+Brazil nut cake
+Macadamia cake
+Cashew cake
+Peanut cake
+Pistachio rose cake
+Almond flour cake
+Frangipane cake
+Honey bee cake
+Honeycomb cake
+Crunchie cake
+Caramel crunch cake
+Blum's coffee crunch cake|blums coffee crunch cake
+Fresh fruit cake
+Tunnock's teacake|tunnocks teacake
+Lamington cake
+Neenish cake|neenish tart
+Kinder bueno cake
+Hostess cupcake
+Twinkie cake
+Ding dong cake
+Ho ho cake
+Whoopie pie cake
+Cinnamon roll cake
+Pull apart cake
+Cupcake cake
+Mini cake
+Sponge fingers cake|ladyfinger cake
+Bread pudding cake
+Clafoutis cake
+Far breton cake
+Magic cake
+Impossible cake|chocoflan cake
+Custard cake
+Cream puff cake
+Eclair cake
+Waffle cake
+Churro cake
+Tres leches churro cake
+Horchata cake
+Mexican chocolate cake
+Abuelita cake
+Corn cake
+Sorghum cake
+Molasses stack cake
+Jam cake
+Blackberry jam cake
+Kentucky jam cake
+Prune spice cake
+Tomato soup cake|tomato soup spice cake
+Sauerkraut chocolate cake
+Mashed potato chocolate cake
+Almond flour chocolate cake
+Gluten free cake
+Keto cake
+Vegan cake
+Sugar free cake
+Microwave cake
+No bake cake
+Refrigerator cake
+Freezer cake
+Chocolate icebox cake
+Lemon icebox cake
+Biscuit fridge cake
+Chocolate biscuit cake
+Rocky road fridge cake
+Tiffin cake
+Chocolate refrigerator cake
+Royal wedding cake
+Croquembouche cake
+Baumkuchen spit cake
+Kürtőskalács cake
+Šakotis cake
+Chocolate tart
+Chocolate pie
+Chocolate cupcake|chocolate cupcakes
+Chocolate cookie
+Chocolate ice cream
+Chocolate sundae
+Chocolate fudge brownie
+Chocolate bonbon
+Chocolate praline
+Chocolate covered banana|chocolate banana
+Chocolate croissant
+Chocolate doughnut|chocolate donut
+Chocolate crepe
+Chocolate waffle
+Chocolate pancakes
+Chocolate milk pudding
+Chocolate panna cotta
+Chocolate creme brulee
+Chocolate custard
+Chocolate trifle
+Chocolate cannoli
+Chocolate macaron
+Chocolate macaroon
+Chocolate biscotti
+Chocolate shortbread
+Chocolate rice pudding
+Chocolate semifreddo
+Chocolate gelato
+Chocolate sorbet
+Chocolate parfait
+Chocolate frosty
+Chocolate shake
+Chocolate profiteroles
+Chocolate baklava
+Chocolate cream puff
+Chocolate whoopie pie
+Chocolate chip pancakes
+Chocolate chip blondies
+Chocolate peanut butter bars
+Chocolate covered almonds
+Chocolate covered cherries
+Chocolate covered raisins
+Chocolate covered nuts
+Chocolate covered marshmallows
+Chocolate covered oreos
+Chocolate covered pretzel rods
+Chocolate dipped cone
+Chocolate bomb|hot chocolate bomb
+Chocolate dome
+Chocolate mug cake
+Chocolate pots de creme|chocolate pot de creme
+Chocolate rugelach
+Chocolate krantz
+Chocolate brioche
+Chocolate cream
+Chocolate mint
+Chocolate orange
+Chocolate coins
+Chocolate bunny
+Chocolate santa
+Chocolate Easter egg
+Chocolate fudge squares
+Chocolate crackles
+Chocolate rice krispie treats
+Chocolate haystacks
+Chocolate clusters
+Chocolate tiffin
+Chocolate sponge pudding
+Chocolate steamed pudding
+Chocolate self saucing pudding
+Chocolate dessert
+Chocolate marquise
+Chocolate delice
+Chocolate torte
+Chocolate cherry torte
+Chocolate pecan pie
+Chocolate chess pie
+Chocolate meringue pie
+Chocolate silk pie|french silk pie
+Chocolate pudding pie
+Chocolate oatmeal cookies
+Chocolate no bake cookies|no bake cookies
+Chocolate crinkle cookies
+Chocolate sandwich cookies
+Chocolate wafers
+Chocolate wafer cookies
+Chocolate digestives
+Chocolate fingers
+# (merged into chocolate hobnob)
+Chocolate teacakes
+# (merged into chocolate cupcake)
+Chocolate cake pops
+Chocolate donut holes
+Cookies and cream
+Cookies and cream ice cream
+Cookie dough ice cream
+Cookie bars
+Cookie sundae
+Cookie cups
+Cookie butter
+Cookie pizza
+Cookie crumble
+Cookie dough brownies
+Caramel custard
+Caramel pudding
+Caramel brownies
+Caramel sundae
+Caramel tart
+Caramel pie
+Caramel ice cream
+Caramel macchiato cake
+Caramel bars
+Caramel fudge
+Caramel candy
+Caramel crunch
+Caramel cream
+Caramel custard pudding
+Caramelised pear|caramelized pear
+Caramelised banana|caramelized bananas
+Caramelised apple
+Caramelised pineapple
+Candied fruit
+Candied orange peel
+Candied pecans
+Candied nuts
+Candied ginger
+Candied chestnuts|marron glace|marrons glaces
+Candy bar
+Candy corn
+Candy buttons
+Candy necklace
+Candy cane
+Candy hearts
+Cake truffles
+Cake batter ice cream
+Cake bars
+Cake donut
+Cake doughnut
+Cake squares
+Cakesicles
+Cream cheese brownies
+Cream cheese danish
+Cream cheese pound cake
+Cream filled donut|cream donut
+Cream bun
+Cream egg
+Creamsicle
+Creme anglaise
+Creme patissiere
+Creme chantilly
+Creme fraiche ice cream
+Crème brûlée|creme brulee cheesecake
+Crepes with nutella
+Crumble pie
+Crumble bars
+Crumble cake
+Croissant pudding
+Croissant bread pudding
+Croffle
+Cruffin
+Custard pudding
+Custard apple
+Custard danish
+Custard doughnut
+Custard filled donut
+Cobbler pie
+Cherry cobbler
+Cherry crumble
+Cherry crisp
+Cherry tart
+Cherry turnover
+Cherry clafoutis
+Cherry strudel
+Cherry danish
+Cherry jello
+Cherry trifle
+Cherry sundae
+Cherry popsicle
+Cherry slushie
+Cherry blossom cake
+Coconut macaroons
+Coconut custard pie
+Coconut pudding
+Coconut rice pudding
+Coconut ice
+Coconut ice cream
+Coconut flan
+Coconut tart
+Coconut bars
+Coconut candy
+Coconut pie
+Coconut jelly
+Coconut milk pudding
+Coconut panna cotta
+Coconut sorbet
+Coconut balls
+Coconut barfi
+Coconut ladoo|coconut laddu
+Coconut haupia|haupia
+Coffee ice cream
+Coffee jelly
+Coffee mousse
+Coffee granita
+Coffee pudding
+Coffee tiramisu
+Coffee eclair
+Coffee affogato|affogato
+Coffee cake muffins
+Coffee crunch bars
+Cappuccino mousse
+Cappuccino ice cream
+Cinnamon buns
+Cinnamon sugar donuts
+Cinnamon apple
+Cinnamon twists
+Cinnamon swirl
+Cinnamon babka
+Cinnamon crumb cake
+Cinnamon roll cheesecake
+Cinnamon snail|cinnamon snails
+Cinnamon sugar pretzels
+Cinnamon ice cream
+Churro bites
+Churro ice cream sandwich
+Cheesecake bars
+Cheesecake brownies
+Cheesecake cupcakes
+Cheesecake mousse
+Cheesecake ice cream
+Cheesecake stuffed strawberries
+Cherry blintzes
+Cranberry tart
+Cranberry crumble
+Cranberry orange scones
+Cranberry bars
+Cranberry crisp
+Cranachan cream
+Crystallized ginger
+Clafoutis aux cerises
+Clotted cream
+Clotted cream ice cream
+Cloud cake
+Cookie dough truffles
+Cotton candy ice cream
+Cotton candy grapes
+Coupe denmark
+Coupe jacques
+Coupe glacee
+Crocant
+Crostoli
+Cuccidati
+Cucidati
+Cuban flan
+Curd tart
+Curd cheese tart
+Currant buns
+Currant scones
+Custard tarts portuguese
+Cupuaçu cream|cupuacu cream
+Curau
+Canjica
+Cartola
+Charlotte royale
+Chestnut cream
+Chestnut mousse
+Chestnut puree
+Chestnut pudding
+Chocolate chip scones
+Chocolate chip banana bread
+Chocolate banana bread
+Chocolate zucchini bread
+Chocolate babka bread
+Chocolate cinnamon rolls
+Chocolate fudge pudding
+Chocolate covered coffee beans
+Chocolate dipped oreos
+Chocolate dipped marshmallows
+Chocolate pretzel bark
+Chocolate peppermint bark
+Chocolate mendiants
+Chocolate rochers
+Chocolate florentines
+Chocolate nougat
+Chocolate fudge cookies
+Chocolate stuffed cookies
+Chocolate lava cookies
+Chocolate pinwheels
+Chocolate cream cheese brownies
+Chocolate raspberry tart
+Chocolate orange tart
+Chocolate caramel tart
+Chocolate pecan tart
+Chocolate tartlets
+Chocolate pastry
+Chocolate turnover
+Chocolate strudel
+Chocolate danish
+Chocolate babka muffin
+Chocolate brioche buns
+Chocolate brownie sundae
+Chocolate brownie ice cream
+Chocolate chip ice cream
+Chocolate chip cookie dough ice cream
+Chocolate fudge ripple
+Chocolate malt
+Chocolate malted
+Chocolate egg cream
+Chocolate float
+Chocolate frappe
+Chocolate smoothie
+Chocolate crème|chocolate creme
+Chocolate creme egg
+Chocolate filled croissant
+Chocolate log cake
+Chocolate yule log
+Chocolate hedgehog
+Chocolate covered cheesecake
+Chocolate dipped ice cream bar
+Choc top|choc tops
+Choc chip muffin
+Choco pie|chocopie
+Choco taco
+Choco tart
+Chocolatine|pain au chocolat
+Chè chuối|che chuoi
+Chè đậu xanh|che dau xanh
+Chè bưởi|che buoi
+Cendol durian
+Cream caramel
+Crème de marrons|creme de marrons
+Crème fraiche tart
+Cassata gelato
+Cassata ice cream
+Cassatella
+Cannolo
+Cannoli cake
+Cannoli dip
+Cantucci
+Cenci
+Chiacchiere
+Castagnole
+Crostata di frutta
+Crostata di marmellata
+Crema pasticcera
+Crema di mascarpone
+Coviglia
+Cuccia
+Cassatina
+Chantilly cream
+Choux au craquelin
+Choux a la creme
+Colombier
+Croissant aux amandes|almond croissant
+Crêpe dentelle|crepe dentelle
+Croustillant
+Crumble aux pommes
+Cherry crumble pie
+Chè thái|che thai
+Chinese egg tart|dan tat
+Chinese mooncake
+Chinese new year cake
+Chestnut cake chinese
+Chendol jelly
+Coconut tart chinese
+Cream roll
+Chocolate swirl bread
+Caramel milk tea pudding
+Cheese tart japanese
+Chocolate mochi
+Coconut mochi
+Chapssaltteok
+Chalboribbang
+Churro waffle
+Cinnamon sugar churros
+Cajeta crepes
+Capirotada de vigilia
+Chongos
+Champurrado con churros
+Calabaza en tacha
+Camote en dulce
+Cocada horneada
+Cajeta de celaya
+Churro cheesecake
+Coyotas
+Conchas de chocolate
+Cuernitos
+Cortadillo
+Chocobanana
+Chocotejas
+Cocadas peruanas
+Cachito
+Cabello de angel
+Crema volteada
+Churros rellenos
+Colaciones
+Cuca de banana
+Curau de milho
+Chocolate quente
+Cocada de forno
+Cartola pernambucana
+Cuscuz doce
+Cajuzinho
+Casadinho
+Camafeu
+Charlotte de chocolate
+Chocolate brigadeiro
+Coconut brigadeiro|beijinho
+Chak chak
+Churchkhela
+Cezerye
+Cevizli baklava
+Cevizli sucuk
+Cennet camuru dessert
+Coconut burfi
+Cham cham
+Chena poda
+Chhena jalebi
+Chhena gaja
+Chum chum
+Chandrakala sweet
+Chikki bar
+Chiroti
+Chakka pradhaman
+Coconut halwa
+Chocolate barfi
+Chocolate modak
+Chocolate ladoo
+Cashew barfi|kaju katli
+Chai ice cream
+Chai panna cotta
+Cardamom buns
+Cardamom cake swedish
+Cloudberry cream
+Christmas stollen
+Christmas log
+Christmas fruitcake
+Christmas trifle
+Christmas pudding ice cream
+Christmas rice pudding|risalamande
+Cereal milk ice cream
+Cornflake tart
+Cornflake crunch
+Cornflake cookies
+Cornish ice cream
+Custard cream biscuits
+Chocolate hobnob|chocolate hobnobs
+Club biscuit
+Caramel digestive
+Coconut rings
+Cherry bakewell tart
+Chocolate bourbon biscuit|bourbon biscuit
 
 [drop]
 # Savoury dishes the data put on a dessert list: meat and fish pies, pasties, savoury pastries and soups.

@@ -208,6 +208,13 @@ Pippi|pippi
 
 # ---- end of the folded forms
 
+# ---- more top-row words
+peyote
+witter
+tortie
+prewire
+Popeye|popeye
+
 [drop]
 
 [show]

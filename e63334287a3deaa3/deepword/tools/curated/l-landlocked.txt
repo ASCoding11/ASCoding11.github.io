@@ -69,6 +69,12 @@ malawi
 #   central african republic, south sudan, burundi, azerbaijan, north macedonia, kosovo
 
 [add]
+czech republic|czechia|czechland|cesko
+north macedonia|macedonia|fyrom
+belarus|byelorussia|white russia|belorussia
+laos|lao peoples democratic republic
+bolivia|plurinational state of bolivia
+afghanistan|islamic emirate of afghanistan
 # Other names for answers the list has. Short and formal forms:
 central african republic|central african rep
 south sudan|s sudan

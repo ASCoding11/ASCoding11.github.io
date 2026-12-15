@@ -109,6 +109,470 @@ grotty
 [deep]
 
 [add]
+Sucky
+Stinky
+Blah
+Meh
+So so
+Rinky dink
+Bush league
+Two bit
+Tin pot
+Cheesy
+Corny
+Tacky
+Cheap and nasty
+Bargain basement
+Below average
+Off form
+Out of form
+Not nice
+Not okay|not ok
+Not right
+Second best
+Low rent
+Lowbrow
+Run of the mill
+Bottom of the barrel
+Bottom drawer
+Clumsy
+Bungling
+Botched
+Bungled
+Messed up
+Screwed up
+Fouled up
+Broken
+Busted
+Kaput
+Wonky
+Off kilter
+Out of order
+Unworkable
+Ineffective
+Ineffectual
+Inefficient
+Unproductive
+Unhelpful
+Counterproductive
+Unreliable
+Untrustworthy
+Treacherous
+Deceitful
+Lying
+Two faced
+Sneaky
+Underhanded
+Devious
+Scheming
+Conniving
+Cunning
+Wily
+Spiteful
+Vindictive
+Malignant
+Malign
+Baleful
+Baneful
+Evil minded
+Ill natured
+Ill tempered
+Bad tempered
+Nasty minded
+Cold hearted
+Heartless
+Callous
+Ruthless
+Merciless
+Pitiless
+Brutal
+Savage
+Barbaric
+Barbarous
+Inhuman
+Inhumane
+Sadistic
+Bloodthirsty
+Murderous
+Lawless
+Illegal
+Illicit
+Unlawful
+Felonious
+Rascally
+Roguish
+Knavish
+Scoundrelly
+Blackguardly
+Low down
+Dirty
+Dirty rotten
+Filthy
+Sordid
+Seedy
+Sleazy
+Squalid
+Unclean
+Impure
+Degenerate
+Debased
+Debauched
+Dissolute
+Perverse
+Perverted
+Twisted
+Warped
+Sick minded
+Unrighteous
+Godless
+Irreligious
+Impious
+Blasphemous
+Sacrilegious
+Accursed
+Cursed
+Doomed
+Ill fated
+Ill starred
+Star crossed
+Jinxed
+Hapless
+Luckless
+Ill omened
+Ominous
+Portentous
+Threatening
+Menacing
+Foreboding
+Untoward
+Unpropitious
+Untimely
+Ill timed
+Inappropriate
+Unsuitable
+Unfit
+Unbecoming
+Improper
+Indecent
+Unseemly
+Indecorous
+Ill mannered
+Bad mannered
+Impolite
+Discourteous
+Insolent
+Impertinent
+Impudent
+Cheeky
+Sassy
+Mouthy
+Spoiled rotten
+Unmanageable
+Uncontrollable
+Ungovernable
+Rebellious
+Insubordinate
+Obstreperous
+Rowdy
+Wild
+Out of line
+Out of control
+Bad behaved
+Errant
+Erring
+Fallen
+Reprobate
+Incorrigible
+Hardened
+Unrepentant
+Unpleasing
+Unappealing
+Unattractive
+Uninviting
+Unenjoyable
+Unsatisfying
+Disappointing
+Underwhelming
+Lackluster|lacklustre
+Uninspired
+Unimpressive
+Forgettable
+Dull
+Boring
+Tedious
+Bland
+Insipid
+Vapid
+Banal
+Trite
+Hackneyed
+Tired
+Tiresome
+Annoying
+Irritating
+Aggravating
+Exasperating
+Infuriating
+Maddening
+Galling
+Vexing
+Bothersome
+Irksome
+Pesky
+Problematic
+Worrying
+Alarming
+Disturbing
+Disquieting
+Unsettling
+Harrowing
+Traumatic
+Tragic
+Heartbreaking
+Sad
+Unhappy
+Sorrowful
+Bitter
+Harsh
+Hostile
+Inclement
+Stormy
+Unfriendly
+Unkind
+Uncharitable
+Ungracious
+Ugly
+Grisly
+Gruesome
+Macabre
+Lurid
+Hellacious
+Devastating
+Crushing
+Ruinous and costly
+Costly
+Fatal
+Deadly
+Lethal
+Life threatening
+Venomous
+Virulent
+Pestilent
+Pestilential
+Infectious
+Diseased
+Morbid
+Unhealthful
+Insalubrious
+Unsanitary
+Unhygienic
+Polluted
+Fetid
+Foetid
+Rotting
+Rotted
+Decomposed
+Decomposing
+Past its best
+Expired
+Out of date
+Inedible
+Uneatable
+Undrinkable
+Mildewed
+Musty
+Smelly
+Malodorous
+Reeking
+Pungent
+Skanky
+Bunk
+Hokey
+Poxy
+Schlocky
+Kitschy
+Sketchy
+Shifty
+Fishy
+Suspect
+Suspicious
+Questionable
+Dubious
+Doubtful
+Iffy and dodgy
+Unconvincing
+Weak sauce
+Basic
+Cringe
+Cringey|cringy
+Sus
+Trash tier
+Bottom tier
+Low tier
+Washed
+Mid tier
+Garbo
+Erroneous
+Incorrect
+Mistaken
+Inaccurate
+Untrue
+False
+Fallacious
+Illogical
+Irrational
+Unreasonable
+Absurd
+Ridiculous
+Ludicrous
+Preposterous
+Senseless
+Foolish
+Stupid
+Silly
+Idiotic
+Dumb
+Brainless
+Moronic
+Unwise
+Ill advised
+Ill considered
+Ill judged
+Misguided
+Imprudent
+Injudicious
+Reckless
+Rash
+Careless
+Negligent
+Neglectful
+Irresponsible
+Lax
+Slack
+Slapdash
+Lazy
+Half baked
+Half hearted
+Haphazard
+Shambolic
+Chaotic
+Messy
+Disorganized|disorganised
+Unprofessional
+Unskilled
+Unskillful
+Unqualified
+Incapable
+Unsuccessful
+Failed
+Failing
+Losing
+Beaten
+Defeated
+Doomed to fail
+Abortive
+Fruitless
+Futile
+Vain
+Pointless
+Purposeless
+Meaningless
+Valueless
+No account
+No count
+Good for nothing
+Ne'er do well|neer do well
+Unworthy
+Undeserving
+Unforgivable
+Inexcusable
+Indefensible
+Unjustifiable
+Unpardonable
+Intolerable
+Unbearable
+Insufferable
+Unendurable
+Excruciating
+Agonizing|agonising
+Torturous
+Tormenting
+Punishing
+Grueling|gruelling
+Arduous
+Onerous
+Oppressive
+Burdensome
+Taxing
+Trying
+Difficult
+Problematical
+Tricky
+Thorny
+Hairy
+Dicey
+Risky
+Hazardous
+Perilous
+Precarious
+Unsafe
+Insecure
+Unstable
+Shaky
+Rocky
+Bumpy
+Choppy
+Not so hot
+Not hot
+Lukewarm
+Tepid
+Poorly made
+Badly made
+Badly done
+Ill made
+Jerry built|jerrybuilt
+Rickety
+Ramshackle
+Dilapidated
+Decrepit
+Tumbledown
+Run down
+Worn out
+Shabby
+Tatty
+Scruffy
+Threadbare
+Moth eaten
+Raggedy
+Beat up
+Battered
+Damaged
+Second hand
+Flawed and faulty
+Blemished
+Marred
+Scratched
+Dented
+Cracked
+Chipped
+Scandalous
+Outrageous
+Unspeakable
+Indescribable
+Beyond the pale
+Unthinkable
+Inconceivable
+Malefic
+Maleficent
+Satanic
+Corrupting
+Corruptive
+Polluting
+Ungood
+Non optimal|suboptimal
+Less than ideal
+Not ideal
+Far from ideal
 # ---- more spellings for answers the list already has
 spoiled|spoilt|gone off|gone bad|turned
 off|off colour|off color

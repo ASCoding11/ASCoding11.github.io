@@ -36,3 +36,750 @@ Sea urchin
 Shuriken
 Mind
 Can lid
+
+[add]
+Chef's knife|chefs knife|chef knife|cooks knife
+Bread knife
+Steak knife|steak knives
+Paring knife
+Butcher knife|butchers knife
+Carving knife
+Boning knife
+Fillet knife|filleting knife
+Santoku|santoku knife
+Nakiri|nakiri knife
+Usuba
+Yanagiba|yanagi
+Deba|deba knife
+Gyuto
+Sujihiki
+Petty knife
+Bunka|bunka knife
+Kiritsuke
+Honesuki
+Takohiki
+Soba kiri|noodle knife
+Chinese cleaver|vegetable cleaver
+Slicing knife|slicer knife
+Ham slicer
+Tomato knife
+Grapefruit knife
+Bird's beak knife|tourne knife|birds beak knife
+Cheese knife
+Oyster knife
+Clam knife
+Mezzaluna
+Ulu|ulu knife
+Electric knife
+Pocket knife|pocketknife
+Penknife|pen knife
+Swiss Army knife|swiss army knife|army knife
+Multi-tool|multitool|leatherman
+Jackknife|jack knife
+Switchblade|flick knife|switch blade
+Butterfly knife|balisong
+Gravity knife
+Bowie knife
+Hunting knife
+Skinning knife
+Survival knife
+Combat knife|fighting knife
+Trench knife
+Ka-Bar|kabar
+Fairbairn-Sykes knife|fairbairn sykes
+Throwing knife|throwing knives
+Diving knife|dive knife
+Boot knife
+Push dagger|push knife
+Karambit
+Kukri|khukuri
+Bolo knife|bolo
+Parang
+Golok
+Kris|keris
+Tanto
+Kunai
+Kaiken
+Dirk
+Sgian-dubh|sgian dubh|skean dhu
+Poniard
+Rondel dagger|rondel
+Misericorde
+Baselard
+Cinquedea
+Main gauche|main-gauche|parrying dagger
+Katar
+Jambiya
+Khanjar
+Pesh-kabz|pesh kabz
+Bichwa
+Bagh nakh|tiger claw weapon
+Seax|scramasax
+Puukko
+Opinel
+Laguiole
+Barlow knife
+Buck knife
+Kirpan
+Athame
+Shiv|shank
+Craft knife|x-acto knife|exacto knife|xacto knife|hobby knife
+Linoleum knife|lino cutter
+Carpet knife
+Whittling knife|carving tool
+Pruning knife
+Grafting knife
+Hoof knife
+Letter opener
+Razor knife
+Straight razor|cutthroat razor|cut throat razor
+Safety razor
+Disposable razor
+Razor wire|concertina wire
+Eyebrow razor
+Shaving blade
+Pizza cutter|pizza wheel
+Rotary cutter
+Paper cutter|paper trimmer
+Mandoline|mandolin slicer
+Meat slicer|deli slicer
+Egg slicer
+Apple corer
+Apple slicer
+Cookie cutter
+Zester|microplane
+Julienne peeler
+Fish scaler
+Kitchen shears|kitchen scissors
+Poultry shears
+Pinking shears
+Hair scissors|barber scissors|haircutting scissors
+Nail scissors
+Nail clippers|nail clipper
+Toenail clippers
+Cuticle nippers|cuticle cutter
+Pruning shears|secateurs|pruners
+Hedge trimmer|hedge clippers|hedge shears
+Loppers
+Tin snips
+Wire cutters
+Bolt cutters
+Metal shears
+Can opener|tin opener
+Corkscrew
+Blender blade|blender
+Food processor blade|food processor
+Meat grinder|mincer
+Meat tenderizer|meat mallet
+Carving fork|meat fork
+Fondue fork
+Cocktail pick
+Corn holders|corn cob holders
+Lobster pick
+Kebab stick|kabob skewer
+Longsword|long sword
+Broadsword
+Rapier
+Sabre|saber
+Cutlass
+Scimitar
+Claymore
+Gladius
+Falchion
+Estoc
+Zweihander|two-handed sword|greatsword
+Hand-and-a-half sword|hand and a half sword
+Flamberge
+Smallsword|small sword
+Backsword
+Arming sword
+Basket-hilted sword|basket hilt sword
+Messer
+Katzbalger
+Wakizashi
+Tachi
+Odachi
+Nodachi
+Kodachi
+Ninjato|ninja sword
+Tsurugi
+Jian
+Dao|chinese sabre
+Miao dao
+Hook swords|hook sword
+Butterfly swords
+Khopesh
+Shamshir|shamshir sword
+Talwar|tulwar
+Kilij
+Yatagan|yataghan
+Shotel
+Spatha
+Xiphos
+Kopis
+Falcata
+Viking sword
+Kampilan
+Barong
+Mandau
+Khanda
+Firangi
+Pata|gauntlet sword
+Urumi|whip sword
+Nimcha
+Takouba
+Kaskara
+Shashka
+Sword cane|swordstick|sword stick
+Cavalry sabre
+Fencing sword
+Macuahuitl
+Halberd
+Pike
+Lance
+Glaive
+Naginata
+Bardiche
+Poleaxe|pollaxe
+Billhook|bill hook
+Partisan
+Spontoon
+Ranseur
+Guisarme
+Voulge
+Bec de corbin
+Fauchard
+War scythe
+Guandao|guan dao
+Ji|chinese halberd
+Yari
+Bisento
+Javelin
+Pilum
+Assegai|assagai
+Iklwa
+Boar spear
+Winged spear
+Sarissa
+Bident
+Leister|fish spear|fishing spear
+Frog gig|gig
+Spear gun|speargun
+Pole spear
+Gaff|gaff hook
+Battle axe|battleaxe
+Tomahawk
+Pickaxe|pick axe|pick
+Ice axe
+Adze|adz
+Broad axe|broadaxe
+Felling axe
+Double-bit axe|double bit axe|double headed axe
+Throwing axe|francisca
+Bearded axe
+Dane axe
+Labrys
+Executioner's axe|executioners axe
+Arrowhead|arrow head
+Broadhead
+Crossbow bolt|bolt|quarrel
+Blowgun dart|blow dart
+Atlatl dart
+Lawn darts|jarts
+Spearhead|spear head
+Caltrops|caltrop
+Chakram
+Sai
+Shuko|hand claws
+Mace|spiked mace
+Morning star
+Flail
+War pick|war hammer
+Kanabo|spiked club
+Punji sticks|punji stick|pungee stick
+Wooden stake|stake
+Spike strip|stop stick
+Cheval de frise|chevaux de frise
+Iron maiden
+Bear trap
+Spiked collar
+Spiked bracelet
+Hatpin|hat pin
+Map pin
+Corsage pin
+Brooch
+Upholstery tack
+Carpet tack strip|carpet gripper|tack strip
+Screw|wood screw
+Roofing nail
+Finishing nail
+Brad nail|brad
+Railroad spike
+Tent peg|tent stake
+Piton
+Ice screw
+Crampons
+Cleats
+Track spikes|running spikes
+Golf spikes
+Toe pick
+Ski pole|ski poles
+Bird spikes|pigeon spikes|anti bird spikes
+Anti-climb spikes|security spikes|wall spikes
+Picket fence
+Iron railings|wrought iron fence|spiked fence
+Hacksaw|hack saw
+Chainsaw|chain saw
+Circular saw
+Jigsaw|jig saw
+Bandsaw|band saw
+Table saw
+Handsaw|hand saw
+Coping saw
+Bow saw
+Crosscut saw
+Miter saw|mitre saw
+Reciprocating saw
+Pruning saw
+Pole saw
+Bone saw
+Saw blade
+Hole saw
+Router bit
+Auger
+Countersink
+Gouge
+Cold chisel
+Wood chisel
+Drawknife|draw knife
+Spokeshave
+Hand plane|plane blade
+Burin|graver
+Engraving tool
+Etching needle
+Scriber|scratch awl
+Center punch|centre punch
+Nail set
+Bodkin
+Leather punch
+Glass cutter
+Tile cutter
+Pipe cutter
+Cable cutter
+Razor scraper|scraper blade
+Lawn mower blade|lawn mower|lawnmower
+Brush cutter
+Hoe
+Mattock
+Garden fork|digging fork
+Rake
+Paper shredder|shredder
+Wood chipper
+Angle grinder|grinder
+Lathe tool
+Laser cutter
+Water jet cutter
+Plasma cutter
+Knitting needle|knitting needles
+Darning needle
+Crochet hook
+Seam ripper
+Embroidery needle
+Upholstery needle
+Tapestry needle
+Hypodermic needle
+Insulin needle|insulin pen
+Lancet
+Suture needle|surgical needle
+Surgical scissors
+Trocar
+Biopsy needle
+Dental pick|dental explorer
+Dental scaler
+Dental drill
+Tattoo needle|tattoo gun
+Piercing needle
+Acupuncture needle
+Microtome blade
+Pine needles|pine needle
+Spruce needles
+Fir needles
+Pine cone|pinecone
+Sweetgum ball|sweet gum ball|gumball seed pod
+Chestnut burr|chestnut husk|chestnut case
+Conker case|horse chestnut case
+Burrs|burr|bur
+Cocklebur|cockleburr
+Burdock
+Sandbur|sandspur|sand spur|stickers
+Goathead|puncture vine|tribulus
+Devil's claw|devils claw
+Teasel
+Thistle
+Bull thistle
+Milk thistle
+Globe thistle
+Sea holly
+Stinging nettle|nettle|nettles
+Bramble|brambles
+Blackberry bush|blackberry
+Raspberry cane|raspberry bush
+Gooseberry bush
+Briar|brier
+Dog rose|wild rose
+Gorse|furze|whin
+Hawthorn
+Blackthorn|sloe bush
+Barberry
+Firethorn|pyracantha
+Acacia|acacia thorns
+Whistling thorn
+Catclaw acacia
+Honey locust
+Black locust
+Osage orange
+Mesquite
+Bougainvillea
+Crown of thorns plant|euphorbia milii
+Devil's walking stick|devils walking stick
+Hercules' club|hercules club
+Silk floss tree
+Kapok tree
+Sandbox tree
+Monkey puzzle tree|monkey puzzle
+Joshua tree
+Ocotillo
+Agave
+Century plant
+Sisal
+Yucca
+Spanish bayonet
+Spanish dagger
+Aloe|aloe vera
+Prickly pear|prickly pear cactus|opuntia
+Saguaro|saguaro cactus
+Barrel cactus
+Cholla|jumping cholla
+Teddy bear cholla
+Hedgehog cactus
+Pincushion cactus
+Golden barrel cactus
+Organ pipe cactus
+Buffalo bur
+Saw palmetto
+Date palm spines|date palm
+Juniper
+Sawgrass|saw grass
+Pampas grass
+Pineapple|pineapple leaves
+Artichoke
+Durian
+Jackfruit
+Horned melon|kiwano
+Coral|coral reef
+Barnacles|barnacle
+Oyster shell|oyster shells|oyster
+Mussel shell|mussel shells
+Razor clam
+Broken shells|broken seashell|seashell
+Chert
+Quartz|quartz crystal
+Crystal|crystals
+Lava rock|volcanic rock
+Jagged rocks|jagged rock
+Rock shard|stone shard
+Stalactite|stalactites
+Stalagmite|stalagmites
+Mountain peak|peak
+Ice shards|ice shard
+Echidna
+Tenrec
+Pufferfish|puffer fish|blowfish
+Porcupinefish|porcupine fish
+Lionfish
+Stonefish
+Scorpionfish
+Weever fish|weever
+Stingray|stingray barb|sting ray
+Surgeonfish|tang
+Catfish spines|catfish
+Crown of thorns starfish
+Cone snail
+Thorny devil
+Horned lizard|horned toad
+Swordfish
+Marlin
+Sailfish
+Sawfish
+Narwhal|narwhal tusk
+Rhinoceros|rhino|rhino horn
+Walrus|walrus tusk
+Warthog
+Wild boar|boar tusks|boar
+Babirusa
+Triceratops
+Stegosaurus|stegosaurus spikes
+Ankylosaurus
+Velociraptor|raptor claw
+T. rex|t rex|tyrannosaurus|tyrannosaurus rex|t rex teeth
+Saber-toothed tiger|sabertooth tiger|sabre toothed tiger|sabertooth|smilodon
+Piranha
+Barracuda
+Moray eel
+Anglerfish
+Viperfish
+Fangtooth
+Great white shark|shark|sharks
+Crocodile|crocodile teeth
+Alligator
+Gharial
+Komodo dragon
+Tiger|tiger claws
+Lion|lion claws
+Leopard
+Wolf|wolf fangs
+Hyena
+Bear claws|bear claw
+Cat claws|cat
+Eagle|eagle talons
+Hawk
+Falcon
+Owl|owl talons
+Osprey
+Vulture
+Kingfisher
+Heron
+Woodpecker
+Bee|bees
+Wasp|wasps
+Hornet|hornets
+Yellowjacket|yellow jacket
+Scorpion|scorpion stinger
+Mosquito
+Stag beetle
+Praying mantis|mantis
+Fire ant|ants
+Crab|crab claws|crab claw
+Lobster|lobster claws
+Mantis shrimp
+Snake fangs|snake|viper
+Rattlesnake
+Cobra
+Vampire|vampire fangs
+Bull horns|bull
+Goat horns|goat
+Ibex
+Oryx
+Antelope horns|antelope
+Beaver teeth|beaver
+Rat teeth|rat
+Canine teeth|canines
+Incisors|incisor
+Toenails|toenail
+Elbows|elbow
+Eyesight|eagle eye|sharp eyes
+Fish bones|fish bone|fishbone
+Chicken bone|bone shards
+Crab shell
+Lobster shell
+Broken bottle
+Broken mirror|mirror shard
+Broken plate|broken china|broken dish
+Broken light bulb|light bulb shards
+Broken window
+Metal shavings
+Sheet metal
+Tin foil box|foil box cutter|cling film cutter|plastic wrap cutter
+Tape dispenser
+Wire
+Saw tooth
+Boat propeller|propeller
+Jacks|toy jacks
+Pointy stick|sharp stick
+Pen nib|nib
+Fountain pen
+Dip pen
+Quill pen
+Colored pencil|coloured pencil
+Mechanical pencil
+Stylus
+Compass point
+Sharp pain|stabbing pain
+Hairpin turn|hairpin bend|sharp turn
+Knife edge|edge|cutting edge
+Point|tip
+Acute angle|angle
+Star shape|star
+Triangle
+Sharp sign|musical sharp|sharp symbol
+C sharp
+F sharp
+G sharp
+D sharp
+A sharp
+Lemon|lemon juice
+Lime
+Vinegar
+Mustard
+Horseradish
+Wasabi
+Raw onion|onion
+Garlic
+Ginger
+Parmesan|parmesan cheese
+Pecorino
+Aged gouda
+Sharp provolone|provolone
+Blue cheese
+Granny Smith apple|green apple
+Cranberries|cranberry
+Rhubarb
+Pickles|pickle
+Tortilla chips|chips
+Suit|sharp suit
+Excalibur
+Master Sword
+Anduril
+Sting|bilbos sword
+Longclaw
+Valyrian steel
+Stormbreaker
+Leviathan Axe
+Buster Sword
+Wolverine|wolverine claws|adamantium claws
+Edward Scissorhands
+Freddy Krueger|freddy krueger glove
+Captain Hook|captain hook's hook|captain hooks hook
+Catwoman|catwoman claws
+Spindle|spinning wheel spindle
+Spire|church spire
+Steeple
+Obelisk
+Lightning rod
+Utility blade|snap off blade|snap-off blade
+Double-edged blade|double edged razor blade
+Scalpel blade
+Surgical stapler
+Staple remover
+Sewing pins|straight pins
+Fishing lure|lure
+Treble hook
+Jig hook
+Barbed hook
+Fly hook|fishing fly
+Ice fishing auger|ice auger
+Lock pick
+Awl punch
+Leather awl
+Sewing awl
+Stitching awl
+Drill
+Masonry bit
+Spade bit
+Forstner bit
+Twist drill
+Metal file|file
+Rasp
+Needle file
+Machete blade
+Sickle bar mower
+Combine harvester blades|combine harvester
+Plough|plow|plowshare|ploughshare
+Harrow
+Hay knife
+Scythe blade
+Ice skate blade
+Speed skate
+Hockey skate|hockey skates
+Figure skates
+Snowboard edges
+Ski edges
+Climbing axe
+Crampon points
+Mountaineering axe
+Grappling hook
+Boarding pike
+Spiked shield
+Spiked gauntlet
+Spiked helmet|pickelhaube
+Spiked armor|spiked armour
+Sword point
+Fencing sabre
+Sabre saw
+Stinging caterpillar|saddleback caterpillar
+Io moth caterpillar
+Puss caterpillar
+Tarantula hairs
+Spiny lobster
+Spider crab
+Horseshoe crab tail|horseshoe crab
+Thorny oyster
+Sea star spines
+Spiny dogfish
+Spiny eel
+Spiny mouse
+Pangolin
+Spiny-tailed lizard
+Spiny softshell turtle
+Snapping turtle|snapping turtle beak
+Alligator snapping turtle
+Octopus beak|squid beak
+Parrot beak|parrot
+Macaw beak|macaw
+Shoebill
+Secretary bird
+Harpy eagle
+Golden eagle
+Bald eagle
+Peregrine falcon
+Great horned owl
+Red-tailed hawk
+Cassowary|cassowary claws
+Emu claws
+Ostrich claws
+Hummingbird beak
+Kingfisher beak
+Sloth claws|sloth
+Anteater claws|anteater
+Aardvark claws
+Mole claws|mole
+Badger claws|badger
+Honey badger
+Wolverine animal
+Tasmanian devil
+Snow leopard
+Jaguar
+Cheetah
+Lynx
+Bobcat
+Cougar|puma|mountain lion
+Grizzly claws
+Polar bear claws
+Orca teeth|orca|killer whale
+Leopard seal
+Tiger shark
+Hammerhead shark
+Mako shark
+Megalodon|megalodon tooth
+Gar|alligator gar
+Pike fish|northern pike
+Muskellunge|muskie
+Wolf fish|wolffish
+Goblin shark
+Dragonfish
+Bristlemouth
+Sabretooth salmon
+Ant mandibles|mandibles
+Bullet ant
+Army ant
+Trap-jaw ant
+Giant hornet|murder hornet
+Tarantula hawk
+Velvet ant
+Assassin bug
+Water scorpion
+Giant water bug
+Dobsonfly
+Centipede
+Earwig pincers|earwig
+Pincers

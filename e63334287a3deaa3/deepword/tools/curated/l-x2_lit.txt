@@ -44,3 +44,527 @@ Tmesis
 Kenning
 Chiasmus
 Aposiopesis
+
+[add]
+Accumulation
+Adynaton
+Alliterative verse
+Amplification
+Anacoluthon
+Anacrusis
+Anagnorisis
+Anagram
+Anapest
+Antanagoge
+Anthimeria
+Antiphrasis
+Antiptosis
+Antistrophe
+Antonomasia
+Aphaeresis
+Apocope
+Aporia
+Asterismos
+Ballad
+Bdelygmia
+Blazon
+Bombast
+Brachylogy
+Commoratio
+Comparison
+Concession
+Conduplicatio
+Correctio
+Dactyl
+Diacope
+Dialogism
+Dialysis
+Diatribe
+Digression
+Dirimens copulatio
+Distinctio
+Dysphemism
+Ecphonesis
+Enargia
+Enumeratio
+Epanalepsis
+Epanorthosis
+Epenthesis
+Epicrisis
+Epimone
+Epiphora
+Epexegesis
+Erotema
+Exclamation
+Exemplum
+Exergasia
+Hypallage
+Transferred epithet
+Hypotaxis
+Parataxis
+Hysteron proteron
+Isocolon
+Tricolon
+Tetracolon
+Mesodiplosis
+Metalepsis
+Metanoia
+Metathesis
+Palilogia
+Palindrome
+Paradiastole
+Paralipsis
+Paraleipsis
+Occupatio
+Parenthesis
+Paroemia
+Periphrasis
+Peripeteia
+Prosopopoeia
+Polyptoton
+Procatalepsis
+Prosthesis
+Protasis
+Ploce
+Sententia
+Sentential adverb
+Solecism
+Symploce
+Syncope
+Tapinosis
+Expletive
+Litany
+Anthypophora
+Rhetorical device
+Figure of speech
+Scheme
+Eponym
+Neologism
+Portmanteau
+Coinage
+Onomastics
+Wordplay
+Double meaning
+Homophone
+Homonym
+Homograph
+Tom Swifty
+Mondegreen
+Eggcorn
+Tongue twister
+Rhyme scheme
+Rhyming couplet
+Heroic couplet
+End rhyme
+Half rhyme
+Near rhyme
+Masculine rhyme
+Feminine rhyme
+Perfect rhyme
+Identical rhyme
+Rich rhyme
+Visual rhyme
+Head rhyme
+Plosive
+Fricative
+Iamb
+Trochee
+Spondee
+Pyrrhic
+Amphibrach
+Iambic tetrameter
+Trochaic tetrameter
+Dactylic hexameter
+Alexandrine
+Hexameter
+Pentameter
+Tetrameter
+Trimeter
+Ballad meter
+Common meter
+Sprung rhythm
+Scansion
+Foot
+End-stopped line
+Line break
+Volta
+Octave
+Sestet
+Quatrain
+Tercet
+Terza rima
+Cinquain
+Ottava rima
+Rhyme royal
+Spenserian stanza
+Villanelle
+Sestina
+Pantoum
+Ghazal
+Rondeau
+Triolet
+Ballade
+Tanka
+Senryu
+Renga
+Clerihew
+Concrete poetry
+Shape poem
+Calligram
+Found poetry
+Blackout poetry
+Prose poetry
+Slam poetry
+Spoken word
+Dramatic monologue
+Epic
+Epic simile
+Homeric simile
+Epic catalogue
+Invocation of the muse
+Invocation
+Epithalamium
+Aubade
+Nocturne
+Dirge
+Lament
+Eulogy
+Panegyric
+Encomium
+Lyric
+Narrative poetry
+Mock epic
+Mock heroic
+Fable
+Parable
+Lampoon
+Caricature
+Travesty
+Homage
+Spoof
+Cosmic irony
+Socratic irony
+Romantic irony
+Tragic irony
+Wit
+Humor
+Black humor
+Dark humor
+Gallows humor
+Deadpan
+Comic relief
+Slapstick
+Farce
+Running gag
+Callback
+Punchline
+Non sequitur
+Absurdism
+Exaggeration
+Overstatement
+Rhetorical hyperbole
+Contrast
+Biblical allusion
+Classical allusion
+Reference
+Intertextuality
+Epigraph
+Frame narrative
+Story within a story
+Nested story
+Mise en abyme
+Framing device
+Flash-forward
+Flashforward
+Backstory
+Inciting incident
+Rising action
+Falling action
+Resolution
+Plot
+Subplot
+Plot device
+Twist ending
+Surprise ending
+Open ending
+Ambiguous ending
+Circular narrative
+Nonlinear narrative
+Linear narrative
+Episodic structure
+Three-act structure
+Hero's journey
+Monomyth
+Freytag's pyramid
+Five-act structure
+Ab ovo
+Cold open
+Hook
+Narrative hook
+Teaser
+Ticking clock
+Time skip
+Montage
+Parallel plot
+Unity of time
+Dramatic unities
+First person
+Second person
+Third person
+Third person omniscient
+Third person limited
+Omniscient narrator
+Limited narrator
+Naive narrator
+Framed narrator
+Multiple narrators
+Epistolary
+Epistolary novel
+Interior monologue
+Free indirect speech
+Free indirect discourse
+Direct speech
+Indirect speech
+Reported speech
+Breaking the fourth wall
+Fourth wall
+Metafiction
+Self-reference
+Banter
+Stichomythia
+Chorus
+Greek chorus
+Stage directions
+Direct characterization
+Indirect characterization
+Protagonist
+Antagonist
+Deuteragonist
+Anti-hero
+Antihero
+Tragic hero
+Byronic hero
+Stock character
+Flat character
+Round character
+Dynamic character
+Static character
+Everyman
+Mentor figure
+Trickster
+Femme fatale
+Damsel in distress
+Scapegoat
+Doppelganger
+Alter ego
+Hamartia
+Nemesis
+Kairos
+Appeal to emotion
+Rhetorical appeal
+Persuasive language
+Loaded language
+Propaganda
+Bandwagon
+Testimonial
+Glittering generality
+Plain folks
+Name calling
+Straw man
+Ad hominem
+Slippery slope
+False dilemma
+Appeal to authority
+Call to action
+Inclusive language
+Triad
+Tricolon crescens
+Imperative
+Second person address
+Vignette
+Sketch
+Visual imagery
+Auditory imagery
+Olfactory imagery
+Gustatory imagery
+Tactile imagery
+Kinesthetic imagery
+Sensory language
+Sensory detail
+Descriptive language
+Figurative language
+Literal language
+Vivid verbs
+Show don't tell
+Symbol
+Leitmotif
+Central idea
+Moral
+Message
+Atmosphere
+Voice
+Style
+Register
+Formal diction
+Informal diction
+Slang
+Idiolect
+Regionalism
+Archaism
+Anachronism
+Doublespeak
+Platitude
+Truism
+Apothegm
+Saying
+Motto
+Slogan
+Catchphrase
+Tagline
+Sound bite
+Quip
+Witticism
+Bon mot
+Riddle
+Conundrum
+Contradiction
+Antinomy
+Hypocatastasis
+Implied metaphor
+Controlling metaphor
+Metaphysical conceit
+Petrarchan conceit
+Root metaphor
+Conceptual metaphor
+Visual metaphor
+Sustained metaphor
+Equivocation
+Subtext
+Implication
+Inference
+Nuance
+Tension
+Pacing
+World-building
+Worldbuilding
+Local color
+Description
+Argumentation
+Persuasion
+Rhetoric
+Sentence variety
+Short sentences
+Fragment
+Sentence fragment
+Run-on sentence
+Periodic sentence
+Loose sentence
+Cumulative sentence
+Balanced sentence
+Parallel structure
+Inversion
+Punctuation for effect
+Italics for emphasis
+Capitalization for emphasis
+Emphasis
+Ideophone
+Interjection
+Exclamatory sentence
+Rhetorical pause
+Burden
+Repetend
+Incremental repetition
+Envoi
+Envoy
+Coda
+Gradatio
+Catalog
+Cataloguing
+Listing
+Enumeration
+Congeries
+Synonymia
+Kunstlerroman
+Picaresque
+Gothic
+Magical realism
+Surrealism
+Realism
+Naturalism
+Romanticism
+Modernism
+Postmodernism
+Minimalism
+Dystopia
+Utopia
+Tragedy
+Tragicomedy
+Melodrama
+Whodunit
+Tall tale
+Flash fiction
+Drabble
+Hypotyposis
+Enargeia
+Topographia
+Chronographia
+Prosopographia
+Ethopoeia
+Pathopoeia
+Effictio
+Ecphrasis
+Euphuism
+Purple prose
+Verbosity
+Redundancy
+Brevity
+Concision
+Laconic phrase
+Garden path sentence
+Figura etymologica
+Cognate object
+Hendiatris
+Anapodoton
+Prothesis
+Paragoge
+Aphesis
+Elision
+Synaloepha
+Diaeresis
+Synizesis
+Abecedarian
+Lipogram
+Univocalic
+Tautogram
+Pangram
+Cento
+Erasure poetry
+Cut-up technique
+Golden shovel
+Haibun
+Kyrielle
+Rondel
+Roundel
+Virelai
+Canzone
+Cantata
+Terzanelle
+Glosa
+Tritina
+Petrarchan sonnet
+Italian sonnet
+Shakespearean sonnet
+English sonnet
+Spenserian sonnet
+Curtal sonnet
+Sonnet sequence
+Crown of sonnets
+Verse paragraph
+Canto
+Strophe
+Epode
+Pindaric ode
+Horatian ode
+Irregular ode
+Nonce form
+Persona

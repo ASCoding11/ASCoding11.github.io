@@ -117,6 +117,184 @@ bog turtle
 [deep]
 
 [add]
+proterochersis
+palaeochersis
+glyptops
+basilemys
+adocus
+naomichelys
+sinemys
+xinjiangchelys
+plesiochelys
+solnhofia
+santanachelys
+bothremys
+taphrosphys
+bouliachelys
+mesodermochelys
+eosphargis
+cratochelone
+gigantatypus
+atlantochelys
+aspideretoides
+axestemys
+hoplochelys
+echmatemys
+chisternon
+boremys
+plesiobaena
+palatobaena
+trinitichelys
+warkalania
+crossochelys
+otwayemys
+kallokibotion
+mongolochelys
+manchurochelys
+ordosemys
+sahonachelys
+bauruemys
+roxochelys
+yaminuechelys
+dinochelys
+uluops
+pleurosternon
+dorsetochelys
+eileanchelys
+condorchelys
+indochelys
+heckerochelys
+sichuanchelys
+eastern hermanns tortoise
+gulf coast spiny softshell
+texas spiny softshell
+eastern spiny softshell
+guadalupe spiny softshell
+pallid spiny softshell
+midland smooth softshell
+gulf coast smooth softshell
+western spiny softshell
+mexican box turtle
+yucatan box turtle
+western pond turtle|pacific pond turtle
+southwestern pond turtle
+northwestern pond turtle
+indian sawback turtle
+spotted pond turtle
+giant snake necked turtle|northern long necked turtle
+saddleback tortoise|saddleback galapagos tortoise
+domed tortoise
+mashona hinged terrapin
+pan hinged terrapin
+green turtle
+kleinmanns tortoise
+indian star tortoise
+madagascar spider tortoise
+angonoka
+bowsprit tortoise
+parrot beaked tortoise
+greater padloper
+karoo padloper
+nama padloper
+san cristobal giant tortoise
+espanola giant tortoise
+volcan darwin tortoise
+cerro azul tortoise
+agassizs desert tortoise
+morafkas desert tortoise
+mojave desert tortoise
+african spurred tortoise
+golden greek tortoise
+ibera tortoise
+armenian tortoise
+libyan tortoise
+algerian tortoise
+sri lankan star tortoise
+megalochelys|atlas tortoise
+hesperotestudo
+colossochelys
+ninjemys
+niolamia
+psephophorus
+pappochelys
+eunotosaurus
+kayentachelys
+australochelys
+chinlechelys
+desmatochelys
+allopleuron
+toxochelys
+ctenochelys
+puentemys
+titanochelon
+cylindraspis
+common musk turtle
+stinkpot|stinkpot turtle
+red eared terrapin
+pond slider
+common slider
+river cooter
+suwannee cooter
+eastern river cooter
+hieroglyphic river cooter
+florida cooter
+northern diamondback terrapin
+texas diamondback terrapin
+ornate diamondback terrapin
+mangrove terrapin
+carolina diamondback terrapin
+sabine map turtle
+yellow margined box turtle
+flowerback box turtle
+asian yellow pond turtle
+smiths roofed turtle
+crowned river turtle
+annam leaf turtle|annam pond turtle
+leyte pond turtle
+cantors giant softshell turtle
+nile softshell turtle
+northern chinese softshell turtle
+fly river turtle
+east african black mud turtle
+west african side necked turtle
+giant south american river turtle
+geoffroys side necked turtle|geoffroys toad headed turtle
+common toad headed turtle
+hilaires toad headed turtle
+gibba turtle
+broad shelled turtle|broad shelled snake necked turtle
+northern snapping turtle|northern australian snapping turtle
+white throated snapping turtle
+red faced turtle|victoria river red faced turtle
+jardine river turtle
+worrells turtle
+steindachners turtle|dinner plate turtle
+florida snapping turtle
+mississippi mud turtle
+key mud turtle
+big bend mud turtle
+stripe necked musk turtle
+intermediate musk turtle
+chiapas giant musk turtle
+north american wood turtle
+ornate wood turtle
+brazilian slider
+colombian slider
+venezuelan slider
+puerto rican slider
+spanish pond turtle
+stripe necked terrapin|mediterranean turtle
+western caspian turtle
+pink belly side neck turtle|pink bellied side necked turtle
+siebenrocks snake necked turtle
+slider
+pleurodire
+cryptodire
+marine turtle
+spiny hill turtle
+keeled hill turtle
+asian giant tortoise
+sulcata tortoise
 # ---- more spellings for answers the list already has
 sea turtle|sea turtles|ocean turtle|sea tortoise
 tortoise|tortoises|land turtle|land tortoise|tortus|tortuse|tortis|tortiose|tortuga

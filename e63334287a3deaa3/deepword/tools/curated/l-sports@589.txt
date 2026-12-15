@@ -91,5 +91,47 @@ arena football
 cycle ball
 horseball
 motoball
+chinlone
+crossminton
+underwater hockey
+underwater rugby
+beach ultimate
+canadian football
+rugby league
+beach rugby
+indoor cricket
+kwik cricket
+gaelic handball
+Grass Volleyball
+Park Volleyball
+Ball Hockey
+Dek Hockey
+Inline Hockey
+Pond Hockey
+Rinkball
+Roller Soccer
+Unicycle Hockey
+Unicycle Basketball
+Water Basketball
+Underwater Football
+Inner Tube Water Polo
+Indoor Netball
+Fast5 Netball
+Lawn Tennis
+Court Tennis
+Jeu de Paume
+Drone Soccer
+Deaf Football
+Wheelchair Handball
+Electric Wheelchair Hockey
+Para Badminton
+Para Table Tennis
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Bandy Rink
+Para Ice Hockey
+Snow Football
+Polocrosse
 
 [drop]

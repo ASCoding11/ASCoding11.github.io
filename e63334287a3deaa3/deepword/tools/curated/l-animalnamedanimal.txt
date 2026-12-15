@@ -234,7 +234,6 @@ mouse lemur
 Naked mole rat|naked mole rats
 # ---- more spellings for answers the list already has (only names that still hold the other animal: a typed
 # "manatee" or "cougar" is not an animal named after another animal, so those are not spellings here)
-zebra fish|zebra danio
 tiger prawn|tiger shrimp|giant tiger prawn
 bird eating spider|goliath birdeater|bird eater|goliath bird eating spider|birdeater
 shepherd dog|german shepherd|australian shepherd
@@ -846,6 +845,184 @@ Leopard sea cucumber
 Elkhorn coral
 Staghorn coral
 Elephant ear sponge
+
+# Batch 74 adds
+Zebra pipefish
+Tiger tail seahorse
+Giraffe cichlid
+Zebra oto
+Leopard ctenopoma
+Tiger pleco
+Leopard pleco
+Monkey slug
+Zebra jumping spider
+Bird dropping spider
+Cat faced spider
+Horse lubber grasshopper
+Elephant grasshopper
+Rhinoceros cockroach
+Ox warble fly
+Horse bot fly
+Sheep bot fly
+Moose tick
+Deer ked
+Bird louse
+Pig louse
+Dog louse
+Rat flea
+Rabbit flea
+Chicken mite
+Water rat
+Gemsbok
+Camelopard|cameleopard
+Babirusa|deer pig|pig deer
+Sea fox
+Seal salamander
+Fox bat
+Rat tailed maggot
+Tiger fly
+Pig tailed langur
+Oxeye herring|ox eye herring
+Bull ray
+Bullseye snakehead
+Lemur frog
+Lemur leaf frog
+Tiger legged monkey frog
+Monkey tree frog
+Bird poop frog
+Tiger frog
+Leopard toad
+Panther toad
+Dog toothed cat snake
+Crab eating snake
+Slug eating snake
+Bird snake
+Toad headed agama
+Cuckoo hawk
+Owl finch
+Ibisbill
+Komodo dragon
+Bearded dragon
+Water dragon
+Leafy sea dragon
+Weedy sea dragon
+Flying dragon
+Lammergeier
+Owl faced monkey
+Tiger shrike
+Swallow tanager
+Goshawk
+Crab hawk
+Wrentit
+Warbler finch
+Lark bunting
+Lark sparrow
+Thrush nightingale
+Robin chat
+Quail finch
+Pheasant coucal
+Partridge pigeon
+Ant tanager
+Antvireo
+Fishing owl
+Ferret badger
+Muskox|musk ox
+Pronghorn antelope
+Golden lion tamarin
+Black lion tamarin
+Woolly spider monkey
+Bear macaque
+Marsupial cat
+Mole vole
+Mole lemming
+Mouse tailed bat
+Frog eating bat
+Monkey faced bat
+Horse faced bat
+Pygmy killer whale
+Hyena|hyaena
+Crocodile
+Ostrich
+Axolotl
+Pelecanimimus
+Deathshead hawk moth|death's head hawk moth
+Poplar hawk moth
+Privet hawk moth
+Lime hawk moth
+Eyed hawk moth
+Pine hawk moth
+Small elephant hawk moth
+Tobacco hornworm
+Garden tiger moth
+Scarlet tiger moth
+Jersey tiger moth
+Ruby tiger moth
+Isabella tiger moth
+Plain tiger
+Blue tiger
+Large tortoiseshell
+Eastern tiger swallowtail
+Black swallowtail
+Giant swallowtail
+Pipevine swallowtail
+Spicebush swallowtail
+Scarce swallowtail
+Queen Alexandra's birdwing|queen alexandras birdwing
+Goliath birdwing
+Cairns birdwing
+Rajah Brooke's birdwing|rajah brookes birdwing
+Owlet moth
+Bee louse
+Bee moth
+Ant cricket
+Horse stinger
+Snake doctor
+Deer bot fly
+Bird grasshopper
+Snake star
+Zebra nerite
+Tiger nerite
+Dog cockle
+Horse clam
+Bear paw clam
+Tiger lucine
+Frog shell
+Snake's head cowrie|snakes head cowrie
+Dog conch
+Turtle headed sea snake
+Crocodile gecko
+Snake lizard
+Snake skink
+Crocodile monitor
+Tiger keelback
+Tiger rat snake
+Zebra lionfish
+Zebra bullhead shark
+Zebra eel
+Zebra seahorse
+Zebra tilapia
+Tiger perch
+Tiger flathead
+Tiger rockfish
+Tiger catfish
+English foxhound
+American foxhound
+Scottish deerhound
+Bluetick coonhound
+Treeing walker coonhound
+Wire fox terrier
+Smooth fox terrier
+Toy fox terrier
+Polish lowland sheepdog
+Icelandic sheepdog
+Catalan sheepdog
+Saarloos wolfdog
+Lowchen|löwchen
+Shih tzu
+Phalene
+Lykoi
+Owl pigeon
+Swallow pigeon
 
 [drop]
 

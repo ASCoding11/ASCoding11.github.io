@@ -104,6 +104,260 @@ kelvin
 oriental
 
 [add]
+# Batch: more real answers, broad on purpose
+Figure of eight loop
+Figure of nine|figure nine knot
+Triple bowline
+Slipped sheet bend
+Tucked sheet bend
+Lighterman's hitch|tugboat hitch
+Scaffold knot
+Slipped overhand knot
+Slipped buntline hitch
+Draw hitch
+Tumble hitch
+Mooring knot
+Rat-tail stopper
+Stopper hitch
+Gnat hitch
+Ground line hitch
+Reverse cow hitch
+Pedigree cow hitch
+Picket line hitch
+Trucker's knot|wagoners hitch
+Jar sling knot
+Hackamore knot
+Bosun's chair|bosuns chair knot
+Spanish windlass
+Marline hitch
+Daisy chain
+Artillery hitch
+Harness bend
+Alpine butterfly bend
+Directional figure eight
+Double figure eight loop
+Inline figure eight
+Clove hitch on a bight
+Double clove hitch
+Ground line
+Constrictor hitch
+Double constrictor knot
+Transom knot
+Strangle hitch
+Gripping sailor's hitch
+Icicle
+Bowline bend
+Double bowline bend
+Racking bend
+Reever knot
+Ashley's bend
+Simple Simon over
+Simple Simon under
+Triple fisherman's knot
+Clinch knot
+Double improved clinch
+Uni to uni
+Double uni knot
+Slim beauty knot
+Arbor hitch
+Non-slip loop knot
+Homer Rhode loop
+Spider twist
+Haywire twist
+Crimp loop
+Tucked blood knot
+Eugene bend
+Seaguar knot
+Orvis tippet knot
+Shocker knot
+Dropper knot
+Bobber stopper knot
+Hair rig knot|knotless knot
+Water bight
+EDK|offset water knot
+Offset figure eight bend
+Swabisch hitch
+Valdotain tresse|vt hitch
+Michoacan hitch
+Schwabisch hitch
+Kreuzklem
+Machard hitch
+Heddon knot
+Bachmann knot
+Penberthy knot
+Tensionless hitch|no knot anchor
+Mariner's knot
+Radium release hitch
+Load releasing hitch
+Super munter
+Garda knot
+Alpine clutch
+Double dragon loop
+Bowline on the coil
+Kentucky bowline
+Spanish bowline on a bight
+Triple crown knot
+Crown sinnet
+King cobra knot
+Snake knot stitch
+Fishtail braid|fishtail weave
+Trilobite weave
+Globe knot
+Pineapple knot
+Double Matthew Walker
+Footrope knot
+Shroud knot
+Sennit
+Spritsail sheet knot
+Figure eight stopper
+Monkey's paw
+Wall and crown
+Chinese cloverleaf knot
+Josephine bend
+Prolong knot
+Triangle mat
+Ocean plait
+Chain knot
+Plafond knot
+Celtic heart knot
+Friendship knot
+Shamrock knot
+Dragonfly knot
+Agemaki
+Hanamusubi
+Mizuhiki knot
+Awaji knot
+Kumihimo
+Macrame square knot
+Half square knot|spiral knot
+Lark's head sennit
+Alternating half hitch
+Double half hitch macrame
+Berry knot
+Gathering knot|wrapping knot
+Overhand bead knot
+Bead knot
+Sliding knot
+Adjustable sliding knot
+Friendship bracelet knot
+Forward knot
+Backward knot
+Forward backward knot
+Diagonal half hitch
+Horizontal half hitch
+Vertical half hitch
+Cording knot
+Bowtie
+Ian's secure knot
+Double slip knot
+Granny bow
+Reef bow
+Turban knot
+Diagonal knot
+Small knot
+Trinity knot tie
+Atlantic knot
+Truelove knot
+Rose knot
+Hanging knot
+Kent knot
+Shelby knot|pratt shelby
+Bear paw knot
+Ascot knot
+Cravat knot
+Scarf knot
+Parisian knot
+Sailor's hitch
+Ossel knot
+Camel hitch
+Gaff topsail halyard bend
+Studding sail bend
+Topsail halyard bend
+Bucket hitch
+Blackwall hitch
+Double Blackwall hitch
+Cat's paw hitch
+Sheet bend on a bight
+Weaver's hitch
+Netting knot|mesh knot
+Fisherman's net knot
+Hammock hitch
+Marlin hitch
+Lifting hitch
+Barrel hitch
+Barrel sling
+Handcuff loop
+Fireman's knot
+Bottle knot
+Jug knot
+Masthead knot
+Jury mast hitch
+Bell ringer's knot
+Chain hitch
+Daisy chain knot
+Pile knot
+Post hitch
+Horse hitch
+Tie-down knot
+Hay knot|hay bale knot
+Packer's hitch
+Roast knot|butchers twine knot
+Sausage knot
+Instrument tie
+Aberdeen knot
+Tennis knot
+Paracord bracelet knot
+Boatswain's whistle knot
+Overhand bend
+Ring knot
+Double overhand bend
+Grief knot
+Thief knot loop
+Zeppelin loop
+Water knot loop
+Bowstring knot
+Archer's knot
+Timber hitch with half hitch|killick hitch
+Round turn
+Spanish knot
+English knot
+French knot embroidery
+Colonial knot
+Bullion knot
+Chinese knot embroidery|peking knot
+Quilter's knot
+Tailor's knot
+Waste knot
+Away knot
+Magic knot
+Russian join
+Slip loop
+Bracelet sliding knot
+Tyet knot|tyet
+Herakles knot
+Savoy knot
+Bowen knot
+Lacy knot
+Harrington knot
+Heneage knot
+Bourchier knot
+Dacre knot
+Cinquefoil knot
+Three twist knot
+Borromean rings
+Hopf link
+Whitehead link
+Torus knot
+Pretzel knot
+Conway knot
+Kinoshita Terasaka knot
+Perko pair
+Wild knot
+Prime knot
+Satellite knot
+Alternating knot
+Knot in wood|wood knot
+Muscle knot
 # Other names for knots the list has (first the knot, then the new names).
 square knot|flat knot|hercules knot
 slip knot|running knot|slipped knot

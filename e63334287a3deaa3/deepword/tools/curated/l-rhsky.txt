@@ -121,6 +121,213 @@ damselfly
 [deep]
 
 [add]
+Kai
+Ty
+Skye
+Di
+Vi
+Bligh
+Lehigh
+Chennai
+Kauai
+Molokai
+Altai
+Mai Tai
+Pad Thai
+Masala chai
+MRI
+CGI
+ROI
+BMI
+API
+KPI
+CPI
+bronchi
+bacilli
+gladioli
+narcissi
+papyri
+thesauri
+tumuli
+calculi
+cumuli
+nimbi
+cirri
+cocci
+streptococci
+staphylococci
+sarcophagi
+esophagi
+menisci
+homunculi
+nautili
+abaci
+hippocampi
+rhombi
+umbilici
+sulci
+fasciculi
+villi
+nucleoli
+reify
+argufy
+gamify
+countrify
+tumefy
+yuppify
+outvie
+overlie
+outlie
+tongue-tie
+cable tie
+white tie
+bolo tie
+kipper tie
+skinny tie
+clip-on tie
+string tie
+cup tie
+old school tie
+food dye
+fabric dye
+air fry
+shallow fry
+oven fry
+chicken fry
+sweet potato fry
+curly fry
+home fry
+steak fry
+spin dry
+sun dry
+high and dry
+hang dry
+line dry
+towel dry
+extra dry
+rallying cry
+hue and cry
+good buy
+best buy
+impulse buy
+bulk buy
+panic buy
+must buy
+good-bye
+kiss goodbye
+wave goodbye
+hushabye
+close by
+pass by
+stop by
+swing by
+drop by
+get by
+go by
+by and by
+waist high
+chest high
+shoulder high
+on high
+senior high
+riding high
+mile high
+most high
+fly high
+thigh high
+super spy
+master spy
+nice guy
+funny guy
+big guy
+little guy
+cable guy
+family guy
+fly guy
+regular guy
+mr nice guy
+apple of my eye
+eye for an eye
+blink of an eye
+cat's eye
+mind's eye
+third eye
+public eye
+glass eye
+magic eye
+dry eye
+keen eye
+bright eye
+hook and eye
+seeing eye
+oxeye
+outright lie
+big lie
+barefaced lie
+bald-faced lie
+never say die
+lemon pie
+sweet potato pie
+chicken pot pie
+fish pie
+steak pie
+boston cream pie
+banoffee pie
+whoopie pie
+moon pie
+shoofly pie
+rhubarb pie
+peach pie
+strawberry pie
+chess pie
+cream pie
+lemon meringue pie
+stable fly
+horn fly
+face fly
+drone fly
+soldier fly
+black soldier fly
+robber fly
+flesh fly
+bee fly
+scorpionfly
+snakefly
+fishfly
+hessian fly
+warble fly
+louse fly
+kelp fly
+moth fly
+drain fly
+shore fly
+snipe fly
+dance fly
+marsh fly
+bulb fly
+onion fly
+carrot fly
+olive fly
+medfly
+cluster fly
+bluebottle fly
+dry fly
+wet fly
+sacrifice fly
+camera shy
+gun shy
+work shy
+coconut shy
+two ply
+three ply
+nice try
+give it a try
+ham on rye
+catcher in the rye
+my oh my
+me oh my
+oh me oh my
+well nigh
 # ---- more spellings for answers the list already has
 lullaby|lullabye
 july|fourth of july|4th of july

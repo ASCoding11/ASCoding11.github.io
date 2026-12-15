@@ -63,6 +63,151 @@ cavum
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+Storm cloud|stormcloud
+Dark cloud
+Grey cloud|gray cloud
+White cloud
+Cumulonimbus mammatus
+Cumulonimbus arcus
+Cumulonimbus pileus
+Cumulonimbus tuba
+Cumulonimbus praecipitatio
+Cumulonimbus virga
+Cumulonimbus murus
+Cumulonimbus cauda
+Cumulonimbus pannus
+Cumulus pileus
+Cumulus velum
+Cumulus arcus
+Cumulus tuba
+Cumulus praecipitatio
+Cumulus virga
+Cumulus pannus
+Cumulus fluctus
+Cumulus flammagenitus
+Cumulus homogenitus
+Cumulus silvagenitus
+Cumulus cataractagenitus
+Fallstreak|fallstreaks
+Pyroclastic cloud
+Upslope fog
+Evaporation fog
+Frontal fog
+Hail cloud
+Supercell
+Mesocyclone
+Squall line
+Cloud deck
+Overcast
+Dark nebula
+Large Magellanic Cloud
+Small Magellanic Cloud
+Magellanic Clouds
+Hills cloud
+Electron cloud
+Popcorn cloud
+Cauliflower cloud
+Fractocumulus
+Fractostratus
+Altocumulus mammatus
+Altocumulus virga
+Altocumulus asperitas
+Altocumulus fluctus
+Altocumulus cavum
+Altocumulus cumulogenitus
+Altocumulus cumulonimbogenitus
+Altostratus mammatus
+Altostratus praecipitatio
+Altostratus virga
+Altostratus pannus
+Altostratus cumulonimbogenitus
+Altostratus altocumulogenitus
+Nimbostratus praecipitatio
+Nimbostratus pannus
+Nimbostratus cumulogenitus
+Nimbostratus cumulonimbogenitus
+Nimbostratus altostratomutatus
+Stratus praecipitatio
+Stratus fluctus
+Stratus homogenitus
+Stratus silvagenitus
+Stratus cataractagenitus
+Stratocumulus mammatus
+Stratocumulus praecipitatio
+Stratocumulus virga
+Stratocumulus asperitas
+Stratocumulus fluctus
+Stratocumulus cavum
+Stratocumulus translucidus
+Stratocumulus duplicatus
+Stratocumulus radiatus
+Stratocumulus lacunosus
+Stratocumulus cumulonimbogenitus
+Stratocumulus homogenitus
+Cirrus mammatus
+Cirrus cumulonimbogenitus
+Cirrus altocumulogenitus
+Cirrus spissatus cumulonimbogenitus
+Cirrocumulus virga
+Cirrocumulus mammatus
+Cirrocumulus cavum
+Cirrocumulus homomutatus
+Cirrostratus homomutatus
+Cirrostratus cirromutatus
+Cumulonimbus homogenitus
+Cumulus congestus pileus
+Shelf cloud arcus
+Lightning cloud
+Plume
+Aircraft contrail
+Rocket exhaust cloud
+Twilight cloud
+Sunset cloud
+Fire rainbow
+Mushroom cap
+Smoke ring cloud
+Lenticular cloud stack|pile of plates
+Cloud bank
+Cloud cover
+Cloud layer
+High fog
+Storm front
+Cold front cloud
+Warm front cloud
+Gust front cloud
+Downburst cloud
+Microburst cloud
+Hurricane cloud
+Eyewall cloud
+Spiral band cloud
+Tropical cumulus
+Trade wind cumulus
+Cumulus cloud field
+Open cell cloud
+Closed cell cloud
+Von Karman vortex cloud|vortex street cloud
+Hector
+Morning fog
+Pea souper
+Nebula cloud
+Pillars of Creation
+Orion Nebula
+Horsehead Nebula
+Coalsack Nebula
+Crab Nebula
+Eagle Nebula
+Planetary nebula
+Emission nebula
+Reflection nebula
+Bok globule
+Hydrogen cloud
+Venus clouds|cloud of venus
+Ammonia cloud
+Methane cloud
+Sulfuric acid cloud
+Water ice cloud
+Carbon dioxide cloud
 # ---- more spellings for answers the list already has
 cumulus|cumulus clouds|fluffy cloud|fluffy clouds|puffy cloud|puffy clouds|cotton wool cloud|cotton ball cloud|heap cloud|cumuliform|cumuliform cloud|white fluffy cloud
 stratus|stratus clouds|layer cloud|sheet cloud|flat cloud|low stratus
@@ -98,7 +243,7 @@ scud|scud clouds|ragged cloud
 smog|smog cloud
 haze|haze layer
 asperitas|asperitas clouds|undulatus asperatus cloud
-virga|fallstreaks|fall streaks|jellyfish cloud|jellyfish clouds
+virga|fall streaks|jellyfish cloud|jellyfish clouds
 orographic cloud|orographic clouds|mountain cloud|mountain clouds
 morning glory cloud|morning glory clouds|the morning glory
 banner cloud|banner clouds|flag cloud

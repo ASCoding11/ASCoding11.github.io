@@ -144,6 +144,11 @@ piano key
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+machine head|machine heads
+vise grip|vise grips
+sash weight|sash weights
+spike|spikes
 # ---- more spellings for answers the list already has
 lever|levers|first class lever|second class lever|third class lever|class 1 lever|class 2 lever|class 3 lever|leaver|lever arm
 pulley|pulleys|pully|pulley system|rope and pulley|fixed pulley|movable pulley|pulley wheel|pullys
@@ -165,7 +170,7 @@ can opener|tin can opener|can openers
 nutcracker|nut cracker|nutcrackers
 tweezers|tweezer|pincers|forceps
 tongs|salad tongs|bbq tongs|ice tongs|kitchen tongs|sugar tongs
-pliers|plier|wire cutters|pincer pliers|bolt cutters
+pliers|plier|pincer pliers|bolt cutters
 broom|sweeping brush|mop|push broom
 fishing rod|fishing pole|rod
 stapler|staplers|staple remover
@@ -286,7 +291,7 @@ Clothesline|clothes line|washing line|pulley clothesline|clothes airer|ceiling c
 Curtains|curtain rod|curtain pull|curtain cord|stage curtain|theatre curtain|curtain
 Garage door|garage door opener|roller door
 Sail hoist|sailboat rigging|rigging|halyard|sails|sailboat
-Sash window|window sash|sash weights
+Sash window|window sash
 Weight machine|cable machine|gym machine|lat pulldown|gym pulley|exercise machine
 Ski lift|chairlift|chair lift|drag lift
 Cable car|gondola|gondola lift|aerial tramway
@@ -327,7 +332,7 @@ Vegetable peeler|peeler|potato peeler|cheese slicer
 Wood plane|plane|hand plane|carpenters plane
 Scraper|paint scraper|ice scraper|putty knife|windscreen scraper
 Ship's bow|bow of a ship|prow|boat bow|boat hull
-Cleats|spikes|football boots studs|track spikes|crampons
+Cleats|football boots studs|track spikes|crampons
 Letter opener|paper knife
 Lawn mower blade|mower blade|bulldozer blade
 Cowcatcher|train plow|cow catcher
@@ -350,6 +355,473 @@ Pipe fitting|pipe thread|threaded pipe|hose connector|hose fitting
 Ice auger|post hole digger|earth auger|screw pile
 Micrometer|micrometer screw|screw gauge
 Toothpaste cap|toothpaste lid|tube cap
+inclined plane
+claw hammer
+lobster cracker|crab cracker|seafood cracker
+wire strippers
+cable cutters
+kitchen scissors|kitchen shears
+pinking shears
+hair cutting scissors|barber scissors
+safety scissors
+eyelash curler
+chip clip|bag clip
+car door handle
+lever door handle
+lever arch file
+toilet flush lever
+joystick
+clutch pedal
+treadle|sewing machine treadle
+piano pedal|sustain pedal
+foot pump
+mangonel
+atlatl|spear thrower
+hurley|hurling stick
+polo mallet
+croquet mallet
+table tennis bat|ping pong paddle|ping pong bat
+squash racket
+pickleball paddle
+kayak paddle
+ski pole
+cant hook|peavey
+tiller|boat tiller
+rudder
+oarlock|rowlock
+pump jack|nodding donkey|oil pump jack
+hi lift jack|farm jack|lever jack
+toilet seat
+laptop lid|laptop hinge
+car hood|bonnet
+trash can lid|bin lid
+railroad switch lever|points lever
+slot machine lever|one armed bandit
+pinball flipper
+computer mouse button
+paint can opener|paint can key|paint tin opener
+knee
+leg
+head nodding|neck
+toes
+cherry pitter|olive pitter
+tortilla press
+panini press
+can crusher
+ice cream scoop
+spray bottle trigger|trigger sprayer|spray bottle
+caulking gun|caulk gun
+staple gun
+rivet gun|pop rivet tool|riveter
+grease gun
+unicycle
+tricycle
+kick scooter
+roller skates
+inline skates
+roller suitcase
+office chair
+rickshaw
+chariot
+horse and cart|carriage|wagon wheel|cartwheel
+serving cart|tea trolley
+luggage trolley|baggage cart
+lawn roller|garden roller
+trundle wheel|measuring wheel|surveyors wheel
+pastry wheel|pastry cutter|pie crimper
+tracing wheel
+rotary cutter
+toy car
+spinning top|top
+salt mill
+pasta maker|pasta machine
+apple peeler
+clothes wringer|mangle
+rotary phone|rotary dial
+combination lock dial|combination lock
+safe dial
+thermostat dial
+shower knob|shower handle
+cable reel|extension cord reel
+kite reel|kite winder
+film reel
+spool|cotton reel|thread spool
+bobbin
+music box|music box crank
+jack in the box
+brace and bit|bit brace|hand brace
+torque wrench
+pipe wrench
+box wrench|ring spanner
+open end wrench
+fire hydrant
+crankset|bike crank
+chainring
+derailleur
+rack and pinion
+gearbox
+clockwork|clock gears|mechanical clock|pendulum clock
+watch gears|wind up watch
+prize wheel|wheel of fortune|spinning wheel game
+roulette wheel
+lazy susan|turntable
+treadwheel|treadwheel crane|tread wheel
+roller conveyor|conveyor rollers
+log rollers|rolling logs
+wheelie bin|wheeled bin
+cassette tape
+car axle|axle
+noria
+persian wheel|sakia|saqiya
+quern|hand mill|rotary quern
+bow drill
+pump drill
+fire drill
+window blind cord|blind cord
+theater fly system|fly system
+weight stack
+belay system|top rope
+z drag|z pulley
+mainsheet|sail sheet
+boat winch|sheet winch
+bosun's chair
+serpentine belt
+treadmill belt
+escalator handrail
+snatch block
+chain block|chain fall
+hay hoist|hay pulley|barn hoist
+bike lift|ceiling bike hoist
+sash cord|sash weight
+grandfather clock weights|clock weights
+cuckoo clock weights
+elevator counterweight|counterweight
+bell rope|church bell
+portcullis|castle portcullis
+rise and fall lamp|pulley lamp
+jib crane|derrick
+gantry crane
+dock crane
+boat lift
+davit|lifeboat davits
+mine hoist|headframe|pit head|winding tower
+skip hoist
+patient hoist|patient lift
+pulley toy|bucket pulley toy
+loading dock ramp|dock ramp
+on ramp|off ramp|slip road|freeway ramp|highway ramp
+bridge approach
+bike ramp
+luge track
+bobsled track
+sledding hill|toboggan run|sled hill
+waterslide
+log flume
+roller coaster lift hill|roller coaster
+coal chute
+grain chute
+mail chute|letter chute
+garbage chute|trash chute
+lectern|slanted desk|drafting table|reading stand
+pyramid ramp|egyptian ramp|ancient ramp
+mountain trail|hiking trail|zigzag path|zigzag trail
+speed bump
+trailer ramp
+car ramps|car service ramp
+stadium ramp
+marble run|marble track|ball run
+treadmill incline
+gutter
+sloped floor|sloping floor
+handrail
+canine teeth|canines
+javelin
+plowshare
+snowplow blade|snow plough blade
+fork prongs|tines
+egg slicer
+apple slicer|apple corer
+mandoline|mandoline slicer
+cookie cutter
+biscuit cutter
+safety razor|shaving razor
+pen nib|nib
+sharpened pencil|pencil tip
+ice skates|ice skate blade
+sled runner|sleigh runner
+ship's hull|hull
+keel
+icebreaker
+bullet train nose
+wood splitter|log splitting wedge
+froe
+adze
+scythe
+sickle
+pruning knife
+hedge trimmer
+saw teeth
+hacksaw
+chainsaw
+jigsaw
+coping saw
+spokeshave
+drawknife
+carving knife
+steak knife
+butter knife
+bread knife
+paring knife
+chef's knife
+pocket knife|penknife|swiss army knife|jackknife
+craft knife|x-acto knife
+shovel blade|spade blade
+rake tines
+running spikes
+football studs|boot studs
+golf spikes
+door wedge|rubber door wedge
+toothpick
+skewer|kebab skewer|cocktail stick
+knitting needle
+hypodermic needle|syringe needle
+safety pin
+sewing pin|straight pin
+can piercer
+awl
+ice chisel
+railroad spike|spike
+cold chisel|masonry chisel
+brick bolster|bolster chisel
+nail punch|center punch|punch
+shark teeth
+woodpecker beak
+thorn|rose thorn
+porcupine quill|quill
+stinger|bee stinger
+tusk|elephant tusk
+drill bit
+auger bit
+faucet valve
+soda bottle cap
+twist up deodorant
+lip balm|chapstick
+lag bolt|lag screw
+machine screw
+self tapping screw
+drywall screw
+phillips screw
+flathead screw|slotted screw
+torx screw
+set screw|grub screw
+thumbscrew
+eye bolt|screw eye
+finial|lamp finial
+tripod screw|tripod mount
+threaded rod
+turnbuckle
+ukulele tuners|guitar tuners
+cider press|fruit press
+flower press
+cheese press
+snow blower auger|snowblower
+masticating juicer
+ice screw
+post hole auger|fence post auger|soil auger
+lighthouse stairs|tower staircase
+spark plug
+pen cap
+flashlight|torch
+thermos lid|flask lid
+mason jar|mason jar lid
+nut and bolt
+reel mower|push mower|push lawn mower
+window crank|window winder|car window crank
+food mill
+jar opener
+float valve|ballcock
+canoe
+rowboat
+phillips screwdriver
+flathead screwdriver|flat head screwdriver
+needle nose pliers
+locking pliers|mole grips
+slip joint pliers
+channel lock pliers|channellocks|water pump pliers
+splitting axe
+felling axe
+broad axe
+pickaroon
+log tongs
+stair lift
+wheelbarrow wheel
+polyspastos|roman crane
+mop wringer
+waiter's friend|waiters friend|wine key
+wing corkscrew|winged corkscrew
+rabbit corkscrew|lever corkscrew
+jar wrench
+spaghetti tongs
+grill tongs
+bread tongs
+crimping tool|crimper
+curling iron
+hair straightener|flat iron
+hemostat
+dental forceps
+nail puller|cat's paw
+tile nipper|tile cutter
+glass cutter
+rebar cutter
+pipe cutter|tube cutter
+clipboard
+spring trap
+boat hook|gaff
+grabber|reacher grabber|litter picker|trash grabber
+barbecue fork|bbq fork
+pizza peel
+cake server|pie server|cake lifter
+dustpan
+shoehorn|shoe horn
+boot jack|bootjack
+lever espresso machine
+ice crusher
+citrus juicer
+steelyard|steelyard balance
+weighing beam
+rotary clothesline|rotary washing line|hills hoist
+bed casters
+rotary pencil sharpener
+watermill|water mill
+tide mill
+gristmill
+windmill sails
+bicycle hub|wheel hub
+library ladder|rolling ladder
+sliding door wheels
+rotisserie|spit roast|barbecue spit
+wind up radio|hand crank radio
+wind up torch|crank flashlight
+hand crank generator
+watch crown
+film advance lever
+ice cream churn|hand crank ice cream maker
+butter churn
+corn sheller
+cotton gin
+sewing machine handwheel
+drill press
+radiator valve
+awning crank|retractable awning
+revolving bookcase
+rolodex
+roman blinds
+boat hoist
+kayak hoist
+bucket elevator
+sheave
+paternoster|paternoster lift
+mine cage
+differential pulley
+tow lift
+cable railway
+inclined elevator|inclined railway
+evacuation slide|emergency slide|escape chute
+slip and slide|slip n slide
+tube slide
+slope
+mountain pass
+canal inclined plane|boat incline
+pet ramp|dog ramp
+step stool
+book stand|bookstand
+car transporter ramp
+jet bridge
+fish ladder|salmon ladder
+finishing nail
+roofing nail
+brad nail|brad
+fish hook|fishhook
+lawn edger|half moon edger
+drywall knife|taping knife
+bench scraper|dough scraper
+pastry blender
+ulu|ulu knife
+mezzaluna
+herb chopper
+bagel slicer
+bread slicer
+spork
+dibber|dibble
+bulb planter
+lawn aerator|aerator shoes
+harrow
+cultivator
+ard|scratch plough
+moldboard plow|mouldboard plough
+canoe bow
+keystone
+felling wedge
+piton|pitons
+climbing nut
+cheese plane
+spiralizer
+corer
+nutpick|nut pick
+seam ripper|stitch ripper
+bradawl
+gouge
+mortise chisel
+countersink
+thread tap|tap and die
+wall anchor|wall plug|rawlplug
+hose clamp|jubilee clip
+f clamp|bar clamp|screw clamp
+microscope focus knob
+binocular focus wheel
+drum key|drum tuning key
+piano tuning pin
+twistable crayons|twist crayon
+lug nut|wheel nut
+acorn nut
+carriage bolt
+u bolt
+toggle bolt
+faucet aerator
+showerhead
+drain plug|oil drain plug
+oil filter
+gas cap|fuel cap
+radiator cap
+tire valve cap|valve cap
+lens filter|camera filter
+screw back earring
+salt shaker lid
+baby bottle lid
+sippy cup lid
+travel mug lid
+fire extinguisher handle
+spring clamp
+bottle stopper lever|swing top bottle|flip top bottle
+mason jar ring
+nail set
+wire cutter|wire cutters
+rip saw
+crosscut saw
+pruning saw
+bow saw
+two man saw|crosscut saw two man
+log carrier
+cant dog
+tongs for coal|fire tongs
+fire poker|poker
+ash shovel
+coal shovel
+grain scoop
+snow pusher
+leaf rake
+weeding fork
+hand trowel
 
 [drop]
 

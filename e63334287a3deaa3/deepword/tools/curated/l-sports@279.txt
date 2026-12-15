@@ -177,5 +177,101 @@ roller hockey
 street hockey
 table football
 tchoukball
+rugby league
+hacky sack
+sand volleyball
+crossminton
+top golf
+peteca
+hornussen
+water polo
+field hockey
+Pool
+English Billiards
+Three Cushion Billiards
+Bar Billiards
+Bagatelle
+Trick Shot Pool
+Subbuteo
+Five Pin Bowling
+Skee-Ball
+Jeu Provencal
+Bolas Criollas
+Raffa
+Bocce Volo
+Crown Green Bowls
+Flat Green Bowls
+Short Mat Bowls
+Bat and Trap
+Knur and Spell
+Trap Ball
+Town Ball
+Vintage Base Ball
+Brannbal
+Baseball5
+Fastpitch Softball
+Slowpitch Softball
+Over the Line
+Corkball
+Cricket Sixes
+T20 Cricket
+Test Cricket
+Beach Cricket
+Tape Ball Cricket
+Gully Cricket
+Single Wicket
+Indoor Netball
+Fast5 Netball
+Rugby Tens
+Mini Rugby
+Wheelchair Rugby League
+Mob Football
+Royal Shrovetide Football
+Ba Game
+Cuju
+Kemari
+Marn Grook
+International Rules Football
+Irish Road Bowling
+Jeu de Paume
+Court Tennis
+Lawn Tennis
+Hardball Squash
+Eton Fives
+Rugby Fives
+Pelota Mixteca
+Valencian Pilota
+Xare
+Pala
+Paleta
+Horse Polo
+Snow Polo
+Yak Polo
+Segway Polo
+Camel Polo
+Cycle Polo
+Hardcourt Bike Polo
+Grass Volleyball
+Park Volleyball
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Roller Soccer
+Unicycle Basketball
+Water Basketball
+Underwater Football
+Inner Tube Water Polo
+Snow Rugby
+Snow Football
+Ice Golf
+Snow Golf
+Speed Golf
+Urban Golf
+Adventure Golf
+Long Drive Golf
+Wheelchair Handball
+Wheelchair Softball
+Blind Cricket
+Deaf Football
 
 [drop]

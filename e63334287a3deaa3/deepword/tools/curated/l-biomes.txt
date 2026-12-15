@@ -113,6 +113,522 @@ cerrado
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+lowland rainforest
+subtropical forest
+subtropical rainforest
+warm temperate forest
+cool temperate rainforest
+hemiboreal forest
+southern taiga
+northern taiga
+forest tundra
+wooded tundra
+lichen woodland
+spruce bog
+black spruce forest
+aspen forest
+poplar forest
+willow scrub
+alder carr
+ash woodland
+hazel woodland
+yew woodland
+hornbeam forest
+chestnut forest
+maple forest
+hickory forest
+oak hickory forest
+sandhill|sandhills
+scrub oak
+pine oak forest
+madrean pine oak woodland
+cloud woodland
+bamboo thicket
+rattan forest
+sal forest
+shola
+mangrove thicket
+nipa palm swamp
+sago swamp
+papyrus swamp
+cattail marsh
+wild rice marsh
+floating meadow
+floating island
+quaking mat
+string bog
+palsa
+pingo
+polygon tundra
+thermokarst lake
+arctic lake
+arctic coast
+arctic fjord
+proglacial lake
+meltwater stream
+glacial river
+snow patch
+alpine heath
+alpine scree
+high mountain|high mountains
+mountain forest
+mountain meadow
+mountain lake
+mountain cave
+rock desert
+gypsum dunes
+white sands
+sand sea
+star dune
+desert spring
+desert wash
+slot canyon
+dry lake
+alkali flat
+alkali sink
+saltbush scrub
+gibber plain
+spinifex desert
+mulga woodland
+brigalow
+bluebush
+coastal wetland
+inland wetland
+freshwater swamp
+tidal swamp
+tidal river
+coastal marsh
+coastal plain
+coastal prairie
+coastal savanna
+river island
+river delta
+river floodplain
+pond margin
+marginal zone
+emergent wetland
+deep lake
+shallow lake
+eutrophic lake
+oligotrophic lake
+meromictic lake
+endorheic lake
+crater pond
+ephemeral stream
+intermittent stream
+perennial stream
+spring creek
+fen meadow
+calcareous fen
+marl lake
+travertine terrace
+tufa spring
+cave stream
+cave lake
+deep cave
+bat cave
+rocky intertidal
+sandy intertidal
+muddy shore
+salt marsh pan
+vegetated shingle
+mangrove lagoon
+seagrass lagoon
+lagoon reef
+outer reef
+reef slope
+reef wall
+drop off
+coral bommie
+deep reef
+mesophotic reef
+twilight reef
+cold water reef
+clam bed
+scallop bed
+worm reef
+tube worm colony
+rhodolith bed
+sea pen field
+soft sediment
+deep sea mud
+manganese nodule field
+rift valley
+lava lake
+ash field
+lava plain
+recent lava flow
+geothermal area
+salt spring
+mineral spring
+artesian spring
+estuarine mud
+ria
+firth
+strait
+gulf
+sea loch
+breakwater
+seawall
+coral nursery
+shipwreck reef
+kelp canopy
+sea urchin barren
+urchin barren
+ocean surface
+deep scattering layer
+abyss
+hadopelagic zone
+ice edge
+under the ice
+brine channel
+permafrost soil
+desert crust
+biological soil crust
+lichen covered rock
+mossy bank
+fern gully
+fernery
+woodland glade
+glade
+clearing
+forest edge
+forest gap
+treeline
+timberline
+krummholz zone
+canopy gap
+tree root
+roots
+dung heap
+pigsty
+henhouse
+dovecote
+greenhouse garden
+kitchen garden
+herb garden
+rock garden
+car park
+pavement crack
+brick wall
+garden shed
+woodpile
+bird bath
+bird feeder
+window box
+indoor
+kitchen
+bedroom
+mattress
+carpet
+pantry
+woodland
+jungle
+boreal forest
+deciduous forest
+coniferous forest
+floodplain forest
+bottomland hardwood forest
+subalpine meadow
+montane meadow
+salt marsh
+brackish marsh
+quaking bog
+mangrove swamp|mangrove forest
+coastal dune|coastal dunes
+tide pool
+sabkha
+rocky desert|hamada
+gravel desert|reg
+shrubland
+brushland
+moorland
+moor
+heathland
+grass steppe
+forest steppe
+wooded steppe
+sequoia grove
+cedar forest
+larch forest
+teak forest
+palm forest
+palm grove
+cork oak forest
+holm oak woodland
+juniper woodland
+pinyon juniper woodland
+coastal sage scrub
+creosote bush scrub
+joshua tree woodland
+desert scrub
+cactus forest
+deciduous dry forest
+semi evergreen forest
+mist forest
+polar region
+ice sheet
+antarctic tundra
+high arctic
+glacier foreland
+moraine
+nunatak
+alpine lake
+headwater stream
+stream
+spring fed stream
+waterfall pool
+riffle
+backwater
+slough
+sinkhole
+underground river
+cave pool
+lava tube
+volcanic island
+barrier island
+coral atoll
+patch reef
+reef flat
+reef crest
+fore reef
+seagrass bed
+rocky subtidal
+bathyal zone
+pelagic zone
+oceanic zone
+abyssopelagic zone
+sublittoral zone
+supralittoral zone
+profundal zone
+limnetic zone
+sea
+salt water marsh
+urban park
+city park
+rooftop garden
+pond edge
+field
+olive grove
+tea plantation
+cattle ranch
+managed forest
+wood pasture
+barn loft
+tree canopy
+mudbank
+salt lagoon
+hypersaline lagoon
+tidal creek
+fjord lake
+loch
+lough
+mere
+broads
+everglade
+wet prairie
+sedge meadow
+tussock tundra
+shrub tundra
+polar desert scrub
+arctic desert
+cold steppe
+mountain steppe
+desert steppe
+semi arid grassland
+dry grassland
+calcareous grassland
+serpentine grassland
+heather moor
+upland|uplands
+lowland
+highland|highlands
+foothills
+hill|hills
+ridge
+summit
+mountain slope
+cave entrance
+dark zone
+twilight zone of a cave
+hyporheic zone
+mangrove creek
+coastal forest
+littoral forest
+new guinea rainforest
+valdivian rainforest
+tongass
+great bear rainforest
+pacific northwest rainforest
+hoh rainforest
+black forest
+white desert
+great sandy desert
+gibson desert
+simpson desert
+thar desert
+arabian desert
+syrian desert
+taklamakan
+chihuahuan desert
+great victoria desert
+negev
+danakil desert
+kazakh steppe
+pontic steppe
+tibetan plateau
+andean paramo
+himalayas
+rocky mountains
+appalachian forest
+great smoky mountains
+yellowstone
+everglades national park
+ngorongoro crater
+kruger
+niger delta
+nile delta
+ganges delta
+mekong delta
+mississippi delta
+danube delta
+volga delta
+wadden sea
+great salt lake
+dead sea
+lake baikal
+lake victoria
+lake titicaca
+caspian sea
+aral sea
+red sea
+coral triangle
+gulf stream
+humboldt current
+antarctic peninsula
+ross sea
+weddell sea
+greenland ice sheet
+svalbard
+siberia
+yukon
+alaskan tundra
+hudson bay lowlands
+canadian shield
+boreal shield
+flint hills
+# (merged into sandhill)
+palouse
+central valley
+chesapeake bay
+puget sound
+monterey bay
+bay of fundy
+outer banks
+florida keys
+mesoamerican reef
+belize barrier reef
+ningaloo reef
+raja ampat
+red sea reef
+maldives
+madagascar
+madagascar dry forest
+western ghats
+eastern himalayas
+terai
+indochina
+sumatra rainforest
+sulawesi
+philippine rainforest
+kimberley
+top end
+tasmanian wilderness
+new zealand bush
+fiordland
+scottish highlands
+caledonian forest
+new forest
+dartmoor
+lake district
+yorkshire dales
+the burren
+iberian dehesa
+mediterranean basin
+cape floristic region
+succulent karoo
+nama karoo
+namaqualand
+east african savanna
+guinean forest
+sudanian savanna
+guinea savanna
+horn of africa
+ethiopian highlands
+afroalpine
+rwenzori mountains
+mount kilimanjaro
+caucasus
+carpathians
+pyrenees
+balkan forest
+bialowieza forest
+labrador
+newfoundland barrens
+fynbos shrubland
+xeric shrubland
+dry woodland
+tree savanna
+grass savanna
+mangrove estuary
+salt meadow
+dune slack
+machair grassland
+coastal heath
+coastal scrub
+cliff top
+sea stack
+offshore island
+seabird colony
+penguin colony
+iceberg alley
+coral garden
+sponge garden
+white smoker
+lost city hydrothermal field
+abyssal hill
+guyot
+sea bottom
+shallow water
+nearshore
+offshore
+reef lagoon
+underwater cave
+flooded cave
+karst spring
+hot spring
+mud pot
+salt marsh creek
+clay pit
+sand pit
+culvert
+stock tank
+water tank
+rain barrel
+underground
+soil layer
+humus
+mycelium
+rhizosphere
+rabbit warren
+badger sett
+fox den
+lodge
+beaver pond
+beaver dam
+ice hole
+snow cave
 # ---- more spellings for answers the list already has
 desert|deserts|the desert|hot desert|sandy desert|sand desert|arid desert|dry desert|subtropical desert|desert biome
 rainforest|rain forest|rainforests|tropical rain forest|tropical forest|the rainforest|the jungle|jungles|tropical jungle|rainforest biome|equatorial rainforest
@@ -123,7 +639,7 @@ grassland|grass land|temperate grassland|temperate grasslands|grassland biome|gr
 savanna|savannas|savannahs|the savanna|african savanna|tropical savanna|savana|savanah|savanna biome
 taiga|the taiga|taiga biome|boreal|northern forest|conifer forest|coniferous forests|evergreen conifer forest|siberian taiga
 swamp|swamps|swampland|the swamp|swamp land
-mountain|mountain range|mountainside|mountain top|mountaintop|montane|alpine zone|alps|high mountains|mountain biome|highlands|uplands|hills|hillside|alpine biome
+mountain|mountain range|mountainside|mountain top|mountaintop|montane|alpine zone|alps|mountain biome|hillside|alpine biome
 arctic|the arctic|polar regions|polar ice|north pole|polar ice cap|polar biome|arctic ice|ice caps|polar zone
 wetland|wet land|wetlands biome|marshland|marshlands
 coral reef|coral reefs|coral|reefs|barrier reef|tropical reef|fringing reef|atoll
@@ -155,7 +671,7 @@ bamboo forest|bamboo forests|bamboo grove|bamboo
 hedgerow|hedge|hedges|hedgerows
 freshwater|fresh water|freshwater biome|freshwater habitat|aquatic|aquatic biome|water
 saltwater|salt water|saltwater biome
-dunes|dune|sand dune|coastal dunes|dune system|erg
+dunes|dune|sand dune|dune system|erg
 oasis|oases|desert oasis
 canyon|canyons|gorge|ravine|gully
 cliff|sea cliff|sea cliffs|cliff face|cliffside|rock face|crag|cliff ledge

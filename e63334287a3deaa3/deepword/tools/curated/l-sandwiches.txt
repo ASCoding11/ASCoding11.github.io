@@ -595,6 +595,329 @@ Pao com linguica|pão com linguiça|sanduiche de linguica|linguica sandwich|ling
 bread and dripping|dripping sandwich|bread and lard|lard sandwich|schmalzbrot|chleb ze smalcem|zsiros kenyer|smalec sandwich|dripping butty
 Fischbrotchen|fischbrötchen|backfischbrotchen|bismarckbrotchen|fish roll german|fischbroetchen
 Taiwanese beef roll|scallion pancake beef roll|niu rou juan bing|beef scallion pancake roll|scallion pancake sandwich
+Cheeseburger
+Hawaiian burger
+Elk burger
+Tuna burger
+Fish burger
+Chicken burger
+Western bacon cheeseburger
+Guacamole burger
+Jalapeno burger
+Blue cheese burger
+Peanut butter burger
+Egg burger
+Wagyu burger
+Kobe burger
+Lentil burger
+Chickpea burger
+Big King
+Filet-O-Fish|filet o fish
+Sausage McMuffin
+Bacon egg and cheese|bec
+Sausage egg and cheese
+Hash brown sandwich
+Spicy chicken sandwich
+Animal style burger
+Double-Double|double double
+Teen Burger
+Jr Bacon Cheeseburger
+Dave's Single|daves single
+Spicy Italian sub
+Veggie Delite
+Italian sub
+Meatball marinara
+The Vito
+Beach Club sandwich
+Gargantuan
+Smokehouse brisket sandwich
+Turkey club
+Turkey avocado sandwich
+Cobb sandwich
+BELT
+Lobster BLT
+Ferdi special
+Fried PB&J|fried peanut butter and jelly
+Peanut butter and bacon
+Almond butter sandwich
+Shrimp parm sub
+Hot Italian sub
+Three cheese grilled cheese
+Grilled cheese with bacon
+Cheese toastie
+Cheese and beetroot
+Ploughman's sandwich
+Chicken mayo
+Egg mayo
+Egg and tomato sandwich
+Cucumber sandwich
+Salad sandwich
+Fairy bread
+Stuffing sandwich
+Egg roll sandwich
+Pork pie sandwich
+Banh mi chay
+Gua bao|taiwanese hamburger
+Masala toast
+Keema pav
+Cheese chilli toast
+Sandwich mixto|mixto
+Flauta sandwich
+Pa amb tomaquet sandwich
+Croque provencal
+Sandwich thon crudites
+Panino caprese
+Panino con mortadella
+Crescione
+Ciabatta sandwich
+Doner kebab
+Pita gyro
+Chicken shawarma
+Falafel wrap
+Falafel pita
+Kofta wrap
+Chicken wrap
+Chimichanga
+Crunchwrap Supreme|crunchwrap
+Twister wrap
+Kathi kebab roll
+Croissant ham and cheese
+Cream cheese bagel
+Everything bagel sandwich
+Hawaiian roll sliders
+Cheeseburger sliders
+Ham and cheese sliders
+Chicken salad sandwich
+Curry chicken sandwich
+Carnitas sandwich
+Barbacoa sandwich
+Al pastor sandwich
+Smoked turkey sandwich
+Kielbasa roll
+Andouille po boy
+Boudin po boy
+French fry po boy
+Surf and turf po boy
+Egg white sandwich
+Avocado toast sandwich
+Roasted vegetable panini
+Burrata sandwich
+Pesto chicken panini
+Turkey pesto panini
+Cubano panini
+Reuben panini
+Mushroom cheesesteak
+Pizza steak
+Gyro burger
+Turkey club wrap
+Pastrami on rye
+Rye bread sandwich
+Brisket on challah
+Hops bread sandwich
+Coco bread patty|coco bread
+Wiener schnitzel sandwich
+Fleischkase sandwich
+Schinkenbrot
+Kasebrot
+Lachsbrotchen
+Bismarck herring roll
+Currywurst sandwich
+Brezel sandwich
+Obatzda sandwich
+Leverpostej sandwich
+Rullepolse sandwich
+Roast beef smorrebrod
+Shrimp smorrebrod
+Egg and shrimp sandwich
+Karelian pie sandwich
+Polar bread sandwich
+Open sandwich
+Tartine
+Kanapka
+Langos sandwich
+Kifli sandwich
+Paprikas szendvics
+Pljeskavica burger
+Cevapi in lepinja
+Ayvalik tostu
+Balik ekmek
+Iskender sandwich
+Batata harra sandwich
+Shakshuka sandwich
+Bourekas sandwich
+Casse-croute
+Kemia sandwich
+Garantita sandwich
+Bocadillo de sardinas
+Pringa montadito
+Serranito montadito
+Mollete de Antequera
+Bauru sandwich
+Bondiola
+Triple sandwich
+Pan con pejerrey
+Arepa de domino
+Pepito venezolano
+Patacon pisao
+Pan con tortilla
+Mollete mexicano
+Gringa
+Taco arabe
+Pan sobao sandwich
+Roti wrap
+Jerk chicken pita
+Beef patty sandwich
+Hard dough bread sandwich
+Vetkoek
+Braai sandwich
+Chapati roll
+Suya wrap
+Agege bread sandwich
+Char siu bao
+Cha siu sandwich
+Satay sandwich
+Banh mi pate
+Banh mi bi
+Banh mi heo quay
+Num pang sach ko
+Khao jee
+Ebi fry sando
+Hambagu sandwich
+Korokke burger
+Teriyaki chicken burger
+Kimchi grilled cheese
+Korean street toast
+Spam musubi
+Loco moco sandwich
+Fish and chips sandwich
+Hot roast beef roll
+Steak and onion baguette
+Chicken and bacon baguette
+Brie and bacon baguette
+Ham hock sandwich
+Scotch egg sandwich
+Haggis roll
+Tattie scone sandwich
+Black pudding roll
+Soda bread sandwich
+Boxty wrap
+Toasted special
+Chip sambo
+Sambo
+Butty
+Sarnie
+Bap
+Barm cake
+Batch sandwich
+Bacon stottie
+Oatcake wrap
+Staffordshire oatcake
+Bloomer sandwich
+Cob sandwich
+Godfather sandwich
+Godmother sub
+Thanksgiving hoagie
+Gobbler
+Capastrami
+Cole slaw sandwich
+Sloppy Joe New Jersey|new jersey sloppy joe
+Kentucky hot brown
+Steak wiz
+Roast pork with broccoli rabe
+Chicken cheesesteak hoagie
+Grilled shrimp po boy
+Smelt sandwich
+Pimento grilled cheese
+Apple and cheddar sandwich
+Pear and brie sandwich
+Fig and prosciutto sandwich
+Muffaletta panini
+Steak and cheese grinder
+Cheeseburger sub
+Chicken bacon melt
+Southwest chicken sandwich
+Chipotle chicken sandwich
+Honey mustard chicken sandwich
+Cajun chicken sandwich
+Blackened chicken sandwich
+Chicken avocado club
+Chicken BLT
+Philly melt
+Bacon melt
+Avocado melt
+Mushroom melt
+Cubano melt
+Beef brisket roll
+Hot pastrami on rye
+Black forest ham sandwich
+Honey ham sandwich
+Mortadella and pistachio
+Pepperoni sandwich
+Sobrasada sandwich
+Iberico ham sandwich
+Manchego sandwich
+Camembert sandwich
+Goat cheese sandwich
+Feta sandwich
+Swiss cheese sandwich
+Cheddar sandwich
+Provolone sandwich
+American cheese sandwich
+Pepper jack sandwich
+Muenster sandwich
+Havarti sandwich
+Gouda sandwich
+Egg and ham sandwich
+Egg and spinach sandwich
+Egg florentine sandwich
+Egg Benedict sandwich
+Frittata sandwich
+Hard boiled egg sandwich
+Deviled egg sandwich
+Bacon and avocado sandwich
+Bacon jam sandwich
+Tomato and basil sandwich
+Tomato and mozzarella sandwich
+Cucumber and mint sandwich
+Avocado and egg sandwich
+Hummus and veggie sandwich
+Roasted red pepper sandwich
+Zucchini sandwich
+Spinach and feta wrap
+Seitan sandwich
+Jackfruit sandwich
+Vegan BLT
+Mushroom banh mi
+Cauliflower sandwich
+Broccoli rabe sandwich
+Sweet potato sandwich
+Peach sandwich
+Apple sandwich
+Peanut butter and apple
+Peanut butter and jam
+Peanut butter and Fluff
+Peanut butter and raisin
+Honey sandwich
+Marmalade sandwich
+Speculoos sandwich
+Banana and Nutella sandwich
+Cookie butter sandwich
+S'mores sandwich|smores sandwich
+Brioche sandwich
+Hot cross bun sandwich
+Kaiser roll sandwich
+Sourdough sandwich
+Pumpernickel sandwich
+Arepa sandwich
+Bagel breakfast sandwich
+Biscuit breakfast sandwich
+Muffin sandwich
+French toast sandwich
+Donut breakfast sandwich
+Ramen burger
+Rice bun burger
+Brioche burger
+Grilled cheese burger
 
 [drop]
 # Not sandwiches, or only a word for a snack or a brand of packaged bread.

@@ -127,6 +127,7 @@ viracocha
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Æsir|Aesir
 # Egypt.
@@ -232,6 +233,7 @@ Rhiannon
 Cerridwen
 Mithra|mithras
 Anahita
+hercules|heracles
 
 [drop]
 # The God of living faiths is not a god "from mythology", and category names are not gods.

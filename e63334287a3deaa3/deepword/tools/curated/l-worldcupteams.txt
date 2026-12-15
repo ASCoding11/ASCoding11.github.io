@@ -117,3 +117,6 @@ east germany|gdr|ddr|german democratic republic
 northern ireland|n ireland|norn iron
 south africa|rsa|s africa
 el salvador|salvador
+north korea|korea dpr|korea democratic peoples republic
+iran|islamic republic of iran
+cape verde|cabo verde islands

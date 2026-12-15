@@ -166,6 +166,236 @@ Xining|sining
 Taishan|toisan|hoisan
 Turpan|turfan
 
+# --- more county-level cities (added in bulk)
+Zengcheng
+Conghua
+Sihui
+Gaoyao
+Lechang
+Nanxiong
+Huazhou
+Leizhou
+Guiping
+Cenxi
+Jingxi
+Dongfang
+Xuanwei
+Mile
+Mangshi|luxi dehong
+Chengjiang
+Qingzhen
+Chishui
+Renhuai
+Fuquan
+Panzhou
+Pengzhou
+Qionglai
+Chongzhou
+Jianyang
+Guanghan
+Shifang
+Langzhong
+Huaying
+Wanyuan
+Barkam|maerkang
+Danjiangkou
+Yicheng
+Hanchuan
+Yingcheng
+Anlu
+Honghu
+Songzi
+Dangyang
+Liuyang
+Ningxiang
+Liling
+Miluo
+Linxiang
+Jinshi
+Yuanjiang
+Lianyuan
+Zixing
+Shaodong
+Ruijin
+Ruichang
+Gongqingcheng
+Zhangshu
+Gao'an|gaoan
+Jinggangshan
+Leping
+Dexing
+Gongyi
+Xingyang
+Xinmi
+Xinzheng
+Ruzhou
+Weihui
+Huixian
+Qinyang
+Mengzhou
+Yuzhou
+Changge
+Lingbao
+Yongcheng
+Rongcheng
+Rushan
+Wendeng
+Penglai
+Longkou
+Qixia
+Haiyang
+Jimo
+Leling
+Yucheng
+Zouping
+Zunhua
+Qian'an|qianan
+Zhuozhou
+Gaobeidian
+Anguo
+Renqiu
+Hejian
+Botou
+Huanghua
+Bazhou
+Wu'an|wuan
+Nangong
+Shahe
+Xinle
+Shenzhou
+Xiong'an|xiongan
+Gujiao
+Houma
+Huozhou
+Xiaoyi
+Fenyang
+Gaoping
+Hejin
+Xingping
+Shenmu
+Yumen
+Hezuo
+Delingha
+Kuitun
+Fukang
+Wusu
+Khorgas|horgos|korgas
+Alashankou
+Beitun
+Kokdala
+Huyanghe
+Shuanghe
+Arxan|arshan
+Genhe
+Ergun
+Holingol|huolinguole
+Fengzhen
+Wudalianchi
+Nenjiang
+Fujin
+Tongjiang
+Hulin
+Mishan
+Muling
+Ning'an|ningan
+Dongning
+Fuyuan
+Helong
+Linjiang
+Meihekou
+Shulan
+Panshi
+Da'an|daan
+Shuangliao
+Xingcheng
+Beizhen
+Linghai
+Dashiqiao
+Gaizhou
+Donggang
+Diaobingshan
+Dengta
+Tongcheng
+Qianshan
+Tianchang
+Ningguo
+Guangde
+Taixing
+Jingjiang
+Qidong
+Gaoyou
+Danyang
+Yangzhong
+Jurong
+Liyang
+Hai'an|haian
+Wenling
+Linhai
+Yueqing
+Haining
+Tongxiang
+Pinghu
+Longquan
+Jiangshan
+Lanxi
+Yongkang
+Shengzhou
+Jiande
+Yuhuan
+Shishi
+Nan'an|nanan
+Fuqing
+Jian'ou|jianou
+Zhangping
+Longhai
+Lushunkou|lushun|port arthur
+Zhangqiu
+Shaowu city
+Guangzhou city
+Jinggang
+Huolin Gol
+Tongren Guizhou
+Kaili city
+Xingyi city
+Yanshi
+Xinyi Guangdong
+Lianjiang city
+Wuchuan city
+Qingzhou city
+Xintai city
+Jiangyou city
+Xichang city
+Zhaodong city
+Anda
+Shangzhi city
+Wuchang Heilongjiang|wuchang city
+Bayan
+Zhaoyuan Heilongjiang
+Nehe city
+Tieli city
+Beipiao city
+Lingyuan city
+Kaiyuan Liaoning
+Xinmin city
+Dengzhou city
+Linzhou city
+Jiyuan city
+Qinyang city
+Yongji city
+Hejin city
+Huairen
+Lucheng
+Jiexiu city
+Gongzhuling city
+Yushu Jilin
+Dehui city
+Jiaohe city
+Huadian city
+Dunhua city
+Tumen city
+Hunchun city
+Longjing city
+
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 # two parishes of Macau and a district of Lhasa, not cities

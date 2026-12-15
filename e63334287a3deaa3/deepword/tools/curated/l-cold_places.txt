@@ -161,6 +161,7 @@ mauna kea
 # deep already.
 
 [add]
+# plural spellings that belong to the singular answer
 # More spellings for answers the list has (regions people type the long way, other names, common slips).
 antarctica|antarctic|antartica|antartic|antarctic circle
 arctic|artic|artic circle
@@ -189,7 +190,7 @@ vostok station|vostok base|vostok research station|lake vostok
 mcmurdo station|mcmurdo base|mcmurdo sound
 denali|mount denali|mt denali|mount mckinley|mt mckinley|mckinley
 falkland islands|falklands|malvinas
-faroe islands|faroes|faeroe islands
+faroe islands|faeroe islands
 south georgia|south georgia island
 ural mountains|ural
 lake baikal|baikal
@@ -611,6 +612,517 @@ Perisher
 Charlotte Pass
 Tasmania
 Puncak Jaya|carstensz pyramid
+Neumayer Station
+Troll Station
+Princess Elisabeth Station
+Bharati Station
+Maitri Station
+Zhongshan Station
+Kunlun Station
+Great Wall Station
+Taishan Station
+Jang Bogo Station
+King Sejong Station
+Syowa Station
+Dome Fuji Station
+Mirny Station
+Novolazarevskaya Station
+Progress Station
+Bellingshausen Station
+Belgrano II Station
+Marambio Base
+San Martin Base
+Carlini Base
+Arctowski Station
+Machu Picchu Base
+Artigas Base
+Frei Base
+O'Higgins Base
+Prat Base
+Comandante Ferraz Station
+Vernadsky Station
+Dumont d'Urville Station
+Mario Zucchelli Station
+Wasa Station
+Aboa Station
+Sanae IV
+Maudheim
+Siple Station
+Byrd Station
+Plateau Station
+Little America
+Framheim
+Cape Evans
+Hut Point
+Cape Denison
+Cape Adare
+Cape Crozier
+Mount Kirkpatrick
+Mount Tyree
+Mount Shinn
+Mount Markham
+Mount Sidley
+Mount Siple
+Mount Takahe
+Mount Melbourne
+Mount Terror
+Don Juan Pond
+Blood Falls
+Taylor Valley
+Wright Valley
+Victoria Land
+Wilkes Land
+Enderby Land
+Kemp Land
+Mac Robertson Land
+Princess Elizabeth Land
+Coats Land
+Palmer Land
+Graham Land
+Ellsworth Land
+Ellsworth Mountains
+Sentinel Range
+Pensacola Mountains
+Prince Charles Mountains
+Amery Ice Shelf
+Filchner Ice Shelf
+Ronne Ice Shelf
+Brunt Ice Shelf
+Shackleton Ice Shelf
+West Antarctic Ice Sheet
+East Antarctic Ice Sheet
+Pine Island Glacier
+Totten Glacier
+Byrd Glacier
+Shackleton Glacier
+Scott Glacier
+Bellingshausen Sea
+Amundsen Sea
+Davis Sea
+Cosmonauts Sea
+Lazarev Sea
+Riiser-Larsen Sea
+Scotia Sea
+Peter I Island
+Scott Island
+Balleny Islands
+Berkner Island
+Alexander Island
+Adelaide Island
+Anvers Island
+Livingston Island
+Paulet Island
+Snow Hill Island
+James Ross Island
+Seymour Island
+Half Moon Island
+Lemaire Channel
+Paradise Harbor
+Neko Harbor
+Port Lockroy
+Grytviken
+King Edward Point
+Laurie Island
+Signy Island
+Pole of Inaccessibility
+Southern Pole of Inaccessibility
+Northern Pole of Inaccessibility
+Ridge A
+Magnetic North Pole
+Magnetic South Pole
+Arctic Circle
+High Arctic
+Arctic Archipelago
+Queen Elizabeth Islands
+Bathurst Island
+Cornwallis Island
+Somerset Island
+Prince of Wales Island Nunavut
+King William Island
+Southampton Island
+Coats Island
+Bylot Island
+Melville Island
+Prince Patrick Island
+Ward Hunt Island
+Cape Columbia
+Quttinirpaaq National Park
+Auyuittuq National Park
+Sirmilik National Park
+Ukkusiksalik National Park
+Wapusk National Park
+Ivvavik National Park
+Vuntut National Park
+Kluane National Park
+Tombstone Territorial Park
+Torngat Mountains
+Nain
+Hopedale
+Wabush
+Schefferville
+Chibougamau
+Matagami
+Radisson
+Chisasibi
+Kuujjuarapik
+Inukjuak
+Puvirnituq
+Salluit
+Ivujivik
+Kangiqsujuaq
+Akulivik
+Sept-Iles
+Val-d'Or
+Rouyn-Noranda
+Kapuskasing
+Moosonee
+Attawapiskat
+Fort Severn
+Peawanuck
+Pikangikum
+Red Lake
+Kenora
+Sioux Lookout
+Flin Flon
+The Pas
+Gillam
+Lynn Lake
+Thompson Manitoba
+Brandon
+Prince Albert
+La Ronge
+Uranium City
+Stony Rapids
+Fond du Lac
+Fort Chipewyan
+Grande Prairie
+High Level
+Peace River
+Fort Nelson
+Fort St John
+Dawson Creek
+Prince George
+Watson Lake
+Haines Junction
+Beaver Creek
+Carmacks
+Faro|faroes
+Ross River
+Fort Simpson
+Fort Smith
+Hay River
+Fort Good Hope
+Fort McPherson
+Aklavik
+Paulatuk
+Sachs Harbour
+Ulukhaktok
+Colville Lake
+Deline
+Behchoko
+Lutselk'e
+Gjoa Haven
+Taloyoak
+Kugaaruk
+Naujaat
+Chesterfield Inlet
+Coral Harbour
+Arviat
+Whale Cove
+Clyde River
+Qikiqtarjuaq
+Kimmirut
+Cape Dorset|Kinngait
+Hall Beach|Sanirajak
+Nanisivik
+Wainwright Alaska
+Atqasuk
+Nuiqsut
+Anaktuvuk Pass
+Wiseman
+Bettles
+Allakaket
+Galena
+Ruby Alaska
+Tanana
+Manley Hot Springs
+Circle Alaska
+Central Alaska
+Chicken Alaska
+Eagle Alaska
+Northway
+Delta Junction
+Glennallen
+Chitina
+McCarthy
+Healy
+Cantwell
+Talkeetna
+Nenana
+North Pole Alaska
+Ester
+Two Rivers Alaska
+Chena Hot Springs
+Unalakleet
+Shishmaref
+Wales Alaska
+Savoonga
+Gambell
+St Lawrence Island
+Point Lay
+Kivalina
+Noatak
+Kiana
+Ambler
+Shungnak
+Selawik
+Noorvik
+Buckland
+Koyuk
+Teller
+Brevig Mission
+Chukchi Peninsula
+Providence Bay
+Provideniya
+Uelen
+Lavrentiya
+Egvekinot
+Bilibino
+Cherskiy
+Srednekolymsk
+Zyryanka
+Ust-Nera
+Tomtor
+Delyankir
+Batagay
+Sakkyryr
+Zhigansk
+Olenyok
+Saskylakh
+Udachny
+Aykhal
+Vilyuysk
+Nyurba
+Lensk
+Aldan
+Neryungri
+Tommot
+Khandyga
+Ust-Maya
+Churapcha
+Pokrovsk Yakutia
+Nizhneyansk
+Deputatsky
+Chokurdakh
+Belaya Gora
+Ust-Kuyga
+Kyusyur
+Igarka
+Turukhansk
+Tura
+Baykit
+Vanavara
+Erbogachen
+Bodaybo
+Mama Irkutsk
+Ust-Kut
+Severobaykalsk
+Bratsk
+Ust-Ilimsk
+Kirensk
+Tynda
+Skovorodino
+Mogocha
+Chara
+Oymyakon Plateau
+Pole of Cold
+Verkhoyansk Range
+Chersky Range
+Suntar-Khayata
+Momsky District
+Kolyma Highway|Road of Bones
+Indigirka River
+Lena River
+Lena Delta
+Yana River
+Kolyma River
+Anabar
+Olenek River
+Yenisei River
+Ob River
+Gulf of Ob
+Taz Estuary
+Nadym
+Noyabrsk
+Labytnangi
+Muravlenko
+Gubkinsky
+Tarko-Sale
+Sabetta
+Bovanenkovo
+Yamburg
+Pechora
+Inta
+Usinsk
+Naryan-Mar
+Amderma
+Ukhta
+Syktyvkar
+Kotlas
+Severodvinsk
+Monchegorsk
+Apatity
+Kirovsk
+Kandalaksha
+Olenegorsk
+Kovdor
+Zapolyarny
+Nikel
+Polyarny
+Severomorsk
+Teriberka
+Khibiny Mountains
+Solovetsky Islands
+Pevek Chukotka
+Anadyr Chukotka
+Petropavlovsk-Kamchatsky
+Klyuchevskaya Sopka
+Okhotsk
+Ayan
+Nikolayevsk-on-Amur
+Komsomolsk-on-Amur
+Blagoveshchensk
+Birobidzhan
+Svobodny
+Zeya
+Severo-Kurilsk
+Kuril Islands
+Commander Islands
+Ust-Kamchatsk
+Palana
+Evensk
+Susuman
+Yagodnoye
+Ust-Omchug
+Omsukchan
+Seymchan
+Myaundzha
+Kadykchan
+Hailar
+Manzhouli
+Genhe
+Arxan
+Yakeshi
+Jiagedaqi
+Heihe
+Fuyuan
+Jixi
+Mudanjiang
+Qiqihar
+Daqing
+Yichun Heilongjiang
+Hegang
+Jiamusi
+Shuangyashan
+Tahe
+Beiji Village
+Changbai Mountain
+Tianchi Lake
+Yanji
+Jilin City
+Shenyang
+Hohhot
+Baotou
+Xilinhot
+Erenhot
+Hulunbuir
+Altay City
+Fuyun
+Koktokay
+Urumqi
+Karamay
+Tashkurgan
+Golmud
+Madoi
+Yushu
+Nagqu
+Shiquanhe
+Ngari
+Rongbuk Monastery
+Mount Kailash
+Lake Manasarovar
+Namtso
+Changtang
+Kunlun Mountains
+Pamir Highway
+Murghab
+Khorog
+Karakul Lake
+Naryn
+Song Kol
+Issyk Kul
+Torugart Pass
+Khunjerab Pass
+Deosai Plains
+Zoji La
+Khardung La
+Chang La
+Rohtang Pass
+Kaza
+Kibber
+Keylong
+Tawang
+Sela Pass
+Gurudongmar Lake
+Lachung
+Namche Bazaar
+Lukla
+Gorakshep
+Lobuche
+Dingboche
+Annapurna Base Camp
+Manang
+Muktinath
+Lo Manthang
+Jomsom
+Gangotri
+Kedarnath
+Badrinath
+Auli
+Yamunotri
+Hemkund Sahib
+Pahalgam
+Sonamarg
+Uliastai
+Moron
+Khatgal
+Lake Khovsgol
+Darkhad Valley
+Tsetserleg
+Erdenet
+Darkhan
+Olgii
+Khovd
+Ulaangom
+Altai Tavan Bogd
+Bayan-Ulgii
+Tuva
+Kyzyl
+Abakan
+Barnaul
+Kemerovo
+Novokuznetsk
+Gorno-Altaysk
+Belukha
+Ust-Kamenogorsk|Oskemen
+Semey
+Pavlodar
+Karaganda
+Kostanay
+Petropavl
+Kokshetau
+Shymbulak
+Medeu
 
 [drop]
 # Nothing to drop: the list has no data answers.

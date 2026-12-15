@@ -113,6 +113,139 @@ fallen triangle
 [deep]
 
 [add]
+Crescent moon pose
+Half camel
+One-legged bridge
+One-legged wheel
+Half wheel
+Drop back|dropback
+Tick tock
+Baby crow
+Flying lizard
+Twisted lizard
+Dragonfly pose
+Lotus peacock
+Fetal pose
+Windshield wiper
+Half happy baby
+Supine butterfly
+Bound side angle
+Bound triangle
+Bound half moon
+Kneeling lunge
+Fallen angel
+Horse face pose|vatayanasana
+Raised leg pose|uttanpadasana
+Yoga mudra
+Seated wide-legged twist
+Revolved wide-legged forward bend
+Revolved bound side angle
+Revolved pyramid
+Revolved sage twist
+Wide child's pose
+Supported child's pose
+Supported bound angle
+Supported shoulder stand
+Restorative fish
+Half shoulder stand
+Unsupported shoulder stand
+Lotus headstand
+Lotus shoulder stand
+Bound headstand
+Peacock feather pose
+Hollowback
+Hollow body
+Supine hand to toe
+Seated cat cow
+Standing cat cow
+Kneeling side stretch
+Side-reclining leg lift|anantasana|vishnus couch
+Sleeping vishnu
+Child's pose with twist
+Standing half forward bend
+Wide-legged standing forward fold
+Standing wide-legged twist
+Revolved extended hand to big toe
+Revolved standing split
+Dancer's twist
+Tree with prayer hands
+Half lotus tree
+Half bound lotus forward bend|ardha baddha padmottanasana
+Half bound lotus standing
+One-legged mountain
+Toppling tree
+Airplane
+Superman pose
+Superwoman
+Swimming pose
+Half bow
+Full bow
+Rolling bow
+Inverted staff|dwi pada viparita dandasana
+One-legged inverted staff
+Mermaid pigeon
+Lizard twist
+Frog lizard
+Low squat
+Garland twist
+Yogic sleep
+Sage koundinya
+Grasshopper twist
+Flying grasshopper
+Handstand scorpion
+Forearm scorpion
+King cobra
+Bound fish
+Full locust
+Half locust
+Boat with twist
+Revolved boat
+Inverted table
+Little thunderbolt|laghu vajrasana
+Pigeon backbend
+Full pigeon
+Bow and arrow
+Sleeping tortoise|supta kurmasana
+Wide-legged seated forward bend
+Seated wide angle twist
+Tabletop balance
+Sunbird pose
+Cat pull
+Child's pose with arms back
+Shoemaker's pose
+Bound angle forward fold
+Upward facing forward bend
+Upward facing two foot staff
+Knee to ear pose
+Deaf man's pose
+Goddess twist
+Warrior four
+Flying warrior
+Flamingo pose
+Stork pose
+Tree twist
+Revolved tree
+Revolved eagle
+Prayer twist
+Seated prayer twist
+Revolved half splits
+Low lunge twist
+High lunge twist
+Crescent twist
+Monkey twist
+Easy seated twist
+Seated side stretch
+Side bend
+Standing side bend
+Half moon side bend
+Swaying palm tree
+Waist rotating pose
+Upward hand stretch
+Upward bound hands
+Raised arms pose
+Volcano pose
+Earth salutation
+Reclining thunderbolt
 # ---- one pose, two names: the Sanskrit (or second English) name the data listed separately, now a spelling
 downward dog|adho mukha svanasana|downdog|inverted v|dog pose
 child's pose|balasana|child pose|resting pose|extended childs pose|child

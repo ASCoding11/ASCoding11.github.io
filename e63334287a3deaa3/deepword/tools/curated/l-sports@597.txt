@@ -74,5 +74,43 @@ pitch and putt
 top golf
 gateball
 tent pegging
+road bowling
+wheelchair curling
+biathlon
+Ski Archery
+Laser Biathlon
+Laser Run
+Underwater Target Shooting
+Five Pin Bowling
+Candlestick Bowling
+Skee-Ball
+Pool
+English Billiards
+Three Cushion Billiards
+Bar Billiards
+Bagatelle
+Straight Pool
+One Pocket
+Trick Shot Pool
+Bowls
+Short Mat Bowls
+Crown Green Bowls
+Flat Green Bowls
+Boules
+Jeu Provencal
+Bolas Criollas
+Raffa
+Bocce Volo
+Stick Curling
+Curling Mixed Doubles
+Golf Putting
+Speed Golf
+Urban Golf
+Crazy Golf
+Adventure Golf
+Bat and Trap
+Ice Golf
+Snow Golf
+Bowfishing
 
 [drop]

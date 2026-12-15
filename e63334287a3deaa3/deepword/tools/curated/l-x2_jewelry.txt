@@ -35,3 +35,418 @@ Claddagh ring
 Lariat
 Cameo
 Maang tikka
+
+[add]
+Earring|earing
+Hoop earrings|hoop earring
+Stud earrings|stud earring|stud
+Huggie earrings|huggies|huggie
+Dangle earrings|dangle earring|dangles
+Threader earrings|threaders
+Climber earrings|ear climber
+Ear crawler
+Jacket earrings|ear jacket
+Ear wire
+Ear thread
+Ear spike
+Ear plug|plugs|gauges|ear gauge
+Ear tunnel|tunnels
+Tragus ring
+Helix ring
+Cartilage earring
+Daith ring
+Industrial bar|industrial piercing
+Conch ring
+Rook ring
+Nose stud
+Nose pin
+Nose screw
+Nose bone
+Septum clicker
+Hoop nose ring
+Labret
+Monroe piercing stud|monroe stud
+Lip stud
+Tongue bar|tongue stud
+Belly button ring|navel ring|belly bar
+Barbell
+Captive bead ring
+Circular barbell|horseshoe ring
+Clicker
+Seamless ring
+Dermal anchor
+Tiara crown
+Headband
+Hair comb
+Hair stick
+Hair clip
+Bobby pin
+Bun pin
+Headpiece
+Fascinator
+Circlet crown
+Diadem crown
+Tikka
+Matha patti
+Jhoomar|passa
+Head chain
+Hair chain
+Forehead jewelry
+Hair jewelry
+Kanzashi
+Binyeo
+Necklaces
+Pendant necklace
+Statement necklace
+Bib necklace
+Collar necklace
+Princess necklace
+Matinee necklace
+Opera necklace
+Rope necklace
+Pearl necklace
+Strand of pearls|string of pearls
+Double strand
+Layered necklace
+Y necklace
+Bar necklace
+Name necklace|nameplate necklace|nameplate
+Initial necklace
+Birthstone necklace
+Heart necklace
+Cross necklace|crucifix
+Cross pendant
+Star of David
+Hamsa
+Evil eye bracelet|evil eye necklace|nazar
+Saint medal|saint christopher medal|miraculous medal
+Scapular
+Mezuzah pendant
+Om pendant
+Ankh
+Mangalsutra
+Thali
+Haar
+Rani haar
+Guttapusalu
+Kasu mala
+Choker necklace
+Velvet choker
+Tattoo choker
+Collar choker
+Gorget
+Lavalier|lavaliere
+Negligee necklace
+Sautoir
+Festoon necklace
+Torque|torq
+Lei
+Shell necklace
+Puka shell necklace|puka shells
+Bead necklace
+Seed bead necklace
+Wampum
+Mala|mala beads
+Prayer beads
+Worry beads|komboloi
+Tasbih|misbaha
+Locket necklace
+Photo locket
+Memorial locket|urn necklace|cremation jewelry
+Lockets
+Charm
+Charm necklace
+Pandora charm
+Dangle charm
+Bead charm
+Italian charm bracelet|italian charms
+Chain necklace
+Box chain
+Cable chain
+Curb chain
+Cuban link|cuban link chain|cuban chain
+Figaro chain
+Rope chain
+Snake chain
+Herringbone chain
+Franco chain
+Singapore chain
+Rolo chain
+Ball chain
+Wheat chain
+Mariner chain
+Byzantine chain
+Tennis chain
+Tennis necklace
+Rapper chain|iced out chain
+Gold chain
+Silver chain
+Medallion necklace
+Coin necklace
+Coin pendant
+Dog tag
+Bolo
+Slide
+Bracelets
+Bangles
+Kada|kara
+Chura
+Glass bangles
+Cuff bracelet
+Open cuff
+Hinged bangle
+Link bracelet
+ID bracelet
+Medical alert bracelet|medical bracelet
+Rubber bracelet|silicone wristband|wristband
+Livestrong bracelet
+Rainbow loom bracelet|loom band
+Slap bracelet
+Snap bracelet
+Beaded bracelet
+Stretch bracelet
+Paracord bracelet
+Leather bracelet
+Wrap bracelet
+Bolo bracelet
+Chain bracelet
+Bar bracelet
+Cord bracelet
+Red string bracelet|red string
+Rakhi
+Kalava|mauli
+Wristlet
+Bracelet watch
+Hand chain|hand harness|hathphool|haath phool
+Arm cuff
+Armband
+Arm ring
+Upper arm bracelet
+Bajuband
+Vanki
+Anklets
+Ankle bracelet
+Payal
+Ghungroo
+Toe rings
+Bichiya
+Foot jewelry
+Barefoot sandals
+Rings
+Solitaire ring
+Halo ring
+Three stone ring|trilogy ring
+Diamond ring
+Gold ring
+Silver ring
+Band
+Wedding band
+Eternity band
+Anniversary ring
+Stacking ring|stackable ring
+Midi ring|knuckle ring
+Thumb ring
+Pinky ring
+Statement ring
+Birthstone ring
+Signet
+Seal ring
+Championship ring|super bowl ring|world series ring
+Purity ring
+Poison ring
+Puzzle ring
+Spinner ring|fidget ring
+Gimmel ring
+Posy ring
+Fede ring
+Memento mori ring
+Mourning ring
+Bishops ring|ecclesiastical ring
+Fisherman's ring|fishermans ring|ring of the fisherman
+Iron ring
+Engineer's ring|engineers ring
+Toi et moi ring|toi et moi
+Two finger ring|double finger ring
+Armor ring|armour ring
+Claw ring
+Archer's ring|thumb ring archery
+Nail ring
+Ring guard|ring enhancer
+Ring band
+Rosary ring|decade ring
+Cocktail rings
+Mood bracelet
+Wedding set|bridal set
+Pre engagement ring
+Mangtika
+Brooches
+Pin
+Enamel pin
+Safety pin brooch
+Corsage pin
+Kilt pin
+Bar pin
+Jabot pin
+Scarf pin
+Scarf clip|scarf ring
+Shawl pin
+Fibula
+Penannular brooch
+Tara brooch
+Sweater clip
+Dress clip
+Shoe clip|shoe buckle
+Belt buckle
+Tie bar
+Tie pin|tie tack
+Collar pin
+Collar bar
+Collar tips
+Shirt studs|dress studs
+Money clip
+Watch chain|albert chain
+Watch fob
+Wristwatch
+Smartwatch
+Brooch watch|lapel watch
+Nurse watch
+Ring watch
+Pendant watch
+Body jewelry
+Belly chain|waist chain
+Waist beads
+Kamarband|kamarbandh|waistband
+Back necklace
+Body harness
+Shoulder chain
+Grills|grillz|grill teeth
+Tooth gem
+Gold tooth
+Bindis
+Nose chain
+Septum
+Crown jewels
+Regalia
+Coronet tiara
+Bandeau
+Aigrette
+Parure
+Demi parure
+Suite
+Jewelry set
+Torcs
+Lunula
+Gorget collar
+Pectoral
+Usekh|wesekh
+Scarab
+Cartouche pendant
+Amulets
+Talisman
+Totem
+Dreamcatcher earrings
+Feather earrings
+Tassel earrings
+Pearl earrings
+Diamond earrings
+Diamond studs
+Chandbali
+Jhumka|jhumkas
+Kundan
+Polki
+Temple jewelry
+Nose ring nath
+Bullak
+Laung
+Paijeb
+Kaleera|kalire
+Mangal tikka
+Hasli
+Tussi
+Aad
+Ear chain
+Ear cuff chain
+Earring jacket
+Clip on earrings|clip on
+Magnetic earrings
+Screw back earrings
+Lever back earrings|leverbacks
+Girandole
+Pendeloque
+Briolette pendant
+Solitaire pendant
+Drop pendant
+Lariat necklace
+Plastron
+Riviere necklace
+Tennis bracelet diamond|diamond bracelet
+Bead bracelet
+Friendship bracelets
+Kandi
+Hemp necklace
+Choker chain
+Collar chain
+Wrist cuff
+Bracer
+Cameo brooch
+Mosaic brooch
+Jabot
+Pocket watch chain
+Hair barrette
+Headdress
+Wreath
+Laurel wreath
+Floral crown|flower crown
+Tiara headband
+Hair slide
+Snood
+Veil comb
+Brooch comb
+Crown ring
+Belcher ring
+Cluster ring
+Navette ring
+Marquise ring
+Tension ring
+Bypass ring
+Infinity ring
+Infinity necklace
+Infinity bracelet
+Promise bracelet
+Couples bracelet
+Magnetic bracelet
+Copper bracelet
+Ionic bracelet
+Pearl bracelet
+Pearl ring
+Gem ring
+Ruby ring
+Sapphire ring
+Emerald ring
+Turquoise ring
+Opal ring
+Jade bangle|jade bracelet
+Amber necklace
+Teething necklace
+Coral necklace
+Crystal necklace
+Crystal pendant
+Birthstone jewelry
+Charm anklet
+Ankle chain
+Toe ring chain
+Thumb cuff
+Finger cuff
+Ear pin
+Septum pin
+Barbell earring
+Body chain harness
+Arm chain
+Arm band bracelet
+Handflower
+Rosary bracelet
+Chaplet
+Medal
+Cross earrings
+Tie chain
+Bolo tie slide

@@ -234,3 +234,90 @@ Heart wrenching
 Traumatic
 Shameful
 Disgraceful
+sad
+sadder
+saddened
+despondency
+morbid
+moody
+grim
+grave
+solemn
+world weary
+heavy
+low in spirits
+down and out
+on the verge of tears
+close to tears
+fed up
+blah
+meh
+sulky
+sulking
+pouty
+grumpy
+glummer
+dreich
+forsaken
+lovelorn
+lovesick
+homesick
+maudlin
+red eyed
+sniffling
+snivelling
+whimpering
+keening
+wailing
+tortured
+agonized
+agonised
+in agony
+traumatized
+traumatised
+glum faced
+discomfited
+disappointing
+discouraging
+depressive
+the blues
+blues
+heart heavy
+sadly
+unhappily
+gloomily
+miserably
+mournfully
+sorrowfully
+dejectedly
+despondently
+glumly
+woefully
+forlornly
+wistfully
+dolefully
+tearfully
+regretfully
+ruefully
+somberly
+sombrely
+bleakly
+dismally
+wretchedly
+pitifully
+pathetically
+tragically
+blue funk
+funk
+in a slump
+slumped
+down at heel
+crestfallen looking
+dashed
+hopes dashed
+disillusioned
+disenchanted
+comfortless
+uncomforted
+remorseful
+contrite

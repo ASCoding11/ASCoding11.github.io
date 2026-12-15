@@ -123,6 +123,287 @@ epoisses
 [deep]
 
 [add]
+Cabri ariegeois
+Coeur d'Arras
+Coeur de Bray
+Cremet nantais
+Cure nantais
+Delice de Pommard
+Excelsior
+Bergues
+Gien
+Clacbitou
+Bamalou
+Chevreton
+Bouille
+Brie fermier
+Brie de Coulommiers
+Cantal entre deux
+Cantal jeune
+Cantal vieux
+Coeur de chevre
+Fromage de brebis
+Fromage de Lorraine
+Asiago stravecchio
+Bitto storico
+Burrata di Andria
+Caciotta toscana
+Erborinato
+Casu axedu
+Blu di capra
+Fiordilatte di bufala
+Bocconcini di bufala
+Ahumado de Pria
+Beyos cheese|queso de los beyos
+Cabra al romero
+Cabra majorera
+Cabra transmontano
+Frischkase
+Brimsen
+Ennstaler Steirerkas
+Glarner Schabziger
+Gomser
+Ashdown Foresters
+Blue Murder
+Bishop Kennedy
+Cornish Camembert
+Golden Cenarth
+Gorau Glas
+Coverdale
+Double Worcester
+Dorset Red
+Cerney Ash
+Devon Oke
+Garstang Blue
+Gabriel
+Glebe Brethan
+Corleggy
+Boilie
+Dilliskus
+Cais na Tire
+Dante
+Evalon
+Grayson
+Brabander
+Dunbarton Blue
+Ermite|bleu l'ermite
+Frere Jacques
+Enchilado cheese
+Doble crema
+Dambo
+Cuartirolo
+Gibna beida
+Gibna rumi|rumi cheese
+Dhaka cheese
+Bjelovarac
+Asiago mezzano
+Beaufort d'ete
+Beaufort chalet d'alpage
+Comte extra
+Brie de Meaux fermier
+Canestrato crotonese
+Caciocavallo ragusano
+Cacioricotta di capra
+Baby mozzarella
+Goat feta
+French feta
+Buffalo feta
+Emmental AOP
+Cacio
+Beemster classic
+Barber's cheddar|barbers 1833
+Cabot cheddar
+Cougar Gold cheddar
+Cahill's porter cheddar|cahills porter
+Gubbeen farmhouse
+Coolea farmhouse
+Dubliner cheddar
+Abbaye de Timadeuc
+Abbaye du Mont des Cats
+Ambrosia cheese
+Ami du Chambertin
+Appleby's Cheshire
+Ardsallagh
+Asher Blue
+Ascutney Mountain
+Alpha Tolman
+Avonlea cheddar|avonlea clothbound
+Allegretto
+Alfred le Fermier
+Admiral Collingwood
+Allerdale
+Aaruul
+Amarelo da Beira Baixa
+Affidelice
+Asiago pressato
+Asiago d'allevo
+Altenburger Ziegenkase
+Allgauer Weisslacker
+Almond cheese
+Abbey cheese
+Abbey blue brie
+American cheese slices
+Bachensteiner
+Bandaged cheddar
+Barely Buzzed
+Barkham Blue
+Barncliffe Brie
+Bath Soft Cheese
+Bath Blue
+Beauvale
+Beenleigh Blue
+Bellelay
+Bellingham Blue
+Bergader
+Bergere Bleue
+Big Woods Blue
+Bijou
+Birchrun Blue
+Bix
+Black Bob
+Black Diamond cheddar
+Bleu Mont
+Blue Castello
+Blue Wensleydale
+Blue Monday
+Blue Jersey
+Blu di bufala
+Bonne Bouche
+Boschetto al tartufo
+Boulette de Huy
+Bowland
+Brebirousse d'Argental
+Brebis
+Bresse Bleu
+Brightwell Ash
+Brin d'Amour
+Bruder Basil
+Brunet
+Buche de chevre
+Bundner Bergkase
+Burgos cheese
+Burratina
+Burrino
+Burren Gold
+Burwash Rose
+Bandon Vale
+Baluchon
+Brined cheese
+Bloomy rind cheese
+Buffalo ricotta
+Barrel aged feta
+Cabot clothbound cheddar|cabot clothbound
+Cacio di Roma|cacio de roma
+Cacio romano
+Caciotta al tartufo
+Caciottina
+Caciocavallo podolico
+Cairnsmore
+Calenzana
+Camerano
+Cana de cabra
+Cana de oveja
+Canadian cheddar
+Cantabria cheese
+Cardo
+Carrigaline
+Casieddu
+Casolet
+Castellano cheese
+Caws Cenarth
+Caws Teifi
+Celtic Promise
+Cendre de Champagne
+Cendre d'Olivet
+Cerney
+Chevre noir
+Ciel de Charlevoix
+Civil peyniri|civil cheese
+Coeur du Berry
+Cokelek
+Coalho cheese
+Constant Bliss
+Cooper Sharp
+Coolattin cheddar
+Cornish Kern
+Cotherstone
+Coupole
+Cremont
+Cremeux de Bourgogne
+Criffel
+Croglin
+Crucolo
+Curworthy
+Cave aged cheddar
+Cheddar curds
+Collumer
+Caciofiore
+Caprino valtellinese
+Campesino cheese
+Cabecou de Rocamadour
+Desmond
+Devon Blue
+Dittisham
+Divle tulum
+Djathe i bardhe
+Doddington
+Dorset Drum
+Dorstone
+Double Berkeley
+Double creme
+Douanier
+Duckett's Caerphilly
+Duddleswell
+Dunsyre Blue
+Dudh churpi
+Danish feta
+Edelpilzkase
+Eesti juust
+Eezgii
+Ekte geitost
+Elbo
+Elmhirst
+Elsdon
+Emlett
+Erzincan tulum
+Ewephoria
+Exmoor Blue
+Eden cheese
+Entrammes
+Emmentaler grand cru
+Fleur de Lait
+Floreffe
+Flotemysost
+Flower Marie
+Fol Epi
+Fontinella
+Forsterkase
+Fresh cheese
+Fromage de chevre
+Galette des Monts d'Or
+Gabietou
+Gaiskasli
+Galloway cheddar
+Gamle Ole
+Gevrik
+Gippsland Blue
+Glyngore
+Goat brie
+Goat cheddar
+Golden Cross
+Golka
+Gorwydd Caerphilly
+Goya cheese
+Graddost
+Grana Trentino
+Grand Cru Gruyere
+Graukase
+Green Hill
+Grey Owl
+Guayanes cheese
+Guda cheese
+Gubbeen smoked
+Gloucester
 # ---- more spellings for the everyday cheeses
 cheddar|extra sharp cheddar|vintage cheddar|orange cheddar|yellow cheddar|aged cheddar|cathedral city|tillamook|cabot|chedar|ceddar|vermont cheddar|english cheddar|farmhouse cheddar|tasty cheese|tasty|cracker barrel|medium cheddar|horseradish cheddar|jalapeno cheddar|bacon cheddar|chader|cheder|clothbound cheddar|somerset cheddar|west country cheddar|irish cheddar|wisconsin cheddar|new york cheddar|extra mature cheddar|cheddar chesse
 mozzarella|fresh mozzarella|motzarella|mozerella|mozzarella balls|shredded mozzarella|low moisture mozzarella|mozzarella pearls|mozzerela|mozarela|mozzarrella|mutzarella|part skim mozzarella|pizza mozzarella|muzzarella|mozzarell

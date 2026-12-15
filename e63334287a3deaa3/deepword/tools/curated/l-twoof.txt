@@ -193,6 +193,171 @@ Deltoids|deltoid|delts|shoulder muscles
 Traps|trapezius|trapezius muscles
 Rotator cuffs|rotator cuff
 ACLs|acl|anterior cruciate ligaments|anterior cruciate ligament
+# More paired parts: nerves, blood vessels, small bones, muscles, joints and brain parts that come one left and one right
+Submandibular glands
+Sublingual glands
+Thyroid lobes
+Cerebellar hemispheres
+Thalami|thalamus
+Caudate nuclei
+Lateral ventricles
+Olfactory bulbs
+Olfactory nerves
+Oculomotor nerves
+Trochlear nerves
+Trigeminal nerves
+Abducens nerves
+Facial nerves
+Vestibulocochlear nerves|auditory nerves
+Glossopharyngeal nerves
+Vagus nerves
+Accessory nerves
+Hypoglossal nerves
+Sciatic nerves
+Femoral nerves
+Ulnar nerves
+Radial nerves
+Median nerves
+Phrenic nerves
+Tibial nerves
+Brachial plexuses
+Jugular veins
+Subclavian arteries
+Subclavian veins
+Vertebral arteries
+Renal arteries
+Renal veins
+Iliac arteries
+Femoral arteries
+Femoral veins
+Popliteal arteries
+Brachial arteries
+Radial arteries
+Ulnar arteries
+Pulmonary arteries
+Coronary arteries
+Pleurae
+Auricles|pinnae|outer ears
+Middle ears
+Conjunctivas
+Upper eyelids
+Lower eyelids
+Maxillae|upper jaw bones
+Palatine bones
+Lacrimal bones
+Inferior nasal conchae
+Zygomatic arches
+Mastoid processes
+Pisiform bones
+Scaphoid bones
+Lunate bones
+Triquetrum bones
+Trapezium bones
+Trapezoid bones
+Capitate bones
+Hamate bones
+Pubic bones
+Navicular bones
+Cuboid bones
+First ribs
+Shoulder joints
+Elbow joints
+Wrist joints
+Knee joints
+Ankle joints
+Sternoclavicular joints
+Acromioclavicular joints
+MCL|medial collateral ligaments
+PCL|posterior cruciate ligaments
+Gastrocnemius muscles
+Soleus muscles
+Tibialis anterior muscles
+Psoas muscles
+Iliacus muscles
+Gluteus medius
+Sartorius muscles
+Gracilis muscles
+Rectus femoris
+Vastus lateralis
+IT bands|iliotibial bands
+Serratus anterior
+Pectoralis minor
+Deltoid muscles
+Biceps brachii
+Triceps brachii
+Brachioradialis
+Thenar muscles
+Masseters|masseter muscles
+Temporalis muscles
+Sternocleidomastoid muscles
+Erector spinae
+Quadratus lumborum
+Cheek muscles|buccinators
+Zygomaticus muscles
+Palatine tonsils
+Sideburns
+Elbow pits
+Inner elbows
+Hip sockets
+Shoulder sockets
+Outer ankles
+Second toes
+Third toes
+Fourth toes
+Big toenails
+Backs of hands
+Heels of the hands
+Tragus|tragi
+Helixes
+Nose wings|alae|nostril wings
+Maxillary sinuses
+Frontal sinuses
+Sphenoid sinuses
+Corners of the mouth
+Sides of the head
+Lateral malleoli
+Medial malleoli
+Tops of the feet
+Fronts of the thighs
+Backs of the thighs
+Ear flaps
+Inner thighs
+Outer thighs
+Shoulder caps
+Ischial tuberosities
+Greater trochanters
+Renal pelvises
+Inguinal canals
+Femoral triangles
+Axillary arteries
+Axillary nerves
+Musculocutaneous nerves
+Common peroneal nerves|common fibular nerves
+Saphenous veins|great saphenous veins
+Cephalic veins
+Basilic veins
+Internal carotid arteries
+External carotid arteries
+Common iliac arteries
+Ophthalmic arteries
+Temporal arteries
+Facial arteries
+Lingual arteries
+Brachiocephalic veins
+Optic tracts
+Cerebral peduncles
+Insular cortices|insulas
+Cingulate gyri
+Mammillary bodies
+Red nuclei
+Inferior colliculi
+Superior colliculi
+Cerebellar tonsils
+Vestibular folds|false vocal cords
+Arytenoid cartilages
+Piriform sinuses
+Pleural cavities
+Atrial appendages
 
 [drop]
 

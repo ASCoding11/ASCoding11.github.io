@@ -217,6 +217,501 @@ dairy free
 third degree
 late fee
 golf tee
+acacia tree
+alder tree
+almond tree
+apricot tree
+ash tree
+aspen tree
+avocado tree
+banana tree
+banyan tree
+baobab tree
+beech tree
+birch tree
+bonsai tree
+cedar tree
+chestnut tree
+coconut tree
+cork tree
+cypress tree
+date tree
+dead tree
+dogwood tree
+elm tree
+eucalyptus tree
+fallen tree
+fig tree
+fir tree
+forest tree
+fruit tree
+giant tree
+hawthorn tree
+hazel tree
+hickory tree
+holly tree
+joshua tree
+juniper tree
+larch tree
+lemon tree
+lime tree
+linden tree
+magnolia tree
+mango tree
+monkey tree
+monkey puzzle tree
+mulberry tree
+old tree
+orange tree
+peach tree
+pear tree
+pecan tree
+plum tree
+poplar tree
+puzzle tree
+redwood tree
+rowan tree
+rubber tree
+sequoia tree
+shade tree
+spruce tree
+sycamore tree
+tall tree
+tea tree
+walnut tree
+willow tree
+yew tree
+mint tea
+peppermint tea
+chamomile tea
+earl grey tea
+english breakfast tea
+jasmine tea
+oolong tea
+white tea
+chai tea
+rooibos tea
+lemon tea
+fruit tea
+milk tea
+masala tea
+matcha tea
+ginger tea
+hibiscus tea
+nettle tea
+afternoon tea
+cream tea
+builders tea
+yorkshire tea
+assam tea
+darjeeling tea
+ceylon tea
+lapsang tea
+barley tea
+rose tea
+honey tea
+peach tea
+iced green tea
+cup of tea
+pot of tea
+hot tea
+north sea
+south sea
+baltic sea
+caribbean sea
+mediterranean sea
+arabian sea
+caspian sea
+aral sea
+irish sea
+china sea
+coral sea
+yellow sea
+japan sea
+bering sea
+tasman sea
+adriatic sea
+aegean sea
+ionian sea
+tyrrhenian sea
+sargasso sea
+weddell sea
+ross sea
+barents sea
+kara sea
+white sea
+java sea
+celtic sea
+labrador sea
+open sea
+high sea
+salty sea
+inland sea
+calm sea
+stormy sea
+rough sea
+choppy sea
+door key
+front door key
+back door key
+spare key
+golden key
+computer key
+keyboard key
+shift key
+escape key
+enter key
+space key
+tab key
+delete key
+answer key
+high key
+major key
+minor key
+allen key
+ignition key
+room key
+hotel key
+musical key
+primary key
+car keys
+under lock and key
+nut free
+alcohol free
+caffeine free
+lactose free
+salt free
+meat free
+cruelty free
+plastic free
+hassle free
+stress free
+risk free
+worry free
+debt free
+rent free
+fancy free
+crime free
+smoke free
+smoking free
+dust free
+pain free
+admission free
+interest free
+cost free
+fee free
+guilt free
+trouble free
+ad free
+error free
+rust free
+cash free
+break free
+set free
+walk free
+run free
+born free
+feel free
+entry fee
+entrance fee
+tuition fee
+school fee
+booking fee
+admin fee
+transfer fee
+delivery fee
+service fee
+membership fee
+joining fee
+parking fee
+legal fee
+flat fee
+finders fee
+cover fee
+agency fee
+exam fee
+library fee
+overdraft fee
+mason bee
+carpenter bee
+killer bee
+drone bee
+leafcutter bee
+sweat bee
+orchid bee
+garden pea
+mushy pea
+marrowfat pea
+pigeon pea
+butterfly pea
+green pea
+sugar snap pea
+frozen pea
+first degree
+second degree
+master degree
+honours degree
+university degree
+college degree
+law degree
+ninety degree
+one degree
+to a degree
+by degree
+snow ski
+alpine ski
+cross country ski
+e
+g
+p
+t
+v
+b
+c
+d
+z
+pe
+gp
+ppe
+cv
+uv
+hd
+phd
+md
+dc
+bc
+ac
+omg
+bbc
+itv
+cbbc
+cctv
+mtv
+iv
+rv
+suv
+gdp
+blt
+tlc
+led
+psp
+nypd
+lapd
+ict
+hiv
+ev
+et
+gt
+dt
+tbc
+tbd
+mp3
+abcd
+one two three
+a hundred and three
+one hundred three
+two hundred three
+bruce lee
+spike lee
+stan lee
+robert e lee
+marie
+dupree
+dundee
+tralee
+capri
+chablis
+chablee
+fleur de lis
+shawnee
+muskogee
+cherokee nation
+marquee tent
+grand marquee
+apogee point
+hee
+glee club
+spree killer
+shopping spree
+spending spree
+crime spree
+killing spree
+eating spree
+buying spree
+gift guarantee
+money back guarantee
+cast iron guarantee
+football referee
+rugby referee
+boxing referee
+assistant referee
+video referee
+t shirt tee
+oui
+qui
+si si
+do re mi
+see the sea
+fiddle dee dee
+tweedledum and tweedledee
+easy as abc
+mcgee
+fibber mcgee
+mcphee
+emcee host
+plc
+llc
+pg
+pgt
+ufc
+wwe
+nbc
+cbc
+cbs
+pbs
+hbo
+espn
+bbc three
+s4c
+employee of the month
+bodhi tree
+tree of life
+cherry blossom tree
+ginkgo tree
+tamarind tree
+jacaranda tree
+frangipani tree
+plane tree
+iced lemon tea
+sun tea
+cold brew tea
+boba tea
+tapioca tea
+yerba mate tea
+chrysanthemum tea
+genmaicha tea
+sencha tea
+puerh tea
+white peony tea
+coffee or tea
+tea for three
+fiddle de dee
+dee dee
+see ya
+oh dear me
+woe is me
+pity me
+follow me
+trust me
+excuse me
+lucky me
+look at me
+silly me
+dear me
+poor me
+not me
+you and me
+me me me
+little me
+mini me
+beat me
+catch me
+tag me
+pick me
+let it be
+to be
+let me be
+used to be
+could be
+might be
+awardee
+bailee
+contractee
+drawee
+honouree
+lendee
+releasee
+transferee
+church key
+yippie
+kicking tee
+batting tee
+the sea
+seven seas
+by the sea
+lost at sea
+out to sea
+under the sea
+at sea
+time for tea
+on bended knee
+scraped knee
+skinned knee
+knobbly knee
+twisted knee
+set me free
+born to be free
+land of the free
+wild and free
+young and free
+coffee tree
+elder tree
+lilac tree
+redbud tree
+locust tree
+cottonwood tree
+mahogany tree
+teak tree
+ebony tree
+balsa tree
+neem tree
+kapok tree
+hemlock tree
+cork oak tree
+bay tree
+nutmeg tree
+cinnamon tree
+clove tree
+cacao tree
+breadfruit tree
+jackfruit tree
+lychee tree
+guava tree
+papaya tree
+persimmon tree
+quince tree
+medlar tree
+crab apple tree
+whitebeam tree
+hornbeam tree
+blackthorn tree
+lone tree
+decision tree
+binary tree
+phone tree
+mountain ash tree
+south china sea
+east china sea
+sea of tranquility
+salton sea
+lemon and ginger tea
+camomile tea
+loose leaf tea
+decaf tea
+milky tea
+strong tea
+weak tea
+cold tea
+liquorice tea
+blackcurrant tea
+raspberry tea
+strawberry tea
+apple tea
+cinnamon tea
+vanilla tea
+turmeric tea
+cardamom tea
+kombucha tea
 
 [drop]
 # Data answers that do not end in the sound of "bee".

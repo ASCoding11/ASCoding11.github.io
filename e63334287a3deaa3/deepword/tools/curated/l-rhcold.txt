@@ -119,6 +119,52 @@ mold|mould
 remold|remould
 # ---- fold
 trifold|tri-fold
+Black gold
+Liquid gold
+Old gold
+Pot of gold
+Heart of gold
+Good as gold
+Olympic gold
+Days old
+Weeks old
+Months old
+Centuries old
+All told
+Fortyfold
+Fiftyfold
+Sixtyfold
+Billionfold
+Trillionfold
+Bifold
+Elevenfold
+Slime mold
+Black mold
+Bread mold
+Jello mold
+Radio controlled
+Climate controlled
+Rent controlled
+Temperature controlled
+Barrel rolled
+Rickrolled
+Payrolled
+Hand rolled
+Pre-rolled
+Outpolled
+Doomscrolled
+Pinholed
+Resoled
+Half-soled
+Poled
+Leopold
+Cotswold
+Sleeper hold
+Remolded
+Disenrolled
+Reenrolled
+Accordion fold
+Spun gold
 
 [drop]
 # Not real words, or prefixes stuck on nothing.

@@ -163,6 +163,10 @@ thalamus
 medulla
 
 [add]
+# plural spellings that belong to the singular answer
+false rib|false ribs
+true rib|true ribs
+tongue muscle|tongue muscles
 # ---- everyday names and the data's repeats, as spellings of the hand-written answer
 Zygomatic|zygomatic bone|zygoma|malar bone|cheekbone|cheek bone|cheekbones
 Hyoid|hyoid bone|lingual bone
@@ -451,7 +455,7 @@ Rectus capitis lateralis muscle|rectus capitis lateralis
 # ---- plain answers the list had no line for
 Phalanges|phalanx|phalange|finger bones|finger bone|toe bones|toe bone|phalanxes|intermediate phalanges|middle phalanx|middle phalanges|intermediate phalanx|distal phalanges|distal phalanx|proximal phalanx|proximal phalanges|phalanx of finger|phalanx of the hand|phalanx of hand|finger phalanx|phalanx of foot|toe phalanx|phalanx of toe|phalanges of the foot|middle phalanx of foot|distal phalanx of finger|falanges
 Teeth|tooth|molars|molar|wisdom teeth|incisors|canines
-Hair|hairs|hair follicles
+Hair|hairs
 Nails|fingernails|toenails|fingernail|toenail|nail
 Mouth|oral cavity
 Bone marrow|marrow|red marrow
@@ -484,6 +488,434 @@ Abductors|abductor|hip abductors|abductor muscles
 Smooth muscle|smooth muscles|involuntary muscle
 # The tiny muscles that pull hairs upright and make goosebumps.
 Arrector pili|arrector pili muscle|goosebump muscles|goosebump muscle|arrectores pilorum
+Ascending colon
+Transverse colon
+Descending colon
+Gums|gingiva
+Lips
+Hard palate
+Gastric glands
+Lymphatic system
+Bone marrow red|red bone marrow
+Yellow bone marrow
+Tendon
+Ligament
+Cartilage
+Hyaline cartilage
+Articular cartilage
+Synovial membrane
+Bursa
+Kneecap
+Shinbone|shin bone
+Ankle bone
+Anvil
+# (merged into true rib)
+# (merged into false rib)
+Costal cartilage
+C1 vertebra
+C2 vertebra
+Intervertebral disc|spinal disc
+Nucleus pulposus
+Annulus fibrosus
+Spinous process
+Transverse process
+Odontoid process|dens
+Mastoid process
+Styloid process
+Zygomatic arch
+Foramen magnum
+Sella turcica
+Occipital condyle
+Nasal septum
+paranasal sinuses
+Maxillary sinus
+Frontal sinus
+Sphenoid sinus
+Ethmoid sinus
+Orbit|eye socket
+Glenoid cavity
+Acetabulum
+Obturator foramen
+Iliac crest
+Pubic symphysis
+Ischial tuberosity
+Sacroiliac joint
+Head of femur|femoral head
+Neck of femur|femoral neck
+Femoral condyle
+Tibial plateau
+Medial epicondyle
+Capitulum
+Trochlea
+Deltoid tuberosity
+Radial head
+Ulnar styloid
+Tarsal bones
+Septum
+Thoracic cage
+Pectoral girdle|shoulder girdle
+Appendicular skeleton
+Axial skeleton
+Skeleton
+Neurocranium
+Facial bones
+Sacral vertebrae
+Coccygeal vertebrae
+Gluteus maximus
+Pectoralis major
+Traps
+Delts
+Quads
+Hamstrings
+Calves
+Forearm flexors
+Forearm extensors
+Wrist flexors
+Hip adductors
+Teres
+Triceps brachii
+Fibularis longus
+Adductor magnus
+Vastus intermedius
+Frontalis
+Occipitalis
+Orbicularis
+Rhomboid minor
+Pectoralis minor muscle
+Extensor carpi radialis brevis
+Flexor pollicis brevis
+Thenar muscles
+Hypothenar muscles
+Abductor digiti minimi
+Endocardium
+Epicardium
+Aortic valve
+Pulmonary valve
+Septum of heart|interventricular septum
+Coronary arteries
+Pulmonary artery
+Pulmonary veins
+Subclavian artery
+Brachial artery
+Radial artery
+Ulnar artery
+Iliac artery
+Renal artery
+Hepatic portal vein|portal vein
+Saphenous vein|great saphenous vein
+Cephalic vein
+Basilic vein
+Median cubital vein
+Hepatic artery
+Mesenteric artery
+Circle of Willis
+Coronary sinus
+Thoracic duct
+Bone tissue
+Cancellous bone|spongy bone
+Compact bone|cortical bone
+Periosteum
+Growth plate|epiphyseal plate
+Epiphysis
+Diaphysis
+Pons
+Midbrain
+Forebrain
+Hindbrain
+Frontal lobe
+Parietal lobe
+Temporal lobe
+Occipital lobe
+Prefrontal cortex
+Motor cortex
+Visual cortex
+Auditory cortex
+Somatosensory cortex
+Basal ganglia
+Limbic system
+Ventricles of the brain
+Choroid plexus
+Meninges
+Dura mater
+Arachnoid mater
+Pia mater
+Gray matter|grey matter
+White matter
+Olfactory bulb
+Pituitary
+Adrenal cortex
+Adrenal medulla
+Gonads
+Gastric mucosa
+Villi
+Microvilli
+Crypts of Lieberkuhn
+Ileocecal valve
+Pyloric sphincter
+Cardiac sphincter
+Fundus
+Antrum
+Rugae
+Liver lobes
+Gallbladder duct|cystic duct
+Pancreatic duct
+Renal cortex
+Renal medulla
+Renal pelvis
+Bowmans capsule|bowman's capsule
+Collecting duct
+Detrusor muscle
+Lung lobes
+Pleural cavity
+Nasal cavity
+Sinus|sinuses
+Nostrils
+Adam's apple|adams apple
+Pancreas islets
+Exocrine pancreas
+Pupil
+Sclera
+Conjunctiva
+Choroid
+Ciliary body
+Macula
+Fovea
+Optic disc|blind spot
+Eyelid
+Eyelashes
+Eyebrows
+Ear canal
+Eustachian tube
+Vestibule
+Ossicle bones
+Organ of Corti
+Olfactory epithelium
+Nasal hair
+Cuticle
+Hair follicle|hair follicles
+Hypodermis|subcutaneous fat
+Fat|adipose tissue
+Brown fat
+Navel|belly button|umbilicus
+Umbilical cord
+Amniotic sac
+Spinal nerves
+Cranial nerves
+Femoral nerve
+Ulnar nerve
+Radial nerve
+Median nerve
+Phrenic nerve
+Trigeminal nerve
+Facial nerve
+Olfactory nerve
+Brachial plexus
+Sympathetic nervous system
+Enteric nervous system
+Plantar fascia
+IT band|iliotibial band
+Patellar tendon
+Rotator cuff tendon
+MCL|medial collateral ligament
+PCL|posterior cruciate ligament
+LCL|lateral collateral ligament
+Ulnar collateral ligament|ucl
+Labrum
+Knee joint
+Hip joint
+Shoulder joint
+Elbow joint
+TMJ|temporomandibular joint
+Premolars
+Baby teeth
+Enamel
+Dentin
+Tooth pulp
+Tooth root
+Frenulum
+Knuckles
+First rib
+Twelfth rib
+Vertebral arch
+Lamina
+Pedicle
+Vertebral body
+Spinal canal
+Sacral foramina
+Coronoid process
+Condylar process
+Ramus of mandible
+Mental protuberance|chin bone
+Alveolar process
+Infraorbital foramen
+Supraorbital ridge|brow ridge
+External occipital protuberance
+Petrous bone|petrous part of temporal bone
+Cribriform plate
+Crista galli
+Pterygoid process
+Greater wing of sphenoid
+Inferior concha
+Coracoid
+Spine of scapula
+Supraglenoid tubercle
+Greater tubercle
+Lesser tubercle
+Surgical neck of humerus
+Radial tuberosity
+Ulnar notch
+Hook of hamate
+Anatomical snuffbox
+Linea alba
+Inguinal ligament
+Rectus sheath
+Abdominal muscles
+Leg muscles
+Arm muscles
+Hand muscles
+Foot muscles
+# (merged into tongue muscle)
+Lumbrical muscles of the foot
+Lumbrical muscles of the hand
+Interossei of the foot
+Paraspinal muscles
+Deep neck flexors
+Suboccipital muscles
+Pubococcygeus
+Iliococcygeus
+Puborectalis
+Diaphragm muscle
+Accessory muscles
+Hip rotators
+Deep six hip rotators
+Teres major muscle
+Brachioradialis muscle
+Anterior deltoid
+Lateral deltoid
+Posterior deltoid
+Upper trapezius
+Lower trapezius
+Serratus
+Hip flexor muscles
+Rectus femoris muscle
+Ciliary muscles
+Tensor tympani muscle
+Superior colliculus
+Inferior colliculus
+Tectum
+Tegmentum
+Cerebral aqueduct
+Fourth ventricle
+Third ventricle
+Lateral ventricles
+Septum pellucidum
+Precentral gyrus
+Postcentral gyrus
+Central sulcus
+Lateral sulcus|sylvian fissure
+Longitudinal fissure
+Entorhinal cortex
+Fusiform gyrus
+Angular gyrus
+Cerebellar vermis
+Red nucleus
+Subthalamic nucleus
+Reticular formation
+Dorsal root ganglion
+Cauda equina
+Conus medullaris
+Filum terminale
+Pudendal nerve
+Tibial nerve
+Common fibular nerve|peroneal nerve
+Axillary nerve
+Musculocutaneous nerve
+Hypoglossal nerve
+Glossopharyngeal nerve
+Accessory nerve
+Abducens nerve
+Trochlear nerve
+Oculomotor nerve
+Vestibulocochlear nerve|auditory nerve
+Solar plexus|celiac plexus
+Chordae tendineae
+Papillary muscles
+Trabeculae carneae
+Bicuspid valve
+Semilunar valves
+Aortic arch
+Abdominal aorta
+Thoracic aorta
+Brachiocephalic artery
+Vertebral artery
+Basilar artery
+Temporal artery
+Facial artery
+Celiac trunk
+Splenic artery
+Gastric artery
+Popliteal artery
+Dorsalis pedis artery
+Posterior tibial artery
+Axillary artery
+Femoral vein
+Popliteal vein
+Renal vein
+Azygos vein
+Splenic vein
+Lymphatic duct
+Tonsils palatine|palatine tonsils
+Lingual tonsil
+Pharyngeal tonsil
+Hepatic duct
+Liver lobule
+Gastric pits
+Brunner's glands|brunners glands
+Lacteals
+Haustra
+Taeniae coli
+Mesocolon
+Greater omentum
+Lesser omentum
+Retroperitoneum
+Renal capsule
+Renal pyramids
+Calyx
+Trigone
+Carina
+Bronchial tree
+Glottis
+Vestibular folds|false vocal cords
+Laryngopharynx
+Nasopharynx
+Oropharynx
+Tympanic cavity
+Mastoid air cells
+Round window
+Oval window
+Utricle
+Saccule
+Cochlear nerve
+Lens capsule
+Zonules
+Rods and cones|rods|cones
+Optic chiasm
+Lacrimal sac
+Nasolacrimal duct
+Meibomian glands
+Apocrine glands
+Eccrine glands
+Ceruminous glands
+Mucous membranes
+Epithelium
+Endothelium
+Mesothelium
+Connective tissue
+Hair shaft
+Nail bed
+Nail plate
+Hip socket
+Shoulder socket
 
 [drop]
 # The same bone or muscle the hand-written list already has (now a spelling, see [add]).

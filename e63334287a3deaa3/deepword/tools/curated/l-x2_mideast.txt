@@ -44,3 +44,765 @@ Saltah
 Jachnun
 Musakhan
 Trahana
+
+[add]
+Gyros
+Pita bread|pitta
+Doner kebab
+Shish kebab
+Kofte
+Lamb kofta
+Chicken shawarma
+Beef shawarma
+Falafel wrap
+Hummus bi tahini
+Hummus with meat|hummus lahme
+Fatteh
+Fatteh hummus
+Shish barak
+Kibbeh nayyeh
+Baked kibbeh|kibbeh bil sanieh
+Fried kibbeh
+Kibbeh labanieh
+Yalanji
+Stuffed grape leaves
+Stuffed vine leaves
+Dolmades
+Sarma
+Yaprak sarma
+Lahana sarmasi
+Biber dolmasi
+Karniyarik
+Patlican kebabi
+Hunkar begendi
+Testi kebab
+Tandir kebab
+Beyti kebab
+Urfa kebab
+Cag kebab
+Tavuk sis
+Kuzu tandir
+Kuzu sis
+Cop sis
+Kokorec
+Midye dolma
+Balik ekmek
+Hamsi tava
+Tantuni
+Kumpir
+Islak burger
+Cig kofte
+Icli kofte
+Mercimek koftesi
+Kisir
+Piyaz
+Coban salatasi
+Ezme
+Acili ezme
+Haydari
+Cacik
+Patlican salatasi
+Sakizli muhallebi
+Sutlac
+Kazandibi
+Tavuk gogsu
+Asure|noah's pudding
+Revani
+Sekerpare
+Tulumba
+Lokma
+Kadayif
+Tel kadayif
+Kunefe cheese
+Katmer
+Baklava with pistachios
+Fistikli baklava
+Sobiyet
+Sarigi burma
+Cezerye
+Pismaniye
+Lokum
+Helva
+Tahin helva
+Irmik helvasi
+Un helvasi
+Gullac
+Ayva tatlisi
+Kabak tatlisi
+Kaymak
+Bal kaymak
+Turkish breakfast|kahvalti
+Sucuklu yumurta
+Pogaca
+Acma
+Gozleme with spinach
+Su boregi
+Sigara boregi
+Kol boregi
+Pastirma
+Lahmajoun
+Etli ekmek
+Karadeniz pidesi
+Kiymali pide
+Kasarli pide
+Mantı|turkish dumplings
+Tarhana corbasi
+Ezogelin corbasi
+Yayla corbasi
+Iskembe corbasi
+Kelle paca
+Domates corbasi
+Tavuk suyu corbasi
+Turkish tea|cay
+Sahlep
+Boza drink
+Sira
+Salgam suyu
+Turkish pilaf|pilav
+Bulgur pilavi
+Ic pilav
+Perde pilavi
+Etli nohut
+Kuru fasulye
+Taze fasulye
+Zeytinyagli enginar
+Imam bayildi eggplant
+Turlu
+Musakka
+Turkish moussaka
+Kaygana
+Kavurma
+Dondurma ice cream|maras dondurmasi
+Kaymakli dondurma
+Turkish bagel
+Turkish pizza
+Turkish ravioli
+Gyro pita
+Pork souvlaki
+Chicken souvlaki
+Kalamaki
+Kontosouvli
+Kokoretsi
+Paidakia|lamb chops
+Arni kleftiko
+Arni psito|roast lamb
+Giouvetsi
+Youvetsi
+Kritharaki
+Orzo
+Hilopites
+Makaronia tou fournou
+Spetsofai
+Fasolada
+Revithada
+Fakes|lentil soup
+Magiritsa
+Psarosoupa
+Kakavia
+Trahanas
+Gigantes|gigantes plaki
+Fasolakia
+Bamies
+Melitzanosalata
+Kolokithokeftedes
+Domatokeftedes
+Revithokeftedes
+Tirokroketes
+Spanakorizo rice
+Lahanorizo
+Prassorizo
+Dolmadakia
+Yemista
+Papoutsakia
+Briam vegetables
+Horta
+Vlita
+Dakos
+Kalitsounia
+Hortopita
+Kolokithopita
+Prasopita
+Kreatopita
+Kotopita
+Bougatsa with cream
+Galaktoboureko custard
+Loukoumades with honey
+Diples
+Kourabiedes cookies
+Melomakarona cookies
+Koulourakia
+Tsoureki
+Vasilopita
+Christopsomo
+Lagana
+Paximadia
+Pasteli
+Halvas
+Rizogalo
+Kataifi
+Ekmek kataifi
+Portokalopita
+Karidopita
+Revani cake
+Baklavas
+Bougatsa
+Loukoumi
+Spoon sweets|glyko tou koutaliou
+Mastiha
+Greek coffee
+Frappe
+Freddo espresso
+Tsipouro
+Metaxa
+Souma
+Kefalotyri
+Graviera
+Kasseri
+Mizithra
+Manouri
+Anthotyros
+Kefalograviera
+Feta cheese
+Halloumi cheese
+Ladotyri
+Saganaki cheese
+Gyro meat
+Loukaniko
+Apaki
+Sfakianopita
+Siglino
+Stifado beef
+Kokkinisto
+Pastitsada
+Sofrito
+Bourdeto
+Moussaka with potatoes
+Pastitsio pasta
+Souvlaki pita
+Avgolemono soup
+Kotosoupa
+Kotopoulo lemonato
+Garides saganaki
+Htapodi|grilled octopus
+Kalamarakia|fried calamari
+Gavros
+Marides
+Bakaliaros skordalia
+Sardeles
+Lavraki
+Tsipoura
+Taramosalata
+Fava santorini
+Santorini tomatoes
+Kapnista
+Pikilia
+Mezedes|meze
+Ouzomezedes
+Tzatziki sauce
+Horiatiki salata
+Cretan salad
+Lahanosalata
+Patatosalata
+Marouli salata
+Greek fries
+Greek lemon potatoes|patates lemonates
+Greek chicken
+Greek meatballs
+Greek pizza
+Greek honey
+Thyme honey
+Greek olive oil
+Kalamata olives
+Greek frozen yogurt
+Labneh balls
+Labneh with zaatar
+Shanklish
+Akkawi
+Nabulsi cheese
+Jibneh
+Jameed
+Kishk
+Majdouleh
+Halloumi grilled
+Manakish zaatar
+Manakish jibneh
+Lahm bi ajeen
+Fatayer sabanekh
+Sfeeha
+Kaak
+Ka'ak al quds
+Markook bread|saj bread
+Taboon bread
+Khubz|arabic bread
+Lavash
+Sangak
+Taftoon
+Nan-e barbari
+Bazlama
+Ekmek
+Simit bread
+Pide bread
+Pita chips
+Fattoush salad
+Tabbouleh salad
+Rocca salad
+Batata harra potatoes
+Moutabal|mutabbal
+Baba ghanouj
+Hummus beiruti
+Musabaha
+Foul mudammas
+Falafel sandwich
+Taameya
+Sabich sandwich
+Shawarma wrap
+Arayes kofta
+Kofta kebab
+Kebab halabi
+Kebab hindi
+Kebab karaz|cherry kebab
+Shish tawook
+Shawarma plate
+Mixed grill
+Kafta|kefta
+Kafta bil saniyeh
+Kibbeh balls
+Siniyeh
+Mloukhieh
+Mulukhiyah
+Freekeh soup
+Shorbat adas|lentil soup
+Harira soup
+Jareesh
+Harees porridge
+Thareed
+Saleeg
+Mandi rice
+Kabsa rice
+Machboos rice
+Mathbi
+Madfoon
+Zurbian
+Haneeth
+Fahsa
+Bint al sahn
+Aseeda
+Masoub
+Mutabbaq
+Muttabaq
+Sambusa|sambousek
+Samboosa
+Luqaimat dumplings
+Balaleet
+Khanfaroosh
+Chebab
+Regag
+Machboos laham
+Margoog
+Thareed laham
+Quzi|ouzi
+Shuwa
+Kebab shami
+Kubba
+Kubba mosul
+Kubbat halab
+Dolma iraqi
+Tepsi baytinjan
+Timman bagilla
+Quzi rice
+Pacha
+Tashreeb
+Kahi
+Klecha
+Masgouf fish
+Iraqi kebab
+Samoon
+Bagila bil dihin
+Torshi pickles
+Makdous eggplant
+Muhammara dip
+Zaalouk
+Tektouka
+Shakshouka
+Ojja
+Lablabi
+Mloukhia
+Couscous royale
+Tajine
+Bastilla|b'stilla
+Rfissa
+Seffa
+Tanjia
+Mrouzia
+Kefta tagine
+Briouats
+Msemen
+Baghrir
+Harcha
+Chebakia
+Sellou
+Ghriba
+Makrout
+Kaab el ghazal|gazelle horns
+Moroccan mint tea|atay
+Fatteh makdous
+Musakhan chicken
+Maqluba rice
+Mansaf lamb
+Zarb
+Mujadara
+Mjaddara hamra
+Mudardara
+Rishta
+Kousa mahshi
+Malfouf mahshi
+Wara enab
+Yalangi
+Sheikh el mahshi
+Batinjan mahshi
+Fasolia
+Bamia
+Loubieh bi zeit
+Fasoulia bil lahme
+Bazella
+Yakhni
+Dawood basha
+Kafta with potatoes
+Samkeh harra
+Sayadieh
+Fish sayadiyeh
+Kibbet samak
+Shrimp mandi
+Kuku sabzi
+Kuku sibzamini
+Kookoo
+Mirza ghasemi
+Kashke bademjan
+Borani
+Borani esfenaj
+Mast o musir
+Salad shirazi
+Kalam polo
+Baghali polo
+Albaloo polo
+Shirin polo
+Adas polo
+Loobia polo
+Tahchin
+Sabzi polo
+Javaher polo
+Morasa polo
+Estamboli polo
+Chelow
+Polow
+Kabab koobideh
+Kabab barg
+Jujeh kabab
+Kabab soltani
+Chenjeh
+Bakhtiari kebab
+Kabab torsh
+Shishlik
+Gheymeh
+Khoresh bademjan
+Khoresh karafs
+Khoresh gheimeh
+Khoresh fesenjan
+Khoresh bamieh
+Khoresh beh
+Khoresh alu
+Abgoosht
+Ash e anar
+Ash e jow
+Kaleh pacheh
+Haleem|halim
+Sholezard
+Bastani|persian ice cream
+Bastani sonnati
+Paloodeh
+Gaz
+Sohan
+Baghlava
+Zoolbia
+Bamieh sweet
+Nan nokhodchi
+Koloocheh
+Shirini
+Gosh e fil
+Sharbat
+Sekanjabin
+Chai|persian tea
+Doogh drink
+Sabzi khordan
+Torshi liteh
+Nan-e taftoon
+Lavash bread
+Sangak bread
+Persian rice
+Tahdig rice
+Zereshk
+Saffron rice
+Shirazi salad
+Israeli couscous|ptitim
+Jerusalem bagel
+Bourekas pastry
+Shakshuka eggs
+Sabich pita
+Falafel pita
+Jerusalem mixed grill|meorav yerushalmi
+Shawarma laffa
+Laffa
+Kubbeh soup
+Kubbeh hamusta
+Sambusak
+Malabi
+Sahlab
+Rugelach
+Hamantaschen
+Sufganiyot
+Babka cake
+Cholent
+Hamin
+Jachnun pastry
+Kubaneh
+Lachuch
+Skhug
+Amba sauce
+Tahini sauce
+Silan|date syrup
+Halva bar
+Bamba
+Shkedei marak
+Israeli breakfast
+Matzo
+Matzah brei
+Charoset
+Bourekas cheese
+Ziva
+Mafroum
+Chraime
+Shakshouka verde
+Pashtida
+Burekas
+Hummus masabacha
+Shawarma pita
+Lamb kebab
+Kebab koubideh
+Turkish kebab
+Adana
+Iskender
+Hummus plate
+Mezze platter
+Falafel balls
+Pita pocket
+Baba ghanoush dip
+Lebanese garlic sauce
+Tahini dip
+Zaatar bread
+Zaatar manakish
+Lebanese pizza
+Knafeh|kanafeh|kunafa
+Knafeh nabulsieh
+Atayef
+Maamoul cookies
+Mafroukeh
+Mouhalabieh|muhallebi
+Layali lubnan
+Halawet el jibn
+Ashta
+Namoura
+Basbousa cake
+Harissa cake
+Meghli
+Sfouf
+Awamat
+Zalabia
+Barazek
+Ghraybeh
+Kaak bi haleeb
+Karabij
+Booza|arabic ice cream
+Mamoul
+Qahwa|arabic coffee
+Gahwa
+Karak tea
+Jallab drink
+Tamarind juice|tamar hindi
+Erk sous|licorice juice
+Qamar al din
+Sobia
+Sahlab drink
+Ayran drink
+Laban ayran
+Rose water
+Orange blossom water
+Pistachios
+Halawa
+Date cookies
+Medjool dates
+Stuffed dates
+Mahalabia
+Umm ali pudding
+Om ali
+Koshary
+Feteer meshaltet
+Hawawshi
+Mahshi kousa
+Molokhia soup
+Fattah
+Roz bel laban
+Fiteer
+Ful sandwich
+Eggah
+Bamya
+Shorbet ads
+Macarona bechamel
+Kofta egyptian
+Feseekh
+Sayadeya
+Kunafa egyptian
+Basbousa egyptian
+Aish baladi
+Aish shamsi
+Dukkah
+Ta'ameya sandwich
+Besarah|bissara
+Mesh
+Gibna beida
+Rumi cheese
+Tamiya
+Zabadi
+Sugarcane juice|asab
+Karkade|hibiscus tea
+Sudanese ful
+Kisra
+Mulah
+Gurasa
+Shaiyah
+Agashe
+Salata aswad
+Yemeni saltah
+Fahsa stew
+Bint al sahn cake
+Malawah
+Lahoh bread
+Zahawiq
+Shafut
+Mandi chicken
+Haneeth lamb
+Kabsa chicken
+Saudi kabsa
+Jareesh porridge
+Mutabbag
+Hininy
+Areeka
+Masoub banana
+Ghuraiba
+Ma'amoul madd
+Kunafa with cream
+Dibs
+Rubb
+Tamr|dates
+Khalas dates
+Sukkari dates
+Ajwa dates
+Sumac onions
+Pickled turnips
+Pickled cucumbers arabic
+Shatta
+Daqqus
+Bzar
+Baharat
+Advieh
+Zaatar spice
+Dukkah spice
+Za'atar
+Seven spice
+Aleppo pepper
+Urfa biber
+Pul biber
+Isot
+Tarhana soup
+Yogurt soup
+Red lentil soup
+Bulgur salad
+Eetch
+Armenian lahmajun
+Khorovats
+Ghapama
+Harissa armenian
+Manti armenian
+Lavash armenian
+Basturma
+Sujukh
+Choreg
+Gata
+Nazook
+Anoushabour
+Topik
+Ishli kufta
+Khash
+Tolma
+Dolmeh barg
+Dolmeh felfel
+Kufteh tabrizi
+Turkish delight rose
+Rose lokum
+Turkish coffee with cardamom
+Arabic coffee with cardamom
+Mint lemonade|limonana
+Kebabs
+Pita gyro
+Gyro sandwich
+Greek gyro
+Turkish gyro
+Lamb gyro
+Chicken gyro
+Pork gyro
+Shawarma sandwich
+Falafel plate
+Kofta plate
+Lamb chops greek
+Greek roast chicken
+Greek lemon chicken
+Greek yogurt honey
+Yogurt with honey
+Baklava rolls
+Bird's nest baklava
+Chocolate baklava
+Walnut baklava
+Pistachio baklava
+Kadaif
+Fig jam
+Quince jam
+Sour cherry jam
+Rose jam
+Grape molasses|pekmez
+Carob molasses
+Tahini with molasses|tahin pekmez
+Pomegranate seeds
+Pomegranate juice
+Apricot leather|qamardeen
+Antep pistachio
+Roasted chickpeas|leblebi
+Lentil kofte
+Tabouli
+Taboule
+Fatoosh
+Felafel
+Shwarma
+Schwarma
+Babaganoush
+Hommus
+Humus
+Tahina
+Tehina
+Labne
+Kibbe
+Kubbe
+Dolmas
+Souvlakia
+Gyro wrap
+Spanakopita triangles
+Tiropitakia
+Moussaka greek

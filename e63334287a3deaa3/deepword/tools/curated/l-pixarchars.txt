@@ -474,6 +474,110 @@ Lou
 Purl
 Kitbull
 Luxo Sr.|luxo sr
+# More Pixar characters: A Bug's Life, Monsters Inc and Monsters at Work, the supers of the Incredibles, the racers and spies of Cars 2 and 3, WALL-E's robots and humans, Up, Inside Out 2, The Good Dinosaur, Coco, Onward, Soul, Luca, Turning Red, Elemental and the shorts.
+Harry the mosquito|harry
+The Blueberries|blueberries
+Jerry Slugworth
+Waxford
+Duncan P Anderson|duncan
+Roze
+Millie Robbins
+Carrie Williams
+Naomi Jackson
+Barracuda
+Dynaguy
+Splashdown
+Metaman
+Everseer
+Universal Man
+Psycwave
+Blazestone
+Hypershock
+Downburst
+Apogee
+Gamma Jack
+Macroburst
+Plasmabolt
+Phylange
+Bernie Kropp
+Mrs Hogenson
+Chad Brentley
+Ambassador Selick
+Al Oft
+Kori Turbowitz
+Tony Trihull
+Leland Turbo
+Vladimir Trunkov
+Victor Hugo
+J Curby Gremlin
+Tubbs Pacer
+Petrov Trunkov
+Danny Swervez
+Chase Racelott
+Brick Yardley
+Dr Damage
+Arvy
+Maddy McGear
+Prince Wheeliam
+Mel Dorado
+Fred
+Not Chuck
+Talon Labarthe
+Francois
+John
+Mary
+PR T|pr-t
+VN GO|vn-go
+Wall A
+Epsilon
+Omega
+Peg
+Bree
+Grace
+Pervis
+Lurleane
+Bubbha
+Earl
+Downpour
+Coldfront
+Frostbite
+Rosa
+Abel
+Benny
+Officer Gore
+Grecklin
+Curley
+Paul
+Dez
+Connie
+Signora Marsigliese
+Concetta Aragosta
+Pinuccia Aragosta
+Tommaso
+Mr Fong
+Auntie Ping
+Auntie Chen
+Auntie Helen
+Auntie Lily
+Alan Ripple
+Harold Ripple
+Lake Ripple
+Lumpy
+Bass
+Treble
+Tippy
+Stu
+Gus
+Peck
+Day
+Night
+Bambino
+Sanjay
+Greg
+Nona
+Dave
+Billy the baby
+Construction Foreman Tom
 
 [drop]
 # The same character twice under a longer name: the longer name is now a spelling of the short one (see [add]).

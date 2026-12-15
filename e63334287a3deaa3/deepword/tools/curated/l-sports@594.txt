@@ -48,5 +48,28 @@ amputee football
 calcio storico
 table football
 powerchair football
+beach handball
+gaelic handball
+underwater hockey
+canoe polo
+horseball
+sledge hockey
+Ball Hockey
+Dek Hockey
+Inline Hockey
+Pond Hockey
+Roller Soccer
+Unicycle Hockey
+Underwater Football
+Inner Tube Water Polo
+Snow Football
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Bandy Rink
+Drone Soccer
+Deaf Football
+Wheelchair Handball
+Electric Wheelchair Hockey
 
 [drop]

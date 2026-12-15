@@ -44,3 +44,737 @@ Mangelwurzel
 Ulluco
 Henequen
 Einkorn
+
+[add]
+# plural spellings that belong to the singular answer
+chili|chilies
+Gala apples
+Granny Smith apples
+Honeycrisp apples
+Fuji apples
+Braeburn apples
+Bramley apples
+Cox apples
+Golden Delicious apples
+Red Delicious apples
+Pink Lady apples
+Bartlett pears|williams pears
+Conference pears
+Bosc pears
+Anjou pears
+Nashi pears|asian pears
+Hass avocados
+Medjool dates
+Deglet Noor dates
+Kent mangoes
+Alphonso mangoes
+Bing cherries
+Rainier cherries
+Concord grapes
+Thompson seedless grapes
+Chardonnay grapes
+Cabernet Sauvignon grapes
+Pinot Noir grapes
+Merlot grapes
+Sauvignon Blanc grapes
+Riesling grapes
+Shiraz grapes|syrah grapes
+Tempranillo grapes
+Sangiovese grapes
+Malbec grapes
+Zinfandel grapes
+Grenache grapes
+Elstar apples
+Jazz apples
+Envy apples
+Cosmic Crisp apples
+Jonagold apples
+McIntosh apples
+Sweet potatoes Beauregard|beauregard
+Charlotte potatoes
+Desiree potatoes
+Kennebec potatoes
+Fingerling potatoes
+Purple potatoes
+Jersey Royals
+Chantenay carrots
+Nantes carrots
+Purple carrots
+Vidalia onions
+Walla Walla onions
+Spanish onions
+Pearl onions
+Roma tomatoes
+San Marzano tomatoes
+Brandywine tomatoes
+Hatch chiles
+Padron peppers
+Shishito peppers
+Pimientos
+Ghost peppers
+Scotch bonnets
+Bird's eye chillies
+Kashmiri chillies
+Ancho chiles
+Serrano peppers
+Banana peppers
+Calabrian chillies
+Turkey wheat|turkey red wheat
+Red Fife wheat
+Marquis wheat
+Japonica rice
+Indica rice
+Carnaroli rice
+Bomba rice
+Calrose rice
+Koshihikari
+Sushi rice
+Glutinous corn
+Blue corn
+Flint corn
+Dent corn
+Flour corn
+Ornamental corn|indian corn
+Baby corn
+Hominy corn
+Feed wheat
+Bread wheat
+Hard winter wheat
+Soft white wheat
+Malting wheat
+Oat groats
+Hull-less oats
+Spring barley
+Winter barley
+Two row barley
+Six row barley
+Green gram
+Red gram|toor dal
+Bengal gram
+Masoor
+Moong
+Chana
+Rajma beans
+Lobia
+Methi
+Ajwain
+Asafoetida
+Kalonji
+Coconut palm
+Arecanut palm
+Cashew apple
+Sweet tamarind|tamarind
+Jamun
+Ber|indian jujube
+Jujube
+Bael
+Aonla|amla|indian gooseberry
+Kokum
+Karonda
+Phalsa
+Sitaphal
+Chikoo
+Barhi dates
+Ajwa dates
+Lemons Meyer|meyer lemons
+Eureka lemons
+Persian limes
+Mexican limes
+Sumo citrus|dekopon
+Minneola
+Ugli fruit
+Cara cara oranges
+Moro oranges
+Ponkan
+Kinnow
+Mosambi|sweet lime
+Etrog
+Buddhas hand
+Sudachi
+Kabosu
+Chinotto
+Rangpur lime
+Plantain bananas
+Red bananas
+Lady finger bananas
+Burro bananas
+Manzano bananas
+Gros Michel
+Smooth Cayenne pineapple
+MD2 pineapple
+Hawaiian papaya
+Solo papaya
+Ataulfo mangoes
+Tommy Atkins mangoes
+Keitt mangoes
+Kesar mangoes
+Carabao mangoes
+Hachiya persimmons
+Fuyu persimmons
+Mission figs
+Brown Turkey figs
+Kalamata olives
+Manzanilla olives
+Arbequina olives
+Picual olives
+Castelvetrano olives
+Nonpareil almonds
+Chandler walnuts
+Kerman pistachios
+Filberts
+Black walnuts
+Butternuts
+Hickory nuts
+Pawpaws
+Elderflower
+Hibiscus flowers
+Moringa trees
+Baobab
+Marula
+Shea trees
+Argan
+Cassava roots
+Tapioca
+Sweet cassava
+Bitter cassava
+Water yam
+White yam
+Yellow yam
+Dasheen
+Eddo|eddoes
+Tannia
+Breadnut
+Ackee
+Callaloo
+Sorrel
+Pigeon peas gungo|gungo peas
+Christophene
+Cho cho
+Choy sum
+Gai lan|chinese broccoli
+Tatsoi
+Mizuna
+Komatsuna
+Shungiku|chrysanthemum greens
+Edamame
+Daikon radish
+Gobo
+Mitsuba
+Shiso
+Wasabi plants
+Sansho
+Yam bean
+Lotus seeds
+Chinese yam
+Taro root
+Water celery
+Malabar spinach
+New Zealand spinach
+Orach
+Good King Henry
+Lovage
+Dandelion greens
+Sweetcorn|sweet corn
+Popcorn
+Field corn
+Silage corn
+Winter wheat
+Spring wheat
+Hard red wheat
+Soft wheat
+Khorasan wheat|kamut
+Malting barley
+Feed barley
+Hulless barley
+Sorghum sudangrass
+Sweet sorghum
+Broomcorn
+Paddy rice
+Basmati rice
+Jasmine rice
+Arborio rice
+Brown rice
+Sticky rice|glutinous rice
+Black rice
+Red rice
+Upland rice
+Sunflower seeds
+Groundnuts
+Soya beans
+Kidney beans
+Pinto beans
+Navy beans
+Black beans
+Green beans
+French beans
+Runner beans
+Lima beans
+Butter beans
+Adzuki beans
+Snow peas
+Sugar snap peas
+Split peas
+Garbanzo beans
+Red lentils
+Green lentils
+Faba beans
+Bambara groundnut
+Winged bean
+Lablab
+Velvet bean
+Tepary bean
+Moth bean
+Urad dal|black gram
+Horse gram
+Grass pea
+Jack bean
+Sword bean
+Rice bean
+Guar bean
+Russet potatoes
+Red potatoes
+Yukon Gold
+Maris Piper
+King Edward potatoes
+New potatoes
+Seed potatoes
+Cocoyam
+Malanga
+# (merged into eddo)
+Konjac
+Jerusalem artichoke
+Salsify
+Scorzonera
+Celeriac
+Kohlrabi
+Daikon
+Horseradish
+Burdock
+Chinese cabbage|napa cabbage
+Bok choy|pak choi
+Red cabbage
+Savoy cabbage
+Collard greens
+Mustard greens
+Chard|swiss chard
+Rocket|arugula
+Iceberg lettuce
+Romaine
+Butterhead lettuce
+Radicchio
+Frisee
+Mache|lambs lettuce
+Pea shoots
+Bean sprouts
+Microgreens
+Sprouts
+Corn salad
+Purslane
+Amaranth greens
+Moringa
+Taro leaves
+Cassava leaves
+Sweet potato leaves
+Bitter leaf
+Ugu|fluted pumpkin
+Jute mallow
+Roselle|hibiscus
+Bitter melon|bitter gourd
+Bottle gourd
+Ash gourd|winter melon
+Snake gourd
+Ridge gourd
+Sponge gourd
+Luffa
+Chayote
+Tinda
+Ivy gourd
+Pointed gourd
+Drumstick
+Butternut squash
+Acorn squash
+Spaghetti squash
+Hubbard squash
+Kabocha
+Delicata squash
+Courgettes
+Marrows
+Patty pan squash
+Gherkins
+Pickling cucumbers
+Honeydew
+Galia melon
+Casaba melon
+Muskmelon
+Bell peppers
+Chilli peppers|chili peppers
+Jalapenos
+Habaneros
+Cayenne peppers
+Paprika peppers
+Tabasco peppers
+Poblanos
+Aubergines
+Tomatillos
+Cherry tomatoes
+Plum tomatoes
+Beefsteak tomatoes
+Processing tomatoes
+Heirloom tomatoes
+Sweet onions
+Red onions
+Shallots
+Spring onions|scallions|green onions
+Chives
+Elephant garlic
+Fennel
+Rhubarb
+Artichoke hearts
+Cardoons
+Sea kale
+Samphire
+Water spinach|kangkong
+Lotus
+Water caltrop
+Arrowhead
+Chinese artichoke
+Bamboo shoots
+Hearts of palm
+Palm hearts
+Cider apples
+Crab apples
+Quinces
+Medlars
+Nectarines
+Sour cherries
+Sweet cherries
+Damsons
+Greengages
+Prunes
+Mirabelles
+Persimmons
+Loquats
+Lychees
+Longans
+Rambutans
+Mangosteens
+Durians
+Jackfruit
+Starfruit|carambola
+Guavas
+Passion fruit
+Dragon fruit|pitaya
+Soursop
+Custard apple
+Cherimoya
+Sugar apple
+Sapodilla
+Mamey
+Jabuticaba
+Acerola
+Acai
+Camu camu
+Cupuacu
+Feijoa
+Tamarillo
+Pepino
+Naranjilla
+Physalis|cape gooseberry
+Gooseberries
+Redcurrants
+Whitecurrants
+Jostaberries
+Boysenberries
+Loganberries
+Tayberries
+Blackberries
+Marionberries
+Elderberries
+Aronia|chokeberries
+Haskap|honeyberries
+Lingonberries
+Huckleberries
+Sea buckthorn
+Goji berries|wolfberries
+Mulberries
+Saskatoon berries
+Juneberries
+Kiwiberries
+Table grapes
+Raisin grapes
+Muscadine
+Mandarins
+Tangerines
+Clementines
+Satsumas
+Kumquats
+Pomelos
+Yuzu
+Bergamot
+Citrons
+Blood oranges
+Navel oranges
+Valencia oranges
+Seville oranges
+Tangelos
+Calamansi
+Key limes
+Kaffir lime|makrut lime
+Finger limes
+Cavendish bananas
+Cooking bananas
+Ensete
+Papayas
+Coconuts
+Date palms
+Macadamia nuts
+Brazil nuts
+Pine nuts
+Chestnuts
+Sweet chestnuts
+Pili nuts
+Kola nuts
+Betel nuts|areca nuts
+Shea nuts|shea
+Tiger nuts|chufa
+Tree nuts
+Oil palm fruit
+Palm kernels
+Jojoba
+Castor beans|castor oil plant
+Tung
+Jatropha
+Camelina
+Crambe
+Niger seed
+Perilla
+Chia
+Hemp seed
+Poppy seeds
+Nigella|black cumin
+Cumin
+Coriander
+Fennel seeds
+Anise
+Star anise
+Caraway
+Dill
+Fenugreek
+Celery seed
+Mustard seed
+White pepper
+Long pepper
+Pink peppercorns
+Allspice
+Mace
+Cassia
+Bay leaves
+Curry leaves
+Lemongrass
+Galangal
+Annatto
+Sumac
+Chillies
+Paprika
+Capsicum
+Sichuan pepper
+Grains of paradise
+Basil
+Oregano
+Thyme
+Rosemary
+Sage
+Parsley
+Tarragon
+Marjoram
+Chamomile
+Peppermint
+Spearmint
+Lemon balm
+Echinacea
+Ginseng
+Goldenseal
+Valerian
+St Johns wort
+Licorice|liquorice
+Mate|yerba mate
+Guarana
+Rooibos
+Kava
+Khat
+Coca
+Coffee beans
+Arabica
+Robusta
+Tea leaves
+Maple syrup
+Blue agave
+Flaxseed
+Fibre flax|fiber flax
+Industrial hemp
+Cotton bolls
+Pima cotton
+Egyptian cotton
+Upland cotton
+Kapok fibre
+Piassava
+Raffia
+Esparto
+Nettle fibre|nettles
+Mulberry trees
+Bamboo canes
+Rattan
+Reeds
+Thatch reed
+Osiers
+Wicker willow
+Cork oak
+Timber
+Pine trees
+Eucalyptus
+Poplar
+Teak
+Acacia
+Paulownia
+Rubber trees
+Maple
+Christmas tree farms
+Sod|turf|turfgrass
+Grass seed
+Hay crops
+Silage
+Haylage
+Red clover
+White clover
+Crimson clover
+Sweet clover
+Sainfoin
+Birdsfoot trefoil
+Fescue
+Orchardgrass|cocksfoot
+Bermuda grass
+Bahiagrass
+Bluegrass
+Brome grass
+Sudangrass
+Napier grass|elephant grass
+Rhodes grass
+Kikuyu grass
+Guinea grass
+Pangola grass
+Teff grass
+Forage turnips
+Fodder kale
+Fodder radish
+Phacelia
+Cover crops
+Green manure
+Cereal rye
+Winter rye
+Field beans
+Daffodils
+Lilies
+Roses
+Carnations
+Chrysanthemums
+Gerberas
+Orchids
+Peonies
+Dahlias
+Gladioli
+Freesias
+Irises
+Hyacinths
+Ranunculus
+Anemones
+Snapdragons
+Sweet peas
+Lisianthus
+Alstroemeria
+Hydrangeas
+Marigolds
+Zinnias
+Cosmos
+Asters
+Statice
+Baby's breath|gypsophila
+Proteas
+Bedding plants
+Ornamental plants
+Nursery plants
+Houseplants
+Succulents
+Cacti
+Herbs
+Microherbs
+Truffles
+Shiitake
+Oyster mushrooms
+Button mushrooms
+Portobello
+Enoki
+Lions mane
+Spirulina
+Nori
+Wakame
+Duckweed
+Indigo dye
+Woad
+Madder
+Saffron crocus
+Henna
+Weld
+Safflower dye
+Dyer's greenweed
+Wormwood
+Lavandin
+Damask rose
+Jasmine
+Ylang ylang
+Vetiver
+Patchouli
+Citronella
+Tea tree
+Lemon verbena
+Sweet basil
+Holy basil|tulsi
+Aloe vera
+Neem
+Stevia leaf
+Monk fruit
+Yacon root
+Sugar palm
+Nipa palm
+Sago palm
+Peach palm
+Acai palm
+Babassu
+Carnauba
+Chia seeds
+Amaranth grain
+Kaniwa grain
+Hemp hearts
+Sorghum grain
+Pearl barley
+Black barley
+Emmer wheat|farro
+Einkorn wheat
+Spelt wheat
+Freekeh
+Bulgur wheat
+Grain
+Cereals
+Oilseeds
+Pulses
+Legumes
+Root vegetables
+Tubers
+Leafy greens
+Brassicas
+Berries
+Nuts
+Spices
+Fodder
+Vegetables
+Fruit
+Grapevines

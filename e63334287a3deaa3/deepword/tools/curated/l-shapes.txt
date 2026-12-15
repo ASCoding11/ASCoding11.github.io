@@ -349,6 +349,201 @@ Spherinder
 Cubinder
 Polytope
 Polychoron|4-polytope|4 polytope
+Undecagon
+Enneagon
+Tetragon
+Trapezium
+Oblong
+Maltese cross
+Celtic cross
+Latin cross
+Check mark|checkmark|tick
+Ring
+Doughnut|donut
+Lozenge
+Rhomb
+Rectangular prism
+Parallelepiped
+Rhombohedron
+Triangular pyramid
+Octagonal pyramid
+Heptagonal pyramid
+Decagonal pyramid
+Square bipyramid
+Octagonal bipyramid
+Heptagonal bipyramid
+Triangular antiprism
+Oblique cylinder
+Oblique cone
+Right circular cone
+Elliptic cone
+Elliptic cylinder
+Right circular cylinder
+Truncated square pyramid
+Pentagonal frustum
+Star of Lakshmi
+Rub el Hizb
+Seal of Solomon
+Nautical star
+Compass rose
+Pentacle
+Triacontahenagon
+Triacontatrigon
+Triacontapentagon
+Triacontaheptagon
+Triacontaoctagon
+Triacontaenneagon
+Tetracontahenagon
+Tetracontatrigon
+Tetracontatetragon
+Tetracontapentagon
+Pentacontadigon
+Dihectogon
+Trihectogon
+Ogee
+Ogive
+Lancet arch
+Leaf shape
+Petal
+Kidney shape
+Bean shape
+Fleur de lis
+Three quarter circle
+Square wave
+Sawtooth wave
+Triangle wave
+Lemniscate of Gerono
+Kampyle of Eudoxus
+Quadratrix
+Devil's curve|devils curve
+Bullet nose curve
+Cochleoid
+Trident curve
+Serpentine curve
+Fermat's spiral|fermats spiral
+Hyperbolic spiral
+Lituus
+Spiral of Theodorus
+Loxodrome
+Rhumb line
+Butterfly curve
+Heart curve
+Superformula
+Elliptic paraboloid
+Hyperboloid of one sheet
+Hyperboloid of two sheets
+Torus knot
+Figure eight knot
+Unknot
+Hopf link
+Solomon's knot|solomons knot
+Celtic knot
+Gosper curve
+T square fractal
+H tree
+Cesaro fractal
+Minkowski sausage
+Sierpinski arrowhead curve
+Moore curve
+Z order curve
+Hyperoctahedron
+Duoprism
+Clifford torus
+Hexeract
+Hepteract
+Octeract
+Equiangular triangle
+Golden gnomon
+Dart
+Root 2 rectangle
+Monomino
+T tetromino
+L tetromino
+S tetromino
+Z tetromino
+I tetromino
+O tetromino
+J tetromino
+Triamond
+Tetriamond
+Pentiamond
+Hexiamond
+Moniamond
+Dihex
+Trihex
+Tricube
+Tetracube
+Pentacube
+Soma cube
+Compound of five tetrahedra
+Compound of ten tetrahedra
+Compound of five cubes
+Compound of five octahedra
+Compound of three cubes
+Compound of cube and octahedron
+Compound of dodecahedron and icosahedron
+Echidnahedron
+Medial rhombic triacontahedron
+Great rhombic triacontahedron
+Medial deltoidal hexecontahedron
+Great deltoidal hexecontahedron
+Small hexagonal hexecontahedron
+Great pentagonal hexecontahedron
+Medial pentagonal hexecontahedron
+Small rhombidodecacron
+Great rhombidodecacron
+Medial disdyakis triacontahedron
+Great disdyakis triacontahedron
+Small hexacronic icositetrahedron
+Great hexacronic icositetrahedron
+Small rhombihexacron
+Great triakis octahedron
+Great triakis icosahedron
+Great pentakis dodecahedron
+Small stellapentakis dodecahedron
+Great stellapentakis dodecahedron
+Tetrahemihexacron
+Octahemioctacron
+Hexahemioctacron
+Small icosihemidodecacron
+Great icosihemidodecacron
+Small dodecahemicosacron
+Great dodecahemicosacron
+Small dodecahemidodecacron
+Great dodecahemidodecacron
+Medial icosacronic hexecontahedron
+Great icosacronic hexecontahedron
+Small icosacronic hexecontahedron
+Small dodecacronic hexecontahedron
+Great dodecacronic hexecontahedron
+Medial hexagonal hexecontahedron
+Small ditrigonal dodecacronic hexecontahedron
+Great ditrigonal dodecacronic hexecontahedron
+Medial triambic icosahedron
+Great dirhombicosidodecacron
+Great pentagrammic hexecontahedron
+Medial inverted pentagonal hexecontahedron
+Great inverted pentagonal hexecontahedron
+Great dodecicosacron
+Small dodecicosacron
+Great deltoidal icositetrahedron
+Great disdyakis dodecahedron
+Truncated rhombic dodecahedron
+Chamfered octahedron
+Chamfered tetrahedron
+Truncated rhombic triacontahedron
+Snub tetrahedron
+Hexakis octahedron
+Hexakis icosahedron
+Tetartoid
+Dyakis dodecahedron
+Diploid
+Schwarz P surface
+Scherk surface
+Hemicube
+Semi ellipse
+Quarter ellipse
+Curved line
 
 [drop]
 # Not shapes: a map grid system, 3D-modelling terms, labels for the whole subject, a graph-paper idea, a

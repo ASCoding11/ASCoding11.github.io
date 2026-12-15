@@ -83,6 +83,167 @@ pack ice
 [deep]
 
 [add]
+Syce
+Weiss
+Brice
+Bryce
+Glacier ice
+Glacial ice
+Frazil ice
+Pancake ice
+Brash ice
+Fast ice
+Drift ice
+Rime ice
+Clear ice
+Cubed ice
+Block ice
+Lake ice
+River ice
+Ground ice
+Hot ice
+Water ice
+Shelf ice
+Pond ice
+Slush ice
+Nugget ice
+Vanilla Ice
+Disney on Ice
+Break the ice
+Basmati rice
+Arborio rice
+Black rice
+Red rice
+Sushi rice
+Coconut rice
+Yellow rice
+Dirty rice
+Jollof rice
+Mexican rice
+Egg fried rice
+Long grain rice
+Short grain rice
+Sweet rice
+Glutinous rice
+Steamed rice
+Boiled rice
+Instant rice
+Minute rice
+Pilau rice
+Saffron rice
+Lemon rice
+Curd rice
+Ghee rice
+Jeera rice
+Forbidden rice
+Wehani rice
+Carolina rice
+Paddy rice
+Base price
+Unit price
+Share price
+Fair price
+High price
+Low price
+Best price
+Net price
+Street price
+Purchase price
+Selling price
+Opening price
+Closing price
+Reserve price
+Spot price
+Strike price
+Ticket price
+Gas price
+Fixed price
+Bargain price
+Discount price
+Special price
+Regular price
+Wholesale price
+Entry price
+Three blind mice
+Blind mice
+House mice
+White mice
+Computer mice
+Deer mice
+Harvest mice
+Spiny mice
+Fancy mice
+Wood mice
+Pet mice
+Lab mice
+Plant lice
+Bird lice
+Sea lice
+Fish lice
+Bark lice
+Whale lice
+Loaded dice
+Fuzzy dice
+Pair of dice
+Poker dice
+Lucky dice
+Mixed spice
+Sugar and spice
+Chai spice
+Apple pie spice
+Pickling spice
+Jerk spice
+Cajun spice
+Taco spice
+Old spice
+Cake slice
+Lemon slice
+Orange slice
+Apple slice
+Bacon slice
+Cheese slice
+Pie slice
+Vanilla slice
+Custard slice
+Bread slice
+Melon slice
+Lime slice
+Watermelon slice
+Miami Vice
+Bench vice
+Mobile device
+Smart device
+Plot device
+Literary device
+Medical device
+Storage device
+Input device
+Output device
+Rhetorical device
+Safety device
+Tracking device
+Listening device
+Handheld device
+Wearable device
+Legal advice
+Medical advice
+Good advice
+Bad advice
+Financial advice
+Sound advice
+Free advice
+Expert advice
+Tropical paradise
+Fools paradise|fool's paradise
+Bird of paradise
+Shoppers paradise
+Island paradise
+Self sacrifice
+Ultimate sacrifice
+Think twice
+Once or twice
+Gene splice
+Super precise
 # ---- more spellings
 de-ice|deice
 # ---- ice

@@ -510,6 +510,624 @@ domino sugar|domino sugar refinery|domino sugar factory
 pepsi-cola sign|pepsi sign
 staten island ferry|si ferry|staten island ferry terminal|whitehall terminal|st george terminal
 jefferson market library|jefferson market courthouse
+Bank of Manhattan Trust Building|40 Wall Street|Trump Building
+70 Pine Street|American International Building
+20 Exchange Place
+1 Wall Street
+Standard Oil Building
+Bowling Green Offices
+Battery Maritime Building
+St George Ferry Terminal
+Pier 57
+Pier 54
+Hudson River Park Pier 26
+Wavertree
+Ambrose lightship
+Titanic Memorial
+Seamen's Church Institute
+Charging Bull
+Trinity Church Cemetery
+Zuccotti Park
+Liberty Plaza
+One Liberty Plaza
+Two World Trade Center
+Three World Trade Center
+Four World Trade Center
+Seven World Trade Center
+Reflecting Absence
+Survivor Tree
+Liberty Park
+St Nicholas Greek Orthodox Church
+Perelman Performing Arts Center
+Rockefeller Park
+Museum of Jewish Heritage
+Skyscraper Museum
+Mmuseumm
+Police Plaza
+One Police Plaza
+NYPD headquarters
+Manhattan Criminal Courthouse|The Tombs
+New York County Courthouse
+Jacob Javits Federal Building
+Ted Weiss Federal Building
+Emigrant Industrial Savings Bank
+Potter Building
+Temple Court Building
+Pace University
+Brooklyn Bridge Tower
+City Hall Park
+City Hall subway station
+Chambers Street station
+Collect Pond Park
+Columbus Park
+Mahayana Buddhist Temple
+Chinatown Gate
+Church of the Transfiguration Chinatown
+Kimlau Memorial Arch
+Confucius statue
+Museum of Chinese in America
+Ferrara Bakery
+Umbertos Clam House
+Most Precious Blood Church
+Bowery Mission
+McSorley's Old Ale House
+Cooper Union Foundation Building
+Astor Place Cube|Alamo
+Wanamaker Building
+Union Square Park
+Zeckendorf Towers
+Metronome
+Con Edison Building
+Tammany Hall
+Gramercy Park
+National Arts Club
+The Players
+Stuyvesant Square
+St George's Church
+Stuyvesant Town
+Peter Cooper Village
+Theodore Roosevelt Birthplace
+Madison Square
+Met Life Clock Tower
+New York Life Insurance Building
+Appellate Division Courthouse
+Museum of Mathematics|MoMath
+Shake Shack Madison Square Park
+Eataly
+The Ritz Tower
+Manhattan Mall
+Gimbels
+Herald Square Building
+New Yorker Hotel sign
+Hotel Pennsylvania
+Madison Square Garden Theater
+James A Farley Building|Farley Post Office
+General Post Office
+The Shops at Hudson Yards
+10 Hudson Yards
+30 Hudson Yards
+Edge observation deck
+Spiral
+High Line Hotel
+General Theological Seminary
+Chelsea Piers sports complex
+IAC Building
+Chelsea Market building
+Nabisco factory
+Google building
+Starrett Lehigh
+London Terrace
+Little Island at Pier 55
+Gansevoort Market
+Standard Hotel
+Patchin Place
+Christopher Park
+Village Cigars
+Blue Note Jazz Club
+Cafe Reggio
+Caffe Reggio
+Minetta Tavern
+Washington Mews
+NYU
+New York University
+Judson Memorial Church
+Bobst Library
+Cherry Lane
+Electric Lady
+Village Vanguard jazz club
+Angelika Film Center
+Film Forum
+Singer Building
+St Patrick's Old Cathedral
+Little Singer Building
+Gunther Building
+Prada SoHo
+Children's Museum of the Arts
+New York City Fire Museum
+Drawing Center
+Tribeca Film Center
+Duane Park
+Washington Market Park
+Woolworth Tower Residences
+Western Union Building
+New York Telephone Building|Barclay Vesey Building
+100 Barclay
+Verizon Building
+Fulton Center
+Fulton Street station
+Corbin Building
+John Street Methodist Church
+George Washington statue
+New York Stock Exchange Building
+JP Morgan Building|23 Wall Street
+India House
+Stone Street
+Fraunces Tavern Museum
+Bowling Green Park
+Bowling Green Fence
+SeaGlass Carousel
+Castle Clinton National Monument
+Statue of Liberty Museum
+Governors Island The Hills
+Castle Williams
+Brooklyn Bridge Park Pier 1
+Empire Fulton Ferry
+Empire Stores
+Manhattan Bridge archway
+St Ann's Warehouse
+River Cafe
+Brooklyn Ice Cream Factory
+Grimaldi's
+Juliana's
+Brooklyn Historical Society
+Brooklyn Municipal Building
+Brooklyn Supreme Court
+Cadman Plaza
+Brooklyn War Memorial
+Atlantic Terminal
+Brooklyn Academy of Music Harvey Theater
+Fort Greene Park
+Prison Ship Martyrs Monument
+Pratt Institute
+Brooklyn Navy Yard Building 77
+Domino Sugar sign
+Brooklyn Brewery
+Smorgasburg
+McCarren Park
+McCarren Pool
+Bushwick Collective
+Greenpoint Terminal Market
+Newtown Creek Wastewater Treatment Plant
+Newtown Creek digester eggs
+Grand Army Plaza Arch
+Bailey Fountain
+Brooklyn Botanic Garden Cherry Esplanade
+Prospect Park Bandshell
+Prospect Park Lake
+Long Meadow
+Lefferts House
+Brooklyn Museum building
+Weeksville
+Green-Wood Cemetery gate
+Green-Wood Cemetery Gothic Gate
+Battle Hill
+Industry City
+Bush Terminal
+Brooklyn Army Terminal
+Owl's Head Park
+Shore Road Promenade
+Fort Hamilton
+Dyker Heights Christmas lights
+Luna Park Coney Island
+Thunderbolt
+Steeplechase Park
+Steeplechase Pier
+Parachute Jump tower
+New York Aquarium Coney Island
+Floyd Bennett Field hangars
+Jamaica Bay Wildlife Refuge
+Marine Park
+Kings Plaza
+Brooklyn Cruise Terminal
+Red Hook Grain Terminal
+Valentino Pier
+Gowanus Canal
+Carroll Street Bridge
+Old Stone House
+Brooklyn Children's Museum
+Ebbets Field Apartments
+Kings County Hospital
+Brooklyn College
+Long Island University
+Pfizer building
+Bushwick Inlet Park
+Astoria Park
+Hell Gate Bridge view
+Steinway and Sons factory
+Steinway Mansion
+Kaufman Astoria
+Museum of the Moving Image building
+Socrates Sculpture Park
+Noguchi Museum
+Isamu Noguchi Garden Museum
+Silvercup Studios sign
+Pepsi Cola sign Long Island City
+Hunters Point South Park
+Court Square
+Citigroup Building Long Island City|One Court Square
+Queensboro Plaza
+Queens Plaza
+Sunnyside Gardens
+Unisphere globe
+New York State Pavilion towers
+Queens Theatre
+Queens Botanical Garden
+Louis Armstrong Stadium
+Flushing Main Street
+Bowne Street Community Church
+Flushing Quaker Meeting House
+Kingsland Homestead
+Hindu Temple Society of North America
+Queens County Farm Museum
+Fort Totten
+Alley Pond Park
+Alley Pond Giant
+Forest Park Carousel
+Forest Park
+Aqueduct Racetrack
+Belmont Park
+JFK Terminal 4
+Jacob Riis Park
+Rockaway Beach
+Breezy Point
+Fort Tilden batteries
+Jamaica Center
+King Manor
+Jamaica Performing Arts Center
+Creedmoor
+Rikers Island
+North Brother Island
+Hart Island
+Randalls Island
+Icahn Stadium
+Wards Island
+Renwick Smallpox Hospital
+Cornell Tech
+Bronx Zoo Congo Gorilla Forest
+Bronx Zoo Wildlife Conservation Society
+Enid A Haupt Conservatory
+New York Botanical Garden Conservatory
+Arthur Avenue Retail Market
+Fordham University
+Rose Hill
+Grand Concourse Art Deco
+Heritage Field
+Joyce Kilmer Park
+Lorelei Fountain|Heinrich Heine Fountain
+Bronx County Building
+Andrew Freedman Home
+Bronx Terminal Market
+Gateway Center
+Pelham Bay Park
+Orchard Beach
+City Island
+Bartow Pell Mansion
+Van Cortlandt Park
+Van Cortlandt Mansion
+Wave Hill House
+Hebrew Home
+Woodlawn Cemetery mausoleums
+Kingsbridge Armory building
+Bronx Community College
+Gould Memorial Library
+Hall of Fame for Great Americans colonnade
+Valentine Varian House
+Hunts Point Market
+Hunts Point Cooperative Market
+Co-op City
+Parkchester
+Fort Schuyler
+Maritime Industry Museum
+Ferry Point Park
+Trump Golf Links
+St Ann's Church Bronx
+Bronx Documentary Center
+Cedar Playground
+Sedgwick Avenue birthplace of hip hop
+Staten Island Ferry Whitehall Terminal
+Staten Island Botanical Garden
+New York Chinese Scholar's Garden
+Staten Island Children's Museum
+Staten Island Museum
+Staten Island Borough Hall
+Richmond County Courthouse
+Empire Outlets
+Richmond County Bank Ballpark|SIUH Community Park
+Staten Island Yankees stadium
+Fort Wadsworth batteries
+Freshkills Park
+Fresh Kills Landfill
+Staten Island Greenbelt
+Moses Mountain
+Todt Hill
+Garibaldi Meucci Museum
+Alice Austen House Museum
+Seguine Mansion
+Conference House Park
+Historic Richmond Town courthouse
+Voorlezer's House
+Staten Island Mall
+Lemon Creek
+Staten Island Lighthouse
+Ward's Point
+South Beach Boardwalk
+Franklin D Roosevelt Boardwalk
+Miller Field
+Great Kills Park
+Wolfe's Pond Park
+Clove Lakes Park
+Silver Lake Park
+Ellis Island Hospital
+Statue of Liberty torch
+Empire State Building observatory
+Empire State Building 86th floor
+Chrysler Building spire
+Prometheus
+Channel Gardens
+Radio City
+Saturday Night Live studio|Studio 8H
+Today Show studio
+Christie's
+Lotte New York Palace
+Villard Houses
+Olympic Tower
+Tiffany flagship
+Bergdorf Goodman
+The Plaza
+GM Building
+Sherry Netherland
+Pierre Hotel
+Grand Army Plaza Manhattan
+Pulitzer Fountain
+Sherman statue
+William Tecumseh Sherman Monument
+Central Park Mall
+Literary Walk
+Conservatory Water
+Hans Christian Andersen statue
+Loeb Boathouse
+The Lake
+The Ramble
+Great Lawn
+Turtle Pond
+Delacorte Clock
+Sheep Meadow
+Strawberry Fields Imagine mosaic
+Jacqueline Kennedy Onassis Reservoir
+The Reservoir
+Conservatory Garden
+Harlem Meer
+Charles A Dana Discovery Center
+North Woods
+Blockhouse
+Lasker Rink
+Heckscher Playground
+Central Park Carousel|Friedsam Memorial Carousel
+Cop Cot
+Columbus Circle monument
+Shops at Columbus Circle
+Museum of Arts and Design
+Trump International Hotel
+Carnegie Hall Tower
+Russian Tea Room building
+Steinway Building
+One57
+220 Central Park South
+Billionaires' Row
+Art Students League
+Alwyn Court
+CBS Building|Black Rock
+Museum of Arts and Crafts
+Museum of Modern Art Sculpture Garden
+Paley Center for Media
+Rockefeller Apartments
+53W53
+Saint Peter's Church
+Sony Building|550 Madison
+AT&T Building
+IBM Building
+Trump Tower atrium
+Tiffany Building
+Fuller Building
+Lever House plaza
+Seagram Building plaza
+Racquet and Tennis Club
+Helmsley Building
+Grand Central Terminal main concourse
+Grand Central clock
+Whispering Gallery Grand Central
+Campbell Bar
+Chanin Building
+Bowery Savings Bank Building
+Tudor City
+Daily News Building
+United Nations
+UN Secretariat Building
+UN General Assembly Building
+Japan Society
+Beekman Place
+Sutton Place
+Queensboro Bridge tram
+Bloomingdale's flagship
+Rockefeller University
+Sotheby's
+Asia Society
+Neue Galerie
+Jewish Museum
+Cooper Hewitt
+Cooper Hewitt Smithsonian Design Museum
+Carnegie Mansion
+National Academy of Design
+Met Breuer|Frick Madison
+Whitney Breuer Building
+Museum Mile
+El Museo del Barrio
+Museum of the City of New York building
+Gracie Mansion Conservancy
+Carl Schurz Park
+Henderson Place
+Park Avenue Armory
+Seventh Regiment Armory
+Hunter College
+Explorers Club
+Mount Sinai Hospital
+NewYork Presbyterian Hospital
+Columbia Presbyterian Medical Center
+Memorial Sloan Kettering
+Bellevue Hospital
+NYU Langone
+Empire State Building antenna
+Lincoln Center Plaza
+Revson Fountain
+David H Koch Theater|New York State Theater
+Alice Tully Hall
+New York Public Library for the Performing Arts
+Damrosch Park
+Fordham Lincoln Center
+American Folk Art Museum
+The Majestic
+The Century
+Apthorp Apartments
+Belnord
+Dorilton
+Kenilworth
+Langham
+Beacon Theatre marquee
+Barney Greengrass
+Gray's Papaya
+Levain Bakery
+American Museum of Natural History Rose Center|Rose Center for Earth and Space
+Theodore Roosevelt Park
+New-York Historical Society
+Children's Museum of Manhattan
+Nicholas Roerich Museum
+Riverside Park
+Soldiers' and Sailors' Monument
+Eleanor Roosevelt Monument
+79th Street Boat Basin
+Hippo Playground
+Joan of Arc statue
+Riverside Church tower
+Columbia University Low Library
+Butler Library
+Alma Mater statue
+Barnard College
+Jewish Theological Seminary
+Union Theological Seminary
+Teachers College
+Cathedral of St John the Divine peace fountain
+Morningside Park
+Shepard Hall
+Hotel Theresa building
+Studio Museum in Harlem
+Abyssinian Baptist
+Sylvia's Restaurant
+Red Rooster
+Marcus Garvey Park
+Harlem Fire Watchtower
+Mount Morris Park
+Mount Olivet Baptist Church
+Harlem Stage
+National Jazz Museum in Harlem
+Minton's Playhouse
+Lenox Lounge
+Savoy Ballroom
+Rucker
+Polo Grounds Towers
+Jackie Robinson Park
+409 Edgecombe Avenue
+555 Edgecombe Avenue
+Sylvan Terrace
+Audubon Terrace
+Hispanic Society of America
+Trinity Church Cemetery and Mausoleum
+High Bridge Park
+Fort Washington Park
+George Washington Bridge Bus Station
+Yeshiva University
+Fort Tryon Park
+Heather Garden
+Inwood Hill Park
+Shorakkopoch rock
+Dyckman Farmhouse Museum
+Baker Field
+Columbia Baker Athletics Complex
+Spuyten Duyvil Bridge
+Broadway Bridge
+Henry Hudson Bridge tolls
+Swindler Cove
+Sherman Creek
+Times Square New Year's Eve ball
+Times Square red steps|TKTS booth
+TKTS
+Duffy Square
+Father Duffy statue
+George M Cohan statue
+Nasdaq MarketSite
+Bertelsmann Building
+Condé Nast Building|4 Times Square
+Marriott Marquis
+Hard Rock Cafe Times Square
+M&M's World
+Hershey's Chocolate World
+Disney Store Times Square
+Ripley's Believe It or Not Times Square
+Times Square Church
+Sardi's
+Shubert Alley
+Paramount Building
+Brill Building
+Ed Sullivan Theater marquee
+Late Show studio
+Birdland Jazz Club
+Space Shuttle Enterprise
+Concorde at the Intrepid
+Manhattan Cruise Terminal
+Circle Line
+Pier 83
+Hudson Yards subway station
+Bryant Park Grill
+Bryant Park Winter Village
+New York Public Library Stephen A Schwarzman Building
+Patience and Fortitude
+NYPL lions
+Rose Main Reading Room
+Mid-Manhattan Library
+American Radiator Building|Bryant Park Hotel
+Bank of America Tower One Bryant Park
+Grace Building
+Salmagundi Club
+Church of the Ascension
+First Presbyterian Church
+Forbes Galleries
+Cooper Square
+Merchant's House Museum
+Ukrainian Museum
+Tompkins Square Park
+Russian and Turkish Baths
+Nuyorican Poets Café
+La MaMa
+Theatre for the New City
+Yonah Schimmel Knish Bakery
+Economy Candy
+Tenement Museum building
+Bialystoker Synagogue
+Essex Market
+Essex Crossing
+Seward Park
+Williamsburg Bridge bike path
+Sara D Roosevelt Park
+New York Marble Cemetery
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

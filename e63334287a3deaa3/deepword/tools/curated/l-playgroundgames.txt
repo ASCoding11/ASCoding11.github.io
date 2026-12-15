@@ -166,13 +166,604 @@ kho kho
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+wheelbarrow|wheelbarrows
+kabaddi game
+kho kho game
+langdi
+chor police
+oonch neech
+vish amrit
+chain chain
+lock and key
+pakdam pakdai
+aankh micholi
+stapu
+kith kith
+gutte
+kancha
+lattu
+gilli
+nondi
+chinese whispers
+sepak takraw
+chapteh
+batu seremban
+galah panjang
+ting ting
+kuti kuti
+pepsi cola game
+teng teng
+skip rope chinese
+yeot chigi
+tuho
+neolttwigi
+gawi bawi bo
+hanetsuki
+menko
+kendama
+otedama
+kakurenbo
+onigokko
+oni
+kagome
+hana ichi monme
+tag oni
+iro oni
+taka oni
+koori oni
+shadow oni
+ayatori
+zhuo mi cang
+lao ying zhuo xiao ji|eagle catches chicks
+diu shou juan
+tiao fang zi
+tiao pi jin
+tiao sheng
+pai shou
+jiandi
+da shui piao
+patintero game
+sipa
+langit lupa
+agawan base
+siato
+chinese garter
+luksong baka
+tumbang
+bahay bahayan
+tagu taguan
+habulan
+moro moro
+holen
+cholle
+el escondite
+tula
+la comba
+el pañuelo|pañuelo
+las sillas
+la gallinita ciega
+el lobo
+el corre que te pillo
+policias y ladrones
+la escondida
+el gato y el raton
+la gallina ciega
+la cuerda
+el avioncito
+el trompo
+el yoyo
+la rueda de san miguel
+a pares y nones
+cache cache
+loup
+chat perche
+le chat
+la marelle
+les billes
+un deux trois soleil
+facteur
+balle au prisonnier
+epervier
+ballon prisonnier
+le béret|beret
+saute mouton
+colin maillard
+jacques a dit
+fangen
+verstecken
+himmel und hölle
+gummitwist
+ochs am berg
+plumpsack
+fischer fischer welche fahne weht heute
+wer hat angst vorm schwarzen mann
+blinde kuh
+völkerball
+murmeln
+nascondino
+acchiapparello
+campana
+un due tre stella
+mosca cieca
+palla prigioniera
+regina reginella
+strega comanda colore
+bandiera
+tikkertje
+verstoppertje
+hinkelen
+diefje met verlos
+annemaria koekoek
+tikkie
+apanhada
+macaca
+amarelinha
+queimada
+pega pega
+esconde esconde
+pique esconde
+bola de gude
+pião
+pipa
+peteca
+elástico
+cabra cega
+taco
+garrafão
+lava tag
+tunnel tig
+cross tig
+chain tig
+bulldog tig
+stuck in the mud tig
+witches tig
+shadow tig
+sticky tig
+team tig
+pirates tig
+zombie tig
+vampire tig
+bandage tag
+turtle tag
+TV tig
+colour tag|color tag
+what colour
+the colour game
+colours
+fruit salad
+fruit bowl
+splat game
+hot or cold
+warmer colder
+spud game
+kickball rounders
+dodge
+team dodgeball
+gaga
+nukem
+beat the ball
+wall tennis
+squash against the wall
+tennis against the wall
+one bounce
+two touch
+ten touch
+heads up
+crossbar
+world cup football
+three pass
+five a side
+headers
+volleys
+penalty kicks
+keepy ups
+around the clock
+basketball shooting
+shooting hoops
+free throws
+lay ups
+ball games
+bounce and catch
+clapping catch
+dodge the ball
+throwing stones
+skimming stones
+stone skipping
+building dens
+den building
+making forts
+forts
+fort building
+tree houses
+swingball
+totem tennis
+pogo sticks
+space hoppers
+stilts
+roller blades
+hula hoop contest
+skipping contest
+handstand races
+pull up competition
+cartwheel contest
+sprint races
+relays
+shuttle runs
+races to the fence
+races to the wall
+tiggy off ground
+tips
+tick tock
+blind man
+sharks
+fishes in the net
+fisherman's net
+spider web
+caterpillar
+rats and rabbits
+ships and sharks
+islands
+statue game
+musical islands
+musical hoops
+musical mats
+grandmas slippers
+keeper of the keys
+dragon's treasure
+bean bag tag
+foxes and rabbits
+hunter and hunted
+hounds and hares
+paper chase
+cross the river
+crossing the river
+the river game
+bridges
+over the river
+up and down the river
+the wall game
+farmer farmer may we cross your golden river
+it
+chase
+tig
+tip
+tick
+dobby
+stuck in the mud
+cross tag
+chain tag
+hug tag
+statue tag
+stoop tag
+sticky tag
+germ tag
+infection
+fishy tag
+monster tag
+dragon tag
+tail tag
+flag tag
+toilet tig
+bulldog
+red rover come over
+cat and mice
+fox in the henhouse
+sharks and minnows
+crows and cranes
+peep behind the curtain
+statues
+musical statues
+musical bumps
+sleeping lions
+traffic lights
+captain's coming|captains coming
+port and starboard
+corners
+four corners
+stop and go
+hide and go seek
+hide and sneak
+sardines hide and seek
+forty forty in
+block one two three
+one two three home
+kick the tin
+tin can alley
+spotlight
+ghosts in the graveyard
+witch in the well
+what's the time witch
+mother hen
+the farmer wants a wife
+in and out the windows
+ring a ring o roses
+the big ship sails
+poor jenny is a weeping
+here we go looby loo
+bluebells cockle shells
+cinderella dressed in yellow
+teddy bear teddy bear
+miss mary mack
+a sailor went to sea
+say say oh playmate
+eeny meeny miney mo
+ip dip
+one potato two potato
+inky pinky ponky
+skipping
+long rope skipping
+skipping rhymes
+chinese jump rope
+elastics
+elastic skipping
+jumpsies
+two ball
+two balls against the wall
+ball against the wall
+wall ball tag
+tennis ball cricket
+hand cricket
+french tennis
+headers and volleys
+crossbar challenge
+penalties
+shootout
+wembley
+cuppy
+heads and catches
+fives
+eton fives
+rugby fives
+squash ball
+monkey in the middle
+keep away
+bounce ball
+bouncing ball
+eight square
+basketball horse
+pig
+bump
+lightning
+pass the ball
+catch and throw
+high catches
+throw and catch
+frisbee golf
+roller skating
+skateboarding
+scootering
+bike riding
+riding bikes
+cartwheels
+handstands
+handstand competition
+headstands
+roly polys|forward rolls
+backbends
+crab walking
+piggyback fights
+piggyback races
+# (merged into wheelbarrow)
+running races
+three legged
+sack races
+obstacle course race
+tightrope walking
+balance beam
+climbing
+climbing trees
+monkey bar races
+swinging
+merry go round
+roundabout
+spinning
+dizzy spins
+slide races
+tire swing|tyre swing
+sandpit
+building sandcastles
+mud pies
+digging
+puddle jumping
+leaf fights
+leaf piles
+# (merged into snowball fight)
+snowmen
+sledging
+ice sliding
+skidding on ice
+conker fights
+chestnuts
+daisy chains
+buttercups
+he loves me he loves me not
+dandelion clocks
+bug hunting
+minibeast hunt
+nature hunt
+scavenger hunt
+treasure hunt game
+hopscotch with a stone
+snail hopscotch
+chalk games
+drawing with chalk
+noughts and crosses
+tic tac toe
+hangman
+paper fortune tellers|cootie catchers|chatterbox
+fortune teller
+cat's cradle string
+clapping rhymes
+red hands game
+mercy
+knuckles
+arm wrestling
+staring contest
+rock paper scissors lizard spock
+odds and evens
+hand slap
+chopsticks
+spit spot
+splat
+mafia
+werewolf game
+wink murder
+detective
+shark attack
+bulldogs charge
+cops and robbers chase
+goodies and baddies
+pirates
+families
+schools
+playing schools
+shops
+playing shops
+hospitals
+playing doctors
+horses
+playing horses
+ponies
+dogs
+puppies
+cats
+kittens
+dinosaurs
+monsters
+superhero game
+power rangers
+star wars
+# (merged into ninja)
+spies
+knights
+dragons
+fairies
+princesses
+mermaids
+witches
+wizards
+harry potter
+pokemon
+yo yos
+marbles in the dirt
+alleys
+taws
+jacks and ball
+pick up sticks
+skittles
+tiddlywinks
+spinning tops game
+hoops
+hula hooping
+diabolo
+juggling
+kite flying
+paper planes
+water fights
+water balloon fight
+water pistols
+bubbles
+blowing bubbles
+sprinklers
+duck duck grey duck
+farmer's in his den
+lucy locket
+oranges and lemons game
+tunnels
+tunnel ball
+over and under
+captain ball
+newcomb
+war ball
+battle ball
+dodgeball tag
+bulldog tag
+ice and fire
+prison break
+cops and robbers jail
+release
+kick the can tag
+manhunt tag
+night tag
+mannequin challenge
+follow my leader
+copycat
+mirror game
+simon says game
+o'grady says
+do this do that
+giant steps
+baby steps
+what time is it mr fox
+mr crocodile
+crocodile crocodile
+mr bear
+sleeping bear
+the bear went over the mountain
+bear hunt
+going on a bear hunt
+lions and tigers
+cheese and crackers
+traffic cop
+human knot
+group hug
+macarena
+chicken dance
+conga
+cha cha slide
+dancing
+singing
+cheerleading
+gymnastics
+tumbling
+tennis
+badminton
+table tennis
+ping pong
+pickleball
+golf
+mini golf
+crazy golf
+field hockey
+ice hockey
+floor hockey
+lacrosse
+rugby
+rounders ball
+baseball catch
+pickle in the middle
+stickball game
+boxball
+cornhole
+bean bags
+horseshoes
+quoits
+ring toss
+tug o war
+arm wrestle
+chariot races
+piggy back
+sumo
+queen of the castle
+i'm the king of the castle
+castle
+bombs away
+bombs
+dead ants
+dead fish
+sleeping fishes
+musical chairs game
+pass the parcel
+hot potato game
+duck duck goose game
 # Chasing and hiding games the hand-written list is missing.
 Catch|playing catch|play catch
 Kiss chase|kiss chasey|kiss catch
 Grounders
 Lava monster|hot lava monster
 Zombie tag|zombies|infection tag|virus tag
-Ninja|ninja game
+Ninja|ninja game|ninjas
 Marco Polo
 Squid game|ojingeo
 Blind man's bluff|blind mans buff|blind man's buff
@@ -207,7 +798,7 @@ Softball
 Street hockey|hockey
 Touch rugby|tag rugby
 French cricket
-Snowball fight|snowballs
+Snowball fight|snowballs|snowball fights
 # Hand games, singing circle games and old toys.
 Red hands|slaps|slap hands|hot hands
 Hokey pokey|hokey cokey

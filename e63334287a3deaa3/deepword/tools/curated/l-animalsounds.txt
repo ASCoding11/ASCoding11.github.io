@@ -163,6 +163,57 @@ clip clop
 stampede
 
 [add]
+# ---- batch additions
+hee haw|heehaw
+mew|mewing
+creak
+snicker
+rasp
+screak
+yawp
+keen
+grizzle
+kek
+chuck wills widow
+poorwill
+teacher teacher
+quick three beers
+sweet sweet sweet im so sweet
+old sam peabody
+oh sweet canada canada
+witchety witchety
+cheerily cheer up
+fitz bew
+pleased pleased to meetcha
+chebec
+konk la ree|conk la ree
+potato chip
+per chick o ree
+peter peter
+chewink
+towhee
+chachalaca
+brekekekex koax koax
+knee deep
+bruxing
+dooking|dook
+putt
+twit twoo
+grumble
+puff
+seet
+tseep
+pink
+hiccup
+yawn
+belch
+carol
+croon
+babble
+squall
+pule
+woo
+coo roo
 # ---- "-ing" forms, stretched spellings and other languages, for answers the list already has
 moo|mooing|mooo|moooo|muu|mu
 woof|woofing|wuff|boof|bork|borf|guau|guau guau|wan wan|ouaf|wau wau|woof woof woof

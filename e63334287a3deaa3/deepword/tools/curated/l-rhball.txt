@@ -128,6 +128,215 @@ tetherball
 [deep]
 
 [add]
+# ---- batch additions
+soccer ball
+cricket ball
+rugby ball
+ping pong ball
+squash ball
+wiffle ball|whiffle ball|wiffleball
+yarn ball
+dust ball
+cheese ball
+popcorn ball
+rice ball
+energy ball
+fish ball
+cake ball
+malt ball
+highball
+moonball
+dragon ball
+airball
+costume ball
+charity ball
+debutante ball
+inaugural ball
+glitter ball
+mirror ball
+wrecking ball
+exercise ball
+yoga ball
+swiss ball
+stability ball
+lacrosse ball
+bocce ball
+pool ball
+billiard ball
+snooker ball
+hockey ball
+polo ball
+musket ball
+spikeball|spike ball
+gaga ball
+wallball
+korfball
+speedball
+goalball
+floorball
+throwball
+fistball
+rollerball
+prisonball
+newcomb ball
+skee ball|skeeball
+nine ball
+fly ball
+fair ball
+no ball
+dead ball
+jump ball
+loose ball
+long ball
+through ball
+play ball
+have a ball
+on the ball
+drop the ball
+prank call
+duck call
+bugle call
+collect call
+emergency call
+distress call
+port of call
+on call
+beck and call
+cattle call
+casting call
+robocall
+margin call
+conference call
+great wall
+wailing wall
+berlin wall
+hadrians wall
+retaining wall
+garden wall
+climbing wall
+rock wall
+curtain wall
+party wall
+cell wall
+chest wall
+fourth wall
+video wall
+hanging wall
+drystone wall
+shield wall
+bingo hall
+village hall
+church hall
+great hall
+banquet hall
+exhibition hall
+lecture hall
+assembly hall
+entrance hall
+beer hall
+mead hall
+union hall
+sports hall
+residence hall
+carnegie hall
+royal albert hall
+exam hall
+drill hall
+outlet mall
+megamall|mega mall
+pall mall
+mini mall
+china doll
+barbie doll
+kewpie doll
+nesting doll
+russian doll
+matryoshka doll
+porcelain doll
+voodoo doll
+fashion doll
+troll doll
+corn husk doll
+worry doll
+kokeshi doll
+daruma doll
+bisque doll
+kachina doll
+market stall
+food stall
+horse stall
+shower stall
+toilet stall
+bathroom stall
+fruit stall
+fingerstall
+uninstall
+preinstall
+pub crawl
+bar crawl
+army crawl
+dungeon crawl
+bear crawl
+urban sprawl
+prayer shawl
+short haul
+shopping haul
+u haul
+darth maul
+splitting maul
+snow squall
+white squall
+line squall
+bar brawl
+street brawl
+southern drawl
+bottom trawl
+all in all
+after all
+above all
+first of all
+once and for all
+thats all
+not at all
+one for all
+be all and end all
+tell all
+stand tall
+walk tall
+bradawl
+oak gall
+gaul
+paul
+nepal
+bengal
+montreal
+taj mahal
+st paul
+neanderthal
+senegal
+glycerol
+propanol
+butanol
+estradiol
+sorbitol
+xylitol
+mannitol
+thymol
+panthenol
+tocopherol
+calciferol
+propranolol
+atenolol
+metoprolol
+paracetamol
+salbutamol
+tramadol
+haloperidol
+lysol
+eucalyptol
+resveratrol
+dall
+smallball
 # ---- more spellings for answers the list already has
 furball|fur ball
 free fall|freefall

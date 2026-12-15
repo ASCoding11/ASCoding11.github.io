@@ -174,6 +174,13 @@ flying fish
 searchlight
 
 [add]
+# plural spellings that belong to the singular answer
+rain cloud|rain clouds
+dark cloud|dark clouds
+white cloud|white clouds
+grey cloud|grey clouds
+fluffy cloud|fluffy clouds
+gull|gulls
 # One more name for an answer the list has. A kind of a common answer is a spelling of it: a cumulus cloud scores as
 # clouds, a jumbo jet as a jet, a blood moon as the moon.
 clouds|cumulus|cumulus cloud|cirrus|cirrus cloud|stratus|stratus cloud|nimbus|cumulonimbus|nimbostratus|altocumulus|altostratus|cirrostratus|cirrocumulus|stratocumulus|rain cloud|dark cloud|white cloud|grey cloud|fluffy cloud|puffy cloud|cloud formation
@@ -244,7 +251,7 @@ fireworks|firework display|fireworks show|firework show|bottle rocket|roman cand
 lantern|paper lantern|floating lantern
 banner|banner plane|plane with a banner|aerial banner|plane banner
 seeds|dandelion fluff|dandelion seed|dandelion
-mountain|mountain peaks|mountaintop
+mountain|mountaintop
 tower|cell tower|radio tower
 paper plane|paper aeroplane
 # Moved here from the wrong answer (see [drop]): a flying squirrel is not a flying fish, nor a flying car a carpet.
@@ -277,17 +284,17 @@ Neptune
 Pluto
 Space junk|space debris
 Flare|signal flare|distress flare
-Raven
-Dove
-Stork
+Raven|ravens
+Dove|doves
+Stork|storks
 Buzzard
 Condor|california condor|andean condor
-Swift
-Starling
+Swift|swifts
+Starling|starlings
 Blackbird
 Cardinal
 Blue jay
-Hummingbird
+Hummingbird|hummingbirds
 Parakeet
 Flamingo
 Albatross
@@ -297,14 +304,536 @@ Magpie
 Kingfisher
 Woodpecker
 Bluebird
-Egret
+Egret|egrets
 Skylark|lark
 Finch
-Jackdaw
+Jackdaw|jackdaws
 Phoenix
 Griffin|gryphon
 Mary Poppins
 Dumbo
+airplane|aeroplane
+fighter jet
+triplane
+business jet
+airbus a380
+aerobatics
+formation flying
+tanker plane
+cargo helicopter
+chinook
+air ambulance
+police helicopter
+news helicopter
+rescue helicopter
+gyrocopter|autogyro
+microlight|ultralight
+hang glider
+paraglider
+paramotor
+hot air balloon
+balloons
+water balloon
+sky lantern|chinese lantern
+kite surfer
+kites
+box kite
+stunt kite
+delta kite
+skydivers
+paratrooper
+cloud seeding
+airship advert
+camera drone
+delivery drone
+light show
+drone light show
+laser show
+spotlight beams
+searchlights
+beacon
+lighthouse beam
+fireworks display
+rocket firework
+sparkler
+flare gun
+tracer
+missile
+satellite train
+hubble telescope|hubble space telescope
+tiangong
+mir
+skylab
+lunar module
+re entry
+booster
+exhaust plume
+sonic boom
+mackerel sky
+thunderhead
+anvil cloud
+storm clouds
+# (merged into rain cloud)
+gray clouds
+# (merged into dark cloud)
+# (merged into white cloud)
+# (merged into fluffy cloud)
+wispy clouds
+shelf cloud
+wall cloud
+roll cloud
+funnel cloud
+scud clouds
+pileus
+asperitas
+kelvin helmholtz clouds
+fallstreak hole|hole punch cloud
+pyrocumulus
+mushroom cloud
+cloud shapes
+cloud bank
+overcast
+cloudburst
+shower
+sunshower
+graupel
+freezing rain
+flurries
+virga
+dust devil
+haboob
+eruption
+wildfire smoke
+exhaust
+steam
+factory smoke
+chimney smoke
+campfire smoke
+mist rising
+morning mist
+ice crystals
+diamond dust
+light pillar
+sun pillar
+anticrepuscular rays
+sunburst
+heat haze
+mirage
+fata morgana
+glory
+iridescent clouds
+circumhorizontal arc
+circumzenithal arc
+22 degree halo
+supernumerary rainbow
+red sky at night
+pink sky
+orange sky
+purple sky
+golden hour
+blue hour
+afterglow
+alpenglow
+belt of venus
+earth shadow
+zodiacal light
+gegenschein
+airglow
+moonset
+hunter's moon
+lunar eclipse
+solar eclipse
+corona
+sunspots
+solar flare
+aurora borealis
+southern lights
+steve
+perseids
+leonids
+geminids
+bolide
+hale bopp
+comet tail
+cassiopeia
+cygnus
+scorpius
+leo
+taurus
+gemini
+virgo
+aries
+pisces
+cancer
+libra
+sagittarius
+capricorn
+aquarius
+southern cross|crux
+betelgeuse
+rigel
+vega
+arcturus
+antares
+aldebaran
+capella
+procyon
+altair
+deneb
+spica
+canopus
+alpha centauri
+summer triangle
+star cluster
+double star
+red giant
+earthshine
+star trails
+orbit
+outer space
+heavens
+firmament
+vault of heaven
+zenith
+# (merged into starling)
+# (merged into rook)
+# (merged into jackdaw)
+sea gulls
+# (merged into gull)
+terns
+skua
+gannet
+cormorant|cormorants
+frigatebird
+puffin
+kittiwake
+shearwater
+petrel
+fulmar
+booby
+crane bird
+ibis
+spoonbill
+cranes
+# (merged into stork)
+herons
+osprey diving
+harpy eagle
+sea eagle
+kite bird
+black kite
+harrier
+goshawk
+sparrowhawk
+merlin
+hobby
+red tailed hawk
+turkey vulture
+griffon vulture
+lammergeier
+eagle owl
+barn owl
+snowy owl
+nightjar
+# (merged into swift)
+house martin
+martin
+swallows
+budgie
+lovebird
+macaw
+cockatoo
+cockatiel
+lorikeet
+rosella
+galah
+kookaburra
+bee eater
+roller
+hornbill
+toucan
+pheasant
+grouse
+partridge
+quail
+pigeons
+# (merged into dove)
+wood pigeon
+turtle dove
+mourning dove
+homing pigeon
+cuckoo
+oriole
+tanager
+grosbeak
+warbler
+wren
+tit
+blue tit
+great tit
+chickadee
+nuthatch
+thrush
+nightingale
+mockingbird
+catbird
+waxwing
+meadowlark
+pipit
+wagtail
+bunting
+goldfinch
+chaffinch
+greenfinch
+bullfinch
+crossbill
+siskin
+linnet
+canary
+weaver bird
+myna
+drongo
+shrike
+jay|jays
+# (merged into jay)
+nutcracker
+chough
+rook|rooks
+crows
+# (merged into raven)
+grackle
+cowbird
+bobolink
+swallowtail
+red winged blackbird
+mallard
+teal
+wigeon
+pintail
+geese flying
+snow geese
+brent geese
+swans flying
+whooper swan
+mute swan
+pelicans
+# (merged into cormorant)
+gull flock
+lapwing
+plover
+curlew
+sandpiper
+snipe
+woodcock
+avocet
+oystercatcher
+godwit
+dunlin
+knot
+# (merged into egret)
+bittern
+loon
+grebe
+coot
+moorhen
+kingbird
+flycatcher
+phoebe
+swallow tailed kite
+# (merged into hummingbird)
+sunbird
+honeyeater
+fruit bat
+flying fox
+bats
+vampire bat
+flying lemur
+sugar glider
+flying frog
+flying snake
+gliding lizard
+moths
+butterflies
+monarch butterfly
+painted lady
+cabbage white
+red admiral
+peacock butterfly
+swallowtail butterfly
+dragonflies
+damselfly
+mayfly
+hoverfly
+crane fly
+bumblebee
+honeybee
+hornet
+bee swarm
+locusts
+cicada
+firefly|fireflies
+lightning bug
+june bug
+beetle
+ladybug
+flying ant|flying ants
+termite swarm
+gossamer
+spider silk
+ballooning spider
+dandelion seeds
+sycamore seeds
+helicopter seeds
+thistledown
+cottonwood fluff
+autumn leaves
+falling leaves
+cherry blossom petals
+paper airplane
+water rocket
+flying disc
+football
+basketball shot
+shuttlecock
+cricket ball
+soap bubbles
+bubbles
+streamers
+glitter
+balloon arch
+skywriter
+skytyping
+plane trail
+wing
+propeller
+landing lights
+navigation lights
+blinking lights
+red light
+strobe light
+flashing lights
+airport beacon
+radio mast
+transmission tower
+wind turbine
+weather vane
+flagpole
+church spire
+steeple
+minaret
+dome
+tower crane
+ferris wheel
+roller coaster
+observation tower
+cn tower
+eiffel tower
+burj khalifa
+empire state building
+mountain peak|mountain peaks
+volcano
+cliff
+treetop
+canopy
+power line
+telephone wires
+street light
+billboards
+neon signs
+city lights
+light pollution
+skyline
+smokestack
+cooling tower
+water tower
+pigeon flock
+bird flock
+swarm of bees
+swarm of locusts
+dust cloud
+pollen cloud
+snow clouds
+storm front
+cold front
+weather front
+gust
+breeze
+gale
+whirlwind
+hurricane eye
+monsoon
+ice storm
+rainbows
+sun dog
+moon dog
+blue sky
+cloudless sky
+grey sky
+stormy sky
+sunset clouds
+golden sunset
+ufos
+spaceships
+alien spacecraft
+mothership
+tie fighter
+x wing
+millennium falcon
+enterprise
+tardis
+death star
+santa claus
+flying reindeer
+witches
+quidditch
+hippogriff
+thestral
+buckbeak
+nimbus 2000
+flying ford anglia
+flying horse
+pegasi
+dragons
+wyvern
+thunderbird
+roc
+harpy
+cupid
+cherub
+angels
+valkyrie
+icarus
+superman flying
+falcon superhero
+hawkman
+the flash
+spider man swinging
+batman
+bat symbol
+mary poppins umbrella
+umbrella
+up house
+balloon house
+flying house
+flying pig
+wizard of oz house
+tornado debris
+flying monkeys
+tinkerbell
+fairies
+pixie dust
+genie lamp
+magic carpet
+flying dutchman
+venus transit
+transit of mercury
+conjunction
+planetary alignment
+midnight sun
+sun dog halo
+man in the moon
+moon craters
+lunar maria
 
 [drop]
 # Spellings written under the wrong answer in prompts.js; each one is added back under the right answer above.

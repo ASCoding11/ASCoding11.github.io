@@ -77,6 +77,14 @@ xerez
 # None: every hand-written answer of weight 3 to 5 is on the said list.
 
 [add]
+# More short names fans type
+granada|granada cf
+cadiz|cadiz cf
+getafe|getafe cf
+elche|elche cf
+girona|girona fc
+cordoba|cordoba cf
+villarreal|villarreal cf
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 #

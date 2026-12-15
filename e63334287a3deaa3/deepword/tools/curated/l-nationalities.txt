@@ -198,6 +198,68 @@ malian
 ivorian
 
 [add]
+# Batch 56: more real answers.
+hongkonger|hong konger|hong kongese
+Soviet
+Yugoslav|yugoslavian
+Czechoslovak|czechoslovakian
+East German
+West German
+Prussian
+Ottoman
+Rhodesian
+Siamese
+Ceylonese
+Zairean|zairian
+Bohemian
+Austro-Hungarian
+Bavarian
+Saxon
+Hanoverian
+Neapolitan
+Venetian
+Sardinian
+Sicilian
+Corsican
+Breton
+Flemish
+Walloon
+Frisian
+Galician
+Quebecois|québécois
+Newfoundlander
+Sahrawi
+Abkhaz|abkhazian
+South Ossetian|ossetian
+Transnistrian
+Reunionese
+Martinican|martiniquais
+Guadeloupean
+French Guianese|french guianan
+New Caledonian
+Anguillan
+Montserratian
+Turks and Caicos Islander
+Norfolk Islander
+Pitcairn Islander
+Saint Helenian|st helenian
+Wallisian|wallis and futunan
+Mahoran
+Channel Islander
+Jersey|jerseyman|jersey islander
+Guernsey|guernseyman|guernsey islander
+Christmas Islander
+Tokelauan
+Cocos Islander
+Northern Mariana Islander
+Bonairean
+Ålander|aland islander
+Zanzibari
+Tatar
+Chechen
+Uyghur
+Maori
+Okinawan|ryukyuan
 # The country names the data had as answers of their own now count as the nationality, as nearly every other
 # country name already does, with the other names that came with them (Aussie, Spaniard, Briton, Dane).
 australian|australia|aussies|aussie
@@ -287,9 +349,10 @@ Macanese
 Virgin Islander
 Tahitian|french polynesian
 # Left out on purpose: groups that are not a nationality (Hispanic, Latino, Arab, Asian, African, European, Jewish,
-# Native American, Scandinavian, Slavic), peoples inside a country (Maori, Inuit, Zulu, Navajo, Uyghur, Sami, Bengali,
-# Flemish, Bavarian, Sicilian), countries that no longer exist (Soviet, Yugoslavian, Prussian, Rhodesian), and
-# slang that can be rude (Yank, Pom, Gringo).
+# Native American, Scandinavian, Slavic), ethnic groups inside a country (Inuit, Zulu, Navajo, Sami, Bengali), and
+# slang that can be rude (Yank, Pom, Gringo). Batch 56 (owner asked for a broader list) added the nationalities of
+# states that no longer exist (Soviet, Yugoslav, Prussian, Rhodesian), regions with their own national identity
+# (Flemish, Bavarian, Sicilian, Quebecois), and the peoples of overseas territories.
 
 [drop]
 # Country names from the data that duplicate a nationality the list has (their names move to it under [add]), and

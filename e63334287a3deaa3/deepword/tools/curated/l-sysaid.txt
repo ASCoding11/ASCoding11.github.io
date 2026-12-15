@@ -456,3 +456,516 @@ Previously mentioned|mentioned before|mentioned above
 Foregoing
 Referred to|referred
 Cited|cite|cites|citing
+uttered aloud
+articulated clearly
+enunciated|enunciate
+pronounced clearly
+vociferated
+orated
+declaimed
+harangued
+sermonized
+preached
+moralized
+pontificated
+philosophized
+lectured on
+discoursed
+held forth
+spouted
+spieled
+pitched
+announced loudly
+heralded
+trumpeted
+blazoned
+publicized
+proclaimed loudly
+bruited
+aired
+voiced aloud
+put forward
+brought up
+raised
+noted down
+pointed
+accentuated
+insisted upon
+pressed
+persisted
+nagged on
+badgered
+pestered
+hounded
+harried
+importuned
+supplicated
+prayed
+invoked
+called upon
+summoned
+enjoined
+charged
+bade farewell
+farewelled
+said goodbye
+said hello
+saluted
+toasted
+blessed
+cursed
+swore at
+damned
+blasphemed
+promised solemnly
+undertook
+covenanted
+testified
+deposed
+certified
+witnessed
+declared openly
+confessed openly
+owned up
+came clean
+admitted openly
+granted
+accepted
+allowed that
+recognized
+noticed
+remarked upon
+observed aloud
+commented upon
+annotated
+glossed
+paraphrased
+rephrased
+reworded
+restated
+summed up
+recapped
+recapitulated
+outlined
+sketched
+detailed
+itemized
+enumerated
+listed
+spelled out
+set out
+laid out
+explained away
+justified
+excused
+defended
+vindicated
+rationalized
+reasoned
+deduced
+inferred
+concluded that
+surmised
+conjectured
+hypothesized
+postulated
+posited
+proposed that
+submitted
+tendered
+presented
+introduced
+broached
+couched
+framed
+formulated
+expressed aloud
+wrote
+texted
+messaged
+emailed
+tweeted
+posted
+typed
+scribbled
+jotted
+penned
+telegraphed
+cabled
+wired
+radioed
+phoned
+rang
+buzzed
+paged
+relayed
+passed on
+forwarded
+transmitted
+imparted
+shared
+disclosed openly
+leaked
+blabbed out
+spilled
+spilt the beans
+squealed on
+told on
+tattled
+snitched
+grassed
+ratted
+informed on
+reported back
+debriefed
+briefed
+updated
+apprised
+advised that
+mentored
+coached
+tutored
+taught
+schooled
+explained to
+clarified that
+made clear
+cleared up
+defined
+interpreted
+translated
+construed
+read
+recited aloud
+repeated back
+parroted
+mimicked
+imitated
+impersonated
+quoted back
+cited again
+referenced
+mentioned in passing
+noted in passing
+let on
+let it be known
+made known
+gave out
+put about
+rumoured|rumored
+whispered about
+gossiped about
+chattered on
+went on and on
+droned on
+waffled
+blathered
+blithered
+babbled on
+burbled on
+twittered
+tweeted out
+cheeped
+peeped
+chirruped
+squeaked out
+fluted
+lilted
+carolled|caroled
+serenaded
+yodelled|yodeled
+crooned softly
+hummed along
+whistled
+tooted
+honked
+bleeped
+beeped
+blasted
+burst forth
+erupted
+exploded
+flared
+lashed out
+let fly
+let rip
+sounded off
+mouthed off
+shot off
+spoke softly
+spoke loudly
+spoke quietly
+spoke sharply
+spoke slowly
+spoke quickly
+talked over
+talked through
+talked of
+told off
+told of
+told about
+told a story
+reeled off
+rattled off
+churned out
+trotted out
+came out with
+came up with
+piped in
+butted in
+barged in
+chipped in
+jumped in
+weighed in
+put in a word
+had a word
+had a say
+had words
+exchanged words
+argued back
+mouthed back
+fought back
+pushed back
+replied sharply
+returned
+rejoined sharply
+replied coolly
+responded quickly
+reacted
+answered quickly
+hissed back
+snarled back
+growled back
+bit back
+snipped
+snipped back
+clipped
+spat out
+spat back
+barked out
+yapped
+yammered
+yowled
+caterwauled
+keened
+ululated
+bayed
+brayed
+neighed
+whinnied
+bleated out
+mooed
+lowed
+bellowed out
+roared out
+thundered out
+boomed out
+rumbled
+grumbled on
+muttered darkly
+murmured softly
+mumbled quietly
+grumped
+laughed out
+laughed aloud
+sniggled
+chuckled softly
+tittered nervously
+twittered nervously
+giggled nervously
+hiccuped
+coughed
+spluttered out
+stuttered out
+hemmed
+hawed
+hemmed and hawed
+erred
+trailed off
+tailed off
+broke off
+choked out
+sniffed back
+sobbed out
+wept openly
+howled out
+whimpered softly
+mewled
+puled
+whined on
+whinged on
+moaned on
+complained bitterly
+protested loudly
+objected strongly
+disputed
+debated
+discussed
+deliberated
+conferred
+consulted
+negotiated
+bargained
+haggled
+pleaded with
+argued with
+quarrelled|quarreled
+squabbled
+wrangled
+feuded
+sparred
+bantered
+joshed
+kidded
+ribbed
+ragged
+needled
+goaded
+baited
+exhorted
+rallied
+consoled
+comforted
+soothed
+placated
+pacified
+appeased
+mollified
+flattered
+sweet talked
+buttered up
+schmoozed
+invited
+asked out
+beckoned
+hailed down
+flagged
+yelled at
+shouted at
+screamed at
+roared at
+snapped at
+barked at
+growled at
+spoke to
+talked to
+chatted to
+said to
+told to
+addressed
+spoke with
+talked with
+conversed with
+corresponded
+communed
+interviewed
+cross examined
+grilled
+quizzed on
+catechized
+asked again
+re asked
+inquired again
+questioned again
+asked aloud
+mused aloud
+pondered aloud
+reflected aloud
+speculated aloud
+guessed aloud
+hazarded
+hazarded a guess
+ventured an opinion
+volunteered
+offered up
+put out
+put forth
+set forth
+brought forward
+advanced
+floated
+mooted
+aired an idea
+pitched in
+contributed
+said once more
+replied again
+answered again
+reaffirmed
+reasserted
+reconfirmed
+re emphasized
+underlined again
+corrected
+amended
+revised
+retracted
+recanted
+withdrew
+took back
+backtracked
+backpedalled|backpedaled
+denied
+rejected
+scorned
+derided
+ridiculed
+belittled
+disparaged
+insulted
+slighted
+sneered at
+jeered at
+mocked openly
+heckled
+hooted at
+lauded
+extolled
+eulogized
+commended
+saluted loudly
+paid tribute
+gave thanks
+said thanks
+said sorry
+begged pardon
+excused oneself
+admonished
+reproved
+reproached
+upbraided
+berated
+castigated
+chastised
+censured
+condemned
+denounced
+decried
+deplored
+slammed
+blasted out
+assailed
+lambasted
+ranted on
+railed
+inveighed
+vituperated
+reviled
+vilified
+slandered
+defamed
+libelled|libeled
+accused
+blamed
+charged that
+challenged openly
+confronted
+questioned openly
+cross questioned
+queried again
+asked why
+asked how
+asked what
+asked who
+asked where
+asked when

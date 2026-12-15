@@ -37,3 +37,396 @@ Benihana
 Darkslide
 No comply
 Christ air
+
+[add]
+# More real skateboard and snowboard tricks.
+Pop shove-it|pop shove it|pop shuvit|pop shuv
+Frontside pop shove-it|frontside shove it|frontside shuvit
+Backside pop shove-it|backside shove it|backside shuvit
+360 shove-it|360 shuvit|3 shuv
+360 pop shove-it|360 pop shuvit
+540 shove-it|540 shuvit
+Bigspin|big spin
+Frontside bigspin
+Backside bigspin
+Bigspin flip|bigspin kickflip
+Bigspin heelflip
+Biggerspin
+Gazelle spin|gazelle
+Double kickflip|double flip
+Triple kickflip|triple flip
+Double heelflip
+Triple heelflip
+Varial kickflip|varial
+360 flip|three sixty flip|treflip
+360 hardflip
+360 heelflip|laser heelflip
+Inward heelflip
+Hospital flip
+Ghetto bird
+Casper flip
+Fingerflip
+Heelflip varial
+Frontside flip|frontside kickflip
+Backside flip|backside kickflip
+Frontside heelflip
+Backside heelflip
+Kickflip underflip|underflip
+Dolphin flip|forward flip
+Body varial
+Pressure flip
+Ollie north
+Ollie south
+Ollie impossible
+Nollie flip|nollie kickflip
+Nollie heelflip
+Nollie 360 flip|nollie tre
+Nollie inward heelflip
+Nollie hardflip
+Nollie bigspin
+Nollie shove-it
+Nollie frontside 180|nollie 180
+Fakie flip|fakie kickflip
+Fakie heelflip
+Fakie 360 flip
+Fakie bigspin
+Fakie ollie
+Fakie frontside 180
+Half-cab|half cab
+Full cab|full cab
+Half-cab flip|half cab flip
+Full cab flip
+Caballerial
+Switch ollie
+Switch kickflip|switch flip
+Switch heelflip
+Switch 360 flip|switch tre
+Switch frontside 180
+Switch backside 180
+Switch hardflip
+Switch bigspin
+Frontside 180|frontside one eighty|fs 180
+Backside 180|backside one eighty|bs 180
+Frontside 360|fs 360
+Backside 360|bs 360
+Frontside 540
+Backside 540
+Frontside 720
+Backside 720
+Frontside 900
+Backside 900
+Frontside 1080
+Backside 1080
+Cab 720
+Cab 900
+Cab 1080
+Cab 1260
+1260|twelve sixty
+1440|fourteen forty
+1620|sixteen twenty
+1800
+1980
+2160
+Double backflip
+Triple backflip
+Frontside flip snowboard
+Frontflip snowboard
+Kickflip indy
+Kickflip melon
+Heelflip indy
+Ollie to fakie
+Ollie up
+Ollie over
+Ollie grab
+No-comply 180
+No-comply shove-it
+Boneless one|bonelessone
+Fastplant
+Beanplant
+Footplant
+Sweeper
+Layback air
+Layback grind
+Eggplant
+Invert|handstand invert
+Andrecht
+Elguerial
+Sad plant
+Miller flip
+Frontside invert
+Backside invert
+Ho-ho|hoho|ho ho plant
+Rocket air
+Judo air|judo
+Japan air|japan grab|japan
+Tweaked indy
+Indy grab|indy air
+Stiffy
+Stalefish grab
+Method air|method grab
+Crail grab|crail
+Nosebone
+Tailbone
+Roast beef|roastbeef grab
+Chicken salad
+Seatbelt grab|seatbelt
+Slob air|slob
+Lien air|lien grab
+Frontside grab
+Backside grab
+Benihana grab
+Mute air
+Melancholy|melon grab
+Canadian bacon
+Taipan air
+Lean air
+Sal flip
+Varial indy
+Tailgrab|tail grab snowboard
+Nose grab snowboard
+Truck driver
+Double grab
+Bloody dracula
+Cannonball|cannon ball
+Stalefish snowboard
+Suitcase grab|suitcase
+Rodeo flip
+Backside rodeo
+Frontside rodeo
+Double rodeo
+Misty|misty flip snowboard
+Double misty
+McTwist snowboard
+Crippler
+Haakon flip
+Michalchuk
+Wildcat
+Tamedog|tame dog
+Ripper
+Underflip snowboard
+Lando
+Cork 720|cork seven
+Cork 900
+Cork 1080
+Double cork 1080
+Double cork 1260
+Double cork 1440
+Triple cork 1440
+Triple cork 1620
+Quad cork|quad cork 1800
+Quintuple cork
+Frontside double cork
+Backside double cork
+Switch backside 1260
+Cab double cork
+Yolo flip|double mctwist 1260
+Double mctwist
+Frontside 540 rodeo
+Frontside 720 snowboard
+Backside 180 snowboard
+Frontside 180 snowboard
+Ollie snowboard
+Nollie snowboard
+Butter 360|360 butter
+Nose butter
+Tail butter
+Nose press snowboard
+Tail press snowboard
+Ollie press
+Manual|manuals
+Nose wheelie
+Casper slide
+Casper stall
+Manual roll
+One-foot manual|one foot manual
+Spacewalk|space walk
+Pogo
+Primo|primo stand|primo slide
+Railstand
+Rail flip
+Finger flip
+Hang ten
+Walk the dog
+Pirouette
+G-turn|g turn
+Shovit
+360 pivot
+Pivot|pivot stall
+Kickturn 180
+Frontside kickturn
+Backside kickturn
+Tic-tac|tic tac
+Carve grind
+Fakie rock
+Rock and roll|rock n roll
+Disaster|frontside disaster|backside disaster
+Blunt stall|blunt
+Nose blunt|nose blunt stall
+Noseblunt slide|nose blunt slide
+Bluntslide|blunt slide
+Tailslide snowboard
+Frontside tailslide
+Backside tailslide
+Frontside noseslide
+Backside noseslide
+Frontside lipslide
+Backside lipslide
+Frontside boardslide|frontside board slide
+Backside boardslide|backside board slide|boardslide|board slide
+Railslide|rail slide snowboard
+Bluntslide snowboard
+Smith stall
+Feeble stall
+Frontside 50-50|frontside 50 50
+Backside 50-50|backside 50 50
+Frontside 5-0|frontside 5 0
+Backside 5-0|backside 5 0
+Frontside smith
+Backside smith
+Frontside feeble
+Backside feeble
+Frontside crooked grind|frontside crooks
+Backside crooked grind|backside crooks|crooks
+Overcrook|overcrooked
+Willy grind|willy
+Salad grind
+Suski grind
+Barley grind
+Hurricane grind|hurricane
+Sugarcane|sugar cane grind
+Losi grind|losi
+Nosegrind revert
+Krooked grind
+Darkslide snowboard
+5-0 grind|five o grind
+50-50 grind|fifty fifty
+Nosegrind 180
+Tailslide 270
+270 on
+270 out
+180 on
+Frontside 180 out
+Backside 180 out
+Shove-it out|shuv out
+Kickflip out|flip out
+Heelflip out
+Kickflip in|flip in
+Heelflip in
+Shove-it in
+Nollie flip in
+Bluntslide revert
+Switch frontside nosegrind
+Hardflip late
+Late flip|late kickflip
+Late shove-it
+Late heelflip
+Late 180
+Ollie north south
+Rail stand
+Fingerflip pirouette
+Kickflip manual
+Wallride|wall ride
+Wallie
+Wall plant
+Bonk|board bonk
+Tail tap
+Nose tap
+Tail tap snowboard
+Nose stall
+Tail stall
+Axle stall snowboard
+Frontside rock
+Backside rock
+Smith grind snowboard
+Box slide|box
+Rail grind
+50-50 snowboard
+Boardslide snowboard
+Lipslide snowboard
+Frontside boardslide snowboard
+Backside lipslide snowboard
+Gap to rail
+Wall ride snowboard
+Tree ride|tree jib|tree bonk
+Butter
+Ollie 180
+Nollie 180 snowboard
+Switch 900
+Switch 1080
+Switch 1260
+Switch 1440
+Frontside double 1080
+Backside triple cork 1440
+Frontside triple cork
+Backside 900 snowboard
+Frontside 900 snowboard
+Inverted aerial
+Backside air snowboard
+Frontside air snowboard
+Alley-oop|alley oop
+Alley-oop 540
+Hand drag
+Eurocarve|euro carve|euro-carve
+Vert air
+McHawk
+Ollie impossible snowboard
+Frontside 540 snowboard
+Backside 540 snowboard
+Haakon
+Front lip
+Back lip
+Lip slide
+Drop-in|drop in ramp
+Air to fakie
+Frontside air to fakie
+Indy to fakie
+Fakie air
+Revert|reverts
+Bertslide|bert slide
+Coleman slide
+Powerslide 180
+Hippie jump
+Ollie over gap
+Grab and spin
+Rewind|rewinds
+Fakie 180
+Fakie 360
+Nose grab 360
+Japan 540
+Underflip 900
+Backflip 360|back 360
+Flair|flair air
+Frontside flair
+Boardslide to fakie
+Nosepick|nose pick
+Frontside nosepick
+Backside nosepick
+Smith grind revert
+Feeble to fakie
+Tail block
+Nose block
+Pivot to fakie|frontside pivot
+Saran wrap
+Pressure flip snowboard
+Tuck knee|tuck knee air
+Frontside tuck knee
+One-footed air|one foot air|one footer
+No-handed air|no hander
+No-footed air|no footer
+Kickflip to fakie
+Heelflip to fakie
+360 flip to fakie
+Ollie to manual
+Body jar
+Frontside body jar
+Feeble body jar
+Bunny hop
+Nose bonk
+Tail bonk
+Wallie snowboard
+Big air
+Halfpipe air|halfpipe jump
+Quarterpipe air
+Straight air|straight jump
+Air
+Spin

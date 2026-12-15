@@ -109,6 +109,61 @@ havana brown
 [deep]
 
 [add]
+Napoleon
+Celtic Shorthair
+Asian Semi-longhair
+Thai Bobtail
+Oriental Longhair
+Colorpoint Longhair
+Domestic Longhair
+Domestic Mediumhair|domestic medium hair
+Moggy|moggie
+American Lynx
+Highland Lynx
+Mojave Spotted
+Torbie
+Tortie
+Caliby
+Dilute Calico
+Orange Tabby
+Mackerel Tabby
+Classic Tabby
+Spotted Tabby
+Siamese Tabby|lynx point
+Bicolor|bicolour
+Harlequin
+Van Pattern
+Smoke
+Golden Persian
+Silver Persian
+Asian Smoke
+Asian Tabby
+Bombay Longhair
+Japanese Bobtail Longhair
+Manx Longhair
+Selkirk Rex Longhair
+American Curl Longhair
+Scottish Fold Longhair
+Exotic Shorthair Longhair
+Wichien Maat
+Konja|kohana
+Bramble
+Si-Sawat
+Russian Black
+Russian Tabby
+Pixie-bob Longhair
+Cyprus Cat
+Anatolian Cat
+Van Kedisi
+Ankara Cat
+Brazilian Longhair
+Chinese Harlequin
+Tabby Point
+Lilac Point
+Seal Point
+Blue Point
+Flame Point
+Chocolate Point
 # spellings the school-safe filter used to refuse (now allowed in check-safe.js)
 maine coon|maine coon cat|coon cat
 # ---- more spellings for answers the list already has

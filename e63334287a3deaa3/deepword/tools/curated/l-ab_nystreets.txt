@@ -594,6 +594,574 @@ exchange place|exchange pl
 extra place|extra pl
 patchin place|patchin pl
 trinity place|trinity pl
+5th Street
+6th Street
+12th Street
+13th Street
+15th Street
+16th Street
+17th Street
+18th Street
+19th Street
+20th Street
+22nd Street
+24th Street
+25th Street
+26th Street
+27th Street
+29th Street
+30th Street
+32nd Street
+33rd Street
+35th Street
+36th Street
+37th Street
+38th Street
+39th Street
+40th Street
+41st Street
+43rd Street
+45th Street
+48th Street
+49th Street
+50th Street
+51st Street
+54th Street
+55th Street
+56th Street
+58th Street
+60th Street
+61st Street
+62nd Street
+63rd Street
+64th Street
+65th Street
+66th Street
+67th Street
+68th Street
+69th Street
+70th Street
+71st Street
+73rd Street
+75th Street
+76th Street
+77th Street
+78th Street
+80th Street
+81st Street
+83rd Street
+84th Street
+85th Street
+87th Street
+88th Street
+89th Street
+90th Street
+91st Street
+92nd Street
+93rd Street
+94th Street
+95th Street
+97th Street
+98th Street
+99th Street
+100th Street
+101st Street
+102nd Street
+103rd Street
+104th Street
+105th Street
+107th Street
+108th Street
+109th Street
+111th Street
+112th Street
+113th Street
+114th Street
+115th Street
+117th Street
+118th Street
+119th Street
+120th Street
+121st Street
+122nd Street
+123rd Street
+124th Street
+126th Street
+127th Street
+128th Street
+129th Street
+130th Street
+131st Street
+132nd Street
+133rd Street
+134th Street
+136th Street
+137th Street
+139th Street
+140th Street
+141st Street
+142nd Street
+143rd Street
+144th Street
+146th Street
+147th Street
+148th Street
+150th Street
+151st Street
+152nd Street
+153rd Street
+154th Street
+156th Street
+157th Street
+158th Street
+159th Street
+160th Street
+162nd Street
+163rd Street
+164th Street
+165th Street
+166th Street
+167th Street
+169th Street
+170th Street
+171st Street
+172nd Street
+173rd Street
+174th Street
+175th Street
+176th Street
+177th Street
+178th Street
+179th Street
+180th Street
+182nd Street
+183rd Street
+184th Street
+185th Street
+186th Street
+187th Street
+188th Street
+189th Street
+190th Street
+191st Street
+192nd Street
+193rd Street
+194th Street
+195th Street
+196th Street
+197th Street
+198th Street
+199th Street
+200th Street
+201st Street
+202nd Street
+203rd Street
+204th Street
+205th Street
+206th Street
+208th Street
+209th Street
+210th Street
+211th Street
+212th Street
+213th Street
+214th Street
+215th Street
+216th Street
+217th Street
+218th Street
+219th Street
+220th Street
+14th Avenue
+15th Avenue
+16th Avenue
+17th Avenue
+19th Avenue
+20th Avenue
+21st Avenue
+23rd Avenue
+24th Avenue
+28th Avenue
+31st Avenue
+32nd Avenue
+33rd Avenue
+34th Avenue
+35th Avenue
+36th Avenue
+39th Avenue
+41st Avenue
+43rd Avenue
+47th Avenue
+48th Avenue
+57th Avenue
+58th Avenue
+59th Avenue
+60th Avenue
+61st Avenue
+62nd Avenue
+63rd Avenue
+64th Avenue
+65th Avenue
+69th Avenue
+73rd Avenue
+75th Avenue
+76th Avenue
+78th Avenue
+94th Avenue
+99th Avenue
+101st Avenue
+103rd Avenue
+111th Avenue
+123rd Avenue
+Lenox Avenue
+Saint Nicholas Terrace
+Lenox Terrace
+Dr Martin Luther King Jr Boulevard
+Miller Highway
+Sutton Place South
+Mitchell Place
+MacDougal Alley
+Milligan Place
+Grove Court
+Weatherly Place
+Union Square East
+Union Square West
+Gramercy Park North
+Gramercy Park South
+Gramercy Park East
+Gramercy Park West
+Fifth Avenue South
+Hanover Street
+Hanover Square
+Coenties Alley
+Mill Street
+Willow Street
+Hoyt Street
+Nevins Street
+Prospect Park Southwest
+Prospect Park East
+Parkside Avenue
+Church Avenue
+Beverley Road
+Ditmas Avenue
+Foster Avenue
+Avenue H
+Avenue I
+Avenue K
+Avenue L
+Avenue M
+Avenue N
+Avenue O
+Avenue P
+Avenue R
+Avenue S
+Avenue T
+Avenue V
+Avenue W
+Avenue X
+Avenue Y
+Avenue Z
+Nassau Avenue
+Greenpoint Avenue
+McGuinness Boulevard
+Meeker Avenue
+Havemeyer Street
+Roebling Street
+North 6th Street
+North 7th Street
+Grand Avenue
+Lafayette Avenue
+Greene Avenue
+Gates Avenue
+Quincy Street
+Halsey Street
+Macon Street
+Decatur Street
+Stuyvesant Avenue
+Ralph Avenue
+Saratoga Avenue
+Pennsylvania Avenue
+Pitkin Avenue
+Sutter Avenue
+Livonia Avenue
+New Lots Avenue
+Liberty Avenue
+Rockaway Avenue
+Rockaway Parkway
+Remsen Avenue
+Glenwood Road
+Farragut Road
+Empire Boulevard
+Lefferts Avenue
+Sterling Place
+St Johns Place
+Lincoln Place
+Prospect Place
+Carroll Street
+Garfield Place
+Montgomery Place
+Prospect Avenue
+Ridge Boulevard
+Colonial Road
+Shore Parkway
+Belt Parkway
+Gowanus Expressway
+Brooklyn Queens Expressway|BQE
+Prospect Expressway
+Long Island Expressway|LIE
+Grand Central Parkway
+Van Wyck Expressway
+Cross Island Parkway
+Clearview Expressway
+Whitestone Expressway
+Jackie Robinson Parkway|Interborough Parkway
+Major Deegan Expressway
+Cross Bronx Expressway
+Bronx River Parkway
+Hutchinson River Parkway
+Bruckner Expressway
+Sheridan Expressway
+Staten Island Expressway
+West Shore Expressway
+Korean War Veterans Parkway
+Crescent Street
+Borden Avenue
+Thomson Avenue
+Queens Plaza North
+Queens Plaza South
+Corona Avenue
+Sanford Avenue
+Parsons Boulevard
+Springfield Boulevard
+Hempstead Avenue
+165th Street Mall
+Guy R Brewer Boulevard
+Farmers Boulevard
+Baisley Boulevard
+Lefferts Boulevard
+Rockaway Beach Boulevard
+Shore Front Parkway
+Seagirt Boulevard
+Eliot Avenue
+Juniper Boulevard
+Seneca Avenue
+Ascan Avenue
+Continental Avenue
+Yellowstone Boulevard
+63rd Drive
+East Fordham Road
+Willis Avenue
+Alexander Avenue
+Brook Avenue
+St Ann's Avenue
+East Tremont Avenue
+University Avenue
+Ogden Avenue
+Shakespeare Avenue
+Bainbridge Avenue
+Allerton Avenue
+Williamsbridge Road
+Eastchester Road
+Baychester Avenue
+Co-op City Boulevard
+Bartow Avenue
+Unionport Road
+Story Avenue
+Longwood Avenue
+Melrose Avenue
+Morris Avenue
+Walton Avenue
+Gerard Avenue
+River Avenue
+East 167th Street
+Johnson Avenue
+West 231st Street
+West 242nd Street
+Kingsbridge Avenue
+Independence Avenue
+Palisade Avenue
+Sycamore Avenue
+Orchard Beach Road
+Targee Street
+Van Duzer Street
+Tompkins Avenue
+Port Richmond Avenue
+Jewett Avenue
+Rockland Avenue
+Richmond Hill Road
+Huguenot Avenue
+Page Avenue
+Bloomingdale Road
+Woodrow Road
+Drumgoole Boulevard
+Seaview Avenue
+Midland Avenue
+Lincoln Avenue
+Sand Lane
+Lily Pond Avenue
+Fingerboard Road
+Narrows Road
+Howard Avenue
+Travis Avenue
+South Avenue
+Western Avenue
+Pike Street
+Rutgers Street
+Jefferson Street
+Montgomery Street
+Gouverneur Street
+Lewis Street
+Willett Street
+Bialystoker Place
+Desbrosses Street
+Watts Street
+Beach Street
+Cortlandt Alley
+Benson Place
+Collister Street
+Staple Street
+Greenwich Avenue
+Eighth Avenue South
+West 11th Street
+West 10th Street
+West 9th Street
+West 12th Street
+West 13th Street
+East 4th Street
+East 7th Street
+East 9th Street
+East 10th Street
+East 12th Street
+East 14th Street
+East 42nd Street
+West 42nd Street
+West 34th Street
+West 57th Street
+East 57th Street
+East 60th Street
+East 72nd Street
+East 79th Street
+East 86th Street
+East 96th Street
+West 96th Street
+West 72nd Street
+West 79th Street
+West 86th Street
+West 110th Street
+West 116th Street
+West 125th Street
+East 116th Street
+East 125th Street
+West 135th Street
+West 145th Street
+West 155th Street
+West 168th Street
+West 181st Street
+West 207th Street
+West 3rd Street
+Korea Way
+Ladies' Mile
+Bloody Angle
+Avenue of the Finest
+Cadman Plaza West
+Tillary Street
+Adams Street
+Boerum Place
+Schermerhorn Street
+Livingston Street
+Willoughby Street
+Flatbush Avenue Extension
+Ashland Place
+St Felix Street
+Fort Greene Place
+Washington Park
+Clermont Avenue
+Carlton Avenue
+Cumberland Street
+Adelphi Street
+Classon Avenue
+Wallabout Street
+Flushing Avenue
+Evergreen Avenue
+Wilson Avenue
+Irving Avenue
+Starr Street
+Troutman Street
+Jefferson Avenue
+Hancock Street
+Putnam Avenue
+Madison Street
+Hart Street
+Willoughby Avenue
+Kosciuszko Street
+Marcy Avenue
+Lee Avenue
+Division Avenue
+Union Avenue
+Lorimer Street
+Calyer Street
+India Street
+Java Street
+Kent Street
+Milton Street
+Noble Street
+Oak Street
+Eagle Street
+Freeman Street
+Box Street
+Commercial Street
+Throop Avenue
+Lewis Avenue
+Patchen Avenue
+Van Brunt Street
+Conover Street
+Reed Street
+Coffey Street
+Beard Street
+Imlay Street
+Richards Street
+Dikeman Street
+Pioneer Street
+Sackett Street
+Degraw Street
+Douglass Street
+Baltic Street
+Wyckoff Street
+Butler Street
+Kane Street
+Tiffany Place
+Strong Place
+Amity Street
+Congress Street
+Hall Street
+Emerson Place
+Myrtle Promenade
+Plaza Street
+Polhemus Place
+Berkeley Place
+Fiske Place
+Windsor Place
+Caton Avenue
+Albemarle Road
+Argyle Road
+Stratford Road
+Marlborough Road
+Rugby Road
+Westminster Road
+Brightwater Court
+Corbin Place
+Oriental Boulevard
+Brighton 6th Street
+Gerritsen Avenue
+Knapp Street
+Bay Ridge Parkway
+Dahlgren Place
+Marine Avenue
+New Utrecht Avenue
+Cropsey Avenue
+Harway Avenue
+Bath Avenue
+Benson Avenue
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

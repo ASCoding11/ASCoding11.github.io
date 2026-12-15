@@ -75,5 +75,88 @@ kwik cricket
 gateball
 bicycle polo
 elephant polo
+squash
+racquetball
+wiffle ball
+tee ball
+rounders
+stoolball
+kilikiti
+stickball
+rackets
+jai alai
+beach tennis
+real tennis
+soft tennis
+frescobol
+chinlone
+sepak takraw
+hacky sack
+footbag net
+croquet
+footgolf
+mini golf
+billiards
+table football
+field hockey
+floorball
+bandy
+shinny
+box lacrosse
+crossminton
+English Billiards
+Three Cushion Billiards
+Bar Billiards
+Bagatelle
+Trick Shot Pool
+Straight Pool
+One Pocket
+Subbuteo
+Bat and Trap
+Knur and Spell
+Town Ball
+Vintage Base Ball
+Brannbal
+Baseball5
+Fastpitch Softball
+Slowpitch Softball
+Over the Line
+Corkball
+Cricket Sixes
+T20 Cricket
+Test Cricket
+Beach Cricket
+Tape Ball Cricket
+Gully Cricket
+Single Wicket
+Jeu de Paume
+Court Tennis
+Lawn Tennis
+Hardcourt Tennis
+Hardball Squash
+Eton Fives
+Rugby Fives
+Pelota Mixteca
+Valencian Pilota
+Xare
+Pala
+Paleta
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Polocrosse
+Horse Polo
+Snow Polo
+Hardcourt Bike Polo
+Golf Putting
+Long Drive Golf
+Speed Golf
+Urban Golf
+Adventure Golf
+Ice Golf
+Snow Golf
+Rink Hockey
+Bandy Rink
+Skee-Ball
 
 [drop]

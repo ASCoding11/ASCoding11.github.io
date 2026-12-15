@@ -181,6 +181,395 @@ paddle ball
 hopscotch stone
 
 [add]
+# plural spellings that belong to the singular answer
+# ---- more answers (batch 62)
+NBA basketball
+WNBA ball
+Spalding basketball
+Wilson basketball
+Molten volleyball
+Mikasa volleyball
+Wimbledon tennis ball
+Penn tennis ball
+Titleist golf ball
+practice golf ball
+foam golf ball
+range ball
+Kong ball
+rubber bone
+hamster ball
+bouncy dog toy
+lacrosse ball massage
+spiky massage ball
+peanut ball
+birthing ball
+hopper ball for kids
+balance ball
+balance board
+wobble board
+trampoline mini
+fitness trampoline
+water trampoline bounce
+bounce pad
+bouncy pad
+launch pad trampoline
+jumping pillow farm
+air pillow
+bouncing pillow
+inflatable bouncer
+jumper bounce house
+combo bouncer
+water bouncer
+dry slide bouncer
+obstacle bouncer
+bouncy castle hire
+Little Tikes bouncer
+bunny hop
+Flubber goo
+Gak slime
+bounce putty
+crazy aaron's thinking putty
+bounce back toy
+Pokemon Spoink
+Pokemon Jigglypuff
+Jigglypuff
+Grumpig
+Tigger the tiger
+Sony Bravia balls
+Wham-O Superball
+Zectron
+Super Bounce ball
+Stomp rocket
+Jumping jack firework
+jumping jack toy
+marble run marble
+Galton board ball
+pinball ricochet
+foosball ball
+beer pong ball
+bouncing quarter
+bounce coin
+tossed coin
+dice on a table
+basketball dribble
+soccer juggle
+volleyball dig
+tennis rally ball
+squash rally ball
+handball rally
+racquetball rally
+yo yo trick
+Tigger bouncing
+Sonic spring
+Kirby ball
+Angry Birds bird
+Doodle jump character
+Geometry Dash cube
+Pogostuck
+Rocket League car
+Fall Guys bean
+bouncing dollar
+returned check
+bouncing email
+bounce message
+bounce music
+New Orleans bounce
+bounce beat
+bouncing baby boy
+bouncing baby girl
+toddlers on a trampoline
+excited child
+hyperactive puppy
+bouncy curls
+bouncy ponytail
+bouncy bob
+bouncy waves
+jelly belly
+jiggly jello
+# ---- more answers (batch 62)
+high bounce ball
+glow ball
+light up ball
+spiky ball
+massage ball
+slam ball
+four square ball
+tetherball
+wallball
+paddle tennis ball
+badminton birdie
+squash
+table tennis
+Australian rules football
+water polo
+volleyball ball
+beach volleyball
+foosball
+handball ball
+korfball
+roundball
+gator skin ball
+koosh ball
+jump ball
+pogo jumper
+spring stilts
+kangaroo shoes
+moonwalk
+vault springboard
+diving springboard
+Olympic trampoline
+spring horse
+bouncer seat
+exersaucer
+bike with suspension
+leaf spring
+trampoline bed
+hammock
+hair elastic
+bob haircut
+bouncing boy
+hyper kid
+energetic puppy
+border collie
+husky
+poodle
+labrador
+corgi
+pomeranian
+chihuahua
+lamb in spring
+mule deer
+white tailed deer
+gerenuk
+dik dik
+duiker
+klipspringer antelope
+chamois
+markhor
+leopard frog
+poison dart frog
+glass frog
+wood frog
+rabbit hopping
+cottontail
+snowshoe hare
+pika
+bilby
+red kangaroo
+grey kangaroo
+rock wallaby
+quoll
+jerboa mouse
+desert jumping mouse
+springtail insect
+flea beetle
+cat flea
+# (merged into katydid)
+leafhopper insect
+jumping bristletail
+jumping plant louse
+grasshopper mouse
+spider monkey
+squirrel monkey
+capuchin
+tamarin
+marmoset
+indri
+ring tailed lemur
+kangaroo mother
+tigger too
+Bouncy from Teletubbies
+Pogo the clown
+Spring Man
+Sonic the Hedgehog
+Mario jumping
+Yoshi
+Q bert
+Arkanoid ball
+pinball machine ball
+Rocket League ball
+loading spinner
+notification badge
+GIF
+bouncing text
+bouncing arrow
+scroll bounce
+rubber band scrolling
+email bounce
+bounced check
+bounce rate
+bounce back
+basketball rebound
+echo in a cave
+echo in a canyon
+radar wave|radar waves
+seismic wave
+ocean wave
+water ripple
+stone skipping on water
+raindrops on puddles
+water droplets on a hot pan
+oil in a hot pan
+mustard seeds
+peas on a plate
+gumdrops
+jelly beans
+jelly dessert
+mochi balls
+bouncy egg experiment
+bounce ball game
+dribble
+dribbling basketball
+dribbling soccer ball
+bounce pass
+chest pass
+bounce shot
+bank shot
+carom
+ricochet shot
+trick shot
+croquet ball
+bowling ball
+Koosh
+hacky sack ball
+sepak takraw
+pelota vasca
+lacrosse
+roller hockey ball
+street hockey ball
+dodgeball ball
+gaga ball
+pickleball ball
+stickball
+pinkie ball|pink pearl ball
+Spalding ball
+handball blue ball
+stoopball
+balloon ball
+balloon animal
+helium balloon
+air cushion
+gel cushion
+memory foam
+wrestling mat
+bouldering mat
+bouncy floor
+sprung dance floor
+cushion of a pool table
+snooker cushion
+trampoline gymnast
+freestyle skier
+skateboarder ollie
+basketball dunk
+cheerleader flyer
+cheerleading stunt
+diver on a springboard
+stuntman
+circus performer
+trapeze artist
+kangaroo boxer
+pogo stick rider
+skipping
+hopscotch
+leapfrog
+sack race
+space hopper race
+three legged race
+jumping jacks
+star jumps
+box jumps
+squat jumps
+tuck jumps
+plyometrics
+bouncing on a bed
+bouncing on a sofa
+bouncing on a ball
+bouncing on knees
+baby on knee
+toddler on bed
+kids on trampoline
+excited fans
+festival crowd
+ravers
+dance party
+bass speaker
+snare drum
+bass drum
+kick drum
+timpani
+tambourine
+marimba mallet
+piano hammer
+guitar string
+bass string
+rubber string
+slack rope
+trampoline net
+safety netting
+moss carpet
+quaking bog
+foam sponge
+marshmallow fluff
+pillow fight pillow
+cushion fort
+inflatable chair
+inflatable pillow
+inflatable boat
+raft on rapids
+boat on waves
+jet ski on waves
+speed boat on chop
+helicopter landing
+lunar lander
+Mars rover airbag
+Pathfinder airbag
+space capsule
+Apollo capsule
+low gravity
+bouncing bomb dam busters
+car over speed bumps
+speed bump
+pothole
+off road truck
+go kart
+tractor seat
+train carriage
+trotting horse
+cantering horse
+galloping horse
+donkey
+bouncing bull
+bucking horse
+dog on a trampoline
+spring toy
+jack in the box toy
+bobble head toy
+bobblehead doll
+hula girl dashboard doll
+dashboard dog
+Bouncy ball machine
+yo yo ball
+paddle ball toy
+bilboquet|cup and ball
+kendama
+Newton cradle balls
+executive toy
+stress toy
+squishy toy
+squishmallow
+silly putty egg
+gak
+slime ball
+Adidas Boost
+platform shoes
+moon shoes
+spring shoes
+bouncy boots
+cloud shoes
+pogo shoes
+stilts
+bouncing stilts
+jumping shoes
 # ---- more spellings for answers the list already has
 ball|balls|bouncing ball|bouncy balls|rubber balls|hi bounce ball|playground ball|kickball|ball pit ball|red rubber ball
 basketball|basketballs|basket ball
@@ -262,7 +651,7 @@ tyre|tyres|wheel|wheels|car tyre|rubber tyre
 tire|tires|car tire
 inner tube|inner tubes|rubber ring|tube
 ricochet|ricochets|ricocheting bullet|bullet|rebound|cannonball|skipping cannonball
-radar|radar signal|radar waves|radio waves|radio wave|radio signal|microwaves
+radar|radar signal|radio waves|radio wave|radio signal|microwaves
 signal|signals|wifi|wifi signal|phone signal|satellite signal
 light|light beam|light rays|sunlight|light off a mirror|ray of light|photon|photons|reflection|reflections
 laser|lasers|laser beam|laser pointer
@@ -443,7 +832,7 @@ Serval|servals|caracal
 Tarsier|tarsiers
 Bettong|potoroo|rat kangaroo
 Leafhopper|treehopper|planthopper
-Katydid|bush cricket
+Katydid|bush cricket|katydids
 Jack jumper ant|jumping ant|jack jumper
 Rebounder net|rebound net|pitchback|crazy catch|rebound wall
 skipping rope|double dutch|skipping ropes|jump ropes

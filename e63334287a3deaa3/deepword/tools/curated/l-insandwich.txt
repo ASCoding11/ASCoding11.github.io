@@ -157,6 +157,335 @@ stuffing
 cranberry sauce
 
 [add]
+# plural spellings that belong to the singular answer
+cheese slice|cheese slices
+pickled carrot|pickled carrots
+green chile|green chiles
+menchi katsu
+ebi katsu
+kiwi fruit
+mandarin oranges
+green chutney
+tamarind chutney
+paneer tikka
+picadillo
+carne mechada
+mojo pork
+caponata
+stracciatella
+squacquerone
+mett
+matjes
+bismarck herring
+lingonberry jam
+spam fritter
+potted shrimp
+olive loaf
+pickle loaf
+souse
+waldorf salad
+grapes
+nori|seaweed
+furikake
+umeboshi
+unagi
+tempura shrimp
+korean fried chicken
+lemongrass pork
+potato sticks
+shoestring fries
+onion straws
+custard
+clotted cream
+buttercream
+frosting
+toffee
+dates
+dried apricots
+blueberries
+raspberries
+rhubarb jam
+gooseberry jam
+cloudberry jam
+brick cheese
+teleme
+oka
+esrom
+danbo
+havarti dill
+mimolette
+beaufort
+abondance
+fontal
+montasio
+bel paese
+stracchino
+crescenza
+robiola
+caciocavallo
+pecorino romano
+ricotta salata
+bocconcini
+kasseri
+kefalotyri
+graviera
+manouri
+akawi
+nabulsi
+queso de bola
+kesong puti
+mahon
+idiazabal
+tetilla
+zamorano
+cabrales
+garrotxa
+drunken goat
+humboldt fog
+sheep cheese
+stinking bishop
+shropshire blue
+lincolnshire poacher
+applewood cheese
+cornish brie
+cashel blue
+dubliner
+sharp provolone
+nicoise salad
+virginia ham
+honey roast ham
+ham hock
+pulled ham
+chicken thigh
+chicken souvlaki
+chicken kebab
+chicken satay
+tandoori chicken
+butter chicken
+chicken korma
+chicken caesar
+chicken schnitzel
+popcorn chicken
+chicken wings
+hot chicken|nashville hot chicken
+fried chicken thigh
+duck confit
+peking duck
+smoked duck
+lamb kofta
+lamb shawarma
+pulled lamb
+veal cutlet
+veal
+venison
+bison
+elk
+turkey meatballs
+chicken meatballs
+philly steak
+flank steak
+burnt ends
+beef jerky
+biltong
+roast pork loin
+pork cutlet
+pork schnitzel
+pork floss
+cochinita pibil
+al pastor
+chorizo sausage
+lorne sausage|square sausage
+cumberland sausage
+lincolnshire sausage
+knackwurst
+weisswurst
+bockwurst
+boudin
+linguica
+loukaniko
+fennel salami
+finocchiona
+lardo
+culatello
+guanciale
+beef pastrami
+turkey pastrami
+corned beef hash
+roast beef and horseradish
+surimi
+salmon salad
+sprats
+tempura
+grilled fish
+mahi mahi
+swordfish
+seared tuna
+ahi tuna
+salmon patty
+deviled egg
+egg yolk
+tamagoyaki
+quail egg
+lambs lettuce
+endive
+frisee
+roma tomato
+leek
+yellow pepper
+padron peppers
+poblano
+roasted poblano
+# (merged into green chile)
+habanero
+serrano pepper
+scotch bonnet
+# (merged into pickled carrot)
+pickled ginger
+pickled eggs
+pickled mushrooms
+grilled portobello
+shiitake
+mushroom pate
+garlic butter
+herb butter
+unsalted butter
+cultured butter
+ghee
+vegan butter
+cream cheese and chives
+whipped cream cheese
+neufchatel
+# (merged into cheese slice)
+smoked cheese
+aged cheddar
+mild cheddar
+white cheddar
+red cheddar
+cheddar jack
+smoked mozzarella
+scamorza
+provolone piccante
+pecorino
+grana padano
+gorgonzola dolce
+roquefort
+dolcelatte
+cambozola
+port salut
+reblochon
+morbier
+tomme
+cantal
+caerphilly
+derby cheese
+sage derby
+cornish yarg
+leerdammer
+maasdam
+tilsit
+limburger
+butterkase
+halloumi fries
+queso panela|panela
+cotija
+chihuahua cheese
+asadero
+cheese curds
+queso dip
+beer cheese
+fondue
+welsh rarebit
+vegan cream cheese
+cashew cheese
+nutritional yeast
+avocado slices
+carrot salad
+celeriac remoulade
+napa cabbage
+bok choy
+kale chips
+swiss chard
+collard greens
+mustard greens
+beet greens
+sunflower sprouts
+radish sprouts
+mung bean sprouts
+snow peas
+sugar snap peas
+peas
+mushy peas
+edamame
+black beans
+pinto beans
+kidney beans
+white beans
+lentils
+dal
+chana masala
+aloo
+pringles
+pretzels
+crushed crackers
+croutons
+fried shallots
+pancetta crisps
+prosciutto crisps
+chicken slices
+beef slices
+ham slices
+charcuterie
+mustard seeds
+german mustard
+creole mustard
+beer mustard
+truffle mayo
+blue cheese dressing
+green goddess
+truffle oil
+sesame oil
+sesame seeds
+poppy seeds
+flax seeds
+sunflower seeds
+pumpkin seeds
+pine nuts
+pistachios
+almonds
+peanuts
+nut butter
+pistachio cream
+speculoos spread
+white chocolate spread
+grated chocolate
+cocoa powder
+pear slices
+peach slices
+mango
+blackberry jam
+blueberry jam
+cherry jam
+plum jam
+damson jam
+quince paste|membrillo
+guava paste
+redcurrant jelly
+onion jam
+tomato jam
+bacon onion jam
+apple chutney
+dill relish
+hot dog relish
+taco meat
+beef mince
+keema
+jerk pork
+oxtail
+braised beef
+pot roast
+yorkshire pudding
+bread stuffing
+chestnut stuffing
 # ---- more spellings for answers the list already has
 cheese|sliced cheese|grated cheese|slice of cheese|melted cheese|cheese slice|cheeze
 ham|sliced ham|deli ham|honey ham|smoked ham|boiled ham|wafer thin ham|black forest ham|country ham|cooked ham

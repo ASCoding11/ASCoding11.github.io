@@ -168,3 +168,45 @@ One hour run|hour run|one hour
 Wheelchair racing|wheelchair race|wheelchair marathon|wheelchair 1500
 Universal relay|4x100 universal relay
 Frame running|racerunning|race running
+# More events: road and mountain running, the old two-handed and Greek-style throws, old steeplechase and walk distances, seated para throws, youth events and old relays.
+Middle distance|middle distance running
+Long distance running|distance running|long distance
+Road running|road race
+Mountain running|mountain race|uphill running
+Trail running|trail race
+10 mile run|10 miles|ten mile run
+15 km road race|15k|15 km
+20 km run|20k run|20 km road race
+25 km run|25k
+30 km run|30k
+Two handed shot put
+Two handed discus
+Two handed javelin
+Greek style discus
+Freestyle javelin
+2500m steeplechase
+4000m steeplechase
+3200m steeplechase
+5 mile run|five mile run
+4 mile team race
+1500m race walk|1500m walk
+3500m race walk|3500m walk
+10 mile walk
+Seated shot put
+Seated discus
+Seated javelin
+Vortex throw|howler throw
+Medicine ball throw
+Hexathlon
+Athletics triathlon
+Tetrathlon
+4x110 hurdle relay
+1 mile relay|mile relay
+4x100 yard relay
+4x440 relay
+4x880 relay
+Hurdles relay
+30 meters
+40 yard dash|40 yard|40 yards
+75 meters
+80 meters

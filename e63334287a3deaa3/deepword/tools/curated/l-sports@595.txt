@@ -101,6 +101,88 @@ powerchair football
 wheelchair curling
 wheelchair fencing
 ice speedway
+cycle polo
+Para Cycling
+Electric Wheelchair Hockey
+Inline Hockey
+Quad Skating
+Aggressive Inline Skating
+Roller Soccer
+Skate Cross
+Downhill Skateboarding
+Freestyle Skateboarding
+Vert Skating
+Street Skateboarding
+Park Skating
+Mountain Unicycling
+Trials Unicycling
+Unicycle Hockey
+Unicycle Basketball
+Dirt Jumping
+Slopestyle Mountain Biking
+Cross Country Mountain Biking
+Fat Biking
+Track Sprint
+Team Pursuit
+Individual Pursuit
+Madison Cycling
+Omnium
+Time Trial Cycling
+Criterium Racing
+Hill Climb Cycling
+Hardcourt Bike Polo
+Velodrome Racing
+Recumbent Racing
+Pump Track Racing
+Scooter Racing
+Electric Scooter Racing
+Stock Car Racing
+Late Model Racing
+Enduro Motorcycling
+Hare Scrambles
+Grass Track Racing
+Long Track Speedway
+Hillclimb Motorcycling
+Land Speed Racing
+Rally Raid
+Baja Racing
+Rock Crawling
+Mud Bogging
+Truck Pulling
+Drift Racing
+Time Attack
+Gymkhana
+Formula Two
+Formula Three
+Formula Ford
+Le Mans Racing
+Radio Controlled Car Racing
+Street Luge
+Kite Buggying
+Kite Landboarding
+Chuckwagon Racing
+Six Day Racing
+Stage Racing
+Tour Cycling
+Bike Packing
+Randonneuring
+Audax
+Touring Cycling
+Penny Farthing Racing
+Tandem Cycling
+Mountain Bike Marathon
+Enduro Mountain Biking
+Downhill Racing
+Four Cross
+Dual Slalom
+Freeride Mountain Biking
+Trials Riding
+Flatland BMX
+Street BMX
+Vert BMX
+Cycle Speedway
+Indoor Cycling
+Roller Derby
 
 [drop]
 street hockey

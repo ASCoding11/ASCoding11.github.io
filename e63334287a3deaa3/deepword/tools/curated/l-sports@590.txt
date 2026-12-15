@@ -90,5 +90,106 @@ shuffleboard
 table shuffleboard
 beep baseball
 basque pelota
+speedminton
+jai alai
+pelota
+fives
+rackets
+footgolf
+disc golf
+horseball
+underwater hockey
+gilli danda
+stickball
+streetball
+frescobol
+beach tennis
+sled hockey
+fencing
+kendo
+historical fencing
+naginata
+jousting
+gatka
+iaido
+canoe polo
+skittles
+tejo
+Ball Hockey
+Dek Hockey
+Inline Hockey
+Pond Hockey
+Rinkball
+Unicycle Hockey
+Underwater Ice Hockey
+Electric Wheelchair Hockey
+Bandy Rink
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Polocrosse
+Horse Polo
+Snow Polo
+Yak Polo
+Segway Polo
+Camel Polo
+Cycle Polo
+Hardcourt Bike Polo
+Jeu de Paume
+Court Tennis
+Lawn Tennis
+Hardball Squash
+Pelota Mixteca
+Valencian Pilota
+Xare
+Pala
+Paleta
+Bat and Trap
+Knur and Spell
+Trap Ball
+Town Ball
+Vintage Base Ball
+Brannbal
+Fastpitch Softball
+Slowpitch Softball
+Over the Line
+Corkball
+Cricket Sixes
+T20 Cricket
+Test Cricket
+Beach Cricket
+Tape Ball Cricket
+Gully Cricket
+Single Wicket
+Blind Cricket
+Wheelchair Softball
+Pool
+English Billiards
+Three Cushion Billiards
+Bar Billiards
+Trick Shot Pool
+Straight Pool
+One Pocket
+Golf Putting
+Long Drive Golf
+Speed Golf
+Urban Golf
+Crazy Golf
+Adventure Golf
+Ice Golf
+Snow Golf
+Stick Curling
+Para Badminton
+Para Table Tennis
+Kenjutsu
+Bojutsu
+Jukendo
+Singlestick
+Quarterstaff
+Canne de Combat
+Sport Fencing
+Epee
+Foil Fencing
+Sabre Fencing
 
 [drop]

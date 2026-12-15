@@ -154,6 +154,294 @@ ride the cyclone
 [deep]
 
 [add]
+Raisin
+Shenandoah
+Irene
+Good News
+Lady Be Good
+Oh Kay
+Strike Up the Band
+Babes in Toyland
+Naughty Marietta
+The Red Mill
+Sally
+Sunny
+Roberta
+Music in the Air
+DuBarry Was a Lady|du barry was a lady
+Panama Hattie
+Something for the Boys
+Mexican Hayride
+Out of This World
+Jumbo|billy roses jumbo
+Too Many Girls
+By Jupiter
+A Connecticut Yankee|connecticut yankee
+Bloomer Girl
+Up in Central Park
+St. Louis Woman|saint louis woman
+Street Scene
+Lost in the Stars
+Gentlemen Prefer Blondes
+Top Banana
+Wish You Were Here
+Fanny
+Plain and Fancy
+Happy Hunting
+Jamaica
+New Girl in Town
+Goldilocks
+Take Me Along
+Destry Rides Again
+Greenwillow
+Wildcat
+Tenderloin
+Milk and Honey
+Irma La Douce
+Sail Away
+No Strings
+Mr. President
+Here's Love
+High Spirits
+Fade Out Fade In
+What Makes Sammy Run
+Ben Franklin in Paris
+Baker Street
+Flora the Red Menace
+Skyscraper
+Walking Happy
+Henry Sweet Henry
+How Now Dow Jones
+Illya Darling
+Celebration
+The Rothschilds
+Two by Two
+Sugar
+Don't Bother Me I Can't Cope
+The Magic Show
+Rex
+I Love My Wife
+On the Twentieth Century|on the 20th century
+They're Playing Our Song
+Sugar Babies
+Woman of the Year
+My One and Only
+Doonesbury
+The Tap Dance Kid
+The Mystery of Edwin Drood|drood
+Smile
+Teddy and Alice
+Starmites
+Black and Blue
+Nick and Nora
+Swing!
+Taboo
+Never Gonna Dance
+Brooklyn the Musical|brooklyn
+Lestat
+LoveMusik|love musik
+A Catered Affair|catered affair
+Women on the Verge of a Nervous Breakdown
+Baby It's You
+Lysistrata Jones
+Scandalous
+Soul Doctor
+After Midnight
+Doctor Zhivago|dr zhivago musical
+Allegiance
+Prince of Broadway
+Evening Primrose
+Bounce
+Here We Are
+Marry Me a Little
+Side by Side by Sondheim
+Putting It Together
+The Rink
+The Visit
+70 Girls 70|seventy girls seventy
+The Grand Tour
+All American
+It's a Bird It's a Plane It's Superman|superman musical
+The Body Beautiful
+Love Life
+1600 Pennsylvania Avenue
+Carmelina
+Dance a Little Closer
+I'd Rather Be Right
+I Married an Angel
+Present Arms
+Dearest Enemy
+Peggy-Ann
+Tip-Toes|tiptoes
+Let 'Em Eat Cake
+Show Girl
+Rosalie
+Treasure Girl
+Pardon My English
+Fifty Million Frenchmen
+Red Hot and Blue
+Let's Face It
+Miss Liberty
+As Thousands Cheer
+This Is the Army
+Louisiana Purchase
+Very Good Eddie
+Leave It to Jane
+Oh Boy!
+The Cat and the Fiddle
+Very Warm for May
+The Threepenny Opera|three penny opera
+Rise and Fall of the City of Mahagonny|mahagonny
+One Touch of Venus
+Knickerbocker Holiday
+Johnny Johnson
+Happy End
+Mass|bernstein mass
+Hazel Flagg
+Shinbone Alley
+Hit the Deck
+Whoopee
+Rio Rita
+Blackbirds of 1928|blackbirds
+Runnin' Wild
+Hellzapoppin
+Pins and Needles
+The Cradle Will Rock
+Carmen Jones
+Cabin in the Sky
+Rose-Marie
+The Vagabond King
+The New Moon
+The Firefly
+Maytime
+Blossom Time
+The Chocolate Soldier
+Die Fledermaus|fledermaus
+Orpheus in the Underworld
+The Land of Smiles
+Countess Maritza
+Blitz!
+Maggie May
+Pickwick
+Charlie Girl
+Robert and Elizabeth
+The Commitments
+Spend Spend Spend
+The Go-Between
+Fisherman's Friends the Musical|fishermans friends
+The Lord of the Rings musical|lord of the rings the musical
+Mrs Henderson Presents
+Kipps
+The Hired Man
+Bombay Dreams
+The Beautiful Game
+Jeeves
+The Likes of Us
+The Pirate Queen
+Marguerite
+King David
+Weird Romance
+Hot Feet
+Come Fly Away
+Ring of Fire
+Always Patsy Cline
+Love Janis
+Beehive
+Leader of the Pack
+Let It Be
+Daddy Long Legs
+The Times They Are A-Changin'
+Dreamboats and Petticoats
+A Night with Janis Joplin
+Here You Come Again
+Les Dix Commandements|the ten commandments musical
+Le Roi Soleil|roi soleil
+Don Juan
+Cleopatre|cleopatra musical
+1789 Les Amants de la Bastille|1789
+Ludwig II
+Ich war noch niemals in New York
+Hinterm Horizont
+Marie Antoinette
+The Last Empress
+Death Note the Musical
+Fan Letter
+Lady Bess
+Lyle Lyle Crocodile
+Purple Rain
+Pennies from Heaven
+Swing Kids
+Everyone Says I Love You
+Viva Las Vegas
+Doctor Dolittle|dr dolittle
+Star!
+Lili
+Royal Wedding
+Take Me Out to the Ball Game
+The Pirate
+Ziegfeld Follies
+The Great Ziegfeld
+The Broadway Melody
+The Jazz Singer
+Gold Diggers of 1933
+Footlight Parade
+Flying Down to Rio
+Follow the Fleet
+Shall We Dance
+High Society
+Les Girls
+It's Always Fair Weather
+Lost Horizon
+Lady and the Tramp
+Dumbo
+Sing 2
+Trolls World Tour
+Camp Rock 2|camp rock 2 the final jam
+Descendants 2
+Descendants 3
+Zombies 2
+Zombie Prom
+Ruthless!
+Silence! The Musical
+Lucky Stiff
+Hello Again
+John and Jen
+Marie Christine
+Myths and Hymns
+In Trousers
+March of the Falsettos
+A Man of No Importance
+Dessa Rose
+The Glorious Ones
+My Favorite Year
+Knoxville
+Little Miss Sunshine
+Fly by Night
+Edges
+The Burnt Part Boys
+Lizzie
+Jasper in Deadland
+The Mad Ones
+The Spitfire Grill
+Murder for Two
+Ratatouille the TikTok Musical|ratatouille musical
+Peter and the Starcatcher
+Jerry Springer the Opera
+The Secret Life of Bees
+Funny Lady
+For Me and My Gal
+Babes on Broadway
+Cover Girl
+Words and Music
+Till the Clouds Roll By
+Three Little Words
+On Moonlight Bay
+By the Light of the Silvery Moon
+Tea for Two
+Lullaby of Broadway
+Love Me or Leave Me
+Hans Christian Andersen
+There's No Business Like Show Business
 # ---- more spellings for shows the list already has
 hamilton|hamilton an american musical|hamilton the musical|hamilton musical|hamilten
 wicked|wicked the musical|wicked for good|wicked part 2|wicked part two|wicked part one|wicked 2|wicked musical

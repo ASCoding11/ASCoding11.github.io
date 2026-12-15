@@ -87,6 +87,101 @@ knee high to a grasshopper
 [deep]
 
 [add]
+smallish
+littlish
+tinyish
+pint size
+pocket size
+pocketable
+handheld
+hand sized
+mini sized
+miniscule
+minuscular
+microscopical
+ultramicroscopic
+nanoscopic
+submicroscopic
+barely visible
+infinitesimally small
+teeny tiny
+teentsy
+teensy weensy
+itty bitty teeny weeny
+eensy
+eensy weensy
+ittle
+leetle
+tiddy
+dinky little
+pygmy
+pigmy
+dwarfish
+dwarfed
+gnomish
+fairy sized
+thumb sized
+finger sized
+fist sized
+coin sized
+button sized
+bean sized
+grain sized
+rice sized
+ant sized
+mouse sized
+kitten sized
+bug sized
+pin sized
+cut down
+scaled down
+downsized
+reduced
+shrunk
+abridged
+abbreviated
+truncated
+curtailed
+little bitty
+squat little
+runtish
+underdeveloped
+undergrown
+kiddie
+kiddy
+kid sized
+scanty
+thin on the ground
+few
+few and far between
+scarce
+in short supply
+meagre
+skimpy little
+stingy little
+tinpot little
+small time
+slight little
+pokey
+cramped little
+poky little
+sweet little
+dainty little
+delicate little
+puny little
+knee high
+toddler sized
+bite size
+mouth sized
+sample size
+micro mini
+ultra compact
+super compact
+compact sized
+space saving
+low profile
+slimline little
+slender little
 # ---- more spellings for answers the list already has
 little|lil
 teeny|teeny tiny|teeny little

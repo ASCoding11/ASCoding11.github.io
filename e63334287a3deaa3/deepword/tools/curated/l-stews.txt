@@ -165,6 +165,152 @@ cream stew
 [deep]
 
 [add]
+Pheasant casserole
+Steak and ale casserole
+Crab curry
+Lobster curry
+Mussel curry
+Squid curry
+Thai red duck curry
+Chana dal
+Aloo palak
+Jackfruit curry
+Lamb kofta curry
+Kheema matar
+Methi chicken
+Chicken do pyaza
+Kashmiri chicken
+Malabar fish curry
+Lamb rendang
+Kari kambing
+Massaman beef
+Kaeng phanaeng
+Japanese beef curry
+Haitian goat stew|kabrit
+Cabrito stew
+Trinidad curry duck
+Curry crab and dumplings
+Chicken colombo|colombo
+Massalé
+Bunny chow curry
+Chicken potjie
+Kedjenou
+Sauce graine
+Palm butter
+Owo soup
+Groundnut chop
+Garden egg stew
+Tagine kefta
+Tfaya
+Merguez stew
+Mloukhieh
+Kibbeh bil saniyeh
+Yakhnet
+Fasoulia bi lahme
+Piti stew
+Bozbash stew
+Chanakhi stew
+Chakapuli
+Ajapsandali
+Khorkhog
+Dongbei stew
+Luan dun
+Lu rou
+Three cup chicken
+Clay pot chicken
+Hong Kong curry
+Curry fish balls
+Mala xiang guo
+Mongolian hotpot
+Taiwanese beef stew
+Korean beef stew
+Dak bokkeum
+Haemul jeongol
+Japanese stew
+Ishikari nabe
+Kiritanpo nabe
+Sukiyaki nabe
+Curry nabe
+Nikujaga stew
+Filipino stew
+Menudo Filipino
+Thit bo kho
+Cambodian curry
+Kare
+Sayur asem
+Rendang tok
+Dhal curry
+Kiri hodi
+Nepalese curry
+Dal bhat
+Kwati soup
+Bhutanese stew
+Datshi
+Maldivian curry
+Mas riha curry
+Pakistani curry
+Afghan stew
+Bangladeshi curry
+Rezala
+Chingri bhuna
+Dak bungalow chicken
+Railway mutton curry
+Mappas
+Prawn balchao
+Varutharacha curry
+Mangalorean curry
+Kundapur chicken
+Andhra chicken curry
+Gongura mutton
+Chettinad mutton
+Kozhi kuzhambu
+Olan curry
+Erissery curry
+Pulissery curry
+Mor kulambu
+Dal dhokli
+Sev tameta
+Lasaniya batata
+Gatte ki sabzi
+Ker sangri
+Laal maas curry
+Safed maas
+Jungli maas
+Goshtaba curry
+Pindi chole
+Amritsari chole
+Aloo baingan
+Aloo shimla mirch
+Mix veg
+Veg jalfrezi
+Malai kofta curry
+Dum ka murgh
+Murgh musallam
+Chicken changezi
+Chicken lababdar
+Chicken rezala
+Mutton rezala
+Mutton do pyaza
+Kid stew
+Lamb navarin
+Fish pie
+Sausage and mash casserole
+Chicken and leek casserole
+Chicken and mushroom casserole
+Chicken and chorizo casserole
+Chorizo stew
+Carne en su jugo
+Olla podrida stew
+Marmitako stew
+Pollo en pepitoria
+Patatas a la riojana
+Feijoada stew
+Bobó
+Carne de panela
+Chanfana stew
+Alcatra
+Cabidela
+Carne de porco a alentejana
 # ---- more spellings for answers the list already has
 beef stew|stewed beef|beef and vegetable stew|dinty moore|dinty moore beef stew|beef stew with potatoes|hearty beef stew|stew beef|stew meat|beef and barley stew|old fashioned beef stew|hawaiian beef stew|beef in ale|steak and ale stew|beef and ale stew|stews
 chili|chili beans|bowl of chili|beef chili|chili with beans|chilli beef|chili soup|homemade chili|wendys chili|hot dog chili|chile con carne|chili con carne with beans

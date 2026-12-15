@@ -121,6 +121,293 @@ stanley the bugman
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+lakitu bro|lakitu bros
+Fire Bro
+Sumo Bro
+Jumping Piranha Plant
+Big Boo
+Splunkin
+Nep-Enut|nep enut
+Spike
+Bill Blaster
+Missile Bill
+Parabomb
+Grrrol
+Parabones
+# (merged into lakitu bro)
+Fishin' Boo|fishin boo
+Magikoopa
+Super Koopa
+Goombaria
+Goompa
+Goomama
+Goompapa
+Merlow
+Merluvlee
+Merlee
+Chuck Quizmo
+Russ T
+Rowf
+Rhuff
+Mamar
+Skolar
+Muskular
+Misstar
+Klevar
+Kalmar
+Moustafa
+Buzzar
+Lantern Ghost
+Big Lantern Ghost
+Fuzzipede
+Kent C Koopa
+Bootler
+Duplighost
+Admiral Bobbery
+Grubba
+Jolene
+Smorg
+Prince Mush
+Petuni
+Puni Elder
+Jabble
+Mayor Kroop
+Koopley
+Ishnail
+Don Pianta
+Frankie
+Francesca
+Bandy Andy
+Pine T
+Podley
+Charlieton
+Darkly
+Bub
+Bub-ulber|bub ulber
+Bestovius
+Luvbi
+Jaydes
+Grambi
+Blumiere
+Timpani
+Carrie
+Thoreau
+Boomer
+Slim
+Thudley
+Fleep
+Cudge
+Dottie
+Barry
+Dashell
+Piccolo
+Tiptron
+Old Man Watchitt
+Bobby
+Captain T Ode
+Earth Vellumental
+Water Vellumental
+Fire Vellumental
+Ice Vellumental
+Rookie
+Lady Lima
+Hoohooros
+Blablanadon
+Chuckolator
+Tolstar
+Trunkle
+Jojora
+Elder Princess Shroob
+Swiggler
+Dark Star
+Bedsmith
+Big Massif
+Brickle
+Paper Bowser
+Paper Toad
+Knife Guy
+Grate Guy
+Czar Dragon
+Zombone
+Count Down
+Toadofsky
+Raz
+Raini
+Gaz
+Chancellor
+Queen Nimbus
+Mokura
+Cloaker
+Domino
+Box Boy
+Smilax
+Megasmilax
+Bundt
+Birdy
+Shelly
+Hidon
+Jagger
+Neville
+Lydia
+Melody Pianissima
+Madame Clairvoya
+Biff Atlas
+Mr Luggs
+Spooky
+Shivers
+Nana
+Slim Bankshot
+Sue Pea
+Henry and Orville
+Floating Whirlindas
+Jarvis
+Uncle Grimmly
+Sir Weston
+Vincent Van Gore
+Miss Petunia
+Steward
+Chambrea
+Johnny Deepend
+Morty
+Amadeus Wolfgeist
+Kruller
+Koopa Kid
+Proto Piranha
+Electrokoopa
+Strollin' Stu|strollin stu
+Gearmo
+Star Bunny
+Banktoad
+Mailtoad
+Prince Pikante
+Glamdozer
+Megahammer
+Boomsday Machine
+Sorbetti
+Whittle
+Talkatoo
+Uncle amiibo
+Moe-Eye|moe eye
+Chincho
+Goombette
+Tostarenan
+Bubblainian
+Volbonan
+Shiverian
+Lochlady
+Steam Gardener
+Pokio
+Tropical Wiggler
+Bitefrost
+Burrbo
+Smogrin
+Trottin' Piranha Plant|trottin piranha plant
+Hoppo
+Condarts
+Bigger Boo
+Roger the Potted Ghost
+Prince Froggy
+Sluggy the Unshaven
+Marching Milde
+Tap-Tap|tap tap
+Miss Warp
+Woozy Guy
+Baron von Zeppelin
+Goonie
+Little Mouser
+Gusty
+Clawdaddy
+Lunge Fish
+Spear Guy
+Mace Guy
+Stilt Guy
+Red
+Mike
+Master Mantis
+Jimmy P
+Lulu
+5-Volt|5 volt
+Pyoro
+Mama T
+Papa T
+Necky
+Gnawty
+Very Gnawty
+Master Necky
+Queen B
+Dumb Drum
+Krow
+Kleever
+Kudgel
+King Zing
+Kreepy Krow
+Kaos
+Baron K Roolenstein
+Belcha
+Arich
+Squirt
+Bleak
+Barbos
+Kaptain Skurvy
+Snide
+Army Dillo
+Dogadon
+Mad Jack
+Puftoss
+Troff
+Scoff
+K Lumsy
+Klobber
+Klank
+Klinger
+Kruncha
+Kannon
+Clapper
+Parry
+Glimmer
+Manky Kong
+Pompy
+Bashmaster
+Skowl
+Mugly
+Spark
+Hiyoihoi
+Dragonzamasu
+King Totomesu
+Biokinton
+Bunbun
+Pionpi
+Chibibo
+Nokobon
+Gao
+Tokotoko
+Batadon
+Gira
+Yurarin
+Torion
+Kumo
+Ganchan
+Uncle Tony
+Perry
+Stella
+Grape
+Theet
+Gene
+Ella
+Neil
+Grace
+Hint Toad
+Princess Toadstool
+King Koopa
+Spiny Egg
+Pink Bob-omb
+Ty-Foo|ty foo
+Rotodisc
+Boo Guy
+Fishbone
+Clampy
+Eep Cheep
 # ---- spellings and other names for answers the list has
 mario|mario the plumber|super mario bros|mareo|marrio|it's a me mario|red mario
 luigi|luigi the plumber|green mario|luiji|lugi|weegee

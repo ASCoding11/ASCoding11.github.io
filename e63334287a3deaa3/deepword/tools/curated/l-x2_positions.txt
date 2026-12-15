@@ -1,5 +1,4 @@
 list: x2_positions
-# Curated answers for the list "x2_positions" (bank file l-x2_positions.js), in our own words. How this file works is at the
 # top of tools/curate.js. Its prompt: Name a position on a sports team
 
 [said]
@@ -45,3 +44,240 @@ Long snapper
 Scrum-half
 Skip
 Wicketkeeper
+
+[add]
+Goalkeeper|keeper|goaltender
+QB
+Receiver
+Slot receiver
+Split end
+Flanker back
+Tailback
+H back
+Offensive lineman|o lineman
+Defensive lineman|d lineman
+Left tackle
+Right tackle
+Left guard
+Right guard
+Offensive guard
+Snapper
+Defensive tackle
+Edge rusher|edge
+Outside linebacker
+Middle linebacker|mike linebacker
+Inside linebacker
+Strong safety
+Free safety
+Nickelback|nickel back
+Dime back
+Slot cornerback|nickel corner
+Defensive back
+Kick returner
+Punt returner
+Return specialist
+Gunner
+Placekicker
+Kickoff specialist
+Wildcat quarterback
+Backup quarterback
+Starting pitcher|starter
+Reliever
+Setup man
+Middle reliever
+Long reliever
+Left handed specialist|lefty specialist
+Opener
+First baseman
+Second baseman
+Third baseman
+Infielder
+Left fielder
+Center fielder
+Right fielder
+Pinch runner
+Utility player|utility infielder
+Designated runner
+Leadoff hitter
+Cleanup hitter
+Bullpen catcher
+Combo guard
+Swingman
+Stretch four
+Point forward
+Big man
+Wing
+Power forward center
+Small ball center
+Centre back|central defender
+Left back
+Right back
+Stopper
+Defensive midfielder|holding midfielder
+Central midfielder
+Attacking midfielder|number ten
+Box to box midfielder
+Wide midfielder
+Left midfielder
+Right midfielder
+Left winger
+Right winger
+Inside forward
+Second striker
+Centre forward|center forward
+False nine
+Target man
+Playmaker
+Regista
+Trequartista
+Mezzala
+Inverted winger
+Inverted full back
+Left wing
+Right wing
+Defense
+Enforcer
+Grinder
+Netminder
+Backup goalie
+Loosehead prop
+Tighthead prop
+Second row
+Blindside flanker
+Openside flanker
+Back row
+Stand off|outside half|five eighth
+First five eighth
+Second five eighth
+Inside centre
+Outside centre
+Utility back
+Dummy half
+Lock forward
+Loose forward
+Halves
+Middle order batter
+Tail ender|tailender
+All rounder
+Wicket keeper batter
+Fast bowler|pace bowler|quick
+Seam bowler
+Spin bowler|spinner
+Leg spinner
+Off spinner
+Slip
+First slip
+Second slip
+Gully
+Point
+Cover
+Mid off
+Mid on
+Mid wicket
+Square leg
+Fine leg
+Third man
+Long on
+Long off
+Deep square leg
+Silly point
+Short leg
+Fielder
+Twelfth man
+Night watchman
+Server
+Opposite
+Middle hitter
+Defensive specialist
+Right side hitter
+Outside
+Pivot|line player
+Circle runner
+Driver
+Two meter defender
+Attackman
+Long stick midfielder
+Faceoff specialist|fogo
+Crease attackman
+Close defense
+Short stick defensive midfielder
+Jammer
+Blocker
+Lead
+Second
+Third|vice skip
+Vice
+Stroke
+Bow
+Bow seat
+Stroke seat
+Engine room
+Navigator
+Co driver
+Pit crew
+Crew chief
+Helmsman|helm
+Tactician
+Trimmer
+Bowman
+Pitman
+Mastman
+Full forward
+Centre half forward
+Half forward flank
+Ruckman|ruck
+Rover
+Ruck rover
+Centre half back
+Back pocket
+Forward pocket
+Interchange
+Wingman
+Sweeper keeper
+Corner forward
+Half forward
+Hitter
+Batsman
+Starting lineup
+Substitute|sub
+Super sub
+Reserve
+Bench player
+Twelfth player
+Alternate captain
+Shooter
+Rebounder
+Lockdown defender
+Stopper defender
+Swing tackle
+Upback
+Personal protector
+Kickholder
+Nose guard
+Three technique
+Monster back
+Star
+Will linebacker
+Sam linebacker
+Jack linebacker
+Bandit
+Point man
+Anchor leg
+Leadoff leg
+Lead off
+Pacemaker|pacer|rabbit
+Domestique
+Sprinter
+Climber
+Leadout man
+Team leader
+Puncheur
+Rouleur
+Super domestique
+Centre half
+Half back flank
+Loose head
+Tight head
+Wing forward
+Eightman
+Vice captain|co captain

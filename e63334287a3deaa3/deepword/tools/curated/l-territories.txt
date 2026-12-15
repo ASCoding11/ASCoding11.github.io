@@ -152,6 +152,62 @@ navassa island|navassa
 clipperton island|clipperton
 french southern and antarctic lands|kerguelen|kerguelen islands|crozet islands|crozet|taaf
 heard island and mcdonald islands|heard island|mcdonald islands
+Herm
+Diego Garcia
+Chagos Islands
+South Sandwich Islands
+Henderson Island
+Gough Island
+Inaccessible Island
+Amsterdam Island
+Saint Paul Island
+Scattered Islands|iles eparses
+Europa Island
+Tromelin Island
+Glorioso Islands
+Juan de Nova Island
+Bassas da India
+Bear Island|bjornoya
+Swains Island
+Saipan
+Rota
+Macquarie Island
+Lord Howe Island
+Chatham Islands
+Kermadec Islands
+Auckland Islands
+Campbell Island
+Bounty Islands
+Antipodes Islands
+Snares Islands
+San Andres|san andres and providencia
+Federal Dependencies of Venezuela
+Revillagigedo Islands
+Fernando de Noronha
+Socotra
+Labuan
+Putrajaya
+Federal Capital Territory
+Torres Strait Islands
+Ladakh
+Jammu and Kashmir
+Puducherry|pondicherry
+Chandigarh
+Dadra and Nagar Haveli and Daman and Diu|daman and diu
+Delhi|national capital territory of delhi
+District of Columbia|washington dc
+Oecusse
+Musandam
+Point Roberts
+Northwest Angle
+Jungholz
+Kleinwalsertal
+Faroes
+Saint Martin
+Bonaire Sint Eustatius and Saba
+Saint Barthelemy
+Spitsbergen
+Virgin Islands
 
 [drop]
 # Sovereign countries, not territories (they came in as the owners of Greenland and Aruba).

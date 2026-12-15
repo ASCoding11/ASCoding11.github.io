@@ -163,6 +163,440 @@ noodles
 hog roast
 
 [add]
+# plural spellings that belong to the singular answer
+candy apple
+caramel apple
+fudge apple
+hot dog on a stick
+chili dog
+chili cheese dog
+cheese dog
+bacon wrapped hot dog
+pretzel dog
+hamburger
+bacon cheeseburger
+double cheeseburger
+slider
+smash burger
+french fries|fries
+cheese fries
+garlic fries
+waffle fries
+cajun fries
+crinkle fries
+potato twister
+potato wedges
+hash browns
+jacket potato
+corn dog nuggets
+pickle on a stick
+fried pickles
+deep fried pickle|deep fried pickles
+fried mozzarella
+fried brie
+fried avocado
+fried jalapenos
+jalapeno poppers
+fried corn
+fried corn on the cob
+fried bologna sandwich
+fried bologna
+fried pork rinds
+cracklins
+fried chicken wings|chicken wings
+boneless wings
+chicken strips
+chicken fingers
+chicken kabob
+chicken kebab
+beef kebab
+lamb kebab
+kofta
+gyros
+pita
+falafel wrap
+hummus
+lamb burger
+elk burger
+ostrich burger
+kangaroo burger
+fish tacos
+shrimp po boy
+crab legs
+crab fries
+soft shell crab sandwich
+lobster tail
+fried lobster
+fried octopus
+cod bites
+fish fingers
+scampi bites
+prawn crackers
+prawn cocktail
+cockles and whelks
+mussels in garlic
+grilled sausage
+smoked sausage
+hot link
+andouille
+chorizo
+chorizo roll
+hot pork roll
+pork roll
+pulled pork sandwich
+bbq pork
+burnt ends
+smoked brisket
+beef on a stick
+sub sandwich
+hoagie
+gyro sandwich
+corned beef sandwich
+reuben
+monte cristo
+deep fried monte cristo
+tamale on a stick
+nacho cheese
+nachos grande
+chips and salsa
+chips and queso
+queso
+chili cone
+chili bowl
+chili cheese nachos
+fajitas
+chimichanga
+enchiladas
+tostada
+elote cup
+# (merged into fried plantain)
+plantain chips
+cucumber with chili
+fruit cup with chili
+pineapple boat
+fruit kabob
+fruit skewer
+strawberry on a stick
+frozen chocolate banana
+chocolate dipped cone
+dipped cone
+soft serve cone
+milkshake float
+malted milkshake
+chocolate malt
+frozen yogurt cone
+frozen custard cone
+slush
+snow cone syrup
+frozen lemonade cup
+frozen hot chocolate
+frozen coffee
+lemonade shake up
+strawberry lemonade
+arnold palmer
+cream soda float
+egg cream
+mulled cider
+cider
+apple cider slush
+cinnamon sugar donuts
+donut holes
+cream doughnut
+ring doughnut
+sugar doughnut
+glazed doughnut
+deep fried reeses
+deep fried milky way
+deep fried pop tart
+# (merged into deep fried pickle)
+deep fried bacon
+deep fried avocado
+deep fried peanut butter
+deep fried cheesecake bites
+deep fried brownie
+deep fried cupcake
+deep fried coca cola
+deep fried pizza
+deep fried banana
+deep fried cookie
+deep fried s mores
+deep fried jelly beans
+deep fried gummy bears
+deep fried corn dog
+deep fried hot dog
+deep fried turkey
+fried green beans
+fried cauliflower
+fried artichoke hearts
+fried pickle chips
+fried dough balls
+fried dough pizza
+pepperoni pizza
+cheese pizza
+pizza on a stick
+pizza cone
+pizza fries
+garlic cheese bread
+cheese bread
+soft pretzel
+pretzel rods
+cinnamon sugar pretzel
+pretzel with cheese
+beer cheese pretzel
+pretzel bun
+sticky bun
+cinnamon twists
+cinnamon sugar churros
+churro bites
+stuffed churros
+churro sundae
+elephant ears
+navajo fry bread
+scone with jam
+devonshire scone
+crumpet
+pancakes
+silver dollar pancakes
+pancake on a stick
+waffle cone sundae
+liege waffle
+waffle sandwich
+# (merged into bubble waffle)
+crepes
+nutella crepe
+dessert crepe
+savory crepe
+galette
+fudge brownie
+brownie sundae
+cookie dough
+cookie sandwich
+giant cookie
+chocolate chip cookie
+oatmeal cookie
+sugar cookie
+cookies and cream
+macarons
+cupcakes
+pie on a stick
+pie a la mode
+peach cobbler a la mode
+fruit crumble
+strawberry shortcake cup
+funnel cake fries
+funnel cake sundae
+strawberry funnel cake
+cannoli cone
+cannoli dip
+zeppole with powdered sugar
+sfogliatella
+sfinge
+struffoli
+bomboloni
+beignet
+puff puff
+mandazi
+bofrot
+banana fritters
+crab fritters
+conch fritters
+apple fritters
+fritters
+pastelito
+meat pie
+mince pie
+chicken pie
+scotch pie
+pie floater
+hog roast roll
+pork bap
+egg butty
+burger and chips
+chips and curry sauce
+chips with cheese
+salt and vinegar chips
+battered fish
+fish bites
+cod and chips
+mushy pea fritter
+pickled egg
+pickled onion
+smoked eel
+jellied eel
+mussels and chips
+rock candy stick
+stick of rock|seaside rock
+sugar mice
+coconut ice bar
+peanut brittle
+almond brittle
+cashew brittle
+candied nuts
+honey roasted peanuts
+pecans
+cinnamon pecans
+maple pecans
+glazed pecans
+spiced nuts
+hot nuts
+roasted cashews
+peanuts in the shell
+chocolate popcorn
+popcorn bag
+candy corn
+caramels
+pulled taffy
+candy necklace
+candy floss on a stick
+sour candy
+sour belts
+lollies
+lollipops
+spiral lollipop
+candy stick
+chocolate fudge
+chocolate dipped pretzel
+chocolate dipped bacon
+chocolate dipped marshmallow
+marshmallow on a stick
+toasted marshmallow|toasted marshmallows
+s mores on a stick
+kettle korn
+caramel corn cup
+trail mix
+pork jerky
+turkey jerky
+bison jerky
+meat stick
+ham sandwich
+grilled cheese on a stick
+panini
+cuban sandwich
+bahn mi|banh mi
+spring roll on a stick
+orange chicken
+teriyaki chicken on a stick
+teriyaki bowl
+kabob bowl
+rice bowl
+noodle bowl
+ramen
+thai noodles
+fried noodles
+yaki udon
+katsu
+korean fried chicken
+bibimbap
+bulgogi
+steamed buns
+pork buns
+char siu bao
+siu mai|shumai
+dim sum
+dumpling skewers
+fish ball skewer
+fishcake skewer
+squid on a stick|squid skewer
+grilled corn on a stick
+grilled mushrooms
+mushroom skewer
+vegetable skewer
+paneer tikka
+chicken tikka
+seekh kebab
+chicken tikka wrap
+naan
+naan wrap
+kati roll
+sev puri
+dahi puri
+samosa chaat
+aloo chaat
+kulfi on a stick
+gulab jamun
+rasgulla
+mango lassi
+masala chai
+fresh lime soda
+coconut water in a coconut
+pineapple juice
+watermelon juice
+berry cup
+grapes
+apple slices
+caramel apple slices
+cut fruit
+frozen grapes
+frozen fruit bar
+popsicle
+push pop
+ice cream bar on a stick
+klondike bar
+drumstick
+nutty buddy
+ice cream taco
+choco taco
+italian ice cup
+gelato cone
+sorbet cup
+ice cream sandwich cookie
+fried oreo sundae
+dough bites
+pickle juice slush
+corn on a stick
+mexican corn
+cheese curds fried
+fried walleye
+fried perch
+fried smelt
+grilled salmon
+salmon burger
+crab cake sandwich
+oyster po boy
+fried oysters
+raw oysters
+steamed clams
+lobster bisque
+chowder bowl
+corn chowder
+chili in a bread bowl
+bread bowl soup
+beef stew
+goulash
+haluski
+kielbasa sandwich
+pierogi on a stick
+blintzes
+knish
+kugel
+baked beans
+coleslaw
+potato salad
+macaroni salad
+pasta salad
+mac and cheese balls
+mac and cheese on a stick
+fried mac and cheese balls
+risotto balls
+supplì
+fried ravioli bites
+meatball sandwich
+sausage and pepper sandwich
+italian sausage sandwich
+pepper and egg sandwich
+pulled beef
+smoked ribs
+pork belly
+pork belly on a stick
+bacon wrapped jalapenos
+bacon wrapped shrimp
+maple bacon
+bacon donut
+maple bacon donut
+bacon cheese fries
+bacon jam burger
+krispy kreme burger
+cronut
 # ---- more spellings for answers the list already has
 candy floss|suikerspin|zuckerwatte|candyfloss|fairy floss|spun sugar|cottoncandy|barbe a papa|cotton candy on a stick
 hot dog|footlong|foot long hot dog|footlong hot dog|frankfurter|wiener|frank|coney dog|coney
@@ -195,7 +629,7 @@ peanuts|roasted peanuts|salted peanuts|monkey nuts|bag of peanuts
 roasted nuts|candied almonds|cinnamon almonds|glazed nuts|cinnamon roasted nuts|sugared almonds|roasted almonds|candied pecans|garrapinadas|gebrannte mandeln
 lollipop|sucker|suckers|giant lollipop|swirl lollipop|lolipop|whirly pop
 gummy bears|gummies|gummy worms|haribo
-marshmallows|toasted marshmallows|chocolate marshmallows|marshmallow kebab
+marshmallows|chocolate marshmallows|marshmallow kebab
 chocolate|chocolate bar|candy bar
 milkshake|shake|malt|thick shake
 water|bottled water|bottle of water
@@ -358,7 +792,7 @@ Doubles
 Curry goat|goat curry
 Curry|chicken curry|curry and rice
 Rice and peas
-Fried plantain|plantain|plantains|platanos fritos
+Fried plantain|plantain|plantains|platanos fritos|fried plantains
 Fried dumplings|festival|johnny cakes
 Saltfish fritters|accra|stamp and go|fish fritters
 Pholourie
@@ -407,7 +841,7 @@ Yakitori
 Dango|mitarashi dango
 Tteokbokki
 Hotteok
-Bubble waffle|egg waffle|egg waffles|hong kong waffle
+Bubble waffle|egg waffle|egg waffles|hong kong waffle|bubble waffles
 Fish balls|curry fish balls
 Tanghulu|candied fruit|candied strawberries|glazed fruit
 Samosa|samosas
