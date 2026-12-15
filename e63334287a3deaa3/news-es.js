@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside: new look and smoother players": "Pitchside: nuevo aspecto y jugadores más fluidos",
+    "Sharper, smoother matches": "Partidos más nítidos y fluidos",
+    "Pitchside": "Pitchside",
+    "Players now run, tackle, slide, dive and celebrate with fully jointed bodies.": "Los jugadores ahora corren, entran, se barren, se lanzan y celebran con cuerpos articulados.",
+    "A white ring shows who your next pass goes to, and your player's number stays on screen.": "Un aro blanco muestra a quién irá tu próximo pase, y el número de tu jugador siempre se ve en pantalla.",
+    "A key guide in the corner shows the controls for what you're doing (H hides it).": "Una guía de teclas en la esquina muestra los controles para lo que estás haciendo (H la oculta).",
+    "New sky, sharper grass, bigger stands and a close-up on every goal scorer.": "Cielo nuevo, césped más nítido, gradas más grandes y un primer plano de cada goleador.",
     "Deepword: way more answers count": "Deepword: ahora valen muchas más respuestas",
     "Thousands more answers": "Miles de respuestas más",
     "Deepword": "Deepword",

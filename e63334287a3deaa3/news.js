@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.89', title: 'Pitchside: new look and smoother players', kind: 'feature',
+     cover: 'Sharper, smoother matches', tags: ['Pitchside'], items: [
+      'Players now run, tackle, slide, dive and celebrate with fully jointed bodies.',
+      'A white ring shows who your next pass goes to, and your player\'s number stays on screen.',
+      'A key guide in the corner shows the controls for what you\'re doing (H hides it).',
+      'New sky, sharper grass, bigger stands and a close-up on every goal scorer.']},
     {date: '2026-12-15', version: '2.88', title: 'Deepword: way more answers count', kind: 'feature',
      cover: 'Thousands more answers', tags: ['Deepword'], items: [
       'Nearly 200,000 new answers across hundreds of questions, so more of your picks count.',
