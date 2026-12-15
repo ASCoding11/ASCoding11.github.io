@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Poopdle is back, tidied up": "Poopdle volvió, más ordenado",
+    "Back and cleaner": "De vuelta y más limpio",
+    "Poopdle": "Poopdle",
+    "Poopdle, the daily word ladder to POOP, is back on the Back Room page, the phone page and Daily Puzzles.": "Poopdle, la escalera de palabras diaria hasta POOP, volvió a la página del Back Room, la página del teléfono y Puzles diarios.",
+    "A cleaner word list: no gross or unkind words, and nicer start words every day.": "Una lista de palabras más limpia: sin palabras asquerosas ni feas, y palabras iniciales más lindas cada día.",
+    "The Leaderboard is a trophy in the top bar, and the game fits properly with your phone sideways.": "La Tabla de posiciones es un trofeo en la barra de arriba, y el juego se ve bien con el teléfono de costado.",
+    "Letters pop in as you type, and the goal does a little wave when you get there.": "Las letras aparecen con un saltito al escribir, y la meta hace una ola cuando llegas.",
+    "Your old Poopdle stats are still there.": "Tus estadísticas de Poopdle siguen ahí.",
     "Trivium: a new Basketball category": "Trivium: una nueva categoría de básquetbol",
     "New basketball category": "Nueva categoría de básquetbol",
     "Trivium": "Trivium",

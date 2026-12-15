@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.91', title: 'Poopdle is back, tidied up', kind: 'feature',
+     cover: 'Back and cleaner', tags: ['Poopdle'], items: [
+      'Poopdle, the daily word ladder to POOP, is back on the Back Room page, the phone page and Daily Puzzles.',
+      'A cleaner word list: no gross or unkind words, and nicer start words every day.',
+      'The Leaderboard is a trophy in the top bar, and the game fits properly with your phone sideways.',
+      'Letters pop in as you type, and the goal does a little wave when you get there.',
+      'Your old Poopdle stats are still there.']},
     {date: '2026-12-15', version: '2.90', title: 'Trivium: a new Basketball category', kind: 'feature',
      cover: 'New basketball category', tags: ['Trivium'], items: [
       'Trivium has a Basketball category with 159 new questions on the NBA, WNBA, college hoops, the Olympics, the rules and the game\'s history.',
