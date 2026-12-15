@@ -25,7 +25,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Animals & Nature': 'Animales y naturaleza', 'Art & Music': 'Arte y música', 'Human Body': 'Cuerpo humano', 'Food & Drink': 'Comida y bebida', 'Video Games': 'Videojuegos',
   'Geography': 'Geografía', 'History': 'Historia', 'Literature': 'Literatura', 'Math & Numbers': 'Matemática y números', 'Money & Business': 'Dinero y negocios', 'Mythology': 'Mitología',
   'New York City': 'Nueva York', 'Science': 'Ciencia', 'Movies & TV': 'Cine y TV', 'Space': 'Espacio', 'Sports & Games': 'Deportes y juegos', 'Tech & Inventions': 'Tecnología e inventos',
-  'Thanksgiving': 'Acción de Gracias', 'United States': 'Estados Unidos', 'Words & Language': 'Palabras e idioma',
+  'Basketball': 'Básquetbol', 'Thanksgiving': 'Acción de Gracias', 'United States': 'Estados Unidos', 'Words & Language': 'Palabras e idioma',
   // solo
   '‹ Quit': '‹ Salir', 'Daily': 'Diario', 'Question {a} of {b}': 'Pregunta {a} de {b}', '{n} right': '{n} correctas', '🔥 {n} in a row': '🔥 {n} seguidas', '{n} in a row': '{n} seguidas',
   '{n} in a row.': '{n} seguidas.', '+{n} streak bonus': '+{n} por racha', 'Right!': '¡Correcto!', "Time's up.": 'Se acabó el tiempo.', 'Not quite.': 'No es esa.', 'The answer is {a}.': 'La respuesta es {a}.',
