@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Trivium: a new Basketball category",
+  "cover": "New basketball category",
+  "tags": ["Trivium"],
+  "items": [
+    "Trivium has a Basketball category with 159 new questions on the NBA, WNBA, college hoops, the Olympics, the rules and the game's history.",
+    "Pick it in Quick play or for a live contest, and it turns up in Survival and Blitz too.",
+    "Every answer comes with a fact, from Wilt Chamberlain's 100-point night to the first WNBA dunk."
+  ],
+  "es": {
+    "Trivium: a new Basketball category": "Trivium: una nueva categoría de básquetbol",
+    "New basketball category": "Nueva categoría de básquetbol",
+    "Trivium": "Trivium",
+    "Trivium has a Basketball category with 159 new questions on the NBA, WNBA, college hoops, the Olympics, the rules and the game's history.": "Trivium tiene una categoría de Básquetbol con 159 preguntas nuevas sobre la NBA, la WNBA, el básquet universitario, los Juegos Olímpicos, las reglas y la historia del juego.",
+    "Pick it in Quick play or for a live contest, and it turns up in Survival and Blitz too.": "Elígela en Partida rápida o para un concurso en vivo, y también aparece en Supervivencia y Blitz.",
+    "Every answer comes with a fact, from Wilt Chamberlain's 100-point night to the first WNBA dunk.": "Cada respuesta trae un dato, desde la noche de 100 puntos de Wilt Chamberlain hasta la primera clavada de la WNBA."
+  }
+}
