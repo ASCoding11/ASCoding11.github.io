@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Game ideas box is easier to read": "El cuadro de ideas de juegos se lee mejor",
+    "The game ideas box under the games now has a solid background like the game cards, so it's easy to read over any theme.": "El cuadro de ideas de juegos debajo de los juegos ahora tiene un fondo sólido como las tarjetas de los juegos, así que se lee bien con cualquier tema.",
     "Describe your game idea": "Describe tu idea de juego",
     "When you ask us to make a game, there's now a box to describe it: how you play it and what makes it fun.": "Cuando nos pides que hagamos un juego, ahora hay un espacio para describirlo: cómo se juega y qué lo hace divertido.",
     "Two new looks: Doomsday and Dune Sea": "Dos estilos nuevos: Doomsday y Dune Sea",

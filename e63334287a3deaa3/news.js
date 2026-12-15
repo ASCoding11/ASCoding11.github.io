@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.84.2', title: 'Game ideas box is easier to read', kind: 'fix',
+     items: [
+      'The game ideas box under the games now has a solid background like the game cards, so it\'s easy to read over any theme.']},
     {date: '2026-12-15', version: '2.84.1', title: 'Describe your game idea', kind: 'fix',
      items: [
       'When you ask us to make a game, there\'s now a box to describe it: how you play it and what makes it fun.']},
