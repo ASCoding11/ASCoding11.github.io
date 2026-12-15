@@ -244,6 +244,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['hotspot','Hotspot','Hotspot',0,'','Find the country on a globe'],
       ['ninefold','Sudoku','Sudoku',0,'','Three a day, from Easy to Hard'],
       ['hunch','Hunch','Hunch',0,'','Guess the 5-letter word'],
+      ['poopdle','Poopdle','Poopdle',0,'','Word ladder, one letter at a time'],
       ['mainstream','Mainstream','Mainstream',0,'','Say what most people would say'],
       ['thereabouts','Thereabouts','Thereabouts',0,'','Estimate the big numbers'],
       ['yardstick','Yardstick','Yardstick',0,'','Guess real-life sizes by eye'],
@@ -297,7 +298,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     var n=document.createElement('strong');n.textContent=g.name;
     var d=document.createElement('span');d.className='ln';d.textContent=g.plain||g.desc;
     t.append(n,d);
-    if(window.BackRoomLang&&/^(deepword|trivium|nearword|hunch|mainstream|puffer-party)$/.test(g.id))BackRoomLang.englishOnly(t);   // English by design: an "En inglés" tag while Spanish is on
+    if(window.BackRoomLang&&/^(deepword|trivium|nearword|hunch|poopdle|mainstream|puffer-party)$/.test(g.id))BackRoomLang.englishOnly(t);   // English by design: an "En inglés" tag while Spanish is on
     if(g.land){var e=document.createElement('em');e.textContent='↻ Best sideways';t.append(e)}
     b.append(shot,t);b.addEventListener('click',function(){openGame(g)});
     if(g.id!=='daily'){   // the star in the corner: Favorites (below)

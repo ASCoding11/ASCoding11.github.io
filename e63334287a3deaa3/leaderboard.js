@@ -487,7 +487,7 @@
       { k: 'streak', l: 'Best daily streak', f: 'days', hi: 3660 },
       { k: 'rating', l: 'Best practice rating', chip: 'Practice rating', f: 'n', lo: 400, hi: 3200 },
       { k: 'perfect', l: 'Spotless dailies', chip: 'Spotless dailies', f: 'n', u: 'day', rate: 1 / 10 }] },
-    { d: 'poopdle', n: 'Poopdle', grp: 'Daily Puzzles', gone: 1, st: [
+    { d: 'poopdle', n: 'Poopdle', grp: 'Daily Puzzles', st: [
       { k: 'wins', l: 'Daily wins', f: 'n', u: 'win', rate: 1 / 10 },
       { k: 'streak', l: 'Best daily streak', f: 'days', hi: 3660 },
       { k: 'perfect', l: 'Par days (no hints)', chip: 'Par days', f: 'n', u: 'day', rate: 1 / 10 }] },
