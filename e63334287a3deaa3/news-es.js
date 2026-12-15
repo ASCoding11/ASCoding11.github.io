@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Search finds games by their old names": "La búsqueda encuentra los juegos por sus nombres anteriores",
+    "Search a game's old name, like Kerfuffle, Driftfall or Chromeline, and it shows the game, with a note saying what it's called now.": "Busca el nombre anterior de un juego, como Kerfuffle, Driftfall o Chromeline, y aparece el juego, con una nota que dice cómo se llama ahora.",
     "Pitchside: new look and smoother players": "Pitchside: nuevo aspecto y jugadores más fluidos",
     "Sharper, smoother matches": "Partidos más nítidos y fluidos",
     "Pitchside": "Pitchside",

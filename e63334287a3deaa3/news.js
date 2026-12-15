@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.89.1', title: 'Search finds games by their old names', kind: 'fix',
+     items: [
+      'Search a game\'s old name, like Kerfuffle, Driftfall or Chromeline, and it shows the game, with a note saying what it\'s called now.']},
     {date: '2026-12-15', version: '2.89', title: 'Pitchside: new look and smoother players', kind: 'feature',
      cover: 'Sharper, smoother matches', tags: ['Pitchside'], items: [
       'Players now run, tackle, slide, dive and celebrate with fully jointed bodies.',
