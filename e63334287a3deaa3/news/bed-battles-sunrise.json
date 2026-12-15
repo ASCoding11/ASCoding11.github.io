@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Bed Battles: smarter bots and a sunrise finish",
+  "tags": ["Bed Battles"],
+  "items": [
+    "Bots no longer freeze when an enemy is across a gap they can't bridge.",
+    "Once the beds are gone, bots hunt down the last sleepers instead of wandering.",
+    "Sunrise at 12:00 ends every match: the team with the most sleepers left wins."
+  ],
+  "es": {
+    "Bed Battles: smarter bots and a sunrise finish": "Bed Battles: bots más listos y final al amanecer",
+    "Bed Battles": "Bed Battles",
+    "Bots no longer freeze when an enemy is across a gap they can't bridge.": "Los bots ya no se quedan quietos cuando un rival está al otro lado de un hueco que no pueden cruzar.",
+    "Once the beds are gone, bots hunt down the last sleepers instead of wandering.": "Cuando ya no quedan camas, los bots van a por los últimos dormilones en lugar de dar vueltas.",
+    "Sunrise at 12:00 ends every match: the team with the most sleepers left wins.": "El amanecer a las 12:00 termina cada partida: gana el equipo con más dormilones en pie."
+  }
+}
