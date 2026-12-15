@@ -641,13 +641,14 @@
   // by itself (a page left open removes it at midnight). It takes the look's style when one is on.
   var BDAY_FROM=Date.UTC(2026,11,15,5,0,0),BDAY_TO=Date.UTC(2026,11,16,5,0,0),BDAY_TEXT='Happy birthday, Grey Zittman!',bday=null;
   var BDAY_CSS='@keyframes lkBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}'+
-    '.lk-bday{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:12px auto 14px;padding:6px 14px 6px 10px;border-radius:999px;font:600 13px/1.2 var(--body,system-ui,sans-serif);background:var(--panel);border:1px solid var(--line);color:var(--ink)}'+
-    '.lk-bday .lk-cake{display:inline-block;font-size:16px;animation:lkBob 2.4s ease-in-out infinite}'+
+    '.lk-bday{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:14px auto 16px;padding:10px 22px 10px 16px;border-radius:999px;font:600 clamp(14px,4vw,18px)/1.2 var(--body,system-ui,sans-serif);background:var(--panel);border:1px solid var(--line);color:var(--ink)}'+
+    '.lk-bday .lk-cake{display:inline-block;font-size:clamp(18px,5vw,24px);animation:lkBob 2.4s ease-in-out infinite}'+
     'html[data-look="doom"] .lk-bday{background:linear-gradient(180deg,#0C1D12,#030805);border-color:#2C8A4F;color:#C8FFDC;box-shadow:0 0 22px -6px rgba(61,255,134,.6)}'+
     'html[data-look="doom"] .lk-bday b{font-family:"Cinzel",Georgia,serif;font-weight:900;letter-spacing:.04em;color:#E6FFF0;text-shadow:0 0 10px rgba(61,255,134,.85)}'+
     'html[data-look="dune"] .lk-bday{background:linear-gradient(180deg,#F7E6C6,#E0BB86);border-color:#B07440;color:#4A2A12;box-shadow:0 10px 22px -16px rgba(90,40,10,.8)}'+
     'html.lk-night .lk-bday{background:linear-gradient(180deg,#2C1B10,#140B06);border-color:#8A5530;color:#F5E6CF;box-shadow:0 0 22px -8px rgba(224,164,106,.55)}'+
     'html[data-look="dune"] .lk-bday b{letter-spacing:.06em}'+
+    '@media (max-width:480px){.lk-bday{gap:8px;padding:9px 14px 9px 12px}html[data-look="doom"] .lk-bday b{letter-spacing:0;font-size:15px}html[data-look="dune"] .lk-bday b{letter-spacing:.02em}}'+
     '@media (prefers-reduced-motion:reduce){.lk-bday .lk-cake{animation:none}}';
   function tickBirthday(){
     var now=Date.now(),on=now>=BDAY_FROM&&now<BDAY_TO;
