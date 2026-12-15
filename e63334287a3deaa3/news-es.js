@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: create your own player": "Rimshot: crea tu propio jugador",
+    "Build your own player": "Crea tu propio jugador",
+    "Rimshot": "Rimshot",
+    "Create player: pick a name, skin, hair, beard, kit colours and number, then spread 20 skill points across speed, jump, shooting, handles, defence and physicality.": "Crear jugador: elige nombre, piel, pelo, barba, colores del equipo y número, y reparte 20 puntos de habilidad entre velocidad, salto, tiro, manejo, defensa y físico.",
+    "Every baller now has exactly 20 skill points, so the roster is evenly matched on paper; a few ratings moved by a point to get there.": "Ahora cada jugador tiene exactamente 20 puntos de habilidad, así que en el papel están parejos; algunos valores cambiaron un punto para lograrlo.",
+    "The whole roster is men now: Juno, Mara and Rosa are now Jax, Marco and Ross.": "Ahora todos los jugadores son hombres: Juno, Mara y Rosa ahora son Jax, Marco y Ross.",
+    "Nav is no longer a joke pick: still slow and earthbound, but he can shoot and defend.": "Nav ya no es una elección de broma: sigue siendo lento y salta poco, pero sabe tirar y defender.",
+    "Your player is saved in this browser and works against the bot, in 2 Players, in Practice and online.": "Tu jugador se guarda en este navegador y sirve contra el bot, en 2 jugadores, en Práctica y en línea.",
     "Flip Rider: inspired by Lucas Goldberg": "Flip Rider: inspirado por Lucas Goldberg",
     "Flip Rider": "Flip Rider",
     "The Flip Rider menu now credits Lucas Goldberg, who inspired the game.": "El menú de Flip Rider ahora da crédito a Lucas Goldberg, quien inspiró el juego.",

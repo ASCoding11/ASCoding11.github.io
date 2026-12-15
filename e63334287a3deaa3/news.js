@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.99', title: 'Rimshot: create your own player', kind: 'feature',
+     cover: 'Build your own player', tags: ['Rimshot'], items: [
+      'Create player: pick a name, skin, hair, beard, kit colours and number, then spread 20 skill points across speed, jump, shooting, handles, defence and physicality.',
+      'Every baller now has exactly 20 skill points, so the roster is evenly matched on paper; a few ratings moved by a point to get there.',
+      'The whole roster is men now: Juno, Mara and Rosa are now Jax, Marco and Ross.',
+      'Nav is no longer a joke pick: still slow and earthbound, but he can shoot and defend.',
+      'Your player is saved in this browser and works against the bot, in 2 Players, in Practice and online.']},
     {date: '2026-12-15', version: '2.98.1', title: 'Flip Rider: inspired by Lucas Goldberg', kind: 'fix',
      tags: ['Flip Rider'], items: [
       'The Flip Rider menu now credits Lucas Goldberg, who inspired the game.']},
