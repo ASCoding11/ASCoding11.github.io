@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: sprinting, sneaking and faster building": "Bed Battles: correr, agacharse y construir más rápido",
+    "Faster bridging and building": "Puentes y construcción más rápidos",
+    "Bed Battles": "Bed Battles",
+    "Sprint with R or a double tap forward, and sneak with Shift to lean over edges without falling off.": "Corre con R o tocando dos veces hacia adelante, y agáchate con Shift para asomarte a los bordes sin caerte.",
+    "Blocks now go on the face you're looking at, so you can bridge backwards off an edge like a pro.": "Los bloques ahora van en la cara que estás mirando, así que puedes hacer puentes hacia atrás desde un borde como un experto.",
+    "New shears and axes: felt, planks, bricks and basalt each break fastest with the right tool.": "Nuevas tijeras y hachas: el fieltro, las tablas, los ladrillos y el basalto se rompen más rápido con la herramienta correcta.",
+    "Hit while falling for a critical hit, sprint into a hit to knock harder, and long falls hurt.": "Golpea mientras caes para un golpe crítico, corre al golpear para empujar más fuerte, y las caídas largas duelen.",
+    "On phones, push the stick all the way to sprint and tap the new Sneak button. Keys can be changed in Controls.": "En el teléfono, empuja la palanca hasta el fondo para correr y toca el nuevo botón Agacharse. Las teclas se pueden cambiar en Controles.",
     "New Archive tab: every game we took off the lists": "Nueva pestaña Archivo: todos los juegos que sacamos de las listas",
     "Archive": "Archivo",
     "A new Archive tab at the end of the game types lists every game we took off the lists, grouped by type.": "Una nueva pestaña Archivo, al final de los tipos de juego, muestra todos los juegos que sacamos de las listas, agrupados por tipo.",

@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.95', title: 'Bed Battles: sprinting, sneaking and faster building', kind: 'feature',
+     cover: 'Faster bridging and building', tags: ['Bed Battles'], items: [
+      'Sprint with R or a double tap forward, and sneak with Shift to lean over edges without falling off.',
+      'Blocks now go on the face you\'re looking at, so you can bridge backwards off an edge like a pro.',
+      'New shears and axes: felt, planks, bricks and basalt each break fastest with the right tool.',
+      'Hit while falling for a critical hit, sprint into a hit to knock harder, and long falls hurt.',
+      'On phones, push the stick all the way to sprint and tap the new Sneak button. Keys can be changed in Controls.']},
     {date: '2026-12-15', version: '2.94', title: 'New Archive tab: every game we took off the lists', kind: 'feature',
      tags: ['Archive'], items: [
       'A new Archive tab at the end of the game types lists every game we took off the lists, grouped by type.',
