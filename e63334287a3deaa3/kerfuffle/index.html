@@ -78,6 +78,7 @@ body.touch #hint{top:calc(112px + env(safe-area-inset-top,0px))}
 #tSpc{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(94px + env(safe-area-inset-bottom,0px));background:rgba(255,170,30,.78)}
 #tShd{right:calc(92px + env(safe-area-inset-right,0px));bottom:calc(94px + env(safe-area-inset-bottom,0px));background:rgba(60,200,140,.7)}
 #tSmh{right:calc(174px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));background:rgba(170,60,255,.74)}
+#tGrb{right:calc(98px + env(safe-area-inset-right,0px));bottom:calc(174px + env(safe-area-inset-bottom,0px));background:rgba(30,190,210,.72)}
 #tSup{right:calc(174px + env(safe-area-inset-right,0px));bottom:calc(98px + env(safe-area-inset-bottom,0px));background:rgba(40,44,70,.7);color:var(--ink-3);border-style:dashed}
 #tSup.ready{background:radial-gradient(circle,#fff 0,var(--gold) 45%,#ff7a1a 100%);color:#2a1300;text-shadow:none;border-style:solid;border-color:#fff;animation:pulse .7s ease-in-out infinite alternate}
 @keyframes pulse{to{box-shadow:0 0 26px 6px rgba(255,200,61,.75)}}
@@ -93,6 +94,7 @@ body.portrait #tSpc,body.portrait #tShd{bottom:calc(86px + env(safe-area-inset-b
 body.portrait #tSmh,body.portrait #tSup{right:calc(150px + env(safe-area-inset-right,0px))}
 body.portrait #tSup{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 body.portrait #tSmh{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+body.portrait #tGrb{right:calc(84px + env(safe-area-inset-right,0px));bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){#tSup.ready{animation:none}}
 
 /* overlays */
@@ -198,6 +200,7 @@ body.touch .nokeys{display:none}
     <div id="stick"><div id="base"><div id="knob"></div></div></div>
     <button id="tSup" class="tb sm" type="button">Super</button>
     <button id="tSmh" class="tb sm" type="button">Smash</button>
+    <button id="tGrb" class="tb sm" type="button">Grab</button>
     <button id="tShd" class="tb" type="button">Shield</button>
     <button id="tSpc" class="tb" type="button">Special</button>
     <button id="tJump" class="tb" type="button">Jump</button>
@@ -260,10 +263,10 @@ body.touch .nokeys{display:none}
             <dt data-kb="smh" data-kb-short data-kb-case="upper">I</dt><dd>Smash: hold to charge a big hit that finishes people off (left, right, up or down)</dd>
             <dt data-kb="spc" data-kb-short data-kb-case="upper">K</dt><dd>Special: every fighter's own powers. Neutral fires from long range, side and down do something different for each fighter, up gets you back to the stage</dd>
             <dt data-kb="shd" data-kb-short data-kb-case="upper">L</dt><dd>Shield. Press it just as a hit lands to parry. With left or right: roll. With down: dodge. In the air: air dodge</dd>
-            <dt><span data-kb="shd" data-kb-short data-kb-case="upper">L</span> + <span data-kb="atk" data-kb-short data-kb-case="upper">J</span></dt><dd>Grab, then a direction to throw (Attack hits them while you hold on). Grabs go through shields</dd>
+            <dt data-kb="grb" data-kb-short data-kb-case="upper">U</dt><dd>Grab: goes straight through a shield, but an attack beats it and a miss leaves you open. While you hold on, Attack or Grab hits them and a direction throws them forward, back, up or down. Shield and Attack together grab too</dd>
             <dt data-kb="sup" data-kb-short data-kb-case="upper">O</dt><dd>Super, once your bar under your damage is full. It fills as you hit and get hit</dd>
-            <dt class="nokeys" data-kb="left2 right2 up2 down2 atk2 spc2 shd2 smh2" data-kb-short data-kb-sep=" " data-kb-case="upper">← → ↑ ↓ , . / ;</dt><dd class="nokeys">Player 2 (or a second set of keys when you play alone)</dd>
-            <dt>TOUCH</dt><dd>Stick under your left thumb, buttons under your right. Shield and Attack together grab</dd>
+            <dt class="nokeys" data-kb="left2 right2 up2 down2 atk2 spc2 shd2 smh2 grb2" data-kb-short data-kb-sep=" " data-kb-case="upper">← → ↑ ↓ , . / ; [</dt><dd class="nokeys">Player 2 (or a second set of keys when you play alone)</dd>
+            <dt>TOUCH</dt><dd>Stick under your left thumb, buttons under your right. Grab beats a shield</dd>
             <dt>GAMEPAD</dt><dd>A jump, X attack, B special, Y or the right stick smash, shoulders shield, left trigger grab, right trigger super</dd>
             <dt>ESC</dt><dd>Pause</dd>
           </dl>
@@ -591,10 +594,10 @@ function newFighter(o){
     x:o.x,y:0,vx:0,vy:0,face:o.x>0?-1:1,ground:true,sup:null,state:'entry',st:0,move:null,mf:0,charging:false,charge:0,chgBy:'',
     jumps:C.jumps-1,airDodged:false,used:{},ff:false,thru:false,plunging:false,nog:false,armorOn:false,drop:0,dropP:null,downT:0,ledgeCd:0,ledge:null,coyote:0,
     dmg:0,stocks:o.stocks,shieldHP:100,inv:0,hitlag:0,hitstun:0,lag:0,dk:'',lastHitBy:null,lastHitT:-9999,hitSet:new Set(),hseq:0,
-    meter:0,frz:0,frzV:null,held:null,holder:null,grabT:0,hz:-1,edgeLock:false,aimX:0,aimY:0,lastA:-99,lastS:-99,
+    meter:0,frz:0,frzV:null,held:null,holder:null,grabT:0,grabT0:0,mashT:0,grabRun:false,hz:-1,edgeLock:false,aimX:0,aimY:0,lastA:-99,lastS:-99,
     kos:0,falls:0,dealt:0,outT:-1,
-    in:{x:0,y:0,cx:0,cy:0,jump:false,atk:false,spc:false,shd:false,smh:false,sup:false},px:0,py:0,pcx:0,pcy:0,pj:false,pa:false,ps:false,pd:false,pm:false,pu:false,
-    jabQ:0,bJump:0,bAtk:0,bSpc:0,bSmh:0,bSup:0,smDir:null,
+    in:{x:0,y:0,cx:0,cy:0,jump:false,atk:false,spc:false,shd:false,smh:false,sup:false,grb:false},px:0,py:0,pcx:0,pcy:0,pj:false,pa:false,ps:false,pd:false,pm:false,pu:false,pg:false,
+    jabQ:0,bJump:0,bAtk:0,bSpc:0,bSmh:0,bSup:0,bGrb:0,smDir:null,
     ph:Math.random()*TAU,runPh:0,spin:0,flash:0,trail:[],snaps:[],lag_:null,seenT:0,gone:false,crouch:false,blink:0};
 }
 function setState(f,s){
@@ -620,14 +623,15 @@ function floorBelow(x,y){
 function readInput(f){
   const i=f.in;
   if(f.ctl)f.ctl(f,i);else if(f.bot)botThink(f,i);
-  i.jumpP=i.jump&&!f.pj;i.atkP=i.atk&&!f.pa;i.spcP=i.spc&&!f.ps;i.shdP=i.shd&&!f.pd;i.smhP=i.smh&&!f.pm;i.supP=i.sup&&!f.pu;
+  i.jumpP=i.jump&&!f.pj;i.atkP=i.atk&&!f.pa;i.spcP=i.spc&&!f.ps;i.shdP=i.shd&&!f.pd;i.smhP=i.smh&&!f.pm;i.supP=i.sup&&!f.pu;i.grbP=!!i.grb&&!f.pg;
   i.upP=i.y<-.6&&f.py>=-.6;i.downP=i.y>.6&&f.py<=.6;i.sideP=Math.abs(i.x)>.6&&Math.abs(f.px)<=.6;
   const cm=Math.hypot(i.cx,i.cy),pm=Math.hypot(f.pcx,f.pcy);i.cP=cm>.6&&pm<=.6;   // the right stick flicked: a smash that way
-  f.px=i.x;f.py=i.y;f.pcx=i.cx;f.pcy=i.cy;f.pj=i.jump;f.pa=i.atk;f.ps=i.spc;f.pd=i.shd;f.pm=i.smh;f.pu=i.sup;
+  f.px=i.x;f.py=i.y;f.pcx=i.cx;f.pcy=i.cy;f.pj=i.jump;f.pa=i.atk;f.ps=i.spc;f.pd=i.shd;f.pm=i.smh;f.pu=i.sup;f.pg=!!i.grb;
   const B=FEEL.buffer;
   if(i.jumpP||i.upP)f.bJump=B;
   if(i.atkP){f.bAtk=B;f.lastA=frameNo;if(f.state==='atk'&&f.move&&f.move.next)f.jabQ++}   // presses during a jab each count, so fast tapping gets all three hits
   if(i.spcP){f.bSpc=B;f.lastS=frameNo}
+  if(i.grbP)f.bGrb=B;                                    // the Grab button (Shield and Attack together still grab too)
   if(i.smhP){f.bSmh=B;f.smDir=null;f.chgBy='smh'}
   if(i.cP){f.bSmh=B;f.smDir={x:i.cx,y:i.cy};f.chgBy='c'}
   // Super: its own button, or Attack and Special together, once the bar is full
@@ -673,7 +677,12 @@ function startSuper(f){
   rings.push({x:f.x,y:f.y-f.C.hh/2,r:20,max:260,a:1,c:f.C.acc,w:10});
   addFeed(LT('{n}: {m}!',{n:f.name,m:f.C.sn[5]}),f.col);
 }
-function startGrab(f){f.bAtk=0;startMove(f,f.C.mv.grab);if(f.ground)f.vx*=.6;sfx('swing')}
+// A grab: short reach, goes through shields, loses to attacks (5 frames to reach, then a long miss if nobody is there).
+// Grabbing out of a run slides further but misses for longer (grabRun).
+function startGrab(f){
+  const run=f.ground&&f.state==='run'&&Math.abs(f.vx)>f.C.run*.6;
+  f.bAtk=0;f.bGrb=0;startMove(f,f.C.mv.grab);f.grabRun=run;if(f.ground)f.vx*=run?1.05:.6;sfx('reach');
+}
 
 // ---------------- One fighter, one frame ----------------
 function stepFighter(f){
@@ -688,7 +697,7 @@ function stepFighter(f){
     else return;
   }
   if(f.inv>0)f.inv--;if(f.drop>0)f.drop--;if(f.ledgeCd>0)f.ledgeCd--;if(f.coyote>0)f.coyote--;
-  if(f.bJump>0)f.bJump--;if(f.bAtk>0)f.bAtk--;if(f.bSpc>0)f.bSpc--;if(f.bSmh>0)f.bSmh--;if(f.bSup>0)f.bSup--;
+  if(f.bJump>0)f.bJump--;if(f.bAtk>0)f.bAtk--;if(f.bSpc>0)f.bSpc--;if(f.bSmh>0)f.bSmh--;if(f.bSup>0)f.bSup--;if(f.bGrb>0)f.bGrb--;
   if(f.state!=='shield'&&f.state!=='sstun'&&f.shieldHP<100)f.shieldHP=Math.min(100,f.shieldHP+.14);
   f.crouch=false;f.thru=false;
   const s=f.state;
@@ -728,7 +737,7 @@ function stepFighter(f){
   else if(s==='shield'){
     f.vx*=.7;f.shieldHP-=.28;
     if(f.shieldHP<=0)shieldBreak(f);
-    else if(f.bAtk>0&&f.st>=1){f.bAtk=0;startGrab(f)}                                          // grab from shield
+    else if((f.bAtk>0||f.bGrb>0)&&f.st>=1){startGrab(f)}                                          // grab from shield
     else if(f.bJump>0){f.bJump=0;setState(f,'squat')}
     else if(i.sideP){f.dk='roll';f.face=sgn(i.x);setState(f,'dodge');f.inv=Math.max(f.inv,16);sfx('dodge')}
     else if(i.downP){f.dk='spot';setState(f,'dodge');f.inv=Math.max(f.inv,15);sfx('dodge')}
@@ -771,7 +780,7 @@ function stepFighter(f){
 function groundAct(f,i){
   if(f.bSup>0&&f.meter>=100){startSuper(f);return true}
   if(f.bSpc>0){f.bSpc=0;if(startSpecial(f,i))return true}
-  if(f.bAtk>0&&i.shd){startGrab(f);return true}
+  if(f.bGrb>0||(f.bAtk>0&&i.shd)){startGrab(f);return true}
   if(f.bSmh>0){f.bSmh=0;startSmash(f,i);return true}
   if(f.bAtk>0){f.bAtk=0;startAttack(f,i);return true}
   if(i.shd){setState(f,'shield');sfx('shield');return true}
@@ -790,6 +799,7 @@ function airAct(f,i){
   if(f.bSpc>0){f.bSpc=0;if(startSpecial(f,i))return}
   if(f.bSmh>0){f.bSmh=0;startSmash(f,i);return}
   if(f.bAtk>0){f.bAtk=0;startAttack(f,i);return}
+  if(f.bGrb>0){f.bGrb=0;startAttack(f,i);return}                     // in the air Grab attacks, as Shield and Attack together always did
   if(i.shdP&&!f.airDodged){
     f.airDodged=true;f.dk='air';setState(f,'dodge');f.inv=Math.max(f.inv,20);
     const m=Math.hypot(i.x,i.y);if(m>.3){f.vx=i.x/m*8.5;f.vy=i.y/m*8.5}else{f.vx*=.4;f.vy=Math.min(f.vy,0)}
@@ -852,6 +862,7 @@ function moveStep(f,i){
   if(m.next&&k>=6&&(f.jabQ>0||f.bAtk>0)&&f.ground&&aimOf(i.x,i.y)==='n'){const q=Math.max(0,f.jabQ-1);f.bAtk=0;startMove(f,f.C.mv[m.next]);f.jabQ=q;sfx('swing');return}
   if(k>=m.t){
     if((m.pm||m.grab)&&f.held&&holdingOk(f)){const h=f.held;setState(f,'grab');f.held=h;return}
+    if(m.grab&&f.grabRun&&f.ground){setState(f,'land');f.lag=8;return}               // a running grab that missed stumbles a little longer
     if(!f.ground&&m.help){setState(f,'help')}else setState(f,f.ground?'idle':'air');
   }
 }
@@ -869,6 +880,10 @@ function quake(f,q){
 }
 
 // ---------------- Grabs and throws ----------------
+// Grab (its own button, or Shield and Attack together) reaches a short way in front. It goes straight through a shield,
+// but an attack beats it during its 5 frames of reach, and a miss leaves you open for the rest of the move. Holding
+// someone: Attack or Grab hits them (a pummel), a direction throws them, and after a second and a half you throw forward
+// anyway. The one held breaks free when their hold time runs out (longer the more damage they have; mashing shortens it).
 function tryGrab(f,m){
   if(f.held)return;
   const gx=f.x+m.grab[2]*f.face,gy=f.y+m.grab[3];
@@ -876,56 +891,108 @@ function tryGrab(f,m){
     if(o===f||!canHit(o)||o.state==='held'||o.state==='ledge')continue;
     if(o.remote&&o.inv>0)continue;
     if(!hitRect(gx,gy,m.grab[4],o))continue;
+    const thruShield=o.state==='shield'||o.state==='sstun';
     if(o.remote){Net.send({type:'g',v:o.id,a:f.id})}
     else if(!applyGrab(o,f.id))continue;
-    f.held=o.id;setState(f,'grab');f.held=o.id;f.grabT=0;f.vx=0;sfx('grab');
-    rings.push({x:gx,y:gy,r:6,max:30,a:1,c:'#fff'});
+    f.held=o.id;setState(f,'grab');f.held=o.id;f.grabT=0;f.vx=0;f.grabRun=false;
+    grabFx(f,o,thruShield);
     return;
   }
+}
+// The catch: a white snap at the hand, a shield cracking open if they were behind one, a small freeze and shake.
+function grabFx(f,o,thruShield){
+  const hx=f.x+f.face*(f.C.hw+6),hy=f.y-f.C.hh*.55;
+  rings.push({x:hx,y:hy,r:6,max:46,a:1,c:'#fff',w:6});
+  rings.push({x:hx,y:hy,r:4,max:34,a:1,c:f.C.acc,star:1,rot:rand(0,TAU),c2:'#fff'});
+  for(let k=0;k<8;k++){const a=rand(0,TAU),s=rand(2,6);parts.push({x:hx,y:hy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:rand(2,3.5),a:1,c:k%2?'#fff':f.C.acc,k:2})}
+  if(thruShield){rings.push({x:o.x,y:o.y-o.C.hh*.5,r:30,max:70,a:1,c:'#9fe8ff',w:5});puffBurst(o.x,o.y-o.C.hh*.5,'#cff4ff',8);sfx('crack')}
+  if(o&&!o.remote)o.flash=Math.max(o.flash,4);
+  if(!f.remote)f.hitlag=Math.max(f.hitlag,4);
+  shake=Math.max(shake,4*FEEL.shake);sfx('grab');
 }
 // The one grabbed decides (their own browser): a dodge or invincibility still wins.
 function applyGrab(o,aid){
   if(o.inv>0||!canHit(o)||o.state==='held'||o.state==='ledge'||o.state==='dodge'||o.frz>0)return false;
-  setState(o,'held');o.holder=aid;o.vx=o.vy=0;o.grabT=Math.round(70+o.dmg*.6);o.hseq++;
+  setState(o,'held');o.holder=aid;o.vx=o.vy=0;o.grabT=o.grabT0=Math.round(70+o.dmg*.6);o.mashT=0;o.hseq++;
   return true;
 }
-function holdingOk(f){const v=fById(f.held);return !!v&&active(v)&&(v.state==='held'||v.remote&&frameNo-f.lastGrabF<10)}
+function holdingOk(f){const v=fById(f.held);return !!v&&active(v)&&(v.state==='held'||v.remote&&frameNo-f.lastGrabF<36)}
 function grabStep(f,i){
   f.vx*=.7;
   if(f.st===0)f.lastGrabF=frameNo;
   const v=fById(f.held);
-  if(!v||!active(v)||(v.state!=='held'&&f.st>8)){setState(f,'land');f.lag=10;return}
-  if(f.bAtk>0&&!i.shd){f.bAtk=0;const h=f.held;startMove(f,f.C.mv.pummel);f.held=h;return}
+  // online, the one caught says so through the database and the smoothing delay: give that a moment before letting go
+  if(!v||!active(v)||(v.state!=='held'&&f.st>(v.remote?36:8))){setState(f,'land');f.lag=10;return}
+  if((f.bAtk>0&&!i.shd)||f.bGrb>0){f.bAtk=0;f.bGrb=0;const h=f.held;startMove(f,f.C.mv.pummel);f.held=h;return}
   const dir=Math.abs(i.x)>.5||Math.abs(i.y)>.5?aimOf(i.x,i.y):f.st>90?'s':null;
   if(dir){
     const key=dir==='u'?'uthrow':dir==='d'?'dthrow':(dir==='s'&&Math.abs(i.x)>.5&&sgn(i.x)!==f.face)?'bthrow':'fthrow';
-    const h=f.held;startMove(f,f.C.mv[key]);f.held=h;
+    const h=f.held;startMove(f,f.C.mv[key]);f.held=h;sfx('heave');
   }
+}
+// Who is holding f (for drawing): its own holder, or, for someone else's fighter, whoever has it in hand or is throwing nearby.
+function holderOf(f){
+  let H=f.holder?fById(f.holder):null;if(H)return H;
+  for(const h of fighters)if(h.held===f.id)return h;
+  let best=null,bd=150;
+  for(const h of fighters){if(h===f||!(h.state==='grab'||h.state==='atk'&&h.move&&(h.move.thr||h.move.pm)))continue;const d=Math.abs(h.x-f.x)+Math.abs(h.y-f.y);if(d<bd){bd=d;best=h}}
+  return best;
+}
+// Where the one held is: in the holder's hand, swung over their head for a back throw, lifted for an up throw,
+// slammed down for a down throw, pulled in and shoved for a forward throw. Returns how far into the throw (0 to 1).
+function heldPlace(f,H){
+  const R=H.face*(H.C.hw+f.C.hw+4);let ox=R,oy=0,k=0;
+  const m=H.state==='atk'&&H.move;
+  if(m&&m.thr){
+    k=clamp((H.mf||0)/m.thr.f,0,1);const e=ease(k),mv=H.C.mv;
+    if(m===mv.bthrow){const an=e*Math.PI;ox=Math.cos(an)*R;oy=-Math.sin(an)*Math.abs(R)*1.1}
+    else if(m===mv.uthrow){ox=R*(1-e*.85);oy=-e*H.C.hh*1.05}
+    else if(m===mv.dthrow){ox=R*(1-.25*e);oy=-Math.sin(Math.min(1,k*1.6)*Math.PI)*24}
+    else ox=R*(1-.35*Math.sin(Math.min(1,k*1.25)*Math.PI));
+  }else if(H.state==='atk'&&H.move&&H.move.pm)ox=R*(1-.12*Math.sin(Math.min(1,(H.mf||0)/6)*Math.PI));
+  f.x=H.x+ox;f.y=H.y+oy;f.face=-H.face;
+  return k;
 }
 function heldStep(f,i){
   const H=fById(f.holder);
-  const ok=H&&active(H)&&(H.state==='grab'||(H.state==='atk'&&H.move&&(H.move.thr||H.move.pm||H.move.grab))||H.remote&&f.st<12);
-  if(!ok||--f.grabT<=0){breakFree(f,H);return}
-  if(i.jumpP||i.atkP||i.spcP||i.shdP||i.smhP||i.sideP||i.upP||i.downP)f.grabT-=5;     // mash to get out sooner
-  f.x=H.x+H.face*(H.C.hw+f.C.hw+4);f.y=H.y;f.face=-H.face;f.vx=f.vy=0;f.ground=H.ground;f.sup=H.sup||findSupport(f.x,f.y,f);
+  const ok=H&&active(H)&&(H.state==='grab'||(H.state==='atk'&&H.move&&(H.move.thr||H.move.pm||H.move.grab))||H.remote&&f.st<36);
+  const throwing=ok&&H.state==='atk'&&H.move&&H.move.thr;f.thrown_=!!throwing;
+  if(!ok||(!throwing&&--f.grabT<=0)){breakFree(f,H);return}
+  if(f.mashT>0)f.mashT--;
+  if(!throwing&&(i.jumpP||i.atkP||i.spcP||i.shdP||i.smhP||i.grbP||i.sideP||i.upP||i.downP)){f.grabT-=5;f.mashT=6}     // mash to get out sooner
+  heldPlace(f,H);f.vx=f.vy=0;f.ground=H.ground&&f.y>=H.y-2;f.sup=f.ground?(H.sup||findSupport(f.x,f.y,f)):null;
 }
 function breakFree(f,H){
   setState(f,f.ground?'idle':'air');f.inv=Math.max(f.inv,12);
-  if(H){f.vx=sgn(f.x-H.x)*5;if(!f.ground)f.vy=-4}
+  if(H){f.vx=sgn(f.x-H.x)*5;if(!f.ground)f.vy=-4;if(!H.remote&&(H.state==='grab'||H.state==='atk'&&H.move&&H.move.pm)){setState(H,'land');H.lag=14;H.vx=-sgn(f.x-H.x)*3}}
+  puffBurst(f.x,f.y-f.C.hh*.5,'#fff',6);sfx('release');
   unstick(f);
 }
 function pummel(f,d){
   const v=fById(f.held);if(!v)return;
   const p={d:d*f.C.P,an:0,b:0,g:0,dir:f.face,pm:1};
   if(v.remote)Net.send({type:'h',v:v.id,a:f.id,d:p.d,an:0,b:0,g:0,dir:p.dir,pm:1});else applyHit(v,p,f.id);
-  hitFx(v.x,v.y-v.C.hh*.55,3,f.C.fx);f.dealt+=p.d;f.meter=Math.min(100,f.meter+p.d*.9);
+  const hx=f.x+f.face*(f.C.hw+6),hy=f.y-f.C.hh*.6;
+  rings.push({x:hx,y:hy,r:4,max:26,a:1,c:f.C.acc,star:1,rot:rand(0,TAU),c2:'#fff'});
+  for(let k=0;k<5;k++){const a=rand(0,TAU),s=rand(2,5);parts.push({x:hx,y:hy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:rand(1.5,3),a:1,c:k%2?'#fff':f.C.acc,k:2})}
+  f.hitlag=Math.max(f.hitlag,3);shake=Math.max(shake,2.5*FEEL.shake);sfx('pummel');
+  f.dealt+=p.d;f.meter=Math.min(100,f.meter+p.d*.9);
 }
 function doThrow(f,t){
   const v=fById(f.held);f.held=null;if(!v)return;
   if(t.dir<0)f.face=-f.face;
   const p={d:t.d,an:t.a,b:t.b,g:t.g,dir:f.face,thrown:1};
   if(v.remote)Net.send({type:'h',v:v.id,a:f.id,d:p.d,an:p.an,b:p.b,g:p.g,dir:p.dir,thrown:1});else applyHit(v,p,f.id);
-  hitFx(v.x,v.y-v.C.hh*.5,t.d,f.C.fx);f.dealt+=t.d;f.meter=Math.min(100,f.meter+t.d*.9);sfx('throw');
+  hitFx(v.x,v.y-v.C.hh*.5,t.d,f.C.fx);throwFx(f,v,t);f.hitlag=Math.max(f.hitlag,5);
+  f.dealt+=t.d;f.meter=Math.min(100,f.meter+t.d*.9);
+}
+// Each throw looks different: a slam kicks up dust, an up throw leaves a ring under them, the others a burst at the release.
+function throwFx(f,v,t){
+  const vy=v.y-v.C.hh*.5;
+  if(t.a>=80){rings.push({x:v.x,y:v.y,r:10,max:60,a:1,c:f.C.acc,flat:1,w:7});for(let k=0;k<6;k++)parts.push({x:v.x+rand(-10,10),y:vy,vx:rand(-1.5,1.5),vy:rand(-9,-5),r:rand(2,4),a:1,c:k%2?'#fff':f.C.acc,k:2})}
+  else if(t.a>=60){const gy=floorBelow(v.x,v.y-30);dust(v.x,gy!=null?gy:v.y,10);rings.push({x:v.x,y:gy!=null?gy:v.y,r:10,max:90,a:1,c:'#fff',flat:1,w:8});sfx('slam')}
+  else{rings.push({x:v.x,y:vy,r:10,max:70,a:1,c:f.C.acc,w:6});for(let k=0;k<6;k++){const s=rand(5,10);parts.push({x:v.x,y:vy+rand(-12,12),vx:f.face*s,vy:rand(-2,1),r:rand(2,3.5),a:1,c:k%2?'#fff':f.C.acc,k:2})}}
+  flash=Math.max(flash,REDUCED?.04:.1);shake=Math.max(shake,(6+t.d*.5)*FEEL.shake);sfx('throw');
 }
 
 // ---------------- Movement and floors ----------------
@@ -1550,7 +1617,7 @@ const P={hf:{x:0,y:0},hb:{x:0,y:0},ff:{x:0,y:0},fb:{x:0,y:0}};
 const ease=k=>k<=0?0:k>=1?1:k*k*(3-2*k);
 const set2=(o,x,y)=>{o.x=x;o.y=y};
 function pose(f,t){
-  P.by=0;P.rot=0;P.sx=1;P.sy=1;P.lean=0;P.eye=0;P.wa=-1.1;P.sw=null;P.beam=0;P.glowH=0;P.cast=0;
+  P.by=0;P.dy=0;P.rot=0;P.sx=1;P.sy=1;P.lean=0;P.eye=0;P.wa=-1.1;P.sw=null;P.beam=0;P.glowH=0;P.cast=0;
   set2(P.hf,13,-31);set2(P.hb,-9,-32);set2(P.ff,8,0);set2(P.fb,-8,0);
   const s=f.state,st=f.st;
   if(s==='run'){
@@ -1562,7 +1629,19 @@ function pose(f,t){
     set2(P.ff,10-k*4,-12-k*6);set2(P.fb,-7,-3+k*-4);set2(P.hf,20,-50-k*10);set2(P.hb,-16,-46-k*8);P.lean=.15;P.wa=-.3;
     if(s==='help'){P.rot=Math.sin(t*14)*.1;P.eye=1;set2(P.hf,10,-86);set2(P.hb,-6,-84);set2(P.ff,4,0);set2(P.fb,-4,-2)}
     if(s==='respawn'||s==='entry'){set2(P.ff,9,0);set2(P.fb,-9,0);set2(P.hf,16,-44);set2(P.hb,9,-48);P.by=s==='entry'?3:0}
-  }else if(s==='hit'||s==='held'){P.rot=s==='hit'?f.spin:0;P.eye=1;set2(P.hf,24,-72);set2(P.hb,-22,-40);set2(P.ff,18,-12);set2(P.fb,-14,-20);P.lean=-.3}
+  }else if(s==='hit'||s==='held'){P.rot=s==='hit'?f.spin:0;P.eye=1;set2(P.hf,24,-72);set2(P.hb,-22,-40);set2(P.ff,18,-12);set2(P.fb,-14,-20);P.lean=-.3;
+    if(s==='held'){
+      const H=holderOf(f),m=H&&H.state==='atk'&&H.move;
+      if(m&&m.thr){                                             // thrown: tipped over the holder's head, lifted, or slammed flat
+        const e=ease(clamp((H.mf||0)/m.thr.f,0,1)),mv=H.C.mv;
+        if(m===mv.bthrow)P.rot=e*Math.PI*.9;else if(m===mv.uthrow){P.rot=e*Math.PI*.5;set2(P.hf,20,-84);set2(P.hb,-10,-86)}
+        else if(m===mv.dthrow){P.rot=-e*Math.PI*.5;P.dy=e*30}else P.rot=-.25*e;
+      }else{                                                    // held: struggling, kicking harder while mashing
+        const w=f.mashT>0?1:.35,ph=t*(f.mashT>0?30:9);P.rot=-.12+Math.sin(ph)*.06*w;
+        set2(P.ff,18+Math.sin(ph)*6*w,-12+Math.cos(ph)*5*w);set2(P.fb,-14-Math.sin(ph)*6*w,-18);set2(P.hb,-20,-46+Math.sin(ph*1.3)*8*w);
+      }
+    }
+  }
   else if(s==='shield'||s==='sstun'){P.by=6;set2(P.hf,18,-52);set2(P.hb,15,-46);set2(P.ff,11,0);set2(P.fb,-11,0);P.eye=2;P.lean=.1}
   else if(s==='dodge'){
     if(f.dk==='roll'){P.rot=st/24*TAU;P.by=14;set2(P.hf,8,-34);set2(P.hb,-6,-34);set2(P.ff,10,-14);set2(P.fb,-4,-12)}
@@ -1570,7 +1649,7 @@ function pose(f,t){
     else{P.rot=st/26*TAU;set2(P.hf,10,-40);set2(P.hb,-8,-40);set2(P.ff,8,-14);set2(P.fb,-6,-12)}
   }else if(s==='ledge'){set2(P.hf,20,-84);set2(P.hb,14,-82);set2(P.ff,6,-2+Math.sin(t*3)*2);set2(P.fb,-3,2);P.rot=-.1}
   else if(s==='dizzy'){P.rot=Math.sin(t*6)*.2;P.eye=3;set2(P.hf,10,-26);set2(P.hb,-8,-26);P.by=4;P.lean=.2}
-  else if(s==='grab'){set2(P.hf,30,-48);set2(P.hb,26,-42);set2(P.ff,12,0);set2(P.fb,-12,0);P.lean=.35;P.eye=2}
+  else if(s==='grab'){const q=st<6?ease(st/6):1,b=Math.sin(t*5)*1.2;set2(P.hf,lerp(40,30,q),-48+b);set2(P.hb,lerp(36,26,q),-42+b);set2(P.ff,14,0);set2(P.fb,-14,0);P.lean=lerp(.55,.35,q);P.by=3;P.eye=2}
   else if(s==='atk'){
     const m=f.move,h=m.hits&&m.hits[0],sc=f.C.s,L=m.limb,k=f.mf;
     let tx=h?h.x/sc:m.grab?m.grab[2]/sc:30,ty=h?h.y/sc:m.grab?m.grab[3]/sc:-44;
@@ -1642,7 +1721,7 @@ let RIM='#fff';
 function drawFighterBody(f,t){
   const C=f.C,K=C.look;pose(f,t);
   ctx.save();
-  ctx.translate(0,-40);ctx.rotate(P.rot);ctx.scale(P.sx,P.sy);ctx.translate(0,40);
+  ctx.translate(0,P.dy-40);ctx.rotate(P.rot);ctx.scale(P.sx,P.sy);ctx.translate(0,40);
   const by=P.by,ln=P.lean;
   const hip={x:ln*2,y:-35+by},neck={x:ln*9,y:-60+by},head={x:ln*12+1.5,y:-70.5+by};
   const shF={x:neck.x+2.5,y:neck.y+3},shB={x:neck.x-2.5,y:neck.y+3};
@@ -1784,7 +1863,7 @@ function drawSwoosh(f,s,sh){
 }
 function drawFighter(f,t){
   if(!active(f))return;
-  const C=f.C,z=cam.z,jit=f.hitlag>0&&f.state==='hit'?(frameNo%2?2.5:-2.5):0;
+  const C=f.C,z=cam.z,jit=f.hitlag>0&&f.state==='hit'||f.state==='held'&&f.mashT>0?(frameNo%2?2.5:-2.5):0;
   let a=1;
   if(f.inv>0&&(f.state==='respawn'||f.inv>24))a=frameNo%8<4?.5:.92;else if(f.state==='dodge')a=.5;
   f._a=a;
@@ -1806,6 +1885,12 @@ function drawFighter(f,t){
     ctx.restore();
   }
   if(f.armorOn){ctx.globalAlpha=.55+.2*Math.sin(frameNo*.5);ctx.lineWidth=4;ctx.strokeStyle='#ffb238';oval(f.x,f.y-C.hh*.5,C.hh*.6,C.hh*.62);ctx.stroke();ctx.globalAlpha=1}
+  // someone held (run on this device): a small dial by their head that empties as the hold runs out, faster while they mash
+  if(f.state==='held'&&!f.remote&&f.grabT0>0&&!f.thrown_&&mode!=='attract'){
+    const k=clamp(f.grabT/f.grabT0,0,1),cx=f.x-f.face*(C.hw+16),cy=f.y-C.hh*.95,r=9/z*(f.mashT>0?1.15:1);
+    ctx.fillStyle='rgba(8,10,20,.7)';ctx.beginPath();ctx.arc(cx,cy,r+3/z,0,TAU);ctx.fill();
+    ctx.fillStyle=f.mashT>0?'#fff':f.col;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+TAU*k);ctx.closePath();ctx.fill();
+  }
   if(f.meter>=100&&f.state!=='dead'&&mode!=='attract'){glow(f.x,f.y-C.hh*.5,C.hh*.9,hexA(C.acc,.35),.6+.3*Math.sin(frameNo*.15))}
   // name and marker
   const ny=f.y-C.hh-(f.state==='ledge'?4:16)-10/z-(f._tag||0);
@@ -2017,8 +2102,13 @@ function sfx(k,d){
     else if(k==='parry'){tone(1500,.18,'triangle',.12,900);tone(2200,.12,'sine',.08,1800,.04)}
     else if(k==='dodge')noise(.1,.05,1800);
     else if(k==='blink')tone(1200,.16,'sine',.08,300);
-    else if(k==='grab'){noise(.05,.1,1200);tone(220,.07,'square',.05,160)}
-    else if(k==='throw'){noise(.12,.12,1600);tone(260,.15,'triangle',.1,90)}
+    else if(k==='grab'){noise(.06,.16,1300);tone(260,.06,'square',.07,140);tone(90,.1,'sine',.2,50)}
+    else if(k==='throw'){noise(.16,.2,1400);tone(240,.2,'triangle',.16,70);tone(80,.18,'sine',.25,40)}
+    else if(k==='reach')noise(.06,.07,2400,'bandpass');
+    else if(k==='crack'){tone(1100,.08,'square',.05,420);noise(.1,.12,5200,'highpass')}
+    else if(k==='heave'){noise(.12,.08,900,'bandpass');tone(150,.14,'sawtooth',.05,260)}
+    else if(k==='pummel'){noise(.05,.16,1500);tone(140,.06,'triangle',.18,70)}
+    else if(k==='release'){noise(.08,.08,2600,'bandpass');tone(600,.08,'square',.04,300)}
     else if(k==='counter'){tone(500,.06,'square',.08,1600);noise(.1,.12,5000,'highpass')}
     else if(k==='freeze'){tone(2400,.2,'sine',.06,3200);noise(.15,.06,7000,'highpass')}
     else if(k==='shatter'){noise(.25,.2,6000,'highpass');tone(1800,.15,'triangle',.06,500)}
@@ -2048,11 +2138,13 @@ const KB=Keybinds.create({
     {id:'jump',label:'Jump',keys:['Space']},{id:'atk',label:'Attack',keys:['KeyJ','KeyF']},
     {id:'smh',label:'Smash',note:'Hold to charge, with a direction',keys:['KeyI','KeyR']},
     {id:'spc',label:'Special',keys:['KeyK','KeyG']},{id:'shd',label:'Shield / dodge',note:'With Attack: grab',keys:['KeyL','KeyH']},
+    {id:'grb',label:'Grab',note:'Goes through shields; then a direction throws',keys:['KeyU','KeyE']},
     {id:'sup',label:'Super',keys:['KeyO','KeyT']},
     {id:'left2',label:'Player 2: left',keys:['ArrowLeft']},{id:'right2',label:'Player 2: right',keys:['ArrowRight']},
     {id:'up2',label:'Player 2: up / jump',keys:['ArrowUp']},{id:'down2',label:'Player 2: down',keys:['ArrowDown']},
     {id:'atk2',label:'Player 2: attack',keys:['Comma','Numpad1']},{id:'spc2',label:'Player 2: special',keys:['Period','Numpad2']},
     {id:'shd2',label:'Player 2: shield',keys:['Slash','Numpad3']},{id:'smh2',label:'Player 2: smash',keys:['Semicolon','Numpad4']},
+    {id:'grb2',label:'Player 2: grab',keys:['BracketLeft','Numpad6']},
     {id:'sup2',label:'Player 2: super',keys:['Quote','Numpad5']},
     {id:'mute',label:'Sound on / off',keys:['KeyM']},
     {id:'pause',label:'Pause',keys:['Escape'],fixed:true}
@@ -2060,7 +2152,7 @@ const KB=Keybinds.create({
   classes:{button:'ghost',primary:'cta'}
 });
 const keys=new Set(),latch=new Set();   // latch: keys pressed since the last step, so a tap shorter than a frame still counts
-const tin={x:0,y:0,jump:false,atk:false,spc:false,shd:false,smh:false,sup:false};
+const tin={x:0,y:0,jump:false,atk:false,spc:false,shd:false,smh:false,sup:false,grb:false};
 const DZ=.22;
 function padInto(n,o){
   const g=navigator.getGamepads?navigator.getGamepads()[n]:null;if(!g||!g.connected)return;
@@ -2068,22 +2160,22 @@ function padInto(n,o){
   if(Math.abs(ax)>DZ)o.x+=ax;if(Math.abs(ay)>DZ)o.y+=ay;
   if(Math.hypot(cx,cy)>.4){o.cx+=cx;o.cy+=cy}
   o.x+=(b(15)?1:0)-(b(14)?1:0);o.y+=(b(13)?1:0)-(b(12)?1:0);
-  o.jump=o.jump||b(0);o.atk=o.atk||b(2)||b(6);o.spc=o.spc||b(1);o.smh=o.smh||b(3);o.shd=o.shd||b(4)||b(5)||b(6);o.sup=o.sup||b(7);
+  o.jump=o.jump||b(0);o.atk=o.atk||b(2);o.spc=o.spc||b(1);o.smh=o.smh||b(3);o.shd=o.shd||b(4)||b(5);o.grb=o.grb||b(6);o.sup=o.sup||b(7);
   if(b(9)&&!padInto.p){padInto.p=true;togglePause()}else if(!b(9))padInto.p=false;
 }
 // set 0: the only player here (both key sets, touch, any gamepad). 1 and 2: two players sharing the keyboard.
 function humanCtl(set){
-  const o={x:0,y:0,cx:0,cy:0,jump:false,atk:false,spc:false,shd:false,smh:false,sup:false};
+  const o={x:0,y:0,cx:0,cy:0,jump:false,atk:false,spc:false,shd:false,smh:false,sup:false,grb:false};
   return (f,i)=>{
-    o.x=o.y=o.cx=o.cy=0;o.jump=o.atk=o.spc=o.shd=o.smh=o.sup=false;
+    o.x=o.y=o.cx=o.cy=0;o.jump=o.atk=o.spc=o.shd=o.smh=o.sup=o.grb=false;
     if(!(paused||KB.busy()||uiBlock())){
       const h=a=>KB.held(a,keys)||KB.held(a,latch);
-      if(set!==2){o.x+=(h('right')?1:0)-(h('left')?1:0);o.y+=(h('down')?1:0)-(h('up')?1:0);o.jump=h('jump');o.atk=h('atk');o.spc=h('spc');o.shd=h('shd');o.smh=h('smh');o.sup=h('sup')}
-      if(set!==1){o.x+=(h('right2')?1:0)-(h('left2')?1:0);o.y+=(h('down2')?1:0)-(h('up2')?1:0);o.atk=o.atk||h('atk2');o.spc=o.spc||h('spc2');o.shd=o.shd||h('shd2');o.smh=o.smh||h('smh2');o.sup=o.sup||h('sup2')}
-      if(set!==2){o.x+=tin.x;o.y+=tin.y;o.jump=o.jump||tin.jump;o.atk=o.atk||tin.atk;o.spc=o.spc||tin.spc;o.shd=o.shd||tin.shd;o.smh=o.smh||tin.smh;o.sup=o.sup||tin.sup}
+      if(set!==2){o.x+=(h('right')?1:0)-(h('left')?1:0);o.y+=(h('down')?1:0)-(h('up')?1:0);o.jump=h('jump');o.atk=h('atk');o.spc=h('spc');o.shd=h('shd');o.smh=h('smh');o.sup=h('sup');o.grb=h('grb')}
+      if(set!==1){o.x+=(h('right2')?1:0)-(h('left2')?1:0);o.y+=(h('down2')?1:0)-(h('up2')?1:0);o.atk=o.atk||h('atk2');o.spc=o.spc||h('spc2');o.shd=o.shd||h('shd2');o.smh=o.smh||h('smh2');o.sup=o.sup||h('sup2');o.grb=o.grb||h('grb2')}
+      if(set!==2){o.x+=tin.x;o.y+=tin.y;o.jump=o.jump||tin.jump;o.atk=o.atk||tin.atk;o.spc=o.spc||tin.spc;o.shd=o.shd||tin.shd;o.smh=o.smh||tin.smh;o.sup=o.sup||tin.sup;o.grb=o.grb||tin.grb}
       if(set===0){padInto(0,o);padInto(1,o)}else padInto(set-1,o);
     }
-    i.x=clamp(o.x,-1,1);i.y=clamp(o.y,-1,1);i.cx=clamp(o.cx,-1,1);i.cy=clamp(o.cy,-1,1);i.jump=o.jump;i.atk=o.atk;i.spc=o.spc;i.shd=o.shd;i.smh=o.smh;i.sup=o.sup;
+    i.x=clamp(o.x,-1,1);i.y=clamp(o.y,-1,1);i.cx=clamp(o.cx,-1,1);i.cy=clamp(o.cy,-1,1);i.jump=o.jump;i.atk=o.atk;i.spc=o.spc;i.shd=o.shd;i.smh=o.smh;i.sup=o.sup;i.grb=o.grb;
   };
 }
 function uiBlock(){return !$('pause').hidden||!$('lobby').hidden||!$('end').hidden}
@@ -2091,16 +2183,23 @@ function uiBlock(){return !$('pause').hidden||!$('lobby').hidden||!$('end').hidd
 // =====================================================================
 //  Computer players
 // =====================================================================
-function makeBot(diff){return {D:DIFFS[diff]||DIFFS.normal,t:0,q:[],hx:0,hy:0}}
+function makeBot(diff){return {D:DIFFS[diff]||DIFFS.normal,t:0,q:[],hx:0,hy:0,pm:0}}
 function botThink(f,i){
   const B=f.bot,D=B.D;
   i.cx=i.cy=0;
-  if(B.q.length){const a=B.q[0];i.x=a.x||0;i.y=a.y||0;i.jump=!!a.jump;i.atk=!!a.atk;i.spc=!!a.spc;i.shd=!!a.shd;i.smh=!!a.smh;i.sup=!!a.sup;if(--a.n<=0)B.q.shift();return}
-  i.jump=i.atk=i.spc=i.shd=i.smh=i.sup=false;i.y=0;
+  if(B.q.length){const a=B.q[0];i.x=a.x||0;i.y=a.y||0;i.jump=!!a.jump;i.atk=!!a.atk;i.spc=!!a.spc;i.shd=!!a.shd;i.smh=!!a.smh;i.sup=!!a.sup;i.grb=!!a.grb;if(--a.n<=0)B.q.shift();return}
+  i.jump=i.atk=i.spc=i.shd=i.smh=i.sup=i.grb=false;i.y=0;
   const q=(...a)=>{for(const e of a)B.q.push(e)};
   if(f.state==='held'){if(Math.random()<.3*D.aggro+.1)q({n:1,jump:frameNo%2===0,x:frameNo%4<2?1:-1});i.x=0;return}
-  if(f.state==='grab'){if(f.st>8+D.react*.5){const r=Math.random(),ed=f.x>0?1:-1;
-      if(r<.25)q({n:1,atk:true},{n:6});else if(r<.5)q({n:3,y:-1});else if(r<.65)q({n:3,y:1});else q({n:3,x:ed})}i.x=0;return}
+  if(f.state!=='grab'&&!(f.state==='atk'&&f.move&&f.move.pm))B.gid=null;
+  else if(B.gid!==f.held){B.gid=f.held;B.pm=Math.random()<D.aggro?1+Math.floor(Math.random()*3):0}   // a new catch: how many pummels first
+  if(f.state==='grab'){if(f.st>8+D.react*.5){
+      const r=Math.random(),ed=f.x>(stage.l+stage.r)/2?1:-1,v=fById(f.held),dm=v?v.dmg:0;
+      if(B.pm>0&&r<.8){B.pm--;q({n:1,grb:true},{n:6})}                   // a pummel or two first
+      else if(dm<35&&r<.55)q({n:3,y:1});                                         // low damage: down throw, then chase
+      else if(dm>95&&r<.4)q({n:3,y:-1});                                         // high damage: up throw
+      else q({n:3,x:ed})}                                                        // otherwise towards the nearer edge (a back throw if it's behind)
+    i.x=0;return}
   if(f.state==='ledge'){if(f.st>10+D.react){const d=f.ledge.side;if(Math.random()<.5)q({n:2,x:d},{n:8});else q({n:2,jump:true},{n:10,x:d})}i.x=0;return}
   if(f.state==='respawn'){i.x=f.st>70?(f.x>0?-1:1):0;return}
   // Off the stage with nothing underneath: get back
@@ -2141,15 +2240,17 @@ function botThink(f,i){
         if(adx<R&&Math.abs(dy)<50){
           if(f.face!==dir&&r>.6)q({n:2,x:dir},{n:1});
           if(Math.random()>D.aggro*.9+.1){B.hx=0}
-          else if(tg.state==='shield'&&r<.7)q({n:2,x:dir*.2,shd:true},{n:2,x:dir*.2,shd:true,atk:true},{n:6});
+          else if((tg.state==='shield'||tg.state==='sstun')&&r<.5+.45*D.guard)q({n:2,x:dir*.2,grb:true},{n:8});
           else if(tg.state==='dizzy'||(tg.dmg>65&&Math.random()<D.smash))q({n:12+Math.floor(Math.random()*26),x:dir,smh:true},{n:6});
           else if(r<.22)q({n:2,x:dir*.2,atk:true},{n:6},{n:2,atk:true},{n:6},{n:2,atk:true},{n:8});
           else if(r<.5)q({n:3,x:dir,atk:true},{n:7});
           else if(r<.62)q({n:3,x:dir*.2,y:1,atk:true},{n:7});
-          else if(r<.72)q({n:2,x:dir*.2,shd:true},{n:2,x:dir*.2,shd:true,atk:true},{n:6});
+          else if(r<.72)q({n:2,x:dir*.2,grb:true},{n:8});
           else if(r<.84&&findSupport(f.x+dir*240,f.y,null))q({n:3,x:dir,spc:true},{n:10});
           else if(findSupport(f.x+dir*200,f.y,null))q({n:3,x:dir*.2,y:1,spc:true},{n:10});
           else q({n:3,x:dir,atk:true},{n:7});
+        }else if(tg.state==='shield'&&adx<R+90&&Math.abs(dy)<40&&Math.random()<.4+.5*D.guard){
+          q({n:Math.max(2,Math.round((adx-R*.6)/Math.max(1,f.C.run))),x:dir},{n:2,x:dir*.2,grb:true},{n:8});   // walk up to the shield and grab it
         }else if(adx<80&&dy<-50&&dy>-200){
           if(r<.5)q({n:3,y:-1,atk:true},{n:8});else q({n:2,jump:true},{n:7,jump:true},{n:2,y:-1,atk:true},{n:6});
         }else{
@@ -2391,7 +2492,8 @@ function sampleRemote(f){
   f.move=st==='atk'?(MOVES[a[7]]&&MOVES[a[7]].ix===a[7]?MOVES[a[7]]:f.C.mv.jab):null;
   if(f.move)f.mf=Math.min(f.move.t,(+a[8]||0)+(f.charging?0:Math.max(0,(rt-s.t)/FPSMS)));
   f.charge=+a[13]||0;f.dmg=+a[9]||0;f.stocks=a[10]|0;f.shieldHP=+a[11]||0;f.kos=a[14]|0;f.falls=a[15]|0;f.outT=+a[16];f.dealt=+a[18]||0;
-  if((a[17]|0)!==f.hseq){if(f.hseq&&frameNo-(f.expectH||-99)>50){if(st==='shield'||st==='sstun')shieldFx(f);else if(st==='hit')hitFx(f.x,f.y-f.C.hh/2,6,'light')}f.hseq=a[17]|0}
+  if((a[17]|0)!==f.hseq){if(f.hseq&&frameNo-(f.expectH||-99)>50){if(st==='shield'||st==='sstun')shieldFx(f);else if(st==='hit')hitFx(f.x,f.y-f.C.hh/2,6,'light');else if(st==='held'&&was!=='held'){const H=holderOf(f);if(H&&H.remote)grabFx(H,f,false)}}f.hseq=a[17]|0}
+  if(st==='held'){const H=holderOf(f);if(H&&active(H))heldPlace(f,H)}      // someone held is drawn in the holder's hands here, not a moment behind them
   if(st==='run')f.runPh+=Math.abs(f.vx)*.05;
   if(st==='hit'){const sp=Math.hypot(f.vx,f.vy);if(sp>8&&frameNo%2===0)trailPuff(f,sp)}
 }
@@ -2400,7 +2502,7 @@ function onEvent(e){
   if(e.type==='h'){
     const o=fById(String(e.v));if(!o||o.remote)return;
     const d=clamp(+e.d||0,0,45),a=fById(String(e.a)),r=applyHit(o,{d,an:+e.an||0,b:clamp(+e.b||0,0,12),g:clamp(+e.g||0,0,2),dir:e.dir<0?-1:1,fz:clamp(+e.fz||0,0,90),pm:e.pm?1:0,thrown:e.thrown?1:0,pr:e.pr?1:0},String(e.a));
-    if(r==='hit'&&!e.pm)hitFx(o.x,o.y-o.C.hh/2,d,a?a.C.fx:'light');else if(r==='shield')shieldFx(o);else if(r==='parry')parryFx(o);
+    if(r==='hit'&&!e.pm){hitFx(o.x,o.y-o.C.hh/2,d,a?a.C.fx:'light');if(e.thrown)shake=Math.max(shake,(6+d*.5)*FEEL.shake)}else if(r==='shield')shieldFx(o);else if(r==='parry')parryFx(o);
   }else if(e.type==='p'){
     const P=PROJ_LIST[e.n|0],own=fById(String(e.o));if(!P||!own)return;
     if(P.one)for(const q of projs)if(q.own===own.id&&q.k===P.k)q.life=0;
@@ -2408,7 +2510,8 @@ function onEvent(e){
     projs.push(makeProj(String(e.id),own.id,P,+e.x||0,+e.y||0,cl(e.vx),cl(e.vy),fc,true));
   }else if(e.type==='g'){
     const o=fById(String(e.v));if(!o||o.remote)return;
-    applyGrab(o,String(e.a));
+    const sh=o.state==='shield'||o.state==='sstun',a=fById(String(e.a));
+    if(applyGrab(o,String(e.a))&&a)grabFx(a,o,sh);
   }else if(e.type==='pr'){
     const f=fById(String(e.v));if(f&&!f.remote)f.hitlag=Math.max(f.hitlag,20);
   }else if(e.type==='x'){for(const p of projs)if(p.id===e.id)p.life=0}
@@ -2509,7 +2612,7 @@ function saveProfile(){myName=cleanName($('name').value);try{localStorage.setIte
 function showGame(){
   for(const id of ['menu','pause','end','lobby'])$(id).hidden=true;
   paused=false;$('hud').hidden=false;$('touch').hidden=!touchUI;$('hint').style.opacity=0;
-  if(!spectating&&!touchUI)hint(LT('Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · super {u}',{m:KB.short('left')+' '+KB.short('right'),j:KB.short('jump'),a:KB.short('atk'),x:KB.short('smh'),s:KB.short('spc'),d:KB.short('shd'),u:KB.short('sup')}),9000);
+  if(!spectating&&!touchUI)hint(LT('Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · grab {g} · super {u}',{m:KB.short('left')+' '+KB.short('right'),j:KB.short('jump'),a:KB.short('atk'),x:KB.short('smh'),s:KB.short('spc'),d:KB.short('shd'),g:KB.short('grb'),u:KB.short('sup')}),9000);
 }
 function toMenu(){
   for(const id of ['pause','end','lobby'])$(id).hidden=true;
@@ -2643,7 +2746,7 @@ addEventListener('keydown',e=>{
   }
 });
 addEventListener('keyup',e=>{keys.delete(e.code)});
-addEventListener('blur',()=>{keys.clear();tin.x=tin.y=0;tin.jump=tin.atk=tin.spc=tin.shd=tin.smh=tin.sup=false});
+addEventListener('blur',()=>{keys.clear();tin.x=tin.y=0;tin.jump=tin.atk=tin.spc=tin.shd=tin.smh=tin.sup=tin.grb=false});
 // Touch: a stick that appears under the left thumb, four buttons under the right. Shown only on touch screens.
 function setTouch(on){touchUI=on;document.body.classList.toggle('touch',on);resize();if(phase!=='menu'&&mode!=='attract'&&$('end').hidden&&$('lobby').hidden)$('touch').hidden=!on}
 (function(){
@@ -2652,7 +2755,7 @@ function setTouch(on){touchUI=on;document.body.classList.toggle('touch',on);resi
   pad.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();id=e.pointerId;const r=pad.getBoundingClientRect();bx=e.clientX;by=e.clientY;base.style.left=bx-r.left+'px';base.style.top=by-r.top+'px';base.classList.add('on');knob.style.transform='';try{pad.setPointerCapture(id)}catch(_){}});
   pad.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(ev,e=>{if(e.pointerId===id){id=null;tin.x=tin.y=0;base.classList.remove('on');knob.style.transform=''}});
-  for(const [bid,k] of [['tJump','jump'],['tAtk','atk'],['tSpc','spc'],['tShd','shd'],['tSmh','smh'],['tSup','sup']]){
+  for(const [bid,k] of [['tJump','jump'],['tAtk','atk'],['tSpc','spc'],['tShd','shd'],['tSmh','smh'],['tSup','sup'],['tGrb','grb']]){
     const b=$(bid);
     b.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();tin[k]=true;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}});
     for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{tin[k]=false;b.classList.remove('on')});
