@@ -121,6 +121,18 @@ body:not(.touch) #touch{display:none}
 #tPlace{right:92px;bottom:0;width:70px;height:70px}
 #tJump{right:6px;bottom:136px;width:62px;height:62px}
 #tShop{right:100px;bottom:96px;width:62px;height:62px;background:rgba(143,243,227,.35);border-color:var(--moon)}
+#tSneak{right:164px;bottom:4px;width:56px;height:56px;font-size:11px}
+#tSneak svg{width:22px;height:22px}
+#tSneak.on{background:rgba(143,243,227,.6);border-color:var(--moon)}
+#atk{position:absolute;left:50%;top:calc(50% + 20px);width:22px;height:4px;margin-left:-11px;border-radius:2px;background:rgba(28,24,56,.45);overflow:hidden;opacity:0;transition:opacity .15s}
+#atk i{display:block;height:100%;width:100%;background:#fff;transform-origin:0 50%}
+#atk.on{opacity:1}
+/* Controls panel (../keybinds.js) */
+:root{--kb-bg:var(--cream);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--t3);--kb-accent-ink:#fff;--kb-warn:#b3243f;
+  --kb-border:0;--kb-shadow:0 4px 0 rgba(28,24,56,.18),0 20px 50px rgba(10,6,30,.45);--kb-radius:20px;--kb-key-radius:9px;--kb-key-border:1px solid var(--line);--kb-key-bg:#fff;--kb-key-shadow:0 2px 0 rgba(28,24,56,.12);
+  --kb-font:var(--f-b);--kb-font-display:var(--f-d);--kb-key-weight:800;--kb-title-size:34px;--kb-title-weight:700;--kb-backdrop:rgba(31,34,87,.5);--kb-blur:2px;--kb-pad:20px;--kb-width:520px}
+.kb-panel .kb-label{font-weight:800}
+body.touch #bKeys,body.touch #bPKeys{display:none}
 body.touch #res{bottom:calc(168px + env(safe-area-inset-bottom))}
 body.touch #hint{display:none}
 body.touch .slot{width:46px;height:46px}
@@ -143,9 +155,11 @@ body.touch #hpBar{width:130px}
   body.touch .slot{width:40px;height:40px}
   body.touch .slot svg{width:26px;height:26px}
   body.touch #hp{padding:3px 8px}
-  body.touch #res{bottom:calc(10px + env(safe-area-inset-bottom));left:calc(170px + env(safe-area-inset-left))}
+  body.touch #res{top:calc(60px + env(safe-area-inset-top));bottom:auto;left:calc(8px + env(safe-area-inset-left))}
   body.touch #res .rp{height:26px;font-size:15px}
-  body.touch #bottom{left:calc(50% - 20px)}
+  /* the hotbar fills the gap between the stick and the buttons, wrapping upward when you carry a lot */
+  body.touch #bottom{left:calc(146px + env(safe-area-inset-left));right:calc(240px + env(safe-area-inset-right));transform:none}
+  body.touch #hotbar{flex-wrap:wrap;justify-content:center;gap:4px}
   body.touch #stick{width:118px;height:118px;bottom:calc(14px + env(safe-area-inset-bottom))}
   #feed{top:calc(54px + env(safe-area-inset-top))}
 }
@@ -219,6 +233,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div id="feed"></div>
   <div id="cross"><svg class="c" viewBox="0 0 26 26"><circle cx="13" cy="13" r="2.4" fill="#fff" stroke="#1c1838" stroke-width="1.2"/><path d="M13 3v5M13 18v5M3 13h5M18 13h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13 3v5M13 18v5M3 13h5M18 13h5" stroke="#1c1838" stroke-width=".8" stroke-linecap="round" opacity=".5"/></svg>
     <svg id="mineRing" viewBox="0 0 42 42" hidden><circle cx="21" cy="21" r="17" fill="none" stroke="rgba(28,24,56,.5)" stroke-width="5"/><circle id="mineArc" cx="21" cy="21" r="17" fill="none" stroke="#8ff3e3" stroke-width="5" stroke-linecap="round" stroke-dasharray="107" stroke-dashoffset="107" transform="rotate(-90 21 21)"/></svg></div>
+  <div id="atk" aria-hidden="true"><i></i></div>
   <div id="hint" class="plate" hidden></div>
   <div id="banner"></div>
   <div id="res">
@@ -238,6 +253,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div id="tbtns">
     <button class="tb" id="tHit" aria-label="Hit or break"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 19l9-9M14 4l6 6-3 3-6-6z" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Hit</span></button>
     <button class="tb" id="tPlace" aria-label="Place or use"><span><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>Place</span></button>
+    <button class="tb" id="tSneak" aria-label="Sneak (on or off)" aria-pressed="false"><span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Sneak</span></button>
     <button class="tb" id="tJump" aria-label="Jump"><span><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Jump</span></button>
     <button class="tb" id="tShop" aria-label="Open shop" hidden><span><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 10h-13zM8 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Shop</span></button>
   </div>
@@ -302,12 +318,13 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
     <div class="how">
       <div><b>Your bed is your life</b>While your team's bed stands, you wake up on your island 5 seconds after falling or being knocked out. Once it's broken, the next knockout is final.</div>
       <div><b>Collect and shop</b>Stand on the forge at the back of your island to collect copper and silver. Moonstone grows on the middle islands. Spend it all at your team's stall.</div>
-      <div><b>Bridge across</b>Hold a block and look down past your feet to lay a path into the sky. Hit placed blocks to break them; the islands themselves can't be broken.</div>
-      <div><b>Last team standing</b>Break the other beds and knock everyone into the clouds. At 9:00 the morning bell rings and every bed is gone.</div>
+      <div><b>Bridge across</b>Blocks go on the face you're looking at. Sneak to the edge (you won't fall off while sneaking), look down at the side of the block under you and place, then step back and repeat. Or just look down past your feet and hold Place.</div>
+      <div><b>Last team standing</b>Break the other beds and knock everyone into the clouds. Hit while falling for a critical hit, and sprint into a hit to knock harder. At 9:00 the morning bell rings and every bed is gone.</div>
+      <div style="grid-column:1/-1"><b>Right tool, right block</b>Shears snip felt, an axe chops planks and a pick cracks clay bricks and basalt. Hold the tool to use it. Islands themselves can't be broken.</div>
     </div>
     <div class="how">
-      <div><b>Keyboard and mouse</b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> jump · left click hit / break · right click place / use · <kbd>1</kbd>–<kbd>9</kbd> or wheel pick an item · <kbd>E</kbd> shop · <kbd>Tab</kbd> scores · <kbd>V</kbd> camera</div>
-      <div><b>Touch</b>Stick to move, drag the right side to look. Hold <b style="display:inline;font:inherit;font-weight:900">Hit</b> to fight or break, hold <b style="display:inline;font:inherit;font-weight:900">Place</b> to build, tap an item to hold it. Shop appears when you're at your stall.</div>
+      <div><b>Keyboard and mouse</b><kbd data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-sep="">WASD</kbd> move · <kbd data-kb="jump" data-kb-short>Space</kbd> jump · <kbd data-kb="sneak" data-kb-short>Shift</kbd> sneak · <kbd data-kb="sprint" data-kb-short>R</kbd> or double-tap forward to sprint · left click hit / break · right click place / use · <kbd>1</kbd>–<kbd>9</kbd> or wheel pick an item · <kbd data-kb="shop" data-kb-short>E</kbd> shop · <kbd data-kb="scores" data-kb-short>Tab</kbd> scores · <kbd data-kb="camera" data-kb-short>V</kbd> camera. Change keys in Settings, Controls.</div>
+      <div><b>Touch</b>Stick to move (push it all the way forward to sprint), drag the right side to look. Hold <b style="display:inline;font:inherit;font-weight:900">Hit</b> to fight or break, hold <b style="display:inline;font:inherit;font-weight:900">Place</b> to build, tap <b style="display:inline;font:inherit;font-weight:900">Sneak</b> to crouch at edges, tap an item to hold it. Shop appears when you're at your stall.</div>
     </div>
     <div style="margin-top:12px"><button class="btn pri full" id="bHowBack">Got it</button></div>
   </div>
@@ -324,7 +341,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
     <div class="seg" id="segSnd"><button data-v="1">On</button><button data-v="0">Off</button></div>
     <label class="lbl">Screen shake</label>
     <div class="seg" id="segShake"><button data-v="1">On</button><button data-v="0">Off</button></div>
-    <div style="margin-top:16px"><button class="btn pri full" id="bSetBack">Done</button></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="bKeys" style="flex:1">Controls</button><button class="btn pri" id="bSetBack" style="flex:2">Done</button></div>
   </div>
 </div>
 
@@ -333,7 +350,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
     <h2 class="logo" style="font-size:40px">Paused</h2>
     <p class="sub" id="pauseSub">Click Resume to jump back in.</p>
     <button class="btn pri full" id="bResume">Resume</button>
-    <div class="row" style="margin-top:8px"><button class="btn" id="bPSet" style="flex:1">Settings</button><button class="btn" id="bPHow" style="flex:1">How to play</button><button class="btn" id="bQuit" style="flex:1">Quit</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="bPSet" style="flex:1">Settings</button><button class="btn" id="bPKeys" style="flex:1">Controls</button><button class="btn" id="bPHow" style="flex:1">How to play</button><button class="btn" id="bQuit" style="flex:1">Quit</button></div>
   </div>
 </div>
 
@@ -362,6 +379,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
+<script src="../keybinds.js"></script>
 <script>
 /* =====================================================================================================================
  * Bed Battles: an original team bed-defence game on floating sky islands.
@@ -450,9 +468,10 @@ const S = {
 const WX = 112, WY = 40, WZ = 112, GY = 18, BUILD_TOP = GY + 13;
 const B = { AIR: 0, TURF: 1, LOAM: 2, ROCK: 3, CRYSTAL: 4, FELT: 5 /* 5..8 by team */, PLANK: 9, BRICK: 10, BASALT: 11, BED: 12, LEAF: 13, TRUNK: 14 };
 const isFelt = t => t >= 5 && t <= 8;
-// seconds to break with bare hands; picks divide it
-const HARD = { 5: 0.4, 6: 0.4, 7: 0.4, 8: 0.4, 9: 1.5, 10: 2.4, 11: 7.5, 12: 1.4 };
-const PICK_MULT = [1, 1.8, 2.8, 4];
+// seconds to break with bare hands; the right tool in your hand divides it (breakTime in part 2):
+// felt: shears, planks: an axe, clay bricks and basalt: a pick; beds take the same time with anything
+const HARD = { 5: 0.75, 6: 0.75, 7: 0.75, 8: 0.75, 9: 2.2, 10: 3.4, 11: 14, 12: 1.4 };
+const PICK_MULT = [1, 2, 3.2, 5], AXE_MULT = [1, 2.2, 3.5, 5];
 const world = new Uint8Array(WX * WY * WZ);
 const placedM = new Uint8Array(WX * WY * WZ);
 const idx = (x, y, z) => x + z * WX + y * WX * WZ;
@@ -854,6 +873,15 @@ function itemMesh(it, tier, team) {
     const c = ['#c9b79a', '#b9b3c9', '#dfe6f2', PAL.moon][tier || 1];
     const h = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.6, 0.07), lam('#7d5541')); h.position.y = 0.2; g.add(h);
     const hd = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, 0.52), lam(c)); hd.position.y = 0.48; g.add(hd);
+  } else if (it === 'axe') {
+    const c = ['#c9b79a', '#b9b3c9', '#dfe6f2', PAL.moon][tier || 1];
+    const h = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.6, 0.07), lam('#7d5541')); h.position.y = 0.2; g.add(h);
+    const hd = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.22, 0.24), lam(c)); hd.position.set(0, 0.42, -0.1); g.add(hd);
+  } else if (it === 'shears') {
+    for (const s of [-1, 1]) {
+      const bl = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.34, 0.07), lam('#dfe6f2')); bl.position.set(s * 0.03, 0.3, 0); bl.rotation.z = s * 0.18; g.add(bl);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.022, 6, 12), lam('#c4473a')); ring.position.set(s * 0.07, 0.07, 0); ring.rotation.y = Math.PI / 2; g.add(ring);
+    }
   } else if (it === 'ember') {
     g.add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff8a3d })));
   } else if (it === 'seed') {
@@ -894,7 +922,7 @@ function setHeld(av, it, tier, team) {
 
 // export to part 2
 window.__BF = { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, ICON_PATH, teamIcon, BED_SVG, CUR_SVG, S,
-  WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, MOON_ISLES, GENS, buildWorld,
+  WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, MOON_ISLES, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, cloudLayers, chunks, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, PILE_MAX,
   makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL, get skyMesh() { return skyMesh; } };
 })();
@@ -906,17 +934,25 @@ window.__BF = { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS
 'use strict';
 const BF = window.__BF; if (!BF) return;
 const { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, teamIcon, BED_SVG, CUR_SVG, S,
-  WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, GENS, buildWorld,
+  WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, cloudLayers, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, PILE_MAX,
   makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL } = BF;
 
 // ------------------------------------------------------------------ rules
-const HP_MAX = 20, SPEED = 4.7, GRAV = 27, JUMP = 8.3, PR = 0.3, PH = 1.75, EYE = 1.55, REACH = 4.6, HIT_REACH = 3.3;
-const KB = 6.2, KBY = 4.6, RESPAWN_MS = 5000, BELL_S = 540;
-const ITEMS = ['blade', 'felt', 'plank', 'brick', 'basalt', 'pick', 'ember', 'seed', 'bun'];
+// movement (blocks and seconds): walking, sprinting (R, or double-tap forward; full stick on touch) and sneaking
+// (Shift; the Sneak button on touch), which also stops you walking off an edge. Jump height = JUMP^2 / (2 GRAV), about 1.3
+// blocks. Bots move at BOT_SPEED. A short grace after leaving a ledge (COYOTE) and a buffered jump press (JUMP_BUF).
+const HP_MAX = 20, WALK = 4.3, SPRINT = 5.6, SNEAK = 1.3, BOT_SPEED = 4.7, GRAV = 27, JUMP = 8.5, PR = 0.3, PH = 1.75;
+const EYE = 1.55, EYE_SNEAK = 1.27, REACH = 4.5, HIT_REACH = 3.3, COYOTE = 0.08, JUMP_BUF = 0.12, SPRINT_JUMP = 1.3;
+const ACC_GROUND = 46, ACC_AIR = 15, DRAG_AIR = 2.5, VOID_Y = 2, FALL_SAFE = 3.5;
+// combat: a hit while falling is a critical hit (CRIT x damage); a sprinting hit knocks harder (KB_SPRINT) and ends the
+// sprint; after a sword hit a player can't be hit again for HURT_S
+const KB = 6.2, KBY = 4.6, KB_SPRINT = 1.4, CRIT = 1.5, HURT_S = 0.45, ATK_CD = 0.42, RESPAWN_MS = 5000, BELL_S = 540;
+const ITEMS = ['blade', 'felt', 'plank', 'brick', 'basalt', 'pick', 'ember', 'seed', 'bun', 'axe', 'shears'];   // index is sent as 'it': only add at the end
 const BLOCK_OF = { felt: -1, plank: B.PLANK, brick: B.BRICK, basalt: B.BASALT };
 const BLADE_D = [2.5, 4, 5.5, 7.5], ARMOR_R = [0, 0.2, 0.36, 0.5];
 const BLADE_N = ['Stick', 'Flint blade', 'Steel blade', 'Moon blade'], ARMOR_N = ['Pajamas', 'Quilted vest', 'Iron plate', 'Moon mail'], PICK_N = ['Bare hands', 'Pick', 'Steel pick', 'Moon pick'];
+const AXE_N = ['Bare hands', 'Hatchet', 'Steel axe', 'Moon axe'], SHEARS_N = ['Bare hands', 'Shears'];
 const BOT_NAMES = ['Doze', 'Pip', 'Mumble', 'Snooze', 'Biscuit', 'Wink', 'Nappa', 'Yawnie', 'Slumber', 'Drowsy', 'Pillow', 'Lull', 'Kip', 'Dreamy', 'Cosy', 'Tuck'];
 const BOTD = [
   { react: 0.6, cd: 0.8, aim: 0.55, place: 0.55, rushAt: 80, chase: 8, guard: 10 },
@@ -932,7 +968,9 @@ const SHOP = [
   { g: 'Gear (kept when knocked out)' },
   { id: 'blade', tiers: [null, ['cu', 12], ['ag', 6], ['mo', 3]], names: BLADE_N, cur: e => e.blade, set: (e, v) => { e.blade = v; } },
   { id: 'armor', tiers: [null, ['cu', 30], ['ag', 10], ['mo', 5]], names: ARMOR_N, cur: e => e.armor, set: (e, v) => { e.armor = v; } },
-  { id: 'pick', tiers: [null, ['cu', 10], ['ag', 3], ['mo', 2]], names: PICK_N, cur: e => e.pickT, set: (e, v) => { e.pickT = v; } },
+  { id: 'pick', tiers: [null, ['cu', 10], ['ag', 3], ['mo', 2]], names: PICK_N, tip: 'Breaks bricks and basalt faster', cur: e => e.pickT, set: (e, v) => { e.pickT = v; } },
+  { id: 'axe', tiers: [null, ['cu', 10], ['ag', 3], ['mo', 2]], names: AXE_N, tip: 'Breaks planks faster', cur: e => e.axeT, set: (e, v) => { e.axeT = v; } },
+  { id: 'shears', tiers: [null, ['cu', 20]], names: SHEARS_N, tip: 'Snips through felt', cur: e => e.shears, set: (e, v) => { e.shears = v; } },
   { g: 'Tools' },
   { id: 'ember', name: 'Ember', cost: ['cu', 36], tip: 'Thrown. Bursts and blasts people back', give: e => { e.inv.ember++; } },
   { id: 'seed', name: 'Bridge seed', cost: ['ag', 4], tip: 'Thrown. Grows a felt bridge', give: e => { e.inv.seed++; } },
@@ -961,7 +999,8 @@ class Ent {
     this.id = id; this.name = name; this.team = team; this.kind = kind;
     this.pos = new THREE.Vector3(); this.vel = new THREE.Vector3(); this.yaw = 0; this.pitch = 0; this.onGround = false;
     this.hp = HP_MAX; this.alive = true; this.out = false; this.respawnAt = 0; this.shield = 0;
-    this.blade = 0; this.armor = 0; this.pickT = 0;
+    this.blade = 0; this.armor = 0; this.pickT = 0; this.axeT = 0; this.shears = 0;
+    this.sneak = false; this.sprint = false; this.eye = EYE; this.coyote = 0; this.jumpBuf = 0; this.fallTop = null; this.hurtUntil = 0;
     this.inv = { felt: 0, plank: 0, brick: 0, basalt: 0, ember: 0, seed: 0, bun: 0 }; this.cur = { cu: 0, ag: 0, mo: 0 };
     this.held = 'blade'; this.sw = 0; this.swingT = 0; this.atkCd = 0; this.lastHitBy = ''; this.lastHitT = 0; this.ctrlLock = 0; this.hurtT = 0; this.regenT = 0;
     this.genLast = {}; this.kills = 0; this.finals = 0; this.bedsBroken = 0;
@@ -969,7 +1008,7 @@ class Ent {
   }
   dispose() { scene.remove(this.av); }
 }
-const eyeOf = (e, v) => v.set(e.pos.x, e.pos.y + EYE, e.pos.z);
+const eyeOf = (e, v) => v.set(e.pos.x, e.pos.y + e.eye, e.pos.z);
 const fwdOf = (e, v) => v.set(-Math.sin(e.yaw) * Math.cos(e.pitch), Math.sin(e.pitch), -Math.cos(e.yaw) * Math.cos(e.pitch));
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
@@ -994,17 +1033,70 @@ function moveAxis(e, a, d) {
     return;
   }
 }
-function physStep(e, dt, mx, mz, jump) {
-  const ctrl = e.ctrlLock > 0 ? 0.12 : 1, acc = (e.onGround ? 46 : 15) * ctrl;
-  let dx = mx * SPEED - e.vel.x, dz = mz * SPEED - e.vel.z;
-  const dl = Math.hypot(dx, dz), m = acc * dt;
+// is there a block under any part of the feet at (x, y, z)?
+function supported(px, py, pz) {
+  const y = Math.floor(py - 0.06), x0 = Math.floor(px - PR), x1 = Math.floor(px + PR - 1e-4), z0 = Math.floor(pz - PR), z1 = Math.floor(pz + PR - 1e-4);
+  for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) if (get(x, y, z) !== 0) return true;
+  return false;
+}
+// one fixed step for a player or bot: (mx, mz) is the wanted direction (length up to 1), speed in blocks/s
+function physStep(e, dt, mx, mz, jump, speed) {
+  const ground = e.onGround, ctrl = e.ctrlLock > 0 ? 0.12 : 1, inp = Math.hypot(mx, mz), hs = Math.hypot(e.vel.x, e.vel.z);
+  let tx = mx * speed, tz = mz * speed, acc = ACC_GROUND;
+  if (!ground) {
+    acc = inp > 0.1 ? ACC_AIR : DRAG_AIR;   // let go in the air and you keep flying the way you were going
+    // steering the way you're already moving faster than you could walk (a sprint jump): keep that speed, slowly fading
+    if (inp > 0.1 && hs > speed && (e.vel.x * mx + e.vel.z * mz) > 0.8 * hs * inp) { const k = Math.min(hs * (1 - 0.9 * dt), SPRINT + SPRINT_JUMP) / speed; tx *= k; tz *= k; }
+  }
+  let dx = tx - e.vel.x, dz = tz - e.vel.z;
+  const dl = Math.hypot(dx, dz), m = acc * ctrl * dt;
   if (dl > m) { dx *= m / dl; dz *= m / dl; }
   e.vel.x += dx; e.vel.z += dz;
-  if (jump && e.onGround) { e.vel.y = JUMP; e.onGround = false; }
+  // jump: pressed a moment before landing still counts, and so does a moment after walking off a ledge
+  e.coyote = ground ? COYOTE : e.coyote - dt;
+  e.jumpBuf = jump ? JUMP_BUF : e.jumpBuf - dt;
+  if (e.jumpBuf > 0 && e.coyote > 0 && e.vel.y <= 0.5) {
+    e.vel.y = JUMP; e.coyote = 0; e.jumpBuf = jump ? JUMP_BUF * 0.5 : 0; e.onGround = false;
+    if (e.sprint && inp > 0.1) { e.vel.x += mx / inp * SPRINT_JUMP; e.vel.z += mz / inp * SPRINT_JUMP; }
+  }
   e.vel.y = Math.max(e.vel.y - GRAV * dt, -40);
-  moveAxis(e, 0, e.vel.x * dt); moveAxis(e, 2, e.vel.z * dt);
+  let sx = e.vel.x * dt, sz = e.vel.z * dt;
+  // sneaking on the ground: you can lean out over an edge but never step off it (so bridging is safe)
+  if (e.sneak && ground && e.vel.y <= 0 && supported(e.pos.x, e.pos.y, e.pos.z)) {
+    const x = e.pos.x, y = e.pos.y, z = e.pos.z, cut = v => Math.abs(v) <= 0.02 ? 0 : v - Math.sign(v) * 0.02;
+    while (sx && !supported(x + sx, y, z)) sx = cut(sx);
+    while (sz && !supported(x, y, z + sz)) sz = cut(sz);
+    while (sx && sz && !supported(x + sx, y, z + sz)) { sx = cut(sx); sz = cut(sz); }
+    if (sx !== e.vel.x * dt) e.vel.x = sx / dt;
+    if (sz !== e.vel.z * dt) e.vel.z = sz / dt;
+  }
+  moveAxis(e, 0, sx); moveAxis(e, 2, sz);
   e.onGround = false; moveAxis(e, 1, e.vel.y * dt);
   e.ctrlLock -= dt;
+  // falling more than FALL_SAFE blocks hurts when you land
+  if (!e.onGround) { if (e.fallTop == null || e.pos.y > e.fallTop) e.fallTop = e.pos.y; }
+  else if (e.fallTop != null) { const d = e.fallTop - e.pos.y; e.fallTop = null; if (d > FALL_SAFE) fallHurt(e, Math.floor(d - 2.5)); }
+}
+function fallHurt(e, n) {
+  if (!simLocal(e) || !e.alive || e.out || e.shield > gms() || n <= 0) return;
+  e.hp -= n; e.regenT = 0; e.flashT = 0.12;
+  if (e === me) { $('hurt').style.opacity = 1; setTimeout(() => { $('hurt').style.opacity = 0; }, 160); shake(0.2); sfx('hurt'); }
+  sfx('thud', e.pos);
+  if (e.hp <= 0) killEnt(e, gms() - e.lastHitT < 10000 ? e.lastHitBy : '', 'fall');
+}
+// seconds for e to break block type b holding `held` (bots always use their best tool)
+function breakTime(e, b, held) {
+  const base = HARD[b] || 1;
+  if (isFelt(b)) return base / (held === 'shears' && e.shears ? 5 : held === 'blade' ? 1.5 : 1);
+  if (b === B.PLANK) return base / (held === 'axe' ? AXE_MULT[e.axeT] : 1);
+  if (b === B.BRICK || b === B.BASALT) return base / (held === 'pick' ? PICK_MULT[e.pickT] : 1);
+  return base;
+}
+function bestTool(e, b) {
+  if (isFelt(b)) return e.shears ? 'shears' : 'blade';
+  if (b === B.PLANK) return e.axeT ? 'axe' : 'blade';
+  if (b === B.BRICK || b === B.BASALT) return e.pickT ? 'pick' : 'blade';
+  return 'blade';
 }
 
 // ------------------------------------------------------------------ rays
@@ -1088,20 +1180,22 @@ function breakBed(t, by, fromNet) {
 }
 
 // ------------------------------------------------------------------ combat
-function routeHit(tg, d, kx, kz, ky, by, how) {
+function routeHit(tg, d, kx, kz, ky, by, how, crit) {
   if (simLocal(tg)) applyHit(tg, d, kx, kz, ky, by, how);
-  else Net.ev({ k: 'h', to: tg.id, d: r2(d), kx: r2(kx), kz: r2(kz), ky: r2(ky), by, how });
+  else Net.ev(Object.assign({ k: 'h', to: tg.id, d: r2(d), kx: r2(kx), kz: r2(kz), ky: r2(ky), by, how }, crit ? { cr: 1 } : {}));
   if (by === myId()) { $('cross').classList.add('hit'); setTimeout(() => $('cross').classList.remove('hit'), 90); }
-  hitFx(tg);
+  hitFx(tg, crit);
 }
-function hitFx(tg) {
+function hitFx(tg, crit) {
   burst(tg.pos.x, tg.pos.y + 1, tg.pos.z, TEAMS[tg.team].col, 8, 3); sfx('hit', tg.pos);
+  if (crit) { burst(tg.pos.x, tg.pos.y + 1.3, tg.pos.z, '#fff3b0', 10, 4, 0.5); sfx('crit', tg.pos); }
   tg.flashT = 0.12;
 }
 function applyHit(e, d, kx, kz, ky, by, how) {
   if (!e.alive || e.out || e.shield > gms()) return;
+  if (how === 'hit') { if (gms() < e.hurtUntil) return; e.hurtUntil = gms() + HURT_S * 1000; }   // a moment of safety after each sword hit
   e.hp -= d * (1 - ARMOR_R[e.armor]);
-  e.vel.x = kx; e.vel.z = kz; e.vel.y = Math.max(e.vel.y, ky); e.ctrlLock = 0.3; e.onGround = false;
+  e.vel.x = e.vel.x * 0.3 + kx; e.vel.z = e.vel.z * 0.3 + kz; e.vel.y = Math.max(e.vel.y, ky); e.ctrlLock = 0.3; e.onGround = false; e.sprint = false; e.fallTop = null;
   if (by) { e.lastHitBy = by; e.lastHitT = gms(); }
   e.regenT = 0; e.flashT = 0.12;
   if (e === me) { $('hurt').style.opacity = 1; setTimeout(() => { $('hurt').style.opacity = 0; }, 160); shake(0.28); sfx('hurt'); }
@@ -1123,8 +1217,8 @@ function onKill(ev) {
   if (v) { burst(v.pos.x, v.pos.y + 0.8, v.pos.z, TEAMS[v.team].col, 22, 4); burst(v.pos.x, v.pos.y + 1, v.pos.z, '#fff6ea', 12, 3); }
   const vn = v ? nameTag(v) : 'Someone';
   let txt;
-  if (k && k !== v) txt = `${nameTag(k)} ${ev.how === 'void' ? 'knocked' : ev.how === 'ember' ? 'blasted' : 'bonked'} ${vn}${ev.how === 'void' ? ' into the clouds' : ''}`;
-  else txt = `${vn} ${ev.how === 'void' ? 'fell into the clouds' : 'was knocked out'}`;
+  if (k && k !== v) txt = ev.how === 'fall' ? `${nameTag(k)} sent ${vn} tumbling off a ledge` : `${nameTag(k)} ${ev.how === 'void' ? 'knocked' : ev.how === 'ember' ? 'blasted' : 'bonked'} ${vn}${ev.how === 'void' ? ' into the clouds' : ''}`;
+  else txt = `${vn} ${ev.how === 'void' ? 'fell into the clouds' : ev.how === 'fall' ? 'fell too far' : 'was knocked out'}`;
   if (ev.fin) txt += ' · <span>FINAL</span>';
   feed(txt, v === me ? 'big' : k === me ? 'good' : '');
   if (k && k !== v) {
@@ -1137,19 +1231,23 @@ function onKill(ev) {
 }
 function tryAttack(e, tg) {
   if (e.atkCd > 0) return false;
-  e.atkCd = e.kind === 'me' ? 0.42 : BOTD[G.R ? G.R.diff : 1].cd;
+  e.atkCd = e.kind === 'me' ? ATK_CD : BOTD[G.R ? G.R.diff : 1].cd;
   e.sw++; e.swingT = 0.25;
   if (!tg) { if (e === me) sfx('swing'); return true; }
   const dx = tg.pos.x - e.pos.x, dz = tg.pos.z - e.pos.z, l = Math.hypot(dx, dz) || 1;
-  const dmg = BLADE_D[e.blade] + (G.up[e.team].s ? 1 : 0);
-  const sprint = Math.hypot(e.vel.x, e.vel.z) > 3.5 ? 1.15 : 1;
-  routeHit(tg, dmg, dx / l * KB * sprint, dz / l * KB * sprint, KBY, e.id, 'hit');
+  // falling onto someone is a critical hit; a sprinting hit knocks them further (and ends your sprint)
+  const crit = !e.onGround && e.vel.y < -1 && !e.sneak;
+  const dmg = (BLADE_D[e.blade] + (G.up[e.team].s ? 1 : 0)) * (crit ? CRIT : 1);
+  const kb = e.sprint ? KB_SPRINT : 1; e.sprint = false;
+  routeHit(tg, dmg, dx / l * KB * kb, dz / l * KB * kb, KBY * (kb > 1 ? 1.1 : 1), e.id, 'hit', crit);
   return true;
 }
 function spawn(e) {
   const T = TEAMS[e.team];
   e.pos.set(T.spawn[0] + rnd(-0.6, 0.6), GY + 0.01, T.spawn[1] + rnd(-0.6, 0.6));
   e.vel.set(0, 0, 0); e.hp = HP_MAX; e.alive = true; e.out = false; e.shield = gms() + 1500; e.lastHitBy = ''; e.ctrlLock = 0;
+  e.fallTop = null; e.sprint = false; e.sneak = false; e.hurtUntil = 0; e.eye = EYE;
+  if (e.kind === 'me' && sneakToggle) { sneakToggle = false; $('tSneak').classList.remove('on'); }
   e.yaw = Math.atan2(-(56 - e.pos.x), -(56 - e.pos.z)); e.pitch = -0.1;
   if (e.ai) { e.ai.state = 'gather'; e.ai.until = 0; e.ai.path = null; e.ai.mineP = 0; e.ai.trail = []; e.ai.stuck = 0; }
 }
@@ -1172,7 +1270,7 @@ function pendingFor(e, gn) { const ms = matchSec(); if (ms < 0 || !e) return 0; 
 // ------------------------------------------------------------------ shop
 function nearStall(e) { const T = TEAMS[e.team]; return e.alive && Math.hypot(e.pos.x - T.stall[0], e.pos.z - T.stall[1]) < 3.3 && Math.abs(e.pos.y - GY) < 2; }
 function priceOf(it, e) {
-  if (it.tiers) { const c = it.cur(e); return c >= 3 ? null : it.tiers[c + 1]; }
+  if (it.tiers) { const c = it.cur(e); return c >= it.tiers.length - 1 ? null : it.tiers[c + 1]; }
   if (it.up) return G.up[e.team][it.up] ? null : it.cost;
   return it.cost;
 }
@@ -1329,6 +1427,8 @@ function sfx(k, at) {
     case 'go': tone(660, 0.1, 'triangle', 0.2); tone(1320, 0.25, 'triangle', 0.2, 0, 0.1); break;
     case 'win': [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.3, 'triangle', 0.2, 0, i * 0.12)); break;
     case 'eat': tone(300, 0.08, 'sine', 0.2); tone(420, 0.12, 'sine', 0.2, 0, 0.08); break;
+    case 'crit': tone(1250, 0.07, 'triangle', 0.18 * vol, 1.4); noise(0.08, 0.25 * vol, 3200, 1.2); break;
+    case 'thud': noise(0.14, 0.4 * vol, 220, 0.7); tone(80, 0.12, 'sine', 0.3 * vol, 0.6); break;
   }
 }
 
@@ -1360,14 +1460,14 @@ function botMine(e, x, y, z, dt) {
   if (!t) { ai.mineP = 0; return true; }
   e.yaw = Math.atan2(-(x + 0.5 - e.pos.x), -(z + 0.5 - e.pos.z));
   if (ai.mx !== x || ai.my !== y || ai.mz !== z) { ai.mx = x; ai.my = y; ai.mz = z; ai.mineP = 0; }
-  ai.mineP += dt; e.held = e.pickT ? 'pick' : 'blade';
+  ai.mineP += dt; e.held = bestTool(e, t);
   if ((ai.digT = (ai.digT || 0) - dt) <= 0) { ai.digT = 0.28; e.sw++; e.swingT = 0.2; burst(x + 0.5, y + 0.5, z + 0.5, '#fff6ea', 2, 1.5, 0.3); }
-  if (ai.mineP >= (HARD[t] || 1) / PICK_MULT[e.pickT]) { ai.mineP = 0; doBreak(e, x, y, z); return true; }
+  if (ai.mineP >= breakTime(e, t, e.held)) { ai.mineP = 0; doBreak(e, x, y, z); return true; }
   return false;
 }
 function botShop(e) {
   const want = [
-    () => e.blade < 1 && 'blade', () => e.inv.felt < 24 && 'felt', () => e.armor < 1 && 'armor', () => e.blade < 2 && 'blade', () => e.pickT < 1 && 'pick',
+    () => e.blade < 1 && 'blade', () => e.inv.felt < 24 && 'felt', () => e.armor < 1 && 'armor', () => e.blade < 2 && 'blade', () => e.pickT < 1 && 'pick', () => e.shears < 1 && 'shears',
     () => e.armor < 2 && 'armor', () => e.inv.felt < 48 && 'felt', () => e.inv.bun < 2 && 'bun', () => e.blade < 3 && 'blade', () => e.armor < 3 && 'armor',
     () => G.R.diff > 0 && e.inv.ember < 1 && e.cur.cu > 60 && 'ember', () => !G.up[e.team].s && 'up_s', () => !G.up[e.team].f && 'up_f'
   ];
@@ -1458,6 +1558,7 @@ function botThink(e, dt) {
       return { mx, mz, jump: Math.random() < dt * 0.6 };
     }
     const r = steer(e, foe.pos, dt, true);
+    r.run = d > 3.5 && e.onGround && groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z), 3);
     return r;
   }
   // remember the way back across the bridges
@@ -1758,7 +1859,7 @@ function netBlock(x, y, z, t) {
 function onEv(v) {
   if (G.mode !== 'play') return;
   switch (v.k) {
-    case 'h': { const e = ents.get(v.to); if (e && simLocal(e)) applyHit(e, clamp(+v.d || 0, 0, 12), clamp(+v.kx || 0, -20, 20), clamp(+v.kz || 0, -20, 20), clamp(+v.ky || 0, 0, 12), String(v.by || ''), v.how); else if (e) hitFx(e); break; }
+    case 'h': { const e = ents.get(v.to); if (e && simLocal(e)) { applyHit(e, clamp(+v.d || 0, 0, 12), clamp(+v.kx || 0, -20, 20), clamp(+v.kz || 0, -20, 20), clamp(+v.ky || 0, 0, 12), String(v.by || ''), v.how); if (v.cr) hitFx(e, true); } else if (e) hitFx(e, !!v.cr); break; }
     case 'k': onKill({ v: String(v.v), by: String(v.by || ''), fin: v.fin ? 1 : 0, how: String(v.how || ''), cu: clamp(v.cu | 0, 0, 999), ag: clamp(v.ag | 0, 0, 999), mo: clamp(v.mo | 0, 0, 99) }); break;
     case 'p': throwProj(null, v.kind === 'seed' ? 'seed' : 'ember', true, v); break;
     case 'x': explode(+v.x, +v.y, +v.z, '', -1, true); break;
@@ -1776,7 +1877,7 @@ function onNode(uid, v) {
     try { const arr = JSON.parse(v.bt); arr.forEach(a => applyEntState(ents.get(String(a[0])), a.slice(1), o.ts)); } catch (e) {}
   }
   const e = ents.get(uid);
-  if (e && e.kind === 'remote' && v.rid === G.R.id) applyEntState(e, [v.x, v.y, v.z, v.h, v.p, v.hp, v.a, v.o, v.it, v.bl, v.ar, v.sw, v.kl, v.fk, v.bd], o.ts);
+  if (e && e.kind === 'remote' && v.rid === G.R.id) applyEntState(e, [v.x, v.y, v.z, v.h, v.p, v.hp, v.a, v.o, v.it, v.bl, v.ar, v.sw, v.kl, v.fk, v.bd, v.sn], o.ts);
 }
 function applyEntState(e, a, ts) {
   if (!e || simLocal(e)) return;
@@ -1789,6 +1890,7 @@ function applyEntState(e, a, ts) {
     e.held = ITEMS[a[8] | 0] || 'blade'; e.blade = clamp(a[9] | 0, 0, 3); e.armor = clamp(a[10] | 0, 0, 3);
     if ((a[11] | 0) !== e.lastSw) { e.lastSw = a[11] | 0; e.swingT = 0.25; }
     if (a[12] != null) { e.kills = a[12] | 0; e.finals = a[13] | 0; e.bedsBroken = a[14] | 0; }
+    e.sneak = !!a[15];
     if (!wasAlive && e.alive) e.snaps.length = 0;   // respawned: don't glide from the death spot
     if (e.lag.note(ts, Net.now())) { e.snaps.push({ t: ts, x, y, z, h }); if (e.snaps.length > 30) e.snaps.shift(); }
   }
@@ -1846,8 +1948,37 @@ function renderLobby() {
 }
 
 // ------------------------------------------------------------------ input
+// Keys can be changed in the Controls panel (../keybinds.js); saved in this browser as keybinds:bunkfall.
+// The defaults are the keys the game always had, plus Shift to sneak and R (or a double tap forward) to sprint.
+const KBD = Keybinds.create({
+  game: 'bunkfall',
+  actions: [
+    { id: 'forward', label: 'Move forward', note: 'Double-tap to sprint', group: 'Move', keys: ['KeyW', 'ArrowUp'] },
+    { id: 'back', label: 'Move back', group: 'Move', keys: ['KeyS', 'ArrowDown'] },
+    { id: 'left', label: 'Move left', group: 'Move', keys: ['KeyA', 'ArrowLeft'] },
+    { id: 'right', label: 'Move right', group: 'Move', keys: ['KeyD', 'ArrowRight'] },
+    { id: 'jump', label: 'Jump', note: 'Hold to keep jumping', group: 'Move', keys: ['Space'] },
+    { id: 'sneak', label: 'Sneak', note: 'Hold: slow, and you can\'t walk off edges', group: 'Move', keys: ['ShiftLeft'] },
+    { id: 'sprint', label: 'Sprint', note: 'Hold or tap while moving forward', group: 'Move', keys: ['KeyR'] },
+    { id: 'hit', label: 'Hit, break blocks', group: 'Mouse', text: 'Left click' },
+    { id: 'place', label: 'Place blocks, use item', group: 'Mouse', text: 'Right click' },
+    { id: 'shop', label: 'Open the stall', note: 'At your team\'s stall', group: 'Items', keys: ['KeyE', 'KeyB'] },
+    { id: 'next', label: 'Next item', note: 'Or the mouse wheel', group: 'Items', keys: ['KeyQ'] },
+    { id: 'hot1', label: 'Hotbar slot 1', group: 'Items', keys: ['Digit1'] }, { id: 'hot2', label: 'Hotbar slot 2', group: 'Items', keys: ['Digit2'] },
+    { id: 'hot3', label: 'Hotbar slot 3', group: 'Items', keys: ['Digit3'] }, { id: 'hot4', label: 'Hotbar slot 4', group: 'Items', keys: ['Digit4'] },
+    { id: 'hot5', label: 'Hotbar slot 5', group: 'Items', keys: ['Digit5'] }, { id: 'hot6', label: 'Hotbar slot 6', group: 'Items', keys: ['Digit6'] },
+    { id: 'hot7', label: 'Hotbar slot 7', group: 'Items', keys: ['Digit7'] }, { id: 'hot8', label: 'Hotbar slot 8', group: 'Items', keys: ['Digit8'] },
+    { id: 'hot9', label: 'Hotbar slot 9', group: 'Items', keys: ['Digit9'] },
+    { id: 'scores', label: 'Scores', note: 'Hold', group: 'Other', keys: ['Tab'] },
+    { id: 'camera', label: 'Switch camera', group: 'Other', keys: ['KeyV'] },
+    { id: 'pause', label: 'Pause', group: 'Other', keys: ['Escape'], fixed: true }
+  ],
+  classes: { button: 'btn', primary: 'btn pri' }
+});
+const held = id => KBD.held(id, keys);
 const keys = {}; let hitHeld = false, placeHeld = false, placeCd = 0, lookDX = 0, lookDY = 0, locked = false;
 const stick = { x: 0, y: 0, id: null };
+let sneakToggle = false, fwdTapT = -1, fwdWasDown = false, sprintLatch = false;
 function lockPointer() { if (IS_TOUCH || G.mode !== 'play') return; try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 function releasePointer() { try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {} }
 const canvas = $('view');
@@ -1868,18 +1999,23 @@ addEventListener('mousemove', ev => { if (locked) { lookDX += ev.movementX; look
 addEventListener('wheel', ev => { if (G.mode === 'play' && locked && me) cycleItem(ev.deltaY > 0 ? 1 : -1); }, { passive: true });
 addEventListener('keydown', ev => {
   if (ev.target && ev.target.tagName === 'INPUT') return;
+  if (KBD.busy()) return;
   audio();
   if (G.mode !== 'play') return;
-  if (ev.code === 'Tab') { ev.preventDefault(); showBoard(true); return; }
-  keys[ev.code] = true;
-  if (ev.code === 'KeyE' || ev.code === 'KeyB') { if (!$('shop').hidden) closeShop(); else openShop(); }
-  if (ev.code === 'KeyV') G.third = !G.third;
-  if (ev.code === 'Escape' && !$('shop').hidden) closeShop();
-  if (/^Digit[1-9]$/.test(ev.code) && me) { const n = +ev.code.slice(5) - 1; const vis = visibleItems(); if (vis[n]) { me.held = vis[n]; buildHotbar(); } }
-  if (ev.code === 'KeyQ' && me) cycleItem(1);
+  const c = ev.code;
+  if (KBD.is('scores', c)) { ev.preventDefault(); showBoard(true); return; }
+  if (KBD.is('jump', c) || c === 'Space' || /^Arrow/.test(c)) ev.preventDefault();
+  if (!ev.repeat && KBD.is('forward', c)) { const n = performance.now(); if (n - fwdTapT < 280) sprintLatch = true; fwdTapT = n; }
+  if (!ev.repeat && KBD.is('sprint', c)) sprintLatch = true;
+  keys[c] = true;
+  if (KBD.is('shop', c)) { if (!$('shop').hidden) closeShop(); else openShop(); }
+  if (KBD.is('camera', c)) G.third = !G.third;
+  if (c === 'Escape' && !$('shop').hidden) closeShop();
+  for (let n = 0; n < 9; n++) if (KBD.is('hot' + (n + 1), c) && me) { const vis = visibleItems(); if (vis[n]) { me.held = vis[n]; buildHotbar(); } }
+  if (KBD.is('next', c) && me) cycleItem(1);
 });
-addEventListener('keyup', ev => { keys[ev.code] = false; if (ev.code === 'Tab') showBoard(false); });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld = placeHeld = false; });
+addEventListener('keyup', ev => { keys[ev.code] = false; if (KBD.is('scores', ev.code)) showBoard(false); });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld = placeHeld = false; sprintLatch = false; });
 // touch
 (function touch() {
   const st = $('stick'), kn = $('knob');
@@ -1900,12 +2036,16 @@ addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld 
   const hold = (id, on, off) => { const b = $(id); b.addEventListener('pointerdown', ev => { ev.preventDefault(); audio(); b.classList.add('on'); on(); b.setPointerCapture(ev.pointerId); }); const u = () => { b.classList.remove('on'); off(); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); b.addEventListener('contextmenu', ev => ev.preventDefault()); };
   hold('tHit', () => { hitHeld = true; }, () => { hitHeld = false; });
   hold('tPlace', () => { placeHeld = true; placeCd = 0; }, () => { placeHeld = false; });
-  hold('tJump', () => { keys.Space = true; }, () => { keys.Space = false; });
+  hold('tJump', () => { tJumpHeld = true; }, () => { tJumpHeld = false; });
+  // Sneak is a toggle on touch (both thumbs are busy with the stick and Place while bridging)
+  $('tSneak').addEventListener('pointerdown', ev => { ev.preventDefault(); audio(); sneakToggle = !sneakToggle; $('tSneak').classList.toggle('on', sneakToggle); $('tSneak').setAttribute('aria-pressed', sneakToggle); });
+  $('tSneak').addEventListener('contextmenu', ev => ev.preventDefault());
   $('tShop').addEventListener('click', () => openShop());
 })();
+let tJumpHeld = false;
 function visibleItems() {
   if (!me) return ['blade'];
-  return ITEMS.filter(it => it === 'blade' || (it === 'pick' ? me.pickT > 0 : (me.inv[it] || 0) > 0));
+  return ITEMS.filter(it => it === 'blade' || (it === 'pick' ? me.pickT > 0 : it === 'axe' ? me.axeT > 0 : it === 'shears' ? me.shears > 0 : (me.inv[it] || 0) > 0));
 }
 function cycleItem(d) { const vis = visibleItems(); let i = vis.indexOf(me.held); i = (i + d + vis.length) % vis.length; me.held = vis[i]; buildHotbar(); }
 
@@ -1935,7 +2075,9 @@ function playerUpdate(dt) {
         if (!mine.on || mine.x !== b.x || mine.y !== b.y || mine.z !== b.z) { mine.on = true; mine.x = b.x; mine.y = b.y; mine.z = b.z; mine.p = 0; }
         mine.p += dt;
         if ((mine.dig = (mine.dig || 0) - dt) <= 0) { mine.dig = 0.25; me.sw++; me.swingT = 0.22; sfx('dig'); const c = BCOL[b.b]; if (c) { _c.setRGB(c.top[0], c.top[1], c.top[2]); burst(b.x + 0.5 - _d.x * 0.5, b.y + 0.5 - _d.y * 0.5, b.z + 0.5 - _d.z * 0.5, '#' + _c.getHexString(), 2, 1.2, 0.3); } }
-        const need = (HARD[b.b] || 1) / PICK_MULT[me.pickT];
+        const need = breakTime(me, b.b, me.held);
+        if (mine.p > 0.6 && need > 1.2 * breakTime(me, b.b, bestTool(me, b.b))) hint(`Hold your ${bestTool(me, b.b)} to break this faster`);
+        else if (mine.p > 1.2 && need > 2.5 && bestTool(me, b.b) === 'blade') hint(isFelt(b.b) ? 'Shears snip felt in a blink' : b.b === B.PLANK ? 'An axe chops planks much faster' : 'A pick breaks this much faster');
         if (mine.p >= need) { doBreak(me, b.x, b.y, b.z); mine.on = false; }
       }
     } else {
@@ -1948,15 +2090,10 @@ function playerUpdate(dt) {
   if (placeHeld && placeCd <= 0) {
     const it = me.held;
     if (BLOCK_OF[it] !== undefined && me.inv[it] > 0) {
-      let cell = null;
-      // looking down past your feet: bridge-building help first
-      const steep = me.pitch < -0.75;
-      if (steep) cell = assistCell();
-      if (!cell && !steep && tg.block) { const c = [tg.block.x + tg.block.nx, tg.block.y + tg.block.ny, tg.block.z + tg.block.nz]; if (cellFree(c[0], c[1], c[2])) cell = c; }
-      if (!cell && me.pitch < -0.4) cell = assistCell();
+      const cell = placeCell(tg);
       if (cell) {
         setBlock(cell[0], cell[1], cell[2], it === 'felt' ? B.FELT + me.team : BLOCK_OF[it]);
-        me.inv[it]--; me.sw++; me.swingT = 0.18; placeCd = 0.13; sfx('place');
+        me.inv[it]--; me.sw++; me.swingT = 0.18; placeCd = 0.11; sfx('place');
         if (me.inv[it] <= 0) { const vis = visibleItems(); me.held = vis.find(v => BLOCK_OF[v] !== undefined) || 'blade'; }
         buildHotbar();
       } else placeCd = 0.05;
@@ -1970,14 +2107,35 @@ function playerUpdate(dt) {
     } else placeCd = 0.1;
   }
 }
+// where Place puts a block: against the face you're looking at (within REACH), as in any block game. Looking steeply
+// down, a block that would only make a step in front of your feet gives way to the bridging help below, and so does
+// a face you can't build on (such as the top of the block you stand on).
+function placeCell(tg) {
+  const steep = me.pitch < -0.75, fy = Math.floor(me.pos.y + 0.01);
+  if (tg.block) {
+    const c = [tg.block.x + tg.block.nx, tg.block.y + tg.block.ny, tg.block.z + tg.block.nz];
+    const step = steep && tg.block.ny === 1 && c[1] === fy;
+    if (!step && cellFree(c[0], c[1], c[2])) return c;
+  }
+  return me.pitch < -0.4 ? assistCell() : null;
+}
 function assistCell() {
-  // bridging help: the cell under your feet, else the next one along the way you face
+  // bridging help: the cell under your feet, else the cell you are leaning out over (the way you're moving), else the
+  // next one along the way you face, else the one behind you (bridging backwards)
   const fx = Math.floor(me.pos.x), fz = Math.floor(me.pos.z), fy = Math.floor(me.pos.y + 0.01) - 1;
   if (cellFree(fx, fy, fz) && hasNeighbour(fx, fy, fz)) return [fx, fy, fz];
-  const dx = -Math.sin(me.yaw), dz = -Math.cos(me.yaw);
-  const sx = Math.abs(dx) >= Math.abs(dz) ? Math.sign(dx) : 0, sz = sx ? 0 : Math.sign(dz);
-  // stand-on cell may be a neighbour (if standing near an edge, check the cell the body overhangs)
-  for (const [ox, oz] of [[sx, sz]]) {
+  const hs = Math.hypot(me.vel.x, me.vel.z), lx = -Math.sin(me.yaw), lz = -Math.cos(me.yaw);
+  const ax = (dx, dz) => Math.abs(dx) >= Math.abs(dz) ? [Math.sign(dx), 0] : [0, Math.sign(dz)];
+  const tries = [];
+  // the cells your feet overhang
+  for (const [ox, oz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    const x = fx + ox, z = fz + oz;
+    const over = ox ? (ox > 0 ? me.pos.x + PR > x : me.pos.x - PR < fx) : (oz > 0 ? me.pos.z + PR > z : me.pos.z - PR < fz);
+    if (over) tries.push([ox, oz]);
+  }
+  if (hs > 0.4) tries.push(ax(me.vel.x, me.vel.z));
+  tries.push(ax(lx, lz), ax(-lx, -lz));
+  for (const [ox, oz] of tries) {
     const x = fx + ox, z = fz + oz;
     if (cellFree(x, fy, z) && hasNeighbour(x, fy, z)) return [x, fy, z];
   }
@@ -2004,7 +2162,7 @@ const fpItem = new THREE.Group(); fpHand.add(fpItem);
 let fpKey = '';
 function updFpItem() {
   if (!me) return;
-  const tier = me.held === 'blade' ? me.blade : me.held === 'pick' ? me.pickT : 0, key = me.held + tier + me.team;
+  const tier = me.held === 'blade' ? me.blade : me.held === 'pick' ? me.pickT : me.held === 'axe' ? me.axeT : 0, key = me.held + tier + me.team;
   if (key === fpKey) return; fpKey = key;
   while (fpItem.children.length) fpItem.remove(fpItem.children[0]);
   const m = itemMesh(me.held, tier, me.team); fpItem.add(m);
@@ -2051,6 +2209,8 @@ function popRes(k) { for (const id of k ? ['r' + k[0].toUpperCase() + k[1]] : ['
 const ITEM_SVG = {
   blade: t => `<svg viewBox="0 0 40 40"><path d="M27 6l7 1 1 7-16 16-8-8z" fill="${['#c9b79a', '#b9b3c9', '#dfe6f2', '#8ff3e3'][t]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M9 25l6 6M6 34l5-5" stroke="#7d5541" stroke-width="4" stroke-linecap="round"/></svg>`,
   pick: t => `<svg viewBox="0 0 40 40"><path d="M10 33l17-17" stroke="#7d5541" stroke-width="4" stroke-linecap="round"/><path d="M14 9c8-3 15 0 19 6l-5 3c-3-4-7-6-12-5z" fill="${['#c9b79a', '#b9b3c9', '#dfe6f2', '#8ff3e3'][t]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  axe: t => `<svg viewBox="0 0 40 40"><path d="M12 34l15-22" stroke="#7d5541" stroke-width="4" stroke-linecap="round"/><path d="M22 8c5-2 11 1 12 7l-9 5-6-5z" fill="${['#c9b79a', '#b9b3c9', '#dfe6f2', '#8ff3e3'][t]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  shears: () => `<svg viewBox="0 0 40 40"><path d="M17 22L30 5M23 22L10 5" stroke="#dfe6f2" stroke-width="4" stroke-linecap="round"/><path d="M17 22L30 5M23 22L10 5" stroke="#1c1838" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><circle cx="14" cy="29" r="5" fill="none" stroke="#c4473a" stroke-width="3.4"/><circle cx="26" cy="29" r="5" fill="none" stroke="#c4473a" stroke-width="3.4"/></svg>`,
   block: c => `<svg viewBox="0 0 40 40"><path d="M20 5l14 7v16l-14 7-14-7V12z" fill="${c}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M6 12l14 7 14-7M20 19v16" fill="none" stroke="#1c1838" stroke-width="2" stroke-linejoin="round" opacity=".55"/><path d="M6 12l14 7v16l-14-7z" fill="rgba(0,0,0,.14)"/></svg>`,
   ember: () => `<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="11" fill="#ff8a3d" stroke="#1c1838" stroke-width="2"/><path d="M20 4c3 5 0 7 4 9" stroke="#ffb15c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="19" r="3" fill="#ffe3a3"/></svg>`,
   seed: () => `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="9" ry="12" fill="#7fd18b" stroke="#1c1838" stroke-width="2"/><path d="M20 10c-2-4 1-6 5-7" stroke="#3f8f54" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
@@ -2059,6 +2219,7 @@ const ITEM_SVG = {
 function itemIcon(it) {
   if (it === 'blade') return ITEM_SVG.blade(me.blade);
   if (it === 'pick') return ITEM_SVG.pick(me.pickT);
+  if (it === 'axe') return ITEM_SVG.axe(me.axeT);
   if (it === 'felt') return ITEM_SVG.block(TEAMS[me.team].col);
   if (it === 'plank') return ITEM_SVG.block(PAL.plank);
   if (it === 'brick') return ITEM_SVG.block(PAL.brick);
@@ -2069,7 +2230,7 @@ let hotKey = '';
 function buildHotbar() {
   if (!me) { $('hotbar').innerHTML = ''; return; }
   const vis = visibleItems(); if (!vis.includes(me.held)) me.held = vis[0];
-  const key = vis.map(v => v + (me.inv[v] || 0)).join() + me.held + me.blade + me.pickT;
+  const key = vis.map(v => v + (me.inv[v] || 0)).join() + me.held + me.blade + me.pickT + me.axeT;
   if (key === hotKey) return; hotKey = key;
   $('hotbar').innerHTML = vis.map((it, i) => `<button class="slot${it === me.held ? ' sel' : ''}" data-it="${it}" aria-label="${it}"><span class="k">${i + 1}</span>${itemIcon(it)}${me.inv[it] ? `<span class="n tnum">${me.inv[it]}</span>` : ''}</button>`).join('');
 }
@@ -2080,6 +2241,10 @@ function updHud() {
   const hp = Math.ceil(me.hp);
   if (hp !== hpShown) { hpShown = hp; $('hpFill').style.width = (me.hp / HP_MAX * 100) + '%'; $('hpNum').textContent = Math.max(0, hp); $('hp').classList.toggle('low', me.alive && me.hp <= 6); }
   $('arm').textContent = me.armor ? ARMOR_N[me.armor] : '';
+  // sword recharge under the crosshair
+  const ak = me.alive && me.atkCd > 0 && me.held === 'blade';
+  $('atk').classList.toggle('on', ak);
+  if (ak) $('atk').firstChild.style.transform = `scaleX(${clamp(1 - me.atkCd / ATK_CD, 0, 1).toFixed(3)})`;
   updRes(); buildHotbar();
   const near = nearStall(me);
   $('tShop').hidden = !near;
@@ -2154,7 +2319,7 @@ function renderShop() {
     if (it.g) { h += `<div class="sgrp">${it.g}</div>`; continue; }
     const p = priceOf(it, me); n++;
     let name = it.name, ic;
-    if (it.tiers) { const c = it.cur(me); name = c >= 3 ? it.names[3] : it.names[c + 1]; ic = it.id === 'blade' ? ITEM_SVG.blade(Math.min(3, c + 1)) : it.id === 'pick' ? ITEM_SVG.pick(Math.min(3, c + 1)) : `<svg viewBox="0 0 40 40"><path d="M8 10l12-5 12 5v9c0 8-6 13-12 16-6-3-12-8-12-16z" fill="${['#fff', '#e9c7a0', '#cfd4e2', PAL.moon][Math.min(3, c + 1)]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`; }
+    if (it.tiers) { const top = it.tiers.length - 1, c = it.cur(me), nt = Math.min(top, c + 1); name = it.names[nt]; ic = it.id === 'blade' ? ITEM_SVG.blade(nt) : it.id === 'pick' ? ITEM_SVG.pick(nt) : it.id === 'axe' ? ITEM_SVG.axe(nt) : it.id === 'shears' ? ITEM_SVG.shears() : `<svg viewBox="0 0 40 40"><path d="M8 10l12-5 12 5v9c0 8-6 13-12 16-6-3-12-8-12-16z" fill="${['#fff', '#e9c7a0', '#cfd4e2', PAL.moon][nt]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`; }
     else if (it.up) ic = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="${TEAMS[me.team].col}" stroke="#1c1838" stroke-width="2"/><path d="M20 28V13M13 19l7-7 7 7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     else ic = it.id in BLOCK_OF ? ITEM_SVG.block(it.id === 'felt' ? TEAMS[me.team].col : it.id === 'plank' ? PAL.plank : it.id === 'brick' ? PAL.brick : PAL.basalt) : ITEM_SVG[it.id]();
     const cls = !p ? 'got' : me.cur[p[0]] < p[1] ? 'no' : '';
@@ -2215,6 +2380,8 @@ $('bSetBack').onclick = () => showScreen(backTo);
 $('bResume').onclick = () => pause(false);
 $('bPSet').onclick = () => { backTo = 'sPause'; segs(); showScreen('sSet', true); };
 $('bPHow').onclick = () => { backTo = 'sPause'; showScreen('sHow', true); };
+$('bKeys').onclick = () => KBD.open();
+$('bPKeys').onclick = () => KBD.open();
 $('bPause').onclick = () => pause(true);
 $('bQuit').onclick = () => quitToMenu();
 $('bOverMenu').onclick = () => quitToMenu();
@@ -2253,17 +2420,26 @@ function simulate(dt) {
   // local player
   if (me) {
     if (me.alive) {
-      let mx = 0, mz = 0;
-      if (!G.paused && $('shop').hidden) {
-        const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y;
-        const s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + stick.x;
+      let mx = 0, mz = 0, f = 0;
+      const live = !G.paused && $('shop').hidden && !KBD.busy();
+      if (live) {
+        f = (held('forward') ? 1 : 0) - (held('back') ? 1 : 0) - stick.y;
+        const s = (held('right') ? 1 : 0) - (held('left') ? 1 : 0) + stick.x;
         const fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw);
         mx = fx * f - fz * s; mz = fz * f + fx * s;
         const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
       }
-      physStep(me, dt, mx, mz, !G.paused && (keys.Space));
+      // sneak while the key is held (or the touch toggle is on); sprint once asked for, until you stop going forward
+      me.sneak = live && (held('sneak') || sneakToggle);
+      if (held('sprint') || (IS_TOUCH && stick.y < -0.9)) sprintLatch = true;
+      if (f <= 0.5 || me.sneak || !live) sprintLatch = false;
+      me.sprintT = sprintLatch ? (me.sprintT || 0) + dt : 0;
+      if (me.sprintT > 0.3 && me.onGround && Math.hypot(me.vel.x, me.vel.z) < 1) sprintLatch = false;   // ran into a wall
+      me.sprint = sprintLatch;
+      physStep(me, dt, mx, mz, live && (held('jump') || tJumpHeld), me.sneak ? SNEAK : me.sprint ? SPRINT : WALK);
+      me.eye += ((me.sneak ? EYE_SNEAK : EYE) - me.eye) * Math.min(1, dt * 14);   // duck down smoothly while sneaking
       genTick(me);
-      if (me.pos.y < -6) killEnt(me, gms() - me.lastHitT < 10000 ? me.lastHitBy : '', 'void');
+      if (me.pos.y < VOID_Y) killEnt(me, gms() - me.lastHitT < 10000 ? me.lastHitBy : '', 'void');
     } else if (!me.out && gms() >= me.respawnAt) { if (G.beds[me.team]) { spawn(me); sfx('go'); } else me.out = true; }
   }
   // bots
@@ -2272,9 +2448,10 @@ function simulate(dt) {
     e.atkCd -= dt;
     if (!e.alive) { if (!e.out && gms() >= e.respawnAt) { if (G.beds[e.team]) spawn(e); else e.out = true; } continue; }
     const inp = botThink(e, dt);
-    physStep(e, dt, inp.mx, inp.mz, inp.jump);
+    e.sprint = !!inp.run;
+    physStep(e, dt, inp.mx, inp.mz, inp.jump, BOT_SPEED * (inp.run ? 1.15 : 1));
     genTick(e);
-    if (e.pos.y < -6) killEnt(e, gms() - e.lastHitT < 10000 ? e.lastHitBy : '', 'void');
+    if (e.pos.y < VOID_Y) killEnt(e, gms() - e.lastHitT < 10000 ? e.lastHitBy : '', 'void');
   }
   // regen
   for (const e of ents.values()) {
@@ -2301,15 +2478,18 @@ function drawEnt(e, dt, t) {
   e.walk += dt * sp * 2.6;
   const w = Math.sin(e.walk), air = e.kind !== 'remote' && e.kind !== 'rbot' && !e.onGround;
   u.feet[0].position.z = -0.04 + w * 0.16 * (sp > 0.3); u.feet[1].position.z = -0.04 - w * 0.16 * (sp > 0.3);
-  u.body.position.y = 0.62 + Math.abs(Math.cos(e.walk)) * 0.04 * (sp > 0.3) + (air ? 0.03 : 0);
-  u.head.position.y = u.body.position.y + 0.6;
+  const cr = e.sneak ? 0.2 : 0;   // sneaking: crouched, leaning forward
+  u.body.position.y = 0.62 - cr + Math.abs(Math.cos(e.walk)) * 0.04 * (sp > 0.3) + (air ? 0.03 : 0);
+  u.body.rotation.x = -cr * 1.4;
+  u.head.position.y = u.body.position.y + 0.6 - cr * 0.3;
+  u.head.position.z = -cr * 0.6;
   u.head.rotation.x = clamp(e.pitch, -0.7, 0.7) * 0.6;
   e.swingT = Math.max(0, (e.swingT || 0) - dt);
   const sw = e.swingT > 0 ? Math.sin((1 - e.swingT / 0.25) * Math.PI) : 0;
-  u.mitts[1].position.set(0.4, 0.66 + sw * 0.25, -0.12 - sw * 0.35);
-  u.mitts[0].position.set(-0.4, 0.66, -0.12 + w * 0.08 * (sp > 0.3));
+  u.mitts[1].position.set(0.4, 0.66 - cr + sw * 0.25, -0.12 - cr * 0.5 - sw * 0.35);
+  u.mitts[0].position.set(-0.4, 0.66 - cr, -0.12 - cr * 0.5 + w * 0.08 * (sp > 0.3));
   u.hand.rotation.x = -1.2 - sw * 1.2;
-  const tier = e.held === 'blade' ? e.blade : e.held === 'pick' ? Math.max(1, e.pickT) : 0;
+  const tier = e.held === 'blade' ? e.blade : e.held === 'pick' ? Math.max(1, e.pickT) : e.held === 'axe' ? Math.max(1, e.axeT) : 0;
   setHeld(av, e.held, tier, e.team);
   e.flashT = Math.max(0, (e.flashT || 0) - dt);
   const fl = e.flashT > 0;
@@ -2329,7 +2509,7 @@ function updCamera(dt, t) {
     const sp = Math.hypot(me.vel.x, me.vel.z);
     camBob += dt * sp * 2.6 * (me.onGround ? 1 : 0);
     const bob = REDUCED ? 0 : Math.sin(camBob) * 0.035 * Math.min(1, sp / 4);
-    camera.position.set(me.pos.x, me.pos.y + EYE + bob, me.pos.z);
+    camera.position.set(me.pos.x, me.pos.y + me.eye + bob, me.pos.z);
     camera.rotation.set(me.pitch, me.yaw, 0, 'YXZ');
     if (G.third) {
       fwdOf(me, _v2); const want = 4;
@@ -2337,7 +2517,8 @@ function updCamera(dt, t) {
       const d = hit ? Math.max(0.6, hit.t - 0.3) : want;
       camera.position.addScaledVector(_v2, -d);
     }
-    camera.fov = lerp(camera.fov, 74 + clamp(sp - 4.7, 0, 4) * 2, Math.min(1, dt * 6)); camera.updateProjectionMatrix();
+    const fov = 74 + (me.sprint && sp > WALK ? 6 : 0) + clamp(sp - SPRINT - 0.5, 0, 4) * 1.5;   // a little wider while sprinting
+    if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = lerp(camera.fov, fov, Math.min(1, dt * 8)); camera.updateProjectionMatrix(); }
   } else if (G.mode === 'play' || G.mode === 'over') {
     // ghost camera: fly freely while out or waiting
     const sp = G.spect, sens = 0.0022 * S.sens;
@@ -2346,7 +2527,7 @@ function updCamera(dt, t) {
       const T = TEAMS[me.team]; sp.x = lerp(sp.x, T.cx + 0.5 + T.ox * 9, dt * 2); sp.y = lerp(sp.y, GY + 9, dt * 2); sp.z = lerp(sp.z, T.cz + 0.5 + T.oz * 9, dt * 2);
       sp.yaw = Math.atan2(T.ox, T.oz); sp.pitch = -0.55;
     } else {
-      const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x, u = (keys.Space ? 1 : 0) - (keys.ShiftLeft ? 1 : 0);
+      const f = (held('forward') ? 1 : 0) - (held('back') ? 1 : 0) - stick.y, s = (held('right') ? 1 : 0) - (held('left') ? 1 : 0) + stick.x, u = (held('jump') || tJumpHeld ? 1 : 0) - (held('sneak') || sneakToggle ? 1 : 0);
       const fx = -Math.sin(sp.yaw), fz = -Math.cos(sp.yaw);
       sp.x += (fx * f - fz * s) * dt * 12; sp.z += (fz * f + fx * s) * dt * 12; sp.y = clamp(sp.y + u * dt * 10, 2, 60);
     }
@@ -2404,7 +2585,7 @@ function frame(t) {
     if (gv.gn.kind === 'mo') gv.pile.rotation.y = t * 0.001;
   }
   // mining crack
-  if (G.mode === 'play' && mine.on && me) { crack.visible = true; crack.position.set(mine.x + 0.5, mine.y + 0.5, mine.z + 0.5); const need = (HARD[get(mine.x, mine.y, mine.z)] || 1) / PICK_MULT[me.pickT]; const k = clamp(mine.p / need, 0, 1); crack.material.opacity = 0.2 + k * 0.7; const r = $('mineRing'); r.hidden = false; $('mineArc').style.strokeDashoffset = 107 * (1 - k); }
+  if (G.mode === 'play' && mine.on && me) { crack.visible = true; crack.position.set(mine.x + 0.5, mine.y + 0.5, mine.z + 0.5); const need = breakTime(me, get(mine.x, mine.y, mine.z), me.held); const k = clamp(mine.p / need, 0, 1); crack.material.opacity = 0.2 + k * 0.7; const r = $('mineRing'); r.hidden = false; $('mineArc').style.strokeDashoffset = 107 * (1 - k); }
   else { crack.visible = false; $('mineRing').hidden = true; }
   if (G.mode !== 'play') hl.visible = false;
   cloudLayers[0].material.map.offset.x = t * 0.000004; cloudLayers[1].material.map.offset.y = t * 0.0000025;
@@ -2434,7 +2615,7 @@ function netTick(dt) {
   netT = 0;
   if (G.mode !== 'play' || !G.R) { if (performance.now() - Net.lastUp > 3000) { Net.lastUp = performance.now(); Net.upd({ n: S.name, j: Net.j, t: -1 }); } return; }
   const o = { n: S.name, j: Net.j, rid: G.R.id };
-  if (me) Object.assign(o, { t: me.team, x: r2(me.pos.x), y: r2(me.pos.y), z: r2(me.pos.z), h: r2(me.yaw), p: r2(me.pitch), hp: Math.ceil(me.hp), a: me.alive ? 1 : 0, o: me.out ? 1 : 0, it: ITEMS.indexOf(me.held), bl: me.blade, ar: me.armor, sw: me.sw, kl: me.kills, fk: me.finals, bd: me.bedsBroken });
+  if (me) Object.assign(o, { t: me.team, x: r2(me.pos.x), y: r2(me.pos.y), z: r2(me.pos.z), h: r2(me.yaw), p: r2(me.pitch), hp: Math.ceil(me.hp), a: me.alive ? 1 : 0, o: me.out ? 1 : 0, it: ITEMS.indexOf(me.held), bl: me.blade, ar: me.armor, sw: me.sw, kl: me.kills, fk: me.finals, bd: me.bedsBroken, sn: me.sneak ? 1 : 0 });
   else o.t = -1;
   if (G.host) {
     const now = performance.now();
@@ -2473,7 +2654,7 @@ if (navigator.webdriver) window.__bunk = {
   give(k, n) { me.cur[k] += n; updRes(true); }, tp(x, y, z) { me.pos.set(x, y, z); me.vel.set(0, 0, 0); },
   skip(sec) { G.R.st -= sec * 1000; },
   run(sec) { for (let i = 0; i < sec * 60; i++) { simulate(STEP); stepProjs(STEP); G.R.st -= STEP * 1000; if (i % 30 === 0) hostTick(); } rebuildDirty(true); }, step(n) { for (let i = 0; i < n; i++) simulate(STEP); }, look(y, p) { me.yaw = y; me.pitch = p; },
-  hold(h, p) { hitHeld = !!h; placeHeld = !!p; }, openShop, closeShop, pause, assistCell, playerUpdate, myTarget, get held() { return [hitHeld, placeHeld, placeCd]; }
+  hold(h, p) { hitHeld = !!h; placeHeld = !!p; }, key(code, on) { keys[code] = !!on; }, tick(n) { for (let i = 0; i < n; i++) { simulate(STEP); if (me && me.alive) playerUpdate(STEP); } }, openShop, closeShop, pause, assistCell, playerUpdate, myTarget, get held() { return [hitHeld, placeHeld, placeCd]; }
 };
 })();
 
