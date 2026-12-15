@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.99.1', title: 'Leaf Sweep: no more getting stuck short of acorns', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Cleared every open garden but can\'t afford the next gate? It now opens for you, in every story.',
+      'Saves that were already stuck are let through a moment after loading.']},
     {date: '2026-12-15', version: '2.99', title: 'Rimshot: create your own player', kind: 'feature',
      cover: 'Build your own player', tags: ['Rimshot'], items: [
       'Create player: pick a name, skin, hair, beard, kit colours and number, then spread 20 skill points across speed, jump, shooting, handles, defence and physicality.',

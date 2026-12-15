@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: no more getting stuck short of acorns": "Leaf Sweep: ya no te quedas atascado sin bellotas",
+    "Leaf Sweep": "Leaf Sweep",
+    "Cleared every open garden but can't afford the next gate? It now opens for you, in every story.": "¿Limpiaste todos los jardines abiertos pero no te alcanza para el siguiente portón? Ahora se abre solo, en todas las historias.",
+    "Saves that were already stuck are let through a moment after loading.": "Las partidas que ya estaban atascadas avanzan un momento después de cargar.",
     "Rimshot: create your own player": "Rimshot: crea tu propio jugador",
     "Build your own player": "Crea tu propio jugador",
     "Rimshot": "Rimshot",
