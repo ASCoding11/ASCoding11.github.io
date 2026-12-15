@@ -14,7 +14,7 @@
     'Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.': 'Empieza con un taller oxidado de dos puestos y un hatchback viejo. Conviértelo en un imperio de hiperdeportivos.',
     "Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.": 'Arregla los autos de los clientes, pisa las placas brillantes para construir, contrata personal para que el taller funcione sin ti y después colecciona, personaliza y corre con tus autos.',
     'walk or drive ·': 'caminar o manejar ·', 'run ·': 'correr ·', 'jump / drift ·': 'saltar / derrapar ·', 'use, hold to work ·': 'usar, mantener para trabajar ·',
-    'leave a car ·': 'bajar del auto ·', 'reset car · drag the mouse to look ·': 'reubicar el auto · arrastra el mouse para mirar ·', 'business ·': 'negocio ·', 'cars': 'autos',
+    'leave a car ·': 'bajar del auto ·', 'reset car · drag the mouse to look ·': 'reubicar el auto · arrastra el mouse para mirar ·', 'reset car · move the mouse to look ·': 'reubicar el auto · mueve el mouse para mirar ·', 'hold for the cursor ·': 'mantén para usar el cursor ·', 'Click to look around · hold': 'Haz clic para mirar · mantén', 'for the cursor': 'para usar el cursor', 'business ·': 'negocio ·', 'cars': 'autos',
     'Objective': 'Objetivo', 'Register': 'Caja', 'Menu': 'Menú',
     'Business': 'Negocio', 'Cars': 'Autos', 'Dealer': 'Concesionaria', 'Dealership': 'Concesionaria', 'Restore': 'Restaurar', 'Customize': 'Personalizar',
     'Contracts': 'Contratos', 'Founder': 'Fundador', 'Awards': 'Logros', 'Settings': 'Ajustes', 'Shop': 'Tienda',

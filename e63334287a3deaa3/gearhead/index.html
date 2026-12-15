@@ -30,6 +30,9 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #app{position:fixed;inset:0;overflow:hidden}
 #view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #view.drag{cursor:grabbing}
+body.mlook #view{cursor:none}
+#mHint{position:absolute;left:50%;bottom:calc(120px + var(--sb));transform:translateX(-50%);background:rgba(20,22,40,.72);color:#fff;font:600 13px/1 var(--f-b, system-ui);padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;z-index:5}
+#mHint kbd{background:#fff;color:#14162a;border-radius:5px;padding:1px 6px;font:700 12px/1.2 inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
@@ -403,6 +406,7 @@ b.red,.ds b.red{color:#e8455b}
     <div id="raceHud" hidden data-noi18n><div class="chip" id="rTime">0.00</div><div class="chip" id="rCp">1/6</div></div>
     <div id="count" hidden data-noi18n></div>
     <div id="toasts"></div>
+    <div id="mHint" class="kbonly" hidden>Click to look around · hold <kbd>Tab</kbd> for the cursor</div>
     <div id="prompt" hidden><div class="chip" id="pTxt" data-noi18n></div><div class="pbtns"><button class="getcash" id="pCash" hidden type="button" data-no-ad-refresh>Get cash</button><span id="pAdW" hidden><button class="getcash adc" data-tycoon-ad="cash" hidden type="button" data-no-ad-refresh>📺 Free cash <span class="ad-tag">AD</span></button></span></div><div class="bar" id="pBar" hidden><i id="pFill"></i></div></div>
     <div id="banner" hidden data-noi18n><div class="b1" id="bnT"></div><div class="b2" id="bnS"></div></div>
     <div id="coins"></div>
@@ -448,7 +452,7 @@ b.red,.ds b.red{color:#e8455b}
     <div class="card">
       <div class="hero"><div class="burst"></div><h1>Idle Garage Tycoon</h1><p>Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
       <div class="mini">
-        <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · drag the mouse to look · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
+        <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · move the mouse to look · <kbd>Tab</kbd> hold for the cursor · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
         <p>Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.</p>
         <div class="acts"><button class="btn gold" id="play" type="button" style="font-size:17px;padding:12px 26px">Play</button></div>
       </div>

@@ -154,15 +154,54 @@
     if (k === 'escape') { if (!$('dlg').hidden) closeDlg(); else if (!$('panel').hidden) closePanel(); else openPanel('set'); return; }
     if (anyOverlay()) { if (!$('title').hidden && (k === 'enter' || k === ' ')) { e.preventDefault(); begin(); } return; }
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'tab'].indexOf(k) >= 0) e.preventDefault();
+    if (k === 'tab') { tabHeld = true; freeMouse(); }
     if (!keys[k]) { if (k === 'e') ePressed = true; if (k === 'f' && P.mode === 'drive') exitCar(); if (k === 'r' && P.mode === 'drive') resetCar(); if (k === 'b') openPanel('biz'); if (k === 'c') openPanel('cars'); if (k === 'h') openPanel('staff'); if (k === 'm') { SET.mute = !SET.mute; applyVol(); toast(SET.mute ? tr('Sound off') : tr('Sound on')); } if (k === ' ' && P.mode === 'walk') jump(); }
     keys[k] = true; if (k === 'e') eHeld = true;
     Au.start();
   });
-  addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = false; if (k === 'e') eHeld = false; });
-  addEventListener('blur', function () { keys = {}; eHeld = false; });
-  canvas.addEventListener('mousedown', function (e) { mouse.down = true; mouse.x = e.clientX; mouse.y = e.clientY; canvas.classList.add('drag'); Au.start(); });
+  addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = false; if (k === 'e') eHeld = false; if (k === 'tab' && tabHeld) { tabHeld = false; lockMouse(); } });
+  addEventListener('blur', function () { keys = {}; eHeld = false; tabHeld = false; });
+  // ---------- mouse look (computers): the cursor is captured, so just moving the mouse turns the camera. Hold Tab to
+  // get the cursor back and click buttons or helpers; let go and it's captured again. Esc also frees it (the browser's
+  // rule); a click on the view captures it again. While Tab is held, dragging still looks around. Touch is unchanged.
+  var tabHeld = false, wantLock = false, ourUnlock = false, lockTry = 0;
+  function locked() { return document.pointerLockElement === canvas; }
+  function lockBlocked() {
+    return !started || document.body.classList.contains('touch') || !canvas.requestPointerLock || anyOverlay() ||
+      !!(window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) || !!(window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen());
+  }
+  function lockMouse() {
+    if (tabHeld || locked() || lockBlocked()) return;
+    lockTry = performance.now();
+    try { var pr = canvas.requestPointerLock(); if (pr && pr.catch) pr.catch(function () { wantLock = false; }); } catch (err) { wantLock = false; }
+  }
+  function freeMouse() { if (locked()) { ourUnlock = true; document.exitPointerLock(); } }
+  document.addEventListener('pointerlockchange', function () {
+    var on = locked();
+    if (on) wantLock = true; else { if (!ourUnlock) wantLock = false; ourUnlock = false; }   // Esc: stay free until a click
+    document.body.classList.toggle('mlook', on); mouse.down = false; canvas.classList.remove('drag');
+  });
+  document.addEventListener('pointerlockerror', function () { wantLock = false; });
+  // each frame: free the cursor while a menu, the shop or an ad is up, and capture it again once it closes
+  function stepMouseLock() {
+    var blocked = lockBlocked();
+    if (locked() && blocked) freeMouse();
+    else if (!locked() && !blocked && wantLock && !tabHeld && performance.now() - lockTry > 600) lockMouse();
+    var hint = $('mHint'); if (hint) hint.hidden = blocked || locked() || tabHeld;
+  }
+  canvas.addEventListener('mousedown', function (e) {
+    Au.start();
+    if (!locked() && !tabHeld && !lockBlocked() && e.button === 0) { wantLock = true; lockMouse(); return; }
+    if (locked()) return;
+    mouse.down = true; mouse.x = e.clientX; mouse.y = e.clientY; canvas.classList.add('drag');
+  });
   addEventListener('mouseup', function () { mouse.down = false; canvas.classList.remove('drag'); });
   addEventListener('mousemove', function (e) {
+    if (locked()) {
+      var mx = Math.max(-150, Math.min(150, e.movementX || 0)), my = Math.max(-150, Math.min(150, e.movementY || 0));
+      cam.yaw -= mx * 0.0032; cam.pitch = Math.max(0.05, Math.min(1.25, cam.pitch + my * 0.0024)); cam.idle = 0;
+      return;
+    }
     if (!mouse.down) return;
     cam.yaw -= (e.clientX - mouse.x) * 0.006; cam.pitch = Math.max(0.05, Math.min(1.25, cam.pitch + (e.clientY - mouse.y) * 0.004)); cam.idle = 0;
     mouse.x = e.clientX; mouse.y = e.clientY;
@@ -1116,7 +1155,7 @@
     if (best) wakeUp(best);
   }
   var tapD = null;
-  canvas.addEventListener('mousedown', function (e) { tapD = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  canvas.addEventListener('mousedown', function (e) { tapD = locked() || !wantLock ? null : { x: e.clientX, y: e.clientY, t: performance.now() }; });
   canvas.addEventListener('mouseup', function (e) { if (tapD && Math.hypot(e.clientX - tapD.x, e.clientY - tapD.y) < 6 && performance.now() - tapD.t < 400) tapAt(e.clientX, e.clientY); tapD = null; });
   canvas.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; tapD = { x: t.clientX, y: t.clientY, t: performance.now(), id: t.identifier }; }, { passive: true });
   canvas.addEventListener('touchend', function (e) { for (var i = 0; i < e.changedTouches.length; i++) { var t = e.changedTouches[i]; if (tapD && t.identifier === tapD.id && Math.hypot(t.clientX - tapD.x, t.clientY - tapD.y) < 10 && performance.now() - tapD.t < 350) tapAt(t.clientX, t.clientY); } tapD = null; }, { passive: true });
@@ -1127,6 +1166,7 @@
   var last = performance.now(), first = true, padSyncT = 0, t = 0;
   function frame(now) {
     requestAnimationFrame(frame);
+    stepMouseLock();
     var real = Math.max(0, (now - last) / 1000), dt = Math.min(0.25, real); last = now;
     if (adPlaying) return;   // an ad is playing: everything waits
     t += dt;
