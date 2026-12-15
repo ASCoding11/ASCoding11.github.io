@@ -56,7 +56,8 @@
   // Archived Back Room games (README: Archived Back Room games), by folder, with 'p' on the daily puzzles. The "Ask for a
   // game back" form at the end of the games (any element with data-bring-back) lists them, and the admin page names
   // notes about them from here. They're kept out of GAMES, so the admin page's stats are unchanged. When a game comes
-  // back, take its row out of here (and add it to GAMES if it's a game, not a daily puzzle).
+  // back, take its row out of here (and add it to GAMES if it's a game, not a daily puzzle). The Archive tab (archive.js) lists
+  // exactly these, so a game taken out of here leaves the Archive too.
   var ARCHIVED = [
     ['abyssal', 'Abyssal'], ['flickerwood', 'Flickerwood'], ['hail-mary', 'Hail Mary'], ['halfsky', 'Halfsky'],
     ['kartwheel', 'Kartwheel'], ['patchwork-tower', 'Patchwork Tower'], ['quarry', 'Quarry'], ['starhop', 'Starhop'],
