@@ -606,40 +606,104 @@ const cloudLayers = [];
   floor.rotation.x = -Math.PI / 2; floor.position.set(56, -24, 56); floor.renderOrder = -8; scene.add(floor);
 })();
 
-// ------------------------------------------------------------------ block texture atlas (soft bevelled tiles, tinted by vertex colour)
-const ATL = 4, TILE = 64;
-const TILE_OF = { 1: 0, 2: 1, 3: 1, 4: 7, 5: 2, 6: 2, 7: 2, 8: 2, 9: 3, 10: 4, 11: 5, 12: 0, 13: 6, 14: 3 };
-const atlas = (function () {
-  const c = document.createElement('canvas'); c.width = c.height = ATL * TILE; const x = c.getContext('2d');
-  function bevel(tx, ty, edge) {
-    const X = tx * TILE, Y = ty * TILE;
-    x.fillStyle = '#f4f4f4'; x.fillRect(X, Y, TILE, TILE);
-    const g = x.createLinearGradient(X, Y, X + TILE, Y + TILE); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(0,0,0,.06)');
-    x.fillStyle = g; x.fillRect(X, Y, TILE, TILE);
-    x.strokeStyle = 'rgba(40,30,60,' + edge + ')'; x.lineWidth = 4; x.strokeRect(X + 2, Y + 2, TILE - 4, TILE - 4);
-    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.strokeRect(X + 5, Y + 5, TILE - 10, TILE - 10);
+// ------------------------------------------------------------------ block textures: hand-designed 16x16 pixel-art tiles
+// Painted once at load (no image files). Each material has a small hue-shifted ramp (shadows lean violet, lights lean
+// warm), light comes from the top-left, and detail is built from clusters rather than noise so the tiles repeat cleanly.
+// Each tile sits in a 32px atlas cell with an 8px wrapped border so mipmaps don't bleed neighbouring tiles.
+// ---- 16x16 pixel-art block tiles (painted once at load)
+const PX = 16, CELL = 32, PAD = 8, ACOLS = 8, AROWS = 2;
+function hexHsl(h) { const n = parseInt(h.slice(1), 16), r = (n >> 16) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let H = 0, S = 0; if (mx !== mn) { const d = mx - mn; S = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); H = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H /= 6; } return [H, S, l]; }
+function hslHex(H, S, L) { const f = n => { const k = (n + H * 12) % 12, a = S * Math.min(L, 1 - L); return Math.round(255 * (L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return '#' + [f(0), f(8), f(4)].map(v => v.toString(16).padStart(2, '0')).join(''); }
+// hue-shifted tone: darker leans violet and richer, lighter leans warm and softer
+function tone(h, k) { let [H, S, L] = hexHsl(h); const tg = k < 0 ? 0.72 : 0.14, d = ((tg - H + 1.5) % 1) - 0.5; H = (H + d * Math.abs(k) * 0.045 + 1) % 1; L = Math.max(0, Math.min(1, L + k * 0.085)); S = Math.max(0, Math.min(1, S * (k < 0 ? 1 - 0.04 * k : 1 - 0.1 * k))); return hslHex(H, S, L); }
+function ramp(h) { return [tone(h, -2.6), tone(h, -1.3), h, tone(h, 1), tone(h, 1.9)]; }   // 0 deep, 1 shadow, 2 base, 3 light, 4 highlight
+function paintTiles(PAL, TEAMS) {
+  const c = document.createElement('canvas'); c.width = ACOLS * CELL; c.height = AROWS * CELL; const x = c.getContext('2d');
+  let seed = 7; const R = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const W = (v) => ((v % PX) + PX) % PX;
+  function cells(n, minD) { const s = []; let tries = 0; while (s.length < n && tries++ < 4000) { const p = [R() * PX, R() * PX]; if (s.every(q => { const dx = Math.min(Math.abs(p[0] - q[0]), PX - Math.abs(p[0] - q[0])), dy = Math.min(Math.abs(p[1] - q[1]), PX - Math.abs(p[1] - q[1])); return dx * dx + dy * dy >= minD * minD; })) s.push(p); } return s; }
+  function owner(s, px, py, sx, sy) { let b = -1, bd = 1e9; for (let i = 0; i < s.length; i++) { let dx = Math.abs(px + 0.5 - s[i][0]), dy = Math.abs(py + 0.5 - s[i][1]); dx = Math.min(dx, PX - dx) * (sx || 1); dy = Math.min(dy, PX - dy) * (sy || 1); const d = dx * dx + dy * dy; if (d < bd) { bd = d; b = i; } } return b; }
+  function tile(i, fn) { const g = []; for (let y = 0; y < PX; y++) { g.push([]); for (let xx = 0; xx < PX; xx++) g[y].push(null); } fn(g); const X = (i % ACOLS) * CELL, Y = Math.floor(i / ACOLS) * CELL; for (let y = -PAD; y < PX + PAD; y++) for (let xx = -PAD; xx < PX + PAD; xx++) { x.fillStyle = g[W(y)][W(xx)]; x.fillRect(X + PAD + xx, Y + PAD + y, 1, 1); } }
+  // bevelled cells: each cell lit on its top-left rim and shaded on its bottom-right; cracks between cells
+  function cellTile(g, s, rp, o) {
+    o = o || {}; const id = []; for (let y = 0; y < PX; y++) { id.push([]); for (let xx = 0; xx < PX; xx++) id[y].push(owner(s, xx, y, o.sx, o.sy)); }
+    const shadeOf = s.map(() => R());
+    for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) {
+      const k = id[y][xx], up = id[W(y - 1)][xx], lf = id[y][W(xx - 1)], dn = id[W(y + 1)][xx], rt = id[y][W(xx + 1)];
+      let v = shadeOf[k] < (o.dimShare || 0.3) ? 1.5 : 2;
+      if (dn !== k || rt !== k) v = o.crack !== undefined ? o.crack : 0;          // gap on the far side of each cell
+      else if (up !== k || lf !== k) v = 3;                                        // lit rim
+      else if (id[W(y + 2)][xx] !== k || id[y][W(xx + 2)] !== k) v = Math.min(v, 1); // soft inner shadow
+      g[y][xx] = v === 1.5 ? rp[1] : rp[Math.round(v)];
+      if (v === 3 && (up !== k && lf !== k)) g[y][xx] = rp[4];                    // corner glint
+    }
+    return id;
   }
-  function speck(tx, ty, n, a) { const X = tx * TILE, Y = ty * TILE; for (let i = 0; i < n; i++) { x.fillStyle = Math.random() < 0.5 ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`; const r = rnd(1, 3); x.beginPath(); x.arc(X + rnd(6, TILE - 6), Y + rnd(6, TILE - 6), r, 0, 7); x.fill(); } }
-  // 0 turf / plain
-  bevel(0, 0, 0.12); speck(0, 0, 30, 0.05);
-  // 1 rock / loam: speckle
-  bevel(1, 0, 0.16); speck(1, 0, 70, 0.09);
-  // 2 felt: stitched weave
-  bevel(2, 0, 0.2); (function () { const X = 2 * TILE; x.strokeStyle = 'rgba(0,0,0,.09)'; x.lineWidth = 2; for (let i = 8; i < TILE; i += 8) { x.beginPath(); x.moveTo(X + i, 6); x.lineTo(X + i, TILE - 6); x.stroke(); x.beginPath(); x.moveTo(X + 6, i); x.lineTo(X + TILE - 6, i); x.stroke(); } x.setLineDash([4, 4]); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2; x.strokeRect(X + 9, 9, TILE - 18, TILE - 18); x.setLineDash([]); })();
-  // 3 plank / trunk
-  bevel(3, 0, 0.22); (function () { const X = 3 * TILE; for (let i = 0; i < 4; i++) { x.fillStyle = 'rgba(0,0,0,.1)'; x.fillRect(X + 4, i * 16 + 15, TILE - 8, 2); x.strokeStyle = 'rgba(90,50,20,.12)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(X + 6, i * 16 + 7); x.bezierCurveTo(X + 20, i * 16 + 4, X + 40, i * 16 + 11, X + 58, i * 16 + 7); x.stroke(); } x.fillStyle = 'rgba(0,0,0,.25)'; [[12, 8], [50, 24], [16, 40], [48, 56]].forEach(([a, b]) => { x.beginPath(); x.arc(X + a, b, 1.6, 0, 7); x.fill(); }); })();
-  // 0,1 brick
-  bevel(0, 1, 0.2); (function () { const Y = TILE; x.fillStyle = 'rgba(255,240,230,.55)'; for (let r = 0; r < 4; r++) { x.fillRect(4, Y + r * 16 + 14, TILE - 8, 3); const off = r % 2 ? 16 : 0; for (let c = off; c < TILE; c += 32) x.fillRect(c + 4, Y + r * 16, 3, 16); } })();
-  // 1,1 basalt: hex cracks
-  bevel(1, 1, 0.3); (function () { const X = TILE, Y = TILE; x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 2; x.beginPath(); x.moveTo(X + 8, Y + 20); x.lineTo(X + 26, Y + 12); x.lineTo(X + 40, Y + 22); x.lineTo(X + 56, Y + 14); x.moveTo(X + 26, Y + 12); x.lineTo(X + 30, Y + 40); x.lineTo(X + 14, Y + 52); x.moveTo(X + 30, Y + 40); x.lineTo(X + 50, Y + 46); x.stroke(); speck(1, 1, 30, 0.08); })();
-  // 2,1 leaf: soft blossom puffs
-  (function () { const X = 2 * TILE, Y = TILE; x.fillStyle = '#ececec'; x.fillRect(X, Y, TILE, TILE); for (let i = 0; i < 22; i++) { const px = X + rnd(4, 60), py = Y + rnd(4, 60), r = rnd(5, 10); const g = x.createRadialGradient(px - 2, py - 2, 1, px, py, r); g.addColorStop(0, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(160,140,160,.25)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } })();
-  // 3,1 crystal facets
-  (function () { const X = 3 * TILE, Y = TILE; x.fillStyle = '#e6fffb'; x.fillRect(X, Y, TILE, TILE); x.fillStyle = 'rgba(255,255,255,.8)'; x.beginPath(); x.moveTo(X + 32, Y + 4); x.lineTo(X + 60, Y + 32); x.lineTo(X + 32, Y + 60); x.lineTo(X + 4, Y + 32); x.fill(); x.strokeStyle = 'rgba(40,120,120,.3)'; x.lineWidth = 2; x.strokeRect(X + 2, Y + 2, TILE - 4, TILE - 4); })();
-  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.minFilter = THREE.LinearMipmapLinearFilter;
+  const T = {};
+  // 0 turf top: grass with short blade strokes
+  tile(0, g => { const r = [tone(PAL.turf, -0.75), PAL.turf, tone(PAL.turf, 0.6)]; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) g[y][xx] = r[1]; for (let n = 0; n < 11; n++) { const px = Math.floor(R() * PX), py = Math.floor(R() * PX); g[py][px] = r[0]; g[W(py + 1)][px] = r[0]; g[py][W(px + 1)] = r[2]; if (R() < 0.5) g[W(py - 1)][W(px + 1)] = r[2]; } });
+  // dirt helper: base with pebble clusters
+  function dirt(g, r) { for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) g[y][xx] = r[2]; for (let n = 0; n < 7; n++) { const px = Math.floor(R() * PX), py = Math.floor(R() * PX); g[py][px] = r[3]; g[py][W(px + 1)] = r[2]; g[W(py + 1)][px] = r[1]; g[W(py + 1)][W(px + 1)] = r[1]; if (R() < 0.5) g[py][W(px + 1)] = r[3]; } for (let n = 0; n < 10; n++) { const px = Math.floor(R() * PX), py = Math.floor(R() * PX); g[py][px] = r[1]; if (R() < 0.5) g[py][W(px + 1)] = r[1]; } }
+  // 1 turf side: dirt with a grass lip hanging over the top
+  tile(1, g => { const r = ramp(PAL.loam), q = ramp(PAL.turf); dirt(g, r); for (let xx = 0; xx < PX; xx++) { const d = 3 + ((xx * 7 + 3) % 5 === 0 ? 2 : (xx * 5 % 3 === 0 ? 1 : 0)); for (let y = 0; y < d; y++) g[y][xx] = y === 0 ? q[3] : (y === d - 1 ? q[1] : q[2]); g[d][xx] = r[0]; } });
+  // 2 loam
+  tile(2, g => dirt(g, ramp(PAL.loam)));
+  // 3 rock: large worn stones
+  tile(3, g => { const r = ramp(PAL.rock); cellTile(g, cells(7, 5), r, { crack: 0, dimShare: 0.45 }); });
+  // 4 crystal: faceted gem plates
+  tile(4, g => { const r = ramp(PAL.crystal); r[0] = tone(PAL.crystal, -2); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const qx = xx & 7, qy = y & 7, d = qx + qy; g[y][xx] = (qx === 7 || qy === 7) ? r[1] : d < 4 ? r[4] : d < 7 ? r[3] : d > 11 ? r[1] : r[2]; if (qx === 1 && qy === 1) g[y][xx] = '#ffffff'; } });
+  // 5-8 felt (wool): soft weave with an outlined block edge so builds read clearly
+  TEAMS.forEach((tm, i) => tile(5 + i, g => { const r = ramp(tm.col); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const w = (y % 4 === 1 && (xx + (y >> 2) * 2) % 4 === 0) ? 1 : (y % 4 === 3 && (xx + 2 + (y >> 2) * 2) % 4 === 0) ? 3 : 2; g[y][xx] = r[w]; if (xx === 0 || y === 0) g[y][xx] = r[3]; if (xx === PX - 1 || y === PX - 1) g[y][xx] = tone(tm.col, -1.9); } g[0][0] = r[4]; }));
+  // 9 plank: four boards, seams staggered, grain streaks and nails
+  tile(9, g => { const r = ramp(PAL.plank); for (let b = 0; b < 4; b++) { const y0 = b * 4, cut = (b * 9 + 3) % 16; for (let dy = 0; dy < 4; dy++) for (let xx = 0; xx < PX; xx++) g[y0 + dy][xx] = dy === 3 ? r[0] : dy === 0 ? r[3] : r[2]; for (let dy = 0; dy < 3; dy++) g[y0 + dy][cut] = r[0]; g[y0][W(cut + 1)] = r[4]; const gs = Math.floor(R() * 10) + 2; for (let k = 0; k < 4; k++) g[y0 + 1 + (k > 1 ? 1 : 0)][W(cut + gs + k)] = r[1]; g[y0 + 1][W(cut + 2)] = r[0]; g[y0 + 1][W(cut - 2)] = r[0]; } });
+  // 10 brick: staggered courses with cream mortar
+  tile(10, g => { const r = ramp(PAL.brick), m = tone(PAL.cream, -1.2), md = tone(PAL.cream, -2.2); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const row = y >> 2, dy = y & 3, off = row % 2 ? 4 : 0, dx = (xx + off) & 7; let c = r[2]; if (dy === 3) c = m; else if (dx === 7) c = md; else if (dy === 0 && dx < 6) c = r[3]; else if (dy === 2 || dx === 6) c = r[1]; if (dy === 0 && dx === 0) c = r[4]; g[y][xx] = c; } g[5][2] = r[1]; g[9][11] = r[1]; g[13][5] = r[3]; });
+  // 11 basalt: dark polished tiles, sharp cracks
+  tile(11, g => { const bs = tone(PAL.basalt, 0.7), r = [tone(PAL.basalt, -1.2), PAL.basalt, bs, tone(bs, 1.1), tone(bs, 2)]; cellTile(g, cells(4, 6.5), r, { crack: 0, dimShare: 0.5 }); });
+  // 12 leaf (blossom): petal clusters with deep gaps
+  tile(12, g => { const r = [tone(PAL.leaf2, -1.3), tone(PAL.leaf2, -0.3), PAL.leaf, tone(PAL.leaf, 0.8), tone(PAL.leaf, 1.6)]; cellTile(g, cells(7, 4.2), r, { crack: 0, dimShare: 0.35 }); });
+  // 13 trunk side: bark with vertical grooves
+  tile(13, g => { const r = ramp(tone(PAL.trunk, 0.9)); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const band = xx >> 2, br = (y + band * 5) % 9, col = xx & 3; g[y][xx] = col === 0 ? (br === 0 ? r[2] : r[0]) : col === 1 ? r[3] : col === 3 ? r[1] : r[2]; if (br === 1 && col !== 0) g[y][xx] = r[1]; } });
+  // 14 trunk top: rings
+  tile(14, g => { const r = ramp(tone(PAL.trunk, 0.9)), p = ramp(PAL.plank); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const dx = xx - 7.5, dy = y - 7.5, d = Math.max(Math.abs(dx), Math.abs(dy)) * 0.6 + Math.hypot(dx, dy) * 0.4; g[y][xx] = d > 6.6 ? (dx + dy < 0 ? r[3] : r[1]) : (d > 6 ? r[0] : (Math.floor(d) % 3 === 1 ? p[1] : (dx + dy < -2 ? p[3] : p[2]))); } g[7][7] = p[3]; g[7][8] = p[3]; });
+  return c;
+}
+const atlasCanvas = paintTiles(PAL, TEAMS);
+const atlas = (function () {
+  // the page renders without colour management (hex values are used as they are) under bright pastel lights, so the
+  // texture copy is deepened with a gentle curve to keep the tiles' colours from washing out in daylight
+  const c = document.createElement('canvas'); c.width = atlasCanvas.width; c.height = atlasCanvas.height;
+  const x = c.getContext('2d'); x.drawImage(atlasCanvas, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), lut = new Uint8ClampedArray(256);
+  for (let i = 0; i < 256; i++) lut[i] = Math.round(255 * (i / 255) * (0.5 + 0.5 * i / 255));
+  for (let i = 0; i < d.data.length; i += 4) { d.data[i] = lut[d.data[i]]; d.data[i + 1] = lut[d.data[i + 1]]; d.data[i + 2] = lut[d.data[i + 2]]; }
+  x.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4;
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 })();
-const TILE_XY = [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1]];
+// tile per block: [top, side, bottom]
+const TILE_FACE = { 1: [0, 1, 2], 2: [2, 2, 2], 3: [3, 3, 3], 4: [4, 4, 4], 5: [5, 5, 5], 6: [6, 6, 6], 7: [7, 7, 7], 8: [8, 8, 8], 9: [9, 9, 9], 10: [10, 10, 10], 11: [11, 11, 11], 12: [9, 9, 9], 13: [12, 12, 12], 14: [14, 13, 14] };
+// atlas UV of point (u, v) (0..1, v up) inside tile i
+const tileUV = (i, u, v) => [((i % ACOLS) * CELL + PAD + u * PX) / (ACOLS * CELL), 1 - ((Math.floor(i / ACOLS) * CELL + PAD + (1 - v) * PX) / (AROWS * CELL))];
+// a tile as its own little image, for HUD and shop icons
+const _tileURL = {};
+function tileURL(i) {
+  if (_tileURL[i]) return _tileURL[i];
+  const c = document.createElement('canvas'); c.width = c.height = PX;
+  c.getContext('2d').drawImage(atlasCanvas, (i % ACOLS) * CELL + PAD, Math.floor(i / ACOLS) * CELL + PAD, PX, PX, 0, 0, PX, PX);
+  return (_tileURL[i] = c.toDataURL());
+}
+// a little isometric block icon built from the real tiles
+function blockSvg(t) {
+  const f = TILE_FACE[t], top = tileURL(f[0]), side = tileURL(f[1]), im = 'image-rendering:pixelated';
+  return `<svg viewBox="0 0 40 40"><g style="${im}">` +
+    `<image href="${top}" width="16" height="16" transform="matrix(0.875 0.4375 -0.875 0.4375 20 5)" style="${im}"/>` +
+    `<image href="${side}" width="16" height="16" transform="matrix(0.875 0.4375 0 1 6 12)" style="${im}"/>` +
+    `<image href="${side}" width="16" height="16" transform="matrix(0.875 -0.4375 0 1 20 19)" style="${im}"/></g>` +
+    `<path d="M6 12l14 7v16l-14-7z" fill="rgba(40,26,60,.22)"/><path d="M20 19l14-7v16l-14 7z" fill="rgba(40,26,60,.4)"/>` +
+    `<path d="M20 5l14 7v16l-14 7-14-7V12z" fill="none" stroke="#241a38" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+}
 // colours per block (top, side) as linear RGB arrays
 const col3 = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 const BCOL = {};
@@ -671,11 +735,11 @@ function buildChunk(cx, cz) {
   for (let y = 0; y < WY; y++) for (let z = z0; z < Math.min(z0 + CS, WZ); z++) for (let x = x0; x < Math.min(x0 + CS, WX); x++) {
     const t = world[idx(x, y, z)];
     if (!opaque(t)) continue;
-    const cl = BCOL[t], tile = TILE_XY[TILE_OF[t]];
+    const cl = BCOL[t], tf = TILE_FACE[t];
     for (const f of FACES) {
       p[0] = x; p[1] = y; p[2] = z; p[f.a] += f.s;
       if (opaque(get(p[0], p[1], p[2])) && !(t === B.LEAF && get(p[0], p[1], p[2]) !== B.LEAF && false)) continue;
-      const base = P.length / 3, ao = [];
+      const base = P.length / 3, ao = [], tile = f.a === 1 ? tf[f.s > 0 ? 0 : 2] : tf[1];
       const corners = f.s > 0 ? [[0, 0], [1, 0], [1, 1], [0, 1]] : [[0, 0], [0, 1], [1, 1], [1, 0]];
       for (const [cb, cc] of corners) {
         q[0] = x; q[1] = y; q[2] = z; q[f.a] += f.s > 0 ? 1 : 0; q[f.b] += cb; q[f.c] += cc;
@@ -694,12 +758,12 @@ function buildChunk(cx, cz) {
         // island undersides darken with depth (depth cue)
         const yy = q[1];
         if (t === B.ROCK || t === B.LOAM) shade *= clamp(0.55 + (yy - (GY - 14)) / 22, 0.45, 1);
-        let rgb = f.a === 1 && f.s > 0 ? cl.top : (cl.sideTop && q[1] > y + 0.5 ? cl.sideTop : cl.side);
-        if (t === B.TURF && f.a !== 1) rgb = q[1] > y + 0.5 ? cl.sideTop : cl.side;
-        const jitter = 0.94 + hash2(x * 7 + y, z * 3 - y) * 0.1;
-        const g = cl.glow ? 1.25 : 1;
-        C.push(rgb[0] * shade * jitter * g, rgb[1] * shade * jitter * g, rgb[2] * shade * jitter * g);
-        U.push((tile[0] + 0.03 + cb * 0.94) / ATL, 1 - (tile[1] + 0.03 + (1 - cc) * 0.94) / ATL);
+        const jitter = 0.97 + hash2(x * 7 + y, z * 3 - y) * 0.05;
+        const g = (cl.glow ? 1.25 : 1) * shade * jitter;
+        C.push(g, g, g);
+        // side tiles stand upright (v follows world y); tops and bottoms run along x/z
+        const uv = f.a === 1 ? tileUV(tile, cc, cb) : f.a === 0 ? tileUV(tile, cc, cb) : tileUV(tile, cb, cc);
+        U.push(uv[0], uv[1]);
       }
       if (ao[0] + ao[2] < ao[1] + ao[3]) I.push(base + 1, base + 2, base + 3, base + 1, base + 3, base);
       else I.push(base, base + 1, base + 2, base, base + 2, base + 3);
@@ -877,32 +941,98 @@ function pillowGeo(team) {
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.computeVertexNormals(); return (_pillowGeo[team] = g);
 }
+// ------------------------------------------------------------------ pixel-art items: the same 16x16 sprites give the HUD icons
+// (with a tinted outline) and the held 3D items (each pixel extruded into a thin voxel slab, like a sprite cut from card)
+// ---- 16x16 pixel-art item sprites: rows of palette letters ('.' empty); a tinted outline is added for icons
+const SPR = {
+blade: ['..............hh','.............hbd','............hbd.','...........hbd..','..........hbd...','.........hbd....','........hbd.....','.......hbd......','..gg..hbd.......','...gghbd........','....ggbd........','....wgGG........','...wW..GG.......','..wW....G.......','.pW.............','.pp.............'],
+pick: ['................','....hhhh........','...hbbbbhh......','....dddbbbh.....','........ddbh....','.......wwddbh...','......wW..dbh...','.....wW....dbh..','....wW......db..','...wW.......d...','..wW............','.wW.............','wW..............','W...............','................','................'],
+axe: ['................','.........hh.....','........hbbh....','.......hbbbbh...','........dbbbbh..','.......wwdbbbb..','......wW..ddbd..','.....wW....dd...','....wW..........','...wW...........','..wW............','.wW.............','wW..............','W...............','................','................'],
+shears: ['................','.........h......','........hb......','.......hbd...h..','......hbd...hb..','.....hbdd..hbd..','.....bdd..hbd...','......dd.hbd....','.......dhbd.....','......rrdd......','.....r..rr......','....r....r......','....r...r.......','.....rrr........','................','................'],
+bow: ['................','.........wwww...','.......ww....s..','......wW....s...','.....wW....s....','....wW....s.....','....w....s......','...wW...s.......','...w...s........','...w..s.........','...wWs..........','....s...........','...s............','..s.............','................','................'],
+arrow: ['................','.............hh.','............hbd.','............bd..','...........w....','..........w.....','.........w......','........w.......','.......w........','......w.........','.....w..........','..ff.w..........','..fwf...........','...ff...........','................','................'],
+pillow: ['................','................','..cc........cc..','...ccccccccc....','..cpllllllllpc..','..clllllllllmc..','..cllllllllmmc..','..cllllllllmmc..','..clllllllmmmc..','..cllllllmmmmc..','..clllllmmmmmc..','..cmmmmmmmmmmc..','....ccccccccc...','..cc........cc..','................','................'],
+ember: ['................','.......f........','......ff........','......fyf.......','.....fyyf.f.....','....ffyyyff.....','....fyyyyyf.....','...fyywwyyf.....','...fywwwwyf.....','...fywwwwyf.....','...ffywwyff.....','....ffyyff......','.....ffff.......','................','................','................'],
+seed: ['................','.........ll.....','........lL......','.......LL.......','......ggg.......','.....ghbbg......','....ghbbbbg.....','....hbbbbbdg....','....hbbbbbdg....','....gbbbbddg....','....gbbbbddg....','.....gbbddg.....','......gddg......','.......gg.......','................','................'],
+bun: ['................','................','................','.....hhhhhh.....','...hhbbbbbbhh...','..hbbcbbbbcbbd..','..hbbbbbcbbbbd..','.hbbcbbbbbbcbbd.','.bbbbbbbbbbbbbd.','.dddddddddddddd.','.ffffffffffffff.','.FFFFFFFFFFFFFF.','..FFFFFFFFFFFF..','................','................','................'],
+vest: ['................','................','...bb......bb...','..hbbb....bbbd..','..hbbbbbbbbbbd..','..hbbbbbbbbbbd..','...hbbbbbbbbd...','...hbbbbbbbbd...','...hbbbbbbbbd...','...hbbbbbbbbd...','...hbbbbbbbbd...','...hbbbbbbbbd...','...dddddddddd...','................','................','................']
+};
+const OUTLINE = '#241a38', WOOD = '#9a6a45', BRASS = '#c9a24a';
+const TIER_COL = ['#bfa27e', '#9fa6bb', '#e3e9f4', '#5fe3cf'];   // wood-stick, flint, steel, moon
+const VEST_COL = ['#ffffff', '#e9c7a0', '#cfd4e2', '#5fe3cf'];
+function sprPal(name, tier, team) {
+  const m = TIER_COL[tier || 0];
+  const P = { h: tone(m, 1.6), b: m, d: tone(m, -1.6), w: tone(WOOD, 0.6), W: tone(WOOD, -1), g: tone(BRASS, 0.8), G: tone(BRASS, -1), p: tone(BRASS, -0.3), s: '#fff6ea' };
+  if (name === 'shears') Object.assign(P, { r: '#e0503f', h: '#ffffff', b: '#dfe6f2', d: '#9aa3b8' });
+  if (name === 'arrow') Object.assign(P, { h: '#ffffff', b: '#dfe6f2', d: '#8c93a8', f: '#ff6f5e', w: tone(WOOD, 1.2) });
+  if (name === 'pillow') Object.assign(P, { l: '#fff6ea', m: tone('#e8d8e8', -0.5), p: '#ffffff', c: team || '#9a7bff' });
+  if (name === 'ember') Object.assign(P, { f: '#ff6a2c', y: '#ffb347', w: '#fff1b8' });
+  if (name === 'seed') Object.assign(P, { h: tone('#7fd18b', 1.2), b: '#7fd18b', d: tone('#7fd18b', -1.2), g: tone('#7fd18b', -0.7), l: '#5aa865', L: '#3f7f4a' });
+  if (name === 'bun') Object.assign(P, { h: tone('#e9b15f', 1.2), b: '#e9b15f', d: tone('#e9b15f', -1.2), c: '#fff6ea', f: '#c98a3e', F: tone('#c98a3e', -1.2) });
+  if (name === 'vest') { const v = VEST_COL[tier || 0]; Object.assign(P, { h: tone(v, 1.2), b: v, d: tone(v, -1.4) }); }
+  return P;
+}
+const _spr = {};
+// grid of hex colours (or null); outline=true adds the 1px tinted outline used by icons
+function sprite(name, tier, team, outline) {
+  const key = name + (tier || 0) + (team || '') + (outline ? 'o' : '');
+  if (_spr[key]) return _spr[key];
+  const P = sprPal(name, tier, team), g = SPR[name].map(r => [...r].map(ch => ch === '.' ? null : P[ch]));
+  if (outline) { const o = g.map(r => r.slice()); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (!g[y][x] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => g[y + b] && g[y + b][x + a])) o[y][x] = OUTLINE; return (_spr[key] = o); }
+  return (_spr[key] = g);
+}
+// crisp pixel SVG from a sprite grid, runs of one colour merged per row
+function spriteSvg(g) {
+  let s = '<svg viewBox="0 0 16 16" shape-rendering="crispEdges">';
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16;) { const c = g[y][x]; if (!c) { x++; continue; } let e = x + 1; while (e < 16 && g[y][e] === c) e++; s += `<rect x="${x}" y="${y}" width="${e - x}" height="1" fill="${c}"/>`; x = e; }
+  return s + '</svg>';
+}
+const _sprGeo = {};
+const sprMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+const sprGlowMat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: new THREE.Color('#1d4a45') });
+// grip: the pixel held in the hand; diag: turn the sprite 45 degrees so its diagonal stands upright
+const SPR_GRIP = { blade: [3, 12, 1], pick: [3, 10, 1], axe: [3, 10, 1], shears: [6, 11, 1], ember: [8, 10, 0], seed: [8, 10, 0], bun: [8, 9, 0] };
+function spriteGeo(name, tier) {
+  const key = name + (tier || 0);
+  if (_sprGeo[key]) return _sprGeo[key];
+  const gr = sprite(name, tier), S = 0.04, T = 0.05, [gx, gy, diag] = SPR_GRIP[name];
+  const P = [], N = [], C = [], c = new THREE.Color();
+  const filled = (x, y) => x >= 0 && y >= 0 && x < 16 && y < 16 && !!gr[y][x];
+  const quad = (pts, n, k) => { for (const i of [0, 1, 2, 0, 2, 3]) { P.push(...pts[i]); N.push(...n); C.push(c.r * k, c.g * k, c.b * k); } };
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    if (!gr[y][x]) continue; c.set(gr[y][x]);
+    const z0 = -(x - gx) * S, z1 = z0 - S, y1 = (gy - y + 1) * S, y0 = y1 - S, h = T / 2;
+    quad([[h, y0, z0], [h, y0, z1], [h, y1, z1], [h, y1, z0]], [1, 0, 0], 1);
+    quad([[-h, y0, z1], [-h, y0, z0], [-h, y1, z0], [-h, y1, z1]], [-1, 0, 0], 0.85);
+    if (!filled(x, y - 1)) quad([[h, y1, z0], [h, y1, z1], [-h, y1, z1], [-h, y1, z0]], [0, 1, 0], 0.92);
+    if (!filled(x, y + 1)) quad([[h, y0, z1], [h, y0, z0], [-h, y0, z0], [-h, y0, z1]], [0, -1, 0], 0.6);
+    if (!filled(x - 1, y)) quad([[h, y0, z0], [h, y1, z0], [-h, y1, z0], [-h, y0, z0]], [0, 0, 1], 0.75);
+    if (!filled(x + 1, y)) quad([[h, y1, z1], [h, y0, z1], [-h, y0, z1], [-h, y1, z1]], [0, 0, -1], 0.75);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+  if (diag) { g.rotateX(Math.PI / 4); g.computeVertexNormals(); }
+  g.computeBoundingSphere();
+  return (_sprGeo[key] = g);
+}
+// a held block: a small cube wearing the real block tiles
+const _cubeGeo = {}, cubeMat = new THREE.MeshLambertMaterial({ map: atlas });
+function cubeGeo(t) {
+  if (_cubeGeo[t]) return _cubeGeo[t];
+  const g = new THREE.BoxGeometry(0.26, 0.26, 0.26), uv = g.attributes.uv, f = TILE_FACE[t];
+  // BoxGeometry faces in order +x, -x, +y, -y, +z, -z, four corners each
+  for (let i = 0; i < uv.count; i++) { const face = Math.floor(i / 4), tl = face === 2 ? f[0] : face === 3 ? f[2] : f[1], q = tileUV(tl, uv.getX(i), uv.getY(i)); uv.setXY(i, q[0], q[1]); }
+  return (_cubeGeo[t] = g);
+}
 function itemMesh(it, tier, team) {
   const g = new THREE.Group();
-  if (it === 'blade' || it === 'fist') {
-    const c = ['#c9b79a', '#b9b3c9', '#dfe6f2', PAL.moon][tier || 0];
-    const bl = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.62, 0.15), tier === 3 ? new THREE.MeshBasicMaterial({ color: new THREE.Color(c) }) : lam(c)); bl.position.y = 0.38; g.add(bl);
-    const gu = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.32), lam('#7d5541')); gu.position.y = 0.06; g.add(gu);
-    const hi = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.08), lam('#5a3b2a')); hi.position.y = -0.05; g.add(hi);
-  } else if (it === 'pick') {
-    const c = ['#c9b79a', '#b9b3c9', '#dfe6f2', PAL.moon][tier || 1];
-    const h = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.6, 0.07), lam('#7d5541')); h.position.y = 0.2; g.add(h);
-    const hd = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, 0.52), lam(c)); hd.position.y = 0.48; g.add(hd);
-  } else if (it === 'axe') {
-    const c = ['#c9b79a', '#b9b3c9', '#dfe6f2', PAL.moon][tier || 1];
-    const h = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.6, 0.07), lam('#7d5541')); h.position.y = 0.2; g.add(h);
-    const hd = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.22, 0.24), lam(c)); hd.position.set(0, 0.42, -0.1); g.add(hd);
-  } else if (it === 'shears') {
-    for (const s of [-1, 1]) {
-      const bl = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.34, 0.07), lam('#dfe6f2')); bl.position.set(s * 0.03, 0.3, 0); bl.rotation.z = s * 0.18; g.add(bl);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.022, 6, 12), lam('#c4473a')); ring.position.set(s * 0.07, 0.07, 0); ring.rotation.y = Math.PI / 2; g.add(ring);
-    }
-  } else if (it === 'ember') {
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff8a3d })));
-  } else if (it === 'seed') {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), lam('#7fd18b')); s.scale.y = 1.3; g.add(s);
-  } else if (it === 'bun') {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), lam('#e9b15f')); s.scale.y = 0.7; g.add(s);
+  if (it === 'blade' || it === 'fist' || it === 'pick' || it === 'axe') {
+    const nm = it === 'fist' ? 'blade' : it, tr = tier == null ? (it === 'blade' || it === 'fist' ? 0 : 1) : tier;
+    g.add(new THREE.Mesh(spriteGeo(nm, tr), tr === 3 ? sprGlowMat : sprMat));
+  } else if (it === 'shears' || it === 'ember' || it === 'seed' || it === 'bun') {
+    const m = new THREE.Mesh(spriteGeo(it, 0), sprMat); if (it !== 'shears') m.rotation.y = Math.PI / 2; g.add(m);
   } else if (it === 'bow') {
     // an upright curved limb with the grip at the hand, bowing out to the left (-x) with the string on the right; the
     // limb is a torus segment turned so the middle of the arc sits at the grip
@@ -917,7 +1047,7 @@ function itemMesh(it, tier, team) {
     const s = new THREE.Mesh(pillowGeo(team || 0), pillowMat); s.position.y = 0.32; s.rotation.z = 0.2; g.add(s);
   } else {
     const t = it === 'felt' ? B.FELT + (team || 0) : it === 'plank' ? B.PLANK : it === 'brick' ? B.BRICK : B.BASALT;
-    const c = BCOL[t].top, m = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.26), new THREE.MeshLambertMaterial({ color: new THREE.Color(c[0], c[1], c[2]) }));
+    const m = new THREE.Mesh(cubeGeo(t), cubeMat);
     m.position.y = 0.1; g.add(m);
   }
   return g;
@@ -951,7 +1081,7 @@ function setHeld(av, it, tier, team) {
 window.__BF = { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, ICON_PATH, teamIcon, BED_SVG, CUR_SVG, S,
   WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, MOON_ISLES, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, cloudLayers, chunks, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, PILE_MAX,
-  makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL, get skyMesh() { return skyMesh; } };
+  makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL, sprite, spriteSvg, blockSvg, get skyMesh() { return skyMesh; } };
 })();
 
 </script>
@@ -963,7 +1093,7 @@ const BF = window.__BF; if (!BF) return;
 const { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, teamIcon, BED_SVG, CUR_SVG, S,
   WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, cloudLayers, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, PILE_MAX,
-  makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL } = BF;
+  makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL, sprite, spriteSvg, blockSvg } = BF;
 
 // ------------------------------------------------------------------ rules
 // movement (blocks and seconds): walking, sprinting (R, or double-tap forward; full stick on touch) and sneaking
@@ -972,13 +1102,14 @@ const { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, 
 const HP_MAX = 20, WALK = 4.3, SPRINT = 5.6, SNEAK = 1.3, BOT_SPEED = 4.7, GRAV = 27, JUMP = 8.5, PR = 0.3, PH = 1.75;
 const EYE = 1.55, EYE_SNEAK = 1.27, REACH = 4.5, HIT_REACH = 3.3, COYOTE = 0.08, JUMP_BUF = 0.12, SPRINT_JUMP = 1.3;
 const ACC_GROUND = 46, ACC_AIR = 15, DRAG_AIR = 2.5, VOID_Y = 2, FALL_SAFE = 3.5;
-// combat, click-speed style: every click swings (ATK_CD is only a floor; holding Hit swings every HOLD_CD), and after a hit
+// combat, click-speed style: every click swings the moment it happens, as fast as you can click (ATK_CD 0.02 s is only a
+// guard against stuck buttons; holding Hit swings every HOLD_CD), and after a hit
 // a player can't be hurt again for HURT_S, so timing the next click is what counts. A hit pops the target up and back
 // (KB, KBY); a hit while falling is a critical hit (CRIT x damage); a sprinting hit knocks KB_SPRINT x as far and slows
 // you, and you only get that bonus again after letting go of forward and pressing it again (a W-tap) or WTAP_S seconds.
 // The feather pillow barely hurts (PILLOW_D) but knocks PILLOW_KB x as far. Bow: hold Place to draw (full in BOW_FULL s),
 // let go to shoot; arrows fly at ARROW_V (by draw) under ARROW_G and do ARROW_D.
-const KB = 6.6, KBY = 6.6, KB_SPRINT = 1.45, CRIT = 1.5, HURT_S = 0.5, ATK_CD = 0.08, HOLD_CD = 0.15, WTAP_S = 0.9, RESPAWN_MS = 5000, BELL_S = 540, SUN_S = 720;
+const KB = 6.6, KBY = 6.6, KB_SPRINT = 1.45, CRIT = 1.5, HURT_S = 0.5, ATK_CD = 0.02, HOLD_CD = 0.15, WTAP_S = 0.9, RESPAWN_MS = 5000, BELL_S = 540, SUN_S = 720;
 const PILLOW_D = 1, PILLOW_KB = 1.5, BOW_FULL = 0.9, ARROW_V = [14, 42], ARROW_G = 16, ARROW_D = [1.5, 6.5];
 const ITEMS = ['blade', 'felt', 'plank', 'brick', 'basalt', 'pick', 'ember', 'seed', 'bun', 'axe', 'shears', 'bow', 'pillow'];   // index is sent as 'it': only add at the end
 const BLOCK_OF = { felt: -1, plank: B.PLANK, brick: B.BRICK, basalt: B.BASALT };
@@ -2171,7 +2302,7 @@ canvas.addEventListener('mousedown', ev => {
   audio();
   if (G.mode !== 'play' || IS_TOUCH) return;
   if (!locked) { lockPointer(); return; }
-  if (ev.button === 0) { hitHeld = true; clickQ = Math.min(2, clickQ + 1); }
+  if (ev.button === 0) { hitHeld = true; clickSwing(); }
   if (ev.button === 2) { placeHeld = true; placeCd = 0; }
 });
 addEventListener('mouseup', ev => { if (ev.button === 0) hitHeld = false; if (ev.button === 2) placeHeld = false; });
@@ -2216,7 +2347,7 @@ addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld 
   const lend = ev => { if (ev.pointerId === look.id) look.id = null; };
   canvas.addEventListener('pointerup', lend); canvas.addEventListener('pointercancel', lend);
   const hold = (id, on, off) => { const b = $(id); b.addEventListener('pointerdown', ev => { ev.preventDefault(); audio(); b.classList.add('on'); on(); b.setPointerCapture(ev.pointerId); }); const u = () => { b.classList.remove('on'); off(); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); b.addEventListener('contextmenu', ev => ev.preventDefault()); };
-  hold('tHit', () => { hitHeld = true; clickQ = Math.min(2, clickQ + 1); }, () => { hitHeld = false; });
+  hold('tHit', () => { hitHeld = true; clickSwing(); }, () => { hitHeld = false; });
   hold('tPlace', () => { placeHeld = true; placeCd = 0; }, () => { placeHeld = false; });
   hold('tJump', () => { tJumpHeld = true; }, () => { tJumpHeld = false; });
   // Sneak is a toggle on touch (both thumbs are busy with the stick and Place while bridging)
@@ -2240,6 +2371,14 @@ function myTarget() {
   const hb = rayBlock(_o, _d, REACH), he = rayEnt(_o, _d, HIT_REACH, me);
   if (he && (!hb || he.t < hb.t)) return { ent: he.e };
   return { block: hb };
+}
+// a click (or a tap on Hit) swings right away, between frames too, so every click counts at any click speed; someone in
+// reach gets hit, empty air gets a swing, and a block is left to the held-button digging in playerUpdate
+function clickSwing() {
+  if (!me || !me.alive || G.mode !== 'play' || G.paused || !$('shop').hidden) return;
+  const tg = myTarget();
+  if (tg.ent) { if (tryAttack(me, tg.ent) !== false) { holdT = HOLD_CD + 0.08; mine.on = false; } else clickQ = Math.min(4, clickQ + 1); }
+  else if (!tg.block || !breakable(tg.block.x, tg.block.y, tg.block.z)) { tryAttack(me, null); holdT = HOLD_CD + 0.08; }
 }
 function playerUpdate(dt) {
   if (!me.alive) { mine.on = false; return; }
@@ -2269,7 +2408,7 @@ function playerUpdate(dt) {
       if (tg.block && tg.block.b !== 0) hint('Only placed blocks and beds can be broken');
       if (swingNow()) tryAttack(me, null);
     }
-    if (!hitHeld) clickQ = 0;
+    if (!hitHeld && !tg.ent) clickQ = 0;
   } else mine.on = false;
   // bow: hold Place to draw, let go to shoot
   if (me.held === 'bow' && me.inv.bow > 0) {
@@ -2368,6 +2507,8 @@ function updFpItem() {
   fpMitt.material = teamMat[me.team].solid;
   fpItem.position.set(0, 0.02, -0.04); fpItem.rotation.set(-0.5, 0.25, 0.2);
   if (BLOCK_OF[me.held] !== undefined) { fpItem.rotation.set(0.3, 0.6, 0); fpItem.scale.setScalar(0.34); } else fpItem.scale.setScalar(0.42);
+  // pixel tools turn their flat side toward the camera, head leaning in toward the crosshair
+  if (['blade', 'pick', 'axe', 'shears', 'fist'].includes(me.held)) { m.rotation.y = Math.PI / 2 - 0.2; fpItem.rotation.set(-0.3, 0, 0.3); fpItem.scale.setScalar(0.5); }
   if (me.held === 'bow') { fpItem.children[0].rotation.y = 0; fpItem.rotation.set(0, 0.35, 0.3); fpItem.position.set(0, 0, 0); fpItem.scale.setScalar(0.6); }
   if (me.held === 'pillow') { fpItem.rotation.set(-0.35, 0.35, 0.1); fpItem.scale.setScalar(0.42); }
 }
@@ -2409,27 +2550,27 @@ function updRes(force) {
   }
 }
 function popRes(k) { for (const id of k ? ['r' + k[0].toUpperCase() + k[1]] : ['rCu', 'rAg', 'rMo']) { const el = $(id); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
+// HUD and shop icons: the same pixel sprites as the held items, drawn crisp with an outline
 const ITEM_SVG = {
-  blade: t => `<svg viewBox="0 0 40 40"><path d="M27 6l7 1 1 7-16 16-8-8z" fill="${['#c9b79a', '#b9b3c9', '#dfe6f2', '#8ff3e3'][t]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M9 25l6 6M6 34l5-5" stroke="#7d5541" stroke-width="4" stroke-linecap="round"/></svg>`,
-  pick: t => `<svg viewBox="0 0 40 40"><path d="M10 33l17-17" stroke="#7d5541" stroke-width="4" stroke-linecap="round"/><path d="M14 9c8-3 15 0 19 6l-5 3c-3-4-7-6-12-5z" fill="${['#c9b79a', '#b9b3c9', '#dfe6f2', '#8ff3e3'][t]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`,
-  axe: t => `<svg viewBox="0 0 40 40"><path d="M12 34l15-22" stroke="#7d5541" stroke-width="4" stroke-linecap="round"/><path d="M22 8c5-2 11 1 12 7l-9 5-6-5z" fill="${['#c9b79a', '#b9b3c9', '#dfe6f2', '#8ff3e3'][t]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`,
-  shears: () => `<svg viewBox="0 0 40 40"><path d="M17 22L30 5M23 22L10 5" stroke="#dfe6f2" stroke-width="4" stroke-linecap="round"/><path d="M17 22L30 5M23 22L10 5" stroke="#1c1838" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><circle cx="14" cy="29" r="5" fill="none" stroke="#c4473a" stroke-width="3.4"/><circle cx="26" cy="29" r="5" fill="none" stroke="#c4473a" stroke-width="3.4"/></svg>`,
-  block: c => `<svg viewBox="0 0 40 40"><path d="M20 5l14 7v16l-14 7-14-7V12z" fill="${c}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M6 12l14 7 14-7M20 19v16" fill="none" stroke="#1c1838" stroke-width="2" stroke-linejoin="round" opacity=".55"/><path d="M6 12l14 7v16l-14-7z" fill="rgba(0,0,0,.14)"/></svg>`,
-  ember: () => `<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="11" fill="#ff8a3d" stroke="#1c1838" stroke-width="2"/><path d="M20 4c3 5 0 7 4 9" stroke="#ffb15c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="19" r="3" fill="#ffe3a3"/></svg>`,
-  seed: () => `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="9" ry="12" fill="#7fd18b" stroke="#1c1838" stroke-width="2"/><path d="M20 10c-2-4 1-6 5-7" stroke="#3f8f54" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-  bun: () => `<svg viewBox="0 0 40 40"><path d="M6 26c0-9 6-15 14-15s14 6 14 15z" fill="#e9b15f" stroke="#1c1838" stroke-width="2"/><rect x="5" y="25" width="30" height="6" rx="3" fill="#c98a3e" stroke="#1c1838" stroke-width="2"/><path d="M13 17c3 2 5 0 7 2s5 0 7 2" stroke="#fff6ea" stroke-width="2" fill="none"/></svg>`,
-  bow: () => `<svg viewBox="0 0 40 40"><path d="M10 6c14 2 24 12 24 26" fill="none" stroke="#1c1838" stroke-width="6" stroke-linecap="round"/><path d="M10 6c14 2 24 12 24 26" fill="none" stroke="#b07a4f" stroke-width="3.4" stroke-linecap="round"/><path d="M10 6l24 26" stroke="#fff6ea" stroke-width="1.6"/><path d="M8 32l18-18" stroke="#1c1838" stroke-width="2.4" stroke-linecap="round"/><path d="M26 14l-1 5 5-1z" fill="#dfe6f2" stroke="#1c1838" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-  arrow: () => `<svg viewBox="0 0 40 40"><path d="M8 32L30 10" stroke="#1c1838" stroke-width="3" stroke-linecap="round"/><path d="M30 10l-2 7 7-2z" fill="#dfe6f2" stroke="#1c1838" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 32l1-6M8 32l6-1" stroke="#ff6f5e" stroke-width="3" stroke-linecap="round"/></svg>`,
-  pillow: () => `<svg viewBox="0 0 40 40"><path d="M7 12c8 3 18 3 26 0 3 6 3 12 0 17-8-3-18-3-26 0-3-5-3-11 0-17z" fill="#fff6ea" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M12 20c5 1.5 11 1.5 16 0" stroke="#9a7bff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M6 11l-2-3M34 11l2-3M6 30l-2 3M34 30l2 3" stroke="#1c1838" stroke-width="2" stroke-linecap="round"/></svg>`
+  blade: t => spriteSvg(sprite('blade', t, '', true)),
+  pick: t => spriteSvg(sprite('pick', t, '', true)),
+  axe: t => spriteSvg(sprite('axe', t, '', true)),
+  shears: () => spriteSvg(sprite('shears', 0, '', true)),
+  vest: t => spriteSvg(sprite('vest', t, '', true)),
+  block: t => blockSvg(t),
+  ember: () => spriteSvg(sprite('ember', 0, '', true)),
+  seed: () => spriteSvg(sprite('seed', 0, '', true)),
+  bun: () => spriteSvg(sprite('bun', 0, '', true)),
+  bow: () => spriteSvg(sprite('bow', 0, '', true)),
+  arrow: () => spriteSvg(sprite('arrow', 0, '', true)),
+  pillow: () => spriteSvg(sprite('pillow', 0, me ? TEAMS[me.team].col : '', true))
 };
 function itemIcon(it) {
   if (it === 'blade') return ITEM_SVG.blade(me.blade);
   if (it === 'pick') return ITEM_SVG.pick(me.pickT);
   if (it === 'axe') return ITEM_SVG.axe(me.axeT);
-  if (it === 'felt') return ITEM_SVG.block(TEAMS[me.team].col);
-  if (it === 'plank') return ITEM_SVG.block(PAL.plank);
-  if (it === 'brick') return ITEM_SVG.block(PAL.brick);
-  if (it === 'basalt') return ITEM_SVG.block(PAL.basalt);
+  if (it === 'felt') return ITEM_SVG.block(B.FELT + me.team);
+  if (BLOCK_OF[it] !== undefined) return ITEM_SVG.block(BLOCK_OF[it]);
   return ITEM_SVG[it]();
 }
 let hotKey = '';
@@ -2526,9 +2667,9 @@ function renderShop() {
     if (it.g) { h += `<div class="sgrp">${it.g}</div>`; continue; }
     const p = priceOf(it, me); n++;
     let name = it.name, ic;
-    if (it.tiers) { const top = it.tiers.length - 1, c = it.cur(me), nt = Math.min(top, c + 1); name = it.names[nt]; ic = it.id === 'blade' ? ITEM_SVG.blade(nt) : it.id === 'pick' ? ITEM_SVG.pick(nt) : it.id === 'axe' ? ITEM_SVG.axe(nt) : it.id === 'shears' ? ITEM_SVG.shears() : `<svg viewBox="0 0 40 40"><path d="M8 10l12-5 12 5v9c0 8-6 13-12 16-6-3-12-8-12-16z" fill="${['#fff', '#e9c7a0', '#cfd4e2', PAL.moon][nt]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`; }
+    if (it.tiers) { const top = it.tiers.length - 1, c = it.cur(me), nt = Math.min(top, c + 1); name = it.names[nt]; ic = it.id === 'blade' ? ITEM_SVG.blade(nt) : it.id === 'pick' ? ITEM_SVG.pick(nt) : it.id === 'axe' ? ITEM_SVG.axe(nt) : it.id === 'shears' ? ITEM_SVG.shears() : ITEM_SVG.vest(nt); }
     else if (it.up) ic = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="${TEAMS[me.team].col}" stroke="#1c1838" stroke-width="2"/><path d="M20 28V13M13 19l7-7 7 7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    else ic = it.id in BLOCK_OF ? ITEM_SVG.block(it.id === 'felt' ? TEAMS[me.team].col : it.id === 'plank' ? PAL.plank : it.id === 'brick' ? PAL.brick : PAL.basalt) : ITEM_SVG[it.id]();
+    else ic = it.id in BLOCK_OF ? ITEM_SVG.block(it.id === 'felt' ? B.FELT + me.team : BLOCK_OF[it.id]) : ITEM_SVG[it.id]();
     const cls = !p ? 'got' : me.cur[p[0]] < p[1] ? 'no' : '';
     h += `<button class="it ${cls}" data-id="${it.id}" title="${esc(it.tip || '')}">${ic.replace('<svg', '<svg class="ic"')}<span class="tx"><span class="nm">${esc(name)}</span>${p ? `<span class="pr">${CUR_SVG[p[0]]}${p[1]}</span>` : '<span class="pr" style="font-size:13px">Owned</span>'}</span>${n <= 9 && !IS_TOUCH ? `<span class="hk">${n}</span>` : ''}</button>`;
   }
@@ -2878,7 +3019,7 @@ if (navigator.webdriver) window.__bunk = {
   give(k, n) { me.cur[k] += n; updRes(true); }, tp(x, y, z) { me.pos.set(x, y, z); me.vel.set(0, 0, 0); },
   skip(sec) { G.R.st -= sec * 1000; },
   run(sec) { for (let i = 0; i < sec * 60; i++) { simulate(STEP); stepProjs(STEP); G.R.st -= STEP * 1000; if (i % 30 === 0) hostTick(); } rebuildDirty(true); }, step(n) { for (let i = 0; i < n; i++) simulate(STEP); }, look(y, p) { me.yaw = y; me.pitch = p; },
-  hold(h, p) { hitHeld = !!h; placeHeld = !!p; }, click() { clickQ = Math.min(2, clickQ + 1); }, shootArrow, projs, tryAttack, BOTD, key(code, on) { keys[code] = !!on; }, tick(n) { for (let i = 0; i < n; i++) { simulate(STEP); if (me && me.alive) playerUpdate(STEP); } }, openShop, closeShop, pause, assistCell, playerUpdate, myTarget, get held() { return [hitHeld, placeHeld, placeCd]; }
+  hold(h, p) { hitHeld = !!h; placeHeld = !!p; }, click() { clickSwing(); }, shootArrow, projs, tryAttack, BOTD, key(code, on) { keys[code] = !!on; }, tick(n) { for (let i = 0; i < n; i++) { simulate(STEP); if (me && me.alive) playerUpdate(STEP); } }, openShop, closeShop, pause, assistCell, playerUpdate, myTarget, get held() { return [hitHeld, placeHeld, placeCd]; }
 };
 })();
 
