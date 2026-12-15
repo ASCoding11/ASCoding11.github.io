@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.85', title: 'Blitzline: new players, new stadium, tougher defense', kind: 'feature',
+     cover: 'Rebuilt and tougher', tags: ['Blitzline'], items: [
+      'Players are rebuilt with real joints: they crouch in stance, pump their arms, throw over the top, reach for catches, dive and go down the way they\'re hit.',
+      'Score and the stadium erupts: the scorer leaps, the camera moves in and fireworks go off over the posts.',
+      'The field is easy to read: team-colour end zones, orange pylons, a thick goal line that lights up as you close in, and a sideline that glows red before you step out.',
+      'Pro and All-Star are harder: faster defenders, surer tackles, tighter coverage, and jukes that don\'t always work.']},
     {date: '2026-12-15', version: '2.84.2', title: 'Game ideas box is easier to read', kind: 'fix',
      items: [
       'The game ideas box under the games now has a solid background like the game cards, so it\'s easy to read over any theme.']},

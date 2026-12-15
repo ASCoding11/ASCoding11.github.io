@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blitzline: new players, new stadium, tougher defense": "Blitzline: jugadores nuevos, estadio nuevo, defensa más dura",
+    "Rebuilt and tougher": "Renovado y más difícil",
+    "Blitzline": "Blitzline",
+    "Players are rebuilt with real joints: they crouch in stance, pump their arms, throw over the top, reach for catches, dive and go down the way they're hit.": "Los jugadores tienen articulaciones de verdad: se agachan en posición, mueven los brazos al correr, lanzan por encima del hombro, estiran los brazos para atrapar, se lanzan y caen según el golpe.",
+    "Score and the stadium erupts: the scorer leaps, the camera moves in and fireworks go off over the posts.": "Anota y el estadio estalla: el anotador salta, la cámara se acerca y hay fuegos artificiales sobre los postes.",
+    "The field is easy to read: team-colour end zones, orange pylons, a thick goal line that lights up as you close in, and a sideline that glows red before you step out.": "El campo se lee fácil: zonas de anotación con el color del equipo, conos naranjas, una línea de gol gruesa que se ilumina al acercarte y una banda que brilla en rojo antes de que salgas.",
+    "Pro and All-Star are harder: faster defenders, surer tackles, tighter coverage, and jukes that don't always work.": "Pro y All-Star son más difíciles: defensores más rápidos, placajes más seguros, marcaje más cerrado y fintas que no siempre funcionan.",
     "Game ideas box is easier to read": "El cuadro de ideas de juegos se lee mejor",
     "The game ideas box under the games now has a solid background like the game cards, so it's easy to read over any theme.": "El cuadro de ideas de juegos debajo de los juegos ahora tiene un fondo sólido como las tarjetas de los juegos, así que se lee bien con cualquier tema.",
     "Describe your game idea": "Describe tu idea de juego",
