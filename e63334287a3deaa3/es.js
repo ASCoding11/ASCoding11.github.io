@@ -81,7 +81,7 @@
   L.add(
   {
     "ou found it": "a lo encontraste",
-    "Forty-seven games and ten daily puzzles that aren't on the main site.": "Cuarenta y siete juegos y diez puzles diarios que no están en el sitio principal.",
+    "Forty-seven games and eleven daily puzzles that aren't on the main site.": "Cuarenta y siete juegos y once puzles diarios que no están en el sitio principal.",
     "On a phone? Open the phone version →": "¿En el celular? Abre la versión para celular →",
     "Every game, made for touch, and you can add it to your home screen.": "Todos los juegos, hechos para pantallas táctiles, y puedes agregarla a tu pantalla de inicio.",
     "🎬 My replays →": "🎬 Mis repeticiones →",
@@ -355,6 +355,7 @@
     "Done today": "Hecho hoy",
     "Hot or cold word hunt": "Busca la palabra: frío o caliente",
     "Guess the 5-letter word": "Adivina la palabra de 5 letras",
+    "Chess puzzle of the day": "El problema de ajedrez del día",
     "Word ladder": "Escalera de palabras",
     "Word ladder, one letter at a time": "Escalera de palabras, letra por letra",
     "Say what most people would say": "Di lo que diría la mayoría",

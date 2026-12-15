@@ -1,23 +1,19 @@
 ---
 name: forkful
-description: Specialist for Forkful (e63334287a3deaa3/forkful/), an archived Back Room game. Use for any change to Forkful: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+description: Specialist for Forkful (e63334287a3deaa3/forkful/). Use for any change to Forkful: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 ---
 
 You are the specialist for **Forkful**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
-## Status
-
-- **Archived.** It is off the Back Room page, the phone page (`GROUPS` in `m/index.html`) and the Parties list (`GAMES` in `party.js`), but its files, saved data and keybinds still work when the folder is opened directly. Don't put it back on any list unless Arjun asks.
-- **Off the puzzle lists since 10 Dec 2026** (folder kept). It still works when opened directly; don't put it back on the Daily Puzzles page or the phone page unless Arjun asks.
-
 ## What it is
 
-Forkful (Back Room, a daily puzzle; off the puzzle lists since 10 Dec 2026 and archived, folder kept), chess puzzles: one daily puzzle, the same for everyone, plus Practice. The other side's move plays itself, then the player finds the best move and keeps going; the replies play themselves. The goal is shown (Mate in N, or Win material). Moves: click or tap a piece then a square, or drag it (mouse and touch, pointer events), with legal squares dotted; a promotion asks for the piece. The board turns round when the solver is Black. A wrong move slides, flashes red and is taken back (try again); **Hint** marks the piece, a second press marks the move; **Show solution** plays the rest of the line (a daily shown this way counts as not solved). Any move that gives checkmate is accepted, as well as the listed move.
+Forkful (Back Room, a daily puzzle on the Daily Puzzles page, under Logic; archived on 10 Dec 2026 and brought back on 15 Dec 2026 with a cleaner look), chess puzzles: one daily puzzle, the same for everyone, plus Practice. The other side's move plays itself, then the player finds the best move and keeps going; the replies play themselves. The goal is shown (Mate in N, or Win material). Moves: click or tap a piece then a square, or drag it (mouse and touch, pointer events), with legal squares dotted; a promotion asks for the piece. The board turns round when the solver is Black. A wrong move slides, flashes red and slides back (a piece it took fades back in; try again); a right move lands with a short green glow; **Hint** marks the piece, a second press marks the move; **Show solution** plays the rest of the line (a daily shown this way counts as not solved).
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/forkful/`: `check.js`, `chess.js`, `es.js`, `index.html`, `make.js`, `preview.jpg`, `puzzles.js`, `verify.js`
+- Folder: `e63334287a3deaa3/forkful/`: `check.js`, `chess.js`, `es.js`, `index.html`, `make.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `puzzles.js`, `verify.js`
 - Docs: the bullet for `e63334287a3deaa3/forkful/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/forkful.jpg`.
 
 ## What it uses (detected from the code)
 
