@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Two new looks: Doomsday and Dune Sea": "Dos estilos nuevos: Doomsday y Dune Sea",
+    "Make your choice": "Elige tu bando",
+    "Doomsday": "Doomsday",
+    "Dune Sea": "Dune Sea",
+    "Pick Doomsday for a storm-lit green citadel, or Dune Sea for drifting sand and a sandworm rising from the dunes.": "Elige Doomsday para una ciudadela verde bajo la tormenta, o Dune Sea para arena que vuela y un gusano de arena que sale de las dunas.",
+    "Your buttons turn green or brown to match, and a countdown next to the title ticks down to release night.": "Tus botones se vuelven verdes o marrones a juego, y una cuenta atrás junto al título marca los días hasta la noche del estreno.",
+    "Doomsday cards glow green, and Dune Sea leaves a layer of sand on every card.": "En Doomsday las tarjetas brillan en verde, y Dune Sea deja una capa de arena en cada tarjeta.",
+    "Change your pick or go back to Basic any time with 🎨 at the bottom of the page. Both looks run until Sunday night.": "Cambia de elección o vuelve a Básico cuando quieras con 🎨 al final de la página. Los dos estilos duran hasta el domingo por la noche.",
     "Puffer Party: a new picture on its card": "Puffer Party: una imagen nueva en su tarjeta",
     "Puffer Party": "Puffer Party",
     "Puffer Party's card now shows its new Deepword pixel look: the big pixel pufferfish, the pixel fish around it and a Sea creatures round.": "La tarjeta de Puffer Party ahora muestra su nuevo estilo pixelado de Deepword: el gran pez globo pixelado, los peces pixelados a su alrededor y una ronda de Criaturas marinas.",

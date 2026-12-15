@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.84', title: 'Two new looks: Doomsday and Dune Sea', kind: 'feature',
+     cover: 'Make your choice', img: 'looks.jpg', tags: ['Doomsday', 'Dune Sea'], theme: true, items: [
+      'Pick Doomsday for a storm-lit green citadel, or Dune Sea for drifting sand and a sandworm rising from the dunes.',
+      'Your buttons turn green or brown to match, and a countdown next to the title ticks down to release night.',
+      'Doomsday cards glow green, and Dune Sea leaves a layer of sand on every card.',
+      'Change your pick or go back to Basic any time with 🎨 at the bottom of the page. Both looks run until Sunday night.']},
     {date: '2026-12-14', version: '2.83.3', title: 'Puffer Party: a new picture on its card', kind: 'fix',
      img: 'm/thumbs/puffer-party.jpg', tags: ['Puffer Party'], items: [
       'Puffer Party\'s card now shows its new Deepword pixel look: the big pixel pufferfish, the pixel fish around it and a Sea creatures round.']},
