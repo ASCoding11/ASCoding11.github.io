@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: two new courses and a new look": "Golf Tour: dos campos nuevos y un aspecto nuevo",
+    "Two new courses": "Dos campos nuevos",
+    "Golf Tour": "Golf Tour",
+    "Gullcrest Bluffs: 18 holes along the top of the sea cliffs, with wind-bent cypress, the ocean in play and a lodge on the headland.": "Gullcrest Bluffs: 18 hoyos por lo alto de los acantilados, con cipreses doblados por el viento, el océano en juego y un hotel en el cabo.",
+    "Peachwood Glen: 18 holes between towering pines, with azaleas and dogwood in bloom, white sand and still ponds.": "Peachwood Glen: 18 hoyos entre pinos altísimos, con azaleas y cornejos en flor, arena blanca y estanques en calma.",
+    "Every tree, bush and cactus is rebuilt with real leaves, needles and flowers.": "Cada árbol, arbusto y cactus está rehecho con hojas, agujas y flores de verdad.",
+    "Redrock Canyon gets a sunset sky with pink clouds, sagebrush, ocotillo, prickly pear and palo verde.": "Redrock Canyon estrena un cielo de atardecer con nubes rosas, artemisa, ocotillo, nopal y palo verde.",
+    "A new golfer with a full swing: knees, hips, shoulders and wrists all turn.": "Un golfista nuevo con un swing completo: giran las rodillas, la cadera, los hombros y las muñecas.",
     "Boostball: two new goal explosions for the Captains": "Boostball: dos nuevas explosiones de gol para los Capitanes",
     "Boostball": "Boostball",
     "The site's two owners now have their own goal explosions: Sandworm, where a sandstorm rolls in and a giant sandworm bursts out of the pitch to swallow the ball, and Doomfire, with burning runes, lightning and a blast of red fire.": "Los dos dueños del sitio ahora tienen sus propias explosiones de gol: Sandworm, donde llega una tormenta de arena y un gusano de arena gigante sale de la cancha para tragarse la pelota, y Doomfire, con runas ardientes, rayos y una explosión de fuego rojo.",

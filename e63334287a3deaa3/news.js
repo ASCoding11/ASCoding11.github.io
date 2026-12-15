@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.98', title: 'Golf Tour: two new courses and a new look', kind: 'feature',
+     cover: 'Two new courses', tags: ['Golf Tour'], items: [
+      'Gullcrest Bluffs: 18 holes along the top of the sea cliffs, with wind-bent cypress, the ocean in play and a lodge on the headland.',
+      'Peachwood Glen: 18 holes between towering pines, with azaleas and dogwood in bloom, white sand and still ponds.',
+      'Every tree, bush and cactus is rebuilt with real leaves, needles and flowers.',
+      'Redrock Canyon gets a sunset sky with pink clouds, sagebrush, ocotillo, prickly pear and palo verde.',
+      'A new golfer with a full swing: knees, hips, shoulders and wrists all turn.']},
     {date: '2026-12-15', version: '2.97.1', title: 'Boostball: two new goal explosions for the Captains', kind: 'fix',
      tags: ['Boostball'], items: [
       'The site\'s two owners now have their own goal explosions: Sandworm, where a sandstorm rolls in and a giant sandworm bursts out of the pitch to swallow the ball, and Doomfire, with burning runes, lightning and a blast of red fire.',
