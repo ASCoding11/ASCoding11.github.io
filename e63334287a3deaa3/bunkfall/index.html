@@ -319,7 +319,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
       <div><b>Your bed is your life</b>While your team's bed stands, you wake up on your island 5 seconds after falling or being knocked out. Once it's broken, the next knockout is final.</div>
       <div><b>Collect and shop</b>Stand on the forge at the back of your island to collect copper and silver. Moonstone grows on the middle islands. Spend it all at your team's stall.</div>
       <div><b>Bridge across</b>Blocks go on the face you're looking at. Sneak to the edge (you won't fall off while sneaking), look down at the side of the block under you and place, then step back and repeat. Or just look down past your feet and hold Place.</div>
-      <div><b>Last team standing</b>Break the other beds and knock everyone into the clouds. Hit while falling for a critical hit, and sprint into a hit to knock harder. At 9:00 the morning bell rings and every bed is gone.</div>
+      <div><b>Last team standing</b>Break the other beds and knock everyone into the clouds. Hit while falling for a critical hit, and sprint into a hit to knock harder. At 9:00 the morning bell rings and every bed is gone; at sunrise (12:00) the team with the most sleepers left wins.</div>
       <div style="grid-column:1/-1"><b>Right tool, right block</b>Shears snip felt, an axe chops planks and a pick cracks clay bricks and basalt. Hold the tool to use it. Islands themselves can't be broken.</div>
     </div>
     <div class="how">
@@ -947,7 +947,7 @@ const EYE = 1.55, EYE_SNEAK = 1.27, REACH = 4.5, HIT_REACH = 3.3, COYOTE = 0.08,
 const ACC_GROUND = 46, ACC_AIR = 15, DRAG_AIR = 2.5, VOID_Y = 2, FALL_SAFE = 3.5;
 // combat: a hit while falling is a critical hit (CRIT x damage); a sprinting hit knocks harder (KB_SPRINT) and ends the
 // sprint; after a sword hit a player can't be hit again for HURT_S
-const KB = 6.2, KBY = 4.6, KB_SPRINT = 1.4, CRIT = 1.5, HURT_S = 0.45, ATK_CD = 0.42, RESPAWN_MS = 5000, BELL_S = 540;
+const KB = 6.2, KBY = 4.6, KB_SPRINT = 1.4, CRIT = 1.5, HURT_S = 0.45, ATK_CD = 0.42, RESPAWN_MS = 5000, BELL_S = 540, SUN_S = 720;
 const ITEMS = ['blade', 'felt', 'plank', 'brick', 'basalt', 'pick', 'ember', 'seed', 'bun', 'axe', 'shears'];   // index is sent as 'it': only add at the end
 const BLOCK_OF = { felt: -1, plank: B.PLANK, brick: B.BRICK, basalt: B.BASALT };
 const BLADE_D = [2.5, 4, 5.5, 7.5], ARMOR_R = [0, 0.2, 0.36, 0.5];
@@ -984,7 +984,7 @@ const SHOP = [
 // ------------------------------------------------------------------ state
 const G = {
   mode: 'menu', solo: true, host: true, R: null, beds: [1, 1, 1, 1], up: [{}, {}, {}, {}], third: false, paused: false,
-  bellRung: false, overShown: false, startShown: false, spect: { x: 56, y: 34, z: 20, yaw: 0, pitch: -0.5 }
+  bellRung: false, sunWarned: false, overShown: false, startShown: false, spect: { x: 56, y: 34, z: 20, yaw: 0, pitch: -0.5 }
 };
 const ents = new Map();
 let me = null;
@@ -1441,6 +1441,7 @@ function nearestFoe(e, r, around) {
   let best = null, bd = r; const c = around || e.pos;
   for (const o of ents.values()) {
     if (o.team === e.team || !o.alive || o.out || o.shield > gms()) continue;
+    if (e.ai && e.ai.ign === o.id && e.ai.ignUntil > matchSec()) continue;   // one it couldn't reach a moment ago
     const d = Math.hypot(o.pos.x - c.x, o.pos.z - c.z);
     if (d < bd && Math.abs(o.pos.y - e.pos.y) < 5) { bd = d; best = o; }
   }
@@ -1483,6 +1484,16 @@ function planPath(e, tgt) {
   else pts.push({ x: (A.cx + Bt.cx) / 2 + 0.5, z: (A.cz + Bt.cz) / 2 + 0.5, island: 1 });
   const bc = bedCentre(tgt); pts.push({ x: bc.x - Bt.ox * 2.2, z: bc.z - Bt.oz * 2.2, bed: tgt });
   return pts;
+}
+function huntTarget(e) {
+  let best = null, bd = 1e9;
+  for (const o of ents.values()) {
+    if (o.team === e.team || !o.alive || o.out) continue;
+    if (e.ai.ign === o.id && e.ai.ignUntil > matchSec()) continue;
+    const d = Math.hypot(o.pos.x - e.pos.x, o.pos.z - e.pos.z) + Math.abs(o.pos.y - e.pos.y) * 3;
+    if (d < bd) { bd = d; best = o; }
+  }
+  return best;
 }
 function pickRaidTarget(e) {
   const alive = G.R.act.filter(t => t !== e.team && (G.beds[t] || [...ents.values()].some(o => o.team === t && !o.out)));
@@ -1557,12 +1568,15 @@ function botThink(e, dt) {
       if (!groundUnder(Math.floor(e.pos.x + mx), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z + mz), 4)) { mx = fx * 0.3; mz = fz * 0.3; }
       return { mx, mz, jump: Math.random() < dt * 0.6 };
     }
-    const r = steer(e, foe.pos, dt, true);
+    const s0 = ai.stuck || 0, r = steer(e, foe.pos, dt, true);
+    // across a gap with nothing to bridge it: give up on this one for a while instead of staring at it forever
+    ai.chaseStuck = (ai.stuck || 0) > s0 ? (ai.chaseStuck || 0) + dt : Math.max(0, (ai.chaseStuck || 0) - dt);
+    if (ai.chaseStuck > 2) { ai.ign = foe.id; ai.ignUntil = ms + 10; ai.foe = null; ai.chaseStuck = 0; ai.stuck = 0; if (ai.state === 'hunt' || botBlocks(e) <= 0) ai.state = 'home'; }
     r.run = d > 3.5 && e.onGround && groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z), 3);
     return r;
   }
   // remember the way back across the bridges
-  if (e.onGround && (ai.state === 'rush' || ai.state === 'raid')) {
+  if (e.onGround && (ai.state === 'rush' || ai.state === 'raid' || ai.state === 'hunt')) {
     ai.trail = ai.trail || [];
     const lt = ai.trail[ai.trail.length - 1];
     const cx = Math.floor(e.pos.x) + 0.5, cz = Math.floor(e.pos.z) + 0.5;
@@ -1598,7 +1612,7 @@ function botThink(e, dt) {
         botShop(e);
         const covered = bedCovered(e.team);
         if (G.beds[e.team] && !covered && botBlocks(e) >= 8 && (ai.role === 'guard' || ms < 120)) ai.state = 'cover';
-        else if (ai.role === 'guard') ai.state = 'guard';
+        else if (ai.role === 'guard' && G.beds[e.team]) ai.state = 'guard';
         else if (ms > D.rushAt * ai.lazy && botBlocks(e) >= 20) { ai.state = 'rush'; ai.path = null; }
         else ai.state = 'gather';
         ai.until = ms + rnd(14, 26);
@@ -1618,13 +1632,19 @@ function botThink(e, dt) {
       const bc = bedCentre(e.team); return goTo({ x: bc.x - T.ox * 2.5 + Math.sin(ms * 0.3) * 1.5, z: bc.z - T.oz * 2.5 + Math.cos(ms * 0.3) * 1.5 }, false);
     }
     case 'rush': {
-      if (!ai.path) { ai.tgt = pickRaidTarget(e); if (ai.tgt < 0) { ai.state = 'guard'; break; } ai.path = planPath(e, ai.tgt); ai.wp = 0; ai.stuck = 0; }
+      if (!ai.path) { ai.tgt = pickRaidTarget(e); if (ai.tgt < 0) { ai.state = 'guard'; break; } if (!G.beds[ai.tgt]) { ai.state = 'hunt'; ai.stuck = 0; break; } ai.path = planPath(e, ai.tgt); ai.wp = 0; ai.stuck = 0; }
       if (botBlocks(e) <= 0 && !groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z), 2)) { /* on a bridge with nothing left: carry on */ }
       if ((ai.stuck || 0) > 4) { ai.stuck = 0; ai.state = 'home'; ai.path = null; break; }
       const wp = ai.path[ai.wp];
       if (!wp) { ai.state = 'raid'; break; }
       if (Math.hypot(wp.x - e.pos.x, wp.z - e.pos.z) < (wp.island ? 2.5 : 1.2)) { ai.wp++; break; }
       return goTo(wp, true);
+    }
+    case 'hunt': { // no beds left to break: go after the nearest sleeper still in, wherever they are
+      const f = huntTarget(e);
+      if (!f) { ai.state = 'guard'; ai.until = ms + 6; break; }
+      if ((ai.stuck || 0) > 4) { ai.stuck = 0; ai.state = 'home'; break; }
+      return goTo(f.pos, true);
     }
     case 'raid': {
       const t = ai.tgt;
@@ -1685,7 +1705,7 @@ function doBreak(e, x, y, z) {
 // ------------------------------------------------------------------ rounds
 function clearEnts() { for (const e of ents.values()) e.dispose(); ents.clear(); me = null; }
 function startRound(R) {
-  G.R = R; G.mode = 'play'; G.beds = [0, 0, 0, 0]; G.up = [{}, {}, {}, {}]; G.bellRung = false; G.overShown = false; G.startShown = false; G.paused = false;
+  G.R = R; G.mode = 'play'; G.beds = [0, 0, 0, 0]; G.up = [{}, {}, {}, {}]; G.bellRung = false; G.sunWarned = false; G.overShown = false; G.startShown = false; G.paused = false;
   R.act.forEach(t => { G.beds[t] = 1; });
   buildWorld(); buildDecor(); placeBeds(); rebuildDirty(true);
   TEAMS.forEach((_, t) => { bedMeshes[t].visible = !!G.beds[t]; });
@@ -1740,6 +1760,12 @@ function hostTick() {
     bellFx();
   }
   if (ms < 2) return;
+  if (ms >= SUN_S) {
+    const w = sunriseWinner();
+    if (G.solo) endRound(w, null, 'sun');
+    else Net.setRound(Object.assign({}, G.R, { ph: 'over', w, why: 'sun', sc: scoreList() }));
+    return;
+  }
   const alive = G.R.act.filter(teamAlive);
   const myOut = G.solo && me && !teamAlive(me.team);
   if (alive.length <= 1 || myOut) {
@@ -1748,20 +1774,34 @@ function hostTick() {
     else Net.setRound(Object.assign({}, G.R, { ph: 'over', w, sc: scoreList() }));
   }
 }
-function bellFx() { banner('The morning bell rings', 'Every bed is gone. Last team standing wins.'); sfx('bell'); }
+// sunrise: the team with the most sleepers still in wins; ties go to knockouts, then to nobody
+function sunriseWinner() {
+  const rank = G.R.act.filter(teamAlive).map(t => {
+    const mem = [...ents.values()].filter(e => e.team === t);
+    return { t, up: mem.filter(e => !e.out).length, ko: mem.reduce((n, e) => n + e.kills + e.finals * 2 + e.bedsBroken * 3, 0) };
+  }).sort((a, b) => b.up - a.up || b.ko - a.ko);
+  if (!rank.length) return -1;
+  if (rank[1] && rank[1].up === rank[0].up && rank[1].ko === rank[0].ko) return -1;
+  return rank[0].t;
+}
+function bellFx() { banner('The morning bell rings', 'Every bed is gone. Sunrise at 12:00: most sleepers left wins.'); sfx('bell'); }
 function scoreList() { return [...ents.values()].map(e => [e.name, e.team, e.kills, e.finals, e.bedsBroken]); }
-function endRound(w, sc) {
+function endRound(w, sc, why) {
   if (G.overShown) return; G.overShown = true;
   G.mode = 'over'; releasePointer();
   const won = me && w === me.team;
   if (won) { stat('add', 'wins'); sfx('win'); }
   $('oTitle').textContent = won ? 'Your team wins!' : w >= 0 ? TEAMS[w].name + ' wins' : me ? 'Knocked out' : 'Match over';
-  $('oSub').textContent = won ? 'Last bed standing. Sweet dreams.' : w >= 0 ? (me ? 'Your team was knocked out. Next time, cover that bed.' : '') : 'No team was left standing.';
+  const sun = why === 'sun';
+  $('oSub').textContent = sun
+    ? (won ? 'Most sleepers standing at sunrise.' : w >= 0 ? (me ? 'Sunrise came and ' + TEAMS[w].name + ' had more sleepers left.' : 'Most sleepers standing at sunrise.') : 'Sunrise, and nobody came out ahead. A draw.')
+    : won ? 'Last bed standing. Sweet dreams.' : w === -2 || (w >= 0 && me) ? 'Your team was knocked out. Next time, cover that bed.' : w >= 0 ? '' : 'No team was left standing.';
+  if (sun && w < 0) $('oTitle').textContent = 'Draw at sunrise';
   const rows = (sc || scoreList()).slice().sort((a, b) => (b[1] === w) - (a[1] === w) || b[2] + b[3] * 2 + b[4] * 3 - (a[2] + a[3] * 2 + a[4] * 3));
   $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2]} KO · ${r[3]} final · ${r[4]} bed${r[4] === 1 ? '' : 's'}</em></div>`).join('');
   $('bAgain').textContent = G.solo ? 'Play again' : G.host ? 'Back to lobby' : 'Back to lobby';
   $('hud').hidden = true;
-  setTimeout(() => showScreen('sOver'), 900);
+  setTimeout(() => { $('dead').hidden = true; $('banner').hidden = true; showScreen('sOver'); }, 900);
 }
 
 // ------------------------------------------------------------------ online rooms (Firebase compat API; the relay when configured)
@@ -1915,7 +1955,7 @@ function onRound(v) {
       startRound({ id: String(v.id), ph: 'play', st: +v.st || Net.now(), size: v.size | 0 || 1, diff: clamp(v.diff | 0, 0, 2), as: v.as, bots: Array.isArray(v.bots) ? v.bots : [], act: v.act.map(Number) });
     }
   } else if (v.ph === 'over') {
-    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(v.w | 0 === v.w ? v.w : -1, Array.isArray(v.sc) ? v.sc : null);
+    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(v.w | 0 === v.w ? v.w : -1, Array.isArray(v.sc) ? v.sc : null, v.why);
   }
 }
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -2185,10 +2225,12 @@ function banner(h, p) {
   const b = $('banner'); b.innerHTML = `<h2>${esc(h)}</h2>${p ? `<p>${esc(p)}</p>` : ''}`; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); b.hidden = false;
   clearTimeout(bannerT); bannerT = setTimeout(() => { b.hidden = true; }, 2600);
 }
+const fmtS = s => { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
 function updBeds() {
   if (!G.R) return;
   const ms = Math.max(0, matchSec()), left = BELL_S - ms;
-  const clock = left > 0 ? `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Bell ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}</small>` : `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>No beds</small>`;
+  const clock = left > 0 ? `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Bell ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}</small>` : `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Sunrise ${fmtS(SUN_S - ms)}</small>`;
+  if (!G.sunWarned && ms >= SUN_S - 60 && ms < SUN_S - 50 && G.mode === 'play') { G.sunWarned = true; banner('Sunrise in 1 minute', 'Most sleepers still standing wins.'); sfx('alarm'); }
   let h = `<div class="clock tnum">${clock}</div>`;
   for (const t of G.R.act) {
     const mem = [...ents.values()].filter(e => e.team === t), up = mem.filter(e => !e.out).length;
