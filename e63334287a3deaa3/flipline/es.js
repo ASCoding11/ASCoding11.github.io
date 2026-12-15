@@ -5,6 +5,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Flip Rider game view': 'Vista del juego Flip Rider', 'Distance': 'Distancia', 'Score': 'Puntos', 'Time': 'Tiempo', 'Flips': 'Giros', 'Pause': 'Pausa',
   'combo': 'combo', 'Best': 'Récord', 'best': 'récord', 'Hold {k} to ride': 'Mantén {k} para avanzar', 'Touch and hold to ride': 'Toca y mantén para avanzar',
   'Replay: slow motion': 'Repetición: cámara lenta',
+  'Inspired by Lucas Goldberg': 'Inspirado por Lucas Goldberg',
   // arrow-key flips and gravity (November 2026)
   'Touch and hold to ride. ◀ ▶ flip': 'Toca y mantén para avanzar. ◀ ▶ para girar', 'Hold {k} to ride. {b} {f} to flip': 'Mantén {k} para avanzar. {b} {f} para girar',
   'Hold to ride. Flip with ← →. Land it clean.': 'Mantén para avanzar. Gira con ← →. Aterriza limpio.', 'Front flip!': '¡Mortal adelante!',
