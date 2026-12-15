@@ -1125,9 +1125,7 @@
       // a net that has just filled says so once
       s.full = s.full || 0;
       for (var k = 0; k < NETS.length; k++) { var f = netFill(k, st) >= 1, bit = 1 << k; if (f && !(s.full & bit)) { s.full |= bit; if (ctx.isOpen(NETS[k].area) && ctx.area === NETS[k].area) { ctx.say(ctx.T('{net} is full: empty it at its posts', { net: ctx.T(NETS[k].name) }), 9); ctx.Audio.full(); } } else if (!f && (s.full & bit)) s.full &= ~bit; }
-      // never stuck: with every open area clear and the next gate out of reach, the keeper opens it
-      valveT += dt; if (valveT > 2) { valveT = 0; var A = WR.AREAS, all = true, i; for (i = 0; i < A.length; i++) if (ctx.isOpen(i) && !st.done[i]) all = false;
-        if (all) for (i = 0; i < A.length; i++) if (!ctx.isOpen(i)) { if (A[i].cost > st.acorns) { ctx.open(i); ctx.say(ctx.T('The keeper has left the gate to {a} open for you', { a: ctx.T(A[i].name) }), 10); } break; } }
+      // never stuck: the keeper's rule (every open area clear, the next gate out of reach) is in game.js, for every story
     },
     animate: function (dt, ctx) {
       var st = ctx.state, s = st.story, k;

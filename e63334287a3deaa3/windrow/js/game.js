@@ -693,6 +693,26 @@
   }
   document.addEventListener('backroom:lang', function () { world.refreshSigns(openView()); hudStatic(); titleText(); renderJournal(); introLine(); slotLabels(); widgetHtml = null; if (ov[ov.length - 1] === 'stories') renderStories(); hudT = 0; });
 
+  /* Never stuck, in every story: once every open garden is 100% clear there is nothing left to earn, so if no locked
+     garden that may be opened (its `need` met) is affordable, the cheapest of them opens by itself. Spending acorns in
+     the shed can otherwise leave a player a few acorns short with nothing left to sweep. Checked every 2 s, so a save
+     that is already stuck is let through a moment after it loads. Captains' open gates (capOpen) skip it. */
+  var keepT = 0;
+  function keeper(dt) {
+    keepT += dt; if (keepT < 2) return; keepT = 0;
+    if (capOpen) return;
+    var i, best = -1;
+    for (i = 0; i < A.length; i++) if (state.unlocked[i] && !state.done[i]) return;
+    for (i = 0; i < A.length; i++) {
+      var a = A[i]; if (state.unlocked[i] || (a.need && leaves.share(a.need[0]) < a.need[1])) continue;
+      if ((a.cost || 0) <= state.acorns) return;   // one can be bought: the player chooses
+      if (best < 0 || a.cost < A[best].cost) best = i;
+    }
+    if (best < 0) return;
+    openFree(best, true);
+    say(T('The gate to {a} has been left open for you', { a: T(A[best].name) }), 10);
+  }
+
   /* ---------- the frame ---------- */
   var last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
   var autoDrive = false;
@@ -701,6 +721,7 @@
     movePlayer(dt); useTools(dt);
     if (state.rewards.magnet && PULLS.length) { magT += dt; var n = PULLS.length, ch = PULLS[frameN % n]; if (Math.abs(ch.x - p.x) < 30 && Math.abs(ch.z - p.z) < 30) leaves.pull(ch.x, ch.z, 2.6, 5, dt * n); }
     if (PLAN.tick) PLAN.tick(dt, ctx);
+    keeper(dt);
     holdPrompt(dt);
     leaves.step(dt, bagPos); fx.step(dt); updateFinder(dt); hud(dt);
     world.gates.forEach(function (G) { if (G.open !== G.target) { G.open += Math.sign(G.target - G.open) * dt * 0.9; if (Math.abs(G.open - G.target) < 0.02) G.open = G.target; world.sun.shadow.needsUpdate = true; } G.leaves.forEach(function (lf) { lf.piv.rotation.y = lf.side * G.open * 1.75; }); });

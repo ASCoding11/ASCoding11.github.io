@@ -81,6 +81,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Bought the rake: hold to drag leaves into a pile': 'Compraste el rastrillo: mantén pulsado para juntar las hojas en un montón',
   'Bought the blower: hold to push leaves away': 'Compraste la sopladora: mantén pulsado para empujar las hojas',
   'The gate is open: the next garden is waiting': 'El portón está abierto: el siguiente jardín te espera',
+  'The gate to {a} has been left open for you': 'Te dejaron abierto el portón de {a}',
   'Leaves that reach a yellow grate are paid at once': 'Las hojas que llegan a una rejilla amarilla se pagan al instante',
   'Clear every leaf in the yard and this gate opens': 'Limpia todas las hojas de este jardín y el portón se abre',
   '{m} to walk, mouse to look, hold the left button to work, {j} to jump. {a} to switch tools, {e} at a bin or gate, {t} for the shed and map, {f} for the leaf finder.': '{m} para caminar, mouse para mirar, mantén el botón izquierdo para trabajar y {j} para saltar. {a} para cambiar de herramienta, {e} en una compostera o portón, {t} para el cobertizo y el mapa y {f} para el buscador de hojas.',

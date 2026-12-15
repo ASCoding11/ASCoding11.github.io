@@ -38,8 +38,9 @@ stand still · 7 Ground types and moving water · 8 The light (look) and changin
 **Plain stories.** A story with no mechanics of its own (only areas, walls, props, bins, chutes and scenery) can be
 written as `WR.PLANS.<id> = WR.storyKit.plan({ ... })` (`js/story-kit.js`): it adds the rake start, `wallList` (a list
 of `['x', z, from, to, [gaps], height]` / `['z', x, ...]`, height `'low'` or a number), `ring` (trees and hills beyond
-the walls) and a `tick` that opens the next gate when every open area is clear and the gate costs more than the player
-has. `js/story-farm.js` is the shortest example. `js/story-weekly.js` (Weekly Garden) builds its whole plan from the
+the walls). No story can soft-lock: in every story `game.js` (`keeper`) opens the cheapest gate that may be opened,
+free, when every open area is 100% clear and no such gate is affordable (checked every 2 s, so stuck saves recover on
+load); stories need no rule of their own for that. `js/story-farm.js` is the shortest example. `js/story-weekly.js` (Weekly Garden) builds its whole plan from the
 week's number at load time, so its layout changes every Monday (00:00 UTC) with no hand-made level.
 
 ## 2. Loading and choosing a story
