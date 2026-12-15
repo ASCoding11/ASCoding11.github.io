@@ -644,12 +644,34 @@
     });
     // only the outermost of nested cards
     found=found.filter(function(e){for(var p=e.parentElement;p;p=p.parentElement)if(found.indexOf(p)>=0)return false;return true});
-    cards.forEach(function(c){if(found.indexOf(c)<0)c.removeAttribute('data-lk-card')});
-    found.forEach(function(c){c.setAttribute('data-lk-card','')});cards=found;
+    cards.forEach(function(c){if(found.indexOf(c)<0){c.removeAttribute('data-lk-card');c.removeAttribute('data-lk-rel');c.removeAttribute('data-lk-thin')}});
+    found.forEach(function(c){c.setAttribute('data-lk-card','');c.toggleAttribute('data-lk-thin',c.getBoundingClientRect().height<130);if(look==='dune'&&!c.hasAttribute('data-lk-rel')&&getComputedStyle(c).position==='static')c.setAttribute('data-lk-rel','')});cards=found;
   }
   var CARD_CSS='html[data-look="doom"] [data-lk-card]{box-shadow:0 0 0 1px rgba(61,255,134,.28),0 0 22px -2px rgba(61,255,134,.32),0 0 60px -18px rgba(61,255,134,.5)!important;transition:box-shadow .3s}'+
     '@media (hover:hover){html[data-look="doom"] [data-lk-card]:hover{box-shadow:0 0 0 1px rgba(61,255,134,.6),0 0 28px 0 rgba(61,255,134,.45),0 0 80px -14px rgba(61,255,134,.65)!important}}'+
     'html[data-look="dune"] [data-lk-card]{box-shadow:0 0 0 1px rgba(176,116,64,.3),0 16px 30px -22px rgba(90,40,10,.75)!important}';
+  // Dust on the cards, like sand on a window (Dune Sea): an ::after over each card with a tile of fine specks all
+  // over, a band of thicker specks settled along the bottom edge and a faint sandy tint there. The tiles are drawn
+  // once into small images. The card gets position:relative (data-lk-rel) if it had none, so the layer covers it.
+  function dustTile(w,h,n,bottom,night){
+    var k=2,c=document.createElement('canvas');c.width=w*k;c.height=h*k;var g=c.getContext('2d');g.scale(k,k);
+    var dark=night?[[120,84,52]]:[[128,82,40],[150,100,52]],pale=night?[[236,206,160],[214,176,128]]:[[246,226,190],[226,190,140]];
+    for(var i=0;i<n;i++){
+      var r=Math.random(),y=bottom?h*(1-Math.pow(Math.random(),2.4)):Math.random()*h,x=Math.random()*w;
+      var col=(night?r<.75:r<.55)?pale[(Math.random()*pale.length)|0]:dark[(Math.random()*dark.length)|0];
+      var sz=(bottom?.5+1.6*(y/h):.4+Math.random()*1.1)*(Math.random()<.06?1.8:1),a=(night?.16:.22)+Math.random()*(bottom?.45:.3);
+      g.fillStyle='rgba('+col.join(',')+','+a.toFixed(2)+')';g.beginPath();g.arc(x,y,sz/2,0,6.2832);g.fill();
+      if(Math.random()<.12){g.beginPath();g.arc(x+1+Math.random()*2,y+Math.random()*2-1,sz*.35,0,6.2832);g.fill()}
+    }
+    return c.toDataURL('image/png');
+  }
+  function dustCSS(night){
+    var a=dustTile(200,200,night?440:520,false,night),b=dustTile(200,64,night?520:620,true,night),t=night?'214,170,118':'176,120,62';
+    return 'html[data-look="dune"] [data-lk-rel]{position:relative}'+
+      'html[data-look="dune"] [data-lk-card]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;'+
+      'background:url('+b+') repeat-x left bottom/200px 64px,linear-gradient(to top,rgba('+t+',.22),rgba('+t+',.04) 30%,rgba('+t+',.04)),url('+a+') repeat 0 0/200px 200px}'+
+      'html[data-look="dune"] [data-lk-card][data-lk-thin]::after{background:url('+a+') repeat 0 0/200px 200px;opacity:.6}';
+  }
   // Sand on the cards: a low drift along part of each top edge, a little heap at a bottom corner, and grains that
   // blow along the top, spill off the corner and trickle down the side. Drawn on the moving canvas under the page,
   // so only what is outside each card shows. Grains are kept in each card's own coordinates, so they scroll with it.
@@ -722,7 +744,7 @@
     if(bgC){bgC.remove();bgC=null}if(fxC){fxC.remove();fxC=null}scene=null;W=H=0;
     if(styleEl){styleEl.remove();styleEl=null}
     root.removeAttribute('data-look');root.classList.remove('lk-night');restoreTheme();if(cd){cd.remove();cd=null}
-    cards.forEach(function(c){c.removeAttribute('data-lk-card')});cards=[];
+    cards.forEach(function(c){c.removeAttribute('data-lk-card');c.removeAttribute('data-lk-rel');c.removeAttribute('data-lk-thin')});cards=[];
   }
   function startPage(){
     stopPage();look=chosen();updateButton();
@@ -731,7 +753,7 @@
     if(look==='doom'){forcedDark=true;root.setAttribute('data-theme','dark')}
     root.setAttribute('data-look',look);
     styleEl=document.createElement('style');styleEl.id='look-style';
-    styleEl.textContent='html:root:root{'+(look==='doom'?PAL.doom:light?PAL.duneDay:PAL.duneNight)+'}body{isolation:isolate}'+BTN+EXTRA[look]+CD_CSS+CARD_CSS+
+    styleEl.textContent='html:root:root{'+(look==='doom'?PAL.doom:light?PAL.duneDay:PAL.duneNight)+'}body{isolation:isolate}'+BTN+EXTRA[look]+CD_CSS+CARD_CSS+(look==='dune'?dustCSS(!light):'')+
       '#look-fx,#look-bg{position:fixed;left:0;right:0;bottom:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}';
     document.head.appendChild(styleEl);
     bgC=document.createElement('canvas');bgC.id='look-bg';bgC.setAttribute('aria-hidden','true');
