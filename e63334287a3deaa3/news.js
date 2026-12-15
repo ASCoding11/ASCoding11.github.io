@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.86.1', title: 'WWII: Frontline: cars you can climb on, and shots that hit what you aim at', kind: 'fix',
+     tags: ['WWII: Frontline', 'Midnight Ops'], items: [
+      'Shots at a car, a lorry or a crate now hit the metal or wood itself, not an invisible wall around it.',
+      'Rounds that clear a bonnet, or go through a burnt-out car\'s empty windows, carry on through.',
+      'Jump up onto a staff car\'s body or a wrecked car\'s bonnet and fight from up there.',
+      'Huts, tents, walls and vehicles standing at an angle now stop you at their real edges.']},
     {date: '2026-12-15', version: '2.86', title: 'Pitchside: eleven-a-side soccer', kind: 'game',
      games: ['Pitchside'], img: 'm/thumbs/pitchside.jpg', tags: ['Pitchside', 'Soccer'], items: [
       'Pitchside is here: eleven-a-side soccer against the computer, filmed from the TV camera.',

@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "WWII: Frontline: cars you can climb on, and shots that hit what you aim at": "WWII: Frontline: coches a los que puedes subirte y disparos que dan donde apuntas",
+    "WWII: Frontline": "WWII: Frontline",
+    "Midnight Ops": "Midnight Ops",
+    "Shots at a car, a lorry or a crate now hit the metal or wood itself, not an invisible wall around it.": "Los disparos a un coche, un camión o una caja ahora dan en el metal o la madera, no en una pared invisible a su alrededor.",
+    "Rounds that clear a bonnet, or go through a burnt-out car's empty windows, carry on through.": "Las balas que pasan por encima de un capó, o por las ventanillas vacías de un coche quemado, siguen su camino.",
+    "Jump up onto a staff car's body or a wrecked car's bonnet and fight from up there.": "Salta sobre la carrocería de un coche de oficiales o el capó de un coche destrozado y lucha desde ahí arriba.",
+    "Huts, tents, walls and vehicles standing at an angle now stop you at their real edges.": "Las cabañas, tiendas, muros y vehículos colocados en ángulo ahora te detienen en sus bordes reales.",
     "Pitchside: eleven-a-side soccer": "Pitchside: fútbol once contra once",
     "Pitchside": "Pitchside",
     "Soccer": "Fútbol",
