@@ -117,6 +117,17 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.93', title: 'Smash Dudes: grabs and throws', kind: 'feature',
+     cover: 'New grab and throws', tags: ['Smash Dudes'], items: [
+      'Grab has its own button now (U, a touch button, or a gamepad\'s left trigger), and it goes straight through shields.',
+      'Every throw has its own move: shove them forward, swing them over your head, launch them up or slam them into the floor.',
+      'Pummel while you hold on, and mash to break free; a dial shows how long the hold has left.',
+      'Computer players now grab anyone who hides behind a shield.']},
+    {date: '2026-12-15', version: '2.92', title: 'Forkful: back on the lists, with a cleaner look', kind: 'feature',
+     cover: 'Back and cleaner', tags: ['Forkful', 'Daily puzzles', 'Chess'], items: [
+      'Forkful\'s daily chess puzzle is back on the Back Room page, the phone page and Daily Puzzles, and your old streak and practice rating carry on where they left off.',
+      'A cleaner board and panel: the goal in big letters, smoother moves, and a wrong move slides back instead of jumping.',
+      'When you finish, the result sits right under the goal: one square per move, your slips and your time, or your rating change in Practice.']},
     {date: '2026-12-15', version: '2.91', title: 'Poopdle is back, tidied up', kind: 'feature',
      cover: 'Back and cleaner', tags: ['Poopdle'], items: [
       'Poopdle, the daily word ladder to POOP, is back on the Back Room page, the phone page and Daily Puzzles.',

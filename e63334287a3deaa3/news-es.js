@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Smash Dudes: grabs and throws": "Smash Dudes: agarres y lanzamientos",
+    "New grab and throws": "Nuevo agarre y lanzamientos",
+    "Smash Dudes": "Smash Dudes",
+    "Grab has its own button now (U, a touch button, or a gamepad's left trigger), and it goes straight through shields.": "Agarrar ahora tiene su propio botón (U, un botón táctil o el gatillo izquierdo del mando), y atraviesa los escudos.",
+    "Every throw has its own move: shove them forward, swing them over your head, launch them up or slam them into the floor.": "Cada lanzamiento tiene su propio movimiento: empújalos hacia adelante, pásalos por encima de tu cabeza, lánzalos hacia arriba o estréllalos contra el suelo.",
+    "Pummel while you hold on, and mash to break free; a dial shows how long the hold has left.": "Golpea mientras lo tienes agarrado, y aprieta botones rápido para soltarte; un indicador muestra cuánto le queda al agarre.",
+    "Computer players now grab anyone who hides behind a shield.": "Las computadoras ahora agarran a cualquiera que se esconda detrás de un escudo.",
+    "Forkful: back on the lists, with a cleaner look": "Forkful: vuelve a las listas, con un estilo más limpio",
+    "Back and cleaner": "De vuelta y más limpio",
+    "Forkful": "Forkful",
+    "Daily puzzles": "Puzles diarios",
+    "Chess": "Ajedrez",
+    "Forkful's daily chess puzzle is back on the Back Room page, the phone page and Daily Puzzles, and your old streak and practice rating carry on where they left off.": "El problema de ajedrez diario de Forkful vuelve a The Back Room, a la página del celular y a Puzles diarios, y tu racha y tu puntuación de práctica siguen donde las dejaste.",
+    "A cleaner board and panel: the goal in big letters, smoother moves, and a wrong move slides back instead of jumping.": "Un tablero y un panel más limpios: el objetivo en letras grandes, jugadas más suaves, y una jugada equivocada vuelve deslizándose en lugar de saltar.",
+    "When you finish, the result sits right under the goal: one square per move, your slips and your time, or your rating change in Practice.": "Al terminar, el resultado aparece justo debajo del objetivo: un cuadrado por jugada, tus deslices y tu tiempo, o el cambio de tu puntuación en Práctica.",
     "Poopdle is back, tidied up": "Poopdle volvió, más ordenado",
     "Back and cleaner": "De vuelta y más limpio",
     "Poopdle": "Poopdle",
