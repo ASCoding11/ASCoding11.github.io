@@ -192,6 +192,107 @@ sudrophone
 kuhlohorn
 comb and paper
 musical leaf
+subcontrabass saxophone
+c melody saxophone
+alto flute
+wooden flute
+baroque flute|traverso
+pipe
+penny whistle
+bawu
+guan
+koudi
+paixiao
+danso
+taepyeongso
+sompoton
+venu
+mukhaveena
+murali
+frula
+dvojnice
+tilinca
+syrinx
+antara
+quenacho
+pinkillo
+moseno
+plains flute
+eagle bone whistle
+bone flute
+clay whistle
+pocket trumpet
+valve trombone
+contrabass trombone
+helicon
+fanfare trumpet
+herald trumpet
+aida trumpet
+alto clarinet
+clarinette d amour
+oboe da caccia
+rauschpfeife
+gemshorn
+sordun
+kortholt
+bassanelli
+douçaine
+biniou
+scottish smallpipes|smallpipes
+galician gaita|gaita gallega
+duda
+tsampouna
+biniou kozh
+cornemuse
+sackpipa
+torupill
+dudka
+mezwed
+shuvyr
+mey
+tenor recorder
+great bass recorder
+contrabass recorder
+sopranino recorder
+garklein recorder
+diatonic harmonica|blues harp
+tremolo harmonica
+octave harmonica
+bass harmonica
+chord harmonica
+pitch pipe
+police whistle
+sports whistle
+referee whistle
+swanee whistle
+siren whistle
+transverse ocarina
+xun
+saxello
+saxonette
+xaphoon
+venova
+tubax
+tenoroon
+octavin
+clarineo
+lyricon
+akai ewi
+pianica
+accordina
+claviola
+hornpipe
+pibcorn
+zummara
+tutek
+kawala
+shabbaba
+sipsi
+pipiza
+cifteli
+yidaki
+tsiranapogh
+chromatic harmonica
 
 [drop]
 # You squeeze bellows on an accordion or concertina, and an organ is fed by bellows or a fan: nobody blows into them.

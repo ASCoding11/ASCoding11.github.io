@@ -148,6 +148,168 @@ clip clop
 photo op
 co op|co-op
 milksop
+antique shop
+art shop
+auto shop
+beauty shop
+betting shop
+bottle shop
+butcher shop
+candy shop
+card shop
+cheese shop
+chip shop
+chocolate shop
+cobbler shop
+corner shop
+craft shop
+curiosity shop
+dress shop
+duty free shop
+farm shop
+fish shop
+flower shop
+frame shop
+furniture shop
+gun shop
+hardware shop
+head shop
+hobby shop
+ice cream shop
+junk shop
+kebab shop
+key shop
+machine shop
+magic shop
+music shop
+news shop
+paint shop
+pastry shop
+photo shop
+pizza shop
+repair shop
+rum shop
+sandwich shop
+sew shop
+shoe shop
+souvenir shop
+tattoo shop
+vape shop
+video shop
+wine shop
+wood shop
+bike shop
+charity shop
+donut shop
+doughnut shop
+fried chicken shop
+bucket shop
+pro shop shop
+surf shop
+skate shop
+record shop
+comic shop
+tackle shop
+bridal shop
+liquor shop
+nail shop
+dollar shop
+discount shop
+tram stop
+train stop
+coach stop
+emergency stop
+soft top
+convertible top
+bus top
+wall top
+cliff top
+ridge top
+cloud top
+sky top
+bench top
+work top
+hip top
+turtle top
+halter top
+eave drop
+ink drop
+sweat drop
+blood drop
+fruit drop
+pear drop
+acid drop
+be hop
+lindy hop
+veal chop
+j pop
+cake pop
+corn pop
+bubble pop
+covercrop
+cashcrop
+catchcrop
+whop
+kerplop
+estop
+op shop
+mop top|moptop
+glottal stop
+one stop shop
+pop up shop
+palmtop
+flip top
+pop top
+twist top
+bottle top
+box top
+bar top|bartop
+set top
+f stop
+end stop
+bar hop|barhop
+island hop
+pub hop
+hedgehop
+channel hop
+trip hop
+club hop
+fosbury flop
+box office flop
+bass drop
+beat drop
+drip drop
+mail drop
+price drop
+pin drop
+ball drop
+curtain drop
+chocolate drop
+stage prop
+riding crop
+pixie crop
+french crop
+close crop
+c pop
+synth pop
+dream pop
+electropop
+power pop
+art pop
+britpop
+bubblegum pop
+europop
+indie pop
+teen pop
+dance pop
+pop pop
+black op
+psyop|psy op
+top cop
+traffic cop
+robocop
+copshop
+mom and pop
 
 [drop]
 # Not words in use, or not said with -op.

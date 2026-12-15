@@ -44,3 +44,589 @@ Shan't
 Bo's'n
 Amn't
 Daren't
+
+[add]
+Chute|parachute
+Flick|film
+Movie|moving picture
+Cinema|cinematograph
+Disco|discotheque
+Gig
+Pants|pantaloons
+Wig|periwig
+Curio|curiosity
+Still|distillery
+Sport|disport
+Tend|attend
+Mend|amend
+Spite|despite
+Fence|defence
+Squire|esquire
+Chap|chapman
+Fro|afro
+Combo|combination
+Ambo|ambulance
+Arvo|afternoon
+Barbie|barbecue
+BBQ|barbeque
+Bikkie
+Brekky
+Cabbie|cab driver
+Chockie
+Footy|football
+Rellies|relatives
+Sunnies|sunglasses
+Uey|u turn
+Servo|service station
+Smoko|smoke break
+Postie|postman
+Garbo|garbage collector
+Firie|firefighter
+Muso|musician
+Journo|journalist
+Pollie|politician
+Tradie|tradesperson
+Mozzie|mosquito
+Aussie|australian
+Brit|british
+Sesh|session
+Staycay
+Intro|introduction
+Outro
+Recap|recapitulation
+Reno|renovation
+Rev|revolution
+Revs
+Reps
+Stats|statistics
+Stat
+Sats|satellites
+Sat nav|satellite navigation
+Satnav
+Telecom|telecommunications
+Telco
+Tele
+Cell|cellphone
+Pc|personal computer
+Vcr
+Dvd
+Cd|compact disc
+Lp|long playing record
+Ep|extended play
+Mp3
+Hd|high definition
+Ai|artificial intelligence
+Vr|virtual reality
+Ar|augmented reality
+Gps
+Usb
+Faq
+Atm
+Ids
+Ceo|chief executive officer
+Cfo
+Pr|public relations
+Mba
+Phd
+Md
+Er|emergency room
+Icu
+Ent
+Gp|general practitioner
+Pt|physical therapy
+Ot
+Ekg
+Mri
+Ct scan
+Dna
+Rna
+Hiv
+Adhd
+Ocd
+Ptsd
+Vip
+Mvp|most valuable player
+Ko|knockout
+Tko
+Wwe
+Nba
+Nfl
+Mlb
+Nhl
+Usa
+Uk
+Eu
+Un
+Nato
+Fbi
+Cia
+Nsa
+Irs
+Dmv
+Ymca
+Psa
+Pta
+Gpa
+Ap
+Ib
+Gcse
+A level
+Mph|miles per hour
+Kph
+Rpm
+Kg|kilogram
+Km|kilometer
+Cm|centimeter
+Mm|millimeter
+Lb|pound
+Oz|ounce
+Yd|yard
+Mi|mile
+Gal|gallon
+Qt|quart
+Tsp|teaspoon
+Tbsp|tablespoon
+Ml|milliliter
+Mg|milligram
+Kb|kilobyte
+Mb|megabyte
+Gb|gigabyte
+Tb|terabyte
+Hz|hertz
+Pm|post meridiem
+Bce
+Ce
+Ps|postscript
+Pps
+Nb|nota bene
+Eg|for example
+Ie|that is
+Cc|carbon copy
+Bcc
+Fwd|forward
+Attn|attention
+Asst|assistant
+Mgr|manager
+Supt|superintendent
+Col|colonel
+Cpl|corporal
+Pvt|private
+Adm|admiral
+Cmdr|commander
+Fr|father
+Assoc|associate
+Univ
+Coll|college
+Acad|academy
+Inst|institute
+Hosp|hospital
+Apt|apartment
+Bldg|building
+Fl|floor
+Ste|suite
+Rm|room
+Hwy|highway
+Fwy|freeway
+Pkwy|parkway
+Ln|lane
+Ct|court
+Pl|place
+Sq|square
+Cres|crescent
+Tce|terrace
+Jan|january
+Feb|february
+Apr|april
+Aug|august
+Sept|september
+Oct|october
+Nov|november
+Dec|december
+Mon|monday
+Tue|tuesday
+Tues
+Thu|thursday
+Thurs
+Fri|friday
+Nos
+Vol|volume
+Ch|chapter
+Pg|page
+Pp|pages
+Esp|especially
+Incl|including
+Excl|excluding
+Est|established
+Avg|average
+Qty|quantity
+Pkg|package
+Pcs|pieces
+Doz|dozen
+Opp|opposite
+Dem|democrat
+Ind|independent
+Assn|association
+Bros|brothers
+Mfg|manufacturing
+Div|division
+Dist|district
+Cty|county
+Twp|township
+It'd've|itdve
+How're
+What're
+Where're
+Why're
+When're
+This'll
+That'd
+That've
+These're
+Those're
+Who've
+What've
+Where've
+How've
+Mightn't've|mightntve
+Shouldn't've|shouldntve
+Couldn't've|couldntve
+Wouldn't've|wouldntve
+Mustn't've|mustntve
+I'd've|idve
+You'd've|youdve
+He'd've|hedve
+She'd've|shedve
+We'd've|wedve
+They'd've|theydve
+Y'all're|yallre
+Y'all've|yallve
+Y'all'll|yallll
+'Twill|twill
+'Twere|twere
+'Twould|twould
+'Tisn't|tisnt
+'Tain't|taint
+E'en|een
+Hallowe'en|halloween
+Fish 'n' chips|fish n chips
+Pick 'n' mix|pick n mix
+Salt 'n' vinegar|salt n vinegar
+'Cept|cept
+'Fraid|fraid
+'Sup|sup
+'Bout|bout
+'Nother|nother
+Goin'|goin
+Nothin'|nothin
+Somethin'|somethin
+Doin'|doin
+Lovin'|lovin
+Oughta
+Lotta
+Musta
+Mighta
+Needa
+Hadda
+Useta
+S'more|smore
+S'pose|spose
+Whaddaya
+Didja
+Wouldja
+Couldja
+Gotchu
+Ya
+Yer
+Phone|telephone
+Fridge|refrigerator
+Gym|gymnasium
+Math|mathematics
+Maths
+Ad|advertisement
+Advert
+Exam|examination
+Lab|laboratory
+Flu|influenza
+Bike|bicycle
+Photo|photograph
+Info|information
+App|application
+Demo|demonstration
+Memo|memorandum
+Limo|limousine
+Condo|condominium
+Vet|veterinarian
+Doc|doctor
+Pic|picture
+Bro|brother
+Sis|sister
+Rehab|rehabilitation
+Sub|submarine
+Uni|university
+Telly|television
+Plane|airplane
+Bus|omnibus
+Cab|cabriolet
+Taxi|taxicab
+Pram|perambulator
+Piano|pianoforte
+Zoo|zoological garden
+Gas|gasoline
+Fan|fanatic
+Mob|mobile vulgus
+Pub|public house
+Pop|popular
+Hippo|hippopotamus
+Rhino|rhinoceros
+Croc|crocodile
+Gator|alligator
+Roo|kangaroo
+Chimp|chimpanzee
+Orang|orangutan
+Possum|opossum
+Burger|hamburger
+Fries|french fries
+Veggie|vegetable
+Veg
+Tater|potato
+Cuke|cucumber
+Avo|avocado
+Brekkie|breakfast
+Sammie|sandwich
+Sarnie
+Choc|chocolate
+Biccie|biscuit
+Cuppa|cup of
+Fave|favorite
+Fav
+Abs|abdominals
+Pecs|pectorals
+Bod|body
+Tum|tummy
+Mic|microphone
+Mike
+Amp|amplifier
+Sax|saxophone
+Uke|ukulele
+Vibes|vibraphone
+Cello|violoncello
+Tux|tuxedo
+Undies|underwear
+Pjs|pajamas
+Jammies
+Specs|spectacles
+Sneaks|sneakers
+Hanky|handkerchief
+Brolly|umbrella
+Comfy|comfortable
+Sweats|sweatpants
+Fab|fabulous
+Totes|totally
+Obvi|obviously
+Def|definitely
+Prob|probably
+Probs
+Perf|perfect
+Adorbs|adorable
+Ridic|ridiculous
+Legit|legitimate
+Convo|conversation
+Rando|random person
+Bestie|best friend
+Fam|family
+Grandma|grandmother
+Grandpa|grandfather
+Gran
+Nan
+Ma
+Pa
+Teen|teenager
+Prof|professor
+Ref|referee
+Ump|umpire
+Cop
+Rep|representative
+Sec|second
+Min|minute
+Hr|hour
+Mo|moment
+Yr|year
+Wk|week
+Prez|president
+Gov|governor
+Sen|senator
+Admin|administrator
+Exec|executive
+Temp|temporary worker
+Biz|business
+Corp|corporation
+Co|company
+Inc|incorporated
+Ltd|limited
+Dept|department
+Govt|government
+Intl|international
+Natl|national
+Ave|avenue
+St|street
+Rd|road
+Blvd|boulevard
+Mt|mount
+Ft|fort
+Mr|mister
+Mrs|missus
+Ms
+Jr|junior
+Sr|senior
+Vs|versus
+Etc|et cetera
+Approx|approximately
+Max|maximum
+Misc|miscellaneous
+Pro|professional
+Ammo|ammunition
+Recon|reconnaissance
+Sarge|sergeant
+Lieut|lieutenant
+Cap|captain
+Cap'n|capn
+Sou'wester|souwester
+Nor'easter|noreaster
+Nor'wester|norwester
+Gun'l|gunwale
+Mid|middle
+Gen|generation
+Sci-fi|scifi|science fiction
+Hi-fi|hifi|high fidelity
+Wi-fi|wifi
+Rom-com|romcom|romantic comedy
+Sitcom|situation comedy
+Biopic|biographical picture
+Doco|documentary
+Promo|promotion
+Bio|biography
+Auto|automobile
+Van|caravan
+Copter|helicopter
+Metro|metropolitan
+El|elevated railway
+Tram|tramway
+Carb|carburetor
+Carbs|carbohydrates
+Lube|lubricant
+Mag|magazine
+Zine
+Blog|weblog
+Vlog|video blog
+Web|world wide web
+Net|internet
+Email|electronic mail
+Vid|video
+Insta|instagram
+Pod|podcast
+Cam|camera
+Comp|computer
+Calc|calculator
+Fax|facsimile
+Tech|technology
+Spec
+Config|configuration
+Diff|difference
+Dev|developer
+Repo|repository
+Sync|synchronize
+Bot|robot
+Mech|mechanic
+Hydro|hydroelectric
+Nuke|nuclear
+Chem|chemistry
+Phys ed|physical education
+PE
+Geo|geography
+Psych|psychology
+Soc|sociology
+Econ|economics
+Lit|literature
+Comp sci|computer science
+Poli sci|political science
+Gen ed|general education
+Ed|education
+Grad|graduate
+Undergrad|undergraduate
+Frosh|freshman
+Soph|sophomore
+Alum|alumnus
+Dorm|dormitory
+Caf|cafeteria
+Lav|lavatory
+Hood|neighborhood
+Burbs|suburbs
+Rec|recreation
+Champ|champion
+Hon|honey
+Luv|love
+Thx|thanks
+Ty|thank you
+Pls|please
+Plz
+Tho|though
+Thru|through
+Nite|night
+Lite|light
+Tonite|tonight
+Bc
+Rn|right now
+Ok|okay
+Bday|birthday
+Xmas|christmas
+Hols|holidays
+Vacay|vacation
+Bye|goodbye
+Cya|see you
+Ttyl|talk to you later
+Lol|laughing out loud
+Brb|be right back
+Omg|oh my god
+Idk|i dont know
+Btw|by the way
+Asap|as soon as possible
+Fyi|for your information
+Diy|do it yourself
+Aka|also known as
+Hazmat|hazardous materials
+Sitrep
+Op|operation
+Ops
+Comms|communications
+Intel|intelligence
+Deli|delicatessen
+Mayo|mayonnaise
+Za|pizza
+Spag bol|spaghetti bolognese
+Mac|macaroni
+Pud|pudding
+Cig|cigarette
+OJ|orange juice
+Choccy
+Sarny
+Bevvy|beverage
+Bev
+Champers|champagne
+Mozz|mozzarella
+Parm|parmesan
+Nana|banana
+Glam|glamorous
+Mod|modern
+Retro|retrospective
+Trad|traditional
+Lux|luxury
+Eco|ecological
+Perp|perpetrator
+Vic|victim
+Con|convict
+Ex|ex partner
+Fella|fellow
+Gent|gentleman
+Dr
+Coz
+Marge|margarine

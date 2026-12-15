@@ -70,5 +70,28 @@ Saddleback|tieke
 New Zealand rock wren|rock wren
 # Lost from Reunion around 1700: travellers wrote that it flew only when chased, and badly.
 Reunion ibis|reunion solitaire
+Quail
+California quail
+Bobwhite quail|northern bobwhite|bobwhite
+Gambel's quail
+Japanese quail|coturnix quail
+Button quail|buttonquail
+Chukar
+Grey partridge|gray partridge
+Red legged partridge
+Partridge
+Red junglefowl|junglefowl
+Francolin
+Spurfowl
+Megapode
+Scrubfowl
+Curassow
+Chachalaca
+Emu wren
+Fernbird
+Bristlebird
+Rockfowl|picathartes
+Plains wanderer
+Wild turkey
 
 [drop]

@@ -65,6 +65,14 @@ chad|tchad
 mauritania|mauretania|mauritana|mauritiana|moritania
 somalia|somolia|somali republic
 
+# Western Sahara's Sahrawi Republic names Arabic as its official language.
+Sahrawi Republic|western sahara|sahrawi arab democratic republic|sadr
+algeria|algerie|people's democratic republic of algeria
+tunisia|tunisie
+libya|libia
+yemen|republic of yemen
+qatar|state of qatar
+
 [drop]
 # Nothing here came from data.
 

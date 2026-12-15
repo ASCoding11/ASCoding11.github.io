@@ -471,6 +471,576 @@ Willemite
 Zincite
 Ajoite
 Chrome chalcedony|mtorolite
+Orange diamond
+Purple diamond
+Violet diamond
+Gray diamond
+Chameleon diamond
+Argyle pink diamond
+Blood diamond
+Sherry topaz
+Pink spinel
+Mahenge spinel
+Gahnospinel
+Orange sapphire
+Padparadscha sapphire
+Mozambique ruby
+Thai ruby
+Bicolor tourmaline
+Cat's eye tourmaline
+Uvite
+Tsilaisite
+Siberite
+Pink beryl
+Blue beryl
+Santa Maria aquamarine
+Milky aquamarine
+Tsavorite garnet
+Rhodolite garnet
+Umbalite
+Grape garnet
+Bohemian garnet
+Leuco garnet
+Black garnet
+Schorlomite
+Knorringite
+Kimzeyite
+Goldmanite
+Imperial garnet
+Yellow jade
+Red jade
+Burmese jade
+Canadian jade
+Wyoming jade
+Siberian jade
+Jade albite
+Hydrophane opal
+Mexican opal
+Water opal
+Andean opal
+Chocolate opal
+Dendritic opal
+Moss opal
+Prase opal
+Cherry opal
+Coober Pedy opal
+Virgin Valley opal
+Pineapple opal
+Opal doublet
+Opal triplet
+Synthetic opal
+Gilson opal
+White pearl
+Button pearl
+Pink pearl
+Rice pearl
+Coin pearl
+Edison pearl
+Circle pearl
+Quahog pearl
+Scallop pearl
+Kasumi pearl
+Blister pearl
+Orient pearl
+White coral
+Gold coral
+Angel skin coral
+Sponge coral
+Bamboo coral
+Green amber
+Cherry amber
+Butterscotch amber
+Mexican amber
+Ambroid
+Ivory
+Fossil ivory
+Mammoth ivory
+Tortoiseshell
+Conch shell
+Cameo
+Hornbill ivory
+Rose quartz
+Star rose quartz
+Cherry quartz
+Tangerine quartz
+Titanium quartz
+Smoky citrine
+Madeira citrine
+Golden citrine
+Palmeira citrine
+Amethyst quartz
+Chevron amethyst
+Cape amethyst
+Rose de France amethyst
+Siberian amethyst
+Brazilian amethyst
+Uruguayan amethyst
+Vera Cruz amethyst
+Herkimer quartz
+Tiger eye quartz
+Red tiger's eye|red tigers eye
+Bull's eye|bulls eye
+Cat's eye chrysoberyl|cats eye chrysoberyl
+Cat's eye apatite
+Moonstone cat's eye
+Blue aventurine
+Red aventurine
+Orange aventurine
+Blue moonstone
+Grey moonstone
+Black moonstone
+Ceylon moonstone
+Golden labradorite
+White onyx
+Green onyx
+Banded onyx
+Mexican onyx
+Honey onyx
+Pink onyx
+Blue onyx
+Red agate
+Black agate
+Blue agate
+Green agate
+Pink agate
+Brazilian agate
+Mexican agate
+Condor agate
+Coyamito agate
+Agua Nueva agate
+Fairburn agate
+Dryhead agate
+Polka dot agate
+Sardonyx agate
+Tube agate
+Wood agate
+Dendrite agate
+Orbicular jasper
+Rainbow jasper
+Green jasper
+Brown jasper
+Biggs jasper
+Owyhee jasper
+Royal plume jasper
+Willow creek jasper
+Silver leaf jasper
+Sea sediment jasper
+Crocodile jasper
+Snakeskin jasper
+Pink chalcedony
+Purple chalcedony
+Aqua chalcedony
+Mojave blue chalcedony
+Damsonite
+Chrysoprase chalcedony
+Onyx chalcedony
+Plasma chalcedony
+Sard chalcedony
+Peridot crystal
+Hawaiian peridot
+Arizona peridot
+Pakistan peridot
+Chrysolite
+Forsterite
+Fayalite
+Kingman turquoise
+Bisbee turquoise
+Royston turquoise
+Number 8 turquoise
+Lander blue turquoise
+Spiderweb turquoise
+Morenci turquoise
+Hubei turquoise
+Tibetan turquoise
+Egyptian turquoise
+Nishapur turquoise
+Stabilized turquoise
+Blue malachite
+Silica malachite
+Chrysocolla malachite
+Eilat stone malachite
+Lapis
+Denim lapis
+Chilean lapis
+Afghan lapis
+Ultramarine
+Blue sodalite
+Aqua sodalite
+Lazurite
+Velvet obsidian
+Red obsidian
+Blue obsidian
+Green obsidian
+Peacock obsidian
+Midnight lace obsidian
+Mexican obsidian
+Pele's tears|peles tears
+Indochinite
+Darwin glass
+Saffordite
+Zebra marble
+Carrara marble
+Onyx marble
+Alabaster stone
+Selenite
+Desert rose
+Satin spar
+Angelite
+Anhydrite
+Barite
+Fluorite octahedron
+Blue John fluorite
+Green fluorite
+Purple fluorite
+Yellow fluorite
+Chinese fluorite
+Feldspar
+Albite
+Anorthite
+Labradorite feldspar
+Orthoclase moonstone
+Pink feldspar
+Bytownite feldspar
+Kyanite blue
+Black kyanite
+Green kyanite
+Orange kyanite
+Andalusite cat's eye
+Iolite sunstone
+Tanzanite blue
+Green tanzanite
+Pink zoisite
+Tanzanian ruby
+Unakite jasper
+Epidote quartz
+Piemontite
+Clinozoisite
+Californite
+Omphacite
+Kosmochlor
+Violan
+Hiddenite spodumene
+Kunzite spodumene
+Triphane
+Yellow spodumene
+Blue spodumene
+Lepidolite mica
+Fuchsite mica
+Chlorite
+Clinochlore
+Kammererite
+Seraphinite clinochlore
+Steatite
+Pipestone|catlinite
+Argillite
+Rhodochrosite rose
+Pink rhodonite
+Black rhodonite
+Bustamite
+Pink tourmaline rubellite
+Hematite stone
+Peacock ore|bornite
+Meteorite gem
+Calcite crystal
+Iceland spar
+Optical calcite
+Mango calcite
+Honey calcite
+Blue calcite
+Green calcite
+Orange calcite
+Pink calcite
+Manganoan calcite
+Aragonite star
+Blue aragonite
+Coral aragonite
+Rhodochrosite crystal
+Smithsonite blue
+Hemimorphite blue
+Adamite
+Legrandite
+Aurichalcite
+Rosasite
+Malachite azurite
+Chrysocolla gem silica
+Parrot wing
+Shattuckite chrysocolla
+Ajoite quartz
+Papagoite
+Planchéite|plancheite
+Dioptase crystal
+Emerald copper
+Blue pectolite
+Prehnite epidote
+Datolite nodule
+Apophyllite
+Stilbite
+Heulandite
+Natrolite
+Mesolite
+Scolecite
+Okenite
+Chabazite
+Zeolite
+Analcime
+Thomsonite nodule
+Lintonite
+Mordenite
+Cavansite blue
+Pentagonite
+Benitoite crystal
+Neptunite
+Joaquinite
+Natrolite crystal
+Tugtupite red
+Sodalite hackmanite
+Lapis lazuli stone
+Afghanite blue
+Lazurite stone
+Nosean
+Sapphirine blue
+Taaffeite mauve
+Musgravite gem
+Painite red
+Jeremejevite blue
+Grandidierite blue
+Kornerupine green
+Prismatine
+Sinhalite brown
+Ekanite green
+Poudretteite pink
+Pezzottaite raspberry beryl
+Bazzite
+Vorobyevite
+Rosterite
+Aquamarine milky
+Euclase blue
+Hambergite clear
+Phenakite crystal
+Beryllonite
+Herderite
+Brazilianite yellow
+Amblygonite yellow
+Lazulite blue
+Scorzalite
+Wardite
+Variscite nodule
+Utahlite
+Strengite
+Wavellite
+Turquoise matrix
+Chalcosiderite
+Faustite
+Planerite
+Howlite blue
+Magnesite turquenite
+Dyed howlite
+Boracite
+Danburite pink
+Datolite green
+Axinite brown
+Rutile needles
+Brookite
+Anatase
+Cassiterite brown
+Scheelite orange
+Wulfenite orange
+Vanadinite red
+Mimetite
+Pyromorphite
+Crocoite orange
+Anglesite
+Cerussite clear
+Phosgenite
+Fluorapatite
+Hydroxyapatite
+Neon apatite
+Yellow apatite
+Asparagus stone
+Moroxite
+Paraiba apatite
+Starlite
+Matara diamond
+Hyacinth zircon
+Allanite
+Rhodolite red
+Rose garnet
+Raspberry garnet
+Pyralspite
+Ugrandite
+Topazolite garnet
+Demantoid garnet
+Russian demantoid
+Namibian demantoid
+Chrome pyrope
+Bohemian pyrope
+Cape ruby
+Arizona ruby
+Anthill garnet
+Star almandine
+Aurora borealis crystal
+Sea glass|beach glass
+Fordite|Detroit agate
+Slag glass
+Lab created emerald
+Chatham emerald
+Synthetic spinel
+Synthetic quartz
+Synthetic moissanite
+Hydrothermal emerald
+Flux grown ruby
+Verneuil ruby
+Diamonique
+Gadolinium gallium garnet|GGG
+YAG
+Synthetic alexandrite
+Synthetic turquoise
+Reconstituted turquoise
+Cultured opal
+Imitation pearl|faux pearl|Majorica pearl
+Shell pearl
+HPHT diamond
+CVD diamond
+Black Orlov
+Dresden Green Diamond
+Hope Diamond blue
+Regent Diamond
+Sancy Diamond
+Tiffany Yellow Diamond
+Lesser Star of Africa
+Orlov Diamond
+Idol's Eye|idols eye
+Taylor Burton Diamond
+Centenary Diamond
+Golden Jubilee Diamond
+Millennium Star
+Pink Star
+Oppenheimer Blue
+Wittelsbach Diamond
+Heart of the Ocean
+Logan Sapphire
+Star of Adam
+Carmen Lucia Ruby
+DeLong Star Ruby
+Rosser Reeves Ruby
+Sunrise Ruby
+Mogul Mughal Emerald|Mogul emerald
+Duke of Devonshire Emerald
+Chalk Emerald
+Bahia Emerald
+Patricia Emerald
+Timur Ruby
+La Peregrina
+Pearl of Lao Tzu|Pearl of Allah
+Hope Pearl
+Olympic Australis
+Aurora Australis opal
+Andamooka Opal
+Fire of Australia
+Halley's Comet opal
+Black Prince
+Bismarck Sapphire
+Star of Bombay
+Blue Belle of Asia
+Hall Sapphire Necklace
+Turtle shell
+Pyrite sun|pyrite dollar
+Pietersite blue
+Tiger iron jasper
+Marra Mamba
+Ruby kyanite
+Ruby fuchsite
+Emerald fuchsite
+Green garnet
+Blue garnet
+Purple garnet
+Orange garnet
+Yellow garnet
+Pink garnet
+Brown garnet
+Green opal
+Purple opal
+Yellow opal
+Orange opal
+Red opal
+Gray opal
+Purple jade
+Orange jade
+Purple agate
+Orange agate
+Yellow agate
+Brown agate
+White agate
+Gray agate
+Purple jasper
+Blue jasper
+Orange jasper
+Black jasper
+White jasper
+Red coral bead
+Green amber stone
+Blue topaz stone
+Purple spinel
+Gray spinel
+Lavender spinel
+Orange spinel
+Yellow zircon
+Green zircon
+Red zircon
+Orange zircon
+Brown zircon
+Pink zircon
+Yellow tourmaline
+Orange tourmaline
+Purple tourmaline
+White tourmaline
+Gold sapphire
+Brown sapphire
+Black sapphire
+Gray sapphire
+Lavender sapphire
+Violet sapphire
+Peach sapphire
+Bi color sapphire
+Australian sapphire
+Thai sapphire
+Madagascar sapphire
+Burmese sapphire
+Yogo sapphire
+Pink ruby
+Star garnet Idaho
+Blue chalcedony stone
+Cobalt calcite
+Watermelon fluorite
+Purple sugilite
+Lavulite
+Royal azel
+Charoite purple
+Tiffany stone purple
+Bertrandite opal
+Lilac stone
+Purpurite stone
+Stichtite serpentine
+Atlantisite
+Infinite stone
+Antigorite
+Bowenite jade
+Korean jade
+Verd antique
+Green marble
+Nephrite cat's eye
+Jadeite cat's eye
+Chalcedony cat's eye
+Sillimanite cat's eye
+Star spinel
+Star beryl
+Star quartz
+Star moonstone
+Star sunstone
+Star chrysoberyl
+Star diopside gem
+Star enstatite
+Star apatite
 
 [drop]
 # A way of cutting a stone, not a stone.

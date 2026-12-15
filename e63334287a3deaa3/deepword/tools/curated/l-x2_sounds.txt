@@ -44,3 +44,531 @@ Thwack
 Twang
 Clip-clop
 Plink
+
+[add]
+Bow wow|bowwow
+Arf|arf arf
+Ruff|ruff ruff
+Yip|yip yip
+Grr|grrr|grrrr
+Mew
+Miaow|meeow
+Chirrup
+Tweet tweet
+Hoo|hoo hoo
+Kaw|caw caw
+Bawk|bawk bawk|buk buk
+Whinny
+Nicker
+Maa
+Rawr|rawrr
+Awoo|aroo|ahwoo
+Yowl
+Caterwaul
+Bray
+Low
+Bellow
+Drone
+Whine
+Twitter
+Warble
+Trill
+Bzz|bzzz
+Kablam
+Blam
+Kerpow|ker-pow
+Biff
+Zowie
+Whammo
+Sock
+Zok
+Zlonk
+Thwip
+Bamf
+Snikt
+Ka-blooey|kablooey
+Sploosh
+Splish splash
+Kersplash|ker-splash
+Kersplat|ker-splat
+Thwomp
+Fwoosh
+Krakoom
+Skreee|skree
+Aiee|aieee
+Ha ha|haha|hahaha
+Hehe|hee hee|heehee
+Tee hee|teehee
+Hah
+Atishoo|atchoo|ah choo
+Hic|hic hic
+Mwah|mwa
+Smooch
+Yum|yum yum
+Mmm|mm
+Nom nom|nom nom nom|om nom nom
+Ugh
+Ew|eww|ewww
+Yuck|yuk
+Blah|blah blah
+Hmm|hmmm
+Huh
+Ow|oww
+Oops|whoops
+Whoa|woah
+Wow
+Yay
+Woo hoo|woohoo
+Yahoo
+Yippee
+Boo hoo|boohoo
+Waah|wah|wahh
+Sob
+Sniffle
+Snicker
+Chortle
+Guffaw
+Titter
+Zzz|zzzz
+Yawn
+Sigh
+Psst|pssst
+Tut tut
+Tsk tsk
+Uh oh
+Uh huh
+Mm hmm|mhm
+Ahh|aah
+Ooh|oooh
+Yikes
+Gasp
+Cough
+Harrumph|harumph
+Pfft|pft
+Blech|bleh
+Meh
+Ptooey|ptui
+Cha-ching|chaching
+Ding ding
+Ding-a-ling
+Ring ring
+Brring|brrring|dring
+Beep beep
+Honk honk
+Toot toot
+Choo choo
+Chugga chugga|chugga chugga choo choo
+Tick
+Tock
+Dong
+Clank
+Thunk
+Plunk
+Drip drop
+Plip
+Glug glug
+Snap crackle pop
+Whizz
+Bleep
+Blip
+Boop
+Whirr|whirrr
+Pong
+Ping pong
+Sproing
+Poing
+Doink
+Bop
+Slam
+Crack
+Chew
+Babble
+Bawl
+Blare
+Blubber
+Bluster
+Burble
+Chime
+Chuckle
+Croon
+Fizzle
+Flip
+Flop
+Gabble
+Gibber
+Gargle
+Grate
+Grind
+Grumble
+Hack
+Hush
+Jabber
+Judder
+Mutter
+Natter
+Pant
+Peal
+Pip
+Plash
+Prattle
+Puff
+Rasp
+Retch
+Scrunch
+Sputter
+Tap
+Ululate
+Wail
+Wheeze
+Whimper
+Whisk
+Whistle
+Whoop
+Yammer
+Yodel
+Slosh
+Slush
+Swash
+Splatter
+Spatter
+Snuffle
+Snigger
+Sneeze
+Sough
+Susurrus
+Thrum
+Strum
+Rap
+Tap tap
+Knock knock
+Rat-tat
+Clop
+Crump
+Scrape
+Scratch
+Shriek
+Skirl
+Scream
+Yell
+Holler
+Squawk squawk
+Thwap
+Fwip
+Shing
+Schwing
+Zip zap
+Clackety clack
+Pop pop
+Bang bang
+Pew pew|pew
+Bam bam
+Rat-a-tat-tat
+Ratatat
+Brrrm|brrm|brum
+Vroom vroom
+Nee naw
+Wee-woo
+Woop woop
+Parp
+Ta-da|tada
+Ta-dah
+Bada bing|badabing
+Ba dum tss|badum tss
+Doo doo
+La la|la la la
+Tra la la|tralala
+Hum hum
+Fa la la
+Dum dee dum
+Dun dun dun
+Ding dong bell
+Bing
+Bing bong
+Clang clang
+Jingle jangle
+Tinkle tinkle
+Wah wah|wah wah wah
+Womp womp
+Boing boing
+Kaboing
+Plop plop
+Fizz fizz
+Gloop
+Glop
+Splodge
+Squidge
+Squash
+Squoosh
+Smoosh
+Splurt
+Squirt
+Spurt
+Phut
+Fft
+Hiss hiss
+Sizzle sizzle
+Ssst
+Tsst|tss
+Shhh|shush shush
+Shoo
+Psh|pshh
+Ahh choo
+Tsktsk
+Click clack|clickclack
+Clip clop clip clop
+Clippety clop
+Clickety-click
+Tickety-tock
+Tic tac
+Ticktock
+Tik
+Thump thump
+Ba-dum|badum
+Lub dub|lubb dupp
+Thud thud
+Boom boom
+Kaboom boom
+Ka-pow
+Kerthunk|ker-thunk
+Kerchunk|ker-chunk
+Kerflop
+Kerflooey
+Ker-splosh
+Kerslam
+Chunk
+Clunk clunk
+Clatter clatter
+Rattle rattle
+Rumble rumble
+Grumble grumble
+Mumble mumble
+Rhubarb rhubarb
+Yada yada|yadda yadda
+Jibber jabber
+Pitter-pat
+Pit-a-pat|pitapat
+Tap-tap-tap
+Tippy tap
+Flip flop
+Flippity flop
+Flap flap
+Flutter flutter
+Whap
+Whump
+Whunk
+Wham bam
+Biff bam pow
+Zap zap
+Zing zing
+Zoom zoom
+Zip zip
+Whoosh whoosh
+Swish swish
+Swoosh swoosh
+Woosh
+Whish
+Whiff
+Sniff sniff
+Snort snort
+Oink oink
+Moo moo
+Baa baa
+Neigh neigh
+Quack quack
+Cluck cluck
+Gobble gobble
+Ribbit ribbit
+Croak croak
+Hoot hoot
+Tweet tweet tweet
+Cheep cheep
+Chirp chirp
+Peep peep
+Coo coo
+Cuckoo cuckoo
+Woof woof
+Meow meow
+Purr purr
+Squeak squeak
+Eek eek
+Chitter
+Chatter chatter
+Screech screech
+Hee haw hee haw
+Wuff
+Yap yap
+Howl howl
+Ow-ooo
+Mrrow|mrow|mrrp|mrp
+Prrr|prrrr
+Nyan|nya|nyaa
+Ssss
+Buzz buzz
+Hmmm hmmm
+Brr|brrrr
+Achoo achoo
+Hachoo|hatchoo
+Burble burble
+Bubble bubble
+Gurgle gurgle
+Gloog
+Slurp slurp
+Gulp gulp
+Munch munch
+Crunch crunch
+Chomp chomp
+Chew chew
+Smack smack
+Mmm mmm
+Om nom
+Belch belch
+Hiccough
+Snore snore
+Zzzz zzz
+Huff
+Huff and puff
+Puff puff
+Pant pant
+Phoo|pho
+Whew
+Ahem ahem
+Er|erm|err
+Um|umm
+Uh|uhh
+Eh
+Ah
+Oh
+Ooh la la|oh la la
+Aha|ah ha
+Ow ow
+Ouchie
+Yowch|yeowch|yowza
+Yeow|yeowww
+Yee-haw|yeehaw
+Yahoo yahoo
+Whee|wheee
+Wahoo
+Woot
+Boo boo
+Arggh|aargh|arrgh
+Rargh
+Gah
+Bah|bah humbug
+Pah
+Pooh|pooh pooh
+Pshaw
+Ach
+Och
+Oof oof
+Ugh ugh
+Hrmph|hmph|humph
+Gack|ack
+Bleurgh|blergh|bleurg
+Blargh|blarg
+Splutter splutter
+Hack hack
+Cough cough
+Ka-chow|kachow
+Ka-blam
+Ka-bang
+Ka-thunk
+Ka-ching ka-ching
+Ka-zam|kazam
+Poof poof
+Booyah|boo-yah|booya
+D'oh
+Doink doink
+Duh
+Huh-uh
+Nuh-uh
+Mm-mm
+Mmm-hmm
+Blub|blub blub
+Bloop bloop
+Blorp
+Blurp
+Blurb
+Burp burp
+Bip
+Bop bop
+Beep boop|beep bop boop
+Bleep bloop
+Boop boop
+Brrt|brrrt
+Bzzzt
+Dzzt
+Krzzt
+Fzzt|fzzzt
+Kzzt
+Vrrr|vrrrr
+Rrrr
+Wub wub|wubwub
+Thwump
+Thonk
+Bonk bonk
+Clonk
+Conk
+Klonk
+Plonk plonk
+Plink plonk
+Plinkety plink
+Tink
+Tinkety tonk
+Ting
+Ting a ling
+Dingle
+Dingaling
+Jingle jingle
+Clink clink
+Crinkle
+Crinkle crackle
+Crackle crackle
+Crack crack
+Crickle
+Scrunch scrunch
+Squelch squelch
+Squish squish
+Splat splat
+Splosh splosh
+Splash splash
+Splish
+Drip drip
+Plip plop
+Pitter pitter
+Trickle trickle
+Gush gush
+Whir whir
+Whirr whirr
+Crash bang
+Bang crash
+Smash smash
+Bash bash
+Slap slap
+Clap clap
+Snap snap
+Flick flick
+Click click
+Clack clack
+Rap rap
+Thud thump
+Whack whack
+Thwack thwack
+Thwap thwap
+Zing zang
+Twang twang
+Boing boing boing
+Yoink
+Zwip
+Shwoop
+Whoomph
+Whump whump
+Va-voom|vavoom
+Varoom|varoom varoom
+Rev|rev rev
+Putt putt
+Chug chug
+Choo
+Clackety
+Ding ding ding
+Parp parp
+Brrp

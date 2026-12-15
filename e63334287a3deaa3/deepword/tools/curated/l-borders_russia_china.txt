@@ -64,6 +64,10 @@ tajikistan|tadzhikistan|tadzikistan|tadjikstan|tajikastan|tajekistan|tajakistan|
 azerbaijan|azerbaidzhan|azerbadjan|azerbiajan|azerbeijan|azerbajian|azerbaijain|azerbaijhan|azerbaijin|azerbijian|azerbayjan|azerbaiyan
 bhutan|bhuttan|buhtan|bootan|bhootan
 
+ukraine|the ukraine|ukraina
+vietnam|viet-nam|socialist republic of vietnam
+kazakhstan|qazaqstan|kazachstan
+mongolia|mongol uls
 [drop]
 
 [show]

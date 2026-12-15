@@ -44,3 +44,807 @@ Wallcreeper
 Gelada
 Ice worm
 Bharal
+
+[add]
+Golden eagle
+Bald eagle
+Andean condor
+California condor
+Bearded vulture
+Himalayan vulture|Himalayan griffon
+Griffon vulture
+Cinereous vulture
+Peregrine falcon
+Steppe eagle
+Mountain hawk-eagle
+Bonelli's eagle
+Black eagle|Verreaux's eagle
+Mountain caracara
+Mountain chickadee
+Mountain quail
+Mountain plover
+Mountain wren
+Mountain thrush
+Mountain bulbul
+Mountain tailorbird
+Mountain blackeye
+Mountain peacock-pheasant
+Mountain bamboo partridge
+Mountain kingsnake
+Mountain spiny lizard
+Mountain dragon
+Mountain horned dragon
+Mountain yellow-legged frog
+Mountain chorus frog
+Mountain dusky salamander
+Mountain cottontail
+Mountain weasel
+Mountain bongo|bongo
+Mountain anoa
+Mountain paca
+Mountain sheep
+Mountain hartebeest
+Mountain gazelle
+Mountain cavy
+Mountain brushtail possum
+Mountain mist frog
+Mountain stream frog
+Himalayan tahr
+Nilgiri tahr
+Arabian tahr
+Alpine ibex
+Siberian ibex
+Nubian ibex
+Iberian ibex|Spanish ibex
+West Caucasian tur
+East Caucasian tur
+Pyrenean chamois
+Himalayan goral
+Long-tailed goral
+Red goral
+Japanese serow
+Taiwan serow
+Mainland serow
+Himalayan serow
+Sumatran serow
+Blue sheep
+Marco Polo sheep
+Snow sheep
+Altai argali
+Thinhorn sheep
+Barbary sheep|aoudad
+Desert bighorn sheep
+Rocky Mountain bighorn sheep
+Rocky Mountain goat
+Himalayan musk deer
+Alpine musk deer
+White-lipped deer|Thorold's deer
+Tufted deer
+Red deer
+Roe deer
+Sambar
+Wapiti
+Moose
+Mountain elk
+Caribou
+Reindeer
+Andean deer|taruca|north Andean deer
+South Andean deer
+Northern pudu
+Southern pudu
+Wild yak
+Domestic yak
+Dzo
+Gaur
+Mithun
+Golden takin
+Mishmi takin
+Bhutan takin
+Chiru
+Tibetan gazelle
+Przewalski's gazelle
+Mongolian gazelle
+Wild Bactrian camel
+Vicuña
+Andean mountain cat
+Pampas cat
+Colocolo
+Geoffroy's cat
+Kodkod
+Puma|cougar|catamount
+Jaguar
+Leopard
+Amur leopard
+Persian leopard
+Eurasian lynx
+Canada lynx
+Bobcat
+Iberian lynx
+Caracal
+Chinese mountain cat|Chinese desert cat
+Asian golden cat
+Marbled cat
+Leopard cat
+Wildcat
+Grey wolf
+Himalayan wolf
+Tibetan wolf
+Red fox
+Tibetan sand fox
+Corsac fox
+Arctic fox
+Culpeo
+Andean fox
+Dhole
+Golden jackal
+Brown bear
+Grizzly bear
+Tibetan blue bear
+Asian black bear
+Moon bear
+Sun bear
+Sloth bear
+American black bear
+Kodiak bear
+Eurasian brown bear
+Marsican brown bear
+Himalayan red panda
+Chinese red panda
+Stoat
+Ermine
+Least weasel
+Pine marten
+Beech marten
+Yellow-throated marten
+Sable
+Siberian weasel
+European badger
+Asian badger
+Honey badger
+American badger
+Ferret-badger
+Otter
+Eurasian otter
+Raccoon dog
+Masked palm civet
+Himalayan palm civet
+Binturong
+Himalayan marmot
+Tarbagan marmot
+Gray marmot
+Yellow-bellied marmot
+Olympic marmot
+Vancouver Island marmot
+Woodchuck
+American pika
+Collared pika
+Plateau pika
+Ili pika
+Royle's pika
+Large-eared pika
+Northern pika
+Woolly hare
+Tibetan woolly hare
+Yunnan hare
+Alpine chipmunk
+Least chipmunk
+Golden-mantled ground squirrel
+Uinta ground squirrel
+Columbian ground squirrel
+Himalayan flying squirrel
+Red squirrel
+Abert's squirrel
+Douglas squirrel
+Alpine shrew
+Water shrew
+Himalayan water shrew
+Snow vole
+Alpine pine vole
+Long-tailed vole
+Bushy-tailed woodrat|packrat
+Deer mouse
+Porcupine
+Himalayan crestless porcupine
+Andean mountain viscacha
+Northern viscacha
+Southern viscacha
+Short-tailed chinchilla
+Long-tailed chinchilla
+Andean tapir
+Kinkajou
+Olingo
+Andean night monkey
+Yellow-tailed woolly monkey
+Eastern lowland gorilla
+Chimpanzee
+Japanese macaque
+Rhesus macaque
+Tibetan macaque
+Assam macaque
+Arunachal macaque
+Black snub-nosed monkey|Yunnan snub-nosed monkey
+Grey snub-nosed monkey
+Myanmar snub-nosed monkey
+Nepal gray langur
+Himalayan langur
+Golden langur
+Golden monkey
+L'Hoest's monkey
+Blue monkey
+Ethiopian highland hare
+Gelada baboon
+Menelik's bushbuck
+Bale monkey
+Giant root rat|Big-headed mole rat
+Starck's hare
+Grey rhebok
+Cape mountain zebra
+Hartmann's mountain zebra
+Tree hyrax
+Rock dassie
+Cape grysbok
+Cape vulture
+Rufous-breasted sparrowhawk
+Himalayan snowcock
+Caspian snowcock
+Altai snowcock
+Tibetan snowcock
+Caucasian snowcock
+Chukar
+Rock partridge
+Tibetan partridge
+Snow partridge
+Blood pheasant
+Chinese monal
+Sclater's monal
+Satyr tragopan
+Western tragopan
+Temminck's tragopan
+Koklass pheasant
+Cheer pheasant
+Golden pheasant
+Lady Amherst's pheasant
+Tibetan eared pheasant
+White eared pheasant
+Blue eared pheasant
+Brown eared pheasant
+Willow ptarmigan
+White-tailed ptarmigan
+Black grouse
+Rock grouse
+Capercaillie
+Hazel grouse
+Dusky grouse
+Sooty grouse
+Spruce grouse
+Ruffed grouse
+Wild turkey
+Alpine accentor
+Robin accentor
+Rufous-breasted accentor
+Alpine swift
+Crag martin
+Water pipit
+Alpine pipit
+Horned lark|shore lark
+Snow bunting
+Rock bunting
+White-winged snowfinch
+Tibetan snowfinch
+Gray-crowned rosy finch
+Black rosy finch
+Brown-capped rosy finch
+Asian rosy finch
+Red-billed chough
+Yellow-billed chough
+Raven|common raven
+Large-billed crow
+Spotted nutcracker
+Steller's jay
+Gray jay|Canada jay
+Townsend's solitaire
+American dipper
+White-throated dipper
+Brown dipper
+Ring ouzel
+Blue rock thrush
+Rufous-tailed rock thrush
+Common rock thrush
+White-capped redstart|white-capped water redstart
+Plumbeous redstart
+Guldenstadt's redstart|White-winged redstart
+Grandala
+Himalayan bluetail
+Fire-tailed sunbird
+Fire-tailed myzornis
+Golden bush robin
+Coal tit
+Willow tit
+Crested tit
+Citril finch
+Twite
+Mountain finch
+Red crossbill
+Pine grosbeak
+Evening grosbeak
+Spot-winged grosbeak
+Himalayan beautiful rosefinch
+Streaked rosefinch
+Great rosefinch
+Red-fronted rosefinch
+Brandt's mountain finch
+Plain mountain finch
+Black-headed mountain finch
+Ibisbill
+Solitary snipe
+Wood snipe
+Dotterel|Eurasian dotterel
+Ruddy shelduck
+Torrent duck
+Andean goose
+Andean duck
+Andean coot
+Giant coot
+Horned coot
+Andean gull
+Puna ibis
+James's flamingo
+Chilean flamingo
+Puna tinamou
+Ornate tinamou
+Darwin's rhea|lesser rhea|puna rhea
+Andean lapwing
+Diademed sandpiper-plover
+Andean hillstar
+Sword-billed hummingbird
+Bearded helmetcrest
+Rainbow-bearded thornbill
+Black metaltail
+Andean flicker
+Variable hawk
+Aplomado falcon
+Andean ibis
+Torrent tyrannulet
+White-capped dipper
+Rufous-bellied seedsnipe
+Gray-breasted seedsnipe
+Rock wren|New Zealand rock wren
+Takahe
+Great spotted kiwi|roroa
+Blue duck|whio
+New Zealand falcon|karearea
+Alpine weta
+Mountain stone weta
+Scree weta
+Wrybill
+Black-fronted tern
+Mountain duck
+Gang-gang cockatoo
+Crimson rosella
+Superb lyrebird
+Alpine she-oak skink
+Mountain swamp skink
+Corroboree frog|Southern corroboree frog
+Alpine tree frog
+Broad-toothed rat
+Common wombat
+Bogong moth
+Mountain katydid
+Alpine grasshopper
+Alpine silver xenica
+Small Apollo
+Phoebus Apollo
+Clouded Apollo
+Mountain ringlet
+Alpine ringlet
+Arran brown
+Glacier bear
+Glacier flea|snow flea
+Ice crawler|rock crawler
+Snow scorpionfly
+Snow fly
+Snow crane fly
+Alpine bumblebee
+Mountain bumblebee
+Lanza's alpine salamander
+Fire salamander
+Common toad
+Grass frog|common frog
+Himalayan toad
+Tibetan frog
+Plateau frog
+Lake Titicaca frog|Titicaca water frog
+Andean toad
+Marbled water frog
+Andean lizard
+Tree lizard
+Mountain short-horned lizard
+Greater short-horned lizard
+Sagebrush lizard
+Viviparous lizard|common lizard
+Alpine lizard
+Iberian rock lizard
+Pyrenean rock lizard
+Himalayan pit viper
+Hime habu
+Asp viper
+Adder|common European adder
+Orsini's viper|meadow viper
+Caucasian viper
+Mount Bulgar Dagh viper
+Prairie rattlesnake
+Twin-spotted rattlesnake
+Ridge-nosed rattlesnake
+Mountain garter snake
+Rubber boa
+Apollo snake
+Snowy owl
+Eurasian eagle-owl
+Great horned owl
+Boreal owl|Tengmalm's owl
+Pygmy owl
+Ural owl
+Tawny owl
+Himalayan owl
+Flammulated owl
+Golden-crowned kinglet
+Goldcrest
+Firecrest
+Bullfinch
+Brambling
+Siskin
+Lesser goldfinch
+Black-billed magpie
+Himalayan griffon vulture
+Black kite
+Upland buzzard
+Long-legged buzzard
+Rough-legged buzzard
+Saker falcon
+Gyrfalcon
+Lanner falcon
+Kestrel
+Prairie falcon
+Red-tailed hawk
+Swainson's hawk
+Ferruginous hawk
+Northern goshawk
+Sharp-shinned hawk
+Cooper's hawk
+Mountain hawk
+Brown trout
+Cutthroat trout
+Golden trout
+Arctic char
+Brook trout
+Bull trout
+Andean catfish
+Titicaca orestias
+Mountain galaxias
+Tibetan stone loach
+Amur tiger
+Siberian tiger
+Himalayan tiger
+Asian elephant
+Bushbuck
+Duiker
+Mountain duiker
+Abbott's duiker
+Red-fronted gazelle
+Rocky Mountain elk
+Rocky Mountain bighorn
+Pronghorn
+White-tailed deer
+Bison
+American bison
+European bison|wisent
+Wild boar
+Mountain pig
+Bearded pig
+Giant forest hog
+Raccoon
+Coyote
+Gray fox
+Ringtail
+Marten
+American marten
+Fisher
+Mink
+Skunk
+Striped skunk
+Western spotted skunk
+Yellow-pine chipmunk
+Hoary bat
+Big brown bat
+Townsend's big-eared bat
+Himalayan whiskered bat
+Mountain long-eared bat
+Long-eared bat
+Pipistrelle
+Alpine long-eared bat
+Andean flying squirrel
+Torrent tyrant
+Plumbeous sierra finch
+Mourning sierra finch
+Black-hooded sierra finch
+Glacier finch|white-winged diuca finch
+Andean siskin
+Hooded siskin
+Golden-billed saltator
+Andean negrito
+White-winged cinclodes
+Royal cinclodes
+Stout-billed cinclodes
+Bar-winged cinclodes
+Puna canastero
+Streak-throated canastero
+Giant conebill
+Ash-breasted sierra finch
+Puna yellow finch
+Bright-rumped yellow finch
+Greater yellow-finch
+Andean swallow
+Brown-bellied swallow
+White-collared swift
+Andean swift
+Shining sunbeam
+Great sapphirewing
+Tyrian metaltail
+Viridian metaltail
+Purple-backed thornbill
+Blue-mantled thornbill
+Ecuadorian hillstar
+White-sided hillstar
+Black-breasted hillstar
+Mountain velvetbreast
+Buff-winged starfrontlet
+Golden-breasted puffleg
+Andean emerald
+Mountain avocetbill
+Long-tailed sylph
+Andean pygmy owl
+White-throated screech owl
+Rufous-banded owl
+Andean guan
+Paramo pipit
+Paramo seedeater
+Tawny antpitta
+Yellow-eared parrot
+Mountain parakeet
+Andean parakeet
+Grey-hooded parakeet
+Rufous-fronted parakeet
+Scarlet-fronted parrot
+Thick-billed parrot
+Maroon-fronted parrot
+Mountain racket-tail
+Rock wallaby
+Brush-tailed rock-wallaby
+Yellow-footed rock-wallaby
+Long-footed potoroo
+Mountain dusky antechinus
+Spotted-tailed quoll
+Common ringtail possum
+Snow skink
+Tasmanian snow skink
+Mountain dragon lizard
+Highland copperhead|alpine copperhead
+Pygmy copperhead
+White's skink
+Baw Baw frog
+Spotted tree frog
+Alpine bog skink
+Himalayan bulbul
+Himalayan woodpecker
+Himalayan cuckoo
+Himalayan swiftlet
+Himalayan rubythroat
+White-tailed rubythroat
+Himalayan shortwing
+Himalayan quail
+Himalayan goldenback
+Himalayan buzzard
+Himalayan white-browed rosefinch
+Himalayan cutia
+Himalayan thrush
+Himalayan forest thrush
+Himalayan shrike-babbler
+Himalayan wren-babbler
+Himalayan bush robin
+Himalayan blue magpie|red-billed blue magpie
+Yellow-billed blue magpie
+Green magpie
+Grey treepie
+Long-tailed minivet
+Scarlet minivet
+Verditer flycatcher
+Ultramarine flycatcher
+Rufous-gorgeted flycatcher
+Slaty-blue flycatcher
+White-throated laughingthrush
+Streaked laughingthrush
+Variegated laughingthrush
+Chestnut-crowned laughingthrush
+Black-faced laughingthrush
+Elliot's laughingthrush
+Giant laughingthrush
+Black-throated bushtit
+Sooty bushtit
+White-browed fulvetta
+Rufous sibia
+Hoary-throated barwing
+Stripe-throated yuhina
+Whiskered yuhina
+Mrs. Gould's sunbird
+Green-tailed sunbird
+Black-throated sunbird
+Spectacled finch
+Gold-naped finch
+Scarlet finch
+Crimson-browed finch
+Collared grosbeak
+White-winged grosbeak
+Black-and-yellow grosbeak
+Brown bullfinch
+Red-headed bullfinch
+Orange bullfinch
+Tibetan bunting
+Godlewski's bunting
+Kozlov's bunting
+Tibetan lark
+Black-necked crane
+Demoiselle crane
+Bar-tailed treecreeper
+Hodgson's treecreeper
+Eurasian treecreeper
+Kashmir nuthatch
+White-cheeked nuthatch
+Snowy-browed nuthatch
+Giant nuthatch
+Chinese nuthatch
+Himalayan crow
+Hill pigeon
+Snow pigeon
+Speckled wood pigeon
+Wedge-tailed green pigeon
+Tibetan sandgrouse
+Pallas's sandgrouse
+Himalayan pied kingfisher
+Crested kingfisher
+Golden-breasted fulvetta
+Himalayan cuckooshrike
+Himalayan prinia
+Tibetan blackbird
+White-collared blackbird
+Grey-winged blackbird
+Chestnut thrush
+Long-tailed thrush
+Plain-backed thrush
+Dusky thrush
+Mistle thrush
+Fieldfare
+Mountain chiffchaff
+Hume's warbler
+Tickell's leaf warbler
+Sulphur-bellied warbler
+Alpine leaf warbler
+Lemon-rumped warbler
+Bonelli's warbler
+Grey-headed canary-flycatcher
+Rock sparrow
+Alpine sparrow
+Moussier's redstart
+Black redstart
+Bluethroat
+Northern wheatear
+Isabelline wheatear
+Desert wheatear
+Pied wheatear
+Finsch's wheatear
+Meadow pipit
+Rosy pipit
+Upland pipit
+Citrine wagtail
+Grey wagtail
+White wagtail
+Rock dove|rock pigeon
+Stock dove
+Common cuckoo
+Eurasian hoopoe
+Golden oriole
+Common crossbill
+Parrot crossbill
+Scottish crossbill
+Nutcracker
+Rock nuthatch
+Western rock nuthatch
+Eastern rock nuthatch
+Red-fronted serin
+Fire-fronted serin
+Syrian serin
+Crimson-winged finch
+Mongolian finch
+Desert finch
+Trumpeter finch
+Rock pipit
+Cretzschmar's bunting
+Cinereous bunting
+Ortolan bunting
+Corn bunting
+Yellowhammer
+Golden-winged grosbeak
+Socotra grosbeak
+Arabian partridge
+Philby's partridge
+Sand partridge
+See-see partridge
+Barbary partridge
+Red-legged partridge
+Grey partridge
+Daurian partridge
+Caucasian black grouse
+Siberian grouse
+Chinese goral
+Chinese serow
+Red serow
+Burmese serow
+Formosan rock macaque
+Formosan black bear
+Taiwan macaque
+Siberian musk deer
+Kashmir musk deer
+Black musk deer
+Kashmir stag|hangul
+Bukhara deer
+Kashmir grey langur
+Bukharan markhor
+Astor markhor
+Kabul markhor
+Bezoar ibex|wild goat
+Sindh ibex
+Afghan urial
+Ladakh urial
+Punjab urial
+Armenian mouflon
+Cyprus mouflon
+European mouflon
+Corsican mouflon
+Kazakhstan argali
+Karaganda argali
+Gobi argali
+Tibetan argali
+Snow mountain garter snake
+Tibetan hot-spring snake
+Tibetan toad-headed agama
+Himalayan agama
+Laudakia
+Himalayan newt
+Mandarin salamander
+Tibetan stream salamander
+Chinese giant salamander
+Japanese giant salamander
+Japanese black bear
+Japanese marten
+Japanese weasel
+Japanese dormouse
+Japanese pika
+Japanese giant flying squirrel
+Japanese stoat
+Japanese rock ptarmigan
+Copper pheasant
+Green pheasant
+Japanese accentor
+Japanese grosbeak
+Japanese wagtail
+Japanese bush warbler
+Siberian chipmunk
+Manchurian wapiti
+Siberian roe deer
+Amur leopard cat
+Ussuri brown bear
+Altai pika
+Altai marmot
+Long-tailed ground squirrel
+Mongolian pika
+Gobi bear|mazaalai
+Takhi|Przewalski's horse

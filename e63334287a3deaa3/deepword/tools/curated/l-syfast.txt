@@ -231,3 +231,145 @@ Permanent
 Abstain|abstain from food|go without food
 Go hungry
 Starve
+faster
+fastest
+speedier
+speediest
+quicker
+quickest
+superfast
+ultrafast
+lightning fast
+blindingly fast
+blinding
+dizzying
+breathtaking
+racy
+quick paced
+quick moving
+fast moving
+swift moving
+light footed
+nimble footed
+quick footed
+swift winged
+brisk paced
+zoom
+whizz
+whiz
+streaking
+streak
+bolting
+bolt
+dashing
+dash
+sprinting
+sprint
+running
+scurrying
+scampering
+scuttling
+hustling
+hastening
+hasten
+hurry
+hurrying
+speed up
+step on it
+step on the gas
+put your foot down
+floor it
+gun it
+hightail
+hightail it
+zip
+zipping
+whirl
+whirling
+flash
+flashing
+at breakneck speed
+at pace
+fast track
+fast tracked
+quick march
+expedited
+expedite
+snappily
+nimbly
+fleetly
+pacy
+pacey
+tearing
+haring
+belting
+pelting
+bombing
+barreling
+barrelling
+careering
+careening
+rocketing
+rocket
+jetting
+like a bullet
+like a speeding bullet
+like a cheetah
+like a hare
+like a whippet
+like a scalded cat
+like stink
+like the devil
+fast as lightning
+in nothing flat
+in jig time
+straightaway
+right away
+right now
+at once
+forthwith
+directly
+asap
+stat
+in a second
+in a minute
+in a moment
+in an instant
+spanking
+fasting
+go without
+refrain from eating
+hunger strike
+skip meals
+go on a fast
+keep the fast
+fixed firmly
+secured
+anchored
+bolted
+locked
+rooted
+embedded
+lodged
+wedged
+jammed
+steady
+stable
+unmovable
+unshakable
+unshakeable
+colorfast
+colourfast
+dyefast
+lightfast
+washfast
+true
+constant
+committed
+dedicated
+resolute
+unwavering
+held fast
+stuck fast
+hold fast
+stand fast

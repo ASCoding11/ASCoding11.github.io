@@ -183,6 +183,7 @@ trick or treaters
 ticket booth
 
 [add]
+# plural spellings that belong to the singular answer
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 # -- new answers
@@ -196,7 +197,7 @@ Chainsaw|chainsaws|chain saw
 Boogeyman|bogeyman|boogieman|boogie man|bogey man|boogey man
 Sheets|sheet|white sheets|white sheet|dust sheets|dust sheet|bedsheets|bed sheets
 Knocking|knocks|knocking sounds|knocking noises|banging|bangs
-Voices|voice|creepy voices|disembodied voices|ghostly voices
+Voices|voice|creepy voices|ghostly voices
 Creepy music|spooky music|eerie music|scary music|music|organ music
 Corpse|corpses|dead body|dead bodies
 Crypt|crypts|tomb|tombs|mausoleum
@@ -300,7 +301,7 @@ old furniture|dusty furniture|covered furniture|broken furniture|antique furnitu
 staircase|stairs|creaky stairs|spiral staircase|spiral stairs|stairway|grand staircase|steps|creaky steps|stairwell
 attic|loft|creepy attic|dusty attic
 basement|wine cellar|creepy basement|dark basement
-floorboards|creaky floor|creaky floors|creaking floor|creaking floorboards|squeaky floor|squeaky floors|squeaky floorboards|loose floorboards
+floorboards|creaky floor|creaky floors|creaking floor|creaking floorboards|squeaky floor|squeaky floors|squeaky floorboards
 frankenstein|frankenstein monster
 grim reaper|reaper
 piano|grand piano|old piano|player piano|haunted piano
@@ -356,6 +357,851 @@ damp|dampness|damp walls
 mummy|mummie
 gargoyle|gargoil
 banshee|bansee
+Cobwebbed chandelier
+Grandfather clock
+Pocket watch
+Hourglass
+Candlestick
+Matches
+Tinderbox
+Velvet curtains
+Lace curtains
+Four poster bed
+Iron bed
+Crib|cot
+Cradle
+High chair
+Rocking cradle
+Tea set
+China cabinet
+Grandfather chair
+Armchair
+Wingback chair
+Throne
+Chaise longue
+Bench
+Pew
+Stool
+Footstool
+Hat stand
+Coat rack
+Umbrella stand
+Walking stick|cane
+Top hat
+Bowler hat
+Old shoes
+Boots
+Wedding dress
+Veil
+Bridal gown
+Old clothes
+Nightgown
+Nightcap
+Bonnet
+Shawl
+Cloak
+Cape
+Hood
+Robe
+Gloves
+Pearl necklace
+Locket
+Ring
+Jewellery box|jewelry box
+Hair brush
+Comb
+Hand mirror
+Vanity table
+Dressing table
+Perfume bottle
+Powder puff
+Sewing machine
+Spinning wheel
+Loom
+Knitting needles
+Yarn
+Thimble
+Pin cushion
+Scissors
+Knife|knives
+Axe
+Hatchet
+Meat cleaver
+Butcher knife
+Saw
+Hammer
+Nails
+Pitchfork
+Scythe
+Sickle
+Shovel
+Spade
+Pickaxe
+Wheelbarrow
+Rake
+Crowbar
+Lock
+Padlock
+Key ring
+Bunch of keys
+Door handle
+Doorknob
+Rusty hinges
+Secret passage
+Secret door
+Hidden room
+Sliding panel
+Peephole
+Spy hole
+Portrait with moving eyes
+Paintings that watch you
+Banister
+Bannisters
+Landing
+Long corridor
+Cellar
+Vault
+Catacombs
+Tunnel
+Underground passage
+Sewer
+Drain
+# (merged into pipe)
+Boiler
+Furnace
+Coal chute
+Laundry chute
+Servants bell
+Servant quarters
+Servants stairs
+Pantry
+Larder
+Scullery
+Laundry room
+Conservatory
+Greenhouse
+Study
+Dining room
+Banquet hall
+Great hall
+Chapel
+Gallery
+Portrait gallery
+Music room
+Games room
+Billiard table
+Chess set
+Card table
+Playing cards
+Board games
+Marbles
+Spinning top
+Toy soldiers
+Tin toys
+Wind up toy
+Toy train
+Doll's head
+Doll parts
+Clown doll
+Monkey with cymbals|cymbal monkey
+Toy box
+Pram|baby carriage
+Swing
+Rocking chair moving on its own
+Hobby horse
+Carousel horse
+Wishing well
+Fountain
+Pond
+Swamp
+Marsh
+Lake
+Graveyard|cemetery
+Family tomb
+Open grave
+Coffin lid
+Sarcophagus
+Funeral wreath
+Wreath
+Flowers on a grave
+Black roses
+Lilies
+Bouquet
+Vase
+Dead plants
+Hedge maze
+Topiary
+Brambles
+Gnarled tree
+Willow tree
+Hanging tree
+Noose
+Gallows
+Guillotine
+Stocks
+Torture rack|rack
+Iron maiden
+Manacles
+Handcuffs
+Straitjacket
+Padded cell
+Asylum
+Operating table
+Surgical tools
+Hospital bed
+Wheelchair
+Gurney
+Stretcher
+Syringe
+Test tubes
+Beakers
+Laboratory
+Jars of specimens
+Pickled things
+Brain in a jar
+Formaldehyde
+Bubbling potions
+Glowing liquid
+Lightning machine
+Tesla coil
+Lever
+Switch
+Fuse box
+Generator
+Power cut
+Flickering candle
+Blown out candles
+Cold spot
+Cold breath
+Shiver
+Goosebumps
+Breath on your neck
+Tap on the shoulder
+Touch
+Whisper in your ear
+Child's laughter
+Singing
+Lullaby
+Humming
+Nursery rhyme
+Ghostly music
+Pipe organ
+Harpsichord
+Violin
+Harp
+Gramophone record
+Vinyl record
+Old radio
+White noise
+Snowy TV
+Video tape
+Film projector
+Slide projector
+Old camera
+Polaroid
+Photo album
+Old letters
+Love letters
+Will
+Last will and testament
+Deed
+Map
+Treasure map
+Treasure chest
+Suitcase
+Hat box
+Boxes
+Cardboard boxes
+Junk
+Clutter
+Heirlooms
+Ornaments
+Figurines
+Busts
+Marble bust
+Stone angel
+Weeping angel
+Cherub
+Gargoyles on the roof
+Spire
+Battlements
+Widow's walk
+Clock tower
+Chimney
+Roof
+Slate roof
+Broken shingles
+Gutter
+Drainpipe
+Shutters banging
+Rattling windows
+Window
+Bay window
+Round window
+Attic window
+Cracked mirror
+Broken mirror
+Mirror writing
+Fogged up mirror
+Handprint on glass
+Face in the window
+Figure at the window
+Silhouette
+Lady in white|white lady
+Woman in black
+Grey lady
+Headless ghost
+Headless knight
+Knight
+Ghost of a child
+Ghost bride
+Ghost dog
+Ghost cat
+Ghost train
+Former owner
+Previous owners
+Dead family
+Murderer
+Axe murderer
+Serial killer
+Slasher
+Masked man
+Stalker
+Hermit
+Old woman
+Old man
+Hag
+Crone
+Wizard
+Sorcerer
+Necromancer
+Cultist
+Cult
+Hooded figures
+Monk
+Nun
+Ghost nun
+Holy water
+Bible
+Rosary
+Garlic
+Wooden stake
+Silver bullet
+Salt
+Salt circle
+Sage
+Pentagram
+Runes
+Symbols
+Sigils
+Strange markings
+Occult books
+Necronomicon
+Scrolls
+Ancient manuscript
+Hieroglyphs
+Sarcophagus with mummy
+Egyptian artefacts
+Cursed mirror
+Cursed painting
+Annabelle
+Chucky
+Possession
+Possessed child
+Demon child
+Evil twin
+Doppelganger
+Changeling
+Imp
+Gremlin
+Troll
+Ogre
+Spider web
+Spiders' nest
+Egg sacs
+Bats in the belfry
+Rats in the walls
+Mice
+Cockroaches
+Termites
+Woodworm
+Dry rot
+Rot
+Rotten food
+Rotten floor
+Holes in the floor
+Collapsed ceiling
+Fallen beams
+Rubble
+Debris
+Overturned chairs
+Smashed plates
+Torn wallpaper
+Faded wallpaper
+Stains
+Blood splatter
+Bloody handprints
+Dripping blood
+Red paint
+Leaking pipes
+Puddles
+Flooded basement
+Bathtub
+Clawfoot bathtub
+Shower curtain
+Toilet
+Sink
+Taps turning on|taps
+Running water
+Old stove
+Wood stove
+Range
+Kettle
+Pots and pans
+Meat hook
+Butcher's block
+Chopping board
+Cleaver
+Rotten meat
+Severed head
+Severed hand
+Severed fingers
+Body parts
+Body
+Hanging body|hanging bodies
+Skeleton in the closet
+Ribcage
+Bone pile
+Fangs
+Teeth
+Claws
+Talons
+Tentacles
+Hair
+Long black hair
+Fingernails
+Scratching in the walls
+Thumping
+Rattling
+Clanking chains
+Dragging sounds
+Slamming doors
+Doors opening by themselves
+Moving furniture
+Floating objects
+Flying books
+Falling pictures
+Swinging chandelier
+Rocking chair rocking
+Music box playing
+Phone ringing
+Doorbell ringing
+Wind chimes
+Church bells
+Bell ringing
+Gong
+Clock striking midnight
+Midnight
+Full moon
+Crescent moon
+Night sky
+Driving rain
+Hail
+Gale
+Draughty windows
+Mist machine
+Spooky lighting
+Green light
+Red light
+Moonlight
+Ghost light
+Will o the wisp
+Orb of light
+Glowing eyes
+Yellow eyes
+Eyes in paintings
+Moving shadows
+Dark corners
+Blackout
+Cold draught
+Creepy atmosphere
+Footsteps upstairs
+Heavy breathing
+Wailing
+Cackling
+Maniacal laughter
+Growling
+Hissing
+Snarling
+Whispering voices
+EVP|electronic voice phenomenon
+Spirit box
+EMF meter
+Night vision camera
+Ghost hunting kit
+Thermal camera
+Clairvoyant
+Planchette
+Tea leaves
+Pendulum
+Tarot reader
+Haunted house tour guide
+Tour guide
+Visitors
+Screaming visitors
+Teenagers
+Kids on a dare
+Explorers
+Urbex
+Squatters
+Estate agent
+New family
+Haunted house attraction
+Rubber spiders
+Plastic skeleton
+Pop up scare
+Air cannon
+Air blast
+Laser maze
+Mirror maze
+Vortex tunnel
+Spinning tunnel
+Dark maze
+# (merged into hanging body)
+Waxworks
+Wax figures
+Mannequins
+Shop dummy
+Scarecrow in the attic
+Jack o lantern|jack-o-lantern
+Corn stalks
+Hay bales
+Hayride
+Tombstones in the yard
+Wrought iron gate
+Iron fence
+Picket fence
+Driveway
+Gravel path
+Path
+Front door
+Back door
+Cellar door
+Storm cellar
+Door chain
+Door knocker
+Lion head knocker
+Letterbox|mail slot
+Welcome mat
+Porch swing
+Veranda|verandah
+Balcony
+Courtyard
+Stables
+Barn
+Shed
+Outhouse
+Carriage
+Hearse carriage
+Old car
+Rusted car
+Abandoned car
+Bicycle
+Tricycle
+Ball
+Red balloon
+Balloon
+Kite
+Jump rope|skipping rope
+Hopscotch
+Chalk drawings
+Crayon drawings
+Children's drawings
+Scribbles
+Writing in blood
+Message on the mirror
+Diary entries
+Ledger
+Old map
+Floor plan
+Blueprints
+Obituary
+Death certificate
+Birth certificate
+Photographs with faces scratched out
+Wedding portrait
+Oil painting
+Landscape painting
+Empty frames
+Covered mirrors
+Draped mirrors
+Mirrors covered in black cloth
+Black cloth
+Black candles
+Red candles
+Melted wax
+Candle wax
+Incense
+Smell of smoke
+Smell of perfume
+Smell of decay
+Rotting smell
+Sulphur smell|sulfur smell
+Smell of roses
+Smell of pipe tobacco
+Pipe|pipes
+Cigar
+Ashtray
+Whisky decanter|decanter
+Wine glasses
+Goblet
+Chalice
+Silverware
+Candelabras
+Tablecloth
+Feast
+Rotten feast
+Wedding cake
+Mouldy cake
+Teacups
+Saucers
+Plates
+Chipped china
+Bowls
+Spoons
+Forks
+# (merged into knife)
+Bread
+Mould on the walls
+Moss
+Lichen
+Mushrooms
+Fungus
+Toadstools
+Roots
+Weeds through the floor
+Climbing ivy
+Creepers
+Thorn bushes
+Dead leaves
+Fallen leaves
+Crows on the roof
+Vultures
+Ravens on the gate
+Owl hooting
+Black dog
+Hellhound
+Wolf howl
+Fox
+Stray cat
+Cats
+Eyes of a cat
+Snake in the bath
+Lizards
+Slugs
+Snails
+Leeches
+Bedbugs
+Lice
+Fleas
+Ants
+Wasps nest
+Hornets
+Bees
+Swarm of flies
+Bluebottle
+Dead flies
+Moths
+Dust motes
+Cobwebs everywhere
+Grime
+Soot
+Ashes
+Embers
+Burnt wood
+Fire damage
+Charred walls
+Scorch marks
+Ghost of a fire victim
+Nailed shut door
+Bars on the windows
+Forbidden room
+Red room
+Room 237
+Sealed room
+Bricked up wall
+Hidden body
+Body in the wall
+Bones in the cellar
+Secret grave
+Unmarked grave
+Ancient burial ground
+Piano playing itself
+Pianola
+Toccata and fugue
+Creaking stairs
+Creaky floorboards
+Loose floorboard|loose floorboards
+Squeaky hinges
+Squeaking
+Groaning pipes
+Rattling pipes
+Clanging radiator
+Radiator
+Ceiling fan
+Light bulb
+Bare light bulb
+Pull cord
+Light switch
+Lamp shade
+Torn lampshade
+Tiffany lamp
+Candle sconce
+Wall sconce
+Torch sconce
+Flaming torch
+Fire poker
+Fire irons
+Bellows
+Mantelpiece
+Mantel clock
+Coat of arms
+Shield
+Crossed swords
+# (merged into sword)
+Sword|swords
+Dagger
+Spear
+Halberd
+Mace
+Crossbow
+Bow and arrow
+Musket
+Old pistol
+Rifle
+Shotgun
+Gun cabinet
+Hunting trophies
+Mounted deer head
+Bear skin rug
+Tiger skin rug
+Stuffed owl
+Stuffed bird
+Empty birdcage
+Fish tank
+Glass dome
+Bell jar
+Butterfly collection
+Insect collection
+Pinned butterflies
+Shrunken head
+Voodoo mask
+Tribal mask
+Venetian mask
+Plague doctor mask
+Plague doctor
+Gas mask
+Hockey mask
+Leather mask
+Ghostface mask
+Michael Myers
+Freddy Krueger
+Jason Voorhees
+Leatherface
+Pennywise
+Dracula
+Bride of Frankenstein
+Frankenstein's monster
+Igor
+Hunchback
+Phantom of the Opera
+Invisible man
+Creature
+Swamp monster
+Blob
+Ghoul in the cellar
+Wendigo
+Slender Man
+Bloody Mary
+La Llorona
+Casper
+Slimer
+Scooby Doo
+Addams Family
+Lurch
+Cousin Itt
+Wednesday Addams
+Munsters
+Beetlejuice
+Haunted Mansion
+Hitchhiking ghosts
+Madame Leota
+Stretching room
+Doom buggy
+Ghost host
+Disembodied voice|disembodied voices
+Floating head
+Floating candles
+Floating sheet
+Ghost in a sheet
+Bedsheet ghost
+Pillowcase
+Blankets
+Quilt
+Patchwork quilt
+Mattress
+Stained mattress
+Pillow
+Under the bed
+Closet door
+Wardrobe door
+Drawers
+Bureau
+Roll top desk
+Quill
+Inkwell
+Fountain pen
+Letter opener
+Wax seal
+Envelope
+Postcard
+Telegram
+Candlestick phone
+Intercom
+Speaking tube
+Bell pull
+Service bells
+Elevator|lift shaft
+Cage lift
+Rickety stairs
+Ladder
+Attic ladder
+Hatch
+Rafters
+Beams
+Insulation
+Eaves
+Chimney sweep
+Ghost maid
+Cook
+Gardener
+Gravedigger
+Undertaker
+Mortician
+Embalming table
+Morgue
+Toe tag
+Body bag
+Funeral parlour|funeral home
+Death mask
+Hair locks
+Mourning jewellery
+Victorian photographs
+Post mortem photos
+Spirit photography
+Ectoplasm photos
+Daguerreotype
+Tintype
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

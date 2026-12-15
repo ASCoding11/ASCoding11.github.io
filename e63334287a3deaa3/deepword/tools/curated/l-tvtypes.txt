@@ -123,6 +123,638 @@ beauty pageant
 [deep]
 
 [add]
+# ---- batch additions
+legal procedural
+medical procedural
+hospital soap
+workplace drama
+newsroom drama
+journalism drama
+political comedy
+military comedy
+war comedy
+historical comedy
+period comedy
+sci fi comedy
+fantasy comedy
+horror comedy
+dance drama
+teen musical
+comedy horror
+comedy western
+space drama
+submarine drama
+naval drama
+aviation drama
+disaster drama
+survival drama
+outback drama
+frontier drama
+pioneer drama
+small town drama
+rural drama
+city drama
+paternity show
+confrontation talk show
+tabloid talk show
+relationship talk show
+advice show
+self help show
+therapy show
+psychology show
+life coach show
+dating advice show
+etiquette show
+manners show
+home cleaning show
+laundry show
+budget show
+couponing show
+thrift show
+upcycling show
+quilting show
+art tutorial show
+calligraphy show
+photography show
+filmmaking show
+cartoon making show
+model railway show
+lego building show
+toy making show
+robot building show
+invention show
+inventors show
+science fair show
+eclipse coverage
+weather special
+volcano documentary
+dinosaur documentary
+prehistoric documentary
+archaeology documentary
+egyptology show
+ancient history show
+mythology show
+religion documentary
+philosophy show
+economics show
+geography show
+map show
+quiz for kids
+brain teaser show
+crossword show
+number puzzle show
+logic show
+# ---- batch additions
+detective show
+cop show
+courtroom drama
+firefighter drama
+espionage drama
+legal thriller
+crime drama
+mystery drama
+hardboiled detective
+forensic drama
+serial killer drama
+mafia drama
+cartel drama
+legal comedy
+medical comedy
+school comedy
+college comedy
+multi camera sitcom
+single camera comedy
+laugh track sitcom
+sadcom
+comedy of manners
+sketch show
+quiz show
+general knowledge quiz
+kids game show
+celebrity game show
+cash prize game show
+puzzle game show
+quiz bowl
+baking show
+singing competition
+modeling competition
+design competition
+art competition
+glassblowing competition
+pottery competition
+sewing competition
+woodworking competition
+hairdressing competition
+makeup competition
+island dating show
+blind dating show
+arranged marriage show
+marriage show
+relationship show
+docu-reality
+reality sitcom
+celebrity docuseries
+lifestyle reality show
+rich people reality show
+real housewives show
+flipping show
+makeover show
+fashion makeover show
+car makeover show
+auto restoration show
+car repair show
+motorsport coverage
+racing show
+sports highlights show
+live sports
+fantasy sports show
+esports broadcast
+pre game show
+post game show
+olympics coverage
+world cup coverage
+boxing broadcast
+mixed martial arts show
+golf broadcast
+fishing tournament show
+chess broadcast
+horse racing coverage
+nature show
+veterinary show
+pet show
+zoo documentary
+ocean documentary
+astronomy show
+gadget review show
+tech news
+computer show
+nature special
+cultural documentary
+food documentary
+concert special
+battle of the bands show
+variety talent show
+newsmagazine
+cable news
+political commentary
+celebrity interview show
+satirical news show
+comedy news show
+morning news show
+breakfast show
+primetime soap
+prime time drama
+evening soap
+podcast show
+video podcast
+youtube series
+limited series
+procedural drama
+serialized drama
+prestige drama
+prestige tv
+cult show
+thanksgiving special
+easter special
+valentines day special
+summer special
+birthday special
+animated special
+anime series
+cgi cartoon
+puppetry show
+educational cartoon
+preschool cartoon
+kids sitcom
+kids competition show
+kids cooking show
+kids science show
+kids talk show
+kids variety show
+teen mystery
+teen thriller
+college drama
+young adult drama
+urban fantasy
+sword and sorcery
+fairy tale show
+science fiction drama
+space western
+apocalyptic drama
+utopian drama
+techno thriller
+cyber thriller
+steampunk
+alternate history
+historical drama
+medieval drama
+roman epic
+viking drama
+samurai drama
+jidaigeki
+wuxia
+xianxia
+martial arts drama
+swashbuckler
+pirate show
+action comedy
+action thriller
+survival reality
+wilderness survival show
+bushcraft show
+hiking show
+camping show
+road trip show
+backpacking show
+food network show
+restaurant makeover show
+cooking competition show
+recipe show
+baking competition show
+cake show
+barbecue show
+wine show
+food truck show
+diner show
+eating challenge show
+mukbang
+asmr
+meditation show
+aerobics show
+health and wellness show
+medical talk show
+plastic surgery show
+cosmetic surgery show
+dermatology show
+pimple popping show
+hospital reality show
+cops reality show
+border control show
+airport security show
+traffic cop show
+car chase show
+bounty hunter show
+repo show
+appraisal show
+roadshow
+flea market show
+garage sale show
+salvage show
+junkyard show
+gold mining show
+logging show
+fishing reality show
+crab fishing show
+ice road show
+towing show
+engineering documentary
+megastructure show
+science experiment show
+myth busting show
+quiz panel show
+comedy quiz
+stand up comedy show
+comedy central show
+sketch comedy show
+parody show
+send up
+mockumentary series
+found footage
+dramatized documentary
+reenactment show
+historical reenactment
+crime reenactment
+paranormal investigation show
+cryptid show
+bigfoot show
+psychic show
+medium show
+horoscope show
+prayer show
+faith based drama
+christian show
+childrens bible show
+reality game show
+strategy reality show
+survival competition
+hidden cam show
+prank tv
+funniest videos show
+clip show series
+list show
+countdown special
+best of show
+retrospective
+tribute show
+memorial special
+music awards
+film awards
+tv awards
+sports awards
+pageant show
+cheerleading show
+dance reality show
+ballet show
+opera broadcast
+theatre broadcast
+musical theatre show
+stage play broadcast
+symphony broadcast
+classical music show
+jazz show
+country music show
+hip hop show
+rap battle show
+fashion week coverage
+hair show
+nail show
+makeup tutorial show
+infomercial show
+weather forecast
+traffic and weather
+bingo show
+gambling show
+casino show
+personal finance show
+startup competition
+shark tank style show
+reality business show
+boss swap show
+undercover boss show
+workplace reality show
+office reality show
+docuseries about sports
+behind the scenes sports show
+hard knocks style show
+sports reality show
+coaching show
+fitness competition
+strongman show
+ninja warrior show
+extreme sports show
+skateboarding show
+surfing show
+action sports show
+sumo broadcast
+rodeo broadcast
+bull riding
+horse show
+equestrian show
+car racing broadcast
+formula one coverage
+nascar coverage
+motocross broadcast
+air show
+fireworks special
+parade broadcast
+coronation broadcast
+state funeral broadcast
+political convention
+election debate
+parliament broadcast
+congress broadcast
+c span
+public affairs show
+town hall
+radio show on tv
+phone in quiz
+student news
+lecture show
+open university
+science lecture
+how to show
+handyman show
+allotment show
+farming programme
+agricultural show
+nature reserve show
+birdwatching show
+wildlife rescue show
+pet rescue show
+animal hospital
+pet makeover show
+dog training show
+horse whisperer show
+cat show
+aquarium show
+fish tank show
+tiny house show
+off grid show
+van life show
+houseboat show
+moving abroad show
+relocation show
+holiday home show
+cruise show
+hotel show
+hotel makeover show
+bar rescue show
+kitchen nightmares show
+cake boss style show
+cupcake show
+chocolate show
+candy show
+dessert show
+ice cream show
+pizza show
+burger show
+cheap eats show
+competitive eating
+food challenge show
+butcher show
+fishing cooking show
+hunting cooking show
+tailgating show
+grill show
+smoking meat show
+diners drive ins show
+road food show
+travel food series
+spelling show
+math show
+reading show
+storytime show
+story telling show
+poetry show
+book show
+book club show
+literary show
+film review show
+movie review show
+critic show
+hollywood gossip
+paparazzi show
+fashion police show
+oscars broadcast
+grammys broadcast
+emmys broadcast
+song festival
+music festival coverage
+glastonbury coverage
+concert broadcast
+unplugged session
+live music session
+studio session
+music talk show
+dance party show
+dance music show
+disco show
+american bandstand style show
+teen dance show
+pop music show
+top of the pops style show
+video jockey show
+radio simulcast
+sitcom spin off
+backdoor pilot
+anthology horror
+slasher series
+gothic horror
+folk horror
+body horror
+creature feature
+werewolf show
+witch show
+demon show
+exorcism show
+cult drama
+religious drama
+bible drama
+epic drama
+saga
+generational drama
+melodrama
+tearjerker
+weepie
+romance series
+historical romance
+regency romance
+period romance
+romantic fantasy
+romantic thriller
+nordic crime
+tartan noir
+british crime drama
+american sitcom
+korean variety show
+k variety
+japanese variety show
+japanese game show
+chinese variety show
+taiwanese drama
+thai drama
+filipino teleserye
+teleserye
+pinoy drama
+pakistani drama
+turkish dizi
+arabic drama
+ramadan series
+egyptian drama
+latin telenovela
+mexican telenovela
+brazilian novela
+colombian narconovela
+narconovela
+spanish series
+french series
+german krimi
+krimi
+italian fiction series
+australian soap
+aussie drama
+canadian sitcom
+nollywood series
+african drama
+russian series
+israeli drama
+thai lakorn
+lakorn
+bl drama
+boys love drama
+idol drama
+trendy drama
+asadora
+taiga drama
+ova
+ona
+chibi anime
+seinen
+josei
+kodomo
+idol anime
+sports manga show
+harem anime
+kaiju show
+henshin hero show
+kamen rider style show
+cartoon block
+saturday morning show
+after school special
+very special episode
+childrens drama
+childrens sitcom
+childrens anthology
+childrens magazine show
+kids magazine show
+kids news show
+kids quiz show
+kids reality show
+kids cooking competition
+kids talent show
+nursery rhyme show
+sesame street style show
+edutainment
+infotainment
+docutainment
+reality tv
+unscripted show
+scripted show
+soap opera spin off
+web soap
+miniseries drama
+anthology special
+season finale
+series finale
+cliffhanger episode
+holiday episode
+crossover event
+marathon
+binge series
+original series
+network show
+cable show
+premium cable show
+public broadcasting
+pbs show
+bbc show
+community television
+local tv show
+regional news
+foreign language show
+dubbed show
+subtitled show
+sign language show
+silent show
+pantomime
+panto
+christmas panto
+puppet comedy
+ventriloquist show
+mentalist show
+hypnotist show
+escape artist show
+acrobatics show
+juggling show
+clown show
+cooking demo
+televised lottery
+nature cam
+reaction show
+game review show
+anime review show
+tech review
+toy review show
 # ---- more spellings for answers the list already has
 cartoon|animated show|animated series|cartoon show|animated|animations|toons|animation show|kids cartoon|cartoon series
 sitcom|sitcoms|situation comedy|comedy show|comedies|comedy series|funny show|tv comedy|sit com|funny

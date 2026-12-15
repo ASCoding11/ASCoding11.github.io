@@ -93,6 +93,122 @@ espy
 once over
 
 [add]
+gawp
+gaze at
+stare at
+look at
+look upon
+look on
+look around
+look about
+look out
+look in on
+look round
+have a look
+have a gander
+have a butchers
+have a squiz
+have a dekko
+have a shufti
+have a peek
+have a peep
+have a glance
+have a look see
+take a gander
+take a peek
+take a peep
+take a glance
+take a squint
+take a butchers
+cast an eye over
+run your eye over
+run an eye over
+cast a glance
+dart a glance
+shoot a glance
+steal a glance
+sneak a look
+take a gander at
+clap eyes on
+set eyes on
+lay your eyes on
+eyes on
+keep watch
+keep tabs on
+keep a lookout
+keep a weather eye on
+keep an eye out
+be on the lookout
+stand watch
+gaze upon
+squint at
+peer at
+peer into
+goggle at
+gape at
+gawk at
+stare down
+stare out
+eye up
+eye over
+look daggers
+glare at
+lour
+lower
+glimpse at
+glance at
+glance over
+glance through
+dip into
+skim through
+skim over
+scan over
+browse through
+riffle through
+flip through
+page through
+sift through
+check over
+check up on
+inspect closely
+examine closely
+view closely
+regard closely
+reconnoiter
+reconnoitre
+scout out
+spy on
+spy out
+snoop around
+nose about
+poke around
+peek at
+peep at
+peek in
+peep through
+peek through
+watch closely
+surveil
+eyeball it
+gawk around
+lock onto
+home in
+zero in
+focus on
+concentrate on
+witness firsthand
+take a dekko
+cop a look
+cop a squiz
+cop an eyeful
+get an eyeful
+lamp
+clock it
+peep it
+scope
+check it
+lookit
+lo and behold
 # ---- more spellings for answers the list already has (the forms of each verb)
 see|sees|seeing|saw|seen
 watch|watches|watching|watched

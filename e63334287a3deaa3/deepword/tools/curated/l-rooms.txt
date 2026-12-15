@@ -121,6 +121,113 @@ jack and jill bathroom
 [deep]
 
 [add]
+Throne room
+Swimming pool room
+Bakehouse
+Brewhouse
+Treasury
+Audience chamber
+Drawing room formal|formal living room
+Open plan kitchen
+Kitchen diner
+Wine cave
+Loft bedroom
+Twin room
+Nursery room
+Summer house
+Atrium room
+Reception hall
+Grand hall
+Office space
+Den office
+Library room
+Writing room
+Cosy room
+Cubby
+Cubby hole|cubbyhole
+Fireplace room
+Family den
+Ping pong room
+Bowling room
+Sports room
+Hammam
+Bridal suite
+Junior suite
+Wardrobe room
+Gun safe room
+Food store
+Cool room
+Root cellar room
+Mangle room
+Side entrance
+Water tank room
+Pump room
+Workshop garage
+Double garage
+Single garage
+Hay loft
+Hayloft
+Tack room
+Feed room
+Fish room
+Reptile room
+Craft studio
+Model room
+Museum room
+Trophy cabinet room
+Memorabilia room
+Sports den
+Man cave garage
+Teen hangout
+Chill room
+Half landing
+Gallery landing
+Balcony room
+Attic storage
+Attic study
+Panic room bunker
+Basement den
+Cellar bar
+Receiving room
+Banqueting hall
+Banquet hall
+Serving room
+Butlers room
+Servants bedroom
+Nannys room
+Au pair suite
+Cook's room
+Chauffeurs flat
+Ladies maid room
+Boot hall
+Closet chamber
+Cabinet
+Study chamber
+Oratory
+Chapel room
+Butsuma
+Musalla
+Ondol room
+Sarang
+Anbang
+Diwan khana
+Dalan
+Vestibule entry
+Atrium hall
+Greenhouse room
+California room
+Box closet
+Bonus space
+Rec hall
+Music salon
+Smoking lounge
+Whisky room
+Tasting cellar
+Brewing room
+Cheese cave
+Meat locker
+Pastry room
+Summer kitchen room
 # ---- more spellings for answers the list already has
 kitchen|kitchens|the kitchen|kichen|kitchin|eat in kitchen|galley kitchen|galley|cookhouse
 bedroom|bedrooms|bed room|my room|my bedroom|bedchamber|bed chamber|chamber|sleeping room|sleeping quarters|bedrom|second bedroom|third bedroom|back bedroom|front bedroom|small bedroom|single bedroom|double bedroom

@@ -159,6 +159,8 @@ st austell
 st anton
 
 [add]
+# plural spellings that belong to the singular answer
+saint ann|saint annes
 # Landmarks named after a saint.
 St Peter's Basilica|st peters|saint peters basilica|st peters square|saint peters square
 St Paul's Cathedral|saint pauls cathedral|st pauls london
@@ -212,8 +214,8 @@ St Francis Bay|saint francis bay|cape st francis
 # Britain and Ireland.
 Bury St Edmunds|bury saint edmunds
 St John's Wood|st johns wood|saint johns wood
-St Leonards|saint leonards|st leonards on sea
-St Annes|lytham st annes|saint annes
+St Leonards|st leonards on sea
+St Annes|lytham st annes
 St Mawes|saint mawes
 St Agnes|saint agnes
 St Just|saint just
@@ -277,6 +279,440 @@ san buenaventura|ventura
 san carlos de bariloche|bariloche
 saint germain en laye|saint germain|st germain|saint germain des pres
 san miguel de tucuman|tucuman
+San Marino California
+San Gabriel Valley
+San Fernando Valley
+San Francisco Bay
+San Pablo Bay
+San Diego Bay
+Santa Monica Mountains
+San Gabriel Mountains
+San Bernardino Mountains
+Santa Ana Mountains
+San Jacinto Mountains
+Santa Lucia Range
+Santa Ynez Mountains
+San Juan Mountains
+Santa Rita Mountains
+Santa Catalina Mountains
+Santa Ana River
+San Gabriel River
+San Lorenzo River
+San Juan River
+San Pedro River
+San Antonio River
+San Jacinto River
+San Marcos River
+San Saba
+San Saba River
+San Augustine Texas|san augustine
+San Elizario
+San Benito Texas
+San Juan Texas
+San Diego Texas
+San Patricio
+Santa Elena Canyon
+San Clemente Island
+San Nicolas Island
+San Miguel Island
+Santa Barbara Island
+San Juan Bautista
+San Juan Capistrano mission|mission san juan capistrano
+Mission San Luis Rey|san luis rey
+San Gabriel Mission
+Mission San Jose
+Mission San Xavier del Bac|san xavier del bac
+San Miguel Chapel
+San Carlos Borromeo
+San Lucas
+San Martin California
+San German Puerto Rico
+San Sebastian Puerto Rico
+San Lorenzo Puerto Rico
+Santa Isabel Puerto Rico
+Santa Rosa Beach
+Santa Rosa Florida
+Santa Rosa County
+St Johns River
+St Croix River
+St Joseph River
+St Francis
+St Lawrence Seaway
+Gulf of St Lawrence
+St Lawrence Island
+St Paul Island
+St George Island
+St Matthew Island
+St Elias Mountains
+Mount St Helens
+St Clair River
+Lake St Francis
+St Mary's City|st marys city
+St Michaels Maryland
+St Augustine Beach
+East St Louis
+St Charles Missouri
+St Joseph Missouri
+St Cloud Minnesota
+South St Paul
+West St Paul
+St Albans Vermont
+St Ignace Michigan
+St Joseph Michigan
+St Johns Michigan
+St Marys Ohio
+St Marys Pennsylvania
+St Marys Georgia
+St Simons
+St George Utah
+St Anthony Idaho
+St Maries Idaho
+St Helena California
+St Helens Oregon
+St Bernard Louisiana
+St Martinville Louisiana
+St Landry Parish
+St Charles Parish
+St James Parish
+St John the Baptist Parish
+St Mary Parish
+St Francis Kansas
+St Marys Kansas
+St Peter Minnesota
+St Michael Alaska
+St Paul Alaska
+St John's Newfoundland|st johns newfoundland
+St Catharines Ontario
+St Thomas Ontario
+St Marys Ontario
+St Albert Alberta
+Saint-Laurent
+Saint-Lambert
+Saint-Leonard|saint leonards
+Saint-Hubert
+Saint-Bruno
+Saint-Georges Quebec
+Sainte-Agathe-des-Monts
+Saint-Sauveur
+Saint-Tite
+Saint-Pierre and Miquelon|saint pierre et miquelon
+Saint Barthelemy
+Saint Vincent and the Grenadines
+Saint Kitts and Nevis
+St Thomas Virgin Islands
+St Croix Virgin Islands
+St John Virgin Islands
+Saint-Louis Senegal
+Sao Tome and Principe
+Saint Helena Ascension and Tristan da Cunha
+Santa Isabel island
+San Cristobal island
+San Cristobal Galapagos
+San Pedro Sula
+Santa Ana El Salvador
+San Miguel El Salvador
+San Cristobal de las Casas
+San Miguel de Cozumel
+San Felipe Baja
+San Quintin
+San Andres island
+Santiago de Cuba
+Santiago de los Caballeros
+Santiago del Estero
+Santiago de Queretaro
+Santa Clara Cuba
+Santa Rosa de Copan
+San Ignacio Belize
+San Pedro Belize
+San Lorenzo Paraguay
+San Juan Argentina
+San Luis Argentina
+San Rafael Argentina
+San Isidro Argentina
+San Nicolas Argentina
+Santa Rosa Argentina
+San Fernando del Valle de Catamarca
+Santiago de Cali|cali
+San Andres y Providencia
+Santa Marta Colombia
+San Cristobal Venezuela
+San Felipe Venezuela
+San Fernando de Apure
+Santa Ana de Coro|coro
+San Fernando Trinidad
+Saint George's Grenada
+San Fernando Spain
+San Javier Spain
+San Cristobal de La Laguna|la laguna
+San Sebastian de la Gomera
+Santa Pola Spain
+Sant Cugat
+Sant Boi
+Sant Adria
+Sant Feliu
+Sant Joan
+Santiago de Compostela Cathedral
+San Millan de la Cogolla
+San Vicente de la Barquera
+Santillana del Mar
+San Juan de Gaztelugatxe
+Santo Tirso
+Sao Joao da Pesqueira
+Sao Jorge island
+Sao Martinho do Porto
+Sao Pedro do Sul
+Santo Tomas Philippines
+San Fernando Pampanga
+San Pablo Laguna
+Santa Rosa Laguna
+San Juan Metro Manila
+San Carlos Negros
+San Jose Mindoro
+San Mateo Rizal
+Sankt Peter-Ording
+Sankt Anton am Arlberg
+Sankt Blasien
+Sankt Georgen
+Sankt Andreasberg
+Sankt Veit an der Glan
+St Florian Abbey
+Little St Bernard Pass
+St Gotthard tunnel
+San Bernardino tunnel
+St Margrethen
+St Niklaus
+St Ursanne
+St Imier
+Sint-Michielsgestel
+Sint-Oedenrode
+Sint Maartensdijk
+Sint-Genesius-Rode
+Saint-Gilles Belgium
+Sint-Joost
+Saint-Hubert Belgium
+Saint-Denis Reunion
+Saint-Pierre Reunion
+Saint-Paul Reunion
+Saint-Benoit Reunion
+Saint-Remy-de-Provence
+Saint-Martin-de-Re
+Saint-Cirq-Lapopie
+Saint-Guilhem-le-Desert
+Saint-Savin
+Saint-Flour
+Saint-Amand-les-Eaux
+Saint-Valery-sur-Somme
+Saint-Maur
+Saint-Sulpice
+Saint-Eustache church
+Saint-Michel Paris|place saint michel
+Boulevard Saint-Germain
+Saint-Lazare|gare saint lazare
+Faubourg Saint-Honore
+St Petersburg Hermitage
+St Isaac's Cathedral|st isaacs cathedral
+St Michael's Golden-Domed Monastery
+St Vitus Cathedral
+St Wenceslas Square|wenceslas square
+St Stephen's Basilica Budapest|st stephens basilica
+San Marco
+San Giorgio Maggiore
+San Michele
+Santa Maria Maggiore
+San Giovanni in Laterano|st john lateran|archbasilica of st john lateran
+San Paolo fuori le Mura|st paul outside the walls
+San Lorenzo Florence
+San Miniato al Monte
+Sant'Angelo|castel santangelo
+Ponte Sant'Angelo
+Santa Lucia Naples
+Santa Severina
+San Leo
+Santo Stefano
+San Fruttuoso
+San Pietro in Vincoli
+Sankt Petri
+St Petri Church
+St Nicholas Church
+St Nicholas Abbey
+St Mary's Abbey
+St Augustine's Abbey
+St Albans Cathedral
+St Edmundsbury Cathedral
+St Asaph Cathedral
+St Davids Cathedral
+St Giles Cathedral
+St Magnus Cathedral
+St Mungo's Cathedral|glasgow cathedral
+St Michael's Mount
+St Martin-in-the-Fields
+St Bartholomew's Hospital|barts
+St Thomas' Hospital|st thomas hospital
+St George's Hospital
+St Mary's Hospital
+St Katharine Docks
+St Mary Axe
+St James's Palace
+St Pancras station
+St Ives Cornwall
+St Ives Cambridgeshire
+St Austell Bay
+St Mary's Isles of Scilly
+St Martin's Isles of Scilly
+St Agnes Isles of Scilly
+St Andrews Links
+St Andrews University
+St Fillans
+St Boswells
+St Cyrus
+St Combs
+St Ives Bay
+St Margaret's at Cliffe
+St Margarets
+St Helens Merseyside
+Ottery St Mary
+Bury St Edmunds Abbey
+St Columb Major
+Llanelli
+Llanbedr
+Llandeilo
+Llangollen
+Llanfairpwllgwyngyll
+Kilkenny Castle
+Kilmarnock
+Kildonan
+Kilbride
+Kirkoswald
+St Patrick's Cathedral Dublin
+St Stephen's Green
+St Patrick's Island
+St Kevin's Way
+St Columba Iona|iona abbey
+Mont Saint-Michel Bay
+Sant Sadurni
+San Pedro Garza Garcia
+San Juan Teotihuacan
+Santa Ana Chiautempan
+San Pedro Cholula
+Santa Rosalia
+San Ignacio Baja California
+San Jose de Gracia
+San Carlos Sonora
+Basilica of Saint-Denis
+Saint-Denis Paris
+Sainte-Genevieve Missouri
+Santa Rosa Island
+Santo Domingo de la Calzada
+St Florian
+Sao Jose
+Sao Goncalo
+Sao Joao de Ver
+Sao Bernardo do Campo
+Sao Jose do Rio Preto
+Sao Vicente Brazil
+Santo Amaro
+Santa Maria Rio Grande do Sul
+Sao Lourenco
+Sao Cristovao Rio
+Sao Conrado
+Santa Teresa Rio
+Sao Francisco river|sao francisco
+Sao Sebastiao island|ilhabela
+Sao Luis Maranhao
+Santa Barbara County
+San Diego County
+San Bernardino County
+San Mateo County
+Santa Clara County
+San Luis Obispo County
+San Joaquin County
+San Francisco Peaks
+San Francisco Volcanic Field
+San Juan Hill
+San Juan National Forest
+San Isabel National Forest
+St Vrain
+St Charles Illinois
+St Anne Illinois
+St Joseph Indiana
+St Croix Falls
+St Francis Wisconsin
+St Augustine Lighthouse
+St Lucie County
+Port St Joe
+St Petersburg Beach
+St Armands Key|st armands circle
+San Carlos Island
+St Joseph Peninsula
+St Vincent Island
+St Andrews State Park
+St Marks Lighthouse
+St Helena Island South Carolina
+St Stephen South Carolina
+St Matthews South Carolina
+St Pauls North Carolina
+St Mary's County
+St Michael Barbados|saint michael barbados
+St James Barbados
+St Philip Barbados
+St Lucy Barbados
+St Ann Jamaica|saint ann
+St Catherine Jamaica|saint catherine parish
+St Elizabeth Jamaica
+St Andrew Jamaica
+St Thomas Jamaica
+St Mary Jamaica
+St Ann's Bay
+St John's Antigua
+Saint-Pierre Martinique
+Saint-Francois Guadeloupe
+Saint-Georges French Guiana
+St George's Bermuda
+St David's Bermuda
+St Davids Wales
+St Brides Bay
+St Govan's Chapel|st govans head
+St Tudno
+St Asaph Wales
+St Mellons
+St Athan
+St Bees Head
+St Albans Abbey
+St Osyth
+St Germans
+St Erth
+St Keverne
+St Endellion
+St Columb Minor
+St Day
+St Mawgan
+St Breward
+St Teath
+St Minver
+St Just in Roseland
+St Ninian's Isle
+St Kilda Melbourne
+St Kilda Scotland
+St Marys Sydney
+St Leonards Sydney
+St Ives Sydney
+St Peters Adelaide
+St Arnaud
+St Helens Tasmania
+St Lucia South Africa|isimangaliso st lucia
+St Francis Bay South Africa
+Port St Mary
+St Peter Port Guernsey
+St Helier Jersey
+St Aubin
+St Ouen Jersey
+St Sampson
+Sant Llorenc
+Santa Eulalia Ibiza
+Santa Ponsa
+San Agustin Gran Canaria
+San Andres Tenerife
+Santiago del Teide
 
 [drop]
 santa ana|san joaquin

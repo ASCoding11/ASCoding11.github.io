@@ -59,6 +59,37 @@ louisiana black bear
 [deep]
 
 [add]
+Asiatic black bear|asian black bear|asiatic bear
+Indochinese black bear
+Mexican black bear|east mexican black bear
+Olympic black bear
+Haida Gwaii black bear|queen charlotte black bear|queen charlotte islands black bear
+Vancouver Island black bear
+Kenai black bear
+California black bear
+New Mexico black bear
+Eastern black bear
+Dall Island brown bear
+Sitka brown bear
+Kenai brown bear
+Barren-ground grizzly|tundra grizzly|barren ground grizzly
+Scandinavian brown bear
+Carpathian brown bear
+Pyrenean brown bear
+Caucasian brown bear
+Dinaric brown bear
+Tian Shan brown bear|tien shan brown bear|tien shan bear
+Ungava brown bear
+Bergman's bear|bergmans bear
+Arctotherium|south american short faced bear
+Arctodus
+Deninger's bear|deningers bear
+Auvergne bear|ursus minimus
+Agriotherium
+Indarctos
+Ursavus|dawn bear
+Plionarctos
+Kretzoiarctos
 # Other names people type, and the short forms where the bare name is unmistakable.
 polar bear|polar|nanook
 grizzly bear|grizz|silvertip|silvertip bear

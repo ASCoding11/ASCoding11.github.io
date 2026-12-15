@@ -92,6 +92,162 @@ verdigris
 carolina blue
 
 [add]
+Navy blue
+Teal blue
+Turquoise blue
+Turquoise green
+Aqua green
+Cyan blue
+Lime green
+Olive green
+Mint green
+Emerald green
+Jade green
+Sapphire blue
+Cobalt blue
+Azure blue
+Cerulean blue
+Indigo blue
+Moss green
+Sage green
+Denim blue
+Bright teal
+Fluorescent green
+Acid green
+Electric green
+Electric teal
+Brunswick green
+Lincoln green
+Hooker's green|hookers green
+Terre verte
+Cobalt green
+Scheele's green|scheeles green
+Prussian green
+Bluebird
+Blue jay
+Kingfisher blue
+Blue lagoon
+Lagoon
+Tropical blue
+Tropical green
+Ice
+Horizon blue
+Twilight blue
+Bluebonnet
+Delphinium blue
+Gentian blue
+Forget me not blue
+Hydrangea blue
+Granny Smith green
+Key lime
+Khaki green
+Snooker green|pool table green
+Money green
+Mint julep
+Absinthe green
+Green tea
+Coke bottle green
+Tourmaline green
+Peridot
+Tsavorite
+Chrysoprase
+Amazonite
+Aventurine
+Moldavite
+Variscite
+Larimar
+Blue topaz
+Blue zircon
+Tanzanite
+Iolite
+Sodalite
+Azurite
+Celestite
+Kyanite
+Blue agate
+Indicolite
+Paraiba
+Ultramarine blue
+French ultramarine
+Indanthrone blue
+Berlin blue
+Bremen blue
+Woad
+Woad blue
+Eton blue
+Ucla blue
+Smurf blue
+Shrek green
+Hulk green
+Grinch green
+Alien green
+Traffic light green
+Blue black
+Green grey|green gray
+Grey green|gray green
+Grey blue|gray blue
+Misty blue
+Christmas green
+Holly green
+Verdant
+Viridescent
+Glaucous green
+Statue of Liberty green
+Blue raspberry
+Blue curacao
+Blue ink
+Blueprint blue
+Cyanotype blue
+Imperial blue
+Greek blue
+Santorini blue
+Chefchaouen blue
+Jodhpur blue
+Un blue|united nations blue
+Islamic green
+St Patrick's blue|st patricks blue
+Ocean green
+Pool blue
+Swimming pool blue
+Algae green
+Swamp green
+Lettuce green
+Cucumber green
+Broccoli green
+Spinach green
+Kale green
+Pickle green
+Jalapeno green
+Melon green
+Grape green
+Jade stone
+Cookie Monster blue
+Stitch blue
+Genie blue
+Ultramarine green
+Paris blue
+Chinese blue
+Antwerp blue
+Navy seal
+Oxford
+Cambridge
+Bamboo green
+Rainforest green
+Fir green
+Cypress green
+Mint leaf
+Herb green
+Pastel teal
+Pastel mint
+Pastel turquoise
+Dusty blue
+Dusty green
+Muted green
+Muted blue
+Royal green
+Turquoise teal
+Lime yellow
+Chartreuse yellow
 # Every blue and green on the list that the filter's short list of names leaves out.
 Light blue
 Light green

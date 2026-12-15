@@ -105,6 +105,7 @@ firecracker roll
 amaebi
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has: the rolls
 california|cali|california maki|crab avocado|crab and avocado|kani avocado
 spicy tuna|spicy tuna maki|spicy maguro
@@ -286,7 +287,7 @@ Sushi cake|sushi tower|sushi stack
 Sushi pizza
 Sushi donut|sushi doughnut
 Sushi bake
-Sushi taco
+Sushi taco|sushi tacos
 # ---- regional styles from Japan
 Ehomaki|eho maki|lucky direction roll
 Battera
@@ -348,7 +349,703 @@ Zuke|zuke maguro|marinated tuna
 Kobujime|kombu cured fish
 Nishin|herring
 Aka ebi|red shrimp|argentine red shrimp
-Geso|squid tentacles|squid legs
+Geso|squid legs
 Yari ika|spear squid
 Komochi konbu|herring roe on kelp|kazunoko kombu
 Tobiuo|flying fish
+Yellowtail nigiri
+Octopus nigiri
+Squid nigiri
+Scallop nigiri
+Mackerel nigiri
+Sea urchin nigiri
+Salmon roe nigiri
+Fatty tuna nigiri
+Red snapper nigiri
+Sweet shrimp nigiri
+Crab nigiri
+Salmon roll
+Avocado roll
+Eel roll
+Shrimp roll
+Crab roll
+Scallop roll
+Yellowtail roll
+Tuna sashimi
+Yellowtail sashimi
+Octopus sashimi
+Scallop sashimi
+Unagi
+Hamachi
+Sake nigiri
+Negitoro roll
+Ume maki
+Oshinko maki
+Tamago maki
+Ikura gunkan
+Uni gunkan
+Tobiko gunkan
+Negitoro gunkan
+Tuna mayo gunkan
+Crab salad roll
+Spicy tuna roll
+Spicy salmon roll
+Spicy yellowtail roll
+Spicy crab roll
+Spicy scallop roll
+Spicy shrimp roll
+Spicy eel roll
+Spicy octopus roll
+Spicy squid roll
+Spicy lobster roll
+Spicy crawfish roll
+Spicy tuna crispy rice
+Crispy rice
+Salmon crispy rice
+Shrimp tempura roll
+Soft shell crab roll
+Spider roll
+Lobster tempura roll
+Crab tempura roll
+Sweet potato tempura roll
+Tempura roll
+Crunch roll
+Crunchy roll
+Crunchy shrimp roll
+Crunchy spicy tuna roll
+Philly roll|philadelphia roll
+Cream cheese roll
+Salmon cream cheese roll
+Bagel roll
+New York roll
+Boston roll
+Alaska roll
+Alaskan roll
+Seattle roll
+Hawaii roll
+Hawaiian roll
+Florida roll
+Texas roll
+Vegas roll
+Arizona roll
+Miami roll
+Chicago roll
+Detroit roll
+Atlanta roll
+Dallas roll
+Houston roll
+Denver roll
+Portland roll
+Vancouver roll
+BC roll
+Toronto roll
+Montreal roll
+Canada roll
+Mexican roll
+Mexico roll
+Tijuana roll
+Cajun roll
+Louisiana roll
+Kentucky roll
+Carolina roll
+Pittsburgh roll
+Jersey roll
+Hollywood roll
+Malibu roll
+Santa Monica roll
+San Francisco roll
+Golden Gate roll
+Sunrise roll
+Sunshine roll
+Moonlight roll
+Midnight roll
+Rising sun roll
+Fire roll
+Volcano roll
+Lava roll
+Dynamite roll
+Bomb roll
+Atomic roll
+Rocket roll
+Tornado roll
+Hurricane roll
+Typhoon roll
+Thunder roll
+Lightning roll
+Rainbow roll
+Dragon roll
+Red dragon roll
+Black dragon roll
+Green dragon roll
+Golden dragon roll
+White dragon roll
+Blue dragon roll
+Fire dragon roll
+Dragon fly roll
+Caterpillar roll
+Butterfly roll
+Spider man roll
+Batman roll
+Superman roll
+King Kong roll
+Monster roll
+Tiger eye roll
+Lion roll
+Panda roll
+Bear roll
+Snake roll
+Cobra roll
+Viper roll
+Scorpion roll
+Phoenix roll
+Eagle roll
+Hawk roll
+Crazy roll
+Crazy horse roll
+Shaggy dog roll
+Yum yum roll
+Pink lady roll
+Lady roll
+Geisha roll
+Samurai roll
+Ninja roll
+Shogun roll
+Sumo roll
+Emperor roll
+Queen roll
+King roll
+Princess roll
+Angel roll
+Devil roll
+Heaven roll
+Paradise roll
+Love roll
+Sweetheart roll
+Valentine roll
+Lover roll
+Kiss roll
+Romeo roll
+Juliet roll
+Honeymoon roll
+Wedding roll
+Baby roll
+Happy roll
+Lucky roll
+Fortune roll
+Lucky seven roll
+Number one roll
+Super roll
+Special roll
+House roll
+Chef's special roll
+Signature roll
+Omakase
+Moriawase
+Sushi platter
+Sushi boat
+Sushi combo
+Bento sushi
+Futomaki roll
+Uramaki roll
+Hosomaki roll
+Temaki|hand roll cone
+Cone roll
+Salmon hand roll
+Tuna hand roll
+Spicy tuna hand roll
+Eel hand roll
+Crab hand roll
+Toro hand roll
+Scallop hand roll
+Salmon skin hand roll
+Uni hand roll
+Ikura hand roll
+Yellowtail hand roll
+Shrimp tempura hand roll
+California hand roll
+Salmon skin roll
+Eel skin roll
+Salmon tataki
+Aburi scallop
+Aburi toro
+Flamed salmon
+Seared scallop
+Seared yellowtail
+Blackened tuna
+Poke roll
+Kaisendon
+Tekkadon
+Ikuradon
+Unidon
+Sake don
+Bara chirashi
+Edomae chirashi
+Kansai chirashi
+Saba oshizushi
+Saba battera
+Kakinoha sushi
+Masu sushi
+Ayu sushi
+Hamo sushi
+Kaki sushi
+Sasa sushi
+Kaburazushi
+Ika sushi|ikazushi
+Kobumaki
+Hatahata zushi
+Nare sushi
+Iizushi
+Kumihimo sushi
+Mosaic sushi
+Shikai maki
+Hanamaki
+Hanazushi
+Rose sushi
+Flower sushi
+Kawaii sushi|deco sushi
+Character sushi
+Temari sushi
+Sushi ball
+Sushi sphere
+Sushi cupcake
+Sushi bomb
+Sushi nachos
+# (merged into sushi taco)
+Sushi crepe
+Rice sandwich
+Gimbap|kimbap
+Chungmu gimbap
+Mayak gimbap
+Tuna kimbap
+Cheese kimbap
+Bulgogi kimbap
+Kimchi kimbap
+Triangle kimbap
+Fusion sushi
+Tex mex roll
+Kimchi roll
+Bulgogi roll
+Korean roll
+Thai roll
+Chinese roll
+Peking duck roll
+Duck roll
+Beef roll
+Steak roll
+Wagyu roll
+Horse nigiri|basashi
+Chicken roll
+Teriyaki chicken roll
+Chicken katsu roll
+Pork katsu roll
+Tonkatsu roll
+Bacon roll
+Ham roll
+Spam roll
+Spam musubi
+Musubi
+Hot dog roll
+Fried chicken roll
+Popcorn chicken roll
+Karaage roll
+Egg roll sushi
+Omelette roll
+Tamagoyaki
+Dashimaki
+Datemaki
+Kazari maki roll
+Vegan roll
+Vegetarian roll
+Veggie roll
+Veggie futomaki
+Inari sushi
+Inarizushi pockets
+Tofu skin sushi
+Tofu roll
+Fried tofu roll
+Mushroom roll
+Shiitake roll
+Shiitake nigiri
+Enoki roll
+Eringi nigiri
+Tomato nigiri
+Asparagus roll
+Carrot roll
+Spinach roll
+Kale roll
+Pickled radish roll
+Takuan roll
+Gobo roll
+Burdock roll
+Yamagobo roll
+Okra roll
+Natto roll
+Tamago roll
+Kanpyo roll
+Futo maki vegetable
+Shiso roll
+Ume shiso roll
+Cucumber avocado roll
+Mango avocado roll
+Mango roll
+Strawberry roll
+Fruit roll
+Banana roll
+Dessert sushi
+Chocolate sushi
+Candy sushi
+Rice krispie sushi
+Fruit sushi
+Sweet sushi
+Peanut avocado roll
+Sweet potato roll
+Japanese sweet potato roll
+Kabocha roll
+Pumpkin tempura roll
+Jalapeno roll
+Spicy mayo roll
+Cream cheese tempura roll
+Deep fried philly roll
+Baked roll
+Baked scallop roll
+Baked crab roll
+Baked lobster roll
+Lobster roll
+Crawfish roll
+King crab roll
+Snow crab roll
+Dungeness crab roll
+Blue crab roll
+Imitation crab roll
+Surimi roll
+Shrimp roll tempura
+Ebi fry roll
+Ebi nigiri
+Prawn nigiri
+Tiger prawn nigiri
+Spot prawn nigiri
+Sweet shrimp
+Langoustine nigiri
+Lobster nigiri
+Scallop
+Hotate nigiri
+Mirugai nigiri
+Geoduck nigiri
+Abalone nigiri
+Oyster nigiri
+Mussel nigiri
+Clam nigiri
+Squid
+Baby octopus
+Octopus
+Squid tentacle|squid tentacles
+Squid roll
+Sea urchin
+Salmon roe
+Trout roe
+Cod roe
+Caviar
+Caviar nigiri
+Wasabi tobiko
+Black tobiko
+Red tobiko
+Yuzu tobiko
+Ankimo nigiri
+Shirako nigiri
+Sea cucumber
+Konowata
+Roe
+Anago nigiri
+Eel sauce roll
+Unagi roll
+Anago roll
+Uni roll
+Ikura roll
+Toro roll
+Otoro nigiri
+Chutoro nigiri
+Akami nigiri
+Bigeye tuna
+Albacore tuna
+Bonito nigiri
+King salmon
+Sockeye salmon
+Coho salmon
+Atlantic salmon
+Rainbow trout
+Char
+Arctic char
+Steelhead
+Smoked salmon roll
+Lox roll
+Smoked eel
+Smoked mackerel
+Marinated mackerel
+Sardine nigiri
+Pickled herring
+Shad
+Spotted sardine
+Anchovy
+Black sea bream
+Alfonsino
+Black rockfish
+Lionfish
+Sole
+Turbot
+Striped bass
+Black cod
+Sablefish
+Cod
+Pollock
+Trevally
+Yellowtail kingfish
+Mahi mahi
+Sailfish
+Opah
+Moonfish
+Escolar nigiri
+Pompano
+Tilapia
+Barramundi
+Rosy seabass
+Thread sail filefish
+Leatherjacket
+Fugu sashimi
+Rock trout
+Glass fish
+Sand lance
+Lance fish
+Masu salmon
+Mackerel pike
+Red gurnard
+Bluefish
+Mullet
+Grey mullet
+Goatfish
+Parrotfish
+Wrasse
+Rabbitfish
+Sea perch
+Sea chub
+Japanese halfbeak
+Skate
+Red king crab
+Kani nigiri
+Kanikama nigiri
+Maguro zuke
+Soy marinated tuna
+Konbujime
+Cured salmon
+Gravlax roll
+Ceviche roll
+Poke nigiri
+Tartare roll
+Negitoro don
+Tuna salad roll
+Salmon salad roll
+Masago roll
+Tobiko roll
+Ikura sashimi
+Sushi sampler
+Conveyor belt sushi|kaiten sushi
+Supermarket sushi
+Grocery store sushi
+Convenience store sushi
+Mini sushi
+Bite size sushi
+Gourmet sushi
+Edomae sushi
+Kyoto sushi
+Osaka sushi
+Hokkaido sushi
+Okinawa sushi
+Nagasaki sushi
+Kanazawa sushi
+Hiroshima sushi
+Hakata sushi
+Tokyo style sushi
+Kansai style sushi
+Sushi roll
+Maki roll
+Inside out roll
+Half roll
+Party roll
+Mini roll
+Hand rolled sushi
+Pressed box sushi
+Pickled sushi
+Leaf wrapped sushi
+Kelp wrapped sushi
+Egg wrapped sushi
+Fukusa sushi
+Chakin sushi
+Cucumber wrapped roll
+Naruto maki
+Soy paper roll
+Rice paper roll
+Lettuce wrap roll
+Riceless roll
+Sashimi roll
+Low carb roll
+Brown rice roll
+Black rice roll
+Purple rice sushi
+Quinoa roll
+Cauliflower rice sushi
+Keto sushi
+Sushi without rice
+Sushi bake roll
+Izumidai
+Kurodai
+Chidai
+Kinmedai nigiri
+Nodoguro nigiri
+Mutsu
+Medai
+Hirasaba
+Gomasaba
+Masaba
+Kingu salmon
+Beni zake
+Toki shirazu
+Nijimasu
+Iwana
+Yamame
+Kasugo
+Kohada nigiri
+Shinko
+Sumi ika nigiri
+Kensaki ika
+Surume ika
+Madako
+Iidako
+Bai gai
+Akagai nigiri
+Torigai nigiri
+Mategai nigiri
+Kaki nigiri
+Iwagaki
+Kuruma ebi nigiri
+Shima ebi
+Budo ebi
+Tenaga ebi
+Mizudako nigiri
+Ika somen
+Ikura shoyuzuke
+Sujiko nigiri
+Mentai mayo
+Mentaiko nigiri
+Kazunoko nigiri
+Uni ikura don
+Kurage
+Tobiuo nigiri
+Kamasu nigiri
+Sayori nigiri
+Kisu nigiri
+Hatahata nigiri
+Shirauo nigiri
+Ainame nigiri
+Kanpachi nigiri
+Hiramasa nigiri
+Buri nigiri
+Inada
+Warasa
+Wakashi
+Tsubasu
+Meji maguro
+Mebachi
+Minami maguro
+Katsuo tataki
+Saba bo sushi
+Kyoto saba sushi
+Toyama masu sushi
+Nara kakinoha
+Okayama barazushi
+Kagoshima sakezushi
+Sakezushi
+Kansai battera
+Hamachi kama
+Hamachi crudo
+Salmon jalapeno roll
+Spicy hamachi roll
+Hamachi roll
+Unagi avocado roll
+Ebi avocado roll
+Salmon mango roll
+Tuna mango roll
+Spicy tuna avocado roll
+Spicy tuna cucumber roll
+Salmon avocado cucumber roll
+Shrimp cucumber roll
+Crab avocado roll
+Crab cucumber roll
+Tuna tempura roll
+Salmon tempura roll
+Eel tempura roll
+Fried oyster roll
+Kaki fry roll
+Fried calamari roll
+Calamari roll
+Squid tempura roll
+Spicy salmon tempura roll
+Cherry blossom roll
+Spring roll sushi
+Summer roll sushi
+Autumn roll
+Winter roll
+Snow roll
+Snowflake roll
+Ocean roll
+Sea roll
+Seafood roll
+Seafood dynamite
+Kamikaze roll
+Mount Fuji roll
+Fuji roll
+Tokyo roll
+Osaka roll
+Kyoto roll
+Sapporo roll
+Okinawa roll
+Kobe roll
+Nagoya roll
+Ginza roll
+Shibuya roll
+Harajuku roll
+Hot night roll
+Orange roll
+Red roll
+Black roll
+White roll
+Green roll
+Gold roll
+Silver roll
+Jade roll
+Pearl roll
+Diamond roll
+Crystal roll
+Ruby roll
+Emerald roll
+Sapphire roll
+Amazing roll
+Awesome roll
+Perfect roll
+Ultimate roll
+Mega roll
+Jumbo roll
+Giant roll
+Double crunch roll
+Double salmon roll
+Double tuna roll
+Triple threat roll
+Salmon lover roll
+Tuna lover roll
+Eel lover roll
+Pink panther roll
+Pink roll
+Purple roll
+Fantasy roll
+Magic roll
+Wonder roll
+Mystery roll
+Secret roll

@@ -34,3 +34,27 @@ new zealand rock wren
 reunion ibis
 # Guineafowl roost in trees and fly up to them every night: fine for 697, wrong here.
 guinea fowl
+# Weak fliers added for 697 (they can fly, if rarely).
+Quail
+California quail
+Bobwhite quail
+Gambel's quail
+Japanese quail
+Button quail
+Chukar
+Grey partridge
+Red legged partridge
+Partridge
+Red junglefowl
+Francolin
+Spurfowl
+Megapode
+Scrubfowl
+Curassow
+Chachalaca
+Emu wren
+Fernbird
+Bristlebird
+Rockfowl
+Plains wanderer
+Wild turkey

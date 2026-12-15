@@ -181,6 +181,67 @@ In Spite of All the Danger|in spite of all the danger
 That Means a Lot|that means a lot
 If You've Got Trouble|if youve got trouble
 Not Guilty|not guilty beatles
+Baby You're a Rich Man|baby youre a rich man
+I Call Your Name
+Bésame Mucho|besame mucho
+Searchin'|searchin|searching
+Like Dreamers Do
+Hello Little Girl
+Love of the Loved
+Three Cool Cats
+The Sheik of Araby|sheik of araby
+You'll Be Mine|youll be mine
+Cayenne
+12-Bar Original|12 bar original|twelve bar original
+You Know What to Do
+Come and Get It
+Teddy Boy
+Junk
+All Things Must Pass
+What's the New Mary Jane|whats the new mary jane
+Child of Nature
+Circles
+Sour Milk Sea
+Step Inside Love
+Los Paranoias
+Lucille
+I Got a Woman
+Sure to Fall
+Clarabella
+Young Blood
+Carol
+Soldier of Love
+Lend Me Your Comb
+Johnny B. Goode|johnny b goode
+Memphis, Tennessee|memphis tennessee|memphis
+To Know Her Is to Love Her
+Nothin' Shakin'|nothin shakin|nothing shakin
+I'm Gonna Sit Right Down and Cry|im gonna sit right down and cry
+Crying, Waiting, Hoping|crying waiting hoping
+Don't Ever Change|dont ever change
+Ooh! My Soul|ooh my soul
+The Hippy Hippy Shake|hippy hippy shake
+Sweet Little Sixteen
+Lonesome Tears in My Eyes
+So How Come
+I Just Don't Understand|i just dont understand
+A Shot of Rhythm and Blues|shot of rhythm and blues
+Some Other Guy
+That's All Right|thats all right
+I Forgot to Remember to Forget
+Too Much Monkey Business
+I'm Talking About You|im talking about you
+Shout
+Hallelujah I Love Her So
+Take Good Care of My Baby
+Mailman, Bring Me No More Blues|mailman bring me no more blues
+How Do You Do It
+Rip It Up
+Shake, Rattle and Roll|shake rattle and roll
+Blue Suede Shoes
+Why (Can't You Love Me Again)|why cant you love me again
+Glad All Over
+Sgt. Pepper's Lonely Hearts Club Band (Reprise)|sgt peppers reprise|sgt peppers lonely hearts club band reprise
 
 [drop]
 # Data copies of hand-written songs: their names are spellings above.

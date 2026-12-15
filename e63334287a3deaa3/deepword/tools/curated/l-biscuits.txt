@@ -153,6 +153,214 @@ pfeffernusse
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+wafer roll|wafer rolls
+monte carlo biscuit|monte carlo biscuits
+candy cookie|candy cookies
+raspberry thumbprint|raspberry thumbprints
+bear claw cookie
+chocolate dipped shortbread
+chocolate covered oreo
+peppermint bark cookie
+# (merged into candy cookie)
+snickers cookie
+twix cookie
+rocky road cookie
+trail mix cookie
+breakfast cookie
+protein cookie
+keto cookie
+vegan cookie
+gluten free cookie
+sugar free cookie
+banana oat cookie
+apple pie cookie
+cherry cookie
+chocolate cherry cookie
+blueberry cookie
+raspberry white chocolate cookie
+lemon blueberry cookie
+key lime cookie
+orange cranberry cookie
+coconut macadamia cookie
+macadamia nut cookie
+walnut cookie
+cashew cookie
+chocolate walnut cookie
+espresso cookie
+coffee cookie
+mocha cookie
+tiramisu cookie
+matcha cookie
+black sesame cookie
+ube cookie
+pandan cookie
+chai cookie
+cardamom cookie
+lavender cookie
+rose cookie
+molasses crinkle|molasses crinkles
+brown sugar cookie
+salted caramel cookie
+caramel cookie
+butterscotch cookie|butterscotch cookies
+dark chocolate chip cookie
+triple chocolate cookie
+chocolate fudge cookie
+mint cookie
+andes mint cookie|andes mint cookies
+funfetti cookie|funfetti cookies
+confetti cookie|confetti cookies
+sprinkle sugar cookie
+spritz
+russian tea cake
+chinese almond cookie
+walnut cookies
+peach cookies
+pumpkin chocolate chip cookie|pumpkin chocolate chip cookies
+sweet potato cookie
+carrot cookie
+zucchini cookie
+oatmeal cranberry cookie
+oatmeal butterscotch cookie|oatmeal butterscotch cookies
+oatmeal peanut butter cookie
+peanut butter oatmeal cookie
+flourless peanut butter cookie
+three ingredient peanut butter cookie
+nutella cookie|nutella cookies
+graham cracker cookie
+chocolate graham cracker|chocolate graham crackers
+cinnamon graham cracker|cinnamon graham crackers
+goldfish grahams
+rolled wafer|rolled wafers
+wafer roll
+cream wafer|cream wafers
+chocolate wafer|chocolate wafers
+strawberry wafer|strawberry wafers
+lemon wafer
+wafer cookie
+ice cream wafer
+fan wafer
+chocolate digestive
+caramel digestive
+chocolate hobnob
+milk chocolate hobnob
+flapjack hobnob
+ginger snap
+cornish wafer
+custard cream sandwich
+lotus biscoff|biscoff
+fox's viennese
+fox's crunch cream
+jacob's cream cracker
+crawford's shortbread
+shortbread fingers
+chocolate shortbread
+lavender shortbread
+golden crunch
+oaties
+abbey crunch
+nice
+coconut macaroon
+almond macaroon
+cantuccini
+savoiardi
+danish butter cookies
+kjeks
+syltkakor
+pebernødder
+speculaas
+spritsen
+pain d'épices
+bretzel
+sablé breton
+petit lu
+lu biscuits
+bn biscuits
+lotus speculoos
+nürnberger lebkuchen
+linzer augen
+husarenkrapferl
+neapolitaner wafers
+hanuta wafer
+choco leibniz
+toruń gingerbread
+kifli
+rožky
+yubileynoe
+kaak
+britannia marie gold
+britannia bourbon
+britannia nice time
+hide and seek fab
+sunfeast
+hello panda
+choco pie biscuit
+custas
+milka choco cookie
+oreo cakesters
+nabisco wafers
+animal crackers
+iced animal crackers
+nutter butter bites
+fudge covered grahams
+e.l. fudge
+keebler fudge stripes
+coconut dreams
+sandies
+soft batch
+nestle toll house cookie
+neiman marcus cookie
+tate's bake shop
+lofthouse sugar cookie
+pfeffernüsse
+# (merged into raspberry thumbprint)
+buckeye cookies
+fudge crinkles
+gingersnaps
+soft gingerbread cookies
+gingerbread woman
+iced gingerbread
+sugar cut outs
+cookie pie
+blondie cookies
+brookie
+cookie butter cookies
+cornflake crunchies
+chocolate crunchies
+crunchie biscuits
+oat and raisin biscuit
+fruit and oat biscuit
+stem ginger biscuits
+oaty biscuits
+chocolate malted milk
+jammie dodgers mini
+mini cheddars
+wagon wheels
+jaffa cakes mini
+# (merged into monte carlo biscuit)
+iced vovo biscuits
+arnott's shapes
+# (merged into sao)
+salada
+tim tams
+anzac
+melting moments
+yo yos
+river biscuit
+kingstons
+cookies and cream biscuits
+choc wheaten
+fruit pillows
+biscuit
+ginger biscuit
+lemon biscuit|lemon biscuits
+orange biscuit
+chocolate orange biscuit
+jam biscuit
+sandwich biscuit
+cheese biscuit
+savoury biscuit
 # ---- more spellings for answers the list already has
 chocolate chip cookie|chocolate chip cookies|choc chip cookies|chocolate chunk cookie|toll house cookie|toll house|tollhouse cookie|chocolate chip biscuit|choc chip biscuit|cookies|biscuits|chocolate chunk
 oreo|oreo cookie|double stuf oreo|double stuffed oreo|golden oreo|golden oreos|mint oreo|oreo thins|mega stuf oreo
@@ -180,7 +388,7 @@ speculoos|biscoff cookie|biscoff cookies|biscoff biscuit|biscoff biscuits|lotus 
 double chocolate cookie|double chocolate chip cookie|chocolate cookie|chocolate cookies|double choc chip|double choc cookie|triple chocolate|chocolate chocolate chip|double chocolate chip
 white chocolate macadamia|white chocolate macadamia nut|white chocolate macadamia cookie|macadamia cookie|white chocolate cookie|white choc chip cookie|white chocolate chip cookie|white chocolate macadamia nut cookie
 m&m cookie|m&m cookies|m and m cookie|m and m cookies|mnm cookie|candy cookie
-graham cracker|graham|honey maid|honey graham|honey grahams|cinnamon graham crackers|chocolate graham crackers|graham biscuits
+graham cracker|graham|honey maid|honey graham|honey grahams|graham biscuits
 nutter butter|nutter butters|nutterbutter|nutter butter cookie
 animal biscuits|animal cookies|animal cracker|barnums animals|barnum's animal crackers|frosted animal cookies|frosted animal crackers|circus animal cookies|circus animals|mothers circus animals|animals biscuits|cadbury animals|galletas de animalitos|pink and white animal cookies
 macaroon|coconut macaroons|macaroons coconut|kokosmakronen|coconut kisses|besitos de coco|kokosmakroner
@@ -194,7 +402,7 @@ trefoils|trefoil|shortbread girl scout cookie
 do si dos|do si do|dosidos|peanut butter sandwich girl scout cookie
 party rings|party ring biscuits|foxs party rings|iced rings
 malted milk|malted milk biscuit|malted milk biscuits|malt biscuit|malt biscuits|malt o milk
-pink wafer|wafer biscuit|sugar wafers|sugar wafer|vanilla wafers cream|strawberry wafers|chocolate wafers|cream wafers|wafer biscuits|voortman wafers
+pink wafer|wafer biscuit|sugar wafers|sugar wafer|vanilla wafers cream|wafer biscuits|voortman wafers
 chocolate finger|chocolate finger biscuit|cadbury chocolate fingers|choc fingers
 penguin|penguin biscuit|penguins biscuit|mcvities penguin
 kit kat|kit kats|kitkats|kit kat bar|kit kat chunky
@@ -316,9 +524,9 @@ subway cookie|subway cookies|millie's cookies|ben's cookies|millies|bakery cooki
 Christmas cookie|christmas cookies|holiday cookies|holiday cookie|xmas cookies|christmas biscuits|christmas biscuit|bredele|vanocni cukrovi|plaetzchen|platzchen|weihnachtsplaetzchen|butterplatzchen
 frosted cookies|frosted sugar cookies|frosted sugar cookie|lofthouse cookies|lofthouse|lofthouse cookie|iced sugar cookies|pink frosted cookies|grocery store sugar cookies|soft frosted cookies
 cutout cookies|cut out cookies|cookie cutter cookies|roll out cookies|rolled cookies|cut out sugar cookies|shaped cookies|decorated cookies|iced biscuits|iced cookies|royal icing cookies|decorated sugar cookies
-sprinkle cookies|funfetti cookies|confetti cookies|rainbow sprinkle cookies|galletas de gragea|sprinkle cookie
-molasses cookies|molasses cookie|molasses crinkles|soft molasses cookies|ginger molasses cookies|joe froggers
-lemon cookies|lemon cookie|lemon biscuits|lemon crinkle cookies|lemon shortbread|lemon drop cookies
+sprinkle cookies|rainbow sprinkle cookies|galletas de gragea|sprinkle cookie
+molasses cookies|molasses cookie|soft molasses cookies|ginger molasses cookies|joe froggers
+lemon cookies|lemon cookie|lemon crinkle cookies|lemon shortbread|lemon drop cookies
 cinnamon cookies|cinnamon cookie|cinnamon biscuits|canelitas
 meringue cookies|meringues|meringue kisses|meringue cookie|forgotten cookies|suspiros|paciencia
 Rainbow cookie|rainbow cookies|italian rainbow cookies|seven layer cookies|tricolor cookies|venetians cookies|italian flag cookies|neapolitan cookies
@@ -328,12 +536,12 @@ Stuffed cookie|stuffed cookies|filled cookies|nutella stuffed cookie
 Coconut cookies|coconut cookie|coconut biscuits|coconut biscuit|coconut crunch|krispie
 pinwheel|pinwheel cookies|pinwheel cookie|swirl cookies|spiral cookies
 Achappam|rose cookies|rosette cookies|rosettes|kokis|achu murukku|rosette cookie
-Barquillo|barquillos|wafer rolls|rolled wafers|cream wafer rolls|pirouline|pirouettes|pirouette cookies|cigarette russe|cigarettes russes|neules|caprice wafers
+Barquillo|barquillos|cream wafer rolls|pirouline|pirouettes|pirouette cookies|cigarette russe|cigarettes russes|neules|caprice wafers
 Oblea|obleas
 Hodu-gwaja|hodugwaja|walnut cookie korean|hodo kwaja
 Jodenkoek|jodenkoeken
 candy cane cookies|candy cane cookie|peppermint cookies
-hazelnut cookies|hazelnut cookie|nutella cookies|hazelnut biscuits
+hazelnut cookies|hazelnut cookie|hazelnut biscuits
 Corn cookie|corn cookies|milk bar corn cookie
 Tahini cookie|tahini cookies|sesame tahini cookies
 Fudge cookie|fudge cookies|fudge rounds|fudgy cookie
@@ -345,7 +553,7 @@ Beaten biscuit|beaten biscuits
 Charcoal biscuit|charcoal biscuits
 # ---- American cookies and bakery cookies
 Oatmeal chocolate chip cookie|oatmeal chocolate chip|oatmeal chocolate chip cookies|oat chocolate chip cookie
-Oatmeal scotchies|oatmeal butterscotch cookies|butterscotch cookies|scotchies
+Oatmeal scotchies|scotchies
 No bake cookies|no bake cookie|no bakes|preacher cookies|chocolate oatmeal no bake cookies|cow patties cookies|boiled cookies
 Haystacks|haystack cookies|butterscotch haystacks|chow mein noodle cookies
 Monster cookie|monster cookies
@@ -359,9 +567,9 @@ Birthday cake cookie|birthday cake cookies|cake batter cookies|cake mix cookies|
 Brown butter cookie|brown butter cookies|brown butter chocolate chip cookies
 Toffee cookie|toffee cookies|heath bar cookies|toffee chip cookies|butter toffee cookies
 Chocolate peanut butter cookie|peanut butter chocolate chip cookie|reeses cookie|peanut butter cup cookies|reese's cookies
-Mint chocolate chip cookie|mint chocolate chip cookies|andes mint cookies|chocolate mint cookies
+Mint chocolate chip cookie|mint chocolate chip cookies|chocolate mint cookies
 Cranberry cookies|white chocolate cranberry cookies|cranberry orange cookies|cranberry white chocolate chip cookie|cranberry oatmeal cookies
-Pumpkin cookies|pumpkin cookie|pumpkin spice cookies|pumpkin chocolate chip cookies
+Pumpkin cookies|pumpkin cookie|pumpkin spice cookies
 Maple cookies|maple leaf cookies|maple creme cookies|maple cream cookies|maple leaf creme|maple cookie
 Pistachio cookies|pistachio cookie|pistachio biscuits
 Hup toh soh|chinese walnut cookies|hup toh soh cookies
@@ -437,7 +645,7 @@ Chicken in a biskit|chicken in a biscuit
 Breton crackers|bretons|dare breton
 Melba toast|melba toasts
 Jatz|jatz crackers|savoy crackers|savoy biscuits
-Sao|sao biscuit|sao biscuits|arnotts sao
+Sao|sao biscuit|sao biscuits|arnotts sao|saos
 Skyflakes|sky flakes|skyflakes crackers
 Butter puffs|butter puff biscuits
 Krackawheat|krackawheat biscuits

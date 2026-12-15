@@ -172,6 +172,722 @@ Cotton candy machine
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+neon light|neon lights
+stage light|stage lights
+mobile phone|cell phone
+smartphone
+iphone
+android phone
+desktop computer|pc
+gaming pc
+mac
+imac
+macbook
+chromebook
+television|telly
+smart tv
+flat screen tv
+plasma tv
+toaster oven
+sandwich toaster
+panini press
+electric kettle
+coffee machine
+espresso machine
+nespresso machine
+keurig
+bean to cup machine
+coffee grinder
+drip coffee maker
+cold brew maker
+fridge freezer
+chest freezer
+mini fridge
+american fridge freezer
+upright freezer
+electric oven
+range cooker
+induction hob
+electric stove
+microwave oven
+combi oven
+convection oven
+pizza oven
+countertop oven
+electric grill
+george foreman grill
+indoor grill
+griddle
+electric skillet
+electric wok
+electric frying pan
+fryer
+instant pot
+pressure cooker
+multicooker
+bread machine
+stand mixer
+kitchenaid
+hand mixer
+immersion blender|stick blender
+nutribullet
+smoothie maker
+citrus juicer
+cold press juicer
+food dehydrator
+popcorn machine
+slush machine
+ice cream machine
+frozen yogurt maker
+soda maker
+water filter jug
+electric can opener
+electric whisk
+electric carving knife
+electric salt grinder
+electric pepper mill
+egg boiler
+toastie maker
+pie maker
+donut maker
+cupcake maker
+pancake maker
+waffle iron
+crepe pan
+raclette grill
+hot pot cooker
+fondue pot
+chocolate melter
+candy floss machine
+hot dog maker
+sausage maker
+burger press
+bun warmer
+plate warmer
+food warmer
+electric lunchbox
+baby food maker
+sterilizer|steriliser
+bottle sterilizer
+bottle prep machine
+electric breast pump
+baby bouncer
+nightlight
+desk lamp
+floor lamp
+table lamp
+reading lamp
+bedside lamp
+uplighter
+string lights
+christmas lights
+led strip lights
+light strip
+# (merged into neon light)
+sunrise alarm clock
+digital clock
+clock radio
+digital photo frame
+smart display
+google home
+google nest
+amazon echo
+homepod
+apple tv
+fire stick
+chromecast
+roku
+tivo
+sky box
+cable box
+set top box
+freeview box
+satellite receiver
+vcr|video recorder
+blu ray player
+dvd recorder
+home cinema system
+surround sound
+subwoofer
+av receiver
+hifi
+boombox
+cassette player
+reel to reel
+gramophone
+karaoke machine
+dj decks
+dj controller
+mixing desk
+audio interface
+studio mic
+condenser microphone
+usb microphone
+electric guitar
+bass guitar
+electric violin
+keytar
+digital piano
+stage piano
+midi keyboard
+drum machine
+sampler
+looper pedal
+guitar amp
+bass amp
+pa system
+pa speaker
+in ear monitors
+headset
+gaming headset
+wired headphones
+earphones
+bluetooth speaker
+game console
+playstation 4|ps4
+playstation 3|ps3
+playstation 2|ps2
+xbox one
+xbox series x
+xbox 360
+nintendo wii|wii
+wii u
+gamecube
+nintendo 64|n64
+snes|super nintendo
+nes
+sega genesis|mega drive
+dreamcast
+steam deck
+retro console
+handheld console
+nintendo ds
+3ds
+psp
+ps vita
+oculus|meta quest
+gaming monitor
+gaming keyboard
+gaming mouse
+joystick
+flight stick
+arcade stick
+dance mat
+guitar hero guitar
+rock band drums
+light gun
+steering wheel controller
+external hard drive
+ssd
+flash drive|usb stick|memory stick
+usb hub
+card reader
+dvd drive
+cd drive
+floppy drive
+zip drive
+network switch
+ethernet cable
+wifi extender|wifi booster
+mesh wifi
+nas|network attached storage
+server rack
+raspberry pi
+arduino
+3d printer
+laser cutter
+vinyl cutter
+cricut
+embroidery machine
+overlocker|serger
+knitting machine
+heat press
+mug press
+label printer
+receipt printer
+photo printer
+inkjet printer
+laser printer
+plotter
+paper shredder
+electric stapler
+electric pencil sharpener
+pencil sharpener
+desk fan
+tower fan
+ceiling fan
+pedestal fan
+box fan
+misting fan
+air cooler
+portable air conditioner
+split air conditioner
+window air conditioner
+heat pump
+space heater
+fan heater
+oil heater|oil filled radiator
+convector heater
+halogen heater
+storage heater
+panel heater
+patio heater
+electric radiator
+heated throw
+electric mattress pad
+heated mattress topper
+heating pad
+foot spa
+foot massager
+neck massager
+massage gun
+back massager
+shiatsu massager
+hair clippers
+beard trimmer
+nose hair trimmer
+epilator
+ipl hair removal
+electric shaver
+hair straighteners|flat iron
+hot brush
+hot rollers|heated rollers
+hair crimper
+hair waver
+curling wand
+blow dryer
+dyson airwrap
+makeup mirror
+vanity mirror
+uv nail lamp
+nail drill
+led face mask
+facial cleansing brush
+electric toothbrush charger
+water pik|waterpik
+sonic toothbrush
+steam iron
+steam generator iron
+clothes steamer
+garment steamer
+tumble dryer
+heat pump dryer
+twin tub
+top loader
+front loader
+mini washing machine
+vacuum cleaner
+upright vacuum
+cylinder vacuum
+cordless vacuum charger
+stick vacuum
+shop vac|wet and dry vac
+steam mop
+steam cleaner
+floor polisher
+floor scrubber
+carpet shampooer
+rug doctor
+mattress vacuum
+leaf vacuum
+pool pump
+pool heater
+pool filter
+pool robot
+hot tub pump
+fountain pump
+water feature
+garden fountain
+pond pump
+uv clarifier
+electric lawn mower
+robotic lawn mower charger
+strimmer|string trimmer
+edger
+lawn edger
+cultivator|rotavator
+log splitter
+pole saw
+electric chainsaw
+shredder garden
+garden shredder
+outdoor lights
+festoon lights
+solar charger
+heated greenhouse
+propagator
+heat mat
+seedling heat mat
+incubator
+brooder
+egg turner
+heat lamp
+reptile heat mat
+vivarium heater
+aquarium heater
+aquarium filter
+aquarium pump|air pump
+aquarium light
+uv sterilizer
+protein skimmer
+wave maker
+cat water fountain
+dog water fountain
+pet heater
+heated cat bed
+dog dryer
+pet clippers
+electric dog door
+electric fence charger
+bark collar charger
+power drill
+hammer drill
+sds drill
+impact driver
+cordless drill charger
+circular saw
+jigsaw
+mitre saw|miter saw
+table saw
+band saw
+scroll saw
+reciprocating saw
+planer
+thicknesser
+belt sander
+orbital sander
+detail sander
+bench grinder
+drill press
+lathe
+wood lathe
+router table
+biscuit joiner
+glue gun|glue guns
+staple gun electric
+oscillating multi tool
+multi tool
+rotary tool|dremel
+tile saw
+wallpaper steamer
+plaster mixer
+cement mixer
+jackhammer
+demolition hammer
+floor sander
+wet vac
+battery charger for tools
+tool battery charger
+car vacuum
+tyre inflator|tire inflator
+air compressor for tyres
+jump starter
+trickle charger
+car fridge
+dash cam
+car stereo
+car phone charger
+electric car charger
+wallbox
+plug in hybrid car
+electric van
+electric motorbike
+electric bike charger
+electric skateboard
+hoverboard
+electric unicycle
+segway
+electric go kart
+ride on car
+electric boat
+electric outboard
+electric lawn tractor
+forklift
+electric forklift
+golf trolley
+electric golf trolley
+mobility scooter
+powerchair
+stair lift
+patient hoist
+riser recliner chair
+recliner|power recliner
+electric bed
+adjustable bed
+electric sofa
+massage bed
+standing desk
+electric standing desk
+desk lamp with usb
+monitor light bar
+usb fan
+usb heater
+usb mug warmer|mug warmer
+cup warmer
+electric blanket for car
+heated jacket charger
+heated gloves charger
+heated socks charger
+hand warmer charger
+phone charger cable
+lightning cable
+usb c cable
+laptop charger
+power adapter
+power strip|power board
+surge protector
+plug adaptor|plug adapter
+multi plug
+gang extension
+extension lead
+cable reel
+timer switch|plug in timer
+dimmer plug
+night light plug
+plug in air freshener
+plug in mosquito repeller
+ultrasonic pest repeller
+mouse repeller
+fly killer
+electric fly swatter charger
+insect killer
+wax burner
+electric oil burner
+essential oil diffuser|diffuser
+aroma diffuser
+humidifier diffuser
+salt lamp usb
+himalayan salt lamp
+plasma ball
+fibre optic lamp|fiber optic lamp
+bubble lamp
+bubble machine
+snow machine
+smoke machine
+haze machine
+strobe light
+laser light show
+# (merged into stage light)
+uv light|blacklight
+mirror ball
+light box
+lightbox
+sun lamp
+sad lamp|light therapy lamp
+uv steriliser lamp
+tanning lamp
+infrared lamp
+heat lamp for bathroom
+electric shower
+power shower
+immersion heater
+boiler
+combi boiler
+electric boiler
+instant hot water tap|boiling water tap
+water softener
+water purifier
+reverse osmosis system
+water dispenser
+ice machine
+soda fountain
+beer fridge
+kegerator
+beer cooler
+drinks fridge
+vending machine for snacks
+claw machine
+pinball machine
+slot machine
+fruit machine
+pool table light
+dart board electronic
+electronic dartboard
+table tennis robot
+pitching machine
+tennis ball machine
+rowing machine
+elliptical|cross trainer
+stair climber
+spin bike
+peloton
+smart trainer
+ems trainer
+foam roller vibrating
+hot stone heater
+sauna heater
+steam room generator
+infrared sauna
+jacuzzi
+spa bath
+whirlpool bath
+foot bath
+bidet seat|electric bidet
+smart toilet
+toilet seat heater
+towel radiator
+heated towel rail mirror
+demister pad
+bathroom fan
+extractor fan
+cooker hood|extractor hood
+range extractor
+waste disposal|insinkerator
+trash compactor
+dishwasher drawer
+warming drawer
+wine cooler
+cheese fridge
+under counter fridge
+display fridge
+ice cream freezer
+deep freeze
+coffee urn
+tea urn
+hot water urn
+soup kettle
+bain marie
+chafing dish electric
+food steamer
+egg poacher
+electric smoker
+pellet grill
+electric bbq|electric barbecue
+rotisserie oven
+air fryer oven
+halogen oven
+steam oven
+microwave grill
+tabletop grill
+teppanyaki grill
+korean bbq grill
+shabu shabu pot
+rice warmer
+bread toaster
+four slice toaster
+conveyor toaster
+pizza maker
+tortilla press electric
+pasta machine
+spiralizer electric
+mandoline electric
+food slicer|deli slicer
+meat slicer
+mincer
+electric mincer
+grain mill
+flour mill
+nut butter maker
+oil press
+popcorn popper
+hot air popper
+coffee roaster
+milk steamer
+hot chocolate maker
+tea kettle
+samovar
+gooseneck kettle
+travel kettle
+travel iron
+travel hair dryer
+travel adaptor
+curling tongs
+lash curler heated
+eyelash heater
+foot warmer
+leg massager
+eye massager
+scalp massager
+massage pillow
+massage mat
+tens unit
+muscle stimulator
+infrared heat lamp
+nebuliser|nebulizer machine
+suction machine
+feeding pump
+ventilator
+defibrillator
+ecg machine
+ultrasound machine
+dental drill
+autoclave
+fridge for insulin
+blood glucose monitor charger
+hearing aid|hearing aids
+cochlear implant charger
+smartwatch charger
+fitness tracker charger
+earbuds case
+e reader
+walkman
+discman
+minidisc player
+radio cassette player
+transistor radio
+dab radio
+ham radio
+cb radio
+police scanner
+baby monitor camera
+security camera
+doorbell camera|video doorbell
+ring doorbell
+smart lock
+smart lights
+smart thermostat
+nest thermostat
+hive hub
+alarm system
+burglar alarm
+smoke alarm|smoke detector|smoke alarms
+carbon monoxide detector
+intercom
+electric garage door|garage door opener
+electric gate opener
+electric blinds
+motorised curtains
+electric awning
+ceiling light
+chandelier
+pendant light
+wall light
+sconce
+track lighting
+under cabinet lights
+security light
+floodlight
+motion sensor light
+porch light
+christmas inflatable
+inflatable santa
+light up reindeer
+christmas star
+electric candles
+candle arch
+light up sign
+open sign
+neon open sign
+illuminated mirror
+backlit sign
+digital signage
+scoreboard
+electric scoreboard
+cash machine
+card machine
+pos terminal
+barcode scanner
+till printer
+coin counter
+money counter
+arcade cabinet
+crane game
+photo kiosk
+conveyor belt
+electric fan heater
+hand blender
+jet washer
 # ---- more spellings for answers the list already has
 phone|smartphone|smart phone|cellphone|cell|telephone|landline|android|samsung|phones|my phone
 tv|tele|tv set|television set|flat screen|flatscreen|smart tv|telly box|tvs
@@ -268,7 +984,7 @@ robot vacuum|robot hoover|robovac|robot cleaner|robot mop
 hot plate|hotplate|induction hob|induction cooktop|induction plate|electric burner|camping hob
 grill|electric grill|griddle|smokeless grill|electric griddle|indoor grill|plancha|electric bbq|electric smoker|pellet grill
 stove|electric stove|range|cooktop|stovetop|electric cooker|electric range|cooker hood
-hot glue|hot glue gun|glue gun|glue guns
+hot glue|hot glue gun|glue gun
 soldering iron|soldering station|solder gun|soldering gun
 shredder|paper shredder|shredders
 scanner|scanners
@@ -318,7 +1034,7 @@ Smartboard|smart board|interactive whiteboard|whiteboard projector|promethean bo
 # ---- phones, wearables and small gadgets
 Charging case|airpods case|earbud case
 Bluetooth headset|gaming headset with mic
-Hearing aid charger|hearing aids|hearing aid
+Hearing aid charger|hearing aid
 Watch charger|apple watch charger
 Tamagotchi|virtual pet|digital pet
 Battery charger|rechargeable batteries|aa charger|battery charging dock|camera battery charger
@@ -567,7 +1283,7 @@ Infrared light therapy|red light therapy|red light panel|light panel
 Ice skate sharpener|skate sharpener|ski waxing iron|wax iron|ski tuning iron|snowboard wax iron
 # ---- the smart home and security
 Smart plug|smart plugs|wifi plug|timer plug|plug in timer|timer switch|socket timer|plug timer|plug in switch|remote control socket
-Security system|alarm system|burglar alarm|house alarm|home alarm|alarm panel|smoke alarm|smoke detector|carbon monoxide detector|co detector|co alarm|fire alarm|gas detector|smoke alarms|heat detector|plug in smoke detector
+Security system|alarm system|burglar alarm|house alarm|home alarm|alarm panel|smoke alarm|smoke detector|carbon monoxide detector|co detector|co alarm|fire alarm|gas detector|heat detector|plug in smoke detector
 CCTV|cctv camera|nest cam|ring camera|wyze cam|baby cam monitor|camera system|nvr|dvr box
 Smart hub|smart home hub|hubitat|smartthings|home hub|zigbee hub|bridge|hue bridge|philips hue|hue lights|smart lights|smart light strip|govee|nanoleaf|lifx
 Automatic door|electric lock|maglock|electric door lock|door opener|sliding door motor|revolving door|smart lock

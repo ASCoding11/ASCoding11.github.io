@@ -593,6 +593,164 @@ Cthulhu Death May Die
 Creature Comforts
 Coimbra
 Clash of Cultures
+# ---- more games that start with C (board, card, dice and tabletop games)
+Caper
+Captain Flip
+Carcassonne Hunters and Gatherers
+Carcassonne South Seas
+Carnival of Monsters
+Carpe Diem
+Carson City
+Castell
+Castle Combo
+Castle Dice
+Castle Ravenloft
+Castles of Caladale
+Catacombs
+Catch the Moon
+Cat Lady
+Cave Troll
+Caverna Cave vs Cave|cave vs cave
+Cavern Tavern
+Caylus 1303
+Century Golem Edition|century golem
+Century Eastern Wonders
+Century A New World
+Cerebria
+Chai
+Chakra
+Challengers
+Chariot Race
+Chicago Express
+Chimera Station
+Chinatown
+Choose Your Own Adventure House of Danger
+Chronicles of Drunagor
+Chrononauts
+Chronology
+Circus Maximus
+Cities of Splendor|splendor cities
+Cities Skylines The Board Game
+City of the Big Shoulders
+Civolution
+Claim
+Clank In Space|clank in space
+Clank Legacy
+Clank Catacombs
+Clinic
+Clockwork Wars
+Cloud 9
+Cloudspire
+Clue Master Detective
+Clue VCR Mystery Game
+Clumsy Thief
+CO2|co2 second chance
+Coal Baron
+Coatl
+Cobra Paw
+Cockroach Salad
+Code 777
+Codenames Undercover
+Coffee Rush
+Coffee Roaster
+Colorku
+Colonists
+Combat Commander Europe|combat commander
+Commands and Colors Napoleonics
+Commands and Colors Medieval
+Commands and Colors Tricorne
+Compounded
+Conan
+Condottiere
+Confusion
+Conflict of Heroes
+Connect6|connect 6
+Conspiracy
+Container
+Cooper Island
+Copenhagen
+Copycat
+Corinth
+Cosmic Wimpout
+Cottage Garden
+Council of Blackthorn
+Council of Four
+Courtisans
+Covert
+Coyote
+Crack the Code
+Cranium Hullabaloo|hullabaloo
+Cranium Cariboo|cariboo
+Crazyhouse
+Crisis
+Crossway
+Crown of Emara
+Crusader Kings
+Crusader Rex
+Crypt
+Crystal Clans
+Crystal Palace
+Cuba Libre
+Cubirds
+Curious Cargo
+Cursed Court
+Custom Heroes
+Cutthroat Caverns
+Cuzco
+Cyberpunk 2077 Gangs of Night City
+Cytosis
+Cthulhu Realms
+Calimala
+Caesar and Cleopatra
+Camp Granada
+Campaign for North Africa
+Cannon
+Capablanca chess
+Cataclysm
+Catan Dice Game
+Catchup
+Chaos Marauders
+Chaturaji
+Cheskers
+Chomp
+Chu shogi
+Churchill
+Circular chess|byzantine chess|round chess
+Clash of Monarchs
+Clue Junior Case of the Missing Cake
+Conhex
+Conquest of Paradise
+Cram
+Cross of Iron
+Cylinder chess
+Coloma
+Cryo
+Ceylon
+Circadians First Light
+Cloud City
+Colony
+Cosmic Encounter Duel
+Cults Across America
+Carcassonne Amazonas
+Carcassonne The Castle
+Carcassonne The City
+Carcassonne Star Wars
+Castle Itter
+Catan Rise of the Inkas
+Cinque Terre
+Civilization A New Dawn
+Cloudage
+Codex Naturalis
+Combat Commander Pacific
+Comanauts
+Conquest of Planet Earth
+Cosmic Frog
+Crusaders Thy Will Be Done
+Chancellor chess
+Concordia Venus
+Cascadia Rolling Hills
+Cartographers Heroes
+Commands and Colors Samurai Battles
 
 [drop]
 # Not board games: a spoken word game, a folk dance game, a track event and a squeeze toy.

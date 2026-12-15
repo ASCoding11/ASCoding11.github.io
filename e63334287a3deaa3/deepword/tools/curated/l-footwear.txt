@@ -138,6 +138,8 @@ espadrilles
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+khussa|khussas
 # ---- more spellings for answers the list already has
 sneakers|sneaker|runners|joggers|jogger|gym shoes|kicks|trainer|running shoe|tennis shoe|tennis shoes|athletic shoes|sport shoes|sports shoes|running trainers|marathon shoes|designer sneakers|sneeks|tennies|gym trainers|jogging shoes
 boots|boot|leather boots
@@ -403,6 +405,586 @@ Vejas|veja|veja sneakers
 RM Williams|rm williams boots|r m williams
 Loakes|loake shoes
 Sabatons|sabaton|armored boots|armoured shoes
+D'Orsay flats
+Loafer mules
+Toe ring sandals
+Rainbows
+Oofos
+Vionics
+Naturalizers
+Rockports
+Sebagos
+Florsheims
+Allen Edmonds
+Cole Haans
+Johnston and Murphys
+Frye boots
+Lucchese boots
+Tony Lamas
+Ariats
+Justin boots
+Dan Posts
+Wolverines
+Carhartt boots
+Danners
+Thorogoods
+Georgia boots
+Rocky boots
+Chippewas
+Bogs
+Kamiks
+Le Chameaus
+Xtratufs
+Redbacks
+Solovairs
+Grenson shoes
+Church's shoes
+Tricker's boots
+Crockett and Jones
+John Lobbs
+Berlutis
+Ferragamos
+Guccis|gucci loafers
+Pradas
+Diors
+Chanel flats
+Valentinos
+Saint Laurents
+Fendis
+Givenchys
+Versaces
+Burberrys
+Tod's
+Hermes sandals
+Rothys
+Tieks
+Margaux flats
+Sam Edelmans
+Stuart Weitzmans
+Tory Burch flats|tory burch
+Michael Kors shoes
+Kate Spades
+Coach shoes
+Nine Wests
+Aldos
+Bearpaws
+Emus
+Koolaburras
+Fila Disruptors
+Ellesse
+Le Coq Sportifs
+Diadoras
+Lottos
+Kappas
+Umbros
+Mizunos
+Hummels
+Joma shoes
+Penaltys
+Topper shoes
+Onitsuka Tigers
+Etnies
+Emerica
+DC shoes
+Globe shoes
+Osiris shoes
+Supras
+Airwalks
+Lakai
+Circa shoes
+Fallen shoes
+Jordan 1s
+Jordan 4s
+Jordan 11s
+Blazers|nike blazers
+Cortezes|nike cortez
+Foamposites
+VaporMaxes
+Pegasus
+Currys
+Campuses|adidas campus
+Spezials
+Ultraboosts
+NMDs
+Yeezy slides
+Yeezy foam runners|foam runners
+Jack Purcells
+One Stars
+Sk8 his|sk8 hi
+Vans Authentics
+Checkerboard slip ons
+Pumas Suede|puma suedes
+Puma Clydes
+Reebok Classics
+Reebok Pumps
+Shaqs
+New Balance 550s
+New Balance 990s
+Asics Gel Lytes
+Hoka Cliftons
+Brooks Ghosts
+Saucony Jazz
+On Cloudmonsters
+Salomon XT 6s
+Merrell Moabs
+Keen Newports
+Teva Hurricanes
+Birkenstock Arizonas
+Birkenstock Bostons
+Crocs Classics
+Croc clogs
+Ballet boots
+Lace up sandals
+Ankle strap sandals
+Footbed sandals
+Rope sandals
+Leather sandals
+Bath slippers
+Outdoor slippers
+Moccasin slippers
+Scuffs
+Animal slippers
+Dinosaur slippers
+Shearling boots
+Fur boots
+Faux fur slippers
+Knit slippers
+Felt slippers
+Wool slippers
+Babouche slippers
+Albert slippers
+Embroidered slippers
+# (merged into khussa)
+Peshawari chappals
+Hawai chappals
+Bathroom chappals
+Okobo
+Pokkuri
+Zori sandals
+Tatami sandals
+Setta
+Jipsin
+Namaksin
+Bu xie|cloth shoes
+Lotus shoes
+Kung fu slippers
+Mary Jane flats
+Espadrille wedges
+Esparto sandals
+Abarcas|menorquinas
+Avarcas
+Albarcas
+Postoli
+Pampooties
+Brogue boots
+Ghillie brogues
+Carbatinas
+Crepidas
+Soleae
+Calcei
+Krepis
+Kothornos|cothurnus
+Endromis
+Sollerets
+Duckbill shoes
+Cow mouth shoes
+Bear paw shoes
+Pantofles
+Arctics
+Buckle shoes
+Pilgrim shoes
+Colonial shoes
+Latchet shoes
+Jockey boots
+Top boots
+Congress boots
+Lace up ankle boots
+Granny shoes
+Oxford heels
+Teddy boy creepers
+Winkle pickers shoes
+Cuban heels
+Beetle crushers
+Steel caps
+Bovver boots
+Monkey boots
+Para boots
+Desert combat boots
+Tanker boots
+Service boots
+Ammunition boots
+Trench boots
+Shell cordovans
+Square toe boots
+Snip toe boots
+Harness boots
+Frye harness boots
+Packer boots
+Lineman boots
+Wildland boots
+Smokejumper boots
+Chore boots
+Barn boots
+Fishing boots
+Deck boots
+Chest waders
+Stocking foot waders
+Felt sole boots
+Ice fishing boots
+Bunny boots
+Mickey Mouse boots
+Arctic boots
+Insulated boots
+Apres ski boots
+Snowmobile boots
+Ice climbing boots
+Plastic boots
+Crampon boots
+Backpacking boots
+Fell running shoes
+Road running shoes
+Carbon plated shoes|super shoes
+Distance spikes
+Throwing shoes
+Javelin boots
+High jump shoes
+Long jump shoes
+Stability shoes
+Motion control shoes
+Neutral shoes
+Pickleball shoes
+Handball shoes
+Netball shoes
+Lacrosse cleats
+Field hockey shoes
+Skate boots
+Ski touring boots
+Telemark boots
+Climbing slippers
+Kayak shoes
+Sailing boots
+Sailing shoes
+Kart shoes
+Racing driver shoes
+Field boots
+Dress riding boots
+Polo boots
+Show boots
+Gummies
+Slippahs
+Double pluggers
+Flip flaps
+Slip slops
+Takkies
+Tackies
+Gym boots
+Bobos
+Sneaks
+Sneaker heels
+Heeled boots
+Heeled loafers
+Heeled mules
+Wedge boots
+Platform loafers
+Platform Mary Janes
+Platform flip flops
+Platform crocs
+Chunky boots
+Chunky loafers
+Lug sole boots
+Lug sole loafers
+Tractor sole boots
+Combat heels
+Mid calf boots
+Calf boots
+Western ankle boots
+Fringe boots
+Moccasin boots
+Mukluk boots
+Kamiit
+Snow pac boots
+Waterproof shoes
+Gore tex boots
+Surgical clogs
+Kitchen clogs
+Composite toe boots
+Metatarsal boots
+Electrical hazard boots
+Logging boots
+Caulk boots|cork boots
+Climbing spikes
+Tree climbing boots
+Corcoran boots
+Desert boots military
+Patrol boots
+Postman boots
+Mail carrier shoes
+Waiter shoes
+Bartender shoes
+Server shoes
+Restaurant shoes
+Medical shoes
+Post op shoes
+Recovery slides
+Toddler shoes
+Prewalkers
+Soft soled shoes
+Squeaky shoes
+Glitter shoes
+Sparkly shoes
+Ruby slippers
+Tap dance shoes
+Clogging shoes
+Character heels
+Salsa shoes
+Swing shoes
+Split sole sneakers
+Ballroom heels
+Pointe slippers
+Demi pointe shoes
+Ghillies dance|irish soft shoes
+Reel shoes
+Flamenco boots
+Chelsea boots heeled
+Zip boots
+Side zip boots
+Lace up oxfords
+Balmoral oxfords
+Blucher oxfords
+Longwing brogues
+Full brogues
+Semi brogues
+Quarter brogues
+Plain toes
+Wholecut oxfords
+Patent pumps
+Opera pumps
+Court pumps
+Ballerina pumps
+Kitten heel pumps
+Slingback pumps
+Platform pumps
+Peep toe pumps
+Mary Jane pumps
+Ankle boots heeled
+Shooties
+Clear shoes
+Glass heels
+Sculptural heels
+Cone heels
+Spool heels
+Louis heels
+French heels
+Wine glass heels
+Comma heels
+Flared heels
+Pyramid heels
+Prism heels
+Needle heels
+Knit sneakers
+Laceless sneakers
+Mid top sneakers|mid tops
+Retro sneakers
+Running sneakers
+Skate sneakers
+Fashion sneakers
+Designer trainers
+White sneakers
+Leather sneakers
+Suede sneakers
+Dad sneakers
+Ugly sneakers
+Hybrid shoes
+Golf sandals
+Golf boots
+Spikeless golf shoes
+Bowling boots
+Darts shoes
+Snooker shoes
+Archery shoes
+Shooting boots
+Hunting shoes
+Upland boots
+Rubber hunting boots
+Brush boots
+Chaps boots
+Mountain boots
+Approach boots
+Expedition boots
+High altitude boots
+Double boots
+Overboots
+Hut slippers
+Hut booties
+Camp shoes
+Tent slippers
+Water sandals
+Canyoneering shoes
+Fishing sandals
+Surf shoes
+Beach slippers
+Hotel flip flops
+Disposable slippers
+Paper slippers
+Pedicure slippers
+Massage sandals
+Orthotic sandals
+Arch support shoes
+Wide fit shoes
+Extra depth shoes
+Skechers Shape Ups
+Reebok EasyTones
+FitFlops
+Masai Barefoot Technology|mbt shoes
+Spring shoes
+Clog boots
+Swedish clogs
+Danish clogs
+Klogs
+Sanita clogs
+Troentorp clogs
+Clog sandals
+Wooden sandals
+Geta clogs
+Paduka toe knob sandals
+Kabkabs|qabqab
+Bakya
+Guaraches
+Alpargatas argentinas
+Ojotas
+Chancletas
+Rasteirinhas
+Sabrina flats
+Babies shoes
+Charles IX shoes
+Salome shoes
+Richelieu shoes
+Gibson shoes
+Jodhpurs
+Zip ankle boots
+Combat ankle boots
+Moc toe boots
+Wedge work boots
+Romeos
+Juliets
+Everetts
+Operas slippers
+Pantoufles
+Charentaises
+Espadrille flats
+Espadrille sneakers
+Loafer slippers
+Car shoes
+Belgian loafers
+Venetian loafers
+Bit loafers
+Kiltie loafers
+Wholecut loafers
+Slipper loafers
+Opera slippers
+Velvet loafers
+Smoking shoes
+Patent leather oxfords
+Black tie shoes
+Prom shoes
+Evening shoes
+Recital shoes
+Christening shoes
+Communion shoes
+Flower girl shoes
+Graduation shoes
+Sensible shoes
+Spats shoes
+Gaiter boots
+Turnshoes
+Medieval shoes
+Viking shoes
+Greek sandals
+Egyptian sandals
+Papyrus sandals
+Reed sandals
+Grass shoes
+Birch bark shoes
+Bark shoes
+Rope soled shoes
+Tire sandals|tyre sandals
+Ho Chi Minh sandals
+Maasai sandals
+Flip flop heels
+Kitten heel mules
+Backless loafers
+Backless sneakers
+Clog mules
+Slip on mules
+Mule sneakers
+Slide sneakers
+Sneaker sandals
+Sporty sandals
+Dad sandals
+Velcro sandals
+Strap sandals
+Fisherman sandals closed
+Huarache sneakers
+Jelly flats
+Jelly flip flops
+Rubber sandals
+Plastic sandals
+Foam sandals
+Eva slides
+Recovery sandals
+Puffer slides
+Cloud slides
+Furry slides
+Fuzzy slides
+Shearling slides
+Shearling slippers
+Ugg slippers
+Ugg tasman|tasman slippers
+Ugg minis
+Platform Uggs
+Bearpaw boots
+Moon boot snow
+Snow sneakers
+Winter shoes
+Summer shoes
+Chelsea rain boots
+Rubber shoes
+Garden boots
+Yard shoes
+Mud boots
+Farm boots
+Stable boots
+Horse riding shoes
+Heelys roller
+Canvas ballet shoes
+Jazz boots
+Jazz sneakers
+Dance boots
+Majorette boots
+Marching band shoes
+Drum major boots
+Cheer sneakers
+Gymnastics slippers
+Kickboxing shoes
+Taekwondo shoes
+Fencing boots
+Cycling cleats
+Spin shoes
+Mountain bike shoes
+Bmx shoes
+Enduro boots
+Motorcycle riding shoes
+Touring boots
+Adventure boots
+Space shoes
+Hazmat boots
+Firefighter bunker boots
+Rescue boots
+Mountain warfare boots
+Cold weather boots
+Vapor barrier boots
+Ice boots
+Nike Huaraches
 
 [drop]
 # Not a kind of shoe: the word itself, and two toe shapes.

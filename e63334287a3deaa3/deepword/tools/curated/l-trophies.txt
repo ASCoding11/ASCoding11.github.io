@@ -236,6 +236,121 @@ cheese rolling
 [deep]
 
 [add]
+Webb Ellis Cup
+Lombardi Trophy|vince lombardi trophy
+Larry O'Brien Trophy
+Commissioner's Trophy
+Claret Jug|open championship
+Green Jacket
+Musketeers' Cup
+Daphne Akhurst Memorial Cup
+Suzanne Lenglen Cup
+Calder Memorial Trophy
+Jim Thorpe Award
+Bronko Nagurski Trophy
+Walter Camp Award
+Chuck Bednarik Award
+Lombardi Award
+Rimington Trophy
+Ray Guy Award
+John Mackey Award
+Broyles Award
+Wuerffel Trophy
+Lou Marsh Trophy|northern star award
+Lionel Conacher Award
+Bobbie Rosenfeld Award
+Bill Masterton Trophy|masterton trophy
+King Clancy Memorial Trophy
+Mark Messier Leadership Award
+Jennings Trophy|william m jennings trophy
+Jean Beliveau Trophy
+Larry Bird Trophy
+Magic Johnson Trophy
+Kareem Abdul-Jabbar Trophy
+Maurice Podoloff Trophy
+Red Auerbach Trophy
+Bob Cousy Award
+Wade Trophy
+Nancy Lieberman Award
+Reliever of the Year
+Comeback Player of the Year
+Manager of the Year
+Gerd Muller Trophy
+Johan Cruyff Trophy
+FIFA Fair Play Award
+Copa Rio
+Cup Winners' Cup|uefa cup winners cup
+Inter-Cities Fairs Cup|fairs cup
+Intertoto Cup
+UEFA Cup
+Mitropa Cup
+Latin Cup
+Copa Centenario
+Mundialito
+Kirin Cup
+Merdeka Tournament
+SAFF Championship
+CAFA Nations Cup
+Oceania Nations Cup|ofc nations cup
+COSAFA Cup
+CECAFA Cup
+Copa Merconorte
+Suruga Bank Championship
+Torneo de Verano
+Copa Argentina
+Copa Chile
+Taca de Portugal
+Turkish Cup
+Super Lig
+Russian Premier League
+Belgian Cup
+Austrian Cup
+Swiss Cup
+Greek Cup
+Danish Cup
+Svenska Cupen
+Norwegian Cup
+Irish Cup
+FAI Cup
+Welsh Cup
+Allsvenskan
+Eliteserien
+Ekstraklasa
+Ligue 2
+EFL Championship
+League One
+League Two
+National League
+2. Bundesliga
+Segunda Division
+Serie B
+Chinese Super League
+K League
+Indian Super League
+A-League Women
+Varsity Cup
+Gravity Games
+Red Bull Air Race
+Red Bull X-Alps
+Mongol Derby
+Tevis Cup
+Quarter Horse Congress
+Golden Slipper
+Grand Steeple-Chase de Paris
+Velka Pardubicka
+Queen Elizabeth Stakes
+Kings Stand Stakes
+Sussex Stakes
+Eclipse Stakes
+Coronation Cup
+Prix du Jockey Club
+Prix de Diane
+Hong Kong Cup
+Hong Kong Derby
+Arima Kinen
+Tenno Sho
+Kikuka Sho
+Tokyo Yushun|japanese derby
 # ---- more spellings for answers the list already has
 world cup|the world cup|mens world cup|fifa world cup trophy|world cup trophy|soccer world cup|football world cup
 super bowl|the super bowl|super bowl trophy|nfl championship|the big game

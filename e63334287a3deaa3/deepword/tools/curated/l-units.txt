@@ -135,6 +135,283 @@ scruple
 [deep]
 
 [add]
+Tonne|metric ton
+Long ton
+Short ton
+Quintal
+Centner
+Troy pound
+Obol
+Drachma
+Catty|kati
+Tael
+Seer
+Tola
+Masha
+Chhatak
+Funt
+Momme
+Atomic mass unit|amu
+Gamma
+Pound force|pound-force
+Ounce force
+Gram force
+Tonne force
+Kilopound
+Milliamp|milliampere
+Microamp|microampere
+Nanoamp|nanoampere
+Kiloampere
+Millivolt
+Microvolt
+Kilovolt
+Megavolt
+Gigawatt
+Terawatt
+Milliwatt
+Microwatt
+Kilopascal
+Gigapascal
+Kilobar
+Kilonewton
+Meganewton
+Millinewton
+Megajoule
+Gigajoule
+Terajoule
+Millijoule
+Microfarad
+Nanofarad
+Picofarad
+Millihenry
+Microhenry
+Kilohm
+Megohm
+Milliohm
+Millitesla
+Microtesla
+Nanotesla
+Milligray
+Millisievert
+Microsievert
+Kilobecquerel
+Megabecquerel
+Millikelvin
+Microkelvin
+Nanokelvin
+Terahertz
+Millihertz
+Millicoulomb
+Microcoulomb
+Milliampere hour|mah
+Millimole
+Micromole
+Nanomole
+Kilomole
+Molar|molarity
+Molal|molality
+Gigaflop|gigaflops
+Teraflop|teraflops
+Petaflop|petaflops
+Exaflop|exaflops
+Megaflop|megaflops
+Kibibyte
+Eon|aeon
+Geological era
+Moment
+Score
+Ream
+Quire
+Bale
+Skein
+Hank
+Great gross
+Half dozen
+Dash
+Smidgen
+Stick of butter
+Pony
+Fifth
+Magnum
+Jeroboam
+Methuselah
+Nebuchadnezzar
+Rehoboam
+Salmanazar
+Balthazar
+Butt
+Pipe
+Puncheon
+Pottle
+Noggin
+Fluid dram
+Dessert spoon|dessertspoon
+Coffee spoon
+Metric cup
+Imperial gallon
+US gallon
+Imperial pint
+Palm
+Cable length
+Shackle
+Mickey
+Microinch
+Survey foot
+Statute mile
+Square rod
+Section
+Township
+Carucate
+Oxgang|bovate
+Virgate
+Dunam
+Bigha
+Katha
+Marla
+Kanal
+Ping
+Shed
+Outhouse
+Roofing square
+Circular mil
+Quad
+Ton of TNT
+Thermie
+Terawatt hour
+Watt second
+Horsepower hour
+Metric horsepower
+Boiler horsepower
+Lusec
+Ksi
+Pound per square foot
+Kilogram per square centimetre
+Speed of light
+Furlong per fortnight
+Metres per minute
+Inches per second
+Arcminute|minute of arc
+Arcsecond|second of arc
+Milliarcsecond
+Quadrant
+Hour angle
+Statampere
+Abvolt
+Abfarad
+Abhenry
+Statfarad
+Stathenry
+Statohm
+Mho
+Daraf
+Elementary charge
+Kilovolt ampere|kva
+Foot lambert
+Nit
+Nox
+Skot
+Blondel
+Bril
+Talbot
+Lumen hour
+International candle
+Violle
+Octave
+Tone
+Mel
+Crumb
+Trit
+Ban
+Deciban
+Word
+Lines per inch
+Megabytes per second
+Parts per trillion
+Proof
+Degree Oechsle|oechsle
+Twaddell
+API gravity
+Shotgun gauge|bore
+Karat
+Millesimal fineness
+Decitex
+Grams per square metre|gsm
+International unit
+Milliequivalent
+Millimoles per litre|mmol/l
+Milligrams per decilitre|mg/dl
+Breaths per minute
+Hounsfield unit
+Pack year
+QALY|quality adjusted life year
+DALY|disability adjusted life year
+Unit of alcohol|standard drink
+Kilodalton
+Kilobase
+Megabase
+Morgan
+Plaque forming unit
+Solar flux unit
+Magnitude
+Julian year
+Sidereal month
+Synodic month
+Draconic month
+Anomalistic month
+Light nanosecond
+Earth radius
+Megayear|myr
+Gigayear|gyr
+Garn
+Barn megaparsec
+Donkeypower
+Millihelen
+Degree Delisle|delisle scale
+Degree Romer|romer scale|rømer scale
+Viewport width
+Face cord
+Running metre
+Linear foot
+Forty foot equivalent unit|feu
+Net tonnage
+Deadweight tonnage
+Displacement ton
+Register ton
+Freight ton
+Leap year
+Nanolitre
+Picolitre
+Millimetre of water
+Kilowatt peak
+Megavolt ampere
+Watts per square metre
+Kilograms per hectare
+Bushels per acre
+Miles per gallon|mpg
+Litres per 100 kilometres
+Kilometres per litre
+Revolutions per second
+Cycles per second
+Counts per minute
+Decays per second
+Gallons per minute
+Litres per second
+Cubic metres per hour
+Tonnes per hour
+Kilocalories per hour
+Calories per gram
+Joules per kilogram
+Newtons per metre
+Pascal per second
+Bits per pixel
+Samples per second
+Kilosamples per second
+Megasamples per second
+Frames per minute
+Rounds per minute
+Pages per minute
+Characters per second
+Steps per minute
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Colony-forming unit
 Micromort

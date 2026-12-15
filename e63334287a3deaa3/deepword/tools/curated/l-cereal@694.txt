@@ -76,6 +76,15 @@ batman
 teenage mutant ninja turtles
 
 [add]
+# ---- more animals and shapes the filter does not know
+Leapin Lemurs
+Turtle Splash
+Cheetah Chomps
+Choco Chimps
+Mud and Bugs
+Hunny Bs
+Dinersaurs
+Wheat Hearts
 # ---- an animal in the name
 crispy critters
 teenage mutant ninja turtles
@@ -102,6 +111,72 @@ ohs
 spongebob squarepants cereal
 
 [drop]
+# ---- newer adds the loose filter catches: honey, bran, shredded, pops, krispies, coco, strawberry
+Strawberry Mini Wheats
+Coco Pops Chocos
+Rice Krispies Multigrain Shapes
+Sucrilhos
+Shredded Wheat Bitesize
+Honey Nut Shredded Wheat
+Honey Nut Shreddies
+Total Raisin Bran
+Kix Berry Berry
+Honey Kix
+Fiber One Honey Clusters
+Honey Bunches of Oats with Almonds
+Honey Bunches of Oats with Strawberries
+Post Raisin Bran
+Shredded Wheat n Bran
+Spoon Size Shredded Wheat
+Frosted Shredded Wheat
+Berry Colossal Crunch
+Raisin Bran Extra
+Special K Oats and Honey
+Shredded Spoonfuls
+Magic Spoon Cocoa
+Honey Nut Toasted Oats
+Cocoa Crisps
+Honey Granola
+Honey Nut Crispy Oats
+Corn Crackos
+Cheerioats
+Cocoa Pebbles Treats
+Chocolate Rice Krispies
+Tiny Toast Strawberry
+Trix Swirls
+Lucky Charms Honey Clovers
+Cracklin Oat Bran Honey
+Shredded Wheat Original
+Shreddies Original
+Birthday Cake Lucky Charms
+Strawberry Toast Crunch
+Honey Alpha Bits
+Strawberry Life
+Honey Graham Life
+Oat Bran Cereal
+Oat Bran Porridge
+Honey Oat Crunch
+Honey Oat Clusters
+Coconut Granola
+Berry Muesli
+Fitness Honey and Almond
+Cini Minis Churros
+Honey Bunches of Oats Honey Roasted
+Post Shredded Wheat
+Fiber One Raisin Bran Clusters
+Cascadian Farm Honey Vanilla Crunch
+Fingos
+Gluten Free Rice Krispies
+Honey Nut Scooters
+Fruity Marshmallow Krispies
+Graham Crackos
+Uncle Tobys Bran Plus
+Berry Berry Nice
+Strawberry Pops
+Natures Path Smart Bran
+Honey Graham Chex
+Chocolate Shreddies
+Grain Berry cereal
 # A mascot or a title, but no animal, colour or shape in the name.
 lucky charms
 chocolate lucky charms

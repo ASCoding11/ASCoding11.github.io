@@ -308,7 +308,7 @@ Table shuffleboard
 Carrom
 Crokinole
 Tejo
-Ice stock sport|eisstock|ice stock
+Ice stock sport|eisstock|ice stock|eisstockschiessen
 hammer throw|hammer
 highland games|tossing the caber
 # Fighting sports.
@@ -441,6 +441,510 @@ Airsoft
 Fierljeppen|canal jumping
 Sport kiting|stunt kiting|power kiting
 Speed climbing
+Lead Climbing
+Free Solo Climbing
+Trad Climbing
+Deep Water Soloing
+Ski Orienteering
+Mountain Bike Orienteering
+Trail Orienteering
+Banked Slalom
+Splitboarding
+Freeride Skiing
+Heli Skiing
+Mogul Skiing
+Ski Flying
+Para Alpine Skiing
+Para Swimming
+Para Athletics
+Para Cycling
+Para Canoe
+Para Rowing
+Para Triathlon
+Para Badminton
+Para Taekwondo
+Para Powerlifting
+Para Archery
+Para Table Tennis
+Blind Cricket
+Wheelchair Handball
+Wheelchair Softball
+Wheelchair Dance
+Para Dressage
+Deaf Football
+Electric Wheelchair Hockey
+Frame Running
+Ice Sledge Racing
+Dek Hockey
+Quad Skating
+Aggressive Inline Skating
+Roller Soccer
+Skate Cross
+Downhill Skateboarding
+Freestyle Skateboarding
+Vert Skating
+Street Skateboarding
+Park Skating
+Snowskating
+Mountain Unicycling
+Trials Unicycling
+Unicycle Hockey
+Unicycle Basketball
+Dirt Jumping
+Slopestyle Mountain Biking
+Cross Country Mountain Biking
+Fat Biking
+Track Sprint
+Team Pursuit
+Individual Pursuit
+Madison Cycling
+Omnium
+Time Trial Cycling
+Criterium Racing
+Hill Climb Cycling
+Hardcourt Bike Polo
+Velodrome Racing
+Recumbent Racing
+Pump Track Racing
+Scooter Racing
+Electric Scooter Racing
+Late Model Racing
+Enduro Motorcycling
+Hare Scrambles
+Grass Track Racing
+Long Track Speedway
+Hillclimb Motorcycling
+Land Speed Racing
+Rally Raid
+Desert Racing
+Baja Racing
+Rock Crawling
+Mud Bogging
+Truck Pulling
+Drift Racing
+Time Attack
+Gymkhana
+Formula Two
+Formula Three
+Formula Ford
+Le Mans Racing
+Offshore Powerboat Racing
+Jet Ski Racing
+Personal Watercraft Racing
+Ocean Racing
+Match Racing
+Keelboat Racing
+Catamaran Sailing
+Ice Boating
+Iceboat Racing
+Model Yacht Racing
+Radio Controlled Car Racing
+Rowing Eights
+Single Sculls
+Gig Rowing
+Surfboat Racing
+Prone Paddleboarding
+Paddleboard Racing
+Stand Up Paddle Surfing
+SUP Yoga
+Waveski
+Wakeskating
+Cable Wakeboarding
+Kite Foiling
+Windfoiling
+Parasailing
+Bodyboard Racing
+River Surfing
+Tow-in Surfing
+Longboard Surfing
+Shortboard Surfing
+Tandem Surfing
+Rescue Swimming
+Lifeguard Racing
+Apnea
+Underwater Orienteering
+Underwater Football
+Underwater Target Shooting
+Underwater Ice Hockey
+Synchronised Diving
+Water Basketball
+Inner Tube Water Polo
+Kayak Polo
+Freestyle Kayaking
+Playboating
+Squirt Boating
+Surf Kayaking
+Creeking
+River Boarding
+Hydrospeed
+Packrafting
+Big Game Fishing
+Surfcasting
+Casting Sport
+Bowfishing
+Competitive Eating
+Speed Stacking
+Competitive Yo-Yo
+Freestyle Frisbee
+Disc Freestyle
+Double Disc Court
+Goaltimate
+Flying Disc
+Kendama
+Diabolo
+Juggling
+Joggling
+Pole Sport
+Aerial Silks
+Aerial Hoop
+Trapeze
+Circus Arts
+Acrobatics
+Acro Dance
+Tumbling Track
+Double Mini Trampoline
+Synchronised Trampoline
+Power Tumbling
+Teamgym
+Men's Artistic Gymnastics
+Women's Artistic Gymnastics
+Vertical Kilometer
+Road Running
+Half Marathon
+5K Running
+10K Running
+Parkrun
+Backward Running
+Beer Mile
+Obstacle Racing
+Ninja Warrior
+Mud Run
+Judo Kata
+Shotokan Karate
+Kyokushin
+Catch Wrestling
+Beach Wrestling
+Belt Wrestling
+Kurash
+Ssireum
+Lucha Canaria
+Cornish Wrestling
+Cumberland Wrestling
+Backhold Wrestling
+Yağlı Güreş
+Pankration
+Shoot Boxing
+K-1
+Taolu
+Shaolin Kung Fu
+Choy Li Fut
+Bajiquan
+Kyokushin Karate
+Goju-ryu
+Shorinji Kempo
+Kobudo
+Bojutsu
+Kenjutsu
+Jukendo
+Kudo
+Vale Tudo
+Luta Livre
+Systema
+Combat Sambo
+Muay Boran
+Lerdrit
+Bokator
+Vovinam
+Taekkyon
+Hwa Rang Do
+Kuk Sool Won
+Haidong Gumdo
+Savate Boxing
+Canne de Combat
+La Canne
+Bartitsu
+Singlestick
+Quarterstaff
+Bare Knuckle Boxing
+Slap Fighting
+Power Slap
+Sport Jujitsu
+Grappling
+Submission Wrestling
+Sport Fencing
+Epee
+Foil Fencing
+Sabre Fencing
+Laser Run
+Park Volleyball
+Grass Volleyball
+Jeu de Paume
+Court Tennis
+Hardcourt Tennis
+Hardball Squash
+Rackets Sport
+Eton Fives
+Rugby Fives
+Pelota Mixteca
+Valencian Pilota
+Jai Alai Cesta Punta
+Xare
+Pala
+Paleta
+Bat and Trap
+Knur and Spell
+Trap Ball
+Town Ball
+Vintage Base Ball
+Old Cat
+Brannbal
+Brännboll
+Baseball5
+Softball Slowpitch
+Fastpitch Softball
+Slowpitch Softball
+Over the Line
+Corkball
+Cricket Sixes
+T20 Cricket
+Beach Cricket
+Street Cricket
+Tape Ball Cricket
+Gully Cricket
+Single Wicket
+Women's Cricket
+Indoor Netball
+Fast5 Netball
+Rugby Tens
+Mini Rugby
+Wheelchair Rugby League
+Mob Football
+Royal Shrovetide Football
+Ba Game
+Haxey Hood
+Cuju
+Kemari
+Marn Grook
+International Rules Football
+Irish Road Bowling
+Short Mat Bowls
+Crown Green Bowls
+Flat Green Bowls
+Jeu Provencal
+Bolas Criollas
+Raffa
+Bocce Volo
+Five Pin Bowling
+Candlestick Bowling
+Skee-Ball
+English Billiards
+Three Cushion Billiards
+Artistic Billiards
+Russian Pyramid
+Bar Billiards
+Bagatelle
+Straight Pool
+One Pocket
+Trick Shot Pool
+Subbuteo
+Table Hockey
+Bubble Hockey
+Curling Mixed Doubles
+Stick Curling
+Bandy Rink
+Rinkball
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Snow Polo
+Yak Polo
+Segway Polo
+Camel Polo
+Cycle Polo
+Racing Pigeons
+Hunter Jumper
+Show Hunter
+Western Pleasure
+Working Equitation
+Pole Bending
+Trail Riding
+Cross Country Riding
+Point to Point
+Steeplechase Racing
+Flat Racing
+Thoroughbred Racing
+Quarter Horse Racing
+Endurance Horse Racing
+Chuckwagon Racing
+Bikejoring
+Weight Pulling
+Dog Dancing
+Obedience Trials
+Herding Trials
+Lure Coursing
+Ferret Racing
+Pig Racing
+Snail Racing
+Frog Jumping
+Ostrich Racing
+Bull Leaping
+Course Landaise
+Recortes
+Jineteada
+Coleo
+Sheep Shearing
+Axe Racing
+Wood Chopping
+Stone Put
+Weight Over Bar
+Sheaf Toss
+Atlas Stones
+Log Lift
+Farmer's Walk
+Grip Sport
+Finger Pulling|fingerhakeln
+Mas Wrestling
+Leg Wrestling
+Thumb Wrestling
+Stone Lifting
+Bench Press
+Deadlift
+Raw Powerlifting
+Men's Physique
+Bikini Fitness
+Fitness Competition
+Hyrox
+Functional Fitness
+Burpee Racing
+Spinning
+Indoor Cycling
+Virtual Cycling
+Sim Racing
+Chess960
+Blitz Chess
+Bullet Chess
+Correspondence Chess
+Checkers
+Draughts
+Go
+Xiangqi
+Shogi
+Bridge
+Backgammon
+Memory Sport
+Robot Combat
+Drone Soccer
+Gliding Sport
+Soaring
+Hang Gliding Racing
+Speed Flying
+Speed Riding
+Powered Paragliding
+Canopy Piloting
+Formation Skydiving
+Freeflying
+Skysurfing
+Wingsuit Racing
+Highlining
+Tricklining
+Bridge Swinging
+Rope Jumping
+Volcano Boarding
+Sand Skiing
+Dune Bashing
+Kite Buggying
+Kite Landboarding
+Street Luge
+Buttboarding
+Classic Luge
+Natural Track Luge
+Skibobbing
+Snow Biking
+Snow Scooting
+Ice Racing
+Ice Driving
+Ice Golf
+Snow Golf
+Snow Rugby
+Snow Football
+Skating Marathon
+Elfstedentocht
+Long Distance Skating
+Nordic Skating
+Wild Ice Skating
+Freestyle Skating
+Ice Theatre
+Pairs Skating
+Singles Skating
+Precision Skating
+Speed Skating Mass Start
+Team Pursuit Skating
+Ski Archery
+Biathlon Summer
+Laser Biathlon
+Tetrathlon
+Triathlon Sprint
+Aquabike
+Cross Triathlon
+Winter Triathlon
+Off Road Triathlon
+Quadrathlon
+Mile Run
+800 Metres
+400 Metres
+Six Day Racing
+Stage Racing
+Tour Cycling
+Bike Packing
+Randonneuring
+Audax
+Touring Cycling
+Penny Farthing Racing
+Tandem Cycling
+Paracycling
+Mountain Bike Marathon
+Enduro Mountain Biking
+Downhill Racing
+Four Cross
+Dual Slalom
+Freeride Mountain Biking
+Trials Riding
+Flatland BMX
+Street BMX
+Park BMX
+Vert BMX
+Speedway Bikes
+Cycle Speedway
+Golf Putting
+Long Drive Golf
+Speed Golf
+Urban Golf
+Adventure Golf
+hacky sack|hackysack
+disc golf|frisbee golf
+table tennis|ping pong
+racquetball|racketball
+sumo|sumo wrestling
+equestrian|horse riding|horseback riding
+mma|mixed martial arts
+jiu jitsu|brazilian jiu-jitsu|bjj|jujutsu
+synchronized swimming|artistic swimming
+trampoline|trampolining
+dog sledding|mushing|sled dog racing
+bowling|ten pin bowling|tenpin bowling
+scootering|kick scootering
+karting|go kart racing|go karting
+sled hockey|sledge hockey
+roller hockey|rink hockey
+table football|foosball
+lawn bowls|bowls
+Log Rolling|birling
+Timbersports|lumberjack sports
+Rabbit Show Jumping|kaninhop
+Charreria|charreada|charrería
+Snowball Fighting|yukigassen
+skipping|rope skipping
+billiards|pocket billiards
 
 [drop]
 skateboarding|skating

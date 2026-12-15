@@ -621,6 +621,355 @@ Neuhaus|neuhaus chocolates
 Niederegger|niederegger marzipan|lubeck marzipan
 freia|freia melkesjokolade
 meiji|meiji milk chocolate|meiji chocolate bar
+Reese's Outrageous|reeses outrageous
+Reese's Nutrageous|reeses nutrageous|nutrageous
+Reese's Thins|reeses thins
+Reese's Eggs|reeses eggs|reeses egg
+Reese's Trees|reeses trees|reeses christmas tree
+Reese's Pumpkins|reeses pumpkins
+Reese's Hearts|reeses hearts
+Reese's Crunchy|reeses crunchy
+Reese's White|reeses white
+Reese's Dipped Pretzels|reeses dipped pretzels
+Reese's Caramel Big Cup|reeses caramel big cup
+Reese's Unwrapped|reeses unwrapped
+Reese's Klondike|reeses klondike
+Hershey's Cookies 'n' Mint|hersheys cookies n mint
+Hershey's Gold|hersheys gold
+Hershey's Air Delight|hersheys air delight
+Hershey's Bliss|hersheys bliss
+Hershey's Kisses Hugs|hersheys hugs|hugs
+Hershey's Caramel Kisses|hersheys caramel kisses
+Hershey's Dark Kisses|hersheys dark kisses
+Hershey's Candy Cane Kisses|candy cane kisses
+Hershey's Pot of Gold|pot of gold
+Hershey's Extra Dark|hersheys extra dark
+Hershey's Krackel|hersheys krackel
+Hershey's Whatchamacallit|whatchamacallit
+Hershey's Zero|zero bar
+Hershey's Bar with Almonds
+Hershey's Milk Chocolate with Almonds
+Hershey's Mini Kisses
+Hershey's Easter Eggs
+Hershey's Hearts
+Hershey's Pieces|hersheys pieces
+Hershey's S'mores|hersheys smores
+Hershey's Creamy Milk Chocolate
+Hershey's Special Dark Mildly Sweet
+Hershey's Nuggets with Almonds
+Hershey's Hot Cocoa Kisses
+Hershey's Pumpkin Spice Kisses
+Hershey's Birthday Cake Kisses
+Cadbury Caramilk|caramilk
+Cadbury Crunchie|crunchie bar
+Cadbury Wispa|wispa gold
+Cadbury Boost|boost bar
+Cadbury Double Decker
+Cadbury Freddo|freddo frog
+Cadbury Caramel Egg|caramel egg
+Cadbury Whole Nut|whole nut
+Cadbury Marvellous Creations|marvellous creations
+Cadbury Dairy Milk Silk|dairy milk silk|cadbury silk
+Cadbury Bournville|bournville
+Cadbury Crispello|crispello
+Cadbury Starbar|starbar
+Cadbury Timeout|timeout bar
+Cadbury Tiffin
+Cadbury Chomp|chomp
+Cadbury Curly Wurly
+Cadbury Mini Rolls
+Cadbury Chocolate Fingers
+Cadbury Dream|cadbury dream white chocolate
+Cadbury Moro|moro bar
+Cadbury Perky Nana|perky nana
+Cadbury Crunchie Rocks
+Cadbury Picnic Bar
+Cadbury Cherry Ripe|cherry ripe
+Cadbury Old Jamaica|old jamaica
+Cadbury Black Forest
+Cadbury Hazelnut
+Cadbury Daim|cadbury daim bar
+Cadbury Oreo
+Cadbury Mini Snowballs|mini snowballs
+Cadbury Darkmilk|darkmilk
+Cadbury Dairy Milk Tiffin
+Cadbury Dairy Milk Bubbly|bubbly
+Cadbury Dairy Milk Crispies
+Cadbury Dairy Milk Mousse
+Cadbury 5 Star|5 star bar
+Cadbury Celebrations|celebrations
+Cadbury Shots
+Cadbury Lickables
+Cadbury Fuse|fuse bar
+Cadbury Temptations|temptations
+Cadbury Nutties|nutties
+Cadbury Astros|astros
+Cadbury Caramel Nibbles
+Cadbury Crunchie Bites
+Cadbury Freddo Faces
+Cadbury Caramello Koala|caramello koala
+Cadbury Favourites|favourites
+Cadbury Snack Shortcake|snack shortcake
+Cadbury Dairy Milk Marble|dairy milk marble
+Cadbury Picnic Rocky
+Cadbury Mini Fingers
+Cadbury Twirl Bites
+Cadbury Mini Eggs Bar
+Mars Bar Duo
+Mars Planets
+Mars Delight
+Mars Almond|mars almond bar
+Mars Bites
+Snickers Peanut Butter|snickers peanut butter squared
+Snickers Crisper|snickers crisper
+Snickers Dark|snickers dark chocolate
+Snickers Hi Protein
+Snickers Pecan
+Snickers Fudge
+Snickers Xtreme
+Snickers Duo
+Snickers White
+Snickers Bites
+Snickers Hazelnut
+Snickers Salted Caramel
+Snickers Minis
+Snickers Fun Size
+Twix White
+Twix Cookies and Creme
+Twix Salted Caramel
+Twix Peanut Butter|twix pb
+Twix Xtra
+Twix Top
+Twix Fingers
+Twix Bites
+Kit Kat Dark|kitkat dark
+Kit Kat Mint|kitkat mint
+Kit Kat Orange|kitkat orange
+Kit Kat Duos|kitkat duos
+Kit Kat Big Kat|big kat
+Kit Kat Thins
+Kit Kat Pops|kitkat pops
+Kit Kat Bites|kitkat bites
+Kit Kat Ruby|kitkat ruby
+Kit Kat Peanut Butter
+Kit Kat Lemon Crisp
+Kit Kat Birthday Cake
+Kit Kat Pumpkin Pie
+Kit Kat Apple Pie
+Kit Kat Blueberry Muffin
+Kit Kat Strawberry
+Kit Kat Sake|kitkat sake
+Kit Kat Wasabi|kitkat wasabi
+Kit Kat Sweet Potato
+Kit Kat Cookies and Cream
+Kit Kat Caramel
+Kit Kat Hazelnut
+Kit Kat Gold
+Kit Kat Senses
+Kit Kat Mini Moments
+Kit Kat Mini
+Kit Kat 4 Finger|4 finger kit kat
+Kit Kat 2 Finger|2 finger kit kat
+Kit Kat Pink
+Kit Kat Vegan|kitkat v
+Milky Way Midnight Dark
+Milky Way Caramel
+Milky Way Simply Caramel|simply caramel
+Milky Way Magic Stars|magic stars
+Milky Way Crispy Rolls|crispy rolls
+Milky Way Lite
+Milky Way Bites
+Milky Way Dark|milky way dark bar
+Milky Way Cookies and Creme
+Milkybar Eggs
+Milkybar Mini Eggs
+Milkybar Choo
+Milkybar Wowsomes
+Jolly Rancher Gummies
+Jolly Rancher Lollipops
+Jolly Rancher Chews
+Jolly Rancher Hard Candy Watermelon
+Jolly Rancher Misfits
+Jolly Rancher Bites
+Jolly Rancher Stix
+Jolly Rancher Sours
+Jolly Ranchers Fire Stix|fire stix
+Mike and Ike Mega Mix
+Mike and Ike Tropical Typhoon
+Mike and Ike Berry Blast
+Mike and Ike Original Fruits
+Mike and Ike Red Rageous
+Mike and Ike Sour Licious
+Mike and Ike Zours
+Andes Peppermint Crunch
+Andes Toffee Crunch
+Andes Cherry Jubilee
+Andes Thins
+York Bites
+York Minis
+York Peppermint Patties Dark
+Charleston Chew Vanilla
+Charleston Chew Chocolate
+Charleston Chew Strawberry
+Baby Ruth Bites
+Oh Henry Bar|oh henry chocolate bar
+Mr Goodbar Bites
+Mr Big Bar
+Dr Pepper Jelly Belly
+Dr Pepper Gummies
+Rolo Minis
+Rolo Bites
+Rolo Caramel Egg
+Rolo Joy
+Rolo Pretzel Delights
+Toblerone Dark|dark toblerone
+Toblerone White|white toblerone
+Toblerone Tiny|toblerone tinys|tiny toblerone
+Toblerone Crunchy Almonds
+Toblerone Fruit and Nut
+Toblerone Mint
+Toblerone Salted Caramel
+Toblerone Plant Based
+Lindt Lindor|lindor
+Lindt Excellence|lindt excellence bar
+Lindt Gold Bunny|gold bunny
+Lindt Lindor Truffles|lindor truffles
+Lindt Swiss Classic
+Lindt Hello|hello chocolate
+Lindt Teddy
+Lindt Reindeer
+Lindt Napolitains
+Lindt Dark
+Lindt Sea Salt
+Lindt Strawberry
+Lindt Mint
+Lindt Orange Intense
+Lindt Chili
+Lindt Lindor Stracciatella
+Lindt Lindor Milk
+Lindt Lindor White
+Lindt Lindor Dark
+Lindt Lindor Salted Caramel
+Lindt Lindor Pistachio
+Lindt Lindor Coconut
+Lindt Champs Elysees
+Lindt Mini Pralines
+Lindt Dubai Chocolate
+Ferrero Rondnoir|rondnoir
+Ferrero Collection|ferrero collection box
+Ferrero Golden Gallery
+Ferrero Prestige
+Ferrero Mon Cheri|mon cheri
+Ferrero Kinder|kinder chocolate
+Ferrero Duplo|duplo
+Ferrero Hanuta|hanuta
+Ferrero Yogurette|yogurette
+Ferrero Kinder Joy|kinder joy
+Ferrero Kinder Happy Hippo|happy hippo
+Ferrero Kinder Country|kinder country
+Ferrero Kinder Pingui|kinder pingui
+Ferrero Kinder Delice|kinder delice
+Ferrero Kinder Maxi|kinder maxi
+Ferrero Kinder Schoko Bons|schoko bons|kinder schokobons
+Ferrero Kinder Mini Eggs
+Ferrero Kinder Bueno White|kinder bueno white
+Ferrero Raffaello
+Ferrero Giotto
+Ferrero Rocher Dark
+Ferrero Rocher White
+Ferrero Rocher Bar
+Ferrero Rocher Tree
+Ferrero Rocher Heart
+Haribo Starmix|starmix
+Haribo Tangfastics|tangfastics
+Haribo Happy Cola|happy cola
+Haribo Supermix|supermix
+Haribo Kiddies Supermix
+Haribo Fantasy Mix
+Haribo Funny Mix
+Haribo Phantasia
+Haribo Goldbären|goldbaren|haribo gold bears
+Haribo Sour Gold Bears|sour gold bears
+Haribo Peaches|haribo peach
+Haribo Rhubarb and Custard
+Haribo Jelly Babies
+Haribo Fried Eggs|haribo eggs
+Haribo Starmix Sour
+Haribo Twin Cherries
+Haribo Giant Strawbs
+Haribo Sour Strawbs
+Haribo Milky Mix
+Haribo Chamallows|chamallows
+Haribo Maoam|maoam
+Haribo Maoam Stripes
+Haribo Maoam Pinballs
+Haribo Pontefract Cakes
+Haribo Liquorice Allsorts|liquorice allsorts|licorice allsorts
+Haribo Tropifrutti|tropifrutti
+Haribo Color Rado|color rado|colorado
+Haribo Fruitilicious
+Haribo Rainbow Strips
+Haribo Sour Rainbow Strips
+Haribo Sour Streamers
+Haribo Dinosaurs
+Haribo Mega Roulette|mega roulette
+Haribo Balla Stixx|balla stixx
+Haribo Brixx
+Haribo Squidgy Bears
+Haribo Sour Squidgies
+Haribo Wummis
+Haribo Primavera
+Haribo Lakritz|haribo licorice
+Haribo Smurfs|schlümpfe|schlumpfe
+Haribo Matador
+Haribo Cola Bottles|cola bottles
+Haribo Sour Cola Bottles
+Haribo Snakes
+Haribo Worms
+Haribo Sour Worms
+Haribo Goldbears Sour
+Haribo Fizz
+Haribo Pico Balla|pico balla
+Haribo Tiny Bears
+Haribo Mini Goldbears
+Haribo Berries
+Haribo Raspberries
+Haribo Blackberries
+Haribo Twin Snakes Sour
+Wonka Nerds
+Wonka Laffy Taffy
+Wonka Everlasting Gobstopper|everlasting gobstopper
+Wonka Runts|runts
+Wonka Bottle Caps|bottle caps
+Wonka Fun Dip
+Wonka Pixy Stix
+Wonka SweeTarts
+Wonka Kazoozles
+Wonka Spree|spree
+Wonka Tart n Tinys|tart n tinys
+Wonka Gobstopper
+Wonka Whipple Scrumptious
+Wonka Triple Dazzle Caramel
+Wonka Xploder
+Wonka Oompas
+Wonka Nerds Rope
+Wonka Fruit Tingles
+Terry's All Gold|all gold|terrys all gold
+Terry's Chocolate Orange Segsations|segsations
+Terry's Chocolate Orange Mint
+Terry's Chocolate Orange Dark
+Terry's Chocolate Orange White
+Terry's Pyramint|pyramint
+Terry's Neapolitans
+Mr Tom Bar
+100 Grand Bar|hundred grand
+3 Musketeers Mint|three musketeers mint
+3 Musketeers Truffle Crisp
+3 Musketeers Minis
+5th Avenue Bar
+7 Up Candy|7up candy
+5 Star Crunch
+99 Flake|ninety nine flake|99 cone flake
 
 [drop]
 # Cocoa products and decorations, not a candy or a bar.

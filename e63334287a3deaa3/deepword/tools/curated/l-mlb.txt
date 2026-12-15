@@ -216,6 +216,70 @@ Indianapolis ABCs
 Brooklyn Royal Giants
 Lincoln Giants|new york lincoln giants
 Cuban Stars
+Columbus Buckeyes
+Richmond Virginians
+Washington Statesmen
+Philadelphia Keystones
+Toledo Maumees
+Boston Reds
+Chicago Pirates
+Chicago Browns
+Cincinnati Outlaw Reds
+Brooklyn Atlantics
+Baltimore Monumentals
+Boston Unions
+St. Paul White Caps
+Washington Olympics
+Troy Haymakers
+Fort Wayne Kekiongas
+Rockford Forest Citys
+Cleveland Forest Citys
+Brooklyn Eckfords
+Baltimore Canaries
+Middletown Mansfields
+Elizabeth Resolutes
+Washington Blue Legs
+Keokuk Westerns
+St. Louis Red Stockings
+New Haven Elm Citys
+Philadelphia White Stockings
+Philadelphia Centennials
+Atlanta Black Crackers
+Newark Dodgers
+Cleveland Cubs
+Harrisburg Giants
+Columbus Blue Birds
+Toledo Crawfords
+Jacksonville Red Caps
+Cincinnati Tigers
+Louisville Buckeyes
+Detroit Wolves
+Washington Pilots
+Cleveland Tigers
+Dayton Marcos
+Milwaukee Bears
+Brooklyn Eagles
+Cleveland Elites
+Cleveland Hornets
+Cleveland Red Sox
+Cleveland Stars
+Cleveland Bears
+Cleveland Giants
+Columbus Elite Giants
+Washington Potomacs
+Washington Black Senators
+Cole's American Giants
+Indianapolis Athletics
+Indianapolis Crawfords
+St. Louis Giants
+Louisville White Sox
+Baltimore Stars
+Philadelphia Royal Giants
+Pittsburgh Keystones
+Chicago Columbia Giants
+Detroit Senators
+Cincinnati Clowns
+Cincinnati Buckeyes
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

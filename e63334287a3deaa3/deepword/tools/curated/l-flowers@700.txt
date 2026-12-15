@@ -134,5 +134,20 @@ rose of sharon
 devil in the bush
 jessamine
 jonquil
+# More (batch 13): the girls' names on the other flower-name question, and Lobelia.
+nerine
+celandine
+wisteria
+Acacia
+Cassia
+columbine
+verbena
+gardenia
+freesia
+fuchsia
+lobelia
+calla lily
+cherry blossom
+mountain laurel
 
 [drop]

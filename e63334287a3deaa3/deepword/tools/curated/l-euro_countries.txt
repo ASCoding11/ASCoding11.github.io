@@ -65,7 +65,8 @@ austria|osterreich
 luxembourg|luxemburgo
 slovakia|slovak republic
 cyprus|republic of cyprus
-vatican city|vatican city state|vatican state
+vatican city|vatican city state|vatican state|vatican|holy see
+andorra|principality of andorra
 # Misspellings of a deep one (the game only guesses at answers people know).
 kosovo|kosova|kosavo|kosvo|cosovo
 

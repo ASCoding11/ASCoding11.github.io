@@ -95,5 +95,53 @@ snow volleyball
 snowkiting
 ice yachting
 wheelchair curling
+ice swimming
+Alpine Skiing
+Ski Orienteering
+Banked Slalom
+Splitboarding
+Freeride Skiing
+Heli Skiing
+Ski Flying
+Para Alpine Skiing
+Para Ice Hockey
+Pond Hockey
+Snowskating
+Fat Biking
+Ice Boating
+Iceboat Racing
+Natural Track Luge
+Skibobbing
+Snow Biking
+Snow Scooting
+Ice Racing
+Ice Driving
+Ice Golf
+Snow Golf
+Snow Rugby
+Snow Football
+Snowball Fighting
+Skating Marathon
+Elfstedentocht
+Long Distance Skating
+Nordic Skating
+Wild Ice Skating
+Freestyle Skating
+Ice Theatre
+Pairs Skating
+Singles Skating
+Precision Skating
+Speed Skating Mass Start
+Team Pursuit Skating
+Ski Archery
+Winter Triathlon
+Snow Polo
+Stick Curling
+Curling Mixed Doubles
+Bandy Rink
+Rinkball
+Underwater Ice Hockey
+Mushing
+Bikejoring
 
 [drop]

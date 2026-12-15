@@ -27,6 +27,13 @@ inherit: fruits vegetables berries
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+bunching onion|bunching onions
+champagne grape|champagne grapes
+kalamata olive|kalamata olives
+heirloom tomato|heirloom tomatoes
+seedless grape|seedless grapes
+mini sweet pepper|mini sweet peppers
 # Answers and spellings only this list needs: fruits and vegetables that start with P, M, B or C (the four letter
 # prompts) which l-fruits.txt does not have, and a few more names for ones it does.
 # ---- more spellings
@@ -41,7 +48,7 @@ blood orange|moro orange|moro blood orange
 key lime|mexican lime
 green apple|mutsu|mutsu apple|crispin apple
 red apple|cripps pink|macoun|pippin
-grape|wild grape|muscat grapes|muscat grape|moscato grapes|crimson seedless|crimson grapes|black grape|purple grape
+grape|wild grape|muscat grapes|muscat grape|moscato grapes|crimson seedless|black grape|purple grape
 passion fruit|maracuya|purple passion fruit|passion fruits|parcha
 pepino|melon pear|pepino dulce
 santa claus melon|piel de sapo|christmas melon
@@ -119,6 +126,809 @@ Kokum|kokum fruit
 Lakoocha|monkey jack|lakuch
 Araza
 Uvaia
+# More fruits, vegetables, herbs and named varieties (apples, potatoes, tomatoes, peppers, citrus, mangoes ...)
+Cox|cox orange pippin|coxs orange pippin
+Cosmic Crisp|cosmic crisp apple
+Empire|empire apple
+Jonathan|jonathan apple
+Opal|opal apple
+Kanzi|kanzi apple
+Rome|rome apple|rome beauty
+Baldwin|baldwin apple
+Northern Spy
+Winesap|winesap apple
+Cameo|cameo apple
+Paula Red
+Pacific Rose
+Melrose|melrose apple
+Mollies Delicious
+Ruby Frost
+Snapdragon|snapdragon apple
+SweeTango|sweetango apple
+Zestar|zestar apple
+Belle de Boskoop|boskoop
+Calville Blanc
+Discovery apple
+Worcester Pearmain
+Spartan|spartan apple
+Gravenstein|gravenstein apple
+Stayman|stayman apple
+Arkansas Black
+Pinova|pinova apple
+Elstar|elstar apple
+Topaz apple
+Ruby Mac
+Cripps Red
+Concorde pear
+Seckel|seckel pear
+Forelle|forelle pear
+Starkrimson
+Red Anjou
+Lapins cherry
+Chelan cherry
+Deglet Noor
+Barhi date|barhi
+Khadrawy
+Zahidi
+Ajwa date|ajwa
+Mazafati
+Sukkari
+Halawi
+Jaffa orange|jaffa
+Hamlin orange
+Mandora
+Murcott|honey murcott
+Pixie tangerine
+Ojai pixie
+Bergamot orange
+Mandarinquat
+Desert lime
+Sweet lemon
+Ponderosa lemon
+Bush lemon
+Pink lemonade lemon|variegated pink lemon
+Melogold
+Cocktail grapefruit
+Star Ruby
+Chinotto
+Myrtle leaf orange
+Hassaku
+Iyokan
+Amanatsu
+Natsumikan
+Tankan
+Kiyomi
+Setoka
+Nagpur orange
+Malta orange|maltese orange
+Meiwa kumquat
+Nagami kumquat
+Hachiya persimmon|hachiya
+Fuyu persimmon|fuyu
+Green sapote
+Yellow sapote
+Bullocks heart
+Pond apple
+Keppel fruit
+Longkong
+Korlan
+Musang King
+Champedak
+Charichuelo
+Achachairu
+Garcinia
+Gamboge
+Mundu
+Bacupari
+Cambuca
+Cagaita
+Cabeludinha
+Pupunha
+Tucuma
+Bacaba
+Patawa
+Mocambo
+Umbu
+Imbu
+Seriguela
+Kesar mango|kesar
+Dasheri|dussehri
+Langra
+Chaunsa|chausa
+Sindhri
+Banganapalli
+Totapuri
+Neelam mango
+Himsagar
+Kent
+Keitt|keitt mango
+Haden|haden mango
+Francis mango|francine mango
+Nam Dok Mai
+Carabao
+Irwin mango
+Palmer mango
+Valencia Pride
+Mallika
+Pairi
+Rasapuri
+Badami
+Kili mooku
+Amrapali
+Fazli
+Gulabkhas
+Manzano banana|apple banana
+Burro banana
+Gros Michel
+Saba banana
+Lakatan
+Latundan
+Pisang raja
+Goldfinger banana
+Rhino horn banana
+Pink banana
+Praying hands banana
+Ney poovan
+Nendran
+Thompson seedless
+Red globe grape
+Cotton candy grape|cotton candy grapes
+Moon drops grape|witch finger grape
+Niagara grape
+Flame seedless
+Autumn royal
+Black corinth|champagne grape
+Kyoho
+Shine Muscat
+Zante currant
+Delaware grape
+Catawba grape
+Ogen melon|ogen
+Sprite melon
+Bailan melon
+Yubari King
+Sugar baby watermelon
+Moon and stars watermelon
+Yellow watermelon
+Charleston Gray
+Crimson Sweet
+Jubilee watermelon
+Black Diamond watermelon
+Golden kiwi|sungold kiwi
+Silver vine fruit
+Albion strawberry
+Musk strawberry
+White strawberry
+Elsanta
+Chandler strawberry
+Seascape strawberry
+Mara des bois
+Amaou
+Purple raspberry
+Pinkcurrant
+Buffalo currant
+Clove currant
+Santa Rosa plum
+Black amber plum
+Stanley plum
+Elephant heart plum
+Burbank plum
+Satsuma plum
+Methley plum
+Shiro plum
+American plum
+Chickasaw plum
+Umeboshi plum|ume|japanese apricot
+Dinosaur egg pluot
+Flavor King pluot
+Nectaplum
+White nectarine
+Yellow peach
+Clingstone peach
+Freestone peach
+Elberta peach
+Redhaven peach
+Indian blood peach
+Blenheim apricot
+Black apricot
+Tomcot
+Japanese quince
+Indian jujube|ber
+Sweet tamarind
+Manila tamarind|camachile
+Mesquite pod
+Honey locust pod
+Wonderful pomegranate
+Black Mission
+Kadota fig
+Celeste fig
+Adriatic fig
+Brown Turkey
+Calimyrna
+Sycamore fig
+Castelvetrano|castelvetrano olive
+Manzanilla olive
+Nicoise olive
+Picholine
+Gaeta olive
+Cerignola olive
+Lucques olive
+Arbequina
+Fuerte avocado|fuerte
+Bacon avocado
+Reed avocado
+Pinkerton avocado
+Zutano avocado
+Gwen avocado
+Lamb Hass
+Florida avocado
+King coconut
+Young coconut
+Macapuno
+Date palm fruit
+Palmyra
+Doum palm fruit
+Queen pineapple
+Red Spanish pineapple
+Sugarloaf pineapple
+Maui Gold
+Golden pineapple
+Pink pineapple|pinkglow
+Solo papaya
+Maradol papaya|maradol
+Yellow passion fruit
+Giant granadilla
+Yellow dragon fruit
+Red dragon fruit
+Xoconostle
+White guava
+Lemon guava
+Wolf apple
+Tendu fruit
+Chironji
+Dalandan
+Pili nut fruit
+Lipote
+Aratiles|jamaican cherry|panama berry
+Sorrel fruit
+Sea grape|sea grapes
+Ungurahui
+Tumbo
+Borojo
+Chontaduro
+Guaje
+Cuajilote
+Garambullo
+Tejocote
+Mexican plum
+Kennebec
+Purple Majesty
+Ratte potato|la ratte
+Pink Fir Apple
+Rooster potato
+Maris Peer
+Nicola potato
+Agria
+Kipfler
+Russian banana potato
+Adirondack Blue
+Golden Wonder
+Kerrs Pink
+Anya potato
+Marfona
+Estima
+Jacket potato
+Seed potato
+Garnet yam
+Jewel yam
+Beauregard sweet potato
+Hannah sweet potato
+Murasaki sweet potato
+Water yam
+Air potato
+Mashua
+Achira
+Chervil root|tuberous chervil
+Cherry Belle radish
+White carrot
+Yellow carrot
+Nantes carrot
+Danvers carrot
+Imperator carrot
+Paris market carrot
+Rainbow carrot|rainbow carrots
+Baby carrot
+Fingerroot
+Peanut
+Boiling onion
+White cabbage
+January King cabbage
+Lollo Bionda
+Brandywine tomato|brandywine
+Cherokee Purple
+Green Zebra
+Black Krim
+Mortgage Lifter
+Sungold tomato|sungold
+Sweet 100
+Early Girl
+Better Boy
+Big Boy tomato
+Celebrity tomato
+Moneymaker tomato
+Gardeners Delight
+Tigerella
+Yellow Pear tomato
+Amish Paste
+Kumato
+Oxheart tomato|cuore di bue
+Pomodorino
+Pachino
+Tomberry
+Japanese cucumber
+Crookneck
+Cousa
+Eight ball zucchini
+Red kuri
+Blue Hokkaido
+Jarrahdale
+Long Island Cheese pumpkin
+Cinderella pumpkin|rouge vif detampes
+Jack o lantern pumpkin
+Atlantic Giant
+Baby Boo
+Jack Be Little
+Lumina pumpkin
+Fairytale pumpkin
+Kent pumpkin
+Queensland Blue
+Globe eggplant
+Italian eggplant
+White eggplant
+Fairy Tale eggplant
+Rosa Bianca
+Listada de Gandia
+Purple bell pepper
+Mulato
+Guajillo
+Chipotle
+Trinidad Moruga Scorpion
+Pepper X
+Datil pepper
+Aji panca
+Aji limo
+Aji dulce
+Arbol|chile de arbol
+Espelette
+Aleppo pepper
+Urfa biber
+Marash pepper
+Kashmiri chili
+Byadgi chili
+Guntur chili
+Naga chili
+Lemon drop pepper
+Sugar Rush Peach
+Fish pepper
+White corn
+Popcorn corn
+Flint corn
+Dent corn
+Blue corn
+Glass gem corn
+Peaches and cream corn
+Silver Queen corn
+Hominy corn
+Purple beans
+Urad dal|black gram
+# (merged into moth bean)
+Horse gram
+Velvet bean
+Sword bean
+Jack bean
+Tepary bean|tepary beans
+Scarlet runner
+Christmas lima
+Lobster mushroom
+Pioppino
+Reishi
+Honey mushroom
+Velvet shank
+Perilla|shiso
+# (merged into curry leaf)
+Pandan
+Thai basil
+Holy basil|tulsi
+Rosemary
+Thyme
+Sage
+Oregano
+Marjoram
+Tarragon
+Chervil
+Lovage
+Bay leaf
+Borage
+Epazote
+Culantro
+Rau ram|vietnamese coriander
+Salad burnet
+Hyssop
+Savory
+Stevia
+Celery leaf|celery leaves
+Ice plant
+Sea beet
+Alexanders
+Sweet cassava
+Ensete
+Sago
+African eggplant
+Egusi
+Okazi
+Scent leaf
+Utazi
+Ugwu
+# More that start with P, M, B and C: varieties and other names
+Paula Red apple
+Pink Pearl apple
+Pristine apple
+Prairie Spy
+Pound Sweet apple
+Pitmaston Pineapple apple
+Newtown Pippin
+Ribston Pippin
+Pomme Grise
+Pear tomato
+Pink Brandywine
+Purple Calabash tomato
+Paul Robeson tomato
+Pineapple tomato
+Principe Borghese
+Persimmon tomato
+Prudens Purple
+Paris Island cos
+Parris Island lettuce
+Prizehead lettuce
+Purple top turnip
+Purple kohlrabi
+Purple basil
+Purple broccoli
+Purple corn
+Purple okra
+Purple tomatillo
+Purple onion
+Pied de mouton
+Parasol mushroom
+Polish mushroom
+Ping tung eggplant
+Pinecone squash
+Pink banana squash
+Pokeweed shoots|poke sallet|poke salad
+Poona kheera
+Pinto
+Pink beans
+Pea beans
+Peruvian beans|mayocoba beans
+Pea leaves
+Palm fruit
+Pewa
+Purple mangosteen
+Palestinian sweet lime
+Page mandarin
+Pixie mandarin
+Persian mulberry
+Pakistan mulberry
+President plum
+Pershore plum
+Pear apple
+Pear melon
+Pineapple sage
+Potato onion
+Pignut
+Peruvian ground apple
+Pink Fir
+Purple Peruvian potato
+Pink eye potato
+Pentland Javelin
+Pentland Dell
+Pink lemon
+Papaya leaves
+Prickly cucumber
+Pepper squash
+Persian cress
+Mineola
+Maple squash
+Mammoth pumpkin
+Mini pumpkin
+Muscat pumpkin|musquee de provence
+Marina di Chioggia
+Mascarpone pumpkin
+Mexican squash
+Moon melon
+Mango melon|vine peach
+Melothria
+Marrow squash
+Malabar gourd|figleaf gourd
+Mung bean
+Moth bean|moth beans
+Mayocoba
+Madeira bean
+Marfax bean
+Melting peas
+Maple peas
+Mexican oregano
+Mexican mint marigold
+Mexican tarragon
+Mallow
+Malabar plum
+Maha chanok mango
+Miyazaki mango
+Mulgoba mango
+Maya mango
+Mexican papaya
+Mexican cucumber
+Marmalade orange
+Mountain huckleberry
+Muscovy pear
+Moonglow pear
+Max Red Bartlett
+Melokhia
+Milky mushroom
+Mousseron
+Midnight eggplant
+Malanga coco
+Malanga lila
+Misato rose radish
+Madagascar plum
+Mamey colorado
+Mameyito
+Monstera deliciosa|ceriman
+Mandacaru fruit
+Mexican apple
+Mexican hawthorn
+Mountain pepper berry
+Mountain papaya
+Mountain soursop
+Mexican guava
+Mexican cherry
+Mexican elderberry
+Murraya berry|curry berry
+Myrobalan plum
+Melinjo
+Black Beauty eggplant
+Black Cherry tomato
+Black Prince tomato
+Blue Beauty tomato
+Big Rainbow tomato
+Better Bush tomato
+Bush Early Girl
+Burpee Big Boy
+Brown Berry tomato
+Bloody Butcher tomato
+Banana Legs tomato
+Blondkopfchen
+Black Spanish radish
+Blue Lake beans
+Burgundy beans
+Bayo beans
+Black chickpeas|kala chana
+Bengal gram
+Bambara groundnut|bambara beans
+Barlotti
+Bitter greens
+Beet tops
+Bull blood beet|bulls blood beet
+Burpees Golden beet
+Boltardy beet
+# (merged into bunching onion)
+Borettane onion
+Baby beets
+Baby zucchini
+Baby squash
+Baby romaine
+Baby arugula
+Baby leaf
+Baby pak choi
+Bamboo mustard cabbage
+Bistort
+Black mustard
+Blue hubbard
+Boston marrow
+Butterkin squash
+Butterball squash
+Buttercup
+Black Futsu
+Big Max pumpkin
+Baby Pam pumpkin
+Bushel gourd
+Birdhouse gourd
+Bitter cucumber
+Burr gherkin
+Boston pickling cucumber
+Bush pickle
+Burpless cucumber
+Biquinho pepper
+Bishops crown pepper
+Black Pearl pepper
+Bulgarian carrot pepper
+Bonnet pepper
+Bay bolete
+Brown beech mushroom
+Blue oyster mushroom
+Blewit mushroom
+Black morel
+Bear tooth mushroom
+Beefsteak fungus
+Brown cap mushroom
+Bullrush shoots
+Bitter yam
+Betel leaf
+Burnet
+Borage leaves
+Buddha hand
+Bearss lime
+Bush lime
+Bird cherry
+Black crowberry
+Blue elderberry
+Black gooseberry
+Black huckleberry
+Blue huckleberry
+Bael fruit
+Baccaurea
+Black fig
+Black Muscat grape
+Bluebell grape
+Beauty plum
+Burgundy plum
+Bosc
+Beurre Hardy pear
+Beurre Bosc
+Blush pear
+Baby kiwi
+Blue banana
+Bluggoe banana
+Barangan banana
+Brazilian banana
+Boysen
+Banana melon
+Black seeded Simpson
+Buttercrunch lettuce
+Bronze fennel
+British Queen potato
+Bonnotte potato
+Belle de Fontenay
+Charlotte
+Cyprus potato
+Carola potato
+Cherie potato
+Colleen potato
+Cascade potato
+Chieftain potato
+Clearwater russet
+Cal White potato
+Cranberry Red potato
+Cuthbert grape
+Crimson grape|crimson grapes
+Chasselas
+Cardinal grape
+Catawba
+Canadice grape
+Crimson Sweet watermelon
+Canary
+Candy apple
+Crispin
+Calville
+Crab apples
+Chestnut crab apple
+Concorde
+Comice
+Clapps Favorite pear
+Chojuro pear
+Chinese pear|ya pear|duck pear
+Cherokee Chocolate tomato
+Chocolate Cherry tomato
+Costoluto Genovese
+Carbon tomato
+Caspian Pink
+Campari
+Cascabel
+Chile de agua
+Cherry bomb pepper
+Chocolate habanero
+Chinense pepper
+Charleston Hot
+Corno di Toro
+Costeno pepper
+Chilhuacle
+Chimayo chile
+Cowhorn pepper
+Calabrian chili
+Cabbage lettuce
+Chinese long bean|chinese long beans
+Chinese cucumber
+Chinese bitter melon
+Chinese mustard greens
+Chinese celery cabbage
+Chinese hawthorn|shanzha
+Chinese plum
+Chinese white pear
+Chinese wolfberry
+Chinese olive
+Choy
+Christophine
+Colewort
+Curly parsley
+Cutting celery
+# (merged into celery leaf)
+Cicely|sweet cicely
+Curry leaf|curry leaves
+Cucuzza
+Carnival
+Cheese pumpkin
+Connecticut Field pumpkin
+Casper pumpkin
+Cotton Candy pumpkin
+Cherokee Trail of Tears beans
+Christmas lima beans
+Calypso beans
+Clay peas
+Chana dal
+Coco beans
+Climbing beans
+Common beans
+Chickling vetch
+Cactus paddle|cactus paddles
+Ceylon olive
+Cornel
+Cotton fruit
+Cherry of the Rio Grande
+Cedar Bay cherry
+Cape plum
+Carissa
+Cupuassu
+Cherapu
+Chilean myrtle
+# Five-letter and O/A names
+navel orange|navel
+prickly pear|sabra
+Chives|chive
+Kudzu root|kudzu
+Lotus root|lotus
+Sante potato|sante
+Valor potato
+Biwa
+Mikan
+Gumi
+Bamia
+soybeans|soya bean|soya|soy bean
+Malva
+Senposai
+Gotu kola|centella|pennywort
+Verdolaga|verdolagas
+Biquinho
+Peperoncino
+Tabasco
+Pinata apple|pinata
+Ambrosia apple|ambrosia
+Rubinola
+Santana apple
+Lasoda
+Chico sapote
+broad beans|fava
+Jicaro
+Kwai muk
+Kepel
+Kemang
+Bambangan
+Kundang
+Kuini
+Binjai
+Asam gelugur
+Salak pondoh
+Matoa
+Buah merah
 
 [drop]
 

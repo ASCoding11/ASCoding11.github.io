@@ -72,5 +72,49 @@ kambala
 elephant polo
 jousting
 spearfishing
+bass fishing
+Polocrosse
+Horse Polo
+Snow Polo
+Yak Polo
+Camel Polo
+Hunter Jumper
+Show Hunter
+Western Pleasure
+Working Equitation
+Pole Bending
+Trail Riding
+Cross Country Riding
+Point to Point
+Steeplechase Racing
+Flat Racing
+Thoroughbred Racing
+Quarter Horse Racing
+Endurance Horse Racing
+Chuckwagon Racing
+Trotting
+Bikejoring
+Weight Pulling
+Dog Dancing
+Obedience Trials
+Herding Trials
+Lure Coursing
+Ferret Racing
+Pig Racing
+Snail Racing
+Frog Jumping
+Ostrich Racing
+Rabbit Show Jumping
+Course Landaise
+Charreria
+Jineteada
+Coleo
+Sheep Shearing
+Racing Pigeons
+Big Game Fishing
+Surfcasting
+Bowfishing
+Mushing
+Para Dressage
 
 [drop]

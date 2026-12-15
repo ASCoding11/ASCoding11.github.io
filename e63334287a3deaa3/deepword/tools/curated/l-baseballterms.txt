@@ -208,6 +208,7 @@ fungo
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # More names for answers the list has. A kind of an answer, a nickname and the verb are spellings of it ("round
 # tripper" is a home run, "heater" a fastball, "hot corner" third base, "bunting" a bunt). Spacing, hyphens and
 # plurals are forgiven by the game already.
@@ -332,7 +333,7 @@ Coach|base coach|first base coach|third base coach|pitching coach|hitting coach|
 Strike zone|k zone|zone
 Count|ball strike count
 Helmet|batting helmet|baseball helmet
-Cleats|spikes|baseball cleats
+Cleats|baseball cleats
 Uniform|jersey|baseball uniform|baseball jersey|pinstripes
 Baseball cap|cap|ball cap|baseball hat
 Catcher's gear|catchers mask|mask|chest protector|shin guards|catchers equipment
@@ -431,7 +432,7 @@ Gapper|power alley|gap
 Opposite field|oppo
 In the hole
 Clubhouse
-Signs|sign stealing|catchers signs|signals
+Signs|sign stealing|catchers signs
 Corked bat|corked
 Baseball card|rookie card
 National pastime|americas pastime|pastime
@@ -446,6 +447,601 @@ Bench clearing brawl|bench clearing|benches clear
 # words they are and a typed "number" or "bubble" is not read as a misspelling of them.
 Nubber|tapper|swinging bunt
 Bobble|bobbled
+Ace pitcher
+Ahead in the count
+Airmailed
+Alley
+Appeal play
+Arbitration
+Arm angle
+Around the horn throw
+Backhand
+Backup catcher
+Bad hop
+Barehanded catch
+Barrel
+Basket catch
+Bat speed
+Battery mate
+Bean
+Behind in the count
+Blast
+Bleeder
+Bonus baby
+Bullpen catcher
+Bullpen game
+Butcher boy
+Called third strike
+Cannon arm|cannon
+Catcher's interference
+Cellar
+Change of pace
+Clear the bases
+Clutch hitter
+Collision rule
+Command
+Commissioner
+Corner infielder
+Corners
+Crooked number
+Crossed up
+Crowding the plate
+Daylight play
+Dead arm
+Dead red
+Deep count
+Defensive indifference
+Delivery
+Designated runner|ghost runner|zombie runner
+Disabled list|injured list|il
+Down the line
+Draft
+Duster
+Ejection
+Elevated fastball
+Emery ball
+Expansion team
+Fadeaway
+Fan
+Fastball count
+Flare
+Framing
+Free agent
+Gas
+Get two
+Golden glove
+Gopher
+Grass
+Heat
+Hitter's count
+Holding the runner
+Home team
+Hop
+Hug the line
+Inside pitch
+Jam
+Jammed
+Junk ball|junk
+Keystone combination
+Knock
+Lead runner
+Leather
+Live ball
+Loogy
+Magic number
+Manager's challenge|replay challenge
+Mop up
+Mound visit
+Moneyball
+Neighborhood play
+No doubter
+On base
+One hitter
+Opening pitch
+Out pitch
+Overslide
+Paint the corners|painting the corners
+Pea
+Pepper
+Plate discipline
+Platoon
+Power pitcher
+Pull hitter
+Purpose pitch
+Quick pitch
+Rake
+Rally killer
+RBI single
+Retire the side
+Rising fastball
+Road trip
+Roster
+Rubber game
+Runs scored
+Salary cap
+save|blown save|saves
+Scout
+Shoestring catch
+Short hop
+Show me pitch
+Signal|signals
+Situational hitting
+Slash line
+Slide step
+Slump
+Small ball
+Snow cone
+Soft hands
+Sophomore slump
+Spike|spikes
+Spray hitter
+Stopper
+Strikeout looking
+Strikeout swinging
+Stuff
+Sweep
+Sweet spot
+Table setter
+Take
+Taking a pitch
+Tape measure home run|tape measure shot
+Tater trot
+Tip
+Trade deadline
+Trapped ball
+Unearned run
+Uppercut
+Walk off walk
+Warm up
+Waste pitch
+Wheels
+Windmill
+Winning pitcher
+Losing pitcher
+Win
+Loss
+Winter meetings
+Yips
+Ballgame
+Bases
+Batter's eye
+Bat rack
+Bat bag
+Bat weight|donut
+Box seats
+Bullpen car
+Cup
+Elbow guard
+Sliding pads|sliding shorts
+Take me out to the ballgame
+Jumbotron
+Upper deck
+Grandstand
+Press box
+Luxury box
+Skybox
+Ivy
+Coach's box
+Infield dirt
+Turf
+Artificial turf
+Retractable roof
+Dome
+Batting circle
+Bunt sign
+Hit sign
+Take sign
+Steal sign
+Arm slot
+Spin rate
+Velocity
+Pitch tunneling
+Release point
+Extension
+Barrel rate
+Hard hit rate
+Strikeout rate
+Walk rate
+Batting average on balls in play|babip
+Fip
+Wrc plus
+Ops plus
+Era plus
+Win probability
+Statcast
+Spray chart
+Expected batting average
+Win shares
+Runs created
+Total bases
+Isolated power
+Strikeouts per nine
+Innings pitched
+Hits allowed
+Earned runs allowed
+Games started
+Games played
+Shutout inning
+Perfect inning
+Maddux
+Sombrero
+Bases clearing double
+Lead
+Secondary lead
+Steal of home
+Straight steal
+Hit and run play
+Contact play
+Wheel play
+Rotation play
+Rundown play
+Cutoff throw
+Double cut
+Infield in
+No doubles defense
+Outfield shift
+Four man outfield
+Five man infield
+Bunt defense
+Shift ban
+Bigger bases
+Universal designated hitter
+Runner on second rule
+Robo umpire|automated strike zone
+Challenge system
+Instant replay
+Rain check
+Doubleheader sweep
+Split doubleheader
+Day game
+Night game
+Twilight doubleheader
+Interleague play
+Series
+Homestand
+Road game
+Home game
+Away game
+Opening series
+Division title
+October baseball
+Elimination number
+Games back
+Standings
+Wild card race
+Tiebreaker
+Game seven
+Ring
+Trophy
+Commissioner's trophy
+Manager of the year
+Comeback player of the year
+Reliever of the year
+Hank Aaron award
+Roberto Clemente award
+World Series MVP
+Retired number
+Waivers
+Designated for assignment|dfa
+Optioned
+Call up
+September call ups
+Rehab assignment
+Tommy John surgery|tommy john
+Rotator cuff
+Pitch limit
+Innings limit
+Six man rotation
+Opener
+Bulk reliever
+Swingman
+Spot starter
+Fifth starter
+Number one starter
+Long relief
+Middle relief
+Short relief
+High leverage
+Lefty specialist
+Position player pitching
+Two way player
+Prospect
+Top prospect
+Draft pick
+Signing bonus
+International signing
+Minor leaguer
+Rookie ball
+Instructional league
+Fall league
+Winter ball
+Spring training camp
+Pitchers and catchers report
+Bullpen session
+Long toss
+Soft toss
+Tee work
+Live batting practice
+Infield practice
+Shagging fly balls|shag
+Fungo hitting
+Pepper game
+Opposite field hit
+Pull side
+Up the middle
+Through the wickets
+Five hole
+Duck snort
+Squibber
+High chopper
+Two hopper
+Hot shot
+Rocket
+Seed
+Clothesline
+Bullet
+Missile
+Lazy fly ball
+Routine fly
+Infield popup
+Sky ball
+Pop foul
+Upper decker
+Splash hit
+Splash down
+Walk off single
+Game winning hit
+Go ahead run
+Tying run
+Winning run
+Insurance run
+Back to back home runs|back to back
+Two run homer
+Three run homer
+Moonball
+Opposite field homer
+Pinch hit homer
+Robbed home run|home run robbery
+Wall catch
+Sliding catch
+Over the shoulder catch
+Backhand stop
+Barehand play
+Jump throw
+Off balance throw
+Double play turn
+Pivot
+Feed
+Flip
+Glove flip
+Short hop pick
+Scoop
+Stretch at first
+Pulled off the bag
+Phantom tag
+Swipe tag
+Pop up slide
+Feet first slide
+Takeout slide
+Slide rule
+Bang bang
+Safe call
+Out call
+Strike call
+Ball call
+Called out
+Ejected
+Kicking dirt
+Hit batter
+Brushed back
+Unwritten rules
+Showboating
+Curtain call
+Silent treatment
+Rally monkey
+Rally towel
+Wave
+Seventh inning song
+Organist
+Walk up song
+Mascot
+Bobblehead
+Bobblehead night
+Fireworks night
+Foul ball souvenir
+Home run ball
+Ballhawk
+Bleacher bums
+Ballpark frank
+Beer vendor
+Peanut vendor
+Scorekeeper
+Official scorer
+Scoring decision
+Earned run decision
+Vulture
+Vulture win
+Hold the runner
+Quality start pitcher
+Two hole
+Three hole
+Four hole
+Nine hole
+Leadoff spot
+Batting order spot
+Blowout
+Laugher
+Comeback win
+Rally inning
+Big inning
+Crooked inning
+Shutdown inning
+Clean inning
+Scoreless inning
+Bases empty
+Runners on
+Man on first
+Corners occupied
+First and third
+Two outs
+Two strikes
+Oh and two|0 2 count
+Three and oh|3 0 count
+Three and one
+Two and oh
+One and one
+Hitter's pitch
+Pitcher's pitch
+Chase
+Chase rate
+Protect the plate
+Grind out an at bat
+Professional at bat
+Walk year
+Contract year
+Arbitration hearing
+Luxury tax
+Revenue sharing
+Reserve clause
+Free agency
+Trade
+Waiver wire
+No trade clause
+Option year
+Club option
+Player option
+Opt out
+Service time
+Super two
+Rule 5 draft
+Amateur draft
+Compensation pick
+Qualifying offer
+Posting system
+Minor league contract
+Non roster invitee
+Spring invitee
+Forty man roster|40 man roster
+Twenty six man roster|26 man roster
+Active roster
+Taxi squad
+Expanded rosters
+Paternity list
+Bereavement list
+Restricted list
+Suspended list
+Ten day injured list
+Sixty day injured list
+Concussion list
+Dead arm period
+Arm fatigue
+Velocity dip
+Pitch mix
+Repertoire
+Arsenal
+Primary pitch
+Secondary pitch
+Bender
+Hammer
+Yellow hammer
+Twelve to six curve|12 6 curveball
+Slow curve
+Spike curve
+Power curve
+Sweeping slider
+Gyro slider
+Hard slider
+Riding fastball
+Running fastball
+Tailing fastball
+Sinking fastball
+Split change
+Vulcan change
+Straight change
+Kick change
+Knuckleballer
+Junkballer
+Soft tosser
+Crafty lefty
+Sidewinder
+Over the top
+Three quarters delivery
+High leg kick
+Hesitation delivery
+Stretch position
+Balk move
+Step off
+Disengagement
+Pickoff attempt
+Throw over
+Snap throw
+Back pick
+Pop time
+Caught stealing percentage
+Stolen base percentage
+Stolen base attempt
+Good jump
+Secondary
+Tag from third
+Productive out
+Moving the runner
+Cross the plate
+Touch them all
+Trot
+Round the bases
+Home run trot
+Bat drop
+Handshake line
+Rally caps
+Field of dreams
+Diamond dust
+Infield grass
+Base cutout
+Pitcher's plate
+Batters eye wall
+Bullpen mound
+Visitor's dugout
+Home dugout
+Clubhouse attendant
+Equipment manager
+Quality control coach
+Bullpen coach
+First base umpire
+Second base umpire
+Third base umpire
+Crew chief
+Umpire crew
+Umpire's mask
+Indicator clicker
+Ball bag
+Rule book
+Official rules
+Book rule
+Ground rules
+Live ball era
+Steroid era
+Barnstorming
+Old timers game
+Legends game
+Futures game
+Hall of fame induction
+Hall of fame ballot
+Veterans committee
+Baseball writer
+Beat writer
+Play by play
+Color commentator
+Radio call
+Going going gone
+It's outta here
+Holy cow
+Yer out
+Batter batter
+Easy out
+Good eye
+Nice swing
+Two down
+Get two outs
 
 [drop]
 

@@ -182,6 +182,155 @@ Euthanasia Coaster
 Cyclone roller coaster
 
 [add]
+thunder striker
+ozark wildcat
+blazing fury
+pantherian
+apple zapple
+ricochet
+kiddy hawk
+wilderness run
+jr gemini
+snake river expedition
+villain
+goliath jr
+canyon blaster
+speed slammer
+vertical velocity
+mantis
+renegade
+intimidator
+reptilian
+top gun
+jersey devil
+harley quinn crazy train
+lil devil coaster
+georgia cyclone
+dare devil dive
+psyclone
+deja vu
+wonder woman flight of courage
+runaway mountain
+la vibora
+mardi gras hangover
+riddler mindbender
+firebird
+batwing
+great chase
+predator
+sky rocket
+sidewinder
+cocoa cruiser
+whirlwind
+journey to atlantis
+super grover's box car derby
+air grover
+scorpion
+drachen fire
+grover's alpine express
+casey jr circus train
+mine train through nature's wonderland
+trolls trollercoaster
+decepticoaster
+winja's fear and force
+winjas
+temple of the night hawk
+maus au chocolat
+alpenexpress enzian
+atlantica supersplash
+schweizer bobbahn
+poseidon
+grottenblitz
+flug der damonen|flug der dämonen
+van helsing's factory
+kirmes coaster
+looping star
+fluch von novgorod
+nessie
+crazy mine
+el condor
+xpress platform 13
+robin hood
+bobbaan
+kopermijn
+dwervelwind
+calamity mine
+pulsar
+tiki waka
+heidi the ride
+vleermuis
+dreamcatcher
+typhoon
+fury
+naga bay
+pegase express
+romus et rapidus
+le grand huit
+tom y jerry
+el diablo tren de la mina
+tami tami
+mammut
+master thai
+leprotto express
+nickelodeon streak
+steeplechase
+blue flyer
+air
+flying fish
+x no way out
+kumali
+sik
+the ultimate
+dragon's fury
+rattlesnake
+scorpion express
+mandrill mayhem
+tree top hoppers
+cobra
+flight of the pterosaur
+velociraptor
+kvasten
+bjergbanen
+lynet
+loopen
+kirnu
+vuoristorata
+salama
+tulireki
+formula
+gwiazda
+mayan
+black hole
+acrobat
+arashi
+ultra twister
+moonsault scramble
+thunder dolphin
+crazy mouse
+french revolution
+enchanted airways
+hair raiser
+arctic blast
+fiorano gt challenge
+catwoman's whip
+gotham city gauntlet escape from arkham asylum
+le monstre
+ednor l'attaque
+silver streak
+taxi jam
+snoopy's racing railway
+tower of terror
+mick doohan's motocoaster
+motocoaster
+scooby doo spooky coaster
+road runner rollercoaster
+arkham asylum
+jet star
+loop the loop
+little dragon
+wacky worm
+big apple coaster
+caterpillar coaster
 # ---- spellings
 Cyclone|cyclone roller coaster|the cyclone
 Top Thrill Dragster|dragster|top thrill

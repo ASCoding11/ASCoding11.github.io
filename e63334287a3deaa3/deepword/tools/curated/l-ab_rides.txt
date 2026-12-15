@@ -262,3 +262,141 @@ Chaos
 Double Ferris wheel|double wheel
 Star Flyer|swing tower|tower swing|sky screamer
 Old Mill|mill chute
+# ---- batch 50 additions
+Swinging ship|swing boat
+Galleon
+Ali Baba
+Avalanche
+Super Himalaya
+Twister
+Hurricane
+Satellite
+Flying saucer
+UFO
+Meteorite
+Superbob
+Orbiter
+Cliff hanger
+Hang glider
+Mega Disk'O
+Top Scan
+Hully Gully
+Power Tower
+Turbo drop tower
+Combo tower
+Gyro drop
+Ejection seat
+Skywheel
+Double decker carousel
+Venetian carousel
+Flume chute
+Half pipe slide
+Boomerango
+Mat racer
+Mat slide
+Racing slide
+Splash pad
+Water playground
+Tipping bucket
+Inner tube slide
+Plunge slide
+Drop capsule slide
+Hydraulic launch coaster
+Suspended looping coaster
+4th dimension coaster
+Free spin coaster
+Alpine coaster
+Mobius coaster
+Out and back coaster
+Twister coaster
+Dragon coaster
+Impulse coaster
+Accelerator coaster
+Infinity coaster
+Mega coaster
+Spinning wild mouse
+Rocket coaster
+Flat ride
+Thrill ride
+Family ride
+Spinning ride
+Track ride
+Transport ride
+Water ride
+Chain swing|chain swings
+Flying chairs
+Giant Discovery
+Super loop
+Looper
+Sky Flyer
+Tumble Bug
+Lindy Loop
+Rocket ride
+Flying Bobs
+Kiddie planes
+Kiddie ferris wheel
+Truck ride
+Motorcycle ride
+Airplane ride
+Jet ride
+Gondola lift
+Aerial tramway
+Skyway
+Funicular
+Train ride
+Narrow gauge railway
+Tram
+Steamboat
+Canal boats
+Dark water ride
+Water chute
+Motor boats
+Spooky house
+Laser dark ride
+Motion base ride
+Dome theater
+Elevator drop
+Camel ride
+Carriage ride
+Kart track
+Bumper tubes
+Bounce house
+Inflatable slide
+Bouncy castle
+Wave slide
+Crooked house
+Tilted house
+Revolving barrel
+Glass house
+Haunted hayride
+Cakewalk
+Spinning top
+Rotating swing
+Screamin' Swing
+Zacspin
+4D free fly
+Raptor coaster
+Wing rider
+Kiddie swing ride
+Shooting ride
+Flying school
+Sky Rider
+Swing around
+Crazy Mouse
+Red Baron
+Moon Rocket
+Rock and roll ride
+Speed ride
+Scooters
+Autoscooter
+Flying Dutchman
+Viking
+Jump Around
+Convoy
+Merry Mixer
+Super Shot
+Swinging pendulum
+Fun train
+Sea storm
+Frog leap
+Shoot the rapids

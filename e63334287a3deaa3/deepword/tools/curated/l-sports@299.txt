@@ -120,5 +120,61 @@ flyboarding
 bog snorkelling
 surf ski
 canyoning
+beach volleyball
+ice canoeing
+ice fishing
+Offshore Powerboat Racing
+Jet Ski Racing
+Yacht Racing
+Ocean Racing
+Match Racing
+Keelboat Racing
+Catamaran Sailing
+Model Yacht Racing
+Sculling
+Single Sculls
+Gig Rowing
+Surfboat Racing
+Prone Paddleboarding
+Paddleboard Racing
+Stand Up Paddle Surfing
+SUP Yoga
+Waveski
+Wakeskating
+Cable Wakeboarding
+Kite Foiling
+Windfoiling
+Parasailing
+River Surfing
+Tow-in Surfing
+Longboard Surfing
+Shortboard Surfing
+Tandem Surfing
+Rescue Swimming
+Lifeguard Racing
+Apnea
+Underwater Orienteering
+Underwater Football
+Underwater Target Shooting
+Underwater Ice Hockey
+Synchronised Diving
+Water Basketball
+Inner Tube Water Polo
+Freestyle Kayaking
+Playboating
+Squirt Boating
+Surf Kayaking
+Creeking
+River Boarding
+Hydrospeed
+Tubing
+Packrafting
+Bass Fishing
+Big Game Fishing
+Surfcasting
+Bowfishing
+Aquabike
+Log Rolling
+Dock diving
 
 [drop]

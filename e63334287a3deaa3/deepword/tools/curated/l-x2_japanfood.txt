@@ -44,3 +44,720 @@ Goya champuru
 Ozoni
 Hoto
 Warabi mochi
+
+[add]
+Kombu tsukudani
+Tsukudani
+Nori tsukudani
+Inago no tsukudani
+Hachinoko
+Sakura ebi
+Hotaru ika
+Shirauo
+Engawa
+Kohada
+Sayori
+Kanpachi
+Shima aji
+Madai
+Hirame
+Karei
+Suzuki
+Kinmedai
+Botan ebi
+Kuruma ebi
+Ise ebi
+Zuwaigani
+Kegani
+Tarabagani
+Mirugai
+Torigai
+Tsubugai
+Mentaiko onigiri
+Ishiyaki imo
+Nori maki
+Norimaki senbei
+Shoyu senbei
+Nure senbei
+Ebi senbei
+Kaki pea
+Iso age
+Isobe yaki
+Isobe mochi
+Kinako dango
+Goma dango
+Mame daifuku
+Yomogi mochi
+Kuzu manju
+Sakura manju
+Matcha warabi mochi
+Hojicha pudding
+Matcha pudding
+Kuromitsu kinako
+Sweet natto
+Yokan jelly
+Kanten
+Mizu manju
+Kakimochi
+Nerikiri
+Rakugan
+Kompeito
+Tonkatsu
+Chicken katsu
+Katsu curry
+Sushi roll
+Hand roll
+Gunkan maki
+Futomaki
+Hosomaki
+Uramaki
+Kappa maki
+Tekka maki
+Negitoro
+Toro
+Otoro
+Chutoro
+Maguro
+Sake nigiri|salmon nigiri
+Hamachi
+Buri
+Saba
+Shime saba
+Aji
+Iwashi
+Sanma
+Katsuo
+Katsuo tataki
+Tataki
+Hotate
+Ebi
+Amaebi
+Ika
+Hokkigai
+Akagai
+Awabi
+Kani
+Anago
+Tamago sushi
+Inarizushi
+Oshizushi
+Battera
+Narezushi
+Funazushi
+Temarizushi
+Chakin sushi
+Sushi burrito
+Rainbow roll
+Dragon roll
+Spider roll
+Philadelphia roll
+Spicy tuna roll
+Shrimp tempura roll
+Caterpillar roll
+Volcano roll
+Kaisendon
+Tekkadon
+Ikura don
+Uni don
+Butadon
+Tenshindon
+Chukadon
+Sobameshi
+Takikomi gohan
+Kamameshi
+Chahan
+Omusubi
+Tenmusu
+Tenkasu
+Kakiage
+Ebi tempura
+Tentsuyu
+Tonkotsu ramen
+Shoyu ramen
+Miso ramen
+Shio ramen
+Hiyashi chuka
+Abura soba
+Mazesoba
+Tantanmen
+Hakata ramen
+Sapporo ramen
+Iekei ramen
+Jiro ramen
+Instant ramen
+Cup noodles
+Chashu
+Ajitama|ajitsuke tamago
+Menma
+Naruto|narutomaki
+Kitsune udon
+Tanuki udon
+Curry udon
+Nabeyaki udon
+Kake udon
+Bukkake udon
+Sanuki udon
+Inaniwa udon
+Kishimen
+Hoto noodles
+Yaki udon
+Tempura udon
+Tempura soba
+Toshikoshi soba
+Nagashi somen
+Hiyamugi
+Ramen burger
+Yakisoba pan
+Korokke pan
+Curry pan
+Kare pan
+Cream pan
+Jam pan
+Fruit sando
+Tamago sando
+Egg sando
+Milk bread
+Hokkaido milk bread
+Japanese cheesecake|souffle cheesecake
+Japanese souffle pancakes
+Dorayaki pancakes
+Hotcake
+Purin
+Matcha ice cream
+Mochi ice cream
+Sakura mochi
+Kashiwa mochi
+Kusa mochi
+Kinako mochi
+Botamochi|ohagi
+Ichigo daifuku
+Yatsuhashi
+Uiro
+Monaka
+Kintsuba
+Higashi
+Wagashi
+Namagashi
+Konpeito
+Karinto
+Arare
+Okaki
+Kaki no tane
+Hina arare
+Amanatto
+Kibi dango
+Hanami dango
+Bocchan dango
+Zenzai
+Oshiruko
+Mizu yokan
+Mizu shingen mochi|raindrop cake
+Kuzumochi
+Tokoroten
+Mitsumame
+Shiratama
+Ningyo yaki
+Baumkuchen
+Sakura tea
+Kombu|konbu
+Nori
+Wakame
+Hijiki
+Mozuku
+Arame
+Aonori
+Tororo kombu
+Katsuobushi|bonito flakes
+Niboshi
+Shirasu
+Chirimen jako
+Kazunoko
+Tarako
+Sujiko
+Shiokara
+Konowata
+Ankimo
+Shirako
+Hoya
+Sazae
+Hamaguri
+Asari
+Shijimi
+Kaki fry
+Aji fry
+Hire katsu
+Rosu katsu
+Gyukatsu
+Kare raisu|curry rice
+Doria
+Gratin
+Korokke curry
+Omuraisu
+Tenshinhan
+Mabo dofu|mapo tofu
+Ebi chili
+Chukaman|nikuman
+Butaman
+Anman
+Gyoza ramen
+Yaki gyoza
+Sui gyoza
+Shumai
+Harumaki
+Tebasaki
+Tsukune
+Negima
+Momo yakitori
+Kawa
+Sunagimo
+Reba
+Bonjiri
+Nankotsu
+Kushiyaki
+Robatayaki
+Teppanyaki
+Hibachi steak
+Kobe beef
+Matsusaka beef
+Omi beef
+Gyutan
+Horumon
+Motsu
+Motsuni
+Kakuni
+Buta no kakuni
+Shogayaki
+Buta shogayaki
+Tonteki
+Teriyaki chicken
+Teriyaki salmon
+Saikyo yaki
+Saba shioyaki
+Shioyaki
+Nizakana
+Nimono
+Chikuzenni
+Kinpira gobo
+Hijiki salad
+Goma dofu
+Agedofu|aburaage
+Atsuage
+Ganmodoki
+Koya dofu
+Kinugoshi tofu
+Momen tofu
+Yudofu
+Tofu skin
+Okara
+Unohana
+Shirae
+Ohitashi
+Horenso goma ae
+Nasu dengaku
+Dengaku
+Miso dengaku
+Yasai itame
+Nasu miso
+Kyuri asazuke
+Asazuke
+Nukazuke
+Gari
+Beni shoga
+Rakkyo
+Fukujinzuke
+Shibazuke
+Narazuke
+Bettarazuke
+Hakusai zuke
+Ume
+Yukari
+Natto rice
+Tamago kake gohan
+Gohan
+Mochigome
+Genmai
+Onigirazu
+Inari age
+Kitsune soba
+Nanbanzuke
+Chicken nanban
+Tori karaage
+Zangi
+Tatsuta age
+Kushiage
+Agemono
+Yakimono
+Mushimono
+Sukimono
+Sashimi moriawase
+Usuzukuri
+Fugu sashimi|tessa
+Tecchiri
+Ikizukuri
+Carpaccio
+Tako wasa
+Takosu
+Edamame beans
+Kombu dashi
+Awase dashi
+Miso
+Shiro miso
+Aka miso
+Hatcho miso
+Saikyo miso
+Tamari
+Usukuchi
+Koikuchi
+Shio koji
+Koji
+Amazake
+Kuromitsu
+Kinako
+Anko|red bean paste
+Tsubuan
+Koshian
+Shiratamako
+Mochiko
+Katakuriko
+Rice vinegar
+Sushi rice
+Japanese mayonnaise|kewpie mayo
+Tonkatsu sauce
+Okonomiyaki sauce
+Yakisoba sauce
+Bulldog sauce
+Yuzu kosho
+Shichimi|shichimi togarashi
+Ichimi
+Sansho
+Karashi
+Wasabi peas
+Mitsuba
+Myoga
+Negi
+Gobo|burdock
+Renkon|lotus root
+Satoimo
+Nagaimo
+Yamaimo
+Tororo
+Satsumaimo
+Hakusai
+Mizuna
+Komatsuna
+Shungiku
+Kyuri
+Nasu
+Shimeji
+Maitake
+Eringi
+Matsutake
+Nameko
+Bamboo shoots|takenoko
+Sansai
+Fuki
+Warabi
+Zenmai
+Ginkgo nuts|ginnan
+Kuri
+Kaki
+Nashi|asian pear
+Yuzu sorbet
+Mikan
+Satsuma
+Dekopon
+Amanatsu
+Sudachi
+Kabosu
+Ume plum
+Biwa
+Japanese melon|yubari king melon
+Muscat grapes|shine muscat
+Strawberry daifuku
+Hokkaido melon
+Sakura
+Mugi
+Soba tea|sobacha
+Kombucha tea|kobucha
+Sencha
+Gyokuro
+Bancha
+Kukicha
+Genmaicha tea
+Matcha latte
+Hojicha latte
+Japanese whisky
+Highball
+Chuhai
+Sour
+Lemon sour
+Nihonshu
+Junmai
+Ginjo
+Daiginjo
+Nigori sake
+Amazake drink
+Awamori
+Habushu
+Yakult
+Pocari Sweat
+CC Lemon
+Oronamin C
+Lipovitan D
+Boss coffee
+Canned coffee
+Milk tea
+Royal milk tea
+Hi-Chew
+Meiji chocolate
+Black Thunder
+Koala's March|koala march
+Hello Panda
+Pretz
+Toppo
+Collon
+Jagariko
+Calbee
+Umaibo
+Kinoko no yama
+Takenoko no sato
+Choco pie
+Country Ma'am
+Alfort
+Puccho
+Gummies
+Kasutera
+Bento box
+Ekiben
+Makunouchi bento
+Shokado bento
+Kyaraben
+Hinomaru bento
+Nori bento
+Teishoku
+Ichiju sansai
+Shojin ryori
+Honzen ryori
+Kaiseki ryori
+Osechi ryori
+Washoku
+Yoshoku
+Chuka ryori
+Okinawan food
+Rafute
+Soki soba|okinawa soba
+Taco rice
+Sata andagi
+Umibudo|sea grapes
+Jimami tofu
+Mimiga
+Chanpuru
+Fu champuru
+Tofu champuru
+Ishikari nabe
+Chanko nabe
+Yosenabe
+Mizutaki
+Kimchi nabe
+Sukiyaki nabe
+Tonyu nabe
+Kamo nabe
+Kani nabe
+Kiritanpo nabe
+Botan nabe
+Shabu shabu pork
+Imoni
+Kenchinjiru
+Butajiru
+Kasujiru
+Suimono
+Osumashi
+Akadashi
+Miso shiru
+Asari miso soup
+Nameko jiru
+Hiyajiru
+Ramen eggs
+Hambagu steak|hamburg steak
+Japanese hamburger steak
+Menchi
+Ebi furai
+Kani cream korokke
+Gyuniku korokke
+Potato korokke
+Tempura batter
+Okonomiyaki hiroshima|hiroshima okonomiyaki
+Modanyaki
+Negiyaki
+Tonpeiyaki
+Akashiyaki
+Takoyaki balls
+Ika geso
+Yaki tomorokoshi
+Choco banana
+Ringo ame
+Wata ame
+Ikayaki squid
+Yakigani
+Hokke
+Kinki
+Nodoguro
+Tai
+Tai meshi
+Taiyaki ice cream
+Sea bream
+Ayu
+Shioyaki ayu
+Unagi kabayaki|kabayaki
+Hitsumabushi
+Unaju
+Anago meshi
+Shirasu don
+Ikameshi
+Jingisukan lamb
+Soup curry hokkaido
+Butadon obihiro
+Morioka reimen
+Jajamen
+Sendai gyutan
+Yokohama ramen
+Nagasaki champon
+Sara udon
+Kakuni manju
+Toruko rice
+Hiroshima tsukemen
+Kushikatsu osaka
+Doteyaki
+Miso katsu
+Tebasaki nagoya
+Tenmusu nagoya
+Ogura toast
+Kishimen nagoya
+Hitsumabushi nagoya
+Taiwan ramen
+Sanuki udon kagawa
+Mentai
+Mentaiko pasta
+Wafu pasta
+Tarako spaghetti
+Japanese curry bread
+Japanese potato salad
+Japanese fried chicken
+Japanese pancake
+Japanese milk bread
+Japanese pickles
+Japanese rice
+Japanese omelette
+Japanese steakhouse
+Rolled omelette|dashimaki tamago
+Atsuyaki tamago
+Onsen tamago
+Ajitsuke nori
+Kuromame
+Kurikinton
+Datemaki
+Kohaku namasu
+Tazukuri
+Kobumaki
+Nishime
+Ebi no umani
+Zoni
+Kagami mochi
+Toshikoshi
+Ehomaki
+Chitose ame
+Hishi mochi
+Chimaki
+Tsukimi dango
+Tsukimi burger
+Tsukimi soba
+Tanuki soba
+Okame udon
+Chikara udon
+Curry nanban
+Kamaage udon
+Kamatama udon
+Zaru udon
+Hiyashi udon
+Sudachi soba
+Nishin soba
+Soba gaki
+Soba noodles
+Udon noodles
+Ramen noodles
+Shirataki
+Harusame
+Kuzukiri
+Konnyaku
+Ito konnyaku
+Oden daikon
+Chikuwa
+Hanpen
+Satsuma age
+Ganmo
+Konbu maki
+Gobo maki
+Mochi kinchaku
+Tsumire
+Kamaboko fish cake
+Crab stick|kanikama
+Kanikama salad
+Ebi mayo
+Mayo corn
+Tuna mayo onigiri
+Salmon onigiri
+Ume onigiri
+Okaka onigiri
+Kombu onigiri
+Ikura onigiri
+Furikake rice
+Ochazuke salmon
+Kayu|rice porridge
+Nanakusa gayu
+Sekihan rice
+Okowa
+Gomoku gohan
+Kuri gohan
+Mame gohan
+Takenoko gohan
+Matsutake gohan
+Tai gohan
+Hayashi raisu
+Japanese steak
+Teriyaki burger
+Rice burger
+Mos burger
+Melon soda
+Cream soda
+Kissaten
+Japanese crepe
+Harajuku crepe
+Rainbow cotton candy
+Sweet potato
+Daigaku imo
+Imo yokan
+Kurimanju
+Momiji manju
+Shingen mochi
+Akafuku
+Tokyo banana
+Shiroi koibito
+Yatsuhashi kyoto
+Nama yatsuhashi
+Mochi donut|pon de ring
+Matcha roll cake
+Roll cake
+Shortcake|japanese strawberry shortcake
+Mont blanc
+Jiggly cheesecake
+Pudding a la mode
+Parfait
+Shaved ice
+Bingsu kakigori
+Mochi waffle
+Taiyaki croissant
+Calpico
+Ramune soda
+Barley tea
+Corn tea
+Kombu cha

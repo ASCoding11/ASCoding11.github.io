@@ -267,6 +267,516 @@ Crab Opening|crab
 Creepy Crawly|creepy crawly opening
 Santasiere's Folly|santasieres folly
 Intercontinental Ballistic Missile Gambit|icbm gambit|icbm
+Sicilian Defense|sicilian defence
+French Defense|french defence
+Caro-Kann Defense|caro kann defence
+Ruy Lopez Opening|spanish game|spanish opening
+Scotch Game
+Petrov's Defense|russian game|petroff defense
+Philidor Defense|philidor defence
+Pirc Defense|pirc defence
+Modern Defense|robatsch defense
+Alekhine's Defense|alekhine defence
+Scandinavian Defense|center counter defense|centre counter
+Nimzowitsch Defense
+Owen's Defense
+St. George Defense
+Queen's Gambit Declined Orthodox
+Tarrasch Defense
+Semi-Tarrasch
+Slav Defense
+Semi-Slav Defense
+Meran Variation
+Botvinnik Variation
+Exchange Slav
+Chebanenko
+Schlechter Slav
+Winawer Countergambit
+Marshall Gambit
+Nimzo-Indian Defense
+Rubinstein Variation
+Saemisch Variation
+Leningrad Variation
+Classical Nimzo-Indian|capablanca variation
+Huebner Variation
+Queen's Indian Defense
+Bogo-Indian Defense
+Closed Catalan
+King's Indian Defense
+Classical King's Indian
+Saemisch King's Indian
+Four Pawns Attack King's Indian
+Fianchetto King's Indian
+Smyslov System
+Makogonov Variation
+Gruenfeld Defense|grunfeld defence
+Exchange Gruenfeld
+Russian System
+Modern Exchange
+Benoni Defense
+Old Benoni
+Dutch Defense|dutch defence
+Old Indian Defense
+Chigorin Defense
+Baltic Defense
+Keres Defense
+Polish Defense
+Jobava London System
+Colle-Zukertort
+Zurich Gambit
+Hübsch Gambit
+English Opening
+Symmetrical English
+King's English
+Four Knights English
+Botvinnik System English
+Anglo-Indian Defense
+Anglo-Dutch
+Global Opening
+Venezolana Opening
+Lisitsin Gambit
+Berlin Endgame
+Ruy Lopez Closed
+Morphy Defense
+Breyer Variation
+Chigorin Variation Ruy Lopez
+Smyslov Variation Ruy Lopez
+Flohr-Zaitsev
+Marshall Attack Ruy Lopez
+Exchange Ruy Lopez
+Open Ruy Lopez
+Cozio Defense
+Classical Ruy Lopez|cordel defense
+Steinitz Defense
+Modern Steinitz Defense
+Bird's Defense
+Arkhangelsk Variation
+Moller Defense|neo-arkhangelsk
+Center Attack
+Norwegian Variation
+Alapin Defense
+Vinogradov Variation
+Graz Variation
+Nürnberg Variation
+Italian Two Knights
+Ulvestad Variation
+Fritz Variation
+Polerio Defense
+Modern Bishop's Opening
+Evans Gambit Declined
+Evans Gambit Accepted
+Hungarian Defense
+Italian Four Knights
+Mieses Variation Scotch
+Potter Variation
+Classical Scotch
+Steinitz Variation Scotch
+Haxo Gambit
+Konstantinopolsky
+Three Knights Opening
+Spanish Four Knights
+Rubinstein Countergambit
+Glek System
+Steinitz Gambit
+Hamppe-Allgaier Gambit
+Pierce Gambit
+Mieses Variation Vienna
+Berlin Defense Bishop's Opening
+Center Gambit
+Ponziani Countergambit
+Damiano Defense
+Napoleon Attack
+Parham Attack|wayward queen attack
+Classical King's Gambit
+Salvio Gambit
+Cunningham Defense
+Fischer Defense King's Gambit
+Becker Defense
+Schallopp Defense
+Abbazia Defense
+Modern Defense King's Gambit
+Mason Gambit|keres gambit
+Petrov Three Knights
+Stafford Gambit Petrov
+Classical Petrov
+Nimzowitsch Attack Petrov
+Steinitz Attack
+Philidor Hanham Variation
+Lion Defense
+Philidor Countergambit
+Larsen Variation Philidor
+English Attack Najdorf
+Poisoned Pawn Najdorf
+Najdorf Variation Bg5
+Opocensky Variation
+Adams Attack
+Classical Dragon
+Dragondorf
+Sicilian Four Knights
+Sicilian Richter-Rauzer
+Sozin Attack
+Classical Sicilian
+Boleslavsky Variation
+Rossolimo Variation
+Moscow Variation Sicilian
+Nimzowitsch Variation Sicilian
+Wing Gambit Sicilian
+McDonnell Attack
+Snyder Variation
+Katalymov Variation
+Kupreichik Variation
+Prins Variation
+Hyperaccelerated Pterodactyl
+Sicilian Pin Variation
+Sicilian Accelerated Fianchetto
+Delayed Alapin
+Chekhover Variation
+Sicilian Kopec System
+Sicilian Gaw-Paw
+Sicilian Hungarian Variation
+French Tarrasch
+French Classical
+French Advance
+French Exchange
+French Rubinstein
+MacCutcheon Variation
+Steinitz Variation French
+Burn Variation
+Poisoned Pawn French
+Guimard Variation
+Wing Gambit French
+King's Indian Attack vs French
+Caro-Kann Advance
+Caro-Kann Classical
+Caro-Kann Exchange
+Two Knights Caro-Kann
+Bronstein-Larsen
+Karpov Caro-Kann|smyslov caro kann
+Fantasy Variation Caro-Kann|tartakower caro kann
+Accelerated Panov
+Short Variation
+Gurgenidze Variation
+Apocalypse Attack
+Pirc Austrian Attack
+Pirc Classical
+Byrne Variation
+Pribyl System
+Czech Pirc
+Modern Defense Pterodactyl
+Norwegian Defense
+Gurgenidze Defense
+Alekhine Four Pawns Attack
+Alekhine Exchange
+Alekhine Modern Variation
+Two Pawns Attack
+Scandinavian Main Line
+Portuguese Variation Scandinavian
+Icelandic-Palme Gambit
+Marshall Variation Scandinavian
+Modern Scandinavian
+Mieses-Kotroc Variation
+Pytel-Wade Variation
+Blackburne-Kloosterboer Gambit
+Nimzowitsch Defense Kennedy
+Williams Variation
+Basman Defense
+Borg Defense|grob defense
+Carr Defense
+Goldsmith Defense
+Hippopotamus Defense
+Lemming Defense
+Barnes Defense
+Mongredien Defense
+Pseudo-Benko
+Queen's Gambit Accepted Classical
+Queen's Gambit Accepted Central Variation
+Mannheim Variation
+Queen's Gambit Declined Exchange
+Lasker Defense
+Tartakower Defense
+Ragozin Defense
+Vienna Variation QGD
+Westphalia Variation
+Harrwitz Attack
+Semi-Slav Botvinnik
+Anti-Meran Gambit
+Marshall Defense
+Swedish Variation
+Schara Gambit|von hennig schara gambit
+Symmetrical Defense
+Baltic Defense QGD
+Albin Lasker Trap
+Lundin Defense
+Tarrasch Swedish Variation
+Rubinstein System Tarrasch
+Gruenfeld Exchange
+Gruenfeld Russian
+Gruenfeld Fianchetto
+Gruenfeld Bf4
+Hungarian Variation
+Neo-Gruenfeld
+Prins Variation Gruenfeld
+Lutikov Gambit
+Nimzo-Indian Rubinstein
+Nimzo-Indian Samisch
+Nimzo-Indian Kasparov Variation
+Nimzo-Indian Leningrad
+Nimzo-Indian Spielmann
+Nimzo-Indian Romanishin
+Queen's Indian Petrosian
+Queen's Indian Fianchetto
+Queen's Indian Kasparov
+Bogo-Indian Grünfeld Variation
+Catalan Open
+Catalan Closed
+Bogo-Catalan
+Benoni Taimanov
+Benoni Fianchetto
+Benoni Modern Main Line
+Benoni Penrose Variation
+Benko Gambit Accepted
+Benko Gambit Declined
+Blumenfeld Countergambit
+Dutch Hopton Attack
+Dutch Krejcik Gambit
+Dutch Korchnoi Attack
+Raphael Variation
+Ilyin-Zhenevsky Variation
+Anti-Dutch
+Hort-Antoschin
+Wade Defense
+Old Indian Janowski
+King's Indian Petrosian System
+King's Indian Gligoric System
+King's Indian Exchange
+King's Indian Panno
+King's Indian Yugoslav
+King's Indian Pomar
+Kramer Variation
+English Rat
+Polish Gambit
+Krejcik Gambit
+Gedult Gambit
+Halibut Gambit
+Kotov-Robatsch
+Monkey's Bum
+Vulture Defense
+Kangaroo Defense
+Double Bongcloud
+Tumbleweed
+Hippopotamus Opening
+Lemberger Countergambit
+Ryder Gambit
+Teichmann Variation
+Euwe Defense
+Gunderam Gambit
+Elephant Gambit Paulsen
+Englund Gambit Hartlaub-Charlick
+Soller Gambit
+Zilbermints Gambit
+Omega Gambit
+Kingfisher Gambit
+Pirc-Robatsch
+Ufimtsev Defense
+Yugoslav Defense
+Lion's Jaw
+Grob Gambit
+Romford Countergambit
+Lasker Simul Gambit
+Benoni Gambit
+Valencia Opening
+Dresden Opening
+Grünfeld Gambit
+Kmoch Variation
+Saemisch Nimzo
+Accelerated London System
+Pseudo-Trompowsky
+Pseudo-Catalan
+Stonewall Variation
+Dutch Stonewall
+Classical Variation
+Advance Variation
+Main Line
+Two Knights Defense
+Four Knights Scotch
+Petroff Defence
+Bishop's Opening Vienna Hybrid
+Vienna Hybrid
+Fyfe Gambit
+Mieses Gambit
+Kingside Fianchetto
+Double Fianchetto
+Queenside Fianchetto
+Reversed Stonewall
+Reversed Dutch
+Reversed Alekhine
+Reversed Philidor
+Reversed Benoni
+Reversed King's Indian
+Reti Gambit
+Reti Accepted
+Reti King's Indian Attack
+Lisitsin Gambit Deferred
+Smith-Morra Accepted
+Smith-Morra Declined
+Morra Gambit
+Siberian Variation
+Tal Gambit
+Marshall Countergambit
+Swiss Gambit Bird
+Polish Opening Outflank
+Birmingham Gambit
+Tartakower Opening
+Mujannah Opening
+Ruy Lopez Fianchetto
+Smyslov Defense
+Brentano Gambit
+Rio de Janeiro Variation
+Berlin Rio Gambit
+Berlin Wall Defense
+Steinitz Deferred
+Siesta Variation
+Duras Variation
+Caro Gambit
+Tartakower Variation
+Bird Defense Ruy Lopez
+Alapin Gambit
+Spanish Exchange
+Spanish Closed
+Spanish Open
+Marshall Spanish
+Breyer Spanish
+Zaitsev Spanish
+Italian Game Evans Gambit
+Italian Game Two Knights
+Italian Game Giuoco Piano
+Italian Game Moller Attack
+Moller Attack
+Greco Attack
+Canal Variation
+Bird's Attack Italian
+Deutz Gambit
+Center-Holding Variation
+Rousseau
+Kolisch Gambit
+Ponziani Fraser Defense
+Ponziani Jaenisch Counterattack
+Scotch Mieses
+Scotch Schmidt
+Scotch Malaniuk
+Scotch Haxo
+Scotch Steinitz
+Scotch Gambit Accepted
+Scotch Göring Gambit
+Lopez Opening
+Danish Gambit Declined
+Danish Gambit Accepted
+Nordic Gambit
+Center Game Paulsen
+Center Game Berger
+Center Game Kieseritzky
+Center Game Hall
+Hall Variation
+Calabrese Countergambit
+Thorold Gambit
+Wild Muzio Gambit
+Double Muzio Gambit
+Ghulam-Kassim Gambit
+McDonnell Gambit
+Rosentreter Gambit
+Sorensen Gambit
+Rice Gambit
+Kieseritzky Rice
+Paulsen Attack
+Quaade Variation
+Hanstein Gambit
+Philidor Gambit
+Greco Gambit
+Lesser Bishop's Gambit
+Tartakower Gambit
+Villemson Gambit
+Breyer Gambit
+Carrera Gambit
+Stamma Gambit
+Petrov Defense Classical
+Petrov Modern Attack
+Petrov Cochrane
+Petrov Paulsen Attack
+Petrov Italian Variation
+Petrov Urusov Gambit
+Philidor Lion Variation
+Philidor Exchange
+Philidor Nimzowitsch
+Philidor Steinitz
+Philidor Larsen
+Lopez Countergambit
+Philidor Lopez Countergambit
+Sicilian Smith-Morra
+Sicilian Bowdler
+Sicilian Nyezhmetdinov-Rossolimo
+Sicilian Canal Attack
+Moscow Sicilian
+Sicilian Closed Grand Prix
+Sicilian Najdorf Adams Attack
+Sicilian Najdorf Polugaevsky
+Sicilian Najdorf Scheveningen
+Sicilian Najdorf Opocensky
+Sicilian Najdorf Main Line
+Sicilian Dragon Yugoslav
+Sicilian Dragon Levenfish
+Sicilian Dragon Classical
+Sicilian Dragon Harrington-Glek
+Sicilian Taimanov Bastrikov
+Sicilian Kan Hedgehog
+Sicilian Kalashnikov
+Sicilian Four Knights Exchange
+Sicilian Sveshnikov Main Line
+Sicilian Pelikan
+Sicilian Scheveningen Keres
+Sicilian Scheveningen Classical
+Sicilian Richter-Rauzer Classical
+Sicilian Sozin
+Sicilian Velimirovic
+Sicilian Morra
+Sicilian Wing Gambit
+Sicilian O'Kelly
+Sicilian Nimzowitsch
+Sicilian Accelerated Dragon Maroczy
+Sicilian Hyperaccelerated
+Sicilian Alapin Main
+Sicilian Staunton-Cochrane
+Sicilian Chekhover
+Sicilian Prins
+Sicilian Snyder
+Sicilian Mongoose
+French Winawer Poisoned Pawn
+French Winawer Advance
+French Tarrasch Open
+French Tarrasch Closed
+French Classical Steinitz
+French McCutcheon
+French Burn
+French Rubinstein Fort Knox
+French Advance Milner-Barry
+French Advance Paulsen
+French Exchange Monte Carlo
+French Wing Gambit
+French Two Knights
+French Schlechter
+French Chigorin
+French Labourdonnais
+Caro-Kann Two Knights
+Caro-Kann Panov
+Caro-Kann Advance Short
+Caro-Kann Advance Bayonet
+Caro-Kann Fantasy
+Caro-Kann Hillbilly
+Caro-Kann Classical Main
+Caro-Kann Karpov
+Caro-Kann Bronstein-Larsen
+Caro-Kann Tartakower
+Caro-Kann Goldman
+Caro-Kann Accelerated Panov
 
 [drop]
 # ---- a second name for an opening that is already an answer (given back as a spelling above)

@@ -250,6 +250,694 @@ Carrot seed
 Lettuce seed
 Radish seed
 
+# ---- more added: nut varieties, wild nuts, grains, pulses, and seeds of fruits, vegetables, flowers and trees
+# almond varieties
+Nonpareil almond|nonpareil
+Carmel almond
+Mission almond
+Butte almond
+Padre almond
+Independence almond
+Monterey almond
+Fritz almond
+Price almond
+Aldrich almond
+Sonora almond
+Peerless almond
+Jordan almond|jordanol almond
+Valencia almond
+Mamra almond|mamra badam|mamra
+Gurbandi almond
+Avola almond
+Largueta almond|largueta
+Wild almond
+Green almond|green almonds|chaghaleh
+# walnut kinds and varieties
+Chandler walnut
+Hartley walnut
+Franquette walnut
+Serr walnut
+Howard walnut
+Tulare walnut
+Vina walnut
+Payne walnut
+Chinese walnut
+Manchurian walnut
+Arizona walnut
+Texas walnut|little walnut
+Andean walnut|nogal
+California black walnut|hinds walnut
+Buartnut
+# pecans
+Desirable pecan
+Stuart pecan
+Pawnee pecan
+Elliott pecan
+Cape Fear pecan
+Schley pecan
+Western Schley pecan
+Mahan pecan
+Wichita pecan
+Sumner pecan
+Kiowa pecan
+Caddo pecan
+Cheyenne pecan
+Choctaw pecan
+Success pecan
+Moneymaker pecan
+Lakota pecan
+Oconee pecan
+Kanza pecan
+Native pecan|wild pecan
+Hican
+# hickories
+Shellbark hickory nut|kingnut|shellbark
+Mockernut|mockernut hickory
+Pignut|pignut hickory
+Nutmeg hickory nut
+Water hickory nut
+# hazelnuts
+Barcelona hazelnut
+Jefferson hazelnut
+Tonda Gentile hazelnut|tonda gentile
+Tonda di Giffoni hazelnut|tonda di giffoni
+Tonda Romana hazelnut
+Ennis hazelnut
+Yamhill hazelnut
+Turkish hazelnut|giresun hazelnut
+American hazelnut
+Beaked hazelnut
+# pistachios
+Kerman pistachio
+Bronte pistachio|bronte
+Aegina pistachio
+Golden Hills pistachio
+Lost Hills pistachio
+Sirora pistachio
+Akbari pistachio
+Ahmad Aghaei pistachio
+Fandoghi pistachio
+Kalleh Ghoochi pistachio
+Antep pistachio|antep fistigi
+Iranian pistachio
+Wild pistachio|terebinth nut|menengic
+# macadamia, cashew, brazil, peanut kinds
+Beaumont macadamia
+Macadamia tetraphylla|rough shell macadamia
+Runner peanut
+Jumbo peanut
+Red skin peanut
+Bambara groundnut|bambara nut|bambara bean
+Hog peanut
+# chestnuts
+American chestnut
+European chestnut|sweet chestnut|spanish chestnut
+Japanese chestnut
+Colossal chestnut
+Marigoule chestnut
+Dunstan chestnut
+Allegheny chinkapin|allegheny chinquapin
+Golden chinquapin|giant chinquapin
+Tahitian chestnut|polynesian chestnut|ivi nut|mape
+Moreton Bay chestnut|castanospermum
+# pine nuts
+Korean pine nut
+Siberian pine nut
+Stone pine nut|umbrella pine nut
+Chilgoza|chilgoza pine nut|neoza
+Gray pine nut|digger pine nut|foothill pine nut
+Torrey pine nut
+Sugar pine nut
+Single leaf pinyon nut
+Colorado pinyon nut
+Swiss pine nut|arolla pine nut
+# more nuts from around the world
+Areca nut|areca|supari
+Kluwak|keluak|pangi nut|pangium
+Okari nut|okari
+Java almond|kenari
+Chironji|charoli|cuddapah almond|chirauli
+Yeheb nut|yeheb
+Cohune nut|cohune
+Ouricuri nut|licuri
+Macauba nut|macauba|macaw palm nut
+Tucuma nut|tucuma
+Pataua seed
+Souari nut|butternut of guiana|piqui
+Pequi|pequi seed|souari
+Cutia nut
+Oyster nut|telfairia nut|zanzibar oilvine
+Fluted pumpkin seed|ugu seed|telfairia occidentalis
+Tung nut|tung seed|tung oil nut
+Kaya nut|torreya nut|chinese torreya nut|japanese nutmeg yew
+Yellowhorn seed|yellowhorn nut
+Peach palm nut|pejibaye|chontaduro
+Sea bean|drift seed
+Mary's bean|marys bean|crucifixion bean
+Sea heart|monkey ladder seed
+Coco de mer|sea coconut|double coconut
+Water caltrop|singhara|bat nut|devil pod|ling nut|water chestnut caltrop
+Indian beech seed|pongam seed|karanja seed
+Brazilian pepper seed
+Quandong nut|quandong seed|quandong kernel
+Bopple nut
+Red bopple nut|hicksbeachia nut
+Burrawang nut|burrawang
+Zamia seed|cycad seed|cycad nut
+Ackee seed
+Baobab seed
+Mafura nut
+Ximenia seed|sour plum seed
+Mobola plum seed
+# grains: the seeds of grasses
+Wheat berry|wheat|wheat seed|wheat grain|wheat kernel
+Rice|rice grain|rice seed
+Oat|oats|oat groat|oat groats
+Barley|barley grain|pearl barley
+Rye|rye grain|rye berry
+Sorghum|jowar|milo
+Teff
+Spelt
+Farro
+Kamut|khorasan wheat
+Freekeh
+Wild rice
+Fonio
+Triticale
+Einkorn
+Emmer
+Durum wheat
+Brown rice
+Black rice|forbidden rice
+Basmati rice
+Jasmine rice
+Arborio rice
+Red rice
+Sticky rice|glutinous rice
+Pearl millet|bajra
+Finger millet|ragi
+Foxtail millet
+Proso millet
+Kodo millet
+Barnyard millet
+Little millet
+Job's tears|jobs tears|adlay
+Kaniwa|canihua
+Popcorn
+Blue corn
+Hominy
+Sweet corn kernel|sweet corn seed
+# pulses: more beans and peas
+Fava bean|broad bean|faba bean
+Mung bean|moong|green gram
+Adzuki bean|azuki|red bean
+Black bean|turtle bean
+Kidney bean|rajma
+Pinto bean
+Navy bean|haricot bean
+Lima bean|butter bean
+Black-eyed pea|black eyed pea|cowpea|lobia
+Pigeon pea|toor dal|gandules|arhar
+Split pea
+Green pea|garden pea
+Red lentil|masoor
+Green lentil
+Puy lentil|french lentil
+Beluga lentil|black lentil
+Urad bean|urad dal|black gram
+Moth bean
+Horse gram|kulthi
+Tepary bean
+Winged bean seed
+Cannellini bean|cannellini
+Great Northern bean
+Borlotti bean|cranberry bean
+Flageolet bean|flageolet
+Runner bean seed|scarlet runner bean
+Edamame
+Black soybean
+Velvet bean|mucuna
+Lablab bean|hyacinth bean
+Lupini bean|lupin|lupini|lupine bean
+Jack bean
+Sword bean
+Rice bean
+Grass pea|khesari
+Chana dal|bengal gram|desi chickpea
+Kabuli chickpea
+Marrowfat pea
+Yellow pea
+Carob seed|carob bean
+Mesquite bean|mesquite seed
+Tamarind bean
+Honey locust seed|honey locust bean
+Locust bean|african locust bean|dawadawa|iru
+Guar bean|cluster bean seed
+Sesbania seed
+Castor bean|castor seed
+Rosary pea|jequirity bean|crab's eye seed
+Coral bean
+Kentucky coffeetree seed|kentucky coffee bean
+Arabica coffee bean|arabica bean
+Robusta coffee bean|robusta bean
+Liberica coffee bean
+Green coffee bean
+Vanilla bean|vanilla seed
+Peppercorn|black peppercorn|black pepper
+White peppercorn
+Pink peppercorn
+Forastero bean
+# spice and herb seeds
+Black mustard seed
+Yellow mustard seed|white mustard seed
+Brown mustard seed
+Black cardamom|brown cardamom
+Green cardamom
+Lovage seed
+Parsley seed
+Cilantro seed
+Radhuni|radhuni seed|wild celery seed
+Chervil seed
+Angelica seed
+Ambrette seed|musk seed
+Shiso seed
+Blue poppy seed
+White poppy seed
+Black caraway
+Anardana|dried pomegranate seed
+Black watermelon seed|guazi
+Alligator pepper|mbongo spice
+Grains of selim|uda|kili pepper seed
+Ethiopian cardamom|korarima
+Calabash nutmeg|ehuru|african nutmeg
+Garden cress seed|halim|aliv seeds
+# seeds inside fruits
+Lime seed|lime pip
+Grapefruit seed|grapefruit pip
+Tangerine seed|tangerine pip
+Mandarin seed|mandarin pip
+Clementine seed
+Kumquat seed
+Pomelo seed
+Citron seed
+Yuzu seed
+Nectarine pit|nectarine stone
+Quince seed|quince pip
+Medlar seed
+Loquat seed|loquat pit
+Persimmon seed
+Lychee seed
+Longan seed|dragon eye seed
+Rambutan seed
+Mangosteen seed
+Guava seed
+Banana seed
+Fig seed
+Dragon fruit seed|pitaya seed
+Raspberry seed
+Blackberry seed
+Blueberry seed
+Cranberry seed
+Gooseberry seed
+Currant seed|blackcurrant seed
+Elderberry seed
+Rosehip seed|rose hip seed
+Acai seed|acai pit
+Soursop seed|graviola seed
+Custard apple seed
+Cherimoya seed
+Sugar apple seed|sweetsop seed
+Star fruit seed|carambola seed
+Breadfruit seed
+Sapodilla seed|chikoo seed
+Mamey seed|mamey sapote seed|pixtle
+Sapote seed
+Lucuma seed
+Feijoa seed
+Pawpaw seed
+Jujube seed|jujube pit
+Prune pit|prune stone
+Sour cherry pit
+Styrian pumpkin seed
+Kiwano seed|horned melon seed
+Tomatillo seed
+Pepino seed
+Miracle fruit seed
+Jabuticaba seed
+Tamarillo seed
+Plantain seed
+Wolfberry seed|goji seed|goji berry seed
+Sea buckthorn seed
+Chokecherry pit
+Bael seed
+Jamun seed|java plum seed
+Wood apple seed
+Monk fruit seed|luo han guo seed
+Snake fruit seed|salak seed
+Langsat seed
+Marang seed
+Santol seed
+Cempedak seed
+# vegetable and herb seeds for the garden
+Spinach seed
+Kale seed
+Cabbage seed
+Broccoli seed
+Cauliflower seed
+Brussels sprout seed
+Kohlrabi seed
+Collard seed
+Onion seed
+Leek seed
+Chive seed
+Beet seed|beetroot seed
+Swiss chard seed|chard seed
+Turnip seed
+Rutabaga seed|swede seed
+Parsnip seed
+Celeriac seed
+Arugula seed|rocket seed
+Bok choy seed|pak choi seed
+Napa cabbage seed
+Mizuna seed
+Endive seed
+Radicchio seed
+Zucchini seed|courgette seed
+Eggplant seed|aubergine seed
+Okra seed
+Sweet pepper seed
+Jalapeno seed
+Habanero seed
+Artichoke seed
+Asparagus seed
+Potato seed|true potato seed
+Oregano seed
+Thyme seed
+Sage seed
+Mint seed
+Rosemary seed
+Marjoram seed
+Lemon balm seed
+Borage seed
+Catnip seed
+Chamomile seed
+Lavender seed
+Stevia seed
+Sorrel seed
+Watercress seed
+Alfalfa seed
+Clover seed|red clover seed|white clover seed
+Vetch seed
+Luffa seed|loofah seed
+Bitter melon seed|bitter gourd seed|karela seed
+Bottle gourd seed|calabash seed
+Snake gourd seed
+Ash gourd seed|winter melon seed
+Chayote seed
+Gourd seed
+Spaghetti squash seed
+Acorn squash seed
+Kabocha seed
+Hubbard squash seed
+Delicata seed
+Pattypan seed
+# flower seeds
+Marigold seed
+Zinnia seed
+Nasturtium seed
+Cosmos seed
+Morning glory seed
+Sweet pea seed
+Lupine seed
+Hollyhock seed
+Larkspur seed
+Calendula seed
+Columbine seed
+Coneflower seed|echinacea seed
+Black-eyed Susan seed
+Wildflower seed
+Foxglove seed
+Petunia seed
+Pansy seed
+Aster seed
+Daisy seed
+Snapdragon seed
+Four o'clock seed|four oclock seed|marvel of peru seed
+Impatiens seed
+Moonflower seed
+Thistle seed
+Water lily seed
+Coleus seed
+Celosia seed
+Dahlia seed
+Cornflower seed|bachelor's button seed
+Hibiscus seed
+Sweet William seed
+Forget-me-not seed
+California poppy seed
+Corn poppy seed
+Love-in-a-mist seed
+Lily seed
+Iris seed
+Peony seed
+Rose seed
+Geranium seed
+Salvia seed
+Verbena seed
+Phlox seed
+Alyssum seed
+Lobelia seed
+Gazania seed
+Portulaca seed|moss rose seed
+Statice seed
+Strawflower seed
+Stock seed
+Carnation seed
+Dianthus seed
+Primrose seed
+Violet seed
+Begonia seed
+Cleome seed|spider flower seed
+Gomphrena seed
+Delphinium seed
+Gaillardia seed
+Rudbeckia seed
+Bee balm seed
+Yarrow seed
+Penstemon seed
+Giant sunflower seed
+Mammoth sunflower seed
+Black oil sunflower seed
+Striped sunflower seed
+Teasel seed
+Burdock seed
+Cocklebur
+Sticktight seed
+Tumbleweed seed
+Wild oat seed
+Foxtail seed
+Ragweed seed
+Lambsquarters seed
+Purslane seed
+Chickweed seed
+Nettle seed
+Dock seed
+Pigweed seed
+# grass and forage seeds
+Ryegrass seed|rye grass seed
+Fescue seed
+Bluegrass seed|kentucky bluegrass seed
+Bermuda grass seed
+Timothy seed|timothy grass seed
+Zoysia seed
+Bentgrass seed
+Orchard grass seed
+Bamboo seed|bamboo rice
+Sedge seed
+Rush seed
+# tree seeds
+Ash seed|ash key
+Elm seed
+Linden seed|lime tree seed|basswood seed
+Birch seed
+Alder seed
+Hornbeam seed
+Locust tree seed|black locust seed
+Redwood seed
+Sequoia seed|giant sequoia seed
+Cottonwood seed|cottonwood fluff
+Willow seed
+Poplar seed
+Catalpa seed|catalpa bean
+Kapok seed
+Tulip tree seed
+Magnolia seed
+Eucalyptus seed
+Mahogany seed
+Neem seed
+Teak seed
+Rubber tree seed
+Fir seed
+Spruce seed
+Cedar seed
+Larch seed
+Hemlock seed
+Cypress seed
+Yew seed
+Sweetgum seed
+Plane tree seed
+Hackberry seed
+Mulberry seed
+Osage orange seed|hedge apple seed
+Dogwood seed
+Holly seed
+Redbud seed
+Mimosa seed
+Acacia seed
+Jacaranda seed
+Flame tree seed|royal poinciana seed|flamboyant seed
+Tamarisk seed
+Palm seed
+Date palm seed
+Sago palm seed
+Betel palm seed
+Bodhi tree seed|peepal seed
+Banyan seed
+Rudraksha|rudraksha seed|rudraksha bead
+Soapberry seed
+Chinaberry seed
+Golden rain tree seed
+Silk tree seed
+Empress tree seed|paulownia seed
+Bur oak acorn
+White oak acorn
+Red oak acorn
+Live oak acorn
+Cork oak acorn
+Holm oak acorn|bellota
+Pin oak acorn
+Sawtooth oak acorn
+Chestnut oak acorn
+Tanoak acorn
+Gambel oak acorn
+Valonia acorn
+Chinkapin oak acorn
+# oil seeds
+Camelina seed|false flax seed
+Crambe seed
+Jatropha seed
+Pongamia seed
+Tea seed|camellia seed|tea oil seed
+Kenaf seed
+Kusum seed
+Mahua seed
+Sal seed
+Illipe nut|illipe|borneo tallow nut
+Cupuacu seed|cupuacu
+Murumuru seed|murumuru
+Ucuuba seed|ucuuba
+Buriti seed
+Inaja seed
+Andiroba seed
+Copaiba seed
+Pracaxi seed
+Mangaba seed
+Tamanu nut|kamani nut|foraha
+Kalahari melon seed|tsamma melon seed
+Kigelia seed|sausage tree seed
+Trichilia seed
+Allanblackia seed
+Tallow tree seed
+Ojon nut|ojon|american oil palm nut
+
+Sugar palm seed|kolang kaling|attap seed
+Nipa palm seed
+Palmyra palm seed|ice apple|nungu
+Doum palm nut|doum nut
+Raffia palm seed
+Fan palm seed
+Royal palm seed
+Bismarck palm seed
+Pindo palm seed|jelly palm seed
+Chilean wine palm seed
+Cabbage palm seed
+Washingtonia palm seed
+Cardoon seed
+Asian pear seed
+Bitter apple seed|colocynth seed
+Wild cucumber seed
+Gac seed
+Calabaza seed
+Cocoyam seed
+Taro seed
+Yam bean seed|jicama seed
+Ice plant seed
+Pokeweed seed
+Jimsonweed seed|datura seed
+Sweet potato seed
+Cassava seed
+Romaine seed
+Brandywine tomato seed
+Cherry tomato seed
+Heirloom tomato seed
+Atlantic Giant pumpkin seed
+Jack o lantern pumpkin seed
+Bush bean seed
+Pole bean seed
+Green bean seed
+Wax bean seed
+Snap pea seed
+Snow pea seed
+Sugar snap pea seed
+Crown vetch seed
+Lespedeza seed
+Birdsfoot trefoil seed
+Sainfoin seed
+Sweet clover seed
+Crimson clover seed
+Buckwheat groat|kasha
+Kiwicha|huauzontle seed
+Black quinoa
+Pitahaya seed
+Prickly pear seed|nopal fruit seed|tuna seed
+Saguaro seed
+Cactus seed
+Agave seed
+Yucca seed
+Joshua tree seed
+Palo verde seed
+Ironwood seed
+Desert willow seed
+Creosote seed
+Red quinoa
+Muskmelon seed|kharbuja seed
+Charentais melon seed
+Galia melon seed
+Crenshaw melon seed
+Casaba melon seed
+Bitter orange seed|seville orange seed
+Blood orange seed
+Meyer lemon seed
+Key lime seed
+Calamansi seed
+Finger lime seed
+Bergamot seed
+Ugli fruit seed
+Satsuma seed
+Damson stone
+Greengage stone
+Mirabelle stone
+Sloe stone
+Hawthorn seed
+Rowan seed
+Barberry seed
+Serviceberry seed
+Huckleberry seed
+Lingonberry seed
+Cloudberry seed
+Lady Godiva pumpkin seed
+Mammoth Grey sunflower seed
+Persian cucumber seed
 [drop]
 # The data has these beside the nut itself. Each is a spelling of its nut now (see [add]).
 blanched almond

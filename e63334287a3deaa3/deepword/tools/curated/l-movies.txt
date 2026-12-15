@@ -253,6 +253,883 @@ dangal
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+Baby Geniuses
+Back to School
+Bad Education
+Bait
+Ballistic
+Bandidas
+Bang Bang
+Barb and Star Go to Vista Del Mar
+Barbershop 2
+Barefoot in the Park
+Basquiat
+Bastille Day
+Batteries Not Included
+Battle for the Planet of the Apes
+Battle Beyond the Stars
+Be Cool
+Beau Geste
+Beautiful Girls
+Becoming Jane
+Bedknobs and Broomsticks
+Behind Enemy Lines
+Being Julia
+Belle
+Ben
+Benny and Joon
+Best Friends
+Beverly Hills Cop III
+Beyond the Sea
+The Big Chill
+The Big Sleep
+Big Business
+Big Miracle
+The Big Year
+Billy Lynn's Long Halftime Walk
+Black Rain
+Black Sheep
+Black Snake Moan
+Blackhat
+Blast from the Past
+Bleed for This
+Blindness
+Blood and Bone
+Blood Simple
+Blue Chips
+Blue Valentine
+Bob Roberts
+The Body Snatcher
+Bombshell
+Bon Cop Bad Cop
+Bonfire of the Vanities
+Born Free
+Boys on the Side
+The Boys from Brazil
+The Boys in the Boat
+Brassed Off
+Bram Stoker's Dracula
+Bratz
+Breakdown
+Breaking In
+Brick Mansions
+Bride of Frankenstein
+Bride Wars
+Bright
+Bright Star
+Brightburn
+Bringing Down the House
+Broadcast News
+Broadway Danny Rose
+Broken Flowers
+Brother|brothers
+# (merged into brother)
+Brothers Bloom
+Buffy the Vampire Slayer
+Bulworth
+Bunraku
+Burnt Offerings
+Bus Stop
+Butter
+Bwana Devil
+By the Sea
+Bye Bye Birdie
+Bad Day at Black Rock
+The Bad and the Beautiful
+The Baker's Wife
+The Band Wagon
+The Bank Job
+The Bear
+The Beguiled
+The Bell Jar
+The Bicycle Thief
+The Big Country
+The Big Heat
+The Big Wedding
+The Bling Ring
+The Blob
+The Blues Brothers 2000
+The Boat That Rocked
+The Bone Collector
+The Boondock Saints
+The Boost
+The Bounty
+The Bounty Hunter
+The Box
+The Boxer
+The Boy
+The Boy Who Harnessed the Wind
+The Break-Up|The Break Up
+The Bride
+The Brood
+The Buddy Holly Story
+The Burbs|The 'Burbs
+The Butler
+The Bikeriders
+The Beekeeper
+The Banger Sisters
+Brian and Charles
+Belle and Sebastian
+Better Man
+Blitz
+Bring Them Down
+Blue Moon
+Balls of Fury
+Bandslam
+Beastly
+Because of Winn-Dixie|Because of Winn Dixie
+Beverly Hills Chihuahua 2
+Big Fat Liar
+Big Mommas House 2
+Blue Streak
+Boys and Girls
+Bubba Ho-Tep
+Bunnicula
+Safety Not Guaranteed
+Sanjuro
+Santa Claus The Movie
+Santa Claus Conquers the Martians
+Saturday Night
+Savannah
+Scanners
+The Scarlet Letter
+Scent of Green Papaya
+Scream 5
+The Sea of Trees
+The Secret of NIMH
+The Secret of Kells
+The Secret World of Arrietty|Arrietty
+Secret Window
+Seeking a Friend for the End of the World
+Senna
+Sergeant York
+Serpico
+The Seven Year Itch
+Seventeen
+Shadowlands
+Shadow of the Vampire
+Shakes the Clown
+Shanghai Noon
+Shanghai Knights
+She's Gotta Have It
+Sherlock Jr
+Shine
+Ship of Fools
+Shirley Valentine
+Shoot 'Em Up|Shoot Em Up
+Shopgirl
+Short Term 12
+Side Effects
+The Siege
+Silent Running
+Silkwood
+Silver Streak
+Simon Birch
+A Simple Plan
+A Simple Favor
+Singles
+Sinister
+The Skeleton Key
+The Skeleton Twins
+Slap Shot
+Sleeper|sleepers
+Sleeping with the Enemy
+Sliding Doors
+The Slumber Party
+Small Time Crooks
+Smoke Signals
+Snake Eyes
+The Snowman
+Soapdish
+The Soloist
+Some Kind of Wonderful
+Somewhere in Time
+Son of Rambow
+Song of the Sea
+Sophie's Choice
+Soul Men
+The Sound and the Fury
+Soylent Green
+Space Chimps
+Sparkle
+Species
+Spider
+The Spongebob Movie Sponge on the Run
+Spy Hard
+St Elmo's Fire|St Elmos Fire
+St Vincent
+Stage Beauty
+Stalag 17
+Star 80
+Star Trek Generations
+Starsky and Hutch
+Starter for 10
+State of Play
+Stay
+Stealing Beauty
+Step Up 3D
+Still Crazy
+Stillwater
+Stone
+Stop Making Sense
+Stormbreaker
+The Straight Story
+Strange Magic
+Street Kings
+Streets of Fire
+Strictly Ballroom
+Striking Distance
+Stroker Ace
+Stuck
+Stuck in Love
+Sudden Impact
+Sudden Death
+Summer of Sam
+Summer Wars
+Sunset Song
+Sunshine Cleaning
+Super Troopers 2
+Superman III
+Superman IV
+Surviving Christmas
+Suspect
+Swamp Thing
+Sweet and Lowdown
+Sweet Charity
+Sweet Smell of Success
+Swimfan
+Swing Vote
+The Shadow
+The Sheltering Sky
+The Shootist
+The Shop Around the Corner
+The Simpsons Movie
+The Sisterhood of the Traveling Pants
+The Sisterhood of the Traveling Pants 2
+The Skin I Live In
+The Spirit of St Louis
+The Spy Who Dumped Me
+The Squid and the Whale
+The Station Agent
+The Stepford Wives
+The Sting II
+The Sugarland Express
+The Sum of All Fears
+The Sunlit Night
+The Swan Princess
+The Swimmer
+Strange Darling
+A Quiet Place Part II
+A Quiet Place Day One
+Insidious The Last Key
+Spy Kids Armageddon
+Planes Fire and Rescue
+21 Bridges
+23 Blast
+2 Hearts
+3 from Hell
+3000 Miles to Graceland
+36 Hours
+4 Little Girls
+5 Centimeters per Second
+5 Days of War
+6 Days
+7 Seconds
+8 Heads in a Duffel Bag
+8MM|8mm
+10 Rillington Place
+11 14
+11 Harrowhouse
+12 Strong
+13 Hours
+13 Ghosts
+13 Sins
+13th
+14 Peaks
+15 Minutes
+16 Wishes
+18 Again
+20 Feet from Stardom
+21 and Over
+24 Hours to Live
+30 Days
+36th Chamber of Shaolin|The 36th Chamber of Shaolin
+40 Days and 40 Nights
+45 Years
+54
+71
+99 Homes
+200 Cigarettes
+1922
+2010 The Year We Make Contact|2010
+2067
+3 Women
+7 Boxes
+7 Faces of Dr Lao
+10 Years
+The 13th Warrior
+The 6th Day
+The 5th Wave
+The 9th Life of Louis Drax
+Seven Days in May
+Seven Beauties
+Two Weeks Notice
+Two Brothers
+Two for the Road
+Two Mules for Sister Sara
+Two Lovers
+Three Kings
+Three Amigos
+Three Fugitives
+Three Days of the Condor
+Three Colors Blue
+Three Colors Red
+Three Colors White
+Four Brothers
+Four Christmases
+Four Lions
+Five Easy Pieces
+Five Came Back
+Six Days Seven Nights
+Eight Below
+Eight Crazy Nights
+Nine Queens
+Twelve Monkeys
+Thirteen Days
+Thirteen
+The First Wives Club
+The Second Best Exotic Marigold Hotel
+The Best Exotic Marigold Hotel
+The Sixth Day
+First Man
+First Knight
+First Cow
+First Reformed
+Second Act
+Third Star
+One Hour Photo
+One Day
+One Fine Day
+One Week
+One Crazy Summer
+One Night at McCool's
+One True Thing
+One Piece Film Red
+One for the Money
+One Life
+Babe Pig in the City
+Baby Driver
+Baby Boom
+Babylon
+Back to the Future Part III
+Backdraft
+Bad Boys II
+Bad Boys Ride or Die
+Bad Moms
+Bad News Bears
+Bad Santa
+Bad Teacher
+Balto
+Bananas
+Barbarian
+Basketball Diaries
+Batman Mask of the Phantasm
+Battleship
+Battle Los Angeles
+Battlefield Earth
+Battle of the Sexes
+Baywatch
+Beaches
+Beasts of the Southern Wild
+Bedtime Stories
+Beethoven's 2nd
+Before Sunrise
+Before Sunset
+Before Midnight
+Begin Again
+Being John Malkovich
+Being There
+Belfast
+Benji
+Best in Show
+Better Off Dead
+Beverly Hills Cop
+Beverly Hills Cop II
+Beverly Hills Chihuahua
+Bicentennial Man
+The Big Short
+Big Trouble in Little China
+Bill and Ted's Excellent Adventure
+Black Hawk Down
+BlacKkKlansman
+Blair Witch Project|The Blair Witch Project
+Blazing Saddles
+Blended
+Blinded by the Light
+Blow
+Blue Crush
+Blue Is the Warmest Colour
+Book Club
+The Book of Life
+Book Smart|Booksmart
+The Bodyguard
+Borat
+The Boss Baby Family Business
+Boys Don't Cry
+Boyz n the Hood
+Brazil
+Breaking Away
+Bridesmaids
+Bridget Jones's Diary
+Bridget Jones The Edge of Reason
+Bugsy
+Bull Durham
+Brian's Song
+Black Christmas
+Burnt
+The Birdcage
+Bloodsport
+Blue Velvet
+Bullitt
+Burn After Reading
+Bottle Rocket
+Boiler Room
+Babette's Feast
+Barbershop
+Big Momma's House
+Barnyard
+Beverly Hills Ninja
+Biker Boyz
+Brewster's Millions
+Bad Times at the El Royale
+Beau Is Afraid
+Boomerang
+Brigsby Bear
+Baahubali 2 The Conclusion
+Bajrangi Bhaijaan
+Bring Her Back
+Bob Marley One Love
+Beast
+Blink Twice
+Borderlands
+Beverly Hills Cop Axel F
+Safe House
+Salt
+Sanctum
+The Sandlot 2
+Saving Mr Banks
+Saw X
+Say Anything
+School Ties
+Scoob
+Scream 2
+Scrooged
+The Secret Life of Walter Mitty
+The Secret Garden
+Selma
+Serenity
+Seven Pounds
+Shaft
+Shallow Hal
+Shazam Fury of the Gods
+Shutter Island
+Sicario
+Sin City
+Sister Act
+Sister Act 2
+Smile 2
+Smokey and the Bandit
+Snakes on a Plane
+Something's Gotta Give
+Soul Surfer
+South Pacific
+South Park Bigger Longer and Uncut
+Speed 2
+Splash
+Spy
+Starship Troopers
+Steel Magnolias
+Step Up
+Stir Crazy
+Stranger Than Fiction
+Stripes
+Stuart Little 2
+Super Size Me
+Surf's Up
+Sweeney Todd
+Swiss Family Robinson
+Searching
+Speak No Evil
+Spaceman
+Snow Dogs
+Small Soldiers
+Soul Plane
+Spawn
+Sphere
+Stand Up Guys
+Swordfish
+Sling Blade
+Small Foot
+Sound of Freedom
+Spirit Untamed
+Stuber
+Spies in Disguise
+Strays
+Stepmom
+Silent Night
+Steamboat Willie
+Strangers on a Train
+The Godfather Part III
+Kung Fu Panda 3
+Madagascar 3 Europe's Most Wanted
+Ice Age 2|Ice Age The Meltdown
+Ice Age Dawn of the Dinosaurs
+Hotel Transylvania 2
+Hotel Transylvania 3
+The Lego Movie 2
+Cloudy with a Chance of Meatballs 2
+Mission Impossible Dead Reckoning
+Rocky III
+Creed II
+Rambo First Blood Part II
+Die Hard 2
+Die Hard with a Vengeance
+Lethal Weapon 2
+Lethal Weapon 3
+Lethal Weapon 4
+Terminator 3 Rise of the Machines
+Alien 3
+Jaws 2
+Halloween II
+Paranormal Activity 2
+Insidious Chapter 2
+The Conjuring 2
+Annabelle Creation
+Final Destination 2
+Final Destination 3
+28 Weeks Later
+10 Cloverfield Lane
+127 Hours
+21
+40 Year Old Virgin|The 40 Year Old Virgin
+8 Mile
+9
+9 to 5
+The Hangover Part II
+The Hangover Part III
+Aquaman and the Lost Kingdom
+Zack Snyder's Justice League
+Pacific Rim Uprising
+Rampage
+Volcano
+Dante's Peak
+Men of Honor
+Remember Me
+Casino
+The Irishman
+Silence
+Mean Streets
+Cape Fear
+After Hours
+Frenzy
+Marnie
+Chinatown
+Carrie
+Hair
+Fame
+Flashdance
+Grease 2
+Rent
+Nine
+Tommy
+Yesterday
+Nomadland
+Emilia Perez
+Flow
+Civil War
+Longlegs
+Heretic
+Materialists
+Companion
+Wolf Man
+The Smashing Machine
+Downton Abbey The Grand Finale
+A Working Man
+The Monkey
+Novocaine
+Black Bag
+The Accountant 2
+Jaws 3
+Blue Thunder
+Bambi II
+Brother Bear 2
+Barbie and the Twelve Dancing Princesses
+Big Mommas Like Father Like Son
+Blank Check
+Benchwarmers|The Benchwarmers
+Baby's Day Out|Babys Day Out
+Bad Words
+Blades of Glory
+Bowfinger
+Black Mass
+Baby Mama
+Bachelorette
+Bandits
+Bedazzled
+Beautiful Boy
+Beautiful Creatures
+Bernie
+Big Eyes
+Big Night
+Big Stan
+Blackfish
+Blindspotting
+Blow Out
+Bolero
+Bones and All
+Boss Level
+Breach
+Brick
+Brittany Runs a Marathon
+Broken Arrow
+Brokedown Palace
+Bubble Boy
+Bully
+Burlesque
+Bonjour Tristesse
+Sahara
+Salem's Lot|Salems Lot
+Savages
+Scarlet Street
+School for Good and Evil
+Scott Pilgrim
+Sea of Love
+Secondhand Lions
+Serendipity
+Silent Hill
+Silverado
+Ski School
+Sky Captain and the World of Tomorrow
+# (merged into sleeper)
+Sleuth
+Slither
+Small Town Crime
+Snow Falling on Cedars
+Something Borrowed
+Son of the Mask
+Songbird
+Southpaw
+Speed Racer
+Splice
+Stargirl
+Starman
+Stealth
+Steel
+Step Up 2 The Streets
+Stick It
+Still Alice
+Stoker
+Stomp the Yard
+Straight Outta Compton
+Strange Days
+Stuck on You
+Sucker Punch
+Sunshine
+Superstar
+Surrogates
+Suspiria
+Swing Kids
+Sydney White
+Synecdoche New York
+Sorry to Bother You
+Spiderwick
+Speak
+Super Troopers
+Space Cowboys
+Space Camp|SpaceCamp
+Sneakers
+Shooter
+Short Circuit
+Short Circuit 2
+Shrek the Halls
+Saving Grace
+Spencer
+Sound of Metal
+Soul Food
+Sweet Home Alabama
+Sweet November
+Selena
+Seven Brides for Seven Brothers
+She's Out of My League
+Shall We Dance
+Snowden
+Sabotage
+Spy Game
+Swing Time
+Star Wars The Force Awakens
+Star Wars The Last Jedi
+Star Wars The Rise of Skywalker
+Star Wars Revenge of the Sith
+Star Wars Attack of the Clones
+Star Wars The Phantom Menace
+Saw 3D
+Scary Movie 2
+Scream 3
+Scream 4
+Sharknado
+Shark Night
+Sleepaway Camp
+Sorority Row
+Smokin' Aces|Smokin Aces
+Seven Psychopaths
+2 Guns
+3 Days to Kill
+3 Ninjas
+3 Men and a Baby|Three Men and a Baby
+4 Months 3 Weeks and 2 Days
+6 Underground
+7 Days in Entebbe
+1408
+16 Blocks
+2 Days in Paris
+20th Century Women
+22 July
+23 and Me
+24 Hour Party People
+25th Hour
+27 Dresses
+30 Days of Night
+30 Minutes or Less
+42
+47 Ronin
+47 Meters Down
+48 Hrs|48 Hours
+88 Minutes
+101 Dalmatians II
+102 Dalmatians
+1941
+1984
+2046
+Apollo 18
+Apollo 10 and a Half
+Blade II
+Blade Trinity
+Bill and Ted's Bogus Journey
+Bill and Ted Face the Music
+Book of Shadows Blair Witch 2
+Cheaper by the Dozen 2
+Dumb and Dumber To
+Grown Ups 2
+Happy Feet Two
+Horrible Bosses 2
+Hot Tub Time Machine 2
+Kingsman The Golden Circle
+Legally Blonde 2
+Mamma Mia Here We Go Again
+Monster House
+Mean Girls 2
+Pitch Perfect 2
+Pitch Perfect 3
+Princess Diaries 2
+Ride Along 2
+Sherlock Gnomes
+Spy Kids 2
+Spy Kids 3D
+Spy Kids 4
+Ted 2
+The Addams Family 2
+The Croods A New Age
+The Equalizer 2
+The Equalizer 3
+The Expendables 2
+The Purge Anarchy
+The Purge Election Year
+The Nun II
+The Santa Clause 2
+The Santa Clause 3
+Trolls World Tour
+Trolls Band Together
+Wall Street
+Wall Street Money Never Sleeps
+Zombieland Double Tap
+Zoolander 2
+Twilight Eclipse|Eclipse
+Breaking Dawn Part 1
+Breaking Dawn Part 2
+Mockingjay Part 1
+Maze Runner The Death Cure
+Insurgent
+Allegiant
+Diary of a Wimpy Kid Rodrick Rules
+Diary of a Wimpy Kid Dog Days
+Scooby-Doo 2 Monsters Unleashed
+Antz
+Bloodshot
+Bobby
+Capote
+Carol
+Chef
+Chappie
+Chronicle
+Clerks
+Colombiana
+Cocktail
+Crank
+Dredd
+Drive
+Elektra
+Equilibrium
+Eraser
+Fences
+Flight
+Fury
+Gigli
+Glass
+Greyhound
+Hanna
+Hustlers
+Jarhead
+Kickboxer
+Looper
+Lucy
+Mank
+Munich
+Nebraska
+Nightcrawler
+Pearl
+Prometheus
+Prisoners
+Robots
+Rushmore
+Troy
+Twins
+Unstoppable
+Vice
+Wanted
+Warrior
+Wolfwalkers
+Witness
+Zodiac
+Persepolis
+Leap
+Rio 2
+Spirit Riding Free
+Orion and the Dark
+Luck
+Wendell and Wild
+Guillermo del Toro's Pinocchio
+Chicken Run Dawn of the Nugget
+Wallace and Gromit The Curse of the Were-Rabbit
+Wallace and Gromit Vengeance Most Fowl
+Early Man
+ParaNorman
+Missing Link
+The Boxtrolls
+The French Dispatch
+The Royal Tenenbaums
+The Life Aquatic with Steve Zissou
+The Darjeeling Limited
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Open Season
 # Spellings for answers the list has.
@@ -650,7 +1527,6 @@ Challengers
 Anora
 The Brutalist
 A Complete Unknown
-Saltburn
 One Battle After Another
 Marty Supreme
 Hamnet

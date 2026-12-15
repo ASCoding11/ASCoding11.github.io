@@ -116,6 +116,502 @@ legionnaire
 [deep]
 
 [add]
+# ---- more answers (batch 62)
+Chicago Bear
+Golden Bear
+California bear
+Alaska Peninsula brown bear
+Kamchatka brown bear
+Formosan black bear
+Malayan sun bear
+Baluchistan bear
+Mexican grizzly bear
+Florida black bear
+Louisiana black bear
+California grizzly bear
+pizzly bear|grolar bear
+cave lion bear
+stuffed bear
+plush bear
+toy bear
+Grumpy Bear
+Funshine Bear
+Cheer Bear
+Tenderheart Bear
+Love a Lot Bear
+Bedtime Bear
+Good Luck Bear
+Share Bear
+Wish Bear
+Harmony Bear
+Friend Bear
+Champ Bear
+Birthday Bear
+Grams Bear
+Hugs Bear
+Tugs Bear
+Pudsey Bear
+Rupert the Bear
+Br'er Bear
+Snuggle bear
+Hamm's bear
+armoured bear
+pony hair
+human hair
+synthetic hair
+doll hair
+Barbie hair
+salt and pepper hair
+strawberry blonde hair
+dirty blonde hair
+platinum hair
+bleached hair
+rainbow hair
+bob hair
+pixie hair
+shaggy hair
+spiky hair
+slicked back hair
+braided hair
+cornrow hair
+dreadlocked hair
+afro hair
+coily hair
+silky hair
+shiny hair
+dull hair
+damaged hair
+dry hair
+oily hair
+goat hair
+alpaca hair
+yak hair
+badger hair
+squirrel hair
+sable hair
+kolinsky hair
+boar hair
+hog hair
+pig hair
+rabbit hair
+Angora hair
+cashmere hair
+vicuna hair
+llama hair
+guard hair
+# ---- more answers (batch 62)
+Asiatic black bear
+Andean bear
+Himalayan brown bear
+Syrian brown bear
+Eurasian brown bear
+Gobi bear
+Kermode bear
+spirit bear
+glacier bear
+cinnamon bear
+Atlas bear
+short faced bear
+Marsican brown bear
+Ussuri brown bear
+Tibetan blue bear
+American black bear
+ice bear
+white bear
+dancing bear
+drop bear
+Care Bear
+Yogi Bear
+Fozzie Bear
+Smokey Bear|Smokey the Bear
+Paddington Bear
+Rupert Bear
+Pooh Bear
+Build a Bear
+mama bear|momma bear
+papa bear
+baby bear
+sugar bear
+Little Bear
+Great Bear
+Big Bear
+Brother Bear
+Barney Bear
+Lotso Bear
+cub bear
+blonde hair|blond hair
+red hair
+black hair
+brown hair
+gray hair|grey hair
+white hair
+curly hair
+straight hair
+wavy hair
+body hair
+facial hair
+nose hair
+ear hair
+chest hair
+arm hair
+leg hair
+dog hair
+cat hair
+angel hair
+bad hair
+big hair
+frizzy hair
+thick hair
+thin hair
+fine hair
+dyed hair
+pink hair
+blue hair
+green hair
+purple hair
+auburn hair
+ginger hair
+silver hair
+golden hair
+messy hair
+root hair
+ingrown hair
+baby hair
+wild hair
+wet hair
+fluffy hair
+greasy hair
+natural hair
+dark hair
+light hair
+fair hair
+jet black hair
+British Shorthair
+American Shorthair
+Exotic Shorthair
+Oriental Shorthair
+Colorpoint Shorthair
+European Shorthair
+Domestic Shorthair
+Domestic Longhair
+British Longhair
+Oriental Longhair
+American Wirehair
+dining chair
+kitchen chair
+desk chair
+gaming chair
+swivel chair
+wing chair|wingback chair
+lounge chair
+barber chair
+dentist chair
+electric chair
+directors chair
+Adirondack chair
+egg chair
+papasan chair
+Windsor chair
+ghost chair
+beach chair
+camping chair
+massage chair
+bath chair
+sedan chair
+side chair
+club chair
+accent chair
+Eames chair
+tub chair
+stacking chair
+plastic chair
+garden chair
+patio chair
+lifeguard chair
+kneeling chair
+ball chair
+hanging chair
+swing chair
+bucket chair
+task chair
+porch chair
+vice chair
+camp chair
+shower chair
+potty chair
+Times Square
+Trafalgar Square
+Red Square
+Tiananmen Square
+Union Square
+Washington Square
+Madison Square
+Leicester Square
+Russell Square
+Harvard Square
+Federation Square
+Sloane Square
+Berkeley Square
+Grosvenor Square
+Parliament Square
+Saint Peters Square|St Peters Square
+Wenceslas Square
+Dam Square
+Taksim Square
+Tahrir Square
+Freedom Square
+Independence Square
+Pioneer Square
+Copley Square
+Rittenhouse Square
+Logan Square
+magic square
+perfect square
+Latin square
+T square
+try square
+set square
+carpenters square
+combination square
+speed square
+chi square
+public square
+market square
+village square
+city square
+all square
+worlds fair|world fair
+trade fair
+craft fair
+art fair
+street fair
+Vanity Fair
+Scarborough Fair
+Goose Fair
+Bartholomew Fair
+renaissance fair|ren fair
+careers fair|career fair
+college fair
+health fair
+school fair
+church fair
+Christmas fair
+food fair
+antique fair
+bridal fair
+Mayfair
+Bartlett pear
+Bosc pear
+Anjou pear
+Comice pear
+Asian pear
+Nashi pear
+Conference pear
+Seckel pear
+Forelle pear
+Williams pear
+Concorde pear
+avocado pear
+alligator pear
+cactus pear
+balsam pear
+Bradford pear
+Callery pear
+Packham pear
+Korean pear
+Chinese pear
+Ya pear
+perry pear
+Rocha pear
+Starkrimson pear
+Red Anjou pear
+on air
+in the air
+compressed air
+mountain air
+sea air
+night air
+country air
+salt air
+dead air
+cold air
+warm air
+stale air
+clean air
+MacBook Air
+Nike Air
+Bel Air
+on the air
+Blair
+Claire|Clare
+Cher
+Pierre
+Astaire|Fred Astaire
+Voltaire
+Baudelaire
+Moliere
+Robespierre
+Lumiere
+Flaubert
+Sinclair
+Tony Blair
+Kildare
+Ayr
+Eire
+Aire
+Bonaire
+Obamacare
+pet care
+lawn care
+foot care
+eye care
+dental care
+home care
+foster care
+respite care
+palliative care
+hospice care
+urgent care
+primary care
+nursing care
+wound care
+baby care
+nail care
+car care
+patient care
+customer care
+personal care
+critical care
+managed care
+social care
+KinderCare
+over there
+out there
+in there
+up there
+down there
+back there
+right there
+been there
+here and there
+neither here nor there
+bloatware
+scareware
+stalkerware
+trialware
+abandonware
+nagware
+donationware
+crippleware
+bakeware
+serveware
+drinkware
+labware
+homeware
+pewterware
+agateware
+pearlware
+basaltware
+leisurewear
+resortwear
+partywear
+bridalwear
+childrenswear
+kidswear
+babywear
+outdoor wear
+daywear
+officewear
+shapewear
+surfwear
+golfwear
+dancewear
+legwear
+innerwear
+maternity wear
+casualwear
+clubwear
+thermal underwear
+long underwear
+secretaire
+derriere
+Frigidaire
+chocolate eclair
+coffee eclair
+yare
+mayor
+whereer
+neer
+eer
+Nair
+health scare
+bomb scare
+jump scare
+red scare
+blank stare
+death stare
+market share
+profit share
+lions share
+fair share
+car share
+bike share
+cost share
+house share
+flat share
+job share
+overshare
+reshare
+love affair
+family affair
+current affair
+foreign affair
+dragons lair
+secret lair
+road flare
+emergency flare
+signal flare
+distress flare
+sun glare
+screen glare
+arctic hare
+brown hare
+mountain hare
+European hare
+Belgian hare
+Cape hare
+Patagonian hare
+Indian hare
+Ethiopian hare
+Irish hare
+hispid hare
+tolai hare
+sea hare
+tortoise and the hare
+Lords Prayer
+morning prayer
+evening prayer
+bedtime prayer
+silent prayer
+Serenity Prayer
+answered prayer
+bus fare
+train fare
+taxi fare
+cab fare
+pub fare
+bar fare
+comfort fare
+car repair
+home repair
+auto repair
+shoe repair
+tire repair|tyre repair
+grey mare|gray mare
+lunar mare
+old grey mare
+mere
+I swear
 # ---- more spellings for answers the list already has
 laissez faire|laissez-faire|laisser faire
 selfcare|self care

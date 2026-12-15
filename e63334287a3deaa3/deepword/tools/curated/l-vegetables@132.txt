@@ -99,5 +99,101 @@ camas
 breadroot
 groundnut
 bellflower root
+# ---- batch 18: more root vegetables (potatoes, carrots, beets, radishes, turnips, sweet potatoes, yams, onions)
+kennebec potato
+charlotte potato
+la ratte potato
+kipfler potato
+pink fir apple potato
+nicola potato
+anya potato
+rooster potato
+red bliss potato
+purple peruvian potato
+adirondack blue potato
+bintje potato
+marfona potato
+kerr's pink potato
+golden wonder potato
+cara potato
+russian banana potato
+german butterball potato
+purple majesty potato
+agria potato
+sebago potato
+nadine potato
+papa amarilla
+papa criolla
+nantes carrot
+danvers carrot
+imperator carrot
+paris market carrot
+kuroda carrot
+atomic red carrot
+cosmic purple carrot
+white satin carrot
+yellow carrot
+black carrot
+baby carrots
+cylindra beet
+bull's blood beet
+white beet
+baby beets
+detroit dark red beet
+cherry belle radish
+white icicle radish
+green meat radish
+china rose radish
+sparkler radish
+purple daikon
+purple top turnip
+golden ball turnip
+navet
+teltow turnip
+vardaman sweet potato
+hannah sweet potato
+garnet yam
+jewel yam
+beauregard sweet potato
+stokes purple sweet potato
+murasaki sweet potato
+water yam
+cush cush yam
+air potato
+lesser yam
+swamp taro
+giant taro
+achira
+ahipa
+mauka
+enset
+kudzu root
+chervil root
+chicory root
+dandelion root
+pignut
+tropea onion
+borettane onion
+lampascioni
+potato onion
+pickling onion
+boiling onion
+rakkyo
+solo garlic
+rocambole garlic
+purple garlic
+hardneck garlic
+softneck garlic
+creole garlic
+deodeok
+yeolmu
+evening primrose root
+purple kohlrabi
+green kohlrabi
+lily bulb
+hog peanut
+calcot
+tree onion
+green garlic
 
 [drop]

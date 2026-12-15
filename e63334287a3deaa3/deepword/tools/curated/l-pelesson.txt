@@ -173,6 +173,758 @@ sitting volleyball
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+rope|ropes
+sepak takraw
+kho kho
+gaelic football
+hurling
+camogie
+shinty
+australian rules football
+aussie rules
+roller hockey
+roller derby
+inline hockey
+street hockey
+bandy
+broomball
+ringette
+polo cross
+water basketball
+underwater hockey
+canoe polo
+dragon boat racing
+surfing
+bodyboarding
+windsurfing
+triathlon
+duathlon
+aquathlon
+biathlon
+pentathlon
+heptathlon
+decathlon
+modern pentathlon
+parkour
+free running
+trampolining routine
+tumbling track
+air track
+cheer
+barre
+jazzercise
+body pump
+body combat
+step class
+dance fitness
+just dance
+fitness dvd
+joe wicks workout
+yoga poses
+downward dog
+tree pose
+warrior pose
+child's pose
+cobra pose
+sun salutation
+pilates moves
+handstand against the wall
+wall walk
+bear crawls
+kangaroo jumps
+animal walks
+duck walk
+seal walk
+inchworm walk
+spider crawl
+army crawl
+commando crawl
+crawling under a net
+climbing over the box
+jumping off the box
+landing safely
+rolling on the mat
+jumping off the bench
+walking along the bench
+balancing on the bench
+benches and mats
+gym mats
+crash mat
+wall bars climbing
+rope swinging
+swinging on ropes
+traversing the wall
+skipping challenge
+hula hoop challenge
+keepy uppy challenge
+plank challenge
+wall sit challenge
+press up challenge
+sit up challenge
+squat challenge
+step challenge
+dance challenge
+1 minute challenges
+personal best
+beat your score
+timed run
+time trial
+lap counting
+running club
+daily mile
+golden mile
+park walk
+nordic walking
+power walking
+rambling
+trail running
+fell running
+mountain climbing
+caving
+gorge walking
+coasteering
+crate stacking
+low ropes
+blind trail
+map reading
+compass skills
+star orienteering
+score orienteering
+line orienteering
+shelter building
+fire lighting
+knot tying
+first aid training
+cpr training
+recovery position
+water safety
+rescue skills
+swimming badge
+distance swimming
+underwater swimming
+handstands in the pool
+mushroom float
+star float
+floating
+sculling
+diving board
+plunge dive
+sitting dive
+kneeling dive
+racing dive
+tumble turns
+relay swimming
+swimming races
+pool noodles
+float boards|kickboard
+kick drills
+swimming drills
+dolphin kick
+flip turns
+water polo game
+inner tube water polo
+rookie lifeguarding
+rowing races
+cycling laps
+bmx
+cycle track
+spinning bikes
+scooter skills
+balance bikes
+roller skates
+ice skating lesson
+figure skating
+speed skating
+curling stones
+ice hockey drills
+skiing lesson
+cross country skiing
+snowshoeing
+fencing foil
+sabre
+epee
+wrestling moves
+grappling
+jiu jitsu
+aikido
+kung fu
+capoeira
+krav maga
+self defence class
+boxing pads
+skipping for boxing
+shadow boxing
+punch bags|punching bag
+speed bag
+sumo wrestling
+kendo
+wushu
+kabaddi game
+mallakhamb
+silambam
+gatka
+yoga asanas
+surya namaskar
+drills
+skills practice
+game practice
+conditioned games
+modified games
+invasion games
+net games
+striking and fielding games
+target games practice
+net and wall games
+dance unit
+gymnastics unit
+athletics unit
+fitness unit
+swimming unit
+outdoor education
+adventure education
+health education
+fitness log
+step counting
+pedometer
+heart rate monitor
+fitness tracker
+stopwatch timing
+measuring jumps
+measuring throws
+recording scores
+filling in a fitness log
+writing about fitness
+pe homework
+pe kit check
+pe exam
+pe practical
+handing out bibs
+collecting balls
+pumping up balls
+fetching balls
+blowing up balls
+picking up cones
+setting out cones
+marking out a pitch
+team talk
+taking a penalty
+taking a free kick
+taking a corner
+taking a throw in
+scoring a goal
+scoring a try
+hitting a home run
+hitting a six
+serving an ace
+making a tackle
+shooting a goal
+warm up
+jogging
+running
+sprinting
+shuttle runs
+suicides drill|line drills
+laps
+running around the track
+the mile|mile run
+800 metres
+1500 metres
+100 metres|100m sprint
+200 metres
+400 metres
+relay
+4x100 relay
+starting blocks
+sprint starts
+steeplechase
+race walking
+cross country run
+fun run
+park run
+orienteering course
+bleep test|pacer test
+fitness testing
+shuttle run test
+illinois agility test
+t test
+standing broad jump
+sit and reach test
+grip strength test
+sit up test
+plank test
+vertical jump test
+balance test
+reaction time test
+heart rate
+taking your pulse
+measuring your pulse
+recovery heart rate
+star jumps
+burpee
+squat jumps
+lunge walk
+walking lunges
+side lunges
+wall sits
+calf raises
+step ups
+bench step ups
+skipping rope|skipping ropes
+double unders
+bunny hops
+hopscotch
+skipping
+galloping
+side stepping
+backwards running
+zig zag running
+cone drills
+hurdle drills
+bounding
+plyometrics
+press ups
+knee push ups
+tricep dips
+dips
+chin ups
+pull ups on the bar
+bar hang
+hanging
+monkey bars
+rope climbing
+wall climbing
+climbing wall
+cargo net
+benches
+vaulting
+vaulting box
+forward roll
+egg roll
+teddy bear roll
+dive roll
+shoulder roll|shoulder rolls
+cartwheels
+handspring
+back handspring
+walkover
+crab
+tripod balance
+partner balances
+pyramids
+human pyramid
+counter balance
+sequence work
+beam work
+trampoline
+mini trampoline
+somersault
+seat drop
+straddle jump
+pike jump
+star jump
+pencil jump
+shapes
+balance and shape
+gym apparatus
+apparatus work
+# (merged into rope)
+bars
+rhythmic gymnastics
+ribbon
+gymnastics ribbon
+hoops
+clubs
+acrobatics
+acro gym
+cheerleading
+stunts
+dance routine
+creative dance
+contemporary dance
+ballroom dancing
+line dancing
+folk dancing
+country dancing
+maypole dancing
+scottish dancing
+ceilidh dancing
+irish dancing
+salsa
+swing dancing
+jive
+waltz
+cha cha
+tango
+dance mat
+musical games
+movement to music
+mime
+drama games
+stretches
+static stretching
+dynamic stretching
+cool down stretches
+foam rolling
+breathing exercises
+relaxation
+meditation
+mindfulness
+tai chi
+martial arts
+boxercise
+fitness boxing
+padwork
+kickboxing class
+step aerobics
+circuit
+circuits
+stations
+fitness stations
+boot camp
+weights
+weightlifting
+free weights
+dumbbells
+kettlebells
+medicine ball
+medicine ball throws
+resistance bands
+gym
+fitness suite
+cross trainer
+stair climber
+# (merged into skipping rope)
+football
+football drills
+shooting practice
+penalty shootout
+heading practice
+goalkeeping
+in goal
+five a side
+seven a side
+small sided games
+rugby union
+rugby league
+tag rugby
+touch rugby
+contact rugby
+tackling practice
+scrums
+line outs
+passing the rugby ball
+touch football
+basketball drills
+dribbling drills
+# (merged into chest pass)
+bounce passes
+netball drills
+shooting in netball
+footwork
+pivoting
+hockey drills
+indoor hockey
+ice skating
+roller skating
+skateboarding
+cycling proficiency
+bikeability
+mountain biking
+spinning
+canoe
+paddleboarding
+sailing
+raft building
+swimming lengths
+lengths
+breaststroke
+front crawl|freestyle
+backstroke
+butterfly
+treading water
+survival swimming
+swimming in pyjamas
+diving for bricks
+pool games
+water aerobics
+synchronised swimming
+snorkelling
+first aid
+cricket nets
+bowling practice
+fielding
+catching practice
+throwing practice
+long barrier
+wicket keeping
+kwik cricket
+rounders batting
+softball pitching
+baseball batting
+tennis rallies
+forehand
+backhand
+volleys
+mini tennis
+short tennis
+squash game
+badminton rallies
+shuttlecock
+smash
+clear
+drop shot
+volleyball serving
+volleyball dig
+setting
+spiking
+beach volleyball
+sitting volleyball game
+dodgeball game
+handball game
+benchball game
+end ball|endball
+korfball game
+tchoukball game
+ultimate frisbee game
+frisbee throwing
+frisbee
+disc throwing
+golf putting
+pitch and putt
+mini golf
+golf swing
+archery target
+target games
+target throwing
+bean bags
+bean bag throwing
+ring toss
+quoits
+skittles
+ten pin bowling
+lawn bowls
+boules|petanque
+curling game
+new age kurling
+boccia game
+wheelchair basketball
+blind football
+inclusive games
+parachute
+parachute game
+mushroom with a parachute
+cat and mouse with a parachute
+tug of war rope
+team games
+team challenges
+problem solving games
+trust games
+blindfold games
+outdoor adventurous activities|oaa
+orienteering map
+compass work
+treasure hunt
+scavenger hunt
+walking club
+nature walk
+rock climbing
+abseiling
+high ropes
+zip wire
+camping skills
+fishing
+skiing
+dry slope skiing
+snowboarding
+sledging
+sports hall athletics
+indoor athletics
+field events
+track events
+throwing events
+jumping events
+hammer throw
+javelin throw
+discus throw
+shot put throw
+howler
+foam javelin
+vortex throw
+speed bounce
+standing triple jump
+sprint relay
+obstacle relay
+egg and spoon
+dressing up race
+balloon race
+space hopper race
+wheelbarrow race game
+dance off
+races
+ball skills
+hand eye coordination
+catching
+striking
+fielding drills
+dribbling a ball
+bouncing a ball
+rolling a ball
+trapping a ball
+chest pass|chest passes
+overarm throw
+underarm throw
+bowling underarm
+hitting a ball
+aiming
+balance beams
+stepping stones
+hopping races
+skipping races
+jump rope tricks
+long rope skipping
+double dutch skipping
+french skipping game
+elastics
+hula hooping
+juggling balls
+juggling scarves
+diabolo
+devil sticks
+plate spinning
+circus skills
+unicycle
+stilts
+pogo stick
+scooter
+playground games
+tag games
+tig
+stuck in the mud
+cops and robbers
+fishes and sharks
+traffic lights
+port and starboard
+captains coming
+corners game
+whats the time mr wolf
+grandmothers footsteps
+musical statues
+dodgeball tag
+team tag
+chain tag
+blob
+red rover
+capture the flag game
+steal the treasure
+pirates
+islands
+crocodile river
+fruit salad
+simon says game
+follow the leader
+mirroring
+shadowing
+partner work
+group work
+peer assessment
+coaching
+refereeing
+umpiring
+scoring
+timekeeping
+leading a warm up
+being captain
+picking captains
+setting up equipment
+putting equipment away
+carrying mats
+getting the mats out
+getting changed
+forgetting your kit
+wearing a bib
+bibs
+lining up
+register
+taking the register
+listening to the teacher
+blowing the whistle
+watching
+being the last picked
+sweating
+getting muddy
+falling over
+getting hit by a ball
+water break
+drinking water
+showering
+showers
+sports leaders
+house matches
+inter house competition
+tournament
+league
+fixtures
+match
+friendly match
+practice match
+scrimmage
+game day
+sports day practice
+cross country race
+swimming gala
+athletics day
+olympic games day
+mini olympics
+health related fitness
+healthy eating lesson
+theory lesson
+gcse pe
+btec sport
+anatomy
+learning the rules
+tactics
+video analysis
+skill circuits
+fundamental movement skills
+agility
+speed work
+stamina
+endurance running
+core work
+core strength
+flexibility
+coordination
+power
+reaction games
+reaction drills
+mat work
+abs
+sit up
+crunch|crunches
+plank hold
+side plank
+superman
+bird dog
+glute bridge
+bicycle crunches
+leg swings
+hip circles
+neck rolls
+# (merged into shoulder roll)
+jog on the spot
+running on the spot
+high knees running
+heel flicks
+skipping drills
+a skips
+strides
+fartlek
+interval training
+continuous training
+hill runs
+stair runs
+cool down jog
 # Catch-alls: they count, and sit on the said list so they never pay 90.
 Exercise|exercising|workout|working out|work out|cardio|calisthenics|fitness
 Sports|sport|play sports|playing sports
@@ -181,7 +933,7 @@ Games|play games|playing games|games lesson
 Picking teams|pick teams|choosing teams|picking sides
 Sitting out|sit out|sitting on the bench|sit on the bench
 # Exercises and drills the hand-written list is missing.
-Crunches
+# (merged into crunch)
 Box jumps
 Tuck jumps|tuck jump
 Butt kicks

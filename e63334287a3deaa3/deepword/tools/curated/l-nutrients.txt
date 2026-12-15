@@ -99,6 +99,227 @@ lutein
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+lipid|lipids
+trace element|trace elements
+bcaa|bcaas
+phytonutrient|phytonutrients
+Sodium
+Retinol
+Thiamine|thiamin
+Riboflavin
+Niacin|nicotinic acid
+Niacinamide|nicotinamide
+Vitamin B5
+Vitamin B7
+Vitamin B9|folate
+Pyridoxine
+Cobalamin
+Cyanocobalamin
+Hydroxocobalamin
+Adenosylcobalamin
+Cholecalciferol
+Ergocalciferol
+Phylloquinone|vitamin K1
+Menaquinone
+Ascorbic acid
+Vitamin H
+Vitamin B12 shot
+Methylfolate|L-methylfolate
+Folinic acid
+Pyridoxal phosphate
+Benfotiamine
+Retinyl palmitate
+Alpha carotene
+Beta cryptoxanthin
+Astaxanthin
+Canthaxanthin
+Fucoxanthin
+EPA|eicosapentaenoic acid
+DHA|docosahexaenoic acid
+ALA|alpha linolenic acid
+DPA|docosapentaenoic acid
+Linoleic acid
+Gamma linolenic acid|GLA
+Arachidonic acid
+Oleic acid
+Palmitic acid
+Stearic acid
+Lauric acid
+Myristic acid
+Butyric acid|butyrate
+Caprylic acid
+Capric acid
+Conjugated linoleic acid|CLA
+Monounsaturated fat|monounsaturated fats
+Polyunsaturated fat|polyunsaturated fats
+Omega 7|palmitoleic acid
+Fish oil
+Cod liver oil
+Krill oil
+Fatty acids
+Triglycerides
+Phospholipids
+Lecithin
+Phosphatidylcholine
+Phosphatidylserine
+Medium chain triglycerides|MCT
+Short chain fatty acids
+# (merged into lipid)
+Dietary fat|dietary fats
+Healthy fats
+Good fats
+Complex carbohydrates
+Simple carbohydrates
+Simple sugars
+Natural sugars
+Dietary fiber|dietary fibre
+Soluble fiber|soluble fibre
+Insoluble fiber|insoluble fibre
+Resistant starch
+Cellulose
+Hemicellulose
+Pectin
+Inulin
+Beta glucan
+Psyllium
+Lignin
+Gums
+Oligosaccharides
+Fructooligosaccharides|FOS
+Galactooligosaccharides|GOS
+Polysaccharides
+Disaccharides
+Monosaccharides
+Glycogen
+Dextrose
+Maltodextrin
+Ribose
+Mannose
+Trehalose
+Amylose
+Amylopectin
+Whole grains
+Roughage
+Bulk
+Complete protein
+Essential amino acids
+Nonessential amino acids
+Branched chain amino acids
+Peptides
+Whey protein
+Casein
+Albumin
+Gelatin
+Ornithine
+Citrulline
+Selenocysteine
+Pyrrolysine
+Hydroxyproline
+Glutathione
+Carnosine
+Beta alanine
+L-carnitine
+Acetyl L-carnitine
+Betaine
+Nucleotides
+Hyaluronic acid
+Chondroitin
+Glucosamine
+MSM|methylsulfonylmethane
+Alpha lipoic acid
+CoQ10|ubiquinone|ubiquinol
+PQQ
+NAD
+NMN
+Vitamin B4|adenine
+Lipoic acid
+Para aminobenzoic acid|PABA
+Heme iron
+Non heme iron
+Ferritin
+Calcium carbonate
+Calcium citrate
+Magnesium citrate
+Magnesium glycinate
+Magnesium oxide
+Zinc gluconate
+Potassium iodide
+Iodized salt
+Sea salt
+Trace minerals
+Major minerals|macrominerals
+# (merged into trace element)
+Ultratrace minerals
+Lithium
+Strontium
+Tin
+Germanium
+Bicarbonate
+Phosphate|phosphates
+Sulfate
+Calcium phosphate
+Hydroxyapatite
+Fluorine
+Chlorine
+Iodide
+Selenium methionine|selenomethionine
+Chromium picolinate
+Electrolyte
+Oxygen
+Fluids
+Hydration
+Energy
+Kilojoules
+phytochemicals
+Plant sterols|phytosterols
+Stanols
+Resveratrol
+Quercetin
+Catechins
+EGCG
+Curcumin
+Sulforaphane
+Isoflavones
+Genistein
+Daidzein
+Lignans
+Ellagic acid
+Hesperidin
+Rutin
+Kaempferol
+Apigenin
+Luteolin
+Naringenin
+Proanthocyanidins
+Tannins
+Chlorophyll
+Carotene
+Xanthophylls
+Allicin
+Capsaicin
+Omega fatty acids
+Vitamin A palmitate
+Multivitamin|multivitamins
+Prenatal vitamin
+Iron supplements
+Calcium supplement
+Antioxidant vitamins
+Fat soluble vitamins
+Water soluble vitamins
+B vitamins
+Vitamin B complex
+Vitamin B8
+Vitamin P|bioflavonoids
+Vitamin F
+Vitamin U|S-methylmethionine
+Spermidine
+Ergothioneine
+Creatine monohydrate
+Probiotic bacteria
+Lactobacillus
+Bifidobacteria
+Postbiotics
 # ---- more spellings for nutrients the list already has
 vitamin c|vit c|vitamin c ascorbate|vitamine c|l ascorbic acid|ascorbate
 vitamin d|vit d|sunshine vitamin|vitamine d|calcitriol|calcifediol
@@ -118,7 +339,7 @@ pantothenic acid|vitamin b 5|pantothenate|panthothenic acid
 vitamin d3|vitamin d 3
 protein|whey protein|whey|casein|proteen|protien|complete protein|plant protein|animal protein
 carbohydrates|carbos|carbohidrates|saccharides|carbohydrats
-fat|lipids|lipid|dietary fat|oils|dietary fats
+fat|lipids|lipid|dietary fat|oils
 fibre|soluble fibre|insoluble fibre|soluble fiber|insoluble fiber|dietary fiber|fibres|fibers|cellulose
 sugar|simple sugars|simple carbs|simple carbohydrates
 water|h2o|fluids|hydration
@@ -127,11 +348,11 @@ calcium|calcium carbonate|calcium citrate
 iron|heme iron|haem iron|ferrous iron
 iodine|iodide
 fluoride|fluorine|flouride|floride
-phosphorus|phosphate|phosphates
+phosphorus|phosphate
 molybdenum|molybdenem|molybdinem
 chloride|chlorine|chlorid
 sulfur|sulphate|sulfate
-vitamins|multivitamin|multivitamins|vitamin supplements
+vitamins|multivitamin|vitamin supplements
 minerals|trace elements|trace minerals|trace element|dietary minerals
 calories|kilojoules|kcal|calorie|kilocalories
 amino acids|essential amino acids|bcaas|branched chain amino acids|bcaa|aminos
@@ -140,7 +361,7 @@ electrolytes|electrolites
 omega 3|omega 3s|omega three|dha|epa|alpha linolenic acid|omega 3 fats|omega 3 oil
 omega 6|omega 6 fatty acids|linoleic acid|omega six|omega 6s
 saturated fat|saturated fats|saturates|sat fat
-unsaturated fat|unsaturated fats|monounsaturated fat|polyunsaturated fat|monounsaturated fats|polyunsaturated fats|healthy fats|good fats
+unsaturated fat|unsaturated fats|monounsaturated fat|polyunsaturated fat|healthy fats|good fats
 trans fat|trans fats|trans fatty acids
 cholesterol|hdl|good cholesterol
 glucose|dextrose|blood sugar

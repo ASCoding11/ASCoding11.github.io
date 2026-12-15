@@ -173,6 +173,158 @@ conservatoire
 budgerigar
 samovar
 hussar
+# ---- batch 50 additions
+dining car
+sleeping car
+sleeper car
+town car
+squad car
+patrol car
+getaway car
+electric car
+muscle car
+hybrid car
+rental car
+company car
+used car
+subway car
+tank car
+freight car
+club car
+slot car
+kit car
+pace car
+safety car
+concept car
+classic car
+vintage car
+veteran car
+armored car|armoured car
+funny car
+indy car
+touring car
+sprint car
+rally car
+mail car
+baggage car
+cattle car
+trolley car
+driverless car
+self driving car
+wine bar
+sports bar
+piano bar
+coffee bar
+tiki bar
+dive bar
+cocktail bar
+oyster bar
+sushi bar
+raw bar
+milk bar
+open bar
+wet bar
+cash bar
+beach bar
+karaoke bar
+nail bar
+oxygen bar
+monkey bar|monkey bars
+parallel bar|parallel bars
+horizontal bar
+pull up bar
+grab bar
+towel bar
+roll bar
+light bar
+status bar
+address bar
+title bar
+progress bar
+health bar
+soundbar
+pry bar
+sway bar
+bull bar
+ice cream bar
+cereal bar
+soap bar
+silver bar
+iron bar
+steel bar
+swear jar
+honey jar
+pickle jar
+leyden jar
+jelly jar
+candy jar
+glass jar
+spice jar
+canning jar
+biscuit jar
+kilner jar
+tv star
+child star
+rising star
+sports star
+reality star
+dwarf star
+dark star
+binary star
+double star
+variable star
+four star
+three star
+ninja star
+throwing star
+sheriff star
+lucky star
+blue star
+dying star
+feather star
+brittle star
+basket star
+sun star
+guiding star
+dog star
+wishing star
+christmas star
+acoustic guitar
+classical guitar
+steel guitar
+slide guitar
+lead guitar
+rhythm guitar
+spanish guitar
+hawaiian guitar
+flamenco guitar
+jazz guitar
+twelve string guitar
+cuban cigar
+thus far
+by far
+too far
+how far
+as far
+coal tar
+pine tar
+battle scar
+iceland spar
+heavy spar
+arctic char
+on par
+above par
+below par
+under par
+couloir
+devoir
+escolar
+shikar
+sirdar
+sardar
+minbar
+alligator gar
+longnose gar
 
 [drop]
 

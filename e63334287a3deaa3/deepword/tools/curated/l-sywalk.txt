@@ -257,3 +257,83 @@ Sphere
 Base on balls|free pass|bases on balls
 Walkover|walk over
 Go free=went free,gone free|walk free|get off
+go walking
+take a hike
+foot
+hoof
+ambulation
+perambulation
+nature walk
+nordic walking
+moonwalk
+sleepwalk
+jaywalk
+boardwalking
+mall walk
+dog walk
+stroll along
+mosey along
+pick your way
+thread your way
+tramp about
+trail walk
+pound the pavement
+beat the pavement
+pound the pavements
+hit the trail
+hit the road
+take to the road
+strike out
+set out
+set off
+sally forth
+venture
+journey
+traverse
+cover ground
+make tracks
+toddle off
+waddle along
+stalk off
+stamp off
+trot
+dogtrot
+jogtrot
+pootle
+mozy
+dander
+daunder
+dawner
+traipse around
+gad
+gad about
+gallivant around
+rove about
+range over
+straggle
+ride shanks pony
+heel and toe
+step out
+step along
+stride out
+quickstep
+march along
+route march
+frog march
+slow walk
+stravaig
+mope around
+slouch
+skulk
+pussyfoot
+creep about
+stomp off
+clump along
+trundle
+tootle
+take steps
+take a step
+put one foot in front of the other
+wade through
+plough through
+plow through

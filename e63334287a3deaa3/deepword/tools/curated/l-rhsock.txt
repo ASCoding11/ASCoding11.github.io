@@ -146,6 +146,171 @@ boat dock
 power walk
 trash talk
 # ---- longer words
+# ---- batch 50 additions
+grok
+ad hoc
+auk
+great auk
+baulk
+springbok
+steenbok
+blesbok
+bontebok
+chockablock
+knock knock
+hard knock
+heathcock
+blackcock
+spatchcock
+turncock
+burdock
+flintlock
+matchlock
+wheellock
+firelock
+time lock
+smart lock
+child lock
+caps lock
+num lock
+scroll lock
+chain lock
+gun lock
+steering lock
+ankle lock
+leg lock
+canal lock
+vapor lock|vapour lock
+cable lock
+u lock
+wall clock
+atomic clock
+biological clock
+carriage clock
+doomsday clock
+shot clock
+game clock
+stopclock
+water clock
+digital clock
+analog clock|analogue clock
+chess clock
+punch clock
+mantel clock
+grandmother clock
+pendulum clock
+speaking clock
+world clock
+countdown clock
+breeze block
+cinder block
+engine block
+mental block
+auction block
+tower block
+apartment block
+office block
+ad block
+nerve block
+heart block
+code block
+glass block
+salt block
+butcher block
+toy block
+mounting block
+soft rock
+indie rock
+glam rock
+folk rock
+acid rock
+alt rock
+prog rock
+space rock
+yacht rock
+pop rock
+blues rock
+southern rock
+surf rock
+krautrock
+country rock
+garage rock
+arena rock
+art rock
+math rock
+post rock
+moon rock
+lava rock
+igneous rock
+sedimentary rock
+metamorphic rock
+volcanic rock
+chicken stock
+beef stock
+vegetable stock
+fish stock
+penny stock
+common stock
+preferred stock
+gunstock
+rolling stock
+deadstock
+woodstock
+in stock
+out of stock
+loading dock
+wet dock
+floating dock
+graving dock
+electric shock
+sticker shock
+toxic shock
+future shock
+static shock
+septic shock
+sparrowhawk
+fish hawk
+red tailed hawk
+warhawk
+chicken hawk
+blackhawk
+seahawk
+marsh hawk
+coopers hawk
+harris hawk
+deficit hawk
+girl talk
+pillow talk
+smooth talk
+straight talk
+chalk talk
+table talk
+fast talk
+self talk
+ted talk
+dog walk
+nature walk
+fire walk
+tightrope walk
+perp walk
+sponsored walk
+charity walk
+crabwalk
+cliff walk
+ghost walk
+sidewalk chalk
+french chalk
+tailors chalk
+pool chalk
+climbing chalk
+flower stalk
+celery stalk
+voting bloc
+eastern bloc
+bock beer
+tube sock
+ankle sock
+bobby sock
 
 [drop]
 # Not said with the -ock sound, proper names, or not words.

@@ -524,3 +524,595 @@ Trout
 Palomino|palomino horse
 Pinto horse|pinto
 Bronco
+# --- More answers (batch 12): breeds, farm and pet names, short names, more sea and king/queen animals
+Roe deer|roe
+cob horse|cob|welsh cob
+mute swan|pen
+dog|cur
+cat|gib
+ferret|hob|jill
+sheep|tup
+Ide|ide fish
+jackdaw|daw
+Mew gull|mew|sea mew
+white tailed eagle|erne|ern
+Dor beetle|dor
+zo|Zho|dzho
+Gir|gir cattle
+skipjack tuna|aku
+wahoo|ono
+pacific threadfin|moi
+green jobfish|uku
+horse|nag
+deer|hart
+pig|gilt
+cow|kine
+Mona monkey|mona
+Myna|mina
+Hihi
+Moho
+Mamo
+blackbird|merl|merle
+dolphinfish|mahi
+giant trevally|ulua
+Zope
+kiko goat|Kiko
+Boer goat|boer
+Soay sheep|soay
+Puli
+Pumi
+Mudi
+Tosa|tosa inu
+pekingese|peke
+Fell pony|fell
+arabian horse|Arab horse|arab|arabian
+barb|Barb horse
+dachshund|doxie|doxy
+doberman|dobie
+dog|pooch
+Burro
+Whelp
+Morgan horse|morgan
+Paint horse
+Cayuse
+Criollo
+Fjord horse|fjord|norwegian fjord
+Hackney
+Lipizzaner|lipizzan
+friesian|Friesian horse
+Exmoor pony|exmoor
+Dartmoor pony|dartmoor
+Connemara pony|connemara
+Dales pony|dales
+Konik
+Przewalski's horse|przewalski|takhi
+Akhal-Teke
+Andalusian horse|andalusian
+Lusitano
+Standardbred
+Trakehner
+Hanoverian
+Holsteiner
+Oldenburg horse
+Paso Fino
+Marwari
+Kathiawari
+Nokota
+Waler
+Tennessee walking horse|tennessee walker
+hereford|Hereford cattle
+ayrshire|Ayrshire cattle
+dexter|Dexter cattle
+Kerry cattle
+Devon cattle
+Sussex cattle
+galloway|Galloway cattle
+Belted Galloway|beltie
+brahman|Brahman cattle
+Watusi|ankole watusi
+Sahiwal
+Chianina
+Piedmontese
+Normande
+Salers
+Aubrac
+Gelbvieh
+Pinzgauer
+Murray Grey
+Droughtmaster
+Senepol
+Corriente
+Dorset sheep|dorset
+texel|Texel sheep
+Jacob sheep|jacob
+romney|Romney sheep
+Lincoln sheep|lincoln longwool
+Awassi
+Hebridean sheep|hebridean
+Manx Loaghtan|loaghtan
+Corriedale
+Wensleydale sheep
+Ryeland
+Finnsheep|finn sheep
+Gotland sheep
+Ouessant sheep|ouessant
+Nubian goat|anglo nubian
+lamancha|LaMancha goat
+Kinder goat
+Oberhasli
+tamworth|Tamworth pig
+landrace|Landrace pig
+old spot|Gloucestershire Old Spot
+Mangalica|mangalitza
+Meishan pig|meishan
+Brahma chicken|brahma
+cochin|Cochin chicken
+Sussex chicken
+Polish chicken
+Sultan chicken
+Barnevelder
+Welsummer
+Faverolles
+Hamburg chicken
+Ancona chicken
+Minorca chicken
+Dorking chicken
+Houdan
+Sebright
+Frizzle chicken|frizzle
+Serama
+cornish cross|Cornish chicken
+Bresse chicken|bresse
+Ayam Cemani
+Aseel|asil
+Shamo
+Onagadori
+Rouen duck|rouen
+Cayuga duck|cayuga
+Aylesbury duck|aylesbury
+Sebastopol goose
+Bourbon Red turkey
+Narragansett turkey
+King pigeon
+fantail|Fantail pigeon
+Tumbler pigeon|tumbler
+Pouter pigeon|pouter
+jacobin|Jacobin pigeon
+Homing pigeon|homer
+Kuvasz
+Laika
+Corgi|pembroke welsh corgi
+Cardigan Welsh Corgi
+Spitz
+Collie|rough collie
+Briard
+Barbet dog
+Sloughi
+Azawakh
+Havanese
+Bolognese dog
+Kai Ken
+Kishu|kishu ken
+Jindo|korean jindo
+Shikoku dog|shikoku
+Hokkaido dog
+Sapsali
+Pungsan dog
+Eurasier
+Keeshond
+Schipperke
+Leonberger
+Newfoundland dog|newfie
+Landseer
+Hovawart
+Kangal|kangal shepherd
+Boerboel
+Rottweiler|rottie
+Cairn terrier|cairn
+Skye terrier
+Sealyham terrier|sealyham
+Glen of Imaal terrier
+Kerry blue terrier
+Soft-coated Wheaten terrier|wheaten terrier
+Bedlington terrier
+Dandie Dinmont terrier
+Lakeland terrier
+Norfolk terrier
+Norwich terrier
+Border terrier
+Fox terrier|wire fox terrier|smooth fox terrier
+Parson Russell terrier
+Rat terrier
+Cesky terrier
+Schnauzer|miniature schnauzer|giant schnauzer
+Affenpinscher
+Miniature pinscher|min pin
+Brussels griffon
+Pomeranian|pom
+Tibetan mastiff
+Tibetan terrier
+Tibetan spaniel
+Coton de Tulear
+Lowchen
+Lurcher
+Scottish deerhound|deerhound
+Foxhound
+Harrier dog
+Otterhound
+Plott hound|plott
+Redbone coonhound|redbone
+Bluetick coonhound|bluetick
+Treeing Walker coonhound
+Catahoula leopard dog|catahoula
+Australian cattle dog|heeler
+Koolie
+Swedish vallhund|vallhund
+Norwegian lundehund|lundehund
+Norwegian elkhound|elkhound
+Norwegian buhund|buhund
+Kooikerhondje
+Clumber spaniel
+Sussex spaniel
+Field spaniel
+Boykin spaniel
+Brittany spaniel|brittany
+Chesapeake Bay retriever|chessie
+Nova Scotia duck tolling retriever|toller
+Flat-coated retriever
+Curly-coated retriever
+Belgian Malinois|malinois
+Dutch shepherd
+Anatolian shepherd
+Great Pyrenees
+Peruvian Inca orchid
+Chinese crested
+Lagotto Romagnolo|lagotto
+Bergamasco
+Spinone|italian spinone
+Bracco Italiano
+Neapolitan mastiff
+Dogue de Bordeaux
+Beauceron
+Bouvier des Flandres|bouvier
+Puggle
+Schnoodle
+Maltipoo
+Cavapoo
+Pomsky
+Sphynx|sphinx cat
+Persian cat|persian
+Birman
+Himalayan cat
+Devon Rex
+Cornish Rex
+Selkirk Rex
+Bombay cat
+Norwegian Forest cat
+Siberian cat
+Ocicat
+Savannah cat
+Chartreux
+Korat
+Tonkinese
+Balinese cat
+Havana Brown
+Toyger
+Munchkin cat|munchkin
+LaPerm
+Turkish Van
+Turkish Angora
+Exotic shorthair
+American shorthair
+Tortoiseshell cat|tortie
+Tuxedo cat
+Moggy|moggie
+Lop rabbit|holland lop|mini lop
+Lionhead rabbit
+Dutch rabbit
+Netherland Dwarf
+Californian rabbit
+New Zealand rabbit
+Himalayan rabbit
+Teddy guinea pig
+Abyssinian guinea pig
+Peruvian guinea pig
+Skinny pig
+Roborovski hamster|robo
+Society finch|bengalese finch
+culpeo|zorro
+wigeon|widgeon
+ring ouzel|ouzel|water ouzel
+stint
+brant|brent
+saddleback|tieke
+hawaiian crow|alala
+hawaiian duck|koloa
+amakihi
+great kiskadee|kiskadee
+elaenia
+sylph
+woodstar
+avadavat|amandava
+mannikin
+twinspot
+pytilia
+indigobird
+pionus
+rose ringed parakeet|ringneck parakeet
+miner
+gerygone
+fairy wren|fairywren
+shrike thrush
+logrunner
+scrubwren
+tityra
+antshrike
+spinetail
+foliage gleaner
+vimba
+emmet
+pismire
+satyr
+comma|comma butterfly
+copper butterfly
+argus
+julia butterfly|julia
+jezebel butterfly|jezebel
+pierrot butterfly
+eggar moth
+pug moth
+budworm
+bollworm
+webworm
+Liver fluke
+tapeworm
+hydra
+langoustine|dublin bay prawn
+yabby|yabbie
+sowbug
+torsk
+redhorse
+bigmouth buffalo|buffalo fish
+stoneroller
+gunnel
+prickleback
+barracouta
+snoek
+mollie
+sea feather
+lyretail anthias|sea goldie
+sea moth
+sea devil
+sea duck
+puffin|sea parrot
+oystercatcher|sea pie
+chough|sea crow
+narwhal|sea unicorn
+elephant seal|sea elephant
+fur seal|sea bear
+leafy seadragon|leafy sea dragon
+ruby seadragon|ruby sea dragon
+spotted seahorse|yellow seahorse
+black sea turtle
+turtle headed sea snake
+european sea bass
+black sea turbot
+black sea trout
+seaside earwig
+seaweed fly
+sea skater
+deep sea anglerfish
+deep sea dragonfish
+deep sea hatchetfish
+deep sea cod
+deep sea octopus
+deep sea squid
+deep sea shrimp
+deep sea crab
+deep sea jellyfish
+giant isopod|deep sea isopod
+deep sea coral
+sea sapphire
+sea tomato
+atlantic sea nettle
+pacific sea nettle
+japanese sea nettle
+lion's mane jellyfish|sea blubber
+sea lace
+sea vase
+sea peach
+sea grape
+sea pork
+sea liver
+sea tulip
+sand hopper|sea flea
+sea poacher
+sea sweep
+australian salmon|sea salmon
+batfish|sea bat
+atlantic herring|sea herring
+lumpfish|sea hen|sea owl
+sea panda
+giant sea star
+leather sea star
+mottled sea star
+cushion sea star
+spiny sea star
+rainbow sea star
+vermilion sea star
+six rayed sea star
+pencil sea urchin
+leopard sea cucumber
+japanese sea cucumber
+giant green sea anemone
+plumose sea anemone
+spotted sea hare
+ragged sea hare
+wedge sea hare
+phosphorescent sea pen
+orange sea pen
+seabird
+barramundi|asian sea bass
+rainbow seaperch
+black seaperch
+rubberlip seaperch
+white seaperch
+dwarf seaperch
+sharpnose seaperch
+yellow sea chub
+crimson seabream
+shaw's sea snake
+elegant sea snake
+hardwicke's sea snake
+belcher's sea snake
+spotted sea snake
+brown lined sea krait
+black sea hare
+prickly redfish|pineapple sea cucumber
+chocolate chip sea cucumber
+tiger tail sea cucumber
+frilled sea anemone
+bat star|bat sea star
+pink sea star
+northern sea star
+slender sea star
+variegated sea urchin
+banded sea urchin
+collector sea urchin|collector urchin
+flower urchin|flower sea urchin
+short spined sea urchin
+southern sea otter|california sea otter
+northern sea otter
+russian sea otter
+pacific green sea turtle
+deep sea snailfish
+deep sea eel
+arctic ringed seal
+pacific harbor seal
+atlantic harbor seal
+kingklip
+blue king crab
+golden king crab|brown king crab
+scarlet king crab
+king ragworm
+king termite
+queen termite
+queen wasp
+queen hornet
+queen bumblebee
+victoria's riflebird|queen victoria's riflebird
+king shepherd
+keeled rat snake|king rat snake
+black kingsnake
+florida kingsnake
+mexican black kingsnake
+arizona mountain kingsnake
+mole kingsnake
+apalachicola kingsnake
+green and rufous kingfisher
+variable dwarf kingfisher
+kingfisher|king fisher
+# --- More (batch 12): sea names, Maori and regional names, young animals
+harbor seal|sea dog|sea calf
+hooded seal|bladdernose seal
+harp seal|saddleback seal
+kitefin shark|seal shark
+earless seal|true seal
+atlantic seasnail
+atlantic sea raven
+sand sea star
+star sea squirt|golden star tunicate
+club sea squirt
+purple sea snail
+venus sea fan
+common sea fan
+giant caribbean sea anemone
+magnificent sea anemone
+leathery sea anemone
+gigantic sea anemone
+spotted sea bass
+japanese seaperch
+weakfish|gray seatrout|grey seatrout
+yellow eyed penguin|hoiho
+little penguin|korora
+blue duck|whio
+brown teal|pateke
+swamp harrier|kahu
+kotuku|white heron
+new zealand falcon|karearea
+sacred kingfisher|kotare
+bar tailed godwit|kuaka
+australasian bittern|matuku
+new zealand fur seal|kekeno
+green sea turtle|honu
+pueo|hawaiian owl
+magpie|maggie
+kookaburra|kooka
+blue tongued lizard|bluey
+mosquito|skeeter
+cockatoo|cocky
+badger|brock
+fox|reynard
+crayfish|mudbug
+hellbender|snot otter
+horsefly|cleg
+eel|elver
+salmon|smolt|grilse|alevin|parr
+hawk|eyas
+eagle|eaglet
+hare|leveret
+nilgai|blue bull
+kolinsky
+nandu|nandu bird
+great cormorant|kawau
+pacific black duck|parera
+south island oystercatcher|torea
+kelp gull|karoro
+kangaroo|boomer
+chinkara
+owl|tecolote
+black vulture|zopilote
+sea scallop|atlantic sea scallop
+seabob|seabob shrimp
+seaperch
+porpoise|sea hog
+thresher shark|sea fox
+deep sea sponge
+deep sea mussel
+dog|doggo
+pig|piggy
+frog|froggy
+horse|horsey|steed|charger
+bird|birdie
+duck|ducky
+mare|broodmare
+destrier
+palfrey
+rouncey
+dray horse
+black guillemot|sea pigeon
+sea slater|sea cockroach
+rock pipit|sea lark
+bearded seal|square flipper seal
+crown of thorns starfish|crown of thorns sea star
+deepsea skate|deep sea skate
+deepsea sole|deep sea sole
+deep sea lobster
+deep sea shark
+deepsea fish|deep sea fish
+risso's dolphin|grampus
+ganges river dolphin|susu
+jurel
+eulachon|oolichan
+amago
+iwana
+yamame
+lake trout|mackinaw
+splake
+tiger trout
+brook trout|brookie
+cutthroat trout|cutthroat
+redband trout
+chum salmon|keta
+pink salmon|humpy
+landlocked salmon|ouananiche

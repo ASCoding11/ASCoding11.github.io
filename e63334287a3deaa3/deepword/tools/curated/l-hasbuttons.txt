@@ -192,6 +192,645 @@ hot tub
 slot car
 
 [add]
+Nokia
+Blackberry
+Pager
+Nunchuk
+GameCube controller
+N64 controller
+SNES controller
+NES controller
+Sega Genesis
+Mega Drive controller
+Arcade stick
+Fight stick
+Steam Deck
+Game Gear
+PS Vita
+Game Boy Advance
+Game Boy Color
+Nintendo Switch Lite
+Atari joystick
+Flight stick
+HOTAS
+Racing wheel
+Steering wheel controller
+Dance mat
+Gaming mouse
+Trackball
+Touchpad
+Mechanical keyboard
+Laptop keyboard
+Numpad
+Calculator watch
+Graphing calculator
+Scientific calculator
+Adding machine
+Card reader
+Chip and pin machine
+Parking meter
+Ticket machine
+Self checkout
+Kiosk
+Photo booth
+Claw machine
+Arcade cabinet
+Slot machine
+Fruit machine
+Gumball machine
+Espresso machine
+Bread maker
+Food processor
+Stand mixer
+Hand mixer
+Microwave oven
+Rice cooker
+Slow cooker
+Pressure cooker
+Instant Pot
+Sandwich maker
+Waffle maker
+Juicer
+Smoothie maker
+Electric kettle
+Water dispenser
+Water cooler
+Ice maker
+Electric hob
+Induction hob
+Range hood
+Washer dryer
+Vacuum cleaner
+Robot vacuum
+Steam mop
+Iron
+Steam iron
+Sewing machine
+Overlocker
+Electric blanket
+Air purifier
+Dehumidifier
+Humidifier
+Ceiling fan
+Desk fan
+Tower fan
+Space heater
+Radiator thermostat
+Smart thermostat
+Smart speaker
+Alexa|amazon echo
+Google Home
+Baby monitor
+Video doorbell
+Ring doorbell
+Security camera
+Smoke alarm
+Carbon monoxide alarm
+Gate intercom
+Garage remote
+Car remote
+Electric window
+Car stereo
+Satnav|gps
+Dashcam
+Cruise control
+Horn
+Hazard lights
+Gear stick
+Motorbike handlebars
+Electric scooter
+E bike
+Lawn mower
+Leaf blower
+Chainsaw
+Drill
+Power drill
+Electric screwdriver
+Nail gun
+Glue gun
+Multimeter
+Oscilloscope
+Stopwatch timer
+Kitchen timer
+Egg timer
+Apple Watch
+Fitbit
+Fitness tracker
+Pedometer
+Heart rate monitor
+Blood pressure monitor
+Thermometer
+Digital thermometer
+Glucose meter
+Hearing aid remote
+Insulin pump
+Defibrillator
+Ventilator
+Dentist chair
+Barber chair
+Recliner
+Power recliner
+Electric bed
+Adjustable bed
+Stairlift
+Mobility scooter
+Wheelchair
+Electric wheelchair
+Hospital call button
+Nurse call button
+Elevator panel
+Escalator emergency stop
+Emergency stop button
+Big red button
+Nuclear launch button
+Self destruct button
+Easy button
+Panic alarm
+Fire alarm call point
+Door entry system
+Buzzer system
+Gameshow buzzer
+Quiz buzzer
+Doorbell button
+Reception bell
+Service bell
+Answering machine
+Cordless phone
+Payphone
+Phone box
+Switchboard
+Pager machine
+Fax
+Photocopier machine
+3D printer
+Label maker
+Laminator
+Shredder
+Paper shredder
+Projector remote
+Laser pointer
+Torch|flashlight
+Headlamp
+Lantern
+Bike light
+Walkie talkie radio
+CB radio
+Ham radio
+Two way radio
+Police radio
+Scanner radio
+Transistor radio
+Clock radio
+Digital radio
+Boombox
+Ghetto blaster
+Hi fi
+Record player
+Turntable
+Cassette player
+Tape recorder
+Discman
+MiniDisc player
+Blu ray player
+VCR|video recorder
+Set top box
+Sky box
+Cable box
+TiVo
+Roku
+Apple TV
+Fire TV stick
+Chromecast remote
+Soundbar
+Bluetooth speaker
+AirPods
+Earbuds
+Noise cancelling headphones
+Microphone
+Camcorder
+Video camera
+Digital camera
+DSLR
+Mirrorless camera
+GoPro
+Polaroid camera
+Instant camera
+Disposable camera
+Film camera
+Webcam
+Binoculars
+Rangefinder
+Telescope
+Microscope
+Metal detector
+Geiger counter
+Kindle e reader|e reader
+Nintendo Wii
+Nintendo 64
+Sega Dreamcast
+Atari 2600
+Tamagotchi pet
+Furby
+Speak and Spell
+Leapfrog
+VTech
+See n Say
+Bop It toy
+Simon Says game
+Pie face
+Hot potato game
+Talking doll
+Toy phone
+Toy car remote
+RC helicopter
+Remote control boat
+Drone controller
+Robot toy
+Toy laser gun
+Laser tag gun
+Musical card
+Musical toy
+Sound book
+Toy piano
+Keytar
+Organ
+Electric organ
+Harmonium
+Melodica
+Bandoneon
+Concertina
+Button accordion
+Tuba
+Euphonium
+Baritone horn
+French horn
+Flugelhorn
+Cornet
+Sousaphone
+Oboe
+Bassoon
+Bass clarinet
+Piccolo
+Sax
+Keyboard synthesizer
+Sampler
+MIDI controller
+DJ controller
+Drum pad
+Loop pedal
+Effects pedal
+Guitar amp
+Tuner pedal
+Metronome machine
+Drum machine pads
+Mixing console
+Audio interface
+Studio monitor
+Typewriter keys
+Braille typewriter
+Stenograph|steno machine
+Cash till
+Point of sale terminal
+Barcode scanner
+Price gun
+Weighing scale
+Digital scales
+Bathroom scales
+Kitchen scales
+Lottery terminal
+Voting machine
+Gas pump|petrol pump
+EV charger
+Car wash
+Air pump
+Train door button
+Tram
+Train
+Subway train
+Airplane
+Plane cockpit
+Helicopter
+Submarine
+Space shuttle
+Rocket control panel
+Mission control
+Tank
+Fighter jet
+Tractor
+Forklift
+Crane
+Excavator
+Bulldozer
+Combine harvester
+Golf cart
+Go kart
+Bumper car
+Fairground ride
+Roller coaster
+Pinball
+Air hockey table
+Foosball table
+Jukebox machine
+Karaoke machine
+Bingo machine
+Raffle drum
+Scoreboard
+Tennis ball machine
+Pitching machine
+Exercise machine
+Rowing machine
+Elliptical
+Cross trainer
+Stair climber
+Spin bike
+Massage gun
+Foot spa
+Hair straightener
+Curling iron|curling tongs
+Hair clippers
+Beard trimmer
+Electric razor
+Epilator
+Waterpik
+Water flosser
+Bidet
+Smart toilet
+Electric shower
+Jacuzzi
+Sauna control
+Dumbwaiter
+Intercom phone
+Baby walker
+Activity center
+Baby bouncer
+Baby swing
+Pram
+Car seat
+Breast pump
+Bottle warmer
+Sterilizer
+Night light
+Sound machine
+White noise machine
+Lava lamp
+Lamp
+Bedside lamp
+Touch lamp
+Fairy lights
+Christmas lights controller
+Light remote
+Smart plug
+Plug socket switch
+Fuse box
+Circuit breaker
+Toggle switch
+Rocker switch
+Push button switch
+Joystick controller
+Control pad
+Arcade buttons
+Remote key
+Key card machine
+Safe deposit box
+Combination lock
+Smart lock
+Briefcase
+Wallet
+Coin purse
+Handbag
+Clutch bag
+Satchel
+Messenger bag
+Diaper bag
+Pencil case
+Leather jacket
+Bomber jacket
+Parka
+Anorak
+Windbreaker
+Fleece
+Hoodie
+Gilet
+Body warmer
+Puffer jacket
+Shacket
+Rugby shirt
+Bowling shirt
+Denim shirt
+Shirt dress
+Tea dress
+Pinafore
+Jumpsuit
+Romper
+Playsuit
+Boiler suit
+Coveralls
+Doctors coat
+Chefs whites
+Nurse uniform
+Police uniform
+Military uniform
+Tuxedo
+Dinner jacket
+Tailcoat
+Morning coat
+Sports jacket
+Suit jacket
+Three piece suit
+Double breasted suit
+Nehru jacket
+Mao suit
+Sherwani
+Kurta
+Cheongsam|qipao
+Hanbok
+Kimono jacket
+Sailor suit
+Cassock
+Clerical shirt
+Judo gi
+Karate gi
+Pyjama top|pajama top
+Nightshirt
+Dressing gown
+Smoking jacket
+Bed jacket
+Housecoat
+Romper suit
+Baby onesie
+Sleepsuit
+Bodysuit|body vest
+Dungaree dress
+Cargo pants
+Chinos
+Corduroys
+Slacks
+Suit trousers
+Button fly jeans
+Levis 501s
+Mini skirt
+Denim skirt
+Pencil skirt
+Culottes
+Capri pants
+Plus fours
+Breeches
+Jodhpurs
+Lederhosen
+Spats
+Gaiters
+Button boots
+Ankle boots
+Mary Janes
+Cuffs
+Shirt cuffs
+Button down collar
+Epaulettes
+Twinset
+Gloves
+Opera gloves
+Bodice
+Pillow sham
+Duvet
+Quilt cover
+Cushion cover
+Mattress
+Upholstered chair
+Chesterfield sofa
+Chesterfield
+Tufted headboard
+Headboard
+Ottoman
+Footstool
+Wingback chair
+Rag doll
+Stuffed animal
+Panic room door
+Nuke briefcase|nuclear football
+Game show
+Who Wants to Be a Millionaire
+Family Feud
+Jeopardy
+Pointless
+University Challenge
+Pub quiz machine
+Spaceship console
+Starship Enterprise
+TARDIS
+Batmobile
+KITT
+Iron Man suit
+Robot butler
+R2 D2
+Dalek
+Android robot
+Roomba
+Smart fridge
+Fridge freezer
+Wine fridge
+Chest freezer
+Ice cream maker
+Popcorn maker
+Chocolate fountain
+Soda machine
+SodaStream
+Drinks machine
+Coke machine
+Slushie machine
+Candy machine
+Snack machine
+Toy vending machine
+Capsule toy machine|gashapon
+Ticket dispenser
+Number ticket machine
+Queue machine
+Pager buzzer
+Restaurant pager
+Table buzzer
+Call bell
+Bell push
+Hotel bell
+Timer switch
+Programmable thermostat
+Boiler
+Boiler control panel
+Water heater
+Immersion heater
+Solar panel inverter
+Generator
+Power bank
+Battery pack
+Router
+Modem
+Wifi router
+Server
+Network switch
+External hard drive
+Graphics tablet
+Drawing tablet
+Stylus pen
+Smart pen
+Surface Pro
+Desktop PC
+Gaming PC
+Computer tower
+Monitor
+TV set
+Old TV
+CRT TV
+Radio alarm clock
+Alarm clock radio
+Digital clock
+Cuckoo clock
+Chess clock
+Countdown timer
+Bomb timer
+Microwave timer
+Oven timer
+Car alarm
+Key fob alarm
+Personal alarm
+Medical alert button
+Life alert
+Emergency call button
+Bus stop button
+Elevator call button
+Lift call button
+Door opener button
+Accessible door button
+Disabled door button
+Airplane call button
+Airplane seat button
+Cinema seat
+Massage seat
+Gaming chair
+Arcade seat
+Racing simulator
+Flight simulator
+VR controller
+Oculus controller
+Quest controller
+Power Glove
+Light gun
+Zapper
+Balance board
+Wii Fit board
+Buzz controller
+PlayStation Move
+Steam controller
+Ouya
+Stadia controller
+Atari
+Intellivision
+ColecoVision
+Commodore 64
+ZX Spectrum
+Amiga
+BBC Micro
+Apple II
+Mainframe
+Supercomputer
+ENIAC
 # One more name for an answer the list has. A brand or a plain variety of a common answer is a spelling of it
 # ("iPhone" scores as phone does, "denim jacket" as jacket).
 shirt|button up shirt|button down shirt|button up|button down|dress shirt|flannel|flannel shirt|hawaiian shirt|henley|work shirt|school shirt|oxford shirt

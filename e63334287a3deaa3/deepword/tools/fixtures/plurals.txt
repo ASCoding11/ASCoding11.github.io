@@ -172,3 +172,69 @@ incastle | gold plate | gold plates | Silverware / Plates
 madeofwood | spindle | spindles | Spinning wheel / banister
 ab_ships | olympia | olympias | Olympia / Olympias
 x2_smallwords | beside | besides | Beside / Besides (two different prepositions)
+# different names or file types one letter apart, added with the 800-answers update
+boynames | ren | rens | Ren / Rens
+boynames | juri | juris | Juri / Juris
+boynames | elia | elias | Elia / Elias
+boynames | davi | davis | Davi / Davis
+boynames | toma | tomas | Toma / Tomas
+boynames | jori | joris | Jori / Joris
+boynames | deni | denis | Deni / Dennis
+boynames | emry | emrys | Emry / Emrys
+boynames | lewi | lewis | Lewi / Lewis
+boynames | mose | moses | Mose / Moses
+boynames | pier | piers | Pier / Piers
+boynames | teja | tejas | Teja / Tejas
+girlnames | elli | ellis | Ellie / Ellis
+girlnames | alma | almas | Alma / Almas
+girlnames | amari | amaris | Amari / Amaris
+girlnames | angel | angeles | Angel / Angeles
+girlnames | kari | karis | Kari / Karis
+girlnames | ali | alis | Ali / Alis
+girlnames | anai | anais | Anai / Anais
+girlnames | annelie | annelies | Annelie / Annelies
+girlnames | avi | avis | Avi / Avis
+girlnames | anni | annis | Anni / Annis
+x2_filetypes | md | mds | MD / MDS
+x2_filetypes | c | cs | C / CSS
+x2_filetypes | h | hs | H / HS
+x2_filetypes | kt | kts | KT / KTS
+x2_filetypes | pl | pls | PL / PLS
+x2_filetypes | r | rs | R / RS
+x2_filetypes | r | res | R / RES
+x2_filetypes | ra | ras | RA / RAS
+x2_filetypes | rs | rss | RS / RSS
+x2_filetypes | clj | cljs | CLJ / CLJS
+x2_filetypes | ex | exs | EX / EXS
+x2_filetypes | vb | vbs | VB / VBS
+x2_filetypes | f | fs | F / FS
+x2_filetypes | sb | sbs | SB / SBS
+x2_surnames | li | lis | Li / Lis
+x2_surnames | meyer | meyers | Meyer / Meyers
+x2_surnames | howell | howells | Howell / Howells
+x2_surnames | may | mays | May / Mays
+x2_surnames | sala | salas | Sala / Salas
+x2_surnames | walter | walters | Walter / Walters
+x2_surnames | winter | winters | Winter / Winters
+x2_surnames | graf | graves | Graf / Graves
+x2_surnames | clement | clements | Clement / Clements
+x2_surnames | owen | owens | Owen / Owens
+x2_surnames | kovac | kovacs | Kovac / Kovacs
+x2_surnames | varga | vargas | Varga / Vargas
+x2_surnames | kis | kiss | Kis / Kiss
+x2_surnames | holm | holmes | Holm / Holmes
+x2_surnames | smit | smits | Smit / Smits
+x2_surnames | ma | maes | Ma / Maes
+x2_surnames | sim | sims | Sim / Sims
+x2_surnames | vo | vos | Vo / Vos
+x2_surnames | rowland | rowlands | Rowland / Rowlands
+x2_surnames | hodge | hodges | Hodge / Hodges
+x2_surnames | wall | walls | Wall / Walls
+# different answers one stray plural apart, added with the 800-answers update
+mythgods | perse | perses | Perse / Perses
+equipment | chain | chains | Chain / First down marker
+baseballterms | safe | saves | Safe / save
+soccerterms | red | reds | red card / the reds
+emotions | blue | blues | Blue / the blues
+percyjackson | hunter | hunters | Hunter / Hunters of Artemis
+gameitems | teensy | teensies | Lum / teensie

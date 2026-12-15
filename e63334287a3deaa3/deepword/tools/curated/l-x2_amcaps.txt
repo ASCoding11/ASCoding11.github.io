@@ -37,3 +37,161 @@ Belmopan
 Basseterre
 Roseau
 Sucre
+
+[add]
+Charlotte Amalie
+Road Town
+The Valley
+Plymouth
+Brades
+George Town|georgetown cayman
+Cockburn Town
+Willemstad
+Oranjestad
+Kralendijk
+Philipsburg
+Marigot
+Gustavia
+Basse-Terre|basse terre
+Fort-de-France|fort de france
+Stanley|port stanley
+Saint-Pierre|saint pierre|st pierre
+Montgomery
+Juneau
+Phoenix
+Little Rock
+Sacramento
+Denver
+Hartford
+Dover
+Tallahassee
+Atlanta
+Honolulu
+Boise
+Springfield
+Indianapolis
+Des Moines
+Topeka
+Frankfort
+Baton Rouge
+Augusta
+Annapolis
+Boston
+Lansing
+Saint Paul|st paul
+Jackson
+Jefferson City
+Helena
+Lincoln
+Carson City
+Concord
+Trenton
+Santa Fe
+Albany
+Raleigh
+Bismarck
+Columbus
+Oklahoma City
+Salem
+Harrisburg
+Providence
+Columbia
+Pierre
+Nashville
+Austin
+Salt Lake City
+Montpelier
+Richmond
+Olympia
+Charleston
+Madison
+Cheyenne
+Victoria
+Edmonton
+Regina
+Winnipeg
+Toronto
+Quebec City|quebec
+Fredericton
+Halifax
+Charlottetown
+Whitehorse
+Yellowknife
+Iqaluit
+Aguascalientes
+Mexicali
+Campeche|san francisco de campeche
+Tuxtla Gutierrez
+Chihuahua
+Saltillo
+Colima
+Durango|victoria de durango
+Guanajuato
+Chilpancingo
+Pachuca
+Guadalajara
+Toluca
+Morelia
+Cuernavaca
+Tepic
+Monterrey
+Oaxaca|oaxaca de juarez
+Puebla
+Queretaro|santiago de queretaro
+Chetumal
+San Luis Potosi
+Culiacan
+Hermosillo
+Villahermosa
+Ciudad Victoria
+Tlaxcala
+Xalapa|jalapa
+Merida
+Zacatecas
+Rio Branco
+Maceio
+Macapa
+Manaus
+Salvador
+Fortaleza
+Vitoria
+Goiania
+Sao Luis
+Cuiaba
+Campo Grande
+Belo Horizonte
+Belem
+Joao Pessoa
+Curitiba
+Recife
+Teresina
+Rio de Janeiro
+Natal
+Porto Alegre
+Porto Velho
+Boa Vista
+Florianopolis
+Sao Paulo
+Aracaju
+Palmas
+La Plata
+San Fernando del Valle de Catamarca|catamarca
+Resistencia
+Rawson
+Cordoba
+Corrientes
+Parana
+Formosa
+San Salvador de Jujuy|jujuy
+Santa Rosa
+La Rioja
+Mendoza
+Posadas
+Neuquen
+Viedma
+Salta
+San Luis
+Rio Gallegos
+Santiago del Estero
+Ushuaia
+San Miguel de Tucuman|tucuman

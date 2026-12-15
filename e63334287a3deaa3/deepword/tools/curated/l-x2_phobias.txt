@@ -44,3 +44,897 @@ Anatidaephobia
 Xanthophobia
 Gephyrophobia
 Turophobia
+
+[add]
+# plural spellings that belong to the singular answer
+Ecclesiaphobia
+Kymophobia
+Fear of the unknown
+Fear of commitment
+Fear of abandonment
+Fear of failure
+Fear of success
+Fear of rejection
+Fear of intimacy
+Fear of death
+Fear of heights
+Fear of spiders
+Fear of snakes
+Fear of the dark
+Fear of flying
+Fear of needles
+Fear of clowns
+Fear of public speaking
+Fear of water
+Fear of dogs
+Fear of germs
+Fear of enclosed spaces
+Fear of open spaces
+Fear of crowds
+Fear of being alone
+Abandonment
+Intimacy
+The unknown
+Uncertainty
+Being trapped
+Suffocation
+Being sick
+Hypodermic needles
+Dentist drills
+Surgeons
+Nurses
+Ambulances
+Blood draws
+Insect stings
+Dog bites
+Snake bites
+Being bitten
+Being stung
+Being chased
+Being hunted
+Being attacked
+Being robbed
+Being cheated on
+Being judged
+Being embarrassed
+Looking stupid
+Going crazy
+Losing control
+Panic attacks
+Having a heart attack
+Dying
+Getting buried
+Coffins
+Funerals
+Skeleton|skeletons
+Blood clots
+Germs on hands
+Shaking hands
+Hugging
+Kissing
+Eye contact
+Talking to people
+Parties
+Weddings
+Speaking up in class
+Answering questions
+Phone calls
+Answering the phone
+Voicemail
+Doctors offices
+Vets
+Barbers
+Clowns at parties
+Mascots
+Costumed characters
+Easter Bunny
+Ventriloquist dummies
+Marionettes
+Porcelain dolls
+Teddy bears
+Garden gnomes
+Scarecrows
+Trains passing
+Subways|the subway
+Buses
+Motorcycles
+Planes
+Helicopters
+Hot air balloons
+Parachuting
+Skydiving
+Bungee jumping
+Diving boards
+Ski lifts
+Cable cars
+Tightropes
+Balconies
+Windows
+High places
+Rooftops
+Crossing the road
+Traffic
+Tunnels underwater
+Bridges over water
+Dams
+Waterfalls
+Whirlpools
+Quicksand
+Icebergs
+Ice
+Frost
+Fog
+Mist
+Hail
+Darkness at night
+Moonlight
+Sunlight
+Bright lights
+Flashing lights
+Shadows
+Reflections
+Masks and costumes
+Fake teeth|dentures
+Contact lenses
+Eye drops
+Glasses
+Tattoos
+Piercings
+Body hair
+Long fingernails
+Hairy spiders
+Tarantulas
+Wolves howling
+Dogs barking
+Cats hissing
+Snakes in the grass
+Jellyfish stings
+Piranhas
+Stingrays
+Killer whales
+Seals
+Starfish
+Shellfish
+Lobsters
+Shrimp
+# (merged into squid)
+Slime
+Sticky things
+Mess
+Clutter
+Disorder
+Asymmetry
+Odd numbers
+Even numbers
+Germs in food
+Raw meat
+Meat
+Eggs
+Milk
+Bananas
+Tomatoes
+Onions
+Garlic
+Fruit
+Sweets
+Chocolate
+Ice cream
+Spicy food
+Hot drinks
+Alcohol
+Drinking
+Smoking
+Drugs
+Overdose
+Gaining weight
+Being fat
+Losing weight
+Mirrors at night
+Reflections in mirrors
+Being forgotten
+Forgetting things
+Memories
+Going home
+Leaving home
+Moving house
+Starting school
+Going back to school
+Growing up
+Responsibility
+Sleeping in the dark
+Bedtime
+Waking up
+Acrophobia
+Aerophobia|aviophobia|aviatophobia
+Trypanophobia
+Trypophobia
+Coulrophobia
+Ophidiophobia
+Cynophobia
+Nyctophobia|achluophobia|scotophobia
+Hemophobia|haemophobia|hematophobia
+Glossophobia
+Thanatophobia
+Mysophobia|germophobia|verminophobia
+Emetophobia
+Thalassophobia
+Monophobia|autophobia|isolophobia|eremophobia
+Astraphobia|brontophobia|keraunophobia|tonitrophobia
+Pyrophobia
+Hydrophobia|aquaphobia
+Entomophobia|insectophobia
+Dentophobia|odontophobia
+Triskaidekaphobia
+Phasmophobia
+Social anxiety
+Spiders
+Mice|fear of mice
+Rats
+Birds
+Bees
+Wasps
+Cats
+Horses
+Fish
+Sharks
+Frogs
+Bats
+Butterflies
+Moths
+Cockroaches
+Worms
+Ants
+Crabs
+Chickens
+Cows
+Ducks
+Snails
+Slugs
+Lizards
+Crocodiles
+Wolves
+Bears
+Animals
+Doctors
+Hospitals
+Pain
+Illness
+Disease
+Cancer
+Choking
+Swallowing
+Eating
+Food
+Vegetables
+Cheese
+Peanut butter
+Buttons
+Mirrors
+Dolls
+Puppets
+Masks
+Balloons
+Beards
+Feet
+Belly buttons
+Hair
+Eyes
+Being touched
+Colours
+Sun
+Moon
+Stars
+Rain
+Snow
+Cold
+Heat
+Wind
+Clouds
+Trees
+Flowers
+Forests
+Mushrooms
+Wine
+Sleep
+Dreams
+Time
+Clocks
+Work
+School
+Books
+Words
+Numbers
+Number 4
+Number 666
+Friday the 13th
+Halloween
+Churches
+Religion
+God
+Demons
+Witches
+Monsters
+Zombies
+Vampires
+Werewolves
+Corpses
+Dead bodies
+Being buried alive
+Graveyards
+Cemeteries
+Enclosed spaces
+Small spaces
+Lifts|elevators
+Depth
+Deep water
+Stairs
+Steps
+Driving
+Cars
+Trains
+Travel
+Roads
+Bullets
+Guns
+Knives
+Sharp objects
+Electricity
+Machines
+Computers
+Technology
+Phones
+Talking on the phone
+Loud noises
+Noise
+Music
+Dancing
+Being laughed at
+Blushing
+Making decisions
+Change
+New things
+Everything
+Fear itself|fear of fear
+Washing
+Bathing
+Chewing gum
+Paper
+Wealth
+Money
+Baldness
+Young people
+Teenagers
+Children
+Babies
+Women
+Men
+Marriage
+Commitment
+Love
+Falling in love
+Failure
+Success
+Being ignored
+Being watched
+Being stared at
+Crowds
+Open spaces
+Leaving the house
+Strangers
+Foreigners
+Kneeling
+Knees
+Chins
+Walking
+Standing
+Falling
+Sitting
+Flutes
+Lightning
+Bridges
+Yellow
+Missing out|fomo
+Being without your phone|no mobile phone
+Getting old|ageing|aging
+Childbirth
+Pregnancy
+Medicine
+Pills
+Injections
+Vaccines
+Surgery
+Dirt
+Contamination
+Vomit
+Sick people
+Getting sick
+Fainting
+Holes in things
+Clusters of holes
+Pumpkins
+Trolls
+Gnomes
+Santa Claus
+Snowmen
+Ghost stories
+Night
+Thunderstorms
+Storms
+Tornadoes
+Hurricanes
+Earthquakes
+Floods
+Volcanoes
+Space
+Outer space
+Aliens
+UFOs
+The end of the world
+Nuclear war
+War
+Robots
+Artificial intelligence
+Exams
+Tests
+Mistakes
+Criticism
+Rejection
+Embarrassment
+Public toilets
+Toilets
+Being late
+Bugs
+Scorpions
+Ticks
+Fleas
+Lice
+Dust
+Mold|mould
+Bacteria
+Viruses
+Feathers
+Fur
+Teeth
+Tongues
+Lips
+Skin
+Wrinkles
+Scars
+Hands
+Fingers
+Toes
+Bones
+# (merged into skeleton)
+Skulls
+Statues
+Mannequins
+Paintings
+Photographs
+Cameras
+Being photographed
+Video calls
+Singing
+Performing
+Stage fright
+Acting
+Speaking
+Reading aloud
+Writing
+Spelling
+Maths|math
+Homework
+Teachers
+Bosses
+Police
+Authority
+Hairdressers
+Haircuts
+Shaving
+Razors
+Scissors
+Blood tests
+Gore
+Wounds
+Accidents
+Car crashes
+Plane crashes
+Shipwrecks
+Boats
+Ships
+Sailing
+Swimming
+Drowning
+Swimming pools
+Lakes
+Rivers
+Waves
+Seaweed
+Sand
+Beaches
+Mud
+Caves
+Tunnels
+Basements
+Attics
+Cupboards
+Closets
+Under the bed
+Rodents
+Reptiles
+Amphibians
+Creepy crawlies
+Centipedes
+Millipedes
+Jellyfish
+Octopus|octopuses
+Whales
+Squid|squids
+Eels
+Seagulls
+Pigeons
+Crows
+Owls
+Geese
+Parrots
+Turkeys
+Pigs
+Goats
+Sheep
+Monkeys
+Gorillas
+Lions
+Tigers
+Dinosaurs
+Dragons
+Spirits
+Evil spirits
+Devil
+Hell
+Sin
+Heaven
+Infinity
+Eternity
+Nothingness
+Silence
+Sleeping alone
+Being alone at night
+Nightmares
+Sleep paralysis
+Insomnia
+Getting lost
+Being kidnapped
+Burglars
+Robbers
+Intruders
+Being followed
+Doorbells
+Telephones ringing
+Sirens
+Fireworks
+Balloons popping
+Fire alarms
+Smoke
+Gas
+Poison
+Being poisoned
+Allergies
+Pollen
+Ladders
+Escalators
+Rollercoasters
+Fairground rides
+Ferris wheels
+Skyscrapers
+Tall buildings
+Glass floors
+Cliffs
+Mountains
+Hills
+Open water
+Deep sea
+Submarines
+Wells
+Holes in the ground
+Pits
+Kites
+Cotton wool
+Styrofoam|polystyrene
+Velvet
+Wool
+Beetles
+Grasshoppers
+Crickets
+Mosquitoes
+Flies
+Ladybirds|ladybugs
+Caterpillars
+Daddy long legs
+Hornets
+Bumblebees
+Acarophobia
+Agrizoophobia
+Agyrophobia
+Albuminurophobia
+Amathophobia
+Amychophobia
+Anginophobia
+Ankylophobia
+Anthropophobia
+Anuptaphobia
+Apeirophobia
+Aphenphosmphobia
+Arachnephobia
+Asthenophobia
+Ataxophobia
+Atelophobia
+Atephobia
+Aurophobia
+Auroraphobia
+Autodysomophobia
+Automysophobia
+Bacillophobia
+Bacteriophobia
+Barophobia
+Belonephobia
+Blennophobia
+Botanophobia
+Bromidrosiphobia
+Bufonophobia
+Cacophobia
+Cainophobia|cainotophobia
+Carcinophobia|cancerophobia
+Cardiophobia
+Carnophobia
+Catagelophobia
+Cathisophobia
+Cenophobia|kenophobia
+Ceraunophobia
+Cherophobia
+Chirophobia
+Cholerophobia
+Cometophobia
+Coprophobia
+Cremnophobia
+Cymophobia
+Cypridophobia
+Defecaloesiophobia
+Dementophobia
+Demophobia|enochlophobia|ochlophobia
+Dermatophobia
+Dextrophobia
+Diabetophobia
+Didaskaleinophobia
+Dikephobia
+Dipsophobia
+Doraphobia
+Dutchphobia
+Dysmorphophobia
+Ecophobia|oikophobia
+Eisoptrophobia
+Eleutherophobia
+Eosophobia
+Epistemophobia
+Ereuthrophobia
+Ergasiophobia
+Euphobia
+Eurotophobia
+Febriphobia|pyrexiophobia
+Felinophobia|elurophobia|gatophobia
+Frigophobia
+Geliophobia
+Genophobia
+Gerontophobia
+Geumaphobia
+Graphophobia
+Gynephobia
+Hadephobia
+Hamartophobia
+Harpaxophobia
+Hedonophobia
+Helminthophobia
+Heresyphobia
+Hierophobia
+Hippopotomonstrosesquipedaliophobia
+Hobophobia
+Homichlophobia
+Hormephobia
+Hydrargyophobia
+Hygrophobia
+Hypengyophobia
+Hypnophobia
+Hypsiphobia
+Ideophobia
+Illyngophobia
+Iophobia
+Kakorrhaphiophobia
+Katagelophobia
+Kleptophobia
+Koinoniphobia
+Kopophobia
+Kosmikophobia
+Lalophobia|laliophobia
+Lepraphobia
+Levophobia
+Ligyrophobia
+Limnophobia
+Lipophobia
+Lockiophobia
+Logizomechanophobia
+Luiphobia
+Lyssophobia
+Macrophobia
+Mageirocophobia
+Maieusiophobia
+Maniaphobia
+Mastigophobia
+Medomalacuphobia
+Megalophobia
+Melissophobia
+Merinthophobia
+Metallophobia
+Meteorophobia
+Methyphobia
+Microphobia
+Mnemophobia
+Molysmophobia|molysomophobia
+Motorphobia
+Myctophobia
+Myrmecophobia
+Mythophobia
+Myxophobia
+Nelophobia
+Neopharmaphobia
+Noctiphobia
+Nostophobia
+Nucleomituphobia
+Obesophobia
+Ochophobia
+Odynophobia
+Olfactophobia
+Ophthalmophobia
+Optophobia
+Osmophobia
+Ostraconophobia
+Ouranophobia|uranophobia
+Pagophobia
+Panophobia|pantophobia
+Papaphobia
+Paralipophobia
+Parasitophobia
+Paraskavedekatriaphobia
+Parthenophobia
+Pathophobia
+Patroiophobia
+Peccatophobia
+Pediculophobia
+Peniaphobia
+Pentheraphobia
+Phalacrophobia
+Phengophobia
+Philemaphobia|philematophobia
+Philosophobia
+Photoaugliaphobia
+Photophobia
+Phronemophobia
+Phthiriophobia
+Placophobia
+Pluviophobia
+Pneumatiphobia
+Pnigophobia|pnigerophobia
+Pocrescophobia
+Politicophobia
+Polyphobia
+Poinephobia
+Porphyrophobia
+Potamophobia
+Potophobia
+Prosophobia
+Psellismophobia
+Psychophobia
+Psychrophobia
+Pteromerhanophobia
+Pteronophobia
+Pupaphobia
+Radiophobia
+Rhabdophobia
+Rhypophobia
+Rhytiphobia
+Rupophobia
+Satanophobia
+Sarmassophobia
+Scabiophobia
+Scatophobia
+Scelerophobia
+Sciophobia|sciaphobia
+Scoleciphobia
+Scotomaphobia
+Scriptophobia
+Sedatephobia
+Seplophobia
+Siderophobia
+Sitophobia|sitiophobia
+Soteriophobia
+Spacephobia
+Spheksophobia
+Staurophobia
+Stygiophobia|stigiophobia
+Suriphobia
+Symbolophobia
+Symmetrophobia
+Syngenesophobia
+Tachophobia
+Taeniophobia
+Tapinophobia
+Taurophobia
+Teleophobia
+Testophobia
+Tetanophobia
+Teutophobia
+Textophobia
+Thaasophobia
+Theatrophobia
+Theologicophobia
+Tocophobia
+Tomophobia
+Topophobia
+Toxiphobia|toxophobia|toxicophobia
+Traumatophobia
+Tremophobia
+Trichinophobia
+Trichopathophobia
+Triskadekaphobia
+Tropophobia
+Tuberculophobia
+Tyrannophobia
+Urophobia
+Vaccinophobia
+Verbophobia
+Vestiphobia
+Vitricophobia
+Xenoglossophobia
+Xerophobia
+Xyrophobia
+Zelophobia
+Zeusophobia
+Zemmiphobia
+Agliophobia
+Anthrophobia
+Antlophobia
+Apotemnophobia
+Arsonphobia
+Asymmetriphobia
+Atomosophobia
+Batonophobia
+Cacomorphobia
+Caligynephobia
+Catapedaphobia
+Cheimaphobia|cheimatophobia
+Chiraptophobia
+Chrometophobia|chrematophobia
+Cleptophobia
+Clinophobia
+Cnidophobia
+Cyclophobia
+Dishabiliophobia
+Domatophobia
+Enetophobia
+Epistaxiophobia
+Gnosiophobia
+Haphophobia
+Hamaxophobia
+Hellenologophobia
+Homilophobia
+Kainolophobia
+Kinetophobia|kinesophobia
+Koniophobia
+Ligophobia
+Mottephobia
+Musicophobia
+Nomatophobia
+Numerophobia
+Nyctohylophobia
+Onomatophobia
+Ophiophobia
+Panthophobia
+Selaphobia
+Thixophobia

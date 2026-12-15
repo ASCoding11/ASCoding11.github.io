@@ -312,6 +312,40 @@ Lumos Duo
 Incendio Tria
 Multicorfors
 Mutatio Skullus
+Snufflifors
+Vermiculus
+Crinus Muto
+Flipendo Duo
+Flipendo Tria
+Glacius Duo
+Glacius Tria
+Incendio Duo
+Verdimillious Duo
+Verdimillious Tria
+Vermillious Duo
+Vermillious Tria
+Herbifors
+Diminuendo
+Priori Incantatem|priori incantatum
+Full Body-Bind Curse|full body bind|body bind curse|body bind
+Hover Charm
+Growth Charm
+Shield Penetration Spell
+Bone-Breaking Curse|bone breaking curse
+Bludgeoning Spell
+Ageing Charm|aging charm
+Age Line
+Muffling Charm
+Basic Cast
+Conjuration Spell
+Altering Spell
+Transformation Spell
+Sardine Hex
+Levicorpus Jinx
+Densaugeo Hex
+Tarantallegra Jinx
+Rictusempra Charm
+Petrifying Spell
 
 [drop]
 

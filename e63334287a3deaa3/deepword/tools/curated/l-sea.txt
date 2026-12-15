@@ -481,6 +481,326 @@ Sea biscuit
 Ochre sea star|ochre star|purple sea star
 Blue starfish|blue sea star|blue linckia
 Sun star|sunstar
+Sand perch
+Sand diver
+Sand flea
+Sand hopper
+Sand goby
+Sand steenbras
+Sand whiting
+Sanddab
+Sargassum fish
+Sargassum crab
+Sargassum shrimp
+Sargassum triggerfish
+Scaly-head sculpin
+Scamp grouper
+Sea dragon
+Sea goldie
+Sea lamprey
+Sea toad
+Sea raven
+Sea devil
+Sea cow
+Sea elephant
+Sea moth
+Sea chub
+Sea feather
+Sea hen
+Sea sapphire
+Sea skater
+Sea plume
+Sea rod
+Sea orange
+Sea fire worm
+Sea mink
+Sea vase
+Sea tulip
+Sea tomato
+Sea strawberry
+Sea gherkin
+Sea comb
+Sea fir
+Shanny
+Sharksucker
+Silverside
+Slender snipe eel
+Spiny dogfish
+Spotted eagle ray
+Swallower
+Salema
+Sand tilefish
+Sargo
+Saupe
+Scabbardfish
+Scat
+Schoolmaster snapper
+Scrawled filefish
+Scrawled cowfish
+Shortfin mako
+Silver hake
+Silver pomfret
+Skilfish
+Slimehead
+Smooth dogfish
+Snake mackerel
+Snipefish
+Snowy grouper
+Solenette
+Southern flounder
+Spanish hogfish
+Spotted moray
+Spotfin butterflyfish
+Spotted drum
+Starry flounder
+Steephead parrotfish
+Stoplight parrotfish
+Surfperch
+Sweeper
+Saddled butterflyfish
+Sailfin tang
+Sailfin blenny
+Scarlet cleaner shrimp
+Scissortail sergeant
+Shortbill spearfish
+Skilletfish
+Slender mola
+Smooth trunkfish
+Snowflake moray
+Southern bluefin tuna
+Spanish flag
+Speckled hind
+Spotted seatrout
+Stout infantfish
+Striped burrfish
+Splendid toadfish
+Spotted boxfish
+Spotted sweetlips
+Spiny starfish
+Slime star
+Saucer jelly
+Stony coral
+Spaghetti worm
+Serpulid worm
+Sundial snail
+Slit shell
+Spider conch
+Sunray venus clam
+Spot prawn
+Soldier crab
+Spanner crab
+Sand bubbler crab
+Shamefaced crab
+Sparkling enope squid
+Star-sucker pygmy octopus
+Stingaree
+Sooty shearwater
+Short-finned pilot whale
+Shore clingfish
+Shrimp goby
+Sixbar wrasse
+Slingjaw wrasse
+Spotted trunkfish
+Squarespot anthias
+Spotted grunt
+Spotted hogfish
+Spotted puffer
+Stars and stripes puffer
+Starry puffer
+Spiny puffer
+Spiny box crab
+Spiny lumpsucker
+Smooth lumpsucker
+Sea grasshopper
+Stalked barnacle
+Sergeant fish
+Silver drummer
+Silver trevally
+Silver sweeper
+Silver seabream
+Silver scabbardfish
+Silver dory
+Sweep
+Striped seabream
+Saddled seabream
+Sand smelt
+Sand sole
+Scaldfish
+Sharpsnout seabream
+Shi drum
+Spotted dragonet
+Spiny spider crab
+Swimming anemone
+Sargassum nudibranch
+Sea clown nudibranch
+Swimming sea cucumber
+Sunburst anemone
+Strawberry anemone
+Sand-rose anemone
+Sun anemone
+Spotted cleaner shrimp
+Skunk cleaner shrimp
+Saron shrimp
+Sponge shrimp
+Spot-tail goby
+Spotted garden eel
+Splendid garden eel
+Slender filefish
+Saddleback butterflyfish
+Spotfin lionfish
+Shortfin lionfish
+Spotted scorpionfish
+Smallscale scorpionfish
+Spiny devilfish
+Stargazer snake eel
+Spotted snake eel
+Sharptail snake eel
+Snowflake eel
+Slender grouper
+Squaretail coral grouper
+Spotted coral grouper
+Speckled sanddab
+Spinyhead croaker
+Southern kingfish
+Spanish sardine
+Scaled sardine
+Spanish grunt
+Smallmouth grunt
+Striped grunt
+Sailor's choice
+Saucereye porgy
+Sheepshead porgy
+Silver porgy
+Southern stargazer
+Sand stargazer
+Spotted soapfish
+Sharpnose puffer
+Spotted burrfish
+Social wrasse
+Spotted goatfish
+Southern puffer
+Silver jenny
+Spotfin mojarra
+Spottail pinfish
+Sand seatrout
+Silver seatrout
+Sloane's viperfish
+Snaggletooth fish
+Stoplight loosejaw
+Sabertooth fish
+Scaly dragonfish
+Silver hatchetfish
+Slender lanternfish
+Spotted lanternfish
+Scaleless black dragonfish
+Smalltooth sand tiger
+Shortspine thornyhead
+Splitnose rockfish
+Starry rockfish
+Silvergray rockfish
+Speckled rockfish
+Squarespot rockfish
+Stripetail rockfish
+Sharpchin rockfish
+Shortbelly rockfish
+Swordspine rockfish
+Staghorn sculpin
+Snubnose sculpin
+Spinynose sculpin
+Sailfin sculpin
+Silverspotted sculpin
+Smoothhead sculpin
+Sea poacher
+Sturgeon poacher
+Snake prickleback
+Shortfin sand eel
+Spotted wolffish
+Slender sole
+Sand flounder
+Spotted turbot
+Starry ray
+Spotted spiny dogfish
+Sharpnose skate
+Smooth stingray
+Spine-bellied sea snake
+Stokes's sea snake
+Spotted sea snake
+Shark Bay sea snake
+Steller's eider
+Surf scoter
+Sea duck
+Scoter
+Skua
+Storm petrel
+Shag
+Snares penguin
+Southern king crab
+Spiny king crab
+Scarlet king crab
+Sentinel crab
+Sand fiddler crab
+Spotted porcelain crab
+Smooth porcelain crab
+Sea cockroach
+Sea centipede
+Spanish lobster
+Stomatopod
+Spearing mantis shrimp
+Smasher mantis shrimp
+Sand shrimp
+Southern pink shrimp
+Spot shrimp
+Sidestripe shrimp
+Sea firefly
+Salmon louse
+Stalked jellyfish
+Spotted lagoon jelly
+Sea blubber
+Star polyp
+Sea mushroom
+Spaghetti coral
+Sea whip coral
+Spiral wire coral
+Stinker sponge
+Sulfur sponge
+Stovepipe sponge
+Strawberry vase sponge
+Sea pork
+Sea liver
+Star tunicate
+Sea peach
+Sea anemone shrimp
+Shingle urchin
+Short-spined urchin
+Spiny sea star
+Sunflower star
+Slender sea star
+Short-spined sea star
+Stalked crinoid
+Sea worm
+Sabellid worm
+Sand mason worm
+Sea clam
+Spoon clam
+Smooth venus clam
+Striped venus clam
+Spiny oyster
+Saddle oyster
+Sydney rock oyster
+Sea mussel
+Scotch bonnet
+Sundial shell
+Sunburst star shell
+Star shell
+Spirula|Ram's horn squid
+Spotted octopus
+Sand octopus
+Southern keeled octopus
+Star squid
+Sepiolid
+Stubby squid
+Spot croaker
+Squat anemone shrimp
 
 [drop]
 # Not names of sea creatures: a stray translation, two words nobody uses, and a misspelt group name.

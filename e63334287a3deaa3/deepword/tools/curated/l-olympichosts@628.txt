@@ -35,3 +35,16 @@ chamonix
 st moritz
 garmisch partenkirchen
 palisades tahoe
+
+[add]
+# Towns that held events of a Winter Games alongside the host city.
+Whistler
+Zhangjiakou
+Yanqing
+Gangneung
+Sestriere
+Bormio
+Livigno
+Predazzo
+Anterselva
+Park City

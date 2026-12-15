@@ -44,3 +44,709 @@ Red Queen hypothesis
 Noether's theorem
 Bergmann's rule
 Olbers' paradox
+
+[add]
+Schrodinger equation|schroedinger equation
+Wave equation
+Heat equation
+Laplace equation
+Poisson equation
+Klein Gordon equation
+Yang Mills theory
+Higgs mechanism
+Kaluza Klein theory
+Supersymmetry
+Superstring theory
+Holographic principle
+AdS CFT correspondence
+Anthropic principle
+Copernican principle
+Cosmological principle
+Mach principle|machs principle
+Principle of least action
+Hamiltons principle
+Lagrangian mechanics
+Hamiltonian mechanics
+Newtonian mechanics
+Classical mechanics
+Statistical mechanics
+Electromagnetism
+Theory of electromagnetism
+Arrhenius equation
+Arrhenius theory
+Bronsted Lowry theory
+Lewis theory
+Nernst equation
+Henderson Hasselbalch equation
+Gibbs free energy equation
+Gibbs Helmholtz equation
+Clausius Clapeyron equation
+Van der Waals equation
+Rydberg formula
+Balmer series
+Bohr theory
+Quantum tunnelling|quantum tunneling
+Quantum entanglement
+Bells theorem|bell's theorem
+EPR paradox
+Twin paradox
+Grandfather paradox
+Time dilation
+Length contraction
+Lorentz force law
+Biot Savart law
+Gauss law for magnetism
+Faradays laws of electrolysis
+Ohm law
+Kirchhoffs current law
+Kirchhoffs voltage law
+Watts law
+Joules first law
+Curie law
+Curie Weiss law
+Wiedemann Franz law
+Dulong Petit law
+Debye model
+Einstein solid
+BCS theory
+Meissner effect
+Hall effect
+Quantum Hall effect
+Zeeman effect
+Stark effect
+Compton effect|compton scattering
+Raman effect
+Cherenkov radiation
+Tyndall effect
+Rayleigh scattering
+Mie scattering
+Brownian motion
+Casimir effect
+Mpemba effect
+Leidenfrost effect
+Venturi effect
+Magnus effect
+Continuity equation
+Darcys law
+Poiseuilles law|hagen poiseuille equation
+Torricellis law
+Archimedes law
+Hydrostatic equation
+Buoyancy principle
+Law of the lever
+Law of moments
+Principle of moments
+Hookes law of elasticity
+Keplers first law
+Keplers second law
+Keplers third law
+Galileos law of falling bodies
+Law of falling bodies
+Equations of motion|suvat equations
+Kinematic equations
+Work energy theorem
+Impulse momentum theorem
+Conservation of linear momentum
+Parallel axis theorem
+Virial theorem
+Tsiolkovsky rocket equation|rocket equation
+Friedmann equations
+Oscillating universe
+Nebular hypothesis
+Giant impact hypothesis
+Snowball Earth
+Rare Earth hypothesis
+Panspermia
+Abiogenesis
+Primordial soup
+RNA world hypothesis
+Miller Urey experiment
+Cell theory of life
+Theory of natural selection
+Modern synthesis
+Law of dominance
+Chromosome theory of inheritance
+One gene one enzyme hypothesis
+Selfish gene theory
+Neutral theory of molecular evolution
+Out of Africa theory
+Island biogeography
+Allee effect
+Copes rule
+Dollos law
+Haeckels recapitulation theory|recapitulation theory
+Biogenetic law
+Hamiltons rule
+Lotka Volterra equations
+Logistic growth model
+Michaelis Menten equation
+Lock and key model
+Induced fit model
+Fluid mosaic model
+Chemiosmotic theory
+Frank Starling law
+Weber Fechner law
+Hebbian theory
+Fitts law
+Hicks law
+Yerkes Dodson law
+Ten percent rule
+Bergmann rule
+Glogers rule
+Rensch rule
+Theory of plate tectonics
+Seafloor spreading
+Law of original horizontality
+Law of cross cutting relationships
+Principle of faunal succession
+Stenos laws
+Walthers law
+Gutenberg Richter law
+Buys Ballot law
+Clausius statement
+Kelvin statement
+Boltzmann equation
+Boltzmann entropy formula
+Maxwell Boltzmann distribution
+Bose Einstein statistics
+Fermi Dirac statistics
+Bose Einstein condensate
+Equipartition theorem
+Fluctuation dissipation theorem
+Onsager relations
+Ergodic hypothesis
+Third law of motion
+Law of action and reaction
+Law of acceleration
+Law of conservation of matter
+Lavoisiers law
+Prousts law
+Law of reciprocal proportions
+Gay Lussacs law of combining volumes
+Daltons atomic theory
+Amagats law
+Combined gas law
+Graham law of effusion
+Nernst heat theorem
+Hess law of heat summation
+Kirchhoffs law of thermal radiation
+Rayleigh Jeans law
+Ultraviolet catastrophe
+Plancks quantum hypothesis
+Einstein photoelectric equation
+De Broglie wavelength
+Heisenberg uncertainty
+Schrodingers wave equation
+Born rule
+Pauli principle
+Hunds rules
+Madelung rule
+Slaters rules
+Fajans rules
+Zaitsevs rule|saytzeff rule
+Huckels rule
+Woodward Hoffmann rules
+Hammond postulate
+Le Chatelier principle
+Law of mass action
+Rate law
+Collision theory of reactions
+Transition state theory
+Debye Huckel theory
+Crystal field theory
+Ligand field theory
+Hard soft acid base theory
+Mosleys law
+Mendeleevs periodic law
+Octet theory
+Atomic model
+Quantum mechanical model
+Electron cloud model
+Dalton model
+Thomson model
+Nuclear model
+Liquid drop model
+Shell model
+Quark model
+Eightfold way
+Higgs boson theory
+CPT symmetry
+Noether theorem
+Goldstone theorem
+Spin statistics theorem
+Optical theorem
+Fermi golden rule|fermis golden rule
+Path integral formulation
+Hawking Bekenstein formula|bekenstein hawking entropy
+Black hole information paradox
+Penrose singularity theorem
+Cosmic censorship hypothesis
+Schwarzschild solution
+Kerr metric
+Eddington limit
+Tolman Oppenheimer Volkoff limit
+Jeans instability
+Stellar nucleosynthesis
+Big Bang nucleosynthesis
+Titius Bode rule
+Newtons law of gravitation
+Snells law of refraction
+Malus law
+Brewsters law
+Fresnel equations
+Lambert cosine law
+Inverse square law of light
+Beer law
+Lamberts law
+Kirchhoffs laws of spectroscopy
+Stefans law
+Doppler shift
+Huygens Fresnel principle
+Youngs double slit experiment|double slit experiment
+Superposition principle
+Bragg equation
+Abbe diffraction limit
+Rayleigh criterion
+Shannon Hartley theorem
+Nyquist theorem|nyquist shannon sampling theorem
+Landauer principle
+Maxwells demon
+Laplaces demon
+Second law of motion
+Law of conservation of charge
+Coulomb law
+Gauss law
+Ampere circuital law
+Maxwell Faraday equation
+Lenz law
+Fleming left hand rule|flemings left hand rule
+Fleming right hand rule|flemings right hand rule
+Right hand rule
+Corkscrew rule
+Kirchhoff circuit laws
+Thevenins theorem
+Nortons theorem
+Superposition theorem
+Maximum power transfer theorem
+Shockley diode equation
+Ebers Moll model
+Metcalfes law
+Koomeys law
+Amdahls law
+Gustafsons law
+Wirths law
+Mooers law
+Conways law
+Brooks law
+Linus law
+Kryders law
+Edholms law
+Bells law
+Goodharts law
+Campbells law
+Hanlons razor
+Law of averages
+Simpsons paradox
+Zenos paradox
+Russells paradox
+Banach Tarski paradox
+Godels incompleteness theorem
+Halting problem
+Church Turing thesis
+P versus NP
+Riemann hypothesis
+Goldbach conjecture
+Poincare conjecture
+Four color theorem
+Fundamental theorem of calculus
+Fundamental theorem of algebra
+Fundamental theorem of arithmetic
+Prime number theorem
+Taylors theorem
+Stokes theorem
+Divergence theorem
+Greens theorem
+Mean value theorem
+Intermediate value theorem
+Binomial theorem
+Euler formula|eulers formula
+Quadratic formula
+Thales theorem
+Law of sines
+Law of cosines
+Herons formula
+Chaos theory butterfly effect|butterfly effect
+Catastrophe theory
+Complexity theory
+Systems theory
+Network theory
+Graph theory
+Knot theory
+Category theory
+Relativity of simultaneity
+Galilean relativity
+Principle of relativity
+Equivalence of mass and energy
+Frame dragging
+Gravitational lensing
+Gravitational redshift
+Perihelion precession of Mercury
+Olbers paradox of the night sky
+Anthropic coincidence
+Fine tuning
+Simulation hypothesis
+Boltzmann brain
+Quantum decoherence
+Quantum superposition
+Quantum Zeno effect
+Pilot wave theory|de broglie bohm theory
+Hidden variable theory
+Objective collapse theory
+Quantum gravity
+Twistor theory
+Causal dynamical triangulation
+Emergent gravity
+Modified Newtonian dynamics|mond
+Brans Dicke theory
+Steady state model
+Tired light
+Plasma cosmology
+Ekpyrotic universe
+Bubble universe
+Cyclic model
+Conformal cyclic cosmology
+Hollow Earth theory
+Flat Earth
+Expanding Earth theory
+Lysenkoism
+Vitalism
+Preformationism
+Four elements theory|classical elements
+Emission theory
+Corpuscular theory of light
+Wave theory of light
+Electromagnetic theory of light
+Atomism
+Ptolemaic system
+Copernican system|copernican model
+Tychonic system
+Vortex theory
+Cold fusion
+Weber law
+Stevens power law
+Ricco law
+Bloch law
+Emmert law
+Bunsen Roscoe law
+Grotthuss Draper law
+Stark Einstein law
+Kasha rule
+Franck Condon principle
+Selection rules
+Lande g factor
+Moseley law
+Geiger Nuttall law
+Radioactive decay law
+Semi empirical mass formula
+Yukawa potential
+Electroweak unification
+Grand unification
+Quantum loop gravity
+Big Bounce
+Many worlds theory
+Great Filter
+Dunning Kruger effect
+Placebo effect
+Nocebo effect
+Hawthorne effect
+Pygmalion effect
+Mere exposure effect
+Bystander effect
+Halo effect
+Flynn effect
+Stroop effect
+Baader Meinhof phenomenon
+Cognitive dissonance
+Maslows hierarchy of needs
+Pavlovian conditioning|classical conditioning
+Operant conditioning
+Theory of mind
+Attachment theory
+Piagets theory
+Multiple intelligences
+Social learning theory
+Broken windows theory
+Six degrees of separation
+Tragedy of the commons
+Nash equilibrium
+Prisoners dilemma
+Law of supply and demand
+Law of diminishing returns
+Greshams law
+Says law
+Okuns law
+Phillips curve
+Wagners law
+Engels law
+Keynesian economics
+Comparative advantage
+Invisible hand
+Malthusian theory
+Demographic transition
+Matthew effect
+Lindy effect
+Streisand effect
+Cobra effect
+Jevons paradox
+Braess paradox
+Fermi problem
+Kelvin Helmholtz instability
+Rayleigh Taylor instability
+Coandă effect|coanda effect
+Ekman transport
+Ekman spiral
+Bjerknes theory
+Polar front theory
+Rossby waves
+Geostrophic wind
+Ozone depletion theory
+Global warming
+Climate change theory
+Ice albedo feedback
+Svante Arrhenius greenhouse law
+Clausius inequality
+Joule Thomson effect
+Seebeck effect
+Peltier effect
+Thomson effect
+Piezoelectric effect
+Pyroelectric effect
+Photovoltaic effect
+Magnetocaloric effect
+Barkhausen effect
+Josephson effect
+Aharonov Bohm effect
+Unruh effect
+Sachs Wolfe effect
+Sunyaev Zeldovich effect
+Shapiro delay
+Purcell effect
+Mossbauer effect
+Auger effect
+Kondo effect
+Faraday effect
+Kerr effect
+Pockels effect
+Pinch effect
+Skin effect
+Edge effect
+Founder effect
+Bottleneck effect
+Baldwin effect
+Westermarck effect
+Bruce effect
+Red King hypothesis
+Handicap principle
+Fisherian runaway
+Optimal foraging theory
+Marginal value theorem
+Intermediate disturbance hypothesis
+Keystone species concept
+Trophic cascade
+Photosynthesis equation
+Respiration equation
+Chargaffs rules
+Operon model
+Clonal selection theory
+Hayflick limit
+Free radical theory of aging
+Disposable soma theory
+Hygiene hypothesis
+Thrifty gene hypothesis
+Cell doctrine
+Neuron doctrine
+All or none law
+Bells law of spinal roots|bell magendie law
+Starlings law of the heart
+Laplaces law
+Poiseuille law
+Boyle Mariotte law
+Ficks first law
+Ficks second law
+Grahams law of diffusion
+Le Chateliers law
+Henrys gas law
+Raoult law
+Colligative properties
+Hesss law of constant heat summation
+Aufbau rule
+Octet rule chemistry
+Duet rule
+18 electron rule
+VSEPR
+Markovnikov rule
+Anti Markovnikov rule
+Hofmann rule
+Bredts rule
+Cahn Ingold Prelog rules
+Baldwins rules
+Bents rule
+Walden inversion
+Curtin Hammett principle
+Hammett equation
+Eyring equation
+Stokes Einstein equation
+Einstein relation
+Nernst Planck equation
+Goldman equation
+Hodgkin Huxley model
+Butler Volmer equation
+Tafel equation
+Ostwald dilution law
+Ostwald ripening
+Ostwald step rule
+Gibbs phase rule
+Lever rule
+Trouton rule
+Pictet Trouton rule
+Kopps law
+Dulong Petit rule
+Neumann Kopp law
+Hume Rothery rules
+Vegards law
+Sieverts law
+Freundlich equation
+Langmuir isotherm
+BET theory
+Kelvin equation
+Young Laplace equation
+Young equation
+Jurins law
+Washburn equation
+Stokes Einstein Debye equation
+Mark Houwink equation
+Flory Huggins theory
+Arrhenius law
+Q10 rule
+Kleibers law
+Allometry
+Square cube law
+Haldanes rule
+Bateson Dobzhansky Muller model
+Weismann barrier
+Lamarckian inheritance
+Pangenesis
+Blending inheritance
+Orthogenesis
+Saltationism
+Mutationism
+Gradualism
+Phyletic gradualism
+Coevolution
+Convergent evolution
+Divergent evolution
+Adaptive radiation
+Kin selection theory
+Group selection
+Multilevel selection
+Inclusive fitness
+Reciprocal altruism
+Evolutionarily stable strategy
+Red queen effect
+Spandrels
+Exaptation
+Serial endosymbiosis theory
+Hydrothermal vent hypothesis
+Iron sulfur world
+Clay hypothesis
+Lipid world
+Gaia theory
+Daisyworld
+Medea hypothesis
+Milankovitch theory
+Younger Dryas impact hypothesis
+Alvarez hypothesis|asteroid impact theory
+Deccan Traps theory
+Overkill hypothesis
+Aquatic ape hypothesis
+Savanna hypothesis
+Multiregional hypothesis
+Stoned ape theory
+Recent African origin
+Clovis first
+Indo European hypothesis
+Kurgan hypothesis
+Anatolian hypothesis
+Sapir Whorf hypothesis
+Universal grammar
+Grimms law
+Verners law
+Zipf law of abbreviation
+Menzeraths law
+Heaps law
+Lotkas law
+Bradfords law
+Prices law
+Murphys second law
+Sods law
+Finagles law
+Parkinsons second law
+Wolffs law
+Davis law
+Bowditchs law
+Hering Breuer reflex
+Ferguson reflex
+Marey law
+Weber Fechner
+Emmerts law
+Korte laws
+Gestalt laws
+Law of Pragnanz
+Law of closure
+Law of proximity
+Law of effect
+Law of exercise
+Jost law
+Ebbinghaus forgetting curve|forgetting curve
+Serial position effect
+Primacy effect
+Recency effect
+Zeigarnik effect
+Spacing effect
+Testing effect
+Millers law|magical number seven
+Sturgeon law
+Sayres law
+Shirky principle
+Cunninghams law
+Poes law
+Skitts law
+Muphrys law
+Wadler law
+Postels law
+Zawinskis law
+Greenspuns tenth rule
+Eroom law
+Gall law
+Kranzbergs laws
+Lehmans laws
+Reeds law
+Sarnoffs law
+Rocks law
+Haitz law
+Nielsens law
+Swansons law
+Wrights law
+Diffusion of innovations
+Gompertz law
+Power law
+Bayes rule
+Brownian motion theory
+Black Scholes equation|black scholes model
+Efficient market hypothesis
+Kelly criterion
+Arrows impossibility theorem
+Mays theorem
+Duvergers law
+Iron law of oligarchy
+Law of unintended consequences

@@ -38,3 +38,366 @@ Produnova
 Planche
 Biles
 Kip
+
+[add]
+# Events, apparatus routines, basic and named skills (most named after the gymnast who first did them)
+Asymmetric bars
+Rope
+Ball
+Artistic gymnastics
+Acrobatic gymnastics
+Aerobic gymnastics
+Trampoline gymnastics
+Double mini trampoline|double mini
+Synchronized trampoline|synchronised trampoline
+Power tumbling
+Team final
+Individual all-around|individual all around
+Event final
+Valdez
+Aerial walkover
+Side aerial
+Front aerial
+Aerial cartwheel
+One-handed cartwheel|one handed cartwheel
+Back extension roll
+Dive roll
+Press handstand
+Straddle press
+L-sit|l sit
+V-sit|v sit
+Manna
+Flair
+Thomas flair
+Scissors
+Circles
+Pommel circles
+Double leg circle
+Spindle
+Kehre
+Wende
+Russian wende
+Moore
+Czechkehre
+Maltese cross|maltese
+Swallow
+Inverted cross
+Back lever
+Front lever
+Muscle-up|muscle up
+Giant swing
+Glide kip
+Cast
+Cast handstand
+Clear hip circle
+Free hip circle|free hip
+Back hip circle
+Stalder
+Toe-on|toe on
+Toe shoot
+Shaposhnikova
+Pak salto
+Tkatchev
+Jaeger
+Gienger
+Deltchev
+Kovacs
+Kolman
+Cassina
+Markelov
+Yamawaki
+Pegan
+Def
+Hindorff
+Ricna
+Comaneci salto|comaneci
+Korbut flip|korbut
+Mustafina
+Nabieva
+Chusovitina
+Cheng
+Rudi
+Randi
+Podkopayeva
+Patterson
+Silivas
+Mukhina
+Moors
+Dos Santos
+Liukin
+Ray
+Van Leeuwen
+Maloney
+Seitz
+Ono
+Baitova
+Lopez
+Kasamatsu
+Shewfelt
+Ri Se Gwang
+Dragulescu
+Yeo
+Roche
+Lou Yun
+Akopian
+Li Xiaopeng
+Healy
+Endo
+Diamidov
+Tippelt
+Belle
+Magyar
+Sivado
+Busnari
+Takemoto
+Weiler
+Gaylord
+Zonderland
+Hecht
+Flyaway
+Double layout
+Double double
+Triple double
+Triple back
+Double twisting double back
+Full-in|full in
+Half-out|half out
+Full-out|full out
+Double full
+Triple full
+Double twist
+Half twist
+Arabian
+Punch front
+Round-off back handspring|round off back handspring
+Whip back|whip
+Layout step-out|layout step out
+Standing back tuck
+Gainer
+Onodi
+Barani
+Rudolph
+Randolph
+Adolph
+Ball out
+Cody
+Triffis
+Miller
+Fliffis
+Back drop
+Seat drop
+Front drop
+Swivel hips
+Switch leap
+Switch ring
+Ring leap
+Wolf jump
+Wolf turn
+Sheep jump
+Stag leap
+Cat leap
+Tuck jump
+Straight jump
+Pike jump
+Straddle jump
+Split jump
+Illusion turn
+Full turn
+Double turn
+Y-turn|y turn
+Penche
+Needle scale
+Front scale
+Side scale
+Chasse
+Sissone
+Jete
+Tour jete
+Assemble
+Arch jump
+Ring jump
+Front tuck through
+Back pike
+Front pike
+Front layout
+Piked double back
+Tucked double back
+Double pike
+Double tuck
+Handspring vault
+Handspring front
+Round-off entry
+Cheng vault
+Mustafina vault
+Rudi vault
+Lopez vault
+Yurchenko double twist
+Yurchenko full
+Tsukahara layout
+Kasamatsu vault
+Dragulescu vault
+Roche vault
+Ri Se Gwang vault
+Squat on
+Straddle on
+Squat vault
+Straddle vault
+Front support
+Back support
+Handstand pirouette
+Blind change
+Stutz
+Healy pirouette
+Peach basket
+Moy
+Bhavsar
+Salto backward
+Salto forward
+Bounder|round off rebound
+Back extension
+Hollow body|hollow hold
+Arch hold
+Bridge kickover|kickover
+Back kickover
+Front limber|limber
+Back limber
+Tick tock
+Needle kick
+Chest stand
+Elbow stand
+Forearm stand
+Tripod
+Frog stand
+Pancake
+Middle split
+Oversplit
+Side splits
+Straddle split
+Box split
+Tinsica
+Aerial round-off
+Barrel roll
+Dive cartwheel
+Back flip half
+Butterfly twist
+Butterfly kick
+Corkscrew
+Kip up
+Hollowback
+Planche push-up|planche push up
+Handstand walk
+Handstand push-up|handstand push up
+Swing
+Kip cast
+Underswing
+Front giant
+Back giant
+Inverted giant|eagle giant
+Endo circle
+Adler
+Stoop
+Release move|release
+Flight element
+Stuck landing
+Split leap full
+Johnson leap|johnson
+Gogean
+Memmel
+Garrison
+Shushunova
+Patterson dismount
+Arabian double front
+Double Arabian
+Triple twisting Yurchenko|triple twisting yurchenko
+Nabieva release
+Mo salto
+Bretschneider
+Miyachi
+Rope climb
+Ribbon dance
+Hoop toss
+Ball roll
+Club toss
+Body wave
+Balance
+Pivot
+Fouette
+Dynamic element with rotation|der
+Mill
+Rhythmic step
+Pyramid
+Basket toss
+Balance element
+Tempo element
+Press mount
+Wolf mount
+Squat mount
+Beam dismount
+Bar dismount
+Ring dismount
+Back flip dismount
+Pommel dismount
+Front somersault
+Back somersault
+Twisting somersault
+Aerial twist
+Full twisting layout|full twisting back
+Back full
+Front full
+Back layout full
+Pike open
+Kaboom
+Pull over|pullover
+Skin the cat
+Hip circle
+Mill circle
+Sole circle
+Seat circle
+Kip to handstand
+Long hang kip
+Back uprise
+Front uprise
+Peach
+Dip
+Support swing
+Straddle cut
+Basket swing
+Shoot to handstand
+Felge
+Giant circle
+Dislocate
+Inlocate
+Azarian
+Jonasson
+Guczoghy
+Nakayama
+Li Ning
+Honma
+O'Neill|oneill
+Balandin
+Tsukahara giant
+Stretched salto
+Nemov
+Zou Kai
+Tong Fei
+Liukin dismount
+Jaeger salto
+Gienger salto
+Hecht jump
+Leg lift
+Pike up
+Tuck up
+Dead hang
+Straight arm press
+Planche hold
+Iron cross hold
+Victorian
+Hollowback press
+Arabesque penche
+Attitude
+Passe
+Releve
+Plie
+Chainé turns|chaine turns
+Turn
+Jump

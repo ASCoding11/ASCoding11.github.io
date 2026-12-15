@@ -185,6 +185,189 @@ Omega|omega infinity|little omega|first infinite ordinal
 Sagan's number|sagan number|billions and billions|sagan
 Googolgong|googol gong
 Asankhyeya|asamkhyeya|asogi
+tretrigintillion
+quattuortrigintillion
+quintrigintillion
+sextrigintillion
+septentrigintillion
+octotrigintillion
+novemtrigintillion
+unquadragintillion
+duoquadragintillion
+trequadragintillion
+quattuorquadragintillion
+quinquadragintillion
+sexquadragintillion
+septenquadragintillion
+octoquadragintillion
+novemquadragintillion
+unquinquagintillion
+duoquinquagintillion
+trequinquagintillion
+quattuorquinquagintillion
+quinquinquagintillion
+sexquinquagintillion
+septenquinquagintillion
+octoquinquagintillion
+novemquinquagintillion
+unsexagintillion
+duosexagintillion
+tresexagintillion
+quattuorsexagintillion
+quinsexagintillion
+sexsexagintillion
+septensexagintillion
+octosexagintillion
+novemsexagintillion
+unseptuagintillion
+duoseptuagintillion
+treseptuagintillion
+quattuorseptuagintillion
+quinseptuagintillion
+sexseptuagintillion
+septenseptuagintillion
+octoseptuagintillion
+novemseptuagintillion
+unoctogintillion
+duooctogintillion
+treoctogintillion
+quattuoroctogintillion
+quinoctogintillion
+sexoctogintillion
+septenoctogintillion
+octooctogintillion
+novemoctogintillion
+unnonagintillion
+duononagintillion
+trenonagintillion
+quattuornonagintillion
+quinnonagintillion
+sexnonagintillion
+septennonagintillion
+octononagintillion
+novemnonagintillion
+uncentillion
+duocentillion
+trecentillion
+quattuorcentillion
+quincentillion
+sexcentillion
+septencentillion
+octocentillion
+novemcentillion
+decicentillion
+viginticentillion
+ducentillion
+quadringentillion
+quingentillion
+sescentillion
+septingentillion
+octingentillion
+nongentillion
+milliillion
+micrillion
+nanillion
+picillion
+Myriad
+Lakh
+Ten lakh
+Nil
+Jaladhi
+Antya
+Madhya
+Parardha
+Jing
+Kei
+Gogasha
+Nayuta
+Fukashigi
+Muryotaisu
+Eok
+Gyeong
+Gazillion|gajillion
+Jillion
+Bazillion
+Godzillion
+Kabillion
+Giga
+Tera
+Peta
+Exa
+Zetta
+Yotta
+Ronna
+Quetta
+Gigabyte
+Terabyte
+Petabyte
+Exabyte
+Zettabyte
+Yottabyte
+Googolplexplexplex
+Googolplexianite
+Giggol
+Gargoogol
+Grangol
+Googolthrex
+Greagol
+Gigangol
+Boogol
+Megafuga
+Megafugafour
+Fzhundred
+Tritri
+Tetratri
+Tridecal
+Golapulus
+Meameamealokkapoowa oompa
+Bentley number
+Ackermann number
+Megistron
+Ultimate googolplex
+Absolute infinity
+Aleph two
+Epsilon nought
+Omega one
+Transfinite
+Trillions
+Billions
+Millions
+Long thousand
+Myriamyriad
+Megaton
+Gigaton
+Dirac large number
+Billion billion
+Trillion trillion
+Million million
+Hundred thousand million
+Sextilliard
+Septilliard
+Octilliard
+Nonilliard
+Decilliard
+Thousand thousand
+Million billion
+Ten crore
+Hundred crore
+Thousand crore
+Lakh lakh
+Crore crore
+Mahashankh
+Mahapadma
+Shankha
+Ananta
+Asankhya
+Ayuta
+Niyuta
+Prayuta
+Arbuda
+Nyarbuda
+Samudra
+Kharva
+Nikharva
+Ten to the hundredth
+Million trillion
 
 [drop]
 

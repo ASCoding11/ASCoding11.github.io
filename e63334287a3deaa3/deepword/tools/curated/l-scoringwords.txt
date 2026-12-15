@@ -210,6 +210,7 @@ behind
 # None: every hand-written answer of weight 3 to 5 is on the said list.
 
 [add]
+# plural spellings that belong to the singular answer
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 #
@@ -253,7 +254,7 @@ tiebreak|super tiebreak
 break point|breaking serve|break of serve|service break
 wicket|taking a wicket|five wicket haul|fifer|bowled|caught|lbw|stumped|run out|caught behind|hit wicket
 century|double century|double hundred|century break
-six|six runs|hit for six|hitting a six
+six|hit for six|hitting a six
 four|four runs|hitting a four
 drop goal|drop kick|dropped goal
 pin|pinned|fall|a pin
@@ -391,6 +392,817 @@ By a nose|win by a nose|by a head|by a neck|by a length|by a hair
 Clear round
 Catch|catching the ball|a catch
 Closest to the jack|closest to the pallino|closest ball
+Penalty corner
+Penalty stroke
+Short corner
+Drag flick
+Deflection
+Rebound goal
+Goaltending
+Basket interference
+Two run homer|two run home run
+Three run homer|three run home run
+Solo home run|solo homer
+Grand salami
+Bases loaded walk
+Steal of home|stealing home
+Shutout win
+Save in baseball
+Wild pitch run
+Bloop single
+Ground rule double
+Defensive touchdown
+Kickoff return
+Two point play
+Pick two
+Single in football|rouge point
+Quarterback sneak
+Trick play
+Flea flicker
+Statue of liberty play
+Fair catch kick
+Field goal in overtime
+Golden point
+Penalty goal in rugby|rugby penalty goal
+Pushover try
+Converted try
+Five pointer
+Seven pointer
+Point in gaelic football|gaelic point
+Over the bar
+Under the bar
+Free in hurling
+Sixty five|65
+Forty five|45 metre free
+Six points goal|six pointer
+Super goal
+Banana kick
+Snap shot
+Set shot
+Torpedo punt
+Drop punt
+Bicycle kick goal
+Diving header
+Volley goal
+Half volley
+Lob goal
+Toe poke
+Tap in goal
+Rabona
+Trivela
+Long range goal
+Solo goal
+Indirect free kick
+Corner goal
+Olimpico goal
+Hat-trick of assists
+Perfect hat trick
+Gordie Howe hat trick
+Shootout goal
+Power play
+Backhand shot
+Deke
+Lacrosse goal
+Behind the back shot
+Twister
+Goal in water polo
+Skip shot
+Lob shot
+Penalty throw
+Five meter penalty
+Service winner
+Winner shot
+Forehand winner
+Backhand winner
+Inside out forehand
+Down the line
+Cross court
+Dropshot
+Tweener|between the legs shot
+Golden set
+Breadstick set
+Hold serve|holding serve
+Deciding point
+Block point
+Roof
+Tool
+Spike point
+Ace in volleyball
+Overpass kill
+Joust
+Badminton smash
+Net kill
+Smash winner
+Golden point badminton
+Table tennis serve ace|ping pong ace
+Edge ball|edge
+Loop
+Counter hit
+Chop
+Flick
+Fast serve
+Banana flick
+Squash nick|nick
+Boast
+Kill drive
+Volley drop
+Stroke
+Pelota point
+Strike in bowling
+Double in bowling
+Four bagger strike
+Hambone strike
+Six pack
+Wild turkey
+Seven ten split|7 10 split
+Clean game
+Pinfall win
+Hole in one in golf|ace in golf
+Triple eagle
+Stableford points|stableford
+Skins
+Match play win
+Up and down save
+Sand save
+Holed bunker shot
+Holed out from the fairway
+Long putt
+Birdie putt
+Eagle putt
+Hole out from the bunker
+Playoff win
+Below par|under par
+Score under par
+Bullseye in archery|archery bullseye
+Inner ten|x ring|x
+Gold ring
+Ten ring
+Headshot
+Kill streak|killstreak
+Killing spree
+Multi kill|multikill
+Double kill
+Triple kill
+Quadra kill
+Penta kill|pentakill
+Ace in esports|team wipe|wipe
+Clutch round
+Flawless round
+Defuse|bomb defuse
+Plant|bomb plant
+Capture point|capturing the point
+Payload push
+Last hit
+First blood
+Tower kill|destroying a tower
+Nexus|destroying the nexus
+Ancient|destroying the ancient
+Baron steal
+Dragon steal
+Boss kill
+World first
+Coins
+Stars
+Level complete|level cleared
+Stage clear
+Game over win|you win
+Fatality
+Brutality
+Animality
+Babality
+Perfect KO|perfect knockout
+Ring out win
+Combo breaker
+Ultra combo
+Super move
+Finisher
+Final smash
+Stock win
+Spike in smash bros
+Checkmate in one
+Promotion|pawn promotion
+Queening
+En passant
+Fork
+Discovered check
+Double check
+Perpetual check
+Flag|flagging
+Timeout win
+King me|kinging
+Double jump
+Triple jump in checkers
+Crowning
+Capture
+Gammon
+Backgammon
+Bear off|bearing off
+Uno|saying uno
+Shooting the moon
+Slam in bridge|grand slam bridge
+Small slam
+Contract made
+Overtrick
+Rubber
+Book
+Set in spades|setting them
+Nil bid
+Euchre|euchred
+March in euchre
+Loner
+Fifteen two
+His nobs|nobs
+His heels|nibs
+Skunk
+Double skunk
+Pegging out
+Knock
+Undercut
+Big gin
+Canasta red three
+Pair
+Two pair
+Full boat
+Wheel
+Broadway
+Royal straight flush
+Five of a kind
+Natural blackjack
+Bust the dealer
+Seven come eleven|natural seven
+Point in craps
+Chance
+Upper bonus
+Bingo line
+Blackout bingo|coverall
+Four corners
+Domino win
+Rummikub
+Scrabble bingo|bingo in scrabble
+Double letter score
+Triple letter score
+Seven letter word
+Monopoly
+Bankrupting everyone
+Kinging a checker
+Sorry
+Snakes and ladders ladder|climbing a ladder
+Reaching 100|reaching the finish
+Podium finish
+Win by a lap|lapping the field
+Photo finish win
+Dead heat
+Wire to wire
+Grand chelem|grand slam rugby
+Triple crown
+Treble win
+Double win
+League title
+Cup win
+World title
+Belt|title belt
+TKO|technical knockout win
+Doctor stoppage
+Corner stoppage
+Knockdown
+Ground and pound
+Slam takedown
+Points victory
+Fall in wrestling
+Technical superiority
+Major decision
+Escape point
+Reversal point
+Exposure
+Danger
+Victory by fall
+Pin in wrestling
+Three count
+Roll up
+Small package
+Submission hold
+DQ win
+Countout
+Over the top rope
+Waza ari awasete ippon
+Yuko in judo
+Koka
+Ippon seoi nage
+Uchi mata
+Throw
+Pin in judo|osaekomi
+Hantei
+Point in karate
+Yuko in karate
+Waza ari in karate
+Head kick
+Spinning kick
+Turning kick|roundhouse kick
+Back kick
+Kick to the head
+Punch to the body
+Taekwondo point
+Body shot
+One punch knockout|one punch ko
+Flash knockout
+Hit in fencing|fencing hit
+Double touch|double hit
+Right of way
+Lunge
+Fleche
+Riposte
+Parry riposte
+Target hit
+Point in fencing
+Bout win
+Ring the bell
+Last lap overtake|last lap pass
+Overtake|overtaking
+Pass for the lead
+Undercut in f1
+Overcut
+Slingshot pass
+Hat trick in f1
+Pole to win
+Chequered flag win
+Win by a length
+Win by a neck
+Win by a head
+Win by a short head
+Distance win
+Wire-to-wire win
+Trifecta
+Exacta
+Quinella
+Superfecta
+Each way
+Place
+Show
+Long shot win
+Upset win
+Cinderella run
+Underdog win
+Buzzer beater win
+Last second shot
+Game winner shot
+Walk off single
+Walk off walk
+Sayonara home run
+Home run derby
+Upper deck shot
+Splash hit
+Clean sweep win
+Four game sweep
+Reverse sweep
+Double header sweep
+Series win
+Rubber match
+Decider
+Golden score
+Injury time winner|stoppage time winner
+Late winner
+Last minute goal
+Miracle catch
+Pick six touchdown
+Strip sack
+Safety score
+Blocked punt
+Blocked kick
+Return touchdown
+Kick six
+Hat trick of tries
+Intercept try
+Length of the field try
+Penalty kick at goal
+Grubber kick
+Bomb
+Up and under
+Garryowen
+Box kick
+Field goal in rugby league
+One pointer
+Four pointer
+Six run|six runs|maximum six
+Boundary four
+Hundred|century in cricket
+Triple century
+Ton up
+Ten wicket haul
+Hat-trick of wickets|cricket hat trick
+Clean bowled|bowled
+Leg before wicket|lbw
+Wicket maiden
+Super six
+Leg bye
+Bye
+Wide
+No ball
+Free hit
+Overthrows
+All out
+Innings victory|win by an innings
+Win by wickets
+Win by runs
+Tied match
+Last ball win
+Chase
+Run chase
+Target reached
+Reverse sweep shot
+Helicopter shot
+Switch hit
+Ramp shot|scoop shot
+Upper cut
+Cover drive
+Straight drive
+Pull shot
+Hook shot cricket
+Cut shot
+Sweep shot
+Paddle sweep
+Lofted drive
+Slog
+Bullseye dart
+Triple twenty|treble twenty|t20
+Double top|double twenty
+Madhouse|double one
+Shanghai
+Big fish|170 checkout
+High checkout
+Leg in darts|winning a leg
+Set in darts
+Break of throw
+Pot black
+Maximum break 147
+Fluke
+Plant shot
+Double in pool
+Bank shot pool
+Kick shot
+Jump shot pool
+Masse shot
+Golden break
+Eight ball on the break
+Nine ball
+Nine ball on the break
+Call shot
+Cannon|carom
+Billiard point
+In off
+Bowls toucher|toucher
+Shot in bowls|shots
+End win|winning an end
+Button|in the house
+Takeout
+Draw shot
+Double takeout
+Steal in curling
+Four ender|four ender in curling
+Eight ender
+Perfect end
+Croquet hoop|running a hoop
+Peg out|pegging out croquet
+Roquet
+Croquet shot
+Leaner horseshoes
+Double ringer
+Cornhole point
+Slide in
+Hole in cornhole
+Woody in cornhole
+Four bagger cornhole
+Shuffleboard point|shuffleboard
+Hanger in shuffleboard
+Pickleball point
+Erne
+ATP shot|around the post
+Kitchen volley
+Third shot drop
+Ace in pickleball
+Racquetball rollout|rollout
+Pinch shot
+Splat
+Z serve
+Handball kill
+Padel smash
+Vibora
+Bandeja
+Por tres|x3
+Por cuatro|x4
+Chiquita
+Glass wall shot
+Disc golf ace
+Disc golf birdie
+Chain out
+Parked
+Ultimate point|ultimate goal
+Greatest|the greatest
+Huck
+Layout
+Bonus round
+Lightning round
+Final jeopardy
+Daily double
+True Daily Double|true daily double
+Correct answer
+Spelling bee win
+Quiz win
+Trivia win
+Immunity
+Tag
+Home base
+Safe
+Kick the can
+Home run in kickball
+Base hit kickball
+Hide and seek win
+Last man in
+Capture the flag win
+Flag capture
+Elimination
+Dodgeball catch
+Tetris clear|tetris line clear
+T-spin|t spin
+Back to back tetris
+Perfect clear|all clear
+Chain|chain combo
+Match three|match 3
+Cascade
+Three stars|three star|3 stars
+Gold star
+High score entry
+Top score
+First place finish
+Battle royale win|winner winner chicken dinner
+Victory royale crown
+Crown win
+Final circle
+Mario kart win|first place mario kart
+Lap win
+Gold cup
+Star cup
+Goal in rocket league|rocket league goal
+Aerial goal
+Pinch goal
+Overtime goal rocket league
+Fifa goal
+Finesse shot
+Power shot
+Knuckleball
+Last kick of the game
+Clinching
+Clincher
+Winning point
+Winning basket
+Winning try
+Winning touchdown
+Winning field goal
+Game winning field goal
+Game winning drive
+Game winning touchdown
+Two minute drill
+Come from behind win
+Thrashing
+Hammering
+Thumping
+Drubbing
+Narrow win
+Close win
+Squeaker
+Nail biter
+Win on penalties|penalty shootout win
+Win on away goals
+Win on aggregate
+Win on points
+Win on countback|countback
+Bye win
+Default win
+Win by knockout
+Win by submission
+Win by decision
+Win by technical knockout
+Win by pinfall
+Win by count out
+Win by retirement|retirement|retired
+Win by resignation
+Win by checkmate
+Win by stalemate
+Clinch
+Coronation
+Crowned champion
+Gold medal win
+Medal finish
+Top three
+Top ten
+Qualify|qualifying
+Advance|advancing
+Making the playoffs
+Making the final
+Promotion in football
+Double in football
+Treble in football
+Quadruple|quadruple win
+Invincibles|unbeaten season
+Perfect season
+Undefeated
+Unbeaten run
+Winning streak
+Streak
+Three peat|threepeat
+Back to back titles|back to back
+Fifty point game|50 point game
+Hundred point game|100 point game
+Quadruple double
+Five by five
+Hat trick hero
+Double brace
+Poker|four goals
+Manita|five goals
+Shutout in hockey|blank
+Clean sheet win
+No hitter win
+Perfect game win
+Combined no hitter
+Maddux
+Win in pitching|pitching win
+Bases clearing double
+Gapper
+Line drive
+Texas leaguer
+Seeing eye single
+Infield single
+Bunt single
+Leadoff home run
+Back to back homers|back to back home runs
+Inside the park grand slam
+Grand slam in tennis
+Career grand slam
+Golden slam
+Calendar slam
+Channel slam
+Surface slam
+Sunshine double
+Major win|major
+Green jacket
+Claret jug
+Yellow jersey|maillot jaune
+Polka dot jersey
+Green jersey
+Stage win
+Mountain stage win
+Breakaway win
+Sprint finish
+Bunch sprint
+Solo win
+Time trial win
+Prologue win
+King of the mountains
+Points classification
+General classification|gc
+Bunny hop
+Wheelie
+Superman
+Backflip
+Tailwhip
+Barspin
+Double backflip
+Kickflip
+Heelflip
+Ollie
+Grind
+Fakie
+900|nine hundred
+1080
+720
+Stomp|stomped
+Landing
+Perfect landing
+Clean landing
+Telemark landing
+Ski jump distance
+Style points
+Judges score
+Execution score
+Difficulty score
+D score
+E score
+Perfect ten gymnastics
+Stuck it|stick it
+Gold medal routine
+Synchro dive
+Rip entry
+Splashless entry
+Ten from the judges
+Highest score
+Triple axel
+Quad jump|quadruple jump
+Quad axel
+Lutz
+Salchow
+Toe loop
+Flip jump
+Loop jump
+Axel
+Biellmann spin
+Death spiral
+Throw jump
+Twist lift
+Dead heat finish
+Finishing kick
+Kick finish
+Sprint win
+Clean and jerk lift
+Snatch lift
+Good lift
+White lights
+Three white lights
+Deadlift record
+Squat record
+Bench press record
+Wilks score
+Arm wrestling pin
+Tug of war win
+Caber toss|turning the caber
+High jump clearance
+Pole vault clearance
+Fair jump
+Clean round in showjumping
+Double clear
+Jump off
+Clear round jumping
+Dressage score
+Cross country clear
+Fault free
+Eventing win
+Rodeo ride
+Eight second ride|8 second ride
+Buzzer in rodeo
+Big air
+Biggest wave
+Barrel in surfing|getting barrelled|tube ride
+Wave score
+Aerial in surfing
+Cutback
+Floater surf
+Snap surf
+Re entry
+Air reverse
+Hang ten
+Hang five
+Nose ride
+Big wave win
+Heat win
+Head of the river
+Bumps
+Bump in rowing
+Overbump
+Technical bump
+Double overbump
+Regatta win
+America's Cup|americas cup
+Line honours
+Handicap win
+Corrected time
+Bullet|race win
+Low point score
+Hole halved|halved
+All square
+Dormie
+Concession|conceded putt|gimme
+Up in match play|one up
+Two and one|2 and 1
+Three and two|3 and 2
+Four and three|4 and 3
+Ten and eight|10 and 8
+Ryder Cup point
+Half a point
+Singles win
+Foursomes win
+Fourballs win
+Solheim cup
+Presidents cup
+Walker cup
+Curtis cup
+Fed cup
+Davis cup
+Billie jean king cup
+Laver cup
+Stanley cup
+World cup
+Premier league title
+FA cup
+Ashes
+Bledisloe cup
+Calcutta cup
+Webb ellis cup
+Lombardi trophy
+Larry o brien trophy
+Commissioner's trophy|commissioners trophy
+Calder cup
+Grey cup
+Sam maguire
+Liam maccarthy
+Premiership flag|flag
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

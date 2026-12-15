@@ -427,6 +427,308 @@ Coleman-Mandula theorem|coleman mandula
 Haag's theorem|haags theorem|haag theorem
 Hawking's area theorem|area theorem|black hole area theorem|hawking area theorem
 Positive energy theorem|positive mass theorem
+# ---- more real theorems, lemmas and inequalities (batch 13)
+AM-GM inequality|am gm inequality|am gm|inequality of arithmetic and geometric means|arithmetic geometric mean inequality
+Bernoulli's inequality
+Nesbitt's inequality
+Karamata's inequality
+Power mean inequality
+Ptolemy's inequality
+Euler's inequality
+Wirtinger's inequality
+Poincare inequality
+Hilbert's inequality
+Kantorovich inequality
+Abel's inequality
+Aczel's inequality
+Maclaurin's inequality
+Newton's inequalities
+Popoviciu's inequality
+Loomis-Whitney inequality
+Prekopa-Leindler inequality
+Azuma's inequality
+McDiarmid's inequality
+Bennett's inequality
+Paley-Zygmund inequality
+Cantelli's inequality
+Vysochanskij-Petunin inequality
+Etemadi's inequality
+Fano's inequality
+Data processing inequality
+Weyl's inequality
+Bishop-Gromov inequality
+Hausdorff-Young inequality
+Intercept theorem|basic proportionality theorem|side splitter theorem|triangle proportionality theorem
+Shoelace formula|gauss area formula|surveyors formula
+Euler's theorem in geometry
+Brocard's theorem
+Droz-Farny line theorem
+Reim's theorem
+Haruki's theorem
+Gauss-Bodenmiller theorem
+Erdos-Anning theorem
+Beck's theorem
+Monsky's theorem
+Dehn's theorem
+Cauchy's rigidity theorem
+Alexandrov's uniqueness theorem
+Steinitz's theorem
+Ehrhart's theorem
+Siegel-Walfisz theorem
+Maynard-Tao theorem
+Jacobi triple product
+Glaisher's theorem
+Hilbert-Waring theorem
+Gauss's Eureka theorem
+Jacobi's four-square theorem
+Schmidt subspace theorem
+Hermite's theorem
+Stickelberger's theorem
+Herbrand-Ribet theorem
+Gross-Zagier theorem
+Mordell-Weil theorem
+Nagell-Lutz theorem
+Ax-Katz theorem
+Furstenberg's multiple recurrence theorem
+Sarkozy's theorem
+Erdos-Stone theorem
+Kovari-Sos-Turan theorem
+Mantel's theorem
+Petersen's theorem
+Fary's theorem
+Erdos-Gallai theorem
+Chvatal-Erdos theorem
+Posa's theorem
+Bondy-Chvatal theorem
+Grotzsch's theorem
+Ringel-Youngs theorem
+Hajnal-Szemeredi theorem
+Szemeredi regularity lemma
+Gallai-Hasse-Roy-Vitaver theorem
+Schur's theorem
+Rado's theorem
+Folkman's theorem
+Hindman's theorem
+Gallai's theorem
+Baranyai's theorem
+Birkhoff-von Neumann theorem
+Kruskal-Katona theorem
+LYM inequality|lubell yamamoto meshalkin inequality
+Courant-Fischer theorem|min max theorem for eigenvalues
+Cauchy interlacing theorem
+Sherman-Morrison formula
+Matrix determinant lemma
+Brauer's induction theorem
+Schreier refinement theorem
+Zassenhaus lemma|butterfly lemma
+Nielsen-Schreier theorem
+Kurosh subgroup theorem
+Gromov's theorem on groups of polynomial growth
+Hopkins-Levitzki theorem
+Cohen structure theorem
+Auslander-Buchsbaum theorem
+Quillen-Suslin theorem
+Hilbert's syzygy theorem
+Riemann-Hurwitz formula
+Serre duality
+Grothendieck-Riemann-Roch theorem
+Hirzebruch-Riemann-Roch theorem
+Kodaira vanishing theorem
+Kodaira embedding theorem
+Lefschetz hyperplane theorem
+Hard Lefschetz theorem
+Bertini's theorem
+Zariski's main theorem
+Chow's theorem
+Castelnuovo's contraction theorem
+Abel-Jacobi theorem
+Torelli theorem
+Max Noether's theorem
+Harnack's curve theorem
+Cayley-Salmon theorem|27 lines on a cubic surface
+Whitehead theorem
+Freudenthal suspension theorem
+Excision theorem
+Bott periodicity theorem
+Dehn's lemma
+Loop theorem
+Kneser-Milnor prime decomposition theorem
+Moise's theorem
+Donaldson's theorem
+Hirzebruch signature theorem
+Alexander duality
+Cellular approximation theorem
+Simplicial approximation theorem
+Nerve theorem
+Tverberg's theorem
+Schauder fixed-point theorem
+Knaster-Tarski theorem|tarskis fixed point theorem
+Caristi fixed-point theorem
+Kleene fixed-point theorem
+Synge's theorem
+Cheeger-Gromoll splitting theorem
+Toponogov's theorem
+Rauch comparison theorem
+Preissman's theorem
+Gromov's compactness theorem
+Nash-Moser theorem
+Fenchel's theorem
+Fary-Milnor theorem
+Liebmann's theorem
+Hilbert's theorem on the hyperbolic plane
+Bernstein's theorem on minimal surfaces
+Meusnier's theorem
+Dupin's theorem
+Joachimsthal's theorem
+Cartan's theorems A and B
+Bernstein's theorem on monotone functions
+Riesz-Thorin theorem
+Marcinkiewicz interpolation theorem
+Hardy-Littlewood maximal theorem
+Vitali covering lemma
+Riesz-Markov-Kakutani representation theorem
+Eberlein-Smulian theorem
+Milman-Pettis theorem
+Mazur's lemma
+Goldstine theorem
+James's theorem
+Schauder's theorem
+Atkinson's theorem
+Stone's theorem on one-parameter unitary groups
+Gelfand-Naimark theorem
+Von Neumann's bicommutant theorem
+Kaplansky density theorem
+Tomita-Takesaki theorem
+Spectral mapping theorem
+Lidskii's theorem
+Poisson summation formula
+Muntz-Szasz theorem
+Mergelyan's theorem
+Schwarz reflection principle
+Phragmen-Lindelof principle
+Hadamard factorization theorem
+Borel-Caratheodory theorem
+Goursat's theorem|cauchy goursat theorem
+Laurent's theorem
+Riemann's removable singularity theorem
+Enestrom-Kakeya theorem
+Budan's theorem
+Kharitonov's theorem
+Sturm-Picone comparison theorem
+Sturm separation theorem
+Abel's identity
+Liouville's formula
+Lyapunov stability theorem
+LaSalle's invariance principle
+Center manifold theorem
+Rellich-Kondrachov theorem
+Holmgren's uniqueness theorem
+Malgrange-Ehrenpreis theorem
+De Giorgi-Nash-Moser theorem
+Hewitt-Savage zero-one law
+Skorokhod's representation theorem
+Cramer-Wold theorem
+Bochner's theorem
+Sklar's theorem
+Wald's equation
+Stein's lemma
+Ionescu-Tulcea theorem
+Doob-Meyer decomposition theorem
+Levy's characterization of Brownian motion
+Dynkin's pi-lambda theorem
+Monotone class theorem
+Sanov's theorem
+Gartner-Ellis theorem
+Law of total variance
+Craig interpolation theorem
+Beth definability theorem
+Lindstrom's theorem
+Los's theorem
+Morley's categoricity theorem
+Konig's lemma
+Easton's theorem
+Silver's theorem
+Gap theorem
+Rice-Shapiro theorem
+Smn theorem|s m n theorem
+FLP impossibility result
+Yao's minimax principle
+Valiant-Vazirani theorem
+Karp-Lipton theorem
+Baker-Gill-Solovay theorem
+Sipser-Lautemann theorem
+Schwartz-Zippel lemma
+Johnson-Lindenstrauss lemma
+Hamming bound
+Plotkin bound
+Slepian-Wolf theorem
+Myerson-Satterthwaite theorem
+Holmstrom's theorem
+Kuhn's theorem
+Bondareva-Shapley theorem
+Shapley-Folkman lemma
+Factor price equalization theorem
+Okishio's theorem
+Hotelling's lemma
+Shephard's lemma
+Hohenberg-Kohn theorems
+Weinberg-Witten theorem
+Reeh-Schlieder theorem
+Lovelock's theorem
+Crocco's theorem
+No-deleting theorem
+No-broadcasting theorem
+Margolus-Levitin theorem
+Pocklington's theorem
+Lucas-Lehmer test
+Thue's lemma
+Cubic reciprocity
+Eisenstein reciprocity
+Lame's theorem
+Wiener-Ikehara theorem
+Hardy-Littlewood tauberian theorem
+Littlewood's tauberian theorem
+Change of variables theorem
+Lagrange multiplier theorem
+Euler's homogeneous function theorem
+Kummer's test
+Gauss's test
+Tannery's theorem
+Hilbert's irreducibility theorem
+Chevalley's theorem
+Weyl character formula
+Borel-Weil theorem
+Cartan's criterion
+Weyl's theorem on complete reducibility
+Theorem of the highest weight
+Krull's intersection theorem
+Jacobson density theorem
+Levitzki's theorem
+Goldie's theorem
+Freyd-Mitchell embedding theorem
+Beck's monadicity theorem
+Mac Lane's coherence theorem
+Urysohn metrization theorem
+Nagata-Smirnov metrization theorem
+Tube lemma
+Lebesgue's number lemma
+Alexander subbase theorem
+Michael selection theorem
+Hahn-Mazurkiewicz theorem
+Jordan-Brouwer separation theorem
+Lickorish-Wallace theorem
+Reidemeister's theorem
+Alexander's theorem
+Markov's theorem
+Lindstrom-Gessel-Viennot lemma
+Hook length formula
+MacMahon master theorem
+Redei's theorem
+Fisher's inequality
+Bruck-Ryser-Chowla theorem
+Bregman's theorem
+Graham-Rothschild theorem
+
 
 [drop]
 # A numerical method, an empirical law from linguistics and three from astronomy and crystallography, a rule of

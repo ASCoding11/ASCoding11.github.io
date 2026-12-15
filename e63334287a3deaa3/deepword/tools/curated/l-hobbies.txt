@@ -883,6 +883,459 @@ Couponing|extreme couponing|coupon clipping|clipping coupons
 Entering competitions|comping|entering contests|entering sweepstakes|sweepstakes
 Investing|stocks|stock trading|stock market|trading stocks|investing in stocks
 Reselling|flipping|selling on ebay|selling online|etsy shop
+playing bass
+playing pickleball
+playing badminton
+playing frisbee
+playing minecraft
+playing roblox
+playing fortnite
+playing mahjong
+playing poker
+playing bingo
+gaming
+mobile gaming
+online gaming
+game streaming
+cycling
+jogging
+ultra running
+fell running
+free climbing
+trad climbing
+via ferrata climbing
+scrambling
+highlining
+base jumping
+wingsuit flying
+parasailing
+body surfing
+cliff diving
+cliff jumping
+surf fishing
+pier fishing
+carp fishing
+trout fishing
+bowfishing
+noodling
+clamming
+shrimping
+lobstering
+oyster shucking
+turkey hunting
+bowhunting
+trapping
+tracking
+stargazing
+moon watching
+meteor watching
+planet spotting
+satellite spotting
+bird photography
+portrait photography
+landscape photography
+macro photography
+model painting
+figure painting
+kit bashing
+gunpla building
+block building
+coin hunting
+relic hunting
+beach detecting
+arrowhead hunting
+crystal hunting
+agate hunting
+shark tooth hunting
+meteorite hunting
+shell hunting
+driftwood collecting
+pine cone collecting
+leaf collecting
+feather collecting
+seed saving
+seed collecting
+container gardening
+balcony gardening
+indoor gardening
+vertical gardening
+square foot gardening
+rose growing
+tomato growing
+pumpkin growing
+giant vegetable growing
+cactus growing
+mushroom growing
+microgreens growing
+sprouting
+propagating plants
+pruning
+birding
+duck keeping
+goat keeping
+rabbit keeping
+shrimp keeping
+snail keeping
+tarantula keeping
+insect keeping
+butterfly raising
+dog walking
+dog grooming
+dog agility training
+horse grooming
+eventing
+trail riding
+polo playing
+pony trekking
+skijoring
+cat training
+bird training
+parrot training
+pet sitting
+animal rescuing
+wildlife rehabilitating
+volunteer firefighting
+mentoring
+tutoring
+babysitting
+protesting
+recycling
+litter picking
+beach cleaning
+tree planting
+guerrilla gardening
+sock knitting
+arm knitting
+finger knitting
+machine knitting
+amigurumi making
+smocking
+patchworking
+hand sewing
+machine sewing
+pattern making
+prop making
+mask making
+boat building
+canoe building
+chair making
+pen turning
+relief carving
+timber framing
+log building
+stonemasonry
+dry stone walling
+bricklaying
+plastering
+tiling
+home improving
+home renovating
+flipping furniture
+furniture painting
+chalk painting
+stenciling
+gilding
+sign painting
+graffiti writing
+street art painting
+mural making
+still life painting
+plein air painting
+gouache painting
+ink drawing
+pen and ink drawing
+charcoal drawing
+pastel drawing
+colored pencil drawing
+fan art drawing
+character designing
+pixel art making
+vector drawing
+logo designing
+font designing
+typography designing
+photo manipulating
+vlog editing
+music mixing
+remixing
+mashup making
+sampling
+arranging music
+conducting
+choir singing
+opera singing
+karaoke singing
+harmonizing
+throat singing
+humming
+fan fiction writing
+playwriting
+copywriting
+essay writing
+journal writing
+travel writing
+blog writing
+ghostwriting
+haiku writing
+slam poetry performing
+reading poetry
+audiobook listening
+book reviewing
+movie reviewing
+documentary watching
+anime watching
+cartoon watching
+reality tv watching
+game watching
+horse race watching
+motorsport watching
+wrestling watching
+stage acting
+acting
+directing
+film directing
+film editing
+stop motion animating
+claymation making
+flip book making
+shadow puppetry
+clowning
+fire breathing
+fire spinning
+fire dancing
+staff spinning
+contortioning
+trapeze swinging
+clogging
+flamenco dancing
+contra dancing
+morris dancing
+highland dancing
+bollywood dancing
+k pop dancing
+jazz dancing
+lyrical dancing
+contemporary dancing
+modern dancing
+krumping
+popping and locking
+voguing
+waacking
+shuffling
+lindy hopping
+jiving
+waltzing
+foxtrotting
+cha cha dancing
+bachata dancing
+merengue dancing
+kizomba dancing
+zouk dancing
+disco dancing
+roller dancing
+ice dancing
+aggressive skating
+longboard dancing
+freestyle skiing
+ski touring
+backcountry skiing
+ski jumping
+snowkiting
+snow tubing
+bobsledding
+pond skating
+snowman building
+snow fort building
+igloo building
+hiking with dogs
+glamping
+van camping
+winter camping
+hammock camping
+bikepacking
+canoe camping
+backpacking abroad
+couchsurfing
+house sitting
+bus spotting
+ship spotting
+castle visiting
+gallery visiting
+zoo visiting
+aquarium visiting
+theme park visiting
+festival going
+pub quizzing
+beer tasting
+whisky tasting
+coffee tasting
+chocolate tasting
+cheese tasting
+mead making
+tea blending
+bread baking
+cookie baking
+pie baking
+meal prepping
+food styling
+food photography
+recipe developing
+restaurant reviewing
+cookbook collecting
+fishing tackle making
+lure making
+rod building
+net making
+rope making
+leathercrafting
+shoemaking
+saddle making
+book restoring
+bookcrossing
+library visiting
+reading fantasy
+reading mysteries
+speed reading
+reading aloud
+reading to kids
+genealogy researching
+map collecting
+map reading
+waymarking
+ufo hunting
+bigfoot hunting
+cryptid hunting
+storm spotting
+weather forecasting
+rainbow chasing
+aurora watching
+comet hunting
+asteroid hunting
+telescope making
+mirror grinding
+amateur radio operating
+radio listening
+shortwave listening
+scanner listening
+morse coding
+programming
+app building
+website building
+web designing
+ethical hacking
+circuit building
+arduino tinkering
+raspberry pi tinkering
+drone building
+computer repairing
+phone repairing
+clock repairing
+watch making
+jewelry designing
+beadweaving
+chainmail making
+wire weaving
+metal stamping
+enameling
+metal casting
+lost wax casting
+coppersmithing
+tinsmithing
+sword making
+armor making
+glass painting
+glass fusing
+bead making
+tile painting
+ceramic painting
+hand building pottery
+raku firing
+polymer clay modeling
+wax sculpting
+snow sculpting
+soap carving
+fruit carving
+vegetable carving
+cake sculpting
+cupcake decorating
+egg decorating
+egg painting
+pysanky making
+easter egg hunting
+gift wrapping
+wreath making
+ornament making
+card designing
+stamp carving
+letterpress printing
+lino cutting|linocutting
+woodcut printing
+cyanotype printing
+marbling
+paper marbling
+domino building
+puzzle solving
+sudoku solving
+cube solving
+riddle solving
+word searching
+mandala coloring
+mandala drawing
+zentangling
+doodle drawing
+calligraphy writing
+penmanship practicing
+ink collecting
+stationery collecting
+notebook collecting
+pencil collecting
+rock stacking
+cairn building
+balancing rocks
+kite fighting
+tomahawk throwing
+spear throwing
+javelin throwing
+shot putting
+discus throwing
+hammer throwing
+high jumping
+long jumping
+hurdling
+olympic weightlifting
+kettlebell training
+rowing machine training
+stair climbing
+boxing training
+sparring
+kenjutsu
+iaido
+kyudo
+sambo
+savate
+silat
+escrima
+hapkido
+systema
+sumo wrestling
+arm wrestling
+thumb wrestling
+tug of war
+mud running
+adventure racing
+swimrun
+ice swimming
+underwater hockey
+underwater rugby
+canoe polo
+lifesaving
+surf lifesaving
+catamaran sailing
+ocean sailing
+keelboat racing
+kayak fishing
+cruising
+riverboating
 
 [drop]
 # Not hobbies, only words about them.

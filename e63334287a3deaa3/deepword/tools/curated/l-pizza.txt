@@ -130,6 +130,8 @@ giardiniera
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+thai chili|thai chilies
 # ---- more spellings for answers the list already has
 pepperoni|pepperonis|roni|pepperoni cups|roni cups|cup and char pepperoni|pepperoni slices|pepperonie|peperonni
 cheese|plain cheese|just cheese|regular cheese|shredded cheese|cheese blend|four cheese|quattro formaggi|three cheese|grated cheese|melted cheese
@@ -549,6 +551,364 @@ M&Ms|mms|m n ms|smarties|candy|m and m
 Cookie dough|chocolate chip cookie dough
 Whipped cream|whip cream|chantilly|squirty cream
 Ice cream|vanilla ice cream|gelato|scoop of ice cream
+Canadian bacon
+Bacon bits
+Crumbled bacon
+Thick cut bacon
+Applewood bacon
+Ham and pineapple
+Honey ham
+Parma ham
+Italian sausage
+Smoked sausage
+Cumberland sausage
+Lincolnshire sausage
+Weisswurst
+Knackwurst
+Cevapi
+Loukaniko
+Longaniza
+Chistorra
+Butifarra
+Salchicha
+Hot links
+Tasso ham
+Boudin
+Summer sausage
+Landjaeger
+Cacciatore
+Felino salami
+Napoli salami
+Lomo
+Cecina
+Fiocco
+Coppa di testa
+Cotto salami
+Sliced pepperoni
+Mini pepperoni
+Double pepperoni
+Beef pepperoni
+Chicken pepperoni
+Bbq chicken|barbecue chicken
+Grilled chicken
+Popcorn chicken
+Chicken wings
+Buffalo wings
+Chicken alfredo
+Chicken bacon ranch
+Chicken tikka
+Chicken kebab
+Korean fried chicken
+Nashville hot chicken
+Honey garlic chicken
+Lemon chicken
+Pesto chicken
+Cajun chicken
+Blackened chicken
+Smoked chicken
+Chicken liver
+Duck prosciutto
+Goose
+Cured egg yolk
+Ground pork
+Pork sausage crumbles
+Pulled chicken
+Pulled beef
+Shredded beef
+Meatloaf
+Beef meatballs
+Turkey meatballs
+Chicken meatballs
+Lamb meatballs
+Hamburger
+Sloppy joe
+Philly steak
+Flank steak
+Skirt steak
+Beef jerky
+Reuben
+Lamb merguez
+Mutton
+Goat
+Rabbit
+Bison
+Elk
+Ostrich
+Pheasant
+Frog legs
+Pork rinds
+Chicharron
+Cracklings
+Pork floss
+Lap cheong sausage
+Spam fries
+Corn dogs
+Pigs in blankets
+Smoked turkey
+Lamb rogan josh
+Boti kebab
+Malai paneer
+Palak paneer
+Chana masala
+Aloo gobi
+Butter paneer
+Lamb gyro
+Beef gyro
+Kebab meat
+Shish kebab
+Adana kebab
+Pastirma
+Basturma
+Kefta
+Garlic shrimp
+Popcorn shrimp
+Prawns
+King prawns
+Snow crab
+Smoked trout
+Salmon
+Fried oysters
+Clam sauce
+Cockles
+Calamari
+Cuttlefish
+Mackerel
+Smoked mackerel
+Herring
+Pickled herring
+Kippers
+Swordfish
+Halibut
+Tuna steak
+Seared tuna
+Uni
+Sea urchin
+Mozzarella cheese
+Fresh mozzarella
+Buffalo mozzarella
+Ciliegine
+String cheese
+Smoked cheddar
+Aged cheddar
+Mexican cheese blend
+Italian cheese blend
+Gruyere cheese
+Comte
+Fontina val d'aosta
+Scamorza
+Caciotta
+Asiago fresco
+Montasio
+Piave
+Bel paese
+Burrata cheese
+Ricotta cheese
+Cottage cheese
+Quark
+Fromage blanc
+Sour cream and chives
+Boursin
+Herbed goat cheese
+Humboldt fog
+Feta cheese
+Cambozola
+Dolcelatte
+Taleggio cheese
+Fontal
+Morbier
+Epoisses
+Limburger
+Port salut
+Tomme
+Cantal
+Saint nectaire
+Mimolette
+Halloumi cheese
+Kefalotyri
+Graviera
+Manouri
+Mizithra
+Queso chihuahua
+Asadero
+Panela
+Queso de bola
+Kesong puti
+Paneer cheese
+Akkawi
+Nabulsi
+Sulguni
+Imeruli
+Bryndza
+Oscypek
+Brunost
+Garlic sauce
+Mornay
+Truffle honey
+Buffalo sauce
+Chipotle mayo
+Bbq sauce
+Honey bbq sauce
+Sweet and sour sauce
+Plum sauce
+Soy sauce
+Oyster sauce
+Fish sauce
+Massaman curry
+Green curry
+Red curry
+Yellow curry
+Japanese curry
+Makhani sauce
+Shakshuka
+Mole
+Mole sauce
+Adobo
+Sazon
+Jerk sauce
+Piri piri sauce
+Zhug|zhoug
+Chermoula
+Dukkah
+Sumac
+Za'atar oil
+Berbere
+Ras el hanout
+Garam masala
+Cayenne pepper
+Red pepper flakes
+Sichuan peppercorns
+Mala
+Gochugaru
+Furikake
+Togarashi
+Old bay
+Cajun seasoning
+Taco seasoning
+Ranch seasoning
+Onion powder
+Truffle salt
+Poppy seeds
+Nigella seeds
+Caraway seeds
+Brazil nuts
+Breadcrumb topping
+Panko breadcrumbs
+Fried capers
+Pretzel bites
+Pretzels
+Doritos
+Takis
+Funyuns
+Cheez its
+Goldfish crackers
+Pork crackling
+Chips and gravy
+Poutine
+Lasagna
+Spaghetti and meatballs
+Tortellini
+Pad thai
+Fried rice
+Biryani
+Sushi
+Risotto
+Arancini
+Couscous
+Quinoa
+Polenta
+Grits
+Dumplings
+Potstickers
+Gyoza
+Bao
+Samosas
+Spring rolls
+Egg rolls
+Tacos
+Burritos
+Enchiladas
+Quesadilla
+Chilaquiles
+Tamales
+Breakfast pizza
+Bacon and eggs
+Biscuits and gravy
+Corned beef hash
+Pancakes
+Waffles
+French toast
+Bananas foster
+Apple pie
+Pie filling
+Lemon curd
+Custard
+Pudding
+Chocolate pudding
+Cheesecake
+Cheesecake bites
+Brownie
+Brownie bites
+Chocolate chip cookies
+Snickerdoodle
+Cookie butter
+Biscoff
+Speculoos
+Graham cracker crumbs
+Hot fudge
+Kinder bueno
+Ferrero rocher
+Reese's
+Reese's pieces
+Snickers
+Twix
+Kit kat
+Butterfinger
+Heath bar
+Rolos
+Skittles
+Starburst
+Sour patch kids
+Jelly beans
+Candy corn
+Cotton candy
+Fruity pebbles
+Cinnamon toast crunch
+Lucky charms
+Cap'n crunch
+Frosted flakes
+Cocoa puffs
+Honey nut cheerios
+Chips ahoy
+Nilla wafers
+Animal crackers
+Pop tarts
+Twinkies
+Donuts
+Mini donuts
+Churros
+Ice cream scoop
+Frozen yogurt
+Greek yogurt
+Kefir
+Mascarpone cream
+Ricotta and honey
+Nutmeg
+Cardamom
+Honeycomb
+Agave
+Molasses
+Golden syrup
+Condensed milk
+Evaporated milk
+Coconut cream
+Coconut milk
+Ganache
+Fudge
+Toffee bits
+Praline
+Brittle
+Peanut brittle
+Edible glitter
 
 [drop]
 # "Pizza fries" is fries dressed like a pizza, not something that goes on one.

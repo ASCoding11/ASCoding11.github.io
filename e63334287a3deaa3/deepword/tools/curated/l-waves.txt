@@ -108,26 +108,299 @@ cosmic microwave background
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+beach wave|beach waves
+light ray|light rays
+white horse|white horses
+cownose ray
+spotted eagle ray
+bat ray
+torpedo ray
+devil ray
+mobula ray
+butterfly ray
+round ray
+thornback ray
+blonde ray
+undulate ray
+small-eyed ray
+painted ray
+cuckoo ray
+starry ray
+sawfish
+giant freshwater stingray
+southern stingray
+blue-spotted stingray|bluespotted stingray
+ribbontail ray
+leopard whipray
+honeycomb stingray
+river stingray
+ocellate river stingray
+motoro stingray
+yellow stingray
+round stingray
+pelagic stingray
+common stingray
+roughtail stingray
+giant manta ray|oceanic manta ray
+reef manta ray
+chilean devil ray
+spinetail devil ray
+pacific electric ray
+marbled electric ray
+lesser electric ray
+numbfish
+shovelnose ray
+bowmouth guitarfish
+guitarfish
+wedgefish
+banjo ray
+fiddler ray
+skate
+barndoor skate
+common skate
+little skate
+winter skate
+clearnose skate
+big skate
+longnose skate
+smalltooth sawfish
+largetooth sawfish
+whipray
+cow ray
+duckbill ray
+smooth butterfly ray
+thornback guitarfish
+sun ray|sunray
+death ray
+heat ray|heat rays
+freeze ray
+shrink ray
+ray of light|light ray
+ray of sunshine
+god rays
+anticrepuscular rays
+primary cosmic ray
+anode ray|anode rays
+positive ray|positive rays
+hard x ray
+soft x ray
+grenz ray
+becquerel rays
+rontgen rays|roentgen rays
+n ray
+uva|ultraviolet a
+uvb|ultraviolet b
+uvc|ultraviolet c
+near infrared
+far infrared
+mid infrared
+visible light
+blue light
+red light
+violet light
+white light
+polarized light|polarised light
+laser beam
+electron beam
+particle beam
+proton beam
+ion beam
+neutron beam
+chief ray
+marginal ray
+principal ray
+paraxial ray
+ordinary ray
+emergent ray
+transmitted ray
+diffracted ray
+scattered ray
+ray floret
+medullary ray
+fin ray
+crater rays
+plunging wave
+spilling wave
+surging wave
+collapsing wave
+wind wave|wind waves
+capillary wave|capillary waves
+chop
+groundswell
+wind swell
+freak wave
+killer wave
+tidal wave
+bore
+edge wave
+infragravity wave
+dumper
+shore break|shorebreak
+point break
+reef break
+beach break
+closeout
+peeling wave
+comber
+roller
+billow
+surf
+# (merged into white horse)
+breaking wave|breaking waves
+ship wake
+kelvin wake
+meteotsunami
+megatsunami
+wave train
+stern wave
+river wave
+standing river wave
+love wave
+rayleigh wave
+body wave
+primary wave
+secondary wave
+compressional wave|compressional waves
+shear wave|shear waves
+stoneley wave
+scholte wave
+hf|high frequency
+lf|low frequency
+mf|medium frequency
+shf|super high frequency
+ehf|extremely high frequency
+ulf|ultra low frequency
+slf|super low frequency
+extremely low frequency
+very high frequency
+ultra high frequency
+very low frequency
+submillimeter wave
+centimeter wave
+decimeter wave
+radio signal
+acoustic wave|acoustic waves
+ultrasonic wave|ultrasonic waves
+infrasonic wave
+compression wave|compression waves
+rarefaction wave
+blast wave
+detonation wave
+n wave
+cosine wave
+sinusoid
+pulse wave
+pulse train
+rectangular wave
+ramp wave
+damped wave
+modulated wave
+chirp
+continuous wave
+progressive wave|progressive waves
+stationary wave|stationary waves
+periodic wave
+harmonic wave
+cylindrical wave
+circular wave
+nonlinear wave
+dispersive wave
+solitary wave
+de broglie wave|de broglie waves
+wave function|wavefunction
+electron wave|electron waves
+drift wave
+ion acoustic wave
+langmuir wave
+magnetosonic wave
+electromagnetic pulse|emp
+primordial gravitational wave
+mountain wave
+planetary wave
+tropical wave|easterly wave
+moreton wave
+coronal wave
+spiral density wave
+atmospheric wave
+alpha wave
+gamma wave
+mu wave
+sharp wave
+q wave
+r wave
+u wave
+peristaltic wave
+calcium wave
+stadium wave|la ola
+audience wave
+new wave
+french new wave
+first wave
+second wave
+third wave
+permanent wave|perm
+finger wave
+marcel wave
+# (merged into beach wave)
+360 waves
+royal wave
+goodbye wave
+korean wave|hallyu
+vaporwave
+synthwave
+chillwave
+darkwave
+coldwave
+retrowave
+no wave
+airwaves
+pandemic wave
+wave of immigration
+heatwave
+brainwave
+microwave radiation
+radio frequency|rf
+terahertz radiation|t rays
+x radiation
+gamma radiation
+infrared radiation
+ultraviolet radiation
+light wave
+water wave
+seismic sea wave
+tsunami wave
+big wave
+monster wave
+undular bore
+morning glory cloud
+kelvin helmholtz wave
+cherenkov radiation
+synchrotron radiation
+bremsstrahlung
+hawking radiation
+cosmic background radiation
+ray (geometry)|geometric half line
 # ---- more spellings for answers the list already has
-sound wave|soundwave|soundwaves|acoustic wave|acoustic waves|audio wave|audio waves|sound waves in air|noise wave
-light|light ray|light rays|lightwave|lightwaves|visible spectrum|visible|optical wave|visible light wave|white light|light beam
+sound wave|soundwave|soundwaves|acoustic wave|audio wave|audio waves|sound waves in air|noise wave
+light|light ray|lightwave|lightwaves|visible spectrum|visible|optical wave|visible light wave|white light|light beam
 radio wave|radiowave|radiowaves|radio signal|radio frequency|rf wave|wifi|wi-fi|bluetooth|tv signal|mobile signal|radio frequency wave|wifi signal|tv waves
 microwave|micro wave|micro waves|microwave radiation|microwave ray
 x ray|x-rays|xrays|rontgen rays|roentgen rays|x ray wave|x radiation
 ultraviolet|ultraviolet light|ultraviolet rays|ultraviolet ray|uv ray|uva|uvb|uvc|uv radiation|black light|ultraviolet radiation|uv wave
-infrared|infrared light|infrared rays|infrared ray|infrared radiation|ir|heat ray|heat rays|thermal radiation|infrared wave|near infrared|far infrared
+infrared|infrared light|infrared rays|infrared ray|infrared radiation|ir|heat ray|thermal radiation|infrared wave|near infrared|far infrared
 gamma ray|gama ray|gamma ray burst|gamma photon
-ocean wave|ocean waves|sea waves|water waves|wind wave|wave in the sea|wind waves|beach wave|sea swell wave
+ocean wave|ocean waves|sea waves|water waves|wind wave|wave in the sea|beach wave|sea swell wave
 tsunami|tsunamis|megatsunami|seismic sea wave|harbour wave|tidal waves
 shock wave|shock waves|blast wave|shock front|blast|detonation wave
 seismic wave|earthquake waves|earthquake|seismic|body wave
-ultrasound|ultrasonic wave|ultrasonic waves|ultrasound wave|ultrasound waves|ultrasonic sound
+ultrasound|ultrasonic wave|ultrasound wave|ultrasound waves|ultrasonic sound
 gravitational wave|gravitational radiation|ripples in spacetime|gravitation wave
 electromagnetic wave|electromagnetic waves|em waves|em radiation|electromagnetic|electro magnetic wave|em spectrum
 heat wave|heatwave|heat waves
 brain wave|brain waves|brainwave|eeg wave|neural oscillation|alpha wave
 mexican wave|crowd wave|audience wave|la ola|stadium waves
-ripple|ripples|capillary wave|capillary waves|water ripple
+ripple|ripples|capillary wave|water ripple
 cosmic ray|cosmic radiation
 sunbeam|sunbeams|sun rays|sunrays|solar ray|solar rays|ray of sunshine|sunlight|ray of sun|sunshine|shaft of light
 laser|lasers|laser light|laser ray|laser pointer
@@ -135,13 +408,13 @@ radar|radar wave|radar waves|radar beam
 sonar|sonar wave|sonar ping|ping
 infrasound|infrasonic|infrasonic wave|infrasound wave
 p wave|p waves|p-wave|primary waves
-s wave|s waves|s-wave|secondary waves|shear wave|shear waves
+s wave|s waves|s-wave|secondary waves|shear wave
 surface wave|surface waves|love waves|rayleigh waves|ground roll
 transverse wave|transverse waves|transversal wave
-longitudinal wave|longitudinal waves|compression wave|compression waves|compressional waves|longitudal wave
+longitudinal wave|longitudinal waves|compression wave|longitudal wave
 sine wave|sinusoid|sinusoidal wave|sine curve|sin wave|sinewave|sinusoidal
 square wave|squarewave|square waves
-standing wave|standing waves|stationary wave|stationary waves
+standing wave|standing waves|stationary wave
 alpha ray|alpha rays|alpha particles|alpha
 beta ray|beta rays|beta particles|beta
 cathode ray|cathode rays|electron beam|cathode ray tube|crt
@@ -150,13 +423,13 @@ short wave|short wave radio|sw|high frequency|hf
 medium wave|mediumwave|medium wave radio|mw|medium frequency
 fm|fm radio|frequency modulation|fm wave|fm waves
 am|am radio|amplitude modulation|am wave|am waves
-breaker|breakers|breaking wave|surf wave|plunging breaker|spilling breaker|crashing wave|shore break|breaking waves
+breaker|breakers|breaking wave|surf wave|plunging breaker|spilling breaker|crashing wave|shore break
 swell|ocean swell|groundswell|ground swell|swells
 rogue wave|freak wave|monster wave|killer wave|rogue waves|giant wave
 bow wave|bow waves
 sonic boom|sonic booms|supersonic boom
 pressure wave|pressure waves
-matter wave|matter waves|de broglie wave|de broglie waves|electron wave|electron waves
+matter wave|matter waves|de broglie wave|electron wave
 terahertz|terahertz wave|terahertz radiation|t rays|t-rays|terahertz waves|submillimeter wave
 mechanical wave|mechanical waves|elastic wave
 # ---- more of the spectrum and its radio bands
@@ -178,7 +451,7 @@ Incident ray|incident|incoming ray
 Reflected ray|reflection|reflected wave|reflected light
 Refracted ray|refraction|refracted wave|emergent ray
 Extraordinary ray|ordinary ray|e ray|o ray
-Canal ray|canal rays|anode ray|anode rays|positive rays|positive ray
+Canal ray|canal rays|anode ray|positive ray
 Delta ray|delta rays
 Geometric ray|half line|ray in geometry|maths ray|half-line|math ray
 # ---- rays that swim
@@ -193,7 +466,7 @@ Bow shock|bow shock wave
 Lamb wave|lamb waves|plate wave
 Torsional wave|torsional waves|twisting wave
 Pulse|pulse wave|wave pulse|pulses
-Travelling wave|traveling wave|progressive wave|travelling waves|progressive waves
+Travelling wave|traveling wave|progressive wave|travelling waves
 Harmonic|harmonics|overtone|overtones|harmonic wave
 Triangle wave|triangular wave|triangle waves
 Sawtooth wave|sawtooth|saw wave|saw tooth wave|ramp wave

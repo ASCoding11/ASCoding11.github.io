@@ -95,6 +95,7 @@ louella mccoy
 [deep]
 
 [add]
+Lepidus Malmsey
 # ---- short names and spellings for answers the list has
 katniss everdeen|katniss everdeen mellark|catnip|the mockingjay|the girl on fire|katnis|katniss everdean|catniss
 peeta mellark|peeta malark|peeta mellarck|pita|the boy with the bread|boy with the bread

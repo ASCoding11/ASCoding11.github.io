@@ -54,6 +54,10 @@ samoa
 # gems that is four of the 29 in the Abyss.
 
 [add]
+# Two more red, white and blue flags with a badge in the middle, like the Dominican Republic's: Haiti (blue over
+# red, white panel with the arms) and Belize (blue field, red stripes, white disc with the arms).
+Haiti|hayti|haity|republic of haiti
+Belize|belise|british honduras
 # Short forms, nicknames and older names for answers the list has.
 united states|the states|us of a|merica|murica
 united kingdom|gb|united kingdom of great britain and northern ireland|great britain and northern ireland

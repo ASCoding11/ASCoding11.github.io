@@ -122,6 +122,339 @@ brigantine
 [deep]
 
 [add]
+holocene
+pleistocene
+miocene
+pliocene
+eocene
+oligocene
+paleocene|palaeocene
+anthropocene
+neogene
+paleogene|palaeogene
+cyclopropene
+cyclobutene
+cyclooctene
+cyclooctatetraene
+norbornene
+dicyclopentadiene
+vinylbenzene
+chloroethene
+tetrachloroethene
+trichloroethene
+tetrafluoroethylene
+polytetrafluoroethylene
+polyphenylene
+polypropene
+polyethene
+polybutylene
+methylene
+ethylidene
+azobenzene
+bromobenzene
+iodobenzene
+fluorobenzene
+hexachlorobenzene
+nitrotoluene
+trinitrotoluene
+durene
+pseudocumene
+acenaphthene
+acenaphthylene
+biphenylene
+pentalene
+heptalene
+helicene
+corannulene
+annulene
+dendralene
+radialene
+fulvene
+benzopyrene
+picene
+triptycene
+metallocene
+cobaltocene
+nickelocene
+ruthenocene
+uranocene
+selenophene
+benzothiophene
+dibenzothiophene
+carene
+myrcene
+ocimene
+sabinene
+terpinene
+phellandrene
+farnesene
+caryophyllene
+humulene
+bisabolene
+cadinene
+phytoene
+diterpene
+triterpene
+sesterterpene
+tetraterpene
+hemiterpene
+nepheline
+proto oncogene
+pseudogene
+jumping gene
+selfish gene
+dominant gene
+recessive gene
+hox gene
+reporter gene
+marker gene
+housekeeping gene
+vitrine
+organzine
+astatine
+tennessine
+benedictine
+langoustine
+coroutine
+merchant marine
+scream queen
+harvest queen
+pearly queen
+rose queen
+sight screen
+small screen
+full screen|fullscreen
+rear screen
+velvet bean
+winged bean
+yardlong bean
+moth bean
+rice bean
+tepary bean
+scarlet runner bean
+sword bean
+jack bean
+locust bean
+carob bean
+tonka bean
+calabar bean
+coral bean
+hyacinth bean
+cluster bean
+guar bean
+lupin bean
+flageolet bean
+great northern bean
+cranberry bean
+romano bean
+wax bean
+yellow bean
+pea bean
+black turtle bean
+anasazi bean
+edamame bean
+bush bean
+pole bean
+snap bean
+field bean
+urad bean
+self clean
+peen
+ball peen
+yean
+skean
+gean
+zine
+fanzine
+ezine|e zine
+webzine
+terrine
+praline
+poutine
+margarine
+grenadine
+saccharine
+morphine
+nicotine
+codeine
+quinine
+atropine
+strychnine
+theobromine
+theophylline
+creatine
+taurine
+glutamine
+asparagine
+cytosine
+thymine
+tyrosine
+choline
+carnitine
+betaine
+putrescine
+cadaverine
+morpholine
+quinoline
+isoquinoline
+pyrazine
+triazine
+imine
+diamine
+hexamine
+methylamine
+ephedrine
+mescaline
+graphene
+silicene
+germanene
+borophene
+phosphorene
+azulene
+chrysene
+coronene
+cumene
+cyclohexene
+cyclopentadiene
+fluoranthene
+hexene
+heptene
+octene
+decene
+mesitylene
+tetracene
+pentacene
+perylene
+triphenylene
+carbene
+nitrene
+allene
+polyisoprene
+polychloroprene
+polyacetylene
+haute cuisine
+nouvelle cuisine
+bombazine
+tontine
+brilliantine
+crinoline
+mousseline
+galantine
+sistine
+philippine
+nazarene
+magdalene|magdalen
+clementine
+nicene
+hellene
+runner bean
+french bean
+fava bean
+garbanzo bean
+cannellini bean
+adzuki bean|aduki bean
+soya bean
+jumping bean
+mexican jumping bean
+magic bean
+castor bean
+borlotti bean
+black eyed bean
+red bean
+white bean
+haricot bean
+snow queen
+ice queen
+dairy queen
+carnival queen
+may queen
+fairy queen
+red queen
+evil queen
+teen queen
+dancing queen
+disco queen
+pageant queen
+computer screen
+projector screen
+phone screen
+tv screen
+blue screen
+green screen
+title screen
+loading screen
+splash screen
+privacy screen
+rood screen
+folding screen
+movie screen
+cinema screen
+coffee machine
+ice machine
+answering machine
+x ray machine
+karaoke machine
+popcorn machine
+bread machine
+snow machine
+fog machine
+smoke machine
+rowing machine
+voting machine
+war machine
+money machine
+mean machine
+flying machine
+drum machine
+ticket machine
+cash machine
+claw machine
+arcade machine
+copy machine
+photocopy machine
+milking machine
+turing machine
+enigma machine
+rube goldberg machine
+simple machine
+dialysis machine
+mri machine
+cotton candy machine
+candy floss machine
+slushie machine
+bubble machine
+pitching machine
+knitting machine
+espresso machine
+lean mean fighting machine
+accident scene
+music scene
+art scene
+party scene
+love scene
+opening scene
+final scene
+deleted scene
+death scene
+fight scene
+chase scene
+nativity scene
+street scene
+post credits scene
+steam clean
+deep clean
+come clean
+wipe clean
+power clean
+sight unseen
+mean green
+blue jean
+smithereen
+shebeen
+poteen|poitin
+crubeen
+gombeen
+dudeen
 # ---- bean
 coffee bean
 kidney bean
@@ -166,13 +499,14 @@ florentine
 go between|go-between
 
 [drop]
+sabine
+scopolamine
 # Not said with "een", proper names, or not words.
 caesarean
 labyrinthine
 elephantine
 aniline
 murine
-sabine
 amin
 bien
 haen
@@ -186,4 +520,3 @@ reseen
 regreen
 mujahadeen
 benzodiazepine
-scopolamine

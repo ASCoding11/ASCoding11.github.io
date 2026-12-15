@@ -163,6 +163,482 @@ Vocal cords
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+salt and pepper set
+ear defenders
+ear protectors
+welding goggles
+aviator goggles
+varifocals
+readers
+blue light glasses
+rose tinted glasses
+cat eye glasses
+aviators
+wayfarers
+dual monitors
+twin screens
+two monitors
+twin speakers
+loudspeakers
+monitor speakers
+studio monitors
+woofers
+tweeters
+cans
+eye masks
+contacts
+coloured contacts
+eyelash extensions
+under eye patches
+nose pads
+temple tips
+spectacle arms
+glasses arms
+glasses lenses
+binocular lenses
+eyepieces
+oculars
+telescope eyepieces
+opera binoculars
+foot pedals
+piano pedals
+kick drums
+double bass drum
+bass pedals
+hi hat cymbals
+timbales
+congas
+tabla|tablas
+# (merged into tabla)
+spoons percussion
+lummi sticks
+timpani mallets
+drum mallets
+crochet hooks
+ankle weights
+wrist weights
+uneven bars
+kayak paddles
+speed skates
+quad skates
+moon boots
+apres ski boots
+snowboard boots
+mountaineering boots
+work boots
+steel toe boots
+safety boots
+military boots
+jungle boots
+paratrooper boots
+biker boots
+motorcycle boots
+racing boots
+go kart boots
+cycling shoes
+clip in shoes
+spin shoes
+golf spikes
+track spikes
+sprint spikes
+cross country spikes
+football studs
+rugby boots
+cricket shoes
+basketball shoes
+volleyball shoes
+badminton shoes
+squash shoes
+netball trainers
+gym shoes
+pe shoes
+church shoes
+party shoes
+glass slippers
+ruby slippers
+seven league boots
+winged sandals
+earphones
+in ear monitors
+vr controllers
+cochlear implants
+boxing pads
+focus mitts
+sai
+escrima sticks
+poi
+pom poms
+clackers
+ear cuffs
+drop earrings
+clip on earrings
+pillow shams
+tiebacks|tie backs
+curtain tiebacks
+headrests
+door mirrors
+brake pads
+chelicerae
+compound eyes
+halteres
+pelvic fins
+ear flaps
+humps on a camel|camel humps
+eye sockets
+rib pairs
+cranial nerves
+spinal nerves
+salivary glands
+parotid glands
+carotid arteries
+jugular veins
+ureters
+bronchi
+hippocampi
+amygdalae
+thalami
+canines|canine teeth
+eye teeth
+front teeth
+wisdom teeth
+incisors
+ring fingers
+index fingers
+calf muscles
+glutes
+deltoids
+lats
+obliques
+hand grips
+grip strengtheners
+swimming armbands
+swim floats
+ice cleats
+crampons
+snow chains
+tyre chains
+running spikes
+cleat covers
+shoe covers
+boot trees
+cufflink set
+collar stiffeners
+collar stays
+braces for trousers
+garter belt
+sock suspenders
+arm garters
+sleeve garters
+woolly tights
+hold up stockings
+fishnet stockings
+ballet tights
+footless tights
+footies
+no show socks
+sports socks
+hiking socks
+ski socks
+thermal socks
+matching socks
+mitten clips
+earring hooks
+ear wires
+hair clips
+bobby pins
+hair slides
+barrettes
+hair bobbles
+hair ties
+scrunchies
+pigtail bands
+claw clips
+twin hair clips
+hair bows
+shoulder boards
+collar tabs
+riding boots
+jodhpur boots
+paddock boots
+half chaps
+saddlebags
+panniers
+pannier bags
+side bags
+bike panniers
+handlebar grips
+grips
+bar ends
+bar end plugs
+foot pegs
+footrests
+stirrup leathers
+saddle stirrups
+sleigh bells
+jingle bells
+wedding rings
+wedding bands
+promise rings
+friendship bracelets
+best friend necklaces
+bff necklaces
+matching outfits
+twin outfits
+matching pyjamas
+mr and mrs
+king and queen
+prince and princess
+bride and groom figurines
+cake toppers
+oil and vinegar
+oil and vinegar bottles
+cruets
+egg cups
+champagne flutes
+toasting flutes
+toasting glasses
+wedding flutes
+whisky tumblers
+pint glasses
+teacups
+tea for two
+knife and fork set
+chopstick rests
+chopstick set
+bookend set
+candlestick pair
+vases pair
+china dogs
+staffordshire dogs
+foo dogs
+gate pillars
+twin towers
+petronas towers
+dugouts
+sidelines
+touchlines
+kitchen scissors
+grass shears
+monocles
+plimsolls
+galoshes
+puttees
+fishnets
+hold ups
+hot pants
+lederhosen
+harem pants
+palazzo pants
+flares
+skinny jeans
+cords
+waders
+opera gloves
+woolly gloves
+nitrile gloves
+welding gloves
+wingtips
+deck shoes
+boat shoes
+mary janes
+slingbacks
+kitten heels
+court shoes
+chelsea boots
+desert boots
+chukka boots
+jelly shoes
+canvas shoes
+high tops
+skate shoes
+gladiator sandals
+geta
+zori
+tabi
+toe socks
+compression socks
+bed socks
+fluffy socks
+slipper socks
+booties
+baby booties
+baby shoes
+baby socks
+scratch mitts
+hand warmers
+foot warmers
+ear warmers
+salt and vinegar
+cookies and milk
+rock and roll
+thunder and lightning
+day and night
+sun and moon
+black and white
+good and evil
+heaven and earth
+electron pair|electron pairs
+quark and antiquark
+particle and antiparticle
+complex conjugates
+parallel lines
+vertical angles
+chevrons
+dialogue
+pas de deux
+tango
+waltz partners
+ice dance couple
+canoe pair
+see saw|seesaw
+batman and robin
+laurel and hardy
+bonnie and clyde
+romeo and juliet
+ant and dec
+tom and jerry
+sonny and cher
+simon and garfunkel
+mario and luigi
+bert and ernie
+sherlock and watson|holmes and watson
+adam and eve
+jack and jill
+hansel and gretel
+salt n pepa
+thelma and louise
+lilo and stitch
+timon and pumbaa
+woody and buzz
+shrek and donkey
+phineas and ferb
+rick and morty
+sonic and tails
+ben and jerry
+ben and holly
+wallace and gromit
+penn and teller
+cheech and chong
+abbott and costello
+fred and ginger
+mork and mindy
+starsky and hutch
+cagney and lacey
+mulder and scully
+frodo and sam
+han and chewie
+r2d2 and c3po
+c3po and r2d2
+tweedledee and tweedledum|tweedledum and tweedledee
+thing one and thing two
+the twins
+fred and george
+the weasley twins
+the olsen twins
+the winklevoss twins
+romulus and remus
+apollo and artemis
+cain and abel
+jacob and esau
+lewis and clark
+watson and crick
+wright brothers
+power couple
+penguin couple
+seahorse couple
+pigeons
+draft horses
+cheekbones
+ovaries
+fallopian tubes
+inner ears
+cochleas
+forearms
+buttocks
+pecs
+lobes
+optic nerves
+chromosome pairs
+alleles
+earbuds
+air pods|airpods
+ice skates
+roller skates
+spectacles
+dividers
+paddles
+wrist guards
+leg pads
+cricket pads
+bell bottoms
+corduroys
+garters
+sleeves
+cuffs
+lapels
+dance shoes
+bowling shoes
+golf shoes
+spikes
+climbing shoes
+combat boots
+flats
+laces
+heel grips
+whiskers
+paws
+hooves
+cloven hooves
+dragonfly wings
+car seats
+seat belts
+front seats
+barn doors
+gates
+blinds
+pillows
+loveseat
+bathrobes
+salt shakers
+pepper mills
+earring
+castles
+bookend
+peas in a pod
+twin cherries
+double cherries
+avocado halves
+coconut halves
+nut halves
+walnut halves
+almond halves
+hot dog buns
+bones
+jumper leads
+fetters
+leg irons
+kettlebells
+pontoons
+outriggers
+twin hulls
+catamaran hulls
+engines
+propellers
+landing gear
+rotors
+twin rotors
+exhausts
+exhaust pipes
+twin exhausts
+tail fins
+cat ears
+devil horns
+fairy wings
+space buns
+sideburns
+crows feet
+eye bags
 # ---- more spellings for answers the list already has
 shoes|pair of shoes|shoes pair
 socks|pair of socks|socking|sox
@@ -525,7 +1001,7 @@ Pros and cons|ups and downs|ins and outs|odds and ends|rights and wrongs|dos and
 Magnetic poles|north and south poles|poles of a magnet|magnet poles|magnets|magnet
 North pole and south pole|poles|earth's poles|the poles
 Base pairs|dna base pairs|base pair|dna strands|double helix|dna
-Electron pairs|electrons in an orbital|pair of electrons|lone pair|lone pairs
+electrons in an orbital|pair of electrons|lone pair|lone pairs
 Binary stars|binary star|double star|double stars|twin stars
 Gemini|gemini twins|castor and pollux|twins in the stars
 Positive and negative|plus and minus|battery terminals|terminals|electrodes|anode and cathode

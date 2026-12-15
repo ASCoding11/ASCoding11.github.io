@@ -96,6 +96,111 @@ fit to be tied
 [deep]
 
 [add]
+Wrathy
+Raging mad
+Fit to explode
+Ready to explode
+Ready to blow
+About to blow
+Blowing a fuse
+Blew a fuse
+Blowing a gasket
+Blew a gasket
+Flipping out
+Flipped out
+Losing your temper|lost your temper|lost his temper|lost her temper
+Out of temper
+Foul mood
+Evil tempered
+On a short fuse
+Flying off the handle
+Flew off the handle
+Hitting the roof
+Hit the roof
+Through the roof
+Hitting the ceiling
+Going through the roof
+Climbing the walls
+Going off on one
+Kicking off
+Going mental
+Going postal
+Gone postal
+Going nuclear
+Gone nuclear
+Losing the plot
+Having a meltdown
+Throwing a hissy fit|hissy fit
+Spitting fire
+Breathing fire
+Steam coming out of ears|steam coming out of your ears
+Blood boiling
+Seeing red mist|red mist
+All het up
+Sore as a boil
+Angry as a hornet
+Wild with rage
+Blind with rage
+Shaking with rage
+Trembling with rage
+Purple with rage
+Red faced
+Red in the face
+Purple in the face
+Livid with rage
+In a frenzy
+In a passion
+In a pet
+In a fume
+In a rage fit
+In a bate
+In a wax
+In a sulk
+In a fit of pique
+Ruffled
+Furibund
+Fuming mad
+Volcanic
+Explosive
+Tempestuous
+Rancorous
+Acrimonious
+Virulent
+Venomous
+Aggressive
+Truculent
+Resentful of
+Cross tempered
+Snitty
+Snarly
+Scandalised|scandalized
+Stung
+Rage
+Fury
+Wrath
+Ire
+Anger
+Outrage
+Indignation
+Choler
+Spleen
+Pique
+Umbrage
+Annoyance
+Irritation
+Vexation
+Exasperation
+Aggravation
+Displeasure
+Resentment
+Tilted off
+Hella mad
+So mad
+Super mad
+Really mad
+Very angry
+Extremely angry
+Bent out of joint|nose out of joint
 # ---- more spellings for answers the list already has
 mad|big mad|good and mad|maddened
 hopping mad|hopping|fighting mad|boiling mad|raving mad

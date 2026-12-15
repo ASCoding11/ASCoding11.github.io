@@ -187,6 +187,159 @@ Pig race|pig racing
 Ostrich race|ostrich racing
 Wife carrying race|wife carrying
 Teachers race|teachers' race
+3000m|3000 meters|3000 metres
+5000m|5000 meters|5k track race
+10000m|10000 meters
+60m hurdles
+Two mile|2 mile|2 mile race
+10 mile race|ten mile race
+15k|15 km
+Ekiden|marathon relay
+Distance medley relay|DMR
+Sprint medley relay
+Mixed relay
+Shuttle hurdle relay
+Vertical kilometer|vertical kilometre
+Orienteering|orienteering race
+Rogaining|rogaine
+Adventure race|adventure racing
+Swimrun
+Aquabike
+Off-road triathlon|xterra
+Quadrathlon
+Multisport race
+Paddleboard race|SUP race|stand up paddle race
+Surf lifesaving race|surf race
+Beach sprint
+Beach flags
+Madison
+Omnium
+Elimination race|devil take the hindmost|miss and out
+Points race
+Team sprint
+Gravel race|gravel racing
+Downhill mountain bike race|downhill mtb
+Cross country mountain bike race|xc mtb
+Six day race
+Derny race
+Velodrome race|track cycling race
+Unicycle race
+Penny farthing race
+Tandem race
+Alleycat race|alleycat
+Handcycle race
+Sports car race|sportscar racing
+GT race|gt racing
+Autocross
+Oval racing|oval race
+Sprint car race|sprint car racing
+Banger racing|banger race
+Truck race|truck racing|lorry racing
+Tractor race
+Ice racing|ice race
+Beach race|sand racing
+Hydroplane race|hydroplane racing
+Offshore powerboat race
+Sidecar race|sidecar racing
+Flat track race|flat track racing
+Quad race|atv race|quad racing
+Hovercraft race
+Office chair race
+Cardboard boat race
+Pumpkin regatta|pumpkin boat race
+Frog race
+Cockroach race
+Hamster race
+Mouse race
+Rabbit race|rabbit hopping
+Donkey race
+Mule race
+Goat race
+Sheep race|sheep racing
+Chicken race
+Llama race
+Yak race
+Buffalo race|kambala
+Bull race|karapan sapi
+Elephant race
+Reindeer race|reindeer racing
+Ferret race
+Dachshund race|wiener dog race
+Corgi race
+Whippet race|whippet racing
+Channel swim
+Ice swim|ice swimming
+Marathon swim|marathon swimming
+Windsurfing race
+Kitesurfing race|kite race
+Surfski race
+Outrigger canoe race|outrigger race|va'a
+Head race
+Bumps race|bumps
+Ski mountaineering race|skimo
+Snowshoe race
+Skijoring
+Skating marathon|elfstedentocht
+Endurance riding|endurance ride
+Quarter horse race
+Chuckwagon race|chuckwagon racing
+Pony race|pony racing
+Bareback race
+Slow bicycle race|slow bike race|slow race
+Space hopper race
+Pogo stick race
+Roller skating race|roller skate race
+Skateboard race|downhill skateboarding
+Scooter race
+Inline skating race|rollerblade race
+Stilt race
+Bear crawl race
+Leapfrog race
+Hula hoop race
+Waiters race
+Santa run|santa dash
+Zombie run
+Bubble run|foam run
+Glow run|neon run
+Coal carrying race|coal race
+Bog snorkelling|bog snorkeling
+Outhouse race
+Pram race
+Cardboard sled race
+Inflatable race
+Race against time|race against the clock
+Speedrun|speed run
+Race to the bottom
+Leadership race
+Mayoral race|race for mayor
+Governor's race|gubernatorial race
+AI race
+Sim racing|sim race
+Time attack
+Virtual race
+Multi-day race
+Mass start|mass start race
+Paper chase|hare and hounds
+Solar car race|solar challenge
+Electric car race
+Pedal car race
+Toy car race|hot wheels race
+Model boat race
+Robot race
+Land yacht race|land sailing|sand yacht race
+Ice yacht race|ice boating
+Rowing regatta
+Kayak cross
+Canoe marathon
+Whitewater race|wildwater racing
+Rally raid
+Cross country ski race|ski marathon
+Snowboard race|parallel giant slalom
+Cyclosportive|sportive
+Gran fondo
+Prediction run
+Pooh sticks|poohsticks
+Marble race|marble run race
 # Other names for answers the list has.
 sprint|40 yard dash|50 yard dash|60m|60 meters|100 metres|sprinting|sprint race|100 meter dash|100m dash
 marathon|chicago marathon|berlin marathon|tokyo marathon|paris marathon|los angeles marathon|marathon race

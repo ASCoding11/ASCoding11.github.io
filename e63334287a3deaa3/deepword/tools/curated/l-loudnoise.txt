@@ -218,11 +218,12 @@ boat horn
 thunderclap
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
 thunder|thunder and lightning|rumble of thunder|thunderbolt|clap of thunder
 thunderstorm|thunder storm|thunderstorms|storms|electrical storm
 lightning|lightning strike|lightning bolt|lightening|bolt of lightning
-drum|bass drum|snare drum|snare|kick drum|bongos|bongo drums|drumming|drummer|drum set|steel drums|timpani|kettle drum|taiko drums|djembe
+drum|bass drum|snare drum|snare|kick drum|bongos|bongo drums|drumming|drummer|drum set|timpani|kettle drum|djembe
 fireworks|fireworks display|firework display|bonfire night|firework show|roman candle|pyrotechnics|fire works
 siren|air raid siren|tornado siren|police siren|ambulance siren|fire siren|klaxon|warning siren|emergency siren
 alarm|burglar alarm|house alarm|security alarm|intruder alarm|fire drill|fire bell|car alarms|alarms|alarm bell|alarm clocks
@@ -289,7 +290,7 @@ washing machine|washer|washing machines|spin cycle
 door|doors|door slamming|slammed door|banging door|creaky door|squeaky door|garage door|creaking door|door bell
 phone|phones|telephone|mobile phone|cell phone|phone ringing|mobile|landline
 tv|tvs|telly|loud tv|adverts|commercials
-construction|construction site|construction work|building work|builders|construction workers|building works
+construction|construction site|construction work|building work|building works
 leaf blower|leafblower|leaf blowers|blower|snow blower|snowblower
 smoke detector|smoke detectors|carbon monoxide alarm|carbon monoxide detector|fire detector
 kettle whistle|whistling kettle|pressure cooker|tea kettle|kettle whistling
@@ -407,7 +408,7 @@ Elk|stag|moose|deer|red deer|bugling elk|roaring stag
 Coyote|jackal|coyotes
 Fox|foxes|screaming fox|vixen
 Hippo|hippopotamus|hippos
-Alligator|crocodile|gator|bellowing alligator
+Alligator|crocodile|gator|bellowing alligator|alligators
 Rattlesnake|rattle snake|rattler
 Chicken|hen|chickens|hens
 Turkey|turkeys|gobbling turkey
@@ -437,7 +438,7 @@ Town crier|auctioneer|announcer|commentator
 Crying|cry|wailing|wail|bawling|sobbing|tears
 Voice|loud voice|my voice|voices|mouth|vocal cords
 People|person|humans|human|loud people|me|noisy people
-Students|pupils|schoolkids|teenagers|teens|boys|girls|year 7
+Students|pupils|schoolkids|teens|boys|girls|year 7
 Yodel|yodelling|yodeling|yodeler
 # ---- places and events
 Football match|football game|soccer match|match|sports game|basketball game|game|sporting event
@@ -504,7 +505,7 @@ Video game|video games|xbox|playstation|games console|gaming|computer game|fortn
 Printer|photocopier|dot matrix printer|copier
 Typewriter|keyboard|typing|mechanical keyboard
 Dial up modem|modem|dial up|fax machine
-Pots and pans|pans|saucepans|pan|pots|saucepan|pan lids|banging pots|pots n pans
+Pots and pans|pans|saucepans|pan|pots|saucepan|banging pots|pots n pans
 Chair scraping|scraping chair|chairs|chair|dragging furniture|chair legs|squeaky chair
 Nails on a chalkboard|fingernails on a blackboard|chalkboard|blackboard|chalk|nails on chalkboard|squeaky chalk|nails on a blackboard
 Crisp packet|crisp packets|bag of crisps|crisps|chip bag|bag of chips|crisp bag|wrapper|wrappers|sweet wrappers|rustling packet
@@ -513,6 +514,532 @@ Sewing machine|sewing machines
 Dropped book|book dropping|slammed book|falling books|dropping a book
 Locker|lockers|locker door|slamming locker
 Basketball|bouncing basketball|bouncing ball|ball|dribbling basketball|squeaky trainers|squeaking sneakers
+air horn
+car horn
+fire alarm
+car alarm
+alarm clock
+school bell
+bells
+ship bell
+carillon
+drum kit|drums
+taiko drum|taiko|taiko drums
+steel drum|steel pan|steel drums
+drumline
+rock concert
+car stereo
+french horn
+baritone horn
+flugelhorn
+electric guitar
+drum machine
+synthesizer
+xylophone
+glockenspiel
+marimba
+triangle
+cajon
+washboard
+spoons
+whistle blowing
+police whistle
+dog whistle
+slide whistle
+duck call
+ram horn
+foghorns
+lighthouse horn
+rocket firework
+catherine wheel
+sparkler
+m80
+landmine
+mortar
+revolver
+handgun
+air rifle
+nail bomb
+bomb disposal
+missile
+missile launch
+rocket launch
+jet engine
+fighter jet
+air show
+biplane
+glider tow plane
+seaplane
+military helicopter
+apache helicopter
+air ambulance
+drone swarm
+hot air balloon burner
+blimp
+airship
+f1 car
+race car
+motocross
+superbike
+lorry
+eighteen wheeler
+cement truck
+tow truck
+road sweeper
+snowplough|snowplow
+snowmobile
+container ship
+tugboat
+steamship
+paddle steamer
+foghorn ship
+tram
+metro
+diesel train
+train brakes
+pile up
+rev
+burnout
+pneumatic drill
+jigsaw
+band saw
+lathe
+welding
+blowtorch
+bulldozers
+crane horn
+controlled explosion
+rock crusher
+stone crusher
+steel mill
+foundry
+paper mill
+windmill
+wind turbine
+power station
+turbine
+transformer hum
+log splitter
+vacuum cleaner
+hoover
+carpet cleaner
+floor polisher
+steam cleaner
+stand mixer
+ice maker
+fridge
+dehumidifier
+boiler
+radiator
+water pipes
+plumbing
+shower
+tap
+bath filling
+tumble drier
+fan heater
+electric toothbrush
+electric shaver
+clippers
+smoke alarm
+beeping
+reversing lorry
+reversing alarm
+truck reversing
+fire alarm bell
+air raid
+emergency broadcast
+public address
+air horns
+foam finger
+football fans
+goal celebration
+goal
+touchdown
+home run
+crowd roar
+mexican wave
+pep rally
+fans cheering
+supporters
+hooligans
+rugby match
+boxing match
+wrestling
+monster truck rally
+demolition derby
+rodeo
+bullfight
+horse race
+dog race
+motor race
+superbowl|super bowl
+world cup
+olympics
+marathon
+starters pistol
+tennis grunt
+grunting
+weightlifter
+gym
+dropping weights
+basketball bounce
+ball hitting
+bat
+baseball bat
+cricket bat
+golf swing
+skittles
+ice hockey
+hockey puck
+trampoline
+bouncy castle
+roller coaster riders
+dodgems|bumper cars
+ghost train
+water park
+slides
+fun house
+haunted house
+zombie
+ghost
+banshee
+werewolf
+king kong
+giant
+troll
+ogre
+dragon roar
+thunder god
+thor
+zeus
+poseidon
+gremlin
+twins
+triplets
+crying baby
+teenager|teenagers
+grandad
+grandma
+uncle
+aunt
+neighbour|neighbor
+noisy neighbours
+upstairs neighbours
+flatmate
+roommate
+wedding
+wedding reception
+stag do
+hen party
+new years eve
+guy fawkes night
+fourth of july|independence day
+diwali
+chinese new year
+lion dance
+dragon dance
+samba band
+street parade
+market trader
+football commentator
+sports commentator
+radio dj
+presenter
+preacher
+politician
+football chant
+army
+soldiers marching
+marching
+war
+battle
+battlefield
+air strike
+bombing
+spitfire
+tank fire
+warship
+battleship
+submarine
+torpedo
+depth charge
+sonar ping
+mount st helens
+vesuvius
+pinatubo
+etna
+supervolcano
+lava
+pyroclastic flow
+thundercloud
+supercell
+storm
+tin roof
+storm surge
+breakers
+flood
+dam
+iguazu falls
+falling rocks
+cave in
+collapse
+bushfire
+house fire
+gas explosion
+boiler explosion
+car bomb
+shockwave
+comet
+big bang
+supernova
+howler monkey
+blue whale
+lioness
+leopard
+jaguar
+cheetah
+panther
+cougar
+mountain lion
+lynx
+bobcat
+wildcat
+reindeer
+yak
+camel
+llama
+zebra
+rhino
+pony
+mare
+stallion
+pigs squealing
+boar
+warthog
+dingo
+bloodhound
+basset hound
+german shepherd
+rottweiler
+terrier
+jack russell
+dachshund
+pug
+dogs barking
+barking dog
+pack of wolves
+cats fighting
+siamese cat
+alley cat
+swans
+jay
+blue jay
+starling|starlings
+# (merged into starling)
+pigeons
+doves
+african grey parrot
+lorikeet
+kea
+conure
+cockerel crowing
+guinea pig
+hamster wheel
+great tit
+song thrush
+wren
+corncrake
+curlew
+lapwing
+oystercatcher
+common loon
+sandhill crane
+crane bird
+whooping crane
+trumpeter swan
+cranes
+flamingos
+penguins
+emperor penguin
+gannets
+puffins
+kittiwakes
+coqui frog
+cane toad
+gecko
+tokay gecko
+# (merged into alligator)
+tortoise
+hissing cockroach
+locust swarm
+mosquito
+fly
+bluebottle
+hornets nest
+bees nest
+mole cricket
+periodical cicada
+orangutan
+baboon
+mandrill
+macaque
+lemur
+indri
+gelada
+capuchin
+elephants trumpeting
+trumpeting
+lions roaring
+bull elephant
+squawk
+whine
+hoot
+toot
+buzz
+hum
+rumble
+roar of engines
+crash bang wallop
+thud
+thump
+clatter
+clang
+crack
+whack
+slam
+door slam
+slamming door
+cupboard door
+car door
+gate
+creaking gate
+creaky floorboard
+stomping feet
+running
+boots on stairs
+stairs
+falling over
+dropping plates
+glass bottle
+bottle bank
+bin day
+dropping pans
+pan lid|pan lids
+wooden spoon
+cooking
+frying
+sizzling
+pressure cooker whistle
+champagne cork
+fizzy drink
+can opening
+crunching crisps
+chewing
+slurping
+eating
+gulping
+gargling
+nose blowing
+blowing nose
+throat clearing
+yawning
+wheezing
+humming
+beatboxing
+rapping
+belting
+opera
+choirs
+pop star
+rock star
+lead singer
+heavy metal singer
+death metal
+screamo
+punk band
+guitarist
+bassist
+trumpeter
+piper
+bagpiper
+tuba player
+music teacher
+school orchestra
+school choir
+school assembly
+school play
+corridor
+hallway
+school trip
+coach trip
+bus station
+train station
+railway station
+airport terminal
+air traffic
+helipad
+shipyard
+docks
+port
+harbour
+construction worker|construction workers
+builder|builders
+plumber
+roofer
+scaffolding
+scaffolders
+tarmac
+pothole repair
+road digger
+fire engine siren
+fire fighters
+police helicopter
+police dog
+shop alarm
+till
+cash register
+barcode scanner
+vending machine
+slot machine
+casino
+bingo hall
+claw machine
+gamer
+computer fan
+laptop fan
+hard drive
+paper shredder
+alarm ringtone
+emergency alert
+bass music
+drum and bass
+hip hop
+grime
+reggae sound system
+classical music
+1812 overture
+cannons in the 1812 overture
+brass section
+percussion
+percussion section
+timpani roll
+drum roll
+cymbal crash
+hi hat
+tom drum
+floor tom
+gong bath
+singing bowl
+temple bell
+chinese gong
+firecracker string
+lion dance drums
+foghorn horn
+steam whistle
+factory whistle
+mill whistle
+claxon
 
 [drop]
 

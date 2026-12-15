@@ -140,5 +140,33 @@ dr nutcase
 angel kitty
 reptillus maximus
 pizza planet truck
+# More from the films: Andy's robot and snake, Sid's other toys, Emily and Daisy, Totoro, the Toy Story Toons and TV specials, and the crew of Lightyear (the film Andy saw).
+Robot
+Snake
+Legs
+Frog
+Jingle Joe
+Walking Car
+Emily
+Daisy
+Totoro
+Neptuna
+Fast Food Buzz
+Captain Suds
+Sox
+Izzy Hawthorne
+Mo Morrison
+Darby Steel
+Alisha Hawthorne
+Commander Burnside
+Zyclops
+Ivan
+Kiko
+Transitron
+Mr Jones
+Ron
+Pocketeers
+Battlesaurs
+Cleric
 
 [drop]

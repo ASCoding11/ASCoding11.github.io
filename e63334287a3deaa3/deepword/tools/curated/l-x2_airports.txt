@@ -54,3 +54,531 @@ Kansai
 Ninoy Aquino
 O.R. Tambo
 Ben Gurion
+
+[add]
+Newark|newark liberty|ewr
+JFK|john f kennedy|kennedy airport|new york jfk
+LAX|los angeles international|los angeles
+Miami|miami international|mia
+San Francisco|san francisco international|sfo
+Orlando|orlando international|mco
+Las Vegas|mccarran|harry reid|las vegas airport
+Phoenix Sky Harbor|phoenix|phx
+Tampa|tampa international
+Fort Lauderdale|fort lauderdale hollywood
+Nashville|nashville international|bna
+Austin|austin bergstrom|aus
+Portland|portland international|pdx
+Westchester|white plains
+Islip|long island macarthur
+Stewart International
+Harrisburg
+Syracuse
+Rochester
+Key West
+Pensacola
+Orlando Sanford
+St. Pete-Clearwater
+Asheville
+Greensboro|piedmont triad
+Huntsville
+Mobile
+Baton Rouge
+Lexington
+Dayton
+Green Bay
+Sioux Falls
+Rapid City
+Billings
+Bozeman
+Missoula
+Jackson Hole
+Colorado Springs
+Aspen
+Vail|eagle county
+Corpus Christi
+McAllen
+Wichita
+Fayetteville Arkansas|northwest arkansas
+Santa Barbara
+Fresno
+Juneau
+Saipan
+Pago Pago
+Majuro
+Palau
+Tarawa
+Funafuti
+Honiara
+Port Vila
+Suva
+Nuku'alofa
+Niue
+Townsville
+Sunshine Coast
+Broome
+Logan|boston logan|boston
+Dulles|washington dulles
+San Jose|mineta san jose
+Oakland
+Sacramento
+Ontario International|ontario airport
+John Wayne|santa ana airport|orange county airport
+Burbank|hollywood burbank
+Long Beach Airport
+Palm Springs
+Kansas City
+St. Louis Lambert|lambert|st louis airport
+Indianapolis
+Columbus|john glenn columbus
+Cincinnati|cvg
+Cleveland Hopkins
+Pittsburgh
+Raleigh-Durham|rdu
+Richmond
+Norfolk
+Jacksonville
+Palm Beach
+Southwest Florida|fort myers
+Sarasota
+Savannah
+New Orleans|louis armstrong new orleans|msy
+Memphis
+Louisville
+Birmingham-Shuttlesworth
+San Antonio
+El Paso
+Albuquerque
+Tucson
+Reno-Tahoe|reno
+Boise
+Spokane
+Anchorage|ted stevens anchorage
+Fairbanks
+Kahului|maui airport
+Kona
+Lihue
+Hilo
+Milwaukee|mitchell
+Buffalo Niagara|buffalo
+Albany
+Hartford|bradley
+Providence|tf green
+Manchester-Boston Regional
+Portland International Jetport|portland jetport
+Burlington
+Omaha|eppley
+Des Moines
+Oklahoma City|will rogers
+Tulsa
+Little Rock
+Grand Rapids
+Madison
+Charleston
+Myrtle Beach
+Greenville-Spartanburg
+Knoxville
+Chattanooga
+Dallas Love Field|love field
+Houston Hobby|hobby
+Houston|george bush intercontinental|bush intercontinental|iah
+Hartsfield-Jackson|atlanta|atl
+O'Hare|chicago ohare|chicago
+Denver|denver international|dia|den
+Seattle-Tacoma|seattle|seatac
+Detroit Metro|detroit metropolitan|dtw|detroit
+Minneapolis-Saint Paul|minneapolis|msp
+Charlotte Douglas|charlotte
+Calgary
+Edmonton
+Ottawa
+Winnipeg
+Halifax
+Quebec City
+Victoria
+Kelowna
+Saskatoon
+Regina
+St. John's
+Billy Bishop
+Montreal Mirabel|mirabel
+Guadalajara
+Monterrey
+Tijuana
+Puerto Vallarta
+Los Cabos|cabo
+Merida
+Felipe Angeles
+Oaxaca
+Puerto Escondido
+Huatulco
+Mazatlan
+Acapulco
+Cozumel
+Tulum
+Guatemala City|la aurora
+San Salvador
+Tegucigalpa
+Roatan
+Managua
+San Jose Costa Rica|juan santamaria
+Liberia Costa Rica
+Panama City|tocumen
+Havana|jose marti
+Varadero
+Nassau|lynden pindling
+Montego Bay|sangster
+Kingston|norman manley
+Punta Cana
+Santo Domingo|las americas
+Puerto Plata
+San Juan|luis munoz marin
+Aruba|queen beatrix
+Curacao
+Barbados|grantley adams
+Port of Spain|piarco
+St. Maarten|princess juliana
+Antigua
+St. Lucia|hewanorra
+Grand Cayman|owen roberts
+Providenciales
+Bermuda
+El Dorado|bogota
+Medellin|jose maria cordova
+Cartagena
+Cali
+Caracas|maiquetia
+Quito|mariscal sucre
+Guayaquil
+Lima|jorge chavez
+Cusco
+La Paz|el alto
+Santa Cruz|viru viru
+Santiago|arturo merino benitez
+Buenos Aires Ezeiza|ezeiza
+Aeroparque|jorge newbery
+Cordoba
+Mendoza
+Montevideo|carrasco
+Asuncion
+Sao Paulo Congonhas|congonhas
+Viracopos|campinas
+Rio de Janeiro Galeao|galeao|rio
+Santos Dumont
+Brasilia
+Belo Horizonte|confins
+Salvador
+Recife
+Fortaleza
+Manaus
+Porto Alegre
+Curitiba
+Florianopolis
+Belem
+Natal
+London City
+Birmingham
+Bristol
+Glasgow
+Aberdeen
+Belfast
+Newcastle
+Liverpool John Lennon
+East Midlands
+Leeds Bradford
+Cardiff
+Southampton
+Cork
+Shannon
+Paris Beauvais|beauvais
+Nice
+Lyon
+Marseille
+Toulouse
+Bordeaux
+Nantes
+Geneva
+Basel
+Schiphol|amsterdam|amsterdam airport schiphol|ams
+Eindhoven
+Rotterdam
+Brussels Charleroi|charleroi
+Luxembourg
+Berlin Brandenburg|ber|berlin
+Berlin Tegel|tegel
+Dusseldorf
+Hamburg
+Cologne Bonn
+Stuttgart
+Hanover
+Nuremberg
+Leipzig
+Frankfurt Hahn
+Salzburg
+Innsbruck
+Prague|vaclav havel
+Warsaw Chopin|warsaw
+Krakow
+Gdansk
+Wroclaw
+Budapest
+Bratislava
+Bucharest|henri coanda|otopeni
+Sofia
+Belgrade
+Zagreb
+Split
+Dubrovnik
+Ljubljana
+Sarajevo
+Skopje
+Tirana
+Podgorica
+Thessaloniki
+Heraklion
+Rhodes
+Corfu
+Santorini
+Mykonos
+Larnaca
+Paphos
+Malta
+Milan Malpensa|malpensa
+Milan Linate|linate
+Bergamo|orio al serio
+Venice Marco Polo|venice
+Rome Ciampino|ciampino
+Naples
+Catania
+Palermo
+Bologna
+Florence
+Pisa
+Turin
+Cagliari
+Bari
+Malaga
+Alicante
+Valencia
+Seville
+Bilbao
+Palma de Mallorca|palma
+Ibiza
+Tenerife South
+Tenerife North
+Gran Canaria
+Lanzarote
+Fuerteventura
+Menorca
+Porto
+Faro
+Madeira|funchal
+Ponta Delgada
+Bergen
+Trondheim
+Stavanger
+Tromso
+Gothenburg|landvetter
+Stockholm Bromma|bromma
+Malmo
+Billund
+Aarhus
+Reykjavik|keflavik
+Riga
+Tallinn
+Vilnius
+Kyiv Boryspil|boryspil
+Minsk
+Chisinau
+Moscow Sheremetyevo|sheremetyevo
+Moscow Domodedovo|domodedovo
+Moscow Vnukovo|vnukovo
+St Petersburg Pulkovo|pulkovo
+Istanbul Sabiha Gokcen|sabiha gokcen
+Ataturk
+Antalya
+Ankara|esenboga
+Izmir
+Dalaman
+Bodrum
+Tbilisi
+Yerevan|zvartnots
+Baku|heydar aliyev
+Tehran Imam Khomeini|imam khomeini
+Baghdad
+Kuwait
+Bahrain
+Muscat
+Dubai World Central|al maktoum
+Sharjah
+Riyadh|king khalid
+Dammam|king fahd
+Medina
+Amman|queen alia
+Beirut
+Damascus
+Doha|hamad|hamad international
+Casablanca|mohammed v
+Marrakech|menara
+Tangier
+Agadir
+Algiers
+Tunis Carthage|tunis
+Hurghada
+Sharm el Sheikh
+Luxor
+Borg El Arab
+Addis Ababa|bole
+Nairobi|jomo kenyatta
+Mombasa
+Kilimanjaro
+Dar es Salaam|julius nyerere
+Zanzibar
+Entebbe
+Kigali
+Lagos|murtala muhammed
+Abuja
+Accra|kotoka
+Dakar|blaise diagne
+Abidjan
+Cape Town
+King Shaka|durban
+O.R. Tambo|johannesburg|joburg
+Lanseria
+Windhoek
+Victoria Falls
+Harare
+Lusaka
+Gaborone
+Maputo
+Mauritius|sir seewoosagur ramgoolam
+Seychelles
+Antananarivo
+Luanda
+Kinshasa
+Douala
+Khartoum
+Indira Gandhi|delhi|delhi airport
+Chhatrapati Shivaji|mumbai|bombay airport
+Bangalore|kempegowda|bengaluru
+Chennai
+Kolkata|netaji subhas chandra bose
+Hyderabad|rajiv gandhi
+Kochi|cochin
+Goa|dabolim|mopa
+Ahmedabad
+Pune
+Jaipur
+Lucknow
+Amritsar
+Thiruvananthapuram|trivandrum
+Navi Mumbai
+Noida|jewar
+Karachi|jinnah
+Lahore|allama iqbal
+Islamabad
+Dhaka|shahjalal
+Kathmandu|tribhuvan
+Colombo|bandaranaike
+Male|velana
+Kabul
+Tashkent
+Almaty
+Astana
+Bishkek
+Ulaanbaatar
+Beijing Capital|beijing|pek
+Shanghai Hongqiao|hongqiao
+Shanghai Pudong|pudong|pvg
+Shenzhen|bao an
+Chengdu Tianfu|tianfu
+Chengdu Shuangliu|shuangliu
+Chongqing|jiangbei
+Kunming|changshui
+Xian|xianyang
+Hangzhou|xiaoshan
+Nanjing|lukou
+Wuhan|tianhe
+Xiamen
+Qingdao
+Changsha
+Zhengzhou
+Shenyang
+Dalian
+Harbin
+Tianjin
+Urumqi
+Haikou
+Sanya
+Fuzhou
+Guiyang
+Nanning
+Lhasa
+Macau
+Taipei Songshan|songshan
+Kaohsiung
+Seoul Gimpo|gimpo
+Busan|gimhae
+Jeju
+Osaka Itami|itami
+Chubu Centrair|centrair|nagoya
+New Chitose|sapporo
+Fukuoka
+Naha|okinawa
+Kobe
+Sendai
+Hiroshima
+Pyongyang|sunan
+Vladivostok
+Bangkok Don Mueang|don mueang
+Phuket
+Chiang Mai
+Krabi
+Koh Samui|samui
+Hanoi|noi bai
+Ho Chi Minh City|tan son nhat|saigon
+Da Nang
+Long Thanh
+Phnom Penh
+Siem Reap
+Vientiane
+Yangon
+Penang
+Kota Kinabalu
+Kuching
+Langkawi
+Changi|singapore|singapore changi
+Soekarno-Hatta|jakarta|cgk
+Bali|ngurah rai|denpasar
+Surabaya
+Yogyakarta
+Medan|kualanamu
+Ninoy Aquino|manila|naia
+Clark
+Cebu|mactan cebu
+Davao
+Brunei
+Dili
+Port Moresby
+Sydney|sydney kingsford smith|kingsford smith
+Brisbane
+Perth
+Adelaide
+Gold Coast
+Cairns
+Darwin
+Hobart
+Canberra
+Western Sydney|badgerys creek
+Christchurch
+Wellington
+Queenstown
+Nadi
+Papeete|faaa|tahiti
+Noumea
+Apia
+Guam
+Tonga
+Rarotonga
+Easter Island|mataveri
+Galapagos

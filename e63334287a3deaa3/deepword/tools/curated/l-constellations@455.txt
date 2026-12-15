@@ -97,3 +97,13 @@ equuleus
 leo minor
 canes venatici
 piscis austrinus
+Cerberus
+Felis
+Noctua
+Turdus Solitarius
+Rangifer
+Taurus Poniatovii
+Gallus
+Vespa
+Apis
+Musca Borealis

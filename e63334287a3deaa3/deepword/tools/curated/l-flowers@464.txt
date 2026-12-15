@@ -126,5 +126,17 @@ linnea
 devil in the bush
 jessamine
 rose of sharon
+# More flowers given as girls' names (batch 13): Nerine, Celandine, Wisteria, Acacia, Cassia, Lantana, Sage (salvia),
+# Briar (the briar rose), Begonia, Orchid.
+nerine
+celandine
+wisteria
+Acacia
+Cassia
+lantana
+sage
+briar
+begonia
+orchid
 
 [drop]

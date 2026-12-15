@@ -206,5 +206,147 @@ green banana
 hop shoots
 broccoli sprouts
 wheatgrass
+# ---- batch 18: more green vegetables the list has
+green zebra tomato
+scarlet runner beans
+sword bean
+indian flat beans
+eight ball zucchini
+costata romanesco zucchini
+tatume squash
+chilacayote
+trombetta squash
+japanese cucumber
+chinese cucumber
+west indian gherkin
+suyo long cucumber
+lovage
+borage
+sea rocket
+scurvy grass
+garlic mustard
+hairy bittercress
+curly dock
+wild mustard greens
+shepherd's purse
+salad burnet
+milkweed pods
+fireweed shoots
+sochan
+bladder campion
+tree collards
+walking stick kale
+siberian kale
+perpetual kale
+ethiopian kale
+senposai
+wasabi greens
+mustard spinach
+zenmai
+tara no me
+junsai
+mitsuba
+okahijiki
+nalmul greens
+bom dong
+chamnamul
+gondre
+sweet leaf
+cha om
+pea eggplant
+ponnanganni
+agathi keerai
+pirandai
+vallarai
+avarakkai
+garden egg leaves
+scent leaf
+utazi
+oha leaves
+afang
+uziza leaves
+soko
+ebolo
+spider plant
+black nightshade
+cowpea leaves
+okra leaves
+morogo
+chepil
+quelites
+papalo
+romeritos
+quinoa leaves
+huacatay
+chayote leaves
+taiwanese lettuce
+water lily stems
+snow vegetable
+wolfberry leaves
+indian aster
+fish mint
+bitter gourd leaves
+daylily shoots
+gutweed
+caraflex cabbage
+drumhead cabbage
+late flat dutch cabbage
+joi choi
+speckled lettuce
+deer tongue lettuce
+tom thumb lettuce
+baby leaf salad
+sugarloaf chicory
+grumolo chicory
+chicory greens
+# (merged into celery leaf)
+baby fennel
+wild fennel
+clemson spineless okra
+green kohlrabi
+kohlrabi greens
+nasturtium leaves
+hosta shoots
+perpetual spinach
+strawberry spinach
+saltbush
+karkalla
+sea blite
+sea fennel
+sea arrowgrass
+oyster leaf
+broccoli leaves
+cauliflower leaves
+chickpea leaves
+tokyo bekana
+chinese savoy
+michihili cabbage
+yam leaves
+brooklime
+asparagus pea
+big jim pepper
+sivri biber
+gochu
+puha
+wood sorrel
+ground elder
+sea aster
+gongura
+water mimosa
+chipilin
+huauzontle
+sunflower sprouts
+# (merged into sea grape)
+fuki
+green mango
+green jackfruit
+ash gourd
+winter melon
+cardoon
+purple sprouting broccoli
+radish sprouts
+water bamboo
+lemongrass
+wax beans
 
 [drop]

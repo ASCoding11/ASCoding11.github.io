@@ -226,6 +226,81 @@ Planula
 Ephyra
 Pluteus
 Bipinnaria
+poussin
+kitling
+teg
+gimmer
+theave
+ewe lamb
+tup lamb
+wether lamb
+porker
+farrow
+grilse
+peal
+finnock
+instar
+brocket
+knobber
+spitter
+spiker
+staggard
+spring chicken
+bullock
+steer
+fuzzy
+piggy
+tumbler
+stag calf
+hind calf
+buck kid
+doe kid
+doeling
+buckling
+wether kid
+ram lamb
+sprag
+sild
+brit
+sardine
+jack
+squealer
+cyprid
+glaucothoe
+cercaria
+miracidium
+redia
+actinotroch
+pilidium
+tornaria
+auricularia
+echinopluteus
+doliolaria
+brachiolaria
+amphiblastula
+parenchymella
+microfilaria
+oncosphere
+cysticercus
+triungulin
+planidium
+bagworm
+armyworm
+budworm
+webworm
+bollworm
+earworm
+tent caterpillar
+rat tailed maggot
+chigger
+seed tick
+caddisworm
+superworm
+white grub
+rootworm
+corn borer
+cydippid larva
+antlion larva
 
 [drop]
 

@@ -96,6 +96,181 @@ yellow bellied
 [deep]
 
 [add]
+scaredy
+frighted
+fearing
+afraid of the dark
+terrorised
+traumatised
+paralysed
+panic struck
+dread filled
+dreading
+filled with dread
+full of fear
+full of dread
+horror stricken
+awestruck
+awed
+cowering in fear
+craven hearted
+pigeon hearted
+mouse hearted
+chicken livered
+weak hearted
+fainting
+swooning
+pale
+pallid
+blanched
+ashen faced
+pale as a ghost
+white as a ghost
+white faced
+grey faced
+green around the gills
+nervous as a cat
+nervous as a kitten
+hot and bothered
+het up
+in a panic
+in a sweat
+in a twitter
+in a tizz
+in a flutter
+aflutter
+all of a flutter
+all of a tremble
+all of a dither
+all a tremble
+atremble
+aquiver
+quaky
+shuddery
+shivering in my shoes
+quaking in my boots
+knees knocking
+knock kneed
+teeth chattering
+hair standing on end
+hackles raised
+blood ran cold
+frozen with fear
+frozen in fear
+scared out of my wits
+scared witless
+scared silly
+scared stupid
+scared to bits
+scared sick
+sick with fear
+sick with worry
+worried sick
+worried to death
+frightened to death
+frightened out of my wits
+frightened stiff
+terrified out of my mind
+petrified with fear
+spooked out
+creeped
+freaked
+wigging out
+flipping out
+bugging out
+shook up
+all shook up
+shaken up
+rattled to the core
+unstrung
+unhinged
+undone
+unmanned
+discomposed
+discomfited
+disconcerted
+nonplussed
+thrown
+flummoxed
+distraught
+beside oneself
+beside myself
+overcome
+overwhelmed
+gripped by fear
+seized with fear
+consternated
+in consternation
+anguished
+tormented
+tortured
+harrowed
+harried
+hounded
+haunted by fear
+cagey
+guarded
+leery
+chary
+suspicious
+mistrustful
+distrustful
+hesitant
+reluctant
+diffident
+shy
+bashful
+self conscious
+insecure
+unsure
+doubtful
+indecisive
+vacillating
+wavering
+irresolute
+sissy
+wussy
+chickened out
+bottled it
+lost your nerve
+lost his nerve
+lost nerve
+lost bottle
+funky
+in a blue funk
+cold footed
+cowering under the covers
+hiding under the bed
+jumping at shadows
+jumpy as a cat
+skittery
+flighty
+hypervigilant
+hyperalert
+on guard
+on high alert
+on alert
+tense as a drum
+wound up
+wound tight
+strung out
+stressed out
+frazzled
+frayed
+on the edge
+at the edge of your seat
+on the edge of your seat
+heart pounding
+heart racing
+heart skipped a beat
+breathless
+gasping
+hyperventilating
+sweaty palmed
+clammy
+goosebumpy
+goose fleshed
+bristling
 # ---- more spellings for answers the list already has
 afraid|fraid|afraid for my life
 afeard|afeared

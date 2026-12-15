@@ -182,6 +182,158 @@ kooikerhondje
 [deep]
 
 [add]
+Basset Griffon Vendeen
+Belgian Sheepdog
+Belgian Tervuren
+Belgian Laekenois
+Belgian Groenendael
+Berger Blanc Suisse
+Berger des Pyrenees|pyrenean shepherd
+Berger de Beauce
+Berger de Brie
+Bosnian Coarse-haired Hound
+Bosnian Tornjak
+British Bulldog
+Banter Bulldogge
+Bandog
+Bagel Hound
+Beabull
+Bocker
+Bugg
+Boglen Terrier
+Bassetoodle
+Boxerdoodle
+Bernese Golden Mountain Dog
+Boxweiler
+Bullypit
+Beagador
+Bassador
+Bichon Havanais
+Bichon Maltais
+Bichon Bolognese
+Bichon Tenerife
+Blue Heeler
+Bluetick
+Blue Gascony Basset
+Blue Gascony Griffon
+Bavarian Schweisshund
+Bracco Italiano
+Braque d'Ariege
+Braque Belge
+Brazilian Fila
+Brazilian Mastiff
+Brazilian Dogo
+Bulldog Campeiro
+Bull and Terrier
+Bully XL|xl bully
+Bully Pocket|pocket bully
+Bull Pei
+Bulloxer
+Basset Fauve
+Basset Bleu
+Brittany Spaniel
+Blenheim Spaniel
+Bea-tzu
+Beaski
+Bossi-Poo
+Boshih
+Bowzer
+Brat
+Boxachi
+Bullhuahua
+Bouvier
+Bullmatian
+Biewer Yorkshire Terrier
+Bolonka Zwetna
+Berner
+Bea-poo
+Bascottie
+Belgian Griffon
+Bluetick Hound
+Bull Daniff
+Saint Bernard Mastiff
+Sapsaree
+Sato
+Shepsky
+Shepadoodle
+Sheprador
+Shug
+Shichon
+Schnoxie
+Siberpoo
+Silky Poo
+Sharpull Terrier
+Shollie
+Shepkita
+Saint Dane
+Saint Weiler
+Shih Apso
+Springador
+Springerdoodle
+Sheltipoo
+Shiranian
+Siberian Retriever
+Snorkie
+Swedish Elkhound|jamthund
+Swedish White Elkhound
+Swiss Hound
+Swiss White Shepherd
+Swiss Shorthaired Pinscher
+Swiss Mountain Dog
+Swiss Laufhund
+Stafford
+Staffordshire Terrier
+Staffy|staffie
+Staffy Bull
+Standard Schnauzer
+Standard Dachshund
+Standard Manchester Terrier
+Standard Poodle
+Standard Pinscher
+Spanish Greyhound
+Spanish Hound
+Spanish Pointer
+Spanish Alano
+Spanish Bulldog
+Spanish Galgo
+Slovak Cuvac
+Slovakian Hound
+Slovakian Wirehaired Pointer
+Smaland Hound
+Smalandsstovare
+Small Swiss Hound
+Small Greek Domestic Dog
+Smooth Coated Collie
+Smooth Dachshund
+Scottish Collie
+Scottish Deerhound
+Scotch Collie
+Scottie
+Sealyham
+Sheltie
+Shetland Collie
+Siberian Laika
+Skye
+Soft Coated Wheaten
+South Russian Shepherd Dog
+Spinone Italiano
+Springer
+Schiller Hound
+Segugio
+Shikoku Inu
+Shiba
+Sussex
+St Bernard
+Swedish Vallhund
+Sabueso
+Shih-poo
+Spoodle
+Sproodle
+Sprocker Spaniel
+Schnauzer Poodle
+Scoodle
+Sharbo
+black mouth cur|blackmouth cur
 # ---- more spellings for answers the list already has
 labrador|black lab|yellow lab|chocolate lab|labrador retreiver|labradore|field labrador|english lab|american lab|silver lab|fox red labrador|labrador dog
 golden retriever|golden retreiver|golden retriver|golden retreaver
@@ -296,7 +448,6 @@ cardigan welsh corgi|cardigan corgi|cardigan|cardi
 american staffordshire terrier|american staffy|american stafford
 american bulldog|american bull dog
 fox terrier|foxie
-scottish deerhound|deerhound
 dandie dinmont terrier|dandie dinmont|dandie
 glen of imaal terrier|glen of imaal
 lagotto romagnolo|lagotto|truffle dog
@@ -347,7 +498,6 @@ Yorkipoo|yorkiepoo|yorkie poo
 Aussiedoodle|aussie doodle|aussiepoo
 Sheepadoodle|sheepdoodle|sheepapoo
 Chiweenie|chiweeny|choxie
-Shih-poo|shihpoo|shipoo|shoodle
 Cavachon
 Pomchi|chiranian|pomahuahua
 Goldador|golden lab|golden labrador

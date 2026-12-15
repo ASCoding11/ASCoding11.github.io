@@ -349,6 +349,172 @@ saradoc brandybuck|saradoc
 esmeralda brandybuck|esmeralda
 paladin took ii|paladin|paladin took
 Sadoc Burrows|sadoc
+gandalf|Mithrandir|Olorin|Gandalf the Grey|Gandalf the White|Greyhame|Incanus|Tharkun
+sauron|Annatar|Gorthaur|Mairon|Dark Lord
+saruman|Curunir|Saruman the White
+morgoth|Melkor|Bauglir
+gollum|Smeagol|Trahald
+aragorn|Strider|Elessar|Thorongil|Telcontar
+arwen|Undomiel|Evenstar
+legolas|Legolas Greenleaf
+frodo|Frodo Baggins|Mr Underhill
+bilbo|Bilbo Baggins
+merry|Meriadoc Brandybuck|Meriadoc
+pippin|Peregrin Took
+samwise gamgee|Sam|Sam Gamgee
+galadriel|Altariel|Artanis|Nerwen|Lady of the Galadhrim
+treebeard|Fangorn
+witch king|Lord of the Nazgul|Witch-king of Angmar
+radagast|Radagast the Brown
+great goblin|Goblin King
+bandobras took|Bullroarer
+fatty bolger|Fredegar Bolger
+gil galad|Ereinion
+turin ii|Turin Turambar|Turin
+Berek
+Rian
+Shank
+Wrot
+Hilda Bianca
+Mrs Maggot
+Willie Banks
+Nahar
+Manwe
+Ulmo
+Aule
+Yavanna
+Mandos|Namo
+Nienna
+Tulkas
+Este
+Irmo|Lorien
+Vaire
+Vana
+Nessa
+Eonwe
+Osse
+Uinen
+Arien
+Tilion
+Ilmare
+Salmar
+Maedhros
+Maglor
+Celegorm
+Caranthir
+Curufin
+Amrod
+Amras
+Fingon
+Finarfin
+Angrod
+Aegnor
+Orodreth
+Gwindor
+Aredhel
+Eol
+Maeglin
+Ecthelion of the Fountain
+Olwe
+Ingwe
+Finwe
+Miriel Serinde
+Indis
+Nerdanel
+Mahtan
+Daeron
+Beleg Cuthalion
+Saeros
+Oropher
+Amdir
+Galdor
+Nellas
+Dior
+Elured
+Elurin
+Earendil
+Tuor
+Voronwe
+Annael
+Gelmir
+Arminas
+Lenwe
+Rog
+Penlod
+Duilin
+Salgant
+Egalmoth of Gondolin
+Erellont
+Aerandir
+Falathar
+Bregolas
+Beor
+Bregor
+Emeldir
+Hurin
+Morwen
+Nienor|Niniel
+Lalaith
+Hador Lorindol
+Galdor the Tall
+Gundor
+Rian of Dor-lomin
+Brandir
+Haldir of Brethil
+Hareth
+Mim
+Ibun
+Khim
+Glaurung
+Carcharoth
+Huan
+Draugluin
+Thuringwethil
+Lungorthin
+Ulfang
+Uldor
+Ulfast
+Ulwarth
+Bor
+Brodda
+Aerin
+Sador
+Androg
+Forweg
+Algund
+Orleg
+Ulrad
+Tar-Elendil
+Erendis
+Aratan
+Ciryon
+Durin VI
+Durin VII
+Nain I
+Thrain I
+Thorin III Stonehelm|Thorin Stonehelm
+Dain I
+Borin
+Gror
+Fror
+Farin
+Groin
+Floi
+Frar
+Loni
+Nali
+Telchar
+Gamil Zirak
+Azaghal
+Dis
+Huorns
+Entwives
+Mewlips
+Rose Cotton
+Uruk-hai
+Black Riders
+Woses
+Beornings
 
 [drop]
 # The Two Trees of Valinor are trees, not characters.

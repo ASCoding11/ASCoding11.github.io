@@ -44,3 +44,826 @@ Sappho
 Zora Neale Hurston
 Tui T. Sutherland
 Astrid Lindgren
+
+[add]
+Charlotte Perkins Gilman
+Kate Chopin
+Edith Wharton
+Henry James
+Willa Cather
+Sinclair Lewis
+Theodore Dreiser
+Upton Sinclair
+Stephen Crane
+O. Henry
+Washington Irving
+James Fenimore Cooper
+Harriet Beecher Stowe
+Frederick Douglass
+Booker T. Washington
+W.E.B. Du Bois
+Paul Laurence Dunbar
+Countee Cullen
+Claude McKay
+Gwendolyn Brooks
+Lorraine Hansberry
+August Wilson
+Eugene O'Neill
+Thornton Wilder
+Edward Albee
+Sam Shepard
+David Mamet
+Neil Simon
+Lin-Manuel Miranda
+Carl Sandburg
+Ezra Pound
+William Carlos Williams
+Wallace Stevens
+E.E. Cummings
+Marianne Moore
+Elizabeth Bishop
+Robert Lowell
+Anne Sexton
+Allen Ginsberg
+Jack Kerouac
+William S. Burroughs
+Lawrence Ferlinghetti
+Gary Snyder
+Charles Bukowski
+Billy Collins
+Mary Oliver
+Rita Dove
+Louise Gluck
+Joy Harjo
+Ocean Vuong
+Nikki Giovanni
+Audre Lorde
+Adrienne Rich
+Robert Hayden
+Henry Wadsworth Longfellow
+John Greenleaf Whittier
+Oliver Wendell Holmes
+James Russell Lowell
+William Cullen Bryant
+Edna St. Vincent Millay
+Sara Teasdale
+Dorothy Parker
+Ogden Nash
+Hilda Doolittle
+Amy Lowell
+Vachel Lindsay
+Edgar Lee Masters
+Robert Penn Warren
+Flannery O'Connor
+Eudora Welty
+Carson McCullers
+Cormac McCarthy
+Philip Roth
+Saul Bellow
+Norman Mailer
+John Updike
+Gore Vidal
+Joseph Heller
+Ken Kesey
+Thomas Pynchon
+Don DeLillo
+David Foster Wallace
+Jonathan Franzen
+Donna Tartt
+Michael Chabon
+Jhumpa Lahiri
+Amy Tan
+Sandra Cisneros
+Julia Alvarez
+Junot Diaz
+Isabel Allende
+Louise Erdrich
+Sherman Alexie
+N. Scott Momaday
+Leslie Marmon Silko
+Octavia Butler
+Ta-Nehisi Coates
+Colson Whitehead
+Jesmyn Ward
+Jacqueline Woodson
+Jason Reynolds
+Kwame Alexander
+Angie Thomas
+Nic Stone
+Elizabeth Acevedo
+Walter Dean Myers
+Christopher Paul Curtis
+Mildred D. Taylor
+Virginia Hamilton
+Sharon Draper
+Jerry Spinelli
+Andrew Clements
+Avi
+Lynne Reid Banks
+Wilson Rawls
+Fred Gipson
+Jean Craighead George
+Scott O'Dell
+Natalie Babbitt
+E.L. Konigsburg
+Lloyd Alexander
+Susan Cooper
+Patricia MacLachlan
+Sharon Creech
+Cynthia Rylant
+R.J. Palacio
+Jennifer Holm
+Gordon Korman
+Wendy Mass
+Rebecca Stead
+Grace Lin
+Kelly Barnhill
+Erin Entrada Kelly
+Katherine Applegate
+Margaret Peterson Haddix
+Brandon Mull
+Chris Colfer
+Christopher Paolini
+Lincoln Peirce
+Rachel Renee Russell
+Tom Angleberger
+Stuart Gibbs
+James Dashner
+Lauren Oliver
+Marie Lu
+Kiera Cass
+Leigh Bardugo
+Holly Black
+Tahereh Mafi
+Victoria Aveyard
+Rainbow Rowell
+Jenny Han
+Karen M. McManus
+Holly Jackson
+E. Lockhart
+Ruta Sepetys
+Markus Zusak
+Laurie Halse Anderson
+Sarah Dessen
+Jay Asher
+Stephen Chbosky
+Ned Vizzini
+Patrick Ness
+Mary Pope Osborne
+Barbara Park
+Megan McDonald
+Ann M. Martin
+Bill Martin Jr.
+Margaret Wise Brown
+Ezra Jack Keats
+Arnold Lobel
+James Marshall
+Kevin Henkes
+Tomie dePaola
+Chris Van Allsburg
+Jon Scieszka
+Lane Smith
+Jon Klassen
+Oliver Jeffers
+Peter H. Reynolds
+Laura Numeroff
+Sandra Boynton
+Robert Munsch
+Robert McCloskey
+Virginia Lee Burton
+H.A. Rey
+Ludwig Bemelmans
+Don Freeman
+Leo Lionni
+Russell Hoban
+Crockett Johnson
+Marc Brown
+Stan and Jan Berenstain
+Norman Bridwell
+Richard Scarry
+Mercer Mayer
+Judith Viorst
+Jan Brett
+Patricia Polacco
+Cynthia Voigt
+Paul Zindel
+Robert Cormier
+Lois Duncan
+Christopher Pike
+Ann Brashares
+Meg Cabot
+Louise Rennison
+Cornelia Funke
+Michael Ende
+Jostein Gaarder
+Erich Kastner
+Johanna Spyri
+Carlo Collodi
+Selma Lagerlof
+Tove Jansson
+Antoine de Saint-Exupery
+Rene Goscinny
+Herge
+Charles Perrault
+Jean de La Fontaine
+Moliere
+Voltaire
+Jean-Jacques Rousseau
+Gustave Flaubert
+Honore de Balzac
+Stendhal
+Emile Zola
+Guy de Maupassant
+Marcel Proust
+Andre Gide
+Colette
+Simone de Beauvoir
+Jean-Paul Sartre
+Samuel Beckett
+Eugene Ionesco
+Marguerite Duras
+Charles Baudelaire
+Arthur Rimbaud
+Paul Verlaine
+Stephane Mallarme
+Guillaume Apollinaire
+Jacques Prevert
+Pierre de Ronsard
+Francois Villon
+Michel de Montaigne
+Francois Rabelais
+Jean Racine
+Pierre Corneille
+Alexandre Dumas fils
+George Sand
+Marguerite Yourcenar
+Georges Simenon
+Antoine Galland
+Gaston Leroux
+Patrick Modiano
+Annie Ernaux
+Michel Houellebecq
+Thomas Mann
+Hermann Hesse
+Bertolt Brecht
+Gunter Grass
+Heinrich Boll
+Rainer Maria Rilke
+Friedrich Schiller
+Heinrich Heine
+E.T.A. Hoffmann
+Erich Maria Remarque
+Stefan Zweig
+Robert Musil
+Patrick Suskind
+W.G. Sebald
+Herta Muller
+Elfriede Jelinek
+Peter Handke
+Friedrich Durrenmatt
+Max Frisch
+Novalis
+Friedrich Holderlin
+Theodor Fontane
+Alexander Pushkin
+Nikolai Gogol
+Ivan Turgenev
+Mikhail Lermontov
+Boris Pasternak
+Mikhail Bulgakov
+Vladimir Nabokov
+Aleksandr Solzhenitsyn
+Anna Akhmatova
+Marina Tsvetaeva
+Osip Mandelstam
+Vladimir Mayakovsky
+Sergei Yesenin
+Maxim Gorky
+Ivan Bunin
+Ivan Goncharov
+Isaac Babel
+Joseph Brodsky
+Yevgeny Zamyatin
+Ayn Rand
+Milan Kundera
+Vaclav Havel
+Karel Capek
+Jaroslav Hasek
+Bohumil Hrabal
+Czeslaw Milosz
+Wislawa Szymborska
+Adam Mickiewicz
+Henryk Sienkiewicz
+Stanislaw Lem
+Olga Tokarczuk
+Joseph Conrad
+Imre Kertesz
+Sandor Marai
+Ismail Kadare
+Orhan Pamuk
+Elif Shafak
+Ivo Andric
+Danilo Kis
+Nikos Kazantzakis
+Constantine Cavafy
+Odysseus Elytis
+George Seferis
+Aeschylus
+Euripides
+Aristophanes
+Hesiod
+Pindar
+Plato
+Aristotle
+Herodotus
+Thucydides
+Plutarch
+Horace
+Catullus
+Lucretius
+Juvenal
+Seneca
+Cicero
+Livy
+Petrarch
+Giovanni Boccaccio
+Dante Alighieri
+Niccolo Machiavelli
+Ludovico Ariosto
+Torquato Tasso
+Alessandro Manzoni
+Giacomo Leopardi
+Luigi Pirandello
+Italo Calvino
+Umberto Eco
+Primo Levi
+Elsa Morante
+Alberto Moravia
+Elena Ferrante
+Natalia Ginzburg
+Cesare Pavese
+Eugenio Montale
+Giuseppe Ungaretti
+Gabriele D'Annunzio
+Giovanni Verga
+Grazia Deledda
+Dario Fo
+Lope de Vega
+Pedro Calderon de la Barca
+Federico Garcia Lorca
+Antonio Machado
+Juan Ramon Jimenez
+Miguel de Unamuno
+Benito Perez Galdos
+Camilo Jose Cela
+Carlos Ruiz Zafon
+Arturo Perez-Reverte
+Javier Marias
+Gustavo Adolfo Becquer
+Rosalia de Castro
+Luis de Gongora
+Francisco de Quevedo
+Saint Teresa of Avila
+Fernando Pessoa
+Luis de Camoes
+Jose Saramago
+Eca de Queiros
+Octavio Paz
+Carlos Fuentes
+Juan Rulfo
+Elena Poniatowska
+Laura Esquivel
+Sor Juana Ines de la Cruz
+Mario Vargas Llosa
+Julio Cortazar
+Adolfo Bioy Casares
+Ernesto Sabato
+Manuel Puig
+Gabriela Mistral
+Roberto Bolano
+Ruben Dario
+Jose Marti
+Alejo Carpentier
+Reinaldo Arenas
+Machado de Assis
+Jorge Amado
+Clarice Lispector
+Carlos Drummond de Andrade
+Cesar Vallejo
+Horacio Quiroga
+Eduardo Galeano
+Mario Benedetti
+Romulo Gallegos
+Rigoberta Menchu
+Derek Walcott
+V.S. Naipaul
+Jamaica Kincaid
+Edwidge Danticat
+Wole Soyinka
+Ngugi wa Thiong'o
+Chimamanda Ngozi Adichie
+Ben Okri
+Buchi Emecheta
+Nadine Gordimer
+J.M. Coetzee
+Alan Paton
+Athol Fugard
+Doris Lessing
+Naguib Mahfouz
+Tayeb Salih
+Nawal El Saadawi
+Mahmoud Darwish
+Abdulrazak Gurnah
+Tsitsi Dangarembga
+Yaa Gyasi
+Trevor Noah
+Leopold Senghor
+Mariama Ba
+Camara Laye
+Amos Tutuola
+Hafez
+Saadi
+Omar Khayyam
+Ferdowsi
+Attar
+Kabir
+Mirza Ghalib
+Muhammad Iqbal
+Faiz Ahmed Faiz
+Kalidasa
+Valmiki
+Vyasa
+Tulsidas
+Premchand
+R.K. Narayan
+Mulk Raj Anand
+Vikram Seth
+Arundhati Roy
+Anita Desai
+Kiran Desai
+Amitav Ghosh
+Ruskin Bond
+Chetan Bhagat
+Sarojini Naidu
+Rohinton Mistry
+Bankim Chandra Chatterjee
+Sarat Chandra Chattopadhyay
+Kazi Nazrul Islam
+Aravind Adiga
+Michael Ondaatje
+Shyam Selvadurai
+Confucius
+Laozi
+Sun Tzu
+Du Fu
+Wang Wei
+Bai Juyi
+Su Shi
+Li Qingzhao
+Qu Yuan
+Cao Xueqin
+Luo Guanzhong
+Wu Cheng'en
+Lu Xun
+Mo Yan
+Ba Jin
+Lao She
+Eileen Chang
+Gao Xingjian
+Liu Cixin
+Yu Hua
+Jin Yong
+Murasaki Shikibu
+Sei Shonagon
+Matsuo Basho
+Yosa Buson
+Kobayashi Issa
+Masaoka Shiki
+Natsume Soseki
+Ryunosuke Akutagawa
+Yasunari Kawabata
+Yukio Mishima
+Kenzaburo Oe
+Kobo Abe
+Junichiro Tanizaki
+Osamu Dazai
+Banana Yoshimoto
+Kazuo Ishiguro
+Yoko Ogawa
+Sayaka Murata
+Han Kang
+Kim Man-jung
+Yun Dong-ju
+Khalil Gibran
+Adonis
+Edward Said
+Amos Oz
+David Grossman
+Yehuda Amichai
+S.Y. Agnon
+Elie Wiesel
+Sholem Aleichem
+Isaac Bashevis Singer
+Etgar Keret
+Halldor Laxness
+Knut Hamsun
+Henrik Ibsen
+August Strindberg
+Soren Kierkegaard
+Karen Blixen
+Isak Dinesen
+Sigrid Undset
+Bjornstjerne Bjornson
+Pär Lagerkvist
+Tomas Transtromer
+Stieg Larsson
+Henning Mankell
+Jo Nesbo
+Karl Ove Knausgaard
+Jon Fosse
+Fredrik Backman
+Elias Lonnrot
+Edmund Spenser
+Christopher Marlowe
+Ben Jonson
+John Donne
+Andrew Marvell
+George Herbert
+Robert Herrick
+Philip Sidney
+Walter Raleigh
+John Bunyan
+John Dryden
+Alexander Pope
+Samuel Johnson
+James Boswell
+Samuel Richardson
+Henry Fielding
+Laurence Sterne
+Tobias Smollett
+Oliver Goldsmith
+Richard Brinsley Sheridan
+Thomas Gray
+Robert Burns
+Walter Scott
+Sir Walter Scott
+Elizabeth Barrett Browning
+Robert Browning
+Matthew Arnold
+Christina Rossetti
+Dante Gabriel Rossetti
+Gerard Manley Hopkins
+A.E. Housman
+Anne Bronte
+Elizabeth Gaskell
+Anthony Trollope
+Wilkie Collins
+William Makepeace Thackeray
+George Meredith
+Samuel Butler
+Ford Madox Ford
+E.M. Forster
+D.H. Lawrence
+Katherine Mansfield
+Evelyn Waugh
+Graham Greene
+P.G. Wodehouse
+W. Somerset Maugham
+G.K. Chesterton
+George Bernard Shaw
+J.B. Priestley
+Noel Coward
+Harold Pinter
+Tom Stoppard
+Alan Bennett
+Caryl Churchill
+John Osborne
+Seamus Heaney
+W.H. Auden
+Stephen Spender
+Louis MacNeice
+Wilfred Owen
+Siegfried Sassoon
+Rupert Brooke
+Ted Hughes
+Philip Larkin
+John Betjeman
+Carol Ann Duffy
+Simon Armitage
+Benjamin Zephaniah
+John Agard
+Grace Nichols
+Roger McGough
+Spike Milligan
+Edward Lear
+Hilaire Belloc
+Walter de la Mare
+John Masefield
+Alfred Noyes
+Kenneth Grahame
+Richard Adams
+C.S. Forester
+Daphne du Maurier
+Dorothy L. Sayers
+Ruth Rendell
+P.D. James
+Ian Rankin
+Arthur Ransome
+Rosemary Sutcliff
+Anne Fine
+Malorie Blackman
+Anthony Horowitz
+Charlie Higson
+Darren Shan
+Derek Landy
+Cressida Cowell
+Francesca Simon
+Liz Pichon
+Tom Fletcher
+Michael Bond
+Judith Kerr
+Raymond Briggs
+Shirley Hughes
+Allan Ahlberg
+Quentin Blake
+Jill Murphy
+Nick Butterworth
+Martin Waddell
+Michael Rosen
+Lauren Child
+Axel Scheffler
+Mary Norton
+Diana Wynne Jones
+Alan Garner
+Susan Hill
+Ian McEwan
+Martin Amis
+Julian Barnes
+Hilary Mantel
+Zadie Smith
+Sally Rooney
+Bernardine Evaristo
+Jeanette Winterson
+A.S. Byatt
+Iris Murdoch
+Muriel Spark
+Angela Carter
+Jean Rhys
+Barbara Kingsolver
+Anne Tyler
+Annie Proulx
+Joyce Carol Oates
+Alice Munro
+Mordecai Richler
+Robertson Davies
+Margaret Laurence
+Lucy Maud Montgomery
+Farley Mowat
+Yann Martel
+Leonard Cohen
+Patrick White
+Peter Carey
+Tim Winton
+Henry Lawson
+Banjo Paterson
+Les Murray
+Judith Wright
+May Gibbs
+Mem Fox
+Morris Gleitzman
+Andy Griffiths
+Paul Jennings
+John Marsden
+Colleen McCullough
+Liane Moriarty
+Janet Frame
+Margaret Mahy
+Witi Ihimaera
+Keri Hulme
+Eleanor Catton
+Lynley Dodd
+Tom Clancy
+Lee Child
+David Baldacci
+Clive Cussler
+Robert Ludlum
+Frederick Forsyth
+John le Carre
+Ken Follett
+Jeffrey Archer
+Wilbur Smith
+Sidney Sheldon
+Jackie Collins
+Mary Higgins Clark
+Patricia Cornwell
+Sue Grafton
+Janet Evanovich
+Harlan Coben
+Gillian Flynn
+Dennis Lehane
+Raymond Chandler
+Dashiell Hammett
+Elmore Leonard
+Patricia Highsmith
+Rex Stout
+Ellery Queen
+Erle Stanley Gardner
+Mickey Spillane
+Scott Turow
+Dean Koontz
+Anne Rice
+Clive Barker
+Shirley Jackson
+H.P. Lovecraft
+Peter Straub
+Joe Hill
+Robert A. Heinlein
+Orson Scott Card
+Kim Stanley Robinson
+Andy Weir
+William Gibson
+Neal Stephenson
+Larry Niven
+Dan Simmons
+Ted Chiang
+N.K. Jemisin
+Becky Chambers
+Ann Leckie
+Lois McMaster Bujold
+Anne McCaffrey
+Marion Zimmer Bradley
+Robert Jordan
+Terry Brooks
+Patrick Rothfuss
+Robin Hobb
+Raymond E. Feist
+David Eddings
+Joe Abercrombie
+Steven Erikson
+Mark Lawrence
+Rebecca Yarros
+Christopher Tolkien
+Mercedes Lackey
+Tamora Pierce
+Garth Nix
+Jonathan Stroud
+Brian Jacques
+Philip Reeve
+Kazu Kibuishi
+Jeff Smith
+Art Spiegelman
+Alan Moore
+Stan Lee
+Charles M. Schulz
+Bill Watterson
+Jim Davis
+Jack Prelutsky
+Edward Gorey
+Gertrude Stein
+Zelda Fitzgerald
+John Dos Passos
+Pearl S. Buck
+Margaret Mitchell
+Betty Smith
+Esther Forbes
+Elizabeth George Speare
+Marguerite Henry
+Anna Sewell
+Frances Hodgson Burnett
+Kate Douglas Wiggin
+Eleanor H. Porter
+Gene Stratton-Porter
+Jean Webster
+Edgar Rice Burroughs
+Zane Grey
+Louis L'Amour
+Larry McMurtry
+Wallace Stegner
+Owen Wister
+Rachel Carson
+Annie Dillard
+John Muir
+Aldo Leopold
+Bill Bryson
+Malcolm Gladwell
+Michelle Obama
+Barack Obama
+Tara Westover
+Mitch Albom
+Yuval Noah Harari
+Rhonda Byrne
+Delia Owens
+Kristin Hannah
+Celeste Ng
+Taylor Jenkins Reid
+Emily Henry
+Madeline Miller
+Jodi Picoult
+Anthony Doerr
+Diana Gabaldon
+Erik Larson
+Laura Hillenbrand
+Kate Morton
+Ali Smith
+Anne Lamott
+Daniel Handler

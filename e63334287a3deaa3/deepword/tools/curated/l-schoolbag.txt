@@ -211,6 +211,17 @@ atlas
 reading glasses
 
 [add]
+# plural spellings that belong to the singular answer
+scented eraser|scented erasers
+tissues|hankies
+memory card|memory cards
+bouncy ball|bouncy balls
+pin badge|pin badges
+samosa|samosas
+headband|headbands
+glasses wipe|glasses wipes
+pine cone|pine cones
+feather|feathers
 # ---- more spellings for answers the list already has
 pen|biro|ballpoint|ballpoint pen|ball pen|gel pen|gel pens|black pen|blue pen|red pen|green pen|purple pen|leaky pen|biros|rollerball|ink pen|broken pen|fineliner|fineliners|handwriting pen|erasable pen|frixion pen
 pencil|hb pencil|mechanical pencil|pencil stub|broken pencil|propelling pencil|lead pencil|blunt pencil|2b pencil|number 2 pencil
@@ -218,7 +229,7 @@ rubber|erasers|rubbers|novelty eraser|eraser cap|smelly rubber|scented eraser|pu
 sharpener|sharpeners|pencil sharpner|sharpner
 highlighter|highlighter pen|yellow highlighter|hi lighter
 markers|marker|marker pen|marker pens|sharpie|sharpies|permanent marker|whiteboard marker|whiteboard pen|dry erase marker|whiteboard pens|board marker|expo marker
-felt tips|felt tip|felt pens|felts|colouring pens|coloring pens|coloured pens|colored pens|felt tipped pens
+felt tips|felt tip|colouring pens|coloring pens|coloured pens|colored pens|felt tipped pens
 coloured pencils|colouring pencils|coloring pencils|pencil crayons|coloured pencil|colour pencils|crayola pencils
 crayons|crayon|wax crayons|crayolas|oil pastels|pastels
 fountain pen|fountain pens|cartridge pen
@@ -269,7 +280,7 @@ stapler|staplers|mini stapler|staples|staple remover
 hole punch|hole puncher|holepunch|hole punches|single hole punch
 paper clips|paperclip|paperclips|paper clip|bulldog clip|bulldog clips|binder clip|binder clips
 correction fluid|liquid paper|correction pen|correction roller|correction mouse
-label|labels|sticky labels|name labels
+label|labels|sticky labels
 laptop|laptops|macbook|school laptop|notebook computer|netbook
 phone|smartphone|iphone|cellphone|mobile phone|my phone|android|samsung|phones|old phone
 charger|chargers|phone charger|laptop charger|charging cable|charger cable|usb cable|cable|cables|lightning cable|charging cord|usb c cable|cord|wires|plug|adapter|adaptor|charging lead
@@ -372,7 +383,7 @@ Stencil|stencils|letter stencil
 Stamps|stamp|rubber stamp|ink pad
 Stylus|apple pencil|tablet pen|ipad pencil
 Mini whiteboard|whiteboard|small whiteboard|dry erase board
-Treasury tags|treasury tag|split pins|paper fasteners|brass fasteners
+Treasury tags|treasury tag|split pins|brass fasteners
 Drawing pins|thumbtacks|thumb tacks|push pins|pushpins
 Rubber bands|elastic bands|rubber band|elastic band|loom bands
 Blu tack|blutack|blue tack|white tack|sticky tack|poster putty
@@ -495,7 +506,7 @@ Lego|lego figure|lego minifigure|minifigure|lego man|legos|lego bricks
 Toy car|toy cars|hot wheels|matchbox car|diecast car
 Rubiks cube|rubik cube|rubix cube|speed cube|cube|puzzle cube
 Squishy|squishies|stress toy|squishy toy|mochi squishy
-Friendship bracelet|bracelet|bracelets|loom band bracelet|wristband|wristbands|jewellery|jewelry|necklace|earrings
+Friendship bracelet|bracelet|bracelets|loom band bracelet|wristband|wristbands|jewellery|jewelry|necklace|earrings|friendship bracelets
 Chess set|travel chess|mini chess|chess board|travel game|board game|dominoes
 Whoopee cushion|whoopie cushion|fake spider|prank toy|joke toy
 Water pistol|water gun|water balloons|water balloon|squirt gun
@@ -524,6 +535,566 @@ Smell|bad smell|funny smell|stink|pong|whiff|stench
 Mould|mold|mildew|fuzz
 Spilled drink|spilt drink|spilt juice|spilled juice|leak|puddle|sticky mess|something sticky|goo|gunk|leaked water
 Ink stain|ink stains|stain|stains|pen marks|leaked ink
+textbook
+exercise book
+workbook
+jotter
+notepad
+loose leaf paper
+coloured paper
+card
+cardboard
+tracing paper
+reading book
+picture book
+poetry book
+science book
+history book
+french book
+spanish book
+german book
+homework diary
+diary planner
+communication book
+home school book
+word list
+notes
+class notes
+mind map
+report
+lab report
+art project
+model
+diorama
+accordion file
+clear folder
+pencils
+pens
+felt pen|felt tip pen|felt pens
+board pen
+handwriting pencil
+clicky pen
+multicolour pen|four colour pen
+smelly pens
+glitter pens
+calligraphy pen
+pencil sharpener
+eraser
+pencil eraser
+correction tape
+superglue
+double sided tape
+metre stick
+tape measure
+compasses
+calculator case
+watercolours|watercolors
+paint set
+paint palette
+chalk pastels
+gel crayons
+art supplies
+art folder
+art portfolio
+charcoal sticks
+modelling clay
+clay
+pipe cleaners
+pom poms
+googly eyes
+craft supplies
+glitter
+sequins
+# (merged into feather)
+lollipop sticks
+string
+wool
+yarn
+knitting needles
+thread
+felt|felts
+textiles
+recipe
+lunchbox|lunch box
+packed lunch
+sandwich box
+juice box
+coffee cup
+soup
+instant noodles
+roll
+baguette
+sub
+pitta bread
+crumpet
+granola bar
+jelly sweets
+popcorn bag
+fromage frais
+hummus pot
+crackers and cheese
+chicken
+egg sandwich
+knife
+beeswax wrap
+bread bag
+packaging
+old crisps
+rotten fruit
+leaking drink
+leaked yoghurt
+mouldy fruit
+broken crayons
+chewed pen
+dried up pen
+lost pen lid
+lost rubber
+lost homework
+screwed up worksheet
+old worksheets
+old letters
+reply slip
+lunch money
+notes money
+student card
+library card
+spare key
+locker key
+bike lock key
+padlock
+android phone
+external hard drive
+chromebook charger
+graphics calculator
+kindle fire
+trading cards
+football cards
+football stickers
+stickers book
+trading card binder
+uno cards
+fidget spinner
+fidget toy
+name label|name labels
+whistle on lanyard
+umbrella compact
+tie clip
+gym clothes
+gym kit
+rugby kit
+netball kit
+hockey stick
+tennis ball
+shuttlecock
+baseball glove
+sweatband
+football boots
+astro boots
+sneakers
+flip flops
+sliders
+shoe bag
+nose clip
+ear plugs
+float
+armbands
+hair gel
+hair spray
+mirror compact
+hand wash
+tissues pack
+antiseptic wipes
+cold sore cream
+medical bracelet
+hearing aid
+glasses case
+sunglasses
+after sun
+insect repellent
+bug spray
+gloves pair
+ear muffs
+neck warmer
+balaclava
+torch light
+head torch
+skateboard
+scooter
+roller skates
+football pads
+knee pads
+gum shields
+dumbbell
+hula hoop
+tennis balls
+juggling balls
+diabolo
+kendama
+hacky sack
+cards game
+sudoku book
+colouring sheets
+dot to dot
+newspaper
+annual
+diary book
+notebook with lock
+scrapbook
+polaroid
+postcard
+letter from a friend
+note from a friend
+birthday invite
+get well card
+leaving card
+present for teacher
+apple for teacher
+flowers
+chocolate box
+sweets to share
+cake for birthday
+party bag
+goody bag
+prize
+trophy
+ribbon award
+merit badge
+star chart
+exam results
+mock exam
+answer sheet
+exam timetable
+revision timetable
+textbook pages
+lesson notes
+lecture notes
+teacher notes
+calculator battery
+science kit
+microscope slides
+petri dish
+magnifier
+rock samples
+# (merged into pine cone)
+feathers collected
+nature finds
+grass
+crumbs everywhere
+glitter everywhere
+tickets stub
+wrapper
+empty can
+sweet papers
+old gum
+book folder
+homework bag
+maths homework
+science homework
+english homework
+history homework
+geography homework
+french homework
+reading homework
+homework packet
+worksheets
+practice test
+test results
+marked work
+graded paper
+essay draft
+book report
+book review
+story
+poem
+lab notebook
+science notebook
+maths notebook
+english notebook
+rough paper
+writing paper
+writing book
+handwriting book
+handwriting practice
+textbooks
+shakespeare
+macbeth
+romeo and juliet
+an inspector calls
+of mice and men
+to kill a mockingbird
+harry potter
+diary of a wimpy kid
+roald dahl book
+dog man
+captain underpants
+goosebumps
+the hunger games
+wonder book
+phrase book
+calculator manual
+graph paper pad
+geometry book
+algebra book
+maths textbook
+times table book
+mental maths book
+spelling book bag
+phonics book
+phonics flashcards
+sight words
+word cards
+letter cards
+number cards
+picture cards
+bingo cards
+# (merged into memory card)
+revision flashcards
+exam board specification
+mark scheme
+grade sheet
+grade report
+progress card
+behaviour chart
+behavior chart
+note from parent
+library pass
+bathroom pass
+visitor badge
+house badge
+enamel pin
+# (merged into pin badge)
+patches
+lanyard card
+student planner pen
+house tie
+school cardigan
+school hat
+school gloves
+school socks
+spare skirt
+plimsoll bag
+wet bag
+dry bag
+towel poncho
+hair towel
+goggles case
+flippers
+nose plug
+water shoes
+verruca socks
+football shirt
+football shorts
+gum guard
+mouth guard case
+hockey ball
+lacrosse stick
+baseball mitt
+softball
+volleyball
+rounders bat
+cricket pads
+cricket gloves
+tennis balls tube
+badminton shuttle
+golf ball
+skipping rope toy
+skip rope
+elastics
+cats cradle
+string games
+hopscotch chalk
+playground chalk
+pavement chalk
+# (merged into bouncy ball)
+foam ball
+rubber ball
+super ball
+# (merged into friendship bracelet)
+hair beads
+bracelet kit
+gel pens set
+scented pens
+scented pencils
+# (merged into scented eraser)
+novelty pencil
+pencil pot
+pen pot
+pencil roll
+art box
+crayon box
+twistables
+paint sticks
+poster paints
+acrylic paint
+paint pots
+water pot
+brush pot
+paint apron
+old shirt
+craft scissors
+pinking shears
+left handed scissors
+hole punch single
+paper fastener|paper fasteners
+string tag
+lined index cards
+# (merged into book cover)
+book cover|book covers
+contact paper
+sticky back plastic
+book plates
+name stickers
+iron on labels
+gold stars
+smiley stickers
+stamp book
+stamper
+self inking stamp
+calligraphy set
+italic pen
+ink cartridges
+spare cartridges
+ink blotter
+blotting paper
+handwriting grip
+writing slope
+reading ruler
+coloured overlay
+reading glasses case
+spectacle case
+# (merged into glasses wipe)
+hearing aid batteries
+nebuliser
+sweets for diabetes
+glucose gel
+eczema cream
+lip gloss stick
+lip balm tube
+plasters tin
+ice pack small
+cold pack
+tissues box
+travel tissues
+# (merged into hankie)
+face mask
+spare mask
+hand sanitiser bottle
+hand gel bottle
+sanitizer
+period pack
+pads and tampons
+spare knickers
+deodorant spray
+roll on deodorant
+perfume roller
+detangling brush
+# (merged into headband)
+hair ribbons
+hair claw
+hair bobbles
+makeup pouch
+eyeshadow
+blusher
+bronzer
+setting spray
+cotton pads
+face wipes
+sun stick
+sun visor
+cap hat
+bucket hat
+ear warmers
+neck gaiter
+hand gloves
+fingerless gloves
+rain hat
+puddle suit
+umbrella folding
+pocket umbrella
+rain poncho
+plastic poncho
+plastic carrier bag
+lunch tote
+cool bag
+insulated bag
+ice brick
+frozen water bottle
+frozen juice
+yoghurt pouch
+fruit pouch
+apple sauce pouch
+puree pouch
+custard pot
+rice pudding pot
+pudding cup
+mousse pot
+cheese and crackers snack
+dunkers
+mini cheddars bag
+pepperami
+salami sticks
+ham slices
+chicken drumstick
+chicken wrap
+cheese roll
+ham roll
+rice salad
+couscous
+quiche
+mini sausages
+cocktail sausages
+falafel
+# (merged into samosa)
+spring roll
+dumpling
+noodle pot
+soup pot
+toastie
+tortilla wrap
+brioche
+pancake
+waffle
+scotch pancake
+teacake
+hot cross bun
+scone
+malt loaf
+banana bread
+fruit loaf
+cake slice
+muffin top
+biscuits
+bourbon biscuit
+cookies pack
+wafer
+club biscuit
+blue riband
+breakaway
+tunnocks teacake
+caramel wafer
+kitkat chunky
+twirl
+crunchie bar
+milky bar
+buttons
+kinder bar
+kinder egg
+chocolate coins
+fun size bar
+candy cane
+sour sweets
+fizzy sweets
+jelly babies
+fruit pastilles
+starburst sweets
+skittles packet
+refreshers
+love hearts
+drumstick lolly
+chupa chups
+hubba bubba
+mint imperials
+extra gum
 
 [drop]
 

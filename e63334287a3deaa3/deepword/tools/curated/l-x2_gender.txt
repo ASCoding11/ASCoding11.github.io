@@ -42,3 +42,204 @@ Greyhen
 Gilt
 Wether
 Musket
+
+[add]
+Tomcat|Tom cat
+Molly
+Molly cat
+Gib|Gib cat
+Stud dog
+Broodmare|Brood mare
+Sprite
+Jennet
+John
+John mule
+Molly mule
+Horse mule
+Mare mule
+Billy goat
+Nanny goat
+Buck goat
+Doe goat
+Buckling
+Doeling
+Tup
+Hog
+Boar hog
+Bullock
+Bull calf
+Heifer calf
+Bull moose
+Cow moose
+Bull elk
+Cow elk
+Bull whale
+Cow whale
+Bull seal
+Cow seal
+Bull walrus
+Cow walrus
+Bull giraffe
+Cow giraffe
+Bull hippo
+Cow hippo
+Bull rhino
+Cow rhino
+Bull camel
+Cow camel
+Bull buffalo
+Cow buffalo
+Bull bison
+Cow bison
+Bull dolphin
+Cow dolphin
+Bull manatee
+Cow manatee
+Bull orca
+Cow orca
+Bull sea lion
+Cow sea lion
+Bull elephant seal
+Cow elephant seal
+Beachmaster
+Bull alligator
+Cow alligator
+Bull reindeer
+Cow reindeer
+Bull caribou
+Cow caribou
+Bull yak
+Dri|Nak
+Dzo|Zo
+Dzomo
+Buck rabbit
+Doe rabbit
+Buck hare
+Jill hare
+Doe hare
+Roebuck
+Pricket
+Brocket
+Staggard
+Royal stag
+Imperial stag
+Monarch stag
+Knobber
+Sorel
+Sore
+Bullstag
+Sow badger
+Boar badger
+Dog otter
+Dog wolf
+Reynard
+Tod
+Boar hedgehog
+Sow hedgehog
+Buck squirrel
+Doe squirrel
+Buck rat
+Doe rat
+Buck mouse
+Doe mouse
+Boar guinea pig
+Sow guinea pig
+Hob rat
+Cob swan
+Pen swan
+Duck hen
+Cockerel
+Hen turkey
+Tom turkey
+Jenny turkey
+Hen pheasant
+Hen sparrow
+Jenny wren
+Tiercel falcon|Tercel
+Jack merlin
+Blackcock grouse
+Hen bird
+Jaguaress
+Pantheress
+He-wolf
+He-bear
+Matriarch
+Tusker
+Silverback
+Blackback
+Queen bee
+Drone bee
+Worker bee
+King termite
+Queen termite
+Queen ant
+Queen wasp
+Queen hornet
+Jack salmon
+Hen salmon
+Hen fish
+Milter
+Jimmy crab|Jimmy
+Jenny crab
+Sook
+Sally crab
+Sponge crab
+Hen lobster
+Jack shad
+Roe shad
+Stud horse
+Ridgling|Rig
+Stud bull
+Freemartin
+Springer heifer
+Milk cow
+Wether goat
+Hogget
+Shearling
+Teg
+Gimmer
+Theave
+Chilver
+Wedder
+Stag pig
+Brood sow
+Bull antelope
+Buck antelope
+Doe antelope
+He-goat
+She-goat
+He-cat
+She-cat
+Jack cat
+Boar ferret
+Dog ferret
+Boar mink
+Sow mink
+Boar raccoon
+Sow raccoon
+Boar skunk
+Sow skunk
+Hob weasel
+Jill weasel
+Dog beaver
+Sow beaver
+Jack donkey
+Jenny donkey
+Molly hinny
+John hinny
+Old man kangaroo
+Blue flier
+Doe roo
+Jack roo
+Jill kangaroo
+Buck kangaroo
+Herd sire
+Herd bull
+Lead mare
+Foundation sire
+Sire bull
+Dam cow
+Hen goose
+Hen duck
+Hen ostrich
+Hen emu

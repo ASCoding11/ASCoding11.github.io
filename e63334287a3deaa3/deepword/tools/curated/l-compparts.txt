@@ -134,6 +134,10 @@ kensington lock slot
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+internal speaker|internal speakers
+keyboard switch|keyboard switches
+ferrite core|ferrite cores
 # ---- more spellings for answers the list already has
 keyboard|key board|keybored|mechanical keyboard|keyboards|wireless keyboard
 mouse|computer mouse|mice|wireless mouse|gaming mouse|optical mouse|mouses
@@ -178,7 +182,7 @@ cache|cache memory|cpu cache|l1 cache|l2 cache|l3 cache
 thermal paste|thermal compound|thermal grease|heat paste|thermal pad|thermal gel
 liquid cooling|water cooling|liquid cooler|water cooler|aio|aio cooler|watercooling
 rgb lights|rgb|rgb lighting|led strip|led strips|rgb strip|rgb fans
-ports|port|sockets|io ports|input output ports|connectors
+ports|port|sockets|io ports|input output ports
 expansion slot|expansion slots|expansion card|pci slot|pcie slot|expansion bay
 pci|pcie|pci express|pci e
 sata|sata cable|sata port|sata connector|sata cables
@@ -217,7 +221,7 @@ Vents|vent|air vents|air vent|ventilation|vent holes|grille
 Dust filter|dust filters|fan filter
 Fan controller|fan hub
 Side panel|side panels|glass panel|tempered glass|tempered glass panel|case panel|access panel
-Front panel|front panel connectors|front io|front panel header
+Front panel|front io|front panel header
 Drive bay|drive bays|drive cage|hard drive bay|drive caddy|hard drive cage|drive tray
 Screws|screw|thumbscrews|case screws|thumb screws
 Standoffs|standoff|motherboard standoffs|risers for motherboard|spacers
@@ -269,7 +273,7 @@ Coprocessor|co processor|math coprocessor|fpu|floating point unit
 System on a chip|soc|apple silicon|m1 chip
 Semiconductor|semiconductors|silicon
 Vacuum tube|vacuum tubes|valve|valves|thermionic valve
-Core memory|magnetic core memory|ferrite cores
+Core memory|magnetic core memory
 Storage|storage drive|storage device|secondary storage|drive|drives|disk
 Disk drive|hdd drive|disk drives
 # ---- inside a hard drive
@@ -362,6 +366,237 @@ Extension cable|extension cord|usb extension
 Operating system|os|windows|macos|linux|operating systems
 Software|programs|program|apps|applications
 Drivers|device driver|driver|device drivers
+Integrated graphics|igpu|integrated gpu
+M.2 slot|m2 slot|m.2|m2
+M.2 SSD|m2 ssd
+SO-DIMM|sodimm
+Instruction register
+Memory address register
+Memory data register
+Instruction decoder
+Branch predictor
+Front I/O|front io
+Rear I/O|rear io
+I/O ports|io ports
+Line out
+Modem port|phone jack
+Coaxial port
+AGP slot|agp
+ISA slot|isa
+Mini PCIe|mini pci express
+Riser card
+Daughterboard|daughter board
+Backplane
+Front panel connector|front panel header|front panel connectors
+Fan header
+RGB header
+CPU power connector|eps connector|8 pin cpu connector
+PCIe power connector|8 pin pcie connector|6 pin connector
+SATA power connector|sata power cable
+SATA data cable|sata cable
+Molex connector|molex
+IDE cable|ribbon cable|pata cable
+IDE connector|ide|pata
+SCSI|scsi controller
+Audio header
+VRM heatsink
+Power phase
+MOSFET|mosfets
+Southbridge chip
+Platform controller hub|pch
+Super I/O chip|super io
+Ethernet controller
+Wi-Fi module|wifi module|wireless card|wireless adapter
+Bluetooth module|bluetooth adapter
+Audio codec
+DAC|digital to analog converter
+GPU fan
+GPU cooler
+Shroud
+Tubing
+Fittings
+Copper base
+Fin stack|fins|heatsink fins
+Cold plate
+Die|cpu die|silicon die
+Flash memory
+NAND flash|nand
+PROM
+DRAM
+SRAM
+Buffer
+Read write arm
+Hard drive motor|spindle motor
+Drive controller|disk controller
+Disk enclosure
+Hot swap bay
+Optical disc drive|odd
+DVD drive|dvd rom|dvd burner|dvd writer
+MicroSD slot|microsd card slot|micro sd
+CompactFlash|compact flash
+Memory stick pro
+USB stick|thumb drive|pen drive|memory stick usb
+Micro USB port|micro usb
+Mini USB port|mini usb
+Lightning port
+Keyboard cable
+Mouse cable
+Wireless receiver|usb receiver|nano receiver
+Stabilizers|stabilisers
+Membrane|rubber dome
+Keyboard plate
+Keyboard matrix
+Page up key
+Page down key
+Pause break|pause key
+Menu key
+Media keys
+Volume keys
+Brightness keys
+Middle click|middle mouse button
+Side buttons|thumb buttons
+DPI button
+Mouse feet|mouse skates
+Touchpad buttons
+Multi-touch trackpad|force touch trackpad
+Screen|monitor screen
+LED screen|led display
+OLED|oled screen
+CRT|crt monitor|cathode ray tube
+Plasma screen
+VESA mount
+Touch screen digitizer|digitizer
+Screen hinge
+Laptop keyboard
+Laptop screen
+Chiclet keys
+Built-in speakers
+Caps lock light
+Power indicator
+Webcam light
+Infrared camera|ir camera
+Face ID sensor|windows hello camera
+Smart card reader
+Secure enclave
+Ventilation grille|air vents
+Blower fan
+Fan blades
+Fan grill|fan grille
+PSU shroud
+Window panel
+Top panel
+Motherboard tray
+Mounting bracket
+Case badge
+Front bezel
+Drive bay cover
+5.25 inch bay|5.25 bay
+3.5 inch bay|3.5 bay
+2.5 inch bay|2.5 bay
+Card slot
+Tweeter
+Sound bar|soundbar
+Audio interface
+External sound card
+Steering wheel controller|racing wheel
+Flight stick
+Smart pen
+Light gun
+Touch pen
+3D printer
+Laser printer
+Inkjet printer
+Dot matrix printer
+Plotter
+Document scanner
+Docking station port
+Port replicator
+Network switch port
+Router port
+Fiber optic cable|fibre optic cable
+Crossover cable
+Splitter
+HDMI adapter
+Heatsink compound
+Liquid metal
+Thermal interface material
+Fan speed controller
+Temperature sensor
+Thermistor
+Thermal sensor
+Voltage sensor
+Watchdog timer
+Fuse
+Relay
+Transformer
+Rectifier
+Power capacitor
+Electrolytic capacitor
+Ceramic capacitor
+Connector|connectors
+PGA socket|pga
+Retention bracket
+Mounting screws
+Standoff screws
+I/O plate
+Expansion bus
+Control bus
+USB controller
+Memory controller
+Integrated memory controller
+DMA controller
+Interrupt controller
+Graphics driver
+Shift register
+Multiplexer
+Flip flop|flip-flop
+Latch
+Adder
+Half adder
+Full adder
+Decoder
+Encoder
+Neural processing unit|npu
+Tensor cores
+Ray tracing cores|rt cores
+CUDA cores
+Shader cores|stream processors
+Texture units
+ROPs
+Display output
+Video output
+Video encoder
+Video decoder
+Physics card
+Sound chip
+FM synthesis chip
+Graphics accelerator
+Network chip
+Modem card
+Fax modem
+Dial-up modem|dial up modem
+Cable modem
+DSL modem
+Repeater
+Cartridge
+Toner
+Ink cartridge
+Paper tray
+Print head|printhead
+Laser diode
+Drum
+Fuser
+Scanner bed
+Scanner lid
+Mouse cord
+Cable sleeve
+Ferrite bead|ferrite core
+Voltage selector switch
+Capacitor bank
+Clear CMOS button|clear cmos jumper
+Debug LEDs|post code display
+Q-code display
+Onboard speaker|beeper|system speaker
 
 [drop]
 

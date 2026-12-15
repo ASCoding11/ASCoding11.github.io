@@ -145,6 +145,8 @@ agriculture
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+bible study|bible studies
 # ---- more spellings for answers the list already has
 math|mathmatics|mathamatics|maths class|math class|numeracy|general math|general maths|core maths
 english|english class|english language|ela|english lang|inglish|english language arts
@@ -464,6 +466,608 @@ Actuarial science
 Cartography|map skills|map reading|mapping|gis
 Cryptography|codes and ciphers
 Chess|chess class|chess club
+Maths|maths|mathematics
+Civics
+Geometry Honors
+Honors English
+IB Biology
+IB History
+Old English
+# (merged into bible study)
+Sunday school
+Islamic Studies
+Quran studies
+Jewish Studies
+Talmud
+Hebrew school
+Home Ec|home ec
+Cooking
+Electronics engineering
+Systems and control
+Machining
+Manufacturing
+Mechatronics
+Electrical engineering
+Mechanical engineering
+Civil engineering
+Chemical engineering
+Biomedical engineering
+Computer engineering
+Software engineering
+Programming|coding
+Python
+Java
+App development
+Database management
+Information systems
+Digital citizenship
+Typing
+Spreadsheets
+Desktop publishing
+Podcasting
+Illustration
+Glassblowing
+Metal sculpture
+Woodcarving
+Quilting
+Floristry
+Art club
+Opera
+Steel drums
+Violin
+Cello
+Viola
+Double bass
+Flute
+Clarinet
+Saxophone
+Trumpet
+Trombone
+French horn
+Tuba
+Harp
+Bagpipes
+Composition (music)
+Ethnomusicology
+Musicology
+Tap dance
+Jazz dance
+Hip hop dance
+Folk dance
+Ballroom dancing
+Square dancing
+Choreography
+Health and fitness
+Health and PE
+Mental health
+Meditation
+Safety education
+Fire safety
+Lifeguarding
+Track
+Cross country
+Basketball
+Volleyball
+Soccer|football
+Netball
+Rugby
+Cricket
+Hockey
+Field hockey
+Lacrosse
+Badminton
+Tennis
+Table tennis
+Softball
+Baseball
+Rounders
+Dodgeball
+Wrestling
+Fencing
+Archery
+Golf
+Rowing
+Sailing
+Skiing
+Ice skating
+Horse riding
+Climbing
+Orienteering
+Hiking
+Bushcraft
+Scouting
+Naval science
+Pilot training
+Air traffic control
+Planetary science
+Quantum physics
+Nuclear physics
+Thermodynamics
+Electricity and magnetism
+Optics
+Fluid dynamics
+Relativity
+Particle physics
+Biophysics
+Geophysics
+Hydrology
+Climatology
+Volcanology
+Seismology
+Mineralogy
+Petrology
+Soil science
+Agronomy
+Equine science
+Horticultural science
+Agribusiness
+Dairy science
+Aquaculture
+Fisheries science
+Wildlife biology
+Ornithology
+Entomology
+Herpetology
+Ichthyology
+Mammalogy
+Mycology
+Virology
+Bacteriology
+Immunology
+Parasitology
+Toxicology
+Pathology
+Histology
+Cell biology
+Molecular biology
+Evolution
+Evolutionary biology
+Developmental biology
+Embryology
+Paralegal studies
+Constitutional law
+Model UN|model united nations
+Diplomacy
+Public policy
+Public administration
+Political theory
+Comparative politics
+Geopolitics
+Demography
+Human development
+Family studies
+European studies
+Canadian studies
+Australian history
+Canadian history
+British history
+Irish history
+Scottish history
+Chinese history
+Japanese history
+Indian history
+Russian history
+African history
+Latin American history
+Military history
+Art and culture
+Family history|genealogy
+Heritage studies
+Museum studies
+Archival studies
+Show and tell
+Circle time
+Story time
+Nap time
+Free play
+Snack time
+Morning meeting
+Assembly
+Detention
+Enrichment
+Intervention
+Resource room
+Special education
+Gifted and talented
+Speech therapy
+Reading recovery
+Learning support
+Test prep
+SAT prep
+Homework club
+Extended essay
+Independent study
+Thesis
+Dissertation
+Practicals
+Fieldwork
+Internship
+Apprenticeship
+Service learning
+Community service
+Volunteering
+Student council
+Literary magazine
+Book club
+Science fair
+Math club
+Mathletes
+Quiz bowl
+Spelling bee
+Pure mathematics
+Mechanics (maths)
+Statistics and probability
+Vectors
+Set theory
+Topology
+Abstract algebra
+Complex analysis
+Numerical analysis
+Combinatorics
+Graph theory
+Game theory
+Operations research
+Mathematical logic
+Category theory
+Geometry and trigonometry
+Measurement
+Fractions
+Decimals
+Percentages
+Long division
+Addition
+Subtraction
+Counting
+Shapes
+Money skills
+Telling time
+Banking
+Investing
+Insurance
+Real estate
+Management
+Human resources
+Supply chain management
+Logistics
+Project management
+Operations management
+Economics and business
+International business
+E-commerce
+Public relations
+Retail management
+Event management
+Sports management
+Physiotherapy|physical therapy
+Occupational therapy
+Speech pathology
+Audiology
+Optometry
+Radiology
+Dental hygiene
+Medical assisting
+Emergency medical services
+Paramedic science
+Midwifery
+Health care|healthcare
+Phlebotomy
+Massage therapy
+Nail technology
+Esthetics
+Modeling
+Early years
+Educational psychology
+Clinical psychology
+Developmental psychology
+Social psychology
+Cognitive science
+Behavioral science|behavioral sciences
+Neuropsychology
+Psychiatry
+Philosophy of mind
+Epistemology
+Metaphysics
+Aesthetics
+Political philosophy
+Bioethics
+Persuasive writing
+Journalism and media
+Copywriting
+Editing
+Proofreading
+Children's literature|childrens literature
+Young adult literature
+Science fiction
+Fantasy literature
+Gothic literature
+Romantic poetry
+Victorian literature
+Modernism
+Postcolonial literature
+Comparative literature
+Literary theory
+Folklore
+Fairy tales
+Norse mythology
+Egyptology
+Assyriology
+Sinology
+Japanology|japanese studies
+Celtic studies
+Old Norse
+Middle English
+Sumerian
+Ancient Egyptian|hieroglyphics
+Coptic
+Aramaic
+Akkadian
+Pali
+Classical Chinese
+Mandarin
+Tibetan
+Mongolian
+Nepali
+Sinhala
+Kannada
+Malayalam
+Odia
+Assamese
+Burmese
+Khmer
+Lao
+Javanese
+Cebuano
+Samoan
+Tongan
+Fijian
+Hausa
+Yoruba
+Igbo
+Amharic
+Somali
+Tigrinya
+Kinyarwanda
+Shona
+Sesotho
+Setswana
+Wolof
+Lingala
+Malagasy
+Kurdish
+Pashto
+Dari
+Armenian
+Georgian
+Azerbaijani
+Kazakh
+Uzbek
+Greek (modern)
+Albanian
+Serbian
+Croatian
+Bosnian
+Slovenian
+Slovak
+Bulgarian
+Macedonian
+Lithuanian
+Latvian
+Estonian
+Icelandic
+Faroese
+Basque
+Galician
+Breton
+Cornish
+Manx
+Luxembourgish
+Romansh
+Frisian
+Maltese
+Haitian Creole
+Papiamento
+Quechua
+Guarani
+Aymara
+Nahuatl
+Mayan
+Cherokee
+Lakota
+Ojibwe
+Cree
+Inuktitut
+Mohawk
+Yupik
+Sami
+Greenlandic
+Torres Strait Islander studies
+First Nations studies
+Spanish for native speakers
+French immersion
+Forensics (speech)
+Oratory
+Lincoln-Douglas debate
+Reading and writing
+Social studies and history
+Humanities and social sciences
+Science and technology
+Craft and design
+Industrial design
+Visual communication
+Typography
+Branding
+UX design|user experience design
+Product management
+3D modeling
+3D printing
+Virtual reality
+Drone technology|drones
+Cloud computing
+Blockchain
+Algorithms
+Data structures
+Operating systems
+Computer architecture
+Computer graphics
+Human computer interaction
+Ethical hacking
+Digital forensics
+Robotics engineering
+Renewable energy
+Solar energy
+Energy studies
+Petroleum engineering
+Mining engineering
+Geological engineering
+Environmental engineering
+Nuclear engineering
+Marine engineering
+Naval architecture
+Automotive engineering
+Industrial engineering
+Surveying
+Landscape architecture
+Interior architecture
+Construction management
+Quantity surveying
+Emergency management
+Homeland security
+Intelligence studies
+Conflict resolution
+Global citizenship
+Sustainability studies
+Geography and environment
+Physical education and health
+Coordinated science
+Applied science
+Science and engineering
+Biology lab
+Physics lab
+Inorganic chemistry
+Physical chemistry
+Analytical chemistry
+Environmental chemistry
+Polymer chemistry
+Nuclear chemistry
+Medicinal chemistry
+Pharmaceutical science
+Nanotechnology
+Genetics and genomics|genomics
+Bioinformatics
+Biostatistics
+Computational biology
+Endocrinology
+Cardiology
+Dermatology
+Neurology
+Oncology
+Pediatrics
+Surgery
+Nutrition science
+Home management
+Housekeeping
+Beekeeping
+Animal husbandry
+Veterinary nursing
+Animal care
+Dog grooming
+Equestrian
+Agricultural mechanics
+Plumbing technology
+Aircraft maintenance
+Boat building
+Blacksmithing
+Locksmithing
+Watchmaking
+Jewelry design
+Shoemaking
+Tailoring
+Upholstery
+Bookbinding
+Photography and film
+Darkroom photography
+Animation and game design
+Cartooning
+Comics|comic art
+Storyboarding
+Puppetry
+Magic|stage magic
+Circus arts|circus
+Clowning
+Mime
+Stand up comedy
+Voice acting
+Film criticism
+Art criticism
+Physical anthropology
+Biological anthropology
+Archaeology and anthropology
+Human sciences
+# (merged into behavioral science)
+Political economy
+Development studies
+Economic history
+History of science
+Philosophy of science
+Logic puzzles
+Design thinking
+Innovation
+Leadership studies
+Organizational behavior
+Ethics and philosophy
+Environmental education
+Physical literacy
+Movement
+Gymnastics and dance
+Synchronized swimming
+Diving
+Water polo
+Surfing
+Skateboarding
+Cheerleading
+Pep squad
+Color guard
+Drill team
+Taekwondo
+Boxing
+Kickboxing
+Tai chi
+Esports
+Board games
+Chess and strategy
+Latin and Greek
+Phonetics
+Phonology
+Morphology
+Syntax
+Semantics
+Sociolinguistics
+Translation
+Interpreting
+Deaf studies
+Disability studies
+Gerontology
+Hospice care
+Community health
+Global health
+Health policy
+Medical ethics
+Pharmacy technician
+Veterinary assistant
+Laboratory science
+Clinical laboratory science
+Respiratory therapy
+Sonography
+Nuclear medicine
+Radiography
+Anesthesiology
+Chiropractic
+Osteopathy
+Homeopathy
+Herbalism
+Acupuncture
+Ayurveda
+Traditional Chinese medicine
 
 [drop]
 # Not subjects: the name for all the required courses together, a whole kind of degree, and a vague data row.

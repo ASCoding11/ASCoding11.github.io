@@ -131,5 +131,80 @@ snow volleyball
 footvolley
 kho kho
 gaelic handball
+cricket
+rugby union
+water polo
+hornussen
+kwik cricket
+gaga ball
+coastal rowing
+acrobatic gymnastics
+polo cross
+tug of war
+canoe polo
+dragon boat racing
+Baseball5
+Fastpitch Softball
+Slowpitch Softball
+Cricket Sixes
+T20 Cricket
+Indoor Netball
+Fast5 Netball
+Rugby Tens
+Touch Rugby
+Mini Rugby
+Wheelchair Rugby League
+Mob Football
+Royal Shrovetide Football
+Ba Game
+Marn Grook
+International Rules Football
+Horse Polo
+Snow Polo
+Yak Polo
+Segway Polo
+Camel Polo
+Cycle Polo
+Hardcourt Bike Polo
+Intercrosse
+Field Lacrosse
+Women's Lacrosse
+Ball Hockey
+Dek Hockey
+Inline Hockey
+Pond Hockey
+Rinkball
+Roller Soccer
+Unicycle Hockey
+Unicycle Basketball
+Water Basketball
+Underwater Football
+Underwater Ice Hockey
+Inner Tube Water Polo
+Snow Rugby
+Snow Football
+Drone Soccer
+Wheelchair Handball
+Wheelchair Softball
+Blind Cricket
+Deaf Football
+Electric Wheelchair Hockey
+Team Pursuit
+Madison Cycling
+Teamgym
+Rowing Eights
+Gig Rowing
+Surfboat Racing
+Brannbal
+Over the Line
+Town Ball
+Vintage Base Ball
+Bandy Rink
+Para Ice Hockey
+Goaltimate
+Double Disc Court
+Quidditch
+Bossaball
+Yukigassen
 
 [drop]

@@ -57,5 +57,64 @@ halfpipe
 slopestyle
 big air
 surf lifesaving
+skimboarding
+bodyboarding
+kneeboarding
+mountainboarding
+sandboarding
+snowkiting
+wake surfing
+wakeboarding
+kitesurfing
+surf ski
+snowboard cross
+washers
+ladder golf
+cornhole
+springboard diving
+platform diving
+tiddlywinks
+chess boxing
+Splitboarding
+Banked Slalom
+Snowskating
+Downhill Skateboarding
+Freestyle Skateboarding
+Vert Skating
+Street Skateboarding
+Park Skating
+Skate Cross
+Prone Paddleboarding
+Paddleboard Racing
+Stand Up Paddle Surfing
+SUP Yoga
+Wakeskating
+Cable Wakeboarding
+Kite Foiling
+Windfoiling
+River Surfing
+Tow-in Surfing
+Longboard Surfing
+Shortboard Surfing
+Tandem Surfing
+River Boarding
+Hydrospeed
+Kite Landboarding
+Volcano Boarding
+Street Luge
+Buttboarding
+Skysurfing
+Go
+Xiangqi
+Shogi
+Checkers
+Draughts
+Backgammon
+Chess960
+Blitz Chess
+Bullet Chess
+Subbuteo
+Bagatelle
+Synchronised Diving
 
 [drop]

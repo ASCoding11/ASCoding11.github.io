@@ -261,6 +261,92 @@ cleaner shrimp
 cleaner wrasse
 emperor penguin
 by the wind sailor
+Sea robin
+Sea raven
+Sea toad
+Sea cow
+Sea elephant
+Sea hen
+Sea moth
+Sea cockroach
+Sea centipede
+Sea grasshopper
+Snake mackerel
+Sargassum triggerfish
+Scrawled cowfish
+Smooth trunkfish
+Spotted trunkfish
+Spotted boxfish
+Spiny spider crab
+Skunk cleaner shrimp
+Stargazer snake eel
+Spotted snake eel
+Sharptail snake eel
+Sheepshead porgy
+Spotted wolffish
+Snake prickleback
+Sturgeon poacher
+Spiny king crab
+Scarlet king crab
+Spotted porcelain crab
+Smooth porcelain crab
+Smasher mantis shrimp
+Spearing mantis shrimp
+Stovepipe sponge
+Spiral wire coral
+Spaghetti coral
+Sea mushroom
+Spaghetti worm
+Sand mason worm
+Scotch bonnet
+Slipper shell
+Saddle oyster
+Spider conch
+Swordspine rockfish
+Sabertooth fish
+Sea pork
+Sea strawberry
+Sea tomato
+Sea gherkin
+Sea comb
+Spoon clam
+Ram's horn squid
+Sergeant fish
+Sea vase
+Sea peach
+Strawberry vase sponge
+Strawberry anemone
+Sea firefly
+Shingle urchin
+Ratfish
+Monkeyface prickleback
+Horse mackerel
+Donkey dung sea cucumber
+Owl limpet
+Crocodile icefish
+Pigfish
+Hedgehog seahorse
+Camel shrimp
+Elephant ear sponge
+Pencil urchin
+Pincushion starfish
+Bumblebee shrimp
+Candy cane shrimp
+Pillar coral
+Cabbage coral
+Carnation coral
+Toadstool coral
+Leather coral
+Cushion star
+Sea bat
+Pillow star
+Bread crumb sponge
+Carpet shark
+Torpedo ray
+Banjo shark
+Elephant shark
+Monkfish
+Goosefish
 
 [drop]
 # A filter word only inside another word, or (dolphin, sea squirt, oceanic whitetip) only inside a stray spelling.

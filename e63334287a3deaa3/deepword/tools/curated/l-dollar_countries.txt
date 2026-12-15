@@ -78,7 +78,7 @@ kiribati|kiribas|kirbati|kiribatti
 nauru|naru
 tuvalu|tuvulu|tuvalo
 palau|palua|belau
-micronesia|micronisia
+micronesia|micronisia|federated states of micronesia
 
 [drop]
 

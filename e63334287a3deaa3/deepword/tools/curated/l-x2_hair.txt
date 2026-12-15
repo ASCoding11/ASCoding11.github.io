@@ -42,3 +42,503 @@ Chignon
 Liberty spikes
 Bantu knots
 Pageboy
+
+[add]
+# plural spellings that belong to the singular answer
+High ponytail
+Low ponytail
+Side ponytail
+Bubble ponytail
+Sleek ponytail
+Braided ponytail
+Half ponytail
+Double ponytail|two ponytails
+Low bun
+High bun
+Sock bun
+Donut bun
+Ballerina bun
+Braided bun|braided buns
+Twisted bun
+Sleek bun
+Half up half down|half up bun
+Claw clip updo
+Banana clip
+Topknot bun
+Double buns
+Princess leia buns
+Croissant bun
+Chopstick bun
+Braid|plait|plaits
+Pigtail braids
+Dutch braids|boxer braids
+French braids
+Crown braid
+Halo braid
+Milkmaid braid|milkmaid braids
+Waterfall braid
+Rope braid
+Lace braid
+Ladder braid
+Four strand braid
+Five strand braid
+Snake braid
+Heart braid
+Pull through braid
+Bubble braid
+Mermaid braid
+Side braid
+Feed in braids
+Knotless braids
+Goddess braids
+Fulani braids
+Ghana braids
+Lemonade braids
+Tribal braids
+Micro braids
+Jumbo braids
+Senegalese twists
+Passion twists
+Marley twists
+Havana twists
+Two strand twists
+Flat twists
+Spring twists
+Crochet braids
+Faux locs
+Butterfly locs
+Goddess locs
+Sisterlocks
+Locs|locks
+Freeform locs
+Interlocks
+Starter locs
+Comb coils
+Finger coils
+Wash and go
+Twist out
+Braid out
+Bantu knot out
+Puff|afro puff|afro puffs
+Pineapple updo|pineapple
+Tapered cut|taper cut
+Tapered afro
+Frohawk
+Teeny weeny afro|twa
+Big chop
+Silk press
+Relaxed hair|relaxer
+Texturizer
+Halo
+Sew in
+Lace front|lace front wig
+Wig
+Hair extensions|clip ins
+Tape in extensions
+Bobs
+A line bob
+Inverted bob
+Stacked bob
+Blunt bob
+Chin length bob
+Long bob
+French bob
+Italian bob
+Bob with bangs
+Asymmetrical bob
+Angled bob
+Graduated bob
+Wavy bob
+Shaggy bob
+Micro bob
+Buzzcut|buzz
+Induction cut
+Butch cut
+Burr cut
+Number one|number 1 cut
+Number two|number 2 cut
+Shaved head|shaved
+Clean shave
+Head shave
+Side shave|shaved sides
+Undercut women|undercut bob
+Nape undercut
+Military cut|military haircut
+Regulation cut
+Marine cut
+Recon
+Princeton cut|princeton
+Harvard clip
+Brush cut
+Flattop boogie
+Butch waxed
+Low fade
+Mid fade
+High fade
+Drop fade
+Temple fade|temp fade
+Bald fade
+Shadow fade
+Taper fade
+Fade haircut
+Mohawk fade
+Burst fade mohawk
+South of france
+Blowout taper
+Waves haircut|360 waves
+Fade with design|hair design
+Part line|hard part
+Line up|shape up
+Edge up
+Comb over fade
+Side swept
+Slick back undercut
+Slicked back|slicked back hair
+Brushed back
+Brushed up
+Spiked hair|spikes
+Messy hair|bedhead
+Tousled hair
+Textured crop
+Crop
+Caesar
+Taper with fringe
+Fringe
+Curtain bangs
+Side bangs|side fringe
+Blunt bangs
+Baby bangs|micro bangs
+Wispy bangs
+Birkin bangs
+Bottleneck bangs
+Choppy bangs
+Emo fringe|emo hair
+Scene hair
+Swoop
+Bowl haircut|bowl
+Mushroom cut
+Moptop
+Beatle cut|beatles haircut
+Hime cut
+Jellyfish haircut
+Octopus haircut
+Hush cut
+Shag haircut
+Modern shag
+Mixie
+Rachel|the rachel
+Farrah fawcett hair|farrah hair|feathered hair
+Wedge cut
+Shullet
+Mullet haircut|business in the front
+Modern mullet
+Mohican
+Dyed hair
+Ombre
+Balayage
+Babylights
+Lowlights
+Peekaboo highlights
+Money piece
+Streaks
+Frosted
+Bleached
+Platinum blonde
+Two tone hair|split dye
+Pastel hair
+Rainbow hair
+Skunk stripe
+Bleach blonde
+Chunky highlights
+Perm hair|permed
+Spiral perm
+Body wave
+Digital perm
+Root perm
+Beach wave perm
+Curly hair
+Wavy hair
+Straight hair
+Straightened|flat ironed
+Pin curls
+Roller set
+Hot rollers
+Victory roll
+Poodle cut
+Pompadour fade
+Elvis hair|elvis
+Greaser|greaser hair
+James dean
+Duck tail
+Teddy boy
+Rockabilly
+Pin up hair
+Bettie bangs|bettie page bangs
+Marcel wave
+Bob cut 1920s|flapper bob
+Eton crop
+Shingle bob
+Gibson girl
+Pompadour women
+Bouffant updo
+Beehive updo
+Flip|flip hairdo
+Pageboy cut
+Dorothy hamill|wedge
+Feathered back
+Afro 1970s
+Jheri
+Hi top
+Gumby
+Box cut
+Flat top fade
+Kid n play
+Steps
+Rat tail haircut
+Spiky frosted tips
+Liberty spike|liberty spikes mohawk
+Deathhawk
+Mohawk punk
+Chelsea cut|chelsea
+Skinhead
+Suedehead
+Peekaboo
+Asymmetrical cut
+Lopsided bob
+Bowl cut fade
+Middle part curtains
+E boy hair|e boy cut
+Two block|two block haircut
+Comma hair
+Korean perm
+Wolf haircut
+Octopus cut
+Jellyfish cut
+Butterfly haircut
+Bixie cut
+Mixie cut
+Bottleneck fringe
+Curtain fringe
+Layered cut|layered haircut
+Long layers
+Face framing layers
+V cut
+U cut
+Straight across|blunt cut
+Feather cut
+Razor cut
+Choppy layers
+Wispy layers
+Pixie
+Long pixie
+Pixie bob
+Tomboy cut
+Elfin cut
+Gamine
+Cropped
+Buzzed
+Close crop
+Ivy league haircut
+Gentleman's cut
+Executive contour
+Classic taper
+Pomp
+Faux hawk fade
+Quiff fade
+Side part fade
+Hard part comb over
+Short back and sides
+Long on top
+Messy fringe
+Undercut fringe
+Bald head|bald spot
+Combover|comb over
+Monk tonsure
+Samurai topknot|chonmage
+Manbraid|man braids
+Viking braids
+Shieldmaiden braids
+Elf braids
+Rapunzel braid
+Elsa braid
+Katniss braid
+Wonder woman hair
+Jasmine ponytail
+Princess hair
+Tiara updo
+Bridal updo|wedding updo
+Prom updo
+Chignon bun
+French roll
+Low chignon
+Gibson tuck
+Halo updo
+Faux bob
+Pompadour bun
+Ballet bun
+Gymnastics bun
+Dancer bun
+Messy top knot
+Space bun
+Odango
+Ox horns
+Mini buns
+Triple buns
+# (merged into braided bun)
+Half up space buns
+Lazy bun
+Pencil bun
+Scrunchie ponytail
+Ribbon ponytail
+Bow hairstyle
+Headband hairstyle
+Twisted half up
+Rope twist
+Bow braid
+Fishtail
+Herringbone braid
+Five strand
+Infinity braid
+Zipper braid
+Stitch braids
+Tree braids
+Yarn braids
+Cornrow braids
+Cornrow ponytail
+Straight backs
+Cornrows with beads|braids with beads
+Tribal cornrows
+Allen iverson braids
+Freestyle cornrows
+Lemonade
+Half cornrows
+Pop smoke braids
+Two braids
+Pippi longstocking braids|pippi braids
+Heidi braid
+Gretchen braid
+Shag mullet
+Wolf mullet
+Fluffy hair
+Perm mullet
+Bro flow|flow|hockey flow
+Hockey hair
+Surfer hair
+Long hair
+Short hair
+Medium length
+Shoulder length
+Pixie crop
+Undercut pixie
+Asymmetric pixie
+Sidecut
+Mohawk braid
+Braided mohawk
+Fauxhawk braid
+Box braids bob
+Bob braids
+Knotless bob
+Tapered twists
+Twists with fade
+Dread fade
+Dreads with undercut
+High top dreads
+Twist sponge
+Afro fade
+Afro taper
+Temple fade afro
+Burst fade afro
+Natural hair
+Afro hair
+Coils
+Fro|fro hawk
+Ringlet curls
+Corkscrew curls
+Spiral curls
+Bouncy curls
+Loose curls
+Tight curls
+Sculpted curls
+Ballerina hair
+Glass hair
+Sleek hair
+Wet look
+Slicked hair
+Gelled hair
+Hair gel spikes
+Anime hair
+Ahoge
+Twin tails|twintails
+Drills|drill curls|ojou curls
+Hime
+Ponytail anime
+Helmet hair
+Bun with bangs
+Side swept bangs
+Middle part bob
+Side part bob
+Center part
+Zigzag part
+Deep side part
+Curtains haircut
+Middle part fringe
+Mod haircut
+Skater haircut|skater cut
+Surfer cut
+Justin bieber haircut
+Rachel cut
+Farrah flip
+Disco curls
+Jheri curls
+Conk
+Process
+Waves 1920s|marcel
+Water waves
+Finger wave bob
+Victory rolls 1940s
+Headwrap
+Turban twist
+Durag waves|wave cap
+Sponge curls
+Twist out fro
+Curly fade
+Curly top
+Curly undercut
+Curly fringe
+Curly mullet
+Curly bob
+Curly shag
+Curly pixie
+Wavy lob
+Textured lob
+Blunt lob
+Collarbone cut
+Mid length layers
+Long bob layers
+Shoulder length layers
+Bangs with layers
+Wispy fringe
+Brow skimming bangs
+Arched bangs
+Side swoop
+Emo swoop
+Fringe bob
+Bowl fringe
+Shaggy fringe
+Middle part waves
+Mermaid waves
+Old hollywood waves|hollywood waves
+Crimp
+Zigzag braid
+Ribbon braid
+Scarf braid
+Halo crown
+Flower crown braid
+Rosette braid
+Braided crown
+Braided headband
+Bubble pigtails
+Low pigtails
+High pigtails
+Braided pigtails
+Bunches

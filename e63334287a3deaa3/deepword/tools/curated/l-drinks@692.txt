@@ -103,6 +103,99 @@ Hot Vimto|hot vimto
 Ponche navideño|ponche navideno|ponche de navidad|mexican christmas punch
 Cocoa tea|cocoa tea jamaica
 Bovril|bovril drink
+# More drinks served hot: coffee-bar and tea-house names without a filter word, and hot drinks from around the world
+Teh tarik
+Kopi
+Kopi tarik
+Kopi tubruk
+Tinto
+Cafezinho
+Cortado
+Galao
+Bica
+Red eye
+Long black
+Short black
+Piccolo
+Cafe bombon
+Cafe touba
+Marocchino
+Bicerin
+Sencha
+Gyokuro
+Bancha
+Kukicha
+Hojicha
+Genmaicha
+Sobacha
+Pu erh|puer
+Oolong
+Longjing|dragon well
+Da hong pao
+Lapsang souchong
+Assam
+Darjeeling
+Keemun
+Ceylon
+Irish breakfast
+Rooibos
+Guayusa
+Tisane
+Kadha
+Masala doodh
+Sekoteng
+Wedang ronde
+Wedang uwuh
+Caro
+Inka
+Pero
+Barleycup
+Mate cocido
+Emoliente
+Qishr
+Bunna|buna
+Kahwa|kahwah
+Gahwa
+Sulaimani
+Doodh patti
+Po cha
+Atay
+Karak
+Chocolate santafereno
+Tsokolate
+Submarino
+Avena caliente
+Yuja cha
+Saenggang cha
+Boricha
+Daechu cha
+Mint infusion
+Lemon and ginger
+Hot honey water
+Hot apple juice
+Ginger and honey
+Oxo drink
+Cafe con miel
+Cappuccino
+Cortadito
+Cuban colada|colada
+Turkish coffee
+Moka pot coffee
+Pour over
+Percolator coffee
+Breve
+Cafe breve
+Gibraltar
+Antoccino
+Hot buttered milk
+Milk and honey
+Beetroot latte
+Matcha latte
+London fog
+Chaga
+Mushroom coffee
+Dandelion coffee
+Acorn coffee
 
 [drop]
 # Served cold or iced, or bottled and canned cold drinks that only got in because they have "tea", "coffee",
@@ -151,3 +244,13 @@ Coconut coffee
 Winter melon tea
 Peach tea
 soda sua hot ga
+# Cold coffee-bar and tea-shop drinks the filter's words let in.
+Coffee milkshake
+Cold coffee
+Cold brew tonic
+Coconut cold brew
+Cold foam cold brew
+Cappuccino freddo
+Coffee jelly drink
+Coconut milk tea
+Chai smoothie

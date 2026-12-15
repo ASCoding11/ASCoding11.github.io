@@ -522,6 +522,679 @@ vestment|alb|chasuble
 ushanka|trapper hat|russian hat|fur hat|earflap hat
 square academic cap|mortarboard
 
+# ---- added in batch 27: more everyday, sports, historic and world clothing
+Sweatshirt
+Ski socks
+Snowboard pants
+Snowboard jacket
+Snow gloves
+Sneakers
+Skate shoes
+Skater dress
+Skater skirt
+Slacks
+Sport shorts
+Soccer socks
+Slingbacks
+Slippers socks|slipper socks
+Smock dress
+Smock top
+Snood
+Socklets
+Sou'wester hat
+Spandex shorts
+Spaghetti strap top
+Spencer jacket
+Stays
+Stomacher
+Straitjacket
+Stovepipe hat
+String vest
+Strapless dress
+Studded belt
+Suede jacket
+Suede shoes
+Sun dress
+Sunbonnet
+Surcote
+Surf shorts|boardshorts|board shorts
+Suspender belt
+Sweater coat
+Sweatervest
+Swimdress
+Swim skirt
+Swim diaper
+Swing coat
+Swing dress
+Shirtdress|shirt dress
+Shoe covers
+Shooting jacket
+Shorts suit
+Shower cap
+Silk scarf
+Silk pajamas
+Silk robe
+Skeleton suit
+Skinny tie
+Sleeping gown
+Sleeveless dress
+Sleeveless top
+Sleeveless hoodie
+Slip skirt
+Slouch socks
+Slouchy beanie
+Smoking cap
+Soft shell jacket|softshell
+Sombrero cordobes
+Sport sandals
+Stocking cap
+Stretch pants
+Stirrup pants
+Student uniform
+Suit pants|suit trousers
+Summer dress
+Superhero costume
+Sweat jacket
+Sash belt
+Safari suit
+Sailor collar
+Sailor dress
+Sandshoes
+Sack dress
+Sack coat
+Saddle shoes
+Sampot
+Sarafan
+Scapular
+Schoolgirl uniform
+Scout uniform
+Scuba suit
+Seal-skin boots
+Sealskin coat
+Semi-formal dress
+Shako
+Shapewear
+Shooting gloves
+Shorty wetsuit
+Side cap
+Silk hat
+Ski cap
+Skimmer hat
+Skirt suit
+Slap sole shoes
+Sleeve garter
+Slip-on sneakers
+Slipper boots
+Slouch hat
+Smoking slippers
+Sneaker boots
+Snow bib
+Snow skirt
+Soccer shorts
+Split skirt
+Sporting kit
+Sports kit
+Spring coat
+Stadium jacket
+Stocking
+Stomacher bodice
+Straw sandals
+Stuff gown
+Sugegasa
+Suikan
+Sukajan
+Sumo belt|mawashi
+Swallowtail coat
+Sweatshirt dress
+Swimsuit cover-up
+# ---- everything else
+T-shirt|t shirt|tshirt
+Chambray shirt
+Denim shirt
+Western shirt
+Camp shirt
+Tuxedo shirt
+Ringer tee
+Raglan shirt
+Cowl neck sweater
+Fair Isle sweater
+Jumper
+Tracksuit top
+Joggers
+Daisy dukes
+Culotte shorts
+Compression shorts
+Compression shirt
+Cycling jersey
+Bib shorts
+Golf pants
+Riding jacket
+Hunting jacket
+Chore coat
+Work shirt
+Steel-toe boots
+Fishing vest
+Life jacket|life vest
+Waistcoat
+Sports top
+Crop hoodie
+Tunic dress
+Shift top
+Peasant blouse
+Wrap top
+Bodycon dress
+Bridesmaid dress
+Quinceanera dress
+Christening gown
+Baptismal gown
+Tea dress
+Flapper dress
+Prairie dress
+Babydoll dress
+Empire dress
+Fit and flare dress
+Mermaid dress
+Tulle skirt
+Tartan trousers|trews
+Trousers
+Slim-fit trousers
+Pleated trousers
+Flared jeans|flares
+Ripped jeans
+Distressed jeans
+Carpenter pants
+Painter pants
+Paperbag pants
+Loungewear
+Hiking pants
+Convertible pants|zip-off pants
+Moon boots
+Desert boots
+Chukka boots
+Go-go boots
+Biker boots
+Hightops|high-tops
+Trainers
+Air Jordans
+Derby shoes
+Monk shoes
+Platforms
+Peep-toe heels
+Mary Janes
+Driving shoes
+Water shoes
+Climbing shoes
+Bowling shoes
+Golf shoes
+Cycling shoes
+Ski boots
+Toe shoes
+Jazz shoes
+Wooden shoes
+Opanci
+Waraji
+Jika-tabi|tabi
+Tabi socks
+Garter belt
+Long johns
+Vest undershirt
+Boyshorts
+Bikini briefs
+Pasties
+Corselet
+Teddy
+Bed jacket
+Bathrobe
+Nightcap
+Baby romper
+Christening bonnet
+Hazmat suit
+Welding apron
+Butcher's apron
+Chef pants
+Nurse's uniform
+Dress uniform
+Battle dress
+Camouflage|camo
+Ghillie suit
+Bulletproof vest|body armor|stab vest
+Flak jacket
+Pilot jacket
+Aviator jacket
+Coach jacket
+Racing suit
+Fire suit
+Firefighter turnout gear|bunker gear
+Astronaut suit
+Diving suit
+Survival suit
+Car coat
+Chesterfield coat
+Crombie
+Ulster coat
+Inverness cape
+Opera cape
+Polo coat
+Covert coat
+Reefer jacket
+Wrap coat
+Cocoon coat
+Teddy coat
+Fur stole
+Sable coat
+Cape coat
+Mantilla
+Wrap shawl
+Ascot tie
+Necktie
+String tie
+Bolo
+Waist belt
+Cummerbund sash
+Obi belt
+Corset belt
+Money belt
+Utility belt
+Garter sleeve
+Arm sleeves
+Gardening gloves
+Rubber gloves
+Boxing gloves
+Batting gloves
+Goalkeeper gloves
+Baseball cap
+Five-panel cap
+Bucket hat|fishing hat
+Sun cap
+Baker boy cap
+Ivy cap
+Gatsby cap
+Peaked cap
+Kepi
+Garrison cap
+Forage cap
+Beret cap
+Bowler|derby hat
+Trilby hat
+Porkpie hat
+Fedora hat
+Akubra
+Gaucho hat
+Cloche
+Pillbox
+Fascinator hat
+Sinamay hat
+Church hat
+Aviator hat
+Chullo
+Balaclava hat
+Pith hat
+Conical hat|rice hat|non la
+Coolie hat
+Kasa
+Jingasa
+Cavalier hat
+Musketeer hat
+Capotain
+Pilgrim hat
+Coonskin cap
+Davy Crockett hat
+Beanie hat
+Propeller beanie
+Graduation cap|mortarboard
+Party hat
+Headdress
+War bonnet
+Feather headdress
+Bobby socks
+Agbada
+Kaftan dress
+Gele
+Iro and buba
+Kanga wrap
+Kikoi
+Kitenge
+Shweshwe dress
+Shuka cloth
+Gandoura
+Bisht
+Ghutra
+Agal
+Chapan
+Tubeteika|doppa
+Papakha
+Chokha
+Arkhalig
+Deel
+Kalpak
+Ao ba ba
+Baro't saya
+Sarong kebaya
+Batik shirt
+Songkok
+Peci
+Tengkolok
+Baju kurung
+Baju kebaya
+Longyi
+Pha sin
+Chut thai
+Sabai
+Gho
+Kira
+Chuba
+Tibetan chuba
+Phulkari
+Ghagra
+Ghagra choli
+Anarkali
+Churidar
+Patiala salwar
+Achkan
+Bandhgala
+Jodhpuri suit
+Angarkha
+Pheta
+Pagri|pagdi
+Safa
+Topi
+Gandhi cap
+Nehru cap
+Lungi wrap
+Mundu neriyathu
+Pattu pavadai
+Half sari
+Langa voni
+Saree
+Sherwani suit
+Kurta pajama
+Pathani suit
+Hanfu
+Tangzhuang
+Changshan
+Ruqun
+Shenyi
+Magua
+Zhongshan suit
+Mandarin jacket
+Cheongsam dress
+Kimono jacket
+Haori
+Happi coat
+Jinbei
+Furisode
+Uchikake
+Hakama pants
+Montsuki
+Hachimaki
+Fundoshi
+Durumagi
+Jeogori
+Chima
+Gat hat
+Hanbok dress
+Lederhosen shorts
+Tracht
+Loden coat
+Janker
+Trachtenhut
+Alpine hat
+Kilt hose
+Ghillie brogues
+Glengarry
+Balmoral bonnet
+Arisaid
+Gansey
+Guernsey
+Breton shirt|marinière
+Espadrilles
+Bourka
+Klompen
+Volendam costume
+Bunad
+Gakti
+Folkdräkt
+Lusekofte
+Sarafan dress
+Kokoshnik
+Valenki
+Lapti
+Telogreika
+Ushanka hat
+Vyshyvanka
+Sharovary
+Kontusz
+Żupan
+Delia
+Kozhukh
+Fustanella
+Tsarouhi
+Vraka
+Poturi
+Šajkača
+Entari
+Khimar
+Burkini
+Swim leggings
+Dance tights
+Ballet tights
+Leg wraps
+Unitard suit
+Catsuit
+Zentai
+Morphsuit
+Animal onesie
+Kigurumi
+Mascot costume
+Clown suit
+Santa suit
+Elf costume
+Pirate costume
+Ghost costume
+Witch costume
+Toga costume
+Peasant dress
+Medieval dress
+Gambeson
+Coif
+Codpiece
+Braies
+Chausses
+Houppelande
+Cotehardie
+Chaperon
+Hennin
+Partlet
+Jerkin vest
+Pourpoint
+Paned hose
+Trunk hose
+Slops
+Galligaskins
+Pantaloons
+Knee breeches
+Culottes breeches
+Justaucorps
+Banyan
+Robe a la francaise
+Sack-back gown
+Polonaise
+Mantua
+Pannier
+Bustle dress
+Walking dress
+Tea gown
+Riding habit
+Norfolk jacket
+Lounge suit
+Two-piece suit
+Pantsuit|pant suit
+Power suit
+Leisure suit
+Velour tracksuit
+Windbreaker pants
+Nylon pants
+Parachute jacket
+Anorak jacket
+Poncho liner
+Waterproofs
+Oilskin
+Drizabone
+Barbour jacket
+Quilted jacket
+Parka coat
+Fishtail parka
+Snorkel parka
+Blanket coat
+Hudson's Bay coat
+Capote
+Buckskin
+Buckskin jacket
+Fringe jacket
+Poncho sweater
+Twinset
+Shrug cardigan
+Bolero jacket
+Cropped jacket
+Boxy jacket
+Corduroy jacket
+Velvet blazer
+Linen suit
+Seersucker suit
+Sharkskin suit
+White tie
+Black tie
+Tailcoat suit
+Frock
+Smock frock
+Undershirt vest
+Racerback tank
+Tube dress
+Off-shoulder top
+Cold-shoulder top
+Bustier
+Basque top
+Lace top
+Mesh top
+Fishnet top
+Crochet top
+Knit top
+Hoodie dress
+Tee dress
+Polo dress
+Denim dress
+Overall dress
+Jumper skirt
+Kilt skirt
+Puffball skirt
+Bubble skirt
+Prairie skirt
+Broomstick skirt
+Peasant skirt
+Tiered skirt
+Ruffle skirt
+Mermaid skirt
+Hobble skirt
+Circle skirt
+Leather skirt
+Cargo skirt
+Micro mini
+Boy shorts
+Sleep shorts
+Pajama shorts
+Sackcloth
+Sagum
+Samfu
+Sandal boots
+Sari blouse
+Sarouel
+Satin dress
+Scrub cap
+Scrub top
+Scrub pants
+Selendang
+Serwal
+Shenti
+Shirtwaist
+Shooting socks
+Shuba
+Sideless surcoat
+Silk stockings
+Silk tie
+Siren suit
+Ski bib
+Skivvy
+Slipover
+Slouch boots
+Snow hat
+Snowmobile suit
+Sola topi
+Sombrero vueltiao
+Sontag
+Soutane
+Spandex
+Spanx
+Splash pants
+Stadium coat
+Stockinette cap
+Storm coat
+Stretch jeans
+String bikini
+Strides
+Stroller jacket
+Sunday best
+Superhero suit
+Surgical gown
+Surgical cap
+Suspender skirt
+Swagger coat
+Sweater jacket
+Sweater cape
+Swim jammers|jammers
+Swing skirt
+Saya
+Sindhi topi
+Sotana
+Sudra
+Surtout
+Sugarloaf hat
+Sock boots
+Sock sneakers
+Sailor top
+Satin pajamas
+Silk slip
+Shirred dress
+Spectator shoes
+Sperry
+Skechers
+Stan Smiths
+Adidas Superstars
+Sabot shoes
+Shepherd's cloak
+Shearling boots
+Sheer top
+Shell parka
+Shoulder cape
+Sleeved vest
+Slipper shoes
+Smocked dress
+Snow mittens
+Soccer kit
+Sun shirt
+Sun sleeves
+Surf suit
+Sweat top
+Sweater set
+Sheepskin boots
+Sheepskin slippers
+Silk kimono
+Skating dress
+Skating skirt
+Ski parka
+Spring jacket
+Sun bonnet
+Sunsuit
+Surf hat
 [drop]
 # Not a piece of clothing: kinds of clothing, styles and ideas about clothes, a cloth (songket), a bomb belt, and
 # ice skates (gear).

@@ -95,6 +95,168 @@ wisteria
 topaz
 
 [add]
+Tulip red
+Tulip pink
+Daisy yellow
+Lotus pink
+Gardenia
+Dahlia
+Zinnia
+Cyclamen
+Bougainvillea
+Foxglove
+Calla lily
+Carnation red
+Geranium
+Geranium red
+Hollyhock
+Freesia
+Anemone
+Clematis
+Sakura pink|sakura
+Blossom pink
+Edelweiss
+Aster
+Phlox
+Verbena
+Jacaranda
+Frangipani
+Wattle yellow
+Gorse yellow
+Hydrangea
+Hydrangea blue
+Delphinium blue
+Gentian blue
+Forget me not blue
+Bluebonnet
+Larkspur
+Tanzanite
+Peridot
+Tsavorite
+Chrysoprase
+Amazonite
+Aventurine
+Moldavite
+Larimar
+Blue topaz
+Blue zircon
+Iolite
+Sodalite
+Azurite
+Celestite
+Kyanite
+Blue agate
+Indicolite
+Tourmaline green
+Tourmaline
+Morganite
+Kunzite
+Alexandrite
+Spinel
+Zircon
+Rhodonite
+Rhodochrosite
+Jasper
+Agate
+Tiger's eye|tigers eye
+Bloodstone
+Diamond
+Diamond white
+Crystal
+Quartz
+Smoky quartz
+Labradorite
+Hematite
+Ruby red
+Sapphire blue
+Emerald green
+Jade green
+Opal white
+Diamond blue
+Green tea
+Granny Smith green
+Grape green
+Pickle green
+Cucumber green
+Broccoli green
+Spinach green
+Kale green
+Jalapeno green
+Lettuce green
+Ketchup red
+Radish
+Butternut
+Squash
+Fudge
+Cookie
+Macadamia
+Cashew
+Coconut
+Coconut white
+Cheddar
+Candy pink
+Candy cane red
+Marshmallow
+Meringue
+Sherbet
+Sorbet
+Gelato
+Taffy
+Marzipan
+Truffle
+Praline
+Nougat
+Frosting
+Icing
+Jam
+Marmalade
+Rhubarb
+Date
+Prune
+Raisin
+Passion fruit
+Lychee
+Dragon fruit
+Kumquat
+Quince
+Satsuma
+Sweet potato
+Yam
+Claret
+Sangria
+Sherry
+Cognac
+Whiskey
+Brandy
+Cola
+Chai
+Earl grey
+Tea
+Caffe latte
+Sweet corn yellow
+Egg yolk yellow
+Mustard seed
+Turmeric yellow
+Paprika red
+Cayenne red
+Mango orange
+Persimmon orange
+Watermelon pink
+Strawberry pink
+Raspberry pink
+Plum purple
+Blackberry purple
+Truffle brown
+Mushroom brown
+Hazelnut brown
+Almond brown
+Pecan brown
+Toffee brown
+Caramel brown
+Gingerbread brown
+Biscuit brown
+Oatmeal beige
+Wheat beige
 # Foods, flowers and gems the filter has no word for.
 tangerine
 eggplant

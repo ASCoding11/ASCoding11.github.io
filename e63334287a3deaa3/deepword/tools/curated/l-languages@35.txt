@@ -76,6 +76,126 @@ manx
 cornish
 
 [add]
+north frisian
+saterland frisian
+low german
+plautdietsch
+limburgish
+walloon
+picard
+norman
+jerriais
+guernesiais
+gallo
+ligurian
+lombard
+piedmontese
+venetian
+emilian
+friulian
+ladin
+asturian
+aragonese
+mirandese
+leonese
+extremaduran
+gascon
+alsatian
+bavarian
+swabian
+silesian
+upper sorbian
+lower sorbian
+montenegrin
+moldovan
+karaim
+crimean tatar
+tatar
+mari
+udmurt
+komi
+erzya
+moksha
+veps
+voro
+ingrian
+kven
+elfdalian
+ulster scots
+inari sami
+kildin sami
+kalmyk
+nogai
+kabardian
+adyghe
+ingush
+lezgian
+dargwa
+lak
+tabasaran
+kumyk
+gagauz
+tsakonian
+griko
+arberesh
+ladino
+megleno romanian
+esperanto
+vlax romani
+caló
+erromintxela
+yenish
+mocheno
+cimbrian
+hutsul
+lemko
+chakavian
+torlakian
+banat bulgarian
+pomak
+monegasque
+valencian
+aranese
+balearic
+corsu
+sassarese
+tabarchino
+auvergnat
+limousin
+vivaro alpine
+nissart
+burgundian
+champenois
+lorrain
+francique
+moselle franconian
+ripuarian
+east frisian
+north low saxon
+westphalian
+eastphalian
+mecklenburgish
+pomeranian
+prussian
+latgalian
+samogitian
+french sign language
+cypriot greek
+cypriot turkish
+maltese english
+irish english
+scottish english
+hiberno english
+old english
+anglo norman
+old french
+dalmatian
+norn
+pictish
+cumbric
+polabian
+slovincian
+yola
 belarusian
 luxembourgish
 flemish

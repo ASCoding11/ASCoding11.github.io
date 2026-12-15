@@ -89,6 +89,10 @@ seychelles|seychelle islands|seychelles islands
 vanuatu|vanatu
 equatorial guinea|equitorial guinea|guinee equatoriale
 central african republic|central african rep|centrafrique
+# Andorra: Catalan is official, but French is in everyday use and it is a full member of La Francophonie.
+Andorra
+switzerland|swiss confederation
+haiti|ayiti
 
 [drop]
 # Nothing to drop: every answer is hand-written.

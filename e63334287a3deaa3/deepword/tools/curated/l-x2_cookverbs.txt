@@ -44,3 +44,163 @@ Nixtamalize
 Macerate
 Dock
 Brunoise
+
+[add]
+Charbroil|Chargrill
+Flash fry|Flash-fry
+Pan sear|Pan-sear
+Oven roast
+Slow roast
+Pot roast
+Broast
+Pressure fry
+Oven bake|Oven-bake
+Egg wash
+Brush
+Decorate
+Sprinkle
+Fill
+Layer
+Assemble
+Line
+Grease
+Flour
+Butter
+Oil
+Flute
+Lattice
+Braid|Plait
+Shape
+Portion
+Divide
+Punch down|Knock back
+Aerate
+Weigh
+Measure
+Bloom
+Set
+Enrobe
+Dip
+Crystallize|Crystallise
+Pare
+Trim
+Halve
+Quarter
+Wedge
+Segment|Supreme
+Tourne|Turn
+Batonnet
+Paysanne
+Bias cut
+Crosshatch
+Joint
+Skin
+Scale
+Gut
+Clean
+Devein
+Seed|Deseed
+Stem|Destem
+String
+Top and tail
+Snap
+Crack
+Separate
+Spiralize|Spiralise
+Smash
+Bruise
+Flatten
+Cut
+Cleave
+Combine
+Churn
+Shake
+Swirl
+Liquidize|Liquidise
+Process|Food process
+Pulse
+Mill
+Cold smoke
+Hot smoke
+Double boil
+Bain-marie|Bain marie
+Jug
+Casserole
+En papillote|Papillote
+Braai
+Wok-fry|Wok fry
+Precook
+Parcook
+Sun-dry|Sun dry
+Freeze-dry|Freeze dry
+Preserve
+Jar
+Bottle
+Age|Dry-age|Dry age
+Hang
+Rub
+Spice
+Inject
+Lard
+Bard
+Tie
+Wrap
+Skewer
+Thread
+Cool
+Refrigerate
+Serve
+Sauce
+Gratinate|Au gratin|Gratin
+Zap
+Nuke
+Flip
+Flash-freeze|Flash freeze
+Blast chill
+Sterilize|Sterilise
+Pasteurize|Pasteurise
+Sieve
+Squeeze
+Press
+Leaven
+Rise
+Sheet
+Stretch
+Hand toss|Toss the dough
+Pleat
+Seal
+Slash
+Crumb
+Shave
+Mould|Mold
+Spoon
+Ladle
+Pour
+Pluck
+Debeard
+Steam-fry
+Water-fry
+Smother
+Singe
+Blister
+Soften
+Thicken
+Velvet
+Souse
+Kipper
+Jerk
+Dry rub
+Wet rub
+Dunk
+Salt bake|Salt-crust bake
+Clay pot cook|Clay bake
+Pit roast|Pit cook
+Ember roast|Ash roast
+Tea smoke
+Mull
+Acidulate
+Dry-brine|Dry brine
+Wet-brine|Wet brine
+Crumble
+Flake
+Husk

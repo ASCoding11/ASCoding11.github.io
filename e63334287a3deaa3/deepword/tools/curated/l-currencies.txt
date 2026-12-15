@@ -120,6 +120,122 @@ zimbabwean dollar
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
+# ---- batch 16: coins and units people name as money, old coins and moneys, more countries, more crypto
+Nickel
+Dime
+Quarter
+Half dollar
+Silver dollar
+Eagle (US gold coin)|eagle|gold eagle
+Double eagle
+Half eagle
+Quarter eagle
+Half dime
+Mill|mil
+Sixpence
+Threepence|thruppence|threepenny bit
+Halfpenny|ha'penny|hapenny
+Half crown|half a crown
+Noble
+Unite
+Double florin
+Dupondius
+Follis
+Nummus
+Antoninianus
+Miliarense
+Didrachm
+Siglos
+Genovino
+Dobla
+Excelente
+Castellano
+Teston
+Bracteate
+Daalder
+Stuiver
+Duit
+Rijksdaalder
+Leeuwendaalder|lion dollar
+Ducaton|dukaton
+Altyn
+Chervonets
+Imperial (Russian coin)|imperial
+Poltina
+Ban liang
+Kaiyuan tongbao
+Liang
+Oban
+Bu
+Shu
+Rin
+Jeon
+Kurus|kurush
+Para
+Pie (Indian coin)|pie
+Varaha
+Manilla
+Katanga cross
+Mithqal
+Tally stick
+Shinplaster
+Trade dollar
+Maria Theresa thaler|maria theresa taler
+Rhodesian dollar
+Maltese lira
+Cypriot pound
+Slovak koruna
+lat|latvian lats|lats
+litas|lithuanian litas
+kroon|estonian kroon
+Luxembourg franc
+Russian ruble|russian rouble
+Cruzeiro real
+Special drawing rights|sdr
+Polkadot
+Avalanche (crypto)|avalanche
+Chainlink
+Stellar|stellar lumens|xlm
+Polygon (crypto)|polygon|matic
+Toncoin
+Dai
+Uniswap
+Ethereum Classic
+Namecoin
+Peercoin
+Tezos
+Cosmos (crypto)|cosmos
+Algorand
+Filecoin
+Hedera
+Bitcoin SV
+Assignat
+Hemidrachm
+Decadrachm
+Sceat|sceatta
+Styca
+Thrymsa
+Eyrir
+Tiyin|tyiyn
+Tetri
+Luma
+Qapik
+Kopiyka
+Pya
+Att
+Thebe
+Ngwee
+Butut
+Khoums
+Santim
+Sene
+Toea
+Seniti
+Lisente
+Avo
+Mongo
+Agora|agorot
+Diram
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 # the everyday ways of typing the big ones

@@ -45,3 +45,752 @@ Helicoprion
 Chalicothere
 Falkland Islands wolf
 Stephens Island wren
+
+[add]
+# Prehistoric mammals, reptiles, birds and fish that were not dinosaurs, and animals lost in recent centuries
+Steppe mammoth
+Southern mammoth
+Siberian unicorn|elasmotherium
+Megalonyx
+Eremotherium
+Paramylodon
+Nothrotheriops
+Glossotherium
+Lestodon
+Mylodon
+Panochthus
+Hoplophoneus
+Homotherium|scimitar cat
+Xenosmilus
+Thylacosmilus
+Barbourofelis
+Dinofelis
+Machairodus
+Megantereon
+Nimravus
+Amphicyon|bear dog
+Epicyon
+Borophagus
+Hyaenodon
+Sarkastodon
+Megistotherium
+Daphoenus
+Arctotherium
+Agriotherium
+Indarctos
+Miracinonyx
+Pachycrocuta|giant hyena
+Chasmaporthetes
+Daeodon
+Archaeotherium
+Moropus
+Ancylotherium
+Megacerops
+Embolotherium
+Arsinoitherium
+Hyracodon
+Metamynodon
+Teleoceras
+Chilotherium
+Aceratherium
+Merycoidodon|oreodont
+Synthetoceras
+Protoceras
+Cranioceras
+Sivatherium
+Samotherium
+Palaeotragus
+Bramatherium
+Megalotragus
+Pelorovis
+Bison antiquus
+Bison latifrons
+Steppe bison
+Camelops
+Titanotylopus
+Aepycamelus
+Procamelus
+Poebrotherium
+Hipparion
+Merychippus
+Mesohippus
+Miohippus
+Orohippus
+Hippidion
+Equus simplicidens|hagerman horse
+Stilt legged horse
+Platygonus
+Mylohyus
+Megalochoerus
+Kubanochoerus
+Platybelodon|shovel tusker
+Amebelodon
+Gomphotherium
+Cuvieronius
+Stegomastodon
+Notiomastodon
+Moeritherium
+Palaeomastodon
+Phiomia
+Primelephas
+Palaeoloxodon|straight tusked elephant
+Cretan dwarf mammoth
+Sicilian dwarf elephant
+Barytherium
+Desmostylus
+Paleoparadoxia
+Behemotops
+Pezosiren
+Prorastomus
+Rodhocetus
+Dorudon
+Squalodon
+Livyatan|livyatan melvillei
+Kentriodon
+Odobenocetops
+Aetiocetus
+Janjucetus
+Cetotherium
+Herpetocetus
+Mammalodon
+Acrophyseter
+Brygmophyseter
+Zygorhiza
+Kutchicetus
+Remingtonocetus
+Maiacetus
+Peregocetus
+Indohyus
+Enaliarctos
+Puijila
+Pelagornis
+Argentavis
+Teratornis
+Aiolornis
+Titanis
+Kelenken
+Andalgalornis
+Gastornis|diatryma
+Dromornis
+Genyornis
+Bullockornis|demon duck of doom
+Sylviornis
+Aepyornis
+Vorombe
+Mullerornis
+Dinornis
+Emeus
+Euryapteryx
+Pachyornis
+Anomalopteryx
+Megalapteryx
+Eastern moa
+Upland moa
+South Island giant moa
+North Island giant moa
+Osteodontornis
+Presbyornis
+Paraortygoides
+Wetmoregyps
+Adzebill
+Moa nalo
+Kauai mole duck
+Finsch's duck
+Chatham duck
+Mauritius blue pigeon
+Mauritius red rail
+Mauritius owl
+Mauritius night heron
+Mauritius sheldgoose
+Raven parrot|mauritius broad billed parrot
+Rodrigues starling
+Rodrigues parrot
+Rodrigues rail
+Rodrigues night heron
+Rodrigues giant tortoise
+Reunion pink pigeon
+Reunion starling|hoopoe starling
+Reunion swamphen
+Reunion giant tortoise
+Mascarene coot
+Mascarene parrot
+Mauritius giant skink
+Saddle backed Mauritius giant tortoise
+Domed Mauritius giant tortoise
+Round Island burrowing boa
+Spectacled cormorant|pallas cormorant
+Eskimo curlew
+Slender billed curlew
+Pink headed duck
+Paradise parrot
+Cuban macaw
+Guadeloupe amazon
+Glaucous macaw
+Norfolk kaka
+Norfolk Island ground dove
+Lord Howe pigeon
+Lord Howe swamphen|white swamphen
+Lord Howe gerygone
+Lord Howe starling
+Tahiti sandpiper
+Moorea sandpiper
+Kiritimati sandpiper
+Tanna ground dove
+Choiseul pigeon
+Liverpool pigeon|spotted green pigeon
+Bonin grosbeak
+Bonin thrush
+Bonin pigeon
+Ryukyu wood pigeon
+Kosrae crake
+Kosrae starling
+Laysan rail
+Hawaii rail
+Hawaii mamo|mamo
+Black mamo
+Hawaii oo
+Kauai oo
+Oahu oo
+Bishop's oo
+Kioea
+Greater akialoa
+Lesser akialoa
+Kona grosbeak
+Greater koa finch
+Lesser koa finch
+Ula ai hawane
+Oahu nukupuu
+Kauai nukupuu
+Kakawahie
+Poouli
+Kamao
+Olomao
+Amaui
+Oahu akepa
+Laysan millerbird
+Grand Cayman thrush
+Bay thrush
+Kangaroo Island emu
+King Island emu
+Tasmanian emu
+Mysterious starling
+Society parakeet
+Raiatea parakeet
+Black fronted parakeet
+Seychelles parakeet
+Newton's parakeet
+Mascarene grey parakeet
+Broad-faced potoroo
+Lesser bilby
+Crescent nailtail wallaby
+Eastern hare wallaby
+Central hare wallaby
+Lake Mackay hare wallaby
+Desert bandicoot
+Nullarbor dwarf bettong
+Desert bettong
+Procoptodon|short faced kangaroo
+Sthenurus
+Protemnodon
+Palorchestes
+Zygomaturus
+Phascolonus
+Wonambi
+Quinkana
+Meiolania
+Ninjemys
+Palorchestid
+Big eared hopping mouse
+Darling Downs hopping mouse
+Great hopping mouse
+Long tailed hopping mouse
+Short tailed hopping mouse
+White footed rabbit rat
+Lesser stick nest rat
+Capricorn rabbit rat
+Maclear's rat
+Bulldog rat
+Nelson's rice rat
+Jamaican rice rat
+Darwin's rice rat|galapagos rice rat
+Giant hutia
+Puerto Rican hutia
+Imposter hutia
+Cuban coney
+Hispaniolan edible rat
+Josephoartigasia|giant rodent
+Phoberomys
+Telicomys
+Neochoerus
+Pyrotherium
+Astrapotherium
+Homalodotherium
+Thoatherium
+Necrolestes
+Borhyaena
+Argyrolagus
+Palaeolagus
+Nuralagus|minorcan giant rabbit
+Sardinian pika
+Balearic cave goat|myotragus
+Cyprus dwarf hippopotamus
+Malagasy hippopotamus
+Cretan owl
+Maltese giant dormouse
+Leithia
+Deinogalerix
+Hoplitomeryx
+Candiacervus
+Hippopotamus antiquus
+Hippopotamus gorgops
+Megaladapis
+Archaeoindris
+Palaeopropithecus
+Babakotia
+Hadropithecus
+Archaeolemur
+Pachylemur
+Daubentonia robusta|giant aye aye
+Cryptoprocta spelea|giant fossa
+Plesiorycteropus
+Voay|voay robustus
+Crocodylus thorbjarnarsoni
+Purussaurus
+Mourasuchus
+Gryposuchus
+Rhamphosuchus
+Euthecodon
+Machimosaurus
+Dakosaurus
+Metriorhynchus
+Geosaurus
+Steneosaurus
+Kaprosuchus|boarcroc
+Simosuchus
+Armadillosuchus
+Baurusuchus
+Pristichampsus
+Mekosuchus
+Gavialosuchus
+Thoracosaurus
+Stomatosuchus
+Aegisuchus
+Paleosuchus
+Postosuchus
+Prestosuchus
+Saurosuchus
+Fasolasuchus
+Desmatosuchus
+Typothorax
+Stagonolepis
+Aetosaurus
+Phytosaur
+Rutiodon
+Smilosuchus
+Mystriosuchus
+Effigia
+Shuvosaurus
+Lotosaurus
+Erythrosuchus
+Proterosuchus
+Euparkeria
+Tanystropheus
+Dinocephalosaurus
+Hyperodapedon
+Rhynchosaur
+Trilophosaurus
+Drepanosaurus
+Longisquama
+Sharovipteryx
+Coelurosauravus
+Icarosaurus
+Kuehneosaurus
+Hypuronector
+Placodus
+Henodus
+Psephoderma
+Cyamodus
+Nothosaurus
+Lariosaurus
+Ceresiosaurus
+Pistosaurus
+Elasmosaurus
+Albertonectes
+Styxosaurus
+Thalassomedon
+Hydrotherosaurus
+Futabasaurus
+Cryptoclidus
+Muraenosaurus
+Plesiosaurus
+Rhomaleosaurus
+Kronosaurus
+Pliosaurus
+Brachauchenius
+Polycotylus
+Dolichorhynchops
+Trinacromerum
+Attenborosaurus
+Shonisaurus
+Shastasaurus
+Cymbospondylus
+Mixosaurus
+Utatsusaurus
+Ophthalmosaurus
+Temnodontosaurus
+Stenopterygius
+Platypterygius
+Excalibosaurus
+Eurhinosaurus
+Leptonectes
+Ichthyosaurus
+Tylosaurus
+Platecarpus
+Clidastes
+Prognathodon
+Globidens
+Hainosaurus
+Halisaurus
+Plotosaurus
+Dallasaurus
+Rhamphorhynchus
+Dimorphodon
+Dsungaripterus
+Pterodaustro
+Tapejara
+Tupandactylus
+Thalassodromeus
+Hatzegopteryx
+Arambourgiania
+Ornithocheirus
+Anhanguera
+Tropeognathus
+Nyctosaurus
+Pterodactylus
+Eudimorphodon
+Jeholopterus
+Anurognathus
+Darwinopterus
+Nemicolopterus
+Zhejiangopterus
+Caiuajara
+Ludodactylus
+Cearadactylus
+Ikrandraco
+Lycaenops
+Inostrancevia
+Gorgonops
+Dinogorgon
+Rubidgea
+Moschops
+Estemmenosuchus
+Titanophoneus
+Anteosaurus
+Jonkeria
+Tapinocephalus
+Struthiocephalus
+Lystrosaurus
+Kannemeyeria
+Placerias
+Dicynodon
+Lisowicia
+Diictodon
+Robertia
+Thrinaxodon
+Cynognathus
+Procynosuchus
+Massetognathus
+Exaeretodon
+Morganucodon
+Megazostrodon
+Hadrocodium
+Repenomamus
+Fruitafossor
+Castorocauda
+Volaticotherium
+Juramaia
+Eomaia
+Sinodelphys
+Didelphodon
+Ectoconus
+Phenacodus
+Pantolambda
+Coryphodon
+Barylambda
+Titanoides
+Uintatherium anceps
+Eobasileus
+Mesonyx
+Harpagolestes
+Pachyaena
+Sinonyx
+Hapalodectes
+Oxyaena
+Patriofelis
+Hyainailouros
+Pterodon
+Apterodon
+Simbakubwa
+Dissopsalis
+Miacis
+Cynodictis
+Hesperocyon
+Leptocyon
+Aenocyon
+Xenocyon
+Canis armbrusteri
+Beringian wolf
+Hokkaido wolf
+Japanese wolf|honshu wolf
+Newfoundland wolf
+Kenai Peninsula wolf
+Mogollon mountain wolf
+Texas red wolf
+Florida black wolf
+Great Plains wolf|buffalo wolf
+Cascade mountain wolf
+Southern Rocky Mountain wolf
+Sicilian wolf
+Dusicyon avus
+Sardinian dhole
+Bubal hartebeest
+Red gazelle
+Saudi gazelle
+Queen of Sheba's gazelle
+Schomburgk's deer
+Arizona elk|merriam's elk
+Eastern elk
+Javan lapwing
+Portuguese ibex
+Caucasian wisent
+Carpathian wisent
+Formosan clouded leopard
+Japanese river otter
+Eurasian cave lynx|issoire lynx
+Navassa iguana
+Jamaican giant galliwasp
+Cape Verde giant skink
+Tonga ground skink
+Christmas Island forest skink
+Christmas Island shrew
+Lesser Antillean giant rice rat
+Marcano's solenodon
+Puerto Rican shrew
+Cuban giant shrew
+Little Swan Island hutia
+Rabbit eared tree rat
+Emperor rat
+Guadalcanal rat
+Large palau flying fox
+Dusky flying fox
+Guam flying fox
+Puerto Rican flower bat
+Jamaican monkey|xenothrix
+Antillothrix
+Paralouatta
+Paranthropus|paranthropus robustus|paranthropus boisei
+Homo habilis
+Homo floresiensis|hobbit
+Homo naledi
+Homo heidelbergensis
+Homo luzonensis
+Homo antecessor
+Homo rudolfensis
+Homo ergaster
+Australopithecus africanus
+Ardipithecus
+Sahelanthropus
+Orrorin
+Kenyanthropus
+Proconsul
+Dryopithecus
+Sivapithecus
+Ramapithecus
+Oreopithecus
+Aegyptopithecus
+Darwinius|ida
+Notharctus
+Plesiadapis
+Carpolestes
+Purgatorius
+Archicebus
+Eosimias
+Ekaltadeta
+Fangaroo
+Balbaroo
+Nambaroo
+Nimbacinus
+Wakaleo
+Priscileo
+Yalkparidon
+Obdurodon
+Steropodon
+Teinolophos
+Kollikodon
+Zaglossus hacketti|giant echidna
+Murrayglossus
+Megalibgwilia
+Hulitherium
+Maokopia
+Nototherium
+Euowenia
+Euryzygoma
+Neohelos
+Ngapakaldia
+Silvabestius
+Ilaria
+Muramura
+Namilamadeta
+Propalorchestes
+Baringa
+Simosthenurus
+Borungaboodie|giant potoroo
+Propleopus
+Macropus titan
+Congruus
+Bohra|tree kangaroo extinct
+Warendja|giant wombat
+Ramsayia
+Vombatus hacketti
+Lasiorhinus angustidens
+Ilbandornis
+Barawertornis
+Progura|giant malleefowl
+Megavitiornis
+Cryptogyps
+Dynatoaetus
+New Zealand giant goose|cnemiornis
+Hodgen's waterhen
+New Zealand musk duck
+Scarlett's duck
+New Zealand owlet nightjar
+New Zealand quail
+New Zealand little bittern
+South Island kokako
+North Island snipe
+South Island snipe
+Bush wren
+Long billed wren
+Stout legged wren
+New Zealand raven
+Chatham raven
+Chatham bellbird
+Chatham fernbird
+Chatham rail
+Dieffenbach's rail
+Chatham penguin
+Waitaha penguin
+Hunter Island penguin
+Kumimanu
+Palaeeudyptes
+Pachydyptes
+Icadyptes
+Inkayacu
+Anthropornis
+Waimanu
+Kairuku
+Perudyptes
+Crossvallia
+Platydyptes
+Eretiscus
+Spheniscus megaramphus
+Mancalla
+Plotopterid
+Copepteryx
+Tonsala
+Hokkaidornis
+New Zealand swan
+# Prehistoric fish, early four-legged animals, sea creatures, and a few more recent losses
+Leedsichthys
+Xiphactinus
+Bothriolepis
+Cephalaspis
+Pteraspis
+Arandaspis
+Haikouichthys
+Myllokunmingia
+Sacabambaspis
+Cladoselache
+Stethacanthus
+Edestus
+Xenacanthus
+Hybodus
+Ptychodus
+Cretoxyrhina|ginsu shark
+Squalicorax
+Otodus
+Carcharocles angustidens
+Megalolamna
+Parotodus
+Onchopristis
+Mawsonia
+Eusthenopteron
+Panderichthys
+Hyneria
+Rhizodus
+Acanthostega
+Ichthyostega
+Eryops
+Mastodonsaurus
+Koolasuchus
+Prionosuchus
+Diplocaulus
+Crassigyrinus
+Seymouria
+Diadectes
+Edaphosaurus
+Sphenacodon
+Cotylorhynchus
+Ophiacodon
+Scutosaurus
+Pareiasaurus
+Hylonomus
+Mesosaurus
+Proganochelys
+Odontochelys
+Stupendemys
+Protostega
+Carbonemys
+Atlantic gray whale
+Eurypterus
+Jaekelopterus
+Pterygotus
+Megarachne
+Pulmonoscorpius
+Meganeuropsis
+Paradoxides
+Olenellus
+Phacops
+Asaphus
+Isotelus
+Walliserops
+Marrella
+Wiwaxia
+Kimberella
+Dickinsonia
+Charnia
+Spriggina
+Aysheaia
+Amplectobelua
+Kerygmachela
+Pikaia
+Yunnanozoon
+Orthoceras
+Cameroceras
+Endoceras
+Belemnite
+Baculites
+Nipponites
+Parapuzosia
+Tully monster|tullimonstrum
+Antioch katydid
+Levuana moth
+Golden coqui
+Gastric brooding frog
+Southern day frog
+Jamaican poorwill
+Canary Islands oystercatcher
+Hawaiian brown rail
+California grizzly bear
+Cebu warty pig
+Bubalus mephistopheles

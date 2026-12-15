@@ -295,6 +295,158 @@ Bilimora
 Mbanza Kongo|mbanza congo
 Durbanville
 Bata
+# Towns and cities with burg, ville or a -ton ending (for prompt 401), from the US, Canada, the UK, Australia,
+# New Zealand and Europe.
+Orangeburg
+Strasburg
+Emmitsburg
+Shippensburg
+Bloomsburg
+Stroudsburg
+East Stroudsburg
+Hollidaysburg
+Waynesburg
+Middleburg
+Lawrenceburg
+Harrodsburg
+Prestonsburg
+Louisburg
+Walsenburg
+Schulenburg
+Elizabethton
+Waynesville
+Boonville
+Batesville
+Coatesville
+Crossville
+Pikeville
+Paintsville
+Shepherdsville
+Campbellsville
+Yanceyville
+Reidsville
+Taylorville
+Hallettsville
+Bellville
+Woodville
+Groton
+Fenton
+Warrenton
+Worthington
+Bennington
+Harrington
+Pennington
+Bridgeton
+Edgerton
+Kenton
+Upton
+Penticton
+Yorkton
+Hinton
+Edmundston
+Campbellton
+Kyneton
+Leeton
+Singleton
+Picton
+Smithton
+Masterton
+Featherston
+Ashburton
+Rolleston
+Ulverston
+Angaston
+Honiton
+Okehampton
+Crediton
+Halton
+Chipping Norton
+Church Stretton
+Kirton
+Tillsonburg
+Orangeville
+Bowmanville
+Kemptville
+Victoriaville
+Boucherville
+Blainville
+Louiseville
+Berthierville
+Plessisville
+Beauceville
+Cowansville
+Princeville
+Marieville
+Wolfville
+Kentville
+Sackville
+Huonville
+Hurstville
+Healesville
+Morrinsville
+Dargaville
+Jedburgh
+Roxburgh
+Valkenburg
+Oostburg
+Aardenburg
+Burgdorf
+Lenzburg
+Aarburg
+Laufenburg
+Korneuburg
+Judenburg
+Mattersburg
+Herzogenburg
+Eggenburg
+Hainburg
+Ahrensburg
+Bad Harzburg
+Burghausen
+Burglengenfeld
+Burgwedel
+Lauenburg
+Wittenburg
+Boizenburg
+Glucksburg
+Hammelburg
+Neuburg an der Donau
+Weissenburg in Bayern
+Bad Berleburg
+Warburg
+Nienburg
+Augustusburg
+Blankenburg
+Burgstadt
+Harburg
+Shlisselburg
+Trouville sur Mer
+Villepinte
+Villemomble
+Villeparisis
+Villetaneuse
+Villefontaine
+Villenave d'Ornon
+Villeneuve Saint Georges
+Villeneuve la Garenne
+Villeneuve les Avignon
+Villefranche de Rouergue
+Villedieu les Poeles
+Ville d'Avray
+Romainville
+Sotteville les Rouen
+Deville les Rouen
+Gonfreville l'Orcher
+Equeurdreville Hainneville
+Merville
+Amneville
+Valenton
+Bonneville
+Belleville sur Saone
+Neuville sur Saone
+Charleville Mezieres
+Joinville le Pont
+Villers la Ville
 
 [drop]
 # Cities filed under another city's name, which are not a spelling of it.

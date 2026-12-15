@@ -83,5 +83,48 @@ kho kho
 croquet
 gateball
 petanque
+kin ball
+cycle ball
+gaga ball
+soft tennis
+crossminton
+chinlone
+jianzi
+roller hockey
+street hockey
+floorball
+roller derby
+boccia
+lawn bowls
+fives
+unicycling
+artistic cycling
+Grass Volleyball
+Park Volleyball
+Indoor Netball
+Fast5 Netball
+Jeu de Paume
+Court Tennis
+Lawn Tennis
+Hardcourt Tennis
+Hardball Squash
+Eton Fives
+Rugby Fives
+Pelota Mixteca
+Valencian Pilota
+Xare
+Pala
+Paleta
+Dek Hockey
+Hardcourt Bike Polo
+Unicycle Basketball
+Unicycle Hockey
+Wheelchair Handball
+Para Badminton
+Double Disc Court
+Jeu Provencal
+Bolas Criollas
+Raffa
+Bocce Volo
 
 [drop]

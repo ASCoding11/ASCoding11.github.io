@@ -107,6 +107,415 @@ catkin
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+standard|standards
+# Batch 56: more real answers.
+anther sac
+connective
+theca
+tapetum
+exine
+intine
+germ pore
+embryo sac
+egg cell
+synergid
+antipodal cell
+polar nuclei
+central cell
+generative cell
+tube cell
+archegonium
+antheridium
+protonema
+seta
+calyptra
+peristome
+operculum
+gametophyte
+sporophyte
+acorn
+pine cone
+conker
+chestnut
+tree root
+branch tip
+leaf stem
+seed case
+pine nut
+cone scale tip
+thistle down
+fluff
+cotton fibre|cotton fiber
+seed hair
+coma
+plume
+awn hair
+bristle
+hair
+tuberous root
+fleshy root
+aerial bulb
+crown of a tree
+lower branch
+upper branch
+main branch
+side shoot
+sideshoot
+vegetative bud
+mixed bud
+fruit bud
+blossom bud
+petal base
+flower centre|flower center
+eye of a flower
+heart of a flower
+fruit stalk
+fruit stem
+cherry stalk
+apple stalk
+flower scar
+fruit scar
+calyx end
+stem end
+blossom end
+navel
+segment membrane
+pith membrane
+seed coat layer
+tegmen
+hull layer
+shell layer
+endocarp layer
+pod wall
+pod valve|valve
+replum
+column
+gynostemium
+rostellum
+pollinarium
+viscidium
+lip petal
+sepal tube
+dorsal sepal
+lateral sepal
+petal spur
+nectar tube
+flower tube
+# Batch 56: more real answers.
+petiolule
+stipel
+leaf blade|lamina
+leaf stalk
+lateral vein
+secondary vein
+sinus
+serration|serrated edge|tooth|leaf tooth
+leaf surface
+guard cell
+subsidiary cell
+hydathode
+nectar guide
+extrafloral nectary
+glandular hair
+root hair zone
+zone of elongation
+zone of maturation
+quiescent centre|quiescent center
+shoot apical meristem
+root apical meristem
+lateral meristem
+phelloderm
+periderm
+rhytidome
+heartwood rot
+earlywood|springwood
+latewood|summerwood
+tylose|tyloses
+pit
+bordered pit
+sieve cell
+fiber cell
+stone cell|sclereid
+idioblast
+raphide
+starch grain|amyloplast
+plastid
+chromoplast
+leucoplast
+mitochondria
+nucleus
+cytoplasm
+cell membrane
+tonoplast
+middle lamella
+primary cell wall
+secondary cell wall
+phloem sap
+xylem sap
+ground tissue
+dermal tissue
+stele
+protostele
+procambium
+protoderm
+ground meristem
+intercalary meristem
+lateral bud
+dormant bud
+adventitious bud
+bud scar
+terminal bud scar
+bundle scar
+leaf cushion
+short shoot
+long shoot
+stem node
+branchlet
+bough
+crown
+leader|central leader
+scaffold branch
+epicormic shoot
+root collar
+root flare|trunk flare
+crotch
+branch collar
+branch bark ridge
+wound wood
+callus
+burr knot
+tertiary root
+root branch
+fine root
+tap root
+contractile root
+haustorium|haustoria
+climbing root
+holdfast root
+dropper
+stolon
+keiki
+plantlet
+bulb scale
+basal plate
+tunic
+cormel
+cormlet
+tuber eye
+stem tuber
+root tuber
+storage organ
+pseudobulb
+caudex
+lignotuber
+scion
+graft union
+crown bud
+rosette
+basal rosette
+leaf rosette
+whorl
+pseudostem
+false stem
+stalk
+scape
+cyme
+corymb
+strobilus
+spikelet
+glume
+lemma
+palea
+lodicule
+awn
+caryopsis
+floret head
+rachilla
+bran layer
+aleurone layer
+seed leaf
+embryo root
+scutellum
+coleorhiza
+seed wing
+key
+wing|wings
+silique
+silicle
+follicle
+loment
+berry skin
+rind
+flavedo
+albedo
+pith of an orange
+juice sac|juice vesicle
+flesh
+skin
+shell
+cupule
+acorn cup
+burr husk
+hull of a nut
+arillode
+elaiosome
+caruncle
+funiculus|funicle
+chalaza
+integument
+nucellus
+megaspore
+microspore
+pollen sac
+microsporangium
+megasporangium
+sporophyll
+sporangiophore
+indusium
+annulus
+cone scale
+ovuliferous scale
+female cone
+male cone
+pine needle
+needle bundle|fascicle
+awl leaf
+spine leaf
+prickle
+hook
+tendril tip
+twining stem
+climbing stem
+runner shoot
+creeping stem
+underground stem
+aerial stem
+herbaceous stem
+woody stem
+succulent stem
+cladophyll
+phylloclade
+honey gland
+osmophore
+elaiophore
+petal limb
+claw
+corolla tube
+throat
+upper lip
+lower lip
+banner|standard
+# (merged into wing)
+hood
+crest
+beard
+falls
+# (merged into standard)
+style arm
+stigma lobe
+stylar canal
+carpel
+pistillate flower
+staminate flower
+locule
+septum
+ovary wall
+nectar disc
+disc
+hypanthium
+floral tube
+floral cup
+epicalyx
+involucral bract
+phyllary
+chaffy bract
+spathe leaf
+bracteole
+prophyll
+cataphyll
+leaf sheath base
+auricle
+collar
+leaf collar
+ocrea
+pulvinule
+thorn branch
+spur branch
+fruiting wood
+fruit cluster
+bunch
+hand|banana hand
+finger
+cob
+ear of corn
+tassel of corn
+husk of corn
+pineapple crown
+head of lettuce
+coconut husk
+coconut meat
+coir
+oil palm fruit
+date stone
+olive pit
+plum stone
+apple seed
+grape seed
+grape skin
+grape stem
+vine leaf
+vine tendril
+stalk of celery
+cauliflower curd
+curd
+artichoke choke|choke
+choke of artichoke
+leek shaft
+onion layer
+garlic bulb
+ginger root
+potato skin
+sweet potato root
+carrot top
+beet greens
+turnip greens
+leaf greens|greens
+stem lettuce
+asparagus tip
+peapod
+bean seed
+oat hull
+rice husk
+rice hull
+straw stem
+cornstalk
+sugar cane stalk
+bamboo shoot
+bamboo culm
+bamboo node
+bamboo leaf
+cactus flower
+cactus areole
+cactus rib
+aloe gel
+latex sap
+gum
+maple sap
+birch sap
+cork oak bark
+paper birch bark
+bark plate
+bark fissure
+bark ridge
+bark scale
+smooth bark
+shaggy bark
+peeling bark
+twig tip
+stem segment
+joint
+areola
 # ---- more spellings for answers the list already has
 root|root system|rootlet|rootlets
 stem|stems|stalks|main stem

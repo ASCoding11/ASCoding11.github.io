@@ -44,3 +44,212 @@ Organ of Corti
 Tragus
 Otoliths
 Vomer
+
+[add]
+eyeball
+tears
+tear film
+meibomian glands
+tarsal plate
+canthus
+inner corner of the eye
+outer corner of the eye
+lacrimal sac
+lacrimal punctum|tear punctum
+nasolacrimal duct
+lacrimal caruncle|caruncle
+zonules|zonular fibres|zonular fibers
+trabecular meshwork
+canal of schlemm|schlemms canal
+bruchs membrane
+retinal pigment epithelium
+ganglion cells
+bipolar cells
+photoreceptors
+optic disc|optic disk
+optic chiasm
+uvea
+ora serrata
+pars plana
+hyaloid canal
+descemets membrane
+bowmans layer
+corneal endothelium
+corneal epithelium
+corneal stroma
+iris sphincter|sphincter pupillae
+dilator pupillae
+ciliary muscle
+superior rectus
+inferior rectus
+medial rectus
+lateral rectus
+superior oblique
+inferior oblique
+levator palpebrae superioris
+orbicularis oculi
+eye socket
+tenons capsule
+eyelid margin
+lash line
+crystalline lens
+lens capsule
+central retinal artery
+central retinal vein
+choriocapillaris
+plica semilunaris
+waterline
+upper eyelid
+lower eyelid
+eyelid crease
+tear trough
+eye white|white of the eye
+eye muscles
+blood vessels of the eye
+cone cells
+rod cells
+outer ear
+auricle
+ear hole
+ear flap
+scapha
+antitragus
+intertragic notch
+earlobe lobule|lobule
+triangular fossa
+cymba conchae
+cavum conchae
+malleus
+incus
+stapes
+tympanic membrane
+tympanic cavity
+mastoid process
+mastoid air cells
+cochlear nerve
+vestibular nerve
+vestibulocochlear nerve
+scala vestibuli
+scala tympani
+scala media
+cochlear duct
+tectorial membrane
+reissners membrane
+endolymph
+perilymph
+modiolus
+helicotrema
+stria vascularis
+ampulla
+crista ampullaris
+cupula
+stapedius muscle
+tensor tympani
+ceruminous glands
+external auditory meatus
+internal auditory meatus
+darwins tubercle
+ear cartilage
+inner hair cells
+outer hair cells
+stereocilia
+spiral ganglion
+endolymphatic sac
+otic capsule
+vestibular system
+crus of helix
+ear canal hair
+nose tip|tip of the nose
+nostrils|nares
+nasal bridge|bridge of the nose
+nasal dorsum|dorsum
+nasal septum
+nasal concha
+superior turbinate
+middle turbinate
+inferior turbinate
+nasal vestibule
+choanae
+olfactory epithelium
+olfactory receptors
+cilia
+frontal sinus
+maxillary sinus
+ethmoid sinus
+sphenoid sinus
+ethmoid bone
+cribriform plate
+mucus
+nasal valve
+alar cartilage
+upper lateral cartilage
+kiesselbachs plexus
+nasal passage
+nasal meatus
+vomeronasal organ
+anterior nasal spine
+nasal mucosa
+nose bridge
+nasal ala|wing of the nose
+hard palate
+soft palate
+palate
+upper lip
+lower lip
+lip
+tooth
+gum
+front teeth
+back teeth
+bicuspid
+cuspid
+eye teeth
+milk teeth
+permanent teeth
+central incisor
+lateral incisor
+first molar
+second molar
+third molar
+tooth root
+root canal
+pulp chamber
+gum line
+fungiform papillae
+filiform papillae
+circumvallate papillae
+foliate papillae
+lingual frenulum
+labial frenulum
+parotid gland
+submandibular gland
+sublingual gland
+saliva
+back of the tongue
+base of the tongue
+floor of the mouth
+oral cavity
+jawbone
+lower jaw
+upper jaw
+temporomandibular joint
+corner of the mouth
+buccal mucosa
+inside of the cheek
+palatoglossal arch
+palatopharyngeal arch
+throat
+dental arch
+tooth socket
+orbicularis oris
+palatine rugae
+incisive papilla
+masseter
+fang
+tonsil
+lingual nerve
+gingival sulcus
+mouth
+eye
+ear
+nose

@@ -134,6 +134,431 @@ body horror
 [deep]
 
 [add]
+heist comedy
+heist thriller
+spy action
+spy drama
+crime drama thriller
+crime action
+crime horror
+detective comedy
+detective noir
+science fiction drama
+science fiction thriller
+science fiction romance
+science fiction western
+science fiction mystery
+fantasy drama
+fantasy thriller
+fantasy musical
+fantasy war
+horror drama
+horror mystery
+horror fantasy
+romantic horror
+romantic war
+romantic crime
+romantic period drama
+comedy western
+comedy mystery
+family musical
+family drama comedy
+family science fiction
+family sports
+sports drama comedy
+war thriller
+war adventure
+war action
+naval film
+submarine thriller
+aviation thriller
+air combat
+dogfight movie
+tank movie
+military drama
+military comedy
+historical thriller
+historical mystery
+historical war
+historical biopic
+medieval drama
+renaissance drama
+regency romance
+victorian drama
+roaring twenties
+great depression drama
+civil rights drama
+cold war drama
+space race drama
+legal thriller drama
+political drama thriller
+election movie
+white house movie
+newsroom drama
+sports underdog
+rookie movie
+coach movie
+hockey movie
+golf movie
+tennis movie
+racing film
+olympics movie
+skateboarding movie
+cheerleading movie
+spelling bee movie
+dance battle
+dance competition movie
+battle of the bands
+music competition
+talent show movie
+restaurant movie
+wine movie
+art heist
+museum heist
+casino heist
+train heist
+bank heist
+jewel heist
+action drama
+action fantasy
+action romance
+action spy
+adventure comedy
+adventure drama
+animated comedy
+animated musical
+animated fantasy
+animated adventure
+animated short
+anthology horror
+apocalyptic thriller
+backwoods horror
+bigfoot movie
+cryptid
+cabin in the woods
+campus thriller
+catastrophe film
+cerebral thriller
+chambara
+children's fantasy
+christmas comedy
+christmas horror
+cinema of transgression
+city symphony
+clone movie
+coming of age comedy
+coming of age drama
+cop drama
+cop thriller
+costume adventure
+cozy
+crime caper
+cyber thriller
+dance musical
+dark fantasy horror
+demon movie
+devil movie
+exorcism movie
+desert island movie
+disaster thriller
+domestic thriller
+dystopian thriller
+ecological thriller
+espionage thriller
+eurospy
+euro crime|poliziotteschi
+eurowestern
+fairy tale fantasy
+fake found footage
+family adventure
+family fantasy
+fan film
+fantasy horror
+feminist film
+festival film
+fight film
+film a clef
+film opera
+folk music film
+foodie movie
+football drama
+game show movie
+gamer movie
+generation gap comedy
+ghost comedy
+guerrilla filmmaking
+hacker thriller
+haunted house comedy
+high concept
+high school comedy
+high school drama
+hip hop film
+historical action
+historical comedy
+historical fantasy
+historical romance
+holiday comedy
+hollywood musical
+hood comedy
+horror anthology
+horror musical
+horror thriller
+hospital comedy
+humanist film
+hybrid film
+indie comedy
+indie drama
+indie horror
+indie romance
+inspirational sports
+insect movie
+interactive film
+invasion film
+island movie
+jidaigeki film
+kaiju comedy
+kung fu comedy
+live action animated
+lumberjack movie
+mafia comedy
+magical girl
+martial arts comedy
+medieval fantasy
+mermaid movie
+mind control movie
+minimalist film
+mob comedy
+monster comedy
+mountain climbing movie
+murder mystery comedy
+museum movie
+music drama
+musical drama
+musical fantasy
+musical romance
+mutant movie
+mystery comedy
+mystery drama
+mythological film
+nature horror
+neorealism
+italian neorealism
+new wave
+french new wave
+new hollywood
+new german cinema
+dogme 95
+mumblegore
+no budget film
+noir comedy
+ozploitation
+outer space horror
+parental drama
+party movie
+period comedy
+philosophical film
+pirate comedy
+plague film
+poetic realism
+police comedy
+political comedy
+political satire film
+pop musical
+post modern film
+pre code
+prehistoric film
+caveman movie
+psychedelic film
+psychological horror thriller
+psychological western
+puppet animation
+quest film
+rebel movie
+religious film
+religious drama
+rescue film
+road comedy
+road horror
+robot comedy
+romantic adventure
+romantic musical
+romantic science fiction
+rural drama
+rural horror
+samurai cinema
+school drama
+science documentary
+sea monster
+serial film
+movie serial
+showbiz drama
+sibling drama
+silent comedy
+silent horror
+small town drama
+social thriller
+southern gothic horror
+space thriller
+spoof comedy
+sports biopic
+spy comedy
+spy fantasy
+stalker movie
+stalker thriller
+street film
+structural film
+student film
+suburban drama
+superhero comedy
+superhero horror
+surrealist comedy
+surveillance thriller
+survival drama
+sword and planet
+tech horror
+teen comedy drama
+teen fantasy
+teen thriller
+third cinema
+toy movie
+tragic romance
+train movie
+underwater movie
+urban horror
+urban thriller
+vampire comedy
+video art
+visual album
+war comedy
+war epic
+war horror
+war romance
+western comedy
+western musical
+whimsical
+wilderness film
+witch horror
+workplace drama
+wrestling movie
+youth film
+zombie horror
+zombie action
+docufiction
+hybrid documentary
+investigative documentary
+political documentary
+observational documentary
+expository documentary
+participatory documentary
+performative documentary
+poetic documentary
+reflexive documentary
+historical documentary
+biographical documentary
+war documentary
+crime documentary
+food documentary
+art documentary
+animal documentary
+ocean documentary
+space documentary
+environmental documentary
+social issue documentary
+concert documentary
+ethnographic film
+anthropological film
+industrial film
+training film
+public information film
+sponsored film
+city film
+amateur film
+experimental animation
+abstract animation
+visual music
+direct animation
+pixilation
+sand animation
+paint on glass animation
+silhouette animation
+pinscreen animation
+donghua
+aeni
+european animation
+package film
+animated anthology
+animated documentary
+animated horror
+animated war film
+animated superhero
+shonen
+shojo
+seinen
+josei
+kodomo
+mahou shoujo
+slice of life anime
+iyashikei
+sports anime
+mecha anime
+idol film
+korean thriller
+k horror
+thai horror
+indonesian horror
+hong kong cinema
+chinese cinema
+fifth generation
+sixth generation
+taiwanese new wave
+iranian new wave
+indian parallel cinema
+parallel cinema
+tollywood
+kollywood
+mollywood
+sandalwood
+lollywood
+dhallywood
+ghallywood
+kannywood
+riverwood
+african cinema
+latin american cinema
+cinema novo
+mexican cinema
+nuevo cine
+spanish horror
+british comedy
+ealing comedy
+hammer horror
+heritage film
+british new wave
+free cinema
+scandinavian cinema
+nordic thriller
+german expressionism
+expressionism
+soviet montage
+socialist realism
+ostern
+red western
+yugoslav partisan film
+balkan cinema
+romanian new wave
+greek weird wave
+berlin school
+cinema du look
+french comedy
+french crime
+polar
+italian horror
+italian comedy
+commedia all italiana
+peplum epic
+tokusatsu film
+sentai
+kaiju eiga
 # ---- more spellings for answers the list already has
 action|action movie|action film|action flick|shoot em up
 comedy|comedies|funny|comedy movie|funny movies|humor|humour

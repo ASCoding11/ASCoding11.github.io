@@ -207,6 +207,110 @@ sixlets
 after eights
 millions
 bar one
+Swedish Fish Tails
+Boyer Mallo Cup
+Reggie Bar
+Mr Bill
+Sweet Marie
+Smarties Canada
+Jersey Milk
+Laura Secord chocolate
+Big Turk
+Jos Louis|joe louis
+May West
+Vachon
+Bertie Bassett
+Rowntree's Fruit Pastilles
+Rowntree's Jelly Tots
+Rowntree's Fruit Gums
+Rowntree's Tooty Frooties
+Rowntree's Polo|polo mints
+Fox's Glacier Fruits
+Bassett's Allsorts|bassetts allsorts
+Bassett's Jelly Babies|bassetts jelly babies
+Barratt Sherbet Fountain|sherbet fountain
+Barratt Fruit Salad
+Barratt Black Jacks
+Swizzels Parma Violets|parma violets
+Trebor Extra Strong
+Trebor Softmints
+Bendicks Bittermints
+Elizabeth Shaw mints
+Charbonnel et Walker
+Lily O'Brien's|lily obriens
+Butlers Chocolates
+Leonidas pralines
+Godiva truffles
+Jacques Torres
+Vosges
+Russell Stover Pecan Delight
+Fannie May Mint Meltaways
+Marshall Field's Frango
+See's Scotchmallow
+See's Bordeaux
+Mrs. Fields
+Annabelle Candy
+Ice Cubes Ritter
+Ritter Sport Marzipan
+Ritter Sport Hazelnut
+Storck Riesen|riesen
+Werther's Original Caramel
+Mozartkugeln
+Ragusa
+Frey
+Villars
+Lindt Swiss
+Sprungli
+Teuscher
+Camille Bloch
+Toblerone Swiss
+Côte d'Or|cote dor
+Neuhaus Belgian
+Mars Ice Cream Bar
+Aztec bar
+Fry's Five Boys|five boys
+Fry's Peppermint Cream
+Fry's Orange Cream
+Fry's Chocolate Cream bar
+Caley's|caleys
+Duncan's Hazelnut Whirl|duncans
+Lees Macaroon|lees snowball
+Tunnock's Snowball
+Tunnock's Caramel Log
+Highland Toffee
+Drooble's Best Blowing Gum|droobles
+Wonka Fudgemallow Delight|fudgemallow delight
+Wonka Nutty Crunch Surprise
+Wonka Scrumdiddlyumptious
+Spongebob gummies
+Pokemon candy
+Mario candy
+Sonic candy
+Hello Kitty candy
+Peppa Pig sweets
+Flintstones Push Pops
+Batman gummies
+Disney Princess gummies
+Mickey Mouse lollipop
+Shrek candy
+Garfield candy
+Pac-Man candy
+Smurf gummies
+Spider-Man candy
+Barbie candy
+Abuelita chocolate|chocolate abuelita
+Ibarra chocolate
+Mazapán de la Rosa|de la rosa mazapan|mazapan de la rosa
+paleta payaso
+Glorias de Linares
+Lucas Muecas
+Lucas Gusano
+Havanna alfajor|havanna
+Jorgito alfajor|jorgito
+Fantoche
+Superocho
+Ambrosoli
+Bianchi
 
 [drop]
 # "mars" inside another word, and a nickname that borrows a brand.

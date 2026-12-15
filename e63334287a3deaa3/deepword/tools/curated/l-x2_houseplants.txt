@@ -42,3 +42,373 @@ Kokedama
 Sensitive plant
 String of dolphins
 Staghorn fern
+
+[add]
+Pink Princess philodendron|philodendron pink princess
+Philodendron Birkin|birkin
+Philodendron Brasil
+Heartleaf philodendron
+Philodendron Xanadu
+Philodendron selloum|split leaf philodendron|tree philodendron
+Philodendron micans|velvet philodendron
+Philodendron gloriosum
+Philodendron melanochrysum
+Philodendron Prince of Orange
+Philodendron Imperial Red
+Philodendron Congo Rojo
+Philodendron Pink Congo
+Philodendron Moonlight
+Philodendron Lemon Lime
+Philodendron Florida Ghost
+Philodendron Painted Lady
+Philodendron squamiferum
+Philodendron verrucosum
+Philodendron White Knight
+Philodendron Ring of Fire
+Golden pothos
+Marble Queen pothos
+Neon pothos
+NJoy pothos|n joy pothos
+Pearls and Jade pothos
+Manjula pothos
+Cebu Blue pothos
+Global Green pothos
+Jessenia pothos
+Snow Queen pothos
+Satin pothos|scindapsus pictus|silver pothos
+Devil's ivy
+Monstera deliciosa|swiss cheese plant
+Monstera adansonii|swiss cheese vine
+Thai Constellation monstera
+Monstera albo|variegated monstera
+Monstera peru
+Monstera obliqua
+Monstera siltepecana
+Monstera standleyana
+Monstera dubia
+Mini monstera|rhaphidophora tetrasperma
+Alocasia Polly|african mask plant
+Alocasia zebrina
+Alocasia Frydek|green velvet alocasia
+Alocasia Black Velvet
+Alocasia Regal Shield
+Alocasia Silver Dragon
+Alocasia Dragon Scale
+Alocasia Stingray
+Alocasia cuprea
+Alocasia odora
+Alocasia macrorrhiza|giant taro
+Alocasia lauterbachiana
+Elephant ear
+Calathea orbifolia
+Calathea Medallion
+Calathea White Fusion
+Rattlesnake plant|calathea lancifolia
+Calathea zebrina
+Peacock plant|calathea makoyana
+Pinstripe calathea|calathea ornata
+Calathea musaica|network calathea
+Eternal flame calathea|calathea crocata
+Calathea warscewiczii
+Calathea roseopicta|rose painted calathea
+Prayer plant|maranta
+Red prayer plant|red maranta
+Lemon lime maranta
+Stromanthe Triostar|stromanthe
+Ctenanthe|never never plant
+Anthurium clarinervium
+Anthurium crystallinum
+Anthurium warocqueanum|queen anthurium
+Anthurium veitchii|king anthurium
+Flamingo flower
+Hoya carnosa|wax plant
+Hoya kerrii|sweetheart hoya|valentine hoya
+Hoya pubicalyx
+Hoya linearis
+Hoya Krimson Queen
+Hoya Krimson Princess
+Hoya obovata
+Hoya australis
+Hoya bella
+Hindu rope plant|hoya compacta
+Watermelon peperomia
+Ripple peperomia
+Baby rubber plant|peperomia obtusifolia
+Peperomia Hope
+String of turtles|peperomia prostrata
+Peperomia Rosso
+Raindrop peperomia
+Peperomia Frost
+Weeping fig|ficus benjamina
+Ficus lyrata
+Ficus Tineke
+Ficus Ruby
+Burgundy rubber plant|ficus burgundy
+Ficus Audrey
+Ficus triangularis
+Ficus umbellata
+Ginseng ficus|ficus ginseng
+Ficus microcarpa|indian laurel fig
+Dragon tree|dracaena marginata
+Corn plant|dracaena fragrans|mass cane
+Dracaena Lemon Lime
+Dracaena Janet Craig
+Dracaena warneckii
+Lucky bamboo
+Song of India
+Snake plant Laurentii|sansevieria laurentii
+Sansevieria Moonshine|moonshine snake plant
+Cylindrical snake plant|sansevieria cylindrica|spear sansevieria
+Whale fin snake plant
+Bird's nest snake plant|sansevieria hahnii
+Black Coral snake plant
+Starfish snake plant
+Mother-in-law's tongue|mother in laws tongue
+Sansevieria
+Boston fern
+Kimberly Queen fern
+Rabbit's foot fern
+Blue star fern
+Button fern
+Lemon button fern
+Crocodile fern
+Holly fern
+Silver brake fern
+Kangaroo paw fern
+Sword fern
+Japanese painted fern
+Foxtail fern
+Plumosa fern
+Fishbone fern
+Bear's paw fern
+Parlor palm|parlour palm
+Areca palm|butterfly palm
+Cat palm
+Lady palm
+Bamboo palm
+Fishtail palm
+Chinese fan palm
+Pygmy date palm
+Cascade palm
+Spindle palm
+Ruffled fan palm
+Echeveria Lola
+Perle von Nurnberg
+Echeveria Black Prince
+Echeveria Topsy Turvy
+Mexican snowball|echeveria elegans
+Ghost plant|graptopetalum
+Graptoveria
+Moonstones|pachyphytum
+Burrito sedum
+Jelly bean plant|pork and beans
+Stonecrop
+Sempervivum|houseleek
+Aeonium Kiwi
+Aeonium Zwartkop|black rose aeonium
+Gollum jade
+Hobbit jade
+Campfire crassula
+String of buttons
+Calico kitten
+Ruby necklace
+String of bananas
+String of fishhooks
+Blue chalk sticks
+Baseball plant|euphorbia obesa
+African candelabra|euphorbia trigona
+Zebra haworthia|zebra plant
+Fairy washboard
+Window haworthia|haworthia cooperi
+Lace aloe|aloe aristata
+Tiger aloe
+Aloe juvenna|tiger tooth aloe
+Little warty|gasteria little warty
+Bear's paw succulent|cotyledon tomentosa
+Paddle plant|flapjack plant
+Chocolate soldier
+Mother of thousands
+Chandelier plant
+Lavender scallops
+Felt bush
+Sticks on fire|firestick plant
+Ice plant
+Living stones
+Split rock
+Baby toes
+Tiger jaws
+Conophytum
+Rat tail cactus
+Bishop's cap cactus
+Golden barrel cactus
+Fairy castle cactus
+Mammillaria
+Pincushion cactus
+Prickly pear
+Opuntia
+Peruvian apple cactus
+Totem pole cactus
+Rebutia
+Echinopsis
+Gymnocalycium
+Astrophytum
+Ferocactus
+Ladyfinger cactus
+Feather cactus
+Snowball cactus
+Hedgehog cactus
+Mistletoe cactus|rhipsalis
+Fishbone cactus|zigzag cactus
+Orchid cactus|epiphyllum
+Night blooming cereus
+Dragon fruit cactus
+Thanksgiving cactus
+Moth orchid|phalaenopsis
+Dendrobium
+Cattleya
+Dancing lady orchid|oncidium
+Cymbidium
+Vanda
+Slipper orchid|paphiopedilum|lady slipper orchid
+Pansy orchid|miltonia
+Zygopetalum
+Jewel orchid|ludisia
+Spider orchid|brassia
+Masdevallia
+Vanilla orchid
+Guzmania
+Neoregelia
+Flaming sword|vriesea
+Urn plant|aechmea
+Pineapple plant
+Earth star|cryptanthus
+Spanish moss
+Azalea
+Chrysanthemum|potted mum
+Gerbera daisy
+Paperwhite
+Hyacinth
+Stephanotis
+Mandevilla
+Primrose|primula
+Pocketbook plant|calceolaria
+Cineraria
+Potted hydrangea
+Miniature rose
+Fuchsia
+Busy Lizzie|impatiens
+Flaming Katy
+Passion flower
+Flame violet|episcia
+Achimenes
+Persian violet
+Flowering maple|abutilon
+Bougainvillea
+Arrowhead plant
+Inch plant|wandering dude|wandering jew
+Purple heart plant|purple queen
+Moses in the cradle|oyster plant|rhoeo
+Aglaonema Silver Bay
+Aglaonema Red Siam
+Aglaonema Pink Valentine
+Aglaonema Maria
+Dieffenbachia Camille|dumb cane
+Spathiphyllum
+ZZ Raven|raven zz
+Chinese money plant|pancake plant|ufo plant
+Aluminium plant|aluminum plant
+Friendship plant
+Artillery plant
+Swedish ivy
+Purple passion|velvet plant
+Persian shield
+Rex begonia
+Angel wing begonia
+Polka dot begonia|begonia maculata
+Iron cross begonia
+Wax begonia
+English ivy
+Grape ivy
+Kangaroo vine
+Umbrella tree
+Dwarf umbrella tree|schefflera arboricola
+Fatsia japonica|japanese aralia
+Fatshedera
+False aralia
+Ming aralia|polyscias
+White bird of paradise
+Dwarf banana|banana plant
+Cordyline
+Purple waffle plant
+Sweet potato vine
+Airplane plant
+Ribbon plant
+Umbrella papyrus|umbrella plant
+Dwarf papyrus
+Spikemoss|selaginella
+Peacock fern
+Resurrection plant
+Cushion moss
+Irish moss
+Mind your own business
+String of nickels
+Dischidia
+Rosary vine
+Butterwort
+Nepenthes|tropical pitcher plant
+Sarracenia
+Cobra lily
+Bladderwort
+Cape sundew
+Oregano
+Sage
+Cilantro|coriander
+Dill
+Lemongrass
+Lemon balm
+Bay laurel|bay tree
+Catnip
+Stevia
+Cat grass
+Wheatgrass
+Meyer lemon tree
+Calamondin
+Kumquat tree
+Olive tree
+Fiddle fig
+Fig tree
+Dwarf pomegranate
+Juniper bonsai
+Chinese elm bonsai
+Jade bonsai
+Century plant
+Foxtail agave
+Queen Victoria agave
+Haworthia fasciata
+Haworthia retusa
+Donkey's tail
+Kalanchoe tomentosa
+Ox tongue
+Lemon tree
+Orange tree
+Lime tree
+Strawberry begonia
+Spider plant Bonnie|curly spider plant
+Reverse variegated spider plant
+Chinese evergreen Silver Queen
+Jade
+Mimosa pudica
+Rubber tree
+Christmas fern
+Tradescantia zebrina
+Tradescantia nanouk
+Velvet calathea
+Cyperus
+Sweetheart vine
+Heartleaf ivy
+Gardenia jasminoides
+Hoya heart
+Monkey mask plant
+Ponytail plant
+Shamrock plant
+Purple shamrock

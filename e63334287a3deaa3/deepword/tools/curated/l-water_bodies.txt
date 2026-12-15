@@ -136,6 +136,217 @@ lido
 fen
 
 [add]
+# plural spellings that belong to the singular answer
+riffle|riffles
+pool of water
+splash pool
+pondlet
+village pond
+dew pond
+detention pond
+stormwater pond
+balancing pond
+evaporation pond
+salt pan
+salt flat
+saltern
+playa
+playa lake
+dambo
+vlei
+pothole lake
+tarn lake
+moraine lake
+supraglacial lake
+glacial lagoon
+ice dammed lake
+pluvial lake
+endorheic lake
+endorheic basin
+terminal lake
+alkaline lake
+salt pond
+hypersaline lake
+meromictic lake
+maar lake
+crater pond
+lava lake
+oxbow
+billabong lake
+cutoff lake
+horseshoe lake
+floodplain lake
+atoll lagoon
+lake lagoon
+sabkha
+tidal lagoon
+rock pool
+tidal channel
+tideway
+tidewater
+saltwater marsh
+brackish marsh
+brackish lake
+moorland pool
+raised bog
+blanket bog
+quaking bog
+pocosin
+everglade
+flooded forest
+varzea
+igapo
+riparian wetland
+paddy
+rice paddy
+floodway
+spillway
+overflow channel
+flume
+leat
+tailrace
+headrace
+penstock
+acequia
+qanat
+karez
+falaj
+barge canal
+towpath canal
+dike
+sluice
+waterhole
+spring pool
+warm spring
+karst spring
+resurgence
+spring creek
+springhead
+wellspring
+fount
+fountainhead
+river bend
+meander
+pool and riffle
+chute
+river mouth
+bar mouth
+anabranch
+side channel
+backchannel
+creek mouth
+river arm
+waterbody
+body of water
+river channel
+stream channel
+creeklet
+runlet
+bayou creek
+canyon river
+ravine stream
+ephemeral stream
+intermittent stream
+perennial stream
+nullah
+khor
+oued
+kyle
+voe
+sea lough
+fiard
+fjard
+harbour
+port harbor
+boat harbor
+fishing harbor
+breakwater basin
+dock basin
+turning basin
+canal basin
+marina basin
+sea strait
+inlet channel
+sea channel
+ocean channel
+sea basin
+mediterranean sea
+epicontinental sea
+shelf sea
+semi enclosed sea
+tidal bore
+standing wave
+storage reservoir
+service reservoir
+holding pond
+tailings pond
+cooling pond
+quarry lake
+quarry pond
+pit lake
+gravel pit lake
+flooded quarry
+borrow pit
+clay pit pond
+mill dam
+beaver dam pond
+farm dam
+earth tank
+stock tank
+dugout
+charco
+tinaja
+gnamma
+rock hole
+cenote pool
+sinkhole lake
+karst lake
+doline lake
+polje lake
+blue hole lake
+sea cave
+grotto
+cave lake
+cave pool
+wetland pond
+bog pond
+fen pond
+marsh pond
+swamp lake
+lakelet
+mere pool
+lochan
+llyn
+broadwater
+flooded mine
+ice pond
+frozen lake
+iceberg lake
+glacier lake
+snowmelt pond
+high seas
+shallow sea
+reef lagoon
+coral lagoon
+salt water lagoon
+plunge basin
+cascade falls
+horsetail falls
+plunge falls
+cascades
+waterfalls
+# (merged into riffle)
+weir
+weir pool
+lock basin
+millpool
+spring fed pond
+headpond
+forebay
+tailwater
+sea lake
+sea pond
+salt lagoon
 # One more name for an answer the list has. An everyday kind of a common answer is a spelling of it: a swimming
 # pool scores as pool does, a duck pond as pond does.
 ocean|open ocean|deep ocean

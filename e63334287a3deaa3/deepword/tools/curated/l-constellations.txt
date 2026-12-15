@@ -177,6 +177,35 @@ equuleus|little horse|foal|colt|pony|equulus|equuleus the foal|small horse
 scutum|shield|sobieski shield|scutem
 lupus|wolf|lupus the wolf
 canes venatici|hunting dogs|hounds|canes venatici the hunting dogs|canes venatichi|canis venatici|hunting hounds
+Argo Navis|argo|ship argo
+Quadrans Muralis
+Antinous
+Cerberus
+Felis
+Noctua
+Turdus Solitarius
+Rangifer
+Taurus Poniatovii
+Gallus
+Vespa
+Apis
+Musca Borealis
+Machina Electrica
+Officina Typographica
+Psalterium Georgii
+Globus Aerostaticus
+Lochium Funis
+Sceptrum Brandenburgicum
+Telescopium Herschelii
+Custos Messium
+Mons Maenalus
+Robur Carolinum
+Solarium
+Polophylax
+Frederici Honores
+Lilium
+Jordanus
+Tigris
 
 [drop]
 

@@ -255,6 +255,384 @@ Rabbit|bunny|spotted rabbit|english spot rabbit|checkered giant
 Guinea pig|cavy
 Jacob sheep|jacob
 Mudpuppy|mud puppy
+spotted hyena
+brown hyena
+aardwolf
+white tailed deer fawn
+fawn
+roe deer fawn
+red deer calf
+tapir calf
+baby tapir
+ayrshire cow
+guernsey cow
+texas longhorn
+spotted poland china pig
+pietrain pig
+oxford sandy and black pig
+noriker
+spotted saddle horse
+tiger horse
+miniature appaloosa
+spotted donkey
+spotted draft horse
+dalmatian dog
+german wirehaired pointer
+english setter dog
+llewellin setter
+irish red and white setter
+large munsterlander
+small munsterlander
+bracco italiano
+spinone italiano
+texas heeler
+merle border collie
+great dane harlequin
+american leopard hound
+treeing walker coonhound
+english coonhound
+redtick coonhound
+blue picardy spaniel
+german longhaired pointer
+old danish pointer
+braque du bourbonnais
+braque d auvergne
+french spaniel
+welsh springer spaniel
+english springer
+fox terrier
+wire fox terrier
+smooth fox terrier
+basset hound
+harrier
+foxhound
+american foxhound
+english foxhound
+beagle harrier
+petit basset griffon vendeen
+grand bleu de gascogne
+petit bleu de gascogne
+ariege pointer
+australian koolie|koolie
+shetland sheepdog merle
+chihuahua merle
+dachshund dapple|dapple dachshund
+piebald dachshund
+cavalier king charles spaniel
+japanese chin
+papillon
+american bulldog
+bull terrier
+french bulldog
+english bulldog
+hamburg chicken
+speckled sussex
+silver spangled hamburg
+ancona chicken
+houdan chicken
+mottled java
+vulturine guineafowl
+crested guineafowl
+spotted guineafowl
+spotted crake
+spotted rail
+spotted nutcracker
+spotted flycatcher
+spotted redshank
+spotted pardalote
+spotted bowerbird
+spotted catbird
+spotted munia|scaly breasted munia
+spotted antbird
+spotted barbtail
+spotted wren babbler
+spotted thick knee
+spotted whistling duck
+spotted shag
+spotted harrier
+spotted wood owl
+spotted owlet
+spotted kingfisher
+middle spotted woodpecker
+spotted creeper
+spotted forktail
+spotted palm thrush
+spotted ground thrush
+spotted quail thrush
+spotted tinkerbird
+spotted honeyguide
+spotted morning thrush
+spotted nightjar
+spotted elachura
+spotted tody flycatcher
+spotted puffbird
+spotted piculet
+diamond firetail
+zebra finch
+star finch
+spotted sandgrouse
+ocellated turkey
+argus pheasant|great argus
+bull trout
+tiger trout
+golden trout
+spotted sunfish
+spotted drum
+red drum|redfish
+spotted scat
+scat fish
+spotted cardinalfish
+spotted pufferfish
+white spotted pufferfish
+spotted porcupinefish
+spotted trunkfish
+spotted snake eel
+leopard catshark
+spotted gully shark
+spotted estuary smooth hound
+spotted torpedo ray
+leopard coral grouper
+coral trout
+tiger shark
+spotted raggedtooth shark
+sand tiger shark
+spotted ray
+thornback ray
+blonde ray
+spotted coral grouper
+spotted grouper
+camouflage grouper
+honeycomb grouper
+peacock grouper
+spotted goatfish
+spotted hawkfish
+spotted rabbitfish
+spotted pike
+muskellunge|musky
+spotted raphael catfish
+spotted pleco
+synodontis
+upside down catfish
+cory catfish|corydoras
+panda corydoras
+leopard corydoras
+spotted headstander
+pearl gourami
+spotted gourami
+leopard bushfish
+leopard ctenopoma
+spotted barb
+jaguar cichlid
+leopard cichlid
+spotted cichlid
+polka dot stingray
+leopoldi stingray
+ocellated stingray
+spotted goby
+leopard goby
+spotted grunt
+spotted sweetlips
+harlequin sweetlips
+spotted snapper
+spotted triggerfish
+spotted spiny eel
+spotted halibut
+spotted flounder
+turbot
+brill
+spotted sole
+leopard flounder
+spotted wolffish|atlantic wolffish
+burbot
+spotted seahorse
+spotted reef crab
+spotted cleaner shrimp
+spotted porcelain crab
+spotted lady crab
+leopard crab
+calico crab
+spotted sea hare
+sea hare
+leopard sea cucumber
+spotted sea star
+leopard sea star
+chocolate chip sea star
+spotted cowrie
+leopard cowrie
+spotted octopus
+spotted nudibranch
+dalmatian nudibranch
+leopard nudibranch
+spotted lagoon jellyfish
+pacific spotted dolphin
+hooded seal
+weddell seal
+leopard seal pup
+spotted salamander
+marbled salamander
+blue spotted salamander
+alpine newt
+marbled newt
+plains leopard frog
+pacman frog|horned frog
+spotted chorus frog
+spotted tree frog
+painted reed frog
+green and black poison frog
+harlequin toad
+spotted toad
+fire bellied toad
+natterjack toad
+leopard toad
+rock python
+green tree python
+spotted bush snake
+leopard snake
+king snake
+speckled kingsnake
+gray rat snake
+rat snake
+fox snake
+bull snake
+gopher snake
+pine snake
+hognose snake
+western hognose
+eastern hognose
+water snake
+northern water snake
+rattlesnake
+massasauga
+russells viper
+leopard viper
+spotted leaf nosed snake
+spotted harlequin snake
+spotted whip snake
+fat tailed gecko
+gargoyle gecko
+spotted gecko
+day gecko
+madagascar day gecko
+gold dust day gecko
+ocellated lizard|jewelled lizard
+eyed lizard
+sand lizard
+wall lizard
+collared lizard
+side blotched lizard
+spotted skink
+blotched blue tongue skink
+ocellated skink
+spotted whiptail
+black and white tegu
+spiny tailed monitor
+ackie monitor
+beaded lizard
+mexican beaded lizard
+diamondback terrapin
+speckled tortoise|speckled padloper
+spotted pond turtle
+leopard tortoise baby
+leatherback turtle
+spotted bush cricket
+spotted tussock moth
+spotted cutworm
+spotted tentiform leafminer
+seven spot ladybird|seven spotted ladybug
+two spot ladybird
+ten spot ladybird
+fourteen spot ladybird
+twenty two spot ladybird
+convergent lady beetle
+ladybird
+ladybug beetle
+mexican bean beetle
+spotted asparagus beetle
+spotted blister beetle
+spotted flower chafer
+leopard beetle
+spotted tiger beetle
+spotted lanternfly nymph
+spotted wing drosophila
+spotted fritillary
+fritillary butterfly
+great spangled fritillary
+pearl bordered fritillary
+leopard butterfly
+spotted purple
+red spotted purple
+checkerspot butterfly
+baltimore checkerspot
+dalmatian butterfly
+eyed hawk moth
+cinnabar moth
+burnet moth
+six spot burnet
+scarlet tiger moth
+magpie moth
+ermine moth
+white ermine
+spotted ermine
+leopard slug snail
+spotted garden slug
+spotted jumping spider
+spotted orb weaver
+cross spider|garden spider
+spotted wolf spider
+leopard spider
+spotted harvestman
+asian tiger mosquito|tiger mosquito
+spotted ground squirrel
+thirteen lined ground squirrel
+spotted paca|paca|lowland paca
+mountain paca
+dalmatian rabbit
+rhinelander rabbit
+spotted guinea pig
+dalmatian guinea pig
+pygmy spotted skunk
+spotted linsang|banded linsang
+african linsang
+malabar civet
+large spotted civet
+servaline genet
+cape genet
+spotted marsupial cat
+black spotted cuscus
+spotted phalanger
+nyala
+sitatunga
+bushbuck
+spotted giraffe
+rothschilds giraffe
+west african giraffe
+kordofan giraffe
+nubian giraffe
+angolan giraffe
+south african giraffe
+thornicroft giraffe
+northern giraffe
+southern giraffe
+spotted zebra
+spotted fawn
+sika
+chital deer|chitals
+hog deer
+philippine spotted deer|visayan spotted deer
+leopard cub
+cheetah cub
+jaguar cub
+cougar kitten
+lion cub
+spotted tabby cat
+egyptian mau cat
+ocicat cat
+cheetoh cat
+sokoke cat|sokoke
+california spangled cat
+cow cat
+japanese bobtail
+spotted mist cat|australian mist
 
 [drop]
 # (the list has no data answers)
