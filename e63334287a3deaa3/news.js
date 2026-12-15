@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.90', title: 'Trivium: a new Basketball category', kind: 'feature',
+     cover: 'New basketball category', tags: ['Trivium'], items: [
+      'Trivium has a Basketball category with 159 new questions on the NBA, WNBA, college hoops, the Olympics, the rules and the game\'s history.',
+      'Pick it in Quick play or for a live contest, and it turns up in Survival and Blitz too.',
+      'Every answer comes with a fact, from Wilt Chamberlain\'s 100-point night to the first WNBA dunk.']},
     {date: '2026-12-15', version: '2.89.1', title: 'Search finds games by their old names', kind: 'fix',
      items: [
       'Search a game\'s old name, like Kerfuffle, Driftfall or Chromeline, and it shows the game, with a note saying what it\'s called now.']},

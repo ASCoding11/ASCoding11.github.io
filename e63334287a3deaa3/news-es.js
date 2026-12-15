@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Trivium: a new Basketball category": "Trivium: una nueva categoría de básquetbol",
+    "New basketball category": "Nueva categoría de básquetbol",
+    "Trivium": "Trivium",
+    "Trivium has a Basketball category with 159 new questions on the NBA, WNBA, college hoops, the Olympics, the rules and the game's history.": "Trivium tiene una categoría de Básquetbol con 159 preguntas nuevas sobre la NBA, la WNBA, el básquet universitario, los Juegos Olímpicos, las reglas y la historia del juego.",
+    "Pick it in Quick play or for a live contest, and it turns up in Survival and Blitz too.": "Elígela en Partida rápida o para un concurso en vivo, y también aparece en Supervivencia y Blitz.",
+    "Every answer comes with a fact, from Wilt Chamberlain's 100-point night to the first WNBA dunk.": "Cada respuesta trae un dato, desde la noche de 100 puntos de Wilt Chamberlain hasta la primera clavada de la WNBA.",
     "Search finds games by their old names": "La búsqueda encuentra los juegos por sus nombres anteriores",
     "Search a game's old name, like Kerfuffle, Driftfall or Chromeline, and it shows the game, with a note saying what it's called now.": "Busca el nombre anterior de un juego, como Kerfuffle, Driftfall o Chromeline, y aparece el juego, con una nota que dice cómo se llama ahora.",
     "Pitchside: new look and smoother players": "Pitchside: nuevo aspecto y jugadores más fluidos",
