@@ -252,6 +252,7 @@
 
   // ------------------------------------------------------------------ per frame
   var _e = new T.Matrix4(), _q = new T.Quaternion(), _bq = new T.Quaternion(), _bp = new T.Vector3(), _bsv = new T.Vector3(), _up = new T.Vector3(0, 1, 0);
+  var _ly = { head: new T.Vector3(), feet: new T.Vector3(), pelvis: new T.Vector3() };
   F.update = function (dt) {
     stepPool(F.add, dt); stepPool(F.alpha, dt);
     for (var i = 0; i < F.tracers.length; i++) {
@@ -295,10 +296,10 @@
       for (i = 0; i < E.length && nb < 60; i++) {
         var en = E[i]; if (!en.actor || !en.actor.root.visible || en.ghost || en.vehicle) continue;
         var ep = en.rpos || en.pos, ex = ep.x - cp.x, ez = ep.z - cp.z; if (ex * ex + ez * ez > lim * lim) continue;
-        var rg = en.actor.rag;
-        if (rg) {
+        var rg = en.actor.rag, dd = !rg && en.actor.dead && en.actor.dead.t > 0.5 ? en.actor.lying(_ly) : null;
+        if (rg || dd) {
           // a fallen body: a long shade under where it lies, turned along it
-          var rj = rg.r, fx = (rj.ftL.x + rj.ftR.x) * 0.5, fz = (rj.ftL.z + rj.ftR.z) * 0.5, lx = rj.head.x - fx, lz = rj.head.z - fz, bl = Math.hypot(lx, lz);
+          var rj = rg ? rg.r : { ftL: dd.feet, ftR: dd.feet, head: dd.head, pelvis: dd.pelvis, chest: dd.pelvis }, fx = (rj.ftL.x + rj.ftR.x) * 0.5, fz = (rj.ftL.z + rj.ftR.z) * 0.5, lx = rj.head.x - fx, lz = rj.head.z - fz, bl = Math.hypot(lx, lz);
           var mx = (rj.head.x + fx) * 0.5 * 0.5 + rj.pelvis.x * 0.5, mz = (rj.head.z + fz) * 0.5 * 0.5 + rj.pelvis.z * 0.5, low = Math.min(rj.pelvis.y, rj.chest.y);
           var gy = RP.W.ground(mx, mz, low + 0.3).y, lift = M.clamp((low - gy - 0.15) * 0.8, 0, 0.6);
           _bq.setFromAxisAngle(_up, Math.atan2(lx, lz)); _bp.set(mx, gy + 0.03, mz); _bsv.set(0.85 - lift * 0.4, 1, Math.max(0.85, bl + 0.55) * (1 - lift * 0.4));

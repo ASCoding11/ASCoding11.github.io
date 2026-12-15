@@ -11,7 +11,7 @@
  *
  * The terrain is cut into the same chunks at three resolutions (2 m, 4 m, and 8 m merged into one mesh for the far
  * coast, 16 m on Low). The middle and far meshes list only the chunks that are in view, so each is one draw call. B.stream(camera), called every frame from RP.Sea.update, shows what is near, hides the rest, and builds a
- * chunk's terrain meshes the first time they are needed. Leaf cards are one InstancedMesh per chunk.
+ * chunk's terrain meshes the first time they are needed. Tree crowns and bushes are one InstancedMesh per chunk.
  *
  * UVs are in metres (the code-made textures tile per metre or per few metres). Every vertex carries a colour that
  * tints the texture and holds a little baked ambient occlusion (darker at the foot of walls and under eaves); the
@@ -24,7 +24,7 @@
   var CH = B.CH = 128;
   // how far each class is drawn, per quality preset (metres from the camera to the chunk's edge)
   B.RANGE = {
-    // near: detail and flat classes; fol: leaf cards; tnear: finest terrain; far: shells and mid terrain (beyond it a
+    // near: detail and flat classes; fol: tree crowns and bushes; tnear: finest terrain; far: shells and mid terrain (beyond it a
     // chunk is in the far meshes); civ: how far bystanders are drawn; steps: terrain cell size (m) near, mid, far
     low:    { near: 72,  fol: 100, tnear: 28,  far: 250, civ: 110, steps: [2, 4, 16] },
     medium: { near: 150, fol: 200, tnear: 80,  far: 480, civ: 240, steps: [2, 4, 8] },
@@ -239,15 +239,17 @@
     }
   };
 
-  // ------------------------------------------------------------------ leaf cards (one InstancedMesh per chunk)
+  // ------------------------------------------------------------------ crowns and bushes (one InstancedMesh per chunk)
   var _lm = new T.Matrix4(), _lq = new T.Quaternion(), _le = new T.Euler(), _lp = new T.Vector3(), _ls = new T.Vector3();
   B.leaf = function (x, y, z, sx, sy, sz, color, rot) {
     var k = Math.floor(x / CH) + '|' + Math.floor(z / CH), l = B.leaves[k];
-    if (!l) { l = B.leaves[k] = { m: [], c: [], cx: Math.floor(x / CH), cz: Math.floor(z / CH) }; }
+    if (!l) { l = B.leaves[k] = { m: [], c: [], k: [], cx: Math.floor(x / CH), cz: Math.floor(z / CH) }; }
     _le.set(0, rot == null ? Math.random() * 6.28 : rot, 0); _lq.setFromEuler(_le);
-    _lm.compose(_lp.set(x, y, z), _lq, _ls.set(sx, sy, sz));
+    var fruit = Math.max(sx, sy, sz) < 0.5, fk = fruit ? 0.36 : 1;   // fruit: drawn life-size (it was placed as a 30 cm dot on a card)
+    _lm.compose(_lp.set(x, y, z), _lq, _ls.set(sx * fk, sy * fk, sz * fk));
     for (var i = 0; i < 16; i++) l.m.push(_lm.elements[i]);
     l.c.push(color.r, color.g, color.b);
+    l.k.push(fruit ? 0 : 1);   // fruit is plain and glossy
   };
   // ------------------------------------------------------------------ ground shade (one InstancedMesh per chunk)
   // A soft dark patch on the ground under a tree, a parasol, a table, a parked car: what makes things stand on the
@@ -310,21 +312,28 @@
       R.scene.add(fm); B.farTown = fm;
     }
     B.buckets = {}; B.handles = {};
-    // leaf cards
+    // crowns and bushes
     var q = R.q.fol;
     Object.keys(B.leaves).forEach(function (k) {
       var l = B.leaves[k], n = l.c.length / 3, keep = [];
       for (var i = 0; i < n; i++) if (q >= 1 || M.hash2(i * 0.37 + l.cx, 1.3 + l.cz) < q) keep.push(i);
       if (!keep.length) return;
-      var im = new T.InstancedMesh(B.geos.clump, RP.mat.leaves, keep.length), col = new T.Color();
+      var geo = B.geos.crown.clone(), kinds = new Float32Array(keep.length);
+      var im = new T.InstancedMesh(geo, RP.mat.leaves, keep.length), col = new T.Color();
+      var gL = B.geos.crownL.clone();
+      im.userData.geos = [geo, B.geos.crownM === B.geos.crownL ? gL : B.geos.crownM.clone(), gL];
       for (i = 0; i < keep.length; i++) {
         var s = keep[i]; _lm.fromArray(l.m, s * 16); im.setMatrixAt(i, _lm);
         im.setColorAt(i, col.setRGB(l.c[s * 3], l.c[s * 3 + 1], l.c[s * 3 + 2]));
+        kinds[i] = l.k[s];
       }
+      var kA = new T.InstancedBufferAttribute(kinds, 1);
+      im.userData.geos.forEach(function (g) { g.setAttribute('iKind', kA); });   // one attribute, shared by the three shapes
+      im.customDepthMaterial = RP.mat.leavesDepth;
       im.instanceColor.needsUpdate = true; im.castShadow = !low; im.receiveShadow = true; im.matrixAutoUpdate = false;
       im.computeBoundingSphere(); im.visible = false;
       R.scene.add(im); B.instanced.push(im); chunkOf(l.cx, l.cz).leaf = im;
-      B.tris += keep.length * 8;
+      B.tris += keep.length * 80;
     });
     B.leaves = {};
     // ground shade
@@ -501,6 +510,13 @@
       var inR = !c.vFar;
       setVis(c.shell, inR); setVis(c.detail, c.vNear); setVis(c.flat, c.vNear); setVis(c.leaf, c.vFol); setVis(c.shade, c.vFol);
       if (c.detail) c.detail.castShadow = d < 70;   // small things only throw shadows worth drawing close by
+      // crowns: the full ball in and next to the camera's chunk, coarser further out; leaf shadows there only (the
+      // sun's shadow map covers about 35 m round the player)
+      if (c.leaf && c.vFol) {
+        var lg = c.leaf.userData.geos, gl = lg[d < 30 ? 0 : d < 150 ? 1 : 2];
+        if (c.leaf.geometry !== gl) c.leaf.geometry = gl;
+        c.leaf.castShadow = !!RP.R.q.shadow && d < 30;
+      }
       if (c.extra) for (var q = 0; q < c.extra.length; q++) setVis(c.extra[q], inR);
       if (B.land && c.farLand) {
         // the finest terrain mesh is made the first time it is wanted, a few milliseconds' worth a frame; until
@@ -563,6 +579,8 @@
     G.cyl = new T.CylinderGeometry(0.5, 0.5, 1, 12, 1); G.cyl.translate(0, 0.5, 0);
     G.cyl8 = new T.CylinderGeometry(0.5, 0.5, 1, 8, 1); G.cyl8.translate(0, 0.5, 0);
     G.cyl6 = new T.CylinderGeometry(0.5, 0.5, 1, 6, 1); G.cyl6.translate(0, 0.5, 0);
+    G.limb = new T.CylinderGeometry(0.33, 0.5, 1, 7, 1, true); G.limb.translate(0, 0.5, 0);   // a tapering branch, open (its ends are inside a trunk or a crown)
+    G.beam = new T.BoxGeometry(1, 1, 1); G.beam.translate(0, 0.5, 0.5);   // a timber from its start along +z, its underside on the line
     G.cone = new T.ConeGeometry(0.5, 1, 10, 1); G.cone.translate(0, 0.5, 0);
     G.cone8 = new T.ConeGeometry(0.5, 1, 8, 1, true); G.cone8.translate(0, 0.5, 0);
     G.cone5 = new T.ConeGeometry(0.5, 1, 5, 1); G.cone5.translate(0, 0.5, 0);
@@ -583,16 +601,30 @@
     G.halfDisc7 = new T.CircleGeometry(0.5, 7, 0, Math.PI);
     // half disc (the end wall of a vault, the head of an arched window): unit diameter, in the xy plane, facing +z
     G.halfDisc = new T.CircleGeometry(0.5, 10, 0, Math.PI);
-    // leaf clump: three crossed cards
-    var cards = [];
-    for (var i = 0; i < 3; i++) { var p = new T.PlaneGeometry(1, 1); p.rotateY(i * Math.PI / 3); cards.push(p); }
-    var h = new T.PlaneGeometry(1, 1); h.rotateX(-Math.PI / 2); h.translate(0, 0.12, 0); cards.push(h);
-    G.clump = mergeGeos(cards);
-    // canopy normals: out from a point a little below the clump's centre, so the crown is lit like a rounded mass
-    var CP = G.clump.attributes.position, CN = G.clump.attributes.normal, cv = new T.Vector3();
-    for (i = 0; i < CP.count; i++) { cv.set(CP.getX(i), CP.getY(i) + 0.35, CP.getZ(i)).normalize(); CN.setXYZ(i, cv.x, cv.y, cv.z); }
-    CN.needsUpdate = true;
+    // a crown: a lumpy ball (unit diameter) with normals straight out from its centre, so it shades as one soft mass
+    // of leaves rather than a faceted rock; a little flatter underneath. A vertex colour darkens the inside and the
+    // underside (the leaves the sun never reaches). Low: the coarser ball. (Until December 2026 crowns were three
+    // crossed alpha cards and a flat one, which looked like paper cut-outs up close.)
+    // three levels of detail, picked per chunk by distance (B.stream): High 180, 80 and 20 triangles; Medium and Low
+    // 80, 20, 20 (thousands of crowns are in view at once, so the near ball is what the frame time hangs on)
+    var hiQ = RP.R && RP.R.qname === 'high';
+    G.crownL = crownGeo(0); G.crown = crownGeo(hiQ ? 2 : 1); G.crownM = hiQ ? crownGeo(1) : G.crownL;
   };
+  function crownGeo(detail) {
+    var g = new T.IcosahedronGeometry(0.5, detail), P = g.attributes.position, n = P.count, nrm = new Float32Array(n * 3), col = new Float32Array(n * 3), v = new T.Vector3();
+    for (var i = 0; i < n; i++) {
+      v.fromBufferAttribute(P, i).normalize();
+      nrm[i * 3] = v.x; nrm[i * 3 + 1] = v.y; nrm[i * 3 + 2] = v.z;
+      var k = 1 + 0.16 * Math.sin(v.x * 5.1 + 1.3) * Math.sin(v.y * 4.7 + 0.4) * Math.sin(v.z * 5.6 + 2.2) + 0.07 * Math.sin(v.x * 11.3 + v.z * 9.1 + v.y * 7.7);
+      var y = v.y * (v.y < 0 ? 0.82 : 1);
+      P.setXYZ(i, v.x * 0.5 * k, y * 0.5 * k, v.z * 0.5 * k);
+      var t = M.clamp(0.5 + v.y * 0.42 + (k - 1) * 1.2, 0, 1), c = 0.62 + 0.38 * t;
+      col[i * 3] = c; col[i * 3 + 1] = c; col[i * 3 + 2] = c * (0.95 + 0.05 * t);
+    }
+    g.setAttribute('normal', new T.BufferAttribute(nrm, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
+    g.deleteAttribute('uv'); g.computeBoundingSphere();
+    return g;
+  }
   function mergeGeos(list) {
     var pos = [], nrm = [], uv = [], idx = [], base = 0;
     list.forEach(function (g) {

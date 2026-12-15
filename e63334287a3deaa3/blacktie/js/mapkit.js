@@ -27,7 +27,9 @@
     K.bounds = bounds; K.LAMPS = []; K.land = null; K.houses = 0;
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
-    B.makeGeos();
+    // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
+    // (three.js ids), so adding or changing a shape never moves the town
+    K.keepDraws(76, B.makeGeos);
   };
   // three.js gives every new geometry, mesh and material an id made with Math.random, and while a map is being built
   // Math.random is the map's own seeded stream (so the town is the same on every visit). Making a new shape inside a
@@ -297,6 +299,12 @@
   // ------------------------------------------------------------------ plants
   function leaf(x, y, z, sx, sy, sz, hex, rot) { B.leaf(x, y, z, sx, sy, sz, Cv(hex, 0.85 + Math.random() * 0.3), rot); }
   K.leaf = leaf;
+  // a tapering branch from (x0,y0,z0) to (x1,y1,z1), r0 its diameter at the base
+  function limb(x0, y0, z0, x1, y1, z1, r0, hex, cls) {
+    var dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, L = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    B.geo('bark', B.geos.limb, x0, y0, z0, Math.atan2(dx, dz), r0, L, r0, C(hex), { pitch: Math.acos(M.clamp(dy / L, -1, 1)), cls: cls || 'detail', uvs: 1 });
+  }
+  K.limb = limb;
   // a clipped hedge, len along x, base at y0: a subdivided box whose edges are rounded (radius rr) and whose surface is
   // pushed in and out (lump), mapped in metres like a box, instead of a sharp-edged box of leaves
   var hedgeG = {};
@@ -320,7 +328,7 @@
   // How many numbers each of these kinds used to draw from the map's one shared random stream. They now take their
   // variety from a private stream (seeded by the first of those draws) and use up the rest, so reshaping a tree
   // never moves the houses, rocks and plants that are placed after it.
-  var TREE_DRAWS = { pine: 61, cypress: 10, palm: 9, scrub: 6 };
+  var TREE_DRAWS = { pine: 61, cypress: 10, palm: 9, scrub: 6, lemon: 19, olive: 17, agave: 4 };
   K.tree = function (kind, x, z, y) {
     var nd = TREE_DRAWS[kind];
     if (!nd) return tree(kind, x, z, y);
@@ -389,20 +397,43 @@
       B.shade(px, y, pz, 2.4);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hp, hx: 0.25, hz: 0.25, mat: 'wood', see: true });
     } else if (kind === 'lemon') {
-      B.geo('bark', B.geos.cyl6, x, y - 0.2, z, 0, 0.2, 1.5, 0.2, C('#6d5a45'), { cls: 'detail', uvs: 1 });
-      leaf(x + 0.3, y + 1.7, z - 0.2, 2.2, 1.9, 2.2, '#3d6328');
-      leaf(x, y + 2.0, z, 2.7, 2.2, 2.7, '#47712e');
-      for (i = 0; i < 3; i++) leaf(x + (r() - 0.5) * 1.7, y + 1.5 + r() * 1.1, z + (r() - 0.5) * 1.7, 0.36, 0.36, 0.36, '#f2d23a');
-      B.shade(x, y - 0.4, z, 1.5);
+      // a short trunk forking into three limbs that carry a rounded crown of five lobes, lemons hanging at its skin
+      var th = 0.8 + r() * 0.35, tl = (r() - 0.5) * 0.16, tr = (r() - 0.5) * 0.16, tw = r() * 6.28, cw = 1.05 + r() * 0.3;
+      var tx2 = x + Math.sin(tl) * th, tz2 = z + Math.sin(tr) * th, ty2 = y + th, cy2 = y + th + 0.95 + cw * 0.3;
+      limb(x, y - 0.2, z, tx2, ty2, tz2, 0.24, '#6d5a45', 'detail');
+      for (i = 0; i < 3; i++) {
+        var la = tw + i * 2.09 + (r() - 0.5) * 0.6, lr = cw * (0.45 + r() * 0.2), lh = 0.55 + r() * 0.35;
+        var lx2 = tx2 + Math.cos(la) * lr, lz2 = tz2 + Math.sin(la) * lr, ly2 = ty2 + lh;
+        limb(tx2, ty2 - 0.05, tz2, lx2, ly2, lz2, 0.13, '#6d5a45', 'detail');
+        limb(lx2, ly2 - 0.03, lz2, lx2 + Math.cos(la + 0.6) * 0.35, ly2 + 0.45, lz2 + Math.sin(la + 0.6) * 0.35, 0.07, '#6d5a45', 'detail');
+        leaf(lx2 + Math.cos(la) * 0.25, ly2 + 0.45, lz2 + Math.sin(la) * 0.25, cw * 1.35, cw * 1.05, cw * 1.35, i ? '#42692b' : '#3b6026');
+      }
+      leaf(tx2, cy2, tz2, cw * 2.15, cw * 1.6, cw * 2.15, '#3f6629');
+      leaf(tx2 + (r() - 0.5) * 0.4, cy2 + cw * 0.55, tz2 + (r() - 0.5) * 0.4, cw * 1.5, cw * 1.0, cw * 1.5, '#4a7530');
+      for (i = 0; i < 9; i++) {
+        var fa = r() * 6.28, fy = r(), fr = cw * (1.0 - Math.abs(fy - 0.45) * 0.5);
+        leaf(tx2 + Math.cos(fa) * fr, cy2 - cw * 0.45 + fy * cw * 1.1, tz2 + Math.sin(fa) * fr, 0.33, 0.36, 0.33, r() < 0.2 ? '#c9c23a' : '#f2d23a');
+      }
+      B.shade(tx2, y - 0.4, tz2, cw * 1.3);
     } else if (kind === 'olive') {
-      B.geo('bark', B.geos.cyl6, x, y - 0.2, z, 0, 0.36, 2.3, 0.36, C('#7d7162'), { pitch: (r() - 0.5) * 0.4, roll: (r() - 0.5) * 0.4, cls: 'detail', uvs: 1 });
-      for (i = 0; i < 3; i++) leaf(x + (r() - 0.5) * 2, y + 2.6 + r(), z + (r() - 0.5) * 2, 2.6, 1.8, 2.6, '#7d8a5a');
-      B.shade(x, y, z, 2.0);
+      // a gnarled grey trunk that leans and twists, splits into limbs, and a loose silvery crown of separate lobes
+      var oh = 1.4 + r() * 0.6, ol = r() * 6.28, ok = 0.25 + r() * 0.25, ow = 1.1 + r() * 0.35;
+      var mx2 = x + Math.cos(ol) * ok * 0.6, mz2 = z + Math.sin(ol) * ok * 0.6, my2 = y + oh * 0.55;
+      var ox2 = x + Math.cos(ol + 1.1) * ok, oz2 = z + Math.sin(ol + 1.1) * ok, oy2 = y + oh;
+      limb(x, y - 0.2, z, mx2, my2, mz2, 0.46, '#7d7162', 'detail'); limb(mx2, my2 - 0.1, mz2, ox2, oy2, oz2, 0.36, '#7d7162', 'detail');
+      for (i = 0; i < 4; i++) {
+        var oa = ol + i * 1.57 + (r() - 0.5) * 0.8, orr = ow * (0.7 + r() * 0.5), oyy = oy2 + 0.6 + r() * 0.7;
+        var bx2 = ox2 + Math.cos(oa) * orr, bz2 = oz2 + Math.sin(oa) * orr;
+        limb(ox2, oy2 - 0.08, oz2, bx2, oyy, bz2, 0.15, '#7a6e60', 'detail');
+        leaf(bx2, oyy + 0.4, bz2, ow * 1.7 * (0.85 + r() * 0.3), ow * 1.05, ow * 1.7, i % 2 ? '#7d8a5a' : '#6f7d50');
+      }
+      leaf(ox2, oy2 + 1.15, oz2, ow * 1.9, ow * 1.0, ow * 1.9, '#869463');
+      B.shade(ox2, y, oz2, ow * 1.6);
     } else if (kind === 'agave') {
       for (i = 0; i < 2; i++) leaf(x, y + 0.45, z, 1.5, 1.0, 1.5, '#6f8f7a');
     } else {   // scrub (maquis) on the cliffs: one bush, often with a second leaning on it, now and then broom in flower
       var sw = 1.5 + r() * 1.5, sh = 0.8 + r() * 0.8, sc2 = r();
-      leaf(x, y + sh * 0.45, z, sw, sh, sw, sc2 < 0.3 ? '#6d7a45' : sc2 < 0.36 ? '#b9a53c' : '#4b6233');
+      leaf(x, y + sh * 0.45, z, sw, sh, sw, sc2 < 0.3 ? '#6d7a45' : sc2 < 0.36 ? '#a39845' : '#4b6233');
       if (r() < 0.6) { var sa2 = r() * 6.28, sd = sw * 0.45; leaf(x + Math.cos(sa2) * sd, y + sh * 0.3, z + Math.sin(sa2) * sd, sw * 0.75, sh * 0.7, sw * 0.75, r() < 0.5 ? '#3f5a2c' : '#5a6e3a'); }
     }
    }
@@ -424,20 +455,87 @@
       leaf(x, y + 0.5, z, 0.8, 0.6, 0.8, opts.hex || (M.hash2(x, z) < 0.5 ? '#c43d77' : '#d1443a'));
     }
   };
-  // a pergola: posts, beams, a roof of leaves; lemons: hanging fruit dots
+  // Run fn on a private random stream, using up exactly n numbers of the shared one (what the code it replaced drew),
+  // so changing how something is built never moves the houses, rocks and plants placed after it.
+  // (n 0: nothing drawn; the private stream is seeded from seed, e.g. a hash of where the thing stands)
+  K.keepDraws = function (n, fn, seed) {
+    var shared = Math.random;
+    seed = n > 0 ? Math.floor(shared() * 4294967296) : Math.floor((seed || 0.5) * 4294967296);
+    for (var q = 1; q < n; q++) shared();
+    Math.random = M.rng(seed);
+    try { return fn(); } finally { Math.random = shared; }
+  };
+  // A pergola built like one: a post at every crossing of the grid (standing on the ground under it when follow is
+  // set, so on a slope the frame follows the slope and stays head-high), main beams laid post-top to post-top along
+  // its depth, cross pieces resting on the main beams every 70 cm and overhanging them, and vines along the cross
+  // pieces and up some posts (lemons: fruit hanging under the leaves). x, z its centre; w across (local x), d along
+  // (local z); y the ground (or floor) level; opts: h (clear height, default 2.5), cols/rows (spans across and along),
+  // stone (plaster pillars, solid unless noCol), follow, collide (wooden posts solid too), leaf (vine colour), vines: false, lemons, draws (shared random numbers to
+  // use up: by default what the old builder drew). (Until December 2026 the beams and posts were laid on separate
+  // grids at one fixed height, so on the terraces beams floated across the stair path at head height.)
+  var _pg = { post: null };
   K.pergola = function (x, z, w, d, y, yaw, opts) {
     opts = opts || {};
-    var c = Math.cos(yaw || 0), s = Math.sin(yaw || 0), h = opts.h || 2.5, nx = Math.max(1, Math.round(w / 3.2)), nz = Math.max(1, Math.round(d / 3.2)), pc = C(opts.col || '#7a5f44');
-    for (var i = 0; i <= nx; i++) for (var j = 0; j <= nz; j++) {
-      var lx = -w / 2 + w * i / nx, lz = -d / 2 + d * j / nz, px = x + lx * c + lz * s, pz = z - lx * s + lz * c;
-      if (opts.stone) B.box('stucco', px, y, pz, 0.4, h, 0.4, yaw, { col: C('#efe9dc'), cls: 'shell', collide: opts.noCol ? null : 'plaster', kind: 'pillar' });
-      else B.geo('bark', B.geos.cyl6, px, y, pz, 0, 0.13, h, 0.13, pc, { cls: 'detail', uvs: 1 });
-    }
-    for (i = 0; i <= nx; i++) { lx = -w / 2 + w * i / nx; B.box('bark', x + lx * c, y + h, z - lx * s, 0.1, 0.1, d + 0.5, yaw, { col: pc, ao: 0, cls: 'detail' }); }
-    for (j = 0; j <= nz * 2; j++) { lz = -d / 2 + d * j / (nz * 2); B.box('bark', x + lz * s, y + h + 0.1, z + lz * c, w + 0.5, 0.07, 0.07, yaw, { col: pc, ao: 0, cls: 'detail' }); }
-    var nl = Math.round(w * d / 9);
-    for (i = 0; i < nl; i++) { lx = (Math.random() - 0.5) * w; lz = (Math.random() - 0.5) * d; leaf(x + lx * c + lz * s, y + h + 0.15, z - lx * s + lz * c, 3.2, 0.7, 3.2, opts.leaf || '#4b6d33'); if (opts.lemons) leaf(x + lx * c + lz * s + 0.5, y + h - 0.25, z - lx * s + lz * c, 0.3, 0.3, 0.3, '#f2d23a'); }
+    var nl = Math.round(w * d / 9), draws = opts.draws != null ? opts.draws : nl * (opts.lemons ? 6 : 4);
+    return K.keepDraws(draws, function () { pergola(x, z, w, d, y, yaw, opts); }, M.hash2(x * 0.37, z * 0.41));
   };
+  function pergola(x, z, w, d, y, yaw, opts) {
+    var r = Math.random, c = Math.cos(yaw || 0), s = Math.sin(yaw || 0), h = opts.h || 2.5, i, j;
+    var nx = opts.cols || Math.max(1, Math.round(w / 3.2)), nz = opts.rows || Math.max(1, Math.round(d / 3.2));
+    var pc = opts.col || '#7a5f44', bc = C(pc), BT = 0.13, RT = 0.07;
+    function wp(lx, lz) { return { x: x + lx * c + lz * s, z: z - lx * s + lz * c }; }
+    // post tops (world): ground under the post (or the given level) + clear height
+    var top = [];
+    for (i = 0; i <= nx; i++) {
+      top[i] = [];
+      for (j = 0; j <= nz; j++) {
+        var lx = -w / 2 + w * i / nx, lz = -d / 2 + d * j / nz, q = wp(lx, lz);
+        var g = opts.follow ? W.terrainH(q.x, q.z) : y;
+        if (opts.follow && Math.abs(g - y) > 2.2) g = y;
+        top[i][j] = { x: q.x, z: q.z, g: g, y: g + h, lx: lx, lz: lz };
+        if (opts.stone) B.box('stucco', q.x, g - 0.1, q.z, 0.4, h + 0.1, 0.4, yaw, { col: C('#efe9dc'), cls: 'shell', collide: opts.noCol ? null : 'plaster', kind: 'pillar', uvs: 3 });
+        else {
+          limb(q.x, g - 0.1, q.z, q.x, g + h, q.z, 0.15, pc, 'detail');
+          if (opts.collide) W.addBox({ x: q.x, z: q.z, y0: g, y1: g + h, hx: 0.08, hz: 0.08, mat: 'wood', see: true, kind: 'post' });
+        }
+      }
+    }
+    // main beams: along the depth on each line of posts, from top to top, overhanging both ends by 0.25 m
+    for (i = 0; i <= nx; i++) for (j = 0; j < nz; j++) {
+      var a = top[i][j], e = top[i][j + 1], ex0 = j === 0 ? 0.25 : 0, ex1 = j === nz - 1 ? 0.25 : 0;
+      beam(a.x, a.y, a.z, e.x, e.y, e.z, BT, BT, bc, ex0, ex1);
+    }
+    // cross pieces: every ~0.7 m along the depth, resting on the beams (height read off each beam where they cross)
+    var nr = Math.max(2, Math.round(d / 0.7));
+    for (var k = 0; k <= nr; k++) {
+      var u = k / nr, jj = Math.min(nz - 1, Math.floor(u * nz)), f = u * nz - jj;
+      var A = top[0], Z = top[nx];
+      var ya = A[jj].y + (A[jj + 1].y - A[jj].y) * f + BT, yz = Z[jj].y + (Z[jj + 1].y - Z[jj].y) * f + BT;
+      var pa = wp(-w / 2, -d / 2 + d * u), pz2 = wp(w / 2, -d / 2 + d * u);
+      beam(pa.x, ya, pa.z, pz2.x, yz, pz2.z, RT, RT * 1.4, bc, 0.3, 0.3);
+      // vines: clumps strung along the cross piece, with gaps, lemons under them
+      if (opts.vines !== false && k % 2 === 0) for (var v = 0; v < nx * 2; v++) {
+        if (r() < 0.3) continue;
+        var t = (v + 0.5 + (r() - 0.5) * 0.6) / (nx * 2), vx = pa.x + (pz2.x - pa.x) * t, vz = pa.z + (pz2.z - pa.z) * t, vy = ya + (yz - ya) * t + RT * 1.4;
+        leaf(vx, vy + 0.08, vz, 1.1 + r() * 0.7, 0.42 + r() * 0.2, 1.1 + r() * 0.7, opts.leaf || (r() < 0.5 ? '#4b6d33' : '#557a39'));
+        if (opts.lemons && r() < 0.7) leaf(vx + (r() - 0.5) * 0.6, vy - 0.22, vz + (r() - 0.5) * 0.6, 0.32, 0.34, 0.32, '#f2d23a');
+      }
+    }
+    // a vine up some posts
+    if (opts.vines !== false && !opts.stone) for (i = 0; i <= nx; i++) for (j = 0; j <= nz; j++) {
+      if (r() < 0.55) continue;
+      var pt = top[i][j];
+      for (var vk = 0; vk < 3; vk++) leaf(pt.x + (r() - 0.5) * 0.12, pt.g + h * (0.3 + vk * 0.28), pt.z + (r() - 0.5) * 0.12, 0.42 - vk * 0.04, h * 0.3, 0.42 - vk * 0.04, vk ? '#4b6d33' : '#46692f');
+    }
+  }
+  // a beam (rectangular section ww x hh, laid on its underside) from point a to point b, extended past a by e0 and
+  // past b by e1
+  function beam(ax, ay, az, bx, by, bz, ww, hh, col, e0, e1) {
+    var dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.sqrt(dx * dx + dy * dy + dz * dz), ux = dx / L, uy = dy / L, uz = dz / L;
+    ax -= ux * (e0 || 0); ay -= uy * (e0 || 0); az -= uz * (e0 || 0); L += (e0 || 0) + (e1 || 0);
+    B.geo('bark', B.geos.beam, ax, ay, az, Math.atan2(dx, dz), ww, hh, L, col, { pitch: -Math.asin(M.clamp(uy, -1, 1)), cls: 'detail', uvs: 1 });
+  }
+  K.beam = beam;
 
   // ------------------------------------------------------------------ houses
   // a face frame: centre x,z; yaw; lx,lz the face's centre in house space; nx,nz its outward normal in house space

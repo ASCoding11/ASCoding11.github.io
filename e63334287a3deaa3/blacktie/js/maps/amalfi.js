@@ -781,24 +781,15 @@
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
     // the upper terrace (20 m): a grove of nine lemons under a pergola of chestnut poles, west of the stair path's last
     // flight up to the service gate. (It used to run through the garden wall, with a retaining wall buried in the lawn.)
-    var X0 = -184.4, X1 = -173, Z0 = -6.5, Z1 = 5.1, pc = C('#6d5f50');
+    var X0 = -184.4, X1 = -173, Z0 = -6.5, Z1 = 5.1;
     for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) K.tree('lemon', X0 + (X1 - X0) * (a * 2 + 1) / 6, Z0 + (Z1 - Z0) * (b * 2 + 1) / 6, 20);
-    for (a = 0; a < 4; a++) {
-      var px3 = X0 + (X1 - X0) * a / 3;
-      B.box('bark', px3, 22.9, (Z0 + Z1) / 2, 0.08, 0.08, Z1 - Z0 + 0.4, 0, { col: pc, cls: 'detail', ao: 0 });
-      [Z0, (Z0 + Z1) / 2, Z1].forEach(function (pz3) { if (a < 3 || pz3 < Z1) B.geo('bark', B.geos.cyl6, px3, 20, pz3, 0, 0.12, 2.98, 0.12, C('#6d5a45'), { cls: 'detail' }); });
-    }
-    for (a = 0; a < 5; a++) B.box('bark', (X0 + X1) / 2, 22.98, Z0 + (Z1 - Z0) * a / 4, X1 - X0 + 0.4, 0.06, 0.06, 0, { col: pc, cls: 'detail', ao: 0 });
-    // the lower terrace (16.5 m), by the stair path
+    K.pergola((X0 + X1) / 2, (Z0 + Z1) / 2, X1 - X0, Z1 - Z0, 20, 0, { h: 3.0, cols: 3, rows: 2, col: '#6d5a45', lemons: true, draws: 0 });
+    // the lower terrace (16.5 to 18 m, rising westward), by the stair path: its frame follows the ground, posts
+    // between the trees (which stand on a 6 x 5 m grid)
     (function (p) {
-      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) {
-        var lx = p[0] - 6 + a * 6, lz = p[1] - 5 + b * 5;
-        K.tree('lemon', lx, lz, p[2]);
-        B.geo('bark', B.geos.cyl6, lx + 2.5, p[2], lz + 2.2, 0, 0.12, 3.08, 0.12, C('#6d5a45'), { cls: 'detail' });
-      }
+      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) K.tree('lemon', p[0] - 6 + a * 6, p[1] - 5 + b * 5, p[2]);
       K.wall(p[0] - 12, p[1] + 9, p[0] + 12, p[1] + 9, p[2] - 3, 3.1, 0.7, '#b9ac96', { mat: 'rubble', cmat: 'stone', uvs: 2 });
-      for (a = 0; a < 4; a++) B.box('bark', p[0] - 9 + a * 6, p[2] + 3.0, p[1], 0.08, 0.08, 14, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
-      for (a = 0; a < 5; a++) B.box('bark', p[0], p[2] + 3.08, p[1] - 6 + a * 3, 18, 0.06, 0.06, 0, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
+      K.pergola(p[0], p[1], 18, 15, p[2], 0, { h: 3.0, cols: 3, rows: 2, col: '#6d5a45', follow: true, lemons: true, draws: 0 });
     })([-150, -10, 16.5]);
     // steps from the villa down to its private landing
     K.stair(-178, 64, y, -178, 80, 3, 2.2, { base: 0, sideMat: 'rubble', cls: 'shell' });   // starts flush with the terrace's edge (half a metre out left a gap to fall into at the top)
@@ -957,11 +948,9 @@
       var e = 3, gx = W.terrainH(xx + e, zz) - W.terrainH(xx - e, zz), gz = W.terrainH(xx, zz + e) - W.terrainH(xx, zz - e), yaw = Math.atan2(gx, gz) + Math.PI / 2;
       if (Math.abs(W.terrainH(xx + Math.sin(yaw) * 4, zz + Math.cos(yaw) * 4) - h) > 0.6 || Math.abs(W.terrainH(xx - Math.sin(yaw) * 4, zz - Math.cos(yaw) * 4) - h) > 0.6) continue;
       var c = Math.cos(yaw), s = Math.sin(yaw);
-      // poles and a net roof of leaves, lemon trees under it
-      for (i = -1; i <= 1; i++) for (var j = -1; j <= 1; j += 2) B.geo('bark', B.geos.cyl6, xx + i * 3.6 * s + j * 1.3 * c, h, zz + i * 3.6 * c - j * 1.3 * s, 0, 0.12, 2.5, 0.12, C('#6d5a45'), { cls: 'detail' });
-      B.box('bark', xx + 1.3 * c, h + 2.5, zz - 1.3 * s, 0.08, 0.08, 8, yaw, { col: C('#6d5f50'), cls: 'detail', ao: 0 }); B.box('bark', xx - 1.3 * c, h + 2.5, zz + 1.3 * s, 0.08, 0.08, 8, yaw, { col: C('#6d5f50'), cls: 'detail', ao: 0 });
-      B.box('foliage', xx, h + 2.56, zz, 3.0, 0.06, 8.4, yaw, { col: C('#2f4a22'), cls: 'shell', ao: 0, bottom: true });
-      for (i = -1; i <= 1; i++) { K.leaf(xx + i * 2.8 * s, h + 2.5, zz + i * 2.8 * c, 3.6, 1.2, 3.6, '#47712e'); K.leaf(xx + i * 2.8 * s + 0.6, h + 1.9, zz + i * 2.8 * c, 0.34, 0.34, 0.34, '#f2d23a'); K.leaf(xx + i * 2.8 * s - 0.5, h + 2.0, zz + i * 2.8 * c + 0.4, 0.34, 0.34, 0.34, '#f2d23a'); }
+      // a lemon pergola along the terrace (its frame follows the tread), lemon trees under it
+      K.pergola(xx, zz, 2.6, 7.2, h, yaw, { h: 2.5, cols: 1, rows: 2, col: '#6d5a45', follow: true, lemons: true, noCol: true, draws: 18 });
+      K.keepDraws(0, function () { for (i = -1; i <= 1; i++) K.tree('lemon', xx + i * 2.8 * s, zz + i * 2.8 * c, W.terrainH(xx + i * 2.8 * s, zz + i * 2.8 * c)); }, M.hash2(xx, zz));   // (new trees: their own stream)
       K.occMark(xx, zz, 4, 9, yaw, 0);
     }
     // the roadside stall selling lemons, with its sign

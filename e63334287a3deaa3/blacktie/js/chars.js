@@ -192,14 +192,19 @@
   function realMat(m, o) {
     m.metalness = 0; if (m.metalnessMap) m.metalnessMap = null;
     if (/Skin/.test(m.name)) {
-      m.roughness = 1;
+      // a little sheen (roughness under 1) shapes brow, nose and cheekbones; light scattered under the skin is a warm
+      // tint on the light that actually reaches it (a lit face glows a touch warmer at the edge of the light, a face
+      // in shade stays in shade), and the albedo is pulled back from the textures' orange
+      m.roughness = 0.62;
+      m.color.setRGB(0.93, 0.9, 0.9);
       m.onBeforeCompile = function (sh) {
         sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
-          '{ float wrap = clamp(dot(normal, normalize(vec3(0.2, 1.0, 0.3))) * 0.5 + 0.5, 0.0, 1.0);',
-          '  reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.20, 0.06, 0.03) * (1.0 - wrap) * 0.6; }'].join('\n'));
+          '{ float sss = 1.0 - abs(dot(normal, normalize(vViewPosition)));',
+          '  reflectedLight.directDiffuse *= mix(vec3(1.0), vec3(1.1, 0.95, 0.9), sss * 0.6);',
+          '  reflectedLight.indirectDiffuse *= vec3(1.03, 0.98, 0.97); }'].join('\n'));
       };
-      m.customProgramCacheKey = function () { return 'rp-skin'; };
+      m.customProgramCacheKey = function () { return 'rp-skin2'; };
     } else if (/Eye/.test(m.name)) { m.roughness = 0.08; }
     else {
       // cloth and hair: a soft sheen where the surface turns away from the eye, in the sky's colour, so a black
@@ -544,6 +549,131 @@
     var lx = fx * c - fz * s, lz = fx * s + fz * c;
     this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
   };
+
+  // ------------------------------------------------------------------ deaths
+  // A body falls by its motion-capture death clip, never by the ragdoll: which clip comes from the way the shot or
+  // blow pushed it and how fast it was going, and before it commits it looks along each candidate fall for a wall,
+  // a car or a drop (a body does not fold into a wall or hang over a parapet), turning the fall up to 70 degrees to
+  // find room. While it goes down the whole body is fitted to the ground under it (tipped to the slope between its
+  // feet and head, raised or lowered so the lowest of head, chest, hips, hands, knees and feet just rests on stairs,
+  // kerbs and terraces); once it is still the pose is kept and the body costs nothing more.
+  // head: where the head comes to rest (character frame, x its left, z forward), from the clips themselves.
+  var FALLS = {
+    deathBack:  { head: [-0.03, -1.2] },
+    deathFront: { head: [0.31, 1.24] },
+    deathLeft:  { head: [-0.6, 0.98] },
+    deathRight: { head: [0.65, 0.37] },
+    deathRun:   { head: [0.3, 1.81] },
+    deathCover: { head: [0.58, -0.38] }
+  };
+  var DEAD_PTS = [['Head', 0.1], ['spine_03', 0.13], ['pelvis', 0.12], ['hand_l', 0.04], ['hand_r', 0.04], ['calf_l', 0.06], ['calf_r', 0.06], ['foot_l', 0.06], ['foot_r', 0.06]];
+  var _dv = new T.Vector3(), _dq = new T.Quaternion(), _dq2 = new T.Quaternion(), _dax = new T.Vector3(), _dup = new T.Vector3(0, 1, 0);
+  // room for a fall: no wall at knee or chest height along it, and no drop or step up of more than ~half a metre
+  function fallRoom(x, y, z, yaw, hx, hz) {
+    var W = RP.W; if (!W || !W.ray) return 1;
+    var c = Math.cos(yaw), s = Math.sin(yaw), wx = hx * c + hz * s, wz = -hx * s + hz * c, L = Math.hypot(wx, wz) + 0.35;
+    var dx = wx / (L - 0.35), dz = wz / (L - 0.35), score = 1;
+    for (var hgt = 0.35; hgt < 1.2; hgt += 0.55) {
+      var h = W.ray(x, y + hgt, z, dx, 0, dz, L, { noWater: true });
+      if (h && !h.terrain) return 0;
+      if (h && h.terrain && h.t < L - 0.2) score = Math.min(score, 0.3);
+    }
+    for (var t = 0.5; t <= L; t += 0.45) {
+      var g = W.ground(x + dx * t, z + dz * t, y + 0.6).y;
+      if (g < y - 0.7) score = Math.min(score, 0.15);         // over the edge of a terrace or a sea wall
+      else if (g > y + 0.5) score = Math.min(score, 0.25);    // into a stair going up
+    }
+    return score;
+  }
+  // o: { dir: world direction the killing hit travelled (or null), speed (m/s), cover (bool), clip (keep the full-body
+  // clip already playing, e.g. a takedown), shove (m: an explosion or a car carries the body along dir) }
+  AP.die = function (o) {
+    o = o || {};
+    if (this.dead) return this.dead.clip;
+    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), p = this.root.position;
+    var clip = o.clip, yawOff = 0;
+    if (!clip) {
+      // which way the hit pushes, in the body's frame (x left, z forward)
+      var px = 0, pz = -1;
+      if (o.dir && (o.dir.x || o.dir.z)) { var L = Math.hypot(o.dir.x, o.dir.z); px = (o.dir.x * c - o.dir.z * s) / L; pz = (o.dir.x * s + o.dir.z * c) / L; }
+      var cands = o.cover ? ['deathCover', 'deathBack', 'deathFront'] : (o.speed || 0) > 3.2 ? ['deathRun', 'deathFront', 'deathLeft', 'deathRight', 'deathBack'] : ['deathBack', 'deathFront', 'deathLeft', 'deathRight'];
+      var best = null, bs = -1e9, offs = [0, 0.6, -0.6, 1.2, -1.2];
+      for (var i = 0; i < cands.length; i++) {
+        var f = FALLS[cands[i]], hl = Math.hypot(f.head[0], f.head[1]), al = (f.head[0] * px + f.head[1] * pz) / hl;
+        var pref = (o.cover && i === 0 ? 1.2 : (o.speed || 0) > 3.2 && i === 0 ? 1.0 : 0) + al - i * 0.05;
+        for (var k = 0; k < offs.length; k++) {
+          var room = fallRoom(p.x, p.y, p.z, yaw + offs[k], f.head[0], f.head[1]);
+          var sc = pref + room * 2.5 - Math.abs(offs[k]) * 0.35 + (Math.random() - 0.5) * 0.3;
+          if (sc > bs) { bs = sc; best = cands[i]; yawOff = offs[k]; }
+          if (room >= 1 && k === 0) break;   // straight ahead is clear: no need to turn
+        }
+      }
+      clip = best || 'deathBack';
+    }
+    this.setUpper(null, 0.12);
+    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._fl = 0;
+    this.st.speed = 0; this.st.sprint = 0; this.st.turnRate = 0;
+    if (!o.clip) this.playFull(clip, { fade: 0.1, hold: true, speed: 0.92 + Math.random() * 0.16 });
+    else this.fulls.forEach(function (fl) { if (fl.name === clip) fl.hold = true; });
+    var sh = new T.Vector3();
+    if (o.shove && o.dir) { sh.set(o.dir.x, 0, o.dir.z); if (sh.lengthSq() > 1e-6) sh.normalize().multiplyScalar(o.shove); }
+    this.dead = { t: 0, clip: clip, yawOff: yawOff, shove: sh, lift: 0, tilt: 0, rest: false, dur: (this.cs.C[clip] ? this.cs.C[clip].duration : 2.4) + 0.5 };
+    return clip;
+  };
+  // after the clip has posed the body: turn, carry, tip to the slope, rest on the ground
+  AP._deadFit = function (dt) {
+    var d = this.dead, W = RP.W, b = this.bones; d.t += dt;
+    var m = this.model, root = this.root, i;
+    // how far down the body is (hips from standing to lying)
+    var pel = b.pelvis.getWorldPosition(_dv), ry = root.position.y, k = M.clamp((ry + 0.9 - pel.y) / 0.7, 0, 1);
+    var yawNow = d.yawOff * M.smooth(Math.min(1, d.t / 0.7));
+    _dq.setFromAxisAngle(_dup, yawNow);
+    var shK = 1 - Math.pow(1 - Math.min(1, d.t / 0.6), 2);
+    // slide along the push, as far as there is room
+    if (d.shove.lengthSq() > 0 && d.shoveOk == null && W) {
+      var sl = d.shove.length(), hit = W.ray(root.position.x, ry + 0.5, root.position.z, d.shove.x / sl, 0, d.shove.z / sl, sl + 0.4, { noWater: true });
+      d.shoveOk = hit ? Math.max(0, hit.t - 0.5) / sl : 1;
+    }
+    var ic = Math.cos(-root.rotation.y), is = Math.sin(-root.rotation.y), sx = d.shove.x * shK * (d.shoveOk || 0), sz = d.shove.z * shK * (d.shoveOk || 0);
+    m.position.set(sx * ic + sz * is, 0, -sx * is + sz * ic);
+    m.quaternion.copy(_dq);
+    if (W && k > 0.05) {
+      root.updateMatrixWorld(true);
+      // tip to the slope from the feet to the head
+      var hd = b.Head.getWorldPosition(new T.Vector3()), ft = b.foot_l.getWorldPosition(new T.Vector3()).add(b.foot_r.getWorldPosition(_dv)).multiplyScalar(0.5);
+      var hx = hd.x - ft.x, hz = hd.z - ft.z, hl = Math.hypot(hx, hz);
+      if (hl > 0.5) {
+        var gH = W.ground(hd.x, hd.z, ry + 0.8).y, gF = W.ground(ft.x, ft.z, ry + 0.8).y;
+        var want = M.clamp(Math.atan2(gH - gF, hl), -0.55, 0.55) * k;
+        d.tilt = d.rest ? want : M.damp(d.tilt, want, 10, dt);
+        _dax.set(hz, 0, -hx).normalize().applyQuaternion(_dq2.copy(root.quaternion).invert());   // horizontal, across the body (root frame)
+        m.quaternion.premultiply(_dq2.setFromAxisAngle(_dax, -d.tilt));
+      }
+      m.updateMatrixWorld(true);
+      // rest the lowest point on the ground (lift out of a step, or down onto a lower one)
+      var gap = 1e9;
+      for (i = 0; i < DEAD_PTS.length; i++) {
+        var bn = b[DEAD_PTS[i][0]]; if (!bn) continue;
+        bn.getWorldPosition(_dv);
+        var g = W.ground(_dv.x, _dv.z, _dv.y + 0.35).y;
+        gap = Math.min(gap, _dv.y - DEAD_PTS[i][1] - g);
+      }
+      var lw = gap < 0 ? -gap : -Math.min(gap, 0.6);
+      d.lift = d.rest ? lw * k : M.damp(d.lift, lw * k, 14, dt);
+      m.position.y += d.lift;
+      m.updateMatrixWorld(true);
+    }
+    if (d.t > d.dur && !d.rest) { d.rest = true; this._deadFit(0); }
+  };
+  AP.isDown = function () { return !!(this.rag || this.dead); };
+  // where a fallen body lies (for the shade under it): feet, hips and head in the world
+  AP.lying = function (out) {
+    out = out || { head: new T.Vector3(), feet: new T.Vector3(), pelvis: new T.Vector3() };
+    var b = this.bones;
+    b.Head.getWorldPosition(out.head); b.pelvis.getWorldPosition(out.pelvis);
+    b.foot_l.getWorldPosition(out.feet).add(b.foot_r.getWorldPosition(_dv)).multiplyScalar(0.5);
+    return out;
+  };
   AP.hold = function (obj) {
     if (this.held && this.held.parent) this.held.parent.remove(this.held);
     this.held = obj;
@@ -554,25 +684,36 @@
       this.root.add(obj); this._wAim = 0;
     }
   };
-  // a long gun slung across the back on spine_03: butt low behind the right hip, muzzle over the left shoulder blade
-  var _slung = null;
+  // a long gun slung across the back: butt behind the right hip, muzzle up over the left shoulder blade. It is placed
+  // every frame in the torso's own frame (up: pelvis to chest; across: shoulder to shoulder; out: behind the back),
+  // so it lies on the back in any pose (a crouch, a lean, a fall), whatever the clips do to the spine bones.
+  // (spine_03 sits mid-back, about 0.68 of the height; the shoulder joints give the across direction)
   AP.setBack = function (id) {
     if (this._backId === id) return;
     this._backId = id;
     if (this._back) { this._back.parent && this._back.parent.remove(this._back); this._back = null; }
-    if (!id || !this.bones.spine_03) return;
+    if (!id || !this.bones.spine_03 || !this.bones.upperarm_l) return;
     var m = RP.Weapons.model(id); if (!m) return;
-    if (!_slung) {
-      var z = new T.Vector3(-0.36, 0.93, 0).normalize(), y = new T.Vector3(0, 0.05, -1).normalize(), x = new T.Vector3().crossVectors(y, z).normalize();
-      y.crossVectors(z, x); _slung = new T.Matrix4().makeBasis(x, y, z);
-    }
-    // the carry pose in the character's frame, put on the bone through the bone's current world matrix
-    this.root.updateMatrixWorld(true);
-    var h = this.height || 1.8, want = _slung.clone().setPosition(0.03, h * 0.6, -0.19);
-    var local = new T.Matrix4().copy(this.bones.spine_03.matrixWorld).invert().multiply(this.root.matrixWorld).multiply(want);
-    local.decompose(m.position, m.quaternion, m.scale);
-    this.bones.spine_03.add(m); this._back = m;
+    this.root.add(m); this._back = m;
+    this._placeBack();
     if (m.userData.far && RP.GunModels) RP.GunModels.setFar(m, this.lodLevel || 0);
+  };
+  var _bu = new T.Vector3(), _bl = new T.Vector3(), _bf = new T.Vector3(), _bp = new T.Vector3(), _bz = new T.Vector3(), _by = new T.Vector3(), _bx = new T.Vector3(), _bm = new T.Matrix4();
+  AP._placeBack = function () {
+    var b = this.bones, g = this._back;
+    this.root.updateMatrixWorld(true);
+    b.pelvis.getWorldPosition(_bu); b.spine_03.getWorldPosition(_bp); _bu.subVectors(_bp, _bu).normalize();      // up the back
+    b.upperarm_l.getWorldPosition(_bl); b.upperarm_r.getWorldPosition(_bf); _bl.sub(_bf);                       // across, to the left
+    _bf.crossVectors(_bl, _bu).normalize(); _bl.crossVectors(_bu, _bf).normalize();                              // forward; square
+    // barrel up and to the left; the gun's top faces out from the back
+    _bz.copy(_bl).multiplyScalar(0.6).addScaledVector(_bu, 0.8).normalize();
+    _by.copy(_bf).negate(); _bx.crossVectors(_by, _bz).normalize(); _by.crossVectors(_bz, _bx);
+    // the grip a hand right of the spine at mid-back, so the stock rides over the right hip and the muzzle shows over
+    // the left shoulder, the gun a hand's breadth off the back
+    var h = this.height || 1.8;
+    _bp.addScaledVector(_bu, -0.02 * h).addScaledVector(_bl, -0.12).addScaledVector(_bf, -0.17);
+    _bm.makeBasis(_bx, _by, _bz).setPosition(_bp).premultiply(_m.copy(this.root.matrixWorld).invert());
+    _bm.decompose(g.position, g.quaternion, _bx); g.updateMatrixWorld(true);
   };
   AP.setVisible = function (v) { this.root.visible = v; this.visibleFlag = v; };
 
@@ -592,6 +733,8 @@
         if (this.held && this.held.userData.far) RP.GunModels.setFar(this.held, lvl);
         if (this._back && this._back.userData.far) RP.GunModels.setFar(this._back, lvl);
       }
+      // a body that has come to rest keeps its last pose
+      if (this.dead && this.dead.rest) return;
       // far actors update every other frame
       this._skip = !this._skip && d > 45 && !this.isPlayer;
       if (this._skip) { this._acc = (this._acc || 0) + dt; return; }
@@ -685,6 +828,8 @@
     this.model.position.set(0, 0, 0); this.model.rotation.set(0, 0, 0);
     this.root.updateMatrixWorld(true);
     this._post(dt, F);
+    if (this.dead) this._deadFit(dt);
+    if (this._back && this.lodLevel < 2) this._placeBack();
     if (fresh) this._snap = false;
   };
 
@@ -1046,7 +1191,60 @@
       _lhP.add(_lhD.set(0.45, -0.9, -0.15).applyQuaternion(rq2));
       ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, tp, _lhP, this.lhW);
     }
+    this._grip(dt);
     this._feet(dt, F);
+  };
+  // Hands: the clips are unarmed motion capture, so a hand holding a gun was left half open round nothing. The right
+  // hand closes on the grip whenever something is held (trigger finger laid along the guard; a fist round a bat or a
+  // knife), and the left hand closes on the fore-grip as its IK pulls it on. Each joint is set from its rest pose,
+  // curled about its own bend axis (found once per body: the bone-local axis that folds the fingertip toward the
+  // wrist, or the thumb toward the middle knuckle), and blended over the clip by the grip's weight.
+  var FINGERS = ['index', 'middle', 'ring', 'pinky', 'thumb'];
+  var GRIP_GUN = { index: [0.3, 0.4, 0.25], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.3, 0.45, 0.35] };
+  var GRIP_FIST = { index: [1.0, 1.2, 0.8], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.35, 0.55, 0.45] };
+  var GRIP_FORE = { index: [0.75, 0.9, 0.6], middle: [0.9, 1.0, 0.7], ring: [0.95, 1.0, 0.7], pinky: [1.0, 1.0, 0.7], thumb: [0.3, 0.5, 0.35] };
+  var HANDS = {}, _hq = new T.Quaternion(), _hv2 = new T.Vector3(), _hw2 = new T.Vector3();
+  var GAX = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(function (a) { return new T.Vector3().fromArray(a); });
+  function handRig(kind) {
+    if (HANDS[kind]) return HANDS[kind];
+    var tb = {}, tpl = TEMPLATES[kind], rig = { r: [], l: [] };
+    tpl.traverse(function (o) { if (o.isBone) tb[o.name] = o; });
+    tpl.updateMatrixWorld(true);
+    ['r', 'l'].forEach(function (side) {
+      var hand = tb['hand_' + side]; if (!hand) return;
+      FINGERS.forEach(function (f) {
+        var tip = tb[f + '_04_leaf_' + side], aim = f === 'thumb' ? tb['middle_01_' + side] : hand; if (!tip || !aim) return;
+        aim.getWorldPosition(_hw2);
+        for (var j = 1; j <= 3; j++) {
+          var bn = tb[f + '_0' + j + '_' + side]; if (!bn) continue;
+          var q0 = bn.quaternion.clone(), best = GAX[0], bd = 1e9;
+          GAX.forEach(function (axis) {
+            bn.quaternion.copy(q0).multiply(_hq.setFromAxisAngle(axis, 0.9)); bn.updateMatrixWorld(true);
+            var d = tip.getWorldPosition(_hv2).distanceTo(_hw2); if (d < bd) { bd = d; best = axis; }
+          });
+          bn.quaternion.copy(q0); bn.updateMatrixWorld(true);
+          rig[side].push({ n: bn.name, f: f, j: j - 1, rest: q0, axis: best });
+        }
+      });
+    });
+    return (HANDS[kind] = rig);
+  }
+  function curl(bones, list, pose, w) {
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i], bn = bones[e.n]; if (!bn) continue;
+      _hq.setFromAxisAngle(e.axis, pose[e.f][e.j]).premultiply(e.rest);
+      bn.quaternion.slerp(_hq, w);
+    }
+  }
+  AP._grip = function (dt) {
+    var held = this.held, melee = held && held.userData.oneHandMelee;
+    var wr = held && !this.dead ? 1 : 0, wl = held && !melee && !this.dead ? (this.lhW || 0) : 0;
+    this._gripR = this._snap ? wr : M.approach(this._gripR || 0, wr, 8, dt);
+    this._gripL = this._snap ? wl : M.approach(this._gripL || 0, wl, 8, dt);
+    if (this.lodLevel || (this._gripR < 0.01 && this._gripL < 0.01) || !TEMPLATES[this.kind]) return;
+    var rig = handRig(this.kind);
+    if (this._gripR > 0.01) curl(this.bones, rig.r, melee ? GRIP_FIST : GRIP_GUN, this._gripR);
+    if (this._gripL > 0.01) curl(this.bones, rig.l, GRIP_FORE, this._gripL);
   };
   // Feet on the real ground: each foot is dropped or raised to the surface under it (stairs, kerbs, slopes), the hips
   // come down so the lower foot can reach, and each leg is re-solved with the knee kept pointing forward. Only for

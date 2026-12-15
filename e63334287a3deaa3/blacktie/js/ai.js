@@ -130,11 +130,15 @@
     if (g.hp < g.maxHp * 0.3 && g.ty.aggr < 0.5 && Math.random() < 0.6) { g.retreat = true; g.cover = null; }
   }
   function kill(g, info) {
+    var lowCover = !!g.crouch;
     g.alive = false; g.state = 'dead'; g.cover && (g.cover.taken = null); g.cover = null;
     var imp = info && info.dir ? info.dir.clone().multiplyScalar(info.force || 1.5) : new T.Vector3();
     if (info && info.region === 'head') imp.multiplyScalar(1.3);
-    if (!g.actor.rag) { g.actor._vel = new T.Vector3(Math.sin(g.yaw), 0, Math.cos(g.yaw)).multiplyScalar(g.speed); RP.Rag.start(g.actor, imp.setY(Math.max(imp.y, 0.5)), info && info.point, { dead: true }); }
-    else g.actor.rag.alive = false;
+    // falls by a death clip chosen from the hit and the room around him (chars.js AP.die); one already knocked down
+    // by a blast or a car stays down where the ragdoll left him
+    if (g.actor.rag) g.actor.rag.alive = false;
+    else g.actor.die({ dir: info && info.dir, speed: g.speed, cover: lowCover, shove: info && (info.explosion || info.car) ? Math.min(2.2, (info.force || 3) * 0.35) : 0 });
+    g.speed = 0;
     // drop the weapon as an ammo pickup
     if (g.model) {
       var hp = g.actor.bones.hand_r ? g.actor.bones.hand_r.getWorldPosition(new T.Vector3()) : g.pos.clone().setY(g.pos.y + 1);
@@ -154,7 +158,7 @@
     g.actor.playFull('takedownVictim', { fade: 0.1, hold: true });
     if (g.model) g.actor.hold(null);
     RP.emit('guardDown', g, { takedown: true });
-    RP.after(2.5, function () { if (!g.actor.rag) { RP.Rag.start(g.actor, new T.Vector3(), null, { dead: true }); } });
+    RP.after(0.1, function () { if (!g.actor.rag) g.actor.die({ clip: 'takedownVictim' }); });   // the clip ends lying down: fit it to the ground and keep it
   };
 
   // ------------------------------------------------------------------ speaking (subtitle + sound)
@@ -534,7 +538,7 @@
       var a = g.actor;
       if (RP.Rag.atRest(a)) return;   // a body lying still stays as it was last posed
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
-      if (!g.alive || g.down) { if (a.rag || g.ko) a.update(dt); return; }
+      if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }
       var rel = M.wrap(g.moveYaw - g.yaw);
       var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : 'holdPistol';
       a.setUpper(up, 0.25);
