@@ -482,7 +482,7 @@
       { k: 'fast-easy', l: 'Fastest Easy (no hints)', chip: 'Fastest Easy', f: 'time', lo: 30, hi: 36000 },
       { k: 'fast-medium', l: 'Fastest Medium (no hints)', chip: 'Fastest Medium', f: 'time', lo: 60, hi: 36000 },
       { k: 'fast-hard', l: 'Fastest Hard (no hints)', chip: 'Fastest Hard', f: 'time', lo: 90, hi: 36000 }] },
-    { d: 'forkful', n: 'Forkful', grp: 'Daily Puzzles', gone: 1, st: [
+    { d: 'forkful', n: 'Forkful', grp: 'Daily Puzzles', st: [
       { k: 'wins', l: 'Daily puzzles solved', f: 'n', u: 'puzzle', rate: 1 / 10 },
       { k: 'streak', l: 'Best daily streak', f: 'days', hi: 3660 },
       { k: 'rating', l: 'Best practice rating', chip: 'Practice rating', f: 'n', lo: 400, hi: 3200 },
