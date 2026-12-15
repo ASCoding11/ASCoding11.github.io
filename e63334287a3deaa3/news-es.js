@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: faster fights, bows and a feather pillow": "Bed Battles: peleas más rápidas, arcos y una almohada de plumas",
+    "Bows and knockback combos": "Arcos y combos de empuje",
+    "Bed Battles": "Bed Battles",
+    "Every click swings now: time your hits to land the moment they can be hurt again.": "Ahora cada clic golpea: calcula tus golpes para acertar justo cuando el rival puede volver a recibir daño.",
+    "Hits pop people up and back, so you can chain combos and knock them off bridges.": "Los golpes lanzan a los rivales hacia arriba y hacia atrás, así que puedes encadenar combos y tirarlos de los puentes.",
+    "Sprint hits knock much harder: let go of forward and press it again between hits to keep them coming.": "Los golpes corriendo empujan mucho más: suelta la tecla de avanzar y vuelve a pulsarla entre golpes para seguir dándolos.",
+    "New at the stall: a bow to pick people off bridges, and a feather pillow that sends them flying.": "Nuevo en el puesto: un arco para derribar rivales en los puentes y una almohada de plumas que los manda volando.",
+    "Bots fight back harder: they sprint in, jump for critical hits and shoot from range.": "Los bots pelean mejor: entran corriendo, saltan para dar golpes críticos y disparan desde lejos.",
     "Rimshot: fairer custom players, new pictures": "Rimshot: jugadores creados más justos y fotos nuevas",
     "Rimshot": "Rimshot",
     "Players you build can now have up to 4 in a skill, and speed plus jump can add up to 6 at most, so no build beats the whole roster any more.": "Los jugadores que creas ahora pueden tener hasta 4 en cada habilidad, y velocidad más salto suman como mucho 6, así que ningún jugador creado le gana a todo el plantel.",

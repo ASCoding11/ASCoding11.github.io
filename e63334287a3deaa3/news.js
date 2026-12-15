@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.100', title: 'Bed Battles: faster fights, bows and a feather pillow', kind: 'feature',
+     cover: 'Bows and knockback combos', tags: ['Bed Battles'], items: [
+      'Every click swings now: time your hits to land the moment they can be hurt again.',
+      'Hits pop people up and back, so you can chain combos and knock them off bridges.',
+      'Sprint hits knock much harder: let go of forward and press it again between hits to keep them coming.',
+      'New at the stall: a bow to pick people off bridges, and a feather pillow that sends them flying.',
+      'Bots fight back harder: they sprint in, jump for critical hits and shoot from range.']},
     {date: '2026-12-15', version: '2.99.3', title: 'Rimshot: fairer custom players, new pictures', kind: 'fix',
      tags: ['Rimshot'], items: [
       'Players you build can now have up to 4 in a skill, and speed plus jump can add up to 6 at most, so no build beats the whole roster any more.',
