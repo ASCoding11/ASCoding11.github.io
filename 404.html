@@ -20,7 +20,9 @@
     'updraft windrow yardstick ' +
     'scribble-live dark-splash slither-snake geometry-run tower-defense bed-battles tank-duel sumo-duel golf-tour props-vs-hunters putt-putt sloped battle-royale flip-rider').split(' ');
   var m = /^\/([A-Za-z0-9-]{1,40})\/?$/.exec(location.pathname), w = m && m[1].toLowerCase();
-  // Old names of renamed games (December 2026) go to their folder, so typed addresses people already know keep working.
+  // Old names of renamed games go to their folder, so typed addresses people already know keep working. An old name that
+  // is the folder itself (kerfuffle, coil, sketchy…) is in GO already; the rest go here. Keep in step with OLD_NAMES in
+  // e63334287a3deaa3/gamesearch.js (the Back Room search), leaving out admin-only previews.
   var OLD = { blackwade: 'hush-pools', pulsebox: 'beatvault', overdrop: 'rollaway', driftfall: 'drop-zone', chromeline: 'flipline' };
   if (w && OLD[w]) w = OLD[w];
   if (w && GO.indexOf(w) >= 0) {
