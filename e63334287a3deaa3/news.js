@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.88', title: 'Deepword: way more answers count', kind: 'feature',
+     cover: 'Thousands more answers', tags: ['Deepword'], items: [
+      'Nearly 200,000 new answers across hundreds of questions, so more of your picks count.',
+      'Over 470 questions now take 800 or more answers, from vegetables to scientists to film jobs.',
+      'Rare varieties, regional names and lesser-known picks now count, and most score deep.']},
     {date: '2026-12-15', version: '2.87', title: 'Golf Tour: three courses repainted', kind: 'feature',
      cover: 'Gorgeous new views', tags: ['Golf Tour', 'Graphics'], items: [
       'Every course has its own time of day: a gold afternoon by the sea at Saltmere, a clear morning under snow peaks at Pinecrown and the hour before sunset at Redrock.',

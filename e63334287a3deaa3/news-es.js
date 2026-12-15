@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: way more answers count": "Deepword: ahora valen muchas más respuestas",
+    "Thousands more answers": "Miles de respuestas más",
+    "Deepword": "Deepword",
+    "Nearly 200,000 new answers across hundreds of questions, so more of your picks count.": "Casi 200.000 respuestas nuevas en cientos de preguntas, así que cuentan más de tus respuestas.",
+    "Over 470 questions now take 800 or more answers, from vegetables to scientists to film jobs.": "Más de 470 preguntas aceptan ahora 800 respuestas o más, desde verduras hasta científicos y oficios del cine.",
+    "Rare varieties, regional names and lesser-known picks now count, and most score deep.": "Ahora cuentan variedades raras, nombres regionales y respuestas poco conocidas, y casi todas puntúan como profundas.",
     "Golf Tour: three courses repainted": "Golf Tour: tres campos repintados",
     "Gorgeous new views": "Vistas nuevas y preciosas",
     "Golf Tour": "Golf Tour",
