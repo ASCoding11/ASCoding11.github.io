@@ -2155,7 +2155,12 @@ const GOALS=[null,
   {gift:'bb-goal-event-horizon',dur:0},
   // 46 Herman: an exclusive gift like 22 (made for Shaw). It is drawn by herman.js, never by a Stage here; this entry
   // only lets the Kit list it for those who have it. An older page has no 46 here and plays the fireball.
-  {gift:'bb-goal-herman',dur:0}
+  {gift:'bb-goal-herman',dur:0},
+  // 47 Sandworm and 48 Doomfire: exclusive gifts like 22, made for the site's two owners (the Captains). Drawn by
+  // sandworm.js and doomfire.js, never by a Stage here; these entries only let the Kit list them for those who have them.
+  // An older page has no 47 or 48 here and plays the fireball.
+  {gift:'bb-goal-sandworm',dur:0},
+  {gift:'bb-goal-doomfire',dur:0}
 ];
 let mainStage=null;
 function goal(no,p,team){
@@ -2175,7 +2180,8 @@ function clearGoal(){if(mainStage)mainStage.stop()}
 // boostball-kit ({slot: item id}).
 const CAT=()=>window.BackRoomCosmetics&&window.BackRoomCosmetics.gameItems?window.BackRoomCosmetics:null;
 const LISTS=[DECALS,TRAILS,GOALS,TOPPERS,HATS,WHEELS,ENGINES],TABS=['Decal','Boost trail','Goal explosion','Topper','Hat','Wheels','Engine'];
-// an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst, GOALS[45] Event Horizon, GOALS[46] Herman) is listed only for a player
+// an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst, GOALS[45] Event Horizon, GOALS[46] Herman, GOALS[47]
+// Sandworm, GOALS[48] Doomfire) is listed only for a player
 // who has it (G.giftOk: its owner, a captain, or the test switch), labelled with whom it was made for (G.giftFor)
 const giftOf=(slot,no)=>{const d=LISTS[slot]&&LISTS[slot][no];return d&&d.gift||''};
 const shown=(slot,no)=>{const g=giftOf(slot,no);return !g||!!(G.giftOk&&G.giftOk(g))};
@@ -2268,7 +2274,7 @@ const _z=new V3();
 function garageFrame(Gr,dt){
   paintSwatches();
   if(!Gr.model)return false;
-  if(G.giftFrame&&G.giftFrame(Gr,dt))return true;   // an exclusive gift's preview (carbon-star.js, cloudburst.js, event-horizon.js) is playing in the garage picture
+  if(G.giftFrame&&G.giftFrame(Gr,dt))return true;   // an exclusive gift's preview (carbon-star.js, cloudburst.js, event-horizon.js, herman.js, ...) is playing in the garage picture
   if(!pv){if(!(tab===1&&cur[1]))return false;pvInit(Gr)}
   const car=Gr.model.g;
   if(pv.stage.live){
