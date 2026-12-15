@@ -1,5 +1,5 @@
 // Rimshot in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
-// The players' names (Juno, Otis, ...) are invented and stay as they are. The help text is split around its bold
+// The players' names (Jax, Otis, ...) are invented and stay as they are. The help text is split around its bold
 // words, so each piece is translated to read right when the pieces are put back together.
 (function () {
   if (!window.BackRoomLang) return;
@@ -21,9 +21,18 @@
     // picking players
     'Pick your baller': 'Elige a tu jugador', 'Pick your ballers': 'Elijan a sus jugadores',
     'Picking…': 'Eligiendo…', 'Ready!': '¡Listo!', 'Random': 'Al azar', 'Bot': 'Bot', 'Bot: {l}': 'Bot: {l}',
-    'Jet': 'Cohete', 'The Wall': 'El Muro', 'Splash': 'Tiradora', 'Hops': 'Resorte', 'Handles': 'Manejo', 'Glue': 'Comodín',
+    'Jet': 'Cohete', 'The Wall': 'El Muro', 'Splash': 'Tirador', 'Hops': 'Resorte', 'Handles': 'Manejo', 'Glue': 'Comodín',
     'Bulldozer': 'Aplanadora', 'Spark': 'Chispa', 'Big Body': 'Cuerpazo',
     'SPD': 'VEL', 'JMP': 'SAL', 'SHT': 'TIR', 'HND': 'MAN', 'DEF': 'DEF', 'PHY': 'FÍS',
+    // Create player
+    'Create player': 'Crear jugador', 'Edit player': 'Editar jugador', 'Create': 'Crear', 'Your player': 'Tu jugador',
+    'Name': 'Nombre', 'Skin': 'Piel', 'Hair': 'Pelo', 'Hair colour': 'Color de pelo', 'Beard': 'Barba', 'Kit': 'Equipo', 'Number': 'Número',
+    'Short': 'Corto', 'Buzz cut': 'Rapado', 'High top': 'Alto', 'Mohawk': 'Cresta', 'Cap': 'Gorra', 'Bald': 'Calvo', 'Yes': 'Sí', 'No': 'No',
+    'Previous': 'Anterior', 'Next': 'Siguiente', 'Less': 'Menos', 'More': 'Más',
+    'Speed': 'Velocidad', 'Jumping': 'Salto', 'Shooting': 'Tiro', 'Defence': 'Defensa', 'Physicality': 'Físico',
+    'Points left: {n} of {t}': 'Puntos libres: {n} de {t}', 'All {t} points spent': 'Los {t} puntos repartidos',
+    'Every baller has exactly {t} skill points, 1 to 5 in each skill. Height 1.90 m.': 'Cada jugador tiene exactamente {t} puntos de habilidad, de 1 a 5 en cada una. Altura 1,90 m.',
+    'Spend all {t} points first.': 'Primero reparte los {t} puntos.', 'Cancel': 'Cancelar', 'Save player': 'Guardar jugador', 'Rookie': 'Novato',
     '{a} to pick, {s} to play. Or click a card.': '{a} para elegir, {s} para jugar. O haz clic en una carta.',
     'Click the BOT slot to choose who you play.': 'Haz clic en el lugar del BOT para elegir contra quién juegas.',
     'P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.': 'P1: {a} para elegir, {s} al estar listo. P2: {b} para elegir, {t} al estar listo. O hagan clic en una carta cada uno.',
