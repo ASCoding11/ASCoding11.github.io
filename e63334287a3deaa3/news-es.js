@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: catch fire, new Shootout and a sharper arena": "Rimshot: enciéndete, nuevo concurso de tiro y una cancha más vistosa",
+    "Catch fire!": "¡En llamas!",
+    "Rimshot": "Rimshot",
+    "Make three in a row and you catch fire: burning sneakers, a flaming ball and a net that bursts into flames.": "Encesta tres seguidas y te prendes fuego: zapatillas que arden, una pelota en llamas y una red que estalla en fuego.",
+    "New Shootout under Practice: 60 seconds of jump shots, with every 5th ball a money ball worth double.": "Nuevo concurso de tiro en Práctica: 60 segundos de tiros en suspensión, y cada 5.ª pelota es una pelota de oro que vale doble.",
+    "Shots leave a trail, green after a perfect release, and the net snaps back on a swish.": "Los tiros dejan una estela, verde tras un lanzamiento perfecto, y la red se sacude con cada tiro limpio.",
+    "The Gym has a big screen over the court and a shiny floor that mirrors the players.": "El gimnasio tiene una pantalla gigante sobre la cancha y un piso brillante que refleja a los jugadores.",
+    "A swish, a rim-in and a bank shot each sound different now.": "Un tiro limpio, uno que entra tras tocar el aro y uno de tablero ahora suenan distinto.",
     "Bed Battles: sprinting, sneaking and faster building": "Bed Battles: correr, agacharse y construir más rápido",
     "Faster bridging and building": "Puentes y construcción más rápidos",
     "Bed Battles": "Bed Battles",

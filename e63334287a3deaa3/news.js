@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.96', title: 'Rimshot: catch fire, new Shootout and a sharper arena', kind: 'feature',
+     cover: 'Catch fire!', tags: ['Rimshot'], items: [
+      'Make three in a row and you catch fire: burning sneakers, a flaming ball and a net that bursts into flames.',
+      'New Shootout under Practice: 60 seconds of jump shots, with every 5th ball a money ball worth double.',
+      'Shots leave a trail, green after a perfect release, and the net snaps back on a swish.',
+      'The Gym has a big screen over the court and a shiny floor that mirrors the players.',
+      'A swish, a rim-in and a bank shot each sound different now.']},
     {date: '2026-12-15', version: '2.95', title: 'Bed Battles: sprinting, sneaking and faster building', kind: 'feature',
      cover: 'Faster bridging and building', tags: ['Bed Battles'], items: [
       'Sprint with R or a double tap forward, and sneak with Shift to lean over edges without falling off.',
