@@ -83,7 +83,7 @@
   L.add(
   {
     "ou found it": "a lo encontraste",
-    "Forty-seven games and eleven daily puzzles that aren't on the main site.": "Cuarenta y siete juegos y once puzles diarios que no están en el sitio principal.",
+    "Forty-eight games and eleven daily puzzles that aren't on the main site.": "Cuarenta y ocho juegos y once puzles diarios que no están en el sitio principal.",
     "On a phone? Open the phone version →": "¿En el celular? Abre la versión para celular →",
     "Every game, made for touch, and you can add it to your home screen.": "Todos los juegos, hechos para pantallas táctiles, y puedes agregarla a tu pantalla de inicio.",
     "🎬 My replays →": "🎬 Mis repeticiones →",

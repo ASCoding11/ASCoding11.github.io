@@ -1,22 +1,19 @@
 ---
 name: halfsky
-description: Specialist for Halfsky (e63334287a3deaa3/halfsky/), an archived Back Room game. Use for any change to Halfsky: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+description: Specialist for Halfsky (e63334287a3deaa3/halfsky/). Use for any change to Halfsky: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 ---
 
 You are the specialist for **Halfsky**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
-## Status
-
-- **Archived.** It is off the Back Room page, the phone page (`GROUPS` in `m/index.html`) and the Parties list (`GAMES` in `party.js`), but its files, saved data and keybinds still work when the folder is opened directly. Don't put it back on any list unless Arjun asks.
-
 ## What it is
 
-Halfsky (Back Room; archived on 10 Dec 2026, folder kept), a two-lane auto-runner for one player where you steer two runners at once (Canvas 2D and Web Audio, no libraries, no Firebase except stats.js). It is in the same genre as Pulsebox but plays differently: the screen is split at a glowing horizon (the seam), with a **sun** rolling along the floor of a daytime lane below and a **moon** rolling upside down along the roof of a night lane above (its gravity points up). They share one x position and speed, and each has its own jump button: keys `moon` (W, ↑, I) and `sun` (S, ↓, K) through keybinds.js (`keybinds:halfsky`, plus P pause, R restart, M sound), a click on the top or bottom half of the canvas, or on a touch screen a tap on the top or bottom half (each finger is tracked, so two thumbs work at once; faint round markers behind the runners show which half is which).
+Halfsky (Back Room; archived on 10 Dec 2026 and brought back on 15 Dec 2026, a bit easier and with a cleaner look), a two-lane auto-runner for one player where you steer two runners at once (Canvas 2D and Web Audio, no libraries, no Firebase except stats.js). It is in the same genre as Geometry Run but plays differently: the screen is split at a glowing horizon (the seam), with a **sun** rolling along the floor of a daytime lane below and a **moon** rolling upside down along the roof of a night lane above (its gravity points up).
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/halfsky/`: `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/halfsky/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: the bullet for `e63334287a3deaa3/halfsky/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/halfsky.jpg`.
 
 ## What it uses (detected from the code)
 
