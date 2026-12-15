@@ -14,7 +14,6 @@
     'Bot level': 'Nivel del bot', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil', 'Expert': 'Experto',
     '2 Players': '2 jugadores', 'Same keyboard (WASD vs arrows), or two controllers.': 'El mismo teclado (WASD contra flechas) o dos mandos.',
     'Needs a keyboard or two controllers.': 'Hace falta un teclado o dos mandos.',
-    'Shoot around with no clock. The ball comes back to you.': 'Tira al aro sin reloj. La pelota vuelve sola a tus manos.',
     'Length': 'Duración', 'Court': 'Cancha', 'Rooftop': 'Azotea', 'Park': 'Parque', 'Gym': 'Gimnasio',
     'Gold ball': 'Pelota dorada', 'Take it back': 'Llevarla atrás', 'How to play': 'Cómo jugar', 'Change keys': 'Cambiar teclas',
     'No games against {l} yet': 'Todavía no jugaste contra {l}', 'Record vs {l}: {w}–{o}': 'Historial contra {l}: {w}–{o}',
@@ -93,6 +92,18 @@
     'The game server turned the room down ({e}).': 'El servidor del juego rechazó la sala ({e}).', 'Your opponent left the room.': 'Tu rival salió de la sala.',
     'You were invited to room rs-{c}. Press Play in room to join.': 'Te invitaron a la sala rs-{c}. Pulsa Jugar en la sala para entrar.',
     'Couldn’t reach the game server. If you’re on a school or work network it may be blocking it; try another network, or play the bot.': 'No se pudo conectar con el servidor del juego. Si estás en una red de escuela o de trabajo, puede que lo bloquee; prueba otra red o juega contra el bot.',
-    'One hoop, one minute, one-on-one streetball. Play a bot, a friend on the same keyboard, or a friend online.': 'Un aro, un minuto, básquet callejero uno contra uno. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.'
+    'One hoop, one minute, one-on-one streetball. Play a bot, a friend on the same keyboard, or a friend online.': 'Un aro, un minuto, básquet callejero uno contra uno. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.',
+    // on fire, the screen over the Gym court, and the Shootout
+    'HEATING UP': 'SE CALIENTA', 'ON FIRE': 'EN LLAMAS', '{p}: three in a row': '{p}: tres seguidos', 'COOLED OFF': 'SE ENFRIÓ',
+    'FROM DEEP!': '¡DE LEJOS!', 'BUCKET!': '¡CANASTA!', 'SCORE': 'PUNTOS', 'STREAK': 'RACHA',
+    'Shoot around with no clock, or try the 60-second Shootout.': 'Tira al aro sin reloj o prueba el concurso de tiro de 60 segundos.',
+    'Free': 'Libre', 'Shootout': 'Concurso', 'Best Shootout: {n} points': 'Mejor concurso: {n} puntos',
+    '60 seconds, jump shots only': '60 segundos, solo tiros en suspensión',
+    'SHOOTOUT': 'CONCURSO DE TIRO', '{s} seconds · jump shots only · every 5th ball is a money ball': '{s} segundos · solo tiros en suspensión · cada 5.ª pelota vale doble',
+    'JUMP SHOTS ONLY': 'SOLO TIROS EN SUSPENSIÓN', 'TOO LATE': 'DEMASIADO TARDE', 'MONEY BALL': 'PELOTA DE ORO',
+    'Score three times in a row and you are': 'Encesta tres veces seguidas y estarás', 'on fire': 'en llamas',
+    ', until the other player scores. It is just for show: the rules stay the same.': ', hasta que el otro jugador anote. Es solo para lucirse: las reglas no cambian.',
+    '(under Practice): 60 seconds of jump shots, 2 inside the arc and 3 behind it. Every 5th ball is a money ball worth double.': '(en Práctica): 60 segundos de tiros en suspensión, 2 dentro del arco y 3 detrás. Cada 5.ª pelota es una pelota de oro que vale doble.',
+    'New best!': '¡Nuevo récord!', '{n} points': '{n} puntos', 'Money balls': 'Pelotas de oro', 'Go again': 'Otra vez'
   });
 })();

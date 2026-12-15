@@ -54,7 +54,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 body.muted .ib .on{display:none}
 body.muted .ib .off{display:block}
 #mid{flex:1;min-width:0;display:flex;justify-content:center;pointer-events:none}
-body.inmenu #hud,body.inmenu #pauseBtn,body.inmenu #prac{visibility:hidden}
+body.inmenu #hud,body.inmenu #pauseBtn,body.inmenu #prac,body.inmenu #sout{visibility:hidden}
 
 /* The score bug */
 #hud{display:flex;align-items:stretch;border-radius:14px;overflow:hidden;background:rgba(12,14,28,.78);border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.35)}
@@ -75,8 +75,12 @@ body.inmenu #hud,body.inmenu #pauseBtn,body.inmenu #prac{visibility:hidden}
 #sub{font:900 10.5px/1.2 var(--f-u);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;margin-top:2px}
 #sub.gold{color:var(--gold)}
 #sub.sd{color:#ff8f7a}
-#prac{display:flex;gap:14px;align-items:center;padding:6px 14px;border-radius:14px;background:rgba(12,14,28,.78);border:1px solid var(--line);font:800 14px var(--f-u);color:var(--ink-2);white-space:nowrap}
-#prac b{font:400 20px var(--f-d);color:var(--ink);margin-left:4px}
+#prac,#sout{display:flex;gap:14px;align-items:center;padding:6px 14px;border-radius:14px;background:rgba(12,14,28,.78);border:1px solid var(--line);font:800 14px var(--f-u);color:var(--ink-2);white-space:nowrap}
+#prac b,#sout b{font:400 20px var(--f-d);color:var(--ink);margin-left:4px}
+#soT{display:inline-block;min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums}
+#soT.low{color:#ff8f7a}
+#sout .mb{color:var(--gold)}
+#over.so .final .d,#over.so #fB{display:none}
 
 /* Overlays */
 .ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(9,10,22,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -343,6 +347,7 @@ body.touch.playing #touch{display:block}
         <div class="tm b" id="tmB"><span class="sc" id="scB">0</span><span class="nm" id="nmB">P2</span><span class="ht"><i id="htB"></i></span></div>
       </div>
       <div id="prac" hidden><span><span>Made</span> <b id="pMade" data-noi18n>0/0</b></span><span><span>Streak</span> <b id="pStreak" data-noi18n>0</b></span><span><span>Best</span> <b id="pBest" data-noi18n>0</b></span></div>
+      <div id="sout" hidden><span><span>Time</span> <b id="soT" data-noi18n>60</b></span><span><span>Score</span> <b id="soS" data-noi18n>0</b></span><span><span>Best</span> <b id="soB" data-noi18n>0</b></span></div>
     </div>
     <button class="ib" id="pauseBtn" type="button" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
     <button class="ib" id="muteBtn" type="button" aria-label="Sound on or off" title="Sound (M)"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
@@ -376,7 +381,8 @@ body.touch.playing #touch{display:block}
           <button class="cta play" id="twoPlay" type="button">Play</button>
         </div>
         <div class="mode pr">
-          <button class="go" id="prGo" type="button"><span class="t">Practice</span><span class="s">Shoot around with no clock. The ball comes back to you.</span></button>
+          <button class="go" id="prGo" type="button"><span class="t">Practice</span><span class="s">Shoot around with no clock, or try the 60-second Shootout.</span></button>
+          <div class="seg" id="pmSeg" role="group" aria-label="Practice"><button type="button" data-v="0">Free</button><button type="button" data-v="1">Shootout</button></div>
           <div class="rec" id="prRec" data-noi18n></div>
           <button class="cta play" id="prPlay" type="button">Play</button>
         </div>
@@ -450,6 +456,8 @@ body.touch.playing #touch{display:block}
         <li>Double-tap a direction to <b>dash</b>. Running into a set defender slows you down.</li>
         <li>Baskets, blocks and steals fill your <b>Heat</b>. When it's full, Heat with the ball is an ankle-breaker crossover and a hot shot; on defence it's a lunge that takes the ball.</li>
         <li>After a basket the other player checks the ball up top. After a steal or a rebound, <b>take it back</b> behind the arc before you can score. 12-second shot clock. Halfway through comes the <b>Gold ball</b> (the next basket counts double), and a tie goes to <b>sudden death</b>.</li>
+        <li>Score three times in a row and you are <b>on fire</b>, until the other player scores. It is just for show: the rules stay the same.</li>
+        <li><b>Shootout</b> (under Practice): 60 seconds of jump shots, 2 inside the arc and 3 behind it. Every 5th ball is a money ball worth double.</li>
       </ul>
       <dl class="keys kbonly">
         <dt class="hd c1">Player 1</dt>
@@ -1511,7 +1519,7 @@ function sh(hex, k) { var key = hex + k; return SHADE[key] || (SHADE[key] = shad
 
 // ---------------------------------------------------------------- saved data
 var SAVE_KEY = 'rimshot:save', MUTE_KEY = 'rimshot:mute';
-var save = { v: 1, lvl: 'normal', len: 60, court: 0, gold: 1, clear: 1, music: 1, c1: 0, c2: 1, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, best: 0, help: 0, lastMode: 'bot' };
+var save = { v: 1, lvl: 'normal', len: 60, court: 0, gold: 1, clear: 1, music: 1, c1: 0, c2: 1, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, best: 0, help: 0, lastMode: 'bot', pm: 0, sbest: 0 };
 try {
   var raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
   if (raw && raw.v === 1) for (var key in save) if (raw[key] != null && typeof raw[key] === typeof save[key]) save[key] = raw[key];
@@ -1519,7 +1527,7 @@ try {
 if (LV.indexOf(save.lvl) < 0) save.lvl = 'normal';
 if (['bot', '2p', 'prac'].indexOf(save.lastMode) < 0) save.lastMode = 'bot';
 if ([45, 60, 90].indexOf(save.len) < 0) save.len = 60;
-save.court = clamp(save.court | 0, 0, 2); save.c1 = clamp(save.c1 | 0, 0, CH.length - 1); save.c2 = clamp(save.c2 | 0, 0, CH.length - 1);
+save.court = clamp(save.court | 0, 0, 2); save.pm = save.pm === 1 ? 1 : 0; save.sbest = Math.max(0, save.sbest | 0); save.c1 = clamp(save.c1 | 0, 0, CH.length - 1); save.c2 = clamp(save.c2 | 0, 0, CH.length - 1);
 LV.forEach(function (l) { var r = save.rec[l]; if (!r || r.length !== 2) save.rec[l] = [0, 0]; });
 function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 var muted = false; try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
@@ -1584,6 +1592,12 @@ var SFX = {
   dribble: function (v) { v = Math.min(1, v || 0.6); tone(118, 50, 0.11, 'sine', 0.5 * v); noise(0.035, 0.12 * v, 'lowpass', 1500, 600, 0.7); },
   bounce: function (v) { v = Math.min(1, (v || 3) / 6); tone(110, 48, 0.13, 'sine', 0.5 * v); noise(0.05, 0.1 * v, 'lowpass', 1200, 500, 0.7); },
   swish: function () { noise(0.3, 0.42, 'bandpass', 2400, 6400, 0.9, 0, 0.02); noise(0.16, 0.12, 'highpass', 5200, 7400, 0.7, 0.05); },
+  // the make itself, by how it went in: a clean swish snaps the net, off the rim or the glass it only brushes it
+  pure: function () { noise(0.07, 0.5, 'highpass', 6200, 4200, 0.8, 0, 0.002); noise(0.34, 0.46, 'bandpass', 2800, 7000, 1.1, 0.01, 0.015); noise(0.22, 0.16, 'bandpass', 900, 1500, 0.9, 0.04, 0.03); },
+  brush: function () { noise(0.26, 0.26, 'bandpass', 1800, 4200, 0.8, 0, 0.03); noise(0.12, 0.08, 'highpass', 4600, 5600, 0.7, 0.05); },
+  fire: function () { noise(0.55, 0.3, 'lowpass', 500, 2400, 0.7, 0, 0.04); noise(0.45, 0.16, 'bandpass', 1400, 3800, 0.9, 0.05, 0.06); [392, 523, 659, 784, 1046].forEach(function (f, i) { tone(f, f * 1.01, 0.18, 'sawtooth', 0.035, i * 0.05); }); },
+  warm: function () { [440, 554, 659].forEach(function (f, i) { tone(f, f, 0.14, 'triangle', 0.08, i * 0.05); }); },
+  money: function () { tone(1568, 1568, 0.12, 'sine', 0.12); tone(2093, 2093, 0.25, 'sine', 0.1, 0.07); },
   rim: function (v) { v = Math.min(1, (v || 2) / 5); var b = 560 + Math.random() * 90; tone(b, b * 0.985, 0.34, 'triangle', 0.22 * v); tone(b * 2.31, b * 2.28, 0.24, 'sine', 0.11 * v); tone(b * 3.72, b * 3.6, 0.15, 'sine', 0.05 * v); noise(0.05, 0.14 * v, 'highpass', 3000, 3000, 0.7); },
   board: function (v) { v = Math.min(1, (v || 2) / 5); tone(172, 110, 0.15, 'triangle', 0.34 * v); noise(0.1, 0.18 * v, 'lowpass', 1700, 500, 0.8); },
   squeak: function () { var f = 2200 + Math.random() * 600; tone(f, f * 1.35, 0.07, 'sine', 0.07); tone(f * 1.02, f * 1.28, 0.06, 'triangle', 0.035, 0.025); },
@@ -1634,14 +1648,14 @@ function setMute(m) {
 // ---------------------------------------------------------------- courts
 // Each court is a look only: the same floor, hoop and rules everywhere.
 var COURTS = [
-  { id: 'roof', bg: '#2a1838', floorFar: '#284565', floorNear: '#35587f', apron: '#1d2a40', paint: '#c24b3a', line: 'rgba(250,244,232,.92)', pad: '#e8483b', pole: '#2a2e3a', glass: 'rgba(210,235,255,.22)', speck: 'rgba(255,255,255,.05)' },
+  { id: 'roof', bg: '#2a1838', floorFar: '#284565', floorNear: '#35587f', apron: '#1d2a40', paint: '#c24b3a', line: 'rgba(250,244,232,.92)', pad: '#e8483b', pole: '#2a2e3a', glass: 'rgba(210,235,255,.22)', speck: 'rgba(255,255,255,.05)', gloss: 0.17 },
   { id: 'park', bg: '#8cc9f5', floorFar: '#367a58', floorNear: '#43936a', apron: '#a9573d', paint: '#2d69a6', line: 'rgba(255,255,255,.94)', pad: '#2d69a6', pole: '#3c4250', glass: 'rgba(220,240,255,.28)', speck: 'rgba(255,255,255,.05)' },
-  { id: 'gym', bg: '#141a33', floorFar: '#bd8249', floorNear: '#d9a468', apron: '#2e2440', paint: '#8e2a36', line: 'rgba(255,255,255,.95)', pad: '#8e2a36', pole: '#22263a', glass: 'rgba(220,235,255,.24)', wood: true }
+  { id: 'gym', bg: '#141a33', floorFar: '#bd8249', floorNear: '#d9a468', apron: '#2e2440', paint: '#8e2a36', line: 'rgba(255,255,255,.95)', pad: '#8e2a36', pole: '#22263a', glass: 'rgba(220,235,255,.24)', wood: true, gloss: 0.3 }
 ];
 var K = 0.115;                      // how flat the floor looks (depth squeezed onto the screen)
 var VIEW0 = 0.3, VIEW1 = 15.95;     // the stretch of court a landscape screen always shows
 var VIEW1T = 16.9;                  // ... and with touch buttons (they sit past the baseline, where the ball never goes)
-var V = { W: 0, H: 0, dpr: 1, s: 60, fy: 400, x0: -1, vw: 17, cx: 7.4, follow: false, por: false, ox: 0, oy: 0, shake: 0, low: false };
+var V = { W: 0, H: 0, dpr: 1, s: 60, fy: 400, x0: -1, vw: 17, cx: 7.4, follow: false, por: false, ox: 0, oy: 0, shake: 0, low: false, fxLow: false };
 var BG = { c: null, x0: 0, w: 0, court: -1, people: [], vig: null };
 function X(x) { return (x - V.x0) * V.s + V.ox; }
 function Y(y) { return V.fy - y * V.s + V.oy; }
@@ -1676,6 +1690,9 @@ function buildVignette() {
   var gr = b.createRadialGradient(c.width / 2, c.height * 0.5, m * 0.35, c.width / 2, c.height * 0.55, m * 0.8);
   gr.addColorStop(0, 'rgba(6,6,18,0)'); gr.addColorStop(1, 'rgba(6,6,18,.42)');
   b.fillStyle = gr; b.fillRect(0, 0, c.width, c.height); BG.vig = c;
+  // the warm glow round the edges while someone is on fire
+  var f = mkCanvas(c.width, c.height), fb = f.getContext('2d'), fg = fb.createRadialGradient(f.width / 2, f.height * 0.5, m * 0.3, f.width / 2, f.height * 0.5, m * 0.75);
+  fg.addColorStop(0, 'rgba(255,90,20,0)'); fg.addColorStop(1, 'rgba(255,90,20,.5)'); fb.fillStyle = fg; fb.fillRect(0, 0, f.width, f.height); BG.fire = f;
 }
 
 // ---- painting the still parts of a court into one picture (redone on resize or a new court)
@@ -1843,9 +1860,20 @@ function paintFloor(b, Q, T, r) {
     b.stroke();
     var gl = b.createRadialGradient(bx(7), bz(0), 0, bx(7), bz(0), 9 * s);
     gl.addColorStop(0, 'rgba(255,240,210,.22)'); gl.addColorStop(1, 'rgba(255,240,210,0)'); b.fillStyle = gl; b.fillRect(0, yF, x1, yN - yF);
+    // the ceiling lights mirrored in the polished floor: soft streaks running toward the viewer
+    for (var lx = bx(-1); lx < x1 + 2 * s; lx += 4.2 * s) {
+      var sg = b.createLinearGradient(0, yF, 0, yN);
+      sg.addColorStop(0, 'rgba(255,250,232,.32)'); sg.addColorStop(0.5, 'rgba(255,250,232,.1)'); sg.addColorStop(1, 'rgba(255,250,232,0)');
+      b.save(); b.beginPath(); b.rect(0, yF, x1, yN - yF); b.clip();
+      b.fillStyle = sg; b.beginPath(); b.ellipse(lx, yF, 0.55 * s, (yN - yF) * 0.95, 0, 0, Math.PI); b.fill(); b.restore();
+    }
   } else {
     b.fillStyle = T.speck;
     for (i = 0; i < w * (yN - yF) / 90; i++) b.fillRect(r() * x1, yF + r() * (yN - yF), 1.5, 1.5);
+    // a pool of light on the court: warm from the string lights on the roof, sun on the park
+    var pc = T.gloss ? '255,190,130' : '255,250,220', pl = b.createRadialGradient(bx(9), bz(-1), 0, bx(9), bz(-1), 8 * s);
+    pl.addColorStop(0, 'rgba(' + pc + ',' + (T.gloss ? '.16' : '.12') + ')'); pl.addColorStop(1, 'rgba(' + pc + ',0)');
+    b.save(); b.beginPath(); b.rect(0, yF, x1, yN - yF); b.clip(); b.translate(0, bz(-1)); b.scale(1, 0.3); b.translate(0, -bz(-1)); b.fillStyle = pl; b.fillRect(0, bz(-1) - 8 * s, x1, 16 * s); b.restore();
   }
   // paint (the key)
   b.fillStyle = T.paint; b.fillRect(bx(C.ft), bz(-2.45), x1 - bx(C.ft), bz(2.45) - bz(-2.45));
@@ -1917,6 +1945,12 @@ var G = { mode: 'menu', cfg: null, S: null, acc: 0, T: 0, overT: 0, intro: 0, de
 var AN = [mkAnim(), mkAnim()];
 function mkAnim() { return { ph: 0, blink: 2, bl: 0, wasGr: true, meter: null, hair: 0, tagT: 0 }; }
 var FX = [], POPS = [];
+// Looks only, worked out here from what the core reports (never sent online, never fed back into the match):
+// who is on fire (3 baskets in a row), the net's spring, the ball's trail, the arena flash and the crowd's cameras.
+var LOOK = { fire: [0, 0], net: 0, netV: 0, trail: [], tq: -1, tby: -1, flash: 0, flashC: '255,255,255', cams: [], jw: '', jc: '#fff', jt: 0 };
+function lookReset() { LOOK.fire = [0, 0]; LOOK.net = LOOK.netV = 0; LOOK.trail.length = 0; LOOK.tq = -1; LOOK.tby = -1; LOOK.flash = 0; LOOK.cams.length = 0; LOOK.jt = 0; }
+function arenaFlash(a, rgb) { LOOK.flash = Math.max(LOOK.flash, a); LOOK.flashC = rgb || '255,255,255'; }
+function jumbo(word, col) { LOOK.jw = word; LOOK.jc = col || '#fff'; LOOK.jt = 1.8; }
 
 // ---------------------------------------------------------------- ballers: poses
 // Every pose is worked out in metres around the feet: x forward (the way the player faces), y up.
@@ -2192,6 +2226,13 @@ function drawBall(c, x, y, r, rot, gold) {
   c.moveTo(-r, 0); c.lineTo(r, 0); c.moveTo(0, -r); c.lineTo(0, r);
   c.moveTo(-r * 0.6, -r * 0.8); c.quadraticCurveTo(-r * 0.1, 0, -r * 0.6, r * 0.8);
   c.moveTo(r * 0.6, -r * 0.8); c.quadraticCurveTo(r * 0.1, 0, r * 0.6, r * 0.8); c.stroke();
+  c.rotate(-rot);
+  // light from above: a shine that stays put while the seams spin under it, and a darker underside
+  if (r > 3) {
+    c.fillStyle = 'rgba(60,15,0,.22)'; c.beginPath(); c.arc(0, 0, r, 0.15, Math.PI - 0.15); c.ellipse(0, r * 0.15, r * 0.96, r * 0.62, 0, Math.PI - 0.15, 0.15, true); c.fill();
+    c.fillStyle = 'rgba(255,250,235,.5)'; c.beginPath(); c.ellipse(-r * 0.36, -r * 0.44, r * 0.3, r * 0.17, -0.6, 0, 6.2832); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.75)'; circ(c, -r * 0.42, -r * 0.48, r * 0.08);
+  }
   c.restore();
 }
 
@@ -2207,7 +2248,7 @@ function fx(kind, x, y, n, o) {
       case 'spark': q.vx = Math.cos(a) * sp; q.vy = Math.sin(a) * sp + 1; q.life = 0.25 + Math.random() * 0.25; q.g = 6; break;
       case 'conf': q.vx = (Math.random() - 0.5) * 6; q.vy = 2 + Math.random() * 5; q.life = 1.4 + Math.random() * 0.8; q.g = 5.5; q.col = CONF[(Math.random() * CONF.length) | 0]; q.vr = (Math.random() - 0.5) * 14; q.r = 0.045 + Math.random() * 0.04; break;
       case 'flame': q.vx = (Math.random() - 0.5) * 0.4; q.vy = 0.8 + Math.random() * 0.9; q.life = 0.3 + Math.random() * 0.25; q.r = (o.small ? 0.05 : 0.07) + Math.random() * 0.06; break;
-      case 'ring': q.life = 0.45; break;
+      case 'ring': q.life = o.small ? 0.3 : 0.45; q.col = o.col || '255,255,255'; q.r = o.small ? 0.5 : 1; break;
       case 'star': q.vx = (Math.random() - 0.5) * 0.7; q.vy = (Math.random() - 0.5) * 0.7 + 0.3; q.life = 0.45 + Math.random() * 0.4; q.r = 0.045 + Math.random() * 0.05; break;
       case 'swish': q.vx = (Math.random() - 0.5) * 1.2; q.vy = -1.6 - Math.random() * 1.4; q.life = 0.32; q.x += (Math.random() - 0.5) * 0.3; break;
     }
@@ -2235,7 +2276,7 @@ function drawFX() {
     if (q.k === 'dust') { g.fillStyle = q.col + (0.38 * (1 - u)).toFixed(3) + ')'; circ(g, x, y, q.r * s * (1 + u * 1.5)); }
     else if (q.k === 'spark') { g.strokeStyle = 'rgba(255,240,170,' + (1 - u).toFixed(3) + ')'; g.lineWidth = Math.max(1.5, 0.03 * s); ln(g, x, y, x - q.vx * 0.035 * s, y + q.vy * 0.035 * s); }
     else if (q.k === 'conf') { g.save(); g.translate(x, y); g.rotate(q.rot); g.globalAlpha = Math.min(1, (1 - u) * 3); g.fillStyle = q.col; g.fillRect(-q.r * s, -q.r * s * 0.5, q.r * s * 2, q.r * s); g.restore(); }
-    else if (q.k === 'ring') { g.strokeStyle = 'rgba(255,255,255,' + (0.85 * (1 - u)).toFixed(3) + ')'; g.lineWidth = Math.max(2, 0.07 * s * (1 - u)); g.beginPath(); g.ellipse(x, y, (0.2 + 1.5 * u) * s, (0.2 + 1.5 * u) * s * 0.5, 0, 0, 6.2832); g.stroke(); }
+    else if (q.k === 'ring') { var rr1 = (0.2 + 1.5 * u * q.r) * s; g.strokeStyle = 'rgba(' + q.col + ',' + (0.85 * (1 - u)).toFixed(3) + ')'; g.lineWidth = Math.max(2, 0.07 * s * (1 - u)); g.beginPath(); g.ellipse(x, y, rr1, rr1 * (q.r < 1 ? 1 : 0.5), 0, 0, 6.2832); g.stroke(); }
     else if (q.k === 'star') { g.fillStyle = 'rgba(255,242,168,' + (1 - u).toFixed(3) + ')'; starPath(g, x, y, q.r * s * (1 - u * 0.5)); g.fill(); }
     else if (q.k === 'swish') { g.strokeStyle = 'rgba(255,255,255,' + (0.7 * (1 - u)).toFixed(3) + ')'; g.lineWidth = Math.max(1.2, 0.025 * s); ln(g, x, y, x - q.vx * 0.06 * s, y + q.vy * 0.06 * s); }
   }
@@ -2285,10 +2326,11 @@ function rimBack(S, T) {
 }
 function netFront(S, T) {
   var r = rimGeo(S, T), s = V.s, b = S.ball, pull = b.net || 0, N = 12, j, k;
-  var depth = 0.44 * s * (1 + 0.22 * pull), sway = Math.sin(T * 16) * 0.06 * s * pull + Math.sin(T * 40) * (S.rimShake || 0) * 0.04 * s;
+  var sp = clamp(LOOK.net, -0.8, 1.3), up = Math.max(0, -sp);    // the spring: stretched (+) or snapping back up (-)
+  var depth = 0.44 * s * (1 + 0.22 * pull + 0.42 * sp), sway = Math.sin(T * 16) * 0.06 * s * pull + Math.sin(T * 40) * (S.rimShake || 0) * 0.04 * s;
   var rings = [];
   for (j = 0; j <= 3; j++) {
-    var u = j / 3, cx = r.x + sway * u * u, cy = r.y + depth * u, fr = 1 - 0.45 * u - 0.1 * pull * u, off = (j % 2) * Math.PI / N, pts = [];
+    var u = j / 3, cx = r.x + sway * u * u, cy = r.y + depth * u, fr = 1 - 0.45 * u - 0.1 * pull * u + 0.4 * up * u * u, off = (j % 2) * Math.PI / N + sp * 0.25 * u, pts = [];
     for (k = 0; k < N; k++) { var a = (k / N) * Math.PI * 2 + off; pts.push([cx + Math.cos(a) * r.rx * fr, cy + Math.sin(a) * r.ry * fr, Math.sin(a)]); }
     rings.push(pts);
   }
@@ -2335,7 +2377,90 @@ function drawPeople(T) {
     var hr2 = 0.17 * k, hyy = y - legs - bh - hr2 * 0.85;
     g.fillStyle = q.skin; circ(g, x, hyy, hr2);
     g.fillStyle = q.cap ? q.shirt : q.hair; g.beginPath(); g.arc(x, hyy, hr2 * 1.05, Math.PI, Math.PI * 2); g.fill();
+    q.hx = x; q.hy = hyy; q.hk = k;
   }
+  // phones going off in the crowd after a big play
+  if (LOOK.cams.length) {
+    g.globalCompositeOperation = 'lighter';
+    for (i = 0; i < LOOK.cams.length; i++) {
+      var cm = LOOK.cams[i], pq = P[cm.k]; if (!pq || pq.hx == null) continue;
+      var a = 1 - cm.t / 0.22, cx = pq.hx + pq.hk * 0.25, cy = pq.hy - pq.hk * 0.1, rad = Math.max(6, pq.hk * 0.55) * (0.6 + 0.4 * a);
+      var cg = g.createRadialGradient(cx, cy, 0, cx, cy, rad); cg.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')'); cg.addColorStop(0.25, 'rgba(220,235,255,' + (0.5 * a).toFixed(3) + ')'); cg.addColorStop(1, 'rgba(200,220,255,0)');
+      g.fillStyle = cg; g.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
+}
+// ---- the trail behind a shot: white, green after a perfect release, flames when the shooter is on fire
+function onFireBall(S) { var b = S.ball; return b.hot || (b.mode === 'hold' && LOOK.fire[b.hold]) || ((b.mode === 'shot' || b.mode === 'dead') && b.by >= 0 && LOOK.fire[b.by]); }
+function drawTrail(S) {
+  var t = LOOK.trail, n = t.length / 2; if (n < 3) return;
+  var fire = onFireBall(S), col = fire ? '255,150,50' : LOOK.tq === 2 ? '110,240,160' : S.gold || moneyBall() ? '255,214,74' : '255,246,232';
+  g.save(); g.lineCap = 'round'; if (fire || LOOK.tq === 2) g.globalCompositeOperation = 'lighter';
+  for (var k = 1; k < n; k++) {
+    var u = k / n;
+    g.strokeStyle = 'rgba(' + col + ',' + (0.5 * u * u).toFixed(3) + ')'; g.lineWidth = Math.max(1, BR * V.s * 2 * u * (fire ? 1.15 : 0.75));
+    ln(g, X(t[2 * k - 2]), Y(t[2 * k - 1]), X(t[2 * k]), Y(t[2 * k + 1]));
+  }
+  g.restore();
+}
+// ---- players and the ball mirrored in a shiny floor (Gym strongly, Rooftop a little), faded with distance
+var RF = { c: null, b: null };
+function drawReflections(S, T) {
+  var gls = BG.T && BG.T.gloss; if (!gls || V.low || V.fxLow) return;
+  // drawn at half resolution (a soft reflection, and a quarter of the pixels), only around the players and the ball
+  var s = V.s, k = 0.55, fy = Y(0), hgt = Math.max(4, 7.5 * K * s), rs = V.dpr * 0.5, b = S.ball, gold = S.gold || moneyBall();
+  var lo = b.x, hi = b.x;
+  for (var i = 0; i < 2; i++) if (!S.P[i].off) { lo = Math.min(lo, S.P[i].x); hi = Math.max(hi, S.P[i].x); }
+  var xa = Math.max(0, Math.floor(X(lo - 1.3))), xb = Math.min(V.W, X(C.base), Math.ceil(X(hi + 1.3)));
+  if (xb - xa < 2) return;
+  var W = Math.ceil(V.W * rs), H = Math.ceil(hgt * rs), w = Math.ceil((xb - xa) * rs);
+  if (!RF.c || RF.c.width !== W || RF.c.height !== H) { RF.c = mkCanvas(W, H); RF.b = RF.c.getContext('2d'); }
+  var c = RF.b;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, w + 1, H);
+  c.setTransform(rs, 0, 0, -rs * k, -xa * rs, rs * k * fy);
+  var ballR = function () { drawBall(c, X(b.x), Y(b.y), BR * s, b.rot, gold); };
+  for (i = 0; i < 2; i++) { var p = S.P[i]; if (p.off) continue; drawPlayer(c, p, i, S, T, X(p.x), Y(p.y), s, b.mode === 'hold' && b.hold === i ? ballR : null); }
+  if (b.mode !== 'hold') ballR();
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-in';
+  var fg = c.createLinearGradient(0, 0, 0, H); fg.addColorStop(0, 'rgba(0,0,0,' + gls + ')'); fg.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = fg; c.fillRect(0, 0, w, H); c.globalCompositeOperation = 'source-over';
+  g.drawImage(RF.c, 0, 0, w, H, xa, fy, w / rs, hgt);
+}
+// ---- the screen hung over the Gym court: the score, and the word for every big play
+function drawJumbo(S, T) {
+  if (!BG.T || !BG.T.wood) return;
+  var s = V.s, x0 = X(7.45), x1 = X(9.05), y0 = Y(6.3), y1 = Y(4.95), w = x1 - x0, h = y1 - y0;
+  if (x1 < 0 || x0 > V.W || y1 < 0) return;
+  g.strokeStyle = '#3b4266'; g.lineWidth = Math.max(1.5, 0.03 * s);
+  ln(g, x0 + w * 0.2, y0, x0 + w * 0.2, y0 - 6 * s); ln(g, x1 - w * 0.2, y0, x1 - w * 0.2, y0 - 6 * s);
+  var sg = g.createRadialGradient((x0 + x1) / 2, y1, 0, (x0 + x1) / 2, y1, w);
+  sg.addColorStop(0, 'rgba(120,170,255,.16)'); sg.addColorStop(1, 'rgba(120,170,255,0)'); g.fillStyle = sg; g.fillRect(x0 - w * 0.5, y0, w * 2, h + w);
+  g.fillStyle = '#1a1f38'; rr(g, x0, y0, w, h, 0.08 * s); g.fill(); g.strokeStyle = OL; g.lineWidth = Math.max(1.5, 0.025 * s); g.stroke();
+  var ix = x0 + 0.08 * s, iy = y0 + 0.08 * s, iw = w - 0.16 * s, ih = h - 0.22 * s;
+  g.fillStyle = '#060912'; g.fillRect(ix, iy, iw, ih);
+  g.fillStyle = '#ff3b30'; g.fillRect(x0 + 0.1 * s, y1 - 0.1 * s, w * 0.25, Math.max(1, 0.035 * s)); g.fillStyle = '#35c2ff'; g.fillRect(x1 - 0.1 * s - w * 0.25, y1 - 0.1 * s, w * 0.25, Math.max(1, 0.035 * s));
+  g.save(); g.beginPath(); g.rect(ix, iy, iw, ih); g.clip();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; var cx = ix + iw / 2, cy = iy + ih / 2, F = '"Lilita One",sans-serif';
+  if (LOOK.jt > 0 && LOOK.jw) {
+    var on = LOOK.jt > 1.4 ? ((LOOK.jt * 10) | 0) % 2 === 0 : true, fs = Math.min(ih * 0.5, iw / Math.max(4, LOOK.jw.length) * 1.5);
+    if (on) { g.font = Math.round(fs) + 'px ' + F; g.fillStyle = LOOK.jc; g.fillText(LOOK.jw, cx, cy); }
+  } else if (S && !G.demo && G.cfg && G.cfg.mode !== 'prac') {
+    var c = Math.max(0, S.clock), sec = Math.ceil(c);
+    g.font = Math.round(ih * 0.2) + 'px ' + F; g.fillStyle = '#ffd24a'; g.fillText(S.sudden ? 'OT' : Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2), cx, iy + ih * 0.17);
+    g.font = Math.round(ih * 0.4) + 'px ' + F;
+    g.fillStyle = SEAT[0]; g.fillText(String(S.score[0]), ix + iw * 0.27, iy + ih * 0.53);
+    g.fillStyle = G.cfg.mode === 'bot' ? LVC[G.cfg.lvl] : SEAT[1]; g.fillText(String(S.score[1]), ix + iw * 0.73, iy + ih * 0.53);
+    g.fillStyle = 'rgba(255,246,232,.35)'; g.fillText('-', cx, iy + ih * 0.5);
+    g.font = '900 ' + Math.round(ih * 0.13) + 'px Nunito,sans-serif'; g.fillStyle = 'rgba(255,246,232,.6)'; g.fillText(S.P[0].ch.n.toUpperCase() + '  ·  ' + S.P[1].ch.n.toUpperCase(), cx, iy + ih * 0.86);
+  } else {
+    var so = G.so && G.so.on && !G.demo, txt = so ? String(G.so.pts) : S && S.prac && !G.demo ? String(G.pr.streak) : 'RIMSHOT';
+    g.font = Math.round(Math.min(ih * 0.5, iw / 5)) + 'px ' + F; g.fillStyle = '#ff7a1a'; g.fillText(txt, cx, cy - (so || S && S.prac && !G.demo ? ih * 0.08 : 0));
+    if (so || (S && S.prac && !G.demo)) { g.font = '900 ' + Math.round(ih * 0.15) + 'px Nunito,sans-serif'; g.fillStyle = 'rgba(255,246,232,.6)'; g.fillText(TX(so ? 'SCORE' : 'STREAK'), cx, iy + ih * 0.84); }
+  }
+  // scan lines and a sheen over the glass
+  g.fillStyle = 'rgba(255,255,255,.04)'; for (var yy = iy; yy < iy + ih; yy += 3) g.fillRect(ix, yy, iw, 1);
+  g.restore();
 }
 function shadow(x, y, w) {
   var a = clamp(1 - y / 2.6, 0.25, 1);
@@ -2396,14 +2521,16 @@ function drawScene(T, dt) {
     g.strokeStyle = SEAT[holder.i]; g.globalAlpha = pulse; g.lineWidth = Math.max(3, 0.09 * s);
     g.beginPath(); g.ellipse(X(C.rimX), Y(0), R3 * s, R3 * K * s, 0, Math.PI - 0.5, Math.PI + 0.5); g.stroke(); g.globalAlpha = 1;
   }
+  drawReflections(S, T);
   for (i = 0; i < 2; i++) if (!S.P[i].off) shadow(S.P[i].x, S.P[i].y, 0.34);
   if (b.mode !== 'dead' || b.y < C.rimY + 1) shadow(b.x, b.y, 0.15);
   rimBack(S, T);
-  var hot = (b.mode === 'hold' && S.P[b.hold].hot > 0) || (b.mode === 'shot' && b.hot);
+  var hot = (b.mode === 'hold' && S.P[b.hold].hot > 0) || (b.mode === 'shot' && b.hot) || onFireBall(S), gold = S.gold || moneyBall();
   var drawB = function () {
-    if (hot || S.gold) { var gl = g.createRadialGradient(X(b.x), Y(b.y), 0, X(b.x), Y(b.y), 0.45 * s); gl.addColorStop(0, hot ? 'rgba(255,140,40,.55)' : 'rgba(255,214,74,.45)'); gl.addColorStop(1, 'rgba(255,140,40,0)'); g.fillStyle = gl; g.fillRect(X(b.x) - 0.45 * s, Y(b.y) - 0.45 * s, 0.9 * s, 0.9 * s); }
-    drawBall(g, X(b.x), Y(b.y), BR * s, b.rot, S.gold);
+    if (hot || gold) { var gl = g.createRadialGradient(X(b.x), Y(b.y), 0, X(b.x), Y(b.y), 0.45 * s); gl.addColorStop(0, hot ? 'rgba(255,140,40,.55)' : 'rgba(255,214,74,.45)'); gl.addColorStop(1, 'rgba(255,140,40,0)'); g.fillStyle = gl; g.fillRect(X(b.x) - 0.45 * s, Y(b.y) - 0.45 * s, 0.9 * s, 0.9 * s); }
+    drawBall(g, X(b.x), Y(b.y), BR * s, b.rot, gold);
   };
+  drawTrail(S);
   var inHoop = b.mode !== 'hold' && Math.abs(b.x - C.rimX) < 0.5 && b.y > C.rimY - 0.75 && b.y < C.rimY + 0.4;
   if (inHoop) drawB();
   netFront(S, T);
@@ -2436,9 +2563,12 @@ function render(dt) {
   if (BG.court !== court) buildBg();
   g.fillStyle = BG.T.bg; g.fillRect(0, 0, V.W, V.H);
   g.drawImage(BG.c, (BG.x0 - V.x0) * V.s + V.ox, V.oy, BG.w, V.H);
+  drawJumbo(S, T);
   drawPeople(T);
   if (S) drawScene(T, dt);
+  if (LOOK.flash > 0.01) { g.fillStyle = 'rgba(' + LOOK.flashC + ',' + (LOOK.flash * 0.3).toFixed(3) + ')'; g.fillRect(0, 0, V.W, V.H); }
   g.drawImage(BG.vig, 0, 0, V.W, V.H);
+  if (S && !G.demo && (LOOK.fire[0] || LOOK.fire[1])) { g.globalAlpha = 0.4 + 0.15 * Math.sin(T * 6); g.drawImage(BG.fire, 0, 0, V.W, V.H); g.globalAlpha = 1; }
 }
 
 // ---------------------------------------------------------------- the score bug
@@ -2448,7 +2578,8 @@ function setW(id, v) { if (HC['w' + id] !== v) { HC['w' + id] = v; $(id).style.w
 function setC(id, cls, on) { var k = id + '.' + cls; on = !!on; if (HC[k] !== on) { HC[k] = on; $(id).classList.toggle(cls, on); } }
 function hud() {
   var S = G.S; if (!S || G.demo) return;
-  if (S.prac) { setT('pMade', S.P[0].fgm + '/' + S.P[0].fga); setT('pStreak', G.pr.streak); setT('pBest', save.best); }
+  if (S.prac && G.so) { setT('soT', Math.ceil(G.so.t)); setC('soT', 'low', G.so.t <= 10); setT('soS', G.so.pts); setT('soB', save.sbest); setC('soS', 'mb', G.so.mb); }
+  else if (S.prac) { setT('pMade', S.P[0].fgm + '/' + S.P[0].fga); setT('pStreak', G.pr.streak); setT('pBest', save.best); }
   else {
     setT('scA', S.score[0]); setT('scB', S.score[1]);
     var c = Math.max(0, S.clock), txt;
@@ -2458,7 +2589,7 @@ function hud() {
     setT('clock', txt); setC('clock', 'low', !S.sudden && c < 10 && c > 0);
     var sub = S.sudden ? TX('Sudden death') : S.gold ? TX('Gold ball ×2') : G.cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[G.cfg.lvl]) }) : G.cfg.mode === 'online' ? TX('Online') : TX('2 Players');
     setT('sub', sub); setC('sub', 'gold', S.gold && !S.sudden); setC('sub', 'sd', S.sudden);
-    for (var i = 0; i < 2; i++) { var p = S.P[i]; setW(i ? 'htB' : 'htA', Math.round(p.heat * 100) + '%'); setC(i ? 'tmB' : 'tmA', 'hot', p.heat >= 1 || p.hot > 0); }
+    for (var i = 0; i < 2; i++) { var p = S.P[i]; setW(i ? 'htB' : 'htA', Math.round(p.heat * 100) + '%'); setC(i ? 'tmB' : 'tmA', 'hot', p.heat >= 1 || p.hot > 0 || LOOK.fire[i]); }
     var tick = Math.ceil(c);
     if (S.phase === 'live' && !S.sudden && c > 0 && tick <= 5 && tick !== G.lastTick) { G.lastTick = tick; sfx('tick'); }
   }
@@ -2502,7 +2633,7 @@ function onEvents(evs) {
       case 'cross': sfx('squeak'); fx('dust', P.x, 0.06, 5); break;
       case 'release': onRelease(e, P); break;
       case 'made': onMade(e, P, col); break;
-      case 'noclear': pop(TX('NO BASKET'), C.rimX - 0.9, C.rimY + 0.9, '#ff8f7a', 0.9, 1.5, TX('Take it back first')); sfx('meh'); break;
+      case 'noclear': fireOut(e.i); pop(TX('NO BASKET'), C.rimX - 0.9, C.rimY + 0.9, '#ff8f7a', 0.9, 1.5, TX('Take it back first')); sfx('meh'); break;
       case 'slam': shake(0.55); fx('ring', C.rimX, C.rimY, 1); fx('spark', C.rimX, C.rimY, 10); sfx('slam'); if (G.cfg && G.cfg.mode === 'bot' && e.i === 0) stat('add', 'dunks', 1); break;
       case 'block': shake(0.4); pop(e.dunk ? TX('DENIED!') : TX('BLOCKED!'), e.x, e.y + 0.6, col, 1.15, 1.2); fx('ring', e.x, e.y, 1); fx('spark', e.x, e.y, 8); sfx('block'); hype(0.7); break;
       case 'steal': pop(e.lock ? TX('LOCKDOWN!') : TX('STOLEN!'), e.x, 2.5, col, 1, 1.1); sfx('steal'); fx('spark', e.x, 0.8, 6); hype(0.5); break;
@@ -2522,30 +2653,101 @@ function onEvents(evs) {
 }
 function onRelease(e, P) {
   var S = G.S;
+  LOOK.trail.length = 0; LOOK.tq = e.layup ? -1 : e.q;
   if (e.layup) return;
   var apex = apexOf(P);
   AN[e.i].meter = { u: 1 + e.e / apex, q: e.q, t: 0, gw: AN[e.i].gwF || P.gw / apex };
   if (!P.bot && !G.demo) {
     var lab = e.q === 2 ? TX('PERFECT') : e.q === 1 ? TX('GOOD') : e.e < 0 ? TX('EARLY') : TX('LATE');
     pop(lab, P.x - P.face * 0.1, P.y + P.h + 0.85, e.q === 2 ? '#6ef0a0' : e.q === 1 ? '#ffd24a' : '#ff8f7a', 0.6, 0.8);
-    if (e.q === 2) { sfx('ding'); fx('star', S.ball.x, S.ball.y, 6); }
+    if (e.q === 2) { sfx('ding'); fx('star', S.ball.x, S.ball.y, 6); fx('ring', S.ball.x, S.ball.y, 1, { col: '110,240,160', small: 1 }); }
   }
   if (S.prac) { if (G.pr.open) G.pr.streak = 0; G.pr.open = true; }
+  if (G.so && G.so.on && !G.demo) { G.so.cur = { money: G.so.mb, live: G.so.t > 0 }; if (G.so.t > 0) G.so.att++; }
+}
+// ---------------------------------------------------------------- Shootout (a Practice option): 60 seconds of jump shots,
+// 2 inside the arc, 3 behind it, every 5th ball a money ball worth double. Kept here, not in the core: the core runs
+// ordinary practice and this only keeps the score (best in save.sbest).
+var SO_LEN = 60;
+function moneyBall() { return !!(G.so && G.so.on && !G.demo && G.so.mb); }
+function shootoutMade(e) {
+  var so = G.so, cur = so.cur || { money: false, live: so.t > 0 }; so.cur = null;
+  if (e.kind === 'layup' || e.kind === 'dunk') { pop(TX('JUMP SHOTS ONLY'), C.rimX - 1.6, C.rimY + 1.2, '#9fe0ff', 0.6, 1.2); return 0; }
+  if (!cur.live) { pop(TX('TOO LATE'), C.rimX - 1.4, C.rimY + 1.2, '#ff8f7a', 0.7, 1.2); return 0; }
+  var pts = (e.three ? 3 : 2) * (cur.money ? 2 : 1);
+  so.pts += pts; so.made++; if (e.three) so.threes++;
+  if (cur.money) { so.mbm++; sfx('money'); fx('conf', C.rimX - 0.4, C.rimY + 0.3, 30); }
+  return pts;
+}
+function shootoutTick(dt) {
+  var so = G.so, S = G.S, b = S.ball, P = S.P[0];
+  if (!so || !so.on || so.done || G.mode !== 'play') return;
+  // the money ball is the one in your hands (or coming back to you) when four shots have gone up since the last one
+  if (b.mode === 'hold' || b.mode === 'pass') {
+    var mb = so.att % 5 === 4 && so.t > 0;
+    if (mb && !so.mb && b.mode === 'hold') { sfx('money'); pop(TX('MONEY BALL'), P.x, P.y + P.h + 0.8, '#ffd24a', 0.75, 1.2); }
+    so.mb = mb;
+  }
+  if (so.t > 0) {
+    so.t -= dt; var tk = Math.ceil(so.t);
+    if (tk <= 5 && tk > 0 && tk !== so.tick) { so.tick = tk; sfx('tick'); }
+    if (so.t <= 0) { so.t = 0; sfx('buzzer'); banner('<div class="t" style="color:#ff8f7a">' + esc(TX('TIME!')) + '</div>'); }
+  } else {
+    // a shot already up when the buzzer goes still counts: wait for it to come down
+    if (!(b.mode === 'shot' && !b.made && !b.floor)) so.end += dt;
+    if (so.end > 0.9) shootoutOver();
+  }
+}
+function shootoutOver() {
+  var so = G.so, P = G.S.P[0], nb = so.pts > save.sbest && so.pts > 0;
+  so.done = true;
+  if (nb) { save.sbest = so.pts; store(); }
+  G.mode = 'over'; bodyMode(false, false); touchOff();
+  $('over').classList.add('so');
+  var t = $('winT'); t.textContent = nb ? TX('New best!') : TX('Shootout'); t.style.color = nb ? 'var(--gold)' : 'var(--good)';
+  $('fA').textContent = TX('{n} points', { n: so.pts }); $('fA').style.color = 'var(--ink)';
+  var note = $('overNote'); note.textContent = TX('Best Shootout: {n} points', { n: save.sbest }); note.hidden = false;
+  var rows = [['Made', so.made + '/' + so.att], ['Threes', so.threes], ['Money balls', so.mbm], ['Green releases', P.perf]];
+  var tb = $('boxT'); tb.textContent = '';
+  rows.forEach(function (row) { var tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'); a.textContent = TX(row[0]); b.textContent = row[1]; tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr); });
+  $('againBtn').textContent = TX('Go again');
+  showOnly('over');
+  sfx(nb ? 'win' : 'heat'); if (nb) { hype(1); fx('conf', P.x, 2.6, 50); }
 }
 function onMade(e, P, col) {
-  var S = G.S, big = e.kind === 'dunk' || e.three || e.buzzer || e.gold;
+  var S = G.S, big = e.kind === 'dunk' || e.three || e.buzzer || e.gold, so = !!(G.so && G.so.on && !G.demo);
   var word = e.buzzer ? TX('BUZZER BEATER!') : e.sudden && !S.prac ? TX('GAME!') : e.kind === 'dunk' ? TX('SLAM!') : e.kind === 'swish' ? TX('SWISH!') : e.kind === 'bank' ? TX('BANK!') : e.kind === 'goaltend' ? TX('GOALTEND') : '';
-  pop('+' + e.pts, C.rimX - 0.35, C.rimY + 0.6, e.gold ? '#ffd24a' : col, 1.25, 1.25, word);
-  if (e.streak >= 3 && !S.prac) pop(TX('{n} IN A ROW', { n: e.streak }), C.rimX - 1.9, C.rimY + 1.7, '#ffb347', 0.7, 1.5);
-  sfx('swish'); sfx('cheer', big);
+  var pts = so ? shootoutMade(e) : e.pts;
+  if (!so || pts > 0) pop('+' + pts, C.rimX - 0.35, C.rimY + 0.6, e.gold || (so && pts >= 4 && !e.three) || pts === 6 ? '#ffd24a' : col, 1.25, 1.25, word);
+  if (e.streak > 3 && !S.prac) pop(TX('{n} IN A ROW', { n: e.streak }), C.rimX - 1.9, C.rimY + 1.7, '#ffb347', 0.7, 1.5);
+  // the net: a clean swish snaps it hard, off the rim or the glass it only brushes it
+  sfx(e.kind === 'swish' ? 'pure' : e.kind === 'dunk' ? 'swish' : 'brush'); sfx('cheer', big);
+  LOOK.netV += e.kind === 'swish' ? 9 : e.kind === 'dunk' ? 7 : 5;
   hype(big ? 1 : 0.6);
-  fx('swish', C.rimX, C.rimY - 0.3, 6);
+  fx('swish', C.rimX, C.rimY - 0.3, e.kind === 'swish' ? 10 : 6);
   if (big) fx('conf', C.rimX - 0.4, C.rimY + 0.3, e.gold || e.buzzer ? 60 : 26);
+  if (e.three || e.gold || e.buzzer) { shake(e.buzzer || e.gold ? 0.35 : 0.2); arenaFlash(e.buzzer ? 0.5 : 0.28); }
   if (!S.prac) flash(e.i);
   if (S.prac && (e.kind === 'swish' || e.kind === 'rim' || e.kind === 'bank')) {
     G.pr.open = false; G.pr.streak++;
-    if (G.pr.streak > save.best) { save.best = G.pr.streak; store(); stat('max', 'streak', save.best); if (G.pr.streak >= 3) toast(TX('New best streak: {n}', { n: save.best }), 1400); }
+    if (G.pr.streak > save.best) { save.best = G.pr.streak; store(); stat('max', 'streak', save.best); if (G.pr.streak >= 3 && !so) toast(TX('New best streak: {n}', { n: save.best }), 1400); }
   }
+  // on fire: three baskets in a row (in practice, three jump shots in a row); a look and a sound only, the rules don't change
+  var run = S.prac ? G.pr.streak : (e.streak || 0), i = e.i;
+  if (!S.prac && LOOK.fire[1 - i]) fireOut(1 - i);
+  if (LOOK.fire[i]) { fx('flame', C.rimX, C.rimY - 0.1, 22); fx('spark', C.rimX, C.rimY, 10); }
+  if (run === 2 && !LOOK.fire[i]) { pop(TX('HEATING UP'), C.rimX - 1.9, C.rimY + 1.7, '#ffb347', 0.7, 1.3); sfx('warm'); }
+  else if (run >= 3 && !LOOK.fire[i]) {
+    LOOK.fire[i] = 1; sfx('fire'); arenaFlash(0.4, '255,150,60'); shake(0.25); hype(1);
+    fx('flame', C.rimX, C.rimY - 0.1, 30);
+    if (!G.demo) banner('<div class="t" style="color:#ff8a3a">' + esc(TX('ON FIRE')) + '</div><div class="s">' + esc(TX('{p}: three in a row', { p: P ? P.ch.n : '' })) + '</div>');
+  }
+  jumbo(LOOK.fire[i] ? TX('ON FIRE') : word || (e.three ? TX('FROM DEEP!') : TX('BUCKET!')), LOOK.fire[i] ? '#ff8a3a' : e.gold ? '#ffd24a' : col);
+}
+function fireOut(i) {
+  if (!LOOK.fire[i]) return;
+  LOOK.fire[i] = 0;
+  var P = G.S && G.S.P[i]; if (P && !P.off) { fx('dust', P.x, P.y + P.h * 0.8, 8, { col: 'rgba(120,120,130,' }); pop(TX('COOLED OFF'), P.x, P.y + P.h + 0.75, '#9fe0ff', 0.6, 1); }
 }
 function onFinal(e) {
   var S = G.S, cfg = G.cfg; G.overT = 0;
@@ -2571,12 +2773,24 @@ function animUpdate(dt) {
     an.wasGr = p.gr;
     if (an.meter) an.meter.t += dt;
     if (p.heat >= 1 && Math.random() < dt * 26) fx('flame', p.x + (Math.random() - 0.5) * 0.4, p.y + 0.15 + Math.random() * p.h * 0.9, 1);
+    if (LOOK.fire[i] && Math.random() < dt * (V.low ? 14 : 30)) fx('flame', p.x + (Math.random() - 0.5) * 0.3, p.y + 0.05 + Math.random() * 0.25, 1, { small: 1 });   // burning sneakers
   }
-  var hot = (b.mode === 'hold' && S.P[b.hold].hot > 0) || (b.mode === 'shot' && b.hot);
+  if (S.prac && LOOK.fire[0] && G.pr.streak < 3) fireOut(0);
+  // the ball's trail while a shot is up (and as it drops through), coloured by the release
+  if (b.mode === 'shot' || (b.mode === 'dead' && b.made && b.y > C.rimY - 0.7)) { LOOK.trail.push(b.x, b.y); if (LOOK.trail.length > 28) LOOK.trail.splice(0, 2); }
+  else if (LOOK.trail.length) LOOK.trail.splice(0, 4);
+  // the net springs back after a make (stretched down, then it snaps back up)
+  LOOK.netV += (-90 * LOOK.net - 7 * LOOK.netV) * dt; LOOK.net += LOOK.netV * dt;
+  if (Math.abs(LOOK.net) < 0.002 && Math.abs(LOOK.netV) < 0.02) LOOK.net = LOOK.netV = 0;
+  LOOK.flash = Math.max(0, LOOK.flash - dt * 1.6); LOOK.jt = Math.max(0, LOOK.jt - dt);
+  for (i = LOOK.cams.length - 1; i >= 0; i--) if ((LOOK.cams[i].t += dt) > 0.22) LOOK.cams.splice(i, 1);
+  if (G.hype > 0.55 && BG.people.length && LOOK.cams.length < 6 && Math.random() < dt * 16 * G.hype) LOOK.cams.push({ k: (Math.random() * BG.people.length) | 0, t: 0 });
+  var hot = (b.mode === 'hold' && S.P[b.hold].hot > 0) || (b.mode === 'shot' && b.hot) || (b.mode !== 'pass' && onFireBall(S));
   if (hot && Math.random() < dt * 60) fx('flame', b.x, b.y, 1, { small: 1 });
   if (S.gold && b.mode !== 'dead' && Math.random() < dt * 12) fx('star', b.x + (Math.random() - 0.5) * 0.3, b.y + (Math.random() - 0.5) * 0.3, 1);
   if (S.prac && G.pr.open && b.floor && !b.made) { G.pr.open = false; G.pr.streak = 0; }
   G.hype = Math.max(0, G.hype - dt * 0.45);
+  if (G.so && !G.demo) shootoutTick(dt);
   stepFX(dt);
 }
 
@@ -2713,7 +2927,7 @@ function newDemo() {
   G.S = R.newMatch({ chars: [CH[a], CH[b]], len: 900, gold: false, clear: true, bots: ['hard', 'normal'], seed: (Math.random() * 4294967296) >>> 0 });
   resetScene();
 }
-function resetScene() { AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; G.acc = 0; G.overT = 0; G.hype = 0; V.shake = 0; HC = {}; clearEdges(); }
+function resetScene() { lookReset(); G.so = null; AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; G.acc = 0; G.overT = 0; G.hype = 0; V.shake = 0; HC = {}; clearEdges(); }
 function away(ch) {
   var a = {}; for (var k in ch) a[k] = ch[k];
   a.jersey = '#f3f0e8'; a.trim = ch.jersey; a.shorts = '#f3f0e8'; return a;
@@ -2723,16 +2937,21 @@ function startMatch(cfg) {
   G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store();
   var c0 = CH[cfg.c[0]], c1 = CH[cfg.c[1]];
   if (cfg.c[0] === cfg.c[1]) c1 = away(c1);
-  G.S = R.newMatch({ chars: [c0, c1], len: cfg.mode === 'prac' ? 0 : cfg.len, gold: cfg.gold, clear: cfg.clear, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
+  G.S = R.newMatch({ chars: [c0, c1], len: cfg.mode === 'prac' ? 0 : cfg.len, gold: cfg.gold && !cfg.shoot, clear: cfg.clear, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
   resetScene(); G.pr = { streak: 0, open: false }; G.lastTick = -1; G.res = null;
+  G.so = cfg.shoot ? { on: true, t: SO_LEN, pts: 0, att: 0, made: 0, threes: 0, mbm: 0, mb: false, cur: null, end: 0, done: false, tick: -1 } : null;
   G.mode = 'play'; showOnly(null); bodyMode(false, cfg.mode !== '2p');
-  $('hud').hidden = cfg.mode === 'prac'; $('prac').hidden = cfg.mode !== 'prac';
+  $('hud').hidden = cfg.mode === 'prac'; $('prac').hidden = cfg.mode !== 'prac' || !!cfg.shoot; $('sout').hidden = !cfg.shoot;
   setT('nmA', c0.n); setT('nmB', c1.n);
   G.intro = cfg.mode === 'prac' ? 0.2 : 1.7;
   if (cfg.mode !== 'prac') {
     var c1c = cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[1];
     var sub = cfg.mode === 'bot' ? TX('{s} seconds · Bot: {l}', { s: cfg.len, l: TX(LVN[cfg.lvl]) }) : TX('{s} seconds · first to the buzzer', { s: cfg.len });
     banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + c1c + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(sub) + '</div>');
+    sfx('pass');
+  } else if (cfg.shoot) {
+    G.intro = 1.9;
+    banner('<div class="t" style="color:var(--good)">' + esc(TX('SHOOTOUT')) + '</div><div class="s">' + esc(TX('{s} seconds · jump shots only · every 5th ball is a money ball', { s: SO_LEN })) + '</div>');
     sfx('pass');
   } else if (isTouch()) toast(TX('Hold SHOOT, let go at the top of the jump'), 2600);
   else toast(TX('Hold {k}, let go at the top of the jump', { k: KB.short('p1shoot') }), 2600);
@@ -2764,6 +2983,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden 
 
 function showOver() {
   var S = G.S, cfg = G.cfg, w = S.winner, P = S.P;
+  $('over').classList.remove('so'); $('againBtn').textContent = TX('Rematch');
   G.mode = 'over'; bodyMode(false, false); touchOff();
   var t = $('winT');
   if (cfg.mode === 'bot') { t.textContent = w === 0 ? TX('You win!') : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : LVC[cfg.lvl]; }
@@ -2802,13 +3022,14 @@ function segInit(id, get, set) {
 function segDraw(id, v) { $(id).querySelectorAll('button').forEach(function (bt) { bt.classList.toggle('on', bt.dataset.v === String(v)); }); }
 segInit('lvlSeg', function () { return save.lvl; }, function (v) { save.lvl = v; store(); refreshMenu(); });
 segInit('lenSeg', function () { return save.len; }, function (v) { save.len = +v; store(); });
+segInit('pmSeg', function () { return save.pm; }, function (v) { save.pm = +v ? 1 : 0; store(); refreshMenu(); });
 segInit('courtSeg', function () { return save.court; }, function (v) { save.court = +v; store(); BG.court = -1; });
 function swInit(id, k) { var el = $(id); el.checked = !!save[k]; el.addEventListener('change', function () { save[k] = el.checked ? 1 : 0; store(); audio(); }); }
 swInit('goldSw', 'gold'); swInit('clearSw', 'clear'); swInit('musicSw', 'music');
 function refreshMenu() {
   var r = save.rec[save.lvl];
   $('botRec').textContent = r[0] + r[1] ? TX('Record vs {l}: {w}–{o}', { l: TX(LVN[save.lvl]), w: r[0], o: r[1] }) : TX('No games against {l} yet', { l: TX(LVN[save.lvl]) });
-  $('prRec').textContent = save.best ? TX('Best streak: {n} in a row', { n: save.best }) : '';
+  $('prRec').textContent = save.pm ? (save.sbest ? TX('Best Shootout: {n} points', { n: save.sbest }) : TX('60 seconds, jump shots only')) : save.best ? TX('Best streak: {n} in a row', { n: save.best }) : '';
 }
 $('botGo').addEventListener('click', function () { openSel('bot'); });
 $('botPlay').addEventListener('click', function () { openSel('bot'); });
@@ -2913,7 +3134,7 @@ function selGo() {
   if (SEL.mode === 'bot' && c[1] < 0) c[1] = (c[0] + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
   if (SEL.mode === 'prac') c[1] = (c[0] + 1) % CH.length;
   save.c1 = c[0]; if (SEL.mode === '2p') save.c2 = c[1]; store();
-  startMatch({ mode: SEL.mode, lvl: save.lvl, len: save.len, court: save.court, gold: !!save.gold, clear: !!save.clear, c: c });
+  startMatch({ mode: SEL.mode, lvl: save.lvl, len: save.len, court: save.court, gold: !!save.gold, clear: !!save.clear, c: c, shoot: SEL.mode === 'prac' && save.pm === 1 });
 }
 $('slot1').addEventListener('click', function () { SEL.act = 0; SEL.ready[0] = false; selDraw(); });
 $('slot2').addEventListener('click', function () { SEL.act = 1; SEL.ready[1] = false; selDraw(); });
@@ -3147,7 +3368,7 @@ function netBegin(m, me) {
   NET.snaps = []; NET.lagV = NetSmooth.lag(); NET.evQ = []; NET.evSeq = 0; NET.myIn = []; NET.mySeq = 0; NET.lastBits = -1; NET.lm = null;
   resetScene(); G.pr = { streak: 0, open: false }; G.lastTick = -1; G.res = null;
   G.mode = 'play'; showOnly(null); bodyMode(false, true);
-  $('hud').hidden = false; $('prac').hidden = true; $('pRestart').hidden = true;
+  $('hud').hidden = false; $('prac').hidden = true; $('sout').hidden = true; $('pRestart').hidden = true;
   setT('nmA', c0.n); setT('nmB', c1.n);
   G.intro = 1.7;
   banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + SEAT[1] + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(TX('Online: {a} vs {b}', { a: names[0], b: names[1] })) + '</div>');
@@ -3281,10 +3502,14 @@ function frame(now) {
   musicTick();
   render(run ? dt * rate : (G.mode === 'pause' ? 0 : dt));
   hud();
-  // slow machine: drop to 1x pixels once
-  if (!V.low && V.dpr > 1 && run) {
+  // slow machine: drop to 1x pixels once; still slow (or already at 1x), drop the floor reflections too
+  if (run && !(V.low && V.fxLow)) {
     slowT += dt; slowN++;
-    if (slowT > 4) { if (slowT / slowN > 0.026) { V.low = true; layout(); } slowT = 0; slowN = 0; }
+    if (slowT > 4) {
+      var av = slowT / slowN;
+      if (!V.low && V.dpr > 1 && av > 0.026) { V.low = true; layout(); } else if (av > 0.022) V.fxLow = true;
+      slowT = 0; slowN = 0;
+    }
   }
 }
 var rz = 0;
