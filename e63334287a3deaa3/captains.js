@@ -72,7 +72,9 @@
     'WqBfkaHnXRRbeaY6kXj8AKkUjtN2': ['bb-goal-herman']   // Shaw McGrath: Boostball's Herman goal explosion
   };
   // Gifts the captains (the same captains as above) may wear too, in their own Kit, labelled as made for their owner.
-  var CAPTAIN_GIFTS = ['bb-goal-carbon-star', 'bb-goal-cloudburst', 'bb-goal-event-horizon', 'bb-goal-herman'];
+  // Sandworm and Doomfire are made for the captains themselves (the site's two owners), so they have no entry in GIFTS.
+  var CAPTAIN_GIFTS = ['bb-goal-carbon-star', 'bb-goal-cloudburst', 'bb-goal-event-horizon', 'bb-goal-herman',
+    'bb-goal-sandworm', 'bb-goal-doomfire'];
 
   var API_KEY = 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM';   // the site's Firebase project (public; the same one as in stats.js)
   var AUTH_KEY = 'firebase:authUser:' + API_KEY + ':[DEFAULT]';

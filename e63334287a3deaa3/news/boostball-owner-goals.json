@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Boostball: two new goal explosions for the Captains",
+  "tags": ["Boostball"],
+  "items": [
+    "The site's two owners now have their own goal explosions: Sandworm, where a sandstorm rolls in and a giant sandworm bursts out of the pitch to swallow the ball, and Doomfire, with burning runes, lightning and a blast of red fire.",
+    "Everyone in the match sees them when an owner scores; nobody else can wear them."
+  ],
+  "es": {
+    "Boostball: two new goal explosions for the Captains": "Boostball: dos nuevas explosiones de gol para los Capitanes",
+    "Boostball": "Boostball",
+    "The site's two owners now have their own goal explosions: Sandworm, where a sandstorm rolls in and a giant sandworm bursts out of the pitch to swallow the ball, and Doomfire, with burning runes, lightning and a blast of red fire.": "Los dos dueños del sitio ahora tienen sus propias explosiones de gol: Sandworm, donde llega una tormenta de arena y un gusano de arena gigante sale de la cancha para tragarse la pelota, y Doomfire, con runas ardientes, rayos y una explosión de fuego rojo.",
+    "Everyone in the match sees them when an owner scores; nobody else can wear them.": "Todos en el partido las ven cuando uno de los dueños marca un gol; nadie más puede usarlas."
+  }
+}
