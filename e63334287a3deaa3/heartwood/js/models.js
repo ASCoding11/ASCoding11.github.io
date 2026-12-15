@@ -225,20 +225,23 @@
     u.body.position.y = Math.abs(Math.cos(u.phase)) * 0.12 * moving;
     u.body.rotation.z = Math.sin(u.phase) * 0.05 * moving;
     if (chop >= 0) {
-      // a real swing. The hit lands at chop = 1, so: 0-0.18 follow-through after the last hit and settle, 0.18-0.8 the
-      // wind-up (axe up and back, leaning back, a little twist), 0.8-1 the strike (fast, easing in to the contact).
-      // Feet stay planted in a wide stance.
-      var k, lean, twist;
-      if (chop < 0.18) { var f = chop / 0.18, e = 1 - (1 - f) * (1 - f); k = 1.15 - 1.15 * e; lean = 0.32 - 0.32 * e; twist = 0; }
-      else if (chop < 0.8) { var w = (chop - 0.18) / 0.62, ew = w * w * (3 - 2 * w); k = -2.5 * ew; lean = -0.14 * ew; twist = 0.28 * ew; }
-      else { var st = (chop - 0.8) / 0.2, es = st * st; k = -2.5 + 3.65 * es; lean = -0.14 + 0.46 * es; twist = 0.28 - 0.28 * es; }
-      u.armR.rotation.x = k; u.armL.rotation.x = k * 0.85; u.armL.rotation.z = 0.25; u.armR.rotation.z = -0.25;
-      u.body.rotation.x = lean; u.body.rotation.y = twist;
+      // a sideways swing, like chopping a trunk at waist height: both hands on the handle, arms out in front and angled
+      // down, the axe flat and level. The hit lands at chop = 1, so: 0-0.18 follow-through past the trunk and back,
+      // 0.18-0.8 the wind-up (shoulders turn and the axe swings round behind the axe-hand side), 0.8-1 the strike (fast,
+      // easing in to the contact, the blade leading). Feet stay planted in a wide stance.
+      var HIT = 0.42, BACK = 1.75, PAST = -0.25, tw, lift;
+      if (chop < 0.18) { var f = chop / 0.18, e = Math.sin(f * Math.PI); tw = HIT + (PAST - HIT) * e; lift = 0; }
+      else if (chop < 0.8) { var w = (chop - 0.18) / 0.62, ew = w * w * (3 - 2 * w); tw = HIT + (BACK - HIT) * ew; lift = 0.3 * ew; }
+      else { var st = (chop - 0.8) / 0.2, es = st * st; tw = BACK + (HIT - BACK) * es; lift = 0.3 * (1 - es); }
+      u.armR.rotation.set(-1.08 - lift, 0, -0.42); u.armL.rotation.set(-1.08 - lift, 0, 0.62);
+      u.axe.rotation.set(0, 0, Math.PI);   // handle out along the arms, blade flat and leading the swing
+      u.body.rotation.x = 0.16; u.body.rotation.y = tw; u.body.rotation.z = 0;
+      u.head.rotation.y = -tw * 0.55; u.head.rotation.z = 0;   // eyes stay on the trunk while the shoulders turn
       u.legL.rotation.x = 0.32; u.legR.rotation.x = -0.32;
-      u.body.position.y = -0.04 - Math.max(0, lean) * 0.12; u.body.rotation.z = 0;
-      u.body.scale.y = 1; u.head.rotation.y = 0; u.head.rotation.z = 0;
+      u.body.position.y = -0.09; u.body.scale.y = 1;
       return;
     }
+    u.axe.rotation.set(-1.4, 0, 0); u.armL.rotation.y = u.armR.rotation.y = 0;
     u.body.rotation.x = 0; u.body.rotation.y = 0;
     // standing still: breathing, a little arm sway and a slow look around, so nobody stands frozen
     var idle = Math.max(0, 1 - moving * 4), br = Math.sin(u.phase * 0.45);
