@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.86', title: 'Pitchside: eleven-a-side soccer', kind: 'game',
+     games: ['Pitchside'], img: 'm/thumbs/pitchside.jpg', tags: ['Pitchside', 'Soccer'], items: [
+      'Pitchside is here: eleven-a-side soccer against the computer, filmed from the TV camera.',
+      'Pass, play a through ball, whip in a cross and power up a shot to pick your corner.',
+      'Keepers dive, catch and parry, and the ball rattles off the posts.',
+      'Six clubs, three difficulty levels and 2, 4 or 6 minute halves, on a keyboard or a phone.']},
     {date: '2026-12-15', version: '2.85', title: 'Blitzline: new players, new stadium, tougher defense', kind: 'feature',
      cover: 'Rebuilt and tougher', tags: ['Blitzline'], items: [
       'Players are rebuilt with real joints: they crouch in stance, pump their arms, throw over the top, reach for catches, dive and go down the way they\'re hit.',

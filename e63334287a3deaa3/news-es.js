@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside: eleven-a-side soccer": "Pitchside: fútbol once contra once",
+    "Pitchside": "Pitchside",
+    "Soccer": "Fútbol",
+    "Pitchside is here: eleven-a-side soccer against the computer, filmed from the TV camera.": "Llegó Pitchside: fútbol once contra once contra la computadora, visto desde la cámara de la tele.",
+    "Pass, play a through ball, whip in a cross and power up a shot to pick your corner.": "Pasa, mete un pase al hueco, manda un centro y carga el tiro para elegir la esquina.",
+    "Keepers dive, catch and parry, and the ball rattles off the posts.": "Los porteros se lanzan, atrapan y despejan, y el balón se estrella en los postes.",
+    "Six clubs, three difficulty levels and 2, 4 or 6 minute halves, on a keyboard or a phone.": "Seis clubes, tres niveles de dificultad y tiempos de 2, 4 o 6 minutos, con teclado o en el celular.",
     "Blitzline: new players, new stadium, tougher defense": "Blitzline: jugadores nuevos, estadio nuevo, defensa más dura",
     "Rebuilt and tougher": "Renovado y más difícil",
     "Blitzline": "Blitzline",
