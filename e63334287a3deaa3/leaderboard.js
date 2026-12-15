@@ -410,6 +410,12 @@
       { k: 'threes', l: 'Threes made (all time)', chip: 'Threes', f: 'n', u: 'three', rate: 1 / 4 },
       { k: 'dunks', l: 'Dunks (all time)', chip: 'Dunks', f: 'n', u: 'dunk', rate: 1 / 4 },
       { k: 'beat', l: 'Toughest level beaten (1 Rookie to 3 All-Star)', f: 'n', lo: 1, hi: 3, hide: true }] },
+    // Pitchside: a match is two halves of at least two minutes each, hence a win per 240 s played at most; goals are your
+    // team's against the computer.
+    { d: 'pitchside', n: 'Pitchside', st: [
+      { k: 'wins', l: 'Wins against the computer', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 240 },
+      { k: 'goals', l: 'Goals scored (all time)', chip: 'Goals', f: 'n', u: 'goal', rate: 1 / 6 },
+      { k: 'beat', l: 'Toughest level beaten (1 Amateur to 3 World Class)', f: 'n', lo: 1, hi: 3, hide: true }] },
     // Stringwatch: night is the furthest night survived (1 to 5, 6 for the Encore); a night takes 4.5 minutes of play, hence
     // a survived night per 270 seconds played at most.
     { d: 'stringwatch', n: 'Stringwatch', st: [
