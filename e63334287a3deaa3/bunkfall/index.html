@@ -319,7 +319,8 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
       <div><b>Your bed is your life</b>While your team's bed stands, you wake up on your island 5 seconds after falling or being knocked out. Once it's broken, the next knockout is final.</div>
       <div><b>Collect and shop</b>Stand on the forge at the back of your island to collect copper and silver. Moonstone grows on the middle islands. Spend it all at your team's stall.</div>
       <div><b>Bridge across</b>Blocks go on the face you're looking at. Sneak to the edge (you won't fall off while sneaking), look down at the side of the block under you and place, then step back and repeat. Or just look down past your feet and hold Place.</div>
-      <div><b>Last team standing</b>Break the other beds and knock everyone into the clouds. Hit while falling for a critical hit, and sprint into a hit to knock harder. At 9:00 the morning bell rings and every bed is gone; at sunrise (12:00) the team with the most sleepers left wins.</div>
+      <div><b>Last team standing</b>Break the other beds and knock everyone into the clouds. At 9:00 the morning bell rings and every bed is gone; at sunrise (12:00) the team with the most sleepers left wins.</div>
+      <div style="grid-column:1/-1"><b>Fighting</b>Every click swings, but after a hit nobody can be hurt again for half a second, so time your clicks. Hits knock people up and back. Hit while falling for a critical hit. A sprinting hit knocks much harder: let go of forward and press it again between hits to keep doing it. Bows (hold Place to draw, let go to shoot) pick people off bridges, and the feather pillow barely hurts but sends them flying.</div>
       <div style="grid-column:1/-1"><b>Right tool, right block</b>Shears snip felt, an axe chops planks and a pick cracks clay bricks and basalt. Hold the tool to use it. Islands themselves can't be broken.</div>
     </div>
     <div class="how">
@@ -862,6 +863,20 @@ const AV_GEO = {
 };
 const MAT = { skin: lam(PAL.skin), eye: new THREE.MeshBasicMaterial({ color: 0x1c1838 }), cream: lam('#fff6ea'), blob: new THREE.MeshBasicMaterial({ color: 0x1c1838, transparent: true, opacity: 0.28, depthWrite: false }) };
 const teamMat = TEAMS.map(t => { const q = QUILT[t.id].clone(); q.needsUpdate = true; q.repeat.set(2, 2); return { pj: new THREE.MeshLambertMaterial({ map: q, color: 0xffffff }), cap: lam(t.dark), solid: lam(t.col) }; });
+const _pillowGeo = [], pillowMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+function pillowGeo(team) {
+  if (_pillowGeo[team]) return _pillowGeo[team];
+  const g = new THREE.BoxGeometry(0.46, 0.56, 0.16, 10, 10, 2), p = g.attributes.position, col = [];
+  const cream = new THREE.Color('#fff6ea'), tc = new THREE.Color(TEAMS[team].col);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i) / 0.23, y = p.getY(i) / 0.28, puff = Math.max(0, 1 - 0.9 * (x * x * x * x + y * y * y * y));
+    p.setZ(i, p.getZ(i) * (0.3 + puff * 1.5));
+    p.setX(i, p.getX(i) * (1 - 0.07 * y * y)); p.setY(i, p.getY(i) * (1 - 0.07 * x * x));   // pinched corners
+    const c = Math.max(Math.abs(x), Math.abs(y)) > 0.88 ? tc : cream; col.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals(); return (_pillowGeo[team] = g);
+}
 function itemMesh(it, tier, team) {
   const g = new THREE.Group();
   if (it === 'blade' || it === 'fist') {
@@ -888,6 +903,18 @@ function itemMesh(it, tier, team) {
     const s = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), lam('#7fd18b')); s.scale.y = 1.3; g.add(s);
   } else if (it === 'bun') {
     const s = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), lam('#e9b15f')); s.scale.y = 0.7; g.add(s);
+  } else if (it === 'bow') {
+    // an upright curved limb with the grip at the hand, bowing out to the left (-x) with the string on the right; the
+    // limb is a torus segment turned so the middle of the arc sits at the grip
+    const R = 0.34, A = Math.PI * 0.8, tipX = R * (1 - Math.cos(A / 2)), tipY = R * Math.sin(A / 2);
+    const limb = new THREE.Mesh(new THREE.TorusGeometry(R, 0.03, 6, 18, A), lam('#9a6a45')); limb.rotation.z = Math.PI - A / 2; limb.position.x = R; g.add(limb);
+    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.13, 0.075), lam('#5a3b2a')); g.add(grip);
+    const str = new THREE.Mesh(new THREE.BoxGeometry(0.012, tipY * 2, 0.012), lam('#fff6ea')); str.position.x = tipX; g.add(str);
+    g.userData.bow = { str, tipX };
+    g.rotation.y = Math.PI / 2;   // on an avatar: curve forward, string toward the body
+  } else if (it === 'pillow') {
+    // a puffy cushion held upright, piped in the team colour
+    const s = new THREE.Mesh(pillowGeo(team || 0), pillowMat); s.position.y = 0.32; s.rotation.z = 0.2; g.add(s);
   } else {
     const t = it === 'felt' ? B.FELT + (team || 0) : it === 'plank' ? B.PLANK : it === 'brick' ? B.BRICK : B.BASALT;
     const c = BCOL[t].top, m = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.26), new THREE.MeshLambertMaterial({ color: new THREE.Color(c[0], c[1], c[2]) }));
@@ -945,19 +972,26 @@ const { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, 
 const HP_MAX = 20, WALK = 4.3, SPRINT = 5.6, SNEAK = 1.3, BOT_SPEED = 4.7, GRAV = 27, JUMP = 8.5, PR = 0.3, PH = 1.75;
 const EYE = 1.55, EYE_SNEAK = 1.27, REACH = 4.5, HIT_REACH = 3.3, COYOTE = 0.08, JUMP_BUF = 0.12, SPRINT_JUMP = 1.3;
 const ACC_GROUND = 46, ACC_AIR = 15, DRAG_AIR = 2.5, VOID_Y = 2, FALL_SAFE = 3.5;
-// combat: a hit while falling is a critical hit (CRIT x damage); a sprinting hit knocks harder (KB_SPRINT) and ends the
-// sprint; after a sword hit a player can't be hit again for HURT_S
-const KB = 6.2, KBY = 4.6, KB_SPRINT = 1.4, CRIT = 1.5, HURT_S = 0.45, ATK_CD = 0.42, RESPAWN_MS = 5000, BELL_S = 540, SUN_S = 720;
-const ITEMS = ['blade', 'felt', 'plank', 'brick', 'basalt', 'pick', 'ember', 'seed', 'bun', 'axe', 'shears'];   // index is sent as 'it': only add at the end
+// combat, click-speed style: every click swings (ATK_CD is only a floor; holding Hit swings every HOLD_CD), and after a hit
+// a player can't be hurt again for HURT_S, so timing the next click is what counts. A hit pops the target up and back
+// (KB, KBY); a hit while falling is a critical hit (CRIT x damage); a sprinting hit knocks KB_SPRINT x as far and slows
+// you, and you only get that bonus again after letting go of forward and pressing it again (a W-tap) or WTAP_S seconds.
+// The feather pillow barely hurts (PILLOW_D) but knocks PILLOW_KB x as far. Bow: hold Place to draw (full in BOW_FULL s),
+// let go to shoot; arrows fly at ARROW_V (by draw) under ARROW_G and do ARROW_D.
+const KB = 6.6, KBY = 6.6, KB_SPRINT = 1.45, CRIT = 1.5, HURT_S = 0.5, ATK_CD = 0.08, HOLD_CD = 0.15, WTAP_S = 0.9, RESPAWN_MS = 5000, BELL_S = 540, SUN_S = 720;
+const PILLOW_D = 1, PILLOW_KB = 1.5, BOW_FULL = 0.9, ARROW_V = [14, 42], ARROW_G = 16, ARROW_D = [1.5, 6.5];
+const ITEMS = ['blade', 'felt', 'plank', 'brick', 'basalt', 'pick', 'ember', 'seed', 'bun', 'axe', 'shears', 'bow', 'pillow'];   // index is sent as 'it': only add at the end
 const BLOCK_OF = { felt: -1, plank: B.PLANK, brick: B.BRICK, basalt: B.BASALT };
 const BLADE_D = [2.5, 4, 5.5, 7.5], ARMOR_R = [0, 0.2, 0.36, 0.5];
 const BLADE_N = ['Stick', 'Flint blade', 'Steel blade', 'Moon blade'], ARMOR_N = ['Pajamas', 'Quilted vest', 'Iron plate', 'Moon mail'], PICK_N = ['Bare hands', 'Pick', 'Steel pick', 'Moon pick'];
 const AXE_N = ['Bare hands', 'Hatchet', 'Steel axe', 'Moon axe'], SHEARS_N = ['Bare hands', 'Shears'];
 const BOT_NAMES = ['Doze', 'Pip', 'Mumble', 'Snooze', 'Biscuit', 'Wink', 'Nappa', 'Yawnie', 'Slumber', 'Drowsy', 'Pillow', 'Lull', 'Kip', 'Dreamy', 'Cosy', 'Tuck'];
+// bots: crit = how keen they are to jump for critical hits, wtap = chance to W-tap after a sprint hit, bow = whether they
+// buy and use a bow, baim = bow aim wobble (radians), volley = seconds between arrows
 const BOTD = [
-  { react: 0.6, cd: 0.8, aim: 0.55, place: 0.55, rushAt: 80, chase: 8, guard: 10 },
-  { react: 0.35, cd: 0.56, aim: 0.3, place: 0.34, rushAt: 48, chase: 11, guard: 13 },
-  { react: 0.18, cd: 0.44, aim: 0.14, place: 0.2, rushAt: 26, chase: 14, guard: 16 }
+  { react: 0.6, cd: 0.8, aim: 0.55, place: 0.55, rushAt: 75, chase: 9, guard: 11, crit: 0.15, wtap: 0, bow: 0, baim: 0.12, volley: 3 },
+  { react: 0.32, cd: 0.5, aim: 0.3, place: 0.34, rushAt: 40, chase: 14, guard: 15, crit: 0.5, wtap: 0.5, bow: 1, baim: 0.06, volley: 2.2 },
+  { react: 0.16, cd: 0.32, aim: 0.14, place: 0.2, rushAt: 22, chase: 18, guard: 18, crit: 0.85, wtap: 0.9, bow: 1, baim: 0.03, volley: 1.4 }
 ];
 const SHOP = [
   { g: 'Blocks' },
@@ -975,6 +1009,10 @@ const SHOP = [
   { id: 'ember', name: 'Ember', cost: ['cu', 36], tip: 'Thrown. Bursts and blasts people back', give: e => { e.inv.ember++; } },
   { id: 'seed', name: 'Bridge seed', cost: ['ag', 4], tip: 'Thrown. Grows a felt bridge', give: e => { e.inv.seed++; } },
   { id: 'bun', name: 'Honey bun', cost: ['ag', 2], tip: 'Heals 8', give: e => { e.inv.bun++; } },
+  { g: 'Fighting (lost when knocked out)' },
+  { id: 'bow', name: 'Bow + 8 arrows', cost: ['ag', 10], tip: 'Hold Place to draw, let go to shoot', owned: e => e.inv.bow > 0, give: e => { e.inv.bow = 1; e.inv.arrow += 8; } },
+  { id: 'arrow', name: 'Arrows ×8', cost: ['ag', 2], tip: 'For the bow', give: e => { e.inv.arrow += 8; } },
+  { id: 'pillow', name: 'Feather pillow', cost: ['ag', 6], tip: 'Barely hurts, knocks people far', owned: e => e.inv.pillow > 0, give: e => { e.inv.pillow = 1; } },
   { g: 'Team upgrades' },
   { id: 'up_f', up: 'f', name: 'Faster forge', cost: ['mo', 4], tip: 'Your forge gives double' },
   { id: 'up_s', up: 's', name: 'Sharp blades', cost: ['mo', 5], tip: '+1 damage for the team' },
@@ -1001,8 +1039,8 @@ class Ent {
     this.hp = HP_MAX; this.alive = true; this.out = false; this.respawnAt = 0; this.shield = 0;
     this.blade = 0; this.armor = 0; this.pickT = 0; this.axeT = 0; this.shears = 0;
     this.sneak = false; this.sprint = false; this.eye = EYE; this.coyote = 0; this.jumpBuf = 0; this.fallTop = null; this.hurtUntil = 0;
-    this.inv = { felt: 0, plank: 0, brick: 0, basalt: 0, ember: 0, seed: 0, bun: 0 }; this.cur = { cu: 0, ag: 0, mo: 0 };
-    this.held = 'blade'; this.sw = 0; this.swingT = 0; this.atkCd = 0; this.lastHitBy = ''; this.lastHitT = 0; this.ctrlLock = 0; this.hurtT = 0; this.regenT = 0;
+    this.inv = { felt: 0, plank: 0, brick: 0, basalt: 0, ember: 0, seed: 0, bun: 0, bow: 0, arrow: 0, pillow: 0 }; this.cur = { cu: 0, ag: 0, mo: 0 };
+    this.held = 'blade'; this.sw = 0; this.swingT = 0; this.atkCd = 0; this.lastHitBy = ''; this.lastHitT = 0; this.ctrlLock = 0; this.hurtT = 0; this.regenT = 0; this.wtapT = 0; this.drawT = 0; this.iframeT = 0; this.tiltT = 0; this.tiltS = 1;
     this.genLast = {}; this.kills = 0; this.finals = 0; this.bedsBroken = 0;
     this.av = makeAvatar(team); scene.add(this.av); this.snaps = []; this.lag = null; this.lastSw = 0; this.ai = null; this.walk = 0; this.seenTs = 0;
   }
@@ -1181,24 +1219,31 @@ function breakBed(t, by, fromNet) {
 
 // ------------------------------------------------------------------ combat
 function routeHit(tg, d, kx, kz, ky, by, how, crit) {
+  tg.iframeT = gms() + HURT_S * 1000;   // what we think: don't show hits on someone who can't be hurt yet
   if (simLocal(tg)) applyHit(tg, d, kx, kz, ky, by, how);
   else Net.ev(Object.assign({ k: 'h', to: tg.id, d: r2(d), kx: r2(kx), kz: r2(kz), ky: r2(ky), by, how }, crit ? { cr: 1 } : {}));
-  if (by === myId()) { $('cross').classList.add('hit'); setTimeout(() => $('cross').classList.remove('hit'), 90); }
+  if (by === myId()) { $('cross').classList.add('hit'); setTimeout(() => $('cross').classList.remove('hit'), 90); if (how === 'arrow') sfx('ding'); }
   hitFx(tg, crit);
 }
 function hitFx(tg, crit) {
   burst(tg.pos.x, tg.pos.y + 1, tg.pos.z, TEAMS[tg.team].col, 8, 3); sfx('hit', tg.pos);
   if (crit) { burst(tg.pos.x, tg.pos.y + 1.3, tg.pos.z, '#fff3b0', 10, 4, 0.5); sfx('crit', tg.pos); }
-  tg.flashT = 0.12;
+  tg.flashT = 0.3;
 }
 function applyHit(e, d, kx, kz, ky, by, how) {
   if (!e.alive || e.out || e.shield > gms()) return;
-  if (how === 'hit') { if (gms() < e.hurtUntil) return; e.hurtUntil = gms() + HURT_S * 1000; }   // a moment of safety after each sword hit
+  if (how === 'hit' || how === 'arrow') { if (gms() < e.hurtUntil) return; e.hurtUntil = gms() + HURT_S * 1000; }   // half a second of safety after each hit
+  e.iframeT = e.hurtUntil;
   e.hp -= d * (1 - ARMOR_R[e.armor]);
-  e.vel.x = e.vel.x * 0.3 + kx; e.vel.z = e.vel.z * 0.3 + kz; e.vel.y = Math.max(e.vel.y, ky); e.ctrlLock = 0.3; e.onGround = false; e.sprint = false; e.fallTop = null;
+  // knockback: half your own speed is kept, then you're popped up and away
+  e.vel.x = e.vel.x * 0.5 + kx; e.vel.z = e.vel.z * 0.5 + kz; e.vel.y = Math.max(e.vel.y * 0.5, ky); e.ctrlLock = 0.3; e.onGround = false; e.sprint = false; e.fallTop = null;
   if (by) { e.lastHitBy = by; e.lastHitT = gms(); }
-  e.regenT = 0; e.flashT = 0.12;
-  if (e === me) { $('hurt').style.opacity = 1; setTimeout(() => { $('hurt').style.opacity = 0; }, 160); shake(0.28); sfx('hurt'); }
+  e.regenT = 0; e.flashT = 0.3;
+  if (e === me) {
+    $('hurt').style.opacity = 1; setTimeout(() => { $('hurt').style.opacity = 0; }, 160); shake(0.28); sfx('hurt');
+    // the view tips away from the blow
+    me.tiltT = 0.35; me.tiltS = (kx * Math.cos(me.yaw) - kz * Math.sin(me.yaw)) >= 0 ? -1 : 1; me.drawT = 0;
+  }
   if (e.hp <= 0) killEnt(e, by, how || 'hit');
 }
 function killEnt(e, by, how) {
@@ -1217,7 +1262,7 @@ function onKill(ev) {
   if (v) { burst(v.pos.x, v.pos.y + 0.8, v.pos.z, TEAMS[v.team].col, 22, 4); burst(v.pos.x, v.pos.y + 1, v.pos.z, '#fff6ea', 12, 3); }
   const vn = v ? nameTag(v) : 'Someone';
   let txt;
-  if (k && k !== v) txt = ev.how === 'fall' ? `${nameTag(k)} sent ${vn} tumbling off a ledge` : `${nameTag(k)} ${ev.how === 'void' ? 'knocked' : ev.how === 'ember' ? 'blasted' : 'bonked'} ${vn}${ev.how === 'void' ? ' into the clouds' : ''}`;
+  if (k && k !== v) txt = ev.how === 'fall' ? `${nameTag(k)} sent ${vn} tumbling off a ledge` : `${nameTag(k)} ${ev.how === 'void' ? 'knocked' : ev.how === 'ember' ? 'blasted' : ev.how === 'arrow' ? 'shot' : 'bonked'} ${vn}${ev.how === 'void' ? ' into the clouds' : ''}`;
   else txt = `${vn} ${ev.how === 'void' ? 'fell into the clouds' : ev.how === 'fall' ? 'fell too far' : 'was knocked out'}`;
   if (ev.fin) txt += ' · <span>FINAL</span>';
   feed(txt, v === me ? 'big' : k === me ? 'good' : '');
@@ -1233,20 +1278,24 @@ function tryAttack(e, tg) {
   if (e.atkCd > 0) return false;
   e.atkCd = e.kind === 'me' ? ATK_CD : BOTD[G.R ? G.R.diff : 1].cd;
   e.sw++; e.swingT = 0.25;
-  if (!tg) { if (e === me) sfx('swing'); return true; }
+  if (!tg || gms() < (tg.iframeT || 0)) { if (e === me) sfx('swing'); return !!tg && 'early'; }   // a miss, or they're still reeling
   const dx = tg.pos.x - e.pos.x, dz = tg.pos.z - e.pos.z, l = Math.hypot(dx, dz) || 1;
-  // falling onto someone is a critical hit; a sprinting hit knocks them further (and ends your sprint)
-  const crit = !e.onGround && e.vel.y < -1 && !e.sneak;
-  const dmg = (BLADE_D[e.blade] + (G.up[e.team].s ? 1 : 0)) * (crit ? CRIT : 1);
-  const kb = e.sprint ? KB_SPRINT : 1; e.sprint = false;
-  routeHit(tg, dmg, dx / l * KB * kb, dz / l * KB * kb, KBY * (kb > 1 ? 1.1 : 1), e.id, 'hit', crit);
-  return true;
+  const pillow = e.held === 'pillow' && e.inv.pillow > 0;
+  // falling onto someone is a critical hit; a sprinting hit knocks them further, slows you, and needs a W-tap to come back
+  const crit = !pillow && !e.onGround && e.vel.y < -1 && !e.sneak;
+  const dmg = pillow ? PILLOW_D : (BLADE_D[e.blade] + (G.up[e.team].s ? 1 : 0)) * (crit ? CRIT : 1);
+  const sprintHit = e.sprint && e.wtapT <= 0;
+  let kb = sprintHit ? KB_SPRINT : 1; if (pillow) kb *= PILLOW_KB;
+  if (sprintHit) { e.wtapT = WTAP_S; e.vel.x *= 0.6; e.vel.z *= 0.6; }
+  routeHit(tg, dmg, dx / l * KB * kb, dz / l * KB * kb, KBY * (sprintHit ? 1.1 : 1) * (pillow ? 1.15 : 1), e.id, 'hit', crit);
+  if (pillow) sfx('poof', tg.pos);
+  return sprintHit ? 'sprint' : 'hit';
 }
 function spawn(e) {
   const T = TEAMS[e.team];
   e.pos.set(T.spawn[0] + rnd(-0.6, 0.6), GY + 0.01, T.spawn[1] + rnd(-0.6, 0.6));
   e.vel.set(0, 0, 0); e.hp = HP_MAX; e.alive = true; e.out = false; e.shield = gms() + 1500; e.lastHitBy = ''; e.ctrlLock = 0;
-  e.fallTop = null; e.sprint = false; e.sneak = false; e.hurtUntil = 0; e.eye = EYE;
+  e.fallTop = null; e.sprint = false; e.sneak = false; e.hurtUntil = 0; e.iframeT = 0; e.wtapT = 0; e.drawT = 0; e.eye = EYE;
   if (e.kind === 'me' && sneakToggle) { sneakToggle = false; $('tSneak').classList.remove('on'); }
   e.yaw = Math.atan2(-(56 - e.pos.x), -(56 - e.pos.z)); e.pitch = -0.1;
   if (e.ai) { e.ai.state = 'gather'; e.ai.until = 0; e.ai.path = null; e.ai.mineP = 0; e.ai.trail = []; e.ai.stuck = 0; }
@@ -1272,6 +1321,7 @@ function nearStall(e) { const T = TEAMS[e.team]; return e.alive && Math.hypot(e.
 function priceOf(it, e) {
   if (it.tiers) { const c = it.cur(e); return c >= it.tiers.length - 1 ? null : it.tiers[c + 1]; }
   if (it.up) return G.up[e.team][it.up] ? null : it.cost;
+  if (it.owned && it.owned(e)) return null;
   return it.cost;
 }
 function buy(e, it) {
@@ -1286,24 +1336,26 @@ function buy(e, it) {
   return 'ok';
 }
 
-// ------------------------------------------------------------------ projectiles: embers and bridge seeds
+// ------------------------------------------------------------------ projectiles: embers, bridge seeds and arrows
 const projs = [];
+const arrowGeo = new THREE.BoxGeometry(0.05, 0.05, 0.7), arrowMat = lam('#e9dcc4');
 const emberGeo = new THREE.SphereGeometry(0.2, 10, 8), emberMat = new THREE.MeshBasicMaterial({ color: 0xff8a3d });
 const seedGeo = new THREE.SphereGeometry(0.16, 10, 8), seedMat = lam('#7fd18b');
-function throwProj(e, kind, fromNet, o) {
+function throwProj(e, kind, fromNet, o, charge, dir) {
   let p, v;
   if (o) { p = new THREE.Vector3(o.x, o.y, o.z); v = new THREE.Vector3(o.vx, o.vy, o.vz); }
   else {
     eyeOf(e, _v1); fwdOf(e, _v2); p = _v1.clone().addScaledVector(_v2, 0.6);
     if (kind === 'ember') v = _v2.clone().multiplyScalar(19);
+    else if (kind === 'arrow') { if (dir) _v2.copy(dir); v = _v2.clone().multiplyScalar(ARROW_V[0] + (ARROW_V[1] - ARROW_V[0]) * charge); p = _v1.clone().addScaledVector(_v2, 0.5); }
     else { const l = Math.hypot(_v2.x, _v2.z) || 1; v = new THREE.Vector3(_v2.x / l * 9, 0, _v2.z / l * 9); p.y = e.pos.y + 0.3; }
   }
-  const m = new THREE.Mesh(kind === 'ember' ? emberGeo : seedGeo, kind === 'ember' ? emberMat : seedMat); m.position.copy(p); scene.add(m);
-  const pr = { kind, p, v, by: e ? e.id : (o && o.by) || '', team: e ? e.team : (o && o.t) | 0, own: !fromNet, life: 0, m, fy: Math.floor((e ? e.pos.y : p.y) - 0.5), placed: 0 };
+  const m = kind === 'arrow' ? new THREE.Mesh(arrowGeo, arrowMat) : new THREE.Mesh(kind === 'ember' ? emberGeo : seedGeo, kind === 'ember' ? emberMat : seedMat); m.position.copy(p); scene.add(m);
+  const pr = { kind, p, v, by: e ? e.id : (o && o.by) || '', team: e ? e.team : (o && o.t) | 0, own: !fromNet, life: 0, m, fy: Math.floor((e ? e.pos.y : p.y) - 0.5), placed: 0, k: o ? clamp(+o.c || 0, 0, 1) : charge || 0 };
   if (kind === 'seed') pr.fy = Math.floor(p.y - 0.3) - 1;
   projs.push(pr);
-  if (!fromNet) Net.ev({ k: 'p', kind, x: r2(p.x), y: r2(p.y), z: r2(p.z), vx: r2(v.x), vy: r2(v.y), vz: r2(v.z), by: pr.by, t: pr.team });
-  sfx('throw', p);
+  if (!fromNet) Net.ev(Object.assign({ k: 'p', kind, x: r2(p.x), y: r2(p.y), z: r2(p.z), vx: r2(v.x), vy: r2(v.y), vz: r2(v.z), by: pr.by, t: pr.team }, kind === 'arrow' ? { c: r2(pr.k) } : {}));
+  sfx(kind === 'arrow' ? 'bow' : 'throw', p);
 }
 function stepProjs(dt) {
   for (let i = projs.length - 1; i >= 0; i--) {
@@ -1318,6 +1370,26 @@ function stepProjs(dt) {
         if (pr.own) explode(pr.p.x, pr.p.y, pr.p.z, pr.by, pr.team);
         done = true;
       }
+    } else if (pr.kind === 'arrow') {
+      // a few small steps a frame so a fast arrow can't skip through someone
+      pr.v.y -= ARROW_G * dt;
+      for (let s = 0; s < 3 && !done; s++) {
+        pr.p.addScaledVector(pr.v, dt / 3);
+        for (const e of ents.values()) {
+          if (!e.alive || e.out || e.team === pr.team || e.id === pr.by) continue;
+          if (Math.abs(e.pos.x - pr.p.x) > 0.45 || Math.abs(e.pos.z - pr.p.z) > 0.45 || pr.p.y < e.pos.y - 0.1 || pr.p.y > e.pos.y + 1.9) continue;
+          if (pr.own) {
+            const l = Math.hypot(pr.v.x, pr.v.z) || 1, full = pr.k > 0.95;
+            routeHit(e, (ARROW_D[0] + (ARROW_D[1] - ARROW_D[0]) * pr.k), pr.v.x / l * 3.2, pr.v.z / l * 3.2, 3.2, pr.by, 'arrow', full);
+          }
+          done = true; break;
+        }
+        if (!done && get(Math.floor(pr.p.x), Math.floor(pr.p.y), Math.floor(pr.p.z)) !== 0) { done = true; burst(pr.p.x, pr.p.y, pr.p.z, '#e9dcc4', 4, 1.5, 0.3); sfx('dig', pr.p); }
+      }
+      if (pr.life > 4 || pr.p.y < -8) done = true;
+      pr.m.position.copy(pr.p); _v3.copy(pr.p).add(pr.v); pr.m.lookAt(_v3);
+      if (done) { scene.remove(pr.m); projs.splice(i, 1); }
+      continue;
     } else {
       pr.p.addScaledVector(pr.v, dt); pr.m.rotation.y += dt * 8;
       const cx = Math.floor(pr.p.x), cz = Math.floor(pr.p.z);
@@ -1328,6 +1400,11 @@ function stepProjs(dt) {
     pr.m.position.copy(pr.p);
     if (done) { scene.remove(pr.m); projs.splice(i, 1); }
   }
+}
+function shootArrow(e, charge, dir) {
+  if (!e.inv.bow || e.inv.arrow <= 0) return;
+  e.inv.arrow--; e.sw++; e.swingT = 0.2;
+  throwProj(e, 'arrow', false, null, charge, dir);
 }
 function explode(x, y, z, by, team, fromNet) {
   burst(x, y, z, '#ff8a3d', 26, 7); burst(x, y, z, '#ffe3a3', 14, 4); burst(x, y, z, '#5a5578', 10, 3);
@@ -1428,6 +1505,9 @@ function sfx(k, at) {
     case 'win': [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.3, 'triangle', 0.2, 0, i * 0.12)); break;
     case 'eat': tone(300, 0.08, 'sine', 0.2); tone(420, 0.12, 'sine', 0.2, 0, 0.08); break;
     case 'crit': tone(1250, 0.07, 'triangle', 0.18 * vol, 1.4); noise(0.08, 0.25 * vol, 3200, 1.2); break;
+    case 'bow': tone(240, 0.12, 'triangle', 0.22 * vol, 0.5); noise(0.1, 0.25 * vol, 2600, 0.8); break;
+    case 'ding': tone(1560, 0.12, 'sine', 0.2); tone(2080, 0.16, 'sine', 0.12, 0, 0.04); break;
+    case 'poof': noise(0.22, 0.4 * vol, 900, 0.4); tone(180, 0.18, 'sine', 0.2 * vol, 0.6); break;
     case 'thud': noise(0.14, 0.4 * vol, 220, 0.7); tone(80, 0.12, 'sine', 0.3 * vol, 0.6); break;
   }
 }
@@ -1468,7 +1548,9 @@ function botMine(e, x, y, z, dt) {
 }
 function botShop(e) {
   const want = [
-    () => e.blade < 1 && 'blade', () => e.inv.felt < 24 && 'felt', () => e.armor < 1 && 'armor', () => e.blade < 2 && 'blade', () => e.pickT < 1 && 'pick', () => e.shears < 1 && 'shears',
+    () => e.blade < 1 && 'blade', () => e.inv.felt < 24 && 'felt', () => e.armor < 1 && 'armor', () => e.blade < 2 && 'blade',
+    () => BOTD[G.R.diff].bow && !e.inv.bow && 'bow', () => e.inv.bow && e.inv.arrow < 8 && 'arrow', () => e.pickT < 1 && 'pick', () => e.shears < 1 && 'shears',
+    () => G.R.diff === 2 && !e.inv.pillow && e.armor >= 1 && 'pillow',
     () => e.armor < 2 && 'armor', () => e.inv.felt < 48 && 'felt', () => e.inv.bun < 2 && 'bun', () => e.blade < 3 && 'blade', () => e.armor < 3 && 'armor',
     () => G.R.diff > 0 && e.inv.ember < 1 && e.cur.cu > 60 && 'ember', () => !G.up[e.team].s && 'up_s', () => !G.up[e.team].f && 'up_f'
   ];
@@ -1504,6 +1586,36 @@ function pickRaidTarget(e) {
   pool.sort((a, b) => (Math.min((a - e.team + 4) % 4, (e.team - a + 4) % 4) - Math.min((b - e.team + 4) % 4, (e.team - b + 4) % 4)) + rnd(-0.8, 0.8));
   return pool[0];
 }
+// someone to shoot: in range, in sight, and not one we'd sooner walk up to and hit
+function bowFoe(e) {
+  const ai = e.ai, D = BOTD[G.R.diff];
+  let best = null, bd = 27;
+  eyeOf(e, _v1);
+  for (const o of ents.values()) {
+    if (o.team === e.team || !o.alive || o.out || o.shield > gms()) continue;
+    const d = Math.hypot(o.pos.x - e.pos.x, o.pos.z - e.pos.z), dy = o.pos.y - e.pos.y;
+    if (d < 6 || d > bd) continue;
+    // worth an arrow: they're on a bridge or ledge, above or below us, or too far to chase
+    const exposed = !groundUnder(Math.floor(o.pos.x), Math.floor(o.pos.y + 0.01), Math.floor(o.pos.z), 3) || Math.abs(dy) > 1.5 || d > D.chase || (ai.ign === o.id && ai.ignUntil > matchSec());
+    if (!exposed) continue;
+    _v2.set(o.pos.x - _v1.x, o.pos.y + 1.1 - _v1.y, o.pos.z - _v1.z); const l = _v2.length(); _v2.divideScalar(l);
+    if (rayBlock(_v1, _v2, l - 0.6)) continue;
+    bd = d; best = o;
+  }
+  return best;
+}
+// aim with a little lead and drop, then wobble by the difficulty's baim
+function botAim(e, o, out) {
+  const D = BOTD[G.R.diff];
+  eyeOf(e, _v1);
+  const d = Math.hypot(o.pos.x - _v1.x, o.pos.z - _v1.z), t = d / ARROW_V[1];
+  const vx = simLocal(o) ? o.vel.x : 0, vz = simLocal(o) ? o.vel.z : 0;
+  out.set(o.pos.x + vx * t - _v1.x, o.pos.y + 1.1 + 0.5 * ARROW_G * t * t - _v1.y, o.pos.z + vz * t - _v1.z).normalize();
+  const yaw = Math.atan2(-out.x, -out.z) + (Math.random() - 0.5) * 2 * D.baim, pitch = Math.asin(clamp(out.y, -1, 1)) + (Math.random() - 0.5) * 2 * D.baim;
+  out.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
+  return out;
+}
+const _aim = new THREE.Vector3();
 function steer(e, goal, dt, bridge) {
   const ai = e.ai, D = BOTD[G.R.diff];
   let dx = goal.x - e.pos.x, dz = goal.z - e.pos.z; const dist = Math.hypot(dx, dz);
@@ -1552,27 +1664,56 @@ function botThink(e, dt) {
     if (ai.foe && Math.hypot(ai.foe.pos.x - e.pos.x, ai.foe.pos.z - e.pos.z) > D.chase + 6) ai.foe = null;
   }
   const foe = ai.foe && ai.foe.alive && !ai.foe.out ? ai.foe : null;
+  // the bow: stop, draw and loose at someone we can't (or won't) reach
+  ai.bowCd = (ai.bowCd || 0) - dt;
+  if (e.inv.bow && e.inv.arrow > 0 && ai.state !== 'cover' && e.onGround) {
+    if (!ai.shoot && ai.bowCd <= 0 && (!foe || Math.hypot(foe.pos.x - e.pos.x, foe.pos.z - e.pos.z) > 6)) { const b = bowFoe(e); if (b) { ai.shoot = b; e.drawT = 0; } else ai.bowCd = 0.6; }
+    if (ai.shoot) {
+      const o = ai.shoot;
+      if (!o.alive || o.out || (foe && Math.hypot(foe.pos.x - e.pos.x, foe.pos.z - e.pos.z) < 4)) { ai.shoot = null; e.drawT = 0; e.pitch = 0; }
+      else {
+        e.held = 'bow'; e.drawT += dt;
+        botAim(e, o, _aim); e.yaw = lerpAng(e.yaw, Math.atan2(-_aim.x, -_aim.z), Math.min(1, dt * 12)); e.pitch = Math.asin(clamp(_aim.y, -1, 1));
+        if (e.drawT >= BOW_FULL) { shootArrow(e, 1, botAim(e, o, _aim)); e.drawT = 0; ai.shoot = null; ai.bowCd = D.volley * rnd(0.8, 1.3); e.pitch = 0; }
+        return { mx: 0, mz: 0, jump: false };
+      }
+    }
+  } else { ai.shoot = null; e.drawT = 0; }
   if (e.hp < 9 && e.inv.bun > 0 && (ai.eatT = (ai.eatT || 0) - dt) <= 0) { ai.eatT = 2; e.inv.bun--; e.hp = Math.min(HP_MAX, e.hp + 8); burst(e.pos.x, e.pos.y + 1.2, e.pos.z, '#e9b15f', 6, 2); }
   if (foe) {
     const dx = foe.pos.x - e.pos.x, dz = foe.pos.z - e.pos.z, d = Math.hypot(dx, dz);
     const want = Math.atan2(-dx, -dz) + (Math.random() - 0.5) * D.aim;
-    e.held = 'blade';
-    if (d < 2.8 && Math.abs(foe.pos.y - e.pos.y) < 2.2) {
+    const l = d || 1, fx = dx / l, fz = dz / l;
+    // a drop behind them? the pillow sends them over it
+    const edge = !groundUnder(Math.floor(foe.pos.x + fx * 2.5), Math.floor(foe.pos.y + 0.01), Math.floor(foe.pos.z + fz * 2.5), 4);
+    e.held = e.inv.pillow && edge ? 'pillow' : 'blade';
+    if (d < 3.4 && Math.abs(foe.pos.y - e.pos.y) < 2.2) {
       e.yaw = lerpAng(e.yaw, want, Math.min(1, dt * 14));
-      if (Math.abs(wrapA(e.yaw - want)) < 0.5) tryAttack(e, foe);
-      ai.strafeT = (ai.strafeT || 0) - dt; if (ai.strafeT <= 0) { ai.strafeT = rnd(0.4, 1.1); ai.strafe = Math.random() < 0.5 ? -1 : 1; }
-      const l = d || 1, fx = dx / l, fz = dz / l;
-      const keep = d < 1.6 ? -0.3 : 0.6;
-      let mx = fx * keep + -fz * ai.strafe * 0.5, mz = fz * keep + fx * ai.strafe * 0.5;
+      ai.wtap = (ai.wtap || 0) - dt;
+      // jump for a critical hit and swing on the way down
+      let jump = false;
+      if (e.onGround && d < 3.2 && Math.random() < dt * 2.2 * D.crit) jump = true;
+      const falling = !e.onGround && e.vel.y < -1, rising = !e.onGround && !falling;
+      if (d < 2.9 && Math.abs(wrapA(e.yaw - want)) < 0.5 && !(rising && D.crit > 0.4 && d > 1.4) && gms() >= (foe.iframeT || 0) - 40 - 160 * (2 - G.R.diff) * Math.random()) {
+        const r = tryAttack(e, foe);
+        if (r === 'sprint' && Math.random() < D.wtap) ai.wtap = 0.14;   // W-tap: ease off a moment so the next hit knocks hard too
+      }
+      if (ai.wtap > 0) { if (ai.wtap < 0.03) e.wtapT = 0; return { mx: -fx * 0.2, mz: -fz * 0.2, jump: false, run: false }; }
+      ai.strafeT = (ai.strafeT || 0) - dt; if (ai.strafeT <= 0) { ai.strafeT = rnd(0.35, 0.9); ai.strafe = Math.random() < 0.5 ? -1 : 1; }
+      const keep = d < 1.3 ? -0.2 : d < 2.2 ? 0.5 : 1;
+      let mx = fx * keep + -fz * ai.strafe * 0.55, mz = fz * keep + fx * ai.strafe * 0.55;
       // never strafe off an edge
       if (!groundUnder(Math.floor(e.pos.x + mx), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z + mz), 4)) { mx = fx * 0.3; mz = fz * 0.3; }
-      return { mx, mz, jump: Math.random() < dt * 0.6 };
+      return { mx, mz, jump, run: keep > 0.4 && e.onGround };
     }
     const s0 = ai.stuck || 0, r = steer(e, foe.pos, dt, true);
     // across a gap with nothing to bridge it: give up on this one for a while instead of staring at it forever
     ai.chaseStuck = (ai.stuck || 0) > s0 ? (ai.chaseStuck || 0) + dt : Math.max(0, (ai.chaseStuck || 0) - dt);
     if (ai.chaseStuck > 2) { ai.ign = foe.id; ai.ignUntil = ms + 10; ai.foe = null; ai.chaseStuck = 0; ai.stuck = 0; if (ai.state === 'hunt' || botBlocks(e) <= 0) ai.state = 'home'; }
-    r.run = d > 3.5 && e.onGround && groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z), 3);
+    r.run = d > 2 && e.onGround && groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z), 3);
+    // closing in: a sprint jump so we come down on them for a critical hit (only with ground to land on)
+    if (r.run && d > 2.4 && d < 5 && Math.abs(foe.pos.y - e.pos.y) < 1 && Math.random() < dt * 4 * D.crit &&
+        groundUnder(Math.floor(e.pos.x + fx * 2.5), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z + fz * 2.5), 3)) r.jump = true;
     return r;
   }
   // remember the way back across the bridges
@@ -1899,9 +2040,9 @@ function netBlock(x, y, z, t) {
 function onEv(v) {
   if (G.mode !== 'play') return;
   switch (v.k) {
-    case 'h': { const e = ents.get(v.to); if (e && simLocal(e)) { applyHit(e, clamp(+v.d || 0, 0, 12), clamp(+v.kx || 0, -20, 20), clamp(+v.kz || 0, -20, 20), clamp(+v.ky || 0, 0, 12), String(v.by || ''), v.how); if (v.cr) hitFx(e, true); } else if (e) hitFx(e, !!v.cr); break; }
+    case 'h': { const e = ents.get(v.to); if (e && simLocal(e)) { applyHit(e, clamp(+v.d || 0, 0, 12), clamp(+v.kx || 0, -30, 30), clamp(+v.kz || 0, -30, 30), clamp(+v.ky || 0, 0, 12), String(v.by || ''), v.how); if (v.cr) hitFx(e, true); } else if (e) hitFx(e, !!v.cr); break; }
     case 'k': onKill({ v: String(v.v), by: String(v.by || ''), fin: v.fin ? 1 : 0, how: String(v.how || ''), cu: clamp(v.cu | 0, 0, 999), ag: clamp(v.ag | 0, 0, 999), mo: clamp(v.mo | 0, 0, 99) }); break;
-    case 'p': throwProj(null, v.kind === 'seed' ? 'seed' : 'ember', true, v); break;
+    case 'p': throwProj(null, v.kind === 'seed' ? 'seed' : v.kind === 'arrow' ? 'arrow' : 'ember', true, v); break;
     case 'x': explode(+v.x, +v.y, +v.z, '', -1, true); break;
     case 'bell': if (!G.bellRung) { G.bellRung = true; bellFx(); } break;
   }
@@ -2016,9 +2157,9 @@ const KBD = Keybinds.create({
   classes: { button: 'btn', primary: 'btn pri' }
 });
 const held = id => KBD.held(id, keys);
-const keys = {}; let hitHeld = false, placeHeld = false, placeCd = 0, lookDX = 0, lookDY = 0, locked = false;
+const keys = {}; let hitHeld = false, clickQ = 0, holdT = 0, placeHeld = false, placeCd = 0, lookDX = 0, lookDY = 0, locked = false;
 const stick = { x: 0, y: 0, id: null };
-let sneakToggle = false, fwdTapT = -1, fwdWasDown = false, sprintLatch = false;
+let sneakToggle = false, fwdTapT = -1, fwdWasDown = false, sprintLatch = false, fwdUpT = -1, wasSprint = false;
 function lockPointer() { if (IS_TOUCH || G.mode !== 'play') return; try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 function releasePointer() { try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {} }
 const canvas = $('view');
@@ -2030,7 +2171,7 @@ canvas.addEventListener('mousedown', ev => {
   audio();
   if (G.mode !== 'play' || IS_TOUCH) return;
   if (!locked) { lockPointer(); return; }
-  if (ev.button === 0) hitHeld = true;
+  if (ev.button === 0) { hitHeld = true; clickQ = Math.min(2, clickQ + 1); }
   if (ev.button === 2) { placeHeld = true; placeCd = 0; }
 });
 addEventListener('mouseup', ev => { if (ev.button === 0) hitHeld = false; if (ev.button === 2) placeHeld = false; });
@@ -2045,7 +2186,8 @@ addEventListener('keydown', ev => {
   const c = ev.code;
   if (KBD.is('scores', c)) { ev.preventDefault(); showBoard(true); return; }
   if (KBD.is('jump', c) || c === 'Space' || /^Arrow/.test(c)) ev.preventDefault();
-  if (!ev.repeat && KBD.is('forward', c)) { const n = performance.now(); if (n - fwdTapT < 280) sprintLatch = true; fwdTapT = n; }
+  // double-tap forward to sprint; letting go of forward mid-sprint and pressing it again (a W-tap) keeps sprinting
+  if (!ev.repeat && KBD.is('forward', c)) { const n = performance.now(); if (n - fwdTapT < 280 || (wasSprint && n - fwdUpT < 450)) sprintLatch = true; fwdTapT = n; }
   if (!ev.repeat && KBD.is('sprint', c)) sprintLatch = true;
   keys[c] = true;
   if (KBD.is('shop', c)) { if (!$('shop').hidden) closeShop(); else openShop(); }
@@ -2054,8 +2196,8 @@ addEventListener('keydown', ev => {
   for (let n = 0; n < 9; n++) if (KBD.is('hot' + (n + 1), c) && me) { const vis = visibleItems(); if (vis[n]) { me.held = vis[n]; buildHotbar(); } }
   if (KBD.is('next', c) && me) cycleItem(1);
 });
-addEventListener('keyup', ev => { keys[ev.code] = false; if (KBD.is('scores', ev.code)) showBoard(false); });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld = placeHeld = false; sprintLatch = false; });
+addEventListener('keyup', ev => { keys[ev.code] = false; if (KBD.is('forward', ev.code)) { fwdUpT = performance.now(); wasSprint = !!(me && me.sprint); } if (KBD.is('scores', ev.code)) showBoard(false); });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld = placeHeld = false; clickQ = 0; sprintLatch = false; });
 // touch
 (function touch() {
   const st = $('stick'), kn = $('knob');
@@ -2074,7 +2216,7 @@ addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld 
   const lend = ev => { if (ev.pointerId === look.id) look.id = null; };
   canvas.addEventListener('pointerup', lend); canvas.addEventListener('pointercancel', lend);
   const hold = (id, on, off) => { const b = $(id); b.addEventListener('pointerdown', ev => { ev.preventDefault(); audio(); b.classList.add('on'); on(); b.setPointerCapture(ev.pointerId); }); const u = () => { b.classList.remove('on'); off(); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); b.addEventListener('contextmenu', ev => ev.preventDefault()); };
-  hold('tHit', () => { hitHeld = true; }, () => { hitHeld = false; });
+  hold('tHit', () => { hitHeld = true; clickQ = Math.min(2, clickQ + 1); }, () => { hitHeld = false; });
   hold('tPlace', () => { placeHeld = true; placeCd = 0; }, () => { placeHeld = false; });
   hold('tJump', () => { tJumpHeld = true; }, () => { tJumpHeld = false; });
   // Sneak is a toggle on touch (both thumbs are busy with the stick and Place while bridging)
@@ -2101,13 +2243,15 @@ function myTarget() {
 }
 function playerUpdate(dt) {
   if (!me.alive) { mine.on = false; return; }
-  me.atkCd -= dt; placeCd -= dt;
+  me.atkCd -= dt; placeCd -= dt; holdT -= dt;
   const tg = myTarget();
   hl.visible = false;
   if (tg.block) { hl.position.set(tg.block.x + 0.5, tg.block.y + 0.5, tg.block.z + 0.5); hl.visible = true; }
   // hit / break
-  if (hitHeld) {
-    if (tg.ent) { tryAttack(me, tg.ent); mine.on = false; }
+  // a click swings straight away; holding Hit keeps swinging every HOLD_CD
+  const swingNow = () => { if (me.atkCd > 0) return false; if (clickQ > 0) { clickQ--; holdT = HOLD_CD + 0.08; return true; } if (hitHeld && holdT <= 0) { holdT = HOLD_CD; return true; } return false; };
+  if (hitHeld || clickQ > 0) {
+    if (tg.ent) { if (swingNow()) tryAttack(me, tg.ent); mine.on = false; }
     else if (tg.block && (breakable(tg.block.x, tg.block.y, tg.block.z))) {
       const b = tg.block;
       if (b.b === B.BED && bedTeamAt(b.x, b.z) === me.team) { hint('That\'s your own bed!'); mine.on = false; }
@@ -2123,9 +2267,18 @@ function playerUpdate(dt) {
     } else {
       mine.on = false;
       if (tg.block && tg.block.b !== 0) hint('Only placed blocks and beds can be broken');
-      tryAttack(me, null);
+      if (swingNow()) tryAttack(me, null);
     }
+    if (!hitHeld) clickQ = 0;
   } else mine.on = false;
+  // bow: hold Place to draw, let go to shoot
+  if (me.held === 'bow' && me.inv.bow > 0) {
+    if (placeHeld && me.inv.arrow > 0) me.drawT += dt;
+    else if (me.drawT > 0) { if (me.drawT > 0.12) shootArrow(me, Math.min(1, me.drawT / BOW_FULL)); me.drawT = 0; buildHotbar(); }
+    else if (placeHeld && placeCd <= 0) { hint('Out of arrows: buy more at the stall'); placeCd = 1; }
+    return;
+  }
+  me.drawT = 0;
   // place / use
   if (placeHeld && placeCd <= 0) {
     const it = me.held;
@@ -2199,6 +2352,12 @@ const crack = (function () {
 const fpHand = new THREE.Group(); fpCam.add(fpHand);
 const fpMitt = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), MAT.skin); fpHand.add(fpMitt);
 const fpItem = new THREE.Group(); fpHand.add(fpItem);
+// the arrow on the string while drawing a bow: always points straight ahead
+const fpNock = new THREE.Group(); fpCam.add(fpNock); fpNock.visible = false;
+{ const sh = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.34), lam('#e9dcc4')); fpNock.add(sh);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.06, 6), lam('#dfe6f2')); tip.rotation.x = -Math.PI / 2; tip.position.z = -0.19; fpNock.add(tip);
+  const fl = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.003, 0.045), lam('#ff6f5e')); fl.position.z = 0.15; fpNock.add(fl); }
+const fpBowAt = new THREE.Vector3(0.24, -0.2, -0.72);
 let fpKey = '';
 function updFpItem() {
   if (!me) return;
@@ -2209,6 +2368,8 @@ function updFpItem() {
   fpMitt.material = teamMat[me.team].solid;
   fpItem.position.set(0, 0.02, -0.04); fpItem.rotation.set(-0.5, 0.25, 0.2);
   if (BLOCK_OF[me.held] !== undefined) { fpItem.rotation.set(0.3, 0.6, 0); fpItem.scale.setScalar(0.34); } else fpItem.scale.setScalar(0.42);
+  if (me.held === 'bow') { fpItem.children[0].rotation.y = 0; fpItem.rotation.set(0, 0.35, 0.3); fpItem.position.set(0, 0, 0); fpItem.scale.setScalar(0.6); }
+  if (me.held === 'pillow') { fpItem.rotation.set(-0.35, 0.35, 0.1); fpItem.scale.setScalar(0.42); }
 }
 
 // ------------------------------------------------------------------ HUD
@@ -2256,7 +2417,10 @@ const ITEM_SVG = {
   block: c => `<svg viewBox="0 0 40 40"><path d="M20 5l14 7v16l-14 7-14-7V12z" fill="${c}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M6 12l14 7 14-7M20 19v16" fill="none" stroke="#1c1838" stroke-width="2" stroke-linejoin="round" opacity=".55"/><path d="M6 12l14 7v16l-14-7z" fill="rgba(0,0,0,.14)"/></svg>`,
   ember: () => `<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="11" fill="#ff8a3d" stroke="#1c1838" stroke-width="2"/><path d="M20 4c3 5 0 7 4 9" stroke="#ffb15c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="19" r="3" fill="#ffe3a3"/></svg>`,
   seed: () => `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="9" ry="12" fill="#7fd18b" stroke="#1c1838" stroke-width="2"/><path d="M20 10c-2-4 1-6 5-7" stroke="#3f8f54" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-  bun: () => `<svg viewBox="0 0 40 40"><path d="M6 26c0-9 6-15 14-15s14 6 14 15z" fill="#e9b15f" stroke="#1c1838" stroke-width="2"/><rect x="5" y="25" width="30" height="6" rx="3" fill="#c98a3e" stroke="#1c1838" stroke-width="2"/><path d="M13 17c3 2 5 0 7 2s5 0 7 2" stroke="#fff6ea" stroke-width="2" fill="none"/></svg>`
+  bun: () => `<svg viewBox="0 0 40 40"><path d="M6 26c0-9 6-15 14-15s14 6 14 15z" fill="#e9b15f" stroke="#1c1838" stroke-width="2"/><rect x="5" y="25" width="30" height="6" rx="3" fill="#c98a3e" stroke="#1c1838" stroke-width="2"/><path d="M13 17c3 2 5 0 7 2s5 0 7 2" stroke="#fff6ea" stroke-width="2" fill="none"/></svg>`,
+  bow: () => `<svg viewBox="0 0 40 40"><path d="M10 6c14 2 24 12 24 26" fill="none" stroke="#1c1838" stroke-width="6" stroke-linecap="round"/><path d="M10 6c14 2 24 12 24 26" fill="none" stroke="#b07a4f" stroke-width="3.4" stroke-linecap="round"/><path d="M10 6l24 26" stroke="#fff6ea" stroke-width="1.6"/><path d="M8 32l18-18" stroke="#1c1838" stroke-width="2.4" stroke-linecap="round"/><path d="M26 14l-1 5 5-1z" fill="#dfe6f2" stroke="#1c1838" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  arrow: () => `<svg viewBox="0 0 40 40"><path d="M8 32L30 10" stroke="#1c1838" stroke-width="3" stroke-linecap="round"/><path d="M30 10l-2 7 7-2z" fill="#dfe6f2" stroke="#1c1838" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 32l1-6M8 32l6-1" stroke="#ff6f5e" stroke-width="3" stroke-linecap="round"/></svg>`,
+  pillow: () => `<svg viewBox="0 0 40 40"><path d="M7 12c8 3 18 3 26 0 3 6 3 12 0 17-8-3-18-3-26 0-3-5-3-11 0-17z" fill="#fff6ea" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M12 20c5 1.5 11 1.5 16 0" stroke="#9a7bff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M6 11l-2-3M34 11l2-3M6 30l-2 3M34 30l2 3" stroke="#1c1838" stroke-width="2" stroke-linecap="round"/></svg>`
 };
 function itemIcon(it) {
   if (it === 'blade') return ITEM_SVG.blade(me.blade);
@@ -2272,9 +2436,10 @@ let hotKey = '';
 function buildHotbar() {
   if (!me) { $('hotbar').innerHTML = ''; return; }
   const vis = visibleItems(); if (!vis.includes(me.held)) me.held = vis[0];
-  const key = vis.map(v => v + (me.inv[v] || 0)).join() + me.held + me.blade + me.pickT + me.axeT;
+  const cnt = it => it === 'bow' ? me.inv.arrow : it === 'pillow' ? 0 : me.inv[it];   // the bow shows its arrows
+  const key = vis.map(v => v + (cnt(v) || 0)).join() + me.held + me.blade + me.pickT + me.axeT;
   if (key === hotKey) return; hotKey = key;
-  $('hotbar').innerHTML = vis.map((it, i) => `<button class="slot${it === me.held ? ' sel' : ''}" data-it="${it}" aria-label="${it}"><span class="k">${i + 1}</span>${itemIcon(it)}${me.inv[it] ? `<span class="n tnum">${me.inv[it]}</span>` : ''}</button>`).join('');
+  $('hotbar').innerHTML = vis.map((it, i) => `<button class="slot${it === me.held ? ' sel' : ''}" data-it="${it}" aria-label="${it}"><span class="k">${i + 1}</span>${itemIcon(it)}${cnt(it) ? `<span class="n tnum">${cnt(it)}</span>` : ''}</button>`).join('');
 }
 $('hotbar').addEventListener('click', ev => { const b = ev.target.closest('.slot'); if (b && me) { me.held = b.dataset.it; buildHotbar(); } });
 let hpShown = -1;
@@ -2283,10 +2448,10 @@ function updHud() {
   const hp = Math.ceil(me.hp);
   if (hp !== hpShown) { hpShown = hp; $('hpFill').style.width = (me.hp / HP_MAX * 100) + '%'; $('hpNum').textContent = Math.max(0, hp); $('hp').classList.toggle('low', me.alive && me.hp <= 6); }
   $('arm').textContent = me.armor ? ARMOR_N[me.armor] : '';
-  // sword recharge under the crosshair
-  const ak = me.alive && me.atkCd > 0 && me.held === 'blade';
+  // bow draw under the crosshair
+  const ak = me.alive && me.drawT > 0 && me.held === 'bow';
   $('atk').classList.toggle('on', ak);
-  if (ak) $('atk').firstChild.style.transform = `scaleX(${clamp(1 - me.atkCd / ATK_CD, 0, 1).toFixed(3)})`;
+  if (ak) $('atk').firstChild.style.transform = `scaleX(${clamp(me.drawT / BOW_FULL, 0, 1).toFixed(3)})`;
   updRes(); buildHotbar();
   const near = nearStall(me);
   $('tShop').hidden = !near;
@@ -2474,11 +2639,13 @@ function simulate(dt) {
       // sneak while the key is held (or the touch toggle is on); sprint once asked for, until you stop going forward
       me.sneak = live && (held('sneak') || sneakToggle);
       if (held('sprint') || (IS_TOUCH && stick.y < -0.9)) sprintLatch = true;
-      if (f <= 0.5 || me.sneak || !live) sprintLatch = false;
+      if (f <= 0.5 || me.sneak || !live || me.drawT > 0) sprintLatch = false;
+      if (f <= 0.5) me.wtapT = 0;   // let go of forward: your next sprint hit knocks hard again
+      me.wtapT -= dt;
       me.sprintT = sprintLatch ? (me.sprintT || 0) + dt : 0;
       if (me.sprintT > 0.3 && me.onGround && Math.hypot(me.vel.x, me.vel.z) < 1) sprintLatch = false;   // ran into a wall
       me.sprint = sprintLatch;
-      physStep(me, dt, mx, mz, live && (held('jump') || tJumpHeld), me.sneak ? SNEAK : me.sprint ? SPRINT : WALK);
+      physStep(me, dt, mx, mz, live && (held('jump') || tJumpHeld), (me.sneak ? SNEAK : me.sprint ? SPRINT : WALK) * (me.drawT > 0 ? 0.45 : 1));
       me.eye += ((me.sneak ? EYE_SNEAK : EYE) - me.eye) * Math.min(1, dt * 14);   // duck down smoothly while sneaking
       genTick(me);
       if (me.pos.y < VOID_Y) killEnt(me, gms() - me.lastHitT < 10000 ? me.lastHitBy : '', 'void');
@@ -2489,9 +2656,10 @@ function simulate(dt) {
     if (e.kind !== 'bot') continue;
     e.atkCd -= dt;
     if (!e.alive) { if (!e.out && gms() >= e.respawnAt) { if (G.beds[e.team]) spawn(e); else e.out = true; } continue; }
+    e.wtapT -= dt;
     const inp = botThink(e, dt);
     e.sprint = !!inp.run;
-    physStep(e, dt, inp.mx, inp.mz, inp.jump, BOT_SPEED * (inp.run ? 1.15 : 1));
+    physStep(e, dt, inp.mx, inp.mz, inp.jump, BOT_SPEED * (inp.run ? 1.15 : 1) * (e.drawT > 0 ? 0.45 : 1));
     genTick(e);
     if (e.pos.y < VOID_Y) killEnt(e, gms() - e.lastHitT < 10000 ? e.lastHitBy : '', 'void');
   }
@@ -2541,7 +2709,7 @@ function drawEnt(e, dt, t) {
   if (e.shield > gms()) { const s = 1 + Math.sin(t * 20) * 0.04; u.body.scale.multiplyScalar(s); }
   u.blob.visible = groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01) + 1, Math.floor(e.pos.z), 3);
 }
-const flashMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const flashMat = new THREE.MeshBasicMaterial({ color: 0xff6b78 });   // hurt: a red flash
 let camBob = 0;
 function updCamera(dt, t) {
   if (me && me.alive) {
@@ -2552,7 +2720,9 @@ function updCamera(dt, t) {
     camBob += dt * sp * 2.6 * (me.onGround ? 1 : 0);
     const bob = REDUCED ? 0 : Math.sin(camBob) * 0.035 * Math.min(1, sp / 4);
     camera.position.set(me.pos.x, me.pos.y + me.eye + bob, me.pos.z);
-    camera.rotation.set(me.pitch, me.yaw, 0, 'YXZ');
+    me.tiltT = Math.max(0, (me.tiltT || 0) - dt);
+    const tilt = S.shake && !REDUCED && me.tiltT > 0 ? Math.sin(me.tiltT / 0.35 * Math.PI) * 0.09 * me.tiltS : 0;
+    camera.rotation.set(me.pitch, me.yaw, tilt, 'YXZ');
     if (G.third) {
       fwdOf(me, _v2); const want = 4;
       const hit = rayBlock(camera.position, _v3.copy(_v2).multiplyScalar(-1), want);
@@ -2639,8 +2809,20 @@ function frame(t) {
     const sp = Math.hypot(me.vel.x, me.vel.z), bob = REDUCED ? 0 : Math.sin(camBob) * 0.012 * Math.min(1, sp / 4);
     const swT = me.swingT > 0 ? Math.sin((1 - me.swingT / 0.25) * Math.PI) : 0;
     me.swingT = Math.max(0, me.swingT - dt);
-    fpHand.position.set(0.52 + bob, -0.48 + Math.abs(bob) - swT * 0.08, -0.82 - swT * 0.16);
-    fpHand.rotation.set(swT * -0.9, swT * 0.3, swT * 0.4);
+    const dr = me.held === 'bow' ? clamp(me.drawT / BOW_FULL, 0, 1) : 0, sh = dr >= 1 ? Math.sin(t * 0.06) * 0.004 : 0;
+    if (me.held === 'bow') {   // held out in front, a little left; drawing brings it in toward the eye
+      fpHand.position.set(fpBowAt.x * Math.min(1, fpCam.aspect / 1.3) + 0.04 * (fpCam.aspect < 1) + bob - dr * 0.1, fpBowAt.y + Math.abs(bob) + dr * 0.05 + sh, fpBowAt.z + dr * 0.06);
+      fpHand.rotation.set(0, 0, 0);
+    } else {
+      fpHand.position.set(0.52 + bob, -0.48 + Math.abs(bob) - swT * 0.08, -0.82 - swT * 0.16);
+      fpHand.rotation.set(swT * -0.9, swT * 0.3, swT * 0.4);
+    }
+    const bw = fpItem.children[0] && fpItem.children[0].userData.bow;
+    if (bw) bw.str.position.x = bw.tipX + dr * 0.22;
+    fpMitt.scale.setScalar(bw ? 0.7 : 1);
+    fpHand.scale.setScalar(bw && fpCam.aspect < 1 ? 0.72 : 1);
+    fpNock.visible = !!bw && dr > 0.02;
+    if (fpNock.visible) fpNock.position.set(fpHand.position.x + 0.01, fpHand.position.y + 0.02, fpHand.position.z + 0.17);
     renderer.clearDepth(); renderer.render(fpScene, fpCam);
   }
   if (G.mode === 'play') updTags(); else if (tagEls.size) for (const el of tagEls.values()) el.style.display = 'none';
@@ -2696,7 +2878,7 @@ if (navigator.webdriver) window.__bunk = {
   give(k, n) { me.cur[k] += n; updRes(true); }, tp(x, y, z) { me.pos.set(x, y, z); me.vel.set(0, 0, 0); },
   skip(sec) { G.R.st -= sec * 1000; },
   run(sec) { for (let i = 0; i < sec * 60; i++) { simulate(STEP); stepProjs(STEP); G.R.st -= STEP * 1000; if (i % 30 === 0) hostTick(); } rebuildDirty(true); }, step(n) { for (let i = 0; i < n; i++) simulate(STEP); }, look(y, p) { me.yaw = y; me.pitch = p; },
-  hold(h, p) { hitHeld = !!h; placeHeld = !!p; }, key(code, on) { keys[code] = !!on; }, tick(n) { for (let i = 0; i < n; i++) { simulate(STEP); if (me && me.alive) playerUpdate(STEP); } }, openShop, closeShop, pause, assistCell, playerUpdate, myTarget, get held() { return [hitHeld, placeHeld, placeCd]; }
+  hold(h, p) { hitHeld = !!h; placeHeld = !!p; }, click() { clickQ = Math.min(2, clickQ + 1); }, shootArrow, projs, tryAttack, BOTD, key(code, on) { keys[code] = !!on; }, tick(n) { for (let i = 0; i < n; i++) { simulate(STEP); if (me && me.alive) playerUpdate(STEP); } }, openShop, closeShop, pause, assistCell, playerUpdate, myTarget, get held() { return [hitHeld, placeHeld, placeCd]; }
 };
 })();
 
