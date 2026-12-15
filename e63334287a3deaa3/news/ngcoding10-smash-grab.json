@@ -1,0 +1,21 @@
+{
+  "kind": "feature",
+  "title": "Smash Dudes: grabs and throws",
+  "cover": "New grab and throws",
+  "tags": ["Smash Dudes"],
+  "items": [
+    "Grab has its own button now (U, a touch button, or a gamepad's left trigger), and it goes straight through shields.",
+    "Every throw has its own move: shove them forward, swing them over your head, launch them up or slam them into the floor.",
+    "Pummel while you hold on, and mash to break free; a dial shows how long the hold has left.",
+    "Computer players now grab anyone who hides behind a shield."
+  ],
+  "es": {
+    "Smash Dudes: grabs and throws": "Smash Dudes: agarres y lanzamientos",
+    "New grab and throws": "Nuevo agarre y lanzamientos",
+    "Smash Dudes": "Smash Dudes",
+    "Grab has its own button now (U, a touch button, or a gamepad's left trigger), and it goes straight through shields.": "Agarrar ahora tiene su propio botón (U, un botón táctil o el gatillo izquierdo del mando), y atraviesa los escudos.",
+    "Every throw has its own move: shove them forward, swing them over your head, launch them up or slam them into the floor.": "Cada lanzamiento tiene su propio movimiento: empújalos hacia adelante, pásalos por encima de tu cabeza, lánzalos hacia arriba o estréllalos contra el suelo.",
+    "Pummel while you hold on, and mash to break free; a dial shows how long the hold has left.": "Golpea mientras lo tienes agarrado, y aprieta botones rápido para soltarte; un indicador muestra cuánto le queda al agarre.",
+    "Computer players now grab anyone who hides behind a shield.": "Las computadoras ahora agarran a cualquiera que se esconda detrás de un escudo."
+  }
+}

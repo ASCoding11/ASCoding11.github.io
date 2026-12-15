@@ -2,7 +2,7 @@
    is when the language is English. Fighter, move and stage names stay in English. */
 window.BackRoomLang && BackRoomLang.add({
   'The fight': 'La pelea', 'Sound on': 'Sonido sí', 'Sound off': 'Sonido no', 'Sound (M)': 'Sonido (M)', 'Pause': 'Pausa', 'Pause (Esc)': 'Pausa (Esc)',
-  'Super': 'Súper', 'Smash': 'Smash', 'Shield': 'Escudo', 'Special': 'Especial', 'Jump': 'Saltar', 'Attack': 'Atacar',
+  'Super': 'Súper', 'Smash': 'Smash', 'Grab': 'Agarrar', 'Shield': 'Escudo', 'Special': 'Especial', 'Jump': 'Saltar', 'Attack': 'Atacar',
   // menu
   'Platform fighter': 'Pelea de plataformas', '1 to 4 players': '1 a 4 jugadores',
   'Knock everyone off the stage. Every hit you take sends you further next time, so the fight gets wilder the longer it goes.': 'Saca a todos del escenario. Cada golpe que recibes hace que el próximo te mande más lejos, así que la pelea se pone más loca cuanto más dura.',
@@ -24,10 +24,10 @@ window.BackRoomLang && BackRoomLang.add({
   'Smash: hold to charge a big hit that finishes people off (left, right, up or down)': 'Smash: mantén para cargar un golpe fuerte que remata a los rivales (izquierda, derecha, arriba o abajo)',
   "Special: every fighter's own powers. Neutral fires from long range, side and down do something different for each fighter, up gets you back to the stage": 'Especial: los poderes propios de cada luchador. Neutro dispara de lejos, de lado y abajo hacen algo distinto para cada luchador, arriba te devuelve al escenario',
   'Shield. Press it just as a hit lands to parry. With left or right: roll. With down: dodge. In the air: air dodge': 'Escudo. Tócalo justo cuando llega un golpe para desviarlo. Con izquierda o derecha: rodar. Con abajo: esquivar. En el aire: esquivar en el aire',
-  'Grab, then a direction to throw (Attack hits them while you hold on). Grabs go through shields': 'Agarrar, y luego una dirección para lanzar (Atacar le pega mientras lo tienes agarrado). Los agarres atraviesan escudos',
+  'Grab: goes straight through a shield, but an attack beats it and a miss leaves you open. While you hold on, Attack or Grab hits them and a direction throws them forward, back, up or down. Shield and Attack together grab too': 'Agarrar: atraviesa el escudo, pero un ataque le gana y si fallas quedas expuesto. Mientras lo tienes agarrado, Atacar o Agarrar le pega y una dirección lo lanza hacia adelante, atrás, arriba o abajo. Escudo y Atacar juntos también agarran',
   'Super, once your bar under your damage is full. It fills as you hit and get hit': 'Súper, cuando la barra bajo tu daño está llena. Se llena al pegar y al recibir golpes',
   'Player 2 (or a second set of keys when you play alone)': 'Jugador 2 (o un segundo juego de teclas cuando juegas solo)',
-  'Stick under your left thumb, buttons under your right. Shield and Attack together grab': 'Palanca bajo el pulgar izquierdo, botones bajo el derecho. Escudo y Atacar juntos agarran',
+  'Stick under your left thumb, buttons under your right. Grab beats a shield': 'Palanca bajo el pulgar izquierdo, botones bajo el derecho. Agarrar le gana al escudo',
   'A jump, X attack, B special, Y or the right stick smash, shoulders shield, left trigger grab, right trigger super': 'A salta, X ataca, B especial, Y o la palanca derecha smash, botones de arriba escudo, gatillo izquierdo agarra, gatillo derecho súper',
   'The number by your name is the damage you have taken. The higher it is, the further each hit sends you. Fly off any side of the screen and you lose a life. Grab the corner of the stage to pull yourself back up.': 'El número junto a tu nombre es el daño que llevas. Cuanto más alto, más lejos te manda cada golpe. Si sales volando por cualquier lado de la pantalla, pierdes una vida. Agárrate de la esquina del escenario para volver a subir.',
   'Advertisement': 'Publicidad', 'Wins / matches on this device:': 'Victorias / partidas en este dispositivo:', 'Privacy': 'Privacidad',
@@ -55,11 +55,11 @@ window.BackRoomLang && BackRoomLang.add({
   // on the canvas
   'GO!': '¡YA!', 'TIME!': '¡TIEMPO!', 'GAME!': '¡FIN!', 'OUT': 'FUERA',
   '{n}: {m}!': '¡{n}: {m}!', "{n}'s shield broke!": '¡Se rompió el escudo de {n}!', '{a} knocked out {b}': '{a} sacó a {b}', '{n} fell off': '{n} se cayó',
-  'Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · super {u}': 'Mover {m} · saltar {j} · atacar {a} · smash {x} · especial {s} · escudo {d} · súper {u}',
+  'Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · grab {g} · super {u}': 'Mover {m} · saltar {j} · atacar {a} · smash {x} · especial {s} · escudo {d} · agarrar {g} · súper {u}',
   // keys
   'Move left': 'Izquierda', 'Move right': 'Derecha', 'Up / jump': 'Arriba / saltar', 'Down / drop': 'Abajo / dejarse caer', 'Shield / dodge': 'Escudo / esquivar',
   'Hold to charge, with a direction': 'Mantén para cargar, con una dirección', 'With Attack: grab': 'Con Atacar: agarrar',
   'Player 2: left': 'Jugador 2: izquierda', 'Player 2: right': 'Jugador 2: derecha', 'Player 2: up / jump': 'Jugador 2: arriba / saltar', 'Player 2: down': 'Jugador 2: abajo',
   'Player 2: attack': 'Jugador 2: atacar', 'Player 2: special': 'Jugador 2: especial', 'Player 2: shield': 'Jugador 2: escudo',
-  'Player 2: smash': 'Jugador 2: smash', 'Player 2: super': 'Jugador 2: súper', 'Sound on / off': 'Sonido sí / no'
+  'Player 2: smash': 'Jugador 2: smash', 'Player 2: grab': 'Jugador 2: agarrar', 'Goes through shields; then a direction throws': 'Atraviesa escudos; luego una dirección lanza', 'Player 2: super': 'Jugador 2: súper', 'Sound on / off': 'Sonido sí / no'
 });
