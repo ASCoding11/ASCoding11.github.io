@@ -321,7 +321,7 @@
     { d: 'beatvault', n: 'Geometry Run', st: [{ k: 'levels', l: 'Levels cleared (of 6)', chip: 'Levels', f: 'n', u: 'level', hi: 6 },
       { k: 'keys', l: 'Gold discs (of 18)', chip: 'Discs', f: 'n', u: 'disc', hi: 18 },
       { k: 'clears', l: 'Clears (all time)', chip: 'Clears', f: 'n', u: 'clear', rate: 1 / 60 }] },
-    { d: 'halfsky', n: 'Halfsky', gone: 1, st: [{ k: 'levels', l: 'Levels cleared (of 6)', chip: 'Levels', f: 'n', u: 'level', hi: 6 },
+    { d: 'halfsky', n: 'Halfsky', st: [{ k: 'levels', l: 'Levels cleared (of 6)', chip: 'Levels', f: 'n', u: 'level', hi: 6 },
       { k: 'endless', l: 'Longest Endless run', chip: 'Endless', f: 'm', hi: 100000 },
       { k: 'clears', l: 'Clears (all time)', chip: 'Clears', f: 'n', u: 'clear', rate: 1 / 60 }] },
     { d: 'odd-one-out', n: 'Props vs Hunters', st: [{ k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },

@@ -59,7 +59,7 @@
   // back, take its row out of here (and add it to GAMES if it's a game, not a daily puzzle). The Archive tab (archive.js) lists
   // exactly these, so a game taken out of here leaves the Archive too.
   var ARCHIVED = [
-    ['abyssal', 'Abyssal'], ['flickerwood', 'Flickerwood'], ['hail-mary', 'Hail Mary'], ['halfsky', 'Halfsky'],
+    ['abyssal', 'Abyssal'], ['flickerwood', 'Flickerwood'], ['hail-mary', 'Hail Mary'],
     ['kartwheel', 'Kartwheel'], ['patchwork-tower', 'Patchwork Tower'], ['quarry', 'Quarry'], ['starhop', 'Starhop'],
     ['tidewick', 'Tidewick'],
     ['back-four', 'Back Four', 'p'], ['crossbar', 'Crossbar', 'p'], ['crosslet', 'Crosslet', 'p'], ['deadline-day', 'Deadline Day', 'p'],

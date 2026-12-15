@@ -1550,7 +1550,7 @@
   // archived gets no "All new" cover, no Play button and no New game chip, so nothing here opens a game that is off the
   // lists. Add a folder here when a game is archived.
   var GONE = ' starhop quarry kartwheel abyssal hail-mary top-bins crosslet outline sleight scout-report teamsheet deadline-day' +
-    ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood halfsky warmer tidewick' +
+    ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood warmer tidewick' +
     ' ';
   function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(function (g) { return g && GONE.indexOf(' ' + g.d + ' ') < 0; }) : []; }
   // Snapshots: plain relative paths inside the Back Room folder only (no scheme, no //, no ..), at most 3.
