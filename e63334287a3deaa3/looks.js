@@ -644,8 +644,8 @@
     });
     // only the outermost of nested cards
     found=found.filter(function(e){for(var p=e.parentElement;p;p=p.parentElement)if(found.indexOf(p)>=0)return false;return true});
-    cards.forEach(function(c){if(found.indexOf(c)<0){c.removeAttribute('data-lk-card');c.removeAttribute('data-lk-rel');c.removeAttribute('data-lk-thin')}});
-    found.forEach(function(c){c.setAttribute('data-lk-card','');c.toggleAttribute('data-lk-thin',c.getBoundingClientRect().height<130);if(look==='dune'&&!c.hasAttribute('data-lk-rel')&&getComputedStyle(c).position==='static')c.setAttribute('data-lk-rel','')});cards=found;
+    cards.forEach(function(c){if(found.indexOf(c)<0){c.removeAttribute('data-lk-card');c.removeAttribute('data-lk-rel');c.style.removeProperty('--lk-c')}});
+    found.forEach(function(c){c.setAttribute('data-lk-card','');var rc=c.getBoundingClientRect();c.style.setProperty('--lk-c',Math.round(Math.max(70,Math.min(300,rc.width*.55,rc.height*1.1)))+'px');if(look==='dune'&&!c.hasAttribute('data-lk-rel')&&getComputedStyle(c).position==='static')c.setAttribute('data-lk-rel','')});cards=found;
   }
   var CARD_CSS='html[data-look="doom"] [data-lk-card]{box-shadow:0 0 0 1px rgba(61,255,134,.28),0 0 22px -2px rgba(61,255,134,.32),0 0 60px -18px rgba(61,255,134,.5)!important;transition:box-shadow .3s}'+
     '@media (hover:hover){html[data-look="doom"] [data-lk-card]:hover{box-shadow:0 0 0 1px rgba(61,255,134,.6),0 0 28px 0 rgba(61,255,134,.45),0 0 80px -14px rgba(61,255,134,.65)!important}}'+
@@ -665,12 +665,44 @@
     }
     return c.toDataURL('image/png');
   }
+  // A corner of sand, drawn for the top-right corner (flip: turned round for the bottom-left): a mound hugging the
+  // corner with a lumpy edge and its own grain, then scattered grains thinning out across the card.
+  function dustCorner(night,flip){
+    var N=400,c=document.createElement('canvas');c.width=c.height=N;var g=c.getContext('2d');
+    if(flip){g.translate(N,N);g.rotate(Math.PI)}
+    var cx=N,cy=0,R0=N*.34,bumps=[];for(var i=0;i<7;i++)bumps.push([Math.random()*6.28,.05+Math.random()*.09,2+Math.random()*5]);
+    function rad(t){var r=R0;bumps.forEach(function(b){r+=R0*b[1]*Math.sin(t*b[2]+b[0])});return r}
+    var base=night?[138,100,68]:[214,172,116],hi=night?[201,162,122]:[242,214,166],lo=night?[96,66,42]:[176,130,78];
+    // the mound, in soft layers so its edge melts into the card
+    for(var L=0;L<5;L++){
+      var k=1-L*.13;g.beginPath();
+      for(var j=0;j<=40;j++){var t=Math.PI/2+j/40*Math.PI/2,r=rad(t)*k;g.lineTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r)}
+      g.lineTo(cx,cy);g.closePath();g.fillStyle='rgba('+base.join(',')+','+(night?.24:.28)+')';g.fill();
+    }
+    // grain inside the mound and a lit rim
+    for(i=0;i<2600;i++){
+      var tt=Math.PI/2+Math.random()*Math.PI/2,rr=Math.pow(Math.random(),.7)*rad(tt)*1.02,x=cx+Math.cos(tt)*rr,y=cy+Math.sin(tt)*rr;
+      var col=Math.random()<.5?hi:lo;g.fillStyle='rgba('+col.join(',')+','+(.25+Math.random()*.45).toFixed(2)+')';
+      var sz=.8+Math.random()*1.8;g.fillRect(x,y,sz,sz);
+    }
+    g.strokeStyle='rgba('+lo.join(',')+','+(night?.35:.3)+')';g.lineWidth=7;g.beginPath();
+    for(j=0;j<=40;j++){t=Math.PI/2+j/40*Math.PI/2;r=rad(t)*.93;if(!j)g.moveTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r);else g.lineTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r)}g.stroke();
+    g.strokeStyle='rgba('+hi.join(',')+','+(night?.45:.6)+')';g.lineWidth=2;g.beginPath();
+    for(j=0;j<=40;j++){t=Math.PI/2+j/40*Math.PI/2;r=rad(t)*.98;if(!j)g.moveTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r);else g.lineTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r)}g.stroke();
+    // scattered grains, thick near the mound and thinning out
+    for(i=0;i<1700;i++){
+      tt=Math.PI/2+Math.random()*Math.PI/2;var d=rad(tt)*(1+Math.pow(Math.random(),2.2)*1.9);x=cx+Math.cos(tt)*d;y=cy+Math.sin(tt)*d;
+      var f=1-(d/rad(tt)-1)/1.9;col=Math.random()<(night?.7:.45)?hi:lo;
+      g.fillStyle='rgba('+col.join(',')+','+((.15+Math.random()*.5)*f).toFixed(2)+')';sz=(.6+Math.random()*1.6)*(.6+.6*f);
+      g.beginPath();g.arc(x,y,sz,0,6.2832);g.fill();
+    }
+    return c.toDataURL('image/png');
+  }
   function dustCSS(night){
-    var a=dustTile(200,200,night?440:520,false,night),b=dustTile(200,64,night?520:620,true,night),t=night?'214,170,118':'176,120,62';
+    var a=dustTile(200,200,night?260:300,false,night),tr=dustCorner(night,false),bl=dustCorner(night,true);
     return 'html[data-look="dune"] [data-lk-rel]{position:relative}'+
-      'html[data-look="dune"] [data-lk-card]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;'+
-      'background:url('+b+') repeat-x left bottom/200px 64px,linear-gradient(to top,rgba('+t+',.22),rgba('+t+',.04) 30%,rgba('+t+',.04)),url('+a+') repeat 0 0/200px 200px}'+
-      'html[data-look="dune"] [data-lk-card][data-lk-thin]::after{background:url('+a+') repeat 0 0/200px 200px;opacity:.6}';
+      'html[data-look="dune"] [data-lk-card]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;'+
+      'background:url('+tr+') no-repeat right top/var(--lk-c,220px) var(--lk-c,220px),url('+bl+') no-repeat left bottom/var(--lk-c,220px) var(--lk-c,220px),url('+a+') repeat 0 0/200px 200px}';
   }
   // Sand on the cards: a low drift along part of each top edge, a little heap at a bottom corner, and grains that
   // blow along the top, spill off the corner and trickle down the side. Drawn on the moving canvas under the page,
@@ -744,7 +776,7 @@
     if(bgC){bgC.remove();bgC=null}if(fxC){fxC.remove();fxC=null}scene=null;W=H=0;
     if(styleEl){styleEl.remove();styleEl=null}
     root.removeAttribute('data-look');root.classList.remove('lk-night');restoreTheme();if(cd){cd.remove();cd=null}
-    cards.forEach(function(c){c.removeAttribute('data-lk-card');c.removeAttribute('data-lk-rel');c.removeAttribute('data-lk-thin')});cards=[];
+    cards.forEach(function(c){c.removeAttribute('data-lk-card');c.removeAttribute('data-lk-rel');c.style.removeProperty('--lk-c')});cards=[];
   }
   function startPage(){
     stopPage();look=chosen();updateButton();
