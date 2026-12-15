@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.99.3', title: 'Rimshot: fairer custom players, new pictures', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Players you build can now have up to 4 in a skill, and speed plus jump can add up to 6 at most, so no build beats the whole roster any more.',
+      'Nav, Otis and Pip each moved a point or two so they keep up with the rest.',
+      'New pictures of the all-male roster, and the creator fits better on small phones and iPads.']},
     {date: '2026-12-15', version: '2.99.2', title: 'Bed Battles: smarter bots and a sunrise finish', kind: 'fix',
      tags: ['Bed Battles'], items: [
       'Bots no longer freeze when an enemy is across a gap they can\'t bridge.',

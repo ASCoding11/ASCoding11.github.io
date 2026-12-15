@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: fairer custom players, new pictures": "Rimshot: jugadores creados más justos y fotos nuevas",
+    "Rimshot": "Rimshot",
+    "Players you build can now have up to 4 in a skill, and speed plus jump can add up to 6 at most, so no build beats the whole roster any more.": "Los jugadores que creas ahora pueden tener hasta 4 en cada habilidad, y velocidad más salto suman como mucho 6, así que ningún jugador creado le gana a todo el plantel.",
+    "Nav, Otis and Pip each moved a point or two so they keep up with the rest.": "Nav, Otis y Pip cambiaron uno o dos puntos para estar a la altura del resto.",
+    "New pictures of the all-male roster, and the creator fits better on small phones and iPads.": "Fotos nuevas del plantel, ahora todo masculino, y el creador se ve mejor en teléfonos pequeños y iPads.",
     "Bed Battles: smarter bots and a sunrise finish": "Bed Battles: bots más listos y final al amanecer",
     "Bed Battles": "Bed Battles",
     "Bots no longer freeze when an enemy is across a gap they can't bridge.": "Los bots ya no se quedan quietos cuando un rival está al otro lado de un hueco que no pueden cruzar.",
