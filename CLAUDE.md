@@ -30,6 +30,8 @@ When adding a game:
 - Add a `kind: 'game'` What's new entry for it as a new file in `e63334287a3deaa3/news/` (see the README there), with the game in `games`, its phone thumbnail as `img` and its Spanish in `es`, so it gets an "All new" cover with a Play button in What's new.
 - Make it playable on a phone: on-screen touch controls shown only on touch screens (see how Shell Crackers or Kartwheel do it), with nothing overlapping in portrait or with the phone sideways. Then add it to the phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and a 560 × 350 thumbnail in `e63334287a3deaa3/m/thumbs/`.
 
+When renaming a game, keep its folder and saved data as they are, and add its previous name to `OLD_NAMES` in `e63334287a3deaa3/gamesearch.js` (so searching the old name still finds it) and the old address to `GO` or `OLD` in `404.html` (so ascoding11.com/<old-name> still opens it).
+
 ## Skills
 
 `.claude/skills/` has this repo's own skills (game-graphics, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
