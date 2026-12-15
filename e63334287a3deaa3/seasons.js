@@ -44,8 +44,12 @@
   // look steps aside (current() gives 'none') and comes back when it's turned off (the site-look event).
   (function(){if(window.BackRoomLooks)return;var me=document.currentScript&&document.currentScript.src;if(!me)return;
     var l=document.createElement('script');l.src=me.replace(/seasons\.js[^\/]*$/,'looks.js?v=20261215');l.defer=true;document.head.appendChild(l)})();
+  // While the themes run (looks.js, until the end of Sunday 20 Dec 2026, Eastern) there is no season look: Doomsday,
+  // Dune Sea or Basic. After LOOKS_TO the holiday look comes back by itself.
+  var LOOKS_TO=Date.UTC(2026,11,21,5,0,0);
   function lookOn(){
     try{var q=new URLSearchParams(location.search).get('look');if(q==='doom'||q==='dune')return true;if(q==='none')return false}catch(e){}
+    if(Date.now()>=LOOKS_TO)return false;
     try{var v=localStorage.getItem('look');return v==='doom'||v==='dune'}catch(e){return false}
   }
   var FALL_FROM=[9,22],FALL_TO=[11,26]; // month, day (inclusive); winter runs from the day after FALL_TO to the end of February
@@ -983,7 +987,7 @@
     if(still){step(0);draw()}else play();
   }
   // forced: 'winter' is winter without the holidays, 'holiday' is winter with them
-  function current(){if(lookOn())return 'none';return forced==='holiday'?'winter':forced||seasonFor(new Date())}
+  function current(){if(lookOn()||(!forced&&Date.now()<LOOKS_TO))return 'none';return forced==='holiday'?'winter':forced||seasonFor(new Date())}
   function holidayNow(){return forced==='holiday'||(!forced&&seasonFor(new Date())==='winter'&&holidayFor(new Date()))}
 
   /* ---------- the on/off button ---------- */

@@ -1,0 +1,24 @@
+{
+  "kind": "feature",
+  "theme": true,
+  "title": "Two new looks: Doomsday and Dune Sea",
+  "cover": "Make your choice",
+  "img": "looks.jpg",
+  "tags": ["Doomsday", "Dune Sea"],
+  "items": [
+    "Pick Doomsday for a storm-lit green citadel, or Dune Sea for drifting sand and a sandworm rising from the dunes.",
+    "Your buttons turn green or brown to match, and a countdown next to the title ticks down to release night.",
+    "Doomsday cards glow green, and Dune Sea leaves a layer of sand on every card.",
+    "Change your pick or go back to Basic any time with 🎨 at the bottom of the page. Both looks run until Sunday night."
+  ],
+  "es": {
+    "Two new looks: Doomsday and Dune Sea": "Dos estilos nuevos: Doomsday y Dune Sea",
+    "Make your choice": "Elige tu bando",
+    "Doomsday": "Doomsday",
+    "Dune Sea": "Dune Sea",
+    "Pick Doomsday for a storm-lit green citadel, or Dune Sea for drifting sand and a sandworm rising from the dunes.": "Elige Doomsday para una ciudadela verde bajo la tormenta, o Dune Sea para arena que vuela y un gusano de arena que sale de las dunas.",
+    "Your buttons turn green or brown to match, and a countdown next to the title ticks down to release night.": "Tus botones se vuelven verdes o marrones a juego, y una cuenta atrás junto al título marca los días hasta la noche del estreno.",
+    "Doomsday cards glow green, and Dune Sea leaves a layer of sand on every card.": "En Doomsday las tarjetas brillan en verde, y Dune Sea deja una capa de arena en cada tarjeta.",
+    "Change your pick or go back to Basic any time with 🎨 at the bottom of the page. Both looks run until Sunday night.": "Cambia de elección o vuelve a Básico cuando quieras con 🎨 al final de la página. Los dos estilos duran hasta el domingo por la noche."
+  }
+}

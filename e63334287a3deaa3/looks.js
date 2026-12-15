@@ -44,6 +44,11 @@
 (function(){
   if(window.BackRoomLooks)return;
   var KEY='look',SEEN='look:intro',LOOKS=['doom','dune'];
+  // The themes run until the end of Sunday 20 December 2026, Eastern time (21 Dec 05:00 UTC). Until then seasons.js
+  // shows no season look, so the choice is Doomsday, Dune Sea or Basic (no scene); after it the looks switch off and the
+  // holiday look comes back. seasons.js has the same date (LOOKS_TO).
+  var LOOKS_TO=Date.UTC(2026,11,21,5,0,0);
+  function running(){return Date.now()<LOOKS_TO}
   var root=document.documentElement;
   var mqDark=matchMedia('(prefers-color-scheme: dark)'),mqStill=matchMedia('(prefers-reduced-motion: reduce)');
   var phone=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
@@ -51,7 +56,7 @@
   var urlLook,openAtStart=false;
   try{var qs=new URLSearchParams(location.search),ql=qs.get('look');if(ql==='none'||LOOKS.indexOf(ql)>=0)urlLook=ql;openAtStart=qs.get('looks')==='1'}catch(e){}
   function stored(){try{var v=localStorage.getItem(KEY);return LOOKS.indexOf(v)>=0?v:null}catch(e){return null}}
-  function chosen(){return urlLook!==undefined?(urlLook==='none'?null:urlLook):stored()}
+  function chosen(){if(urlLook!==undefined)return urlLook==='none'?null:urlLook;return running()?stored():null}
 
   // Spanish (lang.js)
   (function es(n){if(!window.BackRoomLang){if(n<100)setTimeout(function(){es(n+1)},100);return}BackRoomLang.add({
@@ -67,7 +72,7 @@
     'An ocean of dunes under a white-hot sun, or under two moons and a sky full of stars when your page is dark. Wind tears sand off the crests, spice glitters in the air and an ornithopter drones across the haze. Then the ground starts to tremble: a colossal sandworm breaches from the dunes, its jaws blooming open into rings of teeth, arcs over and dives back under in a spray of sand.':
       'Un océano de dunas bajo un sol blanco y ardiente, o bajo dos lunas y un cielo lleno de estrellas cuando tu página es oscura. El viento arranca arena de las crestas, la especia brilla en el aire y un ornitóptero cruza la bruma. Después el suelo empieza a temblar: un gusano de arena colosal sale de las dunas, abre sus fauces en anillos de dientes, se arquea y vuelve a hundirse en una lluvia de arena.',
     'Sandworm':'Gusano de arena','Blowing sand':'Arena al viento','Spice glow':'Brillo de especia','Day and night':'Día y noche',
-    'Keep the season look':'Seguir con el estilo de temporada','Close':'Cerrar','Themes':'Temas','Day':'Día','Night':'Noche',
+    'Keep the season look':'Seguir con el estilo de temporada','Basic (no theme)':'Básico (sin tema)','Close':'Cerrar','Themes':'Temas','Day':'Día','Night':'Noche',
     'Pick a theme for the page':'Elegí un tema para la página','Make your choice':'Elegí tu lado','Change it any time with 🎨 at the bottom of the page.':'Cambialo cuando quieras con 🎨 al final de la página.',
     'arrives in':'llega en','Out now':'Ya salió','Happy birthday, Grey Zittman!':'¡Feliz cumpleaños, Grey Zittman!'
   })})(0);
@@ -636,7 +641,7 @@
   // by itself (a page left open removes it at midnight). It takes the look's style when one is on.
   var BDAY_FROM=Date.UTC(2026,11,15,5,0,0),BDAY_TO=Date.UTC(2026,11,16,5,0,0),BDAY_TEXT='Happy birthday, Grey Zittman!',bday=null;
   var BDAY_CSS='@keyframes lkBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}'+
-    '.lk-bday{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 14px;padding:6px 14px 6px 10px;border-radius:999px;font:600 13px/1.2 var(--body,system-ui,sans-serif);background:var(--panel);border:1px solid var(--line);color:var(--ink)}'+
+    '.lk-bday{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:12px auto 14px;padding:6px 14px 6px 10px;border-radius:999px;font:600 13px/1.2 var(--body,system-ui,sans-serif);background:var(--panel);border:1px solid var(--line);color:var(--ink)}'+
     '.lk-bday .lk-cake{display:inline-block;font-size:16px;animation:lkBob 2.4s ease-in-out infinite}'+
     'html[data-look="doom"] .lk-bday{background:linear-gradient(180deg,#0C1D12,#030805);border-color:#2C8A4F;color:#C8FFDC;box-shadow:0 0 22px -6px rgba(61,255,134,.6)}'+
     'html[data-look="doom"] .lk-bday b{font-family:"Cinzel",Georgia,serif;font-weight:900;letter-spacing:.04em;color:#E6FFF0;text-shadow:0 0 10px rgba(61,255,134,.85)}'+
@@ -648,12 +653,15 @@
     var now=Date.now(),on=now>=BDAY_FROM&&now<BDAY_TO;
     if(!on){if(bday){bday.remove();bday=null}return}
     if(!document.getElementById('lk-bday-css')){var st=document.createElement('style');st.id='lk-bday-css';st.textContent=BDAY_CSS;document.head.appendChild(st)}
-    if(bday&&bday.isConnected)return;
-    var host=document.querySelector('.wrap')||document.body;
-    bday=document.createElement('div');bday.className='lk-bday';bday.setAttribute('role','note');
-    bday.innerHTML='<span class="lk-cake" aria-hidden="true">🎂</span><b></b><span class="lk-cake" aria-hidden="true">🎉</span>';
-    bday.querySelector('b').textContent=BDAY_TEXT;
-    host.insertBefore(bday,host.firstChild);
+    if(!bday){
+      bday=document.createElement('div');bday.className='lk-bday';bday.setAttribute('role','note');
+      bday.innerHTML='<span class="lk-cake" aria-hidden="true">🎂</span><b></b><span class="lk-cake" aria-hidden="true">🎉</span>';
+      bday.querySelector('b').textContent=BDAY_TEXT;
+    }
+    // just under the suggestion box (feedback.js's #fbk, which can arrive later), else at the top of the page
+    var fb=document.getElementById('fbk');
+    if(fb&&fb.parentNode){if(fb.nextSibling!==bday)fb.parentNode.insertBefore(bday,fb.nextSibling)}
+    else if(!bday.isConnected){var host=document.querySelector('.wrap')||document.body;host.insertBefore(bday,host.firstChild)}
   }
 
   /* ---------- the cards: a green glow (Doomsday), sand in their corners (Dune Sea) ---------- */
@@ -701,9 +709,9 @@
     if(flip){g.translate(N,N);g.rotate(Math.PI)}
     var hi=night?[214,178,134]:[238,206,156],mid=night?[170,128,88]:[206,160,102],lo=night?[112,78,50]:[160,110,58],D=N*1.05;
     var wash=g.createRadialGradient(N,0,0,N,0,N*.75);
-    wash.addColorStop(0,'rgba('+mid.join(',')+','+(night?.42:.5)+')');wash.addColorStop(.45,'rgba('+mid.join(',')+','+(night?.14:.16)+')');wash.addColorStop(1,'rgba('+mid.join(',')+',0)');
+    wash.addColorStop(0,'rgba('+mid.join(',')+','+(night?.55:.62)+')');wash.addColorStop(.45,'rgba('+mid.join(',')+','+(night?.2:.22)+')');wash.addColorStop(1,'rgba('+mid.join(',')+',0)');
     g.fillStyle=wash;g.fillRect(0,0,N,N);
-    for(var i=0;i<14000;i++){
+    for(var i=0;i<20000;i++){
       var t=Math.PI/2+Math.random()*Math.PI/2,d=D*Math.pow(Math.random(),1.9),x=N+Math.cos(t)*d,y=Math.sin(t)*d;
       var f=Math.max(0,1-d/D),col=Math.random()<(night?.55:.4)?hi:Math.random()<.6?mid:lo;
       var a=Math.min(1,.12+.9*Math.pow(f,1.6))*(.55+Math.random()*.45),sz=(.7+Math.random()*1.7)*(.7+.6*f);
@@ -713,7 +721,7 @@
     return c.toDataURL('image/png');
   }
   function dustCSS(night){
-    var a=dustTile(200,200,night?260:300,false,night),tr=dustCorner(night,false),bl=dustCorner(night,true);
+    var a=dustTile(200,200,night?380:440,false,night),tr=dustCorner(night,false),bl=dustCorner(night,true);
     return 'html[data-look="dune"] [data-lk-rel]{position:relative}'+
       'html[data-look="dune"] [data-lk-card]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;'+
       'background:url('+tr+') no-repeat right top/var(--lk-c,220px) var(--lk-c,220px),url('+bl+') no-repeat left bottom/var(--lk-c,220px) var(--lk-c,220px),url('+a+') repeat 0 0/200px 200px}';
@@ -792,6 +800,7 @@
   var btn=null;
   function updateButton(){
     if(!document.body)return;
+    if(!running()&&urlLook===undefined){if(btn){btn.remove();btn=null}return}
     if(!btn){
       btn=document.createElement('button');btn.type='button';btn.className='look-toggle';btn.textContent='🎨';
       btn.style.cssText='font:inherit;font-size:14px;line-height:1;color:inherit;background:none;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;padding:6px 9px;margin:-10px 0 -10px 8px;cursor:pointer;vertical-align:middle;opacity:.85';
@@ -901,7 +910,7 @@
     box.appendChild(el('p','lk-kick','New · Site themes'));
     var h=el('h2','','Make your choice');h.id='lk-h';box.appendChild(h);
     var grid=el('div','lk-grid');grid.appendChild(card('doom'));grid.appendChild(card('dune'));box.appendChild(grid);
-    var ft=el('div','lk-foot'),sb=el('button','lk-season','Keep the season look');sb.type='button';sb.addEventListener('click',function(){set(null);refresh()});
+    var ft=el('div','lk-foot'),sb=el('button','lk-season','Basic (no theme)');sb.type='button';sb.addEventListener('click',function(){set(null);refresh()});
     ft.appendChild(sb);ft.appendChild(el('p','lk-note','Change it any time with 🎨 at the bottom of the page.'));box.appendChild(ft);
     veil.appendChild(box);document.body.appendChild(veil);
     veil.addEventListener('click',function(e){if(e.target===veil)close()});
@@ -945,7 +954,8 @@
   window.addEventListener('storage',function(e){if(e.key===KEY&&urlLook===undefined){startPage();try{window.dispatchEvent(new CustomEvent('site-look',{detail:chosen()}))}catch(x){}}});
   // a game opened over the page hides it: stop drawing
   setInterval(function(){
-    tickBirthday();tickCountdown();if(look&&++scanT%3===0)scanCards();
+    tickBirthday();if(look&&!running()&&urlLook===undefined){startPage();try{window.dispatchEvent(new CustomEvent('site-look',{detail:null}))}catch(e){}}
+    tickCountdown();if(look&&++scanT%3===0)scanCards();
     if(!scene||still)return;
     var e=document.elementFromPoint(innerWidth/2,innerHeight/2),c=!!(e&&e.tagName==='IFRAME');
     if(c!==covered){covered=c;if(!c)loop()}
@@ -955,7 +965,7 @@
   function init(){
     startPage();tickBirthday();
     var seen=false;try{seen=localStorage.getItem(SEEN)==='1'}catch(e){}
-    if(openAtStart)setTimeout(open,300);else if(!seen&&!look)setTimeout(function(){if(!document.querySelector('.lk-veil'))open()},1600);
+    if(openAtStart)setTimeout(open,300);else if(!seen&&!look&&running())setTimeout(function(){if(!document.querySelector('.lk-veil'))open()},1600);
   }
   if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
 })();
