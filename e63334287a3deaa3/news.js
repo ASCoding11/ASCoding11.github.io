@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.94', title: 'New Archive tab: every game we took off the lists', kind: 'feature',
+     tags: ['Archive'], items: [
+      'A new Archive tab at the end of the game types lists every game we took off the lists, grouped by type.',
+      'It\'s a short list with small pictures that scrolls in its own box, so the page stays short.',
+      'Tap Play to open any of them, with your saved progress still there. Game search finds them too.']},
     {date: '2026-12-15', version: '2.93', title: 'Smash Dudes: grabs and throws', kind: 'feature',
      cover: 'New grab and throws', tags: ['Smash Dudes'], items: [
       'Grab has its own button now (U, a touch button, or a gamepad\'s left trigger), and it goes straight through shields.',

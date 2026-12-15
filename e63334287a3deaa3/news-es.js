@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New Archive tab: every game we took off the lists": "Nueva pestaña Archivo: todos los juegos que sacamos de las listas",
+    "Archive": "Archivo",
+    "A new Archive tab at the end of the game types lists every game we took off the lists, grouped by type.": "Una nueva pestaña Archivo, al final de los tipos de juego, muestra todos los juegos que sacamos de las listas, agrupados por tipo.",
+    "It's a short list with small pictures that scrolls in its own box, so the page stays short.": "Es una lista compacta con imágenes pequeñas que se desplaza dentro de su propio recuadro, así la página no se alarga.",
+    "Tap Play to open any of them, with your saved progress still there. Game search finds them too.": "Toca Jugar para abrir cualquiera, con tu progreso guardado todavía ahí. La búsqueda de juegos también los encuentra.",
     "Smash Dudes: grabs and throws": "Smash Dudes: agarres y lanzamientos",
     "New grab and throws": "Nuevo agarre y lanzamientos",
     "Smash Dudes": "Smash Dudes",
