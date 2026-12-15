@@ -1025,10 +1025,10 @@
     var btns = Array.prototype.slice.call(nav.querySelectorAll('[data-go]'));
     if (!btns.length) return;
     function secOf(b) { var h = byId(b.getAttribute('data-go')); return h && h.closest('section.gs'); }
-    function count() {
+    function count() {   // li.ga-it: the Archive's rows (archive.js)
       btns.forEach(function (b) {
         var s = secOf(b), sm = b.querySelector('small'); if (!s || !sm) return;
-        var n = s.querySelectorAll('article.gc, article.pz').length; if (sm.textContent !== String(n)) sm.textContent = String(n);
+        var n = s.querySelectorAll('article.gc, article.pz, li.ga-it').length; if (sm.textContent !== String(n)) sm.textContent = String(n);
         sm.setAttribute('data-noi18n', '');
       });
     }

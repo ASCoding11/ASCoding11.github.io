@@ -14,6 +14,8 @@
   L.add({
     // Counts in the game-type buttons, section heads and chips.
     '{p} puzzles + {g} games': '{p} puzles + {g} juegos', '1 game': '1 juego',
+    // The Archive tab and its heading (archive.js adds the words of its list).
+    'Archive': 'Archivo', 'Every game we took off the lists. They still open, with your saves.': 'Todos los juegos que sacamos de las listas. Todavía se abren, con tu progreso.',
     'Online · up to {n}': 'En línea · hasta {n}', 'Online': 'En línea',
     // Card links (aria-labels).
     "Open Slipstream": "Abrir Slipstream", "More about Slipstream": "Más sobre Slipstream",

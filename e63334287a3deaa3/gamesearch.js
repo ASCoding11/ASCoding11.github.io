@@ -8,7 +8,8 @@
  * so a MutationObserver puts the box back in front of it whenever it moves.
  *
  * What it searches: every game card (article.gc: its name, short line, genre badge, chips and longer description),
- * every puzzle tile (article.pz) and, on the phone page, every tile (button.tile: name and line), plus the name of
+ * every puzzle tile (article.pz) and, on the phone page, every tile (button.tile: name and line), every row of the
+ * Archive (li.ga-it, archive.js: found by its name, line, game type or the word "archived"), plus the name of
  * the section or row it's in, its folder name and its old names (OLD_NAMES below), so "racing", "shooter", "word",
  * "egg", "spire" or "Kerfuffle" all find something. Every word typed must appear somewhere (in any order); accents and
  * punctuation are ignored. A game found by an old name gets a note on the line under the box ("Kerfuffle is now
@@ -136,14 +137,28 @@
         var txt = t.textContent + ' ' + (row && row.tagName === 'H3' ? row.textContent : '') + ' ' + modeOf(grid);
         out.push({ el: t, txt: norm(txt), more: norm(f) + ' ' + oldOf(f), f: f, name: nm ? nm.textContent.trim() : '' });
       });
+      archived(out);
     } else {
       document.querySelectorAll('.br-games section.gs:not(.gs-favs):not(.gs-new) article.gc, .br-games article.pz').forEach(function (c) {   // not the copies in Favorites (favorites.js) and New (newest.js)
         var s = c.closest('section.gs'), h = s && s.querySelector('h2'), f = folderOf(c), nm = c.querySelector('h3');
         var txt = c.textContent + ' ' + (h ? h.textContent : '');
         out.push({ el: c, txt: norm(txt), more: norm(f) + ' ' + oldOf(f), f: f, name: nm ? nm.textContent.trim() : '' });
       });
+      archived(out);
     }
     return out;
+  }
+  // The Archive's rows (archive.js), on both pages: labelled "archived", with their game type's heading.
+  function archived(out) {
+    document.querySelectorAll('.ga-box li.ga-it').forEach(function (r) {
+      var g = r.closest('.ga-grp'), h = g && g.querySelector('.ga-h');
+      var f = folderOf(r), nm = r.querySelector('.ga-nm');
+      out.push({ el: r, txt: norm(r.textContent + ' archived archive ' + (h ? h.textContent : '')), more: norm(f) + ' ' + oldOf(f), f: f, name: nm ? nm.textContent.trim() : '' });
+    });
+  }
+  function hideEmptyArchive() {
+    document.querySelectorAll('.ga-grp').forEach(function (g) { if (!g.querySelector('li.ga-it:not(.gs-hide)')) hide(g); });
+    document.querySelectorAll('.ga-box').forEach(function (b) { if (!b.querySelector('li.ga-it:not(.gs-hide)')) hide(b); });
   }
   // Phone page: the mode (Cars, Puzzles…) a row belongs to is the nearest .mode heading before it.
   function modeOf(grid) {
@@ -178,12 +193,14 @@
         if (!g.querySelector('.tile:not(.gs-hide)')) { hide(g); var h = g.previousElementSibling; if (h && h.tagName === 'H3') hide(h); }
       });
       document.querySelectorAll('#lists .mode, .wrap > .mode, .ask-sm').forEach(hide);
+      hideEmptyArchive();
     } else {
       document.querySelectorAll('.br-games section.gs').forEach(function (s) {
-        if (!s.querySelector('article.gc:not(.gs-hide), article.pz:not(.gs-hide)')) hide(s);
+        if (!s.querySelector('article.gc:not(.gs-hide), article.pz:not(.gs-hide), li.ga-it:not(.gs-hide)')) hide(s);
         else s.querySelectorAll('.pz-wrap').forEach(function (w) { if (!w.querySelector('article.pz:not(.gs-hide)')) hide(w); });
       });
-      document.querySelectorAll('.br-games .gs-ask-sm').forEach(hide);   // the puzzle-request note; the general ideas note stays
+      document.querySelectorAll('.br-games .gs-ask-sm').forEach(hide);
+      hideEmptyArchive();   // the puzzle-request note; the general ideas note stays
     }
     msg.hidden = false; msg.textContent = '';
     if (n) msg.textContent = (n === 1 ? T('1 game matches.') : T('{n} games match.', { n: n })) + (was.length ? ' ' + was.join(' ') : '');
@@ -213,7 +230,7 @@
     // Only what happens outside the box counts (its own "3 games match" line changing must not start another pass), and
     // a search is only run again when games were added or taken away, not when some other panel redraws.
     var busy = false, again = false;
-    function inGames(n) { return !!(n && n.closest && n.closest('.br-games .gc-grid, .br-games .pz-grid, #lists')); }
+    function inGames(n) { return !!(n && n.closest && n.closest('.br-games .gc-grid, .br-games .pz-grid, .ga-box, #lists')); }
     new MutationObserver(function (list) {
       var any = false;
       for (var i = 0; i < list.length; i++) {
