@@ -31,7 +31,7 @@
     'Previous': 'Anterior', 'Next': 'Siguiente', 'Less': 'Menos', 'More': 'Más',
     'Speed': 'Velocidad', 'Jumping': 'Salto', 'Shooting': 'Tiro', 'Defence': 'Defensa', 'Physicality': 'Físico',
     'Points left: {n} of {t}': 'Puntos libres: {n} de {t}', 'All {t} points spent': 'Los {t} puntos repartidos',
-    'Every baller has exactly {t} skill points, 1 to 5 in each skill. Height 1.90 m.': 'Cada jugador tiene exactamente {t} puntos de habilidad, de 1 a 5 en cada una. Altura 1,90 m.',
+    'Every baller has exactly {t} points. To keep it fair, yours gets 1 to {m} per skill and speed + jump of {sj} at most. Height 1.90 m.': 'Cada jugador tiene exactamente {t} puntos. Para que sea justo, el tuyo tiene de 1 a {m} por habilidad y velocidad + salto de {sj} como mucho. Altura 1,90 m.',
     'Spend all {t} points first.': 'Primero reparte los {t} puntos.', 'Cancel': 'Cancelar', 'Save player': 'Guardar jugador', 'Rookie': 'Novato',
     '{a} to pick, {s} to play. Or click a card.': '{a} para elegir, {s} para jugar. O haz clic en una carta.',
     'Click the BOT slot to choose who you play.': 'Haz clic en el lugar del BOT para elegir contra quién juegas.',

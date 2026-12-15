@@ -83,7 +83,7 @@ body.inmenu #hud,body.inmenu #pauseBtn,body.inmenu #prac,body.inmenu #sout{visib
 #over.so .final .d,#over.so #fB{display:none}
 
 /* Overlays */
-.ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(9,10,22,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(9,10,22,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .panel{width:min(460px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;
   background:linear-gradient(180deg,rgba(38,40,70,.97),rgba(20,22,40,.97));box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);text-align:center}
 .panel h2{margin:0 0 10px;font:400 30px/1.1 var(--f-d);letter-spacing:.02em;color:var(--ball-2)}
@@ -219,9 +219,24 @@ body.touch .touchonly{display:revert!important}
 .mkleft.over{color:#ff8f7a}
 #mk .hint{margin:6px 0 0}
 #selEdit{flex:none;width:auto;padding:11px 16px}
+#mkSave:disabled{opacity:.45;filter:grayscale(.7);box-shadow:none}
 @media (max-width:640px){
   .mkwrap{grid-template-columns:118px 1fr;gap:10px}
   .mkskills{grid-column:1/-1}
+}
+@media (max-width:640px) and (max-height:760px){
+  #mk .panel{padding:12px 14px 10px}
+  #mk .panel h2{font-size:24px;margin-bottom:6px}
+  .mklook .fld{margin-bottom:4px}
+  #mkName{padding:6px 10px}
+  .mkb{width:30px;height:30px}
+  .mkrow{grid-template-columns:5.6em 30px 1fr 30px;margin-bottom:3px}
+  .mkst{grid-template-columns:6.4em 30px 1fr 30px}
+  .mkleft{font-size:18px;margin-bottom:4px}
+  #mk .hint{font-size:12px;margin-top:4px}
+  #mkMsg:empty{display:none}
+  #mk .selfoot{margin-top:6px}
+  #mk .selfoot .cta,#mk .selfoot .ghost{padding:8px 12px}
 }
 @media (max-height:560px){
   #mk .panel{padding:8px 12px}
@@ -238,6 +253,24 @@ body.touch .touchonly{display:revert!important}
   .mkleft{font-size:17px;margin-bottom:4px}
   #mk .hint{font-size:12px}
   #selEdit{padding:8px 12px}
+}
+@media (max-height:420px){
+  .mkwrap{grid-template-columns:104px 1fr 1.15fr}
+  .mkb{width:26px;height:26px;font-size:17px}
+  .mkrow{grid-template-columns:6em 26px 1fr 26px;margin-bottom:2px;font-size:12.5px;white-space:nowrap}
+  .mkst{grid-template-columns:6em 26px 1fr 26px}
+  .mkleft{font-size:16px;margin-bottom:3px}
+  #mk .hint{font-size:11px;line-height:1.3;margin-top:3px}
+  #mk .selfoot{margin-top:4px}
+  #mk .selfoot .cta,#mk .selfoot .ghost{padding:7px 12px}
+}
+@media (max-height:360px){
+  #mk .panel h2{font-size:17px;margin-bottom:2px}
+  .mklook .fld>span{display:none}
+  .mkb{width:24px;height:24px;font-size:16px}
+  .mkrow{grid-template-columns:6em 24px 1fr 24px;margin-bottom:1px}
+  .mkst{grid-template-columns:6em 24px 1fr 24px}
+  #mk .hint{font-size:10.5px}
 }
 
 /* Results */
@@ -333,7 +366,7 @@ body.touch.playing #touch{display:block}
   .selfoot{margin-top:6px}
 }
 @media (max-height:560px){
-  .ov{padding:8px}
+  .ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
   #menu .panel{padding:10px 14px 10px}
   .logo{font-size:38px}
   .tag{margin:2px 0 8px;font-size:13.5px}
@@ -606,19 +639,21 @@ body.touch.playing #touch{display:block}
   // resistance), defence (reach, blocks, contests), physicality (body contact: driving into a set defender, or holding
   // your ground against a drive), 1 to 5, and the six always add up to exactly BUDGET (20), the same as a player made
   // in Create player (the page checks this at load). h: height in metres, which also counts (reach, blocks, dunk
-  // height); the numbers were checked in bot-vs-bot round robins (see README). Nav is the slow big body: 1 in speed
+  // height); the numbers were checked in bot-vs-bot round robins (see README). Nav is the slow big body: 2 in speed
   // and jump. bulk: how wide the body is drawn (1 if missing). beard: drawn with a beard (hair colour).
-  var BUDGET = 20, ST_MIN = 1, ST_MAX = 5;
+  // A player made in Create player has tighter limits (MK_MAX, MK_SJ), because a point of speed or jump is worth far
+  // more than one of the others in a match: with up to 5 anywhere, a well-rounded fast build beat every baller here.
+  var BUDGET = 20, ST_MIN = 1, ST_MAX = 5, MK_MAX = 4, MK_SJ = 6;
   var CHARS = [
     { id: 'juno', n: 'Jax', tag: 'Jet', h: 1.84, skin: '#8a5a3b', hair: 'crop', hc: '#20140f', jersey: '#ff5b3a', trim: '#ffd166', shorts: '#1f2a44', shoe: '#ffffff', sole: '#ff5b3a', num: 3, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
-    { id: 'otis', n: 'Otis', tag: 'The Wall', h: 2.08, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#f2f2f2', jersey: '#2f4f9e', trim: '#f2f2f2', shorts: '#2f4f9e', shoe: '#1d1d1f', sole: '#f2f2f2', num: 44, st: { spd: 2, jmp: 4, sht: 2, hnd: 3, def: 5, phy: 4 } },
+    { id: 'otis', n: 'Otis', tag: 'The Wall', h: 2.08, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#f2f2f2', jersey: '#2f4f9e', trim: '#f2f2f2', shorts: '#2f4f9e', shoe: '#1d1d1f', sole: '#f2f2f2', num: 44, st: { spd: 2, jmp: 4, sht: 3, hnd: 3, def: 5, phy: 3 } },
     { id: 'mara', n: 'Marco', tag: 'Splash', h: 1.88, skin: '#f1c7a5', hair: 'crop', hc: '#c9772f', jersey: '#11a39a', trim: '#e9fffb', shorts: '#0b5f5a', shoe: '#f7f2e9', sole: '#11a39a', num: 11, st: { spd: 3, jmp: 3, sht: 5, hnd: 3, def: 3, phy: 3 } },
     { id: 'dez', n: 'Dez', tag: 'Hops', h: 1.96, skin: '#7a4b31', hair: 'flat', hc: '#17100c', jersey: '#7b3fe4', trim: '#ffcf4a', shorts: '#7b3fe4', shoe: '#ffcf4a', sole: '#3b1d73', num: 23, st: { spd: 3, jmp: 5, sht: 3, hnd: 3, def: 3, phy: 3 } },
     { id: 'kai', n: 'Kai', tag: 'Handles', h: 1.82, skin: '#d9a27a', hair: 'cap', hc: '#1a1a1a', cap: '#e8483b', jersey: '#ffc531', trim: '#1c1c1c', shorts: '#1c1c1c', shoe: '#e8483b', sole: '#ffffff', num: 1, st: { spd: 4, jmp: 3, sht: 3, hnd: 5, def: 2, phy: 3 } },
     { id: 'rosa', n: 'Ross', tag: 'Glue', h: 1.9, skin: '#c58b62', hair: 'buzz', beard: 1, hc: '#2b1710', jersey: '#3aa655', trim: '#ffffff', shorts: '#ffffff', shoe: '#3aa655', sole: '#ffffff', num: 8, st: { spd: 3, jmp: 3, sht: 3, hnd: 4, def: 4, phy: 3 } },
     { id: 'bo', n: 'Bo', tag: 'Bulldozer', h: 2.02, skin: '#e9b98f', hair: 'buzz', hc: '#5a3b22', jersey: '#d63a6b', trim: '#ffe3ec', shorts: '#5c1430', shoe: '#ffffff', sole: '#d63a6b', num: 50, st: { spd: 3, jmp: 3, sht: 2, hnd: 3, def: 4, phy: 5 } },
-    { id: 'pip', n: 'Pip', tag: 'Spark', h: 1.76, skin: '#f3d2b5', hair: 'mohawk', hc: '#2ec4ff', jersey: '#151515', trim: '#2ec4ff', shorts: '#151515', shoe: '#2ec4ff', sole: '#151515', num: 0, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
-    { id: 'nav', n: 'Nav', tag: 'Big Body', h: 1.94, bulk: 1.3, skin: '#a8714f', hair: 'flat', hc: '#1a120d', jersey: '#5b6472', trim: '#ff9a2e', shorts: '#2c313a', shoe: '#2c313a', sole: '#ff9a2e', num: 99, st: { spd: 1, jmp: 1, sht: 5, hnd: 3, def: 5, phy: 5 } }
+    { id: 'pip', n: 'Pip', tag: 'Spark', h: 1.76, skin: '#f3d2b5', hair: 'mohawk', hc: '#2ec4ff', jersey: '#151515', trim: '#2ec4ff', shorts: '#151515', shoe: '#2ec4ff', sole: '#151515', num: 0, st: { spd: 5, jmp: 3, sht: 4, hnd: 3, def: 2, phy: 3 } },
+    { id: 'nav', n: 'Nav', tag: 'Big Body', h: 1.94, bulk: 1.3, skin: '#a8714f', hair: 'flat', hc: '#1a120d', jersey: '#5b6472', trim: '#ff9a2e', shorts: '#2c313a', shoe: '#2c313a', sole: '#ff9a2e', num: 99, st: { spd: 2, jmp: 2, sht: 5, hnd: 3, def: 5, phy: 3 } }
   ];
 
   var BOTS = {
@@ -1549,7 +1584,7 @@ body.touch.playing #touch{display:block}
 
   // ---------- exports ----------
   root.RSCore = {
-    DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, BUDGET: BUDGET, ST_MIN: ST_MIN, ST_MAX: ST_MAX, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
+    DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, BUDGET: BUDGET, ST_MIN: ST_MIN, ST_MAX: ST_MAX, MK_MAX: MK_MAX, MK_SJ: MK_SJ, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
     newMatch: newMatch, step: step, contest: contest, blockBox: blockBox, behind: behind, stunned: stunned, rnd: rnd, reachOf: reachOf
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1582,7 +1617,8 @@ function sh(hex, k) { var key = hex + k; return SHADE[key] || (SHADE[key] = shad
 
 // ---------------------------------------------------------------- your own baller (Create player, rimshot:custom)
 // One player of your own, saved as { v: 1, made, n, sk, hr, hc, bd, kit, num, st } (indexes into the lists below and
-// the six skills). Like every baller, the skills are 1 to 5 each and add up to exactly R.BUDGET. He is always the last
+// the six skills). Like every baller, the skills add up to exactly R.BUDGET; each is 1 to R.MK_MAX (4) and speed plus
+// jump is at most R.MK_SJ (6), which keeps him from beating the nine (see README). He is always the last
 // entry of CH (index CUSTOM), so save.c1 / c2 and the online `ch` work as before; until he is made his card says
 // Create player and he can't be picked.
 var MK_KEY = 'rimshot:custom', NB = CH.length, CUSTOM = NB, MK_H = 1.9;
@@ -1607,7 +1643,24 @@ function mkClean(o) {
   c.sk = ix(o.sk, MKL.skin.length); c.hr = ix(o.hr, MKL.hair.length); c.hc = ix(o.hc, MKL.hc.length); c.bd = o.bd ? 1 : 0;
   c.kit = ix(o.kit, MKL.kit.length); c.num = clamp(o.num | 0, 0, 99);
   SKN.forEach(function (k) { var v = o.st[k]; if (typeof v !== 'number' || v !== (v | 0) || v < R.ST_MIN || v > R.ST_MAX) ok = false; else c.st[k] = v; });
-  return ok && stSum(c.st) === R.BUDGET ? c : null;
+  if (!ok || stSum(c.st) !== R.BUDGET) return null;
+  mkFit(c.st);           // a player saved before the tighter limits (5s, or fast and springy) is moved inside them
+  return c;
+}
+function mkCanAdd(st, k) {
+  return st[k] < R.MK_MAX && stSum(st) < R.BUDGET && !((k === 'spd' || k === 'jmp') && st.spd + st.jmp >= R.MK_SJ);
+}
+// moves points to fit the Create player limits, keeping the total at R.BUDGET: anything over 4 and any speed + jump
+// over 6 comes off, then goes to the lowest of the other skills
+function mkFit(st) {
+  SKN.forEach(function (k) { if (st[k] > R.MK_MAX) st[k] = R.MK_MAX; });
+  while (st.spd + st.jmp > R.MK_SJ) { if (st.spd >= st.jmp) st.spd--; else st.jmp--; }
+  for (var guard = 0; stSum(st) < R.BUDGET && guard < 40; guard++) {
+    var best = null;
+    ['sht', 'hnd', 'def', 'phy', 'spd', 'jmp'].forEach(function (k) { if (mkCanAdd(st, k) && (!best || st[k] < st[best])) best = k; });
+    if (!best) break;
+    st[best]++;
+  }
 }
 function mkChar(o) {
   var k = MKL.kit[o.kit];
@@ -3296,7 +3349,7 @@ function mkBuild() {
     var row = document.createElement('div'); row.className = 'mkrow mkst';
     var l = document.createElement('span'); l.textContent = TX(STATL[k]); row.appendChild(l);
     var pp = document.createElement('span'); pp.className = 'pips'; pp.id = 'mkp_' + k;
-    for (var i = 0; i < R.ST_MAX; i++) pp.appendChild(document.createElement('i'));
+    for (var i = 0; i < R.MK_MAX; i++) pp.appendChild(document.createElement('i'));
     var minus = mkBtn('−', 'Less', function () { mkStat(k, -1); }), plus = mkBtn('+', 'More', function () { mkStat(k, 1); });
     minus.id = 'mkm_' + k; plus.id = 'mka_' + k;
     row.appendChild(minus); row.appendChild(pp); row.appendChild(plus);
@@ -3305,7 +3358,7 @@ function mkBuild() {
 }
 function mkStat(k, d) {
   var st = MKS.d.st, v = st[k] + d;
-  if (v < R.ST_MIN || v > R.ST_MAX || (d > 0 && stSum(st) >= R.BUDGET)) return;
+  if (v < R.ST_MIN || (d > 0 && !mkCanAdd(st, k))) return;
   st[k] = v; $('mkMsg').textContent = ''; mkDraw();
 }
 function mkLeft() { return R.BUDGET - stSum(MKS.d.st); }
@@ -3320,7 +3373,7 @@ function mkDraw() {
   SKN.forEach(function (k) {
     var v = o.st[k];
     [].forEach.call($('mkp_' + k).children, function (it, i) { it.className = i < v ? 'on' : ''; });
-    $('mkm_' + k).disabled = v <= R.ST_MIN; $('mka_' + k).disabled = v >= R.ST_MAX || left <= 0;
+    $('mkm_' + k).disabled = v <= R.ST_MIN; $('mka_' + k).disabled = !mkCanAdd(o.st, k);
   });
   var el = $('mkLeft');
   el.textContent = left ? TX('Points left: {n} of {t}', { n: left, t: R.BUDGET }) : TX('All {t} points spent', { t: R.BUDGET });
@@ -3342,7 +3395,7 @@ function openMk() {
   if (!$('mkStats').children.length) mkBuild();
   $('mkName').value = custom.made ? custom.n : '';
   $('mkT').textContent = TX(custom.made ? 'Edit player' : 'Create player');
-  $('mkHint').textContent = TX('Every baller has exactly {t} skill points, 1 to 5 in each skill. Height 1.90 m.', { t: R.BUDGET });
+  $('mkHint').textContent = TX('Every baller has exactly {t} points. To keep it fair, yours gets 1 to {m} per skill and speed + jump of {sj} at most. Height 1.90 m.', { t: R.BUDGET, m: R.MK_MAX, sj: R.MK_SJ });
   $('mkMsg').textContent = '';
   G.mode = 'mk'; showOnly('mk'); bodyMode(true, false);
   mkDraw();
