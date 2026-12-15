@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Halfsky: back, easier and cleaner": "Halfsky: vuelve, más fácil y más limpio",
+    "Back and easier": "Vuelve y más fácil",
+    "Halfsky": "Halfsky",
+    "Halfsky is back on the Back Room page and the phone page.": "Halfsky vuelve a la página del Back Room y a la del teléfono.",
+    "Every level now opens with a longer run-up and one lane at a time.": "Cada nivel empieza ahora con una carrerilla más larga y un solo carril a la vez.",
+    "Crystals and gap edges are more forgiving, and a slightly late press still jumps.": "Los cristales son más finos, los bordes de los huecos perdonan más y los saltos aceptan una pulsación tardía.",
+    "The tightest jumps got more room, and Endless speeds up more slowly.": "Los saltos más justos tienen más espacio, y Sin fin acelera más despacio.",
+    "A calmer sky, a slimmer progress bar and a menu that fits a phone held sideways.": "Un cielo más tranquilo, una barra de progreso más fina y un menú que cabe en el teléfono de costado.",
     "Rimshot: catch fire, new Shootout and a sharper arena": "Rimshot: enciéndete, nuevo concurso de tiro y una cancha más vistosa",
     "Catch fire!": "¡En llamas!",
     "Rimshot": "Rimshot",

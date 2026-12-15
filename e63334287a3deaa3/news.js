@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.97', title: 'Halfsky: back, easier and cleaner', kind: 'feature',
+     cover: 'Back and easier', tags: ['Halfsky'], items: [
+      'Halfsky is back on the Back Room page and the phone page.',
+      'Every level now opens with a longer run-up and one lane at a time.',
+      'Crystals and gap edges are more forgiving, and a slightly late press still jumps.',
+      'The tightest jumps got more room, and Endless speeds up more slowly.',
+      'A calmer sky, a slimmer progress bar and a menu that fits a phone held sideways.']},
     {date: '2026-12-15', version: '2.96', title: 'Rimshot: catch fire, new Shootout and a sharper arena', kind: 'feature',
      cover: 'Catch fire!', tags: ['Rimshot'], items: [
       'Make three in a row and you catch fire: burning sneakers, a flaming ball and a net that bursts into flames.',
