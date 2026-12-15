@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.97.1', title: 'Boostball: two new goal explosions for the Captains', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The site\'s two owners now have their own goal explosions: Sandworm, where a sandstorm rolls in and a giant sandworm bursts out of the pitch to swallow the ball, and Doomfire, with burning runes, lightning and a blast of red fire.',
+      'Everyone in the match sees them when an owner scores; nobody else can wear them.']},
     {date: '2026-12-15', version: '2.97', title: 'Halfsky: back, easier and cleaner', kind: 'feature',
      cover: 'Back and easier', tags: ['Halfsky'], items: [
       'Halfsky is back on the Back Room page and the phone page.',
