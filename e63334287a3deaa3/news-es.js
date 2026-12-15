@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: three courses repainted": "Golf Tour: tres campos repintados",
+    "Gorgeous new views": "Vistas nuevas y preciosas",
+    "Golf Tour": "Golf Tour",
+    "Graphics": "Gráficos",
+    "Every course has its own time of day: a gold afternoon by the sea at Saltmere, a clear morning under snow peaks at Pinecrown and the hour before sunset at Redrock.": "Cada campo tiene su propia hora del día: una tarde dorada junto al mar en Saltmere, una mañana despejada bajo picos nevados en Pinecrown y la hora antes del atardecer en Redrock.",
+    "Far hills, mountains and mesas fade into haze, so each hole has a real view behind it.": "Las colinas, montañas y mesetas lejanas se pierden en la bruma, así que cada hoyo tiene un paisaje de verdad detrás.",
+    "Fairways are mown in a diamond cross-cut, with striped greens and tees.": "Las calles están cortadas en rombos, con greens y tees a rayas.",
+    "Fuller trees, finer grass, layered red cliffs, a lighthouse off Saltmere and water that glitters towards the sun.": "Árboles más frondosos, hierba más fina, acantilados rojos en capas, un faro frente a Saltmere y agua que brilla hacia el sol.",
+    "A new golfer, with a long shadow that follows the swing.": "Un golfista nuevo, con una sombra larga que sigue el swing.",
     "WWII: Frontline: cars you can climb on, and shots that hit what you aim at": "WWII: Frontline: coches a los que puedes subirte y disparos que dan donde apuntas",
     "WWII: Frontline": "WWII: Frontline",
     "Midnight Ops": "Midnight Ops",

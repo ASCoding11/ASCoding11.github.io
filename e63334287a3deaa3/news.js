@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.87', title: 'Golf Tour: three courses repainted', kind: 'feature',
+     cover: 'Gorgeous new views', tags: ['Golf Tour', 'Graphics'], items: [
+      'Every course has its own time of day: a gold afternoon by the sea at Saltmere, a clear morning under snow peaks at Pinecrown and the hour before sunset at Redrock.',
+      'Far hills, mountains and mesas fade into haze, so each hole has a real view behind it.',
+      'Fairways are mown in a diamond cross-cut, with striped greens and tees.',
+      'Fuller trees, finer grass, layered red cliffs, a lighthouse off Saltmere and water that glitters towards the sun.',
+      'A new golfer, with a long shadow that follows the swing.']},
     {date: '2026-12-15', version: '2.86.1', title: 'WWII: Frontline: cars you can climb on, and shots that hit what you aim at', kind: 'fix',
      tags: ['WWII: Frontline', 'Midnight Ops'], items: [
       'Shots at a car, a lorry or a crate now hit the metal or wood itself, not an invisible wall around it.',
