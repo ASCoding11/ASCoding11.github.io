@@ -186,6 +186,7 @@ body.touch .touchonly{display:revert!important}
 .card .pips{display:flex;gap:2px;align-items:center}
 .card .pips i{flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,.12)}
 .card .pips i.on{background:var(--ball-2)}
+.card.new{border-style:dashed}
 .card.k1{border-color:var(--p1)}
 .card.k2{border-color:var(--p2)}
 .card.k1.k2{border-color:var(--p1) var(--p2) var(--p2) var(--p1)}
@@ -197,6 +198,47 @@ body.touch .touchonly{display:revert!important}
 .selfoot .ghost{width:auto;flex:none;padding:11px 20px}
 .selfoot .cta{flex:1}
 .selhelp{margin:8px 0 0;font-size:12.5px;color:var(--ink-3);font-weight:700}
+
+/* Create player */
+#mk .panel{width:min(860px,100%);padding:16px 18px 14px}
+.mkwrap{display:grid;grid-template-columns:190px 1fr 1.15fr;gap:14px;align-items:start;text-align:left}
+.mkcv{width:100%;height:auto;aspect-ratio:3/4;display:block;border-radius:15px;border:2px solid var(--line);background:rgba(0,0,0,.2)}
+.mklook .fld{margin-bottom:6px}
+.mkrow{display:grid;grid-template-columns:5.6em 34px 1fr 34px;align-items:center;gap:6px;margin:0 0 5px;font:800 13.5px var(--f-u);color:var(--ink-2)}
+.mkrow .v{text-align:center;color:var(--ink);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkrow .sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.7);vertical-align:-2px}
+.mkb{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:400 20px/1 var(--f-d);padding:0;touch-action:manipulation}
+.mkb:hover{background:rgba(255,255,255,.16)}
+.mkb:disabled{opacity:.3}
+.mkst{grid-template-columns:6.4em 34px 1fr 34px}
+.mkst .pips{display:flex;gap:3px}
+.mkst .pips i{flex:1;height:12px;border-radius:3px;background:rgba(255,255,255,.12)}
+.mkst .pips i.on{background:var(--ball-2)}
+.mkleft{margin:0 0 8px;font:400 20px var(--f-d);letter-spacing:.03em}
+.mkleft.ok{color:var(--good)}
+.mkleft.over{color:#ff8f7a}
+#mk .hint{margin:6px 0 0}
+#selEdit{flex:none;width:auto;padding:11px 16px}
+@media (max-width:640px){
+  .mkwrap{grid-template-columns:118px 1fr;gap:10px}
+  .mkskills{grid-column:1/-1}
+}
+@media (max-height:560px){
+  #mk .panel{padding:8px 12px}
+  #mk .panel h2{font-size:20px;margin-bottom:4px}
+  .mklook .fld{margin-bottom:3px}
+  #mkName{padding:5px 10px}
+  #mkMsg:empty{display:none}
+  .mkwrap{grid-template-columns:120px 1fr 1.1fr;gap:10px}
+  .mkskills{grid-column:auto}
+  .mkrow{margin-bottom:3px}
+  .mkb{width:29px;height:29px}
+  .mkrow{grid-template-columns:5.4em 29px 1fr 29px}
+  .mkst{grid-template-columns:6.2em 29px 1fr 29px}
+  .mkleft{font-size:17px;margin-bottom:4px}
+  #mk .hint{font-size:12px}
+  #selEdit{padding:8px 12px}
+}
 
 /* Results */
 #over .panel{width:min(520px,100%)}
@@ -306,7 +348,7 @@ body.touch.playing #touch{display:block}
   .slots{grid-template-columns:1fr 1fr;margin-bottom:6px}
   .slot{min-height:0;padding:4px 10px}
   .slot .nm{font-size:18px}
-  .grid{grid-template-columns:repeat(8,1fr);gap:5px}
+  .grid{grid-template-columns:repeat(10,1fr);gap:5px}
   .card{padding:3px 3px 5px}
   .card .tg,.card .bars{display:none}
   .card .nm{font-size:13px}
@@ -317,7 +359,7 @@ body.touch.playing #touch{display:block}
   .seats{grid-template-columns:1fr 1fr;margin:4px 0 6px}
   .seat{min-height:0;padding:4px 10px}
   .seat .nm{font-size:16px}
-  .lpick{grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:4px}
+  .lpick{grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:4px}
   .lpick button{padding:5px 2px;font-size:13px}
   .lpick button small{display:none}
   #lobby .hint{margin:2px 0}
@@ -440,7 +482,27 @@ body.touch.playing #touch{display:block}
       </div>
       <div class="grid" id="grid"></div>
       <p class="selhelp kbonly" id="selKeys"></p>
-      <div class="selfoot"><button class="ghost" id="selBack" type="button">Back</button><button class="cta" id="selGo" type="button">Play</button></div>
+      <div class="selfoot"><button class="ghost" id="selBack" type="button">Back</button><button class="ghost" id="selEdit" type="button">Create player</button><button class="cta" id="selGo" type="button">Play</button></div>
+    </div>
+  </div>
+
+  <div class="ov" id="mk" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="mkT">
+      <h2 id="mkT">Create player</h2>
+      <div class="mkwrap">
+        <canvas class="mkcv" id="mkCv"></canvas>
+        <div class="mklook">
+          <label class="fld"><span>Name</span><input class="txt" id="mkName" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Rookie"></label>
+          <div id="mkLook"></div>
+        </div>
+        <div class="mkskills">
+          <p class="mkleft" id="mkLeft" aria-live="polite"></p>
+          <div id="mkStats"></div>
+          <p class="hint" id="mkHint"></p>
+        </div>
+      </div>
+      <p class="msg" id="mkMsg" aria-live="polite"></p>
+      <div class="selfoot"><button class="ghost" id="mkBack" type="button">Cancel</button><button class="cta" id="mkSave" type="button">Save player</button></div>
     </div>
   </div>
 
@@ -540,22 +602,23 @@ body.touch.playing #touch{display:block}
   var GOOD = 2.2;
   var SHOT = { base: 0.0024, spread: 0.003, pull: 0.009, pullMax: 0.04, contest: 0.03, lay: 0.09, layCon: 0.3 };
 
-  // Nine original ballers. st: speed, jump (and dunk range), shooting (green window), handles (steal resistance),
-  // defence (reach, blocks, contests), physicality (body contact: driving into a set defender, or holding your ground
-  // against a drive), 1 to 5. h: height in metres, which also counts (reach, blocks, dunk height), so the totals differ
-  // (15 to 18): the first eight were tuned in bot-vs-bot round robins, not by adding up (see README), and all have
-  // physicality 3, which is how body contact worked before it was a stat. Nav is the joke pick: 1 in everything but a
-  // 5 in physicality. bulk: how wide the body is drawn (1 if missing).
+  // Nine original ballers, all men. st: speed, jump (and dunk range), shooting (green window), handles (steal
+  // resistance), defence (reach, blocks, contests), physicality (body contact: driving into a set defender, or holding
+  // your ground against a drive), 1 to 5, and the six always add up to exactly BUDGET (20), the same as a player made
+  // in Create player (the page checks this at load). h: height in metres, which also counts (reach, blocks, dunk
+  // height); the numbers were checked in bot-vs-bot round robins (see README). Nav is the slow big body: 1 in speed
+  // and jump. bulk: how wide the body is drawn (1 if missing). beard: drawn with a beard (hair colour).
+  var BUDGET = 20, ST_MIN = 1, ST_MAX = 5;
   var CHARS = [
-    { id: 'juno', n: 'Juno', tag: 'Jet', h: 1.84, skin: '#8a5a3b', hair: 'puffs', hc: '#20140f', jersey: '#ff5b3a', trim: '#ffd166', shorts: '#1f2a44', shoe: '#ffffff', sole: '#ff5b3a', num: 3, st: { spd: 5, jmp: 3, sht: 3, hnd: 3, def: 2, phy: 3 } },
-    { id: 'otis', n: 'Otis', tag: 'The Wall', h: 2.08, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#f2f2f2', jersey: '#2f4f9e', trim: '#f2f2f2', shorts: '#2f4f9e', shoe: '#1d1d1f', sole: '#f2f2f2', num: 44, st: { spd: 2, jmp: 4, sht: 2, hnd: 3, def: 5, phy: 3 } },
-    { id: 'mara', n: 'Mara', tag: 'Splash', h: 1.88, skin: '#f1c7a5', hair: 'pony', hc: '#c9772f', jersey: '#11a39a', trim: '#e9fffb', shorts: '#0b5f5a', shoe: '#f7f2e9', sole: '#11a39a', num: 11, st: { spd: 3, jmp: 3, sht: 5, hnd: 4, def: 3, phy: 3 } },
-    { id: 'dez', n: 'Dez', tag: 'Hops', h: 1.96, skin: '#7a4b31', hair: 'flat', hc: '#17100c', jersey: '#7b3fe4', trim: '#ffcf4a', shorts: '#7b3fe4', shoe: '#ffcf4a', sole: '#3b1d73', num: 23, st: { spd: 3, jmp: 5, sht: 2, hnd: 3, def: 3, phy: 3 } },
-    { id: 'kai', n: 'Kai', tag: 'Handles', h: 1.82, skin: '#d9a27a', hair: 'cap', hc: '#1a1a1a', cap: '#e8483b', jersey: '#ffc531', trim: '#1c1c1c', shorts: '#1c1c1c', shoe: '#e8483b', sole: '#ffffff', num: 1, st: { spd: 4, jmp: 3, sht: 4, hnd: 5, def: 2, phy: 3 } },
-    { id: 'rosa', n: 'Rosa', tag: 'Glue', h: 1.9, skin: '#c58b62', hair: 'bun', hc: '#2b1710', jersey: '#3aa655', trim: '#ffffff', shorts: '#ffffff', shoe: '#3aa655', sole: '#ffffff', num: 8, st: { spd: 3, jmp: 3, sht: 4, hnd: 4, def: 4, phy: 3 } },
-    { id: 'bo', n: 'Bo', tag: 'Bulldozer', h: 2.02, skin: '#e9b98f', hair: 'buzz', hc: '#5a3b22', jersey: '#d63a6b', trim: '#ffe3ec', shorts: '#5c1430', shoe: '#ffffff', sole: '#d63a6b', num: 50, st: { spd: 3, jmp: 3, sht: 2, hnd: 3, def: 4, phy: 3 } },
-    { id: 'pip', n: 'Pip', tag: 'Spark', h: 1.76, skin: '#f3d2b5', hair: 'mohawk', hc: '#2ec4ff', jersey: '#151515', trim: '#2ec4ff', shorts: '#151515', shoe: '#2ec4ff', sole: '#151515', num: 0, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 3, phy: 3 } },
-    { id: 'nav', n: 'Nav', tag: 'Big Body', h: 1.94, bulk: 1.3, skin: '#a8714f', hair: 'flat', hc: '#1a120d', jersey: '#5b6472', trim: '#ff9a2e', shorts: '#2c313a', shoe: '#2c313a', sole: '#ff9a2e', num: 99, st: { spd: 1, jmp: 1, sht: 1, hnd: 1, def: 1, phy: 5 } }
+    { id: 'juno', n: 'Jax', tag: 'Jet', h: 1.84, skin: '#8a5a3b', hair: 'crop', hc: '#20140f', jersey: '#ff5b3a', trim: '#ffd166', shorts: '#1f2a44', shoe: '#ffffff', sole: '#ff5b3a', num: 3, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
+    { id: 'otis', n: 'Otis', tag: 'The Wall', h: 2.08, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#f2f2f2', jersey: '#2f4f9e', trim: '#f2f2f2', shorts: '#2f4f9e', shoe: '#1d1d1f', sole: '#f2f2f2', num: 44, st: { spd: 2, jmp: 4, sht: 2, hnd: 3, def: 5, phy: 4 } },
+    { id: 'mara', n: 'Marco', tag: 'Splash', h: 1.88, skin: '#f1c7a5', hair: 'crop', hc: '#c9772f', jersey: '#11a39a', trim: '#e9fffb', shorts: '#0b5f5a', shoe: '#f7f2e9', sole: '#11a39a', num: 11, st: { spd: 3, jmp: 3, sht: 5, hnd: 3, def: 3, phy: 3 } },
+    { id: 'dez', n: 'Dez', tag: 'Hops', h: 1.96, skin: '#7a4b31', hair: 'flat', hc: '#17100c', jersey: '#7b3fe4', trim: '#ffcf4a', shorts: '#7b3fe4', shoe: '#ffcf4a', sole: '#3b1d73', num: 23, st: { spd: 3, jmp: 5, sht: 3, hnd: 3, def: 3, phy: 3 } },
+    { id: 'kai', n: 'Kai', tag: 'Handles', h: 1.82, skin: '#d9a27a', hair: 'cap', hc: '#1a1a1a', cap: '#e8483b', jersey: '#ffc531', trim: '#1c1c1c', shorts: '#1c1c1c', shoe: '#e8483b', sole: '#ffffff', num: 1, st: { spd: 4, jmp: 3, sht: 3, hnd: 5, def: 2, phy: 3 } },
+    { id: 'rosa', n: 'Ross', tag: 'Glue', h: 1.9, skin: '#c58b62', hair: 'buzz', beard: 1, hc: '#2b1710', jersey: '#3aa655', trim: '#ffffff', shorts: '#ffffff', shoe: '#3aa655', sole: '#ffffff', num: 8, st: { spd: 3, jmp: 3, sht: 3, hnd: 4, def: 4, phy: 3 } },
+    { id: 'bo', n: 'Bo', tag: 'Bulldozer', h: 2.02, skin: '#e9b98f', hair: 'buzz', hc: '#5a3b22', jersey: '#d63a6b', trim: '#ffe3ec', shorts: '#5c1430', shoe: '#ffffff', sole: '#d63a6b', num: 50, st: { spd: 3, jmp: 3, sht: 2, hnd: 3, def: 4, phy: 5 } },
+    { id: 'pip', n: 'Pip', tag: 'Spark', h: 1.76, skin: '#f3d2b5', hair: 'mohawk', hc: '#2ec4ff', jersey: '#151515', trim: '#2ec4ff', shorts: '#151515', shoe: '#2ec4ff', sole: '#151515', num: 0, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
+    { id: 'nav', n: 'Nav', tag: 'Big Body', h: 1.94, bulk: 1.3, skin: '#a8714f', hair: 'flat', hc: '#1a120d', jersey: '#5b6472', trim: '#ff9a2e', shorts: '#2c313a', shoe: '#2c313a', sole: '#ff9a2e', num: 99, st: { spd: 1, jmp: 1, sht: 5, hnd: 3, def: 5, phy: 5 } }
   ];
 
   var BOTS = {
@@ -1486,7 +1549,7 @@ body.touch.playing #touch{display:block}
 
   // ---------- exports ----------
   root.RSCore = {
-    DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
+    DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, BUDGET: BUDGET, ST_MIN: ST_MIN, ST_MAX: ST_MAX, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
     newMatch: newMatch, step: step, contest: contest, blockBox: blockBox, behind: behind, stunned: stunned, rnd: rnd, reachOf: reachOf
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1494,7 +1557,7 @@ body.touch.playing #touch{display:block}
 <script>
 (function () {
 'use strict';
-var R = window.RSCore, C = R.C, DT = R.DT, BR = R.BR, CH = R.CHARS;
+var R = window.RSCore, C = R.C, DT = R.DT, BR = R.BR, CH = R.CHARS.slice();   // the nine ballers, then your own (CUSTOM)
 var L10 = window.BackRoomLang;
 function TX(s, v) { return L10 ? L10.t(s, v) : String(s).replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; }); }
 var $ = function (id) { return document.getElementById(id); };
@@ -1517,6 +1580,47 @@ function shade(hex, k) {             // k < 1 darkens, k > 1 lightens toward whi
 var SHADE = {};
 function sh(hex, k) { var key = hex + k; return SHADE[key] || (SHADE[key] = shade(hex, k)); }
 
+// ---------------------------------------------------------------- your own baller (Create player, rimshot:custom)
+// One player of your own, saved as { v: 1, made, n, sk, hr, hc, bd, kit, num, st } (indexes into the lists below and
+// the six skills). Like every baller, the skills are 1 to 5 each and add up to exactly R.BUDGET. He is always the last
+// entry of CH (index CUSTOM), so save.c1 / c2 and the online `ch` work as before; until he is made his card says
+// Create player and he can't be picked.
+var MK_KEY = 'rimshot:custom', NB = CH.length, CUSTOM = NB, MK_H = 1.9;
+var SKN = ['spd', 'jmp', 'sht', 'hnd', 'def', 'phy'];
+var MKL = {
+  skin: ['#f3d2b5', '#e9b98f', '#d9a27a', '#c58b62', '#a8714f', '#8a5a3b', '#5b3a29'],
+  hair: ['crop', 'buzz', 'flat', 'mohawk', 'cap', 'bald'],
+  hairN: ['Short', 'Buzz cut', 'High top', 'Mohawk', 'Cap', 'Bald'],
+  hc: ['#17100c', '#3b2416', '#6b4423', '#c9772f', '#e0c27a', '#9a9a9a'],
+  kit: [['#e23b3b', '#ffffff', '#7a1414'], ['#2f6fe0', '#ffd24a', '#163a7a'], ['#18a058', '#ffffff', '#0c5a30'], ['#f28c1c', '#1b1b1b', '#1b1b1b'],
+    ['#8a3fd6', '#9be7ff', '#3d1a66'], ['#1b1b1b', '#ff4fa3', '#1b1b1b'], ['#f2f2f2', '#d6262b', '#d6262b'], ['#13b5c8', '#0b2f3a', '#0b2f3a']]
+};
+function stSum(st) { var n = 0; SKN.forEach(function (k) { n += st[k]; }); return n; }
+function mkBlank() { return { v: 1, made: 0, n: '', sk: 3, hr: 0, hc: 0, bd: 0, kit: 0, num: 7, st: { spd: 1, jmp: 1, sht: 1, hnd: 1, def: 1, phy: 1 } }; }
+function mkName(n) { n = String(n || '').replace(/[^\w \-.']/g, '').replace(/\s+/g, ' ').trim().slice(0, 10); if (window.NameFilter) n = NameFilter.clean(n); return n || 'Rookie'; }
+// anything read from storage or from the other player online goes through here; bad skills give null
+function mkClean(o) {
+  if (!o || typeof o !== 'object' || !o.st) return null;
+  var c = mkBlank(), ok = true;
+  var ix = function (v, n) { v = v | 0; return v < 0 || v >= n ? 0 : v; };
+  c.made = o.made ? 1 : 0; c.n = mkName(o.n);
+  c.sk = ix(o.sk, MKL.skin.length); c.hr = ix(o.hr, MKL.hair.length); c.hc = ix(o.hc, MKL.hc.length); c.bd = o.bd ? 1 : 0;
+  c.kit = ix(o.kit, MKL.kit.length); c.num = clamp(o.num | 0, 0, 99);
+  SKN.forEach(function (k) { var v = o.st[k]; if (typeof v !== 'number' || v !== (v | 0) || v < R.ST_MIN || v > R.ST_MAX) ok = false; else c.st[k] = v; });
+  return ok && stSum(c.st) === R.BUDGET ? c : null;
+}
+function mkChar(o) {
+  var k = MKL.kit[o.kit];
+  return { id: 'custom', n: o.made ? o.n : TX('Create'), tag: 'Your player', custom: 1, h: MK_H, skin: MKL.skin[o.sk], hair: MKL.hair[o.hr], hc: MKL.hc[o.hc], beard: o.bd,
+    band: k[1], cap: k[0], jersey: k[0], trim: k[1], shorts: k[2], shoe: k[1], sole: k[0], num: o.num, st: { spd: o.st.spd, jmp: o.st.jmp, sht: o.st.sht, hnd: o.st.hnd, def: o.st.def, phy: o.st.phy } };
+}
+var custom = null;
+try { custom = mkClean(JSON.parse(localStorage.getItem(MK_KEY) || 'null')); } catch (e) {}
+if (!custom || !custom.made) custom = mkBlank();
+CH.push(mkChar(custom));
+CH.forEach(function (ch, i) { if (i < NB && stSum(ch.st) !== R.BUDGET) console.warn('Rimshot: ' + ch.n + ' has ' + stSum(ch.st) + ' skill points, not ' + R.BUDGET); });
+function pickable(i) { return i >= 0 && i < CH.length && (i < NB || !!custom.made); }
+
 // ---------------------------------------------------------------- saved data
 var SAVE_KEY = 'rimshot:save', MUTE_KEY = 'rimshot:mute';
 var save = { v: 1, lvl: 'normal', len: 60, court: 0, gold: 1, clear: 1, music: 1, c1: 0, c2: 1, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, best: 0, help: 0, lastMode: 'bot', pm: 0, sbest: 0 };
@@ -1528,6 +1632,7 @@ if (LV.indexOf(save.lvl) < 0) save.lvl = 'normal';
 if (['bot', '2p', 'prac'].indexOf(save.lastMode) < 0) save.lastMode = 'bot';
 if ([45, 60, 90].indexOf(save.len) < 0) save.len = 60;
 save.court = clamp(save.court | 0, 0, 2); save.pm = save.pm === 1 ? 1 : 0; save.sbest = Math.max(0, save.sbest | 0); save.c1 = clamp(save.c1 | 0, 0, CH.length - 1); save.c2 = clamp(save.c2 | 0, 0, CH.length - 1);
+if (!pickable(save.c1)) save.c1 = 0; if (!pickable(save.c2)) save.c2 = 1;
 LV.forEach(function (l) { var r = save.rec[l]; if (!r || r.length !== 2) save.rec[l] = [0, 0]; });
 function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 var muted = false; try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
@@ -2148,6 +2253,10 @@ function headDraw(c, x, y, r, ch, J, an, lw) {
     c.fillStyle = hc; c.beginPath(); c.arc(x, y, r * (thin ? 1.0 : 1.06), thin ? 0.55 : 0.32, Math.PI + 0.55);
     c.quadraticCurveTo(x - 0.15 * r, y + 0.25 * r, x + Math.cos(thin ? 0.55 : 0.32) * r, y + Math.sin(thin ? 0.55 : 0.32) * r); c.fill();
     if (thin) { c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.arc(x, y, r * 0.95, 1.2, 2.2); c.lineTo(x, y); c.fill(); }
+  }
+  if (ch.beard) {                     // a short beard along the jaw, in the hair colour
+    c.fillStyle = hc; c.beginPath(); c.arc(x, y, r * 1.03, -0.12, -2.35, true);
+    c.quadraticCurveTo(x + 0.1 * r, y - 0.05 * r, x + 1.0 * r, y - 0.2 * r); c.closePath(); c.fill();
   }
   // ear
   c.fillStyle = OL; dot(c, x - 0.1 * r, y - 0.05 * r, 0.21 * r + lw * 0.8); c.fillStyle = sh(ch.skin, 0.86); dot(c, x - 0.1 * r, y - 0.05 * r, 0.21 * r);
@@ -2913,7 +3022,7 @@ $('pauseBtn').addEventListener('click', function () { togglePause(); });
 $('muteBtn').addEventListener('click', function () { audio(); setMute(!muted); });
 
 // ---------------------------------------------------------------- screens
-var OVS = ['menu', 'sel', 'helpOv', 'pauseOv', 'over', 'netOv', 'lobby'];
+var OVS = ['menu', 'sel', 'helpOv', 'pauseOv', 'over', 'netOv', 'lobby', 'mk'];
 function showOnly(id) { OVS.forEach(function (k) { $(k).hidden = k !== id; }); }
 function bodyMode(menu, playing) { document.body.classList.toggle('inmenu', menu); document.body.classList.toggle('playing', playing); }
 function showMenu() {
@@ -2922,7 +3031,7 @@ function showMenu() {
   refreshMenu(); newDemo();
 }
 function newDemo() {
-  var a = (Math.random() * CH.length) | 0, b = (a + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
+  var a = (Math.random() * NB) | 0, b = (a + 1 + ((Math.random() * (NB - 1)) | 0)) % NB;
   G.cfg = null; G.demo = true;
   G.S = R.newMatch({ chars: [CH[a], CH[b]], len: 900, gold: false, clear: true, bots: ['hard', 'normal'], seed: (Math.random() * 4294967296) >>> 0 });
   resetScene();
@@ -2971,10 +3080,12 @@ function onEsc() {
   if (G.mode === 'play') pause();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
+  else if (G.mode === 'mk') closeMk();
   else if (G.mode === 'sel' || G.mode === 'net' || (G.mode === 'over' && !isNet())) showMenu();
 }
 function onEnter() {
   if (G.mode === 'sel') selGo();
+  else if (G.mode === 'mk') mkSave();
   else if (G.mode === 'over') { if (isNet()) netAgain(); else startMatch(G.cfg); }
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
@@ -3063,12 +3174,14 @@ function buildGrid() {
     var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = ch.n; nm.setAttribute('data-noi18n', ''); bt.appendChild(nm);
     var tg = document.createElement('span'); tg.className = 'tg'; tg.textContent = TX(ch.tag); bt.appendChild(tg);
     var bars = document.createElement('span'); bars.className = 'bars';
+    var blank = i === CUSTOM && !custom.made;
     STATN.forEach(function (sn) {
       var l = document.createElement('span'); l.textContent = TX(sn[1]); bars.appendChild(l);
       var pp = document.createElement('span'); pp.className = 'pips';
-      for (var k = 1; k <= 5; k++) { var it = document.createElement('i'); if (k <= ch.st[sn[0]]) it.className = 'on'; pp.appendChild(it); }
+      for (var k = 1; k <= 5; k++) { var it = document.createElement('i'); if (!blank && k <= ch.st[sn[0]]) it.className = 'on'; pp.appendChild(it); }
       bars.appendChild(pp);
     });
+    if (blank) { bt.classList.add('new'); bt.title = TX('Create player'); }
     bt.appendChild(bars);
     bt.addEventListener('click', function () { audio(); selClick(i); });
     grid.appendChild(bt); cards.push({ bt: bt, cv: cvs, tg: tg, bars: bars });
@@ -3080,24 +3193,37 @@ function portraits() {
     var ch = CH[i], w = 150, h = 100, dpr = Math.min(2, window.devicePixelRatio || 1), cvs = cd.cv;
     cvs.width = w * dpr; cvs.height = h * dpr;
     var c = cvs.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    if (i === CUSTOM && !custom.made) {        // not made yet: a big plus
+      c.strokeStyle = 'rgba(255,246,232,.55)'; c.lineWidth = 7; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(w / 2 - 20, h / 2); c.lineTo(w / 2 + 20, h / 2); c.moveTo(w / 2, h / 2 - 20); c.lineTo(w / 2, h / 2 + 20); c.stroke();
+      return;
+    }
+    portrait(c, ch, w, h);
+  });
+}
+// one baller standing with the ball, feet near the bottom of a w × h box (the cards and Create player)
+function portrait(c, ch, w, h, sc) {
+  {
+    sc = sc || 41;
     var gr = c.createRadialGradient(w / 2, h * 0.62, 4, w / 2, h * 0.62, w * 0.62);
     gr.addColorStop(0, shade(ch.jersey, 0.75).replace('rgb', 'rgba').replace(')', ',.55)')); gr.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = gr; c.fillRect(0, 0, w, h);
-    c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(w / 2 - 4, h - 6, 28, 4.5, 0, 0, 6.2832); c.fill();
-    var sc = 41, fp = { ch: ch, h: ch.h, face: 1, st: 'stand', t: 0, x: 0, y: 0, vx: 0, vy: 0, gr: true, port: true, relT: -1 };
-    var sx = w / 2 - 8, sy = h - 6;
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(w / 2 - 0.1 * sc, h - 6, 0.68 * sc, 0.11 * sc, 0, 0, 6.2832); c.fill();
+    var fp = { ch: ch, h: ch.h, face: 1, st: 'stand', t: 0, x: 0, y: 0, vx: 0, vy: 0, gr: true, port: true, relT: -1 };
+    var sx = w / 2 - 0.2 * sc, sy = h - 6;
     drawPlayer(c, fp, 0, null, 0, sx, sy, sc, function () { drawBall(c, sx + 0.2 * ch.h * sc + BR * sc * 0.8, sy - 0.5 * ch.h * sc, BR * sc * 1.15, 0.5, false); });
-  });
+  }
 }
 function openSel(mode) {
-  SEL.mode = mode; SEL.pick = [save.c1, mode === '2p' ? save.c2 : -1]; SEL.ready = [false, false]; SEL.act = 0;
-  if (mode === '2p' && SEL.pick[1] === SEL.pick[0]) SEL.pick[1] = (SEL.pick[0] + 1) % CH.length;
+  SEL.mode = mode; SEL.pick = [pickable(save.c1) ? save.c1 : 0, mode === '2p' ? (pickable(save.c2) ? save.c2 : 1) : -1]; SEL.ready = [false, false]; SEL.act = 0;
+  if (mode === '2p' && SEL.pick[1] === SEL.pick[0]) SEL.pick[1] = (SEL.pick[0] + 1) % NB;
   G.mode = 'sel'; showOnly('sel'); bodyMode(true, false);
   $('slot2').hidden = mode === 'prac';
   $('selT').textContent = TX(mode === '2p' ? 'Pick your ballers' : 'Pick your baller');
   selDraw();
 }
 function selClick(i) {
+  if (!pickable(i)) { openMk(); return; }
   var s = SEL.mode === 'prac' ? 0 : SEL.act;
   SEL.pick[s] = i; SEL.ready[s] = true;
   if (SEL.mode !== 'prac') SEL.act = s ? 0 : 1;
@@ -3106,8 +3232,8 @@ function selClick(i) {
 function selPress(s, act) {
   if (SEL.mode !== '2p') s = 0;
   if (act === 'left' || act === 'right') {
-    var cur = SEL.pick[s] < 0 ? 0 : SEL.pick[s];
-    SEL.pick[s] = (cur + (act === 'left' ? CH.length - 1 : 1)) % CH.length; SEL.ready[s] = false; SEL.act = s; selDraw();
+    var cur = SEL.pick[s] < 0 ? 0 : SEL.pick[s], n = custom.made ? CH.length : NB;   // skips Create player until he is made
+    SEL.pick[s] = (cur + (act === 'left' ? n - 1 : 1)) % n; SEL.ready[s] = false; SEL.act = s; selDraw();
   } else if (act === 'shoot') {
     if (SEL.pick[s] < 0) SEL.pick[s] = 0;
     SEL.ready[s] = !SEL.ready[s]; selDraw();
@@ -3124,6 +3250,7 @@ function selDraw() {
     var rd = $('rd' + n); rd.textContent = (s && bot) ? '' : SEL.ready[s] ? TX('Ready!') : TX('Picking…'); rd.classList.toggle('on', SEL.ready[s]);
     $('slot' + n).classList.toggle('act', SEL.act === s && SEL.mode !== 'prac');
   }
+  $('selEdit').textContent = TX(custom.made ? 'Edit player' : 'Create player');
   cards.forEach(function (cd, i) { cd.bt.classList.toggle('k1', SEL.pick[0] === i); cd.bt.classList.toggle('k2', SEL.mode !== 'prac' && SEL.pick[1] === i); cd.bt.querySelector('.b2').textContent = bot ? TX('BOT') : 'P2'; });
   $('selKeys').textContent = two
     ? TX('P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.short('p1shoot'), b: KB.label(['p2left', 'p2right'], ' / ', ' ', 1), t: KB.short('p2shoot') })
@@ -3131,8 +3258,8 @@ function selDraw() {
 }
 function selGo() {
   var c = SEL.pick.slice(); if (c[0] < 0) c[0] = 0;
-  if (SEL.mode === 'bot' && c[1] < 0) c[1] = (c[0] + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
-  if (SEL.mode === 'prac') c[1] = (c[0] + 1) % CH.length;
+  if (SEL.mode === 'bot' && c[1] < 0) { c[1] = (Math.random() * NB) | 0; if (c[1] === c[0]) c[1] = (c[1] + 1) % NB; }   // a random bot is one of the nine
+  if (SEL.mode === 'prac') c[1] = (c[0] + 1) % NB;
   save.c1 = c[0]; if (SEL.mode === '2p') save.c2 = c[1]; store();
   startMatch({ mode: SEL.mode, lvl: save.lvl, len: save.len, court: save.court, gold: !!save.gold, clear: !!save.clear, c: c, shoot: SEL.mode === 'prac' && save.pm === 1 });
 }
@@ -3140,9 +3267,110 @@ $('slot1').addEventListener('click', function () { SEL.act = 0; SEL.ready[0] = f
 $('slot2').addEventListener('click', function () { SEL.act = 1; SEL.ready[1] = false; selDraw(); });
 $('selBack').addEventListener('click', showMenu);
 $('selGo').addEventListener('click', selGo);
+$('selEdit').addEventListener('click', function () { audio(); openMk(); });
+
+// ---------------------------------------------------------------- Create player
+// Name, look and skills for your own baller. Every skill is 1 to 5 and they must add up to exactly R.BUDGET, the
+// same total as each of the nine, so Save only works once every point is spent. Saved under MK_KEY (see the top).
+var MKS = { d: null, from: 'sel' };
+var STATL = { spd: 'Speed', jmp: 'Jumping', sht: 'Shooting', hnd: 'Handles', def: 'Defence', phy: 'Physicality' };
+var MKROWS = [
+  ['sk', 'Skin', MKL.skin.length], ['hr', 'Hair', MKL.hair.length], ['hc', 'Hair colour', MKL.hc.length],
+  ['bd', 'Beard', 2], ['kit', 'Kit', MKL.kit.length], ['num', 'Number', 100]
+];
+function mkBtn(txt, lbl, fn) {
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'mkb'; b.textContent = txt; b.setAttribute('aria-label', TX(lbl));
+  b.addEventListener('click', function () { audio(); fn(); }); return b;
+}
+function mkBuild() {
+  var look = $('mkLook'), sts = $('mkStats'); look.textContent = ''; sts.textContent = '';
+  MKROWS.forEach(function (r) {
+    var row = document.createElement('div'); row.className = 'mkrow';
+    var l = document.createElement('span'); l.textContent = TX(r[1]); row.appendChild(l);
+    var v = document.createElement('span'); v.className = 'v'; v.id = 'mkv_' + r[0];
+    var step = function (d) { var o = MKS.d; o[r[0]] = (o[r[0]] + d + r[2]) % r[2]; mkDraw(); };
+    row.appendChild(mkBtn('‹', 'Previous', function () { step(-1); })); row.appendChild(v); row.appendChild(mkBtn('›', 'Next', function () { step(1); }));
+    look.appendChild(row);
+  });
+  SKN.forEach(function (k) {
+    var row = document.createElement('div'); row.className = 'mkrow mkst';
+    var l = document.createElement('span'); l.textContent = TX(STATL[k]); row.appendChild(l);
+    var pp = document.createElement('span'); pp.className = 'pips'; pp.id = 'mkp_' + k;
+    for (var i = 0; i < R.ST_MAX; i++) pp.appendChild(document.createElement('i'));
+    var minus = mkBtn('−', 'Less', function () { mkStat(k, -1); }), plus = mkBtn('+', 'More', function () { mkStat(k, 1); });
+    minus.id = 'mkm_' + k; plus.id = 'mka_' + k;
+    row.appendChild(minus); row.appendChild(pp); row.appendChild(plus);
+    sts.appendChild(row);
+  });
+}
+function mkStat(k, d) {
+  var st = MKS.d.st, v = st[k] + d;
+  if (v < R.ST_MIN || v > R.ST_MAX || (d > 0 && stSum(st) >= R.BUDGET)) return;
+  st[k] = v; $('mkMsg').textContent = ''; mkDraw();
+}
+function mkLeft() { return R.BUDGET - stSum(MKS.d.st); }
+function mkDraw() {
+  var o = MKS.d, left = mkLeft();
+  $('mkv_sk').innerHTML = '<i class="sw" style="background:' + MKL.skin[o.sk] + '"></i>';
+  $('mkv_hr').textContent = TX(MKL.hairN[o.hr]);
+  $('mkv_hc').innerHTML = '<i class="sw" style="background:' + MKL.hc[o.hc] + '"></i>';
+  $('mkv_bd').textContent = TX(o.bd ? 'Yes' : 'No');
+  $('mkv_kit').innerHTML = '<i class="sw" style="background:' + MKL.kit[o.kit][0] + ';border-color:' + MKL.kit[o.kit][1] + '"></i>';
+  $('mkv_num').textContent = '#' + o.num;
+  SKN.forEach(function (k) {
+    var v = o.st[k];
+    [].forEach.call($('mkp_' + k).children, function (it, i) { it.className = i < v ? 'on' : ''; });
+    $('mkm_' + k).disabled = v <= R.ST_MIN; $('mka_' + k).disabled = v >= R.ST_MAX || left <= 0;
+  });
+  var el = $('mkLeft');
+  el.textContent = left ? TX('Points left: {n} of {t}', { n: left, t: R.BUDGET }) : TX('All {t} points spent', { t: R.BUDGET });
+  el.classList.toggle('ok', !left);
+  $('mkSave').disabled = !!left;
+  var ch = mkChar({ made: 1, n: '', sk: o.sk, hr: o.hr, hc: o.hc, bd: o.bd, kit: o.kit, num: o.num, st: o.st });
+  var cvs = $('mkCv'), w = cvs.clientWidth || 150, h = cvs.clientHeight || 200, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cvs.width = Math.round(w * dpr); cvs.height = Math.round(h * dpr);
+  var c = cvs.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+  portrait(c, ch, w, h, Math.min(w / 2.2, (h - 14) / 2.3));
+}
+function openMk() {
+  var from = G.mode === 'lobby' ? 'lobby' : 'sel';
+  if (from === 'lobby' && NET.rd) { NET.rd = 0; netPublish(); }
+  MKS.from = from;
+  MKS.d = JSON.parse(JSON.stringify(custom)); MKS.d.made = 1;
+  if (!MKS.d.n) MKS.d.n = '';
+  if (!cards.length) buildGrid();
+  if (!$('mkStats').children.length) mkBuild();
+  $('mkName').value = custom.made ? custom.n : '';
+  $('mkT').textContent = TX(custom.made ? 'Edit player' : 'Create player');
+  $('mkHint').textContent = TX('Every baller has exactly {t} skill points, 1 to 5 in each skill. Height 1.90 m.', { t: R.BUDGET });
+  $('mkMsg').textContent = '';
+  G.mode = 'mk'; showOnly('mk'); bodyMode(true, false);
+  mkDraw();
+}
+function closeMk() {
+  if (MKS.from === 'lobby' && NET.refs) openLobby();
+  else { G.mode = 'sel'; showOnly('sel'); bodyMode(true, false); selDraw(); }
+}
+function mkSave() {
+  if (mkLeft()) { $('mkMsg').textContent = TX('Spend all {t} points first.', { t: R.BUDGET }); return; }
+  var o = MKS.d; o.n = mkName($('mkName').value); o.made = 1;
+  var c = mkClean(o); if (!c) return;
+  custom = c; try { localStorage.setItem(MK_KEY, JSON.stringify(custom)); } catch (e) {}
+  CH[CUSTOM] = mkChar(custom);
+  buildGrid(); lpickBuild();
+  if (MKS.from === 'lobby' && NET.refs) { save.c1 = CUSTOM; store(); netPublish(); openLobby(); return; }
+  var s = SEL.mode === 'prac' ? 0 : SEL.act;     // pick him for whoever was choosing
+  if (SEL.mode === 'bot' && s === 1) s = 0;
+  SEL.pick[s] = CUSTOM; SEL.ready[s] = true;
+  closeMk();
+}
+$('mkBack').addEventListener('click', function () { audio(); closeMk(); });
+$('mkSave').addEventListener('click', function () { audio(); mkSave(); });
+$('mkName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); mkSave(); } });
 document.addEventListener('backroom:lang', function () {
   HC = {}; refreshMenu(); setMute(muted);
-  cards.forEach(function (cd, i) { cd.tg.textContent = TX(CH[i].tag); var ls = cd.bars.children; for (var k = 0; k < STATN.length; k++) ls[k * 2].textContent = TX(STATN[k][1]); });
+  if (!custom.made) CH[CUSTOM].n = TX('Create');
+  cards.forEach(function (cd, i) { cd.tg.textContent = TX(CH[i].tag); if (i === CUSTOM) cd.bt.querySelector('.nm').textContent = CH[i].n; var ls = cd.bars.children; for (var k = 0; k < STATN.length; k++) ls[k * 2].textContent = TX(STATN[k][1]); });
   if (G.mode === 'sel') selDraw();
 });
 KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
@@ -3153,8 +3381,9 @@ KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
 // score can never disagree. Each player writes only their own node rooms/rs-<code>/players/<uid>:
 //   n, c, x, z, h, ts   what the shared rules require (n name, c seat colour, x z h always 0, ts server time)
 //   j   join time        ch  their baller        rd  1 when ready in the lobby
+//   cc  only when ch is their own baller (Create player): his look and skills, as saved under rimshot:custom
 //   host only: cf { len, court, gold, clear } (the room's settings, from the host's menu); m, the match being played
-//     ({ id, seed, c: [baller, baller], len, court, gold, clear, gu: the guest's uid }); while it runs g, a snapshot
+//     ({ id, seed, c: [baller, baller], cc: [own baller or 0, own baller or 0], len, court, gold, clear, gu: the guest's uid }); while it runs g, a snapshot
 //     of the match (about 16 a second), and e, what happened in the last 1.5 s (for sounds and words on screen)
 //   guest only: i (their key changes in the last 1.5 s, each [seq, time, bits]) and mi (the match they are in)
 // The host plays the guest's key changes back on its own clock through a NetSmooth.lag, so the gap between pressing
@@ -3204,12 +3433,18 @@ function netInit() {
 function fresh(v) { return !!v && netNow() - (+v.ts || 0) < FRESH; }
 // the people in the room now, host (longest in the room) first
 function people() {
-  var a = [{ uid: NET.uid, j: NET.j, n: myName(), ch: save.c1, rd: NET.rd, me: true }];
-  for (var k in NET.others) { var v = NET.others[k]; if (fresh(v)) a.push({ uid: k, j: +v.j || +v.ts, n: cleanName(v.n) || 'Baller', ch: clamp(v.ch | 0, 0, CH.length - 1), rd: v.rd ? 1 : 0, v: v }); }
+  var a = [{ uid: NET.uid, j: NET.j, n: myName(), ch: save.c1, cc: save.c1 === CUSTOM ? custom : null, rd: NET.rd, me: true }];
+  for (var k in NET.others) {
+    var v = NET.others[k]; if (!fresh(v)) continue;
+    var ch = clamp(v.ch | 0, 0, CH.length - 1), cc = ch === CUSTOM ? mkClean(v.cc) : null; if (cc) cc.made = 1;
+    if (ch === CUSTOM && !cc) ch = 0;           // their own baller didn't come through right: play Jax
+    a.push({ uid: k, j: +v.j || +v.ts, n: cleanName(v.n) || 'Baller', ch: ch, cc: cc, rd: v.rd ? 1 : 0, v: v });
+  }
   return a.sort(function (p, q) { return p.j - q.j || (p.uid < q.uid ? -1 : 1); }).slice(0, 2);
 }
 function nodeOf() {
   var o = { n: myName(), c: SEAT[NET.amHost ? 0 : 1], x: 0, z: 0, h: 0, ts: Math.round(netNow()), j: NET.j, ch: save.c1, rd: NET.rd };
+  if (save.c1 === CUSTOM) o.cc = custom;
   var on = isNet();
   if (NET.amHost) {
     o.cf = { len: save.len, court: save.court, gold: save.gold ? 1 : 0, clear: save.clear ? 1 : 0 };
@@ -3293,7 +3528,7 @@ function netTick() {
     return;
   }
   if (NET.amHost && G.mode === 'lobby' && opp && opp.rd && NET.rd) {
-    NET.m = { id: Math.round(netNow()) % 1e9, seed: (Math.random() * 4294967296) >>> 0, c: [save.c1, opp.ch], len: save.len, court: save.court, gold: save.gold ? 1 : 0, clear: save.clear ? 1 : 0, gu: opp.uid };
+    NET.m = { id: Math.round(netNow()) % 1e9, seed: (Math.random() * 4294967296) >>> 0, c: [save.c1, opp.ch], cc: [save.c1 === CUSTOM ? custom : 0, opp.cc || 0], len: save.len, court: save.court, gold: save.gold ? 1 : 0, clear: save.clear ? 1 : 0, gu: opp.uid };
     netBegin(NET.m, 0);
   }
   if (G.mode === 'lobby') drawLobby(pp);
@@ -3316,7 +3551,8 @@ function drawLobby(pp) {
     nm.className = 'nm'; rd.className = 'rd'; box.style.minWidth = '0';
     if (p) {
       nm.textContent = p.n + (p.me ? ' (' + TX('you') + ')' : ''); nm.setAttribute('data-noi18n', '');
-      var tg = document.createElement('span'); tg.className = 'tg'; tg.textContent = CH[p.ch].n + ' · ' + TX(CH[p.ch].tag);
+      var pc = p.cc ? mkChar(p.cc) : CH[p.ch];
+      var tg = document.createElement('span'); tg.className = 'tg'; tg.textContent = pc.n + ' · ' + TX(pc.tag);
       box.appendChild(nm); box.appendChild(document.createElement('br')); box.appendChild(tg);
       rd.textContent = p.rd ? TX('Ready!') : TX('Picking…'); rd.classList.toggle('on', !!p.rd);
     } else { nm.textContent = TX('Waiting for a player…'); box.appendChild(nm); }
@@ -3330,16 +3566,21 @@ function drawLobby(pp) {
   if (pp.length < 2) netMsg('lobMsg', 'Send your friend the invite link, or the code {c}.', false, { c: NET.room });
   else netMsg('lobMsg', NET.rd && !pp[pp[0].me ? 1 : 0].rd ? 'Waiting for the other player to be ready.' : NET.rd ? '' : 'Pick your baller, then press Ready.');
 }
-(function () {
-  var box = $('lpick');
+function lpickBuild() {
+  var box = $('lpick'); box.textContent = '';
   CH.forEach(function (ch, i) {
     var bt = document.createElement('button'); bt.type = 'button';
-    var b = document.createElement('span'); b.textContent = ch.n; b.setAttribute('data-noi18n', ''); bt.appendChild(b);
+    var b = document.createElement('span'); b.textContent = pickable(i) ? ch.n : '+ ' + TX('Create'); b.setAttribute('data-noi18n', ''); bt.appendChild(b);
     var sm = document.createElement('small'); sm.textContent = TX(ch.tag); bt.appendChild(sm);
-    bt.addEventListener('click', function () { audio(); save.c1 = i; store(); NET.rd = 0; netPublish(); drawLobby(people()); });
+    bt.addEventListener('click', function () {
+      audio();
+      if (!pickable(i)) { openMk(); return; }
+      save.c1 = i; store(); NET.rd = 0; netPublish(); drawLobby(people());
+    });
     box.appendChild(bt);
   });
-})();
+}
+lpickBuild();
 $('netGo').addEventListener('click', function () { openNet(); });
 $('netPlay').addEventListener('click', function () { openNet(); });
 $('netBack').addEventListener('click', showMenu);
@@ -3356,8 +3597,10 @@ try { $('name').value = cleanName(localStorage.getItem(NAME_KEY) || ''); } catch
 
 // ---------- starting a match ----------
 function netBegin(m, me) {
-  var k0 = clamp(m.c[0] | 0, 0, CH.length - 1), k1 = clamp(m.c[1] | 0, 0, CH.length - 1), c0 = CH[k0], c1 = CH[k1];
-  if (k0 === k1) c1 = away(c1);
+  var k0 = clamp(m.c[0] | 0, 0, CH.length - 1), k1 = clamp(m.c[1] | 0, 0, CH.length - 1);
+  var cc = arr(m.cc), own = function (k, s) { if (k !== CUSTOM) return CH[k]; var o = mkClean(cc[s]); if (o) o.made = 1; return o ? mkChar(o) : CH[0]; };
+  var c0 = own(k0, 0), c1 = own(k1, 1);
+  if (k0 === k1 && c0.jersey === c1.jersey) c1 = away(c1);
   var pp = people(), opp = pp.filter(function (p) { return !p.me; })[0];
   var names = me === 0 ? [myName(), opp ? opp.n : 'P2'] : [opp ? opp.n : 'P1', myName()];
   G.cfg = { mode: 'online', len: [45, 60, 90].indexOf(m.len | 0) >= 0 ? m.len | 0 : 60, court: clamp(m.court | 0, 0, 2), gold: !!m.gold, clear: !!m.clear, c: [k0, k1], names: names };
