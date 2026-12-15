@@ -242,7 +242,13 @@
       b.box('leather_dark', 1.36, 0.45, 0.14, 0, 1.3, -0.18, { ch: 0.05 }); b.box('leather_dark', 1.36, 0.45, 0.14, 0, 1.3, -1.32, { ch: 0.05 });
       b.box('canvas_dark', 1.56, 0.3, 0.55, 0, 1.18, -2.05, { ch: 0.12 }); b.cyl('steel_dark', 0.012, 0.012, 0.9, 0.55, 1.5, 1.0, { seg: 4, rx: 0.2 }); }
     b.cyl('rubber', 0.37, 0.37, 0.2, 0, 0.78, -2.52, { rx: PI / 2, seg: 16 });
-    b.col(0, 0.75, -0.1, 1.8, 1.5, 4.8, 'metal'); b.at();
+    /* colliders fitted to it (until December 2026 one 1.5 m box over the whole car): the running gear and running boards,
+       the body (stand on it), the bonnet and grille, the windscreen; closed, the saloon's roof; open, the seat backs, the
+       folded hood and the spare wheel. A round over the body and past the windscreen goes on through */
+    b.col(0, 0.44, -0.05, 1.84, 0.88, 4.84, 'metal'); b.col(0, 0.97, -0.15, 1.66, 0.18, 4.3, 'metal'); b.col(0, 1.025, 1.59, 1.04, 0.29, 1.42, 'metal'); b.col(0, 1.3, 0.7, 1.5, 0.48, 0.12, 'metal');
+    if (closed) b.col(0, 1.36, -0.55, 1.6, 0.62, 2.4, 'metal');
+    else { b.col(0, 1.29, -0.18, 1.36, 0.46, 0.14, 'cloth'); b.col(0, 1.29, -1.32, 1.36, 0.46, 0.14, 'cloth'); b.col(0, 1.18, -2.05, 1.56, 0.3, 0.55, 'cloth'); b.col(0, 0.78, -2.52, 0.74, 0.74, 0.2, 'metal'); }
+    b.at();
   }
 
   /* ---- the soldiers. Every post belongs to a part of the grounds (its `part`): the lawn, the house, the forecourt are

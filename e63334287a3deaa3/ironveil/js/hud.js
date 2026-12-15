@@ -48,6 +48,9 @@
      (buildings, walls, hedges, fences), and the mission's place names (mapNotes). Drawn every frame it is open: the
      targets, the way out once it is open, your ping and where you are. Nothing about the enemy: it is a map, not a radar. */
   let mapOn = false, mapStatic = null;
+  /* the outline of a turned collider (phys.js, ob) on a plan; f turns metres into the plan's pixels */
+  function obPath(s, b, f) { s.beginPath(); for (let k = 0; k < 4; k++) { const lx = (k === 1 || k === 2 ? 1 : -1) * b.hx, lz = (k < 2 ? -1 : 1) * b.hz;
+    const x = f(b.ox + b.oc * lx + b.os * lz), z = f(b.oz - b.os * lx + b.oc * lz); if (k) s.lineTo(x, z); else s.moveTo(x, z); } s.closePath(); }
   const MAPR = 76, ms = (v, N) => (v + MAPR) / (2 * MAPR) * N, INK = '#3a3326';
   function mapBase(N) {
     const cv = document.createElement('canvas'); cv.width = cv.height = N; const s = cv.getContext('2d'), G = 304, im = s.createImageData(G, G), d = im.data;
@@ -60,8 +63,8 @@
     for (let v = -60; v <= 60; v += 20) { const p = Math.round(ms(v, N)) + 0.5; s.moveTo(p, 0); s.lineTo(p, N); s.moveTo(0, p); s.lineTo(N, p); } s.stroke();
     const col = { leaf: '#6f8050', dirt: '#7d8857', wood: '#7a5b3b', metal: '#45474a', cloth: '#80785c' };
     for (const b of MO.phys.boxes) { if (b.dead || b.hide || b.maxX - b.minX > 60 || b.maxZ - b.minZ > 60) continue; const x0 = ms(b.minX, N), x1 = ms(b.maxX, N), z0 = ms(b.minZ, N), z1 = ms(b.maxZ, N);
-      if (b.thin) { s.strokeStyle = '#4b4b4b'; s.setLineDash([3, 3]); s.strokeRect(x0, z0, Math.max(1, x1 - x0), Math.max(1, z1 - z0)); s.setLineDash([]); continue; }
-      s.fillStyle = col[b.tag] || (b.maxY > 2.2 ? '#5d574d' : b.maxY < 0.5 ? '#a39b8a' : '#857d6f'); s.globalAlpha = b.soft ? 0.5 : 0.92; s.fillRect(x0, z0, Math.max(1.5, x1 - x0), Math.max(1.5, z1 - z0)); s.globalAlpha = 1; }
+      if (b.thin) { s.strokeStyle = '#4b4b4b'; s.setLineDash([3, 3]); if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.stroke(); } else s.strokeRect(x0, z0, Math.max(1, x1 - x0), Math.max(1, z1 - z0)); s.setLineDash([]); continue; }
+      s.fillStyle = col[b.tag] || (b.maxY > 2.2 ? '#5d574d' : b.maxY < 0.5 ? '#a39b8a' : '#857d6f'); s.globalAlpha = b.soft ? 0.5 : 0.92; if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.fill(); } else s.fillRect(x0, z0, Math.max(1.5, x1 - x0), Math.max(1.5, z1 - z0)); s.globalAlpha = 1; }
     // place names, with a paper-coloured halo so they read over walls and hedges
     s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 15px ' + SMALL; s.lineJoin = 'round';
     for (const n of MO.missions.current.mapNotes || []) { const x = ms(n[0], N), y = ms(n[1], N), t = MO.T(n[2]); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
@@ -182,7 +185,7 @@
     const tb = []; for (const tk of (MO.tanks && MO.tanks.list) || []) for (const b of tk.box || []) tb.push(b);
     for (const b of MO.phys.boxes) { if (b.dead || b.hide || b.maxY < 0.5 || b.minY > 2.6 || b.maxX - b.minX > 60 || b.maxZ - b.minZ > 60 || tb.indexOf(b) >= 0) continue;
       s.fillStyle = b.thin ? '#8d877b' : b.tag === 'leaf' ? '#7d8c5f' : b.maxY > 2.2 ? '#e6e0d0' : '#a39d8f';
-      s.fillRect(pm(b.minX), pm(b.minZ), Math.max(1.5, (b.maxX - b.minX) * PPM), Math.max(1.5, (b.maxZ - b.minZ) * PPM)); }
+      if (b.ob) { obPath(s, b, pm); s.fill(); } else s.fillRect(pm(b.minX), pm(b.minZ), Math.max(1.5, (b.maxX - b.minX) * PPM), Math.max(1.5, (b.maxZ - b.minZ) * PPM)); }
   }
   function rpt(x, z, P, k, R, cs, sn) { const dx = x - P.pos.x, dz = z - P.pos.z; PT.x = R + (dx * cs - dz * sn) * k; PT.y = R + (dx * sn + dz * cs) * k; PT.d = Math.hypot(PT.x - R, PT.y - R); return PT; }      // (world to radar: turned by your yaw, so the way you face is up)
   function radarDraw() {
