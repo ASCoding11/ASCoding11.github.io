@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.98.1', title: 'Flip Rider: inspired by Lucas Goldberg', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'The Flip Rider menu now credits Lucas Goldberg, who inspired the game.']},
     {date: '2026-12-15', version: '2.98', title: 'Golf Tour: two new courses and a new look', kind: 'feature',
      cover: 'Two new courses', tags: ['Golf Tour'], items: [
       'Gullcrest Bluffs: 18 holes along the top of the sea cliffs, with wind-bent cypress, the ocean in play and a lodge on the headland.',

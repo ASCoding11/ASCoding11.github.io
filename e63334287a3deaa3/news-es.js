@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Flip Rider: inspired by Lucas Goldberg": "Flip Rider: inspirado por Lucas Goldberg",
+    "Flip Rider": "Flip Rider",
+    "The Flip Rider menu now credits Lucas Goldberg, who inspired the game.": "El menú de Flip Rider ahora da crédito a Lucas Goldberg, quien inspiró el juego.",
     "Golf Tour: two new courses and a new look": "Golf Tour: dos campos nuevos y un aspecto nuevo",
     "Two new courses": "Dos campos nuevos",
     "Golf Tour": "Golf Tour",
