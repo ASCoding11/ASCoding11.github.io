@@ -29,8 +29,10 @@
  * <html>. Doomsday also puts data-theme="dark" on <html> while it's on (without saving it), so the page's own dark
  * rules apply; the stored Auto / Light / Dark choice comes back when the look is turned off.
  *
- * The popup ("Pick your world"): both looks side by side with a live animated preview, a description and a Use
- * button each, plus "Keep the season look". It opens by itself once per browser (localStorage `look:intro`), and any
+ * The popup ("Make your choice"): both looks side by side with a live animated preview, the name, a one-line tagline
+ * and a Use button each, plus "Keep the season look". The page's main buttons (Play, Tell us, Create party) take the
+ * look's colour: green for Doomsday, brown for Dune Sea. While a look is on, a countdown to RELEASE (Thursday 17 Dec
+ * 2026, 12:00 AM Eastern) in the look's style sits beside the page's title; see tickCountdown(). It opens by itself once per browser (localStorage `look:intro`), and any
  * time from the 🎨 button this adds to the page's footer. Testing: ?looks=1 opens it, ?look=doom / ?look=dune /
  * ?look=none shows a look without saving it. For other scripts: window.BackRoomLooks = { get(), set('doom'|'dune'|null),
  * open(), close() }, and a `site-look` event on window after a change (seasons.js listens).
@@ -62,7 +64,8 @@
       'Un océano de dunas bajo un sol blanco y ardiente, o bajo dos lunas y un cielo lleno de estrellas cuando tu página es oscura. El viento arranca arena de las crestas, la especia brilla en el aire y un ornitóptero cruza la bruma. Después el suelo empieza a temblar: un gusano de arena colosal sale de las dunas, abre sus fauces en anillos de dientes, se arquea y vuelve a hundirse en una lluvia de arena.',
     'Sandworm':'Gusano de arena','Blowing sand':'Arena al viento','Spice glow':'Brillo de especia','Day and night':'Día y noche',
     'Keep the season look':'Seguir con el estilo de temporada','Close':'Cerrar','Themes':'Temas','Day':'Día','Night':'Noche',
-    'Pick a theme for the page':'Elegí un tema para la página'
+    'Pick a theme for the page':'Elegí un tema para la página','Make your choice':'Elegí tu lado','Change it any time with 🎨 at the bottom of the page.':'Cambialo cuando quieras con 🎨 al final de la página.',
+    'arrives in':'llega en','Out now':'Ya salió'
   })})(0);
 
   /* ---------- small helpers ---------- */
@@ -282,7 +285,7 @@
         nextBolt-=dt;
         if(nextBolt<=0){
           nextBolt=o.preview?rnd(2.2,4.5):rnd(5,11);
-          var toCit=Math.random()<.5,tx=toCit?spire.x:sig.x+rnd(-1,1)*sig.r*.3,ty=toCit?spire.y:sig.y-sig.r,sx=tx+rnd(-1,1)*Math.max(40,(z.L[1]-z.L[0])*.5);
+          var toCit=Math.random()<.5,tx=toCit?spire.x:sig.x+rnd(-1,1)*sig.r*.3,ty=toCit?spire.y:sig.y-sig.r,sx=tx+rnd(-1,1)*(z.mode==='narrow'?30:Math.max(40,(z.L[1]-z.L[0])*.5));
           var main=bolt(sx,-10,tx,ty,.55,7),br=[];
           for(var b=0;b<2;b++){var from=main[(main.length*rnd(.25,.6))|0];br.push(bolt(from[0],from[1],from[0]+rnd(-80,80)*k,from[1]+rnd(60,140)*k,.7,5))}
           bolts.push({pts:main,br:br,life:.5,age:0});flash=z.mode==='narrow'?.4:1;
@@ -529,17 +532,56 @@
   /* ---------- the palettes ---------- */
   var PAL={
     doom:'--ground:#030705;--bg:#030705;--night:#030705;--panel:#09110C;--panel-2:#0E1912;--line:#1B3424;--ink:#E6F5EA;--ink-2:#9DB8A6;--ink-3:#62806C;--accent:#3DFF86;--accent-ink:#02110A;--up:#3DFF86;--tape:#09110C;'+
-      '--br-a:#0E7A3A;--br-a-ink:#F0FFF5;--br-a-t:#3DFF86;--br-b:#9BFF3D;--br-b-ink:#071206;--br-b-t:#B8FF6A',
-    duneDay:'--ground:#ECD5AC;--bg:#ECD5AC;--night:#ECD5AC;--panel:#FBF1DE;--panel-2:#F3E1BF;--line:#DCBC8B;--ink:#2B1909;--ink-2:#6A4A2A;--ink-3:#93724F;--accent:#A8400A;--accent-ink:#FFFFFF;--tape:#2B1909;'+
-      '--br-a:#8E2F0E;--br-a-ink:#FFFFFF;--br-a-t:#8E2F0E;--br-b:#D46F1F;--br-b-ink:#1E0F04;--br-b-t:#A14B0B',
-    duneNight:'--ground:#120A07;--bg:#120A07;--night:#120A07;--panel:#1C110B;--panel-2:#27180F;--line:#452B1A;--ink:#F5E6CF;--ink-2:#C9AE8E;--ink-3:#8C7055;--accent:#F29A3E;--accent-ink:#1A0D04;--tape:#1C110B;'+
-      '--br-a:#B4491B;--br-a-ink:#FFFFFF;--br-a-t:#FF8A4C;--br-b:#F2A94B;--br-b-ink:#1A0D04;--br-b-t:#F7BE6E'
+      '--br-a:#0E7A3A;--br-a-ink:#F0FFF5;--br-a-t:#3DFF86;--br-b:#9BFF3D;--br-b-ink:#071206;--br-b-t:#B8FF6A;--lk-btn:#3DFF86;--lk-btn-h:#6BFFA4;--lk-btn-ink:#02110A',
+    duneDay:'--ground:#ECD5AC;--bg:#ECD5AC;--night:#ECD5AC;--panel:#FBF1DE;--panel-2:#F3E1BF;--line:#DCBC8B;--ink:#2B1909;--ink-2:#6A4A2A;--ink-3:#93724F;--accent:#7A4522;--accent-ink:#FFF4E2;--tape:#2B1909;'+
+      '--br-a:#6B3E1F;--br-a-ink:#FFF4E2;--br-a-t:#6B3E1F;--br-b:#B07440;--br-b-ink:#1E0F04;--br-b-t:#8A4E1C;--lk-btn:#6B3E1F;--lk-btn-h:#7E4A26;--lk-btn-ink:#FFF4E2',
+    duneNight:'--ground:#120A07;--bg:#120A07;--night:#120A07;--panel:#1C110B;--panel-2:#27180F;--line:#452B1A;--ink:#F5E6CF;--ink-2:#C9AE8E;--ink-3:#8C7055;--accent:#D99A5B;--accent-ink:#1A0D04;--tape:#1C110B;'+
+      '--br-a:#8A5530;--br-a-ink:#FFF4E2;--br-a-t:#E0A46A;--br-b:#C98A4E;--br-b-ink:#1A0D04;--br-b-t:#E8B47C;--lk-btn:#8A5530;--lk-btn-h:#9C6239;--lk-btn-ink:#FFF4E2'
   };
+  // the page's main buttons (Play, Tell us, the phone page's party buttons) take the look's button colour
+  var BTN='html[data-look] .btn.primary,html[data-look] .br-games .gc .btn.primary,html[data-look] .gs-ask-btn{background:var(--lk-btn);border-color:var(--lk-btn);color:var(--lk-btn-ink)}'+
+    'html[data-look] .btn.primary:hover,html[data-look] .br-games .gc .btn.primary:hover,html[data-look] .gs-ask-btn:hover{background:var(--lk-btn-h);border-color:var(--lk-btn-h);color:var(--lk-btn-ink);filter:none}'+
+    'html[data-look="doom"] .br-games .gc .btn.primary,html[data-look="doom"] .gs-ask-btn{box-shadow:0 0 18px -6px rgba(61,255,134,.75)}';
   var EXTRA={
     doom:'html[data-look="doom"] h1,html[data-look="doom"] h2{text-shadow:0 0 18px rgba(61,255,134,.32)}html[data-look="doom"] ::selection{background:rgba(61,255,134,.3)}'+
       'html[data-look="doom"] .gc,html[data-look="doom"] .tile{box-shadow:0 0 0 1px rgba(61,255,134,.06),0 14px 40px -22px rgba(61,255,134,.45)}',
     dune:'html[data-look="dune"] ::selection{background:rgba(242,154,62,.32)}html[data-look="dune"] .gc,html[data-look="dune"] .tile{box-shadow:0 14px 34px -22px rgba(120,50,10,.5)}'
   };
+
+  /* ---------- the countdown beside the page's title ---------- */
+  // RELEASE: when both films come out, Thursday 17 December 2026 at 12:00 AM Eastern (05:00 UTC). Change it here.
+  // Before then the look's countdown sits at the end of the page's <h1> (The Back Room, ASCoding games, Daily Puzzles);
+  // for three days after it says Out now, then it goes away.
+  var RELEASE=Date.UTC(2026,11,17,5,0,0),OUT_FOR=3*864e5,cd=null;
+  var CD_CSS='.lk-cd{display:inline-flex;align-items:center;gap:12px;margin:0 0 0 22px;padding:8px 14px 8px 16px;border-radius:14px;vertical-align:middle;position:relative;top:-.12em;letter-spacing:normal;white-space:nowrap;-webkit-text-fill-color:currentColor}'+
+    '.lk-cd b{font:600 10px/1.15 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;text-align:left}'+
+    '.lk-cd span{display:inline-flex;align-items:baseline;gap:6px}'+
+    '.lk-cd i{font-style:normal;display:inline-flex;align-items:baseline;gap:1px}.lk-cd i em{font-style:normal;font-size:20px;line-height:1;min-width:1.25em;text-align:right;font-variant-numeric:tabular-nums}.lk-cd i small{font:600 10px/1 "IBM Plex Mono",monospace;opacity:.7;margin-left:2px}'+
+    'html[data-look="doom"] .lk-cd{background:linear-gradient(180deg,#0B1A11,#050B07);border:1px solid #1F6B3B;color:#3DFF86;box-shadow:0 0 0 1px rgba(61,255,134,.08),0 0 26px -8px rgba(61,255,134,.6);text-shadow:none}'+
+    'html[data-look="doom"] .lk-cd em{font-family:"Cinzel",Georgia,serif;font-weight:900;color:#E6FFF0;text-shadow:0 0 10px rgba(61,255,134,.9)}'+
+    'html[data-look="dune"] .lk-cd{background:var(--panel);border:1px solid var(--line);color:var(--br-a-t);box-shadow:0 10px 26px -18px rgba(90,40,10,.7);text-shadow:none}'+
+    'html[data-look="dune"] .lk-cd em{font-family:"Inter Tight",system-ui,sans-serif;font-weight:500;letter-spacing:.08em;color:var(--ink)}'+
+    '@media (max-width:760px){.lk-cd{display:flex;width:max-content;max-width:100%;margin:12px 0 2px;top:0;gap:10px;padding:7px 12px}.lk-cd i em{font-size:17px}}';
+  function titleEl(){
+    var hs=[].slice.call(document.querySelectorAll('h1')).filter(function(h){return h.offsetParent&&!h.closest('.lk-veil')&&!h.classList.contains('hero-title')});
+    return hs.filter(function(h){return /Back Room/.test(h.textContent)})[0]||hs[0]||null;
+  }
+  function pad(n){return (n<10?'0':'')+n}
+  function tickCountdown(){
+    var left=RELEASE-Date.now();
+    if(!look||left<-OUT_FOR){if(cd){cd.remove();cd=null}return}
+    var h1=titleEl();if(!h1)return;
+    if(!cd||!cd.isConnected||cd.parentNode!==h1){
+      if(cd)cd.remove();cd=document.createElement('span');cd.className='lk-cd';cd.setAttribute('role','timer');h1.appendChild(cd);cd._k='';
+    }
+    var who=look==='doom'?'Doomsday':'Dune';
+    if(left<=0){if(cd._k!=='out'){cd._k='out';cd.innerHTML='<b></b><span><i><em>Out now</em></i></span>';cd.firstChild.textContent=who}return}
+    var t=Math.floor(left/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60;
+    if(cd._k!==look){cd._k=look;cd.innerHTML='<b></b><span><i><em></em><small>d</small></i><i><em></em><small>h</small></i><i><em></em><small>m</small></i><i><em></em><small>s</small></i></span>';
+      cd.firstChild.innerHTML='';cd.firstChild.appendChild(document.createTextNode(who));cd.firstChild.appendChild(document.createElement('br'));cd.firstChild.appendChild(document.createTextNode('arrives in'))}
+    var e=cd.querySelectorAll('em');e[0].textContent=d;e[1].textContent=pad(h);e[2].textContent=pad(m);e[3].textContent=pad(sec);
+    cd.setAttribute('aria-label',who+' arrives in '+d+' days '+h+' hours '+m+' minutes');
+  }
 
   /* ---------- the page's look ---------- */
   var look=null,styleEl=null,bgC=null,fxC=null,scene=null,W=0,H=0,dpr=1,light=true,still=false,covered=false,forcedDark=false;
@@ -558,7 +600,7 @@
   function stopPage(){
     if(bgC){bgC.remove();bgC=null}if(fxC){fxC.remove();fxC=null}scene=null;W=H=0;
     if(styleEl){styleEl.remove();styleEl=null}
-    root.removeAttribute('data-look');restoreTheme();
+    root.removeAttribute('data-look');restoreTheme();if(cd){cd.remove();cd=null}
   }
   function startPage(){
     stopPage();look=chosen();updateButton();
@@ -567,13 +609,13 @@
     if(look==='doom'){forcedDark=true;root.setAttribute('data-theme','dark')}
     root.setAttribute('data-look',look);
     styleEl=document.createElement('style');styleEl.id='look-style';
-    styleEl.textContent='html:root:root{'+(look==='doom'?PAL.doom:light?PAL.duneDay:PAL.duneNight)+'}body{isolation:isolate}'+EXTRA[look]+
+    styleEl.textContent='html:root:root{'+(look==='doom'?PAL.doom:light?PAL.duneDay:PAL.duneNight)+'}body{isolation:isolate}'+BTN+EXTRA[look]+CD_CSS+
       '#look-fx,#look-bg{position:fixed;left:0;right:0;bottom:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}';
     document.head.appendChild(styleEl);
     bgC=document.createElement('canvas');bgC.id='look-bg';bgC.setAttribute('aria-hidden','true');
     fxC=document.createElement('canvas');fxC.id='look-fx';fxC.setAttribute('aria-hidden','true');
     document.body.insertBefore(fxC,document.body.firstChild);document.body.insertBefore(bgC,fxC);
-    sizePage(true);loop();
+    sizePage(true);loop();fontOnce();tickCountdown();
   }
   function sizePage(force){
     if(!fxC)return;
@@ -635,8 +677,7 @@
   '.lk-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #2F343B;background:#15181C;color:#C9CDD3;font-size:20px;line-height:1;cursor:pointer}'+
   '.lk-x:hover{background:#1F2329;color:#fff}'+
   '.lk-kick{margin:0 0 6px;font:600 11px/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9AA1AA}'+
-  '.lk-box h2{margin:0;font:700 clamp(26px,4vw,38px)/1.05 "Inter Tight",system-ui,sans-serif;letter-spacing:-.02em}'+
-  '.lk-sub{margin:8px 0 20px;max-width:640px;color:#A2A8B0;font-size:15px;line-height:1.5}'+
+  '.lk-box h2{margin:0 0 20px;font:700 clamp(26px,4vw,38px)/1.05 "Inter Tight",system-ui,sans-serif;letter-spacing:-.02em}'+
   '.lk-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}'+
   '.lk-card{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid #23272D;background:#101215;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .3s}'+
   '@media (hover:hover){.lk-card:hover{transform:translateY(-3px)}}'+
@@ -646,34 +687,31 @@
   '.lk-card.is-on .lk-on{display:block}'+
   '.lk-dn{position:absolute;top:10px;right:10px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(20,10,4,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}'+
   '.lk-dn button{border:0;border-radius:999px;padding:5px 10px;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:#F5E6CF;background:none;cursor:pointer}'+
-  '.lk-dn button[aria-pressed="true"]{background:#F29A3E;color:#1A0D04}'+
-  '.lk-body{display:flex;flex-direction:column;gap:10px;padding:18px 18px 18px;flex:1}'+
+  '.lk-dn button[aria-pressed="true"]{background:#8A5530;color:#FFF4E2}'+
+  '.lk-body{display:flex;flex-direction:column;gap:12px;padding:20px 20px 20px;flex:1}'+
   '.lk-body h3{margin:0;font-size:30px;line-height:1}'+
   '.lk-tag{margin:-2px 0 0;font:600 12px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}'+
-  '.lk-desc{margin:0;color:#B7BCC3;font-size:14.5px;line-height:1.55}'+
-  '.lk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px;padding:0;list-style:none}'+
-  '.lk-chips li{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid}'+
-  '.lk-use{margin-top:auto;align-self:flex-start;border:0;border-radius:999px;padding:12px 20px;font:700 15px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:transform .15s,filter .2s}'+
+  '.lk-use{margin-top:6px;align-self:flex-start;border:0;border-radius:999px;padding:12px 20px;font:700 15px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:transform .15s,filter .2s}'+
   '.lk-use:active{transform:scale(.97)}@media (hover:hover){.lk-use:hover{filter:brightness(1.1)}}'+
   /* Doomsday card */
   '.lk-doom{border-color:#14361F;background:linear-gradient(180deg,#07110B,#050806)}'+
   '.lk-doom.is-on,.lk-doom:hover{border-color:#2C8A4F;box-shadow:0 0 0 1px #1F6B3B,0 20px 60px -20px rgba(61,255,134,.35)}'+
   '.lk-doom h3{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#DFFFEA;text-shadow:0 0 12px rgba(61,255,134,.8),0 0 34px rgba(61,255,134,.45)}'+
-  '.lk-doom .lk-tag{color:#3DFF86}.lk-doom .lk-chips li{color:#A9F5C4;border-color:#1E5434;background:rgba(61,255,134,.06)}'+
+  '.lk-doom .lk-tag{color:#3DFF86}'+
   '.lk-doom .lk-use{background:#3DFF86;color:#02110A;box-shadow:0 0 24px -4px rgba(61,255,134,.7)}.lk-doom .lk-on{background:#3DFF86;color:#02110A}'+
   /* Dune Sea card */
   '.lk-dune{border-color:#3D2616;background:linear-gradient(180deg,#140C07,#0D0805)}'+
   '.lk-dune.is-on,.lk-dune:hover{border-color:#B8692C;box-shadow:0 0 0 1px #8A4A1C,0 20px 60px -20px rgba(242,154,62,.35)}'+
   '.lk-dune h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:500;letter-spacing:.42em;text-transform:uppercase;font-size:27px;background:linear-gradient(90deg,#FFE2B0,#F29A3E 55%,#C2551A);-webkit-background-clip:text;background-clip:text;color:transparent}'+
-  '.lk-dune .lk-tag{color:#F2A94B}.lk-dune .lk-chips li{color:#F3D3A8;border-color:#5A3720;background:rgba(242,154,62,.07)}'+
-  '.lk-dune .lk-use{background:linear-gradient(180deg,#F7B05A,#E07F2A);color:#1A0D04;box-shadow:0 0 24px -6px rgba(242,154,62,.7)}.lk-dune .lk-on{background:#F29A3E;color:#1A0D04}'+
+  '.lk-dune .lk-tag{color:#D9A06A}'+
+  '.lk-dune .lk-use{background:linear-gradient(180deg,#9A5F33,#6B3E1F);color:#FFF4E2;box-shadow:0 0 22px -8px rgba(201,138,78,.7)}.lk-dune .lk-on{background:#8A5530;color:#FFF4E2}'+
   '.lk-card.is-on .lk-use{background:#20242A;color:#E6E8EB;box-shadow:none}'+
   '.lk-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}'+
   '.lk-season{border:1px solid #33383F;background:#15181C;color:#E6E8EB;border-radius:999px;padding:10px 16px;font:600 14px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer}'+
   '.lk-season[aria-pressed="true"]{border-color:#6C727A;background:#22262C}'+
   '.lk-note{margin:0;color:#6C727A;font-size:12.5px}'+
   '.lk-box :focus-visible{outline:2px solid #F1F2F4;outline-offset:3px}'+
-  '@media (max-width:720px){.lk-grid{grid-template-columns:1fr}.lk-box{padding:22px 16px 16px;border-radius:20px}.lk-body h3{font-size:26px}.lk-dune h3{font-size:23px;letter-spacing:.34em}.lk-desc{font-size:14px}}'+
+  '@media (max-width:720px){.lk-grid{grid-template-columns:1fr}.lk-box{padding:22px 16px 16px;border-radius:20px}.lk-body h3{font-size:26px}.lk-dune h3{font-size:23px;letter-spacing:.34em}}'+
   '@media (max-height:520px) and (orientation:landscape){.lk-veil{align-items:flex-start}.lk-grid{grid-template-columns:1fr 1fr}.lk-prev{aspect-ratio:16/7}}';
 
   function fontOnce(){
@@ -693,10 +731,6 @@
     var b=el('div','lk-body');
     b.appendChild(el('h3','',doom?'Doomsday':'Dune Sea'));
     b.appendChild(el('p','lk-tag',doom?'Iron, storm and emerald sorcery':'Spice, sand and the thing beneath'));
-    b.appendChild(el('p','lk-desc',doom?
-      'The sky tears open over a black iron citadel. On a pillar of rock a hooded sorcerer raises both arms under a spinning ring of runes, green energy crackling between their hands, while emerald lightning forks out of the storm. Embers rise from glowing cracks in the ground, poison fog rolls along the bottom and every heading on the page burns faintly green.':
-      'An ocean of dunes under a white-hot sun, or under two moons and a sky full of stars when your page is dark. Wind tears sand off the crests, spice glitters in the air and an ornithopter drones across the haze. Then the ground starts to tremble: a colossal sandworm breaches from the dunes, its jaws blooming open into rings of teeth, arcs over and dives back under in a spray of sand.'));
-    var ul=el('ul','lk-chips');(doom?['Green lightning','Rune circle','Rising embers','Poison fog','Always dark']:['Sandworm','Blowing sand','Spice glow','Day and night']).forEach(function(s){ul.appendChild(el('li','',s))});b.appendChild(ul);
     var u=el('button','lk-use');u.type='button';u.addEventListener('click',function(){set(look===id?null:id);refresh()});b.appendChild(u);
     c.appendChild(b);
     return c;
@@ -729,11 +763,10 @@
     var box=el('div','lk-box');
     var x=el('button','lk-x','×');x.type='button';x.setAttribute('aria-label','Close');x.addEventListener('click',close);box.appendChild(x);
     box.appendChild(el('p','lk-kick','New · Site themes'));
-    var h=el('h2','','Pick your world');h.id='lk-h';box.appendChild(h);
-    box.appendChild(el('p','lk-sub','Two new looks for the Back Room. Each one repaints the whole page and wraps your games in its own living scene. Change it any time with the 🎨 button at the bottom of the page.'));
+    var h=el('h2','','Make your choice');h.id='lk-h';box.appendChild(h);
     var grid=el('div','lk-grid');grid.appendChild(card('doom'));grid.appendChild(card('dune'));box.appendChild(grid);
     var ft=el('div','lk-foot'),sb=el('button','lk-season','Keep the season look');sb.type='button';sb.addEventListener('click',function(){set(null);refresh()});
-    ft.appendChild(sb);ft.appendChild(el('p','lk-note','Saved in this browser only.'));box.appendChild(ft);
+    ft.appendChild(sb);ft.appendChild(el('p','lk-note','Change it any time with 🎨 at the bottom of the page.'));box.appendChild(ft);
     veil.appendChild(box);document.body.appendChild(veil);
     veil.addEventListener('click',function(e){if(e.target===veil)close()});
     document.addEventListener('keydown',onKey,true);
@@ -776,6 +809,7 @@
   window.addEventListener('storage',function(e){if(e.key===KEY&&urlLook===undefined){startPage();try{window.dispatchEvent(new CustomEvent('site-look',{detail:chosen()}))}catch(x){}}});
   // a game opened over the page hides it: stop drawing
   setInterval(function(){
+    tickCountdown();
     if(!scene||still)return;
     var e=document.elementFromPoint(innerWidth/2,innerHeight/2),c=!!(e&&e.tagName==='IFRAME');
     if(c!==covered){covered=c;if(!c)loop()}
