@@ -15,7 +15,11 @@
  *     far mesas. Night (dark page): two moons and stars over dark dunes. Both: sand streaming off the dunes in the wind,
  *     glittering spice in the air, an ornithopter crossing the sky now and then, and every 15 to 25 seconds a giant
  *     sandworm: the sand trembles, then it breaches from the dunes in one of the margins with its jaws opening into
- *     petals and rings of teeth, arcs over and dives back under in a spray of sand.
+ *     petals and rings of teeth, arcs over and dives back under in a spray of sand. Every card gets sand in its
+ *     top-right and bottom-left corners, thickest right in the corner (dustCorner), over a light dusting.
+ *
+ * Also here: a one-day birthday note at the top of the page (tickBirthday, BDAY_FROM / BDAY_TO), shown with or
+ * without a look and styled to match one.
  *
  * Everything is drawn in code (no image files), on two fixed canvases under the page (#look-bg for the parts that never
  * move, redrawn only when the window changes size, and #look-fx for the moving parts), like seasons.js. The big
@@ -65,7 +69,7 @@
     'Sandworm':'Gusano de arena','Blowing sand':'Arena al viento','Spice glow':'Brillo de especia','Day and night':'Día y noche',
     'Keep the season look':'Seguir con el estilo de temporada','Close':'Cerrar','Themes':'Temas','Day':'Día','Night':'Noche',
     'Pick a theme for the page':'Elegí un tema para la página','Make your choice':'Elegí tu lado','Change it any time with 🎨 at the bottom of the page.':'Cambialo cuando quieras con 🎨 al final de la página.',
-    'arrives in':'llega en','Out now':'Ya salió'
+    'arrives in':'llega en','Out now':'Ya salió','Happy birthday, Grey Zittman!':'¡Feliz cumpleaños, Grey Zittman!'
   })})(0);
 
   /* ---------- small helpers ---------- */
@@ -627,7 +631,32 @@
     cd.setAttribute('aria-label',who+' arrives in '+d+' days '+h+' hours '+m+' minutes');
   }
 
-  /* ---------- the cards: a green glow (Doomsday), sand on their edges (Dune Sea) ---------- */
+  /* ---------- a birthday shoutout ---------- */
+  // A small note at the top of the page for one day, Eastern time: from BDAY_FROM until BDAY_TO, then it goes away
+  // by itself (a page left open removes it at midnight). It takes the look's style when one is on.
+  var BDAY_FROM=Date.UTC(2026,11,15,5,0,0),BDAY_TO=Date.UTC(2026,11,16,5,0,0),BDAY_TEXT='Happy birthday, Grey Zittman!',bday=null;
+  var BDAY_CSS='@keyframes lkBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}'+
+    '.lk-bday{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 14px;padding:6px 14px 6px 10px;border-radius:999px;font:600 13px/1.2 var(--body,system-ui,sans-serif);background:var(--panel);border:1px solid var(--line);color:var(--ink)}'+
+    '.lk-bday .lk-cake{display:inline-block;font-size:16px;animation:lkBob 2.4s ease-in-out infinite}'+
+    'html[data-look="doom"] .lk-bday{background:linear-gradient(180deg,#0C1D12,#030805);border-color:#2C8A4F;color:#C8FFDC;box-shadow:0 0 22px -6px rgba(61,255,134,.6)}'+
+    'html[data-look="doom"] .lk-bday b{font-family:"Cinzel",Georgia,serif;font-weight:900;letter-spacing:.04em;color:#E6FFF0;text-shadow:0 0 10px rgba(61,255,134,.85)}'+
+    'html[data-look="dune"] .lk-bday{background:linear-gradient(180deg,#F7E6C6,#E0BB86);border-color:#B07440;color:#4A2A12;box-shadow:0 10px 22px -16px rgba(90,40,10,.8)}'+
+    'html.lk-night .lk-bday{background:linear-gradient(180deg,#2C1B10,#140B06);border-color:#8A5530;color:#F5E6CF;box-shadow:0 0 22px -8px rgba(224,164,106,.55)}'+
+    'html[data-look="dune"] .lk-bday b{letter-spacing:.06em}'+
+    '@media (prefers-reduced-motion:reduce){.lk-bday .lk-cake{animation:none}}';
+  function tickBirthday(){
+    var now=Date.now(),on=now>=BDAY_FROM&&now<BDAY_TO;
+    if(!on){if(bday){bday.remove();bday=null}return}
+    if(!document.getElementById('lk-bday-css')){var st=document.createElement('style');st.id='lk-bday-css';st.textContent=BDAY_CSS;document.head.appendChild(st)}
+    if(bday&&bday.isConnected)return;
+    var host=document.querySelector('.wrap')||document.body;
+    bday=document.createElement('div');bday.className='lk-bday';bday.setAttribute('role','note');
+    bday.innerHTML='<span class="lk-cake" aria-hidden="true">🎂</span><b></b><span class="lk-cake" aria-hidden="true">🎉</span>';
+    bday.querySelector('b').textContent=BDAY_TEXT;
+    host.insertBefore(bday,host.firstChild);
+  }
+
+  /* ---------- the cards: a green glow (Doomsday), sand in their corners (Dune Sea) ---------- */
   // A card is any box drawn in the page's panel colour with rounded corners and some size (game cards, Online and
   // Party, Your school, the leaderboard, the phone page's tiles, the Daily Puzzles cards). They get data-lk-card,
   // and are looked for again every few seconds, since the pages build parts of themselves later.
@@ -645,7 +674,7 @@
     // only the outermost of nested cards
     found=found.filter(function(e){for(var p=e.parentElement;p;p=p.parentElement)if(found.indexOf(p)>=0)return false;return true});
     cards.forEach(function(c){if(found.indexOf(c)<0){c.removeAttribute('data-lk-card');c.removeAttribute('data-lk-rel');c.style.removeProperty('--lk-c')}});
-    found.forEach(function(c){c.setAttribute('data-lk-card','');var rc=c.getBoundingClientRect();c.style.setProperty('--lk-c',Math.round(Math.max(70,Math.min(300,rc.width*.55,rc.height*1.1)))+'px');if(look==='dune'&&!c.hasAttribute('data-lk-rel')&&getComputedStyle(c).position==='static')c.setAttribute('data-lk-rel','')});cards=found;
+    found.forEach(function(c){c.setAttribute('data-lk-card','');var rc=c.getBoundingClientRect();c.style.setProperty('--lk-c',Math.round(Math.max(80,Math.min(340,rc.width*.6,rc.height*1.2)))+'px');if(look==='dune'&&!c.hasAttribute('data-lk-rel')&&getComputedStyle(c).position==='static')c.setAttribute('data-lk-rel','')});cards=found;
   }
   var CARD_CSS='html[data-look="doom"] [data-lk-card]{box-shadow:0 0 0 1px rgba(61,255,134,.28),0 0 22px -2px rgba(61,255,134,.32),0 0 60px -18px rgba(61,255,134,.5)!important;transition:box-shadow .3s}'+
     '@media (hover:hover){html[data-look="doom"] [data-lk-card]:hover{box-shadow:0 0 0 1px rgba(61,255,134,.6),0 0 28px 0 rgba(61,255,134,.45),0 0 80px -14px rgba(61,255,134,.65)!important}}'+
@@ -665,36 +694,21 @@
     }
     return c.toDataURL('image/png');
   }
-  // A corner of sand, drawn for the top-right corner (flip: turned round for the bottom-left): a mound hugging the
-  // corner with a lumpy edge and its own grain, then scattered grains thinning out across the card.
+  // A corner of sand, drawn for the top-right corner (flip: turned round for the bottom-left): thousands of grains,
+  // packed tightest and most opaque right in the corner and thinning out across the card, over a faint sandy wash.
   function dustCorner(night,flip){
     var N=400,c=document.createElement('canvas');c.width=c.height=N;var g=c.getContext('2d');
     if(flip){g.translate(N,N);g.rotate(Math.PI)}
-    var cx=N,cy=0,R0=N*.34,bumps=[];for(var i=0;i<7;i++)bumps.push([Math.random()*6.28,.05+Math.random()*.09,2+Math.random()*5]);
-    function rad(t){var r=R0;bumps.forEach(function(b){r+=R0*b[1]*Math.sin(t*b[2]+b[0])});return r}
-    var base=night?[138,100,68]:[214,172,116],hi=night?[201,162,122]:[242,214,166],lo=night?[96,66,42]:[176,130,78];
-    // the mound, in soft layers so its edge melts into the card
-    for(var L=0;L<5;L++){
-      var k=1-L*.13;g.beginPath();
-      for(var j=0;j<=40;j++){var t=Math.PI/2+j/40*Math.PI/2,r=rad(t)*k;g.lineTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r)}
-      g.lineTo(cx,cy);g.closePath();g.fillStyle='rgba('+base.join(',')+','+(night?.24:.28)+')';g.fill();
-    }
-    // grain inside the mound and a lit rim
-    for(i=0;i<2600;i++){
-      var tt=Math.PI/2+Math.random()*Math.PI/2,rr=Math.pow(Math.random(),.7)*rad(tt)*1.02,x=cx+Math.cos(tt)*rr,y=cy+Math.sin(tt)*rr;
-      var col=Math.random()<.5?hi:lo;g.fillStyle='rgba('+col.join(',')+','+(.25+Math.random()*.45).toFixed(2)+')';
-      var sz=.8+Math.random()*1.8;g.fillRect(x,y,sz,sz);
-    }
-    g.strokeStyle='rgba('+lo.join(',')+','+(night?.35:.3)+')';g.lineWidth=7;g.beginPath();
-    for(j=0;j<=40;j++){t=Math.PI/2+j/40*Math.PI/2;r=rad(t)*.93;if(!j)g.moveTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r);else g.lineTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r)}g.stroke();
-    g.strokeStyle='rgba('+hi.join(',')+','+(night?.45:.6)+')';g.lineWidth=2;g.beginPath();
-    for(j=0;j<=40;j++){t=Math.PI/2+j/40*Math.PI/2;r=rad(t)*.98;if(!j)g.moveTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r);else g.lineTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r)}g.stroke();
-    // scattered grains, thick near the mound and thinning out
-    for(i=0;i<1700;i++){
-      tt=Math.PI/2+Math.random()*Math.PI/2;var d=rad(tt)*(1+Math.pow(Math.random(),2.2)*1.9);x=cx+Math.cos(tt)*d;y=cy+Math.sin(tt)*d;
-      var f=1-(d/rad(tt)-1)/1.9;col=Math.random()<(night?.7:.45)?hi:lo;
-      g.fillStyle='rgba('+col.join(',')+','+((.15+Math.random()*.5)*f).toFixed(2)+')';sz=(.6+Math.random()*1.6)*(.6+.6*f);
-      g.beginPath();g.arc(x,y,sz,0,6.2832);g.fill();
+    var hi=night?[214,178,134]:[238,206,156],mid=night?[170,128,88]:[206,160,102],lo=night?[112,78,50]:[160,110,58],D=N*1.05;
+    var wash=g.createRadialGradient(N,0,0,N,0,N*.75);
+    wash.addColorStop(0,'rgba('+mid.join(',')+','+(night?.42:.5)+')');wash.addColorStop(.45,'rgba('+mid.join(',')+','+(night?.14:.16)+')');wash.addColorStop(1,'rgba('+mid.join(',')+',0)');
+    g.fillStyle=wash;g.fillRect(0,0,N,N);
+    for(var i=0;i<14000;i++){
+      var t=Math.PI/2+Math.random()*Math.PI/2,d=D*Math.pow(Math.random(),1.9),x=N+Math.cos(t)*d,y=Math.sin(t)*d;
+      var f=Math.max(0,1-d/D),col=Math.random()<(night?.55:.4)?hi:Math.random()<.6?mid:lo;
+      var a=Math.min(1,.12+.9*Math.pow(f,1.6))*(.55+Math.random()*.45),sz=(.7+Math.random()*1.7)*(.7+.6*f);
+      g.fillStyle='rgba('+col.join(',')+','+a.toFixed(2)+')';
+      if(sz<1.4)g.fillRect(x,y,sz,sz);else{g.beginPath();g.arc(x,y,sz/2,0,6.2832);g.fill()}
     }
     return c.toDataURL('image/png');
   }
@@ -704,60 +718,6 @@
       'html[data-look="dune"] [data-lk-card]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;'+
       'background:url('+tr+') no-repeat right top/var(--lk-c,220px) var(--lk-c,220px),url('+bl+') no-repeat left bottom/var(--lk-c,220px) var(--lk-c,220px),url('+a+') repeat 0 0/200px 200px}';
   }
-  // Sand on the cards: a low drift along part of each top edge, a little heap at a bottom corner, and grains that
-  // blow along the top, spill off the corner and trickle down the side. Drawn on the moving canvas under the page,
-  // so only what is outside each card shows. Grains are kept in each card's own coordinates, so they scroll with it.
-  var sandCards=new WeakMap();
-  function cardSand(el,w,h){
-    var s=sandCards.get(el);
-    if(!s||Math.abs(s.w-w)>4||Math.abs(s.h-h)>4){
-      var r=Math.random,rad=18,start=rad+r()*w*.15,len=w*(.5+r()*.35),bumps=[],n=2+(r()*3|0);
-      for(var i=0;i<n;i++)bumps.push([r(),.3+r()*.7,.12+r()*.2]);
-      s={w:w,h:h,d0:start,d1:Math.min(w-rad,start+len),bumps:bumps,heap:r()<.5?1:0,hw:18+r()*18,grains:[]};
-      var ng=Math.round((phone?6:10)*Math.min(1.6,Math.max(.6,w/360)));for(i=0;i<ng;i++)s.grains.push(newGrain(s,true));
-      sandCards.set(el,s);
-    }
-    return s;
-  }
-  function newGrain(s,any){
-    var g={x:s.d0+Math.random()*(s.d1-s.d0),y:-1.5,vx:rnd(14,40),vy:0,ph:rnd(0,6.3),st:0,sz:rnd(1.4,2.6),c:Math.random()<.6?0:1,ox:0};
-    if(any&&Math.random()<.35){g.st=1;g.x=s.w+rnd(0,3);g.y=rnd(0,s.h)}
-    else if(Math.random()<.25){g.st=2;g.x=rnd(0,s.w*.7);g.y=s.h+1.5;g.vx=rnd(10,26)}
-    return g;
-  }
-  function driftH(s,x){
-    if(x<s.d0||x>s.d1)return 0;var u=(x-s.d0)/(s.d1-s.d0),h=0;
-    s.bumps.forEach(function(b){var d=(u-b[0])/b[2];h+=b[1]*Math.exp(-d*d)});
-    return Math.min(1.2,h)*Math.pow(Math.sin(Math.PI*u),.6)*(phone?6:10);
-  }
-  function drawCardSand(g,dt){
-    if(look!=='dune'||!cards.length)return;
-    var lit=light?'#C98F52':'#9A6A44',shd=light?'#A86F3A':'#6E4A30',crest=light?'#FFF1D6':'rgba(240,206,160,.8)',gc=light?['#8E5A2B','#C48A4E']:['#E8C08E','#B98A5E'];
-    for(var k=0;k<cards.length;k++){
-      var el=cards[k],r=el.getBoundingClientRect();if(r.bottom<-20||r.top>H+20||r.width<2)continue;
-      var s=cardSand(el,r.width,r.height),x0=r.left,y0=r.top,x;
-      // the drift along the top edge
-      var dg=g.createLinearGradient(0,y0-10,0,y0+2);dg.addColorStop(0,lit);dg.addColorStop(1,shd);
-      g.fillStyle=dg;g.beginPath();g.moveTo(x0+s.d0,y0+2);
-      for(x=s.d0;x<=s.d1;x+=3)g.lineTo(x0+x,y0-driftH(s,x));
-      g.lineTo(x0+s.d1,y0+2);g.closePath();g.fill();
-      g.strokeStyle=crest;g.lineWidth=1;g.beginPath();for(x=s.d0;x<=s.d1;x+=3){var yy=y0-driftH(s,x);if(x===s.d0)g.moveTo(x0+x,yy);else g.lineTo(x0+x,yy)}g.stroke();
-      // a small heap at one bottom corner
-      var hx=s.heap?x0+r.width-8:x0+8;g.fillStyle=lit;g.beginPath();g.ellipse(hx,y0+r.height,s.hw,phone?5:8,0,Math.PI,0);g.fill();g.strokeStyle=crest;g.lineWidth=1;g.beginPath();g.ellipse(hx,y0+r.height,s.hw,phone?5:8,0,Math.PI*1.15,Math.PI*1.7);g.stroke();
-      // grains
-      for(var i=0;i<s.grains.length;i++){
-        var q=s.grains[i];
-        if(dt){
-          if(q.st===0){q.x+=q.vx*dt;q.y=-1.5-driftH(s,q.x)-Math.abs(Math.sin(q.ph+q.x*.3))*2;if(q.x>s.w){q.st=1;q.vy=rnd(5,20);q.ox=0}}
-          else if(q.st===1){q.vy=Math.min(90,q.vy+120*dt);q.y+=q.vy*dt;q.ox+=7*dt;q.x=s.w+1.5+q.ox;if(q.y>s.h+3)s.grains[i]=newGrain(s,false)}
-          else{q.x+=q.vx*dt;q.y=s.h+1.5+Math.abs(Math.sin(q.ph+q.x*.25))*1.5;if(q.x>s.w+4)s.grains[i]=newGrain(s,false)}
-        }
-        g.globalAlpha=q.st===1?Math.max(0,1-q.y/(s.h+3))*.6+.3:.9;g.fillStyle=gc[q.c];g.fillRect(x0+q.x,y0+q.y,q.sz,q.sz);
-      }
-      g.globalAlpha=1;
-    }
-  }
-
   /* ---------- the page's look ---------- */
   var look=null,styleEl=null,bgC=null,fxC=null,scene=null,W=0,H=0,dpr=1,light=true,still=false,covered=false,forcedDark=false;
   function pageLight(){
@@ -811,7 +771,7 @@
     if(dt)scene.step(dt);
     g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,fxC.width,fxC.height);g.setTransform(dpr,0,0,dpr,0,0);
     if(still&&!dt)scene.step(0);
-    scene.fx(g);g.globalAlpha=1;drawCardSand(g,dt);
+    scene.fx(g);g.globalAlpha=1;
   }
 
   /* ---------- one animation loop for the page and the popup's previews ---------- */
@@ -977,8 +937,6 @@
 
   /* ---------- wiring ---------- */
   document.addEventListener('visibilitychange',function(){if(!document.hidden)loop()});
-  // with reduced motion nothing is animating, so redraw the sand on the cards when the page scrolls
-  window.addEventListener('scroll',function(){if(still&&look==='dune'&&scene)drawPage(0)},{passive:true});
   mqStill.addEventListener&&mqStill.addEventListener('change',function(){if(look)startPage()});
   mqDark.addEventListener&&mqDark.addEventListener('change',function(){if(look==='dune')startPage()});
   // the Auto / Light / Dark switch (theme.js): Doomsday stays dark; Dune Sea follows it
@@ -987,7 +945,7 @@
   window.addEventListener('storage',function(e){if(e.key===KEY&&urlLook===undefined){startPage();try{window.dispatchEvent(new CustomEvent('site-look',{detail:chosen()}))}catch(x){}}});
   // a game opened over the page hides it: stop drawing
   setInterval(function(){
-    tickCountdown();if(look&&++scanT%3===0)scanCards();
+    tickBirthday();tickCountdown();if(look&&++scanT%3===0)scanCards();
     if(!scene||still)return;
     var e=document.elementFromPoint(innerWidth/2,innerHeight/2),c=!!(e&&e.tagName==='IFRAME');
     if(c!==covered){covered=c;if(!c)loop()}
@@ -995,7 +953,7 @@
 
   window.BackRoomLooks={get:function(){return look},set:set,open:open,close:close};
   function init(){
-    startPage();
+    startPage();tickBirthday();
     var seen=false;try{seen=localStorage.getItem(SEEN)==='1'}catch(e){}
     if(openAtStart)setTimeout(open,300);else if(!seen&&!look)setTimeout(function(){if(!document.querySelector('.lk-veil'))open()},1600);
   }
