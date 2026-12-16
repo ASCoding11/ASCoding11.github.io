@@ -1032,7 +1032,7 @@
     first: MY, reveal: WB,
     gates: [{ area: WB, axis: 'x', x: -11.5, z: 0 }, { area: LP, axis: 'z', x: -2, z: -5, from: WB }, { area: WEIR, axis: 'x', x: 5, z: 0, from: LP }],
     bins: [{ area: MY, x: -19.05, z: 10.05 }, { area: WB, x: -8.7, z: -0.95 }, { area: LP, x: 8.5, z: -0.95 }, { area: WEIR, x: -1.3, z: 0.95 }, { area: WEIR, x: 6.5, z: 14.05 }],
-    chutes: NETS.map(function (nt, k) { var c = { area: nt.area, x: nt.x, z: nt.z, kind: 'net', half: nt.half, reach: nt.reach, axis: nt.axis, draw: false }; Object.defineProperty(c, 'cap', { get: function () { return capOf(k); }, enumerable: true }); return c; }),
+    chutes: NETS.map(function (nt, k) { var c = { area: nt.area, x: nt.x, z: nt.z, kind: 'net', name: nt.name, half: nt.half, reach: nt.reach, axis: nt.axis, draw: false }; Object.defineProperty(c, 'cap', { get: function () { return capOf(k); }, enumerable: true }); return c; }),
     trees: [[-18.3, 2.2, 0.9], [-18.4, -12.4, 0.95], [-3.6, -1.8, 0.85], [-4.2, -12.2, 0.8], [12.6, -12.7, 0.8], [3.2, -2.4, 0.8], [5.2, 12.6, 1.0], [16.0, 12.8, 0.9], [9.6, 3.6, 0.75]],
     benches: [[-17.6, -4.0, 1], [6.8, -2.2, 0], [13.4, 12.8, 0]],
     canopy: ['#c9a23a', '#d98a2b', '#a9ad3d', '#b8642a', '#e2b53c', '#8fa040', '#cf6f2a'],

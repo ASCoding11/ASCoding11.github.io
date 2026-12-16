@@ -443,6 +443,15 @@
     hudStatic(); pulse(id === 'sack' || id === 'hands' ? 'hBag' : 'hTools');
     save(); renderJournal();
   }
+  // none of an area's leaves are on the ground, but it is not done: say where the last of them are (the sack, or a net
+  // the water carried them to, which has to be emptied too)
+  function lastLeavesText(ai) {
+    if ((state.bagUnits[ai] || 0) > 1e-6) return T('The last leaves are in your sack');
+    var nets = state.nets || [];
+    for (var k = 0; k < nets.length; k++) if (nets[k] && nets[k].u && nets[k].u[ai] > 1e-6) {
+      var c = WR.CHUTES[k]; return c && c.name ? T('The last leaves are in the {net}: empty it', { net: T(c.name) }) : T('The last leaves are in a net: empty it'); }
+    return T('The last leaves are on their way out');
+  }
   function checkDone() {
     for (var i = 0; i < A.length; i++) {
       if (!isOpen(i) || state.done[i]) continue;
@@ -525,7 +534,7 @@
     var sh = leaves.share(curArea), left = leaves.alive[curArea];
     $('arName').textContent = T(A[curArea].name); $('arBar').style.width = (sh * 100) + '%'; $('arPct').textContent = (sh >= 1 ? 100 : Math.min(99, Math.floor(sh * 100))) + '%';
     var al = $('arLeft'), show = !state.done[curArea] && left <= 60;
-    al.hidden = !show; if (show) al.textContent = left > 0 ? T(left === 1 ? '1 leaf left' : '{n} leaves left', { n: left }) : T('The last leaves are in your sack');
+    al.hidden = !show; if (show) al.textContent = left > 0 ? T(left === 1 ? '1 leaf left' : '{n} leaves left', { n: left }) : lastLeavesText(curArea);
     prompt = findPrompt();
     var hp = $('hPrompt'), ta = $('tAct'), hint = $('hint'), cap2 = SACK[state.up.sack];
     // the opening card first; then what you can do right here (a bin or a gate: on touch its own button); else the hint
