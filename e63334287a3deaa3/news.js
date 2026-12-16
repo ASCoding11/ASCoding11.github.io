@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.105.4', title: 'Online games: less lag after a Wi-Fi hiccup', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Rimshot: after a Wi-Fi hiccup the guest\'s moves are back on time in about 3 seconds, where they could stay a third of a second late for 20.',
+      'Every online game: other players are no longer shown further in the past for several seconds after one hiccup.',
+      'Rimshot: Play in room no longer fails when part of the game didn\'t load on bad Wi-Fi.']},
     {date: '2026-12-16', version: '2.105.3', title: 'Boostball: bumps land every time', kind: 'fix',
      tags: ['Boostball'], items: [
       'Cars now bump exactly where they touch: nose, tail and corners, with no more bumps from a car that only passed close by.',

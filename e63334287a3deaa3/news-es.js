@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Online games: less lag after a Wi-Fi hiccup": "Juegos en línea: menos retraso tras un corte de Wi-Fi",
+    "Rimshot": "Rimshot",
+    "Rimshot: after a Wi-Fi hiccup the guest's moves are back on time in about 3 seconds, where they could stay a third of a second late for 20.": "Rimshot: tras un corte de Wi-Fi, los movimientos del invitado vuelven a tiempo en unos 3 segundos; antes podían ir un tercio de segundo tarde durante 20.",
+    "Every online game: other players are no longer shown further in the past for several seconds after one hiccup.": "Todos los juegos en línea: los demás jugadores ya no se ven con más retraso durante varios segundos tras un corte.",
+    "Rimshot: Play in room no longer fails when part of the game didn't load on bad Wi-Fi.": "Rimshot: Jugar en sala ya no falla cuando parte del juego no se cargó por mal Wi-Fi.",
     "Boostball: bumps land every time": "Boostball: los choques siempre cuentan",
     "Boostball": "Boostball",
     "Cars now bump exactly where they touch: nose, tail and corners, with no more bumps from a car that only passed close by.": "Los coches chocan justo donde se tocan: morro, cola y esquinas, y ya no hay choques con un coche que solo pasó cerca.",
