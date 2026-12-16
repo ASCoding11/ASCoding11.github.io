@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: redrawn players": "Rimshot: jugadores redibujados",
+    "Redesigned players": "Jugadores rediseñados",
+    "Rimshot": "Rimshot",
+    "Every baller and hero is redrawn, your own player too: shaped arms and legs, real jerseys, roomy shorts and high-top sneakers.": "Todos los jugadores y héroes están redibujados, también el tuyo: brazos y piernas con forma, camisetas de verdad, pantalones holgados y tenis altos.",
+    "New faces in profile that blink, shout and get dizzy, with beards, high-tops, mohawks and caps.": "Caras nuevas de perfil que parpadean, gritan y se marean, con barbas, cortes altos, crestas y gorras.",
+    "Heroes wear real supersuits: gloves, tall boots, glowing seams, a belt buckle, masks with white lenses and capes that fly out behind.": "Los héroes llevan trajes de superhéroe de verdad: guantes, botas altas, costuras que brillan, hebilla en el cinturón, antifaces con lentes blancas y capas que ondean detrás.",
+    "Clean outlines and cartoon shading on everyone, and slower computers switch to flat shading on their own to stay smooth.": "Contornos limpios y sombreado de caricatura en todos, y las computadoras lentas pasan solas a un sombreado plano para ir fluidas.",
     "Smash Dudes: every fighter redrawn in more detail": "Smash Dudes: cada luchador redibujado con más detalle",
     "Sharper, detailed fighters": "Luchadores con más detalle",
     "Smash Dudes": "Smash Dudes",

@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.104', title: 'Rimshot: redrawn players', kind: 'feature',
+     cover: 'Redesigned players', tags: ['Rimshot'], items: [
+      'Every baller and hero is redrawn, your own player too: shaped arms and legs, real jerseys, roomy shorts and high-top sneakers.',
+      'New faces in profile that blink, shout and get dizzy, with beards, high-tops, mohawks and caps.',
+      'Heroes wear real supersuits: gloves, tall boots, glowing seams, a belt buckle, masks with white lenses and capes that fly out behind.',
+      'Clean outlines and cartoon shading on everyone, and slower computers switch to flat shading on their own to stay smooth.']},
     {date: '2026-12-16', version: '2.103', title: 'Smash Dudes: every fighter redrawn in more detail', kind: 'feature',
      cover: 'Sharper, detailed fighters', tags: ['Smash Dudes'], items: [
       'Faces in full: eyes that narrow when they attack, brows, noses and mouths, with Fang, Granite, Sprocket and Rime getting new masks, brows and helmets.',
