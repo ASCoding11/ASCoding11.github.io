@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.105', title: 'New Games pages for 40 of our games', kind: 'feature',
+     items: [
+      'ascoding11.com/play lists 40 games, each with how to play, controls and tips.',
+      'Share a game\'s page with a friend and they can start playing from there.']},
     {date: '2026-12-16', version: '2.104.1', title: 'Rimshot: much less lag online', kind: 'fix',
      tags: ['Rimshot'], items: [
       'Online matches now run through our own game server, so moves arrive much faster.',

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New Games pages for 40 of our games": "Nuevas páginas de Juegos para 40 de nuestros juegos",
+    "ascoding11.com/play lists 40 games, each with how to play, controls and tips.": "ascoding11.com/play muestra 40 juegos, cada uno con cómo jugar, controles y consejos.",
+    "Share a game's page with a friend and they can start playing from there.": "Comparte la página de un juego con un amigo y podrá empezar a jugar desde ahí.",
     "Rimshot: much less lag online": "Rimshot: mucho menos lag en línea",
     "Rimshot": "Rimshot",
     "Online matches now run through our own game server, so moves arrive much faster.": "Los partidos en línea ahora van por nuestro propio servidor de juego, así que los movimientos llegan mucho más rápido.",
