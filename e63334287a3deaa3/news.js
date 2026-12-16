@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.103', title: 'Smash Dudes: every fighter redrawn in more detail', kind: 'feature',
+     cover: 'Sharper, detailed fighters', tags: ['Smash Dudes'], items: [
+      'Faces in full: eyes that narrow when they attack, brows, noses and mouths, with Fang, Granite, Sprocket and Rime getting new masks, brows and helmets.',
+      'New gear on everyone: gloves, wraps, knee pads, belts, boots with soles, and armour that fits each fighter.',
+      'Blaze gets a headband and embers, Granite a lava heart and rock spikes, Zephyr a ponytail and a knotted sash, and Fang a tail tuft and fangs.',
+      'Lumen gets bell sleeves and a crystal staff, Sprocket twin fuel tanks, Volt a glowing power pack, and Rime ice armour, a frosted cape and frosty breath.',
+      'Slow computers skip the finest bits by themselves, so the game stays smooth.']},
     {date: '2026-12-16', version: '2.102.2', title: 'Bed Battles: cleaner stone, pixel bow and pillow', kind: 'fix',
      tags: ['Bed Battles'], items: [
       'Stone and basalt are redrawn by hand, felt edges are softer and bark is easier to see.',

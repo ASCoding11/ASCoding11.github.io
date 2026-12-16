@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Smash Dudes: every fighter redrawn in more detail": "Smash Dudes: cada luchador redibujado con más detalle",
+    "Sharper, detailed fighters": "Luchadores con más detalle",
+    "Smash Dudes": "Smash Dudes",
+    "Faces in full: eyes that narrow when they attack, brows, noses and mouths, with Fang, Granite, Sprocket and Rime getting new masks, brows and helmets.": "Caras completas: ojos que se entrecierran al atacar, cejas, nariz y boca, y Fang, Granite, Sprocket y Rime estrenan máscaras, cejas y cascos.",
+    "New gear on everyone: gloves, wraps, knee pads, belts, boots with soles, and armour that fits each fighter.": "Equipo nuevo para todos: guantes, vendas, rodilleras, cinturones, botas con suela y una armadura a la medida de cada luchador.",
+    "Blaze gets a headband and embers, Granite a lava heart and rock spikes, Zephyr a ponytail and a knotted sash, and Fang a tail tuft and fangs.": "Blaze tiene una cinta en la frente y brasas, Granite un corazón de lava y púas de roca, Zephyr una coleta y una faja anudada, y Fang un mechón en la cola y colmillos.",
+    "Lumen gets bell sleeves and a crystal staff, Sprocket twin fuel tanks, Volt a glowing power pack, and Rime ice armour, a frosted cape and frosty breath.": "Lumen tiene mangas acampanadas y un bastón de cristal, Sprocket dos tanques de combustible, Volt una batería brillante, y Rime una armadura de hielo, una capa escarchada y aliento helado.",
+    "Slow computers skip the finest bits by themselves, so the game stays smooth.": "Los ordenadores lentos se saltan solos los detalles más finos, así el juego sigue fluido.",
     "Bed Battles: cleaner stone, pixel bow and pillow": "Bed Battles: piedra más limpia, arco y almohada en pixel art",
     "Bed Battles": "Bed Battles",
     "Stone and basalt are redrawn by hand, felt edges are softer and bark is easier to see.": "La piedra y el basalto están redibujados a mano, los bordes del fieltro son más suaves y la corteza se ve mejor.",
