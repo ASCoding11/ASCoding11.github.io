@@ -4292,7 +4292,8 @@ function netInit() {
   // the game relay (loaded only when someone goes online); if it can't load, the rooms stay on Firebase
   var relay = window.NetRelay && window.RELAY_ROOMS ? Promise.resolve() : (window.Colyseus ? Promise.resolve() : loadScript('../colyseus.js'))
     .then(function () { return window.NetRelay ? 0 : loadScript('../netrelay.js'); })
-    .then(function () { return window.RELAY_ROOMS ? 0 : loadScript('../netrelay-config.js?v=20261216'); })   // tagged: browsers keep scripts 4 h, and an old copy has no rs.catch(function () {});
+    .then(function () { return window.RELAY_ROOMS ? 0 : loadScript('../netrelay-config.js?v=20261216'); })   // tagged: browsers keep scripts 4 h, and an old copy has no rs
+    .catch(function () {});   // (this catch had ended up inside the comment above, so one relay file failing to load stopped you going online at all instead of using Firebase)
   return Promise.all([load, relay]).then(function () {
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     var a = firebase.auth();
@@ -4532,17 +4533,25 @@ function hostEvents(evs) {
 // How far back to play the guest's keys: each key change is stamped when it was pressed, so this only has to cover
 // how much the trip's time varies (the 97th percentile of recent trips over the fastest one, plus a little), not
 // the gap between sends the way NetSmooth.lag does. On a steady connection that is 10 to 30 ms.
+// "Recent" is the last IN_RECENT ms (and never fewer than the last 6 trips); the fastest trip is still the fastest of
+// the last 80. Until December 2026 both were the last 80 trips, which at a few messages a second is 15 to 20 s: one
+// Wi-Fi hiccup (three late messages are enough) held every key back by up to 0.3 s until those trips had left the
+// list, so on school Wi-Fi the guest played most of a match a third of a second late. Now the hold comes up for the
+// hiccup, so keys pressed during it keep their spacing, and is back down about two seconds after it.
+var IN_RECENT = 1500;
 function inLag() {
-  var L = { tr: [], total: null, at: 0, d: 0 };
-  L.note = function (ts, now) { if (typeof ts !== 'number' || !isFinite(ts)) return false; L.tr.push(now - ts); if (L.tr.length > 80) L.tr.shift(); return true; };
+  var L = { tr: [], at0: [], total: null, at: 0, d: 0 };
+  L.note = function (ts, now) { if (typeof ts !== 'number' || !isFinite(ts)) return false; L.tr.push(now - ts); L.at0.push(now); if (L.tr.length > 80) { L.tr.shift(); L.at0.shift(); } return true; };
   L.time = function (now) {
     var dt = L.at ? clamp(now - L.at, 0, 100) : 0; L.at = now;
     if (!L.tr.length) return now - 120;
-    var srt = L.tr.slice().sort(function (a, b) { return a - b; }), off = srt[0];
-    var want = off + clamp(srt[Math.min(srt.length - 1, Math.floor(0.97 * srt.length))] - off + 10, 10, 300);
+    var n = L.tr.length, off = Infinity, rec = [], i;
+    for (i = 0; i < n; i++) { if (L.tr[i] < off) off = L.tr[i]; if (i >= n - 6 || L.at0[i] >= now - IN_RECENT) rec.push(L.tr[i]); }
+    rec.sort(function (a, b) { return a - b; });
+    var want = off + clamp(rec[Math.min(rec.length - 1, Math.floor(0.97 * rec.length))] - off + 10, 10, 300);
     if (L.total === null || L.tr.length < 4) L.total = want;
-    var df = want - L.total;   // fall back quickly when trips get slower, catch up slowly
-    L.total += df > 0 ? Math.min(df, dt * 0.5) : Math.max(df, -dt * 0.06);
+    var df = want - L.total;   // fall back quickly when trips get slower; catch up slowly, faster when far behind
+    L.total += df > 0 ? Math.min(df, dt * 0.5) : Math.max(df, -dt * (df < -100 ? 0.3 : 0.06));
     L.d = L.total - off;
     return now - L.total;
   };
