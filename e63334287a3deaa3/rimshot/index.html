@@ -675,13 +675,13 @@ body.touch.playing #touch{display:block}
   // below); cape, mask, emblem, glow: how he is drawn. They sit after Create player in the page's list (indexes 10 to
   // 15), so the nine ballers and your own player keep their places in saves and online rooms.
   var HEROES = [
-    { id: 'voltrex', n: 'Voltrex', tag: 'Overdrive', hero: 1, pw: 'volt', h: 1.83, skin: '#c58b62', hair: 'flat', hc: '#1a1a2e', mask: '#1a1a2e', emblem: 'bolt', glow: '#ffe14a',
+    { id: 'voltrex', n: 'Voltrex', tag: 'Overdrive', hero: 1, pw: 'volt', h: 1.83, skin: '#c58b62', hair: 'spiky', hc: '#1a1a2e', mask: '#1a1a2e', emblem: 'bolt', glow: '#ffe14a',
       jersey: '#ffd21f', trim: '#1a1a2e', shorts: '#1a1a2e', shoe: '#ffe14a', sole: '#1a1a2e', num: 7, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
-    { id: 'skyburst', n: 'Skyburst', tag: 'Rocket Hops', hero: 1, pw: 'rocket', h: 1.95, skin: '#8a5a3b', hair: 'buzz', hc: '#17100c', mask: '#ffffff', emblem: 'star', glow: '#7cc4ff', cape: '#e8483b',
+    { id: 'skyburst', n: 'Skyburst', tag: 'Rocket Hops', hero: 1, pw: 'rocket', h: 1.95, skin: '#8a5a3b', hair: 'buzz', hc: '#17100c', mask: '#16306e', emblem: 'star', glow: '#7cc4ff', cape: '#e8483b',
       jersey: '#2f7cf6', trim: '#ffffff', shorts: '#1c3f8f', shoe: '#ffffff', sole: '#e8483b', num: 1, st: { spd: 3, jmp: 5, sht: 3, hnd: 3, def: 3, phy: 3 } },
     { id: 'lodestar', n: 'Lodestar', tag: 'Magnet Hands', hero: 1, pw: 'magnet', h: 1.88, skin: '#f1c7a5', hair: 'crop', hc: '#3b2416', mask: '#0e3b3a', emblem: 'magnet', glow: '#5ff2e0', cape: '#0e3b3a',
       jersey: '#14b8a6', trim: '#e6eef2', shorts: '#0e3b3a', shoe: '#e6eef2', sole: '#14b8a6', num: 30, st: { spd: 4, jmp: 3, sht: 5, hnd: 3, def: 3, phy: 2 } },
-    { id: 'glacier', n: 'Glacier', tag: 'Deep Freeze', hero: 1, pw: 'freeze', h: 2.0, skin: '#e9b98f', hair: 'mohawk', hc: '#dff6ff', mask: '#ffffff', emblem: 'flake', glow: '#aef0ff', cape: '#eaf8ff',
+    { id: 'glacier', n: 'Glacier', tag: 'Deep Freeze', hero: 1, pw: 'freeze', h: 2.0, skin: '#e9b98f', hair: 'mohawk', hc: '#dff6ff', mask: '#1d3c66', emblem: 'flake', glow: '#aef0ff', cape: '#eaf8ff',
       jersey: '#7fd3f7', trim: '#ffffff', shorts: '#1d3c66', shoe: '#ffffff', sole: '#7fd3f7', num: 32, st: { spd: 3, jmp: 3, sht: 3, hnd: 3, def: 5, phy: 3 } },
     { id: 'cinder', n: 'Cinder', tag: 'Fireball', hero: 1, pw: 'fire', h: 1.86, skin: '#a8714f', hair: 'mohawk', hc: '#ff7a1a', mask: '#1b1b1b', emblem: 'flame', glow: '#ff8a2a',
       jersey: '#ff4a1c', trim: '#ffcf3a', shorts: '#1b1b1b', shoe: '#ffcf3a', sole: '#ff4a1c', num: 9, st: { spd: 4, jmp: 3, sht: 4, hnd: 3, def: 3, phy: 3 } },
@@ -2502,103 +2502,311 @@ function ik(ax, ay, tx, ty, l1, l2, bend) {
 }
 function ln(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
 function dot(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
-function arm(c, s, e, col, h, lw) {
-  var w1 = 0.05 * h * BULK, w2 = 0.042 * h * BULK, hr = 0.03 * h;
-  c.strokeStyle = OL; c.lineWidth = w1 + 2 * lw; ln(c, s[0], s[1], e[0], e[1]);
-  c.lineWidth = w2 + 2 * lw; ln(c, e[0], e[1], e[2], e[3]);
-  c.fillStyle = OL; dot(c, e[2], e[3], hr + lw);
-  c.strokeStyle = col; c.lineWidth = w1; ln(c, s[0], s[1], e[0], e[1]);
-  c.lineWidth = w2; ln(c, e[0], e[1], e[2], e[3]);
-  c.fillStyle = col; dot(c, e[2], e[3], hr);
+// ---- (December 2026) The ballers are built from shaped parts instead of lines of one width: each limb is a chain of
+// circles joined by their tangents (so it tapers and bulges like a real arm or leg), and the torso, shorts, shoes, hands
+// and head are curves. Every part is outlined and cel-shaded: filled in its shadow colour, then in its own colour moved a
+// little toward the light (above and slightly in front), which leaves a band of shadow along its back and underside.
+// Parts are Path2D objects in metres around the feet, so one path is outlined, filled and clipped without rebuilding it.
+var MIXC = {}, TONES = {};
+function mix(a, b, k) {               // two '#rrggbb' colours, k of the way from a to b
+  var key = a + b + k, v = MIXC[key]; if (v) return v;
+  var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), j = 1 - k;
+  return (MIXC[key] = 'rgb(' + (((x >> 16) * j + (y >> 16) * k) | 0) + ',' + ((((x >> 8) & 255) * j + ((y >> 8) & 255) * k) | 0) + ',' + (((x & 255) * j + (y & 255) * k) | 0) + ')');
 }
-function leg(c, hp, k, ft, skin, shorts, trim, shoe, sole, h, lw, toe) {
-  var ank = 0.03 * h, w1 = 0.09 * h * BULK, w2 = 0.058 * h * BULK;
-  var mx = hp[0] + (k[0] - hp[0]) * 0.86, my = hp[1] + (k[1] - hp[1]) * 0.86;
-  c.strokeStyle = OL; c.lineWidth = w2 + 2 * lw; ln(c, k[0], k[1], k[2], k[3]);
-  c.lineWidth = w1 + 2 * lw; ln(c, hp[0], hp[1], mx, my);
-  c.strokeStyle = skin; c.lineWidth = w2; ln(c, k[0], k[1], k[2], k[3]);
-  c.strokeStyle = '#f4f2ee'; c.lineWidth = w2 * 1.04; ln(c, k[2] + (k[0] - k[2]) * 0.32, k[3] + (k[1] - k[3]) * 0.32, k[2], k[3]);
-  c.strokeStyle = shorts; c.lineWidth = w1; ln(c, hp[0], hp[1], mx, my);
-  c.strokeStyle = trim; c.lineWidth = w1 * 0.22; ln(c, hp[0] - w1 * 0.3, hp[1], mx - w1 * 0.3, my);
-  c.save(); c.translate(k[2], k[3] - ank); c.rotate(toe || 0);
-  var L = 0.13 * h, Hh = 0.052 * h;
-  c.fillStyle = OL; rr(c, -0.045 * h - lw, -lw, L + 2 * lw, Hh + 2 * lw, 0.022 * h + lw); c.fill();
-  c.fillStyle = shoe; rr(c, -0.045 * h, 0, L, Hh, 0.022 * h); c.fill();
-  c.fillStyle = sole; c.fillRect(-0.045 * h, 0, L, Hh * 0.3);
-  c.restore();
+function lum(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
+// a colour's set: b itself, s its shadow, fb / fs the same on the far side of the body, l a highlight. Shadows lean
+// cool (violet) on cloth and warm (red-violet) on skin instead of just going darker.
+function pal(hex, skin) {
+  var key = skin ? hex + 's' : hex, t = TONES[key]; if (t) return t;
+  var d = skin ? '#5a1f36' : '#22183e';
+  return (TONES[key] = { b: hex, s: mix(hex, d, skin ? 0.3 : 0.36), fb: mix(hex, d, skin ? 0.2 : 0.25), fs: mix(hex, d, skin ? 0.44 : 0.52), l: mix(hex, '#fffaf0', 0.45) });
 }
-function headDraw(c, x, y, r, ch, J, an, lw) {
-  var hc = ch.hc;
-  // behind the head
-  if (ch.hair === 'pony') {
-    var sw = an.hair;
-    c.fillStyle = OL; c.beginPath(); c.ellipse(x - 1.05 * r + sw * 0.1 * r, y + 0.05 * r, 0.34 * r + lw, 0.62 * r + lw, 0.5 + sw * 0.4, 0, 6.2832); c.fill();
-    c.fillStyle = hc; c.beginPath(); c.ellipse(x - 1.05 * r + sw * 0.1 * r, y + 0.05 * r, 0.34 * r, 0.62 * r, 0.5 + sw * 0.4, 0, 6.2832); c.fill();
-  } else if (ch.hair === 'puffs') {
-    c.fillStyle = OL; dot(c, x - 0.62 * r, y + 0.82 * r, 0.52 * r + lw); dot(c, x + 0.1 * r, y + 1.02 * r, 0.48 * r + lw);
-    c.fillStyle = hc; dot(c, x - 0.62 * r, y + 0.82 * r, 0.52 * r); dot(c, x + 0.1 * r, y + 1.02 * r, 0.48 * r);
-  } else if (ch.hair === 'bun') {
-    c.fillStyle = OL; dot(c, x - 0.62 * r, y + 0.9 * r, 0.42 * r + lw); c.fillStyle = hc; dot(c, x - 0.62 * r, y + 0.9 * r, 0.42 * r);
-  }
-  // head and nose
-  c.fillStyle = OL; dot(c, x, y, r + lw); dot(c, x + 0.93 * r, y - 0.06 * r, 0.17 * r + lw);
-  c.fillStyle = ch.skin; dot(c, x, y, r); dot(c, x + 0.93 * r, y - 0.06 * r, 0.17 * r);
-  c.fillStyle = 'rgba(0,0,0,.1)'; c.beginPath(); c.arc(x, y, r, Math.PI * 1.05, Math.PI * 1.75); c.lineTo(x, y); c.fill();
-  // hair on top
-  if (ch.hair === 'bald') {
-    c.strokeStyle = ch.band; c.lineWidth = 0.22 * r; c.save(); c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.clip();
-    ln(c, x - r, y + 0.38 * r, x + r, y + 0.5 * r); c.restore();
-    c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 0.1 * r; c.beginPath(); c.arc(x, y, 0.72 * r, 1.7, 2.4); c.stroke();
-  } else if (ch.hair === 'mohawk') {
-    c.fillStyle = OL; c.beginPath(); c.moveTo(x - 0.85 * r, y + 0.45 * r);
-    for (var k = 0; k <= 4; k++) { var a = 2.6 - k * 0.42; c.lineTo(x + Math.cos(a) * 1.55 * r, y + Math.sin(a) * 1.55 * r); c.lineTo(x + Math.cos(a - 0.21) * 1.0 * r, y + Math.sin(a - 0.21) * 1.0 * r); }
-    c.closePath(); c.fill();
-    c.fillStyle = hc; c.beginPath(); c.moveTo(x - 0.8 * r, y + 0.45 * r);
-    for (k = 0; k <= 4; k++) { a = 2.6 - k * 0.42; c.lineTo(x + Math.cos(a) * 1.45 * r, y + Math.sin(a) * 1.45 * r); c.lineTo(x + Math.cos(a - 0.21) * 0.96 * r, y + Math.sin(a - 0.21) * 0.96 * r); }
-    c.closePath(); c.fill();
-  } else if (ch.hair === 'flat') {
-    c.fillStyle = OL; rr(c, x - 0.9 * r - lw, y + 0.25 * r - lw, 1.72 * r + 2 * lw, 1.15 * r + 2 * lw, 0.25 * r); c.fill();
-    c.fillStyle = hc; rr(c, x - 0.9 * r, y + 0.25 * r, 1.72 * r, 1.15 * r, 0.22 * r); c.fill();
-  } else if (ch.hair === 'cap') {
-    c.fillStyle = OL; c.beginPath(); c.arc(x, y + 0.1 * r, 1.06 * r + lw, -0.15, Math.PI + 0.15); c.closePath(); c.fill();
-    rr(c, x - 1.75 * r - lw, y + 0.12 * r - lw, 1.0 * r, 0.26 * r + 2 * lw, 0.12 * r); c.fill();
-    c.fillStyle = ch.cap; c.beginPath(); c.arc(x, y + 0.1 * r, 1.06 * r, -0.15, Math.PI + 0.15); c.closePath(); c.fill();
-    rr(c, x - 1.75 * r, y + 0.12 * r, 1.0 * r, 0.26 * r, 0.12 * r); c.fill();
-    c.fillStyle = 'rgba(255,255,255,.85)'; dot(c, x + 0.05 * r, y + 1.13 * r, 0.12 * r);
-  } else {
-    var thin = ch.hair === 'buzz';
-    c.fillStyle = hc; c.beginPath(); c.arc(x, y, r * (thin ? 1.0 : 1.06), thin ? 0.55 : 0.32, Math.PI + 0.55);
-    c.quadraticCurveTo(x - 0.15 * r, y + 0.25 * r, x + Math.cos(thin ? 0.55 : 0.32) * r, y + Math.sin(thin ? 0.55 : 0.32) * r); c.fill();
-    if (thin) { c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.arc(x, y, r * 0.95, 1.2, 2.2); c.lineTo(x, y); c.fill(); }
-  }
-  if (ch.beard) {                     // a short beard along the jaw, in the hair colour
-    c.fillStyle = hc; c.beginPath(); c.arc(x, y, r * 1.03, -0.12, -2.35, true);
-    c.quadraticCurveTo(x + 0.1 * r, y - 0.05 * r, x + 1.0 * r, y - 0.2 * r); c.closePath(); c.fill();
-  }
-  // ear
-  c.fillStyle = OL; dot(c, x - 0.1 * r, y - 0.05 * r, 0.21 * r + lw * 0.8); c.fillStyle = sh(ch.skin, 0.86); dot(c, x - 0.1 * r, y - 0.05 * r, 0.21 * r);
-  // eye, brow, mouth
-  var ex = x + 0.5 * r, ey = y + 0.12 * r;
-  if (ch.mask) {                      // a hero's mask: a band across the eyes, tied at the back
-    c.fillStyle = OL; c.beginPath(); c.moveTo(x - 0.9 * r, ey + 0.05 * r); c.lineTo(x - 1.55 * r + an.hair * 0.4 * r, ey - 0.05 * r); c.lineTo(x - 1.35 * r + an.hair * 0.3 * r, ey - 0.32 * r); c.closePath(); c.fill();
-    c.fillStyle = ch.mask; c.beginPath(); c.moveTo(x - 0.9 * r, ey); c.lineTo(x - 1.48 * r + an.hair * 0.4 * r, ey - 0.07 * r); c.lineTo(x - 1.3 * r + an.hair * 0.3 * r, ey - 0.27 * r); c.closePath(); c.fill();
-    c.save(); c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.clip();
-    c.fillStyle = ch.mask; c.beginPath(); c.moveTo(x - r, ey - 0.2 * r); c.lineTo(x + r, ey - 0.26 * r); c.lineTo(x + r, ey + 0.26 * r); c.lineTo(x - r, ey + 0.22 * r); c.closePath(); c.fill();
-    c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 0.05 * r; c.stroke();
+var PQ = 1, FINE = 1, LX = 0, LY = 0, SSF = 1;   // PQ 0: flat parts (slow machines, the floor reflection); FINE: big
+// enough for the smallest details; LX, LY: toward the light; SSF: stamp pixels to a real pixel
+function part(c, P, t, far, lw, deco, small) {   // small: a part too small to show its shading unless drawn big
+  c.lineWidth = 2 * lw; c.strokeStyle = OL; c.stroke(P);
+  var base = far ? t.fb : t.b, sh = PQ && !(small && !FINE);
+  c.fillStyle = sh ? (far ? t.fs : t.s) : base; c.fill(P);
+  if (sh || deco) {
+    c.save(); c.clip(P);
+    if (sh) { c.translate(LX, LY); c.fillStyle = base; c.fill(P); c.translate(-LX, -LY); }
+    if (deco) deco();
     c.restore();
   }
-  if (J.dizzy) {
-    c.strokeStyle = OL; c.lineWidth = 0.07 * r; ln(c, ex - 0.12 * r, ey - 0.12 * r, ex + 0.12 * r, ey + 0.12 * r); ln(c, ex - 0.12 * r, ey + 0.12 * r, ex + 0.12 * r, ey - 0.12 * r);
-  } else if (an.bl > 0) {
-    c.strokeStyle = OL; c.lineWidth = 0.07 * r; ln(c, ex - 0.16 * r, ey, ex + 0.16 * r, ey);
-  } else {
-    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(ex, ey, 0.17 * r, 0.21 * r, 0, 0, 6.2832); c.fill();
-    c.fillStyle = OL; dot(c, ex + 0.06 * r, ey + (J.look < -0.1 ? 0.06 : 0) * r, 0.11 * r);
+}
+function ell(P, x, y, rx, ry, a) { P.moveTo(x + Math.cos(a) * rx, y + Math.sin(a) * rx); P.ellipse(x, y, rx, ry, a, 0, 6.2832); }
+// Limbs, the neck, hands and ears are circles joined by their tangents, so they are drawn without a stroke or a clip
+// (both slow on machines that draw the canvas in software): the outline is the same circles grown by lw and filled in
+// the ink colour, the shadow is the circles themselves, and the lit colour is the circles shrunk by half the light
+// offset and moved halfway toward the light, which leaves the band of shadow along the back that part() leaves.
+var LD = 0;                           // half the length of (LX, LY)
+function chains(qs, g, dx, dy) {      // qs: lists of circles [x, y, r, ...]; g: added to every radius; (dx, dy): a shift
+  var P = new Path2D();
+  for (var j = 0; j < qs.length; j++) outline(P, qs[j], g, dx, dy);
+  return P;
+}
+// one closed outline round a chain of circles (the union of the tangent hulls, traced once): straight tangent lines,
+// an arc round each joint on the outside of a bend, the point where the two lines cross on the inside, and round caps
+var OX = [], OY = [], OR = [], OT = [], OA = [];
+function outline(P, q, g, dx, dy) {
+  var n = 0, k, x, y, r, i;
+  for (k = 0; k + 2 < q.length; k += 3) {   // the circles, leaving out any that sits inside its neighbour
+    x = q[k] + dx; y = q[k + 1] + dy; r = Math.max(q[k + 2] + g, q[k + 2] * 0.35);
+    if (n) {
+      var ddx = x - OX[n - 1], ddy = y - OY[n - 1], dd = Math.sqrt(ddx * ddx + ddy * ddy);
+      if (dd <= Math.abs(r - OR[n - 1]) + 1e-6) { if (r > OR[n - 1]) { OX[n - 1] = x; OY[n - 1] = y; OR[n - 1] = r; } continue; }
+    }
+    OX[n] = x; OY[n] = y; OR[n] = r; n++;
   }
-  c.strokeStyle = OL; c.lineWidth = 0.08 * r;
-  ln(c, ex - 0.2 * r, ey + 0.34 * r + (J.brow ? 0.04 * r : 0), ex + 0.18 * r, ey + 0.32 * r - (J.brow ? 0.08 * r : 0));
-  if (J.mouth) { c.fillStyle = '#3a1212'; c.beginPath(); c.ellipse(x + 0.68 * r, y - 0.44 * r, 0.12 * r, 0.14 * r, 0, 0, 6.2832); c.fill(); }
-  else { c.lineWidth = 0.06 * r; ln(c, x + 0.52 * r, y - 0.45 * r, x + 0.78 * r, y - 0.4 * r); }
+  if (n === 1) { P.moveTo(OX[0] + OR[0], OY[0]); P.arc(OX[0], OY[0], OR[0], 0, 6.2832); return; }
+  for (i = 0; i < n - 1; i++) {          // each segment's direction and the angle from it to its tangent points
+    var sx = OX[i + 1] - OX[i], sy = OY[i + 1] - OY[i];
+    OT[i] = Math.atan2(sy, sx); OA[i] = Math.acos(clamp((OR[i] - OR[i + 1]) / Math.sqrt(sx * sx + sy * sy), -1, 1));
+  }
+  // one side forward (normals at t - a), round the far cap, the other side back (normals at t + a), round the near cap
+  var a0 = OT[0] - OA[0];
+  P.moveTo(OX[0] + Math.cos(a0) * OR[0], OY[0] + Math.sin(a0) * OR[0]);
+  for (i = 1; i < n - 1; i++) joint(P, i, OT[i - 1] - OA[i - 1], OT[i] - OA[i], 1);
+  var e1 = OT[n - 2] - OA[n - 2], e2 = OT[n - 2] + OA[n - 2];
+  P.arc(OX[n - 1], OY[n - 1], OR[n - 1], e1, e2 < e1 ? e2 + 6.2832 : e2);
+  for (i = n - 2; i > 0; i--) joint(P, i, OT[i] + OA[i], OT[i - 1] + OA[i - 1], -1);
+  var s1 = OT[0] + OA[0], s2 = a0 + 6.2832;
+  while (s2 < s1) s2 += 6.2832;
+  while (s2 - s1 > 6.2832) s2 -= 6.2832;
+  P.arc(OX[0], OY[0], OR[0], s1, s2);
+  P.closePath();
+}
+function joint(P, i, b1, b2, dir) {   // at circle i, from the normal b1 of the line coming in to b2 of the line going out
+  var d = b2 - b1;
+  while (d > Math.PI) d -= 6.2832;
+  while (d < -Math.PI) d += 6.2832;
+  var x = OX[i], y = OY[i], r = OR[i];
+  if (d >= 0) { P.arc(x, y, r, b1, b1 + d); return; }        // the outside of the bend: round the joint
+  // the inside of the bend: the two tangent lines cross; go to where they do (or between the two points if that's far)
+  var p1x = x + Math.cos(b1) * r, p1y = y + Math.sin(b1) * r, p2x = x + Math.cos(b2) * r, p2y = y + Math.sin(b2) * r;
+  var t1x = -Math.sin(b1), t1y = Math.cos(b1), t2x = -Math.sin(b2), t2y = Math.cos(b2);   // along each line
+  var den = t1x * t2y - t1y * t2x, mx = (p1x + p2x) / 2, my = (p1y + p2y) / 2;
+  if (Math.abs(den) > 1e-6) {
+    var u = ((p2x - p1x) * t2y - (p2y - p1y) * t2x) / den, ix = p1x + t1x * u, iy = p1y + t1y * u;
+    if ((ix - x) * (ix - x) + (iy - y) * (iy - y) < 4 * r * r) { mx = ix; my = iy; }
+  }
+  P.lineTo(mx, my);
+}
+function limb(c, qs, t, far, lw) {
+  c.fillStyle = OL; c.fill(chains(qs, lw, 0, 0));
+  var base = far ? t.fb : t.b;
+  if (PQ) {
+    c.fillStyle = far ? t.fs : t.s; c.fill(chains(qs, 0, 0, 0));
+    c.fillStyle = base; c.fill(chains(qs, -LD, LX * 0.5, LY * 0.5));
+  } else { c.fillStyle = base; c.fill(chains(qs, 0, 0, 0)); }
+}
+// an arm from the shoulder s through the ik result e ([elbow x, y, hand x, y]): deltoid, biceps, elbow, forearm, wrist
+function armQ(s, e, h, B) {
+  var ux = e[0] - s[0], uy = e[1] - s[1], ul = Math.sqrt(ux * ux + uy * uy) || 1e-4;
+  var fx = e[2] - e[0], fy = e[3] - e[1], fl = Math.sqrt(fx * fx + fy * fy) || 1e-4;
+  ux /= ul; uy /= ul; fx /= fl; fy /= fl;
+  var k = clamp((ux * fy - uy * fx) * 3, -1, 1), nx = -uy * k * h, ny = ux * k * h;   // toward the inside of the elbow
+  return [s[0], s[1], 0.037 * h * B,
+    s[0] + ux * ul * 0.3 + nx * 0.004, s[1] + uy * ul * 0.3 + ny * 0.004, 0.0315 * h * B,
+    s[0] + ux * ul * 0.6 + nx * 0.007, s[1] + uy * ul * 0.6 + ny * 0.007, 0.0285 * h * B,
+    e[0], e[1], 0.021 * h * B,
+    e[0] + fx * fl * 0.25 - nx * 0.003, e[1] + fy * fl * 0.25 - ny * 0.003, 0.0245 * h * B,
+    e[2] - fx * 0.03 * h, e[3] - fy * 0.03 * h, 0.0155 * h * B];
+}
+function handQ(e, h, B) {             // a mitten hand on the end of the forearm (a short capsule), with a thumb
+  var fx = e[2] - e[0], fy = e[3] - e[1], fl = Math.sqrt(fx * fx + fy * fy) || 1e-4; fx /= fl; fy /= fl;
+  var cx = e[2] + fx * 0.003 * h, cy = e[3] + fy * 0.003 * h, r = 0.0215 * h * B, a = (0.03 * B * h - r);
+  var tx = cx - fx * 0.009 * h - fy * 0.017 * h, ty = cy - fy * 0.009 * h + fx * 0.017 * h, c7 = 0.765, s7 = 0.644;   // the thumb, turned 0.7 rad
+  var gx = (fx * c7 - fy * s7) * 0.0065 * h, gy = (fy * c7 + fx * s7) * 0.0065 * h;
+  return [[cx - fx * a, cy - fy * a, r, cx + fx * a, cy + fy * a, r], [tx - gx, ty - gy, 0.0095 * h, tx + gx, ty + gy, 0.0095 * h]];
+}
+// a leg below the shorts, from the hip hp through the ik result k ([knee x, y, ankle x, y]): knee, calf, ankle
+function legQ(hp, k, h, B) {
+  var sx = k[2] - k[0], sy = k[3] - k[1], sl = Math.sqrt(sx * sx + sy * sy) || 1e-4; sx /= sl; sy /= sl;
+  var bx = sy * h, by = -sx * h;      // toward the back of the shin, where the calf is
+  return [hp[0] + (k[0] - hp[0]) * 0.5, hp[1] + (k[1] - hp[1]) * 0.5, 0.046 * h * B,
+    k[0] - bx * 0.003, k[1] - by * 0.003, 0.0315 * h * B,
+    k[0] + sx * sl * 0.3 + bx * 0.009, k[1] + sy * sl * 0.3 + by * 0.009, 0.0335 * h * B,
+    k[0] + sx * sl * 0.68 + bx * 0.003, k[1] + sy * sl * 0.68 + by * 0.003, 0.0215 * h * B,
+    k[2], k[3], 0.0175 * h * B];
+}
+function shinAt(t) {                  // the leg's radius and calf offset (in h) a fraction t up the shin from the ankle
+  var q = clamp((t - 0.32) / 0.38, 0, 1);
+  return t < 0.32 ? [0.0175 + 0.004 * t / 0.32, 0.003 * t / 0.32] : [0.0215 + 0.012 * q, 0.003 + 0.006 * q];
+}
+function sockQ(k, h, B, t) {          // a sock (a hero's boot) from the ankle a fraction t up the shin
+  var sx = k[0] - k[2], sy = k[1] - k[3], sl = Math.sqrt(sx * sx + sy * sy) || 1e-4; sx /= sl; sy /= sl;
+  var q = shinAt(t), bx = -sy * h, by = sx * h;
+  return [k[2], k[3], 0.0205 * h * B, k[2] + (k[0] - k[2]) * t + bx * q[1], k[3] + (k[1] - k[3]) * t + by * q[1], (q[0] + 0.0035) * h * B];
+}
+var SHOES = {};
+function shoePath(h) {                // a high-top seen from the side, in the foot's frame: heel at -0.055 h, toe at +0.115 h
+  var P = SHOES[h]; if (P) return P;
+  P = new Path2D(); var u = h;
+  P.moveTo(-0.047 * u, 0); P.lineTo(0.088 * u, 0);
+  P.quadraticCurveTo(0.115 * u, 0.001 * u, 0.114 * u, 0.021 * u);
+  P.quadraticCurveTo(0.111 * u, 0.041 * u, 0.074 * u, 0.045 * u);
+  P.quadraticCurveTo(0.043 * u, 0.05 * u, 0.024 * u, 0.064 * u);
+  P.lineTo(0.017 * u, 0.079 * u);
+  P.quadraticCurveTo(-0.013 * u, 0.086 * u, -0.04 * u, 0.074 * u);
+  P.quadraticCurveTo(-0.061 * u, 0.042 * u, -0.055 * u, 0.012 * u);
+  P.quadraticCurveTo(-0.053 * u, 0, -0.047 * u, 0);
+  P.closePath();
+  return (SHOES[h] = P);
+}
+// one leg of the shorts: from its top edge at the waist (tf, tb) down the thigh to a straight hem, roomy like real ones
+function shortsPath(tf, tb, hp, k, h, B) {
+  var dx = k[0] - hp[0], dy = k[1] - hp[1], dl = Math.sqrt(dx * dx + dy * dy) || 1e-4; dx /= dl; dy /= dl;
+  var nx = -dy, ny = dx, L = 0.196 * h, ex = hp[0] + dx * L, ey = hp[1] + dy * L, r = 0.06 * h * B, P = new Path2D();
+  P.moveTo(tb[0], tb[1]); P.lineTo(tf[0], tf[1]);
+  P.quadraticCurveTo(hp[0] + (nx * 0.075 * B + dx * 0.09) * h, hp[1] + (ny * 0.075 * B + dy * 0.09) * h, ex + nx * r, ey + ny * r);
+  P.lineTo(ex - nx * r, ey - ny * r);
+  P.quadraticCurveTo(hp[0] + (-nx * 0.08 * B + dx * 0.09) * h, hp[1] + (-ny * 0.08 * B + dy * 0.09) * h, tb[0], tb[1]);
+  P.closePath();
+  return { P: P, ex: ex, ey: ey, nx: nx, ny: ny, dx: dx, dy: dy, r: r };
+}
+// ---- Parts that only move and turn as a whole (the head, the torso with its number, the waistband, the shoes) are
+// drawn once for each look and size into a small canvas of their own and then stamped: one drawImage in place of ten
+// or more outlined, shaded shapes. SPR holds them by look, size and state (emptied when it gets big).
+var SPR = {}, SPRN = 0;
+function sprite(key, x0, y0, x1, y1, k, draw) {   // the box (x0, y0)-(x1, y1) in metres (y up); k: pixels per metre
+  var s = SPR[key]; if (s) return s;
+  if (SPRN > 300) { SPR = {}; SPRN = 0; }
+  var cv = mkCanvas(Math.ceil((x1 - x0) * k) + 2, Math.ceil((y1 - y0) * k) + 2), g = cv.getContext('2d');
+  g.translate(1 - x0 * k, 1 + y1 * k); g.scale(k, -k); g.lineCap = 'round'; g.lineJoin = 'round';
+  draw(g);
+  SPRN++;
+  return (SPR[key] = { c: cv, x: 1 - x0 * k, y: 1 + y1 * k, k: k });
+}
+function stamp(c, s) { c.save(); c.scale(1 / s.k, -1 / s.k); c.drawImage(s.c, -s.x, -s.y); c.restore(); }
+function lookKey(ch) {               // everything about a baller's look that a stamp depends on
+  return ch.id + ch.skin + ch.hair + ch.hc + (ch.beard ? 'b' : '') + (ch.cap || '') + (ch.band || '') + ch.jersey + ch.trim + ch.shorts +
+    ch.shoe + ch.sole + ch.num + (ch.mask || '') + (ch.emblem || '') + (ch.glow || '') + (ch.cape || '') + (ch.bulk || 1);
+}
+// ---- the head, in profile, in units of its radius r around its middle (x toward the face, y up); the shapes are
+// lists of 'M' x y, 'L' x y, 'Q' x y x y, 'C' x y x y x y and 'Z', made into paths once for each head size
+function shp(r, d) {
+  var P = new Path2D(), k = 0, n = d.length, o;
+  while (k < n) {
+    o = d[k++];
+    if (o === 'M') { P.moveTo(d[k] * r, d[k + 1] * r); k += 2; }
+    else if (o === 'L') { P.lineTo(d[k] * r, d[k + 1] * r); k += 2; }
+    else if (o === 'Q') { P.quadraticCurveTo(d[k] * r, d[k + 1] * r, d[k + 2] * r, d[k + 3] * r); k += 4; }
+    else if (o === 'C') { P.bezierCurveTo(d[k] * r, d[k + 1] * r, d[k + 2] * r, d[k + 3] * r, d[k + 4] * r, d[k + 5] * r); k += 6; }
+    else P.closePath();
+  }
+  return P;
+}
+var SHP = {};
+function hp(name, r) { var key = name + r, P = SHP[key]; return P || (SHP[key] = shp(r, HD[name])); }
+var HD = {
+  head: ['M', -0.58, -0.56, 'C', -1.06, -0.12, -0.98, 0.86, -0.18, 1.02, 'C', 0.38, 1.12, 0.86, 0.82, 0.86, 0.34, 'Q', 0.88, 0.2, 0.93, 0.13,
+    'Q', 1.05, -0.02, 1.17, -0.15, 'Q', 1.21, -0.24, 1.0, -0.26, 'Q', 1.03, -0.34, 1.0, -0.4, 'Q', 0.96, -0.46, 0.99, -0.52,
+    'Q', 1.03, -0.7, 0.9, -0.81, 'Q', 0.58, -0.96, 0.18, -0.82, 'Q', -0.22, -0.66, -0.58, -0.56, 'Z'],
+  eye: ['M', 0.47, 0.13, 'Q', 0.6, 0.26, 0.75, 0.12, 'Q', 0.62, 0.02, 0.47, 0.13, 'Z'],
+  lid: ['M', 0.44, 0.14, 'Q', 0.6, 0.28, 0.77, 0.12],
+  lens: ['M', 0.42, 0.15, 'Q', 0.6, 0.32, 0.81, 0.13, 'Q', 0.64, -0.02, 0.42, 0.15, 'Z'],
+  brow: ['M', 0.4, 0.34, 'Q', 0.6, 0.43, 0.83, 0.33],
+  browD: ['M', 0.42, 0.4, 'Q', 0.62, 0.4, 0.84, 0.27],
+  nostril: ['M', 0.95, -0.16, 'Q', 1.01, -0.21, 1.0, -0.24],
+  mouth: ['M', 0.85, -0.47, 'Q', 0.93, -0.45, 0.99, -0.46],
+  mouthO: ['M', 0.83, -0.41, 'Q', 0.96, -0.35, 1.04, -0.41, 'Q', 1.03, -0.62, 0.86, -0.57, 'Z'],
+  earIn: ['M', -0.02, 0.1, 'Q', -0.16, 0.06, -0.14, -0.08, 'Q', -0.1, -0.16, -0.02, -0.14],
+  crop: ['M', 0.72, 0.56, 'C', 0.66, 1.16, -0.3, 1.24, -0.84, 0.76, 'C', -1.12, 0.44, -1.1, -0.12, -0.9, -0.4, 'Q', -0.62, -0.32, -0.44, -0.14,
+    'Q', -0.3, 0.2, 0.08, 0.24, 'L', 0.2, 0.0, 'L', 0.3, 0.04, 'Q', 0.36, 0.42, 0.72, 0.56, 'Z'],
+  buzz: ['M', 0.7, 0.5, 'C', 0.62, 1.08, -0.3, 1.12, -0.82, 0.7, 'C', -1.06, 0.4, -1.04, -0.1, -0.86, -0.38, 'Q', -0.6, -0.3, -0.44, -0.14,
+    'Q', -0.3, 0.18, 0.08, 0.22, 'L', 0.2, 0.02, 'L', 0.28, 0.06, 'Q', 0.34, 0.38, 0.7, 0.5, 'Z'],
+  flat: ['M', 0.64, 0.5, 'Q', 0.66, 0.92, 0.71, 1.2, 'Q', 0.74, 1.4, 0.52, 1.42, 'Q', -0.08, 1.47, -0.58, 1.43, 'Q', -0.9, 1.41, -0.95, 1.16,
+    'C', -1.05, 0.8, -1.1, 0.3, -0.92, -0.3, 'Q', -0.62, -0.28, -0.44, -0.12, 'Q', -0.3, 0.2, 0.08, 0.24, 'L', 0.2, 0.02, 'L', 0.3, 0.06,
+    'Q', 0.36, 0.4, 0.64, 0.5, 'Z'],
+  fade1: ['M', 1.3, 0.9, 'Q', 0.0, 0.84, -1.4, 0.56, 'L', -1.4, -1.2, 'L', 1.3, -1.2, 'Z'],
+  fade2: ['M', 1.3, 0.56, 'Q', 0.0, 0.46, -1.4, 0.14, 'L', -1.4, -1.2, 'L', 1.3, -1.2, 'Z'],
+  sheen: ['M', 0.5, 1.3, 'Q', 0.08, 1.35, -0.4, 1.32],
+  crest: ['M', 0.72, 0.52, 'Q', 0.82, 1.0, 0.6, 1.32, 'Q', 0.48, 1.14, 0.36, 1.08, 'Q', 0.26, 1.36, 0.06, 1.54, 'Q', -0.02, 1.28, -0.12, 1.16,
+    'Q', -0.26, 1.42, -0.48, 1.56, 'Q', -0.52, 1.3, -0.6, 1.12, 'Q', -0.76, 1.28, -0.98, 1.32, 'Q', -0.92, 1.1, -0.92, 0.94, 'Q', -1.06, 0.92, -1.22, 0.8,
+    'Q', -1.06, 0.5, -1.04, 0.1, 'Q', -1.0, -0.2, -0.82, -0.38, 'Q', -0.86, 0.0, -0.72, 0.42, 'Q', -0.3, 0.8, 0.2, 0.76, 'Q', 0.5, 0.72, 0.72, 0.52, 'Z'],
+  spiky: ['M', 0.74, 0.5, 'Q', 0.9, 0.86, 0.98, 1.06, 'Q', 0.74, 0.98, 0.56, 1.02, 'Q', 0.6, 1.3, 0.42, 1.5, 'Q', 0.26, 1.24, 0.08, 1.2,
+    'Q', 0.02, 1.48, -0.24, 1.62, 'Q', -0.3, 1.32, -0.46, 1.2, 'Q', -0.62, 1.38, -0.96, 1.4, 'Q', -0.86, 1.14, -0.86, 1.0, 'Q', -1.08, 0.98, -1.32, 0.76,
+    'Q', -1.08, 0.54, -1.06, 0.2, 'Q', -1.06, -0.12, -0.9, -0.4, 'Q', -0.62, -0.32, -0.44, -0.14, 'Q', -0.3, 0.2, 0.08, 0.24, 'L', 0.2, 0.0, 'L', 0.3, 0.04,
+    'Q', 0.38, 0.4, 0.74, 0.5, 'Z'],
+  shaved: ['M', 0.66, 0.6, 'C', 0.6, 1.0, -0.3, 1.06, -0.8, 0.68, 'C', -1.04, 0.4, -1.02, -0.1, -0.86, -0.36, 'Q', -0.6, -0.3, -0.44, -0.14,
+    'Q', -0.3, 0.18, 0.08, 0.22, 'L', 0.2, 0.04, 'L', 0.28, 0.08, 'Q', 0.34, 0.42, 0.66, 0.6, 'Z'],
+  cap: ['M', 0.8, 0.38, 'C', 0.86, 1.18, -0.46, 1.32, -0.96, 0.52, 'L', -0.98, 0.34, 'Q', -0.1, 0.24, 0.8, 0.38, 'Z'],
+  brim: ['M', -0.86, 0.46, 'Q', -1.4, 0.5, -1.8, 0.36, 'Q', -1.82, 0.25, -1.66, 0.23, 'Q', -1.3, 0.3, -0.9, 0.3, 'Z'],
+  capHair: ['M', -0.94, 0.34, 'Q', -1.04, -0.06, -0.86, -0.36, 'Q', -0.6, -0.3, -0.44, -0.12, 'Q', -0.32, 0.18, 0.1, 0.26, 'L', 0.2, 0.04, 'L', 0.3, 0.08, 'L', 0.34, 0.36, 'Z'],
+  band: ['M', 0.9, 0.63, 'L', 0.87, 0.41, 'Q', 0.0, 0.27, -0.99, 0.2, 'L', -1.01, 0.45, 'Q', 0.0, 0.52, 0.9, 0.63, 'Z'],
+  beard: ['M', 0.18, 0.2, 'L', 0.3, 0.17, 'Q', 0.32, -0.16, 0.6, -0.3, 'Q', 0.78, -0.34, 0.86, -0.42, 'Q', 0.93, -0.36, 1.02, -0.37,
+    'Q', 1.08, -0.62, 0.94, -0.84, 'Q', 0.6, -1.02, 0.14, -0.86, 'Q', -0.24, -0.7, -0.5, -0.52, 'Q', -0.12, -0.42, 0.04, -0.12, 'Q', 0.1, 0.06, 0.18, 0.2, 'Z'],
+  mask: ['M', 0.97, 0.31, 'Q', 1.0, 0.12, 0.95, 0.0, 'Q', 0.6, -0.08, 0.3, 0.0, 'Q', -0.4, 0.02, -1.03, 0.0, 'L', -1.03, 0.35, 'Q', -0.3, 0.39, 0.3, 0.39, 'Q', 0.7, 0.43, 0.97, 0.31, 'Z']
+};
+function headDraw(c, r, ch, J, an, lw, tSk, det) {
+  var hair = ch.hair, hcT = pal(ch.hc), k;
+  part(c, hp('head', r), tSk, 0, lw);
+  if (ch.beard) part(c, hp('beard', r), hcT, 0, lw * 0.8, null, 1);
+  // hair (and what goes on the head)
+  if (hair === 'crop' || hair === 'spiky') part(c, hp(hair, r), hcT, 0, lw);
+  else if (hair === 'buzz') part(c, hp('buzz', r), pal(mixHex(ch.hc, ch.skin, 0.38)), 0, lw * 0.7);
+  else if (hair === 'flat') part(c, hp('flat', r), hcT, 0, lw, function () {   // a high-top: faded sides in two steps, a sheen on top
+    c.fillStyle = mix(ch.hc, ch.skin, 0.26); c.fill(hp('fade1', r));
+    c.fillStyle = mix(ch.hc, ch.skin, 0.5); c.fill(hp('fade2', r));
+    if (PQ && FINE) { c.strokeStyle = mix(ch.hc, '#ffffff', 0.2); c.lineWidth = 0.07 * r; c.stroke(hp('sheen', r)); }
+  });
+  else if (hair === 'mohawk') {      // shaved sides (the scalp a little darker than the skin), and the crest swept back
+    c.fillStyle = mix(ch.skin, '#3a2c3c', 0.16); c.fill(hp('shaved', r));
+    part(c, hp('crest', r), hcT, 0, lw);
+  }
+  else if (hair === 'cap') {
+    part(c, hp('capHair', r), hcT, 0, lw * 0.8);
+    var cT = pal(ch.cap || ch.jersey);
+    part(c, hp('brim', r), cT, 1, lw);
+    part(c, hp('cap', r), cT, 0, lw, function () {
+      c.fillStyle = OL; c.beginPath(); c.ellipse(0.62 * r, 0.42 * r, 0.12 * r, 0.09 * r, 0, 0, 6.2832); c.fill();   // the strap opening at the front
+      c.strokeStyle = cT.s; c.lineWidth = 0.05 * r; c.beginPath(); c.moveTo(-0.1 * r, 1.17 * r); c.quadraticCurveTo(0.05 * r, 0.7 * r, 0.1 * r, 0.32 * r); c.stroke();
+    });
+    c.fillStyle = cT.l; c.beginPath(); c.arc(-0.12 * r, 1.17 * r, 0.085 * r, 0, 6.2832); c.fill(); c.lineWidth = lw; c.strokeStyle = OL; c.stroke();
+  } else if (hair === 'bald') {
+    if (PQ) { c.fillStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.ellipse(0.05 * r, 0.72 * r, 0.34 * r, 0.14 * r, 0.25, 0, 6.2832); c.fill(); }
+    if (ch.band) part(c, hp('band', r), pal(ch.band), 0, lw);
+  }
+  // the ear
+  limb(c, [[-0.058 * r, -0.099 * r, 0.16 * r, -0.082 * r, 0.019 * r, 0.16 * r]], tSk, 0, lw * 0.85);   // the ear (an oval tipped back)
+  if (FINE) { c.strokeStyle = tSk.s; c.lineWidth = 0.05 * r; c.stroke(hp('earIn', r)); }
+  if (ch.mask) part(c, hp('mask', r), pal(ch.mask), 0, lw, null, 1);   // a hero's mask (its tails are drawn by maskTails())
+  // the eye (a hero's is a white lens in his mask), brow, nose and mouth
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  if (J.dizzy) {
+    c.strokeStyle = OL; c.lineWidth = 0.08 * r; c.beginPath();
+    c.moveTo(0.5 * r, 0.02 * r); c.lineTo(0.72 * r, 0.24 * r); c.moveTo(0.5 * r, 0.24 * r); c.lineTo(0.72 * r, 0.02 * r); c.stroke();
+  } else if (ch.mask) {
+    var L = hp('lens', r);
+    if (an.bl > 0) { c.strokeStyle = OL; c.lineWidth = 0.07 * r; c.beginPath(); c.moveTo(0.44 * r, 0.14 * r); c.lineTo(0.8 * r, 0.13 * r); c.stroke(); }
+    else { c.fillStyle = mix('#ffffff', ch.glow || '#ffffff', 0.18); c.fill(L); c.lineWidth = lw * 0.9; c.strokeStyle = OL; c.stroke(L); }
+  } else if (an.bl > 0) {
+    c.strokeStyle = OL; c.lineWidth = 0.07 * r; c.stroke(hp('lid', r));
+  } else {
+    var EY = hp('eye', r), up = J.look < -0.1 ? 0.04 : 0;
+    c.fillStyle = '#fbf7f2'; c.fill(EY);
+    if (FINE) { c.save(); c.clip(EY); }
+    c.fillStyle = '#2a1a12'; c.beginPath(); c.arc(0.665 * r, (0.115 + up) * r, FINE ? 0.082 * r : 0.07 * r, 0, 6.2832); c.fill();
+    c.fillStyle = OL; c.beginPath(); c.arc(0.68 * r, (0.115 + up) * r, 0.042 * r, 0, 6.2832); c.fill();
+    if (FINE) c.restore();
+    if (FINE && PQ) { c.fillStyle = '#fff'; c.beginPath(); c.arc(0.7 * r, (0.15 + up) * r, 0.02 * r, 0, 6.2832); c.fill(); }
+    c.strokeStyle = OL; c.lineWidth = 0.065 * r; c.stroke(hp('lid', r));
+  }
+  c.strokeStyle = ch.hair === 'bald' ? mix(ch.skin, '#17131d', 0.55) : lum(ch.hc) > 0.55 ? mix(ch.hc, '#3d4a5c', 0.55) : mix(ch.hc, '#17131d', 0.2);
+  c.lineWidth = 0.1 * r; c.stroke(hp(J.brow ? 'browD' : 'brow', r));
+  if (FINE) { c.strokeStyle = tSk.s; c.lineWidth = 0.045 * r; c.stroke(hp('nostril', r)); }
+  if (J.mouth) { c.fillStyle = '#3a1418'; c.fill(hp('mouthO', r)); c.lineWidth = lw * 0.7; c.strokeStyle = OL; c.stroke(hp('mouthO', r)); }
+  else { c.strokeStyle = mix(ch.skin, '#17131d', 0.6); c.lineWidth = 0.045 * r; c.stroke(hp('mouth', r)); }
+}
+// the two tails a hero's mask is tied with, streaming out behind his head (drawn before the head, which is a stamp)
+function maskTails(c, r, ch, an, lw) {
+  var sw = an.hair || 0, T2 = new Path2D();
+  T2.moveTo(-0.9 * r, 0.26 * r); T2.quadraticCurveTo(-1.3 * r, (0.34 + sw) * r, -1.62 * r, (0.18 + sw * 1.6) * r);
+  T2.lineTo(-1.52 * r, (0.06 + sw * 1.6) * r); T2.quadraticCurveTo(-1.26 * r, (0.14 + sw * 0.6) * r, -0.9 * r, 0.1 * r); T2.closePath();
+  T2.moveTo(-0.9 * r, 0.16 * r); T2.quadraticCurveTo(-1.22 * r, (0.1 + sw) * r, -1.44 * r, (-0.08 + sw * 1.4) * r);
+  T2.lineTo(-1.36 * r, (-0.16 + sw * 1.4) * r); T2.quadraticCurveTo(-1.16 * r, (0.0 + sw * 0.5) * r, -0.9 * r, 0.06 * r); T2.closePath();
+  part(c, T2, pal(ch.mask), 1, lw * 0.85, null, 1);
 }
 // ---- heroes: colour helpers, the cape, the chest emblem
 var RGB = {};
@@ -2607,17 +2815,34 @@ var POWD = { volt: 'Power: 4 s of extra speed, and dashes with no wait', rocket:
   freeze: 'Power: freezes a nearby player in ice', fire: 'Power: his next shot is a fireball that can’t be blocked', shield: 'Power: 5 s force field: no steals, no ankle-breakers, a bigger block' };
 var POWN = { volt: 'OVERDRIVE', rocket: 'ROCKET HOPS', magnet: 'MAGNET HANDS', freeze: 'DEEP FREEZE', fire: 'FIREBALL', shield: 'FORCE FIELD' };
 function powDur(p) { return R.POW[p.pw] || 4; }
-function cape(c, p, ch, h, shx, shy, hy, lw, T) {
-  var fl = clamp(Math.abs(p.vx || 0) / 5 + (p.gr === false ? 0.35 : 0), 0, 1), wv = Math.sin((T || 0) * 9 + (p.i || 0)) * 0.025 * h * (0.4 + fl);
-  var L = 0.5 * h, bx = shx - 0.1 * h - fl * 0.36 * h, by = shy - L * (1 - fl * 0.5);
-  c.beginPath(); c.moveTo(shx + 0.03 * h, shy + 0.01 * h);
-  c.quadraticCurveTo(bx + 0.18 * h, (shy + by) / 2, bx + 0.12 * h, by - 0.01 * h + wv);
-  c.quadraticCurveTo(bx + 0.02 * h, by - 0.05 * h - wv, bx - 0.08 * h, by + 0.03 * h + wv);
-  c.quadraticCurveTo(bx - 0.04 * h - fl * 0.04 * h, (shy + by) / 2 + 0.05 * h, shx - 0.05 * h, shy);
-  c.closePath();
-  c.strokeStyle = OL; c.lineWidth = 2 * lw; c.stroke();
-  var cg = c.createLinearGradient(shx, shy, bx, by); cg.addColorStop(0, sh(ch.cape, 0.7)); cg.addColorStop(1, ch.cape);
-  c.fillStyle = cg; c.fill();
+// a hero's cape: hangs down his back when he stands, streams out behind as he runs and jumps, with a scalloped hem that
+// ripples and two folds; drawn behind him (a shade darker), with a clasp at the collar drawn later by drawPlayer()
+function cape(c, p, ch, h, TX, TY, lw, T) {
+  var fl = clamp(Math.abs(p.vx || 0) / 5 + (p.gr === false ? 0.35 : 0), 0, 1), ph = (T || 0) * 8 + (p.i || 0) * 2;
+  var phi = 0.16 + fl * 0.82 + Math.sin(ph * 0.5) * 0.04 * (0.3 + fl), L = 0.6 * h, wb = (0.105 + 0.045 * fl) * h, amp = 0.018 * h * (0.4 + fl);
+  var dx = -Math.sin(phi), dy = -Math.cos(phi), ex = -Math.cos(phi), ey = Math.sin(phi);   // down the cape, and out to its back edge
+  var ax = TX(-0.035, 0.3), ay = TY(-0.035, 0.3), fx = TX(0.025, 0.295), fy = TY(0.025, 0.295), bx = TX(-0.085, 0.28), by = TY(-0.085, 0.28);
+  var cx = ax + dx * L, cy = ay + dy * L, P = new Path2D(), k, q = [];
+  for (k = 0; k <= 3; k++) { var u = -1 + k * 2 / 3; q.push(cx + ex * wb * u, cy + ey * wb * u); }
+  P.moveTo(fx, fy);
+  P.quadraticCurveTo(ax + dx * L * 0.55 - ex * wb * 0.55, ay + dy * L * 0.55 - ey * wb * 0.55, q[0], q[1]);
+  for (k = 0; k < 3; k++) {
+    var w = amp * (1 + 0.6 * Math.sin(ph + k * 2.1)), mx = (q[2 * k] + q[2 * k + 2]) / 2 + dx * w, my = (q[2 * k + 1] + q[2 * k + 3]) / 2 + dy * w;
+    P.quadraticCurveTo(mx, my, q[2 * k + 2], q[2 * k + 3]);
+  }
+  var wv = Math.sin(ph * 0.9) * 0.03 * h * (0.3 + fl);
+  P.quadraticCurveTo(ax + dx * L * 0.48 + ex * (wb * 1.1 + wv), ay + dy * L * 0.48 + ey * (wb * 1.1 + wv), bx, by);
+  P.closePath();
+  var t = pal(ch.cape);
+  part(c, P, t, 1, lw, function () {
+    c.strokeStyle = t.fs; c.lineWidth = 0.012 * h; c.beginPath();
+    for (k = 1; k <= 2; k++) {                // two folds from near the collar to the hem
+      var u2 = -1 + k * 2 / 3, tx2 = cx + ex * wb * u2 + dx * amp * 0.5, ty2 = cy + ey * wb * u2 + dy * amp * 0.5;
+      c.moveTo(ax + dx * L * 0.2 + ex * 0.012 * h * (k - 1.5), ay + dy * L * 0.2 + ey * 0.012 * h * (k - 1.5));
+      c.quadraticCurveTo(ax + dx * L * 0.6 + ex * wb * u2 * 0.7, ay + dy * L * 0.6 + ey * wb * u2 * 0.7, tx2, ty2);
+    }
+    c.stroke();
+  });
 }
 // the emblem in screen pixels, centred on (0, 0), R about half its size
 function emblem(c, kind, R, bg, fg, glow) {
@@ -2644,56 +2869,190 @@ function emblem(c, kind, R, bg, fg, glow) {
     c.lineWidth = R * 0.16; hexPath(c, 0, 0, R * 0.68); c.stroke(); hexPath(c, 0, 0, R * 0.32); c.fill();
   }
 }
+function mixHex(a, b, k) {            // like mix(), as '#rrggbb' (so it can go through pal())
+  var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), j = 1 - k;
+  var n = ((((x >> 16) * j + (y >> 16) * k) | 0) << 16) | (((((x >> 8) & 255) * j + ((y >> 8) & 255) * k) | 0) << 8) | (((x & 255) * j + (y & 255) * k) | 0);
+  return '#' + (0x1000000 + n).toString(16).slice(1);
+}
+// the torso and its jersey, in the torso's own frame: v forward, u up the spine, in heights from the middle of the hips;
+// seen a little from the front, so the chest (and the number on it) faces the camera a bit
+var TORSO = ['M', 0.075, -0.02, 'C', 0.083, 0.06, 0.081, 0.12, 0.088, 0.18, 'Q', 0.095, 0.25, 0.056, 0.29, 'Q', 0.03, 0.312, 0.0, 0.314,
+  'Q', -0.062, 0.316, -0.09, 0.27, 'C', -0.106, 0.22, -0.09, 0.12, -0.072, 0.06, 'Q', -0.068, 0.02, -0.075, -0.02, 'Z'];
+var NECKO = ['M', 0.06, 0.34, 'L', 0.058, 0.3, 'Q', 0.032, 0.236, -0.012, 0.248, 'Q', -0.036, 0.262, -0.044, 0.31, 'L', -0.046, 0.34, 'Z'];
+var COLLAR = ['M', 0.058, 0.3, 'Q', 0.032, 0.236, -0.012, 0.248, 'Q', -0.036, 0.262, -0.044, 0.31];
+var PIPE = ['M', -0.05, 0.205, 'Q', -0.044, 0.1, -0.048, -0.03];
+var WAIST = ['M', -0.084, 0.016, 'L', 0.088, 0.016, 'L', 0.086, -0.027, 'L', -0.082, -0.027, 'Z'];
+function oval(cv, cu, rv, ru) {       // an ellipse in the torso frame, as a path list
+  var k = 0.552;
+  return ['M', cv + rv, cu, 'C', cv + rv, cu + ru * k, cv + rv * k, cu + ru, cv, cu + ru, 'C', cv - rv * k, cu + ru, cv - rv, cu + ru * k, cv - rv, cu,
+    'C', cv - rv, cu - ru * k, cv - rv * k, cu - ru, cv, cu - ru, 'C', cv + rv * k, cu - ru, cv + rv, cu - ru * k, cv + rv, cu, 'Z'];
+}
+var HOLE_F = oval(0.014, 0.226, 0.033, 0.056);
+// a hero's suit: darker panels down his sides, a collar, and a belt buckle
+var SIDE = ['M', -0.13, 0.26, 'Q', -0.05, 0.215, -0.05, 0.12, 'Q', -0.052, 0.04, -0.046, -0.05, 'L', -0.13, -0.05, 'Z'];
+var HCOL = ['M', 0.05, 0.315, 'Q', 0.04, 0.27, 0.0, 0.268, 'Q', -0.045, 0.27, -0.06, 0.31];
+var BUCKLE = ['M', 0.044, 0.014, 'L', 0.092, 0.014, 'L', 0.092, -0.029, 'L', 0.044, -0.029, 'Z'];
 // draws one baller with the feet at screen point (sx, sy) and sc pixels per metre; mid() runs between the head and the
 // near arm, so a held ball sits under the hand.
-var BULK = 1;                         // how wide the baller being drawn is (ch.bulk), read by arm() and leg()
 function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   var J = poseOf(p, i, S, T), ch = p.ch, h = p.h, f = p.face, an = AN[i] || AN[0];
-  BULK = ch.bulk || 1;
-  var lw = Math.max(1.3 / sc, 0.016);
-  var skin = ch.skin, skinD = sh(skin, 0.8);
+  var B = ch.bulk || 1, hero = !!ch.hero, det = sc > 30, pq = PQ, fine = FINE, m = c.getTransform();
+  if (V.fxLow) PQ = 0;
+  var dev = sc * Math.sqrt(m.a * m.a + m.b * m.b);   // real pixels per metre
+  FINE = dev > 125;                   // drawn big enough for the smallest details
+  var lw = Math.max(1.4 / sc, 0.011), K = Math.max(8, Math.round(dev * SSF));
+  var LK = lookKey(ch) + '|' + h + '|' + K + '|' + Math.round(lw * 1e4) + (PQ ? 'q' : '') + (FINE ? 'f' : '') + (det ? 'd' : '') + '|';
+  LX = 0.0035 * h; LY = 0.0095 * h; LD = 0.5 * Math.sqrt(LX * LX + LY * LY);
+  var tSk = pal(ch.skin, 1), tJ = pal(ch.jersey), tSo = pal(ch.shorts), tTr = pal(ch.trim), tSh = pal(ch.shoe);
   var hy = J.hy, ca = Math.cos(J.lean), sa = Math.sin(J.lean);
-  var shx = sa * 0.3 * h, shy = hy + ca * 0.3 * h;
-  var ha = J.lean + J.look, hdx = shx + 0.012 * h + Math.sin(ha) * 0.118 * h, hdy = shy + Math.cos(ha) * 0.118 * h, hr = 0.072 * h;
+  // a point in the torso's frame (v forward, u up, in heights) → the baller's frame (metres from the feet)
+  function TX(v, u) { return (ca * v + sa * u) * h; }
+  function TY(v, u) { return hy + (ca * u - sa * v) * h; }
+  function tpath(d) {
+    var P = new Path2D(), k = 0, n = d.length, o, a = [0, 0, 0, 0, 0, 0], m, j, v, u;
+    while (k < n) {
+      o = d[k++]; m = o === 'M' || o === 'L' ? 1 : o === 'Q' ? 2 : o === 'C' ? 3 : 0;
+      for (j = 0; j < m; j++) { v = d[k++] * B; u = d[k++]; a[2 * j] = TX(v, u); a[2 * j + 1] = TY(v, u); }
+      if (o === 'M') P.moveTo(a[0], a[1]); else if (o === 'L') P.lineTo(a[0], a[1]);
+      else if (o === 'Q') P.quadraticCurveTo(a[0], a[1], a[2], a[3]); else if (o === 'C') P.bezierCurveTo(a[0], a[1], a[2], a[3], a[4], a[5]);
+      else P.closePath();
+    }
+    return P;
+  }
+  function stroke(d, col, w) { c.strokeStyle = col; c.lineWidth = w; c.stroke(tpath(d)); }
+  function torsoStamp(key, x0, y0, x1, y1, art) {   // art() drawn in the torso's frame without its lean, stamped leaning
+    var S_ = SPR[key];
+    if (!S_) {
+      var c0 = c, ca0 = ca, sa0 = sa, hy0 = hy; ca = 1; sa = 0; hy = 0;
+      S_ = sprite(key, x0 * h - lw, y0 * h - lw, x1 * h + lw, y1 * h + lw, K, function (g) { c = g; art(); });
+      c = c0; ca = ca0; sa = sa0; hy = hy0;
+    }
+    c.save(); c.translate(0, hy); c.rotate(-J.lean); stamp(c, S_); c.restore();
+  }
+  var shx = TX(0, 0.3), shy = TY(0, 0.3);
+  var ha = J.lean + J.look, hr = 0.076 * h, cH = Math.cos(ha), sH = Math.sin(ha);
+  var hdx = shx + 0.012 * h + sH * 0.106 * h, hdy = shy + cH * 0.106 * h;
   var aL1 = 0.165 * h, aL2 = 0.155 * h, lL1 = 0.245 * h, lL2 = 0.245 * h, ank = 0.03 * h;
-  var shB = [shx - 0.02 * h, shy - 0.012 * h], shF = [shx + 0.02 * h, shy - 0.012 * h];
-  var hipB = [-0.025 * h, hy], hipF = [0.025 * h, hy];
+  var shF = [TX(0.016 * B, 0.268), TY(0.016 * B, 0.268)], shB = [TX(-0.05 * B, 0.262), TY(-0.05 * B, 0.262)];
+  var hipF = [TX(0.024 * B, -0.005), TY(0.024 * B, -0.005)], hipB = [TX(-0.028 * B, -0.005), TY(-0.028 * B, -0.005)];
   var elB = ik(shB[0], shB[1], J.hB[0], J.hB[1], aL1, aL2, -1), elF = ik(shF[0], shF[1], J.hF[0], J.hF[1], aL1, aL2, -1);
   var knB = ik(hipB[0], hipB[1], J.fB[0], J.fB[1] + ank, lL1, lL2, 1), knF = ik(hipF[0], hipF[1], J.fF[0], J.fF[1] + ank, lL1, lL2, 1);
+  // ballers: bare arms and legs, white socks; heroes: sleeves in the suit colour, gloves, tights and tall boots
+  var tArm = hero ? tJ : tSk, tHand = hero ? tTr : tSk, tLeg = hero ? tSo : tSk, tSock = hero ? tSh : pal('#f3f1ec'), sockT = hero ? 0.56 : 0.36;
+  var acc = ch.sole, wT = TX(0.088 * B, 0.0), wTy = TY(0.088 * B, 0.0), wB = TX(-0.086 * B, 0.0), wBy = TY(-0.086 * B, 0.0);
   function frame() { c.translate(sx, sy); c.scale(sc * f, -sc); if (J.rot) c.rotate(J.rot); c.lineCap = 'round'; c.lineJoin = 'round'; }
-  c.save(); frame();
-  if (ch.cape) cape(c, p, ch, h, shx, shy, hy, lw, T);
-  arm(c, shB, elB, skinD, h, lw);
-  leg(c, hipB, knB, J.fB, skinD, sh(ch.shorts, 0.78), sh(ch.trim, 0.8), sh(ch.shoe, 0.8), ch.sole, h, lw, J.toeB);
-  // neck, then the jersey over it
-  c.strokeStyle = OL; c.lineWidth = 0.055 * h + 2 * lw; ln(c, shx, shy - 0.02 * h, hdx, hdy);
-  c.strokeStyle = skinD; c.lineWidth = 0.055 * h; ln(c, shx, shy - 0.02 * h, hdx, hdy);
-  var tw = 0.16 * h * BULK, t0x = sa * 0.03 * h, t0y = hy + ca * 0.03 * h, t1x = shx - sa * 0.015 * h, t1y = shy - ca * 0.015 * h;
-  c.strokeStyle = OL; c.lineWidth = tw + 2 * lw; ln(c, t0x, t0y, t1x, t1y);
-  c.strokeStyle = ch.jersey; c.lineWidth = tw; ln(c, t0x, t0y, t1x, t1y);
-  c.strokeStyle = sh(ch.jersey, 0.8); c.lineWidth = tw * 0.32; ln(c, t0x - ca * tw * 0.33, t0y + sa * tw * 0.33, t1x - ca * tw * 0.33, t1y + sa * tw * 0.33);
-  c.strokeStyle = ch.trim; c.lineWidth = 0.018 * h; c.beginPath(); c.arc(shx + 0.01 * h, shy - 0.03 * h, 0.05 * h, 0, 6.2832); c.stroke();
-  c.beginPath(); c.arc(hdx - 0.01 * h, shy + 0.035 * h, 0.06 * h, -2.1, -0.5); c.stroke();
-  // number on the shirt (drawn in screen pixels so it reads the right way round)
-  if (!J.rot && sc > 18) {
-    var nx = (t0x + t1x) / 2 + 0.01 * h, ny = (t0y + t1y) / 2 + 0.02 * h;
-    c.save(); c.translate(nx, ny); c.scale(f / sc, -1 / sc);
-    var fs = Math.round(0.095 * h * sc);
-    if (ch.emblem) { emblem(c, ch.emblem, fs * 0.62, ch.trim, ch.emblem === 'flake' || ch.emblem === 'star' ? sh(ch.jersey, 0.6) : ch.jersey, ch.glow); c.restore(); fs = 0; }
-    if (fs) {
-    c.font = fs + 'px "Lilita One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.lineWidth = Math.max(2, fs * 0.18); c.strokeStyle = sh(ch.jersey, 0.55); c.strokeText(String(ch.num), 0, 0);
-    c.fillStyle = ch.trim; c.fillText(String(ch.num), 0, 0); c.restore();
-    }
+  function shoe(k, toe, far) {
+    var key = 'S' + LK + far, S_ = SPR[key] || sprite(key, -0.064 * h - lw, -0.003 * h - lw, 0.118 * h + lw, 0.094 * h + lw, K, function (g) { var c0 = c; c = g; shoeArt(far); c = c0; });
+    c.save(); c.translate(k[2], k[3] - ank); c.rotate(toe || 0); stamp(c, S_); c.restore();
   }
-  // shorts waist
-  c.strokeStyle = OL; c.lineWidth = 0.175 * h * BULK + 2 * lw; ln(c, sa * 0.05 * h, hy + 0.05 * h, -sa * 0.02 * h, hy - 0.025 * h);
-  c.strokeStyle = ch.shorts; c.lineWidth = 0.175 * h * BULK; ln(c, sa * 0.05 * h, hy + 0.05 * h, -sa * 0.02 * h, hy - 0.025 * h);
-  leg(c, hipF, knF, J.fF, skin, ch.shorts, ch.trim, ch.shoe, ch.sole, h, lw, J.toeF);
-  headDraw(c, hdx, hdy, hr, ch, J, an, lw);
+  function shoeArt(far) {
+    part(c, shoePath(h), tSh, far, lw, function () {
+      var u = h;
+      c.fillStyle = far ? mix(ch.sole, '#22183e', 0.25) : ch.sole; c.fillRect(-0.08 * u, -0.01 * u, 0.22 * u, 0.0285 * u);
+      c.fillStyle = '#2a2531'; c.fillRect(-0.08 * u, -0.01 * u, 0.22 * u, 0.0158 * u);
+      c.fillStyle = OL; c.fillRect(-0.08 * u, 0.0175 * u, 0.22 * u, lw);
+      if (!det) return;
+      c.fillStyle = far ? mix(acc, '#22183e', 0.25) : acc;            // heel panel
+      c.beginPath(); c.moveTo(-0.08 * u, 0.018 * u); c.lineTo(-0.018 * u, 0.018 * u); c.quadraticCurveTo(-0.022 * u, 0.06 * u, -0.034 * u, 0.09 * u); c.lineTo(-0.08 * u, 0.09 * u); c.fill();
+      c.strokeStyle = OL; c.lineWidth = lw * 0.8; c.beginPath(); c.moveTo(-0.018 * u, 0.018 * u); c.quadraticCurveTo(-0.022 * u, 0.06 * u, -0.034 * u, 0.09 * u); c.stroke();
+      if (!FINE) return;
+      c.beginPath(); c.moveTo(0.084 * u, 0.018 * u); c.quadraticCurveTo(0.078 * u, 0.034 * u, 0.088 * u, 0.045 * u); c.stroke();   // toe cap
+      c.fillStyle = OL; c.beginPath(); c.ellipse(-0.012 * u, 0.079 * u, 0.027 * u, 0.0075 * u, -0.12, 0, 6.2832); c.fill();   // the collar opening
+      c.strokeStyle = lum(ch.shoe) > 0.6 ? mix(acc, '#17131d', 0.35) : '#f4f2ee'; c.lineWidth = 0.0055 * u; c.beginPath();   // laces
+      for (var q = 0; q < 3; q++) { var lx = 0.058 * u - q * 0.014 * u, ly = 0.049 * u + q * 0.0075 * u; c.moveTo(lx - 0.004 * u, ly - 0.007 * u); c.lineTo(lx + 0.005 * u, ly + 0.007 * u); }
+      c.stroke();
+    });
+  }
+  function sock(k, far) {
+    var q = sockQ(k, h, B, sockT);
+    limb(c, [q], tSock, far, lw);
+    if (!det) return;
+    var ax = q[0], ay = q[1], dx = q[3] - ax, dy = q[4] - ay, dl = Math.sqrt(dx * dx + dy * dy) || 1e-4, nx = -dy / dl, ny = dx / dl;
+    c.strokeStyle = far ? tTr.fb : ch.trim; c.lineWidth = (hero ? 0.016 : 0.009) * h; c.lineCap = 'butt'; c.beginPath();
+    for (var n = 0; n < (hero ? 1 : 2); n++) {          // stripes across the top of the sock (a band round a hero's boot)
+      var t = 1 - ((hero ? 0.025 : 0.05) + n * 0.045) / sockT, px = ax + dx * t, py = ay + dy * t, w = q[2] + (q[5] - q[2]) * t;
+      c.moveTo(px - nx * w, py - ny * w); c.lineTo(px + nx * w, py + ny * w);
+    }
+    c.stroke(); c.lineCap = 'round';
+  }
+  function shorts(hp_, k, far) {
+    var s = shortsPath([wT, wTy], [wB, wBy], hp_, k, h, B);
+    part(c, s.P, tSo, far, lw, function () {
+      var tc = far ? tTr.fb : ch.trim;
+      c.strokeStyle = tc; c.lineWidth = 0.024 * h * B; c.beginPath(); c.moveTo(TX(0.0, 0.03), TY(0.0, 0.03)); c.lineTo(s.ex, s.ey); c.stroke();
+      c.lineWidth = 0.011 * h; c.beginPath();
+      c.moveTo(s.ex + s.nx * s.r * 1.2 - s.dx * 0.014 * h, s.ey + s.ny * s.r * 1.2 - s.dy * 0.014 * h); c.lineTo(s.ex - s.nx * s.r * 1.2 - s.dx * 0.014 * h, s.ey - s.ny * s.r * 1.2 - s.dy * 0.014 * h); c.stroke();
+    });
+  }
+  function glove(e, far) {             // a hero's glove: a cuff halfway up the forearm
+    var fx = e[2] - e[0], fy = e[3] - e[1], fl = Math.sqrt(fx * fx + fy * fy) || 1e-4; fx /= fl; fy /= fl;
+    limb(c, [[e[0] + fx * fl * 0.42, e[1] + fy * fl * 0.42, 0.0275 * h * B, e[2] - fx * 0.03 * h, e[3] - fy * 0.03 * h, 0.019 * h * B]], tTr, far, lw);
+  }
+  function arm(s, e, far) {
+    limb(c, [armQ(s, e, h, B)], tArm, far, lw);
+    if (hero && det) {                 // a hero's sleeve has a glowing seam down it (the hand covers its end)
+      c.strokeStyle = far ? mix(ch.glow, '#22183e', 0.3) : ch.glow; c.lineWidth = 0.006 * h; c.beginPath();
+      c.moveTo(s[0], s[1] + 0.03 * h); c.lineTo(e[0], e[1]); c.lineTo(e[2], e[3]); c.stroke();
+    }
+    if (hero) glove(e, far);
+    limb(c, handQ(e, h, hero ? B * 0.9 : B), tHand, far, lw);   // a glove a touch smaller: white reads bigger
+  }
+  c.save(); frame();
+  if (ch.cape) cape(c, p, ch, h, TX, TY, lw, T);
+  // the far side: arm, leg, shoe and that leg of the shorts, all a shade darker
+  arm(shB, elB, 1);
+  limb(c, [legQ(hipB, knB, h, B)], tLeg, 1, lw);
+  sock(knB, 1); shoe(knB, J.toeB, 1);
+  shorts(hipB, knB, 1);
+  // neck, then the torso and jersey over it
+  limb(c, [[TX(0.0, 0.27), TY(0.0, 0.27), 0.042 * h * B, hdx - 0.2 * hr * cH - 0.55 * hr * sH, hdy + 0.2 * hr * sH - 0.55 * hr * cH, 0.036 * h]], hero ? tJ : tSk, 0, lw);
+  torsoStamp('T' + LK + f + (sc > 18 ? 'n' : ''), -0.112 * B, -0.03, 0.1 * B, 0.34, function () {
+  part(c, tpath(TORSO), tJ, 0, lw, hero ? function () {
+    c.fillStyle = PQ ? tSo.s : tSo.b; c.fill(tpath(SIDE)); c.strokeStyle = OL; c.lineWidth = lw; c.stroke(tpath(SIDE));
+    stroke(HCOL, ch.trim, 0.02 * h);
+  } : function () {
+    var nk = tpath(NECKO); c.fillStyle = tSk.s; c.fill(nk);
+    stroke(COLLAR, ch.trim, 0.016 * h);
+    c.fillStyle = tSk.s; c.fill(tpath(HOLE_F)); stroke(HOLE_F, ch.trim, 0.014 * h);
+    if (det) stroke(PIPE, ch.trim, 0.011 * h);
+  });
+  if (ch.cape) {                      // the cape's clasp at the collar: a strap over the shoulder and a gem
+    var tC = pal(ch.cape);
+    part(c, tpath(['M', -0.075, 0.298, 'Q', -0.02, 0.33, 0.034, 0.282, 'L', 0.03, 0.258, 'Q', -0.02, 0.3, -0.07, 0.272, 'Z']), tC, 0, lw, null, 1);
+    var gm = new Path2D(); ell(gm, TX(0.03 * B, 0.27), TY(0.03 * B, 0.27), 0.019 * h, 0.019 * h, 0);
+    part(c, gm, pal(ch.glow), 0, lw, function () { c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.arc(TX(0.026 * B, 0.276), TY(0.026 * B, 0.276), 0.006 * h, 0, 6.2832); c.fill(); }, 1);
+  }
+  // the number on the chest (in the stamp's pixels, turned back with the facing so it reads the right way round)
+  if (sc > 18) {
+    c.save(); c.translate(TX(0.03 * B, 0.155), TY(0.03 * B, 0.155)); c.scale(f / K, -1 / K);
+    var fs = 0.088 * h * K;
+    if (ch.emblem) emblem(c, ch.emblem, fs * 0.7, ch.trim, ch.emblem === 'flake' || ch.emblem === 'star' ? sh(ch.jersey, 0.6) : ch.jersey, ch.glow);
+    else {
+      c.scale(0.86, 1); c.font = fs + 'px "Lilita One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = Math.max(2 * K / sc, fs * 0.2); c.strokeStyle = tJ.fs; c.lineJoin = 'round'; c.strokeText(String(ch.num), 0, 0);
+      c.fillStyle = ch.trim; c.fillText(String(ch.num), 0, 0);
+    }
+    c.restore();
+  }
+  });
+  // the near side: leg, shoe, that leg of the shorts, then the waistband over both
+  limb(c, [legQ(hipF, knF, h, B)], tLeg, 0, lw);
+  sock(knF, 0); shoe(knF, J.toeF, 0);
+  shorts(hipF, knF, 0);
+  torsoStamp('W' + LK, -0.1 * B, -0.032, 0.1 * B, 0.02, function () {
+  if (hero) {                         // a belt with a glowing buckle
+    part(c, tpath(WAIST), tTr, 0, lw);
+    part(c, tpath(BUCKLE), pal(ch.glow), 0, lw, function () { c.fillStyle = 'rgba(255,255,255,.55)'; c.fill(tpath(['M', 0.05, 0.008, 'L', 0.07, 0.008, 'L', 0.06, -0.006, 'L', 0.05, -0.006, 'Z'])); }, 1);
+  } else part(c, tpath(WAIST), tSo, 0, lw, function () { stroke(['M', -0.1, -0.006, 'L', 0.1, -0.006], ch.trim, 0.009 * h); });
+  });
+  c.save(); c.translate(hdx, hdy); c.rotate(-ha);
+  if (ch.mask) maskTails(c, hr, ch, an, lw);
+  var hk = 'H' + LK + (an.bl > 0 ? 1 : 0) + (J.mouth ? 1 : 0) + (J.brow ? 1 : 0) + (J.dizzy ? 1 : 0) + (J.look < -0.1 ? 1 : 0);
+  stamp(c, SPR[hk] || sprite(hk, -1.95 * hr - lw, -1.12 * hr - lw, 1.3 * hr + lw, 1.7 * hr + lw, K, function (g) { headDraw(g, hr, ch, J, an, lw, tSk, det); }));
+  c.restore();
   if (mid) { c.restore(); mid(); c.save(); frame(); }
-  arm(c, shF, elF, skin, h, lw);
-  c.restore(); BULK = 1;
+  arm(shF, elF, 0);
+  c.restore(); PQ = pq; FINE = fine;
   return J;
 }
 
@@ -2916,7 +3275,9 @@ function drawReflections(S, T) {
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, w + 1, H);
   c.setTransform(rs, 0, 0, -rs * k, -xa * rs, rs * k * fy);
   var ballR = function () { drawBall(c, X(b.x), Y(b.y), BR * s, b.rot, gold); };
+  PQ = 0;                               // flat parts: the reflection is soft and faint, so the shading wouldn't show
   for (i = 0; i < 2; i++) { var p = S.P[i]; if (p.off) continue; drawPlayer(c, p, i, S, T, X(p.x), Y(p.y), s, b.mode === 'hold' && b.hold === i ? ballR : null); }
+  PQ = 1;
   if (b.mode !== 'hold') ballR();
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-in';
   var fg = c.createLinearGradient(0, 0, 0, H); fg.addColorStop(0, 'rgba(0,0,0,' + gls + ')'); fg.addColorStop(1, 'rgba(0,0,0,0)');
@@ -4264,7 +4625,8 @@ addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestA
 
 // a test hook for automated checks and screenshots (only under webdriver)
 if (TEST) window.__rs = { G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
-  NET: NET, ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; } };
+  NET: NET, ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; },
+  CH: CH, CUSTOM: CUSTOM, drawPlayer: drawPlayer, portrait: portrait, drawBall: drawBall, BR: BR };
 
 layout();
 buildGrid();
