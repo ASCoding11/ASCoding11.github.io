@@ -43,7 +43,7 @@
   // The themes (looks.js: Doomsday and Dune Sea) live next to this file and load with it. While one is on, the season
   // look steps aside (current() gives 'none') and comes back when it's turned off (the site-look event).
   (function(){if(window.BackRoomLooks)return;var me=document.currentScript&&document.currentScript.src;if(!me)return;
-    var l=document.createElement('script');l.src=me.replace(/seasons\.js[^\/]*$/,'looks.js?v=20261215b');l.defer=true;document.head.appendChild(l)})();
+    var l=document.createElement('script');l.src=me.replace(/seasons\.js[^\/]*$/,'looks.js?v=20261216a');l.defer=true;document.head.appendChild(l)})();
   // While the themes run (looks.js, until the end of Sunday 20 Dec 2026, Eastern) there is no season look: Doomsday,
   // Dune Sea or Basic. After LOOKS_TO the holiday look comes back by itself.
   var LOOKS_TO=Date.UTC(2026,11,21,5,0,0);

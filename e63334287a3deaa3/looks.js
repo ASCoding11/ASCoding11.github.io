@@ -18,7 +18,7 @@
  *     petals and rings of teeth, arcs over and dives back under in a spray of sand. Every card gets sand in its
  *     top-right and bottom-left corners, thickest right in the corner (dustCorner), over a light dusting.
  *
- * Also here: a one-day birthday note at the top of the page (tickBirthday, BDAY_FROM / BDAY_TO), shown with or
+ * Also here: a one-day birthday note at the top of the page (tickBirthday, BDAYS), shown with or
  * without a look and styled to match one.
  *
  * Everything is drawn in code (no image files), on two fixed canvases under the page (#look-bg for the parts that never
@@ -74,7 +74,7 @@
     'Sandworm':'Gusano de arena','Blowing sand':'Arena al viento','Spice glow':'Brillo de especia','Day and night':'Día y noche',
     'Keep the season look':'Seguir con el estilo de temporada','Basic (no theme)':'Básico (sin tema)','Close':'Cerrar','Themes':'Temas','Day':'Día','Night':'Noche',
     'Pick a theme for the page':'Elegí un tema para la página','Make your choice':'Elegí tu lado','Change it any time with 🎨 at the bottom of the page.':'Cambialo cuando quieras con 🎨 al final de la página.',
-    'arrives in':'llega en','Out now':'Ya salió','Happy birthday, Grey Zittman!':'¡Feliz cumpleaños, Grey Zittman!'
+    'arrives in':'llega en','Out now':'Ya salió','Happy birthday, Grey Zittman!':'¡Feliz cumpleaños, Grey Zittman!','Happy birthday, Jeff Li!':'¡Feliz cumpleaños, Jeff Li!'
   })})(0);
 
   /* ---------- small helpers ---------- */
@@ -637,9 +637,14 @@
   }
 
   /* ---------- a birthday shoutout ---------- */
-  // A small note at the top of the page for one day, Eastern time: from BDAY_FROM until BDAY_TO, then it goes away
-  // by itself (a page left open removes it at midnight). It takes the look's style when one is on.
-  var BDAY_FROM=Date.UTC(2026,11,15,5,0,0),BDAY_TO=Date.UTC(2026,11,16,5,0,0),BDAY_TEXT='Happy birthday, Grey Zittman!',bday=null;
+  // A small note at the top of the page for one day, Eastern time: each entry in BDAYS shows from its from until its
+  // to, then goes away by itself (a page left open swaps or removes it at midnight). It takes the look's style when
+  // one is on. To add one: a line from that day's midnight Eastern (05:00 UTC in winter) to the next midnight, and
+  // the same text in the Spanish list near the top of this file.
+  var BDAYS=[
+    {from:Date.UTC(2026,11,15,5,0,0),to:Date.UTC(2026,11,16,5,0,0),text:'Happy birthday, Grey Zittman!'},
+    {from:Date.UTC(2026,11,17,5,0,0),to:Date.UTC(2026,11,18,5,0,0),text:'Happy birthday, Jeff Li!'}
+  ],bday=null;
   var BDAY_CSS='@keyframes lkBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}'+
     '.lk-bday{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:14px auto 16px;padding:10px 22px 10px 16px;border-radius:999px;font:600 clamp(14px,4vw,18px)/1.2 var(--body,system-ui,sans-serif);background:var(--panel);border:1px solid var(--line);color:var(--ink)}'+
     '.lk-bday .lk-cake{display:inline-block;font-size:clamp(18px,5vw,24px);animation:lkBob 2.4s ease-in-out infinite}'+
@@ -651,11 +656,14 @@
     '@media (max-width:480px){.lk-bday{gap:8px;padding:9px 14px 9px 12px}html[data-look="doom"] .lk-bday b{letter-spacing:0;font-size:15px}html[data-look="dune"] .lk-bday b{letter-spacing:.02em}}'+
     '@media (prefers-reduced-motion:reduce){.lk-bday .lk-cake{animation:none}}';
   function tickBirthday(){
-    var now=Date.now(),on=now>=BDAY_FROM&&now<BDAY_TO;
-    if(!on){if(bday){bday.remove();bday=null}return}
+    var now=Date.now(),cur=null;
+    for(var i=0;i<BDAYS.length;i++)if(now>=BDAYS[i].from&&now<BDAYS[i].to){cur=BDAYS[i];break}
+    if(bday&&(!cur||bday.getAttribute('data-for')!==cur.text)){bday.remove();bday=null}
+    if(!cur)return;
+    var BDAY_TEXT=cur.text;
     if(!document.getElementById('lk-bday-css')){var st=document.createElement('style');st.id='lk-bday-css';st.textContent=BDAY_CSS;document.head.appendChild(st)}
     if(!bday){
-      bday=document.createElement('div');bday.className='lk-bday';bday.setAttribute('role','note');
+      bday=document.createElement('div');bday.className='lk-bday';bday.setAttribute('role','note');bday.setAttribute('data-for',BDAY_TEXT);
       bday.innerHTML='<span class="lk-cake" aria-hidden="true">🎂</span><b></b><span class="lk-cake" aria-hidden="true">🎉</span>';
       bday.querySelector('b').textContent=BDAY_TEXT;
     }
