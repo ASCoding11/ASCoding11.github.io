@@ -262,7 +262,11 @@
     maple: { trunk: '#7d4a2b', crowns: ['#ff7a45', '#ff5d8f', '#ffb13b', '#ff8fb4'], h: 1.25 },
     redwood: { trunk: '#b8562e', crowns: ['#27b673', '#3ad08a', '#1f9e62'], h: 2.2 },
     cherry: { trunk: '#5e2b2b', crowns: ['#ff8fb4', '#ffb3c9', '#ff6fa0'], h: 1.15 },
-    golden: { trunk: '#5a4210', crowns: ['#ffd23f', '#ffe066', '#ffbf1f'], h: 1.35 }
+    golden: { trunk: '#5a4210', crowns: ['#ffd23f', '#ffe066', '#ffbf1f'], h: 1.35 },
+    // the far woods: a snow-tipped fir, a dark tree with a crown like embers, a slim tree with a glowing star in it
+    frost: { trunk: '#7a8fb0', crowns: ['#3fb0d8', '#57c2e6', '#2f9cc6'], h: 1.45, glow: '#0a2a3d' },
+    ember: { trunk: '#3a2622', crowns: ['#ff7a3d', '#ff5a36', '#ffb13b'], h: 1.4, glow: '#7a2200' },
+    star: { trunk: '#3b2a6b', crowns: ['#b79bff', '#9b7bff', '#d2c1ff'], h: 1.7, glow: '#3b1f8a' }
   };
   function tree(sp, seed) {
     var L = TREE_LOOK[sp], g = new THREE.Group(), r = seed || 0;
@@ -274,6 +278,23 @@
     if (sp === 'pine') {
       trunkH = 1.1; tr = mesh(G.cyl8, mat(L.trunk), 0, trunkH / 2, 0); tr.scale.set(0.22, trunkH, 0.22); fell.add(tr);
       [[1.25, 1.5, 1.3], [1.0, 1.3, 2.1], [0.7, 1.1, 2.8]].forEach(function (c) { var m = mesh(G.cone7, mat(col), 0, c[2], 0); m.scale.set(c[0], c[1], c[0]); crown.add(m); });
+    } else if (sp === 'frost') {
+      trunkH = 1.5; tr = mesh(G.cyl8, mat(L.trunk), 0, trunkH / 2, 0); tr.scale.set(0.26, trunkH, 0.26); fell.add(tr);
+      [[1.45, 1.5, 1.7], [1.15, 1.4, 2.6], [0.85, 1.3, 3.4], [0.5, 1.0, 4.1]].forEach(function (c, i) {
+        var m = mesh(G.cone7, mat(col, { emissive: L.glow }), 0, c[2], 0); m.scale.set(c[0], c[1], c[0]); crown.add(m);
+        var sn = mesh(G.cone7, mat('#ffffff'), 0, c[2] + c[1] * 0.3, 0, false); sn.scale.set(c[0] * 0.52, c[1] * 0.45, c[0] * 0.52); crown.add(sn);   // a cap of snow on each tier
+        void i;
+      });
+    } else if (sp === 'ember') {
+      trunkH = 1.9; tr = mesh(G.cyl8, mat(L.trunk), 0, trunkH / 2, 0); tr.scale.set(0.3, trunkH, 0.3); fell.add(tr);
+      var eb = mesh(G.cone7, mat(L.trunk), 0, 0.35, 0); eb.scale.set(0.55, 0.7, 0.55); fell.add(eb);
+      [[0, 2.7, 0, 1.2, 1.5], [0.6, 2.4, 0.3, 0.8, 1.1], [-0.6, 2.5, -0.25, 0.85, 1.15], [0, 3.6, 0, 0.75, 1.3]].forEach(function (b, i) {
+        var m = mesh(G.sphLo, mat(L.crowns[(i + Math.floor(rnd() * 3)) % 3], { emissive: L.glow }), b[0], b[1], b[2]); m.scale.set(b[3], b[3] * b[4], b[3]); crown.add(m);
+      });
+    } else if (sp === 'star') {
+      trunkH = 2.6; tr = mesh(G.cyl8, mat(L.trunk), 0, trunkH / 2, 0); tr.scale.set(0.22, trunkH, 0.22); fell.add(tr);
+      [[0, 3.0, 0, 1.1], [0.55, 2.6, 0.2, 0.7], [-0.55, 2.7, -0.2, 0.72]].forEach(function (b) { var m = mesh(G.sphLo, mat(col, { emissive: L.glow }), b[0], b[1], b[2]); m.scale.set(b[3], b[3] * 0.85, b[3]); crown.add(m); });
+      var gemS = mesh(new THREE.OctahedronGeometry(1, 0), mat('#fff3a0', { emissive: '#8a6a00' }), 0, 4.35, 0, false); gemS.scale.set(0.34, 0.5, 0.34); crown.add(gemS);
     } else if (sp === 'redwood') {
       trunkH = 3.4; tr = mesh(G.cyl8, mat(L.trunk), 0, trunkH / 2, 0); tr.scale.set(0.55, trunkH, 0.55); fell.add(tr);
       var tb = mesh(G.cone7, mat(L.trunk), 0, 0.4, 0); tb.scale.set(0.85, 0.8, 0.85); fell.add(tb);
@@ -283,15 +304,16 @@
       var blobs = sp === 'maple' ? [[0, 2.5, 0, 1.25], [0.75, 2.2, 0.2, 0.85], [-0.7, 2.25, -0.2, 0.9], [0.1, 3.2, -0.1, 0.8]] : [[0, 2.2, 0, 1.15], [0.7, 1.95, 0.25, 0.8], [-0.65, 2.0, -0.2, 0.85], [0, 2.9, 0, 0.75]];
       blobs.forEach(function (b, i) { var m = mesh(G.sphLo, mat(i === 3 && sp === 'maple' ? L.crowns[(Math.floor(rnd() * 4))] : col), b[0], b[1] * L.h * 0.9, b[2]); m.scale.setScalar(b[3]); crown.add(m); });
     }
-    var stump = mesh(G.cyl8, mat(L.trunk), 0, 0.15, 0); stump.scale.set(sp === 'redwood' ? 0.6 : 0.28, 0.3, sp === 'redwood' ? 0.6 : 0.28); g.add(stump);
+    var stR = sp === 'redwood' ? 0.6 : sp === 'ember' ? 0.36 : 0.28;
+    var stump = mesh(G.cyl8, mat(L.trunk), 0, 0.15, 0); stump.scale.set(stR, 0.3, stR); g.add(stump);
     var top = mesh(G.cyl8, mat('#f3c98b'), 0, 0.31, 0, false); top.scale.set(stump.scale.x * 0.85, 0.02, stump.scale.z * 0.85); g.add(top);
     // the notch the axe cuts: a pale wedge on the side facing whoever chops, growing with each hit (world.js turns it)
-    var rad = sp === 'redwood' ? 0.55 : sp === 'pine' ? 0.22 : 0.26, ny = sp === 'redwood' ? 0.95 : 0.55;
+    var rad = sp === 'redwood' ? 0.55 : sp === 'ember' ? 0.3 : sp === 'pine' || sp === 'star' ? 0.22 : 0.26, ny = sp === 'redwood' ? 0.95 : 0.55;
     var notch = new THREE.Group(); notch.position.y = ny; fell.add(notch);
     var nm = mesh(G.box, mat('#f3c98b'), 0, 0, rad * 0.88, false); nm.scale.set(rad * 1.3, 0.2, 0.12); nm.visible = false; notch.add(nm);
     var nd = mesh(G.box, mat('#6b3e1f'), 0, 0, rad * 0.8, false); nd.scale.set(rad * 0.9, 0.08, 0.1); nd.visible = false; notch.add(nd);
     g.rotation.y = rnd() * 6.28;
-    g.userData = { fell: fell, crown: crown, stump: stump, stumpTop: top, size: sp === 'redwood' ? 2.2 : sp === 'pine' ? 1 : 1.2, color: col, notch: notch, notchM: [nm, nd], rad: rad, ny: ny, trunkH: trunkH };
+    g.userData = { fell: fell, crown: crown, stump: stump, stumpTop: top, size: sp === 'redwood' ? 2.2 : sp === 'pine' ? 1 : sp === 'frost' || sp === 'ember' ? 1.45 : sp === 'star' ? 1.6 : 1.2, color: col, notch: notch, notchM: [nm, nd], rad: rad, ny: ny, trunkH: trunkH };
     return g;
   }
 
@@ -299,12 +321,15 @@
   var ITEM = {
     log: { h: 0.32 },
     plank: { h: 0.12 },
-    furn: { h: 0.5 }
+    furn: { h: 0.5 },
+    coin: { h: 0.06 }
   };
+  var ITEM_GLOW = { golden: '#6b4a00', frost: '#0e3a52', ember: '#7a2200', star: '#3b1f8a' };
   // an item in the wood it's made of (sp: a key of HW.DATA.SPECIES; its bark and plank colours). Golden glints.
   function item(kind, sp) {
     var g = new THREE.Group(), W = (HW.DATA && HW.DATA.SPECIES[sp || 'pine']) || { bark: '#a8652f', plank: '#f2c77e' };
-    var glow = sp === 'golden' ? { emissive: '#6b4a00' } : null;
+    if (kind === 'coin') { var cn = coin(); cn.position.y = 0.03; g.add(cn); return g; }
+    var glow = ITEM_GLOW[sp] ? { emissive: ITEM_GLOW[sp] } : null;
     var pc = new THREE.Color(W.plank).multiplyScalar(0.86).getStyle();
     if (kind === 'log') {
       var b = mesh(G.cyl8, mat(W.bark, glow), 0, 0.16, 0); b.scale.set(0.16, 0.86, 0.16); b.rotation.z = Math.PI / 2; g.add(b);
@@ -438,19 +463,43 @@
   }
 
   // ---------------------------------------------------------------- bits and pieces
+  // boxes: [[x, y, z, sx, sy, sz], ...] as ONE mesh (one draw call however many posts there are)
+  function boxes(list, m) {
+    var bp = G.box.attributes.position.array, bn = G.box.attributes.normal.array, bi = G.box.index.array, nv = bp.length / 3;
+    var pos = new Float32Array(list.length * bp.length), nor = new Float32Array(list.length * bn.length), idx = [];
+    list.forEach(function (q, k) {
+      for (var v = 0; v < nv; v++) for (var c = 0; c < 3; c++) { pos[(k * nv + v) * 3 + c] = bp[v * 3 + c] * q[3 + c] + q[c]; nor[(k * nv + v) * 3 + c] = bn[v * 3 + c]; }
+      for (var j = 0; j < bi.length; j++) idx.push(bi[j] + k * nv);
+    });
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setIndex(idx);
+    return mesh(geo, m, 0, 0, 0);
+  }
   function fence(len) {
-    var g = new THREE.Group(), m = mat('#ffffff'), n = Math.max(2, Math.round(len / 1.4));
-    for (var i = 0; i <= n; i++) { var p = mesh(G.box, m, -len / 2 + i * len / n, 0.45, 0); p.scale.set(0.16, 0.9, 0.16); g.add(p); }
-    [0.32, 0.68].forEach(function (y) { var r = mesh(G.box, m, 0, y, 0); r.scale.set(len, 0.1, 0.08); g.add(r); });
+    var g = new THREE.Group(), n = Math.max(2, Math.round(len / 1.4)), list = [];
+    for (var i = 0; i <= n; i++) list.push([-len / 2 + i * len / n, 0.45, 0, 0.16, 0.9, 0.16]);
+    [0.32, 0.68].forEach(function (y) { list.push([0, y, 0, len, 0.1, 0.08]); });
+    g.add(boxes(list, mat('#ffffff')));
     return g;
   }
   function coin() { var c = mesh(G.cyl, mat('#ffd23f', { emissive: '#5a3c00' }), 0, 0, 0); c.scale.set(0.22, 0.06, 0.22); return c; }
   function bills() { var g = new THREE.Group(); g.add(rbox(0.5, 0.1, 0.26, '#4cd964', 0, 0.05, 0)); g.add(rbox(0.12, 0.105, 0.27, '#ffffff', 0, 0.05, 0)); return g; }
+  // the Legacy tree: a great old stump on a ring of stones, with a young golden tree growing out of it and a seed of
+  // light turning above (world.js turns `gem`, sways `sprout`)
   function stone() {
     var g = new THREE.Group();
-    var s = mesh(G.sphLo, mat('#b9a7ff'), 0, 0.9, 0); s.scale.set(0.8, 1.1, 0.6); g.add(s);
-    var gem = mesh(G.sphLo, mat('#ffe066', { emissive: '#664400' }), 0, 2.15, 0); gem.scale.setScalar(0.32); g.add(gem);
-    g.userData = { gem: gem };
+    var plinth = mesh(G.cyl, mat('#cfd6e4'), 0, 0.09, 0); plinth.scale.set(1.5, 0.18, 1.5); g.add(plinth);
+    for (var i = 0; i < 8; i++) { var a = i / 8 * 6.283, rk = mesh(G.sphLo, mat(i % 2 ? '#aab4c8' : '#c9d1e0'), Math.cos(a) * 1.42, 0.16, Math.sin(a) * 1.42); rk.scale.set(0.3, 0.22, 0.26); rk.rotation.y = a; g.add(rk); }
+    var st = mesh(G.cyl, mat('#8b5530'), 0, 0.6, 0); st.scale.set(0.95, 0.85, 0.95); g.add(st);
+    [[0.9, 0.5], [-0.75, 0.75], [0.2, -1.0], [-0.6, -0.7]].forEach(function (q) { var rt = mesh(G.cone7, mat('#7a4826'), q[0] * 0.95, 0.28, q[1] * 0.95); rt.scale.set(0.34, 0.6, 0.34); g.add(rt); });
+    var top = mesh(G.cyl, mat('#f3c98b'), 0, 1.035, 0, false); top.scale.set(0.86, 0.02, 0.86); g.add(top);
+    [0.62, 0.36].forEach(function (r, j) { var ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.05, r, 28), basic(j ? '#b9773a' : '#d99a52')); ring.rotation.x = -Math.PI / 2; ring.position.y = 1.05 + j * 0.002; g.add(ring); });
+    var heart = new THREE.Mesh(new THREE.CircleGeometry(0.16, 16), basic('#ff5d8f')); heart.rotation.x = -Math.PI / 2; heart.position.y = 1.056; g.add(heart);
+    var sprout = new THREE.Group(); sprout.position.y = 1.04; g.add(sprout);
+    var stem = mesh(G.cyl8, mat('#6b4a1a'), 0, 0.45, 0); stem.scale.set(0.07, 0.9, 0.07); sprout.add(stem);
+    [[0, 1.15, 0, 0.5], [0.32, 0.92, 0.1, 0.32], [-0.3, 0.98, -0.1, 0.34]].forEach(function (b) { var lf = mesh(G.sphLo, mat('#ffd23f', { emissive: '#6b4a00' }), b[0], b[1], b[2]); lf.scale.set(b[3], b[3] * 0.85, b[3]); sprout.add(lf); });
+    var gem = mesh(new THREE.OctahedronGeometry(1, 0), mat('#c9b6ff', { emissive: '#4a2fb0' }), 0, 3.3, 0, false); gem.scale.set(0.24, 0.36, 0.24); g.add(gem);
+    g.userData = { gem: gem, sprout: sprout };
     return g;
   }
 

@@ -3,7 +3,8 @@
  * Two volumes: sound effects and music. The music is a bouncy loop: a soft pad and a plucked tune on a major pentatonic
  * scale, a new phrase picked each time so it never repeats exactly. Birds and wind play under it.
  * The little pops: pop(n) when something lands on your stack (higher as it grows), drop() when it goes into a machine,
- * jingle(n) for each coin of a payout (climbing), whoosh() for things flying, tada() when a pad builds something.
+ * jingle(n) for each coin of a payout (climbing), whoosh() for things flying, tick(k) while cash runs into a pad, till()
+ * for a sale, tada() when a pad builds something, fanfare() for a new area or wood, legacy() for a new camp.
  */
 (function () {
   'use strict';
@@ -93,6 +94,25 @@
     // a helper dozing off: a slow falling snore
     snore: function () { if (!ctx) return; var t = now(); tone(sfx, t, 140, 0.5, 'sawtooth', 0.025, 0.15, 95); noise(sfx, t, 0.45, 'lowpass', 500, 1, 0.04, 0.15); },
     full: function () { if (!ctx) return; var t = now(); tone(sfx, t, 392, 0.09, 'square', 0.05); tone(sfx, t + 0.1, 330, 0.12, 'square', 0.05); },
+    // cash running into a pad: a soft tick that climbs as the pad fills (k: 0..1)
+    tick: function (k) { if (!ctx) return; var t = now(), f = 520 * Math.pow(2, Math.max(0, Math.min(1, k || 0))); tone(sfx, t, f, 0.05, 'triangle', 0.07, 0.002, f * 1.2); },
+    // a sale rung up at the counter: a bright little "ka-ching"; a distance makes it quieter
+    till: function (far) { if (!ctx) return; var t = now(), v = 1 / (1 + (far || 0) * 0.2); noise(sfx, t, 0.03, 'highpass', 4000, 1, 0.1 * v); tone(sfx, t + 0.03, 1568, 0.1, 'triangle', 0.1 * v); tone(sfx, t + 0.1, 2093, 0.3, 'triangle', 0.11 * v); tone(sfx, t + 0.1, 3136, 0.25, 'sine', 0.04 * v); },
+    // something big opened (a new area, a new wood): a rising run that lands on a wide chord
+    fanfare: function () {
+      if (!ctx) return; var t = now();
+      [392, 523, 659, 784].forEach(function (f, i) { tone(sfx, t + i * 0.09, f, 0.22, 'triangle', 0.15); });
+      [523, 659, 784, 1046, 1318].forEach(function (f) { tone(sfx, t + 0.4, f, 0.9, 'triangle', 0.1); tone(sfx, t + 0.4, f * 2, 0.6, 'sine', 0.025); });
+      noise(sfx, t + 0.4, 0.8, 'highpass', 5000, 0.5, 0.07, 0.01); tone(sfx, t + 0.4, 131, 0.7, 'sine', 0.3, 0.01, 98);
+    },
+    // a new camp (Legacy): a long shimmer climbing two octaves, then a warm chord
+    legacy: function () {
+      if (!ctx) return; var t = now();
+      for (var i = 0; i < 12; i++) tone(sfx, t + i * 0.06, 392 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][i] / 12), 0.5, 'sine', 0.09);
+      [392, 494, 587, 784, 988].forEach(function (f) { tone(sfx, t + 0.85, f, 1.6, 'triangle', 0.09); });
+      var f = noise(sfx, t, 0.9, 'bandpass', 800, 1.2, 0.1, 0.3); f.frequency.exponentialRampToValueAtTime(6000, t + 0.85);
+      tone(sfx, t + 0.85, 98, 1.2, 'sine', 0.3, 0.02, 65);
+    },
     suspend: function (off) { if (!ctx) return; if (off) ctx.suspend(); else ctx.resume(); }
   };
 

@@ -63,9 +63,9 @@
   W.snap();
 
   // ---------------------------------------------------------------- input
-  var keys = {}, stick = null, mouse = null, started = false, everMoved = false;
+  var keys = {}, stick = null, mouse = null, started = false, everMoved = false, legacyBusy = false;
   var KEYMAP = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
-  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || !$('crew').hidden || shopIsOpen() || adOpen(); }
+  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || !$('crew').hidden || legacyBusy || shopIsOpen() || adOpen(); }
   function shopIsOpen() { return !!(window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()); }
   function adOpen() { return !!(window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()); }
   addEventListener('keydown', function (e) {
@@ -75,7 +75,7 @@
     var k = KEYMAP[e.code];
     if (k) { keys[k] = true; e.preventDefault(); }
     if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) $('legacy').hidden = true; else if (!$('crew').hidden) closeCrew(); }
-    if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden) { if ($('crew').hidden) openCrew(); else closeCrew(); }
+    if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden && !legacyBusy) { if ($('crew').hidden) openCrew(); else closeCrew(); }
     if ((e.code === 'Enter' || e.code === 'Space') && !$('title').hidden) { e.preventDefault(); startGame(); }
     A.init();
   });
@@ -145,6 +145,13 @@
     setTimeout(function () { el.classList.add('out'); }, big ? 2600 : 2000);
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, big ? 3100 : 2500);
   }
+  // the big moments (a new area, a new wood, a new camp) get a banner across the screen: a title and one line under it
+  var bannerT = 0;
+  function banner(title, sub, cls) {
+    var b = $('banner'); $('bnT').textContent = title; $('bnS').textContent = sub || ''; $('bnS').hidden = !sub;
+    b.className = 'show ' + (cls || ''); b.hidden = false; void b.offsetWidth; b.classList.add('in');
+    clearTimeout(bannerT); bannerT = setTimeout(function () { b.classList.remove('in'); bannerT = setTimeout(function () { b.hidden = true; }, 450); }, 3200);
+  }
   function float(text, x, y, z, cls) {
     var p = W.toScreen(x, y, z); if (!p.on) return;
     var el = document.createElement('div'); el.className = 'float ' + (cls || ''); el.textContent = text;
@@ -169,6 +176,9 @@
     })(i);
   }
   function padName(p) { return t(p.name); }
+  // a percentage for people: whole numbers, and short once it is huge (1250 -> 1.25K)
+  function pct(x) { var v = Math.round(x * 100); return v >= 10000 ? T.fmt(v) : String(v); }
+  function mult(x) { return x >= 100 ? T.fmt(Math.round(x)) : String(Math.round(x * 10) / 10); }
   function padTitle(p) {
     var lv = core.padLv(p.id), max = core.padMax(p.id);
     if (max > 1 && !/^(jack|carry|fork|boss)$/.test(p.kind)) return padName(p) + ' ' + t('Lv {n}', { n: lv + 1 });
@@ -199,12 +209,16 @@
       ico = TUT[s.tut].ico; txt = t(TUT[s.tut].txt);
       if (s.tut === 5) { var np = core.nextPad(false); if (np) { sub = padName(np) + ' · ' + money(core.padLeft(np.id)); bar = Math.min(1, s.cash / Math.max(1, core.padLeft(np.id))); } }
     } else {
-      var p = core.nextPad(false);
-      if (p) {
+      var p = core.nextPad(false), lb = core.legacyBoost();
+      // the next big thing is minutes away? Then a new camp, once it would at least double your sales; else the
+      // cheapest pad there is, so there is always something close to aim for
+      var far = p && core.padLeft(p.id) - s.cash > Math.max(80, core.income() * 240);
+      if (far && lb < 1) { var cp = core.cheapPad(); if (cp && core.padLeft(cp.id) < core.padLeft(p.id)) { p = cp; far = false; } }
+      if (p && !(far && lb >= 1)) {
         var left = core.padLeft(p.id);
         ico = '⭐'; txt = t('Next: {n}', { n: padName(p) }); bar = Math.min(1, s.cash / Math.max(1, left));
         sub = s.cash >= left ? t('Ready! Stand on its pad') : t('{m} to go', { m: money(left - s.cash) });
-      } else if (core.legacyGain() >= 1) { ico = '💜'; txt = t('Plant a Legacy forest'); sub = t('Visit the Legacy stone'); }
+      } else if (lb > 0) { ico = '💜'; txt = t('Start a new camp'); sub = t('+{p}% sales, for good', { p: pct(lb) }); }
       else { ico = '🌳'; txt = t('Keep the camp growing'); sub = t('Legacy at {m} earned this run', { m: money(D.LEGACY.unit) }); bar = Math.min(1, s.run / D.LEGACY.unit); }
     }
     var key = [ico, txt, sub, bar >= 0 ? Math.round(bar * 100) : -1, lang()].join('|');
@@ -330,7 +344,8 @@
     if (s.counter > 0 && !core.autoBank()) label('z-cash', 'zlab collect', esc(t('Collect!')), D.MARKET.cash[0], 0.6, D.MARKET.cash[1] - 1.4, 1.5);
     else zoneLabel('z-cash', t('Cash'), D.MARKET.cash[0], 0.1, D.MARKET.cash[1] - 1.6);
     var lg = core.legacyGain();
-    if (lg >= 1) label('z-legacy', 'zlab', esc(t('Legacy: +{n}', { n: lg })), D.LEGACY.zone[0], 0.1, D.LEGACY.zone[1] + 1.55);
+    if (!W.legacyOn()) hideLabel('z-legacy');
+    else if (lg >= 1) label('z-legacy', 'zlab', esc(t('Legacy: +{n}', { n: lg })), D.LEGACY.zone[0], 0.1, D.LEGACY.zone[1] + 1.55);
     else zoneLabel('z-legacy', t('Legacy'), D.LEGACY.zone[0], 0.1, D.LEGACY.zone[1] + 1.55);
     // the bouncing arrow over where to go next
     if (gl && !gl.here && gl.kind !== 'wait' && gl.kind !== 'pad') {
@@ -375,6 +390,7 @@
     if (sn !== slackN) { slackN = sn; $('crewN').textContent = sn ? String(sn) : ''; $('crewN').hidden = !sn; $('bCrew').classList.toggle('alert', sn > 0); }
     $('bCrew').hidden = !H.length;
     if (!$('crew').hidden) renderCrew();
+    if (!$('legacy').hidden) renderLegacy();
   }
 
   // ---------------------------------------------------------------- the Crew panel
@@ -430,8 +446,19 @@
     }
     var sl = core.slackers().length;
     key.push(sl, crewLv());
+    // what is selling: each wood's part of the last minute's sales, newest wood first
+    var ws = core.woodShare();
+    ws.forEach(function (w) { key.push(w.sp, Math.round(w.share * 20)); });
     var k = key.join('|');
     if (k === crewKey) return; crewKey = k;
+    var wb = '', wl = '';
+    ws.forEach(function (w) {
+      var sp = D.SPECIES[w.sp], pc = Math.round(w.share * 100);
+      wb += '<i style="width:' + (w.share * 100).toFixed(1) + '%;background:' + sp.plank + '"></i>';
+      if (pc >= 1) wl += '<span><i style="background:' + sp.plank + '"></i>' + esc(t(sp.name)) + ' ' + pc + '%</span>';
+    });
+    $('woodBox').hidden = !ws.length;
+    if (ws.length) { $('woodBar').innerHTML = wb; $('woodKey').innerHTML = wl; }
     $('crewTip').textContent = sl ? t('{n} slacking! Walk next to them to wake them up.', { n: sl }) : t('Everyone is working. Hire more helpers on the yellow pads, or here.');
     $('crewTip').classList.toggle('alert', sl > 0);
     $('crewBody').innerHTML = parts.join('') || '<p class="note">' + esc(t('No helpers yet. Hire your first lumberjack on a yellow pad.')) + '</p>';
@@ -502,10 +529,23 @@
   document.addEventListener('tycoon:shopstate', function () { shopKey = ''; crewKey = ''; });
 
   // ---------------------------------------------------------------- the top-left: cash, income, boosts
-  var cashKey = '', boostKey = '';
-  function updateCash() {
-    var s = S(), c = money(s.cash);
+  // (the number rolls to its new value instead of jumping, quicker the further it has to go)
+  var cashKey = '', boostKey = '', cashShown = S().cash, chipKey = '';
+  function updateCash(dt) {
+    var s = S(), gap = s.cash - cashShown;
+    if (Math.abs(gap) < Math.max(0.5, Math.abs(s.cash) * 0.002)) cashShown = s.cash; else cashShown += gap * Math.min(1, (dt || 0.016) * 9);
+    var c = money(cashShown);
     if (c !== cashKey) { cashKey = c; $('cash').textContent = c; }
+    // the Legacy button under your cash: how far the first one is, then what a new camp would add, pulsing once that
+    // is at least double; with nothing to gain yet it opens the upgrades
+    var lg = core.legacyGain(), lb = core.legacyBoost(), on = W.legacyOn(), ck = [on, lg, Math.round(lb * 20), s.legacy, Math.floor(s.run / D.LEGACY.unit * 100), lang()].join('|');
+    if (ck !== chipKey) {
+      chipKey = ck; var ch = $('lgChip'); ch.hidden = !on;
+      if (on) {
+        ch.classList.toggle('ready', lb >= 1); ch.classList.toggle('some', lg >= 1);
+        $('lgChipT').textContent = lg >= 1 ? t('New camp: +{p}%', { p: pct(lb) }) : s.legacy > 0 ? t('Legacy {n}', { n: T.fmt(s.legacy) }) : t('Legacy {p}%', { p: Math.min(99, Math.floor(s.run / D.LEGACY.unit * 100)) });
+      }
+    }
     var inc = t('{m}/s', { m: money(core.income()) });
     if ($('inc').textContent !== inc) $('inc').textContent = inc;
     var bk = [], b; for (b in s.boosts) bk.push(b + ':' + Math.ceil(s.boosts[b].t));
@@ -533,16 +573,20 @@
         break;
       case 'unlock':
         p = core.PAD[e.pad];
-        if (p.kind === 'area') toast(esc(t('{a} is open!', { a: t(core.AREA[p.area].name) })), true);
+        if (p.kind === 'area') {
+          // which wood grows there, and how much more it is worth than your best so far
+          var aw = null; D.TREES.forEach(function (tr0) { if (tr0.a === p.area && !tr0.req && !aw) aw = tr0.sp; });
+          banner(t('{a} is open!', { a: t(core.AREA[p.area].name) }), aw ? woodLine(aw) : '');
+        }
         else if (p.kind === 'jack') toast(esc(t('A lumberjack joined your camp!')), true);
         else if (p.kind === 'carry') toast(esc(t('A carrier joined your camp!')), true);
         else if (p.kind === 'cashier') toast(esc(t('A cashier joined your camp!')), true);
         else if (p.kind === 'op') toast(esc(t(p.st === 'saw' ? 'A sawyer joined your camp: the sawmill runs faster!' : 'A carpenter joined your camp: the workshop runs faster!')), true);
         else if (p.kind === 'fork') toast(esc(t('A forklift driver joined your camp!')), true);
         else if (p.kind === 'boss') toast(esc(t('A foreman joined your camp: no more slacking!')), true);
-        else if (p.kind === 'wood') toast(esc(t('New wood: {w}! It sells for more', { w: t(D.SPECIES[p.id].name) })), true);
+        else if (p.kind === 'wood') banner(t('New wood: {w}!', { w: t(D.SPECIES[p.id].name) }), woodLine(p.id));
         else if (p.kind === 'coffee' && e.lv === 1) toast(esc(t('Coffee stand open: helpers take proper breaks now')), true);
-        else if ((p.max || 1) > 1) float(t('Level {l}!', { l: e.lv }), p.x, 1.4, p.z, 'wake');
+        else if ((p.max || 1) > 1) { float(t('Level {l}!', { l: e.lv }), p.x, 1.4, p.z, 'wake'); if (e.lv >= core.padMax(p.id)) toast(esc(t('{n}: all the way up!', { n: padName(p) })), true); }
         else toast(esc(t('{n}: done!', { n: padName(p) })), true);
         buzz(40); save();
         break;
@@ -564,10 +608,20 @@
         else if (Math.hypot(wh.x - S().p.x, wh.z - S().p.z) < 12) A.wake();
         break;
       case 'grant': if (e.cash > 0) { coinShower(e.cash); float('+' + money(e.cash), W.headPos().x, W.headPos().y + 0.6, W.headPos().z, 'money big'); } break;
-      case 'legacy': toast(esc(t('A new camp, with +{n} Legacy!', { n: e.gain })), true); break;
+      case 'legacy': cashShown = S().cash; chipKey = ''; break;
+      case 'served':
+        // a sale you made yourself: what it paid, over the customer
+        if (e.by === -1 && e.v > 0) float('+' + money(e.v), e.x, 2.3, e.z, 'money small');
+        break;
+      case 'lup': A.milestone(); buzz(30); save(); break;
     }
   }
-  // (sales show no prices: the bills pile up on the counter and you collect them; the amount pops up then)
+  // "Oak sells for 5x Pine": a new wood next to the best one you had
+  function woodLine(sp) {
+    var i = D.WOODS.indexOf(sp), prev = D.WOODS[i - 1]; if (!prev) return '';
+    return t('{w} sells for {x}x {o}', { w: t(D.SPECIES[sp].name), x: Math.round(D.SPECIES[sp].v / D.SPECIES[prev].v), o: t(D.SPECIES[prev].name).toLowerCase() });
+  }
+  // (your own sales pop their price over the customer; the cashier's just pile up as bills until they are banked)
   function flushSells(dt) { sellT -= dt; sellAcc = 0; }
 
   // ---------------------------------------------------------------- the loop
@@ -588,10 +642,10 @@
     W.goal = core.goal();
     W.update(real, clock);
     W.render();
-    updateCash(); updateGoal(); updateLabels(); updateShopBits(); placeBuy(); placeHint();
-    // the Legacy stone opens its card when you step on it
-    var st = D.LEGACY.zone, near = Math.hypot(S().p.x - st[0], S().p.z - st[1]) < 1.45;
-    if (near && !legacyNear && $('title').hidden) openLegacy();
+    updateCash(real); updateGoal(); updateLabels(); updateShopBits(); placeBuy(); placeHint();
+    // the star spot by the Legacy tree opens its card when you step on it (so does the button under your cash)
+    var st = D.LEGACY.zone, near = W.legacyOn() && Math.hypot(S().p.x - st[0], S().p.z - st[1]) < 1.45;
+    if (near && !legacyNear && $('title').hidden && !legacyBusy) openLegacy();
     legacyNear = near;
     saveT += real; if (saveT > 5) { saveT = 0; save(); }
     if (DEV) devTick();
@@ -627,19 +681,59 @@
     });
   });
   $('wOk').addEventListener('click', function () { $('welcome').hidden = true; $('wAd').hidden = true; if (offlineResult) coinShower(offlineResult.paid); offlineResult = null; welcomeR = null; A.tada(); });
-  function openLegacy() {
-    var g = core.legacyGain(), s = S();
-    if (g < 1) { toast(esc(t('Earn {m} in one camp to plant a Legacy forest', { m: money(D.LEGACY.unit) }))); return; }
-    $('lgBody').innerHTML = '<p>' + esc(t('Start a fresh camp with the forest you have grown inside you: every sale pays more, for good.')) + '</p>' +
-      '<div class="bigm">+' + g + ' ' + esc(t('Legacy')) + '</div>' +
-      '<p>' + esc(t('Income +{a}% now, +{b}% after.', { a: Math.round(s.legacy * D.LEGACY.per * 100), b: Math.round((s.legacy + g) * D.LEGACY.per * 100) })) + '</p>' +
-      '<p class="note">' + esc(t('Your cash, pads and helpers start over. Legacy, passes and boosts stay.')) + '</p>';
-    $('legacy').hidden = false;
+  // THE LEGACY CARD: the offer of a new camp on top (or how far the first one is), the upgrades seeds buy under it.
+  // It opens from the button under your cash, or by stepping on the star spot next to the Legacy tree.
+  var lgKey = '';
+  function lupDesc(u) { var lv = core.lup(u.id); return u.id === 'start' ? t(u.desc, { v: money(u.cash[Math.min(u.max - 1, lv)]) }) : t(u.desc); }
+  function renderLegacy() {
+    var g = core.legacyGain(), s = S(), lb = core.legacyBoost(), key = [g, s.legacy, s.seeds, lang(), T.sci, Math.floor(s.run / D.LEGACY.unit * 50), Math.floor(s.runT / 60)], h = '';
+    D.LUP.forEach(function (u) { key.push(core.lup(u.id)); });
+    if (key.join('|') === lgKey) return; lgKey = key.join('|');
+    var now = core.legacyMult(), then = 1 + D.LEGACY.per * (s.legacy + g);
+    if (g >= 1) {
+      h += '<p>' + esc(t('Start a fresh camp and keep what this one taught you: every sale pays more, for good.')) + '</p>' +
+        '<div class="bigm">+' + esc(T.fmt(g)) + ' ' + esc(t('Legacy')) + '</div>' +
+        '<div class="lgCmp"><span>' + esc(t('Sales now')) + '<b>×' + esc(mult(now)) + '</b></span><i>➜</i><span class="to">' + esc(t('In a new camp')) + '<b>×' + esc(mult(then)) + '</b></span></div>' +
+        '<p class="note">' + esc(t('You also get {n} seeds for the upgrades below.', { n: T.fmt(g) })) + ' ' + esc(t('Your cash, pads and helpers start over. Legacy, seeds, upgrades, passes and boosts stay.')) + '</p>' +
+        (lb < 0.5 ? '<p class="note">' + esc(t('Tip: the longer this camp runs, the more Legacy it gives.')) + '</p>' : '');
+    } else {
+      h += '<p>' + esc(t('Earn {m} in one camp and you can start a new one with Legacy: every sale pays more, for good.', { m: money(D.LEGACY.unit) })) + '</p>' +
+        '<div class="lgBar"><i style="width:' + Math.min(100, s.run / D.LEGACY.unit * 100).toFixed(1) + '%"></i></div>' +
+        '<p class="note">' + esc(t('{a} of {b} earned in this camp', { a: money(s.run), b: money(D.LEGACY.unit) })) + '</p>';
+    }
+    if (s.prestiges > 0) h += '<p class="note">' + esc(t('Camp {n}. This camp: {a}. The one before: {b}.', { n: s.prestiges + 1, a: T.time(s.runT), b: T.time(s.lastT) })) + '</p>';
+    $('lgBody').innerHTML = h;
+    $('lgGoRow').hidden = g < 1;
+    var u = '<div class="lgHead"><b>' + esc(t('Legacy upgrades')) + '</b><span class="seeds">🌱 ' + esc(T.fmt(s.seeds)) + '</span></div>';
+    D.LUP.forEach(function (up) {
+      var lv = core.lup(up.id), c = core.lupCost(up.id), max = lv >= up.max, can = !max && s.seeds >= c;
+      u += '<div class="lgUp"><div class="lgUpT"><b>' + esc(t(up.name)) + '</b><small>' + esc(t('Lv {n}', { n: lv })) + '/' + up.max + '</small><span>' + esc(lupDesc(up)) + '</span></div>' +
+        (max ? '<span class="cMax">' + esc(t('MAX')) + '</span>' : '<button class="btn cBuy' + (can ? ' can' : '') + '" type="button" data-lup="' + up.id + '"' + (can ? '' : ' disabled') + ' data-no-ad-refresh>🌱 ' + esc(T.fmt(c)) + '</button>') + '</div>';
+    });
+    u += '<p class="note">' + esc(t('Every Legacy point you earn is also a seed. Spending seeds never lowers your Legacy.')) + '</p>';
+    $('lgUps').innerHTML = u;
   }
+  function openLegacy() { A.init(); A.ui(); lgKey = ''; renderLegacy(); $('legacy').hidden = false; keys = {}; }
   $('lgClose').addEventListener('click', function () { $('legacy').hidden = true; });
+  $('lgChip').addEventListener('click', openLegacy);
+  $('lgUps').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lup]'); if (!b || b.disabled) return;
+    if (core.buyLup(b.dataset.lup)) { lgKey = ''; renderLegacy(); chipKey = ''; }
+  });
+  // A NEW CAMP: the screen blooms white and violet with the points you earned, the old camp is swapped for the new
+  // one behind it, then it clears on the fresh meadow with a party; if you can afford an upgrade, the card comes back.
   $('lgGo').addEventListener('click', function () {
-    if (core.doLegacy()) { W.resetPeople(); W.snap(); save(); }
-    $('legacy').hidden = true;
+    var g = core.legacyGain(); if (g < 1 || legacyBusy) return;
+    $('legacy').hidden = true; legacyBusy = true; keys = {}; stick = null; mouse = null; $('joy').hidden = true;
+    var fx = $('lgFx'); $('lgFxN').textContent = '+' + T.fmt(g); $('lgFxL').textContent = t('Legacy'); fx.hidden = false; fx.classList.remove('go'); void fx.offsetWidth; fx.classList.add('go');
+    A.legacy(); buzz(80);
+    setTimeout(function () { if (core.doLegacy()) { W.resetPeople(); W.snap(); cashShown = S().cash; goalKey = ''; chipKey = ''; save(); } }, 700);
+    setTimeout(function () {
+      fx.hidden = true; fx.classList.remove('go'); legacyBusy = false;
+      banner(t('A new camp!'), t('Everything sells for {x}x now', { x: mult(core.legacyMult() * (1 + core.LUP.fortune.per * core.lup('fortune'))) }), 'violet');
+      var can = D.LUP.some(function (u) { return core.lupCost(u.id) <= S().seeds; });
+      if (can) setTimeout(function () { if (!overlayOpen()) openLegacy(); }, 1500);
+    }, 2300);
   });
 
   // ---------------------------------------------------------------- settings
@@ -665,15 +759,15 @@
   $('sImpGo').addEventListener('click', function () {
     var o = store.importText($('sText').value);
     if (!o) { $('sImpMsg').textContent = t('That save text could not be read.'); return; }
-    core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; W.resetPeople(); W.snap(); applyQuality(); syncSettings(); save(); closeSettings(); toast(esc(t('Save loaded')));
+    core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; W.resetPeople(); W.snap(); applyQuality(); syncSettings(); save(); closeSettings(); toast(esc(t('Save loaded')));
   });
   var resetArmed = false;
   $('sReset').addEventListener('click', function () {
     if (!resetArmed) { resetArmed = true; $('sResetMsg').textContent = t('This deletes your whole camp, Legacy too. Click again to confirm.'); setTimeout(function () { resetArmed = false; $('sResetMsg').textContent = ''; }, 6000); return; }
-    resetArmed = false; var set = S().set; store.wipe(); core.reset(false); S().set = set; W.resetPeople(); W.snap(); save(); closeSettings(); toast(esc(t('A fresh start')));
+    resetArmed = false; var set = S().set; store.wipe(); core.reset(false); S().set = set; cashShown = 0; W.resetPeople(); W.snap(); save(); closeSettings(); toast(esc(t('A fresh start')));
   });
   $('sFull').addEventListener('click', function () { var el = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(function () {}); });
-  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; syncSettings(); });
+  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; lgKey = ''; chipKey = ''; syncSettings(); });
 
   // ---------------------------------------------------------------- saving and coming back
   document.addEventListener('visibilitychange', function () {
@@ -702,12 +796,24 @@
     for (var i = 0; i < 900; i++) core.step(0.1, null);
     core.ev.length = 0; W.resetPeople(); W.snap();
   }
+  function farGame() {
+    // everything open, for testing the far areas and the pictures
+    lateGame(); var s = S();
+    ['redwoods', 'golden', 'frost', 'ember', 'star'].forEach(function (id) { s.pads[id] = { lv: 1, paid: 0 }; });
+    ['jack4', 'jack5', 'jack6'].forEach(function (id) { s.pads[id] = { lv: 2, paid: 0 }; });
+    s.pads.carry.lv = 4; s.pads.price.lv = 14; s.pads.saw.lv = 14; s.pads.shopspd.lv = 12; s.pads.bags.lv = 8; s.pads.crew.lv = 8; s.pads.axe.lv = 12; s.pads.pack.lv = 12; s.pads.ads = { lv: 5, paid: 0 }; s.pads.till = { lv: 8, paid: 0 };
+    s.trees.forEach(function (tr, i) { tr.st = 0; tr.hp = D.SPECIES[D.TREES[i].sp].hp; });
+    s.cash += 5e8; s.run += 2e9; s.life += 2e9;
+    core.load(core.save());
+    for (var i = 0; i < 1500; i++) core.step(0.1, null);
+    core.ev.length = 0; cashShown = S().cash; W.resetPeople(); W.snap();
+  }
   if (DEV) {
     devEl.hidden = false;
     var perks = {};
     var btns = [
       ['+$1K', function () { core.dev(1e3); }], ['+$1M', function () { core.dev(1e6); }], ['+$1B', function () { core.dev(1e9); }],
-      ['Skip 1h', function () { var r = core.skipTime(3600); showWelcome(r); }], ['Late game', lateGame],
+      ['Skip 1h', function () { var r = core.skipTime(3600); showWelcome(r); }], ['Late game', lateGame], ['Far game', farGame],
       ['Slack', function () { for (var i = 0; i < core.H.length; i++) if (core.slackNow(i)) break; }], ['Boost ×2 60s', function () { core.addBoost('dev', 2, 60); }], ['Zoom', function () { zoomK = zoomK === 1 ? 0.3 : 1; W.setZoom(zoomK); }]
     ];
     ['x2', 'auto', 'speed', 'storage', 'offline', 'tool', 'mega', 'crew1', 'crew2', 'crew3'].forEach(function (k) { btns.push(['perk ' + k, function (b) { perks[k] = !perks[k]; window.Heartwood.setPerks(perks); b.classList.toggle('on', perks[k]); }]); });
@@ -721,7 +827,7 @@
     addBoost: core.addBoost, cashFor: core.cashFor, grant: core.grant, redeem: core.redeem,
     skipTime: function (s) { var r = core.skipTime(s); save(); return r; },
     input: inp, start: startGame,
-    dev: DEV ? { lateGame: lateGame, showWelcome: showWelcome, slackNow: core.slackNow, step: function (n) { for (var i = 0; i < n; i++) core.step(0.1, null); } } : null
+    dev: DEV ? { info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; }, lateGame: lateGame, farGame: farGame, openLegacy: openLegacy, banner: banner, showWelcome: showWelcome, slackNow: core.slackNow, step: function (n) { for (var i = 0; i < n; i++) core.step(0.1, null); } } : null
   };
   syncSettings();
   A.setSfx(S().set.sfx); A.setMusic(S().set.mus);
