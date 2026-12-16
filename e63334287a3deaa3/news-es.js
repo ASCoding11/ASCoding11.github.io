@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: Millbrook points you to the net holding the last leaves": "Leaf Sweep: Millbrook te indica la red que guarda las últimas hojas",
+    "Leaf Sweep": "Leaf Sweep",
+    "When a garden's last leaves have floated into a net, the garden panel now names that net and says to empty it, instead of saying they are in your sack.": "Cuando las últimas hojas de un jardín han flotado hasta una red, el panel del jardín ahora nombra esa red y te pide vaciarla, en vez de decir que están en tu saco.",
     "Boostball: no Elo lost when you join a losing match": "Boostball: no pierdes Elo si entras a un partido que ya iba perdido",
     "Boostball": "Boostball",
     "Dropped into a match with your team already behind? Lose it and your Elo stays put.": "¿Entraste a un partido con tu equipo ya abajo? Si lo pierdes, tu Elo queda igual.",

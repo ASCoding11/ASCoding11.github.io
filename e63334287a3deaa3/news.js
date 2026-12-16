@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.105.2', title: 'Leaf Sweep: Millbrook points you to the net holding the last leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'When a garden\'s last leaves have floated into a net, the garden panel now names that net and says to empty it, instead of saying they are in your sack.']},
     {date: '2026-12-16', version: '2.105.1', title: 'Boostball: no Elo lost when you join a losing match', kind: 'fix',
      tags: ['Boostball'], items: [
       'Dropped into a match with your team already behind? Lose it and your Elo stays put.',
