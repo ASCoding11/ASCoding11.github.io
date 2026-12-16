@@ -2644,13 +2644,15 @@ function endMatch(){
   if((mode==='online'||mode==='practice')&&me&&win===mine&&window.BackRoomStats)BackRoomStats.add('wins',1);
   // ranked rating (../elo.js): online matches only; opp is everyone on the other team
   if(mode==='online')ffClear();   // finished normally: no forfeit owed (see "leaving a match early")
-  if(mode==='online'&&me&&window.BackRoomElo){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
+  const spared=mode==='online'&&win!==mine&&joinedDown();   // you came in with your team already losing: this loss isn't rated
+  if(mode==='online'&&me&&window.BackRoomElo&&!spared){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
   $('endTitle').textContent=mode==='online'||mode==='practice'?(win===mine?'Victory!':'Defeat'):T('{t} wins',{t:TN(win)});
   $('endTitle').style.color=TEAM[win].lite;
   $('endSub').textContent=TN(0)+' '+R.sb+' – '+R.so+' '+TN(1)+(R.rem<=0&&R.g>0&&!R.bz?' · '+T('won in overtime'):'');
   renderTeams($('endTeams'),true);
   $('again').hidden=false;$('again').disabled=false;
-  $('endMsg').textContent=mode==='online'&&Net.isPublic?'The next match starts in a few seconds.':'';
+  let rated=false;try{rated=spared&&!!window.BackRoomElo&&BackRoomElo.ranked()&&cars.some(c=>c.team!==mine&&!c.isBot&&c.active!==false)}catch(e){}
+  $('endMsg').textContent=[rated?T('You joined while your team was losing, so this loss costs you no Elo.'):'',mode==='online'&&Net.isPublic?T('The next match starts in a few seconds.'):''].filter(Boolean).join(' ');
   $('end').hidden=false;sfx('whistle');showAd('adEnd');
 }
 
@@ -3358,6 +3360,7 @@ function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=
 const NET_BLOCKED='Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play Practice.';
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 const remoteSeen=new Map(); // uid -> {j,seen}
+let lateDown=null;       // { key, team }: the match you walked into with your team already losing (see "joining a match you're already losing")
 const Net={
   ready:false,uid:null,db:null,roomTc:-1,offset:0,room:null,refs:null,isPublic:false,j:0,joinT:0,seen:new Set(),pubT:0,hostT:0,host:null,overT:0,
   now(){return Date.now()+this.offset},
@@ -3421,6 +3424,7 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.host=null;remoteSeen.clear();
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),round:roundRef,me:roomRef.child('players/'+this.uid)};
     me.team=cnt.t[0]<=cnt.t[1]?0:1;if(cnt.t[me.team]>=size)me.team=1-me.team;
+    {const c=live?sanitizeRound(cur):null;lateDown=c&&(me.team===0?c.sb<c.so:c.so<c.sb)?{key:room+':'+c.id,team:me.team}:null}   // put on the losing side of a match under way: a loss there isn't rated
     me.id=this.uid;online=true;this.j=Math.round(this.now());
     try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
     catch(e){online=false;this.refs=null;me.id='me';throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/bb-… the same way they allow Rumble Karts rooms.')}
@@ -3487,7 +3491,7 @@ const Net={
   },
   leave(){
     if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.round.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
-    this.refs=null;this.room=null;online=false;remoteSeen.clear();this.roomTc=-1;
+    this.refs=null;this.room=null;online=false;remoteSeen.clear();this.roomTc=-1;lateDown=null;
     for(const c of cars.slice())if(c.remote)removeCar(c);
     if(me)me.id='me';
   }
@@ -3594,6 +3598,12 @@ function onRemoteLeft(uid){
 // Boostball opens (within 7 days). It uses the match's own id, so a match can't be rated twice.
 // Their side: when an opponent's node goes (onRemoteLeft) while their team is losing or tied, the win against them is
 // reported once they haven't come back for FF_BACK (a Wi-Fi blip that reconnects doesn't count).
+// Joining a match you're already losing: if the match was under way with your team behind at the moment you joined
+// (the round joinRoom read, lateDown), losing it costs no Elo: endMatch doesn't report the loss (the end screen says
+// so) and leaving it isn't a forfeit. A win from there is rated as usual. It holds for that match only, and only while
+// you stay on the team you were put on (switch to the side that was ahead and lose, and it counts). The other team's
+// pages are unchanged: they still rate their win against everyone on your team.
+function joinedDown(){return !!lateDown&&!!R&&!!me&&online&&lateDown.team===me.team&&lateDown.key===Net.room+':'+R.id}
 const FF_IN=30000,FF_BACK=20000,FF_KEY='boostball-forfeit';
 function matchLive(now){return mode==='online'&&online&&!!R&&!!me&&state==='playing'&&!endShown&&!((R.g|0)===0&&now<R.ko)&&phaseOf(now)!=='over'}
 function behindOrTied(t){return (t===0?R.sb:R.so)<=(t===0?R.so:R.sb)}
@@ -3603,7 +3613,7 @@ function ffKeep(force){
   const t=performance.now();if(!force&&t-ffT<1000)return;ffT=t;
   try{
     const now=nowMs();
-    if(!matchLive(now)||Net.now()-Net.j<FF_IN||!behindOrTied(me.team)){if(mode==='online')ffClear();return}
+    if(!matchLive(now)||Net.now()-Net.j<FF_IN||!behindOrTied(me.team)||joinedDown()){if(mode==='online')ffClear();return}
     const opp=cars.filter(c=>c!==me&&c.team!==me.team&&c.active!==false).map(c=>c.isBot?{bot:1,s:0}:{u:c.id,s:0});
     if(!opp.some(o=>o.u)){ffClear();return}   // bots only: not rated anyway
     localStorage.setItem(FF_KEY,JSON.stringify({id:Net.room+':'+R.id,uid:Net.uid,opp,at:Date.now()}));
