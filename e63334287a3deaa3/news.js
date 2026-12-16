@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.102.1', title: 'Boostball: Doomfire turns green', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The Captains\' Doomfire goal explosion is now emerald green, and an iron-masked sorcerer king rises in the smoke with energy crackling between his hands.']},
     {date: '2026-12-15', version: '2.102', title: 'Rimshot: six superheroes and three new courts', kind: 'feature',
      cover: 'Superheroes hit the court', tags: ['Rimshot'], items: [
       'Six new superheroes join the nine ballers, each with a power you fire off with a full Heat meter.',

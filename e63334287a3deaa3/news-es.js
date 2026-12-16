@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: Doomfire turns green": "Boostball: Doomfire se vuelve verde",
+    "Boostball": "Boostball",
+    "The Captains' Doomfire goal explosion is now emerald green, and an iron-masked sorcerer king rises in the smoke with energy crackling between his hands.": "La explosión de gol Doomfire de los Capitanes ahora es verde esmeralda, y un rey hechicero con máscara de hierro se alza entre el humo con energía chisporroteando entre sus manos.",
     "Rimshot: six superheroes and three new courts": "Rimshot: seis superhéroes y tres canchas nuevas",
     "Superheroes hit the court": "Superhéroes en la cancha",
     "Rimshot": "Rimshot",
