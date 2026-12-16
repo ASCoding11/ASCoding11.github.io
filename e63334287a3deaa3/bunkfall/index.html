@@ -626,8 +626,10 @@ function paintTiles(PAL, TEAMS) {
   function tile(i, fn) { const g = []; for (let y = 0; y < PX; y++) { g.push([]); for (let xx = 0; xx < PX; xx++) g[y].push(null); } fn(g); const X = (i % ACOLS) * CELL, Y = Math.floor(i / ACOLS) * CELL; for (let y = -PAD; y < PX + PAD; y++) for (let xx = -PAD; xx < PX + PAD; xx++) { x.fillStyle = g[W(y)][W(xx)]; x.fillRect(X + PAD + xx, Y + PAD + y, 1, 1); } }
   // bevelled cells: each cell lit on its top-left rim and shaded on its bottom-right; cracks between cells
   function cellTile(g, s, rp, o) {
-    o = o || {}; const id = []; for (let y = 0; y < PX; y++) { id.push([]); for (let xx = 0; xx < PX; xx++) id[y].push(owner(s, xx, y, o.sx, o.sy)); }
-    const shadeOf = s.map(() => R());
+    o = o || {}; const id = [];
+    if (typeof s[0] === 'string') for (let y = 0; y < PX; y++) id.push([...s[y]].map(ch => ch.charCodeAt(0) - 65));   // hand-laid map
+    else for (let y = 0; y < PX; y++) { id.push([]); for (let xx = 0; xx < PX; xx++) id[y].push(owner(s, xx, y, o.sx, o.sy)); }
+    const shadeOf = []; for (let i = 0; i < 32; i++) shadeOf.push(R()); const corners = [];
     for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) {
       const k = id[y][xx], up = id[W(y - 1)][xx], lf = id[y][W(xx - 1)], dn = id[W(y + 1)][xx], rt = id[y][W(xx + 1)];
       let v = shadeOf[k] < (o.dimShare || 0.3) ? 1.5 : 2;
@@ -635,8 +637,9 @@ function paintTiles(PAL, TEAMS) {
       else if (up !== k || lf !== k) v = 3;                                        // lit rim
       else if (id[W(y + 2)][xx] !== k || id[y][W(xx + 2)] !== k) v = Math.min(v, 1); // soft inner shadow
       g[y][xx] = v === 1.5 ? rp[1] : rp[Math.round(v)];
-      if (v === 3 && (up !== k && lf !== k)) g[y][xx] = rp[4];                    // corner glint
+      if (v === 3 && up !== k && lf !== k) { if (o.round) { g[y][xx] = rp[o.crack !== undefined ? o.crack : 0]; corners.push([W(y + 1), W(xx + 1), k]); } else g[y][xx] = rp[4]; }   // corner: rounded off, or a glint
     }
+    for (const [y, xx, k] of corners) if (id[y][xx] === k) g[y][xx] = rp[4];   // the glint sits just inside a rounded corner
     return id;
   }
   const T = {};
@@ -649,23 +652,23 @@ function paintTiles(PAL, TEAMS) {
   // 2 loam
   tile(2, g => dirt(g, ramp(PAL.loam)));
   // 3 rock: large worn stones
-  tile(3, g => { const r = ramp(PAL.rock); cellTile(g, cells(7, 5), r, { crack: 0, dimShare: 0.45 }); });
+  tile(3, g => { const r = [tone(PAL.rock, -1.7), tone(PAL.rock, -0.7), PAL.rock, tone(PAL.rock, 0.7), tone(PAL.rock, 1.4)], m = ['2222232222222122','2233322222221112','2232222224222122','2222222000322222','1222220222222332','1122202222223342','2222022222222222','2222222222122222','2222222221112222','2332222222122220','2343222222222203','2222222222222032','2222111222222222','2222211222233222','2222222222232222','2221222222222222']; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) g[y][xx] = r[+m[y][xx]]; });   // smooth stone: soft flecks and two hairline cracks, drawn by hand
   // 4 crystal: faceted gem plates
   tile(4, g => { const r = ramp(PAL.crystal); r[0] = tone(PAL.crystal, -2); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const qx = xx & 7, qy = y & 7, d = qx + qy; g[y][xx] = (qx === 7 || qy === 7) ? r[1] : d < 4 ? r[4] : d < 7 ? r[3] : d > 11 ? r[1] : r[2]; if (qx === 1 && qy === 1) g[y][xx] = '#ffffff'; } });
   // 5-8 felt (wool): soft weave with an outlined block edge so builds read clearly
-  TEAMS.forEach((tm, i) => tile(5 + i, g => { const r = ramp(tm.col); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const w = (y % 4 === 1 && (xx + (y >> 2) * 2) % 4 === 0) ? 1 : (y % 4 === 3 && (xx + 2 + (y >> 2) * 2) % 4 === 0) ? 3 : 2; g[y][xx] = r[w]; if (xx === 0 || y === 0) g[y][xx] = r[3]; if (xx === PX - 1 || y === PX - 1) g[y][xx] = tone(tm.col, -1.9); } g[0][0] = r[4]; }));
+  TEAMS.forEach((tm, i) => tile(5 + i, g => { const r = ramp(tm.col), [eh, es, el] = hexHsl(tone(tm.col, -1.5)), edge = hslHex(eh, es * 0.6, el); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const w = (y % 4 === 1 && (xx + (y >> 2) * 2) % 4 === 0) ? 1 : (y % 4 === 3 && (xx + 2 + (y >> 2) * 2) % 4 === 0) ? 3 : 2; g[y][xx] = r[w]; if (xx === 0 || y === 0) g[y][xx] = r[3]; if (xx === PX - 1 || y === PX - 1) g[y][xx] = edge; } g[0][0] = r[4]; }));
   // 9 plank: four boards, seams staggered, grain streaks and nails
   tile(9, g => { const r = ramp(PAL.plank); for (let b = 0; b < 4; b++) { const y0 = b * 4, cut = (b * 9 + 3) % 16; for (let dy = 0; dy < 4; dy++) for (let xx = 0; xx < PX; xx++) g[y0 + dy][xx] = dy === 3 ? r[0] : dy === 0 ? r[3] : r[2]; for (let dy = 0; dy < 3; dy++) g[y0 + dy][cut] = r[0]; g[y0][W(cut + 1)] = r[4]; const gs = Math.floor(R() * 10) + 2; for (let k = 0; k < 4; k++) g[y0 + 1 + (k > 1 ? 1 : 0)][W(cut + gs + k)] = r[1]; g[y0 + 1][W(cut + 2)] = r[0]; g[y0 + 1][W(cut - 2)] = r[0]; } });
   // 10 brick: staggered courses with cream mortar
   tile(10, g => { const r = ramp(PAL.brick), m = tone(PAL.cream, -1.2), md = tone(PAL.cream, -2.2); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const row = y >> 2, dy = y & 3, off = row % 2 ? 4 : 0, dx = (xx + off) & 7; let c = r[2]; if (dy === 3) c = m; else if (dx === 7) c = md; else if (dy === 0 && dx < 6) c = r[3]; else if (dy === 2 || dx === 6) c = r[1]; if (dy === 0 && dx === 0) c = r[4]; g[y][xx] = c; } g[5][2] = r[1]; g[9][11] = r[1]; g[13][5] = r[3]; });
   // 11 basalt: dark polished tiles, sharp cracks
-  tile(11, g => { const bs = tone(PAL.basalt, 0.7), r = [tone(PAL.basalt, -1.2), PAL.basalt, bs, tone(bs, 1.1), tone(bs, 2)]; cellTile(g, cells(4, 6.5), r, { crack: 0, dimShare: 0.5 }); });
+  tile(11, g => { const bs = tone(PAL.basalt, 0.7), r = [tone(PAL.basalt, -1.2), PAL.basalt, bs, tone(bs, 1.1), tone(bs, 2)]; cellTile(g, ['AAAAAAABBBBBBBBA', 'AAAAAAABBBBBBBBA', 'AAAAAAABBBBBBBBA', 'AAAAAAACCBBBBBBA', 'DDDDCCCCCCCBBDDD', 'DDDDCCCCCCCCDDDD', 'DDDDCCCCCCCCDDDD', 'DDDDCCCCCCCCDDDD', 'DDDDCCCCCCCCDDDD', 'DDDDEEEECCCFFDDD', 'DDDEEEEEEEFFFFDD', 'AAEEEEEEEEFFFFAA', 'AAAEEEEEEEFFFFAA', 'AAAAEEEEEEFFFFAA', 'AAAAAEEEEBBBBBBA', 'AAAAAAABBBBBBBBA'], r, { crack: 0, dimShare: 0.5, round: 1 }); });
   // 12 leaf (blossom): petal clusters with deep gaps
-  tile(12, g => { const r = [tone(PAL.leaf2, -1.3), tone(PAL.leaf2, -0.3), PAL.leaf, tone(PAL.leaf, 0.8), tone(PAL.leaf, 1.6)]; cellTile(g, cells(7, 4.2), r, { crack: 0, dimShare: 0.35 }); });
+  tile(12, g => { const r = [tone(PAL.leaf2, -1.3), tone(PAL.leaf2, -0.3), PAL.leaf, tone(PAL.leaf, 0.8), tone(PAL.leaf, 1.6)]; cellTile(g, cells(10, 3.4), r, { crack: 0, dimShare: 0.35, round: 1 }); });
   // 13 trunk side: bark with vertical grooves
-  tile(13, g => { const r = ramp(tone(PAL.trunk, 0.9)); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const band = xx >> 2, br = (y + band * 5) % 9, col = xx & 3; g[y][xx] = col === 0 ? (br === 0 ? r[2] : r[0]) : col === 1 ? r[3] : col === 3 ? r[1] : r[2]; if (br === 1 && col !== 0) g[y][xx] = r[1]; } });
+  tile(13, g => { const r = ramp(tone(PAL.trunk, 1.6)); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const band = xx >> 2, br = (y + band * 5) % 9, col = xx & 3; g[y][xx] = col === 0 ? (br === 0 ? r[2] : r[0]) : col === 1 ? r[3] : col === 3 ? r[1] : r[2]; if (br === 1 && col !== 0) g[y][xx] = r[1]; } });
   // 14 trunk top: rings
-  tile(14, g => { const r = ramp(tone(PAL.trunk, 0.9)), p = ramp(PAL.plank); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const dx = xx - 7.5, dy = y - 7.5, d = Math.max(Math.abs(dx), Math.abs(dy)) * 0.6 + Math.hypot(dx, dy) * 0.4; g[y][xx] = d > 6.6 ? (dx + dy < 0 ? r[3] : r[1]) : (d > 6 ? r[0] : (Math.floor(d) % 3 === 1 ? p[1] : (dx + dy < -2 ? p[3] : p[2]))); } g[7][7] = p[3]; g[7][8] = p[3]; });
+  tile(14, g => { const r = ramp(tone(PAL.trunk, 1.6)), p = ramp(PAL.plank); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const dx = xx - 7.5, dy = y - 7.5, d = Math.max(Math.abs(dx), Math.abs(dy)) * 0.6 + Math.hypot(dx, dy) * 0.4; g[y][xx] = d > 6.6 ? (dx + dy < 0 ? r[3] : r[1]) : (d > 6 ? r[0] : (Math.floor(d) % 3 === 1 ? p[1] : (dx + dy < -2 ? p[3] : p[2]))); } g[7][7] = p[3]; g[7][8] = p[3]; });
   return c;
 }
 const atlasCanvas = paintTiles(PAL, TEAMS);
@@ -755,6 +758,7 @@ function buildChunk(cx, cz) {
         let shade = [0.5, 0.68, 0.84, 1][a];
         // face light: tops brightest, bottoms dim
         shade *= f.a === 1 ? (f.s > 0 ? 1 : 0.55) : (f.a === 0 ? 0.86 : 0.78);
+        if (t === B.LEAF) shade = Math.max(shade, 0.62);   // blossom lets light through; no near-black undersides
         // island undersides darken with depth (depth cue)
         const yy = q[1];
         if (t === B.ROCK || t === B.LOAM) shade *= clamp(0.55 + (yy - (GY - 14)) / 22, 0.45, 1);
@@ -927,29 +931,16 @@ const AV_GEO = {
 };
 const MAT = { skin: lam(PAL.skin), eye: new THREE.MeshBasicMaterial({ color: 0x1c1838 }), cream: lam('#fff6ea'), blob: new THREE.MeshBasicMaterial({ color: 0x1c1838, transparent: true, opacity: 0.28, depthWrite: false }) };
 const teamMat = TEAMS.map(t => { const q = QUILT[t.id].clone(); q.needsUpdate = true; q.repeat.set(2, 2); return { pj: new THREE.MeshLambertMaterial({ map: q, color: 0xffffff }), cap: lam(t.dark), solid: lam(t.col) }; });
-const _pillowGeo = [], pillowMat = new THREE.MeshLambertMaterial({ vertexColors: true });
-function pillowGeo(team) {
-  if (_pillowGeo[team]) return _pillowGeo[team];
-  const g = new THREE.BoxGeometry(0.46, 0.56, 0.16, 10, 10, 2), p = g.attributes.position, col = [];
-  const cream = new THREE.Color('#fff6ea'), tc = new THREE.Color(TEAMS[team].col);
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i) / 0.23, y = p.getY(i) / 0.28, puff = Math.max(0, 1 - 0.9 * (x * x * x * x + y * y * y * y));
-    p.setZ(i, p.getZ(i) * (0.3 + puff * 1.5));
-    p.setX(i, p.getX(i) * (1 - 0.07 * y * y)); p.setY(i, p.getY(i) * (1 - 0.07 * x * x));   // pinched corners
-    const c = Math.max(Math.abs(x), Math.abs(y)) > 0.88 ? tc : cream; col.push(c.r, c.g, c.b);
-  }
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  g.computeVertexNormals(); return (_pillowGeo[team] = g);
-}
 // ------------------------------------------------------------------ pixel-art items: the same 16x16 sprites give the HUD icons
 // (with a tinted outline) and the held 3D items (each pixel extruded into a thin voxel slab, like a sprite cut from card)
 // ---- 16x16 pixel-art item sprites: rows of palette letters ('.' empty); a tinted outline is added for icons
 const SPR = {
 blade: ['..............hh','.............hbd','............hbd.','...........hbd..','..........hbd...','.........hbd....','........hbd.....','.......hbd......','..gg..hbd.......','...gghbd........','....ggbd........','....wgGG........','...wW..GG.......','..wW....G.......','.pW.............','.pp.............'],
 pick: ['................','....hhhh........','...hbbbbhh......','....dddbbbh.....','........ddbh....','.......wwddbh...','......wW..dbh...','.....wW....dbh..','....wW......db..','...wW.......d...','..wW............','.wW.............','wW..............','W...............','................','................'],
-axe: ['................','.........hh.....','........hbbh....','.......hbbbbh...','........dbbbbh..','.......wwdbbbb..','......wW..ddbd..','.....wW....dd...','....wW..........','...wW...........','..wW............','.wW.............','wW..............','W...............','................','................'],
+axe: ['................','........hh......','.......hbbh.....','......hbbbbh....','......dbbbbbh...','.......ddwbbbh..','........wWdbbh..','.......wW..dbh..','......wW....dh..','.....wW.........','....wW..........','...wW...........','..wW............','.wW.............','wW..............','W...............'],
 shears: ['................','.........h......','........hb......','.......hbd...h..','......hbd...hb..','.....hbdd..hbd..','.....bdd..hbd...','......dd.hbd....','.......dhbd.....','......rrdd......','.....r..rr......','....r....r......','....r...r.......','.....rrr........','................','................'],
 bow: ['................','.........wwww...','.......ww....s..','......wW....s...','.....wW....s....','....wW....s.....','....w....s......','...wW...s.......','...w...s........','...w..s.........','...wWs..........','....s...........','...s............','..s.............','................','................'],
+bowS: ['.....cc.........','....wW..........','...wW...........','..wW............','..wW............','.wW.............','.wW.............','GG..............','GG..............','.wW.............','.wW.............','..wW............','..wW............','...wW...........','....wW..........','.....cc.........'],
 arrow: ['................','.............hh.','............hbd.','............bd..','...........w....','..........w.....','.........w......','........w.......','.......w........','......w.........','.....w..........','..ff.w..........','..fwf...........','...ff...........','................','................'],
 pillow: ['................','................','..cc........cc..','...ccccccccc....','..cpllllllllpc..','..clllllllllmc..','..cllllllllmmc..','..cllllllllmmc..','..clllllllmmmc..','..cllllllmmmmc..','..clllllmmmmmc..','..cmmmmmmmmmmc..','....ccccccccc...','..cc........cc..','................','................'],
 ember: ['................','.......f........','......ff........','......fyf.......','.....fyyf.f.....','....ffyyyff.....','....fyyyyyf.....','...fyywwyyf.....','...fywwwwyf.....','...fywwwwyf.....','...ffywwyff.....','....ffyyff......','.....ffff.......','................','................','................'],
@@ -964,6 +955,7 @@ function sprPal(name, tier, team) {
   const m = TIER_COL[tier || 0];
   const P = { h: tone(m, 1.6), b: m, d: tone(m, -1.6), w: tone(WOOD, 0.6), W: tone(WOOD, -1), g: tone(BRASS, 0.8), G: tone(BRASS, -1), p: tone(BRASS, -0.3), s: '#fff6ea' };
   if (name === 'shears') Object.assign(P, { r: '#e0503f', h: '#ffffff', b: '#dfe6f2', d: '#9aa3b8' });
+  if (name === 'bowS') Object.assign(P, { G: tone(WOOD, -1.8), c: '#fff6ea' });
   if (name === 'arrow') Object.assign(P, { h: '#ffffff', b: '#dfe6f2', d: '#8c93a8', f: '#ff6f5e', w: tone(WOOD, 1.2) });
   if (name === 'pillow') Object.assign(P, { l: '#fff6ea', m: tone('#e8d8e8', -0.5), p: '#ffffff', c: team || '#9a7bff' });
   if (name === 'ember') Object.assign(P, { f: '#ff6a2c', y: '#ffb347', w: '#fff1b8' });
@@ -990,30 +982,47 @@ function spriteSvg(g) {
 const _sprGeo = {};
 const sprMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const sprGlowMat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: new THREE.Color('#1d4a45') });
-// grip: the pixel held in the hand; diag: turn the sprite 45 degrees so its diagonal stands upright
-const SPR_GRIP = { blade: [3, 12, 1], pick: [3, 10, 1], axe: [3, 10, 1], shears: [6, 11, 1], ember: [8, 10, 0], seed: [8, 10, 0], bun: [8, 9, 0] };
-function spriteGeo(name, tier) {
-  const key = name + (tier || 0);
+// grip: the pixel held in the hand; turn: 1 turns the sprite 45 degrees so its diagonal stands upright, 2 stands it
+// in the x-y plane (the bow, whose string pulls along x, and the pillow); puff: thicker toward the middle, like a cushion
+const SPR_GRIP = { blade: [3, 12, 1], pick: [3, 10, 1], axe: [3, 10, 1], shears: [6, 11, 1], ember: [8, 10, 0], seed: [8, 10, 0], bun: [8, 9, 0], bowS: [1, 7, 2], pillow: [8, 13, 2, 1] };
+function spriteGeo(name, tier, team) {
+  const key = name + (tier || 0) + (team || '');
   if (_sprGeo[key]) return _sprGeo[key];
-  const gr = sprite(name, tier), S = 0.04, T = 0.05, [gx, gy, diag] = SPR_GRIP[name];
+  const gr = sprite(name, tier, team), S = 0.04, T = 0.05, [gx, gy, turn, puff] = SPR_GRIP[name];
   const P = [], N = [], C = [], c = new THREE.Color();
   const filled = (x, y) => x >= 0 && y >= 0 && x < 16 && y < 16 && !!gr[y][x];
+  // half-thickness per pixel (0 where empty)
+  const H = [];
+  for (let y = 0; y < 16; y++) { H.push([]); for (let x = 0; x < 16; x++) {
+    if (!filled(x, y)) { H[y].push(0); continue; }
+    let d = 9; if (puff) for (let yy = -1; yy <= 16; yy++) for (let xx = -1; xx <= 16; xx++) if (!filled(xx, yy)) d = Math.min(d, Math.max(Math.abs(xx - x), Math.abs(yy - y)));
+    H[y].push(T / 2 * (puff ? 1 + 1.6 * Math.min(d - 1, 3) : 1));
+  } }
+  const hAt = (x, y) => x >= 0 && y >= 0 && x < 16 && y < 16 ? H[y][x] : 0;
   const quad = (pts, n, k) => { for (const i of [0, 1, 2, 0, 2, 3]) { P.push(...pts[i]); N.push(...n); C.push(c.r * k, c.g * k, c.b * k); } };
   for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-    if (!gr[y][x]) continue; c.set(gr[y][x]);
-    const z0 = -(x - gx) * S, z1 = z0 - S, y1 = (gy - y + 1) * S, y0 = y1 - S, h = T / 2;
+    const h = H[y][x]; if (!h) continue; c.set(gr[y][x]);
+    const z0 = -(x - gx) * S, z1 = z0 - S, y1 = (gy - y + 1) * S, y0 = y1 - S;
     quad([[h, y0, z0], [h, y0, z1], [h, y1, z1], [h, y1, z0]], [1, 0, 0], 1);
     quad([[-h, y0, z1], [-h, y0, z0], [-h, y1, z0], [-h, y1, z1]], [-1, 0, 0], 0.85);
-    if (!filled(x, y - 1)) quad([[h, y1, z0], [h, y1, z1], [-h, y1, z1], [-h, y1, z0]], [0, 1, 0], 0.92);
-    if (!filled(x, y + 1)) quad([[h, y0, z1], [h, y0, z0], [-h, y0, z0], [-h, y0, z1]], [0, -1, 0], 0.6);
-    if (!filled(x - 1, y)) quad([[h, y0, z0], [h, y1, z0], [-h, y1, z0], [-h, y0, z0]], [0, 0, 1], 0.75);
-    if (!filled(x + 1, y)) quad([[h, y1, z1], [h, y0, z1], [-h, y0, z1], [-h, y1, z1]], [0, 0, -1], 0.75);
+    // sides wherever the neighbour is thinner (or empty): one strip on each face's side
+    for (const [dx, dy, n, k] of [[0, -1, [0, 1, 0], 0.92], [0, 1, [0, -1, 0], 0.6], [-1, 0, [0, 0, 1], 0.75], [1, 0, [0, 0, -1], 0.75]]) {
+      const hn = hAt(x + dx, y + dy); if (hn >= h) continue;
+      for (const sg of [1, -1]) {
+        const a = sg * h, b = sg * hn;   // from the neighbour's surface out to ours
+        if (dy === -1) quad(sg > 0 ? [[a, y1, z0], [a, y1, z1], [b, y1, z1], [b, y1, z0]] : [[b, y1, z0], [b, y1, z1], [a, y1, z1], [a, y1, z0]], n, k);
+        else if (dy === 1) quad(sg > 0 ? [[a, y0, z1], [a, y0, z0], [b, y0, z0], [b, y0, z1]] : [[b, y0, z1], [b, y0, z0], [a, y0, z0], [a, y0, z1]], n, k);
+        else if (dx === -1) quad(sg > 0 ? [[a, y0, z0], [a, y1, z0], [b, y1, z0], [b, y0, z0]] : [[b, y0, z0], [b, y1, z0], [a, y1, z0], [a, y0, z0]], n, k);
+        else quad(sg > 0 ? [[a, y1, z1], [a, y0, z1], [b, y0, z1], [b, y1, z1]] : [[b, y1, z1], [b, y0, z1], [a, y0, z1], [a, y1, z1]], n, k);
+      }
+    }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
-  if (diag) { g.rotateX(Math.PI / 4); g.computeVertexNormals(); }
+  if (turn === 1) g.rotateX(Math.PI / 4);
+  if (turn === 2) g.rotateY(-Math.PI / 2);
   g.computeBoundingSphere();
   return (_sprGeo[key] = g);
 }
@@ -1034,17 +1043,21 @@ function itemMesh(it, tier, team) {
   } else if (it === 'shears' || it === 'ember' || it === 'seed' || it === 'bun') {
     const m = new THREE.Mesh(spriteGeo(it, 0), sprMat); if (it !== 'shears') m.rotation.y = Math.PI / 2; g.add(m);
   } else if (it === 'bow') {
-    // an upright curved limb with the grip at the hand, bowing out to the left (-x) with the string on the right; the
-    // limb is a torus segment turned so the middle of the arc sits at the grip
-    const R = 0.34, A = Math.PI * 0.8, tipX = R * (1 - Math.cos(A / 2)), tipY = R * Math.sin(A / 2);
-    const limb = new THREE.Mesh(new THREE.TorusGeometry(R, 0.03, 6, 18, A), lam('#9a6a45')); limb.rotation.z = Math.PI - A / 2; limb.position.x = R; g.add(limb);
-    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.13, 0.075), lam('#5a3b2a')); g.add(grip);
-    const str = new THREE.Mesh(new THREE.BoxGeometry(0.012, tipY * 2, 0.012), lam('#fff6ea')); str.position.x = tipX; g.add(str);
-    g.userData.bow = { str, tipX };
+    // a pixel bow standing upright with the grip at the hand, bowing out to the left (-x); the string runs tip to tip on
+    // the right and is two pieces, so drawing pulls it into a V (pull, used by the first-person view)
+    const tipX = 0.24, tipY = 0.3, limb = new THREE.Mesh(spriteGeo('bowS', 0), sprMat); g.add(limb);
+    const mk = () => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.014, 1, 0.014), lam('#fff6ea')); g.add(m); return m; };
+    const top = mk(), bot = mk(), nock = new THREE.Object3D(); g.add(nock);
+    const pull = d => {
+      const nx = tipX + d; nock.position.set(nx, 0, 0);
+      for (const [m, sy] of [[top, 1], [bot, -1]]) { const dx = nx - tipX, len = Math.hypot(dx, tipY); m.scale.y = len; m.position.set((tipX + nx) / 2, sy * tipY / 2, 0); m.rotation.z = sy * Math.atan2(dx, tipY); }
+    };
+    pull(0);
+    g.userData.bow = { pull, nock };
     g.rotation.y = Math.PI / 2;   // on an avatar: curve forward, string toward the body
   } else if (it === 'pillow') {
-    // a puffy cushion held upright, piped in the team colour
-    const s = new THREE.Mesh(pillowGeo(team || 0), pillowMat); s.position.y = 0.32; s.rotation.z = 0.2; g.add(s);
+    // a pixel cushion, puffed thicker toward the middle and piped in the team colour, held upright
+    const s = new THREE.Mesh(spriteGeo('pillow', 0, TEAMS[team || 0].col), sprMat); s.rotation.z = 0.2; g.add(s);
   } else {
     const t = it === 'felt' ? B.FELT + (team || 0) : it === 'plank' ? B.PLANK : it === 'brick' ? B.BRICK : B.BASALT;
     const m = new THREE.Mesh(cubeGeo(t), cubeMat);
@@ -1075,13 +1088,14 @@ function setHeld(av, it, tier, team) {
   if (u.held === key) return; u.held = key;
   while (u.hand.children.length) u.hand.remove(u.hand.children[0]);
   const m = itemMesh(it, tier, team); m.scale.setScalar(0.85); u.hand.add(m);
+  if (it === 'pillow') m.rotation.x = 1.1;   // held up like a shield, not flat like a tray
 }
 
 // export to part 2
 window.__BF = { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, ICON_PATH, teamIcon, BED_SVG, CUR_SVG, S,
   WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, MOON_ISLES, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, cloudLayers, chunks, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, PILE_MAX,
-  makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL, sprite, spriteSvg, blockSvg, get skyMesh() { return skyMesh; } };
+  makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL, sprite, spriteSvg, blockSvg, tileURL, get skyMesh() { return skyMesh; } };
 })();
 
 </script>
@@ -2496,7 +2510,7 @@ const fpNock = new THREE.Group(); fpCam.add(fpNock); fpNock.visible = false;
 { const sh = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.34), lam('#e9dcc4')); fpNock.add(sh);
   const tip = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.06, 6), lam('#dfe6f2')); tip.rotation.x = -Math.PI / 2; tip.position.z = -0.19; fpNock.add(tip);
   const fl = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.003, 0.045), lam('#ff6f5e')); fl.position.z = 0.15; fpNock.add(fl); }
-const fpBowAt = new THREE.Vector3(0.24, -0.2, -0.72);
+const fpBowAt = new THREE.Vector3(0.24, -0.2, -0.72), _fpA = new THREE.Vector3(), _fpB = new THREE.Vector3(), _fpZ = new THREE.Vector3(0, 0, -1);
 let fpKey = '';
 function updFpItem() {
   if (!me) return;
@@ -2509,8 +2523,9 @@ function updFpItem() {
   if (BLOCK_OF[me.held] !== undefined) { fpItem.rotation.set(0.3, 0.6, 0); fpItem.scale.setScalar(0.34); } else fpItem.scale.setScalar(0.42);
   // pixel tools turn their flat side toward the camera, head leaning in toward the crosshair
   if (['blade', 'pick', 'axe', 'shears', 'fist'].includes(me.held)) { m.rotation.y = Math.PI / 2 - 0.2; fpItem.rotation.set(-0.3, 0, 0.3); fpItem.scale.setScalar(0.5); }
-  if (me.held === 'bow') { fpItem.children[0].rotation.y = 0; fpItem.rotation.set(0, 0.35, 0.3); fpItem.position.set(0, 0, 0); fpItem.scale.setScalar(0.6); }
-  if (me.held === 'pillow') { fpItem.rotation.set(-0.35, 0.35, 0.1); fpItem.scale.setScalar(0.42); }
+  if (me.held === 'bow') { fpItem.children[0].rotation.y = 0; fpItem.rotation.set(0, -1.05, 0.22);   // turned so the string faces you and draws back toward your eye
+    fpItem.position.set(0, 0, 0); fpItem.scale.setScalar(0.6); }
+  if (me.held === 'pillow') { fpItem.rotation.set(-0.15, -0.55, 0.25); fpItem.position.set(-0.04, 0.03, 0); fpItem.scale.setScalar(0.38); }
 }
 
 // ------------------------------------------------------------------ HUD
@@ -2955,15 +2970,21 @@ function frame(t) {
       fpHand.position.set(fpBowAt.x * Math.min(1, fpCam.aspect / 1.3) + 0.04 * (fpCam.aspect < 1) + bob - dr * 0.1, fpBowAt.y + Math.abs(bob) + dr * 0.05 + sh, fpBowAt.z + dr * 0.06);
       fpHand.rotation.set(0, 0, 0);
     } else {
-      fpHand.position.set(0.52 + bob, -0.48 + Math.abs(bob) - swT * 0.08, -0.82 - swT * 0.16);
+      // on a tall, narrow screen the hand comes in toward the middle and up a little, so the item stays in view
+      const nar = clamp((1.2 - fpCam.aspect) / 0.75, 0, 1);
+      fpHand.position.set(0.52 - nar * 0.32 + bob, -0.48 + nar * 0.26 + Math.abs(bob) - swT * 0.08, -0.82 - swT * 0.16);
       fpHand.rotation.set(swT * -0.9, swT * 0.3, swT * 0.4);
     }
     const bw = fpItem.children[0] && fpItem.children[0].userData.bow;
-    if (bw) bw.str.position.x = bw.tipX + dr * 0.22;
+    if (bw) bw.pull(dr * 0.22);
     fpMitt.scale.setScalar(bw ? 0.7 : 1);
-    fpHand.scale.setScalar(bw && fpCam.aspect < 1 ? 0.72 : 1);
+    fpHand.scale.setScalar(fpCam.aspect < 1 ? (bw ? 0.72 : 0.8) : 1);
     fpNock.visible = !!bw && dr > 0.02;
-    if (fpNock.visible) fpNock.position.set(fpHand.position.x + 0.01, fpHand.position.y + 0.02, fpHand.position.z + 0.17);
+    if (fpNock.visible) {   // the arrow's tail sits on the drawn string and the shaft runs forward through the grip
+      fpCam.updateMatrixWorld(true);
+      const ap = fpCam.worldToLocal(bw.nock.getWorldPosition(_fpA)), dir = _fpB.copy(fpHand.position).sub(ap).normalize();
+      fpNock.position.copy(ap).addScaledVector(dir, 0.17); fpNock.quaternion.setFromUnitVectors(_fpZ, dir);
+    }
     renderer.clearDepth(); renderer.render(fpScene, fpCam);
   }
   if (G.mode === 'play') updTags(); else if (tagEls.size) for (const el of tagEls.values()) el.style.display = 'none';
