@@ -12,11 +12,12 @@
  * is closer than usual):
  *   1. A black storm cloud gathers over that end of the arena and a ring of glowing runes burns itself into the pitch in
  *      front of the goal, circle by circle (0 to 0.42 s). Runes and circles only: no stars or other symbols.
- *   2. Lightning cracks down into the middle of the ring (0.38 s) and a blast of red and orange fire erupts from it
- *      (0.45 s): a fireball, a shockwave racing out over the pitch, the ground cracking open and glowing, a column of
- *      fire and black smoke, and embers drifting up.
- *   3. More lightning strikes round the ring (about 1, 1.5 and 2 s) while a horned shadow with ember eyes rises in the
- *      smoke and fades (1 to 2.5 s).
+ *   2. Green lightning cracks down into the middle of the ring (0.38 s) and a blast of emerald sorcery erupts from it
+ *      (0.45 s): a green fireball, a shockwave racing out over the pitch, the ground cracking open and glowing green, a
+ *      column of green fire and dark smoke, and green embers drifting up.
+ *   3. More lightning strikes round the ring (about 1, 1.5 and 2 s) while a sorcerer king rises in the smoke (0.8 to
+ *      2.9 s): a hooded figure in a green cloak with an iron mask and glowing green eye slits, both arms raised, green
+ *      energy crackling between his gauntlets. Green and iron throughout; the sky darkens to a deep green.
  *   4. Everything fades before the kickoff countdown (index.html says how long is left: holdLeft()).
  * No full-screen flash: the lightning lights only the cloud and the bolts themselves. With the browser's reduced-motion
  * setting there is no camera shake, only the first bolt, and it fades without flickering. On Fast graphics and on
@@ -25,7 +26,7 @@
  * Everything here is made once and kept: the ground (runes, cracks, scorch and shockwave are one shader on one mesh),
  * the cloud, three lightning bolts (one mesh, written only when a bolt strikes), two particle pools (fire and smoke,
  * written only when a particle is thrown, moved in the vertex shader) and two camera-facing cards (the blast's glow and
- * the horned shadow). The shaders are compiled a moment after this file loads (warm()), no light is added, and an update
+ * the sorcerer king). The shaders are compiled a moment after this file loads (warm()), no light is added, and an update
  * allocates nothing. Looks only: nothing here reads or writes the physics, the ball, the score or the room.
  */
 (function(){
@@ -78,18 +79,18 @@ void main(){vec2 q=vQ/(uK*uS);float r=length(q),a=atan(q.y,q.x);
   // the shockwave: a bright ring racing outward
   float sw=uSWA*exp(-pow((r-uSW)/1.6,2.));glow+=sw*.9;
   float a2=max(dark*.75,clamp(glow,0.,1.))*smoothstep(-.5*uK,.5*uK,vZ);if(a2<.01)discard;
-  vec3 hot=mix(vec3(1.,.22,.04),vec3(1.,.72,.3),clamp(glow-.8,0.,1.));
-  vec3 col=mix(vec3(.05,.015,.01),hot*1.25,clamp(glow,0.,1.));
+  vec3 hot=mix(vec3(.12,1.,.38),vec3(.78,1.,.74),clamp(glow-.8,0.,1.));
+  vec3 col=mix(vec3(.01,.04,.02),hot*1.2,clamp(glow,0.,1.));
   gl_FragColor=vec4(col,a2);}`;
-// the cloud: a slowly turning black storm cloud, lit red from below by the fire and white where lightning strikes
+// the cloud: a slowly turning black storm cloud, lit green from below by the fire and white where lightning strikes
 const VS_CLOUD=`varying vec2 vQ;uniform vec2 uC;void main(){vQ=position.xz-uC;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const FS_CLOUD=NOISE+`uniform float uK,uTime,uA,uGlow,uFlash,uRad,uOct;uniform vec2 uFP;varying vec2 vQ;
 void main(){vec2 q=vQ/uK;float r=length(q)/uRad;float t=uTime*.18*(1.-r*.6),c=cos(t),s=sin(t);vec2 p=vec2(c*q.x-s*q.y,s*q.x+c*q.y);
   float n=fbm(p*.06+vec2(uTime*.05,0.),uOct),m=fbm(p*.16-vec2(0.,uTime*.08),uOct-1.);
   float a=smoothstep(1.,.55,r+(n-.5)*.4)*smoothstep(.2,.55,n+.25*m)*uA;if(a<.01)discard;
-  vec3 col=mix(vec3(.03,.015,.02),vec3(.2,.07,.06),m);
-  col+=vec3(.9,.2,.05)*uGlow*exp(-r*r*6.)*(.6+.4*n);
-  float fd=length(q-uFP)/uRad;col+=vec3(.85,.8,1.)*uFlash*exp(-fd*fd*12.)*(.5+.6*m);
+  vec3 col=mix(vec3(.015,.03,.02),vec3(.05,.15,.08),m);
+  col+=vec3(.12,.9,.35)*uGlow*exp(-r*r*6.)*(.6+.4*n);
+  float fd=length(q-uFP)/uRad;col+=vec3(.7,1.,.8)*uFlash*exp(-fd*fd*12.)*(.5+.6*m);
   gl_FragColor=vec4(col,min(1.,a*1.1));}`;
 // lightning: ribbons widened across the screen in the vertex shader (aS: side -1/1, bolt 0..2, width)
 const VS_BOLT=`attribute vec3 aS;uniform float uBA[3],uW;varying float vX,vA;
@@ -97,7 +98,7 @@ void main(){int b=int(aS.y+.5);float al=b==0?uBA[0]:b==1?uBA[1]:uBA[2];
   vec4 mv=modelViewMatrix*vec4(position,1.);mv.x+=aS.x*uW*aS.z*(al>0.?1.:0.);
   vX=aS.x;vA=al;gl_Position=projectionMatrix*mv;}`;
 const FS_BOLT=`varying float vX,vA;void main(){float c=1.-abs(vX);if(vA<.01)discard;
-  vec3 col=mix(vec3(1.,.25,.12),vec3(1.,.95,1.),pow(c,3.));gl_FragColor=vec4(col,pow(c,1.4)*vA);}`;
+  vec3 col=mix(vec3(.12,1.,.4),vec3(.88,1.,.92),pow(c,3.));gl_FragColor=vec4(col,pow(c,1.4)*vA);}`;
 // fire and embers (additive) and smoke (normal blending): thrown once, they fly in the vertex shader
 // (aT: start time, life; aS: size, seed, kind 0 flame 1 ember 2 smoke)
 const VS_P=`attribute vec3 aV,aS;attribute vec2 aT;uniform float uTime,uScale,uK,uMax;varying float vAge,vSeed,vKind;
@@ -112,37 +113,68 @@ void main(){float t=uTime-aT.x,age=t/aT.y;
   vAge=age;vSeed=aS.y;vKind=k;}`;
 const FS_FIRE=`uniform float uA;varying float vAge,vSeed,vKind;
 void main(){vec2 c=gl_PointCoord-.5;float r=length(c)*2.;if(r>1.)discard;float a;vec3 col;
-  if(vKind>.5){a=(1.-smoothstep(.1,1.,r))*(1.-vAge);col=vec3(1.,.55,.2);}
+  if(vKind>.5){a=(1.-smoothstep(.1,1.,r))*(1.-vAge);col=vec3(.6,1.,.45);}
   else{float ang=atan(c.y,c.x),br=1.-r*(1.+.25*sin(ang*5.+vSeed*30.+vAge*9.));a=clamp(br,0.,1.);a*=a;
-    col=vAge<.18?mix(vec3(1.,.78,.4),vec3(1.,.28,.04),vAge/.18):mix(vec3(1.,.28,.04),vec3(.4,.02,.01),(vAge-.18)/.82);
+    col=vAge<.18?mix(vec3(.85,1.,.72),vec3(.14,.95,.34),vAge/.18):mix(vec3(.14,.95,.34),vec3(.01,.26,.07),(vAge-.18)/.82);
     a*=(1.-vAge)*.5;}
   gl_FragColor=vec4(col,a*uA);}`;
 const FS_SMOKE=`uniform float uA;varying float vAge,vSeed,vKind;
 void main(){vec2 c=gl_PointCoord-.5;float r=length(c)*2.;if(r>1.)discard;
   float ang=atan(c.y,c.x),br=1.-r*(1.+.2*sin(ang*4.+vSeed*20.));float a=clamp(br,0.,1.)*.55*smoothstep(0.,.15,vAge)*(1.-vAge);
-  vec3 col=mix(vec3(.16,.05,.03),vec3(.05,.03,.03),smoothstep(0.,.5,vAge));if(a*uA<.004)discard;gl_FragColor=vec4(col,a*uA);}`;
+  vec3 col=mix(vec3(.03,.13,.06),vec3(.02,.04,.03),smoothstep(0.,.5,vAge));if(a*uA<.004)discard;gl_FragColor=vec4(col,a*uA);}`;
 // the darkened sky: a tint over the whole picture (a 2 x 2 quad drawn straight to the screen)
 const VS_TINT=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy*2.,0.,1.);}`;
 const FS_TINT=`uniform float uA;varying vec2 vUv;
-void main(){vec2 c=vUv-.5;float a=uA*(.1+.32*pow(vUv.y,1.6)+.25*dot(c,c));gl_FragColor=vec4(.14,.02,.01,a);}`;
+void main(){vec2 c=vUv-.5;float a=uA*(.1+.32*pow(vUv.y,1.6)+.25*dot(c,c));gl_FragColor=vec4(.01,.1,.04,a);}`;
 // a card that always faces the camera, upright on the screen, uSize across and up
 const VS_CARD=`uniform vec2 uSize;varying vec2 vUv;
 void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(0.,0.,0.,1.);mv.xy+=position.xy*uSize;gl_Position=projectionMatrix*mv;}`;
 const FS_GLOW=`uniform vec3 uCol;uniform float uA;varying vec2 vUv;
 void main(){vec2 q=(vUv-.5)*2.;float r2=dot(q,q);float a=exp(-r2*3.)*(1.-smoothstep(.7,1.,r2))*uA;if(a<.003)discard;gl_FragColor=vec4(uCol,a);}`;
-// the horned shadow: a head with two curved horns and ember eyes, made of smoke that frays at its edges
+// the sorcerer king: a hooded figure in a green cloak with an iron mask, both arms raised, green energy crackling
+// between his gauntlets and glowing green eye slits. Our own figure, drawn from shapes; the cloak's hem frays into smoke.
 const FS_SHADOW=NOISE+`uniform float uA,uTime;varying vec2 vUv;
 float ell(vec2 p,vec2 r){return (length(p/r)-1.)*min(r.x,r.y);}
-void main(){vec2 p=(vUv-.5)*2.;p.y+=.1;
-  float d=ell(p-vec2(0.,-.3),vec2(.34,.44));
-  for(int s=-1;s<=1;s+=2){float sx=float(s);
-    for(int i=0;i<10;i++){float t=float(i)/9.;vec2 a=vec2(sx*.22,.0),b=vec2(sx*.82,.12),c=vec2(sx*.58,.86);
-      vec2 h=mix(mix(a,b,t),mix(b,c,t),t);d=min(d,length(p-h)-(.13*(1.-t)+.02));}}
-  float n=fbm(p*3.2+vec2(0.,-uTime*.7),4.);d+=(n-.5)*.22;
-  float a=smoothstep(.04,-.06,d)*uA*.95;
-  vec2 e=vec2(abs(p.x)-.15,p.y+.22);float eye=smoothstep(1.,.4,length(e/vec2(.09,.035)));
-  vec3 col=mix(vec3(.05,.02,.02),vec3(.35,.06,.02),smoothstep(-.12,.02,d)*.8);
-  col=mix(col,vec3(1.,.45,.1),eye);a=max(a,eye*uA);
+float cap(vec2 p,vec2 a,vec2 b,float r){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.))-r;}
+void main(){vec2 p=(vUv-.5)*2.;p.x*=1.4;float ax=abs(p.x);
+  // the body: pointed hood, cloak flaring to the ground, raised sleeves and iron gauntlets
+  float hood=min(ell(p-vec2(0.,.4),vec2(.27,.32)),max(ax*.85+(p.y-.9)*.55,.5-p.y));
+  float cloak=min(max(ax-(.42+(.15-p.y)*.5),max(p.y-.2,-1.05-p.y)),ell(p-vec2(0.,.12),vec2(.5,.16)));
+  vec2 q=vec2(ax,p.y);float arm=cap(q,vec2(.36,.1),vec2(.76,.52),.095),hand=length(q-vec2(.84,.6))-.075;
+  float n=fbm(p*3.+vec2(0.,-uTime*.8),4.);
+  float d=min(min(hood,cloak),min(arm,hand));d+=(n-.5)*.3*smoothstep(-.35,-1.,p.y);
+  float body=smoothstep(.015,-.015,d);
+  // the cloak: deep green with folds and an emerald trim along the edge
+  float fold=.5+.5*sin(p.x*26.+vn(vec2(p.x*3.,p.y*2.))*4.);vec3 col=vec3(.03,.2,.09)*(.5+.65*fold)*(.8+.35*smoothstep(-1.,.2,p.y));
+  col+=vec3(.2,1.,.45)*.55*smoothstep(-.04,-.005,d);
+  // iron chest plate, belt and a green clasp
+  float chest=step(ax,.13)*step(p.y,.12)*step(-.75,p.y);
+  col=mix(col,vec3(.3,.34,.33)*(.7+.45*smoothstep(-.75,.12,p.y))+.18*smoothstep(.025,0.,ax),chest);
+  col+=vec3(.15,.9,.4)*.5*chest*smoothstep(.02,.0,abs(ax-.125));
+  col=mix(col,vec3(.07,.09,.08),chest*step(abs(p.y+.33),.035));
+  float gem=exp(-dot(p-vec2(0.,.13),p-vec2(0.,.13))*500.);col=mix(col,vec3(.55,1.,.65),gem);
+  // the iron mask inside the hood: riveted, a brow ridge, eye slits and a grille for a mouth
+  float face=ell(p-vec2(0.,.35),vec2(.175,.215));
+  col=mix(col,vec3(0.,.02,.01),smoothstep(.05,0.,face)*step(0.,face));
+  if(face<0.){
+    vec3 m=vec3(.42,.47,.45)*(.65+.5*(p.y-.15)/.4)+.22*smoothstep(.03,0.,abs(p.x+.06));
+    m*=1.-.5*smoothstep(.02,0.,abs(p.y-.43))*step(ax,.14);
+    float riv=0.;riv+=exp(-dot(q-vec2(.12,.33),q-vec2(.12,.33))*4000.);riv+=exp(-dot(q-vec2(.1,.22),q-vec2(.1,.22))*4000.);m+=riv*.5;
+    float grille=step(ax,.06)*step(abs(p.y-.245),.03)*step(.5,fract(p.x*36.));m=mix(m,vec3(.03),grille);
+    col=m;}
+  float eye=smoothstep(1.,.3,length(vec2(ax-.068,p.y-.385)/vec2(.05,.016)));
+  col=mix(col,vec3(.6,1.,.7),eye);
+  // gauntlets
+  col=mix(col,vec3(.36,.4,.39)*(.7+.5*vn(p*20.)),smoothstep(.01,-.01,hand));
+  // green energy: orbs in both hands and two crackling arcs between them over his head
+  float orb=exp(-dot(q-vec2(.86,.62),q-vec2(.86,.62))*70.);
+  float yc=.62+.3*(1.-(p.x/.86)*(p.x/.86)),arc=0.;
+  for(int k=0;k<2;k++){float fk=float(k);float o=(vn(vec2(p.x*7.+fk*13.,uTime*15.+fk*5.))-.5)*.16;arc+=smoothstep(.022,0.,abs(p.y-yc-o))*(.7+.3*sin(uTime*23.+fk*2.));}
+  arc*=step(ax,.86);
+  float e=clamp(orb*1.2+arc+eye*.6*exp(-pow(length(vec2(ax-.068,p.y-.385))*10.,2.)),0.,1.);
+  float aura=exp(-max(d,0.)*9.)*(1.-body)*.35;
+  float a=max(max(body*.97,e),aura)*uA;
+  col=mix(col,vec3(.55,1.,.65),e);col=mix(vec3(.15,.95,.4),col,step(.5,body+e));
   if(a<.01)discard;gl_FragColor=vec4(col,a);}`;
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -199,14 +231,14 @@ function Effect(o){
     return p;
   }
   const fire=Pool(1100,FS_FIRE,THREE.AdditiveBlending,7),smoke=Pool(260,FS_SMOKE,THREE.NormalBlending,6);
-  // ---- the blast's glow and the horned shadow ----
-  const glow=new THREE.Mesh(quad,sh(VS_CARD,FS_GLOW,{uSize:{value:new THREE.Vector2(1,1)},uA:{value:0},uCol:{value:new THREE.Color(0xff5a1a)}},{blending:THREE.AdditiveBlending}));glow.frustumCulled=false;glow.renderOrder=9;
+  // ---- the blast's glow and the sorcerer king ----
+  const glow=new THREE.Mesh(quad,sh(VS_CARD,FS_GLOW,{uSize:{value:new THREE.Vector2(1,1)},uA:{value:0},uCol:{value:new THREE.Color(0x3dff86)}},{blending:THREE.AdditiveBlending}));glow.frustumCulled=false;glow.renderOrder=9;
   const SHU={uSize:{value:new THREE.Vector2(1,1)},uA:{value:0},uTime:U.uTime};
   const shadow=new THREE.Mesh(quad,sh(VS_CARD,FS_SHADOW,SHU));shadow.frustumCulled=false;shadow.renderOrder=7;
   // the strikes' glow where they hit the ground
-  const hit=new THREE.Mesh(quad,sh(VS_CARD,FS_GLOW,{uSize:{value:new THREE.Vector2(1,1)},uA:{value:0},uCol:{value:new THREE.Color(0xffb070)}},{blending:THREE.AdditiveBlending}));hit.frustumCulled=false;hit.renderOrder=9;
+  const hit=new THREE.Mesh(quad,sh(VS_CARD,FS_GLOW,{uSize:{value:new THREE.Vector2(1,1)},uA:{value:0},uCol:{value:new THREE.Color(0xa8ffc0)}},{blending:THREE.AdditiveBlending}));hit.frustumCulled=false;hit.renderOrder=9;
   let hitT=9;function glowAt(x,z){hit.position.set(x,2*K,z);hitT=0}
-  // the sky darkens to a deep red: a tint over the picture, darker toward the top
+  // the sky darkens to a deep green: a tint over the picture, darker toward the top
   const IU={uA:{value:0}};
   const tint=new THREE.Mesh(quad,sh(VS_TINT,FS_TINT,IU,{depthTest:false}));tint.frustumCulled=false;tint.renderOrder=60;
   group.add(ground,cloud,bolts,smoke.pts,fire.pts,glow,shadow,hit,tint);
@@ -322,13 +354,13 @@ function Effect(o){
       n=Math.floor(24*q*dt*(1-sm(1.8,2.6,st))+Math.random());while(n--){const a=Math.random()*Math.PI*2,r=rand(0,26)*K;fire.emit(cx+Math.cos(a)*r,.4*K,cz+Math.sin(a)*r,rand(-2,2)*K,rand(4,10)*K,rand(-2,2)*K,rand(1.2,2),rand(.2,.4)*K,1)}
       n=Math.floor(22*q*dt*(1-sm(1.4,2.3,st))+Math.random());while(n--)smoke.emit(cx+rand(-3,3)*K,rand(8,16)*K,cz+rand(-3,3)*K,rand(-2,2)*K,rand(8,14)*K,rand(-2,2)*K,rand(1.8,2.4),rand(12,18)*K,2);
     }
-    // the blast's glow and the horned shadow (kept to a share of the screen from a camera close by)
+    // the blast's glow and the sorcerer king (kept to a share of the screen from a camera close by)
     group.worldToLocal(_cl.copy(cam.position));const tf=2*Math.tan(cam.fov*Math.PI/360);
     const gk=clamp((st-.45)/.8,0,1),gu=glow.material.uniforms;
     if(st>=.4&&gk<1){glow.position.set(cx,6*K,cz);const s=(16+40*Math.sqrt(gk))*K;gu.uSize.value.set(s,s);gu.uA.value=.85*(1-gk)*(1-gk)*fade}else gu.uA.value=0;
-    const sa=sm(1.0,1.5,st)*(1-sm(1.9,2.5,st))*fade;
-    if(sa>0){shadow.position.set(cx,(12+5*sm(1,2.5,st))*K,cz-2*K);const H=26*K,v=Math.max(.1,_cl.distanceTo(shadow.position)*tf),cap=Math.min(1,.55*v/H);
-      SHU.uSize.value.set(H*1.15*cap,H*cap);}
+    const sa=sm(.8,1.25,st)*(1-sm(2.35,2.9,st))*fade;
+    if(sa>0){shadow.position.set(cx,(14+3*sm(.8,2.5,st))*K,cz-2*K);const H=30*K,v=Math.max(.1,_cl.distanceTo(shadow.position)*tf),cap=Math.min(1,.55*v/H);
+      SHU.uSize.value.set(H*1.4*cap,H*cap);}
     SHU.uA.value=sa;shadow.visible=sa>0;
     fire.flush();smoke.flush();
     if(left<=.15)stop();
@@ -355,7 +387,7 @@ const main=Effect({scene:G.scene,renderer:G.renderer,camera:()=>G.camera,low:G.l
 function Preview(renderer){
   const sc=new THREE.Scene(),made=[];
   const keep=x=>{made.push(x);return x};
-  sc.add(new THREE.HemisphereLight(0xffd0c0,0x1a1012,.85));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(10,20,12);sc.add(dl);
+  sc.add(new THREE.HemisphereLight(0xc8ffd8,0x0c1a12,.85));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(10,20,12);sc.add(dl);
   const cam=new THREE.PerspectiveCamera(50,16/9,.3,900);cam.position.set(14,7,34);cam.lookAt(0,7,-2);
   const GWp=8,GHp=6,Z=-14,GDp=5;
   const cv=document.createElement('canvas');cv.width=64;cv.height=64;const g=cv.getContext('2d');
@@ -370,7 +402,7 @@ function Preview(renderer){
   const gf=new THREE.Mesh(keep(new THREE.PlaneGeometry(GWp*2,GDp)),keep(new THREE.MeshLambertMaterial({color:0x1f4fa8})));gf.rotation.x=-Math.PI/2;gf.position.set(0,.01,Z-GDp/2);sc.add(gf);
   for(const s of[-1,1]){const w=new THREE.Mesh(keep(new THREE.BoxGeometry(24,GHp+3,.6)),keep(new THREE.MeshLambertMaterial({color:0x26345e})));w.position.set(s*(GWp+12.3),(GHp+3)/2,Z-.3);sc.add(w)}
   const skyG=keep(new THREE.SphereGeometry(400,24,16)),cols=[],pp=skyG.attributes.position;
-  for(let i=0;i<pp.count;i++){const y=pp.getY(i)/400,c=new THREE.Color(0x0a0a1a).lerp(new THREE.Color(0x4a1a18),Math.max(0,1-Math.abs(y-.05)*5)*.7);cols.push(c.r,c.g,c.b)}
+  for(let i=0;i<pp.count;i++){const y=pp.getY(i)/400,c=new THREE.Color(0x05100a).lerp(new THREE.Color(0x0f4a24),Math.max(0,1-Math.abs(y-.05)*5)*.7);cols.push(c.r,c.g,c.b)}
   skyG.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
   sc.add(new THREE.Mesh(skyG,keep(new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide}))));
   const ball=new THREE.Mesh(keep(new THREE.SphereGeometry(1.1,32,20)),G.ballMesh.material);sc.add(ball);
