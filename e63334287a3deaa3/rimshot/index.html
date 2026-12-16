@@ -66,6 +66,8 @@ body.inmenu #hud,body.inmenu #pauseBtn,body.inmenu #prac,body.inmenu #sout{visib
 .tm .ht{position:absolute;left:10px;right:10px;bottom:3px;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .tm .ht i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff9a3c,#ffdf5a)}
 .tm.hot .ht i{background:linear-gradient(90deg,#ff4d2e,#ffdf5a,#fff);animation:hotbar .5s linear infinite alternate}
+.tm.pw .ht i{animation:hotbar .5s linear infinite alternate;box-shadow:0 0 8px var(--glow)}
+.tm.pw .nm{color:var(--glow)}
 @keyframes hotbar{to{filter:brightness(1.45)}}
 .tm.flash .sc{animation:scflash .7s ease-out}
 @keyframes scflash{0%{transform:scale(1.6);color:var(--gold)}100%{transform:scale(1)}}
@@ -157,13 +159,13 @@ body.touch .touchonly{display:revert!important}
 .seat .tg{font-size:12.5px;color:var(--ink-3);font-weight:800}
 .seat .rd{margin-left:auto;font:900 12px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
 .seat .rd.on{color:var(--good)}
-.lpick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:2px 0 8px}
-.lpick button{border:2px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);padding:6px 4px;font:400 16px var(--f-d);letter-spacing:.03em;color:var(--ink)}
+.lpick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 8px}
+.lpick button{border:2px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);padding:6px 4px;font:400 16px var(--f-d);letter-spacing:.03em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lpick button.on{border-color:var(--gold);background:rgba(255,210,74,.16)}
 .lpick button small{display:block;font:900 10px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 
 /* Character select */
-#sel .panel{width:min(880px,100%);padding:16px 18px 14px}
+#sel .panel{width:min(1040px,100%);padding:16px 18px 14px}
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
 .slot{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:15px;border:2px solid var(--line);background:rgba(0,0,0,.2);text-align:left;min-height:62px}
 .slot.s1{border-color:rgba(255,93,58,.55)}
@@ -176,17 +178,24 @@ body.touch .touchonly{display:revert!important}
 .slot .tg{font-size:12.5px;color:var(--ink-3);font-weight:800}
 .slot .rd{margin-left:auto;font:900 12px var(--f-u);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .slot .rd.on{color:var(--good)}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 8px;border-radius:15px;border:2px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
 .card:hover{background:rgba(255,255,255,.12)}
 .card canvas{width:100%;height:auto;aspect-ratio:3/2;display:block}
 .card .nm{font:400 19px/1 var(--f-d);letter-spacing:.03em}
-.card .tg{font-size:11.5px;color:var(--ink-3);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.card .tg{font-size:10.5px;color:var(--ink-3);font-weight:900;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .card .bars{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;width:100%;padding:3px 4px 0;font:900 9.5px/1.25 var(--f-u);color:var(--ink-3);letter-spacing:.04em}
 .card .pips{display:flex;gap:2px;align-items:center}
 .card .pips i{flex:1;height:5px;border-radius:2px;background:rgba(255,255,255,.12)}
 .card .pips i.on{background:var(--ball-2)}
 .card.new{border-style:dashed}
+/* heroes: a tint of their power's colour, and a HERO badge */
+.card.hero{border-color:rgba(255,255,255,.3);background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02))}
+.card.hero .tg{color:var(--glow)}
+.card .hb{position:absolute;top:5px;left:50%;transform:translateX(-50%);font:900 9px/1 var(--f-u);letter-spacing:.14em;padding:3px 6px 2px;border-radius:6px;background:var(--glow);color:#141626;box-shadow:0 0 10px color-mix(in srgb,var(--glow) 70%,transparent)}
+.card.hero.k1 .hb,.card.hero.k2 .hb{display:none}
+.lpick button.hero small{color:var(--glow)}
+#courtSeg{display:inline-grid;grid-template-columns:repeat(6,auto)}
 .card.k1{border-color:var(--p1)}
 .card.k2{border-color:var(--p2)}
 .card.k1.k2{border-color:var(--p1) var(--p2) var(--p2) var(--p1)}
@@ -341,8 +350,11 @@ body.touch.playing #touch{display:block}
   .mode .play{margin:0;flex:none;width:auto;padding:10px 18px}
   .mode .seg,.mode .rec{flex:1 1 100%}
   .lpick button small{display:none}
-  .grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:6px}
   .card .bars{display:none}
+  #courtSeg{grid-template-columns:repeat(3,auto)}
+  #courtSeg button:nth-child(4){border-left:0}
+  #courtSeg button:nth-child(n+4){border-top:1px solid var(--line)}
   .logo{font-size:46px}
 }
 @media (max-width:520px){
@@ -381,7 +393,8 @@ body.touch.playing #touch{display:block}
   .slots{grid-template-columns:1fr 1fr;margin-bottom:6px}
   .slot{min-height:0;padding:4px 10px}
   .slot .nm{font-size:18px}
-  .grid{grid-template-columns:repeat(10,1fr);gap:5px}
+  .grid{grid-template-columns:repeat(8,1fr);gap:5px}
+  .card .hb{font-size:7px;padding:2px 4px 1px;top:3px}
   .card{padding:3px 3px 5px}
   .card .tg,.card .bars{display:none}
   .card .nm{font-size:13px}
@@ -392,8 +405,8 @@ body.touch.playing #touch{display:block}
   .seats{grid-template-columns:1fr 1fr;margin:4px 0 6px}
   .seat{min-height:0;padding:4px 10px}
   .seat .nm{font-size:16px}
-  .lpick{grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:4px}
-  .lpick button{padding:5px 2px;font-size:13px}
+  .lpick{grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:4px}
+  .lpick button{padding:5px 2px;font-size:12px}
   .lpick button small{display:none}
   #lobby .hint{margin:2px 0}
   .fld{margin-bottom:6px}
@@ -442,7 +455,7 @@ body.touch.playing #touch{display:block}
   <div class="ov" id="menu">
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
       <h1 class="logo" id="logoT" data-noi18n>RIMSH<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff7a1a" stroke="#2a1405" stroke-width="2.5"/><path d="M2 20h36M20 2v36M8 7c6 6 6 20 0 26M32 7c-6 6-6 20 0 26" fill="none" stroke="#2a1405" stroke-width="2.2"/></svg>T</h1>
-      <p class="tag">One hoop, one minute, one-on-one streetball. Play a bot, a friend on the same keyboard, or a friend online.</p>
+      <p class="tag">One hoop, one minute, one-on-one streetball, now with six superheroes. Play a bot, a friend on the same keyboard, or a friend online.</p>
       <div class="modes">
         <div class="mode bot">
           <button class="go" id="botGo" type="button"><span class="t">Vs Bot</span><span class="s">Four levels, from a warm-up to a wall.</span></button>
@@ -468,7 +481,7 @@ body.touch.playing #touch{display:block}
       </div>
       <div class="opts">
         <span class="opt"><span>Length</span><span class="seg" id="lenSeg" role="group" aria-label="Length"><button type="button" data-v="45">45 s</button><button type="button" data-v="60">60 s</button><button type="button" data-v="90">90 s</button></span></span>
-        <span class="opt"><span>Court</span><span class="seg" id="courtSeg" role="group" aria-label="Court"><button type="button" data-v="0">Rooftop</button><button type="button" data-v="1">Park</button><button type="button" data-v="2">Gym</button></span></span>
+        <span class="opt"><span>Court</span><span class="seg" id="courtSeg" role="group" aria-label="Court"><button type="button" data-v="0">Rooftop</button><button type="button" data-v="1">Park</button><button type="button" data-v="2">Gym</button><button type="button" data-v="3">Blacktop</button><button type="button" data-v="4">Skyline</button><button type="button" data-v="5">Hero HQ</button></span></span>
       </div>
       <div class="opts">
         <label class="sw"><input type="checkbox" id="goldSw"> Gold ball</label>
@@ -551,6 +564,7 @@ body.touch.playing #touch{display:block}
         <li>Double-tap a direction to <b>dash</b>. Running into a set defender slows you down.</li>
         <li>Baskets, blocks and steals fill your <b>Heat</b>. When it's full, Heat with the ball is an ankle-breaker crossover and a hot shot; on defence it's a lunge that takes the ball.</li>
         <li>After a basket the other player checks the ball up top. After a steal or a rebound, <b>take it back</b> behind the arc before you can score. 12-second shot clock. Halfway through comes the <b>Gold ball</b> (the next basket counts double), and a tie goes to <b>sudden death</b>.</li>
+        <li><b>Heroes</b> have a power in place of the Heat move: when Heat is full, Heat sets it off. Voltrex runs faster, Skyburst jumps higher and dunks from far out, Lodestar's shots and loose balls are pulled in, Glacier freezes the other player, Cinder's next shot is an unblockable fireball, and Bulwark's force field stops steals.</li>
         <li>Score three times in a row and you are <b>on fire</b>, until the other player scores. It is just for show: the rules stay the same.</li>
         <li><b>Shootout</b> (under Practice): 60 seconds of jump shots, 2 inside the arc and 3 behind it. Every 5th ball is a money ball worth double.</li>
       </ul>
@@ -656,6 +670,28 @@ body.touch.playing #touch{display:block}
     { id: 'nav', n: 'Nav', tag: 'Big Body', h: 1.94, bulk: 1.3, skin: '#a8714f', hair: 'flat', hc: '#1a120d', jersey: '#5b6472', trim: '#ff9a2e', shorts: '#2c313a', shoe: '#2c313a', sole: '#ff9a2e', num: 99, st: { spd: 2, jmp: 2, sht: 5, hnd: 3, def: 5, phy: 3 } }
   ];
 
+  // Six heroes (December 2026), all men, each with the same 20 skill points as the ballers and one power in place of
+  // the Heat move: when Heat is full, Heat fires the power instead (with or without the ball). pw: which power (POW
+  // below); cape, mask, emblem, glow: how he is drawn. They sit after Create player in the page's list (indexes 10 to
+  // 15), so the nine ballers and your own player keep their places in saves and online rooms.
+  var HEROES = [
+    { id: 'voltrex', n: 'Voltrex', tag: 'Overdrive', hero: 1, pw: 'volt', h: 1.83, skin: '#c58b62', hair: 'flat', hc: '#1a1a2e', mask: '#1a1a2e', emblem: 'bolt', glow: '#ffe14a',
+      jersey: '#ffd21f', trim: '#1a1a2e', shorts: '#1a1a2e', shoe: '#ffe14a', sole: '#1a1a2e', num: 7, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
+    { id: 'skyburst', n: 'Skyburst', tag: 'Rocket Hops', hero: 1, pw: 'rocket', h: 1.95, skin: '#8a5a3b', hair: 'buzz', hc: '#17100c', mask: '#ffffff', emblem: 'star', glow: '#7cc4ff', cape: '#e8483b',
+      jersey: '#2f7cf6', trim: '#ffffff', shorts: '#1c3f8f', shoe: '#ffffff', sole: '#e8483b', num: 1, st: { spd: 3, jmp: 5, sht: 3, hnd: 3, def: 3, phy: 3 } },
+    { id: 'lodestar', n: 'Lodestar', tag: 'Magnet Hands', hero: 1, pw: 'magnet', h: 1.88, skin: '#f1c7a5', hair: 'crop', hc: '#3b2416', mask: '#0e3b3a', emblem: 'magnet', glow: '#5ff2e0', cape: '#0e3b3a',
+      jersey: '#14b8a6', trim: '#e6eef2', shorts: '#0e3b3a', shoe: '#e6eef2', sole: '#14b8a6', num: 30, st: { spd: 4, jmp: 3, sht: 5, hnd: 3, def: 3, phy: 2 } },
+    { id: 'glacier', n: 'Glacier', tag: 'Deep Freeze', hero: 1, pw: 'freeze', h: 2.0, skin: '#e9b98f', hair: 'mohawk', hc: '#dff6ff', mask: '#ffffff', emblem: 'flake', glow: '#aef0ff', cape: '#eaf8ff',
+      jersey: '#7fd3f7', trim: '#ffffff', shorts: '#1d3c66', shoe: '#ffffff', sole: '#7fd3f7', num: 32, st: { spd: 3, jmp: 3, sht: 3, hnd: 3, def: 5, phy: 3 } },
+    { id: 'cinder', n: 'Cinder', tag: 'Fireball', hero: 1, pw: 'fire', h: 1.86, skin: '#a8714f', hair: 'mohawk', hc: '#ff7a1a', mask: '#1b1b1b', emblem: 'flame', glow: '#ff8a2a',
+      jersey: '#ff4a1c', trim: '#ffcf3a', shorts: '#1b1b1b', shoe: '#ffcf3a', sole: '#ff4a1c', num: 9, st: { spd: 4, jmp: 3, sht: 4, hnd: 3, def: 3, phy: 3 } },
+    { id: 'bulwark', n: 'Bulwark', tag: 'Force Field', hero: 1, pw: 'shield', h: 2.04, bulk: 1.18, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#ffd24a', mask: '#0f3d24', emblem: 'hex', glow: '#7dffb0', cape: '#ffd24a',
+      jersey: '#25a85f', trim: '#ffd24a', shorts: '#0f3d24', shoe: '#ffd24a', sole: '#25a85f', num: 55, st: { spd: 2, jmp: 3, sht: 3, hnd: 3, def: 4, phy: 5 } }
+  ];
+  // How long each power lasts, in seconds (freeze: how long the other player is frozen; fire: how long the next shot
+  // stays a fireball). Numbers checked in bot-vs-bot round robins (see README).
+  var POW = { volt: 4, rocket: 5, magnet: 6, freeze: 1.6, freezeR: 4.5, fire: 6, shield: 5 };
+
   var BOTS = {
     easy:   { react: 0.5,  rel: 0.06,  bite: 0.75, contest: 0.25, block: 0.15, stealP: 0.1,  stealSkill: 0.05, gap: 1.55, sag: 0.9,  spd: 0.78, think: 0.65, open: 2.2,  fake: 0.03, special: 0.15, crash: 0.15, dashP: 0.05, gw: 0.5,  mistake: 0.35, drive: 0.6 },
     normal: { react: 0.28, rel: 0.035, bite: 0.5,  contest: 0.6,  block: 0.45, stealP: 0.3,  stealSkill: 0.4,  gap: 1.15, sag: 0.5,  spd: 0.92, think: 0.36, open: 1.7,  fake: 0.12, special: 0.55, crash: 0.35, dashP: 0.22, gw: 0.8,  mistake: 0.12, drive: 0.9 },
@@ -678,6 +714,8 @@ body.touch.playing #touch{display:block}
   function reachOf(p) { return 2.31 + 0.5 * (p.h - 1.9) + 0.012 * p.ch.st.def; }
   function stunned(p) { return p.st === 'down' || p.st === 'getup' || p.st === 'stumble'; }
   function setSt(p, st) { p.st = st; p.t = 0; p.sid++; }
+  function pwOn(p, k) { return !!p && p.pw === k && p.pwT > 0; }
+  function jvOf(p) { return p.jv * (pwOn(p, 'rocket') ? 1.22 : 1); }      // Rocket Hops: higher jumps
 
   // ---------- setup ----------
   function mkPlayer(i, ch) {
@@ -693,6 +731,7 @@ body.touch.playing #touch{display:block}
       dunkR: 1.7 + 0.22 * s.jmp,         // how far from the rim a dunk can start (2.36 .. 2.8 m)
       gw: 0.013 + 0.0025 * s.sht,        // half the green window, seconds (18 .. 25.5 ms either side of the top)
       heat: 0, hot: 0,                   // heat meter 0..1; hot: seconds of an easy (heated) shot left
+      pw: ch.pw || null, pwT: 0, frozen: 0, // a hero's power and the seconds it has left; frozen: seconds left frozen
       dashT: 0, dashCd: 0, rec: 0, stunT: 0, bump: 0,
       clr: false,                        // must take the ball back behind the line first
       sh: null, dk: null, lay: null, swiped: false, relT: -1, relQ: -1, airDir: 0,
@@ -737,7 +776,7 @@ body.touch.playing #touch{display:block}
   function giveBall(S, p) {
     var b = S.ball;
     b.mode = 'hold'; b.hold = p.i; b.ph = 0.05; b.side = p.face; b.dr = true; b.vx = b.vy = 0;
-    b.shot = false; b.made = false; b.rim = b.board = b.floor = false; b.hot = false;
+    b.shot = false; b.made = false; b.rim = b.board = b.floor = false; b.hot = false; b.fire = false;
   }
 
   // ---------- the step ----------
@@ -874,6 +913,18 @@ body.touch.playing #touch{display:block}
     if (p.hot > 0) p.hot -= DT;
     if (p.dashT > 0) p.dashT -= DT;
     if (p.landT !== undefined) p.landT += DT;
+    if (p.pwT > 0) { p.pwT -= DT; if (p.pw === 'volt') p.dashCd = Math.min(p.dashCd, 0.12); if (p.pwT <= 0) { p.pwT = 0; ev(S, 'pwend', { i: p.i, pw: p.pw }); } }
+    if (p.frozen > 0) {
+      // Deep Freeze: stuck in a block of ice (a shot, dunk or layup already started is played out first)
+      p.frozen -= DT;
+      if (p.st === 'stand' || p.st === 'air' || p.st === 'swipe' || p.st === 'lock' || p.st === 'fake' || p.st === 'cross') {
+        if (p.st !== 'stand' && p.st !== 'air') setSt(p, p.gr ? 'stand' : 'air');
+        if (p.gr && p.st === 'air') setSt(p, 'stand');
+        p.dashT = 0; body(p, 0, 40);
+        if (p.frozen <= 0) { p.frozen = 0; ev(S, 'thaw', { i: p.i, x: p.x }); }
+        return;
+      }
+    }
     var dir = (I.r ? 1 : 0) - (I.l ? 1 : 0), hold = holding(S, p);
     if (hold && p.clr && p.gr && behind(p.x - 0.15)) { p.clr = false; ev(S, 'cleared', { i: p.i, x: p.x }); }
     switch (p.st) {
@@ -911,7 +962,7 @@ body.touch.playing #touch{display:block}
         else body(p, p.face * (p.vmax * p.spdMul + 1.8), 60);
         if (p.t >= 0.12 && !p.crossHit) {
           p.crossHit = true;
-          if (o && !o.off && o.gr && !stunned(o) && Math.abs(o.x - p.x) < 2.3 && o.st !== 'dunk') {
+          if (o && !o.off && o.gr && !stunned(o) && Math.abs(o.x - p.x) < 2.3 && o.st !== 'dunk' && !pwOn(o, 'shield')) {
             setSt(o, 'down'); o.vx = -sgn(p.x - o.x) * 0.0; o.sh = null;
             ev(S, 'ankles', { i: p.i, x: o.x });
           }
@@ -926,7 +977,8 @@ body.touch.playing #touch{display:block}
     // ----- free: stand (on the ground) or air -----
     var oDef = o && !o.off;
     var defending = oDef && holding(S, o);
-    var tv = dir * p.vmax * p.spdMul;
+    var volt = pwOn(p, 'volt');
+    var tv = dir * p.vmax * p.spdMul * (volt ? 1.3 : 1);
     if (hold) tv *= 0.93;
     else if (defending && dir !== 0 && dir !== p.face) tv *= 0.92;
     if (p.rec > 0) tv *= 0.35;
@@ -937,13 +989,13 @@ body.touch.playing #touch{display:block}
     }
     var acc;
     if (p.dashT > 0 && p.gr) { tv = p.vx; acc = 0; }
-    else acc = p.gr ? (tv === 0 ? 36 : p.acc) : 6;
+    else acc = p.gr ? (tv === 0 ? 36 : p.acc * (volt ? 1.4 : 1)) : 6;
     // body contact: running into a set defender slows you down and pushes them back a little; the gap in physicality
     // (3 against 3 is the old, even contact) decides how much
     p.bump = 0;
     if (hold && p.gr && p.dashT <= 0 && oDef && o.gr && !stunned(o) && o.st !== 'swipe' && o.st !== 'lock' && tv !== 0 &&
         Math.abs(o.x - p.x) < 0.5 && sgn(o.x - p.x) === sgn(tv)) {
-      var pd = (p.ch.st.phy || 3) - (o.ch.st.phy || 3);
+      var pd = (p.ch.st.phy || 3) - (o.ch.st.phy || 3) + (pwOn(p, 'shield') ? 3 : 0) - (pwOn(o, 'shield') ? 3 : 0);
       tv = sgn(tv) * Math.max(0.6, 1.3 + 0.35 * pd); p.bump = 1;
       o.x = clamp(o.x + sgn(o.x - p.x) * Math.max(0.1, 0.5 + 0.3 * pd) * DT, C.pmin, C.pmax);
       if (p.vx * sgn(tv) > 1.6) p.vx = sgn(tv) * 1.6;
@@ -962,7 +1014,9 @@ body.touch.playing #touch{display:block}
     }
 
     // actions
-    if (I.spP && p.heat >= 1 && p.gr && p.st === 'stand') {
+    if (I.spP && p.heat >= 1 && p.gr && p.st === 'stand' && p.pw) {
+      if (usePower(S, p, o)) { if (hold) dribble(S, p); return; }
+    } else if (I.spP && p.heat >= 1 && p.gr && p.st === 'stand') {
       if (hold) { p.heat = 0; p.hot = 3.6; p.crossHit = false; setSt(p, 'cross'); ev(S, 'cross', { i: p.i }); dribble(S, p); return; }
       if (oDef && holding(S, o) && o.gr) { p.heat = 0; p.swiped = false; setSt(p, 'lock'); ev(S, 'lock', { i: p.i }); return; }
     }
@@ -979,8 +1033,25 @@ body.touch.playing #touch{display:block}
     if (hold) dribble(S, p);
   }
 
+  // a hero's power (Heat when the meter is full); false if it can't be used right now (the Heat is kept)
+  function usePower(S, p, o) {
+    var k = p.pw;
+    if (S.prac) return false;            // not in practice: its streak counts for the Leaderboards
+    if (k === 'freeze') {
+      if (!o || o.off || stunned(o) || Math.abs(o.x - p.x) > POW.freezeR) return false;
+      o.frozen = POW.freeze; if (o.gr) { o.vx *= 0.15; o.dashT = 0; }
+      p.heat = 0; p.pwT = 0.6;
+      ev(S, 'power', { i: p.i, pw: k, x: p.x });
+      ev(S, 'frozen', { i: o.i, x: o.x });
+      return true;
+    }
+    p.heat = 0; p.pwT = POW[k] || 4;
+    ev(S, 'power', { i: p.i, pw: k, x: p.x });
+    return true;
+  }
+
   function jump(S, p, o) {
-    setSt(p, 'air'); p.gr = false; p.vy = p.jv; p.landT = undefined;
+    setSt(p, 'air'); p.gr = false; p.vy = jvOf(p); p.landT = undefined;
     ev(S, 'jump', { i: p.i });
     // jumping at a pump fake: the faker gets a little heat
     if (o && !o.off && o.st === 'fake' && holding(S, o)) { addHeat(S, o, 0.08); ev(S, 'baited', { i: o.i }); }
@@ -1009,23 +1080,23 @@ body.touch.playing #touch{display:block}
     var toRim = C.rimX - p.x, ad = Math.abs(toRim), sd = sgn(toRim);
     var moving = Math.abs(p.vx) > 2.3 && sgn(p.vx) === sd;
     if (ad < 1.6 || p.x > C.rimX - 0.2) return startLayup(S, p, o);
-    if (moving && ad <= p.dunkR + (p.dashT > 0 ? 0.6 : 0)) return startDunk(S, p, o);
+    if (moving && ad <= p.dunkR + (p.dashT > 0 ? 0.6 : 0) + (pwOn(p, 'rocket') ? 2.2 : 0)) return startDunk(S, p, o);
     if (moving && ad < 2.7) return startLayup(S, p, o);
     startJumpShot(S, p);
   }
 
   function startJumpShot(S, p) {
     setSt(p, 'shoot'); p.gr = false; p.landT = undefined;
-    p.vy = p.jv * 0.9; p.vx *= 0.25;
+    p.vy = jvOf(p) * 0.9; p.vx *= 0.25;
     p.face = p.x < C.rimX ? 1 : -1;
-    p.sh = { v0: p.vy, x0: p.x, three: behind(p.x), hot: p.hot > 0 };
+    p.sh = { v0: p.vy, x0: p.x, three: behind(p.x), hot: p.hot > 0, fire: pwOn(p, 'fire') };
     var b = S.ball; b.dr = false;
     ev(S, 'jumpshot', { i: p.i, three: p.sh.three });
   }
 
   // how open the shot is: 0 (wide open) .. 1 (a hand in the face)
   function contest(S, p, o) {
-    if (!o || o.off || stunned(o)) return 0;
+    if (!o || o.off || stunned(o) || o.frozen > 0) return 0;
     var dx = o.x - p.x, ad = Math.abs(dx);
     if (ad > 1.75) return 0;
     var front = sgn(dx) === sgn(C.rimX - p.x) || ad < 0.35;
@@ -1051,7 +1122,7 @@ body.touch.playing #touch{display:block}
   function releaseShot(S, p, o, forced) {
     var b = S.ball, s = p.sh;
     var apex = s.v0 / GP, e = p.t - apex;
-    var gw = p.gw * p.gwMul * (s.hot ? 2.8 : 1);
+    var gw = p.gw * p.gwMul * (s.hot ? 2.8 : s.fire ? 2.5 : 1);
     var a = forced ? 9 : Math.abs(e) / gw;
     var q = a <= 1 ? 2 : a <= GOOD ? 1 : 0;
     var hx = p.x + p.face * 0.12, hy = p.y + p.h * 1.13;
@@ -1060,14 +1131,16 @@ body.touch.playing #touch{display:block}
     // early or late, the shot comes up short; a late one (on the way down) is also flatter, so it has less rim to drop
     // into. (A pull long would bank in off this side-on board, so a late release would hardly be punished.)
     var bias = -df * Math.min(SHOT.pullMax, SHOT.pull * Math.max(0, a - 0.6));
-    var con = contest(S, p, o);
+    var con = s.fire ? 0 : contest(S, p, o);
     var sC = SHOT.contest * con * (1.25 - 0.08 * p.ch.st.sht) * df;
+    if (pwOn(p, 'magnet')) { sT *= 0.25; bias *= 0.2; sC *= 0.3; }      // Magnet Hands: the rim pulls his shots in
     var err = bias + Math.sqrt(sT * sT + sC * sC) * gauss(S);
     var flat = forced || e > 0 ? Math.min(9, 1.6 * Math.max(0, a - 0.6)) : 0;
     var th = ((dist < 2 ? 58 : dist < 4.5 ? 54 : 50) - flat) * Math.PI / 180;
     launch(S, b, hx, hy, C.rimX + 0.06, C.rimY, th, err);
     shotBall(S, p, s.three ? 3 : 2, 'jump', q);
     b.hot = s.hot; if (s.hot) p.hot = 0;
+    if (s.fire) { b.fire = true; p.pwT = 0; }
     p.relT = S.t; p.relQ = q; p.sh = null;
     setSt(p, 'air');
     if (q === 2) p.perf++;
@@ -1077,15 +1150,16 @@ body.touch.playing #touch{display:block}
   function shotBall(S, p, pts, kind, q) {
     var b = S.ball;
     b.mode = 'shot'; b.hold = -1; b.by = p.i; b.last = p.i; b.pts = pts; b.kind = kind; b.q = q; b.t = 0;
-    b.rim = b.board = b.floor = b.made = false; b.gt = false; b.shot = true; b.dr = false; b.buzz = S.buzz;
+    b.rim = b.board = b.floor = b.made = false; b.gt = false; b.shot = true; b.dr = false; b.buzz = S.buzz; b.fire = false;
     b.ok = !p.clr; b.id = (b.id || 0) + 1;
     p.fga++; if (pts === 3) p.tpa++;
   }
 
   function startLayup(S, p, o) {
     setSt(p, 'layup'); p.gr = false; p.landT = undefined;
-    p.vy = p.jv * 0.95;
-    p.lay = { tx: C.rimX - 0.95, rel: false, three: false };
+    p.vy = jvOf(p) * 0.95;
+    p.lay = { tx: C.rimX - 0.95, rel: false, three: false, v0: p.vy, fire: pwOn(p, 'fire') };
+    if (p.lay.fire) p.pwT = 0;
     p.face = sgn(p.lay.tx - p.x) || 1;
     ev(S, 'layup', { i: p.i });
   }
@@ -1096,13 +1170,13 @@ body.touch.playing #touch{display:block}
     if (!L.rel) {
       if (Math.abs(L.tx - p.x) > 0.2) p.face = sgn(L.tx - p.x); else p.face = 1;
       b.dr = false; b.x = p.x + p.face * 0.3; b.y = p.y + p.h * 1.08; b.vx = p.vx; b.vy = p.vy;
-      if (p.t >= p.jv * 0.95 / GP * 0.92) {
+      if (p.t >= L.v0 / GP * 0.92) {
         L.rel = true; p.face = 1;
-        var con = contest(S, p, o);
+        var con = L.fire ? 0 : contest(S, p, o);
         var err = (SHOT.lay + SHOT.layCon * con) * gauss(S) - 0.012 * con;
         var hx = p.x + 0.22, hy = p.y + p.h * 1.1;
         launch(S, b, hx, hy, C.rimX + 0.02, C.rimY, 64 * Math.PI / 180, err);
-        shotBall(S, p, 2, 'layup', -1);
+        shotBall(S, p, 2, 'layup', -1); b.fire = L.fire;
         p.relT = S.t; p.relQ = -1;
         ev(S, 'release', { i: p.i, q: -1, con: con, layup: 1 });
       }
@@ -1116,8 +1190,9 @@ body.touch.playing #touch{display:block}
     p.face = side;
     var styles = ['one', 'two', 'wind', 'pump'];
     var st = p.hot > 0 ? 'wind' : styles[Math.floor(rnd(S) * styles.length)];
-    p.dk = { x0: p.x, sx: C.rimX - side * 0.24, ys: Math.max(0.38, C.rimY + 0.36 - reachOf(p)), T: 0.58 + 0.07 * ad, done: false, style: st, three: false };
+    p.dk = { x0: p.x, sx: C.rimX - side * 0.24, ys: Math.max(0.38, C.rimY + 0.36 - reachOf(p)), T: 0.58 + 0.07 * ad, done: false, style: st, three: false, fire: pwOn(p, 'fire') };
     if (p.hot > 0) p.hot = 0;
+    if (p.dk.fire) p.pwT = 0;
     S.ball.dr = false;
     ev(S, 'dunkgo', { i: p.i });
   }
@@ -1137,7 +1212,7 @@ body.touch.playing #touch{display:block}
       D.done = true;
       if (holding(S, p)) {
         b.x = C.rimX; b.y = C.rimY + 0.12; b.py = b.y; b.vx = 0; b.vy = -5.5;
-        shotBall(S, p, 2, 'dunk', -1);
+        shotBall(S, p, 2, 'dunk', -1); b.fire = D.fire;
         b.t = 1;   // past the block window
         p.dunks++;
         ev(S, 'slam', { i: p.i, style: D.style });
@@ -1162,13 +1237,14 @@ body.touch.playing #touch{display:block}
   function trySteal(S, p, o, lock) {
     if (p.swiped || !o || o.off || !holding(S, o) || !o.gr) return;
     if (o.st === 'dunk' || o.st === 'layup' || o.st === 'shoot') return;
-    var b = S.ball, reach = lock ? 1.5 : 0.95 + 0.03 * p.ch.st.def;
+    var b = S.ball, reach = lock ? 1.5 : 0.95 + 0.03 * p.ch.st.def + (pwOn(p, 'magnet') ? 0.45 : 0);
     var a = p.x + p.face * 0.05, z = p.x + p.face * reach, lo = Math.min(a, z), hi = Math.max(a, z);
     if (b.x + BR < lo || b.x - BR > hi || b.y > (lock ? 2.4 : 1.25)) return;
     p.swiped = true;
+    if (pwOn(o, 'shield')) { ev(S, 'shieldhit', { i: o.i, x: b.x, y: b.y }); return; }   // Force Field: the hand bounces off
     if (lock) return steal(S, p, o, true);
     var ew = 0.14 + 0.025 * o.ch.st.hnd;
-    var exposed = (b.dr && b.ph > ew && b.ph < 1 - ew) || o.dashT > 0;
+    var exposed = (b.dr && b.ph > ew && b.ph < 1 - ew) || o.dashT > 0 || o.frozen > 0;
     if (!exposed) { ev(S, 'reach', { i: p.i, x: b.x }); return; }
     var chance = 0.97 - 0.085 * (o.ch.st.hnd - 1) + 0.03 * (p.ch.st.def - 3) + (o.dashT > 0 ? 0.15 : 0);
     if (rnd(S) < chance) steal(S, p, o, false);
@@ -1184,15 +1260,15 @@ body.touch.playing #touch{display:block}
   }
 
   function blockBox(o) {
-    var reach = reachOf(o);
+    var reach = reachOf(o), w = pwOn(o, 'shield') ? 0.6 : 0.36;        // Force Field: a wider, taller wall
     var cx = o.x + o.face * 0.12;
-    return { x0: cx - 0.36, x1: cx + 0.36, y0: o.y + o.h * 0.9, y1: o.y + reach };
+    return { x0: cx - w, x1: cx + w, y0: o.y + o.h * 0.9, y1: o.y + reach + (w > 0.4 ? 0.25 : 0) };
   }
   function hitsBox(b, B) {
     var nx = clamp(b.x, B.x0, B.x1), ny = clamp(b.y, B.y0, B.y1), dx = b.x - nx, dy = b.y - ny;
     return dx * dx + dy * dy < BR * BR;
   }
-  function canBlock(o) { return !o.off && !stunned(o) && (o.st === 'stand' || o.st === 'air'); }
+  function canBlock(o) { return !o.off && !stunned(o) && !(o.frozen > 0) && (o.st === 'stand' || o.st === 'air'); }
 
   function checkBlocks(S) {
     var b = S.ball;
@@ -1201,6 +1277,7 @@ body.touch.playing #touch{display:block}
     else if (b.mode === 'hold' && (S.P[b.hold].st === 'dunk' || (S.P[b.hold].st === 'layup' && !S.P[b.hold].lay.rel))) { shooterP = S.P[b.hold]; defP = S.P[1 - b.hold]; }
     else return;
     if (!defP || defP.off || !canBlock(defP)) return;
+    if (b.mode === 'hold' ? (shooterP.dk && shooterP.dk.fire) || (shooterP.lay && shooterP.lay.fire) : b.fire) return;   // a fireball can't be blocked
     var Bx = blockBox(defP);
     if (b.mode === 'hold' && shooterP.st === 'dunk') { Bx.x0 -= 0.08; Bx.x1 += 0.08; Bx.y1 += 0.08; }
     if (!hitsBox(b, Bx)) return;
@@ -1286,6 +1363,14 @@ body.touch.playing #touch{display:block}
     }
     // free flight: shot, loose or dead (dropping through the net after a basket)
     if (b.mode === 'shot') b.t += DT;
+    // Magnet Hands: a loose ball or a rebound within 3.5 m curves toward his hands
+    if (!b.made && (b.mode === 'loose' || (b.mode === 'shot' && (b.rim || b.board || b.floor))) && S.phase === 'live') {
+      for (var m = 0; m < 2; m++) {
+        var mp = S.P[m]; if (!pwOn(mp, 'magnet') || !canGrab(mp)) continue;
+        var mx = mp.x - b.x, my = mp.y + mp.h * 0.9 - b.y, md = Math.sqrt(mx * mx + my * my);
+        if (md < 3.5 && md > 0.05) { var mf = 22 * (1 - md / 3.5) * DT / md; b.vx += mx * mf; b.vy += my * mf; }
+      }
+    }
     var n = 2, h = DT / n;
     for (var s = 0; s < n; s++) {
       b.py = b.y;
@@ -1432,7 +1517,7 @@ body.touch.playing #touch{display:block}
   function botInput(S, p) {
     var L = BOTS[p.bot], m = S.bot[p.i], o = S.P[1 - p.i], b = S.ball;
     var I = { l: 0, r: 0, sh: 0, shP: 0, stP: 0, spP: 0, dash: 0 };
-    if (stunned(p) || p.st === 'dunk' || p.st === 'hang' || p.st === 'layup' || p.st === 'cross') { m.hold = 0; return I; }
+    if (stunned(p) || p.frozen > 0 || p.st === 'dunk' || p.st === 'hang' || p.st === 'layup' || p.st === 'cross') { m.hold = 0; return I; }
     var hb = holding(S, p);
     if (hb && !m.had) { m.possT = S.t; m.plan = null; m.next = 0; m.jabs = 0; }
     m.had = hb;
@@ -1487,7 +1572,7 @@ body.touch.playing #touch{display:block}
         I.shP = 1; m.hold = 1; m.relAt = relTime(S, p, L); m.plan = null; m.next = S.t + 0.5;
         break;
       case 'special':
-        I.spP = 1; m.plan = 'drive'; m.next = S.t + 0.45;
+        I.spP = 1; m.plan = p.pw === 'magnet' || p.pw === 'fire' ? 'shoot' : 'drive'; m.next = S.t + 0.45;
         break;
       case 'fake':
         I.stP = 1; m.plan = 'afterfake'; m.next = S.t + 0.5;
@@ -1497,7 +1582,7 @@ body.touch.playing #touch{display:block}
       case 'drive':
         if (sd > 0) I.r = 1; else I.l = 1;
         if (oOk && !oDown && gap > 0 && gap < 1.1 && o.gr && p.dashCd <= 0 && rnd(S) < L.dashP * 0.12) I.dash = sd;
-        var range = Math.min(p.dunkR, 2.6);
+    var range = pwOn(p, 'rocket') ? p.dunkR + 2.0 : Math.min(p.dunkR, 2.6);
         if (ad < range && Math.abs(p.vx) > 2.4 && rnd(S) < 0.35) { I.shP = 1; m.plan = null; }
         else if (ad < 1.4) { I.shP = 1; m.plan = null; }
         break;
@@ -1518,7 +1603,7 @@ body.touch.playing #touch{display:block}
     return 0.35 + 0.08 * (s - 1);
   }
   function relTime(S, p, L) {
-    var apex = p.jv * 0.9 / GP;
+    var apex = jvOf(p) * 0.9 / GP;
     return clamp(apex + gauss(S) * L.rel, 0.06, apex * 2 - 0.02);
   }
 
@@ -1554,7 +1639,7 @@ body.touch.playing #touch{display:block}
     if (o.st !== 'stand' || !o.gr) return;
     var b = S.ball;
     var exposedSide = sgn(b.x - o.x) === sgn(p.x - o.x);
-    if (p.heat >= 1 && dAbs < 1.35 && rnd(S) < L.special * 0.03) { I.spP = 1; return; }
+    if (p.heat >= 1 && dAbs < (p.pw ? 2.5 : 1.35) && rnd(S) < L.special * (p.pw ? 0.06 : 0.03)) { I.spP = 1; return; }
     if (dAbs < 1.0 && (exposedSide || o.dashT > 0) && p.rec <= 0) {
       if (S.t >= (m.nextSteal || 0)) {
         m.nextSteal = S.t + 0.45 + 0.6 * rnd(S);
@@ -1584,7 +1669,7 @@ body.touch.playing #touch{display:block}
 
   // ---------- exports ----------
   root.RSCore = {
-    DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, BUDGET: BUDGET, ST_MIN: ST_MIN, ST_MAX: ST_MAX, MK_MAX: MK_MAX, MK_SJ: MK_SJ, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
+    DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, HEROES: HEROES, POW: POW, jvOf: jvOf, pwOn: pwOn, BUDGET: BUDGET, ST_MIN: ST_MIN, ST_MAX: ST_MAX, MK_MAX: MK_MAX, MK_SJ: MK_SJ, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
     newMatch: newMatch, step: step, contest: contest, blockBox: blockBox, behind: behind, stunned: stunned, rnd: rnd, reachOf: reachOf
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1671,10 +1756,21 @@ var custom = null;
 try { custom = mkClean(JSON.parse(localStorage.getItem(MK_KEY) || 'null')); } catch (e) {}
 if (!custom || !custom.made) custom = mkBlank();
 CH.push(mkChar(custom));
-CH.forEach(function (ch, i) { if (i < NB && stSum(ch.st) !== R.BUDGET) console.warn('Rimshot: ' + ch.n + ' has ' + stSum(ch.st) + ' skill points, not ' + R.BUDGET); });
-function pickable(i) { return i >= 0 && i < CH.length && (i < NB || !!custom.made); }
+// the six heroes come after your own player (indexes 10 to 15), so every older index keeps its meaning
+var HERO0 = CH.length; R.HEROES.forEach(function (h) { CH.push(h); });
+var ROSTER = [];                       // every built-in (the nine and the heroes): random bots and the menu's demo pick from these
+CH.forEach(function (ch, i) { if (i !== CUSTOM) ROSTER.push(i); });
+var ORDER = [];                        // the order of the cards: heroes, then the nine, then your own player
+CH.forEach(function (ch, i) { if (i >= HERO0) ORDER.push(i); });
+CH.forEach(function (ch, i) { if (i < CUSTOM) ORDER.push(i); });
+ORDER.push(CUSTOM);
+CH.forEach(function (ch, i) { if (i !== CUSTOM && stSum(ch.st) !== R.BUDGET) console.warn('Rimshot: ' + ch.n + ' has ' + stSum(ch.st) + ' skill points, not ' + R.BUDGET); });
+function pickable(i) { return i >= 0 && i < CH.length && (i !== CUSTOM || !!custom.made); }
+function rosterPick(not) { var k; do { k = ROSTER[(Math.random() * ROSTER.length) | 0]; } while (k === not); return k; }
 
 // ---------------------------------------------------------------- saved data
+var NCOURT = 6;                         // Rooftop, Park, Gym, then (December 2026) Blacktop, Skyline and Hero HQ
+var COURTN = ['Rooftop', 'Park', 'Gym', 'Blacktop', 'Skyline', 'Hero HQ'];
 var SAVE_KEY = 'rimshot:save', MUTE_KEY = 'rimshot:mute';
 var save = { v: 1, lvl: 'normal', len: 60, court: 0, gold: 1, clear: 1, music: 1, c1: 0, c2: 1, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, best: 0, help: 0, lastMode: 'bot', pm: 0, sbest: 0 };
 try {
@@ -1684,7 +1780,7 @@ try {
 if (LV.indexOf(save.lvl) < 0) save.lvl = 'normal';
 if (['bot', '2p', 'prac'].indexOf(save.lastMode) < 0) save.lastMode = 'bot';
 if ([45, 60, 90].indexOf(save.len) < 0) save.len = 60;
-save.court = clamp(save.court | 0, 0, 2); save.pm = save.pm === 1 ? 1 : 0; save.sbest = Math.max(0, save.sbest | 0); save.c1 = clamp(save.c1 | 0, 0, CH.length - 1); save.c2 = clamp(save.c2 | 0, 0, CH.length - 1);
+save.court = clamp(save.court | 0, 0, NCOURT - 1); save.pm = save.pm === 1 ? 1 : 0; save.sbest = Math.max(0, save.sbest | 0); save.c1 = clamp(save.c1 | 0, 0, CH.length - 1); save.c2 = clamp(save.c2 | 0, 0, CH.length - 1);
 if (!pickable(save.c1)) save.c1 = 0; if (!pickable(save.c2)) save.c2 = 1;
 LV.forEach(function (l) { var r = save.rec[l]; if (!r || r.length !== 2) save.rec[l] = [0, 0]; });
 function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
@@ -1774,7 +1870,12 @@ var SFX = {
   fall: function () { tone(140, 58, 0.22, 'sine', 0.45); noise(0.12, 0.2, 'lowpass', 700, 200, 0.8, 0.03); },
   gold: function () { [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, f, 0.35, 'sine', 0.09, i * 0.08); tone(f * 2, f * 2, 0.2, 'sine', 0.03, i * 0.08); }); },
   win: function () { [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(f, f, 0.32, 'triangle', 0.12, i * 0.09); }); },
-  lose: function () { [392, 349, 311, 262].forEach(function (f, i) { tone(f, f * 0.98, 0.3, 'triangle', 0.09, i * 0.12); }); }
+  lose: function () { [392, 349, 311, 262].forEach(function (f, i) { tone(f, f * 0.98, 0.3, 'triangle', 0.09, i * 0.12); }); },
+  // hero powers: a rising charge, then a shimmer for the cold, a crackle for the force field
+  power: function () { tone(220, 880, 0.35, 'sawtooth', 0.06); tone(330, 1320, 0.35, 'triangle', 0.08, 0.02); noise(0.4, 0.16, 'bandpass', 600, 3800, 1, 0, 0.05); },
+  freeze: function () { noise(0.5, 0.22, 'highpass', 5200, 8200, 0.8, 0, 0.01); [2093, 1760, 1568, 1318].forEach(function (f, i) { tone(f, f, 0.18, 'sine', 0.06, i * 0.05); }); },
+  crack: function () { noise(0.09, 0.3, 'highpass', 2600, 1400, 0.9); tone(900, 500, 0.08, 'triangle', 0.06); },
+  zap: function () { noise(0.12, 0.22, 'bandpass', 3200, 900, 2, 0, 0.005); tone(1200, 300, 0.1, 'square', 0.04); }
 };
 function sfx(name, a) { if (!quiet()) SFX[name](a); }
 
@@ -1808,7 +1909,15 @@ function setMute(m) {
 var COURTS = [
   { id: 'roof', bg: '#2a1838', floorFar: '#284565', floorNear: '#35587f', apron: '#1d2a40', paint: '#c24b3a', line: 'rgba(250,244,232,.92)', pad: '#e8483b', pole: '#2a2e3a', glass: 'rgba(210,235,255,.22)', speck: 'rgba(255,255,255,.05)', gloss: 0.17 },
   { id: 'park', bg: '#8cc9f5', floorFar: '#367a58', floorNear: '#43936a', apron: '#a9573d', paint: '#2d69a6', line: 'rgba(255,255,255,.94)', pad: '#2d69a6', pole: '#3c4250', glass: 'rgba(220,240,255,.28)', speck: 'rgba(255,255,255,.05)' },
-  { id: 'gym', bg: '#141a33', floorFar: '#bd8249', floorNear: '#d9a468', apron: '#2e2440', paint: '#8e2a36', line: 'rgba(255,255,255,.95)', pad: '#8e2a36', pole: '#22263a', glass: 'rgba(220,235,255,.24)', wood: true, gloss: 0.3 }
+  { id: 'gym', bg: '#141a33', floorFar: '#bd8249', floorNear: '#d9a468', apron: '#2e2440', paint: '#8e2a36', line: 'rgba(255,255,255,.95)', pad: '#8e2a36', pole: '#22263a', glass: 'rgba(220,235,255,.24)', wood: true, gloss: 0.3, jumbo: true },
+  // December 2026: three more looks. asphalt: cracked blacktop; pools: pools of light on the floor (x in metres, colour);
+  // neon: glowing lines and a grid in the floor; jumbo: the screen over the court
+  { id: 'black', bg: '#1b2230', floorFar: '#2b2d33', floorNear: '#3a3d44', apron: '#1f2024', paint: '#8a3a2c', line: 'rgba(240,236,226,.8)', pad: '#e0b533', pole: '#3a3f48', glass: 'rgba(220,235,255,.2)', speck: 'rgba(255,255,255,.08)', asphalt: true,
+    pools: [[3.2, '255,205,140', 0.22], [10.4, '255,205,140', 0.22]] },
+  { id: 'sky', bg: '#070b1c', floorFar: '#1d2538', floorNear: '#2b3650', apron: '#111726', paint: '#2b4fa8', line: 'rgba(235,245,255,.92)', pad: '#ff4a3d', pole: '#2a3042', glass: 'rgba(200,230,255,.22)', speck: 'rgba(255,255,255,.04)', gloss: 0.2,
+    pools: [[8.5, '170,205,255', 0.18]] },
+  { id: 'hq', bg: '#080a16', floorFar: '#121829', floorNear: '#1c2442', apron: '#0b0e1a', paint: '#3a1f8a', line: 'rgba(130,240,255,.95)', pad: '#6a3df0', pole: '#1c2134', glass: 'rgba(150,230,255,.26)', speck: 'rgba(120,200,255,.05)', gloss: 0.34, neon: true, jumbo: true,
+    pools: [[7.5, '120,200,255', 0.16]] }
 ];
 var K = 0.115;                      // how flat the floor looks (depth squeezed onto the screen)
 var VIEW0 = 0.3, VIEW1 = 15.95;     // the stretch of court a landscape screen always shows
@@ -1984,6 +2093,145 @@ function paintGym(b, Q, r) {
   b.fillStyle = 'rgba(255,255,255,.18)'; b.fillRect(0, yW - 0.35 * s, w, Math.max(1, 0.03 * s));
   Q.rows = { top: top, rh: rh, n: rows };
 }
+
+// ---- Blacktop: an outdoor asphalt court at dusk, brick walk-ups, a tall chain-link fence and two streetlights
+function lamp(b, Q, x, s) {
+  var px = Q.bx(x), top = Q.by(6.4), base = Q.yW;
+  b.fillStyle = '#23262d'; b.fillRect(px - 0.06 * s, top, 0.12 * s, base - top);
+  b.fillRect(px - 0.06 * s, top, 0.75 * s, 0.09 * s);
+  b.fillStyle = '#30343c'; rr(b, px + 0.45 * s, top - 0.05 * s, 0.5 * s, 0.17 * s, 0.06 * s); b.fill();
+  var lx = px + 0.7 * s, ly = top + 0.14 * s;
+  // the cone of light down to the court
+  var cg = b.createLinearGradient(0, ly, 0, base + 1.5 * s);
+  cg.addColorStop(0, 'rgba(255,214,150,.3)'); cg.addColorStop(1, 'rgba(255,214,150,0)');
+  b.fillStyle = cg; b.beginPath(); b.moveTo(lx - 0.18 * s, ly); b.lineTo(lx + 0.18 * s, ly); b.lineTo(lx + 2.2 * s, base + 1.5 * s); b.lineTo(lx - 2.2 * s, base + 1.5 * s); b.closePath(); b.fill();
+  var gl = b.createRadialGradient(lx, ly, 0, lx, ly, 1.3 * s);
+  gl.addColorStop(0, 'rgba(255,236,190,.95)'); gl.addColorStop(0.15, 'rgba(255,210,140,.55)'); gl.addColorStop(1, 'rgba(255,190,120,0)');
+  b.fillStyle = gl; b.fillRect(lx - 1.3 * s, ly - 1.3 * s, 2.6 * s, 2.6 * s);
+  b.fillStyle = '#fff4d8'; rr(b, lx - 0.2 * s, ly - 0.04 * s, 0.4 * s, 0.07 * s, 0.03 * s); b.fill();
+}
+function paintBlacktop(b, Q, r) {
+  var s = Q.s, w = Q.w, yW = Q.yW, i, x, yy, xx;
+  b.fillStyle = grad(b, 0, yW, ['#172242', '#2c3a68', '#6b5a86', '#d98a6a', '#f4c088']); b.fillRect(0, 0, w, yW + 2);
+  b.fillStyle = 'rgba(255,244,230,.6)';
+  for (i = 0; i < 40; i++) b.fillRect(r() * w, r() * yW * 0.35, 1.2, 1.2);
+  skyline(b, r, Q, { col: '#4a4570', y: yW - 0.9 * s, hMin: 3, hMax: 6.5, wMin: 1.2, wMax: 2.6, win: ['rgba(255,214,160,.35)'], winP: 0.15, gapP: 0.2 });
+  // brick walk-ups with lit windows and fire escapes
+  var bricks = ['#6b3a32', '#5d3634', '#74443a', '#5a4038'];
+  for (x = -s; x < w; x += (2.6 + r() * 1.4) * s) {
+    var bw = (2.4 + r() * 1.2) * s, bh = (2.6 + r() * 2.4) * s, top = yW - bh, col = bricks[(r() * bricks.length) | 0];
+    b.fillStyle = col; b.fillRect(x, top, bw, bh + 1);
+    b.fillStyle = shade(col, 0.75); b.fillRect(x - 0.05 * s, top - 0.12 * s, bw + 0.1 * s, 0.14 * s);
+    for (yy = top + 0.35 * s; yy < yW - 0.9 * s; yy += 0.72 * s) for (xx = x + 0.3 * s; xx < x + bw - 0.45 * s; xx += 0.62 * s) {
+      var lit = r() < 0.45;
+      b.fillStyle = lit ? (r() < 0.7 ? 'rgba(255,206,130,.9)' : 'rgba(170,210,255,.75)') : 'rgba(25,20,30,.75)';
+      b.fillRect(xx, yy, 0.3 * s, 0.42 * s);
+      b.fillStyle = 'rgba(0,0,0,.3)'; b.fillRect(xx - 0.03 * s, yy + 0.42 * s, 0.36 * s, Math.max(1, 0.04 * s));
+    }
+    if (r() < 0.6) {                    // a fire escape: platforms and a zigzag of stairs
+      var fx0 = x + bw * 0.25, fw = bw * 0.45;
+      b.strokeStyle = 'rgba(20,18,24,.85)'; b.lineWidth = Math.max(1, 0.035 * s); b.beginPath();
+      for (yy = top + 1.0 * s, i = 0; yy < yW - 0.8 * s; yy += 0.72 * s, i++) {
+        b.moveTo(fx0, yy); b.lineTo(fx0 + fw, yy);
+        b.moveTo(fx0, yy - 0.22 * s); b.lineTo(fx0 + fw, yy - 0.22 * s);
+        if (yy + 0.72 * s < yW - 0.8 * s) { if (i % 2) { b.moveTo(fx0 + fw * 0.1, yy); b.lineTo(fx0 + fw * 0.9, yy + 0.72 * s); } else { b.moveTo(fx0 + fw * 0.9, yy); b.lineTo(fx0 + fw * 0.1, yy + 0.72 * s); } }
+      }
+      b.stroke();
+    }
+  }
+  // a low concrete wall, then a tall chain-link fence on steel posts
+  var wallT = yW - 0.55 * s;
+  b.fillStyle = '#5b5e66'; b.fillRect(0, wallT, w, 0.55 * s + 1);
+  b.fillStyle = 'rgba(255,255,255,.12)'; b.fillRect(0, wallT, w, Math.max(1, 0.04 * s));
+  b.fillStyle = 'rgba(0,0,0,.18)'; for (x = r() * s; x < w; x += 1.8 * s) b.fillRect(x, wallT, Math.max(1, 0.02 * s), 0.55 * s);
+  var fTop = yW - 4.2 * s;
+  mesh(b, 0, fTop, w, wallT - fTop, 0.22 * s, 'rgba(170,180,195,.32)');
+  b.fillStyle = '#8b929c';
+  for (var px = Q.bx(-2); px < w; px += 2.4 * s) b.fillRect(px, fTop - 0.06 * s, Math.max(2, 0.07 * s), wallT - fTop + 0.06 * s);
+  b.fillRect(0, fTop - 0.06 * s, w, Math.max(2, 0.06 * s));
+  b.fillRect(0, fTop + (wallT - fTop) * 0.5, w, Math.max(1, 0.03 * s));
+  lamp(b, Q, 2.6, s); lamp(b, Q, 9.8, s);
+}
+// ---- Skyline: a helipad court on top of a tower at night, the city far below, searchlights in the sky
+function paintSkyline(b, Q, r) {
+  var s = Q.s, w = Q.w, yW = Q.yW, i, x;
+  b.fillStyle = grad(b, 0, yW, ['#03050f', '#0a1230', '#16224c', '#2a3d78', '#4a5c9a']); b.fillRect(0, 0, w, yW + 2);
+  for (i = 0; i < 160; i++) { var a = r(); b.fillStyle = 'rgba(255,255,255,' + (0.3 + a * 0.6).toFixed(2) + ')'; b.fillRect(r() * w, r() * yW * 0.7, a < 0.12 ? 2 : 1.1, a < 0.12 ? 2 : 1.1); }
+  // the moon
+  var mx = Q.bx(2.4), my = Q.by(6.9), mr = 0.62 * s, gl = b.createRadialGradient(mx, my, mr * 0.5, mx, my, mr * 5);
+  gl.addColorStop(0, 'rgba(200,220,255,.35)'); gl.addColorStop(1, 'rgba(200,220,255,0)'); b.fillStyle = gl; b.fillRect(mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
+  b.fillStyle = '#eef3ff'; circ(b, mx, my, mr);
+  b.fillStyle = 'rgba(160,175,210,.35)'; circ(b, mx - 0.2 * mr, my + 0.15 * mr, 0.22 * mr); circ(b, mx + 0.3 * mr, my - 0.25 * mr, 0.14 * mr); circ(b, mx + 0.1 * mr, my + 0.45 * mr, 0.1 * mr);
+  // searchlights sweeping up from the streets
+  [[-1, 0.35], [6.5, -0.28], [12, 0.18], [17, -0.4]].forEach(function (L) {
+    var bx0 = Q.bx(L[0]), ang = L[1], len = yW * 1.2, ex = bx0 + Math.sin(ang) * len, ey = yW - Math.cos(ang) * len;
+    var bg = b.createLinearGradient(bx0, yW, ex, ey); bg.addColorStop(0, 'rgba(190,215,255,.22)'); bg.addColorStop(1, 'rgba(190,215,255,0)');
+    b.fillStyle = bg; b.beginPath(); b.moveTo(bx0 - 0.1 * s, yW); b.lineTo(bx0 + 0.1 * s, yW);
+    b.lineTo(ex + Math.cos(ang) * 1.1 * s, ey + Math.sin(ang) * 1.1 * s); b.lineTo(ex - Math.cos(ang) * 1.1 * s, ey - Math.sin(ang) * 1.1 * s); b.closePath(); b.fill();
+  });
+  // far towers, then nearer ones, their tops lit; red lights on the tallest
+  // a haze over the city glow, far below
+  var hz = b.createLinearGradient(0, yW - 3 * s, 0, yW); hz.addColorStop(0, 'rgba(90,120,200,0)'); hz.addColorStop(1, 'rgba(120,140,220,.28)'); b.fillStyle = hz; b.fillRect(0, yW - 3 * s, w, 3 * s);
+  for (i = 0; i < 4; i++) {           // a few taller towers with a red light on top
+    x = r() * w; var ty = yW - (2.6 + r() * 1.6) * s;
+    b.fillStyle = '#101836'; b.fillRect(x - 0.5 * s, ty + 0.5 * s, 1.0 * s, yW - ty); b.fillRect(x - 0.03 * s, ty, Math.max(2, 0.06 * s), 0.5 * s);
+    var rg = b.createRadialGradient(x, ty, 0, x, ty, 0.16 * s); rg.addColorStop(0, 'rgba(255,70,70,1)'); rg.addColorStop(1, 'rgba(255,70,70,0)');
+    b.fillStyle = rg; b.fillRect(x - 0.16 * s, ty - 0.16 * s, 0.32 * s, 0.32 * s);
+  }
+  skyline(b, r, Q, { col: '#141c3a', y: yW - 0.5 * s, hMin: 0.8, hMax: 2.6, wMin: 0.8, wMax: 1.8, win: ['rgba(150,190,255,.55)', 'rgba(255,214,150,.55)'], winP: 0.35, gapP: 0.35 });
+  skyline(b, r, Q, { col: '#0c1228', y: yW, hMin: 0.6, hMax: 1.6, wMin: 1.2, wMax: 2.4, win: ['rgba(255,220,160,.85)', 'rgba(140,200,255,.8)', 'rgba(255,255,255,.7)'], winP: 0.4, gapP: 0.1 });
+  // a glass railing round the roof, its top edge lit, and landing lights along the deck
+  var rT = yW - 1.1 * s;
+  b.fillStyle = 'rgba(150,200,255,.12)'; b.fillRect(0, rT, w, 1.1 * s);
+  b.fillStyle = 'rgba(200,230,255,.08)'; for (x = Q.bx(-2); x < w; x += 1.6 * s) { b.beginPath(); b.moveTo(x + 0.2 * s, rT); b.lineTo(x + 0.55 * s, rT); b.lineTo(x + 0.15 * s, yW); b.lineTo(x - 0.2 * s, yW); b.closePath(); b.fill(); }
+  b.fillStyle = '#3a4562'; for (x = Q.bx(-2); x < w; x += 1.6 * s) b.fillRect(x, rT, Math.max(2, 0.05 * s), 1.1 * s);
+  b.fillStyle = 'rgba(140,220,255,.9)'; b.fillRect(0, rT - Math.max(1.5, 0.04 * s), w, Math.max(2, 0.05 * s));
+  var eg = b.createLinearGradient(0, rT - 0.4 * s, 0, rT + 0.4 * s); eg.addColorStop(0, 'rgba(140,220,255,0)'); eg.addColorStop(0.5, 'rgba(140,220,255,.25)'); eg.addColorStop(1, 'rgba(140,220,255,0)');
+  b.fillStyle = eg; b.fillRect(0, rT - 0.4 * s, w, 0.8 * s);
+  for (x = Q.bx(-2) + 0.4 * s, i = 0; x < w; x += 0.8 * s, i++) {
+    var c = i % 4 === 0 ? '255,190,80' : '110,255,170', lg = b.createRadialGradient(x, yW - 0.05 * s, 0, x, yW - 0.05 * s, 0.18 * s);
+    lg.addColorStop(0, 'rgba(' + c + ',1)'); lg.addColorStop(1, 'rgba(' + c + ',0)'); b.fillStyle = lg; b.fillRect(x - 0.18 * s, yW - 0.23 * s, 0.36 * s, 0.36 * s);
+  }
+}
+// ---- Hero HQ: an indoor training hall: steel walls with hex panels, neon strips, a glowing crest and a balcony crowd
+function hexPath(b, x, y, r) { b.beginPath(); for (var k = 0; k < 6; k++) { var a = Math.PI / 6 + k * Math.PI / 3; b.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } b.closePath(); }
+function paintHQ(b, Q, r) {
+  var s = Q.s, w = Q.w, yW = Q.yW, i, x, y;
+  b.fillStyle = grad(b, 0, yW, ['#05060e', '#0b1024', '#121a38', '#18214a']); b.fillRect(0, 0, w, yW + 2);
+  // hex panels on the upper wall
+  var hr = 0.55 * s, hw = hr * Math.sqrt(3);
+  b.lineWidth = Math.max(1, 0.02 * s);
+  for (y = Q.by(9), i = 0; y < yW - 2.6 * s; y += hr * 1.5, i++) for (x = (i % 2) * hw / 2 - hw; x < w + hw; x += hw) {
+    hexPath(b, x, y, hr * 0.94); b.fillStyle = r() < 0.08 ? 'rgba(90,200,255,.12)' : 'rgba(255,255,255,.025)'; b.fill();
+    b.strokeStyle = 'rgba(110,200,255,.12)'; b.stroke();
+  }
+  // vertical neon strips
+  for (x = Q.bx(-1.5), i = 0; x < w; x += 3.4 * s, i++) {
+    var nc = i % 2 ? '255,80,200' : '80,220,255', ng = b.createLinearGradient(x - 0.35 * s, 0, x + 0.35 * s, 0);
+    ng.addColorStop(0, 'rgba(' + nc + ',0)'); ng.addColorStop(0.5, 'rgba(' + nc + ',.35)'); ng.addColorStop(1, 'rgba(' + nc + ',0)');
+    b.fillStyle = ng; b.fillRect(x - 0.35 * s, Q.by(9.5), 0.7 * s, yW - 2.6 * s - Q.by(9.5));
+    b.fillStyle = 'rgba(' + nc + ',.95)'; b.fillRect(x - Math.max(1, 0.025 * s), Q.by(9.5), Math.max(2, 0.05 * s), yW - 2.6 * s - Q.by(9.5));
+  }
+  // the crest: a glowing hexagon with a star, on the wall behind the court
+  var cx = Q.bx(4.2), cy = Q.by(6.5), cr = 1.15 * s;
+  var cg = b.createRadialGradient(cx, cy, cr * 0.2, cx, cy, cr * 2.6); cg.addColorStop(0, 'rgba(120,220,255,.35)'); cg.addColorStop(1, 'rgba(120,220,255,0)');
+  b.fillStyle = cg; b.fillRect(cx - cr * 2.6, cy - cr * 2.6, cr * 5.2, cr * 5.2);
+  b.save(); b.shadowColor = 'rgba(120,230,255,.95)'; b.shadowBlur = 0.3 * s;
+  hexPath(b, cx, cy, cr); b.lineWidth = Math.max(2, 0.08 * s); b.strokeStyle = '#8ef0ff'; b.stroke();
+  hexPath(b, cx, cy, cr * 0.8); b.lineWidth = Math.max(1, 0.03 * s); b.stroke();
+  b.fillStyle = '#ffd24a'; b.shadowColor = 'rgba(255,210,74,.9)';
+  b.beginPath(); for (var k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, rr0 = k % 2 ? cr * 0.24 : cr * 0.56; b.lineTo(cx + Math.cos(a) * rr0, cy + Math.sin(a) * rr0); } b.closePath(); b.fill();
+  b.restore();
+  // a balcony of seats behind a lit glass front
+  var top = yW - 2.6 * s, rows = 3, rh = (yW - 0.55 * s - top) / rows;
+  b.fillStyle = '#10152c'; b.fillRect(0, top, w, yW - top);
+  for (i = 0; i < rows; i++) { var ry = top + i * rh; b.fillStyle = i % 2 ? '#1a2142' : '#161d3b'; b.fillRect(0, ry, w, rh); b.fillStyle = 'rgba(0,0,0,.3)'; b.fillRect(0, ry + rh - Math.max(2, 0.05 * s), w, Math.max(2, 0.05 * s)); }
+  b.fillStyle = 'rgba(255,90,210,.9)'; b.fillRect(0, top - Math.max(1.5, 0.04 * s), w, Math.max(2, 0.05 * s));
+  Q.rows = { top: top, rh: rh, n: rows, glass: yW - 0.55 * s };
+  b.fillStyle = '#0c1024'; b.fillRect(0, yW - 0.55 * s, w, 0.55 * s);
+  b.fillStyle = 'rgba(80,220,255,.95)'; b.fillRect(0, yW - 0.55 * s, w, Math.max(2, 0.04 * s));
+  b.fillStyle = 'rgba(80,220,255,.35)'; for (x = Q.bx(-2); x < w; x += 0.9 * s) b.fillRect(x, yW - 0.4 * s, 0.5 * s, Math.max(1, 0.03 * s));
+}
 // the crowd is drawn every frame (it jumps on big plays); here we just place people
 function placePeople(court, Q, r) {
   var P = [], s = Q.s, x, i;
@@ -1991,14 +2239,14 @@ function placePeople(court, Q, r) {
   var skins = ['#f3d2b5', '#e9b98f', '#c58b62', '#8a5a3b', '#5b3a29', '#d9a27a'];
   var hairs = ['#20140f', '#5a3b22', '#c9772f', '#17100c', '#2b1710', '#e9e1d0'];
   function add(x, y, k, seat) { P.push({ x: x, y: y, k: k, shirt: shirts[(r() * shirts.length) | 0], skin: skins[(r() * skins.length) | 0], hair: hairs[(r() * hairs.length) | 0], ph: r() * 6.28, seat: seat, cap: r() < 0.2, arms: r() }); }
-  if (court === 2) {
+  if (Q.rows) {
     var rows = Q.rows;
     for (i = 0; i < rows.n; i++) {
       var yy = rows.top + (i + 1) * rows.rh - 0.08 * s, k = 0.58 + i * 0.05;
       for (x = Q.bx(-2.2) + r() * 0.3 * s; x < Q.w + s; x += (0.52 + r() * 0.5) * s) if (r() < 0.86) add(x, yy, k, true);
     }
   } else {
-    var n = court === 0 ? 7 : 9, spots = [];
+    var n = [7, 9, 9, 9, 5, 9][court] || 7, spots = [];
     for (i = 0; i < n; i++) spots.push(-1.6 + i * (17.5 / n) + r() * 1.2);
     spots.forEach(function (sx) { if (sx > 12.3 && sx < 16.2) return; add(Q.bx(sx), Q.yW + 0.04 * s, 0.86 + r() * 0.12, false); });
   }
@@ -2027,16 +2275,31 @@ function paintFloor(b, Q, T, r) {
     }
   } else {
     b.fillStyle = T.speck;
-    for (i = 0; i < w * (yN - yF) / 90; i++) b.fillRect(r() * x1, yF + r() * (yN - yF), 1.5, 1.5);
-    // a pool of light on the court: warm from the string lights on the roof, sun on the park
-    var pc = T.gloss ? '255,190,130' : '255,250,220', pl = b.createRadialGradient(bx(9), bz(-1), 0, bx(9), bz(-1), 8 * s);
-    pl.addColorStop(0, 'rgba(' + pc + ',' + (T.gloss ? '.16' : '.12') + ')'); pl.addColorStop(1, 'rgba(' + pc + ',0)');
-    b.save(); b.beginPath(); b.rect(0, yF, x1, yN - yF); b.clip(); b.translate(0, bz(-1)); b.scale(1, 0.3); b.translate(0, -bz(-1)); b.fillStyle = pl; b.fillRect(0, bz(-1) - 8 * s, x1, 16 * s); b.restore();
+    for (i = 0; i < w * (yN - yF) / (T.asphalt ? 30 : 90); i++) b.fillRect(r() * x1, yF + r() * (yN - yF), 1.5, 1.5);
+    if (T.asphalt) {                  // patched and cracked blacktop
+      for (i = 0; i < 7; i++) { b.fillStyle = r() < 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.035)'; b.beginPath(); b.ellipse(r() * x1, yF + r() * (yN - yF), (0.6 + r() * 1.6) * s, (0.3 + r() * 0.6) * K * s * 3, 0, 0, 6.2832); b.fill(); }
+      b.strokeStyle = 'rgba(10,10,12,.45)'; b.lineWidth = Math.max(1, 0.02 * s);
+      for (i = 0; i < 9; i++) { var cx0 = r() * x1, cy0 = yF + r() * (yN - yF); b.beginPath(); b.moveTo(cx0, cy0); for (var q = 0; q < 5; q++) { cx0 += (r() - 0.3) * 0.7 * s; cy0 += (r() - 0.5) * 0.3 * s; b.lineTo(cx0, cy0); } b.stroke(); }
+    }
+    if (T.neon) {                     // a glowing grid set into a glass floor
+      b.strokeStyle = 'rgba(90,200,255,.13)'; b.lineWidth = 1; b.beginPath();
+      for (var gz = -7.5; gz <= 7.5; gz += 1.5) { b.moveTo(0, bz(gz)); b.lineTo(x1, bz(gz)); }
+      for (var gx = 0; gx <= C.base; gx += 1.5) { b.moveTo(bx(gx), yF); b.lineTo(bx(gx), yN); }
+      b.stroke();
+    }
+    // pools of light on the court: warm from the string lights on the roof, sun on the park, or the court's own lamps
+    var pools = T.pools || [[9, T.gloss ? '255,190,130' : '255,250,220', T.gloss ? 0.16 : 0.12]];
+    pools.forEach(function (P) {
+      var pl = b.createRadialGradient(bx(P[0]), bz(-1), 0, bx(P[0]), bz(-1), 8 * s);
+      pl.addColorStop(0, 'rgba(' + P[1] + ',' + P[2] + ')'); pl.addColorStop(1, 'rgba(' + P[1] + ',0)');
+      b.save(); b.beginPath(); b.rect(0, yF, x1, yN - yF); b.clip(); b.translate(0, bz(-1)); b.scale(1, 0.3); b.translate(0, -bz(-1)); b.fillStyle = pl; b.fillRect(0, bz(-1) - 8 * s, x1, 16 * s); b.restore();
+    });
   }
   // paint (the key)
   b.fillStyle = T.paint; b.fillRect(bx(C.ft), bz(-2.45), x1 - bx(C.ft), bz(2.45) - bz(-2.45));
-  // lines
+  // lines (glowing on a neon court)
   b.strokeStyle = T.line; b.lineWidth = Math.max(1.5, 0.05 * s); b.lineCap = 'butt';
+  if (T.neon) { b.shadowColor = 'rgba(80,220,255,.9)'; b.shadowBlur = Math.max(4, 0.18 * s); }
   function ell(x, rx, a0, a1) { b.beginPath(); b.ellipse(bx(x), bz(0), rx * s, rx * K * s, 0, a0, a1); b.stroke(); }
   b.beginPath(); b.moveTo(0, yF); b.lineTo(x1, yF); b.moveTo(0, yN); b.lineTo(x1, yN); b.moveTo(x1, yF); b.lineTo(x1, yN); b.moveTo(bx(0), yF); b.lineTo(bx(0), yN); b.stroke();
   ell(0, 1.8, 0, Math.PI * 2);
@@ -2049,6 +2312,7 @@ function paintFloor(b, Q, T, r) {
   ell(C.rimX, 1.25, Math.PI / 2, Math.PI * 1.5);
   b.lineWidth = Math.max(1.5, 0.04 * s);
   [10.35, 11.2, 12.05].forEach(function (hx) { b.beginPath(); b.moveTo(bx(hx), bz(-2.45)); b.lineTo(bx(hx), bz(-2.75)); b.moveTo(bx(hx), bz(2.45)); b.lineTo(bx(hx), bz(2.75)); b.stroke(); });
+  b.shadowBlur = 0; b.shadowColor = 'transparent';
   // where the wall meets the floor
   b.fillStyle = grad(b, yW, yW + 0.35 * s, ['rgba(0,0,0,.35)', 'rgba(0,0,0,0)']); b.fillRect(0, yW, w, 0.35 * s);
   // near edge darkens toward the viewer
@@ -2084,14 +2348,14 @@ function paintHoop(b, Q, T) {
 }
 
 function buildBg() {
-  var court = G.cfg ? G.cfg.court : save.court, T = COURTS[court];
+  var court = clamp((G.cfg ? G.cfg.court : save.court) | 0, 0, COURTS.length - 1), T = COURTS[court];
   var x0 = Math.min(V.x0, -2.4), x1 = Math.max(V.x0 + V.vw, 16.9), s = V.s, w = Math.ceil((x1 - x0) * s), H = V.H;
   var c = BG.c && BG.c.width === Math.round(w * V.dpr) && BG.c.height === Math.round(H * V.dpr) ? BG.c : mkCanvas(w * V.dpr, H * V.dpr);
   var b = c.getContext('2d'); b.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); b.clearRect(0, 0, w, H);
   var Q = { s: s, w: w, H: H, bx: function (x) { return (x - x0) * s; }, by: function (y) { return V.fy - y * s; }, bz: function (z) { return V.fy + z * K * s; } };
   Q.yW = Q.bz(-9);
   var r = rng(17 + court * 101);
-  if (court === 0) paintRoof(b, Q, r); else if (court === 1) paintPark(b, Q, r); else paintGym(b, Q, r);
+  [paintRoof, paintPark, paintGym, paintBlacktop, paintSkyline, paintHQ][court](b, Q, r);
   BG.people = placePeople(court, Q, r);
   paintFloor(b, Q, T, r);
   paintHoop(b, Q, T);
@@ -2105,8 +2369,8 @@ function mkAnim() { return { ph: 0, blink: 2, bl: 0, wasGr: true, meter: null, h
 var FX = [], POPS = [];
 // Looks only, worked out here from what the core reports (never sent online, never fed back into the match):
 // who is on fire (3 baskets in a row), the net's spring, the ball's trail, the arena flash and the crowd's cameras.
-var LOOK = { fire: [0, 0], net: 0, netV: 0, trail: [], tq: -1, tby: -1, flash: 0, flashC: '255,255,255', cams: [], jw: '', jc: '#fff', jt: 0 };
-function lookReset() { LOOK.fire = [0, 0]; LOOK.net = LOOK.netV = 0; LOOK.trail.length = 0; LOOK.tq = -1; LOOK.tby = -1; LOOK.flash = 0; LOOK.cams.length = 0; LOOK.jt = 0; }
+var LOOK = { fire: [0, 0], net: 0, netV: 0, trail: [], tq: -1, tby: -1, flash: 0, flashC: '255,255,255', cams: [], jw: '', jc: '#fff', jt: 0, beam: null };
+function lookReset() { LOOK.beam = null; LOOK.fire = [0, 0]; LOOK.net = LOOK.netV = 0; LOOK.trail.length = 0; LOOK.tq = -1; LOOK.tby = -1; LOOK.flash = 0; LOOK.cams.length = 0; LOOK.jt = 0; }
 function arenaFlash(a, rgb) { LOOK.flash = Math.max(LOOK.flash, a); LOOK.flashC = rgb || '255,255,255'; }
 function jumbo(word, col) { LOOK.jw = word; LOOK.jc = col || '#fff'; LOOK.jt = 1.8; }
 
@@ -2315,6 +2579,14 @@ function headDraw(c, x, y, r, ch, J, an, lw) {
   c.fillStyle = OL; dot(c, x - 0.1 * r, y - 0.05 * r, 0.21 * r + lw * 0.8); c.fillStyle = sh(ch.skin, 0.86); dot(c, x - 0.1 * r, y - 0.05 * r, 0.21 * r);
   // eye, brow, mouth
   var ex = x + 0.5 * r, ey = y + 0.12 * r;
+  if (ch.mask) {                      // a hero's mask: a band across the eyes, tied at the back
+    c.fillStyle = OL; c.beginPath(); c.moveTo(x - 0.9 * r, ey + 0.05 * r); c.lineTo(x - 1.55 * r + an.hair * 0.4 * r, ey - 0.05 * r); c.lineTo(x - 1.35 * r + an.hair * 0.3 * r, ey - 0.32 * r); c.closePath(); c.fill();
+    c.fillStyle = ch.mask; c.beginPath(); c.moveTo(x - 0.9 * r, ey); c.lineTo(x - 1.48 * r + an.hair * 0.4 * r, ey - 0.07 * r); c.lineTo(x - 1.3 * r + an.hair * 0.3 * r, ey - 0.27 * r); c.closePath(); c.fill();
+    c.save(); c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.clip();
+    c.fillStyle = ch.mask; c.beginPath(); c.moveTo(x - r, ey - 0.2 * r); c.lineTo(x + r, ey - 0.26 * r); c.lineTo(x + r, ey + 0.26 * r); c.lineTo(x - r, ey + 0.22 * r); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 0.05 * r; c.stroke();
+    c.restore();
+  }
   if (J.dizzy) {
     c.strokeStyle = OL; c.lineWidth = 0.07 * r; ln(c, ex - 0.12 * r, ey - 0.12 * r, ex + 0.12 * r, ey + 0.12 * r); ln(c, ex - 0.12 * r, ey + 0.12 * r, ex + 0.12 * r, ey - 0.12 * r);
   } else if (an.bl > 0) {
@@ -2327,6 +2599,50 @@ function headDraw(c, x, y, r, ch, J, an, lw) {
   ln(c, ex - 0.2 * r, ey + 0.34 * r + (J.brow ? 0.04 * r : 0), ex + 0.18 * r, ey + 0.32 * r - (J.brow ? 0.08 * r : 0));
   if (J.mouth) { c.fillStyle = '#3a1212'; c.beginPath(); c.ellipse(x + 0.68 * r, y - 0.44 * r, 0.12 * r, 0.14 * r, 0, 0, 6.2832); c.fill(); }
   else { c.lineWidth = 0.06 * r; ln(c, x + 0.52 * r, y - 0.45 * r, x + 0.78 * r, y - 0.4 * r); }
+}
+// ---- heroes: colour helpers, the cape, the chest emblem
+var RGB = {};
+function rgbOf(hex) { if (RGB[hex]) return RGB[hex]; var n = parseInt(hex.slice(1), 16); return (RGB[hex] = (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255)); }
+var POWD = { volt: 'Power: 4 s of extra speed, and dashes with no wait', rocket: 'Power: 5 s of higher jumps and dunks from far out', magnet: 'Power: 6 s of shots pulled into the rim and loose balls pulled to his hands',
+  freeze: 'Power: freezes a nearby player in ice', fire: 'Power: his next shot is a fireball that can’t be blocked', shield: 'Power: 5 s force field: no steals, no ankle-breakers, a bigger block' };
+var POWN = { volt: 'OVERDRIVE', rocket: 'ROCKET HOPS', magnet: 'MAGNET HANDS', freeze: 'DEEP FREEZE', fire: 'FIREBALL', shield: 'FORCE FIELD' };
+function powDur(p) { return R.POW[p.pw] || 4; }
+function cape(c, p, ch, h, shx, shy, hy, lw, T) {
+  var fl = clamp(Math.abs(p.vx || 0) / 5 + (p.gr === false ? 0.35 : 0), 0, 1), wv = Math.sin((T || 0) * 9 + (p.i || 0)) * 0.025 * h * (0.4 + fl);
+  var L = 0.5 * h, bx = shx - 0.1 * h - fl * 0.36 * h, by = shy - L * (1 - fl * 0.5);
+  c.beginPath(); c.moveTo(shx + 0.03 * h, shy + 0.01 * h);
+  c.quadraticCurveTo(bx + 0.18 * h, (shy + by) / 2, bx + 0.12 * h, by - 0.01 * h + wv);
+  c.quadraticCurveTo(bx + 0.02 * h, by - 0.05 * h - wv, bx - 0.08 * h, by + 0.03 * h + wv);
+  c.quadraticCurveTo(bx - 0.04 * h - fl * 0.04 * h, (shy + by) / 2 + 0.05 * h, shx - 0.05 * h, shy);
+  c.closePath();
+  c.strokeStyle = OL; c.lineWidth = 2 * lw; c.stroke();
+  var cg = c.createLinearGradient(shx, shy, bx, by); cg.addColorStop(0, sh(ch.cape, 0.7)); cg.addColorStop(1, ch.cape);
+  c.fillStyle = cg; c.fill();
+}
+// the emblem in screen pixels, centred on (0, 0), R about half its size
+function emblem(c, kind, R, bg, fg, glow) {
+  c.lineJoin = 'round';
+  c.fillStyle = OL; c.beginPath(); c.arc(0, 0, R * 1.12, 0, 6.2832); c.fill();
+  c.fillStyle = bg; c.beginPath(); c.arc(0, 0, R, 0, 6.2832); c.fill();
+  c.fillStyle = fg; c.strokeStyle = fg; var k;
+  if (kind === 'bolt') { c.beginPath(); [[-0.15, -0.85], [0.45, -0.85], [0.1, -0.15], [0.5, -0.15], [-0.35, 0.9], [-0.05, 0.1], [-0.45, 0.1]].forEach(function (q, j) { c[j ? 'lineTo' : 'moveTo'](q[0] * R, q[1] * R); }); c.closePath(); c.fill(); }
+  else if (kind === 'star') { c.beginPath(); for (k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, r0 = k % 2 ? R * 0.33 : R * 0.78; c.lineTo(Math.cos(a) * r0, Math.sin(a) * r0); } c.closePath(); c.fill(); }
+  else if (kind === 'magnet') {
+    c.lineWidth = R * 0.34; c.lineCap = 'butt'; c.beginPath(); c.arc(0, -0.05 * R, R * 0.42, 0, Math.PI); c.stroke();
+    c.beginPath(); c.moveTo(-R * 0.42, -0.05 * R); c.lineTo(-R * 0.42, -0.55 * R); c.moveTo(R * 0.42, -0.05 * R); c.lineTo(R * 0.42, -0.55 * R); c.stroke();
+    c.fillStyle = '#e6eef2'; c.fillRect(-R * 0.59, -0.75 * R, R * 0.34, R * 0.24); c.fillRect(R * 0.25, -0.75 * R, R * 0.34, R * 0.24);
+  } else if (kind === 'flake') {
+    c.lineWidth = R * 0.14; c.lineCap = 'round'; c.beginPath();
+    for (k = 0; k < 3; k++) { var a2 = k * Math.PI / 3, ca = Math.cos(a2) * R * 0.78, sa = Math.sin(a2) * R * 0.78; c.moveTo(-ca, -sa); c.lineTo(ca, sa); }
+    for (k = 0; k < 6; k++) { var a3 = k * Math.PI / 3, px = Math.cos(a3) * R * 0.5, py = Math.sin(a3) * R * 0.5; c.moveTo(px, py); c.lineTo(px + Math.cos(a3 + 0.8) * R * 0.22, py + Math.sin(a3 + 0.8) * R * 0.22); c.moveTo(px, py); c.lineTo(px + Math.cos(a3 - 0.8) * R * 0.22, py + Math.sin(a3 - 0.8) * R * 0.22); }
+    c.stroke();
+  } else if (kind === 'flame') {
+    c.beginPath(); c.moveTo(0, -0.85 * R); c.bezierCurveTo(0.55 * R, -0.3 * R, 0.6 * R, 0.25 * R, 0.4 * R, 0.55 * R); c.quadraticCurveTo(0, 0.95 * R, -0.4 * R, 0.55 * R);
+    c.bezierCurveTo(-0.6 * R, 0.2 * R, -0.35 * R, -0.1 * R, -0.1 * R, -0.25 * R); c.quadraticCurveTo(0.05 * R, -0.5 * R, 0, -0.85 * R); c.fill();
+    c.fillStyle = glow; c.beginPath(); c.ellipse(0, 0.42 * R, 0.2 * R, 0.3 * R, 0, 0, 6.2832); c.fill();
+  } else if (kind === 'hex') {
+    c.lineWidth = R * 0.16; hexPath(c, 0, 0, R * 0.68); c.stroke(); hexPath(c, 0, 0, R * 0.32); c.fill();
+  }
 }
 // draws one baller with the feet at screen point (sx, sy) and sc pixels per metre; mid() runs between the head and the
 // near arm, so a held ball sits under the hand.
@@ -2346,6 +2662,7 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
   var knB = ik(hipB[0], hipB[1], J.fB[0], J.fB[1] + ank, lL1, lL2, 1), knF = ik(hipF[0], hipF[1], J.fF[0], J.fF[1] + ank, lL1, lL2, 1);
   function frame() { c.translate(sx, sy); c.scale(sc * f, -sc); if (J.rot) c.rotate(J.rot); c.lineCap = 'round'; c.lineJoin = 'round'; }
   c.save(); frame();
+  if (ch.cape) cape(c, p, ch, h, shx, shy, hy, lw, T);
   arm(c, shB, elB, skinD, h, lw);
   leg(c, hipB, knB, J.fB, skinD, sh(ch.shorts, 0.78), sh(ch.trim, 0.8), sh(ch.shoe, 0.8), ch.sole, h, lw, J.toeB);
   // neck, then the jersey over it
@@ -2362,9 +2679,12 @@ function drawPlayer(c, p, i, S, T, sx, sy, sc, mid) {
     var nx = (t0x + t1x) / 2 + 0.01 * h, ny = (t0y + t1y) / 2 + 0.02 * h;
     c.save(); c.translate(nx, ny); c.scale(f / sc, -1 / sc);
     var fs = Math.round(0.095 * h * sc);
+    if (ch.emblem) { emblem(c, ch.emblem, fs * 0.62, ch.trim, ch.emblem === 'flake' || ch.emblem === 'star' ? sh(ch.jersey, 0.6) : ch.jersey, ch.glow); c.restore(); fs = 0; }
+    if (fs) {
     c.font = fs + 'px "Lilita One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.lineWidth = Math.max(2, fs * 0.18); c.strokeStyle = sh(ch.jersey, 0.55); c.strokeText(String(ch.num), 0, 0);
     c.fillStyle = ch.trim; c.fillText(String(ch.num), 0, 0); c.restore();
+    }
   }
   // shorts waist
   c.strokeStyle = OL; c.lineWidth = 0.175 * h * BULK + 2 * lw; ln(c, sa * 0.05 * h, hy + 0.05 * h, -sa * 0.02 * h, hy - 0.025 * h);
@@ -2413,6 +2733,10 @@ function fx(kind, x, y, n, o) {
       case 'ring': q.life = o.small ? 0.3 : 0.45; q.col = o.col || '255,255,255'; q.r = o.small ? 0.5 : 1; break;
       case 'star': q.vx = (Math.random() - 0.5) * 0.7; q.vy = (Math.random() - 0.5) * 0.7 + 0.3; q.life = 0.45 + Math.random() * 0.4; q.r = 0.045 + Math.random() * 0.05; break;
       case 'swish': q.vx = (Math.random() - 0.5) * 1.2; q.vy = -1.6 - Math.random() * 1.4; q.life = 0.32; q.x += (Math.random() - 0.5) * 0.3; break;
+      // hero powers: a soft glowing dot in the power's colour (jets, sparkles, snow), a jagged spark, a shard of ice
+      case 'orb': q.col = o.col || '255,255,255'; q.vx = (o.vx || 0) + (Math.random() - 0.5) * (o.sp || 0.6); q.vy = (o.vy || 0) + (Math.random() - 0.5) * (o.sp || 0.6); q.life = (o.life || 0.45) * (0.7 + Math.random() * 0.6); q.r = (o.r || 0.07) * (0.7 + Math.random() * 0.6); q.g = o.g || 0; break;
+      case 'zap': q.col = o.col || '255,230,90'; q.life = 0.12 + Math.random() * 0.1; q.r = 0.18 + Math.random() * 0.25; q.seed = Math.random() * 1000; break;
+      case 'shard': q.col = o.col || '210,245,255'; q.vx = Math.cos(a) * sp * 1.2; q.vy = Math.sin(a) * sp + 1.5; q.life = 0.5 + Math.random() * 0.4; q.g = 9; q.vr = (Math.random() - 0.5) * 16; q.r = 0.05 + Math.random() * 0.06; break;
     }
     FX.push(q);
   }
@@ -2440,9 +2764,19 @@ function drawFX() {
     else if (q.k === 'conf') { g.save(); g.translate(x, y); g.rotate(q.rot); g.globalAlpha = Math.min(1, (1 - u) * 3); g.fillStyle = q.col; g.fillRect(-q.r * s, -q.r * s * 0.5, q.r * s * 2, q.r * s); g.restore(); }
     else if (q.k === 'ring') { var rr1 = (0.2 + 1.5 * u * q.r) * s; g.strokeStyle = 'rgba(' + q.col + ',' + (0.85 * (1 - u)).toFixed(3) + ')'; g.lineWidth = Math.max(2, 0.07 * s * (1 - u)); g.beginPath(); g.ellipse(x, y, rr1, rr1 * (q.r < 1 ? 1 : 0.5), 0, 0, 6.2832); g.stroke(); }
     else if (q.k === 'star') { g.fillStyle = 'rgba(255,242,168,' + (1 - u).toFixed(3) + ')'; starPath(g, x, y, q.r * s * (1 - u * 0.5)); g.fill(); }
+    else if (q.k === 'shard') { g.save(); g.translate(x, y); g.rotate(q.rot); g.globalAlpha = Math.min(1, (1 - u) * 2); g.fillStyle = 'rgba(' + q.col + ',.9)'; g.beginPath(); g.moveTo(0, -q.r * s); g.lineTo(q.r * s * 0.45, 0); g.lineTo(0, q.r * s); g.lineTo(-q.r * s * 0.45, 0); g.closePath(); g.fill(); g.restore(); }
     else if (q.k === 'swish') { g.strokeStyle = 'rgba(255,255,255,' + (0.7 * (1 - u)).toFixed(3) + ')'; g.lineWidth = Math.max(1.2, 0.025 * s); ln(g, x, y, x - q.vx * 0.06 * s, y + q.vy * 0.06 * s); }
   }
   g.globalCompositeOperation = 'lighter';
+  for (k = 0; k < FX.length; k++) {
+    q = FX[k]; if (q.k !== 'orb' && q.k !== 'zap') continue;
+    u = q.t / q.life; x = X(q.x); y = Y(q.y);
+    if (q.k === 'orb') { g.fillStyle = 'rgba(' + q.col + ',' + (0.6 * (1 - u)).toFixed(3) + ')'; circ(g, x, y, q.r * s * (1 - u * 0.4)); g.fillStyle = 'rgba(255,255,255,' + (0.45 * (1 - u)).toFixed(3) + ')'; circ(g, x, y, q.r * s * 0.4 * (1 - u)); }
+    else {                              // a jagged spark: a few random kinks, redrawn each frame so it flickers
+      g.strokeStyle = 'rgba(' + q.col + ',' + (1 - u).toFixed(3) + ')'; g.lineWidth = Math.max(1.2, 0.025 * s); g.beginPath(); g.moveTo(x, y);
+      var zx = x, zy = y; for (var zz = 0; zz < 4; zz++) { zx += (Math.random() - 0.3) * q.r * s * 0.5; zy += (Math.random() - 0.5) * q.r * s * 0.6; g.lineTo(zx, zy); } g.stroke();
+    }
+  }
   for (k = 0; k < FX.length; k++) {
     q = FX[k]; if (q.k !== 'flame') continue;
     u = q.t / q.life; x = X(q.x); y = Y(q.y);
@@ -2554,7 +2888,7 @@ function drawPeople(T) {
   }
 }
 // ---- the trail behind a shot: white, green after a perfect release, flames when the shooter is on fire
-function onFireBall(S) { var b = S.ball; return b.hot || (b.mode === 'hold' && LOOK.fire[b.hold]) || ((b.mode === 'shot' || b.mode === 'dead') && b.by >= 0 && LOOK.fire[b.by]); }
+function onFireBall(S) { var b = S.ball; return b.hot || b.fire || (b.mode === 'hold' && R.pwOn(S.P[b.hold], 'fire')) || (b.mode === 'hold' && LOOK.fire[b.hold]) || ((b.mode === 'shot' || b.mode === 'dead') && b.by >= 0 && LOOK.fire[b.by]); }
 function drawTrail(S) {
   var t = LOOK.trail, n = t.length / 2; if (n < 3) return;
   var fire = onFireBall(S), col = fire ? '255,150,50' : LOOK.tq === 2 ? '110,240,160' : S.gold || moneyBall() ? '255,214,74' : '255,246,232';
@@ -2591,7 +2925,7 @@ function drawReflections(S, T) {
 }
 // ---- the screen hung over the Gym court: the score, and the word for every big play
 function drawJumbo(S, T) {
-  if (!BG.T || !BG.T.wood) return;
+  if (!BG.T || !BG.T.jumbo) return;
   var s = V.s, x0 = X(7.45), x1 = X(9.05), y0 = Y(6.3), y1 = Y(4.95), w = x1 - x0, h = y1 - y0;
   if (x1 < 0 || x0 > V.W || y1 < 0) return;
   g.strokeStyle = '#3b4266'; g.lineWidth = Math.max(1.5, 0.03 * s);
@@ -2614,7 +2948,9 @@ function drawJumbo(S, T) {
     g.fillStyle = SEAT[0]; g.fillText(String(S.score[0]), ix + iw * 0.27, iy + ih * 0.53);
     g.fillStyle = G.cfg.mode === 'bot' ? LVC[G.cfg.lvl] : SEAT[1]; g.fillText(String(S.score[1]), ix + iw * 0.73, iy + ih * 0.53);
     g.fillStyle = 'rgba(255,246,232,.35)'; g.fillText('-', cx, iy + ih * 0.5);
-    g.font = '900 ' + Math.round(ih * 0.13) + 'px Nunito,sans-serif'; g.fillStyle = 'rgba(255,246,232,.6)'; g.fillText(S.P[0].ch.n.toUpperCase() + '  ·  ' + S.P[1].ch.n.toUpperCase(), cx, iy + ih * 0.86);
+    var nmT = S.P[0].ch.n.toUpperCase() + '  ·  ' + S.P[1].ch.n.toUpperCase(), nfs = Math.round(ih * 0.13);
+    g.font = '900 ' + nfs + 'px Nunito,sans-serif'; var nw = g.measureText(nmT).width; if (nw > iw * 0.92) g.font = '900 ' + Math.max(6, Math.floor(nfs * iw * 0.92 / nw)) + 'px Nunito,sans-serif';
+    g.fillStyle = 'rgba(255,246,232,.6)'; g.fillText(nmT, cx, iy + ih * 0.86);
   } else {
     var so = G.so && G.so.on && !G.demo, txt = so ? String(G.so.pts) : S && S.prac && !G.demo ? String(G.pr.streak) : 'RIMSHOT';
     g.font = Math.round(Math.min(ih * 0.5, iw / 5)) + 'px ' + F; g.fillStyle = '#ff7a1a'; g.fillText(txt, cx, cy - (so || S && S.prac && !G.demo ? ih * 0.08 : 0));
@@ -2624,12 +2960,69 @@ function drawJumbo(S, T) {
   g.fillStyle = 'rgba(255,255,255,.04)'; for (var yy = iy; yy < iy + ih; yy += 3) g.fillRect(ix, yy, iw, 1);
   g.restore();
 }
+// ---- hero powers on screen: a glow while a power runs, then (over the player) ice, the force field and the magnet's pull
+function heroAura(p, T) {
+  var ch = p.ch; if (!ch.hero) return;
+  var on = p.pwT > 0, ready = p.heat >= 1 && !on && !V.fxLow; if (!on && !ready) return;
+  var s = V.s, cx = X(p.x), cy = Y(p.y + p.h * 0.55), pulse = 0.75 + 0.25 * Math.sin(T * (on ? 10 : 5)), rr0 = p.h * 0.75 * s;
+  var gl = g.createRadialGradient(cx, cy, rr0 * 0.15, cx, cy, rr0);
+  gl.addColorStop(0, 'rgba(' + rgbOf(ch.glow) + ',' + ((on ? 0.42 : 0.18) * pulse).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(' + rgbOf(ch.glow) + ',0)');
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gl; g.beginPath(); g.ellipse(cx, cy, rr0 * 0.75, rr0, 0, 0, 6.2832); g.fill(); g.restore();
+}
+function heroOver(S, p, T) {
+  var s = V.s, cx = X(p.x), k;
+  if (p.frozen > 0) {                 // Deep Freeze: a block of ice round the player
+    var top = Y(p.y + p.h * 1.12), bot = Y(p.y) + 0.05 * s, w = 0.95 * s, a = clamp(p.frozen / 0.25, 0, 1);
+    g.save(); g.globalAlpha = 0.85 * a;
+    var ig = g.createLinearGradient(cx - w / 2, top, cx + w / 2, bot); ig.addColorStop(0, 'rgba(225,248,255,.55)'); ig.addColorStop(0.5, 'rgba(150,215,255,.35)'); ig.addColorStop(1, 'rgba(110,190,255,.5)');
+    g.fillStyle = ig; rr(g, cx - w / 2, top, w, bot - top, 0.12 * s); g.fill();
+    g.strokeStyle = 'rgba(240,252,255,.9)'; g.lineWidth = Math.max(1.5, 0.03 * s); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = Math.max(1, 0.018 * s);
+    ln(g, cx - w * 0.32, top + 0.1 * s, cx - w * 0.1, top + 0.55 * s); ln(g, cx + w * 0.2, bot - 0.2 * s, cx + w * 0.34, bot - 0.75 * s); ln(g, cx + w * 0.34, bot - 0.75 * s, cx + w * 0.12, bot - 1.0 * s);
+    g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(cx - w * 0.38, top + 0.08 * s, Math.max(2, 0.05 * s), (bot - top) * 0.6);
+    g.restore();
+  }
+  if (R.pwOn(p, 'shield')) {          // Force Field: a hex-patterned bubble that flickers as it runs out
+    var a2 = p.pwT < 1 ? (Math.sin(T * 40) > 0 ? 0.5 : 1) : 1, ry = p.h * 0.68 * s, rx = ry * 0.68, cy = Y(p.y + p.h * 0.55);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a2;
+    var bg2 = g.createRadialGradient(cx, cy, ry * 0.4, cx, cy, ry); bg2.addColorStop(0, 'rgba(125,255,176,0)'); bg2.addColorStop(1, 'rgba(125,255,176,.28)');
+    g.fillStyle = bg2; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 6.2832); g.fill();
+    g.strokeStyle = 'rgba(160,255,200,.75)'; g.lineWidth = Math.max(1.5, 0.03 * s); g.stroke();
+    if (!V.fxLow) {                   // the hex pattern: one path, one stroke (dropped on slow machines)
+      g.save(); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 6.2832); g.clip();
+      g.strokeStyle = 'rgba(160,255,200,.18)'; g.lineWidth = 1; g.beginPath(); var hr = 0.2 * s, hw = hr * 1.732, row = 0;
+      for (var yy = cy - ry; yy < cy + ry + hr; yy += hr * 1.5, row++) for (var xx = cx - rx - hw + (row % 2) * hw / 2 + ((T * 0.3 * s) % hw); xx < cx + rx + hw; xx += hw)
+        for (var hk = 0; hk < 6; hk++) { var ha = Math.PI / 6 + hk * Math.PI / 3; g[hk ? 'lineTo' : 'moveTo'](xx + Math.cos(ha) * hr, yy + Math.sin(ha) * hr); }
+      g.stroke(); g.restore();
+    }
+    g.restore();
+  }
+  if (R.pwOn(p, 'magnet')) {          // Magnet Hands: rings pulsing in toward his hands
+    var hx = X(p.x + p.face * 0.25), hy = Y(p.y + p.h * 0.85);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.lineWidth = Math.max(1.2, 0.025 * s);
+    for (k = 0; k < 3; k++) { var u = 1 - ((T * 1.6 + k / 3) % 1), rad = (0.15 + u * 0.9) * s; g.strokeStyle = 'rgba(95,242,224,' + (0.5 * (1 - u)).toFixed(3) + ')'; g.beginPath(); g.arc(hx, hy, rad, 0, 6.2832); g.stroke(); }
+    var b = S.ball;
+    if (!b.made && (b.mode === 'loose' || (b.mode === 'shot' && (b.rim || b.board || b.floor))) && Math.hypot(b.x - p.x, b.y - p.y - p.h * 0.9) < 3.5) {
+      g.setLineDash([4, 6]); g.lineDashOffset = -T * 60; g.strokeStyle = 'rgba(95,242,224,.7)'; ln(g, hx, hy, X(b.x), Y(b.y)); g.setLineDash([]);
+    }
+    g.restore();
+  }
+}
+// the cold blast from Glacier to the player he freezes
+function drawBeam() {
+  var B = LOOK.beam; if (!B || B.t > 0.35) return;
+  var a = 1 - B.t / 0.35, x0 = X(B.x0), x1 = X(B.x1), y0 = Y(B.y0), y1 = Y(B.y1);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+  g.strokeStyle = 'rgba(150,225,255,' + (0.5 * a).toFixed(3) + ')'; g.lineWidth = Math.max(6, 0.22 * V.s * a); ln(g, x0, y0, x1, y1);
+  g.strokeStyle = 'rgba(255,255,255,' + (0.9 * a).toFixed(3) + ')'; g.lineWidth = Math.max(2, 0.06 * V.s * a); ln(g, x0, y0, x1, y1);
+  g.restore();
+}
 function shadow(x, y, w) {
   var a = clamp(1 - y / 2.6, 0.25, 1);
   g.fillStyle = 'rgba(0,0,0,' + (0.3 * a).toFixed(3) + ')';
   g.beginPath(); g.ellipse(X(x), Y(0) + 0.02 * V.s, w * V.s * (0.6 + 0.4 * a), w * V.s * 0.2 * (0.6 + 0.4 * a), 0, 0, 6.2832); g.fill();
 }
-function apexOf(p) { return p.jv * 0.9 / R.GP; }
+function apexOf(p) { return R.jvOf(p) * 0.9 / R.GP; }
 function drawMeter(p, i) {
   var an = AN[i], m = an.meter, live = p.st === 'shoot' && p.sh;
   var apex = apexOf(p), u, gw, lm = isNet() && G.me === 1 && i === 1 ? NET.lm : null;
@@ -2697,6 +3090,7 @@ function drawScene(T, dt) {
   if (inHoop) drawB();
   netFront(S, T);
   shotClock(S, T);
+  for (i = 0; i < 2; i++) if (!S.P[i].off) heroAura(S.P[i], T);
   var order = b.mode === 'hold' && b.hold === 0 ? [1, 0] : [0, 1];
   for (var n = 0; n < 2; n++) {
     i = order[n]; var p = S.P[i]; if (p.off) continue;
@@ -2704,6 +3098,8 @@ function drawScene(T, dt) {
     drawPlayer(g, p, i, S, T, X(p.x), Y(p.y), s, holds ? drawB : null);
   }
   if (!inHoop && b.mode !== 'hold') drawB();
+  for (i = 0; i < 2; i++) if (!S.P[i].off) heroOver(S, S.P[i], T);
+  drawBeam();
   drawFX();
   for (i = 0; i < 2; i++) if (!S.P[i].off) drawMeter(S.P[i], i);
   if (!G.demo && !S.prac) for (i = 0; i < 2; i++) drawTag(S.P[i], i);
@@ -2751,7 +3147,13 @@ function hud() {
     setT('clock', txt); setC('clock', 'low', !S.sudden && c < 10 && c > 0);
     var sub = S.sudden ? TX('Sudden death') : S.gold ? TX('Gold ball ×2') : G.cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[G.cfg.lvl]) }) : G.cfg.mode === 'online' ? TX('Online') : TX('2 Players');
     setT('sub', sub); setC('sub', 'gold', S.gold && !S.sudden); setC('sub', 'sd', S.sudden);
-    for (var i = 0; i < 2; i++) { var p = S.P[i]; setW(i ? 'htB' : 'htA', Math.round(p.heat * 100) + '%'); setC(i ? 'tmB' : 'tmA', 'hot', p.heat >= 1 || p.hot > 0 || LOOK.fire[i]); }
+    for (var i = 0; i < 2; i++) {
+      var p = S.P[i], pon = p.pw && p.pwT > 0;
+      // a hero's bar fills with Heat as usual, then runs down while his power lasts
+      setW(i ? 'htB' : 'htA', Math.round((pon ? clamp(p.pwT / powDur(p), 0, 1) : p.heat) * 100) + '%');
+      setC(i ? 'tmB' : 'tmA', 'hot', !p.pw && (p.heat >= 1 || p.hot > 0 || LOOK.fire[i]));
+      setC(i ? 'tmB' : 'tmA', 'pw', !!p.pw && (p.heat >= 1 || pon));
+    }
     var tick = Math.ceil(c);
     if (S.phase === 'live' && !S.sudden && c > 0 && tick <= 5 && tick !== G.lastTick) { G.lastTick = tick; sfx('tick'); }
   }
@@ -2759,7 +3161,12 @@ function hud() {
     var b = S.ball, me = G.cfg.mode === 'online' ? G.me : 0, off = b.mode === 'hold' && b.hold === me;
     setT('tShoot', off ? TX('SHOOT') : TX('JUMP')); setT('tSteal', off ? TX('FAKE') : TX('STEAL'));
     setC('tHeat', 'ready', S.P[me].heat >= 1);
+    setT('tHeat', S.P[me].pw ? TX('POWER') : TX('HEAT'));
   }
+}
+// a hero's bar in the score bug takes his power's colour
+function heroBars(c0, c1) {
+  [c0, c1].forEach(function (ch, i) { var el = $(i ? 'htB' : 'htA'); el.style.background = ch.hero ? 'linear-gradient(90deg,' + ch.glow + ',#fff)' : ''; el.parentNode.parentNode.style.setProperty('--glow', ch.hero ? ch.glow : ''); });
 }
 function flash(i) { var el = $(i ? 'tmB' : 'tmA'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 function banner(html) {
@@ -2810,8 +3217,24 @@ function onEvents(evs) {
       case 'gold': if (!G.demo) banner('<div class="t" style="color:var(--gold)">' + esc(TX('GOLD BALL')) + '</div><div class="s">' + esc(TX('The next basket counts double')) + '</div>'); sfx('gold'); break;
       case 'sudden': if (!G.demo) banner('<div class="t" style="color:#ff8f7a">' + esc(TX('SUDDEN DEATH')) + '</div><div class="s">' + esc(TX('Next basket wins')) + '</div>'); sfx('heat'); break;
       case 'final': onFinal(e); break;
+      case 'power': onPower(e, P); break;
+      case 'frozen': if (P) { fx('shard', P.x, P.y + P.h * 0.6, 14); fx('orb', P.x, P.y + P.h * 0.5, 14, { col: '200,240,255', sp: 2.5, r: 0.09 }); pop(TX('FROZEN!'), P.x, P.y + P.h + 1.35, '#aef0ff', 1.05, 1.3); shake(0.3); hype(0.7);
+        var cP = S.P[1 - e.i]; LOOK.beam = { x0: cP.x + cP.face * 0.3, y0: cP.y + cP.h * 0.8, x1: P.x, y1: P.y + P.h * 0.6, t: 0 }; } sfx('freeze'); break;
+      case 'thaw': fx('shard', e.x, (P ? P.y : 0) + 1, 10); sfx('crack'); break;
+      case 'pwend': if (P) fx('orb', P.x, P.y + P.h * 0.6, 8, { col: rgbOf(P.ch.glow || '#ffffff'), sp: 1.5 }); break;
+      case 'shieldhit': fx('ring', e.x, e.y, 1, { col: '125,255,176', small: 1 }); fx('orb', e.x, e.y, 8, { col: '160,255,200', sp: 2.5 }); pop(TX('FORCE FIELD'), e.x, (P ? P.y + P.h : 2) + 0.7, '#7dffb0', 0.7, 1); sfx('zap'); break;
     }
   }
+}
+// a hero's power going off: the name over his head, a ring and a flash in its colour
+function onPower(e, P) {
+  if (!P) return;
+  var col = P.ch.glow || '#ffffff', rgb = rgbOf(col), word = TX(POWN[e.pw] || 'POWER');
+  pop(word, P.x, P.y + P.h + 0.85, col, 1.05, 1.4);
+  fx('ring', P.x, P.y + P.h * 0.55, 1, { col: rgb }); fx('orb', P.x, P.y + P.h * 0.55, 22, { col: rgb, sp: 3, r: 0.08 });
+  if (e.pw === 'volt') for (var k = 0; k < 6; k++) fx('zap', P.x + (Math.random() - 0.5) * 0.8, P.y + Math.random() * P.h, 1, { col: rgb });
+  arenaFlash(0.22, rgb); shake(0.15); hype(0.6); sfx('power'); if (e.pw === 'volt' || e.pw === 'shield') sfx('zap');
+  jumbo(word, col);
 }
 function onRelease(e, P) {
   var S = G.S;
@@ -2923,6 +3346,28 @@ function onFinal(e) {
     if (won) { stat('add', 'wins', 1); stat('max', 'beat', LV.indexOf(cfg.lvl) + 1); }
   }
 }
+// little particles for the heroes: ready (Heat full), and while each power runs
+function heroFX(S, p, an, dt) {
+  var rgb = rgbOf(p.ch.glow), rnd = Math.random, lo = V.low ? 0.5 : 1;
+  if (p.heat >= 1 && p.pwT <= 0 && rnd() < dt * 14 * lo) fx('orb', p.x + (rnd() - 0.5) * 0.5, p.y + 0.2 + rnd() * p.h * 0.9, 1, { col: rgb, vy: 0.6, sp: 0.2, r: 0.05 });
+  if (p.frozen > 0 && rnd() < dt * 18 * lo) fx('orb', p.x + (rnd() - 0.5) * 0.9, p.y + p.h * (0.3 + rnd() * 0.9), 1, { col: '230,248,255', vy: -0.4, sp: 0.2, r: 0.04, life: 0.8 });
+  if (p.pwT <= 0) return;
+  switch (p.pw) {
+    case 'volt':
+      if (Math.abs(p.vx) > 1.5 && rnd() < dt * 40 * lo) fx('zap', p.x - p.face * 0.2 + (rnd() - 0.5) * 0.3, p.y + 0.1 + rnd() * p.h * 0.8, 1, { col: rgb });
+      if (Math.abs(p.vx) > 1.5 && rnd() < dt * 30 * lo) fx('orb', p.x, p.y + 0.2 + rnd() * p.h * 0.7, 1, { col: rgb, vx: -p.vx * 0.3, sp: 0.1, r: 0.06, life: 0.3 });
+      break;
+    case 'rocket':
+      if (!p.gr && rnd() < dt * 60 * lo) fx('orb', p.x + (rnd() - 0.5) * 0.2, p.y + 0.02, 1, { col: '140,200,255', vy: -2.5, sp: 0.5, r: 0.08, life: 0.3 });
+      if (!p.gr && rnd() < dt * 30 * lo) fx('flame', p.x + (rnd() - 0.5) * 0.15, p.y, 1, { small: 1 });
+      if (!an.wasGr && p.gr) fx('ring', p.x, 0.05, 1, { col: '140,200,255', small: 1 });
+      break;
+    case 'magnet': if (rnd() < dt * 12 * lo) fx('orb', p.x + p.face * 0.25 + (rnd() - 0.5) * 0.8, p.y + p.h * (0.5 + rnd() * 0.6), 1, { col: rgb, sp: 0.3, r: 0.04 }); break;
+    case 'fire': if (rnd() < dt * 20 * lo) fx('flame', p.x + p.face * 0.25 + (rnd() - 0.5) * 0.2, p.y + p.h * 0.75 + rnd() * 0.2, 1, { small: 1 }); break;
+    case 'shield': if (rnd() < dt * 8 * lo) fx('orb', p.x + (rnd() - 0.5) * 1.1, p.y + p.h * (0.1 + rnd()), 1, { col: rgb, vy: 0.3, sp: 0.1, r: 0.04 }); break;
+    case 'freeze': if (rnd() < dt * 30 * lo) fx('orb', p.x + p.face * 0.3, p.y + p.h * 0.8, 1, { col: '200,240,255', vx: p.face * 2, sp: 0.6, r: 0.05, life: 0.4 }); break;
+  }
+}
 function animUpdate(dt) {
   var S = G.S, b = S.ball, i;
   for (i = 0; i < 2; i++) {
@@ -2934,7 +3379,8 @@ function animUpdate(dt) {
     if (!an.wasGr && p.gr && p.st !== 'down') fx('dust', p.x, 0.04, 5);
     an.wasGr = p.gr;
     if (an.meter) an.meter.t += dt;
-    if (p.heat >= 1 && Math.random() < dt * 26) fx('flame', p.x + (Math.random() - 0.5) * 0.4, p.y + 0.15 + Math.random() * p.h * 0.9, 1);
+    if (p.heat >= 1 && !p.ch.hero && Math.random() < dt * 26) fx('flame', p.x + (Math.random() - 0.5) * 0.4, p.y + 0.15 + Math.random() * p.h * 0.9, 1);
+    if (p.ch.hero) heroFX(S, p, an, dt);
     if (LOOK.fire[i] && Math.random() < dt * (V.low ? 14 : 30)) fx('flame', p.x + (Math.random() - 0.5) * 0.3, p.y + 0.05 + Math.random() * 0.25, 1, { small: 1 });   // burning sneakers
   }
   if (S.prac && LOOK.fire[0] && G.pr.streak < 3) fireOut(0);
@@ -2944,7 +3390,7 @@ function animUpdate(dt) {
   // the net springs back after a make (stretched down, then it snaps back up)
   LOOK.netV += (-90 * LOOK.net - 7 * LOOK.netV) * dt; LOOK.net += LOOK.netV * dt;
   if (Math.abs(LOOK.net) < 0.002 && Math.abs(LOOK.netV) < 0.02) LOOK.net = LOOK.netV = 0;
-  LOOK.flash = Math.max(0, LOOK.flash - dt * 1.6); LOOK.jt = Math.max(0, LOOK.jt - dt);
+  LOOK.flash = Math.max(0, LOOK.flash - dt * 1.6); LOOK.jt = Math.max(0, LOOK.jt - dt); if (LOOK.beam) LOOK.beam.t += dt;
   for (i = LOOK.cams.length - 1; i >= 0; i--) if ((LOOK.cams[i].t += dt) > 0.22) LOOK.cams.splice(i, 1);
   if (G.hype > 0.55 && BG.people.length && LOOK.cams.length < 6 && Math.random() < dt * 16 * G.hype) LOOK.cams.push({ k: (Math.random() * BG.people.length) | 0, t: 0 });
   var hot = (b.mode === 'hold' && S.P[b.hold].hot > 0) || (b.mode === 'shot' && b.hot) || (b.mode !== 'pass' && onFireBall(S));
@@ -3084,7 +3530,8 @@ function showMenu() {
   refreshMenu(); newDemo();
 }
 function newDemo() {
-  var a = (Math.random() * NB) | 0, b = (a + 1 + ((Math.random() * (NB - 1)) | 0)) % NB;
+  var a = HERO0 + ((Math.random() * R.HEROES.length) | 0), b = rosterPick(a);   // the menu's demo always shows a hero
+  if (Math.random() < 0.5) { var t = a; a = b; b = t; }
   G.cfg = null; G.demo = true;
   G.S = R.newMatch({ chars: [CH[a], CH[b]], len: 900, gold: false, clear: true, bots: ['hard', 'normal'], seed: (Math.random() * 4294967296) >>> 0 });
   resetScene();
@@ -3104,7 +3551,7 @@ function startMatch(cfg) {
   G.so = cfg.shoot ? { on: true, t: SO_LEN, pts: 0, att: 0, made: 0, threes: 0, mbm: 0, mb: false, cur: null, end: 0, done: false, tick: -1 } : null;
   G.mode = 'play'; showOnly(null); bodyMode(false, cfg.mode !== '2p');
   $('hud').hidden = cfg.mode === 'prac'; $('prac').hidden = cfg.mode !== 'prac' || !!cfg.shoot; $('sout').hidden = !cfg.shoot;
-  setT('nmA', c0.n); setT('nmB', c1.n);
+  setT('nmA', c0.n); setT('nmB', c1.n); heroBars(c0, c1);
   G.intro = cfg.mode === 'prac' ? 0.2 : 1.7;
   if (cfg.mode !== 'prac') {
     var c1c = cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[1];
@@ -3219,8 +3666,10 @@ var SEL = { mode: 'bot', pick: [0, -1], ready: [false, false], act: 0 }, cards =
 var STATN = [['spd', 'SPD'], ['jmp', 'JMP'], ['sht', 'SHT'], ['hnd', 'HND'], ['def', 'DEF'], ['phy', 'PHY']];
 function buildGrid() {
   var grid = $('grid'); grid.textContent = ''; cards = [];
-  CH.forEach(function (ch, i) {
-    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'card';
+  ORDER.forEach(function (i) {
+    var ch = CH[i];
+    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'card' + (ch.hero ? ' hero' : '');
+    if (ch.hero) { bt.style.setProperty('--glow', ch.glow); var hb = document.createElement('span'); hb.className = 'hb'; hb.textContent = TX('HERO'); bt.appendChild(hb); }
     var b1 = document.createElement('span'); b1.className = 'bd b1'; b1.textContent = 'P1'; bt.appendChild(b1);
     var b2 = document.createElement('span'); b2.className = 'bd b2'; b2.textContent = 'P2'; bt.appendChild(b2);
     var cvs = document.createElement('canvas'); bt.appendChild(cvs);
@@ -3237,13 +3686,13 @@ function buildGrid() {
     if (blank) { bt.classList.add('new'); bt.title = TX('Create player'); }
     bt.appendChild(bars);
     bt.addEventListener('click', function () { audio(); selClick(i); });
-    grid.appendChild(bt); cards.push({ bt: bt, cv: cvs, tg: tg, bars: bars });
+    grid.appendChild(bt); cards.push({ i: i, bt: bt, cv: cvs, tg: tg, bars: bars });
   });
   portraits();
 }
 function portraits() {
-  cards.forEach(function (cd, i) {
-    var ch = CH[i], w = 150, h = 100, dpr = Math.min(2, window.devicePixelRatio || 1), cvs = cd.cv;
+  cards.forEach(function (cd) {
+    var i = cd.i, ch = CH[i], w = 150, h = 100, dpr = Math.min(2, window.devicePixelRatio || 1), cvs = cd.cv;
     cvs.width = w * dpr; cvs.height = h * dpr;
     var c = cvs.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
     if (i === CUSTOM && !custom.made) {        // not made yet: a big plus
@@ -3269,7 +3718,7 @@ function portrait(c, ch, w, h, sc) {
 }
 function openSel(mode) {
   SEL.mode = mode; SEL.pick = [pickable(save.c1) ? save.c1 : 0, mode === '2p' ? (pickable(save.c2) ? save.c2 : 1) : -1]; SEL.ready = [false, false]; SEL.act = 0;
-  if (mode === '2p' && SEL.pick[1] === SEL.pick[0]) SEL.pick[1] = (SEL.pick[0] + 1) % NB;
+  if (mode === '2p' && SEL.pick[1] === SEL.pick[0]) SEL.pick[1] = SEL.pick[0] === 0 ? 1 : 0;
   G.mode = 'sel'; showOnly('sel'); bodyMode(true, false);
   $('slot2').hidden = mode === 'prac';
   $('selT').textContent = TX(mode === '2p' ? 'Pick your ballers' : 'Pick your baller');
@@ -3285,8 +3734,8 @@ function selClick(i) {
 function selPress(s, act) {
   if (SEL.mode !== '2p') s = 0;
   if (act === 'left' || act === 'right') {
-    var cur = SEL.pick[s] < 0 ? 0 : SEL.pick[s], n = custom.made ? CH.length : NB;   // skips Create player until he is made
-    SEL.pick[s] = (cur + (act === 'left' ? n - 1 : 1)) % n; SEL.ready[s] = false; SEL.act = s; selDraw();
+    var ord = ORDER.filter(pickable), at = Math.max(0, ord.indexOf(SEL.pick[s] < 0 ? ord[0] : SEL.pick[s])), n = ord.length;   // card order; skips Create player until he is made
+    SEL.pick[s] = ord[(at + (act === 'left' ? n - 1 : 1)) % n]; SEL.ready[s] = false; SEL.act = s; selDraw();
   } else if (act === 'shoot') {
     if (SEL.pick[s] < 0) SEL.pick[s] = 0;
     SEL.ready[s] = !SEL.ready[s]; selDraw();
@@ -3299,20 +3748,21 @@ function selDraw() {
     var k = SEL.pick[s], ch = k >= 0 ? CH[k] : null, n = s + 1;
     $('who' + n).textContent = s && bot ? TX('BOT') : 'P' + n;
     $('sn' + n).textContent = ch ? ch.n : TX('Random');
-    $('st' + n).textContent = s && bot ? TX('Bot: {l}', { l: TX(LVN[save.lvl]) }) + (ch ? ' · ' + TX(ch.tag) : '') : ch ? TX(ch.tag) : '';
+    var tgT = ch ? (ch.hero ? TX(ch.tag) + ' · ' + TX(POWD[ch.pw]) : TX(ch.tag)) : '';
+    $('st' + n).textContent = s && bot ? TX('Bot: {l}', { l: TX(LVN[save.lvl]) }) + (ch ? ' · ' + tgT : '') : tgT;
     var rd = $('rd' + n); rd.textContent = (s && bot) ? '' : SEL.ready[s] ? TX('Ready!') : TX('Picking…'); rd.classList.toggle('on', SEL.ready[s]);
     $('slot' + n).classList.toggle('act', SEL.act === s && SEL.mode !== 'prac');
   }
   $('selEdit').textContent = TX(custom.made ? 'Edit player' : 'Create player');
-  cards.forEach(function (cd, i) { cd.bt.classList.toggle('k1', SEL.pick[0] === i); cd.bt.classList.toggle('k2', SEL.mode !== 'prac' && SEL.pick[1] === i); cd.bt.querySelector('.b2').textContent = bot ? TX('BOT') : 'P2'; });
+  cards.forEach(function (cd) { var i = cd.i; cd.bt.classList.toggle('k1', SEL.pick[0] === i); cd.bt.classList.toggle('k2', SEL.mode !== 'prac' && SEL.pick[1] === i); cd.bt.querySelector('.b2').textContent = bot ? TX('BOT') : 'P2'; });
   $('selKeys').textContent = two
     ? TX('P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.short('p1shoot'), b: KB.label(['p2left', 'p2right'], ' / ', ' ', 1), t: KB.short('p2shoot') })
     : TX('{a} to pick, {s} to play. Or click a card.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.short('p1shoot') }) + (bot ? ' ' + TX('Click the BOT slot to choose who you play.') : '');
 }
 function selGo() {
   var c = SEL.pick.slice(); if (c[0] < 0) c[0] = 0;
-  if (SEL.mode === 'bot' && c[1] < 0) { c[1] = (Math.random() * NB) | 0; if (c[1] === c[0]) c[1] = (c[1] + 1) % NB; }   // a random bot is one of the nine
-  if (SEL.mode === 'prac') c[1] = (c[0] + 1) % NB;
+  if (SEL.mode === 'bot' && c[1] < 0) c[1] = rosterPick(c[0]);   // a random bot is one of the built-in ballers or heroes
+  if (SEL.mode === 'prac') c[1] = rosterPick(c[0]);
   save.c1 = c[0]; if (SEL.mode === '2p') save.c2 = c[1]; store();
   startMatch({ mode: SEL.mode, lvl: save.lvl, len: save.len, court: save.court, gold: !!save.gold, clear: !!save.clear, c: c, shoot: SEL.mode === 'prac' && save.pm === 1 });
 }
@@ -3423,7 +3873,7 @@ $('mkName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { 
 document.addEventListener('backroom:lang', function () {
   HC = {}; refreshMenu(); setMute(muted);
   if (!custom.made) CH[CUSTOM].n = TX('Create');
-  cards.forEach(function (cd, i) { cd.tg.textContent = TX(CH[i].tag); if (i === CUSTOM) cd.bt.querySelector('.nm').textContent = CH[i].n; var ls = cd.bars.children; for (var k = 0; k < STATN.length; k++) ls[k * 2].textContent = TX(STATN[k][1]); });
+  cards.forEach(function (cd) { var i = cd.i, hb = cd.bt.querySelector('.hb'); if (hb) hb.textContent = TX('HERO'); cd.tg.textContent = TX(CH[i].tag); if (i === CUSTOM) cd.bt.querySelector('.nm').textContent = CH[i].n; var ls = cd.bars.children; for (var k = 0; k < STATN.length; k++) ls[k * 2].textContent = TX(STATN[k][1]); });
   if (G.mode === 'sel') selDraw();
 });
 KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
@@ -3612,8 +4062,8 @@ function drawLobby(pp) {
     el.appendChild(box); el.appendChild(rd);
   }
   var h = pp[0].me ? null : pp[0].v, cf = NET.amHost ? { len: save.len, court: save.court, gold: save.gold, clear: save.clear } : (h && h.cf) || null;
-  $('lobSet').textContent = cf ? [TX('{s} seconds', { s: cf.len | 0 }), TX(['Rooftop', 'Park', 'Gym'][clamp(cf.court | 0, 0, 2)]), TX(cf.gold ? 'Gold ball on' : 'Gold ball off'), TX(cf.clear ? 'Take it back on' : 'Take it back off')].join(' · ') + (NET.amHost ? ' ' + TX('(from your menu)') : '') : '';
-  [].forEach.call($('lpick').children, function (bt, i) { bt.classList.toggle('on', i === save.c1); });
+  $('lobSet').textContent = cf ? [TX('{s} seconds', { s: cf.len | 0 }), TX(COURTN[clamp(cf.court | 0, 0, NCOURT - 1)]), TX(cf.gold ? 'Gold ball on' : 'Gold ball off'), TX(cf.clear ? 'Take it back on' : 'Take it back off')].join(' · ') + (NET.amHost ? ' ' + TX('(from your menu)') : '') : '';
+  [].forEach.call($('lpick').children, function (bt) { bt.classList.toggle('on', +bt.dataset.i === save.c1); });
   $('readyBtn').textContent = NET.rd ? TX('Not ready') : TX('Ready');
   if ($('lobMsg').classList.contains('err')) return;
   if (pp.length < 2) netMsg('lobMsg', 'Send your friend the invite link, or the code {c}.', false, { c: NET.room });
@@ -3621,8 +4071,8 @@ function drawLobby(pp) {
 }
 function lpickBuild() {
   var box = $('lpick'); box.textContent = '';
-  CH.forEach(function (ch, i) {
-    var bt = document.createElement('button'); bt.type = 'button';
+  ORDER.forEach(function (i) {
+    var ch = CH[i], bt = document.createElement('button'); bt.type = 'button'; bt.dataset.i = i; if (ch.hero) { bt.className = 'hero'; bt.style.setProperty('--glow', ch.glow); }
     var b = document.createElement('span'); b.textContent = pickable(i) ? ch.n : '+ ' + TX('Create'); b.setAttribute('data-noi18n', ''); bt.appendChild(b);
     var sm = document.createElement('small'); sm.textContent = TX(ch.tag); bt.appendChild(sm);
     bt.addEventListener('click', function () {
@@ -3656,7 +4106,7 @@ function netBegin(m, me) {
   if (k0 === k1 && c0.jersey === c1.jersey) c1 = away(c1);
   var pp = people(), opp = pp.filter(function (p) { return !p.me; })[0];
   var names = me === 0 ? [myName(), opp ? opp.n : 'P2'] : [opp ? opp.n : 'P1', myName()];
-  G.cfg = { mode: 'online', len: [45, 60, 90].indexOf(m.len | 0) >= 0 ? m.len | 0 : 60, court: clamp(m.court | 0, 0, 2), gold: !!m.gold, clear: !!m.clear, c: [k0, k1], names: names };
+  G.cfg = { mode: 'online', len: [45, 60, 90].indexOf(m.len | 0) >= 0 ? m.len | 0 : 60, court: clamp(m.court | 0, 0, NCOURT - 1), gold: !!m.gold, clear: !!m.clear, c: [k0, k1], names: names };
   G.demo = false; G.me = me;
   G.S = R.newMatch({ chars: [c0, c1], len: G.cfg.len, gold: G.cfg.gold, clear: G.cfg.clear, bots: [null, null], seed: m.seed >>> 0 });
   NET.mid = m.id; NET.rd = 0; NET.guest = me === 0 ? m.gu : null;
@@ -3665,7 +4115,7 @@ function netBegin(m, me) {
   resetScene(); G.pr = { streak: 0, open: false }; G.lastTick = -1; G.res = null;
   G.mode = 'play'; showOnly(null); bodyMode(false, true);
   $('hud').hidden = false; $('prac').hidden = true; $('sout').hidden = true; $('pRestart').hidden = true;
-  setT('nmA', c0.n); setT('nmB', c1.n);
+  setT('nmA', c0.n); setT('nmB', c1.n); heroBars(c0, c1);
   G.intro = 1.7;
   banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + SEAT[1] + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(TX('Online: {a} vs {b}', { a: names[0], b: names[1] })) + '</div>');
   sfx('pass'); netPublish();
@@ -3675,14 +4125,14 @@ function netBegin(m, me) {
 function packP(p) {
   return [r3(p.x), r3(p.y), r2(p.vx), r2(p.vy), p.face < 0 ? -1 : 1, ST_C.indexOf(p.st), r3(p.t), p.gr ? 1 : 0, r3(p.heat), r2(p.hot), r3(p.relT), p.relQ | 0,
     p.landT === undefined ? -1 : r3(p.landT), p.sh ? (p.sh.hot ? 2 : 1) : 0, p.dk ? DK_C.indexOf(p.dk.style) : -1, p.dk ? r3(p.dk.T) : 0, p.clr ? 1 : 0, p.dashT > 0 ? 1 : 0]
-    .concat(STATS.map(function (k) { return p[k] | 0; }));
+    .concat(STATS.map(function (k) { return p[k] | 0; })).concat([r2(p.pwT || 0), r2(p.frozen || 0)]);   // a hero's power time left, and time left frozen
 }
 function packSnap(S) {
   var b = S.ball, lm = S.lastMade;
   return { id: NET.mid, s: [r3(S.t), PH_C.indexOf(S.phase), r2(S.clock), r2(S.sc), S.score[0], S.score[1], (S.gold ? 1 : 0) | (S.sudden ? 2 : 0) | (S.buzz ? 4 : 0) | (S.over ? 8 : 0), S.winner, r2(S.slow), r2(S.rimShake || 0), S.poss,
     lm ? lm.i : -1, lm ? lm.pts : 0, lm ? r3(lm.t) : 0],
     p: [packP(S.P[0]), packP(S.P[1])],
-    b: [r3(b.x), r3(b.y), r2(b.vx), r2(b.vy), r2(b.rot % 6.2832), BM_C.indexOf(b.mode), b.hold, b.dr ? 1 : 0, b.hot ? 1 : 0, r2(b.net), b.by, b.made ? 1 : 0, b.floor ? 1 : 0, b.gold ? 1 : 0, r3(b.ph), b.side < 0 ? -1 : 1] };
+    b: [r3(b.x), r3(b.y), r2(b.vx), r2(b.vy), r2(b.rot % 6.2832), BM_C.indexOf(b.mode), b.hold, b.dr ? 1 : 0, b.hot ? 1 : 0, r2(b.net), b.by, b.made ? 1 : 0, b.floor ? 1 : 0, b.gold ? 1 : 0, r3(b.ph), b.side < 0 ? -1 : 1, b.fire ? 1 : 0] };
 }
 function hostEvents(evs) {
   var w = Math.round(netNow());
@@ -3749,10 +4199,11 @@ function guestView() {
     p.heat = +q[8] || 0; p.hot = +q[9] || 0; p.relT = q[10] == null ? -1 : +q[10]; p.relQ = q[11] | 0; p.landT = q[12] < 0 || q[12] == null ? undefined : (+q[12] || 0) + el;
     p.sh = q[13] ? { hot: q[13] === 2 } : null; p.dk = q[14] >= 0 ? { style: DK_C[q[14]], T: +q[15] || 0.7 } : null; p.clr = !!q[16]; p.dashT = q[17] ? 0.1 : 0;
     for (var z = 0; z < STATS.length; z++) p[STATS[z]] = q[18 + z] | 0;
+    p.pwT = +q[18 + STATS.length] || 0; p.frozen = +q[19 + STATS.length] || 0;
   }
   var b = S.ball, w = s0.b;
   b.x = VSAMP.kx; b.y = VSAMP.ky; b.vx = +w[2] || 0; b.vy = +w[3] || 0; b.rot = +w[4] || 0; b.mode = BM_C[w[5]] || 'hold'; b.hold = w[6] | 0;
-  b.dr = !!w[7]; b.hot = !!w[8]; b.net = +w[9] || 0; b.by = w[10] == null ? -1 : w[10] | 0; b.made = !!w[11]; b.floor = !!w[12]; b.gold = !!w[13]; b.ph = +w[14] || 0; b.side = w[15] < 0 ? -1 : 1;
+  b.dr = !!w[7]; b.hot = !!w[8]; b.net = +w[9] || 0; b.by = w[10] == null ? -1 : w[10] | 0; b.made = !!w[11]; b.floor = !!w[12]; b.gold = !!w[13]; b.ph = +w[14] || 0; b.side = w[15] < 0 ? -1 : 1; b.fire = !!w[16];
   if (b.mode === 'hold' && (b.hold < 0 || b.hold > 1)) b.mode = 'loose';
   if (due.length) onEvents(due);
 }
