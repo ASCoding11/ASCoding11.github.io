@@ -10,7 +10,8 @@
  *     the address Cloudflare serves it at). Nothing else in the page changes.
  *   - /sitemap.xml: every github.io address becomes the ascoding11.com one.
  *   - /robots.txt: the Sitemap line points at https://ascoding11.com/sitemap.xml.
- *   - / and /showcase/: AdSense's site code (adsbygoogle.js with the publisher ID) is added to the <head>.
+ *   - /, /showcase/ and the public Games pages (/play/...): AdSense's site code (adsbygoogle.js with the publisher ID)
+ *     is added to the <head>.
  * Any other host (ascoding11.github.io never runs this; *.pages.dev previews) and anything that isn't one of
  * those three gets the response untouched, including every /api/* reply.
  *
@@ -59,7 +60,7 @@ export async function onRequest(context) {
   let rw = new HTMLRewriter();
   // AdSense's site code, in the <head> of the two pages a visit to ascoding11.com/ can land on (the home page,
   // and showcase/, where its script sends bare visits), so AdSense finds it whether or not it runs JavaScript.
-  if (path === '/' || path === '/showcase/') {
+  if (path === '/' || path === '/showcase/' || path.startsWith('/play/')) {
     const html = await res.clone().text();
     if (!html.includes('adsbygoogle.js?client=')) rw = rw.on('head', { element(el) { el.append(ADSENSE, { html: true }); } });
   }
