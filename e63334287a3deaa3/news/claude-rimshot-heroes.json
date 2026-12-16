@@ -1,0 +1,23 @@
+{
+  "kind": "feature",
+  "title": "Rimshot: six superheroes and three new courts",
+  "cover": "Superheroes hit the court",
+  "tags": ["Rimshot"],
+  "items": [
+    "Six new superheroes join the nine ballers, each with a power you fire off with a full Heat meter.",
+    "Voltrex speeds up, Skyburst gets rocket hops, Lodestar pulls the ball in, Glacier freezes you in place, Cinder throws a fireball no one can block and Bulwark puts up a force field.",
+    "Three new courts: a Blacktop under street lamps, a Skyline rooftop at night and the neon Hero HQ.",
+    "Sharper look all round, with glowing courts, capes, masks and power effects, and a bigger character select.",
+    "Heroes work against the bot, with a friend on one keyboard and online."
+  ],
+  "es": {
+    "Rimshot: six superheroes and three new courts": "Rimshot: seis superhéroes y tres canchas nuevas",
+    "Superheroes hit the court": "Superhéroes en la cancha",
+    "Rimshot": "Rimshot",
+    "Six new superheroes join the nine ballers, each with a power you fire off with a full Heat meter.": "Seis superhéroes nuevos se suman a los nueve jugadores, cada uno con un poder que lanzas con el medidor de Fuego lleno.",
+    "Voltrex speeds up, Skyburst gets rocket hops, Lodestar pulls the ball in, Glacier freezes you in place, Cinder throws a fireball no one can block and Bulwark puts up a force field.": "Voltrex acelera, Skyburst salta con propulsores, Lodestar atrae la pelota, Glacier te congela en el sitio, Cinder lanza una bola de fuego que nadie puede tapar y Bulwark levanta un campo de fuerza.",
+    "Three new courts: a Blacktop under street lamps, a Skyline rooftop at night and the neon Hero HQ.": "Tres canchas nuevas: un Asfalto bajo las farolas, una azotea entre rascacielos de noche y la Base de héroes de neón.",
+    "Sharper look all round, with glowing courts, capes, masks and power effects, and a bigger character select.": "Un aspecto más nítido en todo, con canchas que brillan, capas, máscaras y efectos de poder, y una selección de personajes más grande.",
+    "Heroes work against the bot, with a friend on one keyboard and online.": "Los héroes se pueden usar contra el bot, con un amigo en el mismo teclado y en línea."
+  }
+}

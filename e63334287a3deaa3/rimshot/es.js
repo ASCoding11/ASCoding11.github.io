@@ -113,6 +113,19 @@
     'Score three times in a row and you are': 'Encesta tres veces seguidas y estarás', 'on fire': 'en llamas',
     ', until the other player scores. It is just for show: the rules stay the same.': ', hasta que el otro jugador anote. Es solo para lucirse: las reglas no cambian.',
     '(under Practice): 60 seconds of jump shots, 2 inside the arc and 3 behind it. Every 5th ball is a money ball worth double.': '(en Práctica): 60 segundos de tiros en suspensión, 2 dentro del arco y 3 detrás. Cada 5.ª pelota es una pelota de oro que vale doble.',
-    'New best!': '¡Nuevo récord!', '{n} points': '{n} puntos', 'Money balls': 'Pelotas de oro', 'Go again': 'Otra vez'
+    'New best!': '¡Nuevo récord!', '{n} points': '{n} puntos', 'Money balls': 'Pelotas de oro', 'Go again': 'Otra vez',
+    // superheroes and the new courts (December 2026); the heroes' names stay as they are
+    'One hoop, one minute, one-on-one streetball, now with six superheroes. Play a bot, a friend on the same keyboard, or a friend online.': 'Un aro, un minuto, básquet callejero uno contra uno, ahora con seis superhéroes. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.',
+    'Blacktop': 'Asfalto', 'Skyline': 'Rascacielos', 'Hero HQ': 'Base de héroes', 'HERO': 'HÉROE', 'POWER': 'PODER',
+    'Overdrive': 'Turbo', 'Rocket Hops': 'Saltos cohete', 'Magnet Hands': 'Manos imán', 'Deep Freeze': 'Congelación', 'Fireball': 'Bola de fuego', 'Force Field': 'Campo de fuerza',
+    'OVERDRIVE': 'TURBO', 'ROCKET HOPS': 'SALTOS COHETE', 'MAGNET HANDS': 'MANOS IMÁN', 'DEEP FREEZE': 'CONGELACIÓN', 'FIREBALL': 'BOLA DE FUEGO', 'FORCE FIELD': 'CAMPO DE FUERZA', 'FROZEN!': '¡CONGELADO!',
+    'Power: 4 s of extra speed, and dashes with no wait': 'Poder: 4 s de velocidad extra y sprints sin espera',
+    'Power: 5 s of higher jumps and dunks from far out': 'Poder: 5 s de saltos más altos y mates desde lejos',
+    'Power: 6 s of shots pulled into the rim and loose balls pulled to his hands': 'Poder: 6 s en que el aro atrae sus tiros y las pelotas sueltas van a sus manos',
+    'Power: freezes a nearby player in ice': 'Poder: congela en hielo a un jugador cercano',
+    'Power: his next shot is a fireball that can’t be blocked': 'Poder: su próximo tiro es una bola de fuego que no se puede tapar',
+    'Power: 5 s force field: no steals, no ankle-breakers, a bigger block': 'Poder: 5 s de campo de fuerza: sin robos, sin rompetobillos y tapones más grandes',
+    'Heroes': 'Los héroes',
+    "have a power in place of the Heat move: when Heat is full, Heat sets it off. Voltrex runs faster, Skyburst jumps higher and dunks from far out, Lodestar's shots and loose balls are pulled in, Glacier freezes the other player, Cinder's next shot is an unblockable fireball, and Bulwark's force field stops steals.": 'tienen un poder en lugar de la jugada de Fuego: cuando el Fuego está lleno, el botón de Fuego lo activa. Voltrex corre más rápido, Skyburst salta más alto y hace mates desde lejos, a Lodestar el aro le atrae los tiros y las pelotas sueltas, Glacier congela al otro jugador, el próximo tiro de Cinder es una bola de fuego imposible de tapar y el campo de fuerza de Bulwark frena los robos.'
   });
 })();
