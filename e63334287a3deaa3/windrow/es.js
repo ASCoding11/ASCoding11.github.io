@@ -29,6 +29,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Acorns': 'Bellotas', 'acorns': 'bellotas', 'Sack': 'Saco', 'Hands': 'Manos', 'Rake': 'Rastrillo', 'Blower': 'Sopladora',
   'Use': 'Usar', 'Jump': 'Saltar', 'Run': 'Correr', 'Kneel': 'Arrodillarse', 'Leaf finder': 'Buscador de hojas', 'Journal': 'Diario', 'Pause': 'Pausa',
   '1 leaf left': 'Queda 1 hoja', '{n} leaves left': 'Quedan {n} hojas', 'The last leaves are in your sack': 'Las últimas hojas están en tu saco',
+  'The last leaves are in the {net}: empty it': 'Las últimas hojas están en la {net}: vacíala', 'The last leaves are in a net: empty it': 'Las últimas hojas están en una red: vacíala',
+  'The last leaves are on their way out': 'Las últimas hojas ya se van',
   'Empty your sack': 'Vaciar el saco', 'Clear half of {a} to open this gate': 'Limpia la mitad de {a} para abrir este portón',
   '{a}: opens for {n} acorns': '{a}: se abre con {n} bellotas', 'Open {a} for {n} acorns': 'Abrir {a} por {n} bellotas',
   '+{n} acorns': '+{n} bellotas', 'full sack bonus': 'premio por saco lleno', '{a} is open': '{a} está abierto', '{a} is clear!': '¡{a} quedó limpio!',
