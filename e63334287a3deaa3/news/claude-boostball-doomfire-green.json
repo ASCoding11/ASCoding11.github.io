@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Boostball: Doomfire turns green",
+  "tags": ["Boostball"],
+  "items": [
+    "The Captains' Doomfire goal explosion is now emerald green, and an iron-masked sorcerer king rises in the smoke with energy crackling between his hands."
+  ],
+  "es": {
+    "Boostball: Doomfire turns green": "Boostball: Doomfire se vuelve verde",
+    "Boostball": "Boostball",
+    "The Captains' Doomfire goal explosion is now emerald green, and an iron-masked sorcerer king rises in the smoke with energy crackling between his hands.": "La explosión de gol Doomfire de los Capitanes ahora es verde esmeralda, y un rey hechicero con máscara de hierro se alza entre el humo con energía chisporroteando entre sus manos."
+  }
+}
