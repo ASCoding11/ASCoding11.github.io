@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Rimshot: much less lag online",
+  "tags": ["Rimshot"],
+  "items": [
+    "Online matches now run through our own game server, so moves arrive much faster.",
+    "Your baller moves the moment you press a key, even when you're not the host."
+  ],
+  "es": {
+    "Rimshot: much less lag online": "Rimshot: mucho menos lag en línea",
+    "Rimshot": "Rimshot",
+    "Online matches now run through our own game server, so moves arrive much faster.": "Los partidos en línea ahora van por nuestro propio servidor de juego, así que los movimientos llegan mucho más rápido.",
+    "Your baller moves the moment you press a key, even when you're not the host.": "Tu jugador se mueve en cuanto pulsas una tecla, aunque no seas el anfitrión."
+  }
+}
