@@ -22,7 +22,7 @@
     'Sell the planks at the market': 'Vende los tablones en el mercado', 'Collect your money': 'Recoge tu dinero',
     'Stand on a yellow pad to build': 'Párate en una placa amarilla para construir',
     'Next: {n}': 'Siguiente: {n}', 'Ready! Stand on its pad': '¡Listo! Párate en su placa', '{m} to go': 'Faltan {m}',
-    'Keep the camp growing': 'Sigue haciendo crecer el campamento', 'Visit the Legacy stone': 'Visita la piedra del Legado',
+    'Keep the camp growing': 'Sigue haciendo crecer el campamento',
 
     // labels over the camp
     'Lv {n}': 'Nv {n}', 'MAX': 'MÁX', '{m}/s': '{m}/s', '{x}x sales': 'ventas x{x}',
@@ -36,29 +36,53 @@
     'Build the workshop': 'Construir el taller', 'Workshop speed': 'Taller rápido', 'Open the Autumn Hills': 'Abrir las Colinas de Otoño',
     'Open the Giant Redwoods': 'Abrir las Secuoyas Gigantes',
     'Sunny Meadow': 'Prado Soleado', 'Oak Forest': 'Bosque de Robles', 'Autumn Hills': 'Colinas de Otoño', 'Giant Redwoods': 'Secuoyas Gigantes',
-    'Pine': 'Pino', 'Oak': 'Roble', 'Maple': 'Arce', 'Redwood': 'Secuoya', 'Cherry': 'Cerezo', 'Golden': 'Dorado', 'Plant cherry trees': 'Planta cerezos', 'Plant golden trees': 'Planta árboles dorados', 'New wood: {w}! It sells for more': '¡Madera nueva: {w}! Se vende más cara', 'Logs': 'Troncos',
+    'Pine': 'Pino', 'Oak': 'Roble', 'Maple': 'Arce', 'Redwood': 'Secuoya', 'Cherry': 'Cerezo', 'Golden': 'Dorado', 'Plant cherry trees': 'Planta cerezos', 'Plant golden trees': 'Planta árboles dorados', 'Logs': 'Troncos',
     'Sawmill': 'Aserradero', 'Workshop': 'Taller', 'Market': 'Mercado',
 
     // toasts
     '{a} is open!': '¡Ya puedes entrar a {a}!', 'A lumberjack joined your camp!': '¡Un leñador se sumó a tu campamento!',
     'A carrier joined your camp!': '¡Un cargador se sumó a tu campamento!', 'A cashier joined your camp!': '¡Un cajero se sumó a tu campamento!',
     '{n}: level {l}': '{n}: nivel {l}', '{n}: done!': '{n}: ¡listo!', '2x sales boost on!': '¡Ventas x2 activadas!',
-    'A new camp, with +{n} Legacy!': '¡Un campamento nuevo, con +{n} de Legado!',
 
     // welcome back
     'Welcome back!': '¡Bienvenido de vuelta!', 'Collect': 'Cobrar', 'You were away for {t}.': 'Estuviste fuera {t}.',
     'Your helpers kept the camp going at {p}%.': 'Tus ayudantes mantuvieron el campamento al {p}%.',
 
     // Legacy
-    'Plant a Legacy forest': 'Planta un bosque de Legado', 'Start a new camp': 'Empezar un campamento nuevo',
-    'Start a fresh camp with the forest you have grown inside you: every sale pays more, for good.':
-      'Empieza un campamento nuevo con el bosque que llevas dentro: cada venta paga más, para siempre.',
-    'Your cash, pads and helpers start over. Legacy, passes and boosts stay.':
-      'Tu dinero, tus placas y tus ayudantes vuelven a empezar. El Legado, los pases y los impulsos se quedan.',
-    'Income +{a}% now, +{b}% after.': 'Ingresos +{a}% ahora, +{b}% después.',
-    'Earn {m} in one camp to plant a Legacy forest': 'Gana {m} en un campamento para plantar un bosque de Legado',
+    'Start a new camp': 'Empezar un campamento nuevo', '+{p}% sales, for good': '+{p}% en ventas, para siempre',
+    'New camp: +{p}%': 'Nuevo: +{p}%', 'Legacy {n}': 'Legado {n}', 'Legacy {p}%': 'Legado {p}%',
+    'Start a fresh camp and keep what this one taught you: every sale pays more, for good.':
+      'Empieza un campamento nuevo y quédate con lo que este te enseñó: cada venta paga más, para siempre.',
+    'Sales now': 'Ventas ahora', 'In a new camp': 'En un campamento nuevo',
+    'You also get {n} seeds for the upgrades below.': 'También recibes {n} semillas para las mejoras de abajo.',
+    'Your cash, pads and helpers start over. Legacy, seeds, upgrades, passes and boosts stay.':
+      'Tu dinero, tus placas y tus ayudantes vuelven a empezar. El Legado, las semillas, las mejoras, los pases y los impulsos se quedan.',
+    'Tip: the longer this camp runs, the more Legacy it gives.': 'Consejo: mientras más dure este campamento, más Legado da.',
+    'Earn {m} in one camp and you can start a new one with Legacy: every sale pays more, for good.':
+      'Gana {m} en un campamento y podrás empezar uno nuevo con Legado: cada venta paga más, para siempre.',
+    '{a} of {b} earned in this camp': '{a} de {b} ganados en este campamento',
+    'Camp {n}. This camp: {a}. The one before: {b}.': 'Campamento {n}. Este campamento: {a}. El anterior: {b}.',
+    'Legacy upgrades': 'Mejoras de Legado',
+    'Every Legacy point you earn is also a seed. Spending seeds never lowers your Legacy.':
+      'Cada punto de Legado que ganas también es una semilla. Gastar semillas nunca baja tu Legado.',
+    'A new camp!': '¡Un campamento nuevo!', 'Everything sells for {x}x now': 'Ahora todo se vende a x{x}',
     'Legacy at {m} earned this run': 'Legado al ganar {m} en esta partida', 'Legacy: {n} points, income +{p}%': 'Legado: {n} puntos, ingresos +{p}%',
     'A fresh start': 'Un nuevo comienzo',
+    'Head start': 'Ventaja inicial', 'A new camp begins with {v} in cash': 'Un campamento nuevo empieza con {v} en dinero',
+    'Old friends': 'Viejos amigos', 'A new camp begins with helpers already hired': 'Un campamento nuevo empieza con ayudantes ya contratados',
+    'Strong arms': 'Brazos fuertes', 'Your axe hits 50% harder and you carry 4 more': 'Tu hacha pega 50% más fuerte y cargas 4 más',
+    'Seasoned crew': 'Equipo con oficio', 'Helpers work 20% faster': 'Los ayudantes trabajan 20% más rápido',
+    'Deep roots': 'Raíces hondas', 'Trees grow back 20% faster': 'Los árboles vuelven a crecer 20% más rápido',
+    'Word of mouth': 'De boca en boca', 'Customers arrive 20% sooner': 'Los clientes llegan 20% antes',
+    'Good name': 'Buena fama', 'Everything sells for 25% more': 'Todo se vende 25% más caro',
+
+    // the far lands and what sells
+    'Open Frost Ridge': 'Abrir la Cresta Helada', 'Open Ember Canyon': 'Abrir el Cañón de Brasas', 'Plant starwood trees': 'Planta árboles estelares',
+    'Frost Ridge': 'Cresta Helada', 'Ember Canyon': 'Cañón de Brasas', 'Frostwood': 'Madera helada', 'Emberwood': 'Madera de brasa', 'Starwood': 'Madera estelar',
+    'New wood: {w}!': '¡Madera nueva: {w}!', '{w} sells for {x}x {o}': '{w} vale {x} veces lo que {o}', '{n}: all the way up!': '{n}: ¡al máximo!',
+    'What is selling': 'Qué se está vendiendo',
+    'Customers ask for your newest wood most, and the whole camp works on the best wood first.':
+      'Los clientes piden sobre todo tu madera más nueva, y todo el campamento trabaja primero con la mejor madera.',
 
     // settings
     'Graphics': 'Gráficos', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Sound effects': 'Efectos de sonido', 'Music': 'Música',

@@ -91,6 +91,54 @@
   function box(w, h, d) { var k = 'b' + w + ',' + h + ',' + d; return geoC[k] || (geoC[k] = new THREE.BoxGeometry(w, h, d)); }
   function cyl(r1, r2, h, n) { var k = 'c' + r1 + ',' + r2 + ',' + h + ',' + n; return geoC[k] || (geoC[k] = new THREE.CylinderGeometry(r1, r2, h, n || 14)); }
   M.box = box; M.cyl = cyl;
+  /* M.bake(root): fold a model's many small meshes into a few, so a person or a car costs a handful of draw calls
+     instead of forty. Every mesh under root (and root itself, if it is one) is merged in root's own space: plain
+     toon parts (no texture, no glow, not see-through) become ONE mesh with the colours painted on its vertices;
+     everything else is merged with the other parts that share its material, which it keeps (so a tail light can
+     still be brightened). Parts that move on their own must not be under root when it is baked: bake each rigid
+     piece (a limb, a head, a wheel, a car body) by itself. Sprites, instanced meshes and textured parts are left. */
+  var bakedMat = null, bkM = new THREE.Matrix4(), bkN = new THREE.Matrix3(), bkV = new THREE.Vector3(), bkC = new THREE.Color(), bkI = new THREE.Matrix4();
+  M.bake = function (root) {
+    root.updateMatrixWorld(true); bkI.copy(root.matrixWorld).invert();
+    var list = [];
+    root.traverse(function (o) {
+      if (!o.isMesh || o.isInstancedMesh || o.userData.keep || Array.isArray(o.material) || o.material.map || !o.geometry.attributes.position || !o.geometry.attributes.normal) return;
+      list.push(o);
+    });
+    if (list.length < 2) return root;
+    var groups = {}, order = [];
+    list.forEach(function (o) {
+      var m = o.material, em = m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) * (m.emissiveIntensity == null ? 1 : m.emissiveIntensity) > 0.001;
+      var plain = m.isMeshToonMaterial && !m.transparent && !em && m.side === THREE.FrontSide && !m.vertexColors;
+      // parts keep their own shadow flags: a wall that never received shadows must not start to (it shows as speckle); casting is shared
+      var key = (plain ? 'plain' : m.uuid) + (o.receiveShadow ? 'r' : '');
+      if (!groups[key]) { groups[key] = { plain: plain, mat: m, pos: [], nor: [], col: [], cast: false, recv: false }; order.push(key); }
+      var G = groups[key], g = o.geometry, P = g.attributes.position, N = g.attributes.normal, ix = g.index, n = ix ? ix.count : P.count;
+      bkM.multiplyMatrices(bkI, o.matrixWorld); bkN.getNormalMatrix(bkM);
+      var flip = bkM.determinant() < 0; bkC.copy(m.color || bkC.set(0xffffff));
+      for (var t = 0; t < n; t += 3) for (var c = 0; c < 3; c++) {
+        var q = t + (flip ? 2 - c : c), i = ix ? ix.getX(q) : q;
+        bkV.fromBufferAttribute(P, i).applyMatrix4(bkM); G.pos.push(bkV.x, bkV.y, bkV.z);
+        bkV.fromBufferAttribute(N, i).applyMatrix3(bkN).normalize(); G.nor.push(bkV.x, bkV.y, bkV.z);
+        if (plain) G.col.push(bkC.r, bkC.g, bkC.b);
+      }
+      G.cast = G.cast || o.castShadow; G.recv = G.recv || o.receiveShadow;
+    });
+    // lift out anything that hangs off a merged part but is not itself merged (a sprite, a textured sign), then drop the parts
+    var gone = {}; list.forEach(function (o) { gone[o.uuid] = 1; });
+    list.forEach(function (o) { o.children.slice().forEach(function (ch) { var keep = false; ch.traverse(function (d) { if (!gone[d.uuid] && (d.isMesh || d.isSprite || d.isLight)) keep = true; }); if (keep && !gone[ch.uuid]) root.attach(ch); }); });
+    list.forEach(function (o) { if (o !== root && o.parent) o.parent.remove(o); });
+    var first = true;
+    order.forEach(function (key) {
+      var G = groups[key], geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(G.pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(G.nor, 3));
+      if (G.plain) geo.setAttribute('color', new THREE.Float32BufferAttribute(G.col, 3));
+      var mt = G.plain ? (bakedMat || (bakedMat = M.toon({ vertexColors: true }))) : G.mat;
+      if (root.isMesh && gone[root.uuid] && first) { root.geometry = geo; root.material = mt; root.castShadow = G.cast; root.receiveShadow = G.recv; first = false; return; }
+      var o = new THREE.Mesh(geo, mt); o.castShadow = G.cast; o.receiveShadow = G.recv; root.add(o);
+    });
+    return root;
+  };
   function mesh(g, m, x, y, z, shadow) { var o = new THREE.Mesh(g, m); o.position.set(x || 0, y || 0, z || 0); if (shadow !== false) o.castShadow = true; return o; }
   M.mesh = mesh;
 
@@ -174,6 +222,7 @@
       root.add(piv); wheels.push({ piv: piv, spin: spin, front: i < 2 });
     });
     root.userData.wheels = wheels; root.userData.body = body; root.userData.def = b; root.userData.car = car;
+    M.bake(inner); wheels.forEach(function (wl) { M.bake(wl.spin); });
     // a soft blob shadow under the car (always; real shadows add to it on higher settings)
     if (!opts.ghost && !opts.noBlob) root.add(M.blob(b.W + 0.6, b.L + 0.6));
     return root;
@@ -301,17 +350,42 @@
       var fr = mesh(sph(0.17, 10, 6, 0, Math.PI / 2), hairM, 0.06, HY + 0.24, 0.17, false); fr.scale.set(1.5, 0.6, 1); fr.rotation.set(0.6, 0, -0.25); head.add(fr);
     }
     g.userData.parts = P; g.userData.kind = kind;
+    // fold each rigid part (hips and belt, torso, head, the four limbs) into a mesh or two: see M.bake
+    var still = new THREE.Group(); g.children.filter(function (c) { return c.isMesh; }).forEach(function (c) { still.add(c); }); g.add(still); M.bake(still);
+    [P.ll, P.rl, P.la, P.ra].forEach(function (l) { M.bake(l.children[0]); }); M.bake(P.torso); M.bake(P.head);
     g.add(M.blob(0.9, 0.9));
     return g;
   };
-  // walk cycle (phase in radians, amount 0..1), working (arms forward), idle sway
+  /* The body's animation. phase is the walk cycle in radians, amt how much the person is moving (0 standing .. 1 a
+     full stride; pass an eased value so starts and stops blend), work true while they have tools in their hands.
+     Moving: legs and arms swing against each other, the whole upper body rises twice a stride, leans into the walk
+     and twists a little with the arms. Standing: slow breathing, a small weight shift and a look around.
+     Working: bent over the job, arms hammering in turn, head down, a bounce on each hit. */
   M.animatePerson = function (g, phase, amt, work) {
     var P = g.userData.parts; if (!P) return;
-    var s = Math.sin(phase) * 0.7 * amt;
+    var t = (typeof performance !== 'undefined' ? performance.now() / 1000 : 0) + (g.id % 17) * 0.7, still = 1 - amt;
+    var sw = Math.sin(phase), s = sw * (0.55 + 0.3 * amt) * amt;
     P.ll.rotation.x = s; P.rl.rotation.x = -s;
-    if (work) { P.la.rotation.x = -1.2 + Math.sin(phase * 2.4) * 0.35; P.ra.rotation.x = -1.0 - Math.sin(phase * 2.4) * 0.35; }
-    else { P.la.rotation.x = -s * 0.9; P.ra.rotation.x = s * 0.9; }
-    P.torso.position.y = 1.07 + Math.abs(Math.cos(phase)) * 0.05 * amt;
+    P.ll.rotation.z = P.rl.rotation.z = 0;
+    // the rise: highest as the feet pass each other, twice a stride
+    var bob = Math.abs(Math.cos(phase)) * 0.06 * amt + Math.sin(t * 1.9) * 0.012 * still;
+    var lean = 0.1 * amt, twist = sw * 0.16 * amt, sway = Math.cos(phase) * 0.035 * amt + Math.sin(t * 0.8) * 0.02 * still;
+    var headY = Math.sin(t * 0.45 + g.id) * 0.3 * still, headX = 0;
+    if (work) {
+      var w = phase * 2.4, hitL = Math.max(0, Math.sin(w)), hitR = Math.max(0, -Math.sin(w));
+      P.la.rotation.x = -1.05 - hitL * hitL * 0.75; P.ra.rotation.x = -1.05 - hitR * hitR * 0.75;
+      P.la.rotation.z = 0.12; P.ra.rotation.z = -0.12;
+      lean = 0.32 + Math.abs(Math.sin(w)) * 0.05; bob = -0.04 - Math.abs(Math.cos(w)) * 0.025; twist = Math.sin(w) * 0.1; sway = 0; headY = 0; headX = 0.3;
+      P.ll.rotation.z = -0.09; P.rl.rotation.z = 0.09;
+    } else {
+      P.la.rotation.x = -s * 1.05 - 0.05 * still; P.ra.rotation.x = s * 1.05 - 0.05 * still;
+      P.la.rotation.z = -0.07 - 0.05 * amt; P.ra.rotation.z = 0.07 + 0.05 * amt;
+    }
+    P.torso.position.y = 1.07 + bob; P.torso.rotation.set(lean, twist, sway);
+    // shoulders and head ride on the torso (they are separate parts, so they follow by hand)
+    var sh = lean * 0.3;
+    P.la.position.set(-0.33, 1.36 + bob, sh + twist * 0.3); P.ra.position.set(0.33, 1.36 + bob, sh - twist * 0.3);
+    P.head.position.set(sway * -0.5, 1.62 + bob, lean * 0.55); P.head.rotation.set(headX + lean * 0.25, headY - twist * 0.4, 0);
   };
 
   // slacking poses, laid over the walk cycle: 'sit' (on a bench), 'nap' (sitting on the ground, head down),
@@ -323,7 +397,10 @@
   }
   M.posePerson = function (g, pose, ph) {
     var P = g.userData.parts; if (!P) return;
+    if (!pose && !g.userData.posed) return;   // standing normally: the walk and idle animation has the body
+    g.userData.posed = !!pose;
     P.la.rotation.y = P.la.rotation.z = P.ra.rotation.y = P.ra.rotation.z = 0; P.head.rotation.set(0, 0, 0); g.rotation.z = 0; g.position.y = 0;
+    P.torso.rotation.set(0, 0, 0); P.torso.position.y = 1.07; P.head.position.set(0, 1.62, 0); P.la.position.set(-0.33, 1.36, 0); P.ra.position.set(0.33, 1.36, 0); P.ll.rotation.z = P.rl.rotation.z = 0;
     if (P.phone) P.phone.visible = false; if (P.cup) P.cup.visible = false;
     if (!pose) return;
     if (pose === 'sit' || pose === 'nap') {

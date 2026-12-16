@@ -14,7 +14,7 @@
 
   // ---------- the layout (shared with game.js and cars.js)
   var L = {
-    SPAWN: { x: -16, z: -14 },
+    SPAWN: { x: -29, z: -17.5 },   // a few steps from the first bay, the first pads either side
     BAYS: [0, 1, 2, 3, 4, 5].map(function (i) { return { x: -27 + i * 6.4, z: -31 }; }),
     REG: { x: 14, z: -24 }, REGPAD: { x: 14, z: -21 },   // the pad sits just off the cars' lane (z -18)
     HOMECAR: { x: 20.5, z: -13.2, yaw: Math.PI },   // clear of the exit lane (x 24) and the queue
@@ -38,6 +38,7 @@
     glass: [28, 2], gallery: [-38, 28], fountain: [8, 18], coast: [118, 34],
     track: [8, -112], parts: [-104, -8], hq: [-10, -54],
     hypershow: [168, 18], tower: [212, -2], estate: [236, -36], marina: [196, 62],
+    valley: [-168, 60], studio: [-198, 104], plant: [-164, 104], tunnel: [-198, 126], museum: [-164, 126], arena: [-198, 146], giga: [-167, 146],
     // helper pads (hiring a cashier, valet, detailer or foreman, and the break room)
     cashier: [9.5, -24.5], mech2: [-20, -14.5], valet: [0, -14], breakroom: [-46, -19], detailer: [38, -24], foreman: [-54, -14]
   };
@@ -56,12 +57,13 @@
   L.RIDGE = { rx: RX, rz: RZ, cz: RCZ };
 
   // roads: rectangles plus the Ridge oval (driving on them is full speed; grass is slower for road cars)
-  var ROADS = [[-270, 42, 300, 54], [104, -96, 116, 54], [-116, -96, 116, -84], [-116, -96, -104, 54], [-6, -132, 6, -84], [20, 30, 32, 42], [150, -40, 162, 42], [150, -40, 240, -28]];
-  var LOTS = [[-72, -48, 72, 38], [160, -30, 245, 40]];
+  var ROADS = [[-270, 42, 300, 54], [104, -96, 116, 54], [-116, -96, 116, -84], [-116, -96, -104, 54], [-6, -132, 6, -84], [20, 30, 32, 42], [150, -40, 162, 42], [150, -40, 240, -28], [-187, 54, -175, 156]];
+  var LOTS = [[-72, -48, 72, 38], [160, -30, 245, 40], [-246, 90, -116, 156]];   // the garage lot, Harbor Row, Motor Valley
 
   GH.World = function (scene, quality) {
     var W = { L: L, scene: scene, pads: {}, structs: {}, ghosts: {}, anims: [], fx: [], time: 0, roofs: [] };
     var root = new THREE.Group(); scene.add(root);
+    var scen = new THREE.Group(); root.add(scen);   // scenery that never changes: folded into a few meshes at the end (M.bake)
     var hi = quality === 'high', lo = quality === 'low';
     var boxes = [], circles = [], dynBoxes = {};
 
@@ -97,6 +99,47 @@
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.toon({ map: tx, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.02, (l[1] + l[3]) / 2); m.receiveShadow = true; root.add(m);
     });
+    /* Paint on the garage lot: one see-through sheet over the paving with the asphalt forecourt, the driveway, the
+       parking court and every line, arrow and bay number on it (it was dozens of loose strips, and a bare plane). */
+    (function lotPaint() {
+      var l = LOTS[0], LW = l[2] - l[0], LD = l[3] - l[1], CW = lo ? 1024 : 2048, CH = Math.round(CW * LD / LW), k = CW / LW;
+      var tx = canvasTex(CW, CH, function (x) {
+        function X(v) { return (v - l[0]) * k; } function Z(v) { return (v - l[1]) * k; }
+        function area(x0, z0, x1, z1, r) { M.rr(x, X(x0), Z(z0), (x1 - x0) * k, (z1 - z0) * k, (r || 1.2) * k); }
+        function line(x0, z0, x1, z1, w, col, dash) { x.strokeStyle = col; x.lineWidth = w * k; x.setLineDash(dash ? [dash * k, dash * k] : []); x.beginPath(); x.moveTo(X(x0), Z(z0)); x.lineTo(X(x1), Z(z1)); x.stroke(); x.setLineDash([]); }
+        function arrow(ax, az, dir) { x.save(); x.translate(X(ax), Z(az)); x.rotate(dir); x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.moveTo(0, -1.5 * k); x.lineTo(1.0 * k, 0.1 * k); x.lineTo(0.35 * k, 0.1 * k); x.lineTo(0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 0.1 * k); x.lineTo(-1.0 * k, 0.1 * k); x.closePath(); x.fill(); x.restore(); }
+        var asph = '#8f86ac', edge = 'rgba(255,255,255,.9)';
+        // asphalt: the forecourt along the bay doors, the driveway to the road, the parking court
+        [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]].forEach(function (a) { area(a[0] - 0.25, a[1] - 0.25, a[2] + 0.25, a[3] + 0.25, 1.6); x.fillStyle = edge; x.fill(); });
+        [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]].forEach(function (a) { area(a[0], a[1], a[2], a[3], 1.4); x.fillStyle = asph; x.fill(); });
+        // a little grain, only where there is asphalt
+        x.globalCompositeOperation = 'source-atop';
+        for (var i = 0; i < 2600; i++) { x.fillStyle = 'rgba(' + (i % 2 ? '255,255,255' : '40,30,80') + ',' + (0.03 + (i % 7) * 0.008) + ')'; x.fillRect((i * 7919) % CW, (i * 104729) % CH, 3, 3); }
+        x.globalCompositeOperation = 'source-over';
+        // the lane past the bay doors and the driveway's two lanes
+        line(-33, -18.6, 15, -18.6, 0.18, 'rgba(255,255,255,.85)', 1.6);
+        line(23.8, -12, 23.8, 37, 0.2, '#ffd21f', 1.8);
+        line(16.4, 37.2, 31.1, 37.2, 0.45, edge);
+        arrow(27.6, 26, 0); arrow(27.6, 6, 0); arrow(20, 14, Math.PI); arrow(20, 30, Math.PI); arrow(6, -16, -Math.PI / 2); arrow(-14, -16, -Math.PI / 2);
+        // a hatched box and a number at each bay door
+        x.textAlign = 'center'; x.textBaseline = 'middle';
+        L.BAYS.forEach(function (b, n) {
+          x.save(); area(b.x - 2.7, -24.2, b.x + 2.7, -21.2, 0.3); x.clip(); x.fillStyle = '#ffd21f'; x.fillRect(X(b.x - 2.7), Z(-24.2), 5.4 * k, 3 * k);
+          x.strokeStyle = '#3a3358'; x.lineWidth = 0.34 * k; for (var q = -6; q < 8; q++) { x.beginPath(); x.moveTo(X(b.x - 2.7 + q * 0.9), Z(-21.2)); x.lineTo(X(b.x - 2.7 + q * 0.9 + 3), Z(-24.2)); x.stroke(); }
+          x.restore();
+          x.fillStyle = '#ffffff'; x.font = '900 ' + Math.round(1.7 * k) + 'px Nunito, system-ui, sans-serif'; x.fillText(String(n + 1), X(b.x), Z(-19.9));
+        });
+        // parking bays in two rows, nose to the kerb
+        L.QUEUE.forEach(function (q) {
+          var z0 = q.z - 2.5, z1 = q.z + 2.5;
+          line(q.x - 2.8, z0, q.x - 2.8, z1, 0.16, edge); line(q.x + 2.8, z0, q.x + 2.8, z1, 0.16, edge);
+          var kz = q.z < 0 ? z0 : z1; line(q.x - 2.8, kz, q.x + 2.8, kz, 0.16, edge);
+        });
+        line(-29, 0, 16, 0, 0.16, 'rgba(255,255,255,.7)', 1.4);
+      });
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), M.toon({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -3 }));
+      m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.03, (l[1] + l[3]) / 2); m.receiveShadow = true; m.renderOrder = 1; root.add(m);
+    })();
     ROADS.forEach(function (r, i) {
       var w = r[2] - r[0], d = r[3] - r[1], along = w > d, len = Math.max(w, d), wide = Math.min(w, d);
       var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.toon({ map: roadTex(len, wide, i < 5), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
@@ -113,12 +156,12 @@
       var kerbA = std(0xff3d5e, 0.6), kerbB = std(0xffffff, 0.6);
       for (var i = 0; i < 120; i++) {
         var th = i / 120 * Math.PI * 2, kx = (RX - 7.5) * Math.sin(th), kz = RCZ + (RZ - 7.5) * Math.cos(th);
-        var o = mesh(box(2.4, 0.18, 0.8), i % 2 ? kerbA : kerbB, kx, 0.09, kz, false); o.rotation.y = Math.atan2(RX * Math.cos(th), -RZ * Math.sin(th)) + Math.PI / 2; root.add(o);
+        var o = mesh(box(2.4, 0.18, 0.8), i % 2 ? kerbA : kerbB, kx, 0.09, kz, false); o.rotation.y = Math.atan2(RX * Math.cos(th), -RZ * Math.sin(th)) + Math.PI / 2; scen.add(o);
       }
     })();
     // sea beyond Harbor Row, with a beach
-    var sea = new THREE.Mesh(new THREE.PlaneGeometry(700, 300), new THREE.MeshStandardMaterial({ color: 0x18c8f0, emissive: 0x0a6a9a, roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.95 }));
-    sea.rotation.x = -Math.PI / 2; sea.position.set(330, 0.08, 230); root.add(sea); W.sea = sea;
+    var sea = new THREE.Mesh(new THREE.PlaneGeometry(560, 300), new THREE.MeshStandardMaterial({ color: 0x18c8f0, emissive: 0x0a6a9a, roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.95 }));
+    sea.rotation.x = -Math.PI / 2; sea.position.set(420, 0.08, 230); root.add(sea); W.sea = sea;
     var sand = new THREE.Mesh(new THREE.PlaneGeometry(260, 22), std(0xffe0a0, 0.95)); sand.rotation.x = -Math.PI / 2; sand.position.set(220, 0.03, 71); sand.receiveShadow = true; root.add(sand);
     boxes.push({ x0: 140, z0: 80, x1: 700, z1: 600 });   // the water
     // edges of the world
@@ -139,22 +182,27 @@
     function house(x, z, rot, i) {
       var g = new THREE.Group(), w = 9 + (i % 3) * 2, d = 8, h = 4.2 + (i % 2) * 2.6;
       g.add(mesh(box(w, h, d), std(HOUSE_COLS[i % HOUSE_COLS.length], 0.85), 0, h / 2, 0));
-      var roof = mesh(new THREE.CylinderGeometry(0.01, d * 0.72, w + 0.8, 4, 1), std(ROOF_COLS[i % ROOF_COLS.length], 0.8), 0, h + 1.5, 0);
-      roof.rotation.z = Math.PI / 2; roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.55); g.add(roof);
+      // a gable roof: a three-sided prism along the house, ridge up, flat faces (the old one was a pyramid on its side,
+      // which read as a diamond stuck through the house from the road)
+      var rr = (d / 2 + 0.5) / 0.866, rh = 2.3 + (i % 3) * 0.5, rsx = rh / (1.5 * rr);
+      var rgeo = new THREE.CylinderGeometry(rr, rr, w + 0.9, 3, 1, false, Math.PI / 2).toNonIndexed(); rgeo.computeVertexNormals();
+      var roof = mesh(rgeo, std(ROOF_COLS[i % ROOF_COLS.length], 0.8), 0, h + 0.5 * rr * rsx - 0.02, 0);
+      roof.rotation.z = Math.PI / 2; roof.scale.set(rsx, 1, 1); g.add(roof);
+      g.add(mesh(box(0.9, 1.6, 0.9), std(HOUSE_COLS[(i + 3) % HOUSE_COLS.length], 0.85), w * 0.28, h + rh * 0.55, -d * 0.18));
       var win = std(0x8fe0ff, 0.2, 0, { emissive: 0x2a6a9a });
       for (var k = -1; k <= 1; k += 2) { g.add(mesh(box(1.4, 1.2, 0.08), win, k * w * 0.25, h * 0.55, d / 2 + 0.02, false)); }
       g.add(mesh(box(1.2, 2.1, 0.1), std(ROOF_COLS[(i + 2) % ROOF_COLS.length], 0.7), 0, 1.05, d / 2 + 0.03, false));
-      g.position.set(x, 0, z); g.rotation.y = rot; root.add(g);
+      g.position.set(x, 0, z); g.rotation.y = rot; scen.add(g);
       var hw = (Math.abs(Math.sin(rot)) > 0.5 ? d : w) / 2 + 0.3, hd = (Math.abs(Math.sin(rot)) > 0.5 ? w : d) / 2 + 0.3;
       boxes.push({ x0: x - hw, z0: z - hd, x1: x + hw, z1: z + hd });
     }
     var hi2 = 0;
-    for (var hx = -250; hx <= 120; hx += 19) { if (hx > -40 && hx < 60) continue; house(hx, 72 + (hi2 % 2) * 4, Math.PI, hi2++); }
+    for (var hx = -250; hx <= 120; hx += 19) { if (hx > -40 && hx < 60) continue; if (Math.abs(hx + 181) < 14) { hi2++; continue; } house(hx, 72 + (hi2 % 2) * 4, Math.PI, hi2++); }
     for (hx = -95; hx <= 95; hx += 22) { if (Math.abs(hx) < 12) continue; house(hx, -110, 0, hi2++); }
-    for (var hz = -70; hz <= 30; hz += 20) { house(-135, hz, Math.PI / 2, hi2++); house(135 - 0, hz - 6, -Math.PI / 2, hi2++); }
+    for (var hz = -70; hz <= 30; hz += 20) { if (hz === -10) hi2++; else house(-135, hz, Math.PI / 2, hi2++); house(135 - 0, hz - 6, -Math.PI / 2, hi2++); }
     // trees (instanced: two meshes for hundreds of trees)
     var spots = [];
-    var RESERVE = [[-170, -30, -120, 10], [-30, -84, -4, -58], [128, -80, 280, 80], [-20, -152, 20, -124]];
+    var RESERVE = [[-170, -30, -120, 10], [-30, -84, -4, -58], [128, -80, 280, 80], [-20, -152, 20, -124], [-196, 54, -160, 92]];
     function freeSpot(x, z) {
       if (isRoad(x, z) || onLot(x, z)) return false;
       for (var j = 0; j < RESERVE.length; j++) { var q = RESERVE[j]; if (x > q[0] && x < q[2] && z > q[1] && z < q[3]) return false; }
@@ -193,32 +241,28 @@
       var pts = [];
       for (var x = -260; x <= 290; x += 26) { pts.push([x, 40, 0]); pts.push([x + 13, 56, Math.PI]); }
       for (var z = -80; z <= 30; z += 26) { pts.push([102, z, -Math.PI / 2]); pts.push([-102, z, Math.PI / 2]); }
-      pts.forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = p[2] + Math.PI / 2; root.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
+      pts.forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = p[2] + Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
     })();
     // a low fence round the back of the lot, and hedges at the front with gaps for the driveway
     (function () {
       var fm = std(0xffffff, 0.7), hm = std(0x2fc25a, 0.9);
-      [[-72, -48, 72, -47.4]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 1.2, 0.3), fm, (f[0] + f[2]) / 2, 0.6, (f[1] + f[3]) / 2); root.add(o); boxes.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3] }); });
-      [[-72, 38, 18, 39], [34, 38, 72, 39]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.9, 1.0), hm, (f[0] + f[2]) / 2, 0.45, (f[1] + f[3]) / 2); root.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2 }); });
+      [[-72, -48, 72, -47.4]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 1.2, 0.3), fm, (f[0] + f[2]) / 2, 0.6, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3] }); });
+      [[-72, 38, 18, 39], [34, 38, 72, 39]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.9, 1.0), hm, (f[0] + f[2]) / 2, 0.45, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2 }); });
     })();
 
     // the lot: a pale walkway round the edge, painted lanes, planters with trees and lamps
     (function () {
       var walk = std(0xffc99a, 0.9), lane = std(0xffffff, 0.7), yel = std(0xffd21f, 0.6), plant = std(0xff6a59, 0.85), soil = std(0x7a4a2a, 1);
-      [[-72, -48, 72, -44], [-72, 34, 18, 38], [34, 34, 72, 38], [-72, -48, -68, 38], [68, -48, 72, 38]].forEach(function (r) { var o = mesh(box(r[2] - r[0], 0.12, r[3] - r[1]), walk, (r[0] + r[2]) / 2, 0.06, (r[1] + r[3]) / 2, false); o.receiveShadow = true; root.add(o); });
-      // the customer lane: in by the driveway, round the front of the garage
-      [[28, 34, 28, -18], [24, 34, 24, -18]].forEach(function (l) { for (var z = l[3]; z < l[1]; z += 4) root.add(mesh(box(0.2, 0.02, 2), yel, l[0] + 2, 0.035, z, false)); });
-      for (var x = -34; x < 28; x += 4) root.add(mesh(box(2, 0.02, 0.2), lane, x, 0.035, -18, false));
-      // arrows painted on the driveway
-      [[30, 28], [30, 12]].forEach(function (a) { var o = mesh(new THREE.ConeGeometry(0.9, 1.8, 3), lane, a[0], 0.04, a[1], false); o.rotation.x = -Math.PI / 2; o.rotation.z = Math.PI; o.scale.y = 0.02; root.add(o); });
+      [[-72, -48, 72, -44], [-72, 34, 18, 38], [34, 34, 72, 38], [-72, -48, -68, 38], [68, -48, 72, 38]].forEach(function (r) { var o = mesh(box(r[2] - r[0], 0.12, r[3] - r[1]), walk, (r[0] + r[2]) / 2, 0.06, (r[1] + r[3]) / 2, false); o.receiveShadow = true; scen.add(o); });
+      void lane; void yel;   // lanes, bays and arrows are painted on the lot (lotPaint below)
       // planters
       [[-66, 30], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
-        var g = new THREE.Group(); g.position.set(p[0], 0, p[1]); root.add(g);
+        var g = new THREE.Group(); g.position.set(p[0], 0, p[1]); scen.add(g);
         g.add(mesh(box(4, 0.6, 4), plant, 0, 0.3, 0)); g.add(mesh(box(3.6, 0.1, 3.6), soil, 0, 0.62, 0, false));
         var tr = M.tree(0.8, i % 2); tr.position.y = 0.6; g.add(tr);
         boxes.push({ x0: p[0] - 2, z0: p[1] - 2, x1: p[0] + 2, z1: p[1] + 2 });
       });
-      [[-50, 34.5], [-10, 34.5], [46, 34.5], [-69, 0], [69, -20]].forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = -Math.PI / 2; root.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
+      [[-50, 34.5], [-10, 34.5], [46, 34.5], [-69, 0], [69, -20]].forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = -Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
     })();
 
     // ---------- helpers for buildings
@@ -263,6 +307,7 @@
       tools: [-27, -36], lift: [-27, -31], wait: [-46, -6], parking: [0, 0], staff: [-46, -34], wash: [38, -35], resto: [-60, -32],
       show: [44, -6], custom: [58, -32], lot: [47, 19], lounge: [-52, 12], glass: [48, -3], gallery: [-54, 29], fountain: [4, 24],
       coast: [128, 48], track: [0, -124], parts: [-150, -10], hq: [-18, -72], hypershow: [195, 4], tower: [225, -15], estate: [252, -52], marina: [205, 92],
+      valley: [-181, 64], studio: [-218, 104], plant: [-144, 104], tunnel: [-218, 126], museum: [-144, 126], arena: [-218, 146], giga: [-143, 146],
       breakroom: [-47, -25]
     };
     var STRUCT = {
@@ -277,7 +322,7 @@
       },
       parking: function (g) {
         var lm = std(0xffffff, 0.6);
-        L.QUEUE.forEach(function (q) { [-1, 1].forEach(function (s) { var o = mesh(box(0.15, 0.02, 4.6), lm, q.x + s * 2.8, 0.035, q.z, false); g.add(o); }); g.add(mesh(box(1.6, 0.18, 0.3), concrete, q.x, 0.09, q.z - 2.4, false)); });
+        void lm; L.QUEUE.forEach(function (q) { g.add(mesh(box(1.6, 0.18, 0.3), concrete, q.x, 0.09, q.z + (q.z < 0 ? -2.1 : 2.1), false)); });
       },
       staff: function (g) {
         var cl = walls(g, A.staff[0], A.staff[1], 8, 8, 3.4, std(0x8fe87a, 0.8), null, { side: 's', w: 1.6 });
@@ -317,7 +362,7 @@
         // the front wall is glass
         g.children.forEach(function (o) { if (Math.abs(o.position.z - 5.85) < 0.2) o.material = glassW; });
         slab(g, 19.6, 11.6, 0.12, std(0xf6f4ee, 0.25, 0.1)); roofPlane(g, 21, 13, 4.75, white);
-        var s = sign('GEARHEAD MOTORS', '#ffffff', '#2f5bff', 9, 1.1); s.position.set(0, 5.6, 6.1); g.add(s);
+        var s = sign('TYCOON MOTORS', '#ffffff', '#2f5bff', 9, 1.1); s.position.set(0, 5.6, 6.1); g.add(s);
         var desk = mesh(box(3, 1.1, 1), red, 0, 0.55, -3.5); g.add(desk);
         return cl;
       },
@@ -348,7 +393,7 @@
         // a mezzanine floor at the back, white frame, gold trim
         slab(g, 31, 6, 4.5, white, 0, -7.5); g.add(mesh(box(31, 1, 0.08), glassW, 0, 5.1, -4.5, false));
         roofPlane(g, 33, 23, 9.2, white); g.add(mesh(box(33.2, 0.35, 0.35), goldM, 0, 9.45, 11.4)); g.add(mesh(box(0.4, 9, 0.4), white, -16, 4.5, 11)); g.add(mesh(box(0.4, 9, 0.4), white, 16, 4.5, 11));
-        var s = sign('GEARHEAD MOTORS', '#ffffff', '#b8901f', 14, 1.6, '900'); s.position.set(0, 7.6, 11.1); g.add(s);
+        var s = sign('TYCOON MOTORS', '#ffffff', '#b8901f', 14, 1.6, '900'); s.position.set(0, 7.6, 11.1); g.add(s);
         var desk = mesh(box(3.4, 1.1, 1), goldM, -4, 0.55, -6.5); g.add(desk);
         return cl;
       },
@@ -386,7 +431,7 @@
         var cl = walls(g, A.parts[0], A.parts[1], 34, 22, 9, std(0xffd86b, 0.6), null, null);
         roofPlane(g, 35, 23, 9.2, std(0x2f6bff, 0.5));
         g.add(mesh(cyl(1.2, 1.5, 18, 12), std(0xff8a1f, 0.6), 12, 9, -6)); g.add(mesh(cyl(1.25, 1.25, 1.2, 12), red, 12, 17.6, -6));
-        var s = sign('GEARHEAD PARTS WORKS', '#2f6bff', '#fff', 16, 1.8); s.position.set(0, 7, 11.05); g.add(s);
+        var s = sign('TYCOON PARTS WORKS', '#2f6bff', '#fff', 16, 1.8); s.position.set(0, 7, 11.05); g.add(s);
         var dock = mesh(box(8, 1.2, 4), concrete, 20, 0.6, 4); g.add(dock);
         var truck = M.car('haulwell', { paint: 7 }, { noBlob: false }); truck.position.set(26, 0, 6); truck.rotation.y = Math.PI / 2; g.add(truck); W.truck = truck;
         return cl;
@@ -396,7 +441,7 @@
         var tw = mesh(box(16, 44, 16), m, 0, 22, 0); g.add(tw);
         for (var i = 1; i < 11; i++) g.add(mesh(box(16.2, 0.25, 16.2), white, 0, i * 4, 0, false));
         g.add(mesh(box(17, 2, 17), goldM, 0, 45, 0)); g.add(mesh(cyl(0.2, 0.2, 8, 6), steel, 0, 50, 0));
-        var s = sign('GEARHEAD', '#2f5bff', '#ffd21f', 12, 2.2, '900'); s.position.set(0, 38, 8.15); g.add(s);
+        var s = sign('TYCOON', '#2f5bff', '#ffd21f', 12, 2.2, '900'); s.position.set(0, 38, 8.15); g.add(s);
         return [{ x0: A.hq[0] - 8.2, z0: A.hq[1] - 8.2, x1: A.hq[0] + 8.2, z1: A.hq[1] + 8.2 }];
       },
       hypershow: function (g) {
@@ -431,8 +476,71 @@
     };
     W.A = A;
 
+    /* Motor Valley (stage 7): six big works either side of an avenue, south of the main road. Each is a few large
+       shapes (they are seen from far off), solid all the way through, with its name on the side facing the avenue.
+       VOLH is how tall each solid building is, for the camera (W.camClear). */
+    var VOLH = { hq: 46, studio: 9, plant: 12, tunnel: 9, museum: 13, arena: 9, giga: 14 };
+    function solid(id, w, d) { return [{ x0: A[id][0] - w / 2, z0: A[id][1] - d / 2, x1: A[id][0] + w / 2, z1: A[id][1] + d / 2 }]; }
+    function sideSign(g, text, bg, fg, w, h, east, hw, y) { var sg = sign(text, bg, fg, w, h, '900'); sg.position.set(east ? hw + 0.12 : -hw - 0.12, y, 0); sg.rotation.y = east ? Math.PI / 2 : -Math.PI / 2; g.add(sg); return sg; }
+    STRUCT.valley = function (g) {   // an arch over the avenue where it leaves the main road
+      [-8, 8].forEach(function (x) { g.add(mesh(box(1, 9, 1), white, x, 4.5, 0)); g.add(mesh(box(1.6, 0.6, 1.6), goldM, x, 9.2, 0, false)); });
+      g.add(mesh(box(17.6, 1.6, 0.9), navy, 0, 8.6, 0));
+      var sg = sign('MOTOR VALLEY', '#2f5bff', '#ffd21f', 13, 1.4, '900'); sg.position.set(0, 8.6, -0.5); sg.rotation.y = Math.PI; g.add(sg);
+      var s2 = sign('MOTOR VALLEY', '#2f5bff', '#ffd21f', 13, 1.4, '900'); s2.position.set(0, 8.6, 0.5); g.add(s2);
+      return [{ x0: A.valley[0] - 8.6, z0: A.valley[1] - 0.6, x1: A.valley[0] - 7.4, z1: A.valley[1] + 0.6 }, { x0: A.valley[0] + 7.4, z0: A.valley[1] - 0.6, x1: A.valley[0] + 8.6, z1: A.valley[1] + 0.6 }];
+    };
+    STRUCT.studio = function (g) {   // a white studio with a glass band and an orange fin
+      g.add(mesh(box(22, 8, 14), white, 0, 4, 0)); g.add(mesh(box(22.2, 2.4, 14.2), glassW, 0, 4.4, 0, false));
+      g.add(mesh(box(23, 0.5, 15), std(0xff7a1a, 0.6), 0, 8.25, 0)); g.add(mesh(box(1.2, 12, 6), std(0xff7a1a, 0.6), -8, 6, 0));
+      sideSign(g, 'DESIGN STUDIO', '#ff7a1a', '#fff', 11, 1.4, true, 11, 6.9);
+      return solid('studio', 22, 14);
+    };
+    STRUCT.plant = function (g) {   // a saw-tooth factory with two stacks
+      g.add(mesh(box(30, 8, 18), std(0xf2c230, 0.7), 0, 4, 0));
+      for (var i = 0; i < 5; i++) { var w = mesh(box(6, 2.6, 18), navy, -12 + i * 6, 9, 0); w.rotation.z = 0.32; g.add(w); }
+      [[10, -5], [10, 4]].forEach(function (c) { g.add(mesh(cyl(1.1, 1.4, 16, 10), concrete, c[0], 8, c[1])); g.add(mesh(cyl(1.15, 1.15, 1, 10), red, c[0], 15.4, c[1], false)); });
+      sideSign(g, 'ENGINE PLANT', '#2f5bff', '#fff', 12, 1.5, false, 15, 5.6);
+      return solid('plant', 30, 18);
+    };
+    STRUCT.tunnel = function (g) {   // a long tube on legs, a fan ring at the far end, the control room by the avenue
+      var tube = mesh(cyl(4, 4, 22, 20), std(0xd8e4f4, 0.4, 0.5), -4, 5, 0); tube.rotation.z = Math.PI / 2; g.add(tube);
+      var bell = mesh(cyl(4, 5.6, 4, 20), std(0x1fc8ff, 0.5), -16.5, 5, 0); bell.rotation.z = Math.PI / 2; g.add(bell);
+      var fan = new THREE.Group(); fan.position.set(-18.6, 5, 0); g.add(fan); W.fan = fan;
+      for (var i = 0; i < 4; i++) { var bl = mesh(box(0.2, 1.1, 9.6), std(0xff3d5e, 0.5), 0, 0, 0, false); bl.rotation.x = i * Math.PI / 4; fan.add(bl); }
+      [-12, -4, 4].forEach(function (x) { g.add(mesh(box(1.2, 1.2, 9), concrete, x, 0.6, 0)); });
+      g.add(mesh(box(8, 7, 9), white, 10, 3.5, 0)); g.add(mesh(box(8.2, 1.6, 9.2), glassW, 10, 4.6, 0, false));
+      sideSign(g, 'WIND TUNNEL', '#1fa8ff', '#fff', 8.4, 1.1, true, 14, 6.2);
+      return [{ x0: A.tunnel[0] - 19, z0: A.tunnel[1] - 4.6, x1: A.tunnel[0] + 14, z1: A.tunnel[1] + 4.6 }];
+    };
+    STRUCT.museum = function (g) {   // a drum with a gold dome and a ring of columns
+      g.add(mesh(cyl(9, 9, 7, 28), cream, 0, 3.5, 0)); g.add(mesh(cyl(9.8, 9.8, 0.6, 28), white, 0, 7.2, 0));
+      var dome = mesh(new THREE.SphereGeometry(8, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), goldM, 0, 7.4, 0); dome.scale.y = 0.7; g.add(dome);
+      for (var i = 0; i < 10; i++) { var a = i / 10 * Math.PI * 2; g.add(mesh(cyl(0.45, 0.45, 7, 8), white, Math.sin(a) * 9.6, 3.5, Math.cos(a) * 9.6, false)); }
+      sideSign(g, 'MOTOR MUSEUM', '#b8901f', '#fff', 10, 1.3, false, 9.9, 8.6);
+      return solid('museum', 19, 19);
+    };
+    STRUCT.arena = function (g) {   // a bowl of stands with four light masts
+      g.add(mesh(new THREE.CylinderGeometry(10, 8, 8, 28, 1, true), new THREE.MeshToonMaterial({ color: 0xff3d5e, side: THREE.DoubleSide }), 0, 4, 0));
+      g.add(mesh(cyl(8, 8, 0.3, 28), std(0x3fcf5a, 0.9), 0, 0.2, 0, false)); var rim = mesh(new THREE.TorusGeometry(10, 0.45, 8, 28), white, 0, 8, 0, false); rim.rotation.x = Math.PI / 2; g.add(rim);
+      [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) { g.add(mesh(cyl(0.25, 0.3, 15, 6), steel, c[0] * 8.6, 7.5, c[1] * 8.6, false)); g.add(mesh(box(2.4, 1.4, 0.4), M.lightMat, c[0] * 8.6, 15, c[1] * 8.6, false)); });
+      sideSign(g, 'GRAND ARENA', '#ff3d5e', '#fff', 10, 1.3, true, 10.1, 9.6);
+      return solid('arena', 20, 20);
+    };
+    STRUCT.giga = function (g) {   // the biggest shed on the map, striped, with three stacks
+      g.add(mesh(box(42, 11, 16), white, 0, 5.5, 0)); g.add(mesh(box(42.2, 2, 16.2), red, 0, 8.6, 0, false)); g.add(mesh(box(42.2, 1, 16.2), navy, 0, 2.2, 0, false));
+      g.add(mesh(box(43, 0.6, 17), steel, 0, 11.3, 0));
+      [-12, 0, 12].forEach(function (x) { g.add(mesh(cyl(1.2, 1.5, 12, 10), concrete, x, 17, 3)); g.add(mesh(cyl(1.25, 1.25, 1, 10), red, x, 22.6, 3, false)); });
+      sideSign(g, 'GIGAPLANT', '#ff3d4e', '#fff', 12, 1.8, false, 21, 5.6);
+      return solid('giga', 42, 16);
+    };
+
     // ---------- the garage: rebuilt when it changes (old -> painted -> expanded -> with the annex)
     var garage = new THREE.Group(); root.add(garage); var garageKey = '';
+    var shutterM = M.toon({ map: canvasTex(128, 128, function (x, w, h) {
+      x.fillStyle = '#dfe6f2'; x.fillRect(0, 0, w, h);
+      for (var i = 0; i < 9; i++) { x.fillStyle = '#b9c4d8'; x.fillRect(0, i * 14 + 11, w, 3); x.fillStyle = '#f4f7fc'; x.fillRect(0, i * 14, w, 2); }
+      x.fillStyle = '#8a96ad'; x.fillRect(w / 2 - 12, h - 16, 24, 6);
+    }) });
     function buildGarage(core) {
       var n = core.bays(), painted = core.has('sign'), big = core.has('expand'), annex = core.has('bay6');
       var key = n + '|' + painted + big + annex; if (key === garageKey) return false;
@@ -448,18 +556,21 @@
       var fw = mesh(box(x1 - x0, h - 3.9, 0.35), wallM, cx, 3.9 + (h - 3.9) / 2, z1); g.add(fw);
       for (var i = 0; i <= slots; i++) { var px = L.BAYS[0].x - 3.2 + i * 6.4; g.add(mesh(box(0.5, 3.9, 0.5), trim, px, 1.95, z1)); dynBoxes.garage.push({ x0: px - 0.3, z0: z1 - 0.3, x1: px + 0.3, z1: z1 + 0.3 }); }
       var rf = mesh(box(x1 - x0 + 1, 0.4, z1 - z0 + 1.2), roofM, cx, h + 0.2, cz); g.add(rf);
-      W.garageTop = { x0: x0, z0: z0, x1: x1, z1: z1, parts: [rf, fw] };
+      W.garageTop = { x0: x0, z0: z0, x1: x1, z1: z1, h: h + 0.4, parts: [rf, fw] };
       if (!big && !painted) { rf.rotation.z = 0.02; for (var j = 0; j < 6; j++) g.add(mesh(box(0.9, 0.6, 0.05), std(j % 2 ? 0x1fb8a0 : 0xffd21f, 0.95), x0 + 1 + j * 2.1, 1 + (j % 3) * 0.9, z0 + 0.4, false)); }
       // floor and the bay doors: open for bays you have, shutters for the rest
       var fl = mesh(box(x1 - x0, 0.1, z1 - z0), concrete, cx, 0.05, cz, false); fl.receiveShadow = true; g.add(fl);
       for (i = 0; i < slots; i++) {
         var bx = L.BAYS[i].x;
-        if (i >= n) { var sh = mesh(box(5.8, 3.8, 0.2), std(0xffc23d, 0.6), bx, 1.95, z1 - 0.1); g.add(sh); for (var s2 = 0; s2 < 8; s2++) g.add(mesh(box(5.8, 0.04, 0.05), std(0xff8a1f, 0.6), bx, 0.4 + s2 * 0.45, z1 + 0.01, false)); dynBoxes.garage.push({ x0: bx - 3, z0: z1 - 0.3, x1: bx + 3, z1: z1 + 0.1 }); }
+        if (i >= n) { var sh = mesh(box(5.8, 3.8, 0.2), shutterM, bx, 1.95, z1 - 0.1); g.add(sh); dynBoxes.garage.push({ x0: bx - 3, z0: z1 - 0.3, x1: bx + 3, z1: z1 + 0.1 }); }
         else { g.add(mesh(box(5.6, 0.02, 0.25), std(0xffd21f, 0.6), bx, 0.11, z1 - 0.6, false)); var lamp = mesh(box(3, 0.1, 0.4), M.lightMat, bx, h - 0.3, cz, false); g.add(lamp); }
       }
       // the sign
-      if (painted || big) { var sg = sign(big ? 'GEARHEAD SERVICE CENTER' : 'GEARHEAD GARAGE', big ? '#2f5bff' : '#ff3d4e', '#fff', big ? 16 : 9, big ? 1.6 : 1.3); sg.position.set(cx, h - 0.9, z1 + 0.2); g.add(sg); W.garageTop.parts.push(sg); }
-      else { var ol = sign('GARAGE', '#24b5a0', '#fff4e0', 5, 0.9); ol.position.set(cx - 1, 3.0, z1 + 0.2); ol.rotation.z = -0.12; g.add(ol); W.garageTop.parts.push(ol); }
+      if (painted || big) { var sg = sign(big ? 'TYCOON SERVICE CENTER' : 'TYCOON GARAGE', big ? '#2f5bff' : '#ff3d4e', '#fff', big ? 16 : 9, big ? 1.6 : 1.3); sg.position.set(cx, h - 0.9, z1 + 0.2); g.add(sg); W.garageTop.parts.push(sg); }
+      else {   // the old hand-painted board stands on the roof edge, a little crooked, clear of the doors
+        var ol = sign('GARAGE', '#24b5a0', '#fff4e0', 6.4, 1.25, '900'); ol.position.set(cx, h + 1.15, z1 + 0.3); ol.rotation.z = -0.04; g.add(ol); W.garageTop.parts.push(ol);
+        [-2.6, 2.6].forEach(function (sx) { var po = mesh(box(0.14, 0.8, 0.14), std(0x7a5a3a, 0.9), cx + sx, h + 0.6, z1 + 0.22, false); g.add(po); W.garageTop.parts.push(po); });
+      }
       return true;
     }
 
@@ -528,27 +639,29 @@
       var arrow = new THREE.Mesh(arrowG, new THREE.MeshBasicMaterial({ color: 0x39ff88 })); arrow.position.y = 6.2; arrow.visible = false; g.add(arrow);
       var pad = { id: p.id, def: p, g: g, base: base, fill: fill, glow: glow, beam: beam, arrow: arrow, x: pos[0], z: pos[1], st: '', aff: -1, txt: '', bar: -1 };
       pad.label = M.label(512, 256, function (x, w, h) { drawPadLabel(x, w, h, pad); });
-      pad.label.scale.set(4.6, 2.3, 1); pad.label.position.y = 3.6; g.add(pad.label);
+      pad.label.scale.set(5.4, 2.7, 1); pad.label.position.y = 3.9; g.add(pad.label);
       W.pads[p.id] = pad; return pad;
     }
+    // The price card over a pad: a dark card with the name in white and the price big and bright, so it reads from
+    // across the lot. Green all over when you can afford it; purple with the level it needs while locked.
     function drawPadLabel(x, w, h, pad) {
       var p = pad.def, locked = pad.st === 'locked', aff = pad.aff >= 1, T = window.BackRoomLang ? function (a, b) { return BackRoomLang.t(a, b); } : function (a, b) { return b ? a.replace('{n}', b.n) : a; };
-      M.rr(x, 8, 8, w - 16, h - 24, 34);
-      if (locked) x.fillStyle = '#5a4a8a';
-      else if (aff) { var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5bff9a'); g.addColorStop(1, '#14c860'); x.fillStyle = g; }
-      else x.fillStyle = '#ffffff';
-      x.fill(); x.lineWidth = 8; x.strokeStyle = locked ? '#b89aff' : aff ? '#ffffff' : '#ff9f1c'; x.stroke();
-      x.textAlign = 'center'; x.fillStyle = locked || aff ? '#ffffff' : '#2a2060';
-      x.font = '800 48px Nunito, system-ui, sans-serif'; x.fillText(T(p.name), w / 2, 70, w - 50);
-      x.font = '900 76px Nunito, system-ui, sans-serif'; x.fillStyle = locked ? '#ffd21f' : aff ? '#ffffff' : '#ff7a00';
-      if (aff && !locked) { x.lineWidth = 8; x.strokeStyle = 'rgba(0,90,40,.35)'; x.strokeText(pad.txt, w / 2, 160, w - 50); }
-      x.fillText(locked ? T('Reputation level {n}', { n: p.lvl }) : pad.txt, w / 2, 160, w - 50);
+      x.clearRect(0, 0, w, h);
+      var top = locked ? '#6a52c8' : aff ? '#3ee486' : '#3a2f7a', bot = locked ? '#3f2f8a' : aff ? '#0fae52' : '#221a52';
+      // tail first, then the card over it
+      x.beginPath(); x.moveTo(w / 2 - 26, h - 26); x.lineTo(w / 2 + 26, h - 26); x.lineTo(w / 2, h - 2); x.closePath(); x.fillStyle = '#ffffff'; x.fill();
+      M.rr(x, 6, 6, w - 12, h - 30, 38); x.fillStyle = '#ffffff'; x.fill();
+      M.rr(x, 14, 14, w - 28, h - 46, 30); var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, top); g.addColorStop(1, bot); x.fillStyle = g; x.fill();
+      x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      x.font = '800 46px Nunito, system-ui, sans-serif'; x.fillStyle = aff ? '#ffffff' : '#e8e2ff'; x.fillText(T(p.name), w / 2, 72, w - 64);
+      var txt = locked ? T('Reputation level {n}', { n: p.lvl }) : pad.txt;
+      x.font = '900 ' + (locked ? 56 : 88) + 'px Nunito, system-ui, sans-serif';
+      x.lineWidth = 10; x.lineJoin = 'round'; x.strokeStyle = aff ? 'rgba(0,80,36,.55)' : 'rgba(10,6,40,.6)'; x.strokeText(txt, w / 2, locked ? 150 : 162, w - 64);
+      x.fillStyle = locked ? '#ffd86b' : aff ? '#ffffff' : '#ffd21f'; x.fillText(txt, w / 2, locked ? 150 : 162, w - 64);
       if (!locked && !aff) {   // a savings bar: how much of the price you have
-        M.rr(x, 60, 186, w - 120, 22, 11); x.fillStyle = '#ffe2c2'; x.fill();
-        M.rr(x, 60, 186, Math.max(22, (w - 120) * Math.max(0, pad.bar)), 22, 11); var gb = x.createLinearGradient(60, 0, w - 60, 0); gb.addColorStop(0, '#ffb31f'); gb.addColorStop(1, '#ff5a1f'); x.fillStyle = gb; x.fill();
+        M.rr(x, 56, 184, w - 112, 20, 10); x.fillStyle = 'rgba(255,255,255,.22)'; x.fill();
+        M.rr(x, 56, 184, Math.max(20, (w - 112) * Math.max(0, pad.bar)), 20, 10); var gb = x.createLinearGradient(56, 0, w - 56, 0); gb.addColorStop(0, '#ffd21f'); gb.addColorStop(1, '#ff8a1f'); x.fillStyle = gb; x.fill();
       }
-      // a little tail pointing down at the pad
-      x.beginPath(); x.moveTo(w / 2 - 22, h - 17); x.lineTo(w / 2 + 22, h - 17); x.lineTo(w / 2, h - 2); x.closePath(); x.fillStyle = locked ? '#5a4a8a' : aff ? '#14c860' : '#ffffff'; x.fill();
     }
 
     // ---------- syncing to the business
@@ -575,7 +688,7 @@
           var s = buildStruct(p.id);
           if (s && !s.g.parent) { root.add(s.g); if (s.cl) dynBoxes[p.id] = s.cl; if (animate) { s.g.scale.set(0.001, 0.001, 0.001); W.anims.push({ g: s.g, t: 0, delay: typeof animate === 'number' ? animate : 0.35 }); W.lastBuilt = { id: p.id, g: s.g }; } changed = true; }
           if (W.ghosts[p.id]) { root.remove(W.ghosts[p.id]); delete W.ghosts[p.id]; }
-        } else if ((st === 'open' || st === 'locked') && STRUCT[p.id] && !W.ghosts[p.id] && p.id !== 'parking' && p.id !== 'coast') {
+        } else if ((st === 'open' || st === 'locked') && STRUCT[p.id] && !W.ghosts[p.id] && p.id !== 'parking' && p.id !== 'coast' && p.id !== 'valley') {
           var s2 = buildStruct(p.id); var gh = ghostOf(s2.g); root.add(gh); W.ghosts[p.id] = gh;
         }
         // the pad itself
@@ -615,6 +728,7 @@
     function onLot(x, z) { for (var i = 0; i < LOTS.length; i++) { var l = LOTS[i]; if (x >= l[0] && x <= l[2] && z >= l[1] && z <= l[3]) return true; } return false; }
     W.district = function (x, z) {
       if (x > L.GATE.x) return 'Harbor Row';
+      if (x < -110 && z > 84) return 'Motor Valley';
       if (z < -116) return 'Ridge Circuit';
       if (x > -72 && x < 72 && z > -48 && z < 38) return 'Maple Street garage';
       return 'Maple Street';
@@ -684,6 +798,29 @@
     var spark = [], SPARK = lo ? 50 : 110;
     for (var si = 0; si < SPARK; si++) { var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.visible = false; root.add(sp); spark.push({ s: sp, t: 1, life: 1, vx: 0, vy: 0, vz: 0, g: 0, sz: 1 }); }
     var SPARK_COLS = [0xffd21f, 0xff5ad1, 0x5bff9a, 0x1fc8ff, 0xffffff, 0xff8a1f];
+    /* The camera's line of sight, from the player's head (tx, ty, tz) to where the camera wants to be: how far along
+       it (0..1) the camera can go before it would be inside or behind a building the player is standing outside
+       of. (A building the player is in has its roof lifted off instead, see W.update.) */
+    function inScene(o) { while (o) { if (o === root) return true; o = o.parent; } return false; }
+    W.camClear = function (tx, ty, tz, px, py, pz) {
+      var best = 1, vols = [], gt = W.garageTop;
+      if (gt) vols.push([gt.x0, gt.z0, gt.x1, gt.z1, gt.h]);
+      for (var vid in VOLH) if (dynBoxes[vid]) dynBoxes[vid].forEach(function (b) { vols.push([b.x0, b.z0, b.x1, b.z1, VOLH[vid]]); });
+      W.roofs.forEach(function (o) { var bb = o.userData.bb; if (bb && inScene(o)) vols.push([bb.min.x, bb.min.z, bb.max.x, bb.max.z, bb.max.y]); });
+      var d = [px - tx, py - ty, pz - tz], o3 = [tx, ty, tz];
+      for (var i = 0; i < vols.length; i++) {
+        var v = vols[i], lo3 = [v[0] - 0.5, -1, v[1] - 0.5], hi3 = [v[2] + 0.5, v[4] + 0.4, v[3] + 0.5];
+        if (tx > lo3[0] && tx < hi3[0] && tz > lo3[2] && tz < hi3[2]) continue;   // the player is inside this one
+        var t0 = 0, t1 = 1, miss = false;
+        for (var a = 0; a < 3 && !miss; a++) {
+          if (Math.abs(d[a]) < 1e-6) { if (o3[a] < lo3[a] || o3[a] > hi3[a]) miss = true; continue; }
+          var u0 = (lo3[a] - o3[a]) / d[a], u1 = (hi3[a] - o3[a]) / d[a]; if (u0 > u1) { var sw = u0; u0 = u1; u1 = sw; }
+          t0 = Math.max(t0, u0); t1 = Math.min(t1, u1); if (t0 > t1) miss = true;
+        }
+        if (!miss && t0 < best) best = t0;
+      }
+      return best;
+    };
     W.sparkle = function (x, y, z, n, cols, power) {
       power = power || 1;
       for (var i = 0, k = 0; i < spark.length && k < n; i++) {
@@ -769,12 +906,12 @@
       var cx = camPos ? camPos.x : 1e9, cz = camPos ? camPos.z : 1e9;
       if (gt) { var inG = (fx > gt.x0 && fx < gt.x1 && fz > gt.z0 && fz < gt.z1 + 0.6) || (cx > gt.x0 && cx < gt.x1 && cz > gt.z0 && cz < gt.z1); gt.parts.forEach(function (o) { o.visible = !inG; }); }
       W.roofs.forEach(function (o) {
-        if (!o.parent || !o.parent.visible) return;
-        var bb = o.userData.bb; if (!bb || o.userData.bbV !== o.parent.uuid + o.parent.scale.y) { if (o.parent.scale.y < 0.999) return; bb = o.userData.bb = new THREE.Box3().setFromObject(o); o.userData.bbV = o.parent.uuid + o.parent.scale.y; }
+        if (!o.parent || !o.parent.visible || !inScene(o)) return;   // (a building not on the lot yet has no place to measure)
+        var bb = o.userData.bb; if (!bb || o.userData.bbV !== o.parent.uuid + o.parent.scale.y) { if (o.parent.scale.y < 0.999) return; o.updateWorldMatrix(true, false); bb = o.userData.bb = new THREE.Box3().setFromObject(o); o.userData.bbV = o.parent.uuid + o.parent.scale.y; }
         o.visible = !((fx > bb.min.x - 0.5 && fx < bb.max.x + 0.5 && fz > bb.min.z - 0.5 && fz < bb.max.z + 0.5) || (cx > bb.min.x && cx < bb.max.x && cz > bb.min.z && cz < bb.max.z));
       });
       // price labels fade out when the camera is right on top of them
-      for (var lid in W.pads) { var lb = W.pads[lid].label; if (!camPos || !lb.parent || !lb.parent.visible) continue; var wp = lb.getWorldPosition(tmpV), dd = wp.distanceTo(camPos); lb.material.opacity = Math.max(0, Math.min(1, (dd - 6) / 6)); }
+      for (var lid in W.pads) { var lb = W.pads[lid].label; if (!camPos || !lb.parent || !lb.parent.visible) continue; var wp = lb.getWorldPosition(tmpV), dd = wp.distanceTo(camPos); lb.material.opacity = Math.max(0, Math.min(1, (dd - 5) / 3.5)); }
       // new buildings spring up: they wait a moment (for the camera), then pop in with an elastic overshoot
       W.anims = W.anims.filter(function (a) {
         a.t += dt; var k = Math.max(0, Math.min(1, (a.t - (a.delay || 0)) / 1.1));
@@ -797,14 +934,16 @@
       for (var id in W.pads) {
         var pad = W.pads[id]; if (!pad.g.visible) continue;
         var hot = pad.aff >= 1 && pad.st === 'open';
-        pad.label.position.y = 3.7 + Math.abs(Math.sin(t * (hot ? 4 : 2.2) + pad.x)) * (hot ? 0.45 : 0.18);
-        pad.beam.material.opacity = (hot ? 0.55 : 0.3) + Math.sin(t * 3 + pad.z) * 0.1; pad.glow.material.opacity = 0.3 + Math.sin(t * 4 + pad.x) * 0.15;
+        pad.label.position.y = 3.95 + Math.abs(Math.sin(t * (hot ? 4 : 2.2) + pad.x)) * (hot ? 0.4 : 0.14);
+        var bd = camPos ? Math.hypot(camPos.x - pad.x, camPos.z - pad.z) : 99, bf = Math.max(0, Math.min(1, (bd - 3) / 5));   // no white-out when the camera stands in a beam
+        pad.beam.material.opacity = ((hot ? 0.55 : 0.3) + Math.sin(t * 3 + pad.z) * 0.1) * bf; pad.glow.material.opacity = 0.3 + Math.sin(t * 4 + pad.x) * 0.15;
         pad.glow.scale.setScalar(1 + (hot ? Math.sin(t * 5) * 0.12 : 0));
         if (pad.arrow.visible) { pad.arrow.position.y = 6.4 + Math.abs(Math.sin(t * 4)) * 0.6; pad.arrow.rotation.y = t * 2.4; }
       }
       if (W.brushes) W.brushes.forEach(function (b, i) { b.rotation.y += dt * 9 * (i % 2 ? 1 : -1); });
       if (W.washCar) { var k2 = ((core.S.washT || 0) % 8) / 8; W.washCar.position.x = -14 + k2 * 28; W.washCar.visible = core.has('wash'); }
       if (W.turntable) W.turntable.rotation.y += dt * 0.4;
+      if (W.fan) W.fan.rotation.x += dt * 5;
       if (W.flags) W.flags.forEach(function (f, i) { f.userData.flag.rotation.y = Math.sin(t * 3 + i) * 0.25; });
       if (W.jet) { W.jet.scale.y = 1 + Math.sin(t * 5) * 0.08; }
       if (W.yacht) { W.yacht.position.y = Math.sin(t * 0.8) * 0.25; W.yacht.rotation.z = Math.sin(t * 0.6) * 0.03; }
@@ -815,6 +954,7 @@
     };
     var tmpV = new THREE.Vector3();
     W.STRUCT = STRUCT;
+    M.bake(scen);
     rebuildColliders();
     return W;
   };

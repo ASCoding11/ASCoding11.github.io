@@ -103,8 +103,40 @@
     { id: 'hypershow', name: 'Hypercar pavilion', stage: 6, cost: 220000000, need: ['coast'], lvl: 8, district: 'coast', desc: 'Four display spots for the most expensive cars. Hypercar buyers.', big: true },
     { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 1200000000, need: ['hypershow'], district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
     { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 6000000000, need: ['tower'], district: 'coast', desc: 'Your own house above the sea.', big: true },
-    { id: 'marina', name: 'Private marina', stage: 6, cost: 25000000000, need: ['estate'], district: 'coast', desc: 'A marina and a yacht. Pure showing off.', big: true }
+    { id: 'marina', name: 'Private marina', stage: 6, cost: 25000000000, need: ['estate'], district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
+    // Stage 7: Motor Valley (the long climb: every building here is a division that out-earns everything before it)
+    { id: 'valley', name: 'Open Motor Valley', stage: 7, cost: 80e9, need: ['marina'], district: 'valley', desc: 'A new district south of the main road. Its toll road pays from day one.', big: true },
+    { id: 'studio', name: 'Design studio', stage: 7, cost: 320e9, need: ['valley'], district: 'valley', desc: 'Sells car designs to other makers.', big: true },
+    { id: 'plant', name: 'Engine plant', stage: 7, cost: 1.5e12, need: ['studio'], district: 'valley', desc: 'Builds engines for half the country.', big: true },
+    { id: 'tunnel', name: 'Wind tunnel', stage: 7, cost: 8e12, need: ['plant'], district: 'valley', desc: 'Race teams rent it by the minute.', big: true },
+    { id: 'museum', name: 'Motor museum', stage: 7, cost: 60e12, need: ['tunnel'], district: 'valley', desc: 'A museum with your name over the door.', big: true },
+    { id: 'arena', name: 'Grand arena', stage: 7, cost: 900e12, need: ['museum'], district: 'valley', desc: 'Motor shows every night of the year.', big: true },
+    { id: 'giga', name: 'Gigaplant', stage: 7, cost: 15e15, need: ['arena'], district: 'valley', desc: 'A car factory the size of a town.', big: true }
   ];
+
+  /* Divisions: big buildings that pay by themselves, all day, into the register. A division pays its pad's list price
+     every `pay` seconds (so a pad that costs five times more earns about five times more: each new division makes
+     the ones before it small change), times Brand licensing, Founder Points and boosts. core.js divisionIncome. */
+  D.DIVISIONS = [
+    { id: 'track', name: 'Ridge Circuit tickets', pay: 300 },
+    { id: 'hq', name: 'Licensing', pay: 100 },
+    { id: 'tower', name: 'Tower tours', pay: 200 },
+    { id: 'estate', name: 'Estate events', pay: 300 },
+    { id: 'marina', name: 'Yacht charters', pay: 400 },
+    { id: 'valley', name: 'Valley toll road', pay: 500 },
+    { id: 'studio', name: 'Design studio', pay: 600 },
+    { id: 'plant', name: 'Engine plant', pay: 700 },
+    { id: 'tunnel', name: 'Wind tunnel', pay: 800 },
+    { id: 'museum', name: 'Motor museum', pay: 1000 },
+    { id: 'arena', name: 'Grand arena', pay: 1200 },
+    { id: 'giga', name: 'Gigaplant', pay: 1500 }
+  ];
+  D.KIT_PRICE = 2000000;        // what the parts works gets for one performance kit (before bonuses)
+  D.GALLERY_RATE = 0.003;       // a gallery car earns this share of its list price every second
+  // Founder Points: every point ever earned adds this much to all income for good, spent or not
+  D.LEGACY = 0.02;
+  D.FOUND_POW = 0.25;           // Founder Points = 10 x (company earnings / $1M) ^ this
+  D.FOUND_MIN = 10;             // fewest Founder Points a founding can give ($1M earned)
 
   /* Helpers. Every one is bought: the first of most is a pad on the lot (hire: in D.PADS), the rest are hired in the
      Staff panel, each costing base x growth^(how many you have), so each next helper costs more. Max is set by the
@@ -152,7 +184,8 @@
     { id: 'ads', name: 'Advertising', what: 'Customers', c0: 200, g: 1.3, per: 0.05, need: 'sign', max: 25 },
     { id: 'pricing', name: 'Service pricing', what: 'Service pay', c0: 600, g: 1.26, per: 0.05, need: 'expand', max: 400 },
     { id: 'pitch', name: 'Sales training', what: 'Sales speed', c0: 30000, g: 1.22, per: 0.05, need: 'show', max: 100 },
-    { id: 'resgear', name: 'Restoration gear', what: 'Restoration speed', c0: 15000, g: 1.22, per: 0.05, need: 'resto', max: 100 }
+    { id: 'resgear', name: 'Restoration gear', what: 'Restoration speed', c0: 15000, g: 1.22, per: 0.05, need: 'resto', max: 100 },
+    { id: 'brand', name: 'Brand licensing', what: 'Division income', c0: 500000000, g: 1.45, per: 0.05, need: 'hq', max: 400 }
   ];
   D.MILESTONES = [10, 25, 50, 100, 200, 400];
 
@@ -217,13 +250,15 @@
     { id: 'resto', name: 'Faster restoration', desc: '+20% restoration speed per level', base: 3, max: 10 },
     { id: 'repute', name: 'Reputation', desc: '+10% reputation from everything per level', base: 3, max: 10 },
     { id: 'offline', name: 'Offline earnings', desc: '+10% offline efficiency per level', base: 5, max: 5 },
-    { id: 'garage', name: 'Better starting garage', desc: 'Start with the tool rack and second bay already built', base: 6, max: 1 }
+    { id: 'garage', name: 'Better starting garage', desc: 'Start with the tool rack and second bay already built', base: 6, max: 1 },
+    { id: 'crew', name: 'Loyal crew', desc: 'Start each new company with a mechanic and a cashier already hired', base: 12, max: 1 },
+    { id: 'hands', name: 'Fast hands', desc: '+10% work speed for you and every helper per level', base: 4, max: 10 }
   ];
 
   /* Objectives: a checklist, one at a time (the HUD shows it with the next two). Checked by core.js (OBJ there);
      cash is the reward, paid the moment it is ticked. The early ones come every few seconds on purpose. */
   D.OBJECTIVES = [
-    { id: 'serve1', text: 'Fix your first car (hold E at the bay)', cash: 10 },
+    { id: 'serve1', text: 'Fix your first car (hold E at the bay)', touch: 'Fix your first car (hold USE at the bay)', cash: 10 },
     { id: 'tools', text: 'Buy the tool rack (step on its pad)', cash: 15 },
     { id: 'bay2', text: 'Build a second repair bay', cash: 25 },
     { id: 'mech1', text: 'Hire your first mechanic', cash: 40 },
@@ -234,7 +269,7 @@
     { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 100 },
     { id: 'cashier', text: 'Hire a cashier to empty the register', cash: 120 },
     { id: 'mech2', text: 'Hire a second mechanic', cash: 160 },
-    { id: 'drive', text: 'Drive your old Kettle (press E next to it)', cash: 100 },
+    { id: 'drive', text: 'Drive your old Kettle (press E next to it)', touch: 'Drive your old Kettle (tap USE next to it)', cash: 100 },
     { id: 'parking', text: 'Build the customer parking', cash: 200 },
     { id: 'wake', text: 'Wake a slacking helper (walk up to them)', cash: 150 },
     { id: 'gift', text: 'Grab a gift box on the lot', cash: 150 },

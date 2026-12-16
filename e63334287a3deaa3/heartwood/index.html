@@ -196,6 +196,52 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 @keyframes tim{0%{transform:translate(-50%,-60%) scale(.3) rotate(-12deg)}18%{transform:translate(-50%,-110%) scale(1.3) rotate(4deg)}30%{transform:translate(-50%,-110%) scale(1) rotate(0)}100%{transform:translate(-50%,-190%) scale(1);opacity:0}}
 .sring i{display:block;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle,#fff 0 46%,transparent 47%),conic-gradient(var(--leaf) calc(var(--p) * 1%),rgba(255,255,255,.75) 0);box-shadow:0 3px 0 var(--ink)}
 
+.float.small{font-size:19px}
+/* the Legacy button under the cash, the banner for big moments, the Legacy card and the bloom of a new camp */
+.lgChip{display:flex;align-items:center;gap:6px;font:700 14px var(--f-d);padding:3px 11px 3px 8px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--ink);white-space:nowrap}
+.lgChip.some{background:#efe8ff}
+.lgChip.ready{background:linear-gradient(160deg,#c9b6ff,#9b7bff);color:#fff;animation:lgP 1.1s infinite}
+.lgChip:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
+@keyframes lgP{50%{transform:scale(1.07);box-shadow:0 2px 0 var(--ink),0 0 14px 3px rgba(155,123,255,.8)}}
+#banner{position:absolute;left:50%;top:calc(24% + var(--st));transform:translate(-50%,-50%) scale(.4);opacity:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 26px 12px;border-radius:22px;border:4px solid var(--ink);background:linear-gradient(160deg,#ffe066,#ff9f1c);box-shadow:0 6px 0 var(--ink),0 16px 40px rgba(0,0,0,.25);text-align:center;max-width:min(560px,92vw);pointer-events:none;transition:transform .4s cubic-bezier(.5,0,.8,.4),opacity .35s}
+#banner.in{transform:translate(-50%,-50%) scale(1);opacity:1;transition:transform .5s cubic-bezier(.25,1.7,.45,1),opacity .2s}
+#banner b{font:700 30px/1.1 var(--f-d);color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#banner span{font:700 17px var(--f-d);color:var(--ink)}
+#banner.violet{background:linear-gradient(160deg,#d9ccff,#9b7bff)}
+.bigb.violet{background:linear-gradient(160deg,#c9b6ff,#8a63ff)}
+.lgCmp{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 8px}
+.lgCmp span{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--ink-2);border:2px solid #dfe6f1;border-radius:12px;padding:5px 14px;background:#f8fbff}
+.lgCmp span b{font:700 24px/1.1 var(--f-d);color:var(--ink)}
+.lgCmp span.to{border-color:var(--violet);background:#f3eeff}
+.lgCmp span.to b{color:#6a45e0}
+.lgCmp i{font-style:normal;font-size:20px;color:var(--violet)}
+.lgBar{height:14px;border-radius:9px;background:#e5ecf6;border:2px solid var(--ink);overflow:hidden;margin:8px 0 2px}
+.lgBar i{display:block;height:100%;background:linear-gradient(90deg,#c9b6ff,#8a63ff)}
+.lgHead{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px;font:700 17px var(--f-d)}
+.lgHead .seeds{background:#e9fff0;border:2px solid var(--ink);border-radius:999px;padding:1px 11px;font-size:15px}
+.lgUp{display:flex;align-items:center;gap:8px;border:2px solid #dfe6f1;border-radius:14px;padding:6px 9px;margin:5px 0;background:#f8fbff}
+.lgUpT{flex:1;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;min-width:0}
+.lgUpT b{font:700 15px var(--f-d)}
+.lgUpT small{font-size:12px;color:var(--ink-2)}
+.lgUpT span{grid-column:1/3;font-size:13px;color:var(--ink-2);line-height:1.25}
+#lgFx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#fff 0,#efe8ff 30%,#9b7bff 100%);opacity:0;pointer-events:auto;z-index:5}
+#lgFx.go{animation:lgF 2.3s ease-in-out forwards}
+#lgFx div{display:flex;flex-direction:column;align-items:center;transform:scale(.3)}
+#lgFx.go div{animation:lgN 2.3s cubic-bezier(.25,1.5,.45,1) forwards}
+#lgFx b{font:700 84px/1 var(--f-d);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+#lgFx span{font:700 30px var(--f-d);color:var(--ink)}
+@keyframes lgF{0%{opacity:0}26%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes lgN{0%{transform:scale(.3)}30%{transform:scale(1)}75%{transform:scale(1.06)}100%{transform:scale(1.5)}}
+#woodBox{border:2px solid #dfe6f1;border-radius:14px;padding:8px 10px;background:#f8fbff;margin:4px 0 2px}
+.wbHead{display:flex;flex-direction:column;gap:1px;margin-bottom:6px}
+.wbHead b{font:700 15px var(--f-d)}
+.wbHead small{font-size:12px;color:var(--ink-2);line-height:1.25}
+#woodBar{display:flex;height:18px;border-radius:9px;border:2px solid var(--ink);overflow:hidden;background:#e5ecf6}
+#woodBar i{display:block;height:100%;min-width:2px;transition:width .4s}
+#woodKey{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px;font-size:13px}
+#woodKey span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#woodKey i{display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid var(--ink)}
+
 /* phones */
 @media (max-width:720px),(max-height:520px){
   #goal{max-width:calc(100vw - 20px);min-width:0;top:auto;bottom:calc(12px + var(--sb));padding:5px 12px 6px}
@@ -206,20 +252,27 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
   .adb{height:34px;font-size:14px;padding:0 8px}
   #title h1{font-size:42px}
   .card{padding:14px 16px}
+  #banner{top:calc(30% + var(--st));padding:8px 16px 10px}
+  #banner b{font-size:23px;-webkit-text-stroke:4px var(--ink)}
+  #banner span{font-size:14px}
+  #lgFx b{font-size:60px}
 }
+@media (max-width:720px) and (min-height:521px){#toasts{top:calc(144px + var(--st))}}
 @media (max-height:520px){
   #goal{left:auto;right:calc(10px + var(--sr));transform:none;max-width:280px}
   #goal.done{animation:none}
+  #toasts{top:calc(112px + var(--st))}
   #getCash,#buyNow{bottom:calc(14px + var(--sb));left:calc(50% - 60px)}
   .rb{width:40px;height:40px}
 }
+@media (max-width:480px){.lgChip{max-width:164px;font-size:12.5px;padding:3px 9px 3px 7px;gap:4px}#lgChipT{overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:480px),(max-height:520px){
   .plab .nm{font-size:12px;-webkit-text-stroke:3px var(--ink)}
   .plab .pr{font-size:14px;padding:0 7px 0 3px;border-width:2px}
   .plab .pr .coinI{width:16px;height:16px;font-size:8px}
   .zlab{font-size:12px}
 }
-@media (prefers-reduced-motion:reduce){.hbub,.edgeA span,.crewb.alert,.zlab.collect,.toast,.float,#cash.pop,#goal.done,.plab.can .pr,.slab.max,.card{animation:none}}
+@media (prefers-reduced-motion:reduce){.lgChip.ready,.hbub,.edgeA span,.crewb.alert,.zlab.collect,.toast,.float,#cash.pop,#goal.done,.plab.can .pr,.slab.max,.card{animation:none}}
 </style>
 </head>
 <body>
@@ -231,6 +284,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
     <div id="coins" data-noi18n></div>
     <div id="hTL">
       <div class="chunk" id="cashBox" data-noi18n><span class="coinI">$</span><span class="cashCol"><b id="cash" class="num">$0</b><small id="inc" class="num">$0/s</small></span><button class="plus" id="bCashPlus" type="button" hidden title="Get cash" aria-label="Get cash" data-no-ad-refresh>+</button></div>
+      <button class="lgChip" id="lgChip" type="button" hidden title="Legacy" aria-label="Legacy" data-no-ad-refresh data-noi18n><span aria-hidden="true">💜</span><span id="lgChipT"></span></button>
       <div id="boosts" data-noi18n></div>
     </div>
     <div class="chunk" id="goal" data-noi18n><div id="gTop"><span id="gIco"></span><span id="gTxt"></span></div><div id="gBar"><i></i></div><small id="gSub"></small></div>
@@ -242,6 +296,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
     </div>
     <div id="hAds"><button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x for 1 hour" aria-label="Watch an ad: 2x for 1 hour" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 1 h</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button><button class="adb" data-tycoon-ad="cash" hidden type="button" title="Watch an ad for free cash" aria-label="Watch an ad for free cash" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>Free cash</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button></div>
     <div id="toasts" data-noi18n></div>
+    <div id="banner" hidden data-noi18n><b id="bnT"></b><span id="bnS"></span></div>
     <div id="keys" hidden><span class="kbonly kc"><span>W</span><span>A</span><span>S</span><span>D</span></span><span class="kbonly">or the arrow keys to walk</span><span class="tonly">Drag anywhere to walk</span></div>
     <button class="bigb sun" id="getCash" type="button" hidden data-no-ad-refresh><span class="coinI">$</span><span>Get cash</span></button>
     <button class="bigb buy" id="buyNow" type="button" hidden data-no-ad-refresh><span>Buy now</span><span class="chip" id="buyNowP" data-noi18n></span></button>
@@ -277,6 +332,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
     <div class="card wide">
       <div class="head"><h2>Your crew</h2><button class="btn" id="crClose" type="button">Close</button></div>
       <p class="note" id="crewTip" data-noi18n></p>
+      <div id="woodBox" hidden><div class="wbHead"><b>What is selling</b><small>Customers ask for your newest wood most, and the whole camp works on the best wood first.</small></div><div id="woodBar" data-noi18n></div><div id="woodKey" data-noi18n></div></div>
       <div id="crewBody" data-noi18n></div>
       <p class="note">Helpers slack off now and then: walk next to them to wake them up. A coffee stand makes it rarer, and a foreman wakes them for you. Slacking never cuts what you earn while away.</p>
     </div>
@@ -284,11 +340,13 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 
   <div class="overlay" id="legacy" hidden>
     <div class="card">
-      <div class="head"><h2>Plant a Legacy forest</h2><button class="btn" id="lgClose" type="button">Close</button></div>
+      <div class="head"><h2>Legacy</h2><button class="btn" id="lgClose" type="button">Close</button></div>
       <div id="lgBody" data-noi18n></div>
-      <div class="row" style="justify-content:center;margin-top:12px"><button class="bigb" id="lgGo" type="button">Start a new camp</button></div>
+      <div class="row" id="lgGoRow" style="justify-content:center;margin:12px 0 4px"><button class="bigb violet" id="lgGo" type="button" data-no-ad-refresh>Start a new camp</button></div>
+      <div id="lgUps" data-noi18n></div>
     </div>
   </div>
+  <div id="lgFx" hidden data-noi18n><div><b id="lgFxN"></b><span id="lgFxL"></span></div></div>
 
   <div class="overlay" id="settings" hidden>
     <div class="card">

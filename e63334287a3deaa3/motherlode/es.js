@@ -107,7 +107,7 @@
     'That code didn’t work': 'Ese código no funcionó', 'Check you copied all of it.': 'Revisa que lo copiaste entero.', 'Save loaded': 'Partida cargada', 'A fresh start': 'Un comienzo nuevo',
     // welcome back
     'Welcome back': 'Bienvenido de nuevo',
-    'Idle Pro: away earnings at 100%, up to 6 hours.': 'Idle Pro: ganancias en ausencia al 100%, hasta 6 horas.',
+    'Idle Pro: away earnings at 100%, up to {h} hours.': 'Idle Pro: ganancias en ausencia al 100%, hasta {h} horas.',
     'Away earnings are 50% of what your managed mine makes, up to 3 hours. Only parts with a manager earn.': 'Las ganancias en ausencia son el 50% de lo que hace tu mina con gerentes, hasta 3 horas. Solo ganan las partes con gerente.',
     'Welcome back! Your managers kept the mine going:': '¡Bienvenido de nuevo! Tus gerentes mantuvieron la mina en marcha:',
     'Counted: {t} ({h} h max).': 'Contado: {t} ({h} h como máximo).',
@@ -117,6 +117,46 @@
     'Each Star: +10% income for good': 'Cada estrella: +10% de ingresos para siempre', 'Each trophy: +2% income for good': 'Cada trofeo: +2% de ingresos para siempre',
     '{n} of {t} open': '{n} de {t} abiertas', 'Sound, graphics, language, save code': 'Sonido, gráficos, idioma, código de guardado',
     'Buy now': 'Comprar ya', '{n}: level {l}': '{n}: nivel {l}', '+1 slot': '+1 puesto',
-    'Hired hands {n}/{m}': 'Ayudantes {n}/{m}', 'Extra miners: +{p}% output each.': 'Mineros extra: +{p}% de producción cada uno.', 'Now +{p}%.': 'Ahora +{p}%.'
+    'Hired hands {n}/{m}': 'Ayudantes {n}/{m}', 'Extra miners: +{p}% output each.': 'Mineros extra: +{p}% de producción cada uno.', 'Now +{p}%.': 'Ahora +{p}%.',
+    // the big moments, and who earns what
+    'New shaft': 'Pozo nuevo', '{o}: digs {x} times what the shaft above does': '{o}: saca {x} veces lo que el pozo de arriba',
+    'New mine': 'Mina nueva', 'Ore here is worth {x} times more than in {n}': 'Aquí el mineral vale {x} veces más que en {n}',
+    'All income, for good. Now do it again, faster!': 'Todos tus ingresos, para siempre. ¡Ahora otra vez, más rápido!',
+    'Share of this mine': 'Parte de esta mina', '{p} of your income': '{p} de tus ingresos',
+    'Every open mine keeps digging while you look at another one. Cash is shared. A new mine soon earns far more than the ones before it.': 'Cada mina abierta sigue cavando mientras miras otra. El dinero es compartido. Una mina nueva pronto gana mucho más que las anteriores.',
+    'Away earnings are 50% of what your managed mine makes, up to {h} hours. Only parts with a manager earn.': 'Las ganancias en ausencia son el 50% de lo que hace tu mina con gerentes, hasta {h} horas. Solo ganan las partes con gerente.',
+    // Stars and Star Powers
+    'Cash in': 'Canjear', 'Time to cash in!': '¡Hora de canjear!', 'Stars would multiply your income by {x}.': 'Las Estrellas multiplicarían tus ingresos por {x}.',
+    'Cash in: +{n} Stars, income x{x}': 'Canjea: +{n} Estrellas, ingresos x{x}', 'Each Star: +{p}% income for good': 'Cada Estrella: +{p}% de ingresos para siempre',
+    'Income now': 'Ingresos ahora', 'After cashing in': 'Después de canjear', '+{n} Stars are waiting': 'Te esperan +{n} Estrellas',
+    'Earn {c} more to bank your first Stars': 'Gana {c} más para guardar tus primeras Estrellas', 'Earn {c} more to bank more Stars': 'Gana {c} más para guardar más Estrellas',
+    'In every mine the lift operator, the minecart driver and the first shaft manager work for free.': 'En cada mina, el operador del ascensor, el conductor de la vagoneta y el gerente del primer pozo trabajan gratis.', 'Next Star: earn {c} more': 'Siguiente Estrella: gana {c} más',
+    'Cash in: +{n} ⭐': 'Canjear: +{n} ⭐', 'Not yet': 'Todavía no', 'All income': 'Todos los ingresos',
+    'Cashing in starts every mine again from Shaft 1. You keep your Stars, Star Powers, Foreman, Supervisor and Planner, trophies, goals and boosts, so the next run goes much faster.': 'Canjear reinicia todas las minas desde el pozo 1. Conservas tus Estrellas, Poderes Estelares, Capataz, Supervisor y Planificador, trofeos, objetivos y mejoras, así que la siguiente vuelta va mucho más rápido.',
+    'Every Star is +{p}% income, for good. Stars come from everything your mines have ever earned, so each run has to go further than the last.': 'Cada Estrella es +{p}% de ingresos, para siempre. Las Estrellas salen de todo lo que tus minas han ganado en total, así que cada vuelta tiene que llegar más lejos que la anterior.',
+    'Star Powers': 'Poderes Estelares', '⭐ {n} to spend': '⭐ {n} para gastar',
+    'Powers are kept for good. Spending Stars on them never lowers your income.': 'Los poderes son para siempre. Gastar Estrellas en ellos nunca baja tus ingresos.',
+    'Not enough Stars': 'No hay suficientes Estrellas', 'Cash in to earn more.': 'Canjea para ganar más.',
+    'Loyal Crew': 'Equipo fiel', 'In every mine the lift operator, the minecart driver and the managers of the first {n} shafts work for free.': 'En cada mina, el operador del ascensor, el conductor de la vagoneta y los gerentes de los primeros {n} pozos trabajan gratis.',
+    'Head Start': 'Ventaja inicial', 'Every run starts with {c} in the bank.': 'Cada vuelta empieza con {c} en el banco.',
+    'Brighter Stars': 'Estrellas más brillantes', 'Every Star is worth +{p}% income.': 'Cada Estrella vale +{p}% de ingresos.',
+    'Greased Gear': 'Engranajes aceitados', 'The lift and the minecart move {p}% faster.': 'El ascensor y la vagoneta van un {p}% más rápido.',
+    'Strong Arm': 'Brazo fuerte', 'Every tap chips {n} nuggets.': 'Cada toque arranca {n} pepitas.',
+    'Haggler': 'Regateador', 'New shafts and new mines cost {p}% less.': 'Los pozos nuevos y las minas nuevas cuestan un {p}% menos.',
+    'Night Shift': 'Turno de noche', 'Away earnings count {h} more hours.': 'Las ganancias en ausencia cuentan {h} horas más.',
+    // the deep mines and their ores
+    'Cinder Gorge': 'Garganta Ceniza', 'Comet Crater': 'Cráter del Cometa', 'Prism Deep': 'Abismo Prisma',
+    'Obsidian': 'Obsidiana', 'Sunstone': 'Piedra de sol', 'Meteorite': 'Meteorito', 'Amethyst': 'Amatista', 'Opal': 'Ópalo',
+    // the long road: goals and trophies
+    'Buy a Star Power': 'Compra un Poder Estelar', 'Hire a hired hand': 'Contrata a un ayudante', 'Build Shaft 6': 'Construye el pozo 6',
+    'Cash in for Stars again': 'Canjea por Estrellas otra vez',
+    'Build all 10 shafts in a mine': 'Construye los 10 pozos de una mina', 'Own 5 Star Power levels': 'Ten 5 niveles de Poderes Estelares', 'Open Cinder Gorge': 'Abre Garganta Ceniza',
+    'Any shaft to level 200': 'Cualquier pozo al nivel 200', 'Cash in for Stars 5 times': 'Canjea por Estrellas 5 veces', 'Open Comet Crater': 'Abre Cráter del Cometa',
+    'Own 15 Star Power levels': 'Ten 15 niveles de Poderes Estelares', 'Open Prism Deep': 'Abre Abismo Prisma',
+    'Hot rocks': 'Rocas calientes', 'Crater maker': 'Hacecráteres', 'All that glitters': 'Todo lo que brilla', 'Double century': 'Doble centena', 'Bedrock': 'Roca madre',
+    'Any shaft to level 400': 'Cualquier pozo al nivel 400', 'Old pro': 'Gran veterano', 'Cash in for Stars 3 times': 'Canjea por Estrellas 3 veces',
+    'Serial starter': 'Siempre de nuevo', 'Cash in for Stars 10 times': 'Canjea por Estrellas 10 veces', 'Star power': 'Poder estelar', 'Constellation': 'Constelación',
+    'Many hands': 'Muchas manos', 'Hire 10 hired hands': 'Contrata a 10 ayudantes', 'Stargazer': 'Mirando las estrellas', 'Earn 1,000 Stars': 'Gana 1.000 Estrellas',
+    'Off the charts': 'Fuera de escala', 'Earn $1aa': 'Gana $1aa'
   });
 })();
