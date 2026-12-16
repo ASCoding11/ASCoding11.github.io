@@ -2715,24 +2715,101 @@ function demolish(v,a,send){
 // is pushed harder (BUMP_HIT times the usual push) than the one that did the hitting (BUMP_RAM), so ramming a car
 // shoves it away and you carry on; a head-on bump, where both did the hitting, is unchanged.
 const BUMP_SOFT=.72,BUMP_HIT=1.2,BUMP_RAM=.8;
+// Two cars touch when their hitboxes do (the box the ball meets, CAR_HX/HY/HZ), not when their middles are within a
+// set distance: a ball round each car bumped two cars passing with a gap between them, and let a nose sink into a
+// tail or a corner before anything happened. carTouch returns how far to move car a clear (0 = the boxes are apart)
+// and writes the way to push it (a unit vector, from o towards a) to _kN. rv is o's speed less a's, h the step.
+// Which face was hit: of the six box faces the cars have only just met on (overlap no more than they closed on it
+// in two steps, plus a little), the one they met last, so a head-on hit at full speed is pushed back along the cars
+// and never up over the roof. A corner that only just clips (less than CAR_CLIP of overlap across the hit) is
+// pushed off to the side instead of stopped dead, as a real car's rounded corner would be. Cars already well inside
+// each other (a respawn, a late update) are pushed apart middle from middle, as before.
+const _kA=[new V3(),new V3(),new V3()],_kB=[new V3(),new V3(),new V3()],_kT=new V3(),_kN=new V3(),_kX=new V3(),_kV=new V3(),CAR_HE=[CAR_HX,CAR_HY,CAR_HZ],CAR_CLIP=.3;
+const _kOv=[0,0,0,0,0,0],_kSg=[0,0,0,0,0,0];
+function boxAxes(c,o){o[0].set(1,0,0).applyQuaternion(c.q);o[1].set(0,1,0).applyQuaternion(c.q);o[2].set(0,0,1).applyQuaternion(c.q)}
+function boxReach(ax,n){return CAR_HX*Math.abs(ax[0].dot(n))+CAR_HY*Math.abs(ax[1].dot(n))+CAR_HZ*Math.abs(ax[2].dot(n))}
+function carTouch(a,o,rv,h){
+  _kT.subVectors(a.pos,o.pos);
+  if(_kT.lengthSq()>9.3)return 0;   // further apart than two boxes can reach corner to corner (2 × 1.51)
+  boxAxes(a,_kA);boxAxes(o,_kB);
+  let hitK=-1,hitT=0,minOv=Infinity;
+  for(let k=0;k<6;k++){
+    const ax=k<3?_kA[k]:_kB[k-3],dist=_kT.dot(ax);
+    const ov=(k<3?CAR_HE[k]+boxReach(_kB,ax):boxReach(_kA,ax)+CAR_HE[k-3])-Math.abs(dist);
+    if(ov<=0)return 0;
+    if(ov<minOv)minOv=ov;
+    const sg=dist<0?-1:1,cl=Math.max(rv.dot(ax)*sg,0),t=ov/Math.max(cl,.5);_kOv[k]=ov;_kSg[k]=sg;
+    // of the faces only just met, the one met last (overlap over closing speed) is the one that was hit
+    if(ov<=cl*h*2+.12&&(hitK<0||t<hitT)){hitK=k;hitT=t}
+  }
+  // edge against edge (cars at odd angles in the air): only to rule out boxes that aren't touching
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+    _kX.crossVectors(_kA[i],_kB[j]);if(_kX.lengthSq()<1e-6)continue;
+    if(Math.abs(_kT.dot(_kX))>=boxReach(_kA,_kX)+boxReach(_kB,_kX))return 0;
+  }
+  if(hitK<0){const d=_kT.length();if(d<1e-4)_kN.set(0,0,1);else _kN.copy(_kT).multiplyScalar(1/d);return Math.min(minOv,.6)}
+  const n1=hitK<3?_kA[hitK]:_kB[hitK-3];
+  _kN.copy(n1).multiplyScalar(_kSg[hitK]);
+  // the shallowest overlap across the hit: under CAR_CLIP, only a corner caught, so lean the push that way
+  let cK=-1;
+  for(let k=0;k<6;k++){
+    if(k===hitK||_kOv[k]>=CAR_CLIP)continue;
+    if(Math.abs((k<3?_kA[k]:_kB[k-3]).dot(n1))>.7)continue;
+    if(cK<0||_kOv[k]<_kOv[cK])cK=k;
+  }
+  if(cK<0)return _kOv[hitK];
+  const w=_kOv[cK]/CAR_CLIP,n2=cK<3?_kA[cK]:_kB[cK-3];
+  _kX.copy(_kN);_kN.multiplyScalar(w).addScaledVector(n2,_kSg[cK]*(1-w)).normalize();
+  return Math.min(_kOv[hitK]/Math.max(_kN.dot(_kX),.05),_kOv[cK]/Math.max(_kN.dot(n2)*_kSg[cK],.05));
+}
+// Online, each player works out only their own car's half of a bump, from where the other car is drawn on their
+// screen. Over slow Wi-Fi the two screens disagree, so a car could ram another, bounce off on its own screen and
+// leave the other untouched. So a bump of BUMP_NET or more on someone else's car is also sent to them (a 'bump' event:
+// v the car hit, a the car that hit it, n the way to push v, r the closing speed, h how much of it was a's doing, ts
+// when), and their side gives their car its share (netBump) unless it felt that same bump on its own screen.
+// c.bT[id] is this car's last hard bump with car id: {t, net} on the room's clock (Net.now()), net when it came over
+// the network. Two within BUMP_SAME ms are one hit seen twice, so nobody is pushed twice for it: a network bump is
+// dropped if this car felt the hit itself, a hit felt here is dropped if the network bump got in first, and a pair
+// of cars sends at most one bump in that time. Softer bumps (shoving) are never sent or held back.
+const BUMP_NET=5,BUMP_SAME=900;
+function bumpPush(c,n,rel,hit,other){
+  // a soft bump moves a car a little less (BUMP_SOFT of the closing speed below 6, back up to .85 by 12)
+  c.vel.addScaledVector(n,rel*lerp(BUMP_SOFT,.85,clamp((rel-6)/6,0,1))*lerp(BUMP_RAM,BUMP_HIT,hit)+.4);
+  if(rel>9&&c.team!==other.team){c.vel.y+=Math.min(9,rel*.22)*lerp(.6,1,clamp(hit*2,0,1));c.onGround=false}
+}
+function netBump(v,a,n,rel,hit,ts){
+  if(!v||!a||v.remote||v.demo>0||!n)return;
+  const T=Net.now(),at=isFinite(+ts)&&+ts>0?+ts:T,m=v.bT||(v.bT={}),b=m[a.id];
+  if(T-at>2500||b&&Math.abs(at-b.t)<BUMP_SAME)return;   // too late to matter, or this car felt that hit already
+  rel=clamp(+rel||0,0,2*MAXB);hit=clamp(+hit||0,0,1);
+  _v1.set(+n[0]||0,+n[1]||0,+n[2]||0);const l=_v1.length();
+  if(!(l>.5)||rel<=0)return;
+  _v1.multiplyScalar(1/l);
+  m[a.id]={t:T,net:true};
+  bumpPush(v,_v1,rel,hit,a);
+  if(v===me&&rel>6)sfx('bump',v.pos,Math.min(1,rel/25));
+}
 function carCar(a,o,now){
   if(a.demo>0||o.demo>0||o.active===false)return;
-  _v1.subVectors(a.pos,o.pos);const d=_v1.length();
-  if(d>=2.3||d<1e-4)return;
-  _v1.multiplyScalar(1/d);
+  const av=a.bv||a.vel,ov=o.bv||o.vel,pen=carTouch(a,o,_kV.subVectors(ov,av),H_STEP);
+  if(!pen)return;
   if(a.team!==o.team&&!(mode==='attract')){
-    carAxes(a);
+    carAxes(a);_v1.subVectors(a.pos,o.pos).normalize();   // a demolition is still judged middle to middle
     if(a.vel.length()>=SUPER-1&&-_f.dot(_v1)>.55&&_v2.subVectors(a.vel,o.vel).dot(_v1)<-14&&!(o.demoGuard>now)){o.demoGuard=now+1500;demolish(o,a,true);return}
   }
-  a.pos.addScaledVector(_v1,(2.3-d)*(o.remote?1:.5));
-  const av=a.bv||a.vel,ov=o.bv||o.vel,rel=_v2.subVectors(ov,av).dot(_v1);
+  _v1.copy(_kN);
+  a.pos.addScaledVector(_v1,pen*(o.remote?1:.5));
+  const rel=_v2.subVectors(ov,av).dot(_v1);
   if(rel>0){
     // how much of the closing speed was the other car's doing: 1 = this car was hit, 0 = this car did the hitting
-    const hit=clamp(ov.dot(_v1)/rel,0,1),share=lerp(BUMP_RAM,BUMP_HIT,hit);
-    // a soft bump moves a car a little less (BUMP_SOFT of the closing speed below 6, back up to .85 by 12)
-    a.vel.addScaledVector(_v1,rel*lerp(BUMP_SOFT,.85,clamp((rel-6)/6,0,1))*share+.4);
-    if(rel>9&&a.team!==o.team){a.vel.y+=Math.min(9,rel*.22)*lerp(.6,1,clamp(hit*2,0,1));a.onGround=false}
-    if(rel>6&&(a===me||o===me))sfx('bump',a.pos,Math.min(1,rel/25));
+    const hit=clamp(ov.dot(_v1)/rel,0,1);
+    let held=false;   // this same hit already came over the network (netBump)
+    if(o.remote&&online&&rel>BUMP_NET){
+      const T=Net.now(),m=a.bT||(a.bT={}),b=m[o.id];
+      if(b&&T-b.t<BUMP_SAME)held=b.net;
+      else{m[o.id]={t:T,net:false};Net.send({type:'bump',v:o.id,a:a.id,n:[r3(-_v1.x),r3(-_v1.y),r3(-_v1.z)].join(','),r:r2(rel),h:r2(clamp(-av.dot(_v1)/rel,0,1)),ts:Math.round(T)})}
+    }
+    if(!held){bumpPush(a,_v1,rel,hit,o);if(rel>6&&(a===me||o===me))sfx('bump',a.pos,Math.min(1,rel/25))}
   }
 }
 function padPickups(c,now){
@@ -3659,7 +3736,8 @@ function handleEvent(ev){
     if(!v)return;
     if(!v.remote)demolish(v,a,false);
     else if(v.demo<=0){v.demo=DEMO_MS/1000;v.demoAt=nowMs();burst(_v2.copy(v.pos),110,20,1,1.6,[0xffb347,0xff6a1a,0xffffff,0x555555],8);shockRing(v.pos,0xffa040);sfx('demo',v.pos);addFeed((a?a.name:'Someone')+' demolished '+v.name,a?'t'+a.team:'')}
-  }else if(ev.type==='qc'){const c=carById(ev.by);const m=QUICK_CHAT[ev.k|0];if(c&&m){addFeed(c.name+': '+m,'qc t'+c.team);sfx('chat')}}
+  }else if(ev.type==='bump')netBump(carById(String(ev.v)),carById(String(ev.a)),parseVec(ev.n,3),ev.r,ev.h,ev.ts);
+  else if(ev.type==='qc'){const c=carById(ev.by);const m=QUICK_CHAT[ev.k|0];if(c&&m){addFeed(c.name+': '+m,'qc t'+c.team);sfx('chat')}}
 }
 // Host: runs the bots, takes over the ball if its owner left, and starts the next public match.
 let wasHost=false;
@@ -4215,7 +4293,7 @@ function giftPreview(id){
 }
 function giftFrame(Gr,dt){if(!gpv||!gpv.live)return false;gpv.frame(dt,Gr.cam.aspect);return true}
 giftSync();
-if(navigator.webdriver)window.__bb={get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},get EH(){return GIFTS[2].fx},get HM(){return GIFTS[3].fx},get SW(){return GIFTS[4].fx},get DF(){return GIFTS[5].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
+if(navigator.webdriver)window.__bb={get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},get EH(){return GIFTS[2].fx},get HM(){return GIFTS[3].fx},get SW(){return GIFTS[4].fx},get DF(){return GIFTS[5].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,carTouch,netBump,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
   get owner(){return owner},fast(sec){for(let i=0;i<sec*60;i++){warp+=1000/60;simulate(1/60,false)}},get lastTouchBt(){return lastTouchBt},setPaused:v=>{paused=v},camera,renderer,scene,toggleBallCam,touches:()=>touches,scoreGoal,remainingAt,demolish,botThink,
   // fixed-step driving for tests: manual(true) stops the real-time loop; advance() runs whole frames (physics, camera,
   // HUD, landing marker) at 60 Hz without drawing; render() draws one frame.
