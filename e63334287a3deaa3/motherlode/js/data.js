@@ -95,29 +95,84 @@
     { id: 'gold', name: 'Gold', col: '#ffc416', hi: '#fff4a8' },
     { id: 'ruby', name: 'Ruby', col: '#ff2e6c', hi: '#ffc0d4' },
     { id: 'emerald', name: 'Emerald', col: '#18e07a', hi: '#b8ffd8' },
-    { id: 'diamond', name: 'Diamond', col: '#46e6ff', hi: '#e8fdff' }
+    { id: 'diamond', name: 'Diamond', col: '#46e6ff', hi: '#e8fdff' },
+    // the deeper mines' ores; shape says how it is drawn (lump, nugget or gem)
+    { id: 'obsidian', name: 'Obsidian', col: '#6a4aa8', hi: '#d2b8ff', shape: 'lump' },
+    { id: 'sunstone', name: 'Sunstone', col: '#ff6a2e', hi: '#ffe08a', shape: 'gem' },
+    { id: 'meteorite', name: 'Meteorite', col: '#8794b8', hi: '#e6ecff', shape: 'lump' },
+    { id: 'amethyst', name: 'Amethyst', col: '#b04dff', hi: '#ecd0ff', shape: 'gem' },
+    { id: 'opal', name: 'Opal', col: '#ff9ad5', hi: '#d8fff4', shape: 'gem' }
   ];
 
-  // Mines. Every open mine keeps working while you look at another one; cash is shared. mult scales every number.
+  // Mines. Every open mine keeps working while you look at another one; cash is shared. mult scales every number
+  // in the mine (what it earns and what its upgrades cost); cost is the price of opening it; unlockG is how much
+  // dearer each new shaft is than the last (D.SHAFT.unlockG where a mine doesn't say).
+  // THE RULE: a new mine makes the one before it small change. Each mult is x50,000 the last mine's or more (a shaft
+  // is x8, so that is over five shafts' worth), while the price is what the old mine earns in a few minutes. The old
+  // mine is still cheap to finish, but it stops mattering, until Stars speed a fresh run through it.
   // ores: the ore of each shaft (index into ORES). pal: the mine's colours (sky, grass, rock layers, tunnel, accents).
   D.MINES = [
     { id: 'sunny', name: 'Sunny Hollow', mult: 1, cost: 0, shafts: 10, ores: [0, 1, 1, 2, 3, 4, 4, 5, 6, 7],
       pal: { sky: ['#3fb6ff', '#9be3ff'], hill: '#5fd35a', hill2: '#36b04a', grass: '#7ee04f', dirt: '#c98a4b',
              rock: ['#d9874a', '#c06d36', '#a85a2c', '#8e4a26'], tunnel: '#5a3420', tunnel2: '#7a4a2c', beam: '#ffb43a', accent: '#ff7a1a' } },
-    { id: 'ruby', name: 'Ruby Ridge', mult: 2000, cost: 1e7, shafts: 10, ores: [2, 3, 3, 4, 4, 5, 5, 6, 6, 7],
+    { id: 'ruby', name: 'Ruby Ridge', mult: 5e4, cost: 1e7, unlockG: 14, shafts: 10, ores: [2, 3, 3, 4, 4, 5, 5, 6, 6, 7],
       pal: { sky: ['#ff8a5c', '#ffd27a'], hill: '#ff9e6b', hill2: '#e8744b', grass: '#ffcf6a', dirt: '#e0784a',
              rock: ['#e8604f', '#cf4a45', '#b33a43', '#93303f'], tunnel: '#4a1830', tunnel2: '#6c2440', beam: '#ffd23a', accent: '#ff2e6c' } },
-    { id: 'frost', name: 'Frostfang Peak', mult: 4e6, cost: 2e10, shafts: 10, ores: [3, 4, 4, 5, 5, 6, 6, 7, 7, 7],
+    { id: 'frost', name: 'Frostfang Peak', mult: 2.5e9, cost: 1e11, unlockG: 16, shafts: 10, ores: [3, 4, 4, 5, 5, 6, 6, 7, 7, 7],
       pal: { sky: ['#6b7bff', '#b8c8ff'], hill: '#e8f4ff', hill2: '#b8d8ff', grass: '#f4fbff', dirt: '#9fc2ff',
-             rock: ['#7fb0ff', '#5f8fef', '#4a72d6', '#3a58b8'], tunnel: '#1c2460', tunnel2: '#2c3a88', beam: '#8ff0ff', accent: '#46e6ff' } }
+             rock: ['#7fb0ff', '#5f8fef', '#4a72d6', '#3a58b8'], tunnel: '#1c2460', tunnel2: '#2c3a88', beam: '#8ff0ff', accent: '#46e6ff' } },
+    // The deep mines step further still (x2M, x100M, x10B). They are priced for a company with Stars (a first run
+    // would need days to reach one), and their shafts get dearer faster, so each takes two or three runs to build out.
+    // Tuned with a bot that cashes in every 20 minutes: Frostfang on run 3, Cinder on run 5, Comet on run 7, Prism
+    // around run 11, everything built after about 6 hours, with each cash-in worth x1.5 to x5 income.
+    // tree: the scenery beside the mine; night: a moon and stars instead of the sun; flowers: false leaves the grass bare.
+    { id: 'cinder', name: 'Cinder Gorge', mult: 5e15, cost: 2e19, unlockG: 20, shafts: 10, ores: [2, 4, 8, 8, 5, 9, 9, 6, 7, 9], tree: 'spire', flowers: false,
+      pal: { sky: ['#4a1d4f', '#ff8a4a'], hill: '#7a3350', hill2: '#55233f', grass: '#b06a5a', dirt: '#6e3a3c',
+             rock: ['#7c4152', '#693648', '#582c40', '#472437'], tunnel: '#22101c', tunnel2: '#42202e', beam: '#ff9a3a', accent: '#ff5a1f' } },
+    { id: 'comet', name: 'Comet Crater', mult: 5e23, cost: 2e28, unlockG: 34, shafts: 10, ores: [3, 10, 10, 4, 11, 11, 6, 7, 11, 10], tree: 'boulder', flowers: false, night: true,
+      pal: { sky: ['#101642', '#4b3fa6'], hill: '#5d6ed0', hill2: '#3d4a9a', grass: '#93a6f5', dirt: '#5a66b8',
+             rock: ['#5f6cc8', '#4f5ab2', '#414a9a', '#343c82'], tunnel: '#131739', tunnel2: '#252c61', beam: '#ffd86a', accent: '#ffd21f' } },
+    { id: 'prism', name: 'Prism Deep', mult: 5e33, cost: 1e39, unlockG: 60, shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
+      pal: { sky: ['#ff9ad5', '#b8f4ff'], hill: '#c9acff', hill2: '#a184f2', grass: '#b8ffe0', dirt: '#a5d6ff',
+             rock: ['#b79cf5', '#a488ea', '#9274dc', '#8062cc'], tunnel: '#3a2470', tunnel2: '#5a3aa0', beam: '#fff07a', accent: '#ff6ad5' } }
   ];
 
   // Toasts on screen: one at a time, each this many seconds; at most `queue` wait, and one waiting longer than `stale`
   // seconds is dropped (so a burst of trophies doesn't fill the sky).
   D.TOAST = { sec: 2.2, queue: 3, stale: 6 };
   D.OFFLINE = { eff: 0.5, cap: 3 * 3600, perkCap: 6 * 3600 };   // away: 50% for up to 3 h; Idle Pro: 100% for up to 6 h
-  D.STAR = { unit: 1e6, bonus: 0.1, min: 3 };      // stars = floor(10 * sqrt(run earnings / unit)); each +10% income
+  // STARS (prestige). A company whose mines have earned E dollars in all, over every run, is worth
+  // floor(k * ((E / unit)^pow - 1)) Stars; cashing in hands over the ones it doesn't hold yet (at least `min`) and
+  // starts the mines again. Each Star is +10% income for good. pow is small on purpose: with twice the income a run
+  // gets several thousand times further in the same 20 minutes, so a gentle curve keeps every cash-in a clear step
+  // forward (about one new mine every two or three runs) instead of a leap straight to the end.
+  //   $5.8M -> 5 Stars (x1.5)   $1.3B -> 15 (x2.6)   $1T -> 40   $1aa -> 90   $1ad -> 240   $1ag -> 620   $1ak -> 2,500
+  D.STAR = { unit: 1e5, k: 10, pow: 0.1, bonus: 0.1, min: 3 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good
+
+  // STAR POWERS: permanent upgrades bought with Stars. Spending Stars never lowers the income bonus: every Star ever
+  // earned still counts (S.stars), and the Stars left to spend are S.stars minus the price of the levels owned.
+  // Level L costs round(c0 * g^(L-1)) Stars, so each level is about three times dearer and the list lasts the whole game.
+  //   head   Head Start: a fresh run (after cashing in) begins with cash[L-1] dollars.
+  //   crew   Loyal Crew: after cashing in, the lift operator and minecart driver of every mine come back for free,
+  //          and so do the managers of the first shafts[L-1] shafts of every mine.
+  //   shine  Brighter Stars: every Star is worth `add` more income (10% -> 11% ... 20%).
+  //   gear   Greased Gear: the lift and the minecart move `add` faster per level.
+  //   arm    Strong Arm: a tap chips (1 + L) nuggets' worth.
+  //   night  Night Shift: away earnings count `hours` more hours per level.
+  //   deal   Haggler: new shafts and new mines cost `off` less per level.
+  D.POWERS = {
+    head: { c0: 5, g: 2.5, max: 10, cash: [500, 1e4, 2e5, 5e6, 1.5e8, 5e9, 2e11, 1e13, 5e14, 3e16] },
+    crew: { c0: 8, g: 3, max: 6, shafts: [1, 2, 4, 6, 8, 10] },
+    shine: { c0: 15, g: 2.5, max: 10, add: 0.01 },
+    gear: { c0: 10, g: 3, max: 6, add: 0.15 },
+    arm: { c0: 5, g: 3, max: 5 },
+    night: { c0: 12, g: 4, max: 4, hours: 1 },
+    deal: { c0: 15, g: 3.5, max: 5, off: 0.1 }
+  };
+  D.POWER_ORDER = ['crew', 'head', 'shine', 'gear', 'arm', 'deal', 'night'];
+  // Cashing in is "worth it" (the game points at it) once it would multiply the Star bonus by at least this much.
+  D.STAR_READY = 1.5;
 
   // Goals, one at a time, in this order; each pays `pay` seconds of current income (at least `min`).
   // point: what the bouncing hand points at while the goal is open. Once the list is done, goals become "Earn $X".
@@ -146,8 +201,24 @@
     { id: 'e1m', text: 'Earn $1M in all', kind: 'earn', n: 1e6, pay: 20, min: 50000 },
     { id: 's5', text: 'Build Shaft 5', kind: 'shafts', n: 5, pay: 20, min: 100000, point: 'build' },
     { id: 'mine2', text: 'Open Ruby Ridge', kind: 'mines', n: 2, pay: 20, min: 1e+06 },
-    { id: 'star', text: 'Cash in for Stars', kind: 'prest', n: 1, pay: 0, min: 0 }
+    { id: 'star', text: 'Cash in for Stars', kind: 'prest', n: 1, pay: 0, min: 0 },
+    // after the first Stars: the long road (saves from before these goals pick up here, see core.js goalIndex)
+    { id: 'pow', text: 'Buy a Star Power', kind: 'powers', n: 1, pay: 30, min: 500 },
+    { id: 'hand', text: 'Hire a hired hand', kind: 'handsN', n: 1, pay: 20, min: 500 },
+    { id: 's6', text: 'Build Shaft 6', kind: 'shafts', n: 6, pay: 30, min: 1e6, point: 'build' },
+    { id: 'l100', text: 'Any shaft to level 100', kind: 'anyL', n: 100, pay: 30, min: 1e6 },
+    { id: 'mine3', text: 'Open Frostfang Peak', kind: 'mines', n: 3, pay: 30, min: 1e9 },
+    { id: 'p2', text: 'Cash in for Stars again', kind: 'prest', n: 2, pay: 0, min: 0 },
+    { id: 's10', text: 'Build all 10 shafts in a mine', kind: 'shafts', n: 10, pay: 45, min: 1e9, point: 'build' },
+    { id: 'pow5', text: 'Own 5 Star Power levels', kind: 'powers', n: 5, pay: 45, min: 1e6 },
+    { id: 'mine4', text: 'Open Cinder Gorge', kind: 'mines', n: 4, pay: 45, min: 1e13 },
+    { id: 'l200', text: 'Any shaft to level 200', kind: 'anyL', n: 200, pay: 45, min: 1e9 },
+    { id: 'p5', text: 'Cash in for Stars 5 times', kind: 'prest', n: 5, pay: 0, min: 0 },
+    { id: 'mine5', text: 'Open Comet Crater', kind: 'mines', n: 5, pay: 60, min: 1e19 },
+    { id: 'pow15', text: 'Own 15 Star Power levels', kind: 'powers', n: 15, pay: 60, min: 1e9 },
+    { id: 'mine6', text: 'Open Prism Deep', kind: 'mines', n: 6, pay: 60, min: 1e26 }
   ];
+  D.GOALS_V2 = 25;                                 // how many goals the list had before the long road was added
 
   // Trophies: kept for good (prestige too); each one is +2% income.
   D.TROPHIES = [
@@ -170,7 +241,19 @@
     { id: 'wake25', name: 'Rise and shine', text: 'Wake up 25 slackers', kind: 'wakes', n: 25 },
     { id: 'crew', name: 'Full crew', text: 'Hire every manager in a mine', kind: 'fullcrew', n: 1 },
     { id: 'fore6', name: 'Clipboard king', text: 'Foreman to level 6', kind: 'fore', n: 6 },
-    { id: 'plan', name: 'Autopilot', text: 'Buy the Power Planner', kind: 'plan', n: 1 }
+    { id: 'plan', name: 'Autopilot', text: 'Buy the Power Planner', kind: 'plan', n: 1 },
+    { id: 'm4', name: 'Hot rocks', text: 'Open Cinder Gorge', kind: 'mines', n: 4 },
+    { id: 'm5', name: 'Crater maker', text: 'Open Comet Crater', kind: 'mines', n: 5 },
+    { id: 'm6', name: 'All that glitters', text: 'Open Prism Deep', kind: 'mines', n: 6 },
+    { id: 'l200', name: 'Double century', text: 'Any shaft to level 200', kind: 'anyL', n: 200 },
+    { id: 'l400', name: 'Bedrock', text: 'Any shaft to level 400', kind: 'anyL', n: 400 },
+    { id: 'p3', name: 'Old pro', text: 'Cash in for Stars 3 times', kind: 'prest', n: 3 },
+    { id: 'p10', name: 'Serial starter', text: 'Cash in for Stars 10 times', kind: 'prest', n: 10 },
+    { id: 'pw1', name: 'Star power', text: 'Buy a Star Power', kind: 'powers', n: 1 },
+    { id: 'pw15', name: 'Constellation', text: 'Own 15 Star Power levels', kind: 'powers', n: 15 },
+    { id: 'hands10', name: 'Many hands', text: 'Hire 10 hired hands', kind: 'handsN', n: 10 },
+    { id: 'st1k', name: 'Stargazer', text: 'Earn 1,000 Stars', kind: 'stars', n: 1000 },
+    { id: 'e1aa', name: 'Off the charts', text: 'Earn $1aa', kind: 'earn', n: 1e15 }
   ];
 
   if (typeof module !== 'undefined' && module.exports) module.exports = D;

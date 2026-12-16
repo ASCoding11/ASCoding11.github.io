@@ -345,16 +345,17 @@
 
   // ---------------------------------------------------------------- ores
   A.ore = function (c, i, x, y, size, ore) {
-    if (IMG.ores) {
+    var shape = ore && ore.shape || (i === 0 ? 'lump' : i <= 4 ? 'nugget' : 'gem');
+    if (IMG.ores && i < 8) {
       var w = IMG.ores.width / 8, h = IMG.ores.height;
       c.drawImage(IMG.ores, w * i, 0, w, h, x - size / 2, y - size / 2, size, size);
       return;
     }
     c.save(); c.translate(x, y); var k = size / 40; c.scale(k, k);
-    if (i === 0) {   // coal: dark lump
+    if (shape === 'lump') {   // coal, obsidian, meteorite: a dark lump
       c.beginPath(); c.moveTo(-16, 6); c.lineTo(-12, -10); c.lineTo(2, -16); c.lineTo(15, -6); c.lineTo(14, 10); c.lineTo(0, 16); c.lineTo(-12, 13); c.closePath(); fs(c, ore.col, 3);
       c.fillStyle = ore.hi; c.beginPath(); c.moveTo(-8, -6); c.lineTo(1, -11); c.lineTo(4, -5); c.lineTo(-5, 0); c.closePath(); c.fill();
-    } else if (i <= 4) {   // metals: nugget
+    } else if (shape === 'nugget') {   // metals: nugget
       c.beginPath(); c.moveTo(-17, 4); c.quadraticCurveTo(-16, -12, -2, -14); c.quadraticCurveTo(14, -15, 17, -2); c.quadraticCurveTo(18, 12, 2, 14); c.quadraticCurveTo(-14, 15, -17, 4); c.closePath(); fs(c, ore.col, 3);
       c.fillStyle = ore.hi; c.beginPath(); c.ellipse(-5, -6, 6, 3.5, -0.5, 0, Math.PI * 2); c.fill();
       c.fillStyle = shade(ore.col, -0.25); c.beginPath(); c.ellipse(6, 6, 5, 3, 0.3, 0, Math.PI * 2); c.fill();
@@ -405,6 +406,21 @@
     c.restore();
     circ(c, x, y, r); var g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, 2, x, y, r); g.addColorStop(0, '#fffbd0'); g.addColorStop(1, '#ffd21f');
     c.fillStyle = g; c.fill(); c.lineWidth = 3; c.strokeStyle = '#ffb21f'; c.stroke();
+  };
+  // A night sky (Comet Crater): a crescent moon with a soft halo. A.nightStars scatters twinkling stars over a box.
+  A.moon = function (c, x, y, r) {
+    var h = c.createRadialGradient(x, y, r * 0.6, x, y, r * 2.6); h.addColorStop(0, 'rgba(210,225,255,.35)'); h.addColorStop(1, 'rgba(210,225,255,0)');
+    c.fillStyle = h; c.fillRect(x - r * 2.6, y - r * 2.6, r * 5.2, r * 5.2);
+    circ(c, x, y, r); c.fillStyle = '#f4f7ff'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#b9c4ee'; c.stroke();
+    c.fillStyle = '#d5dcf6'; [[-r * 0.3, -r * 0.2, r * 0.22], [r * 0.25, r * 0.3, r * 0.16], [r * 0.3, -r * 0.4, r * 0.1]].forEach(function (b) { circ(c, x + b[0], y + b[1], b[2]); c.fill(); });
+  };
+  A.nightStars = function (c, x0, y0, w, h, t, n) {
+    var R = rnd(4711);
+    for (var i = 0; i < (n || 40); i++) {
+      var sx = x0 + R() * w, sy = y0 + R() * h, tw = 0.55 + 0.45 * Math.sin(t * (1 + R() * 2) + i);
+      c.globalAlpha = tw; A.star4(c, sx, sy, 2.5 + R() * 4, i % 5 === 0 ? '#ffe9a0' : '#fff');
+    }
+    c.globalAlpha = 1;
   };
   // The headframe over the lift: a steel A-frame with a spinning wheel. x: left of the shaft column, w its width.
   A.headframe = function (c, x, w, top, ang, col, gold) {
@@ -507,7 +523,8 @@
     [-56, 0].forEach(function (wx) { circ(c, wx, -12, 11); fs(c, '#2a1840', 0); circ(c, wx, -12, 5); fs(c, '#d9e4f2', 2); });
     c.restore();
   };
-  // Scenery beside the mine: a round tree, a pine (snowy in the frost mine), a cactus (ruby) and a flower.
+  // Scenery beside the mine: a round tree, a pine (snowy in the frost mine), a cactus (ruby), and for the deep mines
+  // a rock spire, a boulder and a crystal cluster; and a flower.
   A.tree = function (c, x, y, s, kind, pal) {
     c.save(); c.translate(x, y); c.scale(s, s);
     if (kind === 'cactus') {
@@ -515,6 +532,22 @@
       rr(c, -34, -66, 14, 34, 7); fs(c, '#3fbf5a', 3); rr(c, -26, -40, 18, 12, 6); fs(c, '#3fbf5a', 0);
       rr(c, 20, -76, 14, 30, 7); fs(c, '#3fbf5a', 3); rr(c, 8, -52, 18, 12, 6); fs(c, '#3fbf5a', 0);
       c.fillStyle = '#ff4f8b'; circ(c, 0, -94, 6); c.fill();
+    } else if (kind === 'spire') {        // Cinder Gorge: a dark rock spire with a glowing crack
+      c.beginPath(); c.moveTo(-22, 0); c.lineTo(-14, -52); c.lineTo(-4, -96); c.lineTo(8, -60); c.lineTo(22, 0); c.closePath(); fs(c, '#4a2238', 3.5);
+      c.fillStyle = '#6a3350'; c.beginPath(); c.moveTo(-14, -52); c.lineTo(-4, -96); c.lineTo(0, -50); c.closePath(); c.fill();
+      c.strokeStyle = '#ff8a3a'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(4, -6); c.lineTo(0, -26); c.lineTo(6, -40); c.stroke();
+      c.fillStyle = 'rgba(255,150,60,.35)'; circ(c, 2, -22, 12); c.fill();
+    } else if (kind === 'boulder') {      // Comet Crater: a pitted grey boulder
+      c.beginPath(); c.moveTo(-30, 0); c.quadraticCurveTo(-36, -34, -10, -44); c.quadraticCurveTo(22, -52, 32, -22); c.quadraticCurveTo(36, -4, 28, 0); c.closePath(); fs(c, '#7f8cc0', 3.5);
+      c.fillStyle = '#a9b6ea'; c.beginPath(); c.ellipse(-8, -32, 12, 6, -0.3, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#5a66a0'; [[10, -18, 6], [-14, -12, 4], [18, -34, 3.5]].forEach(function (b) { circ(c, b[0], b[1], b[2]); c.fill(); });
+    } else if (kind === 'crystal') {      // Prism Deep: a cluster of pastel crystals
+      [[-16, 0.75, '#ff9ad5', -0.3], [14, 0.85, '#9fe8ff', 0.28], [0, 1.15, '#c9acff', 0]].forEach(function (k) {
+        c.save(); c.translate(k[0], 0); c.rotate(k[3]); c.scale(k[1], k[1]);
+        c.beginPath(); c.moveTo(-11, 0); c.lineTo(-11, -48); c.lineTo(0, -66); c.lineTo(11, -48); c.lineTo(11, 0); c.closePath(); fs(c, k[2], 3.5);
+        c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.moveTo(-11, -48); c.lineTo(0, -66); c.lineTo(-2, -44); c.lineTo(-2, 0); c.lineTo(-11, 0); c.closePath(); c.fill();
+        c.restore();
+      });
     } else if (kind === 'pine') {
       c.fillStyle = '#7a4a2c'; c.fillRect(-6, -16, 12, 16); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(-6, -16, 12, 16);
       [[-16, 46], [-46, 38], [-74, 28]].forEach(function (L) { c.beginPath(); c.moveTo(-L[1], L[0]); c.lineTo(0, L[0] - 46); c.lineTo(L[1], L[0]); c.closePath(); fs(c, '#2fae6a', 3.5); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-L[1] * 0.45, L[0] - 25); c.lineTo(0, L[0] - 46); c.lineTo(L[1] * 0.45, L[0] - 25); c.closePath(); c.fill(); });
@@ -537,8 +570,9 @@
     rr(c, x, y, w, h, 14); fs(c, can ? '#ffcf6a' : '#e8b878', 4);
     c.strokeStyle = 'rgba(122,74,44,.4)'; c.lineWidth = 2; for (var i = 1; i < 3; i++) { c.beginPath(); c.moveTo(x + 8, y + i * h / 3); c.lineTo(x + w - 8, y + i * h / 3); c.stroke(); }
   };
-  // A rounded button in the scene. style: 'up' (green, can buy), 'off' (grey), 'gold', 'pink'
-  var BTN = { up: ['#b6ff7a', '#2fcf4a', '#ffffff'], off: ['#f2eef8', '#c9bedb', INK], gold: ['#fff07a', '#ffb21f', INK], pink: ['#ffb0e0', '#d04dff', '#ffffff'], blue: ['#a8ecff', '#2f9bff', '#ffffff'], red: ['#ffb0a0', '#ff4f5e', '#ffffff'] };
+  // A rounded button in the scene. style: 'up' (green, can buy), 'off' (grey), 'gold', 'pink', 'blue', 'red'.
+  // Returns the colour for its label: A.text outlines every label in ink, so the label itself is never ink.
+  var BTN = { up: ['#b6ff7a', '#2fcf4a', '#ffffff'], off: ['#e9e3f3', '#b3a6c6', '#f6f1fc'], gold: ['#fff07a', '#ffb21f', INK], pink: ['#ffb0e0', '#d04dff', '#ffffff'], blue: ['#a8ecff', '#2f9bff', '#ffffff'], red: ['#ffb0a0', '#ff4f5e', '#ffffff'] };
   A.button = function (c, x, y, w, h, style, press) {
     var b = BTN[style] || BTN.off, dy = press ? 3 : 0;
     rr(c, x, y + 5, w, h, h / 2.4); c.fillStyle = INK; c.fill();
