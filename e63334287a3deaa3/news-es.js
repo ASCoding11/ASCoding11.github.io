@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: much less lag online": "Rimshot: mucho menos lag en línea",
+    "Rimshot": "Rimshot",
+    "Online matches now run through our own game server, so moves arrive much faster.": "Los partidos en línea ahora van por nuestro propio servidor de juego, así que los movimientos llegan mucho más rápido.",
+    "Your baller moves the moment you press a key, even when you're not the host.": "Tu jugador se mueve en cuanto pulsas una tecla, aunque no seas el anfitrión.",
     "Rimshot: redrawn players": "Rimshot: jugadores redibujados",
     "Redesigned players": "Jugadores rediseñados",
     "Rimshot": "Rimshot",

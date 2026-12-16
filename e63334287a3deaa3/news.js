@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.104.1', title: 'Rimshot: much less lag online', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Online matches now run through our own game server, so moves arrive much faster.',
+      'Your baller moves the moment you press a key, even when you\'re not the host.']},
     {date: '2026-12-16', version: '2.104', title: 'Rimshot: redrawn players', kind: 'feature',
      cover: 'Redesigned players', tags: ['Rimshot'], items: [
       'Every baller and hero is redrawn, your own player too: shaped arms and legs, real jerseys, roomy shorts and high-top sneakers.',
