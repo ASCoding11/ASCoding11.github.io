@@ -699,7 +699,17 @@
     b.box('paint_olive', 0.2, 2.4, 1.9, 0.6, 1.9, -7.6, { ch: 0.06, rz: -0.5, col: 0.8 }); b.box('paint_olive', 3.4, 0.15, 1.2, 0.3, 1.4, -7.7, { ch: 0.05, rz: -0.45, col: 0.8 });
     for (const s of [3.2, 4.2, 5.2]) b.box('concrete', 0.9, 0.31, 2.62, s, 1.6 - (s - 5.2 + 5.2) * 0.22 + 1.14 - 0.0, 2.2 - (s - 5.2) * 0.15, { ch: 0.1, rz: -0.22, ry: 0.15, col: s === 4.2 ? 0.25 : 2.4 });
     for (let i = 0; i < 7; i++) b.box('planks', 0.5 + rnd(), 0.06, 0.2 + rnd() * 0.4, jit(5), 0.05, -1.5 + jit(3), { ry: rnd() * 3, rx: jit(0.3), ch: 0.01, col: 0.7 });
-    b.col(0, 1.0, 2.5, 2.2, 2.0, 7.4, 'wood'); b.col(0, 0.9, -5.2, 2.2, 1.8, 5.8, 'wood'); b.col(5, 0.9, 2.2, 9, 1.8, 2.4, 'wood');
+    b.col(0, 1.0, 2.5, 2.2, 2.0, 7.4, 'wood'); b.col(0, 0.9, -5.2, 2.2, 1.8, 5.8, 'wood');
+    /* the wings: each a sloping slab, so its collider is a run of short turned boxes that follow it (len along the wing,
+       its middle at cx, cy, cz, turned rz then ry, as the box that draws it). Where the wing is overhead the box is only
+       the wing, so you walk or crouch under the raised end; where it is under 0.6 m off the ground it is solid down to
+       it, and each box's top is a step up from the last, so you can walk up the wing from its tip. Until December 2026
+       the raised wing was one block 9 m long and 1.8 m tall with the wing well above most of it, and the other wing
+       had no collider at all. */
+    const wing = (len, chord, cx, cy, cz, rz, ry, from, to) => { const n = Math.ceil((to - from) / 1.4), st = (to - from) / n, cr = Math.cos(rz), sr = Math.sin(rz);
+      for (let i = 0; i < n; i++) { const a = from + i * st, e = a + st, m = (a + e) / 2, lo = cy + Math.min(a * sr, e * sr) - 0.15, hi = cy + Math.max(a * sr, e * sr) + 0.15, y0 = lo < 0.6 ? 0 : lo;
+        b.colR(ry, cx + m * cr * Math.cos(ry), (y0 + hi) / 2, cz - m * cr * Math.sin(ry), st * cr + 0.04, hi - y0, chord, 'wood'); } };
+    wing(12, 2.6, 5.2, 1.6, 2.2, -0.22, 0.15, -4.2, 6); wing(8, 2.5, -3.6, 0.7, 2.6, 0.16, -0.3, -4, 2.4);
     const f = new THREE.Vector3(0.4, 0.9, -1.3).applyMatrix4(b.base);
     b.at(); PR.blaze(b, f.x, f.y, f.z, 1.7); };      // (December 2026: the wrecks' fire, with its column of smoke; it was the small flames of fx.js)
   /* a parachute caught in a tree at x, z: the canopy hangs off the branches, lines down to a kit bag */

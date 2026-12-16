@@ -308,7 +308,7 @@
       if (I.inspectP && !W.reloading && P.aimK < 0.2 && W.inspT <= 0 && swT <= 0 && cyc < 0) W.inspT = 2.6;
       if (I.fire || I.aim || W.reloading || P.sprintK > 0.5 || meleeT > 0 || cyc >= 0) W.inspT = 0;
       if (MO.settings.autoReload && S.ammo === 0 && S.reserve > 0 && !W.reloading && cool <= 0.05 && swT <= 0) W.startReload();     // automatic reload when the magazine runs dry
-      const can = !W.reloading && P.sprintK < 0.35 && meleeT <= 0 && swT <= 0 && cyc < 0, ready = can && !(G.bolt && S.open);
+      const can = !W.reloading && P.sprintK < 0.35 && !(P.handsK > 0.3) && meleeT <= 0 && swT <= 0 && cyc < 0, ready = can && !(G.bolt && S.open);
       // the Thompson fires while the trigger is held; the rifles once a press (held on a touch screen, the M1 repeats slowly)
       const pull = G.auto ? I.fire : (I.fire && (!wasFire || (MO.touch && sinceShot > 0.34)));
       // The gun fires on a clock: each round is due one interval after the last, and what is left of a frame carries over
@@ -464,12 +464,13 @@
     const wb = 1 + 2 * (P.winded || 0), br = Math.sin(t * (1.3 + 0.9 * (P.winded || 0))) * 0.0016 * wb * (1 - 0.6 * aim), br2 = Math.sin(t * 0.9 + 1) * 0.0012 * wb, HIP = G.pose;
     // aimed: the gun drops low and forward so the view stays open and the reticle marks the aim; a scope comes to the eye
     const ax = -M.sight.x, ay = G.eye ? -M.sight.y : -M.sight.y - 0.078, az = G.eye ? -M.sight.z : -0.3 - M.sight.z;
-    root.position.set(MO.lerp(HIP.p[0], ax, aim) + bx + sx * 0.0035 - run * 0.05 + rx,
-      MO.lerp(HIP.p[1], ay, aim) + by + br + dy * 0.02 - drop - run * 0.035 - P.crouchK * 0.008 * (1 - aim) + sy * -0.003,
-      MO.lerp(HIP.p[2], az, aim) + kz * 0.016 * (1 - 0.45 * aim) + run * 0.06 + rz + rcz);
-    root.rotation.set(MO.lerp(HIP.r[0], 0, aim) + kp * 0.022 * (1 - 0.5 * aim) + sy * -0.004 - run * 0.38 + tiltP + br2 + rcp + bPitch,
-      MO.lerp(HIP.r[1], 0, aim) + tiltY + ky * 0.012 + sx * 0.006 + run * 0.62 + rcy + bYaw,
-      MO.lerp(HIP.r[2], 0, aim) + kr * 0.012 + sx * 0.01 * (1 - aim) + tiltR + run * 0.12 - I.mx * 0.02 * (1 - aim) + rcr + bRoll, 'YXZ');
+    const hk = P.handsK || 0;      // climbing, vaulting or rolling (player.js): the gun comes down across the body, out of the way
+    root.position.set(MO.lerp(HIP.p[0], ax, aim) + bx + sx * 0.0035 - run * 0.05 + rx - hk * 0.04,
+      MO.lerp(HIP.p[1], ay, aim) + by + br + dy * 0.02 - drop - run * 0.035 - P.crouchK * 0.008 * (1 - aim) + sy * -0.003 - hk * 0.2,
+      MO.lerp(HIP.p[2], az, aim) + kz * 0.016 * (1 - 0.45 * aim) + run * 0.06 + rz + rcz + hk * 0.05);
+    root.rotation.set(MO.lerp(HIP.r[0], 0, aim) + kp * 0.022 * (1 - 0.5 * aim) + sy * -0.004 - run * 0.38 + tiltP + br2 + rcp + bPitch - hk * 0.75,
+      MO.lerp(HIP.r[1], 0, aim) + tiltY + ky * 0.012 + sx * 0.006 + run * 0.62 + rcy + bYaw + hk * 0.55,
+      MO.lerp(HIP.r[2], 0, aim) + kr * 0.012 + sx * 0.01 * (1 - aim) + tiltR + run * 0.12 - I.mx * 0.02 * (1 - aim) + rcr + bRoll + hk * 0.3, 'YXZ');
     if (meleeT > 0) {      // the butt stroke: drawn back (aw), driven to the strike pose (w, speeding up into the blow), then back to the ready
       const t = MEL.dur - meleeT, E = MO.smoother, a = E(t / 0.1), sx = MO.sat((t - 0.1) / (MEL.land - 0.1)), s = sx * sx;
       const r = E((t - (melHit === 1 ? 0.27 : 0.23)) / (MEL.dur - 0.27)), aw = a * (1 - s), w = s * (1 - r);
