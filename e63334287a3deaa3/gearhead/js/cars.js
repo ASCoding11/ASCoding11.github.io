@@ -150,18 +150,28 @@
       if (!p) { p = people[key] = { g: M.person(kind, seed), x: 0, z: 0, yaw: 0, ph: Math.random() * 6, tx: null, tz: null, work: false, born: true }; root.add(p.g); }
       p.used = true; return p;
     }
+    // People ease up to walking speed and slow as they arrive, turn smoothly instead of snapping round, and pop in
+    // with a little overshoot when they are hired or walk on to the lot.
     function walkTo(p, x, z, dt, faceX, faceZ) {
-      if (p.born) { p.x = x; p.z = z; p.born = false; world.puff(x, 0.4, z, 6, 0xffffff, 1.2); }
-      var dx = x - p.x, dz = z - p.z, d = Math.sqrt(dx * dx + dz * dz), sp = 3.5;
-      if (d > 0.1) { var st = Math.min(d, sp * dt); p.x += dx / d * st; p.z += dz / d * st; p.yaw = Math.atan2(dx, dz); p.moving = 1; }
-      else { p.moving = Math.max(0, (p.moving || 0) - dt * 4); if (faceX != null) p.yaw = Math.atan2(faceX - p.x, faceZ - p.z); }
+      if (p.born) { p.x = x; p.z = z; p.born = false; p.grow = 0; p.face = p.yaw; world.puff(x, 0.4, z, 6, 0xffffff, 1.2); }
+      var dx = x - p.x, dz = z - p.z, d = Math.sqrt(dx * dx + dz * dz), top = 3.6, want = d > 0.1 ? Math.min(top, 0.9 + d * 2.2) : 0;
+      p.sp = (p.sp || 0) + (want - (p.sp || 0)) * Math.min(1, dt * 7);
+      if (d > 0.1) { var st = Math.min(d, p.sp * dt); p.x += dx / d * st; p.z += dz / d * st; p.yaw = Math.atan2(dx, dz); p.moving = 1; }
+      else { p.sp = 0; p.moving = Math.max(0, (p.moving || 0) - dt * 4); if (faceX != null) p.yaw = Math.atan2(faceX - p.x, faceZ - p.z); }
     }
     function draw(p, dt) {
-      p.ph += dt * (p.moving > 0.5 ? 9 : p.work ? 6 : 2);
-      p.g.position.set(p.x, 0, p.z); p.g.rotation.y = p.yaw;
-      M.animatePerson(p.g, p.ph, p.moving > 0.5 ? 1 : 0, p.work);
+      var going = p.moving > 0.5 ? Math.min(1, (p.sp || 0) / 3) : 0;
+      p.amt = (p.amt || 0) + (going - (p.amt || 0)) * Math.min(1, dt * 9);
+      p.ph += dt * (p.amt > 0.1 ? 3 + 6.2 * p.amt : p.work ? 6 : 2);
+      if (p.face == null) p.face = p.yaw;
+      var dy = p.yaw - p.face; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; p.face += dy * Math.min(1, dt * 11);
+      p.g.position.set(p.x, 0, p.z); p.g.rotation.y = p.face;
+      M.animatePerson(p.g, p.ph, p.amt, p.work && p.amt < 0.2);
       M.posePerson(p.g, p.moving > 0.5 ? null : p.pose, p.ph);
-      if (p.pop > 0) { p.pop -= dt; var k = 1 + Math.sin(Math.max(0, p.pop) / 0.45 * Math.PI) * 0.35; p.g.scale.set(k, k, k); } else p.g.scale.set(1, 1, 1);
+      var k = 1;
+      if (p.grow != null && p.grow < 1) { p.grow = Math.min(1, p.grow + dt / 0.38); var e = p.grow - 1; k = 1 + 2.7 * e * e * e + 1.7 * e * e; }   // ease out, with a small overshoot
+      if (p.pop > 0) { p.pop -= dt; k *= 1 + Math.sin(Math.max(0, p.pop) / 0.45 * Math.PI) * 0.35; }
+      p.g.scale.set(k, k, k);
     }
     // a helper goes about their work (walking to x, z), unless they are slacking: then they nap, play on their phone,
     // lean on something, or once there is a break room, sit on its bench. p.hk is the helper's key in core.
@@ -235,7 +245,7 @@
         if (v.tx == null || Math.hypot(v.tx - v.x, v.tz - v.z) < 0.2) { var gs = L.GAL[Math.floor(Math.random() * Math.min(6, nGal))]; v.tx = gs.x + (Math.random() - 0.5) * 5; v.tz = gs.z + 2.8; v.wait = 2 + Math.random() * 4; }
         if ((v.wait -= dt) <= 0) walkTo(v, v.tx, v.tz, dt); else walkTo(v, v.x, v.z, dt);
       }
-      for (k in people) { var q = people[k]; if (!q.used) { world.puff(q.x, 0.4, q.z, 4, 0xffffff, 1); root.remove(q.g); delete people[k]; } else draw(q, dt); }
+      for (k in people) { var q = people[k]; if (!q.used) { q.out = (q.out == null ? 0.2 : q.out) - dt; if (q.out <= 0) { world.puff(q.x, 0.4, q.z, 4, 0xffffff, 1); root.remove(q.g); delete people[k]; } else { var qs = q.out / 0.2; q.g.scale.set(qs, qs, qs); } } else { q.out = null; draw(q, dt); } }
     };
     function pkey(hk) { var q = hk.split(':'), m = { mechanic: 'm', sales: 's', restorer: 'r', factory: 'f', cashier: 'c', valet: 'va', detailer: 'd', foreman: 'fo' }; return (m[q[0]] || q[0]) + q[1]; }
     // where a helper stands now ({ x, z } or null), by their key in core ('mechanic:0')

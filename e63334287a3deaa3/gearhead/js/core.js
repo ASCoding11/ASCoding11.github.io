@@ -38,7 +38,7 @@
 
   var byId = function (list) { var o = {}; list.forEach(function (x) { o[x.id] = x; }); return o; };
   var CAR = byId(D.CARS), JOB = byId(D.JOBS), PAD = byId(D.PADS), STAFF = byId(D.STAFF), UPG = byId(D.UPGRADES);
-  var RACE = byId(D.RACES), CON = byId(D.CONTRACTS), FOUND = byId(D.FOUNDER);
+  var RACE = byId(D.RACES), CON = byId(D.CONTRACTS), FOUND = byId(D.FOUNDER), DIV = byId(D.DIVISIONS);
   var VERSION = 1;
   var MS1 = D.MILESTONES.map(function (m) { return m + 1; });
   var num = function (n, d) { return (typeof n === 'number' && isFinite(n) && n >= 0) ? n : (d || 0); };
@@ -51,7 +51,7 @@
       resto: null, cust: [], buyers: [], kits: 0, washT: 0, shipT: 30, kitT: 0, arriveT: 0, buyT: 10, uidN: 10, time: 0,
       stats: { serve: 0, restore: 0, sell: 0, race: 0, custom: 0, contracts: 0, collect: 0, prestige: 0, drove: 0, gifts: 0, lucky: 0, woke: 0 },
       races: {}, contracts: { offer: [], active: [], done: {} }, obj: 0, ach: {}, boosts: {}, redeemed: [], gifts: {},
-      lastSeen: 0, cycleN: 0
+      lastSeen: 0, cycleN: 0, fpAll: 0
     };
   }
 
@@ -68,6 +68,10 @@
     // a helper already on the books (an older save) counts as its hire pad bought
     D.PADS.forEach(function (p) { if (p.hire && S.staff[p.hire] >= (p.n || 1)) S.built[p.id] = 1; });
     if (o.fpUp) for (k in o.fpUp) if (FOUND[k]) S.fpUp[k] = Math.min(FOUND[k].max, Math.floor(num(o.fpUp[k])));
+    // every Founder Point ever earned (it sets the income bonus). A save from before this was kept: the points in
+    // hand plus what the Founder upgrades it owns cost.
+    var spentFp = 0; for (k in S.fpUp) spentFp += FOUND[k].base * S.fpUp[k] * (S.fpUp[k] + 1) / 2;
+    S.fpAll = Math.max(num(o.fpAll), S.fp + spentFp);
     var uids = {};
     function car(c) {
       if (!c || !CAR[c.id] || CAR[c.id].perk) return null;
@@ -109,6 +113,7 @@
     var now = opts.now || function () { return Date.now(); };
     core.now = now;
     var rnd = opts.random || Math.random;
+    var srcSum = {}, srcRate = {};   // income by source: this second's sum, and a slow average a second
     var win = [], winT = 0, winSum = 0, svcSum = 0, svc = 0;    // income per second over the last 20 s of business time
     var offAcc = null;                       // while running offline time: where its money went
     function emit(e) { core.ev.push(e); if (core.ev.length > 200) core.ev.shift(); }
@@ -123,8 +128,8 @@
     core.queueCap = function () { return 2 + (has('wait') ? 3 : 0) + (has('parking') ? 3 : 0) + (has('expand') ? 2 : 0) + (has('lounge') ? 3 : 0) + (has('coast') ? 4 : 0); };
     core.displays = function () { return (has('show') ? 2 : 0) + (has('lot') ? 4 : 0) + (has('glass') ? 4 : 0) + (has('hypershow') ? 4 : 0); };
     core.gallerySpots = function () { return (has('gallery') ? 6 : 0) + (has('tower') ? 6 : 0); };
-    core.workMult = function () { return (has('tools') ? 1.25 : 1) * (has('lift') ? 1.3 : 1) * upMult('gear'); };
-    core.staffMult = function () { return (has('hq') ? 1.25 : 1) * (core.perks.speed ? 1.5 : 1); };
+    core.workMult = function () { return (has('tools') ? 1.25 : 1) * (has('lift') ? 1.3 : 1) * upMult('gear') * (1 + 0.1 * fpl('hands')); };
+    core.staffMult = function () { return (has('hq') ? 1.25 : 1) * (core.perks.speed ? 1.5 : 1) * (1 + 0.1 * fpl('hands')); };
     core.arrivalRate = function () {   // customers a second
       var l = core.repLevel();
       return (1 / 5) * (has('sign') ? 1.4 : 1) * (has('parking') ? 1.3 : 1) * (has('coast') ? 1.5 : 1) * upMult('ads') * (1 + 0.12 * (l - 1));
@@ -133,10 +138,12 @@
     var clock = null;   // a virtual clock while running offline time
     function tnow() { return clock == null ? now() : clock; }
     core.payMult = function (vip) {
-      return Math.pow(1.25, core.repLevel() - 1) * upMult('pricing') * (1 + 0.15 * fpl('service')) * (vip ? 2.5 : 1) * core.perkMult() * core.boostMult(tnow());
+      return Math.pow(1.25, core.repLevel() - 1) * upMult('pricing') * (1 + 0.15 * fpl('service')) * (vip ? 2.5 : 1) * core.perkMult() * core.boostMult(tnow()) * core.legacyMult();
     };
+    // Founder Points ever earned: each adds D.LEGACY to all income, for good (spending them does not lower it)
+    core.legacyMult = function (extra) { return 1 + D.LEGACY * (S.fpAll + (extra || 0)); };
     core.perkMult = function () { return (core.perks.x2 ? 2 : 1) * (core.perks.mega ? 2 : 1); };
-    core.saleMult = function () { return (has('hq') ? 1.1 : 1) * core.perkMult() * core.boostMult(tnow()); };
+    core.saleMult = function () { return (has('hq') ? 1.1 : 1) * core.perkMult() * core.boostMult(tnow()) * core.legacyMult(); };
     core.repMult = function () { return 1 + 0.1 * fpl('repute'); };
     core.padCost = function (id) { return Math.round(PAD[id].cost * (1 - 0.05 * fpl('build'))); };
 
@@ -213,7 +220,8 @@
     function earn(amount, where, to) {   // to: 'hand' (the player's own work) or 'till' (staff and machines)
       amount = T.safe(amount); if (!amount) return 0;
       S.life += amount; S.cycle += amount; if (where !== 'contract' && where !== 'race' && where !== 'gift') winSum += amount;
-      if (where === 'service' || where === 'wash') svcSum += amount;
+      if (where === 'service' || where === 'wash' || where === 'tip') svcSum += amount;
+      srcSum[where] = (srcSum[where] || 0) + amount;
       if (offAcc) { offAcc.total += amount; offAcc.by[where] = (offAcc.by[where] || 0) + amount; S.cash += amount; return amount; }
       if (to === 'till' && !core.perks.auto) S.till += amount; else S.cash += amount;
       emit({ t: 'pay', amt: amount, where: where, to: to === 'till' && !core.perks.auto ? 'till' : 'hand' });
@@ -261,8 +269,9 @@
       var j = JOB[c.job], tip = 0;
       if (byMe) { core.combo.n = core.combo.t >= 0 && S.time - core.combo.t <= D.COMBO.gap ? Math.min(D.COMBO.max, core.combo.n + 1) : 0; core.combo.t = S.time; core.combo.best = Math.max(core.combo.best, core.combo.n); }
       var pay = j.pay * core.payMult(c.vip) * (byMe ? core.comboMult() : 1);
-      if (c.lucky) { pay *= D.LUCKY.mult; tip = Math.max(50, core.expectRate() * D.LUCKY.tip); S.stats.lucky = (S.stats.lucky || 0) + 1; }
-      earn(pay + tip, 'service', byMe ? 'hand' : 'till');
+      if (c.lucky) { pay *= D.LUCKY.mult; tip = Math.max(50, core.liveRate() * D.LUCKY.tip); S.stats.lucky = (S.stats.lucky || 0) + 1; }
+      earn(pay, 'service', byMe ? 'hand' : 'till');
+      if (tip) earn(tip, 'tip', byMe ? 'hand' : 'till');   // its own source, so the Business panel's garage share is job pay only
       detailCar(c, pay);
       addRep(j.rep * (c.vip ? 2 : 1) * (c.lucky ? 3 : 1));
       S.stats.serve++; bump('serve', 1, c);
@@ -385,7 +394,7 @@
         giftT -= dt;
         if (giftT <= 0) {
           giftT = D.GIFT.min + rnd() * (D.GIFT.max - D.GIFT.min);
-          core.gift = { spot: Math.floor(rnd() * D.GIFT.spots), amt: Math.round(Math.max(D.GIFT.least, core.expectRate() * D.GIFT.secs)), t: 0 };
+          core.gift = { spot: Math.floor(rnd() * D.GIFT.spots), amt: Math.round(Math.max(D.GIFT.least, core.liveRate() * D.GIFT.secs)), t: 0 };
           emit({ t: 'gift', spot: core.gift.spot });
         }
       }
@@ -406,6 +415,7 @@
       }
       var g = core.galleryIncome();
       if (g > 0) earn(g * dt, 'gallery', 'till');
+      for (var di = 0; di < D.DIVISIONS.length; di++) { var dv = D.DIVISIONS[di]; if (S.built[dv.id]) earn(core.divisionRate(dv.id) * dt, 'div_' + dv.id, 'till'); }
       if (has('parts')) {
         var cap = 20;
         if (S.staff.factory > 0 && S.kits < cap) {
@@ -421,11 +431,29 @@
         }
       }
     }
-    core.kitPrice = function () { return 40000 * core.saleMult(); };
+    core.kitPrice = function () { return D.KIT_PRICE * core.saleMult(); };
+    // divisions: a built one pays its pad's list price every `pay` seconds (see D.DIVISIONS)
+    core.divisionBase = function (id) { return DIV[id] ? PAD[id].cost / DIV[id].pay : 0; };
+    core.divisionRate = function (id) { return S.built[id] && DIV[id] ? core.divisionBase(id) * upMult('brand') * core.saleMult() : 0; };
+    core.divisionIncome = function () { var s = 0; D.DIVISIONS.forEach(function (d) { s += core.divisionRate(d.id); }); return s; };
+    /* Where the money comes from, for the Business panel: each department's income a second (a 30 second average,
+       so a car sale does not make the list jump) and its share. Departments: the garage (jobs, polish and the wash
+       tunnel), the dealership, the gallery, the parts works, then one line for each division. */
+    core.incomeBy = function () {
+      var out = [], tot = 0;
+      function add(id, name, keys, ok) { if (!ok) return; var r = 0; keys.forEach(function (k) { r += srcRate[k] || 0; }); out.push({ id: id, name: name, rate: r }); tot += r; }
+      add('garage', 'Garage', ['service', 'detail', 'wash'], true);
+      add('dealer', 'Dealership', ['sales'], has('show'));
+      add('gallery', 'Collector gallery', ['gallery'], has('gallery'));
+      add('parts', 'Parts works', ['parts'], has('parts'));
+      D.DIVISIONS.forEach(function (d) { add(d.id, d.name, ['div_' + d.id], has(d.id)); });
+      out.forEach(function (o) { o.share = tot > 0 ? o.rate / tot : 0; });
+      return out;
+    };
     core.galleryIncome = function () {   // visitors a second pay this much
       if (!has('gallery')) return 0;
       var cap = core.gallerySpots(), s = 0, n = 0;
-      core.allCars().forEach(function (c) { if (c.gal && n < cap) { n++; s += CAR[c.id].price * 0.0005; } });
+      core.allCars().forEach(function (c) { if (c.gal && n < cap) { n++; s += CAR[c.id].price * D.GALLERY_RATE; } });
       return s * core.saleMult();
     };
 
@@ -693,6 +721,9 @@
     core.contractReward = function (id) { var c = CON[id]; return Math.round(Math.max(0.3, Math.min(svc, core.expectRate())) * 60 * c.mins * 0.3 + 2 * c.rep); };
     core.serviceRate = function () { return svc; };
     core.expectRate = function () { return Math.max(core.rate, 0.5 + S.life / 3000); };
+    // what the business makes a second right now (gift boxes and lucky tips are sized by this, so they stay a treat
+    // and never out-earn the business itself)
+    core.liveRate = function () { return Math.max(core.rate, core.divisionIncome(), 0.5); };
     function refreshOffers() {
       var l = core.repLevel(), act = S.contracts.active.map(function (a) { return a.id; });
       var pool = D.CONTRACTS.filter(function (c) { return c.lvl <= l && (!c.need || has(c.need)) && act.indexOf(c.id) < 0 && S.contracts.offer.indexOf(c.id) < 0; });
@@ -779,7 +810,7 @@
       stepSlack(dt); stepService(dt); stepCrew(dt); stepMachines(dt); stepResto(dt); stepSales(dt); stepRush(dt);
       goalT += dt; if (goalT >= 0.5) { goalT = 0; stepContracts(); stepGoals(); }
       winT += dt;
-      if (winT >= 1) { win.push(winSum / winT); winSum = 0; winT = 0; if (win.length > 30) win.shift(); var s = 0; win.forEach(function (x) { s += x; }); core.rate = s / win.length; svc = svc * 0.97 + svcSum * 0.03; svcSum = 0; }
+      if (winT >= 1) { win.push(winSum / winT); winSum = 0; winT = 0; if (win.length > 30) win.shift(); var s = 0; win.forEach(function (x) { s += x; }); core.rate = s / win.length; svc = svc * 0.97 + svcSum * 0.03; svcSum = 0; for (var sk in srcRate) if (!(sk in srcSum)) srcSum[sk] = 0; for (sk in srcSum) { srcRate[sk] = srcRate[sk] == null ? srcSum[sk] * 0.2 : srcRate[sk] * 0.965 + srcSum[sk] * 0.035; } srcSum = {}; }
       for (var k in S.boosts) if (S.boosts[k].until <= tnow()) { delete S.boosts[k]; if (!offAcc) emit({ t: 'boostEnd', id: k }); }
     };
 
@@ -816,20 +847,32 @@
     };
 
     // ---------- prestige: found a new company for Founder Points
-    core.prestigeGain = function () { return T.prestige(S.cycle, 1e6); };
+    // Founder Points for this company: 10 at $1M earned, 100 at $1B, 1,000 at $1T (ten times the points takes a
+    // thousand times the earnings, so each company has to grow further than the last)
+    core.prestigeGain = function () { return Math.floor(10 * Math.pow(Math.max(0, S.cycle) / 1e6, D.FOUND_POW) + 1e-9); };
     core.prestige = function () {
-      var g = core.prestigeGain(); if (g < 10) return { ok: false, why: 'Earn $1M in this company first' };
-      var keep = { cars: S.cars.map(function (c) { c.gal = false; return c; }), seen: S.seen, ach: S.ach, races: S.races, fp: S.fp + g, fpUp: S.fpUp, stats: S.stats, life: S.life, redeemed: S.redeemed, boosts: S.boosts, gifts: S.gifts, set: S.set, uidN: S.uidN, obj: S.obj, cycleN: S.cycleN + 1, contracts: { offer: [], active: [], done: S.contracts.done } };
+      var g = core.prestigeGain(); if (g < D.FOUND_MIN) return { ok: false, why: 'Earn $1M in this company first' };
+      var keep = { cars: S.cars.map(function (c) { c.gal = false; return c; }), seen: S.seen, ach: S.ach, races: S.races, fp: S.fp + g, fpAll: S.fpAll + g, fpUp: S.fpUp, stats: S.stats, life: S.life, redeemed: S.redeemed, boosts: S.boosts, gifts: S.gifts, set: S.set, uidN: S.uidN, obj: S.obj, cycleN: S.cycleN + 1, contracts: { offer: [], active: [], done: S.contracts.done } };
       var n = fresh();
       for (var k in n) S[k] = n[k];
       for (k in keep) S[k] = keep[k];
       S.cash = 500 * fpl('capital');
       if (fpl('garage')) { S.built.tools = 1; S.built.bay2 = 1; }
-      S.stats.prestige++;
+      if (fpl('crew')) startCrew();
+      S.stats.prestige++; srcRate = {}; srcSum = {}; win = []; core.rate = 0; svc = 0; svcSum = 0;
+      core.gift = null; giftT = D.GIFT.min; luckyDue = false; core.combo.n = 0; slack = {}; burst = {}; slackNext = {}; run = null;   // nothing of the old company's lot carries over
       S.lastSeen = now();
       spawnCustomer('bay').bay = 0;
       emit({ t: 'prestige', fp: g });
       return { ok: true, fp: g };
+    };
+    // Loyal crew: the first mechanic and the cashier are on the books from the first minute (their pads count as built)
+    function startCrew() { S.staff.mechanic = Math.max(1, S.staff.mechanic); S.staff.cashier = Math.max(1, S.staff.cashier); S.built.mech1 = 1; S.built.cashier = 1; }
+    /* What founding now would do, for the Founder tab and the HUD prompt: the points, the income bonus before and
+       after, and whether it is worth it yet (the bonus would grow by half or more, or everything is built). */
+    core.foundInfo = function () {
+      var g = core.prestigeGain(), a = core.legacyMult(), b = core.legacyMult(g), left = D.PADS.some(function (p) { return !S.built[p.id]; });
+      return { fp: g, ok: g >= D.FOUND_MIN, now: a, after: b, gain: b / a, worth: g >= D.FOUND_MIN && (b / a >= 1.5 || !left), great: g >= D.FOUND_MIN && b / a >= 2.5, need: Math.max(0, 1e6 - S.cycle) };
     };
     core.founderCost = function (id) { return FOUND[id].base * ((S.fpUp[id] || 0) + 1); };
     core.founderBuy = function (id) {
@@ -837,6 +880,7 @@
       var c = core.founderCost(id); if (S.fp < c) return { ok: false, why: 'Not enough Founder Points' };
       S.fp -= c; S.fpUp[id] = (S.fpUp[id] || 0) + 1;
       if (id === 'garage' && !S.built.tools) { S.built.tools = 1; S.built.bay2 = 1; }
+      if (id === 'crew') startCrew();
       return { ok: true };
     };
 

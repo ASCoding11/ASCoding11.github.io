@@ -245,6 +245,31 @@
     'Hire a third mechanic': 'Contrata un tercer mecánico', 'Train a helper (Staff panel)': 'Entrena a un ayudante (panel de Personal)', 'Build the break room': 'Construye la sala de descanso',
     'Full crew': 'Equipo completo', 'Hire a cashier, a valet, a detailer and a foreman': 'Contrata un cajero, un valet, un detallador y un capataz',
     'Rise and shine': 'Arriba, dormilones', 'Wake 10 slacking helpers': 'Despierta a 10 ayudantes holgazanes',
-    '2x for 1 h': 'x2 por 1 h', 'Free cash': 'Dinero gratis', 'AD': 'PUBLI', 'BREAK ROOM': 'DESCANSO'
+    '2x for 1 h': 'x2 por 1 h', 'Free cash': 'Dinero gratis', 'AD': 'PUBLI', 'BREAK ROOM': 'DESCANSO',
+    // divisions, Motor Valley and the Founder bonus
+    'New company ready': 'Empresa nueva lista', 'Found it for x{n} income': 'Fúndala y gana x{n} de ingresos', 'Found: x{n} income': 'Fundar: ingresos x{n}',
+    'Where the money comes from': 'De dónde viene el dinero', 'Founder bonus x{n}': 'Bono de fundador x{n}', 'Biggest earner': 'La que más gana', 'small change': 'calderilla',
+    '{n} older departments': '{n} departamentos antiguos', 'Garage': 'Taller', 'Dealership': 'Concesionaria',
+    'Ridge Circuit tickets': 'Entradas del Ridge Circuit', 'Licensing': 'Licencias', 'Tower tours': 'Visitas a la torre', 'Estate events': 'Eventos en la finca', 'Yacht charters': 'Alquiler del yate',
+    'Valley toll road': 'Peaje del valle', 'Design studio': 'Estudio de diseño', 'Engine plant': 'Planta de motores', 'Wind tunnel': 'Túnel de viento', 'Motor museum': 'Museo del motor', 'Grand arena': 'Gran arena', 'Gigaplant': 'Gigaplanta',
+    'Open Motor Valley': 'Abre Motor Valley', 'A new district south of the main road. Its toll road pays from day one.': 'Un distrito nuevo al sur de la carretera principal. Su peaje paga desde el primer día.',
+    'Sells car designs to other makers.': 'Vende diseños de autos a otras marcas.', 'Builds engines for half the country.': 'Fabrica motores para medio país.', 'Race teams rent it by the minute.': 'Los equipos de carreras lo alquilan por minutos.',
+    'A museum with your name over the door.': 'Un museo con tu nombre sobre la puerta.', 'Motor shows every night of the year.': 'Salones del motor todas las noches del año.', 'A car factory the size of a town.': 'Una fábrica de autos del tamaño de un pueblo.',
+    'A marina and a yacht. Charter guests pay by the hour.': 'Una marina y un yate. Los invitados pagan por horas.',
+    'Brand licensing': 'Licencias de marca', 'Division income': 'Ingresos de las divisiones',
+    'Loyal crew': 'Equipo fiel', 'Start each new company with a mechanic and a cashier already hired': 'Empieza cada empresa nueva con un mecánico y un cajero ya contratados',
+    'Fast hands': 'Manos rápidas', '+10% work speed for you and every helper per level': '+10% de velocidad de trabajo para ti y cada ayudante por nivel',
+    'All income x{n}': 'Todos los ingresos x{n}', 'Earn $1M in this company to found a new one. {m} to go.': 'Gana $1M en esta empresa para fundar una nueva. Faltan {m}.',
+    'A big jump. Your next company will fly through everything you have built so far.': 'Un gran salto. Tu próxima empresa pasará volando por todo lo que has construido hasta ahora.',
+    'Worth it now: the next company will catch up fast and go further.': 'Ya vale la pena: la próxima empresa se pondrá al día rápido y llegará más lejos.',
+    'You can, but the bonus is still small. Earn more first for a bigger jump.': 'Puedes, pero el bono aún es pequeño. Gana más primero para un salto mayor.',
+    'Found (+{n} FP)': 'Fundar (+{n} PF)',
+    'Every Founder Point you ever earn adds {p}% to all income, for good. Spending points on upgrades does not lower it.': 'Cada punto de fundador que ganes suma {p}% a todos los ingresos, para siempre. Gastar puntos en mejoras no lo reduce.',
+    'This company has earned {m}: 10 points at $1M, 100 at $10B, 1,000 at $100T.': 'Esta empresa ha ganado {m}: 10 puntos con $1M, 100 con $10B, 1.000 con $100T.',
+    'You get {n} Founder Points and all income goes from x{a} to x{b}. You keep your car collection, Founder upgrades, achievements and race records. Cash, buildings, staff, upgrades, stock and reputation start again.': 'Recibes {n} puntos de fundador y todos los ingresos pasan de x{a} a x{b}. Conservas tu colección de autos, las mejoras de fundador, los logros y los récords de carrera. El dinero, los edificios, el personal, las mejoras, el inventario y la reputación empiezan de nuevo.',
+    'Company {n}': 'Empresa {n}', 'New company founded': 'Empresa nueva fundada', 'Everything you build now earns x{n}. The early stages will go by fast.': 'Todo lo que construyas ahora gana x{n}. Las primeras etapas pasarán rápido.', 'Open the doors': 'Abrir las puertas',
+    'Fix your first car (hold USE at the bay)': 'Arregla tu primer auto (mantén USAR en el puesto)', 'Drive your old Kettle (tap USE next to it)': 'Maneja tu viejo Kettle (toca USAR al lado)',
+    'Hold USE at the restoration bay to work on it, or hire restorers in Business. Each stage buys its parts when it starts.': 'Mantén USAR en el taller de restauración para trabajar en él, o contrata restauradores en Negocio. Cada etapa compra sus piezas al empezar.',
+    'Off: tap USE on a pad to buy. Big buildings always ask first.': 'No: toca USAR sobre una placa para comprar. Los edificios grandes siempre preguntan antes.'
   });
 })();
