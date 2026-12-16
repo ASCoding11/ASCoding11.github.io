@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-15', version: '2.102', title: 'Rimshot: six superheroes and three new courts', kind: 'feature',
+     cover: 'Superheroes hit the court', tags: ['Rimshot'], items: [
+      'Six new superheroes join the nine ballers, each with a power you fire off with a full Heat meter.',
+      'Voltrex speeds up, Skyburst gets rocket hops, Lodestar pulls the ball in, Glacier freezes you in place, Cinder throws a fireball no one can block and Bulwark puts up a force field.',
+      'Three new courts: a Blacktop under street lamps, a Skyline rooftop at night and the neon Hero HQ.',
+      'Sharper look all round, with glowing courts, capes, masks and power effects, and a bigger character select.',
+      'Heroes work against the bot, with a friend on one keyboard and online.']},
     {date: '2026-12-15', version: '2.101', title: 'Bed Battles: new pixel-art blocks and gear, every click counts', kind: 'feature',
      cover: 'Fresh pixel-art look', tags: ['Bed Battles'], items: [
       'Every block is redrawn as crisp pixel art: grass, soil, stone, bricks, planks, basalt, blossom and team felt with clean edges.',
