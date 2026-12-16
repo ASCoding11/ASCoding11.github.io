@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: cleaner stone, pixel bow and pillow": "Bed Battles: piedra más limpia, arco y almohada en pixel art",
+    "Bed Battles": "Bed Battles",
+    "Stone and basalt are redrawn by hand, felt edges are softer and bark is easier to see.": "La piedra y el basalto están redibujados a mano, los bordes del fieltro son más suaves y la corteza se ve mejor.",
+    "The bow and feather pillow are pixel art in your hand too, and drawing the bow pulls the string back with the arrow on it.": "El arco y la almohada de plumas también son pixel art en tu mano, y al tensar el arco la cuerda se tira hacia atrás con la flecha puesta.",
+    "On a phone held upright you can now see what you're holding.": "Con el móvil en vertical ahora ves lo que tienes en la mano.",
     "Boostball: Doomfire turns green": "Boostball: Doomfire se vuelve verde",
     "Boostball": "Boostball",
     "The Captains' Doomfire goal explosion is now emerald green, and an iron-masked sorcerer king rises in the smoke with energy crackling between his hands.": "La explosión de gol Doomfire de los Capitanes ahora es verde esmeralda, y un rey hechicero con máscara de hierro se alza entre el humo con energía chisporroteando entre sus manos.",

@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.102.2', title: 'Bed Battles: cleaner stone, pixel bow and pillow', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Stone and basalt are redrawn by hand, felt edges are softer and bark is easier to see.',
+      'The bow and feather pillow are pixel art in your hand too, and drawing the bow pulls the string back with the arrow on it.',
+      'On a phone held upright you can now see what you\'re holding.']},
     {date: '2026-12-16', version: '2.102.1', title: 'Boostball: Doomfire turns green', kind: 'fix',
      tags: ['Boostball'], items: [
       'The Captains\' Doomfire goal explosion is now emerald green, and an iron-masked sorcerer king rises in the smoke with energy crackling between his hands.']},
