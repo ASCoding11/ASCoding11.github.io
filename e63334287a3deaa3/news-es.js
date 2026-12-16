@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: no Elo lost when you join a losing match": "Boostball: no pierdes Elo si entras a un partido que ya iba perdido",
+    "Boostball": "Boostball",
+    "Dropped into a match with your team already behind? Lose it and your Elo stays put.": "¿Entraste a un partido con tu equipo ya abajo? Si lo pierdes, tu Elo queda igual.",
+    "Turn it around and win, and you still gain Elo as usual.": "Si lo das vuelta y ganas, sumas Elo como siempre.",
     "New Games pages for 40 of our games": "Nuevas páginas de Juegos para 40 de nuestros juegos",
     "ascoding11.com/play lists 40 games, each with how to play, controls and tips.": "ascoding11.com/play muestra 40 juegos, cada uno con cómo jugar, controles y consejos.",
     "Share a game's page with a friend and they can start playing from there.": "Comparte la página de un juego con un amigo y podrá empezar a jugar desde ahí.",

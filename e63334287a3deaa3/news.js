@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.105.1', title: 'Boostball: no Elo lost when you join a losing match', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Dropped into a match with your team already behind? Lose it and your Elo stays put.',
+      'Turn it around and win, and you still gain Elo as usual.']},
     {date: '2026-12-16', version: '2.105', title: 'New Games pages for 40 of our games', kind: 'feature',
      items: [
       'ascoding11.com/play lists 40 games, each with how to play, controls and tips.',
