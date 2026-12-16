@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: bumps land every time": "Boostball: los choques siempre cuentan",
+    "Boostball": "Boostball",
+    "Cars now bump exactly where they touch: nose, tail and corners, with no more bumps from a car that only passed close by.": "Los coches chocan justo donde se tocan: morro, cola y esquinas, y ya no hay choques con un coche que solo pasó cerca.",
+    "Online, a car you ram is always shoved, even on slow Wi-Fi.": "En línea, el coche que embistes siempre sale empujado, incluso con Wi-Fi lento.",
     "Leaf Sweep: Millbrook points you to the net holding the last leaves": "Leaf Sweep: Millbrook te indica la red que guarda las últimas hojas",
     "Leaf Sweep": "Leaf Sweep",
     "When a garden's last leaves have floated into a net, the garden panel now names that net and says to empty it, instead of saying they are in your sack.": "Cuando las últimas hojas de un jardín han flotado hasta una red, el panel del jardín ahora nombra esa red y te pide vaciarla, en vez de decir que están en tu saco.",

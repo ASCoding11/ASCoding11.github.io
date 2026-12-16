@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.105.3', title: 'Boostball: bumps land every time', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Cars now bump exactly where they touch: nose, tail and corners, with no more bumps from a car that only passed close by.',
+      'Online, a car you ram is always shoved, even on slow Wi-Fi.']},
     {date: '2026-12-16', version: '2.105.2', title: 'Leaf Sweep: Millbrook points you to the net holding the last leaves', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'When a garden\'s last leaves have floated into a net, the garden panel now names that net and says to empty it, instead of saying they are in your sack.']},
