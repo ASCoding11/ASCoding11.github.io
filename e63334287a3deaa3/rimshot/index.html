@@ -3931,7 +3931,7 @@ function netInit() {
   // the game relay (loaded only when someone goes online); if it can't load, the rooms stay on Firebase
   var relay = window.NetRelay && window.RELAY_ROOMS ? Promise.resolve() : (window.Colyseus ? Promise.resolve() : loadScript('../colyseus.js'))
     .then(function () { return window.NetRelay ? 0 : loadScript('../netrelay.js'); })
-    .then(function () { return window.RELAY_ROOMS ? 0 : loadScript('../netrelay-config.js'); }).catch(function () {});
+    .then(function () { return window.RELAY_ROOMS ? 0 : loadScript('../netrelay-config.js?v=20261216'); })   // tagged: browsers keep scripts 4 h, and an old copy has no rs.catch(function () {});
   return Promise.all([load, relay]).then(function () {
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     var a = firebase.auth();
