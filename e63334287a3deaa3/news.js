@@ -588,7 +588,7 @@
       'Online wins and knockouts go on the Leaderboards.']},
     {date: '2026-12-10', version: '2.53', title: 'New game: Sketchy', kind: 'game',
      games: ['Sketchy'], img: 'm/thumbs/sketchy.jpg', tags: ['Sketchy', 'Drawing', 'Online'], items: [
-      'Sketchy is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.',
+      'Scribble Live is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.',
       'Guess fast for more points. You\'re told when you\'re close, and letters show up as hints as time runs out.',
       '1,000 words in 16 topics. Play them all, or make a private room and pick only the topics you want, or add your own words.',
       'Press Play! to join a public room, or create a private room and send friends the invite link.',

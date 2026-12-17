@@ -532,7 +532,7 @@
     "Sketchy": "Sketchy",
     "Drawing": "Dibujo",
     "Online": "En línea",
-    "Sketchy is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.": "Sketchy es un juego de fiesta de dibujar y adivinar para 2 a 12 jugadores: túrnense para dibujar una palabra mientras los demás adivinan en el chat.",
+    "Scribble Live is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.": "Scribble Live es un juego de fiesta de dibujar y adivinar para 2 a 12 jugadores: túrnense para dibujar una palabra mientras los demás adivinan en el chat.",
     "Guess fast for more points. You're told when you're close, and letters show up as hints as time runs out.": "Adivina rápido para ganar más puntos. Te avisa cuando estás cerca, y aparecen letras como pistas a medida que se acaba el tiempo.",
     "1,000 words in 16 topics. Play them all, or make a private room and pick only the topics you want, or add your own words.": "1.000 palabras en 16 temas. Juega con todos, o crea una sala privada y elige solo los temas que quieras, o añade tus propias palabras.",
     "Press Play! to join a public room, or create a private room and send friends the invite link.": "Pulsa ¡Jugar! para entrar en una sala pública, o crea una sala privada y envía el enlace de invitación a tus amigos.",

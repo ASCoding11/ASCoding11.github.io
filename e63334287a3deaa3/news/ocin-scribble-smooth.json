@@ -1,0 +1,23 @@
+{
+  "kind": "feature",
+  "title": "Scribble Live: smooth drawing, start to finish",
+  "cover": "Smoother drawing",
+  "tags": ["Scribble Live", "Drawing", "Online"],
+  "items": [
+    "Your pen keeps up with your finger all turn: big, detailed pictures no longer slow down as they fill the page.",
+    "Drawing now does about four times less work, so older phones and school laptops stay smooth too.",
+    "Everyone watching still sees exactly the same picture, pixel for pixel.",
+    "Play a round with 2 to 12 friends at ascoding11.com/sketchy."
+  ],
+  "es": {
+    "Scribble Live: smooth drawing, start to finish": "Scribble Live: dibujo fluido de principio a fin",
+    "Smoother drawing": "Dibujo más fluido",
+    "Scribble Live": "Scribble Live",
+    "Drawing": "Dibujo",
+    "Online": "En línea",
+    "Your pen keeps up with your finger all turn: big, detailed pictures no longer slow down as they fill the page.": "Tu lápiz sigue a tu dedo todo el turno: los dibujos grandes y detallados ya no se vuelven lentos al llenar la página.",
+    "Drawing now does about four times less work, so older phones and school laptops stay smooth too.": "Dibujar ahora hace unas cuatro veces menos trabajo, así que los teléfonos viejos y las laptops de la escuela también van fluidos.",
+    "Everyone watching still sees exactly the same picture, pixel for pixel.": "Todos los que miran siguen viendo exactamente el mismo dibujo, píxel por píxel.",
+    "Play a round with 2 to 12 friends at ascoding11.com/sketchy.": "Juega una ronda con 2 a 12 amigos en ascoding11.com/sketchy."
+  }
+}
