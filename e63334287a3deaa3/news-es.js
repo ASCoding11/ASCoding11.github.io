@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: rocks and trees block you where you see them": "Battle Royale: las rocas y los árboles te frenan donde los ves",
+    "Battle Royale": "Battle Royale",
+    "Rocks and boulders now stop you at their real edge, not at an invisible box around them. No more getting stuck under an overhang or sinking into a rock's side.": "Las rocas y las peñas ahora te frenan en su borde real, no en una caja invisible a su alrededor. Ya no te quedas atascado bajo un saliente ni te hundes en el costado de una roca.",
+    "Rocks you can see a way up are now climbable: jump from ledge to ledge to get on top.": "Las rocas que parecen escalables ahora lo son: salta de saliente en saliente para llegar arriba.",
+    "Shots stop where they hit the rock, not at its invisible corners.": "Los disparos se detienen donde dan en la roca, no en sus esquinas invisibles.",
+    "Tree trunks block you at the bark, not a hand's width before it.": "Los troncos de los árboles te frenan en la corteza, no un palmo antes.",
     "Swipe between game types and see both at once": "Desliza entre tipos de juego y ve los dos a la vez",
     "Swiping between game types now slides the next type's games in right beside the ones you're on, so you can see both while you swipe.": "Al deslizar entre tipos de juego, los juegos del siguiente tipo entran justo al lado de los que estás viendo, así ves los dos mientras deslizas.",
     "The app is now called ASCoding": "La app ahora se llama ASCoding",

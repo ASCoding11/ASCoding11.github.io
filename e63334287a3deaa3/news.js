@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.113.1', title: 'Battle Royale: rocks and trees block you where you see them', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Rocks and boulders now stop you at their real edge, not at an invisible box around them. No more getting stuck under an overhang or sinking into a rock\'s side.',
+      'Rocks you can see a way up are now climbable: jump from ledge to ledge to get on top.',
+      'Shots stop where they hit the rock, not at its invisible corners.',
+      'Tree trunks block you at the bark, not a hand\'s width before it.']},
     {date: '2026-12-17', version: '2.113', title: 'Swipe between game types and see both at once', kind: 'feature',
      items: [
       'Swiping between game types now slides the next type\'s games in right beside the ones you\'re on, so you can see both while you swipe.']},
