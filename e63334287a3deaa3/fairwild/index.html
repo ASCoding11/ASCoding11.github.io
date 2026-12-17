@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Barlow:wght@500;600;700&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="fairwild" data-board-in="#title .tw" defer></script>
+<script src="/namefilter.js"></script> <!-- masks rude words in player names for online matches -->
 <style>
 /* Golf Tour. A full-screen WebGL view (#view) with the HUD around the edges: the hole card top left, wind and the
    hole map top right, the club, swing meter and spin bottom. Screens (title, new round, pause, scorecard, end of
@@ -136,6 +137,49 @@ table.sc td:first-child,table.sc th:first-child{text-align:left}
 .help{font-size:14px;line-height:1.5;color:#dfe6d9;padding-left:18px;margin:8px 0}
 .help li{margin:4px 0}
 kbd{font-family:var(--f-b);font-weight:700;font-size:12px;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.12);border:1px solid var(--line)}
+/* upgrades, online matches */
+#xpInfo{margin-top:10px;min-height:20px}
+.xpchip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(12,30,22,.7);border:1px solid rgba(232,184,74,.45);color:var(--gold);font-weight:800;font-size:14px}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.up{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);margin:8px 0}
+.up b{font-size:16px}
+.up .tier{color:var(--gold);font-size:13px;font-weight:700;margin-left:6px}
+.up .fx{font-size:13px;color:var(--good);font-weight:700}
+.up p{grid-column:1/-1;margin:2px 0 0;font-size:13px;color:#cfd8cc;line-height:1.35}
+.pips{display:flex;gap:3px;margin-top:5px}
+.pips i{flex:0 0 auto;width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.pips i.on{background:var(--gold)}
+.up .btn{min-height:40px;padding:8px 14px;font-size:14px;grid-row:1/3;grid-column:2;white-space:nowrap}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn[disabled]:hover{background:rgba(255,255,255,.08)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.pack{padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.05);text-align:center;font-weight:800;font-size:17px}
+.pack .btn{width:100%;margin-top:8px;min-height:38px;font-size:13px;padding:6px 8px}
+.inp{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--paper);font:inherit;font-weight:700;font-size:16px}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}
+.inrow>div{flex:1 1 150px}
+#netMsg{min-height:18px;font-size:13px;color:var(--ink-2)}
+#netMsg.err{color:var(--bad)}
+.plist{display:grid;gap:6px;margin:6px 0 10px}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);font-size:14px}
+.pl i{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+.pl b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl span{color:var(--ink-2);font-size:13px;font-weight:600;text-align:right}
+.invite{display:flex;gap:8px;align-items:center;margin:6px 0}
+.invite code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:9px 10px;border-radius:10px;background:rgba(0,0,0,.25);font-size:13px}
+.invite .btn{min-height:38px;padding:6px 14px;font-size:14px}
+#lb{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(118px + env(safe-area-inset-top));padding:6px 10px 7px;font-size:13px;font-weight:600;min-width:170px;max-width:min(260px,56vw)}
+#lb .lt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+#lb .lr{display:flex;align-items:center;gap:6px;line-height:1.5}
+#lb .lr i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+#lb .lr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#lb .lr em{font-style:normal;font-weight:800}
+#lb .lr small{color:var(--ink-2);font-size:12px;min-width:34px;text-align:right}
+#lb .lr.me b{color:var(--gold)}
+#lb .more{font-size:12px;color:var(--ink-2)}
+table.sc.stand td:nth-child(2){text-align:left}
+@media (max-width:760px){#lb{top:calc(100px + env(safe-area-inset-top));padding:5px 9px 6px;font-size:12px;min-width:0}.packs{grid-template-columns:1fr 1fr 1fr}.pack{font-size:15px}}
+@media (max-height:500px) and (orientation:landscape){#lb{top:calc(70px + env(safe-area-inset-top));font-size:12px;padding:4px 8px 5px}#lb .lt{display:none}}
 #loading{position:fixed;inset:0;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:28px;background:var(--bg)}
 /* touch and small screens */
 body.touch #hint{display:none}
@@ -201,6 +245,7 @@ body.touch #hint{display:none}
     <div class="h2"><span id="hStroke">Shot 1</span><span id="hTotal" class="tp">E</span><span id="hPin">To pin 352 m</span></div>
     <div class="h3"><span id="hLie">Tee</span><span id="hElev"></span></div>
   </div>
+  <div id="lb" class="plate" hidden></div>
   <div id="shotinfo" class="plate"></div>
   <div id="tr">
     <div id="tools">
@@ -238,10 +283,61 @@ body.touch #hint{display:none}
     <div class="row">
       <button class="btn pri" id="tResume" hidden>Resume round</button>
       <button class="btn pri" id="tNew">New round</button>
+      <button class="btn" id="tOnline">Play online</button>
+      <button class="btn" id="tShop">Upgrades</button>
       <button class="btn" id="tHelp">How to play</button>
       <button class="btn" id="tSet">Settings</button>
     </div>
     <div id="resumeInfo"></div>
+    <div id="xpInfo"></div>
+  </div>
+</div>
+
+<div id="shop" class="screen" hidden>
+  <div class="card">
+    <div class="cardhead"><h2>Upgrades</h2><span class="xpchip" id="shopXp">0 XP</span></div>
+    <p class="sub">Every hole you finish earns XP, with more for birdies, eagles, longer rounds, harder difficulty and online matches. Spend it here. Each upgrade you own makes every other one cost more, so maxing everything takes a long career: pick what your game needs.</p>
+    <div class="lbl">Your game</div>
+    <div id="upStats"></div>
+    <div class="lbl">Your clubs</div>
+    <div id="upClubs"></div>
+    <div class="lbl">Get more XP</div>
+    <div class="packs" id="upPacks"></div>
+    <p class="sub" id="packNote">Buying XP isn't switched on yet. For now, every point comes from playing.</p>
+    <div class="row"><button class="btn pri" id="shopDone">Done</button></div>
+  </div>
+</div>
+
+<div id="online" class="screen" hidden>
+  <div class="card">
+    <h2 id="onT">Play online</h2>
+    <div id="onJoin">
+      <p class="sub">Everyone in a room plays the same holes, with the same wind and pins, at their own pace. The leaderboard updates as you go.</p>
+      <div class="inrow">
+        <div><div class="lbl">Your name</div><input class="inp" id="name" maxlength="14" autocomplete="off" spellcheck="false"></div>
+        <div><div class="lbl">Room code</div><input class="inp" id="room" maxlength="17" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <p id="netMsg"></p>
+      <div class="row"><button class="btn" id="onBack">Back</button><button class="btn pri" id="onGo">Join room</button></div>
+    </div>
+    <div id="onLobby" hidden>
+      <div class="lbl">Invite friends</div>
+      <div class="invite"><code id="inviteLink"></code><button class="btn" id="copyInvite">Copy</button></div>
+      <div class="lbl">In this room</div>
+      <div class="plist" id="plist"></div>
+      <div id="hostSet">
+        <div class="lbl">Course</div>
+        <div class="seg" id="mCourse"></div>
+        <div class="lbl">Holes</div>
+        <div class="seg" id="mHoles"></div>
+        <div class="lbl">Difficulty</div>
+        <div class="seg" id="mDiff"></div>
+        <div class="lbl">Stats</div>
+        <div class="seg" id="mStats"></div>
+      </div>
+      <p class="sub" id="mInfo"></p>
+      <div class="row"><button class="btn" id="onLeave">Leave room</button><button class="btn pri" id="onStart">Start match</button></div>
+    </div>
   </div>
 </div>
 
@@ -297,6 +393,8 @@ body.touch #hint{display:none}
       <li><b>Wind</b> moves the ball more the higher it flies. The mountain course's thin air carries the ball farther.</li>
       <li><b>Putting:</b> the grid on the green shows its slope (the dots flow downhill). Power sets how far the putt would roll on flat ground; <kbd>R</kbd> changes the putter's range.</li>
       <li><b>Penalties:</b> out of bounds (white stakes) costs a stroke and you play again from where you were. In the water you take a stroke and drop beside where it went in. A hole stops at par + 5.</li>
+      <li><b>XP and upgrades:</b> every hole you finish earns XP (more for birdies, full rounds, harder difficulty and online matches). Spend it in Upgrades on power, accuracy, spin, recovery and better clubs. Each one you own makes the rest cost more.</li>
+      <li><b>Online:</b> everyone in a room plays the same holes and wind at their own pace. The host chooses Own stats (upgrades count) or Even field (upgrades off for everyone).</li>
       <li><kbd>T</kbd> looks at the target, <kbd>Tab</kbd> shows the scorecard, <kbd>Esc</kbd> pauses, hold <kbd>F</kbd> to speed up a shot.</li>
     </ul>
     <div class="row"><button class="btn pri" id="helpDone">Got it</button></div>
@@ -316,7 +414,9 @@ body.touch #hint{display:none}
   <div class="card" style="width:min(720px,100%)">
     <h2 id="endT">Round complete</h2>
     <p id="endS"></p>
+    <div id="endMatch"></div>
     <div id="endTables"></div>
+    <p class="sub"><span id="endXp"></span> <button class="btn" id="endShop" style="min-height:34px;padding:4px 12px;font-size:13px;margin-left:6px">Upgrades</button></p>
     <div class="row"><button class="btn" id="endMenu">Back to the clubhouse</button><button class="btn pri" id="endAgain">Play this again</button></div>
   </div>
 </div>
@@ -511,7 +611,8 @@ CLUBS.forEach((c) => {
   let lo = 10, hi = 100;
   for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (flatCarry(m, c.la, c.rpm, 1) < c.carry) lo = m; else hi = m; }
   c.vfull = lo; c.tab = [];
-  for (let i = 0; i <= 24; i++) { const v = c.vfull * (0.12 + i * 0.04); c.tab.push([flatCarry(v, c.la, c.rpm, 1), v]); }
+  // up to 1.56 x full speed, so upgraded power still finds a ball speed
+  for (let i = 0; i <= 36; i++) { const v = c.vfull * (0.12 + i * 0.04); c.tab.push([flatCarry(v, c.la, c.rpm, 1), v]); }
 });
 function speedFor(c, carry) {
   const t = c.tab;
@@ -3944,10 +4045,10 @@ function liePow(c, lie) {
   if (c.id === 'D' && lie !== S_TEE) p *= 0.9;
   if (lie === S_SAND && c.sand) p = Math.min(1, p * 1.12);
   if (H && (H.style === 'desert' || H.style === 'park') && lie === S_DEEP) p = Math.max(p, 0.8); // hard desert floor and pine straw are fair lies
-  return p;
+  return p < 1 ? recover(p) : p;
 }
-function lieAcc(c, lie) { let a = SURF[lie].acc; if (H && (H.style === 'desert' || H.style === 'park') && lie === S_DEEP) a = Math.max(a, 0.74); if (c.id === 'D' && lie !== S_TEE) a *= 0.75; return a; }
-const effCarry = (c, lie) => (c.carryRho || c.carry) * liePow(c, lie);
+function lieAcc(c, lie) { let a = SURF[lie].acc; if (H && (H.style === 'desert' || H.style === 'park') && lie === S_DEEP) a = Math.max(a, 0.74); if (c.id === 'D' && lie !== S_TEE) a *= 0.75; return a < 1 ? recover(a) : a; }
+const effCarry = (c, lie) => (c.carryRho || c.carry) * liePow(c, lie) * powMul(c);
 const lieName = (lie) => lie === S_DEEP ? COURSE.deep : SURF[lie].n;
 
 // ---------- the shot ----------
@@ -4084,7 +4185,7 @@ function strike(power, errMs) {
   let o, info = {};
   GS.shotStart = { x: GS.ball.x, z: GS.ball.z };
   if (c.putter) {
-    const win = D.win * 1.35;
+    const win = D.win * 1.35 * winMul(c);
     const eff = Math.abs(errMs) <= win ? errMs * 0.2 : errMs - Math.sign(errMs) * win * 0.8;
     const dirE = eff * 0.04 * Math.PI / 180;
     const Dm = Math.max(0.05, power * PUTT_RANGES[GS.putt]);
@@ -4094,13 +4195,13 @@ function strike(power, errMs) {
     info.err = eff;
   } else {
     const acc = lieAcc(c, lie);
-    let win = D.win * acc * (power > 1 ? Math.max(0.35, 1 - (power - 1) * 5) : 1);
+    let win = D.win * acc * winMul(c) * (power > 1 ? Math.max(0.35, 1 - (power - 1) * 5) : 1);
     let e = errMs + (Math.random() - 0.5) * (1 - acc) * 40;
     const eff = Math.abs(e) <= win ? e * 0.25 : e - Math.sign(e) * win * 0.75;
     const pf = power <= 1 ? power : 1 + (power - 1) * 0.6;
-    const carry = c.carry * pf * liePow(c, lie);
+    const carry = c.carry * pf * liePow(c, lie) * powMul(c);
     let v = speedFor(c, carry);
-    const sy = GS.spin.y, sx = GS.spin.x;
+    const sm = spinMul(), sy = GS.spin.y * sm, sx = GS.spin.x * sm;
     const la = (c.la + along * 40 - sy * 1.8 + (lie === S_DEEP ? 3 : lie === S_SAND && c.sand ? 4 : 0)) * Math.PI / 180;
     let back = c.rpm * SURF[lie].spin * (1 - sy * 0.45) * (power < 0.6 ? 0.75 + power * 0.4 : 1);
     if (GS.plugLie) { v *= 0.8; back *= 0.5; }
@@ -4224,16 +4325,18 @@ function updateGreenAids() {
 }
 
 // ---------- round ----------
-function newRound(courseId, mode, diff) {
+function newRound(courseId, mode, diff, opt) {
   const c = COURSE_BY[courseId];
   const holes = mode === '18' ? [...Array(18)].map((_, i) => i + 1) : mode === 'f9' ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : mode === 'b9' ? [10, 11, 12, 13, 14, 15, 16, 17, 18] : c.quick.slice();
-  const r = rng(Date.now() & 0xffffffff);
-  GS.round = { v: 1, course: courseId, mode, diff, holes, i: 0, scores: [], strokes: 0, ball: null, prev: null,
+  opt = opt || {};
+  const r = rng(opt.seed != null ? opt.seed : Date.now() & 0xffffffff);
+  GS.round = { v: 1, course: courseId, mode, diff, holes, i: 0, scores: [], strokes: 0, ball: null, prev: null, xp: 0,
     winds: holes.map(() => ({ a: r() * Math.PI * 2, s: lerp(c.wind[0], c.wind[1], r() * r() * 0.6 + r() * 0.4) })), pins: holes.map(() => Math.floor(r() * 4)), started: Date.now() };
+  if (opt.match) { GS.round.match = { id: opt.match, room: Net.room }; GS.round.even = opt.even ? 1 : 0; }
   SET.course = courseId; SET.mode = mode; SET.diff = diff; saveSettings();
   startHole(true);
 }
-function saveRound() { if (!TEST || QS.get('save')) store.set('round', GS.round ? Object.assign({}, GS.round, { strokes: GS.strokes, ball: GS.strokes ? { x: GS.ball.x, z: GS.ball.z } : null }) : null); }
+function saveRound() { netPub(); if (GS.round && GS.round.match) return; if (!TEST || QS.get('save')) store.set('round', GS.round ? Object.assign({}, GS.round, { strokes: GS.strokes, ball: GS.strokes ? { x: GS.ball.x, z: GS.ball.z } : null }) : null); }
 const modeName = (m, c) => m === '18' ? '18 holes' : m === 'f9' ? 'Front nine' : m === 'b9' ? 'Back nine' : 'Quick 3 (holes ' + c.quick.join(', ') + ')';
 
 function setCourseLook(course, H2) {
@@ -4325,14 +4428,15 @@ function holeOut(pickedUp) {
   r.scores[r.i] = GS.strokes;
   GS.mode = 'done'; GS.holeDone = 3.2;
   const term = pickedUp ? 'Picked up' : GS.strokes === 1 ? 'Hole in one!' : TERMS[d] || ('+' + d);
-  banner(term, `${GS.strokes} ${GS.strokes === 1 ? 'stroke' : 'strokes'} · ${toParStr(totalToPar())} for the round`);
+  const hx = addXp(holeXp(GS.strokes, H.par, pickedUp)); r.xp = (r.xp || 0) + hx;
+  banner(term, `${GS.strokes} ${GS.strokes === 1 ? 'stroke' : 'strokes'} · ${toParStr(totalToPar())} for the round${hx ? ' · +' + hx + ' XP' : ''}`);
   sfx(pickedUp ? 'bad' : d < 0 ? 'cheer' : 'cupdrop');
   if (!pickedUp) { ball.visible = false; }
   if (!TEST && window.BackRoomStats) try { if (d < 0 && !pickedUp) BackRoomStats.add('birdies', 1); } catch (e) {}
   r.i++; r.strokes = 0; r.ball = null; r.prev = null;
-  if (r.i >= r.holes.length) { store.set('round', null); finishRound(); }
-  else store.set('round', TEST && !QS.get('save') ? null : Object.assign({}, r));
-  hud();
+  if (r.i >= r.holes.length) { if (!r.match) store.set('round', null); finishRound(); }
+  else if (!r.match) store.set('round', TEST && !QS.get('save') ? null : Object.assign({}, r));
+  netPub(); hud();
 }
 function totalToPar() { const r = GS.round, c = COURSE_BY[r.course]; let t = 0; r.scores.forEach((s, i) => { if (s != null) t += s - c.holes[r.holes[i] - 1][0]; }); return t; }
 function finishRound() {
@@ -4340,15 +4444,22 @@ function finishRound() {
   const strokes = r.scores.reduce((a, b) => a + b, 0), tp = totalToPar();
   const best = store.get('best', {}), key = r.course + ':' + r.mode;
   const prev = best[key];
-  const isBest = !prev || strokes < prev.s;
+  const isBest = !r.match && (!prev || strokes < prev.s);
+  const rx = addXp((XP_ROUND[r.mode] || 0) * xpMul()); r.xp = (r.xp || 0) + rx;
   if (isBest && !TEST) { best[key] = { s: strokes, tp, d: new Date().toISOString().slice(0, 10), diff: r.diff }; store.set('best', best); }
   GS.endInfo = { strokes, tp, isBest, prev };
 }
 function showEnd() {
   const r = GS.round, c = COURSE_BY[r.course], e = GS.endInfo;
   $('endT').textContent = `${toParStr(e.tp)} · ${e.strokes} strokes`;
-  $('endS').textContent = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. ` + (e.isBest ? (e.prev ? `A new best, beating ${e.prev.s}.` : 'Your first round here, so it is your best so far.') : `Your best here is ${e.prev.s} (${toParStr(e.prev.tp)}).`);
+  $('endS').textContent = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. ` + (r.match ? (r.even ? 'Even field match.' : 'Own stats match.') : e.isBest ? (e.prev ? `A new best, beating ${e.prev.s}.` : 'Your first round here, so it is your best so far.') : e.prev ? `Your best here is ${e.prev.s} (${toParStr(e.prev.tp)}).` : '') + ` You earned ${r.xp || 0} XP.`;
   $('endTables').innerHTML = cardHTML(r);
+  $('endXp').textContent = `Balance: ${CAR.xp.toLocaleString()} XP.`;
+  $('endMatch').innerHTML = '';
+  $('endMenu').textContent = r.match ? 'Back to the room' : 'Back to the clubhouse';
+  $('endAgain').textContent = r.match ? 'Leave the room' : 'Play this again';
+  $('endAgain').classList.toggle('pri', !r.match); $('endMenu').classList.toggle('pri', !!r.match);
+  if (r.match) renderMatchEnd();
   showScreen('end');
   if (!TEST && window.BackRoomStats) try { BackRoomStats.add('rounds', 1); } catch (e2) {}
 }
@@ -4492,13 +4603,14 @@ function hud() {
   $('cDist').textContent = c.putter ? 'Range ' + fmtShort(PUTT_RANGES[GS.putt]) : fmtD(effCarry(c, GS.lie)) + (liePow(c, GS.lie) < 0.99 ? ' from this lie' : '');
   const kmh = GS.wind.s * 3.6;
   $('wSpd').textContent = SET.units === 'yd' ? Math.round(kmh / 1.609) + ' mph' : Math.round(kmh) + ' km/h';
+  renderLB();
 }
 function meterUI() {
   const W = 1;
   const X = (u) => (0.78 - u * 0.7) * 100;
   const c = clubObj(), D = DIFFS[GS.round ? GS.round.diff : 'pro'];
-  const vd = D.down * (c.putter ? 0.8 : 1);
-  let win = D.win * (c.putter ? 1.35 : lieAcc(c, GS.lie));
+  const vd = downSpeed();
+  let win = D.win * (c.putter ? 1.35 : lieAcc(c, GS.lie)) * winMul(c);
   if (GS.ph === 'down' && GS.power > 1 && !c.putter) win *= Math.max(0.35, 1 - (GS.power - 1) * 5);
   const zw = win / 1000 * vd;
   const zone = $('mZone'); zone.style.left = X(zw) + '%'; zone.style.width = (zw * 2 * 0.7 * 100) + '%';
@@ -4536,6 +4648,7 @@ function drawMini() {
     mctx.stroke();
   }
   mctx.fillStyle = '#fff'; mctx.fillRect(px - 1, py - 14, 2, 14); mctx.fillStyle = '#d9452f'; mctx.beginPath(); mctx.moveTo(px + 1, py - 14); mctx.lineTo(px + 10, py - 10.5); mctx.lineTo(px + 1, py - 7); mctx.fill();
+  if (inMatch()) for (const p of matchPlayers()) { if (p.me || p.hi !== GS.round.i || p.done) continue; const [ox, oy] = toMini(p.bx, p.bz); mctx.fillStyle = p.c; mctx.strokeStyle = '#000'; mctx.lineWidth = 1; mctx.beginPath(); mctx.arc(ox, oy, 4, 0, 7); mctx.fill(); mctx.stroke(); }
   const bi = GS.mode === 'flight' && GS.sim ? Math.min(GS.sim.n - 1, Math.floor(GS.playT * 120)) : -1;
   const [qx, qy] = bi >= 0 ? toMini(GS.sim.pts[bi * 3], GS.sim.pts[bi * 3 + 2]) : [bx, by];
   mctx.fillStyle = '#fff'; mctx.strokeStyle = '#000'; mctx.lineWidth = 1.5; mctx.beginPath(); mctx.arc(qx, qy, 5, 0, 7); mctx.fill(); mctx.stroke();
@@ -4562,12 +4675,12 @@ function showCard() {
 }
 
 // ---------- screens ----------
-const SCREENS = ['title', 'setup', 'pause', 'settings', 'help', 'card', 'end'];
+const SCREENS = ['title', 'setup', 'pause', 'settings', 'help', 'card', 'end', 'shop', 'online'];
 let screenBack = null;
 function showScreen(id, back) {
   SCREENS.forEach((s) => { $(s).hidden = s !== id; });
   screenBack = back || null;
-  if (id && ['setup', 'pause', 'settings', 'help', 'card', 'end'].includes(id)) { const b = $(id).querySelector('.btn.pri'); if (b && !TOUCH) setTimeout(() => b.focus(), 30); }
+  if (id && ['setup', 'pause', 'settings', 'help', 'card', 'end', 'shop'].includes(id)) { const b = $(id).querySelector('.btn.pri'); if (b && !TOUCH) setTimeout(() => b.focus(), 30); }
 }
 function seg(el, items, cur, on) {
   el.innerHTML = '';
@@ -4604,6 +4717,7 @@ function openTitle() {
   const ok = saved && saved.v === 1 && COURSE_BY[saved.course] && saved.i < saved.holes.length;
   $('tResume').hidden = !ok;
   $('tNew').classList.toggle('pri', !ok);
+  xpLine();
   if (ok) { const c = COURSE_BY[saved.course]; let tp = 0; saved.scores.forEach((s, i) => { if (s != null) tp += s - c.holes[saved.holes[i] - 1][0]; }); $('resumeInfo').textContent = `${c.name} · ${modeName(saved.mode, c)} · Hole ${saved.holes[saved.i]}${saved.strokes ? ', shot ' + (saved.strokes + 1) : ''}${saved.scores.length ? ' · ' + toParStr(tp) : ''}`; }
   else $('resumeInfo').textContent = '';
   showScreen('title');
@@ -4612,7 +4726,8 @@ function pause() {
   if (!GS.round || GS.mode === 'title' || GS.mode === 'end') return;
   if (GS.mode === 'swing') cancelSwing();
   const c = COURSE_BY[GS.round.course];
-  $('pInfo').textContent = `${c.name} · Hole ${H.num} · ${toParStr(totalToPar())}`;
+  $('pInfo').textContent = `${c.name} · Hole ${H.num} · ${toParStr(totalToPar())}` + (GS.round.match ? ' · The match keeps going while you are paused.' : '');
+  $('pQuit').textContent = GS.round.match ? 'Leave the match' : 'Save and leave'; $('pAbandon').hidden = !!GS.round.match;
   GS.paused = true; showScreen('pause');
 }
 function unpause() { GS.paused = false; showScreen(null); }
@@ -4629,14 +4744,14 @@ function swingPress() {
   if (GS.ph === 'back') { setPower(GS.p); return; }
   if (GS.ph === 'down') doStrike(-GS.m / downSpeed() * 1000);
 }
-function downSpeed() { const D = DIFFS[GS.round.diff]; return D.down * (clubObj().putter ? 0.8 : 1); }
+function downSpeed() { const D = DIFFS[GS.round ? GS.round.diff : 'pro'], c = clubObj(); return D.down * (c.putter ? 0.8 : 1) * meterMul(c); }
 function setPower(p) { GS.power = Math.max(0.02, p); GS.ph = 'down'; GS.m = GS.power; sfx('tick'); }
 function doStrike(err) { GS.ph = ''; GS.follow = 0.001; strike(GS.power, err); }
 function cancelSwing() { GS.ph = ''; GS.mode = 'aim'; golferPose(0, clubKind(clubObj())); }
 function updateSwing(dt) {
   const c = clubObj(), D = DIFFS[GS.round.diff];
   if (GS.ph === 'back') {
-    GS.p += dt / (c.tb * D.back);
+    GS.p += dt / (c.tb * D.back) * (1 + meterMul(c)) / 2; // Accuracy slows the back-swing by half as much as the down-swing
     if (GS.p >= 1.12) setPower(1.12);
     golferPose(-Math.min(1.05, GS.p) * (c.putter ? 0.55 : 2.35), clubKind(c));
   } else if (GS.ph === 'down') {
@@ -4654,7 +4769,7 @@ window.addEventListener('keydown', (e) => {
   const scr = SCREENS.find((s) => !$(s).hidden);
   if (k === 'Escape') {
     e.preventDefault();
-    if (scr === 'pause') unpause(); else if (scr === 'setup') showScreen('title'); else if (scr === 'card' || scr === 'help' || scr === 'settings') closeScreen(); else if (!scr) { if (GS.mode === 'swing') cancelSwing(); else if (GS.view === 'target') { GS.view = 'address'; $('bView').classList.remove('on'); } else pause(); }
+    if (scr === 'pause') unpause(); else if (scr === 'setup' || scr === 'online') showScreen('title'); else if (scr === 'shop') closeScreen(); else if (scr === 'card' || scr === 'help' || scr === 'settings') closeScreen(); else if (!scr) { if (GS.mode === 'swing') cancelSwing(); else if (GS.view === 'target') { GS.view = 'address'; $('bView').classList.remove('on'); } else pause(); }
     return;
   }
   if (scr) { if (scr === 'card' && k === 'Tab') { e.preventDefault(); closeScreen(); } return; }
@@ -4728,6 +4843,10 @@ mini.addEventListener('pointerdown', (e) => {
 $('tNew').onclick = () => { ensureAudio(); openSetup(); };
 $('tResume').onclick = () => { ensureAudio(); const s = store.get('round', null); if (!s) return; GS.round = s; SET.course = s.course; startHole(!s.strokes); };
 $('tHelp').onclick = () => showScreen('help', 'title');
+$('tShop').onclick = () => openShop('title');
+$('tOnline').onclick = () => { ensureAudio(); openOnline(); };
+$('shopDone').onclick = () => { closeScreen(); xpLine(); };
+$('endShop').onclick = () => openShop('end');
 $('tSet').onclick = () => openSettings('title');
 $('sBack').onclick = () => showScreen('title');
 $('sGo').onclick = () => newRound(pick.course, pick.mode, pick.diff);
@@ -4735,14 +4854,14 @@ $('pResume').onclick = unpause;
 $('pCard').onclick = () => { showCard(); screenBack = 'pause'; };
 $('pHelp').onclick = () => showScreen('help', 'pause');
 $('pSet').onclick = () => openSettings('pause');
-$('pQuit').onclick = () => { saveRound(); GS.paused = false; GS.round = null; titleScene(); };
+$('pQuit').onclick = () => { if (GS.round && GS.round.match) { Net.leave(); GS.paused = false; GS.round = null; titleScene(); return; } saveRound(); GS.paused = false; GS.round = null; titleScene(); };
 $('pAbandon').onclick = () => { if (!confirm('Give up this round? It will not be saved.')) return; store.set('round', null); GS.paused = false; GS.round = null; titleScene(); };
-function closeScreen() { if (screenBack === 'pause') showScreen('pause'); else if (screenBack === 'title') showScreen('title'); else { showScreen(null); GS.paused = false; } }
+function closeScreen() { if (screenBack === 'pause') showScreen('pause'); else if (screenBack === 'title') { showScreen('title'); xpLine(); } else if (screenBack === 'end') { showScreen('end'); $('endXp').textContent = `Balance: ${CAR.xp.toLocaleString()} XP.`; } else { showScreen(null); GS.paused = false; } }
 $('setDone').onclick = closeScreen;
 $('helpDone').onclick = closeScreen;
 $('cardDone').onclick = closeScreen;
-$('endMenu').onclick = () => { GS.round = null; titleScene(); };
-$('endAgain').onclick = () => { const r = GS.round; newRound(r.course, r.mode, r.diff); };
+$('endMenu').onclick = () => { const m = GS.round && GS.round.match; GS.round = null; titleScene(); if (m && Net.refs) openOnline(); };
+$('endAgain').onclick = () => { const r = GS.round; if (r.match) { Net.leave(); GS.round = null; titleScene(); return; } newRound(r.course, r.mode, r.diff); };
 
 // ---------- sound (all made here with Web Audio) ----------
 let AC = null, master = null, amb = null, noiseBuf = null;
@@ -4909,6 +5028,302 @@ function playback(dt) {
   }
 }
 
+// ---------- career: XP and upgrades ----------
+// XP comes from finishing holes (XP_* below) and is spent on upgrades. UPG are the player's own skills, SETS the club
+// sets (each a run of CLUBS). Prices climb with the level (UPG_STEP) and with every upgrade already owned (UPG_TAX), so
+// a few upgrades come quickly and maxing everything takes a long career (about 20,000 XP; a Pro 18 earns about 300).
+// Saved as fairwild:career { v: 1, xp, earned, lv: { pow, acc, spin, rec, woods, irons, wedges, putter } }.
+const UPG = [
+  { id: 'pow', n: 'Power', max: 10, base: 40, d: 'Every full swing carries farther, with every club.', fx: (l) => `Carry +${+(1.5 * l).toFixed(1)}%` },
+  { id: 'acc', n: 'Accuracy', max: 10, base: 40, d: 'The swing meter runs slower and the green sweet spot gets wider, so mistimed shots curve less.', fx: (l) => `Meter ${Math.round(2.5 * l)}% slower · sweet spot +${4 * l}%` },
+  { id: 'spin', n: 'Spin control', max: 6, base: 35, d: 'Striking the ball high, low or to the side does more: more backspin to stop it, more curve to shape it.', fx: (l) => `Spin effect +${6 * l}%` },
+  { id: 'rec', n: 'Recovery', max: 6, base: 35, d: 'The rough, deep rough and sand take less off your distance and accuracy.', fx: (l) => `Lie penalties -${7 * l}%` }
+];
+const SETS = [
+  { id: 'woods', n: 'Woods', from: 0, to: 2, max: 5, base: 70, d: 'Driver, 3 wood and 5 wood.' },
+  { id: 'irons', n: 'Irons', from: 3, to: 8, max: 5, base: 70, d: '4 hybrid to 9 iron.' },
+  { id: 'wedges', n: 'Wedges', from: 9, to: 12, max: 5, base: 70, d: 'Pitching, gap, sand and lob wedges.' },
+  { id: 'putter', n: 'Putter', from: 13, to: 13, max: 5, base: 70, d: 'Your putter.' }
+];
+SETS.forEach((s) => { s.fx = s.id === 'putter' ? (l) => `Sweet spot +${8 * l}% · putt meter ${4 * l}% slower` : (l) => `Carry +${l}% · sweet spot +${7 * l}%`; });
+const TIERS = ['Stock', 'Forged', 'Pro', 'Tour', 'Elite', 'Legend'];
+const UPG_ALL = UPG.concat(SETS), UPG_STEP = 1.4, UPG_TAX = 0.03;
+const XP_HOLE = 5, XP_SCORE = { '-1': 15, '0': 5 }, XP_EAGLE = 40, XP_ACE = 100;
+const XP_ROUND = { q3: 10, f9: 30, b9: 30, '18': 75 }, XP_DIFF = { amateur: 1, pro: 1.3, tour: 1.7 }, XP_MATCH = 1.25, XP_BEAT = 20, XP_WIN = 50;
+// XP for money: NOT switched on. When it is, a pack is paid for through the site's server wallet (functions/), never in
+// this file, and the server adds the XP. Until then the packs only say they are coming. Prices are the owners' call.
+const XP_PACKS = { enabled: false, packs: [{ xp: 1000 }, { xp: 3000 }, { xp: 8000 }] };
+const CAR = (() => {
+  const c = store.get('career', null), lv = {};
+  UPG_ALL.forEach((u) => { lv[u.id] = c && c.lv && Number.isInteger(c.lv[u.id]) ? clamp(c.lv[u.id], 0, u.max) : 0; });
+  return { v: 1, xp: c && Number.isFinite(c.xp) ? Math.max(0, Math.floor(c.xp)) : 0, earned: c && Number.isFinite(c.earned) ? c.earned : 0, lv };
+})();
+const saveCareer = () => { if (!TEST || QS.get('save')) store.set('career', CAR); };
+const owned = () => UPG_ALL.reduce((s, u) => s + CAR.lv[u.id], 0);
+const upCost = (u) => CAR.lv[u.id] >= u.max ? 0 : Math.max(5, Math.round(u.base * Math.pow(UPG_STEP, CAR.lv[u.id]) * (1 + owned() * UPG_TAX) / 5) * 5);
+// levels in play: an Even field match plays everyone on stock stats
+const LV = (id) => GS.round && GS.round.even ? 0 : CAR.lv[id] || 0;
+const setOf = (c) => { const i = CLUBS.indexOf(c); for (const s of SETS) if (i >= s.from && i <= s.to) return s.id; return 'irons'; };
+const powMul = (c) => c.putter ? 1 : (1 + 0.015 * LV('pow')) * (1 + 0.01 * LV(setOf(c)));
+const winMul = (c) => (1 + 0.04 * LV('acc')) * (1 + (c.putter ? 0.08 : 0.07) * LV(setOf(c)));
+const meterMul = (c) => (1 - 0.025 * LV('acc')) * (c.putter ? 1 - 0.04 * LV('putter') : 1);
+const spinMul = () => 1 + 0.06 * LV('spin');
+const recover = (k) => 1 - (1 - k) * (1 - 0.07 * LV('rec'));
+function addXp(n) { n = Math.round(n); if (n <= 0) return 0; CAR.xp += n; CAR.earned += n; saveCareer(); return n; }
+const xpMul = () => { const r = GS.round; return (XP_DIFF[r.diff] || 1) * (r.match ? XP_MATCH : 1); };
+function holeXp(strokes, par, pickedUp) {
+  if (pickedUp) return 0;
+  const d = strokes - par;
+  let x = XP_HOLE + (d <= -2 ? XP_EAGLE : XP_SCORE[d] || 0) + (strokes === 1 ? XP_ACE : 0);
+  return Math.round(x * xpMul());
+}
+function xpLine() { const n = owned(); $('xpInfo').innerHTML = `<span class="xpchip">${CAR.xp.toLocaleString()} XP${n ? ' · ' + n + ' upgrade' + (n === 1 ? '' : 's') : ''}</span>`; }
+function pipsHTML(l, max) { let h = '<div class="pips">'; for (let i = 0; i < max; i++) h += `<i class="${i < l ? 'on' : ''}"></i>`; return h + '</div>'; }
+function upHTML(u, tier) {
+  const l = CAR.lv[u.id], cost = upCost(u), maxed = l >= u.max;
+  return `<div class="up"><div><b>${u.n}</b>${tier ? `<span class="tier">${TIERS[l]}</span>` : ''}${pipsHTML(l, u.max)}</div>` +
+    `<button class="btn${!maxed && CAR.xp >= cost ? ' pri' : ''}" data-up="${u.id}"${maxed || CAR.xp < cost ? ' disabled' : ''}>${maxed ? 'Maxed' : (tier ? TIERS[l + 1] + ' · ' : 'Upgrade · ') + cost.toLocaleString() + ' XP'}</button>` +
+    `<p>${u.d} <span class="fx">${l ? 'Now: ' + u.fx(l) : 'Not upgraded'}${maxed ? '' : ' → ' + u.fx(l + 1)}</span></p></div>`;
+}
+function openShop(back) {
+  $('shopXp').textContent = CAR.xp.toLocaleString() + ' XP';
+  $('upStats').innerHTML = UPG.map((u) => upHTML(u, false)).join('');
+  $('upClubs').innerHTML = SETS.map((u) => upHTML(u, true)).join('');
+  $('upPacks').innerHTML = XP_PACKS.packs.map((p, i) => `<div class="pack">${p.xp.toLocaleString()} XP<button class="btn" data-pack="${i}"${XP_PACKS.enabled ? '' : ' disabled'}>${XP_PACKS.enabled ? 'Buy' : 'Coming soon'}</button></div>`).join('');
+  $('packNote').hidden = XP_PACKS.enabled;
+  if ($('shop').hidden) showScreen('shop', back || screenBack || 'title');
+}
+function buyUpgrade(id) {
+  const u = UPG_ALL.find((x) => x.id === id); if (!u) return;
+  const cost = upCost(u); if (!cost || CAR.xp < cost) return;
+  CAR.xp -= cost; CAR.lv[id]++; saveCareer(); sfx('cupdrop');
+  openShop(); xpLine();
+}
+function buyXp(i) {
+  // Switched off (XP_PACKS.enabled). When payments go live this hands the pack to the server wallet and waits for it.
+  if (!XP_PACKS.enabled || !XP_PACKS.packs[i]) return;
+}
+$('upStats').onclick = $('upClubs').onclick = (e) => { const b = e.target.closest('[data-up]'); if (b && !b.disabled) buyUpgrade(b.dataset.up); };
+$('upPacks').onclick = (e) => { const b = e.target.closest('[data-pack]'); if (b && !b.disabled) buyXp(+b.dataset.pack); };
+const lvStr = () => UPG_ALL.map((u) => CAR.lv[u.id].toString(36)).join('');
+const lvSum = (s) => typeof s === 'string' ? [...s.slice(0, UPG_ALL.length)].reduce((a, ch) => a + clamp(parseInt(ch, 36) || 0, 0, 10), 0) : 0;
+
+// ---------- online matches ----------
+// Firebase Realtime Database, the same project and rules as Rumble Karts and Putt Putt. A room lives under
+// rooms/gt-<code>. Every player writes only their own node rooms/gt-<code>/players/<uid>: n, c, x, z, h (0, 0, 0: the
+// shared rules want them; a golf ball's spot goes in bx, bz instead), ts, j (join time), lv (upgrade levels, one base-36
+// digit each in UPG_ALL order), mi (the match id they are playing, 0 in the lobby), hi (holes finished), st (shots on
+// the hole they are on), sc (their card, "4,5,3"), bx, bz (where their ball lies) and, from the host only, m: the match
+// as JSON { id, course, mode, diff, even, seed, t }. The host is whoever has been in the room longest. Everyone plays
+// the same holes with the same winds and pins (from seed) at their own pace; nothing moves in real time, so there is
+// nothing to smooth (no netsmooth.js): balls only appear where they came to rest.
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM',
+  authDomain: 'rumblekarts.firebaseapp.com',
+  databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com',
+  projectId: 'rumblekarts',
+  storageBucket: 'rumblekarts.firebasestorage.app',
+  messagingSenderId: '910009166464',
+  appId: '1:910009166464:web:cb0f8872c8f06749fc9465'
+};
+const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const PREFIX = 'gt', MAX_ROOM = 8, LIVE_MS = 15000;
+const NET_BLOCKED = 'Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play on your own.';
+const COLORS = ['#e8b84a', '#d9452f', '#4aa3df', '#7fd18b', '#c07ad9', '#f08a3c', '#f4f2ea', '#3fc4b4'];
+function withTimeout(p, ms, msg) { let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t)); }
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
+function cleanName(s) { s = String(s == null ? '' : s).replace(/[<>&"'\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); try { if (s && window.NameFilter) s = NameFilter.clean(s); } catch (e) {} return s; }
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+function setMsg(t, err) { $('netMsg').textContent = t || ''; $('netMsg').classList.toggle('err', !!err); }
+const MP = { name: cleanName(store.get('name', '')) || '', color: COLORS.indexOf(store.get('color', '')) >= 0 ? store.get('color', '') : COLORS[Math.floor(Math.random() * COLORS.length)], hostUid: '', cfg: null, baseId: 0, started: 0, hb: 0, mStr: '', paid: 0 };
+const Net = {
+  ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(),
+  now() { return Date.now() + this.offset; },
+  async init() {
+    if (this.ready) return;
+    if (!window.firebase || !firebase.database) {
+      try { await loadScript(FIREBASE_SDK + 'firebase-app-compat.js'); await loadScript(FIREBASE_SDK + 'firebase-auth-compat.js'); await loadScript(FIREBASE_SDK + 'firebase-database-compat.js'); }
+      catch (e) { throw new Error('Could not reach the game server. Check your connection, or play on your own.'); }
+    }
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    const slow = setTimeout(() => setMsg('Still signing in…'), 8000);
+    try { await withTimeout(((a) => new Promise((r) => { const s = a.onAuthStateChanged(() => { s(); r(); }); }).then(() => a.currentUser || a.signInAnonymously()))(firebase.auth()), 25000, 'Signing in to the game server timed out. Check your connection, or play on your own.'); }
+    catch (err) { const c = err && err.code || ''; if (/timed out/.test(err && err.message || '')) throw err; throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c) ? 'Anonymous sign-in is off in the Firebase console.' : 'Sign-in failed: ' + (err.message || c)); }
+    finally { clearTimeout(slow); }
+    this.uid = firebase.auth().currentUser.uid; this.db = firebase.database();
+    await new Promise((res) => { setTimeout(res, 3000); this.db.ref('.info/serverTimeOffset').once('value', (s) => { this.offset = s.val() || 0; res(); }); });
+    this.db.ref('.info/serverTimeOffset').on('value', (s) => { this.offset = s.val() || 0; });
+    this.ready = true;
+  },
+  async count(room) { const s = await this.db.ref('rooms/' + room + '/players').once('value'); let n = 0; s.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && this.now() - (+v.ts || 0) < LIVE_MS) n++; }); return n; },
+  async join(room) {
+    const others = await withTimeout(this.count(room), 10000, NET_BLOCKED);
+    if (others >= MAX_ROOM) throw new Error('That room is full (' + MAX_ROOM + ' players). Try another code.');
+    const roomRef = this.db.ref('rooms/' + room);
+    this.room = room; this.others.clear();
+    this.refs = { players: roomRef.child('players'), me: roomRef.child('players/' + this.uid) };
+    this.j = Math.round(this.now());
+    try { await withTimeout(this.refs.me.set(myNode()), 10000, NET_BLOCKED); }
+    catch (e) { this.refs = null; this.room = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'permission denied') + '). They need to allow rooms/gt-… the same way they allow the other games\' rooms.'); }
+    this.refs.me.onDisconnect().remove();
+    const up = (s) => { if (s.key !== this.uid) onNode(s.key, s.val()); };
+    this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
+    this.refs.players.on('child_removed', (s) => { if (s.key !== this.uid) { this.others.delete(s.key); netChanged(); } });
+    try { history.replaceState(null, '', '#' + room); } catch (e) {}
+  },
+  upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.refs.me.update(o).catch(() => {}); },
+  live(uid) { const o = this.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
+  elect() { let best = this.uid, bj = this.j; for (const [k, v] of this.others) { if (!this.live(k)) continue; if (v.j < bj || (v.j === bj && k < best)) { best = k; bj = v.j; } } return best; },
+  leave() {
+    if (this.refs) { const r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    this.refs = null; this.room = null; this.others.clear();
+    MP.hostUid = ''; MP.cfg = null; MP.mStr = ''; clearInterval(MP.hb); MP.hb = 0;
+    try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+};
+const amHost = () => !!Net.refs && MP.hostUid === Net.uid;
+const inMatch = () => !!(GS.round && GS.round.match && Net.refs && GS.round.match.room === Net.room);
+function myNode() {
+  const r = inMatch() ? GS.round : null, o = { n: MP.name || 'Golfer', c: MP.color, x: 0, z: 0, h: 0, ts: Math.round(Net.now()), j: Net.j, lv: lvStr(),
+    mi: r ? r.match.id : 0, hi: r ? r.i : 0, st: r ? GS.strokes : 0, sc: r ? r.scores.join(',') : '', bx: r ? Math.round(GS.ball.x * 10) / 10 : 0, bz: r ? Math.round(GS.ball.z * 10) / 10 : 0 };
+  if (amHost() && MP.cfg) o.m = JSON.stringify(MP.cfg);
+  return o;
+}
+function netPub() { if (!Net.refs) return; const o = myNode(); if (!o.m) o.m = null; Net.upd(o); }
+// The match comes from another player's browser, so only sane values are taken.
+function cleanCfg(s) {
+  let p = null; try { if (typeof s === 'string' && s.length < 400) p = JSON.parse(s); } catch (e) {}
+  if (!p || typeof p !== 'object') return null;
+  if (!Number.isInteger(p.id) || p.id < 0 || p.id > 1e9 || !COURSE_BY[p.course] || !['q3', 'f9', 'b9', '18'].includes(p.mode) || !DIFFS[p.diff] || !Number.isInteger(p.seed)) return null;
+  return { id: p.id, course: p.course, mode: p.mode, diff: p.diff, even: p.even ? 1 : 0, seed: p.seed >>> 0, t: Number.isFinite(p.t) ? p.t : 0 };
+}
+function onNode(uid, v) {
+  if (!v || typeof v !== 'object') return;
+  const n = (x, a, b) => Number.isFinite(+x) ? clamp(+x, a, b) : 0;
+  Net.others.set(uid, { n: cleanName(v.n) || 'Golfer', c: COLORS.indexOf(v.c) >= 0 ? v.c : '#888888', j: +v.j || +v.ts || 0, ts: Math.min(+v.ts || 0, Net.now() + 5000),
+    lv: typeof v.lv === 'string' ? v.lv.slice(0, 12) : '', mi: Number.isInteger(+v.mi) ? +v.mi : 0, hi: n(v.hi, 0, 18) | 0, st: n(v.st, 0, 20) | 0,
+    sc: typeof v.sc === 'string' ? v.sc.slice(0, 60).split(',').map((x) => x === '' ? null : clamp(parseInt(x, 10) || 0, 1, 20)).slice(0, 18) : [],
+    bx: n(v.bx, -3000, 3000), bz: n(v.bz, -3000, 3000), m: typeof v.m === 'string' ? v.m : '' });
+  netChanged();
+}
+function netChanged() {
+  if (!Net.refs) return;
+  const h = Net.elect();
+  if (h !== MP.hostUid) {
+    MP.hostUid = h;
+    if (h === Net.uid) { if (!MP.cfg) MP.cfg = { id: 0, course: SET.course, mode: SET.mode, diff: SET.diff, even: 0, seed: 1, t: 0 }; netPub(); }
+  }
+  if (!amHost()) {
+    const o = Net.others.get(MP.hostUid);
+    if (o && o.m && o.m !== MP.mStr) {
+      const c = cleanCfg(o.m);
+      if (c) {
+        MP.mStr = o.m; MP.cfg = c;
+        // a match the host started after we came in starts for us too, if we are waiting in the lobby
+        if (c.id && c.id !== MP.baseId && c.id !== MP.started && !$('online').hidden && !GS.round) startMatch(c);
+      }
+    }
+  }
+  if (!$('online').hidden) renderLobby();
+  renderLB();
+  if (!$('end').hidden && GS.round && GS.round.match) renderMatchEnd();
+}
+// everyone in this match (me first), with their card
+function matchPlayers() {
+  const r = GS.round; if (!r || !r.match) return [];
+  const c = COURSE_BY[r.course], par = r.holes.map((h) => c.holes[h - 1][0]);
+  const tpOf = (sc) => sc.reduce((t, s, i) => s != null && i < par.length ? t + s - par[i] : t, 0), sum = (sc) => sc.reduce((t, s) => t + (s || 0), 0);
+  const a = [{ me: 1, n: MP.name || 'You', c: MP.color, hi: r.i, sc: r.scores.slice(), bx: GS.ball.x, bz: GS.ball.z }];
+  for (const [k, o] of Net.others) if (o.mi === r.match.id && Net.live(k)) a.push({ uid: k, n: o.n, c: o.c, hi: Math.min(o.hi, r.holes.length), sc: o.sc, bx: o.bx, bz: o.bz });
+  a.forEach((p) => { p.tp = tpOf(p.sc); p.tot = sum(p.sc); p.done = p.hi >= r.holes.length; });
+  a.sort((x, y) => x.tp - y.tp || y.hi - x.hi || (y.me || 0) - (x.me || 0));
+  return a;
+}
+function renderLB() {
+  const lb = $('lb');
+  if (!inMatch() || $('hud').hidden) { lb.hidden = true; $('shotinfo').style.top = ''; return; }
+  const ps = matchPlayers(), r = GS.round, show = ps.slice(0, 4);
+  if (!show.some((p) => p.me)) show[3] = ps.find((p) => p.me);
+  lb.innerHTML = `<div class="lt">Match · ${r.even ? 'Even field' : 'Own stats'}</div>` + show.map((p) => `<div class="lr${p.me ? ' me' : ''}"><i style="background:${p.c}"></i><b>${esc(p.n)}</b><em>${toParStr(p.tp)}</em><small>${p.done ? 'F' : 'Thru ' + p.hi}</small></div>`).join('') + (ps.length > 4 ? `<div class="more">+${ps.length - 4} more</div>` : '');
+  lb.hidden = false;
+  const b = lb.getBoundingClientRect(); $('shotinfo').style.top = Math.round(b.bottom + 6) + 'px';
+}
+function renderLobby() {
+  const inRoom = !!Net.refs;
+  $('onJoin').hidden = inRoom; $('onLobby').hidden = !inRoom;
+  $('onT').textContent = inRoom ? 'Room ' + Net.room.slice(PREFIX.length + 1) : 'Play online';
+  if (!inRoom) return;
+  $('inviteLink').textContent = location.origin + '/#' + Net.room;
+  const ps = [{ me: 1, n: MP.name || 'You', c: MP.color, lv: lvStr(), mi: 0, hi: 0, uid: Net.uid }];
+  for (const [k, o] of Net.others) if (Net.live(k)) ps.push(Object.assign({ uid: k }, o));
+  const cfg = MP.cfg;
+  $('plist').innerHTML = ps.map((p) => `<div class="pl"><i style="background:${p.c}"></i><b>${esc(p.n)}${p.me ? ' (you)' : ''}${p.uid === MP.hostUid ? ' · host' : ''}</b><span>${lvSum(p.lv)} upgrade levels${!p.me && p.mi ? ' · ' + (cfg && p.mi === cfg.id ? 'playing, thru ' + p.hi : 'in a match') : ''}</span></div>`).join('');
+  const host = amHost();
+  $('hostSet').hidden = !host;
+  if (host) {
+    seg($('mCourse'), COURSES.map((c) => [c.id, c.name]), MP.cfg.course, (v) => { MP.cfg.course = v; netPub(); renderLobby(); });
+    seg($('mHoles'), [['q3', 'Quick 3'], ['f9', 'Front 9'], ['b9', 'Back 9'], ['18', '18 holes']], MP.cfg.mode, (v) => { MP.cfg.mode = v; netPub(); renderLobby(); });
+    seg($('mDiff'), [['amateur', 'Amateur'], ['pro', 'Pro'], ['tour', 'Tour']], MP.cfg.diff, (v) => { MP.cfg.diff = v; netPub(); renderLobby(); });
+    seg($('mStats'), [[0, 'Own stats'], [1, 'Even field']], MP.cfg.even, (v) => { MP.cfg.even = v; netPub(); renderLobby(); });
+  }
+  const live = cfg && cfg.id && cfg.id !== MP.started && ps.some((p) => !p.me && p.mi === cfg.id);
+  const what = cfg ? `${COURSE_BY[cfg.course].name}, ${modeName(cfg.mode, COURSE_BY[cfg.course]).toLowerCase()} on ${DIFFS[cfg.diff].n}. ${cfg.even ? 'Even field: upgrades are off, everyone plays stock clubs and skills.' : 'Own stats: everyone brings their own upgrades.'}` : '';
+  $('mInfo').textContent = host ? what + (ps.length < 2 ? ' Send the invite link, or start on your own and others can join in.' : '') : live ? 'A match is under way: ' + what + ' Join in from the first hole.' : cfg ? 'Waiting for the host to start. Next up: ' + what : 'Waiting for the host…';
+  $('onStart').hidden = !host && !live;
+  $('onStart').textContent = host ? 'Start match' : 'Join the match';
+}
+async function joinRoom() {
+  const name = cleanName($('name').value); if (!name) { setMsg('Type a name first.', true); $('name').focus(); return; }
+  MP.name = name; store.set('name', name); store.set('color', MP.color);
+  let code = String($('room').value || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 17);
+  if (!code) code = String(1000 + Math.floor(Math.random() * 9000));
+  $('room').value = code; store.set('room', code);
+  $('onGo').disabled = true; setMsg('Connecting…');
+  try {
+    await withTimeout(Net.init(), 40000, NET_BLOCKED);
+    await Net.join(PREFIX + '-' + code);
+    // wait briefly for the room's players, so a match already running is seen as running, not as new
+    await new Promise((r) => setTimeout(r, 900));
+    netChanged();
+    MP.baseId = MP.cfg ? MP.cfg.id : 0;
+    MP.hb = setInterval(() => { netPub(); netChanged(); }, 4000);
+    setMsg(''); renderLobby();
+  } catch (e) { Net.leave(); setMsg(e.message || String(e), true); }
+  $('onGo').disabled = false;
+}
+function openOnline() {
+  $('name').value = MP.name; if (!$('room').value) $('room').value = store.get('room', '') || '';
+  renderLobby(); showScreen('online', 'title');
+}
+function startMatch(c) {
+  MP.started = c.id; MP.paid = 0; MP.bonus = "";
+  newRound(c.course, c.mode, c.diff, { seed: c.seed, match: c.id, even: c.even });
+}
+$('onGo').onclick = joinRoom;
+$('room').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoom(); });
+$('onBack').onclick = () => showScreen('title');
+$('onLeave').onclick = () => { Net.leave(); renderLobby(); };
+$('onStart').onclick = () => {
+  if (amHost()) { MP.cfg = Object.assign({}, MP.cfg, { id: 1 + Math.floor(Math.random() * 999999999), seed: Math.floor(Math.random() * 4294967295), t: Math.round(Net.now()) }); netPub(); startMatch(MP.cfg); }
+  else if (MP.cfg && MP.cfg.id) startMatch(MP.cfg);
+};
+$('copyInvite').onclick = () => { const t = $('inviteLink').textContent; try { navigator.clipboard.writeText(t).then(() => { $('copyInvite').textContent = 'Copied'; setTimeout(() => { $('copyInvite').textContent = 'Copy'; }, 1500); }); } catch (e) {} };
+// the end of a match: standings, and the win bonus once everyone still in the room has finished
+function renderMatchEnd() {
+  const r = GS.round, ps = matchPlayers(), all = ps.every((p) => p.done);
+  const rows = ps.map((p, i) => `<tr${p.me ? ' class="tot"' : ''}><td>${i + 1}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.done ? p.tot : '…'}</td><td>${toParStr(p.tp)}</td><td>${p.done ? 'Finished' : 'Thru ' + p.hi}</td></tr>`).join('');
+  let bonus = '';
+  if (all && ps.length > 1 && !MP.paid) {
+    MP.paid = 1;
+    const me = ps.find((p) => p.me), beat = ps.filter((p) => !p.me && p.tot > me.tot).length, won = ps.every((p) => p.me || p.tot >= me.tot);
+    const x = addXp(beat * XP_BEAT + (won ? XP_WIN : 0));
+    MP.bonus = x ? `${won ? 'You won! ' : ''}+${x} XP for beating ${beat} ${beat === 1 ? 'player' : 'players'}.` : 'No bonus this time.';
+  }
+  if (MP.bonus && MP.paid) bonus = ' ' + MP.bonus;
+  $('endMatch').innerHTML = `<p>${all ? (ps.length > 1 ? 'Final standings.' : 'Nobody else finished this match.') : 'Waiting for the others to finish. Stay here to collect the win bonus.'}${bonus}</p><table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th><th></th></tr>${rows}</table>`;
+  $('endXp').textContent = `Balance: ${CAR.xp.toLocaleString()} XP.`;
+}
+
 // ---------- start ----------
 function titleScene() {
   const c = COURSE_BY[SET.course] || COURSES[0];
@@ -4924,6 +5339,9 @@ function boot() {
   $('loading').hidden = true;
   if (SHOT) return shotSetup(SHOT);
   titleScene();
+  // an invite opens this page with #gt-<code>: fill in the room and point at the join button
+  const inv = /^#gt-([a-z0-9-]{1,17})$/.exec(location.hash);
+  if (inv) { openOnline(); $('room').value = inv[1]; setMsg('You were invited to room ' + inv[1] + '. Type your name and join.'); }
 }
 // ?shot=title|tee|green|flight|hud on localhost sets up scenes for the card pictures
 function shotSetup(kind) {
@@ -4941,7 +5359,7 @@ function shotSetup(kind) {
   }
   snapCam = true;
 }
-if (TEST) window.__fw = { GS, get H() { return H; }, CLUBS, COURSES, genHole, simulateShot, strike, swingPress, prepareShot, newRound, startHole, renderer, camera, scene, setPower, doStrike, store, info: () => renderer.info.render, frameMs: () => frameMs, endFlyover, nextHole, shotResult, flatCarry, speedFor };
+if (TEST) window.__fw = { GS, get H() { return H; }, CLUBS, COURSES, genHole, simulateShot, strike, swingPress, prepareShot, newRound, startHole, renderer, camera, scene, setPower, doStrike, store, info: () => renderer.info.render, frameMs: () => frameMs, endFlyover, nextHole, shotResult, flatCarry, speedFor, CAR, UPG_ALL, upCost, buyUpgrade, effCarry, winMul, downSpeed, openShop, Net, MP, startMatch, matchPlayers, onNode, holeOut };
 requestAnimationFrame(frame);
 setTimeout(boot, 30);
 </script>
