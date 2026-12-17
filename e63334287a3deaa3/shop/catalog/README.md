@@ -4,13 +4,14 @@ One file per game, named after the game's folder (`boostball.js`, `trivium.js`, 
 later, already named and priced, but **not on sale yet**. Nobody can buy, gift, open or wear them, and no page shows
 them.
 
-- **Nothing on the site loads these files.** Only `shop/tools/server-data.js` reads them (in name order, after
+- **No game or shop page loads these files.** `shop/tools/server-data.js` reads them (in name order, after
   `cosmetics.js` and `wallet.js`), and writes every item into `functions/_catalog.js` with its price and a 1 at the end
   that means "not on sale yet". The wallet refuses those items with reason `soon` (buy and gift), `owned.js` never counts
-  them, and no pack may hold one.
+  them, and no pack may hold one. The only page that reads them is the admin page's Pricing tab, in a sandbox, to show
+  and change their prices; it finds them through `files.json`, the list of files that `server-data.js` writes here.
 - A file whose name starts with `_` is skipped: `_example.js` is the template.
-- After changing a file, run `node e63334287a3deaa3/shop/tools/server-data.js` from the repo root and commit
-  `functions/_catalog.js` with it (`--check` fails until you do). `--prices <game>` prints a game's price list
+- After adding, changing or removing a file, run `node e63334287a3deaa3/shop/tools/server-data.js` from the repo root
+  and commit `functions/_catalog.js` and `files.json` with it (`--check` fails until you do). `--prices <game>` prints a game's price list
   (dollars and mangos by rarity, per slot) and checks everything, writing nothing.
 
 ## The format

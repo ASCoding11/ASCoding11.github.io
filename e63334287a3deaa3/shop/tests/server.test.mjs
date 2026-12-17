@@ -17,6 +17,10 @@ import * as chest from '../../../functions/api/wallet/chest.js';
 import * as gift from '../../../functions/api/wallet/gift.js';
 import * as seen from '../../../functions/api/wallet/seen.js';
 import * as tycoon from '../../../functions/api/wallet/tycoon.js';
+import * as prices from '../../../functions/api/prices.js';
+import { normalize, itemCost, productCost, usdToMangos as svUsdToMangos, _useAdminKey, resetPricesCache } from '../../../functions/_prices.js';
+import { pack as svPack, tycoonItem } from '../../../functions/_wallet.js';
+import { createRequire } from 'node:module';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const keys = await makeKeys();
@@ -26,7 +30,18 @@ const PRICES = {};
 Object.entries(CATALOG.EMERALDS).forEach(([k, e]) => { PRICES[k] = { id: 'price_' + k, unit_amount: e.cents, currency: 'usd', type: 'one_time', lookup_key: k }; });
 PRICES.boostball_flame = { id: 'price_bf', unit_amount: 299, currency: 'usd', type: 'one_time' };
 let W;   // this test's world: { fs, st }
-function world() { resetLimits(); W = { fs: fakeFirestore(), st: fakeStripe(JSON.parse(JSON.stringify(PRICES))) }; return W; }
+function world() { resetLimits(); resetPricesCache(); W = { fs: fakeFirestore(), st: fakeStripe(JSON.parse(JSON.stringify(PRICES))) }; return W; }
+// The admin key, for the live price tests: a key made fresh for this run (the real one's private half is never in the repo).
+const ADMIN = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+_useAdminKey(await crypto.subtle.exportKey('jwk', ADMIN.publicKey));
+// A price change signed the way the admin page signs it (ECDSA P-256, SHA-256, base64).
+async function signed(o, key) {
+  const r = typeof o === 'string' ? o : JSON.stringify(o);
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, (key || ADMIN).privateKey, new TextEncoder().encode(r));
+  return { r, sig: Buffer.from(sig).toString('base64') };
+}
+// A seeded random number source, so a failure can be run again.
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const realFetch = globalThis.fetch;
 globalThis.fetch = (u, o) => fakeFetch(keys, W.fs, W.st)(u, o);
 
@@ -365,12 +380,179 @@ test('products (Golf Tour XP packs): priced like Golf Clash, listed, not on sale
   assert.equal(bal(ALICE), 100000); assert.equal(ledger(ALICE).length, 0);
   CATALOG.PUBLIC = false;
 });
-test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles.js, tycoon-shop.js, a back-end catalogue file, Golf Tour\'s XP packs or the generated file changes', async () => {
+// ---------- Live prices: the admin page's Pricing tab (functions/_prices.js) ----------
+// A random but valid change: a scale, some currencies and rows, 300 single items, products and tycoon prices.
+function randomChange(R, t) {
+  const PR = CATALOG.PRICING, o = { k: 'prices', v: 1, t }, pick = (a) => a[Math.floor(R() * a.length)];
+  if (R() < 0.8) o.scale = Math.round((0.1 + R() * 2.9) * 1000) / 1000;
+  o.bench = {}; Object.keys(PR.BENCH).forEach(k => { if (R() < 0.3) o.bench[k] = [Math.max(1, Math.round(PR.BENCH[k][0] * (0.5 + R()))), Math.max(0.01, Math.round(PR.BENCH[k][1] * (0.5 + R()) * 100) / 100)]; });
+  o.rows = {}; PR.ROWS.forEach(r => { if (R() < 0.25) { let x = 0; o.rows[r[0] + ':' + r[1]] = r[3].map(a => (x = Math.max(x, Math.round(a * (0.3 + R() * 2) * 100) / 100 || 0.01))); } });
+  o.usd = {};
+  const ids = Object.keys(CATALOG.ITEMS).filter(id => !CATALOG.ITEMS[id][3]);
+  for (let i = 0; i < 300; i++) o.usd['item:' + pick(ids)] = pick(PR.LADDER);
+  Object.keys(CATALOG.PRODUCTS).forEach(g => Object.keys(CATALOG.PRODUCTS[g]).forEach(id => { if (R() < 0.5) o.usd['pr:' + g + ':' + id] = pick(PR.LADDER); }));
+  Object.keys(CATALOG.TYCOON.PASSES).forEach(g => Object.keys(CATALOG.TYCOON.PASSES[g]).forEach(id => { if (R() < 0.4) o.usd['ty:' + g + ':' + id] = Math.round((0.01 + R() * 20) * 100) / 100; }));
+  Object.keys(CATALOG.TYCOON.PRODUCTS).forEach(id => { if (R() < 0.4) o.usd['ty:' + id] = Math.round((0.01 + R() * 20) * 100) / 100; });
+  return o;
+}
+test('live prices: the server works out every item, pack, product and tycoon price exactly as the pages do, under random changes', async () => {
+  const require = createRequire(import.meta.url);
+  const { C } = require(path.join(ROOT, 'e63334287a3deaa3/shop/tools/server-data.js')).build();
+  const all = [].concat(C.SKINS, C.ACCESSORIES, C.GAME_ITEMS, C.SOON_ITEMS);
+  // tycoon-shop.js as the build sandbox runs it (CATALOG only), for its repricing.
+  const tctx = vm.createContext({}); tctx.window = tctx;
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'e63334287a3deaa3/tycoon-shop.js'), 'utf8'), tctx);
+  const TS = tctx.TycoonShop.CATALOG, tyMangos = (it) => (it.mg ? it.mg : it.em * 17);
+  const R = rng(20261217);
+  for (let k = 0; k < 8; k++) {
+    const O = normalize(randomChange(R, 1765000000000 + k), true);
+    assert.ok(Object.keys(O.usd).length > 100);
+    assert.equal(C.setPrices(JSON.parse(JSON.stringify(O))), true);
+    for (const it of all) assert.equal(itemCost(O, it.id), C.itemPrice(it), it.id + ' (change ' + k + ')');
+    for (const p of C.PACKS) assert.equal(svPack(p.id, O).price, C.pack(p.id).price, p.id);
+    for (const it of all.filter(x => !x.give && !x.soon).slice(0, 80)) assert.equal(svPack('item:' + it.id, O).price, C.pack('item:' + it.id).price, it.id);
+    for (const g of Object.keys(CATALOG.PRODUCTS)) for (const p of C.catalogProducts(g)) assert.equal(productCost(O, g, p.id), C.productPrice(p), g + ':' + p.id);
+    TS.reprice(JSON.parse(JSON.stringify(O)));
+    for (const g of Object.keys(TS.PASSES)) {
+      for (const it of TS.PASSES[g]) assert.equal(tycoonItem(g, it.id, O).price, tyMangos(it), g + ':' + it.id);
+      for (const it of TS.PRODUCTS) assert.equal(tycoonItem(g, it.id, O).price, tyMangos(it), g + ':' + it.id);
+    }
+  }
+  // Back to the code's prices: the same as the catalogue everywhere.
+  assert.equal(C.setPrices(null), true); TS.reprice(null);
+  for (const it of all) assert.equal(itemCost(null, it.id), C.itemPrice(it));
+  for (const p of C.PACKS) assert.equal(svPack(p.id).price, C.pack(p.id).price);
+  for (const g of Object.keys(TS.PASSES)) for (const it of TS.PASSES[g]) assert.equal(tycoonItem(g, it.id, null).price, tyMangos(it));
+  // An empty change is the code's prices too.
+  C.setPrices({ k: 'prices', v: 1, t: 1 });
+  for (const it of all.slice(0, 500)) assert.equal(C.itemPrice(it), CATALOG.ITEMS[it.id][4]);
+  C.setPrices(null);
+});
+test('live prices: saved only with the admin key\'s signature; replays, stale changes, far-off clocks and junk refused; the history keeps every save', async () => {
+  world();
+  const g0 = await call(prices, 'GET', 'prices');
+  assert.equal(g0.status, 200); assert.equal(g0.data.prices, null); assert.equal(g0.data.t, 0); assert.ok(Math.abs(g0.data.now - Date.now()) < 5000);
+  const t1 = Date.now() - 1000;
+  const c1 = { k: 'prices', v: 1, t: t1, scale: 0.5, usd: { ['item:' + ITEM_RARE]: 4.99, 'pr:fairwild:xp1000': 6.99 } };
+  const s1 = await signed(c1);
+  const p1 = await call(prices, 'POST', 'prices', { body: s1 });
+  assert.equal(p1.status, 200, JSON.stringify(p1.data)); assert.deepEqual(p1.data.prices, c1);
+  assert.deepEqual(doc('prices/live'), { r: s1.r, sig: s1.sig, t: t1 }); assert.deepEqual(doc('prices_log/' + t1), { r: s1.r, sig: s1.sig, t: t1 });
+  // The same signed text again (a replay from the public history): refused.
+  const again = await call(prices, 'POST', 'prices', { body: s1 });
+  assert.equal(again.status, 409); assert.equal(again.data.reason, 'stale');
+  // Another key, a changed text under the old signature, or no signature: refused.
+  const other = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  for (const body of [await signed(Object.assign({}, c1, { t: t1 + 1 }), other), { r: s1.r.replace('"scale":0.5', '"scale":0.1').replace(String(t1), String(t1 + 1)), sig: s1.sig },
+    { r: JSON.stringify(Object.assign({}, c1, { t: t1 + 1 })), sig: '' }, { r: s1.r }, { r: 5, sig: s1.sig }]) {
+    const r = await call(prices, 'POST', 'prices', { body });
+    assert.ok(r.status === 403 || r.status === 400, JSON.stringify(r.data)); assert.notEqual(r.data.ok, true);
+  }
+  // Signed more than 10 minutes from the server's clock: refused.
+  for (const t of [Date.now() - 11 * 60000, Date.now() + 11 * 60000]) {
+    const r = await call(prices, 'POST', 'prices', { body: await signed({ k: 'prices', v: 1, t }) });
+    assert.equal(r.status, 409); assert.equal(r.data.reason, 'clock');
+  }
+  // Junk, each refused with what is wrong, and nothing saved.
+  resetLimits();
+  const t2 = t1 + 500, give = Object.keys(CATALOG.ITEMS).find(id => CATALOG.ITEMS[id][3]);
+  for (const o of [{ usd: { 'item:nope': 0.99 } }, { usd: { ['item:' + ITEM_RARE]: 5 } }, { usd: { ['item:' + give]: 0.99 } }, { scale: 5 }, { scale: '1' },
+    { rows: { 'locker:skin': [5, 4, 3, 2, 1] } }, { rows: { 'locker:skin': [1, 2, 3, 4] } }, { rows: { 'locker:skin': [0, 2, 3, 4, 5] } }, { rows: { 'nope:x': [1, 2, 3, 4, 5] } },
+    { bench: { robux: [0, 4.99] } }, { bench: { robux: [400, 4.999] } }, { bench: { nope: [1, 1] } }, { extra: 1 }, { k: 'resets' }, { v: 2 },
+    { usd: { 'ty:heartwood:nope': 1 } }, { usd: { 'ty:cash5': 500 } }, { usd: { 'ty:cash5': 0.001 } }, { usd: { 'pr:fairwild:nope': 0.99 } }, { usd: { 'pr:fairwild:xp1000': 7 } }, { usd: { other: 1 } }]) {
+    resetLimits();
+    const r = await call(prices, 'POST', 'prices', { body: await signed(Object.assign({ k: 'prices', v: 1, t: t2 }, o)) });
+    assert.equal(r.status, 400, JSON.stringify(o)); assert.equal(r.data.reason, 'bad'); assert.ok(r.data.error.length > 5);
+  }
+  assert.deepEqual(doc('prices/live').t, t1);
+  // A second save, then the history: newest first, each with its changes.
+  const c2 = { k: 'prices', v: 1, t: t2, rows: { 'locker:skin': [300, 500, 800, 1100, 1700], 'boostball:decal': [100, 200, 400, 800, 2500] }, bench: { robux: [400, 3.99] }, usd: { 'ty:heartwood:x2': 3.49, 'ty:cash5': 0.15 } };
+  const p2 = await call(prices, 'POST', 'prices', { body: await signed(c2) });
+  assert.equal(p2.status, 200, JSON.stringify(p2.data));
+  const g = await call(prices, 'GET', 'prices?log=1');
+  assert.deepEqual(g.data.prices, c2); assert.equal(g.data.t, t2);
+  assert.deepEqual(g.data.log.map(x => x.t), [t2, t1]); assert.deepEqual(g.data.log[1].prices, c1);
+  // A save names the change it started from (base): when another save has come in since, nothing is saved, so one owner
+  // never quietly undoes the other's. With the base in force it goes through.
+  resetLimits();
+  const c3 = { k: 'prices', v: 1, t: t2 + 100, scale: 2 };
+  const st3 = await call(prices, 'POST', 'prices', { body: Object.assign(await signed(c3), { base: t1 }) });
+  assert.equal(st3.status, 409); assert.equal(st3.data.reason, 'stale'); assert.equal(doc('prices/live').t, t2);
+  for (const base of [-1, 1.5, '0', null]) assert.equal((await call(prices, 'POST', 'prices', { body: Object.assign(await signed(c3), { base }) })).status, 400, String(base));
+  const ok3 = await call(prices, 'POST', 'prices', { body: Object.assign(await signed(c3), { base: t2 }) });
+  assert.equal(ok3.status, 200, JSON.stringify(ok3.data)); assert.equal(doc('prices/live').t, t2 + 100);
+  // A stored change whose signature doesn't check is ignored: nobody but the admin key sets prices, even with write access.
+  W.fs.docs.set('prices/live', { fields: encFields({ r: JSON.stringify({ k: 'prices', v: 1, t: t2 + 5, scale: 0.1 }), sig: s1.sig, t: t2 + 5 }), v: 50 });
+  assert.equal((await call(prices, 'GET', 'prices')).data.prices, null);
+  // A body that is too big, or not JSON.
+  const big = await call(prices, 'POST', 'prices', { body: { r: 'x'.repeat(140000), sig: 'a' } });
+  assert.equal(big.status, 413);
+  const req = new Request('https://ascoding11.com/api/prices', { method: 'POST', headers: { Origin: 'https://ascoding11.github.io', 'Content-Type': 'application/json' }, body: '{nope' });
+  assert.equal((await prices.onRequestPost({ request: req, env })).status, 400);
+  // CORS: the site's own origins only.
+  const opt = prices.onRequestOptions({ request: new Request('https://ascoding11.com/api/prices', { method: 'OPTIONS', headers: { Origin: 'https://evil.example' } }), env });
+  assert.equal(opt.headers.get('Access-Control-Allow-Origin'), null);
+});
+test('live prices: the wallet charges them, sends them with its state, and never charges more than the page showed', async () => {
+  world(); CATALOG.PUBLIC = true;
+  seed(ALICE, { balance: 200000 }); seed(BOB, { balance: 0 });
+  const packId = Object.keys(CATALOG.PACKS).find(id => (CATALOG.PACKS[id].contents.items || []).length >= 2), inPack = CATALOG.PACKS[packId].contents.items[0];
+  const O = { k: 'prices', v: 1, t: Date.now() - 1000, usd: { ['item:' + ITEM_RARE]: 9.99, ['item:' + inPack]: 0.49, 'ty:heartwood:x2': 0.5, 'ty:cash5': 1.99 } };
+  assert.equal((await call(prices, 'POST', 'prices', { body: await signed(O) })).status, 200);
+  const NEW = svUsdToMangos(9.99);
+  assert.notEqual(NEW, RARE);
+  const w = await call(wallet, 'GET', 'wallet', { as: ALICE });
+  assert.equal(w.status, 200); assert.deepEqual(w.data.prices, O);
+  // The page still showed the old, lower price: nothing charged, and the new prices come back.
+  const a = await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: 'item:' + ITEM_RARE, expect: RARE } });
+  assert.equal(a.status, 409); assert.equal(a.data.reason, 'price'); assert.equal(a.data.price, NEW); assert.deepEqual(a.data.prices, O);
+  assert.equal(bal(ALICE), 200000); assert.equal(ledger(ALICE).length, 0);
+  // At the new price: charged exactly that, and the state carries the prices.
+  const b = await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: 'item:' + ITEM_RARE, expect: NEW } });
+  assert.equal(b.status, 200); assert.equal(b.data.spent, NEW); assert.equal(bal(ALICE), 200000 - NEW); assert.deepEqual(b.data.state.prices, O);
+  // A pack costs the sum of its items at their live prices; a page that showed more is charged the lower price.
+  const packNow = CATALOG.PACKS[packId].contents.items.reduce((t, id) => t + (id === inPack ? svUsdToMangos(0.49) : CATALOG.ITEMS[id][4]), 0);
+  assert.ok(packNow < CATALOG.PACKS[packId].price);
+  const c = await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: packId, expect: CATALOG.PACKS[packId].price } });
+  assert.equal(c.status, 200); assert.equal(c.data.spent, packNow);
+  // A gift is charged the live price too; an older page that sends no expect still pays the live price.
+  const gb = await call(gift, 'POST', 'wallet/gift', { as: ALICE, body: { what: 'item:' + ITEM_RARE, to: BOB, toName: 'Bob', fromName: 'Al' } });
+  assert.equal(gb.status, 200); assert.equal(gb.data.spent, NEW);
+  const gr = await call(gift, 'POST', 'wallet/gift', { as: ALICE, body: { what: 'item:' + ITEM_RARE2, to: BOB, toName: 'Bob', fromName: 'Al', expect: 1 } });
+  assert.equal(gr.status, 409); assert.equal(gr.data.reason, 'price');
+  // Tycoon: a pass and a product at their live prices; a raised one refused; junk expect refused.
+  const before = bal(ALICE);
+  const t = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'heartwood', what: 'x2', expect: svUsdToMangos(0.5) } });
+  assert.equal(t.status, 200); assert.equal(t.data.spent, svUsdToMangos(0.5));
+  const t2 = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'motherlode', what: 'cash5', expect: 1 } });
+  assert.equal(t2.status, 409); assert.equal(t2.data.reason, 'price');
+  const t3 = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'motherlode', what: 'cash5' } });
+  assert.equal(t3.status, 200); assert.equal(t3.data.spent, svUsdToMangos(1.99));
+  assert.equal(bal(ALICE), before - svUsdToMangos(0.5) - svUsdToMangos(1.99));
+  for (const expect of [-1, 1.5, '99', {}]) assert.equal((await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: 'item:' + ITEM_COMMON, expect } })).status, 400);
+  // Captains are never charged (and own everything), so a stale expect doesn't stop their free gifts.
+  const cg = await call(gift, 'POST', 'wallet/gift', { as: CAP, body: { what: 'item:' + ITEM_COMMON, to: BOB, toName: 'Bob', fromName: 'Cap', expect: 1 } });
+  assert.equal(cg.status, 200, JSON.stringify(cg.data)); assert.equal(cg.data.spent, 0);
+  // Back to the code's prices: an empty change.
+  assert.equal((await call(prices, 'POST', 'prices', { body: await signed({ k: 'prices', v: 1, t: Date.now() }) })).status, 200);
+  const w2 = await call(wallet, 'GET', 'wallet', { as: BOB });
+  assert.deepEqual(w2.data.prices, { k: 'prices', v: 1, t: JSON.parse(doc('prices/live').r).t });
+  const d = await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: 'item:' + ITEM_RARE2, expect: RARE } });
+  assert.equal(d.status, 200); assert.equal(d.data.spent, RARE);
+  // Firestore can't be read: nothing is sold at a price that may be old.
+  resetPricesCache();
+  const orig = W.fs.handle; W.fs.handle = (url, opts) => /prices\/live/.test(url) ? Promise.resolve(new Response('{}', { status: 500 })) : orig(url, opts);
+  const e = await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what: 'item:' + ITEM_COMMON } });
+  W.fs.handle = orig;
+  assert.equal(e.status, 503); assert.equal(e.data.reason, 'busy');
+  CATALOG.PUBLIC = false;
+});
+test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles.js, tycoon-shop.js, adminkey.js, a back-end catalogue file, Golf Tour\'s XP packs or a generated file changes', async () => {
   execFileSync('node', [path.join(ROOT, 'e63334287a3deaa3/shop/tools/server-data.js'), '--check'], { stdio: 'pipe' });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wallet-check-'));
   const copy = (f) => { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f)); };
   const backEnd = fs.readdirSync(path.join(ROOT, 'e63334287a3deaa3/shop/catalog')).filter(f => f.endsWith('.js')).map(f => 'e63334287a3deaa3/shop/catalog/' + f);
-  ['e63334287a3deaa3/cosmetics.js', 'e63334287a3deaa3/wallet.js', 'e63334287a3deaa3/miles.js', 'e63334287a3deaa3/tycoon-shop.js', 'e63334287a3deaa3/fairwild/index.html', 'namefilter.js', 'e63334287a3deaa3/shop/tools/server-data.js', 'functions/_catalog.js', 'functions/_captains.js', 'functions/_namefilter.js'].concat(backEnd).forEach(copy);
+  ['e63334287a3deaa3/cosmetics.js', 'e63334287a3deaa3/wallet.js', 'e63334287a3deaa3/miles.js', 'e63334287a3deaa3/tycoon-shop.js', 'e63334287a3deaa3/fairwild/index.html', 'namefilter.js', 'e63334287a3deaa3/shop/tools/server-data.js', 'functions/_catalog.js', 'functions/_captains.js', 'functions/_namefilter.js', 'e63334287a3deaa3/adminkey.js', 'functions/_adminkey.js', 'e63334287a3deaa3/shop/catalog/files.json'].concat(backEnd).forEach(copy);
   const run = () => { try { execFileSync('node', [path.join(tmp, 'e63334287a3deaa3/shop/tools/server-data.js'), '--check'], { stdio: 'pipe' }); return true; } catch (e) { return false; } };
   assert.equal(run(), true);
   const edits = [['e63334287a3deaa3/cosmetics.js', 'var PRICE_SCALE = 1;', 'var PRICE_SCALE = 0.5;'], ['e63334287a3deaa3/wallet.js', 'emeralds: 39, usd: 4.99', 'emeralds: 40, usd: 4.99'],
@@ -382,7 +564,9 @@ test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '1,000 XP', price: 750", "name: '1,000 XP', price: 950"],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '3,000 XP', price: 1900 }", "name: '3,000 XP', price: 1900, live: true }"],
     ['e63334287a3deaa3/fairwild/index.html', 'const XP_PACKS = { enabled: false,', 'const XP_PACKS = { enabled: true,'],
-    ['e63334287a3deaa3/fairwild/index.html', "{ id: 'xp8000', xp: 8000 }", "{ id: 'xp8000', xp: 9000 }"]];
+    ['e63334287a3deaa3/fairwild/index.html', "{ id: 'xp8000', xp: 8000 }", "{ id: 'xp8000', xp: 9000 }"],
+    ['e63334287a3deaa3/adminkey.js', '"x": "VAh7', '"x": "WAh7'], ['functions/_adminkey.js', '"x":"VAh7', '"x":"WAh7'],
+    ['e63334287a3deaa3/shop/catalog/files.json', '"2048.js",', ''], ['functions/_catalog.js', '"moon-walker": [ "common", "s", "Moon Walker", "", 357, 0, 5 ]', '"moon-walker": [ "common", "s", "Moon Walker", "", 357, 0, 6 ]']];
   for (const [f, a, b] of edits) {
     const p = path.join(tmp, f), was = fs.readFileSync(p, 'utf8');
     assert.ok(was.includes(a), f + ' has ' + a);
@@ -844,7 +1028,7 @@ test('tycoon: not enough emeralds, a backlog of grants, captains free, junk refu
 
 for (const [name, fn] of tests) {
   try { await fn(); passed++; console.log('ok   ' + name); }
-  catch (e) { console.log('FAIL ' + name + '\n     ' + (e.stack || e).toString().split('\n').slice(0, 4).join('\n     ')); process.exitCode = 1; }
+  catch (e) { console.log('FAIL ' + name + '\n     ' + (e.stack || e).toString().split("\n").slice(0, 7).join('\n     ')); process.exitCode = 1; }
 }
 globalThis.fetch = realFetch;
 console.log(passed + '/' + tests.length + ' passed');

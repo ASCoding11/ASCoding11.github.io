@@ -761,8 +761,12 @@
       });
     });
   }
+  // Live prices from the admin page's Pricing tab (functions/_prices.js): every state the server sends carries the changes
+  // in force (null: none), and cosmetics.js works its prices out again from them before the page redraws.
+  function livePrices(p) { try { var C = window.BackRoomCosmetics; if (C && C.setPrices) C.setPrices(p); } catch (e) {} }
   function adoptState(st) {
     if (!obj(st) || !int(st.balance)) return;
+    if (Object.prototype.hasOwnProperty.call(st, 'prices')) livePrices(st.prices);
     var before = SV.balance;
     SV.ready = true; SV.signedIn = true; SV.closed = false; SV.error = '';
     SV.balance = st.balance; SV.captain = !!st.captain; SV.test = !!st.test;
@@ -788,19 +792,24 @@
     return refreshing;
   }
   // One purchase, chest or gift. -> { ok: true, ... } or { ok: false, reason, message, need }
+  // reason 'price': an owner changed the price since the page showed it; nothing was charged and the page now shows the
+  // new prices (the server sends them with the refusal).
   function svPost(path, body) {
     if (!server()) return Promise.resolve({ ok: false, reason: 'off' });
     body.req = rid();                                          // the server does each request id once
     return apiCall(path, body).then(function (d) { if (d.state) adoptState(d.state); return d; }, function (e) {
       if (e.reason === 'signin') SV.signedIn = false;
+      if (e.reason === 'price' && e.data && Object.prototype.hasOwnProperty.call(e.data, 'prices')) { livePrices(e.data.prices); fire(SV.balance, 0, 'prices'); }
       return { ok: false, reason: e.reason || 'server', message: e.message, need: e.data && e.data.need };
     });
   }
-  function svBuy(what) { return svPost('wallet/buy', { what: String(what) }); }
-  function svChest(n) { return svPost('wallet/chest', { n: n }); }
+  // The price this page shows for what (whole mangos), sent as expect: the server never charges more than that.
+  function shown(what) { try { var C = window.BackRoomCosmetics, p = C && C.pack && C.pack(what); return p && int(p.price) ? p.price : undefined; } catch (e) { return undefined; } }
+  function svBuy(what) { return svPost('wallet/buy', { what: String(what), expect: shown(String(what)) }); }
+  function svChest(n) { return svPost('wallet/chest', { n: n, expect: shown('draw-' + n) }); }
   function svGift(what, to, toName, note) {
     if (!okUid(to)) return Promise.resolve({ ok: false, reason: 'self' });
-    return svPost('wallet/gift', { what: String(what), to: to, toName: cleanText(toName, 14), fromName: myName(), note: cleanText(note, NOTE_MAX) });
+    return svPost('wallet/gift', { what: String(what), to: to, toName: cleanText(toName, 14), fromName: myName(), note: cleanText(note, NOTE_MAX), expect: shown(String(what)) });
   }
   // Gift notices from the server: shown once, then marked seen.
   var shownN = {};

@@ -23,6 +23,9 @@
  *
  * The numbers (prices, packs, chest odds, emerald packs) are in _catalog.js, generated from the browser files by
  * e63334287a3deaa3/shop/tools/server-data.js; the captains are in _captains.js, generated from miles.js the same way.
+ * Prices an owner has changed on the admin page's Pricing tab (live prices, functions/_prices.js) are charged instead of
+ * the catalogue's, and sent with every wallet state (prices) so the pages show them. A buy or gift may say the price the
+ * page showed (expect, whole mangos): if the price has gone up since, nothing is charged (409 price, with the new prices).
  * Captains are never charged, own everything and are never paid refunds or rewards. While wallet.js's
  * PAYMENTS.enabled is false (CATALOG.PUBLIC), only captains may use any of this: the live captains' preview.
  */
@@ -30,6 +33,7 @@ import { DOCS, FS, googleToken, googleUser, json, cors, readBody, underLimit, st
 import { CATALOG } from './_catalog.js';
 import { OWNERS } from './_captains.js';
 import { NAMEFILTER } from './_namefilter.js';
+import { livePrices, currentPrices, itemCost, packCost, tycoonCost } from './_prices.js';
 
 export { CATALOG };
 export const MPE = CATALOG.MANGOS_PER_EMERALD;
@@ -86,13 +90,20 @@ export function notOnSale(what) {
   return !!(m && has(ITEMS, m[1]) && ITEMS[m[1]][5]);
 }
 // A pack by id, or one item on its own as 'item:<id>' at its own price (items a game gives itself aren't sold, and nor
-// are the ones not on sale yet).
-export function pack(id) {
+// are the ones not on sale yet). O: the live price changes (livePrices; null or left out: the catalogue's prices).
+export function pack(id, O) {
   id = String(id || '');
-  if (has(CATALOG.PACKS, id)) return Object.assign({ id }, CATALOG.PACKS[id]);
+  if (has(CATALOG.PACKS, id)) { const p = Object.assign({ id }, CATALOG.PACKS[id]); p.price = packCost(O, p); return p; }
   const m = /^item:(.{1,80})$/.exec(id), it = m && has(ITEMS, m[1]) ? ITEMS[m[1]] : null;
   if (!it || it[3] || it[5]) return null;
-  return { id, kind: 'one', name: it[2], price: itemPrice(it), contents: { items: [m[1]] } };
+  return { id, kind: 'one', name: it[2], price: O ? itemCost(O, m[1]) : itemPrice(it), contents: { items: [m[1]] } };
+}
+// The price the page showed (expect, whole mangos, optional): a price that has gone up since (an owner changed it on the
+// admin page) charges nothing and sends the page the prices now in force. A lower price is simply charged.
+function checkExpect(expect, price) {
+  if (expect === undefined || expect === null) return;
+  if (!int(expect) || expect < 0) throw new WErr(400, 'bad', 'Bad request.');
+  if (price > expect) throw new WErr(409, 'price', 'The price just changed. Check the new price and try again.', { price, prices: currentPrices() });
 }
 
 // ---------- Chest rolls: crypto randomness, the same unbiased roll as cosmetics.js ----------
@@ -212,11 +223,12 @@ function seenReq(w, req, now) {
   const ks = Object.keys(w.reqs).sort((a, b) => w.reqs[b] - w.reqs[a]);
   for (const k of ks.slice(REQ_MAX)) delete w.reqs[k];
 }
-// What the page is told: never reqs, never anything about another player.
+// What the page is told: never reqs, never anything about another player. prices: the live price changes in force (null:
+// the catalogue's prices), for the page's own price labels (cosmetics.js setPrices).
 export function view(w, uid, env) {
   w = w || blank(Date.now());
   return { balance: w.balance, captain: isCaptain(uid), owned: Object.keys(w.owned), notices: w.notices, grants: w.grants || [],
-    recent: w.recent.map(l => [l.t, l.d, l.b, l.w, l.r]), mangosPerEmerald: MPE, test: testMode(env), public: !!CATALOG.PUBLIC };
+    recent: w.recent.map(l => [l.t, l.d, l.b, l.w, l.r]), mangosPerEmerald: MPE, test: testMode(env), public: !!CATALOG.PUBLIC, prices: currentPrices() };
 }
 
 // ---------- Firestore REST, with transactions ----------
@@ -266,9 +278,10 @@ export async function walletGet(env, user) {
 // Buy a pack, one item ('item:<id>') or chests ('draw-1', 'draw-5', 'draw-10'), for yourself.
 export async function walletBuy(env, user, body, next) {
   if (notOnSale(body.what)) throw new WErr(409, 'soon', 'That isn’t on sale yet.');
-  const p = pack(body.what);
+  const p = pack(body.what, await livePrices(env));
   if (!p) throw new WErr(400, /^emeralds[-_]/.test(String(body.what || '')) ? 'money' : 'unknown', /^emeralds[-_]/.test(String(body.what || '')) ? 'Emeralds are bought with Buy emeralds.' : 'Unknown item.');
   const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
+  if (!cap) checkExpect(body.expect, p.price);
   next = next || cryptoNext();
   return transact(env, async get => {
     const now = Date.now(), writes = [];
@@ -292,7 +305,7 @@ export async function walletBuy(env, user, body, next) {
 export function walletChest(env, user, body, next) {
   const n = typeof body.n === 'number' || typeof body.n === 'string' ? Number(body.n) : NaN;   // not true, [5] or {}
   if (n !== 1 && n !== 5 && n !== 10) return Promise.reject(new WErr(400, 'bad', 'Chests come in 1, 5 or 10.'));
-  return walletBuy(env, user, { what: 'draw-' + n, req: body.req }, next);
+  return walletBuy(env, user, { what: 'draw-' + n, req: body.req, expect: body.expect }, next);
 }
 
 // Send an item, pack or chests to another player: the sender pays the same price, the recipient gets it (a chest is
@@ -302,11 +315,12 @@ export async function walletGift(env, user, body, next) {
   if (!UID_RE.test(to)) throw new WErr(400, 'recipient', 'Pick who to send it to.');
   if (to === user.uid) throw new WErr(400, 'self', 'You can’t send a gift to yourself.');
   if (notOnSale(what)) throw new WErr(409, 'soon', 'That isn’t on sale yet.');
-  const p = pack(what);
+  const p = pack(what, await livePrices(env));
   if (!p) throw new WErr(400, /^emeralds[-_]/.test(what) ? 'money' : 'unknown', /^emeralds[-_]/.test(what) ? 'Emeralds and mangos can’t be gifted.' : 'Unknown item.');
   if (isCaptain(to)) throw new WErr(409, 'captain', 'Captains already own everything.');
   const note = cleanNote(body.note), from = nameClean(cleanText(body.fromName, 14)) || 'A player', toName = nameClean(cleanText(body.toName, 14)) || 'a player';
   const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
+  if (!cap) checkExpect(body.expect, p.price);
   next = next || cryptoNext();
   return transact(env, async get => {
     const now = Date.now(), writes = [];
@@ -452,14 +466,15 @@ export async function reverseEmeralds(env, ev, at, fetchFn) {
 const TY = CATALOG.TYCOON || { GAMES: {}, PASSES: {}, PRODUCTS: {} };
 const GRANTS_MAX = 60, GRANTS_PER_GAME = 20, GRANT_ID_RE = /^[a-z0-9]{8,40}$/;
 function okGrant(x) { return !!(x && typeof x === 'object' && typeof x.id === 'string' && GRANT_ID_RE.test(x.id) && has(TY.GAMES, x.g) && typeof x.k === 'string' && int(x.t)); }
-export function tycoonItem(game, what) {
+// O: the live price changes (livePrices; null or left out: the catalogue's prices).
+export function tycoonItem(game, what, O) {
   game = String(game || ''); what = String(what || '');
   if (!has(TY.GAMES, game)) return null;
   const passes = has(TY.PASSES, game) ? TY.PASSES[game] : {};
   const pass = has(passes, what) ? passes[what] : null;
-  if (pass && int(pass.price) && pass.price >= 0) return { kind: 'pass', game, id: what, key: 'ty:' + game + ':' + what, name: TY.GAMES[game] + ': ' + pass.name, price: pass.price };
+  if (pass && int(pass.price) && pass.price >= 0) return { kind: 'pass', game, id: what, key: 'ty:' + game + ':' + what, name: TY.GAMES[game] + ': ' + pass.name, price: tycoonCost(O, game, what, 'pass', pass.price) };
   const prod = has(TY.PRODUCTS, what) ? TY.PRODUCTS[what] : null;
-  if (prod && int(prod.price) && prod.price >= 0) return { kind: 'product', game, id: what, key: 'ty:' + game + ':' + what, name: TY.GAMES[game] + ': ' + prod.name, price: prod.price };
+  if (prod && int(prod.price) && prod.price >= 0) return { kind: 'product', game, id: what, key: 'ty:' + game + ':' + what, name: TY.GAMES[game] + ': ' + prod.name, price: tycoonCost(O, game, what, 'product', prod.price) };
   return null;
 }
 // POST /api/wallet/tycoon  { game, what, req }  buys a pass or product; { game, claim: [grant ids] } claims grants.
@@ -481,9 +496,10 @@ export async function walletTycoon(env, user, body) {
       return { writes: [put(docPath('wallets', user.uid), w)], result: { ok: true, claimed, state: view(w, user.uid, env) } };
     });
   }
-  const it = tycoonItem(game, body.what);
+  const it = tycoonItem(game, body.what, await livePrices(env));
   if (!it) throw new WErr(400, 'unknown', 'Unknown item.');
   const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
+  if (!cap) checkExpect(body.expect, it.price);
   return transact(env, async get => {
     const now = Date.now(), writes = [];
     const w = clean(await get(docPath('wallets', user.uid)), now) || blank(now);
@@ -514,6 +530,8 @@ export function endpoint(fn) {
     if (!user) return json({ error: 'Buying needs a Google sign-in.', reason: 'signin' }, 401, h);
     if (!allowed(user.uid)) return json({ error: 'The shop isn’t open yet.', reason: 'closed' }, 403, h);
     if (!underLimit('w:' + user.uid, LIMITS.callsPerMinute)) return json({ error: 'That’s a lot of clicks. Wait a minute and try again.', reason: 'slow' }, 429, h);
+    // The live prices, so the state sent back (view) carries them. Without them nothing is sold (a price could be old).
+    try { await livePrices(env); } catch (e) { return json({ error: 'The shop is busy. Try again in a moment.', reason: 'busy' }, 503, h); }
     let body = {};
     if (request.method === 'POST') {
       const raw = await readBody(request, BODY_MAX);
