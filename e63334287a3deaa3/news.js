@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.107', title: 'Golf Tour: sharper detail everywhere', kind: 'feature',
+     cover: 'Rebuilt in detail', tags: ['Golf Tour', 'Graphics'], items: [
+      'A new golfer: a real face, a knit polo with collar and buttons, creased trousers, saddle shoes and hands that grip the club.',
+      'Trees rebuilt with bark, curved trunks, roots and layered boughs, and they sway in the wind.',
+      'Up close the ground has blades of grass, grains of sand, gravel and pine straw.',
+      'Bunkers have a turf lip and shade inside, so they look like real hollows.',
+      'A cloth flag with the hole number ripples in the wind over a proper white cup.',
+      'Every tee has a painted hole sign, a bench and its course\'s own markers. Fairways get 100, 150 and 200 posts and bunkers get rakes.',
+      'Mountains show ridges, mesas show worn cliffs, and the Gullcrest lodge has lit windows, verandas and chimneys.',
+      'On computers at High graphics, a soft glow and a little sharpening finish the picture.']},
     {date: '2026-12-17', version: '2.106.2', title: 'One Ranked player now makes the match ranked in every rated game', kind: 'fix',
      tags: ['Ranked'], items: [
       'If you chose Unranked and someone else in your online match chose Ranked, your rating now moves too. It used to work this way only in Boostball.',
