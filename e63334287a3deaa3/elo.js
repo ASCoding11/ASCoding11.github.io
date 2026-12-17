@@ -37,8 +37,9 @@
  * if any of them says Ranked (u: 0) the match is rated after all, the pill says why, and the result carries forced:
  * true. Only a node that says so forces it: no node, a node from a page older than this (no u) or one that couldn't be
  * read leaves the match unranked, as it was before. opp only lists opponents, so a team game also passes mates: [uids of the real teammates],
- * whose choice counts the same way (they are never rated against). Only the rating follows this: the other Leaderboard
- * stats of an Unranked player stay as stats.js leaves them.
+ * whose choice counts the same way (they are never rated against). The match's other Leaderboard stats follow the
+ * verdict too: stats.js holds an Unranked player's results back in a rated game until report() tells it (held, below)
+ * whether they are ranked or unranked.
  * A game whose players share their choice live does the check itself and passes ranked: true or false to report(), which
  * then looks nothing up (Boostball does; see BackRoomRanked.match in stats.js, which also makes ranked() true while such
  * a match is on, so there the stats count too).
@@ -225,6 +226,10 @@
   try { window.BackRoomLang && window.BackRoomLang.add({ 'Unranked match · rating unchanged': 'Partida sin ranking · tu puntaje queda igual',
     'Ranked match: another player chose Ranked': 'Partida con ranking: otro jugador eligió Con ranking' }); } catch (e) {}
 
+  // An Unranked player's match has its verdict: stats.js was holding the match's other results (wins, kills…) back, and
+  // now files them as ranked (another player's choice made the match ranked) or unranked. See "Held results" there.
+  function held(on) { try { var R = window.BackRoomRanked; if (R && R.game === GAME && R.settle) R.settle(!!on); } catch (e) {} }
+
   // ---------------- Reporting a match ----------------
   var lastId = null; try { lastId = sessionStorage.getItem('elo:last:' + GAME); } catch (e) {}
   var busy = false;
@@ -246,6 +251,7 @@
       // A game that shares the choices itself has said so (ranked: true or false); otherwise the others' nodes say.
       var rated = o.ranked === true || rankedNow(), ask = !rated && o.ranked == null && !!c, forced = false;
       var unranked = function () {
+        held(false);
         unrankedPill();
         try { document.dispatchEvent(new CustomEvent('backroom:elo', { detail: { game: GAME, unranked: true } })); } catch (e) {}
         return null;
@@ -270,6 +276,7 @@
       }
       return Promise.all([sync()].concat(reads)).then(function () {
         if (!rated && !forced) { busy = false; return unranked(); }
+        if (!rated) held(true);                                        // the match's other stats count as ranked too
         var sum = 0;
         opp.forEach(function (x) { sum += x.s - 1 / (1 + Math.pow(10, (x.r - rank.r) / 400)); });
         var K = rank.g < NEW_GAMES ? K_NEW : K_BASE, w = humanW(humans.length);

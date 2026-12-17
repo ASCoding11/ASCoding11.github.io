@@ -22,6 +22,14 @@
  * lap and race records have a season (SLIP_SEASON): only the current season's names are read, so a reset wipes them for everyone. Names are cleaned and
  * always shown as text. It signs in through party.js (window.Party), so "You" is the same person as in the panels above.
  *
+ * Ranked | Unranked | Total: a filter on every game's score boards (not Miles or a game's play time, which no mode
+ * changes). stats.js keeps what a player scores with a game's switch on Unranked apart from the rest, in the node's gu
+ * ({ <game folder>: { <stat>: number } }, the same names as g, no seconds and no Elo). parse checks it exactly like g
+ * (the same ranges, rates against the same play time, le and K/D) into the row's gu, and modeRows makes the Unranked and
+ * Total copies of the rows the boards are then drawn from (Total: running counts added up, bests the better, K/D again
+ * from the added counts). Everything else (miles, tier badges, #1 tags, the ace, mini badges, Aisles, the admin page)
+ * still reads the rows' own g, so it only ever counts ranked play. The filter starts on Ranked on every visit.
+ *
  * To add a board for a game: give the game a row in GAMES (folder, name, and its stats: key, label, format, unit, range,
  * for running counts a RATE per second played, for a best single round the all-time count it can't exceed), and make
  * sure stats.js publishes that key (README: stats.js).
@@ -88,6 +96,12 @@
     BackRoomLang.add({
       'Most miles flown across the Back Room, and the best in each game.': 'Las millas más voladas en The Back Room, y lo mejor de cada juego.',
       'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles',
+      'Ranked': 'Con ranking', 'Unranked': 'Sin ranking', 'Total': 'Total', 'Match type': 'Tipo de partida',
+      'Ranked: scores from ranked play. Badges and titles go by these boards.': 'Con ranking: puntajes de partidas con ranking. Las insignias y los títulos se deciden con estas tablas.',
+      'Unranked: scores from play with a game’s switch on Unranked, counted since December 2026. Elo is never unranked.': 'Sin ranking: puntajes de partidas con el interruptor del juego en Sin ranking, contados desde diciembre de 2026. El Elo nunca es sin ranking.',
+      'Total: ranked and unranked play together. Counts are added up and bests take the better of the two.': 'Total: partidas con y sin ranking juntas. Los conteos se suman y los récords toman el mejor de los dos.',
+      'Nobody has an unranked score here yet. Set the game to Unranked and play to be the first.': 'Nadie tiene un puntaje sin ranking aquí todavía. Pon el juego en Sin ranking y juega para ser el primero.',
+      'Elo only moves in ranked matches, so it has no unranked board.': 'El Elo solo cambia en partidas con ranking, así que no tiene tabla sin ranking.',
       'Refresh': 'Actualizar', 'Board': 'Tabla', 'Track': 'Pista', 'Time span': 'Período', 'This week': 'Esta semana', 'All time': 'Histórico',
       'Miles (all games)': 'Millas (todos los juegos)', 'Miles · all games · this week': 'Millas · todos los juegos · esta semana', 'Miles · all games · all time': 'Millas · todos los juegos · histórico',
       'The boards load when you scroll down to them.': 'Las tablas cargan cuando bajas hasta ellas.',
@@ -657,6 +671,56 @@
     });
     p.wk = wk; p.week = Math.min(t, p.total);
   }
+  // One game's stats as a node gives them (src: the game's entry under g, or under gu for unranked play; sk: its keys),
+  // checked. s: the seconds played in the game and ds: in the Daily Puzzles together, for the rates.
+  function checkStats(meta, src, sk, s, ds) {
+    var o = { s: s };
+    meta.st.forEach(function (st) {
+      var x = num(src[st.k]);
+      if (!(x > 0) || x < (st.lo || 0) || x > (st.hi || 1e6)) return;
+      if (st.rate) { var rs = st.rateOf ? ds : s; x = Math.floor(x); if (x > st.rate * rs + 5) x = Math.floor(st.rate * rs + 5); if (!(x > 0)) return; }
+      if (st.le || st.f === 'dur') { x = Math.floor(x); if (!(x > 0)) return; }   // whole rounds and seconds, so equal shows as a tie
+      o[st.k] = x;
+    });
+    // A best single round can't beat the all-time count it's part of (and needs one).
+    meta.st.forEach(function (st) { if (st.le && o[st.k] != null) { if (o[st.le] > 0) o[st.k] = Math.min(o[st.k], o[st.le]); else delete o[st.k]; } });
+    // K/D from the checked counts (never from the node itself), with enough kills, capped at hi.
+    meta.st.forEach(function (st) {
+      if (!st.kd) return;
+      var k = o[st.kd[0]] || 0, d = o[st.kd[1]] || 0;
+      delete o[st.k];
+      if (k >= st.min) o[st.k] = Math.min(st.hi, Math.round(k / Math.max(1, d) * 100) / 100);
+    });
+    if (meta.laps) {
+      // This season's records only, under their names without the season ('lap:s2:monza' is read as 'lap:monza'). A
+      // time from before the last reset (no season in its name, or another season) is never read.
+      var cur = {};
+      sk.forEach(function (k) { var m = SLIP_NAME.exec(k); if (m) cur[m[1] + ':' + m[2]] = src[k]; });
+      sk = Object.keys(cur); src = cur;
+      sk.forEach(function (k) {
+        var m = /^lap:([a-z0-9-]{1,20})$/.exec(k), t = m && TRACKS[m[1]], x = num(src[k]);
+        if (t && x >= t[1] * CUT_FLOOR && x <= 900) o[k] = x;
+      });
+      // Course records: 1–20 laps, no quicker than the track allows, and no quicker than this driver's own fastest lap
+      // there times the laps (every lap of a race also counts as a lap, so a record with no lap time is dropped).
+      sk.forEach(function (k) {
+        var m = /^rec:([a-z0-9-]{1,20}):([1-9]|1[0-9]|20)$/.exec(k), t = m && TRACKS[m[1]], x = num(src[k]);
+        var n = m ? +m[2] : 0, lap = m ? o['lap:' + m[1]] : 0;
+        if (t && lap > 0 && x >= t[1] * CUT_FLOOR * n && x >= (lap - 0.001) * n && x <= 900 * n) o[k] = x;
+      });
+      // The clean twins (no corner cut): a clean lap can't beat the driver's own fastest lap there, and a clean course
+      // record can't beat their course record over the same laps (every clean lap or race also counts for those).
+      sk.forEach(function (k) {
+        var m = /^clap:([a-z0-9-]{1,20})$/.exec(k), t = m && TRACKS[m[1]], x = num(src[k]), lap = m ? o['lap:' + m[1]] : 0;
+        if (t && lap > 0 && x >= lap - 0.001 && x <= 900) o[k] = x;
+      });
+      sk.forEach(function (k) {
+        var m = /^crec:([a-z0-9-]{1,20}):([1-9]|1[0-9]|20)$/.exec(k), x = num(src[k]), rec = m ? o['rec:' + m[1] + ':' + m[2]] : 0;
+        if (m && rec > 0 && x >= rec - 0.001 && x <= 900 * +m[2]) o[k] = x;
+      });
+    }
+    return o;
+  }
   function parse(uid, v, now) {
     if (!okUid(uid) || !v || typeof v !== 'object' || Array.isArray(v)) return null;
     var ts = num(v.ts);
@@ -708,6 +772,7 @@
       if (al.length) { p.al = {}; al.forEach(function (u) { p.al[u] = 1; }); }
     }
     var keys = Object.keys(v.g); if (keys.length > 80) return null;   // stats.js keeps at most 80 games (MAX_GAMES)
+    var ds = dailySecs(v.g, cap), ugu = v.gu && typeof v.gu === 'object' && !Array.isArray(v.gu) ? v.gu : null;
     for (var i = 0; i < keys.length; i++) {
       var meta = BY[keys[i]], src = v.g[keys[i]];
       if (!meta || !src || typeof src !== 'object' || Array.isArray(src)) continue;
@@ -715,50 +780,12 @@
       var s = Math.floor(num(src.s));
       if (!(s > 0)) s = 0;
       if (s > cap) return null;
-      var o = { s: s };
-      meta.st.forEach(function (st) {
-        var x = num(src[st.k]);
-        if (!(x > 0) || x < (st.lo || 0) || x > (st.hi || 1e6)) return;
-        if (st.rate) { var rs = st.rateOf ? dailySecs(v.g, cap) : s; x = Math.floor(x); if (x > st.rate * rs + 5) x = Math.floor(st.rate * rs + 5); if (!(x > 0)) return; }
-        if (st.le || st.f === 'dur') { x = Math.floor(x); if (!(x > 0)) return; }   // whole rounds and seconds, so equal shows as a tie
-        o[st.k] = x;
-      });
-      // A best single round can't beat the all-time count it's part of (and needs one).
-      meta.st.forEach(function (st) { if (st.le && o[st.k] != null) { if (o[st.le] > 0) o[st.k] = Math.min(o[st.k], o[st.le]); else delete o[st.k]; } });
-      // K/D from the checked counts (never from the node itself), with enough kills, capped at hi.
-      meta.st.forEach(function (st) {
-        if (!st.kd) return;
-        var k = o[st.kd[0]] || 0, d = o[st.kd[1]] || 0;
-        delete o[st.k];
-        if (k >= st.min) o[st.k] = Math.min(st.hi, Math.round(k / Math.max(1, d) * 100) / 100);
-      });
-      if (meta.laps) {
-        // This season's records only, under their names without the season ('lap:s2:monza' is read as 'lap:monza'). A
-        // time from before the last reset (no season in its name, or another season) is never read.
-        var cur = {};
-        sk.forEach(function (k) { var m = SLIP_NAME.exec(k); if (m) cur[m[1] + ':' + m[2]] = src[k]; });
-        sk = Object.keys(cur); src = cur;
-        sk.forEach(function (k) {
-          var m = /^lap:([a-z0-9-]{1,20})$/.exec(k), t = m && TRACKS[m[1]], x = num(src[k]);
-          if (t && x >= t[1] * CUT_FLOOR && x <= 900) o[k] = x;
-        });
-        // Course records: 1–20 laps, no quicker than the track allows, and no quicker than this driver's own fastest lap
-        // there times the laps (every lap of a race also counts as a lap, so a record with no lap time is dropped).
-        sk.forEach(function (k) {
-          var m = /^rec:([a-z0-9-]{1,20}):([1-9]|1[0-9]|20)$/.exec(k), t = m && TRACKS[m[1]], x = num(src[k]);
-          var n = m ? +m[2] : 0, lap = m ? o['lap:' + m[1]] : 0;
-          if (t && lap > 0 && x >= t[1] * CUT_FLOOR * n && x >= (lap - 0.001) * n && x <= 900 * n) o[k] = x;
-        });
-        // The clean twins (no corner cut): a clean lap can't beat the driver's own fastest lap there, and a clean course
-        // record can't beat their course record over the same laps (every clean lap or race also counts for those).
-        sk.forEach(function (k) {
-          var m = /^clap:([a-z0-9-]{1,20})$/.exec(k), t = m && TRACKS[m[1]], x = num(src[k]), lap = m ? o['lap:' + m[1]] : 0;
-          if (t && lap > 0 && x >= lap - 0.001 && x <= 900) o[k] = x;
-        });
-        sk.forEach(function (k) {
-          var m = /^crec:([a-z0-9-]{1,20}):([1-9]|1[0-9]|20)$/.exec(k), x = num(src[k]), rec = m ? o['rec:' + m[1] + ':' + m[2]] : 0;
-          if (m && rec > 0 && x >= rec - 0.001 && x <= 900 * +m[2]) o[k] = x;
-        });
+      var o = checkStats(meta, src, sk, s, ds);
+      // The same stats from unranked play (stats.js gu), checked the same way against the same play time. Never a rating.
+      var us = ugu ? ugu[keys[i]] : null;
+      if (us && typeof us === 'object' && !Array.isArray(us)) {
+        var uk = Object.keys(us);
+        if (uk.length <= MAX_STATS) { var uo = checkStats(meta, us, uk, s, ds); delete uo.s; delete uo.elo; if (Object.keys(uo).length) (p.gu || (p.gu = {}))[keys[i]] = uo; }
       }
       p.g[keys[i]] = o; p.total += s;
       if (s > p.topS) { p.topS = s; p.top = meta.n; }
@@ -796,6 +823,43 @@
   function better(st, a, b) { return !(a > 0) ? b : !(b > 0) ? a : low(st) ? Math.min(a, b) : Math.max(a, b); }
   function running(st) { return !!(st && (st.rate || st.sum) && !st.kd); }
   function apart(t, p) { if (!t.dev || !p.dev) return false; for (var k in p.dev) if (t.dev[k]) return false; return true; }
+  // One game's stats o merged into to: running counts added up when add says so, everything else the better; then K/D
+  // from the merged counts (as parse does), and a best round can't be more than its all-time count.
+  function foldStats(to, o, meta, add) {
+    Object.keys(o).forEach(function (sk) {
+      if (sk === 's') return;
+      var st = meta && meta.st.filter(function (x) { return x.k === sk; })[0];
+      if (add && running(st) && to[sk] > 0 && o[sk] > 0) { to[sk] = Math.min(st.hi || 1e6, to[sk] + o[sk]); return; }
+      to[sk] = better(st || { f: /^c?(lap|rec):/.test(sk) ? 'lap' : 'n' }, to[sk], o[sk]);
+    });
+    if (meta) meta.st.forEach(function (st) {
+      if (st.le && to[st.k] != null && to[st.le] > 0) to[st.k] = Math.min(to[st.k], to[st.le]);
+      if (!st.kd) return;
+      var kk = to[st.kd[0]] || 0, dd = to[st.kd[1]] || 0;
+      delete to[st.k];
+      if (kk >= st.min) to[st.k] = Math.min(st.hi, Math.round(kk / Math.max(1, dd) * 100) / 100);
+    });
+  }
+  // Ranked | Unranked | Total (the filter on a game's score boards): the rows as that mode sees them. 'r' is the rows
+  // themselves (ranked scores: what miles, badges and titles use, and all this file showed before the filter). 'u' and
+  // 't' are copies with each game's scores swapped for the unranked ones (gu), or for both together (counts added up,
+  // bests the better, K/D worked out again; the rating is ranked only). Play time is the same in every mode. Each copy
+  // keeps its row as `base`, for anything that must stay ranked (the tier badge).
+  function modeRows(list, mode) {
+    if (mode !== 'u' && mode !== 't') return list;
+    return list.map(function (p) {
+      var q = Object.create(p), g = {};
+      Object.keys(p.g).forEach(function (k) {
+        var u = p.gu && p.gu[k], o = { s: p.g[k].s };
+        if (mode === 't') Object.keys(p.g[k]).forEach(function (sk) { o[sk] = p.g[k][sk]; });
+        if (u && mode === 't') foldStats(o, u, BY[k], true);
+        else if (u) Object.keys(u).forEach(function (sk) { o[sk] = u[sk]; });
+        g[k] = o;
+      });
+      q.g = g; q.base = p;
+      return q;
+    });
+  }
   function fold(t, p) {
     var add = apart(t, p), tlg = t.v2 ? (t.lg || {}) : null, plg = p.v2 ? (p.lg || {}) : null, lg = {};
     var sum = (t.wadd != null ? t.wadd : t.v2) && p.v2; t.wadd = sum;   // this week: added up only while every node is version 2
@@ -804,21 +868,10 @@
       var ts = to.s, ps = o.s, tl = tlg ? Math.min(ts, tlg[k] || 0) : ts, pl = plg ? Math.min(ps, plg[k] || 0) : ps;
       to.s = ts + (ps - pl) + Math.max(0, pl - tl);
       if (Math.max(tl, pl) > 0) lg[k] = Math.max(tl, pl);
-      Object.keys(o).forEach(function (sk) {
-        if (sk === 's') return;
-        var st = meta && meta.st.filter(function (x) { return x.k === sk; })[0];
-        if (add && running(st) && to[sk] > 0 && o[sk] > 0) { to[sk] = Math.min(st.hi || 1e6, to[sk] + o[sk]); return; }
-        to[sk] = better(st || { f: /^c?(lap|rec):/.test(sk) ? 'lap' : 'n' }, to[sk], o[sk]);
-      });
-      // K/D from the merged counts (as parse does), and a best round can't be more than its all-time count.
-      if (meta) meta.st.forEach(function (st) {
-        if (st.le && to[st.k] != null && to[st.le] > 0) to[st.k] = Math.min(to[st.k], to[st.le]);
-        if (!st.kd) return;
-        var kk = to[st.kd[0]] || 0, dd = to[st.kd[1]] || 0;
-        delete to[st.k];
-        if (kk >= st.min) to[st.k] = Math.min(st.hi, Math.round(kk / Math.max(1, dd) * 100) / 100);
-      });
+      foldStats(to, o, meta, add);
     });
+    // Their unranked stats, the same way.
+    if (p.gu) { var tu = t.gu || (t.gu = {}); Object.keys(p.gu).forEach(function (k) { foldStats(tu[k] || (tu[k] = {}), p.gu[k], BY[k], add); }); }
     // The merged entry's legacy time, so the next account folded into it overlaps with the right amount. It stays a
     // version-2 entry only if both were.
     Object.keys(t.g).forEach(function (k) { if (!lg[k]) { var x = tlg ? Math.min(t.g[k].s, tlg[k] || 0) : t.g[k].s; if (x > 0) lg[k] = x; } });
@@ -1351,6 +1404,10 @@
   var $span = el('div', 'lbd-span'); $span.setAttribute('role', 'group'); $span.setAttribute('aria-label', 'Time span');
   [['week', 'This week'], ['all', 'All time']].forEach(function (x) { var b = el('button', '', x[1]); b.type = 'button'; b.setAttribute('data-s', x[0]); $span.append(b); });
   ctl.append($span);
+  // A game's score boards: scores from ranked play, unranked play, or both together (see modeRows).
+  var $mode = el('div', 'lbd-span lbd-mode'); $mode.setAttribute('role', 'group'); $mode.setAttribute('aria-label', 'Match type'); $mode.hidden = true;
+  [['r', 'Ranked'], ['u', 'Unranked'], ['t', 'Total']].forEach(function (x) { var b = el('button', '', x[1]); b.type = 'button'; b.setAttribute('data-m', x[0]); $mode.append(b); });
+  ctl.append($mode);
   var $chips = el('div', 'lbd-chips'); $chips.setAttribute('role', 'group'); $chips.setAttribute('aria-label', 'Board');
   var $h = el('h3', 'lbd-h');
   var $list = el('ol', 'lbd-list'); $list.setAttribute('aria-label', 'Leaderboard');
@@ -1362,10 +1419,12 @@
   var $season = el('p', 'lbd-note', 'Season ' + SLIP_SEASON + ': Slipstream’s lap and race records were reset on ' + SLIP_RESET + ', after track fixes and gentler barriers made older times unfair to compare. Times set before then no longer count. Elo and play time were kept.'); $season.hidden = true;
   // What This week / All time counts, on the boards with the toggle.
   var $spanNote = el('p', 'lbd-note'); $spanNote.hidden = true;
+  // What Ranked / Unranked / Total shows, on the boards with that filter.
+  var $modeNote = el('p', 'lbd-note'); $modeNote.hidden = true;
   // Slipstream's time boards only: who holds the Slipstream ace (see ace) and the rule, or that it is unclaimed. Shell
   // Crackers' Kills (all time) board: the same for Top Cracker (see cracker).
   var $ace = el('p', 'lbd-ace'); $ace.hidden = true;
-  box.append(top, $tabs, ctl, $chips, $h, $ace, $list, $msg, $rule, $season, $spanNote, $note);
+  box.append(top, $tabs, ctl, $chips, $h, $ace, $list, $msg, $rule, $season, $spanNote, $modeNote, $note);
   sec.append(box);
 
   // Game mode: the panel. Its own colours and type, since a game page has none of the hub's CSS variables.
@@ -1436,7 +1495,15 @@
   if (GAME && BY[GAME] && view.g !== GAME) view = { g: GAME, b: '', t: '' };
   $sel.value = view.g;
   view.span = ls('lb:span') === 'all' ? 'all' : 'week';   // This week unless this browser picked All time
+  view.mode = 'r';                                        // Ranked on every visit: the boards that count
   var people = null, myUid = '', loading = false, lastLoad = 0;
+  // The rows the current board is drawn from: people itself, or its Unranked or Total copies (made once per read).
+  var shown = [], modes = { src: null };
+  function peopleFor(mode) {
+    if (!people || (mode !== 'u' && mode !== 't')) return people;
+    if (modes.src !== people) modes = { src: people };
+    return modes[mode] || (modes[mode] = modeRows(people, mode));
+  }
   // everyone: the entries before collapse (for tops). FRESH: how long a read that miles.js asked for early stands in for
   // the section's own first read.
   var everyone = null, pushing = false, FRESH = 5 * 60000;
@@ -1518,7 +1585,7 @@
   // The track menu: tracks with times first (most drivers first, with the count), then the rest.
   var trkSig = '';
   function fillTracks() {
-    var ts = trackStats(people || []), sig = JSON.stringify(ts.count);
+    var ts = trackStats(shown), sig = JSON.stringify(ts.count);
     // The first pick is the track most people have a time on, so it waits for the data (before that, the first track
     // in the list would be chosen and kept, even once the boards had loaded).
     if (!TRACKS[view.t] && people) view.t = ts.order[0];
@@ -1536,7 +1603,7 @@
     $trk.value = view.t;
   }
   // Someone is on this board.
-  function filled(b) { return !!b.all || (people || []).some(function (p) { var o = p.g[view.g]; return o && o[b.k] > 0; }); }
+  function filled(b) { return !!b.all || shown.some(function (p) { var o = p.g[view.g]; return o && o[b.k] > 0; }); }
   function row(r) {
     var li = el('li', 'lbd-r' + (isMe(r.p.uid) ? ' me' : ''));
     var who = el('span', 'lbd-who'), nm = el('span', 'lbd-nm');
@@ -1545,7 +1612,7 @@
     who.append(nm);
     // The status tier (miles.js) from this same checked node, then "Most: <game>" on the Miles board.
     var ex = el('span', 'lbd-ex'), badge = null;
-    if (window.BackRoomMiles) { try { badge = BackRoomMiles.badge(BackRoomMiles.of(r.p)); } catch (e) { badge = null; } }
+    if (window.BackRoomMiles) { try { badge = BackRoomMiles.badge(BackRoomMiles.of(r.p.base || r.p)); } catch (e) { badge = null; } }   // (always from the ranked row)
     if (badge) ex.append(badge);
     if (r.extra) ex.append(r.extra);
     if (badge || r.extra) who.append(ex);
@@ -1584,15 +1651,19 @@
       Array.prototype.forEach.call($abd.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-a') === view.g)); });
     }
     if (onAisles) {   // an Aisle board: aisles.js fills the heading, list, note and message
-      tlbl.hidden = $span.hidden = $rule.hidden = $season.hidden = $ace.hidden = true; $list.textContent = ''; $spanNote.hidden = true;
+      tlbl.hidden = $span.hidden = $rule.hidden = $season.hidden = $ace.hidden = $mode.hidden = $modeNote.hidden = true; $list.textContent = ''; $spanNote.hidden = true;
       if (window.BackRoomAisles && BackRoomAisles.board) BackRoomAisles.board({ g: view.g, list: $list, h: $h, chips: $chips, note: $spanNote, say: say });
       else { $h.textContent = AISLE[view.g]; say('Loading the Aisles…'); }
       return;
     }
     var slip = view.g !== 'all' && BY[view.g].laps;
+    // The rows this board is drawn from: a game's boards follow the Ranked | Unranked | Total filter (play time is the
+    // same in all three); Miles is always the ranked rows.
+    var md = view.g === 'all' ? 'r' : view.mode;
+    shown = peopleFor(md) || [];
     tlbl.hidden = !slip;
     if (slip) fillTracks();
-    var boards = view.g === 'all' ? [] : boardsFor(view.g, people || [], view.t);
+    var boards = view.g === 'all' ? [] : boardsFor(view.g, shown, view.t);
     var st = null;
     for (var i = 0; i < boards.length; i++) if (bid(boards[i]) === view.b) st = boards[i];
     if (st && people && !picked && st.k !== 's' && !filled(st)) st = null;
@@ -1611,7 +1682,16 @@
     var crackB = view.g === 'shell-crackers' && view.st && view.st.k === 'kills';
     // A game's main board (topBoards): who holds that game's mini badge, the same kind of line.
     var topB = !crackB && $season.hidden && view.st ? topBoards().filter(function (b) { return b.d === view.g && b.boards.some(function (f) { return f.st.k === view.st.k; }); })[0] : null;
-    $ace.hidden = ($season.hidden && !crackB && !topB) || !people;
+    // The filter shows on score boards only (not Miles or a game's play time, which no mode changes).
+    var scores = !!view.st;
+    $mode.hidden = !scores; $modeNote.hidden = !scores;
+    if (!scores) md = 'r';
+    [].forEach.call($mode.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === md)); });
+    $modeNote.textContent = md === 'u' ? 'Unranked: scores from play with a game’s switch on Unranked, counted since December 2026. Elo is never unranked.'
+      : md === 't' ? 'Total: ranked and unranked play together. Counts are added up and bests take the better of the two.'
+      : 'Ranked: scores from ranked play. Badges and titles go by these boards.';
+    // (the badge lines below are decided by the ranked boards, so they only show there)
+    $ace.hidden = ($season.hidden && !crackB && !topB) || !people || md !== 'r';
     if (!$ace.hidden) {
       $ace.textContent = '';
       if (crackB) $ace.append(el('b', '', 'Top Cracker: '), crackerLine(cracker(people, everyone), isMe));
@@ -1627,16 +1707,16 @@
         : 'All time: miles from time spent playing plus points for wins and bests, the same miles as each player’s status tier.')
       : (wk ? 'This week counts miles from play time in this game since Monday.' : 'All time: miles from time spent playing this game.');
     if (!$spanNote.textContent) $spanNote.hidden = true;
-    $h.textContent = (miles ? 'Miles · all games' : BY[view.g].n + ' · ' + st.l) + (spans ? (wk ? ' · this week' : ' · all time') : '');
+    $h.textContent = (miles ? 'Miles · all games' : BY[view.g].n + ' · ' + st.l) + (spans ? (wk ? ' · this week' : ' · all time') : md === 'u' ? ' · unranked' : md === 't' ? ' · ranked + unranked' : '');
     $list.textContent = '';
     if (!people) return;
     if (view.st && view.st.all) {
-      var trs = trackRows(people), have = trs.filter(function (r) { return r.p; }).length;
+      var trs = trackRows(shown), have = trs.filter(function (r) { return r.p; }).length;
       trs.forEach(function (r) { $list.append(trackRow(r)); });
       say(have ? 'Fastest lap on ' + have + ' of ' + trs.length + ' tracks so far this season. Pick a track for its full board.' : 'No lap times on any track yet this season. Race to set the first.');
       return;
     }
-    var list = rows(view, people), hours = !view.st;
+    var list = rows(view, shown), hours = !view.st;
     list.forEach(function (r) {
       if (miles) r.fmt = fmtN(r.v) + ' mi';
       // A game's play-time board: its seconds as miles (miles.js's HOUR an hour), in the same order. Players never see hours.
@@ -1647,6 +1727,8 @@
     if (mine >= TOP) { var gap = el('li', 'lbd-gap', '···'); gap.setAttribute('aria-hidden', 'true'); $list.append(gap, row(list[mine])); }
     if (!list.length) say(miles ? (wk ? 'Nobody has played this week yet. Play any game for a minute to get on it.' : 'Nobody’s on the board yet. Play any game for a minute to get on it.')
       : wk ? 'Nobody has played ' + BY[view.g].n + ' this week yet. Pick All time to see everyone.'
+      : md === 'u' && view.st && view.st.f === 'elo' ? 'Elo only moves in ranked matches, so it has no unranked board.'
+      : md === 'u' ? 'Nobody has an unranked score here yet. Set the game to Unranked and play to be the first.'
       : view.st && view.st.cleanB ? 'No clean ' + (view.st.laps ? view.st.laps + '-lap race' : 'lap') + ' at ' + view.st.track + ' yet this season. Drive one without cutting a corner to set it.'
       : view.st && view.st.laps ? 'No course record at ' + view.st.track + ' over ' + view.st.laps + (view.st.laps === 1 ? ' lap' : ' laps') + ' yet this season. Finish a race of that length there to set one.'
       : view.st && view.st.track ? 'No lap times at ' + view.st.track + ' yet this season. Race there to set one.'
@@ -1677,6 +1759,12 @@
   $span.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-s]'); if (!b) return;
     view.span = b.getAttribute('data-s') === 'all' ? 'all' : 'week'; ls('lb:span', view.span); draw();
+  });
+  $mode.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-m]'); if (!b) return;
+    var m = b.getAttribute('data-m'); view.mode = m === 'u' || m === 't' ? m : 'r';
+    picked = true;                                         // stay on this board, even where the new mode has nobody on it
+    draw();
   });
   $chips.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-b]'); if (!b) return;
@@ -1722,6 +1810,6 @@
   try { if (window.BackRoomMiles && BackRoomMiles.needTops) BackRoomMiles.needTops(); } catch (e) {}
 
   // Test hook for the automated checks; harmless in normal play.
-  if (navigator.webdriver) window.__lb = { get people() { return people; }, get view() { return view; }, get myUid() { return myUid; }, parse: parse, collapse: collapse, rows: rows, milesOf: milesOf, $span: $span, trackRows: trackRows, boardsFor: boardsFor, fmt: fmt, BY: BY, load: function () { lastLoad = 0; return load(); }, draw: draw, set top(n) { TOP = n; }, setResets: function (r) { RESETS = r || {}; }, PATH: PATH, EPOCH: EPOCH,
+  if (navigator.webdriver) window.__lb = { get people() { return people; }, peopleFor: peopleFor, modeRows: modeRows, $mode: $mode, $modeNote: $modeNote, get view() { return view; }, get myUid() { return myUid; }, parse: parse, collapse: collapse, rows: rows, milesOf: milesOf, $span: $span, trackRows: trackRows, boardsFor: boardsFor, fmt: fmt, BY: BY, load: function () { lastLoad = 0; return load(); }, draw: draw, set top(n) { TOP = n; }, setResets: function (r) { RESETS = r || {}; }, PATH: PATH, EPOCH: EPOCH,
     feed: function (val, now) { take(val || {}, now || Date.now()); say(''); draw(); }, tops: tops, ace: ace, aceLine: aceLine, cracker: cracker, crackerLine: crackerLine, gameTops: gameTops, gameTopLine: gameTopLine, capTops: capTops, topBoards: topBoards, $ace: $ace, get lastLoad() { return lastLoad; }, set lastLoad(t) { lastLoad = t; } };
 })();
