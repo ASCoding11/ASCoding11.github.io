@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.112.2', title: 'The app is now called ASCoding', kind: 'fix',
+     items: [
+      'Installing the site as an app now names it ASCoding on your home screen, dock and app list.']},
     {date: '2026-12-17', version: '2.112.1', title: 'New ASCoding icon', kind: 'fix',
      items: [
       'The tab icon and the installed app icon are now the new tiger and bird logo.',

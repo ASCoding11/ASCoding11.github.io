@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The app is now called ASCoding": "La app ahora se llama ASCoding",
+    "Installing the site as an app now names it ASCoding on your home screen, dock and app list.": "Al instalar el sitio como app, ahora se llama ASCoding en tu pantalla de inicio, dock y lista de apps.",
     "New ASCoding icon": "Nuevo icono de ASCoding",
     "The tab icon and the installed app icon are now the new tiger and bird logo.": "El icono de la pestaña y el de la app instalada ahora son el nuevo logo de tigre y pájaro.",
     "The installed app opens on a black background.": "La app instalada se abre con fondo negro.",
