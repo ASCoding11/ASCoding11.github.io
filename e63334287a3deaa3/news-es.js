@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tab icon: no black box, bigger logo": "Icono de pestaña: sin caja negra, logo más grande",
+    "The tiger and bird in your browser tab now sit on a clear background and fill the whole icon.": "El tigre y el pájaro de la pestaña del navegador ahora tienen fondo transparente y llenan todo el icono.",
     "Battle Royale: rocks and trees block you where you see them": "Battle Royale: las rocas y los árboles te frenan donde los ves",
     "Battle Royale": "Battle Royale",
     "Rocks and boulders now stop you at their real edge, not at an invisible box around them. No more getting stuck under an overhang or sinking into a rock's side.": "Las rocas y las peñas ahora te frenan en su borde real, no en una caja invisible a su alrededor. Ya no te quedas atascado bajo un saliente ni te hundes en el costado de una roca.",

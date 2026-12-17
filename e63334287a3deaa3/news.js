@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.113.2', title: 'Tab icon: no black box, bigger logo', kind: 'fix',
+     items: [
+      'The tiger and bird in your browser tab now sit on a clear background and fill the whole icon.']},
     {date: '2026-12-17', version: '2.113.1', title: 'Battle Royale: rocks and trees block you where you see them', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Rocks and boulders now stop you at their real edge, not at an invisible box around them. No more getting stuck under an overhang or sinking into a rock\'s side.',
