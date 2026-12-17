@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.112.1', title: 'New ASCoding icon', kind: 'fix',
+     items: [
+      'The tab icon and the installed app icon are now the new tiger and bird logo.',
+      'The installed app opens on a black background.']},
     {date: '2026-12-17', version: '2.112', title: 'Golf Tour: upgrades and online matches', kind: 'feature',
      cover: 'Level up, play friends', tags: ['Golf Tour'], items: [
       'Earn XP on every hole, with more for birdies, eagles, full rounds and harder difficulty.',

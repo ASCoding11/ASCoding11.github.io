@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New ASCoding icon": "Nuevo icono de ASCoding",
+    "The tab icon and the installed app icon are now the new tiger and bird logo.": "El icono de la pestaña y el de la app instalada ahora son el nuevo logo de tigre y pájaro.",
+    "The installed app opens on a black background.": "La app instalada se abre con fondo negro.",
     "Golf Tour: upgrades and online matches": "Golf Tour: mejoras y partidas en línea",
     "Level up, play friends": "Sube de nivel, juega con amigos",
     "Golf Tour": "Golf Tour",
