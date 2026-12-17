@@ -219,7 +219,7 @@ function Effect(o){
   function warm(){
     const b=build();
     try{o.scene.add(group);const tmp=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),rimMat);group.add(tmp);
-      o.renderer.compile(o.scene,o.camera());group.remove(tmp);tmp.geometry.dispose()}catch(e){}
+      o.renderer.compile(o.scene,o.camera());if(G.warmDraw)G.warmDraw(group,o.scene,o.camera(),o.renderer);group.remove(tmp);tmp.geometry.dispose()}catch(e){}
     o.scene.remove(group);
   }
 

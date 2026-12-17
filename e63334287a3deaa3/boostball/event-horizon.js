@@ -120,7 +120,7 @@ function Effect(o){
     cg.rotateX(-Math.PI/2);cg.translate(0,o.ceiling.y,0);group.add(new THREE.Mesh(cg,shellMat));
   }
   // compile the shader ahead of time, so the first goal does not stall a frame
-  function warm(){try{o.scene.add(group);o.renderer.compile(o.scene,o.camera())}catch(e){}o.scene.remove(group)}
+  function warm(){try{o.scene.add(group);o.renderer.compile(o.scene,o.camera());if(G.warmDraw)G.warmDraw(group,o.scene,o.camera(),o.renderer)}catch(e){}o.scene.remove(group)}
 
   // ---- the sound: a soft deep swell, a rising shimmer, a chord that hangs in the air; a falling sigh as it rolls back ----
   function sound(back){

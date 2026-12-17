@@ -589,7 +589,7 @@ const GIFTS=[
   {id:'bb-goal-sandworm',no:47,name:'Sandworm',owner:'the Captains',file:'sandworm.js',make:'BoostballSandworm',test:'sandworm',key:'gift-sandworm',
     about:'When you score, a sandstorm rolls over that end of the arena, the sand in front of the goal bulges and a giant sandworm bursts out, swallows the ball whole and dives back under before the storm clears. Everyone in the match sees it.'},
   {id:'bb-goal-doomfire',no:48,name:'Doomfire',owner:'the Captains',file:'doomfire.js',make:'BoostballDoomfire',test:'doomfire',key:'gift-doomfire',
-    about:'When you score, a ring of green runes burns into the pitch, green lightning cracks down from a black storm cloud and a blast of emerald fire tears the ground open, then an iron-masked sorcerer king in a green cloak rises in the smoke with green energy crackling between his hands. Everyone in the match sees it.'}
+    about:'When you score, a ring of green runes burns into the pitch, green lightning cracks down from a black storm cloud and a blast of emerald fire tears the ground open. A towering sorcerer king in an iron crown rises out of the fire, catches lightning in both fists, throws it down at the pitch in a ring of fire and burns away. Everyone in the match sees it.'}
 ];
 for(const g of GIFTS){g.fx=null;g.asked=false}
 const giftById=id=>GIFTS.find(g=>g.id===id)||null,giftByNo=no=>no?GIFTS.find(g=>g.no===no)||null:null;
@@ -2252,6 +2252,25 @@ for(const m of [fxRingM,fxGround]){m.visible=false;m.frustumCulled=false;m.rende
 // added up front at zero brightness, so the materials are compiled with it and an explosion doesn't stall a frame
 const fxLight=new THREE.PointLight(0xffffff,0,75,1.4);scene.add(fxLight);
 const boom={t:9,live:0,team:0,n:0,at:new V3()};
+// Drawing a celebration ahead of time. renderer.compile() builds a material's program, but the graphics driver leaves
+// part of that work, and sending the geometry and pictures to the card, to the first real draw: so the first goal of
+// each kind stalled for a frame or several, right as the explosion started. warmDraw draws everything under obj (one
+// object or a list; shown or not) once, clipped to a single pixel of the picture, which the next frame paints over.
+// It is used for the fireball below (a moment after the page loads), by each exclusive gift's warm() and by kit.js
+// for the goal explosions the cars in the match wear (kitWarm).
+const _wsc=new THREE.Vector4();
+function warmDraw(obj,sc,cam,rdr){
+  sc=sc||scene;cam=cam||camera;rdr=rdr||renderer;
+  const L=Array.isArray(obj)?obj:[obj],vis=[],put=[];
+  try{
+    for(const o of L){if(!o.parent){sc.add(o);put.push(o)}o.traverse(x=>{vis.push(x,x.visible);x.visible=true})}
+    const on=rdr.getScissorTest();rdr.getScissor(_wsc);
+    rdr.setScissor(0,0,1,1);rdr.setScissorTest(true);
+    try{rdr.render(sc,cam)}finally{rdr.setScissor(_wsc);rdr.setScissorTest(on)}
+  }catch(e){}
+  finally{for(let i=0;i<vis.length;i+=2)vis[i].visible=vis[i+1];for(const o of put)sc.remove(o)}
+}
+window.addEventListener('load',()=>setTimeout(()=>warmDraw([fxPoints,fxRingM,fxGround]),1500));
 function fxColours(){
   const u=fxMat.uniforms;
   for(let t=0;t<2;t++){const T=TEAM[t];u.uHot.value[t].setHex(T.flame[0]).lerp(_pc.setHex(0xffffff),.15);u.uMid.value[t].setHex(T.col);u.uDark.value[t].setHex(T.dark).multiplyScalar(.55)}
@@ -4147,7 +4166,7 @@ function stepVisuals(dt,now,freeze){
     if(c.vel.length()>=SUPER&&c.demo<=0&&!freeze&&Math.random()<.6)superTrail(c);
   }
   padsVisual(now,clock);
-  if(!freeze){updateParts(dt);updateRings(dt);updateFx(dt);if(KIT)KIT.update(dt)}
+  if(!freeze){updateParts(dt);updateRings(dt);updateFx(dt);if(KIT){KIT.update(dt);kitWarm()}}
   updateSkids(clock);
   updateCamera(dt);
   if(!freeze)for(const g of GIFTS)if(g.fx)g.fx.update(dt);   // the gifts: after everything else has moved, so they can dress the cars as drawn
@@ -4167,7 +4186,7 @@ if(inv){setMsg('You were invited to room bb-'+inv[1]+'. Press Play in room to jo
 
 // ---- fetching kit.js (see KIT near the top) ----
 // What the kit is lent from this page. It only draws: nothing here lets it touch the physics, the ball or the room.
-const KITAPI={THREE,scene,camera,renderer,TEAM,ACCENTS,BODY_SHAPES,SHARED_G,joinGeoms,loft,stadiumEnv,glossOn,wheelG,hubCapG,spokesG,BR,AW,AL,AH,GW,GH,ballMesh,store,get garageOn(){return garageOn()},cosOn,hiddenOn,KIT_LEN,kitOf,
+const KITAPI={THREE,scene,camera,renderer,warmDraw,TEAM,ACCENTS,BODY_SHAPES,SHARED_G,joinGeoms,loft,stadiumEnv,glossOn,wheelG,hubCapG,spokesG,BR,AW,AL,AH,GW,GH,ballMesh,store,get garageOn(){return garageOn()},cosOn,hiddenOn,KIT_LEN,kitOf,
   low:()=>touchIn.active||gfx==='fast',flash,shake,sfx,audio:()=>actx&&volume>0?{actx,master,tone,noise}:null,reduced:()=>REDUCED_MOTION,
   get garage(){return garage},get state(){return state},get myKit(){return myKit},get myAccent(){return myAccent},
   setKit(k){myKit=withGift(kitOf(k));if(me&&!me.remote)me.kit=myKit},giftOk,giftFor,giftPreview:id=>giftPreview(id),giftFrame:(Gr,dt)=>giftFrame(Gr,dt)};
@@ -4184,6 +4203,23 @@ function kitSync(){
   if(on)KIT.menu();
   const box=$('kit');if(box)box.hidden=!on;
   if(mode==='attract'&&(on||had))for(const c of cars)if(c.isBot&&!c.remote)c.kit=on?KIT.botKit():null;
+}
+// Goal explosions are built ahead of time (KIT.warmGoal: the models, their programs and one hidden draw, see warmDraw),
+// so the goal itself has nothing left to make. Twice a second this looks for a car wearing one that has not been
+// built yet for its team's colour and builds one. During play it waits up to 3 s for a stoppage (the countdown, a
+// celebration, the menu) first, so the pause it can cost, a few tens of milliseconds once per explosion, lands where
+// nothing is moving whenever it can.
+let warmAt=0;const warmSeen=new Map();
+function kitWarm(){
+  if(!KIT||!KIT.warmGoal)return;
+  const t=performance.now();if(t-warmAt<500)return;warmAt=t;
+  const busy=state==='playing'&&mode!=='attract'&&mode!=='free'&&phaseOf(nowMs())==='play';
+  for(const c of cars){
+    const no=c.kit&&c.kit[2];if(!no||giftByNo(no)||KIT.warmed(no,c.team))continue;
+    const k=no+':'+c.team;if(!warmSeen.has(k))warmSeen.set(k,t);
+    if(busy&&t-warmSeen.get(k)<3000)continue;
+    KIT.warmGoal(no,c.team);return;
+  }
 }
 // Whether the hidden garage is on can change after the page has loaded: a captain's account becomes known a moment later,
 // and goes away if they sign out. On: the picker lists every body, the saved hidden body and kit are worn. Off: the
@@ -4205,7 +4241,7 @@ if(garageOn())kitLoad();else if(document.readyState==='loading')addEventListener
 // What carbon-star.js, cloudburst.js, event-horizon.js, herman.js, sandworm.js and doomfire.js are lent. Like the kit, they only draw;
 // Cloudburst's current() is read by floodPush below, which is the one place a gift moves anything. SURF, OCT (the
 // ceiling's outline), AH, BR and allCars() (the cars themselves, no copy) are for Event Horizon.
-const GIFTAPI={THREE,scene,camera,renderer,MAP,ballMesh,AW,AL,AH,GW,GH,GD,BR,CIRCLE:15,buildCarModel,dropModel,SURF,
+const GIFTAPI={THREE,scene,camera,renderer,warmDraw,MAP,ballMesh,AW,AL,AH,GW,GH,GD,BR,CIRCLE:15,buildCarModel,dropModel,SURF,
   OCT:[[IXW,-OAZ],[IXW,OAZ],[OBX,OBZ],[-OBX,OBZ],[-IXW,OAZ],[-IXW,-OAZ],[-OBX,-OBZ],[OBX,-OBZ]],allCars:()=>cars,
   get myBody(){return myBody},get myAccent(){return myAccent},
   carModels:()=>cars.map(c=>c.mesh),

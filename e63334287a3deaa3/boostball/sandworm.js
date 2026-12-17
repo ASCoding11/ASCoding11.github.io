@@ -49,7 +49,7 @@ const SPINE=`uniform vec3 uP0,uP1,uP2,uP3;
 vec3 bz(float v){float u=1.-v;return u*u*u*uP0+3.*u*u*v*uP1+3.*u*v*v*uP2+v*v*v*uP3;}
 vec3 bzd(float v){float u=1.-v;return 3.*u*u*(uP1-uP0)+6.*u*v*(uP2-uP1)+3.*v*v*(uP3-uP2);}`;
 // the body: an open tube (y -0.5..0.5 along it, radius 1) bent along the spine; the open end is the mouth
-const VS_WORM=SPINE+`uniform float uR,uOpen,uGulp,uK,uRibs;varying vec3 vN,vV;varying float vT,vRib,vY,vAng;
+const VS_WORM=SPINE+`uniform float uR,uOpen,uGulp,uGulpA,uK,uRibs;varying vec3 vN,vV;varying float vT,vRib,vY,vAng;
 void main(){float v=position.y+.5,ang=atan(position.z,position.x);
   vec3 c=bz(v),T=normalize(bzd(v)),X=vec3(1.,0.,0.),S=normalize(X-T*dot(X,T)),U=cross(S,T);
   float rib=.5+.5*cos(v*uRibs*6.2832);rib=rib*rib*rib;
@@ -58,7 +58,7 @@ void main(){float v=position.y+.5,ang=atan(position.z,position.x);
   if(v>.86){float h=(v-.86)/.14;
     float closed=sqrt(max(0.,1.-h*h)),flare=1.+.45*h*h+.3*uOpen*lobe*smoothstep(.5,1.,h);
     R*=mix(closed,flare,uOpen);c+=T*uOpen*lobe*smoothstep(.5,1.,h)*2.4*uK;}
-  R*=1.+.32*exp(-pow((v-uGulp)/.045,2.));
+  R*=1.+.32*uGulpA*exp(-pow((v-uGulp)/.045,2.));
   vec3 n=cos(ang)*S+sin(ang)*U;vec3 p=c+n*R;
   vT=v;vRib=rib;vY=p.y;vAng=ang;
   vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalize(normalMatrix*n);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
@@ -129,14 +129,14 @@ void main(){float grain=aR.z,sp=(grain>.5?34.:16.)*uK*(.7+.6*aR.x);
   float cs=cos(sw),sn=sin(sw);q=vec2(cs*q.x-sn*q.y,sn*q.x+cs*q.y);x=q.x+uE.x;z=q.y+uE.y;
   y+=uSwirl*6.*uK/(1.+d2/120.)*aP.y;
   vec4 mv=modelViewMatrix*vec4(x,y,z,1.);gl_Position=projectionMatrix*mv;
-  float sz=(grain>.5?.35:5.+7.*aR.y)*uK;
+  float sz=(grain>.5?.35:(5.+7.*aR.y)*.75)*uK;
   gl_PointSize=grain>.5?clamp(sz*uScale/max(1.,-mv.z),1.5,5.):min(sz*uScale/max(1.,-mv.z),uMax);
   float f=smoothstep(uFront+8.*uK,uFront-8.*uK,x*uDir);
   vA=uA*f*smoothstep(0.,.06,u)*smoothstep(1.,.94,u)*smoothstep(grain>.5?2.*uK:7.*uK,grain>.5?5.*uK:20.*uK,-mv.z);vKind=grain;vSeed=aR.x;}`;
 const FS_DUST=`varying float vA,vKind,vSeed;
 void main(){vec2 c=gl_PointCoord-.5;float r=length(c)*2.;if(r>1.)discard;float a;vec3 col;
   if(vKind>.5){a=(1.-r)*.7;col=vec3(.95,.78,.52);}
-  else{float an=atan(c.y,c.x);a=exp(-r*r*3.5)*(1.-r)*.17*(.7+.3*sin(vSeed*50.+an*3.)*sin(vSeed*20.+an*5.+r*6.));col=mix(vec3(.55,.36,.2),vec3(.8,.6,.38),vSeed);}
+  else{r*=.75;float an=atan(c.y,c.x);a=exp(-r*r*3.5)*(1.-r)*.17*(.7+.3*sin(vSeed*50.+an*3.)*sin(vSeed*20.+an*5.+r*6.));col=mix(vec3(.55,.36,.2),vec3(.8,.6,.38),vSeed);}
   a*=vA;if(a<.004)discard;gl_FragColor=vec4(col,a);}`;
 // thrown sand: clumps that fly and fall, and dust plumes that billow up (aT: start, life; aS: size, seed, kind 0 clump 1 plume)
 const VS_SPRAY=`attribute vec3 aV,aS;attribute vec2 aT;uniform float uTime,uScale,uK,uMax;varying float vAge,vKind,vSeed,vNear;
@@ -197,7 +197,7 @@ function Effect(o){
   const vE=new THREE.Vector2(),vD=new THREE.Vector2();
 
   // ---- the worm ----
-  const WU={uP0:{value:new V3()},uP1:{value:new V3()},uP2:{value:new V3()},uP3:{value:new V3()},uR:{value:6.5*K},uOpen:{value:0},uGulp:{value:-1},uK:U.uK,uRibs:{value:26}};
+  const WU={uP0:{value:new V3()},uP1:{value:new V3()},uP2:{value:new V3()},uP3:{value:new V3()},uR:{value:6.5*K},uOpen:{value:0},uGulp:{value:-1},uGulpA:{value:0},uK:U.uK,uRibs:{value:26}};
   const worm=new THREE.Mesh(tubeGeo,sh(VS_WORM,FS_WORM,WU,{transparent:false,depthWrite:true,side:THREE.DoubleSide}));worm.frustumCulled=false;
   const TU={uM:{value:new V3()},uT:{value:new V3()},uS:{value:new V3()},uU:{value:new V3()},uOpen:WU.uOpen,uR:WU.uR};
   const teeth=new THREE.Mesh(teethGeo,sh(VS_TEETH,FS_TEETH,TU,{transparent:false,depthWrite:true}));teeth.frustumCulled=false;
@@ -264,13 +264,17 @@ function Effect(o){
     [2.02, 6,22,-4,   10,2,-9],
     [2.42, 6,4,-6,    8,-22,-10],
     [2.85, 4,-26,-6,  6,-42,-8]];
-  const cr=(a,b,c,d,t)=>{const t2=t*t,t3=t2*t;return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3)};
+  // each keyframe's speed, from its neighbours and the time between them, so the worm never changes speed in one frame
+  // at a keyframe (it starts at rest and is still diving at the end)
+  const KM=KF.map((k,i)=>{const a=KF[Math.max(0,i-1)],b=KF[Math.min(KF.length-1,i+1)],m=[];
+    for(let j=1;j<7;j++)m.push(i?(b[j]-a[j])/(b[0]-a[0]):0);return m});
   const P2=new V3(),P3=new V3(),KV=[0,0,0,0,0,0];
   function spineAt(st){
     let i=0;while(i<KF.length-2&&st>=KF[i+1][0])i++;
-    const k0=KF[Math.max(0,i-1)],k1=KF[i],k2=KF[i+1],k3=KF[Math.min(KF.length-1,i+2)];
-    const f=clamp((st-k1[0])/(k2[0]-k1[0]),0,1),v=KV;
-    for(let j=0;j<6;j++)v[j]=cr(k0[j+1],k1[j+1],k2[j+1],k3[j+1],f);
+    const k1=KF[i],k2=KF[i+1],m1=KM[i],m2=KM[i+1],h=k2[0]-k1[0];
+    const f=clamp((st-k1[0])/h,0,1),f2=f*f,f3=f2*f,v=KV;
+    const a=2*f3-3*f2+1,b=(f3-2*f2+f)*h,c2=-2*f3+3*f2,d=(f3-f2)*h;
+    for(let j=0;j<6;j++)v[j]=a*k1[j+1]+b*m1[j]+c2*k2[j+1]+d*m2[j];
     const sway=Math.sin(st*2.3)*1.2,c=S.side*S.xs;
     P2.set(E.x+(v[0]*c+sway)*K,v[1]*K,E.z+v[2]*K);P3.set(E.x+(v[3]*c+sway*1.4)*K,v[4]*K,E.z+v[5]*K);
     WU.uP0.value.set(E.x-6*c*K,-34*K,E.z+6*K);WU.uP1.value.set(E.x,-6*K,E.z+K);WU.uP2.value.copy(P2);WU.uP3.value.copy(P3);
@@ -286,7 +290,7 @@ function Effect(o){
 
   // compile the shaders ahead of time, so the first goal does not stall a frame
   function warm(){
-    try{spineAt(1.2);mouthFrame();o.scene.add(group);o.renderer.compile(o.scene,o.camera())}catch(e){}
+    try{spineAt(1.2);mouthFrame();o.scene.add(group);o.renderer.compile(o.scene,o.camera());if(G.warmDraw)G.warmDraw(group,o.scene,o.camera(),o.renderer)}catch(e){}
     o.scene.remove(group);
   }
 
@@ -318,13 +322,13 @@ function Effect(o){
   }
 
   // ---- playing ----
-  const S={live:false,t:0,st:0,ts:1,sg:1,red:false,ev:0,side:1,xs:1};
+  const S={live:false,t:0,st:0,ts:1,sg:1,red:false,low:false,ev:0,side:1,xs:1};
   const HOLD=o.hold||3.4;
   const b0=new V3(),bh=new V3(),_c=new V3(),_v=new V3(),_s2=new THREE.Vector2();
   function play(p){
     const hl=o.holdLeft();if(hl!==null&&hl<2.2)return false;   // too close to the kickoff for the worm: the plain fireball
     if(S.live)stop();
-    S.live=true;S.t=0;S.st=0;S.ev=0;S.sg=p.z>0?1:-1;S.red=!!o.reduced();
+    S.live=true;S.t=0;S.st=0;S.ev=0;S.sg=p.z>0?1:-1;S.red=!!o.reduced();S.low=!!o.low();
     S.ts=hl===null?1:Math.min(1,(hl-.5)/2.7);
     group.position.set(0,0,S.sg*D.AL);group.rotation.y=S.sg>0?Math.PI:0;group.updateMatrixWorld(true);
     // the worm comes up between the goal and the camera, far enough from the camera to be seen whole
@@ -344,7 +348,7 @@ function Effect(o){
     group.worldToLocal(b0.copy(p));b0.y=Math.max(b0.y,D.BR);bh.set(E.x+14.2*c*w*K,11.8*K,E.z-3.4*K);
     ballM.material=o.ball();ballM.visible=true;ballM.position.copy(b0);
     for(let i=0;i<N;i++)fT[i*2]=-1e9;lo=0;hi=N-1;wrap=true;flush();
-    spineAt(0);mouthFrame();WU.uOpen.value=0;WU.uGulp.value=-1;
+    spineAt(0);mouthFrame();WU.uOpen.value=0;WU.uGulp.value=-1;WU.uGulpA.value=0;ballM.scale.setScalar(1);
     o.scene.add(group);
     update(0);
     sound(S.ts);
@@ -361,9 +365,9 @@ function Effect(o){
   function update(dt){
     if(!S.live)return;
     S.t+=dt;S.st+=dt/S.ts;U.uTime.value+=dt;
-    const t=S.t,st=S.st,low=!!o.low(),q=low?.45:1,red=S.red,cam=o.camera();
+    const t=S.t,st=S.st,low=S.low,q=low?.45:1,red=S.red,cam=o.camera();
     U.uScale.value=o.renderer.domElement.height/(2*Math.tan(cam.fov*Math.PI/360));U.uOct.value=low?2:4;
-    DU.uMax.value=low?90:140;dg.setDrawRange(0,low?Math.round(ND*.4):ND);
+    DU.uMax.value=low?68:105;dg.setDrawRange(0,low?Math.round(ND*.4):ND);
     o.renderer.getDrawingBufferSize(_s2);IU.uAsp.value.set(_s2.x/Math.max(1,_s2.y),1);
     const hl=o.holdLeft(),left=hl===null?HOLD-t:hl,fade=clamp((left-.15)/.85,0,1);
     // the storm rolls in from one side and clears at the end
@@ -379,7 +383,8 @@ function Effect(o){
     // the worm
     spineAt(st);
     WU.uOpen.value=st<.82?0:st<1.36?sm(.82,1.02,st):1-sm(1.36,1.46,st);
-    WU.uGulp.value=st>1.44&&st<2.1?.97-(st-1.44)/(.66)*.75:-1;
+    // the swallowed ball: a bulge that swells in at the lips, runs down the throat and smooths away
+    WU.uGulp.value=.97-(st-1.44)/.66*.75;WU.uGulpA.value=sm(1.4,1.5,st)*(1-sm(1.8,2.1,st));
     mouthFrame();
     worm.visible=teeth.visible=st>.6&&st<2.95;
     // events: the burst, sand falling off the body, the dive
@@ -389,11 +394,13 @@ function Effect(o){
       while(n--){const v=rand(.45,.95);bz(v,_c);if(_c.y<2*K)continue;bzd(v,_v).normalize();
         emit(_c.x+rand(-3,3)*K,_c.y+rand(1,3)*K,_c.z+rand(-3,3)*K,rand(-2,2)*K+_v.x*4*K,rand(0,3)*K,rand(-2,2)*K+_v.z*4*K,rand(1,1.5),rand(.6,1.4)*K,false)}}
     // the ball: lifted out of the net by the wind, swirled up in front of the goal, snatched and swallowed
-    if(st<1.32){const k=sm(.05,1.15,st),sw=(1-k)*4*K,a=st*7;
+    // (one path the whole way: the swirl hands over to the mouth gradually, and the ball shrinks away down the throat)
+    if(st<1.5){const k=sm(.05,1.15,st),sw=(1-k)*4*K,a=st*7,w=sm(1.3,1.42,st);
       ballM.position.lerpVectors(b0,bh,k);ballM.position.x+=Math.cos(a)*sw;ballM.position.z+=Math.sin(a)*sw*.6;ballM.position.y+=Math.sin(st*5)*.4*K*k;
+      if(w>0){_c.copy(TU.uM.value).addScaledVector(TU.uT.value,-2*K);ballM.position.lerp(_c,w)}
+      ballM.scale.setScalar(1-.85*sm(1.4,1.5,st));
       ballM.rotation.y+=dt*5;ballM.rotation.x+=dt*3}
-    else if(st<1.45){_c.copy(TU.uM.value).addScaledVector(TU.uT.value,-2*K);ballM.position.lerp(_c,clamp(dt*18,0,1))}
-    ballM.visible=st<1.45;
+    ballM.visible=st<1.5;
     flush();
     if(left<=.15)stop();
   }

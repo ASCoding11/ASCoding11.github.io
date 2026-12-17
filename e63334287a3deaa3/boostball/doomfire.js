@@ -15,18 +15,22 @@
  *   2. Green lightning cracks down into the middle of the ring (0.38 s) and a blast of emerald sorcery erupts from it
  *      (0.45 s): a green fireball, a shockwave racing out over the pitch, the ground cracking open and glowing green, a
  *      column of green fire and dark smoke, and green embers drifting up.
- *   3. More lightning strikes round the ring (about 1, 1.5 and 2 s) while a sorcerer king rises in the smoke (0.8 to
- *      2.9 s): a hooded figure in a green cloak with an iron mask and glowing green eye slits, both arms raised, green
- *      energy crackling between his gauntlets. Green and iron throughout; the sky darkens to a deep green.
+ *   3. A sorcerer king rises out of the fire, turning as he comes (0.6 to 1.1 s): a towering hooded figure in dark
+ *      emerald robes with an iron crown, two burning green eyes in the dark of his hood and green fire for fists. He is
+ *      a real figure, not a picture: he faces the camera, his robe flutters and he is lit by the fire and the lightning.
+ *      He lifts both arms to the storm (1 to 1.4 s), lightning forks down into both fists (1.42 s), he draws back and
+ *      throws his arms down at the pitch (1.6 to 1.76 s): a second shockwave races out, the cracks flare and a ring of
+ *      fire pillars leaps up round the runes. One more bolt strikes (2.1 s), then he burns away from the ground up in
+ *      green embers (2.2 to 2.9 s). Green, black and iron throughout; the sky darkens to a deep green.
  *   4. Everything fades before the kickoff countdown (index.html says how long is left: holdLeft()).
  * No full-screen flash: the lightning lights only the cloud and the bolts themselves. With the browser's reduced-motion
- * setting there is no camera shake, only the first bolt, and it fades without flickering. On Fast graphics and on
+ * setting there is no camera shake, only the first bolt, and it fades without flickering (he still rises and casts). On Fast graphics and on
  * phones (G.low()) there are 45% of the flames, embers and smoke and simpler cloud and cracks.
  *
  * Everything here is made once and kept: the ground (runes, cracks, scorch and shockwave are one shader on one mesh),
  * the cloud, three lightning bolts (one mesh, written only when a bolt strikes), two particle pools (fire and smoke,
- * written only when a particle is thrown, moved in the vertex shader) and two camera-facing cards (the blast's glow and
- * the sorcerer king). The shaders are compiled a moment after this file loads (warm()), no light is added, and an update
+ * written only when a particle is thrown, moved in the vertex shader), two camera-facing glow cards and the sorcerer
+ * king (six meshes that share one shader: his robe, his head and two arms in two parts each). The shaders are compiled a moment after this file loads (warm()), no light is added, and an update
  * allocates nothing. Looks only: nothing here reads or writes the physics, the ball, the score or the room.
  */
 (function(){
@@ -131,51 +135,100 @@ const VS_CARD=`uniform vec2 uSize;varying vec2 vUv;
 void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(0.,0.,0.,1.);mv.xy+=position.xy*uSize;gl_Position=projectionMatrix*mv;}`;
 const FS_GLOW=`uniform vec3 uCol;uniform float uA;varying vec2 vUv;
 void main(){vec2 q=(vUv-.5)*2.;float r2=dot(q,q);float a=exp(-r2*3.)*(1.-smoothstep(.7,1.,r2))*uA;if(a<.003)discard;gl_FragColor=vec4(uCol,a);}`;
-// the sorcerer king: a hooded figure in a green cloak with an iron mask, both arms raised, green energy crackling
-// between his gauntlets and glowing green eye slits. Our own figure, drawn from shapes; the cloak's hem frays into smoke.
-const FS_SHADOW=NOISE+`uniform float uA,uTime;varying vec2 vUv;
-float ell(vec2 p,vec2 r){return (length(p/r)-1.)*min(r.x,r.y);}
-float cap(vec2 p,vec2 a,vec2 b,float r){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.))-r;}
-void main(){vec2 p=(vUv-.5)*2.;p.x*=1.4;float ax=abs(p.x);
-  // the body: pointed hood, cloak flaring to the ground, raised sleeves and iron gauntlets
-  float hood=min(ell(p-vec2(0.,.4),vec2(.27,.32)),max(ax*.85+(p.y-.9)*.55,.5-p.y));
-  float cloak=min(max(ax-(.42+(.15-p.y)*.5),max(p.y-.2,-1.05-p.y)),ell(p-vec2(0.,.12),vec2(.5,.16)));
-  vec2 q=vec2(ax,p.y);float arm=cap(q,vec2(.36,.1),vec2(.76,.52),.095),hand=length(q-vec2(.84,.6))-.075;
-  float n=fbm(p*3.+vec2(0.,-uTime*.8),4.);
-  float d=min(min(hood,cloak),min(arm,hand));d+=(n-.5)*.3*smoothstep(-.35,-1.,p.y);
-  float body=smoothstep(.015,-.015,d);
-  // the cloak: deep green with folds and an emerald trim along the edge
-  float fold=.5+.5*sin(p.x*26.+vn(vec2(p.x*3.,p.y*2.))*4.);vec3 col=vec3(.03,.2,.09)*(.5+.65*fold)*(.8+.35*smoothstep(-1.,.2,p.y));
-  col+=vec3(.2,1.,.45)*.55*smoothstep(-.04,-.005,d);
-  // iron chest plate, belt and a green clasp
-  float chest=step(ax,.13)*step(p.y,.12)*step(-.75,p.y);
-  col=mix(col,vec3(.3,.34,.33)*(.7+.45*smoothstep(-.75,.12,p.y))+.18*smoothstep(.025,0.,ax),chest);
-  col+=vec3(.15,.9,.4)*.5*chest*smoothstep(.02,.0,abs(ax-.125));
-  col=mix(col,vec3(.07,.09,.08),chest*step(abs(p.y+.33),.035));
-  float gem=exp(-dot(p-vec2(0.,.13),p-vec2(0.,.13))*500.);col=mix(col,vec3(.55,1.,.65),gem);
-  // the iron mask inside the hood: riveted, a brow ridge, eye slits and a grille for a mouth
-  float face=ell(p-vec2(0.,.35),vec2(.175,.215));
-  col=mix(col,vec3(0.,.02,.01),smoothstep(.05,0.,face)*step(0.,face));
-  if(face<0.){
-    vec3 m=vec3(.42,.47,.45)*(.65+.5*(p.y-.15)/.4)+.22*smoothstep(.03,0.,abs(p.x+.06));
-    m*=1.-.5*smoothstep(.02,0.,abs(p.y-.43))*step(ax,.14);
-    float riv=0.;riv+=exp(-dot(q-vec2(.12,.33),q-vec2(.12,.33))*4000.);riv+=exp(-dot(q-vec2(.1,.22),q-vec2(.1,.22))*4000.);m+=riv*.5;
-    float grille=step(ax,.06)*step(abs(p.y-.245),.03)*step(.5,fract(p.x*36.));m=mix(m,vec3(.03),grille);
-    col=m;}
-  float eye=smoothstep(1.,.3,length(vec2(ax-.068,p.y-.385)/vec2(.05,.016)));
-  col=mix(col,vec3(.6,1.,.7),eye);
-  // gauntlets
-  col=mix(col,vec3(.36,.4,.39)*(.7+.5*vn(p*20.)),smoothstep(.01,-.01,hand));
-  // green energy: orbs in both hands and two crackling arcs between them over his head
-  float orb=exp(-dot(q-vec2(.86,.62),q-vec2(.86,.62))*70.);
-  float yc=.62+.3*(1.-(p.x/.86)*(p.x/.86)),arc=0.;
-  for(int k=0;k<2;k++){float fk=float(k);float o=(vn(vec2(p.x*7.+fk*13.,uTime*15.+fk*5.))-.5)*.16;arc+=smoothstep(.022,0.,abs(p.y-yc-o))*(.7+.3*sin(uTime*23.+fk*2.));}
-  arc*=step(ax,.86);
-  float e=clamp(orb*1.2+arc+eye*.6*exp(-pow(length(vec2(ax-.068,p.y-.385))*10.,2.)),0.,1.);
-  float aura=exp(-max(d,0.)*9.)*(1.-body)*.35;
-  float a=max(max(body*.97,e),aura)*uA;
-  col=mix(col,vec3(.55,1.,.65),e);col=mix(vec3(.15,.95,.4),col,step(.5,body+e));
-  if(a<.01)discard;gl_FragColor=vec4(col,a);}`;
+// the sorcerer king: a real figure, built from a few meshes that share this one shader (aM: what a vertex belongs to,
+// 0 the robe, 1 the hood, 2 iron, 3 a sleeve, 4 an eye or a burning fist; how much it glows). Our own figure: a hooded
+// shape in dark emerald robes with an iron crown, two burning green eyes in the dark of the hood and no face.
+// The robe's hem flutters in the vertex shader; he burns away from the ground up along uBurn (in his own units).
+const VS_FIG=`attribute vec3 aM;uniform float uTime,uFigS,uBillow;varying vec3 vN,vV,vL,vW;varying float vH,vKind,vEm,vFold;
+void main(){vec3 p=position;vKind=aM.x;vEm=aM.y;vL=position;vFold=0.;
+  if(aM.x<.5){float ang=atan(p.z,p.x),hw=1.-smoothstep(0.,15.,p.y);hw*=hw;
+    float f=sin(ang*5.+uTime*3.3+p.y*.4)*.6+sin(ang*8.-uTime*4.7+p.y*.25)*.4;
+    p.xz*=1.+hw*(.1*f+.3*uBillow);p.x+=hw*sin(uTime*1.9+p.y*.3)*.7;vFold=f*hw;}
+  vec4 wp=modelMatrix*vec4(p,1.);vW=wp.xyz/uFigS;vH=vW.y;
+  vec4 mv=viewMatrix*wp;vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+const FS_FIG=NOISE+`uniform float uTime,uBurn,uFlash,uGlow,uEm;varying vec3 vN,vV,vL,vW;varying float vH,vKind,vEm,vFold;
+void main(){if(vH<0.)discard;
+  float bn=vn(vW.xy*.55+vW.z*.31)*.65+vn(vW.zy*1.7+3.1)*.35,line=uBurn+(bn-.5)*6.;if(vH<line)discard;
+  float edge=smoothstep(line+1.8,line,vH),ang=atan(vL.z,vL.x);
+  if(vKind<.5){float tz=abs(fract(ang*2.2+.25*sin(ang*9.))-.5)*2.;if(vL.y<3.2*tz*(.55+.45*sin(ang*17.+1.)))discard;}   // the tattered hem
+  else if(vKind<1.5){vec2 o=vec2(vL.x/1.5,(vL.y+.35)/1.85);if(gl_FrontFacing&&vL.z>0.&&dot(o,o)<1.)discard;}            // the hood's opening
+  vec3 col;
+  if(!gl_FrontFacing&&vKind<3.5)col=vec3(0.,.012,.006);   // inside the hood and the sleeves: dark
+  else{vec3 n=normalize(vN),e=normalize(vV);if(!gl_FrontFacing)n=-n;
+    float d=max(0.,dot(n,normalize(vec3(.3,.85,.45)))),rim=pow(1.-max(0.,dot(n,e)),2.6);
+    vec3 base=vKind>1.5&&vKind<2.5?vec3(.13,.15,.14):vec3(.02,.075,.04);
+    col=base*(.45+.9*d)*(1.+.45*vFold);
+    col+=vec3(.1,.95,.38)*rim*(.45+.65*uGlow);                              // lit green by the fire
+    col+=vec3(.5,1.,.66)*uFlash*(.15+.85*max(0.,n.y))*.4;                     // and from above by the lightning
+    if(vKind<.5){float cell=floor(ang*9.),gx=fract(ang*9.);                   // a band of glowing runes round the robe
+      float glyph=step(.35,hh(vec2(cell,2.)))*step(.18,gx)*step(gx,.82)*(.55+.45*step(.5,hh(vec2(cell,7.+floor(vL.y*3.)))));
+      col+=vec3(.2,1.,.45)*smoothstep(.55,.25,abs(vL.y-4.9))*glyph*uEm*.9;}
+    col=mix(col,vec3(.32,1.,.5)*(1.05+.2*sin(uTime*19.+vW.x)),clamp(vEm,0.,1.)*uEm);
+  }
+  col+=vec3(.45,1.,.55)*edge*1.5;
+  gl_FragColor=vec4(col,1.);}`;
+
+// ---------------------------------------------------------------------------------------------------------------------
+//  The sorcerer king's shapes, shared by every effect (never disposed: the arena's effect and the previews share them).
+//  All in his own units: 26 tall to the tips of the crown, feet at 0, facing +z.
+// ---------------------------------------------------------------------------------------------------------------------
+const SH_X=4.3,SH_Y=17.6,L1=5.6,L2=6.4,HEAD_Y=22.9;
+// the robe's radius at a height (also used to throw embers off him as he burns away)
+const PROF=[[0,8.6],[1.5,7.6],[4,6.3],[8,4.9],[12,3.9],[14.5,3.5],[16.5,3.9],[18.2,4.4],[19.3,3.9],[20.1,3.0],[20.8,2.2],[21.3,1.2]];
+const crs=(a,b,c,d,t)=>{const t2=t*t,t3=t2*t;return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3)};
+function robeR(y){let i=0;while(i<PROF.length-2&&y>=PROF[i+1][0])i++;
+  const p0=PROF[Math.max(0,i-1)],p1=PROF[i],p2=PROF[i+1],p3=PROF[Math.min(PROF.length-1,i+2)];
+  return Math.max(0,crs(p0[1],p1[1],p2[1],p3[1],clamp((y-p1[0])/(p2[0]-p1[0]),0,1)))}
+const FIG=(()=>{
+  const E=new THREE.Euler(),Q=new THREE.Quaternion();
+  const at=(x,y,z,rx,ry,rz,sx,sy,sz)=>new THREE.Matrix4().compose(new V3(x,y,z),Q.setFromEuler(E.set(rx||0,ry||0,rz||0)),sx===undefined?new V3(1,1,1):new V3(sx,sy,sz));
+  // several shapes into one mesh, each vertex marked with what it is (kind) and how much it glows (a number, or a
+  // function of the vertex's place in its own shape)
+  function Merge(){const P=[],N=[],M=[],I=[];let base=0;const me={
+    add(g,m,kind,em){const p=g.attributes.position,ix=g.index,e0=[];
+      for(let i=0;i<p.count;i++)e0.push(typeof em==='function'?em(p.getX(i),p.getY(i),p.getZ(i)):em||0);
+      if(m)g.applyMatrix4(m);const n=g.attributes.normal;
+      for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));M.push(kind,e0[i],0)}
+      if(ix)for(let i=0;i<ix.count;i++)I.push(base+ix.getX(i));else for(let i=0;i<p.count;i++)I.push(base+i);
+      base+=p.count;g.dispose();return me},
+    done(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
+      g.setAttribute('aM',new THREE.Float32BufferAttribute(M,3));g.setIndex(I);return g}};return me}
+  // the robe: rings from the hem to the neck, wide at the shoulders, flatter front to back, with a train behind
+  const robe=(()=>{const NY=30,NA=44,P=[],I=[],TOP=PROF[PROF.length-1][0];
+    for(let j=0;j<=NY;j++){const y=TOP*Math.pow(j/NY,1.15),r=robeR(y),hem=1-sm(0,9,y);
+      for(let i=0;i<NA;i++){const a=i/NA*Math.PI*2,c=Math.cos(a),sn=Math.sin(a);
+        const sx=1+.24*sm(14,18,y)*(1-sm(19.4,21,y)),sz=(1-.3*sm(6,15,y))*(1+.4*hem*Math.max(0,-sn));
+        P.push(c*r*sx,y,sn*r*sz)}}
+    for(let j=0;j<NY;j++)for(let i=0;i<NA;i++){const a=j*NA+i,b=j*NA+(i+1)%NA,c=a+NA,d=b+NA;I.push(a,c,b,b,c,d)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
+    const m=Merge().add(g,null,0,0);
+    // iron spikes on the shoulders
+    for(const s of[-1,1])for(let k=0;k<3;k++)m.add(new THREE.ConeGeometry(.55-.08*k,3.6-.7*k,6),at(s*(4.5+k*.55),18.9-k*.75,-.3+.1*k,0,0,-s*(.35+.32*k)),2,(x,y)=>y>.6?.8:0);
+    return m.done()})();
+  // the head: a pointed hood that drapes onto the shoulders, two eyes inside it, an iron band and a crown of spikes
+  const head=(()=>{const R=2.7,g=new THREE.SphereGeometry(R,26,18),p=g.attributes.position;
+    for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+      if(y>0){z-=.5*y*y/R;y*=1.22}else{const k=-y/R;x*=1+.3*k;z*=1+.16*k;y*=1.15}
+      p.setXYZ(i,x,y,z)}
+    g.computeVertexNormals();
+    const m=Merge().add(g,null,1,0);
+    for(const s of[-1,1])m.add(new THREE.SphereGeometry(.42,10,8),at(s*.86,.12,1.25,0,0,s*.38,1.55,.42,.6),4,1);
+    m.add(new THREE.TorusGeometry(2.62,.2,6,30),at(0,1.25,-.3,Math.PI/2-.12,0,0),2,0);
+    for(let k=-3;k<=3;k++){const a=k*.5,h=3.4-.55*Math.abs(k);
+      m.add(new THREE.ConeGeometry(.3,h,5),at(Math.sin(a)*2.55,1.35+h*.45,Math.cos(a)*2.45-.3,.2*Math.cos(a),0,-.2*Math.sin(a)),2,(x,y)=>y>h*.2?1:0)}
+    return m.done()})();
+  // an arm hangs down from its own origin: the upper sleeve from the shoulder, the bell sleeve and burning fist from the elbow
+  const upper=Merge().add(new THREE.SphereGeometry(1.95,14,10),null,3,0)
+    .add(new THREE.CylinderGeometry(1.9,1.45,L1,14,1,true),at(0,-L1/2,0),3,0).done();
+  const fore=Merge().add(new THREE.SphereGeometry(1.5,12,8),null,3,0)
+    .add(new THREE.CylinderGeometry(1.4,2.5,L2,16,1,true),at(0,-L2/2,0),3,0)
+    .add(new THREE.TorusGeometry(2.5,.16,5,20),at(0,-L2,0,Math.PI/2,0,0),2,0)
+    .add(new THREE.IcosahedronGeometry(1.25,1),at(0,-L2-.25,0),4,1).done();
+  return{robe,head,upper,fore};
+})();
+// his arms: which way the upper arm and the forearm point (the right arm; the left mirrors x), at rest, raised to the
+// sky, drawn back, and thrown forward at the pitch
+const POSE={rest:[.28,-.93,.22, .12,-.75,.65],raise:[.62,.72,-.1, .22,.96,.1],wind:[.5,.75,-.42, .2,.85,-.5],slam:[.55,-.35,.76, .3,-.6,.74]};
 
 // ---------------------------------------------------------------------------------------------------------------------
 //  One effect over one scene (the arena, or the preview's little pitch)
@@ -230,40 +283,63 @@ function Effect(o){
     pts.onBeforeRender=()=>{p.lo=n;p.hi=-1;p.wrap=false};
     return p;
   }
-  const fire=Pool(1100,FS_FIRE,THREE.AdditiveBlending,7),smoke=Pool(260,FS_SMOKE,THREE.NormalBlending,6);
+  const fire=Pool(1600,FS_FIRE,THREE.AdditiveBlending,7),smoke=Pool(260,FS_SMOKE,THREE.NormalBlending,6);
   // ---- the blast's glow and the sorcerer king ----
   const glow=new THREE.Mesh(quad,sh(VS_CARD,FS_GLOW,{uSize:{value:new THREE.Vector2(1,1)},uA:{value:0},uCol:{value:new THREE.Color(0x3dff86)}},{blending:THREE.AdditiveBlending}));glow.frustumCulled=false;glow.renderOrder=9;
-  const SHU={uSize:{value:new THREE.Vector2(1,1)},uA:{value:0},uTime:U.uTime};
-  const shadow=new THREE.Mesh(quad,sh(VS_CARD,FS_SHADOW,SHU));shadow.frustumCulled=false;shadow.renderOrder=7;
+  // ---- the sorcerer king: six meshes, one shader (see FIG above) ----
+  const FU={uTime:U.uTime,uFigS:{value:K},uBillow:{value:0},uBurn:{value:-5},uFlash:{value:0},uGlow:{value:1},uEm:{value:0}};
+  const figM=sh(VS_FIG,FS_FIG,FU,{transparent:false,depthWrite:true,side:THREE.DoubleSide});
+  const fig=new THREE.Group();fig.rotation.order='YXZ';fig.visible=false;
+  const part=g=>{const m=new THREE.Mesh(g,figM);m.frustumCulled=false;fig.add(m);return m};
+  part(FIG.robe);const head=part(FIG.head),armU=[part(FIG.upper),part(FIG.upper)],armF=[part(FIG.fore),part(FIG.fore)];
+  head.position.set(0,HEAD_Y,.35);head.scale.setScalar(1.2);
+  const DOWN=new V3(0,-1,0),_d1=new V3(),_d2=new V3(),_p=new V3(),HAND=[new V3(),new V3()];
+  // his arms: blend the poses (every weight eases in and out, so nothing snaps), aim the two parts of each arm, and
+  // note where his fists are (in the group's space) for the fire and the lightning
+  function pose(wR,wW,wS,wX,shiver){
+    const a=POSE.rest,b=POSE.raise,c=POSE.wind,d=POSE.slam;
+    for(let s=0;s<2;s++){const sx=s?-1:1;
+      for(let j=0;j<2;j++){const i=j*3,v=j?_d2:_d1;let x=a[i],y=a[i+1],z=a[i+2];
+        x+=(b[i]-x)*wR;y+=(b[i+1]-y)*wR;z+=(b[i+2]-z)*wR;
+        x+=(c[i]-x)*wW;y+=(c[i+1]-y)*wW;z+=(c[i+2]-z)*wW;
+        x+=(d[i]-x)*wS;y+=(d[i+1]-y)*wS;z+=(d[i+2]-z)*wS+Math.sin(Math.PI*wS)*.8;   // (the throw comes over the top, not round the side)
+        x+=(a[i]-x)*wX;y+=(a[i+1]-y)*wX;z+=(a[i+2]-z)*wX;
+        v.set((x+Math.sin(U.uTime.value*47+s*2+j)*shiver)*sx,y,z+Math.cos(U.uTime.value*41+s)*shiver).normalize()}
+      armU[s].position.set(sx*SH_X,SH_Y,0);armU[s].quaternion.setFromUnitVectors(DOWN,_d1);
+      armF[s].position.copy(armU[s].position).addScaledVector(_d1,L1);armF[s].quaternion.setFromUnitVectors(DOWN,_d2);
+      HAND[s].copy(armF[s].position).addScaledVector(_d2,L2+.5)}
+    fig.updateMatrix();HAND[0].applyMatrix4(fig.matrix);HAND[1].applyMatrix4(fig.matrix);
+  }
   // the strikes' glow where they hit the ground
   const hit=new THREE.Mesh(quad,sh(VS_CARD,FS_GLOW,{uSize:{value:new THREE.Vector2(1,1)},uA:{value:0},uCol:{value:new THREE.Color(0xa8ffc0)}},{blending:THREE.AdditiveBlending}));hit.frustumCulled=false;hit.renderOrder=9;
-  let hitT=9;function glowAt(x,z){hit.position.set(x,2*K,z);hitT=0}
+  let hitT=9;function glowAt(x,y,z){hit.position.set(x,y+2*K,z);hitT=0}
   // the sky darkens to a deep green: a tint over the picture, darker toward the top
   const IU={uA:{value:0}};
   const tint=new THREE.Mesh(quad,sh(VS_TINT,FS_TINT,IU,{depthTest:false}));tint.frustumCulled=false;tint.renderOrder=60;
-  group.add(ground,cloud,bolts,smoke.pts,fire.pts,glow,shadow,hit,tint);
+  group.add(ground,cloud,bolts,smoke.pts,fire.pts,glow,fig,hit,tint);
 
-  // ---- a lightning bolt from the cloud to (x, z): a jagged random walk pinned at both ends, and one branch ----
+  // ---- a lightning bolt from the cloud to (x, y, z): a jagged random walk pinned at both ends, and one branch ----
   const offX=new Float32Array(NM),offZ=new Float32Array(NM),bolt={t:[9,9,9],n:0};
-  function strike(x,z){
+  function strike(x,z,y,quiet){
     const b=bolt.n;bolt.n=(bolt.n+1)%NB;bolt.t[b]=0;
     const x0=x+rand(-6,6)*K,z0=z+rand(-4,4)*K,y0=CY-1*K;
     let ox=0,oz=0;for(let i=0;i<NM;i++){ox=ox*.6+rand(-1,1)*2.4*K;oz=oz*.6+rand(-1,1)*2.4*K;offX[i]=ox;offZ[i]=oz}
     const ex=offX[NM-1],ez=offZ[NM-1];
     const put=(i,px,py,pz)=>{const v=(b*PER+i)*6;bp[v]=bp[v+3]=px;bp[v+1]=bp[v+4]=py;bp[v+2]=bp[v+5]=pz};
-    for(let i=0;i<NM;i++){const f=i/(NM-1),e=i&&i<NM-1?1:0;put(i,x0+(x-x0)*f+(offX[i]-ex*f)*e,y0*(1-f),z0+(z-z0)*f+(offZ[i]-ez*f)*e)}
+    for(let i=0;i<NM;i++){const f=i/(NM-1),e=i&&i<NM-1?1:0;put(i,x0+(x-x0)*f+(offX[i]-ex*f)*e,y0+(y-y0)*f,z0+(z-z0)*f+(offZ[i]-ez*f)*e)}
     const j=6+Math.floor(Math.random()*5),s=(b*PER+j)*6,bx=bp[s],by=bp[s+1],bz=bp[s+2],dx=rand(-1,1),dz=rand(-1,1);
-    ox=0;for(let i=0;i<NR;i++){const f=i/(NR-1);ox+=rand(-1,1)*1.2*K;put(NM+i,bx+dx*f*9*K+ox,by-f*10*K,bz+dz*f*9*K-ox*.5)}
+    ox=0;for(let i=0;i<NR;i++){const f=i/(NR-1);ox+=rand(-1,1)*1.2*K;put(NM+i,bx+dx*f*9*K+ox,Math.max(.3*K,by-f*10*K),bz+dz*f*9*K-ox*.5)}
     bpa.needsUpdate=true;
     FP.set(x0/K-CC.x/K,z0/K-CC.y/K);
-    glowAt(x,z);for(let i=0;i<Math.round(18*(o.low()?.45:1));i++)fire.emit(x+rand(-1,1)*K,.5*K,z+rand(-1,1)*K,rand(-8,8)*K,rand(4,14)*K,rand(-8,8)*K,rand(.4,.8),rand(.25,.45)*K,1);
+    glowAt(x,y,z);for(let i=0;i<Math.round(18*(S.low?.45:1));i++)fire.emit(x+rand(-1,1)*K,y+.5*K,z+rand(-1,1)*K,rand(-8,8)*K,rand(4,14)*K,rand(-8,8)*K,rand(.4,.8),rand(.25,.45)*K,1);
+    if(quiet)return;
     thunder(b===0?.9:.6);
     if(!S.red&&o.shake)o.shake(.25);
   }
 
   // compile the shaders ahead of time, so the first goal does not stall a frame
   function warm(){
-    try{o.scene.add(group);o.renderer.compile(o.scene,o.camera())}catch(e){}
+    try{o.scene.add(group);o.renderer.compile(o.scene,o.camera());if(G.warmDraw)G.warmDraw(group,o.scene,o.camera(),o.renderer)}catch(e){}
     o.scene.remove(group);
   }
 
@@ -292,22 +368,30 @@ function Effect(o){
       osc(A,t,.6*ts,'sawtooth',48,72,.09*v,.3*ts,260);nz(A,t,.6*ts,'bandpass',160,420,1.2,.08*v,.35*ts,.1);   // the summoning hum
       osc(A,at(.45),1.3,'sine',72,25,.38*v,.01);nz(A,at(.45),1.5,'lowpass',1000,140,.6,.36*v,.01,1.1);nz(A,at(.45),.45,'bandpass',1600,0,.8,.12*v,.01,.3);   // the blast
       nz(A,at(.55),2.1*ts,'lowpass',420,260,.6,.1*v,.3,.9*ts);   // the fire roaring
+      nz(A,at(.6),.55*ts,'bandpass',180,620,1.1,.1*v,.3*ts,.15);osc(A,at(.6),.6*ts,'sawtooth',40,64,.07*v,.3*ts,240);   // he rises
+      osc(A,at(1.72),1.0,'sine',84,26,.34*v,.01);nz(A,at(1.72),1.1,'lowpass',900,120,.6,.3*v,.01,.9);   // he strikes the pitch
+      nz(A,at(2.2),.75*ts,'highpass',1700,0,.5,.05*v,.2*ts,.4*ts);   // and burns away
       for(let i=0;i<10;i++)nz(A,at(.7+i*.17)+Math.random()*.08,.04,'bandpass',2400+Math.random()*1800,0,2,.03*v,.004,.03);   // crackling embers
     }catch(e){}
   }
 
   // ---- playing ----
-  const S={live:false,blast:false,t:0,st:0,ts:1,sg:1,red:false,ev:0,cx:0};
-  const HOLD=o.hold||3.4,BT=[.38,1.0,1.5,2.05];
+  const S={live:false,blast:false,t:0,st:0,ts:1,sg:1,red:false,low:false,ev:0,pil:0,cx:0,yaw:0,fs:K};
+  const HOLD=o.hold||3.4,BT=[.38,1.42,1.72,2.12];   // the first bolt, the bolts into his fists, the slam, the last bolt
   const _cl=new V3();
   function play(p){
     const hl=o.holdLeft();if(hl!==null&&hl<1.8)return false;   // too close to the kickoff to be worth it: the plain fireball
     if(S.live)stop();
-    S.live=true;S.blast=false;S.t=0;S.st=0;S.ev=0;S.sg=p.z>0?1:-1;S.red=!!o.reduced();
+    S.live=true;S.blast=false;S.t=0;S.st=0;S.ev=0;S.pil=0;S.sg=p.z>0?1:-1;S.red=!!o.reduced();S.low=!!o.low();
     S.ts=hl===null?1:Math.min(1,(hl-.45)/2.6);
     S.cx=clamp(S.sg>0?-p.x:p.x,-D.GW*.5,D.GW*.5)*.3;C.set(S.cx,15*K);CC.set(S.cx*.5,10*K);
     group.position.set(0,0,S.sg*D.AL);group.rotation.y=S.sg>0?Math.PI:0;group.updateMatrixWorld(true);
     cloud.position.set(0,CY,0);
+    // he faces the camera (within reason), and is kept to a share of the picture from a camera close by
+    {const cam=o.camera();group.worldToLocal(_cl.copy(cam.position));
+      S.yaw=clamp(Math.atan2(_cl.x-C.x,_cl.z-C.y),-1.1,1.1);
+      const v=Math.hypot(_cl.x-C.x,_cl.y-13*K,_cl.z-C.y)*2*Math.tan(cam.fov*Math.PI/360);
+      S.fs=K*1.15*clamp(.62*v/(34*K),.45,1);fig.scale.setScalar(S.fs);FU.uFigS.value=S.fs;fig.visible=false}
     fire.clear();smoke.clear();bolt.t[0]=bolt.t[1]=bolt.t[2]=9;hitT=9;
     o.scene.add(group);
     update(0);
@@ -317,7 +401,7 @@ function Effect(o){
   function update(dt){
     if(!S.live)return;
     S.t+=dt;S.st+=dt/S.ts;U.uTime.value+=dt;
-    const t=S.t,st=S.st,low=!!o.low(),q=low?.45:1,red=S.red,cam=o.camera();
+    const t=S.t,st=S.st,low=S.low,q=low?.45:1,red=S.red,cam=o.camera(),fs=S.fs;   // (the amount of fire is fixed for the whole effect)
     U.uScale.value=o.renderer.domElement.height/(2*Math.tan(cam.fov*Math.PI/360));U.uOct.value=low?2:4;
     const hl=o.holdLeft(),left=hl===null?HOLD-t:hl,fade=clamp((left-.15)/.7,0,1);U.uA.value=fade;
     const cx=C.x,cz=C.y;
@@ -328,13 +412,29 @@ function Effect(o){
     GU.uCrack.value=st<.45?0:2+28*(1-Math.pow(1-sm(.45,1.05,st),2));GU.uCrackA.value=st<.45?0:fade*(1-.45*sm(1.2,2.6,st));
     GU.uScorch.value=sm(.45,.7,st)*fade;
     const sk=clamp((st-.45)/.65,0,1);GU.uSW.value=2+38*(1-Math.pow(1-sk,2));GU.uSWA.value=st<.45?0:(1-sk)*(1-sk);
+    // (the slam sends a second shockwave out and makes the cracks flare again)
+    if(st>=BT[2]){const k2=clamp((st-BT[2])/.6,0,1);GU.uSW.value=2+34*(1-Math.pow(1-k2,2));GU.uSWA.value=.85*(1-k2)*(1-k2)*sm(BT[2],BT[2]+.05,st)}
+    GU.uCrackA.value*=1+.9*sm(BT[2]-.02,BT[2]+.06,st)*Math.exp(-Math.max(0,st-BT[2])*3.5);
+    // the sorcerer king: he rises turning out of the fire, lifts his arms, draws back, throws them down and burns away
+    const yk=sm(.6,1.12,st),wR=sm(.95,1.38,st),wW=sm(1.42,1.6,st),wS=sm(1.6,1.76,st),wX=.75*sm(2.15,2.8,st);
+    const burn=Math.max(-5+36*sm(2.2,2.9,st),31*(1-fade)-5);
+    FU.uBurn.value=burn;FU.uEm.value=sm(.9,1.25,st);
+    FU.uBillow.value=.5*sm(.6,.9,st)*(1-sm(1,1.4,st))+sm(1.64,1.78,st)*Math.exp(-Math.max(0,st-1.78)*2.2);
+    fig.visible=st>.58&&burn<29;
+    fig.position.set(cx,(-(1-yk)*27+Math.sin(st*2.4)*.35*yk)*fs,cz);
+    fig.rotation.set(-.1*wR*(1-wS)+.28*wS*(1-wX),S.yaw+(1-yk)*1.5,0);
+    head.rotation.x=-.4*wR*(1-wS)+.3*wS*(1-wX);
+    pose(wR,wW,wS,wX,red?0:.012*wR*(1-wS));
     // the lightning
-    for(let i=0;i<BT.length;i++)if(S.ev<=i&&st>=BT[i]){S.ev=i+1;if(i===0)strike(cx,cz);else if(!red){const a=Math.random()*Math.PI*2,r=rand(8,20)*K;strike(cx+Math.cos(a)*r,Math.max(4*K,cz+Math.sin(a)*r))}}
+    if(S.ev<1&&st>=BT[0]){S.ev=1;strike(cx,cz,0)}
+    if(S.ev<2&&st>=BT[1]){S.ev=2;if(!red){strike(HAND[0].x,HAND[0].z,HAND[0].y);strike(HAND[1].x,HAND[1].z,HAND[1].y,true)}}
+    if(S.ev<3&&st>=BT[2]){S.ev=3;if(!red&&o.shake)o.shake(.6)}
+    if(S.ev<4&&st>=BT[3]){S.ev=4;if(!red){const a=Math.random()*Math.PI*2,r=rand(10,20)*K;strike(cx+Math.cos(a)*r,Math.max(4*K,cz+Math.sin(a)*r),0)}}
     let fl=0;
     for(let b=0;b<NB;b++){const bt=bolt.t[b]+=dt;let a=0;
       if(bt<.32){a=red?1-bt/.32:bt<.06?1:bt<.1?.35:bt<.14?.95:Math.max(0,1-(bt-.14)/.18)}
       BU.uBA.value[b]=a*fade;fl=Math.max(fl,a)}
-    CU.uFlash.value=fl*.8*fade;
+    CU.uFlash.value=fl*.8*fade;FU.uFlash.value=fl*fade;FU.uGlow.value=CU.uGlow.value;
     hitT+=dt;{const hu=hit.material.uniforms,k=hitT/.5;if(k<1){const z=(8+10*k)*K;hu.uSize.value.set(z,z);hu.uA.value=(1-k)*(1-k)*fade}else hu.uA.value=0}
     group.worldToLocal(_cl.copy(cam.position));IU.uA.value=sm(0,.5,st)*fade*clamp(1.5-Math.hypot(_cl.x-cx,_cl.z-cz)/(110*K),.35,1);   // less far from the blast
     // the blast itself
@@ -349,19 +449,32 @@ function Effect(o){
     }
     // the column of fire and smoke, and the embers drifting up
     if(S.blast&&fade>.3){
-      const col=1-sm(.7,1.9,st);
+      const col=1-sm(.6,1.3,st);   // (the column dies down as he rises out of it)
       let n=Math.floor(160*q*dt*col+Math.random());while(n--)fire.emit(cx+rand(-3,3)*K,rand(.5,2)*K,cz+rand(-3,3)*K,rand(-3,3)*K,rand(16,30)*K,rand(-3,3)*K,rand(.8,1.3),rand(5,9)*K,0);
       n=Math.floor(24*q*dt*(1-sm(1.8,2.6,st))+Math.random());while(n--){const a=Math.random()*Math.PI*2,r=rand(0,26)*K;fire.emit(cx+Math.cos(a)*r,.4*K,cz+Math.sin(a)*r,rand(-2,2)*K,rand(4,10)*K,rand(-2,2)*K,rand(1.2,2),rand(.2,.4)*K,1)}
       n=Math.floor(22*q*dt*(1-sm(1.4,2.3,st))+Math.random());while(n--)smoke.emit(cx+rand(-3,3)*K,rand(8,16)*K,cz+rand(-3,3)*K,rand(-2,2)*K,rand(8,14)*K,rand(-2,2)*K,rand(1.8,2.4),rand(12,18)*K,2);
     }
-    // the blast's glow and the sorcerer king (kept to a share of the screen from a camera close by)
-    group.worldToLocal(_cl.copy(cam.position));const tf=2*Math.tan(cam.fov*Math.PI/360);
-    const gk=clamp((st-.45)/.8,0,1),gu=glow.material.uniforms;
-    if(st>=.4&&gk<1){glow.position.set(cx,6*K,cz);const s=(16+40*Math.sqrt(gk))*K;gu.uSize.value.set(s,s);gu.uA.value=.85*(1-gk)*(1-gk)*fade}else gu.uA.value=0;
-    const sa=sm(.8,1.25,st)*(1-sm(2.35,2.9,st))*fade;
-    if(sa>0){shadow.position.set(cx,(14+3*sm(.8,2.5,st))*K,cz-2*K);const H=30*K,v=Math.max(.1,_cl.distanceTo(shadow.position)*tf),cap=Math.min(1,.55*v/H);
-      SHU.uSize.value.set(H*1.4*cap,H*cap);}
-    SHU.uA.value=sa;shadow.visible=sa>0;
+    // the slam: fire pillars leap up round the rune ring, from in front of him round to the back
+    if(S.ev>=3&&fade>.3){const NP=16,R=20*K;
+      while(S.pil<NP&&st>=BT[2]+.02+S.pil*.014){const i=S.pil++,a=S.yaw+(i%2?1:-1)*Math.ceil(i/2)*(Math.PI*2/NP),px=cx+Math.sin(a)*R,pz=cz+Math.cos(a)*R;
+        if(pz<K)continue;
+        for(let k=Math.round(11*q)+2;k--;)fire.emit(px+rand(-1.2,1.2)*K,rand(.3,9)*K,pz+rand(-1.2,1.2)*K,rand(-2,2)*K,rand(18,40)*K,rand(-2,2)*K,rand(.6,1.05),rand(4.5,7.5)*K,0);
+        for(let k=3;k--;)fire.emit(px,K,pz,rand(-6,6)*K,rand(10,26)*K,rand(-6,6)*K,rand(.8,1.5),rand(.25,.45)*K,1)}}
+    // his fists burn, and embers fly off him as he burns away
+    if(fig.visible&&fade>.3){
+      if(st>1&&st<2.3){const rate=(st<BT[2]?55:30)*q*wR;
+        for(let s=0;s<2;s++){const h=HAND[s];let n=Math.floor(rate*dt+Math.random());
+          while(n--)fire.emit(h.x+rand(-.6,.6)*fs,h.y+rand(-.4,.8)*fs,h.z+rand(-.6,.6)*fs,rand(-2,2)*fs,rand(3,9)*fs,rand(-2,2)*fs,rand(.3,.55),rand(3.2,5.2)*fs,0)}}
+      if(burn>0&&burn<26){let n=Math.floor(110*q*dt+Math.random());
+        while(n--){const a=Math.random()*Math.PI*2,h=burn+rand(-1,2),r=h<21?robeR(h)+(h>15?2:0):2.6,big=Math.random()<.3;
+          _p.set(Math.cos(a)*r,h,Math.sin(a)*r*.8).applyMatrix4(fig.matrix);
+          fire.emit(_p.x,_p.y,_p.z,rand(-3,3)*fs,rand(4,12)*fs,rand(-3,3)*fs,rand(.6,1.2),(big?rand(2.5,4.5):rand(.25,.45))*fs,big?0:1)}}
+    }
+    // the glow of the blast, and of the slam in front of him
+    const gk=clamp((st-.45)/.8,0,1),g2=clamp((st-BT[2])/.55,0,1),gu=glow.material.uniforms;
+    if(st>=.38&&gk<1){glow.position.set(cx,6*K,cz);const s=(16+40*Math.sqrt(gk))*K;gu.uSize.value.set(s,s);gu.uA.value=.85*(1-gk)*(1-gk)*fade*sm(.38,.46,st)}
+    else if(st>=BT[2]&&g2<1){glow.position.set(cx+Math.sin(S.yaw)*7*fs,5*fs,cz+Math.cos(S.yaw)*7*fs);const s=(12+30*Math.sqrt(g2))*K;gu.uSize.value.set(s,s);gu.uA.value=.6*(1-g2)*(1-g2)*fade*sm(BT[2],BT[2]+.05,st)}
+    else gu.uA.value=0;
     fire.flush();smoke.flush();
     if(left<=.15)stop();
   }
