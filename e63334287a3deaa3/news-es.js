@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: Wardrobe and better hands": "Golf Tour: vestuario y mejores manos",
+    "New golf outfits": "Nueva ropa de golf",
+    "Golf Tour": "Golf Tour",
+    "Open Wardrobe from the title screen to dress your golfer.": "Abre Vestuario en la pantalla de inicio para vestir a tu golfista.",
+    "Five hats: cap, visor, bucket hat, flat cap or none.": "Cinco sombreros: gorra, visera, sombrero de pescador, boina o nada.",
+    "Five tops: polo, quarter-zip, windbreaker, sweater vest and a champion's green blazer.": "Cinco prendas: polo, jersey con cremallera, cortavientos, chaleco de punto y una americana verde de campeón.",
+    "Pick colours for your hat, top, shirt and trousers, or start from six ready-made looks.": "Elige colores para el sombrero, la prenda de arriba, la camisa y el pantalón, o empieza con seis looks ya hechos.",
+    "Your golfer's hands now wrap round the grip properly.": "Las manos de tu golfista ahora rodean bien el grip.",
     "Golf Tour: greens stay out of the water": "Golf Tour: los greens ya no se meten en el agua",
     "Golf Tour": "Golf Tour",
     "Ponds no longer run into the greens, so no pin sits at the water's edge (Peachwood Glen's 3rd most of all).": "Los lagos ya no invaden los greens, así que ninguna bandera queda al borde del agua (sobre todo en el hoyo 3 de Peachwood Glen).",

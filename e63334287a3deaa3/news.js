@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.116', title: 'Golf Tour: Wardrobe and better hands', kind: 'feature',
+     cover: 'New golf outfits', tags: ['Golf Tour'], items: [
+      'Open Wardrobe from the title screen to dress your golfer.',
+      'Five hats: cap, visor, bucket hat, flat cap or none.',
+      'Five tops: polo, quarter-zip, windbreaker, sweater vest and a champion\'s green blazer.',
+      'Pick colours for your hat, top, shirt and trousers, or start from six ready-made looks.',
+      'Your golfer\'s hands now wrap round the grip properly.']},
     {date: '2026-12-17', version: '2.115.1', title: 'Golf Tour: greens stay out of the water', kind: 'fix',
      tags: ['Golf Tour'], items: [
       'Ponds no longer run into the greens, so no pin sits at the water\'s edge (Peachwood Glen\'s 3rd most of all).',
