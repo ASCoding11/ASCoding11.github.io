@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.113.3', title: 'Smoother swiping between game types', kind: 'fix',
+     items: [
+      'Swiping between game types is smooth now: the next type slides in beside your finger, even halfway down a list.',
+      'Scrolling up and down no longer stutters, and the next type\'s games are loaded before you get there.']},
     {date: '2026-12-17', version: '2.113.2', title: 'Tab icon: no black box, bigger logo', kind: 'fix',
      items: [
       'The tiger and bird in your browser tab now sit on a clear background and fill the whole icon.']},

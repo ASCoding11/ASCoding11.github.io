@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Smoother swiping between game types": "Deslizar entre tipos de juego, más fluido",
+    "Swiping between game types is smooth now: the next type slides in beside your finger, even halfway down a list.": "Deslizar entre tipos de juego ahora es fluido: el siguiente tipo entra junto a tu dedo, incluso a mitad de una lista.",
+    "Scrolling up and down no longer stutters, and the next type's games are loaded before you get there.": "Subir y bajar ya no da tirones, y los juegos del siguiente tipo se cargan antes de que llegues.",
     "Tab icon: no black box, bigger logo": "Icono de pestaña: sin caja negra, logo más grande",
     "The tiger and bird in your browser tab now sit on a clear background and fill the whole icon.": "El tigre y el pájaro de la pestaña del navegador ahora tienen fondo transparente y llenan todo el icono.",
     "Battle Royale: rocks and trees block you where you see them": "Battle Royale: las rocas y los árboles te frenan donde los ves",
