@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: rocks and trees block you where you see them",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Rocks and boulders now stop you at their real edge, not at an invisible box around them. No more getting stuck under an overhang or sinking into a rock's side.",
+    "Rocks you can see a way up are now climbable: jump from ledge to ledge to get on top.",
+    "Shots stop where they hit the rock, not at its invisible corners.",
+    "Tree trunks block you at the bark, not a hand's width before it."
+  ],
+  "es": {
+    "Battle Royale: rocks and trees block you where you see them": "Battle Royale: las rocas y los árboles te frenan donde los ves",
+    "Battle Royale": "Battle Royale",
+    "Rocks and boulders now stop you at their real edge, not at an invisible box around them. No more getting stuck under an overhang or sinking into a rock's side.": "Las rocas y las peñas ahora te frenan en su borde real, no en una caja invisible a su alrededor. Ya no te quedas atascado bajo un saliente ni te hundes en el costado de una roca.",
+    "Rocks you can see a way up are now climbable: jump from ledge to ledge to get on top.": "Las rocas que parecen escalables ahora lo son: salta de saliente en saliente para llegar arriba.",
+    "Shots stop where they hit the rock, not at its invisible corners.": "Los disparos se detienen donde dan en la roca, no en sus esquinas invisibles.",
+    "Tree trunks block you at the bark, not a hand's width before it.": "Los troncos de los árboles te frenan en la corteza, no un palmo antes."
+  }
+}
