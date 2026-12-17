@@ -1535,13 +1535,50 @@ function fence(x0,z0,x1,z1){
 }
 const CYL=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),CONE=new THREE.ConeGeometry(1,1,7,1).toNonIndexed(),ICO=new THREE.IcosahedronGeometry(1,0).toNonIndexed(),DODE=new THREE.DodecahedronGeometry(1,0).toNonIndexed();
 function shape(geo,x,y,z,sx,sy,sz,hex,ry,shade,B){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz));bagAdd(B||chunkOf(x,z),geo,_m4,hex,shade||1)}
+const _rkM=new THREE.Matrix4(),_rkQ=new THREE.Quaternion(),_rkE=new THREE.Euler(),_rkP=new THREE.Vector3(),_rkS=new THREE.Vector3(),_rkV=new THREE.Vector3();
+// A rock's solid, fitted to its shape (December 2026): it was one square box round the whole rotated rock, which stood
+// out past its foot (an invisible wall under the overhang) and fell short of its sides halfway up (you sank into it).
+// Now the shape, placed as shape() places it, is cut into slabs about 0.8 m high (more than a step, so a steep face
+// can't be walked up; less than a jump, so a face that leans back can be climbed), each as wide as the shape is at its
+// middle, and a wide slab into up to three strips along its longer side, each strip as deep as the shape is there.
+// out gets [x0,y0,z0,x1,y1,z1] boxes (in the same coordinates as shape's), nothing below y0.
+function hullBoxes(geo,x,y,z,sx,sy,sz,ry,y0,out){
+  _rkE.set(0,ry||0,0);_rkQ.setFromEuler(_rkE);_rkM.compose(_rkP.set(x,y,z),_rkQ,_rkS.set(sx,sy,sz));
+  const pos=geo.attributes.position,V=[];let lo=1e9,hi=-1e9;
+  for(let i=0;i<pos.count;i++){_rkV.fromBufferAttribute(pos,i).applyMatrix4(_rkM);V.push([_rkV.x,_rkV.y,_rkV.z]);lo=Math.min(lo,_rkV.y);hi=Math.max(hi,_rkV.y)}
+  const sec=h=>{const P=[];for(let i=0;i<V.length;i+=3)for(let k=0;k<3;k++){const a=V[i+k],b=V[i+(k+1)%3];if((a[1]-h)*(b[1]-h)>0||a[1]===b[1])continue;const t=(h-a[1])/(b[1]-a[1]);P.push([a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t])}
+    P.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),L=[],U=[];
+    for(const p of P){while(L.length>1&&cr(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];while(U.length>1&&cr(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)}
+    L.pop();U.pop();return L.concat(U)};
+  // the polygon's range across axis c over the stretch a0..a1 of axis a (clipped by the two lines)
+  const span=(G,a,a0,a1)=>{const c=1-a;let m0=1e9,m1=-1e9;for(let i=0;i<G.length;i++){const p=G[i],q=G[(i+1)%G.length];
+      if(p[a]>=a0&&p[a]<=a1){m0=Math.min(m0,p[c]);m1=Math.max(m1,p[c])}
+      for(const e of [a0,a1])if((p[a]-e)*(q[a]-e)<0){const v=p[c]+(q[c]-p[c])*(e-p[a])/(q[a]-p[a]);m0=Math.min(m0,v);m1=Math.max(m1,v)}}
+    return [m0,m1]};
+  const b=Math.max(lo,y0),n=Math.max(1,Math.round((hi-b)/.8)),t=(hi-b)/n;
+  for(let k=0;k<n;k++){const G=sec(b+t*(k+.5));if(G.length<3)continue;
+    let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of G){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}
+    const a=x1-x0>=z1-z0?0:1,A0=a?z0:x0,A1=a?z1:x1,ns=Math.min(8,Math.max(1,Math.round((A1-A0)/1.2))),w=(A1-A0)/ns;
+    for(let j=0;j<ns;j++){const s0=A0+w*j,s1=s0+w,[c0,c1]=span(G,a,s0+w*.5,s0+w*.5);
+      const q=a?[c0,b+t*k,s0,c1,b+t*(k+1),s1]:[s0,b+t*k,c0,s1,b+t*(k+1),c1];
+      // the same strip as the slab below, near enough (a face that stands straight up): make that one taller instead
+      const u=out.find(o=>o[4]===q[1]&&Math.abs(o[0]-q[0])<.12&&Math.abs(o[2]-q[2])<.12&&Math.abs(o[3]-q[3])<.12&&Math.abs(o[5]-q[5])<.12);
+      if(u)u[4]=q[4];else out.push(q)}}
+  return out}
+// a tree's solid is its trunk: a box as wide as the trunk (it was a hand wider, so you stopped short of the bark)
 function pine(x,z,s){brk(170,14,()=>pine0(x,z,s))}
 function pine0(x,z,s){s=s||1;const l0=LAY;LAY=TX.BK;shape(CYL,x,1.4*s,z,.32*s,2.8*s,.32*s,0x6b4a2f);const g=[0x2f7a3f,0x357f45,0x2a6b3a][Math.floor(Math.random()*3)];
-  LAY=TX.LV;shape(CONE,x,4.3*s,z,2.3*s,4*s,2.3*s,g,Math.random()*3);shape(CONE,x,6.6*s,z,1.6*s,3.2*s,1.6*s,g,Math.random()*3,1.08);LAY=l0;solid(x-.42*s,0,z-.42*s,x+.42*s,5*s,z+.42*s,14)}
+  LAY=TX.LV;shape(CONE,x,4.3*s,z,2.3*s,4*s,2.3*s,g,Math.random()*3);shape(CONE,x,6.6*s,z,1.6*s,3.2*s,1.6*s,g,Math.random()*3,1.08);LAY=l0;solid(x-.32*s,0,z-.32*s,x+.32*s,5*s,z+.32*s,14)}
 function oak(x,z,s){brk(170,14,()=>oak0(x,z,s))}
 function oak0(x,z,s){s=s||1;const l0=LAY;LAY=TX.BK;shape(CYL,x,1.5*s,z,.38*s,3*s,.38*s,0x70502f);const g=[0x4f9a3c,0x5aa645,0x478f35][Math.floor(Math.random()*3)];
-  LAY=TX.LV;shape(ICO,x,4.4*s,z,2.6*s,2.2*s,2.6*s,g,Math.random()*3);shape(ICO,x+.9*s,5.3*s,z-.4*s,1.6*s,1.5*s,1.6*s,g,Math.random()*3,1.08);LAY=l0;solid(x-.48*s,0,z-.48*s,x+.48*s,4*s,z+.48*s,14)}
-function rock(x,z,s,hex){let r;brk(Math.round(80+60*s),6,()=>{const l0=LAY;LAY=TX.RK;shape(DODE,x,s*.55,z,s,s*.8,s*.9,hex||0x8b8f94,Math.random()*3);LAY=l0;const k=s*.72;r=solid(x-k,0,z-k,x+k,s*1.15,z+k,6)});return r}
+  LAY=TX.LV;shape(ICO,x,4.4*s,z,2.6*s,2.2*s,2.6*s,g,Math.random()*3);shape(ICO,x+.9*s,5.3*s,z-.4*s,1.6*s,1.5*s,1.6*s,g,Math.random()*3,1.08);LAY=l0;solid(x-.38*s,0,z-.38*s,x+.38*s,4*s,z+.38*s,14)}
+// (its turn comes from where it stands, not Math.random, so every browser has the same rock and the same solid; navBlk keeps the
+// bots' map closing the cells round a big one, as the one box did)
+const navBlk=[];
+function rock(x,z,s,hex){let r;brk(Math.round(80+60*s),6,()=>{const l0=LAY;LAY=TX.RK;const ry=(Math.abs(Math.sin(x*12.9898+z*78.233)*43758.5453)%1)*3;shape(DODE,x,s*.55,z,s,s*.8,s*.9,hex||0x8b8f94,ry);LAY=l0;
+  for(const b of hullBoxes(DODE,x,s*.55,z,s,s*.8,s*.9,ry,0,[])){const q=solid(...b,6);q.rk=1;r=r||q}
+  const k=s*.72;navBlk.push({min:[x-k+OFX,OFY,z-k+OFZ],max:[x+k+OFX,OFY+s*1.15,z+k+OFZ]})});return r}
 function bush(x,z,s){const l0=LAY;LAY=TX.LV;shape(ICO,x,.5*s,z,1.1*s,.8*s,1.1*s,0x3f8a39,Math.random()*3);LAY=l0}
 
 /* ---------- Gullrock Isle: seven places joined by dirt tracks ---------- */
@@ -5571,8 +5608,9 @@ const NAVN=MAP/4,navShut=new Uint8Array(NAVN*NAVN),navCost=new Float32Array(NAVN
 function buildNav(){
   navLand();
   for(const f of footprints)for(let j=Math.round(f.z0/4);j<Math.round(f.z1/4);j++)for(let i=Math.round(f.x0/4);i<Math.round(f.x1/4);i++)if(i>=0&&j>=0&&i<NAVN&&j<NAVN)navShut[j*NAVN+i]=1;   // buildings: in and out is by their doors (setGoal)
-  // big things standing on the land that aren't buildings (the crater's boulders, the dam's wall, the silo, the star) close the cells they fill, so a path goes round them
-  for(const s of statics){const w=s.max[0]-s.min[0],d=s.max[2]-s.min[2],cx=(s.min[0]+s.max[0])/2,cz=(s.min[2]+s.max[2])/2;
+  // big things standing on the land that aren't buildings (the crater's boulders, the dam's wall, the silo, the star) close the cells they fill, so a path goes round them (a rock by its old
+  // single box in navBlk, not by its fitted slabs)
+  for(const s of statics.concat(navBlk)){if(s.rk)continue;const w=s.max[0]-s.min[0],d=s.max[2]-s.min[2],cx=(s.min[0]+s.max[0])/2,cz=(s.min[2]+s.max[2])/2;
     if(Math.min(w,d)<2.4||s.max[1]<terrainH(cx,cz)+1.6||s.min[1]>terrainH(cx,cz)+.6||s.run||bldAt(cx,cz))continue;
     for(let j=Math.floor((s.min[2]-1)/4);j<=Math.floor((s.max[2]+1)/4);j++)for(let i=Math.floor((s.min[0]-1)/4);i<=Math.floor((s.max[0]+1)/4);i++){
       if(i<0||j<0||i>=NAVN||j>=NAVN)continue;const x=i*4+2,z=j*4+2;if(x>s.min[0]-2.3&&x<s.max[0]+2.3&&z>s.min[2]-2.3&&z<s.max[2]+2.3)navShut[j*NAVN+i]=1}}   // (any cell the thing reaches into)
@@ -6102,9 +6140,9 @@ function arenaProps(md,A){
   const put=(x,z,sink,fn)=>{const y=OFY;OFY=terrainH(x,z)-sink;try{fn(OFY)}finally{OFY=y}};
   const box=(x0,y0,z0,x1,y1,z1,hv)=>A.solids.push({min:[x0,y0,z0],max:[x1,y1,z1],hv:hv||0});
   const tree=(x,z,s,pn)=>put(x,z,.25,y=>{const c=pn?[0x2f7a3f,0x357f45,0x2a6b3a][rnd()*3|0]:[0x4f9a3c,0x5aa645,0x478f35][rnd()*3|0];
-    if(pn){shape(CYL,x,1.4*s,z,.32*s,2.8*s,.32*s,0x6b4a2f,0,1,B);shape(CONE,x,4.3*s,z,2.3*s,4*s,2.3*s,c,rnd()*3,1,B);shape(CONE,x,6.6*s,z,1.6*s,3.2*s,1.6*s,c,rnd()*3,1.08,B);box(x-.42*s,y,z-.42*s,x+.42*s,y+5*s,z+.42*s,14)}
-    else{shape(CYL,x,1.5*s,z,.38*s,3*s,.38*s,0x70502f,0,1,B);shape(ICO,x,4.4*s,z,2.6*s,2.2*s,2.6*s,c,rnd()*3,1,B);shape(ICO,x+.9*s,5.3*s,z-.4*s,1.6*s,1.5*s,1.6*s,c,rnd()*3,1.08,B);box(x-.48*s,y,z-.48*s,x+.48*s,y+4*s,z+.48*s,14)}});
-  const rock=(x,z,s)=>put(x,z,.3*s,y=>{shape(DODE,x,s*.55,z,s,s*.8,s*.9,rnd()<.5?0x8b8f94:0x9c9a90,rnd()*3,1,B);const k=s*.72;box(x-k,y,z-k,x+k,y+s*1.15,z+k,6)});
+    if(pn){shape(CYL,x,1.4*s,z,.32*s,2.8*s,.32*s,0x6b4a2f,0,1,B);shape(CONE,x,4.3*s,z,2.3*s,4*s,2.3*s,c,rnd()*3,1,B);shape(CONE,x,6.6*s,z,1.6*s,3.2*s,1.6*s,c,rnd()*3,1.08,B);box(x-.32*s,y,z-.32*s,x+.32*s,y+5*s,z+.32*s,14)}
+    else{shape(CYL,x,1.5*s,z,.38*s,3*s,.38*s,0x70502f,0,1,B);shape(ICO,x,4.4*s,z,2.6*s,2.2*s,2.6*s,c,rnd()*3,1,B);shape(ICO,x+.9*s,5.3*s,z-.4*s,1.6*s,1.5*s,1.6*s,c,rnd()*3,1.08,B);box(x-.38*s,y,z-.38*s,x+.38*s,y+4*s,z+.38*s,14)}});
+  const rock=(x,z,s)=>put(x,z,.3*s,y=>{const c=rnd()<.5?0x8b8f94:0x9c9a90,ry=rnd()*3;shape(DODE,x,s*.55,z,s,s*.8,s*.9,c,ry,1,B);for(const b of hullBoxes(DODE,x,s*.55+y,z,s,s*.8,s*.9,ry,y,[]))box(...b,6)});
   const bush=(x,z,s)=>put(x,z,.12,()=>shape(ICO,x,.5*s,z,1.1*s,.8*s,1.1*s,0x3f8a39,rnd()*3,1,B));
   const free=(x,z,minH,sep)=>terrainH(x,z)>minH&&terrainSlope(x,z)<.6&&A.solids.every(q=>Math.hypot((q.min[0]+q.max[0])/2-x,(q.min[2]+q.max[2])/2-z)>sep);
   const scatter=(n,tries,where,fn)=>{for(let i=0,k=0;i<tries&&k<n;i++){const x=20+rnd()*200,z=20+rnd()*200;if(where(x,z)){fn(x,z);k++}}};
