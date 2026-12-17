@@ -1077,7 +1077,7 @@ const POST = (() => {
     'c=clamp(c+clamp(c-nb*.25,-.12,.12)*uSharp,0.,1.);', // a touch of sharpening, held back at hard edges
     'vec3 t=c*c;vec3 b=min(texture2D(tB,vUv).rgb*uBloom,vec3(1.));t=1.-(1.-t)*(1.-b);', // the glow, laid over so it can never clip
     'float tl=dot(t,LU);t=max(mix(vec3(tl),t,1.05),0.);',
-    't+=vec3(-.006,.002,.011)*(1.-smoothstep(0.,.25,tl));t*=mix(vec3(1.),vec3(1.025,1.,.96),smoothstep(.4,1.,tl));', // cool shadows, warm highlights
+    't*=mix(vec3(.95,1.,1.07),vec3(1.),smoothstep(0.,.22,tl))*mix(vec3(1.),vec3(1.025,1.,.96),smoothstep(.4,1.,tl));', // cool shadows, warm highlights
     't=sqrt(max(t,0.));',
     't+=(hs(vUv*vec2(1920.,1080.)+fract(uTime)*91.7)-.5)*.012;',
     'gl_FragColor=vec4(t,1.);}'].join('\n'), { tB: { value: null }, uBloom: { value: 0.16 }, uSharp: { value: 0.5 }, uTime: { value: 0 } });
@@ -1994,7 +1994,10 @@ function buildRing(H, look) {
   // The far country all round the hole, as one mesh: ranges of snow peaks behind forested foothills at Pinecrown, mesas
   // and buttes at Redrock, low farmland hills behind Saltmere (and open sea on its seaward side). The haze does the rest.
   const cx = (H.box.x0 + H.box.x1) / 2, cz = (H.box.z0 + H.box.z1) / 2, st = H.style;
-  const seg = st === 'mountain' || st === 'desert' ? 300 : 200, rows = st === 'mountain' ? [1500, 1640, 1800, 1990, 2210, 2470, 2770, 3110, 3500, 3940, 4430, 4980, 5600, 6300] : st === 'desert' ? [1500, 1600, 1720, 1860, 2020, 2200, 2400, 2630, 2890, 3180, 3510, 3880, 4300, 4800, 5400] : [1500, 1700, 1950, 2250, 2600, 3000, 3500, 4100];
+  // rings of ground from the edge of the hole out to the horizon, close together near the hole and wider apart far off
+  const hi = GFX() === 'high', ringsOf = (count, far, p) => Array.from({ length: count }, (_, i) => 1500 + (far - 1500) * Math.pow(i / (count - 1), p));
+  const seg = st === 'mountain' || st === 'desert' ? (hi ? 560 : 360) : (hi ? 320 : 220);
+  const rows = st === 'mountain' ? ringsOf(hi ? 34 : 20, 6300, 1.55) : st === 'desert' ? ringsOf(hi ? 40 : 22, 5400, 1.45) : ringsOf(hi ? 16 : 10, 4100, 1.5);
   const nr = rows.length, R1 = rows[nr - 1], n = nr * (seg + 1);
   const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), idx = [];
   const sx = (H.course.seed % 97) * 31.7, sz = (H.num * 53.3) % 400;
@@ -2057,22 +2060,27 @@ function buildRing(H, look) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
   mat.onBeforeCompile = (sh) => {
+    // rough rock worked into the light itself: the slope of a height read from the detail texture tilts the surface
+    const RELIEF = (h, e, k) => 'float rh(vec2 p){return ' + h + ';}\n#define FW_RELIEF {float h0=rh(vAtW.xz);normal=normalize(normal+mat3(viewMatrix)*vec3(h0-rh(vAtW.xz+vec2(' + e + ',0.)),0.,h0-rh(vAtW.xz+vec2(0.,' + e + ')))*' + k + ');}\n';
     if (st === 'mountain') {
       sh.uniforms.uDetail = { value: DETAIL };
-      sh.fragmentShader = 'uniform sampler2D uDetail;\n' + sh.fragmentShader.replace('#include <color_fragment>', [
+      sh.fragmentShader = 'uniform sampler2D uDetail;\n' + RELIEF('texture2D(uDetail,p/330.).r*.65+texture2D(uDetail,p/83.).g*.35', '16.', '3.2') + sh.fragmentShader.replace('#include <color_fragment>', [
         '#include <color_fragment>',
         'vec3 wn=inverseTransformDirection(normalize(vNormal),viewMatrix);float dn=texture2D(uDetail,vAtW.xz/1100.).r,d2=texture2D(uDetail,vAtW.xz/230.).g;',
-        'diffuseColor.rgb*=.72+d2*.56;',
-        'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.98),smoothstep(640.,750.,vAtW.y+dn*260.+d2*100.-(1.-wn.y)*520.));'
-      ].join('\n'));
+        'float crag=texture2D(uDetail,vec2(dot(vAtW.xz,vec2(.8,.6))/170.,vAtW.y/520.)).r,steep=smoothstep(.88,.62,wn.y);', // gullies running down the steep faces
+        'diffuseColor.rgb*=(.72+d2*.56)*mix(1.,.66+crag*.68,steep);',
+        'float snow=smoothstep(640.,750.,vAtW.y+dn*260.+d2*100.-(1.-wn.y)*520.-(crag-.5)*steep*170.);',
+        'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.98),snow);'
+      ].join('\n')).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nFW_RELIEF');
     }
     if (st === 'desert') {
       sh.uniforms.uDetail = { value: DETAIL };
-      sh.fragmentShader = 'uniform sampler2D uDetail;\n' + STRATA + sh.fragmentShader.replace('#include <color_fragment>', [
+      sh.fragmentShader = 'uniform sampler2D uDetail;\n' + STRATA + RELIEF('texture2D(uDetail,p/120.).r*.6+texture2D(uDetail,p/34.).g*.4', '6.', '2.6') + sh.fragmentShader.replace('#include <color_fragment>', [
         '#include <color_fragment>',
         'vec3 fn=normalize(cross(dFdx(vAtW),dFdy(vAtW)));float dn=texture2D(uDetail,vAtW.xz/160.).r;',
-        'diffuseColor.rgb=mix(diffuseColor.rgb,strata(vAtW.y,dn+texture2D(uDetail,vAtW.xz/31.).g*.3),smoothstep(.9,.62,abs(fn.y))*smoothstep(26.,40.,vAtW.y));'
-      ].join('\n'));
+        'float cliff=smoothstep(.9,.62,abs(fn.y))*smoothstep(26.,40.,vAtW.y),flute=texture2D(uDetail,vAtW.xz/34.).g;', // columns worn into the faces
+        'diffuseColor.rgb=mix(diffuseColor.rgb,strata(vAtW.y,dn+texture2D(uDetail,vAtW.xz/31.).g*.3)*(.8+flute*.4),cliff);'
+      ].join('\n')).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nFW_RELIEF');
     }
     atmo(sh);
   };
