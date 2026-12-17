@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.110', title: 'Search finds games even with typos', kind: 'feature',
+     items: [
+      'The game search now understands typos: "slipstrem", "shoter" or "suduko" still find the right game.',
+      'Search by what a game is, not just its name: try "fps", "sports", "obby", "scary" or "chess".']},
     {date: '2026-12-17', version: '2.109', title: 'Swipe between game types', kind: 'feature',
      items: [
       'On a phone, swipe sideways on the games to jump to the next game type, and the tab bar follows your finger.',

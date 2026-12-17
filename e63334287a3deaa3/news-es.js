@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Search finds games even with typos": "La búsqueda encuentra juegos aunque escribas mal",
+    "The game search now understands typos: \"slipstrem\", \"shoter\" or \"suduko\" still find the right game.": "La búsqueda de juegos ahora entiende errores: \"slipstrem\", \"shoter\" o \"suduko\" encuentran el juego correcto.",
+    "Search by what a game is, not just its name: try \"fps\", \"sports\", \"obby\", \"scary\" or \"chess\".": "Busca por el tipo de juego, no solo por su nombre: prueba \"fps\", \"sports\", \"obby\", \"scary\" o \"chess\".",
     "Swipe between game types": "Desliza entre tipos de juego",
     "On a phone, swipe sideways on the games to jump to the next game type, and the tab bar follows your finger.": "En el móvil, desliza de lado sobre los juegos para pasar al siguiente tipo de juego, y la barra de pestañas sigue tu dedo.",
     "The tab bar now stays at the top while you scroll down, so you can switch types from anywhere.": "La barra de pestañas ahora se queda arriba mientras bajas, así puedes cambiar de tipo desde cualquier parte.",
