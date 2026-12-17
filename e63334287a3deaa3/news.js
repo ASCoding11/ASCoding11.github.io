@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.106', title: 'Pitchside: real kits, a TV camera and sharper passing', kind: 'feature',
+     cover: 'Closer to the action', tags: ['Pitchside'], items: [
+      'Players get proper builds, printed kits with numbers, faces and hairstyles.',
+      'A new TV camera sits lower and closer; press C for the wide view.',
+      'Passes are zippier and the computer finds teammates more often.',
+      'The crowd looks like real fans, and a washed-out pitch glitch is gone.']},
     {date: '2026-12-16', version: '2.105.5', title: 'Boostball: one Ranked player makes the match ranked', kind: 'fix',
      tags: ['Boostball'], items: [
       'If one player picks Ranked and another picks Unranked, the match now counts as ranked for both.',

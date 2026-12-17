@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside: real kits, a TV camera and sharper passing": "Pitchside: equipaciones de verdad, cámara de TV y pases más precisos",
+    "Closer to the action": "Más cerca de la acción",
+    "Pitchside": "Pitchside",
+    "Players get proper builds, printed kits with numbers, faces and hairstyles.": "Los jugadores tienen cuerpos de verdad, equipaciones con números, caras y peinados.",
+    "A new TV camera sits lower and closer; press C for the wide view.": "Una nueva cámara de TV más baja y cercana; pulsa C para la vista amplia.",
+    "Passes are zippier and the computer finds teammates more often.": "Los pases van más rápidos y la computadora encuentra a sus compañeros más a menudo.",
+    "The crowd looks like real fans, and a washed-out pitch glitch is gone.": "El público parece afición de verdad, y desaparece un fallo que blanqueaba el césped.",
     "Boostball: one Ranked player makes the match ranked": "Boostball: un jugador Con ranking hace que la partida cuente",
     "Boostball": "Boostball",
     "If one player picks Ranked and another picks Unranked, the match now counts as ranked for both.": "Si un jugador elige Con ranking y otro Sin ranking, la partida ahora cuenta con ranking para los dos.",
