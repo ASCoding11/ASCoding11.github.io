@@ -60,7 +60,7 @@
     'OVERTIME': 'TIEMPO EXTRA', 'Time!': '¡Tiempo!', 'The match ends when the ball lands': 'El partido termina cuando la pelota toca el suelo',
     'At the buzzer': 'Sobre la bocina', 'assist {n}': 'asistencia de {n}', '{n} scored for {t}': '{n} anotó para {t}', 'Own goal for {t}': 'Gol en contra para {t}',
     '{t} wins': 'Gana {t}', 'won in overtime': 'ganado en tiempo extra', '0:00 · ball in play': '0:00 · pelota en juego', '{n} joined {t}': '{n} se unió a {t}',
-    'You joined {t}': 'Te uniste a {t}', '{n} left': '{n} se fue', 'Join {t}': 'Unirse a {t}', 'Practice vs {d} bots · {n}v{n}': 'Práctica contra bots {d} · {n}v{n}',
+    'You joined {t}': 'Te uniste a {t}', '{n} left': '{n} se fue', 'Ranked match: another player chose Ranked': 'Partida con ranking: otro jugador eligió Con ranking', 'Join {t}': 'Unirse a {t}', 'Practice vs {d} bots · {n}v{n}': 'Práctica contra bots {d} · {n}v{n}',
     '{n} made a save!': '¡{n} atajó!', 'Someone demolished {b}': 'Alguien destrozó a {b}', '{a} demolished {b}': '{a} destrozó a {b}',
     '{n} GOALS': '{n} GOLES', '{n} GOAL': '{n} GOL', 'Public lobby · {n}v{m}': 'Sala pública · {n}v{m}', 'Room {c} · the match keeps going': 'Sala {c} · el partido sigue',
     'Player': 'Jugador', 'Score': 'Puntos', 'Goals': 'Goles', 'Assists': 'Asist.', 'Saves': 'Atajadas', 'Shots': 'Tiros', 'Touches': 'Toques', 'No one yet': 'Nadie todavía',

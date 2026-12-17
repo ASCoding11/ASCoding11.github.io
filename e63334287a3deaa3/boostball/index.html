@@ -2641,17 +2641,18 @@ function endMatch(){
   if(window.BackRoomReplay)BackRoomReplay.end();   // offer the last ~15 s as a clip
   state='end';endShown=true;$('hud').hidden=true;$('board').hidden=true;$('pause').hidden=true;paused=false;
   const win=R.sb>R.so?0:1,mine=me?me.team:0;
+  rankSync();
   if((mode==='online'||mode==='practice')&&me&&win===mine&&window.BackRoomStats)BackRoomStats.add('wins',1);
   // ranked rating (../elo.js): online matches only; opp is everyone on the other team
   if(mode==='online')ffClear();   // finished normally: no forfeit owed (see "leaving a match early")
   const spared=mode==='online'&&win!==mine&&joinedDown();   // you came in with your team already losing: this loss isn't rated
-  if(mode==='online'&&me&&window.BackRoomElo&&!spared){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
+  if(mode==='online'&&me&&window.BackRoomElo&&!spared){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,ranked:othersRanked()||undefined,opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
   $('endTitle').textContent=mode==='online'||mode==='practice'?(win===mine?'Victory!':'Defeat'):T('{t} wins',{t:TN(win)});
   $('endTitle').style.color=TEAM[win].lite;
   $('endSub').textContent=TN(0)+' '+R.sb+' – '+R.so+' '+TN(1)+(R.rem<=0&&R.g>0&&!R.bz?' · '+T('won in overtime'):'');
   renderTeams($('endTeams'),true);
   $('again').hidden=false;$('again').disabled=false;
-  let rated=false;try{rated=spared&&!!window.BackRoomElo&&BackRoomElo.ranked()&&cars.some(c=>c.team!==mine&&!c.isBot&&c.active!==false)}catch(e){}
+  let rated=false;try{rated=spared&&!!window.BackRoomElo&&(BackRoomElo.ranked()||othersRanked())&&cars.some(c=>c.team!==mine&&!c.isBot&&c.active!==false)}catch(e){}
   $('endMsg').textContent=[rated?T('You joined while your team was losing, so this loss costs you no Elo.'):'',mode==='online'&&Net.isPublic?T('The next match starts in a few seconds.'):''].filter(Boolean).join(' ');
   $('end').hidden=false;sfx('whistle');showAd('adEnd');
 }
@@ -3465,6 +3466,7 @@ const Net={
     const c=me;
     const o={n:myName||'Player',c:ACCENTS[myAccent],x:0,z:0,h:0,ts:Math.round(this.now()),j:this.j,tm:c?c.team:0,bd:myBody,ac:myAccent};
     if(myKit)o.kt=kitStr(myKit); // only when you wear something: without a kit the node is what it always was
+    if(rankPref())o.rk=1;        // your own Ranked | Unranked choice (see "ranked wins"); a page from before this sends none and counts as unranked
     if(c){
       o.x=r2(c.pos.x);o.z=r2(c.pos.z);o.y=r2(c.pos.y);o.h=r3(c.yaw);
       o.q=[r3(c.q.x),r3(c.q.y),r3(c.q.z),r3(c.q.w)].join(',');
@@ -3519,7 +3521,7 @@ const Net={
   },
   tick(now){
     if(!online||!this.refs)return;
-    ffKeep(false);
+    rankSync();ffKeep(false);
     const t=performance.now();
     if(t-this.pubT>=(state==='playing'?55:300)){
       this.pubT=t;
@@ -3571,6 +3573,7 @@ const Net={
     this.refs=null;this.room=null;online=false;remoteSeen.clear();this.roomTc=-1;lateDown=null;
     for(const c of cars.slice())if(c.remote)removeCar(c);
     if(me)me.id='me';
+    rankSync();
   }
 };
 // A match nobody finished (everyone left) is replaced when someone new arrives.
@@ -3621,6 +3624,7 @@ function onRemoteState(uid,v){
   }
   c.name=cleanName(v.n)||c.name;c.team=team;c.body=bodyId(v.bd);c.accent=clamp(v.ac|0,0,ACCENTS.length-1);
   c.kit=kitOf(v.kt);if(c.kit)kitLoad();
+  c.rk=v.rk?1:0;
   {const g=c.kit&&giftByNo(c.kit[2]);if(g){giftLoad(g);if(CAPTAINS&&CAPTAINS.giftsReady)CAPTAINS.giftsReady()}}   // an exclusive gift may be needed: get ready to check and draw it
   setRemoteKin(c,+v.x,+v.y||CAR_Y,+v.z,parseVec(v.q,4),parseVec(v.v,3),ts);
   c.netGround=v.g===undefined?(+v.y||CAR_Y)<CAR_Y+.1:!!v.g;
@@ -3680,6 +3684,22 @@ function onRemoteLeft(uid){
 // so) and leaving it isn't a forfeit. A win from there is rated as usual. It holds for that match only, and only while
 // you stay on the team you were put on (switch to the side that was ahead and lose, and it counts). The other team's
 // pages are unchanged: they still rate their win against everyone on your team.
+// Ranked wins: every player sends their own Ranked | Unranked choice (rk: 1 in the player node when Ranked). An online
+// match with anyone else in it who chose Ranked is ranked for everyone in it, whatever their own switch says
+// (othersRanked): the result is rated (ranked: true to BackRoomElo.report, kept in the forfeit record as rk, and for
+// an opponent who left, what they had chosen) and goals and wins count (rankSync tells ../stats.js, which also shows
+// the switch as Ranked for as long). With everyone Unranked nothing counts, as before. Bots have no say.
+function rankPref(){
+  try{if(window.BackRoomRanked&&BackRoomRanked.pref)return !!BackRoomRanked.pref()}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem('ranked:v1')||'null');return !(o&&o.boostball===0)}catch(e){return true}
+}
+function othersRanked(){return mode==='online'&&online&&cars.some(c=>c.remote&&!c.isBot&&c.active!==false&&c.rk)}
+let rankOn=false,rankTold=false;
+function rankSync(){
+  const on=othersRanked();
+  if(on!==rankOn){rankOn=on;if(!on)rankTold=false;try{if(window.BackRoomRanked&&BackRoomRanked.match)BackRoomRanked.match(on)}catch(e){}}
+  if(on&&!rankTold&&state==='playing'){rankTold=true;if(!rankPref())addFeed(T('Ranked match: another player chose Ranked'))}
+}
 function joinedDown(){return !!lateDown&&!!R&&!!me&&online&&lateDown.team===me.team&&lateDown.key===Net.room+':'+R.id}
 const FF_IN=30000,FF_BACK=20000,FF_KEY='boostball-forfeit';
 function matchLive(now){return mode==='online'&&online&&!!R&&!!me&&state==='playing'&&!endShown&&!((R.g|0)===0&&now<R.ko)&&phaseOf(now)!=='over'}
@@ -3693,7 +3713,8 @@ function ffKeep(force){
     if(!matchLive(now)||Net.now()-Net.j<FF_IN||!behindOrTied(me.team)||joinedDown()){if(mode==='online')ffClear();return}
     const opp=cars.filter(c=>c!==me&&c.team!==me.team&&c.active!==false).map(c=>c.isBot?{bot:1,s:0}:{u:c.id,s:0});
     if(!opp.some(o=>o.u)){ffClear();return}   // bots only: not rated anyway
-    localStorage.setItem(FF_KEY,JSON.stringify({id:Net.room+':'+R.id,uid:Net.uid,opp,at:Date.now()}));
+    const f={id:Net.room+':'+R.id,uid:Net.uid,opp,at:Date.now()};if(othersRanked())f.rk=1;
+    localStorage.setItem(FF_KEY,JSON.stringify(f));
   }catch(e){}
 }
 function ffSettle(){
@@ -3704,7 +3725,7 @@ function ffSettle(){
   Net.init().then(()=>{
     ffClear();
     if(f.uid&&f.uid!==Net.uid)return;   // someone else is signed in on this computer now
-    BackRoomElo.report({id:f.id,won:false,opp:f.opp});
+    BackRoomElo.report({id:f.id,won:false,ranked:f.rk?true:undefined,opp:f.opp});
   }).catch(()=>{});
 }
 window.addEventListener('pagehide',()=>ffKeep(true));
@@ -3713,19 +3734,20 @@ const ffGone=new Map(); // uid -> { key, at }: opponents who left while losing o
 function ffTheyLeft(c,seen){
   const now=nowMs();
   if(c.isBot||!me||c.team===me.team||!seen||!matchLive(now)||Net.now()-seen.j<FF_IN||!behindOrTied(c.team))return;
-  ffGone.set(c.id,{key:Net.room+':'+R.id,at:Date.now()});
+  ffGone.set(c.id,{key:Net.room+':'+R.id,at:Date.now(),rk:c.rk?1:0});
   setTimeout(ffFlush,FF_BACK+100);
 }
 function ffFlush(){
-  const by=new Map();
+  const by=new Map(),rk=new Set();
   for(const [uid,g] of ffGone){
     if(Date.now()-g.at<FF_BACK)continue;
     ffGone.delete(uid);
     if(remoteSeen.has(uid))continue;   // came back
     if(!by.has(g.key))by.set(g.key,[]);by.get(g.key).push(uid);
+    if(g.rk)rk.add(g.key);
   }
   if(!window.BackRoomElo)return;
-  for(const [key,us] of by)BackRoomElo.report({id:key+':left:'+us.map(u=>u.slice(0,6)).join('.'),won:true,opp:us.map(u=>({u,s:1}))});
+  for(const [key,us] of by)BackRoomElo.report({id:key+':left:'+us.map(u=>u.slice(0,6)).join('.'),won:true,ranked:rk.has(key)||othersRanked()||undefined,opp:us.map(u=>({u,s:1}))});
 }
 function handleEvent(ev){
   if(!R||ev.m!==R.id)return;

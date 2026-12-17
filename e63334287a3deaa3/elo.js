@@ -28,6 +28,9 @@
  *
  * A game the player has set to Unranked (the Ranked | Unranked switch from stats.js) is never rated: report() gives null
  * and the pill says "Unranked match · rating unchanged" instead (BackRoomElo.ranked() tells a game which it is).
+ * Ranked wins: a game whose players share their choice passes ranked: true to report() when someone else in that match
+ * chose Ranked, and the match is rated whatever this player's switch says (Boostball does; see BackRoomRanked.match in
+ * stats.js, which also makes ranked() true while such a match is on).
  *
  * BackRoomElo.get() gives { r, g, wn, pk }; a 'backroom:elo' event on document carries { game, before, after, delta }.
  * After a rated match a small pill at the top of the page shows the new rating for a few seconds (BackRoomElo.quiet = true
@@ -189,7 +192,7 @@
       opp = opp.filter(function (x) { return !x.u || x.u !== mine; });
       var humans = opp.filter(function (x) { return x.u; });
       if (!humans.length) return Promise.resolve(null);                 // nobody real to be rated against
-      if (!rankedNow()) {                                              // the player chose Unranked for this game: no change
+      if (o.ranked !== true && !rankedNow()) {                         // the player chose Unranked for this game (and nobody else in the match chose Ranked): no change
         if (id !== null) { lastId = id; try { sessionStorage.setItem('elo:last:' + GAME, id); } catch (e) {} }
         unrankedPill();
         try { document.dispatchEvent(new CustomEvent('backroom:elo', { detail: { game: GAME, unranked: true } })); } catch (e) {}
