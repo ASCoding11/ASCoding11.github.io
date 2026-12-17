@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Swipe between game types": "Desliza entre tipos de juego",
+    "On a phone, swipe sideways on the games to jump to the next game type, and the tab bar follows your finger.": "En el móvil, desliza de lado sobre los juegos para pasar al siguiente tipo de juego, y la barra de pestañas sigue tu dedo.",
+    "The tab bar now stays at the top while you scroll down, so you can switch types from anywhere.": "La barra de pestañas ahora se queda arriba mientras bajas, así puedes cambiar de tipo desde cualquier parte.",
     "Scribble Live: smooth drawing, start to finish": "Scribble Live: dibujo fluido de principio a fin",
     "Smoother drawing": "Dibujo más fluido",
     "Scribble Live": "Scribble Live",

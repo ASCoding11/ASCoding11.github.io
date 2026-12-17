@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.109', title: 'Swipe between game types', kind: 'feature',
+     items: [
+      'On a phone, swipe sideways on the games to jump to the next game type, and the tab bar follows your finger.',
+      'The tab bar now stays at the top while you scroll down, so you can switch types from anywhere.']},
     {date: '2026-12-17', version: '2.108', title: 'Scribble Live: smooth drawing, start to finish', kind: 'feature',
      cover: 'Smoother drawing', tags: ['Scribble Live', 'Drawing', 'Online'], items: [
       'Your pen keeps up with your finger all turn: big, detailed pictures no longer slow down as they fill the page.',
