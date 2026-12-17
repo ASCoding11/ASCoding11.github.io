@@ -348,12 +348,29 @@ test('chest odds over 1,000,000 server rolls are within 0.2 points', async () =>
   for (const k of Object.keys(want)) assert.ok(Math.abs(c[k] * 100 / n - want[k]) < 0.2, k + ' ' + (c[k] * 100 / n).toFixed(3) + '%');
   console.log('    odds: ' + Object.keys(want).map(k => k + ' ' + (c[k] * 100 / n).toFixed(2) + '%').join(', '));
 });
-test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles.js, tycoon-shop.js, a back-end catalogue file or the generated file changes', async () => {
+test('products (Golf Tour XP packs): priced like Golf Clash, listed, not on sale, and nothing sells them', async () => {
+  world(); CATALOG.PUBLIC = true;
+  const P = CATALOG.PRODUCTS.fairwild;
+  assert.deepEqual(Object.keys(P), ['xp1000', 'xp3000', 'xp8000']);
+  assert.deepEqual(Object.values(P).map(p => [p.name, p.price, p.soon]), [['1,000 XP', 64 * 17, 1], ['3,000 XP', 177 * 17, 1], ['8,000 XP', 353 * 17, 1]]);
+  seed(ALICE, { balance: 100000 });
+  for (const what of ['xp1000', 'item:xp1000', 'fairwild:xp1000']) {
+    const b = await call(buy, 'POST', 'wallet/buy', { as: ALICE, body: { what } });
+    assert.equal(b.status, 400); assert.equal(b.data.reason, 'unknown');
+  }
+  const t = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body: { game: 'fairwild', what: 'xp1000' } });
+  assert.equal(t.status, 400); assert.equal(t.data.reason, 'unknown');
+  const c = await call(tycoon, 'POST', 'wallet/tycoon', { as: CAP, body: { game: 'fairwild', what: 'xp8000' } });
+  assert.equal(c.status, 400);
+  assert.equal(bal(ALICE), 100000); assert.equal(ledger(ALICE).length, 0);
+  CATALOG.PUBLIC = false;
+});
+test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles.js, tycoon-shop.js, a back-end catalogue file, Golf Tour\'s XP packs or the generated file changes', async () => {
   execFileSync('node', [path.join(ROOT, 'e63334287a3deaa3/shop/tools/server-data.js'), '--check'], { stdio: 'pipe' });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wallet-check-'));
   const copy = (f) => { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f)); };
   const backEnd = fs.readdirSync(path.join(ROOT, 'e63334287a3deaa3/shop/catalog')).filter(f => f.endsWith('.js')).map(f => 'e63334287a3deaa3/shop/catalog/' + f);
-  ['e63334287a3deaa3/cosmetics.js', 'e63334287a3deaa3/wallet.js', 'e63334287a3deaa3/miles.js', 'e63334287a3deaa3/tycoon-shop.js', 'namefilter.js', 'e63334287a3deaa3/shop/tools/server-data.js', 'functions/_catalog.js', 'functions/_captains.js', 'functions/_namefilter.js'].concat(backEnd).forEach(copy);
+  ['e63334287a3deaa3/cosmetics.js', 'e63334287a3deaa3/wallet.js', 'e63334287a3deaa3/miles.js', 'e63334287a3deaa3/tycoon-shop.js', 'e63334287a3deaa3/fairwild/index.html', 'namefilter.js', 'e63334287a3deaa3/shop/tools/server-data.js', 'functions/_catalog.js', 'functions/_captains.js', 'functions/_namefilter.js'].concat(backEnd).forEach(copy);
   const run = () => { try { execFileSync('node', [path.join(tmp, 'e63334287a3deaa3/shop/tools/server-data.js'), '--check'], { stdio: 'pipe' }); return true; } catch (e) { return false; } };
   assert.equal(run(), true);
   const edits = [['e63334287a3deaa3/cosmetics.js', 'var PRICE_SCALE = 1;', 'var PRICE_SCALE = 0.5;'], ['e63334287a3deaa3/wallet.js', 'emeralds: 39, usd: 4.99', 'emeralds: 40, usd: 4.99'],
@@ -361,7 +378,11 @@ test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles
     ['functions/_catalog.js', '"CHEST_PRICE": 119', '"CHEST_PRICE": 1'], ['namefilter.js', "'shx'].map(rot)", "'shx', 'tbbsl'].map(rot)"],
     ['functions/_namefilter.js', '"shpx",', ''], ['e63334287a3deaa3/tycoon-shop.js', "name: 'Auto-Run', rbx: 299", "name: 'Auto-Run', rbx: 199"],
     ['e63334287a3deaa3/shop/catalog/trivium.js', "game: 'trivium', name: 'Trivium'", "game: 'trivium', live: true, name: 'Trivium'"],
-    ['e63334287a3deaa3/shop/catalog/trivium.js', 'avatar: [0.99, 1.49, 1.99, 2.99, 4.99]', 'avatar: [0.99, 1.49, 1.99, 2.99, 5.99]']];
+    ['e63334287a3deaa3/shop/catalog/trivium.js', 'avatar: [0.99, 1.49, 1.99, 2.99, 4.99]', 'avatar: [0.99, 1.49, 1.99, 2.99, 5.99]'],
+    ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '1,000 XP', price: 750", "name: '1,000 XP', price: 950"],
+    ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '3,000 XP', price: 1900 }", "name: '3,000 XP', price: 1900, live: true }"],
+    ['e63334287a3deaa3/fairwild/index.html', 'const XP_PACKS = { enabled: false,', 'const XP_PACKS = { enabled: true,'],
+    ['e63334287a3deaa3/fairwild/index.html', "{ id: 'xp8000', xp: 8000 }", "{ id: 'xp8000', xp: 9000 }"]];
   for (const [f, a, b] of edits) {
     const p = path.join(tmp, f), was = fs.readFileSync(p, 'utf8');
     assert.ok(was.includes(a), f + ' has ' + a);

@@ -2626,6 +2626,9 @@
   //          are permanent, like the items above.
   // live     true once the game draws them: the file's items are then on sale like the ones above (and the page that
   //          sells them must load the file after cosmetics.js).
+  // products things a game sells as often as wanted, never owned and never in a chest (Golf Tour's XP packs):
+  //          [{ id, name, price, live }], price in the file's currency like a price-book row (productUsd and
+  //          productPrice below). None is on sale until it has live: true, which only goes on once the game delivers it.
   var SOON_ITEMS = [], SOON_BY_ID = {}, BACKEND = {};
   var RUN_RARITY = { c: 'common', u: 'uncommon', r: 'rare', e: 'epic', l: 'legendary' };
   function parseRuns(list) {
@@ -2710,7 +2713,7 @@
     var g = def.game, known = GAMES[g], prefix = (known && known.prefix) || def.prefix;
     if (!/^[a-z0-9]{2}$/.test(prefix || '')) throw new Error('catalog ' + g + ': needs a two-letter prefix');
     if (known && def.prefix && def.prefix !== known.prefix) throw new Error('catalog ' + g + ': its prefix is ' + known.prefix);
-    var B = BACKEND[g] || (BACKEND[g] = { game: g, name: def.name || (known && known.name) || g, prefix: prefix, live: !!def.live, slots: [] });
+    var B = BACKEND[g] || (BACKEND[g] = { game: g, name: def.name || (known && known.name) || g, prefix: prefix, live: !!def.live, slots: [], products: [] });
     if (def.prices) {
       var pb = PRICEBOOK[g] || (PRICEBOOK[g] = { like: def.like || '', bench: def.bench || 'usd', slots: {} });
       if (def.bench && def.bench !== pb.bench) throw new Error('catalog ' + g + ': its price book currency is ' + pb.bench);
@@ -2718,6 +2721,16 @@
       Object.keys(def.prices).forEach(function (s) {
         if (pb.slots[s]) throw new Error('catalog ' + g + ': the price book already has a row for ' + s);
         pb.slots[s] = def.prices[s];
+      });
+    }
+    if (def.products) {
+      if (!Array.isArray(def.products)) throw new Error('catalog ' + g + ': products is a list');
+      var cur = (PRICEBOOK[g] && PRICEBOOK[g].bench) || def.bench || 'usd';
+      if (!BENCH[cur]) throw new Error('catalog ' + g + ': unknown currency ' + cur);
+      def.products.forEach(function (p) {
+        if (!p || !/^[a-z][a-z0-9]{0,15}$/.test(p.id || '') || typeof p.name !== 'string' || !p.name || !(typeof p.price === 'number' && p.price > 0)) throw new Error('catalog ' + g + ': a product needs an id, a name and a price');
+        if (B.products.some(function (x) { return x.id === p.id; })) throw new Error('catalog ' + g + ': two products are called ' + p.id);
+        B.products.push({ game: g, id: p.id, name: p.name, amount: p.price, bench: cur, live: p.live === true });
       });
     }
     def.slots.forEach(function (sl) {
@@ -2744,6 +2757,10 @@
   }
   // Every item of one game, on sale or not (the back end's view; gameItems() above lists only what is on sale).
   function catalogItems(game, slot) { return GAME_ITEMS.concat(SOON_ITEMS).filter(function (it) { return it.game === game && (!slot || it.slot === slot); }); }
+  // A product's price (see `products` above): its amount in its currency, in dollars on the LADDER like an item's, then mangos.
+  function productUsd(p) { var b = BENCH[p.bench]; return snapUsd(p.amount * b.usd / b.n * PRICE_SCALE); }
+  function productPrice(p) { return usdToMangos(productUsd(p)); }
+  function catalogProducts(game) { var B = BACKEND[game]; return B ? B.products.slice() : []; }
 
   // ---------------- Packs ----------------
   // kind: 'draws' (chests: contents.draws), 'skins' (contents.skins), 'accessories' (contents.acc), 'items' (contents.items:
@@ -3588,6 +3605,7 @@
     // The price book and the back end (see "Prices" and "Items on the back end" above).
     PRICEBOOK: PRICEBOOK, BENCH: BENCH, LADDER: LADDER, PRICE_SCALE: PRICE_SCALE, priceRow: priceRow, priceUsd: priceUsd, itemPrice: itemPrice, snapUsd: snapUsd,
     SOON_ITEMS: SOON_ITEMS, SOON_BY_ID: SOON_BY_ID, BACKEND: BACKEND, catalogItems: catalogItems, addCatalog: addCatalog, nameColors: nameColors,
+    catalogProducts: catalogProducts, productUsd: productUsd, productPrice: productPrice,
     grant: grant,
     equip: equip, unequip: unequip, equipped: equipped,
     preview: preview, buy: buy, _receive: receive, captain: cap,
