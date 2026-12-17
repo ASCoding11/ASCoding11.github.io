@@ -4588,7 +4588,8 @@ function showResults(rs){
   if(G.mode==='online'&&rs.pl.indexOf(mine)>=0&&window.BackRoomElo){try{
     const fd=rs.fd||{},seek=rs.sk.indexOf(mine)>=0;
     const opp=rs.pl.filter(u=>u!==mine&&(rs.sk.indexOf(u)>=0)!==seek).map(u=>({u,bot:Net.others&&Net.others.has(u)?0:1,s:seek?(fd[u]?1:0):(fd[mine]?0:1)}));
-    BackRoomElo.report({id:Net.room+':'+rs.id,won:seek?opp.length>0&&opp.every(x=>x.s===1):!fd[mine],opp});
+    const mates=rs.pl.filter(u=>u!==mine&&(rs.sk.indexOf(u)>=0)===seek&&Net.others&&Net.others.has(u));   // your own side: their Ranked choice counts too
+    BackRoomElo.report({id:Net.room+':'+rs.id,won:seek?opp.length>0&&opp.every(x=>x.s===1):!fd[mine],mates,opp});
   }catch(e){}}
   if(G.mode==='practice'){const won=G.pmode==='hide'?!(rs.fd&&rs.fd.me):Object.keys(rs.fd||{}).length===rs.pl.length-1;sfx(won?'win':'lose')}
   else sfx(roleOf(mine,Object.assign({},rs,{ph:'seek'}))==='hider'||(res.win==='seekers'&&rs.sk.indexOf(mine)>=0)?'win':'lose');

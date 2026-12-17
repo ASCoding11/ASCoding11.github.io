@@ -1686,23 +1686,28 @@ function rateNow(rs,me,won){
   const opp=[...G.ents.values()].filter(e=>e!==me&&!e.out&&enemies(me,e)),humans=opp.filter(e=>!e.bot).length;
   // ended before the clock ran out: someone reached the kill target
   const end=rs.et||netNow(),from=G.flewFrom||end,full=end-rs.t0<rs.tl*1000-500;
-  if(window.BackRoomRanked&&!BackRoomRanked.on())rankView={why:'You flew unranked: your rating stays as it was.'};   // the Ranked | Unranked switch (../stats.js)
-  else if(!humans)rankView={why:'Unranked: no other real pilot was flying against you.'};
+  // The Ranked | Unranked switch (../stats.js): an Unranked pilot's match is still rated when another real pilot in it
+  // chose Ranked. ../elo.js looks that up (Ranked wins there) and gives nothing back when everyone flew unranked.
+  const unr=!!(window.BackRoomRanked&&!BackRoomRanked.on());
+  if(!humans)rankView={why:'Unranked: no other real pilot was flying against you.'};
   else if(end-from<RANK_MIN&&!(full&&from<=rs.t0+5000))rankView={why:'Unranked: you flew less than a minute of this match.'};
   else{
     // the host's verdict on the winner stands even if a score hasn't arrived; everyone else by kills, then losses
     const res=e=>rs.md!==1?(rs.win?(won?1:0):.5):rs.win===me.id?1:rs.win===e.id?0:me.kills!==e.kills?(me.kills>e.kills?1:0):me.deaths!==e.deaths?(me.deaths<e.deaths?1:0):.5;
-    try{const id=Net.room+':'+rs.id;BackRoomElo.report({id,won,opp:opp.map(e=>e.bot?{bot:1,s:res(e)}:{u:e.id,s:res(e)})}).then(r=>{if(G.matchId!==rs.id)return;rankView=r?{r}:null;showRank()},()=>{rankView=null;showRank()})}catch(e){rankView=null}
+    const mates=[...G.ents.values()].filter(e=>e!==me&&!e.out&&!e.bot&&!enemies(me,e)).map(e=>e.id);   // 2v2: a wingmate's choice counts too
+    const none=()=>unr?{why:'You flew unranked: your rating stays as it was.'}:null;
+    if(unr)rankView={wait:true,unr:true};
+    try{const id=Net.room+':'+rs.id;BackRoomElo.report({id,won,mates,opp:opp.map(e=>e.bot?{bot:1,s:res(e)}:{u:e.id,s:res(e)})}).then(r=>{if(G.matchId!==rs.id)return;rankView=r?{r}:none();showRank()},()=>{rankView=none();showRank()})}catch(e){rankView=none()}
   }
   showRank();
 }
 function showRank(){
   const el=$('endRank'),v=rankView;el.hidden=!v;if(!v)return;el.textContent='';
   if(v.why){el.textContent=TX(v.why);return}
-  if(v.wait){el.textContent=TX('Ranked match: working out your rating…');return}
+  if(v.wait){if(v.unr||window.BackRoomRanked&&!BackRoomRanked.on())el.hidden=true;else el.textContent=TX('Ranked match: working out your rating…');return}   // (an unranked pilot sees nothing until it's known whether the match counts)
   const r=v.r,b=document.createElement('b'),d=document.createElement('span'),sm=document.createElement('small');
   b.textContent=r.after;d.className=r.delta>0?'up':r.delta<0?'dn':'';d.textContent=' ('+(r.delta>0?'+':r.delta<0?'−':'±')+Math.abs(r.delta)+')';
-  el.append(TX('Ranked rating')+' ',b,d);sm.textContent=TX(r.humans>1?'Rated against {n} other pilots':'Rated against 1 other pilot',{n:r.humans});el.appendChild(sm);
+  el.append(TX('Ranked rating')+' ',b,d);sm.textContent=(r.forced?TX('Ranked match: another pilot chose Ranked')+' · ':'')+TX(r.humans>1?'Rated against {n} other pilots':'Rated against 1 other pilot',{n:r.humans});el.appendChild(sm);
 }
 function endButtons(){
   const b=$('again'),host=isHost();

@@ -2549,8 +2549,8 @@ function showOnlineEnd(){
   state='end';lobbyShown=false;$('lobby').hidden=true;$('osd').hidden=false;$('hud').hidden=true;$('pause').hidden=true;paused=false;hideGhosts();
   fillOnlineEnd();
   if(RD&&roster.get(Net.uid)===(RD.mw==='b'?'b':'r')&&window.BackRoomStats)BackRoomStats.add('wins',1);
-  // ranked rating (../elo.js): opp is everyone on the other team
-  if(RD&&roster.has(Net.uid)&&window.BackRoomElo){try{const mt=roster.get(Net.uid),s=mt===(RD.mw==='b'?'b':'r')?1:0;BackRoomElo.report({id:Net.room+':'+RD.id,won:!!s,opp:[...roster].filter(([u,t])=>u!==Net.uid&&t!==mt).map(([u])=>({u,s}))})}catch(e){}}
+  // ranked rating (../elo.js): opp is everyone on the other team (mates: your own team, whose Ranked choice counts too)
+  if(RD&&roster.has(Net.uid)&&window.BackRoomElo){try{const mt=roster.get(Net.uid),s=mt===(RD.mw==='b'?'b':'r')?1:0;BackRoomElo.report({id:Net.room+':'+RD.id,won:!!s,mates:[...roster].filter(([u,t])=>u!==Net.uid&&t===mt).map(([u])=>u),opp:[...roster].filter(([u,t])=>u!==Net.uid&&t!==mt).map(([u])=>({u,s}))})}catch(e){}}
   $('end').hidden=false;showAd('adEnd');
   if(document.pointerLockElement)document.exitPointerLock();
 }

@@ -59,6 +59,7 @@
     'Ranked rating': 'Puntuación de ranking', 'Ranked match: working out your rating…': 'Partida de ranking: calculando tu puntuación…',
     'Rated against 1 other pilot': 'Calculada contra 1 piloto real', 'Rated against {n} other pilots': 'Calculada contra {n} pilotos reales',
     'You flew unranked: your rating stays as it was.': 'Volaste sin ranking: tu puntuación queda igual.',
+    'Ranked match: another pilot chose Ranked': 'Partida de ranking: otro piloto eligió Con ranking',
     'Unranked: no other real pilot was flying against you.': 'Sin ranking: ningún otro piloto real volaba contra ti.',
     'Unranked: you flew less than a minute of this match.': 'Sin ranking: volaste menos de un minuto de esta partida.',
     'Nobody came out ahead.': 'Nadie quedó adelante.', 'Your team wins.': 'Ganó tu equipo.', 'You win the match.': 'Ganaste la partida.',
