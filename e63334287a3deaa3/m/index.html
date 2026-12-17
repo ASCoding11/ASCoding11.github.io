@@ -86,7 +86,7 @@ h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;margin:22px 0 10px}
 .wrap:has(.gsearch input:not(:placeholder-shown)) .grid.m-off{display:grid}
 .wrap:has(.gsearch input:not(:placeholder-shown)) h3.m-off{display:block}
 .wrap:has(.gsearch input:not(:placeholder-shown)) .ga-box.m-off{display:block}
-#lists .ga-box{margin-top:16px}   /* the Archive's list (archive.js; its look is in kit.css) under its heading */
+:is(#lists,.lists-peek) .ga-box{margin-top:16px}   /* the Archive's list (archive.js; its look is in kit.css) under its heading */
 .wrap:has(.gsearch input:not(:placeholder-shown)) .gnav .gs-bub{opacity:0}
 .wrap:has(.gsearch input:not(:placeholder-shown)) .gnav .gs-nb[aria-selected="true"]{color:var(--ink-2)}
 .wrap [data-mode]:not(.m-off){animation:br-in .4s var(--ease) both}
@@ -95,7 +95,7 @@ h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;margin:22px 0 10px}
 .mode h2{margin:0;font:700 30px/1 var(--head);letter-spacing:-.04em;color:var(--ink)}
 .mode p{margin:7px 0 0;font-size:14px;line-height:1.4;color:var(--ink-2)}
 .mode .n{flex:none;font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
-#lists > h3{font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:22px 0 10px}
+:is(#lists,.lists-peek) > h3{font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:22px 0 10px}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
 .ask p{margin:0;flex:1 1 220px;font-size:14px;line-height:1.45;color:var(--ink-2)}.ask b{color:var(--ink);font-weight:600}
 .ask button{flex:1 1 auto;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--ground);font:600 15px/1 var(--body);cursor:pointer}
@@ -445,10 +445,16 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     document.querySelectorAll('.wrap [data-mode]').forEach(function(e){e.classList.toggle('m-off',e.getAttribute('data-mode')!==m)});
     $('lists').setAttribute('aria-labelledby','mt-'+m);
   }
+  // while you swipe, the type next door shows beside the open one (tabs.js): a copy of the list with only that type's rows
+  function peekMode(m){
+    var c=$('lists').cloneNode(true);c.removeAttribute('id');c.classList.add('lists-peek');
+    c.querySelectorAll('[data-mode]').forEach(function(e){if(e.getAttribute('data-mode')!==m)e.remove();else e.classList.remove('m-off')});
+    return c;
+  }
   // Favorites first whenever the player has some; with none, the first game type (an empty tab is no way to start)
   var startMode=favGrid.children.length?'favs':modeOrder.filter(function(m){return m!=='favs'&&m!=='new'})[0];   // New isn't where the page starts
   if(startMode==='favs')store.set('m:tab','favs');else if(store.get('m:tab')==='favs')try{localStorage.removeItem('m:tab')}catch(e){}
-  var tabs=window.BRTabs?BRTabs.init(gnav,{key:'m:tab',hash:true,def:startMode,show:showMode,panels:function(){return [$('lists')].concat(Array.prototype.slice.call(document.querySelectorAll('.wrap > [data-mode]:not(.m-off)')))}}):null;
+  var tabs=window.BRTabs?BRTabs.init(gnav,{key:'m:tab',hash:true,def:startMode,show:showMode,peek:peekMode,panels:function(){return [$('lists')].concat(Array.prototype.slice.call(document.querySelectorAll('.wrap > [data-mode]:not(.m-off)')))}}):null;
   if(!tabs)showMode(startMode);
   // Edit layout (layout.js) clones a type's heading when its rows are split up: give a new copy the open tab's state
   if(window.MutationObserver)new MutationObserver(function(ms){
