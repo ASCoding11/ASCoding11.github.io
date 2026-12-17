@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "The app is now called ASCoding",
+  "items": [
+    "Installing the site as an app now names it ASCoding on your home screen, dock and app list."
+  ],
+  "es": {
+    "The app is now called ASCoding": "La app ahora se llama ASCoding",
+    "Installing the site as an app now names it ASCoding on your home screen, dock and app list.": "Al instalar el sitio como app, ahora se llama ASCoding en tu pantalla de inicio, dock y lista de apps."
+  }
+}
