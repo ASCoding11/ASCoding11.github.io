@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Barlow:wght@500;600;700&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="fairwild" data-board-in="#title .tw" defer></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names for online matches -->
+<script src="/e63334287a3deaa3/captains.js"></script> <!-- the site's owners play with every upgrade maxed (see captainMax) -->
 <style>
 /* Golf Tour. A full-screen WebGL view (#view) with the HUD around the edges: the hole card top left, wind and the
    hole map top right, the club, swing meter and spin bottom. Screens (title, new round, pause, scorecard, end of
@@ -176,6 +177,10 @@ kbd{font-family:var(--f-b);font-weight:700;font-size:12px;padding:1px 6px;border
 #lb .lr em{font-style:normal;font-weight:800}
 #lb .lr small{color:var(--ink-2);font-size:12px;min-width:34px;text-align:right}
 #lb .lr.me b{color:var(--gold)}
+.pnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:2px 0 6px}
+.pnames label{display:flex;align-items:center;gap:7px;min-width:0}
+.pnames i{width:12px;height:12px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.pnames .inp{flex:1;min-width:0}
 #lb .more{font-size:12px;color:var(--ink-2)}
 table.sc.stand td:nth-child(2){text-align:left}
 @media (max-width:760px){#lb{top:calc(100px + env(safe-area-inset-top));padding:5px 9px 6px;font-size:12px;min-width:0}.packs{grid-template-columns:1fr 1fr 1fr}.pack{font-size:15px}}
@@ -351,6 +356,10 @@ body.touch #hint{display:none}
     <div class="lbl">Difficulty</div>
     <div class="seg" id="segDiff"></div>
     <p class="sub" id="diffNote"></p>
+    <div class="lbl">Players on this device</div>
+    <div class="seg" id="segPlayers"></div>
+    <div id="pNames" class="pnames"></div>
+    <p class="sub" id="playersNote"></p>
     <div class="row"><button class="btn" id="sBack">Back</button><button class="btn pri" id="sGo">Tee off</button></div>
   </div>
 </div>
@@ -570,6 +579,18 @@ const LOOK = {
     fair: '#3f9634', fair2: '#378a2e', cut: '#4aa23c', rough: '#3a8530', deep: '#927752', deep2: '#735a3c', green: '#47a53e', green2: '#3d9836', fringe: '#3f9334', tee: '#3f9634', sand: '#f8f5ec', sand2: '#e6e1d2', mud: '#3a4630',
     flower: ['#78583c', '#a48258', '#5f6a38', '#886240'], outC: [0.3, 0.36, 0.2] }
 };
+
+// The turf colours above were close to neon once tone mapped. Real mown grass is a little greyer and a touch warmer, so
+// every course's tee, fairway, green, fringe and rough is moved that way here (one place, so the colours above can stay
+// as they are for reference). The mini-map paints from the same colours, so it matches.
+{
+  const c = new THREE.Color(), hsl = {};
+  for (const k in LOOK) for (const key of ['fair', 'fair2', 'cut', 'rough', 'green', 'green2', 'fringe', 'tee']) {
+    c.set(LOOK[k][key]); c.getHSL(hsl);
+    c.setHSL(hsl.h - 0.015, hsl.s * (key === 'rough' ? 0.76 : 0.8), hsl.l);
+    LOOK[k][key] = '#' + c.getHexString();
+  }
+}
 
 // ---------- storage ----------
 const store = {
@@ -1008,7 +1029,7 @@ function genHole(course, num) {
       if (u * u + w * w < 1) return S_SAND;
     }
     { const [u, w] = H.gLocal(x, z); const q = (u / ga) ** 2 + (w / gb) ** 2; if (q < 1) return S_GREEN; if (Math.sqrt(q) < 1 + 1.8 / Math.min(ga, gb)) return S_FRINGE; }
-    { const u = x * teeC + z * teeS, w = -x * teeS + z * teeC; if (Math.abs(u + 2) < 8 && Math.abs(w) < 5) return S_TEE; }
+    { const u = x * teeC + z * teeS, w = -x * teeS + z * teeC; if (Math.abs(u + 2) < 8 && Math.abs(w) < 5) return S_TEE; if (u > -14 && u < 10 && Math.abs(w) < 8.5) return S_ROUGH; } // the collar of rough round the tee (inside the tee chute, where no tree stands)
     if (H.wash && Math.abs(c.s - H.wash.s) < H.wash.w * 0.6 && c.dist < 130) return S_SAND;
     const lat = c.d - H.off(c.s), sg = lat > 0 ? 1 : -1, al = Math.abs(lat);
     if (c.b === 0) {
@@ -1129,7 +1150,9 @@ function genHole(course, num) {
 }
 
 // ---------- renderer and scene ----------
-const GFX = () => SET.gfx === 'auto' ? (TOUCH ? 'low' : 'high') : SET.gfx;
+// Automatic graphics: High on computers and Low on phones, and Low on a computer that has shown it cannot keep up
+// (SET.slow, set by watchSpeed below and cleared when Automatic is picked again in Settings)
+const GFX = () => SET.gfx === 'auto' ? (TOUCH || SET.slow ? 'low' : 'high') : SET.gfx;
 const canvas = $('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !TOUCH, stencil: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.5 : 1.5));
@@ -2255,7 +2278,19 @@ function paintSurface(H, look, size) {
   x.fillStyle = look.fringe; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.ga + 1.8, H.gb + 1.8, gr, 0, 7); x.fill();
   x.fillStyle = look.green; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.ga, H.gb, gr, 0, 7); x.fill();
   // tee box
-  x.save(); x.translate(0, 0); x.rotate(H.teeRot); x.fillStyle = look.tee; x.fillRect(-10, -5, 16, 10); x.restore();
+  // tee box: rounded corners, a collar of longer grass round it that runs on into the rough, and a darker line where
+  // the two meet, so it sits in the course like a kept tee instead of a green slab dropped on the ground
+  {
+    const rr = (x0, y0, w, h, r) => { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + w, y0, x0 + w, y0 + h, r); x.arcTo(x0 + w, y0 + h, x0, y0 + h, r); x.arcTo(x0, y0 + h, x0, y0, r); x.arcTo(x0, y0, x0 + w, y0, r); x.closePath(); };
+    x.save(); x.rotate(H.teeRot);
+    x.fillStyle = look.rough; rr(-14.5, -9, 25, 18, 7); x.fill();
+    x.save(); x.clip(); blotch(160, [look.fair2, '#0000001a', look.deep2], 0.5, 2, 0.2); x.restore();
+    x.fillStyle = look.cut; rr(-11.4, -6.4, 18.8, 12.8, 2.6); x.fill();
+    x.strokeStyle = 'rgba(20,40,14,.35)'; x.lineWidth = 0.35; rr(-10.15, -5.15, 16.3, 10.3, 1.4); x.stroke();
+    x.fillStyle = look.tee; rr(-10, -5, 16, 10, 1.2); x.fill();
+    x.globalAlpha = 0.12; x.fillStyle = '#2a1a08'; for (let i = 0; i < 26; i++) { x.beginPath(); x.ellipse(-2 + (R() - 0.5) * 6, (R() - 0.5) * 6, 0.12 + R() * 0.22, 0.06 + R() * 0.08, R() * 3, 0, 7); x.fill(); } // divots
+    x.globalAlpha = 1; x.restore();
+  }
   // bunkers: a turf lip standing over the sand, shade under the lip on the sunny side and a bright far face
   x.lineWidth = 1.7; x.strokeStyle = 'rgba(26,48,18,.42)';
   for (const l of H.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx + 0.45, l.rz + 0.45, l.rot, 0, 7); x.stroke(); }
@@ -2320,7 +2355,7 @@ function paintSurface(H, look, size) {
   if (H.wash) { band(H.wash.s - H.wash.w * 0.6, H.wash.s + H.wash.w * 0.6, (s, sg) => sg * 130); x.fillStyle = '#f00'; x.fill(); }
   if (band(H.fs0 - 2, H.fsEnd + 8, fairLat)) { x.fillStyle = '#000'; x.fill(); }
   x.fillStyle = '#000'; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.ga + 1.8, H.gb + 1.8, gr, 0, 7); x.fill();
-  x.save(); x.rotate(H.teeRot); x.fillRect(-10, -5, 16, 10); x.restore();
+  x.save(); x.rotate(H.teeRot); x.fillStyle = '#0f0'; x.fillRect(-14.5, -9, 25, 18); x.fillStyle = '#000'; x.fillRect(-10, -5, 16, 10); x.restore();
   x.fillStyle = '#f00'; for (const l of H.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx, l.rz, l.rot, 0, 7); x.fill(); }
   x.fillStyle = '#000'; for (const p of H.ponds) for (const l of p.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx * 1.04, l.rz * 1.04, l.rot, 0, 7); x.fill(); }
   c.mask2 = m2;
@@ -2343,6 +2378,19 @@ function gridAxis(a0, a1, c0, c1, fine, specials) {
 const srgb3 = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
 // the ground beyond the painted hole, as screen colours (buildTerrain turns them into light values)
 function farColor(H, look, x, z, y, ny) {
+  // Just past the painted ground the land is the same ground as inside it (the deep rough's colours, mottled the same
+  // way); only a few hundred metres out does it turn into the far country's forest, meadow or desert. It used to switch
+  // at the edge of the painted area, which showed as a big rectangle of the wrong colour round every hole.
+  const b = H.box, ex = Math.max(b.x0 - x, 0, x - b.x1), ez = Math.max(b.z0 - z, 0, z - b.z1), t = sstep(40, 460, Math.hypot(ex, ez) + fbm(x * 0.006, z * 0.006, 2) * 60);
+  const f = farColor0(H, look, x, z, y, ny);
+  if (t >= 1 || (H.style === 'links' && y < 1.3)) return f;
+  const n = fbm(x * 0.045 + 1, z * 0.045, 3), n3 = fbm(x * 0.012 + 7, z * 0.012 + 4, 2), d = srgb3(look.deep), d2 = srgb3(look.deep2), r = srgb3(look.rough);
+  const a = clamp(0.4 + n * 0.5, 0, 1), g = sstep(0.25, 0.65, n3) * 0.22, k = 0.94 + n * 0.1;
+  const near = [lerp(lerp(d[0], d2[0], a), r[0], g) * k, lerp(lerp(d[1], d2[1], a), r[1], g) * k, lerp(lerp(d[2], d2[2], a), r[2], g) * k];
+  if (H.style === 'mountain') { const rock = sstep(0.8, 0.6, ny); near[0] = lerp(near[0], 0.45, rock); near[1] = lerp(near[1], 0.43, rock); near[2] = lerp(near[2], 0.4, rock); }
+  return [lerp(near[0], f[0], t), lerp(near[1], f[1], t), lerp(near[2], f[2], t)];
+}
+function farColor0(H, look, x, z, y, ny) {
   const n = fbm(x * 0.01 + 3, z * 0.01, 3), n2 = fbm(x * 0.0032 + 9, z * 0.0032 + 2, 3), d = srgb3(look.deep);
   if (H.style === 'links') {
     if (y < 1.3) return [0.9, 0.84, 0.66];
@@ -2414,19 +2462,25 @@ function buildTerrain(H, look, tex) {
     Object.assign(sh.uniforms, { uDetail: { value: DETAIL }, uMask: { value: mk }, uMask2: { value: mk2 }, uGrass: { value: GRASS }, uGrain: { value: GRAIN }, uWild: { value: new THREE.Vector3(wild[0], wild[1], wild[2]) }, uTime: skyU.uTime,
       uMow: { value: new THREE.Vector4(H.teeDir.x, H.teeDir.z, Math.cos(ga), Math.sin(ga)) },
       uFx: { value: new THREE.Vector4(H.style === 'links' || H.style === 'coast' ? 1 : 0, hi ? (H.style === 'desert' ? 0.5 : 1) : 0, H.style === 'desert' ? 1 : H.style === 'coast' ? 2 : 0, eTop + 9) } });
-    sh.fragmentShader = 'uniform sampler2D uDetail,uMask,uMask2,uGrass,uGrain;uniform vec4 uMow,uFx;uniform vec3 uWild;uniform float uTime;\n' + STRATA + sh.fragmentShader
+    // the broad noise and the cloud shadows (hundreds of metres across) are worked out at the corners, not per pixel
+    sh.vertexShader = 'uniform sampler2D uDetail;uniform float uTime;uniform vec4 uFx;varying vec2 vTer;\n' + sh.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\n{vec2 wq=vAtW.xz,cq=wq+uTime*vec2(5.,2.6);vTer=vec2(texture2D(uDetail,wq/43.).g,uFx.y>0.?texture2D(uDetail,cq/870.).r*.6+texture2D(uDetail,cq/310.).g*.4:1.);}');
+    sh.fragmentShader = 'uniform sampler2D uDetail,uMask,uMask2,uGrass,uGrain;uniform vec4 uMow,uFx;uniform vec3 uWild;uniform float uTime;varying vec2 vTer;\n' + STRATA + sh.fragmentShader
       .replace('#include <map_fragment>', [
         'vec2 uvm=vMapUv;vec2 uvc=clamp(uvm,.0005,.9995);vec4 sc=texture2D(map,uvc);',
-        'float edg=min(min(uvm.x,1.-uvm.x),min(uvm.y,1.-uvm.y));float ins=smoothstep(0.,.045,edg);',
-        'vec2 wp=vAtW.xz;',
+        'vec2 wp=vAtW.xz;float cd=length(vViewPosition);',
+        // broad noise comes from the corners (vTer.x); the fine grain is only worked out where it can be seen
         '#ifdef FW_HI',
-        'float dn=texture2D(uDetail,wp/6.3).r*.5+texture2D(uDetail,wp/1.07).g*.3+texture2D(uDetail,wp/43.).g*.2;',
+        'float dn=texture2D(uDetail,wp/6.3).r*.5+vTer.x*.2+.15;',
+        'if(cd<170.)dn+=(texture2D(uDetail,wp/1.07).g-.5)*.3*(1.-smoothstep(120.,170.,cd));',
         '#else',
-        'float dn=texture2D(uDetail,wp/6.3).r*.6+texture2D(uDetail,wp/1.07).g*.4;',
+        'float dn=texture2D(uDetail,wp/6.3).r*.6+.2;',
+        'if(cd<120.)dn+=(texture2D(uDetail,wp/1.07).g-.5)*.4*(1.-smoothstep(80.,120.,cd));',
         '#endif',
+        // the painted ground fades into the country round it along a ragged line, never a straight edge
+        'float edg=min(min(uvm.x,1.-uvm.x),min(uvm.y,1.-uvm.y));float ins=smoothstep(0.,.07,edg-.012+(vTer.x-.5)*.05+(dn-.5)*.02);',
         'vec3 gcol=mix(vColor.rgb,sc.rgb,ins)*(.78+dn*.44);',
         'vec3 mk=texture2D(uMask,uvc).rgb*ins;',
-        'gcol*=1.+(texture2D(uDetail,wp/2.3).b-.5)*.2*(1.-min(1.,mk.r+mk.g+mk.b));', // grit on bare ground, sand and rough
+        'if(cd<150.)gcol*=1.+(texture2D(uDetail,wp/2.3).b-.5)*.2*(1.-min(1.,mk.r+mk.g+mk.b))*(1.-smoothstep(110.,150.,cd));', // grit on bare ground, sand and rough
         // mowing: a diamond cross-cut on the fairway, straight stripes on the green and tee, both sharp at any distance
         'vec2 q=vec2(dot(wp,uMow.xy),dot(wp,vec2(-uMow.y,uMow.x)));',
         'vec2 fq=vec2(q.x+q.y,q.x-q.y)/8.5;vec2 fw=fwidth(fq)*1.2;vec2 st=smoothstep(.235-fw,.265+fw,abs(fract(fq)-.5));',
@@ -2434,15 +2488,20 @@ function buildTerrain(H, look, tex) {
         'float g1=dot(wp,uMow.zw)/2.1;float gw=fwidth(g1)*1.2;',
         'mow+=(smoothstep(.25-gw,.25+gw,abs(fract(g1)-.5))-.5)*.12*clamp(1.-gw*2.2,0.,1.)*(mk.g+mk.b);',
         'gcol*=1.+mow;',
-        // close-up ground: blades of grass, grains of sand, gravel and pine needles, fading out with distance
-        'vec2 gPN=vec2(0.);{float cd=length(vViewPosition),nr=1.-smoothstep(18.,95.,cd),md=1.-smoothstep(60.,330.,cd);',
+        // mown grass is never one flat colour: broad patches lean a little yellow (drier) or blue-green (lusher)
+        '{float tf=min(1.,mk.r+mk.g*.5+mk.b);float hv=(vTer.x-.5)*2.+(dn-.5)*.6;gcol*=1.+tf*vec3(.045,.012,-.075)*hv;}',
+        // close-up ground: blades of grass, grains of sand, gravel and pine needles, fading out with distance. Past
+        // 330 m none of it shows, and past 95 m only the coarser copy does, so those pixels skip the lookups.
+        'vec2 gPN=vec2(0.);if(cd<330.){float nr=1.-smoothstep(18.,95.,cd),md=1.-smoothstep(60.,330.,cd);',
         'vec2 m2=texture2D(uMask2,uvc).rg*ins;float turf=min(1.,mk.r+mk.g+mk.b),wS=m2.r,wR=m2.g*(1.-turf),wD=max(0.,1.-turf-wS-wR);',
-        'vec4 gf=texture2D(uGrass,wp/.95),gc=texture2D(uGrass,wp.yx/3.1+.31),gm=texture2D(uGrass,wp/9.7+.57);vec3 gn=texture2D(uGrain,wp/1.45).rgb,gn2=texture2D(uGrain,wp.yx/5.9+.23).rgb;',
         'float fine=mk.g*.5+(mk.r+mk.b)*.8+wR*.35,coarse=wR*1.+wD*uWild.x+mk.r*.12;',
-        'float lum=(gf.b-.5)*fine*.6*nr+(gc.b-.5)*coarse*.85*nr+(gm.b-.5)*(coarse*.5+fine*.16)*md;',
-        'lum+=((gn.r-.5)*.5*nr+(gn2.r-.5)*.14*md)*wS+((gn.g-.5)*nr+(gn2.g-.5)*.6*md)*wD*uWild.y*1.1+((gn.b-.5)*nr+(gn2.b-.5)*.5*md)*wD*uWild.z*.8;',
-        'gcol*=1.+lum;gcol+=vec3(.05,.04,-.01)*(gc.b-.5)*coarse*nr;',
-        'gPN=((gf.rg-.5)*fine*.9+(gc.rg-.5)*coarse*1.5)*nr+(gm.rg-.5)*coarse*.6*md;}',
+        'vec4 gm=texture2D(uGrass,wp/9.7+.57);vec3 gn2=texture2D(uGrain,wp.yx/5.9+.23).rgb;',
+        'float lum=(gm.b-.5)*(coarse*.5+fine*.16)*md+(gn2.r-.5)*.14*md*wS+(gn2.g-.5)*.6*md*wD*uWild.y*1.1+(gn2.b-.5)*.5*md*wD*uWild.z*.8;',
+        'vec2 pn=(gm.rg-.5)*coarse*.6*md;vec3 warm=vec3(0.);',
+        'if(cd<95.){vec4 gf=texture2D(uGrass,wp/.95),gc=texture2D(uGrass,wp.yx/3.1+.31);vec3 gn=texture2D(uGrain,wp/1.45).rgb;',
+        'lum+=((gf.b-.5)*fine*.85+(gc.b-.5)*coarse*.85+(gn.r-.5)*.5*wS+(gn.g-.5)*wD*uWild.y*1.1+(gn.b-.5)*wD*uWild.z*.8)*nr;',
+        'warm=vec3(.05,.04,-.01)*(gc.b-.5)*coarse*nr;pn+=((gf.rg-.5)*fine*.9+(gc.rg-.5)*coarse*1.5)*nr;}',
+        'gcol*=1.+lum;gcol+=warm;gPN=pn;}',
         // sandstone bands on the faces of the mesas
         'if(uFx.z>.5){vec3 fn=normalize(cross(dFdx(vAtW),dFdy(vAtW)));',
         'if(uFx.z<1.5){float cliff=smoothstep(.86,.58,abs(fn.y))*smoothstep(uFx.w,uFx.w+7.,vAtW.y);',
@@ -2451,10 +2510,7 @@ function buildTerrain(H, look, tex) {
         'else{float cliff=smoothstep(.68,.48,abs(fn.y));float bed=texture2D(uDetail,vec2(dot(wp,vec2(.7,.7))/95.,vAtW.y/21.)).r,run=texture2D(uDetail,vec2(dot(wp,vec2(.7,-.7))/6.,vAtW.y/70.)).g;',
         'gcol=mix(gcol,mix(vec3(.19,.13,.085),vec3(.5,.39,.25),smoothstep(.3,.68,bed))*(.66+.66*run),cliff);}}',
         // slow cloud shadows sliding over the land
-        '#ifdef FW_HI',
-        'vec2 cp=wp+uTime*vec2(5.,2.6);float cs=texture2D(uDetail,cp/870.).r*.6+texture2D(uDetail,cp/310.).g*.4;',
-        'gcol*=1.-.24*uFx.y*smoothstep(.56,.4,cs);',
-        '#endif',
+        'gcol*=1.-.24*uFx.y*smoothstep(.56,.4,vTer.y);',
         // the beach: dark wet sand, and a line of foam that slides in and out
         'if(uFx.x>.5){float wv=.14+.11*sin(uTime*.6+wp.x*.045+wp.y*.03);gcol*=mix(1.,.6,smoothstep(.95,.2,vAtW.y));',
         'float fo=smoothstep(.09,0.,abs(vAtW.y-wv)-.03)*(.45+.55*texture2D(uDetail,wp/3.1+uTime*.02).r);gcol=mix(gcol,vec3(.93,.96,.95),fo*.85);}',
@@ -2588,29 +2644,40 @@ function buildRing(H, look) {
 // the camera (lodPlants, before every frame): per model and kind of plant, every plant's place and colour, and one
 // instanced mesh per level, made the first time a plant needs it.
 let PLANTS = null;
+const plantFrustum = new THREE.Frustum(), plantPV = new THREE.Matrix4(), plantFwd = new THREE.Vector3();
 function lodPlants() {
   const P = PLANTS; if (!P) return;
   const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
-  if (P.seen && (cx - P.cx) * (cx - P.cx) + (cy - P.cy) * (cy - P.cy) + (cz - P.cz) * (cz - P.cz) < 2.25) return; // only once the camera has moved 1.5 m
-  P.seen = 1; P.cx = cx; P.cy = cy; P.cz = cz;
+  // Plants outside the view are not drawn at all (they used to be, every one of them, every frame), except on the frame
+  // the shadow map is redrawn, when every plant is put back so its shadow is there whichever way the camera turns.
+  const full = renderer.shadowMap.needsUpdate && sun.castShadow;
+  camera.getWorldDirection(plantFwd);
+  const turned = !P.seen || plantFwd.x * P.fx + plantFwd.y * P.fy + plantFwd.z * P.fz < 0.9995 || camera.fov !== P.fov || camera.aspect !== P.asp;
+  if (P.seen && !full && !P.wasFull && !turned && (cx - P.cx) * (cx - P.cx) + (cy - P.cy) * (cy - P.cy) + (cz - P.cz) * (cz - P.cz) < 2.25) return; // only once the camera has moved 1.5 m or turned
+  P.seen = 1; P.cx = cx; P.cy = cy; P.cz = cz; P.fx = plantFwd.x; P.fy = plantFwd.y; P.fz = plantFwd.z; P.fov = camera.fov; P.asp = camera.aspect; P.wasFull = full;
+  camera.updateMatrixWorld(); plantPV.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); plantFrustum.setFromProjectionMatrix(plantPV);
+  const pl = plantFrustum.planes;
   for (const G of P.groups) {
-    const n = G.n, pos = G.pos, lod = G.lod, T = G.T, kk = G.k; let changed = false;
+    const n = G.n, pos = G.pos, lod = G.lod, T = G.T, kk = G.k, rad = G.rad, vis = G.vis; let changed = false;
     for (let i = 0; i < n; i++) {
-      const dx = pos[i * 3] - cx, dy = pos[i * 3 + 1] - cy, dz = pos[i * 3 + 2] - cz, d = Math.sqrt(dx * dx + dy * dy + dz * dz) / kk[i]; let L = lod[i];
+      const px = pos[i * 3], py = pos[i * 3 + 1], pz = pos[i * 3 + 2], dx = px - cx, dy = py - cy, dz = pz - cz, d = Math.sqrt(dx * dx + dy * dy + dz * dz) / kk[i]; let L = lod[i];
       // a plant keeps its level until it is clearly past the line, so one on the line does not flicker
       if (L < 0) L = d < T[0] ? 0 : d < T[1] ? 1 : d < T[2] ? 2 : d < T[3] ? 3 : 4;
       else { while (L > 0 && d < T[L - 1] * 0.93) L--; while (L < 4 && d > T[L] * 1.07) L++; }
       if (L !== lod[i]) { lod[i] = L; changed = true; }
+      let v = 1;
+      if (!full) { const r = rad[i]; for (let q = 0; q < 6; q++) { const pq = pl[q]; if (pq.normal.x * px + pq.normal.y * py + pq.normal.z * pz + pq.constant < -r) { v = 0; break; } } }
+      if (v !== vis[i]) { vis[i] = v; changed = true; }
     }
     if (!changed) continue;
     const cnt = [0, 0, 0, 0];
     for (let i = 0; i < n; i++) {
-      const L = lod[i]; if (L > 3) continue;
-      let M = G.mesh[L];
-      if (!M) { M = G.mesh[L] = new THREE.InstancedMesh(lodGeo(G.name, L), plantMat, n); M.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3); M.name = G.name + ':' + LODK[L]; M.castShadow = G.cast; M.receiveShadow = false; M.frustumCulled = false; P.root.add(M); }
-      const o = cnt[L]++, ma = M.instanceMatrix.array, ca = M.instanceColor.array, gm = G.mat, gc = G.col; for (let j = 0; j < 16; j++) ma[o * 16 + j] = gm[i * 16 + j]; ca[o * 3] = gc[i * 3]; ca[o * 3 + 1] = gc[i * 3 + 1]; ca[o * 3 + 2] = gc[i * 3 + 2];
+      const L = lod[i]; if (L > 3 || !vis[i]) continue;
+      const M = G.mesh[L], o = cnt[L]++, ma = M.instanceMatrix.array, ca = M.instanceColor.array, gm = G.mat, gc = G.col;
+      for (let j = 0; j < 16; j++) ma[o * 16 + j] = gm[i * 16 + j];
+      ca[o * 3] = gc[i * 3]; ca[o * 3 + 1] = gc[i * 3 + 1]; ca[o * 3 + 2] = gc[i * 3 + 2];
     }
-    for (let L = 0; L < 4; L++) { const M = G.mesh[L]; if (!M) continue; M.count = cnt[L]; M.visible = cnt[L] > 0; if (cnt[L]) { M.instanceMatrix.clearUpdateRanges(); M.instanceMatrix.addUpdateRange(0, cnt[L] * 16); M.instanceMatrix.needsUpdate = true; M.instanceColor.clearUpdateRanges(); M.instanceColor.addUpdateRange(0, cnt[L] * 3); M.instanceColor.needsUpdate = true; } }
+    for (let L = 0; L < 4; L++) { const M = G.mesh[L]; M.count = cnt[L]; M.visible = cnt[L] > 0; if (cnt[L]) { M.instanceMatrix.clearUpdateRanges(); M.instanceMatrix.addUpdateRange(0, cnt[L] * 16); M.instanceMatrix.needsUpdate = true; M.instanceColor.clearUpdateRanges(); M.instanceColor.addUpdateRange(0, cnt[L] * 3); M.instanceColor.needsUpdate = true; } }
   }
 }
 { const before = scene.onBeforeRender; scene.onBeforeRender = function (r, s, cam, rt) { before.call(this, r, s, cam, rt); if (cam === camera) lodPlants(); }; }
@@ -2622,10 +2689,10 @@ function buildTrees(H) {
   const DIST = hi ? [[52, 135, 320, 1e9], [30, 76, 180, 1e9], [19, 50, 125, 330]] : [[24, 64, 180, 1e9], [14, 38, 100, 1e9], [9, 25, 62, 190]];
   const R = rng(H.num * 991), wind = (H.course.seed % 7) * 0.9;
   const put = (name, cls, cast, tall, x, y, z, rot, sc, r, g, b) => {
-    const G = by[name + cls] || (by[name + cls] = { name, cast, T: DIST[cls], mat: [], col: [], pos: [], k: [], mesh: [null, null, null, null] });
+    const G = by[name + cls + cast] || (by[name + cls + cast] = { name, cast, T: DIST[cls], mat: [], col: [], pos: [], k: [], rad: [], mesh: [null, null, null, null] });
     dummy.position.set(x, y, z); dummy.rotation.set(0, rot, 0); dummy.scale.setScalar(sc); dummy.updateMatrix();
     for (let i = 0; i < 16; i++) G.mat.push(dummy.matrix.elements[i]);
-    G.col.push(r, g, b); G.pos.push(x, y + tall * sc * 0.5, z); G.k.push(clamp(sc, 0.6, 1.6) * (tall > 15 ? 1.2 : 1));
+    G.col.push(r, g, b); G.pos.push(x, y + tall * sc * 0.5, z); G.k.push(clamp(sc, 0.6, 1.6) * (tall > 15 ? 1.2 : 1)); G.rad.push((tall * 0.62 + 2) * sc + 1.5);
   };
   // (the plants are still sorted the way the old near and far models were, only so each one draws the same random
   // turn and tint it always has)
@@ -2635,20 +2702,46 @@ function buildTrees(H) {
     const key = list[Math.floor(((patch * 2.6 + hs * 0.55) % 1) * list.length) % list.length] + (H.cl(t.x, t.z).dist < nearD * (c.bush || c.rock ? 0.55 : c.tall > 15 ? 0.62 : 1) ? ':n' : ':f');
     (sorted[key] = sorted[key] || []).push(t);
   });
+  const ground = groundOf(H); // the drawn ground (coarse far out), so plants out there stand on it, not above or in it
   for (const key in sorted) {
     const name = key.slice(0, -2);
     sorted[key].forEach((t) => {
+      // each plant gets its own shade and a lean of hue, from a drier yellow-green to a lusher blue-green
       const c = TREE_COL[t.type], rot = WINDSWEPT[name] ? wind + (R() - 0.5) * 0.7 : R() * 6.28, v = 0.86 + R() * 0.28, w = R();
-      put(name, c.bush || c.rock ? 1 : 0, !!c.cast, c.tall || 1, t.x, t.y - 0.08, t.z, rot, t.sc, v * (0.95 + w * 0.12), v, v * (1.03 - w * 0.1));
+      put(name, c.bush || c.rock ? 1 : 0, !!c.cast, c.tall || 1, t.x, Math.min(t.y, ground(t.x, t.z)) - 0.08, t.z, rot, t.sc, v * (0.9 + w * 0.22), v * (0.99 + w * 0.03), v * (1.08 - w * 0.2));
     });
+  }
+  // The country round the hole: more of the course's own trees, scrub and rocks out past the painted ground, thinning
+  // with distance and gathered in stands with clearings between, so a hole sits in a landscape instead of a bare
+  // plain. They are looks only (out of bounds, no collisions, no real shadows) and come from their own random stream,
+  // so the hole itself is not changed.
+  {
+    const st = H.style, FAR = { mountain: [[0, 0.82], [1, 0.18]], park: [[8, 0.86], [1, 0.07], [9, 0.07]], coast: [[6, 0.4], [2, 0.6]], links: [[2, 0.92], [1, 0.08]], desert: [[3, 0.24], [4, 0.58], [5, 0.18]] }[st];
+    const want = (hi ? 1 : 0.42) * ({ mountain: 1500, park: 1400, coast: 520, links: 480, desert: 760 }[st] || 600);
+    const b = H.box, M = 320, R3 = rng(H.num * 7717 + H.course.seed * 3 + 11), dense = st === 'mountain' || st === 'park';
+    for (let k = 0, got = 0; k < want * 8 && got < want; k++) {
+      const x = b.x0 - M + R3() * (b.x1 - b.x0 + 2 * M), z = b.z0 - M + R3() * (b.z1 - b.z0 + 2 * M);
+      const e = Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.z0 - z, 0, z - b.z1)), r0 = R3(), r1 = R3(), r2 = R3();
+      if (e < 6 || r0 > (dense ? 1.05 - e / (M * 1.25) : 0.9 - e / (M * 1.4))) continue;
+      if (vnoise((x + H.ox) * 0.007, (z + H.oz) * 0.007) < (dense ? -0.3 : 0) && r1 < 0.9) continue; // clearings
+      if (H.lodge && Math.hypot(x - H.lodge.x, z - H.lodge.z) < 80) continue;
+      if (H.surf(x, z) === S_WATER) continue;
+      const y = ground(x, z); if ((st === 'links' || st === 'coast') && y < 1.2) continue;
+      let pick = r2, type = FAR[0][0]; for (const f of FAR) { if (pick < f[1]) { type = f[0]; break; } pick -= f[1]; }
+      const list = flora[type], c = TREE_COL[type]; if (!list) continue;
+      const name = list[Math.floor((vnoise((x + H.ox) * 0.022, (z + H.oz) * 0.022) * 0.5 + 0.5 + R3() * 0.55) * list.length) % list.length];
+      const sc = (c.bush || c.rock ? 0.75 : 0.8) + R3() * 0.6, v = 0.82 + R3() * 0.3, w = R3(), rot = WINDSWEPT[name] ? wind + (R3() - 0.5) * 0.7 : R3() * 6.28;
+      put(name, c.bush || c.rock ? 1 : 0, false, c.tall || 1, x, y - 0.1, z, rot, sc, v * (0.9 + w * 0.22), v * (0.99 + w * 0.03), v * (1.08 - w * 0.2));
+      got++;
+    }
   }
   // ground cover: small plants and stones scattered through the rough country beside the hole (no collisions)
   {
-    const dec = DECOR[H.style], tot = dec.reduce((a, d) => a + d[1], 0), want = hi ? 1900 : 800, lists = {};
+    const dec = DECOR[H.style], tot = dec.reduce((a, d) => a + d[1], 0), want = hi ? 2600 : 1000, lists = {};
     for (let k = 0, got = 0; k < want * 4 && got < want; k++) {
       const s = R() * (H.len + H.ga + 50) - 20, side = R() < 0.5 ? -1 : 1, p = H.pointAt(clamp(s, 0, H.len)), i = Math.min(p.i, H.N - 2);
       const tx = H.P[2 * i + 2] - H.P[2 * i], tz = H.P[2 * i + 3] - H.P[2 * i + 1], L = Math.hypot(tx, tz) || 1, al = s > H.len ? s - H.len : s < 0 ? s : 0;
-      const lat = H.off(clamp(s, 0, H.len)) + side * (H.fairHW(s, side) * 0.9 + R() * R() * 62), x = p.x + (-tz / L) * lat + (tx / L) * al, z = p.z + (tx / L) * lat + (tz / L) * al;
+      const lat = H.off(clamp(s, 0, H.len)) + side * (H.fairHW(s, side) * 0.9 + R() * R() * 85), x = p.x + (-tz / L) * lat + (tx / L) * al, z = p.z + (tx / L) * lat + (tz / L) * al;
       if (H.surf(x, z) !== S_DEEP) continue;
       let pick = (vnoise((x + H.ox) * 0.05, (z + H.oz) * 0.05) * 0.5 + 0.5 + R() * 0.6) % 1 * tot, d = dec[0];
       for (const e of dec) { if (pick < e[1]) { d = e; break; } pick -= e[1]; }
@@ -2657,7 +2750,12 @@ function buildTrees(H) {
     for (const name in lists) lists[name].forEach(([x, z, sc]) => { const rot = R() * 6.28, v = 0.8 + R() * 0.4; put(name, 2, false, 0.5, x, H.h(x, z) - 0.03, z, rot, sc, v, v, v * (0.92 + R() * 0.16)); });
   }
   if (PLANTS) for (const G of PLANTS.groups) for (const M of G.mesh) if (M) M.dispose(); // the last hole's instance buffers
-  PLANTS = { root, groups: Object.values(by).map((G) => { G.n = G.k.length; G.mat = new Float32Array(G.mat); G.col = new Float32Array(G.col); G.pos = new Float32Array(G.pos); G.lod = new Int8Array(G.n).fill(-1); return G; }) };
+  // every level of every model is made now, while the hole loads: making one in the middle of a shot, the first time
+  // the camera came near enough to need it, was a hitch you could see
+  PLANTS = { root, groups: Object.values(by).map((G) => {
+    G.n = G.k.length; G.mat = new Float32Array(G.mat); G.col = new Float32Array(G.col); G.pos = new Float32Array(G.pos); G.rad = new Float32Array(G.rad); G.lod = new Int8Array(G.n).fill(-1); G.vis = new Uint8Array(G.n);
+    for (let L = 0; L < 4; L++) { const M = G.mesh[L] = new THREE.InstancedMesh(lodGeo(G.name, L), plantMat, G.n); M.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(G.n * 3), 3); M.name = G.name + ':' + LODK[L]; M.castShadow = G.cast; M.receiveShadow = false; M.frustumCulled = false; M.count = 0; M.visible = false; root.add(M); }
+    return G; }) };
   // collision grid (10 m cells)
   H.tgrid = new Map();
   H.trees.forEach((t, i) => { const c = TREE_COL[t.type], r = Math.max(c.cr || 0, c.tr || 0) * t.sc; for (let gx = Math.floor((t.x - r) / 10); gx <= Math.floor((t.x + r) / 10); gx++) for (let gz = Math.floor((t.z - r) / 10); gz <= Math.floor((t.z + r) / 10); gz++) { const k = gx * 100003 + gz; if (!H.tgrid.has(k)) H.tgrid.set(k, []); H.tgrid.get(k).push(i); } });
@@ -4076,12 +4174,17 @@ function treeHit(b, hits, roll, ev, k) {
       if (vd < 0) { b.vx -= 1.5 * vd * nx; b.vy -= 1.5 * vd * ny; b.vz -= 1.5 * vd * nz; if (!hits.has(i)) { hits.add(i); ev.push([k, 'rock']); } }
       continue;
     }
+    // leaves and bushes are not walls: the ball goes through them, losing a little speed on the way in and a little
+    // more for every metre it travels inside (more in a bush, and more when it is rolling through one)
     if (!hits.has(i)) {
       hits.add(i); ev.push([k, 'leaves']);
-      const keep = c.bush ? 0.12 : 0.3 + Math.random() * 0.25;
-      b.vx = b.vx * keep + (Math.random() - 0.5) * 3; b.vz = b.vz * keep + (Math.random() - 0.5) * 3; b.vy = Math.min(b.vy * keep, 1);
-      b.w *= 0.3;
-    } else { const f = Math.exp(-(c.bush ? 12 : 3) / 240); b.vx *= f; b.vy *= f; b.vz *= f; }
+      const keep = c.bush ? 0.9 : 0.94;
+      b.vx = b.vx * keep + (Math.random() - 0.5) * 0.5; b.vz = b.vz * keep + (Math.random() - 0.5) * 0.5; b.vy *= keep;
+      b.w *= 0.85;
+    } else {
+      const sp = Math.hypot(b.vx, b.vy, b.vz), f = Math.exp(-(roll ? (c.bush ? 0.15 : 0.08) : (c.bush ? 0.05 : 0.025)) * sp / 240);
+      b.vx *= f; b.vy *= f; b.vz *= f;
+    }
   }
 }
 const GRIP = [0.3, 0.55, 0.55, 0.2, 0.08, 0.3, 1, 0.7, 0];
@@ -4260,6 +4363,7 @@ function shotResult() {
   else if (msg) toast(msg);
   if (GS.strokes >= H.par + 5) { GS.strokes = H.par + 5; return holeOut(true); }
   GS.round.prev = { x: from.x, z: from.z };
+  if (GS.round.local) return lpTurn();
   prepareShot();
 }
 
@@ -4302,6 +4406,9 @@ function prepareShot() {
   GS.yaw = defaultAim();
   GS.mode = 'aim'; GS.view = 'address'; GS.ph = '';
   placeGolfer();
+  // the tree shadows are drawn again once per shot, from where the camera now is (the golfer has a shadow of its own
+  // and is not in the shadow map, so turning to aim never redraws it: that used to redraw it every frame)
+  renderer.shadowMap.needsUpdate = true;
   ring.visible = ringDot.visible = true;
   updateGreenAids();
   hud(); spinUI();
@@ -4316,7 +4423,6 @@ function placeGolfer() {
   golfer.visible = true;
   golferPose(0, clubKind(c));
   golfer.scale.setScalar(1);
-  renderer.shadowMap.needsUpdate = true;
 }
 function updateGreenAids() {
   const onG = GS.lie === S_GREEN || GS.lie === S_FRINGE || (H && clubObj().putter);
@@ -4333,6 +4439,7 @@ function newRound(courseId, mode, diff, opt) {
   GS.round = { v: 1, course: courseId, mode, diff, holes, i: 0, scores: [], strokes: 0, ball: null, prev: null, xp: 0,
     winds: holes.map(() => ({ a: r() * Math.PI * 2, s: lerp(c.wind[0], c.wind[1], r() * r() * 0.6 + r() * 0.4) })), pins: holes.map(() => Math.floor(r() * 4)), started: Date.now() };
   if (opt.match) { GS.round.match = { id: opt.match, room: Net.room }; GS.round.even = opt.even ? 1 : 0; }
+  if (!opt.match && opt.local && opt.local.length > 1) { GS.round.local = { ps: opt.local.map((n, i) => ({ n, c: LCOL[i], sc: [], st: 0, b: null, prev: null, done: 0 })), cur: 0, order: opt.local.map((_, i) => i) }; GS.round.scores = GS.round.local.ps[0].sc; }
   SET.course = courseId; SET.mode = mode; SET.diff = diff; saveSettings();
   startHole(true);
 }
@@ -4412,7 +4519,12 @@ function startHole(fresh) {
   peg.visible = GS.strokes === 0;
   showScreen(null); $('hud').hidden = false;
   prepareShot();
+  if (r.local) {
+    const L = r.local; r.scores = L.ps[L.cur].sc; lpDress();
+    if (L.ps[L.cur].done) { L.next = 0; lpLoad(lpNext()); prepareShot(); } // saved just after this player holed out
+  }
   if (fresh && GS.strokes === 0 && !SHOT) startFlyover();
+  else if (r.local) lpAnnounce();
 }
 function startFlyover() {
   GS.mode = 'fly'; GS.flyT = 0; GS.flyDur = clamp(H.len / 85, 3.6, 6.8) * (REDUCED ? 0.6 : 1);
@@ -4421,9 +4533,10 @@ function startFlyover() {
   $('flyS').textContent = `Par ${H.par} · ${fmtD(H.len)} · ${COURSE.name}`;
   ring.visible = ringDot.visible = false;
 }
-function endFlyover() { $('fly').hidden = true; GS.mode = 'aim'; ring.visible = ringDot.visible = true; snapCam = true; }
+function endFlyover() { $('fly').hidden = true; GS.mode = 'aim'; ring.visible = ringDot.visible = true; snapCam = true; if (GS.round && GS.round.local) lpAnnounce(); }
 const TERMS = { '-4': 'Condor', '-3': 'Albatross', '-2': 'Eagle', '-1': 'Birdie', '0': 'Par', '1': 'Bogey', '2': 'Double bogey', '3': 'Triple bogey' };
 function holeOut(pickedUp) {
+  if (GS.round.local) return lpHoleOut(pickedUp);
   const r = GS.round, d = GS.strokes - H.par;
   r.scores[r.i] = GS.strokes;
   GS.mode = 'done'; GS.holeDone = 3.2;
@@ -4451,11 +4564,11 @@ function finishRound() {
 }
 function showEnd() {
   const r = GS.round, c = COURSE_BY[r.course], e = GS.endInfo;
-  $('endT').textContent = `${toParStr(e.tp)} · ${e.strokes} strokes`;
-  $('endS').textContent = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. ` + (r.match ? (r.even ? 'Even field match.' : 'Own stats match.') : e.isBest ? (e.prev ? `A new best, beating ${e.prev.s}.` : 'Your first round here, so it is your best so far.') : e.prev ? `Your best here is ${e.prev.s} (${toParStr(e.prev.tp)}).` : '') + ` You earned ${r.xp || 0} XP.`;
+  $('endT').textContent = e.local ? (e.local.length > 1 && e.local[1].tot === e.local[0].tot ? 'A tie at the top' : `${e.local[0].n} wins`) + ` · ${e.strokes} strokes` : `${toParStr(e.tp)} · ${e.strokes} strokes`;
+  $('endS').textContent = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. ` + (e.local ? `${e.local.length} players on one device.` : r.match ? (r.even ? 'Even field match.' : 'Own stats match.') : e.isBest ? (e.prev ? `A new best, beating ${e.prev.s}.` : 'Your first round here, so it is your best so far.') : e.prev ? `Your best here is ${e.prev.s} (${toParStr(e.prev.tp)}).` : '') + ` You earned ${r.xp || 0} XP.`;
   $('endTables').innerHTML = cardHTML(r);
   $('endXp').textContent = `Balance: ${CAR.xp.toLocaleString()} XP.`;
-  $('endMatch').innerHTML = '';
+  $('endMatch').innerHTML = e.local ? `<table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th></tr>${e.local.map((p, i) => `<tr${i === 0 ? ' class="tot"' : ''}><td>${i + 1}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.tot}</td><td>${toParStr(p.tp)}</td></tr>`).join('')}</table>` : '';
   $('endMenu').textContent = r.match ? 'Back to the room' : 'Back to the clubhouse';
   $('endAgain').textContent = r.match ? 'Leave the room' : 'Play this again';
   $('endAgain').classList.toggle('pri', !r.match); $('endMenu').classList.toggle('pri', !!r.match);
@@ -4466,8 +4579,91 @@ function showEnd() {
 function nextHole() {
   const r = GS.round;
   ball.visible = true;
+  if (r.local && r.local.next) { r.local.next = 0; lpLoad(lpNext()); prepareShot(); snapCam = true; lpAnnounce(); return; }
   if (r.i >= r.holes.length) { GS.mode = 'end'; showEnd(); return; }
   startHole(true);
+}
+
+// ---------- local play: several players taking turns on one device ----------
+// GS.round.local = { ps: [{ n name, c colour, sc scores by hole, st strokes on this hole, b where their ball lies,
+// prev, done (holed out on this hole) }], cur (whose turn), order (who tees off first: the lowest score on the last
+// hole), next (set while the others still have this hole to finish) }. The game plays exactly as for one player; at
+// each hand-over the player's ball, strokes and card are put away and the next player's are taken out (lpSave,
+// lpLoad), and GS.round.scores always points at the current player's card. It is saved with the round as usual.
+const LCOL = ['#e8553a', '#3a8ee8', '#f2c230', '#43b55e', '#a35ee0', '#f08ac0', '#38cfcf', '#f4f2ea'];
+let lpNameList = null;
+const lpNames = () => { if (!lpNameList) { const s = store.get('locals', []); lpNameList = [...Array(8)].map((_, i) => typeof s[i] === 'string' && s[i].trim() ? s[i] : 'Player ' + (i + 1)); } return lpNameList.map((n, i) => String(n || '').trim().slice(0, 14) || 'Player ' + (i + 1)); };
+const lpStoreNames = () => { if (lpNameList) store.set('locals', lpNames()); };
+function lpSave() { const r = GS.round, L = r.local, p = L.ps[L.cur]; p.st = GS.strokes; p.b = { x: GS.ball.x, z: GS.ball.z }; p.prev = r.prev || null; }
+function lpLoad(i) {
+  const r = GS.round, L = r.local, p = L.ps[i];
+  L.cur = i; GS.strokes = p.st;
+  if (p.b && p.st > 0) { GS.ball.x = p.b.x; GS.ball.z = p.b.z; } else { GS.ball.x = 0; GS.ball.z = 0; }
+  GS.ball.y = H.h(GS.ball.x, GS.ball.z) + BR; r.prev = p.prev || null; r.scores = p.sc; GS.plugLie = false; GS.plugged = false; GS.sim = null;
+  trailGeo.setDrawRange(0, 0); ball.visible = true;
+  lpDress();
+}
+// whose turn: everyone still on the tee goes first (in the order of the honour), then whoever is farthest from the hole
+function lpNext() {
+  const L = GS.round.local, left = L.ps.map((_, i) => i).filter((i) => !L.ps[i].done);
+  const tee = (L.order || left).filter((i) => !L.ps[i].done && !L.ps[i].st);
+  if (tee.length) return tee[0];
+  let best = left[0], bd = -1;
+  for (const i of left) { const b = L.ps[i].b, d = b ? Math.hypot(b.x - GS.pin.x, b.z - GS.pin.z) : 0; if (d > bd + 0.01) { bd = d; best = i; } }
+  return best;
+}
+function lpDress() { const L = GS.round.local, k = LOOKc.kit; golferOutfit(new THREE.Color(L.ps[L.cur].c).getHex(), k[1], k[2]); }
+function lpAnnounce() { const L = GS.round.local, p = L.ps[L.cur]; banner(p.n + ' to play', p.st ? `Shot ${p.st + 1} · ${fmtShort(distPin())} to the pin` : `Hole ${H.num} · tee shot`); hud(); }
+function lpTurn() {
+  lpSave();
+  const L = GS.round.local, n = lpNext(), was = L.cur;
+  if (n !== was) lpLoad(n);
+  prepareShot();
+  if (n !== was) { snapCam = true; lpAnnounce(); }
+}
+function lpHoleOut(pickedUp) {
+  const r = GS.round, L = r.local, p = L.ps[L.cur], d = GS.strokes - H.par;
+  p.sc[r.i] = GS.strokes; p.done = 1; p.st = GS.strokes; p.b = null;
+  GS.mode = 'done'; GS.holeDone = 2.8;
+  const term = pickedUp ? 'Picked up' : GS.strokes === 1 ? 'Hole in one!' : TERMS[d] || ('+' + d);
+  // XP is the device owner's, so only player 1's holes earn it
+  const hx = L.cur === 0 ? addXp(holeXp(GS.strokes, H.par, pickedUp)) : 0; r.xp = (r.xp || 0) + hx;
+  banner(`${p.n}: ${term}`, `${GS.strokes} ${GS.strokes === 1 ? 'stroke' : 'strokes'} · ${toParStr(totalToPar())} for the round${hx ? ' · +' + hx + ' XP' : ''}`);
+  sfx(pickedUp ? 'bad' : d < 0 ? 'cheer' : 'cupdrop');
+  if (!pickedUp) ball.visible = false;
+  if (!TEST && L.cur === 0 && window.BackRoomStats) try { if (d < 0 && !pickedUp) BackRoomStats.add('birdies', 1); } catch (e) {}
+  if (L.ps.some((q) => !q.done)) { L.next = 1; saveRound(); hud(); return; }
+  // everyone is in: the lowest score here has the honour on the next tee (ties keep the order they had)
+  const i0 = r.i, prevOrder = L.order || L.ps.map((_, i) => i);
+  L.order = prevOrder.slice().sort((a, b) => L.ps[a].sc[i0] - L.ps[b].sc[i0] || prevOrder.indexOf(a) - prevOrder.indexOf(b));
+  L.ps.forEach((q) => { q.done = 0; q.st = 0; q.b = null; q.prev = null; });
+  L.cur = L.order[0]; L.next = 0; r.scores = L.ps[L.cur].sc;
+  r.i++; r.strokes = 0; r.ball = null; r.prev = null;
+  if (r.i >= r.holes.length) { store.set('round', null); lpFinish(); }
+  else store.set('round', TEST && !QS.get('save') ? null : Object.assign({}, r));
+  hud();
+}
+const lpTotals = () => { const r = GS.round, c = COURSE_BY[r.course]; return r.local.ps.map((p, i) => { let tot = 0, tp = 0, hi = 0; p.sc.forEach((s, j) => { if (s != null) { tot += s; tp += s - c.holes[r.holes[j] - 1][0]; hi++; } }); return { i, n: p.n, c: p.c, tot, tp, hi, st: p.st, done: p.done }; }); };
+function lpFinish() {
+  const r = GS.round, rx = addXp((XP_ROUND[r.mode] || 0) * xpMul()); r.xp = (r.xp || 0) + rx;
+  const t = lpTotals().sort((a, b) => a.tot - b.tot || a.i - b.i);
+  GS.endInfo = { strokes: t[0].tot, tp: t[0].tp, isBest: false, prev: null, local: t };
+}
+// the other players' balls, where they lie, each in its player's colour
+const lpBallMesh = [];
+function lpBalls() {
+  const r = GS.round, L = r && r.local;
+  for (let i = 0; i < 8; i++) {
+    const p = L && L.ps[i];
+    let m = lpBallMesh[i];
+    const show = !!(p && i !== L.cur && !p.done && p.st > 0 && p.b && H && (GS.mode === 'aim' || GS.mode === 'swing' || GS.mode === 'flight' || GS.mode === 'done'));
+    if (!show) { if (m) m.visible = false; continue; }
+    if (!m) { m = lpBallMesh[i] = new THREE.Mesh(ball.geometry, hazy(new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: 0x222222, shininess: 40 }))); scene.add(m); }
+    m.material.color.set(p.c);
+    m.position.set(p.b.x, H.h(p.b.x, p.b.z) + BR, p.b.z);
+    m.scale.setScalar(Math.max(1.6, camera.position.distanceTo(m.position) / 10));
+    m.visible = true;
+  }
 }
 
 // ---------- camera ----------
@@ -4592,7 +4788,7 @@ function hud() {
   const r = GS.round, c = clubObj();
   $('hNum').textContent = `Hole ${H.num}`;
   $('hPar').textContent = `Par ${H.par} · ${fmtD(H.len)}`;
-  $('hStroke').textContent = GS.mode === 'done' ? `${GS.strokes} strokes` : `Shot ${GS.strokes + 1}`;
+  $('hStroke').textContent = (r.local ? r.local.ps[r.local.cur].n + ' · ' : '') + (GS.mode === 'done' ? `${GS.strokes} strokes` : `Shot ${GS.strokes + 1}`);
   $('hTotal').textContent = 'Round ' + toParStr(totalToPar());
   const dp = distPin();
   $('hPin').textContent = 'To pin ' + fmtShort(dp);
@@ -4648,6 +4844,7 @@ function drawMini() {
     mctx.stroke();
   }
   mctx.fillStyle = '#fff'; mctx.fillRect(px - 1, py - 14, 2, 14); mctx.fillStyle = '#d9452f'; mctx.beginPath(); mctx.moveTo(px + 1, py - 14); mctx.lineTo(px + 10, py - 10.5); mctx.lineTo(px + 1, py - 7); mctx.fill();
+  if (GS.round && GS.round.local) GS.round.local.ps.forEach((p, i) => { if (i === GS.round.local.cur || p.done || !p.st || !p.b) return; const [ox, oy] = toMini(p.b.x, p.b.z); mctx.fillStyle = p.c; mctx.strokeStyle = '#000'; mctx.lineWidth = 1; mctx.beginPath(); mctx.arc(ox, oy, 4, 0, 7); mctx.fill(); mctx.stroke(); });
   if (inMatch()) for (const p of matchPlayers()) { if (p.me || p.hi !== GS.round.i || p.done) continue; const [ox, oy] = toMini(p.bx, p.bz); mctx.fillStyle = p.c; mctx.strokeStyle = '#000'; mctx.lineWidth = 1; mctx.beginPath(); mctx.arc(ox, oy, 4, 0, 7); mctx.fill(); mctx.stroke(); }
   const bi = GS.mode === 'flight' && GS.sim ? Math.min(GS.sim.n - 1, Math.floor(GS.playT * 120)) : -1;
   const [qx, qy] = bi >= 0 ? toMini(GS.sim.pts[bi * 3], GS.sim.pts[bi * 3 + 2]) : [bx, by];
@@ -4661,8 +4858,12 @@ function cardHTML(r) {
     let parT = 0, sT = 0, any = false;
     const head = ch.map(([h]) => `<th>${h}</th>`).join(''), pars = ch.map(([h]) => { const p = c.holes[h - 1][0]; parT += p; return `<td>${p}</td>`; }).join('');
     const lens = ch.map(([h]) => `<td class="sub">${SET.units === 'yd' ? Math.round(c.holes[h - 1][1] * YD) : c.holes[h - 1][1]}</td>`).join('');
-    const sc = ch.map(([h, i]) => { const s = r.scores[i]; if (s != null) { sT += s; any = true; } return `<td>${cell(s, c.holes[h - 1][0])}</td>`; }).join('');
-    return `<table class="sc"><tr><th>Hole</th>${head}<th>Tot</th></tr><tr><td class="sub">${SET.units === 'yd' ? 'Yards' : 'Metres'}</td>${lens}<td></td></tr><tr><td>Par</td>${pars}<td>${parT}</td></tr><tr class="tot"><td>Score</td>${sc}<td>${any ? sT : ''}</td></tr></table>`;
+    const rows = (r.local ? r.local.ps.map((p) => [`<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${p.c};margin-right:5px"></span>${esc(p.n)}`, p.sc]) : [['Score', r.scores]]).map(([name, scores]) => {
+      sT = 0; any = false;
+      const sc = ch.map(([h, i]) => { const s = scores[i]; if (s != null) { sT += s; any = true; } return `<td>${cell(s, c.holes[h - 1][0])}</td>`; }).join('');
+      return `<tr class="tot"><td>${name}</td>${sc}<td>${any ? sT : ''}</td></tr>`;
+    }).join('');
+    return `<table class="sc"><tr><th>Hole</th>${head}<th>Tot</th></tr><tr><td class="sub">${SET.units === 'yd' ? 'Yards' : 'Metres'}</td>${lens}<td></td></tr><tr><td>Par</td>${pars}<td>${parT}</td></tr>${rows}</table>`;
   }).join('');
 }
 function showCard() {
@@ -4686,7 +4887,7 @@ function seg(el, items, cur, on) {
   el.innerHTML = '';
   items.forEach(([v, label]) => { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', String(v === cur)); b.onclick = () => { on(v); [...el.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }; el.appendChild(b); });
 }
-let pick = { course: SET.course, mode: SET.mode, diff: SET.diff };
+let pick = { course: SET.course, mode: SET.mode, diff: SET.diff, players: clamp(+SET.players || 1, 1, 8) };
 function openSetup() {
   const best = store.get('best', {});
   const list = $('courseList'); list.innerHTML = '';
@@ -4702,11 +4903,18 @@ function openSetup() {
   const dn = () => { $('diffNote').textContent = DIFFS[pick.diff].note; };
   seg($('segDiff'), [['amateur', 'Amateur'], ['pro', 'Pro'], ['tour', 'Tour']], pick.diff, (v) => { pick.diff = v; dn(); });
   dn();
+  const pl = () => {
+    const box = $('pNames'), nm = lpNames(); box.innerHTML = '';
+    if (pick.players > 1) for (let i = 0; i < pick.players; i++) { const l = document.createElement('label'); l.innerHTML = `<i style="background:${LCOL[i]}"></i><input class="inp" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Player ${i + 1} name">`; const inp = l.querySelector('input'); inp.value = nm[i]; inp.oninput = () => { lpNameList[i] = inp.value; }; box.appendChild(l); }
+    $('playersNote').textContent = pick.players > 1 ? 'Take turns on this computer or phone. Everyone tees off in turn, then whoever is farthest from the hole plays next. Upgrades count for everyone; XP goes to player 1.' : '';
+  };
+  seg($('segPlayers'), [[1, 'Just me'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7'], [8, '8']], pick.players, (v) => { pick.players = v; SET.players = v; saveSettings(); pl(); });
+  pl();
   showScreen('setup', 'title');
 }
 function openSettings(back) {
   seg($('segUnits'), [['m', 'Metres'], ['yd', 'Yards']], SET.units, (v) => { SET.units = v; saveSettings(); hud(); });
-  seg($('segGfx'), [['auto', 'Automatic'], ['high', 'High'], ['low', 'Low']], SET.gfx, (v) => { SET.gfx = v; saveSettings(); });
+  seg($('segGfx'), [['auto', 'Automatic'], ['high', 'High'], ['low', 'Low']], SET.gfx, (v) => { SET.gfx = v; if (v === 'auto') delete SET.slow; saveSettings(); });
   seg($('segSound'), [[1, 'On'], [0, 'Off']], SET.sound, (v) => { SET.sound = v; saveSettings(); ambience(); });
   seg($('segCam'), [['tv', 'Cut to the landing'], ['follow', 'Follow the ball']], SET.cam, (v) => { SET.cam = v; saveSettings(); });
   showScreen('settings', back);
@@ -4841,7 +5049,7 @@ mini.addEventListener('pointerdown', (e) => {
 });
 // screen buttons
 $('tNew').onclick = () => { ensureAudio(); openSetup(); };
-$('tResume').onclick = () => { ensureAudio(); const s = store.get('round', null); if (!s) return; GS.round = s; SET.course = s.course; startHole(!s.strokes); };
+$('tResume').onclick = () => { ensureAudio(); const s = store.get('round', null); if (!s) return; GS.round = s; if (s.local) s.scores = s.local.ps[s.local.cur].sc; SET.course = s.course; startHole(!s.strokes); };
 $('tHelp').onclick = () => showScreen('help', 'title');
 $('tShop').onclick = () => openShop('title');
 $('tOnline').onclick = () => { ensureAudio(); openOnline(); };
@@ -4849,7 +5057,7 @@ $('shopDone').onclick = () => { closeScreen(); xpLine(); };
 $('endShop').onclick = () => openShop('end');
 $('tSet').onclick = () => openSettings('title');
 $('sBack').onclick = () => showScreen('title');
-$('sGo').onclick = () => newRound(pick.course, pick.mode, pick.diff);
+$('sGo').onclick = () => { lpStoreNames(); newRound(pick.course, pick.mode, pick.diff, pick.players > 1 ? { local: lpNames().slice(0, pick.players) } : undefined); };
 $('pResume').onclick = unpause;
 $('pCard').onclick = () => { showCard(); screenBack = 'pause'; };
 $('pHelp').onclick = () => showScreen('help', 'pause');
@@ -4861,7 +5069,7 @@ $('setDone').onclick = closeScreen;
 $('helpDone').onclick = closeScreen;
 $('cardDone').onclick = closeScreen;
 $('endMenu').onclick = () => { const m = GS.round && GS.round.match; GS.round = null; titleScene(); if (m && Net.refs) openOnline(); };
-$('endAgain').onclick = () => { const r = GS.round; if (r.match) { Net.leave(); GS.round = null; titleScene(); return; } newRound(r.course, r.mode, r.diff); };
+$('endAgain').onclick = () => { const r = GS.round; if (r.match) { Net.leave(); GS.round = null; titleScene(); return; } newRound(r.course, r.mode, r.diff, r.local ? { local: r.local.ps.map((p) => p.n) } : undefined); };
 
 // ---------- sound (all made here with Web Audio) ----------
 let AC = null, master = null, amb = null, noiseBuf = null;
@@ -4924,11 +5132,22 @@ function updateAmb() {
 
 // ---------- main loop ----------
 let last = performance.now(), frameMs = 16;
+// On Automatic, a computer that stays slow (over 30 ms a frame for six seconds of play) even after autores.js has
+// already dropped the resolution as far as it goes is moved to Low graphics and stays there: the finishing pass stops
+// at once, and the next hole is built light (fewer plants, no shadow map, plainer ground).
+let slowFor = 0;
+function watchSpeed(dt) {
+  if (SET.gfx !== 'auto' || SET.slow || TOUCH || TEST || !H || GS.paused || !(GS.mode === 'aim' || GS.mode === 'flight' || GS.mode === 'swing')) { slowFor = 0; return; }
+  const resDown = !window.AutoRes || AutoRes.scale <= 0.6;
+  slowFor = frameMs > 30 && resDown ? slowFor + dt : 0;
+  if (slowFor > 6) { SET.slow = 1; saveSettings(); toast('Graphics set to Low to keep it smooth. You can change it in Settings.'); }
+}
 function frame(now) {
   requestAnimationFrame(frame);
   let dt = (now - last) / 1000; last = now; frameMs += ((dt * 1000) - frameMs) * 0.05;
   if (dt > 0.1) dt = 0.1;
   if (document.hidden) return;
+  watchSpeed(dt);
   skyU.uTime.value += dt;
   if (!H) return;
   const m = GS.mode;
@@ -4992,6 +5211,7 @@ function frame(now) {
   if (gridLines) gridLines.visible = (m === 'aim' || m === 'swing') && clubObj().putter && !GS.gridOff;
   dots.visible = !!(gridLines && gridLines.visible && DIFFS[GS.round ? GS.round.diff : 'pro'].dots);
   updateDots(dt);
+  lpBalls();
   updateCam(dt);
   // wind arrow relative to the view
   {
@@ -5079,6 +5299,15 @@ function holeXp(strokes, par, pickedUp) {
   let x = XP_HOLE + (d <= -2 ? XP_EAGLE : XP_SCORE[d] || 0) + (strokes === 1 ? XP_ACE : 0);
   return Math.round(x * xpMul());
 }
+// The site's two owners (the Captains in captains.js: the Google account signed in on the site) play with every
+// upgrade and club set at its top level. Like captains.js says, this is not a lock: it runs in the browser.
+function captainMax() {
+  const C = window.BackRoomCaptains; if (!C || !C.captain()) return;
+  let ch = false; UPG_ALL.forEach((u) => { if (CAR.lv[u.id] < u.max) { CAR.lv[u.id] = u.max; ch = true; } });
+  if (!ch) return;
+  saveCareer(); xpLine(); if (!$('shop').hidden) openShop();
+}
+if (window.BackRoomCaptains) { BackRoomCaptains.ready.then(captainMax); BackRoomCaptains.onChange(captainMax); }
 function xpLine() { const n = owned(); $('xpInfo').innerHTML = `<span class="xpchip">${CAR.xp.toLocaleString()} XP${n ? ' · ' + n + ' upgrade' + (n === 1 ? '' : 's') : ''}</span>`; }
 function pipsHTML(l, max) { let h = '<div class="pips">'; for (let i = 0; i < max; i++) h += `<i class="${i < l ? 'on' : ''}"></i>`; return h + '</div>'; }
 function upHTML(u, tier) {
@@ -5243,6 +5472,13 @@ function matchPlayers() {
 }
 function renderLB() {
   const lb = $('lb');
+  if (GS.round && GS.round.local && !$('hud').hidden) {
+    const r = GS.round, L = r.local, t = lpTotals().sort((a, b) => a.tp - b.tp || a.i - b.i);
+    lb.innerHTML = `<div class="lt">${L.ps.length} players · hole ${H.num}</div>` + t.map((p) => `<div class="lr${p.i === L.cur ? ' me' : ''}"><i style="background:${p.c}"></i><b>${esc(p.n)}</b><em>${toParStr(p.tp)}</em><small>${p.done ? 'In' : p.st ? p.st + (p.st === 1 ? ' shot' : ' shots') : 'Tee'}</small></div>`).join('');
+    lb.hidden = false;
+    const b = lb.getBoundingClientRect(); $('shotinfo').style.top = Math.round(b.bottom + 6) + 'px';
+    return;
+  }
   if (!inMatch() || $('hud').hidden) { lb.hidden = true; $('shotinfo').style.top = ''; return; }
   const ps = matchPlayers(), r = GS.round, show = ps.slice(0, 4);
   if (!show.some((p) => p.me)) show[3] = ps.find((p) => p.me);
