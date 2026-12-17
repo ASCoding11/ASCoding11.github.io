@@ -74,6 +74,16 @@ html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparen
 .gs-nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--gs-n,6),minmax(max-content,1fr));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;gap:2px;margin:0 0 30px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);--gs-c:var(--br-a);--gs-ink:var(--br-a-ink)}
 .gs-bub{position:absolute;z-index:0;left:0;top:0;width:var(--bw,0);height:var(--bh,0);transform:translate(var(--bx,0),var(--by,0));border-radius:999px;background:var(--gs-c);pointer-events:none}
 .gs-nav.ready .gs-bub{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1),background-color .35s}
+/* The bar stays stuck to the top of the window while you scroll down a tab, so it's always there to see and use. While
+   you swipe between tabs (tabs.js) the bubble follows your finger exactly (.gs-drag: no easing), and the content's
+   page clips what slides past the screen's sides (html.gs-swiping) so the window never scrolls sideways. Stuck to the top
+   (.gs-stuck), the bar drops the fades at its ends and gets a shadow. Edit layout
+   (html.lay-editing, layout.js) has its own sticky bar, so the tabs don't stick then. */
+.gs-nav{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:8;transition:box-shadow .2s}
+html .gs-nav.gs-stuck{box-shadow:0 10px 28px -10px rgba(0,0,0,.6);-webkit-mask-image:none;mask-image:none}   /* stuck (tabs.js): solid ends, so no games show through the fades */
+html.lay-editing .gs-nav{position:relative;top:auto}
+.gs-nav.gs-drag .gs-bub{transition:background-color .35s}
+html.gs-swiping body{overflow-x:clip}
 .gs-nb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:max-content;height:50px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 16px/1 var(--head);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
 .gs-nb svg{flex:none;width:18px;height:18px}
 .gs-nb b{font-weight:600}
