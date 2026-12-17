@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "One Ranked player now makes the match ranked in every rated game": "Un jugador Con ranking ahora vuelve la partida con ranking en todos los juegos con puntaje",
+    "Ranked": "Ranking",
+    "If you chose Unranked and someone else in your online match chose Ranked, your rating now moves too. It used to work this way only in Boostball.": "Si elegiste Sin ranking y otra persona de tu partida en línea eligió Con ranking, tu puntaje ahora también cambia. Antes solo funcionaba así en Boostball.",
+    "It covers every game with a ranked rating, from Rumble Karts and Driftfall to Sky Duel, Lokop and Shell Crackers. In team games a Ranked teammate counts as well.": "Vale para todos los juegos con puntaje de ranking, de Rumble Karts y Driftfall a Sky Duel, Lokop y Shell Crackers. En los juegos por equipos también cuenta un compañero Con ranking.",
+    "The game tells you when it happens: \"Ranked match: another player chose Ranked\".": "El juego te avisa cuando pasa: \"Partida con ranking: otro jugador eligió Con ranking\".",
+    "A match where everyone chose Unranked still changes nothing.": "Una partida donde todos eligieron Sin ranking sigue sin cambiar nada.",
     "Boostball: smoother goal explosions": "Boostball: explosiones de gol más fluidas",
     "Boostball": "Boostball",
     "The first goal of a match no longer makes the game hitch: every goal explosion is drawn ahead of time.": "El primer gol de un partido ya no hace que el juego se trabe: todas las explosiones de gol se dibujan por adelantado.",

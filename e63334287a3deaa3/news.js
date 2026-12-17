@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.106.2', title: 'One Ranked player now makes the match ranked in every rated game', kind: 'fix',
+     tags: ['Ranked'], items: [
+      'If you chose Unranked and someone else in your online match chose Ranked, your rating now moves too. It used to work this way only in Boostball.',
+      'It covers every game with a ranked rating, from Rumble Karts and Driftfall to Sky Duel, Lokop and Shell Crackers. In team games a Ranked teammate counts as well.',
+      'The game tells you when it happens: "Ranked match: another player chose Ranked".',
+      'A match where everyone chose Unranked still changes nothing.']},
     {date: '2026-12-17', version: '2.106.1', title: 'Boostball: smoother goal explosions', kind: 'fix',
      tags: ['Boostball'], items: [
       'The first goal of a match no longer makes the game hitch: every goal explosion is drawn ahead of time.',
