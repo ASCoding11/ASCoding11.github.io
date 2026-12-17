@@ -177,6 +177,9 @@
       if (!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = true; o.frustumCulled = true;
       o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5);
+      // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: the
+      // small hair and eye meshes then vanished whenever the head left that spot (a roll showed a bald, eyeless head)
+      if (o.isSkinnedMesh) o.boundingSphere = o.geometry.boundingSphere.clone();
       o.userData.lod = def.lod.indexOf(meshName(o)) + 1;
       o.userData.part = /Hair/.test(o.name) ? 'hair' : /Eye/.test(o.name) ? 'eye' : 'body';
       if (o.userData.part === 'body' && o.isSkinnedMesh && !def.real) o.geometry = bodyGeo(o, def);
@@ -327,76 +330,31 @@
       [1.3, { upperarm_l: [['x', -150 * D], ['z', 10 * D]], upperarm_r: [['x', -150 * D], ['z', -10 * D]], lowerarm_l: [['x', -10 * D]], lowerarm_r: [['x', -10 * D]], thigh_l: [['x', -15 * D]], thigh_r: [['x', -15 * D]], calf_l: [['x', 40 * D]], calf_r: [['x', 40 * D]] }]] },
     // braking from a run: plant, lean back, settle
     brake: { dur: 0.42, keys: [[0, {}], [0.12, { spine_01: [['x', -9 * D]], spine_02: [['x', -5 * D]], thigh_r: [['x', -22 * D]], calf_r: [['x', 12 * D]], thigh_l: [['x', 8 * D]], calf_l: [['x', 18 * D]], root: [['lift', -0.05]], upperarm_l: [['x', -14 * D]], upperarm_r: [['x', -14 * D]] }], [0.42, {}]] },
-    jab: { dur: 0.42, hit: [0.1, 0.18], keys: [
-      [0, {}],
-      [0.08, { spine_02: [['y', 12 * D]], upperarm_r: [['x', 10 * D]] }],
-      [0.15, { spine_02: [['y', -22 * D]], spine_03: [['y', -10 * D]], clavicle_r: [['y', -12 * D]], upperarm_r: [['x', -75 * D], ['y', -20 * D]], lowerarm_r: [['x', -50 * D]] }],
-      [0.42, {}]] },
-    cross: { dur: 0.5, hit: [0.14, 0.24], keys: [
-      [0, {}],
-      [0.1, { spine_02: [['y', -16 * D]], upperarm_l: [['x', 10 * D]] }],
-      [0.2, { spine_01: [['y', 14 * D]], spine_02: [['y', 24 * D]], clavicle_l: [['y', 12 * D]], upperarm_l: [['x', -80 * D], ['y', 20 * D]], lowerarm_l: [['x', -45 * D]] }],
-      [0.5, {}]] },
-    hook: { dur: 0.6, hit: [0.2, 0.3], keys: [
-      [0, {}],
-      [0.14, { spine_01: [['y', 18 * D]], spine_02: [['y', 22 * D]], upperarm_r: [['z', 30 * D]] }],
-      [0.26, { spine_01: [['y', -20 * D]], spine_02: [['y', -32 * D]], upperarm_r: [['x', -60 * D], ['z', -70 * D]], lowerarm_r: [['y', 70 * D]] }],
-      [0.6, {}]] },
-    uppercut: { dur: 0.62, hit: [0.22, 0.32], keys: [
-      [0, {}],
-      [0.16, { spine_01: [['x', 14 * D]], spine_02: [['y', 14 * D]], upperarm_r: [['x', 30 * D]], root: [['lift', -0.12]] }],
-      [0.28, { spine_01: [['x', -10 * D]], spine_02: [['y', -20 * D]], upperarm_r: [['x', -110 * D]], lowerarm_r: [['x', -80 * D]], root: [['lift', 0.03]] }],
-      [0.62, {}]] },
-    kick: { dur: 0.72, hit: [0.26, 0.38], keys: [
-      [0, {}],
-      [0.16, { thigh_r: [['x', -55 * D]], calf_r: [['x', 70 * D]], spine_01: [['x', -8 * D]] }],
-      [0.3, { thigh_r: [['x', -85 * D]], calf_r: [['x', 5 * D]], spine_01: [['x', -18 * D]], spine_02: [['x', -8 * D]], upperarm_l: [['z', 25 * D]] }],
-      [0.48, { thigh_r: [['x', -40 * D]], calf_r: [['x', 60 * D]] }],
-      [0.72, {}]] },
-    runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, keys: [
-      [0, {}],
-      [0.1, { spine_02: [['y', 18 * D], ['x', 10 * D]], upperarm_r: [['x', 30 * D]] }],
-      [0.22, { spine_01: [['x', 12 * D]], spine_02: [['y', -30 * D]], upperarm_r: [['x', -90 * D], ['y', -15 * D]], lowerarm_r: [['x', -20 * D]] }],
-      [0.55, {}]] },
+    jab: { dur: 0.42, hit: [0.1, 0.18], keys: [[0, {}], [0.42, {}]] },
+    cross: { dur: 0.5, hit: [0.14, 0.24], keys: [[0, {}], [0.5, {}]] },
+    hook: { dur: 0.6, hit: [0.2, 0.3], keys: [[0, {}], [0.6, {}]] },
+    uppercut: { dur: 0.62, hit: [0.22, 0.32], keys: [[0, {}], [0.16, { root: [['lift', -0.08]], thigh_l: [['x', -10 * D]], thigh_r: [['x', -10 * D]], calf_l: [['x', 18 * D]], calf_r: [['x', 18 * D]] }], [0.3, { root: [['lift', 0.02]] }], [0.62, {}]] },
+    kick: { dur: 0.72, hit: [0.26, 0.38], keys: [[0, {}], [0.72, {}]] },
+    runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, keys: [[0, {}], [0.55, {}]] },
     stomp: { dur: 0.7, hit: [0.3, 0.4], keys: [
       [0, {}],
       [0.2, { thigh_r: [['x', -70 * D]], calf_r: [['x', 80 * D]], spine_01: [['x', 15 * D]] }],
       [0.34, { thigh_r: [['x', -20 * D]], calf_r: [['x', 20 * D]], spine_01: [['x', 25 * D]], root: [['lift', -0.1]] }],
       [0.7, {}]] },
-    gunWhip: { dur: 0.6, hit: [0.2, 0.3], keys: [
-      [0, {}],
-      [0.14, { spine_02: [['y', 20 * D]], upperarm_r: [['x', -80 * D], ['z', 40 * D]], lowerarm_r: [['x', -40 * D]] }],
-      [0.26, { spine_02: [['y', -30 * D]], upperarm_r: [['x', -60 * D], ['z', -40 * D]], lowerarm_r: [['x', -10 * D]] }],
-      [0.6, {}]] },
+    gunWhip: { dur: 0.6, hit: [0.2, 0.3], keys: [[0, {}], [0.6, {}]] },
     // melee weapons: one-handed horizontal swing, overhead chop, two-handed swing (bat/club), stab
-    swing: { dur: 0.7, hit: [0.24, 0.36], keys: [
-      [0, {}],
-      [0.18, { spine_01: [['y', 25 * D]], spine_02: [['y', 30 * D]], upperarm_r: [['x', -70 * D], ['z', 60 * D]], lowerarm_r: [['x', -60 * D]] }],
-      [0.32, { spine_01: [['y', -25 * D]], spine_02: [['y', -35 * D]], upperarm_r: [['x', -80 * D], ['z', -50 * D]], lowerarm_r: [['x', -5 * D]] }],
-      [0.7, {}]] },
-    chop: { dur: 0.75, hit: [0.3, 0.4], keys: [
-      [0, {}],
-      [0.22, { spine_01: [['x', -8 * D]], upperarm_r: [['x', -150 * D]], lowerarm_r: [['x', -70 * D]] }],
-      [0.36, { spine_01: [['x', 18 * D]], spine_02: [['x', 10 * D]], upperarm_r: [['x', -50 * D]], lowerarm_r: [['x', -5 * D]] }],
-      [0.75, {}]] },
-    bigSwing: { dur: 0.95, hit: [0.36, 0.5], keys: [
-      [0, {}],
-      [0.3, { spine_01: [['y', 40 * D]], spine_02: [['y', 35 * D]], upperarm_r: [['x', -90 * D], ['z', 70 * D]], upperarm_l: [['x', -60 * D], ['z', -20 * D]], lowerarm_r: [['x', -70 * D]], lowerarm_l: [['x', -60 * D]] }],
-      [0.46, { spine_01: [['y', -35 * D]], spine_02: [['y', -40 * D]], upperarm_r: [['x', -85 * D], ['z', -50 * D]], upperarm_l: [['x', -80 * D], ['z', -40 * D]], lowerarm_r: [['x', -10 * D]], lowerarm_l: [['x', -30 * D]] }],
-      [0.95, {}]] },
-    stab: { dur: 0.48, hit: [0.14, 0.22], keys: [
-      [0, {}],
-      [0.08, { upperarm_r: [['x', 20 * D]], lowerarm_r: [['x', -90 * D]] }],
-      [0.18, { spine_02: [['y', -18 * D]], upperarm_r: [['x', -70 * D]], lowerarm_r: [['x', -15 * D]] }],
-      [0.48, {}]] },
+    swing: { dur: 0.7, hit: [0.24, 0.36], keys: [[0, {}], [0.7, {}]] },
+    chop: { dur: 0.75, hit: [0.3, 0.4], keys: [[0, {}], [0.36, { thigh_l: [['x', -14 * D]], calf_l: [['x', 20 * D]], root: [['lift', -0.06]] }], [0.75, {}]] },
+    bigSwing: { dur: 0.95, hit: [0.36, 0.5], keys: [[0, {}], [0.3, { thigh_r: [['x', -8 * D]], calf_r: [['x', 14 * D]] }], [0.46, { thigh_l: [['x', -12 * D]], calf_l: [['x', 18 * D]], root: [['lift', -0.04]] }], [0.95, {}]] },
+    stab: { dur: 0.48, hit: [0.14, 0.22], keys: [[0, {}], [0.48, {}]] },
     // movement moves
     dodge: { dur: 0.42, keys: [
       [0, {}], [0.1, { spine_01: [['x', 14 * D]], spine_02: [['x', 10 * D]], root: [['lift', -0.18]] }],
       [0.28, { spine_01: [['x', 10 * D]], root: [['lift', -0.12]] }], [0.42, {}]] },
     roll: { dur: 0.62, keys: [
-      [0, {}], [0.08, { root: [['lift', -0.35], ['x', 30 * D]], spine_01: [['x', 30 * D]], spine_02: [['x', 25 * D]], thigh_l: [['x', -70 * D]], thigh_r: [['x', -70 * D]], calf_l: [['x', 100 * D]], calf_r: [['x', 100 * D]] }],
-      [0.32, { root: [['lift', -0.55], ['x', 200 * D]], spine_01: [['x', 35 * D]], spine_02: [['x', 30 * D]], Head: [['x', 30 * D]], thigh_l: [['x', -110 * D]], thigh_r: [['x', -110 * D]], calf_l: [['x', 130 * D]], calf_r: [['x', 130 * D]] }],
-      [0.5, { root: [['lift', -0.35], ['x', 360 * D]], spine_01: [['x', 20 * D]], thigh_l: [['x', -60 * D]], thigh_r: [['x', -50 * D]], calf_l: [['x', 90 * D]], calf_r: [['x', 70 * D]] }],
+      [0, {}], [0.08, { root: [['lift', -0.35], ['x', 30 * D]], upperarm_l: [['x', -40 * D]], upperarm_r: [['x', -40 * D]], lowerarm_l: [['x', -60 * D]], lowerarm_r: [['x', -60 * D]], spine_01: [['x', 30 * D]], spine_02: [['x', 25 * D]], thigh_l: [['x', -70 * D]], thigh_r: [['x', -70 * D]], calf_l: [['x', 100 * D]], calf_r: [['x', 100 * D]] }],
+      [0.32, { root: [['lift', -0.55], ['x', 200 * D]], upperarm_l: [['x', -40 * D]], upperarm_r: [['x', -40 * D]], lowerarm_l: [['x', -60 * D]], lowerarm_r: [['x', -60 * D]], spine_01: [['x', 35 * D]], spine_02: [['x', 30 * D]], Head: [['x', 30 * D]], thigh_l: [['x', -110 * D]], thigh_r: [['x', -110 * D]], calf_l: [['x', 130 * D]], calf_r: [['x', 130 * D]] }],
+      [0.5, { root: [['lift', -0.35], ['x', 360 * D]], upperarm_l: [['x', -40 * D]], upperarm_r: [['x', -40 * D]], lowerarm_l: [['x', -60 * D]], lowerarm_r: [['x', -60 * D]], spine_01: [['x', 20 * D]], thigh_l: [['x', -60 * D]], thigh_r: [['x', -50 * D]], calf_l: [['x', 90 * D]], calf_r: [['x', 70 * D]] }],
       [0.62, { root: [['x', 360 * D]] }]], spinRoot: true },
     jump: { dur: 0.5, keys: [[0, {}], [0.12, { thigh_l: [['x', -40 * D]], calf_l: [['x', 60 * D]], thigh_r: [['x', 10 * D]], calf_r: [['x', 30 * D]], upperarm_l: [['x', -30 * D]], upperarm_r: [['x', 20 * D]] }], [0.5, { thigh_l: [['x', -30 * D]], calf_l: [['x', 50 * D]], thigh_r: [['x', -10 * D]], calf_r: [['x', 40 * D]] }]], hold: true },
     jumpUp: { dur: 0.5, keys: [[0, {}], [0.14, { thigh_l: [['x', -32 * D]], calf_l: [['x', 58 * D]], thigh_r: [['x', -26 * D]], calf_r: [['x', 52 * D]], upperarm_l: [['x', -22 * D]], upperarm_r: [['x', -12 * D]] }], [0.5, { thigh_l: [['x', -18 * D]], calf_l: [['x', 34 * D]], thigh_r: [['x', -14 * D]], calf_r: [['x', 30 * D]] }]], hold: true },
@@ -454,12 +412,41 @@
   // is pulled onto it and let go. With a target in reach (actor.strikeAt, a world point on the victim) the limb goes
   // there instead, so punches connect with the head or chest in front of them.
   var REACH = {
-    jab: { limb: 'arm_r', p: [-0.1, 1.44, 0.7], t: [0.05, 0.15, 0.32] }, cross: { limb: 'arm_l', p: [0.06, 1.44, 0.74], t: [0.09, 0.21, 0.4] },
-    hook: { limb: 'arm_r', p: [0.1, 1.46, 0.52], t: [0.15, 0.27, 0.44] }, uppercut: { limb: 'arm_r', p: [-0.04, 1.52, 0.44], t: [0.17, 0.29, 0.46] },
-    runPunch: { limb: 'arm_r', p: [-0.06, 1.42, 0.78], t: [0.08, 0.21, 0.42] }, gunWhip: { limb: 'arm_r', p: [0, 1.48, 0.6], t: [0.13, 0.26, 0.42] },
-    stab: { limb: 'arm_r', p: [-0.06, 1.2, 0.72], t: [0.07, 0.18, 0.32] }, kick: { limb: 'leg_r', p: [-0.1, 0.98, 0.9], t: [0.18, 0.32, 0.5] },
+    kick: { limb: 'leg_r', p: [-0.1, 0.88, 0.85], t: [0.18, 0.32, 0.5] },
     stomp: { limb: 'leg_r', p: [-0.12, 0.08, 0.45], t: [0.24, 0.35, 0.5] }
   };
+  // Strikes along a path (December 2026). The strikes used to add bone rotations on top of whatever the clip was
+  // doing, so a punch thrown from a run stacked onto the arm swing (the sprint punch flailed upward), a punch from
+  // behind barely showed, and a weapon followed the forearm (a bat finished behind the back, a chop was a bow at the
+  // waist). These carry the hand along authored points by IK instead (`_pathStrike`), the body turning into the blow
+  // (sy: + turns left, sp: + bends forward, radians) and the weapon pointing where each key says (d), so a swing loads
+  // over the shoulder, goes through the target and follows through. Points are in the character's frame for a 1.8 m
+  // body [x left, y up, z forward]; e is the elbow's pull from the shoulder; hand 'l' strikes with the left; two: the
+  // left hand joins the right on the handle; hit: the key a victim in reach (actor.strikeAt) pulls toward.
+  function PK(t, r, o) { o = o || {}; o.t = t; o.r = r; return o; }
+  // a rolling body's clearance over the ground at each joint (m): the skull, hands, shins, feet, back, hips
+  var ROLL_CLEAR = [['Head', 0.13], ['hand_l', 0.04], ['hand_r', 0.04], ['calf_l', 0.06], ['calf_r', 0.06], ['foot_l', 0.06], ['foot_r', 0.06], ['spine_03', 0.12], ['pelvis', 0.1]];
+  var ELB_R = [-0.45, -0.7, -0.3], ELB_L = [0.45, -0.7, -0.3];
+  var GR = [-0.16, 1.36, 0.2], GL = [0.1, 1.43, 0.36];   // the boxing guard's fists (MOVES.guard)
+  var ELB_HOOK = [-0.6, 0, -0.15], ELB_UP = [-0.25, -0.8, 0.1], ELB_HIGH = [-0.55, 0.25, -0.25];
+  var PATHS = {
+    jab: { keys: [PK(0, GR), PK(0.06, [-0.17, 1.33, 0.1], { sy: -0.14 }), PK(0.15, [-0.07, 1.45, 0.74], { sy: 0.38, sp: 0.08, hit: 1 }), PK(0.24, [-0.08, 1.44, 0.62], { sy: 0.32, sp: 0.06 }), PK(0.42, GR)] },
+    cross: { hand: 'l', keys: [PK(0, GL), PK(0.08, [0.13, 1.4, 0.22], { sy: 0.16 }), PK(0.2, [0.03, 1.45, 0.78], { sy: -0.5, sp: 0.1, hit: 1 }), PK(0.3, [0.05, 1.44, 0.66], { sy: -0.42, sp: 0.08 }), PK(0.5, GL)] },
+    hook: { keys: [PK(0, GR), PK(0.14, [-0.44, 1.42, 0.2], { sy: -0.38, e: ELB_HOOK }), PK(0.26, [0.0, 1.46, 0.52], { sy: 0.48, sp: 0.06, e: ELB_HOOK, hit: 1 }), PK(0.36, [0.14, 1.44, 0.38], { sy: 0.58, e: ELB_HOOK }), PK(0.6, GR)] },
+    uppercut: { keys: [PK(0, GR), PK(0.16, [-0.2, 1.05, 0.24], { sy: -0.28, sp: 0.16, e: ELB_UP }), PK(0.28, [-0.05, 1.56, 0.46], { sy: 0.36, sp: -0.06, e: ELB_UP, hit: 1 }), PK(0.38, [-0.04, 1.6, 0.38], { sy: 0.4, sp: -0.06, e: ELB_UP }), PK(0.62, GR)] },
+    runPunch: { keys: [PK(0, [-0.2, 1.15, 0.15]), PK(0.1, [-0.3, 1.22, -0.16], { sy: -0.42 }), PK(0.21, [-0.05, 1.42, 0.82], { sy: 0.42, sp: 0.1, hit: 1 }), PK(0.32, [-0.06, 1.4, 0.72], { sy: 0.36, sp: 0.08 }), PK(0.55, [-0.2, 1.15, 0.15])] },
+    // pistol (or rifle) whip: up by the right ear, then down across with the butt
+    gunWhip: { keys: [PK(0, [-0.2, 1.15, 0.3], { d: [0, 0.2, 1] }), PK(0.14, [-0.38, 1.66, 0.06], { d: [0.2, 0.85, -0.3], sy: -0.35, e: ELB_HIGH }), PK(0.24, [-0.06, 1.36, 0.48], { d: [0.3, -0.75, 0.6], sy: 0.24, sp: 0.18, e: ELB_HIGH, hit: 1 }), PK(0.33, [0.12, 1.02, 0.36], { d: [0.45, -0.85, 0.25], sy: 0.4, sp: 0.24 }), PK(0.6, [-0.2, 1.15, 0.3], { d: [0, 0.2, 1] })] },
+    // one-handed swing (pry bar): cocked out to the right, flat across through the target, finishing low on the left
+    swing: { keys: [PK(0, [-0.25, 1.2, 0.28], { d: [-0.1, 0.65, 0.75] }), PK(0.16, [-0.46, 1.46, 0.0], { d: [-0.35, 0.65, -0.68], sy: -0.48, e: ELB_HIGH }), PK(0.26, [-0.26, 1.36, 0.46], { d: [-0.85, 0.15, 0.5], sy: -0.1 }), PK(0.3, [-0.05, 1.3, 0.62], { d: [-0.1, 0.08, 1], sy: 0.22, hit: 1 }), PK(0.38, [0.24, 1.2, 0.46], { d: [0.9, 0, 0.4], sy: 0.52 }), PK(0.5, [0.28, 1.05, 0.26], { d: [0.6, -0.5, 0.4], sy: 0.46, sp: 0.06 }), PK(0.7, [-0.25, 1.05, 0.25], { d: [0, -0.5, 0.8] })] },
+    // overhead chop (hammer, cane knife): raised behind the head, brought straight down in front
+    chop: { keys: [PK(0, [-0.25, 1.15, 0.3], { d: [0, 0.5, 0.85] }), PK(0.2, [-0.24, 1.86, -0.02], { d: [0.05, 0.3, -0.95], sy: -0.24, sp: -0.12, e: ELB_HIGH }), PK(0.3, [-0.16, 1.62, 0.42], { d: [0, 0.7, 0.7], sy: -0.05, e: ELB_HIGH }), PK(0.35, [-0.1, 1.24, 0.62], { d: [0, -0.15, 1], sy: 0.1, sp: 0.18, hit: 1 }), PK(0.45, [-0.12, 0.98, 0.5], { d: [0, -0.85, 0.5], sy: 0.12, sp: 0.28 }), PK(0.75, [-0.25, 1.05, 0.3], { d: [0, -0.4, 0.9] })] },
+    // two-handed swing (bat, nine iron): bat over the right shoulder, the hips and shoulders unwind through the
+    // target at chest height, the bat finishing over the left shoulder
+    bigSwing: { two: true, keys: [PK(0, [-0.2, 1.08, 0.3], { d: [0, -0.3, 0.95] }), PK(0.16, [-0.22, 1.32, 0.16], { d: [0.05, 0.9, -0.42], sy: -0.3 }), PK(0.28, [-0.3, 1.46, -0.04], { d: [0.35, 0.5, -0.8], sy: -0.55 }), PK(0.38, [-0.22, 1.28, 0.34], { d: [-0.9, 0.08, 0.3], sy: -0.18 }), PK(0.44, [-0.02, 1.22, 0.5], { d: [-0.3, 0.02, 0.95], sy: 0.24, hit: 1 }), PK(0.52, [0.22, 1.26, 0.36], { d: [0.95, 0.12, 0.1], sy: 0.62 }), PK(0.68, [0.28, 1.46, 0.06], { d: [0.42, 0.55, -0.7], sy: 0.72 }), PK(0.95, [-0.22, 1.3, 0.16], { d: [0.05, 0.9, -0.42] })] },
+    stab: { keys: [PK(0, [-0.22, 1.1, 0.26], { d: [0, 0.1, 1] }), PK(0.08, [-0.28, 1.06, -0.04], { d: [0, 0.15, 1], sy: -0.3 }), PK(0.17, [-0.08, 1.2, 0.76], { d: [0.05, 0.02, 1], sy: 0.32, sp: 0.12, hit: 1 }), PK(0.28, [-0.1, 1.18, 0.64], { d: [0.05, 0.02, 1], sy: 0.26, sp: 0.1 }), PK(0.48, [-0.22, 1.1, 0.26], { d: [0, 0.1, 1] })] }
+  };
+
   Object.keys(REACH).forEach(function (k) { if (MOVES[k]) MOVES[k].reach = REACH[k]; });
   C.MOVES = MOVES;
 
@@ -1154,11 +1141,31 @@
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
     this.model.position.y = rootLift;
-    if (rootPitch) {
-      // spin about the hips (roll): pivot at pelvis height
+    var spinning = false;
+    for (i = 0; i < this.moves.length; i++) if (this.moves[i].def.spinRoot) spinning = true;
+    if (rootPitch && !spinning) {
+      // swimming: tipped about a point at hip height
       var pv = 0.55;
       this.model.position.y += pv - pv * Math.cos(rootPitch) ; this.model.position.z = Math.sin(rootPitch) * pv * 0.4;
       this.model.rotation.x = rootPitch;
+    } else if (rootPitch) {
+      // Spin about the middle of the body (between the hips and the chest), then lift the body so no part of it goes
+      // below the ground. The roll used to turn about a point by the feet with the wrong forward shift, so with its
+      // crouch it sank under the floor and the player vanished for half of every roll.
+      this.root.updateMatrixWorld(true);
+      b.pelvis.getWorldPosition(_rlA); b.spine_03.getWorldPosition(_rlB);
+      this.root.worldToLocal(_rlA); this.root.worldToLocal(_rlB);
+      _rlC.addVectors(_rlA, _rlB).multiplyScalar(0.5); _rlC.y += rootLift;          // the pivot, in the root's space
+      _q.setFromAxisAngle(_lhD.set(1, 0, 0), rootPitch);
+      this.model.quaternion.copy(_q);
+      this.model.position.set(0, rootLift, 0).sub(_rlC).applyQuaternion(_q).add(_rlC);
+      this.model.updateMatrixWorld(true);
+      var gy = this.root.position.y, low = Infinity;
+      for (var gi = 0; gi < ROLL_CLEAR.length; gi++) {
+        var gb = b[ROLL_CLEAR[gi][0]]; if (!gb) continue;
+        gb.getWorldPosition(_rlA); low = Math.min(low, _rlA.y - ROLL_CLEAR[gi][1] - gy);
+      }
+      if (low < 0) this.model.position.y -= low;
     }
     if (rootLift || rootPitch) this.model.updateMatrixWorld(true);
     // flinch
@@ -1181,6 +1188,7 @@
     }
     // the held weapon: grip at the right hand, pointing along the aim (lowered when carried); melee weapons and
     // throwables follow the forearm so swings carry them round
+    this._pathStrike(ax);
     if (this.held) this._placeWeapon(dt);
     // Low ready. The library's long-gun hold carries the gun straight out in front at arm's length, level, like a
     // tray. Carried, a rifle hangs across the body: the grip hand in front of the right hip with the elbow back, the
@@ -1188,7 +1196,7 @@
     var lrT = 0;
     if (this.held && !this.held.userData.oneHand && this.held.parent === b.weapon_r && b.upperarm_r) {
       for (var ui = 0; ui < this.upper.length; ui++) { var ue = this.upper[ui]; if (ue.name === 'holdRifle') lrT = Math.max(lrT, ue.w); else if (ue.once) lrT *= 1 - ue.w; }
-      lrT *= (1 - F) * (1 - 0.6 * (this._mv || 0));
+      lrT *= (1 - F) * (1 - 0.6 * (this._mv || 0)) * (1 - this._sW);
     }
     if (lrT > 0.01) {
       var lh = this.height / 1.8, gu = Math.abs(this._gu || 0), rn = M.clamp((st.speed - 2) / 2, 0, 1);
@@ -1210,7 +1218,7 @@
     // shot knocks it back a few centimetres.
     var shT = 0;
     if (this.held && !this.held.userData.oneHand && this.held.parent === b.weapon_r && b.upperarm_r && !/prone/i.test(this._upperName || '')) {
-      shT = (this._wAim || 0) * (1 - F) * (1 - 0.6 * (this._mv || 0)) * (1 - lrT);
+      shT = (this._wAim || 0) * (1 - F) * (1 - 0.6 * (this._mv || 0)) * (1 - lrT) * (1 - this._sW);
       if (this.isPlayer && RP.Cam && RP.Cam.fp) shT = 0;   // first person looks down the library's arms-out aim: shouldered, the grip hand would fill the view
     }
     if (shT > 0.01) {
@@ -1339,10 +1347,16 @@
     var wr = held && !this.dead ? 1 : 0, wl = held && !melee && !this.dead ? (this.lhW || 0) : 0;
     this._gripR = this._snap ? wr : M.approach(this._gripR || 0, wr, 8, dt);
     this._gripL = this._snap ? wl : M.approach(this._gripL || 0, wl, 8, dt);
-    if (this.lodLevel || (this._gripR < 0.01 && this._gripL < 0.01) || !TEMPLATES[this.kind]) return;
+    // bare hands close into fists in the boxing guard and through a punch (they were thrown open-handed)
+    var wf = 0;
+    if (!held && !this.dead) for (var i = 0; i < this.moves.length; i++) { var mn = this.moves[i].name; if (mn === 'guard' || (PATHS[mn] && !PATHS[mn].keys[0].d)) wf = 1; }
+    this._fistW = this._snap ? wf : M.approach(this._fistW || 0, wf, 10, dt);
+    if (this.lodLevel || (this._gripR < 0.01 && this._gripL < 0.01 && this._fistW < 0.01) || !TEMPLATES[this.kind]) return;
     var rig = handRig(this.kind);
     if (this._gripR > 0.01) curl(this.bones, rig.r, melee ? GRIP_FIST : GRIP_GUN, this._gripR);
     if (this._gripL > 0.01) curl(this.bones, rig.l, GRIP_FORE, this._gripL);
+    if (this._fistW > 0.01) { curl(this.bones, rig.r, GRIP_FIST, this._fistW); curl(this.bones, rig.l, GRIP_FIST, this._fistW); }
+    if (melee && this._twoW > 0.01) curl(this.bones, rig.l, GRIP_FIST, this._twoW);   // both hands on a bat's handle
   };
   // Feet on the real ground: each foot is dropped or raised to the surface under it (stairs, kerbs, slopes), the hips
   // come down so the lower foot can reach, and each leg is re-solved with the knee kept pointing forward. Only for
@@ -1440,11 +1454,17 @@
       return;
     }
     b.hand_r.getWorldPosition(_wh);
-    if (w.userData.oneHand && (w.userData.id === 'knife' || w.userData.id === 'bat' || w.userData.id === 'crowbar' || w.userData.id === 'hammer' || w.userData.id === 'club' || w.userData.id === 'machete' || w.userData.id === 'frag' || w.userData.id === 'sticky' || w.userData.id === 'smoke')) {
+    var wid = w.userData.id, thrown = wid === 'frag' || wid === 'sticky' || wid === 'smoke';
+    if (w.userData.oneHand && (thrown || /^(knife|bat|crowbar|hammer|club|machete)$/.test(wid))) {
+      // Carried, a melee weapon used to follow the forearm tipped up by a fixed amount; with the arm hanging that
+      // left a bat sticking out level behind the back. It is held pointing ahead and down from the fist now (a knife
+      // flatter), and a strike's path (_pathStrike) points it where each key says.
       b.lowerarm_r.getWorldPosition(_we);
       _wf.subVectors(_wh, _we).normalize();
-      _wu.set(0, 1, 0);
-      _wf.addScaledVector(_wu, 0.9).normalize();
+      if (thrown) _wf.addScaledVector(_wu.set(0, 1, 0), 0.9);
+      else _wf.multiplyScalar(wid === 'knife' ? 0.75 : 0.6).addScaledVector(_wu.set(0, 0, 1).applyQuaternion(rq), wid === 'knife' ? 0.5 : 0.55).addScaledVector(_wu.set(0, 1, 0), 0.1);
+      _wf.normalize();
+      if (this._sW > 0.01 && this._sDir) _wf.lerp(this._sDir, this._sW).normalize();
     } else {
       this._wAim = M.approach(this._wAim || 0, this.weaponAim || 0, 6, dt);
       var yaw = this.root.rotation.y + this.aimY * 0.6;
@@ -1453,12 +1473,75 @@
       if (!w.userData.oneHand) _wf.x += Math.cos(yaw) * 0.12 * (1 - this._wAim), _wf.z -= Math.sin(yaw) * 0.12 * (1 - this._wAim);   // carried across the body
       _wf.normalize();
     }
-    _wr.crossVectors(_wf, new T.Vector3(0, 1, 0)).normalize(); _wu.crossVectors(_wr, _wf).normalize();
+    // (pointing almost straight up or down, the weapon's up is taken from the body's forward)
+    if (Math.abs(_wf.y) > 0.95) _wr.crossVectors(_wf, _wu.set(0, 0, 1).applyQuaternion(rq)).normalize();
+    else _wr.crossVectors(_wf, _wu.set(0, 1, 0)).normalize();
+    _wu.crossVectors(_wr, _wf).normalize();
     _wm.makeBasis(_wr.negate(), _wu, _wf);   // +X = weapon left, +Y up, +Z barrel
     _wq.setFromRotationMatrix(_wm);
     w.quaternion.copy(rq).invert().multiply(_wq);
     w.position.copy(this.root.worldToLocal(_wh.clone()));
     w.updateMatrixWorld(true);
+  };
+  // A strike along its path (PATHS above): the body turns into it, the hand is carried through the keys by IK, the
+  // weapon pointed along them; for a gun on the weapon_r bone the wrist turns the barrel. Sets _sW (how much a path
+  // is driving the arm now) and _sDir (the weapon's direction) for _placeWeapon, and _twoW for the left hand's grip.
+  var _sp = new T.Vector3(), _sd = new T.Vector3(), _se = new T.Vector3(), _sh = new T.Vector3(), _sx = { r: [0, 0, 0], d: [0, 0, 0], e: [0, 0, 0] };
+  function cr(p0, p1, p2, p3, u) { var u2 = u * u, u3 = u2 * u; return 0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (3 * p1 - p0 - 3 * p2 + p3) * u3); }
+  function lin(a, c, u) { return a + (c - a) * u; }
+  AP._pathStrike = function (ax) {
+    this._sW = 0; this._twoW = 0;
+    var b = this.bones; if (!b.upperarm_r || this.rag || this.dead) return;
+    for (var i = 0; i < this.moves.length; i++) {
+      var mv = this.moves[i], P = PATHS[mv.name]; if (!P || mv.done) continue;
+      var K = P.keys, dur = mv.def.dur, t = Math.min(mv.t, dur), n = K.length, j = 0;
+      while (j < n - 2 && t > K[j + 1].t) j++;
+      var k0 = K[Math.max(0, j - 1)], k1 = K[j], k2 = K[j + 1], k3 = K[Math.min(n - 1, j + 2)];
+      var u = M.clamp((t - k1.t) / Math.max(1e-4, k2.t - k1.t), 0, 1), us = M.smooth(u);
+      var w = mv.w * M.smooth(Math.min(1, t / 0.07)) * (1 - M.smooth(M.clamp((t - (dur - 0.16)) / 0.16, 0, 1)));
+      if (mv.fadeOut > 0) w *= Math.max(0, 1 - (mv.fadeT || 0) / mv.fadeOut);
+      if (w < 0.01) continue;
+      var flip = mv.side < 0, hand = (P.hand === 'l') !== flip ? 'l' : 'r', fx = flip ? -1 : 1, hs = this.height / 1.8;
+      for (var c = 0; c < 3; c++) {
+        _sx.r[c] = cr(k0.r[c], k1.r[c], k2.r[c], k3.r[c], u);
+        var d0 = k0.d || k1.d, d1 = k1.d, d2 = k2.d || k1.d, d3 = k3.d || d2;
+        _sx.d[c] = d1 ? cr((d0 || d1)[c], d1[c], (d2 || d1)[c], (d3 || d1)[c], u) : 0;
+        var eD = P.hand === 'l' ? ELB_L : ELB_R, e1 = k1.e || eD, e2 = k2.e || eD;
+        _sx.e[c] = lin(e1[c], e2[c], us);
+      }
+      var sy = cr(k0.sy || 0, k1.sy || 0, k2.sy || 0, k3.sy || 0, u) * fx, sp = cr(k0.sp || 0, k1.sp || 0, k2.sp || 0, k3.sp || 0, u);
+      var hit = lin(k1.hit ? 1 : 0, k2.hit ? 1 : 0, us);
+      // the body turns into the blow (shoulders over the hips) and bends into it
+      if (Math.abs(sy) > 1e-3) { rotWorld(b.spine_01, _q.setFromAxisAngle(ax.y, sy * 0.3 * w)); rotWorld(b.spine_02, _q.setFromAxisAngle(ax.y, sy * 0.35 * w)); rotWorld(b.spine_03, _q.setFromAxisAngle(ax.y, sy * 0.35 * w)); }
+      if (Math.abs(sp) > 1e-3) { rotWorld(b.spine_01, _q.setFromAxisAngle(ax.x, sp * 0.4 * w)); rotWorld(b.spine_02, _q.setFromAxisAngle(ax.x, sp * 0.6 * w)); }
+      // the hand's point, pulled onto a victim in reach around the contact
+      _sp.set(_sx.r[0] * fx * hs, _sx.r[1] * hs, _sx.r[2] * hs).applyMatrix4(this.root.matrixWorld);
+      if (this.strikeAt && hit > 0.01) {
+        _sh.copy(this.strikeAt); if (mv.name === 'stab') _sh.y -= 0.25 * hs;
+        var dd = _sh.distanceTo(_sp); if (dd < 0.55) _sp.lerp(_sh, hit * M.clamp(1.4 - dd * 1.6, 0, 1));
+      }
+      var ua = b['upperarm_' + hand];
+      ua.getWorldPosition(_se); _se.add(_sh.set(_sx.e[0] * fx, _sx.e[1], _sx.e[2]).applyQuaternion(this.root.quaternion));
+      ikPole(ua, b['lowerarm_' + hand], b['hand_' + hand], _sp, _se, w);
+      // the weapon's direction
+      if (k1.d) {
+        _sd.set(_sx.d[0] * fx, _sx.d[1], _sx.d[2]).normalize().applyQuaternion(this.root.quaternion);
+        (this._sDir || (this._sDir = new T.Vector3())).copy(_sd); this._sW = Math.max(this._sW, w);
+        var held = this.held;
+        if (held && b.weapon_r && held.parent === b.weapon_r) {
+          held.updateMatrixWorld(true); _wu.set(0, 0, 1).applyQuaternion(held.getWorldQuaternion(_wq));
+          _wq.setFromUnitVectors(_wu, _sd); if (w < 1) _wq.slerp(_qI, 1 - w);
+          rotWorld(b.hand_r, _wq); held.updateMatrixWorld(true);
+        }
+        // two hands on the handle: the left just below the right
+        if (P.two && b.upperarm_l) {
+          b.hand_r.getWorldPosition(_sh).addScaledVector(_sd, -0.1 * hs).addScaledVector(ax.y, -0.02);
+          b.upperarm_l.getWorldPosition(_se); _se.add(_sp.set(0.5, -0.6, -0.3).applyQuaternion(this.root.quaternion));
+          ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _sh, _se, w);
+          this._twoW = Math.max(this._twoW, w);
+        }
+      } else this._sW = Math.max(this._sW, w * 0.999);
+    }
   };
   function mirror(n) { return n.replace(/_r$/, '_X').replace(/_l$/, '_r').replace(/_X$/, '_l'); }
 
