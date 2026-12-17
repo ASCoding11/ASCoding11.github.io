@@ -527,7 +527,8 @@
   function googleUser(u, uid) { return u && u.uid === uid && u.isAnonymous === false ? u : null; }
 
   // Ranked ratings from elo.js ('elo:<folder>' in this browser) become the game's 'elo' stat, once a rated match has been played.
-  ['boostball', 'rumble-karts', 'backrooms-1v1', 'drop-zone', 'odd-one-out', 'puffer-party', 'turbo-trail', 'lunge-line', 'deepword', 'tumble-trials', 'slipstream', 'chromaflage', 'sky-duel', 'hush-pools'].forEach(function (g) {
+  var RATED = ['boostball', 'rumble-karts', 'backrooms-1v1', 'drop-zone', 'odd-one-out', 'puffer-party', 'turbo-trail', 'lunge-line', 'deepword', 'tumble-trials', 'slipstream', 'chromaflage', 'sky-duel', 'hush-pools'];
+  RATED.forEach(function (g) {
     var prev = READ[g];
     READ[g] = function () { var o = (prev && prev()) || {}, r = sj('elo:' + g); if (r && (r.g | 0) > 0) o.elo = Math.round(num(r.r)); return o; };
   });
@@ -536,6 +537,8 @@
   // Unranked play (see "Ranked or unranked" below) must not reach the boards through what the game saves either. While the
   // game is unranked, any value READ finds that is new (better than the board's) is noted in 'ranked:skip' instead of
   // kept; back in ranked play that exact value is still passed over, and only a value set after it (a new best) counts.
+  // The rating ('elo') is never passed over: elo.js only moves it in a rated match, and a match another player's choice
+  // made ranked moves it while this game's switch still says Unranked.
   function readGame(o) {
     var f = READ[GAME]; if (!f) return;
     var r = {}; try { r = f() || {}; } catch (e) {}
@@ -543,8 +546,8 @@
     Object.keys(r).forEach(function (k) {
       var v = clean(k, r[k]); if (!(v > 0)) return;
       var had = o.b[GAME] && o.b[GAME][k];
-      if (!ranked) { if (better(k, had, v) !== had && sk[k] !== v) { sk[k] = v; noted = true; } return; }
-      if (sk[k] === v) return;
+      if (!ranked && k !== 'elo') { if (better(k, had, v) !== had && sk[k] !== v) { sk[k] = v; noted = true; } return; }
+      if (sk[k] === v && k !== 'elo') return;
       var g = o.b[GAME]; if (!g) { if (Object.keys(o.b).length >= MAX_GAMES) return; g = o.b[GAME] = {}; }
       if (g[k] != null || Object.keys(g).length < MAX_STATS) g[k] = better(k, g[k], v);
     });
@@ -949,13 +952,15 @@
   // next to its Leaderboard button and remembered per game in this browser: localStorage 'ranked:v1' = { <folder>: 0 }
   // for the games set to unranked (a game not listed is ranked). Unranked play still counts play time (time played, not
   // how well), but nothing else: BackRoomStats.add/min/max do nothing, bests the game saves are passed over (readGame,
-  // 'ranked:skip'), elo.js leaves the rating alone, and Shell Crackers and Sky Duel check it for their own ratings.
+  // 'ranked:skip'), elo.js leaves the rating alone, and Shell Crackers checks it for its own rating.
   // window.BackRoomRanked = { game, on(), set(true | false), pref(), match(true | false) }; a 'backroom:ranked' event on
   // document carries { game, ranked }.
   // Ranked wins: an online game can tell this file that someone else in the match chose Ranked (BackRoomRanked.match(true),
   // and match(false) when that stops being so or the match is left). While it is set the match counts as ranked here
   // too, whatever this player's switch says: on() is true, the switch shows Ranked, and stats and the rating count.
   // It is never saved, and pref() still gives the player's own choice (what the game tells the other players).
+  // Boostball and Shell Crackers do that. In the other rated games (RATED) elo.js applies the same rule to the rating
+  // alone when the match is reported (see Ranked wins in elo.js), so there on() stays the player's own choice.
   var RANK_KEY = 'ranked:v1', SKIP_KEY = 'ranked:skip', rankMatch = false;
   function rankedPref() {
     if (!GAME) return true;
@@ -996,7 +1001,8 @@
         'Unranked: just for practice, nothing counts on the Leaderboards except play time': 'Sin ranking: solo para practicar, nada cuenta en las Tablas de posiciones salvo el tiempo de juego',
         'Ranked: counts on the Leaderboards': 'Con ranking: cuenta en las Tablas de posiciones',
         'Unranked: practice, scores and rating are not saved to the Leaderboards': 'Sin ranking: práctica, ni puntajes ni ranking se guardan en las Tablas de posiciones',
-        'This match stays ranked: another player chose Ranked': 'Esta partida sigue con ranking: otro jugador eligió Con ranking'
+        'This match stays ranked: another player chose Ranked': 'Esta partida sigue con ranking: otro jugador eligió Con ranking',
+        'Unranked: practice, nothing is saved to the Leaderboards. A match with a Ranked player still counts': 'Sin ranking: práctica, nada se guarda en las Tablas de posiciones. Una partida con un jugador Con ranking sí cuenta'
       });
     } catch (e) {}
   }
@@ -1013,7 +1019,9 @@
         (document.body || document.documentElement).appendChild(toastEl);
       }
       toastEl.style.borderColor = on ? 'rgba(255,214,107,.7)' : 'rgba(255,255,255,.16)';
-      toastEl.textContent = rankedT(on ? (rankedPref() ? 'Ranked: counts on the Leaderboards' : 'This match stays ranked: another player chose Ranked') : 'Unranked: practice, scores and rating are not saved to the Leaderboards');
+      toastEl.textContent = rankedT(on ? (rankedPref() ? 'Ranked: counts on the Leaderboards' : 'This match stays ranked: another player chose Ranked') :
+        RATED.indexOf(GAME) >= 0 || GAME === 'shell-crackers' ? 'Unranked: practice, nothing is saved to the Leaderboards. A match with a Ranked player still counts' :
+        'Unranked: practice, scores and rating are not saved to the Leaderboards');
       requestAnimationFrame(function () { toastEl.style.opacity = '1'; toastEl.style.transform = 'translate(-50%,0)'; });
       clearTimeout(toastT);
       toastT = setTimeout(function () { toastEl.style.opacity = '0'; toastEl.style.transform = 'translate(-50%,-12px)'; }, 3800);

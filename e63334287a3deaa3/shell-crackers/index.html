@@ -3312,7 +3312,23 @@ function ratingChange(list,leftEarly){
   return{delta:Math.round(K*w*sum/opp.length),humans,w,place:myPos+1,of:list.length};
 }
 // The Ranked | Unranked switch beside the Leaderboard button (../stats.js): Unranked never touches the rating.
+// Ranked wins: every egg sends its own choice (rk: 1 in the player node when Ranked; a page from before this sends none
+// and counts as unranked). Once a real egg that chose Ranked has been in your online match, the match is ranked for you
+// too, whatever your own switch says, and stays so until the next match or until you leave (so it can't be undone by
+// that egg leaving at the end). rankSync tells ../stats.js (BackRoomRanked.match), which makes on() true for as long:
+// the rating moves, kills and wins count, and the switch shows Ranked. With everyone Unranked nothing counts, as before.
 const choseUnranked=()=>{try{return !!(window.BackRoomRanked&&!BackRoomRanked.on())}catch(e){return false}};
+function rankPref(){
+  try{if(window.BackRoomRanked&&BackRoomRanked.pref)return !!BackRoomRanked.pref()}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem('ranked:v1')||'null');return !(o&&o['shell-crackers']===0)}catch(e){return true}
+}
+let rankHeld=false;
+function rankSync(){
+  const live=online&&mode==='online'&&(state==='playing'||state==='end');   // (still held on the end screen, where the rating is worked out)
+  if(!live)rankHeld=false;
+  else if(!rankHeld&&ents.some(e=>e.remote&&e.active&&e.net&&e.net.rk)){rankHeld=true;if(!rankPref())infoFeed(TX('Ranked match: another player chose Ranked'))}
+  try{if(window.BackRoomRanked&&BackRoomRanked.match)BackRoomRanked.match(rankHeld)}catch(e){}
+}
 function applyRating(list,leftEarly){
   if(ratedThis||mode==='training'||mapCtf||RULES!==GMODES[0]||choseUnranked())return null;   // the training range, capture the flag and the other modes never touch the rating
   const online_=mode==='online',played=clock-matchJoinClock;
@@ -3328,7 +3344,7 @@ function applyRating(list,leftEarly){
   lastRated=Object.assign(ch,{before,after:Math.round(rank.r),leftEarly:!!leftEarly});
   return lastRated;
 }
-function startRatedMatch(){matchJoinClock=clock;ratedThis=false}
+function startRatedMatch(){matchJoinClock=clock;ratedThis=false;rankHeld=false;rankSync()}
 function liveRankInfo(){
   if(mode==='training'||choseUnranked())return TX('Unranked');
   if(mapCtf)return TX('Capture the flag is unranked');
@@ -3719,6 +3735,7 @@ const Net={
     const s={n:myName,c:myColor,x:r2(p.pos.x),y:r2(p.pos.y),z:r2(p.pos.z),h:r3(p.yaw),p:r3(p.pitch),hp:Math.max(0,Math.round(p.hp)),d:p.alive?0:1,
       w:WKEYS.indexOf(p.wkey),sc:p.shotCount,k:p.kills,dt:p.deaths,r:Math.round(rank.r),sp:p.spawnShield>0?1:0,m:this.wm(),mp:mapIdx,ar:mapSm,mc:MAPS.length,jt:Math.round(this.joinT),ts:Math.round(this.now())};
     if(this.ctfRoom)s.tm=p.team;   // capture the flag: this egg's team
+    if(rankPref())s.rk=1;          // your own Ranked | Unranked choice (see "Ranked wins" by choseUnranked)
     if(KIT){const ck=KIT.wire();if(ck)s.ck=ck}   // what this egg wears from the Locker (kit.js); nothing at all for everyone else
     if(RULES.ladder)s.gg=p.gg;   // Gun Game: this egg's rung of the ladder
     return s;
@@ -3861,7 +3878,7 @@ const Net={
     clearInterval(this.pubTimer);clearInterval(this.pruneTimer);
     if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.round.off();r.me.onDisconnect().cancel();r.me.remove();this.dropRound(r)}catch(e){}}
     this.refs=null;this.room=null;this.ctfRoom=false;this.gm=0;this.matchId=null;this.cur=null;this.joining=false;clearTimeout(this.waitT);online=false;player.id='me';
-    clearRemotes();
+    clearRemotes();rankSync();
   }
 };
 // A small arena for SMALL_MAX eggs or fewer, only if every egg in the room runs a version that can build one.
@@ -3904,6 +3921,7 @@ function onRemoteState(uid,v){
   // capture the flag: its team, and its shell in the team's colour
   if(Net.ctfRoom){const tm=v.tm===1?1:0;if(e.team!==tm||e.color!==TEAM[tm].c){e.team=tm;e.color=TEAM[tm].c;if(e.model)e.model.stage=-1}}
   e.active=inMyMatch(v);   // an egg still on another round or map is hidden, can't be hit and makes no sound
+  if(v.rk&&!rankHeld)rankSync();
   e.tpos.set(clamp(+v.x,0,SPAN),clamp(+v.y||0,-1,20),clamp(+v.z,0,SPAN));e.tyaw=+v.h||0;e.tpitch=+v.p||0;e.hp=clamp(+v.hp||0,0,100);
   // keep a short history to draw them from (netsmooth.js); a jump of more than 6 m is a respawn, so start afresh there
   if(!e.lag)e.lag=NetSmooth.lag();

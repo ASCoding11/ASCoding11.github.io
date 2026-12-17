@@ -2665,7 +2665,7 @@ function endMatch(){
   // ranked rating (../elo.js): online matches only; opp is everyone on the other team
   if(mode==='online')ffClear();   // finished normally: no forfeit owed (see "leaving a match early")
   const spared=mode==='online'&&win!==mine&&joinedDown();   // you came in with your team already losing: this loss isn't rated
-  if(mode==='online'&&me&&window.BackRoomElo&&!spared){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,ranked:othersRanked()||undefined,opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
+  if(mode==='online'&&me&&window.BackRoomElo&&!spared){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,ranked:othersRanked(),opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
   $('endTitle').textContent=mode==='online'||mode==='practice'?(win===mine?'Victory!':'Defeat'):T('{t} wins',{t:TN(win)});
   $('endTitle').style.color=TEAM[win].lite;
   $('endSub').textContent=TN(0)+' '+R.sb+' – '+R.so+' '+TN(1)+(R.rem<=0&&R.g>0&&!R.bz?' · '+T('won in overtime'):'');
@@ -3705,7 +3705,7 @@ function onRemoteLeft(uid){
 // pages are unchanged: they still rate their win against everyone on your team.
 // Ranked wins: every player sends their own Ranked | Unranked choice (rk: 1 in the player node when Ranked). An online
 // match with anyone else in it who chose Ranked is ranked for everyone in it, whatever their own switch says
-// (othersRanked): the result is rated (ranked: true to BackRoomElo.report, kept in the forfeit record as rk, and for
+// (othersRanked): the result is rated (ranked: true to BackRoomElo.report, false when nobody else chose it, kept in the forfeit record as rk, and for
 // an opponent who left, what they had chosen) and goals and wins count (rankSync tells ../stats.js, which also shows
 // the switch as Ranked for as long). With everyone Unranked nothing counts, as before. Bots have no say.
 function rankPref(){
@@ -3744,7 +3744,7 @@ function ffSettle(){
   Net.init().then(()=>{
     ffClear();
     if(f.uid&&f.uid!==Net.uid)return;   // someone else is signed in on this computer now
-    BackRoomElo.report({id:f.id,won:false,ranked:f.rk?true:undefined,opp:f.opp});
+    BackRoomElo.report({id:f.id,won:false,ranked:!!f.rk,opp:f.opp});
   }).catch(()=>{});
 }
 window.addEventListener('pagehide',()=>ffKeep(true));
@@ -3766,7 +3766,7 @@ function ffFlush(){
     if(g.rk)rk.add(g.key);
   }
   if(!window.BackRoomElo)return;
-  for(const [key,us] of by)BackRoomElo.report({id:key+':left:'+us.map(u=>u.slice(0,6)).join('.'),won:true,ranked:rk.has(key)||othersRanked()||undefined,opp:us.map(u=>({u,s:1}))});
+  for(const [key,us] of by)BackRoomElo.report({id:key+':left:'+us.map(u=>u.slice(0,6)).join('.'),won:true,ranked:rk.has(key)||othersRanked(),opp:us.map(u=>({u,s:1}))});
 }
 function handleEvent(ev){
   if(!R||ev.m!==R.id)return;
