@@ -11,7 +11,8 @@
  *                  skin / accessory / game item id and rarity (and which are `give` items, never sold), every pack and
  *                  what it holds
  *   shop/catalog/  every game's back-end items (one file per game, read in name order after cosmetics.js): priced and
- *                  listed, but not on sale yet (`soon`), so the server refuses to sell, gift or count them
+ *                  listed, but not on sale yet (`soon`), so the server refuses to sell, gift or count them; and its
+ *                  products (CATALOG.PRODUCTS: Golf Tour's XP packs), checked against the game's own list (XP_PACKS)
  *   wallet.js      MANGOS_PER_EMERALD, EMERALD_PACKS (count and dollar price of each pack; its Stripe lookup key is the
  *                  pack id with _ for -, e.g. emeralds_7), and PAYMENTS.enabled (the one switch: while it is false the
  *                  server only serves captains)
@@ -62,6 +63,20 @@ const CATALOG_DIR = path.join(BR, 'shop', 'catalog');
 function catalogFiles() {
   if (!fs.existsSync(CATALOG_DIR)) return [];
   return fs.readdirSync(CATALOG_DIR).filter(f => /^[a-z0-9][a-z0-9-]*\.js$/.test(f)).sort().map(f => 'shop/catalog/' + f);
+}
+
+// A game's own list of the products it sells, read from its page, where the game keeps it (each is one line, a literal).
+// Its ids must be the products in its catalogue file, and the game's switch must match their `live`, so the server never
+// sells a product the game doesn't deliver.
+const GAME_PRODUCTS = {
+  fairwild: { file: 'fairwild/index.html', re: /^const XP_PACKS = (\{.*\});$/m, name: 'XP_PACKS', label: p => p.xp.toLocaleString('en-US') + ' XP' }
+};
+function gameProducts(g) {
+  const d = GAME_PRODUCTS[g], src = fs.readFileSync(path.join(BR, d.file), 'utf8'), m = d.re.exec(src);
+  if (!m) throw new Error(d.file + ': could not find ' + d.name + ' (keep it on one line: const ' + d.name + ' = { enabled, packs: [...] };)');
+  const v = vm.runInNewContext('(' + m[1] + ')');
+  if (!v || typeof v.enabled !== 'boolean' || !Array.isArray(v.packs)) throw new Error(d.file + ': ' + d.name + ' needs enabled and packs');
+  return v;
 }
 
 function build() {
@@ -151,6 +166,29 @@ function build() {
     Object.keys(tycoon.PASSES).forEach(g => { if (tycoon.PASSES[g][p.id]) throw new Error('tycoon-shop.js: ' + p.id + ' is both a pass and a product'); });
     tycoon.PRODUCTS[p.id] = { name: p.name, price: price(p, p.id) };
   });
+  // Products from the catalogue files (things a game sells as often as wanted, like Golf Tour's XP packs), priced like
+  // items: PRODUCTS[game][id] = { name, price (whole mangos), soon: 1 until the product is live }.
+  const products = {};
+  Object.keys(C.BACKEND).sort().forEach(g => {
+    const list = C.BACKEND[g].products || [];
+    if (!list.length) return;
+    if (!GAME_PRODUCTS[g]) throw new Error('shop/catalog/' + g + '.js has products, but server-data.js doesn\'t know where ' + g + ' lists them (GAME_PRODUCTS)');
+    products[g] = {};
+    list.forEach(p => {
+      const usd = C.productUsd(p), mg = C.productPrice(p);
+      if (C.LADDER.indexOf(usd) < 0) throw new Error(g + ':' + p.id + ': $' + usd + ' is not a LADDER price');
+      if (!(Number.isInteger(mg) && mg > C.DUP_REFUND && mg <= 17 * 2000)) throw new Error(g + ':' + p.id + ': price ' + mg + ' mangos is outside ' + (C.DUP_REFUND + 1) + ' to 34000');
+      products[g][p.id] = p.live ? { name: p.name, price: mg } : { name: p.name, price: mg, soon: 1 };
+    });
+    const own = gameProducts(g), d = GAME_PRODUCTS[g], ids = own.packs.map(x => x && x.id);
+    own.packs.forEach(x => {
+      const pr = x && products[g][x.id];
+      if (!pr) throw new Error(d.file + ': ' + d.name + ' has ' + (x && x.id) + ', which shop/catalog/' + g + '.js doesn\'t price');
+      if (pr.name !== d.label(x)) throw new Error('shop/catalog/' + g + '.js: ' + x.id + ' is called ' + pr.name + ', but the game gives ' + d.label(x));
+      if (own.enabled === !!pr.soon) throw new Error(g + ':' + x.id + ': ' + d.name + '.enabled is ' + own.enabled + ' but the product is ' + (pr.soon ? 'not live' : 'live') + ' (they go on together)');
+    });
+    Object.keys(products[g]).forEach(id => { if (ids.indexOf(id) < 0) throw new Error('shop/catalog/' + g + '.js prices ' + id + ', which ' + d.file + ' (' + d.name + ') doesn\'t sell'); });
+  });
   const cat = {
     PUBLIC: !!(W.PAYMENTS && W.PAYMENTS.enabled),
     MANGOS_PER_EMERALD: W.MANGOS_PER_EMERALD,
@@ -163,7 +201,8 @@ function build() {
     ITEMS: items,
     PACKS: packs,
     EMERALDS: emeralds,
-    TYCOON: tycoon
+    TYCOON: tycoon,
+    PRODUCTS: products
   };
   C.RARITY.forEach(r => { if (!C.SKINS.some(s => s.rarity === r.id)) throw new Error('no skin is ' + r.id + ': a chest roll could not be paid out'); });
   // No purchase may pay back as much as it costs, or a loop of buys and gifts would make mangos from nothing: a
@@ -207,6 +246,8 @@ function priceList(C, only) {
       console.log('  ' + (sl + '          ').slice(0, 11) + ('    ' + (its.length - soon)).slice(-4) + ' on sale ' + ('    ' + soon).slice(-4) + ' soon   ' +
         usd.map(u => '$' + u.toFixed(2)).join(' / ') + '   (' + mg.join(' / ') + ' mangos)   row ' + JSON.stringify(b.slots[sl]));
     });
+    C.catalogProducts(g).forEach(p => console.log('  product ' + (p.id + '        ').slice(0, 8) + (p.name + '            ').slice(0, 12) +
+      (p.live ? ' on sale ' : '    soon ') + '$' + C.productUsd(p).toFixed(2) + '   (' + C.productPrice(p) + ' mangos)   ' + p.amount + ' ' + p.bench));
   });
 }
 

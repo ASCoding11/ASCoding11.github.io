@@ -205,6 +205,20 @@ Every pass and product is priced in Robux, like a Roblox tycoon, and turned into
 
 "Buy now" (instant buy) in the tycoons uses the smallest Cash product that covers what the player is short of, so it costs one of the Cash prices above.
 
+## Golf Tour XP packs (`products` in `shop/catalog/fairwild.js`)
+
+Golf Tour's upgrade shop has three Get more XP packs (`XP_PACKS` in `fairwild/index.html`). They are priced and on the server's list (`PRODUCTS.fairwild` in `functions/_catalog.js`), but **not on sale**: the game still says Coming soon and nothing sells them. They go on sale together: `XP_PACKS.enabled` in the game and `live: true` on each product (`server-data.js` fails if only one is on), and the game must then hand the XP over (see Golf Tour in `README.md`).
+
+Golf Clash, the game Golf Tour's prices follow, sells coins (what its club upgrades cost) for gems: from 2,000 coins for 60 gems to 2,000,000 coins for 20,000 gems, so a big bundle gives about three times as many coins per gem. Its first tour costs 1,000 coins to enter, with 2,000 to the winner. Golf Tour's nearest thing to one Golf Clash match is a Quick 3 on Pro, which pays about 50 XP. So 1,000 XP is about 20 early wins, or 40,000 Golf Clash coins. Each pack's price is in gems, at the rate of a Golf Clash bundle that size (between the two published rates):
+
+| Pack | Golf Clash coins | Gems | Our price | In the shop |
+|---|---|---|---|---|
+| 1,000 XP (about 3 Pro 18-hole rounds) | about 40,000 | 750 | **$8.99** | 64 emeralds |
+| 3,000 XP (about 10 rounds) | about 120,000 | 1,900 | **$24.99** | 177 emeralds |
+| 8,000 XP (about 27 rounds, 40% of every upgrade) | about 320,000 | 4,300 (about $53) | **$49.99**, our top price | 353 emeralds |
+
+Golf Clash's in-between bundle sizes aren't published, so the gem counts are estimates. Sources: pocketgamer.biz (Golf Clash's coin bundles and gem packs) and Golf Clash's help pages at playdemic.helpshift.com (tour entry fees).
+
 ## Emerald packs (real money, `EMERALD_PACKS` in `wallet.js`)
 
 These are already in dollars and unchanged:
@@ -220,6 +234,6 @@ These are already in dollars and unchanged:
 
 ## Changing a price
 
-1. Change the row: a game's slot in `PRICEBOOK` (or `BENCH` for a currency, `PRICE_SCALE` for everything) in `cosmetics.js`; a game that only has back-end items keeps its rows in its own `shop/catalog/<game>.js` (`prices`); a tycoon item's `rbx` (or `SCALE`) in `tycoon-shop.js`; `CHEST_USD` for the chest.
+1. Change the row: a game's slot in `PRICEBOOK` (or `BENCH` for a currency, `PRICE_SCALE` for everything) in `cosmetics.js`; a game that only has back-end items keeps its rows in its own `shop/catalog/<game>.js` (`prices`), and its products there too (`products`: Golf Tour's XP packs); a tycoon item's `rbx` (or `SCALE`) in `tycoon-shop.js`; `CHEST_USD` for the chest.
 2. Run `node e63334287a3deaa3/shop/tools/server-data.js`. It refuses an item priced at or under the 48-mango duplicate refund, a pack that isn't the sum of its items, and anything else that would let mangos be made.
 3. Commit `functions/_catalog.js` too. The server only charges what that file lists.

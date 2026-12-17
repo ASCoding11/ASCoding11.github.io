@@ -5051,8 +5051,10 @@ const UPG_ALL = UPG.concat(SETS), UPG_STEP = 1.4, UPG_TAX = 0.03;
 const XP_HOLE = 5, XP_SCORE = { '-1': 15, '0': 5 }, XP_EAGLE = 40, XP_ACE = 100;
 const XP_ROUND = { q3: 10, f9: 30, b9: 30, '18': 75 }, XP_DIFF = { amateur: 1, pro: 1.3, tour: 1.7 }, XP_MATCH = 1.25, XP_BEAT = 20, XP_WIN = 50;
 // XP for money: NOT switched on. When it is, a pack is paid for through the site's server wallet (functions/), never in
-// this file, and the server adds the XP. Until then the packs only say they are coming. Prices are the owners' call.
-const XP_PACKS = { enabled: false, packs: [{ xp: 1000 }, { xp: 3000 }, { xp: 8000 }] };
+// this file, and the server adds the XP. Until then the packs only say they are coming. Their prices (like Golf Clash's
+// coin bundles: $8.99, $24.99 and $49.99) are in shop/catalog/fairwild.js (`products`, same ids), and the server's copy
+// in functions/_catalog.js (PRODUCTS.fairwild); server-data.js checks this line against them, so keep it on one line.
+const XP_PACKS = { enabled: false, packs: [{ id: 'xp1000', xp: 1000 }, { id: 'xp3000', xp: 3000 }, { id: 'xp8000', xp: 8000 }] };
 const CAR = (() => {
   const c = store.get('career', null), lv = {};
   UPG_ALL.forEach((u) => { lv[u.id] = c && c.lv && Number.isInteger(c.lv[u.id]) ? clamp(c.lv[u.id], 0, u.max) : 0; });

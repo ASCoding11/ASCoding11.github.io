@@ -47,6 +47,11 @@ like, in which currency), then is one call:
     its highest (**101**, or 201 for Battle Royale's outfits), so the numbers games draw by never move.
 - Ids are `<prefix>-<slot>-<name in lower case with dashes>`, the same as the items on sale, so two items in one slot
   can't share a name. Names are our own: no brands, real people, or other games' item and character names.
+- `products` (optional): things the game sells as often as wanted, never owned and never in a chest, like Golf Tour's
+  XP packs: `[{ id, name, price, live }]`, `price` in the file's currency like a row amount (snapped to the `LADDER`
+  the same way). They go into `functions/_catalog.js` as `PRODUCTS.<game>.<id>`, marked not on sale until `live: true`.
+  The game keeps its own list of them (Golf Tour: `XP_PACKS` in `fairwild/index.html`), and `server-data.js` checks the
+  two agree: the same ids, the name the game gives each one, and `live` only together with the game's switch.
 
 ## Putting a game's items on sale (later)
 
