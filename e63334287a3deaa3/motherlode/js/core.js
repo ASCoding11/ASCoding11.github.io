@@ -6,7 +6,7 @@
  *   core.on(fn)                                       fn(event) for the screen's juice: {k:'dump'|'load'|'unload'|'sale'|...}
  *
  * THE CHAIN (per mine; every open mine runs at once and shares one cash pile). Amounts are dollars of ore.
- *   Shaft i: miners walk to the rock, dig, walk back and drop rate*1.7 s of ore in the crate (a 1.7 s trip at normal speed).
+ *   Shaft i: miners walk to the rock, dig, walk back and drop rate*2.4 s of ore in the crate (a 2.4 s trip at normal speed).
  *            Without a manager (or the Auto-Run pass) a trip only starts when the shaft is tapped (one more can be queued).
  *            Every tap also chips a nugget (D.SHAFT.nugget seconds of output, at least $1) that is sold on the spot.
  *   Lift:    goes down stopping at each crate with ore until the cage is full, comes up and tips the load on the pile;

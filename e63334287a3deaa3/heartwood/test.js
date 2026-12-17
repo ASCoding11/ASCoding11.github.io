@@ -82,7 +82,7 @@ test('walking: only open areas; the seam to a newly opened area is walkable', ()
   const c = fresh();
   assert.ok(c.walkable(0, 5) && c.walkable(11.4, 0));
   assert.ok(!c.walkable(12.2, 0), 'the forest is fenced off');
-  assert.ok(!c.walkable(0, -11), 'the redwoods are fenced off');
+  assert.ok(!c.walkable(0, -12.2) && c.walkable(0, -11), 'the redwoods are fenced off, the meadow reaches z -12');
   open(c, ['jack1', 'trees1', 'forest']);
   assert.ok(c.walkable(11.9, 0) && c.walkable(12.1, 0) && c.walkable(20, 0), 'into the forest');
   put(c, 11, 0); run(c, 1, { mx: 1, mz: 0 });
@@ -703,7 +703,10 @@ test('the far lands: Frost Ridge, Ember Canyon and starwood open in order, each 
   assert.ok(D.TREES.slice(firstNew).every(t => ['frost', 'ember', 'star'].indexOf(t.sp) >= 0), 'appended, never mixed in');
   D.TREES.forEach((t, i) => { const a = D.AREAS.find(x => t.x > x.rect[0] && t.x < x.rect[1] && t.z > x.rect[2] && t.z < x.rect[3]); assert.ok(a, 'tree ' + i + ' stands in an area'); });
   // areas never overlap
-  ['frost', 'ember'].forEach(id => D.AREAS.forEach(o => { if (o.id === id) return; const a = D.AREAS.find(x => x.id === id).rect, b = o.rect; assert.ok(a[1] <= b[0] || b[1] <= a[0] || a[3] <= b[2] || b[3] <= a[2], id + ' overlaps ' + o.id); }));
+  D.AREAS.forEach(p => D.AREAS.forEach(o => { if (o === p) return; const a = p.rect, b = o.rect; assert.ok(a[1] <= b[0] || b[1] <= a[0] || a[3] <= b[2] || b[3] <= a[2], p.id + ' overlaps ' + o.id); }));
+  // and together they fill one rectangle, with no gaps for a stray fence corner
+  const box = [Math.min(...D.AREAS.map(a => a.rect[0])), Math.max(...D.AREAS.map(a => a.rect[1])), Math.min(...D.AREAS.map(a => a.rect[2])), Math.max(...D.AREAS.map(a => a.rect[3]))];
+  assert.equal(D.AREAS.reduce((n, a) => n + (a.rect[1] - a.rect[0]) * (a.rect[3] - a.rect[2]), 0), (box[1] - box[0]) * (box[3] - box[2]), 'areas tile the map');
 });
 
 test('best wood first: a full pile lets a dearer log push out the cheapest, and the saw cuts the dearest first', () => {

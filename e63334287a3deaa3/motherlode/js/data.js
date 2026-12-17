@@ -22,7 +22,7 @@
   // A shaft: miners walk to the rock (walk), dig (dig), walk back (walk) and drop what they dug in the crate.
   // Output of shaft i at level L ($/s): mine.mult * P0 * PG^i * L * 2^milestones. Upgrade: C0 * PG^i * G^(L-1).
   D.SHAFT = {
-    walk: 0.45, dig: 0.8,                         // seconds at normal speed; a trip is walk + dig + walk = 1.7 s
+    walk: 0.6, dig: 1.2,                          // seconds at normal speed; a trip is walk + dig + walk = 2.4 s
     P0: 1, PG: 8,                                  // output of a level-1 first shaft and the step to the next shaft
     C0: 4, G: 1.15,                                // first upgrade price and growth per level
     crateSec: 45,                                  // the crate holds this many seconds of output (x2 with Deep Bins)
