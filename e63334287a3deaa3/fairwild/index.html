@@ -1053,53 +1053,51 @@ function resize() {
 }
 window.addEventListener('resize', resize); resize();
 
-// ---------- the finishing pass (High graphics on computers) ----------
-// The way WWII: Frontline finishes its picture, retuned for daylight. The scene is first drawn into a picture that
-// can hold light far brighter than white; a soft glow is gathered from its brightest parts (sunlit sand, cloud edges,
-// the sun on the water) through a chain of ever smaller copies; and one last pass adds the glow back, sharpens a
-// little, tone maps (the same curve as before), and grades the colour: cooler shadows, warmer highlights.
-// Phones and Low graphics skip all of it and draw straight to the screen as before.
+// ---------- finishing pass ----------
+// On computers at High graphics the finished picture gets a last pass, the way WWII: Frontline does it: the brightest
+// parts (sand, cloud, white kit, glints on water) are picked out, blurred down a chain of half-size steps and added
+// back as a soft glow; then a touch of sharpening, a small colour grade (cooler shadows, warmer highlights) and fine
+// grain, which also hides banding in the sky. The scene itself is drawn exactly as before and copied off the screen, so
+// its colours, haze and the golfer's stencil shadow are untouched. Phones and Low graphics skip all of it.
 const POST = (() => {
-  if (!(renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'))) return null;
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), sc = new THREE.Scene(); quad.frustumCulled = false; sc.add(quad);
+  const half = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float');
   const VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', HEAD = 'uniform sampler2D tA;uniform vec2 uPx;varying vec2 vUv;';
   const mk = (fs, extra, add) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms: Object.assign({ tA: { value: null }, uPx: { value: new THREE.Vector2() } }, extra), depthTest: false, depthWrite: false, toneMapped: false, blending: add ? THREE.AdditiveBlending : THREE.NoBlending });
-  // the bright parts only, averaged so that one very bright pixel cannot flicker
-  const mPre = mk(HEAD + 'uniform float uThr;vec3 s(vec2 o){return min(texture2D(tA,vUv+o*uPx).rgb,vec3(40.));}float kw(vec3 c){return 1./(1.+max(c.r,max(c.g,c.b)));}' +
-    'void main(){vec3 a=s(vec2(-1.)),b=s(vec2(1.,-1.)),c=s(vec2(-1.,1.)),d=s(vec2(1.));float wa=kw(a),wb=kw(b),wc=kw(c),wd=kw(d);vec3 col=(a*wa+b*wb+c*wc+d*wd)/(wa+wb+wc+wd);' +
-    'float l=max(col.r,max(col.g,col.b));gl_FragColor=vec4(col*smoothstep(uThr,uThr*2.4,l),1.);}', { uThr: { value: 0.8 } });
+  // the bright parts only (the picture is in screen colour, so it is turned back into light first)
+  const mPre = mk(HEAD + 'uniform float uThr;vec3 s(vec2 o){vec3 c=texture2D(tA,vUv+o*uPx).rgb;return c*c;}' +
+    'void main(){vec3 col=(s(vec2(-1.))+s(vec2(1.,-1.))+s(vec2(-1.,1.))+s(vec2(1.)))*.25;float l=max(col.r,max(col.g,col.b)),w=smoothstep(uThr,1.,l);gl_FragColor=vec4(col*w*(1.+w),1.);}', { uThr: { value: 0.62 } });
   const mDown = mk(HEAD + 'void main(){vec3 c=texture2D(tA,vUv).rgb*4.+texture2D(tA,vUv+uPx).rgb+texture2D(tA,vUv-uPx).rgb+texture2D(tA,vUv+vec2(uPx.x,-uPx.y)).rgb+texture2D(tA,vUv+vec2(-uPx.x,uPx.y)).rgb;gl_FragColor=vec4(c/8.,1.);}');
   const mUp = mk(HEAD + 'void main(){vec3 c=texture2D(tA,vUv+vec2(uPx.x,0.)).rgb+texture2D(tA,vUv-vec2(uPx.x,0.)).rgb+texture2D(tA,vUv+vec2(0.,uPx.y)).rgb+texture2D(tA,vUv-vec2(0.,uPx.y)).rgb;gl_FragColor=vec4((c*.125+texture2D(tA,vUv).rgb*.5)*.85,1.);}', null, true);
-  const mFinal = mk('#include <common>\n' + THREE.ShaderChunk.tonemapping_pars_fragment.replace(/toneMappingExposure/g, 'uExp') + HEAD + [
+  const mFinal = mk(HEAD + [
     'uniform sampler2D tB;uniform float uBloom,uSharp,uTime;const vec3 LU=vec3(.2126,.7152,.0722);',
     'float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
     'void main(){vec3 c=texture2D(tA,vUv).rgb;',
     'vec3 nb=texture2D(tA,vUv+vec2(uPx.x,0.)).rgb+texture2D(tA,vUv-vec2(uPx.x,0.)).rgb+texture2D(tA,vUv+vec2(0.,uPx.y)).rgb+texture2D(tA,vUv-vec2(0.,uPx.y)).rgb;',
-    'c=max(c+clamp(c-nb*.25,-.25,.25)*uSharp,0.);', // a touch of sharpening, held back at hard edges
-    'c+=texture2D(tB,vUv).rgb*uBloom;',
-    'float l=dot(c,LU);c=max(mix(vec3(l),c,1.06),0.);',
-    'vec3 t=ACESFilmicToneMapping(c);float tl=dot(t,LU);',
-    't=mix(vec3(tl),t,1.-.16*smoothstep(.68,1.,tl));', // the brightest things lose a little colour, as on film
-    't+=vec3(-.007,.002,.013)*(1.-smoothstep(0.,.3,tl));t*=mix(vec3(1.),vec3(1.03,1.,.955),smoothstep(.45,1.,tl));', // cool shadows, warm highlights
-    't=mix(t*12.92,1.055*pow(max(t,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),t));',
-    't+=(hs(vUv*vec2(1920.,1080.)+fract(uTime)*91.7)-.5)*.011;', // fine grain, which also hides banding in the sky
-    'gl_FragColor=vec4(t,1.);}'].join('\n'), { tB: { value: null }, uBloom: { value: 0.2 }, uSharp: { value: 0.45 }, uExp: { value: 1 }, uTime: { value: 0 } });
-  let rt = null, lv = [], W = 0, H = 0; const sz = new THREE.Vector2();
+    'c=clamp(c+clamp(c-nb*.25,-.12,.12)*uSharp,0.,1.);', // a touch of sharpening, held back at hard edges
+    'vec3 t=c*c;vec3 b=min(texture2D(tB,vUv).rgb*uBloom,vec3(1.));t=1.-(1.-t)*(1.-b);', // the glow, laid over so it can never clip
+    'float tl=dot(t,LU);t=max(mix(vec3(tl),t,1.05),0.);',
+    't+=vec3(-.006,.002,.011)*(1.-smoothstep(0.,.25,tl));t*=mix(vec3(1.),vec3(1.025,1.,.96),smoothstep(.4,1.,tl));', // cool shadows, warm highlights
+    't=sqrt(max(t,0.));',
+    't+=(hs(vUv*vec2(1920.,1080.)+fract(uTime)*91.7)-.5)*.012;',
+    'gl_FragColor=vec4(t,1.);}'].join('\n'), { tB: { value: null }, uBloom: { value: 0.16 }, uSharp: { value: 0.5 }, uTime: { value: 0 } });
+  let fb = null, lv = [], W = 0, H = 0; const sz = new THREE.Vector2();
   const pass = (m, src, dst, pw, ph) => { quad.material = m; m.uniforms.tA.value = src; m.uniforms.uPx.value.set(1 / pw, 1 / ph); renderer.setRenderTarget(dst); renderer.render(sc, cam); };
   function targets(w, h) {
-    if (rt) { rt.dispose(); lv.forEach((t) => t.dispose()); }
+    if (fb) { fb.dispose(); lv.forEach((t) => t.dispose()); }
     W = w; H = h;
-    rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4, depthBuffer: true, stencilBuffer: true });
-    lv = []; for (let i = 0, a = w >> 1, b = h >> 1; i < 5 && a > 8 && b > 8; i++, a >>= 1, b >>= 1) lv.push(new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, depthBuffer: false }));
+    fb = new THREE.FramebufferTexture(w, h); fb.minFilter = fb.magFilter = THREE.LinearFilter; fb.generateMipmaps = false;
+    lv = []; for (let i = 0, a = w >> 1, b = h >> 1; i < 5 && a > 8 && b > 8; i++, a >>= 1, b >>= 1) lv.push(new THREE.WebGLRenderTarget(a, b, { type: half ? THREE.HalfFloatType : THREE.UnsignedByteType, depthBuffer: false }));
   }
-  return { mFinal, render(scene, camera, t) {
+  return { mFinal, mPre, render(scene, camera, t) {
     renderer.getDrawingBufferSize(sz); if (sz.x !== W || sz.y !== H) targets(sz.x, sz.y); // the resolution can change under us (autores.js)
-    renderer.setRenderTarget(rt); renderer.render(scene, camera);
-    pass(mPre, rt.texture, lv[0], W, H);
+    renderer.setRenderTarget(null); renderer.render(scene, camera);
+    renderer.copyFramebufferToTexture(fb);
+    pass(mPre, fb, lv[0], W, H);
     for (let i = 1; i < lv.length; i++) pass(mDown, lv[i - 1].texture, lv[i], lv[i - 1].width, lv[i - 1].height);
     renderer.autoClear = false; for (let i = lv.length - 1; i > 0; i--) pass(mUp, lv[i].texture, lv[i - 1], lv[i].width, lv[i].height); renderer.autoClear = true;
-    mFinal.uniforms.tB.value = lv[0].texture; mFinal.uniforms.uExp.value = renderer.toneMappingExposure; mFinal.uniforms.uTime.value = t;
-    pass(mFinal, rt.texture, null, W, H);
+    mFinal.uniforms.tB.value = lv[0].texture; mFinal.uniforms.uTime.value = t;
+    pass(mFinal, fb, null, W, H);
   } };
 })();
 renderer.info.autoReset = false; // one frame is several draws now; count them all
@@ -1770,6 +1768,7 @@ function paintSurface(H, look, size) {
     x.save(); x.lineJoin = 'round'; x.lineWidth = 4.5; x.strokeStyle = look.cut; x.globalAlpha = 0.8; x.stroke(); x.globalAlpha = 1;
     x.fillStyle = look.fair; x.fill(); x.clip();
     blotch(700, ['#ffffff10', '#00000012', look.fair2], 0.6, 2.6, 0.8);
+    blotch(Math.min(1200, W * L / 380), ['#ffffff16', '#00000018', look.fair2, look.cut], 6, 22, 0.55); // broad drifts of lighter and darker turf
     x.restore();
   }
   // green and fringe
@@ -1778,11 +1777,28 @@ function paintSurface(H, look, size) {
   x.fillStyle = look.green; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.ga, H.gb, gr, 0, 7); x.fill();
   // tee box
   x.save(); x.translate(0, 0); x.rotate(H.teeRot); x.fillStyle = look.tee; x.fillRect(-10, -5, 16, 10); x.restore();
-  // bunkers: a darker lip, then the sand
-  x.lineWidth = 0.9; x.strokeStyle = 'rgba(70,55,30,.55)';
-  for (const l of H.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx, l.rz, l.rot, 0, 7); x.stroke(); }
+  // bunkers: a turf lip standing over the sand, shade under the lip on the sunny side and a bright far face
+  x.lineWidth = 1.7; x.strokeStyle = 'rgba(26,48,18,.42)';
+  for (const l of H.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx + 0.45, l.rz + 0.45, l.rot, 0, 7); x.stroke(); }
   for (const l of H.lobes) { const g = x.createRadialGradient(l.x, l.z, 0, l.x, l.z, Math.max(l.rx, l.rz)); g.addColorStop(0, look.sand); g.addColorStop(0.7, look.sand); g.addColorStop(1, look.sand2); x.fillStyle = g; x.beginPath(); x.ellipse(l.x, l.z, l.rx, l.rz, l.rot, 0, 7); x.fill(); }
   for (const l of H.lobes) { x.save(); x.beginPath(); x.ellipse(l.x, l.z, l.rx, l.rz, l.rot, 0, 7); x.clip(); x.globalAlpha = 0.25; x.fillStyle = look.sand2; for (let i = 0; i < l.rx * l.rz * 0.6; i++) { x.beginPath(); x.arc(l.x + (R() - 0.5) * 2 * l.rx, l.z + (R() - 0.5) * 2 * l.rz, 0.15 + R() * 0.5, 0, 7); x.fill(); } x.restore(); }
+  if (H.lobes.length) {
+    // the part of the sand that lies within a step of the edge, looking towards the sun (shade) or away from it (light)
+    const sd = skyU.uSunDir.value, sl = Math.hypot(sd.x, sd.z) || 1, bx = -sd.x / sl, bz = -sd.z / sl;
+    let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    for (const l of H.lobes) { const r = Math.max(l.rx, l.rz) + 4; x0 = Math.min(x0, l.x - r); x1 = Math.max(x1, l.x + r); z0 = Math.min(z0, l.z - r); z1 = Math.max(z1, l.z + r); }
+    const tc = document.createElement('canvas'); tc.width = Math.max(2, Math.ceil((x1 - x0) * k)); tc.height = Math.max(2, Math.ceil((z1 - z0) * k));
+    const tx = tc.getContext('2d');
+    const all = (ox, oz) => { tx.beginPath(); for (const l of H.lobes) { tx.moveTo(l.x + ox + l.rx * Math.cos(l.rot), l.z + oz + l.rx * Math.sin(l.rot)); tx.ellipse(l.x + ox, l.z + oz, l.rx, l.rz, l.rot, 0, 6.2832); } tx.fill(); };
+    const rim = (d, col, a) => {
+      tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, tc.width, tc.height);
+      tx.setTransform(k, 0, 0, k, -x0 * k, -z0 * k); tx.fillStyle = col; all(0, 0);
+      tx.globalCompositeOperation = 'destination-out'; tx.fillStyle = '#000'; all(bx * d, bz * d);
+      x.globalAlpha = a; x.drawImage(tc, x0, z0, tc.width / k, tc.height / k); x.globalAlpha = 1;
+    };
+    for (const d of [0.5, 1, 1.6, 2.3, 3.1]) rim(d, '#4a3a22', 0.11);
+    for (const d of [-0.6, -1.3, -2.1]) rim(d, '#fffdf2', 0.14);
+  }
   // under the water
   x.fillStyle = look.mud;
   for (const p of H.ponds) for (const l of p.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx * 1.04, l.rz * 1.04, l.rot, 0, 7); x.fill(); }
@@ -1945,7 +1961,7 @@ function buildTerrain(H, look, tex) {
         'vec4 gf=texture2D(uGrass,wp/.95),gc=texture2D(uGrass,wp.yx/3.1+.31),gm=texture2D(uGrass,wp/9.7+.57);vec3 gn=texture2D(uGrain,wp/1.45).rgb,gn2=texture2D(uGrain,wp.yx/5.9+.23).rgb;',
         'float fine=mk.g*.5+(mk.r+mk.b)*.8+wR*.35,coarse=wR*1.+wD*uWild.x+mk.r*.12;',
         'float lum=(gf.b-.5)*fine*.6*nr+(gc.b-.5)*coarse*.85*nr+(gm.b-.5)*(coarse*.5+fine*.16)*md;',
-        'lum+=((gn.r-.5)*.5*nr+(gn2.r-.5)*.3*md)*wS+((gn.g-.5)*nr+(gn2.g-.5)*.6*md)*wD*uWild.y*1.1+((gn.b-.5)*nr+(gn2.b-.5)*.5*md)*wD*uWild.z*.8;',
+        'lum+=((gn.r-.5)*.5*nr+(gn2.r-.5)*.14*md)*wS+((gn.g-.5)*nr+(gn2.g-.5)*.6*md)*wD*uWild.y*1.1+((gn.b-.5)*nr+(gn2.b-.5)*.5*md)*wD*uWild.z*.8;',
         'gcol*=1.+lum;gcol+=vec3(.05,.04,-.01)*(gc.b-.5)*coarse*nr;',
         'gPN=((gf.rg-.5)*fine*.9+(gc.rg-.5)*coarse*1.5)*nr+(gm.rg-.5)*coarse*.6*md;}',
         // sandstone bands on the faces of the mesas
