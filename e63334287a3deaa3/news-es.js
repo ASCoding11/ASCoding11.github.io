@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: upgrades and online matches": "Golf Tour: mejoras y partidas en línea",
+    "Level up, play friends": "Sube de nivel, juega con amigos",
+    "Golf Tour": "Golf Tour",
+    "Earn XP on every hole, with more for birdies, eagles, full rounds and harder difficulty.": "Gana XP en cada hoyo, y más con birdies, eagles, rondas completas y dificultad más alta.",
+    "Spend it on Power, Accuracy (a slower swing meter), Spin control, Recovery and four club sets, from Stock to Legend.": "Gástala en Potencia, Precisión (un medidor de swing más lento), Control de efecto, Recuperación y cuatro juegos de palos, de Básico a Leyenda.",
+    "Prices climb with every upgrade you own, so you'll have to choose what your game needs.": "Los precios suben con cada mejora que tienes, así que tendrás que elegir lo que tu juego necesita.",
+    "Play online: everyone in a room plays the same holes and wind, with a live leaderboard.": "Juega en línea: todos en una sala juegan los mismos hoyos y el mismo viento, con una clasificación en vivo.",
+    "The host picks Own stats or Even field, where upgrades are off for everyone.": "El anfitrión elige Estadísticas propias o Igualdad, donde las mejoras se apagan para todos.",
     "Leaderboards: Ranked, Unranked and Total boards": "Tablas de posiciones: tablas Con ranking, Sin ranking y Total",
     "Leaderboards": "Tablas de posiciones",
     "Every score board has a new filter: Ranked, Unranked or Total.": "Cada tabla de puntajes tiene un filtro nuevo: Con ranking, Sin ranking o Total.",

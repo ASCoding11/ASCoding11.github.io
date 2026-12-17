@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.112', title: 'Golf Tour: upgrades and online matches', kind: 'feature',
+     cover: 'Level up, play friends', tags: ['Golf Tour'], items: [
+      'Earn XP on every hole, with more for birdies, eagles, full rounds and harder difficulty.',
+      'Spend it on Power, Accuracy (a slower swing meter), Spin control, Recovery and four club sets, from Stock to Legend.',
+      'Prices climb with every upgrade you own, so you\'ll have to choose what your game needs.',
+      'Play online: everyone in a room plays the same holes and wind, with a live leaderboard.',
+      'The host picks Own stats or Even field, where upgrades are off for everyone.']},
     {date: '2026-12-17', version: '2.111', title: 'Leaderboards: Ranked, Unranked and Total boards', kind: 'feature',
      tags: ['Leaderboards'], items: [
       'Every score board has a new filter: Ranked, Unranked or Total.',
