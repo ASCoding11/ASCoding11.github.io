@@ -950,21 +950,35 @@
   // for the games set to unranked (a game not listed is ranked). Unranked play still counts play time (time played, not
   // how well), but nothing else: BackRoomStats.add/min/max do nothing, bests the game saves are passed over (readGame,
   // 'ranked:skip'), elo.js leaves the rating alone, and Shell Crackers and Sky Duel check it for their own ratings.
-  // window.BackRoomRanked = { game, on(), set(true | false) }; a 'backroom:ranked' event on document carries { game, ranked }.
-  var RANK_KEY = 'ranked:v1', SKIP_KEY = 'ranked:skip';
-  function rankedOn() {
+  // window.BackRoomRanked = { game, on(), set(true | false), pref(), match(true | false) }; a 'backroom:ranked' event on
+  // document carries { game, ranked }.
+  // Ranked wins: an online game can tell this file that someone else in the match chose Ranked (BackRoomRanked.match(true),
+  // and match(false) when that stops being so or the match is left). While it is set the match counts as ranked here
+  // too, whatever this player's switch says: on() is true, the switch shows Ranked, and stats and the rating count.
+  // It is never saved, and pref() still gives the player's own choice (what the game tells the other players).
+  var RANK_KEY = 'ranked:v1', SKIP_KEY = 'ranked:skip', rankMatch = false;
+  function rankedPref() {
     if (!GAME) return true;
     var o = json(ls(RANK_KEY));
     return !(obj(o) && o[GAME] === 0);
   }
+  function rankedOn() { return rankMatch || rankedPref(); }
   var rankUi = [];
   function setRanked(on) {
-    on = !!on; if (!GAME || on === rankedOn()) return;
-    try { change(readGame); } catch (e) {}           // what was earned so far counts under the mode it was earned in
+    on = !!on; if (!GAME || on === rankedPref()) return;
+    var was = rankedOn();
+    if (was !== (rankMatch || on)) { try { change(readGame); } catch (e) {} }   // what was earned so far counts under the mode it was earned in
     var o = json(ls(RANK_KEY)); o = obj(o) ? o : {};
     if (on) delete o[GAME]; else o[GAME] = 0;
     ls(RANK_KEY, JSON.stringify(o));
     rankChanged(true);
+  }
+  function setMatch(on) {
+    on = !!on; if (!GAME || on === rankMatch) return;
+    var was = rankedOn();
+    if (was !== (on || rankedPref())) { try { change(readGame); } catch (e) {} }
+    rankMatch = on;
+    if (was !== rankedOn()) rankChanged(false);
   }
   function rankedT(s) { try { return window.BackRoomLang ? window.BackRoomLang.t(s) : s; } catch (e) { return s; } }
   function rankChanged(mine) {
@@ -981,7 +995,8 @@
         'Ranked: your scores, records and rating count on the Leaderboards': 'Con ranking: tus puntajes, récords y puntaje de ranking cuentan en las Tablas de posiciones',
         'Unranked: just for practice, nothing counts on the Leaderboards except play time': 'Sin ranking: solo para practicar, nada cuenta en las Tablas de posiciones salvo el tiempo de juego',
         'Ranked: counts on the Leaderboards': 'Con ranking: cuenta en las Tablas de posiciones',
-        'Unranked: practice, scores and rating are not saved to the Leaderboards': 'Sin ranking: práctica, ni puntajes ni ranking se guardan en las Tablas de posiciones'
+        'Unranked: practice, scores and rating are not saved to the Leaderboards': 'Sin ranking: práctica, ni puntajes ni ranking se guardan en las Tablas de posiciones',
+        'This match stays ranked: another player chose Ranked': 'Esta partida sigue con ranking: otro jugador eligió Con ranking'
       });
     } catch (e) {}
   }
@@ -998,7 +1013,7 @@
         (document.body || document.documentElement).appendChild(toastEl);
       }
       toastEl.style.borderColor = on ? 'rgba(255,214,107,.7)' : 'rgba(255,255,255,.16)';
-      toastEl.textContent = rankedT(on ? 'Ranked: counts on the Leaderboards' : 'Unranked: practice, scores and rating are not saved to the Leaderboards');
+      toastEl.textContent = rankedT(on ? (rankedPref() ? 'Ranked: counts on the Leaderboards' : 'This match stays ranked: another player chose Ranked') : 'Unranked: practice, scores and rating are not saved to the Leaderboards');
       requestAnimationFrame(function () { toastEl.style.opacity = '1'; toastEl.style.transform = 'translate(-50%,0)'; });
       clearTimeout(toastT);
       toastT = setTimeout(function () { toastEl.style.opacity = '0'; toastEl.style.transform = 'translate(-50%,-12px)'; }, 3800);
@@ -1020,7 +1035,7 @@
       x.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); setRanked(d[1]); });
       x.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-          e.preventDefault(); e.stopPropagation(); setRanked(!rankedOn()); var t = btns[rankedOn() ? 0 : 1]; if (t) t.focus();
+          e.preventDefault(); e.stopPropagation(); setRanked(!rankedPref()); var t = btns[rankedOn() ? 0 : 1]; if (t) t.focus();
         }
       });
       btns.push(x); box.appendChild(x);
@@ -1063,7 +1078,7 @@
       // The same signed-in connection this file publishes with ({ db, uid(), now() }), for the in-game leaderboard.
       conn: function () { return getConn(); }
     };
-    window.BackRoomRanked = { game: GAME, on: rankedOn, set: setRanked };
+    window.BackRoomRanked = { game: GAME, on: rankedOn, set: setRanked, pref: rankedPref, match: setMatch };
     boardButton();
   }
   // Test hook for the automated checks; harmless in normal play.
