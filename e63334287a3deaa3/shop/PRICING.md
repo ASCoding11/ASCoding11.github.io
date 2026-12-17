@@ -10,7 +10,7 @@
 **Who can buy:** nobody, yet.
 - `PAYMENTS.enabled` in `wallet.js` and `PUBLIC` in `functions/_catalog.js` are both **off**.
 - These prices are on the back end (the server catalogue charges exactly them) but nobody can buy anything.
-- Captains see the shops as a preview and are never charged.
+- Captains see the shops as a preview, are never charged and own every tycoon pass.
 - Turning payments on is a separate step, only when an owner says so.
 - The items in `shop/catalog/` (below) stay off sale even after payments open, until each game's file is made live.
 

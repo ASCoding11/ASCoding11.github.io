@@ -103,7 +103,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   // Gear (gear.js)
   'Gear': 'Equipo', 'Drag to turn': 'Arrastra para girar', 'Captains only': 'Solo capitanes', 'Skins': 'Trajes', 'Packs': 'Mochilas', 'Height': 'Altura', 'Extras': 'Extras',
   'Classic': 'Clásico', 'Adventurers': 'Aventureros', 'Silly': 'Graciosos', 'Fall scream': 'Grito de caída', 'Plummet trail': 'Estela de caída',
-  'Earned by your best height: {h} m': 'Se ganan con tu altura récord: {h} m', 'Earned.': 'Ganado.',
+  'Earned by your best height: {h} m': 'Se ganan con tu altura récord: {h} m', 'Earned.': 'Ganado.', 'Yours as a captain. Players earn it at {a} m.': 'Tuyo por ser capitán. Los jugadores lo ganan a los {a} m.',
   'Reach {a} m ({w}) to earn it. Your best: {b} m.': 'Llega a {a} m ({w}) para ganarlo. Tu récord: {b} m.',
   'the old summit': 'la cima vieja', 'Orbit Yard, where space starts': 'el Patio Orbital, donde empieza el espacio', 'the Crown: finish the climb': 'la Corona: termina la subida',
   '{a} and {b}. They happen when you drop a long way. Tap one to try it.': '{a} y {b}. Suenan cuando caes desde muy alto. Toca uno para probarlo.',

@@ -19,6 +19,9 @@
  * captains.js confirms the captain), so the owners can try the whole flow on the live site; everyone else still sees
  * "not open yet", and the server refuses everyone but captains until PAYMENTS.enabled is true. Turn the preview off
  * by setting CAPTAIN_PREVIEW to false (?preview=0 on the shop page also ends it for that tab).
+ * On hub pages (data-hub: the Back Room page and the phone page) the same preview shows a captain the Shop chip with
+ * their unlimited balance (∞ · Shop) whenever captains.js says the account signed in there is a captain, and takes it
+ * away when that changes. Nothing else changes on those pages, and the wallet asks the server nothing there.
  * Apart from that preview, the site's captains are NOT let in here early. captains.js lets them see the games' own screens (Battle Royale's Locker,
  * Boostball's garage and Kit, Slipstream's Garage), where every item is free to wear while this file is off; the
  * shop, the wallet, earning and buying stay shut for them like everyone else, so on() asks captains.js's open(), which
@@ -306,11 +309,19 @@
   var SHARED = window.BackRoomCaptains || null;      // captains.js: the test switch lives there, with the others
   var FLAG = !!(SHARED && SHARED.open(false, 'cosmetics'));
   function on() { return server() || FLAG; }
-  // The server wallet is in use: PAYMENTS.enabled (wallet.js), ENABLED, or the captains' preview on the shop page.
-  // Otherwise, with the test switch alone, the old browser-only mode.
+  // The server wallet is in use: PAYMENTS.enabled (wallet.js), ENABLED, or the captains' preview (the shop page, or a
+  // hub page while a captain is signed in). Otherwise, with the test switch alone, the old browser-only mode.
   function payments() { try { var w = window.BackRoomWallet; return !!(w && w.PAYMENTS && w.PAYMENTS.enabled); } catch (e) { return false; } }
   function shopPage() { try { return /^\/e63334287a3deaa3\/shop(\/(index\.html)?)?$/.test(location.pathname); } catch (e) { return false; } }
-  function previewOn() { if (!CAPTAIN_PREVIEW || !shopPage()) return false; try { return sessionStorage.getItem(PREVIEW_KEY) === '1'; } catch (e) { return false; } }
+  // A hub page follows captains.js as it is right now: a captain signed in there sees the Shop chip (hubChip below),
+  // anyone else nothing. Nothing is stored for it.
+  function hubPreview() { try { return CAPTAIN_PREVIEW && HUB && !!(SHARED && SHARED.captain && SHARED.captain()); } catch (e) { return false; } }
+  function previewOn() {
+    if (!CAPTAIN_PREVIEW) return false;
+    if (hubPreview()) return true;
+    if (!shopPage()) return false;
+    try { return sessionStorage.getItem(PREVIEW_KEY) === '1'; } catch (e) { return false; }
+  }
   function server() { return !!(api.ENABLED || payments() || previewOn()); }
   // shop/ calls these: start the preview once captains.js has confirmed a captain; stop it when that changes.
   function previewAllowed() { return CAPTAIN_PREVIEW && shopPage() && !payments() && !api.ENABLED; }
@@ -3594,12 +3605,19 @@
   }
 
   // ---------------- The Shop chip on hub pages (only when switched on) ----------------
+  // Made the first time it is wanted, then shown or hidden whenever on() may have changed (a captain signing in or out
+  // on a hub page: the captains' preview, hubPreview above).
+  var chip = null;
   function hubChip() {
-    if (!on() || !HUB || document.getElementById('brc-chip')) return;
-    var slot = document.querySelector('[data-cosmetics-slot]') || document.querySelector('.topbar');
+    if (!HUB) return;
+    if (!on()) { if (chip) chip.hidden = true; return; }
+    if (chip) { chip.hidden = false; chip.draw(); return; }
+    if (document.getElementById('brc-chip')) return;
+    // In the page's own row of buttons when it has one (the phone page), else in the slot or the top bar.
+    var slot = document.querySelector('[data-cosmetics-slot] .hbtns') || document.querySelector('[data-cosmetics-slot]') || document.querySelector('.topbar');
     if (!slot) return;
     var css = document.createElement('style');
-    css.textContent = '#brc-chip{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid rgba(127,127,127,.4);border-radius:999px;padding:6px 10px;margin:0 8px;white-space:nowrap}#brc-chip:hover{border-color:currentColor}#brc-chip svg{width:14px;height:14px;flex:none}';
+    css.textContent = '#brc-chip{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid rgba(127,127,127,.4);border-radius:999px;padding:6px 10px;margin:0 8px;white-space:nowrap}#brc-chip:hover{border-color:currentColor}#brc-chip svg{width:14px;height:14px;flex:none}#brc-chip[hidden]{display:none}.hbtns>#brc-chip{margin:0}';
     document.head.appendChild(css);
     var a = document.createElement('a');
     a.id = 'brc-chip'; a.href = '/e63334287a3deaa3/shop/' + (FLAG ? '?cosmetics=1' : '');
@@ -3609,6 +3627,7 @@
       a.appendChild(document.createTextNode((w ? w.format(null, true) : '0') + ' · Shop'));   // null: the balance, or ∞ for a captain
       a.title = w ? w.format() : '';
     };
+    a.draw = draw; chip = a;
     draw();
     document.addEventListener('backroom:wallet', draw);
     document.addEventListener('backroom:captain', draw);
@@ -3621,6 +3640,8 @@
     ENABLED: ENABLED,
     on: on, server: server, previewAllowed: previewAllowed, startPreview: startPreview, stopPreview: stopPreview,
     previewing: function () { return previewOn() && !payments() && !api.ENABLED; },
+    // Only the captains' preview on a hub page is on: wallet.js then asks the server nothing (the chip shows ∞ anyway).
+    hubPreview: function () { return hubPreview() && !payments() && !api.ENABLED; },
     SKINS: SKINS, ACCESSORIES: ACCESSORIES, SKINS_BY_ID: SKINS_BY_ID, ACCESSORIES_BY_ID: ACC_BY_ID, SLOTS: SLOTS, SLOT_NAMES: SLOT_NAMES,
     RARITY: RARITY, RARITY_BY_ID: RARITY_BY_ID, RARITY_TOTAL: RARITY_TOTAL, PACKS: PACKS, PACKS_BY_ID: PACKS_BY_ID,
     PRICE: PRICE, PRICE_USD: PRICE_USD, CHEST_USD: CHEST_USD, usdToMangos: usdToMangos, CHEST_PRICE: CHEST_PRICE, DUP_REFUND: DUP_REFUND, pack: pack,
@@ -3647,5 +3668,9 @@
   window.BACKROOM_CATALOG = { push: function () { for (var i = 0; i < arguments.length; i++) addCatalog(arguments[i]); return 0; } };
   if (Array.isArray(queued)) queued.forEach(function (d) { try { addCatalog(d); } catch (e) { try { console.error(e); } catch (e2) {} } });
   if (navigator.webdriver) window.__cos = { load: load, toMask: toMask, fromMask: fromMask, parseEq: parseEq, eqString: eqString, reset: function () { ls(KEY, null); } };
-  if (HUB) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hubChip); else hubChip(); }
+  if (HUB) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hubChip); else hubChip();
+    // The captains' preview on a hub page follows captains.js: the chip comes and goes with the captain.
+    if (CAPTAIN_PREVIEW && SHARED && SHARED.onChange) SHARED.onChange(function () { hubChip(); });
+  }
 })();

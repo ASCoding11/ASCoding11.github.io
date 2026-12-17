@@ -2,9 +2,11 @@
  * Back Room: who may see the cosmetics that are not public yet (one answer for every page).
  *
  *   <script src="/e63334287a3deaa3/captains.js"></script>   in the <head> of a game, so the answer is ready early
- *   <script src="/e63334287a3deaa3/captains.js" data-switches defer></script>   before cosmetics.js on a hub page or the
- *                                                             shop: only the test switches are wanted there, so with
- *                                                             data-switches the account is never looked up
+ *   <script src="/e63334287a3deaa3/captains.js" defer></script>   before cosmetics.js on a hub page or the shop, deferred
+ *                                                             like it (the hub pages show a captain the ∞ · Shop chip:
+ *                                                             cosmetics.js, "captains' preview")
+ *   data-switches on that tag: only the test switches are wanted on the page, so the account is never looked up and
+ *   captain() stays false (no page uses it now; the Back Room page and the phone page did until December 2026)
  *
  * The site has cosmetics that are finished but not open to players: the shop and wallet (cosmetics.js, wallet.js,
  * shop/), Battle Royale's Locker, Boostball's extra bodies and Kit, and Slipstream's Garage. Each has its own one-line

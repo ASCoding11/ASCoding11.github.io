@@ -144,14 +144,26 @@
   function payOpen() { try { var w = window.BackRoomWallet; return !!(w && w.PAYMENTS && w.PAYMENTS.enabled); } catch (e) { return false; } }
   function captain() { try { var c = window.BackRoomCaptains; return !!(c && c.captain && c.captain()); } catch (e) { return false; } }
   function shopOpen() { return payOpen() || captain() || (SV.signedIn && !SV.closed && SV.ready && SV.captain); }
+  // Captains own every pass (the owners' rule since 17 Dec 2026): nothing is bought or stored for it, the passes simply
+  // count as owned while a captain is signed in. captains.js decides once it has answered; until then (a moment after the
+  // page loads) the last answer this browser saw does: the server's, or the cache's cap. Products stay as they are (free
+  // for captains, the server's rule).
+  function capKnown() { try { var c = window.BackRoomCaptains; return !!(c && c.known && c.known()); } catch (e) { return false; } }
+  function allPasses() {
+    if (captain()) return true;
+    if (capKnown()) return false;                      // captains.js has answered: not a captain (or signed out)
+    return !!(SV.ready && SV.signedIn && !SV.closed && SV.captain) || lsGet().cap === 1;
+  }
+  function hasPass(game, id) { return allPasses() || SV.owned.indexOf('ty:' + game + ':' + id) >= 0; }
 
-  // The passes this browser last saw on the account (localStorage), as core.setPerks() wants them.
-  function perksFrom(owned, game) {
+  // The passes this browser last saw on the account (localStorage), as core.setPerks() wants them. all: every pass (a
+  // captain: allPasses(), so a captain's offline earnings count them too).
+  function perksFrom(owned, game, all) {
     var out = {};
-    (PASSES[game] || []).forEach(function (p) { out[p.id] = owned.indexOf('ty:' + game + ':' + p.id) >= 0; });
+    (PASSES[game] || []).forEach(function (p) { out[p.id] = !!all || owned.indexOf('ty:' + game + ':' + p.id) >= 0; });
     return out;
   }
-  api.perksNow = function (game) { var c = lsGet(); return perksFrom(Array.isArray(c.owned) ? c.owned : [], game); };
+  api.perksNow = function (game) { var c = lsGet(); return perksFrom(Array.isArray(c.owned) ? c.owned : [], game, allPasses()); };
 
   // ---------------------------------------------------------------- the server
   var storeP = null;
@@ -185,7 +197,7 @@
     SV.balance = st.balance; SV.captain = !!st.captain; SV.test = !!st.test;
     SV.owned = Array.isArray(st.owned) ? st.owned.filter(function (x) { return typeof x === 'string' && x.indexOf('ty:') === 0; }) : [];
     SV.grants = Array.isArray(st.grants) ? st.grants.filter(function (g) { return g && typeof g.id === 'string'; }) : [];
-    lsSet({ owned: SV.owned, at: Date.now() });
+    lsSet({ owned: SV.owned, at: Date.now(), cap: SV.captain ? 1 : 0 });
     applyPerks();
     deliver();
     render();
@@ -195,14 +207,14 @@
     return call('wallet').then(adopt, function (e) {
       SV.ready = true;
       if (e.reason === 'signin') { SV.signedIn = false; SV.owned = []; SV.grants = []; lsSet({ owned: [], at: Date.now() }); applyPerks(); }
-      else if (e.reason === 'closed') { SV.signedIn = true; SV.closed = true; }
+      else if (e.reason === 'closed') { SV.signedIn = true; SV.closed = true; var c = lsGet(); if (c.cap) { c.cap = 0; lsSet(c); } applyPerks(); }   // not a captain
       else SV.error = e.message;
       render();
     }).then(showButtons);
   }
 
   // ---------------------------------------------------------------- applying
-  function applyPerks() { if (G && G.core && G.core.setPerks) try { G.core.setPerks(perksFrom(SV.owned, G.game)); } catch (e) {} }
+  function applyPerks() { if (G && G.core && G.core.setPerks) try { G.core.setPerks(perksFrom(SV.owned, G.game, allPasses())); } catch (e) {} }
   function applyProduct(k) {
     var p = prodOf(k), c = G.core; if (!p) return '';
     if (p.cash) { var amt = Math.max(0, +c.cashFor(p.cash * 60) || 0); c.grant(amt, p.name); return L('{n}: +{m}', { n: L(p.name), m: money(amt) }); }
@@ -303,7 +315,7 @@
   // open('cash' | 'boost' | 'passes') scrolls that part of the shop into view and makes it glow for a moment.
   function focusWant() {
     if (!want || !ov) return;
-    if (want === 'crew') { var c = (PASSES[G.game] || []).filter(function (p) { return /^crew/.test(p.id) && SV.owned.indexOf('ty:' + G.game + ':' + p.id) < 0; })[0]; want = c ? c.id : 'crew1'; }
+    if (want === 'crew') { var c = (PASSES[G.game] || []).filter(function (p) { return /^crew/.test(p.id) && !hasPass(G.game, p.id); })[0]; want = c ? c.id : 'crew1'; }
     var el = ov.querySelector('[data-sec="' + want + '"]'); if (!el) return;
     want = '';
     try { el.scrollIntoView({ block: 'center' }); } catch (e) {}
@@ -333,7 +345,7 @@
     else if (qb) h += quickHtml();
     else {
       var passHtml = function (p) {
-        var own = SV.owned.indexOf('ty:' + game + ':' + p.id) >= 0, k = 'pass:' + p.id;
+        var own = hasPass(game, p.id), k = 'pass:' + p.id;
         return '<div class="ts-it" data-sec="' + p.id + '">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' +
           (own ? '<button type="button" class="ts-b own" disabled>' + esc(L('Owned')) + '</button>'
             : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: priceWords(p) }) : priceChip(p)) + '</button>') + '</div></div>';
@@ -447,7 +459,13 @@
     var c = lsGet(); SV.owned = Array.isArray(c.owned) ? c.owned : []; applyPerks();
     showButtons();
     // Only ask the server when the shop could be open: the payments switch is on, or this may be a captain.
-    function go() { if (payOpen() || captain()) refresh(); else showButtons(); }
+    // A captain's passes count at once (allPasses), before the server answers; once captains.js says this isn't a captain
+    // (signed out, another account) the cache forgets the last captain's answer, so the passes go.
+    function go() {
+      if (capKnown() && !captain()) { var c = lsGet(); if (c.cap) { c.cap = 0; lsSet(c); } }
+      applyPerks(); render();
+      if (payOpen() || captain()) refresh(); else showButtons();
+    }
     try { if (window.BackRoomCaptains && BackRoomCaptains.onChange) BackRoomCaptains.onChange(function () { go(); }); } catch (e) {}
     if (document.readyState === 'complete') setTimeout(go, 400); else addEventListener('load', function () { setTimeout(go, 400); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && SV.signedIn) refresh(); });
