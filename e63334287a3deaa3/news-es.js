@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaderboards: Ranked, Unranked and Total boards": "Tablas de posiciones: tablas Con ranking, Sin ranking y Total",
+    "Leaderboards": "Tablas de posiciones",
+    "Every score board has a new filter: Ranked, Unranked or Total.": "Cada tabla de puntajes tiene un filtro nuevo: Con ranking, Sin ranking o Total.",
+    "Unranked play now keeps its own scores, so practice shows up on the Unranked boards from today.": "Las partidas sin ranking ahora guardan sus propios puntajes, así que la práctica aparece en las tablas Sin ranking desde hoy.",
+    "Total puts ranked and unranked together: counts add up, bests take the better one.": "Total junta las partidas con y sin ranking: los conteos se suman y de las mejores marcas queda la mejor.",
+    "If another player's Ranked choice makes your match ranked, its wins and kills count as ranked too, not just your rating.": "Si la elección Con ranking de otro jugador hace que tu partida cuente, sus victorias y eliminaciones también cuentan con ranking, no solo tu puntuación.",
+    "Badges, tiers and miles still go by the Ranked boards.": "Las insignias, los niveles y las millas se siguen decidiendo con las tablas Con ranking.",
     "Search finds games even with typos": "La búsqueda encuentra juegos aunque escribas mal",
     "The game search now understands typos: \"slipstrem\", \"shoter\" or \"suduko\" still find the right game.": "La búsqueda de juegos ahora entiende errores: \"slipstrem\", \"shoter\" o \"suduko\" encuentran el juego correcto.",
     "Search by what a game is, not just its name: try \"fps\", \"sports\", \"obby\", \"scary\" or \"chess\".": "Busca por el tipo de juego, no solo por su nombre: prueba \"fps\", \"sports\", \"obby\", \"scary\" o \"chess\".",

@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.111', title: 'Leaderboards: Ranked, Unranked and Total boards', kind: 'feature',
+     tags: ['Leaderboards'], items: [
+      'Every score board has a new filter: Ranked, Unranked or Total.',
+      'Unranked play now keeps its own scores, so practice shows up on the Unranked boards from today.',
+      'Total puts ranked and unranked together: counts add up, bests take the better one.',
+      'If another player\'s Ranked choice makes your match ranked, its wins and kills count as ranked too, not just your rating.',
+      'Badges, tiers and miles still go by the Ranked boards.']},
     {date: '2026-12-17', version: '2.110', title: 'Search finds games even with typos', kind: 'feature',
      items: [
       'The game search now understands typos: "slipstrem", "shoter" or "suduko" still find the right game.',
