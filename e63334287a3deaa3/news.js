@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-16', version: '2.105.5', title: 'Boostball: one Ranked player makes the match ranked', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'If one player picks Ranked and another picks Unranked, the match now counts as ranked for both.',
+      'Playing on Unranked? The game tells you when a match is ranked.',
+      'Matches where everyone picked Unranked still count for nothing.']},
     {date: '2026-12-16', version: '2.105.4', title: 'Online games: less lag after a Wi-Fi hiccup', kind: 'fix',
      tags: ['Rimshot'], items: [
       'Rimshot: after a Wi-Fi hiccup the guest\'s moves are back on time in about 3 seconds, where they could stay a third of a second late for 20.',

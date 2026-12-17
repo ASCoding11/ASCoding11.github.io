@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: one Ranked player makes the match ranked": "Boostball: un jugador Con ranking hace que la partida cuente",
+    "Boostball": "Boostball",
+    "If one player picks Ranked and another picks Unranked, the match now counts as ranked for both.": "Si un jugador elige Con ranking y otro Sin ranking, la partida ahora cuenta con ranking para los dos.",
+    "Playing on Unranked? The game tells you when a match is ranked.": "¿Juegas Sin ranking? El juego te avisa cuando una partida es con ranking.",
+    "Matches where everyone picked Unranked still count for nothing.": "Las partidas donde todos eligieron Sin ranking siguen sin contar.",
     "Online games: less lag after a Wi-Fi hiccup": "Juegos en línea: menos retraso tras un corte de Wi-Fi",
     "Rimshot": "Rimshot",
     "Rimshot: after a Wi-Fi hiccup the guest's moves are back on time in about 3 seconds, where they could stay a third of a second late for 20.": "Rimshot: tras un corte de Wi-Fi, los movimientos del invitado vuelven a tiempo en unos 3 segundos; antes podían ir un tercio de segundo tarde durante 20.",
