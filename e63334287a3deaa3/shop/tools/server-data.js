@@ -3,10 +3,15 @@
  *
  *   node e63334287a3deaa3/shop/tools/server-data.js          writes functions/_catalog.js, _captains.js and _namefilter.js
  *   node e63334287a3deaa3/shop/tools/server-data.js --check  writes nothing; fails (exit 1) if either file is out of date
+ *   node e63334287a3deaa3/shop/tools/server-data.js --prices [game]   writes nothing; checks everything, then prints each
+ *                                                  game's price list (or one game's): dollars and mangos by rarity, per slot
  *
  * Run it (without --check) after changing anything the server must agree on, then commit the two files it writes:
- *   cosmetics.js   prices (PRICE), chest price and duplicate refund, rarity weights, every skin / accessory / game item
- *                  id and rarity (and which are `give` items, never sold), every pack and what it holds
+ *   cosmetics.js   the price book (every item's price, itemPrice), chest price and duplicate refund, rarity weights, every
+ *                  skin / accessory / game item id and rarity (and which are `give` items, never sold), every pack and
+ *                  what it holds
+ *   shop/catalog/  every game's back-end items (one file per game, read in name order after cosmetics.js): priced and
+ *                  listed, but not on sale yet (`soon`), so the server refuses to sell, gift or count them
  *   wallet.js      MANGOS_PER_EMERALD, EMERALD_PACKS (count and dollar price of each pack; its Stripe lookup key is the
  *                  pack id with _ for -, e.g. emeralds_7), and PAYMENTS.enabled (the one switch: while it is false the
  *                  server only serves captains)
@@ -52,6 +57,12 @@ function sandbox() {
   return vm.createContext(win);
 }
 function run(ctx, file) { vm.runInContext(fs.readFileSync(path.join(BR, file), 'utf8'), ctx, { filename: file }); }
+// The back-end catalogue files, in name order (a file whose name starts with _ is not a game's).
+const CATALOG_DIR = path.join(BR, 'shop', 'catalog');
+function catalogFiles() {
+  if (!fs.existsSync(CATALOG_DIR)) return [];
+  return fs.readdirSync(CATALOG_DIR).filter(f => /^[a-z0-9][a-z0-9-]*\.js$/.test(f)).sort().map(f => 'shop/catalog/' + f);
+}
 
 function build() {
   const ctx = sandbox();
@@ -59,23 +70,34 @@ function build() {
   run(ctx, 'wallet.js');
   const C = ctx.BackRoomCosmetics, W = ctx.BackRoomWallet;
   if (!C || !W) throw new Error('cosmetics.js or wallet.js did not load');
+  const files = catalogFiles();
+  files.forEach(f => { try { run(ctx, f); } catch (e) { throw new Error(f + ': ' + e.message); } });
   const items = {};
-  // ITEMS: { id: [rarity, kind ('s' skin, 'a' accessory, 'g' game item), name, give ('free' / 'earned': never sold)] }
-  const add = (id, rarity, kind, name, give) => {
+  // ITEMS: { id: [rarity, kind ('s' skin, 'a' accessory, 'g' game item), name, give ('free' / 'earned': never sold; ''
+  //          otherwise), price (whole mangos, from the price book), 1 when it is only on the back end (soon: not on sale)] }
+  const add = (it, kind, soon) => {
+    const id = it.id;
     if (items[id]) throw new Error('two items share the id ' + id + ' (the server keeps one owned list for all of them)');
-    if (!C.PRICE[rarity]) throw new Error(id + ': unknown rarity ' + rarity);
-    items[id] = give ? [rarity, kind, name, give] : [rarity, kind, name];
+    if (!C.PRICE[it.rarity]) throw new Error(id + ': unknown rarity ' + it.rarity);
+    if (kind === 'g' && !C.priceRow(it.game, it.slot)) throw new Error(id + ': ' + it.game + ' has no price-book row for ' + it.slot + ' (PRICEBOOK in cosmetics.js, or prices in its catalogue file)');
+    const price = C.itemPrice(it);
+    if (!(Number.isInteger(price) && price > C.DUP_REFUND && price <= 17 * 2000)) throw new Error(id + ': price ' + price + ' mangos is outside ' + (C.DUP_REFUND + 1) + ' to 34000');
+    if (C.LADDER.indexOf(C.priceUsd(it)) < 0) throw new Error(id + ': $' + C.priceUsd(it) + ' is not a LADDER price');
+    if (soon && it.give) throw new Error(id + ': a back-end item can\'t be a give item');
+    items[id] = [it.rarity, kind, it.name, it.give || '', price].concat(soon ? [1] : []);
   };
-  C.SKINS.forEach(s => add(s.id, s.rarity, 's', s.name));
-  C.ACCESSORIES.forEach(a => add(a.id, a.rarity, 'a', a.name));
-  C.GAME_ITEMS.forEach(g => add(g.id, g.rarity, 'g', g.name, g.give || ''));
+  C.SKINS.forEach(s => add(s, 's'));
+  C.ACCESSORIES.forEach(a => add(a, 'a'));
+  C.GAME_ITEMS.forEach(g => add(g, 'g'));
+  C.SOON_ITEMS.forEach(g => add(g, 'g', true));
   const packs = {};
   C.PACKS.forEach(p => {
     const c = {};
     if (p.contents.draws) c.draws = p.contents.draws;
     const list = [].concat(p.contents.skins || [], p.contents.acc || [], p.contents.items || []);
     if (list.length) c.items = list;
-    list.forEach(id => { if (!items[id]) throw new Error('pack ' + p.id + ' holds unknown item ' + id); });
+    list.forEach(id => { if (!items[id]) throw new Error('pack ' + p.id + ' holds unknown item ' + id); if (items[id][5]) throw new Error('pack ' + p.id + ' holds ' + id + ', which is not on sale yet'); });
+    if (list.length && p.price !== list.reduce((t, id) => t + items[id][4], 0)) throw new Error('pack ' + p.id + ' costs ' + p.price + ', not the sum of its items');
     packs[p.id] = { kind: p.kind, name: p.name, price: p.price, contents: c };
   });
   const emeralds = {};
@@ -97,6 +119,13 @@ function build() {
     if (TS.usdToMangos(u) !== w) throw new Error('tycoon-shop.js usdToMangos(' + u + ') is not wallet.js\'s ' + w);
   });
   Object.keys(C.PRICE_USD).forEach(r => { if (C.PRICE[r] !== W.usdToMangos(C.PRICE_USD[r])) throw new Error('cosmetics.js PRICE.' + r + ' is not its PRICE_USD'); });
+  // Every price-book row: five amounts that never go down with rarity, in a known currency.
+  Object.keys(C.PRICEBOOK).forEach(g => { const b = C.PRICEBOOK[g];
+    if (!C.BENCH[b.bench]) throw new Error('PRICEBOOK.' + g + ': unknown currency ' + b.bench);
+    Object.keys(b.slots).forEach(sl => { const row = b.slots[sl], a = row.slice(0, 5);
+      if (row.length !== 5 && !(row.length === 6 && C.BENCH[row[5]])) throw new Error('PRICEBOOK.' + g + '.' + sl + ': five amounts, then at most a currency');
+      if (!a.every((x, i) => typeof x === 'number' && x > 0 && (!i || x >= a[i - 1]))) throw new Error('PRICEBOOK.' + g + '.' + sl + ': amounts must be above zero and never go down with rarity');
+    }); });
   if (C.CHEST_PRICE !== W.usdToMangos(C.CHEST_USD)) throw new Error('cosmetics.js CHEST_PRICE is not CHEST_USD');
   const okId = s => /^[a-z][a-z0-9]{0,15}$/.test(s);
   // An item is priced in whole emeralds (em) or whole mangos (mg), never both.
@@ -139,7 +168,7 @@ function build() {
   C.RARITY.forEach(r => { if (!C.SKINS.some(s => s.rarity === r.id)) throw new Error('no skin is ' + r.id + ': a chest roll could not be paid out'); });
   // No purchase may pay back as much as it costs, or a loop of buys and gifts would make mangos from nothing: a
   // duplicate refund must be below every price and below a chest, and every pack must cost more than its refunds.
-  const minPrice = Math.min.apply(null, Object.values(cat.PRICE));
+  const minPrice = Math.min.apply(null, Object.values(cat.PRICE).concat(Object.values(items).map(x => x[4])));
   if (!(cat.DUP_REFUND < minPrice && cat.DUP_REFUND < cat.CHEST_PRICE)) throw new Error('DUP_REFUND ' + cat.DUP_REFUND + ' must be below every price and the chest price');
   Object.keys(packs).forEach(id => { const c = packs[id].contents, slots = (c.items || []).length + (c.draws || 0);
     if (!(packs[id].price > slots * cat.DUP_REFUND)) throw new Error('pack ' + id + ' costs ' + packs[id].price + ' but its duplicates could pay back ' + slots * cat.DUP_REFUND);
@@ -158,13 +187,39 @@ function build() {
     'export const NAMEFILTER = ' + JSON.stringify(nf) + ';\n';
   const capJs = head + "miles.js's\n// OWNERS (the captains: never charged, own everything, never paid rewards), and commit this file.\n" +
     'export const OWNERS = ' + JSON.stringify(owners.slice()) + ';\n';
-  return { catJs, capJs, nfJs, cat, owners };
+  return { catJs, capJs, nfJs, cat, owners, C };
+}
+
+// One game's price list (or every game's), from the price book: what each slot costs by rarity, and how many items it has.
+function priceList(C, only) {
+  const R = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+  const games = Object.keys(C.PRICEBOOK).filter(g => !only || g === only);
+  if (only && !games.length) throw new Error('no price book for ' + only);
+  const all = C.GAME_ITEMS.concat(C.SOON_ITEMS);
+  // The locker's own rows price the Back Room's skins (slot 'skin') and accessories (by their slot).
+  const locker = C.SKINS.map(() => ({ game: 'locker', slot: 'skin' })).concat(C.ACCESSORIES.map(it => ({ game: 'locker', slot: it.slot })));
+  games.forEach(g => {
+    const b = C.PRICEBOOK[g], cur = C.BENCH[b.bench], name = (C.GAMES[g] && C.GAMES[g].name) || (C.BACKEND[g] && C.BACKEND[g].name) || g;
+    console.log('\n' + name + ' (' + g + ')' + (b.like ? ', priced like ' + b.like : '') + ': ' + b.bench + (b.bench === 'usd' ? '' : ' (' + cur.n + ' for $' + cur.usd + ')'));
+    Object.keys(b.slots).forEach(sl => {
+      const its = (g === 'locker' ? locker : all).filter(it => it.game === g && it.slot === sl), soon = its.filter(it => it.soon).length;
+      const usd = R.map(r => C.priceUsd({ game: g, slot: sl, rarity: r })), mg = R.map(r => C.itemPrice({ game: g, slot: sl, rarity: r }));
+      console.log('  ' + (sl + '          ').slice(0, 11) + ('    ' + (its.length - soon)).slice(-4) + ' on sale ' + ('    ' + soon).slice(-4) + ' soon   ' +
+        usd.map(u => '$' + u.toFixed(2)).join(' / ') + '   (' + mg.join(' / ') + ' mangos)   row ' + JSON.stringify(b.slots[sl]));
+    });
+  });
 }
 
 if (require.main === module) {
-  const check = process.argv.includes('--check');
+  const check = process.argv.includes('--check'), pi = process.argv.indexOf('--prices');
   let out;
   try { out = build(); } catch (e) { console.error('server-data: ' + e.message); process.exit(1); }
+  if (pi >= 0) {
+    try { priceList(out.C, process.argv[pi + 1]); } catch (e) { console.error('server-data: ' + e.message); process.exit(1); }
+    const soon = Object.values(out.cat.ITEMS).filter(x => x[5]).length;
+    console.log('\nserver-data: everything checks out (' + Object.keys(out.cat.ITEMS).length + ' items, ' + soon + ' of them not on sale yet). Nothing written.');
+    process.exit(0);
+  }
   const files = [[OUT_CAT, out.catJs], [OUT_CAP, out.capJs], [OUT_NF, out.nfJs]];
   if (check) {
     let bad = 0;
@@ -173,11 +228,13 @@ if (require.main === module) {
       if (have !== want) { bad++; console.error('OUT OF DATE: ' + path.relative(ROOT, f) + ' (run: node e63334287a3deaa3/shop/tools/server-data.js)'); }
     }
     if (bad) process.exit(1);
-    console.log('server-data: functions/_catalog.js, _captains.js and _namefilter.js match the browser files (' + Object.keys(out.cat.ITEMS).length + ' items, ' +
+    const soon = Object.values(out.cat.ITEMS).filter(x => x[5]).length;
+    console.log('server-data: functions/_catalog.js, _captains.js and _namefilter.js match the browser files (' + Object.keys(out.cat.ITEMS).length + ' items, ' + soon + ' of them not on sale yet, ' +
       Object.keys(out.cat.PACKS).length + ' packs, ' + Object.keys(out.cat.EMERALDS).length + ' emerald packs, ' + out.owners.length + ' captains; PAYMENTS.enabled ' + out.cat.PUBLIC + ').');
   } else {
     for (const [f, want] of files) fs.writeFileSync(f, want);
-    console.log('server-data: wrote functions/_catalog.js, _captains.js and _namefilter.js');
+    const soon = Object.values(out.cat.ITEMS).filter(x => x[5]).length;
+    console.log('server-data: wrote functions/_catalog.js, _captains.js and _namefilter.js (' + Object.keys(out.cat.ITEMS).length + ' items, ' + soon + ' of them not on sale yet)');
   }
 }
 module.exports = { build };

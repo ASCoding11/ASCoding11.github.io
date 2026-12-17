@@ -75,15 +75,24 @@ export function dec(v) {
 export function decFields(f) { const o = {}; for (const k of Object.keys(f || {})) o[k] = dec(f[k]); return o; }
 
 // ---------- The catalogue ----------
+// ITEMS[id] = [rarity, kind, name, give ('' or 'free' / 'earned' / 'exclusive': never sold), price in whole mangos (the
+// price book: what the real game that inspired its game charges), 1 when it is only on the back end (not on sale yet)].
 const ITEMS = CATALOG.ITEMS, PRICE = CATALOG.PRICE;
 export function itemName(id) { return has(ITEMS, id) ? ITEMS[id][2] : id; }
-// A pack by id, or one item on its own as 'item:<id>' at its rarity's price (items a game gives itself aren't sold).
+export function itemPrice(it) { return typeof it[4] === 'number' ? it[4] : PRICE[it[0]]; }
+// Items on the back end (shop/catalog/): priced and listed, but nobody can buy, gift or own them until their game is live.
+export function notOnSale(what) {
+  const m = /^item:(.{1,80})$/.exec(String(what || ''));
+  return !!(m && has(ITEMS, m[1]) && ITEMS[m[1]][5]);
+}
+// A pack by id, or one item on its own as 'item:<id>' at its own price (items a game gives itself aren't sold, and nor
+// are the ones not on sale yet).
 export function pack(id) {
   id = String(id || '');
   if (has(CATALOG.PACKS, id)) return Object.assign({ id }, CATALOG.PACKS[id]);
   const m = /^item:(.{1,80})$/.exec(id), it = m && has(ITEMS, m[1]) ? ITEMS[m[1]] : null;
-  if (!it || it[3]) return null;
-  return { id, kind: 'one', name: it[2], price: PRICE[it[0]], contents: { items: [m[1]] } };
+  if (!it || it[3] || it[5]) return null;
+  return { id, kind: 'one', name: it[2], price: itemPrice(it), contents: { items: [m[1]] } };
 }
 
 // ---------- Chest rolls: crypto randomness, the same unbiased roll as cosmetics.js ----------
@@ -256,6 +265,7 @@ export async function walletGet(env, user) {
 
 // Buy a pack, one item ('item:<id>') or chests ('draw-1', 'draw-5', 'draw-10'), for yourself.
 export async function walletBuy(env, user, body, next) {
+  if (notOnSale(body.what)) throw new WErr(409, 'soon', 'That isn’t on sale yet.');
   const p = pack(body.what);
   if (!p) throw new WErr(400, /^emeralds[-_]/.test(String(body.what || '')) ? 'money' : 'unknown', /^emeralds[-_]/.test(String(body.what || '')) ? 'Emeralds are bought with Buy emeralds.' : 'Unknown item.');
   const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
@@ -291,6 +301,7 @@ export async function walletGift(env, user, body, next) {
   const to = typeof body.to === 'string' ? body.to : '', what = String(body.what || '');
   if (!UID_RE.test(to)) throw new WErr(400, 'recipient', 'Pick who to send it to.');
   if (to === user.uid) throw new WErr(400, 'self', 'You can’t send a gift to yourself.');
+  if (notOnSale(what)) throw new WErr(409, 'soon', 'That isn’t on sale yet.');
   const p = pack(what);
   if (!p) throw new WErr(400, /^emeralds[-_]/.test(what) ? 'money' : 'unknown', /^emeralds[-_]/.test(what) ? 'Emeralds and mangos can’t be gifted.' : 'Unknown item.');
   if (isCaptain(to)) throw new WErr(409, 'captain', 'Captains already own everything.');
