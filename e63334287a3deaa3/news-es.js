@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: smoother goal explosions": "Boostball: explosiones de gol más fluidas",
+    "Boostball": "Boostball",
+    "The first goal of a match no longer makes the game hitch: every goal explosion is drawn ahead of time.": "El primer gol de un partido ya no hace que el juego se trabe: todas las explosiones de gol se dibujan por adelantado.",
+    "Goal explosions shrink and fade away at the end instead of popping out of sight.": "Las explosiones de gol se encogen y se desvanecen al final en vez de desaparecer de golpe.",
+    "The Captains' Sandworm now moves smoothly the whole way, and Doomfire's sorcerer king is a real 3D figure that rises, catches lightning and burns away.": "El Sandworm de los Capitanes ahora se mueve con fluidez de principio a fin, y el rey hechicero de Doomfire es una figura 3D de verdad que se alza, atrapa rayos y se consume.",
     "Pitchside: real kits, a TV camera and sharper passing": "Pitchside: equipaciones de verdad, cámara de TV y pases más precisos",
     "Closer to the action": "Más cerca de la acción",
     "Pitchside": "Pitchside",

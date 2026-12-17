@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.106.1', title: 'Boostball: smoother goal explosions', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The first goal of a match no longer makes the game hitch: every goal explosion is drawn ahead of time.',
+      'Goal explosions shrink and fade away at the end instead of popping out of sight.',
+      'The Captains\' Sandworm now moves smoothly the whole way, and Doomfire\'s sorcerer king is a real 3D figure that rises, catches lightning and burns away.']},
     {date: '2026-12-16', version: '2.106', title: 'Pitchside: real kits, a TV camera and sharper passing', kind: 'feature',
      cover: 'Closer to the action', tags: ['Pitchside'], items: [
       'Players get proper builds, printed kits with numbers, faces and hairstyles.',
