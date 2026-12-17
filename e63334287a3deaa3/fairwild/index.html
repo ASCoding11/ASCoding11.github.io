@@ -2359,100 +2359,402 @@ const dots = new THREE.Points(dotGeo, new THREE.PointsMaterial({ color: 0xffffff
 dots.frustumCulled = false; scene.add(dots);
 const dotLife = new Float32Array(DOTS);
 
-// A jointed figure made of 16 rigid, smooth-shaded pieces (ordinary meshes, vertex colours), posed by code every frame.
+// A jointed figure made of 18 rigid pieces (ordinary meshes), posed by code every frame. Every piece is built here from
+// rings of points lofted into a smooth skin: clothes with folds, hems and seams, a face, hands closed round the grip, shoes
+// and three clubs. Shade (under the belt, inside a fold, in an eye socket) is baked into the vertex colours, the weave of the
+// cloth, the grain of leather and the pores of skin come from small textures made here too, and the material adds a rim of
+// sky light so the figure stands off the grass.
 // Local frame: origin on the ground between the feet, +Y up, the golfer faces +X (the ball), the target is toward -Z.
 // golferPose(a, kind) poses the whole body and club for swing angle `a`; golferOutfit(shirt, trousers, cap) recolours it.
 const golfer = new THREE.Group();
 {
-  const DEG = Math.PI / 180, V = () => new THREE.Vector3();
+  const T0 = performance.now(), DEG = Math.PI / 180, PI2 = Math.PI * 2, V = () => new THREE.Vector3();
   const sat = (x) => x < 0 ? 0 : x > 1 ? 1 : x, ease = (x) => (x = sat(x)) * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
+  const sst = (a, b, x) => ease((x - a) / (b - a)), bell = (x, c, w) => Math.exp(-((x - c) / w) * ((x - c) / w)), spow = (x, e) => Math.sign(x) * Math.abs(x) ** e;
+  const NS = (n) => TOUCH ? Math.max(6, Math.ceil(n * 0.6)) : n;      // phones get fewer sides on everything round
 
-  // ---- colours: every vertex remembers its palette entry, so the outfit can be repainted later ----
-  const SHIRT = 0, COLLAR = 1, TROU = 2, CAP = 3, SKIN = 4, HAIR = 5, WHITE = 6, DARK = 7, STEEL = 8, BELT = 9, BRIM = 10;
-  const PAL = [0x2a6aa6, 0x1f5486, 0xd6cfba, 0xf4f2ea, 0xd9a77f, 0x3b2a1e, 0xf4f2ea, 0x23262b, 0xaeb4bc, 0x3a2a1c, 0xd9d6cc].map((h) => new THREE.Color(h));
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), geos = [];
-  const paint = () => { for (const g of geos) { const c = g.attributes.color, r = g.userData.roles; for (let i = 0; i < r.length; i++) { const p = PAL[r[i]]; c.setXYZ(i, p.r, p.g, p.b); } c.needsUpdate = true; } };
-
-  // ---- shape builder: triangles pile up in P (positions) and R (palette entry per corner) until piece() closes them ----
-  let P = [], R = [];
-  const tm = new THREE.Matrix4(), t1 = new THREE.Matrix4(), tv = V(), DOME = [[0.5, 0.866], [0.85, 0.53], [0.985, 0.17]];
-  const tri = (a, b, c, role) => { P.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); R.push(role, role, role); };
-  // tube: rings [y, cx, cz, rx, rz, colour] listed from low to high, n sides; each band takes its lower ring's colour.
-  // r0 / r1 round off the bottom / top end over that height, e < 1 squares the cross-section, m moves the finished shape.
-  const tube = (rings, n, m, r0 = 0, r1 = 0, e = 1) => {
-    const a = rings[0], z = rings[rings.length - 1], all = [];
-    if (r0) for (let k = 2; k >= 0; k--) all.push([a[0] - r0 * DOME[k][0], a[1], a[2], a[3] * DOME[k][1], a[4] * DOME[k][1], a[5]]);
-    all.push(...rings);
-    if (r1) for (const d of DOME) all.push([z[0] + r1 * d[0], z[1], z[2], z[3] * d[1], z[4] * d[1], z[5]]);
-    const at = (x, y, zz) => { tv.set(x, y, zz); if (m) tv.applyMatrix4(m); return tv.toArray(); };
-    const pts = all.map(([y, cx, cz, rx, rz]) => { const ring = []; for (let i = 0; i < n; i++) { const t = i / n * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t); ring.push(at(cx + rx * Math.sign(c) * Math.abs(c) ** e, y, cz + rz * Math.sign(s) * Math.abs(s) ** e)); } return ring; });
-    const last = all.length - 1, lo = at(all[0][1], all[0][0], all[0][2]), hi = at(all[last][1], all[last][0], all[last][2]);
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n;
-      tri(lo, pts[0][i], pts[0][j], all[0][5]); tri(hi, pts[last][j], pts[last][i], all[last][5]);
-      for (let k = 0; k < last; k++) { tri(pts[k][i], pts[k + 1][i], pts[k][j], all[k][5]); tri(pts[k][j], pts[k + 1][i], pts[k + 1][j], all[k][5]); }
-    }
+  // ---- surface detail: five small tiling pictures in one texture (knit, twill, skin, leather, and soft creases that go
+  //      over all of them). Red and green hold the slope of the surface, blue how light or dark it is, alpha how shiny ----
+  const TS = TOUCH ? 128 : 256, N2 = TS * TS, texData = new Uint8ClampedArray(N2 * 20);
+  (() => {      // in a function of its own, so the browser compiles these loops quickly
+    // noise that repeats every tile, at five sizes, worked out once and shared by all the pictures
+    let seed = 20261; const M = TS - 1, SH = TOUCH ? 7 : 8, K = TS / 256, F = [], rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let per = 4; per <= 64; per *= 2) { const lat = new Float32Array(per * per).map(rnd), f = new Float32Array(N2); F.push(f);
+      for (let y = 0, i = 0; y < TS; y++) { const ys = y * per / TS, yi = Math.floor(ys), y0 = yi * per, y1 = (yi + 1) % per * per; let fy = ys - yi; fy = fy * fy * (3 - 2 * fy);
+        for (let x = 0; x < TS; x++, i++) { const xs = x * per / TS, xi = Math.floor(xs), x1 = (xi + 1) % per; let fx = xs - xi; fx = fx * fx * (3 - 2 * fx);
+          const a = lat[y0 + xi], b = lat[y0 + x1], c = lat[y1 + xi], d = lat[y1 + x1]; f[i] = a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; } } }
+    const [F4, F8, F16, F32, F64] = F, wave = (k) => { const w = new Float32Array(TS); for (let i = 0; i < TS; i++) w[i] = 0.5 + 0.5 * Math.cos(PI2 * k * i / TS); return w; }, w19 = wave(19), w26 = wave(26), w52 = wave(52);
+    const hb = new Float32Array(N2), d1 = 26 * K, d2 = 51 * K, d3 = 77 * K, d4 = 102 * K, d5 = 128 * K, d6 = 154 * K, d7 = 179 * K, d8 = 230 * K;      // how far off in the tile a second reading of a noise is taken
+    // turn the heights just written to hb into slopes for picture l; k says how deep the relief is
+    const slopes = (l, k) => { const o = l * N2 * 4; k *= K;
+      for (let y = 0, i = 0, q = o; y < TS; y++) { const ya = (y + 1 & M) << SH, yb = (y - 1 & M) << SH, yc = y << SH; for (let x = 0; x < TS; x++, i++, q += 4) {
+        const dx = (hb[yc | x + 1 & M] - hb[yc | x - 1 & M]) * k, dy = (hb[ya | x] - hb[yb | x]) * k, il = 127 / Math.sqrt(dx * dx + dy * dy + 1); texData[q] = 128 - dx * il; texData[q + 1] = 128 - dy * il; } } };
+    let q = 2;
+    // piqué knit: rows of small raised loops
+    for (let y = 0, i = 0; y < TS; y++) for (let x = 0; x < TS; x++, i++, q += 4) { const b = w19[x + y & M] * w19[x - y & M], n = F8[i]; hb[i] = 0.8 * Math.sqrt(b) + 0.2 * n; texData[q] = 255 * (0.4 + 0.3 * b + 0.12 * (n - 0.5) + 0.08 * F64[i]); texData[q + 1] = 204; }
+    slopes(0, 2.6);
+    // twill: fine diagonal ribs
+    for (let y = 0, i = 0; y < TS; y++) for (let x = 0; x < TS; x++, i++, q += 4) { const r = w26[x + y & M], t = w52[x - y & M], n = F8[i]; hb[i] = r * (0.8 + 0.2 * t) + 0.15 * n; texData[q] = 255 * (0.38 + 0.2 * r + 0.06 * t + 0.14 * (n - 0.5) + 0.1 * F32[y << SH | x + d3 & M]); texData[q + 1] = 204; }
+    slopes(1, 2.4);
+    // skin: pores and faint lines, blotchy colour, shinier in places
+    for (let y = 0, i = 0; y < TS; y++) { const ya = (y + d7 & M) << SH, yb = (y + d6 & M) << SH, yc = (y + d2 & M) << SH; for (let x = 0; x < TS; x++, i++, q += 4) { const a = F64[i], b = F32[ya | x + d3 & M], c = 1 - Math.abs(2 * F16[yb | x + d1 & M] - 1);
+      hb[i] = 0.5 + 0.3 * (a - 0.5) + 0.3 * (b - 0.5) - 0.25 * c * c * c; texData[q] = 255 * (0.5 + 0.24 * (F4[i] - 0.5) + 0.2 * (F16[yc | x + d5 & M] - 0.5) + 0.08 * (a - 0.5)); texData[q + 1] = 204 * (0.55 + 0.6 * b); } }
+    slopes(2, 1.3);
+    // leather: a pebbled grain
+    for (let y = 0, i = 0; y < TS; y++) { const ya = (y + d1 & M) << SH; for (let x = 0; x < TS; x++, i++, q += 4) { const h = 1 - 0.5 * Math.abs(2 * F32[i] - 1) - 0.5 * Math.abs(2 * F16[ya | x + d4 & M] - 1);
+      hb[i] = h; texData[q] = 255 * (0.4 + 0.18 * h + 0.16 * (F4[i] - 0.5)); texData[q + 1] = 204 * (0.5 + 0.6 * h); } }
+    slopes(3, 1.4);
+    // soft creases and blotches, for cloth mostly
+    for (let y = 0, i = 0; y < TS; y++) { const ya = (y + d1 & M) << SH, yb = (y + d3 & M) << SH, yc = (y + d5 & M) << SH, yd = (y + d8 & M) << SH; for (let x = 0; x < TS; x++, i++, q += 4) {
+      hb[i] = 0.5 * F4[i] + 0.27 * F8[ya | x + d4 & M] + 0.15 * F16[yb | x + d7 & M] + 0.08 * F32[yc | x]; texData[q] = 255 * (0.5 * F4[yc | x + d5 & M] + 0.3 * F8[yd | x + d2 & M] + 0.2 * F16[ya | x + d6 & M]); texData[q + 1] = 204; } }
+    slopes(4, 7);
+  })();
+  const T1 = performance.now();
+  const tex = new THREE.DataArrayTexture(new Uint8Array(texData.buffer), TS, TS, 5);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = 4; tex.needsUpdate = true;
+  // The material: lit like everything else, then the weave and grain from the texture (each vertex says which picture it
+  // uses and how shiny it is), a rim of sky light on the edges turned away from the camera, a soft sheen where the sun grazes
+  // cloth, a highlight on leather, skin and paint, and the sky mirrored in polished steel.
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.tGolf = { value: tex };
+    sh.vertexShader = 'attribute vec2 aS;varying vec2 vGuv;varying vec2 vGs;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGuv=uv;vGs=aS;');
+    sh.fragmentShader = 'uniform highp sampler2DArray tGolf;varying vec2 vGuv;varying vec2 vGs;\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', [
+        '#include <color_fragment>',
+        'float gLay=floor(vGs.x+.5),gGl=vGs.y,gDet=step(gLay,3.5),gMac=step(gLay,4.5);',
+        'vec4 gT=texture(tGolf,vec3(vGuv*(gLay<.5?22.:gLay<1.5?25.:gLay<2.5?17.:20.),min(gLay,3.)));',
+        'vec4 gM=texture(tGolf,vec3(vGuv*2.9,4.));',
+        'float gSk=step(1.5,gLay)*step(gLay,2.5),gCl=step(gLay,1.5);',
+        'diffuseColor.rgb*=mix(1.,1.+(gT.b-.5)*mix(.88,.4,gSk),gDet)*mix(1.,1.+(gM.b-.5)*(.2+.06*gCl-.12*gSk),gMac);'].join('\n'))
+      .replace('#include <normal_fragment_maps>', [
+        '#include <normal_fragment_maps>',
+        '{vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vGuv),s1=dFdy(vGuv);',
+        'vec3 q1p=cross(q1,normal),q0p=cross(normal,q0);vec3 gTa=q1p*s0.x+q0p*s1.x,gBi=q1p*s0.y+q0p*s1.y;',
+        'float gd=max(dot(gTa,gTa),dot(gBi,gBi)),gsc=gd==0.?0.:inversesqrt(gd);',
+        'vec2 gn=(gT.rg*2.-1.)*(gDet*(.5+.4*gCl))+(gM.rg*2.-1.)*(gMac*(.2+.4*gCl-.1*gSk));',
+        'normal=normalize(normal+(gTa*gn.x+gBi*gn.y)*gsc);}'].join('\n'))
+      .replace('#include <lights_fragment_end>', [
+        '#include <lights_fragment_end>',
+        '{vec3 gV=normalize(vViewPosition);float gnv=saturate(dot(normal,gV)),gfr=pow(1.-gnv,3.);',
+        'vec3 gwn=inverseTransformDirection(normal,viewMatrix),gsky=vec3(.5,.56,.62);',
+        '#if NUM_HEMI_LIGHTS > 0',
+        'gsky=hemisphereLights[0].skyColor;',
+        '#endif',
+        'vec3 gadd=diffuseColor.rgb*gsky*(1.8*gfr*(.35+.65*saturate(gwn.y*.6+.5)));',
+        '#if NUM_DIR_LIGHTS > 0',
+        'vec3 gL=directionalLights[0].direction,gsc2=directionalLights[0].color;float gnl=saturate(dot(normal,gL)),gnh=saturate(dot(normal,normalize(gL+gV)));',
+        'gadd+=diffuseColor.rgb*gsc2*(.6*gfr*gnl*gCl);',
+        'gadd+=gsc2*(pow(gnh,18.+420.*gGl*gGl)*gGl*(.5+2.6*gGl)*mix(1.,gT.a*1.25,gDet)*smoothstep(0.,.2,gnl));',
+        '#endif',
+        'vec3 grr=inverseTransformDirection(reflect(-gV,normal),viewMatrix);',
+        'gadd+=mix(vec3(.2,.27,.14),gsky*1.7+.3,smoothstep(-.3,.5,grr.y))*(gGl*gGl*gGl*(.1+.9*gfr)*1.6);',
+        'reflectedLight.directDiffuse+=gadd*RECIPROCAL_PI;}'].join('\n'));
   };
-  const ball = (x, y, z, rx, ry, rz, role, n, m) => tube([[y, x, z, rx, rz, role]], n, m, ry, ry);
-  // piece: turn the pile into a mesh. Normals are averaged across corners that share a position, so shading is smooth.
+
+  // ---- colours: every vertex remembers its palette entry and its own shade, so the outfit can be repainted later ----
+  const SHIRT = 0, COLLAR = 1, TROU = 2, CAP = 3, SKIN = 4, HAIR = 5, WHITE = 6, DARK = 7, STEEL = 8, BELT = 9, BRIM = 10, EYE = 11, IRIS = 12, SADDLE = 13, CROWN = 14, GRAPH = 15, SOCK = 16, LIP = 17;
+  const PAL = [0x2a6aa6, 0x1f5486, 0xd6cfba, 0xf4f2ea, 0xb87850, 0x33241a, 0xf2f0e8, 0x1d1f23, 0xb4bac2, 0x3a2a1c, 0xd9d6cc, 0xe9e4dc, 0x3d2616, 0x2a3140, 0x101114, 0x2c2e33, 0xe6e3dc, 0x8e4236].map((h) => new THREE.Color(h));
+  // which picture each palette entry is drawn with (0 knit, 1 twill, 2 skin, 3 leather, 4 creases only, 5 plain) and how shiny it is
+  const DEF = [[0, 0], [0, 0], [1, 0], [1, 0], [2, 0.13], [4, 0.25], [3, 0.36], [3, 0.2], [5, 0.92], [3, 0.3], [1, 0], [5, 0.7], [5, 0.75], [3, 0.36], [5, 0.97], [5, 0.7], [0, 0], [2, 0.3]];
+  const geos = [];
+  const paint = () => { for (const g of geos) { const c = g.attributes.color.array, r = g.userData.roles, t = g.userData.tint; for (let i = 0, j = 0; i < r.length; i++, j += 3) { const p = PAL[r[i]]; c[j] = p.r * t[j]; c[j + 1] = p.g * t[j + 1]; c[j + 2] = p.b * t[j + 2]; } g.attributes.color.needsUpdate = true; } };
+
+  // ---- shape builder: triangles pile up (position, palette entry, shade, texture coordinate in metres, picture and shine,
+  //      and which smooth surface they belong to) until piece() closes them into a mesh ----
+  let P = [], R = [], Tn = [], U = [], Q = [], Gp = [], role = 0, lay = 5, gls = 0, grp = 0, MX = null;
+  const tm = new THREE.Matrix4(), t1 = new THREE.Matrix4(), tv = V(), X = V(), Y = V(), Z = V(), M4 = () => new THREE.Matrix4();
+  const use = (r, l, g) => { role = r; lay = l === undefined ? DEF[r][0] : l; gls = g === undefined ? DEF[r][1] : g; };
+  const xf = (m) => { MX = m ? m.clone() : null; };      // everything built from here on is moved by m
+  const X3 = (p) => { if (!MX) return p; tv.set(p[0], p[1], p[2]).applyMatrix4(MX); return [tv.x, tv.y, tv.z]; };
+  const put1 = (p, t, u, v) => { P.push(p[0], p[1], p[2]); R.push(role); if (t.length) Tn.push(t[0], t[1], t[2]); else Tn.push(t, t, t); U.push(u, v); Q.push(lay, gls); Gp.push(grp); };
+  const tri = (a, b, c, ta, tb, tc, ua, ub, uc) => {
+    if (ua) { put1(a, ta, ua[0], ua[1]); put1(b, tb, ub[0], ub[1]); put1(c, tc, uc[0], uc[1]); return; }
+    // no coordinates given: lay the picture flat along whichever axis the triangle faces most
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const ax = Math.abs(uy * vz - uz * vy), ay = Math.abs(uz * vx - ux * vz), az = Math.abs(ux * vy - uy * vx), i = ay >= ax && ay >= az ? 0 : ax >= az ? 2 : 0, j = ay >= ax && ay >= az ? 2 : 1;
+    put1(a, ta, a[i], a[j]); put1(b, tb, b[i], b[j]); put1(c, tc, c[i], c[j]);
+  };
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), tOf = (r, i) => r.t === undefined ? 1 : r.t.length ? r.t[i] : r.t;
+  // skin: a surface stretched over rings of points ({ p: points, t: shade (one, or one per point), role }), each ring with
+  // the same number of points. It works out for itself which way is out (away from the middle of the shape, or from
+  // o.from, or toward o.to). o.open leaves the ring unjoined (a strip); o.cap0 / o.cap1 close the ends (the number shades
+  // the middle of the cap; o.apex0 / o.apex1 put the middle somewhere else, for a rounded end); o.rf(k, i) gives the palette
+  // entry square by square.
+  const skin = (rings, o = {}) => {
+    const n = rings[0].p.length, K = rings.length, m = o.open ? n - 1 : n, pts = rings.map((r) => r.p.map(X3)), c = [0, 0, 0];
+    if (!o.join) grp++;
+    for (const r of pts) for (const p of r) { c[0] += p[0] / (n * K); c[1] += p[1] / (n * K); c[2] += p[2] / (n * K); }
+    const ref = o.from ? X3(o.from) : o.to ? X3(o.to) : c, vv = [0]; let per = 0, s = 0;
+    for (let k = 0; k < K; k++) { for (let i = 0; i < m; i++) per += dist(pts[k][i], pts[k][(i + 1) % n]) / K; if (k) vv.push(vv[k - 1] + (dist(pts[k][0], pts[k - 1][0]) + dist(pts[k][n >> 1], pts[k - 1][n >> 1])) / 2); }
+    for (let k = 0; k < K - 1; k++) for (let i = 0; i < m; i++) { const a = pts[k][i], b = pts[k + 1][i], d = pts[k][(i + 1) % n], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+      s += (uy * vz - uz * vy) * (a[0] - ref[0]) + (uz * vx - ux * vz) * (a[1] - ref[1]) + (ux * vy - uy * vx) * (a[2] - ref[2]); }
+    let fw = (s >= 0) === !o.to; if (o.flip) fw = !fw;
+    for (let k = 0; k < K - 1; k++) { const r0 = rings[k], r1 = rings[k + 1]; if (r0.role !== undefined) use(r0.role, r0.lay, r0.gls);
+      for (let i = 0; i < m; i++) { const j = (i + 1) % n, a = pts[k][i], b = pts[k + 1][i], d = pts[k][j], e = pts[k + 1][j], u0 = i / m * per, u1 = (i + 1) / m * per;
+        if (o.rf) use(o.rf(k, i));
+        const ta = tOf(r0, i), tb = tOf(r1, i), td = tOf(r0, j), te = tOf(r1, j), A = [u0, vv[k]], B = [u0, vv[k + 1]], D = [u1, vv[k]], E = [u1, vv[k + 1]];
+        if (fw) { tri(a, b, d, ta, tb, td, A, B, D); tri(d, b, e, td, tb, te, D, B, E); } else { tri(a, d, b, ta, td, tb, A, D, B); tri(d, e, b, td, te, tb, D, E, B); } } }
+    if (!o.open) for (const end of [0, 1]) { const cv = end ? o.cap1 : o.cap0; if (cv === undefined) continue;
+      const k = end ? K - 1 : 0, r = rings[k], q = [0, 0, 0]; let tq = 0; const cr = end ? o.cr1 : o.cr0; if (cr !== undefined) use(cr);
+      for (let i = 0; i < n; i++) { const p = pts[k][i], t = tOf(r, i); q[0] += p[0] / n; q[1] += p[1] / n; q[2] += p[2] / n; tq += (t.length ? t[0] : t) / n; }
+      const ap = end ? o.apex1 : o.apex0, qq = ap ? X3(ap) : q;
+      for (let i = 0; i < n; i++) { const j = (i + 1) % n; if (fw === !end) tri(qq, pts[k][i], pts[k][j], tq * cv, tOf(r, i), tOf(r, j)); else tri(qq, pts[k][j], pts[k][i], tq * cv, tOf(r, j), tOf(r, i)); } }
+  };
+  // hoop: a ring of n points at height y, centred (cx, cz): it reaches rf forward, rb back and rz to each side; e < 1 squares
+  // it off. t shades it (a number, or a function of the angle round it, 0 = front, a quarter turn = the golfer's right, and
+  // of y); bump pushes the surface in or out the same way.
+  const hoop = (y, cx, cz, rf, rb, rz, e, n, t, bump) => { const p = [], tt = [];
+    for (let i = 0; i < n; i++) { const a = i / n * PI2, c = Math.cos(a), s = Math.sin(a), d = bump ? bump(a, y) : 0;
+      p.push([cx + ((c > 0 ? rf : rb) + d) * spow(c, e), y, cz + (rz + d) * spow(s, e)]); tt.push(typeof t === 'function' ? t(a, y) : t === undefined ? 1 : t); }
+    return { p, t: tt }; };
+  // rows of [y, cx, rf, rb, rz, cz, e], low to high: smooth() runs a curve through them, domed() rounds off the ends,
+  // tube() lofts them, surf() gives the point on the same surface at height y and angle a, pushed out by `off`.
+  const DOME = [[0.5, 0.866], [0.85, 0.53], [0.985, 0.17]];
+  const smooth = (rows, k) => { const out = [], L = rows.length, g = (i) => rows[i < 0 ? 0 : i >= L ? L - 1 : i];
+    for (let i = 0; i < L - 1; i++) for (let j = 0; j < k; j++) { const t = j / k, p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      out.push(p1.map((_, q) => { const a = p0[q] || 0, b = p1[q] || 0, d = p2[q] || 0, e = p3[q] || 0; return 0.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t); })); }
+    out.push(rows[L - 1].slice()); return out; };
+  const domed = (rows, d0, d1) => { const a = rows[0], z = rows[rows.length - 1], out = [], sc = (r, y, k) => [y, r[1], r[2] * k, r[3] * k, r[4] * k, r[5], r[6]];
+    if (d0) for (let k = 2; k >= 0; k--) out.push(sc(a, a[0] - d0 * DOME[k][0], DOME[k][1]));
+    out.push(...rows); if (d1) for (const d of DOME) out.push(sc(z, z[0] + d1 * d[0], d[1])); return out; };
+  const tube = (rows, n, t, o = {}) => skin(rows.map((r) => hoop(r[0], r[1], r[5] || 0, r[2], r[3], r[4], r[6] || o.e || 1, n, t, o.bump)), o);
+  const surf = (rows, e0, bump) => (y, a, off = 0) => { let i = 0; while (i < rows.length - 2 && rows[i + 1][0] < y) i++;
+    const r0 = rows[i], r1 = rows[i + 1], f = sat((y - r0[0]) / (r1[0] - r0[0])), g = (q) => mix(r0[q] || 0, r1[q] || 0, f), c = Math.cos(a), s = Math.sin(a), e = r0[6] || e0 || 1, d = off + (bump ? bump(a, y) : 0);
+    return [g(1) + ((c > 0 ? g(2) : g(3)) + d) * spow(c, e), y, g(5) + (g(4) + d) * spow(s, e)]; };
+  // a little frame sitting on such a surface: x points out of it, y up, z along it
+  const onSurf = (f, y, a, off) => { const p = f(y, a, off), q = f(y, a + 0.03, off), r = f(y, a - 0.03, off); Z.set(q[0] - r[0], 0, q[2] - r[2]).normalize(); Y.set(0, 1, 0); X.crossVectors(Y, Z); return M4().makeBasis(X, Y, Z).setPosition(p[0], p[1], p[2]); };
+  // patch: a sheet of points (rows of columns), one-sided, facing away from o.from; sheet gives it a thickness and an underside;
+  // decal lays a patch on a surface: f(u, v) says where (height and angle) each point goes
+  const patch = (g, t, o = {}) => skin(g.map((row, r) => ({ p: row, t: row.map((_, c) => typeof t === 'function' ? t(r, c) : t === undefined ? 1 : t) })), Object.assign({ open: true }, o));
+  const sheet = (g, th, t, under, tu, o) => { const nr = g.length, nc = g[0].length, f = o.from, low = [], rim = [], rim2 = [];
+    for (let r = 0; r < nr; r++) { const row = []; for (let c = 0; c < nc; c++) { const p = g[r][c], a = g[Math.max(0, r - 1)][c], b = g[Math.min(nr - 1, r + 1)][c], d = g[r][Math.max(0, c - 1)], e = g[r][Math.min(nc - 1, c + 1)];
+      X.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); Y.set(e[0] - d[0], e[1] - d[1], e[2] - d[2]); Z.crossVectors(X, Y).normalize(); if (Z.x * (p[0] - f[0]) + Z.y * (p[1] - f[1]) + Z.z * (p[2] - f[2]) < 0) Z.negate();
+      row.push([p[0] - Z.x * th, p[1] - Z.y * th, p[2] - Z.z * th]); } low.push(row); }
+    patch(g, t, { from: f });
+    for (let c = 0; c < nc; c++) { rim.push(g[0][c]); rim2.push(low[0][c]); } for (let r = 1; r < nr; r++) { rim.push(g[r][nc - 1]); rim2.push(low[r][nc - 1]); }
+    for (let c = nc - 2; c >= 0; c--) { rim.push(g[nr - 1][c]); rim2.push(low[nr - 1][c]); } for (let r = nr - 2; r > 0; r--) { rim.push(g[r][0]); rim2.push(low[r][0]); }
+    skin([{ p: rim, t: tu }, { p: rim2, t: tu }]);
+    if (under !== undefined) use(under); patch(low, tu, { to: f }); };
+  const decal = (fs, f, nu, nv, off, t) => { const g = []; let ym = 0; for (let j = 0; j <= nv; j++) { const row = []; for (let i = 0; i <= nu; i++) { const q = f(i / nu, j / nv); row.push(fs(q[0], q[1], off)); ym += q[0] / ((nu + 1) * (nv + 1)); } g.push(row); } patch(g, t, { from: [0, ym, 0] }); };
+  // ball: an egg at (cx, cy, cz) reaching rx, ry, rz. box: w along x, h along y, d along z, placed by m, flat-faced.
+  const ball = (cx, cy, cz, rx, ry, rz, n, t, o = {}) => { const m = o.m || Math.max(3, n >> 1), rings = [];
+    for (let k = 1; k < m; k++) { const la = -Math.PI / 2 + Math.PI * k / m, c = Math.cos(la); rings.push(hoop(cy + ry * Math.sin(la), cx, cz, rx * c, rx * c, rz * c, o.e || 1, n, t)); }
+    skin(rings, Object.assign({ cap0: 1, cap1: 1, apex0: [cx, cy - ry, cz], apex1: [cx, cy + ry, cz] }, o)); };
+  const box = (w, h, d, m, t = 1) => { const c = [], q = [0, 0, 0];
+    for (let i = 0; i < 8; i++) { tv.set((i & 1 ? 0.5 : -0.5) * w, (i & 2 ? 0.5 : -0.5) * h, (i & 4 ? 0.5 : -0.5) * d); if (m) tv.applyMatrix4(m); const p = X3([tv.x, tv.y, tv.z]); c.push(p); q[0] += p[0] / 8; q[1] += p[1] / 8; q[2] += p[2] / 8; }
+    for (const f of [[0, 2, 6, 4], [1, 3, 7, 5], [0, 1, 5, 4], [2, 3, 7, 6], [0, 1, 3, 2], [4, 5, 7, 6]]) { const a = c[f[0]], b = c[f[1]], e = c[f[2]], g = c[f[3]]; grp++;
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = e[0] - a[0], vy = e[1] - a[1], vz = e[2] - a[2];
+      if ((uy * vz - uz * vy) * (a[0] - q[0]) + (uz * vx - ux * vz) * (a[1] - q[1]) + (ux * vy - uy * vx) * (a[2] - q[2]) >= 0) { tri(a, b, e, t, t, t); tri(a, e, g, t, t, t); } else { tri(a, e, b, t, t, t); tri(a, g, e, t, t, t); } } };
+  // tubeP: a round tube along a path of points, radius `rad` (one, or one per point), ends rounded off; t(k, angle) shades it
+  const tubeP = (path, rad, n, t, o = {}) => { const L = path.length, rings = [], T = V(), N = V(), B = V(), rr = (k) => rad.length ? rad[k] : rad;
+    const mk = (c, r, k) => { const p = [], tt = []; for (let i = 0; i < n; i++) { const a = i / n * PI2, ca = Math.cos(a) * r, sa = Math.sin(a) * r * (o.flat || 1); p.push([c[0] + N.x * ca + B.x * sa, c[1] + N.y * ca + B.y * sa, c[2] + N.z * ca + B.z * sa]); tt.push(typeof t === 'function' ? t(k, a) : t === undefined ? 1 : t); } return { p, t: tt }; };
+    for (let k = 0; k < L; k++) { const a = path[Math.max(0, k - 1)], b = path[Math.min(L - 1, k + 1)], c = path[k], r = rr(k); T.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+      if (!k) { if (o.nrm) N.set(o.nrm[0], o.nrm[1], o.nrm[2]); else N.set(Math.abs(T.x) < 0.6 ? 1 : 0, Math.abs(T.x) < 0.6 ? 0 : 1, 0); }
+      N.addScaledVector(T, -N.dot(T)).normalize(); B.crossVectors(T, N);
+      if (!k && o.d0 !== false) for (let j = 2; j >= 0; j--) rings.push(mk([c[0] - T.x * r * DOME[j][0], c[1] - T.y * r * DOME[j][0], c[2] - T.z * r * DOME[j][0]], r * DOME[j][1], 0));
+      rings.push(mk(c, r, k));
+      if (k === L - 1 && o.d1 !== false) for (const d of DOME) rings.push(mk([c[0] + T.x * r * d[0], c[1] + T.y * r * d[0], c[2] + T.z * r * d[0]], r * d[1], k)); }
+    skin(rings, Object.assign({ cap0: 1, cap1: 1 }, o)); };
+  // piece: turn the pile into a mesh. Normals are averaged across corners that share a position on the same smooth surface.
   const piece = (shared) => {
     let g = shared;
     if (!g) {
-      const n = P.length / 3, pos = new Float32Array(P), nor = new Float32Array(n * 3), sum = new Map(), of = [];
+      const n = P.length / 3, pos = new Float32Array(P), nor = new Float32Array(n * 3), sum = new Map(), of = new Array(n);
       for (let i = 0; i < n; i += 3) {
         const o = i * 3, ux = pos[o + 3] - pos[o], uy = pos[o + 4] - pos[o + 1], uz = pos[o + 5] - pos[o + 2], vx = pos[o + 6] - pos[o], vy = pos[o + 7] - pos[o + 1], vz = pos[o + 8] - pos[o + 2];
         const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-        for (let k = 0; k < 3; k++) { const q = o + k * 3, key = Math.round(pos[q] * 4e3) + ',' + Math.round(pos[q + 1] * 4e3) + ',' + Math.round(pos[q + 2] * 4e3); let s = sum.get(key); if (!s) sum.set(key, s = [0, 0, 0]); s[0] += nx; s[1] += ny; s[2] += nz; of[i + k] = s; }
+        for (let k = 0; k < 3; k++) { const q = o + k * 3, key = ((Math.round((pos[q] + 2) * 4000) * 16384 + Math.round((pos[q + 1] + 2) * 4000)) * 16384 + Math.round((pos[q + 2] + 2) * 4000)) * 2048 + (Gp[i + k] & 2047);
+          let s = sum.get(key); if (!s) sum.set(key, s = [0, 0, 0]); s[0] += nx; s[1] += ny; s[2] += nz; of[i + k] = s; }
       }
       for (let i = 0; i < n; i++) { const s = of[i], l = Math.hypot(s[0], s[1], s[2]) || 1; nor[i * 3] = s[0] / l; nor[i * 3 + 1] = s[1] / l; nor[i * 3 + 2] = s[2] / l; }
       g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-      g.userData.roles = Uint8Array.from(R); geos.push(g); P = []; R = [];
+      g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(U), 2)); g.setAttribute('aS', new THREE.BufferAttribute(new Float32Array(Q), 2));
+      g.userData.roles = Uint8Array.from(R); g.userData.tint = Float32Array.from(Tn); geos.push(g); P = []; R = []; Tn = []; U = []; Q = []; Gp = []; grp = 0; MX = null;
     }
     const mesh = new THREE.Mesh(g, mat); mesh.matrixAutoUpdate = false; golfer.add(mesh); return mesh;
   };
 
   // ---- the body, piece by piece. Each is modelled around its own joint: +Y along the bone, +X forward, +Z the golfer's right ----
   const HIPW = 0.09, HIPY = -0.01, THIGH = 0.44, SHIN = 0.43, UARM = 0.31, FARM = 0.35, SHY = 0.392, SHW = 0.178, TOE = 0.195, ANK = 0.09, GRIP = 0.045, REACH = (UARM + FARM) * 0.99;
-  // hips and seat, with a belt and buckle
-  tube([[-0.06, -0.006, 0, 0.098, 0.166, TROU], [0, -0.01, 0, 0.112, 0.172, TROU], [0.05, -0.008, 0, 0.11, 0.166, TROU], [0.076, -0.004, 0, 0.114, 0.158, TROU], [0.078, -0.004, 0, 0.121, 0.163, BELT], [0.112, 0, 0, 0.121, 0.163, SHIRT], [0.114, 0, 0, 0.1, 0.13, SHIRT]], 24, null, 0.045, 0.03, 0.85);
-  ball(0.119, 0.095, 0, 0.007, 0.015, 0.02, STEEL, 6);
-  const pelvis = piece();
-  // torso: tucked into the belt, tapering up from the waist to broad shoulders, with a polo collar and the neck
-  tube([[-0.04, 0, 0, 0.116, 0.142, SHIRT], [0, 0, 0, 0.117, 0.144, SHIRT], [0.08, 0.004, 0, 0.116, 0.15, SHIRT], [0.16, 0.008, 0, 0.117, 0.163, SHIRT], [0.23, 0.01, 0, 0.12, 0.18, SHIRT], [0.3, 0.012, 0, 0.122, 0.19, SHIRT], [0.36, 0.006, 0, 0.112, 0.186, SHIRT], [0.4, 0, 0, 0.096, 0.168, SHIRT], [0.435, -0.004, 0, 0.076, 0.105, SHIRT], [0.46, -0.004, 0, 0.058, 0.062, SHIRT]], 24, null, 0.04, 0, 0.8);
-  tm.makeTranslation(0, 0.45, 0).multiply(t1.makeRotationZ(-0.24)).multiply(t1.makeTranslation(0, -0.45, 0)); // the collar sits lower at the front
-  tube([[0.425, 0.002, 0, 0.084, 0.092, COLLAR], [0.458, 0.006, 0, 0.069, 0.071, COLLAR], [0.48, 0.008, 0, 0.058, 0.059, COLLAR]], 16, tm);
-  tube([[0.43, 0.004, 0, 0.05, 0.052, SKIN], [0.56, 0.016, 0, 0.047, 0.049, SKIN]], 12);
-  const chest = piece();
-  // head: face with a jaw, nose, ears and eyes, hair at the back and sides, and a cap with a curved brim
-  tube([[-0.105, 0.03, 0, 0.03, 0.03, SKIN], [-0.078, 0.018, 0, 0.062, 0.055, SKIN], [-0.035, 0.008, 0, 0.082, 0.069, SKIN], [0.01, 0.004, 0, 0.089, 0.075, SKIN], [0.055, 0, 0, 0.089, 0.076, SKIN], [0.092, -0.002, 0, 0.074, 0.064, SKIN]], 18, null, 0.012, 0.028);
-  ball(0.09, -0.016, 0, 0.016, 0.024, 0.013, SKIN, 8);
-  for (const s of [-1, 1]) { ball(-0.002, -0.01, s * 0.075, 0.012, 0.024, 0.008, SKIN, 8); ball(0.082, 0.012, s * 0.03, 0.006, 0.007, 0.009, DARK, 6); }
-  tube([[-0.07, -0.04, 0, 0.04, 0.055, HAIR], [-0.028, -0.022, 0, 0.07, 0.074, HAIR], [0.02, -0.01, 0, 0.086, 0.081, HAIR], [0.065, -0.006, 0, 0.084, 0.078, HAIR]], 16, null, 0.02, 0.04);
-  tube([[0.042, 0, 0, 0.097, 0.084, CAP], [0.072, -0.002, 0, 0.096, 0.083, CAP], [0.1, -0.004, 0, 0.083, 0.072, CAP]], 18, null, 0, 0.032);
-  { // the brim: a curved sheet, drooping at the sides, with an underside
-    const bp = (u, v, dy) => { const p = v * 1.15, len = 0.1 * Math.cos(v * Math.PI / 2) ** 0.7 * u; return [0.094 * Math.cos(p) + len, 0.05 - 0.016 * u - 0.022 * v * v * (0.4 + 0.6 * u) + dy, 0.082 * Math.sin(p) + len * 0.22 * Math.sin(p)]; };
-    for (let i = 0; i < 5; i++) for (let j = 0; j < 10; j++) {
-      const u0 = i / 5, u1 = (i + 1) / 5, v0 = j / 5 - 1, v1 = (j + 1) / 5 - 1;
-      tri(bp(u0, v0, 0), bp(u0, v1, 0), bp(u1, v0, 0), CAP); tri(bp(u1, v0, 0), bp(u0, v1, 0), bp(u1, v1, 0), CAP);
-      tri(bp(u0, v0, -0.005), bp(u1, v0, -0.005), bp(u0, v1, -0.005), BRIM); tri(bp(u1, v0, -0.005), bp(u1, v1, -0.005), bp(u0, v1, -0.005), BRIM);
+  const wrapA = (a, a0) => { let d = (a - a0) % PI2; if (d > Math.PI) d -= PI2; if (d < -Math.PI) d += PI2; return d; };
+  // hips and seat in trousers: waistband, a leather belt through five loops with a steel buckle, fly, slanted front pockets,
+  // welted back pockets with a button each
+  {
+    const E = 0.86, n = NS(24), rows = smooth([[-0.092, -0.002, 0.064, 0.076, 0.112], [-0.06, -0.006, 0.096, 0.107, 0.162], [-0.02, -0.01, 0.104, 0.119, 0.172], [0.02, -0.009, 0.106, 0.118, 0.171], [0.05, -0.006, 0.108, 0.117, 0.166], [0.076, -0.004, 0.111, 0.114, 0.161]], 3), sf = surf(rows, E);
+    use(TROU);
+    tube(domed(rows, 0.016, 0), n, (a, y) => (1 - 0.32 * sst(-0.03, -0.1, y)) * (1 - 0.14 * bell(wrapA(a, Math.PI), 0, 0.16) * sst(0.06, -0.03, y)) * (1 - 0.28 * sst(0.058, 0.076, y)), { e: E, cap0: 0.6 });
+    const wb = (y, a, off) => { const c = Math.cos(a), s = Math.sin(a); return [-0.004 + ((c > 0 ? 0.111 : 0.114) + off) * spow(c, E), y, (0.161 + off) * spow(s, E)]; };
+    const W = (y, d, t, r) => { const p = [], tt = []; for (let i = 0; i < n; i++) { p.push(wb(y, i / n * PI2, d)); tt.push(t); } return { p, t: tt, role: r }; };
+    skin([W(0.071, 0, 0.7, TROU), W(0.073, 0.0035, 0.95, TROU), W(0.0795, 0.0035, 0.7, BELT), W(0.0795, 0.0064, 0.8, BELT), W(0.082, 0.0074, 1, BELT), W(0.106, 0.0074, 1, BELT), W(0.1085, 0.0064, 0.8, TROU), W(0.1085, 0.0035, 0.75, TROU), W(0.113, 0.0035, 1, TROU), W(0.114, -0.004, 0.6, SHIRT), W(0.108, -0.03, 0.5, SHIRT)], { cap1: 0.5 });
+    use(TROU); for (const a of [0.62, -0.62, 1.8, -1.8, Math.PI]) box(0.0035, 0.045, 0.011, onSurf(wb, 0.093, a, 0.009), 0.9);
+    use(STEEL); box(0.0035, 0.038, 0.046, onSurf(wb, 0.094, 0, 0.009)); use(BELT); box(0.0042, 0.024, 0.03, onSurf(wb, 0.094, 0, 0.009), 0.75); use(STEEL); box(0.0052, 0.0045, 0.034, onSurf(wb, 0.094, 0, 0.009));
+    use(TROU);
+    decal(sf, (u, v) => [mix(0.07, -0.055, v), 0.03 + 0.022 * u], 1, 6, 0.0012, 0.55);      // fly
+    for (const s of [-1, 1]) {
+      decal(sf, (u, v) => [mix(0.068, -0.04, v), s * (mix(0.78, 1.3, v) + 0.03 * u)], 1, 6, 0.0012, 0.5);      // front pocket
+      decal(sf, (u, v) => [0.014 + 0.0045 * v, Math.PI + s * mix(0.2, 0.62, u)], 5, 1, 0.0012, 0.5);      // back pocket
+      const b = sf(0.0, Math.PI + s * 0.41, 0.0015); ball(b[0], b[1], b[2], 0.0035, 0.005, 0.005, 6, 0.7);
     }
   }
+  const pelvis = piece();
+  // torso in a polo shirt: tucked into the belt and bloused over it in folds, a chest and shoulder blades, the yoke out to
+  // the shoulders, a collar that stands off the neck with its leaf folded down, a placket with three buttons, and the neck
+  {
+    const E = 0.84, n = NS(24), fold = (a, y) => 0.0038 * Math.sin(a * 7 + 1 + y * 9) * bell(y, 0.045, 0.05) - 0.004 * bell(wrapA(a, Math.PI), 0, 0.12) * sst(0.4, 0.3, y) * sst(0, 0.1, y);
+    const rows = smooth([[-0.07, 0, 0.08, 0.08, 0.108], [-0.03, 0, 0.098, 0.098, 0.126], [0, 0, 0.104, 0.104, 0.136], [0.022, 0.002, 0.113, 0.111, 0.147], [0.08, 0.004, 0.112, 0.11, 0.15], [0.16, 0.008, 0.116, 0.112, 0.163], [0.23, 0.01, 0.124, 0.114, 0.18], [0.3, 0.012, 0.126, 0.119, 0.192], [0.36, 0.006, 0.113, 0.115, 0.197], [0.4, 0, 0.099, 0.103, 0.2], [0.428, -0.004, 0.081, 0.087, 0.186], [0.448, -0.004, 0.066, 0.072, 0.13], [0.466, -0.004, 0.056, 0.06, 0.068]], 2), sf = surf(rows, E, fold);
+    const shade = (a, y) => { const s = Math.abs(Math.sin(a)), c = Math.cos(a);
+      return (1 - 0.24 * sst(0.07, 0.01, y)) * (1 - 0.1 * Math.sin(a * 7 + 1 + y * 9 + 1.2) * bell(y, 0.045, 0.05)) * (1 - 0.24 * sat((s - 0.78) / 0.22) * bell(y, 0.27, 0.1)) * (1 - 0.1 * bell(y, 0.235, 0.03) * sat(c))
+        * (1 - 0.12 * bell(wrapA(a, Math.PI), 0, 0.16) * sst(0.4, 0.25, y)) * (1 + 0.05 * sat(c) * bell(y, 0.31, 0.05)) * (1 - 0.14 * sst(0.42, 0.46, y)); };
+    use(SHIRT); tube(rows, n, shade, { e: E, bump: fold, cap0: 0.5 });
+    decal(sf, (u, v) => [mix(0.298, 0.452, v), mix(-0.105, 0.105, u)], 3, 6, 0.0022, (r, c) => c === 0 || c === 3 ? 0.72 : 1.06);      // placket
+    use(WHITE, 5, 0.6); for (const y of [0.322, 0.368, 0.414]) { const p = sf(y, 0, 0.0035); ball(p[0], p[1], p[2], 0.002, 0.0055, 0.0055, 7, 0.95); }
+    use(COLLAR); decal(sf, (u, v) => [mix(0.3, 0.318, v), -mix(0.5, 0.62, u)], 2, 2, 0.0015, 1);      // a small badge on the chest
+    use(SKIN); tube(smooth([[0.4, -0.006, 0.05, 0.054, 0.056], [0.47, 0, 0.048, 0.052, 0.052], [0.54, 0.01, 0.048, 0.05, 0.05], [0.615, 0.018, 0.046, 0.048, 0.049]], 2), NS(14), (a, y) => (1 - 0.3 * sst(0.5, 0.58, y) * sat(Math.cos(a) + 0.3)) * (1 - 0.18 * sst(0.5, 0.44, y)), { cap1: 1 });
+    xf(tm.makeTranslation(0, 0.45, 0).multiply(t1.makeRotationZ(-0.24)).multiply(t1.makeTranslation(0, -0.45, 0)));      // the collar sits lower at the front
+    use(COLLAR); tube([[0.42, 0.002, 0.07, 0.072, 0.08], [0.455, 0.004, 0.062, 0.064, 0.066], [0.486, 0.006, 0.0585, 0.06, 0.0605]], NS(18), (a, y) => 0.78 + 0.22 * sst(0.44, 0.48, y));
+    { const g = [], nc = NS(20); for (let j = 0; j < 4; j++) { const row = [], v = j / 3; for (let i = 0; i <= nc; i++) { const a = 0.3 + (PI2 - 0.6) * i / nc, k = sat(1 - Math.min(a, PI2 - a) / 1.1), r = mix(0.061, 0.09 + 0.012 * k, v ** 0.8), y = 0.488 - (0.04 + 0.034 * k * k) * v * v + 0.004 * Math.sin(Math.PI * v); row.push([0.006 + r * Math.cos(a), y, r * 1.03 * Math.sin(a)]); } g.push(row); }
+      sheet(g, 0.004, (r) => r === 3 ? 0.9 : 1.04, undefined, 0.62, { from: [0, 0.3, 0] }); }
+    xf(null);
+  }
+  const chest = piece();
+  // head: one skin over the skull, jaw and face (brow, eye sockets, nose with its bridge, tip and wings, cheekbones, lips,
+  // chin), then eyes with lids and lashes, eyebrows, ears, hair at the sides and nape, and a six-panel cap with a stiff
+  // curved brim, a button on top, a badge and a strap across the opening at the back
+  {
+    const HR = smooth([[-0.116, 0.03, 0.014, 0.014, 1], [-0.108, 0.031, 0.032, 0.025, 1], [-0.096, 0.028, 0.046, 0.0335, 1], [-0.08, 0.0195, 0.058, 0.043, 1], [-0.064, 0.0105, 0.0695, 0.052, 0.98], [-0.044, 0.0005, 0.081, 0.062, 0.96], [-0.02, -0.0065, 0.089, 0.0685, 0.94], [0.008, -0.01, 0.093, 0.073, 0.93], [0.04, -0.01, 0.094, 0.0755, 0.93], [0.066, -0.011, 0.089, 0.073, 0.93]], 4);
+    const nose = (y) => y > 0.014 || y < -0.052 ? 0 : y > -0.036 ? mix(0.026, 0.0035, (y + 0.036) / 0.05) : mix(0.026, 0.002, sst(-0.036, -0.052, y));
+    const face = (y, z) => { const az = Math.abs(z);
+      return nose(y) * bell(z, 0, mix(0.0088, 0.0054, sat((y + 0.036) / 0.046))) + 0.005 * bell(y, -0.042, 0.006) * bell(az, 0.0105, 0.005) + 0.002 * bell(y, -0.03, 0.015) * bell(az, 0.03, 0.016)
+        + 0.006 * bell(y, 0.025, 0.008) * bell(az, 0.03, 0.024) - 0.013 * bell(y, 0.002, 0.011) * bell(az, 0.032, 0.015) + 0.003 * bell(y, -0.022, 0.014) * bell(az, 0.05, 0.016)
+        + 0.0045 * bell(y, -0.0685, 0.0105) * bell(z, 0, 0.021) - 0.0022 * bell(y, -0.0685, 0.0022) * bell(z, 0, 0.02) - 0.003 * bell(y, -0.085, 0.006) * bell(z, 0, 0.02) + 0.005 * bell(y, -0.102, 0.011) * bell(z, 0, 0.016); };
+    const headPt = (y, a, off = 0) => { let i = 0; while (i < HR.length - 2 && HR[i + 1][0] < y) i++;
+      const r0 = HR[i], r1 = HR[i + 1], f = sat((y - r0[0]) / (r1[0] - r0[0])), c = Math.cos(a), s = Math.sin(a), e = mix(r0[4], r1[4], f), z = (mix(r0[3], r1[3], f) + off) * spow(s, e);
+      return [mix(r0[1], r1[1], f) + (mix(r0[2], r1[2], f) + off) * spow(c, e) + (c > 0 ? face(y, z) * sst(0, 0.45, c) : 0), y, z]; };
+    const HX = (y, z) => { let lo = 0, hi = Math.PI / 2; for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (headPt(y, mid)[2] < Math.abs(z)) lo = mid; else hi = mid; } return headPt(y, lo)[0]; };
+    const faceT = (y, z, c) => { const az = Math.abs(z); let k = (1 - 0.34 * sst(-0.096, -0.116, y)) * (1 - 0.25 * sst(0.03, 0.05, y)), r = 1, g = 1, b = 1;
+      if (c > 0) {
+        k *= (1 - 0.3 * bell(y, 0.003, 0.011) * bell(az, 0.032, 0.014)) * (1 - 0.3 * bell(y, -0.053, 0.004) * bell(z, 0, 0.013)) * (1 - 0.5 * bell(y, -0.049, 0.003) * bell(az, 0.0075, 0.004)) * (1 - 0.16 * bell(y, -0.085, 0.006) * bell(z, 0, 0.022));
+        const lip = 0.3 * sat(1.4 * bell(y, -0.069, 0.0075)) * sst(0.026, 0.017, az), ch = bell(y, -0.032, 0.02) * bell(az, 0.046, 0.02), beard = 0.09 * sst(-0.04, -0.085, y);
+        k *= 1 - 0.45 * bell(y, -0.0685, 0.002) * sst(0.024, 0.016, az);
+        r *= (1 - 0.12 * lip) * (1 - beard); g *= (1 - 0.4 * lip) * (1 - 0.07 * ch) * (1 - 0.9 * beard); b *= (1 - 0.38 * lip) * (1 - 0.08 * ch) * (1 - 0.7 * beard); }
+      return [r * k, g * k, b * k]; };
+    const ys = [-0.116, -0.11, -0.104, -0.098, -0.092, -0.086, -0.08, -0.0745, -0.0685, -0.063, -0.058, -0.053, -0.049, -0.045, -0.0405, -0.035, -0.028, -0.02, -0.013, -0.007, -0.002, 0.003, 0.008, 0.014, 0.02, 0.026, 0.033, 0.042, 0.054, 0.066].filter((_, i) => !TOUCH || i % 3 !== 1);
+    const n = TOUCH ? 22 : 32, rings = ys.map((y) => { const p = [], t = []; for (let i = 0; i < n; i++) { const u = i / n, a = PI2 * u - 0.72 * Math.sin(PI2 * u), q = headPt(y, a); p.push(q); t.push(faceT(y, q[2], Math.cos(a))); } return { p, t }; });
+    use(SKIN); skin(rings, { cap0: 0.8, cap1: 1 });
+    for (const s of [-1, 1]) {
+      const z0 = s * 0.031, x0 = HX(0.002, z0);
+      use(EYE); ball(x0 - 0.0028, 0.0012, z0, 0.006, 0.0066, 0.012, NS(10), (a, y) => 1 - 0.3 * sst(0.0025, 0.0065, y));
+      use(IRIS); ball(x0 + 0.0025, 0.0008, z0 + s * 0.0018, 0.0012, 0.0052, 0.0052, 8); use(DARK, 5, 0.8); ball(x0 + 0.0035, 0.0008, z0 + s * 0.0018, 0.0006, 0.0024, 0.0024, 6);
+      use(SKIN); ball(x0 - 0.0015, 0.0086, z0, 0.0072, 0.0045, 0.0136, NS(10), 0.8); ball(x0 - 0.0022, -0.0048, z0, 0.0062, 0.0018, 0.0122, 8, 0.92);
+      use(HAIR, 5, 0); ball(x0 - 0.0008, 0.0058, z0, 0.0068, 0.0011, 0.013, 8, 0.5);
+      { const lo = [], hi = []; for (let j = 0; j <= 5; j++) { const f = j / 5, zz = mix(0.011, 0.053, f), yc = 0.0235 + 0.0045 * Math.sin(Math.PI * f ** 0.8) - 0.004 * f, th = mix(0.0056, 0.0022, f); lo.push([HX(yc - th / 2, zz) + 0.0012, yc - th / 2, s * zz]); hi.push([HX(yc + th / 2, zz) + 0.0012, yc + th / 2, s * zz]); }
+        use(HAIR, 4, 0); patch([lo, hi], 0.6, { from: [0, 0.02, 0] }); }
+      // ear: a shell with its bowl in shade and a rim round the top and back, tipped back and standing off the head
+      xf(tm.makeTranslation(-0.014, -0.014, s * 0.0715).multiply(t1.makeScale(1, 1, s)).multiply(t1.makeRotationY(0.38)).multiply(t1.makeRotationZ(0.2)));
+      use(SKIN); ball(0, 0, 0.002, 0.0115, 0.027, 0.0055, NS(10), [1, 0.93, 0.9]); ball(0.002, -0.002, 0.0036, 0.006, 0.015, 0.0052, NS(8), [0.7, 0.58, 0.56]);
+      tubeP([[0.0075, 0.013, 0.005], [0.004, 0.023, 0.006], [-0.0045, 0.0275, 0.0065], [-0.0105, 0.019, 0.007], [-0.0115, 0.004, 0.007], [-0.009, -0.011, 0.0062]], 0.0026, NS(6), [1.03, 0.95, 0.92]);
+      xf(null);
+    }
+    // lips, lying on the face: the upper one in a bow, the lower one fuller
+    { const lipRow = (f, off) => { const row = []; for (let j = 0; j <= 8; j++) { const z = mix(-0.022, 0.022, j / 8), w = Math.max(0, 1 - (z / 0.0225) ** 2) ** 0.6, y = -0.0685 + f(z) * w; row.push([HX(y, z) + off * w + 0.0003, y, z]); } return row; };
+      use(LIP); patch([lipRow((z) => 0.0052 - 0.0013 * bell(z, 0, 0.004), 0.0004), lipRow(() => 0.0026, 0.0018), lipRow(() => 0, 0.0006), lipRow(() => -0.0032, 0.0022), lipRow(() => -0.0064, 0.0005)], (r) => [0.9, 0.95, 0.62, 1.05, 0.95][r], { from: [0, -0.07, 0] }); }
+    // hair: a shell just off the head from the sideburns round the back to the nape, thinning to nothing at its edges
+    { const g = [], nc = NS(22), nr = 5; let h = 7;
+      const streak = []; for (let c = 0; c <= nc; c++) { h = h * 16807 % 2147483647; streak.push(0.84 + 0.32 * h / 2147483647); }
+      for (let r = 0; r <= nr; r++) { const row = [], v = r / nr, a0 = mix(80, 58, sst(0.45, 0.85, v)); for (let c = 0; c <= nc; c++) { const ad = mix(a0, 360 - a0, c / nc), a = ad * DEG, da = Math.abs(ad - 180), yl = mix(-0.066, -0.01, sst(50, 95, da)), y = mix(yl, 0.066, v);
+        row.push(headPt(y, a, 0.0012 + 0.0058 * Math.sin(Math.PI * Math.min(1, v * 0.8 + 0.2)) * sst(0, 3, Math.min(c, nc - c)) * (1 - 0.85 * bell(da, 82, 16) * bell(y, -0.014, 0.032)))); } g.push(row); }
+      use(HAIR); patch(g, (r, c) => streak[c] * (0.72 + 0.28 * sst(0, 2, r)), { from: [0, 0, 0] }); }
+    // cap
+    xf(tm.makeTranslation(0, 0.04, 0).multiply(t1.makeRotationZ(0.1)));
+    { const EC = 0.94, n = NS(24), seam = (a) => { let m = 0; for (let k = 0; k < 6; k++) m = Math.max(m, bell(wrapA(a, k * Math.PI / 3), 0, 0.05)); return m; };
+      const bump = (a, y) => (-0.0018 * seam(a) + 0.0012 * (1 - seam(a))) * Math.sin(Math.PI * sat(y / 0.088));
+      const rows = smooth([[0, -0.01, 0.1, 0.101, 0.084], [0.022, -0.01, 0.1005, 0.1015, 0.0848], [0.045, -0.011, 0.097, 0.097, 0.081], [0.064, -0.013, 0.083, 0.082, 0.069], [0.078, -0.015, 0.06, 0.06, 0.05], [0.087, -0.016, 0.03, 0.031, 0.025]], 3), sf = surf(rows, EC, bump);
+      use(CAP); tube(rows, n, (a, y) => (1 - 0.24 * seam(a) * sat(y / 0.01)) * (y < 0.006 ? 0.82 : 1), { e: EC, bump, cap1: 0.9, apex1: [-0.016, 0.0892, 0] });
+      ball(-0.016, 0.0905, 0, 0.0085, 0.004, 0.0085, 8, 0.92);
+      // the brim: a stiff curved sheet, drooping at the sides, darker underneath, with rows of stitching
+      { const g = [], nu = TOUCH ? 4 : 6, nv = TOUCH ? 8 : 14; for (let i = 0; i <= nu; i++) { const row = [], u = i / nu; for (let j = 0; j <= nv; j++) { const v = j / nv * 2 - 1, p = v * 1.2, len = 0.094 * Math.cos(v * Math.PI / 2) ** 0.72 * u;
+        row.push([-0.01 + 0.0985 * Math.cos(p) + len, 0.007 - 0.013 * u - 0.021 * v * v * (0.35 + 0.65 * u), 0.085 * Math.sin(p) + len * 0.2 * Math.sin(p)]); } g.push(row); }
+        sheet(g, 0.0045, (r) => 1 - 0.08 * (r % 2), BRIM, 0.78, { from: [0, -0.3, 0] }); }
+      use(HAIR); decal(sf, (u, v) => [0.001 + 0.032 * v * Math.sqrt(1 - (2 * u - 1) * (2 * u - 1)), Math.PI + (u - 0.5) * 0.62], 8, 3, 0.001, 0.8);      // the opening at the back
+      use(CAP); decal(sf, (u, v) => [0.002 + 0.011 * v, Math.PI + (u - 0.5) * 0.7], 6, 1, 0.0024, 0.86);
+      use(STEEL); { const p = sf(0.0075, Math.PI, 0.004); ball(p[0], p[1], p[2], 0.002, 0.0062, 0.008, 6); }
+      use(COLLAR); decal(sf, (u, v) => [0.03 + 0.022 * v, (u - 0.5) * 0.21], 2, 2, 0.0013, 1); }
+    xf(null);
+  }
   const head = piece();
-  // legs: thigh and shin in trousers (shared by both sides), and a shoe with a dark sole
-  tube([[-THIGH, 0, 0, 0.064, 0.062, TROU], [-0.34, 0.004, 0, 0.069, 0.066, TROU], [-0.2, 0.006, 0, 0.084, 0.08, TROU], [-0.07, 0.004, 0, 0.095, 0.09, TROU], [0, 0, 0, 0.093, 0.09, TROU]], 14, null, 0.058, 0.07);
-  const thighL = piece(), thighR = piece(thighL.geometry);
-  tube([[-0.445, 0, 0, 0.036, 0.036, WHITE], [-0.4, 0, 0, 0.037, 0.037, TROU], [-0.403, 0, 0, 0.056, 0.054, TROU], [-0.25, -0.004, 0, 0.057, 0.054, TROU], [-0.1, -0.006, 0, 0.065, 0.061, TROU], [0, 0, 0, 0.064, 0.062, TROU]], 14, null, 0, 0.058);
-  const shinL = piece(), shinR = piece(shinL.geometry);
-  tm.makeRotationZ(-Math.PI / 2); // these two are built lying down: along the foot, heel to toe
-  tube([[-0.075, 0.0465, 0, 0.0275, 0.034, WHITE], [-0.05, 0.034, 0, 0.04, 0.046, WHITE], [0, 0.029, 0, 0.045, 0.05, WHITE], [0.06, 0.0365, 0, 0.0375, 0.054, WHITE], [0.13, 0.045, 0, 0.029, 0.056, WHITE], [0.185, 0.05, 0, 0.024, 0.048, WHITE]], 12, tm, 0.012, 0.028, 0.75);
-  tube([[-0.078, 0.081, 0, 0.009, 0.037, DARK], [-0.03, 0.081, 0, 0.009, 0.05, DARK], [0.1, 0.081, 0, 0.009, 0.059, DARK], [0.19, 0.081, 0, 0.009, 0.05, DARK]], 12, tm, 0.012, 0.024, 0.55);
+  // legs: thigh and shin in trousers (the inside of each leg in shade, a pressed crease down the front, the cuff breaking
+  // over the shoe), a sock, and a saddle shoe: a shaped last, laces, a pale midsole and a dark sole
+  const leg = (s) => {
+    const n = NS(16), crease = (a, y) => 0.0035 * bell(wrapA(a, 0), 0, 0.15), inner = (a) => 1 - 0.26 * sat(-s * Math.sin(a));
+    use(TROU);
+    tube(domed(smooth([[-THIGH, 0, 0.066, 0.064, 0.064], [-0.34, 0.004, 0.072, 0.07, 0.068], [-0.2, 0.006, 0.086, 0.086, 0.081], [-0.07, 0.004, 0.095, 0.096, 0.09], [0, 0, 0.094, 0.094, 0.091]], 3), 0.058, 0.07), n,
+      (a, y) => inner(a) * (1 + 0.07 * bell(wrapA(a, 0), 0, 0.15) * sst(-0.03, -0.12, y)) * (1 - 0.1 * bell(y, -THIGH, 0.05) * sat(-Math.cos(a))), { bump: (a, y) => crease(a, y) * sst(-0.03, -0.12, y) });
+    const thigh = piece();
+    use(TROU);
+    const rows = smooth([[-0.447, 0.008, 0.063, 0.06, 0.059], [-0.42, 0.006, 0.061, 0.058, 0.057], [-0.385, 0.003, 0.057, 0.056, 0.055], [-0.3, -0.002, 0.054, 0.057, 0.054], [-0.2, -0.004, 0.057, 0.062, 0.056], [-0.1, -0.004, 0.062, 0.067, 0.061], [0, 0, 0.064, 0.064, 0.0635]], 3);
+    tube(domed(rows, 0, 0.058), n, (a, y) => inner(a) * (1 + 0.07 * bell(wrapA(a, 0), 0, 0.15)) * (1 - 0.14 * bell(y, -0.405, 0.012) * sat(Math.cos(a) + 0.4)) * (1 - 0.1 * bell(y, -0.437, 0.003)) * (1 - 0.1 * bell(y, 0, 0.05) * sat(-Math.cos(a))),
+      { bump: (a, y) => crease(a, y) + 0.004 * bell(y, -0.39, 0.014) * sat(Math.cos(a)) - 0.003 * bell(y, -0.412, 0.008) * sat(Math.cos(a)) });
+    tube([[-0.447, 0.008, 0.063, 0.06, 0.059], [-0.447, 0.008, 0.057, 0.054, 0.053], [-0.425, 0.004, 0.04, 0.04, 0.04]], n, 0.4, { to: [0, -0.6, 0] });
+    use(SOCK); tube([[-0.48, 0.002, 0.036, 0.038, 0.036], [-0.4, 0, 0.037, 0.039, 0.037]], NS(10), (a, y) => 0.75 + 0.25 * sst(-0.42, -0.47, y));
+    return [thigh, piece()];
+  };
+  const [thighL, shinL] = leg(-1), [thighR, shinR] = leg(1);
+  {
+    // the shoe lies along x, heel to toe; sec() is its outline at one place along it: half-width w, top yt, bottom yb
+    const n = NS(14), sec = (x, w, yt, yb, t, e = 0.78) => { const p = [], tt = []; for (let i = 0; i < n; i++) { const a = i / n * PI2, c = Math.cos(a), s = Math.sin(a); p.push([x, s > 0 ? yb + (yt - yb) * s ** 0.85 : yb + 0.003 * s, w * spow(c, e)]); tt.push(t * (1 - 0.28 * sat(-s * 3 + 0.5) * 0.6) * (s > 0 ? 0.86 + 0.14 * s : 0.8)); } return { p, t: tt }; };
+    const YB = -0.0745, ST = [[-0.087, 0.014, -0.052], [-0.079, 0.029, -0.035], [-0.062, 0.037, -0.027], [-0.035, 0.041, -0.022], [0, 0.043, -0.022], [0.03, 0.045, -0.027], [0.06, 0.048, -0.033], [0.085, 0.051, -0.039], [0.12, 0.053, -0.045], [0.152, 0.0495, -0.05], [0.178, 0.039, -0.056], [0.193, 0.023, -0.064]];
+    const at = (x) => { let i = 0; while (i < ST.length - 2 && ST[i + 1][0] < x) i++; const f = (x - ST[i][0]) / (ST[i + 1][0] - ST[i][0]); return [mix(ST[i][1], ST[i + 1][1], f), mix(ST[i][2], ST[i + 1][2], f)]; };
+    const span = (x0, x1, k, d, t) => { const r = []; for (let i = 0; i <= k; i++) { const x = mix(x0, x1, i / k), q = at(x); r.push(sec(x, q[0] + d, q[1] + d, YB, typeof t === 'function' ? t(x) : t)); } return r; };
+    use(WHITE); skin(span(-0.087, 0.03, TOUCH ? 4 : 7, 0, (x) => 1 - 0.1 * bell(x, -0.05, 0.012)), { cap0: 0.9, apex0: [-0.092, -0.064, 0] });
+    skin(span(0.085, 0.193, TOUCH ? 4 : 7, 0, (x) => 1 - 0.14 * bell(x, 0.15, 0.006)), { cap1: 0.95, apex1: [0.2, -0.07, 0] });
+    use(SADDLE); skin(span(0.028, 0.087, 4, 0.0014, 1), { cap0: 0.8, cap1: 0.8 });
+    use(WHITE, 3, 0.1); for (let k = 0; k < 4; k++) { const x = 0.036 + k * 0.0145, q = at(x); box(0.0045, 0.0034, 0.036, tm.makeTranslation(x, q[1] + 0.0022, 0), 0.95); }
+    use(DARK, 4, 0); ball(-0.03, -0.024, 0, 0.034, 0.006, 0.03, NS(10), 0.5);      // the dark inside of the shoe round the ankle
+    // midsole and outsole: flat slabs that follow the outline of the shoe, a touch wider
+    const slab = (y0, y1, d, t) => { const r = []; for (const x of [-0.09, -0.08, -0.06, -0.03, 0.005, 0.04, 0.08, 0.12, 0.152, 0.178, 0.194, 0.199]) { const w = at(Math.min(0.193, Math.max(-0.087, x)))[0] * (x > 0.194 ? 0.6 : 1) + d, p = [], tt = [];
+      for (let i = 0; i < n; i++) { const a = i / n * PI2; p.push([x, (y0 + y1) / 2 + (y1 - y0) / 2 * spow(Math.sin(a), 0.3), w * spow(Math.cos(a), 0.55)]); tt.push(t); } r.push({ p, t: tt }); } skin(r, { cap0: 1, cap1: 1 }); };
+    use(WHITE, 4, 0.12); slab(-0.0835, -0.073, 0.0035, 0.8); use(DARK, 4, 0.1); slab(-0.09, -0.083, 0.0025, 0.9);
+  }
   const footL = piece(), footR = piece(footL.geometry);
-  // arms: upper arm in a short sleeve (shared), forearm and fist; the lead (left) hand wears a white glove
-  tube([[-UARM, 0, 0, 0.04, 0.039, SKIN], [-0.17, 0, 0, 0.044, 0.043, SHIRT], [-0.166, 0, 0, 0.054, 0.053, SHIRT], [-0.05, 0, 0, 0.06, 0.058, SHIRT], [0, 0, 0, 0.06, 0.059, SHIRT]], 14, null, 0.04, 0.058);
+  // arms: the upper arm in a short sleeve (a rounded shoulder, a hem, the bare arm below), and the forearm running on
+  // through the wrist into the back of the hand; the lead (left) hand wears a white glove with a tab across the back
+  {
+    const n = NS(16);
+    use(SHIRT); tube(domed(smooth([[-0.166, 0, 0.052, 0.053, 0.051], [-0.12, 0, 0.054, 0.055, 0.053], [-0.05, 0, 0.057, 0.057, 0.056], [0, 0, 0.058, 0.058, 0.057]], 2), 0, 0.056), n, (a, y) => (y < -0.149 ? 0.9 : 1) * (1 - 0.14 * bell(y, -0.147, 0.004)), { bump: (a, y) => 0.002 * Math.sin(a * 5 + y * 30) * sst(-0.02, -0.1, y) });
+    tube([[-0.166, 0, 0.052, 0.053, 0.051], [-0.166, 0, 0.048, 0.049, 0.047], [-0.14, 0, 0.044, 0.046, 0.044]], n, 0.42, { to: [0, -0.4, 0] });
+    use(SKIN); tube(domed(smooth([[-UARM, 0, 0.039, 0.039, 0.038], [-0.25, 0, 0.0405, 0.042, 0.04], [-0.19, 0, 0.043, 0.046, 0.0425], [-0.13, 0, 0.044, 0.046, 0.044]], 2), 0.037, 0), n, (a, y) => 1 - 0.28 * sst(-0.19, -0.155, y));
+  }
   const armL = piece(), armR = piece(armL.geometry);
-  const forearm = (glove) => { tube([[-0.295, 0, 0, 0.026, 0.031, glove], [-0.26, 0, 0, 0.028, 0.032, SKIN], [-0.08, 0, 0, 0.043, 0.041, SKIN], [0, 0, 0, 0.04, 0.039, SKIN]], 12, null, 0, 0.04); ball(0, -FARM, 0, 0.038, 0.05, 0.043, glove, 10); return piece(); };
-  const foreL = forearm(WHITE), foreR = forearm(SKIN);
+  const forearm = (glove) => {
+    // here +Z is the back of the hand: the hand flattens out from the wrist and ends in the knuckles, where the grip runs
+    const n = NS(14), rows = smooth([[-0.338, 0, 0.022, 0.022, 0.007, 0.02, 0.8], [-0.328, 0, 0.03, 0.03, 0.0115, 0.02, 0.8], [-0.31, 0, 0.0345, 0.0345, 0.0135, 0.0165, 0.8], [-0.285, 0, 0.0335, 0.0335, 0.016, 0.0105, 0.88], [-0.258, 0, 0.0285, 0.0285, 0.021, 0.003, 1], [-0.2, 0, 0.033, 0.033, 0.029, 0.001, 1], [-0.12, 0, 0.04, 0.04, 0.037, 0, 1], [-0.05, 0, 0.0435, 0.0435, 0.042, 0, 1], [0, 0, 0.04, 0.04, 0.04, 0, 1]], 2);
+    const shade = (a, y) => (1 - 0.2 * sat(-Math.sin(a)) * sst(-0.26, -0.3, y)) * (1 - 0.08 * bell(y, -0.258, 0.008));
+    if (glove) {
+      use(SKIN); tube(domed(rows.filter((r) => r[0] > -0.25), 0, 0.04), n, shade);
+      use(WHITE); tube(rows.filter((r) => r[0] < -0.236).map((r) => [r[0], r[1], r[2] + 0.002, r[3] + 0.002, r[4] + 0.002, r[5], r[6]]), n, (a, y) => shade(a, y) * (1 - 0.14 * bell(y, -0.25, 0.003)), { cap0: 0.9, cap1: 0.6 });
+      box(0.024, 0.02, 0.0035, tm.makeTranslation(0.003, -0.29, 0.0285), 0.9); use(DARK, 5, 0.3); ball(0.003, -0.29, 0.0302, 0.0045, 0.0045, 0.001, 6);
+    } else { use(SKIN); tube(domed(rows, 0, 0.04), n, shade, { cap0: 0.9 }); }
+    return piece();
+  };
+  const foreL = forearm(true), foreR = forearm(false);
+  // fingers and thumb, closed round the grip. Modelled about the shaft (+Y up it): the back of the hand is on +Z, the four
+  // fingers start there, go round under the shaft and come back up the other side, and the thumb lies along the top of
+  // the grip toward the club head. The left hand is the mirror image.
+  const fist = (s, glove) => {
+    xf(s < 0 ? tm.makeScale(1, 1, -1) : null); use(glove ? WHITE : SKIN);
+    const add = glove ? 0.0012 : 0, nf = NS(8), ns = TOUCH ? 6 : 10;
+    [[-0.028, 0.0104, 0.0182, 235], [-0.0095, 0.0106, 0.0187, 240], [0.009, 0.0102, 0.0182, 235], [0.0265, 0.0094, 0.0174, 218]].forEach(([y, r, R, sp]) => { const path = [], rad = [];
+      for (let k = 0; k <= ns; k++) { const f = k / ns, a = (102 + sp * f) * DEG, rr = R + add + 0.0055 * (1 - sst(0, 0.22, f)); path.push([rr * Math.cos(a), y - 0.004 * f, rr * Math.sin(a)]); rad.push((r + add) * (1.12 - 0.3 * f)); }
+      tubeP(path, rad, nf, (k, a) => (1 - 0.2 * Math.cos(a) * Math.cos(a)) * (1 - 0.16 * (bell(k / ns, 0.42, 0.06) + bell(k / ns, 0.74, 0.05))), { nrm: [0, 1, 0], flat: 0.8 }); });
+    tubeP([[0.027, 0.022, 0.017], [0.0238, 0.004, 0.01], [0.0215, -0.016, 0.005], [0.0205, -0.036, 0.002], [0.0198, -0.05, 0.001]], [0.0118 + add, 0.0108 + add, 0.0098 + add, 0.009 + add, 0.0075 + add], nf, (k) => 1 - 0.1 * (k === 2));
+    ball(0.022, 0.016, 0.016, 0.013, 0.02, 0.011, nf, 0.95);
+    ball(0.005, 0, 0.0225, 0.027, 0.042, 0.0135 + add, NS(10), 1);      // the back of the hand, and its knuckles
+    for (const y of [-0.028, -0.0095, 0.009, 0.0265]) ball(-0.012, y, 0.0295 + add, 0.0085, 0.0088, 0.0075, nf, 0.97);
+    return piece();
+  };
+  const fistL = fist(-1, true), fistR = fist(1, false);
 
   // ---- clubs: iron, wood and putter. Each is set up so that at address its head sits just behind the ball ----
   // L = hands to the foot of the shaft, lie = shaft angle from the ground, hx/hy/hz = where the shaft meets the head,
@@ -2463,26 +2765,51 @@ const golfer = new THREE.Group();
     wood: { L: 0.98, lie: 55, hx: 0.74, hy: 0.055, hz: 0.03, bx: -0.195, lean: 25, tilt: 7, px: -0.077, py: 0.94, st: 0.21 },
     putter: { L: 0.82, lie: 76, hx: 0.585, hy: 0.03, hz: 0.024, bx: 0.14, lean: 32, tilt: 3, px: -0.07, py: 0.95, st: 0.13 },
   };
-  const X = V(), Y = V(), Z = V();
   for (const k in KINDS) {
-    const K = KINDS[k], q = Math.sqrt(K.L * K.L - K.hz * K.hz);
+    const K = KINDS[k], q = Math.sqrt(K.L * K.L - K.hz * K.hz), n = NS(10);
     K.H = new THREE.Vector3(K.hx, K.hy, K.hz); K.G0 = new THREE.Vector3(K.hx - q * Math.cos(K.lie * DEG), K.hy + q * Math.sin(K.lie * DEG), 0);
     K.ed = K.H.clone().sub(K.G0).normalize(); K.ez = V().set(0, 0, 1).addScaledVector(K.ed, -K.ed.z).normalize(); // down the shaft, and along the swing
-    // shaft and grip run down -Y from the hands; the head is modelled level with the ground, then tipped to the lie angle
-    tube([[-K.L, 0, 0, 0.0045, 0.0045, STEEL], [-0.21, 0, 0, 0.0065, 0.0065, DARK], [-0.2, 0, 0, 0.0105, 0.0105, DARK], [0.055, 0, 0, 0.013, 0.013, DARK]], 6, null, 0, 0.008);
+    // the rubber grip with its cap, the shaft (stepped steel, or tapered graphite with a band on the wood) and a ferrule,
+    // all running down -Y from the hands
+    const y0 = -0.215, y1 = -K.L + 0.028, R0 = 0.0066, R1 = 0.0046, rs = (y) => mix(R0, R1, (y - y0) / (y1 - y0));
+    use(DARK, 3, 0.14); tube(domed([[y0, 0, 0.0092, 0.0092, 0.0092], [-0.1, 0, 0.0106, 0.0106, 0.0106], [0, 0, 0.0118, 0.0118, 0.0118], [0.058, 0, 0.0128, 0.0128, 0.0128]], 0, 0.005), n, (a, y) => y > 0.058 ? 0.7 : 1, { cap0: 1 });
+    if (k === 'wood') { use(GRAPH); tube([[y1, 0, R1, R1, R1], [y0, 0, R0, R0, R0]], n, 1); use(WHITE, 5, 0.5); tube([[-0.31, 0, rs(-0.31) + 0.0003, rs(-0.31) + 0.0003, rs(-0.31) + 0.0003], [-0.25, 0, rs(-0.25) + 0.0003, rs(-0.25) + 0.0003, rs(-0.25) + 0.0003]], n, 0.95); }
+    else { const rows = []; for (let j = 6; j >= 0; j--) { const y = mix(y0, y1, j / 6), a = R0 - j * 0.0003, b = R0 - Math.max(0, j - 1) * 0.0003; if (j < 6) rows.push([y - 0.001, 0, a, a, a]); if (j) rows.push([y, 0, b, b, b]); } use(STEEL); tube(rows, n, 1); }
+    use(DARK, 5, 0.5); tube([[-K.L + 0.01, 0, 0.0062, 0.0062, 0.0062], [-K.L + 0.034, 0, 0.0057, 0.0057, 0.0057]], n, 1, { cap1: 1 });
+    // the head is modelled level with the ground (x toward the toe, y up, z back from the face, the origin where the
+    // shaft comes in), then tipped to the lie angle
     Y.copy(K.ed).negate(); X.crossVectors(Y, K.ez);
-    tm.makeBasis(X, Y, K.ez).transpose().setPosition(0, -K.L, 0);
-    ball(0, 0, 0, 0.009, 0.012, 0.009, STEEL, 6, tm);
-    if (k === 'wood') tube([[-0.046, 0.06, 0.045, 0.04, 0.034, STEEL], [-0.034, 0.06, 0.045, 0.056, 0.048, DARK], [-0.018, 0.06, 0.046, 0.058, 0.05, DARK], [-0.004, 0.058, 0.047, 0.046, 0.041, DARK]], 14, tm, 0.008, 0.012);
-    else if (k === 'putter') tube([[-0.03, 0.035, 0.033, 0.054, 0.034, STEEL], [-0.008, 0.035, 0.033, 0.054, 0.034, DARK], [-0.004, 0.035, 0.033, 0.05, 0.03, DARK]], 14, tm, 0, 0, 0.45);
-    else tube([[0, 0.03, 0.004, 0.015, 0.009, STEEL], [0.03, 0.025, 0.004, 0.02, 0.009, STEEL], [0.075, 0.019, 0.004, 0.026, 0.008, STEEL]], 10, t1.makeRotationZ(-Math.PI / 2).premultiply(tm), 0.004, 0.012, 0.5);
+    xf(tm.makeBasis(X, Y, K.ez).transpose().setPosition(0, -K.L, 0));
+    const up = [-K.ed.x, -K.ed.y, -K.ed.z], gy = -K.hy + 0.001, m = NS(16);
+    const sec = (z, cx, a, yt, yb, e, t) => { const p = [], tt = []; for (let i = 0; i < m; i++) { const f = i / m * PI2; p.push([cx + a * spow(Math.cos(f), e), (yt + yb) / 2 + (yt - yb) / 2 * spow(Math.sin(f), e), z]); tt.push(typeof t === 'function' ? t(f) : t); } return { p, t: tt }; };
+    if (k === 'wood') {
+      // driver: a deep rounded head, glossy black on top, a steel face with score lines and a steel sole
+      const rows = smooth([[-0.006, 0.047, -0.008, -0.048], [-0.003, 0.0515, -0.004, -0.052], [0.004, 0.055, 0, -0.054], [0.022, 0.058, 0.004, -0.054], [0.047, 0.056, 0.002, -0.053], [0.072, 0.046, -0.006, -0.05], [0.092, 0.03, -0.016, -0.044], [0.102, 0.012, -0.024, -0.038]], 2);
+      skin(rows.map((r) => sec(r[0], 0.06, r[1], r[2], r[3], 0.72, (f) => Math.sin(f) > -0.15 ? 1 : 0.8)), { rf: (kk, i) => i < m / 2 ? CROWN : STEEL, cap0: 1, cr0: STEEL, cap1: 1 });
+      use(DARK, 5, 0.3); for (let j = 0; j < 5; j++) box(0.05 - j * 0.004, 0.0011, 0.0008, tm.makeTranslation(0.06, -0.017 - j * 0.0058, -0.0062));
+      use(WHITE, 5, 0.4); box(0.004, 0.0008, 0.012, tm.makeTranslation(0.06, 0.0006, 0.004));
+      use(CROWN); tubeP([[0.018, -0.018, 0.016], [0.007, -0.007, 0.007], [0, 0, 0], [up[0] * 0.036, up[1] * 0.036, up[2] * 0.036]], [0.012, 0.0095, 0.0072, 0.0064], NS(8), 1, { d0: false });
+    } else if (k === 'putter') {
+      // putter: a mallet, flat-faced, dark on top with a white sight line
+      const rows = smooth([[-0.002, 0.05], [0.004, 0.0505], [0.02, 0.049], [0.038, 0.043], [0.053, 0.03], [0.062, 0.013]], 2);
+      skin(rows.map((r) => sec(r[0], 0.035, r[1], -0.006, gy, 0.42, 1)), { rf: (kk, i) => i > 0 && i < m / 2 - 1 ? DARK : STEEL, cap0: 1, cr0: STEEL, cap1: 1 });
+      use(WHITE, 5, 0.3); box(0.0035, 0.0012, 0.05, tm.makeTranslation(0.035, -0.0058, 0.028));
+      use(STEEL); tubeP([[0.006, -0.01, 0.008], [0, 0, 0], [up[0] * 0.02, up[1] * 0.02, up[2] * 0.02]], 0.006, NS(8), 1, { d0: false });
+    } else {
+      // iron: a hosel and a blade with a lofted, grooved face and a cavity in the back
+      const st = [[0.002, 0.02], [0.012, 0.027], [0.03, 0.033], [0.05, 0.039], [0.066, 0.0445], [0.078, 0.043], [0.085, 0.03]], zf = -0.006;
+      use(STEEL); skin(st.map(([x, h]) => { const q = [[gy + 0.002, zf, 1], [gy + h * 0.2, zf + 0.1 * h, 0.7], [gy + h * 0.4, zf + 0.2 * h, 1], [gy + h * 0.6, zf + 0.3 * h, 0.7], [gy + h * 0.8, zf + 0.4 * h, 1], [gy + h, zf + 0.5 * h, 1], [gy + h - 0.001, zf + 0.5 * h + 0.005, 1], [gy + 0.64 * h, zf + 0.32 * h + 0.0045, 0.9], [gy + 0.42 * h, zf + 0.21 * h + 0.004, 0.36], [gy + 0.2 * h, zf + 0.021, 0.9], [gy + 0.003, zf + 0.019, 0.85]];
+        return { p: q.map((v) => [x, v[0] + (x > 0.08 ? 0.006 : 0), v[1]]), t: q.map((v) => v[2]) }; }), { cap0: 1, cap1: 1 });
+      xf(null); use(STEEL); tube([[-K.L - 0.03, 0, 0.0078, 0.0078, 0.0078], [-K.L + 0.012, 0, 0.0072, 0.0072, 0.0072]], n, 1, { cap0: 1, cap1: 1 });
+    }
+    xf(null);
     K.club = piece();
   }
   paint();
 
   // ---- posing ----
   const mP = pelvis.matrix, mC = chest.matrix, mH = head.matrix;
-  const v0 = V(), v1 = V(), hipL = V(), hipR = V(), shL = V(), shR = V(), G = V(), G2 = V(), c = V(), g = V(), B = V(), E = V(), pole = V();
+  const v0 = V(), v1 = V(), hipL = V(), hipR = V(), shL = V(), shR = V(), G = V(), G2 = V(), c = V(), g = V(), B = V(), E = V(), pole = V(), hA = V(), hN = V();
   const gTop = new THREE.Vector3(0.36, 0.3, 0.22), gExt = new THREE.Vector3(0.62, -0.36, -0.16), gFin = new THREE.Vector3(0.07, 0.25, -0.25); // hands, seen from the chest
   const rot = (m, turn, lean, tilt) => m.makeRotationX(tilt).multiply(t1.makeRotationZ(-lean)).multiply(t1.makeRotationY(turn));
   const put = (out, m, x, y, z) => out.set(x, y, z).applyMatrix4(m);
@@ -2495,6 +2822,18 @@ const golfer = new THREE.Group();
     Z.copy(pole).addScaledVector(B, -pole.dot(B)).normalize();
     E.copy(from).addScaledVector(B, k).addScaledVector(Z, h); B.multiplyScalar(d).add(from);
     bone(upper, from, E); bone(lower, E, B);
+  };
+  // a hand on the grip at `at`: the fingers go round the shaft (`c` runs down it) and the forearm is rolled so the back of
+  // the hand lies along the grip. With the arm in line with the shaft (address) the back of the lead hand faces the target
+  // and the trail hand's faces away from it; as the wrists hinge it turns to lie flat with the forearm and the shaft.
+  const hand = (fore, fst, club, at, s, off) => {
+    const fe = fore.matrix.elements, ce = club.matrix.elements, ex = fe[12], ey = fe[13], ez = fe[14];
+    hA.set(fe[4], fe[5], fe[6]); hN.crossVectors(c, hA).multiplyScalar(s);
+    const len = hN.length(), w = sst(0.42, 0.9, len);
+    hN.multiplyScalar(len > 1e-4 ? w / len : 0); hN.x += s * ce[8] * (1 - w); hN.y += s * ce[9] * (1 - w); hN.z += s * ce[10] * (1 - w);
+    if (hN.lengthSq() < 1e-4) hN.set(ce[0], ce[1], ce[2]); hN.normalize();
+    Y.copy(c).negate(); Z.copy(hN).multiplyScalar(s); X.crossVectors(Y, Z); fst.matrix.makeBasis(X, Y, Z).setPosition(at.x + c.x * off, at.y + c.y * off, at.z + c.z * off);
+    Z.copy(hN).addScaledVector(hA, -hN.dot(hA)).normalize(); X.crossVectors(hA, Z); fore.matrix.makeBasis(X, hA, Z).setPosition(ex, ey, ez);
   };
   // swing the hands from p to q around the shoulders: turn the direction and blend the reach
   const arc = (out, p, q, s) => {
@@ -2555,8 +2894,8 @@ const golfer = new THREE.Group();
     Y.copy(c).negate(); Z.addScaledVector(c, -Z.dot(c)).normalize(); X.crossVectors(Y, Z);
     K.club.matrix.makeBasis(X, Y, Z).setPosition(G); G2.copy(G).addScaledVector(c, GRIP);
     // arms: both hands on the grip, elbows down and out; at the finish they fold in front of the chest
-    pole.set(0.5, -1, -0.3).transformDirection(mC).multiplyScalar(fe).add(v0.set(-0.3, -1, -0.35).multiplyScalar(1 - fe)); limb(armL, foreL, shL, G, UARM, FARM);
-    pole.set(1, -0.8, 0.1).transformDirection(mC).multiplyScalar(fe).add(v0.set(-0.3, -1, 0.35).multiplyScalar(1 - fe)); limb(armR, foreR, shR, G2, UARM, FARM);
+    pole.set(0.5, -1, -0.3).transformDirection(mC).multiplyScalar(fe).add(v0.set(-0.3, -1, -0.35).multiplyScalar(1 - fe)); limb(armL, foreL, shL, G, UARM, FARM); hand(foreL, fistL, K.club, G, -1, -0.006);
+    pole.set(1, -0.8, 0.1).transformDirection(mC).multiplyScalar(fe).add(v0.set(-0.3, -1, 0.35).multiplyScalar(1 - fe)); limb(armR, foreR, shR, G2, UARM, FARM); hand(foreR, fistR, K.club, G2, 1, 0.02);
     // head: eyes on the ball until after impact, then it comes up and round to watch the shot
     const hs = ease((f - 0.12) / 0.6);
     rot(mH, (-10 * e + 82 * hs) * DEG, mix(K.lean + 12, -4, hs) * DEG, tilt * 0.5).setPosition(0, 0, 0);
@@ -2568,6 +2907,7 @@ const golfer = new THREE.Group();
   };
   // set each club up once: sink the hips a little until both hands reach the grip with the head behind the ball
   for (const k of ['putter', 'wood', 'iron']) do { KINDS[k].g = null; golfer.userData.pose(0, k); } while (strain > -0.004 && (KINDS[k].py -= 0.004) > 0.85);
+  golfer.userData.buildMs = performance.now() - T0; golfer.userData.texMs = T1 - T0;
 }
 function golferPose(a, kind) { golfer.userData.pose(a, kind); }
 function golferOutfit(shirt, trousers, cap) { golfer.userData.outfit(shirt, trousers, cap); }
