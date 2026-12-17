@@ -74,7 +74,7 @@
     'Sandworm':'Gusano de arena','Blowing sand':'Arena al viento','Spice glow':'Brillo de especia','Day and night':'Día y noche',
     'Keep the season look':'Seguir con el estilo de temporada','Basic (no theme)':'Básico (sin tema)','Close':'Cerrar','Themes':'Temas','Day':'Día','Night':'Noche',
     'Pick a theme for the page':'Elegí un tema para la página','Make your choice':'Elegí tu lado','Change it any time with 🎨 at the bottom of the page.':'Cambialo cuando quieras con 🎨 al final de la página.',
-    'arrives in':'llega en','Out now':'Ya salió','Happy birthday, Grey Zittman!':'¡Feliz cumpleaños, Grey Zittman!','Happy birthday, Jeff Li!':'¡Feliz cumpleaños, Jeff Li!'
+    'arrives in':'llega en','Out now':'Ya salió','Happy birthday, Grey Zittman!':'¡Feliz cumpleaños, Grey Zittman!','Happy birthday, Khoren Andrews!':'¡Feliz cumpleaños, Khoren Andrews!'
   })})(0);
 
   /* ---------- small helpers ---------- */
@@ -643,7 +643,7 @@
   // the same text in the Spanish list near the top of this file.
   var BDAYS=[
     {from:Date.UTC(2026,11,15,5,0,0),to:Date.UTC(2026,11,16,5,0,0),text:'Happy birthday, Grey Zittman!'},
-    {from:Date.UTC(2026,11,17,5,0,0),to:Date.UTC(2026,11,18,5,0,0),text:'Happy birthday, Jeff Li!'}
+    {from:Date.UTC(2026,11,19,5,0,0),to:Date.UTC(2026,11,20,5,0,0),text:'Happy birthday, Khoren Andrews!'}
   ],bday=null;
   var BDAY_CSS='@keyframes lkBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}'+
     '.lk-bday{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:14px auto 16px;padding:10px 22px 10px 16px;border-radius:999px;font:600 clamp(14px,4vw,18px)/1.2 var(--body,system-ui,sans-serif);background:var(--panel);border:1px solid var(--line);color:var(--ink)}'+
