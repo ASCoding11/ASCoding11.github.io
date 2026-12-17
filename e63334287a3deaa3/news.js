@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.108', title: 'Scribble Live: smooth drawing, start to finish', kind: 'feature',
+     cover: 'Smoother drawing', tags: ['Scribble Live', 'Drawing', 'Online'], items: [
+      'Your pen keeps up with your finger all turn: big, detailed pictures no longer slow down as they fill the page.',
+      'Drawing now does about four times less work, so older phones and school laptops stay smooth too.',
+      'Everyone watching still sees exactly the same picture, pixel for pixel.',
+      'Play a round with 2 to 12 friends at ascoding11.com/sketchy.']},
     {date: '2026-12-17', version: '2.107', title: 'Golf Tour: sharper detail everywhere', kind: 'feature',
      cover: 'Rebuilt in detail', tags: ['Golf Tour', 'Graphics'], items: [
       'A new golfer: a real face, a knit polo with collar and buttons, creased trousers, saddle shoes and hands that grip the club.',
